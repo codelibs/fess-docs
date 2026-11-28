@@ -84,15 +84,17 @@ A local user registers and deletes their own passkeys under "Passkeys" on "Chang
 Administrator actions
 ---------------------
 
-The details page of a user under "User" in the administration screen lists the passkeys of the user (label, creation time, last use time). An administrator cannot register a passkey, but an administrator with the edit permission can delete one with "Reset", for example when the user lost the authenticator. The user can then register a new passkey. A reset also ends the login sessions of that user (see "Relation to the password" below).
+The details page of a user under "User" in the administration screen lists the passkeys of the user (label, creation time, last use time). An administrator cannot register a passkey, but an administrator with the edit permission can delete one with "Reset", for example when the user lost the authenticator. The user can then register a new passkey. A reset also ends the login sessions of that user (see "Relation to the password" below). Setting a new password for the user also deletes all passkeys of the user.
 
 After ``passkey.enabled`` is set back to ``false``, the details page still lists the passkeys of a user who has some, and they can be deleted. Turning the feature off does not delete passkey data.
 
 Relation to the password
 ========================
 
-- A passkey and a password are separate credentials. Changing a user's password, or an administrator setting a new one, does not delete the registered passkeys, and they can still be used to log in. An administrator deletes them one by one with "Reset" on the details page of the user (see "Administrator actions" above).
+- A passkey and a password are separate credentials. When a user changes their own password on "Change Password" (``/profile``), with the forced password change on the login form, or with ``POST /api/v2/auth/password``, the registered passkeys are kept and can still be used to log in.
+- When a new password is set for a user under "User" in the administration screen (a password entered when editing the user) or with ``password`` in ``PUT /api/admin/user/setting``, all passkeys of that user are deleted, so that a passkey registered by someone who knew the old password does not survive the reset. This also applies when an administrator edits their own account there. One ``DELETE_PASSKEY`` record is written to the audit log for each deleted passkey (see :doc:`../install/security`). An edit that sets no new password (one that changes only the roles, for example) keeps the passkeys, and so does an edit that is refused because the user was changed after it was read. To delete passkeys without changing the password, an administrator uses "Reset" on the details page of the user (see "Administrator actions" above).
 - When a password is changed, the other login sessions of the user end (see :doc:`../install/security`). This includes a session opened with a passkey. Each session checks at most once every ``password.changed.check.interval`` seconds (default ``60``), so the sessions end within that time.
+- A session that a password change ends cannot register a passkey in the meantime: a registration that completes in it is refused with ``401``, even when it was started before the change, and no passkey is stored.
 - Deleting a passkey ends the other sessions the same way (see above).
 
 Deleting and renaming users
