@@ -11,6 +11,8 @@ Fess is open source software provided under the Apache License and can be used f
 
 - `Fess Professional Services <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=en-support-intro>`__: deployment, tuning, troubleshooting and custom development for your Fess system
 
+- `Deployment support packs <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=en-support-packs#packs>`__: 3, 5 or 10 engineer-days of remote advice by email while your team builds the system
+
 - Support plans (Silver, Gold and Platinum): email-based support for questions and incidents
 
 - `N2 Search <https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=en-support-n2search>`__: a commercial edition built on Fess and OpenSearch, with an annual license

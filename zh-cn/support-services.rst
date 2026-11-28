@@ -11,6 +11,8 @@ Fess 开发者所在的 `N2SM, Inc. <https://www.n2sm.net/en.html?utm_source=fes
 
 - `Fess Professional Services <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-support-intro>`__: 为您的 Fess 系统提供部署、调优、故障排除和定制开发
 
+- `部署支持套餐 <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-support-packs#packs>`__：在您的团队构建系统期间，通过电子邮件提供 3、5 或 10 个工程师人日的远程指导
+
 - 支持计划（Silver、Gold 和 Platinum）: 针对问题咨询和事件的邮件支持
 
 - `N2 Search <https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-support-n2search>`__: 基于 Fess 和 OpenSearch 构建的商业版，采用年度许可证

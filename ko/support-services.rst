@@ -11,6 +11,8 @@ Fess 개발자가 근무하는 `N2SM, Inc. <https://www.n2sm.net/en.html?utm_sou
 
 - `Fess Professional Services <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ko-support-intro>`__: Fess 시스템의 도입, 튜닝, 문제 해결 및 맞춤 개발
 
+- `구축 지원 패키지 <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ko-support-packs#packs>`__: 고객 팀이 시스템을 구축하는 동안 이메일로 원격 조언을 제공하는 3일, 5일 또는 10일(엔지니어 일 기준)
+
 - 지원 플랜 (Silver, Gold, Platinum): 질문 및 인시던트에 대한 이메일 기반 지원
 
 - `N2 Search <https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ko-support-n2search>`__: Fess와 OpenSearch를 기반으로 하며 연간 라이센스로 제공되는 상용 에디션
