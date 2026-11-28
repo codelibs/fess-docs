@@ -133,12 +133,12 @@ Commercial Support
 
 Fess is an open source product provided under the Apache License and is free for personal and commercial use.
 
-If you need customization, implementation, or support services for Fess, please see `commercial support (paid) <https://www.n2sm.net/products/n2search.html>`__.
+If you need customization, implementation, or support services for Fess, please see `commercial support (paid) <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=en-index-support>`__.
 Commercial support also handles performance tuning such as improving search quality and crawl speed.
 
-- `N2 Search <https://www.n2sm.net/products/n2search.html>`__ (Optimized commercial package of Fess)
+- `N2 Search <https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=en-index-n2search>`__ (Optimized commercial package of Fess)
 
-- `N2 Search Super Lite <https://www.n2sm.net/services/n2search-asp-lite.html>`__ (Google Site Search alternative service)
+- `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=en-index-asp>`__ (hosted site search service)
 
 - :doc:`Various support services <support-services>`
 
@@ -149,7 +149,7 @@ Fess Site Search
 CodeLibs Project provides `Fess Site Search (FSS) <https://fss-generator.codelibs.org/ja/>`__.
 You can embed Fess search pages into existing sites simply by placing JavaScript.
 FSS makes it easy to migrate from Google Site Search and Yahoo! Search Custom Search.
-If you need an affordable Fess server, please see `N2 Search Super Lite <https://www.n2sm.net/services/n2search-asp-lite.html>`__.
+If you need an affordable Fess server, please see `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=en-index-fss>`__.
 
 Data Store Plugins
 ====================
@@ -299,7 +299,7 @@ Media Coverage
 .. |image1| image:: ../resources/images/en/demo-2.png
 .. |image2| image:: ../resources/images/en/demo-3.png
 .. |image3| image:: ../resources/images/en/n2search_225x50.png
-   :target: https://www.n2sm.net/products/n2search.html
+   :target: https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=en-index-banner
 .. |image4| image:: ../resources/images/en/n2search_b.png
 
 

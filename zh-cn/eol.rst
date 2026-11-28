@@ -7,7 +7,7 @@ CodeLibs Project 强烈建议迁移到支持的发布版本。
 这样可以避免无法使用必要的服务和支持的情况。
 最新发布可以从 `下载页面 <downloads.html>`__ 下载。
 
-对于超过产品支持期限的产品，如需支持，请咨询 `商业支持 <https://www.n2sm.net/products/n2search.html>`__\ 。
+对于超过产品支持期限的产品，如需支持，请咨询 `商业支持 <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-eol>`__\ 。
 
 .. warning::
 

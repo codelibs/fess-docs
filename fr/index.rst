@@ -137,12 +137,12 @@ Support commercial
 
 Fess est un produit open source fourni sous licence Apache et peut être utilisé librement et gratuitement à des fins personnelles ou commerciales.
 
-Si vous avez besoin de services de support pour la personnalisation, l'introduction ou la construction de Fess, veuillez consulter le \ `support commercial (payant) <https://www.n2sm.net/products/n2search.html>`__\.
+Si vous avez besoin de services de support pour la personnalisation, l'introduction ou la construction de Fess, veuillez consulter le \ `support commercial (payant) <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=fr-index-support>`__\.
 Le support commercial prend également en charge l'optimisation des performances, notamment l'amélioration de la qualité de recherche et de la vitesse de crawl.
 
-- `N2 Search <https://www.n2sm.net/products/n2search.html>`__ (package commercial optimisé de Fess)
+- `N2 Search <https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=fr-index-n2search>`__ (package commercial optimisé de Fess)
 
-- `N2 Search Super Lite <https://www.n2sm.net/services/n2search-asp-lite.html>`__ (service alternatif à Google Site Search)
+- `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=fr-index-asp>`__ (service hébergé de recherche de site)
 
 - :doc:`Divers services de support <support-services>`
 
@@ -153,7 +153,7 @@ Fess Site Search
 Le projet CodeLibs propose `Fess Site Search (FSS) <https://fss-generator.codelibs.org/ja/>`__.
 Il suffit de placer du JavaScript sur un site existant pour intégrer la page de recherche Fess.
 En utilisant FSS, vous pouvez facilement migrer depuis Google Site Search ou Yahoo! Custom Search.
-Si vous avez besoin d'un serveur Fess abordable, veuillez consulter `N2 Search Super Lite <https://www.n2sm.net/services/n2search-asp-lite.html>`__.
+Si vous avez besoin d'un serveur Fess abordable, veuillez consulter `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=fr-index-fss>`__.
 
 Plugins Data Store
 ====================
@@ -205,7 +205,7 @@ Projets connexes
 .. |image1| image:: ../resources/images/en/demo-2.png
 .. |image2| image:: ../resources/images/en/demo-3.png
 .. |image3| image:: ../resources/images/en/n2search_225x50.png
-   :target: https://www.n2sm.net/products/n2search.html
+   :target: https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=fr-index-banner
 .. |image4| image:: ../resources/images/en/n2search_b.png
 
 

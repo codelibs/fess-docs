@@ -1,112 +1,85 @@
-==================
+=================
 Soporte comercial
-==================
+=================
 
 Acerca del Soporte Comercial
 ============================
 
-Fess es software de código abierto proporcionado bajo la licencia Apache y puede usarse libremente sin costo tanto para uso personal como comercial.
+Fess es software de código abierto proporcionado bajo la licencia Apache y puede usarse libremente para fines personales o comerciales.
 
-`N2SM, Inc. <https://www.n2sm.net/>`__ proporciona:
+`N2SM, Inc. <https://www.n2sm.net/en.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=es-support-company>`__, donde trabajan los desarrolladores de Fess, ofrece soporte comercial para Fess:
 
-- `N2 Search <https://www.n2sm.net/n2search.html>`__: Versión de producto comercial de Fess
+- `Fess Professional Services <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=es-support-intro>`__: implementación, ajuste, resolución de problemas y desarrollo a medida para su sistema Fess
 
-- `Soporte de soluciones de búsqueda <https://www.n2sm.net/products/n2search/support.html>`__: Personalización y asistencia en la construcción de Fess y OpenSearch
+- Planes de soporte (Silver, Gold y Platinum): soporte por correo electrónico para consultas e incidencias
 
-N2 Search
-=========
+- `N2 Search <https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=es-support-n2search>`__: una edición comercial basada en Fess y OpenSearch, con licencia anual
 
-`N2 Search <https://www.n2sm.net/n2search.html>`__ difiere de Fess en los siguientes puntos:
+Muchos usuarios construyen ellos mismos su sistema de búsqueda con Fess y solicitan soporte comercial solo para las partes en las que necesitan un experto.
 
-- Mejora del rendimiento de búsqueda
+Servicios profesionales
+=======================
 
-- Optimización del uso del disco
-
-- Fortalecimiento de la seguridad de las funciones de administración
-
-- Análisis morfológico compatible con nuevas palabras
-
-Comparación de planes de servicio
-=================================
-
-.. list-table::
-   :header-rows: 1
-   :widths: 25 25 25 25
-
-   * -
-     - **Edición Open Source**
-     - **N2 Search Standard**
-     - **N2 Search Enterprise**
-   * - Costo
-     - Gratuito
-     - De pago
-     - De pago
-   * - Limite de documentos
-     - Ilimitado
-     - Limitado
-     - Ilimitado
-   * - Soporte comunitario
-     - Si
-     - Si
-     - Si
-   * - Soporte por correo electrónico
-     - No
-     - Si
-     - Si
-   * - Soporte telefonico
-     - No
-     - No
-     - Si
-   * - Contacto dedicado
-     - No
-     - No
-     - Si
-   * - Garantía de SLA
-     - No
-     - No
-     - Si
-   * - Personalización
-     - Dependiente de la comunidad
-     - Opcional
-     - Disponible
-   * - Capacitación
-     - No
-     - Opcional
-     - Disponible
-
-.. note::
-
-   Para obtener precios detallados, contáctenos a través del `formulario de contacto de N2SM <https://www.n2sm.net/contact.html>`__.
-
-Servicios de Soporte
-====================
-
-Si necesita los siguientes servicios, considere el `Soporte Comercial (Soporte de soluciones de búsqueda) <https://www.n2sm.net/products/n2search/support.html>`__:
+Si necesita los siguientes servicios, considere `Fess Professional Services <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=es-support-services>`__:
 
 - Consultoría de implementación y operación
 
-- Desarrollo de personalizaciones según requisitos individuales (el proyecto Fess responde a requisitos genéricos, pero no a requisitos considerados individuales)
+- Soporte para prototipos y pruebas de concepto
 
-- Manejo de rastreo de grandes volúmenes de documentos (proyectos que involucran más de 500,000 documentos requieren conocimiento suficiente de Fess/OpenSearch)
+- Desarrollo a medida para requisitos específicos (el proyecto Fess atiende requisitos generales, pero no da soporte a requisitos específicos de casos individuales)
 
-- Configuración de clustering
+- Rastreo de grandes volúmenes de documentos (los proyectos con más de 500.000 documentos requieren un conocimiento suficiente de Fess/OpenSearch)
 
-- Optimización de resultados de búsqueda para búsqueda empresarial/búsqueda interna corporativa
+- Configuración de clúster
+
+- Optimización de resultados de búsqueda para búsqueda empresarial/interna
 
 - Ajuste de servidores Fess/OpenSearch
 
-- Investigación y manejo de archivos que no se indexan (el proyecto Fess no proporciona soporte adicional cuando las bibliotecas dependientes no pueden leer; consulte el soporte comercial si es necesario)
+- Investigación y soporte para archivos que no se pueden indexar (el proyecto Fess no da soporte a los casos en que las bibliotecas dependientes no pueden leer los archivos; si es necesario, consulte al soporte comercial)
 
-- Construcción de entorno de sistema de búsqueda de texto completo de alta velocidad
-
-- Mantenimiento de versiones específicas (el proyecto Fess solo realiza correcciones a la última versión)
-
-- Capacitación
+- Mantenimiento de versiones específicas (el proyecto Fess solo proporciona correcciones para la última versión)
 
 - Otros servicios
 
-Detalles del Soporte
-====================
+Los servicios profesionales se presupuestan según sus requisitos.
+
+Planes de soporte
+=================
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 24 24 24
+
+   * -
+     - **Silver**
+     - **Gold**
+     - **Platinum**
+   * - Contacto
+     - Correo electrónico
+     - Correo electrónico
+     - Correo electrónico
+   * - Primera respuesta
+     - 3 días hábiles
+     - 2 días hábiles
+     - 1 día hábil
+   * - Incidencias
+     - 5 cada 3 meses
+     - 10 cada 3 meses
+     - Ilimitadas
+   * - Parches
+     - No
+     - Disponibles (pueden tener coste)
+     - Disponibles (pueden tener coste)
+
+- Una incidencia cubre hasta 2-3 horas de trabajo.
+- Los planes tienen un precio por sitio.
+- Los planes de soporte no incluyen programación ni trabajo in situ. Este tipo de trabajo está disponible como servicios profesionales.
+
+Para más detalles, consulte `Fess Professional Services y planes de soporte <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=es-support-plans>`__.
+
+Cómo trabajamos
+===============
 
 .. list-table::
    :header-rows: 1
@@ -114,63 +87,49 @@ Detalles del Soporte
 
    * - Elemento
      - Detalles
+   * - Idioma
+     - Inglés
+   * - Método de contacto
+     - Correo electrónico
+   * - Ubicación
+     - Remoto
    * - Horario de atención
-     - Días laborables 9:00-18:00 (Hora estándar de Japón)
-   * - Idiomas
-     - Japonés, Inglés
-   * - Objetivo de respuesta inicial
-     - Dentro de 1 día habil
-   * - Métodos de contacto
-     - Correo electrónico, Teléfono (solo plan Enterprise)
-
-.. note::
-
-   Para necesidades de soporte de emergencia o 24/7, considere el plan Enterprise.
+     - Horario laboral de Japón
 
 Contáctenos
 ===========
 
-Para consultas sobre soporte comercial, contáctenos a través de lo siguiente:
-
-- **Formulario web**: `Formulario de contacto de N2SM <https://www.n2sm.net/contact.html>`__
-- **Información de la empresa**: `N2SM, Inc. <https://www.n2sm.net/>`__
+Para consultas sobre soporte comercial, envíe un correo electrónico a sales@n2sm.net o consulte la `página de contacto <https://www.n2sm.net/en/contact.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=es-support-contact>`__.
 
 Información a preparar al contactarnos:
 
 1. Versión de Fess que está utilizando (o considerando)
-2. Cantidad esperada de documentos y escala de uso
-3. Soporte requerido (asistencia en implementación, personalización, soporte operativo, etc.)
-4. Cronograma de implementación deseado
+2. Cantidad esperada de documentos y fuentes de datos
+3. Soporte requerido (asistencia en la implementación, ajuste, resolución de problemas, desarrollo a medida, plan de soporte, etc.)
+4. Plazo de implementación deseado
 
 Preguntas Frecuentes
 ====================
 
-P: ¿Cuál es la diferencia entre la edición de código abierto y la edición comercial?
-------------------------------------------------------------------------------------
+P: ¿Cuál es la diferencia entre Fess y N2 Search?
+-------------------------------------------------
 
-R: La edición de código abierto (Fess) es gratuita, pero el soporte técnico se basa en la comunidad.
-La edición comercial (N2 Search) incluye mejoras en el rendimiento de búsqueda, funciones de seguridad mejoradas y soporte profesional.
+R: Fess es software de código abierto gratuito, y el soporte técnico se basa en la comunidad.
+N2 Search es una edición comercial basada en Fess y OpenSearch, que se ofrece con una licencia anual que incluye soporte por correo electrónico para informes de errores, actualizaciones y correcciones de errores.
 
-P: ¿Puedo probarlo antes de comprarlo?
---------------------------------------
+P: ¿Puedo obtener soporte mientras uso el Fess de código abierto?
+-----------------------------------------------------------------
 
-R: Si. El Fess de código abierto se puede descargar y probar inmediatamente desde la `página de descargas <downloads.html>`__.
-Para N2 Search, contáctenos a través del formulario de consultas para discutir una prueba.
+R: Sí. Los servicios profesionales y los planes de soporte están disponibles para el Fess de código abierto.
+No es necesario cambiar a N2 Search.
 
-P: ¿Puedo migrar de Fess a N2 Search?
--------------------------------------
+P: ¿Puedo probar Fess antes de solicitar soporte?
+-------------------------------------------------
 
-R: Si, la migración es posible. Para procedimientos detallados de migración, contacte al soporte comercial.
-Le guiaremos sobre la migración de datos de índices y la transferencia de configuración.
-
-P: ¿Los contratos de soporte son anuales?
------------------------------------------
-
-R: Los términos de los contratos de soporte son flexibles y pueden adaptarse a sus necesidades.
-Para más detalles, contáctenos a través del `formulario de contacto de N2SM <https://www.n2sm.net/contact.html>`__.
+R: Sí. El Fess de código abierto se puede descargar y probar inmediatamente desde la `página de descargas <downloads.html>`__.
 
 P: ¿Se puede usar Fess en entornos de nube?
 -------------------------------------------
 
-R: Si, se puede utilizar en las principales plataformas de nube como AWS, Azure y GCP.
-Para implementación basada en Docker, consulte la `Guía de instalación con Docker <15.5/install/install-docker.html>`__.
+R: Sí, se puede utilizar en las principales plataformas de nube como AWS, Azure y GCP.
+Para la implementación basada en Docker, consulte la `Guía de instalación con Docker <15.5/install/install-docker.html>`__.

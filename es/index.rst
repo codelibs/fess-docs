@@ -136,12 +136,12 @@ Soporte Comercial
 
 Fess es un producto de código abierto proporcionado bajo la licencia Apache y puede usarse libremente sin costo tanto para uso personal como comercial.
 
-Si necesita servicios de soporte para personalización, implementación o construcción de Fess, consulte el `soporte comercial (de pago) <https://www.n2sm.net/products/n2search.html>`__.
+Si necesita servicios de soporte para personalización, implementación o construcción de Fess, consulte el `soporte comercial (de pago) <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=es-index-support>`__.
 El soporte comercial también cubre el ajuste de rendimiento, como mejoras en la calidad de búsqueda y la velocidad de rastreo.
 
-- `N2 Search <https://www.n2sm.net/products/n2search.html>`__ (paquete comercial optimizado de Fess)
+- `N2 Search <https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=es-index-n2search>`__ (paquete comercial optimizado de Fess)
 
-- `N2 Search Super Lite <https://www.n2sm.net/services/n2search-asp-lite.html>`__ (servicio alternativo a Google Site Search)
+- `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=es-index-asp>`__ (servicio alojado de búsqueda en sitios web)
 
 - :doc:`Varios servicios de soporte <support-services>`
 
@@ -152,7 +152,7 @@ Fess Site Search
 El proyecto CodeLibs proporciona `Fess Site Search (FSS) <https://fss-generator.codelibs.org/ja/>`__.
 Puede integrar la página de búsqueda de Fess simplemente colocando JavaScript en su sitio existente.
 Al usar FSS, también puede migrar fácilmente desde Google Site Search o Yahoo! Custom Search.
-Si necesita un servidor Fess asequible, consulte `N2 Search Super Lite <https://www.n2sm.net/services/n2search-asp-lite.html>`__.
+Si necesita un servidor Fess asequible, consulte `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=es-index-fss>`__.
 
 Complementos de Data Store
 ====================
@@ -204,7 +204,7 @@ Proyectos Relacionados
 .. |image1| image:: ../resources/images/en/demo-2.png
 .. |image2| image:: ../resources/images/en/demo-3.png
 .. |image3| image:: ../resources/images/en/n2search_225x50.png
-   :target: https://www.n2sm.net/products/n2search.html
+   :target: https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=es-index-banner
 .. |image4| image:: ../resources/images/en/n2search_b.png
 
 
