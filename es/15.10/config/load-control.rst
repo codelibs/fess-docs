@@ -12,7 +12,7 @@ Descripción general
 - Monitoreo en tiempo real del uso de CPU del cluster de OpenSearch
 - Umbrales independientes para solicitudes web y solicitudes API
 - Devuelve HTTP 429 (Too Many Requests) cuando se superan los umbrales
-- El panel de administración, el inicio de sesión y los recursos estáticos están excluidos del control
+- El panel de administración, el inicio de sesión, la comprobación de estado y los recursos estáticos están excluidos del control
 - Deshabilitado por defecto (umbral=100)
 
 **Control de carga adaptativo** (``adaptive.load.control``):
@@ -83,6 +83,7 @@ Cuando llega una solicitud, LoadControlFilter la procesa en el siguiente orden:
 - Rutas que comienzan con ``/admin`` (panel de administración)
 - Rutas que comienzan con ``/error`` (páginas de error)
 - Rutas que comienzan con ``/login`` (páginas de inicio de sesión)
+- ``/api/v1/health`` y ``/api/v2/health`` (comprobación de estado, para que la sonda de actividad de un contenedor no falle con carga alta y reinicie Fess)
 - Recursos estáticos (``.css``, ``.js``, ``.png``, ``.jpg``, ``.gif``, ``.ico``, ``.svg``, ``.woff``, ``.woff2``, ``.ttf``, ``.eot``)
 
 **Para solicitudes web:**
