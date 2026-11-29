@@ -12,7 +12,7 @@ Laststeuerung-Konfiguration
 - Echtzeitüberwachung der CPU-Auslastung des OpenSearch-Clusters
 - Unabhängige Schwellenwerte für Web-Anfragen und API-Anfragen konfigurierbar
 - Gibt HTTP 429 (Too Many Requests) zurück, wenn Schwellenwerte überschritten werden
-- Admin-Panel, Login und statische Ressourcen sind von der Steuerung ausgenommen
+- Admin-Panel, Login, Health-Check und statische Ressourcen sind von der Steuerung ausgenommen
 - Standardmäßig deaktiviert (Schwellenwert=100)
 
 **Adaptive Laststeuerung** (``adaptive.load.control``):
@@ -83,6 +83,7 @@ Wenn eine Anfrage eintrifft, verarbeitet LoadControlFilter sie in folgender Reih
 - Pfade, die mit ``/admin`` beginnen (Admin-Panel)
 - Pfade, die mit ``/error`` beginnen (Fehlerseiten)
 - Pfade, die mit ``/login`` beginnen (Login-Seiten)
+- ``/api/v1/health`` und ``/api/v2/health`` (Health-Check, damit die Lebendigkeitsprüfung eines Containers unter hoher Last nicht fehlschlägt und Fess neu startet)
 - Statische Ressourcen (``.css``, ``.js``, ``.png``, ``.jpg``, ``.gif``, ``.ico``, ``.svg``, ``.woff``, ``.woff2``, ``.ttf``, ``.eot``)
 
 **Für Web-Anfragen:**
