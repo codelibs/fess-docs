@@ -7,7 +7,7 @@ CodeLibs Project recommande fortement de migrer vers une version prise en charge
 Cela vous permettra d'éviter que les services et le support nécessaires ne soient plus disponibles.
 Les dernières versions peuvent être téléchargées depuis la `page de téléchargement <downloads.html>`__.
 
-Si vous avez besoin de support pour un produit dont la date de fin de vie est dépassée, veuillez consulter le `support commercial <https://www.n2sm.net/products/n2search.html>`__.
+Si vous avez besoin de support pour un produit dont la date de fin de vie est dépassée, veuillez consulter le `support commercial <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=fr-eol>`__.
 
 .. warning::
 

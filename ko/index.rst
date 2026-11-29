@@ -137,12 +137,12 @@ Fess는 Apache 라이센스로 제공되며, 무료(프리 소프트웨어)로 �
 
 Fess는 Apache 라이센스로 제공되는 오픈소스 제품으로, 개인 및 상용 용도로 무료로 자유롭게 이용하실 수 있습니다.
 
-Fess의 커스터마이즈 및 도입·구축 등의 지원 서비스가 필요한 경우 \ `상용 지원(유상) <https://www.n2sm.net/products/n2search.html>`__\ 을 참조하세요.
+Fess의 커스터마이즈 및 도입·구축 등의 지원 서비스가 필요한 경우 \ `상용 지원(유상) <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ko-index-support>`__\ 을 참조하세요.
 또한, 검색 품질 및 크롤 속도 개선 등의 성능 튜닝도 상용 지원으로 대응하고 있습니다.
 
-- `N2 Search <https://www.n2sm.net/products/n2search.html>`__ (최적화된 Fess의 상용 패키지)
+- `N2 Search <https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ko-index-n2search>`__ (최적화된 Fess의 상용 패키지)
 
-- `N2 Search Super Lite <https://www.n2sm.net/services/n2search-asp-lite.html>`__ (Google Site Search 대체 서비스)
+- `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ko-index-asp>`__ (호스팅형 사이트 검색 서비스)
 
 - :doc:`각종 지원 서비스 <support-services>`
 
@@ -153,7 +153,7 @@ Fess Site Search
 CodeLibs 프로젝트에서는 `Fess Site Search(FSS) <https://fss-generator.codelibs.org/ja/>`__ 를 제공하고 있습니다.
 기존 사이트에 JavaScript를 배치하는 것만으로 Fess의 검색 페이지를 통합할 수 있습니다.
 FSS를 이용하면 Google Site Search나 Yahoo! 검색 커스텀 서치로부터의 이전도 간단하게 할 수 있습니다.
-저렴한 Fess 서버가 필요한 경우 `N2 Search Super Lite <https://www.n2sm.net/services/n2search-asp-lite.html>`__ 를 참조하세요.
+저렴한 Fess 서버가 필요한 경우 `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ko-index-fss>`__ 를 참조하세요.
 
 Data Store 플러그인
 ====================
@@ -303,7 +303,7 @@ Script 플러그인
 .. |image1| image:: ../resources/images/en/demo-2.png
 .. |image2| image:: ../resources/images/en/demo-3.png
 .. |image3| image:: ../resources/images/en/n2search_225x50.png
-   :target: https://www.n2sm.net/products/n2search.html
+   :target: https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ko-index-banner
 .. |image4| image:: ../resources/images/en/n2search_b.png
 
 

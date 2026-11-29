@@ -7,7 +7,7 @@ CodeLibs Project에서는 지원 대상 릴리스로 이전할 것을 강력히 
 이를 통해 필요한 서비스와 지원을 이용할 수 없게 되는 사태를 회피할 수 있습니다.
 최신 릴리스는 `다운로드 페이지 <downloads.html>`__ 에서 다운로드할 수 있습니다.
 
-제품 지원 기한을 초과한 제품에서 지원이 필요한 경우 `상용 지원 <https://www.n2sm.net/products/n2search.html>`__ 으로 문의하시기 바랍니다.
+제품 지원 기한을 초과한 제품에서 지원이 필요한 경우 `상용 지원 <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ko-eol>`__ 으로 문의하시기 바랍니다.
 
 .. warning::
 

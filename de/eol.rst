@@ -7,7 +7,7 @@ Das CodeLibs-Projekt empfiehlt dringend, auf ein unterstütztes Release zu migri
 So vermeiden Sie Situationen, in denen benötigte Dienste und Support nicht mehr verfügbar sind.
 Das neueste Release kann von der `Download-Seite <downloads.html>`__ heruntergeladen werden.
 
-Wenn Sie Support für Produkte benötigen, die die Support-Frist überschritten haben, wenden Sie sich bitte an den `kommerziellen Support <https://www.n2sm.net/products/n2search.html>`__.
+Wenn Sie Support für Produkte benötigen, die die Support-Frist überschritten haben, wenden Sie sich bitte an den `kommerziellen Support <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=de-eol>`__.
 
 .. warning::
 

@@ -1,112 +1,87 @@
-============
+========
 商业支持
-============
+========
 
 关于商业支持
-====================
+============
 
-Fess 是采用 Apache 许可证提供的开源软件，个人和商业用途均可免费使用。
+Fess 是基于 Apache 许可证提供的开源软件，可自由用于个人或商业用途。
 
-`N2SM, Inc. <https://www.n2sm.net/>`__ 提供以下服务：
+Fess 开发者所在的 `N2SM, Inc. <https://www.n2sm.net/en.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-support-company>`__ 为 Fess 提供商业支持：
 
-- `N2 Search <https://www.n2sm.net/n2search.html>`__: Fess 的商业产品版
+- `Fess Professional Services <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-support-intro>`__: 为您的 Fess 系统提供部署、调优、故障排除和定制开发
 
-- `搜索解决方案支持 <https://www.n2sm.net/products/n2search/support.html>`__: Fess 和 OpenSearch 的定制及构建支持等
+- `部署支持套餐 <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-support-packs#packs>`__：在您的团队构建系统期间，通过电子邮件提供 3、5 或 10 个工程师人日的远程指导
 
-N2 Search
-=========
+- 支持计划（Silver、Gold 和 Platinum）: 针对问题咨询和事件的邮件支持
 
-`N2 Search <https://www.n2sm.net/n2search.html>`__ 与 Fess 相比有以下不同点：
+- `N2 Search <https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-support-n2search>`__: 基于 Fess 和 OpenSearch 构建的商业版，采用年度许可证
 
-- 搜索性能提升
+许多用户自行基于 Fess 构建搜索系统，仅在需要专家的部分申请商业支持。
 
-- 磁盘使用量优化
+专业服务
+========
 
-- 管理功能的安全性强化
+如需以下服务，请考虑 `Fess Professional Services <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-support-services>`__\ ：
 
-- 支持新词的形态素分析
+- 部署和运营咨询
 
-服务计划比较
-=======================
+- 原型开发和概念验证支持
 
-.. list-table::
-   :header-rows: 1
-   :widths: 25 25 25 25
+- 针对特定需求的定制开发（Fess 项目处理通用需求，但不支持个别的特定需求）
 
-   * -
-     - **开源版**
-     - **N2 Search 标准版**
-     - **N2 Search 企业版**
-   * - 费用
-     - 免费
-     - 付费
-     - 付费
-   * - 文档数量限制
-     - 无限制
-     - 有限制
-     - 无限制
-   * - 社区支持
-     - 有
-     - 有
-     - 有
-   * - 邮件支持
-     - 无
-     - 有
-     - 有
-   * - 电话支持
-     - 无
-     - 无
-     - 有
-   * - 专属联系人
-     - 无
-     - 无
-     - 有
-   * - SLA 保证
-     - 无
-     - 无
-     - 有
-   * - 定制开发
-     - 依赖社区
-     - 可选
-     - 可用
-   * - 培训
-     - 无
-     - 可选
-     - 可用
-
-.. note::
-
-   如需了解详细定价信息，请通过 `N2SM 联系表单 <https://www.n2sm.net/contact.html>`__ 与我们联系。
-
-支持服务
-================
-
-如需以下服务，请考虑 `商业支持（搜索解决方案支持） <https://www.n2sm.net/products/n2search/support.html>`__\ 。
-
-- 导入和运营咨询
-
-- 个别需求的定制开发（Fess 项目会处理通用需求，但不处理被认为是个别需求的情况）
-
-- 大量文档的爬取支持（对于超过50万文档的项目应用需要充分了解 Fess/OpenSearch）
+- 大规模文档爬取（涉及超过 50 万份文档的项目需要对 Fess/OpenSearch 有充分的了解）
 
 - 集群配置
 
-- 企业内搜索、内网搜索的搜索结果优化
+- 面向企业搜索/内部搜索的搜索结果优化
 
 - Fess/OpenSearch 服务器调优
 
-- 无法索引的文件的调查和处理（Fess 项目在依赖库无法读取的情况下不会提供进一步支持，如有需要请咨询商业支持）
+- 无法索引的文件的调查和支持（Fess 项目不支持依赖库无法读取文件的情况；如有需要，请咨询商业支持）
 
-- 高速全文搜索系统环境的构建
+- 特定版本的维护（Fess 项目仅为最新版本提供修复）
 
-- 特定版本的维护（Fess 项目只对最新版本进行修复）
+- 其他服务
 
-- 培训
+专业服务将根据您的需求进行报价。
 
-- 其他
+支持计划
+========
 
-支持详情
-===============
+.. list-table::
+   :header-rows: 1
+   :widths: 28 24 24 24
+
+   * -
+     - **Silver**
+     - **Gold**
+     - **Platinum**
+   * - 联系方式
+     - 邮件
+     - 邮件
+     - 邮件
+   * - 首次响应
+     - 3 个工作日
+     - 2 个工作日
+     - 1 个工作日
+   * - 事件数
+     - 每 3 个月 5 件
+     - 每 3 个月 10 件
+     - 无限制
+   * - 补丁
+     - 无
+     - 提供（可能收费）
+     - 提供（可能收费）
+
+- 每个事件最多涵盖 2-3 小时的工作量。
+- 计划按站点计价。
+- 支持计划不包括编码或现场工作。此类工作可作为专业服务提供。
+
+详情请参阅 `Fess Professional Services 及支持计划 <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-support-plans>`__\ 。
+
+工作方式
+========
 
 .. list-table::
    :header-rows: 1
@@ -114,63 +89,49 @@ N2 Search
 
    * - 项目
      - 详情
-   * - 工作时间
-     - 工作日 9:00-18:00（日本标准时间）
-   * - 支持语言
-     - 日语、英语
-   * - 初始响应时间
-     - 1 个工作日内
+   * - 语言
+     - 英语
    * - 联系方式
-     - 邮件、电话（仅限企业版）
-
-.. note::
-
-   如需紧急支持或 7x24 小时支持，请考虑企业版计划。
+     - 邮件
+   * - 地点
+     - 远程
+   * - 工作时间
+     - 日本的工作时间
 
 联系我们
-==========
+========
 
-如需商业支持咨询，请通过以下方式联系：
-
-- **网页表单**: `N2SM 联系表单 <https://www.n2sm.net/contact.html>`__
-- **公司信息**: `N2SM, Inc. <https://www.n2sm.net/>`__
+如需商业支持咨询，请发送邮件至 sales@n2sm.net，或参阅 `联系页面 <https://www.n2sm.net/en/contact.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-support-contact>`__\ 。
 
 联系时请准备以下信息：
 
 1. 您使用（或计划使用）的 Fess 版本
-2. 预期的文档数量和使用规模
-3. 所需的支持内容（部署协助、定制开发、运营支持等）
+2. 预期的文档数量和数据源
+3. 所需的支持内容（部署协助、调优、故障排除、定制开发、支持计划等）
 4. 期望的实施时间表
 
 常见问题
-==========================
+========
 
-Q: 开源版和商业版有什么区别？
---------------------------------------------------------------------------
+Q: Fess 和 N2 Search 有什么区别？
+---------------------------------
 
-A: 开源版（Fess）可免费使用，但技术支持依赖社区。
-商业版（N2 Search）提供更高的搜索性能、增强的安全功能和专业支持。
+A: Fess 是免费的开源软件，技术支持依赖社区。
+N2 Search 是基于 Fess 和 OpenSearch 构建的商业版，以年度许可证形式提供，包含针对错误报告、升级和错误修复的邮件支持。
 
-Q: 购买前可以试用吗？
+Q: 使用开源版 Fess 时可以获得支持吗？
+-------------------------------------
+
+A: 可以。开源版 Fess 也可以使用专业服务和支持计划。
+无需切换到 N2 Search。
+
+Q: 申请支持之前可以先试用 Fess 吗？
 -----------------------------------
 
 A: 可以。开源版 Fess 可以从 `下载页面 <downloads.html>`__ 立即下载并试用。
-如需试用 N2 Search，请通过咨询表单联系我们。
-
-Q: 可以从 Fess 迁移到 N2 Search 吗？
-------------------------------------------
-
-A: 可以迁移。详细的迁移步骤请联系商业支持。
-我们将为您提供索引数据迁移和配置转移的指导。
-
-Q: 支持合同是按年签订的吗？
----------------------------------
-
-A: 支持合同的期限灵活，可根据您的需求量身定制。
-详情请通过 `N2SM 联系表单 <https://www.n2sm.net/contact.html>`__ 与我们联系。
 
 Q: Fess 可以在云环境中使用吗？
--------------------------------------------
+------------------------------
 
-A: 可以，Fess 支持在 AWS、Azure、GCP 等主要云平台上运行。
-关于 Docker 部署方式，请参阅 `Docker 安装指南 <15.5/install/install-docker.html>`__\ 。
+A: 可以，Fess 可以在 AWS、Azure、GCP 等主要云平台上使用。
+关于基于 Docker 的部署，请参阅 `Docker 安装指南 <15.5/install/install-docker.html>`__\ 。

@@ -137,12 +137,12 @@ Fess 采用 Apache 许可证提供，可以免费使用（自由软件）。
 
 Fess 是采用 Apache 许可证提供的开源产品，个人和商业用途均可免费使用。
 
-如需 Fess 的定制、导入、构建等支持服务，请参阅\ `商业支持（收费） <https://www.n2sm.net/products/n2search.html>`__\ 。
+如需 Fess 的定制、导入、构建等支持服务，请参阅\ `商业支持（收费） <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-index-support>`__\ 。
 此外，商业支持还提供搜索质量和爬取速度改善等性能调优服务。
 
-- `N2 Search <https://www.n2sm.net/products/n2search.html>`__ (优化的 Fess 商业包)
+- `N2 Search <https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-index-n2search>`__ (优化的 Fess 商业包)
 
-- `N2 Search Super Lite <https://www.n2sm.net/services/n2search-asp-lite.html>`__ (Google Site Search 替代服务)
+- `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-index-asp>`__ (托管型站内搜索服务)
 
 - :doc:`各种支持服务 <support-services>`
 
@@ -153,7 +153,7 @@ Fess Site Search
 CodeLibs 项目提供 `Fess Site Search(FSS) <https://fss-generator.codelibs.org/ja/>`__\ 。
 只需在现有站点中放置 JavaScript，即可嵌入 Fess 的搜索页面。
 使用 FSS 可以轻松从 Google Site Search 或 Yahoo! 搜索定制服务迁移。
-如需价格实惠的 Fess 服务器，请参阅 `N2 Search Super Lite <https://www.n2sm.net/services/n2search-asp-lite.html>`__\ 。
+如需价格实惠的 Fess 服务器，请参阅 `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-index-fss>`__\ 。
 
 Data Store 插件
 ====================
@@ -205,7 +205,7 @@ Script 插件
 .. |image1| image:: ../resources/images/en/demo-2.png
 .. |image2| image:: ../resources/images/en/demo-3.png
 .. |image3| image:: ../resources/images/en/n2search_225x50.png
-   :target: https://www.n2sm.net/products/n2search.html
+   :target: https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=zh-cn-index-banner
 .. |image4| image:: ../resources/images/en/n2search_b.png
 
 

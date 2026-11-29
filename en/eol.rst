@@ -7,7 +7,7 @@ CodeLibs Project strongly recommends migrating to a supported release.
 This prevents situations where necessary services and support become unavailable.
 The latest release can be downloaded from the `download page <downloads.html>`__.
 
-If support is needed for products beyond their End-of-Life period, please consult `commercial support <https://www.n2sm.net/products/n2search.html>`__.
+If support is needed for products beyond their End-of-Life period, please consult `commercial support <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=en-eol>`__.
 
 .. warning::
 
