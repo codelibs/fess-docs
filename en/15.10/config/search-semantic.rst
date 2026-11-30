@@ -654,7 +654,9 @@ Limitations
 
   See :doc:`rank-fusion` for details.
 - If the embedding provider is unreachable or a search error occurs, |Fess| automatically falls
-  back to keyword-only results (the search itself never fails as a result).
+  back to keyword-only results (the search itself never fails as a result). The results are then
+  flagged as partial, and ``partial`` is ``true`` in the search API response (see
+  :doc:`rank-fusion`).
 - Role- and virtual-host-based access control applies to semantic search results as well.
 
 Integration with AI Search Mode

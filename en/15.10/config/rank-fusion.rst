@@ -227,16 +227,15 @@ fused by the search engine again.
 
 Keep the following in mind when the search engine performs the fusion.
 
-- ``rank.fusion.timeout`` does not apply. The query embedding is computed synchronously before the
-  search request is sent, so a slow or unresponsive embedding provider delays the search up to the
-  provider's own timeout (for example ``content_chunker.embedding.ollama.timeout``). If the
-  provider retries, the retries add to that time. For example, the built-in ``opensearch``
-  provider repeats a wait of ``content_chunker.embedding.opensearch.timeout`` (default ``60000``
-  ms) up to ``content_chunker.embedding.opensearch.retry.max`` (default ``3``) times, so an
-  unresponsive provider can delay a search by 180 seconds by default, plus the waits between
-  retries.
-- ``rank.fusion.window_size`` and ``rank.fusion.threads`` are used only when |Fess| performs the
-  fusion.
+- ``rank.fusion.timeout`` applies to the time the searchers other than the main one take to build
+  their queries. The semantic searcher embeds the query while building it, so a slow or
+  unresponsive embedding provider holds the search only up to ``rank.fusion.timeout``. A searcher
+  that has not built its query by then, or that failed to build it, is left out of that search,
+  and the results are flagged as partial (and also as timed out when the searcher ran out of
+  time).
+- ``rank.fusion.window_size`` is used only when |Fess| performs the fusion. When the search engine
+  performs the fusion, the ``rank.fusion.threads`` thread pool is used to build the queries of the
+  searchers other than the main one.
 - A fused search pages through at most ``rank.fusion.pagination_depth`` results, because the
   search engine fuses only the top ``rank.fusion.pagination_depth`` results of each searcher per
   shard. The page count, the next-page link and the page numbers stop there, and a page whose
@@ -400,15 +399,17 @@ Processing Time
    When |Fess| performs the fusion, searchers other than the main one are waited for up to
    ``rank.fusion.timeout`` milliseconds (default ``10000``). A searcher that has not answered by
    then is left out of that search, and the results are flagged as partial (timed out). The main
-   searcher is always waited for. ``0`` or less waits without a limit. This setting does not apply
-   when the search engine performs the fusion (see :ref:`rank-fusion-engine`).
+   searcher is always waited for. ``0`` or less waits without a limit. When the search engine
+   performs the fusion, this setting applies to the time the searchers other than the main one take
+   to build their queries (see :ref:`rank-fusion-engine`).
 
 Behavior When a Searcher Fails
 ==============================
 
 If a searcher fails with an exception, its results are treated as empty, a WARN log is written,
 and fusion continues with the results of the remaining searchers. The search request itself does
-not fail.
+not fail, but the results are flagged as partial (``partial`` is ``true`` in the search API
+response).
 
 Query syntax errors (``InvalidQueryException``) and paging limit violations
 (``ResultOffsetExceededException``) are the exceptions to this rule: they are returned as errors
@@ -417,8 +418,12 @@ greater than or equal to ``rank.fusion.window_size``), an exception raised by th
 returned as a search request error as-is.
 
 The semantic searcher returns empty results when it cannot connect to the embedding provider or
-when embedding processing fails. This does not cause an error either; the response contains
-keyword search results only.
+when embedding processing fails (and, when |Fess| performs the fusion, also when the vector search
+request fails). This does not cause an error either; the response contains keyword search results
+only, and the results are flagged as partial. While the embedding provider is judged unavailable,
+the semantic searcher writes a WARN log without a stack trace for each search. Searches
+to which semantic search does not apply in the first place, such as when semantic search is
+disabled or there is nothing to embed, are not flagged as partial.
 
 Troubleshooting
 ===============

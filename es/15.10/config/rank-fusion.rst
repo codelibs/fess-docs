@@ -233,17 +233,15 @@ y la siguiente búsqueda vuelve a fusionarla el motor de búsqueda.
 
 Tenga en cuenta lo siguiente cuando la fusión la realiza el motor de búsqueda.
 
-- ``rank.fusion.timeout`` no se aplica. El embedding de la consulta se calcula de forma síncrona
-  antes de enviar la solicitud de búsqueda, por lo que un proveedor de embeddings lento o que no
-  responde retrasa la búsqueda hasta el tiempo de espera propio del proveedor (por ejemplo,
-  ``content_chunker.embedding.ollama.timeout``). Si el proveedor reintenta, los reintentos se
-  suman a ese tiempo. Por ejemplo, el proveedor integrado ``opensearch`` repite una espera de
-  ``content_chunker.embedding.opensearch.timeout`` (``60000`` ms de forma predeterminada) hasta
-  ``content_chunker.embedding.opensearch.retry.max`` (``3`` de forma predeterminada) veces, por
-  lo que un proveedor que no responde puede retrasar una búsqueda 180 segundos de forma
-  predeterminada, más las esperas entre reintentos.
-- ``rank.fusion.window_size`` y ``rank.fusion.threads`` solo se utilizan cuando la fusión la
-  realiza |Fess|.
+- ``rank.fusion.timeout`` se aplica al tiempo que tardan los buscadores distintos del principal
+  en construir sus consultas. El buscador semántico calcula el embedding de la consulta al
+  construirla, por lo que un proveedor de embeddings lento o que no responde retiene la búsqueda
+  como máximo hasta ``rank.fusion.timeout``. Un buscador que no ha construido su consulta en ese
+  plazo, o que no ha podido construirla, queda excluido de esa búsqueda, y los resultados se
+  marcan como parciales (y también como tiempo de espera agotado cuando se le acabó el tiempo).
+- ``rank.fusion.window_size`` solo se utiliza cuando la fusión la realiza |Fess|. Cuando la fusión
+  la realiza el motor de búsqueda, el grupo de hilos de ``rank.fusion.threads`` se utiliza para
+  construir las consultas de los buscadores distintos del principal.
 - Una búsqueda fusionada puede paginar como máximo ``rank.fusion.pagination_depth`` resultados,
   porque el motor de búsqueda solo fusiona los primeros ``rank.fusion.pagination_depth``
   resultados de cada buscador por shard. El número de páginas, el enlace a la página siguiente y
@@ -422,15 +420,18 @@ Tiempo de procesamiento
    máximo de ``rank.fusion.timeout`` milisegundos (predeterminado ``10000``). Un buscador que no
    ha respondido en ese plazo queda excluido de esa búsqueda, y los resultados se marcan como
    parciales (tiempo de espera agotado). Al buscador principal siempre se le espera. Con ``0`` o
-   menos, se espera sin límite. Este ajuste no se aplica cuando la fusión la realiza el motor de
-   búsqueda (consulte :ref:`rank-fusion-engine`).
+   menos, se espera sin límite. Cuando la fusión la realiza el motor de búsqueda, este ajuste se
+   aplica al tiempo que tardan los buscadores distintos del principal en construir sus consultas
+   (consulte :ref:`rank-fusion-engine`).
 
 Comportamiento cuando falla un buscador
 =======================================
 
 Si alguno de los buscadores falla con una excepción, sus resultados se tratan como vacíos: se
 registra una advertencia WARN y la fusión continúa únicamente con los resultados de los
-buscadores restantes. La propia solicitud de búsqueda no produce ningún error.
+buscadores restantes. La propia solicitud de búsqueda no produce ningún error, pero los
+resultados se marcan como parciales (``partial`` es ``true`` en la respuesta de la API de
+búsqueda).
 
 Sin embargo, los errores de sintaxis de consulta (``InvalidQueryException``) y la superación del
 límite de paginación (``ResultOffsetExceededException``) son excepciones a esta regla: estos se
@@ -440,8 +441,14 @@ excepción producida en el buscador principal se devuelve tal cual como error de
 búsqueda.
 
 El buscador semántico devuelve resultados vacíos cuando no puede conectarse al proveedor de
-embeddings o cuando falla el procesamiento de los embeddings. También en este caso no se produce
-ningún error, y solo se obtienen los resultados de la búsqueda por palabras clave.
+embeddings o cuando falla el procesamiento de los embeddings (y, cuando la fusión la realiza
+|Fess|, también cuando falla la solicitud de búsqueda vectorial). También en este caso no se
+produce ningún error: solo se obtienen los resultados de la búsqueda por palabras clave, y los
+resultados se marcan como parciales. Mientras se considera que el proveedor de embeddings no está
+disponible, el buscador semántico registra en cada búsqueda una advertencia WARN
+sin traza de pila. Las búsquedas a las que la búsqueda semántica no se aplica de entrada,
+por ejemplo cuando la búsqueda semántica está desactivada o no hay nada que convertir en
+embedding, no se marcan como parciales.
 
 Solución de problemas
 =====================
