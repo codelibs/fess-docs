@@ -790,6 +790,23 @@ URL의 스킴이 목록에 없는 검색 결과는 링크가 되지 않습니다
 - |Fess| 프로젝트가 공개하는 테마는 Font Awesome 7을 포함한 15.10용 빌드를 설치하십시오( ``bin/fess-setup install theme <name>`` , 또는 「시스템」→「테마」→「설치」에서 목록의 최신 버전). 버전 목록에는 이전 15.10 빌드도 표시됩니다. 이 빌드는 삭제된 ``css/font-awesome.min.css`` 를 링크하고 있어 아이콘이 표시되지 않습니다.
 - 직접 만든 테마는 라이브러리를 테마 안(예: ``assets/vendor/`` )에 복사하고 ``index.html`` 에서 ``{{themePath}}/assets/vendor/...`` 로 링크하십시오.
 
+.. _upgrade-1510-suggest-candidates:
+
+문서에서 생성되는 추천 후보
+---------------------------
+
+15.10은 일본어 문서의 인접한 명사의 연속(복합어. ``新型コロナ`` , ``健康診断`` 등)을 추천 후보에 추가하고, 의미 없는 조각(촉음과 장음 기호로만 이루어진 단어, 문자나 숫자를 포함하지 않는 단어, ``なかっ`` 같은 형용사의 활용형, 언어가 ``ja`` 이거나 설정되지 않은 문서의 1자 ASCII 영문자·숫자·히라가나·가타카나)을 더 이상 후보로 만들지 않습니다. 자세한 내용은 :doc:`../admin/suggest-guide` 를 참조하십시오.
+
+업그레이드 시 필요한 작업은 없습니다. 15.9가 만든 추천 인덱스는 「Suggest Indexer」 작업이 다음에 실행될 때까지 그대로 사용됩니다(기본적으로 매일 12:00에 실행되며, [시스템 > 스케줄러] 에서 지금 바로 시작할 수도 있습니다). 작업은 새 후보로 새 인덱스를 만들고 그 인덱스로 전환합니다. 제외 단어와 추가 단어는 이전과 마찬가지로 각 설정에서 새 인덱스에 등록되므로 그대로 유지됩니다. 추천 데이터를 삭제할 필요는 없습니다.
+
+15.9와 같은 후보로 되돌리려면 ``FESS_JAVA_OPTS`` 에 다음 세 가지 옵션을 추가하고 |Fess| 를 재시작한 후 「Suggest Indexer」 작업을 실행하십시오.
+
+::
+
+    -Dfess.suggest.compound.enabled=false -Dfess.suggest.fragment.filter.enabled=false -Dfess.suggest.fragment.inflection.enabled=false
+
+``fess.suggest.fragment.inflection.enabled`` 는 ``fess.suggest.fragment.filter.enabled`` 와 독립적이므로, 이 옵션도 지정하지 않으면 형용사의 활용형은 계속 제외됩니다. 이 옵션들은 검색 로그에서 후보를 추가하는 웹 애플리케이션과 「Suggest Indexer」 작업의 프로세스 모두에서 사용되며, |Fess| 는 웹 애플리케이션의 ``-Dfess.suggest.*`` 옵션을 작업 프로세스에도 전달합니다.
+
 그 밖의 동작 변경
 -----------------
 

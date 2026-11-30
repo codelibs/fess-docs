@@ -824,6 +824,23 @@ Un tema que sigue enlazando un archivo eliminado pierde sus estilos, scripts o i
 - Para un tema publicado por el proyecto |Fess|, instale una compilación para 15.10 que incluya Font Awesome 7 (``bin/fess-setup install theme <name>``, o "Sistema" → "Tema" → "Instalar" con la versión más reciente de la lista). La lista de versiones también muestra compilaciones anteriores de 15.10; enlazan el ``css/font-awesome.min.css`` eliminado y no muestran iconos.
 - Para un tema propio, copie las bibliotecas dentro del tema (por ejemplo, en ``assets/vendor/``) y enlácelas desde ``index.html`` como ``{{themePath}}/assets/vendor/...``.
 
+.. _upgrade-1510-suggest-candidates:
+
+Candidatos de sugerencia a partir de documentos
+-----------------------------------------------
+
+15.10 añade a los candidatos de sugerencia una secuencia de sustantivos adyacentes de un documento japonés (una palabra compuesta como ``新型コロナ`` o ``健康診断``) y ya no convierte en candidato un fragmento sin sentido: una palabra formada solo por la tsu pequeña y la marca de vocal larga, una palabra sin letras ni dígitos, una forma flexionada de un adjetivo como ``なかっ`` y, en un documento cuyo idioma es ``ja`` o no está definido, una sola letra o un solo dígito ASCII o un solo carácter hiragana o katakana. Consulte :doc:`../admin/suggest-guide` para más detalles.
+
+No es necesario hacer nada en la actualización. El índice de sugerencias creado por 15.9 se usa tal cual hasta la siguiente ejecución del trabajo "Suggest Indexer" (todos los días a las 12:00 de forma predeterminada; también puede iniciarse de inmediato desde [Sistema > Programador]). El trabajo crea un nuevo índice con los nuevos candidatos y cambia a él. Las palabras no deseadas y las palabras adicionales se registran en el nuevo índice a partir de su configuración, como antes, por lo que se conservan. No es necesario purgar los datos de sugerencias.
+
+Para recuperar los candidatos de 15.9, añada las tres opciones siguientes a ``FESS_JAVA_OPTS``, reinicie |Fess| y ejecute el trabajo "Suggest Indexer".
+
+::
+
+    -Dfess.suggest.compound.enabled=false -Dfess.suggest.fragment.filter.enabled=false -Dfess.suggest.fragment.inflection.enabled=false
+
+``fess.suggest.fragment.inflection.enabled`` no depende de ``fess.suggest.fragment.filter.enabled``, por lo que las formas flexionadas siguen excluidas a menos que también se establezca. Las opciones las usan la aplicación web, que añade los candidatos de los registros de búsqueda, y el proceso del trabajo "Suggest Indexer"; |Fess| transmite a ese proceso las opciones ``-Dfess.suggest.*`` de la aplicación web.
+
 Otros cambios de comportamiento
 -------------------------------
 

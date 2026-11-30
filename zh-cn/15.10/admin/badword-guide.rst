@@ -84,6 +84,8 @@ CSV内容
 "BadWord"
 "检索エンジン"
 
+文件按 RFC 4180 的 CSV 格式读取，与下载的文件格式相同。包含逗号（``,``）或双引号（``"``）的值，请用双引号将整个值括起来；值中的双引号请写两次（``"a""b"`` 表示 ``a"b``）。例如，``"search,engine"`` 会作为一个包含逗号的排除词汇注册。
+
 .. |image0| image:: ../../../resources/images/zh-cn/15.10/admin/badword-1.png
 .. |image1| image:: ../../../resources/images/zh-cn/15.10/admin/badword-2.png
 .. |image2| image:: ../../../resources/images/zh-cn/15.10/admin/badword-3.png

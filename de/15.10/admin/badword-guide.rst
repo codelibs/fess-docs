@@ -84,6 +84,8 @@ Ab Zeile 2 beschreiben Sie die Ausschlusswörter.
 "BadWord"
 "検索エンジン"
 
+Die Datei wird als CSV nach RFC 4180 gelesen, im selben Format wie eine heruntergeladene Datei. Schließen Sie einen Wert, der ein Komma (``,``) oder ein doppeltes Anführungszeichen (``"``) enthält, in doppelte Anführungszeichen ein, und schreiben Sie ein doppeltes Anführungszeichen innerhalb eines Werts doppelt (``"a""b"`` ergibt ``a"b``). Zum Beispiel wird ``"search,engine"`` als ein unerwünschtes Wort registriert, das ein Komma enthält.
+
 .. |image0| image:: ../../../resources/images/de/15.10/admin/badword-1.png
 .. |image1| image:: ../../../resources/images/de/15.10/admin/badword-2.png
 .. |image2| image:: ../../../resources/images/de/15.10/admin/badword-3.png

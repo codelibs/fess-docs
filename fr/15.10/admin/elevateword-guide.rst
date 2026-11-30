@@ -46,6 +46,9 @@ Configure les informations de rôle pour le mot.
 La suggestion n'est affichée que pour les utilisateurs ayant le rôle configuré.
 La spécification par utilisateur est {user}nom_utilisateur, par rôle {role}nom_rôle, par groupe {group}nom_groupe.
 
+.. note::
+   Les permissions d'un mot à élever ne peuvent pas comporter d'entrée ``(deny)``, car la suggestion propose le mot à tout utilisateur qui possède l'un de ses rôles et ne peut pas le masquer à un utilisateur donné. Les permissions comportant une entrée ``(deny)`` sont refusées à l'écran et par l'API d'administration ; lors d'un téléversement CSV, la ligne est ignorée avec un avertissement dans ``fess.log``, et les autres lignes sont enregistrées.
+
 Étiquette
 :::::::::
 
@@ -106,7 +109,7 @@ Décrivez les mots à élever à partir de la deuxième ligne.
 "fess","ふぇす","{role}role1","label1","100"
 
 .. note::
-   Dans la colonne Permissions, indiquez chaque valeur avec ``{role}``, ``{user}`` ou ``{group}``, par exemple ``{role}role1`` (séparez plusieurs valeurs par des virgules). Une valeur sans préfixe, comme ``role1``, n'est pas traitée comme un rôle et le mot n'est pas suggéré aux utilisateurs qui ont ce rôle.
+   Dans la colonne Permissions, indiquez chaque valeur avec ``{role}``, ``{user}`` ou ``{group}``, par exemple ``{role}role1`` (séparez plusieurs valeurs par des virgules). Une valeur sans préfixe, comme ``role1``, n'est pas traitée comme un rôle et le mot n'est pas suggéré aux utilisateurs qui ont ce rôle. Les lignes contenant ``(deny)`` ne sont pas enregistrées (voir « Permission » ci-dessus).
 
 
 .. |image0| image:: ../../../resources/images/fr/15.10/admin/elevateword-1.png

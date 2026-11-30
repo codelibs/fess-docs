@@ -829,6 +829,23 @@ Ein Theme, das weiterhin eine entfernte Datei verlinkt, verliert seine Stile, Sk
 - Für ein vom |Fess|-Projekt veröffentlichtes Theme installieren Sie einen Build für 15.10, der Font Awesome 7 enthält (``bin/fess-setup install theme <name>`` oder „System" → „Theme" → „Installieren" mit der neuesten Version in der Liste). Die Versionsliste zeigt auch frühere 15.10-Builds; sie verlinken die entfernte ``css/font-awesome.min.css`` und zeigen keine Icons.
 - Für ein eigenes Theme kopieren Sie die Bibliotheken in das Theme (zum Beispiel unter ``assets/vendor/``) und verlinken sie in ``index.html`` als ``{{themePath}}/assets/vendor/...``.
 
+.. _upgrade-1510-suggest-candidates:
+
+Vorschlagskandidaten aus Dokumenten
+-----------------------------------
+
+15.10 fügt den Vorschlagskandidaten eine Folge benachbarter Substantive eines japanischen Dokuments hinzu (ein Kompositum wie ``新型コロナ`` oder ``健康診断``) und macht ein bedeutungsloses Fragment nicht mehr zum Kandidaten: ein Wort, das nur aus dem kleinen tsu und dem Langvokalzeichen besteht, ein Wort ohne Buchstaben oder Ziffer, eine flektierte Form eines Adjektivs wie ``なかっ`` sowie, in einem Dokument, dessen Sprache ``ja`` oder nicht festgelegt ist, einen einzelnen ASCII-Buchstaben, eine einzelne Ziffer oder ein einzelnes Hiragana- oder Katakana-Zeichen. Einzelheiten finden Sie unter :doc:`../admin/suggest-guide`.
+
+Beim Upgrade ist nichts zu tun. Der von 15.9 erstellte Vorschlagsindex wird unverändert verwendet, bis der Job „Suggest Indexer" das nächste Mal läuft (standardmäßig täglich um 12:00 Uhr; er kann auch unter [System > Scheduler] sofort gestartet werden). Der Job baut einen neuen Index mit den neuen Kandidaten auf und schaltet auf ihn um. Die unerwünschten Wörter und die zusätzlichen Wörter werden wie bisher aus ihren Konfigurationen in den neuen Index registriert und bleiben so erhalten. Die Vorschlagsdaten müssen nicht gelöscht werden.
+
+Um die Kandidaten von 15.9 zurückzuerhalten, fügen Sie die folgenden drei Optionen zu ``FESS_JAVA_OPTS`` hinzu, starten Sie |Fess| neu und führen Sie den Job „Suggest Indexer" aus.
+
+::
+
+    -Dfess.suggest.compound.enabled=false -Dfess.suggest.fragment.filter.enabled=false -Dfess.suggest.fragment.inflection.enabled=false
+
+``fess.suggest.fragment.inflection.enabled`` hängt nicht von ``fess.suggest.fragment.filter.enabled`` ab, daher bleiben die flektierten Formen ausgeschlossen, solange sie nicht ebenfalls gesetzt ist. Die Optionen werden von der Webanwendung, die die Kandidaten aus den Suchprotokollen hinzufügt, und vom Prozess des Jobs „Suggest Indexer" verwendet; |Fess| gibt die Optionen ``-Dfess.suggest.*`` der Webanwendung an diesen Prozess weiter.
+
 Weitere Verhaltensänderungen
 ----------------------------
 

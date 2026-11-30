@@ -84,6 +84,8 @@ CSVの内容
 "BadWord"
 "検索エンジン"
 
+ファイルは RFC 4180 の CSV として読み込まれ、ダウンロードしたファイルと同じ形式です。カンマ（ ``,`` ）や二重引用符（ ``"`` ）を含む値は、値全体を二重引用符で囲みます。値の中の二重引用符は 2 つ重ねて書きます（ ``"a""b"`` は ``a"b`` になります）。たとえば ``"検索,エンジン"`` は、カンマを含む 1 つの除外ワードとして登録されます。
+
 .. |image0| image:: ../../../resources/images/ja/15.10/admin/badword-1.png
 .. |image1| image:: ../../../resources/images/ja/15.10/admin/badword-2.png
 .. |image2| image:: ../../../resources/images/ja/15.10/admin/badword-3.png

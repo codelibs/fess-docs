@@ -46,6 +46,9 @@ Legen Sie Rolleninformationen für das Wort fest.
 Nur Benutzer mit der festgelegten Rolle können das Wort in den Vorschlägen sehen.
 Für Benutzerebene geben Sie {user}Benutzername an, für Rollenebene {role}Rollenname und für Gruppenebene {group}Gruppenname.
 
+.. note::
+   Die Berechtigungen eines zusätzlichen Worts dürfen keinen ``(deny)``-Eintrag enthalten, weil Vorschläge das Wort jedem Benutzer anbieten, der eine seiner Rollen hat, und es nicht vor einem bestimmten Benutzer verbergen können. Berechtigungen mit einem ``(deny)``-Eintrag werden auf dem Bildschirm und von der Admin-API abgelehnt; beim CSV-Upload wird die Zeile mit einer Warnung in ``fess.log`` übersprungen, und die anderen Zeilen werden registriert.
+
 Label
 :::::
 
@@ -106,7 +109,7 @@ Ab Zeile 2 beschreiben Sie die zusätzlichen Wörter.
 "fess","ふぇす","{role}role1","label1","100"
 
 .. note::
-   Geben Sie in der Spalte „Permissions" jeden Wert mit ``{role}``, ``{user}`` oder ``{group}`` an, etwa ``{role}role1`` (mehrere Werte durch Kommas trennen). Ein Wert ohne Präfix wie ``role1`` wird nicht als Rolle behandelt, und das Wort wird Benutzern mit dieser Rolle nicht vorgeschlagen.
+   Geben Sie in der Spalte „Permissions" jeden Wert mit ``{role}``, ``{user}`` oder ``{group}`` an, etwa ``{role}role1`` (mehrere Werte durch Kommas trennen). Ein Wert ohne Präfix wie ``role1`` wird nicht als Rolle behandelt, und das Wort wird Benutzern mit dieser Rolle nicht vorgeschlagen. Zeilen mit ``(deny)`` werden nicht registriert (siehe „Berechtigung" oben).
 
 
 .. |image0| image:: ../../../resources/images/de/15.10/admin/elevateword-1.png
