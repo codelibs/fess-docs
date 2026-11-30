@@ -696,7 +696,8 @@ Limitaciones
   Consulte :doc:`rank-fusion` para más detalles.
 - Si el proveedor de embedding no está disponible o se produce un error de búsqueda, |Fess|
   vuelve automáticamente a los resultados basados solo en palabras clave (la búsqueda en sí nunca
-  falla como resultado).
+  falla como resultado). En ese caso, los resultados se marcan como parciales y ``partial`` es
+  ``true`` en la respuesta de la API de búsqueda (consulte :doc:`rank-fusion`).
 - El control de acceso basado en roles y en el host virtual también se aplica a los resultados de
   la búsqueda semántica.
 

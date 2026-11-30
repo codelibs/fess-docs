@@ -238,17 +238,16 @@ la recherche suivante est de nouveau fusionnée côté moteur de recherche.
 
 Gardez les points suivants à l'esprit lorsque la fusion est effectuée côté moteur de recherche.
 
-- ``rank.fusion.timeout`` ne s'applique pas. L'embedding de la requête est calculé de manière
-  synchrone avant l'envoi de la requête de recherche : un fournisseur d'embedding lent ou qui ne
-  répond pas retarde donc la recherche jusqu'au délai d'expiration propre à ce fournisseur (par
-  exemple ``content_chunker.embedding.ollama.timeout``). Si le fournisseur effectue de nouvelles
-  tentatives, elles s'ajoutent à ce délai. Par exemple, le fournisseur intégré ``opensearch``
-  répète une attente de ``content_chunker.embedding.opensearch.timeout`` (``60000`` ms par
-  défaut) jusqu'à ``content_chunker.embedding.opensearch.retry.max`` (``3`` par défaut) fois :
-  un fournisseur qui ne répond pas peut donc retarder une recherche de 180 secondes par défaut,
-  plus les attentes entre les tentatives.
-- ``rank.fusion.window_size`` et ``rank.fusion.threads`` ne sont utilisés que lorsque |Fess|
-  effectue la fusion.
+- ``rank.fusion.timeout`` s'applique au temps que mettent les moteurs de recherche autres que le
+  moteur principal à construire leurs requêtes. Le moteur de recherche sémantique calcule
+  l'embedding de la requête en la construisant : un fournisseur d'embedding lent ou qui ne répond
+  pas ne retient donc la recherche que jusqu'à ``rank.fusion.timeout``. Un moteur qui n'a pas
+  construit sa requête dans ce délai, ou qui n'a pas pu la construire, est écarté de cette
+  recherche, et les résultats sont marqués comme partiels (et aussi comme délai dépassé lorsque le
+  temps lui a manqué).
+- ``rank.fusion.window_size`` n'est utilisé que lorsque |Fess| effectue la fusion. Lorsque la
+  fusion est effectuée côté moteur de recherche, le pool de threads de ``rank.fusion.threads``
+  sert à construire les requêtes des moteurs de recherche autres que le moteur principal.
 - Une recherche fusionnée peut paginer au plus ``rank.fusion.pagination_depth`` résultats, car
   le moteur de recherche ne fusionne que les ``rank.fusion.pagination_depth`` premiers résultats de
   chaque moteur, par shard. Le nombre de pages, le lien vers la page suivante et les numéros de
@@ -427,15 +426,17 @@ Temps de traitement
    sont attendus au plus ``rank.fusion.timeout`` millisecondes (par défaut ``10000``). Un moteur
    qui n'a pas répondu dans ce délai est écarté de cette recherche, et les résultats sont marqués
    comme partiels (délai dépassé). Le moteur principal est toujours attendu. Une valeur de ``0``
-   ou moins attend sans limite. Ce réglage ne s'applique pas lorsque la fusion est effectuée côté
-   moteur de recherche (voir :ref:`rank-fusion-engine`).
+   ou moins attend sans limite. Lorsque la fusion est effectuée côté moteur de recherche, ce
+   réglage s'applique au temps que mettent les moteurs de recherche autres que le moteur principal
+   à construire leurs requêtes (voir :ref:`rank-fusion-engine`).
 
 Comportement en cas d'échec d'un moteur de recherche
 ======================================================
 
 Lorsqu'un moteur de recherche échoue sur une exception, ses résultats sont traités comme vides :
 un avertissement WARN est consigné, puis la fusion se poursuit avec les seuls résultats des autres
-moteurs. La requête de recherche elle-même n'échoue pas.
+moteurs. La requête de recherche elle-même n'échoue pas, mais les résultats sont marqués comme
+partiels (``partial`` vaut ``true`` dans la réponse de l'API de recherche).
 
 Font toutefois exception les erreurs de syntaxe de requête (``InvalidQueryException``) et les
 dépassements de la limite de pagination (``ResultOffsetExceededException``) : celles-ci sont
@@ -445,8 +446,14 @@ n'est pas effectuée (où ``position de début × 2`` est supérieur ou égal à
 quelle en tant qu'erreur de la requête de recherche.
 
 Le moteur de recherche sémantique retourne des résultats vides lorsqu'il ne parvient pas à joindre
-le fournisseur d'embedding ou que le calcul des embeddings échoue. Là encore, aucune erreur n'est
-levée : seuls les résultats de la recherche par mots-clés sont retournés.
+le fournisseur d'embedding ou que le calcul des embeddings échoue (et, lorsque |Fess| effectue la
+fusion, également lorsque la requête de recherche vectorielle échoue). Là encore, aucune erreur
+n'est levée : seuls les résultats de la recherche par mots-clés sont retournés, et les résultats
+sont marqués comme partiels. Tant que le fournisseur d'embedding est jugé indisponible, le moteur
+de recherche sémantique consigne à chaque recherche un avertissement WARN sans
+trace de pile. Les recherches auxquelles la recherche sémantique ne s'applique pas d'emblée, par
+exemple lorsque la recherche sémantique est désactivée ou qu'il n'y a rien à convertir en
+embedding, ne sont pas marquées comme partielles.
 
 Dépannage
 =========

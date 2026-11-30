@@ -165,9 +165,9 @@ Los campos son los siguientes:
    * - ``page_numbers``
      - Array de números de página para mostrar en el paginador (cadenas de texto).
    * - ``partial``
-     - Si los resultados pueden ser parciales (bool). Siempre es ``true`` cuando ``timed_out`` o ``shard_failed`` es ``true``; también puede ser ``true`` sin que lo sea ninguno de los dos, por ejemplo cuando no se pudo ejecutar la búsqueda.
+     - Si los resultados pueden ser parciales (bool). Siempre es ``true`` cuando ``timed_out`` o ``shard_failed`` es ``true``; también puede ser ``true`` sin que lo sea ninguno de los dos, por ejemplo cuando no se pudo ejecutar la búsqueda o cuando no se pudo ejecutar la búsqueda semántica de una búsqueda híbrida (por ejemplo, porque no es posible conectarse al proveedor de embeddings; solo se devuelven los resultados de la búsqueda por palabras clave).
    * - ``timed_out``
-     - Si se agotó el tiempo de espera de la consulta (``query.timeout``) y el motor de búsqueda dejó de recopilar resultados (bool).
+     - Si se agotó el tiempo de espera de la consulta (``query.timeout``) y el motor de búsqueda dejó de recopilar resultados, o si la búsqueda semántica de una búsqueda híbrida no respondió dentro de ``rank.fusion.timeout`` y quedó excluida (bool).
    * - ``shard_failed``
      - Si fallaron uno o más shards (bool).
    * - ``search_query``

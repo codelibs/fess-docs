@@ -165,9 +165,9 @@ Die einzelnen Felder sind wie folgt beschrieben:
    * - ``page_numbers``
      - Array der im Pager angezeigten Seitennummern (Zeichenketten).
    * - ``partial``
-     - Gibt an, ob das Ergebnis unvollständig sein kann (bool). Immer ``true``, wenn ``timed_out`` oder ``shard_failed`` den Wert ``true`` hat; kann aber auch ``true`` sein, wenn keines von beiden zutrifft, zum Beispiel wenn die Suche nicht ausgeführt werden konnte.
+     - Gibt an, ob das Ergebnis unvollständig sein kann (bool). Immer ``true``, wenn ``timed_out`` oder ``shard_failed`` den Wert ``true`` hat; kann aber auch ``true`` sein, wenn keines von beiden zutrifft, zum Beispiel wenn die Suche nicht ausgeführt werden konnte oder wenn bei einer hybriden Suche die semantische Suche nicht ausgeführt werden konnte (etwa weil der Embedding-Anbieter nicht erreichbar ist; zurückgegeben werden dann nur die Ergebnisse der Schlüsselwortsuche).
    * - ``timed_out``
-     - Gibt an, ob das Such-Timeout (``query.timeout``) abgelaufen ist und die Suchmaschine das Sammeln von Treffern abgebrochen hat (bool).
+     - Gibt an, ob das Such-Timeout (``query.timeout``) abgelaufen ist und die Suchmaschine das Sammeln von Treffern abgebrochen hat oder ob bei einer hybriden Suche die semantische Suche nicht innerhalb von ``rank.fusion.timeout`` geantwortet hat und ausgelassen wurde (bool).
    * - ``shard_failed``
      - Gibt an, ob bei einem oder mehreren Shards ein Fehler aufgetreten ist (bool).
    * - ``search_query``

@@ -697,7 +697,8 @@ Einschränkungen
   Siehe :doc:`rank-fusion` für Details.
 - Ist der Embedding-Anbieter nicht erreichbar oder tritt ein Suchfehler auf, fällt |Fess|
   automatisch auf reine Schlüsselwortergebnisse zurück (die Suche selbst schlägt dadurch nie
-  fehl).
+  fehl). Die Ergebnisse werden dann als unvollständig gekennzeichnet, und ``partial`` ist in der
+  Antwort der Such-API ``true`` (siehe :doc:`rank-fusion`).
 - Die rollen- und virtual-host-basierte Zugriffskontrolle gilt auch für Ergebnisse der
   semantischen Suche.
 

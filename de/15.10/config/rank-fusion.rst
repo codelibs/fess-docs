@@ -234,17 +234,16 @@ die nächste Suche wird wieder von der Suchmaschine fusioniert.
 
 Beachten Sie Folgendes, wenn die Suchmaschine die Fusion durchführt.
 
-- ``rank.fusion.timeout`` gilt nicht. Das Embedding der Anfrage wird synchron berechnet, bevor die
-  Suchanfrage gesendet wird; ein langsamer oder nicht antwortender Embedding-Anbieter verzögert
-  die Suche daher bis zum Timeout des Anbieters selbst (zum Beispiel
-  ``content_chunker.embedding.ollama.timeout``). Wiederholt der Anbieter Anfragen, verlängern die
-  Wiederholungen diese Zeit. Der integrierte Anbieter ``opensearch`` wiederholt zum Beispiel
-  das Warten von ``content_chunker.embedding.opensearch.timeout`` (Standardwert ``60000`` ms) bis
-  zu ``content_chunker.embedding.opensearch.retry.max`` (Standardwert ``3``) Mal, sodass ein nicht
-  antwortender Anbieter eine Suche standardmäßig um 180 Sekunden plus die Wartezeiten zwischen
-  den Wiederholungen verzögern kann.
-- ``rank.fusion.window_size`` und ``rank.fusion.threads`` werden nur verwendet, wenn |Fess| die
-  Fusion durchführt.
+- ``rank.fusion.timeout`` gilt für die Zeit, die die anderen Sucher als der Hauptsucher zum
+  Aufbau ihrer Anfragen benötigen. Der semantische Sucher berechnet beim Aufbau seiner Anfrage das
+  Embedding der Anfrage; ein langsamer oder nicht antwortender Embedding-Anbieter hält die Suche
+  daher höchstens bis ``rank.fusion.timeout`` auf. Ein Sucher, der seine Anfrage bis dahin nicht
+  aufgebaut hat oder bei deren Aufbau fehlgeschlagen ist, wird bei dieser Suche ausgelassen, und
+  die Ergebnisse werden als unvollständig gekennzeichnet (bei Ablauf der Zeit zusätzlich als
+  Zeitüberschreitung).
+- ``rank.fusion.window_size`` wird nur verwendet, wenn |Fess| die Fusion durchführt. Führt die
+  Suchmaschine die Fusion durch, wird der Thread-Pool von ``rank.fusion.threads`` für den Aufbau
+  der Anfragen der anderen Sucher als des Hauptsuchers verwendet.
 - Eine fusionierte Suche kann höchstens ``rank.fusion.pagination_depth`` Ergebnisse durchblättern,
   weil die Suchmaschine nur die ersten ``rank.fusion.pagination_depth`` Ergebnisse jedes Suchers pro
   Shard fusioniert. Seitenanzahl, Link zur nächsten Seite und Seitennummern enden dort, und eine
@@ -422,15 +421,17 @@ Verarbeitungszeit
    ``rank.fusion.timeout`` Millisekunden (Standard ``10000``) gewartet. Ein Sucher, der bis dahin
    nicht geantwortet hat, wird bei dieser Suche ausgelassen, und die Ergebnisse werden als
    unvollständig (Zeitüberschreitung) gekennzeichnet. Auf den Hauptsucher wird stets gewartet.
-   Bei ``0`` oder kleiner wird ohne Begrenzung gewartet. Diese Einstellung gilt nicht, wenn die
-   Suchmaschine die Fusion durchführt (siehe :ref:`rank-fusion-engine`).
+   Bei ``0`` oder kleiner wird ohne Begrenzung gewartet. Führt die Suchmaschine die Fusion durch,
+   gilt diese Einstellung für die Zeit, die die anderen Sucher als der Hauptsucher zum Aufbau
+   ihrer Anfragen benötigen (siehe :ref:`rank-fusion-engine`).
 
 Verhalten bei Fehlern eines Suchers
 ===================================
 
 Schlägt einer der Sucher mit einer Ausnahme fehl, wird sein Ergebnis als leer behandelt; es wird
 eine WARN-Meldung protokolliert und die Fusion mit den Ergebnissen der übrigen Sucher
-fortgesetzt. Die Suchanfrage selbst schlägt dadurch nicht fehl.
+fortgesetzt. Die Suchanfrage selbst schlägt dadurch nicht fehl, die Ergebnisse werden jedoch als
+unvollständig gekennzeichnet (``partial`` ist in der Antwort der Such-API ``true``).
 
 Ausgenommen davon sind Syntaxfehler in der Anfrage (``InvalidQueryException``) und das
 Überschreiten der Paging-Obergrenze (``ResultOffsetExceededException``) — diese werden
@@ -440,8 +441,14 @@ eine im Hauptsucher aufgetretene Ausnahme unverändert als Fehler der Suchanfrag
 zurückgegeben.
 
 Kann der semantische Sucher den Embedding-Anbieter nicht erreichen oder schlägt die
-Embedding-Verarbeitung fehl, gibt er ein leeres Ergebnis zurück. Auch in diesem Fall tritt kein
-Fehler auf; zurückgegeben werden dann nur die Ergebnisse der Schlüsselwortsuche.
+Embedding-Verarbeitung fehl (führt |Fess| die Fusion durch, auch wenn die Anfrage der Vektorsuche
+fehlschlägt), gibt er ein leeres Ergebnis zurück. Auch in diesem Fall tritt kein Fehler auf;
+zurückgegeben werden dann nur die Ergebnisse der Schlüsselwortsuche, und die Ergebnisse werden
+als unvollständig gekennzeichnet. Solange der Embedding-Anbieter als nicht verfügbar gilt,
+protokolliert der semantische Sucher bei jeder Suche eine WARN-Meldung ohne
+Stacktrace. Suchen, auf die die semantische Suche von vornherein nicht angewendet wird, etwa weil
+die semantische Suche deaktiviert ist oder nichts einzubetten ist, werden nicht als unvollständig
+gekennzeichnet.
 
 Fehlersuche
 ===========

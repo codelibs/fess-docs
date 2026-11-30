@@ -703,7 +703,8 @@ Limitations
   Voir :doc:`rank-fusion` pour plus de détails.
 - Si le fournisseur d'embedding est inaccessible ou qu'une erreur de recherche survient, |Fess|
   bascule automatiquement vers des résultats basés uniquement sur les mots-clés (la recherche
-  elle-même n'échoue jamais de ce fait).
+  elle-même n'échoue jamais de ce fait). Les résultats sont alors marqués comme partiels, et
+  ``partial`` vaut ``true`` dans la réponse de l'API de recherche (voir :doc:`rank-fusion`).
 - Le contrôle d'accès basé sur les rôles et les hôtes virtuels s'applique également aux résultats
   de la recherche sémantique.
 

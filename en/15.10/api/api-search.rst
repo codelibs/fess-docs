@@ -165,9 +165,9 @@ Each field is described below.
    * - ``page_numbers``
      - Array of page numbers to display in the pager (strings).
    * - ``partial``
-     - Whether the result may be incomplete (bool). Always ``true`` when ``timed_out`` or ``shard_failed`` is ``true``; it can also be ``true`` when neither is, for example when the search could not be run.
+     - Whether the result may be incomplete (bool). Always ``true`` when ``timed_out`` or ``shard_failed`` is ``true``; it can also be ``true`` when neither is, for example when the search could not be run, or when the semantic search of a hybrid search could not be run (for example when the embedding provider cannot be reached; only the keyword search results are returned).
    * - ``timed_out``
-     - Whether the query timeout (``query.timeout``) elapsed and the search engine stopped collecting results (bool).
+     - Whether the query timeout (``query.timeout``) elapsed and the search engine stopped collecting results, or the semantic search of a hybrid search did not answer within ``rank.fusion.timeout`` and was left out (bool).
    * - ``shard_failed``
      - Whether one or more shards failed (bool).
    * - ``search_query``
