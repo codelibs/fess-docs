@@ -809,6 +809,23 @@ A theme that still links a removed file loses its styles, scripts or icons. That
 - For a theme published by the |Fess| project, install a build for 15.10 that carries Font Awesome 7 (``bin/fess-setup install theme <name>``, or "System" → "Theme" → "Install" with the newest version in the list). The version list also shows earlier 15.10 builds; they link the removed ``css/font-awesome.min.css`` and show no icons.
 - For a theme of your own, copy the libraries into the theme (for example under ``assets/vendor/``) and link them from ``index.html`` as ``{{themePath}}/assets/vendor/...``.
 
+.. _upgrade-1510-suggest-candidates:
+
+Suggest Candidates from Documents
+---------------------------------
+
+15.10 adds a run of adjacent nouns of a Japanese document (a compound word such as ``新型コロナ`` or ``健康診断``) to the suggest candidates, and no longer makes a candidate of a meaningless fragment: a word made only of the small tsu and the long vowel mark, a word without a letter or a digit, an inflected form of an adjective such as ``なかっ``, and, in a document whose language is ``ja`` or not set, a single ASCII letter or digit or a single hiragana or katakana. See :doc:`../admin/suggest-guide` for the details.
+
+Nothing has to be done at the upgrade. The suggest index made by 15.9 is used as it is until the Suggest Indexer job runs next (every day at 12:00 by default; it can also be started now from [System > Scheduler]). The job builds a new index with the new candidates and switches to it. The bad words and the elevate words are registered into the new index from their settings, as before, so they carry over. The suggest data does not need to be purged.
+
+To get the candidates of 15.9 back, add the following three options to ``FESS_JAVA_OPTS``, restart |Fess|, and run the Suggest Indexer job.
+
+::
+
+    -Dfess.suggest.compound.enabled=false -Dfess.suggest.fragment.filter.enabled=false -Dfess.suggest.fragment.inflection.enabled=false
+
+``fess.suggest.fragment.inflection.enabled`` does not depend on ``fess.suggest.fragment.filter.enabled``, so the inflected forms stay excluded unless it is set too. The options are used by the web application, which adds the candidates from the search logs, and by the process of the Suggest Indexer job; |Fess| passes the ``-Dfess.suggest.*`` options of the web application on to that process.
+
 Other Behavior Changes
 ----------------------
 

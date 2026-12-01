@@ -47,6 +47,9 @@ Roles to restrict suggesting.
 If roles are specified, suggest word is displayed in users which has roles.
 User-level: {user}username, Role-level: {role}rolename, Group-level: {group}groupname.
 
+.. note::
+   The permissions of an elevate word cannot have a ``(deny)`` entry, because suggest offers the word to every user who has one of its roles and cannot hide it from a given user. Permissions with a ``(deny)`` entry are refused on the screen and by the admin API; on a CSV upload, the row is skipped with a warning in ``fess.log``, and the other rows are registered.
+
 Label
 :::::
 
@@ -96,7 +99,7 @@ The content of downloaded/uploaded CSV file is 5 column.
     "fess","ふぇす","{role}role1","label1","100"
 
 .. note::
-   In the Permissions column, specify each value with one of ``{role}``, ``{user}`` and ``{group}``, such as ``{role}role1`` (separate multiple values with commas). A value without a prefix, such as ``role1``, is not treated as a role, and the word is not suggested to users who have that role.
+   In the Permissions column, specify each value with one of ``{role}``, ``{user}`` and ``{group}``, such as ``{role}role1`` (separate multiple values with commas). A value without a prefix, such as ``role1``, is not treated as a role, and the word is not suggested to users who have that role. A row with a ``(deny)`` entry is not registered (see Permissions above).
 
 
 

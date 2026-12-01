@@ -46,6 +46,9 @@ Configure la información de rol para la palabra.
 La sugerencia solo se mostrará a los usuarios que tengan el rol configurado.
 La especificación por usuario es {user}nombre_usuario, la especificación por rol es {role}nombre_rol, y la especificación por grupo es {group}nombre_grupo.
 
+.. note::
+   Los permisos de una palabra adicional no pueden tener una entrada ``(deny)``, porque las sugerencias ofrecen la palabra a todos los usuarios que tienen uno de sus roles y no pueden ocultarla a un usuario concreto. Los permisos con una entrada ``(deny)`` se rechazan en la pantalla y en la API de administración; al cargar un CSV, la fila se omite con una advertencia en ``fess.log`` y las demás filas se registran.
+
 Etiqueta
 ::::::::
 
@@ -106,7 +109,7 @@ Desde la segunda línea en adelante se describen las palabras adicionales.
 "fess","ふぇす","{role}role1","label1","100"
 
 .. note::
-   En la columna Permissions, especifique cada valor con ``{role}``, ``{user}`` o ``{group}``, como ``{role}role1`` (separe varios valores con comas). Un valor sin prefijo, como ``role1``, no se trata como un rol y la palabra no se sugiere a los usuarios que tienen ese rol.
+   En la columna Permissions, especifique cada valor con ``{role}``, ``{user}`` o ``{group}``, como ``{role}role1`` (separe varios valores con comas). Un valor sin prefijo, como ``role1``, no se trata como un rol y la palabra no se sugiere a los usuarios que tienen ese rol. Las filas que contienen ``(deny)`` no se registran (consulte "Permisos" más arriba).
 
 
 .. |image0| image:: ../../../resources/images/es/15.10/admin/elevateword-1.png

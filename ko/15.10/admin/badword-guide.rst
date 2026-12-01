@@ -84,6 +84,8 @@ CSV 내용
 "BadWord"
 "검색엔진"
 
+파일은 RFC 4180 CSV로 읽히며, 다운로드한 파일과 같은 형식입니다. 쉼표( ``,`` )나 큰따옴표( ``"`` )를 포함하는 값은 값 전체를 큰따옴표로 묶습니다. 값 안의 큰따옴표는 두 번 겹쳐 씁니다( ``"a""b"`` 는 ``a"b`` 가 됩니다). 예를 들어 ``"search,engine"`` 은 쉼표를 포함하는 하나의 제외 단어로 등록됩니다.
+
 .. |image0| image:: ../../../resources/images/ko/15.10/admin/badword-1.png
 .. |image1| image:: ../../../resources/images/ko/15.10/admin/badword-2.png
 .. |image2| image:: ../../../resources/images/ko/15.10/admin/badword-3.png

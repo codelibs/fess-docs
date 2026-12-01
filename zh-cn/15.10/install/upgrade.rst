@@ -776,6 +776,23 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 - 对于 |Fess| 项目发布的主题，请安装包含 Font Awesome 7 的 15.10 版构建（ ``bin/fess-setup install theme <name>`` ，或在「系统」→「主题」→「安装」中选择列表里最新的版本）。版本列表中也会显示较早的 15.10 构建，它们链接的是已删除的 ``css/font-awesome.min.css`` ，不会显示图标。
 - 对于自己的主题，请将这些库复制到主题内（例如 ``assets/vendor/`` 下），并在 ``index.html`` 中以 ``{{themePath}}/assets/vendor/...`` 的形式链接。
 
+.. _upgrade-1510-suggest-candidates:
+
+从文档生成的建议候选词
+----------------------
+
+15.10 会将日语文档中相邻名词的连续序列（复合词，例如 ``新型コロナ`` 或 ``健康診断``）添加到建议候选词中，并且不再将无意义的片段作为候选词：仅由促音和长音符号组成的词、不含字母或数字的词、``なかっ`` 这样的形容词活用形，以及在语言为 ``ja`` 或未设置的文档中的单个 ASCII 字母或数字、单个平假名或片假名。详情请参见 :doc:`../admin/suggest-guide`。
+
+升级时无需任何操作。15.9 创建的建议索引会原样使用，直到下一次运行「Suggest Indexer」作业（默认每天 12:00 运行；也可以从 [系统 > 调度器] 立即启动）。该作业会使用新的候选词构建新索引并切换到新索引。排除词汇和追加词汇会像以前一样根据各自的配置注册到新索引中，因此会被保留。无需清除建议数据。
+
+要恢复 15.9 的候选词，请将以下三个选项添加到 ``FESS_JAVA_OPTS``，重启 |Fess|，然后运行「Suggest Indexer」作业。
+
+::
+
+    -Dfess.suggest.compound.enabled=false -Dfess.suggest.fragment.filter.enabled=false -Dfess.suggest.fragment.inflection.enabled=false
+
+``fess.suggest.fragment.inflection.enabled`` 不依赖于 ``fess.suggest.fragment.filter.enabled``，因此如果不同时设置它，形容词活用形仍会被排除。这些选项由添加搜索日志候选词的 Web 应用程序和「Suggest Indexer」作业的进程使用；|Fess| 会将 Web 应用程序的 ``-Dfess.suggest.*`` 选项传递给该进程。
+
 其他行为变更
 ------------
 

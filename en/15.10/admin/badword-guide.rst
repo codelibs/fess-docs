@@ -64,6 +64,8 @@ CSV File
 
 The content of downloaded/uploaded CSV file is 1 column, and contains only a word.
 
+The file is read as RFC 4180 CSV, in the same format as a downloaded file. Enclose a value that has a comma (``,``) or a double quote (``"``) in double quotes, and write a double quote in a value twice (``"a""b"`` is ``a"b``). For example, ``"search,engine"`` is registered as one bad word that has a comma.
+
 
 .. |image0| image:: ../../../resources/images/en/15.10/admin/badword-1.png
 .. |image1| image:: ../../../resources/images/en/15.10/admin/badword-2.png
