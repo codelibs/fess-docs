@@ -110,9 +110,6 @@ Currently Supported Versions
    * - 15.1.x
      - 2027-01-01
      - 🟢 Supported
-   * - 15.0.x
-     - 2026-12-01
-     - 🟢 Supported
 .. GENERATED-END: supported-versions
 
 End-of-Life Versions
@@ -124,6 +121,8 @@ End-of-Life Versions
 
    * - Fess
      - EOL Date
+   * - 15.0.x
+     - 2026-12-01
    * - 14.19.x
      - 2026-08-01
    * - 14.18.x
