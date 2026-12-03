@@ -314,6 +314,9 @@ Cœur
   * - api.search.export.rate.limit.per.minute
     - Nombre maximum d'exportations de résultats de recherche par minute pour chaque utilisateur (chaque IP cliente pour un invité). 0 ou moins désactive la limite.
     - ``10``
+  * - api.search.similar
+    - [Experimental] Indique si l'API des documents similaires (/api/v2/documents/{docId}/similar) est activée.
+    - ``false``
   * - api.search.similar.rate.limit.per.minute
     - Nombre maximum de requêtes de documents similaires (/api/v2/documents/{docId}/similar) par minute pour chaque utilisateur (chaque IP cliente pour un invité). 0 ou moins désactive la limite.
     - ``30``
@@ -1432,13 +1435,13 @@ Index
     - Nombre de threads pour le rank fusion.
     - ``-1``
   * - rank.fusion.timeout
-    - Durée maximale (millisecondes) d'attente des searchers autres que le searcher principal lorsque Fess fusionne lui-même leurs résultats (rank.fusion.engine.enabled=false). Un searcher qui n'a pas répondu d'ici là est exclu de cette recherche, et les résultats sont marqués comme partiels et expirés. Le searcher principal est toujours attendu. 0 ou moins attend sans limite.
+    - Durée maximale (millisecondes) d'attente des searchers autres que le searcher principal : de leurs résultats lorsque Fess les fusionne lui-même (rank.fusion.engine.enabled=false), et de leurs requêtes, comme l'embedding de la requête sémantique, lorsque le moteur de recherche les fusionne. Un searcher qui n'a pas répondu d'ici là est exclu de cette recherche, et les résultats sont marqués comme partiels et expirés. Le searcher principal est toujours attendu. 0 ou moins attend sans limite.
     - ``10000``
   * - rank.fusion.score_field
     - Champ de score pour le rank fusion.
     - ``rf_score``
   * - rank.fusion.engine.enabled
-    - Indique si le moteur de recherche effectue le rank fusion. Si true, les searchers pouvant y participer apportent leurs requêtes à une seule requête, de sorte que les facettes et le nombre total de hits décrivent l'ensemble de résultats fusionné. Si false, Fess fusionne lui-même les résultats des searchers.
+    - [Experimental] Indique si le moteur de recherche effectue le rank fusion. Si true, les searchers pouvant y participer apportent leurs requêtes à une seule requête, de sorte que les facettes et le nombre total de hits décrivent l'ensemble de résultats fusionné. Si false, Fess fusionne lui-même les résultats des searchers.
     - ``false``
   * - rank.fusion.combination.technique
     - Manière dont le moteur de recherche combine les scores fusionnés : rrf, arithmetic_mean, geometric_mean ou harmonic_mean.
@@ -1522,7 +1525,7 @@ Index
     - Nombre maximum d'entrées de l'historique de recherche retournées par utilisateur.
     - ``10``
   * - user.tag.enabled
-    - Indique si les utilisateurs connectés peuvent poser des tags sur les documents. Chaque tag appartient à l'utilisateur qui l'a créé.
+    - [Experimental] Indique si les utilisateurs connectés peuvent poser des tags sur les documents. Chaque tag appartient à l'utilisateur qui l'a créé.
     - ``false``
   * - user.tag.name.max.length
     - Longueur maximale d'un nom de tag, en points de code.
@@ -2498,7 +2501,7 @@ Web
     - Intervalle entre les pings keep-alive SSE émis par /api/v2/chat/stream. Le ping est une ligne de commentaire uniquement (": keepalive\\n\\n") qui n'affecte pas le flux d'événements mais contourne les intermédiaires (le proxy_read_timeout par défaut de nginx est de 60s) qui coupent les connexions inactives pendant les longues phases LLM. Définissez <=0 pour désactiver. Unité : millisecondes.
     - ``15000``
   * - passkey.enabled
-    - Connexion par clé d'accès (WebAuthn) pour les utilisateurs locaux. La fonctionnalité est désactivée par défaut. Elle reste aussi désactivée lorsqu'elle est activée mais que passkey.rp.id ou passkey.origins est vide (un avertissement est écrit une seule fois) ; la partie de confiance doit donc être nommée explicitement.
+    - [Experimental] Connexion par clé d'accès (WebAuthn) pour les utilisateurs locaux. La fonctionnalité est désactivée par défaut. Elle reste aussi désactivée lorsqu'elle est activée mais que passkey.rp.id ou passkey.origins est vide (un avertissement est écrit une seule fois) ; la partie de confiance doit donc être nommée explicitement.
     - ``false``
   * - passkey.rp.id
     - ID de la partie de confiance : le domaine enregistrable auquel les clés d'accès sont liées, par exemple example.com. Une clé d'accès ne fonctionne que sur cet hôte et ses sous-domaines, et ne peut pas être déplacée vers un autre ID par la suite.

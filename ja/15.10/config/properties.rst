@@ -314,6 +314,9 @@ one, fill in ``properties.po`` beside this file.
   * - api.search.export.rate.limit.per.minute
     - ユーザーごと（ゲストの場合はクライアントIPごと）の、1分あたりの検索結果エクスポートの最大数。0以下の場合は制限を無効にします。
     - ``10``
+  * - api.search.similar
+    - [Experimental] 類似ドキュメントAPI（/api/v2/documents/{docId}/similar）を有効にするかどうか。
+    - ``false``
   * - api.search.similar.rate.limit.per.minute
     - ユーザーごと（ゲストの場合はクライアントIPごと）の、1分あたりの類似ドキュメントリクエスト（/api/v2/documents/{docId}/similar）の最大数。0以下の場合は制限を無効にします。
     - ``30``
@@ -1432,13 +1435,13 @@ one, fill in ``properties.po`` beside this file.
     - ランクフュージョンのスレッド数。
     - ``-1``
   * - rank.fusion.timeout
-    - Fessが結果を自分で融合する場合（rank.fusion.engine.enabled=false）に、メイン以外のサーチャーを待機する最大時間（ミリ秒）。それまでに応答しなかったサーチャーはその検索から除外され、結果は部分的かつタイムアウトとしてマークされます。メインのサーチャーは常に待機されます。0以下の場合は制限なしで待機します。
+    - メイン以外のサーチャーを待機する最大時間（ミリ秒）。Fessが結果を自分で融合する場合（rank.fusion.engine.enabled=false）はその結果を、検索エンジンが融合する場合はセマンティッククエリの埋め込みなどのクエリを待ちます。それまでに応答しなかったサーチャーはその検索から除外され、結果は部分的かつタイムアウトとしてマークされます。メインのサーチャーは常に待機されます。0以下の場合は制限なしで待機します。
     - ``10000``
   * - rank.fusion.score_field
     - ランクフュージョンのスコアフィールド。
     - ``rf_score``
   * - rank.fusion.engine.enabled
-    - 検索エンジンがランクフュージョンを行うかどうか。trueの場合、参加できるサーチャーが単一のリクエストにクエリを提供するため、ファセットと総ヒット数は融合後の結果セットを表します。falseの場合、Fessがサーチャーの結果を自分で融合します。
+    - [Experimental] 検索エンジンがランクフュージョンを行うかどうか。trueの場合、参加できるサーチャーが単一のリクエストにクエリを提供するため、ファセットと総ヒット数は融合後の結果セットを表します。falseの場合、Fessがサーチャーの結果を自分で融合します。
     - ``false``
   * - rank.fusion.combination.technique
     - 検索エンジンが融合したスコアを結合する方法: rrf、arithmetic_mean、geometric_mean、harmonic_meanのいずれか。
@@ -1522,7 +1525,7 @@ one, fill in ``properties.po`` beside this file.
     - ユーザーごとに返される検索履歴エントリの最大数。
     - ``10``
   * - user.tag.enabled
-    - ログイン中のユーザーがドキュメントにタグを付けられるかどうか。各タグは作成したユーザーに属します。
+    - [Experimental] ログイン中のユーザーがドキュメントにタグを付けられるかどうか。各タグは作成したユーザーに属します。
     - ``false``
   * - user.tag.name.max.length
     - タグ名の最大長（コードポイント単位）。
@@ -2498,7 +2501,7 @@ Web
     - /api/v2/chat/streamが送信するSSEキープアライブpingの間隔。pingはコメントのみの行（": keepalive\\n\\n"）で、イベントストリームには影響しませんが、長いLLMフェーズの間にアイドル接続を切断する中間装置（nginxのデフォルトのproxy_read_timeoutは60s）を回避します。<=0を設定すると無効になります。単位: ミリ秒。
     - ``15000``
   * - passkey.enabled
-    - ローカルユーザー向けのパスキー（WebAuthn）ログイン。既定では無効です。有効にしても passkey.rp.id または passkey.origins が空の場合は無効のままです（警告を 1 回ログに出力します）。リライングパーティーは明示的に指定する必要があります。
+    - [Experimental] ローカルユーザー向けのパスキー（WebAuthn）ログイン。既定では無効です。有効にしても passkey.rp.id または passkey.origins が空の場合は無効のままです（警告を 1 回ログに出力します）。リライングパーティーは明示的に指定する必要があります。
     - ``false``
   * - passkey.rp.id
     - リライングパーティー ID: パスキーを結びつける登録可能なドメイン（例: example.com）。パスキーはこのホストとそのサブドメインでだけ使え、後から別の ID に移すことはできません。

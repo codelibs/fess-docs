@@ -682,7 +682,7 @@ Docker 版::
      - ``esreq``
      - 「OpenSearchへのリクエスト」画面（ ``/admin/sereq/`` ）のヘルプアイコンが、存在しない ``sereq-guide.html`` を開きます。この画面のガイドの名前である ``esreq`` にしてください。
 
-15.10 は ``fess_config.properties`` に次のキーも追加します: ``api.search.similar.rate.limit.per.minute`` 、 ``authentication.local.username.policy`` 、 ``crawler.progress.interval`` 、 ``crawler.metadata.content.image.includes`` 、 ``passkey.enabled`` 、 ``passkey.origins`` 、 ``passkey.rp.id`` 、 ``passkey.rp.name`` 、 ``password.changed.check.interval`` 、 ``query.boost.fuzzy.cjk.enabled`` 、 ``query.boost.fuzzy.digit.enabled`` 、 ``search.result.link.schemes`` 。15.9 から引き継いだファイルにはこれらがないため、15.10 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、 ``fess.log`` へ警告を出力します。設定で使われないキー（たとえばパスキーが無効のときの ``passkey.rp.id`` 、 ``passkey.origins`` 、 ``passkey.rp.name`` ）は警告を出力しません。動作に問題はありません。警告を止めるには、15.10 のファイルからキーを追加してください。
+15.10 は ``fess_config.properties`` に次のキーも追加します: ``api.search.similar`` 、 ``api.search.similar.rate.limit.per.minute`` 、 ``authentication.local.username.policy`` 、 ``crawler.progress.interval`` 、 ``crawler.metadata.content.image.includes`` 、 ``passkey.enabled`` 、 ``passkey.origins`` 、 ``passkey.rp.id`` 、 ``passkey.rp.name`` 、 ``password.changed.check.interval`` 、 ``query.boost.fuzzy.cjk.enabled`` 、 ``query.boost.fuzzy.digit.enabled`` 、 ``search.result.link.schemes`` 。15.9 から引き継いだファイルにはこれらがないため、15.10 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、 ``fess.log`` へ警告を出力します。設定で使われないキー（たとえばパスキーが無効のときの ``passkey.rp.id`` 、 ``passkey.origins`` 、 ``passkey.rp.name`` ）は警告を出力しません。動作に問題はありません。警告を止めるには、15.10 のファイルからキーを追加してください。
 
 .. _upgrade-1510-failure-url:
 
@@ -840,6 +840,15 @@ robots.txt の Request-rate と Visit-time
 - ユーザー管理画面のフォームのロールの選択肢には、すべてのロールが表示されます。15.9 までは、最初の 1,000 件のロールだけが表示されていました。
 - アクセストークンの管理画面は、トークンの値ではなく固定長のマスクを表示します。値は、読み取るのではなく画面からコピーしてください。
 
+.. _upgrade-1510-experimental:
+
+Experimental の機能
+---------------------
+
+15.10 から、一部の機能を Experimental と表示します（ :doc:`../config/experimental-features` ）。対象は、パスキー（WebAuthn）ログイン、OpenSearch セッションストア、類似ドキュメント API、ユーザータグ、検索エンジン側でのランクフュージョン、セマンティック検索です。
+
+ユーザータグ、検索エンジン側でのランクフュージョン、セマンティック検索は以前のバージョンから提供している機能ですが、Experimental の指定そのものによる動作や設定の変更はありません。コンテンツチャンク機能と AI検索モードは対象外です。有効にしている Experimental の機能は、起動時に ``fess.log`` へ警告を出力します。
+
 .. _upgrade-1510-new-api:
 
 15.10 で追加された API
@@ -847,7 +856,7 @@ robots.txt の Request-rate と Visit-time
 
 15.10 は次の API を追加しました。OpenAPI の変更は追加のみで、既存のクライアントは変更なしで動作します。
 
-- ``GET /api/v2/documents/{docId}/similar``: 内容が同じドキュメントを一覧します（:doc:`../api/api-similar`）。呼び出しは ``api.search.similar.rate.limit.per.minute``\ （既定は ``30``）で制限されます。
+- ``GET /api/v2/documents/{docId}/similar``: 内容が同じドキュメントを一覧します（:doc:`../api/api-similar`）。呼び出しは ``api.search.similar.rate.limit.per.minute``\ （既定は ``30``）で制限されます。 ``api.search.similar=true`` を設定した場合に利用できます（既定は無効）。有効かどうかは ``GET /api/v2/ui/config`` の ``features.similar_documents`` で確認できます。
 - ``GET /api/v2/ui/config`` の ``theme_settings``: 管理画面「システム」→「全般」の「テーマ設定」の内容です（:doc:`../api/api-uiconfig`）。
 - ``GET /api/admin/crawlinginfo/progress``: 実行中のクロールの設定ごとの進捗です（:doc:`../api/admin/api-admin-crawlinginfo`）。
 - ``/api/admin/failureurl`` の ``mime_type``・``http_status_code``・``content_length``: 失敗した URL の応答の情報です（:doc:`../api/admin/api-admin-failureurl`）。

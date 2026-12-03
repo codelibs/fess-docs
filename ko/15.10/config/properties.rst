@@ -314,6 +314,9 @@ one, fill in ``properties.po`` beside this file.
   * - api.search.export.rate.limit.per.minute
     - 사용자별(게스트는 클라이언트 IP별) 1분당 검색 결과 내보내기의 최대 횟수입니다. 0 이하이면 제한이 비활성화됩니다.
     - ``10``
+  * - api.search.similar
+    - [Experimental] 유사 문서 API(/api/v2/documents/{docId}/similar)를 활성화할지 여부입니다.
+    - ``false``
   * - api.search.similar.rate.limit.per.minute
     - 사용자별(게스트는 클라이언트 IP별) 1분당 유사 문서 요청(/api/v2/documents/{docId}/similar)의 최대 횟수입니다. 0 이하이면 제한이 비활성화됩니다.
     - ``30``
@@ -1432,13 +1435,13 @@ one, fill in ``properties.po`` beside this file.
     - Rank Fusion의 스레드 수.
     - ``-1``
   * - rank.fusion.timeout
-    - Fess가 검색기의 결과를 직접 융합할 때(rank.fusion.engine.enabled=false) 메인 검색기 이외의 검색기를 기다리는 최대 시간(밀리초)입니다. 그때까지 응답하지 않은 검색기는 해당 검색에서 제외되며, 결과에는 부분 결과이며 타임아웃되었다는 표시가 붙습니다. 메인 검색기는 항상 기다립니다. 0 이하이면 제한 없이 기다립니다.
+    - 메인 검색기 이외의 검색기를 기다리는 최대 시간(밀리초)입니다. Fess가 결과를 직접 융합할 때(rank.fusion.engine.enabled=false)는 그 결과를, 검색 엔진이 융합할 때는 시맨틱 쿼리의 임베딩과 같은 쿼리를 기다립니다. 그때까지 응답하지 않은 검색기는 해당 검색에서 제외되며, 결과에는 부분 결과이며 타임아웃되었다는 표시가 붙습니다. 메인 검색기는 항상 기다립니다. 0 이하이면 제한 없이 기다립니다.
     - ``10000``
   * - rank.fusion.score_field
     - Rank Fusion의 스코어 필드.
     - ``rf_score``
   * - rank.fusion.engine.enabled
-    - 검색 엔진이 Rank Fusion을 수행할지 여부입니다. true이면 참여할 수 있는 검색기가 자신의 쿼리를 하나의 요청에 제공하므로 패싯과 총 히트 건수는 융합된 결과 집합을 나타냅니다. false이면 Fess가 검색기의 결과를 직접 융합합니다.
+    - [Experimental] 검색 엔진이 Rank Fusion을 수행할지 여부입니다. true이면 참여할 수 있는 검색기가 자신의 쿼리를 하나의 요청에 제공하므로 패싯과 총 히트 건수는 융합된 결과 집합을 나타냅니다. false이면 Fess가 검색기의 결과를 직접 융합합니다.
     - ``false``
   * - rank.fusion.combination.technique
     - 검색 엔진이 융합된 스코어를 결합하는 방식: rrf, arithmetic_mean, geometric_mean 또는 harmonic_mean.
@@ -1522,7 +1525,7 @@ one, fill in ``properties.po`` beside this file.
     - 사용자별로 반환하는 검색 이력 항목의 최대 수.
     - ``10``
   * - user.tag.enabled
-    - 로그인한 사용자가 문서에 태그를 지정할 수 있는지 여부입니다. 각 태그는 만든 사용자에게 속합니다.
+    - [Experimental] 로그인한 사용자가 문서에 태그를 지정할 수 있는지 여부입니다. 각 태그는 만든 사용자에게 속합니다.
     - ``false``
   * - user.tag.name.max.length
     - 태그 이름의 최대 길이(코드 포인트 단위).
@@ -2498,7 +2501,7 @@ one, fill in ``properties.po`` beside this file.
     - /api/v2/chat/stream 이 내보내는 SSE keep-alive ping의 간격입니다. ping은 주석만 있는 행(": keepalive\\n\\n")으로 이벤트 스트림에 영향을 주지 않으며, 긴 LLM 단계 동안 유휴 연결을 끊는 중간 장치(nginx의 기본 proxy_read_timeout은 60s)를 무력화합니다. 비활성화하려면 <=0으로 설정하십시오. 단위: 밀리초.
     - ``15000``
   * - passkey.enabled
-    - 로컬 사용자의 패스키(WebAuthn) 로그인. 기본적으로 꺼져 있습니다. 활성화해도 passkey.rp.id 또는 passkey.origins가 비어 있으면 꺼진 채로 유지되므로(경고가 한 번 출력됩니다) 신뢰 당사자를 명시적으로 지정해야 합니다.
+    - [Experimental] 로컬 사용자의 패스키(WebAuthn) 로그인. 기본적으로 꺼져 있습니다. 활성화해도 passkey.rp.id 또는 passkey.origins가 비어 있으면 꺼진 채로 유지되므로(경고가 한 번 출력됩니다) 신뢰 당사자를 명시적으로 지정해야 합니다.
     - ``false``
   * - passkey.rp.id
     - 신뢰 당사자(Relying Party) ID: 패스키가 연결되는 등록 가능한 도메인(예: example.com). 패스키는 이 호스트와 그 하위 도메인에서만 동작하며, 나중에 다른 ID로 옮길 수 없습니다.

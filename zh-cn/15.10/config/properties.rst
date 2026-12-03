@@ -314,6 +314,9 @@ one, fill in ``properties.po`` beside this file.
   * - api.search.export.rate.limit.per.minute
     - 每个用户每分钟的搜索结果导出最大次数（访客按每个客户端 IP 计算）。0 或更小的值表示禁用该限制。
     - ``10``
+  * - api.search.similar
+    - [Experimental] 是否启用相似文档 API（/api/v2/documents/{docId}/similar）。
+    - ``false``
   * - api.search.similar.rate.limit.per.minute
     - 每个用户每分钟的相似文档请求（/api/v2/documents/{docId}/similar）最大次数（访客按每个客户端 IP 计算）。0 或更小的值表示禁用该限制。
     - ``30``
@@ -1432,13 +1435,13 @@ one, fill in ``properties.po`` beside this file.
     - Rank Fusion 的线程数。
     - ``-1``
   * - rank.fusion.timeout
-    - 当 Fess 自行融合各搜索器的结果（rank.fusion.engine.enabled=false）时，等待主搜索器以外的搜索器的最长时间（毫秒）。到那时仍未应答的搜索器将被排除在该次搜索之外，并且结果会被标记为部分结果和已超时。始终会等待主搜索器。0 或更小的值表示无限期等待。
+    - 等待主搜索器以外的搜索器的最长时间（毫秒）：当 Fess 自行融合结果时（rank.fusion.engine.enabled=false）等待它们的结果；当由搜索引擎融合时，等待它们的查询（例如语义查询的嵌入）。到那时仍未应答的搜索器将被排除在该次搜索之外，并且结果会被标记为部分结果和已超时。始终会等待主搜索器。0 或更小的值表示无限期等待。
     - ``10000``
   * - rank.fusion.score_field
     - Rank Fusion 的分数字段。
     - ``rf_score``
   * - rank.fusion.engine.enabled
-    - 是否由搜索引擎执行 Rank Fusion。为 true 时，能够参与的搜索器会把各自的查询合并到同一个请求中，因此分面和总命中数描述的是融合后的结果集。为 false 时，由 Fess 自行融合各搜索器的结果。
+    - [Experimental] 是否由搜索引擎执行 Rank Fusion。为 true 时，能够参与的搜索器会把各自的查询合并到同一个请求中，因此分面和总命中数描述的是融合后的结果集。为 false 时，由 Fess 自行融合各搜索器的结果。
     - ``false``
   * - rank.fusion.combination.technique
     - 搜索引擎组合融合分数的方式：rrf、arithmetic_mean、geometric_mean 或 harmonic_mean。
@@ -1522,7 +1525,7 @@ one, fill in ``properties.po`` beside this file.
     - 每个用户返回的搜索历史条目的最大数量。
     - ``10``
   * - user.tag.enabled
-    - 已登录用户是否可以为文档添加用户标签。每个用户标签属于创建它的用户。
+    - [Experimental] 已登录用户是否可以为文档添加用户标签。每个用户标签属于创建它的用户。
     - ``false``
   * - user.tag.name.max.length
     - 用户标签名称的最大长度（以码点计）。
@@ -2498,7 +2501,7 @@ Web
     - /api/v2/chat/stream 发出的 SSE keep-alive ping 的间隔。该 ping 是仅含注释的一行（": keepalive\\n\\n"），不会影响事件流，但能够规避在长时间的 LLM 阶段断开空闲连接的中间设备（nginx 默认的 proxy_read_timeout 为 60s）。设置为 <=0 表示禁用。单位：毫秒。
     - ``15000``
   * - passkey.enabled
-    - 本地用户的通行密钥（WebAuthn）登录。该功能默认关闭。即使已启用，只要 passkey.rp.id 或 passkey.origins 为空，它仍保持关闭（会输出一次警告），因此必须明确指定依赖方。
+    - [Experimental] 本地用户的通行密钥（WebAuthn）登录。该功能默认关闭。即使已启用，只要 passkey.rp.id 或 passkey.origins 为空，它仍保持关闭（会输出一次警告），因此必须明确指定依赖方。
     - ``false``
   * - passkey.rp.id
     - 依赖方 ID：通行密钥所绑定的可注册域名，例如 example.com。通行密钥只能在该主机及其子域名上使用，之后无法转移到其他 ID。

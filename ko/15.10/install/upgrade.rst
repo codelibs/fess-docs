@@ -700,7 +700,7 @@ Docker 버전::
      - ``esreq``
      - "OpenSearch에 요청" 화면(``/admin/sereq/``)의 도움말 아이콘이 존재하지 않는 ``sereq-guide.html`` 을 엽니다. 이 화면의 가이드 이름인 ``esreq`` 를 사용하십시오.
 
-15.10은 ``fess_config.properties`` 에 다음 키도 추가합니다: ``api.search.similar.rate.limit.per.minute`` , ``authentication.local.username.policy`` , ``crawler.progress.interval`` , ``crawler.metadata.content.image.includes`` , ``passkey.enabled`` , ``passkey.origins`` , ``passkey.rp.id`` , ``passkey.rp.name`` , ``password.changed.check.interval`` , ``query.boost.fuzzy.cjk.enabled`` , ``query.boost.fuzzy.digit.enabled`` , ``search.result.link.schemes`` . 15.9에서 이어받은 파일에는 이 키들이 없으므로 15.10은 각 키에 대해 기본 제공 값을 사용하고 키마다 한 번씩 ``fess.log`` 에 경고를 출력합니다. 동작에는 문제가 없습니다. 경고를 없애려면 15.10 파일의 키를 추가하십시오.
+15.10은 ``fess_config.properties`` 에 다음 키도 추가합니다: ``api.search.similar`` , ``api.search.similar.rate.limit.per.minute`` , ``authentication.local.username.policy`` , ``crawler.progress.interval`` , ``crawler.metadata.content.image.includes`` , ``passkey.enabled`` , ``passkey.origins`` , ``passkey.rp.id`` , ``passkey.rp.name`` , ``password.changed.check.interval`` , ``query.boost.fuzzy.cjk.enabled`` , ``query.boost.fuzzy.digit.enabled`` , ``search.result.link.schemes`` . 15.9에서 이어받은 파일에는 이 키들이 없으므로 15.10은 각 키에 대해 기본 제공 값을 사용하고 키마다 한 번씩 ``fess.log`` 에 경고를 출력합니다. 동작에는 문제가 없습니다. 경고를 없애려면 15.10 파일의 키를 추가하십시오.
 
 .. _upgrade-1510-failure-url:
 
@@ -858,6 +858,15 @@ URL의 스킴이 목록에 없는 검색 결과는 링크가 되지 않습니다
 - 사용자 관리 화면의 사용자 폼에 있는 역할 선택지에는 모든 역할이 표시됩니다. 15.9까지는 처음 1,000개의 역할만 표시되었습니다.
 - 액세스 토큰의 관리 화면은 토큰 값 대신 고정 길이의 마스크를 표시합니다. 값은 읽지 말고 페이지에서 복사하십시오.
 
+.. _upgrade-1510-experimental:
+
+Experimental(실험적) 기능
+---------------------------
+
+15.10부터 일부 기능을 Experimental 로 표시합니다( :doc:`../config/experimental-features` 참조). 대상은 패스키(WebAuthn) 로그인, OpenSearch 세션 저장소, 유사 문서 API, 사용자 태그, 검색 엔진 측에서의 Rank Fusion, 시맨틱 검색입니다.
+
+사용자 태그, 검색 엔진 측에서의 Rank Fusion, 시맨틱 검색은 이전 버전부터 제공해 온 기능이지만, Experimental 지정 자체로 동작이나 설정이 바뀌지는 않습니다. 콘텐츠 청킹과 AI 검색 모드는 대상이 아닙니다. 활성화한 Experimental 기능은 시작할 때 ``fess.log`` 에 경고를 출력합니다.
+
 .. _upgrade-1510-new-api:
 
 15.10에서 추가된 API
@@ -865,7 +874,7 @@ URL의 스킴이 목록에 없는 검색 결과는 링크가 되지 않습니다
 
 15.10은 다음 API를 추가했습니다. OpenAPI 변경은 추가뿐이므로 기존 클라이언트는 변경 없이 동작합니다.
 
-- ``GET /api/v2/documents/{docId}/similar``: 내용이 같은 문서를 나열합니다(:doc:`../api/api-similar`). 호출은 ``api.search.similar.rate.limit.per.minute`` (기본값 ``30``)로 제한됩니다.
+- ``GET /api/v2/documents/{docId}/similar``: 내용이 같은 문서를 나열합니다(:doc:`../api/api-similar`). 호출은 ``api.search.similar.rate.limit.per.minute`` (기본값 ``30``)로 제한됩니다. ``api.search.similar=true`` 를 설정한 경우에 사용할 수 있습니다(기본값은 비활성). 활성화 여부는 ``GET /api/v2/ui/config`` 의 ``features.similar_documents`` 로 확인할 수 있습니다.
 - ``GET /api/v2/ui/config`` 의 ``theme_settings``: 관리 화면 "시스템" → "일반"의 "테마 설정" 내용입니다(:doc:`../api/api-uiconfig`).
 - ``GET /api/admin/crawlinginfo/progress``: 실행 중인 크롤 설정별 진행 상황입니다(:doc:`../api/admin/api-admin-crawlinginfo`).
 - ``/api/admin/failureurl`` 의 ``mime_type``, ``http_status_code``, ``content_length``: 실패한 URL의 응답 정보입니다(:doc:`../api/admin/api-admin-failureurl`).

@@ -2,6 +2,10 @@
 유사 문서 API
 =============
 
+.. note::
+
+   이 기능은 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다( :doc:`../config/experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주세요.
+
 이 문서에서는 지정한 문서와 내용이 같은 문서를 목록으로 반환하는 |Fess| 의 v2 유사 문서 API 에 대해 설명합니다. 공통 응답 엔벨로프·오류 모델에 대해서는 :doc:`api-overview` 를 참조하십시오.
 
 베이스 URL은 ``http://<Server Name>/api/v2/`` 입니다 (로컬 환경 예: ``http://localhost:8080/api/v2`` ).
@@ -23,6 +27,7 @@ HTTP 메서드         GET
 
 ``docId`` 문서와 같은 내용 서명을 가진 문서를 반환합니다. 검색 결과 옆에 "유사 문서" 링크를 표시하는 데 사용할 수 있습니다.
 
+- 이 API 는 기본적으로 비활성화되어 있습니다. 사용하려면 ``fess_config.properties`` 에 ``api.search.similar=true`` 를 설정하고 |Fess| 를 다시 시작합니다. 비활성화된 동안에는 ``invalid_request`` (400)를 반환합니다. 활성화 여부는 ``/api/v2/ui/config`` 의 ``features.similar_documents`` 로 확인할 수 있습니다.
 - 지정한 문서와 반환되는 문서 모두에 ``/api/v2/search`` 와 같은 역할 필터·가상 호스트 필터·추가 쿼리가 적용됩니다. 존재하지 않는 문서와 호출자에게 보이지 않는 문서는 모두 ``not_found`` (404) 가 됩니다. 지정한 문서 자체와 같은 URL의 문서는 반환되지 않습니다.
 - ``login.required=true`` 일 때 로그인하지 않은 호출자는 ``auth_required`` (401) 가 됩니다. 액세스 토큰은 ``/api/v2/search`` 와 같은 방법으로 사용할 수 있습니다.
 - 요청은 ``api.search.similar.rate.limit.per.minute`` (기본값: ``30`` , ``0`` 은 무제한)회/분으로 제한되며, 로그인한 사용자별, 게스트는 클라이언트 IP별로 집계합니다. 한도를 넘으면 ``429`` 와 ``Retry-After`` 헤더가 반환됩니다.

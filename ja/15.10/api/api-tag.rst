@@ -2,6 +2,10 @@
 タグAPI
 =======
 
+.. note::
+
+   この機能は Experimental です。今後、非互換な変更や削除を行う可能性があります（ :doc:`../config/experimental-features` ）。お気づきの点があれば、フォーラムなどでお知らせください。
+
 このドキュメントでは、ログインしたユーザーが自分のタグを管理し、ドキュメントに付ける |Fess| の v2 タグ API について説明します。共通のレスポンスエンベロープ・エラーモデル・CSRF については :doc:`api-overview` を参照してください。
 
 ベースURLは ``http://<Server Name>/api/v2/`` です（ローカル環境の例: ``http://localhost:8080/api/v2`` ）。

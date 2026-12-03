@@ -9,7 +9,7 @@ En |Fess| 15.8, la **función de chunking de contenido** — que divide el cuerp
 en chunks y genera y almacena un vector de embedding para cada chunk — se ha integrado en el
 núcleo. Los vectores generados se utilizan para dos propósitos:
 
-- **Búsqueda semántica**: una búsqueda híbrida que combina la búsqueda por palabras clave (BM25)
+- **Búsqueda semántica** (experimental): una búsqueda híbrida que combina la búsqueda por palabras clave (BM25)
   y la búsqueda vectorial mediante Rank Fusion. Los documentos que son semánticamente cercanos a
   la consulta pueden coincidir incluso sin una superposición exacta de palabras clave.
 - **Modo de búsqueda IA (RAG)**: al generar una respuesta, solo se seleccionan como contexto del
@@ -582,6 +582,10 @@ WARN ``Chunker not found``).
 
 Comportamiento de la búsqueda semántica
 ==========================================
+
+.. note::
+
+   La búsqueda semántica es experimental. En una versión futura puede cambiar de forma incompatible o eliminarse (consulte :doc:`experimental-features`). El chunking de contenido y su uso en el modo de búsqueda IA no son experimentales. Si observa algún problema, háganoslo saber en el foro o por otra vía.
 
 Establecer ``content_chunker.search.enabled=true`` registra el buscador semántico con Rank
 Fusion, que luego fusiona los resultados de la búsqueda por palabras clave con los resultados de

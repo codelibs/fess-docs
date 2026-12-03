@@ -314,6 +314,9 @@ Núcleo
   * - api.search.export.rate.limit.per.minute
     - Número máximo de exportaciones de resultados de búsqueda por minuto para cada usuario (cada IP de cliente en el caso de un invitado). 0 o menos deshabilita el límite.
     - ``10``
+  * - api.search.similar
+    - [Experimental] Si se activa la API de documentos similares (/api/v2/documents/{docId}/similar).
+    - ``false``
   * - api.search.similar.rate.limit.per.minute
     - Número máximo de solicitudes de documentos similares (/api/v2/documents/{docId}/similar) por minuto para cada usuario (cada IP de cliente en el caso de un invitado). 0 o menos deshabilita el límite.
     - ``30``
@@ -1432,13 +1435,13 @@ Límite de tasa
     - Número de hilos para rank fusion.
     - ``-1``
   * - rank.fusion.timeout
-    - Tiempo máximo (milisegundos) de espera de los buscadores distintos del principal cuando Fess fusiona por sí mismo sus resultados (rank.fusion.engine.enabled=false). Un buscador que no ha respondido para entonces se deja fuera de esa búsqueda, y los resultados se marcan como parciales y con el tiempo de espera agotado. Siempre se espera al buscador principal. 0 o menos espera sin límite.
+    - Tiempo máximo (milisegundos) de espera de los buscadores distintos del principal: de sus resultados cuando Fess los fusiona por sí mismo (rank.fusion.engine.enabled=false), y de sus consultas, como el embedding de la consulta semántica, cuando los fusiona el motor de búsqueda. Un buscador que no ha respondido para entonces se deja fuera de esa búsqueda, y los resultados se marcan como parciales y con el tiempo de espera agotado. Siempre se espera al buscador principal. 0 o menos espera sin límite.
     - ``10000``
   * - rank.fusion.score_field
     - Campo de puntuación para rank fusion.
     - ``rf_score``
   * - rank.fusion.engine.enabled
-    - Indica si el motor de búsqueda realiza la rank fusion. Cuando es true, los buscadores que pueden participar aportan sus consultas a una única solicitud, de modo que las facetas y el total de resultados describen el conjunto de resultados fusionado. Cuando es false, Fess fusiona por sí mismo los resultados de los buscadores.
+    - [Experimental] Indica si el motor de búsqueda realiza la rank fusion. Cuando es true, los buscadores que pueden participar aportan sus consultas a una única solicitud, de modo que las facetas y el total de resultados describen el conjunto de resultados fusionado. Cuando es false, Fess fusiona por sí mismo los resultados de los buscadores.
     - ``false``
   * - rank.fusion.combination.technique
     - Cómo combina el motor de búsqueda las puntuaciones fusionadas: rrf, arithmetic_mean, geometric_mean o harmonic_mean.
@@ -1522,7 +1525,7 @@ Límite de tasa
     - Número máximo de entradas del historial de búsqueda que se devuelven por usuario.
     - ``10``
   * - user.tag.enabled
-    - Indica si los usuarios que han iniciado sesión pueden etiquetar documentos. Cada etiqueta pertenece al usuario que la creó.
+    - [Experimental] Indica si los usuarios que han iniciado sesión pueden etiquetar documentos. Cada etiqueta pertenece al usuario que la creó.
     - ``false``
   * - user.tag.name.max.length
     - Longitud máxima del nombre de una etiqueta, en puntos de código.
@@ -2498,7 +2501,7 @@ Web
     - Intervalo entre los pings de keep-alive de SSE que emite /api/v2/chat/stream. El ping es una línea de solo comentario (": keepalive\\n\\n") que no afecta al flujo de eventos pero neutraliza a los intermediarios (el proxy_read_timeout predeterminado de nginx es 60s) que descartan las conexiones inactivas durante las fases largas del LLM. Establezca <=0 para deshabilitarlo. Unidad: milisegundos.
     - ``15000``
   * - passkey.enabled
-    - Inicio de sesión con llave de acceso (WebAuthn) para usuarios locales. La función está desactivada de forma predeterminada. También permanece desactivada cuando está habilitada pero passkey.rp.id o passkey.origins está vacío (se registra una advertencia una sola vez), por lo que la parte confiante debe indicarse de forma explícita.
+    - [Experimental] Inicio de sesión con llave de acceso (WebAuthn) para usuarios locales. La función está desactivada de forma predeterminada. También permanece desactivada cuando está habilitada pero passkey.rp.id o passkey.origins está vacío (se registra una advertencia una sola vez), por lo que la parte confiante debe indicarse de forma explícita.
     - ``false``
   * - passkey.rp.id
     - ID de la parte confiante: el dominio registrable al que quedan vinculadas las llaves de acceso, p. ej. example.com. Una llave de acceso funciona solo en este host y en sus subdominios, y no se puede trasladar después a otro ID.

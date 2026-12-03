@@ -2,6 +2,10 @@
 用户标签 API
 ============
 
+.. note::
+
+   此功能为实验性（Experimental）功能，今后可能进行不兼容的变更或被删除（请参阅 :doc:`../config/experimental-features` ）。如发现任何问题，请通过论坛等方式告知我们。
+
 本文档介绍 |Fess| 的 v2 用户标签 API，已登录的用户可以通过它管理自己的用户标签并将其添加到文档。公共响应信封、错误模型及 CSRF 相关内容，请参阅 :doc:`api-overview` 。
 
 基础 URL 为 ``http://<Server Name>/api/v2/`` （本地环境示例： ``http://localhost:8080/api/v2`` ）。

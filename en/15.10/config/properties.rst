@@ -314,6 +314,9 @@ Core
   * - api.search.export.rate.limit.per.minute
     - Maximum number of search result exports per minute for each user (each client IP for a guest). 0 or less disables the limit.
     - ``10``
+  * - api.search.similar
+    - [Experimental] Whether to enable the similar-documents API (/api/v2/documents/{docId}/similar).
+    - ``false``
   * - api.search.similar.rate.limit.per.minute
     - Maximum number of similar-document requests (/api/v2/documents/{docId}/similar) per minute for each user (each client IP for a guest). 0 or less disables the limit.
     - ``30``
@@ -1432,13 +1435,13 @@ Index
     - Number of threads for rank fusion.
     - ``-1``
   * - rank.fusion.timeout
-    - Maximum time (milliseconds) to wait for the searchers other than the main one when Fess fuses their results itself (rank.fusion.engine.enabled=false). A searcher that has not answered by then is left out of that search, and the results are flagged as partial and timed out. The main searcher is always waited for. 0 or less waits without a limit.
+    - Maximum time (milliseconds) to wait for the searchers other than the main one: for their results when Fess fuses them itself (rank.fusion.engine.enabled=false), and for their queries, such as the embedding of the semantic query, when the search engine fuses them. A searcher that has not answered by then is left out of that search, and the results are flagged as partial and timed out. The main searcher is always waited for. 0 or less waits without a limit.
     - ``10000``
   * - rank.fusion.score_field
     - Score field for rank fusion.
     - ``rf_score``
   * - rank.fusion.engine.enabled
-    - Whether the search engine performs rank fusion. When true, the searchers that can take part contribute their queries to a single request, so facets and total hits describe the fused result set. When false, Fess fuses the searchers' results itself.
+    - [Experimental] Whether the search engine performs rank fusion. When true, the searchers that can take part contribute their queries to a single request, so facets and total hits describe the fused result set. When false, Fess fuses the searchers' results itself.
     - ``false``
   * - rank.fusion.combination.technique
     - How the search engine combines the fused scores: rrf, arithmetic_mean, geometric_mean or harmonic_mean.
@@ -1522,7 +1525,7 @@ Index
     - Maximum number of search history entries returned per user.
     - ``10``
   * - user.tag.enabled
-    - Whether logged-in users can tag documents. Each tag belongs to the user who created it.
+    - [Experimental] Whether logged-in users can tag documents. Each tag belongs to the user who created it.
     - ``false``
   * - user.tag.name.max.length
     - Maximum length of a tag name, in code points.
@@ -2498,7 +2501,7 @@ Web
     - Interval between SSE keep-alive pings emitted by /api/v2/chat/stream. The ping is a comment-only line (": keepalive\\n\\n") that does not affect the event stream but defeats intermediaries (nginx default proxy_read_timeout is 60s) that drop idle connections during long LLM phases. Set <=0 to disable. Unit: milliseconds.
     - ``15000``
   * - passkey.enabled
-    - Passkey (WebAuthn) login for local users. The feature is off by default. It also stays off when it is enabled but passkey.rp.id or passkey.origins is empty (a warning is logged once), so the relying party has to be named explicitly.
+    - [Experimental] Passkey (WebAuthn) login for local users. The feature is off by default. It also stays off when it is enabled but passkey.rp.id or passkey.origins is empty (a warning is logged once), so the relying party has to be named explicitly.
     - ``false``
   * - passkey.rp.id
     - Relying party ID: the registrable domain the passkeys are bound to, e.g. example.com. A passkey works on this host and its subdomains only, and cannot be moved to another ID later.

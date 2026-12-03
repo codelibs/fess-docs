@@ -2,6 +2,10 @@
 API de documentos similares
 ===========================
 
+.. note::
+
+   Esta función es experimental. En una versión futura puede cambiar de forma incompatible o eliminarse (consulte :doc:`../config/experimental-features`). Si observa algún problema, háganoslo saber en el foro o por otra vía.
+
 Este documento describe la API v2 de documentos similares de |Fess|, que lista los documentos que tienen el mismo contenido que un documento dado. Para el sobre de respuesta común y el modelo de errores, consulte :doc:`api-overview`.
 
 La URL base es ``http://<Server Name>/api/v2/`` (ejemplo en entorno local: ``http://localhost:8080/api/v2``).
@@ -23,6 +27,7 @@ Endpoint            ``/api/v2/documents/{docId}/similar``
 
 Devuelve los documentos que tienen la misma firma de contenido que el documento ``docId``, de modo que un cliente pueda ofrecer un enlace de "documentos similares" junto a un resultado.
 
+- La API está desactivada de forma predeterminada. Para utilizarla, establezca ``api.search.similar=true`` en ``fess_config.properties`` y reinicie |Fess|. Mientras está desactivada, responde ``invalid_request`` (400). ``features.similar_documents`` de ``/api/v2/ui/config`` indica si está activada.
 - Al documento dado y a los documentos devueltos se les aplican el mismo filtro de roles, el mismo filtro de host virtual y la misma consulta adicional que en ``/api/v2/search``. Un documento que no existe y un documento que el llamante no puede ver devuelven ambos ``not_found`` (404). El propio documento dado y cualquier otro documento con la misma URL nunca se devuelven.
 - Con ``login.required=true``, un llamante anónimo recibe ``auth_required`` (401). Un token de acceso se puede usar igual que con ``/api/v2/search``.
 - Las solicitudes están limitadas a ``api.search.similar.rate.limit.per.minute`` (predeterminado: ``30``; ``0`` significa sin límite) por minuto, contadas por usuario con sesión iniciada o por IP de cliente en el caso de un invitado. Al superar el límite, el endpoint responde ``429`` con una cabecera ``Retry-After``.

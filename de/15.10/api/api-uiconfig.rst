@@ -50,6 +50,7 @@ Bei Erfolg (HTTP 200, UiConfigResponse) wird eine Antwort im gemeinsamen Envelop
           "user_favorite": false,
           "search_history": true,
           "search_export": false,
+          "similar_documents": false,
           "user_tag": false,
           "popular_word": true,
           "suggest_search_log": true,
@@ -235,6 +236,9 @@ Alle Felder sind Pflichtfelder.
    * - ``search_export``
      - boolean
      - Ob der Export von Suchergebnissen (``GET /api/v2/documents/export``) aktiviert ist (``api.search.export``).
+   * - ``similar_documents``
+     - boolean
+     - Ob die API für ähnliche Dokumente (``GET /api/v2/documents/{docId}/similar``) aktiviert ist (``api.search.similar``).
    * - ``user_tag``
      - boolean
      - Ob benutzereigene Tags aktiviert sind (``user.tag.enabled``): Die Tag-Endpunkte (``/api/v2/tags``, ``/api/v2/documents/{docId}/tags``) antworten, und Suchtreffer enthalten ``tags``.
