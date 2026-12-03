@@ -2013,8 +2013,8 @@ msgstr "Exiger des caractères spéciaux dans le mot de passe."
 msgid "Seconds between two looks of a login session of a local user at its user document in the user index, for a password change, a change of the roles or the groups, or a deletion (the name of the key mentions only the password). The other login sessions of the user end within this time of the change, on any node; the session that made a password change stays. 0 or less reads the user index on every request."
 msgstr "Nombre de secondes entre deux consultations, par une session de connexion d'un utilisateur local, de son document utilisateur dans l'index des utilisateurs, pour détecter un changement de mot de passe, un changement des rôles ou des groupes, ou une suppression (le nom de la clé ne mentionne que le mot de passe). Les autres sessions de connexion de l'utilisateur se terminent dans ce délai après la modification, sur n'importe quel nœud ; la session qui a changé le mot de passe est conservée. Avec 0 ou moins, l'index des utilisateurs est lu à chaque requête."
 
-msgid "Whether RAG chat feature is enabled."
-msgstr "Indique si la fonctionnalité de chat RAG est activée."
+msgid "[Experimental] Whether RAG chat feature is enabled."
+msgstr "[Experimental] Indique si la fonctionnalité de chat RAG est activée."
 
 msgid "Whether to record the usage of each RAG chat request (user, time, LLM calls and tokens) in the chat log. The question and the answer are never recorded."
 msgstr "Indique s'il faut enregistrer l'utilisation de chaque requête de chat RAG (utilisateur, heure, appels au LLM et tokens) dans le journal de chat. La question et la réponse ne sont jamais enregistrées."

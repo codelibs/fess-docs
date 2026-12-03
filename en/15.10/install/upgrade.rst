@@ -882,9 +882,9 @@ Other Behavior Changes
 Experimental Features
 -----------------------
 
-From 15.10, some features are marked experimental (see :doc:`../config/experimental-features`): passkey (WebAuthn) login, the OpenSearch session store, the similar documents API, user tags, rank fusion in the search engine, and semantic search.
+From 15.10, some features are marked experimental (see :doc:`../config/experimental-features`): passkey (WebAuthn) login, the OpenSearch session store, the similar documents API, user tags, rank fusion in the search engine, semantic search, content chunking, and the AI search mode.
 
-User tags, rank fusion in the search engine and semantic search were released in earlier versions; the designation itself changes neither their behaviour nor their settings. Content chunking and the AI search mode are not experimental. |Fess| writes a warning to ``fess.log`` at startup for each experimental feature that is enabled.
+User tags, rank fusion in the search engine, semantic search, content chunking and the AI search mode were released in earlier versions; the designation itself changes neither their behaviour nor their settings. |Fess| writes a warning to ``fess.log`` at startup for each experimental feature that is enabled.
 
 .. _upgrade-1510-new-api:
 

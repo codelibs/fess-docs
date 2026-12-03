@@ -897,9 +897,9 @@ Otros cambios de comportamiento
 Funciones experimentales
 --------------------------
 
-A partir de la 15.10, algunas funciones se marcan como experimentales (consulte :doc:`../config/experimental-features`): el inicio de sesión con passkey (WebAuthn), el almacén de sesiones en OpenSearch, la API de documentos similares, las etiquetas de usuario, Rank Fusion en el motor de búsqueda y la búsqueda semántica.
+A partir de la 15.10, algunas funciones se marcan como experimentales (consulte :doc:`../config/experimental-features`): el inicio de sesión con passkey (WebAuthn), el almacén de sesiones en OpenSearch, la API de documentos similares, las etiquetas de usuario, Rank Fusion en el motor de búsqueda, la búsqueda semántica, el chunking de contenido y el modo de búsqueda IA.
 
-Las etiquetas de usuario, Rank Fusion en el motor de búsqueda y la búsqueda semántica ya existían en versiones anteriores; la designación en sí no cambia su comportamiento ni su configuración. El chunking de contenido y el modo de búsqueda IA no son experimentales. |Fess| escribe al arrancar una advertencia en ``fess.log`` por cada función experimental activada.
+Las etiquetas de usuario, Rank Fusion en el motor de búsqueda, la búsqueda semántica, el chunking de contenido y el modo de búsqueda IA ya existían en versiones anteriores; la designación en sí no cambia su comportamiento ni su configuración. |Fess| escribe al arrancar una advertencia en ``fess.log`` por cada función experimental activada.
 
 .. _upgrade-1510-new-api:
 

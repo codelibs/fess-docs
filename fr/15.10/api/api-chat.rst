@@ -2,6 +2,10 @@
 Chat API
 ==========================
 
+.. note::
+
+   Cette fonctionnalité est expérimentale. Elle pourra changer de manière incompatible ou être supprimée dans une version future (voir :doc:`../config/experimental-features`). Si vous remarquez un problème, signalez-le-nous, par exemple sur le forum.
+
 Vue d'ensemble
 ==============
 

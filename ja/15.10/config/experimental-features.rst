@@ -48,8 +48,16 @@ Experimental の機能は、今後、非互換な変更や削除を行う可能�
      - 15.8
      - ``content_chunker.search.enabled=true`` (``system.properties``)
      - :doc:`search-semantic`
+   * - コンテンツチャンク
+     - 15.8
+     - ``content_chunker.enabled=true`` (``system.properties``)
+     - :doc:`search-semantic`
+   * - AI検索モード（RAG）
+     - 15.5
+     - ``rag.chat.enabled=true``
+     - :doc:`rag-chat` 、 :doc:`../api/api-chat`
 
-コンテンツチャンク機能（ ``content_chunker.enabled`` ）と、それを利用する AI検索モードは Experimental ではありません。セマンティック検索を利用するプラグイン（ ``fess-webapp-multimodal`` など）は、Experimental の機能を利用することになります。
+セマンティック検索を利用するプラグイン（ ``fess-webapp-multimodal`` など）は、Experimental の機能を利用することになります。
 
 起動時のログ
 ==============

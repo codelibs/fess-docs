@@ -845,9 +845,9 @@ robots.txt の Request-rate と Visit-time
 Experimental の機能
 ---------------------
 
-15.10 から、一部の機能を Experimental と表示します（ :doc:`../config/experimental-features` ）。対象は、パスキー（WebAuthn）ログイン、OpenSearch セッションストア、類似ドキュメント API、ユーザータグ、検索エンジン側でのランクフュージョン、セマンティック検索です。
+15.10 から、一部の機能を Experimental と表示します（ :doc:`../config/experimental-features` ）。対象は、パスキー（WebAuthn）ログイン、OpenSearch セッションストア、類似ドキュメント API、ユーザータグ、検索エンジン側でのランクフュージョン、セマンティック検索、コンテンツチャンク、AI検索モードです。
 
-ユーザータグ、検索エンジン側でのランクフュージョン、セマンティック検索は以前のバージョンから提供している機能ですが、Experimental の指定そのものによる動作や設定の変更はありません。コンテンツチャンク機能と AI検索モードは対象外です。有効にしている Experimental の機能は、起動時に ``fess.log`` へ警告を出力します。
+ユーザータグ、検索エンジン側でのランクフュージョン、セマンティック検索、コンテンツチャンク、AI検索モードは以前のバージョンから提供している機能ですが、Experimental の指定そのものによる動作や設定の変更はありません。有効にしている Experimental の機能は、起動時に ``fess.log`` へ警告を出力します。
 
 .. _upgrade-1510-new-api:
 

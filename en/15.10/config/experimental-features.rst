@@ -48,8 +48,16 @@ Experimental Features in This Version
      - 15.8
      - ``content_chunker.search.enabled=true`` (``system.properties``)
      - :doc:`search-semantic`
+   * - Content chunking
+     - 15.8
+     - ``content_chunker.enabled=true`` (``system.properties``)
+     - :doc:`search-semantic`
+   * - AI search mode (RAG)
+     - 15.5
+     - ``rag.chat.enabled=true``
+     - :doc:`rag-chat`, :doc:`../api/api-chat`
 
-Content chunking (``content_chunker.enabled``) and the AI search mode that uses it are not experimental. A plugin that uses semantic search, such as ``fess-webapp-multimodal``, uses an experimental feature.
+A plugin that uses semantic search, such as ``fess-webapp-multimodal``, uses an experimental feature.
 
 Log at Startup
 ================

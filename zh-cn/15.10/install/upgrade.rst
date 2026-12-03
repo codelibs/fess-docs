@@ -849,9 +849,9 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 实验性（Experimental）功能
 ----------------------------
 
-从 15.10 起，部分功能被标记为实验性功能（请参阅 :doc:`../config/experimental-features` ）：通行密钥（WebAuthn）登录、OpenSearch 会话存储、相似文档 API、用户标签、在搜索引擎中执行 Rank Fusion 以及语义搜索。
+从 15.10 起，部分功能被标记为实验性功能（请参阅 :doc:`../config/experimental-features` ）：通行密钥（WebAuthn）登录、OpenSearch 会话存储、相似文档 API、用户标签、在搜索引擎中执行 Rank Fusion、语义搜索、内容分块以及 AI 搜索模式。
 
-用户标签、在搜索引擎中执行 Rank Fusion 和语义搜索在以前的版本中就已提供；此项指定本身不改变它们的行为和设置。内容分块功能和 AI 搜索模式不在此列。对于每个已启用的实验性功能，|Fess| 会在启动时向 ``fess.log`` 输出警告。
+用户标签、在搜索引擎中执行 Rank Fusion、语义搜索、内容分块和 AI 搜索模式在以前的版本中就已提供；此项指定本身不改变它们的行为和设置。对于每个已启用的实验性功能，|Fess| 会在启动时向 ``fess.log`` 输出警告。
 
 .. _upgrade-1510-new-api:
 

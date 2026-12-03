@@ -48,8 +48,16 @@ Fonctionnalités expérimentales de cette version
      - 15.8
      - ``content_chunker.search.enabled=true`` (``system.properties``)
      - :doc:`search-semantic`
+   * - Chunking de contenu
+     - 15.8
+     - ``content_chunker.enabled=true`` (``system.properties``)
+     - :doc:`search-semantic`
+   * - Mode de recherche IA (RAG)
+     - 15.5
+     - ``rag.chat.enabled=true``
+     - :doc:`rag-chat`, :doc:`../api/api-chat`
 
-Le chunking de contenu (``content_chunker.enabled``) et le mode de recherche IA qui l'utilise ne sont pas expérimentaux. Un plugin qui utilise la recherche sémantique, comme ``fess-webapp-multimodal``, utilise une fonctionnalité expérimentale.
+Un plugin qui utilise la recherche sémantique, comme ``fess-webapp-multimodal``, utilise une fonctionnalité expérimentale.
 
 Journal au démarrage
 ======================

@@ -863,9 +863,9 @@ URL의 스킴이 목록에 없는 검색 결과는 링크가 되지 않습니다
 Experimental(실험적) 기능
 ---------------------------
 
-15.10부터 일부 기능을 Experimental 로 표시합니다( :doc:`../config/experimental-features` 참조). 대상은 패스키(WebAuthn) 로그인, OpenSearch 세션 저장소, 유사 문서 API, 사용자 태그, 검색 엔진 측에서의 Rank Fusion, 시맨틱 검색입니다.
+15.10부터 일부 기능을 Experimental 로 표시합니다( :doc:`../config/experimental-features` 참조). 대상은 패스키(WebAuthn) 로그인, OpenSearch 세션 저장소, 유사 문서 API, 사용자 태그, 검색 엔진 측에서의 Rank Fusion, 시맨틱 검색, 콘텐츠 청킹, AI 검색 모드입니다.
 
-사용자 태그, 검색 엔진 측에서의 Rank Fusion, 시맨틱 검색은 이전 버전부터 제공해 온 기능이지만, Experimental 지정 자체로 동작이나 설정이 바뀌지는 않습니다. 콘텐츠 청킹과 AI 검색 모드는 대상이 아닙니다. 활성화한 Experimental 기능은 시작할 때 ``fess.log`` 에 경고를 출력합니다.
+사용자 태그, 검색 엔진 측에서의 Rank Fusion, 시맨틱 검색, 콘텐츠 청킹, AI 검색 모드는 이전 버전부터 제공해 온 기능이지만, Experimental 지정 자체로 동작이나 설정이 바뀌지는 않습니다. 활성화한 Experimental 기능은 시작할 때 ``fess.log`` 에 경고를 출력합니다.
 
 .. _upgrade-1510-new-api:
 
