@@ -178,7 +178,7 @@ https://fess.codelibs.org/ 아래 페이지를 크롤링하는 웹 크롤링 설
    * - URL
      - https://fess.codelibs.org/
    * - 크롤링 대상 URL
-     - https://fess.codelibs.org/.\*
+     - ``https://fess.codelibs.org/.*``
 
 다른 설정 값은 기본값을 사용합니다.
 

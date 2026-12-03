@@ -84,10 +84,6 @@ Fess 15.3.0이 설치되어 있는 것으로 합니다.
 
 마찬가지로 eng 롤의 크롤러용 롤 이름을 "기술부"로 등록합니다.
 
-크롤러용 롤 일람
-|image1|
-
-
 사용자 작성
 --------------
 
@@ -190,8 +186,7 @@ J2EE의 인증 정보를 이용한 롤 기반 검색을 중심으로 설명했�
 
 -  `Fess <https://fess.codelibs.org/ja/>`__
 
-.. |image0| image:: ../../resources/images/en/article/3/role-1.png
-.. |image1| image:: ../../resources/images/en/article/3/role-2.png
+.. |image0| image:: ../../resources/images/ko/article/3/role-1.png
 .. |image2| image:: ../../resources/images/en/article/3/logout.png
 .. |image3| image:: ../../resources/images/en/article/3/search-by-sales.png
 .. |image4| image:: ../../resources/images/en/article/3/search-by-eng.png

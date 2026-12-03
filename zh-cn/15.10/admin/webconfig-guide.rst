@@ -174,7 +174,7 @@ URL
    * - URL
      - https://fess.codelibs.org/
    * - 爬取对象URL
-     - https://fess.codelibs.org/.\*
+     - ``https://fess.codelibs.org/.*``
 
 其他配置值使用默认值。
 

@@ -84,10 +84,6 @@ Fess 的基于角色的搜索默认情况下可以根据 Fess 管理的用户信
 
 同样,将 eng 角色的爬虫用角色名称注册为「技术部」。
 
-爬虫用角色列表
-|image1|
-
-
 创建用户
 --------------
 
@@ -190,8 +186,7 @@ eng 角色的搜索界面
 
 -  `Fess <https://fess.codelibs.org/ja/>`__
 
-.. |image0| image:: ../../resources/images/en/article/3/role-1.png
-.. |image1| image:: ../../resources/images/en/article/3/role-2.png
+.. |image0| image:: ../../resources/images/zh-cn/article/3/role-1.png
 .. |image2| image:: ../../resources/images/en/article/3/logout.png
 .. |image3| image:: ../../resources/images/en/article/3/search-by-sales.png
 .. |image4| image:: ../../resources/images/en/article/3/search-by-eng.png

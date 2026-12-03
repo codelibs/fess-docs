@@ -13,13 +13,6 @@ Gesamtarchitektur
 
 Fess besteht aus folgenden Hauptkomponenten:
 
-.. figure:: ../resources/images/en/architecture-overview.png
-   :scale: 100%
-   :alt: Fess-Architekturübersicht
-   :align: center
-
-   Fess-Architekturübersicht
-
 Hauptkomponenten
 ================
 

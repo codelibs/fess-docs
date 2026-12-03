@@ -84,10 +84,6 @@ Le paramètre Département des ventes sera alors ajouté à la liste Crawler > R
 
 De la même manière, enregistrez le nom du rôle pour le crawler du rôle eng comme « Département technique ».
 
-Liste des rôles pour le crawler
-|image1|
-
-
 Création d'utilisateurs
 --------------
 
@@ -190,8 +186,7 @@ Références
 
 -  `Fess <https://fess.codelibs.org/ja/>`__
 
-.. |image0| image:: ../../resources/images/en/article/3/role-1.png
-.. |image1| image:: ../../resources/images/en/article/3/role-2.png
+.. |image0| image:: ../../resources/images/fr/article/3/role-1.png
 .. |image2| image:: ../../resources/images/en/article/3/logout.png
 .. |image3| image:: ../../resources/images/en/article/3/search-by-sales.png
 .. |image4| image:: ../../resources/images/en/article/3/search-by-eng.png

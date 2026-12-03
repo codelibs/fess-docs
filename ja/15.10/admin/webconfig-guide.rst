@@ -174,7 +174,7 @@ https://fess.codelibs.org/ 以下のページをクロールするウェブク�
    * - URL
      - https://fess.codelibs.org/
    * - クロール対象とするURL
-     - https://fess.codelibs.org/.\*
+     - ``https://fess.codelibs.org/.*``
 
 他の設定値はデフォルト値を使用します。
 

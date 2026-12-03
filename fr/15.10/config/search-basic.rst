@@ -15,7 +15,7 @@ Comportement par défaut
 -----------------------
 
 La valeur par défaut de ``query.track.total.hits`` est ``10000``.
-Ainsi, lorsque les résultats de recherche dépassent 10 000 éléments, le nombre affiché sur l'écran des résultats est « environ 10 000 ou plus ».
+Ainsi, lorsque les résultats de recherche dépassent 10 000 éléments, le nombre affiché sur l'écran des résultats est « plus de 10 000 ».
 Il s'agit du paramètre par défaut qui limite à la valeur de ``query.track.total.hits`` le nombre exact de correspondances totales calculé par OpenSearch, afin de réduire l'impact sur les performances lors de recherches à grande échelle.
 
 Exemple de recherche

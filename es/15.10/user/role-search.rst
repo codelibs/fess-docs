@@ -52,7 +52,7 @@ Si el usuario tiene privilegios de administrador, también puede ir a la pantall
 
 
 
-.. |image0| image:: ../../../resources/images/en/15.10/user/role-search-1.png
+.. |image0| image:: ../../../resources/images/es/15.10/user/role-search-1.png
 .. pdf   :width: 200 px
-.. |image1| image:: ../../../resources/images/en/15.10/user/role-search-2.png
+.. |image1| image:: ../../../resources/images/es/15.10/user/role-search-2.png
 .. pdf   :width: 300 px

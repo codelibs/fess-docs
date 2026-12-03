@@ -196,7 +196,7 @@ Fess は Docker、ZIP、RPM、DEB で配布されています。
 参考資料
 ========
 
-- `Fess ドキュメント（安定版） <https://fess.codelibs.org/ja/stable/>`__
+- `Fess ドキュメント（安定版） <https://fess.codelibs.org/ja/documentation.html>`__
 - `システム要件 <https://fess.codelibs.org/ja/stable/install/prerequisites.html>`__
 - `プラグイン <https://fess.codelibs.org/ja/stable/admin/plugin-guide.html>`__
 - `プラグインアーキテクチャ <https://fess.codelibs.org/ja/stable/dev/plugin-architecture.html>`__

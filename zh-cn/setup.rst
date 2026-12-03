@@ -64,8 +64,6 @@ Fess 提供 ZIP 归档、RPM/DEB 包、Docker 镜像的分发包。
 
 点击 Windows 菜单中的"Docker Desktop"启动。
 
-|image2|
-
 启动 Docker Desktop 后，会显示使用条款，勾选"I accept the terms"后点击"Accept"按钮。
 
 会出现开始教程的提示，这里点击"Skip tutorial"跳过。
@@ -191,7 +189,6 @@ Fess 设置完成后，请参考以下文档进一步使用 Fess：
 
 如果遇到问题，请参考 :doc:`15.9/install/troubleshooting`。
 
-.. |image0| image:: ../resources/images/en/install/dockerdesktop-1.png
-.. |image1| image:: ../resources/images/en/install/dockerdesktop-2.png
-.. |image2| image:: ../resources/images/en/install/dockerdesktop-3.png
-.. |image3| image:: ../resources/images/en/install/dockerdesktop-4.png
+.. |image0| image:: ../resources/images/zh-cn/install/dockerdesktop-1.png
+.. |image1| image:: ../resources/images/zh-cn/install/dockerdesktop-2.png
+.. |image3| image:: ../resources/images/zh-cn/install/dockerdesktop-4.png

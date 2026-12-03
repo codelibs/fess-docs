@@ -84,10 +84,6 @@ Entonces, se agregará la configuración de Departamento de Ventas a la lista de
 
 De manera similar, registre el nombre del rol para rastreador del rol eng como "Departamento Técnico".
 
-Lista de roles para rastreador
-|image1|
-
-
 Creación de Usuarios
 --------------
 
@@ -190,8 +186,7 @@ Material de Referencia
 
 -  `Fess <https://fess.codelibs.org/ja/>`__
 
-.. |image0| image:: ../../resources/images/en/article/3/role-1.png
-.. |image1| image:: ../../resources/images/en/article/3/role-2.png
+.. |image0| image:: ../../resources/images/es/article/3/role-1.png
 .. |image2| image:: ../../resources/images/en/article/3/logout.png
 .. |image3| image:: ../../resources/images/en/article/3/search-by-sales.png
 .. |image4| image:: ../../resources/images/en/article/3/search-by-eng.png

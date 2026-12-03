@@ -64,8 +64,6 @@ Starting Docker Desktop
 
 Click "Docker Desktop" in the Windows menu to start it.
 
-|image2|
-
 After Docker Desktop starts, the terms of service will be displayed. Check "I accept the terms" and click the "Accept" button.
 
 A tutorial start prompt will appear, but here we'll click "Skip tutorial" to skip it.
@@ -193,5 +191,4 @@ If you encounter any issues, refer to :doc:`15.9/install/troubleshooting`.
 
 .. |image0| image:: ../resources/images/en/install/dockerdesktop-1.png
 .. |image1| image:: ../resources/images/en/install/dockerdesktop-2.png
-.. |image2| image:: ../resources/images/en/install/dockerdesktop-3.png
 .. |image3| image:: ../resources/images/en/install/dockerdesktop-4.png
