@@ -1,5 +1,5 @@
 =============================================
-Servidor de Búsqueda de Texto Completo de Código Abierto - Lista de Noticias
+Lista de Noticias de Fess
 =============================================
 
 Lista de Noticias

@@ -1,5 +1,5 @@
 ================================================
-Open-Source-Volltextsuche-Server - |Fess| Entwicklungsübersicht
+|Fess| Entwicklungsübersicht
 ================================================
 
 Diese Seite bietet einen Überblick über die |Fess|-Entwicklung und grundlegende Informationen für den Einstieg.

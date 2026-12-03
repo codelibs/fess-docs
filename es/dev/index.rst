@@ -1,5 +1,5 @@
 ====================================
-Servidor de Búsqueda de Texto Completo de Código Abierto - Guía de Desarrollo de |Fess|
+Guía de Desarrollo de |Fess|
 ====================================
 
 Esta guía proporciona la información necesaria para participar en el desarrollo de |Fess|.

@@ -1,5 +1,5 @@
 =======================================================
-Serveur de recherche en texte intégral open source - Publicité et soutien au projet
+Publicité et soutien au projet
 =======================================================
 
 Soutien au projet (dons)

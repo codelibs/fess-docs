@@ -1,5 +1,5 @@
 ====================================
-Open-Source-Volltextsuche-Server - |Fess| Entwicklerhandbuch
+|Fess| Entwicklerhandbuch
 ====================================
 
 Dieses Handbuch bietet Informationen, die für die Mitarbeit an der Entwicklung von |Fess| erforderlich sind.

@@ -1,5 +1,5 @@
 =============================================
-Open Source Full-Text Search Server - News
+Fess News
 =============================================
 
 News

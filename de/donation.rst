@@ -1,5 +1,5 @@
 =======================================================
-Open Source Volltextsuchserver - Werbung und Projektunterstützung
+Werbung und Projektunterstützung
 =======================================================
 
 Projektunterstützung (Spenden)

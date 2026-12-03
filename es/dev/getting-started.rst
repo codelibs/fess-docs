@@ -1,5 +1,5 @@
 ================================================
-Servidor de Búsqueda de Texto Completo de Código Abierto - Visión General del Desarrollo de |Fess|
+Visión General del Desarrollo de |Fess|
 ================================================
 
 Esta página proporciona una visión general del desarrollo de |Fess| e información básica para comenzar el desarrollo.

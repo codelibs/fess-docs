@@ -1,5 +1,5 @@
 =============================================
-Servidor de Búsqueda de Texto Completo de Código Abierto - Hoja de Ruta
+Hoja de Ruta
 =============================================
 
 Política de Versionado

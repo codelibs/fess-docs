@@ -1,5 +1,5 @@
 =======================================================
-Servidor de Búsqueda de Texto Completo de Código Abierto - Publicidad y Apoyo al Proyecto
+Publicidad y Apoyo al Proyecto
 =======================================================
 
 Apoyo al Proyecto (Donaciones)

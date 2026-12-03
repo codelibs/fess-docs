@@ -1,5 +1,5 @@
 =============================================
-Open Source Volltextsuchserver - Nachrichtenübersicht
+Nachrichtenübersicht zu Fess
 =============================================
 
 Nachrichtenübersicht

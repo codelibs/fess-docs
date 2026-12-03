@@ -1,5 +1,5 @@
 =============================================
-Serveur de recherche plein texte open source - Feuille de route
+Feuille de route
 =============================================
 
 Politique de versionnage
