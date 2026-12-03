@@ -48,8 +48,16 @@ Experimental 기능은 향후 호환되지 않게 변경되거나 제거될 수 
      - 15.8
      - ``content_chunker.search.enabled=true`` (``system.properties``)
      - :doc:`search-semantic`
+   * - 콘텐츠 청킹
+     - 15.8
+     - ``content_chunker.enabled=true`` (``system.properties``)
+     - :doc:`search-semantic`
+   * - AI 검색 모드(RAG)
+     - 15.5
+     - ``rag.chat.enabled=true``
+     - :doc:`rag-chat`, :doc:`../api/api-chat`
 
-콘텐츠 청킹( ``content_chunker.enabled`` )과 이를 사용하는 AI 검색 모드는 Experimental 이 아닙니다. 시맨틱 검색을 사용하는 플러그인( ``fess-webapp-multimodal`` 등)은 Experimental 기능을 사용하게 됩니다.
+시맨틱 검색을 사용하는 플러그인( ``fess-webapp-multimodal`` 등)은 Experimental 기능을 사용하게 됩니다.
 
 시작 시 로그
 ==============

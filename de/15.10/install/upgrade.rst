@@ -902,9 +902,9 @@ Weitere Verhaltensänderungen
 Experimentelle Funktionen
 ---------------------------
 
-Ab 15.10 sind einige Funktionen als experimentell gekennzeichnet (siehe :doc:`../config/experimental-features`): die Anmeldung mit Passkey (WebAuthn), der OpenSearch-Sitzungsspeicher, die API für ähnliche Dokumente, Benutzer-Tags, Rank Fusion in der Suchmaschine und die semantische Suche.
+Ab 15.10 sind einige Funktionen als experimentell gekennzeichnet (siehe :doc:`../config/experimental-features`): die Anmeldung mit Passkey (WebAuthn), der OpenSearch-Sitzungsspeicher, die API für ähnliche Dokumente, Benutzer-Tags, Rank Fusion in der Suchmaschine, die semantische Suche, das Content-Chunking und der KI-Suchmodus.
 
-Benutzer-Tags, Rank Fusion in der Suchmaschine und die semantische Suche gab es bereits in früheren Versionen; die Kennzeichnung selbst ändert weder ihr Verhalten noch ihre Einstellungen. Das Content-Chunking und der KI-Suchmodus sind nicht experimentell. |Fess| schreibt beim Start für jede aktivierte experimentelle Funktion eine Warnung in ``fess.log``.
+Benutzer-Tags, Rank Fusion in der Suchmaschine, die semantische Suche, das Content-Chunking und den KI-Suchmodus gab es bereits in früheren Versionen; die Kennzeichnung selbst ändert weder ihr Verhalten noch ihre Einstellungen. |Fess| schreibt beim Start für jede aktivierte experimentelle Funktion eine Warnung in ``fess.log``.
 
 .. _upgrade-1510-new-api:
 

@@ -2369,7 +2369,7 @@ Web
     - Segundos entre dos consultas que una sesión de inicio de sesión de un usuario local hace de su documento de usuario en el índice de usuarios, para detectar un cambio de contraseña, un cambio de los roles o los grupos, o una eliminación (el nombre de la clave solo menciona la contraseña). Las demás sesiones del usuario terminan dentro de este tiempo tras el cambio, en cualquier nodo; la sesión que cambió la contraseña se mantiene. Con 0 o menos, el índice de usuarios se lee en cada solicitud.
     - ``60``
   * - rag.chat.enabled
-    - Indica si la funcionalidad de chat RAG está habilitada.
+    - [Experimental] Indica si la funcionalidad de chat RAG está habilitada.
     - ``false``
   * - rag.chat.log.enabled
     - Indica si se registra el uso de cada solicitud de chat RAG (usuario, hora, llamadas al LLM y tokens) en el registro del chat. La pregunta y la respuesta nunca se registran.

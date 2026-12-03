@@ -2013,8 +2013,8 @@ msgstr "비밀번호에 특수 문자를 요구합니다."
 msgid "Seconds between two looks of a login session of a local user at its user document in the user index, for a password change, a change of the roles or the groups, or a deletion (the name of the key mentions only the password). The other login sessions of the user end within this time of the change, on any node; the session that made a password change stays. 0 or less reads the user index on every request."
 msgstr "로컬 사용자의 로그인 세션이 사용자 인덱스에 있는 자신의 사용자 문서를 확인하는 간격(초)입니다. 확인 대상은 비밀번호 변경, 역할 또는 그룹 변경, 문서 삭제입니다(키 이름에는 비밀번호만 들어 있습니다). 해당 사용자의 다른 로그인 세션은 변경 후 이 시간 안에 모든 노드에서 종료됩니다. 비밀번호를 변경한 세션은 유지됩니다. 0 이하이면 요청마다 사용자 인덱스를 읽습니다."
 
-msgid "Whether RAG chat feature is enabled."
-msgstr "RAG 채팅 기능 활성화 여부."
+msgid "[Experimental] Whether RAG chat feature is enabled."
+msgstr "[Experimental] RAG 채팅 기능 활성화 여부."
 
 msgid "Whether to record the usage of each RAG chat request (user, time, LLM calls and tokens) in the chat log. The question and the answer are never recorded."
 msgstr "RAG 채팅 요청마다의 사용 내역(사용자, 시간, LLM 호출 및 토큰)을 채팅 로그에 기록할지 여부입니다. 질문과 답변은 절대 기록되지 않습니다."

@@ -2369,7 +2369,7 @@ Web
     - Sekunden zwischen zwei Abfragen einer Anmeldesitzung eines lokalen Benutzers nach seinem Benutzerdokument im Benutzerindex, um eine Passwortänderung, eine Änderung der Rollen oder Gruppen oder eine Löschung zu erkennen (der Name des Schlüssels erwähnt nur das Passwort). Die übrigen Anmeldesitzungen des Benutzers enden innerhalb dieser Zeit nach der Änderung, auf jedem Knoten; die Sitzung, die eine Passwortänderung vorgenommen hat, bleibt bestehen. 0 oder weniger liest den Benutzerindex bei jeder Anfrage.
     - ``60``
   * - rag.chat.enabled
-    - Gibt an, ob die RAG-Chat-Funktion aktiviert ist.
+    - [Experimental] Gibt an, ob die RAG-Chat-Funktion aktiviert ist.
     - ``false``
   * - rag.chat.log.enabled
     - Gibt an, ob die Nutzung jeder RAG-Chat-Anfrage (Benutzer, Zeit, LLM-Aufrufe und Tokens) im Chat-Protokoll aufgezeichnet werden soll. Die Frage und die Antwort werden nie aufgezeichnet.

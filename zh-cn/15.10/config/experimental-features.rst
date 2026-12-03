@@ -48,8 +48,16 @@
      - 15.8
      - ``content_chunker.search.enabled=true`` (``system.properties``)
      - :doc:`search-semantic`
+   * - 内容分块
+     - 15.8
+     - ``content_chunker.enabled=true`` (``system.properties``)
+     - :doc:`search-semantic`
+   * - AI 搜索模式（RAG）
+     - 15.5
+     - ``rag.chat.enabled=true``
+     - :doc:`rag-chat`、 :doc:`../api/api-chat`
 
-内容分块功能（ ``content_chunker.enabled`` ）以及使用它的 AI 搜索模式不属于实验性功能。使用语义搜索的插件（如 ``fess-webapp-multimodal`` ）会用到实验性功能。
+使用语义搜索的插件（如 ``fess-webapp-multimodal`` ）会用到实验性功能。
 
 启动时的日志
 ==============

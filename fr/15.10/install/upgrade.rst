@@ -905,9 +905,9 @@ Autres changements de comportement
 Fonctionnalités expérimentales
 --------------------------------
 
-À partir de la 15.10, certaines fonctionnalités sont signalées comme expérimentales (voir :doc:`../config/experimental-features`) : la connexion par passkey (WebAuthn), le stockage des sessions dans OpenSearch, l'API des documents similaires, les tags utilisateur, le Rank Fusion dans le moteur de recherche et la recherche sémantique.
+À partir de la 15.10, certaines fonctionnalités sont signalées comme expérimentales (voir :doc:`../config/experimental-features`) : la connexion par passkey (WebAuthn), le stockage des sessions dans OpenSearch, l'API des documents similaires, les tags utilisateur, le Rank Fusion dans le moteur de recherche, la recherche sémantique, le chunking de contenu et le mode de recherche IA.
 
-Les tags utilisateur, le Rank Fusion dans le moteur de recherche et la recherche sémantique existaient dans des versions antérieures ; cette désignation ne modifie en elle-même ni leur comportement ni leurs paramètres. Le chunking de contenu et le mode de recherche IA ne sont pas expérimentaux. |Fess| écrit au démarrage un avertissement dans ``fess.log`` pour chaque fonctionnalité expérimentale activée.
+Les tags utilisateur, le Rank Fusion dans le moteur de recherche, la recherche sémantique, le chunking de contenu et le mode de recherche IA existaient dans des versions antérieures ; cette désignation ne modifie en elle-même ni leur comportement ni leurs paramètres. |Fess| écrit au démarrage un avertissement dans ``fess.log`` pour chaque fonctionnalité expérimentale activée.
 
 .. _upgrade-1510-new-api:
 

@@ -2,6 +2,10 @@
 Semantic Search (Content Chunking + Vector Search)
 =====================================================
 
+.. note::
+
+   Content chunking and semantic search are experimental. They may change incompatibly or be removed in a future release (see :doc:`experimental-features`). If you notice any issue, please let us know on the forum or elsewhere.
+
 Overview
 ========
 
@@ -9,7 +13,7 @@ In |Fess| 15.8, the **content chunking feature** — which splits document bodie
 generates and stores an embedding vector for each chunk — has been integrated into the core.
 The generated vectors are used for two purposes:
 
-- **Semantic search** (experimental): a hybrid search that combines keyword (BM25) search and vector search via
+- **Semantic search**: a hybrid search that combines keyword (BM25) search and vector search via
   Rank Fusion. Documents that are semantically close to the query can match even without exact
   keyword overlap.
 - **AI search mode (RAG)**: when generating an answer, only the chunks that are semantically
@@ -548,10 +552,6 @@ message is logged).
 
 How Semantic Search Behaves
 ==============================
-
-.. note::
-
-   Semantic search is experimental. It may change incompatibly or be removed in a future release (see :doc:`experimental-features`). Content chunking and its use by the AI search mode are not experimental. If you notice any issue, please let us know on the forum or elsewhere.
 
 Setting ``content_chunker.search.enabled=true`` registers the semantic searcher with Rank Fusion,
 which then merges keyword search results with vector search results. (See :doc:`rank-fusion` for

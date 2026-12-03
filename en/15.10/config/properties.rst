@@ -2369,7 +2369,7 @@ Web
     - Seconds between two looks of a login session of a local user at its user document in the user index, for a password change, a change of the roles or the groups, or a deletion (the name of the key mentions only the password). The other login sessions of the user end within this time of the change, on any node; the session that made a password change stays. 0 or less reads the user index on every request.
     - ``60``
   * - rag.chat.enabled
-    - Whether RAG chat feature is enabled.
+    - [Experimental] Whether RAG chat feature is enabled.
     - ``false``
   * - rag.chat.log.enabled
     - Whether to record the usage of each RAG chat request (user, time, LLM calls and tokens) in the chat log. The question and the answer are never recorded.

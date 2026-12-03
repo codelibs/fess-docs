@@ -2,6 +2,10 @@
 Semantische Suche (Content-Chunking + Vektorsuche)
 ====================================================
 
+.. note::
+
+   Das Content-Chunking und die semantische Suche sind experimentell. Sie können in einer zukünftigen Version inkompatibel geändert oder entfernt werden (siehe :doc:`experimental-features`). Wenn Ihnen etwas auffällt, lassen Sie es uns bitte im Forum oder auf anderem Weg wissen.
+
 Übersicht
 =========
 
@@ -9,7 +13,7 @@ In |Fess| 15.8 wurde die **Content-Chunking-Funktion** — die Dokumentinhalte i
 und für jeden Chunk einen Embedding-Vektor generiert und speichert — in den Kern integriert.
 Die generierten Vektoren werden für zwei Zwecke verwendet:
 
-- **Semantische Suche** (experimentell): eine hybride Suche, die Schlüsselwortsuche (BM25) und Vektorsuche über
+- **Semantische Suche**: eine hybride Suche, die Schlüsselwortsuche (BM25) und Vektorsuche über
   Rank Fusion kombiniert. Dokumente, die der Anfrage semantisch nahestehen, können auch ohne
   exakte Schlüsselwortübereinstimmung gefunden werden.
 - **KI-Suchmodus (RAG)**: Bei der Antwortgenerierung werden nur die Chunks, die der Frage
@@ -582,10 +586,6 @@ Dokumente ``skipped``, vermuten Sie einen falschen Wert für ``content_chunker.c
 
 Verhalten der semantischen Suche
 ====================================
-
-.. note::
-
-   Die semantische Suche ist experimentell. Sie kann in einer zukünftigen Version inkompatibel geändert oder entfernt werden (siehe :doc:`experimental-features`). Das Content-Chunking und seine Nutzung durch den KI-Suchmodus sind nicht experimentell. Wenn Ihnen etwas auffällt, lassen Sie es uns bitte im Forum oder auf anderem Weg wissen.
 
 Das Setzen von ``content_chunker.search.enabled=true`` registriert den semantischen Sucher bei
 Rank Fusion, das dann die Ergebnisse der Schlüsselwortsuche mit denen der Vektorsuche

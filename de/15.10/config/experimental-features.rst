@@ -48,8 +48,16 @@ Experimentelle Funktionen dieser Version
      - 15.8
      - ``content_chunker.search.enabled=true`` (``system.properties``)
      - :doc:`search-semantic`
+   * - Content-Chunking
+     - 15.8
+     - ``content_chunker.enabled=true`` (``system.properties``)
+     - :doc:`search-semantic`
+   * - KI-Suchmodus (RAG)
+     - 15.5
+     - ``rag.chat.enabled=true``
+     - :doc:`rag-chat`, :doc:`../api/api-chat`
 
-Das Content-Chunking (``content_chunker.enabled``) und der KI-Suchmodus, der es nutzt, sind nicht experimentell. Ein Plugin, das die semantische Suche verwendet, etwa ``fess-webapp-multimodal``, verwendet eine experimentelle Funktion.
+Ein Plugin, das die semantische Suche verwendet, etwa ``fess-webapp-multimodal``, verwendet eine experimentelle Funktion.
 
 Protokoll beim Start
 ======================

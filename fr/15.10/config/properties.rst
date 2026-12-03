@@ -2369,7 +2369,7 @@ Web
     - Nombre de secondes entre deux consultations, par une session de connexion d'un utilisateur local, de son document utilisateur dans l'index des utilisateurs, pour détecter un changement de mot de passe, un changement des rôles ou des groupes, ou une suppression (le nom de la clé ne mentionne que le mot de passe). Les autres sessions de connexion de l'utilisateur se terminent dans ce délai après la modification, sur n'importe quel nœud ; la session qui a changé le mot de passe est conservée. Avec 0 ou moins, l'index des utilisateurs est lu à chaque requête.
     - ``60``
   * - rag.chat.enabled
-    - Indique si la fonctionnalité de chat RAG est activée.
+    - [Experimental] Indique si la fonctionnalité de chat RAG est activée.
     - ``false``
   * - rag.chat.log.enabled
     - Indique s'il faut enregistrer l'utilisation de chaque requête de chat RAG (utilisateur, heure, appels au LLM et tokens) dans le journal de chat. La question et la réponse ne sont jamais enregistrées.

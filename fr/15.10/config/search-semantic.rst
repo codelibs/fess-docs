@@ -2,6 +2,10 @@
 Recherche sémantique (chunking de contenu + recherche vectorielle)
 =====================================================================
 
+.. note::
+
+   Le chunking de contenu et la recherche sémantique sont expérimentaux. Ils pourront changer de manière incompatible ou être supprimés dans une version future (voir :doc:`experimental-features`). Si vous remarquez un problème, signalez-le-nous, par exemple sur le forum.
+
 Aperçu
 ======
 
@@ -9,7 +13,7 @@ Dans |Fess| 15.8, la **fonctionnalité de chunking de contenu** — qui découpe
 documents en chunks et génère puis stocke un vecteur d'embedding pour chaque chunk — a été
 intégrée au cœur du produit. Les vecteurs générés sont utilisés à deux fins :
 
-- **Recherche sémantique** (expérimentale) : une recherche hybride qui combine la recherche par mots-clés (BM25)
+- **Recherche sémantique** : une recherche hybride qui combine la recherche par mots-clés (BM25)
   et la recherche vectorielle via le Rank Fusion. Les documents sémantiquement proches de la
   requête peuvent correspondre même sans chevauchement exact de mots-clés.
 - **Mode de recherche IA (RAG)** : lors de la génération d'une réponse, seuls les chunks
@@ -588,10 +592,6 @@ mais si presque tous les documents sont ``skipped``, soupçonnez une valeur erro
 
 Comportement de la recherche sémantique
 ==========================================
-
-.. note::
-
-   La recherche sémantique est expérimentale. Elle pourra changer de manière incompatible ou être supprimée dans une version future (voir :doc:`experimental-features`). Le chunking de contenu et son utilisation par le mode de recherche IA ne sont pas expérimentaux. Si vous remarquez un problème, signalez-le-nous, par exemple sur le forum.
 
 Définir ``content_chunker.search.enabled=true`` enregistre le moteur de recherche sémantique
 auprès du Rank Fusion, qui fusionne ensuite les résultats de la recherche par mots-clés avec ceux
