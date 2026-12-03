@@ -110,9 +110,6 @@ Versions actuellement prises en charge
    * - 15.1.x
      - 2027-01-01
      - 🟢 Prise en charge
-   * - 15.0.x
-     - 2026-12-01
-     - 🟢 Prise en charge
 .. GENERATED-END: supported-versions
 
 Versions en fin de vie
@@ -124,6 +121,8 @@ Versions en fin de vie
 
    * - Fess
      - Date EOL
+   * - 15.0.x
+     - 2026-12-01
    * - 14.19.x
      - 2026-08-01
    * - 14.18.x

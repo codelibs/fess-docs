@@ -52,9 +52,6 @@ Versions stables testées et vérifiées.
    * - `Fess 15.1.0 <https://github.com/codelibs/fess/releases/tag/fess-15.1.0>`_
      - `21 <https://adoptium.net/temurin/releases?version=21>`_
      - `OpenSearch 3.1.0 <https://opensearch.org/versions/opensearch-3-1-0.html>`_
-   * - `Fess 15.0.0 <https://github.com/codelibs/fess/releases/tag/fess-15.0.0>`_
-     - `21 <https://adoptium.net/temurin/releases?version=21>`_
-     - `OpenSearch 3.0.0 <https://opensearch.org/versions/opensearch-3-0-0.html>`_
 
 Veuillez consulter le guide d'installation pour les méthodes d'installation.
 
@@ -71,6 +68,9 @@ Versions antérieures (EOL)
    * - Version
      - Java
      - Moteur de recherche
+   * - `Fess 15.0.0 <https://github.com/codelibs/fess/releases/tag/fess-15.0.0>`_
+     - `21 <https://adoptium.net/temurin/releases?version=21>`_
+     - `OpenSearch 3.0.0 <https://opensearch.org/versions/opensearch-3-0-0.html>`_
    * - `Fess 14.19.2 <https://github.com/codelibs/fess/releases/tag/fess-14.19.2>`_
      - `17 <https://adoptium.net/temurin/releases?version=17>`_
      - `OpenSearch 2.19.1 <https://opensearch.org/versions/opensearch-2-19-1.html>`_
