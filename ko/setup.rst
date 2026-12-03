@@ -64,8 +64,6 @@ Docker Desktop 시작
 
 Windows 메뉴 내의 "Docker Desktop"을 클릭하여 시작합니다.
 
-|image2|
-
 Docker Desktop 시작 후 이용 약관이 표시되므로 "I accept the terms"에 체크하고 "Accept" 버튼을 클릭합니다.
 
 튜토리얼 시작 안내가 나오지만 여기서는 "Skip tutorial"을 클릭하여 건너뜁니다.
@@ -191,7 +189,6 @@ Fess 설정이 완료되었으면 다음 문서를 참조하여 Fess를 활용�
 
 문제가 발생한 경우 :doc:`15.9/install/troubleshooting` 을 참조하세요.
 
-.. |image0| image:: ../resources/images/en/install/dockerdesktop-1.png
-.. |image1| image:: ../resources/images/en/install/dockerdesktop-2.png
-.. |image2| image:: ../resources/images/en/install/dockerdesktop-3.png
-.. |image3| image:: ../resources/images/en/install/dockerdesktop-4.png
+.. |image0| image:: ../resources/images/ko/install/dockerdesktop-1.png
+.. |image1| image:: ../resources/images/ko/install/dockerdesktop-2.png
+.. |image3| image:: ../resources/images/ko/install/dockerdesktop-4.png

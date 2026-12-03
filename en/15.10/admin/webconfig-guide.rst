@@ -178,7 +178,7 @@ To create a Web Crawling configuration to crawl pages under https://fess.codelib
    * - URLs
      - https://fess.codelibs.org/
    * - Included URLs for Crawling
-     - https://fess.codelibs.org/.\*
+     - ``https://fess.codelibs.org/.*``
 
 Other configuration values can use default settings.
 

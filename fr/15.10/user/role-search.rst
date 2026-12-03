@@ -52,7 +52,7 @@ Pour les utilisateurs disposant des droits d'administrateur, il est également p
 
 
 
-.. |image0| image:: ../../../resources/images/en/15.10/user/role-search-1.png
+.. |image0| image:: ../../../resources/images/fr/15.10/user/role-search-1.png
 .. pdf   :width: 200 px
-.. |image1| image:: ../../../resources/images/en/15.10/user/role-search-2.png
+.. |image1| image:: ../../../resources/images/fr/15.10/user/role-search-2.png
 .. pdf   :width: 300 px

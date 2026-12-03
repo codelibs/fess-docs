@@ -196,7 +196,7 @@ Fess는 Docker, ZIP, RPM, DEB로 배포됩니다.
 참고 자료
 =========
 
-- `Fess 문서(안정 버전) <https://fess.codelibs.org/ko/stable/>`__
+- `Fess 문서(안정 버전) <https://fess.codelibs.org/ko/documentation.html>`__
 - `시스템 요구사항 <https://fess.codelibs.org/ko/stable/install/prerequisites.html>`__
 - `플러그인 <https://fess.codelibs.org/ko/stable/admin/plugin-guide.html>`__
 - `플러그인 아키텍처 <https://fess.codelibs.org/ko/stable/dev/plugin-architecture.html>`__

@@ -178,7 +178,7 @@ Um eine Web-Crawl-Konfiguration zu erstellen, die Seiten unter https://fess.code
    * - URLs
      - https://fess.codelibs.org/
    * - Zu crawlende URL
-     - https://fess.codelibs.org/.\*
+     - ``https://fess.codelibs.org/.*``
 
 Andere Konfigurationswerte verwenden Standardwerte.
 

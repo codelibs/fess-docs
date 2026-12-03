@@ -196,7 +196,7 @@ The list of articles is also available on the :doc:`../guide` page.
 References
 ==========
 
-- `Fess Documentation (stable) <https://fess.codelibs.org/stable/>`__
+- `Fess Documentation (stable) <https://fess.codelibs.org/documentation.html>`__
 - `System Requirements <https://fess.codelibs.org/stable/install/prerequisites.html>`__
 - `Plugin <https://fess.codelibs.org/stable/admin/plugin-guide.html>`__
 - `Plugin Architecture <https://fess.codelibs.org/stable/dev/plugin-architecture.html>`__

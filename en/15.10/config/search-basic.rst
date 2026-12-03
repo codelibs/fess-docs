@@ -15,7 +15,7 @@ Default Behavior
 ----------------
 
 The default value of ``query.track.total.hits`` is ``10000``.
-Therefore, when search results exceed 10,000 items, the search results screen displays "Approximately 10,000 or more results."
+Therefore, when search results exceed 10,000 items, the search results screen displays the count as "over 10,000."
 This is the default setting where OpenSearch limits the upper bound for counting exact total hits to the value of ``query.track.total.hits``, in order to reduce the performance impact of large-scale searches.
 
 Search Example

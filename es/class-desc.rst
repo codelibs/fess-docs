@@ -13,13 +13,6 @@ Arquitectura General
 
 Fess consta de los siguientes componentes principales:
 
-.. figure:: ../resources/images/en/architecture-overview.png
-   :scale: 100%
-   :alt: Descripción general de la arquitectura de Fess
-   :align: center
-
-   Descripción general de la arquitectura de Fess
-
 Componentes Principales
 ========================
 

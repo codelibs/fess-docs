@@ -51,7 +51,7 @@
 如果用户拥有管理员权限，也可以从同一菜单中选择「管理」，进入管理界面。
 
 
-.. |image0| image:: ../../../resources/images/en/15.10/user/role-search-1.png
+.. |image0| image:: ../../../resources/images/zh-cn/15.10/user/role-search-1.png
 .. pdf   :width: 200 px
-.. |image1| image:: ../../../resources/images/en/15.10/user/role-search-2.png
+.. |image1| image:: ../../../resources/images/zh-cn/15.10/user/role-search-2.png
 .. pdf   :width: 300 px

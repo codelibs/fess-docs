@@ -84,10 +84,6 @@ Dann wird die Vertriebskonfiguration zur Liste unter Crawler > Rollen hinzugefü
 
 Registrieren Sie auf die gleiche Weise die Crawler-Rolle für eng mit dem Namen „Technik".
 
-Crawler-Rollenliste
-|image1|
-
-
 Benutzererstellung
 --------------
 
@@ -190,8 +186,7 @@ Referenzmaterialien
 
 -  `Fess <https://fess.codelibs.org/ja/>`__
 
-.. |image0| image:: ../../resources/images/en/article/3/role-1.png
-.. |image1| image:: ../../resources/images/en/article/3/role-2.png
+.. |image0| image:: ../../resources/images/de/article/3/role-1.png
 .. |image2| image:: ../../resources/images/en/article/3/logout.png
 .. |image3| image:: ../../resources/images/en/article/3/search-by-sales.png
 .. |image4| image:: ../../resources/images/en/article/3/search-by-eng.png

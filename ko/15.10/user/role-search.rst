@@ -51,7 +51,7 @@
 관리자 권한을 가진 사용자의 경우, 같은 메뉴에서 "관리"를 선택하여 관리 화면으로 이동할 수도 있습니다.
 
 
-.. |image0| image:: ../../../resources/images/en/15.10/user/role-search-1.png
+.. |image0| image:: ../../../resources/images/ko/15.10/user/role-search-1.png
 .. pdf   :width: 200 px
-.. |image1| image:: ../../../resources/images/en/15.10/user/role-search-2.png
+.. |image1| image:: ../../../resources/images/ko/15.10/user/role-search-2.png
 .. pdf   :width: 300 px

@@ -13,13 +13,6 @@ Fessは検索システムの構築を容易にするため、モジュール化�
 
 Fessは以下の主要なコンポーネントで構成されています:
 
-.. figure:: ../resources/images/ja/architecture-overview.png
-   :scale: 100%
-   :alt: Fessアーキテクチャ概要図
-   :align: center
-
-   Fessのアーキテクチャ概要
-
 主要コンポーネント
 ==================
 

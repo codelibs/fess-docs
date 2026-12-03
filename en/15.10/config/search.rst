@@ -1,3 +1,5 @@
+:canonical: search-basic
+
 ====================
 Search Functionality
 ====================

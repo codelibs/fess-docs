@@ -15,7 +15,7 @@ Standardverhalten
 -----------------
 
 Der Standardwert von ``query.track.total.hits`` ist ``10000``.
-Wenn Suchergebnisse 10.000 Treffer überschreiten, wird auf dem Suchergebnisbildschirm „ca. 10.000 oder mehr Treffer" angezeigt.
+Wenn Suchergebnisse 10.000 Treffer überschreiten, wird auf dem Suchergebnisbildschirm als Trefferzahl „über 10.000" angezeigt.
 Dies ist die Standardeinstellung, bei der OpenSearch die Obergrenze für die genaue Gesamttrefferanzahl auf den Wert von ``query.track.total.hits`` begrenzt, um die Leistungsauswirkungen bei umfangreichen Suchen zu reduzieren.
 
 Suchbeispiel

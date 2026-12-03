@@ -355,7 +355,7 @@ JSP 파일에서 이용하는 CSS 파일을 변경하고 싶은 경우 "app/css"
 .. |image4| image:: ../../resources/images/en/article/1/web-crawl-conf-1.png
 .. |image5| image:: ../../resources/images/en/article/1/web-crawl-conf-2.png
 .. |image6| image:: ../../resources/images/en/article/1/web-crawl-conf-3.png
-.. |image7| image:: ../../resources/images/en/article/1/scheduler.png
+.. |image7| image:: ../../resources/images/ko/article/1/scheduler.png
 .. |image8| image:: ../../resources/images/en/article/1/session-info-1.png
 .. |image9| image:: ../../resources/images/en/article/1/session-info-2.png
 .. |image10| image:: ../../resources/images/en/article/1/search-result.png

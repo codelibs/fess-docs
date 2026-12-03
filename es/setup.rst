@@ -64,8 +64,6 @@ Inicio de Docker Desktop
 
 Haga clic en "Docker Desktop" en el menú de Windows para iniciarlo.
 
-|image2|
-
 Después de iniciar Docker Desktop, se mostrarán los términos de uso, marque "I accept the terms" y haga clic en el botón "Accept".
 
 Aparecerá una guía para iniciar el tutorial, pero haga clic en "Skip tutorial" para omitirlo.
@@ -191,7 +189,6 @@ Una vez configurado Fess, consulte la siguiente documentación para continuar:
 
 Si encuentra algún problema, consulte :doc:`15.9/install/troubleshooting`.
 
-.. |image0| image:: ../resources/images/en/install/dockerdesktop-1.png
-.. |image1| image:: ../resources/images/en/install/dockerdesktop-2.png
-.. |image2| image:: ../resources/images/en/install/dockerdesktop-3.png
-.. |image3| image:: ../resources/images/en/install/dockerdesktop-4.png
+.. |image0| image:: ../resources/images/es/install/dockerdesktop-1.png
+.. |image1| image:: ../resources/images/es/install/dockerdesktop-2.png
+.. |image3| image:: ../resources/images/es/install/dockerdesktop-4.png

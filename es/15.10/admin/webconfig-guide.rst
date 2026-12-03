@@ -178,7 +178,7 @@ Para crear una configuración de rastreo web que rastree páginas debajo de http
    * - URLs
      - https://fess.codelibs.org/
    * - URL a rastrear
-     - https://fess.codelibs.org/.\*
+     - ``https://fess.codelibs.org/.*``
 
 Use los valores predeterminados para los otros valores de configuración.
 

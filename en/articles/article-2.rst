@@ -84,10 +84,6 @@ Then, the Sales Department configuration will be added to the Crawler > Role lis
 
 Similarly, register "Technical Department" as the name of the crawler role for the eng role.
 
-Crawler Role List
-|image1|
-
-
 Creating Users
 --------------
 
@@ -191,7 +187,6 @@ References
 -  `Fess <https://fess.codelibs.org/ja/>`__
 
 .. |image0| image:: ../../resources/images/en/article/3/role-1.png
-.. |image1| image:: ../../resources/images/en/article/3/role-2.png
 .. |image2| image:: ../../resources/images/en/article/3/logout.png
 .. |image3| image:: ../../resources/images/en/article/3/search-by-sales.png
 .. |image4| image:: ../../resources/images/en/article/3/search-by-eng.png

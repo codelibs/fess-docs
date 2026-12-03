@@ -196,7 +196,7 @@ Fess 以 Docker、ZIP、RPM、DEB 的形式发布。
 参考资料
 ========
 
-- `Fess 文档（稳定版） <https://fess.codelibs.org/zh-cn/stable/>`__
+- `Fess 文档（稳定版） <https://fess.codelibs.org/zh-cn/documentation.html>`__
 - `系统要求 <https://fess.codelibs.org/zh-cn/stable/install/prerequisites.html>`__
 - `插件 <https://fess.codelibs.org/zh-cn/stable/admin/plugin-guide.html>`__
 - `插件架构 <https://fess.codelibs.org/zh-cn/stable/dev/plugin-architecture.html>`__
