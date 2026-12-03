@@ -160,6 +160,10 @@ This property behaves as follows:
 Rank Fusion in the Search Engine
 ================================
 
+.. note::
+
+   This feature is experimental. It may change incompatibly or be removed in a future release (see :doc:`experimental-features`). If you notice any issue, please let us know on the forum or elsewhere.
+
 Setting ``rank.fusion.engine.enabled=true`` has OpenSearch, rather than |Fess|, perform the fusion.
 The searchers' queries are combined into a single search request (a ``hybrid`` query), and an
 OpenSearch search pipeline normalizes and combines the scores. Because the fusion happens in one

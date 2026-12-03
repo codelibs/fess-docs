@@ -163,6 +163,10 @@ Esta propiedad se comporta de la siguiente manera:
 Rank Fusion en el motor de búsqueda
 ===================================
 
+.. note::
+
+   Esta función es experimental. En una versión futura puede cambiar de forma incompatible o eliminarse (consulte :doc:`experimental-features`). Si observa algún problema, háganoslo saber en el foro o por otra vía.
+
 Si establece ``rank.fusion.engine.enabled=true``, la fusión la realiza OpenSearch en lugar de
 |Fess|. Las consultas de los buscadores se combinan en una única solicitud de búsqueda (una
 consulta ``hybrid``), y un search pipeline de OpenSearch normaliza y combina las puntuaciones.

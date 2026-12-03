@@ -2,6 +2,10 @@
 API des tags
 ============
 
+.. note::
+
+   Cette fonctionnalité est expérimentale. Elle pourra changer de manière incompatible ou être supprimée dans une version future (voir :doc:`../config/experimental-features`). Si vous remarquez un problème, signalez-le-nous, par exemple sur le forum.
+
 Ce document décrit l'API des tags v2 de |Fess|, avec laquelle les utilisateurs connectés gèrent leurs
 propres tags et les posent sur des documents.
 Pour l'enveloppe de réponse commune, le modèle d'erreur et les jetons CSRF, voir :doc:`api-overview`.

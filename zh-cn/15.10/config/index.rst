@@ -9,6 +9,7 @@
 
    intro
    properties
+   experimental-features
 
 .. toctree::
    :maxdepth: 2

@@ -2,6 +2,10 @@
 API de etiquetas de usuario
 ===========================
 
+.. note::
+
+   Esta función es experimental. En una versión futura puede cambiar de forma incompatible o eliminarse (consulte :doc:`../config/experimental-features`). Si observa algún problema, háganoslo saber en el foro o por otra vía.
+
 Este documento describe la API de etiquetas de usuario v2 de |Fess|, con la que los usuarios que han
 iniciado sesión gestionan sus propias etiquetas y las asignan a documentos. Para el sobre de
 respuesta común, el modelo de errores y CSRF, consulte :doc:`api-overview`.

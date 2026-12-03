@@ -149,6 +149,10 @@ JVM 系统属性
 在搜索引擎中执行 Rank Fusion
 ============================
 
+.. note::
+
+   此功能为实验性（Experimental）功能，今后可能进行不兼容的变更或被删除（请参阅 :doc:`experimental-features` ）。如发现任何问题，请通过论坛等方式告知我们。
+
 设置 ``rank.fusion.engine.enabled=true`` 后，融合将由 OpenSearch 而非 |Fess| 执行。
 各搜索器的查询会合并为一个搜索请求（``hybrid`` 查询），并由 OpenSearch 的搜索管道对分数进行
 归一化和组合。由于融合在一次请求中完成，总命中数量和分面数量也反映融合后的结果集。

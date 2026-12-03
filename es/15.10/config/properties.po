@@ -171,6 +171,9 @@ msgstr "Campos que escribe la exportación de resultados de búsqueda (separados
 msgid "Maximum number of search result exports per minute for each user (each client IP for a guest). 0 or less disables the limit."
 msgstr "Número máximo de exportaciones de resultados de búsqueda por minuto para cada usuario (cada IP de cliente en el caso de un invitado). 0 o menos deshabilita el límite."
 
+msgid "[Experimental] Whether to enable the similar-documents API (/api/v2/documents/{docId}/similar)."
+msgstr "[Experimental] Si se activa la API de documentos similares (/api/v2/documents/{docId}/similar)."
+
 msgid "Maximum number of similar-document requests (/api/v2/documents/{docId}/similar) per minute for each user (each client IP for a guest). 0 or less disables the limit."
 msgstr "Número máximo de solicitudes de documentos similares (/api/v2/documents/{docId}/similar) por minuto para cada usuario (cada IP de cliente en el caso de un invitado). 0 o menos deshabilita el límite."
 
@@ -1107,14 +1110,14 @@ msgstr "Constante de rango para rank fusion."
 msgid "Number of threads for rank fusion."
 msgstr "Número de hilos para rank fusion."
 
-msgid "Maximum time (milliseconds) to wait for the searchers other than the main one when Fess fuses their results itself (rank.fusion.engine.enabled=false). A searcher that has not answered by then is left out of that search, and the results are flagged as partial and timed out. The main searcher is always waited for. 0 or less waits without a limit."
-msgstr "Tiempo máximo (milisegundos) de espera de los buscadores distintos del principal cuando Fess fusiona por sí mismo sus resultados (rank.fusion.engine.enabled=false). Un buscador que no ha respondido para entonces se deja fuera de esa búsqueda, y los resultados se marcan como parciales y con el tiempo de espera agotado. Siempre se espera al buscador principal. 0 o menos espera sin límite."
+msgid "Maximum time (milliseconds) to wait for the searchers other than the main one: for their results when Fess fuses them itself (rank.fusion.engine.enabled=false), and for their queries, such as the embedding of the semantic query, when the search engine fuses them. A searcher that has not answered by then is left out of that search, and the results are flagged as partial and timed out. The main searcher is always waited for. 0 or less waits without a limit."
+msgstr "Tiempo máximo (milisegundos) de espera de los buscadores distintos del principal: de sus resultados cuando Fess los fusiona por sí mismo (rank.fusion.engine.enabled=false), y de sus consultas, como el embedding de la consulta semántica, cuando los fusiona el motor de búsqueda. Un buscador que no ha respondido para entonces se deja fuera de esa búsqueda, y los resultados se marcan como parciales y con el tiempo de espera agotado. Siempre se espera al buscador principal. 0 o menos espera sin límite."
 
 msgid "Score field for rank fusion."
 msgstr "Campo de puntuación para rank fusion."
 
-msgid "Whether the search engine performs rank fusion. When true, the searchers that can take part contribute their queries to a single request, so facets and total hits describe the fused result set. When false, Fess fuses the searchers' results itself."
-msgstr "Indica si el motor de búsqueda realiza la rank fusion. Cuando es true, los buscadores que pueden participar aportan sus consultas a una única solicitud, de modo que las facetas y el total de resultados describen el conjunto de resultados fusionado. Cuando es false, Fess fusiona por sí mismo los resultados de los buscadores."
+msgid "[Experimental] Whether the search engine performs rank fusion. When true, the searchers that can take part contribute their queries to a single request, so facets and total hits describe the fused result set. When false, Fess fuses the searchers' results itself."
+msgstr "[Experimental] Indica si el motor de búsqueda realiza la rank fusion. Cuando es true, los buscadores que pueden participar aportan sus consultas a una única solicitud, de modo que las facetas y el total de resultados describen el conjunto de resultados fusionado. Cuando es false, Fess fusiona por sí mismo los resultados de los buscadores."
 
 msgid "How the search engine combines the fused scores: rrf, arithmetic_mean, geometric_mean or harmonic_mean."
 msgstr "Cómo combina el motor de búsqueda las puntuaciones fusionadas: rrf, arithmetic_mean, geometric_mean o harmonic_mean."
@@ -1185,8 +1188,8 @@ msgstr "Indica si se registran las condiciones de búsqueda de los usuarios que 
 msgid "Maximum number of search history entries returned per user."
 msgstr "Número máximo de entradas del historial de búsqueda que se devuelven por usuario."
 
-msgid "Whether logged-in users can tag documents. Each tag belongs to the user who created it."
-msgstr "Indica si los usuarios que han iniciado sesión pueden etiquetar documentos. Cada etiqueta pertenece al usuario que la creó."
+msgid "[Experimental] Whether logged-in users can tag documents. Each tag belongs to the user who created it."
+msgstr "[Experimental] Indica si los usuarios que han iniciado sesión pueden etiquetar documentos. Cada etiqueta pertenece al usuario que la creó."
 
 msgid "Maximum length of a tag name, in code points."
 msgstr "Longitud máxima del nombre de una etiqueta, en puntos de código."
@@ -2142,8 +2145,8 @@ msgstr "Número máximo de buckets de límite de tasa de inicio de sesión que s
 msgid "Interval between SSE keep-alive pings emitted by /api/v2/chat/stream. The ping is a comment-only line (\": keepalive\\n\\n\") that does not affect the event stream but defeats intermediaries (nginx default proxy_read_timeout is 60s) that drop idle connections during long LLM phases. Set <=0 to disable. Unit: milliseconds."
 msgstr "Intervalo entre los pings de keep-alive de SSE que emite /api/v2/chat/stream. El ping es una línea de solo comentario (\": keepalive\\n\\n\") que no afecta al flujo de eventos pero neutraliza a los intermediarios (el proxy_read_timeout predeterminado de nginx es 60s) que descartan las conexiones inactivas durante las fases largas del LLM. Establezca <=0 para deshabilitarlo. Unidad: milisegundos."
 
-msgid "Passkey (WebAuthn) login for local users. The feature is off by default. It also stays off when it is enabled but passkey.rp.id or passkey.origins is empty (a warning is logged once), so the relying party has to be named explicitly."
-msgstr "Inicio de sesión con llave de acceso (WebAuthn) para usuarios locales. La función está desactivada de forma predeterminada. También permanece desactivada cuando está habilitada pero passkey.rp.id o passkey.origins está vacío (se registra una advertencia una sola vez), por lo que la parte confiante debe indicarse de forma explícita."
+msgid "[Experimental] Passkey (WebAuthn) login for local users. The feature is off by default. It also stays off when it is enabled but passkey.rp.id or passkey.origins is empty (a warning is logged once), so the relying party has to be named explicitly."
+msgstr "[Experimental] Inicio de sesión con llave de acceso (WebAuthn) para usuarios locales. La función está desactivada de forma predeterminada. También permanece desactivada cuando está habilitada pero passkey.rp.id o passkey.origins está vacío (se registra una advertencia una sola vez), por lo que la parte confiante debe indicarse de forma explícita."
 
 msgid "Relying party ID: the registrable domain the passkeys are bound to, e.g. example.com. A passkey works on this host and its subdomains only, and cannot be moved to another ID later."
 msgstr "ID de la parte confiante: el dominio registrable al que quedan vinculadas las llaves de acceso, p. ej. example.com. Una llave de acceso funciona solo en este host y en sus subdominios, y no se puede trasladar después a otro ID."

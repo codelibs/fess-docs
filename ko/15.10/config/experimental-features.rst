@@ -1,0 +1,65 @@
+.. _experimental-features:
+
+===========================
+Experimental(실험적) 기능
+===========================
+
+Experimental 기능은 향후 호환되지 않게 변경되거나 제거될 수 있는 기능입니다. 이 기능이 만든 인덱스나 필드의 데이터 마이그레이션은 보장하지 않습니다. 변경, 제거, 정식 기능으로의 전환은 릴리스 노트와 ``UPGRADING.md`` 를 통해 알립니다. 문제가 있으면 포럼 등을 통해 알려 주세요.
+
+취급 방식
+===========
+
+- Experimental 기능은 기본적으로 모두 비활성화되어 있습니다. 활성화하지 않는 한 동작은 바뀌지 않습니다.
+- 정식 기능이 되면 Experimental 표시를 제거하고 릴리스 노트에서 알립니다.
+- 제거하는 경우에는 릴리스 노트와 ``UPGRADING.md`` 에 기재합니다. 사전 지원 중단 예고 기간이 없을 수 있습니다.
+
+대상 기능
+===========
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 14 34 24
+
+   * - 기능
+     - 추가된 버전
+     - 활성화 설정
+     - 문서
+   * - 패스키(WebAuthn) 로그인
+     - 15.10
+     - ``passkey.enabled=true``
+     - :doc:`security-passkey`
+   * - OpenSearch 세션 저장소
+     - 15.10
+     - 환경 변수 ``FESS_SESSION_STORE=opensearch``
+     - :doc:`session-store`
+   * - 유사 문서 API
+     - 15.10
+     - ``api.search.similar=true``
+     - :doc:`../api/api-similar`
+   * - 사용자 태그
+     - 15.9
+     - ``user.tag.enabled=true``
+     - :doc:`../admin/tagtype-guide`, :doc:`../api/api-tag`
+   * - 검색 엔진 측에서의 Rank Fusion
+     - 15.9
+     - ``rank.fusion.engine.enabled=true``
+     - :ref:`rank-fusion-engine`
+   * - 시맨틱 검색
+     - 15.8
+     - ``content_chunker.search.enabled=true`` (``system.properties``)
+     - :doc:`search-semantic`
+
+콘텐츠 청킹( ``content_chunker.enabled`` )과 이를 사용하는 AI 검색 모드는 Experimental 이 아닙니다. 시맨틱 검색을 사용하는 플러그인( ``fess-webapp-multimodal`` 등)은 Experimental 기능을 사용하게 됩니다.
+
+시작 시 로그
+==============
+
+활성화된 Experimental 기능이 있으면 |Fess| 를 시작할 때 기능마다 경고 한 줄을 ``fess.log`` 에 출력합니다::
+
+    Experimental feature is enabled: feature=passkey, key=passkey.enabled. It may change or be removed in a future release. If you notice any issue, please let us know: https://discuss.codelibs.org/c/FessEN/
+
+연락처
+========
+
+- 포럼: https://discuss.codelibs.org/c/FessEN/
+- GitHub Issues: https://github.com/codelibs/fess/issues

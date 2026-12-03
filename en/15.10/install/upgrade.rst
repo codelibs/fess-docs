@@ -719,7 +719,7 @@ The ZIP procedure in Step 3 copies ``fess_config.properties`` from the old insta
      - ``esreq``
      - The help icon of the "Request to OpenSearch" screen (``/admin/sereq/``) opens ``sereq-guide.html``, which does not exist. Use ``esreq``, the name of the guide of that screen.
 
-15.10 also adds the following keys to ``fess_config.properties``: ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.progress.interval``, ``crawler.metadata.content.image.includes``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled`` and ``search.result.link.schemes``. They are missing from a file carried over from 15.9, so 15.10 uses the value it ships for each of them and writes a warning to ``fess.log`` the first time it reads the key, once per key. A key that nothing reads in your setup (for example ``passkey.rp.id``, ``passkey.origins`` and ``passkey.rp.name`` while passkeys are off) gives no warning. Nothing breaks; add the keys from the 15.10 file to stop the warnings.
+15.10 also adds the following keys to ``fess_config.properties``: ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.progress.interval``, ``crawler.metadata.content.image.includes``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled`` and ``search.result.link.schemes``. They are missing from a file carried over from 15.9, so 15.10 uses the value it ships for each of them and writes a warning to ``fess.log`` the first time it reads the key, once per key. A key that nothing reads in your setup (for example ``passkey.rp.id``, ``passkey.origins`` and ``passkey.rp.name`` while passkeys are off) gives no warning. Nothing breaks; add the keys from the 15.10 file to stop the warnings.
 
 .. _upgrade-1510-failure-url:
 
@@ -877,6 +877,15 @@ Other Behavior Changes
 - The role choices of the user form on the user management screen list every role. Up to 15.9 only the first 1,000 roles were offered.
 - The admin screens of an access token show the token as a fixed-length mask instead of its value. Copy the value from the page instead of reading it.
 
+.. _upgrade-1510-experimental:
+
+Experimental Features
+-----------------------
+
+From 15.10, some features are marked experimental (see :doc:`../config/experimental-features`): passkey (WebAuthn) login, the OpenSearch session store, the similar documents API, user tags, rank fusion in the search engine, and semantic search.
+
+User tags, rank fusion in the search engine and semantic search were released in earlier versions; the designation itself changes neither their behaviour nor their settings. Content chunking and the AI search mode are not experimental. |Fess| writes a warning to ``fess.log`` at startup for each experimental feature that is enabled.
+
 .. _upgrade-1510-new-api:
 
 API added in 15.10
@@ -884,7 +893,7 @@ API added in 15.10
 
 15.10 adds the following APIs. The OpenAPI changes are additions only, so existing clients keep working unchanged.
 
-- ``GET /api/v2/documents/{docId}/similar``: lists documents with the same content (:doc:`../api/api-similar`). Calls are limited by ``api.search.similar.rate.limit.per.minute`` (default ``30``).
+- ``GET /api/v2/documents/{docId}/similar``: lists documents with the same content (:doc:`../api/api-similar`). Calls are limited by ``api.search.similar.rate.limit.per.minute`` (default ``30``). It is available when ``api.search.similar=true`` (disabled by default); ``features.similar_documents`` of ``GET /api/v2/ui/config`` tells whether it is.
 - ``theme_settings`` in ``GET /api/v2/ui/config``: the contents of "Theme Settings" under System > General in the admin screen (:doc:`../api/api-uiconfig`).
 - ``GET /api/admin/crawlinginfo/progress``: the progress of each running crawl configuration (:doc:`../api/admin/api-admin-crawlinginfo`).
 - ``mime_type``, ``http_status_code`` and ``content_length`` in ``/api/admin/failureurl``: information about the response of the failed URL (:doc:`../api/admin/api-admin-failureurl`).

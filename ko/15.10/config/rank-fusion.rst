@@ -155,6 +155,10 @@ JVM 시스템 프로퍼티
 검색 엔진 측에서의 Rank Fusion
 ================================
 
+.. note::
+
+   이 기능은 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다( :doc:`experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주세요.
+
 ``rank.fusion.engine.enabled=true`` 를 설정하면 융합을 |Fess|\ 가 아닌 OpenSearch가 수행합니다.
 각 검색기의 쿼리를 하나의 검색 요청(``hybrid`` 쿼리)으로 묶고, OpenSearch의 검색 파이프라인에서
 스코어를 정규화·결합합니다. 한 번의 요청으로 융합하므로 총 히트 건수와 패싯 건수도 융합 후의

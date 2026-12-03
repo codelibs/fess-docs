@@ -742,7 +742,7 @@ La procédure ZIP de l'étape 3 copie ``fess_config.properties`` depuis l'ancien
      - ``esreq``
      - L'icône d'aide de l'écran « Requête à OpenSearch » (``/admin/sereq/``) ouvre ``sereq-guide.html``, qui n'existe pas. Utilisez ``esreq``, le nom du guide de cet écran.
 
-La version 15.10 ajoute aussi à ``fess_config.properties`` les clés suivantes : ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.progress.interval``, ``crawler.metadata.content.image.includes``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled`` et ``search.result.link.schemes``. Elles manquent dans un fichier repris de 15.9 ; 15.10 utilise donc la valeur qu'elle livre pour chacune d'elles et écrit un avertissement dans ``fess.log`` une fois par clé. Rien ne casse ; ajoutez les clés du fichier de 15.10 pour supprimer les avertissements.
+La version 15.10 ajoute aussi à ``fess_config.properties`` les clés suivantes : ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.progress.interval``, ``crawler.metadata.content.image.includes``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled`` et ``search.result.link.schemes``. Elles manquent dans un fichier repris de 15.9 ; 15.10 utilise donc la valeur qu'elle livre pour chacune d'elles et écrit un avertissement dans ``fess.log`` une fois par clé. Rien ne casse ; ajoutez les clés du fichier de 15.10 pour supprimer les avertissements.
 
 .. _upgrade-1510-failure-url:
 
@@ -900,6 +900,15 @@ Autres changements de comportement
 - Les choix de rôle du formulaire utilisateur de l'écran de gestion des utilisateurs listent tous les rôles. Jusqu'à la 15.9, seuls les 1 000 premiers rôles étaient proposés.
 - Les écrans d'administration d'un jeton d'accès affichent le jeton sous la forme d'un masque de longueur fixe au lieu de sa valeur. Copiez la valeur depuis la page au lieu de la lire.
 
+.. _upgrade-1510-experimental:
+
+Fonctionnalités expérimentales
+--------------------------------
+
+À partir de la 15.10, certaines fonctionnalités sont signalées comme expérimentales (voir :doc:`../config/experimental-features`) : la connexion par passkey (WebAuthn), le stockage des sessions dans OpenSearch, l'API des documents similaires, les tags utilisateur, le Rank Fusion dans le moteur de recherche et la recherche sémantique.
+
+Les tags utilisateur, le Rank Fusion dans le moteur de recherche et la recherche sémantique existaient dans des versions antérieures ; cette désignation ne modifie en elle-même ni leur comportement ni leurs paramètres. Le chunking de contenu et le mode de recherche IA ne sont pas expérimentaux. |Fess| écrit au démarrage un avertissement dans ``fess.log`` pour chaque fonctionnalité expérimentale activée.
+
 .. _upgrade-1510-new-api:
 
 API ajoutées dans 15.10
@@ -907,7 +916,7 @@ API ajoutées dans 15.10
 
 15.10 ajoute les API suivantes. Les modifications d'OpenAPI sont uniquement des ajouts : les clients existants continuent de fonctionner sans changement.
 
-- ``GET /api/v2/documents/{docId}/similar`` : liste les documents au contenu identique (:doc:`../api/api-similar`). Les appels sont limités par ``api.search.similar.rate.limit.per.minute`` (par défaut ``30``).
+- ``GET /api/v2/documents/{docId}/similar`` : liste les documents au contenu identique (:doc:`../api/api-similar`). Les appels sont limités par ``api.search.similar.rate.limit.per.minute`` (par défaut ``30``). Elle est disponible avec ``api.search.similar=true`` (désactivée par défaut) ; ``features.similar_documents`` de ``GET /api/v2/ui/config`` l'indique.
 - ``theme_settings`` dans ``GET /api/v2/ui/config`` : le contenu de « Paramètres du thème » sous Système > Général dans l'écran d'administration (:doc:`../api/api-uiconfig`).
 - ``GET /api/admin/crawlinginfo/progress`` : la progression de chaque configuration d'exploration en cours (:doc:`../api/admin/api-admin-crawlinginfo`).
 - ``mime_type``, ``http_status_code`` et ``content_length`` dans ``/api/admin/failureurl`` : informations sur la réponse de l'URL en échec (:doc:`../api/admin/api-admin-failureurl`).

@@ -2,6 +2,10 @@
 相似文档 API
 ============
 
+.. note::
+
+   此功能为实验性（Experimental）功能，今后可能进行不兼容的变更或被删除（请参阅 :doc:`../config/experimental-features` ）。如发现任何问题，请通过论坛等方式告知我们。
+
 本文档介绍 |Fess| 的 v2 相似文档 API，用于列出与指定文档内容相同的文档。公共响应信封和错误模型相关内容，请参阅 :doc:`api-overview` 。
 
 基础 URL 为 ``http://<Server Name>/api/v2/`` （本地环境示例： ``http://localhost:8080/api/v2`` ）。
@@ -23,6 +27,7 @@ HTTP 方法           GET
 
 返回与文档 ``docId`` 具有相同内容签名的文档。客户端可以据此在搜索结果旁提供“相似文档”链接。
 
+- 此 API 默认禁用。要使用它，请在 ``fess_config.properties`` 中设置 ``api.search.similar=true`` 并重启 |Fess| 。禁用期间返回 ``invalid_request`` (400)。可通过 ``/api/v2/ui/config`` 的 ``features.similar_documents`` 确认是否已启用。
 - 指定的文档和返回的文档都适用与 ``/api/v2/search`` 相同的角色过滤、虚拟主机过滤和附加查询。不存在的文档和调用方不可见的文档都会返回 ``not_found`` (404)。指定的文档本身以及 URL 相同的其他文档不会被返回。
 - 当 ``login.required=true`` 时，未登录的调用方会得到 ``auth_required`` (401)。访问令牌的使用方式与 ``/api/v2/search`` 相同。
 - 请求限制为每分钟 ``api.search.similar.rate.limit.per.minute`` （默认： ``30`` ， ``0`` 表示不限制）次，按已登录用户统计，访客按客户端 IP 统计。超过限制时返回 ``429`` 和 ``Retry-After`` 头。

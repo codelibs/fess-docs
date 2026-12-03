@@ -167,6 +167,10 @@ Ce paramètre se comporte comme suit :
 Rank Fusion dans le moteur de recherche
 =======================================
 
+.. note::
+
+   Cette fonctionnalité est expérimentale. Elle pourra changer de manière incompatible ou être supprimée dans une version future (voir :doc:`experimental-features`). Si vous remarquez un problème, signalez-le-nous, par exemple sur le forum.
+
 Définir ``rank.fusion.engine.enabled=true`` confie la fusion à OpenSearch plutôt qu'à |Fess|. Les
 requêtes des moteurs sont combinées en une seule requête de recherche (une requête ``hybrid``),
 et un pipeline de recherche OpenSearch normalise et combine les scores. La fusion ayant lieu en

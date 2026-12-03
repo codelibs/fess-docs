@@ -2,6 +2,10 @@
 Similar Documents API
 =====================
 
+.. note::
+
+   This feature is experimental. It may change incompatibly or be removed in a future release (see :doc:`../config/experimental-features`). If you notice any issue, please let us know on the forum or elsewhere.
+
 This document describes the v2 Similar Documents API of |Fess|, which lists the documents that have the same content as a given document. For the common response envelope and error model, see :doc:`api-overview`.
 
 The base URL is ``http://<Server Name>/api/v2/`` (local environment example: ``http://localhost:8080/api/v2``).
@@ -23,6 +27,7 @@ Endpoint            ``/api/v2/documents/{docId}/similar``
 
 Returns the documents that have the same content signature as the document ``docId``, so that a client can offer a "similar documents" link next to a hit.
 
+- The API is disabled by default. To use it, set ``api.search.similar=true`` in ``fess_config.properties`` and restart |Fess|. While it is disabled, it answers ``invalid_request`` (400). ``features.similar_documents`` of ``/api/v2/ui/config`` tells whether it is enabled.
 - The same role filter, virtual host filter and additional query as ``/api/v2/search`` apply to the given document and to the returned documents. A document that does not exist and a document the caller cannot see both return ``not_found`` (404). The given document, and any other document with the same URL, is never returned.
 - With ``login.required=true``, an anonymous caller gets ``auth_required`` (401). An access token can be used the same way as with ``/api/v2/search``.
 - Requests are limited to ``api.search.similar.rate.limit.per.minute`` (default: ``30``; ``0`` means unlimited) per minute, counted per logged-in user, or per client IP for a guest. Over the limit the endpoint answers ``429`` with a ``Retry-After`` header.

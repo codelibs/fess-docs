@@ -50,6 +50,7 @@ En caso de éxito (HTTP 200, UiConfigResponse), se devuelve una respuesta con el
           "user_favorite": false,
           "search_history": true,
           "search_export": false,
+          "similar_documents": false,
           "user_tag": false,
           "popular_word": true,
           "suggest_search_log": true,
@@ -235,6 +236,9 @@ Todos los campos son obligatorios.
    * - ``search_export``
      - boolean
      - Si la exportación de resultados de búsqueda (``GET /api/v2/documents/export``) está habilitada (``api.search.export``).
+   * - ``similar_documents``
+     - boolean
+     - Si la API de documentos similares (``GET /api/v2/documents/{docId}/similar``) está activada (``api.search.similar``).
    * - ``user_tag``
      - boolean
      - Si las etiquetas de usuario están habilitadas (``user.tag.enabled``): los endpoints de etiquetas (``/api/v2/tags``, ``/api/v2/documents/{docId}/tags``) responden y los resultados de búsqueda incluyen ``tags``.

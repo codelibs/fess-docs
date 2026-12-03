@@ -314,6 +314,9 @@ Kern
   * - api.search.export.rate.limit.per.minute
     - Maximale Anzahl von Suchergebnis-Exporten pro Minute für jeden Benutzer (für einen Gast pro Client-IP). 0 oder weniger deaktiviert das Limit.
     - ``10``
+  * - api.search.similar
+    - [Experimental] Ob die API für ähnliche Dokumente (/api/v2/documents/{docId}/similar) aktiviert wird.
+    - ``false``
   * - api.search.similar.rate.limit.per.minute
     - Maximale Anzahl von Anfragen nach ähnlichen Dokumenten (/api/v2/documents/{docId}/similar) pro Minute für jeden Benutzer (für einen Gast pro Client-IP). 0 oder weniger deaktiviert das Limit.
     - ``30``
@@ -1432,13 +1435,13 @@ Index
     - Anzahl der Threads für Rank Fusion.
     - ``-1``
   * - rank.fusion.timeout
-    - Maximale Zeit (Millisekunden), die auf die Searcher außer dem Haupt-Searcher gewartet wird, wenn Fess deren Ergebnisse selbst fusioniert (rank.fusion.engine.enabled=false). Ein Searcher, der bis dahin nicht geantwortet hat, wird aus dieser Suche ausgelassen, und die Ergebnisse werden als partiell und mit Timeout gekennzeichnet. Auf den Haupt-Searcher wird immer gewartet. 0 oder weniger wartet ohne Limit.
+    - Maximale Zeit (Millisekunden), die auf die Searcher außer dem Haupt-Searcher gewartet wird: auf ihre Ergebnisse, wenn Fess sie selbst fusioniert (rank.fusion.engine.enabled=false), und auf ihre Abfragen, etwa das Embedding der semantischen Abfrage, wenn die Suchmaschine sie fusioniert. Ein Searcher, der bis dahin nicht geantwortet hat, wird aus dieser Suche ausgelassen, und die Ergebnisse werden als partiell und mit Timeout gekennzeichnet. Auf den Haupt-Searcher wird immer gewartet. 0 oder weniger wartet ohne Limit.
     - ``10000``
   * - rank.fusion.score_field
     - Score-Feld für Rank Fusion.
     - ``rf_score``
   * - rank.fusion.engine.enabled
-    - Gibt an, ob die Suchmaschine Rank Fusion durchführt. Bei true steuern die Searcher, die teilnehmen können, ihre Abfragen zu einer einzigen Anfrage bei, sodass Facetten und Gesamttreffer die fusionierte Ergebnismenge beschreiben. Bei false fusioniert Fess die Ergebnisse der Searcher selbst.
+    - [Experimental] Gibt an, ob die Suchmaschine Rank Fusion durchführt. Bei true steuern die Searcher, die teilnehmen können, ihre Abfragen zu einer einzigen Anfrage bei, sodass Facetten und Gesamttreffer die fusionierte Ergebnismenge beschreiben. Bei false fusioniert Fess die Ergebnisse der Searcher selbst.
     - ``false``
   * - rank.fusion.combination.technique
     - Wie die Suchmaschine die fusionierten Scores kombiniert: rrf, arithmetic_mean, geometric_mean oder harmonic_mean.
@@ -1522,7 +1525,7 @@ Index
     - Maximale Anzahl von Suchverlaufseinträgen, die pro Benutzer zurückgegeben werden.
     - ``10``
   * - user.tag.enabled
-    - Gibt an, ob angemeldete Benutzer Dokumente taggen können. Jedes Tag gehört dem Benutzer, der es erstellt hat.
+    - [Experimental] Gibt an, ob angemeldete Benutzer Dokumente taggen können. Jedes Tag gehört dem Benutzer, der es erstellt hat.
     - ``false``
   * - user.tag.name.max.length
     - Maximale Länge eines Tag-Namens in Codepoints.
@@ -2498,7 +2501,7 @@ Web
     - Intervall zwischen den SSE-Keep-alive-Pings, die von /api/v2/chat/stream ausgegeben werden. Der Ping ist eine reine Kommentarzeile (": keepalive\\n\\n"), die den Event-Stream nicht beeinflusst, aber Zwischeninstanzen umgeht (der nginx-Standardwert für proxy_read_timeout ist 60s), die inaktive Verbindungen während langer LLM-Phasen trennen. Setzen Sie <=0 zum Deaktivieren. Einheit: Millisekunden.
     - ``15000``
   * - passkey.enabled
-    - Anmeldung lokaler Benutzer mit Passkey (WebAuthn). Die Funktion ist standardmäßig deaktiviert. Sie bleibt auch dann deaktiviert, wenn sie aktiviert ist, aber passkey.rp.id oder passkey.origins leer ist (eine Warnung wird einmal protokolliert); die Relying Party muss also ausdrücklich benannt werden.
+    - [Experimental] Anmeldung lokaler Benutzer mit Passkey (WebAuthn). Die Funktion ist standardmäßig deaktiviert. Sie bleibt auch dann deaktiviert, wenn sie aktiviert ist, aber passkey.rp.id oder passkey.origins leer ist (eine Warnung wird einmal protokolliert); die Relying Party muss also ausdrücklich benannt werden.
     - ``false``
   * - passkey.rp.id
     - Relying-Party-ID: die registrierbare Domain, an die die Passkeys gebunden sind, z. B. example.com. Ein Passkey funktioniert nur auf diesem Host und seinen Subdomains und kann später nicht auf eine andere ID übertragen werden.

@@ -50,6 +50,7 @@ SPA が必要とする初期設定を返します。
           "user_favorite": false,
           "search_history": true,
           "search_export": false,
+          "similar_documents": false,
           "user_tag": false,
           "popular_word": true,
           "suggest_search_log": true,
@@ -235,6 +236,9 @@ features
    * - ``search_export``
      - boolean
      - 検索結果のエクスポート（ ``GET /api/v2/documents/export`` ）が有効かどうか（ ``api.search.export`` ）。
+   * - ``similar_documents``
+     - boolean
+     - 類似ドキュメント API（ ``GET /api/v2/documents/{docId}/similar`` ）が有効かどうか（ ``api.search.similar`` ）。
    * - ``user_tag``
      - boolean
      - ユーザーごとのタグ（ ``/api/v2/tags`` 、 ``/api/v2/documents/{docId}/tags`` ）が有効で、検索結果のヒットに ``tags`` が付くかどうか（ ``user.tag.enabled`` ）。

@@ -2,6 +2,10 @@
 TagType API
 ===========
 
+.. note::
+
+   Diese Funktion ist experimentell. Sie kann in einer zukünftigen Version inkompatibel geändert oder entfernt werden (siehe :doc:`../../config/experimental-features`). Wenn Ihnen etwas auffällt, lassen Sie es uns bitte im Forum oder auf anderem Weg wissen.
+
 Übersicht
 =========
 

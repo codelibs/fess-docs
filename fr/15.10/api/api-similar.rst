@@ -2,6 +2,10 @@
 API des documents similaires
 ============================
 
+.. note::
+
+   Cette fonctionnalité est expérimentale. Elle pourra changer de manière incompatible ou être supprimée dans une version future (voir :doc:`../config/experimental-features`). Si vous remarquez un problème, signalez-le-nous, par exemple sur le forum.
+
 Ce document décrit l'API v2 des documents similaires de |Fess|, qui liste les documents ayant le même contenu qu'un document donné. Pour l'enveloppe de réponse commune et le modèle d'erreur, voir :doc:`api-overview`.
 
 L'URL de base est ``http://<Server Name>/api/v2/`` (exemple en environnement local : ``http://localhost:8080/api/v2``).
@@ -23,6 +27,7 @@ Point de terminaison    ``/api/v2/documents/{docId}/similar``
 
 Renvoie les documents qui ont la même signature de contenu que le document ``docId``, afin qu'un client puisse proposer un lien « documents similaires » à côté d'un résultat.
 
+- L'API est désactivée par défaut. Pour l'utiliser, définissez ``api.search.similar=true`` dans ``fess_config.properties`` et redémarrez |Fess|. Tant qu'elle est désactivée, elle répond ``invalid_request`` (400). ``features.similar_documents`` de ``/api/v2/ui/config`` indique si elle est activée.
 - Le même filtre de rôles, le même filtre d'hôte virtuel et la même requête supplémentaire que pour ``/api/v2/search`` s'appliquent au document donné et aux documents renvoyés. Un document inexistant et un document que l'appelant ne peut pas voir renvoient tous deux ``not_found`` (404). Le document donné lui-même, ainsi que tout autre document ayant la même URL, n'est jamais renvoyé.
 - Avec ``login.required=true``, un appelant anonyme reçoit ``auth_required`` (401). Un jeton d'accès s'utilise comme pour ``/api/v2/search``.
 - Les requêtes sont limitées à ``api.search.similar.rate.limit.per.minute`` (par défaut : ``30`` ; ``0`` signifie illimité) par minute, comptées par utilisateur connecté, ou par IP cliente pour un invité. Au-delà de la limite, le point de terminaison répond ``429`` avec un en-tête ``Retry-After``.

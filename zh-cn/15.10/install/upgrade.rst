@@ -686,7 +686,7 @@ Docker 版::
      - ``esreq``
      - “对OpenSearch的请求”页面（ ``/admin/sereq/`` ）的帮助图标会打开不存在的 ``sereq-guide.html`` 。请使用该页面指南的名称 ``esreq`` 。
 
-15.10 还会向 ``fess_config.properties`` 添加下列键： ``api.search.similar.rate.limit.per.minute`` 、 ``authentication.local.username.policy`` 、 ``crawler.progress.interval`` 、 ``crawler.metadata.content.image.includes`` 、 ``passkey.enabled`` 、 ``passkey.origins`` 、 ``passkey.rp.id`` 、 ``passkey.rp.name`` 、 ``password.changed.check.interval`` 、 ``query.boost.fuzzy.cjk.enabled`` 、 ``query.boost.fuzzy.digit.enabled`` 和 ``search.result.link.schemes`` 。沿用自 15.9 的文件中没有这些键，因此 15.10 对每个键使用其内置值，并为每个键向 ``fess.log`` 输出一次警告。不会出现故障；如需消除警告，请从 15.10 的文件中添加这些键。
+15.10 还会向 ``fess_config.properties`` 添加下列键： ``api.search.similar`` 、 ``api.search.similar.rate.limit.per.minute`` 、 ``authentication.local.username.policy`` 、 ``crawler.progress.interval`` 、 ``crawler.metadata.content.image.includes`` 、 ``passkey.enabled`` 、 ``passkey.origins`` 、 ``passkey.rp.id`` 、 ``passkey.rp.name`` 、 ``password.changed.check.interval`` 、 ``query.boost.fuzzy.cjk.enabled`` 、 ``query.boost.fuzzy.digit.enabled`` 和 ``search.result.link.schemes`` 。沿用自 15.9 的文件中没有这些键，因此 15.10 对每个键使用其内置值，并为每个键向 ``fess.log`` 输出一次警告。不会出现故障；如需消除警告，请从 15.10 的文件中添加这些键。
 
 .. _upgrade-1510-failure-url:
 
@@ -844,6 +844,15 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 - 用户管理页面的用户表单中的角色选项会列出所有角色。直到 15.9，只提供前 1,000 个角色。
 - 访问令牌的管理页面以固定长度的掩码显示令牌，而不是其值。请从页面复制该值，而不是读取它。
 
+.. _upgrade-1510-experimental:
+
+实验性（Experimental）功能
+----------------------------
+
+从 15.10 起，部分功能被标记为实验性功能（请参阅 :doc:`../config/experimental-features` ）：通行密钥（WebAuthn）登录、OpenSearch 会话存储、相似文档 API、用户标签、在搜索引擎中执行 Rank Fusion 以及语义搜索。
+
+用户标签、在搜索引擎中执行 Rank Fusion 和语义搜索在以前的版本中就已提供；此项指定本身不改变它们的行为和设置。内容分块功能和 AI 搜索模式不在此列。对于每个已启用的实验性功能，|Fess| 会在启动时向 ``fess.log`` 输出警告。
+
 .. _upgrade-1510-new-api:
 
 15.10 新增的 API
@@ -851,7 +860,7 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 
 15.10 新增了以下 API。OpenAPI 的变更仅为新增，现有客户端无需修改即可继续使用。
 
-- ``GET /api/v2/documents/{docId}/similar``：列出内容相同的文档（:doc:`../api/api-similar`）。调用受 ``api.search.similar.rate.limit.per.minute`` （默认 ``30``）限制。
+- ``GET /api/v2/documents/{docId}/similar``：列出内容相同的文档（:doc:`../api/api-similar`）。调用受 ``api.search.similar.rate.limit.per.minute`` （默认 ``30``）限制。 仅当设置了 ``api.search.similar=true`` 时可用（默认禁用）。可通过 ``GET /api/v2/ui/config`` 的 ``features.similar_documents`` 确认。
 - ``GET /api/v2/ui/config`` 中的 ``theme_settings``：管理界面“系统”→“常规”中“主题设置”的内容（:doc:`../api/api-uiconfig`）。
 - ``GET /api/admin/crawlinginfo/progress``：正在运行的爬取设置各自的进度（:doc:`../api/admin/api-admin-crawlinginfo`）。
 - ``/api/admin/failureurl`` 中的 ``mime_type``、``http_status_code``、``content_length``：失败 URL 的响应信息（:doc:`../api/admin/api-admin-failureurl`）。

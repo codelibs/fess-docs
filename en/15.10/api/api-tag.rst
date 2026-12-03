@@ -2,6 +2,10 @@
 Tags API
 ========
 
+.. note::
+
+   This feature is experimental. It may change incompatibly or be removed in a future release (see :doc:`../config/experimental-features`). If you notice any issue, please let us know on the forum or elsewhere.
+
 This document describes the v2 Tags API of |Fess|, with which logged-in users manage their own
 tags and put them on documents.
 For the common response envelope, error model, and CSRF, see :doc:`api-overview`.

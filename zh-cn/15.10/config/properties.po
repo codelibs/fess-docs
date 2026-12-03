@@ -171,6 +171,9 @@ msgstr "搜索结果导出写入的字段（逗号分隔）。不是 API 响应�
 msgid "Maximum number of search result exports per minute for each user (each client IP for a guest). 0 or less disables the limit."
 msgstr "每个用户每分钟的搜索结果导出最大次数（访客按每个客户端 IP 计算）。0 或更小的值表示禁用该限制。"
 
+msgid "[Experimental] Whether to enable the similar-documents API (/api/v2/documents/{docId}/similar)."
+msgstr "[Experimental] 是否启用相似文档 API（/api/v2/documents/{docId}/similar）。"
+
 msgid "Maximum number of similar-document requests (/api/v2/documents/{docId}/similar) per minute for each user (each client IP for a guest). 0 or less disables the limit."
 msgstr "每个用户每分钟的相似文档请求（/api/v2/documents/{docId}/similar）最大次数（访客按每个客户端 IP 计算）。0 或更小的值表示禁用该限制。"
 
@@ -1107,14 +1110,14 @@ msgstr "Rank Fusion 的排名常数。"
 msgid "Number of threads for rank fusion."
 msgstr "Rank Fusion 的线程数。"
 
-msgid "Maximum time (milliseconds) to wait for the searchers other than the main one when Fess fuses their results itself (rank.fusion.engine.enabled=false). A searcher that has not answered by then is left out of that search, and the results are flagged as partial and timed out. The main searcher is always waited for. 0 or less waits without a limit."
-msgstr "当 Fess 自行融合各搜索器的结果（rank.fusion.engine.enabled=false）时，等待主搜索器以外的搜索器的最长时间（毫秒）。到那时仍未应答的搜索器将被排除在该次搜索之外，并且结果会被标记为部分结果和已超时。始终会等待主搜索器。0 或更小的值表示无限期等待。"
+msgid "Maximum time (milliseconds) to wait for the searchers other than the main one: for their results when Fess fuses them itself (rank.fusion.engine.enabled=false), and for their queries, such as the embedding of the semantic query, when the search engine fuses them. A searcher that has not answered by then is left out of that search, and the results are flagged as partial and timed out. The main searcher is always waited for. 0 or less waits without a limit."
+msgstr "等待主搜索器以外的搜索器的最长时间（毫秒）：当 Fess 自行融合结果时（rank.fusion.engine.enabled=false）等待它们的结果；当由搜索引擎融合时，等待它们的查询（例如语义查询的嵌入）。到那时仍未应答的搜索器将被排除在该次搜索之外，并且结果会被标记为部分结果和已超时。始终会等待主搜索器。0 或更小的值表示无限期等待。"
 
 msgid "Score field for rank fusion."
 msgstr "Rank Fusion 的分数字段。"
 
-msgid "Whether the search engine performs rank fusion. When true, the searchers that can take part contribute their queries to a single request, so facets and total hits describe the fused result set. When false, Fess fuses the searchers' results itself."
-msgstr "是否由搜索引擎执行 Rank Fusion。为 true 时，能够参与的搜索器会把各自的查询合并到同一个请求中，因此分面和总命中数描述的是融合后的结果集。为 false 时，由 Fess 自行融合各搜索器的结果。"
+msgid "[Experimental] Whether the search engine performs rank fusion. When true, the searchers that can take part contribute their queries to a single request, so facets and total hits describe the fused result set. When false, Fess fuses the searchers' results itself."
+msgstr "[Experimental] 是否由搜索引擎执行 Rank Fusion。为 true 时，能够参与的搜索器会把各自的查询合并到同一个请求中，因此分面和总命中数描述的是融合后的结果集。为 false 时，由 Fess 自行融合各搜索器的结果。"
 
 msgid "How the search engine combines the fused scores: rrf, arithmetic_mean, geometric_mean or harmonic_mean."
 msgstr "搜索引擎组合融合分数的方式：rrf、arithmetic_mean、geometric_mean 或 harmonic_mean。"
@@ -1185,8 +1188,8 @@ msgstr "是否为搜索历史记录已登录用户的搜索条件。"
 msgid "Maximum number of search history entries returned per user."
 msgstr "每个用户返回的搜索历史条目的最大数量。"
 
-msgid "Whether logged-in users can tag documents. Each tag belongs to the user who created it."
-msgstr "已登录用户是否可以为文档添加用户标签。每个用户标签属于创建它的用户。"
+msgid "[Experimental] Whether logged-in users can tag documents. Each tag belongs to the user who created it."
+msgstr "[Experimental] 已登录用户是否可以为文档添加用户标签。每个用户标签属于创建它的用户。"
 
 msgid "Maximum length of a tag name, in code points."
 msgstr "用户标签名称的最大长度（以码点计）。"
@@ -2142,8 +2145,8 @@ msgstr "内存中保留的登录速率限制桶的最大数量；达到上限时
 msgid "Interval between SSE keep-alive pings emitted by /api/v2/chat/stream. The ping is a comment-only line (\": keepalive\\n\\n\") that does not affect the event stream but defeats intermediaries (nginx default proxy_read_timeout is 60s) that drop idle connections during long LLM phases. Set <=0 to disable. Unit: milliseconds."
 msgstr "/api/v2/chat/stream 发出的 SSE keep-alive ping 的间隔。该 ping 是仅含注释的一行（\": keepalive\\n\\n\"），不会影响事件流，但能够规避在长时间的 LLM 阶段断开空闲连接的中间设备（nginx 默认的 proxy_read_timeout 为 60s）。设置为 <=0 表示禁用。单位：毫秒。"
 
-msgid "Passkey (WebAuthn) login for local users. The feature is off by default. It also stays off when it is enabled but passkey.rp.id or passkey.origins is empty (a warning is logged once), so the relying party has to be named explicitly."
-msgstr "本地用户的通行密钥（WebAuthn）登录。该功能默认关闭。即使已启用，只要 passkey.rp.id 或 passkey.origins 为空，它仍保持关闭（会输出一次警告），因此必须明确指定依赖方。"
+msgid "[Experimental] Passkey (WebAuthn) login for local users. The feature is off by default. It also stays off when it is enabled but passkey.rp.id or passkey.origins is empty (a warning is logged once), so the relying party has to be named explicitly."
+msgstr "[Experimental] 本地用户的通行密钥（WebAuthn）登录。该功能默认关闭。即使已启用，只要 passkey.rp.id 或 passkey.origins 为空，它仍保持关闭（会输出一次警告），因此必须明确指定依赖方。"
 
 msgid "Relying party ID: the registrable domain the passkeys are bound to, e.g. example.com. A passkey works on this host and its subdomains only, and cannot be moved to another ID later."
 msgstr "依赖方 ID：通行密钥所绑定的可注册域名，例如 example.com。通行密钥只能在该主机及其子域名上使用，之后无法转移到其他 ID。"

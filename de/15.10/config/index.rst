@@ -9,6 +9,7 @@ Ein umfassender Leitfaden zur Konfiguration von |Fess|. Jeder Abschnitt ist nach
 
    intro
    properties
+   experimental-features
 
 .. toctree::
    :maxdepth: 2

@@ -50,6 +50,7 @@ SPA 가 필요로 하는 초기 설정을 반환합니다.
           "user_favorite": false,
           "search_history": true,
           "search_export": false,
+          "similar_documents": false,
           "user_tag": false,
           "popular_word": true,
           "suggest_search_log": true,
@@ -235,6 +236,9 @@ features
    * - ``search_export``
      - boolean
      - 검색 결과 내보내기( ``GET /api/v2/documents/export`` )가 활성화되어 있는지 여부( ``api.search.export`` ).
+   * - ``similar_documents``
+     - boolean
+     - 유사 문서 API( ``GET /api/v2/documents/{docId}/similar`` )가 활성화되어 있는지 여부( ``api.search.similar`` ).
    * - ``user_tag``
      - boolean
      - 사용자별 태그가 활성화되어 있는지 여부( ``user.tag.enabled`` ). 활성화되어 있으면 태그 엔드포인트( ``/api/v2/tags`` , ``/api/v2/documents/{docId}/tags`` )가 응답하고 검색 히트에 ``tags`` 가 포함됩니다.

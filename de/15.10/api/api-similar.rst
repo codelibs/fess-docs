@@ -2,6 +2,10 @@
 Ähnliche-Dokumente-API
 ======================
 
+.. note::
+
+   Diese Funktion ist experimentell. Sie kann in einer zukünftigen Version inkompatibel geändert oder entfernt werden (siehe :doc:`../config/experimental-features`). Wenn Ihnen etwas auffällt, lassen Sie es uns bitte im Forum oder auf anderem Weg wissen.
+
 Dieses Dokument beschreibt die v2-API für ähnliche Dokumente von |Fess|, die die Dokumente auflistet, die denselben Inhalt wie ein bestimmtes Dokument haben. Informationen zum gemeinsamen Antwort-Envelope und zum Fehlermodell finden Sie unter :doc:`api-overview`.
 
 Die Basis-URL lautet ``http://<Server Name>/api/v2/`` (Beispiel für eine lokale Umgebung: ``http://localhost:8080/api/v2``).
@@ -23,6 +27,7 @@ Endpunkt            ``/api/v2/documents/{docId}/similar``
 
 Gibt die Dokumente zurück, die dieselbe Inhaltssignatur wie das Dokument ``docId`` haben. So kann ein Client neben einem Treffer einen Link „Ähnliche Dokumente" anbieten.
 
+- Die API ist standardmäßig deaktiviert. Um sie zu verwenden, setzen Sie ``api.search.similar=true`` in ``fess_config.properties`` und starten |Fess| neu. Solange sie deaktiviert ist, antwortet sie mit ``invalid_request`` (400). ``features.similar_documents`` von ``/api/v2/ui/config`` gibt an, ob sie aktiviert ist.
 - Für das angegebene Dokument und für die zurückgegebenen Dokumente gelten derselbe Rollenfilter, Filter für virtuelle Hosts und dieselbe zusätzliche Abfrage wie bei ``/api/v2/search``. Ein nicht vorhandenes Dokument und ein für den Aufrufer nicht sichtbares Dokument liefern beide ``not_found`` (404). Das angegebene Dokument selbst und jedes andere Dokument mit derselben URL werden nie zurückgegeben.
 - Bei ``login.required=true`` erhält ein anonymer Aufrufer ``auth_required`` (401). Ein Zugriffstoken kann wie bei ``/api/v2/search`` verwendet werden.
 - Anfragen sind auf ``api.search.similar.rate.limit.per.minute`` (Standard: ``30``; ``0`` bedeutet unbegrenzt) pro Minute begrenzt, gezählt je angemeldetem Benutzer bzw. je Client-IP bei einem Gast. Bei Überschreitung antwortet der Endpunkt mit ``429`` und einem ``Retry-After``-Header.

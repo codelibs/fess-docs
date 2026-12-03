@@ -2,6 +2,10 @@
 Sharing HTTP Sessions Between Nodes
 ===================================
 
+.. note::
+
+   This feature is experimental. It may change incompatibly or be removed in a future release (see :doc:`experimental-features`). If you notice any issue, please let us know on the forum or elsewhere.
+
 Overview
 ========
 

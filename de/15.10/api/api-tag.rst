@@ -2,6 +2,10 @@
 Tags-API
 ========
 
+.. note::
+
+   Diese Funktion ist experimentell. Sie kann in einer zukünftigen Version inkompatibel geändert oder entfernt werden (siehe :doc:`../config/experimental-features`). Wenn Ihnen etwas auffällt, lassen Sie es uns bitte im Forum oder auf anderem Weg wissen.
+
 Dieses Dokument beschreibt die v2-Tags-API von |Fess|, mit der angemeldete Benutzer ihre eigenen
 Tags verwalten und an Dokumente vergeben.
 Informationen zum gemeinsamen Antwort-Envelope, zum Fehlermodell und zu CSRF finden Sie unter :doc:`api-overview`.

@@ -50,6 +50,7 @@ HTTP 方法            GET
           "user_favorite": false,
           "search_history": true,
           "search_export": false,
+          "similar_documents": false,
           "user_tag": false,
           "popular_word": true,
           "suggest_search_log": true,
@@ -235,6 +236,9 @@ features
    * - ``search_export``
      - boolean
      - 搜索结果导出（ ``GET /api/v2/documents/export`` ）是否启用（ ``api.search.export`` ）。
+   * - ``similar_documents``
+     - boolean
+     - 相似文档 API（ ``GET /api/v2/documents/{docId}/similar`` ）是否启用（ ``api.search.similar`` ）。
    * - ``user_tag``
      - boolean
      - 是否启用了按用户管理的用户标签（ ``user.tag.enabled`` ）。启用时，用户标签端点（ ``/api/v2/tags`` 、 ``/api/v2/documents/{docId}/tags`` ）可用，搜索命中中包含 ``tags`` 。
