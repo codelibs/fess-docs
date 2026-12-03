@@ -23,7 +23,7 @@
 
 .. important::
 
-   |Fess| 14.x 对应 OpenSearch 2.x 系列，\ |Fess| 15.10 对应 OpenSearch 3.10.0。
+   |Fess| 14.x 对应 OpenSearch 2.x 系列，\ |Fess| 15.10 对应 OpenSearch 3.10.1。
    由于 |Fess| 专用的 OpenSearch 插件必须与 OpenSearch 版本完全一致，
    因此从 14.x 升级时，也必须同时对 OpenSearch 进行主版本升级。
    请参阅 :ref:`upgrade-opensearch`。
@@ -380,7 +380,7 @@ Docker 版
 步骤 4: 升级 OpenSearch
 ====================================
 
-|Fess| 15.10 对应 OpenSearch 3.10.0。如果所连接的 OpenSearch 版本比这更旧，
+|Fess| 15.10 对应 OpenSearch 3.10.1。如果所连接的 OpenSearch 版本比这更旧，
 请按照以下步骤升级。
 
 .. note::
@@ -390,7 +390,7 @@ Docker 版
    因此无需执行本步骤，前提是 Compose 文件来自 15.10 标签（与步骤 3 相同，为 ``v15.10.0``\ ）。
    如果 Compose 文件仍停留在 15.9 标签，镜像会保持为 |Fess| 15.9.0 和 OpenSearch 3.9.0；
    请同时更改两者的镜像标签（或使用 15.10 的文件），因为不同版本的 |Fess| 和 OpenSearch
-   不是受支持的组合。卷名不会改变，因此 OpenSearch 3.9.0 的卷无需任何迁移步骤即可在 3.10.0 下启动。
+   不是受支持的组合。卷名不会改变，因此 OpenSearch 3.9.0 的卷无需任何迁移步骤即可在 3.10.1 下启动。
    此变更是单向的：回退请参阅「回滚步骤」。
 
 .. important::
@@ -412,14 +412,14 @@ Docker 版
    可能会出现索引兼容性问题。
    |Fess| 14.x 对应 OpenSearch 2.x 系列，因此从 14.x 升级时必然属于这种情况。
 
-   在 OpenSearch 3.10.0 上创建的快照无法恢复到 OpenSearch 3.9.x 及更早版本，
-   并且 OpenSearch 3.9.x 无法在已被 3.10.0 节点打开过的数据目录上启动。请保留升级前创建的快照，
+   在 OpenSearch 3.10.1 上创建的快照无法恢复到 OpenSearch 3.9.x 及更早版本，
+   并且 OpenSearch 3.9.x 无法在已被 3.10.1 节点打开过的数据目录上启动。请保留升级前创建的快照，
    以备回滚（请参阅「回滚步骤」）。
 
    |Fess| 15.10 不会检查所运行的 OpenSearch 3.x 版本：据观察，它可以在未升级的 OpenSearch 3.9.0
    上启动并搜索，而 ``bin/fess-setup check`` 只在集群中的节点运行不同版本时才发出警告。
    该组合不受支持。OpenSearch 的 |Fess| 插件必须针对其所运行的 OpenSearch 版本构建
-   （|Fess| 15.10 对应 3.10.0）。
+   （|Fess| 15.10 对应 3.10.1）。
 
 1. 安装新版本的 OpenSearch
 
@@ -439,22 +439,22 @@ Docker 版
 
    然后安装新版本的插件::
 
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.0/opensearch-analysis-fess-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.0/opensearch-analysis-extension-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.0/opensearch-minhash-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.0/opensearch-configsync-3.10.0.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.1/opensearch-analysis-fess-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.1/opensearch-analysis-extension-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.1/opensearch-minhash-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.1/opensearch-configsync-3.10.1.zip
 
    .. note::
 
       这些插件的版本必须与所使用的 OpenSearch 版本一致。
-      |Fess| 15.10 对应 OpenSearch 3.10.0。如果版本不一致，
+      |Fess| 15.10 对应 OpenSearch 3.10.1。如果版本不一致，
       插件安装将会失败。
 
       |Fess| 的 4 个插件发布在 maven.codelibs.org 上，因此通过 URL 指定。 ``opensearch-plugin install`` 的 ``groupId:artifactId:version`` 形式只查找 Maven Central。
 
    .. warning::
 
-      如果插件目录已经存在，\ ``opensearch-plugin install`` 会以 ``plugin directory [...] already exists`` 失败，旧插件保持原样。之后 OpenSearch 3.10.0 会拒绝启动，并提示 ``Plugin [...] was built for OpenSearch version 3.9.0 but version 3.10.0 is running``\ 。\ ``bin/fess-setup install opensearch-plugins`` 会保留已按请求版本安装的插件；对于其他版本的插件，会显示插件名称、已安装的版本和请求的版本，以及需要执行的 ``opensearch-plugin remove`` 命令，并以代码 ``1`` 退出。请先按上文所示删除旧插件，再安装新插件。
+      如果插件目录已经存在，\ ``opensearch-plugin install`` 会以 ``plugin directory [...] already exists`` 失败，旧插件保持原样。之后 OpenSearch 3.10.1 会拒绝启动，并提示 ``Plugin [...] was built for OpenSearch version 3.9.0 but version 3.10.1 is running``\ 。\ ``bin/fess-setup install opensearch-plugins`` 会保留已按请求版本安装的插件；对于其他版本的插件，会显示插件名称、已安装的版本和请求的版本，以及需要执行的 ``opensearch-plugin remove`` 命令，并以代码 ``1`` 退出。请先按上文所示删除旧插件，再安装新插件。
 
       对于请求额外权限的插件，``opensearch-plugin install`` 会请求确认（``Continue with installation?``）。
       在无人可以应答的环境中，这样的插件不会被安装：输入来自 ``/dev/null`` 时（没有终端的 ``sudo`` 也一样），命令会在几秒后输出 ``IllegalStateException: unable to read from standard input`` 并以代码 ``1`` 退出；输入保持打开却始终没有应答时，命令会一直等待而不会结束。
@@ -487,8 +487,8 @@ Docker 版
    现有索引的分析器设置（``*_path`` 设置）中保存的是词典文件的绝对路径，例如
    ``/path/to/fess-15.9.0/opensearch/opensearch-3.9.0/config/dictionary/ja/mapping.txt``。
    只有当该路径位于 OpenSearch 自己的配置目录之内时，OpenSearch 才会打开这样的索引。
-   如果像 ``bin/fess-setup install opensearch`` 那样将 OpenSearch 3.10.0 安装到另一个目录
-   （它会在 ``opensearch-3.9.0`` 旁边创建 ``opensearch-3.10.0``），然后手动将 ``data/`` 和
+   如果像 ``bin/fess-setup install opensearch`` 那样将 OpenSearch 3.10.1 安装到另一个目录
+   （它会在 ``opensearch-3.9.0`` 旁边创建 ``opensearch-3.10.1``），然后手动将 ``data/`` 和
    词典文件移到那里，文档索引以及同样保留 15.9.0 的绝对路径 ``*_path`` 设置的 ``fess_suggest_analyzer``
    会保持未分配状态（分配说明中为 ``Resource path must
    be inside config directory``），集群变为红色。把 ``data/`` 复制到已启动过一次的主目录中，
@@ -496,12 +496,12 @@ Docker 版
    把在 15.9.0 上创建的快照恢复到 OpenSearch 主目录位于其他路径的新 15.10 环境中时，也会出现同样的情况：恢复后的文档索引为红色，并显示 ``Resource path must be inside config directory`` 。
    请将这样的快照恢复到位于旧路径的引擎中。下面的步骤会把新引擎放在创建索引时使用的路径上：
 
-   1. 在 OpenSearch 已停止的状态下（步骤 2），将 OpenSearch 3.10.0 及其插件安装到另一个目录
+   1. 在 OpenSearch 已停止的状态下（步骤 2），将 OpenSearch 3.10.1 及其插件安装到另一个目录
       （例如在 ``fess-15.10.0`` 中执行 ``bin/fess-setup install opensearch``），并且不要启动它。
       将旧主目录的 ``data/`` 和 ``config/dictionary/`` 复制到其中::
 
           $ OLD=/path/to/fess-15.9.0/opensearch/opensearch-3.9.0
-          $ NEW=/path/to/fess-15.10.0/opensearch/opensearch-3.10.0
+          $ NEW=/path/to/fess-15.10.0/opensearch/opensearch-3.10.1
           $ mkdir -p $NEW/data $NEW/config/dictionary
           $ cp -a $OLD/data/. $NEW/data/
           $ cp -a $OLD/config/dictionary/. $NEW/config/dictionary/
@@ -612,7 +612,7 @@ Docker 版::
 
 .. warning::
 
-   OpenSearch 3.9.0 及更高版本（包括 15.10 使用的 3.10.0）会拒绝 15.8 曾接受的字典条目，
+   OpenSearch 3.9.0 及更高版本（包括 15.10 使用的 3.10.1）会拒绝 15.8 曾接受的字典条目，
    例如重复保存的同一条 ``mapping`` 条目，或含有空格的 ``kuromoji`` 词元。存在此类条目时，
    「重新索引」不会创建新的文档索引：``fess.log``
    中只会输出 ``Failed to create index`` ，旧索引继续提供搜索。请在「系统」→「字典」下载字典，
@@ -1907,24 +1907,24 @@ RPM/DEB 版的情况::
 
 .. warning::
 
-   **请同时回退到 OpenSearch 3.9.x；OpenSearch 3.10.0 的数据无法带回旧版本。**
-   OpenSearch 3.9.0 无法在已被 3.10.0 节点打开过的数据目录上启动（它会以
-   ``IndexFormatTooNewException`` 退出），并且在 3.10.0 上创建的快照无法恢复到 3.9.x
-   （``the snapshot was created with OpenSearch version [3.10.0] which is higher than the version of
+   **请同时回退到 OpenSearch 3.9.x；OpenSearch 3.10.1 的数据无法带回旧版本。**
+   OpenSearch 3.9.0 无法在已被 3.10.1 节点打开过的数据目录上启动（它会以
+   ``IndexFormatTooNewException`` 退出），并且在 3.10.1 上创建的快照无法恢复到 3.9.x
+   （``the snapshot was created with OpenSearch version [3.10.1] which is higher than the version of
    this node``）。请按以下方式回退到升级前的状态：
 
-   1. 停止 OpenSearch 3.10.0。
+   1. 停止 OpenSearch 3.10.1。
    2. 安装 OpenSearch 3.9.x（即旧 |Fess| 所使用的版本，15.9.0 对应 3.9.0）及针对同一版本构建的
       4 个插件（使用 :ref:`步骤 4: 升级 OpenSearch <upgrade-opensearch>` 中的 URL，将
-      ``3.10.0`` 替换为 ``3.9.0``；请先删除其他版本的插件），并使用 **空的数据目录** 。
-      请勿复制 3.10.0 的数据。词典目录和 ``configsync.config_path`` 请保持原样，位于相同的绝对路径。
+      ``3.10.1`` 替换为 ``3.9.0``；请先删除其他版本的插件），并使用 **空的数据目录** 。
+      请勿复制 3.10.1 的数据。词典目录和 ``configsync.config_path`` 请保持原样，位于相同的绝对路径。
    3. 启动 OpenSearch 3.9.x，并按下文所述恢复升级前创建的快照（请参阅
       「步骤 1: 数据备份」），包括删除插件在启动时创建的索引（ ``configsync`` ）。
 
-   据观察，让 |Fess| 15.9.0 连接保留不动的 OpenSearch 3.10.0，在其上恢复快照之后可以启动并搜索，
+   据观察，让 |Fess| 15.9.0 连接保留不动的 OpenSearch 3.10.1，在其上恢复快照之后可以启动并搜索，
    但这不是受支持的组合。
 
-   对于 Docker 版，同样适用：OpenSearch 3.10.0 写入过的卷无法被 3.9.0 重用。请在空卷上启动新的
+   对于 Docker 版，同样适用：OpenSearch 3.10.1 写入过的卷无法被 3.9.0 重用。请在空卷上启动新的
    3.9.0 节点并恢复快照，或按下文所示恢复升级前创建的卷归档。
 
 从快照恢复。请保持 OpenSearch 运行，|Fess| 停止：
@@ -2026,10 +2026,10 @@ Q: 需要升级 OpenSearch 吗？
 -------------------------------------------------
 
 A: 每个 |Fess| 版本都是针对特定的 OpenSearch 版本发布的。
-|Fess| 15.10 支持 OpenSearch 3.10.0。启动时它不会检查所运行的 OpenSearch 3.x 版本，
+|Fess| 15.10 支持 OpenSearch 3.10.1。启动时它不会检查所运行的 OpenSearch 3.x 版本，
 但其他任何版本（例如 3.9.0）都不受支持。
 由于 ``opensearch-analysis-fess`` 等 |Fess| 专用 OpenSearch 插件必须与 OpenSearch 版本完全一致，
-因此在升级 OpenSearch 时，请同时将插件更新为对应版本（3.10.0）。
+因此在升级 OpenSearch 时，请同时将插件更新为对应版本（3.10.1）。
 
 另外，|Fess| 15.10 强制要求安装 k-NN 插件，并会在索引设置中始终发送
 ``knn.derived_source.enabled``。如果 OpenSearch 版本过旧，会导致新索引创建失败，

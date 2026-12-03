@@ -24,7 +24,7 @@ Estos procedimientos de actualización son compatibles con actualizaciones entre
 .. important::
 
    |Fess| 14.x es compatible con la serie OpenSearch 2.x, mientras que |Fess| 15.10 es compatible
-   con OpenSearch 3.10.0. Los plugins de OpenSearch para |Fess| deben coincidir exactamente con la
+   con OpenSearch 3.10.1. Los plugins de OpenSearch para |Fess| deben coincidir exactamente con la
    versión de OpenSearch, por lo que si actualiza desde la versión 14.x también es obligatorio
    actualizar la versión principal de OpenSearch. Consulte :ref:`upgrade-opensearch`.
 
@@ -397,7 +397,7 @@ Versión Docker
 Paso 4: Actualización de OpenSearch
 ====================================
 
-|Fess| 15.10 es compatible con OpenSearch 3.10.0. Si el OpenSearch al que se conecta es una versión
+|Fess| 15.10 es compatible con OpenSearch 3.10.1. Si el OpenSearch al que se conecta es una versión
 anterior, actualícelo siguiendo estos procedimientos.
 
 .. note::
@@ -409,7 +409,7 @@ anterior, actualícelo siguiendo estos procedimientos.
    Compose que siguen en una etiqueta 15.9, las imágenes se quedan en |Fess| 15.9.0 y OpenSearch 3.9.0;
    cambie las dos etiquetas de imagen a la vez (o use los archivos 15.10), porque |Fess| y OpenSearch de
    versiones distintas no forman una pareja compatible. Los nombres de los volúmenes no cambian, por lo
-   que los volúmenes de OpenSearch 3.9.0 arrancan con 3.10.0 sin ningún paso de migración. El cambio es
+   que los volúmenes de OpenSearch 3.9.0 arrancan con 3.10.1 sin ningún paso de migración. El cambio es
    de un solo sentido: para volver atrás, consulte "Procedimientos de Reversión".
 
 .. important::
@@ -435,15 +435,15 @@ anterior, actualícelo siguiendo estos procedimientos.
    |Fess| 14.x utiliza la serie OpenSearch 2.x, por lo que una actualización desde 14.x siempre
    corresponde a este caso.
 
-   Una instantánea tomada con OpenSearch 3.10.0 no se puede restaurar en OpenSearch 3.9.x o anterior, y
-   OpenSearch 3.9.x no arranca con un directorio de datos que un nodo 3.10.0 haya abierto.
+   Una instantánea tomada con OpenSearch 3.10.1 no se puede restaurar en OpenSearch 3.9.x o anterior, y
+   OpenSearch 3.9.x no arranca con un directorio de datos que un nodo 3.10.1 haya abierto.
    Conserve la instantánea tomada antes de la actualización por si necesita revertirla (consulte
    "Procedimientos de Reversión").
 
    |Fess| 15.10 no comprueba en qué versión 3.x de OpenSearch se ejecuta: se observó que arranca y
    busca con un OpenSearch 3.9.0 sin actualizar, y ``bin/fess-setup check`` solo avisa cuando los nodos
    de un clúster ejecutan versiones distintas. Esta combinación no es compatible. Los plugins de |Fess|
-   para OpenSearch deben compilarse para la versión de OpenSearch en la que se ejecutan (3.10.0 para
+   para OpenSearch deben compilarse para la versión de OpenSearch en la que se ejecutan (3.10.1 para
    |Fess| 15.10).
 
 1. Instale la nueva versión de OpenSearch
@@ -466,15 +466,15 @@ anterior, actualícelo siguiendo estos procedimientos.
 
    A continuación, instale los plugins de la nueva versión::
 
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.0/opensearch-analysis-fess-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.0/opensearch-analysis-extension-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.0/opensearch-minhash-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.0/opensearch-configsync-3.10.0.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.1/opensearch-analysis-fess-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.1/opensearch-analysis-extension-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.1/opensearch-minhash-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.1/opensearch-configsync-3.10.1.zip
 
    .. note::
 
       La versión de estos plugins debe coincidir con la versión de OpenSearch que se utiliza.
-      |Fess| 15.10 es compatible con OpenSearch 3.10.0. Si las versiones no coinciden,
+      |Fess| 15.10 es compatible con OpenSearch 3.10.1. Si las versiones no coinciden,
       la instalación de los plugins fallará.
 
       Los cuatro plugins de |Fess| se publican en maven.codelibs.org, por lo que se instalan
@@ -483,7 +483,7 @@ anterior, actualícelo siguiendo estos procedimientos.
 
    .. warning::
 
-      Si el directorio de un plugin ya existe, ``opensearch-plugin install`` falla con ``plugin directory [...] already exists`` y deja el plugin antiguo en su sitio. Entonces OpenSearch 3.10.0 se niega a arrancar con ``Plugin [...] was built for OpenSearch version 3.9.0 but version 3.10.0 is running``. ``bin/fess-setup install opensearch-plugins`` conserva un plugin que ya está instalado en la versión solicitada; para un plugin de otra versión, muestra el nombre del plugin, la versión instalada y la solicitada y el comando ``opensearch-plugin remove`` que hay que ejecutar, y termina con el código ``1``. Elimine los plugins antiguos como se muestra arriba antes de instalar los nuevos.
+      Si el directorio de un plugin ya existe, ``opensearch-plugin install`` falla con ``plugin directory [...] already exists`` y deja el plugin antiguo en su sitio. Entonces OpenSearch 3.10.1 se niega a arrancar con ``Plugin [...] was built for OpenSearch version 3.9.0 but version 3.10.1 is running``. ``bin/fess-setup install opensearch-plugins`` conserva un plugin que ya está instalado en la versión solicitada; para un plugin de otra versión, muestra el nombre del plugin, la versión instalada y la solicitada y el comando ``opensearch-plugin remove`` que hay que ejecutar, y termina con el código ``1``. Elimine los plugins antiguos como se muestra arriba antes de instalar los nuevos.
 
       ``opensearch-plugin install`` pide confirmación (``Continue with installation?``) para un plugin
       que solicita permisos adicionales. Donde nadie puede responder, ese plugin no se instala: con la
@@ -519,8 +519,8 @@ anterior, actualícelo siguiendo estos procedimientos.
    Los ajustes del analizador de un índice existente (los ajustes ``*_path``) contienen la ruta absoluta
    de los archivos de diccionario, por ejemplo ``/path/to/fess-15.9.0/opensearch/opensearch-3.9.0/config/dictionary/ja/mapping.txt``.
    OpenSearch abre un índice así solo cuando esa ruta está dentro de su propio directorio de configuración.
-   Si instala OpenSearch 3.10.0 en otro directorio, como hace ``bin/fess-setup install opensearch``
-   (crea ``opensearch-3.10.0`` junto a ``opensearch-3.9.0``), y luego mueve a mano ``data/`` y los
+   Si instala OpenSearch 3.10.1 en otro directorio, como hace ``bin/fess-setup install opensearch``
+   (crea ``opensearch-3.10.1`` junto a ``opensearch-3.9.0``), y luego mueve a mano ``data/`` y los
    archivos de diccionario allí, el índice de documentos y ``fess_suggest_analyzer``, que también
    conserva los ajustes ``*_path`` absolutos de 15.9.0, quedan sin asignar (``Resource path must
    be inside config directory`` en la explicación de la asignación) y el clúster está en rojo. Lo mismo
@@ -531,12 +531,12 @@ anterior, actualícelo siguiendo estos procedimientos.
    la ruta antigua. El
    procedimiento siguiente coloca el nuevo motor en la ruta con la que se crearon los índices:
 
-   1. Con OpenSearch detenido (Paso 2), instale OpenSearch 3.10.0 y sus plugins en otro directorio (por
+   1. Con OpenSearch detenido (Paso 2), instale OpenSearch 3.10.1 y sus plugins en otro directorio (por
       ejemplo, con ``bin/fess-setup install opensearch`` en ``fess-15.10.0``) y no lo inicie. Copie en él
       ``data/`` y ``config/dictionary/`` del directorio principal antiguo::
 
           $ OLD=/path/to/fess-15.9.0/opensearch/opensearch-3.9.0
-          $ NEW=/path/to/fess-15.10.0/opensearch/opensearch-3.10.0
+          $ NEW=/path/to/fess-15.10.0/opensearch/opensearch-3.10.1
           $ mkdir -p $NEW/data $NEW/config/dictionary
           $ cp -a $OLD/data/. $NEW/data/
           $ cp -a $OLD/config/dictionary/. $NEW/config/dictionary/
@@ -659,7 +659,7 @@ Para actualizaciones de versión principal, se recomienda recrear el índice.
 
 .. warning::
 
-   OpenSearch 3.9.0 y posteriores, incluido el 3.10.0 que usa 15.10, rechazan entradas de diccionario
+   OpenSearch 3.9.0 y posteriores, incluido el 3.10.1 que usa 15.10, rechazan entradas de diccionario
    que 15.8 aceptaba, como la misma entrada de ``mapping`` guardada dos veces o un token de ``kuromoji``
    que contiene un espacio. Con una entrada así, la "Reindexación" no crea el nuevo índice de
    documentos: ``fess.log`` solo dice ``Failed to create index`` y el índice antiguo sigue atendiendo
@@ -2139,26 +2139,26 @@ Paso 3: Restauración de Datos
 
 .. warning::
 
-   **Vuelva también a OpenSearch 3.9.x; los datos de OpenSearch 3.10.0 no se pueden llevar hacia atrás.**
-   OpenSearch 3.9.0 no arranca con un directorio de datos que un nodo 3.10.0 haya abierto (termina con
-   ``IndexFormatTooNewException``), y una instantánea tomada con 3.10.0 no se puede restaurar en 3.9.x
-   (``the snapshot was created with OpenSearch version [3.10.0] which is higher than the version of
+   **Vuelva también a OpenSearch 3.9.x; los datos de OpenSearch 3.10.1 no se pueden llevar hacia atrás.**
+   OpenSearch 3.9.0 no arranca con un directorio de datos que un nodo 3.10.1 haya abierto (termina con
+   ``IndexFormatTooNewException``), y una instantánea tomada con 3.10.1 no se puede restaurar en 3.9.x
+   (``the snapshot was created with OpenSearch version [3.10.1] which is higher than the version of
    this node``). Vuelva al estado anterior a la actualización de esta manera:
 
-   1. Detenga OpenSearch 3.10.0.
+   1. Detenga OpenSearch 3.10.1.
    2. Instale OpenSearch 3.9.x, la versión que usaba su |Fess| antiguo (3.9.0 para 15.9.0), y sus cuatro
       plugins compilados para la misma versión (las URL de :ref:`Paso 4: Actualización de OpenSearch <upgrade-opensearch>` con ``3.9.0`` en
-      lugar de ``3.10.0``; elimine antes los plugins de otra versión), con un **directorio de datos
-      vacío**. No copie los datos de 3.10.0. Conserve el directorio de diccionarios y
+      lugar de ``3.10.1``; elimine antes los plugins de otra versión), con un **directorio de datos
+      vacío**. No copie los datos de 3.10.1. Conserve el directorio de diccionarios y
       ``configsync.config_path`` como estaban, en la misma ruta absoluta.
    3. Inicie OpenSearch 3.9.x y restaure la instantánea que tomó antes de la actualización (consulte
       "Paso 1: Respaldo de Datos") como se describe a continuación, incluida la eliminación de los
       índices que el plugin creó al arrancar (``configsync``).
 
-   Se observó que |Fess| 15.9.0 ejecutado contra un OpenSearch 3.10.0 que se deja en su sitio arranca y
+   Se observó que |Fess| 15.9.0 ejecutado contra un OpenSearch 3.10.1 que se deja en su sitio arranca y
    busca después de restaurar la instantánea en él, pero no es una combinación compatible.
 
-   En la versión Docker se aplica lo mismo: los volúmenes en los que OpenSearch 3.10.0 ha escrito no
+   En la versión Docker se aplica lo mismo: los volúmenes en los que OpenSearch 3.10.1 ha escrito no
    se pueden reutilizar con 3.9.0. Inicie un nodo 3.9.0 nuevo con volúmenes vacíos y restaure la
    instantánea, o restaure el archivo de los volúmenes tomado antes de la actualización, como se
    muestra a continuación.
@@ -2269,11 +2269,11 @@ P: ¿Es necesario actualizar también OpenSearch?
 ------------------------------------------------
 
 R: Cada versión de |Fess| se publica para una versión específica de OpenSearch.
-|Fess| 15.10 es compatible con OpenSearch 3.10.0. No comprueba en qué versión 3.x de OpenSearch se
+|Fess| 15.10 es compatible con OpenSearch 3.10.1. No comprueba en qué versión 3.x de OpenSearch se
 ejecuta cuando arranca, pero cualquier otra versión, 3.9.0 por ejemplo, no es compatible.
 Los plugins de OpenSearch para |Fess|, como ``opensearch-analysis-fess``, deben coincidir exactamente con
 la versión de OpenSearch; por lo tanto, si actualiza OpenSearch, actualice también los plugins a la
-versión correspondiente (3.10.0).
+versión correspondiente (3.10.1).
 
 Tenga en cuenta que |Fess| 15.10 requiere el plugin k-NN y siempre envía
 ``knn.derived_source.enabled`` en la configuración del índice. Con un OpenSearch antiguo, la

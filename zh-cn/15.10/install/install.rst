@@ -126,7 +126,7 @@ Windows 版 (ZIP)
 
    Docker 版以外的情况下，需要单独设置 OpenSearch。
 
-   - 安装 OpenSearch 3.10.0
+   - 安装 OpenSearch 3.10.1
    - 安装必需插件
    - 编辑配置文件
 
@@ -157,7 +157,7 @@ OpenSearch
 
 使用 OpenSearch 作为搜索引擎。
 
-- **支持版本**: OpenSearch 3.10.0
+- **支持版本**: OpenSearch 3.10.1
 - **必需插件**:
 
   - opensearch-analysis-fess
@@ -169,7 +169,7 @@ OpenSearch
 
 .. note::
 
-   ``analysis-nori`` 和 ``analysis-smartcn`` 是 OpenSearch 的官方插件， ``opensearch-analysis-fess`` 用它们进行韩语和中文的按语言分析。没有它们时， ``opensearch-analysis-fess`` 的韩语和中文分词器不会输出词（返回空的分词器），韩语、中文的按语言分析将无法得到词。日语不受影响。 |Fess| 的 Docker 版所使用的 OpenSearch 镜像（ ``ghcr.io/codelibs/fess-opensearch`` ）在已发布的 3.10.0 中不包含这两个插件，从下一个版本的镜像开始包含。对于已发布的镜像以及非 Docker 环境（ZIP 版、RPM / DEB 版），请在 OpenSearch 目录中执行 ``bin/opensearch-plugin install analysis-nori`` 和 ``bin/opensearch-plugin install analysis-smartcn`` 进行安装。 ``bin/fess-setup install opensearch`` 安装的插件只有 |Fess| 专用的 4 个。
+   ``analysis-nori`` 和 ``analysis-smartcn`` 是 OpenSearch 的官方插件， ``opensearch-analysis-fess`` 用它们进行韩语和中文的按语言分析。没有它们时， ``opensearch-analysis-fess`` 的韩语和中文分词器不会输出词（返回空的分词器），韩语、中文的按语言分析将无法得到词。日语不受影响。 |Fess| 的 Docker 版所使用的 OpenSearch 镜像（ ``ghcr.io/codelibs/fess-opensearch`` ）在已发布的 3.10.1 中不包含这两个插件，从下一个版本的镜像开始包含。对于已发布的镜像以及非 Docker 环境（ZIP 版、RPM / DEB 版），请在 OpenSearch 目录中执行 ``bin/opensearch-plugin install analysis-nori`` 和 ``bin/opensearch-plugin install analysis-smartcn`` 进行安装。 ``bin/fess-setup install opensearch`` 安装的插件只有 |Fess| 专用的 4 个。
 
 .. important::
 
@@ -245,7 +245,7 @@ A: 可以。Fess 和 OpenSearch 可以在不同的服务器上运行。
 本文档适用于以下版本：
 
 - **Fess**: 15.10.0
-- **OpenSearch**: 3.10.0
+- **OpenSearch**: 3.10.1
 - **Java**: 21 或更高版本
 - **Docker**: 20.10 或更高版本
 - **Docker Compose**: 2.0 或更高版本

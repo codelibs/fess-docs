@@ -184,7 +184,7 @@
     curl -X POST "localhost:9200/_configsync/flush"
 
 .. note::
-   在 configsync 插件 3.9.0 及更高版本（包括 |Fess| 15.10 使用的 OpenSearch 3.10.0 的插件）中， ``_configsync/flush`` 会写出所有已保存的文件，因此无需重启。在 3.8.0 及更早版本的插件中， ``_configsync/flush`` 只写出在该节点上次开始写出处理之后登记的文件，因此在 OpenSearch 启动约 1 分钟后首次定期写出之后恢复时，词典文件不会被写出。这时请重启 OpenSearch（有多个节点时为所有节点），待 ``configsync`` 索引可用后再执行 ``_configsync/flush``。每写出一个文件，OpenSearch 日志中都会输出 ``ConfigSyncService`` 的 ``Updated {文件路径}``。
+   在 configsync 插件 3.9.0 及更高版本（包括 |Fess| 15.10 使用的 OpenSearch 3.10.1 的插件）中， ``_configsync/flush`` 会写出所有已保存的文件，因此无需重启。在 3.8.0 及更早版本的插件中， ``_configsync/flush`` 只写出在该节点上次开始写出处理之后登记的文件，因此在 OpenSearch 启动约 1 分钟后首次定期写出之后恢复时，词典文件不会被写出。这时请重启 OpenSearch（有多个节点时为所有节点），待 ``configsync`` 索引可用后再执行 ``_configsync/flush``。每写出一个文件，OpenSearch 日志中都会输出 ``ConfigSyncService`` 的 ``Updated {文件路径}``。
 
 3. 恢复 |Fess| 的索引。
 

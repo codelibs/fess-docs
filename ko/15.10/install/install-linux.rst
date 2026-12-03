@@ -15,7 +15,7 @@ ZIP, RPM, DEB 각 패키지 형식에 대응합니다.
 
 - :doc:`prerequisites` 에 기재된 시스템 요구사항을 충족할 것
 - Java 21이 설치되어 있을 것
-- OpenSearch 3.10.0을 사용 가능한 상태로 할 것(또는 신규 설치)
+- OpenSearch 3.10.1을 사용 가능한 상태로 할 것(또는 신규 설치)
 
 설치 방법 선택
 ==============
@@ -114,16 +114,16 @@ ZIP 버전 설치
 
    ::
 
-       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.0/opensearch-3.10.0-linux-x64.tar.gz
-       $ tar -xzf opensearch-3.10.0-linux-x64.tar.gz
-       $ cd opensearch-3.10.0
+       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.1/opensearch-3.10.1-linux-x64.tar.gz
+       $ tar -xzf opensearch-3.10.1-linux-x64.tar.gz
+       $ cd opensearch-3.10.1
 
-   arm64(aarch64) 머신에서는 위 파일명의 ``linux-x64`` 를 ``linux-arm64`` 로 바꾸십시오(예: ``opensearch-3.10.0-linux-arm64.tar.gz``).
+   arm64(aarch64) 머신에서는 위 파일명의 ``linux-x64`` 를 ``linux-arm64`` 로 바꾸십시오(예: ``opensearch-3.10.1-linux-arm64.tar.gz``).
 
    .. note::
 
-      이 예제에서는 OpenSearch 3.10.0을 사용하고 있습니다.
-      |Fess| 15.10은 OpenSearch 3.10.0에 대응합니다.
+      이 예제에서는 OpenSearch 3.10.1을 사용하고 있습니다.
+      |Fess| 15.10은 OpenSearch 3.10.1에 대응합니다.
 
 2. OpenSearch 플러그인 설치
 
@@ -131,18 +131,18 @@ ZIP 버전 설치
 
    ::
 
-       $ cd /path/to/opensearch-3.10.0
-       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.0/opensearch-analysis-fess-3.10.0.zip
-       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.0/opensearch-analysis-extension-3.10.0.zip
-       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.0/opensearch-minhash-3.10.0.zip
-       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.0/opensearch-configsync-3.10.0.zip
+       $ cd /path/to/opensearch-3.10.1
+       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.1/opensearch-analysis-fess-3.10.1.zip
+       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.1/opensearch-analysis-extension-3.10.1.zip
+       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.1/opensearch-minhash-3.10.1.zip
+       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.1/opensearch-configsync-3.10.1.zip
 
    터미널이 연결되어 있지 않은 환경(스크립트, 컨테이너 빌드, 자동화 도구 등)에서는 추가 권한을 요청하는 플러그인에 대한 ``opensearch-plugin install`` 의 확인(``Continue with installation?``)에 응답할 수 없어 그러한 플러그인이 설치되지 않습니다. 입력이 ``/dev/null`` 인 경우(터미널 없는 ``sudo`` 도 마찬가지)에는 몇 초 후 ``IllegalStateException: unable to read from standard input`` 을 출력하고 코드 ``1`` 로 종료하며, 입력이 열려 있지만 아무 응답도 오지 않는 경우에는 계속 기다리며 끝나지 않습니다. 명령에 ``--batch`` (``-b``) 를 붙이면 확인을 건너뜁니다.
 
    .. important::
 
       플러그인 버전은 OpenSearch 버전과 일치시켜야 합니다.
-      위의 예제에서는 모두 3.10.0을 지정하고 있습니다.
+      위의 예제에서는 모두 3.10.1을 지정하고 있습니다.
 
       |Fess| 용 플러그인 4개는 maven.codelibs.org 에 공개되어 있으므로 URL로 지정합니다. ``opensearch-plugin install`` 의 ``groupId:artifactId:version`` 형식은 Maven Central만 참조합니다.
 
@@ -153,16 +153,16 @@ ZIP 버전 설치
    ::
 
        # 설정 동기화용 경로(절대 경로로 지정)
-       configsync.config_path: /path/to/opensearch-3.10.0/config/dictionary/
+       configsync.config_path: /path/to/opensearch-3.10.1/config/dictionary/
 
        # 보안 플러그인 비활성화(개발 환경 전용)
        plugins.security.disabled: true
 
    .. important::
 
-      ``configsync.config_path`` 에는 OpenSearch 설정 디렉터리(이 예에서는 ``/path/to/opensearch-3.10.0/config/``) 아래의 디렉터리를 지정하십시오.
+      ``configsync.config_path`` 에는 OpenSearch 설정 디렉터리(이 예에서는 ``/path/to/opensearch-3.10.1/config/``) 아래의 디렉터리를 지정하십시오.
       OpenSearch 3.8.0 이상에서는 사전 파일이 설정 디렉터리 밖에 있으면 인덱스 생성을 거부합니다.
-      ``/path/to/opensearch-3.10.0/data/config/`` 등 설정 디렉터리 밖을 지정하면 |Fess| 는 인덱스를 생성할 수 없어 시작되지 않습니다.
+      ``/path/to/opensearch-3.10.1/data/config/`` 등 설정 디렉터리 밖을 지정하면 |Fess| 는 인덱스를 생성할 수 없어 시작되지 않습니다.
 
    .. warning::
 
@@ -233,7 +233,7 @@ ZIP 버전 설치
    변경 후::
 
        SEARCH_ENGINE_HTTP_URL=${SEARCH_ENGINE_HTTP_URL:-http://localhost:9200}
-       FESS_DICTIONARY_PATH=/path/to/opensearch-3.10.0/config/dictionary/
+       FESS_DICTIONARY_PATH=/path/to/opensearch-3.10.1/config/dictionary/
 
    .. note::
 
@@ -275,10 +275,10 @@ RPM 버전은 Red Hat Enterprise Linux, CentOS, Fedora 등 RPM 기반 Linux 배�
 
    ::
 
-       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.0/opensearch-3.10.0-linux-x64.rpm
-       $ sudo env OPENSEARCH_INITIAL_ADMIN_PASSWORD=<password> rpm -ivh opensearch-3.10.0-linux-x64.rpm
+       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.1/opensearch-3.10.1-linux-x64.rpm
+       $ sudo env OPENSEARCH_INITIAL_ADMIN_PASSWORD=<password> rpm -ivh opensearch-3.10.1-linux-x64.rpm
 
-   arm64(aarch64) 머신에서는 위 파일명의 ``linux-x64`` 를 ``linux-arm64`` 로 바꾸십시오(예: ``opensearch-3.10.0-linux-arm64.rpm``).
+   arm64(aarch64) 머신에서는 위 파일명의 ``linux-x64`` 를 ``linux-arm64`` 로 바꾸십시오(예: ``opensearch-3.10.1-linux-arm64.rpm``).
 
    .. note::
 
@@ -295,10 +295,10 @@ RPM 버전은 Red Hat Enterprise Linux, CentOS, Fedora 등 RPM 기반 Linux 배�
 
    ::
 
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.0/opensearch-analysis-fess-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.0/opensearch-analysis-extension-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.0/opensearch-minhash-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.0/opensearch-configsync-3.10.0.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.1/opensearch-analysis-fess-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.1/opensearch-analysis-extension-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.1/opensearch-minhash-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.1/opensearch-configsync-3.10.1.zip
 
    터미널이 연결되어 있지 않은 환경(스크립트, 컨테이너 빌드, 자동화 도구 등)에서는 추가 권한을 요청하는 플러그인에 대한 ``opensearch-plugin install`` 의 확인(``Continue with installation?``)에 응답할 수 없어 그러한 플러그인이 설치되지 않습니다. 입력이 ``/dev/null`` 인 경우(터미널 없는 ``sudo`` 도 마찬가지)에는 몇 초 후 ``IllegalStateException: unable to read from standard input`` 을 출력하고 코드 ``1`` 로 종료하며, 입력이 열려 있지만 아무 응답도 오지 않는 경우에는 계속 기다리며 끝나지 않습니다. 명령에 ``--batch`` (``-b``) 를 붙이면 확인을 건너뜁니다.
 
@@ -397,10 +397,10 @@ DEB 버전은 Debian, Ubuntu 등 DEB 기반 Linux 배포판에서 사용합니�
 
    ::
 
-       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.0/opensearch-3.10.0-linux-x64.deb
-       $ sudo env OPENSEARCH_INITIAL_ADMIN_PASSWORD=<password> dpkg -i opensearch-3.10.0-linux-x64.deb
+       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.1/opensearch-3.10.1-linux-x64.deb
+       $ sudo env OPENSEARCH_INITIAL_ADMIN_PASSWORD=<password> dpkg -i opensearch-3.10.1-linux-x64.deb
 
-   arm64(aarch64) 머신에서는 위 파일명의 ``linux-x64`` 를 ``linux-arm64`` 로 바꾸십시오(예: ``opensearch-3.10.0-linux-arm64.deb``).
+   arm64(aarch64) 머신에서는 위 파일명의 ``linux-x64`` 를 ``linux-arm64`` 로 바꾸십시오(예: ``opensearch-3.10.1-linux-arm64.deb``).
 
    .. note::
 
@@ -417,10 +417,10 @@ DEB 버전은 Debian, Ubuntu 등 DEB 기반 Linux 배포판에서 사용합니�
 
    ::
 
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.0/opensearch-analysis-fess-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.0/opensearch-analysis-extension-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.0/opensearch-minhash-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.0/opensearch-configsync-3.10.0.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.1/opensearch-analysis-fess-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.1/opensearch-analysis-extension-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.1/opensearch-minhash-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.1/opensearch-configsync-3.10.1.zip
 
    터미널이 연결되어 있지 않은 환경(스크립트, 컨테이너 빌드, 자동화 도구 등)에서는 추가 권한을 요청하는 플러그인에 대한 ``opensearch-plugin install`` 의 확인(``Continue with installation?``)에 응답할 수 없어 그러한 플러그인이 설치되지 않습니다. 입력이 ``/dev/null`` 인 경우(터미널 없는 ``sudo`` 도 마찬가지)에는 몇 초 후 ``IllegalStateException: unable to read from standard input`` 을 출력하고 코드 ``1`` 로 종료하며, 입력이 열려 있지만 아무 응답도 오지 않는 경우에는 계속 기다리며 끝나지 않습니다. 명령에 ``--batch`` (``-b``) 를 붙이면 확인을 건너뜁니다.
 
@@ -519,7 +519,7 @@ DEB 버전은 Debian, Ubuntu 등 DEB 기반 Linux 배포판에서 사용합니�
 
    ZIP 버전의 경우::
 
-       $ ls -ld /path/to/opensearch-3.10.0/config/dictionary/
+       $ ls -ld /path/to/opensearch-3.10.1/config/dictionary/
 
    RPM/DEB 버전의 경우::
 
@@ -557,7 +557,7 @@ Q: OpenSearch 버전은 다른 버전에서도 작동합니까?
 ------------------------------------------------
 
 A: |Fess| 는 특정 버전의 OpenSearch에 의존합니다.
-플러그인 호환성을 보장하기 위해 권장 버전(3.10.0)을 사용할 것을 강력히 권장합니다.
+플러그인 호환성을 보장하기 위해 권장 버전(3.10.1)을 사용할 것을 강력히 권장합니다.
 다른 버전을 사용하는 경우 플러그인 버전도 적절히 조정해야 합니다.
 
 Q: 여러 Fess 인스턴스에서 동일한 OpenSearch를 공유할 수 있습니까?

@@ -126,7 +126,7 @@ The basic flow is the same for all installation methods.
 
    For non-Docker versions, OpenSearch must be set up separately.
 
-   - Install OpenSearch 3.10.0
+   - Install OpenSearch 3.10.1
    - Install required plugins
    - Edit configuration files
 
@@ -157,7 +157,7 @@ OpenSearch
 
 OpenSearch is used as the search engine.
 
-- **Supported Version**: OpenSearch 3.10.0
+- **Supported Version**: OpenSearch 3.10.1
 - **Required Plugins**:
 
   - opensearch-analysis-fess
@@ -169,7 +169,7 @@ OpenSearch is used as the search engine.
 
 .. note::
 
-   ``analysis-nori`` and ``analysis-smartcn`` are official OpenSearch plugins that ``opensearch-analysis-fess`` uses for language-specific analysis of Korean and Chinese. Without them, the Korean and Chinese tokenizers of ``opensearch-analysis-fess`` output no terms (they return an empty tokenizer), so language-specific analysis of Korean and Chinese yields no terms. Japanese is not affected. The OpenSearch image used by the Docker version of |Fess| (``ghcr.io/codelibs/fess-opensearch``) does not include these two in the published 3.10.0, and includes them from the next release. For the published image and for non-Docker environments (ZIP, RPM / DEB), run ``bin/opensearch-plugin install analysis-nori`` and ``bin/opensearch-plugin install analysis-smartcn`` in the OpenSearch directory to install them. ``bin/fess-setup install opensearch`` installs only the four plugins for |Fess|.
+   ``analysis-nori`` and ``analysis-smartcn`` are official OpenSearch plugins that ``opensearch-analysis-fess`` uses for language-specific analysis of Korean and Chinese. Without them, the Korean and Chinese tokenizers of ``opensearch-analysis-fess`` output no terms (they return an empty tokenizer), so language-specific analysis of Korean and Chinese yields no terms. Japanese is not affected. The OpenSearch image used by the Docker version of |Fess| (``ghcr.io/codelibs/fess-opensearch``) does not include these two in the published 3.10.1, and includes them from the next release. For the published image and for non-Docker environments (ZIP, RPM / DEB), run ``bin/opensearch-plugin install analysis-nori`` and ``bin/opensearch-plugin install analysis-smartcn`` in the OpenSearch directory to install them. ``bin/fess-setup install opensearch`` installs only the four plugins for |Fess|.
 
 .. important::
 
@@ -245,7 +245,7 @@ Version Information
 This document covers the following versions:
 
 - **Fess**: 15.10.0
-- **OpenSearch**: 3.10.0
+- **OpenSearch**: 3.10.1
 - **Java**: 21 or later
 - **Docker**: 20.10 or later
 - **Docker Compose**: 2.0 or later

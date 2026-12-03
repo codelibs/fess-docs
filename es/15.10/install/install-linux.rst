@@ -15,7 +15,7 @@ Requisitos Previos
 
 - Cumplir con los requisitos del sistema descritos en :doc:`prerequisites`
 - Java 21 instalado
-- OpenSearch 3.10.0 disponible (o nueva instalación)
+- OpenSearch 3.10.1 disponible (o nueva instalación)
 
 Selección del Método de Instalación
 =====================================
@@ -130,16 +130,16 @@ Paso 1: Instalación de OpenSearch
 
    ::
 
-       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.0/opensearch-3.10.0-linux-x64.tar.gz
-       $ tar -xzf opensearch-3.10.0-linux-x64.tar.gz
-       $ cd opensearch-3.10.0
+       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.1/opensearch-3.10.1-linux-x64.tar.gz
+       $ tar -xzf opensearch-3.10.1-linux-x64.tar.gz
+       $ cd opensearch-3.10.1
 
-   En un equipo arm64 (aarch64), reemplace ``linux-x64`` por ``linux-arm64`` en los nombres de archivo anteriores (por ejemplo, ``opensearch-3.10.0-linux-arm64.tar.gz``).
+   En un equipo arm64 (aarch64), reemplace ``linux-x64`` por ``linux-arm64`` en los nombres de archivo anteriores (por ejemplo, ``opensearch-3.10.1-linux-arm64.tar.gz``).
 
    .. note::
 
-      En este ejemplo se utiliza OpenSearch 3.10.0.
-      |Fess| 15.10 es compatible con OpenSearch 3.10.0.
+      En este ejemplo se utiliza OpenSearch 3.10.1.
+      |Fess| 15.10 es compatible con OpenSearch 3.10.1.
 
 2. Instalación de plugins de OpenSearch
 
@@ -147,18 +147,18 @@ Paso 1: Instalación de OpenSearch
 
    ::
 
-       $ cd /path/to/opensearch-3.10.0
-       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.0/opensearch-analysis-fess-3.10.0.zip
-       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.0/opensearch-analysis-extension-3.10.0.zip
-       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.0/opensearch-minhash-3.10.0.zip
-       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.0/opensearch-configsync-3.10.0.zip
+       $ cd /path/to/opensearch-3.10.1
+       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.1/opensearch-analysis-fess-3.10.1.zip
+       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.1/opensearch-analysis-extension-3.10.1.zip
+       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.1/opensearch-minhash-3.10.1.zip
+       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.1/opensearch-configsync-3.10.1.zip
 
    Si no hay un terminal conectado (por ejemplo, en un script, en la construcción de un contenedor o en una herramienta de automatización), nadie puede responder a la confirmación ``Continue with installation?`` que ``opensearch-plugin install`` pide para un plugin que solicita permisos adicionales, y ese plugin no se instala: con la entrada desde ``/dev/null`` (o ``sudo`` sin terminal), el comando termina con el código ``1`` al cabo de unos segundos con ``IllegalStateException: unable to read from standard input``, y con una entrada que sigue abierta pero nunca responde, espera y no termina. Añada ``--batch`` (``-b``) al comando para omitir la confirmación.
 
    .. important::
 
       Las versiones de los plugins deben coincidir con la versión de OpenSearch.
-      En el ejemplo anterior, se especifica 3.10.0 para todos.
+      En el ejemplo anterior, se especifica 3.10.1 para todos.
 
       Los cuatro plugins de |Fess| se publican en maven.codelibs.org, por lo que se instalan
       mediante su URL. La forma ``groupId:artifactId:version`` de ``opensearch-plugin install`` solo
@@ -171,16 +171,16 @@ Paso 1: Instalación de OpenSearch
    ::
 
        # Ruta para sincronización de configuración (especificar ruta absoluta)
-       configsync.config_path: /path/to/opensearch-3.10.0/config/dictionary/
+       configsync.config_path: /path/to/opensearch-3.10.1/config/dictionary/
 
        # Desactivación del plugin de seguridad (solo entorno de desarrollo)
        plugins.security.disabled: true
 
    .. important::
 
-      Especifique en ``configsync.config_path`` un directorio dentro del directorio de configuración de OpenSearch (``/path/to/opensearch-3.10.0/config/`` en este ejemplo).
+      Especifique en ``configsync.config_path`` un directorio dentro del directorio de configuración de OpenSearch (``/path/to/opensearch-3.10.1/config/`` en este ejemplo).
       OpenSearch 3.8.0 y versiones posteriores rechazan la creación de índices cuando los archivos de diccionario están fuera del directorio de configuración.
-      Si especifica un directorio fuera del directorio de configuración, como ``/path/to/opensearch-3.10.0/data/config/``, |Fess| no puede crear sus índices y no se inicia.
+      Si especifica un directorio fuera del directorio de configuración, como ``/path/to/opensearch-3.10.1/data/config/``, |Fess| no puede crear sus índices y no se inicia.
 
    .. warning::
 
@@ -265,7 +265,7 @@ Paso 2: Instalación de Fess
    Después del cambio::
 
        SEARCH_ENGINE_HTTP_URL=${SEARCH_ENGINE_HTTP_URL:-http://localhost:9200}
-       FESS_DICTIONARY_PATH=/path/to/opensearch-3.10.0/config/dictionary/
+       FESS_DICTIONARY_PATH=/path/to/opensearch-3.10.1/config/dictionary/
 
    .. note::
 
@@ -310,10 +310,10 @@ Paso 1: Instalación de OpenSearch
 
    ::
 
-       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.0/opensearch-3.10.0-linux-x64.rpm
-       $ sudo env OPENSEARCH_INITIAL_ADMIN_PASSWORD=<password> rpm -ivh opensearch-3.10.0-linux-x64.rpm
+       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.1/opensearch-3.10.1-linux-x64.rpm
+       $ sudo env OPENSEARCH_INITIAL_ADMIN_PASSWORD=<password> rpm -ivh opensearch-3.10.1-linux-x64.rpm
 
-   En un equipo arm64 (aarch64), reemplace ``linux-x64`` por ``linux-arm64`` en los nombres de archivo anteriores (por ejemplo, ``opensearch-3.10.0-linux-arm64.rpm``).
+   En un equipo arm64 (aarch64), reemplace ``linux-x64`` por ``linux-arm64`` en los nombres de archivo anteriores (por ejemplo, ``opensearch-3.10.1-linux-arm64.rpm``).
 
    .. note::
 
@@ -330,10 +330,10 @@ Paso 1: Instalación de OpenSearch
 
    ::
 
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.0/opensearch-analysis-fess-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.0/opensearch-analysis-extension-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.0/opensearch-minhash-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.0/opensearch-configsync-3.10.0.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.1/opensearch-analysis-fess-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.1/opensearch-analysis-extension-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.1/opensearch-minhash-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.1/opensearch-configsync-3.10.1.zip
 
    Si no hay un terminal conectado (por ejemplo, en un script, en la construcción de un contenedor o en una herramienta de automatización), nadie puede responder a la confirmación ``Continue with installation?`` que ``opensearch-plugin install`` pide para un plugin que solicita permisos adicionales, y ese plugin no se instala: con la entrada desde ``/dev/null`` (o ``sudo`` sin terminal), el comando termina con el código ``1`` al cabo de unos segundos con ``IllegalStateException: unable to read from standard input``, y con una entrada que sigue abierta pero nunca responde, espera y no termina. Añada ``--batch`` (``-b``) al comando para omitir la confirmación.
 
@@ -432,10 +432,10 @@ Paso 1: Instalación de OpenSearch
 
    ::
 
-       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.0/opensearch-3.10.0-linux-x64.deb
-       $ sudo env OPENSEARCH_INITIAL_ADMIN_PASSWORD=<password> dpkg -i opensearch-3.10.0-linux-x64.deb
+       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.1/opensearch-3.10.1-linux-x64.deb
+       $ sudo env OPENSEARCH_INITIAL_ADMIN_PASSWORD=<password> dpkg -i opensearch-3.10.1-linux-x64.deb
 
-   En un equipo arm64 (aarch64), reemplace ``linux-x64`` por ``linux-arm64`` en los nombres de archivo anteriores (por ejemplo, ``opensearch-3.10.0-linux-arm64.deb``).
+   En un equipo arm64 (aarch64), reemplace ``linux-x64`` por ``linux-arm64`` en los nombres de archivo anteriores (por ejemplo, ``opensearch-3.10.1-linux-arm64.deb``).
 
    .. note::
 
@@ -452,10 +452,10 @@ Paso 1: Instalación de OpenSearch
 
    ::
 
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.0/opensearch-analysis-fess-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.0/opensearch-analysis-extension-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.0/opensearch-minhash-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.0/opensearch-configsync-3.10.0.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.1/opensearch-analysis-fess-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.1/opensearch-analysis-extension-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.1/opensearch-minhash-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.1/opensearch-configsync-3.10.1.zip
 
    Si no hay un terminal conectado (por ejemplo, en un script, en la construcción de un contenedor o en una herramienta de automatización), nadie puede responder a la confirmación ``Continue with installation?`` que ``opensearch-plugin install`` pide para un plugin que solicita permisos adicionales, y ese plugin no se instala: con la entrada desde ``/dev/null`` (o ``sudo`` sin terminal), el comando termina con el código ``1`` al cabo de unos segundos con ``IllegalStateException: unable to read from standard input``, y con una entrada que sigue abierta pero nunca responde, espera y no termina. Añada ``--batch`` (``-b``) al comando para omitir la confirmación.
 
@@ -554,7 +554,7 @@ Después de completar la instalación, verifique lo siguiente:
 
    Para la versión ZIP::
 
-       $ ls -ld /path/to/opensearch-3.10.0/config/dictionary/
+       $ ls -ld /path/to/opensearch-3.10.1/config/dictionary/
 
    Para las versiones RPM/DEB::
 
@@ -592,7 +592,7 @@ P: ¿Funciona con otras versiones de OpenSearch?
 --------------------------------------------------
 
 R: |Fess| depende de una versión específica de OpenSearch.
-Para garantizar la compatibilidad de los plugins, se recomienda encarecidamente utilizar la versión recomendada (3.10.0).
+Para garantizar la compatibilidad de los plugins, se recomienda encarecidamente utilizar la versión recomendada (3.10.1).
 Si utiliza otra versión, también deberá ajustar adecuadamente las versiones de los plugins.
 
 P: ¿Se puede compartir el mismo OpenSearch entre varias instancias de Fess?

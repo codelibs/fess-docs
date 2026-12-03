@@ -184,7 +184,7 @@ cronなどを使用して、定期的にバックアップを実行できます�
     curl -X POST "localhost:9200/_configsync/flush"
 
 .. note::
-   configsync プラグイン 3.9.0 以降（ |Fess| 15.10 が使う OpenSearch 3.10.0 のプラグインを含みます）では、 ``_configsync/flush`` は保存済みのすべてのファイルを書き出すため、再起動は不要です。3.8.0 以前のプラグインでは、 ``_configsync/flush`` はそのノードが前回書き出し処理を開始した時点より後に登録されたファイルだけを書き出すため、OpenSearch の起動から約 1 分後の最初の定期書き出しの後にリストアすると、辞書ファイルが書き出されません。その場合は、OpenSearch を再起動し（複数のノードがある場合はすべてのノード）、 ``configsync`` インデックスが利用可能になってから ``_configsync/flush`` を実行してください。書き出したファイルごとに、OpenSearch のログに ``ConfigSyncService`` の ``Updated {ファイルのパス}`` が出力されます。
+   configsync プラグイン 3.9.0 以降（ |Fess| 15.10 が使う OpenSearch 3.10.1 のプラグインを含みます）では、 ``_configsync/flush`` は保存済みのすべてのファイルを書き出すため、再起動は不要です。3.8.0 以前のプラグインでは、 ``_configsync/flush`` はそのノードが前回書き出し処理を開始した時点より後に登録されたファイルだけを書き出すため、OpenSearch の起動から約 1 分後の最初の定期書き出しの後にリストアすると、辞書ファイルが書き出されません。その場合は、OpenSearch を再起動し（複数のノードがある場合はすべてのノード）、 ``configsync`` インデックスが利用可能になってから ``_configsync/flush`` を実行してください。書き出したファイルごとに、OpenSearch のログに ``ConfigSyncService`` の ``Updated {ファイルのパス}`` が出力されます。
 
 3. |Fess| のインデックスをリストアします。
 
