@@ -184,7 +184,7 @@ cron 등을 사용하여 정기적으로 백업을 실행할 수 있습니다.
     curl -X POST "localhost:9200/_configsync/flush"
 
 .. note::
-   configsync 플러그인 3.9.0 이상(|Fess| 15.10이 사용하는 OpenSearch 3.10.0용 플러그인 포함)에서는 ``_configsync/flush`` 가 저장된 모든 파일을 기록하므로 재시작이 필요 없습니다. 3.8.0 이하 플러그인에서는 ``_configsync/flush`` 가 해당 노드가 마지막으로 기록 처리를 시작한 시점 이후에 등록된 파일만 기록하므로, OpenSearch 시작 후 약 1분 뒤의 첫 번째 정기 기록 이후에 복원하면 사전 파일이 기록되지 않습니다. 이 경우 OpenSearch를 재시작하고(노드가 여러 개이면 모든 노드), ``configsync`` 인덱스를 사용할 수 있게 된 후에 ``_configsync/flush`` 를 실행하십시오. 기록된 파일마다 OpenSearch 로그에 ``ConfigSyncService`` 의 ``Updated {파일 경로}`` 가 출력됩니다.
+   configsync 플러그인 3.9.0 이상(|Fess| 15.10이 사용하는 OpenSearch 3.10.1용 플러그인 포함)에서는 ``_configsync/flush`` 가 저장된 모든 파일을 기록하므로 재시작이 필요 없습니다. 3.8.0 이하 플러그인에서는 ``_configsync/flush`` 가 해당 노드가 마지막으로 기록 처리를 시작한 시점 이후에 등록된 파일만 기록하므로, OpenSearch 시작 후 약 1분 뒤의 첫 번째 정기 기록 이후에 복원하면 사전 파일이 기록되지 않습니다. 이 경우 OpenSearch를 재시작하고(노드가 여러 개이면 모든 노드), ``configsync`` 인덱스를 사용할 수 있게 된 후에 ``_configsync/flush`` 를 실행하십시오. 기록된 파일마다 OpenSearch 로그에 ``ConfigSyncService`` 의 ``Updated {파일 경로}`` 가 출력됩니다.
 
 3. |Fess| 인덱스를 복원합니다.
 

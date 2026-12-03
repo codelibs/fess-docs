@@ -126,7 +126,7 @@ Windows 버전 (ZIP)
 
    Docker 버전 이외의 경우 OpenSearch를 별도로 설정해야 합니다.
 
-   - OpenSearch 3.10.0 설치
+   - OpenSearch 3.10.1 설치
    - 필수 플러그인 설치
    - 설정 파일 편집
 
@@ -157,7 +157,7 @@ OpenSearch
 
 검색 엔진으로 OpenSearch를 사용합니다.
 
-- **지원 버전**: OpenSearch 3.10.0
+- **지원 버전**: OpenSearch 3.10.1
 - **필수 플러그인**:
 
   - opensearch-analysis-fess
@@ -169,7 +169,7 @@ OpenSearch
 
 .. note::
 
-   ``analysis-nori`` 와 ``analysis-smartcn`` 은 OpenSearch 의 공식 플러그인으로, ``opensearch-analysis-fess`` 가 한국어·중국어의 언어별 분석에 사용합니다. 이들이 없으면 ``opensearch-analysis-fess`` 의 한국어와 중국어 토크나이저는 단어를 출력하지 않으며(빈 토크나이저를 반환합니다), 한국어·중국어의 언어별 분석에서 단어를 얻을 수 없습니다. 일본어는 영향을 받지 않습니다. |Fess| 의 Docker 버전이 사용하는 OpenSearch 이미지(``ghcr.io/codelibs/fess-opensearch``)는 공개된 3.10.0 에는 이 2개가 포함되어 있지 않으며, 다음 릴리스의 이미지부터 포함됩니다. 공개된 이미지와 Docker 이외의 환경(ZIP 버전, RPM / DEB 버전)에서는 OpenSearch 디렉터리에서 ``bin/opensearch-plugin install analysis-nori`` 와 ``bin/opensearch-plugin install analysis-smartcn`` 을 실행하여 설치하십시오. ``bin/fess-setup install opensearch`` 가 설치하는 플러그인은 |Fess| 용 4개뿐입니다.
+   ``analysis-nori`` 와 ``analysis-smartcn`` 은 OpenSearch 의 공식 플러그인으로, ``opensearch-analysis-fess`` 가 한국어·중국어의 언어별 분석에 사용합니다. 이들이 없으면 ``opensearch-analysis-fess`` 의 한국어와 중국어 토크나이저는 단어를 출력하지 않으며(빈 토크나이저를 반환합니다), 한국어·중국어의 언어별 분석에서 단어를 얻을 수 없습니다. 일본어는 영향을 받지 않습니다. |Fess| 의 Docker 버전이 사용하는 OpenSearch 이미지(``ghcr.io/codelibs/fess-opensearch``)는 공개된 3.10.1 에는 이 2개가 포함되어 있지 않으며, 다음 릴리스의 이미지부터 포함됩니다. 공개된 이미지와 Docker 이외의 환경(ZIP 버전, RPM / DEB 버전)에서는 OpenSearch 디렉터리에서 ``bin/opensearch-plugin install analysis-nori`` 와 ``bin/opensearch-plugin install analysis-smartcn`` 을 실행하여 설치하십시오. ``bin/fess-setup install opensearch`` 가 설치하는 플러그인은 |Fess| 용 4개뿐입니다.
 
 .. important::
 
@@ -245,7 +245,7 @@ A: 예, 가능합니다. Fess와 OpenSearch를 별도의 서버에서 실행할 
 이 문서는 다음 버전을 대상으로 합니다:
 
 - **Fess**: 15.10.0
-- **OpenSearch**: 3.10.0
+- **OpenSearch**: 3.10.1
 - **Java**: 21 이상
 - **Docker**: 20.10 이상
 - **Docker Compose**: 2.0 이상

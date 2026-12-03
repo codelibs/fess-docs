@@ -23,7 +23,7 @@
 
 .. important::
 
-   |Fess| 14.x는 OpenSearch 2.x 계열, |Fess| 15.10은 OpenSearch 3.10.0에 대응합니다.
+   |Fess| 14.x는 OpenSearch 2.x 계열, |Fess| 15.10은 OpenSearch 3.10.1에 대응합니다.
    |Fess| 용 OpenSearch 플러그인은 OpenSearch 버전과 완전히 일치해야 하므로,
    14.x에서 업그레이드하는 경우 OpenSearch의 메이저 버전 업그레이드도 필수입니다.
    :ref:`upgrade-opensearch` 를 참조하십시오.
@@ -386,7 +386,7 @@ Docker 버전
 단계 4: OpenSearch 업그레이드
 ====================================
 
-|Fess| 15.10은 OpenSearch 3.10.0에 대응합니다. 연결 대상 OpenSearch가 이보다 오래된 경우
+|Fess| 15.10은 OpenSearch 3.10.1에 대응합니다. 연결 대상 OpenSearch가 이보다 오래된 경우
 다음 절차에 따라 업그레이드하십시오.
 
 .. note::
@@ -397,7 +397,7 @@ Docker 버전
    불필요합니다. Compose 파일이 아직 15.9 태그인 경우 이미지는 |Fess| 15.9.0과 OpenSearch 3.9.0
    그대로이므로, 두 이미지 태그를 함께 변경하거나(또는 15.10의 파일을 사용하십시오) 하십시오.
    서로 다른 릴리스의 |Fess| 와 OpenSearch 조합은 지원 대상이 아닙니다.
-   볼륨 이름은 바뀌지 않으므로 OpenSearch 3.9.0의 볼륨은 이전 절차 없이 3.10.0에서 시작됩니다.
+   볼륨 이름은 바뀌지 않으므로 OpenSearch 3.9.0의 볼륨은 이전 절차 없이 3.10.1에서 시작됩니다.
    이 이동은 되돌릴 수 없습니다. 되돌리려면 「롤백 절차」를 참조하십시오.
 
 .. important::
@@ -420,14 +420,14 @@ Docker 버전
    인덱스 호환성에 문제가 발생할 수 있습니다.
    |Fess| 14.x는 OpenSearch 2.x 계열이므로, 14.x에서의 업그레이드는 반드시 이 경우에 해당합니다.
 
-   OpenSearch 3.10.0에서 생성한 스냅샷은 OpenSearch 3.9.x 이하로 복원할 수 없으며,
-   3.10.0 노드가 연 적이 있는 데이터 디렉터리에서는 OpenSearch 3.9.x가 시작되지 않습니다.
+   OpenSearch 3.10.1에서 생성한 스냅샷은 OpenSearch 3.9.x 이하로 복원할 수 없으며,
+   3.10.1 노드가 연 적이 있는 데이터 디렉터리에서는 OpenSearch 3.9.x가 시작되지 않습니다.
    롤백에 대비하여 업그레이드 전에 생성한 스냅샷을 보관해 두십시오(「롤백 절차」 참조).
 
    |Fess| 15.10은 실행 중인 OpenSearch 3.x의 버전을 확인하지 않습니다. 변경하지 않은 OpenSearch 3.9.0에서도
    시작되어 검색할 수 있는 것이 관찰되었으며, ``bin/fess-setup check`` 는 클러스터의 노드끼리 버전이 다른
    경우에만 경고합니다. 이 조합은 지원 대상이 아닙니다. OpenSearch용 |Fess| 플러그인은 실행되는
-   OpenSearch의 버전용으로 빌드된 것이어야 합니다(|Fess| 15.10에서는 3.10.0).
+   OpenSearch의 버전용으로 빌드된 것이어야 합니다(|Fess| 15.10에서는 3.10.1).
 
 1. 새 버전의 OpenSearch 설치
 
@@ -447,22 +447,22 @@ Docker 버전
 
    그런 다음 새 버전의 플러그인을 설치합니다::
 
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.0/opensearch-analysis-fess-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.0/opensearch-analysis-extension-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.0/opensearch-minhash-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.0/opensearch-configsync-3.10.0.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.1/opensearch-analysis-fess-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.1/opensearch-analysis-extension-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.1/opensearch-minhash-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.1/opensearch-configsync-3.10.1.zip
 
    .. note::
 
       이러한 플러그인의 버전은 사용하는 OpenSearch의 버전과 일치시켜야 합니다.
-      |Fess| 15.10은 OpenSearch 3.10.0에 대응합니다. 버전이 일치하지 않으면
+      |Fess| 15.10은 OpenSearch 3.10.1에 대응합니다. 버전이 일치하지 않으면
       플러그인 설치에 실패합니다.
 
       |Fess| 용 플러그인 4개는 maven.codelibs.org 에 공개되어 있으므로 URL로 지정합니다. ``opensearch-plugin install`` 의 ``groupId:artifactId:version`` 형식은 Maven Central만 참조합니다.
 
    .. warning::
 
-      플러그인 디렉터리가 이미 있으면 ``opensearch-plugin install`` 은 ``plugin directory [...] already exists`` 로 실패하고 이전 플러그인을 그대로 남깁니다. 그러면 OpenSearch 3.10.0은 ``Plugin [...] was built for OpenSearch version 3.9.0 but version 3.10.0 is running`` 이라는 메시지와 함께 시작되지 않습니다. ``bin/fess-setup install opensearch-plugins`` 는 요청한 버전으로 이미 설치된 플러그인은 그대로 두고, 다른 버전의 플러그인에 대해서는 플러그인 이름, 설치된 버전과 요청한 버전, 실행할 ``opensearch-plugin remove`` 명령을 표시하고 종료 코드 ``1`` 로 끝납니다. 새 플러그인을 설치하기 전에 위와 같이 이전 플러그인을 삭제하십시오.
+      플러그인 디렉터리가 이미 있으면 ``opensearch-plugin install`` 은 ``plugin directory [...] already exists`` 로 실패하고 이전 플러그인을 그대로 남깁니다. 그러면 OpenSearch 3.10.1은 ``Plugin [...] was built for OpenSearch version 3.9.0 but version 3.10.1 is running`` 이라는 메시지와 함께 시작되지 않습니다. ``bin/fess-setup install opensearch-plugins`` 는 요청한 버전으로 이미 설치된 플러그인은 그대로 두고, 다른 버전의 플러그인에 대해서는 플러그인 이름, 설치된 버전과 요청한 버전, 실행할 ``opensearch-plugin remove`` 명령을 표시하고 종료 코드 ``1`` 로 끝납니다. 새 플러그인을 설치하기 전에 위와 같이 이전 플러그인을 삭제하십시오.
 
       ``opensearch-plugin install`` 은 추가 권한을 요청하는 플러그인에 대해 확인(``Continue with installation?``)을
       요구합니다. 응답할 수 없는 환경에서는 그러한 플러그인이 설치되지 않습니다.
@@ -496,8 +496,8 @@ Docker 버전
    기존 인덱스의 분석기 설정(``*_path`` 설정)에는 사전 파일의 절대 경로가 들어 있습니다. 예를 들어
    ``/path/to/fess-15.9.0/opensearch/opensearch-3.9.0/config/dictionary/ja/mapping.txt`` 입니다.
    OpenSearch는 그 경로가 자신의 설정 디렉터리 안에 있을 때만 이러한 인덱스를 엽니다.
-   ``bin/fess-setup install opensearch`` 처럼 OpenSearch 3.10.0을 다른 디렉터리에 설치하고
-   (``opensearch-3.9.0`` 옆에 ``opensearch-3.10.0`` 이 만들어집니다) ``data/`` 와 사전 파일을
+   ``bin/fess-setup install opensearch`` 처럼 OpenSearch 3.10.1을 다른 디렉터리에 설치하고
+   (``opensearch-3.9.0`` 옆에 ``opensearch-3.10.1`` 이 만들어집니다) ``data/`` 와 사전 파일을
    직접 옮기면, 문서 인덱스와, 마찬가지로 15.9.0 의 절대 경로 ``*_path`` 설정을 가진 ``fess_suggest_analyzer`` 는
    할당되지 않은 상태로 남고(할당 설명에 ``Resource path must
    be inside config directory`` 가 표시됩니다) 클러스터는 red가 됩니다. 한 번 시작한 홈에 ``data/`` 를
@@ -505,12 +505,12 @@ Docker 버전
    15.9.0 에서 만든 스냅샷을 OpenSearch 홈이 다른 경로에 있는 새 15.10 환경에 복원한 경우에도 마찬가지로, 복원된 문서 인덱스는 ``Resource path must be inside config directory`` 로 red가 됩니다.
    그러한 스냅샷은 이전과 같은 경로에 있는 엔진에 복원하십시오. 다음 절차는 새 엔진을 인덱스가 만들어졌을 때의 경로에 둡니다.
 
-   1. OpenSearch를 중지한 상태(단계 2)에서 OpenSearch 3.10.0과 플러그인을 다른 디렉터리에 설치하고
+   1. OpenSearch를 중지한 상태(단계 2)에서 OpenSearch 3.10.1과 플러그인을 다른 디렉터리에 설치하고
       (예: ``fess-15.10.0`` 에서 ``bin/fess-setup install opensearch``), 시작하지 마십시오. 이전 홈의
       ``data/`` 와 ``config/dictionary/`` 를 그곳으로 복사합니다::
 
           $ OLD=/path/to/fess-15.9.0/opensearch/opensearch-3.9.0
-          $ NEW=/path/to/fess-15.10.0/opensearch/opensearch-3.10.0
+          $ NEW=/path/to/fess-15.10.0/opensearch/opensearch-3.10.1
           $ mkdir -p $NEW/data $NEW/config/dictionary
           $ cp -a $OLD/data/. $NEW/data/
           $ cp -a $OLD/config/dictionary/. $NEW/config/dictionary/
@@ -626,7 +626,7 @@ Docker 버전::
 
 .. warning::
 
-   OpenSearch 3.9.0 이상(15.10이 사용하는 3.10.0 포함)은 15.8 이 받아들였던 사전 항목을 거부합니다. 같은 ``mapping`` 항목을 두 번
+   OpenSearch 3.9.0 이상(15.10이 사용하는 3.10.1 포함)은 15.8 이 받아들였던 사전 항목을 거부합니다. 같은 ``mapping`` 항목을 두 번
    저장한 경우나 공백이 포함된 ``kuromoji`` 토큰이 그 예입니다. 이러한 항목이 있으면
    「재인덱싱」은 새 문서 인덱스를 생성하지 않으며, ``fess.log`` 에는 ``Failed to create index`` 라고만
    출력되고 이전 인덱스가 계속 검색을 제공합니다. 「시스템」→「사전」에서 사전을 다운로드하여
@@ -2023,25 +2023,25 @@ RPM/DEB 버전의 경우::
 
 .. warning::
 
-   **OpenSearch도 3.9.x로 되돌리십시오. OpenSearch 3.10.0의 데이터는 되돌릴 수 없습니다.**
-   OpenSearch 3.9.0은 3.10.0 노드가 연 적이 있는 데이터 디렉터리에서 시작되지 않으며
-   (``IndexFormatTooNewException`` 으로 종료됩니다), 3.10.0에서 생성한 스냅샷은 3.9.x로 복원할 수 없습니다
-   (``the snapshot was created with OpenSearch version [3.10.0] which is higher than the version of
+   **OpenSearch도 3.9.x로 되돌리십시오. OpenSearch 3.10.1의 데이터는 되돌릴 수 없습니다.**
+   OpenSearch 3.9.0은 3.10.1 노드가 연 적이 있는 데이터 디렉터리에서 시작되지 않으며
+   (``IndexFormatTooNewException`` 으로 종료됩니다), 3.10.1에서 생성한 스냅샷은 3.9.x로 복원할 수 없습니다
+   (``the snapshot was created with OpenSearch version [3.10.1] which is higher than the version of
    this node``). 업그레이드 전의 상태로 되돌리려면 다음과 같이 하십시오.
 
-   1. OpenSearch 3.10.0을 중지합니다.
+   1. OpenSearch 3.10.1을 중지합니다.
    2. 이전 |Fess| 가 사용하던 버전의 OpenSearch 3.9.x(15.9.0에서는 3.9.0)와 같은 버전용으로 빌드된
       플러그인 4개를 **빈 데이터 디렉터리** 로 설치합니다(:ref:`단계 4: OpenSearch 업그레이드 <upgrade-opensearch>` 의 URL에서
-      ``3.10.0`` 을 ``3.9.0`` 으로 바꿉니다. 다른 버전의 플러그인은 먼저 삭제하십시오).
-      3.10.0의 데이터는 복사하지 마십시오. 사전 디렉터리와 ``configsync.config_path`` 는 이전과 같은
+      ``3.10.1`` 을 ``3.9.0`` 으로 바꿉니다. 다른 버전의 플러그인은 먼저 삭제하십시오).
+      3.10.1의 데이터는 복사하지 마십시오. 사전 디렉터리와 ``configsync.config_path`` 는 이전과 같은
       절대 경로로 유지하십시오.
    3. OpenSearch 3.9.x를 시작하고, 플러그인이 시작할 때 만든 인덱스(``configsync``)의 삭제를 포함하여
       아래 설명대로 업그레이드 전에 생성한 스냅샷을 복원합니다(「단계 1: 데이터 백업」 참조).
 
-   OpenSearch 3.10.0을 그대로 둔 채 |Fess| 15.9.0을 실행하면, 그 위에 스냅샷을 복원한 뒤에는 시작되어
+   OpenSearch 3.10.1을 그대로 둔 채 |Fess| 15.9.0을 실행하면, 그 위에 스냅샷을 복원한 뒤에는 시작되어
    검색할 수 있는 것이 관찰되었지만 지원 대상 조합은 아닙니다.
 
-   Docker 버전에서도 마찬가지입니다. OpenSearch 3.10.0이 기록한 볼륨은 3.9.0에서 재사용할 수 없습니다.
+   Docker 버전에서도 마찬가지입니다. OpenSearch 3.10.1이 기록한 볼륨은 3.9.0에서 재사용할 수 없습니다.
    빈 볼륨에서 새 3.9.0 노드를 시작하여 스냅샷을 복원하거나, 아래와 같이 업그레이드 전에 만든
    볼륨 아카이브를 복원하십시오.
 
@@ -2146,11 +2146,11 @@ Q: OpenSearch도 업그레이드해야 합니까?
 -------------------------------------------------
 
 A: |Fess| 버전마다 릴리스 대상 OpenSearch 버전이 정해져 있습니다.
-|Fess| 15.10은 OpenSearch 3.10.0을 지원합니다. 시작할 때 실행 중인 OpenSearch 3.x의 버전을
+|Fess| 15.10은 OpenSearch 3.10.1을 지원합니다. 시작할 때 실행 중인 OpenSearch 3.x의 버전을
 확인하지는 않지만, 3.9.0 등 그 밖의 버전은 지원 대상이 아닙니다.
 ``opensearch-analysis-fess`` 등의 |Fess| 용 OpenSearch 플러그인은 OpenSearch 버전과
 완전히 일치해야 하므로, OpenSearch를 업그레이드하는 경우
-대응하는 버전(3.10.0)의 플러그인으로 업데이트하십시오.
+대응하는 버전(3.10.1)의 플러그인으로 업데이트하십시오.
 
 또한 |Fess| 15.10은 k-NN 플러그인을 필수로 하며, 인덱스 설정에 ``knn.derived_source.enabled``
 를 항상 전송합니다. 오래된 OpenSearch를 그대로 사용하면 새 인덱스 생성에 실패하므로

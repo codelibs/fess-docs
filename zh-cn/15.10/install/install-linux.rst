@@ -15,7 +15,7 @@
 
 - 满足 :doc:`prerequisites` 中描述的系统要求
 - 已安装 Java 21
-- OpenSearch 3.10.0 可用（或新安装）
+- OpenSearch 3.10.1 可用（或新安装）
 
 选择安装方法
 ================
@@ -114,16 +114,16 @@
 
    ::
 
-       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.0/opensearch-3.10.0-linux-x64.tar.gz
-       $ tar -xzf opensearch-3.10.0-linux-x64.tar.gz
-       $ cd opensearch-3.10.0
+       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.1/opensearch-3.10.1-linux-x64.tar.gz
+       $ tar -xzf opensearch-3.10.1-linux-x64.tar.gz
+       $ cd opensearch-3.10.1
 
-   在 arm64（aarch64）机器上，请将上述文件名中的 ``linux-x64`` 替换为 ``linux-arm64``\ （例如 ``opensearch-3.10.0-linux-arm64.tar.gz``）。
+   在 arm64（aarch64）机器上，请将上述文件名中的 ``linux-x64`` 替换为 ``linux-arm64``\ （例如 ``opensearch-3.10.1-linux-arm64.tar.gz``）。
 
    .. note::
 
-      此示例使用 OpenSearch 3.10.0。
-      |Fess| 15.10 支持 OpenSearch 3.10.0。
+      此示例使用 OpenSearch 3.10.1。
+      |Fess| 15.10 支持 OpenSearch 3.10.1。
 
 2. 安装 OpenSearch 插件
 
@@ -131,18 +131,18 @@
 
    ::
 
-       $ cd /path/to/opensearch-3.10.0
-       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.0/opensearch-analysis-fess-3.10.0.zip
-       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.0/opensearch-analysis-extension-3.10.0.zip
-       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.0/opensearch-minhash-3.10.0.zip
-       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.0/opensearch-configsync-3.10.0.zip
+       $ cd /path/to/opensearch-3.10.1
+       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.1/opensearch-analysis-fess-3.10.1.zip
+       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.1/opensearch-analysis-extension-3.10.1.zip
+       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.1/opensearch-minhash-3.10.1.zip
+       $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.1/opensearch-configsync-3.10.1.zip
 
    在没有连接终端的环境（例如脚本、容器构建或自动化工具）中，无人能应答 ``opensearch-plugin install`` 对请求额外权限的插件提出的确认（``Continue with installation?``），这样的插件不会被安装：输入来自 ``/dev/null`` 时（没有终端的 ``sudo`` 也一样），命令会在几秒后输出 ``IllegalStateException: unable to read from standard input`` 并以代码 ``1`` 退出；输入保持打开却始终没有应答时，命令会一直等待而不会结束。在命令中加上 ``--batch`` （ ``-b`` ）即可跳过确认。
 
    .. important::
 
       插件版本必须与 OpenSearch 版本一致。
-      在上述示例中，所有版本都指定为 3.10.0。
+      在上述示例中，所有版本都指定为 3.10.1。
 
       |Fess| 的 4 个插件发布在 maven.codelibs.org 上，因此通过 URL 指定。 ``opensearch-plugin install`` 的 ``groupId:artifactId:version`` 形式只查找 Maven Central。
 
@@ -153,16 +153,16 @@
    ::
 
        # 配置同步路径（使用绝对路径指定）
-       configsync.config_path: /path/to/opensearch-3.10.0/config/dictionary/
+       configsync.config_path: /path/to/opensearch-3.10.1/config/dictionary/
 
        # 禁用安全插件（仅限开发环境）
        plugins.security.disabled: true
 
    .. important::
 
-      ``configsync.config_path`` 请指定 OpenSearch 配置目录（本例中为 ``/path/to/opensearch-3.10.0/config/``\ ）下的目录。
+      ``configsync.config_path`` 请指定 OpenSearch 配置目录（本例中为 ``/path/to/opensearch-3.10.1/config/``\ ）下的目录。
       从 OpenSearch 3.8.0 开始，如果词典文件位于配置目录之外，OpenSearch 会拒绝创建索引。
-      如果指定 ``/path/to/opensearch-3.10.0/data/config/`` 等配置目录之外的位置，|Fess| 将无法创建索引，也无法启动。
+      如果指定 ``/path/to/opensearch-3.10.1/data/config/`` 等配置目录之外的位置，|Fess| 将无法创建索引，也无法启动。
 
    .. warning::
 
@@ -233,7 +233,7 @@
    修改后::
 
        SEARCH_ENGINE_HTTP_URL=${SEARCH_ENGINE_HTTP_URL:-http://localhost:9200}
-       FESS_DICTIONARY_PATH=/path/to/opensearch-3.10.0/config/dictionary/
+       FESS_DICTIONARY_PATH=/path/to/opensearch-3.10.1/config/dictionary/
 
    .. note::
 
@@ -275,10 +275,10 @@ RPM 版用于 Red Hat Enterprise Linux、CentOS、Fedora 等基于 RPM 的 Linux
 
    ::
 
-       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.0/opensearch-3.10.0-linux-x64.rpm
-       $ sudo env OPENSEARCH_INITIAL_ADMIN_PASSWORD=<password> rpm -ivh opensearch-3.10.0-linux-x64.rpm
+       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.1/opensearch-3.10.1-linux-x64.rpm
+       $ sudo env OPENSEARCH_INITIAL_ADMIN_PASSWORD=<password> rpm -ivh opensearch-3.10.1-linux-x64.rpm
 
-   在 arm64（aarch64）机器上，请将上述文件名中的 ``linux-x64`` 替换为 ``linux-arm64``\ （例如 ``opensearch-3.10.0-linux-arm64.rpm``）。
+   在 arm64（aarch64）机器上，请将上述文件名中的 ``linux-x64`` 替换为 ``linux-arm64``\ （例如 ``opensearch-3.10.1-linux-arm64.rpm``）。
 
    .. note::
 
@@ -295,10 +295,10 @@ RPM 版用于 Red Hat Enterprise Linux、CentOS、Fedora 等基于 RPM 的 Linux
 
    ::
 
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.0/opensearch-analysis-fess-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.0/opensearch-analysis-extension-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.0/opensearch-minhash-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.0/opensearch-configsync-3.10.0.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.1/opensearch-analysis-fess-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.1/opensearch-analysis-extension-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.1/opensearch-minhash-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.1/opensearch-configsync-3.10.1.zip
 
    在没有连接终端的环境（例如脚本、容器构建或自动化工具）中，无人能应答 ``opensearch-plugin install`` 对请求额外权限的插件提出的确认（``Continue with installation?``），这样的插件不会被安装：输入来自 ``/dev/null`` 时（没有终端的 ``sudo`` 也一样），命令会在几秒后输出 ``IllegalStateException: unable to read from standard input`` 并以代码 ``1`` 退出；输入保持打开却始终没有应答时，命令会一直等待而不会结束。在命令中加上 ``--batch`` （ ``-b`` ）即可跳过确认。
 
@@ -397,10 +397,10 @@ DEB 版用于 Debian、Ubuntu 等基于 DEB 的 Linux 发行版。
 
    ::
 
-       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.0/opensearch-3.10.0-linux-x64.deb
-       $ sudo env OPENSEARCH_INITIAL_ADMIN_PASSWORD=<password> dpkg -i opensearch-3.10.0-linux-x64.deb
+       $ wget https://artifacts.opensearch.org/releases/bundle/opensearch/3.10.1/opensearch-3.10.1-linux-x64.deb
+       $ sudo env OPENSEARCH_INITIAL_ADMIN_PASSWORD=<password> dpkg -i opensearch-3.10.1-linux-x64.deb
 
-   在 arm64（aarch64）机器上，请将上述文件名中的 ``linux-x64`` 替换为 ``linux-arm64``\ （例如 ``opensearch-3.10.0-linux-arm64.deb``）。
+   在 arm64（aarch64）机器上，请将上述文件名中的 ``linux-x64`` 替换为 ``linux-arm64``\ （例如 ``opensearch-3.10.1-linux-arm64.deb``）。
 
    .. note::
 
@@ -417,10 +417,10 @@ DEB 版用于 Debian、Ubuntu 等基于 DEB 的 Linux 发行版。
 
    ::
 
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.0/opensearch-analysis-fess-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.0/opensearch-analysis-extension-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.0/opensearch-minhash-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.0/opensearch-configsync-3.10.0.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.1/opensearch-analysis-fess-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.1/opensearch-analysis-extension-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.1/opensearch-minhash-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.1/opensearch-configsync-3.10.1.zip
 
    在没有连接终端的环境（例如脚本、容器构建或自动化工具）中，无人能应答 ``opensearch-plugin install`` 对请求额外权限的插件提出的确认（``Continue with installation?``），这样的插件不会被安装：输入来自 ``/dev/null`` 时（没有终端的 ``sudo`` 也一样），命令会在几秒后输出 ``IllegalStateException: unable to read from standard input`` 并以代码 ``1`` 退出；输入保持打开却始终没有应答时，命令会一直等待而不会结束。在命令中加上 ``--batch`` （ ``-b`` ）即可跳过确认。
 
@@ -519,7 +519,7 @@ DEB 版用于 Debian、Ubuntu 等基于 DEB 的 Linux 发行版。
 
    ZIP 版的情况::
 
-       $ ls -ld /path/to/opensearch-3.10.0/config/dictionary/
+       $ ls -ld /path/to/opensearch-3.10.1/config/dictionary/
 
    RPM/DEB 版的情况::
 
@@ -557,7 +557,7 @@ Q: OpenSearch 的其他版本也能工作吗？
 ----------------------------------------
 
 A: |Fess| 依赖于特定版本的 OpenSearch。
-为了确保插件兼容性，强烈建议使用推荐版本（3.10.0）。
+为了确保插件兼容性，强烈建议使用推荐版本（3.10.1）。
 如果使用其他版本，需要适当调整插件版本。
 
 Q: 多个 Fess 实例可以共享同一个 OpenSearch 吗？

@@ -23,7 +23,7 @@
 
 .. important::
 
-   |Fess| 14.x は OpenSearch 2.x 系、\ |Fess| 15.10 は OpenSearch 3.10.0 に対応しています。
+   |Fess| 14.x は OpenSearch 2.x 系、\ |Fess| 15.10 は OpenSearch 3.10.1 に対応しています。
    |Fess| 用の OpenSearch プラグインは OpenSearch のバージョンと完全に一致している必要があるため、
    14.x からアップグレードする場合は OpenSearch のメジャーバージョンアップも必須です。
    :ref:`upgrade-opensearch` を参照してください。
@@ -388,7 +388,7 @@ Docker 版
 ステップ 4: OpenSearch のアップグレード
 =======================================
 
-|Fess| 15.10 は OpenSearch 3.10.0 に対応しています。接続先の OpenSearch がこれより古い場合は、
+|Fess| 15.10 は OpenSearch 3.10.1 に対応しています。接続先の OpenSearch がこれより古い場合は、
 以下の手順でアップグレードしてください。
 
 .. note::
@@ -399,7 +399,7 @@ Docker 版
    （ステップ 3 の ``v15.10.0`` ）のものである場合に限ります。Compose ファイルがまだ 15.9 のタグのままだと、
    イメージは |Fess| 15.9.0 と OpenSearch 3.9.0 のままです。リリースの異なる |Fess| と OpenSearch は
    サポート対象の組み合わせではないため、イメージのタグは両方をそろえて変更するか、15.10 のファイルを
-   使ってください。ボリューム名は変わらないため、OpenSearch 3.9.0 のボリュームは移行の手順なしに 3.10.0 で
+   使ってください。ボリューム名は変わらないため、OpenSearch 3.9.0 のボリュームは移行の手順なしに 3.10.1 で
    起動します。この移行は一方向です。元に戻す場合は「ロールバック手順」を参照してください。
 
 .. important::
@@ -421,9 +421,9 @@ Docker 版
    インデックスの互換性に問題が発生する可能性があります。
    |Fess| 14.x は OpenSearch 2.x 系のため、14.x からのアップグレードでは必ずこのケースに該当します。
 
-   OpenSearch 3.10.0 で取得したスナップショットは、3.9.x 以前の OpenSearch には復元できません。また、3.10.0 のノードが一度開いたデータディレクトリでは、OpenSearch 3.9.x は起動しません。切り戻しに備えて、アップグレード前に取得したスナップショットを残しておいてください（「ロールバック手順」を参照）。
+   OpenSearch 3.10.1 で取得したスナップショットは、3.9.x 以前の OpenSearch には復元できません。また、3.10.1 のノードが一度開いたデータディレクトリでは、OpenSearch 3.9.x は起動しません。切り戻しに備えて、アップグレード前に取得したスナップショットを残しておいてください（「ロールバック手順」を参照）。
 
-   |Fess| 15.10 は、動作している OpenSearch の 3.x のバージョンを確認しません。変更していない OpenSearch 3.9.0 でも起動して検索できることが確認されていますが、この組み合わせはサポート対象外です。また、 ``bin/fess-setup check`` が警告するのは、クラスターのノード間で OpenSearch のバージョンが異なる場合だけです。OpenSearch 用の |Fess| のプラグインは、動作させる OpenSearch のバージョン（|Fess| 15.10 では 3.10.0）用にビルドされたものである必要があります。
+   |Fess| 15.10 は、動作している OpenSearch の 3.x のバージョンを確認しません。変更していない OpenSearch 3.9.0 でも起動して検索できることが確認されていますが、この組み合わせはサポート対象外です。また、 ``bin/fess-setup check`` が警告するのは、クラスターのノード間で OpenSearch のバージョンが異なる場合だけです。OpenSearch 用の |Fess| のプラグインは、動作させる OpenSearch のバージョン（|Fess| 15.10 では 3.10.1）用にビルドされたものである必要があります。
 
 1. 新しいバージョンの OpenSearch をインストール
 
@@ -439,22 +439,22 @@ Docker 版
 
    そのうえで、新しいバージョンのプラグインをインストールします::
 
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.0/opensearch-analysis-fess-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.0/opensearch-analysis-extension-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.0/opensearch-minhash-3.10.0.zip
-       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.0/opensearch-configsync-3.10.0.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.1/opensearch-analysis-fess-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.1/opensearch-analysis-extension-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.1/opensearch-minhash-3.10.1.zip
+       $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.1/opensearch-configsync-3.10.1.zip
 
    .. note::
 
       これらのプラグインのバージョンは、使用する OpenSearch のバージョンと一致させる必要があります。
-      |Fess| 15.10 は OpenSearch 3.10.0 に対応しています。バージョンが一致しない場合、
+      |Fess| 15.10 は OpenSearch 3.10.1 に対応しています。バージョンが一致しない場合、
       プラグインのインストールに失敗します。
 
       |Fess| 用の 4 つのプラグインは maven.codelibs.org で公開しているため、URL で指定します。 ``opensearch-plugin install`` の ``groupId:artifactId:version`` 形式は Maven Central だけを参照します。
 
    .. warning::
 
-      プラグインのディレクトリがすでにある場合、 ``opensearch-plugin install`` は ``plugin directory [...] already exists`` で失敗し、古いプラグインがそのまま残ります。その後、OpenSearch 3.10.0 は ``Plugin [...] was built for OpenSearch version 3.9.0 but version 3.10.0 is running`` を出力して起動を拒否します。 ``bin/fess-setup install opensearch-plugins`` は、要求したバージョンでインストール済みのプラグインはそのまま残し、別のバージョンのプラグインについては、プラグイン名、インストール済みのバージョンと要求したバージョン、実行する ``opensearch-plugin remove`` コマンドを表示して、終了コード ``1`` で終了します。新しいプラグインをインストールする前に、上記のとおり古いプラグインを削除してください。
+      プラグインのディレクトリがすでにある場合、 ``opensearch-plugin install`` は ``plugin directory [...] already exists`` で失敗し、古いプラグインがそのまま残ります。その後、OpenSearch 3.10.1 は ``Plugin [...] was built for OpenSearch version 3.9.0 but version 3.10.1 is running`` を出力して起動を拒否します。 ``bin/fess-setup install opensearch-plugins`` は、要求したバージョンでインストール済みのプラグインはそのまま残し、別のバージョンのプラグインについては、プラグイン名、インストール済みのバージョンと要求したバージョン、実行する ``opensearch-plugin remove`` コマンドを表示して、終了コード ``1`` で終了します。新しいプラグインをインストールする前に、上記のとおり古いプラグインを削除してください。
 
       ``opensearch-plugin install`` は、追加の権限を要求するプラグインについて確認（ ``Continue with installation?`` ）を求めます。答えられない環境では、そのプラグインはインストールされません。入力が ``/dev/null`` の場合（端末のない ``sudo`` も同じです）は、数秒後に ``IllegalStateException: unable to read from standard input`` を出力してコード ``1`` で終了し、入力が開いたまま何も届かない場合は待ち続けて終了しません。 ``y`` と答えるか、 ``--batch`` （ ``-b`` ）を付けて確認を省略してください。
 
@@ -484,17 +484,17 @@ Docker 版
 
    既存のインデックスの分析設定（ ``*_path`` の設定）には、辞書ファイルの絶対パスが記録されています（例: ``/path/to/fess-15.9.0/opensearch/opensearch-3.9.0/config/dictionary/ja/mapping.txt`` ）。
    OpenSearch は、そのパスが自身の設定ディレクトリの中にある場合にだけ、そのインデックスを開きます。
-   ``bin/fess-setup install opensearch`` のように OpenSearch 3.10.0 を別のディレクトリにインストールし（ ``opensearch-3.9.0`` の隣に ``opensearch-3.10.0`` が作られます）、
+   ``bin/fess-setup install opensearch`` のように OpenSearch 3.10.1 を別のディレクトリにインストールし（ ``opensearch-3.9.0`` の隣に ``opensearch-3.10.1`` が作られます）、
    ``data/`` と辞書ファイルを手作業でそこへ移すと、文書インデックスと、同じく 15.9.0 の絶対パスの ``*_path`` 設定を持つ ``fess_suggest_analyzer`` は未割り当てのままになり（割り当ての説明に ``Resource path must be inside config directory`` と出ます）、クラスターは red になります。
    一度起動したホームに ``data/`` をコピーした場合も同じです。
    15.9.0 で取得したスナップショットを、OpenSearch のホームが別のパスにある新しい 15.10 の環境に復元した場合も同じで、復元した文書インデックスは ``Resource path must be inside config directory`` で red になります。
    そのようなスナップショットは、旧バージョンと同じパスにあるエンジンに復元してください。次の手順で、新しいエンジンを、インデックスが作成されたときのパスに置きます。
 
-   1. OpenSearch を停止した状態（ステップ 2）で、OpenSearch 3.10.0 とそのプラグインを別のディレクトリにインストールし
+   1. OpenSearch を停止した状態（ステップ 2）で、OpenSearch 3.10.1 とそのプラグインを別のディレクトリにインストールし
       （たとえば ``fess-15.10.0`` で ``bin/fess-setup install opensearch`` ）、起動はしません。旧ホームの ``data/`` と ``config/dictionary/`` をコピーします::
 
           $ OLD=/path/to/fess-15.9.0/opensearch/opensearch-3.9.0
-          $ NEW=/path/to/fess-15.10.0/opensearch/opensearch-3.10.0
+          $ NEW=/path/to/fess-15.10.0/opensearch/opensearch-3.10.1
           $ mkdir -p $NEW/data $NEW/config/dictionary
           $ cp -a $OLD/data/. $NEW/data/
           $ cp -a $OLD/config/dictionary/. $NEW/config/dictionary/
@@ -607,7 +607,7 @@ Docker 版::
 
 .. warning::
 
-   15.8 が受け付けた辞書のエントリーのうち、OpenSearch 3.9.0 以降（15.10 が使う 3.10.0 を含む）が
+   15.8 が受け付けた辞書のエントリーのうち、OpenSearch 3.9.0 以降（15.10 が使う 3.10.1 を含む）が
    拒否するものがあります。たとえば同じ ``mapping`` のエントリーを 2 回保存している場合や、
    ``kuromoji`` のトークンに空白が含まれる場合です。そのようなエントリーがあると「再インデクシング」は新しい文書インデックスを作成しません。
    ``fess.log`` には ``Failed to create index`` としか出力されず、古いインデックスが検索を提供し続けます。
@@ -2014,22 +2014,22 @@ RPM/DEB 版の場合::
 
 .. warning::
 
-   **OpenSearch も 3.9.x に戻してください。OpenSearch 3.10.0 のデータは持ち帰れません。**
-   OpenSearch 3.9.0 は、3.10.0 のノードが一度開いたデータディレクトリでは起動せず（ ``IndexFormatTooNewException`` で終了します）、
-   3.10.0 で取得したスナップショットは 3.9.x に復元できません（ ``the snapshot was created with OpenSearch version [3.10.0] which is higher than the version of
+   **OpenSearch も 3.9.x に戻してください。OpenSearch 3.10.1 のデータは持ち帰れません。**
+   OpenSearch 3.9.0 は、3.10.1 のノードが一度開いたデータディレクトリでは起動せず（ ``IndexFormatTooNewException`` で終了します）、
+   3.10.1 で取得したスナップショットは 3.9.x に復元できません（ ``the snapshot was created with OpenSearch version [3.10.1] which is higher than the version of
    this node`` ）。アップグレード前の状態へ戻すには、次のようにします。
 
-   1. OpenSearch 3.10.0 を停止します。
+   1. OpenSearch 3.10.1 を停止します。
    2. 旧 |Fess| が使っていたバージョンの OpenSearch 3.9.x（15.9.0 なら 3.9.0）と、同じバージョン用にビルドされた 4 つのプラグイン
-      （ :ref:`ステップ 4: OpenSearch のアップグレード <upgrade-opensearch>` の URL の ``3.10.0`` を ``3.9.0`` に置き換えたもの。別のバージョンのプラグインは先に削除します）を、
-      **空のデータディレクトリ** でインストールします。3.10.0 のデータはコピーしないでください。辞書ディレクトリと
+      （ :ref:`ステップ 4: OpenSearch のアップグレード <upgrade-opensearch>` の URL の ``3.10.1`` を ``3.9.0`` に置き換えたもの。別のバージョンのプラグインは先に削除します）を、
+      **空のデータディレクトリ** でインストールします。3.10.1 のデータはコピーしないでください。辞書ディレクトリと
       ``configsync.config_path`` は、同じ絶対パスのまま変えません。
    3. OpenSearch 3.9.x を起動し、アップグレード前（「ステップ 1: データのバックアップ」）に取得したスナップショットを、
       起動時にプラグインが作成するインデックス（ ``configsync`` ）の削除を含め、以下のとおり復元します。
 
-   OpenSearch 3.10.0 のまま残した環境で |Fess| 15.9.0 を動かすと、スナップショットを復元した後に起動して検索できることが確認されていますが、サポート対象の組み合わせではありません。
+   OpenSearch 3.10.1 のまま残した環境で |Fess| 15.9.0 を動かすと、スナップショットを復元した後に起動して検索できることが確認されていますが、サポート対象の組み合わせではありません。
 
-   Docker 版でも同じです。OpenSearch 3.10.0 が書き込んだボリュームは 3.9.0 では再利用できません。空のボリュームで新しい 3.9.0 のノードを起動してスナップショットを復元するか、
+   Docker 版でも同じです。OpenSearch 3.10.1 が書き込んだボリュームは 3.9.0 では再利用できません。空のボリュームで新しい 3.9.0 のノードを起動してスナップショットを復元するか、
    アップグレード前に取得したボリュームのアーカイブを、以下のとおり復元してください。
 
 スナップショットから復元します。OpenSearch を起動し、 |Fess| は停止したままにしてください。
@@ -2134,11 +2134,11 @@ Q: OpenSearch もアップグレードする必要がありますか？
 ----------------------------------------------------
 
 A: |Fess| のバージョンごとに対応する OpenSearch のバージョンが決まっています。
-|Fess| 15.10 は OpenSearch 3.10.0 に対応しています。起動時に OpenSearch の 3.x のどのバージョンで動いているかは
+|Fess| 15.10 は OpenSearch 3.10.1 に対応しています。起動時に OpenSearch の 3.x のどのバージョンで動いているかは
 確認しませんが、それ以外のバージョン（たとえば 3.9.0）はサポート対象外です。
 ``opensearch-analysis-fess`` などの |Fess| 用 OpenSearch プラグインは OpenSearch のバージョンと
 完全に一致している必要があるため、OpenSearch をアップグレードする場合は、
-対応するバージョン（3.10.0）のプラグインに更新してください。
+対応するバージョン（3.10.1）のプラグインに更新してください。
 
 なお |Fess| 15.10 は k-NN プラグインを必須とし、インデックス設定に ``knn.derived_source.enabled``
 を常に送信します。古い OpenSearch のままでは新しいインデックスの作成に失敗するため、

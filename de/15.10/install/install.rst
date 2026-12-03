@@ -126,7 +126,7 @@ Der grundlegende Ablauf ist bei allen Installationsmethoden gleich.
 
    Bei anderen Versionen als der Docker-Version muss OpenSearch separat eingerichtet werden.
 
-   - Installation von OpenSearch 3.10.0
+   - Installation von OpenSearch 3.10.1
    - Installation der erforderlichen Plugins
    - Bearbeitung der Konfigurationsdateien
 
@@ -157,7 +157,7 @@ OpenSearch
 
 Verwendet OpenSearch als Suchmaschine.
 
-- **Unterstützte Version**: OpenSearch 3.10.0
+- **Unterstützte Version**: OpenSearch 3.10.1
 - **Erforderliche Plugins**:
 
   - opensearch-analysis-fess
@@ -169,7 +169,7 @@ Verwendet OpenSearch als Suchmaschine.
 
 .. note::
 
-   ``analysis-nori`` und ``analysis-smartcn`` sind offizielle OpenSearch-Plugins, die ``opensearch-analysis-fess`` für die sprachspezifische Analyse von Koreanisch und Chinesisch verwendet. Fehlen sie, geben die Tokenizer von ``opensearch-analysis-fess`` für Koreanisch und Chinesisch keine Wörter aus (sie liefern einen leeren Tokenizer), sodass die sprachspezifische Analyse für Koreanisch und Chinesisch keine Wörter ergibt. Japanisch ist nicht betroffen. Das OpenSearch-Image, das die Docker-Version von |Fess| verwendet (``ghcr.io/codelibs/fess-opensearch``), enthält diese beiden Plugins in der veröffentlichten Version 3.10.0 nicht; sie sind erst ab dem Image des nächsten Releases enthalten. Beim veröffentlichten Image und in Umgebungen ohne Docker (ZIP-Version, RPM-/DEB-Version) installieren Sie sie, indem Sie im OpenSearch-Verzeichnis ``bin/opensearch-plugin install analysis-nori`` und ``bin/opensearch-plugin install analysis-smartcn`` ausführen. ``bin/fess-setup install opensearch`` installiert nur die vier Plugins für |Fess|.
+   ``analysis-nori`` und ``analysis-smartcn`` sind offizielle OpenSearch-Plugins, die ``opensearch-analysis-fess`` für die sprachspezifische Analyse von Koreanisch und Chinesisch verwendet. Fehlen sie, geben die Tokenizer von ``opensearch-analysis-fess`` für Koreanisch und Chinesisch keine Wörter aus (sie liefern einen leeren Tokenizer), sodass die sprachspezifische Analyse für Koreanisch und Chinesisch keine Wörter ergibt. Japanisch ist nicht betroffen. Das OpenSearch-Image, das die Docker-Version von |Fess| verwendet (``ghcr.io/codelibs/fess-opensearch``), enthält diese beiden Plugins in der veröffentlichten Version 3.10.1 nicht; sie sind erst ab dem Image des nächsten Releases enthalten. Beim veröffentlichten Image und in Umgebungen ohne Docker (ZIP-Version, RPM-/DEB-Version) installieren Sie sie, indem Sie im OpenSearch-Verzeichnis ``bin/opensearch-plugin install analysis-nori`` und ``bin/opensearch-plugin install analysis-smartcn`` ausführen. ``bin/fess-setup install opensearch`` installiert nur die vier Plugins für |Fess|.
 
 .. important::
 
@@ -245,7 +245,7 @@ Versionsinformationen
 Diese Dokumentation bezieht sich auf folgende Versionen:
 
 - **Fess**: 15.10.0
-- **OpenSearch**: 3.10.0
+- **OpenSearch**: 3.10.1
 - **Java**: 21 oder höher
 - **Docker**: 20.10 oder höher
 - **Docker Compose**: 2.0 oder höher

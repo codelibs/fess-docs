@@ -184,7 +184,7 @@ Restoring only ``fess*`` does not work either: without the dictionary files, ``f
     curl -X POST "localhost:9200/_configsync/flush"
 
 .. note::
-   With configsync plugin 3.9.0 and later (including the plugin for OpenSearch 3.10.0 that |Fess| 15.10 uses), ``_configsync/flush`` writes every stored file, so no restart is needed. With plugin 3.8.0 and earlier, ``_configsync/flush`` writes only the files registered after the node last started a write run, so restoring after the first scheduled write, about one minute after OpenSearch starts, leaves the dictionary files unwritten. In that case, restart OpenSearch (every node, if there are several), and run ``_configsync/flush`` once the ``configsync`` index is available. For each file it writes, OpenSearch logs ``Updated {file path}`` from ``ConfigSyncService``.
+   With configsync plugin 3.9.0 and later (including the plugin for OpenSearch 3.10.1 that |Fess| 15.10 uses), ``_configsync/flush`` writes every stored file, so no restart is needed. With plugin 3.8.0 and earlier, ``_configsync/flush`` writes only the files registered after the node last started a write run, so restoring after the first scheduled write, about one minute after OpenSearch starts, leaves the dictionary files unwritten. In that case, restart OpenSearch (every node, if there are several), and run ``_configsync/flush`` once the ``configsync`` index is available. For each file it writes, OpenSearch logs ``Updated {file path}`` from ``ConfigSyncService``.
 
 3. Restore the |Fess| indexes.
 
