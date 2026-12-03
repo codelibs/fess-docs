@@ -1,5 +1,5 @@
 ====================================
-Serveur de recherche plein texte open source - Guide de développement |Fess|
+Guide de développement |Fess|
 ====================================
 
 Ce guide fournit les informations nécessaires pour participer au développement de |Fess|.

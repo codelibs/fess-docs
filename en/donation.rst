@@ -1,5 +1,5 @@
 =======================================================
-Open Source Full-Text Search Server - Advertising & Project Support
+Advertising & Project Support
 =======================================================
 
 Project Support (Donations)

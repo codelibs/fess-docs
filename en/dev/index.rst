@@ -1,5 +1,5 @@
 ====================================
-Open Source Full-Text Search Server - |Fess| Development Guide
+|Fess| Development Guide
 ====================================
 
 This guide provides the information needed to participate in |Fess| development.

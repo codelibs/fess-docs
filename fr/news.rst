@@ -1,5 +1,5 @@
 =============================================
-Serveur de recherche plein texte open source - Liste des actualités
+Liste des actualités de Fess
 =============================================
 
 Liste des actualités

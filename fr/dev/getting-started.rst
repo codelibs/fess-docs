@@ -1,5 +1,5 @@
 ================================================
-Serveur de recherche plein texte open source - Aperçu du développement |Fess|
+Aperçu du développement |Fess|
 ================================================
 
 Cette page fournit une vue d'ensemble du développement |Fess| et des informations de base pour commencer le développement.

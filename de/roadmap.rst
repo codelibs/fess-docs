@@ -1,5 +1,5 @@
 =============================================
-Open Source Volltextsuchserver - Roadmap
+Roadmap
 =============================================
 
 Versionierungspolitik
