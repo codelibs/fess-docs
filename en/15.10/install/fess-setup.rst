@@ -151,7 +151,7 @@ The cipher key encrypts the passwords that |Fess| saves in the crawl and data st
    * - Option
      - Description
    * - ``--admin-password <password>``
-     - The initial password. Without it, ``init`` generates a random password of 16 letters and digits and prints it once, after ``Password of the admin user:``. The password is also written to the file in plain text. A password given on the command line is visible to other users of the machine. It must not be ``admin``, must not be empty, must not start or end with whitespace, and must not contain a control character.
+     - The initial password. Without it, ``init`` generates a random password of 16 letters and digits and prints it once, after ``Password of the admin user:``. The password is also written to the file in plain text. A password given on the command line is visible to other users of the machine. It must not be ``admin``, must not be empty, must not start or end with whitespace, and must not contain a control character. When ``app.password.algorithm`` is ``bcrypt`` (the default) or not set, it must also be no longer than 72 bytes in UTF-8.
    * - ``--cipher-key <key>``
      - The cipher key. Without it, ``init`` generates a random key of 32 letters and digits. A key you give must be 16, 24 or 32 characters of printable ASCII without spaces (the AES key lengths), and must not be the shipped value. Keep the key: values |Fess| saves under it cannot be read under another one.
    * - ``--config <file>``
@@ -370,6 +370,10 @@ Reports on the installation, one line per check, each marked ``OK``, ``WARN`` or
 - |Fess|: whether the plugin directory exists and is writable, each installed plugin (a failure for
   a plugin built for another |Fess| release and for a plugin installed in two versions), and
   whether Node.js is installed in ``nodejs/`` in the |Fess| directory.
+
+The version is also a warning when the engine runs another version than the one whose plugins
+``install opensearch-plugins`` installs without ``--version``. To install the plugins into such an
+engine, pass ``--version <engine version>`` to that command.
 
 The engine URL is ``--url``, otherwise the ``SEARCH_ENGINE_HTTP_URL`` environment variable,
 otherwise ``http://localhost:9200``. ``bin/fess-setup`` does not read ``bin/fess.in.sh``, so pass

@@ -155,7 +155,7 @@ La clave de cifrado cifra las contraseñas que |Fess| guarda en las configuracio
    * - Opción
      - Descripción
    * - ``--admin-password <password>``
-     - La contraseña inicial. Si se omite, ``init`` genera una contraseña aleatoria de 16 letras y dígitos y la muestra una sola vez, después de ``Password of the admin user:``. La contraseña también se escribe en texto plano en el archivo. Una contraseña indicada en la línea de comandos es visible para otros usuarios de la máquina. No puede ser ``admin``, no puede estar vacía, no puede empezar ni terminar con espacios en blanco y no puede contener caracteres de control.
+     - La contraseña inicial. Si se omite, ``init`` genera una contraseña aleatoria de 16 letras y dígitos y la muestra una sola vez, después de ``Password of the admin user:``. La contraseña también se escribe en texto plano en el archivo. Una contraseña indicada en la línea de comandos es visible para otros usuarios de la máquina. No puede ser ``admin``, no puede estar vacía, no puede empezar ni terminar con espacios en blanco y no puede contener caracteres de control. Cuando ``app.password.algorithm`` es ``bcrypt`` (el valor predeterminado) o no está definido, tampoco puede superar los 72 bytes en UTF-8.
    * - ``--cipher-key <key>``
      - La clave de cifrado. Si se omite, ``init`` genera una clave aleatoria de 32 letras y dígitos. Una clave que usted indique debe tener 16, 24 o 32 caracteres ASCII imprimibles sin espacios (las longitudes de clave de AES) y no puede ser el valor distribuido. Conserve la clave: los valores que |Fess| guarda con ella no se pueden leer con otra.
    * - ``--config <file>``
@@ -383,6 +383,10 @@ Informa sobre la instalación, con una línea por comprobación, marcada como ``
   para un plugin compilado para otra versión de |Fess| y para un plugin instalado en dos
   versiones) y si Node.js está instalado en ``nodejs/`` dentro del directorio de
   |Fess|.
+
+La versión también es una advertencia cuando el motor tiene una versión distinta de aquella cuyos plugins
+instala ``install opensearch-plugins`` sin ``--version``. Para instalar los plugins en un motor así, indique
+``--version <versión del motor>`` a ese comando.
 
 La URL del motor es ``--url``; si no se indica, la variable de entorno ``SEARCH_ENGINE_HTTP_URL``;
 y si tampoco existe, ``http://localhost:9200``. ``bin/fess-setup`` no lee ``bin/fess.in.sh``, así

@@ -162,7 +162,7 @@ Der Verschlüsselungsschlüssel verschlüsselt die Passwörter, die |Fess| in de
    * - Option
      - Beschreibung
    * - ``--admin-password <password>``
-     - Das Anfangspasswort. Ohne Angabe erzeugt ``init`` ein zufälliges Passwort aus 16 Buchstaben und Ziffern und gibt es einmalig nach ``Password of the admin user:`` aus. Das Passwort wird außerdem im Klartext in die Datei geschrieben. Ein auf der Kommandozeile angegebenes Passwort ist für andere Benutzer des Rechners sichtbar. Es darf weder ``admin`` noch leer sein, nicht mit Leerraum beginnen oder enden und kein Steuerzeichen enthalten.
+     - Das Anfangspasswort. Ohne Angabe erzeugt ``init`` ein zufälliges Passwort aus 16 Buchstaben und Ziffern und gibt es einmalig nach ``Password of the admin user:`` aus. Das Passwort wird außerdem im Klartext in die Datei geschrieben. Ein auf der Kommandozeile angegebenes Passwort ist für andere Benutzer des Rechners sichtbar. Es darf weder ``admin`` noch leer sein, nicht mit Leerraum beginnen oder enden und kein Steuerzeichen enthalten. Ist ``app.password.algorithm`` ``bcrypt`` (Standard) oder nicht gesetzt, darf es außerdem in UTF-8 höchstens 72 Byte lang sein.
    * - ``--cipher-key <key>``
      - Der Verschlüsselungsschlüssel. Ohne Angabe erzeugt ``init`` einen zufälligen Schlüssel aus 32 Buchstaben und Ziffern. Ein angegebener Schlüssel muss aus 16, 24 oder 32 druckbaren ASCII-Zeichen ohne Leerzeichen bestehen (die AES-Schlüssellängen) und darf nicht dem ausgelieferten Wert entsprechen. Bewahren Sie den Schlüssel auf: Werte, die |Fess| mit ihm speichert, lassen sich mit einem anderen Schlüssel nicht lesen.
    * - ``--config <file>``
@@ -390,6 +390,10 @@ Prüft die Installation und gibt je Prüfung eine Zeile aus, gekennzeichnet mit 
   Fehler für ein Plugin, das für ein anderes |Fess|-Release gebaut wurde, und für ein Plugin, das
   in zwei Versionen installiert ist) und ob Node.js in ``nodejs/`` im
   |Fess|-Verzeichnis installiert ist.
+
+Die Version ist auch dann eine Warnung, wenn die Suchmaschine eine andere Version hat als die, deren Plugins
+``install opensearch-plugins`` ohne ``--version`` installiert. Um die Plugins in einer solchen Suchmaschine zu
+installieren, geben Sie diesem Befehl ``--version <Version der Suchmaschine>`` an.
 
 Die URL der Suchmaschine ist ``--url``, andernfalls die Umgebungsvariable
 ``SEARCH_ENGINE_HTTP_URL``, andernfalls ``http://localhost:9200``. ``bin/fess-setup`` liest

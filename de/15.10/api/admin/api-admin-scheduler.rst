@@ -304,6 +304,8 @@ Response
 Geplanten Job löschen
 =====================
 
+Ein laufender Job wird vor dem Löschen angehalten. |Fess| wartet bis zu 30 Sekunden auf das Ende des Jobs, sodass die Antwort so lange dauern kann. Lässt sich der Job nicht anhalten oder ist er nach 30 Sekunden noch nicht beendet, wird er nicht gelöscht und ein Fehler zurückgegeben (HTTP-Status ``400``, ``status`` ``1``).
+
 Request
 -------
 
