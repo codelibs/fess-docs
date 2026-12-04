@@ -278,6 +278,19 @@ Die folgenden Einstellungen können bei Bedarf hinzugefügt werden.
    ``spnego.logger.level`` steuert den Protokollierungsgrad des internen Loggers der SPNEGO-Bibliothek (``java.util.logging``-Logger mit dem Namen ``Spnego``).
    Wenn nicht gesetzt, wird er automatisch entsprechend dem Protokollierungsgrad von |Fess| bestimmt.
 
+.. note::
+   Ein ``spnego.*``-Schlüssel, den ``system.properties`` nicht enthält, wird auch aus der Option ``-Dfess.system.<key>``
+   und aus der Umgebungsvariable ``FESS_SYSTEM_<KEY>`` gelesen (``spnego.preauth.password`` ist
+   ``FESS_SYSTEM_SPNEGO_PREAUTH_PASSWORD``). Geben Sie ein Kennwort über die Variable an: Eine Option ist in der
+   Prozessliste sichtbar. Ein in ``system.properties`` gespeicherter Wert hat Vorrang.
+
+.. note::
+   Eine Basic-Anmeldung wird mit einem Service-Ticket für den Principal des Servers bestätigt: In Active Directory
+   benötigt das Konto dieses Principals einen Dienstprinzipalnamen, und ein Benutzer aus einer anderen Realm benötigt
+   eine Vertrauensstellung, die zur Realm des Servers führt. Eine aus diesem Grund abgelehnte Anmeldung wird wie ein
+   falsches Kennwort mit 401 beantwortet, und der Grund wird in ``logs/server_0.log`` (ZIP-Distribution) als
+   ``Basic Auth refused: ...`` protokolliert.
+
 Begrenzung fehlgeschlagener Basic-Authentifizierung
 ---------------------------------------------------
 

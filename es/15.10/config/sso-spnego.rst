@@ -276,6 +276,19 @@ Las siguientes configuraciones pueden agregarse según sea necesario.
    ``spnego.logger.level`` controla el nivel de log del logger interno de la biblioteca SPNEGO (el logger llamado ``Spnego`` de ``java.util.logging``).
    Si no se especifica, el nivel se determina automáticamente en función del nivel de log de |Fess|.
 
+.. note::
+   Una clave ``spnego.*`` que no está en ``system.properties`` también se lee de la opción ``-Dfess.system.<key>`` y de
+   la variable de entorno ``FESS_SYSTEM_<KEY>`` (``spnego.preauth.password`` es
+   ``FESS_SYSTEM_SPNEGO_PREAUTH_PASSWORD``). Indique las contraseñas mediante la variable: una opción es visible en la
+   lista de procesos. Un valor guardado en ``system.properties`` tiene prioridad.
+
+.. note::
+   Un inicio de sesión Basic se confirma con un ticket de servicio para el principal del servidor: en Active Directory,
+   la cuenta de ese principal necesita un nombre de principal de servicio, y un usuario de otro reino necesita una
+   relación de confianza que lleve al reino del servidor. Un inicio de sesión rechazado por este motivo responde 401,
+   igual que una contraseña incorrecta, y el motivo se registra en ``logs/server_0.log`` (distribución ZIP) como
+   ``Basic Auth refused: ...``.
+
 Límite de intentos fallidos de autenticación Basic
 --------------------------------------------------
 

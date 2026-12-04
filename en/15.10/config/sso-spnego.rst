@@ -272,6 +272,17 @@ The following settings can be added as needed.
    ``spnego.logger.level`` controls the log level of the SPNEGO library's internal logger (a ``java.util.logging`` logger named ``Spnego``).
    When not set, the level is determined automatically based on the |Fess| log level.
 
+.. note::
+   A ``spnego.*`` key that ``system.properties`` does not hold is also read from the ``-Dfess.system.<key>`` option and the
+   ``FESS_SYSTEM_<KEY>`` environment variable (``spnego.preauth.password`` is ``FESS_SYSTEM_SPNEGO_PREAUTH_PASSWORD``).
+   Give a password by the variable: an option is visible in the process list. A value stored in ``system.properties`` wins.
+
+.. note::
+   A Basic login is confirmed with a service ticket for the principal of the server: in Active Directory the account of
+   that principal needs a service principal name, and a user of another realm needs a trust that leads to the realm of the
+   server. A login refused for this reason answers 401 like a wrong password, and the reason is logged in
+   ``logs/server_0.log`` (ZIP distribution) as ``Basic Auth refused: ...``.
+
 Limit on Failed Basic Authentication
 ------------------------------------
 
