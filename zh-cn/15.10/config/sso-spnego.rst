@@ -263,6 +263,16 @@ Kerberos配置文件
    ``spnego.logger.level`` 控制SPNEGO库内部日志记录器（``java.util.logging`` 中名为 ``Spnego`` 的日志记录器）的日志级别。
    未设置时，将根据 |Fess| 的日志级别自动确定。
 
+.. note::
+   ``system.properties`` 中没有的 ``spnego.*`` 键，也会从 ``-Dfess.system.<key>`` 选项和环境变量
+   ``FESS_SYSTEM_<KEY>`` 中读取（ ``spnego.preauth.password`` 对应 ``FESS_SYSTEM_SPNEGO_PREAUTH_PASSWORD`` ）。
+   密码请通过环境变量指定：选项会显示在进程列表中。 ``system.properties`` 中保存的值优先。
+
+.. note::
+   Basic认证登录会使用服务器主体的服务票据进行确认：在 Active Directory 中，该主体的帐户需要具有服务主体名称，
+   其他领域的用户需要有通向服务器领域的信任关系。因该原因被拒绝的登录与密码错误一样返回 401，原因会以
+   ``Basic Auth refused: ...`` 记录在 ``logs/server_0.log`` （ZIP版）中。
+
 Basic认证失败次数的限制
 -----------------------
 

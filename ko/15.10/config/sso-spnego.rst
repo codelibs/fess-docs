@@ -270,6 +270,17 @@ Kerberos 설정 파일
    ``spnego.logger.level`` 은 SPNEGO 라이브러리 내부의 로거( ``java.util.logging`` 의 ``Spnego`` 라는 이름의 로거)의 로그 레벨을 제어합니다.
    미설정 시에는 |Fess| 의 로그 레벨에 따라 자동으로 결정됩니다.
 
+.. note::
+   ``system.properties`` 에 없는 ``spnego.*`` 키는 ``-Dfess.system.<key>`` 옵션과 환경 변수 ``FESS_SYSTEM_<KEY>``
+   에서도 읽습니다( ``spnego.preauth.password`` 는 ``FESS_SYSTEM_SPNEGO_PREAUTH_PASSWORD`` ). 비밀번호는 환경 변수로
+   지정하십시오. 옵션은 프로세스 목록에 표시됩니다. ``system.properties`` 에 저장된 값이 우선합니다.
+
+.. note::
+   Basic 인증 로그인은 서버 프린시펄의 서비스 티켓으로 확인합니다. Active Directory에서는 해당 프린시펄의 계정에 서비스
+   프린시펄 이름이 필요하며, 다른 영역의 사용자는 서버의 영역에 도달하는 신뢰 관계가 필요합니다. 이 이유로 거부된
+   로그인은 비밀번호가 틀린 경우와 마찬가지로 401을 반환하며, 이유는 ``logs/server_0.log`` (ZIP 버전)에
+   ``Basic Auth refused: ...`` 로 기록됩니다.
+
 Basic 인증 실패 횟수 제한
 -------------------------
 

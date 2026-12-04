@@ -270,6 +270,17 @@ Kerberos設定ファイル
    ``spnego.logger.level`` は、SPNEGOライブラリ内部のロガー（ ``java.util.logging`` の ``Spnego`` という名前のロガー）のログレベルを制御します。
    未設定の場合は、 |Fess| のログレベルに応じて自動的に決定されます。
 
+.. note::
+   ``system.properties`` にない ``spnego.*`` キーは、 ``-Dfess.system.<key>`` オプションと環境変数 ``FESS_SYSTEM_<KEY>``
+   からも読み込まれます（ ``spnego.preauth.password`` は ``FESS_SYSTEM_SPNEGO_PREAUTH_PASSWORD`` ）。
+   パスワードは環境変数で指定してください。オプションはプロセス一覧に表示されます。 ``system.properties`` に保存された値が優先されます。
+
+.. note::
+   Basic認証のログインは、サーバーのプリンシパルのサービスチケットで確認されます。Active Directory では、そのプリンシパルの
+   アカウントにサービスプリンシパル名が必要です。別のレルムのユーザーには、サーバーのレルムに到達する信頼関係が必要です。
+   この理由で拒否されたログインはパスワード誤りと同じく 401 になり、理由は ``logs/server_0.log`` （ZIP版）に
+   ``Basic Auth refused: ...`` として記録されます。
+
 Basic認証の失敗回数の制限
 -------------------------
 

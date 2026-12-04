@@ -277,6 +277,19 @@ Les paramètres suivants peuvent être ajoutés si nécessaire.
    ``spnego.logger.level`` contrôle le niveau de log du logger interne de la bibliothèque SPNEGO (le logger ``java.util.logging`` nommé ``Spnego``).
    Si ce paramètre n'est pas défini, le niveau est déterminé automatiquement en fonction du niveau de log de |Fess|.
 
+.. note::
+   Une clé ``spnego.*`` absente de ``system.properties`` est également lue dans l'option ``-Dfess.system.<key>`` et dans
+   la variable d'environnement ``FESS_SYSTEM_<KEY>`` (``spnego.preauth.password`` correspond à
+   ``FESS_SYSTEM_SPNEGO_PREAUTH_PASSWORD``). Indiquez un mot de passe au moyen de la variable : une option est visible
+   dans la liste des processus. Une valeur enregistrée dans ``system.properties`` est prioritaire.
+
+.. note::
+   Une connexion Basic est confirmée au moyen d'un ticket de service pour le principal du serveur : dans Active
+   Directory, le compte de ce principal doit posséder un nom de principal de service, et un utilisateur d'un autre
+   domaine Kerberos a besoin d'une relation d'approbation menant au domaine du serveur. Une connexion refusée pour cette
+   raison reçoit une réponse 401, comme pour un mot de passe erroné, et la raison est consignée dans
+   ``logs/server_0.log`` (distribution ZIP) sous la forme ``Basic Auth refused: ...``.
+
 Limite des échecs d'authentification Basic
 ------------------------------------------
 
