@@ -112,7 +112,7 @@ msgid "Pattern to filter system properties for jobs."
 msgstr "Motif de filtrage des propriétés système pour les jobs."
 
 msgid "Whether Fess stops the processes of its jobs (crawler, suggest, thumbnail and so on) when it is shut down."
-msgstr ""
+msgstr "Indique si Fess arrête les processus de ses jobs (crawler, suggest, thumbnail, etc.) lorsqu'il est arrêté."
 
 msgid "Number of processors to use."
 msgstr "Nombre de processeurs à utiliser."

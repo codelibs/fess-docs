@@ -255,7 +255,7 @@ one, fill in ``properties.po`` beside this file.
     - 작업용 시스템 프로퍼티를 필터링하는 패턴.
     - (empty)
   * - job.stop.processes.on.shutdown
-    - Whether Fess stops the processes of its jobs (crawler, suggest, thumbnail and so on) when it is shut down.
+    - Fess를 종료할 때 작업의 프로세스(crawler, suggest, thumbnail 등)를 중지할지 여부.
     - ``true``
   * - processors
     - 사용할 프로세서 수.

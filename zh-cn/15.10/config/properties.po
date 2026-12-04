@@ -112,7 +112,7 @@ msgid "Pattern to filter system properties for jobs."
 msgstr "用于过滤作业的系统属性的模式。"
 
 msgid "Whether Fess stops the processes of its jobs (crawler, suggest, thumbnail and so on) when it is shut down."
-msgstr ""
+msgstr "关闭 Fess 时是否停止其作业的进程（crawler、suggest、thumbnail 等）。"
 
 msgid "Number of processors to use."
 msgstr "要使用的处理器数量。"

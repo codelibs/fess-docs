@@ -255,7 +255,7 @@ Cœur
     - Motif de filtrage des propriétés système pour les jobs.
     - (empty)
   * - job.stop.processes.on.shutdown
-    - Whether Fess stops the processes of its jobs (crawler, suggest, thumbnail and so on) when it is shut down.
+    - Indique si Fess arrête les processus de ses jobs (crawler, suggest, thumbnail, etc.) lorsqu'il est arrêté.
     - ``true``
   * - processors
     - Nombre de processeurs à utiliser.

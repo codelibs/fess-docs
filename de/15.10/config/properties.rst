@@ -255,7 +255,7 @@ Kern
     - Muster zum Filtern von Systemeigenschaften für Jobs.
     - (empty)
   * - job.stop.processes.on.shutdown
-    - Whether Fess stops the processes of its jobs (crawler, suggest, thumbnail and so on) when it is shut down.
+    - Legt fest, ob Fess beim Herunterfahren die Prozesse seiner Jobs (crawler, suggest, thumbnail usw.) beendet.
     - ``true``
   * - processors
     - Anzahl der zu verwendenden Prozessoren.

@@ -255,7 +255,7 @@ one, fill in ``properties.po`` beside this file.
     - ジョブ用のシステムプロパティを絞り込むパターン。
     - (empty)
   * - job.stop.processes.on.shutdown
-    - Whether Fess stops the processes of its jobs (crawler, suggest, thumbnail and so on) when it is shut down.
+    - Fess の停止時に、ジョブのプロセス（crawler、suggest、thumbnail など）を停止するかどうか。
     - ``true``
   * - processors
     - 使用するプロセッサー数。

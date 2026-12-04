@@ -255,7 +255,7 @@ Núcleo
     - Patrón para filtrar las propiedades del sistema para los trabajos.
     - (empty)
   * - job.stop.processes.on.shutdown
-    - Whether Fess stops the processes of its jobs (crawler, suggest, thumbnail and so on) when it is shut down.
+    - Indica si Fess detiene los procesos de sus trabajos (crawler, suggest, thumbnail, etc.) cuando se apaga.
     - ``true``
   * - processors
     - Número de procesadores que se utilizan.

@@ -255,7 +255,7 @@ one, fill in ``properties.po`` beside this file.
     - 用于过滤作业的系统属性的模式。
     - (empty)
   * - job.stop.processes.on.shutdown
-    - Whether Fess stops the processes of its jobs (crawler, suggest, thumbnail and so on) when it is shut down.
+    - 关闭 Fess 时是否停止其作业的进程（crawler、suggest、thumbnail 等）。
     - ``true``
   * - processors
     - 要使用的处理器数量。
