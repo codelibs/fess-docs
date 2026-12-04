@@ -75,6 +75,9 @@ Legen Sie in ``fess_config.properties`` die folgenden Eigenschaften fest.
     # Timeout in Sekunden für einen Tesseract-Lauf (Standard: 120)
     crawler.document.ocr.timeout=120
 
+    # Maximale Größe in Byte eines PDF, auf das OCR angewendet wird (0 für unbegrenzt, Standard: 0)
+    crawler.document.ocr.pdf.max.size=0
+
 .. list-table::
    :header-rows: 1
    :widths: 35 15 50
@@ -91,6 +94,9 @@ Legen Sie in ``fess_config.properties`` die folgenden Eigenschaften fest.
    * - ``crawler.document.ocr.timeout``
      - ``120``
      - Timeout für einen Tesseract-Lauf (ein Bild oder eine PDF-Seite) in Sekunden.
+   * - ``crawler.document.ocr.pdf.max.size``
+     - ``0``
+     - Auf ein PDF, das größer als diese Größe in Byte ist, wird keine OCR angewendet. ``0`` bedeutet unbegrenzt. Siehe :ref:`ocr-pdf-max-size`.
 
 Sie können diese Einstellungen auch als JVM-Systemeigenschaften angeben.
 Geben Sie sie zum Beispiel in ``FESS_JAVA_OPTS`` an. Das ist in Docker-Umgebungen praktisch.
@@ -101,6 +107,32 @@ Geben Sie sie zum Beispiel in ``FESS_JAVA_OPTS`` an. Das ist in Docker-Umgebunge
 
 .. note::
    Starten Sie |Fess| nach einer Änderung dieser Einstellungen neu.
+
+.. _ocr-pdf-max-size:
+
+OCR für große PDFs überspringen
+-------------------------------
+
+Die OCR eines gescannten PDFs einer großen Zeichnung oder Karte kostet viel Zeit und Speicher.
+Mit ``crawler.document.ocr.pdf.max.size`` wird auf ein PDF, das größer als die angegebene Größe ist, keine OCR angewendet.
+So nehmen Sie zum Beispiel PDFs über 10 MB aus::
+
+    crawler.document.ocr.pdf.max.size=10485760
+
+Ein PDF über dieser Größe wird trotzdem indexiert und ist zum Beispiel über den Dateinamen auffindbar. Der Inhalt eines gescannten PDFs ohne Text bleibt leer.
+Die Textextraktion aus PDFs mit Text ändert sich nicht. Eine übersprungene OCR wird in ``fess-crawler.log`` protokolliert.
+
+Ein PDF über der :doc:`maximalen Dateigröße für die Indexierung <crawler-basic>` (standardmäßig 10 MB) wird unabhängig von dieser Eigenschaft nicht indexiert.
+Um PDFs über 10 MB zu indexieren, erhöhen Sie diese Grenze in ``crawler/contentlength.xml``. Um die Grenze für PDFs zum Beispiel auf 50 MB zu setzen, fügen Sie die folgende Definition hinzu::
+
+    <postConstruct name="addMaxLength">
+        <arg>"application/pdf"</arg>
+        <arg>52428800</arg><!-- 50M -->
+    </postConstruct>
+
+- Geprüft wird nur die Dateigröße, nicht die Seitenzahl. Auch auf ein mehrseitiges gescanntes PDF über dieser Größe wird keine OCR angewendet. Auf ein PDF innerhalb der Größe wird OCR auch dann angewendet, wenn seine Seiten groß sind.
+- Die Grenze gilt auch, wenn eine Crawl-Konfiguration ``config.tika.tesseract.config`` angibt.
+- Die Grenze gilt für PDF-Anhänge von E-Mails (EML). Sie gilt nicht für PDFs in ZIP-Dateien, für Bilddateien und für in Dokumente eingebettete Bilder.
 
 OCR mit Docker verwenden
 ========================

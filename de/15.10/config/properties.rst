@@ -254,6 +254,9 @@ Kern
   * - job.system.property.filter.pattern
     - Muster zum Filtern von Systemeigenschaften für Jobs.
     - (empty)
+  * - job.stop.processes.on.shutdown
+    - Legt fest, ob Fess beim Herunterfahren die Prozesse seiner Jobs (crawler, suggest, thumbnail usw.) beendet.
+    - ``true``
   * - processors
     - Anzahl der zu verwendenden Prozessoren.
     - ``0``
@@ -646,6 +649,9 @@ Index
   * - crawler.document.ocr.timeout
     - Timeout in Sekunden für einen Tesseract-OCR-Lauf.
     - ``120``
+  * - crawler.document.ocr.pdf.max.size
+    - Maximale Größe in Byte eines PDF, auf das OCR angewendet wird. Ein größeres PDF wird ohne OCR indexiert (0 für unbegrenzt).
+    - ``0``
 
 .. list-table:: Indexer
   :header-rows: 1

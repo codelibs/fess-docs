@@ -254,6 +254,9 @@ one, fill in ``properties.po`` beside this file.
   * - job.system.property.filter.pattern
     - ジョブ用のシステムプロパティを絞り込むパターン。
     - (empty)
+  * - job.stop.processes.on.shutdown
+    - Fess の停止時に、ジョブのプロセス（crawler、suggest、thumbnail など）を停止するかどうか。
+    - ``true``
   * - processors
     - 使用するプロセッサー数。
     - ``0``
@@ -646,6 +649,9 @@ one, fill in ``properties.po`` beside this file.
   * - crawler.document.ocr.timeout
     - Tesseract OCRの1回の実行のタイムアウト（秒）。
     - ``120``
+  * - crawler.document.ocr.pdf.max.size
+    - OCRを実行するPDFの最大サイズ（バイト）。これより大きいPDFはOCRせずに索引に登録します（0は無制限）。
+    - ``0``
 
 .. list-table:: インデクサー
   :header-rows: 1

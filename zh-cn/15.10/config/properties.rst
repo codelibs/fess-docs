@@ -254,6 +254,9 @@ one, fill in ``properties.po`` beside this file.
   * - job.system.property.filter.pattern
     - 用于过滤作业的系统属性的模式。
     - (empty)
+  * - job.stop.processes.on.shutdown
+    - 关闭 Fess 时是否停止其作业的进程（crawler、suggest、thumbnail 等）。
+    - ``true``
   * - processors
     - 要使用的处理器数量。
     - ``0``
@@ -646,6 +649,9 @@ one, fill in ``properties.po`` beside this file.
   * - crawler.document.ocr.timeout
     - Tesseract OCR 单次运行的超时时间（秒）。
     - ``120``
+  * - crawler.document.ocr.pdf.max.size
+    - 执行OCR的PDF的最大大小（字节）。超过该大小的PDF不执行OCR即写入索引（0表示不限制）。
+    - ``0``
 
 .. list-table:: 索引器
   :header-rows: 1

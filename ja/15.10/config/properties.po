@@ -111,6 +111,9 @@ msgstr "ジョブのデフォルトのスクリプト言語。"
 msgid "Pattern to filter system properties for jobs."
 msgstr "ジョブ用のシステムプロパティを絞り込むパターン。"
 
+msgid "Whether Fess stops the processes of its jobs (crawler, suggest, thumbnail and so on) when it is shut down."
+msgstr "Fess の停止時に、ジョブのプロセス（crawler、suggest、thumbnail など）を停止するかどうか。"
+
 msgid "Number of processors to use."
 msgstr "使用するプロセッサー数。"
 
@@ -476,6 +479,9 @@ msgstr "'+'で連結したTesseract OCRの言語（例: jpn+eng）。"
 
 msgid "Timeout in seconds for one Tesseract OCR run."
 msgstr "Tesseract OCRの1回の実行のタイムアウト（秒）。"
+
+msgid "Maximum size in bytes of a PDF to be OCR'd. A larger PDF is indexed without OCR (0 for no limit)."
+msgstr "OCRを実行するPDFの最大サイズ（バイト）。これより大きいPDFはOCRせずに索引に登録します（0は無制限）。"
 
 msgid "Indexer"
 msgstr "インデクサー"

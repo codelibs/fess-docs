@@ -75,6 +75,9 @@ Set the following properties in ``fess_config.properties``.
     # Timeout in seconds for one Tesseract run (default: 120)
     crawler.document.ocr.timeout=120
 
+    # Maximum size in bytes of a PDF to be OCR'd (0 for no limit, default: 0)
+    crawler.document.ocr.pdf.max.size=0
+
 .. list-table::
    :header-rows: 1
    :widths: 35 15 50
@@ -91,6 +94,9 @@ Set the following properties in ``fess_config.properties``.
    * - ``crawler.document.ocr.timeout``
      - ``120``
      - Timeout for one Tesseract run (one image or one PDF page), in seconds.
+   * - ``crawler.document.ocr.pdf.max.size``
+     - ``0``
+     - A PDF larger than this size in bytes is not OCR'd. ``0`` means no limit. See :ref:`ocr-pdf-max-size`.
 
 You can also set these as JVM system properties.
 For example, specify them in ``FESS_JAVA_OPTS``. This is handy in Docker environments.
@@ -101,6 +107,32 @@ For example, specify them in ``FESS_JAVA_OPTS``. This is handy in Docker environ
 
 .. note::
    Restart |Fess| after changing these settings.
+
+.. _ocr-pdf-max-size:
+
+Skipping OCR for Large PDFs
+---------------------------
+
+A scanned PDF of a large drawing or map takes much time and memory to OCR.
+With ``crawler.document.ocr.pdf.max.size``, a PDF larger than the given size is not OCR'd.
+For example, to leave out PDFs larger than 10 MB::
+
+    crawler.document.ocr.pdf.max.size=10485760
+
+A PDF over the size is still indexed and can be found by its file name and so on. The content of a scanned PDF with no text is empty.
+Text extraction from a PDF that has text does not change. A skipped OCR is logged in ``fess-crawler.log``.
+
+A PDF over the :doc:`maximum file size to index <crawler-basic>` (10 MB by default) is not indexed, whatever this property says.
+To index PDFs larger than 10 MB, raise that limit in ``crawler/contentlength.xml``. For example, add the following definition to set the limit for PDFs to 50 MB::
+
+    <postConstruct name="addMaxLength">
+        <arg>"application/pdf"</arg>
+        <arg>52428800</arg><!-- 50M -->
+    </postConstruct>
+
+- Only the file size is checked, not the number of pages. A multi-page scanned PDF over the size is not OCR'd either. A PDF within the size is OCR'd even if its pages are large.
+- The limit also applies when a crawl config specifies ``config.tika.tesseract.config``.
+- The limit applies to PDFs attached to e-mails (EML). It does not apply to PDFs inside ZIP files, to image files, or to images embedded in documents.
 
 Using OCR with Docker
 =====================
