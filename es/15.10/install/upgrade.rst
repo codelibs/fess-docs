@@ -703,6 +703,12 @@ Si ``app.cipher.key`` está vacío, 15.10 aborta el inicio y escribe en ``fess.l
 Si conserva el valor incluido en ``fess_config.properties`` (``___change__me___``), el inicio continúa y 15.10 escribe una advertencia en ``fess.log``. Los procesos de trabajos, como el rastreador, no la escriben.
 Esta clave cifra valores como las contraseñas guardadas en las configuraciones de rastreo y de almacén de datos, y el valor incluido es público. |Fess| no cambia la clave por sí mismo. Si la cambia, los valores cifrados con la clave anterior ya no se podrán descifrar, por lo que debe definirla antes de poner el sistema en producción.
 
+15.10 también aborta el inicio cuando la clave tiene una longitud incorrecta. Con ``app.cipher.algorithm=aes`` (el valor incluido; cualquier valor distinto de ``blowfish``, ``des`` y ``rsa`` también selecciona AES), la clave debe tener 16, 24 o 32 bytes. El error nombra ``app.cipher.key`` y su longitud en bytes. Hasta 15.9, |Fess| se iniciaba con una clave así, y después el cifrado y el descifrado fallaban con errores como ``Invalid AES key length``. Si |Fess| no se inicia por este motivo:
+
+- Si cambió la clave a partir de una de longitud válida, vuelva a definir esa clave. Los valores guardados que empiezan por ``{cipher}`` vuelven a poder leerse.
+- Si no existe tal clave (se perdió, o |Fess| nunca funcionó con una clave de longitud válida), defina una clave nueva de 16, 24 o 32 caracteres ASCII y vuelva a introducir los valores cifrados (consulte la descripción de ``app.cipher.key`` en :ref:`upgrade-159-carried-over-config`).
+- No recorte ni rellene el valor antiguo hasta una longitud válida. Es una clave distinta y no puede leer lo que guardó una clave anterior.
+
 .. _upgrade-1510-carried-over-config:
 
 Configuración heredada de 15.9
@@ -891,6 +897,7 @@ Otros cambios de comportamiento
 - Las pantallas de autenticación web y de autenticación de archivos nunca muestran la contraseña guardada: el campo está vacío, y guardarlo vacío conserva la contraseña guardada. Un ``PUT`` de la API de administración ``webauth`` o ``fileauth`` sin contraseña se rechaza con HTTP 400 cuando la contraseña guardada no se puede descifrar.
 - Las opciones de rol del formulario de usuario en la pantalla de gestión de usuarios muestran todos los roles. Hasta 15.9 solo se ofrecían los primeros 1.000 roles.
 - Las pantallas de administración de un token de acceso muestran el token como una máscara de longitud fija en lugar de su valor. Copie el valor desde la página en lugar de leerlo.
+- Al detener |Fess| ahora también se detienen los procesos de los trabajos en ejecución (el rastreador, Suggest Indexer, el generador de miniaturas, el indexador de vectores de fragmentos y los trabajos de Python). Hasta 15.9 no se detenían: por ejemplo, tras enviar ``SIGTERM`` al proceso de |Fess|, un rastreador en ejecución seguía rastreando. Un trabajo interrumpido de este modo no se completa, así que vuelva a ejecutarlo. Para que los procesos sigan ejecutándose, defina ``job.stop.processes.on.shutdown=false`` en ``fess_config.properties``. Este ajuste no puede mantenerlos en ejecución cuando lo que detiene |Fess| también los termina, como la unidad de systemd de los paquetes DEB/RPM o la detención de un contenedor.
 
 .. _upgrade-1510-experimental:
 

@@ -304,6 +304,8 @@ Response
 Delete Scheduled Job
 ====================
 
+A running job is stopped before it is deleted. |Fess| waits up to 30 seconds for the job to end, so the response can take that long. If the job cannot be stopped or has not ended after 30 seconds, it is not deleted and an error is returned (HTTP status ``400``, ``status`` ``1``).
+
 Request
 -------
 

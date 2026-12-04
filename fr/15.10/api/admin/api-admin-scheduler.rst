@@ -304,6 +304,8 @@ Réponse
 Suppression d'une tâche planifiée
 =================================
 
+Une tâche en cours d'exécution est arrêtée avant d'être supprimée. |Fess| attend jusqu'à 30 secondes la fin de la tâche ; la réponse peut donc prendre autant de temps. Si la tâche ne peut pas être arrêtée ou n'est pas terminée au bout de 30 secondes, elle n'est pas supprimée et une erreur est renvoyée (statut HTTP ``400``, ``status`` ``1``).
+
 Requête
 -------
 

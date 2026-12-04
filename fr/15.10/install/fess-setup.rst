@@ -159,7 +159,7 @@ La clé de chiffrement chiffre les mots de passe que |Fess| enregistre dans les 
    * - Option
      - Description
    * - ``--admin-password <password>``
-     - Le mot de passe initial. Sans cette option, ``init`` génère un mot de passe aléatoire de 16 lettres et chiffres et l'affiche une seule fois, après ``Password of the admin user:``. Le mot de passe est aussi écrit en clair dans le fichier. Un mot de passe indiqué sur la ligne de commande est visible des autres utilisateurs de la machine. Il ne doit pas être ``admin``, ne doit pas être vide, ne doit ni commencer ni finir par un espace et ne doit contenir aucun caractère de contrôle.
+     - Le mot de passe initial. Sans cette option, ``init`` génère un mot de passe aléatoire de 16 lettres et chiffres et l'affiche une seule fois, après ``Password of the admin user:``. Le mot de passe est aussi écrit en clair dans le fichier. Un mot de passe indiqué sur la ligne de commande est visible des autres utilisateurs de la machine. Il ne doit pas être ``admin``, ne doit pas être vide, ne doit ni commencer ni finir par un espace et ne doit contenir aucun caractère de contrôle. Lorsque ``app.password.algorithm`` vaut ``bcrypt`` (valeur par défaut) ou n'est pas défini, il ne doit pas non plus dépasser 72 octets en UTF-8.
    * - ``--cipher-key <key>``
      - La clé de chiffrement. Sans cette option, ``init`` génère une clé aléatoire de 32 lettres et chiffres. Une clé que vous indiquez doit compter 16, 24 ou 32 caractères ASCII imprimables sans espace (les longueurs de clé AES) et ne doit pas être la valeur livrée. Conservez la clé : les valeurs que |Fess| enregistre avec elle ne peuvent pas être lues avec une autre.
    * - ``--config <file>``
@@ -383,6 +383,10 @@ check
 - |Fess| : si le répertoire des plugins existe et est accessible en écriture, chaque plugin installé
   (un échec pour un plugin compilé pour une autre version de |Fess| et pour un plugin installé en
   deux versions), et si Node.js est installé dans ``nodejs/`` du répertoire de |Fess|.
+
+La version donne aussi lieu à un avertissement lorsque le moteur est dans une autre version que celle dont
+``install opensearch-plugins`` installe les plugins sans ``--version``. Pour installer les plugins dans un tel
+moteur, passez ``--version <version du moteur>`` à cette commande.
 
 L'URL du moteur est ``--url``, sinon la variable d'environnement ``SEARCH_ENGINE_HTTP_URL``, sinon
 ``http://localhost:9200``. ``bin/fess-setup`` ne lit pas ``bin/fess.in.sh`` : indiquez donc

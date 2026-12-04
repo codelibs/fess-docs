@@ -688,6 +688,12 @@ If ``app.cipher.key`` is blank, 15.10 aborts the startup and writes an error tha
 If it is still the value shipped in ``fess_config.properties`` (``___change__me___``), the startup continues and 15.10 writes a warning to ``fess.log``. Job processes such as the crawler do not write it.
 The key encrypts values such as the passwords stored in crawl configurations and data store configurations, and the shipped value is public. |Fess| does not change the key by itself. Changing it makes values encrypted with the previous key impossible to decrypt, so set it before you start operating.
 
+15.10 also aborts the startup when the key has the wrong length. With ``app.cipher.algorithm=aes`` (the shipped value; any value other than ``blowfish``, ``des`` and ``rsa`` also selects AES) the key has to be 16, 24 or 32 bytes long. The error names ``app.cipher.key`` and its length in bytes. Up to 15.9 |Fess| started with such a key, and encryption and decryption then failed with errors such as ``Invalid AES key length``. If |Fess| does not start for this reason:
+
+- If you changed the key from one of a valid length, set that key again. The stored values that start with ``{cipher}`` become readable.
+- If there is no such key (it was lost, or |Fess| never ran with a key of a valid length), set a new key of 16, 24 or 32 ASCII characters and enter the encrypted values again (see the description of ``app.cipher.key`` in :ref:`upgrade-159-carried-over-config`).
+- Do not cut or pad the old value to a valid length. That is a different key, and it cannot read what an earlier key stored.
+
 .. _upgrade-1510-carried-over-config:
 
 Configuration Carried Over from 15.9
@@ -876,6 +882,7 @@ Other Behavior Changes
 - The web authentication and file authentication screens never show the stored password: the field is blank, and saving it blank keeps the stored password. A ``PUT`` of the ``webauth`` or ``fileauth`` admin API without a password is refused with HTTP 400 when the stored password cannot be decrypted.
 - The role choices of the user form on the user management screen list every role. Up to 15.9 only the first 1,000 roles were offered.
 - The admin screens of an access token show the token as a fixed-length mask instead of its value. Copy the value from the page instead of reading it.
+- Shutting down |Fess| now also stops the processes of the running jobs (the crawler, the Suggest Indexer, the thumbnail generator, the chunk vector indexer and Python jobs). Up to 15.9 they were not stopped: after a ``SIGTERM`` to the |Fess| process, for example, a running crawler kept crawling. A job cut off this way does not finish, so run it again. To let the processes run on, set ``job.stop.processes.on.shutdown=false`` in ``fess_config.properties``. The setting cannot keep them running where whatever stops |Fess| ends them too, such as the systemd unit of the DEB/RPM packages or stopping a container.
 
 .. _upgrade-1510-experimental:
 

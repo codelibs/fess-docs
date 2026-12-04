@@ -708,6 +708,12 @@ Ist ``app.cipher.key`` leer, bricht 15.10 den Start ab und schreibt einen Fehler
 Ist er noch der in ``fess_config.properties`` mitgelieferte Wert (``___change__me___``), wird der Start fortgesetzt, und 15.10 schreibt eine Warnung in ``fess.log``. Job-Prozesse wie der Crawler schreiben sie nicht.
 Der Schlüssel verschlüsselt Werte wie die in Crawl-Konfigurationen und Datenspeicher-Konfigurationen gespeicherten Passwörter, und der mitgelieferte Wert ist öffentlich bekannt. |Fess| ändert den Schlüssel nicht selbstständig. Nach einer Änderung lassen sich mit dem früheren Schlüssel verschlüsselte Werte nicht mehr entschlüsseln. Legen Sie ihn daher fest, bevor Sie den Betrieb aufnehmen.
 
+15.10 bricht den Start auch ab, wenn der Schlüssel die falsche Länge hat. Bei ``app.cipher.algorithm=aes`` (der mitgelieferte Wert; jeder Wert außer ``blowfish``, ``des`` und ``rsa`` wählt ebenfalls AES) muss der Schlüssel 16, 24 oder 32 Byte lang sein. Der Fehler nennt ``app.cipher.key`` und seine Länge in Byte. Bis 15.9 startete |Fess| mit einem solchen Schlüssel, und Ver- und Entschlüsselung schlugen dann mit Fehlern wie ``Invalid AES key length`` fehl. Startet |Fess| aus diesem Grund nicht:
+
+- Haben Sie den Schlüssel von einem Schlüssel gültiger Länge aus geändert, setzen Sie diesen wieder ein. Die gespeicherten Werte, die mit ``{cipher}`` beginnen, werden wieder lesbar.
+- Gibt es keinen solchen Schlüssel (er ging verloren, oder |Fess| lief nie mit einem Schlüssel gültiger Länge), setzen Sie einen neuen Schlüssel aus 16, 24 oder 32 ASCII-Zeichen und geben Sie die verschlüsselten Werte neu ein (siehe die Beschreibung von ``app.cipher.key`` unter :ref:`upgrade-159-carried-over-config`).
+- Kürzen Sie den alten Wert nicht und füllen Sie ihn nicht auf eine gültige Länge auf. Das ist ein anderer Schlüssel, der nicht lesen kann, was ein früherer Schlüssel gespeichert hat.
+
 .. _upgrade-1510-carried-over-config:
 
 Aus 15.9 übernommene Konfiguration
@@ -896,6 +902,7 @@ Weitere Verhaltensänderungen
 - Die Bildschirme der Web- und Datei-Authentifizierung zeigen das gespeicherte Passwort nie an: Das Feld ist leer, und wird es leer gespeichert, bleibt das gespeicherte Passwort erhalten. Ein ``PUT`` der Admin-API ``webauth`` oder ``fileauth`` ohne Passwort wird mit HTTP 400 abgelehnt, wenn sich das gespeicherte Passwort nicht entschlüsseln lässt.
 - Die Rollenauswahl des Benutzerformulars auf dem Bildschirm der Benutzerverwaltung listet jede Rolle auf. Bis 15.9 wurden nur die ersten 1.000 Rollen angeboten.
 - Die Admin-Bildschirme eines Zugriffstokens zeigen das Token als Maske fester Länge statt seines Werts. Kopieren Sie den Wert von der Seite, statt ihn abzulesen.
+- Beim Herunterfahren von |Fess| werden jetzt auch die Prozesse der laufenden Jobs beendet (Crawler, Suggest Indexer, Thumbnail-Generator, Chunk-Vektor-Indexer und Python-Jobs). Bis 15.9 wurden sie nicht beendet: Nach einem ``SIGTERM`` an den |Fess|-Prozess crawlte ein laufender Crawler zum Beispiel weiter. Ein so abgebrochener Job wird nicht abgeschlossen; führen Sie ihn erneut aus. Sollen die Prozesse weiterlaufen, setzen Sie ``job.stop.processes.on.shutdown=false`` in ``fess_config.properties``. Die Einstellung kann sie nicht am Laufen halten, wenn das, was |Fess| stoppt, auch sie beendet, etwa die systemd-Unit der DEB-/RPM-Pakete oder das Stoppen eines Containers.
 
 .. _upgrade-1510-experimental:
 

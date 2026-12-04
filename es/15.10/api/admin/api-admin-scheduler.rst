@@ -304,6 +304,8 @@ Respuesta
 Eliminar Trabajo Programado
 ===========================
 
+Un trabajo en ejecución se detiene antes de eliminarse. |Fess| espera hasta 30 segundos a que el trabajo termine, por lo que la respuesta puede tardar ese tiempo. Si el trabajo no se puede detener o no ha terminado pasados 30 segundos, no se elimina y se devuelve un error (estado HTTP ``400``, ``status`` ``1``).
+
 Solicitud
 ---------
 

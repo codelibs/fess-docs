@@ -711,6 +711,12 @@ Si ``app.cipher.key`` est vide, la 15.10 interrompt le démarrage et écrit dans
 Si elle conserve la valeur fournie dans ``fess_config.properties`` (``___change__me___``), le démarrage se poursuit et la 15.10 écrit un avertissement dans ``fess.log``. Les processus de tâches tels que le crawler n'en écrivent pas.
 Cette clé chiffre des valeurs telles que les mots de passe enregistrés dans les configurations de crawl et de magasin de données, et la valeur fournie est publique. |Fess| ne modifie pas la clé automatiquement. Après modification, les valeurs chiffrées avec l'ancienne clé ne peuvent plus être déchiffrées ; définissez-la donc avant la mise en exploitation.
 
+La 15.10 interrompt aussi le démarrage lorsque la clé n'a pas la bonne longueur. Avec ``app.cipher.algorithm=aes`` (la valeur fournie ; toute valeur autre que ``blowfish``, ``des`` et ``rsa`` sélectionne également AES), la clé doit faire 16, 24 ou 32 octets. L'erreur nomme ``app.cipher.key`` et sa longueur en octets. Jusqu'à la 15.9, |Fess| démarrait avec une telle clé, puis le chiffrement et le déchiffrement échouaient avec des erreurs telles que ``Invalid AES key length``. Si |Fess| ne démarre pas pour cette raison :
+
+- Si vous aviez modifié la clé à partir d'une clé de longueur valide, redéfinissez cette clé. Les valeurs enregistrées qui commencent par ``{cipher}`` redeviennent lisibles.
+- S'il n'existe pas de telle clé (elle est perdue, ou |Fess| n'a jamais fonctionné avec une clé de longueur valide), définissez une nouvelle clé de 16, 24 ou 32 caractères ASCII et saisissez à nouveau les valeurs chiffrées (voir la description de ``app.cipher.key`` dans :ref:`upgrade-159-carried-over-config`).
+- Ne tronquez pas et ne complétez pas l'ancienne valeur pour obtenir une longueur valide. C'est une autre clé, qui ne peut pas lire ce qu'une clé précédente a enregistré.
+
 .. _upgrade-1510-carried-over-config:
 
 Configuration reprise de 15.9
@@ -899,6 +905,7 @@ Autres changements de comportement
 - Les écrans d'authentification Web et d'authentification de fichiers n'affichent jamais le mot de passe enregistré : le champ est vide, et l'enregistrer vide conserve le mot de passe enregistré. Un ``PUT`` de l'API d'administration ``webauth`` ou ``fileauth`` sans mot de passe est refusé avec HTTP 400 lorsque le mot de passe enregistré ne peut pas être déchiffré.
 - Les choix de rôle du formulaire utilisateur de l'écran de gestion des utilisateurs listent tous les rôles. Jusqu'à la 15.9, seuls les 1 000 premiers rôles étaient proposés.
 - Les écrans d'administration d'un jeton d'accès affichent le jeton sous la forme d'un masque de longueur fixe au lieu de sa valeur. Copiez la valeur depuis la page au lieu de la lire.
+- L'arrêt de |Fess| arrête désormais aussi les processus des tâches en cours (le crawler, le Suggest Indexer, le générateur de vignettes, l'indexeur de vecteurs de fragments et les tâches Python). Jusqu'à la 15.9, ils n'étaient pas arrêtés : après un ``SIGTERM`` envoyé au processus |Fess|, par exemple, un crawler en cours continuait à explorer. Une tâche interrompue de cette façon ne se termine pas ; relancez-la. Pour laisser les processus s'exécuter, définissez ``job.stop.processes.on.shutdown=false`` dans ``fess_config.properties``. Ce paramètre ne peut pas les maintenir en cours d'exécution lorsque ce qui arrête |Fess| les termine aussi, comme l'unité systemd des paquets DEB/RPM ou l'arrêt d'un conteneur.
 
 .. _upgrade-1510-experimental:
 
