@@ -111,6 +111,9 @@ msgstr "作业的默认脚本语言。"
 msgid "Pattern to filter system properties for jobs."
 msgstr "用于过滤作业的系统属性的模式。"
 
+msgid "Whether Fess stops the processes of its jobs (crawler, suggest, thumbnail and so on) when it is shut down."
+msgstr ""
+
 msgid "Number of processors to use."
 msgstr "要使用的处理器数量。"
 
@@ -476,6 +479,9 @@ msgstr "Tesseract OCR 的语言，用 '+' 连接（例如 jpn+eng）。"
 
 msgid "Timeout in seconds for one Tesseract OCR run."
 msgstr "Tesseract OCR 单次运行的超时时间（秒）。"
+
+msgid "Maximum size in bytes of a PDF to be OCR'd. A larger PDF is indexed without OCR (0 for no limit)."
+msgstr "执行OCR的PDF的最大大小（字节）。超过该大小的PDF不执行OCR即写入索引（0表示不限制）。"
 
 msgid "Indexer"
 msgstr "索引器"

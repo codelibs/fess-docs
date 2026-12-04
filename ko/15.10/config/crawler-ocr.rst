@@ -75,6 +75,9 @@ OCR 활성화
     # Tesseract 1회 실행의 타임아웃(초, 기본값: 120)
     crawler.document.ocr.timeout=120
 
+    # OCR을 실행할 PDF의 최대 크기(바이트, 0은 무제한, 기본값: 0)
+    crawler.document.ocr.pdf.max.size=0
+
 .. list-table::
    :header-rows: 1
    :widths: 35 15 50
@@ -91,6 +94,9 @@ OCR 활성화
    * - ``crawler.document.ocr.timeout``
      - ``120``
      - Tesseract 1회 실행(이미지 1장 또는 PDF 1페이지)의 타임아웃입니다. 단위는 초입니다.
+   * - ``crawler.document.ocr.pdf.max.size``
+     - ``0``
+     - 이 크기(바이트)를 초과하는 PDF에는 OCR을 실행하지 않습니다. ``0``\ 은 무제한입니다. :ref:`ocr-pdf-max-size`\ 를 참조하십시오.
 
 이 설정은 JVM 시스템 프로퍼티로도 지정할 수 있습니다.
 예를 들어 ``FESS_JAVA_OPTS``\ 에 다음과 같이 지정합니다. Docker 환경에서 편리합니다.
@@ -101,6 +107,32 @@ OCR 활성화
 
 .. note::
    설정을 변경한 후에는 |Fess|\ 를 재시작하십시오.
+
+.. _ocr-pdf-max-size:
+
+큰 PDF의 OCR 건너뛰기
+---------------------
+
+큰 도면이나 지도를 스캔한 PDF는 OCR에 많은 시간과 메모리가 필요합니다.
+``crawler.document.ocr.pdf.max.size``\ 를 지정하면 지정한 크기를 초과하는 PDF에는 OCR을 실행하지 않습니다.
+예를 들어 10MB를 초과하는 PDF를 제외하려면 다음과 같이 지정합니다::
+
+    crawler.document.ocr.pdf.max.size=10485760
+
+크기를 초과한 PDF도 색인에 등록되며 파일 이름 등으로 검색할 수 있습니다. 텍스트가 없는 스캔 PDF의 본문은 비어 있습니다.
+텍스트가 있는 PDF의 텍스트 추출은 달라지지 않습니다. OCR을 건너뛴 사실은 ``fess-crawler.log``\ 에 출력됩니다.
+
+:doc:`색인할 파일 크기의 상한 <crawler-basic>`\ (기본값 10MB)을 초과하는 PDF는 이 프로퍼티와 관계없이 색인에 등록되지 않습니다.
+10MB를 초과하는 PDF를 등록하려면 ``crawler/contentlength.xml``\ 에서 상한을 높입니다. 예를 들어 PDF의 상한을 50MB로 하려면 다음 정의를 추가합니다::
+
+    <postConstruct name="addMaxLength">
+        <arg>"application/pdf"</arg>
+        <arg>52428800</arg><!-- 50M -->
+    </postConstruct>
+
+- 파일 크기만 확인하며 페이지 수는 고려하지 않습니다. 크기를 초과하는 여러 페이지의 스캔 PDF에도 OCR을 실행하지 않습니다. 크기 이하의 PDF는 페이지 치수가 커도 OCR 대상입니다.
+- 크롤 설정에서 ``config.tika.tesseract.config``\ 를 지정한 경우에도 적용됩니다.
+- 메일(EML)에 첨부된 PDF에도 적용됩니다. ZIP 파일 안의 PDF, 이미지 파일, 문서에 삽입된 이미지에는 적용되지 않습니다.
 
 Docker에서 사용하는 경우
 ========================

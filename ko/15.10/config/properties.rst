@@ -254,6 +254,9 @@ one, fill in ``properties.po`` beside this file.
   * - job.system.property.filter.pattern
     - 작업용 시스템 프로퍼티를 필터링하는 패턴.
     - (empty)
+  * - job.stop.processes.on.shutdown
+    - Whether Fess stops the processes of its jobs (crawler, suggest, thumbnail and so on) when it is shut down.
+    - ``true``
   * - processors
     - 사용할 프로세서 수.
     - ``0``
@@ -646,6 +649,9 @@ one, fill in ``properties.po`` beside this file.
   * - crawler.document.ocr.timeout
     - Tesseract OCR 1회 실행의 타임아웃(초).
     - ``120``
+  * - crawler.document.ocr.pdf.max.size
+    - OCR을 실행할 PDF의 최대 크기(바이트). 이보다 큰 PDF는 OCR 없이 색인에 등록합니다(0은 무제한).
+    - ``0``
 
 .. list-table:: 인덱서
   :header-rows: 1

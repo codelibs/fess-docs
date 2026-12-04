@@ -75,6 +75,9 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
     # Tesseract 单次运行的超时时间（秒，默认值: 120）
     crawler.document.ocr.timeout=120
 
+    # 执行 OCR 的 PDF 的最大大小（字节，0 表示不限制，默认值: 0）
+    crawler.document.ocr.pdf.max.size=0
+
 .. list-table::
    :header-rows: 1
    :widths: 35 15 50
@@ -91,6 +94,9 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
    * - ``crawler.document.ocr.timeout``
      - ``120``
      - Tesseract 单次运行（一张图像或 PDF 的一页）的超时时间，单位为秒。
+   * - ``crawler.document.ocr.pdf.max.size``
+     - ``0``
+     - 超过该大小（字节）的 PDF 不执行 OCR。``0`` 表示不限制。请参阅 :ref:`ocr-pdf-max-size`。
 
 这些设置也可以作为 JVM 系统属性指定。
 例如在 ``FESS_JAVA_OPTS`` 中按如下方式指定。这在 Docker 环境中很方便。
@@ -101,6 +107,32 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
 
 .. note::
    更改设置后，请重启 |Fess|。
+
+.. _ocr-pdf-max-size:
+
+跳过大型 PDF 的 OCR
+-------------------
+
+对大幅图纸或地图的扫描 PDF 执行 OCR 需要大量时间和内存。
+指定 ``crawler.document.ocr.pdf.max.size`` 后，超过该大小的 PDF 不执行 OCR。
+例如，要排除超过 10MB 的 PDF，请按如下方式指定::
+
+    crawler.document.ocr.pdf.max.size=10485760
+
+超过大小的 PDF 仍会写入索引，可以按文件名等进行搜索。没有文本的扫描 PDF 的正文为空。
+含有文本的 PDF 的文本提取不受影响。跳过 OCR 的信息会输出到 ``fess-crawler.log``。
+
+超过 :doc:`可索引文件大小上限 <crawler-basic>`\ （默认为 10MB）的 PDF，无论该属性如何设置，都不会写入索引。
+要索引超过 10MB 的 PDF，请在 ``crawler/contentlength.xml`` 中提高上限。例如，要将 PDF 的上限设为 50MB，请添加以下定义::
+
+    <postConstruct name="addMaxLength">
+        <arg>"application/pdf"</arg>
+        <arg>52428800</arg><!-- 50M -->
+    </postConstruct>
+
+- 仅根据文件大小判断，不考虑页数。超过大小的多页扫描 PDF 同样不执行 OCR。未超过大小的 PDF，即使页面尺寸很大也会执行 OCR。
+- 当抓取配置指定了 ``config.tika.tesseract.config`` 时，该限制同样适用。
+- 该限制适用于电子邮件（EML）中附加的 PDF。不适用于 ZIP 文件中的 PDF、图像文件以及文档中嵌入的图像。
 
 在 Docker 中使用
 ================

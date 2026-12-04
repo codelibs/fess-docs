@@ -111,6 +111,9 @@ msgstr "Lenguaje de script predeterminado para los trabajos."
 msgid "Pattern to filter system properties for jobs."
 msgstr "Patrón para filtrar las propiedades del sistema para los trabajos."
 
+msgid "Whether Fess stops the processes of its jobs (crawler, suggest, thumbnail and so on) when it is shut down."
+msgstr ""
+
 msgid "Number of processors to use."
 msgstr "Número de procesadores que se utilizan."
 
@@ -476,6 +479,9 @@ msgstr "Idiomas de Tesseract OCR, unidos con '+' (p. ej. jpn+eng)."
 
 msgid "Timeout in seconds for one Tesseract OCR run."
 msgstr "Tiempo de espera en segundos de una ejecución de Tesseract OCR."
+
+msgid "Maximum size in bytes of a PDF to be OCR'd. A larger PDF is indexed without OCR (0 for no limit)."
+msgstr "Tamaño máximo en bytes de un PDF al que se aplica OCR. Un PDF mayor se indexa sin OCR (0 sin límite)."
 
 msgid "Indexer"
 msgstr "Indexador"

@@ -111,6 +111,9 @@ msgstr "작업의 기본 스크립트 언어."
 msgid "Pattern to filter system properties for jobs."
 msgstr "작업용 시스템 프로퍼티를 필터링하는 패턴."
 
+msgid "Whether Fess stops the processes of its jobs (crawler, suggest, thumbnail and so on) when it is shut down."
+msgstr ""
+
 msgid "Number of processors to use."
 msgstr "사용할 프로세서 수."
 
@@ -476,6 +479,9 @@ msgstr "'+'로 연결한 Tesseract OCR 언어(예: jpn+eng)."
 
 msgid "Timeout in seconds for one Tesseract OCR run."
 msgstr "Tesseract OCR 1회 실행의 타임아웃(초)."
+
+msgid "Maximum size in bytes of a PDF to be OCR'd. A larger PDF is indexed without OCR (0 for no limit)."
+msgstr "OCR을 실행할 PDF의 최대 크기(바이트). 이보다 큰 PDF는 OCR 없이 색인에 등록합니다(0은 무제한)."
 
 msgid "Indexer"
 msgstr "인덱서"

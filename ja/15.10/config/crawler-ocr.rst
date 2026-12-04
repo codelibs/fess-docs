@@ -75,6 +75,9 @@ OCR の有効化
     # Tesseract 1 回の実行のタイムアウト（秒、デフォルト: 120）
     crawler.document.ocr.timeout=120
 
+    # OCR を実行する PDF の最大サイズ（バイト、0 は無制限、デフォルト: 0）
+    crawler.document.ocr.pdf.max.size=0
+
 .. list-table::
    :header-rows: 1
    :widths: 35 15 50
@@ -91,6 +94,9 @@ OCR の有効化
    * - ``crawler.document.ocr.timeout``
      - ``120``
      - Tesseract 1 回の実行（画像 1 枚、または PDF の 1 ページ）のタイムアウトです。単位は秒です。
+   * - ``crawler.document.ocr.pdf.max.size``
+     - ``0``
+     - このサイズ（バイト）を超える PDF には OCR を実行しません。``0`` は無制限です。:ref:`ocr-pdf-max-size` を参照してください。
 
 これらの設定は、JVM のシステムプロパティとしても指定できます。
 たとえば ``FESS_JAVA_OPTS`` に次のように指定します。Docker 環境で便利です。
@@ -101,6 +107,32 @@ OCR の有効化
 
 .. note::
    設定を変更した後は、|Fess| を再起動してください。
+
+.. _ocr-pdf-max-size:
+
+大きな PDF の OCR をスキップする
+--------------------------------
+
+大きな図面や地図をスキャンした PDF は、OCR に時間とメモリがかかります。
+``crawler.document.ocr.pdf.max.size`` を指定すると、そのサイズを超える PDF には OCR を実行しません。
+たとえば 10MB を超える PDF を対象外にするには、次のように指定します::
+
+    crawler.document.ocr.pdf.max.size=10485760
+
+サイズを超えた PDF も索引に登録され、ファイル名などで検索できます。テキストを持たないスキャン PDF の本文は空になります。
+テキストを持つ PDF のテキスト抽出は変わりません。OCR をスキップしたことは ``fess-crawler.log`` に出力されます。
+
+:doc:`インデックスするファイルサイズの上限 <crawler-basic>`\ （デフォルトは 10MB）を超える PDF は、このプロパティに関係なく索引に登録されません。
+10MB を超える PDF を登録するには、``crawler/contentlength.xml`` で上限を引き上げます。たとえば PDF の上限を 50MB にするには、次の定義を追加します::
+
+    <postConstruct name="addMaxLength">
+        <arg>"application/pdf"</arg>
+        <arg>52428800</arg><!-- 50M -->
+    </postConstruct>
+
+- 判定に使うのはファイルサイズだけで、ページ数は考慮しません。上限を超える複数ページのスキャン PDF も OCR の対象外になります。上限以下の PDF は、ページの寸法が大きくても OCR の対象です。
+- クロール設定で ``config.tika.tesseract.config`` を指定している場合にも適用されます。
+- メール（EML）に添付された PDF にも適用されます。ZIP ファイル内の PDF、画像ファイル、ドキュメントに埋め込まれた画像には適用されません。
 
 Docker で使う場合
 =================

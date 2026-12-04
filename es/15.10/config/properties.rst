@@ -254,6 +254,9 @@ Núcleo
   * - job.system.property.filter.pattern
     - Patrón para filtrar las propiedades del sistema para los trabajos.
     - (empty)
+  * - job.stop.processes.on.shutdown
+    - Whether Fess stops the processes of its jobs (crawler, suggest, thumbnail and so on) when it is shut down.
+    - ``true``
   * - processors
     - Número de procesadores que se utilizan.
     - ``0``
@@ -646,6 +649,9 @@ Límite de tasa
   * - crawler.document.ocr.timeout
     - Tiempo de espera en segundos de una ejecución de Tesseract OCR.
     - ``120``
+  * - crawler.document.ocr.pdf.max.size
+    - Tamaño máximo en bytes de un PDF al que se aplica OCR. Un PDF mayor se indexa sin OCR (0 sin límite).
+    - ``0``
 
 .. list-table:: Indexador
   :header-rows: 1
