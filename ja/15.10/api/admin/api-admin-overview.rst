@@ -93,7 +93,7 @@ Admin APIへのアクセスは、機能ごとではなく単一の権限セッ�
 ============
 
 設定を持つリソース（webconfig、user、role など）は、以下の共通的なCRUDパターンに従います。
-ただし、一部のリソース（systeminfo、stats、storage、plugin、log、backup、documents、suggest、dict ルート等）は
+ただし、一部のリソース（systeminfo、stats、storage、plugin、log、backup、maintenance、documents、suggest、dict ルート等）は
 この共通パターンとは異なる独自のエンドポイント構成を持つため、各リソースのページを参照してください。
 
 一覧取得（GET /settings）
@@ -408,6 +408,8 @@ Admin APIは、ほとんどの場合 HTTP ステータス ``200`` を返し、�
      - 障害URL管理
    * - :doc:`api-admin-backup`
      - バックアップ/リストア
+   * - :doc:`api-admin-maintenance`
+     - メンテナンス操作
 
 スケジューラー
 --------------

@@ -93,7 +93,7 @@ Patrones Comunes
 ================
 
 Los recursos que tienen configuraciones (webconfig, user, role, etc.) siguen el siguiente patrón CRUD común.
-Sin embargo, algunos recursos (systeminfo, stats, storage, plugin, log, backup, documents, suggest, la raíz de dict, etc.)
+Sin embargo, algunos recursos (systeminfo, stats, storage, plugin, log, backup, maintenance, documents, suggest, la raíz de dict, etc.)
 tienen una estructura de endpoints propia distinta de este patrón común, por lo que debe consultar la página de cada recurso.
 
 Obtener Lista (GET /settings)
@@ -409,6 +409,8 @@ Gestión de Índices
      - Gestión de URLs fallidas
    * - :doc:`api-admin-backup`
      - Copia de seguridad/Restauración
+   * - :doc:`api-admin-maintenance`
+     - Operaciones de mantenimiento
 
 Programador
 -----------

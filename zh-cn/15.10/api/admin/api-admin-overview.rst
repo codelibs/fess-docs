@@ -93,7 +93,7 @@ Admin API的访问不是按功能控制的，而是由单一的权限集控制�
 ==========
 
 具有设置的资源（如 webconfig、user、role 等）遵循以下通用的CRUD模式。
-但是，部分资源（systeminfo、stats、storage、plugin、log、backup、documents、suggest、dict 根等）
+但是，部分资源（systeminfo、stats、storage、plugin、log、backup、maintenance、documents、suggest、dict 根等）
 具有与该通用模式不同的独立端点结构，请参阅各资源的页面。
 
 获取列表（GET /settings）
@@ -407,6 +407,8 @@ Admin API在大多数情况下返回 HTTP 状态 ``200``，处理结果通过响
      - 失败URL管理
    * - :doc:`api-admin-backup`
      - 备份/恢复
+   * - :doc:`api-admin-maintenance`
+     - 维护操作
 
 调度器
 --------------------
