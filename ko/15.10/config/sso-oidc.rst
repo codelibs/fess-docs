@@ -78,7 +78,13 @@ OpenID Connect 인증을 활성화하려면 ``app/WEB-INF/conf/system.properties
 .. note::
    ``sso.type`` 및 이후에 설명하는 ``oic.*`` 의 각 설정（``oic.issuer`` 와 ``oic.jwks.uri`` 제외）은 관리 화면의 「시스템 > 전체」페이지에서도 설정·변경할 수 있습니다.
    관리 화면에서 변경한 설정은 ``system.properties`` 에 저장되며, 재시작 후에도 유지됩니다.
-   ``oic.issuer`` 와 ``oic.jwks.uri`` 는 ``system.properties`` 에서만 설정할 수 있습니다.
+   ``oic.issuer`` 와 ``oic.jwks.uri`` 는 관리 화면에 항목이 없습니다. ``system.properties`` 에 기술하거나 아래에 설명하는 방법으로 지정하십시오.
+
+.. note::
+   ``system.properties`` 에 없는 ``oic.*`` 키는 ``-Dfess.system.<key>`` 옵션과 환경 변수 ``FESS_SYSTEM_<KEY>``
+   에서도 읽습니다( ``oic.client.secret`` 는 ``FESS_SYSTEM_OIC_CLIENT_SECRET`` ). ``system.properties`` 에 저장된 값이
+   가장 우선하고, 그다음이 값이 있는 옵션, 그다음이 환경 변수입니다. 클라이언트 시크릿은 환경 변수로 지정하십시오.
+   옵션은 프로세스 목록에 표시됩니다. 자세한 내용은 :ref:`config-env-override` 를 참조하십시오.
 
 프로바이더 설정
 ---------------
@@ -165,6 +171,7 @@ OP 측에서 등록한 클라이언트 정보를 설정합니다.
    반면 ``system.properties`` 에 ``oic.redirect.url=`` (값만 비어 있음)이라고 직접 적은 경우에는 생략이 아니라 빈 값으로 취급되어, 인가 요청에 값이 없는 ``redirect_uri`` 가 붙습니다.
    이는 OP에 등록한 리다이렉트 URI와 일치하지 않으므로 OP가 거부하여 로그인할 수 없습니다.
    값을 지정하거나 해당 줄을 삭제하십시오.
+   환경 변수를 설정하지 않은 상태에서 값이 빈 ``-Dfess.system.oic.redirect.url=`` 옵션을 지정한 경우도 마찬가지입니다.
 
 사용자 속성 설정
 ----------------
@@ -249,7 +256,7 @@ OP의 설정 화면 또는 Discovery 엔드포인트에서 다음 정보를 취�
 
     oic.jwks.uri=https://op.example.com/jwks
 
-- ``oic.jwks.uri`` 는 ``system.properties`` 에서만 설정할 수 있습니다(관리 화면에는 이 항목이 없습니다).
+- ``oic.jwks.uri`` 는 관리 화면에 항목이 없습니다.
 - 로그아웃 토큰 검증에 사용하므로 ``oic.issuer`` 와 ``oic.client.id`` 도 설정해야 합니다. 둘 중 하나라도 비어 있으면 모든 로그아웃 요청이 거부됩니다.
 - ``oic.jwks.uri`` 는 HTTPS여야 합니다. 토큰 엔드포인트와 마찬가지로 ``http`` 는 호스트가 ``localhost``, ``127.x.x.x``, ``::1`` 인 경우에만 허용됩니다. 이 확인은 로그아웃 요청을 받아 키를 가져올 때 수행되며, 조건을 충족하지 않으면 요청이 거부됩니다.
 - ``jwks_uri`` 와 ``issuer`` 는 OP의 Discovery 엔드포인트(``/.well-known/openid-configuration``)에서 취득할 수 있습니다. OP가 이 기능을 지원하는지는 같은 문서의 ``backchannel_logout_supported`` 로 확인할 수 있습니다.

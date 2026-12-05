@@ -80,13 +80,20 @@ SAML認証を有効にするには、``app/WEB-INF/conf/system.properties`` に�
 .. note::
    ``sso.type`` および基本的なSAML設定（IdP情報、SP情報、ユーザー属性マッピング）は、管理画面の「システム > 全般」ページからも設定・変更できます。
    管理画面で変更した設定は ``system.properties`` に保存され、再起動後も保持されます。
-   ただし、署名・暗号化などのセキュリティ設定やSP証明書・秘密鍵は管理画面では設定できないため、``system.properties`` に直接記述してください。
+   ただし、署名・暗号化などのセキュリティ設定やSP証明書・秘密鍵は管理画面では設定できないため、``system.properties`` に直接記述するか、次に示す方法で指定してください。
 
 .. note::
-   ``saml.`` で始まる設定は ``system.properties`` からのみ読み込まれます。
-   JVMのシステムプロパティ（``-Dsaml.security....`` や ``-Dfess.saml.security....``）で指定しても参照されません。
-   特に ``saml.security.*`` は管理画面にも項目がないため、
-   ``system.properties`` に直接記述する以外に設定する方法はありません。
+   ``system.properties`` にない ``saml.*`` キーは、 ``-Dfess.system.<key>`` オプションと環境変数 ``FESS_SYSTEM_<KEY>``
+   からも読み込まれます（ ``saml.idp.x509cert`` は ``FESS_SYSTEM_SAML_IDP_X509CERT`` ）。 ``system.properties`` に保存された値が
+   最も優先され、次に値のあるオプション、その次に環境変数です。 ``-Dsaml.security....`` のような他の JVM システムプロパティは
+   参照されません。どの ``saml.*`` キーでもないオプションは、ファイルに書いた場合と同じく、すべての SAML ログインを失敗させます。
+   どのキーにも対応しない ``FESS_SYSTEM_SAML_*`` 環境変数は、警告を出力して無視されます。 ``saml.sp.privatekey`` は環境変数で
+   指定してください。オプションはプロセス一覧に表示されます。詳しくは :ref:`config-env-override` を参照してください。
+
+.. note::
+   空の値は環境変数では指定できません。 ``saml.security.requested_authncontext=`` や ``saml.sp.nameidformat=`` はファイルに記述するか、
+   環境変数を設定せずに値が空のオプションを指定してください。追加の証明書 ``saml.idp.x509certMulti.<suffix>`` を環境変数で
+   指定する場合、サフィックスは数字か大文字にしてください。
 
 セッションCookieの設定
 ----------------------
@@ -320,7 +327,7 @@ Keycloakのアカウントは既定で複数のレルムロールを持つため
 セキュリティ設定
 ================
 
-以下のセキュリティ設定は ``system.properties`` から読み込まれます。
+以下のセキュリティ設定は管理画面に項目がありません。``system.properties`` に記述するか、前述の JVM オプションまたは環境変数で指定してください。
 
 .. note::
    既定値を弱める設定が残っている場合（シングルログアウトを設定したうえでの ``saml.security.want_logout_signed=false`` 、

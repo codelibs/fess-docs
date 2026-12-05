@@ -79,13 +79,20 @@ To enable SAML authentication, add the following setting to ``app/WEB-INF/conf/s
 .. note::
    ``sso.type`` and the basic SAML settings (IdP info, SP info, user attribute mapping) can also be configured from the admin "System > General" page.
    Settings changed in the admin UI are saved to ``system.properties`` and persist after restart.
-   However, security settings such as signing/encryption and the SP certificate/private key cannot be configured in the admin UI, so write them directly in ``system.properties``.
+   However, security settings such as signing/encryption and the SP certificate/private key cannot be configured in the admin UI, so write them directly in ``system.properties``, or give them as described below.
 
 .. note::
-   Settings that start with ``saml.`` are read only from ``system.properties``.
-   JVM system properties such as ``-Dsaml.security....`` or ``-Dfess.saml.security....`` are not consulted.
-   In particular, ``saml.security.*`` has no field in the admin UI either,
-   so writing it directly in ``system.properties`` is the only way to set it.
+   A ``saml.*`` key that ``system.properties`` does not hold is also read from the ``-Dfess.system.<key>`` option and the
+   ``FESS_SYSTEM_<KEY>`` environment variable (``saml.idp.x509cert`` is ``FESS_SYSTEM_SAML_IDP_X509CERT``). A value stored in
+   ``system.properties`` wins, then an option with a value, then the variable. Other JVM properties such as
+   ``-Dsaml.security....`` are not read. An option that names no ``saml.*`` key makes every SAML login fail, like such a key in
+   the file; a ``FESS_SYSTEM_SAML_*`` variable that names no key is ignored with a warning. Give ``saml.sp.privatekey`` by the
+   variable: an option is visible in the process list. For details, see :ref:`config-env-override`.
+
+.. note::
+   An empty value cannot be given by a variable: write ``saml.security.requested_authncontext=`` or ``saml.sp.nameidformat=``
+   in the file, or pass the empty option and leave the variable unset. For an additional certificate,
+   ``saml.idp.x509certMulti.<suffix>``, use a number or an upper-case suffix when you give it by a variable.
 
 Session Cookie Configuration
 ----------------------------
@@ -319,7 +326,7 @@ account carries several default realm roles. No setting is needed in |Fess| for 
 Security Configuration
 ======================
 
-The following security settings are read from ``system.properties``.
+The following security settings have no field on the admin page. Write them in ``system.properties``, or give them by a JVM option or an environment variable as described above.
 
 .. note::
    When settings that weaken the defaults remain in place (``saml.security.want_logout_signed=false``
