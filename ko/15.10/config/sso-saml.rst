@@ -80,13 +80,21 @@ SAML 인증을 활성화하려면 ``app/WEB-INF/conf/system.properties`` 에 다
 .. note::
    ``sso.type`` 및 기본적인 SAML 설정（IdP 정보, SP 정보, 사용자 속성 매핑）은 관리 화면의 「시스템 > 전체」 페이지에서도 설정·변경할 수 있습니다.
    관리 화면에서 변경한 설정은 ``system.properties`` 에 저장되며, 재시작 후에도 유지됩니다.
-   단, 서명·암호화 등의 보안 설정이나 SP 인증서·비밀 키는 관리 화면에서 설정할 수 없으므로 ``system.properties`` 에 직접 기술하십시오.
+   단, 서명·암호화 등의 보안 설정이나 SP 인증서·비밀 키는 관리 화면에서 설정할 수 없으므로 ``system.properties`` 에 직접 기술하거나 아래에 설명하는 방법으로 지정하십시오.
 
 .. note::
-   ``saml.`` 로 시작하는 설정은 ``system.properties`` 에서만 읽어 들입니다.
-   JVM 시스템 프로퍼티（``-Dsaml.security....`` 나 ``-Dfess.saml.security....``）로 지정해도 참조되지 않습니다.
-   특히 ``saml.security.*`` 는 관리 화면에도 항목이 없으므로
-   ``system.properties`` 에 직접 기술하는 것 외에는 설정할 방법이 없습니다.
+   ``system.properties`` 에 없는 ``saml.*`` 키는 ``-Dfess.system.<key>`` 옵션과 환경 변수 ``FESS_SYSTEM_<KEY>``
+   에서도 읽습니다( ``saml.idp.x509cert`` 는 ``FESS_SYSTEM_SAML_IDP_X509CERT`` ). ``system.properties`` 에 저장된 값이
+   가장 우선하고, 그다음이 값이 있는 옵션, 그다음이 환경 변수입니다. ``-Dsaml.security....`` 같은 다른 JVM 시스템
+   속성은 읽지 않습니다. 어떤 ``saml.*`` 키도 아닌 옵션은 파일에 그런 키를 적은 경우와 마찬가지로 모든 SAML 로그인을
+   실패하게 합니다. 어떤 키에도 해당하지 않는 ``FESS_SYSTEM_SAML_*`` 환경 변수는 경고를 남기고 무시합니다.
+   ``saml.sp.privatekey`` 는 환경 변수로 지정하십시오. 옵션은 프로세스 목록에 표시됩니다. 자세한 내용은
+   :ref:`config-env-override` 를 참조하십시오.
+
+.. note::
+   빈 값은 환경 변수로 지정할 수 없습니다. ``saml.security.requested_authncontext=`` 나 ``saml.sp.nameidformat=`` 는 파일에
+   기술하거나, 환경 변수를 설정하지 않은 상태에서 값이 빈 옵션을 지정하십시오. 추가 인증서
+   ``saml.idp.x509certMulti.<suffix>`` 를 환경 변수로 지정할 때는 접미사를 숫자나 대문자로 하십시오.
 
 세션 쿠키 설정
 --------------
@@ -320,7 +328,7 @@ Keycloak은 기본적으로 이러한 형태의 어서션을 보냅니다. 역�
 보안 설정
 =========
 
-다음 보안 설정은 ``system.properties`` 에서 읽어 들입니다.
+다음 보안 설정은 관리 화면에 항목이 없습니다. ``system.properties`` 에 기술하거나, 앞에서 설명한 JVM 옵션 또는 환경 변수로 지정하십시오.
 
 .. note::
    기본값을 약화시키는 설정（싱글 로그아웃을 설정한 상태에서의 ``saml.security.want_logout_signed=false``,

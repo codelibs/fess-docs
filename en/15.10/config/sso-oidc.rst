@@ -78,7 +78,13 @@ To enable OpenID Connect authentication, add the following setting to ``app/WEB-
 .. note::
    The ``sso.type`` setting and the ``oic.*`` settings described below, except ``oic.issuer`` and ``oic.jwks.uri``, can also be configured and changed from the admin "System > General" page.
    Settings changed through the admin page are saved to ``system.properties`` and persist after restart.
-   ``oic.issuer`` and ``oic.jwks.uri`` can only be set in ``system.properties``.
+   The admin page has no field for ``oic.issuer`` and ``oic.jwks.uri``; write them in ``system.properties``, or give them as described below.
+
+.. note::
+   An ``oic.*`` key that ``system.properties`` does not hold is also read from the ``-Dfess.system.<key>`` option and the
+   ``FESS_SYSTEM_<KEY>`` environment variable (``oic.client.secret`` is ``FESS_SYSTEM_OIC_CLIENT_SECRET``). A value stored in
+   ``system.properties`` wins, then an option with a value, then the variable. Give the client secret by the variable: an
+   option is visible in the process list. For details, see :ref:`config-env-override`.
 
 Provider Configuration
 ----------------------
@@ -165,6 +171,7 @@ Configure the callback URL after authentication.
    In contrast, a line ``oic.redirect.url=`` (only the value empty) written by hand in ``system.properties`` is not an omitted setting but an empty value: the authorization request then carries a ``redirect_uri`` parameter without a value.
    It does not match the redirect URI registered with the OP, so the OP rejects it and the login fails.
    Either give it a value or remove the line.
+   An empty ``-Dfess.system.oic.redirect.url=`` option while the variable is not set has the same effect.
 
 User Attribute Configuration
 -----------------------------
@@ -251,7 +258,7 @@ Set the OP's ``jwks_uri`` in ``app/WEB-INF/conf/system.properties``. Setting it 
 
     oic.jwks.uri=https://op.example.com/jwks
 
-- ``oic.jwks.uri`` can only be set in ``system.properties`` (the admin page has no field for it).
+- The admin page has no field for ``oic.jwks.uri``.
 - ``oic.issuer`` and ``oic.client.id`` have to be set too, because the logout token is checked against them. If either is empty, every logout request is refused.
 - ``oic.jwks.uri`` must be HTTPS. As for the token endpoint, ``http`` is accepted only when the host is ``localhost``, ``127.x.x.x`` or ``::1``. The check runs when the keys are fetched for a logout request, and a URL that fails it makes the request be refused.
 - ``jwks_uri`` and ``issuer`` can be obtained from the OP's Discovery endpoint (``/.well-known/openid-configuration``), where ``backchannel_logout_supported`` tells whether the OP supports it.

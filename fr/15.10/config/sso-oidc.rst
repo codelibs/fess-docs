@@ -79,7 +79,14 @@ Pour activer l'authentification OpenID Connect, ajoutez le paramètre suivant da
 .. note::
    ``sso.type`` ainsi que les paramètres ``oic.*`` décrits ci-après, à l'exception de ``oic.issuer`` et ``oic.jwks.uri``, peuvent également être configurés et modifiés depuis la page « Système > Général » de l'interface d'administration.
    Les paramètres modifiés dans l'interface d'administration sont enregistrés dans ``system.properties`` et sont conservés après redémarrage.
-   ``oic.issuer`` et ``oic.jwks.uri`` ne peuvent être définis que dans ``system.properties``.
+   L'interface d'administration n'a pas de champ pour ``oic.issuer`` ni ``oic.jwks.uri`` ; écrivez-les dans ``system.properties`` ou indiquez-les comme décrit ci-dessous.
+
+.. note::
+   Une clé ``oic.*`` absente de ``system.properties`` est également lue dans l'option ``-Dfess.system.<key>`` et dans
+   la variable d'environnement ``FESS_SYSTEM_<KEY>`` (``oic.client.secret`` correspond à
+   ``FESS_SYSTEM_OIC_CLIENT_SECRET``). Une valeur enregistrée dans ``system.properties`` est prioritaire, puis une
+   option ayant une valeur, puis la variable. Indiquez le secret client au moyen de la variable : une option est visible
+   dans la liste des processus. Pour plus de détails, consultez :ref:`config-env-override`.
 
 Configuration du fournisseur
 ----------------------------
@@ -167,6 +174,7 @@ Configurez l'URL de callback après l'authentification.
    En revanche, une ligne ``oic.redirect.url=`` (seule la valeur est vide) écrite à la main dans ``system.properties`` n'est pas un paramètre omis mais une valeur vide : la requête d'autorisation porte alors un paramètre ``redirect_uri`` sans valeur.
    Il ne correspond pas à l'URI de redirection enregistré auprès de l'OP, qui le refuse ; la connexion échoue.
    Indiquez une valeur ou supprimez la ligne.
+   Une option vide ``-Dfess.system.oic.redirect.url=`` alors que la variable n'est pas définie a le même effet.
 
 Configuration des attributs utilisateur
 ----------------------------------------
@@ -254,7 +262,7 @@ Définissez le ``jwks_uri`` de l'OP dans ``app/WEB-INF/conf/system.properties``.
 
     oic.jwks.uri=https://op.example.com/jwks
 
-- ``oic.jwks.uri`` ne peut être défini que dans ``system.properties`` (l'interface d'administration n'a pas de champ pour cela).
+- L'interface d'administration n'a pas de champ pour ``oic.jwks.uri``.
 - ``oic.issuer`` et ``oic.client.id`` doivent aussi être définis, car le jeton de déconnexion est vérifié par rapport à eux. Si l'un d'eux est vide, toutes les requêtes de déconnexion sont refusées.
 - ``oic.jwks.uri`` doit être en HTTPS. Comme pour le endpoint de token, ``http`` n'est accepté que lorsque l'hôte est ``localhost``, ``127.x.x.x`` ou ``::1``. Le contrôle a lieu lorsque les clés sont récupérées pour une requête de déconnexion, et une URL qui ne le respecte pas fait refuser la requête.
 - ``jwks_uri`` et ``issuer`` peuvent être obtenus depuis le endpoint Discovery de l'OP (``/.well-known/openid-configuration``), où ``backchannel_logout_supported`` indique si l'OP prend en charge cette fonction.

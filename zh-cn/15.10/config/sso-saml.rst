@@ -77,13 +77,20 @@ SAML认证的工作原理
 .. note::
    ``sso.type`` 及基本SAML设置（IdP信息、SP信息、用户属性映射）也可以从管理界面的"系统 > 全局"页面进行配置和更改。
    在管理界面中更改的设置将保存到 ``system.properties`` 中，重启后也会保留。
-   但是，签名/加密等安全设置以及SP证书/私钥无法在管理界面中配置，因此请直接写入 ``system.properties``\ 。
+   但是，签名/加密等安全设置以及SP证书/私钥无法在管理界面中配置，因此请直接写入 ``system.properties``\ ，或按下文所述的方式指定。
 
 .. note::
-   以\ ``saml.``\ 开头的设置仅从\ ``system.properties``\ 中读取。
-   通过JVM系统属性（如\ ``-Dsaml.security....``\ 或\ ``-Dfess.saml.security....``\ ）指定不会被读取。
-   特别是\ ``saml.security.*``\ 在管理界面中也没有对应项，
-   因此只能直接写入\ ``system.properties``\ 。
+   ``system.properties`` 中没有的 ``saml.*`` 键，也会从 ``-Dfess.system.<key>`` 选项和环境变量
+   ``FESS_SYSTEM_<KEY>`` 中读取（ ``saml.idp.x509cert`` 对应 ``FESS_SYSTEM_SAML_IDP_X509CERT`` ）。
+   ``system.properties`` 中保存的值优先，其次是有值的选项，再次是环境变量。
+   ``-Dsaml.security....`` 等其他JVM系统属性不会被读取。不对应任何 ``saml.*`` 键的选项，与在文件中写入这样的键一样，
+   会使所有SAML登录失败；不对应任何键的 ``FESS_SYSTEM_SAML_*`` 环境变量会被忽略并记录警告。
+   ``saml.sp.privatekey`` 请通过环境变量指定：选项会显示在进程列表中。详情请参阅 :ref:`config-env-override` 。
+
+.. note::
+   空值无法通过环境变量指定： ``saml.security.requested_authncontext=`` 或 ``saml.sp.nameidformat=`` 请写入文件，
+   或在不设置环境变量的情况下指定值为空的选项。通过环境变量指定附加证书 ``saml.idp.x509certMulti.<suffix>`` 时，
+   后缀请使用数字或大写字母。
 
 会话Cookie配置
 --------------
@@ -313,7 +320,7 @@ Keycloak 默认发送这种形式的断言：除非启用其角色映射器和�
 安全配置
 ========
 
-以下安全设置从\ ``system.properties``\ 中读取。
+管理界面中没有以下安全设置的项目。请写入 ``system.properties``\ ，或按上文所述通过JVM选项或环境变量指定。
 
 .. note::
    如果保留了会削弱默认值的设置（配置了单点登出时的\ ``saml.security.want_logout_signed=false``\ 、

@@ -81,13 +81,22 @@ Para habilitar la autenticación SAML, agregue la siguiente configuración en ``
 .. note::
    ``sso.type`` y la configuración SAML básica (información del IdP, información del SP, mapeo de atributos de usuario) también pueden configurarse desde la página «Sistema > General» del panel de administración.
    Los cambios realizados en el panel de administración se guardan en ``system.properties`` y se conservan tras el reinicio.
-   Sin embargo, los ajustes de seguridad como firma/cifrado y el certificado/clave privada del SP no pueden configurarse desde el panel de administración, por lo que deben escribirse directamente en ``system.properties``.
+   Sin embargo, los ajustes de seguridad como firma/cifrado y el certificado/clave privada del SP no pueden configurarse desde el panel de administración, por lo que deben escribirse directamente en ``system.properties`` o indicarse como se describe a continuación.
 
 .. note::
-   Los ajustes que comienzan por ``saml.`` se leen únicamente de ``system.properties``.
-   Las propiedades de sistema de la JVM, como ``-Dsaml.security....`` o ``-Dfess.saml.security....``, no se consultan.
-   En particular, ``saml.security.*`` tampoco tiene ningún campo en el panel de administración,
-   por lo que escribirlo directamente en ``system.properties`` es la única forma de configurarlo.
+   Una clave ``saml.*`` que no está en ``system.properties`` también se lee de la opción ``-Dfess.system.<key>`` y de
+   la variable de entorno ``FESS_SYSTEM_<KEY>`` (``saml.idp.x509cert`` es ``FESS_SYSTEM_SAML_IDP_X509CERT``). Un valor
+   guardado en ``system.properties`` tiene prioridad, después una opción con valor y después la variable. Otras
+   propiedades de la JVM como ``-Dsaml.security....`` no se leen. Una opción que no corresponde a ninguna clave
+   ``saml.*`` hace que fallen todos los inicios de sesión SAML, igual que una clave así en el archivo; una variable
+   ``FESS_SYSTEM_SAML_*`` que no corresponde a ninguna clave se ignora con una advertencia. Indique
+   ``saml.sp.privatekey`` mediante la variable: una opción es visible en la lista de procesos. Para más detalles,
+   consulte :ref:`config-env-override`.
+
+.. note::
+   Un valor vacío no puede indicarse mediante una variable: escriba ``saml.security.requested_authncontext=`` o
+   ``saml.sp.nameidformat=`` en el archivo, o pase la opción vacía y deje la variable sin definir. Para un certificado
+   adicional ``saml.idp.x509certMulti.<suffix>`` indicado mediante una variable, use un número o un sufijo en mayúsculas.
 
 Configuración de la cookie de sesión
 ------------------------------------
@@ -322,7 +331,7 @@ cuenta de Keycloak tiene varios roles de reino predeterminados. No se necesita n
 Configuración de seguridad
 ==========================
 
-Los siguientes ajustes de seguridad se leen de ``system.properties``.
+La pantalla de administración no tiene ningún campo para los siguientes ajustes de seguridad. Escríbalos en ``system.properties`` o indíquelos mediante una opción de la JVM o una variable de entorno, como se describe más arriba.
 
 .. note::
    Si permanecen ajustes que debilitan los valores predeterminados (``saml.security.want_logout_signed=false``

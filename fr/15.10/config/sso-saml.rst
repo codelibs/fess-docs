@@ -81,13 +81,23 @@ Pour activer l'authentification SAML, ajoutez le paramètre suivant dans ``app/W
 .. note::
    ``sso.type`` ainsi que les paramètres SAML de base (informations IdP, informations SP, mappage des attributs utilisateur) peuvent également être configurés depuis la page « Système > Général » de l'interface d'administration.
    Les paramètres modifiés dans l'interface d'administration sont enregistrés dans ``system.properties`` et persistent après redémarrage.
-   Cependant, les paramètres de sécurité tels que la signature/le chiffrement ainsi que le certificat SP et la clé privée ne peuvent pas être configurés dans l'interface d'administration ; écrivez-les directement dans ``system.properties``.
+   Cependant, les paramètres de sécurité tels que la signature/le chiffrement ainsi que le certificat SP et la clé privée ne peuvent pas être configurés dans l'interface d'administration ; écrivez-les directement dans ``system.properties`` ou indiquez-les comme décrit ci-dessous.
 
 .. note::
-   Les paramètres commençant par ``saml.`` sont lus uniquement depuis ``system.properties``.
-   Les propriétés système de la JVM telles que ``-Dsaml.security....`` ou ``-Dfess.saml.security....`` ne sont pas consultées.
-   En particulier, ``saml.security.*`` n'a pas non plus de champ dans l'interface d'administration :
-   l'écrire directement dans ``system.properties`` est le seul moyen de le définir.
+   Une clé ``saml.*`` absente de ``system.properties`` est également lue dans l'option ``-Dfess.system.<key>`` et dans
+   la variable d'environnement ``FESS_SYSTEM_<KEY>`` (``saml.idp.x509cert`` correspond à
+   ``FESS_SYSTEM_SAML_IDP_X509CERT``). Une valeur enregistrée dans ``system.properties`` est prioritaire, puis une
+   option ayant une valeur, puis la variable. Les autres propriétés de la JVM telles que ``-Dsaml.security....`` ne
+   sont pas lues. Une option qui ne désigne aucune clé ``saml.*`` fait échouer toutes les connexions SAML, comme une
+   telle clé dans le fichier ; une variable ``FESS_SYSTEM_SAML_*`` qui ne désigne aucune clé est ignorée avec un
+   avertissement. Indiquez ``saml.sp.privatekey`` au moyen de la variable : une option est visible dans la liste des
+   processus. Pour plus de détails, consultez :ref:`config-env-override`.
+
+.. note::
+   Une valeur vide ne peut pas être indiquée par une variable : écrivez ``saml.security.requested_authncontext=`` ou
+   ``saml.sp.nameidformat=`` dans le fichier, ou passez l'option vide sans définir la variable. Pour un certificat
+   supplémentaire ``saml.idp.x509certMulti.<suffix>`` indiqué par une variable, utilisez un nombre ou un suffixe en
+   majuscules.
 
 Configuration du cookie de session
 ----------------------------------
@@ -324,7 +334,7 @@ dans |Fess| pour cela.
 Configuration de sécurité
 =========================
 
-Les paramètres de sécurité suivants sont lus depuis ``system.properties``.
+L'interface d'administration n'a pas de champ pour les paramètres de sécurité suivants. Écrivez-les dans ``system.properties`` ou indiquez-les au moyen d'une option de la JVM ou d'une variable d'environnement, comme décrit ci-dessus.
 
 .. note::
    Si des paramètres qui affaiblissent les valeurs par défaut subsistent (``saml.security.want_logout_signed=false``

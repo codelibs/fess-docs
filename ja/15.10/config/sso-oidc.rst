@@ -78,7 +78,13 @@ OpenID Connect認証を有効にするには、``app/WEB-INF/conf/system.propert
 .. note::
    ``sso.type`` および以降で説明する ``oic.*`` の各設定（``oic.issuer`` と ``oic.jwks.uri`` を除く）は、管理画面の「システム > 全般」ページからも設定・変更できます。
    管理画面で変更した設定は ``system.properties`` に保存され、再起動後も保持されます。
-   ``oic.issuer`` と ``oic.jwks.uri`` は ``system.properties`` でのみ設定できます。
+   ``oic.issuer`` と ``oic.jwks.uri`` は管理画面に項目がありません。``system.properties`` に記述するか、次に示す方法で指定してください。
+
+.. note::
+   ``system.properties`` にない ``oic.*`` キーは、 ``-Dfess.system.<key>`` オプションと環境変数 ``FESS_SYSTEM_<KEY>``
+   からも読み込まれます（ ``oic.client.secret`` は ``FESS_SYSTEM_OIC_CLIENT_SECRET`` ）。 ``system.properties`` に保存された値が
+   最も優先され、次に値のあるオプション、その次に環境変数です。クライアントシークレットは環境変数で指定してください。
+   オプションはプロセス一覧に表示されます。詳しくは :ref:`config-env-override` を参照してください。
 
 プロバイダー設定
 ----------------
@@ -162,6 +168,7 @@ OP側で登録したクライアント情報を設定します。
 
 .. warning::
    省略とは、キー自体が存在しないことです。管理画面の「システム > 全般」で ``oic.redirect.url`` を空欄のまま保存するとキーが削除されるため、 ``{oic.base.url}/sso/`` が使われます。一方、 ``system.properties`` に ``oic.redirect.url=`` （値だけが空）と書いた場合は、省略ではなく空の値として扱われ、認可リクエストに値のない ``redirect_uri`` が付きます。これはOPに登録したリダイレクトURIと一致しないため、OPに拒否されてログインできません。値を指定するか、その行を削除してください。
+   環境変数を設定せずに、値が空の ``-Dfess.system.oic.redirect.url=`` オプションを指定した場合も同じです。
 
 ユーザー属性設定
 ----------------
@@ -247,7 +254,7 @@ OPの設定画面またはDiscoveryエンドポイントから以下の情報を
 
     oic.jwks.uri=https://op.example.com/jwks
 
-- ``oic.jwks.uri`` は ``system.properties`` でのみ設定できます（管理画面に項目はありません）。
+- ``oic.jwks.uri`` は管理画面に項目がありません。
 - ログアウトトークンの検証に使用するため、 ``oic.issuer`` と ``oic.client.id`` も設定する必要があります。どちらかが空の場合、通知はすべて拒否されます。
 - ``oic.jwks.uri`` はHTTPSである必要があります。トークンエンドポイントと同じく、 ``http`` が使えるのはホストが ``localhost`` 、 ``127.x.x.x`` 、 ``::1`` の場合のみです。この確認は通知を受けて鍵を取得するときに行われ、満たさない場合は通知が拒否されます。
 - ``jwks_uri`` と ``issuer`` は、OPのDiscoveryエンドポイント（ ``/.well-known/openid-configuration`` ）から取得できます。OPが対応しているかどうかは、同じドキュメントの ``backchannel_logout_supported`` で確認できます。

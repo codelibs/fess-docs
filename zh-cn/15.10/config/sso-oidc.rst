@@ -76,7 +76,13 @@ OpenID Connect认证的工作原理
 .. note::
    ``sso.type`` 以及后文说明的各项 ``oic.*`` 设置（``oic.issuer`` 和 ``oic.jwks.uri`` 除外），也可以通过管理画面的"系统 > 全局"页面进行设置和修改。
    在管理画面中修改的设置将保存到 ``system.properties``，重启后仍会保留。
-   ``oic.issuer`` 和 ``oic.jwks.uri`` 只能在 ``system.properties`` 中设置。
+   管理画面中没有 ``oic.issuer`` 和 ``oic.jwks.uri`` 的项目。请写入 ``system.properties``\ ，或按下文所述的方式指定。
+
+.. note::
+   ``system.properties`` 中没有的 ``oic.*`` 键，也会从 ``-Dfess.system.<key>`` 选项和环境变量
+   ``FESS_SYSTEM_<KEY>`` 中读取（ ``oic.client.secret`` 对应 ``FESS_SYSTEM_OIC_CLIENT_SECRET`` ）。
+   ``system.properties`` 中保存的值优先，其次是有值的选项，再次是环境变量。
+   客户端密钥请通过环境变量指定：选项会显示在进程列表中。详情请参阅 :ref:`config-env-override` 。
 
 提供者配置
 ----------
@@ -160,6 +166,7 @@ OpenID Connect认证的工作原理
 
 .. warning::
    “省略”是指该键根本不存在。在管理画面的“系统 > 全局”页面中将 ``oic.redirect.url`` 留空保存时，该键会被删除，因此会使用 ``{oic.base.url}/sso/``。相反，在 ``system.properties`` 中手写 ``oic.redirect.url=``\ （仅值为空）则不是省略，而是空值，授权请求会带上一个没有值的 ``redirect_uri`` 参数。它与在OP中注册的重定向URI不一致，因此会被OP拒绝，导致无法登录。请指定一个值，或删除该行。
+   在未设置环境变量的情况下指定值为空的 ``-Dfess.system.oic.redirect.url=`` 选项，结果相同。
 
 用户属性配置
 ------------
@@ -244,7 +251,7 @@ OP侧配置
 
     oic.jwks.uri=https://op.example.com/jwks
 
-- ``oic.jwks.uri`` 只能在 ``system.properties`` 中设置（管理画面中没有对应的项目）。
+- 管理画面中没有 ``oic.jwks.uri`` 的项目。
 - 登出令牌要根据 ``oic.issuer`` 和 ``oic.client.id`` 进行校验，因此这两项也必须设置。任意一项为空时，所有登出请求都会被拒绝。
 - ``oic.jwks.uri`` 必须为HTTPS。与令牌端点相同，只有当主机是 ``localhost`` 、 ``127.x.x.x`` 或 ``::1`` 时才允许使用 ``http`` 。此检查在收到登出请求并获取密钥时进行，不满足条件时请求会被拒绝。
 - ``jwks_uri`` 和 ``issuer`` 可以从OP的Discovery端点（ ``/.well-known/openid-configuration`` ）获取。OP是否支持此功能，可以通过同一文档中的 ``backchannel_logout_supported`` 确认。

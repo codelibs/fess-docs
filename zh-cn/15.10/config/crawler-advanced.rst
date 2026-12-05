@@ -51,7 +51,7 @@
 - 对于 ``system.properties`` 的键，如果 ``system.properties`` 中有值（包括在管理界面 > 系统 > 常规中设置的值），则使用该值。仅当 ``system.properties`` 中没有值时，``-D`` 选项和环境变量才生效，且 ``-D`` 选项优先。
 - 空的环境变量视为未设置。值为空的 ``-D`` 选项不会遮盖已设置的环境变量。
 - 这些变量会被 |Fess| 启动的进程（例如爬虫）继承。
-- 对于不支持 ``-D`` 选项的设置（例如由 SSO 插件直接从 ``system.properties`` 读取的 ``oic.client.secret``），环境变量同样不生效。
+- 对于不支持 ``-D`` 选项的设置，环境变量同样不生效。
 
 密码、API 密钥等机密信息请通过环境变量传递。``-D`` 选项会成为 ``ps`` 和 ``docker top`` 所显示命令行的一部分，并且会在 |Fess| 启动的爬虫、suggest、缩略图和 chunk 进程的命令行中重复出现。当机密信息以 ``-Dfess.config.*`` 或 ``-Dfess.system.*`` 选项传递时，|Fess| 会在启动时向 ``fess.log`` 写入警告。警告中会写明键和变量名，但绝不会写入值。警告的对象是在管理界面 > 系统 > 系统信息中作为机密被掩码显示值的键（例如 ``search_engine.password``、``app.cipher.key`` 和 ``rag.llm.*.api.key``），值为空的选项不在其列。SSO 的客户端 ID（``*.client.id``）会出现在登录重定向的 URL 中，不属于机密，因此不会发出警告。``FESS_CONFIG_*`` 和 ``FESS_SYSTEM_*`` 变量的值会在管理界面 > 系统 > 系统信息中被掩码显示。
 
