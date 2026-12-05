@@ -242,6 +242,12 @@ Parameter List
    * - ``proxy_port``
      - Required if proxy_host is set
      - HTTP proxy port number
+   * - ``connection_timeout``
+     - No
+     - Connection timeout of each request to Salesforce in milliseconds (default: 20000, 0: no timeout)
+   * - ``read_timeout``
+     - No
+     - Read timeout of each request to Salesforce in milliseconds (default: 0, no timeout). A timed out request skips that object or aborts the crawl. Documents not crawled again in that run are deleted as stale unless they have an expiry date
 
 Script Configuration
 --------------------
