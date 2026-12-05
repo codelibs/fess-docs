@@ -26,6 +26,7 @@ Admin API 参考手册
    api-admin-crawlinginfo
    api-admin-failureurl
    api-admin-backup
+   api-admin-maintenance
 
 .. toctree::
    :maxdepth: 2

@@ -93,7 +93,7 @@ Admin API에 대한 접근은 기능별이 아니라 단일 권한 세트로 제
 ============
 
 설정을 가진 리소스(webconfig, user, role 등)는 다음과 같은 공통 CRUD 패턴을 따릅니다.
-다만 일부 리소스(systeminfo, stats, storage, plugin, log, backup, documents, suggest, dict 루트 등)는
+다만 일부 리소스(systeminfo, stats, storage, plugin, log, backup, maintenance, documents, suggest, dict 루트 등)는
 이 공통 패턴과는 다른 독자적인 엔드포인트 구성을 가지므로 각 리소스 페이지를 참조하십시오.
 
 목록 조회 (GET /settings)
@@ -408,6 +408,8 @@ Admin API는 대부분의 경우 HTTP 상태 ``200`` 을 반환하며, 처리 �
      - 실패 URL 관리
    * - :doc:`api-admin-backup`
      - 백업/복원
+   * - :doc:`api-admin-maintenance`
+     - 유지보수 작업
 
 스케줄러
 --------------------

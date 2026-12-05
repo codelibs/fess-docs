@@ -26,6 +26,7 @@ Referencia de Admin API
    api-admin-crawlinginfo
    api-admin-failureurl
    api-admin-backup
+   api-admin-maintenance
 
 .. toctree::
    :maxdepth: 2

@@ -93,7 +93,7 @@ Common Patterns
 ===============
 
 Resources that have settings (webconfig, user, role, etc.) follow the common CRUD pattern below.
-However, some resources (systeminfo, stats, storage, plugin, log, backup, documents, suggest, dict root, etc.)
+However, some resources (systeminfo, stats, storage, plugin, log, backup, maintenance, documents, suggest, dict root, etc.)
 have their own endpoint structure that differs from this common pattern, so refer to each resource's page.
 
 List Retrieval (GET /settings)
@@ -410,6 +410,8 @@ Index Management
      - Failure URL management
    * - :doc:`api-admin-backup`
      - Backup/Restore
+   * - :doc:`api-admin-maintenance`
+     - Maintenance operations
 
 Scheduler
 ---------

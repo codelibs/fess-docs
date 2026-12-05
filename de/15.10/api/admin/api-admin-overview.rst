@@ -93,7 +93,7 @@ Gemeinsame Muster
 =================
 
 Ressourcen mit Einstellungen (webconfig, user, role usw.) folgen dem unten beschriebenen gemeinsamen CRUD-Muster.
-Einige Ressourcen (systeminfo, stats, storage, plugin, log, backup, documents, suggest, dict-Stamm usw.) haben jedoch
+Einige Ressourcen (systeminfo, stats, storage, plugin, log, backup, maintenance, documents, suggest, dict-Stamm usw.) haben jedoch
 eine eigene, von diesem gemeinsamen Muster abweichende Endpunktstruktur. Siehe dazu die Seite der jeweiligen Ressource.
 
 Liste abrufen (GET /settings)
@@ -408,6 +408,8 @@ Index-Verwaltung
      - Fehlgeschlagene URL-Verwaltung
    * - :doc:`api-admin-backup`
      - Backup/Wiederherstellung
+   * - :doc:`api-admin-maintenance`
+     - Wartungsoperationen
 
 Scheduler
 ---------

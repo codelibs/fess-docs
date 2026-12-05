@@ -84,7 +84,7 @@ Patterns communs
 
 Les ressources possédant des paramètres (webconfig, user, role, etc.) suivent le
 pattern CRUD commun ci-dessous. Toutefois, certaines ressources (systeminfo, stats,
-storage, plugin, log, backup, documents, suggest, racine dict, etc.) disposent d'une
+storage, plugin, log, backup, maintenance, documents, suggest, racine dict, etc.) disposent d'une
 structure d'endpoints propre, différente de ce pattern commun ; reportez-vous à la
 page de chaque ressource.
 
@@ -412,6 +412,8 @@ Gestion de l'index
      - Gestion des URLs en échec
    * - :doc:`api-admin-backup`
      - Sauvegarde/Restauration
+   * - :doc:`api-admin-maintenance`
+     - Opérations de maintenance
 
 Planificateur
 ===============
