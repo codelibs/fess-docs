@@ -247,7 +247,7 @@ Liste des paramètres
      - Délai de connexion de chaque requête vers Salesforce en millisecondes (par défaut : 20000, 0 : aucun délai)
    * - ``read_timeout``
      - Non
-     - Délai de lecture de chaque requête vers Salesforce en millisecondes (par défaut : 60000, 0 : aucun délai)
+     - Délai de lecture de chaque requête vers Salesforce en millisecondes (par défaut : 0, aucun délai). Une requête expirée ignore l'objet ou interrompt le crawl. Les documents non réexplorés pendant cette exécution sont supprimés comme obsolètes, sauf s'ils ont une date d'expiration
 
 Configuration du script
 --------------

@@ -247,7 +247,7 @@ Lista de parámetros
      - Tiempo de espera de conexión de cada solicitud a Salesforce en milisegundos (predeterminado: 20000, 0: sin límite)
    * - ``read_timeout``
      - No
-     - Tiempo de espera de lectura de cada solicitud a Salesforce en milisegundos (predeterminado: 60000, 0: sin límite)
+     - Tiempo de espera de lectura de cada solicitud a Salesforce en milisegundos (predeterminado: 0, sin límite). Una solicitud que agota el tiempo omite ese objeto o aborta el rastreo. Los documentos que no se vuelven a rastrear en esa ejecución se eliminan como obsoletos, salvo que tengan fecha de caducidad
 
 Configuración de scripts
 ------------------------

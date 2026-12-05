@@ -246,7 +246,7 @@ Parameterliste
      - Verbindungs-Timeout jeder Anfrage an Salesforce in Millisekunden (Standard: 20000, 0: kein Timeout)
    * - ``read_timeout``
      - Nein
-     - Lese-Timeout jeder Anfrage an Salesforce in Millisekunden (Standard: 60000, 0: kein Timeout)
+     - Lese-Timeout jeder Anfrage an Salesforce in Millisekunden (Standard: 0, kein Timeout). Eine abgelaufene Anfrage überspringt das Objekt oder bricht den Crawl ab. In diesem Lauf nicht erneut gecrawlte Dokumente werden als veraltet gelöscht, sofern sie kein Ablaufdatum haben
 
 Skript-Einstellungen
 --------------------
