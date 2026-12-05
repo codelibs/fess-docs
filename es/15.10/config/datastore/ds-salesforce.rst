@@ -242,6 +242,12 @@ Lista de parámetros
    * - ``proxy_port``
      - Si proxy_host está configurado
      - Número de puerto del proxy HTTP
+   * - ``connection_timeout``
+     - No
+     - Tiempo de espera de conexión de cada solicitud a Salesforce en milisegundos (predeterminado: 20000, 0: sin límite)
+   * - ``read_timeout``
+     - No
+     - Tiempo de espera de lectura de cada solicitud a Salesforce en milisegundos (predeterminado: 60000, 0: sin límite)
 
 Configuración de scripts
 ------------------------

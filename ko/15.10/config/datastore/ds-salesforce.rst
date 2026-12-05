@@ -245,6 +245,12 @@ OAuth Password 인증:
    * - ``proxy_port``
      - proxy_host가 설정된 경우
      - HTTP 프록시 포트 번호
+   * - ``connection_timeout``
+     - 아니오
+     - Salesforce에 대한 각 요청의 연결 타임아웃(밀리초, 기본값: 20000, 0: 타임아웃 없음)
+   * - ``read_timeout``
+     - 아니오
+     - Salesforce에 대한 각 요청의 읽기 타임아웃(밀리초, 기본값: 60000, 0: 타임아웃 없음)
 
 스크립트 설정
 --------------

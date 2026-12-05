@@ -243,6 +243,12 @@ OAuth Password认证:
    * - ``proxy_port``
      - 设置了proxy_host时
      - HTTP代理端口号
+   * - ``connection_timeout``
+     - 否
+     - 向Salesforce发送的每个请求的连接超时时间（毫秒，默认: 20000，0表示不超时）
+   * - ``read_timeout``
+     - 否
+     - 向Salesforce发送的每个请求的读取超时时间（毫秒，默认: 60000，0表示不超时）
 
 脚本设置
 --------------

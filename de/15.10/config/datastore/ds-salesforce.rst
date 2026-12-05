@@ -241,6 +241,12 @@ Parameterliste
    * - ``proxy_port``
      - Wenn proxy_host gesetzt
      - HTTP-Proxy-Port
+   * - ``connection_timeout``
+     - Nein
+     - Verbindungs-Timeout jeder Anfrage an Salesforce in Millisekunden (Standard: 20000, 0: kein Timeout)
+   * - ``read_timeout``
+     - Nein
+     - Lese-Timeout jeder Anfrage an Salesforce in Millisekunden (Standard: 60000, 0: kein Timeout)
 
 Skript-Einstellungen
 --------------------
