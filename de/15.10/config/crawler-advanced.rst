@@ -868,15 +868,27 @@ Der SMB-Client des Crawlers (``smb://``) liest seine Einstellungen ``jcifs.*`` n
 
 **Für einen Server, der SMB3-Verschlüsselung verlangt:**
 
-Mit den Standardeinstellungen verschlüsselt der Client nicht, und eine Freigabe auf einem Server, der Verschlüsselung verlangt (etwa Samba mit ``server smb encrypt = required``), kann nicht gecrawlt werden: Der Crawl schlägt mit ``SmbAuthException: Access is denied.`` fehl, und nichts wird indexiert. Fügen Sie dem Wert von ``jvm.crawler.options`` folgende Zeile hinzu und behalten Sie die übrigen Zeilen bei:
+Mit den Standardeinstellungen bietet der Client keine Verschlüsselung an. Eine Freigabe, die sie verlangt, weil der gesamte Server Verschlüsselung verlangt (etwa Samba mit ``server smb encrypt = required``) oder die Freigabe selbst, kann deshalb nicht gecrawlt werden: Der Crawl schlägt mit ``SmbAuthException: Access is denied.`` fehl, und nichts davon wird indexiert. Fügen Sie dem Wert von ``jvm.crawler.options`` folgende Zeile hinzu und behalten Sie die übrigen Zeilen bei:
+
+::
+
+    -Djcifs.client.encryptionEnabled=true\n\
+
+Der Client bietet dann Verschlüsselung an. Er verschlüsselt die Sitzungen und Freigaben, für die der Server sie verlangt, auch bei einem Server, der sie nur bevorzugt (Samba mit ``server smb encrypt = desired``), und liest die übrigen Server wie bisher unverschlüsselt. Die Option gilt für alle Dateisystem-Crawl-Konfigurationen.
+
+Mit dieser Option schlägt der Zugriff ohne Konto (ohne Dateiauthentifizierung) auf einen Server mit ``server smb encrypt = desired`` fehl: Eine Gastfreigabe, die sich ohne die Option so lesen lässt, schlägt dann mit ``Encryption is required but no session key is available`` fehl. Richten Sie für einen solchen Server eine Dateiauthentifizierung mit einem Konto ein.
+
+Um jede SMB-Verbindung von Anfang an zu verschlüsseln, verwenden Sie stattdessen folgende Zeile:
 
 ::
 
     -Djcifs.client.encryptionRequired=true\n\
 
-Der Crawler verschlüsselt dann jede SMB-Verbindung von Anfang an. Eine Verbindung, die nicht verschlüsselt werden kann, schlägt fehl, statt unverschlüsselt weiterzulaufen: ein Server oder eine Protokollversion ohne SMB3-Verschlüsselung sowie eine anonyme Sitzung. Die Option gilt für alle Dateisystem-Crawl-Konfigurationen. Können einige der gecrawlten Server nicht verschlüsseln, verwenden Sie stattdessen ``-Djcifs.client.encryptionEnabled=true``: Laut jcifs bietet der Client dann Verschlüsselung an, verschlüsselt die Sitzungen und Freigaben, für die der Server sie verlangt, und verbindet sich mit den übrigen Servern unverschlüsselt.
+Eine Verbindung, die nicht verschlüsselt werden kann, schlägt dann fehl, statt unverschlüsselt weiterzulaufen: ein Server oder eine Protokollversion ohne SMB3-Verschlüsselung sowie eine anonyme Sitzung.
 
-Der Thumbnail-Job liest die Dateien in einem eigenen Prozess, der mit ``jvm.thumbnail.options`` gestartet wird. Werden für Dateien auf einer solchen Freigabe Thumbnails erzeugt, fügen Sie dieselbe Zeile auch dort hinzu.
+Der Thumbnail-Job liest die Dateien in einem eigenen Prozess, der mit ``jvm.thumbnail.options`` gestartet wird. Werden für Dateien auf einer solchen Freigabe Thumbnails erzeugt, fügen Sie die zu ``jvm.crawler.options`` hinzugefügte Zeile auch dort hinzu.
+
+Eine aus den Suchergebnissen heruntergeladene Datei wird vom Prozess des |Fess|-Servers selbst gelesen. Für Dateien auf einer Freigabe, die Verschlüsselung verlangt, fügen Sie die gewählte Option ohne ``\n\`` auch zu ``FESS_JAVA_OPTS`` hinzu: in ``bin/fess.in.sh`` (unter Windows ``bin\fess.in.bat``) oder bei Docker in der Umgebungsvariablen ``FESS_JAVA_OPTS`` des Containers.
 
 ``smb1://`` verwendet SMB1, das keine Verschlüsselung kennt.
 

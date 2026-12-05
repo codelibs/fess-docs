@@ -870,15 +870,27 @@ El cliente SMB del rastreador (``smb://``) lee su configuración ``jcifs.*`` sol
 
 **Para un servidor que exige cifrado SMB3:**
 
-Con la configuración predeterminada el cliente no cifra, y no se puede rastrear un recurso compartido de un servidor que exige cifrado (por ejemplo, Samba con ``server smb encrypt = required``): el rastreo falla con ``SmbAuthException: Access is denied.`` y no se indexa nada. Añada la siguiente línea al valor de ``jvm.crawler.options`` y conserve las demás líneas:
+Con la configuración predeterminada el cliente no ofrece cifrado, por lo que no se puede rastrear un recurso compartido que lo exige, ya sea porque todo el servidor exige cifrado (por ejemplo, Samba con ``server smb encrypt = required``) o porque lo exige el propio recurso: el rastreo falla con ``SmbAuthException: Access is denied.`` y no se indexa nada de él. Añada la siguiente línea al valor de ``jvm.crawler.options`` y conserve las demás líneas:
+
+::
+
+    -Djcifs.client.encryptionEnabled=true\n\
+
+El cliente ofrece entonces el cifrado. Cifra las sesiones y los recursos compartidos para los que el servidor lo pide, incluido un servidor que solo lo prefiere (Samba con ``server smb encrypt = desired``), y lee los demás servidores sin cifrado como antes. La opción se aplica a todas las configuraciones de rastreo de archivos.
+
+Con esta opción falla el acceso sin cuenta (sin autenticación de archivos) a un servidor con ``server smb encrypt = desired``: un recurso compartido de invitado que sin la opción se puede leer así falla entonces con ``Encryption is required but no session key is available``. Para un servidor así, configure una autenticación de archivos con una cuenta.
+
+Para cifrar todas las conexiones SMB desde el principio, use en su lugar la siguiente línea:
 
 ::
 
     -Djcifs.client.encryptionRequired=true\n\
 
-El rastreador cifra entonces todas las conexiones SMB desde el principio. Una conexión que no se puede cifrar falla en lugar de continuar sin cifrar: un servidor o una versión del protocolo sin cifrado SMB3, y una sesión anónima. La opción se aplica a todas las configuraciones de rastreo de archivos. Si algunos de los servidores que rastrea no pueden cifrar, use en su lugar ``-Djcifs.client.encryptionEnabled=true``: según jcifs, el cliente ofrece entonces el cifrado, cifra las sesiones y los recursos compartidos para los que el servidor lo exige y se conecta sin cifrado a los demás servidores.
+Una conexión que no se puede cifrar falla entonces en lugar de continuar sin cifrar: un servidor o una versión del protocolo sin cifrado SMB3, y una sesión anónima.
 
-El trabajo de miniaturas lee los archivos en un proceso propio, iniciado con ``jvm.thumbnail.options``. Si se generan miniaturas para archivos de un recurso compartido así, añada también allí la misma línea.
+El trabajo de miniaturas lee los archivos en un proceso propio, iniciado con ``jvm.thumbnail.options``. Si se generan miniaturas para archivos de un recurso compartido así, añada también allí la línea que añadió a ``jvm.crawler.options``.
+
+Un archivo descargado desde los resultados de búsqueda lo lee el propio proceso del servidor de |Fess|. Para los archivos de un recurso compartido que exige cifrado, añada la opción elegida, sin ``\n\``, también a ``FESS_JAVA_OPTS``: en ``bin/fess.in.sh`` (``bin\fess.in.bat`` en Windows) o, con Docker, en la variable de entorno ``FESS_JAVA_OPTS`` del contenedor.
 
 ``smb1://`` usa SMB1, que no tiene cifrado.
 

@@ -870,15 +870,27 @@ Le client SMB du robot (``smb://``) lit ses paramètres ``jcifs.*`` uniquement d
 
 **Pour un serveur qui exige le chiffrement SMB3 :**
 
-Avec les réglages par défaut, le client ne chiffre pas, et un partage d'un serveur qui exige le chiffrement (par exemple Samba avec ``server smb encrypt = required``) ne peut pas être exploré : le crawl échoue avec ``SmbAuthException: Access is denied.`` et rien n'est indexé. Ajoutez la ligne suivante à la valeur de ``jvm.crawler.options`` en conservant les autres lignes :
+Avec les réglages par défaut, le client ne propose pas le chiffrement : un partage qui l'exige, parce que tout le serveur exige le chiffrement (par exemple Samba avec ``server smb encrypt = required``) ou parce que le partage lui-même l'exige, ne peut donc pas être exploré : le crawl échoue avec ``SmbAuthException: Access is denied.`` et rien de ce partage n'est indexé. Ajoutez la ligne suivante à la valeur de ``jvm.crawler.options`` en conservant les autres lignes :
+
+::
+
+    -Djcifs.client.encryptionEnabled=true\n\
+
+Le client propose alors le chiffrement. Il chiffre les sessions et les partages pour lesquels le serveur le demande, y compris pour un serveur qui ne fait que le préférer (Samba avec ``server smb encrypt = desired``), et lit les autres serveurs sans chiffrement comme auparavant. L'option s'applique à toutes les configurations d'exploration de fichiers.
+
+Avec cette option, l'accès sans compte (sans authentification de fichiers) à un serveur configuré avec ``server smb encrypt = desired`` échoue : un partage invité lisible de cette façon sans l'option échoue alors avec ``Encryption is required but no session key is available``. Pour un tel serveur, définissez une authentification de fichiers avec un compte.
+
+Pour chiffrer chaque connexion SMB dès le début, utilisez plutôt la ligne suivante :
 
 ::
 
     -Djcifs.client.encryptionRequired=true\n\
 
-Le robot chiffre alors chaque connexion SMB dès le début. Une connexion qui ne peut pas être chiffrée échoue au lieu de passer en clair : un serveur ou une version du protocole sans chiffrement SMB3, et une session anonyme. L'option s'applique à toutes les configurations d'exploration de fichiers. Si certains des serveurs explorés ne peuvent pas chiffrer, utilisez plutôt ``-Djcifs.client.encryptionEnabled=true`` : selon jcifs, le client propose alors le chiffrement, chiffre les sessions et les partages pour lesquels le serveur l'exige, et se connecte aux autres serveurs sans chiffrement.
+Une connexion qui ne peut pas être chiffrée échoue alors au lieu de passer en clair : un serveur ou une version du protocole sans chiffrement SMB3, et une session anonyme.
 
-La tâche des miniatures lit les fichiers dans son propre processus, démarré avec ``jvm.thumbnail.options``. Si des miniatures sont générées pour des fichiers d'un tel partage, ajoutez aussi la même ligne à cette option.
+La tâche des miniatures lit les fichiers dans son propre processus, démarré avec ``jvm.thumbnail.options``. Si des miniatures sont générées pour des fichiers d'un tel partage, ajoutez aussi à cette option la ligne ajoutée à ``jvm.crawler.options``.
+
+Un fichier téléchargé depuis les résultats de recherche est lu par le processus du serveur |Fess| lui-même. Pour les fichiers d'un partage qui exige le chiffrement, ajoutez aussi l'option choisie, sans ``\n\``, à ``FESS_JAVA_OPTS`` : dans ``bin/fess.in.sh`` (``bin\fess.in.bat`` sous Windows) ou, avec Docker, dans la variable d'environnement ``FESS_JAVA_OPTS`` du conteneur.
 
 ``smb1://`` utilise SMB1, qui n'a pas de chiffrement.
 
