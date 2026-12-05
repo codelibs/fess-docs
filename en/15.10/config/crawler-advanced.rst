@@ -870,15 +870,27 @@ The SMB client of the crawler (``smb://``) reads its ``jcifs.*`` settings only f
 
 **For a server that requires SMB3 encryption:**
 
-With the default settings the client does not encrypt, and a share on a server that requires encryption (for example Samba with ``server smb encrypt = required``) cannot be crawled: the crawl fails with ``SmbAuthException: Access is denied.`` and nothing is indexed. Add the following line to the value of ``jvm.crawler.options`` and keep the other lines:
+With the default settings the client does not offer encryption, so a share that requires it, because the whole server requires encryption (for example Samba with ``server smb encrypt = required``) or because the share itself does, cannot be crawled: the crawl fails with ``SmbAuthException: Access is denied.`` and nothing of it is indexed. Add the following line to the value of ``jvm.crawler.options`` and keep the other lines:
+
+::
+
+    -Djcifs.client.encryptionEnabled=true\n\
+
+The client then offers encryption. It encrypts the sessions and shares for which the server asks for it, including a server that only prefers it (Samba with ``server smb encrypt = desired``), and reads the other servers without encryption as before. The option applies to every file crawl configuration.
+
+With this option, access without an account (no file authentication) to a server with ``server smb encrypt = desired`` fails: a guest share that can be read this way without the option then fails with ``Encryption is required but no session key is available``. Set a file authentication with an account for such a server.
+
+To encrypt every SMB connection from the start, use the following line instead:
 
 ::
 
     -Djcifs.client.encryptionRequired=true\n\
 
-The crawler then encrypts every SMB connection from the start. A connection that cannot be encrypted fails instead of falling back to cleartext: a server or a protocol version without SMB3 encryption, and an anonymous session. The option applies to every file crawl configuration. If some of the servers you crawl cannot encrypt, use ``-Djcifs.client.encryptionEnabled=true`` instead: according to jcifs, the client then offers encryption, encrypts the sessions and shares for which the server requires it, and connects to the other servers without encryption.
+A connection that cannot be encrypted then fails instead of falling back to cleartext: a server or a protocol version without SMB3 encryption, and an anonymous session.
 
-The thumbnail job reads the files in a process of its own, started with ``jvm.thumbnail.options``. If thumbnails are generated for files on such a share, add the same line to that option, too.
+The thumbnail job reads the files in a process of its own, started with ``jvm.thumbnail.options``. If thumbnails are generated for files on such a share, add the line you added to ``jvm.crawler.options`` to that option, too.
+
+A file downloaded from the search results is read by the process of the |Fess| server itself. For files on a share that requires encryption, also add the option you chose, without ``\n\``, to ``FESS_JAVA_OPTS``: in ``bin/fess.in.sh`` (``bin\fess.in.bat`` on Windows), or, for Docker, in the ``FESS_JAVA_OPTS`` environment variable of the container.
 
 ``smb1://`` uses SMB1, which has no encryption.
 

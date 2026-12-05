@@ -868,15 +868,27 @@ SMB 클라이언트 설정
 
 **SMB3 암호화를 요구하는 서버의 경우:**
 
-기본 설정에서는 클라이언트가 암호화하지 않으므로, 암호화를 요구하는 서버(예: ``server smb encrypt = required`` 를 설정한 Samba)의 공유는 크롤링할 수 없습니다. 크롤링은 ``SmbAuthException: Access is denied.`` 로 실패하고 아무것도 색인되지 않습니다. ``jvm.crawler.options`` 의 값에 다음 줄을 추가하고, 다른 줄은 그대로 두십시오.
+기본 설정에서는 클라이언트가 암호화를 제안하지 않으므로, 서버 전체가 암호화를 요구하거나(예: ``server smb encrypt = required`` 를 설정한 Samba) 공유 자체가 요구하는 경우 그 공유는 크롤링할 수 없습니다. 크롤링은 ``SmbAuthException: Access is denied.`` 로 실패하고 해당 공유의 내용은 색인되지 않습니다. ``jvm.crawler.options`` 의 값에 다음 줄을 추가하고, 다른 줄은 그대로 두십시오.
+
+::
+
+    -Djcifs.client.encryptionEnabled=true\n\
+
+그러면 클라이언트가 암호화를 제안합니다. 서버가 암호화를 요청하는 세션과 공유는 암호화하며(암호화를 선호하기만 하는 서버, 즉 ``server smb encrypt = desired`` 를 설정한 Samba 도 포함), 그 밖의 서버는 이전과 같이 암호화 없이 읽습니다. 이 옵션은 모든 파일 크롤 설정에 적용됩니다.
+
+이 옵션을 지정하면 ``server smb encrypt = desired`` 인 서버에 계정 없이(파일 인증 없이) 접근할 수 없게 됩니다. 옵션이 없으면 이 방식으로 읽을 수 있는 게스트 공유가 ``Encryption is required but no session key is available`` 로 실패합니다. 이러한 서버에는 계정을 지정한 파일 인증을 설정하십시오.
+
+모든 SMB 연결을 처음부터 암호화하려면 대신 다음 줄을 사용하십시오.
 
 ::
 
     -Djcifs.client.encryptionRequired=true\n\
 
-그러면 크롤러는 모든 SMB 연결을 처음부터 암호화합니다. 암호화할 수 없는 연결은 평문으로 전환하지 않고 실패합니다. SMB3 암호화를 지원하지 않는 서버나 프로토콜 버전, 그리고 익명 세션이 이에 해당합니다. 이 옵션은 모든 파일 크롤 설정에 적용됩니다. 크롤링하는 서버 중 일부가 암호화할 수 없다면 대신 ``-Djcifs.client.encryptionEnabled=true`` 를 사용하십시오. jcifs 에 따르면 이 경우 클라이언트는 암호화를 제안하고, 서버가 요구하는 세션과 공유는 암호화하며, 그 밖의 서버에는 암호화 없이 연결합니다.
+이 경우 암호화할 수 없는 연결은 평문으로 전환하지 않고 실패합니다. SMB3 암호화를 지원하지 않는 서버나 프로토콜 버전, 그리고 익명 세션이 이에 해당합니다.
 
-썸네일 작업은 ``jvm.thumbnail.options`` 로 시작되는 별도의 프로세스에서 파일을 읽습니다. 이러한 공유의 파일에 대해 썸네일을 생성한다면 같은 줄을 이 옵션에도 추가하십시오.
+썸네일 작업은 ``jvm.thumbnail.options`` 로 시작되는 별도의 프로세스에서 파일을 읽습니다. 이러한 공유의 파일에 대해 썸네일을 생성한다면 ``jvm.crawler.options`` 에 추가한 줄을 이 옵션에도 추가하십시오.
+
+검색 결과에서 다운로드하는 파일은 |Fess| 서버 자체의 프로세스가 읽습니다. 암호화를 요구하는 공유의 파일에 대해서는 선택한 옵션을 ``\n\`` 없이 ``FESS_JAVA_OPTS`` 에도 추가하십시오. ``bin/fess.in.sh`` (Windows 에서는 ``bin\fess.in.bat`` )에 지정하거나, Docker 의 경우 컨테이너의 환경 변수 ``FESS_JAVA_OPTS`` 에 지정합니다.
 
 ``smb1://`` 은 암호화가 없는 SMB1 을 사용합니다.
 

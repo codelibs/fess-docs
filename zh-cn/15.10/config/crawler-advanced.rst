@@ -867,15 +867,27 @@ SMB 客户端设置
 
 **对于要求 SMB3 加密的服务器：**
 
-默认设置下客户端不加密，因此无法爬取要求加密的服务器（例如设置了 ``server smb encrypt = required`` 的 Samba）上的共享：爬取会以 ``SmbAuthException: Access is denied.`` 失败，不会索引任何内容。请在 ``jvm.crawler.options`` 的值中添加下面一行，并保留其他行：
+默认设置下客户端不提供加密，因此如果整个服务器要求加密（例如设置了 ``server smb encrypt = required`` 的 Samba）或共享本身要求加密，就无法爬取该共享：爬取会以 ``SmbAuthException: Access is denied.`` 失败，该共享的内容不会被索引。请在 ``jvm.crawler.options`` 的值中添加下面一行，并保留其他行：
+
+::
+
+    -Djcifs.client.encryptionEnabled=true\n\
+
+这样客户端会提供加密。对于服务器要求加密的会话和共享（包括仅倾向于加密的服务器，即设置了 ``server smb encrypt = desired`` 的 Samba），客户端会进行加密；其他服务器仍像以前一样以不加密的方式读取。此选项适用于所有文件爬取配置。
+
+指定此选项后，无法再以无账户方式（不设置文件认证）访问设置了 ``server smb encrypt = desired`` 的服务器：不指定该选项时能够以这种方式读取的访客共享，会以 ``Encryption is required but no session key is available`` 失败。请为此类服务器设置带账户的文件认证。
+
+如果要从一开始就加密所有 SMB 连接，请改用下面一行：
 
 ::
 
     -Djcifs.client.encryptionRequired=true\n\
 
-这样爬虫会从一开始就加密所有 SMB 连接。无法加密的连接会直接失败，而不会改用明文：不支持 SMB3 加密的服务器或协议版本，以及匿名会话。此选项适用于所有文件爬取配置。如果所爬取的服务器中有些无法加密，请改用 ``-Djcifs.client.encryptionEnabled=true``\ ：按照 jcifs 的说明，客户端会提供加密，对服务器要求加密的会话和共享进行加密，并以不加密的方式连接其他服务器。
+此时无法加密的连接会直接失败，而不会改用明文：不支持 SMB3 加密的服务器或协议版本，以及匿名会话。
 
-缩略图任务在以 ``jvm.thumbnail.options`` 启动的独立进程中读取文件。如果要为这类共享上的文件生成缩略图，请在该选项中也添加同一行。
+缩略图任务在以 ``jvm.thumbnail.options`` 启动的独立进程中读取文件。如果要为这类共享上的文件生成缩略图，请在该选项中也添加您在 ``jvm.crawler.options`` 中添加的那一行。
+
+从搜索结果下载的文件由 |Fess| 服务器自身的进程读取。对于要求加密的共享上的文件，还需将所选的选项（不带 ``\n\`` ）添加到 ``FESS_JAVA_OPTS``\ ：在 ``bin/fess.in.sh`` （Windows 上为 ``bin\fess.in.bat`` ）中指定；使用 Docker 时，在容器的环境变量 ``FESS_JAVA_OPTS`` 中指定。
 
 ``smb1://`` 使用没有加密功能的 SMB1。
 
