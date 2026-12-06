@@ -110,7 +110,7 @@ Fess 采用 Apache 许可证提供，可以免费使用（自由软件）。
 新闻
 ========
 
-2026-12-XX
+2026-12-06
     `Fess 15.10.0 发布 <https://github.com/codelibs/fess/releases/tag/fess-15.10.0>`__
 
 2026-10-15

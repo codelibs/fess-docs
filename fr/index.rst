@@ -110,7 +110,7 @@ Caractéristiques
 Actualités
 ========
 
-2026-12-XX
+2026-12-06
     `Version Fess 15.10.0 <https://github.com/codelibs/fess/releases/tag/fess-15.10.0>`__
 
 2026-10-15
