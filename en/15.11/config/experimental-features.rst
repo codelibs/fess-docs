@@ -1,0 +1,73 @@
+.. _experimental-features:
+
+=======================
+Experimental Features
+=======================
+
+An experimental feature may change incompatibly or be removed in a future release. Migration of the data in the indices or fields that it created is not guaranteed. Changes, removals and promotions to a regular feature are announced in the release notes and in ``UPGRADING.md``. If you notice any issue, please let us know on the forum or elsewhere.
+
+How They Are Handled
+======================
+
+- Every experimental feature is disabled by default. Nothing changes unless you enable it.
+- When a feature becomes a regular one, the experimental label is removed and the release notes say so.
+- A removal is described in the release notes and in ``UPGRADING.md``. There may be no deprecation period before it.
+
+Experimental Features in This Version
+=======================================
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 14 34 24
+
+   * - Feature
+     - Added in
+     - Enabled by
+     - Documentation
+   * - Passkey (WebAuthn) login
+     - 15.11
+     - ``passkey.enabled=true``
+     - :doc:`security-passkey`
+   * - OpenSearch session store
+     - 15.11
+     - Environment variable ``FESS_SESSION_STORE=opensearch``
+     - :doc:`session-store`
+   * - Similar documents API
+     - 15.11
+     - ``api.search.similar=true``
+     - :doc:`../api/api-similar`
+   * - User tags
+     - 15.9
+     - ``user.tag.enabled=true``
+     - :doc:`../admin/tagtype-guide`, :doc:`../api/api-tag`
+   * - Rank fusion in the search engine
+     - 15.9
+     - ``rank.fusion.engine.enabled=true``
+     - :ref:`rank-fusion-engine`
+   * - Semantic search
+     - 15.8
+     - ``content_chunker.search.enabled=true`` (``system.properties``)
+     - :doc:`search-semantic`
+   * - Content chunking
+     - 15.8
+     - ``content_chunker.enabled=true`` (``system.properties``)
+     - :doc:`search-semantic`
+   * - AI search mode (RAG)
+     - 15.5
+     - ``rag.chat.enabled=true``
+     - :doc:`rag-chat`, :doc:`../api/api-chat`
+
+A plugin that uses semantic search, such as ``fess-webapp-multimodal``, uses an experimental feature.
+
+Log at Startup
+================
+
+When an experimental feature is enabled, |Fess| writes one warning for each such feature to ``fess.log`` at startup::
+
+    Experimental feature is enabled: feature=passkey, key=passkey.enabled. It may change or be removed in a future release. If you notice any issue, please let us know: https://discuss.codelibs.org/c/FessEN/
+
+Contact
+=========
+
+- Forum: https://discuss.codelibs.org/c/FessEN/
+- GitHub Issues: https://github.com/codelibs/fess/issues

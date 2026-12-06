@@ -1,0 +1,730 @@
+=======
+General
+=======
+
+Descripción general
+===================
+
+En esta página de administración, puede gestionar la configuración de |Fess|.
+Puede cambiar varias configuraciones de |Fess| sin necesidad de reiniciarlo.
+La configuración se divide en pestañas (Sistema, Rastreador, Registro, Sugerir, LDAP, OpenID Connect, SAML, SPNEGO, Entra ID, Mostrar notificación, Notificación y Almacenamiento). Las pestañas se guardan juntas con el botón [Actualizar] situado en la parte inferior del formulario.
+
+Contenido de la configuración
+==============================
+
+Sistema
+-------
+
+|image0|
+
+Respuesta JSON
+::::::::::::::
+
+Especifique si desea habilitar la API JSON.
+
+Requiere inicio de sesión
+:::::::::::::::::::::::::
+
+Especifique si desea hacer que el inicio de sesión sea obligatorio para la función de búsqueda.
+
+Mostrar enlace de inicio de sesión
+:::::::::::::::::::::::::::::::::::
+
+Configure si desea mostrar el enlace a la página de inicio de sesión en la pantalla de búsqueda.
+
+Contraer resultados duplicados
+:::::::::::::::::::::::::::::::
+
+Configure si desea habilitar la contracción de resultados duplicados.
+
+Si ``search_engine.type`` es ``vanilla`` o ``aws``, este elemento no se muestra y la contracción queda siempre desactivada (consulte :doc:`../config/search-engine-type`).
+
+Mostrar miniatura
+::::::::::::::::::
+
+Configure si desea habilitar la visualización de miniaturas.
+
+Propiedades del sistema
+:::::::::::::::::::::::
+
+Configura las propiedades del sistema de |Fess|.
+Especifique en formato ``clave=valor``, una por línea.
+
+Valor de etiqueta por defecto
+:::::::::::::::::::::::::::::
+
+Describa el valor de etiqueta que se agregará a las condiciones de búsqueda de forma predeterminada.
+Si especifica por rol o grupo, añada "role:" o "group:" como en "role:admin=label1".
+
+Valor de ordenación por defecto
+::::::::::::::::::::::::::::::::
+
+Describa el valor de ordenamiento que se agregará a las condiciones de búsqueda de forma predeterminada.
+Si especifica por rol o grupo, añada "role:" o "group:" como en "role:admin=content_length.desc".
+
+Host virtual
+::::::::::::
+
+Configure el host virtual.
+Para más detalles, consulte :doc:`Host virtual en la guía de configuración <../config/security-virtual-host>`.
+
+Respuesta de palabras populares
+::::::::::::::::::::::::::::::::
+
+Especifique si desea habilitar la API de palabras populares.
+
+Codificación de archivo CSV
+:::::::::::::::::::::::::::
+
+Especifique la codificación de los archivos CSV que se descargarán.
+
+Añadir parámetro de búsqueda
+::::::::::::::::::::::::::::
+
+Habilite esto si desea pasar parámetros a la visualización de resultados de búsqueda.
+
+Proxy de archivos de búsqueda
+:::::::::::::::::::::::::::::
+
+Especifique si desea habilitar el proxy de archivos para los resultados de búsqueda.
+
+Usar la configuración regional del navegador
+::::::::::::::::::::::::::::::::::::::::::::
+
+Especifique si desea usar la configuración regional del navegador para la búsqueda.
+
+Tipo de SSO
+:::::::::::
+
+Especifica el tipo de inicio de sesión único (Single Sign-On).
+
+- **Ninguno**: No usar SSO
+- **OpenID Connect**: Usar OpenID Connect (requiere el plugin ``fess-sso-oidc``)
+- **SAML**: Usar SAML (requiere el plugin ``fess-sso-saml``)
+- **SPNEGO**: Usar SPNEGO (requiere el plugin ``fess-sso-spnego``)
+- **Entra ID**: Usar Microsoft Entra ID (requiere el plugin ``fess-sso-entraid``)
+
+Configuración del tema
+::::::::::::::::::::::
+
+Especifica la configuración que se pasa al tema, un ``key=value`` por línea. |Fess| no la interpreta: el tema define las claves y su significado (consulte :ref:`theme-settings`). La configuración llega al tema como ``theme_settings`` en la API de la interfaz de búsqueda (``GET /api/v2/ui/config``).
+
+- Una clave empieza por una letra o un dígito y se compone de letras, dígitos, guiones bajos, puntos y guiones (hasta 64 caracteres). No se pueden usar ``__proto__``, ``constructor`` ni ``prototype``.
+- Un valor tiene como máximo 1000 caracteres y no contiene caracteres de control.
+- Se pueden guardar como máximo 100 ajustes. Si una clave aparece en varias líneas, prevalece la última.
+- Una línea que incumpla estas reglas, o más de 100 ajustes, se rechaza al guardar. Si guarda con el campo vacío, se eliminan los ajustes.
+- Un cambio surte efecto sin reiniciar |Fess|.
+
+.. warning::
+
+   Los valores son visibles para todos los usuarios de la interfaz de búsqueda. No introduzca secretos como contraseñas. Cuando "Requiere inicio de sesión" está habilitado, no se pasa nada a los usuarios que no han iniciado sesión.
+
+Rastreador
+----------
+
+|image1|
+
+Comprobar fecha de última modificación
+:::::::::::::::::::::::::::::::::::::::
+
+Habilite esto para realizar rastreo diferencial.
+
+Para las URL HTTP/HTTPS, cuando el ``Last-Modified`` de la respuesta HEAD no permite decidir (no hay
+fecha de modificación en el índice, la respuesta HEAD no tiene ``Last-Modified`` o el HEAD devuelve un
+estado distinto de 200/404/410), el GET se envía como GET condicional con ``If-None-Match`` (el ``ETag``
+indexado) y/o ``If-Modified-Since``. Una página que responde ``304 Not Modified`` se trata como una
+página sin cambios y no se vuelve a obtener. Para obtener todo de nuevo, por ejemplo tras cambiar la
+configuración de rastreo, desactive esta opción durante un rastreo.
+
+Cuando una página HTTP/HTTPS cuyo documento está en el índice responde ``404`` o ``410`` a la solicitud HEAD o al GET, el documento se elimina del índice y la URL no se registra como URL de fallo. Un ``404`` o ``410`` de una URL que no tiene documento en el índice se sigue registrando como URL de fallo. Con esta opción desactivada, un ``404`` o ``410`` no elimina el documento.
+
+Una página cuyo ``Last-Modified`` de la respuesta HEAD es igual o anterior a la fecha de última modificación registrada en el índice se considera sin cambios y no se vuelve a obtener. Si el servidor ha devuelto alguna vez un ``Last-Modified`` más reciente que la fecha real de modificación (por ejemplo, la hora de la respuesta), ese valor queda registrado en el índice y, a partir de entonces, no se detectan las modificaciones cuyo ``Last-Modified`` siga siendo igual o anterior a ese valor. La fecha de caducidad de un documento considerado sin cambios se prolonga en cada rastreo. Por ello, mientras se siga rastreando, el documento no se vuelve a obtener aunque venza el plazo determinado por «Eliminar documentos anteriores». Para que se refleje el cambio, elimine el documento del índice y vuelva a rastrear, o desactive esta opción durante un rastreo.
+
+Configuración de rastreadores simultáneos
+::::::::::::::::::::::::::::::::::::::::::
+
+Especifique el número de configuraciones de rastreo que se ejecutarán simultáneamente.
+
+Agente de usuario
+:::::::::::::::::
+
+Especifica el nombre del agente de usuario utilizado por el rastreador.
+
+Eliminar documentos anteriores
+:::::::::::::::::::::::::::::::
+
+Especifique el período de validez de los documentos en días. Un documento registrado o actualizado por un rastreo caduca esa cantidad de días después del inicio del rastreo, y la validez de un documento que vuelve a encontrarse en el siguiente rastreo se prolonga. El trabajo Doc Purger del programador de tareas (se ejecuta cada minuto de forma predeterminada) elimina del índice los documentos caducados.
+
+El valor predeterminado es ``3`` y los valores permitidos van de ``-1`` a ``1000``. Con ``-1`` no se establece caducidad en los documentos registrados o actualizados por rastreos posteriores (una caducidad ya establecida no se prolonga).
+
+Tipos de error a ignorar
+:::::::::::::::::::::::::
+
+Las URL con fallas que excedan el umbral se excluyen del rastreo, pero los nombres de excepción especificados aquí seguirán siendo objeto de rastreo incluso si exceden el umbral de URL con fallas.
+
+Umbral de recuento de fallos
+::::::::::::::::::::::::::::
+
+Si un documento objeto de rastreo se registra en las URL con fallas más veces que el número especificado aquí, se excluirá del próximo rastreo.
+
+Registro
+--------
+
+|image2|
+
+Registro de búsqueda
+::::::::::::::::::::
+
+Especifique si desea habilitar el registro de búsquedas.
+
+Registro de usuario
+:::::::::::::::::::
+
+Especifique si desea habilitar el registro de usuarios.
+
+Registro de favoritos
+:::::::::::::::::::::
+
+Especifique si desea habilitar el registro de favoritos.
+
+Eliminar registros de búsqueda anteriores
+::::::::::::::::::::::::::::::::::::::::::
+
+Elimina los registros de búsqueda anteriores al número de días especificado. El valor predeterminado es ``-1``; con ``-1`` los registros no se eliminan y se conservan indefinidamente.
+Los registros de clics, de favoritos y de chat también se eliminan con este mismo número de días.
+
+Eliminar registros de trabajos anteriores
+::::::::::::::::::::::::::::::::::::::::::
+
+Elimina los registros de trabajo anteriores al número de días especificado. El valor predeterminado es ``-1``; con ``-1`` no se eliminan.
+
+Eliminar registros de usuarios anteriores
+::::::::::::::::::::::::::::::::::::::::::
+
+Elimina los registros de usuario anteriores al número de días especificado. El valor predeterminado es ``-1``; con ``-1`` no se eliminan.
+
+Nombre del bot para eliminar registros
+:::::::::::::::::::::::::::::::::::::::
+
+Especifique los nombres de bots que se excluirán de los registros de búsqueda.
+
+Nivel de registro
+:::::::::::::::::
+
+Especifique el nivel de registro para fess.log.
+
+Sugerir
+-------
+
+|image3|
+
+Sugerir por término de búsqueda
+::::::::::::::::::::::::::::::::
+
+Especifique si desea generar candidatos de sugerencia a partir de los registros de búsqueda.
+
+Sugerir por documentos
+::::::::::::::::::::::
+
+Especifique si desea generar candidatos de sugerencia a partir de los documentos indexados.
+
+Eliminar información de sugerencias anterior
+:::::::::::::::::::::::::::::::::::::::::::::
+
+Elimina los datos de sugerencias anteriores al número de días especificado.
+
+LDAP
+----
+
+|image4|
+
+URL de LDAP
+:::::::::::
+
+Especifique la URL del servidor LDAP.
+
+DN base
+:::::::
+
+Especifique el nombre distinguido base para iniciar sesión en la pantalla de búsqueda.
+
+DN de enlace
+::::::::::::
+
+Especifique el DN de enlace del administrador.
+
+Contraseña
+::::::::::
+
+Especifique la contraseña del DN de enlace.
+
+DN de usuario
+:::::::::::::
+
+Especifique el nombre distinguido del usuario.
+
+Filtro de cuenta
+::::::::::::::::
+
+Especifique el Common Name o uid del usuario.
+
+Filtro de grupo
+:::::::::::::::
+
+Especifique las condiciones de filtro para los grupos que desea obtener.
+
+Atributo memberOf
+:::::::::::::::::
+
+Especifique el nombre del atributo memberOf disponible en el servidor LDAP.
+Para Active Directory, es memberOf.
+Para otros servidores LDAP, puede ser isMemberOf.
+
+Autenticación de seguridad
+::::::::::::::::::::::::::
+
+Especifica el método de autenticación de seguridad LDAP (ej.: simple).
+
+Fábrica de contexto inicial
+::::::::::::::::::::::::::::
+
+Especifica la clase de fábrica de contexto inicial LDAP (ej.: com.sun.jndi.ldap.LdapCtxFactory).
+
+OpenID Connect
+--------------
+
+|image5|
+
+ID de cliente
+:::::::::::::
+
+Especifica el ID de cliente del proveedor de OpenID Connect.
+
+Secreto de cliente
+::::::::::::::::::
+
+Especifica el secreto de cliente del proveedor de OpenID Connect.
+
+URL del servidor de autorización
+:::::::::::::::::::::::::::::::::
+
+Especifica la URL del servidor de autorización para OpenID Connect.
+
+URL del servidor de tokens
+::::::::::::::::::::::::::
+
+Especifica la URL del servidor de tokens para OpenID Connect.
+
+URL de redirección
+::::::::::::::::::
+
+Especifica la URL de redirección para OpenID Connect.
+
+Alcance
+:::::::
+
+Especifica el alcance para OpenID Connect.
+
+URL base
+::::::::
+
+Especifica la URL base para OpenID Connect.
+
+Grupos por defecto
+::::::::::::::::::
+
+Especifica los grupos por defecto que se asignarán a los usuarios durante la autenticación OpenID Connect.
+
+Roles por defecto
+:::::::::::::::::
+
+Especifica los roles por defecto que se asignarán a los usuarios durante la autenticación OpenID Connect.
+
+SAML
+----
+
+|image6|
+
+ID de entidad del IdP
+:::::::::::::::::::::
+
+Especifica el ID de entidad del IdP (Identity Provider).
+
+URL SSO del IdP
+:::::::::::::::
+
+Especifica la URL del servicio de inicio de sesión único del IdP.
+
+URL SLO del IdP
+:::::::::::::::
+
+Especifica la URL del servicio de cierre de sesión único del IdP.
+
+Certificado X.509 del IdP
+:::::::::::::::::::::::::
+
+Especifica el certificado de clave pública X.509 para la verificación de firma de aserción SAML del IdP.
+Especifique solo el contenido codificado en Base64 sin las líneas ``-----BEGIN CERTIFICATE-----`` y ``-----END CERTIFICATE-----``.
+
+URL base del SP
+:::::::::::::::
+
+Especifica la URL base del proveedor de servicios SAML.
+
+ID de entidad del SP
+::::::::::::::::::::
+
+Especifica el ID de entidad del SP (Service Provider).
+Se configura automáticamente cuando se establece la ``URL base del SP``.
+
+URL ACS del SP
+::::::::::::::
+
+Especifica la URL del Assertion Consumer Service (ACS) que recibe las aserciones SAML.
+Se configura automáticamente cuando se establece la ``URL base del SP``.
+
+URL SLO del SP
+::::::::::::::
+
+Especifica la URL del servicio de cierre de sesión único del SP.
+Se configura automáticamente cuando se establece la ``URL base del SP``.
+
+Formato NameID del SP
+:::::::::::::::::::::
+
+Especifica el formato NameID utilizado en las aserciones SAML.
+
+Nombre de atributo de grupo
+::::::::::::::::::::::::::::
+
+Especifica el nombre del atributo para obtener grupos de la respuesta SAML.
+
+Nombre de atributo de rol
+:::::::::::::::::::::::::
+
+Especifica el nombre del atributo para obtener roles de la respuesta SAML.
+
+Grupos por defecto
+::::::::::::::::::
+
+Especifica los grupos por defecto que se asignarán a los usuarios durante la autenticación SAML.
+
+Roles por defecto
+:::::::::::::::::
+
+Especifica los roles por defecto que se asignarán a los usuarios durante la autenticación SAML.
+
+SPNEGO
+------
+
+|image7|
+
+.. note::
+   La configuración de SPNEGO se comparte a nivel de proceso dentro de la biblioteca subyacente, por lo que es necesario reiniciar |Fess| para aplicar los cambios.
+
+Configuración Krb5
+:::::::::::::::::::
+
+Especifica la ruta al archivo de configuración de Kerberos 5.
+
+Configuración de inicio de sesión
+::::::::::::::::::::::::::::::::::
+
+Especifica la ruta al archivo de configuración de inicio de sesión JAAS (Java Authentication and Authorization Service).
+
+Módulo de cliente de inicio de sesión
+::::::::::::::::::::::::::::::::::::::
+
+Especifica el nombre del módulo de inicio de sesión del cliente JAAS.
+
+Módulo de servidor de inicio de sesión
+:::::::::::::::::::::::::::::::::::::::
+
+Especifica el nombre del módulo de inicio de sesión del servidor JAAS.
+
+Nombre de usuario de preautenticación
+::::::::::::::::::::::::::::::::::::::
+
+Especifica el nombre de usuario para la preautenticación SPNEGO.
+Si el nombre de usuario y la contraseña se dejan vacíos, se habilita el inicio de sesión del servidor basado en keytab.
+
+Contraseña de preautenticación
+:::::::::::::::::::::::::::::::
+
+Especifica la contraseña para la preautenticación SPNEGO.
+
+Permitir autenticación básica
+:::::::::::::::::::::::::::::
+
+Especifique si desea permitir la autenticación básica como alternativa.
+
+Permitir autenticación básica no segura
+::::::::::::::::::::::::::::::::::::::::
+
+Especifique si desea permitir la autenticación básica a través de conexiones no seguras (HTTP).
+Esto está deshabilitado de forma predeterminada para evitar que las credenciales se envíen en texto claro (la autenticación básica sigue estando disponible en las conexiones HTTPS).
+
+Solicitud NTLM
+:::::::::::::::
+
+Especifique si desea habilitar la solicitud NTLM.
+
+Permitir localhost
+::::::::::::::::::
+
+Especifique si desea permitir el acceso desde localhost.
+Esto está deshabilitado de forma predeterminada por motivos de seguridad, ya que si se habilita, las solicitudes desde el mismo host se autentican como el usuario del sistema operativo del servidor sin verificación Kerberos.
+
+Permitir delegación
+:::::::::::::::::::
+
+Especifique si desea permitir la delegación Kerberos.
+
+Dominios de autenticación permitidos
+::::::::::::::::::::::::::::::::::::
+
+Especifica los dominios (realms) Kerberos que se aceptan además del dominio del servidor, separados por comas.
+Para más detalles, consulte :doc:`../config/sso-spnego`.
+
+Nivel de registrador
+::::::::::::::::::::
+
+Especifica el nivel de salida de registro para la autenticación SPNEGO como valor numérico de 0 a 7.
+Si se deja vacío o se establece un valor no numérico, el nivel de registro se detecta automáticamente.
+
+Entra ID
+--------
+
+|image8|
+
+Inquilino (ID o dominio)
+::::::::::::::::::::::::
+
+Especifica el ID de inquilino o dominio para Microsoft Entra ID.
+
+Autoridad
+:::::::::
+
+Especifica la URL de autoridad para Microsoft Entra ID.
+
+ID de cliente
+:::::::::::::
+
+Especifica el ID de aplicación (cliente) para Microsoft Entra ID.
+
+Secreto de cliente
+::::::::::::::::::
+
+Especifica el secreto de cliente para Microsoft Entra ID.
+
+URL de respuesta
+::::::::::::::::
+
+Especifica la URL de respuesta (redirección) para Microsoft Entra ID.
+
+Modo de respuesta
+:::::::::::::::::
+
+Especifica cómo se devuelve la respuesta de autorización: ``query`` o ``form_post``. El valor predeterminado es ``query``.
+Para conocer las condiciones en las que funciona ``form_post``, consulte :doc:`../config/sso-entraid`.
+
+TTL de estado
+:::::::::::::
+
+Especifica el tiempo de vida (TTL) del estado de autenticación.
+
+Campos de permisos
+::::::::::::::::::
+
+Especifica los campos para obtener información de permisos de Entra ID.
+
+Grupos por defecto
+::::::::::::::::::
+
+Especifica los grupos por defecto que se asignarán a los usuarios durante la autenticación Entra ID.
+
+Roles por defecto
+:::::::::::::::::
+
+Especifica los roles por defecto que se asignarán a los usuarios durante la autenticación Entra ID.
+
+Usar servicio de dominio
+::::::::::::::::::::::::
+
+Especifique si desea utilizar el servicio de dominio de Entra ID.
+
+Aviso
+-----
+
+|image9|
+
+.. note::
+
+   Los avisos aceptan HTML. Cuando un tema de búsqueda muestra un aviso, solo se conservan las etiquetas y los atributos de una lista de permitidos: se eliminan los elementos ``<script>`` y ``<style>``, ``<iframe>``, los atributos de controladores de eventos como ``onclick`` y los enlaces ``javascript:``, y cualquier otra etiqueta fuera de la lista, como ``<form>``, pierde su marcado pero conserva su texto. Dado que el HTML se muestra a todos los visitantes de la página, permita editar estos campos únicamente a administradores de confianza.
+
+.. note::
+
+   El aviso de la página de inicio de sesión se muestra en el cuadro de diálogo de inicio de sesión del tema y se filtra de la misma manera. La página de inicio de sesión estándar de la consola de administración (``/login/``) no lo muestra.
+
+Página de inicio de sesión
+:::::::::::::::::::::::::::
+
+Describa el mensaje que se mostrará en la pantalla de inicio de sesión.
+
+Página superior de búsqueda
+:::::::::::::::::::::::::::
+
+Describa el mensaje que se mostrará en la pantalla principal de búsqueda.
+
+Página de búsqueda avanzada
+::::::::::::::::::::::::::::
+
+Describa el mensaje que se mostrará en la pantalla de búsqueda avanzada.
+
+Notificación
+------------
+
+|image10|
+
+Correo de notificación
+::::::::::::::::::::::
+
+Especifique las direcciones de correo electrónico que recibirán notificaciones al completarse el rastreo.
+Se pueden especificar varias direcciones separadas por comas. Se requiere un servidor de correo para su uso.
+
+El ``Status`` del correo de notificación indica si el procesamiento del rastreo o el registro en el índice falló con una excepción. El hecho de que no se pudiera obtener una URL concreta no se refleja en ``Status`` (aunque fallen todas las URL, es ``ok``) y se registra en las URL de fallo. Verifique los fallos de obtención en [Información del sistema > URL de fallo] de la pantalla de administración.
+
+Slack Webhook URLs
+:::::::::::::::::
+
+Especifica la URL del webhook para las notificaciones de Slack.
+
+Google Chat Webhook URLs
+:::::::::::::::::::::::
+
+Especifica la URL del webhook para las notificaciones de Google Chat.
+
+Notificación de registro
+::::::::::::::::::::::::
+
+Especifica si se habilita la función de notificación de registro que captura automáticamente eventos de registro de nivel ERROR y WARN y envía notificaciones.
+Para más detalles, consulte :doc:`Configuración de notificaciones de registro <../config/admin-log-notification>`.
+
+Nivel de notificación de registro
+:::::::::::::::::::::::::::::::::
+
+Especifica el nivel de registro para las notificaciones de registro.
+Los eventos de registro en el nivel seleccionado y superiores serán notificados.
+
+- **ERROR**: Solo notificar errores (predeterminado)
+- **WARN**: Notificar advertencias y superiores
+- **INFO**: Notificar información y superiores
+- **DEBUG**: Notificar depuración y superiores
+- **TRACE**: Notificar todos los registros
+
+Almacenamiento
+--------------
+
+|image11|
+
+Después de configurar cada elemento, aparecerá un menú [Sistema > Almacenamiento] en el menú izquierdo.
+Para la gestión de archivos, consulte :doc:`Almacenamiento <../admin/storage-guide>`.
+
+Tipo
+::::
+
+Especifique el tipo de almacenamiento.
+Cuando se selecciona "Automático", el tipo de almacenamiento se determina automáticamente a partir del punto final.
+
+- **Automático**: Detección automática desde el punto final
+- **S3**: Amazon S3 (requiere el plugin ``fess-storage-s3``)
+- **GCS**: Google Cloud Storage (requiere el plugin ``fess-storage-gcs``)
+
+Cubo
+::::
+
+Especifique el nombre del cubo a gestionar.
+
+Punto final
+:::::::::::
+
+Especifique la URL del punto final del servidor de almacenamiento.
+
+- S3: Utiliza el punto final predeterminado de AWS si está vacío
+- GCS: Utiliza el punto final predeterminado de Google Cloud si está vacío
+- MinIO, etc.: La URL del punto final del servidor MinIO
+
+Clave de acceso
+:::::::::::::::
+
+Especifique la clave de acceso para S3 o almacenamiento compatible con S3.
+
+Clave secreta
+:::::::::::::
+
+Especifique la clave secreta para S3 o almacenamiento compatible con S3.
+
+Región
+::::::
+
+Especifique la región de S3 (ej.: ap-northeast-1).
+
+ID de proyecto
+::::::::::::::
+
+Especifique el ID del proyecto de Google Cloud para GCS.
+
+Ruta de credenciales
+::::::::::::::::::::
+
+Especifique la ruta al archivo JSON de credenciales de la cuenta de servicio para GCS.
+
+Ejemplo
+=======
+
+Ejemplo de configuración LDAP
+------------------------------
+
+.. tabularcolumns:: |p{4cm}|p{4cm}|p{4cm}|
+.. list-table:: Configuración de LDAP/Active Directory
+   :header-rows: 1
+
+   * - Nombre
+     - Valor (LDAP)
+     - Valor (Active Directory)
+   * - URL de LDAP
+     - ldap://SERVERNAME:389
+     - ldap://SERVERNAME:389
+   * - DN base
+     - cn=Directory Manager
+     - dc=fess,dc=codelibs,dc=org
+   * - DN de enlace
+     - uid=%s,ou=People,dc=fess,dc=codelibs,dc=org
+     - manager@fess.codelibs.org
+   * - DN de usuario
+     - uid=%s,ou=People,dc=fess,dc=codelibs,dc=org
+     - %s@fess.codelibs.org
+   * - Filtro de cuenta
+     - cn=%s o uid=%s
+     - (&(objectClass=user)(sAMAccountName=%s))
+   * - Filtro de grupo
+     -
+     - (member:1.2.840.113556.1.4.1941:=%s)
+   * - memberOf
+     - isMemberOf
+     - memberOf
+
+
+.. |image0| image:: ../../../resources/images/es/15.11/admin/general-1.png
+.. |image1| image:: ../../../resources/images/es/15.11/admin/general-2.png
+.. |image2| image:: ../../../resources/images/es/15.11/admin/general-3.png
+.. |image3| image:: ../../../resources/images/es/15.11/admin/general-4.png
+.. |image4| image:: ../../../resources/images/es/15.11/admin/general-5.png
+.. |image5| image:: ../../../resources/images/es/15.11/admin/general-6.png
+.. |image6| image:: ../../../resources/images/es/15.11/admin/general-7.png
+.. |image7| image:: ../../../resources/images/es/15.11/admin/general-8.png
+.. |image8| image:: ../../../resources/images/es/15.11/admin/general-9.png
+.. |image9| image:: ../../../resources/images/es/15.11/admin/general-10.png
+.. |image10| image:: ../../../resources/images/es/15.11/admin/general-11.png
+.. |image11| image:: ../../../resources/images/es/15.11/admin/general-12.png
+.. pdf            :height: 940 px
