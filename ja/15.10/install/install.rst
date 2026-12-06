@@ -169,7 +169,7 @@ OpenSearch
 
 .. note::
 
-   ``analysis-nori`` と ``analysis-smartcn`` は OpenSearch の公式プラグインで、 ``opensearch-analysis-fess`` が韓国語・中国語の言語別解析に使います。これらがないと、 ``opensearch-analysis-fess`` の韓国語と中国語のトークナイザーは語を出力せず（空のトークナイザーを返します）、韓国語・中国語の言語別解析で語が得られません。日本語は影響を受けません。 |Fess| の Docker 版が使う OpenSearch のイメージ（ ``ghcr.io/codelibs/fess-opensearch`` ）は、公開済みの 3.10.1 にはこの 2 つが含まれておらず、次のリリースのイメージから含まれます。公開済みのイメージと Docker 以外の環境（ZIP 版、RPM / DEB 版）では、OpenSearch のディレクトリで ``bin/opensearch-plugin install analysis-nori`` と ``bin/opensearch-plugin install analysis-smartcn`` を実行して導入してください。 ``bin/fess-setup install opensearch`` が導入するプラグインは、 |Fess| 用の 4 つだけです。
+   ``analysis-nori`` と ``analysis-smartcn`` は OpenSearch の公式プラグインで、 ``opensearch-analysis-fess`` が韓国語・中国語の言語別解析に使います。これらがないと、 ``opensearch-analysis-fess`` の韓国語と中国語のトークナイザーは語を出力せず（空のトークナイザーを返します）、韓国語・中国語の言語別解析で語が得られません。日本語は影響を受けません。 |Fess| の Docker 版が使う OpenSearch のイメージ（ ``ghcr.io/codelibs/fess-opensearch`` ）は、3.10.1 以降にこの 2 つが含まれています。Docker 以外の環境（ZIP 版、RPM / DEB 版）と、3.10.1 より前のイメージでは、OpenSearch のディレクトリで ``bin/opensearch-plugin install analysis-nori`` と ``bin/opensearch-plugin install analysis-smartcn`` を実行して導入してください。 ``bin/fess-setup install opensearch`` が導入するプラグインは、 |Fess| 用の 4 つだけです。
 
 .. important::
 
