@@ -79,7 +79,7 @@ La rama predeterminada se actualiza para la siguiente versión en desarrollo, as
 
     $ git clone https://github.com/codelibs/fess-ds-example.git
     $ cd fess-ds-example
-    $ git checkout TODO-FESS-DS-EXAMPLE-15.10.0-COMMIT
+    $ git checkout 0f595fde5b82ac2ad1688ffa6081fcca0f1771b3
 
 pom.xml
 -------
@@ -370,7 +370,7 @@ El registro se hace en ``src/main/resources/fess_ingest++.xml``.
 Tiene la misma forma que ``fess_ds++.xml``: un componente llamado ``exampleIngester`` con ``<postConstruct name="register">``.
 ``Ingester.register()`` añade el propio Ingester a ``IngestFactory``.
 
-La obtención de la plantilla, la compilación, la instalación y el reinicio siguen los mismos pasos que para el almacén de datos (el commit para 15.10 es ``TODO-FESS-INGEST-EXAMPLE-15.10.0-COMMIT`` y el jar es ``fess-ingest-example-15.10.0-SNAPSHOT.jar``).
+La obtención de la plantilla, la compilación, la instalación y el reinicio siguen los mismos pasos que para el almacén de datos (el commit para 15.10 es ``8b9380899d1d53e3a17a5747bb2399880762c92f`` y el jar es ``fess-ingest-example-15.10.0-SNAPSHOT.jar``).
 En su propio plugin, haga que el artifactId empiece por ``fess-ingest-``.
 
 Tenga en cuenta lo siguiente al implementarlo.

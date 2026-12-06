@@ -79,7 +79,7 @@ The default branch is updated for the next development version, so to build for 
 
     $ git clone https://github.com/codelibs/fess-ds-example.git
     $ cd fess-ds-example
-    $ git checkout TODO-FESS-DS-EXAMPLE-15.10.0-COMMIT
+    $ git checkout 0f595fde5b82ac2ad1688ffa6081fcca0f1771b3
 
 pom.xml
 -------
@@ -370,7 +370,7 @@ Registration is done in ``src/main/resources/fess_ingest++.xml``.
 It has the same form as ``fess_ds++.xml``: a component named ``exampleIngester`` with ``<postConstruct name="register">``.
 ``Ingester.register()`` adds the Ingester itself to ``IngestFactory``.
 
-Getting the template, building, installing and restarting follow the same steps as for the data store (the commit for 15.10 is ``TODO-FESS-INGEST-EXAMPLE-15.10.0-COMMIT`` and the jar is ``fess-ingest-example-15.10.0-SNAPSHOT.jar``).
+Getting the template, building, installing and restarting follow the same steps as for the data store (the commit for 15.10 is ``8b9380899d1d53e3a17a5747bb2399880762c92f`` and the jar is ``fess-ingest-example-15.10.0-SNAPSHOT.jar``).
 For your own plugin, start the artifactId with ``fess-ingest-``.
 
 Keep the following points in mind when implementing it.

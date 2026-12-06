@@ -79,7 +79,7 @@ Fess 根据 jar 文件名的开头部分（前缀）判断插件的种类（``Pl
 
     $ git clone https://github.com/codelibs/fess-ds-example.git
     $ cd fess-ds-example
-    $ git checkout TODO-FESS-DS-EXAMPLE-15.10.0-COMMIT
+    $ git checkout 0f595fde5b82ac2ad1688ffa6081fcca0f1771b3
 
 pom.xml
 -------
@@ -370,7 +370,7 @@ Fess 读取 jar 中的 ``fess_ds++.xml``\ ，将 ``class`` 属性中所写类的
 其内容与 ``fess_ds++.xml`` 形式相同，为名为 ``exampleIngester`` 的组件加上 ``<postConstruct name="register">``\ 。
 ``Ingester.register()`` 会将自身添加到 ``IngestFactory`` 中。
 
-模板的获取、构建、安装和重启与数据存储的步骤相同（15.10 用的提交为 ``TODO-FESS-INGEST-EXAMPLE-15.10.0-COMMIT``\ ，jar 为 ``fess-ingest-example-15.10.0-SNAPSHOT.jar``\ ）。
+模板的获取、构建、安装和重启与数据存储的步骤相同（15.10 用的提交为 ``8b9380899d1d53e3a17a5747bb2399880762c92f``\ ，jar 为 ``fess-ingest-example-15.10.0-SNAPSHOT.jar``\ ）。
 自己的插件中，artifactId 要以 ``fess-ingest-`` 开头。
 
 实现时请注意以下几点。

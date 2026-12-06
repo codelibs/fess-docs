@@ -79,7 +79,7 @@ JSP를 교체하는 ``fess-theme-*`` JAR 테마 플러그인은 15.9에서 삭�
 
     $ git clone https://github.com/codelibs/fess-ds-example.git
     $ cd fess-ds-example
-    $ git checkout TODO-FESS-DS-EXAMPLE-15.10.0-COMMIT
+    $ git checkout 0f595fde5b82ac2ad1688ffa6081fcca0f1771b3
 
 pom.xml
 -------
@@ -370,7 +370,7 @@ Ingester는 데이터 저장소, 웹, 파일 시스템 중 어떤 크롤링에�
 내용은 ``fess_ds++.xml``\ 과 같은 형태로, ``exampleIngester``\ 라는 이름의 컴포넌트에 ``<postConstruct name="register">``\ 를 붙입니다.
 ``Ingester.register()``\ 가 ``IngestFactory``\ 에 자기 자신을 추가합니다.
 
-템플릿 가져오기, 빌드, 설치, 재시작은 데이터 저장소와 같은 절차입니다(15.10용 커밋은 ``TODO-FESS-INGEST-EXAMPLE-15.10.0-COMMIT``\ , jar는 ``fess-ingest-example-15.10.0-SNAPSHOT.jar``\ ).
+템플릿 가져오기, 빌드, 설치, 재시작은 데이터 저장소와 같은 절차입니다(15.10용 커밋은 ``8b9380899d1d53e3a17a5747bb2399880762c92f``\ , jar는 ``fess-ingest-example-15.10.0-SNAPSHOT.jar``\ ).
 자신의 플러그인에서는 artifactId를 ``fess-ingest-``\ 로 시작합니다.
 
 구현할 때는 다음 사항에 주의하십시오.

@@ -79,7 +79,7 @@ Der Standard-Branch wird auf die nächste Entwicklungsversion aktualisiert; um f
 
     $ git clone https://github.com/codelibs/fess-ds-example.git
     $ cd fess-ds-example
-    $ git checkout TODO-FESS-DS-EXAMPLE-15.10.0-COMMIT
+    $ git checkout 0f595fde5b82ac2ad1688ffa6081fcca0f1771b3
 
 pom.xml
 -------
@@ -370,7 +370,7 @@ Die Registrierung erfolgt in ``src/main/resources/fess_ingest++.xml``.
 Der Aufbau entspricht ``fess_ds++.xml``: eine Komponente namens ``exampleIngester`` mit ``<postConstruct name="register">``.
 ``Ingester.register()`` fügt den Ingester selbst zu ``IngestFactory`` hinzu.
 
-Vorlage beschaffen, bauen, installieren und neu starten funktionieren wie beim Datenspeicher (der Commit für 15.10 ist ``TODO-FESS-INGEST-EXAMPLE-15.10.0-COMMIT``, das jar heißt ``fess-ingest-example-15.10.0-SNAPSHOT.jar``).
+Vorlage beschaffen, bauen, installieren und neu starten funktionieren wie beim Datenspeicher (der Commit für 15.10 ist ``8b9380899d1d53e3a17a5747bb2399880762c92f``, das jar heißt ``fess-ingest-example-15.10.0-SNAPSHOT.jar``).
 Bei Ihrem eigenen Plugin beginnt die artifactId mit ``fess-ingest-``.
 
 Beachten Sie bei der Implementierung folgende Punkte.

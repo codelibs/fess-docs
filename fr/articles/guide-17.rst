@@ -79,7 +79,7 @@ La branche par défaut est mise à jour pour la version de développement suivan
 
     $ git clone https://github.com/codelibs/fess-ds-example.git
     $ cd fess-ds-example
-    $ git checkout TODO-FESS-DS-EXAMPLE-15.10.0-COMMIT
+    $ git checkout 0f595fde5b82ac2ad1688ffa6081fcca0f1771b3
 
 pom.xml
 -------
@@ -370,7 +370,7 @@ L'enregistrement se fait dans ``src/main/resources/fess_ingest++.xml``.
 Sa forme est la même que celle de ``fess_ds++.xml`` : un composant nommé ``exampleIngester`` avec ``<postConstruct name="register">``.
 ``Ingester.register()`` ajoute l'Ingester lui-même à ``IngestFactory``.
 
-La récupération du modèle, la construction, l'installation et le redémarrage suivent les mêmes étapes que pour le magasin de données (le commit pour 15.10 est ``TODO-FESS-INGEST-EXAMPLE-15.10.0-COMMIT`` et le jar est ``fess-ingest-example-15.10.0-SNAPSHOT.jar``).
+La récupération du modèle, la construction, l'installation et le redémarrage suivent les mêmes étapes que pour le magasin de données (le commit pour 15.10 est ``8b9380899d1d53e3a17a5747bb2399880762c92f`` et le jar est ``fess-ingest-example-15.10.0-SNAPSHOT.jar``).
 Pour votre propre plugin, commencez l'artifactId par ``fess-ingest-``.
 
 Tenez compte des points suivants lors de l'implémentation.
