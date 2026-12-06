@@ -54,7 +54,7 @@ Gesamtarchitektur
                         ↓
     ┌─────────────────────────────────────────────────┐
     │               Datenspeicher                      │
-    │              OpenSearch 3.5.0                   │
+    │              OpenSearch 3.10.1                  │
     └─────────────────────────────────────────────────┘
 
 Beschreibung der Schichten
@@ -99,7 +99,7 @@ Dies ist die Zugriffsschicht auf OpenSearch mit DBFlute.
 Datenspeicherschicht
 ~~~~~~~~~~~~
 
-Verwendet OpenSearch 3.5.0 als Suchmaschine.
+Verwendet OpenSearch 3.10.1 als Suchmaschine.
 
 Projektstruktur
 ==============

@@ -43,7 +43,7 @@ For example, to allow users belonging to the developer group to view search resu
 
 .. warning::
 
-   An access token with the ``{role}admin-api`` permission (stored as ``Radmin-api``) can use every Admin API endpoint; see :doc:`../api/admin/api-admin-overview`. A user with the ``admin-accesstoken`` role can issue such a token, and a user with ``admin-accesstoken-view`` can display the token values, so treat both roles as equivalent to the administrator role and grant them only to trusted operators.
+   An access token with the ``{role}admin-api`` permission (stored as ``Radmin-api``) can use every Admin API endpoint; see :doc:`../api/admin/api-admin-overview`. A user with the ``admin-accesstoken`` role can issue such a token and display its value, so treat this role as equivalent to the administrator role and grant it only to trusted operators. A user who has only ``admin-accesstoken-view`` can open the list and the details of the access tokens, but the token values are not shown.
 
 Parameter Name
 ::::::::::::::

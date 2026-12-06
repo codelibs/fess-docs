@@ -55,7 +55,7 @@ Arquitectura General
                         ↓
     ┌─────────────────────────────────────────────────┐
     │               Almacén de Datos                   │
-    │              OpenSearch 3.5.0                   │
+    │              OpenSearch 3.10.1                  │
     └─────────────────────────────────────────────────┘
 
 Descripción de Capas
@@ -100,7 +100,7 @@ Esta es la capa de acceso a OpenSearch usando DBFlute.
 Capa de Almacén de Datos
 ~~~~~~~~~~~~
 
-Usa OpenSearch 3.5.0 como motor de búsqueda.
+Usa OpenSearch 3.10.1 como motor de búsqueda.
 
 Estructura del Proyecto
 ==============

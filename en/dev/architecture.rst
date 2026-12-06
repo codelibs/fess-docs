@@ -54,7 +54,7 @@ Overall Architecture
                         ↓
     ┌─────────────────────────────────────────────────┐
     │               Data Store                        │
-    │              OpenSearch 3.5.0                   │
+    │              OpenSearch 3.10.1                  │
     └─────────────────────────────────────────────────┘
 
 Layer Descriptions
@@ -99,7 +99,7 @@ Access layer to OpenSearch using DBFlute.
 Data Store Layer
 ~~~~~~~~~~~~
 
-Uses OpenSearch 3.5.0 as the search engine.
+Uses OpenSearch 3.10.1 as the search engine.
 
 Project Structure
 ==============

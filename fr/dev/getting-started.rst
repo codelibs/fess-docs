@@ -36,7 +36,7 @@ Cette documentation cible les versions suivantes :
 
 - **Fess** : 15.3.0
 - **Java** : 21 ou supérieur
-- **OpenSearch** : 3.3.0
+- **OpenSearch** : 3.10.1
 - **Maven** : 3.x
 
 Principales technologies et frameworks
@@ -93,7 +93,7 @@ OpenSearch
 `OpenSearch <https://opensearch.org/>`__ est
 le moteur de recherche et d'analyse distribué utilisé comme moteur de recherche de |Fess|.
 
-**Version prise en charge** : OpenSearch 3.3.0
+**Version prise en charge** : OpenSearch 3.10.1
 
 **Plugins requis :**
 

@@ -43,7 +43,7 @@ Um beispielsweise Suchergebnisse für Benutzer anzuzeigen, die zur Gruppe „dev
 
 .. warning::
 
-   Ein Zugriffstoken mit der Berechtigung ``{role}admin-api`` (gespeichert als ``Radmin-api``) kann jeden Endpunkt der Admin API nutzen; siehe :doc:`../api/admin/api-admin-overview`. Ein Benutzer mit der Rolle ``admin-accesstoken`` kann ein solches Zugriffstoken ausstellen, und ein Benutzer mit ``admin-accesstoken-view`` kann die Werte der Zugriffstoken anzeigen. Behandeln Sie daher beide Rollen wie die Administratorrolle und gewähren Sie sie nur vertrauenswürdigen Betreibern.
+   Ein Zugriffstoken mit der Berechtigung ``{role}admin-api`` (gespeichert als ``Radmin-api``) kann jeden Endpunkt der Admin API nutzen; siehe :doc:`../api/admin/api-admin-overview`. Ein Benutzer mit der Rolle ``admin-accesstoken`` kann ein solches Zugriffstoken ausstellen und seinen Wert anzeigen. Behandeln Sie diese Rolle daher wie die Administratorrolle und gewähren Sie sie nur vertrauenswürdigen Betreibern. Ein Benutzer, der nur ``admin-accesstoken-view`` besitzt, kann die Liste und die Details der Zugriffstoken öffnen, die Werte der Zugriffstoken werden ihm jedoch nicht angezeigt.
 
 Parametername
 :::::::::::::

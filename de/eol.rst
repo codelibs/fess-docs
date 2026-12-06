@@ -32,22 +32,22 @@ Die folgende Tabelle zeigt den empfohlenen Upgrade-Pfad von Ihrer aktuellen Vers
    * - Aktuelle Version
      - Empfohlener Pfad
      - Hinweise
-   * - 15.x auf 15.5
+   * - 15.x auf 15.10
      - Direktes Upgrade möglich
-     - Siehe `Upgrade-Anleitung <15.5/install/upgrade.html>`__
-   * - 14.x auf 15.5
+     - Siehe `Upgrade-Anleitung <15.10/install/upgrade.html>`__
+   * - 14.x auf 15.10
      - Direktes Upgrade möglich
      - Achten Sie auf Änderungen an Konfigurationsdateien
-   * - 13.x auf 15.5
+   * - 13.x auf 15.10
      - Über 14.x empfohlen
-     - Upgrade in dieser Reihenfolge: 13.x auf 14.19 auf 15.5
-   * - 12.x oder älter auf 15.5
+     - Upgrade in dieser Reihenfolge: 13.x auf 14.19 auf 15.10
+   * - 12.x oder älter auf 15.10
      - Stufenweises Upgrade erforderlich
      - Führen Sie das Upgrade jeweils 1-2 Hauptversionen durch
 
 .. note::
 
-   Für detaillierte Upgrade-Verfahren siehe die `Upgrade-Anleitung <15.5/install/upgrade.html>`__.
+   Für detaillierte Upgrade-Verfahren siehe die `Upgrade-Anleitung <15.10/install/upgrade.html>`__.
    Für große Umgebungen oder komplexe Konfigurationen empfehlen wir die Beratung durch den `kommerziellen Support <support-services.html>`__.
 
 Migrationsressourcen
@@ -55,10 +55,10 @@ Migrationsressourcen
 
 Nützliche Dokumente für das Upgrade:
 
-- `Upgrade-Anleitung <15.5/install/upgrade.html>`__ - Detaillierte Schritte vom Backup bis zum Abschluss des Upgrades
+- `Upgrade-Anleitung <15.10/install/upgrade.html>`__ - Detaillierte Schritte vom Backup bis zum Abschluss des Upgrades
 - `Release-Notes <https://github.com/codelibs/fess/releases>`__ - Änderungen und Hinweise für jede Version
-- `Fehlerbehebung <15.5/install/troubleshooting.html>`__ - Häufige Probleme und Lösungen
-- `Docker-Upgrade <15.5/install/install-docker.html>`__ - Upgrade in Docker-Umgebungen
+- `Fehlerbehebung <15.10/install/troubleshooting.html>`__ - Häufige Probleme und Lösungen
+- `Docker-Upgrade <15.10/install/install-docker.html>`__ - Upgrade in Docker-Umgebungen
 
 Wartungstabelle
 ===============
@@ -276,7 +276,7 @@ F: Wie lange dauert ein Upgrade?
 
 A: Es hängt vom Umfang Ihrer Umgebung ab, aber in der Regel 2 bis 4 Stunden.
 Für große Umgebungen oder komplexe Konfigurationen empfehlen wir, zuerst in einer Staging-Umgebung zu testen.
-Siehe die `Upgrade-Anleitung <15.5/install/upgrade.html>`__ für Details.
+Siehe die `Upgrade-Anleitung <15.10/install/upgrade.html>`__ für Details.
 
 F: Was soll ich tun, wenn ich ein Problem mit einer nicht mehr unterstützten Version habe?
 -------------------------------------------------------------------------------------------
@@ -301,4 +301,4 @@ F: Erfordert ein Upgrade in einer Docker-Umgebung besondere Schritte?
 ----------------------------------------------------------------------
 
 A: Sie müssen Docker-Volumes sichern und die neuen Docker-Compose-Dateien herunterladen.
-Siehe die `Docker-Installationsanleitung <15.5/install/install-docker.html>`__ für Details.
+Siehe die `Docker-Installationsanleitung <15.10/install/install-docker.html>`__ für Details.

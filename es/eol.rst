@@ -32,22 +32,22 @@ La siguiente tabla muestra la ruta de actualización recomendada desde su versi�
    * - Versión actual
      - Ruta recomendada
      - Notas
-   * - 15.x a 15.5
+   * - 15.x a 15.10
      - Actualizacion directa posible
-     - Consulte la `Guía de actualizacion <15.5/install/upgrade.html>`__
-   * - 14.x a 15.5
+     - Consulte la `Guía de actualizacion <15.10/install/upgrade.html>`__
+   * - 14.x a 15.10
      - Actualizacion directa posible
      - Preste atención a los cambios en los archivos de configuración
-   * - 13.x a 15.5
+   * - 13.x a 15.10
      - Se recomienda pasar por 14.x
-     - Actualice en orden: 13.x a 14.19, luego a 15.5
-   * - 12.x o anterior a 15.5
+     - Actualice en orden: 13.x a 14.19, luego a 15.10
+   * - 12.x o anterior a 15.10
      - Se requiere actualizacion por etapas
      - Actualice de 1 a 2 versiones principales a la vez
 
 .. note::
 
-   Para procedimientos detallados de actualizacion, consulte la `Guía de actualizacion <15.5/install/upgrade.html>`__.
+   Para procedimientos detallados de actualizacion, consulte la `Guía de actualizacion <15.10/install/upgrade.html>`__.
    Para entornos a gran escala o configuraciones complejas, recomendamos consultar el `soporte comercial <support-services.html>`__.
 
 Recursos de migración
@@ -55,10 +55,10 @@ Recursos de migración
 
 Documentos útiles para la actualización:
 
-- `Guía de actualización <15.5/install/upgrade.html>`__ - Pasos detallados desde la copia de seguridad hasta la finalización de la actualización
+- `Guía de actualización <15.10/install/upgrade.html>`__ - Pasos detallados desde la copia de seguridad hasta la finalización de la actualización
 - `Notas de la versión <https://github.com/codelibs/fess/releases>`__ - Cambios y notas para cada versión
-- `Solución de problemas <15.5/install/troubleshooting.html>`__ - Problemas comunes y soluciones
-- `Actualización con Docker <15.5/install/install-docker.html>`__ - Actualización en entornos Docker
+- `Solución de problemas <15.10/install/troubleshooting.html>`__ - Problemas comunes y soluciones
+- `Actualización con Docker <15.10/install/install-docker.html>`__ - Actualización en entornos Docker
 
 Tabla de Mantenimiento
 ======================
@@ -276,7 +276,7 @@ P: ¿Cuánto tiempo tarda una actualización?
 
 R: Depende de la escala de su entorno, pero generalmente de 2 a 4 horas.
 Para entornos a gran escala o configuraciones complejas, recomendamos probar primero en un entorno de staging.
-Consulte la `Guía de actualización <15.5/install/upgrade.html>`__ para más detalles.
+Consulte la `Guía de actualización <15.10/install/upgrade.html>`__ para más detalles.
 
 P: ¿Qué debo hacer si encuentro un problema con una versión en fin de vida?
 ---------------------------------------------------------------------------
@@ -301,4 +301,4 @@ P: ¿La actualización en un entorno Docker requiere pasos especiales?
 ---------------------------------------------------------------------
 
 R: Necesitará respaldar los volúmenes de Docker y obtener los nuevos archivos de Docker Compose.
-Consulte la `Guía de instalación con Docker <15.5/install/install-docker.html>`__ para más detalles.
+Consulte la `Guía de instalación con Docker <15.10/install/install-docker.html>`__ para más detalles.

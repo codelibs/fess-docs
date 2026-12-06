@@ -43,7 +43,7 @@ Par exemple, pour qu'un utilisateur appartenant au groupe developer affiche les 
 
 .. warning::
 
-   Un jeton d'accès disposant de la permission ``{role}admin-api`` (stockée sous la forme ``Radmin-api``) peut utiliser tous les points de terminaison de l'API Admin ; voir :doc:`../api/admin/api-admin-overview`. Un utilisateur disposant du rôle ``admin-accesstoken`` peut émettre un tel jeton, et un utilisateur disposant de ``admin-accesstoken-view`` peut afficher les valeurs des jetons ; traitez donc ces deux rôles comme équivalents au rôle administrateur et accordez-les uniquement à des opérateurs de confiance.
+   Un jeton d'accès disposant de la permission ``{role}admin-api`` (stockée sous la forme ``Radmin-api``) peut utiliser tous les points de terminaison de l'API Admin ; voir :doc:`../api/admin/api-admin-overview`. Un utilisateur disposant du rôle ``admin-accesstoken`` peut émettre un tel jeton et afficher sa valeur ; traitez donc ce rôle comme équivalent au rôle administrateur et accordez-le uniquement à des opérateurs de confiance. Un utilisateur qui ne possède que ``admin-accesstoken-view`` peut ouvrir la liste et les détails des jetons d'accès, mais les valeurs des jetons ne lui sont pas affichées.
 
 Nom du paramètre
 ::::::::::::::::

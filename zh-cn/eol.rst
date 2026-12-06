@@ -32,22 +32,22 @@ CodeLibs Project 强烈建议迁移到支持的发布版本。
    * - 当前版本
      - 推荐路径
      - 备注
-   * - 15.x 到 15.5
+   * - 15.x 到 15.10
      - 可直接升级
-     - 请参阅 `升级指南 <15.5/install/upgrade.html>`__
-   * - 14.x 到 15.5
+     - 请参阅 `升级指南 <15.10/install/upgrade.html>`__
+   * - 14.x 到 15.10
      - 可直接升级
      - 请注意配置文件的变更
-   * - 13.x 到 15.5
+   * - 13.x 到 15.10
      - 建议经由 14.x
-     - 按顺序升级：13.x 到 14.19，再到 15.5
-   * - 12.x 或更早版本到 15.5
+     - 按顺序升级：13.x 到 14.19，再到 15.10
+   * - 12.x 或更早版本到 15.10
      - 需要分阶段升级
      - 每次升级 1-2 个主要版本
 
 .. note::
 
-   详细的升级步骤请参阅 `升级指南 <15.5/install/upgrade.html>`__\ 。
+   详细的升级步骤请参阅 `升级指南 <15.10/install/upgrade.html>`__\ 。
    对于大规模环境或复杂配置，建议咨询 `商业支持 <support-services.html>`__\ 。
 
 迁移资源
@@ -55,10 +55,10 @@ CodeLibs Project 强烈建议迁移到支持的发布版本。
 
 升级时的有用文档：
 
-- `升级指南 <15.5/install/upgrade.html>`__ - 从备份到升级完成的详细步骤
+- `升级指南 <15.10/install/upgrade.html>`__ - 从备份到升级完成的详细步骤
 - `发布说明 <https://github.com/codelibs/fess/releases>`__ - 各版本的变更和注意事项
-- `故障排除 <15.5/install/troubleshooting.html>`__ - 常见问题及解决方案
-- `Docker 升级 <15.5/install/install-docker.html>`__ - Docker 环境下的升级
+- `故障排除 <15.10/install/troubleshooting.html>`__ - 常见问题及解决方案
+- `Docker 升级 <15.10/install/install-docker.html>`__ - Docker 环境下的升级
 
 维护表
 ==============
@@ -276,7 +276,7 @@ Q: 升级需要多长时间？
 
 A: 根据环境规模而定，通常需要 2 到 4 小时。
 对于大规模环境或复杂配置，建议先在预发布环境中进行测试。
-详情请参阅 `升级指南 <15.5/install/upgrade.html>`__\ 。
+详情请参阅 `升级指南 <15.10/install/upgrade.html>`__\ 。
 
 Q: 如果在已终止支持的版本中遇到问题该怎么办？
 --------------------------------------------------------------------------
@@ -301,4 +301,4 @@ Q: Docker 环境下的升级需要特殊步骤吗？
 -----------------------------------------------------------------
 
 A: 需要备份 Docker 卷并获取新的 Docker Compose 文件。
-详情请参阅 `Docker 安装指南 <15.5/install/install-docker.html>`__\ 。
+详情请参阅 `Docker 安装指南 <15.10/install/install-docker.html>`__\ 。

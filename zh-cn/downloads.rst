@@ -33,10 +33,10 @@ Docker 镜像请参考以下内容。
      - `OpenSearch 3.9.0 <https://opensearch.org/versions/opensearch-3-9-0.html>`_
    * - `Fess 15.8.0 <https://github.com/codelibs/fess/releases/tag/fess-15.8.0>`_
      - `21 <https://adoptium.net/temurin/releases?version=21>`_
-     - `OpenSearch 3.8.0 <https://opensearch.org/versions/opensearch-3-8-0.html>`_
+     - `OpenSearch 3.8.0 <https://github.com/opensearch-project/OpenSearch/releases/tag/3.8.0>`_
    * - `Fess 15.7.0 <https://github.com/codelibs/fess/releases/tag/fess-15.7.0>`_
      - `21 <https://adoptium.net/temurin/releases?version=21>`_
-     - `OpenSearch 3.7.0 <https://opensearch.org/versions/opensearch-3-7-0.html>`_
+     - `OpenSearch 3.7.0 <https://github.com/opensearch-project/OpenSearch/releases/tag/3.7.0>`_
    * - `Fess 15.6.1 <https://github.com/codelibs/fess/releases/tag/fess-15.6.1>`_
      - `21 <https://adoptium.net/temurin/releases?version=21>`_
      - `OpenSearch 3.6.0 <https://opensearch.org/versions/opensearch-3-6-0.html>`_
@@ -137,11 +137,11 @@ Docker 镜像请参考以下内容。
    * - `Fess 14.1.1 <https://github.com/codelibs/fess/releases/tag/fess-14.1.1>`_
      - `17 <https://adoptium.net/temurin/releases?version=17>`_
      - | `Elasticsearch 8.1.3 <https://www.elastic.co/jp/downloads/past-releases/elasticsearch-8-1-3>`_
-       | `OpenSearch 1.3.1 <https://opensearch.org/versions/opensearch-1-3-1.html>`_
+       | `OpenSearch 1.3.1 <https://github.com/opensearch-project/OpenSearch/releases/tag/1.3.1>`_
    * - `Fess 14.0.1 <https://github.com/codelibs/fess/releases/tag/fess-14.0.1>`_
      - `17 <https://adoptium.net/temurin/releases?version=17>`_
      - | `Elasticsearch 8.0.0 <https://www.elastic.co/jp/downloads/past-releases/elasticsearch-8-0-0>`_
-       | `OpenSearch 1.2.4 <https://opensearch.org/versions/opensearch-1-2-4.html>`_
+       | `OpenSearch 1.2.4 <https://github.com/opensearch-project/OpenSearch/releases/tag/1.2.4>`_
 
 13.x
 ----
