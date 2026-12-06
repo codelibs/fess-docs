@@ -70,7 +70,7 @@ Docker는 Fess를 가장 빠르고 안정적으로 실행하는 방법을 제공
     docker compose -f compose.yaml -f compose-opensearch3.yaml down
 
 고급 Docker 설정(커스텀 설정, 외부 OpenSearch, Kubernetes)에 대해서는
-:doc:`Docker 설치 가이드 <15.9/install/install-docker>` 를 참조하세요.
+:doc:`Docker 설치 가이드 <15.10/install/install-docker>` 를 참조하세요.
 
 ----
 
@@ -98,7 +98,7 @@ OpenSearch는 미리 설치할 필요가 없습니다. Step 2에서 설치합니
 
    OpenSearch는 Linux와 Windows용 공식 빌드만 공개하고 있습니다. macOS에서는
    ``fess-setup install opensearch`` 가 오류로 종료되므로 Docker(방법 1)를 이용하거나,
-   Homebrew로 OpenSearch를 설치하는 방법은 :doc:`15.9/install/install-linux` 를 참조하세요.
+   Homebrew로 OpenSearch를 설치하는 방법은 :doc:`15.10/install/install-linux` 를 참조하세요.
 
 Step 1: 다운로드 및 압축 해제
 -----------------------------
@@ -133,9 +133,9 @@ Fess에 필요한 플러그인 4개를 설치하며, Fess에 필요한 설정을
 
    이 명령은 ``plugins.security.disabled: true`` 를 설정하므로 OpenSearch는 인증 없이 요청을 받아들입니다.
    기본적으로 루프백 주소에서만 수신하지만 네트워크에 공개하지 마세요.
-   프로덕션 환경의 설정은 :doc:`15.9/install/security` 를 참조하세요.
+   프로덕션 환경의 설정은 :doc:`15.10/install/security` 를 참조하세요.
 
-모든 명령(Node.js 및 플러그인 설치, ``check``)에 대해서는 :doc:`15.9/install/fess-setup` 를 참조하세요.
+모든 명령(Node.js 및 플러그인 설치, ``check``)에 대해서는 :doc:`15.10/install/fess-setup` 를 참조하세요.
 
 Step 3: OpenSearch와 Fess 시작
 ------------------------------
@@ -221,7 +221,7 @@ http://localhost:8080/ 에 접속하여 검색어를 입력하면 검색 결과�
 
 - :doc:`문서 목록 <documentation>` - 종합 참조 가이드
 - :doc:`설치 가이드 <setup>` - 프로덕션 배포 옵션
-- :doc:`관리 가이드 <15.9/admin/index>` - 설정 및 관리
-- :doc:`API 참조 <15.9/api/index>` - 검색을 애플리케이션에 통합
+- :doc:`관리 가이드 <15.10/admin/index>` - 설정 및 관리
+- :doc:`API 참조 <15.10/api/index>` - 검색을 애플리케이션에 통합
 - `디스커션 포럼 <https://discuss.codelibs.org/c/fessja/>`__ - 질문 및 정보 공유
 - `GitHub Issues <https://github.com/codelibs/fess/issues>`__ - 버그 보고, 기능 요청

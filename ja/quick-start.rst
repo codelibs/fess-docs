@@ -69,7 +69,7 @@ Docker と Docker Compose がインストールされている場合、以下の
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down
 
-より詳細な Docker 環境の設定については、:doc:`Docker インストールガイド <15.9/install/install-docker>` を参照してください。
+より詳細な Docker 環境の設定については、:doc:`Docker インストールガイド <15.10/install/install-docker>` を参照してください。
 
 ----
 
@@ -95,7 +95,7 @@ OpenSearch を事前にインストールする必要はありません。ステ
 
    OpenSearch の公式ビルドが提供されているのは Linux と Windows のみです。macOS では
    ``fess-setup install opensearch`` はエラーで終了します。Docker（方法 1）を使用するか、
-   Homebrew で OpenSearch をインストールする方法は :doc:`15.9/install/install-linux` を参照してください。
+   Homebrew で OpenSearch をインストールする方法は :doc:`15.10/install/install-linux` を参照してください。
 
 ステップ 1: ダウンロードと展開
 ------------------------------
@@ -129,9 +129,9 @@ Fess に必要な 4 つのプラグインをインストールして、Fess に�
 
    このコマンドは ``plugins.security.disabled: true`` を設定するため、OpenSearch は認証なしでリクエストを受け付けます。
    デフォルトではループバックアドレスのみで待ち受けます。ネットワークに公開しないでください。
-   本番環境向けの設定は :doc:`15.9/install/security` を参照してください。
+   本番環境向けの設定は :doc:`15.10/install/security` を参照してください。
 
-すべてのコマンド（Node.js やプラグインのインストール、``check`` など）については、:doc:`15.9/install/fess-setup` を参照してください。
+すべてのコマンド（Node.js やプラグインのインストール、``check`` など）については、:doc:`15.10/install/fess-setup` を参照してください。
 
 ステップ 3: OpenSearch と Fess の起動
 -------------------------------------

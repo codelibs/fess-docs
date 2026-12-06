@@ -5,6 +5,9 @@ Fess ニュース一覧
 ニュース一覧
 ============
 
+2026-12-06
+    `Fess 15.10.0 リリース <https://github.com/codelibs/fess/releases/tag/fess-15.10.0>`__
+
 2026-10-15
     `Fess 15.9.0 リリース <https://github.com/codelibs/fess/releases/tag/fess-15.9.0>`__
 

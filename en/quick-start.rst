@@ -70,7 +70,7 @@ Wait a couple of minutes for the services to initialize, then open your browser:
     docker compose -f compose.yaml -f compose-opensearch3.yaml down
 
 For advanced Docker configuration (custom settings, external OpenSearch, Kubernetes),
-see the :doc:`Docker Installation Guide <15.9/install/install-docker>`.
+see the :doc:`Docker Installation Guide <15.10/install/install-docker>`.
 
 ----
 
@@ -98,7 +98,7 @@ OpenSearch does not need to be installed in advance: Step 2 installs it.
 
    OpenSearch publishes official builds for Linux and Windows only. On macOS,
    ``fess-setup install opensearch`` exits with an error; use Docker (Method 1), or see
-   :doc:`15.9/install/install-linux` for installing OpenSearch with Homebrew.
+   :doc:`15.10/install/install-linux` for installing OpenSearch with Homebrew.
 
 Step 1: Download and Extract
 ----------------------------
@@ -133,9 +133,9 @@ needs to be edited as long as OpenSearch runs on the same host.
 
    The command sets ``plugins.security.disabled: true``, so OpenSearch accepts requests without
    authentication. It listens only on the loopback address by default; do not expose it to a
-   network. See :doc:`15.9/install/security` for production settings.
+   network. See :doc:`15.10/install/security` for production settings.
 
-For all commands (installing Node.js and plugins, ``check``), see :doc:`15.9/install/fess-setup`.
+For all commands (installing Node.js and plugins, ``check``), see :doc:`15.10/install/fess-setup`.
 
 Step 3: Start OpenSearch and Fess
 ---------------------------------
@@ -221,7 +221,7 @@ What's Next?
 
 - :doc:`Full Documentation <documentation>` - Complete reference guide
 - :doc:`Installation Guide <setup>` - Production deployment options
-- :doc:`Admin Guide <15.9/admin/index>` - Configuration and management
-- :doc:`API Reference <15.9/api/index>` - Integrate search into your applications
+- :doc:`Admin Guide <15.10/admin/index>` - Configuration and management
+- :doc:`API Reference <15.10/api/index>` - Integrate search into your applications
 - `Discussion Forum <https://discuss.codelibs.org/c/fessen/>`__ - Ask questions, share tips
 - `GitHub Issues <https://github.com/codelibs/fess/issues>`__ - Report bugs, request features

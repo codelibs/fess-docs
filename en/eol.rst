@@ -83,9 +83,12 @@ Currently Supported Versions
    * - Fess
      - EOL Date
      - Status
+   * - 15.10.x
+     - 2028-06-01
+     - 🟢 Latest (Recommended)
    * - 15.9.x
      - 2028-04-01
-     - 🟢 Latest (Recommended)
+     - 🟢 Supported
    * - 15.8.x
      - 2028-02-01
      - 🟢 Supported

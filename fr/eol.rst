@@ -83,9 +83,12 @@ Versions actuellement prises en charge
    * - Fess
      - Date EOL
      - Statut
+   * - 15.10.x
+     - 2028-06-01
+     - 🟢 Dernière version (recommandée)
    * - 15.9.x
      - 2028-04-01
-     - 🟢 Dernière version (recommandée)
+     - 🟢 Prise en charge
    * - 15.8.x
      - 2028-02-01
      - 🟢 Prise en charge

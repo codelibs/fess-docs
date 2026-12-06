@@ -50,7 +50,7 @@ Fess est fourni sous licence Apache et peut être utilisé gratuitement (logicie
 Téléchargement
 ============
 
-- :doc:`Fess 15.9.0 <downloads>` (packages zip/rpm/deb)
+- :doc:`Fess 15.10.0 <downloads>` (packages zip/rpm/deb)
 
 Caractéristiques
 ====
@@ -110,6 +110,9 @@ Caractéristiques
 Actualités
 ========
 
+2026-12-06
+    `Version Fess 15.10.0 <https://github.com/codelibs/fess/releases/tag/fess-15.10.0>`__
+
 2026-10-15
     `Version Fess 15.9.0 <https://github.com/codelibs/fess/releases/tag/fess-15.9.0>`__
 
@@ -121,9 +124,6 @@ Actualités
 
 2026-04-18
     `Version Fess 15.6.0 <https://github.com/codelibs/fess/releases/tag/fess-15.6.0>`__
-
-2026-02-14
-    `Version Fess 15.5.0 <https://github.com/codelibs/fess/releases/tag/fess-15.5.0>`__
 
 Pour les anciennes actualités, veuillez consulter :doc:`ici <news>`.
 

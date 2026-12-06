@@ -49,7 +49,7 @@ Fess は Apache ライセンスで提供され、無料 (フリーソフト) で
 ダウンロード
 ============
 
-- :doc:`Fess 15.9.0 <downloads>` (zip/rpm/debパッケージ)
+- :doc:`Fess 15.10.0 <downloads>` (zip/rpm/debパッケージ)
 
 特徴
 ====
@@ -111,6 +111,9 @@ Fess は Apache ライセンスで提供され、無料 (フリーソフト) で
 ニュース
 ========
 
+2026-12-06
+    `Fess 15.10.0 リリース <https://github.com/codelibs/fess/releases/tag/fess-15.10.0>`__
+
 2026-10-15
     `Fess 15.9.0 リリース <https://github.com/codelibs/fess/releases/tag/fess-15.9.0>`__
 
@@ -122,9 +125,6 @@ Fess は Apache ライセンスで提供され、無料 (フリーソフト) で
 
 2026-04-18
     `Fess 15.6.0 リリース <https://github.com/codelibs/fess/releases/tag/fess-15.6.0>`__
-
-2026-02-14
-    `Fess 15.5.0 リリース <https://github.com/codelibs/fess/releases/tag/fess-15.5.0>`__
 
 過去のニュースは :doc:`こちら <news>` をご覧ください。
 
