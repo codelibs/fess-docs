@@ -70,7 +70,7 @@ Attendez quelques minutes que les services s'initialisent, puis accédez à :
 
     docker compose -f compose.yaml -f compose-opensearch3.yaml down
 
-Pour plus de détails sur le déploiement Docker, consultez le :doc:`Guide d'installation Docker <15.9/install/install-docker>`.
+Pour plus de détails sur le déploiement Docker, consultez le :doc:`Guide d'installation Docker <15.10/install/install-docker>`.
 
 ----
 
@@ -95,7 +95,7 @@ Il n'est pas nécessaire d'installer OpenSearch au préalable : l'étape 2 s'en 
 
    OpenSearch ne publie de versions officielles que pour Linux et Windows. Sur macOS,
    ``fess-setup install opensearch`` se termine par une erreur ; utilisez Docker (méthode 1), ou consultez
-   :doc:`15.9/install/install-linux` pour installer OpenSearch avec Homebrew.
+   :doc:`15.10/install/install-linux` pour installer OpenSearch avec Homebrew.
 
 Étape 1 : Téléchargement et extraction
 --------------------------------------
@@ -130,9 +130,9 @@ tant qu'OpenSearch s'exécute sur le même hôte.
 
    La commande définit ``plugins.security.disabled: true`` ; OpenSearch accepte donc les requêtes sans
    authentification. Par défaut, il n'écoute que sur l'adresse de bouclage (loopback) ; ne l'exposez pas
-   sur un réseau. Consultez :doc:`15.9/install/security` pour les paramètres de production.
+   sur un réseau. Consultez :doc:`15.10/install/security` pour les paramètres de production.
 
-Pour l'ensemble des commandes (installation de Node.js et des plugins, ``check``), consultez :doc:`15.9/install/fess-setup`.
+Pour l'ensemble des commandes (installation de Node.js et des plugins, ``check``), consultez :doc:`15.10/install/fess-setup`.
 
 Étape 3 : Démarrage d'OpenSearch et de Fess
 -------------------------------------------

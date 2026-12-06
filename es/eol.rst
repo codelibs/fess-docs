@@ -83,9 +83,12 @@ Versiones actualmente soportadas
    * - Fess
      - Fecha de EOL
      - Estado
+   * - 15.10.x
+     - 2028-06-01
+     - 🟢 Ultima (Recomendada)
    * - 15.9.x
      - 2028-04-01
-     - 🟢 Ultima (Recomendada)
+     - 🟢 Con soporte
    * - 15.8.x
      - 2028-02-01
      - 🟢 Con soporte

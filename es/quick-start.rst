@@ -70,7 +70,7 @@ Espere un par de minutos para que los servicios se inicialicen, luego abra su na
     docker compose -f compose.yaml -f compose-opensearch3.yaml down
 
 Para configuracion avanzada de Docker (ajustes personalizados, OpenSearch externo, Kubernetes),
-consulte la :doc:`Guia de instalacion con Docker <15.9/install/install-docker>`.
+consulte la :doc:`Guia de instalacion con Docker <15.10/install/install-docker>`.
 
 ----
 
@@ -98,7 +98,7 @@ No es necesario instalar OpenSearch de antemano: el Paso 2 lo instala.
 
    OpenSearch publica compilaciones oficiales solo para Linux y Windows. En macOS,
    ``fess-setup install opensearch`` termina con un error; utilice Docker (Método 1) o consulte
-   :doc:`15.9/install/install-linux` para instalar OpenSearch con Homebrew.
+   :doc:`15.10/install/install-linux` para instalar OpenSearch con Homebrew.
 
 Paso 1: Descargar y extraer
 ---------------------------
@@ -133,9 +133,9 @@ editar ningún archivo de configuración mientras OpenSearch se ejecute en el mi
 
    El comando establece ``plugins.security.disabled: true``, por lo que OpenSearch acepta solicitudes sin
    autenticación. De forma predeterminada solo escucha en la dirección de loopback; no lo exponga a
-   una red. Consulte :doc:`15.9/install/security` para la configuración de producción.
+   una red. Consulte :doc:`15.10/install/security` para la configuración de producción.
 
-Para ver todos los comandos (instalación de Node.js y plugins, ``check``), consulte :doc:`15.9/install/fess-setup`.
+Para ver todos los comandos (instalación de Node.js y plugins, ``check``), consulte :doc:`15.10/install/fess-setup`.
 
 Paso 3: Iniciar OpenSearch y Fess
 ---------------------------------
@@ -221,7 +221,7 @@ Para saber mas
 
 - :doc:`Documentacion completa <documentation>` - Guia de referencia completa
 - :doc:`Guia de instalacion <setup>` - Opciones de implementacion en produccion
-- :doc:`Guia de administracion <15.9/admin/index>` - Configuracion y gestion
-- :doc:`Referencia de API <15.9/api/index>` - Integre la busqueda en sus aplicaciones
+- :doc:`Guia de administracion <15.10/admin/index>` - Configuracion y gestion
+- :doc:`Referencia de API <15.10/api/index>` - Integre la busqueda en sus aplicaciones
 - `Foro de discusion <https://discuss.codelibs.org/c/fessen/>`__ - Haga preguntas, comparta consejos
 - `GitHub Issues <https://github.com/codelibs/fess/issues>`__ - Reporte errores, solicite funciones

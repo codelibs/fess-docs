@@ -5,6 +5,9 @@ Fess News
 News
 ====
 
+2026-12-XX
+    `Fess 15.10.0 Released <https://github.com/codelibs/fess/releases/tag/fess-15.10.0>`__
+
 2026-10-15
     `Fess 15.9.0 Released <https://github.com/codelibs/fess/releases/tag/fess-15.9.0>`__
 

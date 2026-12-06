@@ -5,6 +5,20 @@
 |Fess| の過去バージョンのインストール、検索、管理、API、設定に関するドキュメントを\
 バージョンごとに掲載したアーカイブです。参照したいバージョンを以下から選んでください。
 
+15.9
+~~~~
+
+.. toctree::
+
+   15.9/install/index
+   15.9/user/index
+   15.9/api/index
+   15.9/admin/index
+   15.9/config/index
+   JavaDocs <https://fess.codelibs.org/15.9/apidocs/index.html>
+   XRef <https://fess.codelibs.org/15.9/xref/index.html>
+   I/F Doc <https://fess.codelibs.org/15.9/lastadoc-fess.html>
+
 15.8
 ~~~~
 

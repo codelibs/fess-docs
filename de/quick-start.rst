@@ -70,7 +70,7 @@ Warten Sie einige Minuten, bis die Dienste initialisiert sind, und öffnen Sie d
     docker compose -f compose.yaml -f compose-opensearch3.yaml down
 
 Für erweiterte Docker-Konfiguration (benutzerdefinierte Einstellungen, externes OpenSearch, Kubernetes)
-siehe die :doc:`Docker-Installationsanleitung <15.9/install/install-docker>`.
+siehe die :doc:`Docker-Installationsanleitung <15.10/install/install-docker>`.
 
 ----
 
@@ -98,7 +98,7 @@ OpenSearch muss nicht vorab installiert werden: Schritt 2 installiert es.
 
    OpenSearch veröffentlicht offizielle Builds nur für Linux und Windows. Unter macOS
    endet ``fess-setup install opensearch`` mit einem Fehler; verwenden Sie Docker (Methode 1) oder lesen Sie
-   :doc:`15.9/install/install-linux` zur Installation von OpenSearch mit Homebrew.
+   :doc:`15.10/install/install-linux` zur Installation von OpenSearch mit Homebrew.
 
 Schritt 1: Herunterladen und Entpacken
 --------------------------------------
@@ -133,9 +133,9 @@ bearbeitet werden muss, solange OpenSearch auf demselben Host läuft.
 
    Der Befehl setzt ``plugins.security.disabled: true``, sodass OpenSearch Anfragen ohne
    Authentifizierung akzeptiert. Standardmäßig lauscht es nur auf der Loopback-Adresse; setzen Sie es keinem
-   Netzwerk aus. Einstellungen für die Produktion finden Sie unter :doc:`15.9/install/security`.
+   Netzwerk aus. Einstellungen für die Produktion finden Sie unter :doc:`15.10/install/security`.
 
-Alle Befehle (Installation von Node.js und Plugins, ``check``) finden Sie unter :doc:`15.9/install/fess-setup`.
+Alle Befehle (Installation von Node.js und Plugins, ``check``) finden Sie unter :doc:`15.10/install/fess-setup`.
 
 Schritt 3: OpenSearch und Fess starten
 --------------------------------------
@@ -221,7 +221,7 @@ Was kommt als Nächstes?
 
 - :doc:`Vollständige Dokumentation <documentation>` - Umfassendes Referenzhandbuch
 - :doc:`Installationsanleitung <setup>` - Optionen für Produktionsbereitstellung
-- :doc:`Admin-Handbuch <15.9/admin/index>` - Konfiguration und Verwaltung
-- :doc:`API-Referenz <15.9/api/index>` - Integration der Suche in Ihre Anwendungen
+- :doc:`Admin-Handbuch <15.10/admin/index>` - Konfiguration und Verwaltung
+- :doc:`API-Referenz <15.10/api/index>` - Integration der Suche in Ihre Anwendungen
 - `Diskussionsforum <https://discuss.codelibs.org/c/fessen/>`__ - Fragen stellen, Tipps teilen
 - `GitHub Issues <https://github.com/codelibs/fess/issues>`__ - Fehler melden, Features anfordern

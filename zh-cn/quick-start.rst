@@ -68,7 +68,7 @@ Docker 提供了最快、最可靠的 Fess 运行方式。所有依赖都已打�
     docker compose -f compose.yaml -f compose-opensearch3.yaml down
 
 关于高级 Docker 配置（自定义设置、外部 OpenSearch、Kubernetes），
-请参阅 :doc:`Docker 安装指南 <15.9/install/install-docker>`。
+请参阅 :doc:`Docker 安装指南 <15.10/install/install-docker>`。
 
 ----
 
@@ -94,7 +94,7 @@ Fess 不内置搜索引擎，ZIP 包中附带的 ``fess-setup`` 命令会下载 
 
    OpenSearch 仅为 Linux 和 Windows 提供官方构建。在 macOS 上，
    ``fess-setup install opensearch`` 会以错误退出；请使用 Docker（方法 1），或参阅
-   :doc:`15.9/install/install-linux` 了解使用 Homebrew 安装 OpenSearch 的方法。
+   :doc:`15.10/install/install-linux` 了解使用 Homebrew 安装 OpenSearch 的方法。
 
 步骤 1：下载并解压
 ------------------
@@ -129,9 +129,9 @@ Fess 不内置搜索引擎，ZIP 包中附带的 ``fess-setup`` 命令会下载 
 
    该命令会设置 ``plugins.security.disabled: true``，因此 OpenSearch 无需认证即可接受请求。
    默认情况下它仅监听回环地址；请勿将其暴露到网络中。
-   有关生产环境的设置，请参阅 :doc:`15.9/install/security`。
+   有关生产环境的设置，请参阅 :doc:`15.10/install/security`。
 
-有关所有命令（安装 Node.js 和插件、``check``），请参阅 :doc:`15.9/install/fess-setup`。
+有关所有命令（安装 Node.js 和插件、``check``），请参阅 :doc:`15.10/install/fess-setup`。
 
 步骤 3：启动 OpenSearch 和 Fess
 -------------------------------
