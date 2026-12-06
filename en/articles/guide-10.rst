@@ -8,7 +8,7 @@ Introduction
 Once Fess is open to everyone in the organization, operators tend to run into situations like these:
 learning that search is down only when users start asking about it, not noticing for days that the nightly crawl has been failing, or rebuilding a server only to find that the settings did not come back.
 
-This article explains how to prepare for these situations using the mechanisms built into Fess 15.9.
+This article explains how to prepare for these situations using the mechanisms built into Fess 15.10.
 
 - Check the state of Fess and OpenSearch from an external monitoring tool with ``/api/v2/health`` and ``/api/admin/stats``
 - Send notifications about crawl completion, OpenSearch status changes, and error logs to email, Slack, or Google Chat
@@ -52,7 +52,7 @@ Your monitoring tool should base its check on this status code.
 With ``curl``, adding ``-f`` makes the exit code non-zero on a 503.
 If OpenSearch stops responding without its process going down, this API waits for OpenSearch's response for up to ``index.health.timeout`` (default ``10m``).
 On the monitoring side, set a timeout, such as ``--max-time 10`` in the example above, and treat a timeout as a failure as well.
-Note that ``/api/v1/health``, which earlier versions of this article introduced, is not available in a standard 15.9 setup (``/api/v1`` is provided only when the ``fess-webapp-v1-api`` plugin is installed).
+Note that ``/api/v1/health``, which earlier versions of this article introduced, is not available in a standard 15.10 setup (``/api/v1`` is provided only when the ``fess-webapp-v1-api`` plugin is installed).
 
 In Docker, ``fess01`` uses this API through two mechanisms.
 
@@ -72,7 +72,7 @@ The admin API requires an access token.
 
 1. Open [System] > [Access Token] and click [Create New]
 2. Enter the purpose in "Name" (e.g. ``monitoring``) and ``{role}admin-api`` in "Permissions", then click [Create]
-3. Open the token you created from the list and note the value of "Token"
+3. Open the token you created from the list. The "Token" field is masked, so note the value with the copy button (or the show button)
 
 .. warning::
 
@@ -337,14 +337,14 @@ The same process can also be written with ``fessctl`` (see :doc:`guide-16`).
 Keeping a Record of app.cipher.key
 ----------------------------------
 
-Fess 15.9 encrypts passwords for web authentication and file authentication, as well as passwords and secrets stored in the parameters of crawl configurations and data store configurations, using ``app.cipher.key`` in ``fess_config.properties``.
+Fess 15.10 encrypts passwords for web authentication and file authentication, as well as passwords and secrets stored in the parameters of crawl configurations and data store configurations, using ``app.cipher.key`` in ``fess_config.properties``.
 They remain encrypted in ``*.bulk`` files as well.
 When restoring to another server, the same ``app.cipher.key`` must be set there.
 With a different key, the values cannot be decrypted: ``CipherFailureException`` is logged in ``fess-crawler.log``, and crawls that use those credentials fail.
 
 ``fess_config.properties`` is located in ``app/WEB-INF/classes/`` for the ZIP package and in ``/etc/fess/`` for the RPM/DEB packages.
 If you have changed the value, treat this file as confidential, just like the ``*.bulk`` files, and store it in a separate place.
-To change the value in Docker, specify ``-Dfess.config.app.cipher.key=<value>`` in ``FESS_JAVA_OPTS`` in ``compose.yaml``.
+To change the value in Docker, specify ``FESS_CONFIG_APP_CIPHER_KEY=<value>`` in ``environment`` of ``fess01`` in ``compose.yaml``. Make the value 16, 24 or 32 bytes long (Fess does not start with an empty value or any other length).
 This way, the same key is used even after the container is recreated.
 
 .. warning::
@@ -422,7 +422,7 @@ Crawls Fail, or the Number of Indexed Documents Has Dropped
 
 1. In [System Info] > [Job Log], open the row of the relevant job and check "Result"
 2. In [System Info] > [Crawling Info], compare "Crawler Status" and the index sizes of the latest session with the previous one
-3. In [System Info] > [Failure URL], check "Type", "Log", and "Error Count" for the URLs that could not be fetched. HTTP 404, 403, 410, and 401 are also recorded here
+3. In [System Info] > [Failure URL], check "Type", "Log", and "Error Count" for the URLs that could not be fetched. HTTP 404, 403, 410, 401 and 5xx are also recorded here (a document removed from the index because a re-crawl returned 404 or 410 is not recorded)
 4. Details are in ``fess-crawler.log``. Searching for the "Thread Name" shown in the failure URL details lets you follow the surrounding log entries from that time
 
 If ``fess-crawler.log`` contains ``OutOfMemoryError``, the crawler process is running out of heap.

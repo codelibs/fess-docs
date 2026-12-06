@@ -6,7 +6,8 @@ Introduction
 ============
 
 Si un utilisateur cherche « je veux que ma paie arrive sur une autre banque » alors que le règlement interne s'intitule « Procédure de changement du compte de versement du salaire », la recherche par mots-clés ne le trouvera pas.
-Dans Fess 15.9, la « recherche sémantique », qui convertit le texte en vecteurs représentant son sens et effectue la recherche avec ces vecteurs, est intégrée au cœur du produit et fonctionne sans plugin (selon l'endroit où s'exécute le modèle d'embedding, vous ajoutez un plugin).
+Dans Fess 15.10, la « recherche sémantique », qui convertit le texte en vecteurs représentant son sens et effectue la recherche avec ces vecteurs, est intégrée au cœur du produit et fonctionne sans plugin (selon l'endroit où s'exécute le modèle d'embedding, vous ajoutez un plugin).
+La recherche sémantique est une fonctionnalité expérimentale, susceptible d'être modifiée de manière incompatible ou supprimée à l'avenir (voir `Fonctionnalités expérimentales <https://fess.codelibs.org/fr/stable/config/experimental-features.html>`__).
 
 En suivant les étapes de cet article, vous saurez :
 
@@ -34,7 +35,7 @@ Elle fonctionne comme une « recherche hybride » : la recherche par mots-clés 
    * - Poser une question sous forme de phrase (« Comment demander un nouveau PC »)
      - Les reformulations sont peu nombreuses et tiennent entièrement dans un dictionnaire de synonymes
    * - Chercher en français pour trouver des documents en anglais (nécessite un modèle d'embedding multilingue)
-     - Utilisation d'une syntaxe de recherche comme les phrases ou les caractères génériques (dans ce cas, la recherche vectorielle elle-même n'est pas exécutée)
+     - Utilisation d'une syntaxe de recherche comme les phrases ou les exclusions (dans ce cas, la recherche vectorielle elle-même n'est pas exécutée)
 
 Si les reformulations sont en nombre limité, il est plus simple d'essayer d'abord un dictionnaire de synonymes.
 Pour enregistrer des synonymes à partir des termes sans résultat du journal de recherche, consultez :doc:`guide-08`.
@@ -54,7 +55,7 @@ Prérequis
 
 **OpenSearch avec le plugin k-NN**
 
-L'index de recherche créé par Fess 15.9 contient un champ de type ``knn_vector``, que vous utilisiez ou non la recherche sémantique.
+L'index de recherche créé par Fess 15.10 contient un champ de type ``knn_vector``, que vous utilisiez ou non la recherche sémantique.
 L'image Docker ``ghcr.io/codelibs/fess-opensearch`` et la distribution standard d'OpenSearch incluent le plugin k-NN.
 Avec la distribution minimal, qui ne contient pas le plugin k-NN, l'index ne peut pas être créé et Fess ne démarre pas.
 
@@ -85,25 +86,25 @@ Choisissez avec ``content_chunker.embedding.name`` où s'exécute le modèle qui
      - Plugin ``fess-llm-bedrock``
      - Utilise un modèle d'embedding d'Amazon Bedrock
 
-Installez le plugin dans la même version mineure que Fess (15.9.x), puis redémarrez Fess après l'installation.
+Installez le plugin dans la même version mineure que Fess (15.10.x), puis redémarrez Fess après l'installation.
 OpenAI, Gemini et Bedrock sont facturés à l'usage : la première exécution de la tâche entraîne en une seule fois les frais pour tous les documents existants.
 
 La méthode la plus rapide : essayer avec docker-semanticsearch
 ==============================================================
 
-Le dépôt docker-semanticsearch démarre avec Docker Compose un Fess 15.9 où la recherche sémantique est déjà configurée.
+Le dépôt docker-semanticsearch démarre avec Docker Compose un Fess 15.10 où la recherche sémantique est déjà configurée.
 Il déploie automatiquement un modèle d'embedding multilingue (``paraphrase-multilingual-MiniLM-L12-v2``, 384 dimensions) dans OpenSearch ML Commons et va jusqu'à activer la tâche d'indexation.
 
 ::
 
-    $ git clone --branch v15.9.0 https://github.com/codelibs/docker-semanticsearch.git
+    $ git clone --branch v15.10.0 https://github.com/codelibs/docker-semanticsearch.git
     $ cd docker-semanticsearch
-    $ FESS_THEMES_REF=15.9.x bash ./bin/setup.sh
+    $ bash ./bin/setup.sh
     $ docker compose up -d
     $ docker compose logs -f init-semantic init-fess-chunk
 
 ``setup.sh`` récupère le thème ``semanticlens`` de la page de recherche depuis le dépôt ``fess-themes``.
-Le thème présent sur ``main``, la source par défaut de ``v15.9.0``, est destiné à Fess 15.10 et versions ultérieures (``minFessVersion: 15.10``) ; c'est pourquoi ``FESS_THEMES_REF`` désigne la branche ``15.9.x``, qui contient le thème pour 15.9.
+La valeur par défaut de ``FESS_THEMES_REF`` est ``15.10.x`` : le thème est donc récupéré depuis ``15.10.x``, la branche de ``fess-themes`` destinée à Fess 15.10.
 
 Au premier démarrage, le téléchargement du modèle (environ 490MB) prend quelques minutes.
 L'environnement est prêt lorsque ``docker compose ps -a`` indique ``fess01`` comme healthy et ``init-semantic`` et ``init-fess-chunk`` comme ``Exited (0)``.
@@ -131,8 +132,8 @@ La procédure se trouve dans « Procédure de configuration (exemple avec le fou
 Étape 1 : installer le plugin
 -----------------------------
 
-Dans [Système] > [Plugin] > [Installer], sélectionnez ``fess-llm-ollama`` en version 15.9.x, installez-le, puis redémarrez Fess.
-Avec Docker, indiquez ``FESS_PLUGINS=fess-llm-ollama:15.9.0`` pour ``fess01`` dans ``compose.yaml``.
+Dans [Système] > [Plugin] > [Installer], sélectionnez ``fess-llm-ollama`` en version 15.10.x, installez-le, puis redémarrez Fess.
+Avec Docker, indiquez ``FESS_PLUGINS=fess-llm-ollama:15.10.0`` pour ``fess01`` dans ``compose.yaml``.
 
 Étape 2 : préparer le modèle d'embedding
 ----------------------------------------
@@ -276,7 +277,7 @@ Points d'achoppement courants
 **Le paramètre rank.fusion.searchers de l'époque de l'ancien plugin est toujours présent**
 
 Avec le plugin ``fess-webapp-semantic-search`` de la version 15.7 et antérieures, on indiquait ``-Drank.fusion.searchers=default,semantic``.
-En 15.9, le searcher s'appelle ``semantic_chunk`` : si ce paramètre subsiste, la recherche sémantique n'est pas exécutée et seuls les résultats de la recherche par mots-clés sont renvoyés.
+En 15.10, le searcher s'appelle ``semantic_chunk`` : si ce paramètre subsiste, la recherche sémantique n'est pas exécutée et seuls les résultats de la recherche par mots-clés sont renvoyés.
 Au démarrage, le journal WARN ``rank.fusion.searchers allows 'semantic' but not 'semantic_chunk'`` est émis.
 Vérifiez à la fois les options JVM et le champ « Propriété système » de [Système] > [Général], et supprimez ce paramètre (s'il n'est pas indiqué, tous les searchers sont utilisés).
 Pour la migration depuis l'ancien plugin, consultez « Migration depuis la version 15.7 ou antérieure » de `Recherche sémantique <https://fess.codelibs.org/fr/stable/config/search-semantic.html>`__.
@@ -285,10 +286,13 @@ Pour la migration depuis l'ancien plugin, consultez « Migration depuis la versi
 
 Les requêtes suivantes sont traitées uniquement par la recherche par mots-clés :
 
-- Phrases (``"..."``), caractères génériques, recherche floue et plages
-- Phrases se terminant par un ``?`` ASCII (par exemple « Qu'est-ce que ...? »). Le « ？ » pleine chasse utilisé en japonais et en chinois n'est pas concerné
+- Phrases (``"..."``) et plages
+- Termes composés uniquement de ``?`` ou de ``*`` (par exemple un ``?`` séparé du mot précédent par une espace)
 - Exclusions (``-mot``, ``NOT mot``) et pondérations (``mot^2``)
 - Recherches qui spécifient un tri
+
+Les termes avec caractères génériques, de préfixe ou de recherche floue qui contiennent une lettre ou un chiffre sont vectorisés tels qu'ils sont saisis.
+La recherche vectorielle s'exécute aussi pour une phrase se terminant par un ``?`` ASCII (par exemple « Qu'est-ce que ...? »).
 
 Le filtrage par ``label:``, ``site:`` ou par facettes ne pose pas de problème, car il est aussi appliqué à la recherche vectorielle comme filtre.
 
@@ -312,7 +316,7 @@ La valeur appropriée dépend du modèle et des documents : ajustez-la en cherch
 
 **La nature des résultats change dans la seconde moitié de la page 2 et au-delà**
 
-Dans la configuration par défaut, où la fusion se fait côté Fess, seuls les 200 premiers résultats de chaque searcher (``rank.fusion.window_size``) sont fusionnés, et à partir du 101e résultat, il ne s'agit plus que de résultats de la recherche par mots-clés.
+Dans la configuration par défaut, où la fusion se fait côté Fess, seuls les 100 premiers documents (la moitié de ``rank.fusion.window_size`` (200 par défaut)) sont classés selon le classement fusionné, et à partir du 101e résultat, l'ordre est celui de la recherche par mots-clés.
 Le nombre de résultats augmente aussi du nombre de documents trouvés uniquement par la recherche vectorielle.
 Pour le fonctionnement de la fusion et les options de réglage (``rank.fusion.rank_constant``, fusion côté OpenSearch), consultez `Recherche hybride et Rank Fusion <https://fess.codelibs.org/fr/stable/config/rank-fusion.html>`__.
 

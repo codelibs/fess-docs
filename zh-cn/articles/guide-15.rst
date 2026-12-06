@@ -8,7 +8,7 @@
 企业内部的搜索平台汇集了受权限保护的文档。
 许多项目的需求是：不给用户分发 Fess 专用的密码，而是让用户通过企业内部的身份提供方（IdP）登录，并按其所属的组筛选搜索结果。
 
-本文在 Fess 15.9 中完成以下配置，并逐一确认其能够正常工作。
+本文在 Fess 15.10 中完成以下配置，并逐一确认其能够正常工作。
 
 - 通过 Entra ID、OpenID Connect、SAML、SPNEGO 中的任一方式实现单点登录（SSO）
 - 通过「需要登录」，禁止未登录的用户进行搜索
@@ -28,7 +28,7 @@ SSO 由插件提供
 
    * - 方式
      - 插件
-     - 「SSO Type」（``sso.type``）
+     - 「SSO 类型」（``sso.type``）
      - 用户名的来源
      - 组和角色的来源
    * - Microsoft Entra ID
@@ -58,13 +58,13 @@ SSO 由插件提供
 
 1. 安装插件并重启 Fess
 2. 在 IdP 一侧注册 Fess。返回地址（重定向 URI、ACS URL）为 ``https://<Fess主机>/sso/``
-3. 在管理界面的 [系统] > [通用] 中，在对应方式的区域输入 IdP 的信息，选择「SSO Type」并更新
+3. 在管理界面的 [系统] > [通用] 中，在对应方式的区域输入 IdP 的信息，选择「SSO 类型」并更新
 4. 在浏览器中打开 ``https://<Fess主机>/sso/``，确认能够经由 IdP 登录
 
 安装插件
 --------
 
-Docker 镜像（``ghcr.io/codelibs/fess:15.9.0``）中包含 4 个 SSO 插件（名称带 ``-slim`` 的镜像中不包含）。
+Docker 镜像（``ghcr.io/codelibs/fess:15.10.0``）中包含 4 个 SSO 插件（名称带 ``-slim`` 的镜像中不包含）。
 ZIP、DEB、RPM 版不附带这些插件，请通过 [系统] > [插件] 的 [安装] 进行安装，或使用以下命令安装。
 
 ::
@@ -72,16 +72,16 @@ ZIP、DEB、RPM 版不附带这些插件，请通过 [系统] > [插件] 的 [�
     $ bin/fess-setup install plugin fess-sso-entraid
 
 安装或删除插件后，请重启 Fess。
-请使用与 Fess 相同次版本（15.9.x）的插件。
+请使用与 Fess 相同次版本（15.10.x）的插件。
 
-如果在没有插件的情况下选择「SSO Type」，``/sso/`` 只会返回登录页面，并且 ``fess.log`` 中会输出一次 ``No SSO authenticator is registered as ...`` 的 WARN。
+如果在没有插件的情况下选择「SSO 类型」，``/sso/`` 只会返回登录页面，并且 ``fess.log`` 中会输出一次 ``No SSO authenticator is registered as ...`` 的 WARN。
 
 设置的保存位置
 --------------
 
 在 [通用] 中输入的值保存在 ``system.properties`` 中（ZIP 版为 ``app/WEB-INF/conf/``，DEB、RPM 版为 ``/etc/fess/``）。
 OpenID Connect、SAML、Entra ID 的项目在每次登录处理时都会被读取，因此保存后无需重启即可生效。
-SPNEGO 的项目在整个进程中共享，因此修改后需要重启。
+SPNEGO 的项目修改后，也会从下一次登录起使用新值。但是，如果在不修改设置值的情况下更换了 keytab、``krb5.conf`` 或登录配置文件，则需要重启。
 
 Docker 的 ``fess01`` 容器没有卷，执行 ``docker compose down`` 后再 ``up``，[通用] 中的设置就会丢失。
 重新创建容器前，请从 [系统信息] > [备份] 下载 ``system.properties``，重新创建后再从同一页面上传以恢复设置。
@@ -129,7 +129,7 @@ Fess 一侧的设置
      - ``entraid.reply.url``
      - ``https://fess.example.com/sso/``
 
-最后，在「系统」区域的「SSO Type」中选择「Entra ID」，然后点击 [更新]。
+最后，在「系统」区域的「SSO 类型」中选择「Entra ID」，然后点击 [更新]。
 
 让组与文档的权限保持一致
 ------------------------
@@ -196,7 +196,7 @@ IdP 通过跨站 POST 返回断言，因此保持默认的 ``tomcat.sameSiteCook
 仅支持从 Fess 的 ``/sso/`` 开始的 SP-Initiated 登录，从 IdP 门户的磁贴开始的登录会被拒绝。
 
 在生产环境中，请在 ``system.properties`` 中添加 ``saml.security.want_assertions_signed=true``，强制要求断言签名。
-签名和加密的设置在 [通用] 中没有对应项目，也无法通过 JVM 系统属性指定，因此请直接写入文件。
+签名和加密的设置在 [通用] 中没有对应项目，因此请直接写入 ``system.properties``\ （文件中没有的键，也会从 ``-Dfess.system.<键>`` 或环境变量 ``FESS_SYSTEM_<KEY>`` 读取）。
 
 .. warning::
 
@@ -209,7 +209,7 @@ SPNEGO（Windows 集成认证）
 要让已加入域的 Windows 无需输入密码即可登录，请使用 ``fess-sso-spnego``。
 需要在 AD 中注册 SPN（``setspn -S HTTP/<Fess主机名> <服务账号>``），在 ``app/WEB-INF/classes/`` 中创建 ``krb5.conf`` 和 ``auth_login.conf``，并配置浏览器的内网设置。
 组通过 [通用] 的「LDAP」区域的设置从 AD 获取。
-请按照 `Windows集成认证SSO配置 <https://fess.codelibs.org/zh-cn/stable/config/sso-spnego.html>`__ 进行操作，修改 [通用] 中的 SPNEGO 项目后请重启。
+请按照 `Windows集成认证SSO配置 <https://fess.codelibs.org/zh-cn/stable/config/sso-spnego.html>`__ 进行操作。对 [通用] 中 SPNEGO 项目的修改从下一次登录起生效。
 
 确认 SSO 正常工作
 =================
@@ -244,7 +244,7 @@ SPNEGO（Windows 集成认证）
 
 在 [系统] > [通用] 中启用「需要登录」后，未登录的用户将无法搜索。
 
-- 如果 SSO 可用（已安装插件且已选择「SSO Type」），打开内置 ``bootstrap`` 主题搜索页面的用户会被自动转到 ``/sso/``，在 IdP 登录后返回原来的搜索
+- 如果 SSO 可用（已安装插件且已选择「SSO 类型」），打开内置 ``bootstrap`` 主题搜索页面的用户会被自动转到 ``/sso/``，在 IdP 登录后返回原来的搜索
 - 没有 SSO 时，搜索页面上会显示登录对话框
 - ``/api/v2/`` 的搜索 API 也将无法匿名使用，只有附带访问令牌的调用才能通过
 
@@ -257,7 +257,7 @@ SPNEGO（Windows 集成认证）
 --------------------
 
 在由 Nginx 等终止 TLS、再以 HTTP 转发给 Fess 的架构中，Fess 收到的请求看起来是 ``http://``。
-这样一来，SAML 的断言验证（``Destination`` 的比对）会失败，SPNEGO 也不会提供 Basic 认证的回退。
+这样一来，SPNEGO 不会提供 Basic 认证的回退。SAML 的 ``Destination`` 和 ``Recipient`` 会与根据 ``saml.sp.base.url`` 生成的 ACS URL 进行比对，因此请在「SP基本URL」中设置从外部看到的 ``https`` URL。
 
 请在 ``tomcat_config.properties`` 中告知 Fess 从外部看到的协议和端口。
 该文件在 ZIP 版中位于 ``lib/classes/``，在 DEB、RPM 版和 Docker 镜像中位于 ``/etc/fess/``。
@@ -270,6 +270,8 @@ SPNEGO（Windows 集成认证）
 
 在代理一侧，请将 ``Host`` 头原样传给 Fess（Nginx 中为 ``proxy_set_header Host $host;``）。
 这是因为 Fess 会根据 ``Host`` 头构建请求 URL 的主机名。
+同时请设置 ``proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;``\ ，如果代理的地址不在 ``rate.limit.trusted.proxies``\ （默认 ``127.0.0.1,::1``\ ）中，请添加进去。
+否则，日志中的 IP 地址会变成代理的地址，登录次数限制也会把所有用户算作同一个地址。
 
 同时，请通过 ``fess_config.properties`` 的 ``session.cookie.secure=true`` 为会话 Cookie 添加 ``Secure`` 属性。
 默认（空）时交由 Tomcat 判断，但在由代理终止 TLS 的生产环境中，请明确设置为 ``true``。
@@ -300,7 +302,7 @@ API 的调用方法请参见 :doc:`guide-11`，这里只列出安全运维的要
 - 设置「过期」，到期后重新创建。不再需要的令牌请删除
 - 令牌放在服务器一侧，不要嵌入在浏览器中运行的 JavaScript 里
 - 「参数名称」保持为空。设置后，就可以通过 URL 参数追加权限
-- 可以签发令牌的 ``admin-accesstoken`` 角色和可以显示令牌值的 ``admin-accesstoken-view`` 角色，应视同管理员对待
+- 可以签发令牌并显示令牌值的 ``admin-accesstoken`` 角色，应视同管理员对待（``admin-accesstoken-view`` 角色看不到令牌的值）
 
 确定日志的保留期限
 ==================
@@ -321,11 +323,12 @@ API 的调用方法请参见 :doc:`guide-11`，这里只列出安全运维的要
 多台运行时
 ==========
 
-Fess 15.9 的登录会话保存在各个 Fess 进程的内存中。
-SSO 过程中使用的值（OpenID Connect 的 ``state`` 和 SAML 的 AuthnRequest ID）也保存在会话中，因此在负载均衡器后面部署多台时，请启用粘性会话，将同一用户始终分配到同一台 Fess。
+Fess 的登录会话默认保存在各个 Fess 进程的内存中。
+SSO 过程中使用的值（OpenID Connect 的 ``state`` 和 SAML 的 AuthnRequest ID）也保存在会话中，因此在负载均衡器后面部署多台时，请启用粘性会话，将同一用户始终分配到同一台 Fess，或者在所有服务器上设置环境变量 ``FESS_SESSION_STORE=opensearch``\ ，在 OpenSearch 中共享会话（实验性功能）。
 多台架构本身请参见 :doc:`guide-14`。
 
-另外，将会话保存到 OpenSearch 以在多台之间共享的功能，以及本地用户的通行密钥（Passkey）登录，都是 15.10 及以后版本的功能。
+共享会话时，请将所有服务器的 SSO 插件统一为 15.10。Entra ID 等的注意事项请参见 `在节点之间共享HTTP会话 <https://fess.codelibs.org/zh-cn/stable/config/session-store.html>`__ 以及各 SSO 方式的参考页面。
+本地用户的通行密钥（Passkey）登录同样是实验性功能，默认禁用。
 
 接下来阅读
 ==========

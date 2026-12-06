@@ -20,12 +20,11 @@ Fess는 이러한 위치에서 문서를 모아 하나의 인덱스로 정리하
 이 실천 가이드가 대상으로 하는 버전
 ===================================
 
-실천 가이드의 각 글은 Fess 15.9를 대상으로 합니다.
-화면의 항목명, 설정 키, 기본값은 15.9에서 확인한 것입니다.
-15.10 이후에서만 사용할 수 있는 기능을 소개할 때는 글 안에 그 사실을 명시합니다.
+실천 가이드의 각 글은 Fess 15.10을 대상으로 합니다.
+화면의 항목명, 설정 키, 기본값은 15.10의 것입니다.
 
 레퍼런스 링크는 ``https://fess.codelibs.org/ko/stable/``\ 로 시작하며, 현재 안정 버전의 문서를 가리킵니다.
-다른 버전을 사용하는 경우에는 URL의 ``stable``\ 을 버전 번호(예: ``15.9``)로 바꾼 페이지에서 항목명과 기본값을 확인하십시오.
+다른 버전을 사용하는 경우에는 URL의 ``stable``\ 을 버전 번호(예: ``15.10``)으로 바꾼 페이지에서 항목명과 기본값을 확인하십시오.
 
 Fess란
 ======
@@ -34,9 +33,9 @@ Fess는 Java로 작성된 오픈 소스 전문 검색 서버입니다.
 라이선스는 Apache License 2.0이며, 상용 환경에서도 무상으로 사용할 수 있습니다.
 
 문서의 저장과 검색에는 OpenSearch를 사용합니다.
-Fess 15.9는 기동 시 연결 대상을 확인하고, OpenSearch 3 이상이 아니면 기동을 중단합니다.
+Fess 15.10은 기동 시 연결 대상을 확인하고, OpenSearch 3 이상이 아니면 기동을 중단합니다.
 OpenSearch 2 이하나 Elasticsearch에는 연결할 수 없습니다.
-15.9에서는 본체에 내장되어 있던 검색 엔진이 제거되었으므로, OpenSearch는 반드시 별도로 준비해야 합니다(Docker 구성에서는 OpenSearch 컨테이너도 함께 기동합니다).
+본체에 내장되어 있던 검색 엔진은 15.9에서 제거되었으므로, OpenSearch는 반드시 별도로 준비해야 합니다(Docker 구성에서는 OpenSearch 컨테이너도 함께 기동합니다).
 
 하나의 Fess에 다음 요소가 모두 갖추어져 있습니다.
 
@@ -80,12 +79,12 @@ Docker로 기동하여 크롤링하고 검색하기까지의 일련의 조작은
 본체 기능과 플러그인
 ====================
 
-Fess 15.9에서는 많은 기능이 플러그인으로 본체와 분리되어 제공됩니다.
+Fess 15.10에서는 많은 기능이 플러그인으로 본체와 분리되어 제공됩니다.
 필요한 플러그인이 미리 들어 있는지는 도입 방법에 따라 다릅니다.
 
 - ZIP, RPM, DEB로 도입한 Fess에는 플러그인이 하나도 들어 있지 않습니다
-- Docker 표준 이미지(``ghcr.io/codelibs/fess:15.9.0`` 등)에는 다음 7개 플러그인이 미리 들어 있습니다: ``fess-script-groovy``, ``fess-storage-s3``, ``fess-storage-gcs``, ``fess-sso-saml``, ``fess-sso-spnego``, ``fess-sso-entraid``, ``fess-sso-oidc``
-- Docker slim 이미지(``15.9.0-slim`` 등)에는 플러그인이 들어 있지 않습니다
+- Docker 표준 이미지(``ghcr.io/codelibs/fess:15.10.0`` 등)에는 다음 7개 플러그인이 미리 들어 있습니다: ``fess-script-groovy``, ``fess-storage-s3``, ``fess-storage-gcs``, ``fess-sso-saml``, ``fess-sso-spnego``, ``fess-sso-entraid``, ``fess-sso-oidc``
+- Docker slim 이미지(``15.10.0-slim`` 등)에는 플러그인이 들어 있지 않습니다
 
 주요 기능과 필요한 플러그인을 다음 표에 정리합니다.
 
@@ -115,7 +114,7 @@ Fess 15.9에서는 많은 기능이 플러그인으로 본체와 분리되어 �
      - ``/api/v2/``\ (검색, 라벨, 추천어, 인기 검색어, 헬스 체크 등)와 관리 API
      - ``/api/v1/``\ (``fess-webapp-v1-api``), ``/json``\ 과 ``/suggest``\ (``fess-webapp-classic-api``). Fess Site Search는 ``/api/v1/``\ 을 사용하므로 ``fess-webapp-v1-api``\ 가 필요합니다
    * - AI 관련
-     - 시맨틱 검색과 AI 검색 모드(RAG)의 구조. OpenSearch에 배포한 임베딩 모델을 사용하는 경우, 시맨틱 검색에는 플러그인이 필요 없습니다
+     - 시맨틱 검색과 AI 검색 모드(RAG)의 구조(모두 Experimental). OpenSearch에 배포한 임베딩 모델을 사용하는 경우, 시맨틱 검색에는 플러그인이 필요 없습니다
      - LLM이나 외부 임베딩 모델과의 연결(``fess-llm-ollama``, ``fess-llm-openai``, ``fess-llm-gemini``, ``fess-llm-bedrock``), MCP 서버(``fess-webapp-mcp``), 이미지 검색(``fess-webapp-multimodal``)
 
 표의 "플러그인이 필요한 것" 가운데 Docker 표준 이미지에 들어 있는 것은 S3와 GCS, SSO 4종류, Groovy뿐입니다.
@@ -127,11 +126,11 @@ Fess 15.9에서는 많은 기능이 플러그인으로 본체와 분리되어 �
 
 플러그인은 다음 중 한 가지 방법으로 설치합니다.
 설치하거나 삭제한 후에는 Fess를 재시작합니다.
-플러그인 버전은 Fess 버전에 맞춥니다(Fess 15.9라면 15.9.x).
+플러그인 버전은 Fess 버전에 맞춥니다(Fess 15.10이라면 15.10.x).
 
 - 관리 화면의 [시스템] > [플러그인]에서 [설치]를 클릭하고 목록에서 선택한다
 - 명령줄에서 ``bin/fess-setup install plugin <플러그인 이름>:<버전>``\ 을 실행한다
-- Docker에서는 환경 변수 ``FESS_PLUGINS``\ 에 ``fess-ds-slack:15.9.0 fess-webapp-mcp:15.9.0``\ 처럼 공백으로 구분하여 지정한다
+- Docker에서는 환경 변수 ``FESS_PLUGINS``\ 에 ``fess-ds-slack:15.10.0 fess-webapp-mcp:15.10.0``\ 처럼 공백으로 구분하여 지정한다
 
 데이터 저장소 플러그인의 사용법은 :doc:`datastore-basics`\ 에서, 플러그인을 직접 만드는 방법은 :doc:`guide-17`\ 에서 설명합니다.
 

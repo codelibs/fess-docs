@@ -9,7 +9,7 @@ When a Fess trial goes well and you decide to roll it out across the company, th
 Some settings are expensive to change if you leave them for a later stage.
 For example, changing the encryption key after credentials have been registered makes the stored values impossible to decrypt, and changing document permissions afterwards requires a re-crawl.
 
-This article lays out, stage by stage, the order in which to roll out Fess 15.9 company-wide.
+This article lays out, stage by stage, the order in which to roll out Fess 15.10 company-wide.
 For each stage, it lists what to configure, what to check, and the indicators that tell you whether you are ready to move on to the next stage.
 As indicators, we use the analytics reports in [System Info] > [Search Log] of the admin console.
 The procedures for individual features are not explained here; instead, we link to the articles that cover them.
@@ -22,7 +22,7 @@ The components involved in a company-wide rollout, and the articles that cover e
 - Fess itself: provides the search page, the admin console, the API and the scheduler. For an overview, see :doc:`guide-01`; for memory and scaling out, see :doc:`guide-14`
 - OpenSearch: stores not only the document index but also crawl configurations, users, job logs and search logs. For separating it out and clustering, see :doc:`guide-14`; for snapshots, see :doc:`guide-10`
 - Child processes such as the crawler: crawling, suggest generation, thumbnail generation and chunk processing run per job in a JVM separate from Fess itself. For their heap settings, see :doc:`guide-14`
-- Plugins: data stores (``fess-ds-*``), SSO (``fess-sso-*``), LLM and embeddings (``fess-llm-*``), MCP and multimodal search (``fess-webapp-*``), and so on. Install the same minor version as Fess (15.9.x), and restart Fess after installing or removing one. For how to write one, see :doc:`guide-17`
+- Plugins: data stores (``fess-ds-*``), SSO (``fess-sso-*``), LLM and embeddings (``fess-llm-*``), MCP and multimodal search (``fess-webapp-*``), and so on. Install the same minor version as Fess (15.10.x), and restart Fess after installing or removing one. For how to write one, see :doc:`guide-17`
 - LLM and embedding models (optional): external services, or servers such as Ollama, used by the AI search mode and semantic search. For configuration, see :doc:`guide-18` and :doc:`guide-19`
 
 Anything that is not stored in OpenSearch is managed separately on each Fess server.
@@ -72,7 +72,7 @@ The goal of this stage is to collect, as search logs, what users are looking for
 
 **What to configure**
 
-- Following :doc:`guide-02`, start Fess with the Compose files from the ``v15.9.0`` tag of docker-fess, and change the password at your first login
+- Following :doc:`guide-02`, start Fess with the Compose files from the ``v15.10.0`` tag of docker-fess, and change the password at your first login
 - Create a crawl configuration limited to a single site or a single folder
 - Make sure that "Search Log" and "User Log" are enabled in [System] > [General] (both are enabled by default). If "User Log" is disabled, the number of users is not counted
 
@@ -125,7 +125,7 @@ Stage 3: SSO and Login
 
 Have users log in through the company identity provider (IdP), and tailor search results by IdP group.
 
-SSO here means the four methods provided as plugins in Fess 15.9.
+SSO here means the four methods provided as plugins in Fess 15.10.
 Entra ID uses ``fess-sso-entraid``, OpenID Connect uses ``fess-sso-oidc`` ("SSO Type" is ``oic``), SAML uses ``fess-sso-saml``, and SPNEGO uses ``fess-sso-spnego``.
 The Docker images include all four, but the ``-slim`` images do not.
 With the ZIP, RPM and DEB packages, install them from [System] > [Plugin] or with ``bin/fess-setup``.
@@ -148,7 +148,7 @@ SPNEGO uses these LDAP settings to retrieve groups.
 **What to check**
 
 - Opening ``/sso/`` lets you log in through the IdP, and the documents visible to each department change as designed in stage 2 (:doc:`guide-15`)
-- If you run Fess on multiple servers, sticky sessions are enabled on the load balancer. In 15.9, login sessions are held in the memory of each Fess
+- If you run Fess on multiple servers, sticky sessions are enabled on the load balancer. By default, login sessions are held in the memory of each Fess (the feature that stores and shares them in OpenSearch with ``FESS_SESSION_STORE=opensearch`` is Experimental)
 
 **Ready to move on when**
 
@@ -239,8 +239,8 @@ At the same time, make it possible to rebuild the same environment.
 - On the [Performance] tab of [Search Log], the median, p95 and p99 response times are lower than before scaling, or have not risen even as users increased
 - Search for the terms listed in "Slowest queries" to tell whether only certain terms are slow or everything is slow
 
-Note that the ability to store login sessions in OpenSearch and share them across multiple servers is available from 15.10.
-In 15.9, operate with the sticky sessions mentioned earlier.
+Note that login sessions are stored in the memory of each Fess by default, so operate with the sticky sessions mentioned earlier.
+If you set the environment variable ``FESS_SESSION_STORE=opensearch`` on all servers, you can store sessions in OpenSearch and share them (Experimental; `Sharing HTTP Sessions Between Nodes <https://fess.codelibs.org/stable/config/session-store.html>`__).
 
 Stage 7: AI Features
 ====================

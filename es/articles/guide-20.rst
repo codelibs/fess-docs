@@ -9,7 +9,7 @@ Cuando quiere que un agente de IA como Claude Code consulte documentos internos,
 El mecanismo para ello es MCP (Model Context Protocol).
 En Fess, al instalar el plugin ``fess-webapp-mcp`` se añade un punto de conexión de servidor MCP en ``/mcp``.
 
-Este artículo explica cómo instalar este plugin en Fess 15.9, hacer obligatoria la autenticación, conectarse desde un agente de IA y comprobar que todo funciona.
+Este artículo explica cómo instalar este plugin en Fess 15.10, hacer obligatoria la autenticación, conectarse desde un agente de IA y comprobar que todo funciona.
 
 Al terminar los pasos de este artículo, tendrá lo siguiente:
 
@@ -30,7 +30,7 @@ Qué ofrece ``/mcp``
 ``/mcp`` solo acepta ``POST`` y devuelve un único JSON por solicitud (no mantiene sesiones).
 Las búsquedas pasan por el mismo procesamiento que la página de búsqueda, por lo que el filtrado de resultados por rol se aplica tal cual.
 
-El plugin 15.9.0 expone lo siguiente.
+El plugin 15.10.0 expone lo siguiente.
 Todo es de solo lectura; nada modifica los datos de Fess.
 
 .. list-table::
@@ -69,17 +69,17 @@ Instalación del plugin
 ======================
 
 La versión del plugin debe coincidir con la versión menor de Fess.
-Para Fess 15.9, use ``fess-webapp-mcp`` 15.9.x.
+Para Fess 15.10, use ``fess-webapp-mcp`` 15.10.x.
 Instálelo con uno de los métodos siguientes y, después, reinicie Fess.
 
 - Consola de administración: en [Sistema] > [Plugin], haga clic en [Instalar], seleccione ``fess-webapp-mcp`` en la pestaña [Remoto] e instálelo
-- Línea de comandos: ``bin/fess-setup install plugin fess-webapp-mcp:15.9.0``
+- Línea de comandos: ``bin/fess-setup install plugin fess-webapp-mcp:15.10.0``
 - Docker: añada ``FESS_PLUGINS`` a ``environment`` de ``fess01`` en ``compose.yaml``. La imagen de Docker no incluye este plugin
 
 ::
 
     environment:
-      - "FESS_PLUGINS=fess-webapp-mcp:15.9.0"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
 
 En la versión Docker, si el nombre o la versión son incorrectos, ese plugin se omite y el contenedor arranca igualmente.
 Después de añadirlo, compruebe en el registro de arranque que el plugin se ha descargado.
@@ -87,7 +87,7 @@ Después de añadirlo, compruebe en el registro de arranque que el plugin se ha 
 .. warning::
 
    Al actualizar Fess, sustituya también este plugin por la nueva versión antes de arrancarlo.
-   Si el jar de una versión antigua del plugin (por ejemplo, la de 15.8) queda en ``WEB-INF/plugin``, Fess 15.9 no logra inicializarse al arrancar, y no solo ``/mcp`` sino todas las páginas y API devuelven 404.
+   Si el jar de una versión antigua del plugin queda en ``WEB-INF/plugin``, Fess puede no arrancar. Por ejemplo, si arranca Fess 15.9 dejando el jar de la 15.8, no solo ``/mcp`` sino todas las páginas y API devuelven 404. Se ha comprobado que los plugins compilados para 15.9.0 también arrancan en 15.10, pero ``bin/fess-setup check`` informa FAIL, así que sustitúyalos por los de 15.10.
    Desde la línea de comandos puede sustituirlo con ``bin/fess-setup upgrade plugins``.
 
 Tras el reinicio, si aparece el siguiente WARN en el archivo de registro ``fess.log``, el punto de conexión está habilitado.
@@ -175,7 +175,7 @@ Especifique el ajuste en ``FESS_JAVA_OPTS`` de ``compose.yaml`` con el prefijo `
 ::
 
     environment:
-      - "FESS_PLUGINS=fess-webapp-mcp:15.9.0"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
       - "FESS_JAVA_OPTS=-Dfess.system.mcp.auth.mode=fess_token"
 
 ``FESS_PLUGINS`` y ``FESS_JAVA_OPTS`` se aplican cuando se vuelve a crear el contenedor.
@@ -365,7 +365,7 @@ Artículos relacionados
 Referencias
 ===========
 
-- `fess-webapp-mcp README (15.9.0) <https://github.com/codelibs/fess-webapp-mcp/blob/fess-webapp-mcp-15.9.0/README.md>`__
+- `fess-webapp-mcp README (15.10.0) <https://github.com/codelibs/fess-webapp-mcp/blob/fess-webapp-mcp-15.10.0/README.md>`__
 - `Complemento <https://fess.codelibs.org/es/stable/admin/plugin-guide.html>`__
 - `Token de Acceso <https://fess.codelibs.org/es/stable/admin/accesstoken-guide.html>`__
 - `Instalación con Docker (Detalles) <https://fess.codelibs.org/es/stable/install/install-docker.html>`__

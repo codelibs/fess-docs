@@ -8,7 +8,7 @@
 在管理界面中逐步积累的设置，事后无法追溯是谁在什么时候改了什么。
 把在测试环境中验证过的设置搬到生产环境时，也只能手动重复同样的界面操作。
 
-本文将 Fess 15.9 的设置写成 Git 仓库中的文件，用脚本将其应用到新启动的 Docker 环境，并一直进行到确认设置已经生效为止。
+本文将 Fess 15.10 的设置写成 Git 仓库中的文件，用脚本将其应用到新启动的 Docker 环境，并一直进行到确认设置已经生效为止。
 使用的是 docker-fess 的 Compose 文件、Fess 的管理 API（Admin API）以及它的 CLI 工具 fessctl。
 
 本文不涉及备份的范围和恢复步骤。
@@ -32,7 +32,7 @@ Fess 的设置并不集中在一个地方。
      - Compose 文件中的镜像标签和 ``FESS_PLUGINS``
    * - ``fess_config.properties`` 中的项目（如 ``app.cipher.key``）
      - 容器内的文件
-     - ``FESS_JAVA_OPTS`` 中的 ``-Dfess.config.<键>``
+     - ``FESS_JAVA_OPTS`` 中的 ``-Dfess.config.<键>``\ （机密值使用环境变量 ``FESS_CONFIG_<KEY>``\ ）
    * - [系统] > [通用] 中的项目
      - 容器内的 ``system.properties``
      - ``FESS_JAVA_OPTS`` 中的 ``-Dfess.system.<键>``
@@ -43,7 +43,7 @@ Fess 的设置并不集中在一个地方。
      - OpenSearch 容器的 ``FESS_DICTIONARY_PATH``
      - 通过管理 API 上传字典（fessctl）
    * - 访问令牌、加密密钥的值
-     - 令牌在 OpenSearch 中，加密密钥在启动选项中
+     - 令牌在 OpenSearch 中，加密密钥在环境变量中
      - 不放入 Git，而是放在 ``.env`` 或 CI 的 Secrets 中
 
 docker-fess 的 ``fess01`` 容器没有卷，因此 ``system.properties`` 会在 ``docker compose down`` 时随容器一起消失。
@@ -57,8 +57,8 @@ docker-fess 的 ``fess01`` 容器没有卷，因此 ``system.properties`` 会在
 ::
 
     fess-infra/
-    ├── compose.yaml               docker-fess v15.9.0 的文件
-    ├── compose-opensearch3.yaml   docker-fess v15.9.0 的文件
+    ├── compose.yaml               docker-fess v15.10.0 的文件
+    ├── compose-opensearch3.yaml   docker-fess v15.10.0 的文件
     ├── compose-site.yaml          针对自己环境的差异
     ├── dict/
     │   └── synonym.txt            同义词词典
@@ -72,14 +72,14 @@ docker-fess 的 ``fess01`` 容器没有卷，因此 ``system.properties`` 会在
 获取 Compose 文件
 -----------------
 
-获取 docker-fess ``v15.9.0`` 标签下的文件。
-``compose.yaml`` 指向镜像 ``ghcr.io/codelibs/fess:15.9.0``，``compose-opensearch3.yaml`` 指向 ``ghcr.io/codelibs/fess-opensearch:3.9.0``，因此版本是固定的。
+获取 docker-fess ``v15.10.0`` 标签下的文件。
+``compose.yaml`` 指向镜像 ``ghcr.io/codelibs/fess:15.10.0``，``compose-opensearch3.yaml`` 指向 ``ghcr.io/codelibs/fess-opensearch:3.10.1``，因此版本是固定的。
 
 ::
 
     $ mkdir fess-infra && cd fess-infra
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
 
 不要编辑这两个文件，自己环境的差异写在另一个文件中。
 这样在升级 docker-fess 时，只需重新获取这些文件即可。
@@ -94,11 +94,13 @@ docker-fess 的 ``fess01`` 容器没有卷，因此 ``system.properties`` 会在
     services:
       fess01:
         environment:
-          - "FESS_PLUGINS=fess-ds-git:15.9.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.app.cipher.key=${FESS_CIPHER_KEY:?FESS_CIPHER_KEY is not set} -Dfess.system.purge.searchlog.day=180"
+          - "FESS_PLUGINS=fess-ds-git:15.10.0"
+          - "FESS_CONFIG_APP_CIPHER_KEY=${FESS_CIPHER_KEY:?FESS_CIPHER_KEY is not set}"
+          - "FESS_JAVA_OPTS=-Dfess.system.purge.searchlog.day=180"
 
-- ``FESS_PLUGINS`` 中以 ``名称:版本`` 的格式、用空格分隔写出启动时要获取的插件。版本与 Fess 相同，使用 15.9.x。示例中的 ``fess-ds-git`` 是用数据存储爬取 Git 仓库时使用的插件。获取来源固定为 ``maven.codelibs.org``，因此这里只能写已公开发布的插件，并且容器需要能够访问互联网
+- ``FESS_PLUGINS`` 中以 ``名称:版本`` 的格式、用空格分隔写出启动时要获取的插件。版本与 Fess 相同，使用 15.10.x。示例中的 ``fess-ds-git`` 是用数据存储爬取 Git 仓库时使用的插件。获取来源固定为 ``maven.codelibs.org``，因此这里只能写已公开发布的插件，并且容器需要能够访问互联网
 - ``-Dfess.config.<键>`` 优先于 ``fess_config.properties`` 中的同名项目
+- 加密密钥等机密值通过环境变量 ``FESS_CONFIG_<KEY>``\ （将键转为大写，并把字母和数字以外的字符替换为 ``_``\ ）传递。与 ``-D`` 选项不同，它不会显示在 ``ps`` 或 ``docker top`` 中
 - ``-Dfess.system.<键>`` 会成为 [通用] 中项目的默认值。示例中的 ``purge.searchlog.day`` 是 [通用] 中「删除以前的搜索日志」的天数
 
 Compose 按变量名合并 ``environment``，因此 ``compose.yaml`` 中的 ``SEARCH_ENGINE_HTTP_URL`` 等变量会原样保留。
@@ -108,7 +110,7 @@ Compose 按变量名合并 ``environment``，因此 ``compose.yaml`` 中的 ``SE
 .. note::
 
    只有当 ``system.properties`` 中没有该键时，才会使用 ``-Dfess.system.<键>``。
-   只要在管理界面的 [通用] 中保存过一次，或执行过 ``fessctl general update``，界面上的各项目就会写入 ``system.properties``，此后以那里的值为准。
+   在管理界面保存 [通用]，或执行 ``fessctl general update`` 时，仍为该选项所给值的项目不会写入 ``system.properties``\ 。如果修改某个值并保存，该值会保存到 ``system.properties``\ ，此后以那里的值为准。
    在这种状态下，即使修改 ``compose-site.yaml`` 中的值，在执行 ``down`` 并重新创建容器之前也不会生效。
 
 确定加密密钥
@@ -129,7 +131,7 @@ Compose 按变量名合并 ``environment``，因此 ``compose.yaml`` 中的 ``SE
 将备份恢复到其他环境时也需要同一个密钥（:doc:`guide-10`）。
 除 ``.env`` 外，还应在密码管理工具等处另存一份。
 
-``FESS_JAVA_OPTS`` 的值可以通过 ``docker inspect`` 看到。
+环境变量的值可以通过 ``docker inspect`` 看到。
 如果想避免这一点，可以改用将 ``fess_config.properties`` 挂载到 ``/opt/fess`` 的方法（参见 `使用 Docker 安装（详细） <https://fess.codelibs.org/zh-cn/stable/install/install-docker.html>`__ 中的“如何应用配置文件”）。
 
 启动
@@ -152,7 +154,7 @@ Compose 按变量名合并 ``environment``，因此 ``compose.yaml`` 中的 ``SE
 1. 使用 ``admin`` / ``admin`` 登录 ``http://localhost:8080/admin/``，按要求设置新密码（8 个字符以上）
 2. 打开 [系统] > [访问令牌]，点击 [新建]
 3. 在「名称」中输入 ``fess-infra``，在「权限」中输入 ``{role}admin-api``，然后点击 [创建]
-4. 从列表中打开创建的令牌，复制「令牌」的值
+4. 从列表中打开创建的令牌，用「令牌」栏的复制按钮复制它的值（值以掩码显示）
 
 将复制的值追加到 ``.env``。
 
@@ -168,7 +170,7 @@ Compose 按变量名合并 ``environment``，因此 ``compose.yaml`` 中的 ``SE
 ============
 
 fessctl 是调用管理 API 的命令行工具。
-安装带有 Fess 15.9 默认值的 0.4.0，并固定版本。
+安装 fessctl 0.4.0，并固定版本。0.4.0 中 ``FESS_VERSION`` 的默认值是 ``15.9.0``\ ，因此在后面的步骤中指定 ``15.10.0``\ 。
 需要 Python 3.13 或更高版本。
 
 ::
@@ -179,7 +181,7 @@ fessctl 是调用管理 API 的命令行工具。
 后面的脚本还会使用 ``jq`` 和 ``curl`` 从响应中提取值。
 
 fessctl 从 ``FESS_ENDPOINT``\ （默认值 ``http://localhost:8080``）读取连接目标，从 ``FESS_ACCESS_TOKEN`` 读取令牌，从 ``FESS_VERSION`` 读取所连接 Fess 的版本。
-``FESS_VERSION`` 请指定为 ``15.9.0``。
+``FESS_VERSION`` 请指定为 ``15.10.0``。
 这是因为不同版本调用 API 的方式不同。
 
 确认连接。
@@ -187,7 +189,7 @@ fessctl 从 ``FESS_ENDPOINT``\ （默认值 ``http://localhost:8080``）读取�
 ::
 
     $ set -a; . ./.env; set +a
-    $ export FESS_VERSION=15.9.0
+    $ export FESS_VERSION=15.10.0
     $ fessctl ping
     $ fessctl webconfig list
 
@@ -231,7 +233,7 @@ fessctl 从 ``FESS_ENDPOINT``\ （默认值 ``http://localhost:8080``）读取�
     cd "$(dirname "$0")"
     if [ -f .env ]; then set -a; . ./.env; set +a; fi
     export FESS_ENDPOINT="${FESS_ENDPOINT:-http://localhost:8080}"
-    export FESS_VERSION=15.9.0
+    export FESS_VERSION=15.10.0
 
     until curl -fsS "$FESS_ENDPOINT/api/v2/health" > /dev/null; do sleep 10; done
     fessctl ping
@@ -295,7 +297,7 @@ fessctl 从 ``FESS_ENDPOINT``\ （默认值 ``http://localhost:8080``）读取�
 
        $ fessctl plugin installed
 
-   如果列表中有 ``fess-ds-git`` 的 15.9.0，就说明已经安装。
+   如果列表中有 ``fess-ds-git`` 的 15.10.0，就说明已经安装。
    ``FESS_PLUGINS`` 中的插件即使获取失败，Fess 也照样启动，只会在 ``docker compose ... logs fess01`` 中出现 ``Failed to download``，因此要在这里确认。
 
 2. [通用] 的值已生效
@@ -377,7 +379,7 @@ JSON 字段名是 ``max_access_count`` 这样的 snake_case。
     set -euo pipefail
     cd "$(dirname "$0")"
     if [ -f .env ]; then set -a; . ./.env; set +a; fi
-    export FESS_VERSION=15.9.0
+    export FESS_VERSION=15.10.0
     dest="backup/$(date +%Y%m%d)"
     umask 077
     mkdir -p "$dest"

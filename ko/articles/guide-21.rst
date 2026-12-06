@@ -9,23 +9,24 @@
 키워드 검색으로는 파일 이름이나 메타데이터에 포함된 단어로만 이미지를 찾을 수 있습니다.
 
 멀티모달 검색 플러그인 ``fess-webapp-multimodal``\ 을 사용하면 "산의 석양"이나 "강아지" 같은 말로, 찍혀 있는 내용이 가까운 이미지를 검색할 수 있습니다.
-이 글에서는 Fess 15.9로 다음을 진행합니다.
+이 플러그인은 Experimental 기능인 시맨틱 검색을 사용합니다(`Experimental(실험적) 기능 <https://fess.codelibs.org/ko/stable/config/experimental-features.html>`__).
+이 글에서는 Fess 15.10으로 다음을 진행합니다.
 
-- 검증용 Docker 환경 ``docker-multimodalsearch``\ 를 15.9 버전으로 기동하고, 이미지를 크롤링하여 검색한다
+- 검증용 Docker 환경 ``docker-multimodalsearch``\ 를 15.10 버전으로 기동하고, 이미지를 크롤링하여 검색한다
 - 이미지가 벡터로 검색되었는지를 검색 API 응답으로 확인한다
 - 기존 Fess에 도입할 때 필요한 설정과 막히기 쉬운 부분을 짚어 둔다
 
 할 수 있는 것과 할 수 없는 것
 =============================
 
-먼저 15.9의 ``fess-webapp-multimodal``\ 이 다루는 범위를 정리해 둡니다.
+먼저 15.10의 ``fess-webapp-multimodal``\ 이 다루는 범위를 정리해 둡니다.
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
    * - 항목
-     - 15.9에서의 동작
+     - 15.10에서의 동작
    * - 검색 방향
      - 텍스트로 이미지를 찾는 방향만 지원합니다. 이미지를 업로드해 비슷한 이미지를 찾는 기능은 없습니다
    * - 벡터화되는 이미지
@@ -69,7 +70,7 @@ docker-multimodalsearch로 시험하기
 ==================================
 
 ``docker-multimodalsearch``\ 는 멀티모달 검색을 바로 시험해 볼 수 있도록 필요한 컨테이너와 설정을 묶어 둔 Docker Compose 환경입니다.
-``v15.9.0`` 태그에서는 다음 서비스가 기동합니다.
+``v15.10.0`` 태그에서는 다음 서비스가 기동합니다.
 
 .. list-table::
    :header-rows: 1
@@ -78,9 +79,9 @@ docker-multimodalsearch로 시험하기
    * - 서비스
      - 역할
    * - ``fess01``
-     - Fess 본체. 이미지는 ``ghcr.io/codelibs/fess:15.9.0-noble``\ 이며, 기동 시 플러그인 ``fess-webapp-multimodal:15.9.0``\ 을 설치합니다. 검색 화면에는 이미지 갤러리형 테마 ``mosaic``\ 을 사용합니다
+     - Fess 본체. 이미지는 ``ghcr.io/codelibs/fess:15.10.0-noble``\ 이며, 기동 시 플러그인 ``fess-webapp-multimodal:15.10.0``\ 을 설치합니다. 검색 화면에는 이미지 갤러리형 테마 ``mosaic``\ 을 사용합니다
    * - ``search01``
-     - OpenSearch 3.9.0. 포트 9200은 호스트의 루프백(127.0.0.1)에만 공개됩니다
+     - OpenSearch 3.10.1. 포트 9200은 호스트의 루프백(127.0.0.1)에만 공개됩니다
    * - ``clip_server``
      - CLIP 서버. 기본 모델은 다국어를 지원하는 ``xlm-roberta-base-ViT-B-32::laion5b-s13b-b90k``\ (512차원)이며, CPU에서 동작합니다
    * - ``content``
@@ -95,27 +96,20 @@ docker-multimodalsearch로 시험하기
 - 인터넷 연결(이미지와 CLIP 모델을 받는 데 사용합니다. README에 따르면 모델은 약 1.6GB입니다)
 - Linux에서는 OpenSearch를 위해 ``vm.max_map_count``\ 를 올려 둡니다(:doc:`guide-02`\ 의 준비 단계와 같습니다)
 
-15.9 버전 받기
---------------
+15.10 버전 받기
+---------------
 
-``docker-multimodalsearch``\ 의 기본 브랜치는 개발 중인 다음 버전을 따라가므로, ``v15.9.0`` 태그를 지정하여 받습니다.
+``docker-multimodalsearch``\ 의 기본 브랜치는 이후 버전에 맞춰 갱신되므로, ``v15.10.0`` 태그를 지정하여 받습니다.
 
 ::
 
-    $ git clone --branch v15.9.0 https://github.com/codelibs/docker-multimodalsearch.git
+    $ git clone --branch v15.10.0 https://github.com/codelibs/docker-multimodalsearch.git
     $ cd docker-multimodalsearch
     $ cp .env.example .env
 
-``.env``\ 를 열고 테마를 가져올 곳을 15.9용 브랜치로 변경합니다.
+``.env``\ 의 ``FESS_THEMES_REF=15.10.x``\ 는 테마를 ``fess-themes``\ 의 Fess 15.10용 브랜치 ``15.10.x``\ 에서 가져오는 지정입니다.
 
-::
-
-    FESS_THEMES_REF=15.9.x
-
-``v15.9.0``\ 의 ``.env.example``\ 은 ``FESS_THEMES_REF=main`` 그대로이지만, ``fess-themes``\ 의 ``main``\ 에 있는 ``mosaic`` 테마는 현재 Fess 15.10 이상용(``minFessVersion: 15.10``)입니다.
-15.9용 ``mosaic``\ 은 ``15.9.x`` 브랜치에 있습니다.
-
-``.env``\ 의 ``FESS_VERSION=15.9.0``\ 과 ``FESS_PLUGINS=fess-webapp-multimodal:15.9.0``\ 은 그대로 둡니다.
+``.env``\ 의 ``FESS_VERSION=15.10.0``\ 과 ``FESS_PLUGINS=fess-webapp-multimodal:15.10.0``\ 은 그대로 둡니다.
 플러그인 버전은 Fess 버전과 맞춰야 합니다.
 
 설정하고 기동하기
@@ -223,9 +217,9 @@ README에 따르면 동봉된 샘플에서는 43건(이미지 37건, HTML 5건, 
 오류가 발생하지 않아 알아차리기 어려우므로 주의하십시오.
 
 - 정렬 순서를 지정한 검색(``sort`` 파라미터). [시스템] > [일반]에서 "기본 정렬 값"을 설정하면 ``mosaic`` 테마가 그 값을 ``sort``\ 로 보내므로, 일반 검색도 여기에 해당합니다
-- 검색어에 검색 구문을 사용한 검색: 구문(``"산의 석양"``), 와일드카드(``dog*``), 부스트(``dog^2``), 제외(``-dog``), ``allintitle:``, ``allinurl:``
+- 검색어에 검색 구문을 사용한 검색: 구문(``"산의 석양"``), 부스트(``dog^2``), 제외(``-dog``), 범위 지정, ``allintitle:``, ``allinurl:``, ``*``\ 나 ``?``\ 만으로 이루어진 단어. ``dog*`` 같은 와일드카드, 전방 일치, 퍼지 검색 단어는 입력한 그대로 벡터화됩니다
 - 검색어 없이 라벨 등의 필터 조건만 있는 검색
-- 101번째 이후의 페이지(시작 위치가 ``rank.fusion.window_size``\ (기본값 200)의 절반 이상인 경우)
+- 깊은 페이지(시작 위치가 ``rank.fusion.window_size``\ (기본값 200)에 직전 검색 API 응답의 ``offset``\ 을 더한 값 이상인 경우. ``offset``\ 을 보내지 않으면 200 이상). 101번째 이후의 순서는 키워드 검색의 순서입니다
 - CLIP 서버에 연결할 수 없을 때(``fess.log``\ 에 ``Embedding provider is unavailable`` 등의 WARN이 출력됩니다)
 
 반면 검색어와 함께 ``filetype:jpg`` 같은 필드 지정이나 라벨 필터를 사용해도 벡터 검색은 실행되며, 그 조건으로 좁혀집니다.
@@ -233,16 +227,16 @@ README에 따르면 동봉된 샘플에서는 43건(이미지 37건, HTML 5건, 
 기존 Fess에 도입하기
 ====================
 
-``docker-multimodalsearch``\ 를 사용하지 않고 기존 Fess 15.9에 도입하는 경우 다음 절차로 진행합니다.
+``docker-multimodalsearch``\ 를 사용하지 않고 기존 Fess 15.10에 도입하는 경우 다음 절차로 진행합니다.
 
 1. 플러그인 설치하기
 --------------------
 
-``fess-webapp-multimodal``\ 의 15.9.x를 다음 중 한 가지 방법으로 설치하고 Fess를 재시작합니다.
+``fess-webapp-multimodal``\ 의 15.10.x를 다음 중 한 가지 방법으로 설치하고 Fess를 재시작합니다.
 
 - 관리 화면의 [시스템] > [플러그인] > [설치]
-- ``bin/fess-setup install plugin fess-webapp-multimodal:15.9.0``
-- Docker의 경우 환경 변수 ``FESS_PLUGINS``\ 에 ``fess-webapp-multimodal:15.9.0``\ 을 추가한다
+- ``bin/fess-setup install plugin fess-webapp-multimodal:15.10.0``
+- Docker의 경우 환경 변수 ``FESS_PLUGINS``\ 에 ``fess-webapp-multimodal:15.10.0``\ 을 추가한다
 
 자세한 내용은 `플러그인 <https://fess.codelibs.org/ko/stable/admin/plugin-guide.html>`__\ 을 참조하십시오.
 
@@ -294,7 +288,7 @@ README에 따르면 동봉된 샘플에서는 43건(이미지 37건, HTML 5건, 
 썸네일은 기본적으로 비활성화되어 있습니다.
 
 - [시스템] > [일반]에서 "썸네일 표시"를 활성화하고 저장합니다
-- 이미지, PDF, Office 문서의 썸네일 생성에는 ImageMagick 등의 외부 도구가 필요합니다. Docker의 기본(Alpine) 이미지에는 포함되어 있지 않으므로 ``-noble`` 이미지(예: ``ghcr.io/codelibs/fess:15.9.0-noble``)를 사용합니다
+- 이미지, PDF, Office 문서의 썸네일 생성에는 ImageMagick 등의 외부 도구가 필요합니다. Docker의 기본(Alpine) 이미지에는 포함되어 있지 않으므로 ``-noble`` 이미지(예: ``ghcr.io/codelibs/fess:15.10.0-noble``)를 사용합니다
 
 필요한 도구는 `썸네일 이미지 설정 <https://fess.codelibs.org/ko/stable/config/crawler-thumbnail.html>`__\ 을 참조하십시오.
 
@@ -348,7 +342,7 @@ CPU와 GPU
 ====
 
 - ``fess-webapp-multimodal``\ 은 텍스트로 GIF/JPEG/PNG 이미지를 찾는 기능입니다. 이미지로 검색하거나 문서에 포함된 이미지를 벡터화할 수는 없습니다
-- 시험해 보려면 ``docker-multimodalsearch``\ 의 ``v15.9.0``\ 을 사용하고 ``FESS_THEMES_REF=15.9.x``\ 를 지정합니다
+- 시험해 보려면 ``docker-multimodalsearch``\ 의 ``v15.10.0``\ 을 사용합니다
 - 설정은 ``content_chunker.*``\ 를 ``system.properties``\ (또는 ``-Dfess.system.*``)에 작성합니다
 - 벡터 검색이 사용되었는지는 검색 API의 ``searcher``\ 에 있는 ``multi_modal``\ 로 확인합니다
 - 영어 이외의 검색어(한국어 등)에는 다국어 모델이 필요하며, 텍스트 시맨틱 검색과는 같은 Fess에서 함께 사용할 수 없습니다
@@ -363,5 +357,5 @@ CPU와 GPU
 참고 자료
 =========
 
-- `docker-multimodalsearch(v15.9.0) <https://github.com/codelibs/docker-multimodalsearch/tree/v15.9.0>`__
-- `fess-webapp-multimodal(15.9.0) <https://github.com/codelibs/fess-webapp-multimodal/tree/fess-webapp-multimodal-15.9.0>`__
+- `docker-multimodalsearch(v15.10.0) <https://github.com/codelibs/docker-multimodalsearch/tree/v15.10.0>`__
+- `fess-webapp-multimodal(15.10.0) <https://github.com/codelibs/fess-webapp-multimodal/tree/fess-webapp-multimodal-15.10.0>`__

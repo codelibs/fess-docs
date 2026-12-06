@@ -20,12 +20,11 @@ Fess 是一款搜索服务器，它从这些位置收集文档并汇总到一个
 本实践指南面向的版本
 ====================
 
-实践指南中的各篇文章均以 Fess 15.9 为对象。
-页面上的项目名称、配置键和默认值均已在 15.9 中确认。
-介绍仅在 15.10 及以后版本中可用的功能时，会在文中明确注明。
+实践指南中的各篇文章均以 Fess 15.10 为对象。
+页面上的项目名称、配置键和默认值以 15.10 为准。
 
 指向参考文档的链接以 ``https://fess.codelibs.org/zh-cn/stable/`` 开头，指向当前稳定版的文档。
-如果使用的是其他版本，请将 URL 中的 ``stable`` 替换为版本号（例如 ``15.9``\ ），在相应页面上确认项目名称和默认值。
+如果使用的是其他版本，请将 URL 中的 ``stable`` 替换为版本号（例如 ``15.10``\ ），在相应页面上确认项目名称和默认值。
 
 什么是 Fess
 ===========
@@ -34,9 +33,9 @@ Fess 是一款用 Java 编写的开源全文搜索服务器。
 它采用 Apache License 2.0 许可证，在商业环境中也可以免费使用。
 
 文档的存储和搜索使用 OpenSearch。
-Fess 15.9 在启动时会检查连接目标，如果不是 OpenSearch 3 及以上版本，就会中止启动。
+Fess 15.10 在启动时会检查连接目标，如果不是 OpenSearch 3 及以上版本，就会中止启动。
 它无法连接 OpenSearch 2 及更早版本，也无法连接 Elasticsearch。
-15.9 移除了以前内置在 Fess 中的搜索引擎，因此必须另外准备 OpenSearch（在 Docker 配置中，OpenSearch 容器也会一同启动）。
+以前内置在 Fess 中的搜索引擎已在 15.9 中移除，因此必须另外准备 OpenSearch（在 Docker 配置中，OpenSearch 容器也会一同启动）。
 
 一个 Fess 实例包含以下全部内容：
 
@@ -80,12 +79,12 @@ Fess 的组成
 本体功能与插件
 ==============
 
-在 Fess 15.9 中，许多功能以插件的形式与本体分开提供。
+在 Fess 15.10 中，许多功能以插件的形式与本体分开提供。
 所需的插件是否已预先安装，取决于安装方式。
 
 - 通过 ZIP、RPM、DEB 安装的 Fess 不包含任何插件
-- Docker 标准镜像（例如 ``ghcr.io/codelibs/fess:15.9.0``\ ）预装了以下 7 个插件：\ ``fess-script-groovy``\ 、\ ``fess-storage-s3``\ 、\ ``fess-storage-gcs``\ 、\ ``fess-sso-saml``\ 、\ ``fess-sso-spnego``\ 、\ ``fess-sso-entraid``\ 、\ ``fess-sso-oidc``
-- Docker slim 镜像（例如 ``15.9.0-slim``\ ）不包含插件
+- Docker 标准镜像（例如 ``ghcr.io/codelibs/fess:15.10.0``\ ）预装了以下 7 个插件：\ ``fess-script-groovy``\ 、\ ``fess-storage-s3``\ 、\ ``fess-storage-gcs``\ 、\ ``fess-sso-saml``\ 、\ ``fess-sso-spnego``\ 、\ ``fess-sso-entraid``\ 、\ ``fess-sso-oidc``
+- Docker slim 镜像（例如 ``15.10.0-slim``\ ）不包含插件
 
 下表汇总了主要功能及其所需的插件。
 
@@ -115,7 +114,7 @@ Fess 的组成
      - ``/api/v2/``\ （搜索、标签、建议、热门词、健康检查等）和管理 API
      - ``/api/v1/``\ （\ ``fess-webapp-v1-api``\ ）、\ ``/json`` 和 ``/suggest``\ （\ ``fess-webapp-classic-api``\ ）。Fess Site Search 使用 ``/api/v1/``\ ，因此需要 ``fess-webapp-v1-api``
    * - AI 相关
-     - 语义搜索和 AI 搜索模式（RAG）的机制。如果使用部署在 OpenSearch 中的嵌入模型，语义搜索不需要插件
+     - 语义搜索和 AI 搜索模式（RAG）的机制（均为实验性功能）。如果使用部署在 OpenSearch 中的嵌入模型，语义搜索不需要插件
      - 与 LLM 或外部嵌入模型的连接（\ ``fess-llm-ollama``\ 、\ ``fess-llm-openai``\ 、\ ``fess-llm-gemini``\ 、\ ``fess-llm-bedrock``\ ）、MCP 服务器（\ ``fess-webapp-mcp``\ ）、图像搜索（\ ``fess-webapp-multimodal``\ ）
 
 在表中“需要插件”一列中，Docker 标准镜像只包含 S3 和 GCS、4 种 SSO 以及 Groovy。
@@ -127,11 +126,11 @@ Fess 的组成
 
 可以通过以下任一方式安装插件。
 安装或删除插件后，需要重启 Fess。
-插件的版本应与 Fess 的版本保持一致（Fess 15.9 对应 15.9.x）。
+插件的版本应与 Fess 的版本保持一致（Fess 15.10 对应 15.10.x）。
 
 - 在管理页面的 [系统] > [插件] 中点击 [安装]，然后从列表中选择
 - 在命令行中执行 ``bin/fess-setup install plugin <插件名>:<版本>``
-- 在 Docker 中，在环境变量 ``FESS_PLUGINS`` 中以空格分隔指定，例如 ``fess-ds-slack:15.9.0 fess-webapp-mcp:15.9.0``
+- 在 Docker 中，在环境变量 ``FESS_PLUGINS`` 中以空格分隔指定，例如 ``fess-ds-slack:15.10.0 fess-webapp-mcp:15.10.0``
 
 数据存储插件的用法在 :doc:`datastore-basics` 中介绍，自行开发插件的方法在 :doc:`guide-17` 中介绍。
 

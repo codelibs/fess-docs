@@ -14,7 +14,7 @@ Fess のデータストアプラグインを使うと、3 つのサービスの�
 
 プラグインのインストール、ハンドラー名・パラメーター・スクリプトの書き方、ジョブの作り方といったデータストア共通の手順は :doc:`datastore-basics` にまとめています。
 先にそちらを読んでから進めてください。
-記事中の設定値は Fess 15.9 と、15.9.0 版の各プラグインに合わせています。
+記事中の設定値は Fess 15.10 と、15.10.0 版の各プラグインに合わせています。
 
 この記事で作る構成
 ==================
@@ -45,7 +45,7 @@ Docker で動かしている場合は、環境変数 ``FESS_PLUGINS`` にプラ�
 .. code-block:: yaml
 
     environment:
-      - FESS_PLUGINS=fess-ds-gsuite:15.9.0 fess-ds-microsoft365:15.9.0 fess-ds-box:15.9.0
+      - FESS_PLUGINS=fess-ds-gsuite:15.10.0 fess-ds-microsoft365:15.10.0 fess-ds-box:15.10.0
 
 管理画面や ``fess-setup`` で入れた場合は、インストール後に Fess の再起動が必要です（\ ``FESS_PLUGINS`` は Fess の起動前にインストールするため、再起動は不要です）。
 
@@ -99,7 +99,7 @@ Google Drive：共有ドライブを取り込む
 Google 側の準備
 ---------------
 
-15.9 の ``fess-ds-gsuite`` は、既定で ``crawl_target=shared_drives`` として動きます。
+15.10 の ``fess-ds-gsuite`` は、既定で ``crawl_target=shared_drives`` として動きます。
 ドメイン内のすべての共有ドライブを、ドメイン管理者になりすまして読み取る方式です。
 
 1. Google Cloud コンソールでプロジェクトを作り、Google Drive API を有効にする
@@ -309,7 +309,7 @@ API の呼び出しを間引きたいときは、\ ``readInterval``\ （ミリ�
 --------------
 
 - Entra ID のクライアントシークレットには、作成時に決めた有効期限があります。期限が切れると認証エラーになり取り込めなくなるので、期限前に新しいシークレットを作ってパラメーターの ``client_secret`` を差し替えます。
-- Google のアクセストークンは、プラグインが使うライブラリによって自動で更新されます。15.9 では ``refresh_token_interval`` は無視され、警告がログに出ます。
+- Google のアクセストークンは、プラグインが使うライブラリによって自動で更新されます。15.10 では ``refresh_token_interval`` は無視され、警告がログに出ます。
 - Box のアクセストークンは ``refresh_token_interval``\ （既定 3540 秒）ごとに自動で更新されます。
 
 取り込みきれない場合
@@ -350,5 +350,5 @@ Google Drive では、429、500、502、503、504 の応答とレート制限に
 - `Microsoft 365 コネクタ <https://fess.codelibs.org/ja/stable/config/datastore/ds-microsoft365.html>`__
 - `Box コネクタ <https://fess.codelibs.org/ja/stable/config/datastore/ds-box.html>`__
 - `データストア設定 <https://fess.codelibs.org/ja/stable/admin/dataconfig-guide.html>`__
-- `fess-ds-microsoft365 15.9.0 README（Graph 権限の一覧） <https://github.com/codelibs/fess-ds-microsoft365/blob/fess-ds-microsoft365-15.9.0/README.md>`__
-- `fess-ds-box 15.9.0 README（file.roles と root_folder_id） <https://github.com/codelibs/fess-ds-box/blob/fess-ds-box-15.9.0/README.md>`__
+- `fess-ds-microsoft365 15.10.0 README（Graph 権限の一覧） <https://github.com/codelibs/fess-ds-microsoft365/blob/fess-ds-microsoft365-15.10.0/README.md>`__
+- `fess-ds-box 15.10.0 README（file.roles と root_folder_id） <https://github.com/codelibs/fess-ds-box/blob/fess-ds-box-15.10.0/README.md>`__

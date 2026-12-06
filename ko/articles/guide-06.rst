@@ -19,7 +19,7 @@ Fess의 데이터 저장소 플러그인을 사용하면 4개 도구의 정보�
 이 글에서는 도구마다 "그대로 옮겨 적으면 동작하는 최소 구성"을 제시하고, 각 설정에서 위의 함정을 어떻게 피하는지 설명합니다.
 플러그인 설치, 핸들러 이름·파라미터·스크립트 작성법, 작업 만드는 법과 같은 데이터 저장소 공통 절차는 :doc:`datastore-basics`\ 에 정리되어 있습니다.
 먼저 그 글을 읽은 후 진행하십시오.
-글 속의 설정값은 Fess 15.9와 각 플러그인의 15.9.0 버전에 맞추었습니다.
+글 속의 설정값은 Fess 15.10과 각 플러그인의 15.10.0 버전에 맞추었습니다.
 
 이 글에서 만드는 구성
 =====================
@@ -50,7 +50,7 @@ Docker로 실행하는 경우, 환경 변수 ``FESS_PLUGINS``\ 에 플러그인 
 .. code-block:: yaml
 
     environment:
-      - FESS_PLUGINS=fess-ds-git:15.9.0 fess-ds-atlassian:15.9.0 fess-ds-slack:15.9.0
+      - FESS_PLUGINS=fess-ds-git:15.10.0 fess-ds-atlassian:15.10.0 fess-ds-slack:15.10.0
 
 관리 화면이나 ``fess-setup``\ 으로 설치한 경우에는 설치 후 Fess를 재시작합니다.
 
@@ -108,7 +108,7 @@ GitHub의 classic 토큰이라면 ``repo`` 스코프, GitLab이라면 ``read_rep
 
 각 줄의 의미는 다음과 같습니다.
 
-- ``base_url``\ : 스크립트의 ``url``\ 은 ``base_url``\ 과 저장소 내 경로를 그대로 연결한 값입니다. 생략하면 ``url``\ 이 빈 문자열이 되어, 모든 파일이 같은 문서 ID가 되어 서로 덮어씁니다. 끝은 ``/``\ 로 마치고, 브랜치 이름은 크롤링하는 브랜치(기본값은 원격의 기본 브랜치, 바꿀 때는 ``commit_id``\ )와 맞춥니다.
+- ``base_url``\ : 스크립트의 ``url``\ 은 ``base_url``\ 에 저장소 내 경로를 연결한 값입니다(경로 안의 ``%``\ ·\ ``#``\ ·\ ``?``\ 는 퍼센트 인코딩됩니다). 생략하면 ``url``\ 이 빈 문자열이 되어, 모든 파일이 같은 문서 ID가 되어 서로 덮어씁니다. 끝은 ``/``\ 로 마치고, 브랜치 이름은 크롤링하는 브랜치(기본값은 원격의 기본 브랜치, 바꿀 때는 ``commit_id``\ )와 맞춥니다.
 - ``username`` / ``password``\ : 둘 다 지정했을 때만 인증에 사용됩니다. 토큰은 ``uri``\ 에 넣지 말고 ``password``\ 에 적습니다(\ ``password``\ 는 저장 시 암호화되지만 ``uri``\ 는 암호화되지 않습니다).
 - ``include_pattern``\ : 저장소 내 경로(예: ``docs/setup.md``\ ) 전체와 일치하는 정규 표현식입니다. URL이 아닙니다.
 - ``title=path``\ : 파일 이름만 담긴 ``name``\ 으로 하면 ``README.md``\ 처럼 이름이 같은 파일을 검색 결과에서 구별할 수 없으므로 경로를 사용합니다.
@@ -364,4 +364,4 @@ Slack에서 재시도를 다 쓰면 그 크롤링은 중단됩니다.
 - `Slack 커넥터 <https://fess.codelibs.org/ko/stable/config/datastore/ds-slack.html>`__
 - `데이터 저장소 크롤링 <https://fess.codelibs.org/ko/stable/admin/dataconfig-guide.html>`__
 - `일반 <https://fess.codelibs.org/ko/stable/admin/general-guide.html>`__
-- `fess-ds-slack 15.9.0 README(스코프와 권한 동기화) <https://github.com/codelibs/fess-ds-slack/blob/fess-ds-slack-15.9.0/README.md>`__
+- `fess-ds-slack 15.10.0 README(스코프와 권한 동기화) <https://github.com/codelibs/fess-ds-slack/blob/fess-ds-slack-15.10.0/README.md>`__

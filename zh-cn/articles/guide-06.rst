@@ -19,7 +19,7 @@
 本文针对每个工具给出“照抄即可运行的最小配置”，并说明各项设置如何避开上述陷阱。
 插件的安装，处理程序名称、参数和脚本的写法，以及作业的创建方法等数据存储通用的步骤，已汇总在 :doc:`datastore-basics` 中。
 请先阅读该文章再继续。
-文中的设置值以 Fess 15.9 和各插件的 15.9.0 版本为准。
+文中的设置值以 Fess 15.10 和各插件的 15.10.0 版本为准。
 
 本文要构建的配置
 ================
@@ -50,7 +50,7 @@
 .. code-block:: yaml
 
     environment:
-      - FESS_PLUGINS=fess-ds-git:15.9.0 fess-ds-atlassian:15.9.0 fess-ds-slack:15.9.0
+      - FESS_PLUGINS=fess-ds-git:15.10.0 fess-ds-atlassian:15.10.0 fess-ds-slack:15.10.0
 
 如果通过管理页面或 ``fess-setup`` 安装，请在安装后重启 Fess。
 
@@ -108,7 +108,7 @@ GitHub 的 classic 令牌需要 ``repo`` 作用域，GitLab 需要 ``read_reposi
 
 各行的含义如下。
 
-- ``base_url``：脚本中的 ``url`` 是将 ``base_url`` 与仓库内的路径直接连接而成的值。如果省略，``url`` 会成为空字符串，所有文件都会得到相同的文档 ID 并相互覆盖。末尾请以 ``/`` 结束，分支名称要与爬取的分支一致（默认是远程的默认分支，需要更改时使用 ``commit_id``）。
+- ``base_url``：脚本中的 ``url`` 是将仓库内的路径连接到 ``base_url`` 后得到的值（路径中的 ``%``、``#``、``?`` 会进行百分号编码）。如果省略，``url`` 会成为空字符串，所有文件都会得到相同的文档 ID 并相互覆盖。末尾请以 ``/`` 结束，分支名称要与爬取的分支一致（默认是远程的默认分支，需要更改时使用 ``commit_id``）。
 - ``username`` / ``password``：只有两者都指定时才会用于认证。不要把令牌嵌入 ``uri``，而是写在 ``password`` 中（``password`` 在保存时会被加密，``uri`` 则不会）。
 - ``include_pattern``：与仓库内路径（例如 ``docs/setup.md``）整体匹配的正则表达式。它不是 URL。
 - ``title=path``：如果使用只有文件名的 ``name``，就无法在搜索结果中区分 ``README.md`` 这类同名文件，因此使用路径。
@@ -364,4 +364,4 @@ Slack 用完重试次数后，该次爬取会中断。
 - `Slack连接器 <https://fess.codelibs.org/zh-cn/stable/config/datastore/ds-slack.html>`__
 - `数据存储爬取 <https://fess.codelibs.org/zh-cn/stable/admin/dataconfig-guide.html>`__
 - `常规 <https://fess.codelibs.org/zh-cn/stable/admin/general-guide.html>`__
-- `fess-ds-slack 15.9.0 README（作用域与权限同步） <https://github.com/codelibs/fess-ds-slack/blob/fess-ds-slack-15.9.0/README.md>`__
+- `fess-ds-slack 15.10.0 README（作用域与权限同步） <https://github.com/codelibs/fess-ds-slack/blob/fess-ds-slack-15.10.0/README.md>`__

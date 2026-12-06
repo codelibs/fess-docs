@@ -9,23 +9,24 @@
 使用关键词搜索时，只能通过文件名或元数据中包含的词语找到图像。
 
 使用多模态搜索插件 ``fess-webapp-multimodal``，就可以用“山间日落”“狗”这样的词语，搜索内容与之相近的图像。
-本文将在 Fess 15.9 中完成以下操作。
+该插件使用实验性功能语义搜索（参见 `实验性（Experimental）功能 <https://fess.codelibs.org/zh-cn/stable/config/experimental-features.html>`__）。
+本文将在 Fess 15.10 中完成以下操作。
 
-- 以 15.9 版本启动用于验证的 Docker 环境 ``docker-multimodalsearch``，爬取图像并进行搜索
+- 以 15.10 版本启动用于验证的 Docker 环境 ``docker-multimodalsearch``，爬取图像并进行搜索
 - 通过搜索 API 的响应，确认图像是通过向量找到的
 - 掌握集成到现有 Fess 时所需的设置以及容易出错的地方
 
 能做什么、不能做什么
 ====================
 
-首先整理一下 15.9 中 ``fess-webapp-multimodal`` 的适用范围。
+首先整理一下 15.10 中 ``fess-webapp-multimodal`` 的适用范围。
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
    * - 项目
-     - 15.9 中的行为
+     - 15.10 中的行为
    * - 搜索方向
      - 仅支持用文本查找图像。没有上传图像来查找相似图像的功能
    * - 会被向量化的图像
@@ -69,7 +70,7 @@ CLIP 是一种将文本和图像转换到同一向量空间的模型。
 =================================
 
 ``docker-multimodalsearch`` 是一个 Docker Compose 环境，汇集了所需的容器和设置，便于立即试用多模态搜索。
-在 ``v15.9.0`` 标签中，会启动以下服务。
+在 ``v15.10.0`` 标签中，会启动以下服务。
 
 .. list-table::
    :header-rows: 1
@@ -78,9 +79,9 @@ CLIP 是一种将文本和图像转换到同一向量空间的模型。
    * - 服务
      - 作用
    * - ``fess01``
-     - Fess 本体。镜像为 ``ghcr.io/codelibs/fess:15.9.0-noble``，启动时会安装插件 ``fess-webapp-multimodal:15.9.0``。搜索页面使用图像画廊型主题 ``mosaic``
+     - Fess 本体。镜像为 ``ghcr.io/codelibs/fess:15.10.0-noble``，启动时会安装插件 ``fess-webapp-multimodal:15.10.0``。搜索页面使用图像画廊型主题 ``mosaic``
    * - ``search01``
-     - OpenSearch 3.9.0。端口 9200 仅在主机的环回地址（127.0.0.1）上公开
+     - OpenSearch 3.10.1。端口 9200 仅在主机的环回地址（127.0.0.1）上公开
    * - ``clip_server``
      - CLIP 服务器。默认模型为支持多语言的 ``xlm-roberta-base-ViT-B-32::laion5b-s13b-b90k``\ （512 维），在 CPU 上运行
    * - ``content``
@@ -95,27 +96,20 @@ CLIP 是一种将文本和图像转换到同一向量空间的模型。
 - 互联网连接（用于获取镜像和 CLIP 模型。根据 README，模型约 1.6 GB）
 - 在 Linux 上，需要为 OpenSearch 调高 ``vm.max_map_count``\ （与 :doc:`guide-02` 中的准备步骤相同）
 
-获取 15.9 版本
---------------
+获取 15.10 版本
+---------------
 
-``docker-multimodalsearch`` 的默认分支跟随正在开发的下一个版本，因此请指定 ``v15.9.0`` 标签进行获取。
+``docker-multimodalsearch`` 的默认分支会随之后的版本更新，因此请指定 ``v15.10.0`` 标签进行获取。
 
 ::
 
-    $ git clone --branch v15.9.0 https://github.com/codelibs/docker-multimodalsearch.git
+    $ git clone --branch v15.10.0 https://github.com/codelibs/docker-multimodalsearch.git
     $ cd docker-multimodalsearch
     $ cp .env.example .env
 
-打开 ``.env``，将主题的获取来源改为 15.9 用的分支。
+``.env`` 中的 ``FESS_THEMES_REF=15.10.x`` 表示从 ``fess-themes`` 中面向 Fess 15.10 的分支 ``15.10.x`` 获取主题。
 
-::
-
-    FESS_THEMES_REF=15.9.x
-
-``v15.9.0`` 的 ``.env.example`` 中仍为 ``FESS_THEMES_REF=main``，但 ``fess-themes`` 的 ``main`` 上的 ``mosaic`` 主题目前面向 Fess 15.10 及以上版本（``minFessVersion: 15.10``）。
-15.9 用的 ``mosaic`` 位于 ``15.9.x`` 分支。
-
-``.env`` 中的 ``FESS_VERSION=15.9.0`` 和 ``FESS_PLUGINS=fess-webapp-multimodal:15.9.0`` 保持不变。
+``.env`` 中的 ``FESS_VERSION=15.10.0`` 和 ``FESS_PLUGINS=fess-webapp-multimodal:15.10.0`` 保持不变。
 插件版本必须与 Fess 版本一致。
 
 设置并启动
@@ -223,9 +217,9 @@ CLIP 是一种将文本和图像转换到同一向量空间的模型。
 这种情况不会报错，很难察觉，请务必注意。
 
 - 指定了排序顺序的搜索（``sort`` 参数）。如果在 [系统] > [通用] 中设置了「默认排序值」，``mosaic`` 主题会将该值作为 ``sort`` 发送，因此普通搜索也属于这种情况
-- 搜索词中使用了搜索语法的搜索：短语（``"山间日落"``）、通配符（``dog*``）、加权（``dog^2``）、排除（``-dog``）、``allintitle:``、``allinurl:``
+- 搜索词中使用了搜索语法的搜索：短语（``"山间日落"``）、加权（``dog^2``）、排除（``-dog``）、范围指定、``allintitle:``、``allinurl:``\ ，以及只由 ``*`` 或 ``?`` 组成的词。``dog*`` 之类的通配符、前缀匹配和模糊搜索的词会按输入原样向量化
 - 没有搜索词、只有标签等筛选条件的搜索
-- 第 101 条及以后的页面（起始位置达到 ``rank.fusion.window_size``\ （默认值 200）的一半及以上时）
+- 深层页面（起始位置达到 ``rank.fusion.window_size``\ （默认值 200）加上上一次搜索 API 响应中的 ``offset`` 及以上时；不发送 ``offset`` 时为 200 及以上）。第 101 条以后按关键词搜索的顺序排列
 - 无法连接 CLIP 服务器时（``fess.log`` 中会输出 ``Embedding provider is unavailable`` 等 WARN）
 
 另一方面，即使在搜索词中同时使用 ``filetype:jpg`` 之类的字段指定或标签筛选，也会执行向量搜索，并按该条件进行筛选。
@@ -233,16 +227,16 @@ CLIP 是一种将文本和图像转换到同一向量空间的模型。
 集成到现有 Fess
 ===============
 
-如果不使用 ``docker-multimodalsearch``，而是集成到现有的 Fess 15.9 中，请按以下步骤操作。
+如果不使用 ``docker-multimodalsearch``，而是集成到现有的 Fess 15.10 中，请按以下步骤操作。
 
 1. 安装插件
 -----------
 
-通过以下任一方式安装 ``fess-webapp-multimodal`` 的 15.9.x，然后重启 Fess。
+通过以下任一方式安装 ``fess-webapp-multimodal`` 的 15.10.x，然后重启 Fess。
 
 - 管理页面的 [系统] > [插件] > [安装]
-- ``bin/fess-setup install plugin fess-webapp-multimodal:15.9.0``
-- 使用 Docker 时，将 ``fess-webapp-multimodal:15.9.0`` 添加到环境变量 ``FESS_PLUGINS`` 中
+- ``bin/fess-setup install plugin fess-webapp-multimodal:15.10.0``
+- 使用 Docker 时，将 ``fess-webapp-multimodal:15.10.0`` 添加到环境变量 ``FESS_PLUGINS`` 中
 
 详细信息请参阅 `插件 <https://fess.codelibs.org/zh-cn/stable/admin/plugin-guide.html>`__。
 
@@ -294,7 +288,7 @@ CLIP 是一种将文本和图像转换到同一向量空间的模型。
 缩略图默认处于禁用状态。
 
 - 在 [系统] > [通用] 中启用「显示缩略图」并保存
-- 生成图像、PDF 和 Office 文档的缩略图需要 ImageMagick 等外部工具。Docker 的默认（Alpine）镜像中不包含这些工具，因此请使用 ``-noble`` 镜像（例如 ``ghcr.io/codelibs/fess:15.9.0-noble``）
+- 生成图像、PDF 和 Office 文档的缩略图需要 ImageMagick 等外部工具。Docker 的默认（Alpine）镜像中不包含这些工具，因此请使用 ``-noble`` 镜像（例如 ``ghcr.io/codelibs/fess:15.10.0-noble``）
 
 所需工具请参阅 `缩略图配置 <https://fess.codelibs.org/zh-cn/stable/config/crawler-thumbnail.html>`__。
 
@@ -348,7 +342,7 @@ CPU 与 GPU
 ====
 
 - ``fess-webapp-multimodal`` 是用文本查找 GIF/JPEG/PNG 图像的功能。无法用图像进行搜索，也无法将嵌入在文档中的图像向量化
-- 如果要试用，请使用 ``docker-multimodalsearch`` 的 ``v15.9.0``，并指定 ``FESS_THEMES_REF=15.9.x``
+- 如果要试用，请使用 ``docker-multimodalsearch`` 的 ``v15.10.0``
 - 将 ``content_chunker.*`` 设置写在 ``system.properties``\ （或 ``-Dfess.system.*``）中
 - 是否使用了向量搜索，可通过搜索 API 的 ``searcher`` 中的 ``multi_modal`` 确认
 - 英语以外的搜索词（如中文）需要多语言模型，并且不能与文本的语义搜索在同一个 Fess 中同时使用
@@ -363,5 +357,5 @@ CPU 与 GPU
 参考资料
 ========
 
-- `docker-multimodalsearch（v15.9.0） <https://github.com/codelibs/docker-multimodalsearch/tree/v15.9.0>`__
-- `fess-webapp-multimodal（15.9.0） <https://github.com/codelibs/fess-webapp-multimodal/tree/fess-webapp-multimodal-15.9.0>`__
+- `docker-multimodalsearch（v15.10.0） <https://github.com/codelibs/docker-multimodalsearch/tree/v15.10.0>`__
+- `fess-webapp-multimodal（15.10.0） <https://github.com/codelibs/fess-webapp-multimodal/tree/fess-webapp-multimodal-15.10.0>`__

@@ -5,7 +5,7 @@ Digging into Search Logs with OpenSearch Dashboards
 Introduction
 ============
 
-In Fess 15.9, [System Info] > [Search Log] in the administration screen shows the zero-hit rate, the click-through rate, the distribution of click positions, response times, search counts by day of week and hour, and search counts by role and group.
+In Fess 15.10, [System Info] > [Search Log] in the administration screen shows the zero-hit rate, the click-through rate, the distribution of click positions, response times, search counts by day of week and hour, and search counts by role and group.
 Each table can be downloaded as CSV.
 The workflow of finding problematic search terms and fixing them with synonyms or Key Match is described in :doc:`guide-08`.
 
@@ -39,10 +39,10 @@ Add the files for Dashboards to the directory where you placed ``compose.yaml`` 
 ::
 
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-dashboards3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-dashboards3.yaml
     $ mkdir dashboards
-    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/dashboards/Dockerfile
-    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/dashboards/opensearch_dashboards.yml
+    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/Dockerfile
+    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/opensearch_dashboards.yml
 
 Start it by specifying the three Compose files.
 
@@ -50,7 +50,7 @@ Start it by specifying the three Compose files.
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-dashboards3.yaml up -d
 
-The first ``up`` builds an image from ``opensearch-dashboards:3.9.0`` with the ``securityDashboards`` plugin removed.
+The first ``up`` builds an image from ``opensearch-dashboards:3.10.0`` with the ``securityDashboards`` plugin removed.
 The container connects to ``OPENSEARCH_HOSTS='["http://search01:9200"]'`` on the ``search_net`` network and publishes port 5601.
 
 Open ``http://localhost:5601`` in a browser; if the home page appears, it is running.
@@ -68,7 +68,7 @@ In the ZIP distribution, it is at ``extension/kibana/fess_log.ndjson`` in the ex
 
     $ docker cp fess01:/usr/share/fess/extension/kibana/fess_log.ndjson .
 
-You can also get the same file from GitHub at ``https://raw.githubusercontent.com/codelibs/fess/fess-15.9.0/src/main/assemblies/extension/kibana/fess_log.ndjson``.
+You can also get the same file from GitHub at ``https://raw.githubusercontent.com/codelibs/fess/fess-15.10.0/src/main/assemblies/extension/kibana/fess_log.ndjson``.
 
 1. Open [Dashboards Management] from the left menu and select [Saved objects]
 2. Click [Import], select ``fess_log.ndjson`` and import it
@@ -82,7 +82,7 @@ Watch How the Bundled Dashboard Counts
 --------------------------------------
 
 ``fess_log*`` spans every index whose name starts with ``fess_log``, and the bundled visualizations do not filter by index.
-In 15.9, click logs contain the search term (``searchWord``) and ``requestedAt``, so the count in "search-term-rank", for example, adds up searches and clicks.
+In 15.10, click logs contain the search term (``searchWord``) and ``requestedAt``, so the count in "search-term-rank", for example, adds up searches and clicks.
 If you use AI Search mode, chat logs (``fess_log.chat_log``) are also mixed into the counts and response times.
 
 To count searches only, enter the following condition in the search bar at the top of the dashboard before reading it.
@@ -355,5 +355,5 @@ References
 - `Search Log Visualization Configuration <https://fess.codelibs.org/stable/config/admin-opensearch-dashboards.html>`__
 - `General Settings <https://fess.codelibs.org/stable/admin/general-guide.html>`__
 - `Docker Installation (Detailed Guide) <https://fess.codelibs.org/stable/install/install-docker.html>`__
-- `docker-fess Compose files (GitHub) <https://github.com/codelibs/docker-fess/tree/v15.9.0/compose>`__
+- `docker-fess Compose files (GitHub) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__
 - `OpenSearch Dashboards <https://opensearch.org/docs/latest/dashboards/index/>`__

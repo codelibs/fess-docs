@@ -6,8 +6,7 @@ Valoriser les connaissances avec Fess
 =====================================
 
 Ce guide pratique explique comment rendre les informations de votre organisation consultables avec Fess et en faire une plateforme de recherche que l'on continue d'utiliser.
-Chaque article porte sur Fess 15.9 et décrit concrètement les champs des écrans de configuration, les clés de configuration et la manière de vérifier que tout a fonctionné.
-Les fonctionnalités disponibles uniquement à partir de la version 15.10 sont signalées explicitement dans les articles.
+Chaque article porte sur Fess 15.10 et décrit concrètement les champs des écrans de configuration, les clés de configuration et la manière de vérifier que tout a fonctionné.
 
 Choisir selon votre objectif
 ============================

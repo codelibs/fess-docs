@@ -11,7 +11,7 @@ La búsqueda de texto completo integrada en un NAS tampoco funciona entre distin
 
 Una forma de resolver este problema es instalar un servidor de búsqueda de texto completo dedicado a los servidores de archivos.
 Esta página resume los puntos que conviene comprobar antes de adoptar Fess, un servidor de búsqueda de texto completo de código abierto, para buscar en servidores de archivos.
-El contenido corresponde a Fess 15.9.
+El contenido corresponde a Fess 15.10.
 
 Público objetivo
 ================
@@ -54,7 +54,7 @@ En la consola de administración, vaya a [Rastreador] > [Sistema de archivos] e 
      - ``gcs://bucket-name/prefix/``
      - Google Cloud Storage (requiere el plugin ``fess-storage-gcs``)
 
-Los protocolos que gestiona el propio Fess se determinan con el ajuste ``crawler.file.protocols``, cuyo valor predeterminado en 15.9 es ``file,smb,smb1,ftp``.
+Los protocolos que gestiona el propio Fess se determinan con el ajuste ``crawler.file.protocols``, cuyo valor predeterminado en 15.10 es ``file,smb,smb1,ftp``.
 En 15.9, ``s3`` y ``gcs`` se separaron del propio Fess y pasaron a ser plugins.
 La imagen de Docker incluye ambos plugins; en un Fess instalado desde el ZIP o los paquetes RPM/DEB, instálelos desde [Sistema] > [Plugin] y reinicie Fess antes de usarlos.
 
@@ -174,7 +174,7 @@ Los principales formatos admitidos son los siguientes.
 Para ver la lista completa, consulte `Archivos objetivo de búsqueda <https://fess.codelibs.org/es/supported-files.html>`__.
 
 Los archivos que no contienen texto, como los PDF de imagen y los documentos escaneados, no permiten buscar en su contenido tal cual.
-En Fess 15.9 se puede habilitar el OCR con Tesseract, que lee el texto de archivos de imagen, de imágenes incrustadas en documentos de Office y de PDF que no contienen texto.
+En Fess 15.10 se puede habilitar el OCR con Tesseract, que lee el texto de archivos de imagen, de imágenes incrustadas en documentos de Office y de PDF que no contienen texto.
 El OCR está deshabilitado de forma predeterminada.
 Instale ``tesseract`` en el host donde se ejecuta el rastreador y establezca ``crawler.document.ocr.enabled=true``.
 Los PDF en los que solo algunas páginas son imágenes escaneadas no están cubiertos.

@@ -14,7 +14,7 @@ Fess의 데이터 저장소 플러그인을 사용하면 3개 서비스의 파�
 
 플러그인 설치, 핸들러 이름·파라미터·스크립트 작성법, 작업 만드는 법 등 데이터 저장소에 공통된 절차는 :doc:`datastore-basics`\ 에 정리되어 있습니다.
 먼저 그 글을 읽은 다음 진행하십시오.
-글에 나오는 설정값은 Fess 15.9와 각 플러그인의 15.9.0 버전에 맞추었습니다.
+글에 나오는 설정값은 Fess 15.10과 각 플러그인의 15.10.0 버전에 맞추었습니다.
 
 이 글에서 만드는 구성
 =====================
@@ -45,7 +45,7 @@ Docker로 실행하는 경우에는 환경 변수 ``FESS_PLUGINS``\ 에 플러�
 .. code-block:: yaml
 
     environment:
-      - FESS_PLUGINS=fess-ds-gsuite:15.9.0 fess-ds-microsoft365:15.9.0 fess-ds-box:15.9.0
+      - FESS_PLUGINS=fess-ds-gsuite:15.10.0 fess-ds-microsoft365:15.10.0 fess-ds-box:15.10.0
 
 관리 화면이나 ``fess-setup``\ 으로 설치한 경우에는 설치 후 Fess를 재시작해야 합니다(\ ``FESS_PLUGINS``\ 는 Fess가 시작되기 전에 설치하므로 재시작이 필요 없습니다).
 
@@ -99,7 +99,7 @@ Google Drive: 공유 드라이브 가져오기
 Google 측 준비
 --------------
 
-15.9의 ``fess-ds-gsuite``\ 는 기본적으로 ``crawl_target=shared_drives``\ 로 동작합니다.
+15.10의 ``fess-ds-gsuite``\ 는 기본적으로 ``crawl_target=shared_drives``\ 로 동작합니다.
 도메인 안의 모든 공유 드라이브를 도메인 관리자로 가장하여 읽는 방식입니다.
 
 1. Google Cloud 콘솔에서 프로젝트를 만들고 Google Drive API를 사용 설정한다
@@ -309,7 +309,7 @@ API 호출 간격을 벌리고 싶을 때는 ``readInterval``\ (밀리초)로 1�
 ----------------
 
 - Entra ID의 클라이언트 시크릿에는 만들 때 정한 유효 기간이 있습니다. 기한이 지나면 인증 오류가 나서 가져올 수 없게 되므로, 기한 전에 새 시크릿을 만들어 파라미터의 ``client_secret``\ 을 교체합니다.
-- Google의 액세스 토큰은 플러그인이 사용하는 라이브러리가 자동으로 갱신합니다. 15.9에서는 ``refresh_token_interval``\ 이 무시되고 경고가 로그에 출력됩니다.
+- Google의 액세스 토큰은 플러그인이 사용하는 라이브러리가 자동으로 갱신합니다. 15.10에서는 ``refresh_token_interval``\ 이 무시되고 경고가 로그에 출력됩니다.
 - Box의 액세스 토큰은 ``refresh_token_interval``\ (기본값 3540초)마다 자동으로 갱신됩니다.
 
 다 가져오지 못하는 경우
@@ -350,5 +350,5 @@ Google Drive에서는 429, 500, 502, 503, 504 응답과 속도 제한으로 인�
 - `Microsoft 365 커넥터 <https://fess.codelibs.org/ko/stable/config/datastore/ds-microsoft365.html>`__
 - `Box 커넥터 <https://fess.codelibs.org/ko/stable/config/datastore/ds-box.html>`__
 - `데이터 저장소 설정 <https://fess.codelibs.org/ko/stable/admin/dataconfig-guide.html>`__
-- `fess-ds-microsoft365 15.9.0 README(Graph 권한 목록) <https://github.com/codelibs/fess-ds-microsoft365/blob/fess-ds-microsoft365-15.9.0/README.md>`__
-- `fess-ds-box 15.9.0 README(file.roles와 root_folder_id) <https://github.com/codelibs/fess-ds-box/blob/fess-ds-box-15.9.0/README.md>`__
+- `fess-ds-microsoft365 15.10.0 README(Graph 권한 목록) <https://github.com/codelibs/fess-ds-microsoft365/blob/fess-ds-microsoft365-15.10.0/README.md>`__
+- `fess-ds-box 15.10.0 README(file.roles와 root_folder_id) <https://github.com/codelibs/fess-ds-box/blob/fess-ds-box-15.10.0/README.md>`__

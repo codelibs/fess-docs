@@ -12,7 +12,7 @@ Con los plugins de almacén de datos de Fess, puede importarlos registro a regis
 En este artículo se explica cómo configurar la importación de cada una de las tres fuentes y cómo filtrar por fuente, programar las ejecuciones y comprobar los resultados.
 Los pasos comunes a todos los almacenes de datos, como la instalación de plugins, la escritura del nombre del manejador, los parámetros y el script, y la creación de trabajos, se reúnen en :doc:`datastore-basics`.
 Léalo antes de continuar.
-Los valores de configuración de este artículo corresponden a Fess 15.9 y a la versión 15.9.0 de cada plugin.
+Los valores de configuración de este artículo corresponden a Fess 15.10 y a la versión 15.10.0 de cada plugin.
 
 La configuración que crearemos
 ==============================
@@ -43,7 +43,7 @@ Si ejecuta Fess con Docker, indique los tres plugins, separados por espacios, en
 .. code-block:: yaml
 
     environment:
-      - "FESS_PLUGINS=fess-ds-db:15.9.0 fess-ds-csv:15.9.0 fess-ds-salesforce:15.9.0"
+      - "FESS_PLUGINS=fess-ds-db:15.10.0 fess-ds-csv:15.10.0 fess-ds-salesforce:15.10.0"
 
 Si los instala desde la consola de administración o con ``fess-setup``, debe reiniciar Fess.
 

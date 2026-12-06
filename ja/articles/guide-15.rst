@@ -8,7 +8,7 @@ SSO とアクセス保護で検索基盤を守る
 社内の検索基盤には、権限で守られた文書が集まります。
 利用者に Fess 専用のパスワードを配るのではなく、社内の ID 基盤（IdP）でログインさせ、そのグループで検索結果を絞り込みたい、というのが多くの導入現場での要件です。
 
-本記事では、Fess 15.9 で次の設定を行い、動いていることを確かめるところまでを説明します。
+本記事では、Fess 15.10 で次の設定を行い、動いていることを確かめるところまでを説明します。
 
 - Entra ID・OpenID Connect・SAML・SPNEGO のいずれかでシングルサインオン（SSO）する
 - 「ログインが必要」で、ログインしていない利用者に検索させない
@@ -64,7 +64,7 @@ OpenID Connect だけは、プラグイン名（``oidc``）と ``sso.type`` の�
 プラグインを入れる
 ------------------
 
-Docker イメージ（``ghcr.io/codelibs/fess:15.9.0``）には 4 つの SSO プラグインが入っています（``-slim`` の付くイメージには入っていません）。
+Docker イメージ（``ghcr.io/codelibs/fess:15.10.0``）には 4 つの SSO プラグインが入っています（``-slim`` の付くイメージには入っていません）。
 ZIP・DEB・RPM 版には同梱されないため、［システム］>［プラグイン］の［インストール］から入れるか、次のコマンドで入れます。
 
 ::
@@ -72,7 +72,7 @@ ZIP・DEB・RPM 版には同梱されないため、［システム］>［プラ
     $ bin/fess-setup install plugin fess-sso-entraid
 
 導入・削除の後は Fess を再起動します。
-プラグインは Fess と同じマイナーバージョン（15.9.x）を使ってください。
+プラグインは Fess と同じマイナーバージョン（15.10.x）を使ってください。
 
 プラグインがないまま「SSOタイプ」を選ぶと、 ``/sso/`` はログイン画面に戻るだけになり、 ``fess.log`` に ``No SSO authenticator is registered as ...`` という WARN が 1 回出ます。
 
@@ -81,7 +81,7 @@ ZIP・DEB・RPM 版には同梱されないため、［システム］>［プラ
 
 ［全般］で入力した値は ``system.properties`` に保存されます（ZIP 版は ``app/WEB-INF/conf/`` 、DEB・RPM 版は ``/etc/fess/``）。
 OpenID Connect・SAML・Entra ID の項目はログイン処理のたびに読まれるので、保存すれば再起動なしで使われます。
-SPNEGO の項目はプロセス全体で共有されるため、変更後に再起動が必要です。
+SPNEGO の項目も、変更すると次のログインから新しい値が使われます。ただし、設定の値を変えずに keytab、``krb5.conf``\ 、ログイン設定ファイルを差し替えた場合は、再起動が必要です。
 
 Docker の ``fess01`` コンテナにはボリュームがなく、 ``docker compose down`` の後に ``up`` すると［全般］の設定が消えます。
 コンテナを作り直す前に、［システム情報］>［バックアップ］から ``system.properties`` をダウンロードし、作り直した後に同じ画面からアップロードして戻します。
@@ -196,7 +196,7 @@ IdP のメタデータ URL を読み込む機能はありません。
 ログインは Fess の ``/sso/`` から始める SP-Initiated のみで、IdP のポータルのタイルから始めるログインは拒否されます。
 
 本番では、 ``system.properties`` に ``saml.security.want_assertions_signed=true`` を追加し、アサーションの署名を必須にします。
-署名や暗号化の設定は［全般］に項目がなく、JVM のシステムプロパティでも指定できないため、ファイルに直接書きます。
+署名や暗号化の設定は［全般］に項目がないため、``system.properties`` に直接書きます（ファイルにないキーは、``-Dfess.system.<キー>`` や環境変数 ``FESS_SYSTEM_<KEY>`` からも読まれます）。
 
 .. warning::
 
@@ -209,7 +209,7 @@ SPNEGO（Windows 統合認証）
 ドメインに参加した Windows からパスワードを入力せずにログインさせるには、``fess-sso-spnego`` を使います。
 AD への SPN 登録（``setspn -S HTTP/<Fessのホスト名> <サービスアカウント>``）、 ``app/WEB-INF/classes/`` への ``krb5.conf`` と ``auth_login.conf`` の作成、ブラウザーのイントラネット設定が必要です。
 グループは［全般］の「LDAP」セクションの設定で AD から取得します。
-手順は `Windows統合認証によるSSO設定 <https://fess.codelibs.org/ja/stable/config/sso-spnego.html>`__ に沿って進め、［全般］の SPNEGO 項目を変えたら再起動します。
+手順は `Windows統合認証によるSSO設定 <https://fess.codelibs.org/ja/stable/config/sso-spnego.html>`__ に沿って進めます。［全般］の SPNEGO 項目の変更は、次のログインから反映されます。
 
 SSO が動いていることを確かめる
 ==============================
@@ -257,7 +257,7 @@ HTTPS で公開する
 ---------------------------------
 
 Nginx などで TLS を終端し、Fess には HTTP で転送する構成では、Fess が受け取るリクエストは ``http://`` に見えます。
-このままだと SAML のアサーション検証（``Destination`` の照合）が失敗し、SPNEGO の Basic 認証フォールバックも提示されません。
+このままだと SPNEGO の Basic 認証フォールバックが提示されません。SAML の ``Destination`` と ``Recipient`` は ``saml.sp.base.url`` から作る ACS の URL と照合されるので、「SPベースURL」には外部から見える ``https`` の URL を設定します。
 
 ``tomcat_config.properties`` で、外部から見えるスキームとポートを Fess に伝えます。
 このファイルは ZIP 版では ``lib/classes/`` 、DEB・RPM 版と Docker イメージでは ``/etc/fess/`` にあります。
@@ -270,6 +270,8 @@ Nginx などで TLS を終端し、Fess には HTTP で転送する構成では�
 
 プロキシ側では、 ``Host`` ヘッダーを元のまま Fess に渡します（Nginx なら ``proxy_set_header Host $host;``）。
 Fess はリクエスト URL のホスト名を ``Host`` ヘッダーから組み立てるためです。
+あわせて ``proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`` を設定し、プロキシのアドレスが ``rate.limit.trusted.proxies``\ （既定は ``127.0.0.1,::1``\ ）に含まれない場合は追加します。
+そうしないと、ログの IP アドレスがプロキシのものになり、ログインの回数制限で全利用者が 1 つのアドレスとして数えられます。
 
 あわせて、 ``fess_config.properties`` の ``session.cookie.secure=true`` でセッション Cookie に ``Secure`` 属性を付けます。
 既定（空）では Tomcat の判断に任せますが、TLS をプロキシで終端する本番環境では ``true`` を明示します。
@@ -300,7 +302,7 @@ API の呼び出し方は :doc:`guide-11` で扱うので、ここでは安全�
 - 「有効期限」を設定し、期限が来たら作り直します。不要になったトークンは削除します
 - トークンはサーバー側に置き、ブラウザーで動く JavaScript には埋め込みません
 - 「パラメーター名」は空のままにします。設定すると、URL パラメーターでパーミッションを追加できるようになります
-- トークンを発行できる ``admin-accesstoken`` ロールと、値を表示できる ``admin-accesstoken-view`` ロールは、管理者と同等に扱います
+- トークンを発行して値を表示できる ``admin-accesstoken`` ロールは、管理者と同等に扱います（``admin-accesstoken-view`` ロールには、トークンの値は表示されません）
 
 ログを残す期間を決める
 ======================
@@ -321,11 +323,12 @@ API の呼び出し方は :doc:`guide-11` で扱うので、ここでは安全�
 複数台で動かす場合
 ==================
 
-Fess 15.9 のログインセッションは、各 Fess プロセスのメモリ上にあります。
-SSO の途中で使う値（OpenID Connect の ``state`` や SAML の AuthnRequest ID）もセッションに入るため、ロードバランサーの背後に複数台を置く場合は、同じ利用者を同じ Fess に振り分けるスティッキーセッションを有効にします。
+Fess のログインセッションは、既定では各 Fess プロセスのメモリ上にあります。
+SSO の途中で使う値（OpenID Connect の ``state`` や SAML の AuthnRequest ID）もセッションに入るため、ロードバランサーの背後に複数台を置く場合は、同じ利用者を同じ Fess に振り分けるスティッキーセッションを有効にするか、全台に環境変数 ``FESS_SESSION_STORE=opensearch`` を設定してセッションを OpenSearch で共有します（Experimental）。
 複数台構成そのものは :doc:`guide-14` を参照してください。
 
-なお、セッションを OpenSearch に保存して複数台で共有する機能と、ローカルユーザーのパスキーログインは 15.10 以降の機能です。
+共有する場合は、全台の SSO プラグインを 15.10 にそろえます。Entra ID などの注意点は、`ノード間でのHTTPセッション共有 <https://fess.codelibs.org/ja/stable/config/session-store.html>`__ と各 SSO のリファレンスを参照してください。
+ローカルユーザーのパスキーログインも Experimental の機能で、既定では無効です。
 
 次に読む記事
 ============

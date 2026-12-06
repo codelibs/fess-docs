@@ -8,7 +8,7 @@ Einleitung
 Bei Einstellungen, die über die Administrationsoberfläche angesammelt wurden, lässt sich später nicht nachvollziehen, wer wann was geändert hat.
 Und wenn Sie in einer Testumgebung geprüfte Einstellungen in die Produktion übernehmen, wiederholen Sie dieselben Bildschirmschritte von Hand.
 
-In diesem Artikel schreiben wir die Einstellungen von Fess 15.9 als Dateien in ein Git-Repository, wenden sie per Skript auf eine neu gestartete Docker-Umgebung an und prüfen, dass sie angewendet wurden.
+In diesem Artikel schreiben wir die Einstellungen von Fess 15.10 als Dateien in ein Git-Repository, wenden sie per Skript auf eine neu gestartete Docker-Umgebung an und prüfen, dass sie angewendet wurden.
 Dazu verwenden wir die Compose-Dateien von docker-fess, die Admin API von Fess und deren Kommandozeilen-Client fessctl.
 
 Den Umfang von Sicherungen und das Wiederherstellungsverfahren behandeln wir hier nicht.
@@ -32,7 +32,7 @@ Wie Sie sie als Code abbilden, hängt davon ab, wo sie gespeichert sind.
      - Image-Tag in der Compose-Datei und ``FESS_PLUGINS``
    * - Einträge in ``fess_config.properties`` (z. B. ``app.cipher.key``)
      - Datei im Container
-     - ``-Dfess.config.<Schlüssel>`` in ``FESS_JAVA_OPTS``
+     - ``-Dfess.config.<Schlüssel>`` in ``FESS_JAVA_OPTS`` (geheime Werte in der Umgebungsvariable ``FESS_CONFIG_<KEY>``)
    * - Einträge unter [System] > [Allgemein]
      - ``system.properties`` im Container
      - ``-Dfess.system.<Schlüssel>`` in ``FESS_JAVA_OPTS``
@@ -43,7 +43,7 @@ Wie Sie sie als Code abbilden, hängt davon ab, wo sie gespeichert sind.
      - ``FESS_DICTIONARY_PATH`` im OpenSearch-Container
      - Wörterbuch-Upload über die Admin API (fessctl)
    * - Zugriffstokens, Wert des Verschlüsselungsschlüssels
-     - Tokens in OpenSearch, Verschlüsselungsschlüssel in den Startoptionen
+     - Tokens in OpenSearch, Verschlüsselungsschlüssel in einer Umgebungsvariable
      - Nicht in Git, sondern in ``.env`` oder in CI-Secrets ablegen
 
 Der Container ``fess01`` von docker-fess hat kein Volume, daher verschwindet ``system.properties`` bei ``docker compose down`` zusammen mit dem Container.
@@ -57,8 +57,8 @@ In diesem Artikel verwalten wir die folgenden Dateien mit Git.
 ::
 
     fess-infra/
-    ├── compose.yaml               Datei aus docker-fess v15.9.0
-    ├── compose-opensearch3.yaml   Datei aus docker-fess v15.9.0
+    ├── compose.yaml               Datei aus docker-fess v15.10.0
+    ├── compose-opensearch3.yaml   Datei aus docker-fess v15.10.0
     ├── compose-site.yaml          Abweichungen für die eigene Umgebung
     ├── dict/
     │   └── synonym.txt            Synonym-Wörterbuch
@@ -72,14 +72,14 @@ Docker-Aufbau auf eine Version festlegen
 Compose-Dateien abrufen
 -----------------------
 
-Rufen Sie die Dateien des Tags ``v15.9.0`` von docker-fess ab.
-``compose.yaml`` verweist auf das Image ``ghcr.io/codelibs/fess:15.9.0`` und ``compose-opensearch3.yaml`` auf ``ghcr.io/codelibs/fess-opensearch:3.9.0``, damit sind die Versionen festgelegt.
+Rufen Sie die Dateien des Tags ``v15.10.0`` von docker-fess ab.
+``compose.yaml`` verweist auf das Image ``ghcr.io/codelibs/fess:15.10.0`` und ``compose-opensearch3.yaml`` auf ``ghcr.io/codelibs/fess-opensearch:3.10.1``, damit sind die Versionen festgelegt.
 
 ::
 
     $ mkdir fess-infra && cd fess-infra
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
 
 Bearbeiten Sie diese beiden Dateien nicht, sondern schreiben Sie die Abweichungen Ihrer Umgebung in eine separate Datei.
 Bei einem Versionswechsel von docker-fess müssen Sie dann nur die Dateien neu abrufen.
@@ -94,11 +94,13 @@ Erstellen Sie ``compose-site.yaml``.
     services:
       fess01:
         environment:
-          - "FESS_PLUGINS=fess-ds-git:15.9.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.app.cipher.key=${FESS_CIPHER_KEY:?FESS_CIPHER_KEY is not set} -Dfess.system.purge.searchlog.day=180"
+          - "FESS_PLUGINS=fess-ds-git:15.10.0"
+          - "FESS_CONFIG_APP_CIPHER_KEY=${FESS_CIPHER_KEY:?FESS_CIPHER_KEY is not set}"
+          - "FESS_JAVA_OPTS=-Dfess.system.purge.searchlog.day=180"
 
-- In ``FESS_PLUGINS`` geben Sie die beim Start herunterzuladenden Plugins im Format ``Name:Version`` durch Leerzeichen getrennt an. Verwenden Sie dieselbe Version 15.9.x wie Fess. Das Plugin ``fess-ds-git`` im Beispiel dient dazu, Git-Repositorys über einen Datenspeicher zu crawlen. Die Download-Quelle ist fest auf ``maven.codelibs.org`` eingestellt, daher können Sie hier nur veröffentlichte Plugins angeben, und der Container muss ins Internet gelangen können
+- In ``FESS_PLUGINS`` geben Sie die beim Start herunterzuladenden Plugins im Format ``Name:Version`` durch Leerzeichen getrennt an. Verwenden Sie dieselbe Version 15.10.x wie Fess. Das Plugin ``fess-ds-git`` im Beispiel dient dazu, Git-Repositorys über einen Datenspeicher zu crawlen. Die Download-Quelle ist fest auf ``maven.codelibs.org`` eingestellt, daher können Sie hier nur veröffentlichte Plugins angeben, und der Container muss ins Internet gelangen können
 - ``-Dfess.config.<Schlüssel>`` hat Vorrang vor dem gleichnamigen Eintrag in ``fess_config.properties``
+- Übergeben Sie geheime Werte wie den Verschlüsselungsschlüssel in einer Umgebungsvariable ``FESS_CONFIG_<KEY>`` (der Schlüssel in Großbuchstaben, jedes Zeichen außer Buchstaben und Ziffern durch ``_`` ersetzt). Anders als eine ``-D``-Option wird sie von ``ps`` und ``docker top`` nicht angezeigt
 - ``-Dfess.system.<Schlüssel>`` wird zum Standardwert eines Eintrags unter [Allgemein]. ``purge.searchlog.day`` im Beispiel ist die Anzahl der Tage bei „Alte Suchprotokolle löschen“ unter [Allgemein]
 
 Compose führt ``environment`` pro Variablenname zusammen, daher bleiben ``SEARCH_ENGINE_HTTP_URL`` und die übrigen Variablen aus ``compose.yaml`` erhalten.
@@ -108,7 +110,7 @@ Overlays wie ``compose-openai.yaml`` setzen ebenfalls ``FESS_PLUGINS`` und ``FES
 .. note::
 
    ``-Dfess.system.<Schlüssel>`` wird nur verwendet, wenn ``system.properties`` den Schlüssel nicht enthält.
-   Sobald Sie [Allgemein] in der Administrationsoberfläche einmal speichern oder ``fessctl general update`` ausführen, werden alle Einträge dieses Bildschirms in ``system.properties`` geschrieben, und von da an haben diese Werte Vorrang.
+   Beim Speichern von [Allgemein] in der Administrationsoberfläche oder mit ``fessctl general update`` werden Einträge, die noch den Wert aus dieser Option haben, nicht in ``system.properties`` geschrieben. Wenn Sie einen Wert ändern und speichern, wird er in ``system.properties`` abgelegt und hat von da an Vorrang.
    In diesem Zustand wirkt eine Änderung des Werts in ``compose-site.yaml`` erst, wenn Sie mit ``down`` den Container neu erstellen.
 
 Verschlüsselungsschlüssel festlegen
@@ -129,7 +131,7 @@ Wenn Sie den Schlüssel ändern, nachdem Anmeldedaten gespeichert wurden, lassen
 Auch wenn Sie eine Sicherung in einer anderen Umgebung wiederherstellen, brauchen Sie denselben Schlüssel (:doc:`guide-10`).
 Bewahren Sie ihn zusätzlich zu ``.env`` auch an anderer Stelle auf, etwa in einem Passwortmanager.
 
-Der Wert von ``FESS_JAVA_OPTS`` ist über ``docker inspect`` sichtbar.
+Die Werte von Umgebungsvariablen sind über ``docker inspect`` sichtbar.
 Wenn Sie das vermeiden möchten, mounten Sie stattdessen ``fess_config.properties`` unter ``/opt/fess`` (siehe „Anwendung von Konfigurationsdateien“ in `Installation mit Docker (Detailliert) <https://fess.codelibs.org/de/stable/install/install-docker.html>`__).
 
 Starten
@@ -152,7 +154,7 @@ Daher erstellen Sie das erste Token in jeder neuen Umgebung einmalig über die A
 1. Melden Sie sich unter ``http://localhost:8080/admin/`` mit ``admin`` / ``admin`` an und legen Sie das geforderte neue Passwort fest (mindestens 8 Zeichen)
 2. Öffnen Sie [System] > [Zugriffstoken] und klicken Sie auf [Neu erstellen]
 3. Geben Sie bei „Name“ ``fess-infra`` und bei „Berechtigungen“ ``{role}admin-api`` ein und klicken Sie auf [Erstellen]
-4. Öffnen Sie das erstellte Token in der Liste und kopieren Sie den Wert von „Token“
+4. Öffnen Sie das erstellte Token in der Liste und kopieren Sie den Wert mit der Schaltfläche zum Kopieren im Feld „Token“ (der Wert wird verdeckt angezeigt)
 
 Hängen Sie den kopierten Wert an ``.env`` an.
 
@@ -168,7 +170,7 @@ fessctl vorbereiten
 ===================
 
 fessctl ist ein Kommandozeilenwerkzeug, das die Admin API aufruft.
-Installieren Sie mit fester Version die Version 0.4.0, deren Standardwerte für Fess 15.9 ausgelegt sind.
+Installieren Sie fessctl 0.4.0 mit fester Version. Der Standardwert von ``FESS_VERSION`` ist in 0.4.0 ``15.9.0``; deshalb geben Sie in einem späteren Schritt ``15.10.0`` an.
 Python 3.13 oder höher ist erforderlich.
 
 ::
@@ -179,7 +181,7 @@ Python 3.13 oder höher ist erforderlich.
 Die folgenden Skripte verwenden außerdem ``jq`` und ``curl``, um Werte aus den Antworten zu extrahieren.
 
 fessctl liest den Endpunkt aus ``FESS_ENDPOINT`` (Standardwert ``http://localhost:8080``), das Token aus ``FESS_ACCESS_TOKEN`` und die Version des verbundenen Fess aus ``FESS_VERSION``.
-Setzen Sie ``FESS_VERSION`` auf ``15.9.0``.
+Setzen Sie ``FESS_VERSION`` auf ``15.10.0``.
 Der Grund ist, dass sich die Art der API-Aufrufe je nach Version unterscheidet.
 
 Prüfen Sie die Verbindung.
@@ -187,7 +189,7 @@ Prüfen Sie die Verbindung.
 ::
 
     $ set -a; . ./.env; set +a
-    $ export FESS_VERSION=15.9.0
+    $ export FESS_VERSION=15.10.0
     $ fessctl ping
     $ fessctl webconfig list
 
@@ -231,7 +233,7 @@ Das Skript ist dafür gedacht, auf eine neue Umgebung angewendet zu werden; exis
     cd "$(dirname "$0")"
     if [ -f .env ]; then set -a; . ./.env; set +a; fi
     export FESS_ENDPOINT="${FESS_ENDPOINT:-http://localhost:8080}"
-    export FESS_VERSION=15.9.0
+    export FESS_VERSION=15.10.0
 
     until curl -fsS "$FESS_ENDPOINT/api/v2/health" > /dev/null; do sleep 10; done
     fessctl ping
@@ -295,7 +297,7 @@ Wenn ``apply.sh`` mit dem Exit-Code 0 endet, prüfen Sie Folgendes in dieser Rei
 
        $ fessctl plugin installed
 
-   Wenn ``fess-ds-git`` 15.9.0 in der Liste steht, ist es installiert.
+   Wenn ``fess-ds-git`` 15.10.0 in der Liste steht, ist es installiert.
    Schlägt der Download eines Plugins aus ``FESS_PLUGINS`` fehl, startet Fess trotzdem, und in ``docker compose ... logs fess01`` erscheint lediglich ``Failed to download``; prüfen Sie es daher hier.
 
 2. Der Wert unter [Allgemein] wurde übernommen
@@ -377,7 +379,7 @@ Hier zeigen wir nur ein Beispielskript, das mit derselben Vorbereitung wie ``app
     set -euo pipefail
     cd "$(dirname "$0")"
     if [ -f .env ]; then set -a; . ./.env; set +a; fi
-    export FESS_VERSION=15.9.0
+    export FESS_VERSION=15.10.0
     dest="backup/$(date +%Y%m%d)"
     umask 077
     mkdir -p "$dest"

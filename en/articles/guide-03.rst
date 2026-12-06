@@ -8,7 +8,7 @@ Introduction
 When you want to add search to an intranet portal or a product site, it is not realistic to ask users to remember the URL of Fess.
 What is expected is a search box in the header of the pages they always open, and a results page that looks like part of that site.
 
-In this article, we use Fess 15.9 to try, in order, the following three methods, all of which are completed on the browser side only.
+In this article, we use Fess 15.10 to try, in order, the following three methods, all of which are completed on the browser side only.
 
 - Place an HTML search form on an existing page and show the results on the Fess search page
 - Use Fess Site Search (FSS) to show search results inside a page of the existing site
@@ -21,7 +21,7 @@ Building your own screens by calling the search API from the server of a busines
 Prerequisites
 =============
 
-- Following the steps in :doc:`guide-02`, Fess 15.9 is running with Docker Compose at ``http://localhost:8080/``, and at least one thing has been crawled
+- Following the steps in :doc:`guide-02`, Fess 15.10 is running with Docker Compose at ``http://localhost:8080/``, and at least one thing has been crawled
 - A local HTML file to stand in for the existing site
 
 An existing site is normally on a different origin (the combination of scheme, host, and port) from Fess.
@@ -100,7 +100,7 @@ About Suggestions
 -----------------
 
 The `Search Form Integration <https://fess.codelibs.org/stable/config/search-form-integration.html>`__ page includes an example that adds suggestions to the form.
-However, ``/js/suggestor.js`` and ``/js/jquery-3.7.1.min.js``, which that example loads, are not included in Fess 15.9, so the example does not work as is in 15.9.
+However, ``/js/suggestor.js`` and ``/js/jquery-3.7.1.min.js``, which that example loads, are not included in Fess 15.10, so the example does not work as is in 15.10.
 The form part (sending ``q`` to ``/search``) can be used as it is.
 
 To show suggestions in the search box of an existing site, use one of the following.
@@ -123,14 +123,14 @@ Installing the v1 API Plugin
 ----------------------------
 
 FSS calls ``/api/v1`` of Fess.
-Fess 15.9 itself provides only ``/api/v2``; ``/api/v1`` is provided by the ``fess-webapp-v1-api`` plugin.
+Fess 15.10 itself provides only ``/api/v2``; ``/api/v1`` is provided by the ``fess-webapp-v1-api`` plugin.
 This plugin is not bundled with the Docker image.
 
 With Docker Compose, add the following line to ``environment`` of ``fess01`` in ``compose.yaml``.
 
 .. code-block:: yaml
 
-    - "FESS_PLUGINS=fess-webapp-v1-api:15.9.0"
+    - "FESS_PLUGINS=fess-webapp-v1-api:15.10.0"
 
 If you already specify other plugins, list them in the same value, separated by spaces.
 After saving, run ``up -d`` with both Compose files.
@@ -222,7 +222,7 @@ To show different documents to each department, have users log in on the Fess se
 Changing the Look of the Fess Search Page
 =========================================
 
-In 15.9, the search page is rendered by a "theme", which bundles HTML, CSS, and JavaScript.
+In 15.10, the search page is rendered by a "theme", which bundles HTML, CSS, and JavaScript.
 The [Page Design] screen and JSP editing of earlier versions no longer exist.
 If nothing is configured, the bundled ``bootstrap`` theme is used.
 
@@ -240,7 +240,7 @@ The Fess project publishes themes such as ``docsearch``, which is designed for d
 
 1. Open [System] > [Theme]
 2. Under "Install Theme", choose a theme in "Name" and click [Select]
-3. In "Version", choose the version for 15.9 (``15.9.x``) and click [Install]
+3. In "Version", keep the latest version for 15.10 (``15.10.x``, selected from the start) and click [Install]
 4. In "Default Theme" above the list, choose the installed theme and click [Set]
 
 When you reopen ``http://localhost:8080/``, the page is shown with the new theme.
@@ -289,7 +289,7 @@ If it is loaded from ``/themes/bootstrap/``, the default theme setting has not t
 Things to Watch Out for with Themes
 -----------------------------------
 
-- The search page carries a ``Content-Security-Policy`` header that limits the sources of scripts, styles, and images to Fess itself. Fonts and scripts from external CDNs are not loaded, so include them in the theme ZIP
+- The search page carries a ``Content-Security-Policy`` header that limits the sources of scripts, styles, and the like to Fess itself (images can also be loaded from external URLs). Fonts and scripts from external CDNs are not loaded, so include them in the theme ZIP
 - The search page is not shown inside an ``iframe`` of another page (because the default of ``theme.index.frame.ancestors`` is ``'none'``). To show search results inside a portal, use FSS
 - ``fess01`` in Docker has no volumes. Uploaded themes are placed inside the container and the default theme setting is saved in ``system.properties``, so both disappear when the container is recreated with ``down``. Normally use ``stop``/``start``, and after recreating the container, upload and configure the theme again
 - The bundled theme is built for ``/api/v2`` of the same version of Fess. After upgrading Fess, copy the new bundled theme again and reapply your changes

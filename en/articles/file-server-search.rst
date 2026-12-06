@@ -11,7 +11,7 @@ The full-text search built into a NAS cannot span devices either.
 
 One way to solve this problem is to set up a full-text search server dedicated to your file servers.
 This page summarizes the points you should check before adopting Fess, an open source full-text search server, to search file servers.
-The content is based on Fess 15.9.
+The content is based on Fess 15.10.
 
 Target Audience
 ===============
@@ -54,7 +54,7 @@ In the admin console, go to [Crawler] > [File System] and enter the location whe
      - ``gcs://bucket-name/prefix/``
      - Google Cloud Storage (requires the ``fess-storage-gcs`` plugin)
 
-The protocols handled by Fess itself are determined by the ``crawler.file.protocols`` setting, whose default in 15.9 is ``file,smb,smb1,ftp``.
+The protocols handled by Fess itself are determined by the ``crawler.file.protocols`` setting, whose default in 15.10 is ``file,smb,smb1,ftp``.
 In 15.9, ``s3`` and ``gcs`` were moved out of Fess itself into plugins.
 Both plugins are bundled in the Docker image, but on Fess installed from the ZIP or RPM/DEB packages, install them from [System] > [Plugin] and restart Fess before using them.
 
@@ -174,7 +174,7 @@ The main supported formats are as follows.
 For the complete list, see `Supported File Formats <https://fess.codelibs.org/supported-files.html>`__.
 
 Files that contain no text, such as image PDFs and scanned documents, cannot have their body text searched as they are.
-In Fess 15.9 you can enable OCR with Tesseract, which reads text from image files, images embedded in Office documents, and PDFs that contain no text.
+In Fess 15.10 you can enable OCR with Tesseract, which reads text from image files, images embedded in Office documents, and PDFs that contain no text.
 OCR is disabled by default.
 Install ``tesseract`` on the host where the crawler runs and set ``crawler.document.ocr.enabled=true``.
 PDFs in which only some pages are scanned images are not covered.

@@ -14,7 +14,7 @@ Dieser Artikel zeigt für jeden Dienst eine Minimalkonfiguration, die sich unver
 
 Schritte, die für alle Datenspeicher gleich sind – Plugins installieren, Handler-Namen, Parameter, Skripte schreiben und Jobs anlegen –, sind in :doc:`datastore-basics` zusammengefasst.
 Lesen Sie zuerst diesen Artikel, bevor Sie fortfahren.
-Die Einstellungen in diesem Artikel beziehen sich auf Fess 15.9 und die Version 15.9.0 der jeweiligen Plugins.
+Die Einstellungen in diesem Artikel beziehen sich auf Fess 15.10 und die Version 15.10.0 der jeweiligen Plugins.
 
 Was wir aufbauen
 ================
@@ -45,7 +45,7 @@ Wenn Fess unter Docker läuft, können Sie Plugin-Namen und Versionen, durch Lee
 .. code-block:: yaml
 
     environment:
-      - FESS_PLUGINS=fess-ds-gsuite:15.9.0 fess-ds-microsoft365:15.9.0 fess-ds-box:15.9.0
+      - FESS_PLUGINS=fess-ds-gsuite:15.10.0 fess-ds-microsoft365:15.10.0 fess-ds-box:15.10.0
 
 Wenn Sie die Plugins über die Administrationsoberfläche oder mit ``fess-setup`` installieren, müssen Sie Fess nach der Installation neu starten (``FESS_PLUGINS`` installiert die Plugins vor dem Start von Fess, daher ist dort kein Neustart nötig).
 
@@ -99,7 +99,7 @@ Google Drive: Freigegebene Ablagen importieren
 Vorbereitung bei Google
 -----------------------
 
-In 15.9 arbeitet ``fess-ds-gsuite`` standardmäßig mit ``crawl_target=shared_drives``.
+In 15.10 arbeitet ``fess-ds-gsuite`` standardmäßig mit ``crawl_target=shared_drives``.
 Dabei werden alle freigegebenen Ablagen der Domain gelesen, indem sich das Plugin als Domainadministrator ausgibt.
 
 1. In der Google Cloud Console ein Projekt anlegen und die Google Drive API aktivieren
@@ -309,7 +309,7 @@ Ablauf von Zugangsdaten
 -----------------------
 
 - Ein Clientgeheimnis in Entra ID hat die bei der Erstellung festgelegte Gültigkeitsdauer. Nach Ablauf schlägt die Authentifizierung fehl und es wird nichts mehr importiert; erstellen Sie daher vor Ablauf ein neues Geheimnis und ersetzen Sie ``client_secret`` in den Parametern.
-- Google-Zugriffstoken werden von der Bibliothek, die das Plugin verwendet, automatisch erneuert. In 15.9 wird ``refresh_token_interval`` ignoriert und eine Warnung protokolliert.
+- Google-Zugriffstoken werden von der Bibliothek, die das Plugin verwendet, automatisch erneuert. In 15.10 wird ``refresh_token_interval`` ignoriert und eine Warnung protokolliert.
 - Box-Zugriffstoken werden alle ``refresh_token_interval`` Sekunden (Standard 3540) automatisch erneuert.
 
 Wenn nicht alles importiert wird
@@ -350,5 +350,5 @@ Referenzen
 - `Microsoft 365-Konnektor <https://fess.codelibs.org/de/stable/config/datastore/ds-microsoft365.html>`__
 - `Box-Konnektor <https://fess.codelibs.org/de/stable/config/datastore/ds-box.html>`__
 - `Datenspeicher-Konfiguration <https://fess.codelibs.org/de/stable/admin/dataconfig-guide.html>`__
-- `fess-ds-microsoft365 15.9.0 README (Liste der Graph-Berechtigungen) <https://github.com/codelibs/fess-ds-microsoft365/blob/fess-ds-microsoft365-15.9.0/README.md>`__
-- `fess-ds-box 15.9.0 README (file.roles und root_folder_id) <https://github.com/codelibs/fess-ds-box/blob/fess-ds-box-15.9.0/README.md>`__
+- `fess-ds-microsoft365 15.10.0 README (Liste der Graph-Berechtigungen) <https://github.com/codelibs/fess-ds-microsoft365/blob/fess-ds-microsoft365-15.10.0/README.md>`__
+- `fess-ds-box 15.10.0 README (file.roles und root_folder_id) <https://github.com/codelibs/fess-ds-box/blob/fess-ds-box-15.10.0/README.md>`__

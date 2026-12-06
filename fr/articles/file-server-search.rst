@@ -11,7 +11,7 @@ La recherche plein texte intégrée à un NAS ne fonctionne pas non plus d'un ap
 
 L'une des façons de résoudre ce problème consiste à mettre en place un serveur de recherche plein texte dédié aux serveurs de fichiers.
 Cette page résume les points à vérifier avant d'adopter Fess, un serveur de recherche plein texte open source, pour rechercher dans des serveurs de fichiers.
-Le contenu correspond à Fess 15.9.
+Le contenu correspond à Fess 15.10.
 
 Public visé
 ===========
@@ -54,7 +54,7 @@ Dans la console d'administration, ouvrez [Robot d'exploration] > [Système de fi
      - ``gcs://bucket-name/prefix/``
      - Google Cloud Storage (nécessite le plugin ``fess-storage-gcs``)
 
-Les protocoles gérés par Fess lui-même sont déterminés par le paramètre ``crawler.file.protocols``, dont la valeur par défaut en 15.9 est ``file,smb,smb1,ftp``.
+Les protocoles gérés par Fess lui-même sont déterminés par le paramètre ``crawler.file.protocols``, dont la valeur par défaut en 15.10 est ``file,smb,smb1,ftp``.
 En 15.9, ``s3`` et ``gcs`` ont été retirés de Fess lui-même et déplacés dans des plugins.
 Les deux plugins sont inclus dans l'image Docker ; pour un Fess installé à partir du ZIP ou des paquets RPM/DEB, installez-les depuis [Système] > [Plugin] et redémarrez Fess avant de les utiliser.
 
@@ -174,7 +174,7 @@ Les principaux formats pris en charge sont les suivants.
 Pour la liste complète, consultez `Fichiers recherchables <https://fess.codelibs.org/fr/supported-files.html>`__.
 
 Les fichiers sans texte, comme les PDF images et les documents numérisés, ne permettent pas de rechercher dans leur contenu en l'état.
-Fess 15.9 permet d'activer l'OCR avec Tesseract, qui lit le texte des fichiers image, des images incorporées dans les documents Office et des PDF ne contenant pas de texte.
+Fess 15.10 permet d'activer l'OCR avec Tesseract, qui lit le texte des fichiers image, des images incorporées dans les documents Office et des PDF ne contenant pas de texte.
 L'OCR est désactivé par défaut.
 Installez ``tesseract`` sur l'hôte où s'exécute le robot d'exploration et définissez ``crawler.document.ocr.enabled=true``.
 Les PDF dont seules certaines pages sont des images numérisées ne sont pas pris en charge.

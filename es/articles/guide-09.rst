@@ -9,7 +9,7 @@ Cuando actas de reuniones en japonés, especificaciones técnicas en inglés e i
 
 Fess puede buscar documentos en cualquier idioma sin una configuración especial.
 Sin embargo, si añade entradas a los diccionarios sin saber dónde se aplica el análisis de cada idioma, los resultados no cambiarán.
-En este artículo se explica, a partir de los valores reales de los archivos de configuración, cómo Fess 15.9 indexa y busca documentos multilingües.
+En este artículo se explica, a partir de los valores reales de los archivos de configuración, cómo Fess 15.10 indexa y busca documentos multilingües.
 Con esa base, podrá hacer lo siguiente:
 
 - Comprobar el idioma detectado en cada documento y acotar la búsqueda por idioma con ``lang:``
@@ -47,6 +47,10 @@ Están definidos en ``fess_indices/fess.json`` (analizadores) y ``fess_indices/f
    * - ``content_zh-tw``, ``title_zh-tw``, etc.
      - ``traditional_chinese_analyzer``
      - Convierte el chino tradicional a simplificado y luego lo divide con el mismo tokenizador que el chino simplificado
+
+El análisis específico por idioma del chino simplificado y tradicional (y del coreano) requiere además el plugin oficial de OpenSearch ``analysis-smartcn`` (``analysis-nori`` para el coreano).
+``ghcr.io/codelibs/fess-opensearch:3.10.1`` los incluye. En un OpenSearch instalado desde el paquete ZIP, RPM o DEB, añádalos con comandos como ``bin/opensearch-plugin install analysis-smartcn``.
+Sin ellos, el análisis específico del chino y del coreano no produce ningún término.
 
 Todos los documentos tienen los campos comunes.
 Los campos por idioma solo se crean cuando se ha determinado el idioma del documento.

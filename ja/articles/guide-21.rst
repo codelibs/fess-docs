@@ -9,23 +9,24 @@
 キーワード検索では、ファイル名やメタデータに含まれる語でしか画像を見つけられません。
 
 マルチモーダル検索プラグイン ``fess-webapp-multimodal`` を使うと、「山の夕日」や「犬」のような言葉で、写っている内容が近い画像を検索できます。
-本記事では、Fess 15.9 で次のことを行います。
+このプラグインは、Experimental の機能であるセマンティック検索を利用します（`Experimental の機能 <https://fess.codelibs.org/ja/stable/config/experimental-features.html>`__）。
+本記事では、Fess 15.10 で次のことを行います。
 
-- 検証用の Docker 環境 ``docker-multimodalsearch`` を 15.9 の版で起動し、画像をクロールして検索する
+- 検証用の Docker 環境 ``docker-multimodalsearch`` を 15.10 の版で起動し、画像をクロールして検索する
 - 画像がベクトルで見つかったことを、検索 API の応答で確かめる
 - 既存の Fess に組み込むときに必要な設定と、つまずきやすい点を押さえる
 
 できること・できないこと
 ========================
 
-先に、15.9 の ``fess-webapp-multimodal`` の範囲を整理しておきます。
+先に、15.10 の ``fess-webapp-multimodal`` の範囲を整理しておきます。
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
    * - 項目
-     - 15.9 での動作
+     - 15.10 での動作
    * - 検索の向き
      - テキストで画像を探す方向だけです。画像をアップロードして似た画像を探す機能はありません
    * - ベクトル化される画像
@@ -69,7 +70,7 @@ docker-multimodalsearch で試す
 ==============================
 
 ``docker-multimodalsearch`` は、マルチモーダル検索をすぐに試せるように、必要なコンテナと設定をまとめた Docker Compose 環境です。
-``v15.9.0`` タグでは、次のサービスが起動します。
+``v15.10.0`` タグでは、次のサービスが起動します。
 
 .. list-table::
    :header-rows: 1
@@ -78,9 +79,9 @@ docker-multimodalsearch で試す
    * - サービス
      - 役割
    * - ``fess01``
-     - Fess 本体。イメージは ``ghcr.io/codelibs/fess:15.9.0-noble`` で、起動時にプラグイン ``fess-webapp-multimodal:15.9.0`` を取り込みます。検索画面には画像ギャラリー型のテーマ ``mosaic`` を使います
+     - Fess 本体。イメージは ``ghcr.io/codelibs/fess:15.10.0-noble`` で、起動時にプラグイン ``fess-webapp-multimodal:15.10.0`` を取り込みます。検索画面には画像ギャラリー型のテーマ ``mosaic`` を使います
    * - ``search01``
-     - OpenSearch 3.9.0。ポート 9200 はホストのループバック（127.0.0.1）にだけ公開されます
+     - OpenSearch 3.10.1。ポート 9200 はホストのループバック（127.0.0.1）にだけ公開されます
    * - ``clip_server``
      - CLIP サーバー。既定のモデルは多言語対応の ``xlm-roberta-base-ViT-B-32::laion5b-s13b-b90k``\ （512 次元）で、CPU で動きます
    * - ``content``
@@ -95,27 +96,20 @@ docker-multimodalsearch で試す
 - インターネット接続（イメージと CLIP モデルの取得に使います。モデルは README によると約 1.6 GB です）
 - Linux では、OpenSearch 用に ``vm.max_map_count`` を引き上げておきます（:doc:`guide-02` の「準備」と同じです）
 
-15.9 の版を取得する
--------------------
+15.10 の版を取得する
+--------------------
 
-``docker-multimodalsearch`` の既定ブランチは開発中の次の版に追従しているため、\ ``v15.9.0`` タグを指定して取得します。
+``docker-multimodalsearch`` の既定ブランチはその後の版に合わせて更新されるため、\ ``v15.10.0`` タグを指定して取得します。
 
 ::
 
-    $ git clone --branch v15.9.0 https://github.com/codelibs/docker-multimodalsearch.git
+    $ git clone --branch v15.10.0 https://github.com/codelibs/docker-multimodalsearch.git
     $ cd docker-multimodalsearch
     $ cp .env.example .env
 
-``.env`` を開き、テーマの取得元を 15.9 用のブランチに変更します。
+``.env`` の ``FESS_THEMES_REF=15.10.x`` は、テーマを ``fess-themes`` の Fess 15.10 向けのブランチ ``15.10.x`` から取得する指定です。
 
-::
-
-    FESS_THEMES_REF=15.9.x
-
-``v15.9.0`` の ``.env.example`` は ``FESS_THEMES_REF=main`` のままですが、``fess-themes`` の ``main`` にある ``mosaic`` テーマは現在 Fess 15.10 以降向け（``minFessVersion: 15.10``）です。
-15.9 用の ``mosaic`` は ``15.9.x`` ブランチにあります。
-
-``.env`` の ``FESS_VERSION=15.9.0`` と ``FESS_PLUGINS=fess-webapp-multimodal:15.9.0`` はそのままにします。
+``.env`` の ``FESS_VERSION=15.10.0`` と ``FESS_PLUGINS=fess-webapp-multimodal:15.10.0`` はそのままにします。
 プラグインの版は Fess の版とそろえる必要があります。
 
 セットアップして起動する
@@ -223,9 +217,9 @@ README によると、同梱のサンプルでは 43 件（画像 37 件、HTML 
 エラーにはならず気付きにくいので、注意してください。
 
 - 並び順を指定した検索（``sort`` パラメーター）。［システム］>［全般］の「デフォルトのソート値」を設定すると、\ ``mosaic`` テーマはその値を ``sort`` として送るため、通常の検索もこれに当たります
-- 検索語に検索構文を使った検索：フレーズ（``"山の夕日"``）、ワイルドカード（``dog*``）、ブースト（``dog^2``）、除外（``-dog``）、\ ``allintitle:``\ 、\ ``allinurl:``
+- 検索語に検索構文を使った検索：フレーズ（``"山の夕日"``）、ブースト（``dog^2``）、除外（``-dog``）、範囲指定、\ ``allintitle:``\ 、\ ``allinurl:``\ 、\ ``*`` や ``?`` だけの語。\ ``dog*`` のようなワイルドカードや前方一致、あいまい検索の語は、入力されたとおりにベクトル化されます
 - 検索語がなく、ラベルなどの絞り込み条件だけの検索
-- 101 件目以降のページ（開始位置が ``rank.fusion.window_size``\ （既定値 200）の半分以上の場合）
+- 深いページ（開始位置が、\ ``rank.fusion.window_size``\ （既定値 200）に直前の検索 API の応答の ``offset`` を加えた値以上の場合。``offset`` を送らなければ 200 以上）。101 件目以降の並びはキーワード検索の順です
 - CLIP サーバーに接続できないとき（``fess.log`` に ``Embedding provider is unavailable`` などの WARN が出ます）
 
 一方、検索語と一緒に ``filetype:jpg`` のようなフィールド指定やラベルの絞り込みを使っても、ベクトル検索は実行され、その条件で絞り込まれます。
@@ -233,16 +227,16 @@ README によると、同梱のサンプルでは 43 件（画像 37 件、HTML 
 既存の Fess に組み込む
 ======================
 
-``docker-multimodalsearch`` を使わずに既存の Fess 15.9 に組み込む場合は、次の手順で行います。
+``docker-multimodalsearch`` を使わずに既存の Fess 15.10 に組み込む場合は、次の手順で行います。
 
 1. プラグインをインストールする
 -------------------------------
 
-``fess-webapp-multimodal`` の 15.9.x を、次のいずれかの方法でインストールし、Fess を再起動します。
+``fess-webapp-multimodal`` の 15.10.x を、次のいずれかの方法でインストールし、Fess を再起動します。
 
 - 管理画面の［システム］>［プラグイン］>［インストール］
-- ``bin/fess-setup install plugin fess-webapp-multimodal:15.9.0``
-- Docker の場合は環境変数 ``FESS_PLUGINS`` に ``fess-webapp-multimodal:15.9.0`` を加える
+- ``bin/fess-setup install plugin fess-webapp-multimodal:15.10.0``
+- Docker の場合は環境変数 ``FESS_PLUGINS`` に ``fess-webapp-multimodal:15.10.0`` を加える
 
 詳細は `プラグイン <https://fess.codelibs.org/ja/stable/admin/plugin-guide.html>`__ を参照してください。
 
@@ -294,7 +288,7 @@ README によると、同梱のサンプルでは 43 件（画像 37 件、HTML 
 サムネイルは既定で無効です。
 
 - ［システム］>［全般］で「サムネイル表示」を有効にして保存します
-- 画像・PDF・Office 文書のサムネイル生成には ImageMagick などの外部ツールが必要です。Docker の既定（Alpine）イメージには含まれていないため、``-noble`` イメージ（例: ``ghcr.io/codelibs/fess:15.9.0-noble``）を使います
+- 画像・PDF・Office 文書のサムネイル生成には ImageMagick などの外部ツールが必要です。Docker の既定（Alpine）イメージには含まれていないため、``-noble`` イメージ（例: ``ghcr.io/codelibs/fess:15.10.0-noble``）を使います
 
 必要なツールは `サムネイル画像の設定 <https://fess.codelibs.org/ja/stable/config/crawler-thumbnail.html>`__ を参照してください。
 
@@ -348,7 +342,7 @@ CPU と GPU
 ======
 
 - ``fess-webapp-multimodal`` は、テキストで GIF/JPEG/PNG の画像を探す機能です。画像による検索や、文書に埋め込まれた画像のベクトル化はできません
-- 試すなら ``docker-multimodalsearch`` の ``v15.9.0`` を使い、``FESS_THEMES_REF=15.9.x`` を指定します
+- 試すなら ``docker-multimodalsearch`` の ``v15.10.0`` を使います
 - 設定は ``content_chunker.*`` を ``system.properties``\ （または ``-Dfess.system.*``）に書きます
 - ベクトル検索が使われたかは、検索 API の ``searcher`` の ``multi_modal`` で確認します
 - 日本語の検索語には多言語モデルが必要で、テキストのセマンティック検索とは同じ Fess で併用できません
@@ -363,5 +357,5 @@ CPU と GPU
 参考資料
 ========
 
-- `docker-multimodalsearch（v15.9.0） <https://github.com/codelibs/docker-multimodalsearch/tree/v15.9.0>`__
-- `fess-webapp-multimodal（15.9.0） <https://github.com/codelibs/fess-webapp-multimodal/tree/fess-webapp-multimodal-15.9.0>`__
+- `docker-multimodalsearch（v15.10.0） <https://github.com/codelibs/docker-multimodalsearch/tree/v15.10.0>`__
+- `fess-webapp-multimodal（15.10.0） <https://github.com/codelibs/fess-webapp-multimodal/tree/fess-webapp-multimodal-15.10.0>`__

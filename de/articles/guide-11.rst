@@ -8,7 +8,7 @@ Einführung
 Sie möchten im Kundenbildschirm Ihres CRM passende Unterlagen auflisten, im Formular für neue Anfragen zuerst ähnliche FAQs anzeigen oder auch die Berichte Ihres eigenen Systems durchsuchbar machen.
 Solche Anforderungen lassen sich umsetzen, indem der Server des Geschäftssystems die Such-API von Fess (``/api/v2``) aufruft.
 
-In diesem Artikel gehen wir mit Fess 15.9 die folgenden Schritte nacheinander durch.
+In diesem Artikel gehen wir mit Fess 15.10 die folgenden Schritte nacheinander durch.
 
 - Die APIs für Suche, Labels, Vorschläge und beliebte Wörter mit curl aufrufen und die Form der Antworten prüfen
 - Ein Zugriffstoken erstellen und über die Rollen des Tokens steuern, welche Dokumente zurückgegeben werden
@@ -34,7 +34,7 @@ Die Gründe dafür erläutert der Abschnitt „Ein Zugriffstoken erstellen“.
 Die APIs im Überblick
 =====================
 
-Die suchbezogenen APIs, die Fess 15.9 selbst bereitstellt, liegen unter ``/api/v2``.
+Die suchbezogenen APIs, die Fess 15.10 selbst bereitstellt, liegen unter ``/api/v2``.
 In diesem Artikel verwenden wir die folgenden.
 
 .. list-table::
@@ -61,7 +61,7 @@ Die JSON-Schlüssel sind in ``snake_case`` geschrieben.
 
 .. note::
 
-   Fess 15.9 selbst stellt ``/api/v1`` nicht bereit.
+   Fess 15.10 selbst stellt ``/api/v1`` nicht bereit.
    Wenn bestehende Clients, die ``/api/v1`` aufrufen, weiterlaufen sollen, benötigen Sie das Plugin ``fess-webapp-v1-api`` (es ist nicht im Docker-Image enthalten).
    Verwenden Sie für neue Anbindungen ``/api/v2``.
 
@@ -147,7 +147,7 @@ Vorgehen
 3. Tragen Sie unter „Berechtigungen“ die Rollen der Dokumente, die dieses Token anzeigen darf, je eine pro Zeile ein. Die Formate sind ``{role}Rollenname``, ``{group}Gruppenname`` und ``{user}Benutzername``.
 4. Geben Sie „Läuft ab“ im Format ``2027-03-31T23:59:59`` ein. Bleibt das Feld leer, läuft das Token nicht ab.
 5. Lassen Sie „Parametername“ leer.
-6. Klicken Sie auf [Erstellen]. Klicken Sie zurück in der Liste auf den Namen und notieren Sie den Wert, der auf der Detailseite unter „Token“ angezeigt wird (60 alphanumerische Zeichen).
+6. Klicken Sie auf [Erstellen]. Klicken Sie zurück in der Liste auf den Namen. Das Feld „Token“ auf der Detailseite wird verdeckt angezeigt; notieren Sie den Wert (60 alphanumerische Zeichen) daher über die Schaltfläche zum Kopieren (oder zum Anzeigen).
 
 Wenn Sie „Parametername“ setzen, kann der Aufrufer über diesen Anfrageparameter Berechtigungen hinzufügen.
 Verwenden Sie das nur, wenn Sie die Aufrufer vollständig unter Kontrolle haben.
@@ -305,7 +305,7 @@ Eine Neuanlage liefert ``CREATED``, die Aktualisierung eines vorhandenen Dokumen
 .. code-block:: json
 
     {
-      "version": "15.9",
+      "version": "15.10",
       "status": 0,
       "items": [
         { "result": "CREATED", "id": "9c1e47b2...e04b" }

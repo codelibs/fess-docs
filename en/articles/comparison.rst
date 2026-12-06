@@ -6,11 +6,11 @@ Introduction
 ============
 
 When you set up search for internal documents or a website, the candidates include search systems such as Fess, in-house development on top of a search engine such as OpenSearch or Apache Solr, external web search services, and commercial enterprise search products.
-This article first lays out what Fess 15.9 provides in a form that is easy to check, and then compares how its role differs from the other options.
+This article first lays out what Fess 15.10 provides in a form that is easy to check, and then compares how its role differs from the other options.
 
 .. note::
 
-   Statements about Fess reflect version 15.9.
+   Statements about Fess reflect version 15.10.
    For other products and services, this article covers only architectural differences that are unlikely to change. Features, pricing, and availability can change, so check the latest documentation of each product.
 
 What Fess Provides
@@ -29,7 +29,7 @@ Items whose "Requires" column is empty in the following table work with Fess alo
    :widths: 22 48 30
 
    * - Item
-     - What 15.9 provides
+     - What 15.10 provides
      - Requires
    * - Web crawling
      - Crawls HTTP/HTTPS sites. Web authentication, request headers, and path mappings can be configured
@@ -62,26 +62,26 @@ Items whose "Requires" column is empty in the following table work with Fess alo
      - ``/api/v1``, ``/json`` and ``/suggest``
      - ``fess-webapp-v1-api``, ``fess-webapp-classic-api``
    * - Semantic search
-     - Splits document content into chunks, vectorizes them, and merges the results with keyword search results using Rank Fusion. Disabled by default
+     - Splits document content into chunks, vectorizes them, and merges the results with keyword search results using Rank Fusion. An Experimental feature, disabled by default
      - An embedding model (OpenSearch ML Commons or a ``fess-llm-*`` plugin)
    * - AI search mode (RAG)
-     - An LLM answers questions based on search results. Disabled by default
+     - An LLM answers questions based on search results. An Experimental feature, disabled by default
      - One of ``fess-llm-ollama``, ``fess-llm-openai``, ``fess-llm-gemini``, ``fess-llm-bedrock``
    * - MCP server
      - Lets AI agents search Fess through ``/mcp``
      - ``fess-webapp-mcp``
    * - Image search
-     - Multimodal search that finds images (GIF, JPEG, PNG) from a text description
+     - Multimodal search that finds images (GIF, JPEG, PNG) from a text description (uses semantic search, which is Experimental)
      - ``fess-webapp-multimodal`` and a CLIP server
 
 The Docker image bundles the four SSO plugins, ``fess-storage-s3``, ``fess-storage-gcs``, and ``fess-script-groovy``.
 Install other plugins from [System] > [Plugin], and then restart Fess.
-Choose the plugin version that matches the Fess minor version (15.9.x for 15.9).
+Choose the plugin version that matches the Fess minor version (15.10.x for 15.10).
 
 Data Store Connectors
 ---------------------
 
-The following data store plugins are published for 15.9.
+The following data store plugins are published for 15.10.
 Configuration details are in each connector's reference.
 
 .. list-table::
@@ -156,7 +156,7 @@ There are two ways to integrate Fess into an existing site.
 - Place a search form that takes users to the Fess search UI (theme)
 - Embed the Fess Site Search (FSS) JavaScript to show search results within the page
 
-FSS calls ``/api/v1``, so the ``fess-webapp-v1-api`` plugin is required in 15.9.
+FSS calls ``/api/v1``, so the ``fess-webapp-v1-api`` plugin is required in 15.10.
 See :doc:`guide-03` for the steps.
 
 Compared with Commercial Enterprise Search Products
@@ -176,7 +176,7 @@ We recommend checking candidate products and Fess under the same conditions agai
    * - Access control
      - Per role, group, and user, with support for LDAP and four SSO methods
    * - Generative AI
-     - AI search mode (RAG), semantic search, and the MCP server. Choose the LLM from Ollama (self-hosted), OpenAI, Gemini, and Amazon Bedrock
+     - AI search mode (RAG) and semantic search (both Experimental), and the MCP server. Choose the LLM from Ollama (self-hosted), OpenAI, Gemini, and Amazon Bedrock
    * - Data location
      - The index is stored in OpenSearch that you operate yourself. If you use external services for the LLM or embeddings, questions and document content are sent to those services
    * - Deployment model

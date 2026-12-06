@@ -9,9 +9,9 @@ Cette page présente les situations dans lesquelles Fess est couramment utilisé
 Pour chaque scénario, elle indique le problème à résoudre, les fonctionnalités et plugins de Fess utilisés, ainsi que les articles qui expliquent la marche à suivre.
 Les étapes de configuration elles-mêmes se trouvent dans chaque article : partez du scénario le plus proche de votre situation pour choisir les articles à lire.
 
-Les noms des fonctionnalités et des plugins de cette page correspondent à Fess 15.9.
-Dans la version 15.9, l'import depuis les bases de données et les services SaaS, le SSO ainsi que l'exploration de S3 et GCS sont fournis par des plugins.
-Utilisez pour les plugins la même version 15.9.x que Fess, et redémarrez Fess après leur installation.
+Les noms des fonctionnalités et des plugins de cette page correspondent à Fess 15.10.
+Dans la version 15.10, l'import depuis les bases de données et les services SaaS, le SSO ainsi que l'exploration de S3 et GCS sont fournis par des plugins.
+Utilisez pour les plugins la même version 15.10.x que Fess, et redémarrez Fess après leur installation.
 Pour la procédure d'installation, consultez `Plugins <https://fess.codelibs.org/fr/stable/admin/plugin-guide.html>`__.
 
 .. note::
@@ -163,8 +163,8 @@ Dans la plupart des cas, on étend le système dans l'ordre suivant.
 4. Exécuter plusieurs serveurs Fess et répartir les requêtes avec un répartiteur de charge
 
 Avec plusieurs serveurs Fess, gardez identiques sur tous les serveurs les paramètres de [Général], ``app.cipher.key`` dans ``fess_config.properties`` et les plugins installés.
-Dans Fess 15.9, les sessions de connexion sont conservées dans la mémoire de chaque serveur ; lorsque vous répartissez des pages utilisées en étant connecté, activez donc les sessions persistantes (sticky sessions) sur le répartiteur de charge.
-Enregistrer les sessions dans OpenSearch pour les partager entre serveurs est possible à partir de la version 15.10.
+Par défaut, les sessions de connexion sont conservées dans la mémoire de chaque serveur ; lorsque vous répartissez des pages utilisées en étant connecté, activez donc les sessions persistantes (sticky sessions) sur le répartiteur de charge.
+Vous pouvez aussi définir sur tous les serveurs la variable d'environnement ``FESS_SESSION_STORE=opensearch`` pour partager les sessions dans OpenSearch (expérimental ; `Partager les sessions HTTP entre les nœuds <https://fess.codelibs.org/fr/stable/config/session-store.html>`__).
 
 **Articles à lire** : :doc:`guide-14`, :doc:`guide-10`.
 
@@ -217,7 +217,7 @@ Si vous importez des espaces que seul un groupe restreint peut lire, lisez d'abo
 Recherche unifiée sur les serveurs de fichiers
 ----------------------------------------------
 
-L'exploration de fichiers de Fess 15.9 prend en charge les protocoles suivants.
+L'exploration de fichiers de Fess 15.10 prend en charge les protocoles suivants.
 
 .. list-table::
    :header-rows: 1
@@ -246,7 +246,7 @@ Recherche dans un site Web
 Il existe trois façons d'ajouter une recherche à un site public, et elles peuvent être combinées.
 
 - Placer un formulaire de recherche qui renvoie vers la page de recherche de Fess. Aucun réglage supplémentaire n'est nécessaire côté Fess
-- Afficher les résultats de recherche à l'intérieur d'une page existante avec Fess Site Search (FSS). FSS appelle ``/api/v1`` et nécessite donc, en 15.9, le plugin ``fess-webapp-v1-api``. Le JavaScript de FSS n'est pas servi par Fess : générez-le avec FSS JS Generator et hébergez-le sur votre propre site
+- Afficher les résultats de recherche à l'intérieur d'une page existante avec Fess Site Search (FSS). FSS appelle ``/api/v1`` et nécessite donc, en 15.10, le plugin ``fess-webapp-v1-api``. Le JavaScript de FSS n'est pas servi par Fess : générez-le avec FSS JS Generator et hébergez-le sur votre propre site
 - Adapter la page de recherche de Fess à l'apparence du site existant avec un thème
 
 La marche à suivre se trouve dans :doc:`guide-03`.

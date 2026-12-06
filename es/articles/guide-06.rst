@@ -19,7 +19,7 @@ Sin embargo, si la configuración es incorrecta, se producen situaciones como es
 Para cada herramienta, este artículo muestra una configuración mínima que funciona tal cual, y explica cómo cada ajuste evita los problemas anteriores.
 Los pasos comunes a todos los almacenes de datos, como la instalación de plugins, la forma de escribir el nombre del manejador, los parámetros y el script, o la creación de trabajos, se recogen en :doc:`datastore-basics`.
 Léalo antes de continuar.
-Los valores de configuración de este artículo corresponden a Fess 15.9 y a la versión 15.9.0 de cada plugin.
+Los valores de configuración de este artículo corresponden a Fess 15.10 y a la versión 15.10.0 de cada plugin.
 
 Lo que vamos a construir
 ========================
@@ -50,7 +50,7 @@ Si ejecuta Fess con Docker, puede instalar todos los plugins de una vez al arran
 .. code-block:: yaml
 
     environment:
-      - FESS_PLUGINS=fess-ds-git:15.9.0 fess-ds-atlassian:15.9.0 fess-ds-slack:15.9.0
+      - FESS_PLUGINS=fess-ds-git:15.10.0 fess-ds-atlassian:15.10.0 fess-ds-slack:15.10.0
 
 Si los instala desde la consola de administración o con ``fess-setup``, reinicie Fess después de la instalación.
 
@@ -108,7 +108,7 @@ En [Rastreador] > [Almacén de datos] > [Crear nuevo], seleccione ``GitDataStore
 
 El significado de cada línea es el siguiente:
 
-- ``base_url``: la ``url`` del script es ``base_url`` concatenada tal cual con la ruta dentro del repositorio. Si la omite, ``url`` queda como cadena vacía; todos los archivos reciben entonces el mismo ID de documento y se sobrescriben entre sí. Termínela en ``/`` y haga coincidir el nombre de rama con la rama que se rastrea (por defecto, la rama predeterminada del remoto; para cambiarla, use ``commit_id``).
+- ``base_url``: la ``url`` del script es ``base_url`` concatenada con la ruta dentro del repositorio (``%``, ``#`` y ``?`` en la ruta se codifican con porcentaje). Si la omite, ``url`` queda como cadena vacía; todos los archivos reciben entonces el mismo ID de documento y se sobrescriben entre sí. Termínela en ``/`` y haga coincidir el nombre de rama con la rama que se rastrea (por defecto, la rama predeterminada del remoto; para cambiarla, use ``commit_id``).
 - ``username`` / ``password``: solo se usan para la autenticación cuando se indican ambos. No incruste el token en ``uri``; escríbalo en ``password`` (``password`` se cifra al guardarse, ``uri`` no).
 - ``include_pattern``: una expresión regular que debe coincidir con la ruta completa dentro del repositorio (p. ej., ``docs/setup.md``). No es una URL.
 - ``title=path``: con ``name``, que solo contiene el nombre del archivo, los archivos homónimos como ``README.md`` no se distinguen en los resultados de búsqueda; por eso se usa la ruta.
@@ -364,4 +364,4 @@ Referencias
 - `Conector de Slack <https://fess.codelibs.org/es/stable/config/datastore/ds-slack.html>`__
 - `Rastreo de Almacén de Datos <https://fess.codelibs.org/es/stable/admin/dataconfig-guide.html>`__
 - `General <https://fess.codelibs.org/es/stable/admin/general-guide.html>`__
-- `README de fess-ds-slack 15.9.0 (ámbitos y sincronización de permisos) <https://github.com/codelibs/fess-ds-slack/blob/fess-ds-slack-15.9.0/README.md>`__
+- `README de fess-ds-slack 15.10.0 (ámbitos y sincronización de permisos) <https://github.com/codelibs/fess-ds-slack/blob/fess-ds-slack-15.10.0/README.md>`__

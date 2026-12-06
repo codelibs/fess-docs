@@ -6,7 +6,7 @@
 ========
 
 사내 고유 시스템에 맞는 ``fess-ds-*`` 플러그인이 없거나, 모든 문서를 등록하기 전에 가공하고 싶다면 플러그인을 직접 만듭니다.
-이 글은 Java 개발자를 대상으로, Fess 15.9에서 동작하는 플러그인을 공식 템플릿으로 만들고, 설치하여 동작을 확인하기까지의 과정을 설명합니다.
+이 글은 Java 개발자를 대상으로, Fess 15.10에서 동작하는 플러그인을 공식 템플릿으로 만들고, 설치하여 동작을 확인하기까지의 과정을 설명합니다.
 
 이 글의 절차를 그대로 실행하면 다음을 할 수 있게 됩니다.
 
@@ -14,7 +14,7 @@
 - ``fess-ds-example``\ 을 바탕으로 데이터 저장소 플러그인을 빌드하고, Fess에 넣어 문서를 등록한다
 - ``fess-ingest-example``\ 을 바탕으로 등록 전 문서를 가공하는 Ingester를 만든다
 
-전제로, Java 21 이상과 Maven 3을 사용할 수 있고 Fess 15.9가 실행 중이라고 가정합니다(:doc:`guide-02`).
+전제로, Java 21 이상과 Maven 3을 사용할 수 있고 Fess 15.10이 실행 중이라고 가정합니다(:doc:`guide-02`).
 데이터 저장소 설정 화면의 사용법은 :doc:`datastore-basics`\ 에서 설명하므로, 먼저 읽어 두면 절차를 따라가기 쉬워집니다.
 
 플러그인의 종류
@@ -22,7 +22,7 @@
 
 플러그인은 jar 파일이며, Fess 설치 디렉터리의 ``app/WEB-INF/plugin/``\ 에 놓입니다.
 Fess는 jar 파일 이름의 앞부분(접두사)으로 플러그인의 종류를 판별합니다(``PluginHelper.ArtifactType``).
-15.9의 종류는 다음과 같습니다.
+15.10의 종류는 다음과 같습니다.
 
 .. list-table::
    :header-rows: 1
@@ -73,16 +73,13 @@ JSP를 교체하는 ``fess-theme-*`` JAR 테마 플러그인은 15.9에서 삭�
 ---------------
 
 ``fess-ds-example``\ 은 데이터 저장소 플러그인의 템플릿으로 공개된 리포지토리입니다.
-기본 브랜치는 개발 중인 버전(15.10.0-SNAPSHOT)에 맞춰져 있으므로, 15.9용으로 빌드하려면 15.9.0에 맞춘 커밋을 사용합니다.
+기본 브랜치는 다음 개발 버전에 맞춰 갱신되므로, 15.10용으로 빌드하려면 15.10.0에 맞춘 커밋을 사용합니다.
 
 ::
 
     $ git clone https://github.com/codelibs/fess-ds-example.git
     $ cd fess-ds-example
-    $ git checkout 0252a8b08d7de4eeea7a88c52aa884094ef099be
-
-이 커밋과 기본 브랜치의 차이는 ``pom.xml``\ 의 2줄(프로젝트와 부모 POM의 버전)뿐입니다.
-기본 브랜치 그대로 다음 절의 2곳을 15.9용으로 고쳐도 같은 결과가 됩니다.
+    $ git checkout TODO-FESS-DS-EXAMPLE-15.10.0-COMMIT
 
 pom.xml
 -------
@@ -93,12 +90,12 @@ pom.xml
 
     <artifactId>fess-ds-example</artifactId>
     <packaging>jar</packaging>
-    <version>15.9.0-SNAPSHOT</version>
+    <version>15.10.0-SNAPSHOT</version>
 
     <parent>
         <groupId>org.codelibs.fess</groupId>
         <artifactId>fess-parent</artifactId>
-        <version>15.9.0</version>
+        <version>15.10.0</version>
         <relativePath />
     </parent>
 
@@ -118,7 +115,7 @@ pom.xml
     </dependencies>
 
 ``fess-parent``\ 의 버전은 플러그인을 설치할 Fess의 버전에 맞춥니다.
-``fess-parent`` 15.9.0에서는 ``fess.version``\ 이 ``15.9.0``\ 이므로, Fess 15.9.0의 API로 컴파일됩니다.
+``fess-parent`` 15.10.0에서는 ``fess.version``\ 이 ``15.10.0``\ 이므로, Fess 15.10.0의 API로 컴파일됩니다.
 Fess 본체와 OpenSearch의 클래스는 실행 시 Fess가 가지고 있으므로 ``provided``\ 로 합니다.
 실제 ``pom.xml``\ 에는 이 밖의 의존 관계와 빌드 설정도 있으므로, 우선은 그대로 사용하십시오.
 ``fess`` jar는 Maven Central이 아니라 ``fess-parent``\ 가 선언한 CodeLibs 리포지토리(``https://maven.codelibs.org/release/``)에서 가져옵니다.
@@ -226,7 +223,7 @@ DI 컨테이너(Lasta Di)는 클래스패스상의 ``fess_ds++.xml``\ 을 Fess �
     $ mvn clean package
 
 ``target/``\ 에 jar 3개가 만들어집니다.
-Fess에 넣는 것은 ``-sources``\ 나 ``-javadoc``\ 이 붙지 않은 ``fess-ds-example-15.9.0-SNAPSHOT.jar``\ 입니다.
+Fess에 넣는 것은 ``-sources``\ 나 ``-javadoc``\ 이 붙지 않은 ``fess-ds-example-15.10.0-SNAPSHOT.jar``\ 입니다.
 안에 ``fess_ds++.xml``\ 과 ``ExampleDataStore.class``\ 가 들어 있는지는 ``unzip -l``\ 로 확인할 수 있습니다.
 
 설치하기
@@ -373,7 +370,7 @@ Ingester는 데이터 저장소, 웹, 파일 시스템 중 어떤 크롤링에�
 내용은 ``fess_ds++.xml``\ 과 같은 형태로, ``exampleIngester``\ 라는 이름의 컴포넌트에 ``<postConstruct name="register">``\ 를 붙입니다.
 ``Ingester.register()``\ 가 ``IngestFactory``\ 에 자기 자신을 추가합니다.
 
-템플릿 가져오기, 빌드, 설치, 재시작은 데이터 저장소와 같은 절차입니다(15.9용 커밋은 ``8a1e45ddb63a118802287120effd3ce49fb60bfb``, jar는 ``fess-ingest-example-15.9.0-SNAPSHOT.jar``).
+템플릿 가져오기, 빌드, 설치, 재시작은 데이터 저장소와 같은 절차입니다(15.10용 커밋은 ``TODO-FESS-INGEST-EXAMPLE-15.10.0-COMMIT``\ , jar는 ``fess-ingest-example-15.10.0-SNAPSHOT.jar``\ ).
 자신의 플러그인에서는 artifactId를 ``fess-ingest-``\ 로 시작합니다.
 
 구현할 때는 다음 사항에 주의하십시오.
@@ -390,10 +387,11 @@ Ingester는 크롤러 프로세스에서 동작하므로, ``fess-crawler.log``\ 
 Fess를 업그레이드할 때
 ======================
 
-플러그인은 설치할 Fess와 같은 마이너 버전의 ``fess-parent``\ 로 빌드합니다(Fess 15.9라면 15.9.x).
+플러그인은 설치할 Fess와 같은 마이너 버전의 ``fess-parent``\ 로 빌드합니다(Fess 15.10이라면 15.10.x).
 공개된 플러그인도 Fess의 마이너 버전마다 대응하는 버전이 릴리스되어 있습니다.
 
-Fess를 15.10으로 올릴 때는 ``pom.xml``\ 의 ``fess-parent`` 버전을 맞춰 다시 빌드합니다.
+Fess를 다음 마이너 버전으로 올릴 때는 ``pom.xml``\ 의 ``fess-parent`` 버전을 맞춰 다시 빌드합니다.
+15.9.0용으로 빌드한 jar는 15.10에서도 설치·기동·크롤링할 수 있음이 확인되었지만, 호환성은 보장되지 않으며 ``bin/fess-setup check``\ 는 FAIL로 보고합니다. ``fess-crawler``\ 의 클래스를 사용하는 플러그인은 다시 빌드해야 합니다.
 [시스템] > [플러그인] 목록에서 이전 jar를 삭제하고, 새 jar를 설치한 뒤 재시작합니다.
 ``bin/fess-setup upgrade plugins``\ 는 새 버전을 플러그인 리포지토리에서 가져오는 구조이므로, 리포지토리에 없는 직접 만든 플러그인은 이 방법으로 업데이트할 수 없습니다.
 

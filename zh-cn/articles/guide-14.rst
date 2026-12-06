@@ -9,7 +9,7 @@
 这时直接增加服务器，未必能解决问题。
 因为 Fess 由多个 JVM 进程运行，而不够用的往往只是其中一个。
 
-本文以 Fess 15.9 为对象，按以下顺序说明扩展步骤。
+本文以 Fess 15.10 为对象，按以下顺序说明扩展步骤。
 
 1. 确认哪个进程的什么资源不足
 2. 保持单台服务器，调整内存和爬取并行度
@@ -226,11 +226,12 @@ OpenSearch 端需要的内容
 
 Fess 使用的 OpenSearch 需要以下 2 项。
 
-- Fess 用的 4 个插件（``opensearch-analysis-fess``、``opensearch-analysis-extension``、``opensearch-minhash``、``opensearch-configsync``）。版本要与 OpenSearch 一致（Fess 15.9 对应 OpenSearch 3.9.0）
+- Fess 用的 4 个插件（``opensearch-analysis-fess``、``opensearch-analysis-extension``、``opensearch-minhash``、``opensearch-configsync``）。版本要与 OpenSearch 一致（Fess 15.10 对应 OpenSearch 3.10.1）
 - ``opensearch.yml`` 的 ``configsync.config_path``。以绝对路径指定 OpenSearch 配置目录下用于存放词典文件的目录
 
 安装命令见 `在 Linux 上安装（详细步骤） <https://fess.codelibs.org/zh-cn/stable/install/install-linux.html>`__。
 docker-fess 的 ``ghcr.io/codelibs/fess-opensearch`` 镜像中已预装这些内容。
+如果使用韩语或中文的分语言分析，还要安装 OpenSearch 的官方插件 ``analysis-nori`` 和 ``analysis-smartcn``\ （该镜像从 3.10.1 起也包含这两个插件，但 ``bin/fess-setup install opensearch`` 不会安装它们）。
 
 将 OpenSearch 放到其他服务器后，端口 9200 会暴露在网络上。
 请勿在禁用安全插件的状态下用于生产环境。
@@ -250,7 +251,7 @@ Fess 通过 ``configsync`` 插件写入词典文件，因此不需要从 Fess �
 
 设置位置：RPM 版为 ``/etc/sysconfig/fess``，DEB 版为 ``/etc/default/fess``，ZIP 版为 ``bin/fess.in.sh``。
 使用 Docker 时不使用 ``compose-opensearch3.yaml``，而是在 ``compose.yaml`` 中 ``fess01`` 的 ``environment`` 里指定。
-v15.9.0 的 ``compose.yaml`` 中，``fess01`` 有等待 ``search01`` 的 ``depends_on``，在不定义 ``search01`` 的部署中，会因 ``service "fess01" depends on undefined service "search01"`` 错误而无法启动。
+v15.10.0 的 ``compose.yaml`` 中，``fess01`` 有等待 ``search01`` 的 ``depends_on``，在不定义 ``search01`` 的部署中，会因 ``service "fess01" depends on undefined service "search01"`` 错误而无法启动。
 请删除从 ``depends_on`` 到 ``condition: service_healthy`` 的 3 行。
 
 .. code-block:: yaml
@@ -384,9 +385,9 @@ Fess 使用 ``fess_config.properties`` 的 ``index.number_of_shards``\ （默认
 负载均衡器的设置
 ----------------
 
-Fess 15.9 的登录会话保存在各台 Fess 的内存中。
-用负载均衡器分发需要登录使用的搜索页面或管理页面时，请启用粘性会话，让同一用户始终被转发到同一台服务器。
-将会话保存到 OpenSearch 并在服务器之间共享的功能，从 15.10 开始可用。
+Fess 的登录会话默认保存在各台 Fess 的内存中。
+用负载均衡器分发需要登录使用的搜索页面或管理页面时，请启用粘性会话，让同一用户始终被转发到同一台服务器，或者在所有服务器上设置环境变量 ``FESS_SESSION_STORE=opensearch``\ ，在 OpenSearch（``fess_config.session`` 索引）中共享会话。
+共享是实验性功能。故障时的行为等限制请参见 `在节点之间共享HTTP会话 <https://fess.codelibs.org/zh-cn/stable/config/session-store.html>`__；使用 SSO 时的注意事项请参见 :doc:`guide-15`\ 。
 
 负载均衡器的健康检查可以使用 ``/api/v2/health``。
 当 OpenSearch 集群为 ``RED`` 时，以及无法连接 OpenSearch 时，会返回 503。

@@ -9,7 +9,7 @@ Sobald sich die Dokumente des Unternehmens mit einem einzigen Fess durchsuchen l
 Die Beurteilungsunterlagen der Personalabteilung sollen nicht in den Suchergebnissen aller Mitarbeitenden auftauchen, und umgekehrt sollen unternehmensweite Richtlinien nicht nur für einige wenige sichtbar sein.
 
 In Fess werden die Werte, die Sie im Feld „Berechtigungen“ einer Crawl-Konfiguration eintragen, bei jedem Dokument gespeichert und bei jeder Suche mit den Rechten des angemeldeten Benutzers abgeglichen.
-In diesem Artikel richten wir in Fess 15.9 eine abteilungsbezogene Sichtbarkeit ein und prüfen am Ende, welche Dokumente jeder Benutzer sieht.
+In diesem Artikel richten wir in Fess 15.10 eine abteilungsbezogene Sichtbarkeit ein und prüfen am Ende, welche Dokumente jeder Benutzer sieht.
 
 Wenn Sie die Schritte in diesem Artikel ausführen, können Sie Folgendes:
 
@@ -66,7 +66,7 @@ Rollen oder Gruppen?
 Rollen und Gruppen werden auf genau dieselbe Weise abgeglichen.
 Der Unterschied liegt darin, woher die Werte stammen.
 In der Benutzerverwaltung von Fess können Sie jedem Benutzer sowohl Rollen als auch Gruppen zuweisen.
-Bei der LDAP-Anbindung (Active Directory) werden die Gruppen, denen ein Benutzer angehört (``memberOf``), zu ``{group}Gruppenname`` (nur Einträge, deren DN ``ou=Role`` enthält, werden zu ``{role}``).
+Bei der LDAP-Anbindung (Active Directory) werden die Gruppen, denen ein Benutzer angehört (``memberOf``), zu ``{group}Gruppenname`` (nur Einträge, deren DN eine ``ou``-Komponente enthält, die ohne Beachtung der Groß- und Kleinschreibung genau ``Role`` oder ``Roles`` lautet, werden zu ``{role}``).
 
 In diesem Artikel werden alle Organisationseinheiten wie Abteilungen und die gesamte Belegschaft als Gruppen abgebildet, damit dieselben Berechtigungswerte sowohl für Fess-Benutzer als auch für Active Directory funktionieren.
 

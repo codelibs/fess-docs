@@ -9,23 +9,24 @@ Auf Dateiservern und internen Websites liegen große Mengen an Bildern wie Produ
 Mit der Stichwortsuche lassen sich Bilder nur über Wörter finden, die im Dateinamen oder in den Metadaten vorkommen.
 
 Mit dem Plugin für multimodale Suche ``fess-webapp-multimodal`` können Sie mit Wörtern wie „Sonnenuntergang in den Bergen“ oder „Hund“ nach Bildern suchen, deren Inhalt diesen Wörtern nahekommt.
-In diesem Artikel gehen wir mit Fess 15.9 folgende Schritte durch.
+Dieses Plugin nutzt die semantische Suche, eine experimentelle Funktion (siehe `Experimentelle Funktionen <https://fess.codelibs.org/de/stable/config/experimental-features.html>`__).
+In diesem Artikel gehen wir mit Fess 15.10 folgende Schritte durch.
 
-- Die Docker-Umgebung ``docker-multimodalsearch`` zum Ausprobieren in der Version 15.9 starten, Bilder crawlen und durchsuchen
+- Die Docker-Umgebung ``docker-multimodalsearch`` zum Ausprobieren in der Version 15.10 starten, Bilder crawlen und durchsuchen
 - Anhand der Antwort der Such-API bestätigen, dass Bilder über die Vektorsuche gefunden wurden
 - Die Einstellungen für die Integration in ein bestehendes Fess und typische Stolpersteine kennenlernen
 
 Was möglich ist und was nicht
 =============================
 
-Zunächst grenzen wir den Funktionsumfang von ``fess-webapp-multimodal`` in 15.9 ab.
+Zunächst grenzen wir den Funktionsumfang von ``fess-webapp-multimodal`` in 15.10 ab.
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
    * - Punkt
-     - Verhalten in 15.9
+     - Verhalten in 15.10
    * - Suchrichtung
      - Nur die Suche nach Bildern per Text. Eine Funktion, mit der man ein Bild hochlädt und ähnliche Bilder sucht, gibt es nicht
    * - Vektorisierte Bilder
@@ -69,7 +70,7 @@ Mit docker-multimodalsearch ausprobieren
 ========================================
 
 ``docker-multimodalsearch`` ist eine Docker-Compose-Umgebung, die die benötigten Container und Einstellungen bündelt, damit Sie die multimodale Suche sofort ausprobieren können.
-Mit dem Tag ``v15.9.0`` starten die folgenden Dienste.
+Mit dem Tag ``v15.10.0`` starten die folgenden Dienste.
 
 .. list-table::
    :header-rows: 1
@@ -78,9 +79,9 @@ Mit dem Tag ``v15.9.0`` starten die folgenden Dienste.
    * - Dienst
      - Aufgabe
    * - ``fess01``
-     - Fess selbst. Das Image ist ``ghcr.io/codelibs/fess:15.9.0-noble``; beim Start wird das Plugin ``fess-webapp-multimodal:15.9.0`` eingebunden. Die Suchseite verwendet das Bildergalerie-Theme ``mosaic``
+     - Fess selbst. Das Image ist ``ghcr.io/codelibs/fess:15.10.0-noble``; beim Start wird das Plugin ``fess-webapp-multimodal:15.10.0`` eingebunden. Die Suchseite verwendet das Bildergalerie-Theme ``mosaic``
    * - ``search01``
-     - OpenSearch 3.9.0. Port 9200 wird nur auf der Loopback-Schnittstelle des Hosts (127.0.0.1) veröffentlicht
+     - OpenSearch 3.10.1. Port 9200 wird nur auf der Loopback-Schnittstelle des Hosts (127.0.0.1) veröffentlicht
    * - ``clip_server``
      - Der CLIP-Server. Das Standardmodell ist das mehrsprachige ``xlm-roberta-base-ViT-B-32::laion5b-s13b-b90k`` (512 Dimensionen) und läuft auf der CPU
    * - ``content``
@@ -95,27 +96,20 @@ Vorbereitung
 - Eine Internetverbindung (zum Abrufen der Images und des CLIP-Modells; laut README ist das Modell etwa 1,6 GB groß)
 - Unter Linux ``vm.max_map_count`` für OpenSearch erhöhen (wie in den Vorbereitungsschritten von :doc:`guide-02`)
 
-Die Version 15.9 beziehen
--------------------------
+Die Version 15.10 beziehen
+--------------------------
 
-Der Standard-Branch von ``docker-multimodalsearch`` folgt der nächsten, noch in Entwicklung befindlichen Version; geben Sie daher beim Klonen den Tag ``v15.9.0`` an.
+Der Standard-Branch von ``docker-multimodalsearch`` wird für spätere Versionen aktualisiert; geben Sie daher beim Klonen den Tag ``v15.10.0`` an.
 
 ::
 
-    $ git clone --branch v15.9.0 https://github.com/codelibs/docker-multimodalsearch.git
+    $ git clone --branch v15.10.0 https://github.com/codelibs/docker-multimodalsearch.git
     $ cd docker-multimodalsearch
     $ cp .env.example .env
 
-Öffnen Sie ``.env`` und stellen Sie die Quelle der Themes auf den Branch für 15.9 um.
+``FESS_THEMES_REF=15.10.x`` in ``.env`` lädt die Themes aus ``15.10.x``, dem Branch von ``fess-themes`` für Fess 15.10.
 
-::
-
-    FESS_THEMES_REF=15.9.x
-
-In ``v15.9.0`` steht in ``.env.example`` noch ``FESS_THEMES_REF=main``, das ``mosaic``-Theme auf ``main`` von ``fess-themes`` ist inzwischen jedoch für Fess 15.10 und neuer bestimmt (``minFessVersion: 15.10``).
-Das ``mosaic``-Theme für 15.9 liegt im Branch ``15.9.x``.
-
-Lassen Sie ``FESS_VERSION=15.9.0`` und ``FESS_PLUGINS=fess-webapp-multimodal:15.9.0`` in ``.env`` unverändert.
+Lassen Sie ``FESS_VERSION=15.10.0`` und ``FESS_PLUGINS=fess-webapp-multimodal:15.10.0`` in ``.env`` unverändert.
 Die Plugin-Version muss mit der Fess-Version übereinstimmen.
 
 Einrichten und starten
@@ -223,9 +217,9 @@ In den folgenden Fällen wird die Vektorsuche nicht ausgeführt, und das Ergebni
 Da kein Fehler gemeldet wird, fällt dies leicht nicht auf.
 
 - Suchen mit vorgegebener Sortierreihenfolge (Parameter ``sort``). Wenn Sie unter [System] > [Allgemein] einen „Standard-Sortierwert“ festlegen, sendet das ``mosaic``-Theme diesen Wert als ``sort``; dann fallen auch normale Suchen unter diesen Fall
-- Suchen mit Suchsyntax im Suchbegriff: Phrasen (``"Sonnenuntergang in den Bergen"``), Platzhalter (``dog*``), Gewichtung (``dog^2``), Ausschluss (``-dog``), ``allintitle:``, ``allinurl:``
+- Suchen mit Suchsyntax im Suchbegriff: Phrasen (``"Sonnenuntergang in den Bergen"``), Gewichtung (``dog^2``), Ausschluss (``-dog``), Bereichsangaben, ``allintitle:``, ``allinurl:`` und Begriffe, die nur aus ``*`` oder ``?`` bestehen. Platzhalter-, Präfix- und unscharfe Begriffe wie ``dog*`` werden so vektorisiert, wie sie eingegeben wurden
 - Suchen ohne Suchbegriff, die nur Filterbedingungen wie Labels enthalten
-- Seiten ab dem 101. Ergebnis (wenn die Startposition mindestens die Hälfte von ``rank.fusion.window_size`` (Standardwert 200) beträgt)
+- Tiefe Seiten (wenn die Startposition mindestens ``rank.fusion.window_size`` (Standardwert 200) plus dem ``offset`` der vorherigen Antwort der Such-API beträgt; ohne gesendeten ``offset`` ab 200). Ab dem 101. Ergebnis gilt die Reihenfolge der Schlüsselwortsuche
 - Wenn der CLIP-Server nicht erreichbar ist (``fess.log`` enthält eine WARN-Meldung wie ``Embedding provider is unavailable``)
 
 Verwenden Sie dagegen zusammen mit dem Suchbegriff eine Feldangabe wie ``filetype:jpg`` oder einen Label-Filter, wird die Vektorsuche ausgeführt und durch diese Bedingung eingeschränkt.
@@ -233,16 +227,16 @@ Verwenden Sie dagegen zusammen mit dem Suchbegriff eine Feldangabe wie ``filetyp
 In ein bestehendes Fess integrieren
 ===================================
 
-Um die Funktion ohne ``docker-multimodalsearch`` in ein bestehendes Fess 15.9 zu integrieren, gehen Sie wie folgt vor.
+Um die Funktion ohne ``docker-multimodalsearch`` in ein bestehendes Fess 15.10 zu integrieren, gehen Sie wie folgt vor.
 
 1. Das Plugin installieren
 --------------------------
 
-Installieren Sie ``fess-webapp-multimodal`` 15.9.x auf einem der folgenden Wege und starten Sie Fess anschließend neu.
+Installieren Sie ``fess-webapp-multimodal`` 15.10.x auf einem der folgenden Wege und starten Sie Fess anschließend neu.
 
 - In der Administrationsoberfläche unter [System] > [Plugin] > [Installieren]
-- ``bin/fess-setup install plugin fess-webapp-multimodal:15.9.0``
-- Bei Docker ``fess-webapp-multimodal:15.9.0`` zur Umgebungsvariablen ``FESS_PLUGINS`` hinzufügen
+- ``bin/fess-setup install plugin fess-webapp-multimodal:15.10.0``
+- Bei Docker ``fess-webapp-multimodal:15.10.0`` zur Umgebungsvariablen ``FESS_PLUGINS`` hinzufügen
 
 Einzelheiten finden Sie unter `Plug-ins <https://fess.codelibs.org/de/stable/admin/plugin-guide.html>`__.
 
@@ -294,7 +288,7 @@ Bei der Bildsuche lassen sich die Ergebnisse ohne Miniaturansichten nicht unters
 Miniaturansichten sind standardmäßig deaktiviert.
 
 - Aktivieren Sie unter [System] > [Allgemein] die Option „Miniaturansicht anzeigen“ und speichern Sie
-- Für Miniaturansichten von Bildern, PDF- und Office-Dokumenten sind externe Werkzeuge wie ImageMagick nötig. Sie sind im Standard-Docker-Image (Alpine) nicht enthalten; verwenden Sie daher ein ``-noble``-Image (z. B. ``ghcr.io/codelibs/fess:15.9.0-noble``)
+- Für Miniaturansichten von Bildern, PDF- und Office-Dokumenten sind externe Werkzeuge wie ImageMagick nötig. Sie sind im Standard-Docker-Image (Alpine) nicht enthalten; verwenden Sie daher ein ``-noble``-Image (z. B. ``ghcr.io/codelibs/fess:15.10.0-noble``)
 
 Die benötigten Werkzeuge finden Sie unter `Konfiguration von Thumbnail-Bildern <https://fess.codelibs.org/de/stable/config/crawler-thumbnail.html>`__.
 
@@ -348,7 +342,7 @@ Zusammenfassung
 ===============
 
 - ``fess-webapp-multimodal`` sucht GIF-, JPEG- und PNG-Bilder per Text. Die Suche per Bild und die Vektorisierung von in Dokumente eingebetteten Bildern sind nicht möglich
-- Zum Ausprobieren verwenden Sie ``v15.9.0`` von ``docker-multimodalsearch`` und geben ``FESS_THEMES_REF=15.9.x`` an
+- Zum Ausprobieren verwenden Sie ``v15.10.0`` von ``docker-multimodalsearch``
 - Die Einstellungen ``content_chunker.*`` gehören in ``system.properties`` (oder als ``-Dfess.system.*``)
 - Ob die Vektorsuche verwendet wurde, erkennen Sie an ``multi_modal`` in ``searcher`` der Such-API
 - Suchbegriffe in anderen Sprachen als Englisch (z. B. Deutsch) erfordern ein mehrsprachiges Modell, und die semantische Suche über Text lässt sich nicht im selben Fess mitverwenden
@@ -363,5 +357,5 @@ Weiterführende Artikel
 Referenzen
 ==========
 
-- `docker-multimodalsearch (v15.9.0) <https://github.com/codelibs/docker-multimodalsearch/tree/v15.9.0>`__
-- `fess-webapp-multimodal (15.9.0) <https://github.com/codelibs/fess-webapp-multimodal/tree/fess-webapp-multimodal-15.9.0>`__
+- `docker-multimodalsearch (v15.10.0) <https://github.com/codelibs/docker-multimodalsearch/tree/v15.10.0>`__
+- `fess-webapp-multimodal (15.10.0) <https://github.com/codelibs/fess-webapp-multimodal/tree/fess-webapp-multimodal-15.10.0>`__

@@ -8,7 +8,7 @@ Introducción
 Cuando los usuarios empiezan a utilizar la búsqueda, surgen comentarios como «no aparece el documento que busco» o «el documento que quiero está enterrado al final de la lista».
 Qué ocurre con cada término de búsqueda se puede ver en los registros de búsqueda y de clics que guarda Fess.
 
-En Fess 15.9, la pantalla [Información del sistema] > [Registro de búsqueda] de la consola de administración incluye un informe de análisis que agrega indicadores como la tasa de cero resultados y las posiciones de clic.
+En Fess 15.10, la pantalla [Información del sistema] > [Registro de búsqueda] de la consola de administración incluye un informe de análisis que agrega indicadores como la tasa de cero resultados y las posiciones de clic.
 En este artículo se explica cómo encontrar en esta pantalla los términos de búsqueda problemáticos, decidir si corregirlos con sinónimos, coincidencia de clave, impulso de documento, consultas relacionadas o palabras vacías, aplicar la corrección y comprobar su efecto en la misma pantalla.
 
 La agregación propia de los registros de búsqueda con OpenSearch Dashboards se trata en :doc:`guide-22`, y el análisis de documentos que mezclan japonés, inglés y chino, en :doc:`guide-09`.

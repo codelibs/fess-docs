@@ -9,23 +9,24 @@ File servers and internal sites hold large numbers of images, such as product ph
 With keyword search, you can only find images by words contained in their file names or metadata.
 
 With the multimodal search plugin ``fess-webapp-multimodal``, you can search with words such as "mountain sunset" or "dog" and find images whose content is close to them.
-In this article, we do the following with Fess 15.9.
+This plugin uses semantic search, which is an Experimental feature (see `Experimental Features <https://fess.codelibs.org/stable/config/experimental-features.html>`__).
+In this article, we do the following with Fess 15.10.
 
-- Start the ``docker-multimodalsearch`` Docker environment for evaluation at its 15.9 version, crawl images, and search them
+- Start the ``docker-multimodalsearch`` Docker environment for evaluation at its 15.10 version, crawl images, and search them
 - Confirm from the search API response that images were found by vector search
 - Go over the settings needed to add it to an existing Fess, and the points where people tend to stumble
 
 What It Can and Cannot Do
 =========================
 
-First, let us sort out the scope of ``fess-webapp-multimodal`` in 15.9.
+First, let us sort out the scope of ``fess-webapp-multimodal`` in 15.10.
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
    * - Item
-     - Behavior in 15.9
+     - Behavior in 15.10
    * - Search direction
      - Only text-to-image search. There is no feature for uploading an image to find similar images
    * - Images that are vectorized
@@ -69,7 +70,7 @@ Trying It with docker-multimodalsearch
 ======================================
 
 ``docker-multimodalsearch`` is a Docker Compose environment that bundles the containers and settings needed so that you can try multimodal search right away.
-At the ``v15.9.0`` tag, the following services start.
+At the ``v15.10.0`` tag, the following services start.
 
 .. list-table::
    :header-rows: 1
@@ -78,9 +79,9 @@ At the ``v15.9.0`` tag, the following services start.
    * - Service
      - Role
    * - ``fess01``
-     - Fess itself. The image is ``ghcr.io/codelibs/fess:15.9.0-noble``, and it installs the plugin ``fess-webapp-multimodal:15.9.0`` at startup. The search page uses the image-gallery theme ``mosaic``
+     - Fess itself. The image is ``ghcr.io/codelibs/fess:15.10.0-noble``, and it installs the plugin ``fess-webapp-multimodal:15.10.0`` at startup. The search page uses the image-gallery theme ``mosaic``
    * - ``search01``
-     - OpenSearch 3.9.0. Port 9200 is published only on the host's loopback (127.0.0.1)
+     - OpenSearch 3.10.1. Port 9200 is published only on the host's loopback (127.0.0.1)
    * - ``clip_server``
      - The CLIP server. The default model is the multilingual ``xlm-roberta-base-ViT-B-32::laion5b-s13b-b90k`` (512 dimensions), and it runs on the CPU
    * - ``content``
@@ -95,27 +96,20 @@ Prerequisites
 - An Internet connection (used to fetch the images and the CLIP model; according to the README, the model is about 1.6 GB)
 - On Linux, raise ``vm.max_map_count`` for OpenSearch (the same as in the preparation steps of :doc:`guide-02`)
 
-Getting the 15.9 Version
-------------------------
+Getting the 15.10 Version
+-------------------------
 
-The default branch of ``docker-multimodalsearch`` follows the next version under development, so check out the ``v15.9.0`` tag.
+The default branch of ``docker-multimodalsearch`` is updated for later versions, so check out the ``v15.10.0`` tag.
 
 ::
 
-    $ git clone --branch v15.9.0 https://github.com/codelibs/docker-multimodalsearch.git
+    $ git clone --branch v15.10.0 https://github.com/codelibs/docker-multimodalsearch.git
     $ cd docker-multimodalsearch
     $ cp .env.example .env
 
-Open ``.env`` and change the source of the themes to the branch for 15.9.
+``FESS_THEMES_REF=15.10.x`` in ``.env`` fetches the themes from ``15.10.x``, the branch of ``fess-themes`` for Fess 15.10.
 
-::
-
-    FESS_THEMES_REF=15.9.x
-
-In ``v15.9.0``, ``.env.example`` still says ``FESS_THEMES_REF=main``, but the ``mosaic`` theme on ``main`` of ``fess-themes`` is now for Fess 15.10 and later (``minFessVersion: 15.10``).
-The ``mosaic`` theme for 15.9 is on the ``15.9.x`` branch.
-
-Leave ``FESS_VERSION=15.9.0`` and ``FESS_PLUGINS=fess-webapp-multimodal:15.9.0`` in ``.env`` as they are.
+Leave ``FESS_VERSION=15.10.0`` and ``FESS_PLUGINS=fess-webapp-multimodal:15.10.0`` in ``.env`` as they are.
 The plugin version must match the Fess version.
 
 Setting Up and Starting
@@ -223,9 +217,9 @@ In the following cases, vector search is not run, and the results come from keyw
 No error is raised, so this is easy to miss.
 
 - Searches that specify a sort order (the ``sort`` parameter). If you set "Default Sort Value" in [System] > [General], the ``mosaic`` theme sends that value as ``sort``, so ordinary searches fall under this case too
-- Searches that use search syntax in the query: phrases (``"mountain sunset"``), wildcards (``dog*``), boosts (``dog^2``), exclusions (``-dog``), ``allintitle:``, ``allinurl:``
+- Searches that use search syntax in the query: phrases (``"mountain sunset"``), boosts (``dog^2``), exclusions (``-dog``), ranges, ``allintitle:``, ``allinurl:``, and terms consisting only of ``*`` or ``?``. Wildcard, prefix and fuzzy terms such as ``dog*`` are vectorized as typed
 - Searches without a query that only have filter conditions such as labels
-- Pages from the 101st result onward (when the start position is half of ``rank.fusion.window_size`` (default 200) or more)
+- Deep pages (when the start position is at least ``rank.fusion.window_size`` (default 200) plus the ``offset`` of the previous search API response; 200 or more if no ``offset`` is sent). The order from the 101st result onward is that of keyword search
 - When the CLIP server cannot be reached (``fess.log`` shows a WARN such as ``Embedding provider is unavailable``)
 
 On the other hand, if you use a field query such as ``filetype:jpg`` or a label filter together with the query, vector search still runs and is narrowed by that condition.
@@ -233,16 +227,16 @@ On the other hand, if you use a field query such as ``filetype:jpg`` or a label 
 Adding It to an Existing Fess
 =============================
 
-To add it to an existing Fess 15.9 without using ``docker-multimodalsearch``, follow these steps.
+To add it to an existing Fess 15.10 without using ``docker-multimodalsearch``, follow these steps.
 
 1. Install the Plugin
 ---------------------
 
-Install ``fess-webapp-multimodal`` 15.9.x in one of the following ways, then restart Fess.
+Install ``fess-webapp-multimodal`` 15.10.x in one of the following ways, then restart Fess.
 
 - [System] > [Plugin] > [Install] in the admin console
-- ``bin/fess-setup install plugin fess-webapp-multimodal:15.9.0``
-- For Docker, add ``fess-webapp-multimodal:15.9.0`` to the environment variable ``FESS_PLUGINS``
+- ``bin/fess-setup install plugin fess-webapp-multimodal:15.10.0``
+- For Docker, add ``fess-webapp-multimodal:15.10.0`` to the environment variable ``FESS_PLUGINS``
 
 For details, see `Plugin <https://fess.codelibs.org/stable/admin/plugin-guide.html>`__.
 
@@ -294,7 +288,7 @@ In image search, results cannot be told apart without thumbnails.
 Thumbnails are disabled by default.
 
 - In [System] > [General], enable "Show Thumbnail" and save
-- Generating thumbnails for images, PDF and Office documents requires external tools such as ImageMagick. They are not included in the default (Alpine) Docker image, so use a ``-noble`` image (e.g. ``ghcr.io/codelibs/fess:15.9.0-noble``)
+- Generating thumbnails for images, PDF and Office documents requires external tools such as ImageMagick. They are not included in the default (Alpine) Docker image, so use a ``-noble`` image (e.g. ``ghcr.io/codelibs/fess:15.10.0-noble``)
 
 For the required tools, see `Thumbnail Configuration <https://fess.codelibs.org/stable/config/crawler-thumbnail.html>`__.
 
@@ -348,7 +342,7 @@ Summary
 =======
 
 - ``fess-webapp-multimodal`` finds GIF/JPEG/PNG images from text. It cannot search by image or vectorize images embedded in documents
-- To try it, use ``v15.9.0`` of ``docker-multimodalsearch`` and specify ``FESS_THEMES_REF=15.9.x``
+- To try it, use ``v15.10.0`` of ``docker-multimodalsearch``
 - Write the ``content_chunker.*`` settings in ``system.properties`` (or as ``-Dfess.system.*``)
 - Check whether vector search was used by looking for ``multi_modal`` in ``searcher`` of the search API
 - Non-English queries (such as Japanese) need a multilingual model, and multimodal search cannot be combined with semantic search on text in the same Fess
@@ -363,5 +357,5 @@ Further Reading
 References
 ==========
 
-- `docker-multimodalsearch (v15.9.0) <https://github.com/codelibs/docker-multimodalsearch/tree/v15.9.0>`__
-- `fess-webapp-multimodal (15.9.0) <https://github.com/codelibs/fess-webapp-multimodal/tree/fess-webapp-multimodal-15.9.0>`__
+- `docker-multimodalsearch (v15.10.0) <https://github.com/codelibs/docker-multimodalsearch/tree/v15.10.0>`__
+- `fess-webapp-multimodal (15.10.0) <https://github.com/codelibs/fess-webapp-multimodal/tree/fess-webapp-multimodal-15.10.0>`__

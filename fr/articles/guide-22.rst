@@ -5,7 +5,7 @@ Les journaux de recherche dans OpenSearch Dashboards
 Introduction
 ============
 
-Dans Fess 15.9, [Informations système] > [Journal de recherche] de l'interface d'administration affiche le taux de zéro résultat, le taux de clics, la répartition des positions de clic, les temps de réponse, le nombre de recherches par jour de la semaine et par heure, ainsi que le nombre de recherches par rôle et par groupe.
+Dans Fess 15.10, [Informations système] > [Journal de recherche] de l'interface d'administration affiche le taux de zéro résultat, le taux de clics, la répartition des positions de clic, les temps de réponse, le nombre de recherches par jour de la semaine et par heure, ainsi que le nombre de recherches par rôle et par groupe.
 Chaque tableau peut être téléchargé au format CSV.
 La démarche consistant à repérer les termes de recherche problématiques puis à les corriger avec des synonymes ou des correspondances de clé est décrite dans :doc:`guide-08`.
 
@@ -39,10 +39,10 @@ Ajoutez les fichiers de Dashboards dans le répertoire où vous avez placé ``co
 ::
 
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-dashboards3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-dashboards3.yaml
     $ mkdir dashboards
-    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/dashboards/Dockerfile
-    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/dashboards/opensearch_dashboards.yml
+    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/Dockerfile
+    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/opensearch_dashboards.yml
 
 Démarrez en indiquant les trois fichiers Compose.
 
@@ -50,7 +50,7 @@ Démarrez en indiquant les trois fichiers Compose.
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-dashboards3.yaml up -d
 
-Au premier ``up``, une image est construite à partir de ``opensearch-dashboards:3.9.0`` en supprimant le plugin ``securityDashboards``.
+Au premier ``up``, une image est construite à partir de ``opensearch-dashboards:3.10.0`` en supprimant le plugin ``securityDashboards``.
 Le conteneur se connecte à ``OPENSEARCH_HOSTS='["http://search01:9200"]'`` sur le réseau ``search_net`` et publie le port 5601.
 
 Ouvrez ``http://localhost:5601`` dans un navigateur ; si la page d'accueil s'affiche, le service est démarré.
@@ -68,7 +68,7 @@ Dans la version ZIP, elle se trouve dans ``extension/kibana/fess_log.ndjson`` du
 
     $ docker cp fess01:/usr/share/fess/extension/kibana/fess_log.ndjson .
 
-Vous pouvez aussi récupérer le même fichier sur GitHub à l'adresse ``https://raw.githubusercontent.com/codelibs/fess/fess-15.9.0/src/main/assemblies/extension/kibana/fess_log.ndjson``.
+Vous pouvez aussi récupérer le même fichier sur GitHub à l'adresse ``https://raw.githubusercontent.com/codelibs/fess/fess-15.10.0/src/main/assemblies/extension/kibana/fess_log.ndjson``.
 
 1. Ouvrez [Dashboards Management] dans le menu de gauche et choisissez [Saved objects]
 2. Cliquez sur [Import], sélectionnez ``fess_log.ndjson`` et importez-le
@@ -82,7 +82,7 @@ Attention à la façon de compter du tableau de bord fourni
 ---------------------------------------------------------
 
 ``fess_log*`` couvre tous les index dont le nom commence par ``fess_log``, et les visualisations fournies ne filtrent pas par index.
-En 15.9, les journaux de clics contiennent le terme de recherche (``searchWord``) et ``requestedAt`` ; le nombre affiché dans « search-term-rank », par exemple, additionne donc les recherches et les clics.
+En 15.10, les journaux de clics contiennent le terme de recherche (``searchWord``) et ``requestedAt`` ; le nombre affiché dans « search-term-rank », par exemple, additionne donc les recherches et les clics.
 Si vous utilisez le mode Recherche IA, les journaux de chat (``fess_log.chat_log``) se mêlent aussi aux nombres et aux temps de réponse.
 
 Pour ne compter que les recherches, saisissez la condition suivante dans la barre de recherche en haut du tableau de bord avant de le consulter.
@@ -355,5 +355,5 @@ Références
 - `Configuration de la visualisation des journaux de recherche <https://fess.codelibs.org/fr/stable/config/admin-opensearch-dashboards.html>`__
 - `Général <https://fess.codelibs.org/fr/stable/admin/general-guide.html>`__
 - `Installation avec Docker (Détails) <https://fess.codelibs.org/fr/stable/install/install-docker.html>`__
-- `Fichiers Compose de docker-fess (GitHub) <https://github.com/codelibs/docker-fess/tree/v15.9.0/compose>`__
+- `Fichiers Compose de docker-fess (GitHub) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__
 - `OpenSearch Dashboards <https://opensearch.org/docs/latest/dashboards/index/>`__

@@ -6,8 +6,7 @@ Aprovechar el conocimiento con Fess
 ===================================
 
 Esta guía práctica explica cómo hacer que la información de su organización se pueda buscar con Fess y convertirla en una plataforma de búsqueda que se siga utilizando.
-Cada artículo se basa en Fess 15.9 y explica de forma concreta los campos de las pantallas de configuración, las claves de configuración y cómo comprobar que todo ha funcionado.
-Las funciones que solo están disponibles a partir de la versión 15.10 se indican de forma explícita en los artículos.
+Cada artículo se basa en Fess 15.10 y explica de forma concreta los campos de las pantallas de configuración, las claves de configuración y cómo comprobar que todo ha funcionado.
 
 Elegir según el objetivo
 ========================

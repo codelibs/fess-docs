@@ -13,7 +13,7 @@ La pantalla de configuración de almacenes de datos tiene campos distintos de lo
 Usted mismo debe indicar qué valores se convierten en la URL, el título, etc., y con los valores predeterminados los documentos se registran de forma que se pueden buscar sin iniciar sesión.
 Incluso cuando el procesamiento falla, el trabajo puede mostrarse como "OK".
 
-Este artículo explica, con base en Fess 15.9, los mecanismos comunes a todos los conectores.
+Este artículo explica, con base en Fess 15.10, los mecanismos comunes a todos los conectores.
 Con un pequeño ejemplo que usa un archivo CSV, recorremos todo el proceso: instalación del plugin, configuración, ejecución y comprobación de los resultados.
 Para la autenticación y los parámetros de cada conector, consulte los artículos y las referencias que se indican al final.
 
@@ -36,7 +36,7 @@ Instalar el plugin
 ==================
 
 Aquí usamos como ejemplo el conector CSV ``fess-ds-csv``.
-La versión del plugin debe coincidir con la versión menor de Fess que utilice (15.9.x para Fess 15.9).
+La versión del plugin debe coincidir con la versión menor de Fess que utilice (15.10.x para Fess 15.10).
 
 Para instalarlo desde la consola de administración, haga clic en [Instalar] en [Sistema] > [Plugin].
 En la pestaña [Remoto], seleccione ``fess-ds-csv`` en la lista desplegable y haga clic en [Instalar].
@@ -46,7 +46,7 @@ En entornos instalados desde el paquete ZIP o con RPM / DEB, también puede inst
 
 .. code-block:: bash
 
-    bin/fess-setup install plugin fess-ds-csv:15.9.0
+    bin/fess-setup install plugin fess-ds-csv:15.10.0
 
 En Docker, añada ``FESS_PLUGINS`` al ``environment`` de ``fess01`` en ``compose.yaml`` para que el plugin se instale al arrancar.
 Para varios plugins, sepárelos con espacios (no con comas).
@@ -54,7 +54,7 @@ Para varios plugins, sepárelos con espacios (no con comas).
 .. code-block:: yaml
 
     environment:
-      - "FESS_PLUGINS=fess-ds-csv:15.9.0"
+      - "FESS_PLUGINS=fess-ds-csv:15.10.0"
 
 .. code-block:: bash
 

@@ -11,7 +11,7 @@ La fonctionnalité d'hôtes virtuels de Fess permet de publier un seul Fess sous
 Toutefois, un hôte virtuel ne fait que changer ce qui est affiché selon le nom d'hôte par lequel la requête est arrivée ; ce n'est pas un contrôle d'accès.
 Pour garantir que les documents d'une organisation restent invisibles pour les autres, il faut le combiner avec des autorisations basées sur les rôles et avec la connexion.
 
-Dans cet article, nous prenons l'exemple de deux locataires, la société A et la société B, et configurons pas à pas les éléments suivants dans Fess 15.9.
+Dans cet article, nous prenons l'exemple de deux locataires, la société A et la société B, et configurons pas à pas les éléments suivants dans Fess 15.10.
 
 - Associer les noms d'hôte aux locataires dans « Hôte virtuel » de [Général]
 - Indiquer l'hôte virtuel et les autorisations dans les configurations d'exploration et les étiquettes pour séparer les documents de chaque locataire
@@ -103,8 +103,12 @@ Par défaut, Nginx définit ``Host`` sur la destination de ``proxy_pass`` ; ``pr
         location / {
             proxy_pass http://127.0.0.1:8080;
             proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         }
     }
+
+Sans ``X-Forwarded-For``, tous les utilisateurs sont comptés comme la seule adresse du proxy, et des échecs de connexion répétés empêchent pendant un moment tout le monde de se connecter.
+Si l'adresse du proxy ne figure pas dans ``rate.limit.trusted.proxies`` (par défaut ``127.0.0.1,::1``), vous devez aussi l'ajouter.
 
 Dans une configuration qui réécrit ``Host``, vous pouvez à la place indiquer ``X-Forwarded-Host`` comme nom d'en-tête (par exemple ``X-Forwarded-Host:search-a.example.com=tenanta``).
 
@@ -203,7 +207,7 @@ Après avoir enregistré la configuration, créez une tâche dédiée au locatai
 Étape 5 : préparer une page de recherche propre à chaque locataire
 ==================================================================
 
-Dans Fess 15.9, la page de recherche est affichée par un thème.
+Dans Fess 15.10, la page de recherche est affichée par un thème.
 Si vous installez un thème dont le ``name`` de ``theme.yml`` est la clé en minuscules, ce thème est utilisé pour les requêtes portant cette clé.
 Il n'est pas nécessaire d'en faire le thème par défaut ; les requêtes qui ne correspondent à aucune clé utilisent le thème par défaut.
 
@@ -318,7 +322,7 @@ Si vous souhaitez confier l'administration à chaque locataire, ou si des obliga
 
     $ git clone https://github.com/codelibs/docker-fess.git
     $ cd docker-fess
-    $ git checkout v15.9.0
+    $ git checkout v15.10.0
     $ cd compose/multi-instance
     $ docker compose -f compose.yaml -f compose-fess01.yaml -f compose-fess02.yaml up -d
 
@@ -349,4 +353,4 @@ Références
 - `Étiquette <https://fess.codelibs.org/fr/stable/admin/labeltype-guide.html>`__
 - `Thème <https://fess.codelibs.org/fr/stable/admin/theme-guide.html>`__
 - `Recherche <https://fess.codelibs.org/fr/stable/admin/searchlist-guide.html>`__
-- `docker-fess multi-instance (v15.9.0) <https://github.com/codelibs/docker-fess/tree/v15.9.0/compose/multi-instance>`__
+- `docker-fess multi-instance (v15.10.0) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose/multi-instance>`__

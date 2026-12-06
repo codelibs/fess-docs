@@ -12,7 +12,7 @@ Fess의 데이터 저장소 플러그인을 사용하면 이 데이터를 레코
 이 글에서는 세 가지 정보원을 각각 가져오는 설정과, 정보원별 필터링, 실행 스케줄, 결과 확인 방법을 설명합니다.
 플러그인 설치, 핸들러 이름·파라미터·스크립트 작성법, 작업 만들기와 같은 데이터 저장소 공통 절차는 :doc:`datastore-basics`\ 에 정리되어 있습니다.
 먼저 그 글을 읽은 다음 진행하십시오.
-글에 나오는 설정값은 Fess 15.9와 각 플러그인의 15.9.0 버전에 맞추었습니다.
+글에 나오는 설정값은 Fess 15.10과 각 플러그인의 15.10.0 버전에 맞추었습니다.
 
 이 글에서 만드는 구성
 =====================
@@ -43,7 +43,7 @@ Docker로 운영하는 경우에는 ``compose.yaml``\ 의 ``fess01``\ 의 ``envi
 .. code-block:: yaml
 
     environment:
-      - "FESS_PLUGINS=fess-ds-db:15.9.0 fess-ds-csv:15.9.0 fess-ds-salesforce:15.9.0"
+      - "FESS_PLUGINS=fess-ds-db:15.10.0 fess-ds-csv:15.10.0 fess-ds-salesforce:15.10.0"
 
 관리 화면이나 ``fess-setup``\ 으로 설치한 경우에는 Fess를 다시 시작해야 합니다.
 

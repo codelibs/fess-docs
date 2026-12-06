@@ -9,7 +9,7 @@ Una vez que todos los documentos internos se pueden buscar desde un único Fess,
 No conviene que los documentos de evaluación de Recursos Humanos aparezcan en los resultados de búsqueda de todos los empleados y, al contrario, tampoco que las normas para toda la empresa solo las vean unas pocas personas.
 
 En Fess, los valores que se escriben en el campo "Permisos" de una configuración de rastreo se registran en cada documento y, en cada búsqueda, se comparan con los derechos del usuario que ha iniciado sesión.
-En este artículo configuramos en Fess 15.9 una visibilidad por departamento y llegamos hasta comprobar qué documentos ve cada usuario.
+En este artículo configuramos en Fess 15.10 una visibilidad por departamento y llegamos hasta comprobar qué documentos ve cada usuario.
 
 Al seguir los pasos de este artículo, podrá:
 
@@ -66,7 +66,7 @@ Si busca en un navegador que sigue con la sesión iniciada en la consola de admi
 Los roles y los grupos se comparan exactamente de la misma manera.
 La diferencia está en el origen de los valores.
 En la gestión de usuarios de Fess, puede asignar a cada usuario tanto roles como grupos.
-Con la integración LDAP (Active Directory), los grupos a los que pertenece el usuario (``memberOf``) se convierten en ``{group}nombre_grupo`` (solo las entradas cuyo DN contiene ``ou=Role`` se convierten en ``{role}``).
+Con la integración LDAP (Active Directory), los grupos a los que pertenece el usuario (``memberOf``) se convierten en ``{group}nombre_grupo`` (solo las entradas cuyo DN tiene un componente ``ou`` que es exactamente ``Role`` o ``Roles``, sin distinguir mayúsculas y minúsculas, se convierten en ``{role}``).
 
 En este artículo, todas las unidades organizativas, como los departamentos o el conjunto de los empleados, se representan como grupos, para que los mismos valores de permiso sirvan tanto para los usuarios de Fess como para Active Directory.
 

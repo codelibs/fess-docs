@@ -8,7 +8,7 @@ Introduction
 Une fois la recherche adoptée, les utilisateurs disent par exemple « le document que je cherche n'apparaît pas » ou « le document que je veux est enfoui tout en bas ».
 Ce qui se passe pour chaque terme de recherche se lit dans les journaux de recherche et de clics enregistrés par Fess.
 
-Dans Fess 15.9, l'écran [Informations système] > [Journal de recherche] de la console d'administration intègre un rapport d'analyse qui agrège des indicateurs comme le taux de zéro résultat et les positions de clic.
+Dans Fess 15.10, l'écran [Informations système] > [Journal de recherche] de la console d'administration intègre un rapport d'analyse qui agrège des indicateurs comme le taux de zéro résultat et les positions de clic.
 Cet article explique comment repérer sur cet écran les termes de recherche problématiques, choisir entre synonymes, correspondance de clé, boost de document, requêtes associées et mots vides pour les corriger, appliquer la correction, puis en vérifier l'effet sur le même écran.
 
 L'agrégation personnalisée des journaux de recherche avec OpenSearch Dashboards est traitée dans :doc:`guide-22`, et l'analyse des documents mêlant japonais, anglais et chinois dans :doc:`guide-09`.

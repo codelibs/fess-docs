@@ -9,7 +9,7 @@ When Japanese meeting minutes, English technical specifications and Chinese mark
 
 Fess can search documents in any language without special configuration.
 However, if you add dictionary entries without knowing which language analysis applies where, the results will not change.
-This article explains how Fess 15.9 indexes and searches multilingual documents, based on the actual values in its configuration files.
+This article explains how Fess 15.10 indexes and searches multilingual documents, based on the actual values in its configuration files.
 With that understanding, you will be able to:
 
 - Check the language detected for each document, and narrow searches by language with ``lang:``
@@ -47,6 +47,10 @@ They are defined in ``fess_indices/fess.json`` (analyzers) and ``fess_indices/fe
    * - ``content_zh-tw``, ``title_zh-tw`` and so on
      - ``traditional_chinese_analyzer``
      - Converts Traditional Chinese to Simplified Chinese, then splits it with the same tokenizer as Simplified Chinese
+
+Language-specific analysis of Simplified and Traditional Chinese (and of Korean) also requires the official OpenSearch plugin ``analysis-smartcn`` (``analysis-nori`` for Korean).
+``ghcr.io/codelibs/fess-opensearch:3.10.1`` includes them. For an OpenSearch installed from the ZIP, RPM or DEB package, add them with commands such as ``bin/opensearch-plugin install analysis-smartcn``.
+Without them, the language-specific analysis of Chinese and Korean yields no terms.
 
 Every document has the common fields.
 Language-specific fields are created only when the document's language has been determined.

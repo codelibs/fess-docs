@@ -19,7 +19,7 @@ Une configuration erronée conduit toutefois à des situations comme celles-ci :
 Pour chaque outil, cet article présente une configuration minimale qui fonctionne telle quelle, et explique comment chaque réglage évite les pièges ci-dessus.
 Les étapes communes à tous les magasins de données, comme l'installation des plugins, la saisie du nom du gestionnaire, des paramètres et du script, ou la création des tâches, sont regroupées dans :doc:`datastore-basics`.
 Lisez d'abord cet article avant de poursuivre.
-Les réglages de cet article correspondent à Fess 15.9 et à la version 15.9.0 de chaque plugin.
+Les réglages de cet article correspondent à Fess 15.10 et à la version 15.10.0 de chaque plugin.
 
 Ce que nous allons construire
 =============================
@@ -50,7 +50,7 @@ Si Fess tourne sous Docker, vous pouvez installer tous les plugins au démarrage
 .. code-block:: yaml
 
     environment:
-      - FESS_PLUGINS=fess-ds-git:15.9.0 fess-ds-atlassian:15.9.0 fess-ds-slack:15.9.0
+      - FESS_PLUGINS=fess-ds-git:15.10.0 fess-ds-atlassian:15.10.0 fess-ds-slack:15.10.0
 
 Si vous les installez depuis la console d'administration ou avec ``fess-setup``, redémarrez Fess après l'installation.
 
@@ -108,7 +108,7 @@ Dans [Robot d'exploration] > [Magasin de données] > [Créer nouveau], sélectio
 
 Chaque ligne a la signification suivante :
 
-- ``base_url`` : l'``url`` du script est ``base_url`` concaténée telle quelle avec le chemin dans le dépôt. Si vous l'omettez, ``url`` devient une chaîne vide ; tous les fichiers reçoivent alors le même ID de document et s'écrasent mutuellement. Terminez la valeur par ``/`` et faites correspondre le nom de branche à la branche explorée (par défaut la branche par défaut du dépôt distant ; pour la changer, utilisez ``commit_id``).
+- ``base_url`` : l'``url`` du script est ``base_url`` concaténée avec le chemin dans le dépôt (``%``, ``#`` et ``?`` dans le chemin sont encodés en pourcentage). Si vous l'omettez, ``url`` devient une chaîne vide ; tous les fichiers reçoivent alors le même ID de document et s'écrasent mutuellement. Terminez la valeur par ``/`` et faites correspondre le nom de branche à la branche explorée (par défaut la branche par défaut du dépôt distant ; pour la changer, utilisez ``commit_id``).
 - ``username`` / ``password`` : utilisés pour l'authentification uniquement lorsque les deux sont renseignés. N'intégrez pas le jeton dans ``uri`` ; écrivez-le dans ``password`` (``password`` est chiffré à l'enregistrement, ``uri`` ne l'est pas).
 - ``include_pattern`` : une expression régulière qui doit correspondre au chemin complet dans le dépôt (par ex. ``docs/setup.md``). Ce n'est pas une URL.
 - ``title=path`` : avec ``name``, qui ne contient que le nom du fichier, les fichiers de même nom comme ``README.md`` ne se distinguent pas dans les résultats de recherche ; on utilise donc le chemin.
@@ -364,4 +364,4 @@ Références
 - `Connecteur Slack <https://fess.codelibs.org/fr/stable/config/datastore/ds-slack.html>`__
 - `Crawl de magasin de données <https://fess.codelibs.org/fr/stable/admin/dataconfig-guide.html>`__
 - `Général <https://fess.codelibs.org/fr/stable/admin/general-guide.html>`__
-- `README de fess-ds-slack 15.9.0 (scopes et synchronisation des autorisations) <https://github.com/codelibs/fess-ds-slack/blob/fess-ds-slack-15.9.0/README.md>`__
+- `README de fess-ds-slack 15.10.0 (scopes et synchronisation des autorisations) <https://github.com/codelibs/fess-ds-slack/blob/fess-ds-slack-15.10.0/README.md>`__

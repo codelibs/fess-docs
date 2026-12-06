@@ -8,7 +8,9 @@ AI 검색 모드(RAG)로 사내 문서에 답하게 하기
 검색 결과를 하나씩 열어 비교해 읽는 대신, "경비 정산 마감일은 언제인가요?"라고 질문하고 사내 문서에 근거한 답을 받고 싶다는 요구는 흔합니다.
 Fess의 AI 검색 모드(RAG 채팅)는 질문과 관련된 문서를 Fess 스스로 검색하고, 그 내용을 LLM(대규모 언어 모델)에 넘겨 답변을 만들게 한 뒤, 근거로 삼은 문서의 링크를 붙여 돌려줍니다.
 
-이 글에서는 Fess 15.9에서 AI 검색 모드를 동작시키고, 사용할 수 있는 사람과 참조하는 문서를 좁히고, 화면과 API로 동작을 확인하는 데까지를 다룹니다.
+AI 검색 모드는 Experimental 기능으로, 앞으로 호환되지 않는 변경이나 삭제가 이루어질 수 있습니다(`Experimental(실험적) 기능 <https://fess.codelibs.org/ko/stable/config/experimental-features.html>`__).
+
+이 글에서는 Fess 15.10에서 AI 검색 모드를 동작시키고, 사용할 수 있는 사람과 참조하는 문서를 좁히고, 화면과 API로 동작을 확인하는 데까지를 다룹니다.
 이 글의 절차를 마치면 다음을 할 수 있게 됩니다.
 
 - 4종류의 LLM 제공자 중 하나를 골라, 대응하는 플러그인과 설정을 넣는다
@@ -53,7 +55,7 @@ LLM에는 사용자의 질문과, 검색으로 찾은 문서의 본문이나 그
 LLM 제공자 고르기
 =================
 
-Fess 15.9에서는 LLM과의 연결이 제공자별 ``fess-llm-*`` 플러그인으로 제공됩니다.
+Fess 15.10에서는 LLM과의 연결이 제공자별 ``fess-llm-*`` 플러그인으로 제공됩니다.
 어떤 제공자를 사용할지는 ``rag.llm.name``\ 으로 지정합니다.
 
 .. list-table::
@@ -111,10 +113,10 @@ AI 검색 모드를 동작시키려면 다음 세 가지가 모두 갖추어져 
      - ``FESS_JAVA_OPTS``\ 에 ``-Dfess.config.rag.chat.enabled=true``
    * - ``fess-llm-*`` 플러그인
      - [시스템] > [플러그인], 또는 ``bin/fess-setup``
-     - ``FESS_PLUGINS=fess-llm-openai:15.9.0`` 등
+     - ``FESS_PLUGINS=fess-llm-openai:15.10.0`` 등
    * - ``rag.llm.name``\ 과 제공자별 연결 설정
      - ``rag.llm.name``\ 은 [시스템] > [일반], 연결 설정(\ ``rag.llm.<제공자>.*``\ )은 ``fess_config.properties``
-     - ``-Dfess.system.rag.llm.name=openai``\ , ``-Dfess.config.rag.llm.openai.api.key=...`` 등
+     - ``-Dfess.system.rag.llm.name=openai``\ , API 키는 환경 변수 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 등
 
 ``rag.llm.name``\ 의 기본값은 ``ollama``\ 입니다.
 OpenAI 플러그인만 넣고 ``rag.llm.name``\ 을 바꾸지 않으면, Fess는 존재하지 않는 Ollama용 클라이언트를 계속 찾으며 AI 검색 모드를 사용할 수 없습니다.
@@ -127,11 +129,11 @@ Docker에서 실행하기(OpenAI·Gemini)
 ==================================
 
 docker-fess에는 LLM을 연결하기 위한 오버레이용 Compose 파일이 준비되어 있습니다.
-:doc:`guide-02`\ 에서 Compose 파일을 둔 디렉터리에서 v15.9.0의 파일을 받습니다.
+:doc:`guide-02`\ 에서 Compose 파일을 둔 디렉터리에서 v15.10.0의 파일을 받습니다.
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-openai.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-openai.yaml
 
 API 키를 셸의 환경 변수에 넣고, 세 파일을 지정하여 시작합니다.
 
@@ -148,8 +150,9 @@ API 키와 모델 이름은 셸의 ``OPENAI_API_KEY``\ 와 ``OPENAI_MODEL``\ (�
     services:
       fess01:
         environment:
-          - "FESS_PLUGINS=fess-llm-openai:15.9.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.api.key=${OPENAI_API_KEY:-} -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_PLUGINS=fess-llm-openai:15.10.0"
+          - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
 
 ``FESS_PLUGINS``\ 의 플러그인은 컨테이너 시작 시 Fess보다 먼저 설치되므로, 따로 재시작할 필요가 없습니다.
 이미 ``fess01``\ 이 실행 중이라면 이 명령으로 ``fess01``\ 이 다시 만들어지며, [일반]에서 변경했던 설정은 컨테이너와 함께 사라집니다.
@@ -164,7 +167,8 @@ Gemini의 경우에는 ``compose-gemini.yaml``\ 을 받고 ``GEMINI_API_KEY``\ �
    그럴 때는 필요한 ``-D`` 옵션을 모두 하나의 ``FESS_JAVA_OPTS``\ 로 모은 Compose 파일을 직접 준비합니다.
    ``FESS_JAVA_OPTS``\ 는 공백으로 구분되므로, 값에 공백을 포함하는 옵션은 쓸 수 없습니다.
 
-``-Dfess.config.rag.llm.openai.api.key``\ 처럼 전달한 API 키는 [시스템 정보] > [설정 정보]에서 마스킹되어 표시됩니다.
+환경 변수 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY``\ 로 전달한 API 키는 [시스템 정보] > [설정 정보]에서 마스킹되어 표시됩니다.
+``-Dfess.config.rag.llm.openai.api.key``\ 처럼 JVM 옵션으로 전달하면 키가 프로세스 목록에 표시되므로, 기동 시 ``fess.log``\ 에 경고가 출력됩니다.
 사내 프록시를 거쳐 외부로 나가야 하는 경우에는 ``-Dfess.config.http.proxy.host=...``\ 와 ``-Dfess.config.http.proxy.port=...``\ 를 추가합니다.
 LLM 플러그인은 Fess 공통의 프록시 설정을 사용합니다.
 
@@ -180,7 +184,7 @@ Docker에서 실행하기(Ollama)
    * - 대상
      - 설정되는 내용
    * - ``fess01``
-     - ``FESS_PLUGINS=fess-llm-ollama:15.9.0``\ , ``-Dfess.config.rag.chat.enabled=true``\ , ``-Dfess.config.rag.llm.ollama.api.url=http://ollama01:11434``
+     - ``FESS_PLUGINS=fess-llm-ollama:15.10.0``\ , ``-Dfess.config.rag.chat.enabled=true``\ , ``-Dfess.config.rag.llm.ollama.api.url=http://ollama01:11434``
    * - ``ollama01``
      - 이미지 ``ollama/ollama:latest``\ , 네트워크 ``search_net``\ , 포트 11434, 볼륨 ``ollama-data``\ , NVIDIA GPU 1개 할당
 
@@ -189,7 +193,7 @@ URL을 ``ollama01``\ 로 향하게 하는 것은, 기본값인 ``http://localhos
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-ollama.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-ollama.yaml
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-ollama.yaml up -d
     $ docker exec -it ollama01 ollama pull gemma4:e4b
 
@@ -209,7 +213,7 @@ Docker 이외(ZIP·RPM·DEB)에서 설정하기
 
    ::
 
-       $ bin/fess-setup install plugin fess-llm-openai:15.9.0
+       $ bin/fess-setup install plugin fess-llm-openai:15.10.0
 
 2. ``fess_config.properties``\ 에 설정을 추가합니다. ZIP 판은 ``app/WEB-INF/classes/fess_config.properties``\ , RPM/DEB 판은 ``/etc/fess/fess_config.properties``\ 입니다
 
@@ -283,7 +287,7 @@ Docker의 경우, 플러그인이 설치되었는지는 컨테이너 로그에�
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml logs fess01 | grep -E 'Installing|\[LLM\]'
 
-``Installing fess-llm-openai-15.9.0.jar``\ 가 있으면 설치된 것입니다.
+``Installing fess-llm-openai-15.10.0.jar``\ 가 있으면 설치된 것입니다.
 ``[LLM] LlmClient not found``\ 가 계속해서 출력된다면 ``rag.llm.name``\ 과 설치한 플러그인이 맞지 않는 것입니다.
 
 사용자와 참조하는 문서 좁히기
@@ -362,4 +366,4 @@ AI 검색 모드는 일반 검색에서 상위에 온 문서(기본값 5건, ``r
 - `Chat API <https://fess.codelibs.org/ko/stable/api/api-chat.html>`__
 - `AI 검색 모드(사용자용) <https://fess.codelibs.org/ko/stable/user/chat-search.html>`__
 - `플러그인 <https://fess.codelibs.org/ko/stable/admin/plugin-guide.html>`__
-- `docker-fess의 compose 디렉터리(v15.9.0) <https://github.com/codelibs/docker-fess/tree/v15.9.0/compose>`__
+- `docker-fess의 compose 디렉터리(v15.10.0) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__

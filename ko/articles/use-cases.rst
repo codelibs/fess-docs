@@ -9,9 +9,9 @@ Fess 활용 사례와 유스케이스
 각 사례마다 해결하려는 과제, 사용하는 Fess의 기능과 플러그인, 절차를 설명하는 글을 제시합니다.
 설정 절차 자체는 각 글에 있으므로, 자신의 상황과 가까운 사례부터 읽을 글을 고르십시오.
 
-이 글의 기능과 플러그인 이름은 Fess 15.9에 맞추었습니다.
-15.9에서는 데이터베이스와 SaaS의 수집, SSO, S3·GCS 크롤링이 플러그인으로 제공됩니다.
-플러그인 버전은 Fess와 같은 15.9.x를 사용하고, 설치한 뒤에는 Fess를 재시작합니다.
+이 글의 기능과 플러그인 이름은 Fess 15.10에 맞추었습니다.
+15.10에서는 데이터베이스와 SaaS의 수집, SSO, S3·GCS 크롤링이 플러그인으로 제공됩니다.
+플러그인 버전은 Fess와 같은 15.10.x를 사용하고, 설치한 뒤에는 Fess를 재시작합니다.
 설치 방법은 `플러그인 <https://fess.codelibs.org/ko/stable/admin/plugin-guide.html>`__\ 을 참조하십시오.
 
 .. note::
@@ -163,8 +163,8 @@ Docker Compose를 사용하는 경우 ``compose.yaml``\ 과 ``compose-opensearch
 4. Fess를 여러 대로 늘리고 로드 밸런서로 분배한다
 
 Fess를 여러 대로 운영하는 경우 [일반]의 설정, ``fess_config.properties``\ 의 ``app.cipher.key``, 설치한 플러그인을 모든 서버에서 맞춥니다.
-Fess 15.9의 로그인 세션은 각 서버의 메모리에 저장되므로, 로그인해서 사용하는 화면을 분배할 때는 로드 밸런서에서 스티키 세션을 활성화합니다.
-세션을 OpenSearch에 저장해 서버 간에 공유하는 기능은 15.10 이후에 사용할 수 있습니다.
+로그인 세션은 기본적으로 각 서버의 메모리에 저장되므로, 로그인해서 사용하는 화면을 분배할 때는 로드 밸런서에서 스티키 세션을 활성화합니다.
+모든 서버에 환경 변수 ``FESS_SESSION_STORE=opensearch``\ 를 설정해 세션을 OpenSearch에서 공유할 수도 있습니다(Experimental. `노드 간 HTTP 세션 공유 <https://fess.codelibs.org/ko/stable/config/session-store.html>`__).
 
 **읽을 글**: :doc:`guide-14`, :doc:`guide-10`.
 
@@ -217,7 +217,7 @@ Wiki의 종류에 따라 수집 방법이 달라집니다.
 파일 서버 통합 검색
 -------------------
 
-Fess 15.9의 파일 크롤링이 다루는 프로토콜은 다음과 같습니다.
+Fess 15.10의 파일 크롤링이 다루는 프로토콜은 다음과 같습니다.
 
 .. list-table::
    :header-rows: 1
@@ -246,7 +246,7 @@ SMB의 ACL을 검색 결과에 반영하려면 크롤링 설정의 권한에서 
 공개 사이트에 검색 기능을 붙이는 방법은 3가지이며, 조합해서 사용할 수 있습니다.
 
 - 검색 폼을 두고 Fess의 검색 화면으로 이동시킵니다. Fess 측의 추가 설정은 필요 없습니다
-- Fess Site Search(FSS)로 기존 페이지 안에 검색 결과를 표시합니다. FSS는 ``/api/v1``\ 을 호출하므로 15.9에서는 플러그인 ``fess-webapp-v1-api``\ 가 필요합니다. FSS의 JavaScript는 Fess에서 제공되지 않으므로, FSS JS Generator로 생성해 자신의 사이트에 둡니다
+- Fess Site Search(FSS)로 기존 페이지 안에 검색 결과를 표시합니다. FSS는 ``/api/v1``\ 을 호출하므로 15.10에서는 플러그인 ``fess-webapp-v1-api``\ 가 필요합니다. FSS의 JavaScript는 Fess에서 제공되지 않으므로, FSS JS Generator로 생성해 자신의 사이트에 둡니다
 - Fess의 검색 화면을 테마로 기존 사이트의 디자인에 맞춥니다
 
 절차는 :doc:`guide-03`\ 에 있습니다.

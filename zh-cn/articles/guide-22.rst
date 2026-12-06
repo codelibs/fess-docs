@@ -5,7 +5,7 @@
 前言
 ====
 
-在 Fess 15.9 中，可以在管理页面的 [系统信息] > [搜索日志] 中查看零结果率、点击率、点击位置分布、响应时间、按星期和时段统计的搜索次数，以及按角色和组统计的搜索次数。
+在 Fess 15.10 中，可以在管理页面的 [系统信息] > [搜索日志] 中查看零结果率、点击率、点击位置分布、响应时间、按星期和时段统计的搜索次数，以及按角色和组统计的搜索次数。
 各个表格都可以下载为 CSV。
 找出有问题的搜索词并用同义词或关键词匹配加以改进的流程，请参见 :doc:`guide-08`。
 
@@ -39,10 +39,10 @@ docker-fess 中的 OpenSearch Dashboards 与 OpenSearch 一样，采用移除了
 ::
 
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-dashboards3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-dashboards3.yaml
     $ mkdir dashboards
-    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/dashboards/Dockerfile
-    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/dashboards/opensearch_dashboards.yml
+    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/Dockerfile
+    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/opensearch_dashboards.yml
 
 指定 3 个 Compose 文件启动。
 
@@ -50,7 +50,7 @@ docker-fess 中的 OpenSearch Dashboards 与 OpenSearch 一样，采用移除了
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-dashboards3.yaml up -d
 
-首次 ``up`` 时，会基于 ``opensearch-dashboards:3.9.0`` 构建一个移除了 ``securityDashboards`` 插件的镜像。
+首次 ``up`` 时，会基于 ``opensearch-dashboards:3.10.0`` 构建一个移除了 ``securityDashboards`` 插件的镜像。
 容器在网络 ``search_net`` 上连接到 ``OPENSEARCH_HOSTS='["http://search01:9200"]'``，并公开端口 5601。
 
 在浏览器中打开 ``http://localhost:5601``，如果显示主页，说明已经启动。
@@ -68,7 +68,7 @@ ZIP 版位于解压后目录中的 ``extension/kibana/fess_log.ndjson``。
 
     $ docker cp fess01:/usr/share/fess/extension/kibana/fess_log.ndjson .
 
-也可以从 GitHub 的 ``https://raw.githubusercontent.com/codelibs/fess/fess-15.9.0/src/main/assemblies/extension/kibana/fess_log.ndjson`` 获取同一文件。
+也可以从 GitHub 的 ``https://raw.githubusercontent.com/codelibs/fess/fess-15.10.0/src/main/assemblies/extension/kibana/fess_log.ndjson`` 获取同一文件。
 
 1. 打开左侧菜单中的 [Dashboards Management]，选择 [Saved objects]
 2. 点击 [Import]，选择 ``fess_log.ndjson`` 并导入
@@ -82,7 +82,7 @@ ZIP 版位于解压后目录中的 ``extension/kibana/fess_log.ndjson``。
 ------------------------
 
 ``fess_log*`` 涵盖所有以 ``fess_log`` 开头的索引，而自带的可视化没有按索引进行筛选。
-15.9 的点击日志中包含搜索词（``searchWord``）和 ``requestedAt``，因此例如“search-term-rank”中的件数是搜索次数与点击次数的合计。
+15.10 的点击日志中包含搜索词（``searchWord``）和 ``requestedAt``，因此例如“search-term-rank”中的件数是搜索次数与点击次数的合计。
 如果使用 AI搜索模式，聊天日志（``fess_log.chat_log``）也会混入件数和响应时间中。
 
 如果只想统计搜索，请先在仪表板顶部的搜索栏中输入以下条件，然后再查看。
@@ -355,5 +355,5 @@ docker-fess 的容器默认使用 UTC，因此在两边核对每日数字时，�
 - `搜索日志可视化配置 <https://fess.codelibs.org/zh-cn/stable/config/admin-opensearch-dashboards.html>`__
 - `常规 <https://fess.codelibs.org/zh-cn/stable/admin/general-guide.html>`__
 - `使用 Docker 安装（详细） <https://fess.codelibs.org/zh-cn/stable/install/install-docker.html>`__
-- `docker-fess 的 Compose 文件（GitHub） <https://github.com/codelibs/docker-fess/tree/v15.9.0/compose>`__
+- `docker-fess 的 Compose 文件（GitHub） <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__
 - `OpenSearch Dashboards <https://opensearch.org/docs/latest/dashboards/index/>`__

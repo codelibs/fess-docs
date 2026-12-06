@@ -9,9 +9,9 @@ Esta página presenta las situaciones en las que se suele utilizar Fess, organiz
 Para cada escenario se indican el problema que se quiere resolver, las funciones y los plugins de Fess que se utilizan y los artículos que explican los pasos.
 Los pasos de configuración en sí están en cada artículo, así que parta del escenario más parecido a su situación para elegir qué artículos leer.
 
-Los nombres de funciones y plugins de esta página corresponden a Fess 15.9.
-En la versión 15.9, la importación desde bases de datos y servicios SaaS, el SSO y el rastreo de S3 y GCS se ofrecen mediante plugins.
-Utilice para los plugins la misma versión 15.9.x que Fess y reinicie Fess después de instalarlos.
+Los nombres de funciones y plugins de esta página corresponden a Fess 15.10.
+En la versión 15.10, la importación desde bases de datos y servicios SaaS, el SSO y el rastreo de S3 y GCS se ofrecen mediante plugins.
+Utilice para los plugins la misma versión 15.10.x que Fess y reinicie Fess después de instalarlos.
 Para saber cómo instalarlos, consulte `Plugins <https://fess.codelibs.org/es/stable/admin/plugin-guide.html>`__.
 
 .. note::
@@ -163,8 +163,8 @@ En la mayoría de los casos, se amplía en el orden siguiente.
 4. Ejecutar varios servidores Fess y repartir las peticiones con un balanceador de carga
 
 Con varios servidores Fess, mantenga iguales en todos ellos la configuración de [General], ``app.cipher.key`` en ``fess_config.properties`` y los plugins instalados.
-En Fess 15.9, las sesiones de inicio de sesión se guardan en la memoria de cada servidor, por lo que, al repartir pantallas que se usan con sesión iniciada, active las sesiones persistentes (sticky sessions) en el balanceador de carga.
-Guardar las sesiones en OpenSearch para compartirlas entre servidores es posible a partir de la versión 15.10.
+De forma predeterminada, las sesiones de inicio de sesión se guardan en la memoria de cada servidor, por lo que, al repartir pantallas que se usan con sesión iniciada, active las sesiones persistentes (sticky sessions) en el balanceador de carga.
+También puede definir en todos los servidores la variable de entorno ``FESS_SESSION_STORE=opensearch`` para compartir las sesiones en OpenSearch (experimental; `Compartir sesiones HTTP entre nodos <https://fess.codelibs.org/es/stable/config/session-store.html>`__).
 
 **Artículos que leer**: :doc:`guide-14`, :doc:`guide-10`.
 
@@ -217,7 +217,7 @@ Si importa espacios que solo puede leer un grupo limitado de personas, lea prime
 Búsqueda unificada en servidores de archivos
 --------------------------------------------
 
-Los protocolos que admite el rastreo de archivos de Fess 15.9 son los siguientes.
+Los protocolos que admite el rastreo de archivos de Fess 15.10 son los siguientes.
 
 .. list-table::
    :header-rows: 1
@@ -246,7 +246,7 @@ Búsqueda dentro de un sitio web
 Hay tres formas de añadir búsqueda a un sitio público, y se pueden combinar.
 
 - Colocar un formulario de búsqueda que lleve a la página de búsqueda de Fess. No hace falta ninguna configuración adicional en Fess
-- Mostrar los resultados de búsqueda dentro de una página existente con Fess Site Search (FSS). FSS llama a ``/api/v1``, por lo que en 15.9 requiere el plugin ``fess-webapp-v1-api``. Fess no sirve el JavaScript de FSS, así que genérelo con FSS JS Generator y colóquelo en su propio sitio
+- Mostrar los resultados de búsqueda dentro de una página existente con Fess Site Search (FSS). FSS llama a ``/api/v1``, por lo que en 15.10 requiere el plugin ``fess-webapp-v1-api``. Fess no sirve el JavaScript de FSS, así que genérelo con FSS JS Generator y colóquelo en su propio sitio
 - Adaptar la página de búsqueda de Fess al aspecto del sitio existente mediante un tema
 
 Los pasos están en :doc:`guide-03`.

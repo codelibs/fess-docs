@@ -6,7 +6,8 @@
 ========
 
 利用者が「給料の振込先を変えたい」と検索しても、社内規程の表記が「給与口座の変更手続き」であれば、キーワード検索では見つかりません。
-Fess 15.9 では、本文を意味のベクトルに変換して検索する「セマンティック検索」が本体に組み込まれており、プラグインなしで使えます（埋め込みモデルの接続先によってはプラグインを追加します）。
+Fess 15.10 では、本文を意味のベクトルに変換して検索する「セマンティック検索」が本体に組み込まれており、プラグインなしで使えます（埋め込みモデルの接続先によってはプラグインを追加します）。
+セマンティック検索は Experimental の機能で、今後、非互換な変更や削除を行う可能性があります（`Experimental の機能 <https://fess.codelibs.org/ja/stable/config/experimental-features.html>`__）。
 
 この記事の手順を実行すると、次のことができるようになります。
 
@@ -34,7 +35,7 @@ Fess のセマンティック検索は、キーワード検索（BM25）を置�
    * - 文章で質問する（「新しい PC を申請するには」）
      - 言い換えの組み合わせが少なく、同義語辞書に登録しきれる
    * - 日本語で検索して英語の文書を見つけたい（多言語対応の埋め込みモデルが必要）
-     - フレーズ指定やワイルドカードなどの検索構文を使う（この場合はベクトル検索自体が実行されません）
+     - フレーズ指定や除外などの検索構文を使う（この場合はベクトル検索自体が実行されません）
 
 言い換えの組み合わせが限られているなら、先に同義語辞書を試すほうが手軽です。
 検索ログのゼロヒット語から同義語を登録する手順は :doc:`guide-08` を参照してください。
@@ -54,7 +55,7 @@ Fess の中での処理の流れ
 
 **k-NN プラグイン入りの OpenSearch**
 
-Fess 15.9 が作る検索インデックスには、セマンティック検索を使うかどうかにかかわらず ``knn_vector`` 型のフィールドが含まれます。
+Fess 15.10 が作る検索インデックスには、セマンティック検索を使うかどうかにかかわらず ``knn_vector`` 型のフィールドが含まれます。
 Docker の ``ghcr.io/codelibs/fess-opensearch`` イメージや標準配布の OpenSearch には k-NN プラグインが入っています。
 k-NN プラグインを含まない minimal 配布では、インデックスを作れず Fess が起動しません。
 
@@ -85,25 +86,25 @@ k-NN プラグインを含まない minimal 配布では、インデックスを
      - プラグイン ``fess-llm-bedrock``
      - Amazon Bedrock の埋め込みモデルを使います
 
-プラグインは Fess と同じマイナーバージョン（15.9.x）を入れ、インストール後に Fess を再起動します。
+プラグインは Fess と同じマイナーバージョン（15.10.x）を入れ、インストール後に Fess を再起動します。
 OpenAI・Gemini・Bedrock は従量課金のため、初回のジョブ実行で既存の全文書分の利用料金が一度に発生します。
 
 最短の方法：docker-semanticsearch で試す
 ========================================
 
-docker-semanticsearch リポジトリは、セマンティック検索を設定済みの Fess 15.9 を Docker Compose で起動します。
+docker-semanticsearch リポジトリは、セマンティック検索を設定済みの Fess 15.10 を Docker Compose で起動します。
 OpenSearch の ML Commons に多言語の埋め込みモデル（``paraphrase-multilingual-MiniLM-L12-v2``、384 次元）を自動でデプロイし、インデクサージョブの有効化まで済ませます。
 
 ::
 
-    $ git clone --branch v15.9.0 https://github.com/codelibs/docker-semanticsearch.git
+    $ git clone --branch v15.10.0 https://github.com/codelibs/docker-semanticsearch.git
     $ cd docker-semanticsearch
-    $ FESS_THEMES_REF=15.9.x bash ./bin/setup.sh
+    $ bash ./bin/setup.sh
     $ docker compose up -d
     $ docker compose logs -f init-semantic init-fess-chunk
 
 ``setup.sh`` は検索画面のテーマ ``semanticlens`` を ``fess-themes`` リポジトリから取得します。
-``v15.9.0`` の既定の取得元 ``main`` にあるテーマは Fess 15.10 以降向け（``minFessVersion: 15.10``）のため、15.9 用のテーマがある ``15.9.x`` ブランチを ``FESS_THEMES_REF`` で指定しています。
+``FESS_THEMES_REF`` の既定値は ``15.10.x`` で、テーマは ``fess-themes`` の Fess 15.10 向けのブランチ ``15.10.x`` から取得されます。
 
 初回はモデル（約 490MB）のダウンロードで数分かかります。
 ``docker compose ps -a`` で ``fess01`` が healthy になり、``init-semantic`` と ``init-fess-chunk`` が ``Exited (0)`` になったら準備完了です。
@@ -131,8 +132,8 @@ OpenSearch の ML Commons に多言語の埋め込みモデル（``paraphrase-mu
 手順 1：プラグインを入れる
 --------------------------
 
-［システム］>［プラグイン］>［インストール］で ``fess-llm-ollama`` の 15.9.x を選んでインストールし、Fess を再起動します。
-Docker の場合は ``compose.yaml`` の ``fess01`` に ``FESS_PLUGINS=fess-llm-ollama:15.9.0`` を指定します。
+［システム］>［プラグイン］>［インストール］で ``fess-llm-ollama`` の 15.10.x を選んでインストールし、Fess を再起動します。
+Docker の場合は ``compose.yaml`` の ``fess01`` に ``FESS_PLUGINS=fess-llm-ollama:15.10.0`` を指定します。
 
 手順 2：埋め込みモデルを用意する
 --------------------------------
@@ -276,7 +277,7 @@ Fess が Docker で動いている場合、``localhost`` はコンテナ自身�
 **旧プラグイン時代の rank.fusion.searchers が残っている**
 
 15.7 以前の ``fess-webapp-semantic-search`` プラグインでは ``-Drank.fusion.searchers=default,semantic`` を指定していました。
-15.9 のサーチャー名は ``semantic_chunk`` なので、この設定が残っているとセマンティック検索が実行されず、キーワード検索の結果だけが返ります。
+15.10 のサーチャー名は ``semantic_chunk`` なので、この設定が残っているとセマンティック検索が実行されず、キーワード検索の結果だけが返ります。
 起動時に ``rank.fusion.searchers allows 'semantic' but not 'semantic_chunk'`` という WARN ログが出ます。
 JVM オプションと［システム］>［全般］の「システムプロパティ」欄の両方を確認し、この設定を削除してください（指定しなければ全サーチャーが使われます）。
 旧プラグインからの移行手順は `セマンティック検索 <https://fess.codelibs.org/ja/stable/config/search-semantic.html>`__ の「15.7 以前からアップグレードする場合の移行」を参照してください。
@@ -285,10 +286,13 @@ JVM オプションと［システム］>［全般］の「システムプロパ
 
 次のクエリはキーワード検索だけで処理されます。
 
-- フレーズ（\ ``"..."``\ ）、ワイルドカード、あいまい検索、範囲指定
-- 半角の ``?`` で終わる文（「〜とは?」）。全角の「？」は対象外です
+- フレーズ（\ ``"..."``\ ）、範囲指定
+- ``?`` や ``*`` だけの語（前の語と空白で区切った ``?`` など）
 - 除外（\ ``-語``\ 、\ ``NOT 語``\ ）やブースト（\ ``語^2``\ ）
 - 並び替えを指定した検索
+
+ワイルドカード、前方一致、あいまい検索の語は、文字か数字を含んでいれば、入力されたとおりにベクトル化されます。
+「〜とは?」のように半角の ``?`` で終わる文でも、ベクトル検索は実行されます。
 
 ``label:`` や ``site:``\ 、ファセットでの絞り込みは、ベクトル検索にもフィルタとして適用されるため問題ありません。
 
@@ -312,7 +316,7 @@ JVM オプションと［システム］>［全般］の「システムプロパ
 
 **2 ページ目以降の後半で結果の傾向が変わる**
 
-Fess 側で融合する既定の構成では、融合されるのは各サーチャーの上位 200 件（\ ``rank.fusion.window_size``\ ）までで、101 件目以降はキーワード検索だけの結果になります。
+Fess 側で融合する既定の構成では、融合した順に並ぶのは先頭の 100 件（\ ``rank.fusion.window_size``\ （既定 200）の半分）までで、101 件目以降はキーワード検索の順になります。
 ヒット件数も、ベクトル検索だけが見つけた文書の分だけ増えます。
 融合の仕組みと調整項目（\ ``rank.fusion.rank_constant``\ 、OpenSearch 側での融合）は `ハイブリッド検索とランクフュージョン <https://fess.codelibs.org/ja/stable/config/rank-fusion.html>`__ を参照してください。
 

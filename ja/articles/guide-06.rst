@@ -19,7 +19,7 @@ Fess のデータストアプラグインを使うと、4 つのツールの情�
 この記事では、ツールごとに「そのまま写して動く最小構成」を示し、それぞれの設定で上の落とし穴をどう避けるかを説明します。
 プラグインのインストール、ハンドラー名・パラメーター・スクリプトの書き方、ジョブの作り方といったデータストア共通の手順は :doc:`datastore-basics` にまとめています。
 先にそちらを読んでから進めてください。
-記事中の設定値は Fess 15.9 と、15.9.0 版の各プラグインに合わせています。
+記事中の設定値は Fess 15.10 と、15.10.0 版の各プラグインに合わせています。
 
 この記事で作る構成
 ==================
@@ -50,7 +50,7 @@ Docker で動かしている場合は、環境変数 ``FESS_PLUGINS`` にプラ�
 .. code-block:: yaml
 
     environment:
-      - FESS_PLUGINS=fess-ds-git:15.9.0 fess-ds-atlassian:15.9.0 fess-ds-slack:15.9.0
+      - FESS_PLUGINS=fess-ds-git:15.10.0 fess-ds-atlassian:15.10.0 fess-ds-slack:15.10.0
 
 管理画面や ``fess-setup`` で入れた場合は、インストール後に Fess を再起動します。
 
@@ -108,7 +108,7 @@ GitHub の classic トークンなら ``repo`` スコープ、GitLab なら ``re
 
 各行の意味は次のとおりです。
 
-- ``base_url``\ ：スクリプトの ``url`` は、\ ``base_url`` とリポジトリ内のパスをそのまま連結した値です。省略すると ``url`` が空文字列になり、全ファイルが同じ文書 ID になって上書きし合います。末尾は ``/`` で終え、ブランチ名はクロールするブランチ（既定はリモートの既定ブランチ、変えるときは ``commit_id``\ ）と合わせます。
+- ``base_url``\ ：スクリプトの ``url`` は、\ ``base_url`` にリポジトリ内のパスを連結した値です（パス中の ``%``\ ・\ ``#``\ ・\ ``?`` はパーセントエンコードされます）。省略すると ``url`` が空文字列になり、全ファイルが同じ文書 ID になって上書きし合います。末尾は ``/`` で終え、ブランチ名はクロールするブランチ（既定はリモートの既定ブランチ、変えるときは ``commit_id``\ ）と合わせます。
 - ``username`` / ``password``\ ：両方を指定したときだけ認証に使われます。トークンは ``uri`` に埋め込まず、\ ``password`` に書きます（\ ``password`` は保存時に暗号化されますが、\ ``uri`` はされません）。
 - ``include_pattern``\ ：リポジトリ内のパス（例: ``docs/setup.md``\ ）全体に一致する正規表現です。URL ではありません。
 - ``title=path``\ ：ファイル名だけの ``name`` にすると、\ ``README.md`` のような同名ファイルを検索結果で区別できないため、パスを使います。
@@ -364,4 +364,4 @@ Slack で再試行を使い切ると、そのクロールは中断されます�
 - `Slackコネクタ <https://fess.codelibs.org/ja/stable/config/datastore/ds-slack.html>`__
 - `データストア設定 <https://fess.codelibs.org/ja/stable/admin/dataconfig-guide.html>`__
 - `全般設定 <https://fess.codelibs.org/ja/stable/admin/general-guide.html>`__
-- `fess-ds-slack 15.9.0 README（スコープと権限同期） <https://github.com/codelibs/fess-ds-slack/blob/fess-ds-slack-15.9.0/README.md>`__
+- `fess-ds-slack 15.10.0 README（スコープと権限同期） <https://github.com/codelibs/fess-ds-slack/blob/fess-ds-slack-15.10.0/README.md>`__

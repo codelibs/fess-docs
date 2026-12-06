@@ -11,7 +11,7 @@ Con la función de hosts virtuales de Fess, puede publicar un único Fess con va
 Sin embargo, un host virtual solo cambia lo que se muestra según el nombre de host por el que llegó la solicitud; no es un control de acceso.
 Para garantizar que los documentos de una organización no sean visibles para otra, hay que combinarlo con permisos basados en roles y con el inicio de sesión.
 
-En este artículo, tomamos como ejemplo dos inquilinos, la Empresa A y la Empresa B, y configuramos paso a paso lo siguiente en Fess 15.9.
+En este artículo, tomamos como ejemplo dos inquilinos, la Empresa A y la Empresa B, y configuramos paso a paso lo siguiente en Fess 15.10.
 
 - Asociar los nombres de host con los inquilinos en "Host virtual" de [General]
 - Indicar el host virtual y los permisos en las configuraciones de rastreo y en las etiquetas para separar los documentos de cada inquilino
@@ -103,8 +103,12 @@ De forma predeterminada, Nginx establece ``Host`` en el destino de ``proxy_pass`
         location / {
             proxy_pass http://127.0.0.1:8080;
             proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         }
     }
+
+Sin ``X-Forwarded-For``, todos los usuarios se cuentan como la única dirección del proxy, y los inicios de sesión fallidos repetidos impiden durante un tiempo que nadie pueda iniciar sesión.
+Si la dirección del proxy no está incluida en ``rate.limit.trusted.proxies`` (valor predeterminado ``127.0.0.1,::1``), también tiene que añadirla.
 
 En una configuración que reescribe ``Host``, también puede indicar ``X-Forwarded-Host`` como nombre del encabezado (por ejemplo, ``X-Forwarded-Host:search-a.example.com=tenanta``).
 
@@ -203,7 +207,7 @@ Después de guardar la configuración, cree un trabajo exclusivo para el inquili
 Paso 5: preparar una página de búsqueda propia para cada inquilino
 ==================================================================
 
-En Fess 15.9, la página de búsqueda se muestra mediante un tema.
+En Fess 15.10, la página de búsqueda se muestra mediante un tema.
 Si instala un tema cuyo ``name`` en ``theme.yml`` es igual a la clave en minúsculas, ese tema se usa para las solicitudes con esa clave.
 No es necesario establecerlo como tema predeterminado; las solicitudes que no coinciden con ninguna clave usan el tema predeterminado.
 
@@ -318,7 +322,7 @@ Si quiere delegar la administración en cada inquilino, o si un contrato exige �
 
     $ git clone https://github.com/codelibs/docker-fess.git
     $ cd docker-fess
-    $ git checkout v15.9.0
+    $ git checkout v15.10.0
     $ cd compose/multi-instance
     $ docker compose -f compose.yaml -f compose-fess01.yaml -f compose-fess02.yaml up -d
 
@@ -349,4 +353,4 @@ Referencias
 - `Etiquetas <https://fess.codelibs.org/es/stable/admin/labeltype-guide.html>`__
 - `Tema <https://fess.codelibs.org/es/stable/admin/theme-guide.html>`__
 - `Búsqueda <https://fess.codelibs.org/es/stable/admin/searchlist-guide.html>`__
-- `docker-fess multi-instance (v15.9.0) <https://github.com/codelibs/docker-fess/tree/v15.9.0/compose/multi-instance>`__
+- `docker-fess multi-instance (v15.10.0) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose/multi-instance>`__

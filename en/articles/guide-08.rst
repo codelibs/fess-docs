@@ -8,7 +8,7 @@ Introduction
 Once people start using search, you will hear things like "the document I'm looking for doesn't show up" or "the document I want is buried near the bottom".
 What is happening for each search term can be seen in the search logs and click logs that Fess records.
 
-In Fess 15.9, the [System Info] > [Search Log] screen of the admin console includes an analytics report that aggregates figures such as the zero-hit rate and click positions.
+In Fess 15.10, the [System Info] > [Search Log] screen of the admin console includes an analytics report that aggregates figures such as the zero-hit rate and click positions.
 This article explains how to use this screen to find problematic search terms, decide whether to fix them with synonyms, Key Match, Document Boost, Related Query or stopwords, apply the fix, and then confirm its effect on the same screen.
 
 Building your own aggregations of search logs in OpenSearch Dashboards is covered in :doc:`guide-22`, and how documents that mix Japanese, English and Chinese are analyzed is covered in :doc:`guide-09`.

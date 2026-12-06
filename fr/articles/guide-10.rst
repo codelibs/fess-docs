@@ -8,7 +8,7 @@ Introduction
 Une fois Fess ouvert à toute l'organisation, les exploitants se retrouvent typiquement dans des situations comme celles-ci :
 ils n'apprennent que la recherche ne fonctionne plus qu'au moment où les utilisateurs s'en plaignent, ils ne remarquent pas pendant plusieurs jours que l'exploration nocturne échoue, ou bien les paramètres ne reviennent pas après la reconstruction d'un serveur.
 
-Cet article explique comment se préparer à ces situations à l'aide des mécanismes intégrés à Fess 15.9.
+Cet article explique comment se préparer à ces situations à l'aide des mécanismes intégrés à Fess 15.10.
 
 - Vérifier l'état de Fess et d'OpenSearch depuis un outil de supervision externe avec ``/api/v2/health`` et ``/api/admin/stats``
 - Recevoir par e-mail, Slack ou Google Chat les notifications de fin d'exploration, de changement d'état d'OpenSearch et de journaux d'erreurs
@@ -52,7 +52,7 @@ L'outil de supervision doit s'appuyer sur ce code de statut.
 Avec ``curl``, l'option ``-f`` rend le code de sortie non nul en cas de 503.
 Si OpenSearch cesse de répondre sans que son processus s'arrête, cette API attend la réponse d'OpenSearch jusqu'à ``index.health.timeout`` (``10m`` par défaut).
 Côté supervision, définissez un délai d'expiration, comme ``--max-time 10`` dans l'exemple ci-dessus, et traitez aussi le dépassement de délai comme une anomalie.
-Notez que ``/api/v1/health``, présenté dans les versions précédentes de cet article, n'est pas disponible dans une installation standard de 15.9 (``/api/v1`` n'est fourni que si le plugin ``fess-webapp-v1-api`` est installé).
+Notez que ``/api/v1/health``, présenté dans les versions précédentes de cet article, n'est pas disponible dans une installation standard de 15.10 (``/api/v1`` n'est fourni que si le plugin ``fess-webapp-v1-api`` est installé).
 
 Sous Docker, ``fess01`` utilise cette API à travers deux mécanismes.
 
@@ -72,7 +72,7 @@ L'API d'administration nécessite un jeton d'accès.
 
 1. Ouvrez [Système] > [Jeton d'accès] et cliquez sur [Créer nouveau]
 2. Saisissez l'usage dans « Nom » (par exemple ``monitoring``) et ``{role}admin-api`` dans « Autorisations », puis cliquez sur [Créer]
-3. Ouvrez le jeton créé depuis la liste et notez la valeur de « Jeton »
+3. Ouvrez le jeton créé depuis la liste. Le champ « Jeton » est masqué ; notez donc la valeur à l'aide du bouton de copie (ou du bouton d'affichage)
 
 .. warning::
 
@@ -337,14 +337,14 @@ Le même traitement peut aussi s'écrire avec ``fessctl`` (voir :doc:`guide-16`)
 Conserver app.cipher.key
 ------------------------
 
-Fess 15.9 chiffre, avec ``app.cipher.key`` de ``fess_config.properties``, les mots de passe de l'authentification web et de l'authentification de fichiers, ainsi que les mots de passe et secrets enregistrés dans les paramètres des configurations d'exploration et de magasin de données.
+Fess 15.10 chiffre, avec ``app.cipher.key`` de ``fess_config.properties``, les mots de passe de l'authentification web et de l'authentification de fichiers, ainsi que les mots de passe et secrets enregistrés dans les paramètres des configurations d'exploration et de magasin de données.
 Ils restent chiffrés dans les fichiers ``*.bulk``.
 Pour restaurer sur un autre serveur, le même ``app.cipher.key`` doit y être configuré.
 Avec une clé différente, le déchiffrement est impossible : ``CipherFailureException`` est consigné dans ``fess-crawler.log`` et les explorations qui utilisent ces informations d'authentification échouent.
 
 ``fess_config.properties`` se trouve dans ``app/WEB-INF/classes/`` pour la version ZIP et dans ``/etc/fess/`` pour les paquets RPM/DEB.
 Si vous avez modifié la valeur, traitez ce fichier comme confidentiel, au même titre que les fichiers ``*.bulk``, et conservez-le dans un autre endroit.
-Pour modifier la valeur sous Docker, indiquez ``-Dfess.config.app.cipher.key=<valeur>`` dans ``FESS_JAVA_OPTS`` de ``compose.yaml``.
+Pour modifier la valeur sous Docker, indiquez ``FESS_CONFIG_APP_CIPHER_KEY=<valeur>`` dans ``environment`` de ``fess01`` dans ``compose.yaml``. La valeur doit faire 16, 24 ou 32 octets (avec une valeur vide ou une autre longueur, Fess ne démarre pas).
 Ainsi, la même clé est utilisée même après la recréation du conteneur.
 
 .. warning::
@@ -422,7 +422,7 @@ Les explorations échouent, ou le nombre de documents indexés a baissé
 
 1. Dans [Informations système] > [Journal des tâches], ouvrez la ligne de la tâche concernée et vérifiez « Résultat »
 2. Dans [Informations système] > [Informations sur l'exploration], comparez « Statut du robot d'exploration » et les tailles d'index de la dernière session avec la précédente
-3. Dans [Informations système] > [URL d'échec], vérifiez « Type », « Journal » et « Nombre d'erreurs » des URL qui n'ont pas pu être récupérées. Les codes HTTP 404, 403, 410 et 401 y sont aussi enregistrés
+3. Dans [Informations système] > [URL d'échec], vérifiez « Type », « Journal » et « Nombre d'erreurs » des URL qui n'ont pas pu être récupérées. Les codes HTTP 404, 403, 410, 401 et 5xx y sont aussi enregistrés (un document retiré de l'index parce qu'une nouvelle exploration a renvoyé 404 ou 410 n'est pas enregistré)
 4. Les détails se trouvent dans ``fess-crawler.log``. En recherchant le « Nom du thread » indiqué dans le détail de l'URL en échec, vous pouvez suivre les journaux autour de ce moment
 
 Si ``fess-crawler.log`` contient ``OutOfMemoryError``, le tas du processus d'exploration est insuffisant.

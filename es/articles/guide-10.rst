@@ -8,7 +8,7 @@ Introducción
 Una vez que Fess está disponible para toda la organización, los responsables de operarlo suelen encontrarse con situaciones como estas:
 se enteran de que la búsqueda ha dejado de funcionar solo cuando los usuarios empiezan a preguntar, no se dan cuenta durante días de que el rastreo nocturno está fallando, o al reconstruir un servidor descubren que la configuración no se ha recuperado.
 
-En este artículo se explica cómo prepararse para estas situaciones con los mecanismos que incorpora Fess 15.9.
+En este artículo se explica cómo prepararse para estas situaciones con los mecanismos que incorpora Fess 15.10.
 
 - Comprobar el estado de Fess y de OpenSearch desde una herramienta de supervisión externa con ``/api/v2/health`` y ``/api/admin/stats``
 - Recibir por correo electrónico, Slack o Google Chat avisos del fin de los rastreos, de los cambios de estado de OpenSearch y de los registros de errores
@@ -52,7 +52,7 @@ La herramienta de supervisión debe basar su evaluación en este código de esta
 Con ``curl``, la opción ``-f`` hace que el código de salida sea distinto de 0 ante un 503.
 Si OpenSearch deja de responder sin que su proceso se detenga, esta API espera la respuesta de OpenSearch hasta ``index.health.timeout`` (``10m`` por defecto).
 En la herramienta de supervisión, establezca un tiempo de espera, como ``--max-time 10`` en el ejemplo anterior, y trate también el tiempo de espera agotado como un fallo.
-Tenga en cuenta que ``/api/v1/health``, presentado en versiones anteriores de este artículo, no está disponible en una instalación estándar de 15.9 (``/api/v1`` solo se ofrece si se instala el plugin ``fess-webapp-v1-api``).
+Tenga en cuenta que ``/api/v1/health``, presentado en versiones anteriores de este artículo, no está disponible en una instalación estándar de 15.10 (``/api/v1`` solo se ofrece si se instala el plugin ``fess-webapp-v1-api``).
 
 En Docker, ``fess01`` utiliza esta API mediante dos mecanismos.
 
@@ -72,7 +72,7 @@ La API de administración requiere un token de acceso.
 
 1. Abra [Sistema] > [Token de acceso] y haga clic en [Crear nuevo]
 2. Introduzca el propósito en "Nombre" (por ejemplo, ``monitoring``) y ``{role}admin-api`` en "Permisos", y haga clic en [Crear]
-3. Abra el token creado desde la lista y anote el valor de "Token"
+3. Abra el token creado desde la lista. El campo "Token" se muestra oculto, así que anote el valor con el botón de copiar (o el de mostrar)
 
 .. warning::
 
@@ -337,14 +337,14 @@ El mismo proceso también se puede escribir con ``fessctl`` (consulte :doc:`guid
 Anotar app.cipher.key
 ---------------------
 
-Fess 15.9 cifra con ``app.cipher.key`` de ``fess_config.properties`` las contraseñas de la autenticación web y de archivos, así como las contraseñas y secretos guardados en los parámetros de las configuraciones de rastreo y de almacén de datos.
+Fess 15.10 cifra con ``app.cipher.key`` de ``fess_config.properties`` las contraseñas de la autenticación web y de archivos, así como las contraseñas y secretos guardados en los parámetros de las configuraciones de rastreo y de almacén de datos.
 También permanecen cifrados en los archivos ``*.bulk``.
 Para restaurar en otro servidor, es necesario configurar en él el mismo ``app.cipher.key``.
 Con una clave distinta no se pueden descifrar: se registra ``CipherFailureException`` en ``fess-crawler.log`` y fallan los rastreos que usan esas credenciales.
 
 ``fess_config.properties`` está en ``app/WEB-INF/classes/`` en la versión ZIP y en ``/etc/fess/`` en los paquetes RPM/DEB.
 Si ha cambiado el valor, trate este archivo como confidencial, igual que los archivos ``*.bulk``, y guárdelo en otro lugar.
-Para cambiar el valor en Docker, indique ``-Dfess.config.app.cipher.key=<valor>`` en ``FESS_JAVA_OPTS`` de ``compose.yaml``.
+Para cambiar el valor en Docker, indique ``FESS_CONFIG_APP_CIPHER_KEY=<valor>`` en ``environment`` de ``fess01`` en ``compose.yaml``. El valor debe tener 16, 24 o 32 bytes (con un valor vacío o con cualquier otra longitud, Fess no arranca).
 Así se usará la misma clave aunque se vuelva a crear el contenedor.
 
 .. warning::
@@ -422,7 +422,7 @@ El rastreo falla o ha disminuido el número de documentos indexados
 
 1. En [Información del sistema] > [Registro de trabajo], abra la fila del trabajo correspondiente y revise "Resultado"
 2. En [Información del sistema] > [Información de rastreo], compare "Estado del rastreador" y los tamaños de índice de la sesión más reciente con los de la anterior
-3. En [Información del sistema] > [URL de fallo], revise "Tipo", "Registro" y "Número de errores" de las URL que no se pudieron obtener. Los códigos HTTP 404, 403, 410 y 401 también se registran aquí
+3. En [Información del sistema] > [URL de fallo], revise "Tipo", "Registro" y "Número de errores" de las URL que no se pudieron obtener. Los códigos HTTP 404, 403, 410, 401 y 5xx también se registran aquí (no se registra un documento eliminado del índice porque un nuevo rastreo devolvió 404 o 410)
 4. Los detalles están en ``fess-crawler.log``. Si busca el "Nombre del hilo" que aparece en el detalle de la URL de fallo, podrá seguir los registros de alrededor de ese momento
 
 Si ``fess-crawler.log`` contiene ``OutOfMemoryError``, el heap del proceso del rastreador es insuficiente.

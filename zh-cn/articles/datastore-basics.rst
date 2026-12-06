@@ -13,7 +13,7 @@ Fess 将这些数据源作为“数据存储”，通过插件（数据存储连
 需要自己编写将哪个值作为 URL 或标题，而且如果保持初始值，文档会以无需登录即可搜索的状态注册。
 即使处理失败，作业有时也会显示为“OK”。
 
-本文基于 Fess 15.9 说明所有连接器通用的机制。
+本文基于 Fess 15.10 说明所有连接器通用的机制。
 通过一个使用 CSV 文件的小示例，完整地走一遍从安装插件、配置、执行到确认结果的过程。
 各连接器的认证和参数，请参阅文末列出的各篇文章和参考文档。
 
@@ -36,7 +36,7 @@ Fess 本体不包含数据存储的处理程序。
 ========
 
 这里以 CSV 连接器 ``fess-ds-csv`` 为例。
-插件版本应与所用 Fess 的次版本号一致（15.9 则使用 15.9.x）。
+插件版本应与所用 Fess 的次版本号一致（15.10 则使用 15.10.x）。
 
 从管理页面安装时，在 [系统] > [插件] 中点击 [安装]。
 在 [远程] 选项卡的下拉列表中选择 ``fess-ds-csv``\ ，然后点击 [安装]。
@@ -46,7 +46,7 @@ Fess 本体不包含数据存储的处理程序。
 
 .. code-block:: bash
 
-    bin/fess-setup install plugin fess-ds-csv:15.9.0
+    bin/fess-setup install plugin fess-ds-csv:15.10.0
 
 在 Docker 中，向 ``compose.yaml`` 中 ``fess01`` 的 ``environment`` 添加 ``FESS_PLUGINS``\ ，在启动时安装。
 多个插件用空格分隔列出（不是逗号分隔）。
@@ -54,7 +54,7 @@ Fess 本体不包含数据存储的处理程序。
 .. code-block:: yaml
 
     environment:
-      - "FESS_PLUGINS=fess-ds-csv:15.9.0"
+      - "FESS_PLUGINS=fess-ds-csv:15.10.0"
 
 .. code-block:: bash
 

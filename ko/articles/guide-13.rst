@@ -11,7 +11,7 @@ Fess의 가상 호스트 기능을 사용하면 하나의 Fess를 여러 호스�
 다만 가상 호스트는 "어떤 호스트명으로 접속했는가"에 따라 표시를 구분하는 기능이며, 접근 제어가 아닙니다.
 다른 조직의 문서를 확실히 보이지 않게 하려면 역할에 의한 권한 설정과 로그인을 함께 사용해야 합니다.
 
-이 글에서는 A사와 B사라는 2개의 테넌트를 예로, Fess 15.9에서 다음 내용을 차례로 설정합니다.
+이 글에서는 A사와 B사라는 2개의 테넌트를 예로, Fess 15.10에서 다음 내용을 차례로 설정합니다.
 
 - [일반]의 "가상 호스트"에서 호스트명과 테넌트를 연결한다
 - 크롤링 설정과 라벨에 가상 호스트와 권한을 지정하여 테넌트의 문서를 나눈다
@@ -103,8 +103,12 @@ Nginx는 기본적으로 ``proxy_pass``\ 의 대상을 ``Host``\ 로 하므로 `
         location / {
             proxy_pass http://127.0.0.1:8080;
             proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         }
     }
+
+``X-Forwarded-For``\ 가 없으면 모든 사용자가 프록시의 주소 하나로 집계되어, 로그인 실패가 거듭되면 모두가 한동안 로그인할 수 없게 됩니다.
+프록시의 주소가 ``rate.limit.trusted.proxies``\ (기본값 ``127.0.0.1,::1``\ )에 포함되지 않는 경우에는 그 주소도 추가해야 합니다.
 
 ``Host``\ 를 바꿔 쓰는 구성에서는 헤더명에 ``X-Forwarded-Host``\ 를 지정하는 방법도 있습니다(예: ``X-Forwarded-Host:search-a.example.com=tenanta``).
 
@@ -203,7 +207,7 @@ LDAP이나 SSO의 그룹을 그대로 사용하는 경우에는 역할 대신 ``
 절차 5: 테넌트 전용 검색 화면을 준비한다
 ========================================
 
-Fess 15.9의 검색 화면은 테마로 표시됩니다.
+Fess 15.10의 검색 화면은 테마로 표시됩니다.
 ``theme.yml``\ 의 ``name``\ 이 키를 소문자로 바꾼 것과 같은 테마를 설치하면, 그 키의 요청에는 그 테마가 사용됩니다.
 기본 테마로 설정할 필요는 없으며, 어느 키와도 일치하지 않는 접속에는 기본 테마가 사용됩니다.
 
@@ -318,7 +322,7 @@ docker-fess의 ``compose/multi-instance``\ 는 하나의 OpenSearch에 2개의 F
 
     $ git clone https://github.com/codelibs/docker-fess.git
     $ cd docker-fess
-    $ git checkout v15.9.0
+    $ git checkout v15.10.0
     $ cd compose/multi-instance
     $ docker compose -f compose.yaml -f compose-fess01.yaml -f compose-fess02.yaml up -d
 
@@ -349,4 +353,4 @@ docker-fess의 ``compose/multi-instance``\ 는 하나의 OpenSearch에 2개의 F
 - `라벨 <https://fess.codelibs.org/ko/stable/admin/labeltype-guide.html>`__
 - `테마 <https://fess.codelibs.org/ko/stable/admin/theme-guide.html>`__
 - `검색 <https://fess.codelibs.org/ko/stable/admin/searchlist-guide.html>`__
-- `docker-fess multi-instance(v15.9.0) <https://github.com/codelibs/docker-fess/tree/v15.9.0/compose/multi-instance>`__
+- `docker-fess multi-instance(v15.10.0) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose/multi-instance>`__

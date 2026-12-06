@@ -11,7 +11,7 @@ Mit der Funktion für virtuelle Hosts in Fess können Sie ein einziges Fess unte
 Ein virtueller Host steuert jedoch nur, was abhängig vom angefragten Hostnamen angezeigt wird; er ist keine Zugriffskontrolle.
 Damit die Dokumente einer Organisation für andere zuverlässig verborgen bleiben, müssen Sie ihn mit rollenbasierten Berechtigungen und einer Anmeldung kombinieren.
 
-In diesem Artikel richten wir am Beispiel der beiden Mandanten Firma A und Firma B Schritt für Schritt Folgendes in Fess 15.9 ein.
+In diesem Artikel richten wir am Beispiel der beiden Mandanten Firma A und Firma B Schritt für Schritt Folgendes in Fess 15.10 ein.
 
 - Hostnamen und Mandanten über „Virtueller Host“ unter [Allgemein] zuordnen
 - Virtuellen Host und Berechtigungen in Crawl-Konfigurationen und Labels angeben, um die Dokumente der Mandanten zu trennen
@@ -103,8 +103,12 @@ Nginx setzt ``Host`` standardmäßig auf das Ziel von ``proxy_pass``, daher ist 
         location / {
             proxy_pass http://127.0.0.1:8080;
             proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         }
     }
+
+Ohne ``X-Forwarded-For`` werden alle Nutzer als die eine Adresse des Proxys gezählt, und wiederholte fehlgeschlagene Anmeldungen führen dazu, dass sich eine Zeit lang niemand mehr anmelden kann.
+Ist die Adresse des Proxys nicht in ``rate.limit.trusted.proxies`` (Standard ``127.0.0.1,::1``) enthalten, müssen Sie sie außerdem hinzufügen.
 
 In einem Aufbau, der ``Host`` umschreibt, können Sie stattdessen ``X-Forwarded-Host`` als Headernamen angeben (z. B. ``X-Forwarded-Host:search-a.example.com=tenanta``).
 
@@ -203,7 +207,7 @@ Nach dem Speichern erstellen Sie entweder über [Neuen Job erstellen] im Detailb
 Schritt 5: Eine eigene Suchseite für jeden Mandanten vorbereiten
 ================================================================
 
-In Fess 15.9 wird die Suchseite durch ein Theme dargestellt.
+In Fess 15.10 wird die Suchseite durch ein Theme dargestellt.
 Installieren Sie ein Theme, dessen ``name`` in ``theme.yml`` dem Schlüssel in Kleinbuchstaben entspricht, wird es für Anfragen mit diesem Schlüssel verwendet.
 Sie müssen es nicht als Standard-Theme festlegen; für Anfragen, die zu keinem Schlüssel passen, wird das Standard-Theme verwendet.
 
@@ -318,7 +322,7 @@ Wenn Sie die Verwaltung an die einzelnen Mandanten delegieren möchten oder Vert
 
     $ git clone https://github.com/codelibs/docker-fess.git
     $ cd docker-fess
-    $ git checkout v15.9.0
+    $ git checkout v15.10.0
     $ cd compose/multi-instance
     $ docker compose -f compose.yaml -f compose-fess01.yaml -f compose-fess02.yaml up -d
 
@@ -349,4 +353,4 @@ Referenzen
 - `Label <https://fess.codelibs.org/de/stable/admin/labeltype-guide.html>`__
 - `Theme <https://fess.codelibs.org/de/stable/admin/theme-guide.html>`__
 - `Suche <https://fess.codelibs.org/de/stable/admin/searchlist-guide.html>`__
-- `docker-fess multi-instance (v15.9.0) <https://github.com/codelibs/docker-fess/tree/v15.9.0/compose/multi-instance>`__
+- `docker-fess multi-instance (v15.10.0) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose/multi-instance>`__
