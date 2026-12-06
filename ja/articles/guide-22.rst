@@ -5,7 +5,7 @@ OpenSearch Dashboards で検索ログを深掘りする
 はじめに
 ========
 
-Fess 15.9 では、管理画面の［システム情報］>［検索ログ］で、ゼロヒット率、クリック率、クリック順位の分布、応答時間、曜日・時間帯別の検索数、ロール・グループ別の検索数を確認できます。
+Fess 15.10 では、管理画面の［システム情報］>［検索ログ］で、ゼロヒット率、クリック率、クリック順位の分布、応答時間、曜日・時間帯別の検索数、ロール・グループ別の検索数を確認できます。
 各表は CSV でダウンロードできます。
 問題のある検索語を見つけて同義語やキーマッチで直す流れは :doc:`guide-08` で説明しています。
 
@@ -39,10 +39,10 @@ OpenSearch Dashboards を起動する
 ::
 
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-dashboards3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-dashboards3.yaml
     $ mkdir dashboards
-    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/dashboards/Dockerfile
-    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/dashboards/opensearch_dashboards.yml
+    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/Dockerfile
+    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/opensearch_dashboards.yml
 
 3 つの Compose ファイルを指定して起動します。
 
@@ -50,7 +50,7 @@ OpenSearch Dashboards を起動する
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-dashboards3.yaml up -d
 
-初回の ``up`` で、``opensearch-dashboards:3.9.0`` から ``securityDashboards`` プラグインを削除したイメージがビルドされます。
+初回の ``up`` で、``opensearch-dashboards:3.10.0`` から ``securityDashboards`` プラグインを削除したイメージがビルドされます。
 コンテナはネットワーク ``search_net`` 上で ``OPENSEARCH_HOSTS='["http://search01:9200"]'`` に接続し、ポート 5601 を公開します。
 
 ブラウザーで ``http://localhost:5601`` を開き、ホーム画面が表示されれば起動しています。
@@ -68,7 +68,7 @@ ZIP 版では展開したディレクトリの ``extension/kibana/fess_log.ndjso
 
     $ docker cp fess01:/usr/share/fess/extension/kibana/fess_log.ndjson .
 
-GitHub の ``https://raw.githubusercontent.com/codelibs/fess/fess-15.9.0/src/main/assemblies/extension/kibana/fess_log.ndjson`` からも同じファイルを取得できます。
+GitHub の ``https://raw.githubusercontent.com/codelibs/fess/fess-15.10.0/src/main/assemblies/extension/kibana/fess_log.ndjson`` からも同じファイルを取得できます。
 
 1. 左メニューの［Dashboards Management］を開き、［Saved objects］を選びます
 2. ［Import］をクリックし、``fess_log.ndjson`` を選んで読み込みます
@@ -82,7 +82,7 @@ GitHub の ``https://raw.githubusercontent.com/codelibs/fess/fess-15.9.0/src/mai
 ------------------------------------
 
 ``fess_log*`` は ``fess_log`` で始まるすべてのインデックスにまたがり、同梱のビジュアライゼーションはインデックスで絞り込んでいません。
-15.9 のクリックログには検索語（``searchWord``）と ``requestedAt`` が入るので、たとえば「search-term-rank」の件数には検索の回数とクリックの回数が合算されます。
+15.10 のクリックログには検索語（``searchWord``）と ``requestedAt`` が入るので、たとえば「search-term-rank」の件数には検索の回数とクリックの回数が合算されます。
 AI 検索モードを使っている場合は、チャットのログ（``fess_log.chat_log``）も件数や応答時間に混ざります。
 
 検索だけを数えたい場合は、ダッシュボード上部の検索バーに次の条件を入れてから見てください。
@@ -355,5 +355,5 @@ OpenSearch Dashboards ではこれらがすべて見えるので、冒頭のア�
 - `検索ログ可視化の設定 <https://fess.codelibs.org/ja/stable/config/admin-opensearch-dashboards.html>`__
 - `全般 <https://fess.codelibs.org/ja/stable/admin/general-guide.html>`__
 - `Docker でのインストール (詳細) <https://fess.codelibs.org/ja/stable/install/install-docker.html>`__
-- `docker-fess の Compose ファイル（GitHub） <https://github.com/codelibs/docker-fess/tree/v15.9.0/compose>`__
+- `docker-fess の Compose ファイル（GitHub） <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__
 - `OpenSearch Dashboards <https://opensearch.org/docs/latest/dashboards/index/>`__

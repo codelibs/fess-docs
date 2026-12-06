@@ -8,7 +8,9 @@ Einleitung
 Statt Suchergebnisse einzeln zu öffnen und miteinander zu vergleichen, möchte man oft einfach eine Frage stellen wie „Bis wann muss die Reisekostenabrechnung eingereicht werden?“ und eine Antwort erhalten, die auf internen Dokumenten beruht.
 Der KI-Suchmodus von Fess (RAG-Chat) lässt Fess selbst nach Dokumenten suchen, die zur Frage passen, übergibt deren Inhalt an ein LLM (Large Language Model), das daraus eine Antwort erzeugt, und gibt diese zusammen mit Links auf die zugrunde gelegten Dokumente zurück.
 
-Dieser Artikel zeigt, wie Sie den KI-Suchmodus unter Fess 15.9 in Betrieb nehmen, einschränken, wer ihn nutzen darf und auf welche Dokumente er sich stützt, und seine Funktion auf der Suchseite und über die API prüfen.
+Der KI-Suchmodus ist eine experimentelle Funktion, die künftig inkompatibel geändert oder entfernt werden kann (siehe `Experimentelle Funktionen <https://fess.codelibs.org/de/stable/config/experimental-features.html>`__).
+
+Dieser Artikel zeigt, wie Sie den KI-Suchmodus unter Fess 15.10 in Betrieb nehmen, einschränken, wer ihn nutzen darf und auf welche Dokumente er sich stützt, und seine Funktion auf der Suchseite und über die API prüfen.
 Nach den Schritten dieses Artikels können Sie Folgendes:
 
 - Einen von vier LLM-Anbietern auswählen und das passende Plugin samt Einstellungen installieren
@@ -53,7 +55,7 @@ Auch ein Neustart von Fess löscht die Gespräche.
 Einen LLM-Anbieter wählen
 =========================
 
-In Fess 15.9 wird die Anbindung an ein LLM für jeden Anbieter durch ein eigenes ``fess-llm-*``-Plugin bereitgestellt.
+In Fess 15.10 wird die Anbindung an ein LLM für jeden Anbieter durch ein eigenes ``fess-llm-*``-Plugin bereitgestellt.
 Welcher Anbieter verwendet wird, legen Sie mit ``rag.llm.name`` fest.
 
 .. list-table::
@@ -111,10 +113,10 @@ Der KI-Suchmodus funktioniert nur, wenn alle drei der folgenden Punkte erfüllt 
      - ``-Dfess.config.rag.chat.enabled=true`` in ``FESS_JAVA_OPTS``
    * - Ein ``fess-llm-*``-Plugin
      - [System] > [Plugin] oder ``bin/fess-setup``
-     - ``FESS_PLUGINS=fess-llm-openai:15.9.0`` usw.
+     - ``FESS_PLUGINS=fess-llm-openai:15.10.0`` usw.
    * - ``rag.llm.name`` und die Verbindungseinstellungen des jeweiligen Anbieters
      - ``rag.llm.name`` unter [System] > [Allgemein], die Verbindungseinstellungen (``rag.llm.<Anbieter>.*``) in ``fess_config.properties``
-     - ``-Dfess.system.rag.llm.name=openai``, ``-Dfess.config.rag.llm.openai.api.key=...`` usw.
+     - ``-Dfess.system.rag.llm.name=openai``; den API-Schlüssel in einer Umgebungsvariable wie ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY``
 
 Der Standardwert von ``rag.llm.name`` ist ``ollama``.
 Wenn Sie nur das OpenAI-Plugin installieren und ``rag.llm.name`` nicht ändern, sucht Fess fortwährend nach einem nicht vorhandenen Ollama-Client, und der KI-Suchmodus lässt sich nicht verwenden.
@@ -127,11 +129,11 @@ Unter Docker betreiben (OpenAI und Gemini)
 ==========================================
 
 docker-fess stellt Overlay-Compose-Dateien zur Anbindung eines LLM bereit.
-Laden Sie im Verzeichnis, in dem Sie in :doc:`guide-02` die Compose-Dateien abgelegt haben, die Datei für v15.9.0 herunter.
+Laden Sie im Verzeichnis, in dem Sie in :doc:`guide-02` die Compose-Dateien abgelegt haben, die Datei für v15.10.0 herunter.
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-openai.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-openai.yaml
 
 Legen Sie den API-Schlüssel in einer Umgebungsvariablen der Shell ab und starten Sie mit Angabe der drei Dateien.
 
@@ -148,8 +150,9 @@ API-Schlüssel und Modellname werden aus ``OPENAI_API_KEY`` und ``OPENAI_MODEL``
     services:
       fess01:
         environment:
-          - "FESS_PLUGINS=fess-llm-openai:15.9.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.api.key=${OPENAI_API_KEY:-} -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_PLUGINS=fess-llm-openai:15.10.0"
+          - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
 
 Die Plugins aus ``FESS_PLUGINS`` werden beim Start des Containers noch vor Fess installiert, ein separater Neustart ist daher nicht nötig.
 Läuft ``fess01`` bereits, wird ``fess01`` durch diesen Befehl neu erstellt, und Einstellungen, die Sie unter [Allgemein] geändert haben, gehen zusammen mit dem Container verloren.
@@ -164,7 +167,8 @@ Diese Datei setzt das Modell aus ``GEMINI_MODEL`` (``gemini-2.5-flash``, falls n
    Erstellen Sie in diesem Fall eine eigene Compose-Datei, die alle benötigten ``-D``-Optionen in einem einzigen ``FESS_JAVA_OPTS`` zusammenfasst.
    ``FESS_JAVA_OPTS`` wird an Leerzeichen aufgetrennt, daher lassen sich dort keine Optionen angeben, deren Wert Leerzeichen enthält.
 
-Ein wie bei ``-Dfess.config.rag.llm.openai.api.key`` übergebener API-Schlüssel wird unter [Systeminformationen] > [Konfigurationsinformationen] maskiert angezeigt.
+Ein in der Umgebungsvariable ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` übergebener API-Schlüssel wird unter [Systeminformationen] > [Konfigurationsinformationen] maskiert angezeigt.
+Übergeben Sie ihn als JVM-Option wie ``-Dfess.config.rag.llm.openai.api.key``, erscheint der Schlüssel in der Prozessliste, weshalb beim Start eine Warnung in ``fess.log`` ausgegeben wird.
 Wenn der Zugang nach außen über einen internen Proxy erfolgen muss, ergänzen Sie ``-Dfess.config.http.proxy.host=...`` und ``-Dfess.config.http.proxy.port=...``.
 Die LLM-Plugins verwenden die gemeinsamen Proxy-Einstellungen von Fess.
 
@@ -180,7 +184,7 @@ Unter Docker betreiben (Ollama)
    * - Ziel
      - Was gesetzt wird
    * - ``fess01``
-     - ``FESS_PLUGINS=fess-llm-ollama:15.9.0``, ``-Dfess.config.rag.chat.enabled=true``, ``-Dfess.config.rag.llm.ollama.api.url=http://ollama01:11434``
+     - ``FESS_PLUGINS=fess-llm-ollama:15.10.0``, ``-Dfess.config.rag.chat.enabled=true``, ``-Dfess.config.rag.llm.ollama.api.url=http://ollama01:11434``
    * - ``ollama01``
      - Image ``ollama/ollama:latest``, Netzwerk ``search_net``, Port 11434, Volume ``ollama-data`` und Zuweisung einer NVIDIA-GPU
 
@@ -189,7 +193,7 @@ Die URL zeigt auf ``ollama01``, weil das standardmäßige ``http://localhost:114
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-ollama.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-ollama.yaml
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-ollama.yaml up -d
     $ docker exec -it ollama01 ollama pull gemma4:e4b
 
@@ -209,7 +213,7 @@ Ohne Docker konfigurieren (ZIP, RPM und DEB)
 
    ::
 
-       $ bin/fess-setup install plugin fess-llm-openai:15.9.0
+       $ bin/fess-setup install plugin fess-llm-openai:15.10.0
 
 2. Fügen Sie die Einstellungen in ``fess_config.properties`` hinzu. Beim ZIP-Paket ist dies ``app/WEB-INF/classes/fess_config.properties``, bei den RPM/DEB-Paketen ``/etc/fess/fess_config.properties``
 
@@ -283,7 +287,7 @@ Unter Docker können Sie im Container-Log prüfen, ob das Plugin installiert wur
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml logs fess01 | grep -E 'Installing|\[LLM\]'
 
-Erscheint ``Installing fess-llm-openai-15.9.0.jar``, ist das Plugin installiert.
+Erscheint ``Installing fess-llm-openai-15.10.0.jar``, ist das Plugin installiert.
 Erscheint danach fortlaufend ``[LLM] LlmClient not found``, passen ``rag.llm.name`` und das installierte Plugin nicht zusammen.
 
 Benutzer und herangezogene Dokumente einschränken
@@ -362,4 +366,4 @@ Referenzen
 - `Chat-API <https://fess.codelibs.org/de/stable/api/api-chat.html>`__
 - `KI-Suchmodus (für Benutzer) <https://fess.codelibs.org/de/stable/user/chat-search.html>`__
 - `Plug-ins <https://fess.codelibs.org/de/stable/admin/plugin-guide.html>`__
-- `compose-Verzeichnis von docker-fess (v15.9.0) <https://github.com/codelibs/docker-fess/tree/v15.9.0/compose>`__
+- `compose-Verzeichnis von docker-fess (v15.10.0) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__

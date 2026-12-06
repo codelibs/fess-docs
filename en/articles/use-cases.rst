@@ -9,9 +9,9 @@ This page introduces the situations in which Fess is commonly used, organized by
 For each scenario, it describes the problem to solve, the Fess features and plugins involved, and the articles that explain the steps.
 The configuration steps themselves are in each article, so start from the scenario closest to your own situation and pick the articles to read.
 
-The feature and plugin names in this page follow Fess 15.9.
-In 15.9, importing from databases and SaaS, SSO, and crawling S3 and GCS are provided by plugins.
-Use the same 15.9.x version for plugins as for Fess, and restart Fess after installing them.
+The feature and plugin names in this page follow Fess 15.10.
+In 15.10, importing from databases and SaaS, SSO, and crawling S3 and GCS are provided by plugins.
+Use the same 15.10.x version for plugins as for Fess, and restart Fess after installing them.
 For how to install them, see `Plugins <https://fess.codelibs.org/stable/admin/plugin-guide.html>`__.
 
 .. note::
@@ -163,8 +163,8 @@ In most cases, scale out in the following order.
 4. Run multiple Fess servers and distribute requests with a load balancer
 
 When running multiple Fess servers, keep the [General] settings, ``app.cipher.key`` in ``fess_config.properties``, and the installed plugins the same on all servers.
-In Fess 15.9, login sessions are stored in each server's memory, so when distributing screens that users log in to, enable sticky sessions on the load balancer.
-Storing sessions in OpenSearch to share them across servers is available from 15.10 onward.
+By default, login sessions are stored in each server's memory, so when distributing screens that users log in to, enable sticky sessions on the load balancer.
+You can also set the environment variable ``FESS_SESSION_STORE=opensearch`` on all servers to share sessions in OpenSearch (Experimental; `Sharing HTTP Sessions Between Nodes <https://fess.codelibs.org/stable/config/session-store.html>`__).
 
 **Articles to read**: :doc:`guide-14`, :doc:`guide-10`.
 
@@ -217,7 +217,7 @@ When importing spaces that only a limited group may read, first read the section
 Unified Search Across File Servers
 ----------------------------------
 
-The protocols handled by file crawling in Fess 15.9 are as follows.
+The protocols handled by file crawling in Fess 15.10 are as follows.
 
 .. list-table::
    :header-rows: 1
@@ -246,7 +246,7 @@ Site Search for Websites
 There are three ways to add search to a public site, and they can be combined.
 
 - Place a search form that takes users to the Fess search page. No additional configuration is needed on the Fess side
-- Show search results inside an existing page with Fess Site Search (FSS). FSS calls ``/api/v1``, so in 15.9 it requires the ``fess-webapp-v1-api`` plugin. The FSS JavaScript is not served by Fess, so generate it with the FSS JS Generator and host it on your own site
+- Show search results inside an existing page with Fess Site Search (FSS). FSS calls ``/api/v1``, so in 15.10 it requires the ``fess-webapp-v1-api`` plugin. The FSS JavaScript is not served by Fess, so generate it with the FSS JS Generator and host it on your own site
 - Match the Fess search page to the look of the existing site with a theme
 
 The steps are in :doc:`guide-03`.

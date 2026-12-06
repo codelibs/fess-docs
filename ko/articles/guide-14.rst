@@ -9,7 +9,7 @@
 이때 곧바로 서버를 늘린다고 해결된다는 보장은 없습니다.
 Fess는 여러 JVM 프로세스로 동작하며, 부족해지는 것은 그중 하나인 경우가 많기 때문입니다.
 
-이 글에서는 Fess 15.9를 대상으로, 다음 순서로 확장하는 절차를 설명합니다.
+이 글에서는 Fess 15.10을 대상으로, 다음 순서로 확장하는 절차를 설명합니다.
 
 1. 어느 프로세스의 무엇이 부족한지 확인한다
 2. 서버 1대인 채로 메모리와 크롤링 병렬도를 조정한다
@@ -226,11 +226,12 @@ OpenSearch 쪽에 필요한 것
 
 Fess가 사용하는 OpenSearch에는 다음 2가지가 필요합니다.
 
-- Fess용 플러그인 4개(``opensearch-analysis-fess``, ``opensearch-analysis-extension``, ``opensearch-minhash``, ``opensearch-configsync``). 버전은 OpenSearch와 일치시킵니다(Fess 15.9는 OpenSearch 3.9.0)
+- Fess용 플러그인 4개(``opensearch-analysis-fess``, ``opensearch-analysis-extension``, ``opensearch-minhash``, ``opensearch-configsync``). 버전은 OpenSearch와 일치시킵니다(Fess 15.10은 OpenSearch 3.10.1)
 - ``opensearch.yml``\ 의 ``configsync.config_path``. OpenSearch 설정 디렉터리 아래에 있는 사전 파일용 디렉터리를 절대 경로로 지정합니다
 
 설치 명령은 `Linux 설치 (상세 절차) <https://fess.codelibs.org/ko/stable/install/install-linux.html>`__\ 에 있습니다.
 docker-fess의 ``ghcr.io/codelibs/fess-opensearch`` 이미지에는 이것들이 처음부터 들어 있습니다.
+한국어나 중국어의 언어별 분석을 사용하는 경우에는 OpenSearch의 공식 플러그인 ``analysis-nori``\ 와 ``analysis-smartcn``\ 도 설치합니다(이 이미지에는 3.10.1부터 이 두 가지도 포함되지만, ``bin/fess-setup install opensearch``\ 로는 설치되지 않습니다).
 
 OpenSearch를 별도 서버에 두면 포트 9200이 네트워크에 공개됩니다.
 보안 플러그인을 비활성화한 채로 운영 환경에서 사용하지 마십시오.
@@ -250,7 +251,7 @@ Fess는 사전 파일을 ``configsync`` 플러그인을 통해 쓰므로, Fess �
 
 설정하는 곳은 RPM 버전이 ``/etc/sysconfig/fess``, DEB 버전이 ``/etc/default/fess``, ZIP 버전이 ``bin/fess.in.sh``\ 입니다.
 Docker에서는 ``compose-opensearch3.yaml``\ 을 사용하지 않고, ``compose.yaml``\ 의 ``fess01``\ 의 ``environment``\ 에서 지정합니다.
-v15.9.0의 ``compose.yaml``\ 의 ``fess01``\ 에는 ``search01``\ 을 기다리는 ``depends_on``\ 이 있어, ``search01``\ 을 정의하지 않는 구성에서는 ``service "fess01" depends on undefined service "search01"``\ 라는 오류로 시작할 수 없습니다.
+v15.10.0의 ``compose.yaml``\ 의 ``fess01``\ 에는 ``search01``\ 을 기다리는 ``depends_on``\ 이 있어, ``search01``\ 을 정의하지 않는 구성에서는 ``service "fess01" depends on undefined service "search01"``\ 라는 오류로 시작할 수 없습니다.
 ``depends_on``\ 부터 ``condition: service_healthy``\ 까지의 3줄을 삭제합니다.
 
 .. code-block:: yaml
@@ -384,9 +385,9 @@ Fess를 여러 대로 늘리기
 로드 밸런서 설정
 ----------------
 
-Fess 15.9의 로그인 세션은 각 Fess의 메모리에 저장됩니다.
-로그인해서 사용하는 검색 화면이나 관리 화면을 로드 밸런서로 분산하는 경우에는 같은 사용자를 계속 같은 서버로 보내는 스티키 세션을 활성화합니다.
-세션을 OpenSearch에 저장해 서버 간에 공유하는 기능은 15.10 이후에 사용할 수 있습니다.
+Fess의 로그인 세션은 기본적으로 각 Fess의 메모리에 저장됩니다.
+로그인해서 사용하는 검색 화면이나 관리 화면을 로드 밸런서로 분산하는 경우에는, 같은 사용자를 계속 같은 서버로 보내는 스티키 세션을 활성화하거나, 모든 서버에 환경 변수 ``FESS_SESSION_STORE=opensearch``\ 를 설정하여 세션을 OpenSearch(``fess_config.session`` 인덱스)에서 공유합니다.
+공유는 Experimental 기능입니다. 장애 시 동작 등의 제한은 `노드 간 HTTP 세션 공유 <https://fess.codelibs.org/ko/stable/config/session-store.html>`__\ 를, SSO를 사용하는 경우의 주의점은 :doc:`guide-15`\ 를 참조하십시오.
 
 로드 밸런서의 헬스 체크에는 ``/api/v2/health``\ 를 사용할 수 있습니다.
 OpenSearch 클러스터가 ``RED``\ 인 경우와 OpenSearch에 접속할 수 없는 경우에는 503을 반환합니다.

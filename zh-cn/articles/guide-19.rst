@@ -8,7 +8,9 @@
 与其逐个打开搜索结果对比阅读，很多人更希望直接问一句“报销的截止日是哪天？”，然后得到基于内部文档的回答。
 Fess 的 AI 搜索模式（RAG 聊天）会由 Fess 自己搜索与问题相关的文档，把其内容交给 LLM（大语言模型）生成回答，并附上作为依据的文档链接一并返回。
 
-本文介绍在 Fess 15.9 中运行 AI 搜索模式、限定可以使用的人和参考的文档，并通过界面和 API 确认其运行情况。
+AI 搜索模式是实验性功能，今后可能进行不兼容的变更或被删除（参见 `实验性（Experimental）功能 <https://fess.codelibs.org/zh-cn/stable/config/experimental-features.html>`__）。
+
+本文介绍在 Fess 15.10 中运行 AI 搜索模式、限定可以使用的人和参考的文档，并通过界面和 API 确认其运行情况。
 完成本文的步骤后，您将能够：
 
 - 从 4 种 LLM 提供商中选择一个，安装对应的插件并完成设置
@@ -53,7 +55,7 @@ AI 搜索模式不使用专用的向量索引。
 选择 LLM 提供商
 ===============
 
-在 Fess 15.9 中，与 LLM 的连接由各提供商对应的 ``fess-llm-*`` 插件提供。
+在 Fess 15.10 中，与 LLM 的连接由各提供商对应的 ``fess-llm-*`` 插件提供。
 使用哪个提供商由 ``rag.llm.name`` 指定。
 
 .. list-table::
@@ -111,10 +113,10 @@ Bedrock 需要 AWS 凭证和区域设置。
      - 在 ``FESS_JAVA_OPTS`` 中加入 ``-Dfess.config.rag.chat.enabled=true``
    * - ``fess-llm-*`` 插件
      - [系统] > [插件]，或 ``bin/fess-setup``
-     - ``FESS_PLUGINS=fess-llm-openai:15.9.0`` 等
+     - ``FESS_PLUGINS=fess-llm-openai:15.10.0`` 等
    * - ``rag.llm.name`` 以及各提供商的连接设置
      - ``rag.llm.name`` 在 [系统] > [通用] 中设置，连接设置（\ ``rag.llm.<提供商>.*``\ ）在 ``fess_config.properties`` 中设置
-     - ``-Dfess.system.rag.llm.name=openai``\ 、\ ``-Dfess.config.rag.llm.openai.api.key=...`` 等
+     - ``-Dfess.system.rag.llm.name=openai``\ ；API 密钥使用 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 等环境变量
 
 ``rag.llm.name`` 的默认值是 ``ollama``\ 。
 如果只安装了 OpenAI 插件而不修改 ``rag.llm.name``\ ，Fess 会一直寻找并不存在的 Ollama 客户端，AI 搜索模式将无法使用。
@@ -127,11 +129,11 @@ Bedrock 需要 AWS 凭证和区域设置。
 ==================================
 
 docker-fess 提供了用于连接 LLM 的叠加用 Compose 文件。
-在 :doc:`guide-02` 中放置 Compose 文件的目录下，下载 v15.9.0 的文件。
+在 :doc:`guide-02` 中放置 Compose 文件的目录下，下载 v15.10.0 的文件。
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-openai.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-openai.yaml
 
 将 API 密钥放入 shell 的环境变量，指定三个文件启动。
 
@@ -148,8 +150,9 @@ API 密钥和模型名取自 shell 的 ``OPENAI_API_KEY`` 和 ``OPENAI_MODEL``\ 
     services:
       fess01:
         environment:
-          - "FESS_PLUGINS=fess-llm-openai:15.9.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.api.key=${OPENAI_API_KEY:-} -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_PLUGINS=fess-llm-openai:15.10.0"
+          - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
 
 ``FESS_PLUGINS`` 中的插件会在容器启动时先于 Fess 安装，因此无需另行重启。
 如果 ``fess01`` 已在运行，此命令会重新创建 ``fess01``\ ，在 [通用] 中更改过的设置会随容器一起丢失。
@@ -164,7 +167,8 @@ API 密钥和模型名取自 shell 的 ``OPENAI_API_KEY`` 和 ``OPENAI_MODEL``\ 
    这种情况下，请自行准备一个 Compose 文件，把所需的 ``-D`` 选项全部合并到一个 ``FESS_JAVA_OPTS`` 中。
    ``FESS_JAVA_OPTS`` 以空白分隔，因此无法写入值中含有空格的选项。
 
-像 ``-Dfess.config.rag.llm.openai.api.key`` 这样传递的 API 密钥，在 [系统信息] > [配置信息] 中会以掩码形式显示。
+通过环境变量 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 传递的 API 密钥，在 [系统信息] > [配置信息] 中以掩码形式显示。
+如果像 ``-Dfess.config.rag.llm.openai.api.key`` 这样作为 JVM 选项传递，密钥会显示在进程列表中，因此启动时会向 ``fess.log`` 输出警告。
 如果需要通过公司内部代理访问外部，请添加 ``-Dfess.config.http.proxy.host=...`` 和 ``-Dfess.config.http.proxy.port=...``\ 。
 LLM 插件使用 Fess 通用的代理设置。
 
@@ -180,7 +184,7 @@ LLM 插件使用 Fess 通用的代理设置。
    * - 对象
      - 设置的内容
    * - ``fess01``
-     - ``FESS_PLUGINS=fess-llm-ollama:15.9.0``\ 、\ ``-Dfess.config.rag.chat.enabled=true``\ 、\ ``-Dfess.config.rag.llm.ollama.api.url=http://ollama01:11434``
+     - ``FESS_PLUGINS=fess-llm-ollama:15.10.0``\ 、\ ``-Dfess.config.rag.chat.enabled=true``\ 、\ ``-Dfess.config.rag.llm.ollama.api.url=http://ollama01:11434``
    * - ``ollama01``
      - 镜像 ``ollama/ollama:latest``\ 、网络 ``search_net``\ 、端口 11434、卷 ``ollama-data``\ 、分配 1 块 NVIDIA GPU
 
@@ -189,7 +193,7 @@ LLM 插件使用 Fess 通用的代理设置。
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-ollama.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-ollama.yaml
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-ollama.yaml up -d
     $ docker exec -it ollama01 ollama pull gemma4:e4b
 
@@ -209,7 +213,7 @@ LLM 插件使用 Fess 通用的代理设置。
 
    ::
 
-       $ bin/fess-setup install plugin fess-llm-openai:15.9.0
+       $ bin/fess-setup install plugin fess-llm-openai:15.10.0
 
 2. 在 ``fess_config.properties`` 中添加设置。ZIP 版为 ``app/WEB-INF/classes/fess_config.properties``\ ，RPM/DEB 版为 ``/etc/fess/fess_config.properties``
 
@@ -283,7 +287,7 @@ LLM 插件使用 Fess 通用的代理设置。
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml logs fess01 | grep -E 'Installing|\[LLM\]'
 
-如果有 ``Installing fess-llm-openai-15.9.0.jar``\ ，说明已安装。
+如果有 ``Installing fess-llm-openai-15.10.0.jar``\ ，说明已安装。
 如果持续出现 ``[LLM] LlmClient not found``\ ，说明 ``rag.llm.name`` 与已安装的插件不一致。
 
 限定用户和参考的文档
@@ -362,4 +366,4 @@ AI 搜索模式以普通搜索中排名靠前的文档（默认 5 件，\ ``rag.
 - `Chat API <https://fess.codelibs.org/zh-cn/stable/api/api-chat.html>`__
 - `AI搜索模式（面向用户） <https://fess.codelibs.org/zh-cn/stable/user/chat-search.html>`__
 - `插件 <https://fess.codelibs.org/zh-cn/stable/admin/plugin-guide.html>`__
-- `docker-fess 的 compose 目录（v15.9.0） <https://github.com/codelibs/docker-fess/tree/v15.9.0/compose>`__
+- `docker-fess 的 compose 目录（v15.10.0） <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__

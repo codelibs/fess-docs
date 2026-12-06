@@ -8,7 +8,7 @@ Einleitung
 Wenn Sie ein Intranetportal oder eine Produktwebsite mit einer Suche ausstatten möchten, ist es nicht realistisch, dass sich die Benutzer die URL von Fess merken.
 Gefragt ist ein Suchfeld im Kopfbereich der Seiten, die ohnehin ständig geöffnet sind, und eine Ergebnisseite, die wie ein Teil dieser Website aussieht.
 
-In diesem Artikel probieren wir mit Fess 15.9 nacheinander die folgenden drei Methoden aus, die sich alle allein auf der Browserseite umsetzen lassen.
+In diesem Artikel probieren wir mit Fess 15.10 nacheinander die folgenden drei Methoden aus, die sich alle allein auf der Browserseite umsetzen lassen.
 
 - Ein HTML-Suchformular auf einer bestehenden Seite platzieren und die Ergebnisse auf der Suchseite von Fess anzeigen
 - Mit Fess Site Search (FSS) die Suchergebnisse innerhalb einer Seite der bestehenden Website anzeigen
@@ -21,7 +21,7 @@ Wie Sie vom Server eines Geschäftssystems aus die Such-API aufrufen und eigene 
 Voraussetzungen
 ===============
 
-- Gemäß den Schritten in :doc:`guide-02` läuft Fess 15.9 mit Docker Compose unter ``http://localhost:8080/``, und es wurde bereits etwas gecrawlt
+- Gemäß den Schritten in :doc:`guide-02` läuft Fess 15.10 mit Docker Compose unter ``http://localhost:8080/``, und es wurde bereits etwas gecrawlt
 - Eine lokale HTML-Datei als Ersatz für die bestehende Website
 
 Eine bestehende Website liegt normalerweise auf einem anderen Ursprung (der Kombination aus Schema, Host und Port) als Fess.
@@ -100,7 +100,7 @@ Zu den Vorschlägen
 ------------------
 
 Die Seite `Platzierung von Suchformularen <https://fess.codelibs.org/de/stable/config/search-form-integration.html>`__ enthält ein Beispiel, das das Formular mit Vorschlägen ausstattet.
-Die von diesem Beispiel geladenen Dateien ``/js/suggestor.js`` und ``/js/jquery-3.7.1.min.js`` sind in Fess 15.9 jedoch nicht enthalten, sodass das Beispiel in 15.9 so nicht funktioniert.
+Die von diesem Beispiel geladenen Dateien ``/js/suggestor.js`` und ``/js/jquery-3.7.1.min.js`` sind in Fess 15.10 jedoch nicht enthalten, sodass das Beispiel in 15.10 so nicht funktioniert.
 Der Formularteil (``q`` an ``/search`` senden) lässt sich unverändert verwenden.
 
 Wenn das Suchfeld der bestehenden Website Vorschläge anzeigen soll, verwenden Sie eine der folgenden Möglichkeiten.
@@ -123,14 +123,14 @@ Das Plugin für die v1-API installieren
 --------------------------------------
 
 FSS ruft ``/api/v1`` von Fess auf.
-Fess 15.9 selbst stellt nur ``/api/v2`` bereit; ``/api/v1`` wird vom Plugin ``fess-webapp-v1-api`` bereitgestellt.
+Fess 15.10 selbst stellt nur ``/api/v2`` bereit; ``/api/v1`` wird vom Plugin ``fess-webapp-v1-api`` bereitgestellt.
 Dieses Plugin ist im Docker-Image nicht enthalten.
 
 Fügen Sie bei Docker Compose unter ``environment`` von ``fess01`` in ``compose.yaml`` die folgende Zeile hinzu.
 
 .. code-block:: yaml
 
-    - "FESS_PLUGINS=fess-webapp-v1-api:15.9.0"
+    - "FESS_PLUGINS=fess-webapp-v1-api:15.10.0"
 
 Wenn Sie bereits andere Plugins angeben, führen Sie sie im selben Wert durch Leerzeichen getrennt auf.
 Führen Sie nach dem Speichern ``up -d`` mit beiden Compose-Dateien aus.
@@ -222,7 +222,7 @@ Wenn jede Abteilung andere Dokumente sehen soll, lassen Sie die Benutzer sich au
 Das Aussehen der Suchseite von Fess ändern
 ==========================================
 
-In 15.9 wird die Suchseite durch ein „Theme“ dargestellt, das HTML, CSS und JavaScript bündelt.
+In 15.10 wird die Suchseite durch ein „Theme“ dargestellt, das HTML, CSS und JavaScript bündelt.
 Die Seite [Seitengestaltung] und das Bearbeiten von JSPs aus früheren Versionen gibt es nicht mehr.
 Ist nichts eingestellt, wird das mitgelieferte Theme ``bootstrap`` verwendet.
 
@@ -240,7 +240,7 @@ Das Fess-Projekt veröffentlicht Themes wie ``docsearch``, das für die Dokument
 
 1. Öffnen Sie [System] > [Theme]
 2. Wählen Sie unter „Theme installieren“ in „Name“ ein Theme aus und klicken Sie auf [Auswählen]
-3. Wählen Sie in „Version“ die Version für 15.9 (``15.9.x``) und klicken Sie auf [Installieren]
+3. Behalten Sie in „Version“ die neueste Version für 15.10 bei (``15.10.x``, von Anfang an ausgewählt) und klicken Sie auf [Installieren]
 4. Wählen Sie oberhalb der Liste in „Standard-Theme“ das installierte Theme aus und klicken Sie auf [Festlegen]
 
 Wenn Sie ``http://localhost:8080/`` erneut öffnen, wird die Seite mit dem neuen Theme angezeigt.
@@ -289,7 +289,7 @@ Wird es von ``/themes/bootstrap/`` geladen, ist die Einstellung des Standard-The
 Worauf Sie bei Themes achten sollten
 ------------------------------------
 
-- Die Suchseite erhält einen ``Content-Security-Policy``-Header, der die Quellen von Skripten, Styles und Bildern auf Fess selbst beschränkt. Schriftarten und Skripte von externen CDNs werden nicht geladen; nehmen Sie sie daher in das Theme-ZIP auf
+- Die Suchseite erhält einen ``Content-Security-Policy``-Header, der die Quellen von Skripten, Styles und Ähnlichem auf Fess selbst beschränkt (Bilder können auch von externen URLs geladen werden). Schriftarten und Skripte von externen CDNs werden nicht geladen; nehmen Sie sie daher in das Theme-ZIP auf
 - Die Suchseite wird nicht im ``iframe`` einer anderen Seite angezeigt (weil der Standardwert von ``theme.index.frame.ancestors`` ``'none'`` ist). Um Suchergebnisse innerhalb eines Portals anzuzeigen, verwenden Sie FSS
 - ``fess01`` unter Docker hat keine Volumes. Hochgeladene Themes liegen im Container, und die Einstellung des Standard-Themes wird in ``system.properties`` gespeichert; beides geht daher verloren, wenn der Container mit ``down`` neu erstellt wird. Verwenden Sie im Alltag ``stop``/``start`` und wiederholen Sie nach einer Neuerstellung das Hochladen und die Einstellung
 - Das mitgelieferte Theme ist auf ``/api/v2`` der jeweiligen Fess-Version abgestimmt. Kopieren Sie nach einem Upgrade von Fess das neue mitgelieferte Theme erneut und übertragen Sie Ihre Änderungen darauf

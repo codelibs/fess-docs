@@ -8,7 +8,7 @@ Introduction
 Internal documents tend to be spread across several places: the intranet portal, departmental shared folders, a directory that holds old documents for archiving, and so on.
 Anyone looking for something first has to remember where it lives, and then search each place separately.
 
-In this article, we use Fess 15.9 to crawl the following three locations so that they can all be searched from a single search box.
+In this article, we use Fess 15.10 to crawl the following three locations so that they can all be searched from a single search box.
 On the search page, we make it possible to narrow results with labels, such as "portal only" or "shared folder only".
 
 - The intranet portal (a website)
@@ -53,7 +53,7 @@ Follow the sections of this article in order.
 Making the Archive Directory Readable from the Container
 ========================================================
 
-In the ``compose.yaml`` of docker-fess v15.9.0, no volumes are defined for ``fess01``.
+In the ``compose.yaml`` of docker-fess v15.10.0, no volumes are defined for ``fess01``.
 As a result, ``/srv/archive`` on the host is not visible from inside the container as is.
 Add ``volumes`` to ``fess01`` in ``compose.yaml``, and also add a ``FESS_JAVA_OPTS`` line to ``environment``.
 
@@ -61,7 +61,7 @@ Add ``volumes`` to ``fess01`` in ``compose.yaml``, and also add a ``FESS_JAVA_OP
 
     services:
       fess01:
-        image: ghcr.io/codelibs/fess:15.9.0
+        image: ghcr.io/codelibs/fess:15.10.0
         container_name: fess01
         environment:
           - "SEARCH_ENGINE_HTTP_URL=http://search01:9200"
@@ -144,12 +144,12 @@ Under [Crawler] > [Web] > [Create New], enter the following fields and click [Cr
      - ``Intranet Portal``
    * - URLs
      - ``https://portal.example.com/``
-   * - Included URLs
+   * - Included URLs for Crawling
      - ``https://portal.example.com/.*``
-   * - Excluded URLs
+   * - Excluded URLs for Crawling
      - Add ``https://portal.example.com/admin/.*`` below the lines already there
 
-"Excluded URLs" comes pre-filled with regular expressions that exclude images, CSS and the like.
+"Excluded URLs for Crawling" comes pre-filled with regular expressions that exclude images, CSS and the like.
 Do not delete them; add a line instead.
 "Number of Threads" defaults to ``1`` and "Interval" to ``10000`` milliseconds, settings that keep the load on the portal low.
 
@@ -168,9 +168,9 @@ First, create the following configuration under [Crawler] > [File System] > [Cre
      - ``Shared Folder``
    * - Paths
      - ``smb://fileserver.example.com/shared/``
-   * - Included Paths
+   * - Included Paths for Crawling
      - ``smb://fileserver.example.com/shared/.*``
-   * - Excluded Paths
+   * - Excluded Paths for Crawling
      - ``.*\.tmp$``
 
 For file crawling, "Number of Threads" defaults to ``5`` and "Interval" to ``1000`` milliseconds.
@@ -226,13 +226,13 @@ Specify the path as it appears inside the container.
      - ``Archive``
    * - Paths
      - ``file:/data/archive/``
-   * - Included Paths
+   * - Included Paths for Crawling
      - ``file:/data/archive/.*``
-   * - Excluded Paths
+   * - Excluded Paths for Crawling
      - ``.*\.(log|bak)$``
 
 Write local files with a single slash after ``file:``, as in ``file:/data/archive/``.
-The URLs of the files the crawler finds take the form ``file:/data/archive/2020/report.pdf``, and "Included Paths" is matched against these URLs.
+The URLs of the files the crawler finds take the form ``file:/data/archive/2020/report.pdf``, and "Included Paths for Crawling" is matched against these URLs.
 If you write ``file:///data/archive/.*``, it matches no files and nothing is indexed.
 
 Creating a Job for Each Configuration
@@ -303,7 +303,7 @@ Confirming Completion
 Common causes are as follows.
 
 - The shared folder has 0 documents and its paths are recorded in Failure URL: review the "Hostname" in file authentication and how the path is written, the selected "File Crawl Config", and the password. If the log shows connection errors, check that the container can resolve the file server's name and reach port 445
-- The archive has 0 documents and Failure URL is empty: check that the path is not written with ``file:///`` and that "Included Paths" has the same form as the path
+- The archive has 0 documents and Failure URL is empty: check that the path is not written with ``file:///`` and that "Included Paths for Crawling" has the same form as the path
 - Read errors occur for the archive: use the ``exec -u fess`` command shown earlier to check that the container can read the files
 
 Filtering by Label
@@ -312,7 +312,7 @@ Filtering by Label
 At ``http://localhost:8080/``, search for a word likely to appear in all three locations.
 The results mix portal pages, Office documents from the shared folder, PDFs from the archive and so on, ordered by relevance.
 
-On the 15.9 search page (theme ``bootstrap``), label filtering is available in two places.
+On the 15.10 search page (theme ``bootstrap``), label filtering is available in two places.
 
 - The "Label" list shown next to the search results: the labels in the results are listed with their counts, and clicking one narrows the results to that label
 - The gear button to the right of the search box: it opens "Search Options", where you select one or more entries in the "Labels" list and click [Search]. If you select several, documents with any of those labels are included; if you select none, everything is included

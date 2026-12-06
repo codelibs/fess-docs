@@ -8,7 +8,7 @@ Introducción
 Los documentos internos suelen estar repartidos en varios lugares: el portal de la intranet, las carpetas compartidas de cada departamento, un directorio donde se archivan los documentos antiguos, etc.
 Quien busca algo tiene que recordar primero dónde está y luego buscar por separado en cada lugar.
 
-En este artículo usamos Fess 15.9 para rastrear los tres lugares siguientes, de modo que se puedan buscar desde un único cuadro de búsqueda.
+En este artículo usamos Fess 15.10 para rastrear los tres lugares siguientes, de modo que se puedan buscar desde un único cuadro de búsqueda.
 En la página de búsqueda, haremos posible acotar los resultados mediante etiquetas, por ejemplo "solo el portal" o "solo la carpeta compartida".
 
 - El portal de la intranet (un sitio web)
@@ -53,7 +53,7 @@ Siga las secciones de este artículo en orden.
 Hacer legible el directorio de archivo desde el contenedor
 ==========================================================
 
-En el ``compose.yaml`` de docker-fess v15.9.0 no hay volúmenes definidos para ``fess01``.
+En el ``compose.yaml`` de docker-fess v15.10.0 no hay volúmenes definidos para ``fess01``.
 Por eso, el directorio ``/srv/archive`` del host no es visible tal cual desde dentro del contenedor.
 Añada ``volumes`` a ``fess01`` en ``compose.yaml`` y, además, añada una línea ``FESS_JAVA_OPTS`` en ``environment``.
 
@@ -61,7 +61,7 @@ Añada ``volumes`` a ``fess01`` en ``compose.yaml`` y, además, añada una líne
 
     services:
       fess01:
-        image: ghcr.io/codelibs/fess:15.9.0
+        image: ghcr.io/codelibs/fess:15.10.0
         container_name: fess01
         environment:
           - "SEARCH_ENGINE_HTTP_URL=http://search01:9200"
@@ -312,7 +312,7 @@ Filtrar por etiqueta
 En ``http://localhost:8080/``, busque una palabra que probablemente aparezca en los tres lugares.
 Los resultados mezclan páginas del portal, documentos de Office de la carpeta compartida, PDF del archivo histórico, etc., ordenados por relevancia.
 
-En la página de búsqueda de 15.9 (tema ``bootstrap``), el filtrado por etiqueta está en dos sitios.
+En la página de búsqueda de 15.10 (tema ``bootstrap``), el filtrado por etiqueta está en dos sitios.
 
 - La lista "Etiqueta" que aparece junto a los resultados: muestra las etiquetas presentes en los resultados con su número, y al hacer clic en una se acotan los resultados a esa etiqueta
 - El botón con forma de engranaje a la derecha del cuadro de búsqueda: abre "Opciones de búsqueda", donde se eligen una o más entradas de la lista "Etiquetas" y se hace clic en [Buscar]. Si elige varias, se incluyen los documentos que tengan cualquiera de ellas; si no elige ninguna, se busca en todo
@@ -325,7 +325,7 @@ Enlaces de los resultados y mapeo de rutas
 ==========================================
 
 Al hacer clic en un resultado de la carpeta compartida o del archivo histórico, Fess lee el archivo y lo devuelve al navegador.
-Esto lo hace "Search File Proxy" de [General], que está habilitado de forma predeterminada.
+Esto lo hace "Proxy de archivos de búsqueda" de [General], que está habilitado de forma predeterminada.
 Así se pueden abrir los archivos aunque el navegador no pueda abrir directamente las URL ``smb://`` o ``file:``.
 
 Si los mismos archivos del archivo histórico también se publican en un servidor web interno (aquí ``https://archive.example.com/``) y quiere que se abran desde allí, convierta las URL con el mapeo de rutas.

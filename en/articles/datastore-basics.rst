@@ -13,7 +13,7 @@ The data store settings screen has different fields from the web and file system
 You have to write yourself which values become the URL, the title and so on, and with the default values the documents are registered so that they can be searched without logging in.
 Even when processing fails, the job may be shown as "OK".
 
-This article explains the mechanisms common to all connectors, based on Fess 15.9.
+This article explains the mechanisms common to all connectors, based on Fess 15.10.
 Using a small example with a CSV file, we go through the whole process: installing the plugin, configuring, running, and checking the results.
 For connector-specific authentication and parameters, see the articles and references listed at the end.
 
@@ -36,7 +36,7 @@ Installing the Plugin
 =====================
 
 Here we use the CSV connector ``fess-ds-csv`` as an example.
-Match the plugin version to the minor version of the Fess you are using (15.9.x for Fess 15.9).
+Match the plugin version to the minor version of the Fess you are using (15.10.x for Fess 15.10).
 
 To install it from the admin console, go to [System] > [Plugin] and click [Install].
 On the [Remote] tab, select ``fess-ds-csv`` from the drop-down and click [Install].
@@ -46,7 +46,7 @@ In environments installed from the ZIP package or RPM / DEB, you can also instal
 
 .. code-block:: bash
 
-    bin/fess-setup install plugin fess-ds-csv:15.9.0
+    bin/fess-setup install plugin fess-ds-csv:15.10.0
 
 With Docker, add ``FESS_PLUGINS`` to the ``environment`` of ``fess01`` in ``compose.yaml`` so that the plugin is installed at startup.
 To install several plugins, separate them with spaces (not commas).
@@ -54,7 +54,7 @@ To install several plugins, separate them with spaces (not commas).
 .. code-block:: yaml
 
     environment:
-      - "FESS_PLUGINS=fess-ds-csv:15.9.0"
+      - "FESS_PLUGINS=fess-ds-csv:15.10.0"
 
 .. code-block:: bash
 

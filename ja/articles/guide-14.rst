@@ -9,7 +9,7 @@
 このとき、いきなりサーバーを増やしても解決するとは限りません。
 Fess は複数の JVM プロセスで動いており、足りなくなるのはそのうちの 1 つであることが多いからです。
 
-本記事では、Fess 15.9 を対象に、次の順序で拡張の手順を説明します。
+本記事では、Fess 15.10 を対象に、次の順序で拡張の手順を説明します。
 
 1. どのプロセスの何が足りないのかを確かめる
 2. 1 台のまま、メモリとクロールの並列度を調整する
@@ -226,11 +226,12 @@ OpenSearch 側で必要なこと
 
 Fess が使う OpenSearch には、次の 2 つが必要です。
 
-- Fess 用の 4 つのプラグイン（``opensearch-analysis-fess``、``opensearch-analysis-extension``、``opensearch-minhash``、``opensearch-configsync``）。バージョンは OpenSearch と一致させます（Fess 15.9 は OpenSearch 3.9.0）
+- Fess 用の 4 つのプラグイン（``opensearch-analysis-fess``、``opensearch-analysis-extension``、``opensearch-minhash``、``opensearch-configsync``）。バージョンは OpenSearch と一致させます（Fess 15.10 は OpenSearch 3.10.1）
 - ``opensearch.yml`` の ``configsync.config_path`` 。OpenSearch の設定ディレクトリの下にある、辞書ファイル用のディレクトリを絶対パスで指定します
 
 インストールのコマンドは `Linux へのインストール <https://fess.codelibs.org/ja/stable/install/install-linux.html>`__ にあります。
 docker-fess の ``ghcr.io/codelibs/fess-opensearch`` イメージには、これらが最初から入っています。
+韓国語や中国語の言語別解析を使う場合は、OpenSearch の公式プラグイン ``analysis-nori`` と ``analysis-smartcn`` も入れます（このイメージには 3.10.1 からこの 2 つも含まれますが、``bin/fess-setup install opensearch`` では入りません）。
 
 OpenSearch を別のサーバーに置くと、ポート 9200 がネットワークに公開されます。
 セキュリティプラグインを無効にしたまま本番で使わないでください。
@@ -250,7 +251,7 @@ Fess は辞書ファイルを ``configsync`` プラグイン経由で書き込�
 
 設定する場所は、RPM 版が ``/etc/sysconfig/fess`` 、DEB 版が ``/etc/default/fess`` 、ZIP 版が ``bin/fess.in.sh`` です。
 Docker では ``compose-opensearch3.yaml`` を使わず、 ``compose.yaml`` の ``fess01`` の ``environment`` で指定します。
-v15.9.0 の ``compose.yaml`` の ``fess01`` には ``search01`` を待つ ``depends_on`` があり、 ``search01`` を定義しない構成では ``service "fess01" depends on undefined service "search01"`` というエラーで起動できません。
+v15.10.0 の ``compose.yaml`` の ``fess01`` には ``search01`` を待つ ``depends_on`` があり、 ``search01`` を定義しない構成では ``service "fess01" depends on undefined service "search01"`` というエラーで起動できません。
 ``depends_on`` から ``condition: service_healthy`` までの 3 行を削除します。
 
 .. code-block:: yaml
@@ -384,9 +385,9 @@ Fess を複数台にする
 ロードバランサーの設定
 ----------------------
 
-Fess 15.9 のログインセッションは、各 Fess のメモリに保存されます。
-ログインして使う検索画面や管理画面をロードバランサーで振り分ける場合は、同じ利用者を同じ台に送り続けるスティッキーセッションを有効にします。
-セッションを OpenSearch に保存して台をまたいで共有する機能は、15.10 以降で使えます。
+Fess のログインセッションは、既定では各 Fess のメモリに保存されます。
+ログインして使う検索画面や管理画面をロードバランサーで振り分ける場合は、同じ利用者を同じ台に送り続けるスティッキーセッションを有効にするか、すべての台に環境変数 ``FESS_SESSION_STORE=opensearch`` を設定して、セッションを OpenSearch（``fess_config.session`` インデックス）で共有します。
+共有は Experimental の機能です。障害時の動作などの制限は `ノード間でのHTTPセッション共有 <https://fess.codelibs.org/ja/stable/config/session-store.html>`__ を、SSO を使う場合の注意は :doc:`guide-15` を参照してください。
 
 ロードバランサーのヘルスチェックには ``/api/v2/health`` を使えます。
 OpenSearch のクラスターが ``RED`` の場合と、OpenSearch に接続できない場合は 503 を返します。

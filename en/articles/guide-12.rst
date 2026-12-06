@@ -12,7 +12,7 @@ With the Fess data store plugins, you can import this data record by record and 
 This article explains how to configure the import of each of the three sources, and how to narrow results by source, schedule the runs and check the results.
 The steps common to all data stores, such as installing plugins, writing the handler name, parameters and script, and creating jobs, are covered in :doc:`datastore-basics`.
 Read that article before continuing.
-The settings in this article are based on Fess 15.9 and version 15.9.0 of each plugin.
+The settings in this article are based on Fess 15.10 and version 15.10.0 of each plugin.
 
 What We Will Build
 ==================
@@ -43,7 +43,7 @@ If you run Fess with Docker, list the three plugins, separated by spaces, in the
 .. code-block:: yaml
 
     environment:
-      - "FESS_PLUGINS=fess-ds-db:15.9.0 fess-ds-csv:15.9.0 fess-ds-salesforce:15.9.0"
+      - "FESS_PLUGINS=fess-ds-db:15.10.0 fess-ds-csv:15.10.0 fess-ds-salesforce:15.10.0"
 
 If you install them from the admin console or with ``fess-setup``, you need to restart Fess.
 

@@ -6,11 +6,11 @@ Introducción
 ============
 
 Al implantar la búsqueda de documentos internos o de un sitio web, las opciones incluyen sistemas de búsqueda como Fess, un desarrollo propio sobre un motor de búsqueda como OpenSearch o Apache Solr, servicios externos de búsqueda web y productos comerciales de búsqueda empresarial.
-Este artículo primero resume lo que ofrece Fess 15.9 de forma fácil de comprobar y, después, compara en qué se diferencia su papel del de las demás opciones.
+Este artículo primero resume lo que ofrece Fess 15.10 de forma fácil de comprobar y, después, compara en qué se diferencia su papel del de las demás opciones.
 
 .. note::
 
-   La información sobre Fess corresponde a la versión 15.9.
+   La información sobre Fess corresponde a la versión 15.10.
    Para otros productos y servicios, este artículo solo trata diferencias de arquitectura que difícilmente cambian. Las funciones, los precios y la disponibilidad pueden cambiar, así que consulte la documentación más reciente de cada producto.
 
 Qué ofrece Fess
@@ -29,7 +29,7 @@ Los elementos cuya columna «Requisitos» está vacía en la siguiente tabla fun
    :widths: 22 48 30
 
    * - Elemento
-     - Qué ofrece 15.9
+     - Qué ofrece 15.10
      - Requisitos
    * - Rastreo web
      - Rastrea sitios HTTP/HTTPS. Se pueden configurar la autenticación web, los encabezados de solicitud y la asignación de rutas
@@ -62,26 +62,26 @@ Los elementos cuya columna «Requisitos» está vacía en la siguiente tabla fun
      - ``/api/v1``, ``/json`` y ``/suggest``
      - ``fess-webapp-v1-api``, ``fess-webapp-classic-api``
    * - Búsqueda semántica
-     - Divide el contenido en fragmentos (chunks), los vectoriza y combina los resultados con los de la búsqueda por palabras clave mediante Rank Fusion. Desactivada de forma predeterminada
+     - Divide el contenido en fragmentos (chunks), los vectoriza y combina los resultados con los de la búsqueda por palabras clave mediante Rank Fusion. Función experimental, desactivada de forma predeterminada
      - Un modelo de embeddings (ML Commons de OpenSearch o un plugin ``fess-llm-*``)
    * - Modo de búsqueda con IA (RAG)
-     - Un LLM responde a partir de los resultados de búsqueda. Desactivado de forma predeterminada
+     - Un LLM responde a partir de los resultados de búsqueda. Función experimental, desactivada de forma predeterminada
      - Uno de ``fess-llm-ollama``, ``fess-llm-openai``, ``fess-llm-gemini``, ``fess-llm-bedrock``
    * - Servidor MCP
      - Permite que los agentes de IA busquen en Fess a través de ``/mcp``
      - ``fess-webapp-mcp``
    * - Búsqueda de imágenes
-     - Búsqueda multimodal que encuentra imágenes (GIF, JPEG, PNG) a partir de una descripción en texto
+     - Búsqueda multimodal que encuentra imágenes (GIF, JPEG, PNG) a partir de una descripción en texto (utiliza la búsqueda semántica, que es experimental)
      - ``fess-webapp-multimodal`` y un servidor CLIP
 
 La imagen de Docker incluye los cuatro plugins de SSO, ``fess-storage-s3``, ``fess-storage-gcs`` y ``fess-script-groovy``.
 Los demás plugins se instalan desde [Sistema] > [Plugin] y, a continuación, se reinicia Fess.
-Elija la versión del plugin que coincida con la versión menor de Fess (15.9.x para 15.9).
+Elija la versión del plugin que coincida con la versión menor de Fess (15.10.x para 15.10).
 
 Conectores de almacén de datos
 ------------------------------
 
-Para 15.9 están publicados los siguientes plugins de almacén de datos.
+Para 15.10 están publicados los siguientes plugins de almacén de datos.
 La configuración se describe en la referencia de cada conector.
 
 .. list-table::
@@ -156,7 +156,7 @@ Hay dos formas de integrar Fess en un sitio existente.
 - Colocar un formulario de búsqueda que lleve a la interfaz de búsqueda de Fess (tema)
 - Insertar el JavaScript de Fess Site Search (FSS) para mostrar los resultados de búsqueda dentro de la página
 
-FSS llama a ``/api/v1``, por lo que en 15.9 se necesita el plugin ``fess-webapp-v1-api``.
+FSS llama a ``/api/v1``, por lo que en 15.10 se necesita el plugin ``fess-webapp-v1-api``.
 Consulte :doc:`guide-03` para ver el procedimiento.
 
 Frente a los productos comerciales de búsqueda empresarial
@@ -176,7 +176,7 @@ Recomendamos comprobar los productos candidatos y Fess en las mismas condiciones
    * - Control de acceso
      - Por rol, grupo y usuario, con compatibilidad con LDAP y cuatro métodos de SSO
    * - IA generativa
-     - Modo de búsqueda con IA (RAG), búsqueda semántica y servidor MCP. El LLM se elige entre Ollama (alojado por usted), OpenAI, Gemini y Amazon Bedrock
+     - Modo de búsqueda con IA (RAG) y búsqueda semántica (ambos experimentales), y servidor MCP. El LLM se elige entre Ollama (alojado por usted), OpenAI, Gemini y Amazon Bedrock
    * - Ubicación de los datos
      - El índice se guarda en un OpenSearch que usted mismo opera. Si usa servicios externos para el LLM o los embeddings, las preguntas y el contenido de los documentos se envían a esos servicios
    * - Modelo de operación

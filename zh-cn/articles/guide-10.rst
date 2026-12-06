@@ -8,7 +8,7 @@ Fess 生产运维：监控、备份与故障处理
 在企业内部发布 Fess 之后，运维人员常常会遇到下面这些情况：
 直到用户来询问才第一次发现搜索已经不可用；夜间爬取失败了好几天都没有察觉；重建服务器后设置没能恢复。
 
-本文介绍如何利用 Fess 15.9 自带的机制，为这些情况做好准备。
+本文介绍如何利用 Fess 15.10 自带的机制，为这些情况做好准备。
 
 - 通过 ``/api/v2/health`` 和 ``/api/admin/stats``，从外部监控工具检查 Fess 和 OpenSearch 的状态
 - 将爬取结束、OpenSearch 状态变化和错误日志通过邮件、Slack、Google Chat 发送通知
@@ -52,7 +52,7 @@ HTTP 状态码的含义如下。
 使用 ``curl`` 时，加上 ``-f`` 后，返回 503 时退出码将不为 0。
 如果 OpenSearch 进程没有停止却不再响应，该 API 会等待 OpenSearch 的响应，最长到 ``index.health.timeout``\ （默认 ``10m``）。
 请在监控端像上例中的 ``--max-time 10`` 那样设置超时，并将超时也视为异常。
-另外，本文以前的版本中介绍的 ``/api/v1/health`` 在 15.9 的标准配置下无法使用（只有安装了插件 ``fess-webapp-v1-api`` 时才会提供 ``/api/v1``）。
+另外，本文以前的版本中介绍的 ``/api/v1/health`` 在 15.10 的标准配置下无法使用（只有安装了插件 ``fess-webapp-v1-api`` 时才会提供 ``/api/v1``）。
 
 Docker 中的 ``fess01`` 通过两种机制使用这个 API。
 
@@ -72,7 +72,7 @@ Docker 中的 ``fess01`` 通过两种机制使用这个 API。
 
 1. 打开 [系统] > [访问令牌]，点击 [新建]
 2. 在「名称」中输入用途（例如 ``monitoring``），在「权限」中输入 ``{role}admin-api``，然后点击 [创建]
-3. 从列表中打开创建的令牌，记下「令牌」的值
+3. 从列表中打开创建的令牌。「令牌」栏以掩码显示，请用复制按钮（或显示按钮）记下它的值
 
 .. warning::
 
@@ -337,14 +337,14 @@ Fess 的数据分布在 3 个地方。
 记下 app.cipher.key
 -------------------
 
-Fess 15.9 会使用 ``fess_config.properties`` 中的 ``app.cipher.key``，对 Web 认证和文件认证的密码，以及保存在爬取配置和数据存储配置参数中的密码和密钥进行加密后保存。
+Fess 15.10 会使用 ``fess_config.properties`` 中的 ``app.cipher.key``，对 Web 认证和文件认证的密码，以及保存在爬取配置和数据存储配置参数中的密码和密钥进行加密后保存。
 它们在 ``*.bulk`` 中也保持加密状态。
 恢复到另一台服务器时，需要预先设置相同的 ``app.cipher.key``。
 如果密钥不同，就无法解密，``fess-crawler.log`` 中会记录 ``CipherFailureException``，使用这些认证信息的爬取会失败。
 
 ``fess_config.properties`` 在 ZIP 版中位于 ``app/WEB-INF/classes/``，在 RPM/DEB 版中位于 ``/etc/fess/``。
 如果修改过该值，请将此文件与 ``*.bulk`` 一样作为机密对待，并保管在其他位置。
-在 Docker 中修改该值时，请在 ``compose.yaml`` 的 ``FESS_JAVA_OPTS`` 中指定 ``-Dfess.config.app.cipher.key=<值>``。
+在 Docker 中修改该值时，请在 ``compose.yaml`` 中 ``fess01`` 的 ``environment`` 里指定 ``FESS_CONFIG_APP_CIPHER_KEY=<值>``\ 。值须为 16、24 或 32 字节（空值或其他长度时 Fess 无法启动）。
 这样即使重建容器，也会使用相同的密钥。
 
 .. warning::
@@ -422,7 +422,7 @@ docker-fess 的 ``compose-opensearch3.yaml`` 中没有设置该项，使用时�
 
 1. 在 [系统信息] > [作业日志] 中打开相应作业的行，查看「结果」
 2. 在 [系统信息] > [爬网信息] 中，将最新会话的「爬虫状态」和索引大小与上次进行比较
-3. 在 [系统信息] > [失败URL] 中，查看未能获取的 URL 的「类型」「日志」「错误数」。HTTP 的 404、403、410、401 也会记录在这里
+3. 在 [系统信息] > [失败URL] 中，查看未能获取的 URL 的「类型」「日志」「错误数」。HTTP 的 404、403、410、401 和 5xx 也会记录在这里（因再次爬取时返回 404 或 410 而从索引中删除的文档不会记录）
 4. 详细信息在 ``fess-crawler.log`` 中。用失败 URL 详情中的「线程名称」进行搜索，可以追踪当时前后的日志
 
 如果 ``fess-crawler.log`` 中有 ``OutOfMemoryError``，说明爬虫进程的堆不足。

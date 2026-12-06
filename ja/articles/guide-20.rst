@@ -9,7 +9,7 @@ Claude Code などの AI エージェントに社内文書を調べさせたい�
 そのための仕組みが MCP（Model Context Protocol）です。
 Fess では、プラグイン ``fess-webapp-mcp`` を入れると ``/mcp`` に MCP サーバーのエンドポイントが追加されます。
 
-本記事では、Fess 15.9 にこのプラグインを導入し、認証を必須にしたうえで AI エージェントから接続し、動作を確かめるまでを説明します。
+本記事では、Fess 15.10 にこのプラグインを導入し、認証を必須にしたうえで AI エージェントから接続し、動作を確かめるまでを説明します。
 
 この記事の手順を終えると、次の状態になります。
 
@@ -30,7 +30,7 @@ Fess では、プラグイン ``fess-webapp-mcp`` を入れると ``/mcp`` に M
 ``/mcp`` は ``POST`` だけを受け付け、1 回のリクエストに 1 つの JSON を返します（セッションは持ちません）。
 検索は検索画面と同じ処理を通るため、ロールによる検索結果の出し分けがそのまま効きます。
 
-15.9.0 のプラグインが公開するものは次のとおりです。
+15.10.0 のプラグインが公開するものは次のとおりです。
 すべて読み取り専用で、Fess のデータを書き換えるものはありません。
 
 .. list-table::
@@ -69,17 +69,17 @@ Fess では、プラグイン ``fess-webapp-mcp`` を入れると ``/mcp`` に M
 ====================
 
 プラグインのバージョンは Fess のマイナーバージョンに合わせます。
-Fess 15.9 には ``fess-webapp-mcp`` の 15.9.x を使います。
+Fess 15.10 には ``fess-webapp-mcp`` の 15.10.x を使います。
 次のいずれかの方法で導入し、導入後は Fess を再起動します。
 
 - 管理画面: ［システム］>［プラグイン］で［インストール］をクリックし、［リモート］タブで ``fess-webapp-mcp`` を選んでインストールします
-- コマンドライン: ``bin/fess-setup install plugin fess-webapp-mcp:15.9.0``
+- コマンドライン: ``bin/fess-setup install plugin fess-webapp-mcp:15.10.0``
 - Docker: ``compose.yaml`` の ``fess01`` の ``environment`` に ``FESS_PLUGINS`` を追加します。Docker イメージにはこのプラグインは同梱されていません
 
 ::
 
     environment:
-      - "FESS_PLUGINS=fess-webapp-mcp:15.9.0"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
 
 Docker 版で名前やバージョンの指定が誤っていると、そのプラグインは読み飛ばされ、コンテナはそのまま起動します。
 追加した後は起動ログでプラグインの取得を確かめてください。
@@ -87,7 +87,7 @@ Docker 版で名前やバージョンの指定が誤っていると、そのプ�
 .. warning::
 
    Fess をアップグレードするときは、起動する前にこのプラグインも新しい版に入れ替えてください。
-   古い版（例: 15.8 用）のプラグインの jar が ``WEB-INF/plugin`` に残ったままだと、Fess 15.9 は起動時の初期化に失敗し、``/mcp`` だけでなくすべての画面と API が 404 を返します。
+   古い版のプラグインの jar が ``WEB-INF/plugin`` に残っていると、Fess が起動に失敗することがあります。たとえば 15.8 用の jar を残したまま Fess 15.9 を起動すると、``/mcp`` だけでなくすべての画面と API が 404 を返します。15.9.0 向けにビルドされたプラグインは 15.10 でも起動することが確認されていますが、``bin/fess-setup check`` は FAIL と報告するため、15.10 用に入れ替えてください。
    コマンドラインでは ``bin/fess-setup upgrade plugins`` で入れ替えられます。
 
 再起動後、ログファイル ``fess.log`` に次の WARN が出ていれば、エンドポイントは有効になっています。
@@ -175,7 +175,7 @@ Docker 版の ``fess01`` コンテナにはボリュームがなく、コンテ�
 ::
 
     environment:
-      - "FESS_PLUGINS=fess-webapp-mcp:15.9.0"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
       - "FESS_JAVA_OPTS=-Dfess.system.mcp.auth.mode=fess_token"
 
 ``FESS_PLUGINS`` と ``FESS_JAVA_OPTS`` は、コンテナを作り直したときに反映されます。
@@ -365,7 +365,7 @@ stdio でしか MCP サーバーを起動できないデスクトップ向けク
 参考資料
 ========
 
-- `fess-webapp-mcp README（15.9.0） <https://github.com/codelibs/fess-webapp-mcp/blob/fess-webapp-mcp-15.9.0/README.md>`__
+- `fess-webapp-mcp README（15.10.0） <https://github.com/codelibs/fess-webapp-mcp/blob/fess-webapp-mcp-15.10.0/README.md>`__
 - `プラグイン <https://fess.codelibs.org/ja/stable/admin/plugin-guide.html>`__
 - `アクセストークン <https://fess.codelibs.org/ja/stable/admin/accesstoken-guide.html>`__
 - `Docker でのインストール (詳細) <https://fess.codelibs.org/ja/stable/install/install-docker.html>`__

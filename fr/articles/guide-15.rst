@@ -8,7 +8,7 @@ Introduction
 Une plateforme de recherche interne rassemble des documents protégés par des autorisations.
 Plutôt que de distribuer des mots de passe propres à Fess, la plupart des déploiements souhaitent que les utilisateurs se connectent via le fournisseur d'identité (IdP) de l'organisation et que les résultats de recherche soient filtrés selon leurs groupes.
 
-Dans cet article, nous configurons les éléments suivants dans Fess 15.9, jusqu'à vérifier qu'ils fonctionnent.
+Dans cet article, nous configurons les éléments suivants dans Fess 15.10, jusqu'à vérifier qu'ils fonctionnent.
 
 - Authentification unique (SSO) avec Entra ID, OpenID Connect, SAML ou SPNEGO
 - Empêcher les utilisateurs non connectés de rechercher grâce à « Connexion requise »
@@ -28,7 +28,7 @@ Dans Fess 15.9, le traitement de l'authentification SSO a été séparé du cœu
 
    * - Méthode
      - Plugin
-     - « SSO Type » (``sso.type``)
+     - « Type de SSO » (``sso.type``)
      - Origine du nom d'utilisateur
      - Origine des groupes et des rôles
    * - Microsoft Entra ID
@@ -58,13 +58,13 @@ La procédure est la même pour toutes les méthodes.
 
 1. Installer le plugin et redémarrer Fess
 2. Enregistrer Fess auprès de l'IdP. L'adresse de retour (URI de redirection ou URL ACS) est ``https://<hôte Fess>/sso/``
-3. Dans la console d'administration, sous [Système] > [Général], saisir les informations de l'IdP dans la section de la méthode, choisir « SSO Type », puis mettre à jour
+3. Dans la console d'administration, sous [Système] > [Général], saisir les informations de l'IdP dans la section de la méthode, choisir « Type de SSO », puis mettre à jour
 4. Ouvrir ``https://<hôte Fess>/sso/`` dans un navigateur et vérifier que la connexion via l'IdP fonctionne
 
 Installer le plugin
 -------------------
 
-L'image Docker (``ghcr.io/codelibs/fess:15.9.0``) contient les quatre plugins SSO (les images dont le nom comporte ``-slim`` ne les contiennent pas).
+L'image Docker (``ghcr.io/codelibs/fess:15.10.0``) contient les quatre plugins SSO (les images dont le nom comporte ``-slim`` ne les contiennent pas).
 Ils ne sont pas fournis avec les paquets ZIP, DEB et RPM ; installez-les depuis [Installer] dans [Système] > [Plugin], ou avec la commande suivante.
 
 ::
@@ -72,16 +72,16 @@ Ils ne sont pas fournis avec les paquets ZIP, DEB et RPM ; installez-les depuis 
     $ bin/fess-setup install plugin fess-sso-entraid
 
 Redémarrez Fess après une installation ou une suppression.
-Utilisez des plugins de la même version mineure que Fess (15.9.x).
+Utilisez des plugins de la même version mineure que Fess (15.10.x).
 
-Si vous choisissez un « SSO Type » sans que le plugin soit installé, ``/sso/`` ne fait que revenir à l'écran de connexion, et un WARN ``No SSO authenticator is registered as ...`` est écrit une fois dans ``fess.log``.
+Si vous choisissez un « Type de SSO » sans que le plugin soit installé, ``/sso/`` ne fait que revenir à l'écran de connexion, et un WARN ``No SSO authenticator is registered as ...`` est écrit une fois dans ``fess.log``.
 
 Où les paramètres sont enregistrés
 ----------------------------------
 
 Les valeurs saisies dans [Général] sont enregistrées dans ``system.properties`` (``app/WEB-INF/conf/`` pour le paquet ZIP, ``/etc/fess/`` pour DEB et RPM).
 Les paramètres OpenID Connect, SAML et Entra ID sont lus à chaque connexion : ils s'appliquent dès l'enregistrement, sans redémarrage.
-Les paramètres SPNEGO sont partagés par l'ensemble du processus ; un redémarrage est donc nécessaire après leur modification.
+Les modifications des paramètres SPNEGO sont elles aussi prises en compte à partir de la connexion suivante. Toutefois, si vous remplacez le keytab, ``krb5.conf`` ou le fichier de configuration de connexion sans changer les valeurs des paramètres, un redémarrage est nécessaire.
 
 Le conteneur ``fess01`` de Docker n'a pas de volume : si vous exécutez ``docker compose down`` puis ``up``, les paramètres de [Général] sont perdus.
 Avant de recréer le conteneur, téléchargez ``system.properties`` depuis [Informations système] > [Sauvegarde], puis, après l'avoir recréé, téléversez-le depuis le même écran pour restaurer les paramètres.
@@ -129,7 +129,7 @@ Saisissez les valeurs dans la section « Entra ID » de [Système] > [Général]
      - ``entraid.reply.url``
      - ``https://fess.example.com/sso/``
 
-Enfin, choisissez « Entra ID » pour « SSO Type » dans la section « Système », puis cliquez sur [Mettre à jour].
+Enfin, choisissez « Entra ID » pour « Type de SSO » dans la section « Système », puis cliquez sur [Mettre à jour].
 
 Faire correspondre les groupes et les autorisations des documents
 -----------------------------------------------------------------
@@ -196,7 +196,7 @@ Le nom d'utilisateur est le NameID, dont le format est par défaut l'adresse e-m
 Seule la connexion initiée par le SP, qui commence à ``/sso/`` de Fess, est prise en charge ; les connexions lancées depuis une tuile du portail de l'IdP sont refusées.
 
 En production, ajoutez ``saml.security.want_assertions_signed=true`` à ``system.properties`` pour exiger des assertions signées.
-Les paramètres de signature et de chiffrement n'ont pas de champ dans [Général] et ne peuvent pas non plus être indiqués comme propriétés système de la JVM ; écrivez-les directement dans le fichier.
+Les paramètres de signature et de chiffrement n'ont pas de champ dans [Général] ; écrivez-les directement dans ``system.properties`` (les clés absentes du fichier sont aussi lues depuis ``-Dfess.system.<clé>`` ou la variable d'environnement ``FESS_SYSTEM_<KEY>``).
 
 .. warning::
 
@@ -209,7 +209,7 @@ SPNEGO (authentification intégrée Windows)
 Pour permettre aux utilisateurs de postes Windows membres du domaine de se connecter sans saisir de mot de passe, utilisez ``fess-sso-spnego``.
 Il faut enregistrer un SPN dans l'AD (``setspn -S HTTP/<nom d'hôte Fess> <compte de service>``), créer ``krb5.conf`` et ``auth_login.conf`` dans ``app/WEB-INF/classes/``, et configurer les paramètres intranet du navigateur.
 Les groupes sont récupérés depuis l'AD selon les paramètres de la section « LDAP » de [Général].
-Suivez la procédure de `Configuration SSO avec Auth Intégrée Windows <https://fess.codelibs.org/fr/stable/config/sso-spnego.html>`__, et redémarrez Fess après avoir modifié les champs SPNEGO de [Général].
+Suivez la procédure de `Configuration SSO avec Auth Intégrée Windows <https://fess.codelibs.org/fr/stable/config/sso-spnego.html>`__. Les modifications des champs SPNEGO de [Général] prennent effet à partir de la connexion suivante.
 
 Vérifier que le SSO fonctionne
 ==============================
@@ -244,7 +244,7 @@ Empêcher les utilisateurs non connectés de rechercher
 
 Si vous activez « Connexion requise » dans [Système] > [Général], les utilisateurs non connectés ne peuvent plus rechercher.
 
-- Si le SSO est disponible (plugin installé et « SSO Type » choisi), les utilisateurs qui ouvrent l'écran de recherche du thème fourni ``bootstrap`` sont automatiquement envoyés vers ``/sso/`` et, après s'être connectés auprès de l'IdP, reviennent à leur recherche d'origine
+- Si le SSO est disponible (plugin installé et « Type de SSO » choisi), les utilisateurs qui ouvrent l'écran de recherche du thème fourni ``bootstrap`` sont automatiquement envoyés vers ``/sso/`` et, après s'être connectés auprès de l'IdP, reviennent à leur recherche d'origine
 - Sans SSO, une boîte de dialogue de connexion s'affiche sur l'écran de recherche
 - L'API de recherche sous ``/api/v2/`` n'est plus utilisable de façon anonyme non plus ; seuls les appels munis d'un jeton d'accès sont acceptés
 
@@ -257,7 +257,7 @@ Terminer TLS sur un proxy inverse
 ---------------------------------
 
 Dans une configuration où Nginx ou un équivalent termine TLS et transmet les requêtes à Fess en HTTP, les requêtes reçues par Fess apparaissent en ``http://``.
-En l'état, la validation des assertions SAML (comparaison de ``Destination``) échoue, et SPNEGO ne propose pas le repli sur l'authentification Basic.
+En l'état, SPNEGO ne propose pas le repli sur l'authentification Basic. ``Destination`` et ``Recipient`` de SAML sont comparés à l'URL ACS construite à partir de ``saml.sp.base.url`` ; saisissez donc dans « URL de base du SP » l'URL ``https`` vue de l'extérieur.
 
 Dans ``tomcat_config.properties``, indiquez à Fess le schéma et le port vus de l'extérieur.
 Ce fichier se trouve dans ``lib/classes/`` pour le paquet ZIP, et dans ``/etc/fess/`` pour DEB, RPM et l'image Docker.
@@ -270,6 +270,8 @@ Ce fichier se trouve dans ``lib/classes/`` pour le paquet ZIP, et dans ``/etc/fe
 
 Côté proxy, transmettez l'en-tête ``Host`` d'origine tel quel à Fess (avec Nginx, ``proxy_set_header Host $host;``).
 En effet, Fess construit le nom d'hôte de l'URL de la requête à partir de l'en-tête ``Host``.
+Définissez aussi ``proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`` et, si l'adresse du proxy ne figure pas dans ``rate.limit.trusted.proxies`` (par défaut ``127.0.0.1,::1``), ajoutez-la.
+Sinon, les adresses IP des journaux sont celles du proxy, et la limitation des tentatives de connexion compte tous les utilisateurs comme une seule adresse.
 
 Par ailleurs, définissez ``session.cookie.secure=true`` dans ``fess_config.properties`` pour ajouter l'attribut ``Secure`` au cookie de session.
 Par défaut (vide), la décision est laissée à Tomcat, mais dans les environnements de production où un proxy termine TLS, indiquez explicitement ``true``.
@@ -300,7 +302,7 @@ L'appel de l'API est traité dans :doc:`guide-11` ; nous ne listons ici que les 
 - Définissez « Expire » et recréez le jeton à son expiration. Supprimez les jetons devenus inutiles
 - Conservez les jetons côté serveur ; ne les intégrez pas dans du JavaScript exécuté dans le navigateur
 - Laissez « Nom du paramètre » vide. S'il est défini, des autorisations peuvent être ajoutées via un paramètre d'URL
-- Traitez le rôle ``admin-accesstoken``, qui peut émettre des jetons, et le rôle ``admin-accesstoken-view``, qui peut afficher leurs valeurs, comme l'équivalent d'administrateurs
+- Traitez le rôle ``admin-accesstoken``, qui peut émettre des jetons et afficher leurs valeurs, comme l'équivalent d'un administrateur (les valeurs des jetons ne sont pas affichées pour le rôle ``admin-accesstoken-view``)
 
 Décider de la durée de conservation des journaux
 ================================================
@@ -321,11 +323,12 @@ Si vos règles internes fixent une durée de conservation, saisissez ce nombre d
 Fonctionnement sur plusieurs instances
 ======================================
 
-Dans Fess 15.9, les sessions de connexion sont conservées dans la mémoire de chaque processus Fess.
-Les valeurs utilisées pendant le SSO (``state`` d'OpenID Connect et ID de l'AuthnRequest SAML) sont aussi stockées dans la session ; si vous placez plusieurs instances derrière un répartiteur de charge, activez donc les sessions persistantes (sticky sessions) afin que le même utilisateur soit toujours dirigé vers le même Fess.
+Par défaut, les sessions de connexion de Fess sont conservées dans la mémoire de chaque processus Fess.
+Les valeurs utilisées pendant le SSO (``state`` d'OpenID Connect et ID de l'AuthnRequest SAML) sont aussi stockées dans la session ; si vous placez plusieurs instances derrière un répartiteur de charge, activez donc les sessions persistantes (sticky sessions) afin que le même utilisateur soit toujours dirigé vers le même Fess, ou définissez sur toutes les instances la variable d'environnement ``FESS_SESSION_STORE=opensearch`` pour partager les sessions dans OpenSearch (expérimental).
 Pour la configuration multi-instances elle-même, consultez :doc:`guide-14`.
 
-Notez que l'enregistrement des sessions dans OpenSearch pour les partager entre plusieurs instances, ainsi que la connexion par clé d'accès (passkey) des utilisateurs locaux, sont des fonctionnalités de la version 15.10 et ultérieures.
+Si vous partagez les sessions, utilisez sur toutes les instances les plugins SSO de la version 15.10. Pour les précautions, par exemple avec Entra ID, consultez `Partager les sessions HTTP entre les nœuds <https://fess.codelibs.org/fr/stable/config/session-store.html>`__ et la page de référence de chaque méthode de SSO.
+La connexion par clé d'accès (passkey) des utilisateurs locaux est elle aussi une fonctionnalité expérimentale, désactivée par défaut.
 
 Articles suivants
 =================

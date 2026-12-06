@@ -9,7 +9,7 @@
 实现这一点的机制就是 MCP（Model Context Protocol）。
 在 Fess 中，安装插件 ``fess-webapp-mcp`` 后，会在 ``/mcp`` 上添加 MCP 服务器的端点。
 
-本文介绍如何在 Fess 15.9 中安装该插件、将认证设为必需，并从 AI 代理进行连接，直到确认其正常工作。
+本文介绍如何在 Fess 15.10 中安装该插件、将认证设为必需，并从 AI 代理进行连接，直到确认其正常工作。
 
 完成本文的步骤后，将达到以下状态。
 
@@ -30,7 +30,7 @@
 ``/mcp`` 只接受 ``POST``，每个请求返回一个 JSON（不保持会话）。
 搜索与搜索页面经过相同的处理，因此按角色过滤搜索结果的机制同样生效。
 
-15.9.0 版插件提供的内容如下。
+15.10.0 版插件提供的内容如下。
 全部为只读，没有任何会修改 Fess 数据的操作。
 
 .. list-table::
@@ -69,17 +69,17 @@
 ========
 
 插件版本应与 Fess 的次版本号保持一致。
-Fess 15.9 请使用 ``fess-webapp-mcp`` 的 15.9.x。
+Fess 15.10 请使用 ``fess-webapp-mcp`` 的 15.10.x。
 通过以下任一方式安装，安装后重启 Fess。
 
 - 管理界面：在 [系统] > [插件] 中点击 [安装]，在 [远程] 选项卡中选择 ``fess-webapp-mcp`` 并安装
-- 命令行：``bin/fess-setup install plugin fess-webapp-mcp:15.9.0``
+- 命令行：``bin/fess-setup install plugin fess-webapp-mcp:15.10.0``
 - Docker：在 ``compose.yaml`` 中 ``fess01`` 的 ``environment`` 里添加 ``FESS_PLUGINS``。Docker 镜像中不包含此插件
 
 ::
 
     environment:
-      - "FESS_PLUGINS=fess-webapp-mcp:15.9.0"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
 
 在 Docker 版中，如果名称或版本写错，该插件会被跳过，容器仍会照常启动。
 添加后，请在启动日志中确认插件已被获取。
@@ -87,7 +87,7 @@ Fess 15.9 请使用 ``fess-webapp-mcp`` 的 15.9.x。
 .. warning::
 
    升级 Fess 时，请在启动之前把此插件也替换为新版本。
-   如果旧版本（例如 15.8 用）插件的 jar 仍留在 ``WEB-INF/plugin`` 中，Fess 15.9 会在启动时初始化失败，不仅是 ``/mcp``，所有页面和 API 都会返回 404。
+   如果旧版本插件的 jar 仍留在 ``WEB-INF/plugin`` 中，Fess 可能无法启动。例如，在保留 15.8 用 jar 的情况下启动 Fess 15.9，不仅是 ``/mcp``\ ，所有页面和 API 都会返回 404。已确认为 15.9.0 构建的插件在 15.10 上也能启动，但 ``bin/fess-setup check`` 会报告 FAIL，因此请替换为 15.10 用的版本。
    在命令行中，可以用 ``bin/fess-setup upgrade plugins`` 进行替换。
 
 重启后，如果日志文件 ``fess.log`` 中出现以下 WARN，说明端点已启用。
@@ -175,7 +175,7 @@ Docker 版的 ``fess01`` 容器没有卷，写在容器内文件中的设置会�
 ::
 
     environment:
-      - "FESS_PLUGINS=fess-webapp-mcp:15.9.0"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
       - "FESS_JAVA_OPTS=-Dfess.system.mcp.auth.mode=fess_token"
 
 ``FESS_PLUGINS`` 和 ``FESS_JAVA_OPTS`` 会在重新创建容器时生效。
@@ -365,7 +365,7 @@ OpenCode、Codex CLI、Gemini CLI 等通过旧版（``initialize``）连接的�
 参考资料
 ========
 
-- `fess-webapp-mcp README（15.9.0） <https://github.com/codelibs/fess-webapp-mcp/blob/fess-webapp-mcp-15.9.0/README.md>`__
+- `fess-webapp-mcp README（15.10.0） <https://github.com/codelibs/fess-webapp-mcp/blob/fess-webapp-mcp-15.10.0/README.md>`__
 - `插件 <https://fess.codelibs.org/zh-cn/stable/admin/plugin-guide.html>`__
 - `访问令牌 <https://fess.codelibs.org/zh-cn/stable/admin/accesstoken-guide.html>`__
 - `使用 Docker 安装（详细） <https://fess.codelibs.org/zh-cn/stable/install/install-docker.html>`__

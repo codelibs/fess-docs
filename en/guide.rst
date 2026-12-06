@@ -6,8 +6,7 @@ Putting Knowledge to Work with Fess
 ===================================
 
 This practical guide shows how to make your organization's information searchable with Fess and grow it into a search platform that people keep using.
-Each article targets Fess 15.9 and explains in concrete terms the fields on the settings screens, the configuration keys, and how to confirm that things worked.
-Features that are only available in 15.10 or later are explicitly marked as such in the articles.
+Each article targets Fess 15.10 and explains in concrete terms the fields on the settings screens, the configuration keys, and how to confirm that things worked.
 
 Choose by Goal
 ==============

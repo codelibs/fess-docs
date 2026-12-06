@@ -6,7 +6,7 @@ Introduction
 ============
 
 When you start evaluating Fess, the first thing you want to know is "what kind of searches can I do if I run it myself?"
-In this article, we start Fess 15.9 with Docker, crawl about 20 web pages, and try out the search syntax, step by step.
+In this article, we start Fess 15.10 with Docker, crawl about 20 web pages, and try out the search syntax, step by step.
 
 As our subject, we use the English "Search Guide" on the official Fess website (a set of pages that explain AND search, wildcard search, and so on).
 Because the target is limited to one place, the crawl finishes in a few minutes, and you can read the search results to check them.
@@ -34,7 +34,7 @@ The Compose files from the docker-fess repository start the following two contai
      - Role
      - Where data is stored
    * - ``fess01``
-     - Fess itself (image ``ghcr.io/codelibs/fess:15.9.0``). Provides the search page and the admin console on port 8080
+     - Fess itself (image ``ghcr.io/codelibs/fess:15.10.0``). Provides the search page and the admin console on port 8080
      - No volume (inside the container)
    * - ``search01``
      - OpenSearch (image ``ghcr.io/codelibs/fess-opensearch``). Port 9200 is also published
@@ -72,18 +72,18 @@ If you will keep using it, also add it to ``/etc/sysctl.conf``.
 Starting Fess
 =============
 
-Getting the Compose Files for 15.9.0
-------------------------------------
+Getting the Compose Files for 15.10.0
+-------------------------------------
 
 The Compose files on the default branch of docker-fess are updated whenever a new version is released.
-To pin the version to 15.9.0, get the files from the ``v15.9.0`` tag.
+To pin the version to 15.10.0, get the files from the ``v15.10.0`` tag.
 
 ::
 
     $ mkdir fess-docker
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
 
 ``compose.yaml`` defines only ``fess01``; ``search01``, which ``fess01`` depends on, is in ``compose-opensearch3.yaml``.
 For this reason, every ``docker compose`` command from here on specifies both files with ``-f``.
@@ -140,7 +140,7 @@ Deciding What to Crawl
 ----------------------
 
 This time, we crawl the English "Search Guide" on the official Fess website.
-It consists of about 20 pages under ``https://fess.codelibs.org/stable/user/``, where ``stable`` refers to the documentation of the current stable version (15.9).
+It consists of about 20 pages under ``https://fess.codelibs.org/stable/user/``, where ``stable`` refers to the documentation of the current stable version (15.10).
 
 Registering a Web Crawl Configuration
 -------------------------------------
@@ -159,7 +159,7 @@ Registering a Web Crawl Configuration
         - ``Fess Search Guide``
       * - URLs
         - ``https://fess.codelibs.org/stable/user/index.html``
-      * - Included URLs
+      * - Included URLs for Crawling
         - ``https://fess.codelibs.org/stable/user/.*``
       * - Max Access Count
         - ``50``
@@ -170,7 +170,7 @@ The fields mean the following.
 
 - "Name" is required. You cannot create the configuration while it is empty
 - "URLs" is the starting point of the crawl
-- "Included URLs" is a regular expression; links to URLs that do not match it are not followed. If you leave it empty, the crawler follows links in the pages to other versions, other languages and even external sites
+- "Included URLs for Crawling" is a regular expression; links to URLs that do not match it are not followed. If you leave it empty, the crawler follows links in the pages to other versions, other languages and even external sites
 - "Max Access Count" is an upper limit in case the regular expression is written incorrectly
 
 Among the fields left at their defaults, "Number of Threads" is ``1`` and "Interval" is ``10000`` milliseconds.
@@ -180,16 +180,16 @@ How to show different results to different departments is covered in :doc:`guide
 
 .. note::
 
-   If you target URLs with a version number, such as ``/15.9/``, not a single page is registered.
+   If you target URLs with a version number, such as ``/15.10/``, not a single page is registered.
    These pages contain a ``<link rel="canonical">`` that points to ``/stable/``.
    The Fess crawler does not register such a page and follows the canonical URL instead.
-   That URL falls outside the "Included URLs" regular expression, so nothing is registered.
+   That URL falls outside the "Included URLs for Crawling" regular expression, so nothing is registered.
    When you target your own company's site, also check that the canonical URLs are covered by the regular expression.
 
 .. tip::
 
    With [System] > [Wizard], you can also create a crawl configuration just by entering "Name", "Crawl Path", "Max Access Count" and "Depth", and go straight on to [Start Crawling].
-   However, a configuration created with the wizard has no "Included URLs", so you cannot narrow the range of links that are followed.
+   However, a configuration created with the wizard has no "Included URLs for Crawling", so you cannot narrow the range of links that are followed.
    When you want to narrow the target as in this article, create the configuration from [Crawler] > [Web] as described above.
 
 Running the Crawl and Confirming It Has Finished
@@ -220,7 +220,7 @@ Check in the following order.
 3. If the count is lower than expected, open [System Info] > [Failure URL]. URLs that could not be fetched because of connection errors and the like are recorded there, together with the reason
 
 Even when the job shows "OK", the number of registered documents can be 0.
-URLs that do not match the "Included URLs" regular expression are treated as out of scope, not as errors, so they are not recorded in Failure URL either.
+URLs that do not match the "Included URLs for Crawling" regular expression are treated as out of scope, not as errors, so they are not recorded in Failure URL either.
 If the count is 0 and Failure URL is also empty, review how the URL and the regular expression are written (``https`` versus ``http``, whether the trailing ``.*`` is present, and so on).
 
 Trying Some Searches
@@ -301,7 +301,7 @@ The volumes are deleted as well, and this cannot be undone.
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down -v
 
-Some of the settings changed under [General] remain even after the containers are recreated if you specify them in ``FESS_JAVA_OPTS`` in ``compose.yaml`` (some items, such as SSO connection settings, cannot be specified this way).
+Some of the settings changed under [General] remain even after the containers are recreated if you specify them in ``FESS_JAVA_OPTS`` in ``compose.yaml`` (SSO connection settings can also be given with ``-Dfess.system.<key>=value`` or with ``FESS_SYSTEM_<KEY>`` environment variables; pass secrets such as the client secret as environment variables).
 For the procedure, see `Docker Installation (Detailed Guide) <https://fess.codelibs.org/stable/install/install-docker.html>`__.
 
 What to Read Next

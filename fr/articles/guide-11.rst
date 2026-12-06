@@ -8,7 +8,7 @@ Introduction
 Afficher les documents liés sur la fiche client de votre CRM, proposer d'abord des FAQ similaires sur l'écran de saisie d'une demande, rendre consultables les rapports produits par votre propre système : autant de besoins courants.
 Vous pouvez y répondre en appelant l'API de recherche de Fess (``/api/v2``) depuis le serveur de votre application métier.
 
-Dans cet article, nous suivons les étapes ci-dessous avec Fess 15.9.
+Dans cet article, nous suivons les étapes ci-dessous avec Fess 15.10.
 
 - Appeler avec curl les API de recherche, d'étiquettes, de suggestions et de mots populaires, et examiner la forme des réponses
 - Créer un jeton d'accès et contrôler les documents renvoyés grâce aux rôles du jeton
@@ -34,7 +34,7 @@ Les raisons sont expliquées dans « Créer un jeton d'accès ».
 Vue d'ensemble des API
 ======================
 
-Les API de recherche fournies par Fess 15.9 lui-même se trouvent sous ``/api/v2``.
+Les API de recherche fournies par Fess 15.10 lui-même se trouvent sous ``/api/v2``.
 Celles que nous utilisons dans cet article sont les suivantes.
 
 .. list-table::
@@ -61,7 +61,7 @@ Les clés JSON sont en ``snake_case``.
 
 .. note::
 
-   Fess 15.9 lui-même ne fournit pas ``/api/v1``.
+   Fess 15.10 lui-même ne fournit pas ``/api/v1``.
    Pour continuer à faire fonctionner des clients existants qui appellent ``/api/v1``, le plugin ``fess-webapp-v1-api`` est nécessaire (il n'est pas inclus dans l'image Docker).
    Utilisez ``/api/v2`` pour toute nouvelle intégration.
 
@@ -147,7 +147,7 @@ Procédure
 3. Dans « Autorisations », indiquez les rôles des documents que ce jeton peut montrer, un par ligne. Les formats sont ``{role}nom_rôle``, ``{group}nom_groupe`` et ``{user}nom_utilisateur``.
 4. Saisissez « Expire » au format ``2027-03-31T23:59:59``. Si le champ est vide, le jeton n'expire pas.
 5. Laissez « Nom du paramètre » vide.
-6. Cliquez sur [Créer]. De retour dans la liste, cliquez sur le nom et notez la valeur affichée dans « Jeton » sur l'écran de détails (60 caractères alphanumériques).
+6. Cliquez sur [Créer]. De retour dans la liste, cliquez sur le nom. Le champ « Jeton » de l'écran de détails est masqué ; notez donc la valeur (60 caractères alphanumériques) à l'aide du bouton de copie (ou du bouton d'affichage).
 
 Si vous renseignez « Nom du paramètre », l'appelant peut ajouter des autorisations au moyen de ce paramètre de requête.
 Ne l'utilisez que si vous maîtrisez entièrement les appelants.
@@ -305,7 +305,7 @@ Une création donne ``CREATED`` et la mise à jour d'un document existant ``OK``
 .. code-block:: json
 
     {
-      "version": "15.9",
+      "version": "15.10",
       "status": 0,
       "items": [
         { "result": "CREATED", "id": "9c1e47b2...e04b" }

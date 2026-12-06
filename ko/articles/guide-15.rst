@@ -8,7 +8,7 @@ SSO와 접근 보호로 검색 기반 지키기
 사내 검색 기반에는 권한으로 보호된 문서가 모입니다.
 사용자에게 Fess 전용 비밀번호를 나눠 주는 대신, 사내 ID 기반(IdP)으로 로그인하게 하고 그 그룹으로 검색 결과를 좁히고 싶다는 것이 많은 도입 현장의 요구 사항입니다.
 
-이 글에서는 Fess 15.9에서 다음 설정을 하고, 동작하는 것을 확인하는 데까지 설명합니다.
+이 글에서는 Fess 15.10에서 다음 설정을 하고, 동작하는 것을 확인하는 데까지 설명합니다.
 
 - Entra ID·OpenID Connect·SAML·SPNEGO 중 하나로 싱글 사인온(SSO)한다
 - "로그인 필요"로, 로그인하지 않은 사용자가 검색하지 못하게 한다
@@ -28,7 +28,7 @@ Fess 15.9에서는 SSO 인증 처리가 본체에서 4개의 플러그인으로 
 
    * - 방식
      - 플러그인
-     - "SSO Type"(``sso.type``)
+     - "SSO 유형"(``sso.type``)
      - 사용자 이름의 출처
      - 그룹·역할의 출처
    * - Microsoft Entra ID
@@ -58,13 +58,13 @@ OpenID Connect만은 플러그인 이름(``oidc``)과 ``sso.type`` 값(``oic``)�
 
 1. 플러그인을 설치하고 Fess를 재시작한다
 2. IdP 쪽에 Fess를 등록한다. 돌아올 주소(리다이렉트 URI·ACS URL)는 ``https://<Fess 호스트>/sso/``\ 입니다
-3. 관리 화면의 [시스템] > [일반]에서 방식별 섹션에 IdP 정보를 입력하고, "SSO Type"을 선택한 뒤 갱신한다
+3. 관리 화면의 [시스템] > [일반]에서 방식별 섹션에 IdP 정보를 입력하고, "SSO 유형"을 선택한 뒤 갱신한다
 4. 브라우저에서 ``https://<Fess 호스트>/sso/``\ 를 열고, IdP를 거쳐 로그인할 수 있는지 확인한다
 
 플러그인 설치
 -------------
 
-Docker 이미지(``ghcr.io/codelibs/fess:15.9.0``)에는 4개의 SSO 플러그인이 들어 있습니다(``-slim``\ 이 붙은 이미지에는 들어 있지 않습니다).
+Docker 이미지(``ghcr.io/codelibs/fess:15.10.0``)에는 4개의 SSO 플러그인이 들어 있습니다(``-slim``\ 이 붙은 이미지에는 들어 있지 않습니다).
 ZIP·DEB·RPM 패키지에는 동봉되지 않으므로, [시스템] > [플러그인]의 [설치]에서 설치하거나 다음 명령으로 설치합니다.
 
 ::
@@ -72,16 +72,16 @@ ZIP·DEB·RPM 패키지에는 동봉되지 않으므로, [시스템] > [플러�
     $ bin/fess-setup install plugin fess-sso-entraid
 
 설치·삭제 후에는 Fess를 재시작합니다.
-플러그인은 Fess와 같은 마이너 버전(15.9.x)을 사용하십시오.
+플러그인은 Fess와 같은 마이너 버전(15.10.x)을 사용하십시오.
 
-플러그인 없이 "SSO Type"을 선택하면 ``/sso/``\ 는 로그인 화면으로 돌아갈 뿐이며, ``fess.log``\ 에 ``No SSO authenticator is registered as ...``\ 라는 WARN이 한 번 출력됩니다.
+플러그인 없이 "SSO 유형"을 선택하면 ``/sso/``\ 는 로그인 화면으로 돌아갈 뿐이며, ``fess.log``\ 에 ``No SSO authenticator is registered as ...``\ 라는 WARN이 한 번 출력됩니다.
 
 설정의 저장 위치
 ----------------
 
 [일반]에서 입력한 값은 ``system.properties``\ 에 저장됩니다(ZIP 패키지는 ``app/WEB-INF/conf/``, DEB·RPM 패키지는 ``/etc/fess/``).
 OpenID Connect·SAML·Entra ID 항목은 로그인 처리 때마다 읽히므로, 저장하면 재시작 없이 사용됩니다.
-SPNEGO 항목은 프로세스 전체에서 공유되므로, 변경한 후 재시작이 필요합니다.
+SPNEGO 항목도 변경하면 다음 로그인부터 새 값이 사용됩니다. 다만 설정 값은 바꾸지 않고 keytab, ``krb5.conf``\ , 로그인 설정 파일을 교체한 경우에는 재시작이 필요합니다.
 
 Docker의 ``fess01`` 컨테이너에는 볼륨이 없어서, ``docker compose down`` 후에 ``up``\ 하면 [일반]의 설정이 사라집니다.
 컨테이너를 다시 만들기 전에 [시스템 정보] > [백업]에서 ``system.properties``\ 를 다운로드하고, 다시 만든 뒤에 같은 화면에서 업로드하여 되돌립니다.
@@ -129,7 +129,7 @@ Fess 쪽 설정
      - ``entraid.reply.url``
      - ``https://fess.example.com/sso/``
 
-마지막으로 "시스템" 섹션의 "SSO Type"에서 "Entra ID"를 선택하고 [갱신]을 누릅니다.
+마지막으로 "시스템" 섹션의 "SSO 유형"에서 "Entra ID"를 선택하고 [갱신]을 누릅니다.
 
 그룹과 문서의 권한을 일치시키기
 -------------------------------
@@ -196,7 +196,7 @@ IdP의 메타데이터 URL을 읽어 들이는 기능은 없습니다.
 로그인은 Fess의 ``/sso/``\ 에서 시작하는 SP-Initiated 방식만 지원하며, IdP 포털의 타일에서 시작하는 로그인은 거부됩니다.
 
 운영 환경에서는 ``system.properties``\ 에 ``saml.security.want_assertions_signed=true``\ 를 추가하여 어설션의 서명을 필수로 합니다.
-서명이나 암호화 설정은 [일반]에 항목이 없고 JVM 시스템 프로퍼티로도 지정할 수 없으므로, 파일에 직접 적습니다.
+서명이나 암호화 설정은 [일반]에 항목이 없으므로 ``system.properties``\ 에 직접 적습니다(파일에 없는 키는 ``-Dfess.system.<키>``\ 나 환경 변수 ``FESS_SYSTEM_<KEY>``\ 에서도 읽습니다).
 
 .. warning::
 
@@ -209,7 +209,7 @@ SPNEGO(Windows 통합 인증)
 도메인에 가입한 Windows에서 비밀번호를 입력하지 않고 로그인하게 하려면 ``fess-sso-spnego``\ 를 사용합니다.
 AD에 SPN 등록(``setspn -S HTTP/<Fess 호스트명> <서비스 계정>``), ``app/WEB-INF/classes/``\ 에 ``krb5.conf``\ 와 ``auth_login.conf`` 작성, 브라우저의 인트라넷 설정이 필요합니다.
 그룹은 [일반]의 "LDAP" 섹션 설정으로 AD에서 가져옵니다.
-절차는 `Windows 통합 인증을 통한 SSO 설정 <https://fess.codelibs.org/ko/stable/config/sso-spnego.html>`__\ 에 따라 진행하고, [일반]의 SPNEGO 항목을 바꾸면 재시작합니다.
+절차는 `Windows 통합 인증을 통한 SSO 설정 <https://fess.codelibs.org/ko/stable/config/sso-spnego.html>`__\ 에 따라 진행합니다. [일반]의 SPNEGO 항목 변경은 다음 로그인부터 반영됩니다.
 
 SSO가 동작하는지 확인하기
 =========================
@@ -244,7 +244,7 @@ SSO 설정을 잘못해도 ``/login/``\ 에서 로컬 ``admin`` 사용자로 로
 
 [시스템] > [일반]의 "로그인 필요"를 활성화하면, 로그인하지 않은 사용자는 검색할 수 없게 됩니다.
 
-- SSO를 사용할 수 있는 상태(플러그인이 있고 "SSO Type"이 선택되어 있음)라면, 동봉된 ``bootstrap`` 테마의 검색 화면을 연 사용자는 자동으로 ``/sso/``\ 로 보내지고, IdP에서 로그인한 후 원래 검색으로 돌아옵니다
+- SSO를 사용할 수 있는 상태(플러그인이 있고 "SSO 유형"이 선택되어 있음)라면, 동봉된 ``bootstrap`` 테마의 검색 화면을 연 사용자는 자동으로 ``/sso/``\ 로 보내지고, IdP에서 로그인한 후 원래 검색으로 돌아옵니다
 - SSO가 없는 경우에는 검색 화면에 로그인 대화 상자가 표시됩니다
 - ``/api/v2/``\ 의 검색 API도 익명으로는 사용할 수 없게 되며, 액세스 토큰을 붙인 호출만 통과합니다
 
@@ -257,7 +257,7 @@ HTTPS로 공개하기
 ------------------------------
 
 Nginx 등에서 TLS를 종단하고 Fess에는 HTTP로 전달하는 구성에서는, Fess가 받는 요청이 ``http://``\ 로 보입니다.
-이대로라면 SAML의 어설션 검증(``Destination`` 대조)이 실패하고, SPNEGO의 Basic 인증 폴백도 제시되지 않습니다.
+이대로라면 SPNEGO의 Basic 인증 폴백이 제시되지 않습니다. SAML의 ``Destination``\ 과 ``Recipient``\ 는 ``saml.sp.base.url``\ 로 만드는 ACS URL과 대조되므로, "SP 베이스 URL"에는 외부에서 보이는 ``https`` URL을 설정합니다.
 
 ``tomcat_config.properties``\ 에서 외부에서 보이는 스킴과 포트를 Fess에 알려 줍니다.
 이 파일은 ZIP 패키지에서는 ``lib/classes/``, DEB·RPM 패키지와 Docker 이미지에서는 ``/etc/fess/``\ 에 있습니다.
@@ -270,6 +270,8 @@ Nginx 등에서 TLS를 종단하고 Fess에는 HTTP로 전달하는 구성에서
 
 프록시 쪽에서는 ``Host`` 헤더를 원래대로 Fess에 전달합니다(Nginx라면 ``proxy_set_header Host $host;``).
 Fess는 요청 URL의 호스트 이름을 ``Host`` 헤더로부터 구성하기 때문입니다.
+아울러 ``proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;``\ 를 설정하고, 프록시의 주소가 ``rate.limit.trusted.proxies``\ (기본값 ``127.0.0.1,::1``\ )에 포함되지 않는 경우에는 추가합니다.
+그렇게 하지 않으면 로그의 IP 주소가 프록시의 것이 되고, 로그인 횟수 제한에서 모든 사용자가 하나의 주소로 집계됩니다.
 
 아울러 ``fess_config.properties``\ 의 ``session.cookie.secure=true``\ 로 세션 쿠키에 ``Secure`` 속성을 붙입니다.
 기본값(빈 값)에서는 Tomcat의 판단에 맡기지만, 프록시에서 TLS를 종단하는 운영 환경에서는 ``true``\ 를 명시합니다.
@@ -300,7 +302,7 @@ API 호출 방법은 :doc:`guide-11`\ 에서 다루므로, 여기서는 안전�
 - "만료"를 설정하고, 기한이 되면 다시 만듭니다. 필요 없어진 토큰은 삭제합니다
 - 토큰은 서버 쪽에 두고, 브라우저에서 동작하는 JavaScript에는 넣지 않습니다
 - "파라미터 이름"은 비워 둡니다. 설정하면 URL 파라미터로 권한을 추가할 수 있게 됩니다
-- 토큰을 발급할 수 있는 ``admin-accesstoken`` 역할과 값을 표시할 수 있는 ``admin-accesstoken-view`` 역할은 관리자와 동등하게 취급합니다
+- 토큰을 발급하고 값을 표시할 수 있는 ``admin-accesstoken`` 역할은 관리자와 동등하게 취급합니다(``admin-accesstoken-view`` 역할에는 토큰 값이 표시되지 않습니다)
 
 로그 보존 기간 정하기
 =====================
@@ -321,11 +323,12 @@ API 호출 방법은 :doc:`guide-11`\ 에서 다루므로, 여기서는 안전�
 여러 대로 운영하는 경우
 =======================
 
-Fess 15.9의 로그인 세션은 각 Fess 프로세스의 메모리에 있습니다.
-SSO 도중에 사용하는 값(OpenID Connect의 ``state``\ 나 SAML의 AuthnRequest ID)도 세션에 들어가므로, 로드 밸런서 뒤에 여러 대를 두는 경우에는 같은 사용자를 같은 Fess로 보내는 스티키 세션을 활성화합니다.
+Fess의 로그인 세션은 기본적으로 각 Fess 프로세스의 메모리에 있습니다.
+SSO 도중에 사용하는 값(OpenID Connect의 ``state``\ 나 SAML의 AuthnRequest ID)도 세션에 들어가므로, 로드 밸런서 뒤에 여러 대를 두는 경우에는 같은 사용자를 같은 Fess로 보내는 스티키 세션을 활성화하거나, 모든 서버에 환경 변수 ``FESS_SESSION_STORE=opensearch``\ 를 설정하여 세션을 OpenSearch에서 공유합니다(Experimental).
 여러 대 구성 자체는 :doc:`guide-14`\ 를 참조하십시오.
 
-참고로, 세션을 OpenSearch에 저장하여 여러 대에서 공유하는 기능과 로컬 사용자의 패스키 로그인은 15.10 이후의 기능입니다.
+공유하는 경우에는 모든 서버의 SSO 플러그인을 15.10으로 맞춥니다. Entra ID 등의 주의점은 `노드 간 HTTP 세션 공유 <https://fess.codelibs.org/ko/stable/config/session-store.html>`__\ 와 각 SSO의 레퍼런스를 참조하십시오.
+로컬 사용자의 패스키 로그인도 Experimental 기능이며, 기본적으로 비활성화되어 있습니다.
 
 다음에 읽을 글
 ==============

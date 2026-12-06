@@ -6,7 +6,7 @@
 ====
 
 开始评估 Fess 时，最先想知道的是“在自己手边运行起来，能进行什么样的搜索”。
-本文将使用 Docker 启动 Fess 15.9，爬取 20 个左右的网页，并按顺序一直进行到试用搜索语法。
+本文将使用 Docker 启动 Fess 15.10，爬取 20 个左右的网页，并按顺序一直进行到试用搜索语法。
 
 我们以 Fess 官方网站上的中文“搜索指南”（说明 AND 检索、通配符检索等内容的一组页面）为素材。
 由于将对象限定在一处，爬取几分钟即可完成，也可以阅读搜索结果的内容进行确认。
@@ -34,7 +34,7 @@
      - 作用
      - 数据存放位置
    * - ``fess01``
-     - Fess 本体（镜像 ``ghcr.io/codelibs/fess:15.9.0``）。在端口 8080 上提供搜索页面和管理页面
+     - Fess 本体（镜像 ``ghcr.io/codelibs/fess:15.10.0``）。在端口 8080 上提供搜索页面和管理页面
      - 无卷（容器内）
    * - ``search01``
      - OpenSearch（镜像 ``ghcr.io/codelibs/fess-opensearch``）。端口 9200 也会公开
@@ -72,18 +72,18 @@
 启动 Fess
 =========
 
-获取 15.9.0 用的 Compose 文件
------------------------------
+获取 15.10.0 用的 Compose 文件
+------------------------------
 
 docker-fess 默认分支的 Compose 文件会随新版本的发布而更新。
-为了将版本固定为 15.9.0，请获取 ``v15.9.0`` 标签的文件。
+为了将版本固定为 15.10.0，请获取 ``v15.10.0`` 标签的文件。
 
 ::
 
     $ mkdir fess-docker
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
 
 ``compose.yaml`` 中只定义了 ``fess01``，``fess01`` 所依赖的 ``search01`` 位于 ``compose-opensearch3.yaml`` 中。
 因此，之后的每条 ``docker compose`` 命令都要用 ``-f`` 指定这 2 个文件。
@@ -140,7 +140,7 @@ docker-fess 默认分支的 Compose 文件会随新版本的发布而更新。
 --------
 
 这次爬取 Fess 官方网站的中文“搜索指南”。
-它是 ``https://fess.codelibs.org/zh-cn/stable/user/`` 下的 20 个左右的页面，``stable`` 指当前稳定版（15.9）的文档。
+它是 ``https://fess.codelibs.org/zh-cn/stable/user/`` 下的 20 个左右的页面，``stable`` 指当前稳定版（15.10）的文档。
 
 注册网页爬取配置
 ----------------
@@ -180,7 +180,7 @@ docker-fess 默认分支的 Compose 文件会随新版本的发布而更新。
 
 .. note::
 
-   如果以 ``/zh-cn/15.9/`` 这样带版本号的 URL 为对象，一个页面也不会被注册。
+   如果以 ``/zh-cn/15.10/`` 这样带版本号的 URL 为对象，一个页面也不会被注册。
    这些页面中包含指向 ``/zh-cn/stable/`` 的 ``<link rel="canonical">``。
    Fess 的爬虫不会注册这样的页面，而是转而跟随 canonical 的 URL。
    由于该 URL 不在「要包含在爬网中的URL」的正则表达式范围内，因此什么也不会被注册。
@@ -301,7 +301,7 @@ OpenSearch 的数据会保留在卷中，但 [通用] 的设置写在 ``fess01``
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down -v
 
-在 [通用] 中修改的部分设置，如果在 ``compose.yaml`` 的 ``FESS_JAVA_OPTS`` 中指定，即使重新创建容器也会保留（也有像 SSO 连接设置这样无法用此方法指定的项目）。
+在 [通用] 中修改的部分设置，如果在 ``compose.yaml`` 的 ``FESS_JAVA_OPTS`` 中指定，即使重新创建容器也会保留（SSO 连接设置也可以用 ``-Dfess.system.<键>=值`` 或环境变量 ``FESS_SYSTEM_<KEY>`` 指定；客户端密钥等机密值请用环境变量传递）。
 具体步骤请参阅 `使用 Docker 安装（详细） <https://fess.codelibs.org/zh-cn/stable/install/install-docker.html>`__。
 
 延伸阅读

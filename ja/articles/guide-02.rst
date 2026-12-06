@@ -6,7 +6,7 @@ Docker で Fess を動かして検索してみる
 ========
 
 Fess を検討し始めたとき、最初に知りたいのは「自分の手元で動かすと、どんな検索ができるのか」です。
-本記事では、Docker を使って Fess 15.9 を起動し、Web ページを 20 ページほどクロールして、検索構文を試すところまでを順に進めます。
+本記事では、Docker を使って Fess 15.10 を起動し、Web ページを 20 ページほどクロールして、検索構文を試すところまでを順に進めます。
 
 題材には、Fess 公式サイトにある日本語の「検索ガイド」（AND 検索やワイルドカード検索などを説明したページ群）を使います。
 対象を一か所に絞るので、クロールは数分で終わり、検索結果の中身も読んで確かめられます。
@@ -34,7 +34,7 @@ docker-fess リポジトリの Compose ファイルを使うと、次の 2 つ�
      - 役割
      - データの置き場所
    * - ``fess01``
-     - Fess 本体（イメージ ``ghcr.io/codelibs/fess:15.9.0``）。ポート 8080 で検索画面と管理画面を提供します
+     - Fess 本体（イメージ ``ghcr.io/codelibs/fess:15.10.0``）。ポート 8080 で検索画面と管理画面を提供します
      - ボリュームなし（コンテナ内）
    * - ``search01``
      - OpenSearch（イメージ ``ghcr.io/codelibs/fess-opensearch``）。ポート 9200 も公開されます
@@ -72,18 +72,18 @@ Linux または WSL2 では、OpenSearch の起動に必要な ``vm.max_map_coun
 Fess を起動する
 ===============
 
-15.9.0 用の Compose ファイルを取得する
---------------------------------------
+15.10.0 用の Compose ファイルを取得する
+---------------------------------------
 
 docker-fess の既定ブランチの Compose ファイルは、新しい版のリリースに合わせて更新されます。
-版を 15.9.0 に固定するため、``v15.9.0`` タグのファイルを取得します。
+版を 15.10.0 に固定するため、``v15.10.0`` タグのファイルを取得します。
 
 ::
 
     $ mkdir fess-docker
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
 
 ``compose.yaml`` には ``fess01`` だけが定義されており、``fess01`` が依存する ``search01`` は ``compose-opensearch3.yaml`` にあります。
 そのため、以降の ``docker compose`` コマンドには、毎回 2 つのファイルを ``-f`` で指定します。
@@ -140,7 +140,7 @@ docker-fess の既定ブランチの Compose ファイルは、新しい版の�
 ------------
 
 今回は Fess 公式サイトの日本語「検索ガイド」をクロールします。
-``https://fess.codelibs.org/ja/stable/user/`` の下にある 20 ページ程度で、``stable`` は現在の安定版（15.9）のドキュメントを指します。
+``https://fess.codelibs.org/ja/stable/user/`` の下にある 20 ページ程度で、``stable`` は現在の安定版（15.10）のドキュメントを指します。
 
 ウェブクロール設定を登録する
 ----------------------------
@@ -180,7 +180,7 @@ docker-fess の既定ブランチの Compose ファイルは、新しい版の�
 
 .. note::
 
-   ``/ja/15.9/`` のような版番号つきの URL を対象にすると、1 ページも登録されません。
+   ``/ja/15.10/`` のような版番号つきの URL を対象にすると、1 ページも登録されません。
    これらのページには ``/ja/stable/`` を指す ``<link rel="canonical">`` が入っています。
    Fess のクローラーはそのページを登録せず、代わりに canonical の URL をたどります。
    その URL が「クロール対象とするURL」の正規表現から外れるため、何も登録されません。
@@ -301,7 +301,7 @@ OpenSearch のデータはボリュームに残りますが、［全般］の設
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down -v
 
-［全般］で変えた設定の一部は、``compose.yaml`` の ``FESS_JAVA_OPTS`` で指定しておくと、コンテナを作り直しても残ります（SSO の接続設定のように、この方法では指定できない項目もあります）。
+［全般］で変えた設定の一部は、``compose.yaml`` の ``FESS_JAVA_OPTS`` で指定しておくと、コンテナを作り直しても残ります（SSO の接続設定も ``-Dfess.system.<キー>=値`` や環境変数 ``FESS_SYSTEM_<KEY>`` で指定できます。クライアントシークレットなどの秘密の値は環境変数で渡してください）。
 手順は `Docker でのインストール (詳細) <https://fess.codelibs.org/ja/stable/install/install-docker.html>`__ を参照してください。
 
 次に読む記事

@@ -8,7 +8,7 @@ Introduction
 An internal search platform gathers documents protected by permissions.
 Rather than handing out Fess-specific passwords, most deployments want users to sign in through the organization's identity provider (IdP) and have search results narrowed by the groups they belong to.
 
-In this article, we configure the following in Fess 15.9 and go as far as confirming that each of them works.
+In this article, we configure the following in Fess 15.10 and go as far as confirming that each of them works.
 
 - Single sign-on (SSO) with Entra ID, OpenID Connect, SAML, or SPNEGO
 - "Login Required", so that users who are not logged in cannot search
@@ -64,7 +64,7 @@ The procedure is the same for every method.
 Installing the Plugin
 ---------------------
 
-The Docker image (``ghcr.io/codelibs/fess:15.9.0``) includes the four SSO plugins (images with ``-slim`` in their name do not).
+The Docker image (``ghcr.io/codelibs/fess:15.10.0``) includes the four SSO plugins (images with ``-slim`` in their name do not).
 They are not bundled with the ZIP, DEB, and RPM packages, so install them from [Install] in [System] > [Plugin], or with the following command.
 
 ::
@@ -72,7 +72,7 @@ They are not bundled with the ZIP, DEB, and RPM packages, so install them from [
     $ bin/fess-setup install plugin fess-sso-entraid
 
 Restart Fess after installing or removing a plugin.
-Use a plugin of the same minor version as Fess (15.9.x).
+Use a plugin of the same minor version as Fess (15.10.x).
 
 If you select an "SSO Type" without the plugin installed, ``/sso/`` just returns to the login page, and a WARN ``No SSO authenticator is registered as ...`` is written once to ``fess.log``.
 
@@ -81,7 +81,7 @@ Where the Settings Are Stored
 
 The values entered in [General] are saved to ``system.properties`` (``app/WEB-INF/conf/`` for the ZIP package, ``/etc/fess/`` for DEB and RPM).
 The OpenID Connect, SAML, and Entra ID settings are read on every login, so they take effect as soon as they are saved, without a restart.
-The SPNEGO settings are shared by the whole process, so a restart is required after changing them.
+Changes to the SPNEGO settings are also used from the next login. However, if you replace the keytab, ``krb5.conf``, or the login configuration file without changing the setting values, a restart is required.
 
 The ``fess01`` container in Docker has no volume, so the [General] settings are lost when you run ``docker compose down`` and then ``up``.
 Before recreating the container, download ``system.properties`` from [System Info] > [Backup], and after recreating it, upload the file from the same screen to restore the settings.
@@ -196,7 +196,7 @@ The user name is the NameID, and the NameID format defaults to the email address
 Only SP-initiated login, which starts at Fess's ``/sso/``, is supported; logins started from a tile in the IdP's portal are rejected.
 
 In production, add ``saml.security.want_assertions_signed=true`` to ``system.properties`` to require signed assertions.
-The signing and encryption settings have no fields in [General] and cannot be specified as JVM system properties either, so write them directly in the file.
+The signing and encryption settings have no fields in [General], so write them directly in ``system.properties`` (keys that are not in the file are also read from ``-Dfess.system.<key>`` or the ``FESS_SYSTEM_<KEY>`` environment variable).
 
 .. warning::
 
@@ -209,7 +209,7 @@ SPNEGO (Windows Integrated Authentication)
 To let users on domain-joined Windows machines log in without entering a password, use ``fess-sso-spnego``.
 It requires registering an SPN in AD (``setspn -S HTTP/<Fess host name> <service account>``), creating ``krb5.conf`` and ``auth_login.conf`` in ``app/WEB-INF/classes/``, and configuring the browser's intranet settings.
 Groups are retrieved from AD using the settings in the "LDAP" section of [General].
-Follow the procedure in `SSO Configuration with Windows Integrated Auth <https://fess.codelibs.org/stable/config/sso-spnego.html>`__, and restart Fess after changing the SPNEGO fields in [General].
+Follow the procedure in `SSO Configuration with Windows Integrated Auth <https://fess.codelibs.org/stable/config/sso-spnego.html>`__. Changes to the SPNEGO fields in [General] take effect from the next login.
 
 Confirming That SSO Works
 =========================
@@ -257,7 +257,7 @@ Terminating TLS at a Reverse Proxy
 ----------------------------------
 
 In a setup where Nginx or a similar proxy terminates TLS and forwards to Fess over HTTP, the requests Fess receives look like ``http://``.
-As is, SAML assertion validation (matching the ``Destination``) fails, and SPNEGO does not offer the Basic authentication fallback.
+As is, SPNEGO does not offer the Basic authentication fallback. The SAML ``Destination`` and ``Recipient`` are compared with the ACS URL built from ``saml.sp.base.url``, so set "SP Base URL" to the ``https`` URL seen from outside.
 
 In ``tomcat_config.properties``, tell Fess the scheme and port seen from outside.
 This file is in ``lib/classes/`` for the ZIP package, and in ``/etc/fess/`` for DEB, RPM, and the Docker image.
@@ -270,6 +270,8 @@ This file is in ``lib/classes/`` for the ZIP package, and in ``/etc/fess/`` for 
 
 On the proxy side, pass the original ``Host`` header through to Fess (with Nginx, ``proxy_set_header Host $host;``).
 This is because Fess builds the host name of the request URL from the ``Host`` header.
+Also set ``proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;``, and if the address of the proxy is not included in ``rate.limit.trusted.proxies`` (default ``127.0.0.1,::1``), add it.
+Otherwise, the IP addresses in the logs are those of the proxy, and the login rate limit counts all users as a single address.
 
 In addition, set ``session.cookie.secure=true`` in ``fess_config.properties`` to add the ``Secure`` attribute to the session cookie.
 The default (empty) leaves the decision to Tomcat, but in production environments where a proxy terminates TLS, set ``true`` explicitly.
@@ -300,7 +302,7 @@ How to call the API is covered in :doc:`guide-11`, so here we only list the poin
 - Set "Expires", and recreate the token when it expires. Delete tokens that are no longer needed
 - Keep tokens on the server side; do not embed them in JavaScript that runs in the browser
 - Leave "Parameter Name" empty. If you set it, permissions can be added through a URL parameter
-- Treat the ``admin-accesstoken`` role, which can issue tokens, and the ``admin-accesstoken-view`` role, which can display their values, as equivalent to administrators
+- Treat the ``admin-accesstoken`` role, which can issue tokens and display their values, as equivalent to an administrator (token values are not shown to the ``admin-accesstoken-view`` role)
 
 Deciding How Long to Keep Logs
 ==============================
@@ -321,11 +323,12 @@ If your internal rules define a retention period, enter that number of days.
 Running Multiple Instances
 ==========================
 
-In Fess 15.9, login sessions are held in the memory of each Fess process.
-The values used during SSO (the OpenID Connect ``state`` and the SAML AuthnRequest ID) are also stored in the session, so when you place multiple instances behind a load balancer, enable sticky sessions so that the same user is always routed to the same Fess.
+By default, Fess login sessions are held in the memory of each Fess process.
+The values used during SSO (the OpenID Connect ``state`` and the SAML AuthnRequest ID) are also stored in the session, so when you place multiple instances behind a load balancer, either enable sticky sessions so that the same user is always routed to the same Fess, or set the environment variable ``FESS_SESSION_STORE=opensearch`` on all instances to share sessions in OpenSearch (Experimental).
 For multi-instance configurations themselves, see :doc:`guide-14`.
 
-Note that storing sessions in OpenSearch to share them among multiple instances, and passkey login for local users, are features of 15.10 and later.
+When you share sessions, use the 15.10 SSO plugins on all instances. For points to note, such as those for Entra ID, see `Sharing HTTP Sessions Between Nodes <https://fess.codelibs.org/stable/config/session-store.html>`__ and the reference page of each SSO method.
+Passkey login for local users is also an Experimental feature and is disabled by default.
 
 What to Read Next
 =================

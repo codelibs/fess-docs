@@ -19,7 +19,7 @@ If the configuration is wrong, however, you end up with situations like these:
 For each tool, this article shows a minimal configuration that works as written, and explains how each setting avoids the pitfalls above.
 The steps common to all data stores, such as installing plugins, writing the handler name, parameters and script, and creating jobs, are covered in :doc:`datastore-basics`.
 Read that article first before continuing.
-The settings in this article match Fess 15.9 and version 15.9.0 of each plugin.
+The settings in this article match Fess 15.10 and version 15.10.0 of each plugin.
 
 What We Will Build
 ==================
@@ -50,7 +50,7 @@ If you run Fess on Docker, you can install all of the plugins at startup by list
 .. code-block:: yaml
 
     environment:
-      - FESS_PLUGINS=fess-ds-git:15.9.0 fess-ds-atlassian:15.9.0 fess-ds-slack:15.9.0
+      - FESS_PLUGINS=fess-ds-git:15.10.0 fess-ds-atlassian:15.10.0 fess-ds-slack:15.10.0
 
 If you install them from the admin console or with ``fess-setup``, restart Fess after installation.
 
@@ -108,7 +108,7 @@ In [Crawler] > [Data Store] > [Create New], select ``GitDataStore`` as the "Hand
 
 Each line means the following:
 
-- ``base_url``: the script's ``url`` is ``base_url`` concatenated as is with the path within the repository. If you omit it, ``url`` becomes an empty string, and all files get the same document ID and overwrite each other. End it with ``/``, and make the branch name match the branch being crawled (by default the remote's default branch; to change it, use ``commit_id``).
+- ``base_url``: the script's ``url`` is ``base_url`` concatenated with the path within the repository (``%``, ``#`` and ``?`` in the path are percent-encoded). If you omit it, ``url`` becomes an empty string, and all files get the same document ID and overwrite each other. End it with ``/``, and make the branch name match the branch being crawled (by default the remote's default branch; to change it, use ``commit_id``).
 - ``username`` / ``password``: used for authentication only when both are specified. Do not embed the token in ``uri``; write it in ``password`` (``password`` is encrypted when saved, but ``uri`` is not).
 - ``include_pattern``: a regular expression that must match the entire path within the repository (e.g. ``docs/setup.md``). It is not a URL.
 - ``title=path``: with ``name``, which is only the file name, files with the same name such as ``README.md`` cannot be told apart in the search results, so the path is used instead.
@@ -364,4 +364,4 @@ References
 - `Slack Connector <https://fess.codelibs.org/stable/config/datastore/ds-slack.html>`__
 - `Data Store Crawling <https://fess.codelibs.org/stable/admin/dataconfig-guide.html>`__
 - `General Settings <https://fess.codelibs.org/stable/admin/general-guide.html>`__
-- `fess-ds-slack 15.9.0 README (scopes and permission sync) <https://github.com/codelibs/fess-ds-slack/blob/fess-ds-slack-15.9.0/README.md>`__
+- `fess-ds-slack 15.10.0 README (scopes and permission sync) <https://github.com/codelibs/fess-ds-slack/blob/fess-ds-slack-15.10.0/README.md>`__

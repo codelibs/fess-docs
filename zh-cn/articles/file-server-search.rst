@@ -11,7 +11,7 @@ NAS 自带的全文搜索功能也无法跨设备使用。
 
 解决这一问题的方法之一，是搭建一台专门面向文件服务器的全文搜索服务器。
 本页总结了在使用开源全文搜索服务器 Fess 搜索文件服务器时，导入前需要确认的要点。
-内容基于 Fess 15.9。
+内容基于 Fess 15.10。
 
 目标读者
 ========
@@ -54,7 +54,7 @@ Fess 的文件爬取支持以下协议。
      - ``gcs://bucket-name/prefix/``
      - Google Cloud Storage（需要 ``fess-storage-gcs`` 插件）
 
-Fess 本体处理的协议由配置项 ``crawler.file.protocols`` 决定，15.9 的默认值为 ``file,smb,smb1,ftp``。
+Fess 本体处理的协议由配置项 ``crawler.file.protocols`` 决定，15.10 的默认值为 ``file,smb,smb1,ftp``。
 ``s3`` 和 ``gcs`` 在 15.9 中已从本体拆分为插件。
 Docker 镜像中已包含这两个插件，但对于通过 ZIP 或 RPM/DEB 安装的 Fess，需要在 [系统] > [插件] 中安装，并重启 Fess 后才能使用。
 
@@ -174,7 +174,7 @@ Fess 利用 Apache Tika 从文件内容中提取文本。
 完整列表请参阅 `搜索对象文件 <https://fess.codelibs.org/zh-cn/supported-files.html>`__。
 
 图片 PDF 或扫描文档这类不含文本的文件，直接是无法搜索正文的。
-在 Fess 15.9 中可以启用基于 Tesseract 的 OCR，从图片文件、Office 文档中嵌入的图片以及不含文本的 PDF 中识别文字。
+在 Fess 15.10 中可以启用基于 Tesseract 的 OCR，从图片文件、Office 文档中嵌入的图片以及不含文本的 PDF 中识别文字。
 OCR 默认处于禁用状态。
 在运行爬虫的主机上安装 ``tesseract``，并设置 ``crawler.document.ocr.enabled=true``。
 只有部分页面是扫描图片的 PDF 不在处理范围内。

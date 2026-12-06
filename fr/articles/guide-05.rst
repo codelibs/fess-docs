@@ -9,7 +9,7 @@ Une fois que les documents internes peuvent tous être recherchés depuis un seu
 Il ne faut pas que les documents d'évaluation des ressources humaines apparaissent dans les résultats de recherche de tous les employés, et à l'inverse, il ne faut pas non plus que les règlements destinés à toute l'entreprise ne soient visibles que par quelques personnes.
 
 Dans Fess, les valeurs saisies dans le champ « Autorisations » d'une configuration d'exploration sont enregistrées avec chaque document, puis comparées, à chaque recherche, aux droits de l'utilisateur connecté.
-Dans cet article, nous configurons dans Fess 15.9 une visibilité par service, puis nous vérifions quels documents chaque utilisateur peut voir.
+Dans cet article, nous configurons dans Fess 15.10 une visibilité par service, puis nous vérifions quels documents chaque utilisateur peut voir.
 
 En suivant les étapes de cet article, vous saurez :
 
@@ -66,7 +66,7 @@ Rôles ou groupes ?
 Les rôles et les groupes sont comparés exactement de la même manière.
 La différence tient à l'origine des valeurs.
 Dans la gestion des utilisateurs de Fess, vous pouvez attribuer à chaque utilisateur à la fois des rôles et des groupes.
-Avec l'intégration LDAP (Active Directory), les groupes auxquels appartient l'utilisateur (``memberOf``) deviennent ``{group}nom_groupe`` (seules les entrées dont le DN contient ``ou=Role`` deviennent ``{role}``).
+Avec l'intégration LDAP (Active Directory), les groupes auxquels appartient l'utilisateur (``memberOf``) deviennent ``{group}nom_groupe`` (seules les entrées dont le DN comporte un composant ``ou`` valant exactement ``Role`` ou ``Roles``, sans distinction de casse, deviennent ``{role}``).
 
 Dans cet article, toutes les unités organisationnelles, comme les services ou l'ensemble des employés, sont représentées par des groupes, afin que les mêmes valeurs d'autorisation fonctionnent aussi bien pour les utilisateurs de Fess que pour Active Directory.
 

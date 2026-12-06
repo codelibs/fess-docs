@@ -8,7 +8,7 @@ Introducción
 Mostrar documentos relacionados en la ficha de cliente del CRM, presentar primero preguntas frecuentes similares en la pantalla de registro de consultas o hacer que también se puedan buscar los informes que genera su propio sistema.
 Este tipo de necesidades se cubren llamando a la API de búsqueda de Fess (``/api/v2``) desde el servidor del sistema de negocio.
 
-En este artículo, con Fess 15.9, avanzaremos por los siguientes pasos.
+En este artículo, con Fess 15.10, avanzaremos por los siguientes pasos.
 
 - Llamar con curl a las API de búsqueda, etiquetas, sugerencias y palabras populares, y comprobar la forma de las respuestas
 - Crear un token de acceso y controlar con los roles del token qué documentos se devuelven
@@ -34,7 +34,7 @@ Los motivos se explican en "Crear un token de acceso".
 Visión general de la API
 ========================
 
-Las API de búsqueda que ofrece el propio Fess 15.9 se encuentran bajo ``/api/v2``.
+Las API de búsqueda que ofrece el propio Fess 15.10 se encuentran bajo ``/api/v2``.
 Las que usamos en este artículo son las siguientes.
 
 .. list-table::
@@ -61,7 +61,7 @@ Las claves JSON están en ``snake_case``.
 
 .. note::
 
-   El propio Fess 15.9 no ofrece ``/api/v1``.
+   El propio Fess 15.10 no ofrece ``/api/v1``.
    Para que sigan funcionando los clientes existentes que llaman a ``/api/v1``, necesita el plugin ``fess-webapp-v1-api`` (no se incluye en la imagen de Docker).
    Use ``/api/v2`` en cualquier integración nueva.
 
@@ -147,7 +147,7 @@ Procedimiento
 3. En "Permisos", escriba los roles de los documentos que este token puede mostrar, uno por línea. Los formatos son ``{role}nombre_rol``, ``{group}nombre_grupo`` y ``{user}nombre_usuario``.
 4. Introduzca "Caduca" con el formato ``2027-03-31T23:59:59``. Si lo deja en blanco, el token no caduca.
 5. Deje "Nombre del parámetro" en blanco.
-6. Haga clic en [Crear]. De vuelta en la lista, haga clic en el nombre y anote el valor que aparece en "Token" en la pantalla de detalles (60 caracteres alfanuméricos).
+6. Haga clic en [Crear]. De vuelta en la lista, haga clic en el nombre. El campo "Token" de la pantalla de detalles se muestra oculto, así que anote el valor (60 caracteres alfanuméricos) con el botón de copiar (o el de mostrar).
 
 Si configura "Nombre del parámetro", quien llama puede añadir permisos mediante ese parámetro de solicitud.
 No lo use salvo que controle por completo a quienes llaman.
@@ -305,7 +305,7 @@ Una creación devuelve ``CREATED`` y la actualización de un documento existente
 .. code-block:: json
 
     {
-      "version": "15.9",
+      "version": "15.10",
       "status": 0,
       "items": [
         { "result": "CREATED", "id": "9c1e47b2...e04b" }

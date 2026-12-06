@@ -14,7 +14,7 @@
 
 安装插件、处理程序名称·参数·脚本的写法、创建作业等数据存储通用的步骤，汇总在 :doc:`datastore-basics` 中。
 请先阅读该文再继续。
-文中的设置值以 Fess 15.9 和各插件的 15.9.0 版为准。
+文中的设置值以 Fess 15.10 和各插件的 15.10.0 版为准。
 
 本文搭建的配置
 ==============
@@ -45,7 +45,7 @@
 .. code-block:: yaml
 
     environment:
-      - FESS_PLUGINS=fess-ds-gsuite:15.9.0 fess-ds-microsoft365:15.9.0 fess-ds-box:15.9.0
+      - FESS_PLUGINS=fess-ds-gsuite:15.10.0 fess-ds-microsoft365:15.10.0 fess-ds-box:15.10.0
 
 如果通过管理界面或 ``fess-setup`` 安装，安装后需要重启 Fess（\ ``FESS_PLUGINS`` 在 Fess 启动前进行安装，因此不需要重启）。
 
@@ -99,7 +99,7 @@ Google Drive：导入共享云端硬盘
 Google 端的准备
 ---------------
 
-15.9 的 ``fess-ds-gsuite`` 默认以 ``crawl_target=shared_drives`` 运行。
+15.10 的 ``fess-ds-gsuite`` 默认以 ``crawl_target=shared_drives`` 运行。
 这种方式通过模拟网域管理员，读取网域内所有的共享云端硬盘。
 
 1. 在 Google Cloud 控制台中创建项目，并启用 Google Drive API
@@ -309,7 +309,7 @@ Box 的组以组 ID 的形式成为角色，因此与 Fess 端的组名并不能
 ----------------
 
 - Entra ID 的客户端密码有创建时设定的有效期。过期后会出现认证错误而无法导入，因此请在到期前创建新的密码，并替换参数中的 ``client_secret``。
-- Google 的访问令牌由插件使用的库自动更新。在 15.9 中，\ ``refresh_token_interval`` 会被忽略，并在日志中输出警告。
+- Google 的访问令牌由插件使用的库自动更新。在 15.10 中，\ ``refresh_token_interval`` 会被忽略，并在日志中输出警告。
 - Box 的访问令牌每隔 ``refresh_token_interval``\ （默认 3540 秒）自动更新。
 
 无法全部导入时
@@ -350,5 +350,5 @@ Box 的组以组 ID 的形式成为角色，因此与 Fess 端的组名并不能
 - `Microsoft 365 连接器 <https://fess.codelibs.org/zh-cn/stable/config/datastore/ds-microsoft365.html>`__
 - `Box 连接器 <https://fess.codelibs.org/zh-cn/stable/config/datastore/ds-box.html>`__
 - `数据存储配置 <https://fess.codelibs.org/zh-cn/stable/admin/dataconfig-guide.html>`__
-- `fess-ds-microsoft365 15.9.0 README（Graph 权限一览） <https://github.com/codelibs/fess-ds-microsoft365/blob/fess-ds-microsoft365-15.9.0/README.md>`__
-- `fess-ds-box 15.9.0 README（file.roles 和 root_folder_id） <https://github.com/codelibs/fess-ds-box/blob/fess-ds-box-15.9.0/README.md>`__
+- `fess-ds-microsoft365 15.10.0 README（Graph 权限一览） <https://github.com/codelibs/fess-ds-microsoft365/blob/fess-ds-microsoft365-15.10.0/README.md>`__
+- `fess-ds-box 15.10.0 README（file.roles 和 root_folder_id） <https://github.com/codelibs/fess-ds-box/blob/fess-ds-box-15.10.0/README.md>`__

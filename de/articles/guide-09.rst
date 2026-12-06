@@ -9,7 +9,7 @@ Wenn japanische Besprechungsprotokolle, englische technische Spezifikationen und
 
 Fess kann Dokumente in jeder Sprache ohne besondere Konfiguration durchsuchen.
 Wenn Sie jedoch Wörterbucheinträge hinzufügen, ohne zu wissen, wo welche Sprachanalyse greift, ändern sich die Ergebnisse nicht.
-Dieser Artikel erklärt anhand der tatsächlichen Werte in den Konfigurationsdateien, wie Fess 15.9 mehrsprachige Dokumente indexiert und durchsucht.
+Dieser Artikel erklärt anhand der tatsächlichen Werte in den Konfigurationsdateien, wie Fess 15.10 mehrsprachige Dokumente indexiert und durchsucht.
 Darauf aufbauend können Sie anschließend Folgendes tun:
 
 - Die für jedes Dokument erkannte Sprache prüfen und die Suche mit ``lang:`` auf eine Sprache eingrenzen
@@ -47,6 +47,10 @@ Definiert ist dies in den mit Fess ausgelieferten Dateien ``fess_indices/fess.js
    * - ``content_zh-tw``, ``title_zh-tw`` usw.
      - ``traditional_chinese_analyzer``
      - Wandelt traditionelle in vereinfachte Schriftzeichen um und zerlegt den Text dann mit demselben Tokenizer wie bei vereinfachtem Chinesisch
+
+Die sprachspezifische Analyse für vereinfachtes und traditionelles Chinesisch (sowie für Koreanisch) benötigt außerdem das offizielle OpenSearch-Plugin ``analysis-smartcn`` (für Koreanisch ``analysis-nori``).
+``ghcr.io/codelibs/fess-opensearch:3.10.1`` enthält sie. Bei einem aus dem ZIP-, RPM- oder DEB-Paket installierten OpenSearch fügen Sie sie mit Befehlen wie ``bin/opensearch-plugin install analysis-smartcn`` hinzu.
+Ohne sie liefert die sprachspezifische Analyse für Chinesisch und Koreanisch keine Terme.
 
 Die gemeinsamen Felder hat jedes Dokument.
 Sprachspezifische Felder werden nur angelegt, wenn die Sprache des Dokuments bestimmt wurde.

@@ -6,7 +6,8 @@
 ========
 
 사용자가 "월급 받는 통장을 바꾸고 싶다"로 검색해도 사내 규정의 표현이 "급여 계좌 변경 절차"라면 키워드 검색으로는 찾을 수 없습니다.
-Fess 15.9에는 본문을 의미 벡터로 변환하여 검색하는 "시맨틱 검색"이 본체에 내장되어 있어 플러그인 없이 사용할 수 있습니다(임베딩 모델의 연결 대상에 따라서는 플러그인을 추가합니다).
+Fess 15.10에는 본문을 의미 벡터로 변환하여 검색하는 "시맨틱 검색"이 본체에 내장되어 있어 플러그인 없이 사용할 수 있습니다(임베딩 모델의 연결 대상에 따라서는 플러그인을 추가합니다).
+시맨틱 검색은 Experimental 기능으로, 앞으로 호환되지 않는 변경이나 삭제가 이루어질 수 있습니다(`Experimental(실험적) 기능 <https://fess.codelibs.org/ko/stable/config/experimental-features.html>`__).
 
 이 글의 절차를 따라 하면 다음을 할 수 있게 됩니다.
 
@@ -34,7 +35,7 @@ Fess의 시맨틱 검색은 키워드 검색(BM25)을 대체하는 것이 아닙
    * - 문장으로 질문한다("새 PC를 신청하려면")
      - 바꿔 말하는 조합이 적어서 동의어 사전에 모두 등록할 수 있다
    * - 한국어로 검색해서 영어 문서를 찾고 싶다(다국어 지원 임베딩 모델이 필요)
-     - 구문 지정이나 와일드카드 등의 검색 구문을 사용한다(이 경우에는 벡터 검색 자체가 실행되지 않습니다)
+     - 구문 지정이나 제외 등의 검색 구문을 사용한다(이 경우에는 벡터 검색 자체가 실행되지 않습니다)
 
 바꿔 말하는 조합이 한정되어 있다면 동의어 사전을 먼저 시도하는 편이 간편합니다.
 검색 로그의 제로 히트 검색어로부터 동의어를 등록하는 절차는 :doc:`guide-08`\ 을 참조하십시오.
@@ -54,7 +55,7 @@ Fess 내부의 처리 흐름
 
 **k-NN 플러그인이 포함된 OpenSearch**
 
-Fess 15.9가 만드는 검색 인덱스에는 시맨틱 검색 사용 여부와 관계없이 ``knn_vector`` 타입의 필드가 포함됩니다.
+Fess 15.10이 만드는 검색 인덱스에는 시맨틱 검색 사용 여부와 관계없이 ``knn_vector`` 타입의 필드가 포함됩니다.
 Docker의 ``ghcr.io/codelibs/fess-opensearch`` 이미지와 표준 배포판 OpenSearch에는 k-NN 플러그인이 포함되어 있습니다.
 k-NN 플러그인을 포함하지 않는 minimal 배포판에서는 인덱스를 만들 수 없어 Fess가 기동하지 않습니다.
 
@@ -85,25 +86,25 @@ k-NN 플러그인을 포함하지 않는 minimal 배포판에서는 인덱스를
      - 플러그인 ``fess-llm-bedrock``
      - Amazon Bedrock의 임베딩 모델을 사용합니다
 
-플러그인은 Fess와 같은 마이너 버전(15.9.x)을 설치하고, 설치 후 Fess를 재시작합니다.
+플러그인은 Fess와 같은 마이너 버전(15.10.x)을 설치하고, 설치 후 Fess를 재시작합니다.
 OpenAI·Gemini·Bedrock은 종량 과금이므로 첫 작업 실행 시 기존 전체 문서분의 이용 요금이 한꺼번에 발생합니다.
 
 가장 빠른 방법: docker-semanticsearch로 시험해 보기
 ===================================================
 
-docker-semanticsearch 저장소는 시맨틱 검색이 설정된 Fess 15.9를 Docker Compose로 기동합니다.
+docker-semanticsearch 저장소는 시맨틱 검색이 설정된 Fess 15.10을 Docker Compose로 기동합니다.
 OpenSearch의 ML Commons에 다국어 임베딩 모델(``paraphrase-multilingual-MiniLM-L12-v2``, 384차원)을 자동으로 배포하고, 인덱서 작업의 활성화까지 마칩니다.
 
 ::
 
-    $ git clone --branch v15.9.0 https://github.com/codelibs/docker-semanticsearch.git
+    $ git clone --branch v15.10.0 https://github.com/codelibs/docker-semanticsearch.git
     $ cd docker-semanticsearch
-    $ FESS_THEMES_REF=15.9.x bash ./bin/setup.sh
+    $ bash ./bin/setup.sh
     $ docker compose up -d
     $ docker compose logs -f init-semantic init-fess-chunk
 
 ``setup.sh``\ 는 검색 화면의 테마 ``semanticlens``\ 를 ``fess-themes`` 저장소에서 가져옵니다.
-``v15.9.0``\ 의 기본 가져오기 대상인 ``main``\ 에 있는 테마는 Fess 15.10 이후용(``minFessVersion: 15.10``)이므로, 15.9용 테마가 있는 ``15.9.x`` 브랜치를 ``FESS_THEMES_REF``\ 로 지정하고 있습니다.
+``FESS_THEMES_REF``\ 의 기본값은 ``15.10.x``\ 이며, 테마는 ``fess-themes``\ 의 Fess 15.10용 브랜치 ``15.10.x``\ 에서 가져옵니다.
 
 처음에는 모델(약 490MB) 다운로드에 몇 분이 걸립니다.
 ``docker compose ps -a``\ 에서 ``fess01``\ 이 healthy가 되고 ``init-semantic``\ 과 ``init-fess-chunk``\ 가 ``Exited (0)``\ 이 되면 준비가 끝난 것입니다.
@@ -131,8 +132,8 @@ OpenSearch의 ML Commons에 다국어 임베딩 모델(``paraphrase-multilingual
 절차 1: 플러그인 설치하기
 -------------------------
 
-[시스템] > [플러그인] > [설치]에서 ``fess-llm-ollama``\ 의 15.9.x를 선택하여 설치하고 Fess를 재시작합니다.
-Docker의 경우에는 ``compose.yaml``\ 의 ``fess01``\ 에 ``FESS_PLUGINS=fess-llm-ollama:15.9.0``\ 을 지정합니다.
+[시스템] > [플러그인] > [설치]에서 ``fess-llm-ollama``\ 의 15.10.x를 선택하여 설치하고 Fess를 재시작합니다.
+Docker의 경우에는 ``compose.yaml``\ 의 ``fess01``\ 에 ``FESS_PLUGINS=fess-llm-ollama:15.10.0``\ 을 지정합니다.
 
 절차 2: 임베딩 모델 준비하기
 ----------------------------
@@ -276,7 +277,7 @@ Fess가 Docker에서 동작하는 경우 ``localhost``\ 는 컨테이너 자신�
 **이전 플러그인 시절의 rank.fusion.searchers가 남아 있다**
 
 15.7 이전의 ``fess-webapp-semantic-search`` 플러그인에서는 ``-Drank.fusion.searchers=default,semantic``\ 을 지정했습니다.
-15.9의 서처 이름은 ``semantic_chunk``\ 이므로, 이 설정이 남아 있으면 시맨틱 검색이 실행되지 않고 키워드 검색 결과만 반환됩니다.
+15.10의 서처 이름은 ``semantic_chunk``\ 이므로, 이 설정이 남아 있으면 시맨틱 검색이 실행되지 않고 키워드 검색 결과만 반환됩니다.
 기동 시 ``rank.fusion.searchers allows 'semantic' but not 'semantic_chunk'``\ 라는 WARN 로그가 출력됩니다.
 JVM 옵션과 [시스템] > [일반]의 "시스템 속성" 항목을 모두 확인하여 이 설정을 삭제하십시오(지정하지 않으면 모든 서처가 사용됩니다).
 이전 플러그인에서 마이그레이션하는 절차는 `시맨틱 검색 <https://fess.codelibs.org/ko/stable/config/search-semantic.html>`__\ 의 "15.7 이전 버전에서 업그레이드하는 경우의 마이그레이션"을 참조하십시오.
@@ -285,10 +286,13 @@ JVM 옵션과 [시스템] > [일반]의 "시스템 속성" 항목을 모두 확�
 
 다음 쿼리는 키워드 검색만으로 처리됩니다.
 
-- 구문(``"..."``), 와일드카드, 퍼지 검색, 범위 지정
-- 반각 ``?``\ 로 끝나는 문장("…이란?"). 일본어나 중국어에서 쓰는 전각 "？"는 대상이 아닙니다
+- 구문(``"..."``), 범위 지정
+- ``?``\ 나 ``*``\ 만으로 이루어진 단어(앞 단어와 공백으로 구분한 ``?`` 등)
 - 제외(``-단어``, ``NOT 단어``)나 부스트(``단어^2``)
 - 정렬을 지정한 검색
+
+와일드카드, 전방 일치, 퍼지 검색 단어는 문자나 숫자를 포함하면 입력한 그대로 벡터화됩니다.
+"…이란?"처럼 반각 ``?``\ 로 끝나는 문장에서도 벡터 검색은 실행됩니다.
 
 ``label:``\ 이나 ``site:``, 패싯으로 좁히는 것은 벡터 검색에도 필터로 적용되므로 문제없습니다.
 
@@ -312,7 +316,7 @@ JVM 옵션과 [시스템] > [일반]의 "시스템 속성" 항목을 모두 확�
 
 **2페이지 이후 후반에서 결과의 경향이 바뀐다**
 
-Fess 쪽에서 융합하는 기본 구성에서는 각 서처의 상위 200건(``rank.fusion.window_size``)까지만 융합되고, 101건째 이후는 키워드 검색만의 결과가 됩니다.
+Fess 쪽에서 융합하는 기본 구성에서는 융합한 순서로 정렬되는 것은 앞의 100건(``rank.fusion.window_size``\ (기본값 200)의 절반)까지이며, 101건째 이후는 키워드 검색의 순서가 됩니다.
 히트 건수도 벡터 검색만 찾은 문서만큼 늘어납니다.
 융합의 구조와 조정 항목(``rank.fusion.rank_constant``, OpenSearch 쪽에서의 융합)은 `하이브리드 검색과 Rank Fusion <https://fess.codelibs.org/ko/stable/config/rank-fusion.html>`__\ 을 참조하십시오.
 

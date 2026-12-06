@@ -9,7 +9,7 @@ As the number of documents and users grows, problems start to appear: "the crawl
 Adding servers straight away does not necessarily solve them.
 Fess runs as several JVM processes, and it is often just one of them that runs short.
 
-This article targets Fess 15.9 and explains how to scale in the following order.
+This article targets Fess 15.10 and explains how to scale in the following order.
 
 1. Find out which process is short of what
 2. Tune memory and crawl parallelism on a single server
@@ -226,11 +226,12 @@ What OpenSearch Needs
 
 The OpenSearch that Fess uses needs the following two things.
 
-- The four plugins for Fess (``opensearch-analysis-fess``, ``opensearch-analysis-extension``, ``opensearch-minhash``, ``opensearch-configsync``). Their versions must match OpenSearch (Fess 15.9 uses OpenSearch 3.9.0)
+- The four plugins for Fess (``opensearch-analysis-fess``, ``opensearch-analysis-extension``, ``opensearch-minhash``, ``opensearch-configsync``). Their versions must match OpenSearch (Fess 15.10 uses OpenSearch 3.10.1)
 - ``configsync.config_path`` in ``opensearch.yml``. Specify, as an absolute path, a directory for dictionary files under the OpenSearch configuration directory
 
 The installation commands are in `Linux Installation (Detailed Procedure) <https://fess.codelibs.org/stable/install/install-linux.html>`__.
 docker-fess's ``ghcr.io/codelibs/fess-opensearch`` image includes all of these from the start.
+If you use the language-specific analysis of Korean or Chinese, also install the official OpenSearch plugins ``analysis-nori`` and ``analysis-smartcn`` (this image includes both from 3.10.1, but ``bin/fess-setup install opensearch`` does not install them).
 
 When OpenSearch is placed on a separate server, port 9200 is exposed to the network.
 Do not use it in production with the security plugin disabled.
@@ -250,7 +251,7 @@ If it is not set, Fess cannot create its indexes and does not start.
 
 Set them in ``/etc/sysconfig/fess`` for the RPM package, ``/etc/default/fess`` for the DEB package, and ``bin/fess.in.sh`` for the ZIP package.
 With Docker, do not use ``compose-opensearch3.yaml``; specify them in ``environment`` of ``fess01`` in ``compose.yaml``.
-In v15.9.0, ``fess01`` in ``compose.yaml`` has a ``depends_on`` that waits for ``search01``, so a setup that does not define ``search01`` fails to start with the error ``service "fess01" depends on undefined service "search01"``.
+In v15.10.0, ``fess01`` in ``compose.yaml`` has a ``depends_on`` that waits for ``search01``, so a setup that does not define ``search01`` fails to start with the error ``service "fess01" depends on undefined service "search01"``.
 Delete the three lines from ``depends_on`` through ``condition: service_healthy``.
 
 .. code-block:: yaml
@@ -384,9 +385,9 @@ If the servers are behind a load balancer, prepare a route that reaches the craw
 Load Balancer Settings
 ----------------------
 
-In Fess 15.9, login sessions are stored in the memory of each Fess.
-When a load balancer distributes the search page or admin console used with login, enable sticky sessions so that the same user keeps being sent to the same server.
-Storing sessions in OpenSearch to share them across servers is available from 15.10 onward.
+By default, Fess login sessions are stored in the memory of each Fess.
+When a load balancer distributes the search page or admin console used with login, either enable sticky sessions so that the same user keeps being sent to the same server, or set the environment variable ``FESS_SESSION_STORE=opensearch`` on all servers to share sessions in OpenSearch (the ``fess_config.session`` index).
+Sharing is an Experimental feature. For its limitations, such as the behavior on failures, see `Sharing HTTP Sessions Between Nodes <https://fess.codelibs.org/stable/config/session-store.html>`__; for the points to note when using SSO, see :doc:`guide-15`.
 
 You can use ``/api/v2/health`` for the load balancer's health check.
 It returns 503 when the OpenSearch cluster is ``RED`` and when it cannot connect to OpenSearch.

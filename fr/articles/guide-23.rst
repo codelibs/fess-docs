@@ -9,7 +9,7 @@ Lorsque l'essai de Fess est concluant et que l'on décide de l'étendre à toute
 Certains réglages coûtent cher à reprendre s'ils sont repoussés à une étape ultérieure.
 Par exemple, changer la clé de chiffrement après avoir enregistré des identifiants rend les valeurs stockées impossibles à déchiffrer, et modifier après coup les autorisations des documents impose une nouvelle exploration.
 
-Cet article présente, étape par étape, l'ordre de déploiement de Fess 15.9 dans toute l'entreprise.
+Cet article présente, étape par étape, l'ordre de déploiement de Fess 15.10 dans toute l'entreprise.
 Pour chaque étape, il indique ce qu'il faut configurer, ce qu'il faut vérifier et les indicateurs qui permettent de décider si l'on peut passer à l'étape suivante.
 Comme indicateurs, nous utilisons les rapports d'analyse de [Informations système] > [Journal de recherche] dans la console d'administration.
 Les procédures propres à chaque fonctionnalité ne sont pas détaillées ici ; nous renvoyons aux articles qui les traitent.
@@ -22,7 +22,7 @@ Les composants concernés par un déploiement à l'échelle de l'entreprise, et 
 - Fess lui-même : fournit la page de recherche, la console d'administration, l'API et le planificateur. Vue d'ensemble dans :doc:`guide-01`, mémoire et montée en charge dans :doc:`guide-14`
 - OpenSearch : stocke non seulement l'index des documents, mais aussi les configurations d'exploration, les utilisateurs, les journaux des tâches et les journaux de recherche. Séparation et mise en cluster dans :doc:`guide-14`, instantanés dans :doc:`guide-10`
 - Processus enfants comme le robot d'exploration : l'exploration, la génération des suggestions, la génération des vignettes et le traitement des fragments s'exécutent, pour chaque tâche, dans une JVM distincte de celle de Fess. Réglages du tas dans :doc:`guide-14`
-- Plugins : magasins de données (``fess-ds-*``), SSO (``fess-sso-*``), LLM et embeddings (``fess-llm-*``), MCP et recherche multimodale (``fess-webapp-*``), etc. Installez la même version mineure que Fess (15.9.x) et redémarrez Fess après chaque installation ou suppression. Pour en écrire un : :doc:`guide-17`
+- Plugins : magasins de données (``fess-ds-*``), SSO (``fess-sso-*``), LLM et embeddings (``fess-llm-*``), MCP et recherche multimodale (``fess-webapp-*``), etc. Installez la même version mineure que Fess (15.10.x) et redémarrez Fess après chaque installation ou suppression. Pour en écrire un : :doc:`guide-17`
 - LLM et modèles d'embedding (facultatif) : services externes, ou serveurs comme Ollama, utilisés par le mode de recherche IA et la recherche sémantique. Configuration dans :doc:`guide-18` et :doc:`guide-19`
 
 Ce qui n'est pas stocké dans OpenSearch se gère séparément sur chaque serveur Fess.
@@ -72,7 +72,7 @@ L'objectif de cette étape est de recueillir, sous forme de journaux de recherch
 
 **À configurer**
 
-- En suivant :doc:`guide-02`, démarrez Fess avec les fichiers Compose du tag ``v15.9.0`` de docker-fess, et changez le mot de passe lors de la première connexion
+- En suivant :doc:`guide-02`, démarrez Fess avec les fichiers Compose du tag ``v15.10.0`` de docker-fess, et changez le mot de passe lors de la première connexion
 - Créez une configuration d'exploration limitée à un seul site ou à un seul dossier
 - Vérifiez que « Journal de recherche » et « Journal utilisateur » sont activés dans [Système] > [Général] (tous deux le sont par défaut). Si « Journal utilisateur » est désactivé, le nombre d'utilisateurs n'est pas comptabilisé
 
@@ -125,8 +125,8 @@ Dans le journal de recherche, relevez les valeurs de référence de l'utilisatio
 
 Faites se connecter les utilisateurs via le fournisseur d'identité (IdP) de l'entreprise, et adaptez les résultats de recherche selon les groupes de l'IdP.
 
-Le SSO désigne ici les quatre méthodes fournies sous forme de plugins dans Fess 15.9.
-Entra ID utilise ``fess-sso-entraid``, OpenID Connect ``fess-sso-oidc`` (« SSO Type » vaut ``oic``), SAML ``fess-sso-saml`` et SPNEGO ``fess-sso-spnego``.
+Le SSO désigne ici les quatre méthodes fournies sous forme de plugins dans Fess 15.10.
+Entra ID utilise ``fess-sso-entraid``, OpenID Connect ``fess-sso-oidc`` (« Type de SSO » vaut ``oic``), SAML ``fess-sso-saml`` et SPNEGO ``fess-sso-spnego``.
 Les images Docker contiennent les quatre, mais pas les images ``-slim``.
 Avec les paquets ZIP, RPM et DEB, installez-les depuis [Système] > [Plugin] ou avec ``bin/fess-setup``.
 
@@ -136,7 +136,7 @@ SPNEGO s'appuie sur ces paramètres LDAP pour récupérer les groupes.
 
 **À configurer**
 
-- Installez le plugin, redémarrez Fess, puis renseignez « SSO Type » et les informations de l'IdP dans [Général]. L'URL de retour à enregistrer auprès de l'IdP est ``https://<hôte Fess>/sso/`` (:doc:`guide-15`)
+- Installez le plugin, redémarrez Fess, puis renseignez « Type de SSO » et les informations de l'IdP dans [Général]. L'URL de retour à enregistrer auprès de l'IdP est ``https://<hôte Fess>/sso/`` (:doc:`guide-15`)
 - Si Fess est placé derrière un proxy inverse qui termine TLS, indiquez à Fess le schéma et le port externes (:doc:`guide-15`)
 - Si les utilisateurs non connectés ne doivent pas pouvoir chercher, activez « Connexion requise » dans [Général]
 
@@ -148,7 +148,7 @@ SPNEGO s'appuie sur ces paramètres LDAP pour récupérer les groupes.
 **À vérifier**
 
 - En ouvrant ``/sso/``, on peut se connecter via l'IdP, et les documents visibles par chaque service changent conformément à la conception de l'étape 2 (:doc:`guide-15`)
-- Si Fess tourne sur plusieurs serveurs, les sessions persistantes (sticky sessions) sont activées sur le répartiteur de charge. En 15.9, les sessions de connexion sont conservées dans la mémoire de chaque Fess
+- Si Fess tourne sur plusieurs serveurs, les sessions persistantes (sticky sessions) sont activées sur le répartiteur de charge. Par défaut, les sessions de connexion sont conservées dans la mémoire de chaque Fess (la fonction qui les enregistre et les partage dans OpenSearch avec ``FESS_SESSION_STORE=opensearch`` est expérimentale)
 
 **Passer à la suite lorsque**
 
@@ -239,8 +239,8 @@ Faites aussi en sorte de pouvoir reconstruire le même environnement.
 - Dans l'onglet [Performances] de [Journal de recherche], la médiane, le p95 et le p99 du temps de réponse sont plus bas qu'avant la montée en charge, ou n'ont pas augmenté malgré la hausse du nombre d'utilisateurs
 - Recherchez les termes listés dans « Requêtes les plus lentes » pour distinguer si seuls certains termes sont lents ou si tout est lent
 
-Notez que la possibilité d'enregistrer les sessions de connexion dans OpenSearch et de les partager entre plusieurs serveurs est disponible à partir de 15.10.
-En 15.9, fonctionnez avec les sessions persistantes mentionnées plus haut.
+Notez que, les sessions de connexion étant par défaut enregistrées dans la mémoire de chaque Fess, fonctionnez avec les sessions persistantes mentionnées plus haut.
+Si vous définissez sur tous les serveurs la variable d'environnement ``FESS_SESSION_STORE=opensearch``, vous pouvez enregistrer les sessions dans OpenSearch et les partager (expérimental ; `Partager les sessions HTTP entre les nœuds <https://fess.codelibs.org/fr/stable/config/session-store.html>`__).
 
 Étape 7 : fonctions d'IA
 ========================

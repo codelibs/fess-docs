@@ -20,12 +20,11 @@ Los pasos de configuración de cada función se tratan en los artículos corresp
 Versión cubierta por esta guía práctica
 =======================================
 
-Todos los artículos de esta guía práctica se basan en Fess 15.9.
-Los nombres de los campos de la interfaz, las claves de configuración y los valores predeterminados se han comprobado en la versión 15.9.
-Cuando un artículo presenta una función que solo está disponible a partir de la versión 15.10, lo indica de forma explícita.
+Todos los artículos de esta guía práctica se basan en Fess 15.10.
+Los nombres de los campos de la interfaz, las claves de configuración y los valores predeterminados son los de la versión 15.10.
 
 Los enlaces a la documentación de referencia empiezan por ``https://fess.codelibs.org/es/stable/`` y apuntan a la documentación de la versión estable actual.
-Si utiliza otra versión, sustituya ``stable`` en la URL por el número de versión (por ejemplo, ``15.9``) y compruebe los nombres de los campos y los valores predeterminados en esa página.
+Si utiliza otra versión, sustituya ``stable`` en la URL por el número de versión (por ejemplo, ``15.10``) y compruebe los nombres de los campos y los valores predeterminados en esa página.
 
 ¿Qué es Fess?
 =============
@@ -34,9 +33,9 @@ Fess es un servidor de búsqueda de texto completo de código abierto escrito en
 Se distribuye bajo la licencia Apache License 2.0 y puede utilizarse de forma gratuita, incluso en entornos comerciales.
 
 Fess utiliza OpenSearch para almacenar y buscar los documentos.
-Al iniciarse, Fess 15.9 comprueba el servidor al que se conecta y cancela el arranque si no es OpenSearch 3 o posterior.
+Al iniciarse, Fess 15.10 comprueba el servidor al que se conecta y cancela el arranque si no es OpenSearch 3 o posterior.
 No puede conectarse a OpenSearch 2 o anterior, ni a Elasticsearch.
-En la versión 15.9 se eliminó el motor de búsqueda que antes venía integrado en Fess, por lo que siempre hay que proporcionar OpenSearch por separado (en la configuración de Docker, se inicia un contenedor de OpenSearch junto con Fess).
+El motor de búsqueda que antes venía integrado en Fess se eliminó en la versión 15.9, por lo que siempre hay que proporcionar OpenSearch por separado (en la configuración de Docker, se inicia un contenedor de OpenSearch junto con Fess).
 
 Una sola instancia de Fess incluye todo lo siguiente:
 
@@ -80,12 +79,12 @@ Puede probar toda la secuencia, desde el arranque con Docker hasta el rastreo y 
 Funciones básicas y plugins
 ===========================
 
-En Fess 15.9, muchas funciones se ofrecen como plugins separados de Fess.
+En Fess 15.10, muchas funciones se ofrecen como plugins separados de Fess.
 Que los plugins necesarios ya estén instalados o no depende del método de instalación.
 
 - Fess instalado desde ZIP, RPM o DEB no incluye ningún plugin
-- La imagen Docker estándar (por ejemplo, ``ghcr.io/codelibs/fess:15.9.0``) incluye preinstalados los siete plugins siguientes: ``fess-script-groovy``, ``fess-storage-s3``, ``fess-storage-gcs``, ``fess-sso-saml``, ``fess-sso-spnego``, ``fess-sso-entraid``, ``fess-sso-oidc``
-- La imagen Docker slim (por ejemplo, ``15.9.0-slim``) no incluye ningún plugin
+- La imagen Docker estándar (por ejemplo, ``ghcr.io/codelibs/fess:15.10.0``) incluye preinstalados los siete plugins siguientes: ``fess-script-groovy``, ``fess-storage-s3``, ``fess-storage-gcs``, ``fess-sso-saml``, ``fess-sso-spnego``, ``fess-sso-entraid``, ``fess-sso-oidc``
+- La imagen Docker slim (por ejemplo, ``15.10.0-slim``) no incluye ningún plugin
 
 La tabla siguiente resume las funciones principales y los plugins que requieren.
 
@@ -115,7 +114,7 @@ La tabla siguiente resume las funciones principales y los plugins que requieren.
      - ``/api/v2/`` (búsqueda, etiquetas, sugerencias, palabras populares, comprobación de estado, etc.) y la API de administración
      - ``/api/v1/`` (``fess-webapp-v1-api``), ``/json`` y ``/suggest`` (``fess-webapp-classic-api``). Fess Site Search utiliza ``/api/v1/``, por lo que requiere ``fess-webapp-v1-api``
    * - IA
-     - Los mecanismos de la búsqueda semántica y del modo de búsqueda con IA (RAG). Si utiliza un modelo de embeddings desplegado en OpenSearch, la búsqueda semántica no requiere ningún plugin
+     - Los mecanismos de la búsqueda semántica y del modo de búsqueda con IA (RAG) (ambos experimentales). Si utiliza un modelo de embeddings desplegado en OpenSearch, la búsqueda semántica no requiere ningún plugin
      - Conexión con LLM y modelos de embeddings externos (``fess-llm-ollama``, ``fess-llm-openai``, ``fess-llm-gemini``, ``fess-llm-bedrock``), servidor MCP (``fess-webapp-mcp``), búsqueda de imágenes (``fess-webapp-multimodal``)
 
 De los elementos de la columna "Requiere un plugin", la imagen Docker estándar solo incluye S3 y GCS, los cuatro tipos de SSO y Groovy.
@@ -127,11 +126,11 @@ En las configuraciones de almacén de datos que se crean nuevas, el tipo de scri
 
 Instale los plugins de una de las formas siguientes.
 Después de instalar o eliminar un plugin, reinicie Fess.
-Haga coincidir la versión del plugin con la de Fess (15.9.x para Fess 15.9).
+Haga coincidir la versión del plugin con la de Fess (15.10.x para Fess 15.10).
 
 - En la consola de administración, abra [Sistema] > [Plugin], haga clic en [Instalar] y elija en la lista
 - En la línea de comandos, ejecute ``bin/fess-setup install plugin <nombre-del-plugin>:<versión>``
-- En Docker, defina la variable de entorno ``FESS_PLUGINS`` con una lista separada por espacios, como ``fess-ds-slack:15.9.0 fess-webapp-mcp:15.9.0``
+- En Docker, defina la variable de entorno ``FESS_PLUGINS`` con una lista separada por espacios, como ``fess-ds-slack:15.10.0 fess-webapp-mcp:15.10.0``
 
 El uso de los plugins de almacén de datos se explica en :doc:`datastore-basics`, y cómo escribir sus propios plugins en :doc:`guide-17`.
 

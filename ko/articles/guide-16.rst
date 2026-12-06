@@ -8,7 +8,7 @@ Fess 설정을 코드로 관리하고 같은 환경을 다시 만들기
 관리 화면에서 쌓아 온 설정은 누가 언제 무엇을 바꿨는지 나중에 추적할 수 없습니다.
 검증 환경에서 확인한 설정을 운영 환경으로 옮길 때도 같은 화면 조작을 손으로 반복하게 됩니다.
 
-이 글에서는 Fess 15.9의 설정을 Git 리포지토리의 파일로 작성하고, 새로 시작한 Docker 환경에 스크립트로 적용한 뒤, 적용되었는지 확인하는 데까지 진행합니다.
+이 글에서는 Fess 15.10의 설정을 Git 리포지토리의 파일로 작성하고, 새로 시작한 Docker 환경에 스크립트로 적용한 뒤, 적용되었는지 확인하는 데까지 진행합니다.
 사용하는 것은 docker-fess의 Compose 파일, Fess의 관리 API(Admin API), 그리고 그 CLI인 fessctl입니다.
 
 백업 대상 범위와 복원 절차는 다루지 않습니다.
@@ -32,7 +32,7 @@ Fess의 설정은 한곳에 모여 있지 않습니다.
      - Compose 파일의 이미지 태그와 ``FESS_PLUGINS``
    * - ``fess_config.properties``\ 의 항목(``app.cipher.key`` 등)
      - 컨테이너 안의 파일
-     - ``FESS_JAVA_OPTS``\ 의 ``-Dfess.config.<키>``
+     - ``FESS_JAVA_OPTS``\ 의 ``-Dfess.config.<키>``\ (비밀 값은 환경 변수 ``FESS_CONFIG_<KEY>``\ )
    * - [시스템] > [일반]의 항목
      - 컨테이너 안의 ``system.properties``
      - ``FESS_JAVA_OPTS``\ 의 ``-Dfess.system.<키>``
@@ -43,7 +43,7 @@ Fess의 설정은 한곳에 모여 있지 않습니다.
      - OpenSearch 컨테이너의 ``FESS_DICTIONARY_PATH``
      - 관리 API의 사전 업로드(fessctl)
    * - 액세스 토큰, 암호화 키의 값
-     - 토큰은 OpenSearch, 암호화 키는 시작 옵션
+     - 토큰은 OpenSearch, 암호화 키는 환경 변수
      - Git에 넣지 않고 ``.env``\ 나 CI의 시크릿에 둔다
 
 docker-fess의 ``fess01`` 컨테이너에는 볼륨이 없으므로, ``system.properties``\ 는 ``docker compose down``\ 으로 컨테이너와 함께 사라집니다.
@@ -57,8 +57,8 @@ OpenSearch에 저장되는 크롤 설정 등은 볼륨에 남습니다.
 ::
 
     fess-infra/
-    ├── compose.yaml               docker-fess v15.9.0의 파일
-    ├── compose-opensearch3.yaml   docker-fess v15.9.0의 파일
+    ├── compose.yaml               docker-fess v15.10.0의 파일
+    ├── compose-opensearch3.yaml   docker-fess v15.10.0의 파일
     ├── compose-site.yaml          자신의 환경에 맞춘 차이
     ├── dict/
     │   └── synonym.txt            동의어 사전
@@ -72,14 +72,14 @@ Docker 구성을 버전까지 고정하기
 Compose 파일 가져오기
 ---------------------
 
-docker-fess의 ``v15.9.0`` 태그의 파일을 가져옵니다.
-``compose.yaml``\ 은 이미지 ``ghcr.io/codelibs/fess:15.9.0``\ 을, ``compose-opensearch3.yaml``\ 은 ``ghcr.io/codelibs/fess-opensearch:3.9.0``\ 을 가리키므로 버전이 고정됩니다.
+docker-fess의 ``v15.10.0`` 태그의 파일을 가져옵니다.
+``compose.yaml``\ 은 이미지 ``ghcr.io/codelibs/fess:15.10.0``\ 을, ``compose-opensearch3.yaml``\ 은 ``ghcr.io/codelibs/fess-opensearch:3.10.1``\ 을 가리키므로 버전이 고정됩니다.
 
 ::
 
     $ mkdir fess-infra && cd fess-infra
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
 
 이 두 파일은 편집하지 않고, 자신의 환경에 맞춘 차이는 별도 파일에 작성합니다.
 docker-fess 버전을 올릴 때 파일을 다시 가져오기만 하면 됩니다.
@@ -94,11 +94,13 @@ docker-fess 버전을 올릴 때 파일을 다시 가져오기만 하면 됩니�
     services:
       fess01:
         environment:
-          - "FESS_PLUGINS=fess-ds-git:15.9.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.app.cipher.key=${FESS_CIPHER_KEY:?FESS_CIPHER_KEY is not set} -Dfess.system.purge.searchlog.day=180"
+          - "FESS_PLUGINS=fess-ds-git:15.10.0"
+          - "FESS_CONFIG_APP_CIPHER_KEY=${FESS_CIPHER_KEY:?FESS_CIPHER_KEY is not set}"
+          - "FESS_JAVA_OPTS=-Dfess.system.purge.searchlog.day=180"
 
-- ``FESS_PLUGINS``\ 에는 시작할 때 가져올 플러그인을 ``이름:버전`` 형식으로 공백으로 구분해 적습니다. 버전은 Fess와 같은 15.9.x로 합니다. 예의 ``fess-ds-git``\ 은 Git 리포지토리를 데이터 저장소로 크롤링할 때 쓰는 플러그인입니다. 가져오는 곳이 ``maven.codelibs.org``\ 로 고정되어 있으므로 여기에 적을 수 있는 것은 공개된 플러그인뿐이며, 컨테이너에서 인터넷에 접속할 수 있어야 합니다
+- ``FESS_PLUGINS``\ 에는 시작할 때 가져올 플러그인을 ``이름:버전`` 형식으로 공백으로 구분해 적습니다. 버전은 Fess와 같은 15.10.x로 합니다. 예의 ``fess-ds-git``\ 은 Git 리포지토리를 데이터 저장소로 크롤링할 때 쓰는 플러그인입니다. 가져오는 곳이 ``maven.codelibs.org``\ 로 고정되어 있으므로 여기에 적을 수 있는 것은 공개된 플러그인뿐이며, 컨테이너에서 인터넷에 접속할 수 있어야 합니다
 - ``-Dfess.config.<키>``\ 는 ``fess_config.properties``\ 의 같은 이름 항목보다 우선합니다
+- 암호화 키 같은 비밀 값은 환경 변수 ``FESS_CONFIG_<KEY>``\ (키를 대문자로 바꾸고 영문자와 숫자 이외의 문자를 ``_``\ 로 바꾼 이름)로 전달합니다. ``-D`` 옵션과 달리 ``ps``\ 나 ``docker top``\ 에 표시되지 않습니다
 - ``-Dfess.system.<키>``\ 는 [일반] 항목의 기본값이 됩니다. 예의 ``purge.searchlog.day``\ 는 [일반]의 "이전 검색 로그 삭제" 일수입니다
 
 Compose는 ``environment``\ 를 변수 이름별로 병합하므로, ``compose.yaml``\ 에 있는 ``SEARCH_ENGINE_HTTP_URL`` 등은 그대로 남습니다.
@@ -108,7 +110,7 @@ Compose는 ``environment``\ 를 변수 이름별로 병합하므로, ``compose.y
 .. note::
 
    ``-Dfess.system.<키>``\ 는 ``system.properties``\ 에 그 키가 없을 때만 사용됩니다.
-   관리 화면의 [일반]에서 한 번이라도 저장하거나 ``fessctl general update``\ 를 실행하면 화면의 각 항목이 ``system.properties``\ 에 기록되고, 이후에는 그쪽이 우선합니다.
+   관리 화면의 [일반]을 저장하거나 ``fessctl general update``\ 를 실행해도, 이 옵션에서 온 값 그대로인 항목은 ``system.properties``\ 에 기록되지 않습니다. 값을 바꿔 저장하면 그 값이 ``system.properties``\ 에 저장되고, 이후에는 그쪽이 우선합니다.
    이 상태에서 ``compose-site.yaml``\ 의 값을 바꿔도 ``down``\ 으로 컨테이너를 다시 만들 때까지 반영되지 않습니다.
 
 암호화 키 정하기
@@ -129,7 +131,7 @@ Compose는 ``environment``\ 를 변수 이름별로 병합하므로, ``compose.y
 백업을 다른 환경에 복원할 때도 같은 키가 필요합니다(:doc:`guide-10`).
 ``.env``\ 와는 별도로 비밀번호 관리 도구 등에도 기록해 둡니다.
 
-``FESS_JAVA_OPTS``\ 의 값은 ``docker inspect``\ 로 볼 수 있습니다.
+환경 변수의 값은 ``docker inspect``\ 로 볼 수 있습니다.
 이를 피하고 싶다면 ``fess_config.properties``\ 를 ``/opt/fess``\ 에 마운트하는 방법을 사용합니다(`Docker 설치 (상세) <https://fess.codelibs.org/ko/stable/install/install-docker.html>`__\ 의 "설정 파일 반영 방법").
 
 시작하기
@@ -152,7 +154,7 @@ Compose 명령에는 매번 세 파일을 지정합니다.
 1. ``http://localhost:8080/admin/``\ 에 ``admin`` / ``admin``\ 으로 로그인하고, 요구되는 새 비밀번호(8자 이상)를 설정합니다
 2. [시스템] > [액세스 토큰]을 열고 [새로 만들기]를 클릭합니다
 3. "이름"에 ``fess-infra``, "권한"에 ``{role}admin-api``\ 를 입력하고 [작성]을 클릭합니다
-4. 목록에서 만든 토큰을 열고 "토큰"의 값을 복사합니다
+4. 목록에서 만든 토큰을 열고, "토큰" 항목의 복사 버튼으로 값을 복사합니다(값은 가려져 표시됩니다)
 
 복사한 값을 ``.env``\ 에 추가합니다.
 
@@ -168,7 +170,7 @@ fessctl 준비하기
 ================
 
 fessctl은 관리 API를 호출하는 명령줄 도구입니다.
-Fess 15.9용 기본값을 가진 0.4.0을 버전을 고정해 설치합니다.
+fessctl은 0.4.0을 버전을 고정해 설치합니다. 0.4.0의 ``FESS_VERSION`` 기본값은 ``15.9.0``\ 이므로, 뒤의 절차에서 ``15.10.0``\ 을 지정합니다.
 Python 3.13 이상이 필요합니다.
 
 ::
@@ -179,7 +181,7 @@ Python 3.13 이상이 필요합니다.
 이후 스크립트에서는 응답에서 값을 꺼내기 위해 ``jq``\ 와 ``curl``\ 도 사용합니다.
 
 fessctl은 접속 대상을 ``FESS_ENDPOINT``\ (기본값 ``http://localhost:8080``)에서, 토큰을 ``FESS_ACCESS_TOKEN``\ 에서, 접속 대상 Fess의 버전을 ``FESS_VERSION``\ 에서 읽습니다.
-``FESS_VERSION``\ 에는 ``15.9.0``\ 을 지정합니다.
+``FESS_VERSION``\ 에는 ``15.10.0``\ 을 지정합니다.
 버전에 따라 API 호출 방식이 달라지기 때문입니다.
 
 접속을 확인합니다.
@@ -187,7 +189,7 @@ fessctl은 접속 대상을 ``FESS_ENDPOINT``\ (기본값 ``http://localhost:808
 ::
 
     $ set -a; . ./.env; set +a
-    $ export FESS_VERSION=15.9.0
+    $ export FESS_VERSION=15.10.0
     $ fessctl ping
     $ fessctl webconfig list
 
@@ -231,7 +233,7 @@ fessctl은 접속 대상을 ``FESS_ENDPOINT``\ (기본값 ``http://localhost:808
     cd "$(dirname "$0")"
     if [ -f .env ]; then set -a; . ./.env; set +a; fi
     export FESS_ENDPOINT="${FESS_ENDPOINT:-http://localhost:8080}"
-    export FESS_VERSION=15.9.0
+    export FESS_VERSION=15.10.0
 
     until curl -fsS "$FESS_ENDPOINT/api/v2/health" > /dev/null; do sleep 10; done
     fessctl ping
@@ -295,7 +297,7 @@ fessctl은 접속 대상을 ``FESS_ENDPOINT``\ (기본값 ``http://localhost:808
 
        $ fessctl plugin installed
 
-   ``fess-ds-git``\ 의 15.9.0이 목록에 있으면 설치된 것입니다.
+   ``fess-ds-git``\ 의 15.10.0이 목록에 있으면 설치된 것입니다.
    ``FESS_PLUGINS``\ 의 플러그인은 가져오기에 실패해도 Fess 시작이 멈추지 않고 ``docker compose ... logs fess01``\ 에 ``Failed to download``\ 가 나올 뿐이므로, 여기서 확인합니다.
 
 2. [일반]의 값이 반영되었는지
@@ -377,7 +379,7 @@ Git에 적지 않은 설정(관리 화면에서 직접 바꾼 것 등)에 대비
     set -euo pipefail
     cd "$(dirname "$0")"
     if [ -f .env ]; then set -a; . ./.env; set +a; fi
-    export FESS_VERSION=15.9.0
+    export FESS_VERSION=15.10.0
     dest="backup/$(date +%Y%m%d)"
     umask 077
     mkdir -p "$dest"

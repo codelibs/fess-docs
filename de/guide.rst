@@ -6,8 +6,7 @@ Wissen mit Fess nutzbar machen
 ==============================
 
 Dieser Praxisleitfaden zeigt, wie Sie die Informationen Ihres Unternehmens mit Fess durchsuchbar machen und zu einer Suchplattform ausbauen, die dauerhaft genutzt wird.
-Jeder Artikel bezieht sich auf Fess 15.9 und erklärt konkret die Felder der Einstellungsseiten, die Konfigurationsschlüssel und wie Sie prüfen, ob alles funktioniert hat.
-Funktionen, die erst ab 15.10 verfügbar sind, werden in den Artikeln ausdrücklich gekennzeichnet.
+Jeder Artikel bezieht sich auf Fess 15.10 und erklärt konkret die Felder der Einstellungsseiten, die Konfigurationsschlüssel und wie Sie prüfen, ob alles funktioniert hat.
 
 Nach Ziel auswählen
 ===================

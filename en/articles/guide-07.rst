@@ -14,7 +14,7 @@ This article explains, for each service, a minimal configuration that works as w
 
 Steps common to all data stores, such as installing plugins, handler names, parameters, writing scripts and creating jobs, are covered in :doc:`datastore-basics`.
 Read that article first before continuing.
-The settings in this article are based on Fess 15.9 and version 15.9.0 of each plugin.
+The settings in this article are based on Fess 15.10 and version 15.10.0 of each plugin.
 
 What We Will Build
 ==================
@@ -45,7 +45,7 @@ If you run Fess on Docker, list the plugin names and versions, separated by spac
 .. code-block:: yaml
 
     environment:
-      - FESS_PLUGINS=fess-ds-gsuite:15.9.0 fess-ds-microsoft365:15.9.0 fess-ds-box:15.9.0
+      - FESS_PLUGINS=fess-ds-gsuite:15.10.0 fess-ds-microsoft365:15.10.0 fess-ds-box:15.10.0
 
 If you install them from the admin UI or with ``fess-setup``, restart Fess after the installation (``FESS_PLUGINS`` installs plugins before Fess starts, so no restart is needed).
 
@@ -99,7 +99,7 @@ Google Drive: Importing Shared Drives
 Preparing Google
 ----------------
 
-In 15.9, ``fess-ds-gsuite`` runs with ``crawl_target=shared_drives`` by default.
+In 15.10, ``fess-ds-gsuite`` runs with ``crawl_target=shared_drives`` by default.
 It reads every shared drive in the domain by impersonating a domain administrator.
 
 1. Create a project in the Google Cloud console and enable the Google Drive API
@@ -309,7 +309,7 @@ Credential Expiration
 ---------------------
 
 - An Entra ID client secret has the expiration chosen when it was created. Once it expires, authentication fails and nothing is imported, so create a new secret before the expiration and replace ``client_secret`` in the parameters.
-- Google access tokens are refreshed automatically by the library the plugin uses. In 15.9, ``refresh_token_interval`` is ignored and a warning is logged.
+- Google access tokens are refreshed automatically by the library the plugin uses. In 15.10, ``refresh_token_interval`` is ignored and a warning is logged.
 - Box access tokens are refreshed automatically every ``refresh_token_interval`` (default 3540 seconds).
 
 When Not Everything Gets Imported
@@ -350,5 +350,5 @@ References
 - `Microsoft 365 Connector <https://fess.codelibs.org/stable/config/datastore/ds-microsoft365.html>`__
 - `Box Connector <https://fess.codelibs.org/stable/config/datastore/ds-box.html>`__
 - `Data Store Configuration <https://fess.codelibs.org/stable/admin/dataconfig-guide.html>`__
-- `fess-ds-microsoft365 15.9.0 README (list of Graph permissions) <https://github.com/codelibs/fess-ds-microsoft365/blob/fess-ds-microsoft365-15.9.0/README.md>`__
-- `fess-ds-box 15.9.0 README (file.roles and root_folder_id) <https://github.com/codelibs/fess-ds-box/blob/fess-ds-box-15.9.0/README.md>`__
+- `fess-ds-microsoft365 15.10.0 README (list of Graph permissions) <https://github.com/codelibs/fess-ds-microsoft365/blob/fess-ds-microsoft365-15.10.0/README.md>`__
+- `fess-ds-box 15.10.0 README (file.roles and root_folder_id) <https://github.com/codelibs/fess-ds-box/blob/fess-ds-box-15.10.0/README.md>`__

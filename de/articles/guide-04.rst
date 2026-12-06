@@ -8,7 +8,7 @@ Einführung
 Interne Dokumente liegen oft verteilt an mehreren Orten: im Intranet-Portal, in den Freigabeordnern der Abteilungen, in einem Verzeichnis, in dem alte Unterlagen archiviert werden, und so weiter.
 Wer etwas sucht, muss sich zuerst erinnern, wo es liegt, und dann an jedem Ort einzeln suchen.
 
-In diesem Artikel crawlen wir mit Fess 15.9 die folgenden drei Orte, sodass sie sich über ein einziges Suchfeld durchsuchen lassen.
+In diesem Artikel crawlen wir mit Fess 15.10 die folgenden drei Orte, sodass sie sich über ein einziges Suchfeld durchsuchen lassen.
 Auf der Suchseite sorgen wir dafür, dass sich die Ergebnisse mit Labels eingrenzen lassen, etwa auf „nur das Portal“ oder „nur den Freigabeordner“.
 
 - Das Intranet-Portal (eine Website)
@@ -53,7 +53,7 @@ Gehen Sie in der Reihenfolge der Abschnitte dieses Artikels vor.
 Das Archivverzeichnis im Container lesbar machen
 ================================================
 
-In der ``compose.yaml`` von docker-fess v15.9.0 sind für ``fess01`` keine Volumes definiert.
+In der ``compose.yaml`` von docker-fess v15.10.0 sind für ``fess01`` keine Volumes definiert.
 Daher ist ``/srv/archive`` des Hosts im Container zunächst nicht sichtbar.
 Fügen Sie in ``compose.yaml`` bei ``fess01`` den Eintrag ``volumes`` hinzu und ergänzen Sie unter ``environment`` außerdem eine Zeile ``FESS_JAVA_OPTS``.
 
@@ -61,7 +61,7 @@ Fügen Sie in ``compose.yaml`` bei ``fess01`` den Eintrag ``volumes`` hinzu und 
 
     services:
       fess01:
-        image: ghcr.io/codelibs/fess:15.9.0
+        image: ghcr.io/codelibs/fess:15.10.0
         container_name: fess01
         environment:
           - "SEARCH_ENGINE_HTTP_URL=http://search01:9200"
@@ -312,7 +312,7 @@ Nach Label filtern
 Suchen Sie unter ``http://localhost:8080/`` nach einem Wort, das wahrscheinlich an allen drei Orten vorkommt.
 In den Ergebnissen erscheinen Seiten des Portals, Office-Dokumente aus dem Freigabeordner, PDFs aus dem Archiv usw. gemischt, nach Relevanz sortiert.
 
-Auf der Suchseite von 15.9 (Theme ``bootstrap``) lässt sich an zwei Stellen nach Label filtern.
+Auf der Suchseite von 15.10 (Theme ``bootstrap``) lässt sich an zwei Stellen nach Label filtern.
 
 - Die Liste „Label“ neben den Suchergebnissen: Die in den Ergebnissen enthaltenen Labels werden mit ihrer Anzahl aufgeführt; ein Klick grenzt die Ergebnisse auf dieses Label ein
 - Die Zahnrad-Schaltfläche rechts neben dem Suchfeld: Sie öffnet „Suchoptionen“; wählen Sie dort in der Liste „Etiketten“ einen oder mehrere Einträge aus und klicken Sie auf [Suche]. Bei Mehrfachauswahl werden Dokumente mit einem beliebigen der Labels berücksichtigt; ohne Auswahl wird alles durchsucht
@@ -325,7 +325,7 @@ Links in Suchergebnissen und Pfadzuordnung
 ==========================================
 
 Wenn Sie auf ein Suchergebnis aus dem Freigabeordner oder dem Archiv klicken, liest Fess die Datei und liefert sie an den Browser aus.
-Dafür sorgt „Search File Proxy“ unter [Allgemein], das standardmäßig aktiviert ist.
+Dafür sorgt „Suchdatei-Proxy“ unter [Allgemein], das standardmäßig aktiviert ist.
 So lassen sich die Dateien öffnen, obwohl der Browser URLs mit ``smb://`` oder ``file:`` nicht direkt öffnen kann.
 
 Werden dieselben Dateien wie im Archiv auch auf einem internen Webserver veröffentlicht (hier ``https://archive.example.com/``) und sollen sie dort geöffnet werden, wandeln Sie die URLs mit einer Pfadzuordnung um.

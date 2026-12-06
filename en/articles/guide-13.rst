@@ -11,7 +11,7 @@ With the virtual host feature of Fess, you can publish a single Fess under sever
 However, a virtual host only changes what is shown depending on which host name a request came in on; it is not access control.
 To reliably keep one organization's documents hidden from another, you must combine it with role-based permissions and login.
 
-In this article, we use two tenants, Company A and Company B, as an example and configure the following in Fess 15.9, step by step.
+In this article, we use two tenants, Company A and Company B, as an example and configure the following in Fess 15.10, step by step.
 
 - Map host names to tenants with "Virtual Host" in [General]
 - Set the virtual host and permissions on crawl configurations and labels to separate each tenant's documents
@@ -103,8 +103,12 @@ By default, Nginx sets ``Host`` to the ``proxy_pass`` destination, so ``proxy_se
         location / {
             proxy_pass http://127.0.0.1:8080;
             proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         }
     }
+
+Without ``X-Forwarded-For``, all users are counted as the single address of the proxy, and repeated login failures leave everyone unable to log in for a while.
+If the address of the proxy is not included in ``rate.limit.trusted.proxies`` (default ``127.0.0.1,::1``), you also need to add it.
 
 In a setup that rewrites ``Host``, you can instead specify ``X-Forwarded-Host`` as the header name (for example, ``X-Forwarded-Host:search-a.example.com=tenanta``).
 
@@ -174,7 +178,7 @@ File system and data store crawl configurations have the same two fields.
      - ``Company A Portal``
    * - URLs
      - ``https://portal-a.example.com/``
-   * - Included URLs
+   * - Included URLs for Crawling
      - ``https://portal-a.example.com/.*``
    * - Permissions
      - ``{role}tenanta_user`` (delete the ``{role}guest`` that is entered by default)
@@ -203,7 +207,7 @@ After saving the configuration, either create a tenant-specific job with [Create
 Step 5: Prepare a Search Page for Each Tenant
 =============================================
 
-In Fess 15.9, the search page is rendered by a theme.
+In Fess 15.10, the search page is rendered by a theme.
 If you install a theme whose ``name`` in ``theme.yml`` equals the key in lowercase, that theme is used for requests with that key.
 There is no need to make it the default theme; requests that match no key use the default theme.
 
@@ -318,7 +322,7 @@ If you want to delegate administration to each tenant, or contracts require sepa
 
     $ git clone https://github.com/codelibs/docker-fess.git
     $ cd docker-fess
-    $ git checkout v15.9.0
+    $ git checkout v15.10.0
     $ cd compose/multi-instance
     $ docker compose -f compose.yaml -f compose-fess01.yaml -f compose-fess02.yaml up -d
 
@@ -349,4 +353,4 @@ References
 - `Label <https://fess.codelibs.org/stable/admin/labeltype-guide.html>`__
 - `Theme <https://fess.codelibs.org/stable/admin/theme-guide.html>`__
 - `Search <https://fess.codelibs.org/stable/admin/searchlist-guide.html>`__
-- `docker-fess multi-instance (v15.9.0) <https://github.com/codelibs/docker-fess/tree/v15.9.0/compose/multi-instance>`__
+- `docker-fess multi-instance (v15.10.0) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose/multi-instance>`__

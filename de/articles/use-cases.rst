@@ -9,9 +9,9 @@ Diese Seite stellt typische Einsatzsituationen von Fess vor, gegliedert nach Bra
 Zu jedem Szenario werden das zu lösende Problem, die verwendeten Fess-Funktionen und Plugins sowie die Artikel genannt, die die Schritte erklären.
 Die eigentlichen Konfigurationsschritte stehen in den jeweiligen Artikeln; wählen Sie also das Szenario, das Ihrer Situation am nächsten kommt, und lesen Sie die dort genannten Artikel.
 
-Die Namen von Funktionen und Plugins in diesem Artikel entsprechen Fess 15.9.
-In 15.9 werden der Import aus Datenbanken und SaaS-Diensten, SSO sowie das Crawlen von S3 und GCS durch Plugins bereitgestellt.
-Verwenden Sie für Plugins dieselbe Version 15.9.x wie für Fess und starten Sie Fess nach der Installation neu.
+Die Namen von Funktionen und Plugins in diesem Artikel entsprechen Fess 15.10.
+In 15.10 werden der Import aus Datenbanken und SaaS-Diensten, SSO sowie das Crawlen von S3 und GCS durch Plugins bereitgestellt.
+Verwenden Sie für Plugins dieselbe Version 15.10.x wie für Fess und starten Sie Fess nach der Installation neu.
 Wie Sie Plugins installieren, lesen Sie unter `Plugins <https://fess.codelibs.org/de/stable/admin/plugin-guide.html>`__.
 
 .. note::
@@ -163,8 +163,8 @@ In den meisten Fällen erweitern Sie in der folgenden Reihenfolge.
 4. Mehrere Fess-Server betreiben und die Anfragen per Load Balancer verteilen
 
 Bei mehreren Fess-Servern halten Sie die Einstellungen unter [Allgemein], ``app.cipher.key`` in ``fess_config.properties`` und die installierten Plugins auf allen Servern identisch.
-In Fess 15.9 werden Anmeldesitzungen im Arbeitsspeicher des jeweiligen Servers gehalten. Wenn Sie Seiten verteilen, auf denen Nutzer angemeldet arbeiten, aktivieren Sie daher Sticky Sessions am Load Balancer.
-Sitzungen in OpenSearch zu speichern und serverübergreifend zu teilen, ist ab 15.10 möglich.
+Anmeldesitzungen werden standardmäßig im Arbeitsspeicher des jeweiligen Servers gehalten. Wenn Sie Seiten verteilen, auf denen Nutzer angemeldet arbeiten, aktivieren Sie daher Sticky Sessions am Load Balancer.
+Sie können auch auf allen Servern die Umgebungsvariable ``FESS_SESSION_STORE=opensearch`` setzen und die Sitzungen in OpenSearch teilen (experimentell; `HTTP-Sitzungen zwischen Knoten teilen <https://fess.codelibs.org/de/stable/config/session-store.html>`__).
 
 **Zu lesende Artikel**: :doc:`guide-14`, :doc:`guide-10`.
 
@@ -217,7 +217,7 @@ Wenn Sie Bereiche erfassen, die nur ein eingeschränkter Personenkreis lesen dar
 Dateiserver einheitlich durchsuchen
 -----------------------------------
 
-Das Datei-Crawling in Fess 15.9 unterstützt die folgenden Protokolle.
+Das Datei-Crawling in Fess 15.10 unterstützt die folgenden Protokolle.
 
 .. list-table::
    :header-rows: 1
@@ -246,7 +246,7 @@ Suche innerhalb einer Website
 Es gibt drei Wege, eine öffentliche Website mit einer Suche auszustatten, und sie lassen sich kombinieren.
 
 - Ein Suchformular platzieren, das auf die Suchseite von Fess weiterleitet. Auf der Fess-Seite ist keine zusätzliche Konfiguration nötig
-- Mit Fess Site Search (FSS) die Suchergebnisse innerhalb einer bestehenden Seite anzeigen. FSS ruft ``/api/v1`` auf und benötigt daher in 15.9 das Plugin ``fess-webapp-v1-api``. Das JavaScript von FSS wird nicht von Fess ausgeliefert; erzeugen Sie es mit dem FSS JS Generator und legen Sie es auf Ihrer eigenen Website ab
+- Mit Fess Site Search (FSS) die Suchergebnisse innerhalb einer bestehenden Seite anzeigen. FSS ruft ``/api/v1`` auf und benötigt daher in 15.10 das Plugin ``fess-webapp-v1-api``. Das JavaScript von FSS wird nicht von Fess ausgeliefert; erzeugen Sie es mit dem FSS JS Generator und legen Sie es auf Ihrer eigenen Website ab
 - Die Suchseite von Fess per Theme an das Erscheinungsbild der bestehenden Website anpassen
 
 Die Schritte stehen in :doc:`guide-03`.

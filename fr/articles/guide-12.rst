@@ -12,7 +12,7 @@ Avec les plugins de magasin de données de Fess, vous pouvez importer ces donné
 Cet article explique comment configurer l'import de chacune des trois sources, puis comment filtrer par source, planifier les exécutions et vérifier les résultats.
 Les étapes communes à tous les magasins de données, comme l'installation des plugins, l'écriture du nom du gestionnaire, des paramètres et du script, ou la création des tâches, sont regroupées dans :doc:`datastore-basics`.
 Lisez d'abord cet article avant de continuer.
-Les valeurs de configuration de cet article correspondent à Fess 15.9 et à la version 15.9.0 de chaque plugin.
+Les valeurs de configuration de cet article correspondent à Fess 15.10 et à la version 15.10.0 de chaque plugin.
 
 L'architecture mise en place dans cet article
 =============================================
@@ -43,7 +43,7 @@ Si vous utilisez Fess avec Docker, indiquez les trois plugins, séparés par des
 .. code-block:: yaml
 
     environment:
-      - "FESS_PLUGINS=fess-ds-db:15.9.0 fess-ds-csv:15.9.0 fess-ds-salesforce:15.9.0"
+      - "FESS_PLUGINS=fess-ds-db:15.10.0 fess-ds-csv:15.10.0 fess-ds-salesforce:15.10.0"
 
 Si vous les installez depuis l'interface d'administration ou avec ``fess-setup``, vous devez redémarrer Fess.
 

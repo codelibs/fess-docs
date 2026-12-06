@@ -8,7 +8,7 @@ Einleitung
 Sobald Fess im Unternehmen freigegeben ist, geraten die Betreuer typischerweise in Situationen wie diese:
 Dass die Suche nicht mehr funktioniert, erfährt man erst durch Anfragen der Benutzer; dass der nächtliche Crawl fehlschlägt, bemerkt man tagelang nicht; und nach dem Neuaufbau eines Servers fehlen die Einstellungen.
 
-Dieser Artikel beschreibt, wie Sie sich mit den in Fess 15.9 vorhandenen Mechanismen auf solche Situationen vorbereiten.
+Dieser Artikel beschreibt, wie Sie sich mit den in Fess 15.10 vorhandenen Mechanismen auf solche Situationen vorbereiten.
 
 - Den Zustand von Fess und OpenSearch mit ``/api/v2/health`` und ``/api/admin/stats`` von einem externen Monitoring-Werkzeug aus prüfen
 - Das Ende von Crawls, Statusänderungen von OpenSearch und Fehlerprotokolle per E-Mail, Slack oder Google Chat melden lassen
@@ -52,7 +52,7 @@ Ihr Monitoring-Werkzeug sollte diesen Statuscode für die Bewertung verwenden.
 Bei ``curl`` sorgt ``-f`` dafür, dass der Exit-Code bei 503 ungleich 0 ist.
 Antwortet OpenSearch nicht mehr, ohne dass der Prozess beendet ist, wartet diese API bis zu ``index.health.timeout`` (Standard ``10m``) auf die Antwort von OpenSearch.
 Legen Sie auf der Monitoring-Seite eine Zeitüberschreitung fest, wie ``--max-time 10`` im obigen Beispiel, und werten Sie auch eine Zeitüberschreitung als Fehler.
-Beachten Sie, dass das in früheren Fassungen dieses Artikels vorgestellte ``/api/v1/health`` in einer Standardinstallation von 15.9 nicht verfügbar ist (``/api/v1`` wird nur bereitgestellt, wenn das Plugin ``fess-webapp-v1-api`` installiert ist).
+Beachten Sie, dass das in früheren Fassungen dieses Artikels vorgestellte ``/api/v1/health`` in einer Standardinstallation von 15.10 nicht verfügbar ist (``/api/v1`` wird nur bereitgestellt, wenn das Plugin ``fess-webapp-v1-api`` installiert ist).
 
 Unter Docker nutzt ``fess01`` diese API über zwei Mechanismen.
 
@@ -72,7 +72,7 @@ Für die Admin-API benötigen Sie ein Zugriffstoken.
 
 1. Öffnen Sie [System] > [Zugriffstoken] und klicken Sie auf [Neu erstellen]
 2. Geben Sie unter „Name“ den Verwendungszweck (z. B. ``monitoring``) und unter „Berechtigungen“ ``{role}admin-api`` ein und klicken Sie auf [Erstellen]
-3. Öffnen Sie das erstellte Token in der Liste und notieren Sie den Wert von „Token“
+3. Öffnen Sie das erstellte Token in der Liste. Das Feld „Token“ wird verdeckt angezeigt; notieren Sie den Wert daher über die Schaltfläche zum Kopieren (oder zum Anzeigen)
 
 .. warning::
 
@@ -337,14 +337,14 @@ Derselbe Ablauf lässt sich auch mit ``fessctl`` umsetzen (siehe :doc:`guide-16`
 app.cipher.key festhalten
 -------------------------
 
-Fess 15.9 verschlüsselt die Passwörter der Web- und Datei-Authentifizierung sowie Passwörter und Secrets, die in den Parametern von Crawl- und Datenspeicher-Konfigurationen gespeichert sind, mit ``app.cipher.key`` aus ``fess_config.properties``.
+Fess 15.10 verschlüsselt die Passwörter der Web- und Datei-Authentifizierung sowie Passwörter und Secrets, die in den Parametern von Crawl- und Datenspeicher-Konfigurationen gespeichert sind, mit ``app.cipher.key`` aus ``fess_config.properties``.
 Auch in ``*.bulk``-Dateien bleiben sie verschlüsselt.
 Für die Wiederherstellung auf einem anderen Server muss dort derselbe ``app.cipher.key`` gesetzt sein.
 Mit einem anderen Schlüssel lassen sich die Werte nicht entschlüsseln: In ``fess-crawler.log`` wird ``CipherFailureException`` protokolliert, und Crawls, die diese Anmeldedaten verwenden, schlagen fehl.
 
 ``fess_config.properties`` liegt bei der ZIP-Version in ``app/WEB-INF/classes/`` und bei den RPM/DEB-Paketen in ``/etc/fess/``.
 Wenn Sie den Wert geändert haben, behandeln Sie diese Datei wie die ``*.bulk``-Dateien als vertraulich und bewahren Sie sie an einem separaten Ort auf.
-Um den Wert unter Docker zu ändern, geben Sie ``-Dfess.config.app.cipher.key=<Wert>`` in ``FESS_JAVA_OPTS`` in ``compose.yaml`` an.
+Um den Wert unter Docker zu ändern, geben Sie ``FESS_CONFIG_APP_CIPHER_KEY=<Wert>`` unter ``environment`` von ``fess01`` in ``compose.yaml`` an. Der Wert muss 16, 24 oder 32 Byte lang sein (mit einem leeren Wert oder einer anderen Länge startet Fess nicht).
 So wird auch nach dem Neuerstellen des Containers derselbe Schlüssel verwendet.
 
 .. warning::
@@ -422,7 +422,7 @@ Crawls schlagen fehl, oder die Zahl der indexierten Dokumente ist gesunken
 
 1. Öffnen Sie unter [Systeminformationen] > [Jobprotokoll] die Zeile des betreffenden Jobs und prüfen Sie „Ergebnis“
 2. Vergleichen Sie unter [Systeminformationen] > [Crawling-Informationen] „Crawler-Status“ und die Indexgrößen der letzten Sitzung mit der vorherigen
-3. Prüfen Sie unter [Systeminformationen] > [Fehler-URL] „Typ“, „Protokoll“ und „Fehleranzahl“ der URLs, die nicht abgerufen werden konnten. Auch HTTP 404, 403, 410 und 401 werden hier erfasst
+3. Prüfen Sie unter [Systeminformationen] > [Fehler-URL] „Typ“, „Protokoll“ und „Fehleranzahl“ der URLs, die nicht abgerufen werden konnten. Auch HTTP 404, 403, 410, 401 und 5xx werden hier erfasst (ein Dokument, das aus dem Index entfernt wurde, weil ein erneutes Crawlen 404 oder 410 lieferte, wird nicht erfasst)
 4. Details stehen in ``fess-crawler.log``. Wenn Sie nach dem „Thread-Name“ aus den Details der Fehler-URL suchen, können Sie die Protokolleinträge rund um diesen Zeitpunkt verfolgen
 
 Enthält ``fess-crawler.log`` ``OutOfMemoryError``, reicht der Heap des Crawler-Prozesses nicht aus.

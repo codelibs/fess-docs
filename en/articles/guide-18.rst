@@ -6,7 +6,8 @@ Introduction
 ============
 
 When a user searches for "I want my pay sent to a different bank" but the internal policy is titled "Procedure for changing your payroll account", keyword search will not find it.
-In Fess 15.9, "semantic search", which converts text into vectors that represent meaning and searches with them, is built into the core and works without a plugin (depending on where the embedding model runs, you add a plugin).
+In Fess 15.10, "semantic search", which converts text into vectors that represent meaning and searches with them, is built into the core and works without a plugin (depending on where the embedding model runs, you add a plugin).
+Semantic search is an Experimental feature and may change incompatibly or be removed in the future (see `Experimental Features <https://fess.codelibs.org/stable/config/experimental-features.html>`__).
 
 By following the steps in this article, you will be able to:
 
@@ -34,7 +35,7 @@ It works as a "hybrid search": it runs both keyword search and vector search, an
    * - Asking a question in a sentence ("How do I request a new PC")
      - There are few paraphrase combinations, and they all fit in a synonym dictionary
    * - Searching in English to find documents in another language, such as Japanese (requires a multilingual embedding model)
-     - Using search syntax such as phrases or wildcards (in this case, vector search itself is not run)
+     - Using search syntax such as phrases or exclusions (in this case, vector search itself is not run)
 
 If the paraphrase combinations are limited, trying a synonym dictionary first is simpler.
 For how to register synonyms based on zero-hit terms in the search log, see :doc:`guide-08`.
@@ -54,7 +55,7 @@ Prerequisites
 
 **OpenSearch with the k-NN plugin**
 
-The search index created by Fess 15.9 contains a field of type ``knn_vector``, whether or not you use semantic search.
+The search index created by Fess 15.10 contains a field of type ``knn_vector``, whether or not you use semantic search.
 The Docker image ``ghcr.io/codelibs/fess-opensearch`` and the standard OpenSearch distribution include the k-NN plugin.
 With the minimal distribution, which does not include the k-NN plugin, the index cannot be created and Fess does not start.
 
@@ -85,25 +86,25 @@ Select where the model that converts text into vectors runs with ``content_chunk
      - Plugin ``fess-llm-bedrock``
      - Uses an Amazon Bedrock embedding model
 
-Install the plugin with the same minor version as Fess (15.9.x), and restart Fess after installing it.
+Install the plugin with the same minor version as Fess (15.10.x), and restart Fess after installing it.
 OpenAI, Gemini, and Bedrock are pay-as-you-go, so the first job run incurs the charges for all existing documents at once.
 
 The Quickest Way: Try It with docker-semanticsearch
 ===================================================
 
-The docker-semanticsearch repository starts Fess 15.9 with semantic search already configured, using Docker Compose.
+The docker-semanticsearch repository starts Fess 15.10 with semantic search already configured, using Docker Compose.
 It automatically deploys a multilingual embedding model (``paraphrase-multilingual-MiniLM-L12-v2``, 384 dimensions) to OpenSearch ML Commons, and even enables the indexer job.
 
 ::
 
-    $ git clone --branch v15.9.0 https://github.com/codelibs/docker-semanticsearch.git
+    $ git clone --branch v15.10.0 https://github.com/codelibs/docker-semanticsearch.git
     $ cd docker-semanticsearch
-    $ FESS_THEMES_REF=15.9.x bash ./bin/setup.sh
+    $ bash ./bin/setup.sh
     $ docker compose up -d
     $ docker compose logs -f init-semantic init-fess-chunk
 
 ``setup.sh`` fetches the search page theme ``semanticlens`` from the ``fess-themes`` repository.
-The theme on ``main``, the default source in ``v15.9.0``, is for Fess 15.10 and later (``minFessVersion: 15.10``), so ``FESS_THEMES_REF`` specifies the ``15.9.x`` branch, which has the theme for 15.9.
+The default of ``FESS_THEMES_REF`` is ``15.10.x``, so the theme is fetched from ``15.10.x``, the branch of ``fess-themes`` for Fess 15.10.
 
 The first startup takes a few minutes to download the model (about 490MB).
 It is ready when ``docker compose ps -a`` shows ``fess01`` as healthy and ``init-semantic`` and ``init-fess-chunk`` as ``Exited (0)``.
@@ -131,8 +132,8 @@ The procedure is in "Setup Procedure (opensearch Provider Example)" of `Semantic
 Step 1: Install the Plugin
 --------------------------
 
-In [System] > [Plugin] > [Install], select version 15.9.x of ``fess-llm-ollama``, install it, and restart Fess.
-With Docker, specify ``FESS_PLUGINS=fess-llm-ollama:15.9.0`` for ``fess01`` in ``compose.yaml``.
+In [System] > [Plugin] > [Install], select version 15.10.x of ``fess-llm-ollama``, install it, and restart Fess.
+With Docker, specify ``FESS_PLUGINS=fess-llm-ollama:15.10.0`` for ``fess01`` in ``compose.yaml``.
 
 Step 2: Prepare the Embedding Model
 -----------------------------------
@@ -276,7 +277,7 @@ Common Pitfalls
 **rank.fusion.searchers from the old plugin era is still set**
 
 With the ``fess-webapp-semantic-search`` plugin for 15.7 and earlier, you specified ``-Drank.fusion.searchers=default,semantic``.
-In 15.9 the searcher name is ``semantic_chunk``, so if this setting remains, semantic search is not run and only keyword search results are returned.
+In 15.10 the searcher name is ``semantic_chunk``, so if this setting remains, semantic search is not run and only keyword search results are returned.
 At startup, the WARN log ``rank.fusion.searchers allows 'semantic' but not 'semantic_chunk'`` is output.
 Check both the JVM options and the "System Property" field in [System] > [General], and remove this setting (if it is not specified, all searchers are used).
 For how to migrate from the old plugin, see "Migrating from 15.7 or Earlier" in `Semantic Search <https://fess.codelibs.org/stable/config/search-semantic.html>`__.
@@ -285,10 +286,13 @@ For how to migrate from the old plugin, see "Migrating from 15.7 or Earlier" in 
 
 The following queries are handled by keyword search only:
 
-- Phrases (``"..."``), wildcards, fuzzy search, and ranges
-- Sentences that end with an ASCII ``?`` (e.g. "What is ...?"). The full-width "？" used in Japanese and Chinese text does not count
+- Phrases (``"..."``) and ranges
+- Terms consisting only of ``?`` or ``*`` (such as a ``?`` separated from the preceding word by a space)
 - Exclusions (``-word``, ``NOT word``) and boosts (``word^2``)
 - Searches that specify a sort order
+
+Wildcard, prefix and fuzzy terms that contain a letter or digit are vectorized as typed.
+Vector search also runs for a sentence that ends with an ASCII ``?``, such as "What is ...?".
 
 Narrowing with ``label:``, ``site:``, or facets is fine, because it is also applied to vector search as a filter.
 
@@ -312,7 +316,7 @@ The right value depends on the model and the documents, so adjust it while searc
 
 **Results change character in the latter part of page 2 and beyond**
 
-In the default setup, where fusion is done on the Fess side, only the top 200 results of each searcher (``rank.fusion.window_size``) are fused, and results from the 101st onward are keyword search results only.
+In the default setup, where fusion is done on the Fess side, only the first 100 documents (half of ``rank.fusion.window_size`` (default 200)) are ordered by the fused ranking, and results from the 101st onward are in keyword search order.
 The hit count also increases by the number of documents found only by vector search.
 For how fusion works and the tuning options (``rank.fusion.rank_constant``, fusion on the OpenSearch side), see `Hybrid Search and Rank Fusion <https://fess.codelibs.org/stable/config/rank-fusion.html>`__.
 

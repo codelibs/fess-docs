@@ -11,7 +11,7 @@ NAS의 전문 검색 기능도 장비를 넘나들며 사용할 수는 없습니
 
 이 문제를 해결하는 방법 중 하나는 파일 서버 전용 전문 검색 서버를 구축하는 것입니다.
 이 페이지에서는 오픈소스 전문 검색 서버 Fess로 파일 서버를 검색 대상으로 삼을 때 도입 전에 확인해 두어야 할 점을 정리합니다.
-내용은 Fess 15.9를 기준으로 합니다.
+내용은 Fess 15.10을 기준으로 합니다.
 
 대상 독자
 =========
@@ -54,7 +54,7 @@ Fess의 파일 크롤링은 다음 프로토콜을 지원합니다.
      - ``gcs://bucket-name/prefix/``
      - Google Cloud Storage(\ ``fess-storage-gcs`` 플러그인 필요)
 
-Fess 본체가 다루는 프로토콜은 설정값 ``crawler.file.protocols``\ 로 정해지며, 15.9의 기본값은 ``file,smb,smb1,ftp``\ 입니다.
+Fess 본체가 다루는 프로토콜은 설정값 ``crawler.file.protocols``\ 로 정해지며, 15.10의 기본값은 ``file,smb,smb1,ftp``\ 입니다.
 ``s3``\ 와 ``gcs``\ 는 15.9에서 본체로부터 플러그인으로 분리되었습니다.
 Docker 이미지에는 두 플러그인이 함께 포함되어 있지만, ZIP이나 RPM/DEB로 설치한 Fess에서는 [시스템] > [플러그인]에서 설치하고 Fess를 재시작한 뒤에 사용합니다.
 
@@ -174,7 +174,7 @@ Fess는 Apache Tika를 이용하여 파일 내용에서 텍스트를 추출합�
 전체 목록은 `검색 대상 파일 <https://fess.codelibs.org/ko/supported-files.html>`__\ 을 참조하십시오.
 
 이미지 PDF나 스캔 문서처럼 텍스트를 포함하지 않는 파일은 그대로는 본문을 검색할 수 없습니다.
-Fess 15.9에서는 Tesseract를 이용한 OCR을 활성화할 수 있으며, 이미지 파일, Office 문서에 포함된 이미지, 텍스트를 포함하지 않는 PDF에서 문자를 읽어 낼 수 있습니다.
+Fess 15.10에서는 Tesseract를 이용한 OCR을 활성화할 수 있으며, 이미지 파일, Office 문서에 포함된 이미지, 텍스트를 포함하지 않는 PDF에서 문자를 읽어 낼 수 있습니다.
 OCR은 기본적으로 비활성화되어 있습니다.
 크롤러가 동작하는 호스트에 ``tesseract``\ 를 설치하고 ``crawler.document.ocr.enabled=true``\ 를 설정합니다.
 일부 페이지만 스캔 이미지인 PDF는 대상이 아닙니다.

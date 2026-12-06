@@ -5,7 +5,7 @@ Suchprotokolle mit OpenSearch Dashboards analysieren
 Einleitung
 ==========
 
-In Fess 15.9 zeigt [Systeminformationen] > [Suchprotokoll] in der Administrationsoberfläche die Quote ohne Treffer, die Klickrate, die Verteilung der Klickpositionen, die Antwortzeiten, die Suchanzahl nach Wochentag und Uhrzeit sowie die Suchanzahl nach Rolle und Gruppe.
+In Fess 15.10 zeigt [Systeminformationen] > [Suchprotokoll] in der Administrationsoberfläche die Quote ohne Treffer, die Klickrate, die Verteilung der Klickpositionen, die Antwortzeiten, die Suchanzahl nach Wochentag und Uhrzeit sowie die Suchanzahl nach Rolle und Gruppe.
 Jede Tabelle lässt sich als CSV herunterladen.
 Wie Sie problematische Suchbegriffe finden und mit Synonymen oder Schlüsselübereinstimmungen beheben, beschreibt :doc:`guide-08`.
 
@@ -39,10 +39,10 @@ Fügen Sie die Dateien für Dashboards dem Verzeichnis hinzu, in dem Sie gemäß
 ::
 
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-dashboards3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-dashboards3.yaml
     $ mkdir dashboards
-    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/dashboards/Dockerfile
-    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/dashboards/opensearch_dashboards.yml
+    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/Dockerfile
+    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/opensearch_dashboards.yml
 
 Starten Sie unter Angabe der drei Compose-Dateien.
 
@@ -50,7 +50,7 @@ Starten Sie unter Angabe der drei Compose-Dateien.
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-dashboards3.yaml up -d
 
-Beim ersten ``up`` wird aus ``opensearch-dashboards:3.9.0`` ein Image gebaut, aus dem das Plugin ``securityDashboards`` entfernt ist.
+Beim ersten ``up`` wird aus ``opensearch-dashboards:3.10.0`` ein Image gebaut, aus dem das Plugin ``securityDashboards`` entfernt ist.
 Der Container verbindet sich im Netzwerk ``search_net`` mit ``OPENSEARCH_HOSTS='["http://search01:9200"]'`` und gibt Port 5601 frei.
 
 Öffnen Sie ``http://localhost:5601`` im Browser; erscheint die Startseite, läuft der Dienst.
@@ -68,7 +68,7 @@ In der ZIP-Version liegt sie im entpackten Verzeichnis unter ``extension/kibana/
 
     $ docker cp fess01:/usr/share/fess/extension/kibana/fess_log.ndjson .
 
-Dieselbe Datei erhalten Sie auch von GitHub unter ``https://raw.githubusercontent.com/codelibs/fess/fess-15.9.0/src/main/assemblies/extension/kibana/fess_log.ndjson``.
+Dieselbe Datei erhalten Sie auch von GitHub unter ``https://raw.githubusercontent.com/codelibs/fess/fess-15.10.0/src/main/assemblies/extension/kibana/fess_log.ndjson``.
 
 1. Öffnen Sie im linken Menü [Dashboards Management] und wählen Sie [Saved objects]
 2. Klicken Sie auf [Import], wählen Sie ``fess_log.ndjson`` aus und importieren Sie die Datei
@@ -82,7 +82,7 @@ Wie das mitgelieferte Dashboard zählt
 -------------------------------------
 
 ``fess_log*`` umfasst alle Indizes, deren Name mit ``fess_log`` beginnt, und die mitgelieferten Visualisierungen filtern nicht nach Index.
-In 15.9 enthalten Klickprotokolle den Suchbegriff (``searchWord``) und ``requestedAt``; die Anzahl in „search-term-rank“ etwa addiert daher Suchen und Klicks.
+In 15.10 enthalten Klickprotokolle den Suchbegriff (``searchWord``) und ``requestedAt``; die Anzahl in „search-term-rank“ etwa addiert daher Suchen und Klicks.
 Wenn Sie den Modus KI-Suche verwenden, fließen auch die Chat-Protokolle (``fess_log.chat_log``) in Anzahlen und Antwortzeiten ein.
 
 Um nur Suchen zu zählen, geben Sie vor dem Ablesen die folgende Bedingung in die Suchleiste oben im Dashboard ein.
@@ -355,5 +355,5 @@ Referenzen
 - `Konfiguration der Suchprotokoll-Visualisierung <https://fess.codelibs.org/de/stable/config/admin-opensearch-dashboards.html>`__
 - `Allgemein <https://fess.codelibs.org/de/stable/admin/general-guide.html>`__
 - `Installation mit Docker (Detailliert) <https://fess.codelibs.org/de/stable/install/install-docker.html>`__
-- `Compose-Dateien von docker-fess (GitHub) <https://github.com/codelibs/docker-fess/tree/v15.9.0/compose>`__
+- `Compose-Dateien von docker-fess (GitHub) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__
 - `OpenSearch Dashboards <https://opensearch.org/docs/latest/dashboards/index/>`__

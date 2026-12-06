@@ -9,7 +9,7 @@ When you want an AI agent such as Claude Code to look things up in your internal
 The mechanism for this is MCP (Model Context Protocol).
 In Fess, installing the ``fess-webapp-mcp`` plugin adds an MCP server endpoint at ``/mcp``.
 
-This article explains how to install the plugin on Fess 15.9, require authentication, connect from an AI agent, and verify that everything works.
+This article explains how to install the plugin on Fess 15.10, require authentication, connect from an AI agent, and verify that everything works.
 
 When you have finished the steps in this article, you will have the following:
 
@@ -30,7 +30,7 @@ What ``/mcp`` Provides
 ``/mcp`` accepts only ``POST`` and returns one JSON response per request (it keeps no sessions).
 Searches go through the same processing as the search page, so role-based filtering of search results applies as is.
 
-The 15.9.0 plugin exposes the following.
+The 15.10.0 plugin exposes the following.
 All of them are read-only; none of them modifies Fess data.
 
 .. list-table::
@@ -69,17 +69,17 @@ Installing the Plugin
 =====================
 
 Match the plugin version to the Fess minor version.
-For Fess 15.9, use ``fess-webapp-mcp`` 15.9.x.
+For Fess 15.10, use ``fess-webapp-mcp`` 15.10.x.
 Install it with one of the following methods, and restart Fess afterwards.
 
 - Admin console: under [System] > [Plugin], click [Install], select ``fess-webapp-mcp`` on the [Remote] tab, and install it
-- Command line: ``bin/fess-setup install plugin fess-webapp-mcp:15.9.0``
+- Command line: ``bin/fess-setup install plugin fess-webapp-mcp:15.10.0``
 - Docker: add ``FESS_PLUGINS`` to the ``environment`` of ``fess01`` in ``compose.yaml``. The Docker image does not include this plugin
 
 ::
 
     environment:
-      - "FESS_PLUGINS=fess-webapp-mcp:15.9.0"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
 
 In the Docker version, if the name or version is wrong, that plugin is skipped and the container starts anyway.
 After adding it, check the startup log to confirm that the plugin was downloaded.
@@ -87,7 +87,7 @@ After adding it, check the startup log to confirm that the plugin was downloaded
 .. warning::
 
    When upgrading Fess, replace this plugin with the new version before starting Fess.
-   If an old version of the plugin jar (e.g. the one for 15.8) remains in ``WEB-INF/plugin``, Fess 15.9 fails to initialize at startup, and not only ``/mcp`` but every page and API returns 404.
+   If the jar of an old version of the plugin remains in ``WEB-INF/plugin``, Fess may fail to start. For example, if you start Fess 15.9 with the jar for 15.8 left in place, not only ``/mcp`` but every page and API returns 404. It has been confirmed that plugins built for 15.9.0 also start on 15.10, but ``bin/fess-setup check`` reports FAIL, so replace them with the ones for 15.10.
    On the command line, you can replace it with ``bin/fess-setup upgrade plugins``.
 
 After the restart, if the following WARN appears in the log file ``fess.log``, the endpoint is enabled.
@@ -175,7 +175,7 @@ Specify the setting in ``FESS_JAVA_OPTS`` in ``compose.yaml`` with the ``-Dfess.
 ::
 
     environment:
-      - "FESS_PLUGINS=fess-webapp-mcp:15.9.0"
+      - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
       - "FESS_JAVA_OPTS=-Dfess.system.mcp.auth.mode=fess_token"
 
 ``FESS_PLUGINS`` and ``FESS_JAVA_OPTS`` take effect when the container is recreated.
@@ -365,7 +365,7 @@ Further Reading
 References
 ==========
 
-- `fess-webapp-mcp README (15.9.0) <https://github.com/codelibs/fess-webapp-mcp/blob/fess-webapp-mcp-15.9.0/README.md>`__
+- `fess-webapp-mcp README (15.10.0) <https://github.com/codelibs/fess-webapp-mcp/blob/fess-webapp-mcp-15.10.0/README.md>`__
 - `Plugin <https://fess.codelibs.org/stable/admin/plugin-guide.html>`__
 - `Access Token <https://fess.codelibs.org/stable/admin/accesstoken-guide.html>`__
 - `Docker Installation (Detailed Guide) <https://fess.codelibs.org/stable/install/install-docker.html>`__

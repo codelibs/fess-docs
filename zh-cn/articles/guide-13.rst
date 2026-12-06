@@ -11,7 +11,7 @@
 不过，虚拟主机只是根据“通过哪个主机名访问”来区分显示内容的功能，并不是访问控制。
 要确保其他组织的文档不被看到，必须结合基于角色的权限设置和登录。
 
-本文以 A 公司和 B 公司两个租户为例，在 Fess 15.9 中依次完成以下设置。
+本文以 A 公司和 B 公司两个租户为例，在 Fess 15.10 中依次完成以下设置。
 
 - 在 [通用] 的「虚拟主机」中将主机名与租户对应起来
 - 在爬网配置和标签中指定虚拟主机和权限，分开各租户的文档
@@ -103,8 +103,12 @@ Nginx 默认会将 ``Host`` 设为 ``proxy_pass`` 的目标，因此需要 ``pro
         location / {
             proxy_pass http://127.0.0.1:8080;
             proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         }
     }
+
+如果没有 ``X-Forwarded-For``\ ，所有用户都会被算作代理这一个地址，登录失败次数累积后，所有人会在一段时间内无法登录。
+如果代理的地址不在 ``rate.limit.trusted.proxies``\ （默认 ``127.0.0.1,::1``\ ）中，还需要将其添加进去。
 
 在会改写 ``Host`` 的配置中，也可以将请求头名称指定为 ``X-Forwarded-Host``\ （例如 ``X-Forwarded-Host:search-a.example.com=tenanta``）。
 
@@ -203,7 +207,7 @@ Nginx 默认会将 ``Host`` 设为 ``proxy_pass`` 的目标，因此需要 ``pro
 步骤 5：准备租户专用的搜索页面
 ==============================
 
-Fess 15.9 的搜索页面由主题显示。
+Fess 15.10 的搜索页面由主题显示。
 安装 ``theme.yml`` 中 ``name`` 与键的小写形式相同的主题后，该键的请求就会使用该主题。
 无需将其设为默认主题，与任何键都不匹配的访问会使用默认主题。
 
@@ -318,7 +322,7 @@ docker-fess 的 ``compose/multi-instance`` 是将 2 个 Fess（端口 8080 和 8
 
     $ git clone https://github.com/codelibs/docker-fess.git
     $ cd docker-fess
-    $ git checkout v15.9.0
+    $ git checkout v15.10.0
     $ cd compose/multi-instance
     $ docker compose -f compose.yaml -f compose-fess01.yaml -f compose-fess02.yaml up -d
 
@@ -349,4 +353,4 @@ docker-fess 的 ``compose/multi-instance`` 是将 2 个 Fess（端口 8080 和 8
 - `标签 <https://fess.codelibs.org/zh-cn/stable/admin/labeltype-guide.html>`__
 - `主题 <https://fess.codelibs.org/zh-cn/stable/admin/theme-guide.html>`__
 - `搜索 <https://fess.codelibs.org/zh-cn/stable/admin/searchlist-guide.html>`__
-- `docker-fess multi-instance（v15.9.0） <https://github.com/codelibs/docker-fess/tree/v15.9.0/compose/multi-instance>`__
+- `docker-fess multi-instance（v15.10.0） <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose/multi-instance>`__

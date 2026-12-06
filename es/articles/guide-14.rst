@@ -9,7 +9,7 @@ Cuando aumentan los documentos y los usuarios, empiezan a aparecer problemas: "e
 Añadir servidores de inmediato no siempre los resuelve.
 Fess se ejecuta como varios procesos JVM, y a menudo es solo uno de ellos el que se queda corto.
 
-Este artículo se centra en Fess 15.9 y explica cómo escalar en el siguiente orden.
+Este artículo se centra en Fess 15.10 y explica cómo escalar en el siguiente orden.
 
 1. Averiguar qué le falta a qué proceso
 2. Ajustar la memoria y el paralelismo del rastreo en un solo servidor
@@ -226,11 +226,12 @@ Lo que necesita OpenSearch
 
 El OpenSearch que usa Fess necesita las dos cosas siguientes.
 
-- Los cuatro plugins para Fess (``opensearch-analysis-fess``, ``opensearch-analysis-extension``, ``opensearch-minhash``, ``opensearch-configsync``). Su versión debe coincidir con la de OpenSearch (Fess 15.9 usa OpenSearch 3.9.0)
+- Los cuatro plugins para Fess (``opensearch-analysis-fess``, ``opensearch-analysis-extension``, ``opensearch-minhash``, ``opensearch-configsync``). Su versión debe coincidir con la de OpenSearch (Fess 15.10 usa OpenSearch 3.10.1)
 - ``configsync.config_path`` en ``opensearch.yml``. Indique como ruta absoluta un directorio para los archivos de diccionario, situado bajo el directorio de configuración de OpenSearch
 
 Los comandos de instalación están en `Instalación en Linux (Procedimientos Detallados) <https://fess.codelibs.org/es/stable/install/install-linux.html>`__.
 La imagen ``ghcr.io/codelibs/fess-opensearch`` de docker-fess incluye todo esto desde el principio.
+Si utiliza el análisis específico del coreano o del chino, instale también los plugins oficiales de OpenSearch ``analysis-nori`` y ``analysis-smartcn`` (esta imagen incluye ambos desde la 3.10.1, pero ``bin/fess-setup install opensearch`` no los instala).
 
 Al colocar OpenSearch en otro servidor, el puerto 9200 queda expuesto en la red.
 No lo use en producción con el plugin de seguridad desactivado.
@@ -250,7 +251,7 @@ Si no está definida, Fess no puede crear sus índices y no arranca.
 
 Se definen en ``/etc/sysconfig/fess`` para el paquete RPM, en ``/etc/default/fess`` para el paquete DEB y en ``bin/fess.in.sh`` para el paquete ZIP.
 Con Docker, no use ``compose-opensearch3.yaml``; indíquelas en ``environment`` de ``fess01`` en ``compose.yaml``.
-En v15.9.0, ``fess01`` en ``compose.yaml`` tiene un ``depends_on`` que espera a ``search01``, por lo que una configuración que no define ``search01`` no arranca y falla con el error ``service "fess01" depends on undefined service "search01"``.
+En v15.10.0, ``fess01`` en ``compose.yaml`` tiene un ``depends_on`` que espera a ``search01``, por lo que una configuración que no define ``search01`` no arranca y falla con el error ``service "fess01" depends on undefined service "search01"``.
 Elimine las tres líneas desde ``depends_on`` hasta ``condition: service_healthy``.
 
 .. code-block:: yaml
@@ -384,9 +385,9 @@ Si los servidores están detrás de un balanceador de carga, prepare una ruta pa
 Configuración del balanceador de carga
 --------------------------------------
 
-En Fess 15.9, las sesiones de inicio de sesión se guardan en la memoria de cada Fess.
-Si un balanceador de carga reparte la página de búsqueda o la consola de administración que se usan con inicio de sesión, active las sesiones persistentes (sticky sessions) para que el mismo usuario se envíe siempre al mismo servidor.
-Guardar las sesiones en OpenSearch para compartirlas entre servidores es posible a partir de 15.10.
+De forma predeterminada, las sesiones de inicio de sesión de Fess se guardan en la memoria de cada Fess.
+Si un balanceador de carga reparte la página de búsqueda o la consola de administración que se usan con inicio de sesión, active las sesiones persistentes (sticky sessions) para que el mismo usuario se envíe siempre al mismo servidor, o defina en todos los servidores la variable de entorno ``FESS_SESSION_STORE=opensearch`` para compartir las sesiones en OpenSearch (índice ``fess_config.session``).
+Compartirlas es una función experimental. Para sus limitaciones, como el comportamiento ante fallos, consulte `Compartir sesiones HTTP entre nodos <https://fess.codelibs.org/es/stable/config/session-store.html>`__; para las precauciones al usar SSO, consulte :doc:`guide-15`.
 
 Para la comprobación de estado del balanceador de carga puede usar ``/api/v2/health``.
 Devuelve 503 cuando el clúster de OpenSearch está en ``RED`` y cuando no puede conectarse a OpenSearch.

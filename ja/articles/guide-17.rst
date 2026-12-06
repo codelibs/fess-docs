@@ -6,7 +6,7 @@
 ========
 
 社内の独自システムに合う ``fess-ds-*`` プラグインがない場合や、すべての文書を登録前に加工したい場合は、自分でプラグインを作ります。
-本記事は Java 開発者向けに、Fess 15.9 で動くプラグインを公式のテンプレートから作り、インストールして動作を確かめるまでを説明します。
+本記事は Java 開発者向けに、Fess 15.10 で動くプラグインを公式のテンプレートから作り、インストールして動作を確かめるまでを説明します。
 
 この記事の手順をそのまま実行すると、次のことができるようになります。
 
@@ -14,7 +14,7 @@
 - ``fess-ds-example`` をもとにデータストアプラグインをビルドし、Fess に組み込んで文書を登録する
 - ``fess-ingest-example`` をもとに、登録前の文書を加工する Ingester を作る
 
-前提として、Java 21 以降と Maven 3 が使えること、Fess 15.9 が動いていること（:doc:`guide-02`）を想定します。
+前提として、Java 21 以降と Maven 3 が使えること、Fess 15.10 が動いていること（:doc:`guide-02`）を想定します。
 データストア設定の画面の使い方は :doc:`datastore-basics` で説明しているので、先に読んでおくと手順が追いやすくなります。
 
 プラグインの種類
@@ -22,7 +22,7 @@
 
 プラグインは jar ファイルで、Fess のインストールディレクトリの ``app/WEB-INF/plugin/`` に置かれます。
 Fess は jar のファイル名の先頭（プレフィックス）でプラグインの種類を判別します（``PluginHelper.ArtifactType``）。
-15.9 の種類は次のとおりです。
+15.10 の種類は次のとおりです。
 
 .. list-table::
    :header-rows: 1
@@ -73,16 +73,13 @@ JSP を差し替える ``fess-theme-*`` の JAR テーマプラグインは 15.9
 ----------------------
 
 ``fess-ds-example`` は、データストアプラグインのひな形として公開されているリポジトリです。
-既定ブランチは開発中の版（15.10.0-SNAPSHOT）に合わせてあるため、15.9 向けにビルドするには 15.9.0 に合わせたコミットを使います。
+既定ブランチは次の開発版に合わせて更新されるため、15.10 向けにビルドするには 15.10.0 に合わせたコミットを使います。
 
 ::
 
     $ git clone https://github.com/codelibs/fess-ds-example.git
     $ cd fess-ds-example
-    $ git checkout 0252a8b08d7de4eeea7a88c52aa884094ef099be
-
-このコミットと既定ブランチの違いは ``pom.xml`` の 2 行（プロジェクトと親 POM のバージョン）だけです。
-既定ブランチのまま、次の節の 2 か所を 15.9 向けに書き換えても同じ結果になります。
+    $ git checkout 0f595fde5b82ac2ad1688ffa6081fcca0f1771b3
 
 pom.xml
 -------
@@ -93,12 +90,12 @@ pom.xml
 
     <artifactId>fess-ds-example</artifactId>
     <packaging>jar</packaging>
-    <version>15.9.0-SNAPSHOT</version>
+    <version>15.10.0-SNAPSHOT</version>
 
     <parent>
         <groupId>org.codelibs.fess</groupId>
         <artifactId>fess-parent</artifactId>
-        <version>15.9.0</version>
+        <version>15.10.0</version>
         <relativePath />
     </parent>
 
@@ -118,7 +115,7 @@ pom.xml
     </dependencies>
 
 ``fess-parent`` のバージョンは、プラグインを入れる Fess のバージョンに合わせます。
-``fess-parent`` 15.9.0 では ``fess.version`` が ``15.9.0`` なので、Fess 15.9.0 の API に対してコンパイルされます。
+``fess-parent`` 15.10.0 では ``fess.version`` が ``15.10.0`` なので、Fess 15.10.0 の API に対してコンパイルされます。
 Fess 本体と OpenSearch のクラスは実行時に Fess が持っているため、``provided`` にします。
 実際の ``pom.xml`` にはこのほかの依存関係とビルド設定もあるので、まずはそのまま使ってください。
 ``fess`` の jar は Maven Central ではなく、``fess-parent`` が宣言している CodeLibs のリポジトリ（``https://maven.codelibs.org/release/``）から取得されます。
@@ -226,7 +223,7 @@ DI コンテナ（Lasta Di）は、クラスパス上の ``fess_ds++.xml`` を F
     $ mvn clean package
 
 ``target/`` に 3 つの jar ができます。
-Fess に入れるのは、``-sources`` や ``-javadoc`` が付かない ``fess-ds-example-15.9.0-SNAPSHOT.jar`` です。
+Fess に入れるのは、``-sources`` や ``-javadoc`` が付かない ``fess-ds-example-15.10.0-SNAPSHOT.jar`` です。
 中に ``fess_ds++.xml`` と ``ExampleDataStore.class`` が入っていることは ``unzip -l`` で確認できます。
 
 インストールする
@@ -373,7 +370,7 @@ Ingester は、データストア・ウェブ・ファイルシステムのど�
 中身は ``fess_ds++.xml`` と同じ形で、``exampleIngester`` という名前のコンポーネントに ``<postConstruct name="register">`` を付けます。
 ``Ingester.register()`` が ``IngestFactory`` に自身を追加します。
 
-テンプレートの取得・ビルド・インストール・再起動は、データストアと同じ手順です（15.9 向けのコミットは ``8a1e45ddb63a118802287120effd3ce49fb60bfb``、jar は ``fess-ingest-example-15.9.0-SNAPSHOT.jar``）。
+テンプレートの取得・ビルド・インストール・再起動は、データストアと同じ手順です（15.10 向けのコミットは ``8b9380899d1d53e3a17a5747bb2399880762c92f``\ 、jar は ``fess-ingest-example-15.10.0-SNAPSHOT.jar``\ ）。
 自分のプラグインでは artifactId を ``fess-ingest-`` で始めます。
 
 実装するときは次の点に注意してください。
@@ -390,10 +387,11 @@ Ingester はクローラーのプロセスで動くため、``fess-crawler.log``
 Fess をアップグレードするとき
 =============================
 
-プラグインは、入れる Fess と同じマイナーバージョンの ``fess-parent`` でビルドします（Fess 15.9 なら 15.9.x）。
+プラグインは、入れる Fess と同じマイナーバージョンの ``fess-parent`` でビルドします（Fess 15.10 なら 15.10.x）。
 公開されているプラグインも、Fess のマイナーバージョンごとに対応する版がリリースされています。
 
-Fess を 15.10 に上げるときは、``pom.xml`` の ``fess-parent`` のバージョンを合わせてビルドし直します。
+Fess を次のマイナーバージョンに上げるときは、``pom.xml`` の ``fess-parent`` のバージョンを合わせてビルドし直します。
+15.9.0 向けにビルドした jar は 15.10 でも導入・起動・クロールできることが確認されていますが、互換性は保証されず、``bin/fess-setup check`` は FAIL と報告します。``fess-crawler`` のクラスを使うプラグインは再ビルドが必要です。
 ［システム］>［プラグイン］の一覧で古い jar を削除し、新しい jar をインストールして再起動します。
 ``bin/fess-setup upgrade plugins`` は新しい版をプラグインのリポジトリから取得する仕組みなので、リポジトリにない自作のプラグインはこの方法では更新できません。
 

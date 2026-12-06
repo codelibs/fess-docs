@@ -6,7 +6,7 @@
 ====
 
 如果没有适合公司内部自有系统的 ``fess-ds-*`` 插件，或者想在所有文档注册之前对其进行加工，就需要自己编写插件。
-本文面向 Java 开发者，说明如何基于官方模板创建可在 Fess 15.9 上运行的插件，并完成安装和运行确认。
+本文面向 Java 开发者，说明如何基于官方模板创建可在 Fess 15.10 上运行的插件，并完成安装和运行确认。
 
 按照本文的步骤操作后，您将能够：
 
@@ -14,7 +14,7 @@
 - 基于 ``fess-ds-example`` 构建数据存储插件，将其加入 Fess 并注册文档
 - 基于 ``fess-ingest-example`` 创建在注册前加工文档的 Ingester
 
-本文假定可以使用 Java 21 或更高版本和 Maven 3，并且 Fess 15.9 已在运行（:doc:`guide-02`）。
+本文假定可以使用 Java 21 或更高版本和 Maven 3，并且 Fess 15.10 已在运行（:doc:`guide-02`）。
 数据存储设置界面的用法在 :doc:`datastore-basics` 中说明，先阅读该文会更容易理解本文的步骤。
 
 插件的种类
@@ -22,7 +22,7 @@
 
 插件是 jar 文件，放置在 Fess 安装目录的 ``app/WEB-INF/plugin/`` 中。
 Fess 根据 jar 文件名的开头部分（前缀）判断插件的种类（``PluginHelper.ArtifactType``）。
-15.9 中的种类如下。
+15.10 中的种类如下。
 
 .. list-table::
    :header-rows: 1
@@ -73,16 +73,13 @@ Fess 根据 jar 文件名的开头部分（前缀）判断插件的种类（``Pl
 --------
 
 ``fess-ds-example`` 是作为数据存储插件模板公开的仓库。
-其默认分支对应开发中的版本（15.10.0-SNAPSHOT），因此要为 15.9 构建，需要使用与 15.9.0 对应的提交。
+默认分支会随下一个开发版本更新，因此要为 15.10 构建，需要使用与 15.10.0 对应的提交。
 
 ::
 
     $ git clone https://github.com/codelibs/fess-ds-example.git
     $ cd fess-ds-example
-    $ git checkout 0252a8b08d7de4eeea7a88c52aa884094ef099be
-
-该提交与默认分支的区别只有 ``pom.xml`` 中的 2 行（项目版本和父 POM 版本）。
-也可以停留在默认分支，将下一节中的 2 处改为 15.9 用的值，结果相同。
+    $ git checkout 0f595fde5b82ac2ad1688ffa6081fcca0f1771b3
 
 pom.xml
 -------
@@ -93,12 +90,12 @@ pom.xml
 
     <artifactId>fess-ds-example</artifactId>
     <packaging>jar</packaging>
-    <version>15.9.0-SNAPSHOT</version>
+    <version>15.10.0-SNAPSHOT</version>
 
     <parent>
         <groupId>org.codelibs.fess</groupId>
         <artifactId>fess-parent</artifactId>
-        <version>15.9.0</version>
+        <version>15.10.0</version>
         <relativePath />
     </parent>
 
@@ -118,7 +115,7 @@ pom.xml
     </dependencies>
 
 ``fess-parent`` 的版本要与安装插件的 Fess 版本一致。
-在 ``fess-parent`` 15.9.0 中，\ ``fess.version`` 为 ``15.9.0``\ ，因此会针对 Fess 15.9.0 的 API 进行编译。
+在 ``fess-parent`` 15.10.0 中，\ ``fess.version`` 为 ``15.10.0``\ ，因此会针对 Fess 15.10.0 的 API 进行编译。
 Fess 本体和 OpenSearch 的类在运行时由 Fess 提供，因此设为 ``provided``\ 。
 实际的 ``pom.xml`` 中还有其他依赖项和构建设置，请先直接使用。
 ``fess`` 的 jar 不是从 Maven Central 获取，而是从 ``fess-parent`` 声明的 CodeLibs 仓库（\ ``https://maven.codelibs.org/release/``\ ）获取。
@@ -226,7 +223,7 @@ DI 容器（Lasta Di）会将类路径上的 ``fess_ds++.xml`` 合并到 Fess �
     $ mvn clean package
 
 ``target/`` 中会生成 3 个 jar。
-要放入 Fess 的是不带 ``-sources`` 或 ``-javadoc`` 的 ``fess-ds-example-15.9.0-SNAPSHOT.jar``\ 。
+要放入 Fess 的是不带 ``-sources`` 或 ``-javadoc`` 的 ``fess-ds-example-15.10.0-SNAPSHOT.jar``\ 。
 可以用 ``unzip -l`` 确认其中包含 ``fess_ds++.xml`` 和 ``ExampleDataStore.class``\ 。
 
 安装
@@ -373,7 +370,7 @@ Fess 读取 jar 中的 ``fess_ds++.xml``\ ，将 ``class`` 属性中所写类的
 其内容与 ``fess_ds++.xml`` 形式相同，为名为 ``exampleIngester`` 的组件加上 ``<postConstruct name="register">``\ 。
 ``Ingester.register()`` 会将自身添加到 ``IngestFactory`` 中。
 
-模板的获取、构建、安装和重启与数据存储的步骤相同（15.9 用的提交为 ``8a1e45ddb63a118802287120effd3ce49fb60bfb``\ ，jar 为 ``fess-ingest-example-15.9.0-SNAPSHOT.jar``\ ）。
+模板的获取、构建、安装和重启与数据存储的步骤相同（15.10 用的提交为 ``8b9380899d1d53e3a17a5747bb2399880762c92f``\ ，jar 为 ``fess-ingest-example-15.10.0-SNAPSHOT.jar``\ ）。
 自己的插件中，artifactId 要以 ``fess-ingest-`` 开头。
 
 实现时请注意以下几点。
@@ -390,10 +387,11 @@ Ingester 在爬虫进程中运行，因此如果 ``fess-crawler.log`` 中每个�
 升级 Fess 时
 ============
 
-插件要使用与安装目标 Fess 相同次版本的 ``fess-parent`` 构建（Fess 15.9 则为 15.9.x）。
+插件要使用与安装目标 Fess 相同次版本的 ``fess-parent`` 构建（Fess 15.10 则为 15.10.x）。
 已公开的插件也针对 Fess 的每个次版本发布了对应的版本。
 
-将 Fess 升级到 15.10 时，请将 ``pom.xml`` 中 ``fess-parent`` 的版本改为对应版本并重新构建。
+将 Fess 升级到下一个次版本时，请将 ``pom.xml`` 中 ``fess-parent`` 的版本改为对应版本并重新构建。
+已确认为 15.9.0 构建的 jar 在 15.10 上也可以安装、启动和爬取，但不保证兼容性，并且 ``bin/fess-setup check`` 会报告 FAIL。使用 ``fess-crawler`` 类的插件需要重新构建。
 在 [系统] > [插件] 列表中删除旧的 jar，安装新的 jar 后重启。
 ``bin/fess-setup upgrade plugins`` 是从插件仓库获取新版本的机制，因此无法用这种方法更新仓库中没有的自制插件。
 

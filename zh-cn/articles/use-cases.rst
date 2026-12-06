@@ -9,9 +9,9 @@ Fess 的应用案例与使用场景
 对于每个场景，说明要解决的问题、使用的 Fess 功能和插件，以及讲解具体步骤的文章。
 设置步骤本身在各篇文章中，请从与自己情况相近的场景出发，选择要阅读的文章。
 
-本文中的功能和插件名称以 Fess 15.9 为准。
-在 15.9 中，从数据库和 SaaS 导入、SSO 以及 S3・GCS 的爬取都由插件提供。
-插件请使用与 Fess 相同的 15.9.x 版本，安装后重启 Fess。
+本文中的功能和插件名称以 Fess 15.10 为准。
+在 15.10 中，从数据库和 SaaS 导入、SSO 以及 S3・GCS 的爬取都由插件提供。
+插件请使用与 Fess 相同的 15.10.x 版本，安装后重启 Fess。
 安装方法请参阅 `插件 <https://fess.codelibs.org/zh-cn/stable/admin/plugin-guide.html>`__。
 
 .. note::
@@ -163,8 +163,8 @@ IT・软件业：在一个地方查找开发信息
 4. 将 Fess 增加到多台，并用负载均衡器分配请求
 
 将 Fess 部署为多台时，要在所有服务器上统一 [通用] 中的设置、``fess_config.properties`` 中的 ``app.cipher.key`` 以及已安装的插件。
-Fess 15.9 的登录会话保存在各台服务器的内存中，因此在分配需要登录使用的页面时，请在负载均衡器上启用粘性会话。
-将会话保存到 OpenSearch 以在多台服务器之间共享的功能，从 15.10 起可以使用。
+登录会话默认保存在各台服务器的内存中，因此在分配需要登录使用的页面时，请在负载均衡器上启用粘性会话。
+也可以在所有服务器上设置环境变量 ``FESS_SESSION_STORE=opensearch``\ ，在 OpenSearch 中共享会话（实验性功能，`在节点之间共享HTTP会话 <https://fess.codelibs.org/zh-cn/stable/config/session-store.html>`__）。
 
 **要阅读的文章**：:doc:`guide-14`、:doc:`guide-10`。
 
@@ -217,7 +217,7 @@ Fess 15.9 的登录会话保存在各台服务器的内存中，因此在分配�
 文件服务器的统一搜索
 --------------------
 
-Fess 15.9 的文件爬取支持的协议如下。
+Fess 15.10 的文件爬取支持的协议如下。
 
 .. list-table::
    :header-rows: 1
@@ -246,7 +246,7 @@ Fess 15.9 的文件爬取支持的协议如下。
 为公开网站添加搜索功能的方法有 3 种，可以组合使用。
 
 - 放置搜索表单，跳转到 Fess 的搜索页面。Fess 端无需额外设置
-- 用 Fess Site Search（FSS）在现有页面中显示搜索结果。FSS 会调用 ``/api/v1``，因此在 15.9 中需要插件 ``fess-webapp-v1-api``。Fess 不提供 FSS 的 JavaScript，请用 FSS JS Generator 生成后放到自己的网站上
+- 用 Fess Site Search（FSS）在现有页面中显示搜索结果。FSS 会调用 ``/api/v1``，因此在 15.10 中需要插件 ``fess-webapp-v1-api``。Fess 不提供 FSS 的 JavaScript，请用 FSS JS Generator 生成后放到自己的网站上
 - 用主题使 Fess 的搜索页面与现有网站的外观保持一致
 
 步骤见 :doc:`guide-03`。

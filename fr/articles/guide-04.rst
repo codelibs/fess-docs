@@ -8,7 +8,7 @@ Introduction
 Les documents internes ont tendance à être répartis entre plusieurs emplacements : le portail intranet, les dossiers partagés des services, un répertoire où l'on archive les anciens documents, etc.
 Pour trouver quelque chose, il faut d'abord se souvenir de l'endroit où il se trouve, puis chercher séparément à chaque endroit.
 
-Dans cet article, nous utilisons Fess 15.9 pour explorer les trois emplacements suivants et les rendre consultables depuis une seule zone de recherche.
+Dans cet article, nous utilisons Fess 15.10 pour explorer les trois emplacements suivants et les rendre consultables depuis une seule zone de recherche.
 Sur la page de recherche, nous permettons de restreindre les résultats à l'aide d'étiquettes, par exemple « portail uniquement » ou « dossier partagé uniquement ».
 
 - Le portail intranet (un site web)
@@ -53,7 +53,7 @@ Suivez les sections de cet article dans l'ordre.
 Rendre le répertoire d'archives lisible depuis le conteneur
 ===========================================================
 
-Dans le ``compose.yaml`` de docker-fess v15.9.0, aucun volume n'est défini pour ``fess01``.
+Dans le ``compose.yaml`` de docker-fess v15.10.0, aucun volume n'est défini pour ``fess01``.
 Par conséquent, le répertoire ``/srv/archive`` de l'hôte n'est pas visible tel quel depuis l'intérieur du conteneur.
 Ajoutez ``volumes`` à ``fess01`` dans ``compose.yaml``, et ajoutez également une ligne ``FESS_JAVA_OPTS`` à ``environment``.
 
@@ -61,7 +61,7 @@ Ajoutez ``volumes`` à ``fess01`` dans ``compose.yaml``, et ajoutez également u
 
     services:
       fess01:
-        image: ghcr.io/codelibs/fess:15.9.0
+        image: ghcr.io/codelibs/fess:15.10.0
         container_name: fess01
         environment:
           - "SEARCH_ENGINE_HTTP_URL=http://search01:9200"
@@ -312,7 +312,7 @@ Filtrer par étiquette
 Sur ``http://localhost:8080/``, recherchez un mot susceptible de figurer aux trois emplacements.
 Les résultats mêlent des pages du portail, des documents Office du dossier partagé, des PDF des archives, etc., classés par pertinence.
 
-Sur la page de recherche de la 15.9 (thème ``bootstrap``), le filtrage par étiquette se trouve à deux endroits.
+Sur la page de recherche de la 15.10 (thème ``bootstrap``), le filtrage par étiquette se trouve à deux endroits.
 
 - La liste « Étiquette » affichée à côté des résultats de recherche : les étiquettes présentes dans les résultats y figurent avec leur nombre, et un clic restreint les résultats à cette étiquette
 - Le bouton en forme d'engrenage à droite de la zone de recherche : il ouvre « Options de recherche », où vous sélectionnez une ou plusieurs entrées dans la liste « Étiquettes » avant de cliquer sur [Rechercher]. Si vous en sélectionnez plusieurs, les documents portant l'une de ces étiquettes sont inclus ; si vous n'en sélectionnez aucune, tout est inclus
@@ -325,7 +325,7 @@ Liens des résultats de recherche et mappage de chemin
 =====================================================
 
 Lorsque vous cliquez sur un résultat provenant du dossier partagé ou des archives, Fess lit le fichier et le renvoie au navigateur.
-C'est le rôle de « Search File Proxy » dans [Général], activé par défaut.
+C'est le rôle de « Proxy de fichiers de recherche » dans [Général], activé par défaut.
 Les fichiers peuvent ainsi être ouverts même si le navigateur ne peut pas ouvrir directement les URL ``smb://`` ou ``file:``.
 
 Si les mêmes fichiers que les archives sont également publiés sur un serveur web interne (ici ``https://archive.example.com/``) et que vous voulez qu'ils soient ouverts depuis celui-ci, convertissez les URL avec un mappage de chemin.

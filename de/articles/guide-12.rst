@@ -12,7 +12,7 @@ Mit den Datenspeicher-Plugins von Fess können Sie diese Daten datensatzweise im
 Dieser Artikel erklärt die Konfiguration für den Import jeder der drei Quellen sowie das Eingrenzen nach Quelle, die Ausführungszeitpläne und die Prüfung der Ergebnisse.
 Die für alle Datenspeicher gemeinsamen Schritte, etwa die Installation der Plugins, das Schreiben von Handler-Name, Parametern und Skript sowie das Anlegen von Jobs, sind in :doc:`datastore-basics` zusammengefasst.
 Lesen Sie diesen Artikel zuerst.
-Die Einstellungen in diesem Artikel beziehen sich auf Fess 15.9 und die Version 15.9.0 der einzelnen Plugins.
+Die Einstellungen in diesem Artikel beziehen sich auf Fess 15.10 und die Version 15.10.0 der einzelnen Plugins.
 
 Der Aufbau in diesem Artikel
 ============================
@@ -43,7 +43,7 @@ Wenn Sie Fess mit Docker betreiben, geben Sie die drei Plugins durch Leerzeichen
 .. code-block:: yaml
 
     environment:
-      - "FESS_PLUGINS=fess-ds-db:15.9.0 fess-ds-csv:15.9.0 fess-ds-salesforce:15.9.0"
+      - "FESS_PLUGINS=fess-ds-db:15.10.0 fess-ds-csv:15.10.0 fess-ds-salesforce:15.10.0"
 
 Wenn Sie die Plugins über die Administrationsoberfläche oder mit ``fess-setup`` installieren, müssen Sie Fess neu starten.
 

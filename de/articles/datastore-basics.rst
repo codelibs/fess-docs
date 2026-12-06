@@ -13,7 +13,7 @@ Der Einstellungsbildschirm für Datenspeicher hat andere Felder als die Einstell
 Welche Werte zur URL, zum Titel usw. werden, müssen Sie selbst angeben, und mit den Standardwerten werden die Dokumente so registriert, dass sie ohne Anmeldung durchsucht werden können.
 Selbst wenn die Verarbeitung fehlschlägt, kann der Job als „OK“ angezeigt werden.
 
-Dieser Artikel erklärt anhand von Fess 15.9 die Mechanismen, die allen Konnektoren gemeinsam sind.
+Dieser Artikel erklärt anhand von Fess 15.10 die Mechanismen, die allen Konnektoren gemeinsam sind.
 An einem kleinen Beispiel mit einer CSV-Datei gehen wir den gesamten Ablauf durch: Installation des Plugins, Konfiguration, Ausführung und Prüfung der Ergebnisse.
 Authentifizierung und Parameter der einzelnen Konnektoren finden Sie in den Artikeln und Referenzen, die am Ende aufgeführt sind.
 
@@ -36,7 +36,7 @@ Das Plugin installieren
 =======================
 
 Als Beispiel verwenden wir hier den CSV-Konnektor ``fess-ds-csv``.
-Die Plugin-Version muss zur Minor-Version des verwendeten Fess passen (für Fess 15.9 also 15.9.x).
+Die Plugin-Version muss zur Minor-Version des verwendeten Fess passen (für Fess 15.10 also 15.10.x).
 
 Um es über die Administrationsoberfläche zu installieren, klicken Sie unter [System] > [Plugin] auf [Installieren].
 Wählen Sie auf der Registerkarte [Remote] in der Auswahlliste ``fess-ds-csv`` aus und klicken Sie auf [Installieren].
@@ -46,7 +46,7 @@ In Umgebungen, die aus dem ZIP-Paket oder per RPM / DEB installiert wurden, kön
 
 .. code-block:: bash
 
-    bin/fess-setup install plugin fess-ds-csv:15.9.0
+    bin/fess-setup install plugin fess-ds-csv:15.10.0
 
 Bei Docker fügen Sie ``FESS_PLUGINS`` zu ``environment`` von ``fess01`` in ``compose.yaml`` hinzu, damit das Plugin beim Start installiert wird.
 Mehrere Plugins werden durch Leerzeichen getrennt aufgeführt (nicht durch Kommas).
@@ -54,7 +54,7 @@ Mehrere Plugins werden durch Leerzeichen getrennt aufgeführt (nicht durch Komma
 .. code-block:: yaml
 
     environment:
-      - "FESS_PLUGINS=fess-ds-csv:15.9.0"
+      - "FESS_PLUGINS=fess-ds-csv:15.10.0"
 
 .. code-block:: bash
 

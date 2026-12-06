@@ -11,7 +11,7 @@ Auch die Volltextsuche eines NAS lässt sich nicht geräteübergreifend nutzen.
 
 Eine Möglichkeit, dieses Problem zu lösen, ist ein eigener Volltextsuchserver für die Fileserver.
 Diese Seite fasst zusammen, was Sie vor der Einführung prüfen sollten, wenn Sie Fileserver mit Fess, einem Open-Source-Volltextsuchserver, durchsuchbar machen möchten.
-Der Inhalt bezieht sich auf Fess 15.9.
+Der Inhalt bezieht sich auf Fess 15.10.
 
 Zielgruppe
 ==========
@@ -54,7 +54,7 @@ Die Einstellung erfolgt in der Verwaltungsoberfläche unter [Crawler] > [Dateisy
      - ``gcs://bucket-name/prefix/``
      - Google Cloud Storage (erfordert das Plugin ``fess-storage-gcs``)
 
-Welche Protokolle Fess selbst verarbeitet, bestimmt die Einstellung ``crawler.file.protocols``; ihr Standardwert in 15.9 ist ``file,smb,smb1,ftp``.
+Welche Protokolle Fess selbst verarbeitet, bestimmt die Einstellung ``crawler.file.protocols``; ihr Standardwert in 15.10 ist ``file,smb,smb1,ftp``.
 ``s3`` und ``gcs`` wurden in 15.9 aus Fess selbst in Plugins ausgelagert.
 Im Docker-Image sind beide Plugins enthalten. Bei einer Installation aus dem ZIP oder den RPM/DEB-Paketen installieren Sie sie unter [System] > [Plugin] und starten Fess vor der Verwendung neu.
 
@@ -174,7 +174,7 @@ Die wichtigsten unterstützten Formate sind:
 Die vollständige Liste finden Sie unter `Durchsuchbare Dateien <https://fess.codelibs.org/de/supported-files.html>`__.
 
 Dateien ohne Text, etwa Bild-PDFs und gescannte Dokumente, lassen sich so nicht im Volltext durchsuchen.
-In Fess 15.9 können Sie OCR mit Tesseract aktivieren, um Text aus Bilddateien, aus in Office-Dokumente eingebetteten Bildern und aus PDFs ohne Text zu lesen.
+In Fess 15.10 können Sie OCR mit Tesseract aktivieren, um Text aus Bilddateien, aus in Office-Dokumente eingebetteten Bildern und aus PDFs ohne Text zu lesen.
 OCR ist standardmäßig deaktiviert.
 Installieren Sie ``tesseract`` auf dem Host, auf dem der Crawler läuft, und setzen Sie ``crawler.document.ocr.enabled=true``.
 PDFs, bei denen nur einzelne Seiten gescannte Bilder sind, werden nicht erfasst.

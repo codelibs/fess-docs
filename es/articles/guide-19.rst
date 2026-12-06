@@ -8,7 +8,9 @@ Introducción
 En lugar de abrir los resultados de búsqueda uno por uno y compararlos, a menudo se desea hacer una pregunta como "¿Cuál es la fecha límite para presentar los gastos?" y recibir una respuesta basada en los documentos internos.
 El modo de búsqueda IA de Fess (chat RAG) hace que el propio Fess busque los documentos relacionados con la pregunta, entrega su contenido a un LLM (modelo de lenguaje de gran tamaño) para que genere una respuesta y la devuelve junto con enlaces a los documentos en los que se basa.
 
-En este artículo se explica cómo poner en marcha el modo de búsqueda IA en Fess 15.9, cómo limitar quién puede usarlo y qué documentos consulta, y cómo comprobar su funcionamiento en la página de búsqueda y a través de la API.
+El modo de búsqueda IA es una función experimental que en el futuro puede cambiar de forma incompatible o eliminarse (consulte `Funciones experimentales <https://fess.codelibs.org/es/stable/config/experimental-features.html>`__).
+
+En este artículo se explica cómo poner en marcha el modo de búsqueda IA en Fess 15.10, cómo limitar quién puede usarlo y qué documentos consulta, y cómo comprobar su funcionamiento en la página de búsqueda y a través de la API.
 Al terminar los pasos de este artículo, podrá:
 
 - Elegir uno de los cuatro proveedores de LLM e instalar el plugin y la configuración correspondientes
@@ -53,7 +55,7 @@ Las conversaciones también se pierden al reiniciar Fess.
 Elegir un proveedor de LLM
 ==========================
 
-En Fess 15.9, la conexión con un LLM la proporciona un plugin ``fess-llm-*`` para cada proveedor.
+En Fess 15.10, la conexión con un LLM la proporciona un plugin ``fess-llm-*`` para cada proveedor.
 El proveedor que se usa se indica con ``rag.llm.name``.
 
 .. list-table::
@@ -111,10 +113,10 @@ El modo de búsqueda IA solo funciona cuando se cumplen los tres elementos sigui
      - ``-Dfess.config.rag.chat.enabled=true`` en ``FESS_JAVA_OPTS``
    * - Un plugin ``fess-llm-*``
      - [Sistema] > [Plugin], o ``bin/fess-setup``
-     - ``FESS_PLUGINS=fess-llm-openai:15.9.0``, etc.
+     - ``FESS_PLUGINS=fess-llm-openai:15.10.0``, etc.
    * - ``rag.llm.name`` y la configuración de conexión de cada proveedor
      - ``rag.llm.name`` en [Sistema] > [General]; la configuración de conexión (``rag.llm.<proveedor>.*``) en ``fess_config.properties``
-     - ``-Dfess.system.rag.llm.name=openai``, ``-Dfess.config.rag.llm.openai.api.key=...``, etc.
+     - ``-Dfess.system.rag.llm.name=openai``; la clave de API en una variable de entorno como ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY``
 
 El valor predeterminado de ``rag.llm.name`` es ``ollama``.
 Si instala solo el plugin de OpenAI y no cambia ``rag.llm.name``, Fess sigue buscando un cliente de Ollama que no existe y el modo de búsqueda IA no se puede usar.
@@ -127,11 +129,11 @@ Ejecutar en Docker (OpenAI y Gemini)
 ====================================
 
 docker-fess incluye archivos Compose de superposición para conectar un LLM.
-En el directorio donde colocó los archivos Compose en :doc:`guide-02`, descargue el archivo de la v15.9.0.
+En el directorio donde colocó los archivos Compose en :doc:`guide-02`, descargue el archivo de la v15.10.0.
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-openai.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-openai.yaml
 
 Guarde la clave de API en una variable de entorno del shell e inicie indicando los tres archivos.
 
@@ -148,8 +150,9 @@ La clave de API y el nombre del modelo se toman de ``OPENAI_API_KEY`` y ``OPENAI
     services:
       fess01:
         environment:
-          - "FESS_PLUGINS=fess-llm-openai:15.9.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.api.key=${OPENAI_API_KEY:-} -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_PLUGINS=fess-llm-openai:15.10.0"
+          - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
 
 Los plugins de ``FESS_PLUGINS`` se instalan al iniciar el contenedor, antes que el propio Fess, así que no hace falta reiniciar por separado.
 Si ``fess01`` ya está en ejecución, este comando vuelve a crear ``fess01`` y la configuración que había cambiado en [General] se pierde junto con el contenedor.
@@ -164,7 +167,8 @@ Este archivo establece el modelo a partir de ``GEMINI_MODEL`` (``gemini-2.5-flas
    En ese caso, prepare su propio archivo Compose que reúna todas las opciones ``-D`` necesarias en un único ``FESS_JAVA_OPTS``.
    ``FESS_JAVA_OPTS`` se divide por los espacios, por lo que no se pueden escribir opciones cuyo valor contenga espacios.
 
-Una clave de API pasada como en ``-Dfess.config.rag.llm.openai.api.key`` se muestra enmascarada en [Información del sistema] > [Información de configuración].
+Una clave de API pasada en la variable de entorno ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` se muestra enmascarada en [Información del sistema] > [Información de configuración].
+Si la pasa como opción de la JVM, como ``-Dfess.config.rag.llm.openai.api.key``, la clave aparece en la lista de procesos, por lo que al arrancar se escribe una advertencia en ``fess.log``.
 Si necesita salir al exterior a través de un proxy interno, añada ``-Dfess.config.http.proxy.host=...`` y ``-Dfess.config.http.proxy.port=...``.
 Los plugins de LLM usan la configuración de proxy común de Fess.
 
@@ -180,7 +184,7 @@ Ejecutar en Docker (Ollama)
    * - Destino
      - Qué se configura
    * - ``fess01``
-     - ``FESS_PLUGINS=fess-llm-ollama:15.9.0``, ``-Dfess.config.rag.chat.enabled=true``, ``-Dfess.config.rag.llm.ollama.api.url=http://ollama01:11434``
+     - ``FESS_PLUGINS=fess-llm-ollama:15.10.0``, ``-Dfess.config.rag.chat.enabled=true``, ``-Dfess.config.rag.llm.ollama.api.url=http://ollama01:11434``
    * - ``ollama01``
      - Imagen ``ollama/ollama:latest``, red ``search_net``, puerto 11434, volumen ``ollama-data`` y asignación de una GPU de NVIDIA
 
@@ -189,7 +193,7 @@ La URL apunta a ``ollama01`` porque el valor predeterminado ``http://localhost:1
 
 ::
 
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-ollama.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-ollama.yaml
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-ollama.yaml up -d
     $ docker exec -it ollama01 ollama pull gemma4:e4b
 
@@ -209,7 +213,7 @@ Configurar sin Docker (ZIP, RPM y DEB)
 
    ::
 
-       $ bin/fess-setup install plugin fess-llm-openai:15.9.0
+       $ bin/fess-setup install plugin fess-llm-openai:15.10.0
 
 2. Añada la configuración a ``fess_config.properties``. Es ``app/WEB-INF/classes/fess_config.properties`` en el paquete ZIP y ``/etc/fess/fess_config.properties`` en los paquetes RPM/DEB
 
@@ -283,7 +287,7 @@ En Docker, puede comprobar en el registro del contenedor si el plugin se instal�
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml logs fess01 | grep -E 'Installing|\[LLM\]'
 
-Si aparece ``Installing fess-llm-openai-15.9.0.jar``, el plugin está instalado.
+Si aparece ``Installing fess-llm-openai-15.10.0.jar``, el plugin está instalado.
 Si a continuación aparece repetidamente ``[LLM] LlmClient not found``, ``rag.llm.name`` no coincide con el plugin instalado.
 
 Limitar los usuarios y los documentos consultados
@@ -362,4 +366,4 @@ Referencias
 - `Chat API <https://fess.codelibs.org/es/stable/api/api-chat.html>`__
 - `Modo de búsqueda IA (para usuarios) <https://fess.codelibs.org/es/stable/user/chat-search.html>`__
 - `Complemento <https://fess.codelibs.org/es/stable/admin/plugin-guide.html>`__
-- `Directorio compose de docker-fess (v15.9.0) <https://github.com/codelibs/docker-fess/tree/v15.9.0/compose>`__
+- `Directorio compose de docker-fess (v15.10.0) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__

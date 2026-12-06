@@ -5,7 +5,7 @@ Registros de búsqueda en OpenSearch Dashboards
 Introducción
 ============
 
-En Fess 15.9, [Información del sistema] > [Registro de búsqueda] de la pantalla de administración muestra la tasa de cero resultados, la tasa de clics, la distribución de posiciones de clic, los tiempos de respuesta, el número de búsquedas por día de la semana y por hora, y el número de búsquedas por rol y por grupo.
+En Fess 15.10, [Información del sistema] > [Registro de búsqueda] de la pantalla de administración muestra la tasa de cero resultados, la tasa de clics, la distribución de posiciones de clic, los tiempos de respuesta, el número de búsquedas por día de la semana y por hora, y el número de búsquedas por rol y por grupo.
 Cada tabla se puede descargar en formato CSV.
 El proceso de encontrar términos de búsqueda problemáticos y corregirlos con sinónimos o coincidencias de clave se explica en :doc:`guide-08`.
 
@@ -39,10 +39,10 @@ Añada los archivos para Dashboards al directorio donde colocó ``compose.yaml``
 ::
 
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-dashboards3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-dashboards3.yaml
     $ mkdir dashboards
-    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/dashboards/Dockerfile
-    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/dashboards/opensearch_dashboards.yml
+    $ curl -L -o dashboards/Dockerfile https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/Dockerfile
+    $ curl -L -o dashboards/opensearch_dashboards.yml https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/dashboards/opensearch_dashboards.yml
 
 Inicie especificando los tres archivos Compose.
 
@@ -50,7 +50,7 @@ Inicie especificando los tres archivos Compose.
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-dashboards3.yaml up -d
 
-En el primer ``up`` se construye, a partir de ``opensearch-dashboards:3.9.0``, una imagen sin el plugin ``securityDashboards``.
+En el primer ``up`` se construye, a partir de ``opensearch-dashboards:3.10.0``, una imagen sin el plugin ``securityDashboards``.
 El contenedor se conecta a ``OPENSEARCH_HOSTS='["http://search01:9200"]'`` en la red ``search_net`` y publica el puerto 5601.
 
 Abra ``http://localhost:5601`` en el navegador; si aparece la página de inicio, ya está en marcha.
@@ -68,7 +68,7 @@ En la versión ZIP se encuentra en ``extension/kibana/fess_log.ndjson`` del dire
 
     $ docker cp fess01:/usr/share/fess/extension/kibana/fess_log.ndjson .
 
-También puede obtener el mismo archivo desde GitHub en ``https://raw.githubusercontent.com/codelibs/fess/fess-15.9.0/src/main/assemblies/extension/kibana/fess_log.ndjson``.
+También puede obtener el mismo archivo desde GitHub en ``https://raw.githubusercontent.com/codelibs/fess/fess-15.10.0/src/main/assemblies/extension/kibana/fess_log.ndjson``.
 
 1. Abra [Dashboards Management] en el menú de la izquierda y seleccione [Saved objects]
 2. Haga clic en [Import], seleccione ``fess_log.ndjson`` e impórtelo
@@ -82,7 +82,7 @@ Cuidado con cómo cuenta el panel incluido
 -----------------------------------------
 
 ``fess_log*`` abarca todos los índices cuyo nombre empieza por ``fess_log``, y las visualizaciones incluidas no filtran por índice.
-En 15.9, los registros de clics contienen el término de búsqueda (``searchWord``) y ``requestedAt``, así que el recuento de "search-term-rank", por ejemplo, suma búsquedas y clics.
+En 15.10, los registros de clics contienen el término de búsqueda (``searchWord``) y ``requestedAt``, así que el recuento de "search-term-rank", por ejemplo, suma búsquedas y clics.
 Si utiliza el modo Búsqueda IA, los registros de chat (``fess_log.chat_log``) también se mezclan en los recuentos y los tiempos de respuesta.
 
 Para contar solo las búsquedas, introduzca la siguiente condición en la barra de búsqueda de la parte superior del panel antes de consultarlo.
@@ -355,5 +355,5 @@ Referencias
 - `Configuración de Visualización de Registros de Búsqueda <https://fess.codelibs.org/es/stable/config/admin-opensearch-dashboards.html>`__
 - `General <https://fess.codelibs.org/es/stable/admin/general-guide.html>`__
 - `Instalación con Docker (Detalles) <https://fess.codelibs.org/es/stable/install/install-docker.html>`__
-- `Archivos Compose de docker-fess (GitHub) <https://github.com/codelibs/docker-fess/tree/v15.9.0/compose>`__
+- `Archivos Compose de docker-fess (GitHub) <https://github.com/codelibs/docker-fess/tree/v15.10.0/compose>`__
 - `OpenSearch Dashboards <https://opensearch.org/docs/latest/dashboards/index/>`__

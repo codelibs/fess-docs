@@ -6,7 +6,7 @@ Introduction
 ============
 
 When no ``fess-ds-*`` plugin fits your in-house system, or when you want to process every document before it is indexed, you write your own plugin.
-This article is for Java developers. It explains how to create a plugin that runs on Fess 15.9 from an official template, install it, and confirm that it works.
+This article is for Java developers. It explains how to create a plugin that runs on Fess 15.10 from an official template, install it, and confirm that it works.
 
 By following the steps in this article, you will be able to:
 
@@ -14,7 +14,7 @@ By following the steps in this article, you will be able to:
 - Build a data store plugin based on ``fess-ds-example``, add it to Fess, and index documents with it
 - Create an Ingester that processes documents before indexing, based on ``fess-ingest-example``
 
-We assume that Java 21 or later and Maven 3 are available, and that Fess 15.9 is running (:doc:`guide-02`).
+We assume that Java 21 or later and Maven 3 are available, and that Fess 15.10 is running (:doc:`guide-02`).
 How to use the data store configuration screen is explained in :doc:`datastore-basics`; reading it first makes the steps easier to follow.
 
 Types of Plugins
@@ -22,7 +22,7 @@ Types of Plugins
 
 A plugin is a jar file placed in ``app/WEB-INF/plugin/`` under the Fess installation directory.
 Fess determines the type of a plugin from the beginning (prefix) of the jar file name (``PluginHelper.ArtifactType``).
-The types in 15.9 are as follows.
+The types in 15.10 are as follows.
 
 .. list-table::
    :header-rows: 1
@@ -73,16 +73,13 @@ Getting the Template
 --------------------
 
 ``fess-ds-example`` is a repository published as a skeleton for data store plugins.
-Its default branch tracks the version under development (15.10.0-SNAPSHOT), so to build for 15.9, use the commit aligned with 15.9.0.
+The default branch is updated for the next development version, so to build for 15.10, use the commit aligned with 15.10.0.
 
 ::
 
     $ git clone https://github.com/codelibs/fess-ds-example.git
     $ cd fess-ds-example
-    $ git checkout 0252a8b08d7de4eeea7a88c52aa884094ef099be
-
-The only difference between this commit and the default branch is two lines in ``pom.xml`` (the project version and the parent POM version).
-You get the same result by staying on the default branch and changing those two places, described in the next section, for 15.9.
+    $ git checkout 0f595fde5b82ac2ad1688ffa6081fcca0f1771b3
 
 pom.xml
 -------
@@ -93,12 +90,12 @@ The key parts of ``pom.xml`` are the following.
 
     <artifactId>fess-ds-example</artifactId>
     <packaging>jar</packaging>
-    <version>15.9.0-SNAPSHOT</version>
+    <version>15.10.0-SNAPSHOT</version>
 
     <parent>
         <groupId>org.codelibs.fess</groupId>
         <artifactId>fess-parent</artifactId>
-        <version>15.9.0</version>
+        <version>15.10.0</version>
         <relativePath />
     </parent>
 
@@ -118,7 +115,7 @@ The key parts of ``pom.xml`` are the following.
     </dependencies>
 
 Match the ``fess-parent`` version to the version of Fess that the plugin will be installed into.
-In ``fess-parent`` 15.9.0, ``fess.version`` is ``15.9.0``, so the plugin is compiled against the Fess 15.9.0 API.
+In ``fess-parent`` 15.10.0, ``fess.version`` is ``15.10.0``, so the plugin is compiled against the Fess 15.10.0 API.
 Fess itself and the OpenSearch classes are supplied by Fess at runtime, so they are ``provided``.
 The actual ``pom.xml`` also contains other dependencies and build settings, so start by using it as is.
 The ``fess`` jar is not fetched from Maven Central but from the CodeLibs repository declared by ``fess-parent`` (``https://maven.codelibs.org/release/``).
@@ -226,7 +223,7 @@ Building
     $ mvn clean package
 
 Three jars are created in ``target/``.
-The one to install into Fess is ``fess-ds-example-15.9.0-SNAPSHOT.jar``, without ``-sources`` or ``-javadoc``.
+The one to install into Fess is ``fess-ds-example-15.10.0-SNAPSHOT.jar``, without ``-sources`` or ``-javadoc``.
 You can check with ``unzip -l`` that it contains ``fess_ds++.xml`` and ``ExampleDataStore.class``.
 
 Installing
@@ -373,7 +370,7 @@ Registration is done in ``src/main/resources/fess_ingest++.xml``.
 It has the same form as ``fess_ds++.xml``: a component named ``exampleIngester`` with ``<postConstruct name="register">``.
 ``Ingester.register()`` adds the Ingester itself to ``IngestFactory``.
 
-Getting the template, building, installing and restarting follow the same steps as for the data store (the commit for 15.9 is ``8a1e45ddb63a118802287120effd3ce49fb60bfb`` and the jar is ``fess-ingest-example-15.9.0-SNAPSHOT.jar``).
+Getting the template, building, installing and restarting follow the same steps as for the data store (the commit for 15.10 is ``8b9380899d1d53e3a17a5747bb2399880762c92f`` and the jar is ``fess-ingest-example-15.10.0-SNAPSHOT.jar``).
 For your own plugin, start the artifactId with ``fess-ingest-``.
 
 Keep the following points in mind when implementing it.
@@ -390,10 +387,11 @@ Because it affects every crawl, delete it under [System] > [Plugin] once you hav
 Upgrading Fess
 ==============
 
-Build a plugin with the ``fess-parent`` of the same minor version as the Fess it is installed into (15.9.x for Fess 15.9).
+Build a plugin with the ``fess-parent`` of the same minor version as the Fess it is installed into (15.10.x for Fess 15.10).
 Published plugins are also released in a matching version for each Fess minor version.
 
-When you upgrade Fess to 15.10, change the ``fess-parent`` version in ``pom.xml`` accordingly and rebuild.
+When you upgrade Fess to the next minor version, change the ``fess-parent`` version in ``pom.xml`` accordingly and rebuild.
+It has been confirmed that jars built for 15.9.0 can be installed, started and used for crawling on 15.10, but compatibility is not guaranteed, and ``bin/fess-setup check`` reports FAIL. Plugins that use the classes of ``fess-crawler`` must be rebuilt.
 In the [System] > [Plugin] list, delete the old jar, install the new one, and restart.
 ``bin/fess-setup upgrade plugins`` fetches new versions from the plugin repository, so it cannot update your own plugins that are not in the repository.
 

@@ -8,7 +8,7 @@ Einführung
 In einer unternehmensinternen Suchplattform laufen Dokumente zusammen, die durch Berechtigungen geschützt sind.
 In den meisten Einführungsprojekten lautet die Anforderung: Statt Fess-eigene Passwörter zu verteilen, sollen sich die Benutzer über den Identitätsanbieter (IdP) des Unternehmens anmelden, und die Suchergebnisse sollen anhand ihrer Gruppen eingeschränkt werden.
 
-In diesem Artikel nehmen wir in Fess 15.9 die folgenden Einstellungen vor und prüfen jeweils, dass sie funktionieren.
+In diesem Artikel nehmen wir in Fess 15.10 die folgenden Einstellungen vor und prüfen jeweils, dass sie funktionieren.
 
 - Single Sign-On (SSO) mit Entra ID, OpenID Connect, SAML oder SPNEGO
 - Mit „Anmeldung erforderlich“ verhindern, dass nicht angemeldete Benutzer suchen
@@ -28,7 +28,7 @@ In Fess 15.9 wurde die SSO-Authentifizierung aus dem Kern in vier Plugins ausgel
 
    * - Verfahren
      - Plugin
-     - „SSO Type“ (``sso.type``)
+     - „SSO-Typ“ (``sso.type``)
      - Herkunft des Benutzernamens
      - Herkunft von Gruppen und Rollen
    * - Microsoft Entra ID
@@ -58,13 +58,13 @@ Das Vorgehen ist bei allen Verfahren gleich.
 
 1. Plugin installieren und Fess neu starten
 2. Fess beim IdP registrieren. Die Rücksprungadresse (Umleitungs-URI bzw. ACS-URL) ist ``https://<Fess-Host>/sso/``
-3. In der Administrationsoberfläche unter [System] > [Allgemein] die Angaben des IdP im Abschnitt des jeweiligen Verfahrens eintragen, „SSO Type“ auswählen und aktualisieren
+3. In der Administrationsoberfläche unter [System] > [Allgemein] die Angaben des IdP im Abschnitt des jeweiligen Verfahrens eintragen, „SSO-Typ“ auswählen und aktualisieren
 4. ``https://<Fess-Host>/sso/`` im Browser öffnen und prüfen, dass die Anmeldung über den IdP gelingt
 
 Plugin installieren
 -------------------
 
-Das Docker-Image (``ghcr.io/codelibs/fess:15.9.0``) enthält die vier SSO-Plugins (Images mit ``-slim`` im Namen enthalten sie nicht).
+Das Docker-Image (``ghcr.io/codelibs/fess:15.10.0``) enthält die vier SSO-Plugins (Images mit ``-slim`` im Namen enthalten sie nicht).
 Den ZIP-, DEB- und RPM-Paketen liegen sie nicht bei; installieren Sie sie daher unter [System] > [Plugin] über [Installieren] oder mit dem folgenden Befehl.
 
 ::
@@ -72,16 +72,16 @@ Den ZIP-, DEB- und RPM-Paketen liegen sie nicht bei; installieren Sie sie daher 
     $ bin/fess-setup install plugin fess-sso-entraid
 
 Starten Sie Fess nach dem Installieren oder Entfernen neu.
-Verwenden Sie Plugins derselben Minor-Version wie Fess (15.9.x).
+Verwenden Sie Plugins derselben Minor-Version wie Fess (15.10.x).
 
-Wählen Sie „SSO Type“ aus, ohne dass das Plugin installiert ist, führt ``/sso/`` nur zurück zum Anmeldebildschirm, und in ``fess.log`` erscheint einmalig die WARN-Meldung ``No SSO authenticator is registered as ...``.
+Wählen Sie „SSO-Typ“ aus, ohne dass das Plugin installiert ist, führt ``/sso/`` nur zurück zum Anmeldebildschirm, und in ``fess.log`` erscheint einmalig die WARN-Meldung ``No SSO authenticator is registered as ...``.
 
 Speicherort der Einstellungen
 -----------------------------
 
 Die unter [Allgemein] eingegebenen Werte werden in ``system.properties`` gespeichert (beim ZIP-Paket in ``app/WEB-INF/conf/``, bei DEB und RPM in ``/etc/fess/``).
 Die Einstellungen für OpenID Connect, SAML und Entra ID werden bei jeder Anmeldung gelesen und gelten daher sofort nach dem Speichern, ohne Neustart.
-Die SPNEGO-Einstellungen werden im gesamten Prozess gemeinsam genutzt; nach einer Änderung ist daher ein Neustart erforderlich.
+Auch Änderungen der SPNEGO-Einstellungen gelten ab der nächsten Anmeldung. Wenn Sie jedoch das Keytab, ``krb5.conf`` oder die Login-Konfigurationsdatei austauschen, ohne die Einstellungswerte zu ändern, ist ein Neustart erforderlich.
 
 Der Container ``fess01`` in Docker hat kein Volume, sodass die Einstellungen unter [Allgemein] verloren gehen, wenn Sie nach ``docker compose down`` wieder ``up`` ausführen.
 Laden Sie vor dem Neuerstellen des Containers ``system.properties`` unter [Systeminformationen] > [Sicherung] herunter und stellen Sie die Datei nach dem Neuerstellen über denselben Bildschirm per Upload wieder her.
@@ -129,7 +129,7 @@ Tragen Sie die Werte im Abschnitt „Entra ID“ unter [System] > [Allgemein] ei
      - ``entraid.reply.url``
      - ``https://fess.example.com/sso/``
 
-Wählen Sie zum Schluss im Abschnitt „System“ unter „SSO Type“ den Eintrag „Entra ID“ aus und klicken Sie auf [Aktualisieren].
+Wählen Sie zum Schluss im Abschnitt „System“ unter „SSO-Typ“ den Eintrag „Entra ID“ aus und klicken Sie auf [Aktualisieren].
 
 Gruppen und Dokumentberechtigungen in Einklang bringen
 ------------------------------------------------------
@@ -196,7 +196,7 @@ Der Benutzername ist die NameID; das NameID-Format ist standardmäßig das E-Mai
 Unterstützt wird nur die SP-initiierte Anmeldung, die bei ``/sso/`` von Fess beginnt; Anmeldungen, die über eine Kachel im Portal des IdP gestartet werden, werden abgewiesen.
 
 Fügen Sie im Produktivbetrieb ``saml.security.want_assertions_signed=true`` zu ``system.properties`` hinzu, um signierte Assertions zu erzwingen.
-Für die Signatur- und Verschlüsselungseinstellungen gibt es keine Felder unter [Allgemein], und sie lassen sich auch nicht als JVM-Systemeigenschaften angeben; tragen Sie sie daher direkt in die Datei ein.
+Für die Signatur- und Verschlüsselungseinstellungen gibt es keine Felder unter [Allgemein]; tragen Sie sie daher direkt in ``system.properties`` ein (Schlüssel, die nicht in der Datei stehen, werden auch aus ``-Dfess.system.<Schlüssel>`` oder der Umgebungsvariable ``FESS_SYSTEM_<KEY>`` gelesen).
 
 .. warning::
 
@@ -209,7 +209,7 @@ SPNEGO (Windows-integrierte Authentifizierung)
 Damit sich Benutzer an domänenangehörigen Windows-Rechnern ohne Passworteingabe anmelden können, verwenden Sie ``fess-sso-spnego``.
 Erforderlich sind die Registrierung eines SPN im AD (``setspn -S HTTP/<Fess-Hostname> <Dienstkonto>``), das Anlegen von ``krb5.conf`` und ``auth_login.conf`` in ``app/WEB-INF/classes/`` sowie die Intranet-Einstellungen des Browsers.
 Die Gruppen werden über die Einstellungen im Abschnitt „LDAP“ unter [Allgemein] aus dem AD abgerufen.
-Gehen Sie nach `SSO-Konfiguration mit Windows-integrierter Authentifizierung <https://fess.codelibs.org/de/stable/config/sso-spnego.html>`__ vor und starten Sie Fess neu, nachdem Sie die SPNEGO-Felder unter [Allgemein] geändert haben.
+Gehen Sie nach `SSO-Konfiguration mit Windows-integrierter Authentifizierung <https://fess.codelibs.org/de/stable/config/sso-spnego.html>`__ vor. Änderungen der SPNEGO-Felder unter [Allgemein] gelten ab der nächsten Anmeldung.
 
 Prüfen, ob SSO funktioniert
 ===========================
@@ -244,7 +244,7 @@ Nicht angemeldete Benutzer von der Suche ausschließen
 
 Wenn Sie unter [System] > [Allgemein] „Anmeldung erforderlich“ aktivieren, können nicht angemeldete Benutzer nicht mehr suchen.
 
-- Ist SSO verfügbar (Plugin installiert und „SSO Type“ ausgewählt), werden Benutzer, die den Suchbildschirm des mitgelieferten Themes ``bootstrap`` öffnen, automatisch zu ``/sso/`` geleitet und kehren nach der Anmeldung beim IdP zu ihrer ursprünglichen Suche zurück
+- Ist SSO verfügbar (Plugin installiert und „SSO-Typ“ ausgewählt), werden Benutzer, die den Suchbildschirm des mitgelieferten Themes ``bootstrap`` öffnen, automatisch zu ``/sso/`` geleitet und kehren nach der Anmeldung beim IdP zu ihrer ursprünglichen Suche zurück
 - Ohne SSO wird auf dem Suchbildschirm ein Anmeldedialog angezeigt
 - Auch die Such-API unter ``/api/v2/`` ist nicht mehr anonym nutzbar; nur Aufrufe mit Zugriffstoken werden angenommen
 
@@ -257,7 +257,7 @@ TLS am Reverse-Proxy terminieren
 --------------------------------
 
 Terminiert Nginx o. Ä. TLS und leitet die Anfragen per HTTP an Fess weiter, sehen die bei Fess eingehenden Anfragen wie ``http://`` aus.
-In diesem Zustand schlägt die Prüfung der SAML-Assertion (Abgleich von ``Destination``) fehl, und SPNEGO bietet keinen Rückfall auf die Basic-Authentifizierung an.
+In diesem Zustand bietet SPNEGO keinen Rückfall auf die Basic-Authentifizierung an. ``Destination`` und ``Recipient`` von SAML werden mit der aus ``saml.sp.base.url`` gebildeten ACS-URL verglichen; tragen Sie daher unter „SP-Basis-URL“ die von außen sichtbare ``https``-URL ein.
 
 Teilen Sie Fess in ``tomcat_config.properties`` das von außen sichtbare Schema und den Port mit.
 Diese Datei liegt beim ZIP-Paket in ``lib/classes/``, bei DEB, RPM und im Docker-Image in ``/etc/fess/``.
@@ -270,6 +270,8 @@ Diese Datei liegt beim ZIP-Paket in ``lib/classes/``, bei DEB, RPM und im Docker
 
 Reichen Sie auf der Proxy-Seite den ursprünglichen ``Host``-Header unverändert an Fess weiter (bei Nginx ``proxy_set_header Host $host;``).
 Fess setzt den Hostnamen der Anfrage-URL nämlich aus dem ``Host``-Header zusammen.
+Setzen Sie außerdem ``proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`` und fügen Sie die Adresse des Proxys zu ``rate.limit.trusted.proxies`` (Standard ``127.0.0.1,::1``) hinzu, falls sie dort nicht enthalten ist.
+Andernfalls stehen in den Protokollen die IP-Adressen des Proxys, und die Begrenzung der Anmeldeversuche zählt alle Nutzer als eine einzige Adresse.
 
 Setzen Sie außerdem in ``fess_config.properties`` ``session.cookie.secure=true``, damit das Sitzungscookie das Attribut ``Secure`` erhält.
 Standardmäßig (leer) entscheidet Tomcat; in Produktivumgebungen, in denen ein Proxy TLS terminiert, geben Sie ``true`` jedoch explizit an.
@@ -300,7 +302,7 @@ Wie die API aufgerufen wird, behandelt :doc:`guide-11`; hier führen wir nur die
 - Setzen Sie „Läuft ab“ und erstellen Sie das Token nach Ablauf neu. Löschen Sie nicht mehr benötigte Token
 - Bewahren Sie Token auf der Serverseite auf und betten Sie sie nicht in JavaScript ein, das im Browser läuft
 - Lassen Sie „Parametername“ leer. Ist er gesetzt, lassen sich über einen URL-Parameter Berechtigungen hinzufügen
-- Behandeln Sie die Rolle ``admin-accesstoken``, die Token ausstellen kann, und die Rolle ``admin-accesstoken-view``, die deren Werte anzeigen kann, wie Administratoren
+- Behandeln Sie die Rolle ``admin-accesstoken``, die Token ausstellen und deren Werte anzeigen kann, wie Administratoren (der Rolle ``admin-accesstoken-view`` werden die Werte der Token nicht angezeigt)
 
 Aufbewahrungsdauer der Protokolle festlegen
 ===========================================
@@ -321,11 +323,12 @@ Ist die Aufbewahrungsfrist durch interne Vorgaben festgelegt, tragen Sie diese A
 Betrieb mit mehreren Instanzen
 ==============================
 
-In Fess 15.9 liegen die Anmeldesitzungen im Arbeitsspeicher des jeweiligen Fess-Prozesses.
-Auch die während des SSO verwendeten Werte (``state`` bei OpenID Connect, die AuthnRequest-ID bei SAML) werden in der Sitzung abgelegt; wenn Sie mehrere Instanzen hinter einen Load Balancer stellen, aktivieren Sie daher Sticky Sessions, damit derselbe Benutzer immer an dasselbe Fess geleitet wird.
+Anmeldesitzungen von Fess liegen standardmäßig im Arbeitsspeicher des jeweiligen Fess-Prozesses.
+Auch die während des SSO verwendeten Werte (``state`` bei OpenID Connect, die AuthnRequest-ID bei SAML) werden in der Sitzung abgelegt; wenn Sie mehrere Instanzen hinter einen Load Balancer stellen, aktivieren Sie daher entweder Sticky Sessions, damit derselbe Benutzer immer an dasselbe Fess geleitet wird, oder setzen Sie auf allen Instanzen die Umgebungsvariable ``FESS_SESSION_STORE=opensearch``, um die Sitzungen in OpenSearch zu teilen (experimentell).
 Zum Aufbau mit mehreren Instanzen selbst siehe :doc:`guide-14`.
 
-Das Speichern von Sitzungen in OpenSearch zur gemeinsamen Nutzung durch mehrere Instanzen sowie die Passkey-Anmeldung lokaler Benutzer sind Funktionen ab 15.10.
+Wenn Sie Sitzungen teilen, verwenden Sie auf allen Instanzen die SSO-Plugins der Version 15.10. Zu den zu beachtenden Punkten, etwa bei Entra ID, siehe `HTTP-Sitzungen zwischen Knoten teilen <https://fess.codelibs.org/de/stable/config/session-store.html>`__ und die Referenzseite des jeweiligen SSO-Verfahrens.
+Die Passkey-Anmeldung lokaler Benutzer ist ebenfalls eine experimentelle Funktion und standardmäßig deaktiviert.
 
 Weiterführende Artikel
 ======================

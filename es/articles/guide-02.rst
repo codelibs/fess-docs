@@ -6,7 +6,7 @@ Introducción
 ============
 
 Cuando se empieza a evaluar Fess, lo primero que se quiere saber es "¿qué búsquedas puedo hacer si lo ejecuto yo mismo?".
-En este artículo iniciamos Fess 15.9 con Docker, rastreamos unas 20 páginas web y probamos la sintaxis de búsqueda, paso a paso.
+En este artículo iniciamos Fess 15.10 con Docker, rastreamos unas 20 páginas web y probamos la sintaxis de búsqueda, paso a paso.
 
 Como ejemplo utilizamos la "Guía de búsqueda" en español del sitio oficial de Fess (un conjunto de páginas que explican la búsqueda AND, la búsqueda con comodines, etc.).
 Como el objetivo se limita a un único lugar, el rastreo termina en pocos minutos y puede leer el contenido de los resultados para comprobarlos.
@@ -34,7 +34,7 @@ Con los archivos Compose del repositorio docker-fess se inician los dos contened
      - Función
      - Dónde se guardan los datos
    * - ``fess01``
-     - Fess (imagen ``ghcr.io/codelibs/fess:15.9.0``). Ofrece la página de búsqueda y la consola de administración en el puerto 8080
+     - Fess (imagen ``ghcr.io/codelibs/fess:15.10.0``). Ofrece la página de búsqueda y la consola de administración en el puerto 8080
      - Sin volumen (dentro del contenedor)
    * - ``search01``
      - OpenSearch (imagen ``ghcr.io/codelibs/fess-opensearch``). También se publica el puerto 9200
@@ -72,18 +72,18 @@ Si va a seguir usando el entorno, escríbalo también en ``/etc/sysctl.conf``.
 Iniciar Fess
 ============
 
-Obtener los archivos Compose para 15.9.0
-----------------------------------------
+Obtener los archivos Compose para 15.10.0
+-----------------------------------------
 
 Los archivos Compose de la rama predeterminada de docker-fess se actualizan con cada nueva versión.
-Para fijar la versión en 15.9.0, obtenga los archivos de la etiqueta ``v15.9.0``.
+Para fijar la versión en 15.10.0, obtenga los archivos de la etiqueta ``v15.10.0``.
 
 ::
 
     $ mkdir fess-docker
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
 
 ``compose.yaml`` solo define ``fess01``; ``search01``, del que depende ``fess01``, está en ``compose-opensearch3.yaml``.
 Por eso, en todos los comandos ``docker compose`` que siguen se indican siempre los dos archivos con ``-f``.
@@ -140,7 +140,7 @@ Decidir el objetivo
 -------------------
 
 En esta ocasión rastreamos la "Guía de búsqueda" en español del sitio oficial de Fess.
-Son unas 20 páginas bajo ``https://fess.codelibs.org/es/stable/user/``; ``stable`` hace referencia a la documentación de la versión estable actual (15.9).
+Son unas 20 páginas bajo ``https://fess.codelibs.org/es/stable/user/``; ``stable`` hace referencia a la documentación de la versión estable actual (15.10).
 
 Registrar una configuración de rastreo web
 ------------------------------------------
@@ -180,7 +180,7 @@ Cómo mostrar resultados distintos según el departamento se trata en :doc:`guid
 
 .. note::
 
-   Si apunta a URL con número de versión, como ``/es/15.9/``, no se registra ni una sola página.
+   Si apunta a URL con número de versión, como ``/es/15.10/``, no se registra ni una sola página.
    Estas páginas contienen un ``<link rel="canonical">`` que apunta a ``/es/stable/``.
    El rastreador de Fess no registra una página así y, en su lugar, sigue la URL canónica.
    Esa URL queda fuera de la expresión regular de "URLs a incluir en el rastreo", por lo que no se registra nada.
@@ -301,7 +301,7 @@ También se eliminan los volúmenes, y no se puede deshacer.
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down -v
 
-Algunos de los ajustes modificados en [General] se conservan aunque vuelva a crear los contenedores si los indica en ``FESS_JAVA_OPTS`` de ``compose.yaml`` (hay elementos, como los ajustes de conexión de SSO, que no se pueden indicar de esta manera).
+Algunos de los ajustes modificados en [General] se conservan aunque vuelva a crear los contenedores si los indica en ``FESS_JAVA_OPTS`` de ``compose.yaml`` (los ajustes de conexión de SSO también se pueden indicar con ``-Dfess.system.<clave>=valor`` o con variables de entorno ``FESS_SYSTEM_<KEY>``; pase los secretos, como el secreto de cliente, como variables de entorno).
 Para el procedimiento, consulte `Instalación con Docker (Detalles) <https://fess.codelibs.org/es/stable/install/install-docker.html>`__.
 
 Artículos recomendados

@@ -19,7 +19,7 @@ Ist die Konfiguration jedoch fehlerhaft, kommt es zu Zuständen wie diesen:
 Dieser Artikel zeigt für jedes Werkzeug eine minimale Konfiguration, die unverändert übernommen funktioniert, und erklärt, wie die jeweiligen Einstellungen die oben genannten Fallstricke vermeiden.
 Die für alle Datenspeicher gemeinsamen Schritte wie die Installation der Plugins, die Angabe von Handler-Name, Parametern und Skript sowie das Anlegen von Jobs sind in :doc:`datastore-basics` zusammengefasst.
 Lesen Sie diesen Artikel zuerst, bevor Sie fortfahren.
-Die Einstellungen in diesem Artikel beziehen sich auf Fess 15.9 und die Version 15.9.0 der jeweiligen Plugins.
+Die Einstellungen in diesem Artikel beziehen sich auf Fess 15.10 und die Version 15.10.0 der jeweiligen Plugins.
 
 Was wir aufbauen
 ================
@@ -50,7 +50,7 @@ Wenn Sie Fess mit Docker betreiben, können Sie alle Plugins beim Start auf einm
 .. code-block:: yaml
 
     environment:
-      - FESS_PLUGINS=fess-ds-git:15.9.0 fess-ds-atlassian:15.9.0 fess-ds-slack:15.9.0
+      - FESS_PLUGINS=fess-ds-git:15.10.0 fess-ds-atlassian:15.10.0 fess-ds-slack:15.10.0
 
 Wenn Sie die Plugins über die Administrationsoberfläche oder mit ``fess-setup`` installieren, starten Sie Fess nach der Installation neu.
 
@@ -108,7 +108,7 @@ Wählen Sie unter [Crawler] > [Datenspeicher] > [Neu erstellen] als „Handler-N
 
 Die einzelnen Zeilen bedeuten Folgendes:
 
-- ``base_url``: Die ``url`` im Skript ist ``base_url``, unverändert mit dem Pfad innerhalb des Repositorys verkettet. Fehlt die Angabe, ist ``url`` eine leere Zeichenkette; alle Dateien erhalten dann dieselbe Dokument-ID und überschreiben sich gegenseitig. Beenden Sie den Wert mit ``/`` und passen Sie den Branch-Namen an den gecrawlten Branch an (standardmäßig der Standard-Branch des Remotes; zum Ändern ``commit_id`` verwenden).
+- ``base_url``: Die ``url`` im Skript ist ``base_url``, verkettet mit dem Pfad innerhalb des Repositorys (``%``, ``#`` und ``?`` im Pfad werden prozentkodiert). Fehlt die Angabe, ist ``url`` eine leere Zeichenkette; alle Dateien erhalten dann dieselbe Dokument-ID und überschreiben sich gegenseitig. Beenden Sie den Wert mit ``/`` und passen Sie den Branch-Namen an den gecrawlten Branch an (standardmäßig der Standard-Branch des Remotes; zum Ändern ``commit_id`` verwenden).
 - ``username`` / ``password``: werden nur zur Authentifizierung verwendet, wenn beide angegeben sind. Betten Sie das Token nicht in ``uri`` ein, sondern tragen Sie es in ``password`` ein (``password`` wird beim Speichern verschlüsselt, ``uri`` nicht).
 - ``include_pattern``: ein regulärer Ausdruck, der auf den gesamten Pfad innerhalb des Repositorys (z. B. ``docs/setup.md``) passen muss. Es ist keine URL.
 - ``title=path``: Mit ``name``, das nur den Dateinamen enthält, lassen sich gleichnamige Dateien wie ``README.md`` in den Suchergebnissen nicht unterscheiden; deshalb wird der Pfad verwendet.
@@ -364,4 +364,4 @@ Referenzen
 - `Slack-Konnektor <https://fess.codelibs.org/de/stable/config/datastore/ds-slack.html>`__
 - `Datenspeicher-Crawl <https://fess.codelibs.org/de/stable/admin/dataconfig-guide.html>`__
 - `Allgemein <https://fess.codelibs.org/de/stable/admin/general-guide.html>`__
-- `fess-ds-slack 15.9.0 README (Scopes und Berechtigungssynchronisierung) <https://github.com/codelibs/fess-ds-slack/blob/fess-ds-slack-15.9.0/README.md>`__
+- `fess-ds-slack 15.10.0 README (Scopes und Berechtigungssynchronisierung) <https://github.com/codelibs/fess-ds-slack/blob/fess-ds-slack-15.10.0/README.md>`__

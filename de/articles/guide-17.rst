@@ -6,7 +6,7 @@ Einleitung
 ==========
 
 Wenn es kein ``fess-ds-*``-Plugin gibt, das zu Ihrem internen System passt, oder wenn Sie alle Dokumente vor der Indexierung bearbeiten möchten, schreiben Sie ein eigenes Plugin.
-Dieser Artikel richtet sich an Java-Entwickler. Er zeigt, wie Sie aus einer offiziellen Vorlage ein Plugin für Fess 15.9 erstellen, es installieren und seine Funktion prüfen.
+Dieser Artikel richtet sich an Java-Entwickler. Er zeigt, wie Sie aus einer offiziellen Vorlage ein Plugin für Fess 15.10 erstellen, es installieren und seine Funktion prüfen.
 
 Wenn Sie die Schritte dieses Artikels nachvollziehen, können Sie anschließend:
 
@@ -14,7 +14,7 @@ Wenn Sie die Schritte dieses Artikels nachvollziehen, können Sie anschließend:
 - auf Basis von ``fess-ds-example`` ein Datenspeicher-Plugin bauen, in Fess einbinden und damit Dokumente indexieren
 - auf Basis von ``fess-ingest-example`` einen Ingester erstellen, der Dokumente vor der Indexierung bearbeitet
 
-Vorausgesetzt werden Java 21 oder neuer, Maven 3 und ein laufendes Fess 15.9 (:doc:`guide-02`).
+Vorausgesetzt werden Java 21 oder neuer, Maven 3 und ein laufendes Fess 15.10 (:doc:`guide-02`).
 Die Bedienung des Bildschirms für Datenspeicher-Konfigurationen wird in :doc:`datastore-basics` erklärt; wenn Sie ihn zuerst lesen, lassen sich die Schritte leichter nachvollziehen.
 
 Plugin-Typen
@@ -22,7 +22,7 @@ Plugin-Typen
 
 Ein Plugin ist eine jar-Datei, die im Fess-Installationsverzeichnis unter ``app/WEB-INF/plugin/`` liegt.
 Fess bestimmt den Typ eines Plugins anhand des Anfangs (Präfix) des jar-Dateinamens (``PluginHelper.ArtifactType``).
-In 15.9 gibt es folgende Typen.
+In 15.10 gibt es folgende Typen.
 
 .. list-table::
    :header-rows: 1
@@ -73,16 +73,13 @@ Die Vorlage beschaffen
 ----------------------
 
 ``fess-ds-example`` ist ein Repository, das als Gerüst für Datenspeicher-Plugins veröffentlicht wird.
-Sein Standard-Branch folgt der Version in Entwicklung (15.10.0-SNAPSHOT); um für 15.9 zu bauen, verwenden Sie den auf 15.9.0 abgestimmten Commit.
+Der Standard-Branch wird auf die nächste Entwicklungsversion aktualisiert; um für 15.10 zu bauen, verwenden Sie daher den auf 15.10.0 abgestimmten Commit.
 
 ::
 
     $ git clone https://github.com/codelibs/fess-ds-example.git
     $ cd fess-ds-example
-    $ git checkout 0252a8b08d7de4eeea7a88c52aa884094ef099be
-
-Dieser Commit unterscheidet sich vom Standard-Branch nur in zwei Zeilen der ``pom.xml`` (Projektversion und Version des Parent-POM).
-Sie erhalten dasselbe Ergebnis, wenn Sie auf dem Standard-Branch bleiben und die beiden im nächsten Abschnitt genannten Stellen für 15.9 ändern.
+    $ git checkout 0f595fde5b82ac2ad1688ffa6081fcca0f1771b3
 
 pom.xml
 -------
@@ -93,12 +90,12 @@ Die wesentlichen Teile der ``pom.xml`` sind die folgenden.
 
     <artifactId>fess-ds-example</artifactId>
     <packaging>jar</packaging>
-    <version>15.9.0-SNAPSHOT</version>
+    <version>15.10.0-SNAPSHOT</version>
 
     <parent>
         <groupId>org.codelibs.fess</groupId>
         <artifactId>fess-parent</artifactId>
-        <version>15.9.0</version>
+        <version>15.10.0</version>
         <relativePath />
     </parent>
 
@@ -118,7 +115,7 @@ Die wesentlichen Teile der ``pom.xml`` sind die folgenden.
     </dependencies>
 
 Die Version von ``fess-parent`` richtet sich nach der Fess-Version, in die das Plugin installiert wird.
-In ``fess-parent`` 15.9.0 ist ``fess.version`` gleich ``15.9.0``, daher wird gegen die API von Fess 15.9.0 kompiliert.
+In ``fess-parent`` 15.10.0 ist ``fess.version`` gleich ``15.10.0``, daher wird gegen die API von Fess 15.10.0 kompiliert.
 Fess selbst und die OpenSearch-Klassen stellt Fess zur Laufzeit bereit, deshalb sind sie ``provided``.
 Die tatsächliche ``pom.xml`` enthält noch weitere Abhängigkeiten und Build-Einstellungen; verwenden Sie sie zunächst unverändert.
 Das ``fess``-jar wird nicht aus Maven Central geladen, sondern aus dem von ``fess-parent`` deklarierten CodeLibs-Repository (``https://maven.codelibs.org/release/``).
@@ -226,7 +223,7 @@ Bauen
     $ mvn clean package
 
 In ``target/`` entstehen drei jars.
-In Fess installiert wird ``fess-ds-example-15.9.0-SNAPSHOT.jar``, also das jar ohne ``-sources`` oder ``-javadoc``.
+In Fess installiert wird ``fess-ds-example-15.10.0-SNAPSHOT.jar``, also das jar ohne ``-sources`` oder ``-javadoc``.
 Mit ``unzip -l`` können Sie prüfen, dass es ``fess_ds++.xml`` und ``ExampleDataStore.class`` enthält.
 
 Installieren
@@ -373,7 +370,7 @@ Die Registrierung erfolgt in ``src/main/resources/fess_ingest++.xml``.
 Der Aufbau entspricht ``fess_ds++.xml``: eine Komponente namens ``exampleIngester`` mit ``<postConstruct name="register">``.
 ``Ingester.register()`` fügt den Ingester selbst zu ``IngestFactory`` hinzu.
 
-Vorlage beschaffen, bauen, installieren und neu starten funktionieren wie beim Datenspeicher (der Commit für 15.9 ist ``8a1e45ddb63a118802287120effd3ce49fb60bfb``, das jar heißt ``fess-ingest-example-15.9.0-SNAPSHOT.jar``).
+Vorlage beschaffen, bauen, installieren und neu starten funktionieren wie beim Datenspeicher (der Commit für 15.10 ist ``8b9380899d1d53e3a17a5747bb2399880762c92f``, das jar heißt ``fess-ingest-example-15.10.0-SNAPSHOT.jar``).
 Bei Ihrem eigenen Plugin beginnt die artifactId mit ``fess-ingest-``.
 
 Beachten Sie bei der Implementierung folgende Punkte.
@@ -390,10 +387,11 @@ Da er auf alle Crawls wirkt, löschen Sie ihn nach der Prüfung unter [System] >
 Fess aktualisieren
 ==================
 
-Bauen Sie ein Plugin mit dem ``fess-parent`` derselben Minor-Version wie das Fess, in das es installiert wird (für Fess 15.9 also 15.9.x).
+Bauen Sie ein Plugin mit dem ``fess-parent`` derselben Minor-Version wie das Fess, in das es installiert wird (für Fess 15.10 also 15.10.x).
 Auch veröffentlichte Plugins erscheinen für jede Fess-Minor-Version in einer passenden Version.
 
-Wenn Sie Fess auf 15.10 aktualisieren, passen Sie die ``fess-parent``-Version in der ``pom.xml`` an und bauen neu.
+Wenn Sie Fess auf die nächste Minor-Version aktualisieren, passen Sie die ``fess-parent``-Version in der ``pom.xml`` an und bauen neu.
+Es ist bestätigt, dass sich für 15.9.0 gebaute jar-Dateien unter 15.10 installieren, starten und zum Crawlen verwenden lassen; die Kompatibilität ist jedoch nicht garantiert, und ``bin/fess-setup check`` meldet FAIL. Plugins, die Klassen von ``fess-crawler`` verwenden, müssen neu gebaut werden.
 Löschen Sie in der Liste unter [System] > [Plugin] das alte jar, installieren Sie das neue und starten Sie neu.
 ``bin/fess-setup upgrade plugins`` holt neue Versionen aus dem Plugin-Repository; eigene Plugins, die dort nicht liegen, lassen sich damit nicht aktualisieren.
 

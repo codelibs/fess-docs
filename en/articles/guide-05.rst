@@ -9,7 +9,7 @@ Once your internal documents can all be searched from a single Fess, the next qu
 You do not want HR evaluation documents showing up in every employee's search results, and you equally do not want company-wide policies to be visible to only a few people.
 
 In Fess, the values you write in the "Permissions" field of a crawl configuration are recorded with each document, and on every search they are matched against the rights of the user who is logged in.
-In this article, we set up per-department access control in Fess 15.9 and work through to checking which documents each user can see.
+In this article, we set up per-department access control in Fess 15.10 and work through to checking which documents each user can see.
 
 By following the steps in this article, you will be able to:
 
@@ -66,7 +66,7 @@ Roles or Groups?
 Roles and groups are matched in exactly the same way.
 The difference is where the values come from.
 In Fess's own user management, you can assign both roles and groups to each user.
-With LDAP (Active Directory) integration, the groups a user belongs to (``memberOf``) become ``{group}groupname`` (only entries whose DN contains ``ou=Role`` become ``{role}``).
+With LDAP (Active Directory) integration, the groups a user belongs to (``memberOf``) become ``{group}groupname`` (only entries whose DN has an ``ou`` component that is exactly ``Role`` or ``Roles``, ignoring case, become ``{role}``).
 
 In this article, all organizational units such as departments and all employees are expressed as groups, so that the same permission values work for both Fess users and Active Directory.
 
@@ -170,7 +170,7 @@ The following table shows the Sales example.
      - ``Sales Portal``
    * - URLs
      - ``https://intra.example.com/sales/``
-   * - Included URLs
+   * - Included URLs for Crawling
      - ``https://intra.example.com/sales/.*``
    * - Permissions
      - Delete the default ``{role}guest`` and enter the following two lines

@@ -8,7 +8,7 @@ Fess の設定をコードで管理し、同じ環境を作り直す
 管理画面で積み上げた設定は、誰がいつ何を変えたのかを後から追えません。
 検証環境で確かめた設定を本番に持っていくときも、同じ画面操作を手で繰り返すことになります。
 
-本記事では、Fess 15.9 の設定を Git リポジトリのファイルとして書き、新しく起動した Docker 環境にスクリプトで適用して、適用できたことを確かめるところまでを進めます。
+本記事では、Fess 15.10 の設定を Git リポジトリのファイルとして書き、新しく起動した Docker 環境にスクリプトで適用して、適用できたことを確かめるところまでを進めます。
 使うのは、docker-fess の Compose ファイル、Fess の管理 API、その CLI である fessctl です。
 
 バックアップの対象範囲とリストアの手順は扱いません。
@@ -32,7 +32,7 @@ Fess の設定は 1 か所にまとまっていません。
      - Compose ファイルのイメージタグと ``FESS_PLUGINS``
    * - ``fess_config.properties`` の項目（``app.cipher.key`` など）
      - コンテナ内のファイル
-     - ``FESS_JAVA_OPTS`` の ``-Dfess.config.<キー>``
+     - ``FESS_JAVA_OPTS`` の ``-Dfess.config.<キー>``\ （秘密の値は環境変数 ``FESS_CONFIG_<KEY>``\ ）
    * - ［システム］>［全般］の項目
      - コンテナ内の ``system.properties``
      - ``FESS_JAVA_OPTS`` の ``-Dfess.system.<キー>``
@@ -43,7 +43,7 @@ Fess の設定は 1 か所にまとまっていません。
      - OpenSearch コンテナの ``FESS_DICTIONARY_PATH``
      - 管理 API の辞書アップロード（fessctl）
    * - アクセストークン、暗号鍵の値
-     - トークンは OpenSearch、暗号鍵は起動オプション
+     - トークンは OpenSearch、暗号鍵は環境変数
      - Git に入れず、 ``.env`` や CI のシークレットに置く
 
 docker-fess の ``fess01`` コンテナにはボリュームがないため、 ``system.properties`` は ``docker compose down`` でコンテナと一緒に消えます。
@@ -57,8 +57,8 @@ OpenSearch に保存されるクロール設定などはボリュームに残り
 ::
 
     fess-infra/
-    ├── compose.yaml               docker-fess v15.9.0 のファイル
-    ├── compose-opensearch3.yaml   docker-fess v15.9.0 のファイル
+    ├── compose.yaml               docker-fess v15.10.0 のファイル
+    ├── compose-opensearch3.yaml   docker-fess v15.10.0 のファイル
     ├── compose-site.yaml          自分の環境向けの差分
     ├── dict/
     │   └── synonym.txt            同義語辞書
@@ -72,14 +72,14 @@ Docker 構成を版ごと固定する
 Compose ファイルを取得する
 --------------------------
 
-docker-fess の ``v15.9.0`` タグのファイルを取得します。
-``compose.yaml`` はイメージ ``ghcr.io/codelibs/fess:15.9.0`` を、 ``compose-opensearch3.yaml`` は ``ghcr.io/codelibs/fess-opensearch:3.9.0`` を指しており、版が固定されます。
+docker-fess の ``v15.10.0`` タグのファイルを取得します。
+``compose.yaml`` はイメージ ``ghcr.io/codelibs/fess:15.10.0`` を、 ``compose-opensearch3.yaml`` は ``ghcr.io/codelibs/fess-opensearch:3.10.1`` を指しており、版が固定されます。
 
 ::
 
     $ mkdir fess-infra && cd fess-infra
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
 
 この 2 つのファイルは編集せず、自分の環境の差分は別のファイルに書きます。
 docker-fess の版を上げるときに、ファイルを取得し直すだけで済みます。
@@ -94,11 +94,13 @@ docker-fess の版を上げるときに、ファイルを取得し直すだけ�
     services:
       fess01:
         environment:
-          - "FESS_PLUGINS=fess-ds-git:15.9.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.app.cipher.key=${FESS_CIPHER_KEY:?FESS_CIPHER_KEY is not set} -Dfess.system.purge.searchlog.day=180"
+          - "FESS_PLUGINS=fess-ds-git:15.10.0"
+          - "FESS_CONFIG_APP_CIPHER_KEY=${FESS_CIPHER_KEY:?FESS_CIPHER_KEY is not set}"
+          - "FESS_JAVA_OPTS=-Dfess.system.purge.searchlog.day=180"
 
-- ``FESS_PLUGINS`` には、起動時に取得するプラグインを ``名前:版`` の形式でスペース区切りで書きます。版は Fess と同じ 15.9.x にします。例の ``fess-ds-git`` は、Git リポジトリをデータストアでクロールする場合のプラグインです。取得先は ``maven.codelibs.org`` に固定されているため、ここに書けるのは公開されているプラグインだけで、コンテナからインターネットに出られる必要があります
+- ``FESS_PLUGINS`` には、起動時に取得するプラグインを ``名前:版`` の形式でスペース区切りで書きます。版は Fess と同じ 15.10.x にします。例の ``fess-ds-git`` は、Git リポジトリをデータストアでクロールする場合のプラグインです。取得先は ``maven.codelibs.org`` に固定されているため、ここに書けるのは公開されているプラグインだけで、コンテナからインターネットに出られる必要があります
 - ``-Dfess.config.<キー>`` は ``fess_config.properties`` の同名の項目より優先されます
+- 暗号鍵のような秘密の値は、環境変数 ``FESS_CONFIG_<KEY>``\ （キーを大文字にし、英数字以外の文字を ``_`` に置き換えた名前）で渡します。``-D`` オプションと違い、``ps`` や ``docker top`` に表示されません
 - ``-Dfess.system.<キー>`` は［全般］の項目の既定値になります。例の ``purge.searchlog.day`` は［全般］の「以前の検索ログを削除」の日数です
 
 Compose は ``environment`` を変数名ごとにマージするので、 ``compose.yaml`` にある ``SEARCH_ENGINE_HTTP_URL`` などはそのまま残ります。
@@ -108,7 +110,7 @@ Compose は ``environment`` を変数名ごとにマージするので、 ``comp
 .. note::
 
    ``-Dfess.system.<キー>`` は、 ``system.properties`` にそのキーがないときだけ使われます。
-   管理画面の［全般］で一度でも保存するか ``fessctl general update`` を実行すると、画面の各項目が ``system.properties`` に書き込まれ、以後はそちらが優先されます。
+   管理画面の［全般］の保存や ``fessctl general update`` では、このオプションから来た値のままの項目は ``system.properties`` に書き込まれません。値を変えて保存すると、その値が ``system.properties`` に保存され、以後はそちらが優先されます。
    この状態で ``compose-site.yaml`` の値を変えても、 ``down`` してコンテナを作り直すまで反映されません。
 
 暗号鍵を決める
@@ -129,7 +131,7 @@ Compose は ``environment`` を変数名ごとにマージするので、 ``comp
 バックアップを別の環境に戻すときも同じ鍵が必要です（:doc:`guide-10`）。
 ``.env`` とは別に、パスワード管理ツールなどにも控えておきます。
 
-``FESS_JAVA_OPTS`` の値は ``docker inspect`` で見えます。
+環境変数の値は ``docker inspect`` で見えます。
 これを避けたい場合は、 ``fess_config.properties`` を ``/opt/fess`` にマウントする方法を使います（`Docker でのインストール (詳細) <https://fess.codelibs.org/ja/stable/install/install-docker.html>`__ の「設定ファイルの反映方法」）。
 
 起動する
@@ -152,7 +154,7 @@ Compose コマンドには毎回 3 つのファイルを指定します。
 1. ``http://localhost:8080/admin/`` に ``admin`` / ``admin`` でログインし、求められる新しいパスワード（8 文字以上）を設定します
 2. ［システム］>［アクセストークン］を開き、［新規作成］をクリックします
 3. 「名前」に ``fess-infra``、「パーミッション」に ``{role}admin-api`` を入力して［作成］をクリックします
-4. 一覧から作ったトークンを開き、「トークン」の値をコピーします
+4. 一覧から作ったトークンを開き、「トークン」の欄のコピーのボタンで値をコピーします（値は伏せ字で表示されます）
 
 コピーした値を ``.env`` に追記します。
 
@@ -168,7 +170,7 @@ fessctl を準備する
 ==================
 
 fessctl は、管理 API を呼ぶコマンドラインツールです。
-Fess 15.9 向けの既定値を持つ 0.4.0 を、版を固定してインストールします。
+fessctl は 0.4.0 を、版を固定してインストールします。0.4.0 の ``FESS_VERSION`` の既定値は ``15.9.0`` のため、後の手順で ``15.10.0`` を指定します。
 Python 3.13 以降が必要です。
 
 ::
@@ -179,7 +181,7 @@ Python 3.13 以降が必要です。
 以降のスクリプトでは、応答から値を取り出すために ``jq`` と ``curl`` も使います。
 
 fessctl は、接続先を ``FESS_ENDPOINT`` （既定値 ``http://localhost:8080``）、トークンを ``FESS_ACCESS_TOKEN`` 、接続先の Fess の版を ``FESS_VERSION`` から読みます。
-``FESS_VERSION`` には ``15.9.0`` を指定します。
+``FESS_VERSION`` には ``15.10.0`` を指定します。
 版によって API の呼び方が変わるためです。
 
 接続を確かめます。
@@ -187,7 +189,7 @@ fessctl は、接続先を ``FESS_ENDPOINT`` （既定値 ``http://localhost:808
 ::
 
     $ set -a; . ./.env; set +a
-    $ export FESS_VERSION=15.9.0
+    $ export FESS_VERSION=15.10.0
     $ fessctl ping
     $ fessctl webconfig list
 
@@ -231,7 +233,7 @@ fessctl は、接続先を ``FESS_ENDPOINT`` （既定値 ``http://localhost:808
     cd "$(dirname "$0")"
     if [ -f .env ]; then set -a; . ./.env; set +a; fi
     export FESS_ENDPOINT="${FESS_ENDPOINT:-http://localhost:8080}"
-    export FESS_VERSION=15.9.0
+    export FESS_VERSION=15.10.0
 
     until curl -fsS "$FESS_ENDPOINT/api/v2/health" > /dev/null; do sleep 10; done
     fessctl ping
@@ -295,7 +297,7 @@ fessctl は、接続先を ``FESS_ENDPOINT`` （既定値 ``http://localhost:808
 
        $ fessctl plugin installed
 
-   ``fess-ds-git`` の 15.9.0 が一覧にあれば導入できています。
+   ``fess-ds-git`` の 15.10.0 が一覧にあれば導入できています。
    ``FESS_PLUGINS`` のプラグインは取得に失敗しても Fess の起動は止まらず、 ``docker compose ... logs fess01`` に ``Failed to download`` が出るだけなので、ここで確かめます。
 
 2. ［全般］の値が反映されていること
@@ -377,7 +379,7 @@ Git に書いていない設定（管理画面で直接変えたものなど）�
     set -euo pipefail
     cd "$(dirname "$0")"
     if [ -f .env ]; then set -a; . ./.env; set +a; fi
-    export FESS_VERSION=15.9.0
+    export FESS_VERSION=15.10.0
     dest="backup/$(date +%Y%m%d)"
     umask 077
     mkdir -p "$dest"

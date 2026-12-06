@@ -6,7 +6,8 @@
 ====
 
 用户搜索“我想换一张领薪水的银行卡”，而公司规章里写的是“工资账户变更手续”，关键词搜索就找不到这份文档。
-在 Fess 15.9 中，将正文转换为表示语义的向量再进行搜索的“语义搜索”已内置于本体，无需插件即可使用（根据嵌入模型的连接目标，有时需要添加插件）。
+在 Fess 15.10 中，将正文转换为表示语义的向量再进行搜索的“语义搜索”已内置于本体，无需插件即可使用（根据嵌入模型的连接目标，有时需要添加插件）。
+语义搜索是实验性功能，今后可能进行不兼容的变更或被删除（参见 `实验性（Experimental）功能 <https://fess.codelibs.org/zh-cn/stable/config/experimental-features.html>`__）。
 
 按照本文的步骤操作后，您将能够：
 
@@ -34,7 +35,7 @@ Fess 的语义搜索并不取代关键词搜索（BM25）。
    * - 用句子提问（“怎么申请新电脑”）
      - 换种说法的组合很少，可以全部登记到同义词词典中
    * - 想用中文搜索找到英文文档（需要支持多语言的嵌入模型）
-     - 使用短语、通配符等搜索语法（此时向量搜索本身不会执行）
+     - 使用短语、排除等搜索语法（此时向量搜索本身不会执行）
 
 如果换种说法的组合有限，先尝试同义词词典会更简便。
 根据搜索日志中的零命中词登记同义词的步骤，请参阅 :doc:`guide-08`。
@@ -54,7 +55,7 @@ Fess 内部的处理流程
 
 **带有 k-NN 插件的 OpenSearch**
 
-无论是否使用语义搜索，Fess 15.9 创建的搜索索引都包含 ``knn_vector`` 类型的字段。
+无论是否使用语义搜索，Fess 15.10 创建的搜索索引都包含 ``knn_vector`` 类型的字段。
 Docker 的 ``ghcr.io/codelibs/fess-opensearch`` 镜像和标准发行版 OpenSearch 都包含 k-NN 插件。
 在不包含 k-NN 插件的 minimal 发行版中，无法创建索引，Fess 也无法启动。
 
@@ -85,25 +86,25 @@ Docker 的 ``ghcr.io/codelibs/fess-opensearch`` 镜像和标准发行版 OpenSea
      - 插件 ``fess-llm-bedrock``
      - 使用 Amazon Bedrock 的嵌入模型
 
-请安装与 Fess 相同次版本（15.9.x）的插件，并在安装后重启 Fess。
+请安装与 Fess 相同次版本（15.10.x）的插件，并在安装后重启 Fess。
 OpenAI、Gemini 和 Bedrock 按用量计费，首次执行任务时会一次性产生全部现有文档的使用费用。
 
 最快的方法：用 docker-semanticsearch 试用
 =========================================
 
-docker-semanticsearch 仓库通过 Docker Compose 启动已配置好语义搜索的 Fess 15.9。
+docker-semanticsearch 仓库通过 Docker Compose 启动已配置好语义搜索的 Fess 15.10。
 它会自动将多语言嵌入模型（``paraphrase-multilingual-MiniLM-L12-v2``，384 维）部署到 OpenSearch 的 ML Commons，并完成索引器任务的启用。
 
 ::
 
-    $ git clone --branch v15.9.0 https://github.com/codelibs/docker-semanticsearch.git
+    $ git clone --branch v15.10.0 https://github.com/codelibs/docker-semanticsearch.git
     $ cd docker-semanticsearch
-    $ FESS_THEMES_REF=15.9.x bash ./bin/setup.sh
+    $ bash ./bin/setup.sh
     $ docker compose up -d
     $ docker compose logs -f init-semantic init-fess-chunk
 
 ``setup.sh`` 会从 ``fess-themes`` 仓库获取搜索页面的主题 ``semanticlens``。
-``v15.9.0`` 的默认获取来源 ``main`` 上的主题面向 Fess 15.10 及以后版本（``minFessVersion: 15.10``），因此通过 ``FESS_THEMES_REF`` 指定包含 15.9 用主题的 ``15.9.x`` 分支。
+``FESS_THEMES_REF`` 的默认值是 ``15.10.x``\ ，因此主题从 ``fess-themes`` 中面向 Fess 15.10 的分支 ``15.10.x`` 获取。
 
 首次启动时下载模型（约 490MB）需要几分钟。
 当 ``docker compose ps -a`` 中 ``fess01`` 变为 healthy，且 ``init-semantic`` 和 ``init-fess-chunk`` 变为 ``Exited (0)`` 时，即准备就绪。
@@ -131,8 +132,8 @@ docker-semanticsearch 仓库通过 Docker Compose 启动已配置好语义搜索
 步骤 1：安装插件
 ----------------
 
-在 [系统] > [插件] > [安装] 中选择 ``fess-llm-ollama`` 的 15.9.x 进行安装，然后重启 Fess。
-使用 Docker 时，在 ``compose.yaml`` 的 ``fess01`` 中指定 ``FESS_PLUGINS=fess-llm-ollama:15.9.0``。
+在 [系统] > [插件] > [安装] 中选择 ``fess-llm-ollama`` 的 15.10.x 进行安装，然后重启 Fess。
+使用 Docker 时，在 ``compose.yaml`` 的 ``fess01`` 中指定 ``FESS_PLUGINS=fess-llm-ollama:15.10.0``。
 
 步骤 2：准备嵌入模型
 --------------------
@@ -276,7 +277,7 @@ Docker 容器内的 ``/opt/fess/system.properties`` 也会被读取，但 docker
 **残留了旧插件时代的 rank.fusion.searchers**
 
 15.7 及更早版本的 ``fess-webapp-semantic-search`` 插件需要指定 ``-Drank.fusion.searchers=default,semantic``。
-15.9 的搜索器名为 ``semantic_chunk``，如果此设置仍然存在，语义搜索不会执行，只返回关键词搜索的结果。
+15.10 的搜索器名为 ``semantic_chunk``，如果此设置仍然存在，语义搜索不会执行，只返回关键词搜索的结果。
 启动时会输出 ``rank.fusion.searchers allows 'semantic' but not 'semantic_chunk'`` 这条 WARN 日志。
 请同时检查 JVM 选项和 [系统] > [通用] 中的「系统属性」栏，删除此设置（不指定时会使用全部搜索器）。
 从旧插件迁移的步骤请参阅 `语义搜索 <https://fess.codelibs.org/zh-cn/stable/config/search-semantic.html>`__ 中的“从 15.7 及更早版本迁移”。
@@ -285,10 +286,13 @@ Docker 容器内的 ``/opt/fess/system.properties`` 也会被读取，但 docker
 
 以下查询只通过关键词搜索处理：
 
-- 短语（\ ``"..."``\ ）、通配符、模糊搜索、范围指定
-- 以半角 ``?`` 结尾的句子（如“……是什么?”）。全角“？”不在此列
+- 短语（\ ``"..."``\ ）、范围指定
+- 只由 ``?`` 或 ``*`` 组成的词（例如与前一个词用空格隔开的 ``?``\ ）
 - 排除（\ ``-词``\ 、\ ``NOT 词``\ ）和加权（\ ``词^2``\ ）
 - 指定了排序的搜索
+
+通配符、前缀匹配和模糊搜索的词只要包含文字或数字，就会按输入原样向量化。
+像“……是什么?”这样以半角 ``?`` 结尾的句子，向量搜索同样会执行。
 
 使用 ``label:``\ 、\ ``site:`` 或分面进行筛选不会有问题，因为它们也会作为过滤条件应用于向量搜索。
 
@@ -312,7 +316,7 @@ Docker 容器内的 ``/opt/fess/system.properties`` 也会被读取，但 docker
 
 **第 2 页以后的后半部分结果倾向发生变化**
 
-在 Fess 端进行融合的默认配置中，只有各搜索器的前 200 条（\ ``rank.fusion.window_size``\ ）参与融合，第 101 条以后的结果只来自关键词搜索。
+在 Fess 端进行融合的默认配置中，只有前 100 条（\ ``rank.fusion.window_size``\ （默认 200）的一半）按融合后的顺序排列，第 101 条以后按关键词搜索的顺序排列。
 命中数也会增加仅由向量搜索找到的文档数。
 融合机制和调整项（\ ``rank.fusion.rank_constant``\ 、在 OpenSearch 端融合）请参阅 `混合搜索与 Rank Fusion <https://fess.codelibs.org/zh-cn/stable/config/rank-fusion.html>`__。
 

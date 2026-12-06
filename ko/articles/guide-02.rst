@@ -6,7 +6,7 @@ Docker로 Fess를 실행하고 검색해 보기
 ========
 
 Fess를 검토하기 시작할 때 가장 먼저 알고 싶은 것은 "내 환경에서 실행하면 어떤 검색을 할 수 있는가"입니다.
-이 글에서는 Docker로 Fess 15.9를 기동하고, 웹 페이지 20개 정도를 크롤링한 뒤, 검색 구문을 시험해 보는 데까지 차례대로 진행합니다.
+이 글에서는 Docker로 Fess 15.10을 기동하고, 웹 페이지 20개 정도를 크롤링한 뒤, 검색 구문을 시험해 보는 데까지 차례대로 진행합니다.
 
 소재로는 Fess 공식 사이트에 있는 한국어 "검색 가이드"(AND 검색이나 와일드카드 검색 등을 설명하는 페이지 모음)를 사용합니다.
 대상을 한 곳으로 좁히므로 크롤링은 몇 분 안에 끝나고, 검색 결과의 내용도 직접 읽어 확인할 수 있습니다.
@@ -34,7 +34,7 @@ docker-fess 저장소의 Compose 파일을 사용하면 다음 2개의 컨테이
      - 역할
      - 데이터 저장 위치
    * - ``fess01``
-     - Fess 본체(이미지 ``ghcr.io/codelibs/fess:15.9.0``). 포트 8080에서 검색 화면과 관리 화면을 제공합니다
+     - Fess 본체(이미지 ``ghcr.io/codelibs/fess:15.10.0``). 포트 8080에서 검색 화면과 관리 화면을 제공합니다
      - 볼륨 없음(컨테이너 내부)
    * - ``search01``
      - OpenSearch(이미지 ``ghcr.io/codelibs/fess-opensearch``). 포트 9200도 공개됩니다
@@ -72,18 +72,18 @@ Linux 또는 WSL2에서는 OpenSearch 기동에 필요한 ``vm.max_map_count``\ 
 Fess 기동하기
 =============
 
-15.9.0용 Compose 파일 가져오기
-------------------------------
+15.10.0용 Compose 파일 가져오기
+-------------------------------
 
 docker-fess 기본 브랜치의 Compose 파일은 새 버전 릴리스에 맞춰 갱신됩니다.
-버전을 15.9.0으로 고정하기 위해 ``v15.9.0`` 태그의 파일을 가져옵니다.
+버전을 15.10.0으로 고정하기 위해 ``v15.10.0`` 태그의 파일을 가져옵니다.
 
 ::
 
     $ mkdir fess-docker
     $ cd fess-docker
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose.yaml
-    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.9.0/compose/compose-opensearch3.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose.yaml
+    $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-opensearch3.yaml
 
 ``compose.yaml``\ 에는 ``fess01``\ 만 정의되어 있고, ``fess01``\ 이 의존하는 ``search01``\ 은 ``compose-opensearch3.yaml``\ 에 있습니다.
 따라서 이후의 ``docker compose`` 명령에는 매번 2개의 파일을 ``-f``\ 로 지정합니다.
@@ -140,7 +140,7 @@ docker-fess 기본 브랜치의 Compose 파일은 새 버전 릴리스에 맞춰
 -----------
 
 이번에는 Fess 공식 사이트의 한국어 "검색 가이드"를 크롤링합니다.
-``https://fess.codelibs.org/ko/stable/user/`` 아래에 있는 20페이지 정도이며, ``stable``\ 은 현재 안정판(15.9)의 문서를 가리킵니다.
+``https://fess.codelibs.org/ko/stable/user/`` 아래에 있는 20페이지 정도이며, ``stable``\ 은 현재 안정판(15.10)의 문서를 가리킵니다.
 
 웹 크롤링 설정 등록하기
 -----------------------
@@ -180,7 +180,7 @@ docker-fess 기본 브랜치의 Compose 파일은 새 버전 릴리스에 맞춰
 
 .. note::
 
-   ``/ko/15.9/``\ 와 같이 버전 번호가 붙은 URL을 대상으로 하면 페이지가 하나도 등록되지 않습니다.
+   ``/ko/15.10/``\ 와 같이 버전 번호가 붙은 URL을 대상으로 하면 페이지가 하나도 등록되지 않습니다.
    이 페이지들에는 ``/ko/stable/``\ 을 가리키는 ``<link rel="canonical">``\ 이 들어 있습니다.
    Fess의 크롤러는 그 페이지를 등록하지 않고, 대신 canonical URL을 따라갑니다.
    그 URL이 "크롤링할 URL"의 정규 표현식에서 벗어나므로 아무것도 등록되지 않습니다.
@@ -301,7 +301,7 @@ OpenSearch의 데이터는 볼륨에 남지만, [일반]의 설정은 ``fess01``
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down -v
 
-[일반]에서 변경한 설정 중 일부는 ``compose.yaml``\ 의 ``FESS_JAVA_OPTS``\ 로 지정해 두면 컨테이너를 다시 만들어도 남습니다(SSO 연결 설정처럼 이 방법으로는 지정할 수 없는 항목도 있습니다).
+[일반]에서 변경한 설정 중 일부는 ``compose.yaml``\ 의 ``FESS_JAVA_OPTS``\ 로 지정해 두면 컨테이너를 다시 만들어도 남습니다(SSO 연결 설정도 ``-Dfess.system.<키>=값``\ 이나 환경 변수 ``FESS_SYSTEM_<KEY>``\ 로 지정할 수 있습니다. 클라이언트 시크릿 같은 비밀 값은 환경 변수로 전달하십시오).
 절차는 `Docker 설치 (상세) <https://fess.codelibs.org/ko/stable/install/install-docker.html>`__\ 를 참조하십시오.
 
 다음에 읽을 글

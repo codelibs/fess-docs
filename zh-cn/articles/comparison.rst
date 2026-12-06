@@ -6,11 +6,11 @@ Fess 与其他搜索解决方案的比较
 ====
 
 在为企业内部文档或网站内搜索选型时，候选方案除了 Fess 这样的搜索系统之外，还有基于 OpenSearch 或 Apache Solr 等搜索引擎的自主开发、外部 Web 搜索服务，以及商业企业搜索产品。
-本文先以便于核对的形式整理 Fess 15.9 提供的功能，然后比较它与其他选项在定位上的差异。
+本文先以便于核对的形式整理 Fess 15.10 提供的功能，然后比较它与其他选项在定位上的差异。
 
 .. note::
 
-   关于 Fess 的描述以 15.9 为准。
+   关于 Fess 的描述以 15.10 为准。
    对于其他产品和服务，本文只讨论不易变化的架构差异。功能、价格和供应情况可能会变化，请以各产品的最新资料为准。
 
 Fess 提供的功能
@@ -29,7 +29,7 @@ Fess 是使用 OpenSearch 作为搜索引擎的搜索系统。
    :widths: 22 48 30
 
    * - 项目
-     - 15.9 提供的功能
+     - 15.10 提供的功能
      - 所需条件
    * - Web 爬取
      - 爬取 HTTP/HTTPS 网站。可以设置 Web 认证、请求头和路径映射
@@ -62,26 +62,26 @@ Fess 是使用 OpenSearch 作为搜索引擎的搜索系统。
      - ``/api/v1``\ 、\ ``/json``\ 和 ``/suggest``
      - ``fess-webapp-v1-api``\ 、\ ``fess-webapp-classic-api``
    * - 语义搜索
-     - 将正文分块并向量化，再通过 Rank Fusion 与关键词搜索的结果合并。默认禁用
+     - 将正文分块并向量化，再通过 Rank Fusion 与关键词搜索的结果合并。实验性功能，默认禁用
      - 嵌入模型（OpenSearch 的 ML Commons 或 ``fess-llm-*`` 插件）
    * - AI 搜索模式（RAG）
-     - 由 LLM 以搜索结果为依据进行回答。默认禁用
+     - 由 LLM 以搜索结果为依据进行回答。实验性功能，默认禁用
      - ``fess-llm-ollama``\ 、\ ``fess-llm-openai``\ 、\ ``fess-llm-gemini``\ 、\ ``fess-llm-bedrock`` 中的任意一个
    * - MCP 服务器
      - 让 AI 代理可以通过 ``/mcp`` 搜索 Fess
      - ``fess-webapp-mcp``
    * - 图像搜索
-     - 用文字查找图像（GIF、JPEG、PNG）的多模态搜索
+     - 用文字查找图像（GIF、JPEG、PNG）的多模态搜索（使用实验性的语义搜索）
      - ``fess-webapp-multimodal`` 和 CLIP 服务器
 
 Docker 镜像内置了 4 个 SSO 插件、\ ``fess-storage-s3``\ 、\ ``fess-storage-gcs`` 和 ``fess-script-groovy``\ 。
 其他插件请在 [系统] > [插件] 中安装，然后重启 Fess。
-插件版本请选择与 Fess 相同的次版本（15.9 则为 15.9.x）。
+插件版本请选择与 Fess 相同的次版本（15.10 则为 15.10.x）。
 
 数据存储连接器
 --------------
 
-面向 15.9 发布了以下数据存储插件。
+面向 15.10 发布了以下数据存储插件。
 设置方法请参阅各连接器的参考文档。
 
 .. list-table::
@@ -156,7 +156,7 @@ Fess 也可以连接到现有的 OpenSearch 集群。
 - 放置搜索表单，跳转到 Fess 的搜索界面（主题）
 - 嵌入 Fess Site Search（FSS）的 JavaScript，在页面内显示搜索结果
 
-FSS 会调用 ``/api/v1``\ ，因此在 15.9 中需要 ``fess-webapp-v1-api`` 插件。
+FSS 会调用 ``/api/v1``\ ，因此在 15.10 中需要 ``fess-webapp-v1-api`` 插件。
 操作步骤请参阅 :doc:`guide-03`\ 。
 
 与商业企业搜索产品的区别
@@ -176,7 +176,7 @@ FSS 会调用 ``/api/v1``\ ，因此在 15.9 中需要 ``fess-webapp-v1-api`` �
    * - 访问控制
      - 按角色、组、用户控制，支持 LDAP 和 4 种 SSO 方式
    * - 生成式 AI
-     - AI 搜索模式（RAG）、语义搜索、MCP 服务器。LLM 可从 Ollama（自行运维）、OpenAI、Gemini、Amazon Bedrock 中选择
+     - AI 搜索模式（RAG）和语义搜索（均为实验性功能）、MCP 服务器。LLM 可从 Ollama（自行运维）、OpenAI、Gemini、Amazon Bedrock 中选择
    * - 数据存放位置
      - 索引存放在自行运维的 OpenSearch 中。如果对 LLM 或嵌入使用外部服务，问题和文档正文会被发送到该服务
    * - 运维形态

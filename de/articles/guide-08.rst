@@ -8,7 +8,7 @@ Einführung
 Sobald die Suche genutzt wird, hört man Aussagen wie „Das gesuchte Dokument wird nicht gefunden“ oder „Das gewünschte Dokument steht ganz unten in der Trefferliste“.
 Was bei welchem Suchbegriff geschieht, zeigen die Such- und Klickprotokolle, die Fess aufzeichnet.
 
-In Fess 15.9 enthält die Verwaltungsoberfläche unter [Systeminformationen] > [Suchprotokoll] einen Analysebericht, der Kennzahlen wie die Quote ohne Treffer und die Klickpositionen auswertet.
+In Fess 15.10 enthält die Verwaltungsoberfläche unter [Systeminformationen] > [Suchprotokoll] einen Analysebericht, der Kennzahlen wie die Quote ohne Treffer und die Klickpositionen auswertet.
 Dieser Artikel zeigt, wie Sie auf diesem Bildschirm problematische Suchbegriffe finden, entscheiden, ob Sie sie mit Synonymen, Schlüsselübereinstimmung, Dokument-Boost, verwandten Abfragen oder Stoppwörtern beheben, die Änderung übernehmen und ihre Wirkung auf demselben Bildschirm überprüfen.
 
 Wie Sie Suchprotokolle in OpenSearch Dashboards selbst auswerten, behandelt :doc:`guide-22`; wie Dokumente mit gemischtem japanischem, englischem und chinesischem Text analysiert werden, behandelt :doc:`guide-09`.

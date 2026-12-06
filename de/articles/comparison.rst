@@ -6,11 +6,11 @@ Einleitung
 ==========
 
 Wenn Sie eine Suche für interne Dokumente oder eine Website einrichten, kommen neben Suchsystemen wie Fess auch eine Eigenentwicklung auf Basis einer Suchmaschine wie OpenSearch oder Apache Solr, externe Websuchdienste und kommerzielle Enterprise-Search-Produkte infrage.
-Dieser Artikel stellt zunächst übersichtlich zusammen, was Fess 15.9 bereitstellt, und vergleicht anschließend, wie sich seine Rolle von den anderen Optionen unterscheidet.
+Dieser Artikel stellt zunächst übersichtlich zusammen, was Fess 15.10 bereitstellt, und vergleicht anschließend, wie sich seine Rolle von den anderen Optionen unterscheidet.
 
 .. note::
 
-   Die Angaben zu Fess beziehen sich auf Version 15.9.
+   Die Angaben zu Fess beziehen sich auf Version 15.10.
    Bei anderen Produkten und Diensten behandelt dieser Artikel nur architektonische Unterschiede, die sich kaum ändern. Funktionen, Preise und Verfügbarkeit können sich ändern; prüfen Sie daher die aktuelle Dokumentation des jeweiligen Produkts.
 
 Was Fess bereitstellt
@@ -29,7 +29,7 @@ Einträge, deren Spalte „Voraussetzung“ in der folgenden Tabelle leer ist, f
    :widths: 22 48 30
 
    * - Bereich
-     - Was 15.9 bereitstellt
+     - Was 15.10 bereitstellt
      - Voraussetzung
    * - Web-Crawling
      - Crawlt HTTP/HTTPS-Sites. Web-Authentifizierung, Request-Header und Pfadzuordnungen lassen sich konfigurieren
@@ -62,26 +62,26 @@ Einträge, deren Spalte „Voraussetzung“ in der folgenden Tabelle leer ist, f
      - ``/api/v1``, ``/json`` und ``/suggest``
      - ``fess-webapp-v1-api``, ``fess-webapp-classic-api``
    * - Semantische Suche
-     - Teilt den Inhalt in Chunks auf, vektorisiert sie und führt die Ergebnisse per Rank Fusion mit den Ergebnissen der Stichwortsuche zusammen. Standardmäßig deaktiviert
+     - Teilt den Inhalt in Chunks auf, vektorisiert sie und führt die Ergebnisse per Rank Fusion mit den Ergebnissen der Stichwortsuche zusammen. Experimentelle Funktion, standardmäßig deaktiviert
      - Ein Embedding-Modell (OpenSearch ML Commons oder ein ``fess-llm-*``-Plugin)
    * - KI-Suchmodus (RAG)
-     - Ein LLM beantwortet Fragen auf Grundlage der Suchergebnisse. Standardmäßig deaktiviert
+     - Ein LLM beantwortet Fragen auf Grundlage der Suchergebnisse. Experimentelle Funktion, standardmäßig deaktiviert
      - Eines von ``fess-llm-ollama``, ``fess-llm-openai``, ``fess-llm-gemini``, ``fess-llm-bedrock``
    * - MCP-Server
      - Ermöglicht KI-Agenten, Fess über ``/mcp`` zu durchsuchen
      - ``fess-webapp-mcp``
    * - Bildsuche
-     - Multimodale Suche, die Bilder (GIF, JPEG, PNG) anhand einer Textbeschreibung findet
+     - Multimodale Suche, die Bilder (GIF, JPEG, PNG) anhand einer Textbeschreibung findet (nutzt die experimentelle semantische Suche)
      - ``fess-webapp-multimodal`` und ein CLIP-Server
 
 Das Docker-Image enthält die vier SSO-Plugins, ``fess-storage-s3``, ``fess-storage-gcs`` und ``fess-script-groovy``.
 Andere Plugins installieren Sie unter [System] > [Plugin] und starten Fess anschließend neu.
-Wählen Sie die Plugin-Version passend zur Minor-Version von Fess (15.9.x für 15.9).
+Wählen Sie die Plugin-Version passend zur Minor-Version von Fess (15.10.x für 15.10).
 
 Datenspeicher-Konnektoren
 -------------------------
 
-Für 15.9 sind die folgenden Datenspeicher-Plugins veröffentlicht.
+Für 15.10 sind die folgenden Datenspeicher-Plugins veröffentlicht.
 Die Konfiguration ist in der Referenz des jeweiligen Konnektors beschrieben.
 
 .. list-table::
@@ -156,7 +156,7 @@ Es gibt zwei Möglichkeiten, Fess in eine bestehende Website einzubinden.
 - Ein Suchformular platzieren, das zur Suchoberfläche (Theme) von Fess weiterleitet
 - Das JavaScript von Fess Site Search (FSS) einbetten, um die Suchergebnisse innerhalb der Seite anzuzeigen
 
-FSS ruft ``/api/v1`` auf; in 15.9 ist daher das Plugin ``fess-webapp-v1-api`` erforderlich.
+FSS ruft ``/api/v1`` auf; in 15.10 ist daher das Plugin ``fess-webapp-v1-api`` erforderlich.
 Die Schritte finden Sie in :doc:`guide-03`.
 
 Vergleich mit kommerziellen Enterprise-Search-Produkten
@@ -176,7 +176,7 @@ Wir empfehlen, die infrage kommenden Produkte und Fess unter denselben Bedingung
    * - Zugriffskontrolle
      - Pro Rolle, Gruppe und Benutzer, mit Unterstützung für LDAP und vier SSO-Verfahren
    * - Generative KI
-     - KI-Suchmodus (RAG), semantische Suche und MCP-Server. Das LLM wählen Sie aus Ollama (selbst betrieben), OpenAI, Gemini und Amazon Bedrock
+     - KI-Suchmodus (RAG) und semantische Suche (beide experimentell) sowie MCP-Server. Das LLM wählen Sie aus Ollama (selbst betrieben), OpenAI, Gemini und Amazon Bedrock
    * - Speicherort der Daten
      - Der Index liegt in einem selbst betriebenen OpenSearch. Wenn Sie externe Dienste für das LLM oder die Embeddings nutzen, werden Fragen und Dokumentinhalte an diese Dienste gesendet
    * - Betriebsmodell

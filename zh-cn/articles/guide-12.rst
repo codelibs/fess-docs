@@ -12,7 +12,7 @@
 本文说明如何分别配置这 3 个信息源的导入，以及如何按信息源筛选、安排执行计划和确认结果。
 插件的安装、处理程序名称·参数·脚本的写法、作业的创建等数据存储的通用步骤，已汇总在 :doc:`datastore-basics` 中。
 请先阅读该文章再继续。
-文中的设置值基于 Fess 15.9 和各插件的 15.9.0 版本。
+文中的设置值基于 Fess 15.10 和各插件的 15.10.0 版本。
 
 本文要搭建的结构
 ================
@@ -43,7 +43,7 @@
 .. code-block:: yaml
 
     environment:
-      - "FESS_PLUGINS=fess-ds-db:15.9.0 fess-ds-csv:15.9.0 fess-ds-salesforce:15.9.0"
+      - "FESS_PLUGINS=fess-ds-db:15.10.0 fess-ds-csv:15.10.0 fess-ds-salesforce:15.10.0"
 
 如果通过管理界面或 ``fess-setup`` 安装，则需要重启 Fess。
 
