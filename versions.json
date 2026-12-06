@@ -1,7 +1,7 @@
 {
   "_comment": "Which Fess documentation versions are current, and when each one reaches end of life. The maintenance tables in <lang>/eol.rst are generated from this file by tools/update_eol.py -- edit here, not there.",
   "release": "15.10",
-  "development": "15.10",
+  "development": "15.11",
   "supported": [
     "15.1",
     "15.2",

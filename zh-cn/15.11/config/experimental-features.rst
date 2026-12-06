@@ -1,0 +1,73 @@
+.. _experimental-features:
+
+============================
+实验性（Experimental）功能
+============================
+
+实验性（Experimental）功能是今后可能进行不兼容变更或被删除的功能。不保证对该功能所创建的索引或字段中的数据进行迁移。变更、删除以及转为正式功能会在发行说明和 ``UPGRADING.md`` 中公布。如发现任何问题，请通过论坛等方式告知我们。
+
+处理方式
+==========
+
+- 所有实验性功能默认均为禁用。只要不启用，行为就不会改变。
+- 功能转为正式功能时，会去除实验性标记，并在发行说明中说明。
+- 删除功能时会在发行说明和 ``UPGRADING.md`` 中记载。删除前可能没有弃用过渡期。
+
+适用的功能
+============
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 14 34 24
+
+   * - 功能
+     - 引入版本
+     - 启用设置
+     - 文档
+   * - 通行密钥（WebAuthn）登录
+     - 15.11
+     - ``passkey.enabled=true``
+     - :doc:`security-passkey`
+   * - OpenSearch 会话存储
+     - 15.11
+     - 环境变量 ``FESS_SESSION_STORE=opensearch``
+     - :doc:`session-store`
+   * - 相似文档 API
+     - 15.11
+     - ``api.search.similar=true``
+     - :doc:`../api/api-similar`
+   * - 用户标签
+     - 15.9
+     - ``user.tag.enabled=true``
+     - :doc:`../admin/tagtype-guide`、 :doc:`../api/api-tag`
+   * - 在搜索引擎中执行 Rank Fusion
+     - 15.9
+     - ``rank.fusion.engine.enabled=true``
+     - :ref:`rank-fusion-engine`
+   * - 语义搜索
+     - 15.8
+     - ``content_chunker.search.enabled=true`` (``system.properties``)
+     - :doc:`search-semantic`
+   * - 内容分块
+     - 15.8
+     - ``content_chunker.enabled=true`` (``system.properties``)
+     - :doc:`search-semantic`
+   * - AI 搜索模式（RAG）
+     - 15.5
+     - ``rag.chat.enabled=true``
+     - :doc:`rag-chat`、 :doc:`../api/api-chat`
+
+使用语义搜索的插件（如 ``fess-webapp-multimodal`` ）会用到实验性功能。
+
+启动时的日志
+==============
+
+如果启用了实验性功能，|Fess| 启动时会针对每个功能向 ``fess.log`` 输出一行警告::
+
+    Experimental feature is enabled: feature=passkey, key=passkey.enabled. It may change or be removed in a future release. If you notice any issue, please let us know: https://discuss.codelibs.org/c/FessEN/
+
+联系方式
+==========
+
+- 论坛： https://discuss.codelibs.org/c/FessEN/
+- GitHub Issues： https://github.com/codelibs/fess/issues
