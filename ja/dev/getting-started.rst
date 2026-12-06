@@ -36,7 +36,7 @@
 
 - **Fess**: 15.6
 - **Java**: 21 以降
-- **OpenSearch**: 3.5.0
+- **OpenSearch**: 3.10.1
 - **Maven**: 3.x
 
 主要な技術とフレームワーク
@@ -93,7 +93,7 @@ OpenSearch
 `OpenSearch <https://opensearch.org/>`__ は、
 |Fess| の検索エンジンとして使用されている分散検索・分析エンジンです。
 
-**対応バージョン**: OpenSearch 3.5.0
+**対応バージョン**: OpenSearch 3.10.1
 
 **必須プラグイン:**
 

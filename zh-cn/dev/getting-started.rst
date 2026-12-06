@@ -36,7 +36,7 @@
 
 - **Fess**: 15.3.0
 - **Java**: 21 及以上
-- **OpenSearch**: 3.3.0
+- **OpenSearch**: 3.10.1
 - **Maven**: 3.x
 
 主要技术和框架
@@ -93,7 +93,7 @@ OpenSearch
 `OpenSearch <https://opensearch.org/>`__ 是
 |Fess| 作为搜索引擎使用的分布式搜索・分析引擎。
 
-**支持版本**: OpenSearch 3.3.0
+**支持版本**: OpenSearch 3.10.1
 
 **必需插件:**
 

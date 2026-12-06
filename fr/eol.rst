@@ -32,22 +32,22 @@ Le tableau suivant indique le chemin de mise à niveau recommandé depuis votre 
    * - Version actuelle
      - Chemin recommandé
      - Notes
-   * - 15.x vers 15.5
+   * - 15.x vers 15.10
      - Mise à niveau directe possible
-     - Consultez le `Guide de mise à niveau <15.5/install/upgrade.html>`__
-   * - 14.x vers 15.5
+     - Consultez le `Guide de mise à niveau <15.10/install/upgrade.html>`__
+   * - 14.x vers 15.10
      - Mise à niveau directe possible
      - Portez attention aux modifications des fichiers de configuration
-   * - 13.x vers 15.5
+   * - 13.x vers 15.10
      - Via 14.x recommandé
-     - Mettez à niveau dans l'ordre : 13.x vers 14.19 puis vers 15.5
-   * - 12.x ou antérieur vers 15.5
+     - Mettez à niveau dans l'ordre : 13.x vers 14.19 puis vers 15.10
+   * - 12.x ou antérieur vers 15.10
      - Mise à niveau par étapes requise
      - Montez de 1 à 2 versions majeures à la fois
 
 .. note::
 
-   Pour les procédures de mise à niveau détaillées, consultez le `Guide de mise à niveau <15.5/install/upgrade.html>`__.
+   Pour les procédures de mise à niveau détaillées, consultez le `Guide de mise à niveau <15.10/install/upgrade.html>`__.
    Pour les environnements à grande échelle ou les configurations complexes, nous recommandons de consulter le `support commercial <support-services.html>`__.
 
 Ressources de migration
@@ -55,10 +55,10 @@ Ressources de migration
 
 Documents utiles pour la mise à niveau :
 
-- `Guide de mise à niveau <15.5/install/upgrade.html>`__ - Étapes détaillées de la sauvegarde à la fin de la mise à niveau
+- `Guide de mise à niveau <15.10/install/upgrade.html>`__ - Étapes détaillées de la sauvegarde à la fin de la mise à niveau
 - `Notes de version <https://github.com/codelibs/fess/releases>`__ - Modifications et notes pour chaque version
-- `Dépannage <15.5/install/troubleshooting.html>`__ - Problèmes courants et solutions
-- `Mise à niveau Docker <15.5/install/install-docker.html>`__ - Mise à niveau dans les environnements Docker
+- `Dépannage <15.10/install/troubleshooting.html>`__ - Problèmes courants et solutions
+- `Mise à niveau Docker <15.10/install/install-docker.html>`__ - Mise à niveau dans les environnements Docker
 
 Tableau de maintenance
 =======================
@@ -273,7 +273,7 @@ Q : Combien de temps prend une mise à niveau ?
 
 R : Cela dépend de l'échelle de votre environnement, mais généralement de 2 à 4 heures.
 Pour les environnements à grande échelle ou les configurations complexes, nous recommandons de tester d'abord dans un environnement de pré-production.
-Consultez le `Guide de mise à niveau <15.5/install/upgrade.html>`__ pour plus de détails.
+Consultez le `Guide de mise à niveau <15.10/install/upgrade.html>`__ pour plus de détails.
 
 Q : Que faire si je rencontre un problème avec une version en fin de vie ?
 ---------------------------------------------------------------------------
@@ -298,4 +298,4 @@ Q : La mise à niveau dans un environnement Docker nécessite-t-elle des étapes
 ------------------------------------------------------------------------------------------
 
 R : Vous devrez sauvegarder les volumes Docker et obtenir les nouveaux fichiers Docker Compose.
-Consultez le `Guide d'installation Docker <15.5/install/install-docker.html>`__ pour plus de détails.
+Consultez le `Guide d'installation Docker <15.10/install/install-docker.html>`__ pour plus de détails.

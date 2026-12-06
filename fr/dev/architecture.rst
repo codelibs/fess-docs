@@ -55,7 +55,7 @@ Architecture globale
                         ↓
     ┌─────────────────────────────────────────────────┐
     │               Stockage de données                │
-    │              OpenSearch 3.5.0                   │
+    │              OpenSearch 3.10.1                  │
     └─────────────────────────────────────────────────┘
 
 Description des couches
@@ -100,7 +100,7 @@ Couche d'accès à OpenSearch utilisant DBFlute.
 Couche stockage de données
 ~~~~~~~~~~~~
 
-Utilise OpenSearch 3.5.0 comme moteur de recherche.
+Utilise OpenSearch 3.10.1 comme moteur de recherche.
 
 Structure du projet
 ==============

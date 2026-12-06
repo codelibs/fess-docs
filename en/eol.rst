@@ -32,22 +32,22 @@ The following table shows the recommended upgrade path from your current version
    * - Current Version
      - Recommended Path
      - Notes
-   * - 15.x to 15.5
+   * - 15.x to 15.10
      - Direct upgrade possible
-     - See `Upgrade Guide <15.5/install/upgrade.html>`__
-   * - 14.x to 15.5
+     - See `Upgrade Guide <15.10/install/upgrade.html>`__
+   * - 14.x to 15.10
      - Direct upgrade possible
      - Pay attention to configuration file changes
-   * - 13.x to 15.5
+   * - 13.x to 15.10
      - Via 14.x recommended
-     - Upgrade in order: 13.x to 14.19 to 15.5
-   * - 12.x or earlier to 15.5
+     - Upgrade in order: 13.x to 14.19 to 15.10
+   * - 12.x or earlier to 15.10
      - Staged upgrade required
      - Upgrade 1-2 major versions at a time
 
 .. note::
 
-   For detailed upgrade procedures, see the `Upgrade Guide <15.5/install/upgrade.html>`__.
+   For detailed upgrade procedures, see the `Upgrade Guide <15.10/install/upgrade.html>`__.
    For large-scale environments or complex configurations, we recommend consulting `commercial support <support-services.html>`__.
 
 Migration Resources
@@ -55,10 +55,10 @@ Migration Resources
 
 Useful documents for upgrading:
 
-- `Upgrade Guide <15.5/install/upgrade.html>`__ - Detailed steps from backup to upgrade completion
+- `Upgrade Guide <15.10/install/upgrade.html>`__ - Detailed steps from backup to upgrade completion
 - `Release Notes <https://github.com/codelibs/fess/releases>`__ - Changes and notes for each version
-- `Troubleshooting <15.5/install/troubleshooting.html>`__ - Common problems and solutions
-- `Docker Upgrade <15.5/install/install-docker.html>`__ - Upgrading in Docker environments
+- `Troubleshooting <15.10/install/troubleshooting.html>`__ - Common problems and solutions
+- `Docker Upgrade <15.10/install/install-docker.html>`__ - Upgrading in Docker environments
 
 Maintenance Table
 ==============
@@ -273,7 +273,7 @@ Q: How long does an upgrade take?
 
 A: It depends on the scale of your environment, but typically 2 to 4 hours.
 For large-scale environments or complex configurations, we recommend testing in a staging environment first.
-See the `Upgrade Guide <15.5/install/upgrade.html>`__ for details.
+See the `Upgrade Guide <15.10/install/upgrade.html>`__ for details.
 
 Q: What should I do if I encounter a problem with an end-of-life version?
 --------------------------------------------------------------------------
@@ -298,5 +298,5 @@ Q: Does upgrading in a Docker environment require special steps?
 -----------------------------------------------------------------
 
 A: You will need to back up Docker volumes and obtain the new Docker Compose files.
-See the `Docker Installation Guide <15.5/install/install-docker.html>`__ for details.
+See the `Docker Installation Guide <15.10/install/install-docker.html>`__ for details.
 

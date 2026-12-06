@@ -43,7 +43,7 @@ Por ejemplo, para que los usuarios que pertenecen al grupo developer vean los re
 
 .. warning::
 
-   Un token de acceso con el permiso ``{role}admin-api`` (almacenado como ``Radmin-api``) puede usar todos los endpoints de la Admin API; consulte :doc:`../api/admin/api-admin-overview`. Un usuario con el rol ``admin-accesstoken`` puede emitir un token de este tipo, y un usuario con ``admin-accesstoken-view`` puede mostrar los valores de los tokens, por lo que debe tratar ambos roles como equivalentes al rol de administrador y concederlos únicamente a operadores de confianza.
+   Un token de acceso con el permiso ``{role}admin-api`` (almacenado como ``Radmin-api``) puede usar todos los endpoints de la Admin API; consulte :doc:`../api/admin/api-admin-overview`. Un usuario con el rol ``admin-accesstoken`` puede emitir un token de este tipo y mostrar su valor, por lo que debe tratar este rol como equivalente al rol de administrador y concederlo únicamente a operadores de confianza. Un usuario que solo tiene ``admin-accesstoken-view`` puede abrir la lista y los detalles de los tokens de acceso, pero no se le muestran los valores de los tokens.
 
 Nombre del parámetro
 ::::::::::::::::::::
