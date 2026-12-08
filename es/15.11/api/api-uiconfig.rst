@@ -51,6 +51,7 @@ En caso de éxito (HTTP 200, UiConfigResponse), se devuelve una respuesta con el
           "search_history": true,
           "search_export": false,
           "similar_documents": false,
+          "collapse_type": "none",
           "user_tag": false,
           "popular_word": true,
           "suggest_search_log": true,
@@ -239,6 +240,9 @@ Todos los campos son obligatorios.
    * - ``similar_documents``
      - boolean
      - Si la API de documentos similares (``GET /api/v2/documents/{docId}/similar``) está activada (``api.search.similar``).
+   * - ``collapse_type``
+     - string
+     - Por qué se contraen los resultados de búsqueda (``result.collapsed``): ``none``, ``minhash`` (contenido similar), ``host`` o ``site``.
    * - ``user_tag``
      - boolean
      - Si las etiquetas de usuario están habilitadas (``user.tag.enabled``): los endpoints de etiquetas (``/api/v2/tags``, ``/api/v2/documents/{docId}/tags``) responden y los resultados de búsqueda incluyen ``tags``.

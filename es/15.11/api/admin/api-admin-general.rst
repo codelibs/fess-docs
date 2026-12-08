@@ -259,7 +259,7 @@ activación/desactivación se especifican como las cadenas ``"true"`` /
      - Habilitar/deshabilitar la generación de miniaturas
    * - ``result_collapsed``
      - No
-     - Habilitar o deshabilitar el colapso de documentos similares en los resultados de búsqueda
+     - Por qué se contraen los resultados de búsqueda: ``none``, ``minhash``, ``host`` o ``site``. ``true`` y ``on`` se leen como ``minhash`` y ``false`` como ``none``. ``minhash`` no se puede establecer si ``search_engine.type`` es ``vanilla`` o ``aws``
    * - ``ignore_failure_type``
      - No
      - Tipos de fallo de rastreo a ignorar

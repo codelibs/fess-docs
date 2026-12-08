@@ -38,7 +38,7 @@ Returns the documents that have the same content signature as the document ``doc
 Which Documents Are Returned
 ----------------------------
 
-|Fess| computes a content signature (``content_minhash_bits``) for each document when it is indexed. The API returns the documents whose signature is the same as that of the given document. It is the grouping used by the duplicate report (:doc:`../admin/docreport-guide`), the ``sdh`` search parameter and the ``similar_docs_*`` fields, but it works without result collapsing.
+|Fess| computes a content signature (``content_minhash_bits``) for each document when it is indexed. The API returns the documents whose signature is the same as that of the given document. It is the grouping used by the duplicate report (:doc:`../admin/docreport-guide`), the ``collapse_group`` search parameter and the ``collapsed_docs_*`` fields (when collapsing by similar content), but it works without result collapsing.
 
 - The documents are copies or have almost the same content. A document whose content was edited enough to change the signature is not returned, so this is not a search for documents on a similar topic.
 - ``data`` is an empty array (not an error) when the given document has no content or no word, and when the search engine runs without the CodeLibs plugins (``search_engine.type`` of ``vanilla``, ``aws`` or the deprecated ``cloud``; see :doc:`../config/search-engine-type`).

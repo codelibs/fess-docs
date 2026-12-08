@@ -380,15 +380,17 @@ CSV、JSON、データベースから読んだ値は、スクリプトで変換�
 類似ドキュメントの折りたたみ(collapse)
 ================================
 
-類似(ニアデュプリケート)ドキュメントを ``content_minhash_bits`` フィールドで折りたたんで表示する collapse 機能の設定です。
-``query.collapse.inner.hits.name`` は検索結果中で類似ドキュメントを格納するフィールド名、
-``query.collapse.inner.hits.size`` は1グループあたりに取得する類似ドキュメント数(``0`` は取得しない)、
-``query.collapse.inner.hits.sorts`` は類似ドキュメント取得時のソート条件、
+グループごとに検索結果を1件へ折りたたんで表示する collapse 機能の設定です。
+何で折りたたむかは、管理画面の [システム] > [全般] の「重複結果の折り畳み」で選びます（ :doc:`../admin/general-guide` を参照）。
+``minhash`` は類似(ニアデュプリケート)ドキュメントを ``content_minhash_bits`` フィールドで、 ``host`` は同じホストのドキュメントを、 ``site`` は同じサイトのドキュメントを折りたたみます。
+``query.collapse.inner.hits.name`` は折りたたんだヒットの応答キーの接頭辞(既定値は ``collapsed_docs``)で、複数のドキュメントをまとめたヒットには ``collapsed_docs_count`` と ``collapsed_docs_group`` が付きます。
+``query.collapse.inner.hits.size`` は1グループあたりに取得するドキュメント数(``0`` は取得しない)、
+``query.collapse.inner.hits.sorts`` はそれらのドキュメント取得時のソート条件、
 ``query.collapse.max.concurrent.group.results`` はグループ取得時の最大同時リクエスト数を表します。
 ::
 
     query.collapse.max.concurrent.group.results=4
-    query.collapse.inner.hits.name=similar_docs
+    query.collapse.inner.hits.name=collapsed_docs
     query.collapse.inner.hits.size=0
     query.collapse.inner.hits.sorts=
 

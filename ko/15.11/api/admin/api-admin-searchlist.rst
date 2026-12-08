@@ -121,10 +121,10 @@ SearchList API는 |Fess| 인덱스의 문서를 검색·관리하기 위한 Admi
      - String[]
      - 아니요
      - 고급 검색 조건. 임의의 ``as.<name>``\ (예: ``as.q``)이 고급 검색 조건 빌더에 전달됩니다. name별로 반복 지정 가능합니다.
-   * - ``sdh``
+   * - ``collapse_group``
      - String
      - 아니요
-     - 유사 문서 해시(similar-document hash).
+     - 접기 그룹의 문서를 나열합니다. 검색 결과 항목의 ``collapsed_docs_group`` 을 지정합니다. 이때 검색 결과는 접히지 않습니다. 결과를 접지 않는 동안에는 내용 서명으로 좁혀 검색합니다(CodeLibs 플러그인이 필요하며, 플러그인이 없으면 무시됩니다).
 
 .. note::
 

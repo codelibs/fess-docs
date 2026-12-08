@@ -1226,7 +1226,7 @@ one, fill in ``properties.po`` beside this file.
     - ``4``
   * - query.collapse.inner.hits.name
     - 折りたたみクエリのinner hits名。
-    - ``similar_docs``
+    - ``collapsed_docs``
   * - query.collapse.inner.hits.size
     - 折りたたみクエリのinner hitsのサイズ。
     - ``0``
@@ -1789,7 +1789,7 @@ Web
     - 1ページあたりの検索結果の最大サイズ。
     - ``100``
   * - api.param.max.length
-    - v2 APIの文字列クエリパラメーター（q、sort、sdh）の最大長。OWASP API4:2023。
+    - v2 APIの文字列クエリパラメーター（q、sort、collapse_group）の最大長。OWASP API4:2023。
     - ``1000``
   * - api.param.max.array.size
     - v2 APIの繰り返し指定可能なクエリパラメーターの値の最大数。

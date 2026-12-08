@@ -1437,8 +1437,8 @@ msgstr "페이지당 검색 결과의 기본 크기."
 msgid "Maximum size of search results per page."
 msgstr "페이지당 검색 결과의 최대 크기."
 
-msgid "Maximum length of a v2 API string query parameter (q, sort, sdh). OWASP API4:2023."
-msgstr "v2 API 문자열 쿼리 파라미터(q, sort, sdh)의 최대 길이. OWASP API4:2023."
+msgid "Maximum length of a v2 API string query parameter (q, sort, collapse_group). OWASP API4:2023."
+msgstr "v2 API 문자열 쿼리 파라미터(q, sort, collapse_group)의 최대 길이. OWASP API4:2023."
 
 msgid "Maximum number of values for a v2 API repeatable query parameter."
 msgstr "v2 API 반복 가능 쿼리 파라미터의 최대 값 수."

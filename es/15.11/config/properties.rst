@@ -1226,7 +1226,7 @@ Límite de tasa
     - ``4``
   * - query.collapse.inner.hits.name
     - Nombre de los inner hits para las consultas de colapso.
-    - ``similar_docs``
+    - ``collapsed_docs``
   * - query.collapse.inner.hits.size
     - Tamaño de los inner hits para las consultas de colapso.
     - ``0``
@@ -1789,7 +1789,7 @@ Web
     - Tamaño máximo de los resultados de búsqueda por página.
     - ``100``
   * - api.param.max.length
-    - Longitud máxima de un parámetro de consulta de tipo cadena de la API v2 (q, sort, sdh). OWASP API4:2023.
+    - Longitud máxima de un parámetro de consulta de tipo cadena de la API v2 (q, sort, collapse_group). OWASP API4:2023.
     - ``1000``
   * - api.param.max.array.size
     - Número máximo de valores de un parámetro de consulta repetible de la API v2.

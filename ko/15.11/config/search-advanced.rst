@@ -379,15 +379,17 @@ CSV, JSON, 데이터베이스에서 읽은 값은 스크립트가 변환하지 �
 유사 문서 접기(collapse)
 ================================
 
-유사(니어 중복) 문서를 ``content_minhash_bits`` 필드로 접어서 표시하는 collapse 기능의 설정입니다.
-``query.collapse.inner.hits.name`` 은 검색 결과 중 유사 문서를 저장하는 필드명,
-``query.collapse.inner.hits.size`` 는 1그룹당 취득하는 유사 문서 수( ``0`` 은 취득하지 않음),
-``query.collapse.inner.hits.sorts`` 는 유사 문서 취득 시 정렬 조건,
+그룹별로 검색 결과를 1건으로 접어서 표시하는 collapse 기능의 설정입니다.
+무엇을 기준으로 접을지는 관리 화면의 [시스템] > [일반]에서 「중복 결과 접기」로 선택합니다( :doc:`../admin/general-guide` 참조).
+``minhash`` 는 유사(니어 중복) 문서를 ``content_minhash_bits`` 필드로, ``host`` 는 같은 호스트의 문서를, ``site`` 는 같은 사이트의 문서를 접습니다.
+``query.collapse.inner.hits.name`` 은 접힌 검색 결과 항목의 응답 키 접두사(기본값은 ``collapsed_docs`` )이며, 여러 문서를 묶은 항목에는 ``collapsed_docs_count`` 와 ``collapsed_docs_group`` 이 붙습니다.
+``query.collapse.inner.hits.size`` 는 1그룹당 취득하는 문서 수( ``0`` 은 취득하지 않음),
+``query.collapse.inner.hits.sorts`` 는 해당 문서 취득 시 정렬 조건,
 ``query.collapse.max.concurrent.group.results`` 는 그룹 취득 시 최대 동시 요청 수를 나타냅니다.
 ::
 
     query.collapse.max.concurrent.group.results=4
-    query.collapse.inner.hits.name=similar_docs
+    query.collapse.inner.hits.name=collapsed_docs
     query.collapse.inner.hits.size=0
     query.collapse.inner.hits.sorts=
 

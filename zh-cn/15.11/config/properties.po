@@ -1437,8 +1437,8 @@ msgstr "每页搜索结果的默认大小。"
 msgid "Maximum size of search results per page."
 msgstr "每页搜索结果的最大大小。"
 
-msgid "Maximum length of a v2 API string query parameter (q, sort, sdh). OWASP API4:2023."
-msgstr "v2 API 字符串查询参数（q、sort、sdh）的最大长度。OWASP API4:2023。"
+msgid "Maximum length of a v2 API string query parameter (q, sort, collapse_group). OWASP API4:2023."
+msgstr "v2 API 字符串查询参数（q、sort、collapse_group）的最大长度。OWASP API4:2023。"
 
 msgid "Maximum number of values for a v2 API repeatable query parameter."
 msgstr "v2 API 可重复查询参数的最大值个数。"

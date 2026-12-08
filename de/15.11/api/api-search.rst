@@ -43,8 +43,8 @@ Anfrageparameter
      - Suchsprache. Kann mehrfach angegeben werden (Array). Beispiel: ``en``.
    * - ``ex_q``
      - Zusätzlicher Abfrageausdruck. Kann mehrfach angegeben werden.
-   * - ``sdh``
-     - Ähnlichkeits-Dokument-Hash (similar-document hash).
+   * - ``collapse_group``
+     - Listet die Dokumente einer Zusammenfassungsgruppe (Collapse-Gruppe) auf: Übergeben Sie das ``collapsed_docs_group`` eines Treffers. Die Suche wird dann nicht zusammengefasst. Solange die Ergebnisse nicht zusammengefasst werden, wird nach der Inhaltssignatur gefiltert (dazu sind die CodeLibs-Plugins erforderlich; ohne sie wird der Parameter ignoriert).
    * - ``fields.label``
      - Filtert nach Label-Name. Kann mehrfach angegeben werden. Dies ist der häufigste Anwendungsfall der allgemeinen ``fields.<name>``-Familie; beliebige ``fields.<name>``-Abfrageparameter schränken die Ergebnisse auf Dokumente ein, deren Feld ``<name>`` mit dem angegebenen Wert übereinstimmt.
    * - ``as.*``
@@ -242,7 +242,7 @@ Wenn der Stream während der Übertragung fehlschlägt, wird als letzte Zeile fo
 
 Daher müssen Clients den ersten Schlüssel der letzten Zeile prüfen, um zwischen normalem Abschluss (``data``) und einem Serverfehler (``error``) zu unterscheiden.
 
-Die Abfrage wird mit denselben Parametern wie ``GET /search`` erstellt (``q``, ``sort``, ``num``, ``lang``, ``ex_q``, ``sdh``, ``fields.*``, ``as.*``, ``track_total_hits``, ``facet.*``, ``geo.*``).
+Die Abfrage wird mit denselben Parametern wie ``GET /search`` erstellt (``q``, ``sort``, ``num``, ``lang``, ``ex_q``, ``collapse_group``, ``fields.*``, ``as.*``, ``track_total_hits``, ``facet.*``, ``geo.*``).
 Die Scroll-Suche ist standardmäßig deaktiviert (``api.search.scroll=false``). Solange sie deaktiviert ist, gibt der Endpunkt ``invalid_request`` (400) zurück. Zum Aktivieren setzen Sie in ``fess_config.properties`` ``api.search.scroll=true`` (siehe :doc:`../config/search-scroll`).
 
 Anfrageparameter
@@ -265,8 +265,8 @@ Folgende Parameter sind in der Spezifikation explizit aufgeführt:
      - Zusätzlicher Abfrageausdruck. Kann mehrfach angegeben werden (Array).
    * - ``fields.label``
      - Filtert nach Label-Name. Kann mehrfach angegeben werden (Array). Teil der allgemeinen ``fields.<name>``-Familie (siehe ``GET /search``).
-   * - ``sdh``
-     - Ähnlichkeits-Dokument-Hash (similar-document hash).
+   * - ``collapse_group``
+     - Listet die Dokumente einer Zusammenfassungsgruppe (Collapse-Gruppe) auf: Übergeben Sie das ``collapsed_docs_group`` eines Treffers. Die Suche wird dann nicht zusammengefasst. Solange die Ergebnisse nicht zusammengefasst werden, wird nach der Inhaltssignatur gefiltert (dazu sind die CodeLibs-Plugins erforderlich; ohne sie wird der Parameter ignoriert).
 
 Tabelle: Anfrageparameter
 

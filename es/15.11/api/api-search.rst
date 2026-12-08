@@ -43,8 +43,8 @@ Parámetros de solicitud
      - Idioma de búsqueda. Se puede repetir (array). Ejemplo: ``en``.
    * - ``ex_q``
      - Expresión de consulta adicional. Se puede repetir.
-   * - ``sdh``
-     - Hash de documentos similares (similar-document hash).
+   * - ``collapse_group``
+     - Lista los documentos de un grupo de colapso: indique el ``collapsed_docs_group`` de un resultado. La búsqueda ya no se colapsa. Mientras los resultados no se colapsan, filtra por la firma de contenido (requiere los plugins de CodeLibs; se ignora sin ellos).
    * - ``fields.label``
      - Filtra por nombre de etiqueta. Se puede repetir. Este es el caso más común de la familia genérica ``fields.<name>``: cualquier parámetro de consulta ``fields.<name>`` limita los resultados a documentos donde el campo ``<name>`` coincide con el valor especificado.
    * - ``as.*``
@@ -242,7 +242,7 @@ Si se produce un fallo a mitad del stream, se envía y vacía la siguiente líne
 
 Por este motivo, el cliente debe verificar la primera clave de la última línea para distinguir entre una finalización normal (``data``) y un error del servidor (``error``).
 
-La consulta se construye con el mismo conjunto de parámetros que ``GET /search`` (``q``, ``sort``, ``num``, ``lang``, ``ex_q``, ``sdh``, ``fields.*``, ``as.*``, ``track_total_hits``, ``facet.*``, ``geo.*``).
+La consulta se construye con el mismo conjunto de parámetros que ``GET /search`` (``q``, ``sort``, ``num``, ``lang``, ``ex_q``, ``collapse_group``, ``fields.*``, ``as.*``, ``track_total_hits``, ``facet.*``, ``geo.*``).
 La búsqueda por scroll está deshabilitada de forma predeterminada (``api.search.scroll=false``). Mientras está deshabilitada, se devuelve ``invalid_request`` (400). Para habilitarla, establezca ``api.search.scroll=true`` en ``fess_config.properties`` (consulte :doc:`../config/search-scroll`).
 
 Parámetros de solicitud
@@ -265,8 +265,8 @@ Los parámetros especificados explícitamente en la especificación son los sigu
      - Expresión de consulta adicional. Se puede repetir (array).
    * - ``fields.label``
      - Filtra por nombre de etiqueta. Se puede repetir (array). Forma parte de la familia genérica ``fields.<name>`` (consulte ``GET /search``).
-   * - ``sdh``
-     - Hash de documentos similares (similar-document hash).
+   * - ``collapse_group``
+     - Lista los documentos de un grupo de colapso: indique el ``collapsed_docs_group`` de un resultado. La búsqueda ya no se colapsa. Mientras los resultados no se colapsan, filtra por la firma de contenido (requiere los plugins de CodeLibs; se ignora sin ellos).
 
 Tabla: Parámetros de solicitud
 

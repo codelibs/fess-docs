@@ -374,15 +374,17 @@ OpenSearch 会根据该字段首次被索引的值来创建定义：
 相似文档折叠（collapse）
 ========================
 
-这是使用 ``content_minhash_bits`` 字段对相似（近似重复）文档进行折叠显示的collapse功能配置。
-``query.collapse.inner.hits.name`` 是在搜索结果中存储相似文档的字段名，
-``query.collapse.inner.hits.size`` 是每组获取的相似文档数量（``0`` 表示不获取），
-``query.collapse.inner.hits.sorts`` 是获取相似文档时的排序条件，
+这是将每个分组的文档折叠为一条结果显示的collapse功能配置。
+按什么折叠，在管理界面的 [系统] > [常规] 中通过“折叠重复结果”选择（请参阅 :doc:`../admin/general-guide` ）。
+``minhash`` 使用 ``content_minhash_bits`` 字段折叠相似（近似重复）文档， ``host`` 折叠同一主机的文档， ``site`` 折叠同一站点的文档。
+``query.collapse.inner.hits.name`` 是折叠后的结果的响应键前缀（默认值为 ``collapsed_docs`` ），代表多个文档的结果带有 ``collapsed_docs_count`` 和 ``collapsed_docs_group`` ，
+``query.collapse.inner.hits.size`` 是每组获取的文档数量（``0`` 表示不获取），
+``query.collapse.inner.hits.sorts`` 是获取这些文档时的排序条件，
 ``query.collapse.max.concurrent.group.results`` 是组获取时的最大并发请求数。
 ::
 
     query.collapse.max.concurrent.group.results=4
-    query.collapse.inner.hits.name=similar_docs
+    query.collapse.inner.hits.name=collapsed_docs
     query.collapse.inner.hits.size=0
     query.collapse.inner.hits.sorts=
 

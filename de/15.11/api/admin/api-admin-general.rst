@@ -259,7 +259,7 @@ Admin-Oberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
      - Generierung von Vorschaubildern aktivieren/deaktivieren
    * - ``result_collapsed``
      - Nein
-     - Einklappen ähnlicher Dokumente in den Suchergebnissen aktivieren/deaktivieren
+     - Wonach die Suchergebnisse zusammengefasst werden: ``none``, ``minhash``, ``host`` oder ``site``. ``true`` und ``on`` werden als ``minhash`` und ``false`` als ``none`` gelesen. ``minhash`` kann nicht gesetzt werden, wenn ``search_engine.type`` ``vanilla`` oder ``aws`` ist
    * - ``ignore_failure_type``
      - Nein
      - Zu ignorierende Crawl-Fehlertypen

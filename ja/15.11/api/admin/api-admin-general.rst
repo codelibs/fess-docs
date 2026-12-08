@@ -246,7 +246,7 @@ General APIは、|Fess| の一般設定（システム全般に関わる設定�
      - サムネイル生成の有効/無効
    * - ``result_collapsed``
      - いいえ
-     - 類似ドキュメントの検索結果の折りたたみ表示の有効/無効
+     - 検索結果を何で折り畳むか： ``none`` 、 ``minhash`` 、 ``host`` 、 ``site`` 。 ``true`` と ``on`` は ``minhash`` 、 ``false`` は ``none`` として扱われます。 ``minhash`` は ``search_engine.type`` が ``vanilla`` または ``aws`` の場合は指定できません
    * - ``ignore_failure_type``
      - いいえ
      - 無視するクロール失敗タイプ

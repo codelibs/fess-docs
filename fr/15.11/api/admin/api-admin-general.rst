@@ -257,7 +257,7 @@ spécifiés sous forme de chaînes ``"true"`` / ``"false"``.
      - Activer/désactiver la génération de vignettes
    * - ``result_collapsed``
      - Non
-     - Activer/désactiver le regroupement des documents similaires dans les résultats de recherche
+     - Selon quel critère les résultats de recherche sont réduits : ``none``, ``minhash``, ``host`` ou ``site``. ``true`` et ``on`` sont lues comme ``minhash`` et ``false`` comme ``none``. ``minhash`` ne peut pas être défini lorsque ``search_engine.type`` vaut ``vanilla`` ou ``aws``
    * - ``ignore_failure_type``
      - Non
      - Types d'échec de crawl à ignorer

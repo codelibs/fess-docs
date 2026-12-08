@@ -1437,8 +1437,8 @@ msgstr "Tamaño predeterminado de los resultados de búsqueda por página."
 msgid "Maximum size of search results per page."
 msgstr "Tamaño máximo de los resultados de búsqueda por página."
 
-msgid "Maximum length of a v2 API string query parameter (q, sort, sdh). OWASP API4:2023."
-msgstr "Longitud máxima de un parámetro de consulta de tipo cadena de la API v2 (q, sort, sdh). OWASP API4:2023."
+msgid "Maximum length of a v2 API string query parameter (q, sort, collapse_group). OWASP API4:2023."
+msgstr "Longitud máxima de un parámetro de consulta de tipo cadena de la API v2 (q, sort, collapse_group). OWASP API4:2023."
 
 msgid "Maximum number of values for a v2 API repeatable query parameter."
 msgstr "Número máximo de valores de un parámetro de consulta repetible de la API v2."

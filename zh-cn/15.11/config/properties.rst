@@ -1226,7 +1226,7 @@ one, fill in ``properties.po`` beside this file.
     - ``4``
   * - query.collapse.inner.hits.name
     - 折叠查询的 inner hits 名称。
-    - ``similar_docs``
+    - ``collapsed_docs``
   * - query.collapse.inner.hits.size
     - 折叠查询的 inner hits 大小。
     - ``0``
@@ -1789,7 +1789,7 @@ Web
     - 每页搜索结果的最大大小。
     - ``100``
   * - api.param.max.length
-    - v2 API 字符串查询参数（q、sort、sdh）的最大长度。OWASP API4:2023。
+    - v2 API 字符串查询参数（q、sort、collapse_group）的最大长度。OWASP API4:2023。
     - ``1000``
   * - api.param.max.array.size
     - v2 API 可重复查询参数的最大值个数。
