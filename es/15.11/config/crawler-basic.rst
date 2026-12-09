@@ -392,6 +392,29 @@ orden predeterminado.
 .. note::
    Los valores ``config.crawl.order=sequential`` y ``config.crawl.order=random`` de versiones anteriores siguen funcionando.
 
+URL sin distinguir mayúsculas y minúsculas
+--------------------------------------------
+
+Algunos servidores devuelven la misma página para URL que solo difieren en mayúsculas y minúsculas, como ``/Docs/Index.html`` y ``/docs/index.html``. De forma predeterminada, |Fess| las trata como URL distintas e indexa cada una como un documento independiente.
+
+Desde 15.11, si añade lo siguiente a los "Parámetros de configuración" de una configuración de rastreo web o de archivos, |Fess| las trata como una sola URL:
+
+::
+
+    config.url.ignore.case=true
+
+El valor predeterminado es ``false``. Con ``true``, |Fess| convierte a minúsculas el esquema, el host y la ruta de toda URL que añade a la cola de rastreo: las URL de inicio (rutas), los enlaces encontrados en las páginas, los hijos de los directorios y los destinos de redirección. Las variantes de una URL se unifican en una sola URL y, por tanto, en un solo documento. La información de usuario, la cadena de consulta y el fragmento se conservan tal cual. Las reglas ``Allow:`` y ``Disallow:`` de robots.txt también se comparan sin distinguir mayúsculas y minúsculas en esa configuración de rastreo.
+
+.. warning::
+   Actívelo solo para servidores que traten las URL sin distinguir mayúsculas y minúsculas, como los recursos compartidos de archivos de Windows o IIS. En un servidor que sí las distingue, la URL convertida a minúsculas puede no existir y no podrá obtenerse.
+
+Tenga en cuenta lo siguiente:
+
+- Los filtros de URL (URL incluidas/excluidas), la asignación de rutas, las expresiones regulares de las etiquetas y el campo ``url`` reciben la URL convertida a minúsculas. Escriba los patrones en minúsculas.
+- Los caracteres no ASCII codificados con porcentaje no se convierten. Las URL ``s3:`` y ``gcs:`` no se modifican, porque las claves de objeto distinguen mayúsculas y minúsculas.
+- Los documentos ya indexados con URL en mayúsculas y minúsculas mezcladas no se convierten. Elimínelos en la página de búsqueda (Información del sistema > Búsqueda) de la consola de administración y vuelva a rastrear.
+- El rastreo de almacenes de datos no está cubierto. Para convertir la ``url`` de un rastreo de almacén de datos, use el script de la configuración del almacén de datos.
+
 Configuración de Tamaño de Archivo
 ===================================
 
