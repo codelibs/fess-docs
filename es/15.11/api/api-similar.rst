@@ -38,7 +38,7 @@ Devuelve los documentos que tienen la misma firma de contenido que el documento 
 Qué documentos se devuelven
 ---------------------------
 
-|Fess| calcula una firma de contenido (``content_minhash_bits``) para cada documento al indexarlo. La API devuelve los documentos cuya firma es igual a la del documento dado. Es la misma agrupación que usan el informe de duplicados (:doc:`../admin/docreport-guide`), el parámetro de búsqueda ``sdh`` y los campos ``similar_docs_*``, pero funciona sin agrupar los resultados.
+|Fess| calcula una firma de contenido (``content_minhash_bits``) para cada documento al indexarlo. La API devuelve los documentos cuya firma es igual a la del documento dado. Es la misma agrupación que usan el informe de duplicados (:doc:`../admin/docreport-guide`), el parámetro de búsqueda ``collapse_group`` y los campos ``collapsed_docs_*`` (al contraer por contenido similar), pero funciona sin agrupar los resultados.
 
 - Los documentos devueltos son copias o tienen casi el mismo contenido. Un documento cuyo contenido se editó lo suficiente como para cambiar la firma no se devuelve, por lo que no es una búsqueda de documentos sobre un tema parecido.
 - ``data`` es una matriz vacía (no un error) cuando el documento dado no tiene contenido o ninguna palabra, y cuando el motor de búsqueda funciona sin los plugins de CodeLibs (``search_engine.type`` con ``vanilla``, ``aws`` o el obsoleto ``cloud``; consulte :doc:`../config/search-engine-type`).

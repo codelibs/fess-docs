@@ -121,10 +121,10 @@ Paramètres
      - String[]
      - Non
      - Conditions de recherche avancée. Tout ``as.<name>`` (ex. ``as.q``) est transmis au générateur de conditions de recherche avancée. Peut être spécifié plusieurs fois par nom.
-   * - ``sdh``
+   * - ``collapse_group``
      - String
      - Non
-     - Hachage de document similaire (similar-document hash).
+     - Liste les documents d'un groupe de regroupement : indiquez le ``collapsed_docs_group`` d'un résultat. La recherche n'est alors pas regroupée. Tant que les résultats ne sont pas regroupés, le filtre porte sur la signature de contenu (les plugins CodeLibs sont nécessaires ; sans eux, le paramètre est ignoré).
 
 .. note::
 

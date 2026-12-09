@@ -38,7 +38,7 @@ HTTP 메서드         GET
 반환되는 문서
 -------------
 
-|Fess| 는 문서를 색인에 등록할 때 내용 서명( ``content_minhash_bits`` )을 계산합니다. 이 API는 지정한 문서와 서명이 같은 문서를 반환합니다. 중복 문서 리포트( :doc:`../admin/docreport-guide` ), 검색 파라미터 ``sdh`` , ``similar_docs_*`` 필드와 같은 그룹화이지만, 중복 결과 묶기를 활성화하지 않아도 사용할 수 있습니다.
+|Fess| 는 문서를 색인에 등록할 때 내용 서명( ``content_minhash_bits`` )을 계산합니다. 이 API는 지정한 문서와 서명이 같은 문서를 반환합니다. 중복 문서 리포트( :doc:`../admin/docreport-guide` ), 검색 파라미터 ``collapse_group`` , (유사한 콘텐츠로 접는 경우의) ``collapsed_docs_*`` 필드와 같은 그룹화이지만, 중복 결과 묶기를 활성화하지 않아도 사용할 수 있습니다.
 
 - 반환되는 것은 복사본이나 내용이 거의 같은 문서입니다. 서명이 바뀔 만큼 내용을 편집한 문서는 반환되지 않으므로, 주제가 비슷한 문서를 찾는 기능이 아닙니다.
 - 지정한 문서에 내용이나 단어가 없는 경우와 검색 엔진이 CodeLibs 플러그인 없이 동작하는 경우( ``search_engine.type`` 이 ``vanilla`` , ``aws`` , 사용 중단 예정인 ``cloud`` . :doc:`../config/search-engine-type` 참조)에는 오류가 아니라 ``data`` 가 빈 배열이 됩니다.

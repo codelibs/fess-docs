@@ -121,10 +121,10 @@ Parameter
      - String[]
      - Nein
      - Erweiterte Suchbedingungen. Beliebige ``as.<name>``-Parameter (z. B. ``as.q``) werden an den erweiterten Suchbedingungsgenerator übergeben. Pro Name können mehrere Werte angegeben werden.
-   * - ``sdh``
+   * - ``collapse_group``
      - String
      - Nein
-     - Ähnlichkeits-Dokument-Hash (similar-document hash).
+     - Listet die Dokumente einer Zusammenfassungsgruppe (Collapse-Gruppe) auf: Übergeben Sie das ``collapsed_docs_group`` eines Treffers. Die Suche wird dann nicht zusammengefasst. Solange die Ergebnisse nicht zusammengefasst werden, wird nach der Inhaltssignatur gefiltert (dazu sind die CodeLibs-Plugins erforderlich; ohne sie wird der Parameter ignoriert).
 
 .. note::
 

@@ -387,15 +387,17 @@ Danach lassen sich die Felder über die Such-API verwenden::
 Zusammenfassen ähnlicher Dokumente (Collapse)
 ===============================================
 
-Einstellungen für die Collapse-Funktion, die ähnliche (nahezu doppelte) Dokumente anhand des Feldes ``content_minhash_bits`` zusammenfasst und gebündelt anzeigt.
-``query.collapse.inner.hits.name`` ist der Feldname, unter dem ähnliche Dokumente im Suchergebnis gespeichert werden;
-``query.collapse.inner.hits.size`` ist die Anzahl ähnlicher Dokumente, die pro Gruppe abgerufen werden (``0`` bedeutet kein Abruf);
-``query.collapse.inner.hits.sorts`` gibt die Sortierreihenfolge beim Abruf ähnlicher Dokumente an;
+Einstellungen für die Collapse-Funktion, die die Dokumente einer Gruppe zu einem Treffer zusammenfasst und gebündelt anzeigt.
+Wonach zusammengefasst wird, legen Sie in der Administrationsoberfläche unter [System > Allgemein] bei „Doppelte Ergebnisse ausblenden“ fest (siehe :doc:`../admin/general-guide`):
+``minhash`` fasst ähnliche (nahezu doppelte) Dokumente anhand des Feldes ``content_minhash_bits`` zusammen, ``host`` die Dokumente eines Hosts und ``site`` die Dokumente einer Site.
+``query.collapse.inner.hits.name`` ist das Präfix der Antwortschlüssel eines zusammengefassten Treffers (Standardwert ``collapsed_docs``): Ein Treffer, der mehrere Dokumente vertritt, enthält ``collapsed_docs_count`` und ``collapsed_docs_group``;
+``query.collapse.inner.hits.size`` ist die Anzahl der Dokumente, die pro Gruppe abgerufen werden (``0`` bedeutet kein Abruf);
+``query.collapse.inner.hits.sorts`` gibt die Sortierreihenfolge beim Abruf dieser Dokumente an;
 ``query.collapse.max.concurrent.group.results`` gibt die maximale Anzahl gleichzeitiger Anfragen beim Gruppenabruf an.
 ::
 
     query.collapse.max.concurrent.group.results=4
-    query.collapse.inner.hits.name=similar_docs
+    query.collapse.inner.hits.name=collapsed_docs
     query.collapse.inner.hits.size=0
     query.collapse.inner.hits.sorts=
 

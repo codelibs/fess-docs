@@ -51,6 +51,7 @@ SPA が必要とする初期設定を返します。
           "search_history": true,
           "search_export": false,
           "similar_documents": false,
+          "collapse_type": "none",
           "user_tag": false,
           "popular_word": true,
           "suggest_search_log": true,
@@ -239,6 +240,9 @@ features
    * - ``similar_documents``
      - boolean
      - 類似ドキュメント API（ ``GET /api/v2/documents/{docId}/similar`` ）が有効かどうか（ ``api.search.similar`` ）。
+   * - ``collapse_type``
+     - string
+     - 検索結果を何で折り畳むか（ ``result.collapsed`` ）。 ``none`` 、 ``minhash`` （類似コンテンツ）、 ``host`` 、 ``site`` のいずれかです。
    * - ``user_tag``
      - boolean
      - ユーザーごとのタグ（ ``/api/v2/tags`` 、 ``/api/v2/documents/{docId}/tags`` ）が有効で、検索結果のヒットに ``tags`` が付くかどうか（ ``user.tag.enabled`` ）。

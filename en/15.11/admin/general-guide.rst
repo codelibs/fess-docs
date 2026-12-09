@@ -35,9 +35,18 @@ Configures whether to display a link to the login page on the search screen.
 Collapse Duplicate Results
 ::::::::::::::::::::::::::
 
-Specifies whether to enable collapsing of duplicate results.
+Specifies what the search results are collapsed by. A collapsed search returns one hit for each group of documents.
 
-This item is not shown, and collapsing stays disabled, when ``search_engine.type`` is ``vanilla`` or ``aws`` (see :doc:`../config/search-engine-type`).
+* ``None``: The results are not collapsed.
+* ``Similar content``: Documents with similar (near-duplicate) content are collapsed into one hit.
+* ``Same host``: The documents of one host are collapsed into one hit.
+* ``Same site``: The documents of one site are collapsed into one hit.
+
+The setting (``result.collapsed``) and the Admin API express them as ``none``, ``minhash``, ``host`` and ``site``. Of the values of the former on/off switch, ``true`` and ``on`` are read as ``minhash`` and ``false`` as ``none``.
+
+When ``search_engine.type`` is ``vanilla`` or ``aws``, "Similar content" is not offered, and a stored ``minhash`` is treated as ``none``. "Same host" and "Same site" need no plugin, so they can be selected (see :doc:`../config/search-engine-type`).
+
+When collapsing by "Same host" or "Same site", the number of hits and the number of pages count the hosts or sites, not the documents.
 
 Show Thumbnail
 ::::::::::::::

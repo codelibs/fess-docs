@@ -385,15 +385,17 @@ The fields can then be used through the search API::
 Similar Document Collapsing (collapse)
 =======================================
 
-Settings for the collapse feature that folds similar (near-duplicate) documents using the ``content_minhash_bits`` field.
-``query.collapse.inner.hits.name`` is the field name that stores similar documents within search results,
-``query.collapse.inner.hits.size`` is the number of similar documents to retrieve per group (``0`` means none are retrieved),
-``query.collapse.inner.hits.sorts`` is the sort condition for retrieving similar documents, and
+Settings for the collapse feature that folds the documents of a group into one hit.
+What the results are collapsed by is chosen under "Collapse Duplicate Results" in [System > General] of the admin console (see :doc:`../admin/general-guide`):
+``minhash`` folds similar (near-duplicate) documents using the ``content_minhash_bits`` field, ``host`` folds the documents of one host, and ``site`` folds the documents of one site.
+``query.collapse.inner.hits.name`` is the prefix of the response keys of a collapsed hit (default ``collapsed_docs``): a hit that stands for more than one document carries ``collapsed_docs_count`` and ``collapsed_docs_group``,
+``query.collapse.inner.hits.size`` is the number of documents to retrieve per group (``0`` means none are retrieved),
+``query.collapse.inner.hits.sorts`` is the sort condition for retrieving those documents, and
 ``query.collapse.max.concurrent.group.results`` is the maximum number of concurrent requests when retrieving groups.
 ::
 
     query.collapse.max.concurrent.group.results=4
-    query.collapse.inner.hits.name=similar_docs
+    query.collapse.inner.hits.name=collapsed_docs
     query.collapse.inner.hits.size=0
     query.collapse.inner.hits.sorts=
 

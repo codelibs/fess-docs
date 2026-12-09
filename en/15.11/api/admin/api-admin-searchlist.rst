@@ -121,10 +121,10 @@ Parameters
      - String[]
      - No
      - Advanced search conditions. Any ``as.<name>`` (e.g. ``as.q``) is passed to the advanced search condition builder. Can be specified repeatedly per name.
-   * - ``sdh``
+   * - ``collapse_group``
      - String
      - No
-     - Similar-document hash.
+     - Lists the documents of one collapse group: pass the ``collapsed_docs_group`` of a hit. The search is then not collapsed. While the results are not collapsed, it filters on the content signature (this needs the CodeLibs plugins; it is ignored without them).
 
 .. note::
 

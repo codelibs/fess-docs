@@ -43,8 +43,8 @@ HTTPメソッド         GET
      - 検索言語。繰り返し指定可能（配列）。例: ``en`` 。
    * - ``ex_q``
      - 追加のクエリ式。繰り返し指定可能。
-   * - ``sdh``
-     - 類似ドキュメントハッシュ（similar-document hash）。
+   * - ``collapse_group``
+     - 折り畳みグループのドキュメントを一覧します。ヒットの ``collapsed_docs_group`` を指定します。このとき検索結果は折り畳まれません。結果を折り畳んでいない間は内容の署名で絞り込みます（CodeLibs のプラグインが必要で、プラグインがない場合は無視されます）。
    * - ``fields.label``
      - ラベル名でフィルターします。繰り返し指定可能。これは汎用的な ``fields.<name>`` ファミリーの最も一般的なケースで、任意の ``fields.<name>`` クエリパラメーターは、ドキュメントフィールド ``<name>`` が指定値に一致する結果に絞り込みます。
    * - ``as.*``
@@ -242,7 +242,7 @@ HTTPメソッド         GET
 
 このため、クライアントは最後の行の最初のキーを確認し、正常完了（ ``data`` ）かサーバー異常（ ``error`` ）かを区別しなければなりません。
 
-クエリは ``GET /search`` と同じパラメーターセット（ ``q`` , ``sort`` , ``num`` , ``lang`` , ``ex_q`` , ``sdh`` , ``fields.*`` , ``as.*`` , ``track_total_hits`` , ``facet.*`` , ``geo.*`` ）で構築されます。
+クエリは ``GET /search`` と同じパラメーターセット（ ``q`` , ``sort`` , ``num`` , ``lang`` , ``ex_q`` , ``collapse_group`` , ``fields.*`` , ``as.*`` , ``track_total_hits`` , ``facet.*`` , ``geo.*`` ）で構築されます。
 スクロール検索は、デフォルトでは無効（ ``api.search.scroll=false`` ）です。無効な場合は ``invalid_request`` （400）を返します。有効にするには ``fess_config.properties`` で ``api.search.scroll=true`` を設定します（ :doc:`../config/search-scroll` を参照）。
 
 リクエストパラメーター
@@ -265,8 +265,8 @@ HTTPメソッド         GET
      - 追加のクエリ式。繰り返し指定可能（配列）。
    * - ``fields.label``
      - ラベル名でフィルター。繰り返し指定可能（配列）。汎用的な ``fields.<name>`` ファミリーの一部です（ ``GET /search`` を参照）。
-   * - ``sdh``
-     - 類似ドキュメントハッシュ（similar-document hash）。
+   * - ``collapse_group``
+     - 折り畳みグループのドキュメントを一覧します。ヒットの ``collapsed_docs_group`` を指定します。このとき検索結果は折り畳まれません。結果を折り畳んでいない間は内容の署名で絞り込みます（CodeLibs のプラグインが必要で、プラグインがない場合は無視されます）。
 
 表: リクエストパラメーター
 

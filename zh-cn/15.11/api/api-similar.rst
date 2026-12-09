@@ -38,7 +38,7 @@ HTTP 方法           GET
 返回的文档
 ----------
 
-|Fess| 在文档编入索引时计算内容签名（ ``content_minhash_bits`` ）。此 API 返回签名与指定文档相同的文档。分组方式与重复文档报告（ :doc:`../admin/docreport-guide` ）、搜索参数 ``sdh`` 和 ``similar_docs_*`` 字段相同，但无需启用搜索结果折叠即可使用。
+|Fess| 在文档编入索引时计算内容签名（ ``content_minhash_bits`` ）。此 API 返回签名与指定文档相同的文档。分组方式与重复文档报告（ :doc:`../admin/docreport-guide` ）、搜索参数 ``collapse_group`` 和（按相似内容折叠时的） ``collapsed_docs_*`` 字段相同，但无需启用搜索结果折叠即可使用。
 
 - 返回的是副本或内容几乎相同的文档。编辑到签名发生变化的文档不会被返回，因此它并不是查找主题相近文档的功能。
 - 当指定的文档没有内容或没有词语时，以及搜索引擎在没有 CodeLibs 插件的情况下运行时（ ``search_engine.type`` 为 ``vanilla`` 、 ``aws`` 或已弃用的 ``cloud`` ，参见 :doc:`../config/search-engine-type` ），不会报错，而是 ``data`` 为空数组。

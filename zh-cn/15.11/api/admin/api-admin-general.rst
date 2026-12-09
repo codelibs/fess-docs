@@ -239,7 +239,7 @@ General API是用于管理 |Fess| 常规设置（系统整体配置）的API。
      - 缩略图生成的启用/禁用
    * - ``result_collapsed``
      - 否
-     - 搜索结果中折叠相似文档的启用/禁用
+     - 按什么折叠搜索结果： ``none`` 、 ``minhash`` 、 ``host`` 或 ``site`` 。 ``true`` 和 ``on`` 视为 ``minhash`` ， ``false`` 视为 ``none`` 。当 ``search_engine.type`` 为 ``vanilla`` 或 ``aws`` 时，不能设置 ``minhash``
    * - ``ignore_failure_type``
      - 否
      - 要忽略的爬取失败类型

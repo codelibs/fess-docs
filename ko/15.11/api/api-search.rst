@@ -43,8 +43,8 @@ HTTP 메서드          GET
      - 검색 언어. 반복 지정 가능 (배열). 예: ``en`` .
    * - ``ex_q``
      - 추가 쿼리 식. 반복 지정 가능.
-   * - ``sdh``
-     - 유사 문서 해시 (similar-document hash).
+   * - ``collapse_group``
+     - 접기 그룹의 문서를 나열합니다. 검색 결과 항목의 ``collapsed_docs_group`` 을 지정합니다. 이때 검색 결과는 접히지 않습니다. 결과를 접지 않는 동안에는 내용 서명으로 좁혀 검색합니다(CodeLibs 플러그인이 필요하며, 플러그인이 없으면 무시됩니다).
    * - ``fields.label``
      - 레이블 이름으로 필터링합니다. 반복 지정 가능. 이는 범용적인 ``fields.<name>`` 패밀리의 가장 일반적인 경우로, 임의의 ``fields.<name>`` 쿼리 파라미터는 문서 필드 ``<name>`` 이 지정값과 일치하는 결과로 좁혀줍니다.
    * - ``as.*``
@@ -242,7 +242,7 @@ HTTP 메서드          GET
 
 이 때문에 클라이언트는 마지막 행의 첫 번째 키를 확인하여 정상 완료 ( ``data`` ) 인지 서버 이상 ( ``error`` ) 인지 구별해야 합니다.
 
-쿼리는 ``GET /search`` 와 동일한 파라미터 세트 ( ``q`` , ``sort`` , ``num`` , ``lang`` , ``ex_q`` , ``sdh`` , ``fields.*`` , ``as.*`` , ``track_total_hits`` , ``facet.*`` , ``geo.*`` ) 로 구성됩니다.
+쿼리는 ``GET /search`` 와 동일한 파라미터 세트 ( ``q`` , ``sort`` , ``num`` , ``lang`` , ``ex_q`` , ``collapse_group`` , ``fields.*`` , ``as.*`` , ``track_total_hits`` , ``facet.*`` , ``geo.*`` ) 로 구성됩니다.
 스크롤 검색은 기본적으로 비활성화되어 있습니다(``api.search.scroll=false`` ). 비활성화된 경우에는 ``invalid_request`` (400) 를 반환합니다. 활성화하려면 ``fess_config.properties`` 에서 ``api.search.scroll=true`` 를 설정합니다( :doc:`../config/search-scroll` 참조).
 
 요청 파라미터
@@ -265,8 +265,8 @@ HTTP 메서드          GET
      - 추가 쿼리 식. 반복 지정 가능 (배열).
    * - ``fields.label``
      - 레이블 이름으로 필터링. 반복 지정 가능 (배열). 범용적인 ``fields.<name>`` 패밀리의 일부입니다 ( ``GET /search`` 참조).
-   * - ``sdh``
-     - 유사 문서 해시 (similar-document hash).
+   * - ``collapse_group``
+     - 접기 그룹의 문서를 나열합니다. 검색 결과 항목의 ``collapsed_docs_group`` 을 지정합니다. 이때 검색 결과는 접히지 않습니다. 결과를 접지 않는 동안에는 내용 서명으로 좁혀 검색합니다(CodeLibs 플러그인이 필요하며, 플러그인이 없으면 무시됩니다).
 
 표: 요청 파라미터
 

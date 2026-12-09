@@ -38,7 +38,7 @@ Gibt die Dokumente zurück, die dieselbe Inhaltssignatur wie das Dokument ``docI
 Welche Dokumente zurückgegeben werden
 -------------------------------------
 
-|Fess| berechnet beim Indexieren für jedes Dokument eine Inhaltssignatur (``content_minhash_bits``). Die API gibt die Dokumente zurück, deren Signatur mit der des angegebenen Dokuments übereinstimmt. Es ist dieselbe Gruppierung wie im Duplikatbericht (:doc:`../admin/docreport-guide`), im Suchparameter ``sdh`` und in den Feldern ``similar_docs_*``; sie funktioniert jedoch auch ohne Zusammenfassen von Suchergebnissen.
+|Fess| berechnet beim Indexieren für jedes Dokument eine Inhaltssignatur (``content_minhash_bits``). Die API gibt die Dokumente zurück, deren Signatur mit der des angegebenen Dokuments übereinstimmt. Es ist dieselbe Gruppierung wie im Duplikatbericht (:doc:`../admin/docreport-guide`), im Suchparameter ``collapse_group`` und in den Feldern ``collapsed_docs_*`` (beim Zusammenfassen nach ähnlichem Inhalt); sie funktioniert jedoch auch ohne Zusammenfassen von Suchergebnissen.
 
 - Zurückgegeben werden Kopien oder Dokumente mit nahezu demselben Inhalt. Ein Dokument, dessen Inhalt so weit bearbeitet wurde, dass sich die Signatur ändert, wird nicht zurückgegeben; es ist also keine Suche nach Dokumenten zu einem ähnlichen Thema.
 - ``data`` ist ein leeres Array (kein Fehler), wenn das angegebene Dokument keinen Inhalt oder kein Wort hat und wenn die Suchmaschine ohne die CodeLibs-Plugins läuft (``search_engine.type`` mit ``vanilla``, ``aws`` oder dem veralteten ``cloud``; siehe :doc:`../config/search-engine-type`).

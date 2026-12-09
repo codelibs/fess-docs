@@ -51,6 +51,7 @@ On success (HTTP 200, UiConfigResponse), the following response is returned in t
           "search_history": true,
           "search_export": false,
           "similar_documents": false,
+          "collapse_type": "none",
           "user_tag": false,
           "popular_word": true,
           "suggest_search_log": true,
@@ -239,6 +240,9 @@ All fields are required.
    * - ``similar_documents``
      - boolean
      - Whether the similar documents API (``GET /api/v2/documents/{docId}/similar``) is enabled (``api.search.similar``).
+   * - ``collapse_type``
+     - string
+     - What the search results are collapsed by (``result.collapsed``): ``none``, ``minhash`` (similar content), ``host`` or ``site``.
    * - ``user_tag``
      - boolean
      - Whether per-user tags are enabled (``user.tag.enabled``): the tag endpoints (``/api/v2/tags``, ``/api/v2/documents/{docId}/tags``) answer and search hits carry ``tags``.

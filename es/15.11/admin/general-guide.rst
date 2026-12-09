@@ -35,9 +35,18 @@ Configure si desea mostrar el enlace a la página de inicio de sesión en la pan
 Contraer resultados duplicados
 :::::::::::::::::::::::::::::::
 
-Configure si desea habilitar la contracción de resultados duplicados.
+Indica por qué se contraen los resultados de búsqueda. Una búsqueda contraída devuelve un resultado por cada grupo de documentos.
 
-Si ``search_engine.type`` es ``vanilla`` o ``aws``, este elemento no se muestra y la contracción queda siempre desactivada (consulte :doc:`../config/search-engine-type`).
+* ``Ninguno``: los resultados no se contraen.
+* ``Contenido similar``: los documentos de contenido similar (casi duplicados) se contraen en un solo resultado.
+* ``Mismo host``: los documentos de un mismo host se contraen en un solo resultado.
+* ``Mismo sitio``: los documentos de un mismo sitio se contraen en un solo resultado.
+
+El ajuste (``result.collapsed``) y la API de administración los expresan como ``none``, ``minhash``, ``host`` y ``site``. De los valores del antiguo interruptor de activación, ``true`` y ``on`` se leen como ``minhash`` y ``false`` como ``none``.
+
+Si ``search_engine.type`` es ``vanilla`` o ``aws``, no se ofrece «Contenido similar» y un valor ``minhash`` almacenado se trata como ``none``. «Mismo host» y «Mismo sitio» no necesitan plugins, por lo que se pueden seleccionar (consulte :doc:`../config/search-engine-type`).
+
+Al contraer por «Mismo host» o «Mismo sitio», el número de resultados y el número de páginas cuentan los hosts o los sitios, no los documentos.
 
 Mostrar miniatura
 ::::::::::::::::::

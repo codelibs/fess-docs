@@ -393,15 +393,17 @@ Les champs peuvent alors être utilisés via l'API de recherche :
 Regroupement (collapse) des documents similaires
 =================================================
 
-Paramètres de la fonctionnalité collapse qui regroupe les documents similaires (quasi-doublons) par le champ ``content_minhash_bits``.
-``query.collapse.inner.hits.name`` est le nom du champ dans les résultats de recherche où sont stockés les documents similaires,
-``query.collapse.inner.hits.size`` est le nombre de documents similaires récupérés par groupe (``0`` signifie aucune récupération),
-``query.collapse.inner.hits.sorts`` est la condition de tri lors de la récupération des documents similaires,
+Paramètres de la fonctionnalité collapse qui regroupe les documents d'un groupe en un seul résultat.
+Le critère de regroupement se choisit dans « Réduire les résultats en double » de [Système > Général] de la console d'administration (voir :doc:`../admin/general-guide`) :
+``minhash`` regroupe les documents similaires (quasi-doublons) par le champ ``content_minhash_bits``, ``host`` regroupe les documents d'un même hôte et ``site`` ceux d'un même site.
+``query.collapse.inner.hits.name`` est le préfixe des clés de réponse d'un résultat regroupé (valeur par défaut ``collapsed_docs``) : un résultat qui représente plusieurs documents contient ``collapsed_docs_count`` et ``collapsed_docs_group``,
+``query.collapse.inner.hits.size`` est le nombre de documents récupérés par groupe (``0`` signifie aucune récupération),
+``query.collapse.inner.hits.sorts`` est la condition de tri lors de la récupération de ces documents,
 ``query.collapse.max.concurrent.group.results`` représente le nombre maximum de requêtes simultanées lors de la récupération des groupes.
 ::
 
     query.collapse.max.concurrent.group.results=4
-    query.collapse.inner.hits.name=similar_docs
+    query.collapse.inner.hits.name=collapsed_docs
     query.collapse.inner.hits.size=0
     query.collapse.inner.hits.sorts=
 

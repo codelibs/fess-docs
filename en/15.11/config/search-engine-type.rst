@@ -37,8 +37,8 @@ Features Unavailable Without the Plugins
 With ``vanilla`` and ``aws`` (including the deprecated ``cloud``), the following features are not available. The items of the administration screens that depend on them are hidden.
 
 * **Dictionary management**: [System > Dictionary] is hidden. The dictionary pages and the dictionary administration API (``/api/admin/dict/``) cannot be used. "Reset Dictionaries" and "Reload Document Index" on the Maintenance page are hidden as well. The analyzers use the rules contained in the index definition, not dictionary files.
-* **Result collapsing**: "Collapse Duplicate Results" in General Settings is hidden and collapsing is always off.
-* **Duplicate detection**: the content signature used to find documents with the same content is not computed. The "Duplicates" tab of the Document Report is hidden (the dormant documents report is still available), and the ``sdh`` search parameter (similar documents) is ignored.
+* **Result collapsing**: "Collapse Duplicate Results" in General Settings does not offer "Similar content", and a stored ``minhash`` is treated as ``none``. "Same host" and "Same site" need no plugin and stay available.
+* **Duplicate detection**: the content signature used to find documents with the same content is not computed. The "Duplicates" tab of the Document Report is hidden (the dormant documents report is still available), and the ``collapse_group`` search parameter (which lists the documents of one group) is ignored unless the results are collapsed by host or site.
 * **Analyzers**: Japanese, Korean and Simplified Chinese are tokenized by the OpenSearch Kuromoji, Nori and SmartCN analyzers instead of the CodeLibs tokenizers, so the tokens differ from those of ``default``. Vietnamese (``*_vi`` fields) and Traditional Chinese (``*_zh-tw`` fields) fall back to an empty analyzer that registers no terms. Documents in these languages are still indexed in the language-independent ``content`` and ``title`` fields.
 
 Required OpenSearch Plugins

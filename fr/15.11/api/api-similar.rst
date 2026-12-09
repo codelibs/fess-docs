@@ -38,7 +38,7 @@ Renvoie les documents qui ont la même signature de contenu que le document ``do
 Documents renvoyés
 ------------------
 
-|Fess| calcule une signature de contenu (``content_minhash_bits``) pour chaque document lors de l'indexation. L'API renvoie les documents dont la signature est identique à celle du document donné. C'est le regroupement utilisé par le rapport de doublons (:doc:`../admin/docreport-guide`), le paramètre de recherche ``sdh`` et les champs ``similar_docs_*``, mais il fonctionne sans regroupement des résultats.
+|Fess| calcule une signature de contenu (``content_minhash_bits``) pour chaque document lors de l'indexation. L'API renvoie les documents dont la signature est identique à celle du document donné. C'est le regroupement utilisé par le rapport de doublons (:doc:`../admin/docreport-guide`), le paramètre de recherche ``collapse_group`` et les champs ``collapsed_docs_*`` (lors d'un regroupement par contenu similaire), mais il fonctionne sans regroupement des résultats.
 
 - Les documents renvoyés sont des copies ou ont presque le même contenu. Un document dont le contenu a été modifié au point de changer la signature n'est pas renvoyé : ce n'est donc pas une recherche de documents sur un sujet voisin.
 - ``data`` est un tableau vide (et non une erreur) lorsque le document donné n'a pas de contenu ou aucun mot, et lorsque le moteur de recherche fonctionne sans les plugins CodeLibs (``search_engine.type`` valant ``vanilla``, ``aws`` ou l'ancien ``cloud`` ; voir :doc:`../config/search-engine-type`).

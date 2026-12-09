@@ -250,7 +250,7 @@ settings are specified as the strings ``"true"`` / ``"false"``.
      - Enable/disable thumbnail generation
    * - ``result_collapsed``
      - No
-     - Enable or disable collapsing of similar documents in search results
+     - What the search results are collapsed by: ``none``, ``minhash``, ``host`` or ``site``. ``true`` and ``on`` are read as ``minhash`` and ``false`` as ``none``. ``minhash`` cannot be set when ``search_engine.type`` is ``vanilla`` or ``aws``
    * - ``ignore_failure_type``
      - No
      - Crawl failure types to ignore

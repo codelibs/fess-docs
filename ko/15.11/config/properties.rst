@@ -1226,7 +1226,7 @@ one, fill in ``properties.po`` beside this file.
     - ``4``
   * - query.collapse.inner.hits.name
     - collapse 쿼리의 inner hits 이름.
-    - ``similar_docs``
+    - ``collapsed_docs``
   * - query.collapse.inner.hits.size
     - collapse 쿼리의 inner hits 크기.
     - ``0``
@@ -1789,7 +1789,7 @@ one, fill in ``properties.po`` beside this file.
     - 페이지당 검색 결과의 최대 크기.
     - ``100``
   * - api.param.max.length
-    - v2 API 문자열 쿼리 파라미터(q, sort, sdh)의 최대 길이. OWASP API4:2023.
+    - v2 API 문자열 쿼리 파라미터(q, sort, collapse_group)의 최대 길이. OWASP API4:2023.
     - ``1000``
   * - api.param.max.array.size
     - v2 API 반복 가능 쿼리 파라미터의 최대 값 수.

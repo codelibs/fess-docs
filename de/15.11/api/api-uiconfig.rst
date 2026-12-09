@@ -51,6 +51,7 @@ Bei Erfolg (HTTP 200, UiConfigResponse) wird eine Antwort im gemeinsamen Envelop
           "search_history": true,
           "search_export": false,
           "similar_documents": false,
+          "collapse_type": "none",
           "user_tag": false,
           "popular_word": true,
           "suggest_search_log": true,
@@ -239,6 +240,9 @@ Alle Felder sind Pflichtfelder.
    * - ``similar_documents``
      - boolean
      - Ob die API für ähnliche Dokumente (``GET /api/v2/documents/{docId}/similar``) aktiviert ist (``api.search.similar``).
+   * - ``collapse_type``
+     - string
+     - Wonach die Suchergebnisse zusammengefasst werden (``result.collapsed``): ``none``, ``minhash`` (ähnlicher Inhalt), ``host`` oder ``site``.
    * - ``user_tag``
      - boolean
      - Ob benutzereigene Tags aktiviert sind (``user.tag.enabled``): Die Tag-Endpunkte (``/api/v2/tags``, ``/api/v2/documents/{docId}/tags``) antworten, und Suchtreffer enthalten ``tags``.

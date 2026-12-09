@@ -1226,7 +1226,7 @@ Index
     - ``4``
   * - query.collapse.inner.hits.name
     - Nom des inner hits pour les requêtes collapse.
-    - ``similar_docs``
+    - ``collapsed_docs``
   * - query.collapse.inner.hits.size
     - Taille des inner hits pour les requêtes collapse.
     - ``0``
@@ -1789,7 +1789,7 @@ Web
     - Taille maximale des résultats de recherche par page.
     - ``100``
   * - api.param.max.length
-    - Longueur maximale d'un paramètre de requête de type chaîne de l'API v2 (q, sort, sdh). OWASP API4:2023.
+    - Longueur maximale d'un paramètre de requête de type chaîne de l'API v2 (q, sort, collapse_group). OWASP API4:2023.
     - ``1000``
   * - api.param.max.array.size
     - Nombre maximum de valeurs d'un paramètre de requête répétable de l'API v2.

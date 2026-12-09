@@ -121,10 +121,10 @@ SearchList API是用于在 |Fess| 索引中搜索和管理文档的Admin API。
      - String[]
      - 否
      - 高级搜索条件。任意 ``as.<name>``\ （例：``as.q``）均会传递给高级搜索条件构建器。每个 name 可重复指定。
-   * - ``sdh``
+   * - ``collapse_group``
      - String
      - 否
-     - 相似文档哈希（similar-document hash）。
+     - 列出一个折叠分组中的文档：指定某个结果的 ``collapsed_docs_group`` 。此时搜索不会折叠。在不折叠结果期间，按内容签名过滤（需要 CodeLibs 插件，没有插件时会被忽略）。
 
 .. note::
 

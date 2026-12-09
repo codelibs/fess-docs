@@ -35,9 +35,18 @@ Configure l'affichage du lien vers la page de connexion sur l'écran de recherch
 Réduire les résultats en double
 ::::::::::::::::::::::::::::::::
 
-Configure l'activation de la réduction des résultats en double.
+Indique selon quel critère les résultats de recherche sont réduits. Une recherche réduite renvoie un résultat pour chaque groupe de documents.
 
-Si ``search_engine.type`` vaut ``vanilla`` ou ``aws``, cet élément n'est pas affiché et la réduction reste toujours désactivée (voir :doc:`../config/search-engine-type`).
+* ``Aucun`` : les résultats ne sont pas réduits.
+* ``Contenu similaire`` : les documents au contenu similaire (quasi-doublons) sont réduits en un seul résultat.
+* ``Même hôte`` : les documents d'un même hôte sont réduits en un seul résultat.
+* ``Même site`` : les documents d'un même site sont réduits en un seul résultat.
+
+Le paramètre (``result.collapsed``) et l'API d'administration les expriment par ``none``, ``minhash``, ``host`` et ``site``. Parmi les valeurs de l'ancien interrupteur, ``true`` et ``on`` sont lues comme ``minhash`` et ``false`` comme ``none``.
+
+Si ``search_engine.type`` vaut ``vanilla`` ou ``aws``, « Contenu similaire » n'est pas proposé et une valeur ``minhash`` enregistrée est traitée comme ``none``. « Même hôte » et « Même site » ne nécessitent aucun plugin et peuvent être choisis (voir :doc:`../config/search-engine-type`).
+
+Lorsque la réduction se fait par « Même hôte » ou « Même site », le nombre de résultats et le nombre de pages comptent les hôtes ou les sites, et non les documents.
 
 Afficher la miniature
 :::::::::::::::::::::
