@@ -9,6 +9,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.9/install/index
    15.9/user/index
@@ -23,6 +24,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.8/install/index
    15.8/user/index
@@ -37,6 +39,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.7/install/index
    15.7/user/index
@@ -51,6 +54,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.6/install/index
    15.6/user/index
@@ -65,6 +69,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.5/install/index
    15.5/user/index
@@ -79,6 +84,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.4/install/index
    15.4/user/index
@@ -93,6 +99,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.3/install/index
    15.3/user/index
@@ -107,6 +114,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.2/install/index
    15.2/user/index
@@ -121,6 +129,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.1/install/index
    15.1/user/index
@@ -135,6 +144,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.0/install/index
    15.0/user/index
@@ -149,6 +159,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.19/install/index
    14.19/user/index
@@ -163,6 +174,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.18/install/index
    14.18/user/index
@@ -177,6 +189,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.17/install/index
    14.17/user/index
@@ -191,6 +204,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.16/install/index
    14.16/user/index
@@ -205,6 +219,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.15/install/index
    14.15/user/index
@@ -219,6 +234,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.14/install/index
    14.14/user/index
@@ -233,6 +249,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.13/install/index
    14.13/user/index
@@ -247,6 +264,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.12/install/index
    14.12/user/index
@@ -261,6 +279,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.11/install/index
    14.11/user/index
@@ -275,6 +294,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.10/install/index
    14.10/user/index
@@ -289,6 +309,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.9/install/index
    14.9/user/index
@@ -303,6 +324,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.8/install/index
    14.8/user/index
@@ -317,6 +339,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.7/install/index
    14.7/user/index
@@ -331,6 +354,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.6/install/index
    14.6/user/index
@@ -345,6 +369,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.5/install/index
    14.5/user/index
@@ -359,6 +384,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.4/install/index
    14.4/user/index
@@ -373,6 +399,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.3/install/index
    14.3/user/index
@@ -387,6 +414,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.2/install/index
    14.2/user/index
@@ -401,6 +429,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.1/install/index
    14.1/user/index
@@ -415,6 +444,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    14.0/install/index
    14.0/user/index
@@ -429,6 +459,7 @@
 ~~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.16/install/index
    13.16/user/index
@@ -443,6 +474,7 @@
 ~~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.15/install/index
    13.15/user/index
@@ -457,6 +489,7 @@
 ~~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.14/install/index
    13.14/user/index
@@ -471,6 +504,7 @@
 ~~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.13/install/index
    13.13/user/index
@@ -485,6 +519,7 @@
 ~~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.12/install/index
    13.12/user/index
@@ -499,6 +534,7 @@
 ~~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.11/install/index
    13.11/user/index
@@ -513,6 +549,7 @@
 ~~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.10/install/index
    13.10/user/index
@@ -527,6 +564,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.9/install/index
    13.9/user/index
@@ -541,6 +579,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.8/install/index
    13.8/user/index
@@ -555,6 +594,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.7/install/index
    13.7/user/index
@@ -569,6 +609,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.6/install/index
    13.6/user/index
@@ -583,6 +624,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.5/install/index
    13.5/user/index
@@ -597,6 +639,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.4/install/index
    13.4/user/index
@@ -611,6 +654,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.3/install/index
    13.3/user/index
@@ -625,6 +669,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.2/install/index
    13.2/user/index
@@ -639,6 +684,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.1/install/index
    13.1/user/index
@@ -653,6 +699,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    13.0/install/index
    13.0/user/index
@@ -667,6 +714,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    12.7/install/index
    12.7/user/index
@@ -681,6 +729,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    12.6/install/index
    12.6/user/index
@@ -695,6 +744,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    12.5/install/index
    12.5/user/index
@@ -709,6 +759,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    12.4/install/index
    12.4/user/index
@@ -723,6 +774,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    12.3/install/index
    12.3/user/index
@@ -737,6 +789,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    12.2/install/index
    12.2/user/index
@@ -751,6 +804,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    12.1/install/index
    12.1/user/index
@@ -765,6 +819,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    12.0/install/index
    12.0/user/index
@@ -779,6 +834,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    11.4/install/index
    11.4/user/index
@@ -793,6 +849,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    11.3/install/index
    11.3/user/index
@@ -807,6 +864,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    11.2/install/index
    11.2/user/index
@@ -818,6 +876,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    11.1/install/index
    11.1/user/index
@@ -829,6 +888,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    11.0/install/index
    11.0/user/index
@@ -840,6 +900,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    10.3/install/index
    10.3/user/index
@@ -851,6 +912,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    10.2/install/index
    10.2/user/index
@@ -862,6 +924,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    10.1/install/index
    10.1/user/index
@@ -874,6 +937,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    10.0/install/index
    10.0/user/index
@@ -884,6 +948,7 @@
 ~~~
 
 .. toctree::
+   :maxdepth: 1
 
    9.4/install/index
    9.4/user/index
@@ -894,6 +959,7 @@
 ~~~
 
 .. toctree::
+   :maxdepth: 1
 
    9.3/install/index
    9.3/user/index
@@ -904,6 +970,7 @@
 ~~~
 
 .. toctree::
+   :maxdepth: 1
 
    9.2/install/index
    9.2/user/index
@@ -914,6 +981,7 @@
 ~~~
 
 .. toctree::
+   :maxdepth: 1
 
    9.1/install/index
    9.1/user/index
@@ -924,6 +992,7 @@
 ~~~
 
 .. toctree::
+   :maxdepth: 1
 
    9.0/install/index
    9.0/user/index
@@ -934,6 +1003,7 @@
 ~~~
 
 .. toctree::
+   :maxdepth: 1
 
    8.0/install/index
    8.0/user/index
@@ -944,6 +1014,7 @@
 ~~~
 
 .. toctree::
+   :maxdepth: 1
 
    7.0/install/index
    7.0/user/index
@@ -954,6 +1025,7 @@
 ~~~
 
 .. toctree::
+   :maxdepth: 1
 
    6.0/install/index
    6.0/user/index
@@ -964,6 +1036,7 @@
 ~~~
 
 .. toctree::
+   :maxdepth: 1
 
    5.0/user/index
    5.0/admin/index
@@ -973,6 +1046,7 @@
 ~~~
 
 .. toctree::
+   :maxdepth: 1
 
    4.0/user/index
    4.0/admin/index
@@ -982,6 +1056,7 @@
 ~~~
 
 .. toctree::
+   :maxdepth: 1
 
    3.0/user/index
    3.0/admin/index
@@ -991,6 +1066,7 @@
 ~~~
 
 .. toctree::
+   :maxdepth: 1
 
    2.0/user/index
    2.0/admin/index
@@ -1000,6 +1076,7 @@
 ~~~~~~~~~~~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    9.x/articles/article-1
    9.x/articles/article-2
