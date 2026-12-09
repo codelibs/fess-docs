@@ -391,6 +391,29 @@ Standardreihenfolge wird verwendet.
 .. note::
    Die Werte ``config.crawl.order=sequential`` und ``config.crawl.order=random`` aus früheren Versionen funktionieren weiterhin.
 
+URLs ohne Beachtung der Groß-/Kleinschreibung
+-----------------------------------------------
+
+Manche Server liefern dieselbe Seite für URLs, die sich nur in der Groß-/Kleinschreibung unterscheiden, etwa ``/Docs/Index.html`` und ``/docs/index.html``. Standardmäßig behandelt |Fess| diese als verschiedene URLs und indexiert jede als eigenes Dokument.
+
+Ab 15.11 behandelt |Fess| sie als eine URL, wenn Sie in den "Konfigurationsparametern" einer Web- oder Datei-Crawl-Konfiguration Folgendes angeben:
+
+::
+
+    config.url.ignore.case=true
+
+Der Standardwert ist ``false``. Bei ``true`` wandelt |Fess| Schema, Host und Pfad jeder URL, die in die Crawl-Warteschlange gelangt, in Kleinbuchstaben um: Start-URLs (Pfade), Links in Seiten, Unterelemente von Verzeichnissen und Weiterleitungsziele. Varianten einer URL werden so zu einer URL und damit zu einem Dokument zusammengeführt. Benutzerinformationen, Query-String und Fragment bleiben unverändert. Die Regeln ``Allow:`` und ``Disallow:`` der robots.txt werden für diese Crawl-Konfiguration ebenfalls ohne Beachtung der Groß-/Kleinschreibung verglichen.
+
+.. warning::
+   Aktivieren Sie die Option nur für Server, die URLs ohne Beachtung der Groß-/Kleinschreibung behandeln, etwa Windows-Dateifreigaben oder IIS. Auf einem Server, der die Schreibweise unterscheidet, existiert die in Kleinbuchstaben umgewandelte URL möglicherweise nicht und kann nicht abgerufen werden.
+
+Beachten Sie Folgendes:
+
+- URL-Filter (einzuschließende/auszuschließende URLs), Pfadzuordnung, reguläre Ausdrücke von Labels und das Feld ``url`` erhalten die in Kleinbuchstaben umgewandelte URL. Schreiben Sie die Muster in Kleinbuchstaben.
+- Prozentcodierte Nicht-ASCII-Zeichen werden nicht umgewandelt. URLs mit ``s3:`` und ``gcs:`` bleiben unverändert, da Objektschlüssel zwischen Groß- und Kleinschreibung unterscheiden.
+- Dokumente, die bereits unter URLs in gemischter Schreibweise indexiert sind, werden nicht umgewandelt. Löschen Sie sie auf der Suchseite (Systeminformationen > Suche) der Administrationsoberfläche und crawlen Sie erneut.
+- Data-Store-Crawls sind nicht abgedeckt. Um die ``url`` eines Data-Store-Crawls umzuwandeln, verwenden Sie das Skript der Data-Store-Konfiguration.
+
 Konfiguration der Dateigröße
 ====================
 

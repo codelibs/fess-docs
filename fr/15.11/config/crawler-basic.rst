@@ -393,6 +393,29 @@ utilisé.
 .. note::
    Les valeurs ``config.crawl.order=sequential`` et ``config.crawl.order=random`` des versions précédentes fonctionnent toujours.
 
+URL insensibles à la casse
+----------------------------
+
+Certains serveurs renvoient la même page pour des URL qui ne diffèrent que par la casse, comme ``/Docs/Index.html`` et ``/docs/index.html``. Par défaut, |Fess| les traite comme des URL distinctes et indexe chacune comme un document séparé.
+
+À partir de 15.11, si vous ajoutez ce qui suit aux « Paramètres de configuration » d'une configuration d'exploration Web ou de fichiers, |Fess| les traite comme une seule URL :
+
+::
+
+    config.url.ignore.case=true
+
+La valeur par défaut est ``false``. Avec ``true``, |Fess| convertit en minuscules le schéma, l'hôte et le chemin de chaque URL qu'il place dans la file d'exploration : les URL de départ (chemins), les liens trouvés dans les pages, les enfants des répertoires et les cibles de redirection. Les variantes d'une URL sont ainsi fusionnées en une seule URL, donc en un seul document. Les informations utilisateur, la chaîne de requête et le fragment sont conservés tels quels. Les règles ``Allow:`` et ``Disallow:`` de robots.txt sont aussi comparées sans tenir compte de la casse pour cette configuration d'exploration.
+
+.. warning::
+   Ne l'activez que pour les serveurs qui traitent les URL sans tenir compte de la casse, comme les partages de fichiers Windows ou IIS. Sur un serveur sensible à la casse, l'URL convertie en minuscules peut ne pas exister et ne pourra pas être récupérée.
+
+Points à noter :
+
+- Les filtres d'URL (URL incluses/exclues), le mappage de chemins, les expressions régulières des libellés et le champ ``url`` reçoivent l'URL convertie en minuscules. Écrivez les motifs en minuscules.
+- Les caractères non ASCII encodés en pourcentage ne sont pas convertis. Les URL ``s3:`` et ``gcs:`` restent inchangées, car les clés d'objet sont sensibles à la casse.
+- Les documents déjà indexés avec des URL en casse mixte ne sont pas convertis. Supprimez-les dans la page de recherche (Informations système > Recherche) de la console d'administration, puis relancez l'exploration.
+- L'exploration des magasins de données n'est pas concernée. Pour convertir l'``url`` d'une exploration de magasin de données, utilisez le script de la configuration du magasin de données.
+
 Configuration de la taille des fichiers
 ====================
 

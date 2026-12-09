@@ -384,6 +384,29 @@ An unresolvable component name is logged as a warning and the default order is u
 .. note::
    The ``config.crawl.order=sequential`` and ``config.crawl.order=random`` values from earlier versions still work.
 
+Case-Insensitive URLs
+-----------------------
+
+Some servers return the same page for URLs that differ only in letter case, such as ``/Docs/Index.html`` and ``/docs/index.html``. By default |Fess| treats them as different URLs and indexes each one as a separate document.
+
+From 15.11, adding the following to the "Config Parameters" of a Web or File crawling config makes |Fess| treat them as one URL:
+
+::
+
+    config.url.ignore.case=true
+
+The default is ``false``. When it is ``true``, |Fess| converts the scheme, host and path of every URL it puts into the crawl queue to lower case: the start URLs (paths), the links found in pages, the children of directories, and redirect targets. Variants of a URL are merged into one URL, and therefore into one document. User information, query string and fragment are kept as written. The ``Allow:`` and ``Disallow:`` rules of robots.txt are also matched ignoring case for that crawling config.
+
+.. warning::
+   Enable it only for servers that treat URLs case-insensitively, such as Windows file shares or IIS. On a case-sensitive server, the lower-cased URL may not exist and cannot be fetched.
+
+Keep the following in mind:
+
+- URL filters (included/excluded URLs), path mapping, label regular expressions and the ``url`` field all see the lower-cased URL. Write the patterns in lower case.
+- Percent-encoded non-ASCII characters are not case-folded. ``s3:`` and ``gcs:`` URLs are left unchanged because object keys are case-sensitive.
+- Documents already indexed under mixed-case URLs are not converted. Delete them on the Search page (System Info > Search) of the admin console and crawl again.
+- Data store crawling is not covered. To convert the ``url`` of a data store crawl, use the script of the data store configuration.
+
 File Size Configuration
 =======================
 
