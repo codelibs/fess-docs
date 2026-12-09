@@ -9,6 +9,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.9/install/index
    15.9/user/index
@@ -23,6 +24,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.8/install/index
    15.8/user/index
@@ -37,6 +39,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.7/install/index
    15.7/user/index
@@ -51,6 +54,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.6/install/index
    15.6/user/index
@@ -65,6 +69,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.5/install/index
    15.5/user/index
@@ -79,6 +84,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.4/install/index
    15.4/user/index
@@ -93,6 +99,7 @@
 ~~~~
 
 .. toctree::
+   :maxdepth: 1
 
    15.3/install/index
    15.3/user/index
