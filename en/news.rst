@@ -5,6 +5,11 @@ Fess News
 News
 ====
 
+See the `GitHub releases page <https://github.com/codelibs/fess/releases>`__ for the details of each release. Entries are grouped by year, newest first.
+
+2026
+----
+
 2026-12-06
     `Fess 15.10.0 Released <https://github.com/codelibs/fess/releases/tag/fess-15.10.0>`__
 
@@ -25,6 +30,9 @@ News
 
 2026-02-14
     `Fess 15.5.0 Released <https://github.com/codelibs/fess/releases/tag/fess-15.5.0>`__
+
+2025
+----
 
 2025-12-25
     `Fess 15.4.0 Released <https://github.com/codelibs/fess/releases/tag/fess-15.4.0>`__
@@ -47,6 +55,9 @@ News
 2025-03-02
     `Fess 14.19.0 Released <https://github.com/codelibs/fess/releases/tag/fess-14.19.0>`__
 
+2024
+----
+
 2024-11-21
     `Fess 14.18.0 Released <https://github.com/codelibs/fess/releases/tag/fess-14.18.0>`__
 
@@ -67,6 +78,9 @@ News
 
 2024-02-24
     `Fess 14.12.0 Released <https://github.com/codelibs/fess/releases/tag/fess-14.12.0>`__
+
+2023
+----
 
 2023-12-07
     `Fess 14.11.1 Released <https://github.com/codelibs/fess/releases/tag/fess-14.11.1>`__
@@ -98,6 +112,9 @@ News
 2023-01-25
     `Fess 14.6.0 Released <https://github.com/codelibs/fess/releases/tag/fess-14.6.0>`__
 
+2022
+----
+
 2022-11-17
     `Fess 14.5.0 Released <https://github.com/codelibs/fess/releases/tag/fess-14.5.0>`__
 
@@ -121,6 +138,9 @@ News
 
 2022-02-23
     `Fess 14.0.0 Released <https://github.com/codelibs/fess/releases/tag/fess-14.0.0>`__
+
+2021
+----
 
 2021-12-21
     `Fess 13.16.0 Released <https://github.com/codelibs/fess/releases/tag/fess-13.16.0>`__
@@ -178,6 +198,9 @@ News
 
 2021-01-04
     `Fess 13.10.2 Released <https://github.com/codelibs/fess/releases/tag/fess-13.10.2>`__
+
+2020
+----
 
 2020-12-10
     `Fess 13.10.1 Released <https://github.com/codelibs/fess/releases/tag/fess-13.10.1>`__
@@ -241,6 +264,9 @@ News
 
 2020-01-01
     `Fess 13.4.4 Released <https://github.com/codelibs/fess/releases/tag/fess-13.4.4>`__
+
+2019
+----
 
 2019-12-21
     `Fess 13.5.0 Released <https://github.com/codelibs/fess/releases/tag/fess-13.5.0>`__
@@ -316,6 +342,9 @@ News
 
 2019-01-02
     `Fess 12.4.3 Released <https://github.com/codelibs/fess/releases/tag/fess-12.4.3>`__
+
+2018
+----
 
 2018-12-21
     `Fess 12.4.2 Released <https://github.com/codelibs/fess/releases/tag/fess-12.4.2>`__
@@ -401,6 +430,9 @@ News
 2018-01-02
     `Fess 12.0 Released <https://github.com/codelibs/fess/releases/tag/fess-12.0.0>`__
 
+2017
+----
+
 2017-12-30
     `Fess 11.4.6 Released <https://github.com/codelibs/fess/releases/tag/fess-11.4.6>`__
 
@@ -479,6 +511,9 @@ News
 2017-01-26
     `Fess 10.3.2 Released <https://github.com/codelibs/fess/releases/tag/fess-10.3.2>`__
 
+2016
+----
+
 2016-12-01
     `Fess 10.3.1 Released <https://github.com/codelibs/fess/releases/tag/fess-10.3.1>`__
 
@@ -527,6 +562,9 @@ News
 2016-01-07
     `Fess 10.0.0 rc1 Released <https://github.com/codelibs/fess/releases/tag/fess-10.0.0-rc1>`__
 
+2015
+----
+
 2015-12-21
     `Fess 10.0.0 beta2 Released <https://github.com/codelibs/fess/releases/tag/fess-10.0.0-beta2>`__
 
@@ -545,6 +583,9 @@ News
 2015-02-06
     `Fess 9.3.3 Released <http://sourceforge.jp/projects/fess/news/24865>`__
 
+2014
+----
+
 2014-11-06
     `Fess 9.3 Released <http://sourceforge.jp/projects/fess/news/24783>`__
 
@@ -557,6 +598,9 @@ News
 2014-02-07
     `Fess 9.0.0 Released <http://sourceforge.jp/projects/fess/news/24562>`__
 
+2013
+----
+
 2013-09-07
     `Fess 8.2.0 Released <http://sourceforge.jp/projects/fess/news/24407>`__
 
@@ -565,6 +609,9 @@ News
 
 2013-02-23
     `Fess 8.0.0 Released <http://sourceforge.jp/projects/fess/news/24130>`__
+
+2012
+----
 
 2012-11-27
     `Fess 7.0.2 Released <http://sourceforge.jp/forum/forum.php?forum_id=30360>`__
@@ -577,6 +624,9 @@ News
 
 2012-03-02
     `Fess 6.0.0 Released <http://sourceforge.jp/forum/forum.php?forum_id=28523>`__
+
+2011
+----
 
 2011-12-30
     `Fess 5.0.1 Released <http://sourceforge.jp/forum/forum.php?forum_id=27975>`__
@@ -592,6 +642,9 @@ News
 
 2011-01-12
     "\ `Building an Apache Solr-based Search Server with Fess - REST API Edition <http://codezine.jp/article/detail/5667>`__\ " Published
+
+2010
+----
 
 2010-12-19
     `Fess 4.0.0 Released <http://sourceforge.jp/forum/forum.php?forum_id=24913>`__
@@ -628,6 +681,9 @@ News
 
 2010-01-16
     `Fess 2.0.0 Released <http://sourceforge.jp/forum/forum.php?forum_id=21723>`__
+
+2009
+----
 
 2009-12-09
     `Fess 1.1.2 Released <http://sourceforge.jp/forum/forum.php?forum_id=21350>`__

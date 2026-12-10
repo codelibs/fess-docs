@@ -3,12 +3,13 @@
 ============================================
 
 |Fess|\ 를 시작하는 곳입니다. 다운로드, 빠른 시작, 검색 화면과 관리
-화면 예시, 온라인 데모를 안내합니다.
+화면 예시, 온라인 데모, 지원 파일 형식을 안내합니다.
 
 .. toctree::
 
    downloads
    quick-start
    screenshot
+   지원 파일 형식 <supported-files>
    데모 <http://search.n2sm.co.jp/>
 

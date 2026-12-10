@@ -228,6 +228,7 @@ Verwandte Projekte
    documentation
    guide
    development
+   support
    others
    archives
 
