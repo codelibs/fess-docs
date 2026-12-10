@@ -217,6 +217,7 @@ Projets connexes
    documentation
    guide
    development
+   support
    others
    archives
 

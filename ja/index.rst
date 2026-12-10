@@ -316,6 +316,7 @@ Scriptプラグイン
    documentation
    guide
    development
+   support
    others
    archives
 

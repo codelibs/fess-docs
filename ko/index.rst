@@ -315,6 +315,7 @@ Script 플러그인
    documentation
    guide
    development
+   support
    others
    archives
 

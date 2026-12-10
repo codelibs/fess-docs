@@ -217,6 +217,7 @@ Script 插件
    documentation
    guide
    development
+   support
    others
    archives
 

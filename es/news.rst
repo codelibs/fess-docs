@@ -3,7 +3,12 @@ Lista de Noticias de Fess
 =============================================
 
 Lista de Noticias
-============
+=================
+
+Consulte la `página de versiones en GitHub <https://github.com/codelibs/fess/releases>`__ para ver el detalle de cada versión. Las entradas se agrupan por año, de la más reciente a la más antigua.
+
+2026
+----
 
 2026-12-06
     `Lanzamiento de Fess 15.10.0 <https://github.com/codelibs/fess/releases/tag/fess-15.10.0>`__
@@ -26,6 +31,9 @@ Lista de Noticias
 2026-02-14
     `Lanzamiento de Fess 15.5.0 <https://github.com/codelibs/fess/releases/tag/fess-15.5.0>`__
 
+2025
+----
+
 2025-12-25
     `Lanzamiento de Fess 15.4.0 <https://github.com/codelibs/fess/releases/tag/fess-15.4.0>`__
 
@@ -47,6 +55,9 @@ Lista de Noticias
 2025-03-02
     `Lanzamiento de Fess 14.19.0 <https://github.com/codelibs/fess/releases/tag/fess-14.19.0>`__
 
+2024
+----
+
 2024-11-21
     `Lanzamiento de Fess 14.18.0 <https://github.com/codelibs/fess/releases/tag/fess-14.18.0>`__
 
@@ -67,6 +78,9 @@ Lista de Noticias
 
 2024-02-24
     `Lanzamiento de Fess 14.12.0 <https://github.com/codelibs/fess/releases/tag/fess-14.12.0>`__
+
+2023
+----
 
 2023-12-07
     `Lanzamiento de Fess 14.11.1 <https://github.com/codelibs/fess/releases/tag/fess-14.11.1>`__
@@ -98,6 +112,9 @@ Lista de Noticias
 2023-01-25
     `Lanzamiento de Fess 14.6.0 <https://github.com/codelibs/fess/releases/tag/fess-14.6.0>`__
 
+2022
+----
+
 2022-11-17
     `Lanzamiento de Fess 14.5.0 <https://github.com/codelibs/fess/releases/tag/fess-14.5.0>`__
 
@@ -121,6 +138,9 @@ Lista de Noticias
 
 2022-02-23
     `Lanzamiento de Fess 14.0.0 <https://github.com/codelibs/fess/releases/tag/fess-14.0.0>`__
+
+2021
+----
 
 2021-12-21
     `Lanzamiento de Fess 13.16.0 <https://github.com/codelibs/fess/releases/tag/fess-13.16.0>`__
