@@ -55,9 +55,9 @@ Fess の列は、Fess 本体、プラグイン、公式の Docker イメージ�
 
 .. note::
 
-   この表は、各製品の公式の資料で確認できる内容をもとにしています。
-   公開情報から参照できない場合は「－」と表記します。
-   非公開の資料や、問い合わせて初めてわかる機能が別にある場合があります。
+   この表は、各製品の公式の資料など公開情報をもとに、できるだけ正確な情報を集めてまとめています。
+   ただし、不正確な点や、最新ではない点があるかもしれません。
+   公開情報から参照できない場合は「－」と表記します。非公開の資料や、問い合わせて初めてわかる機能が別にある場合があります。
    正確な情報は各開発元にお問い合わせください。本記事は、内容の正確性や完全性を保証するものではありません。
 
 表の読み方
@@ -70,9 +70,9 @@ Fess の列は、Fess 本体、プラグイン、公式の Docker イメージ�
    * - 表示
      - 意味
    * - :m-o:`○`
-     - 使えます。有償のオプションや商用版、同じ開発元の別の製品として提供される場合を含みます。Fess は、15.10 のドキュメントやソースコードで確認した内容で、プラグインや ``docker-*`` を使う機能を含みます
+     - 使えます。有償のオプションや商用版を含みます。Fess は、15.10 のドキュメントやソースコードで確認した内容で、プラグインや ``docker-*`` を使う機能を含みます
    * - :m-s:`○(*)`
-     - 使えますが、条件があります。対象や OS の限定、別のソフトウェアが必要、などです。条件はマークの下に書いています
+     - 使えますが、条件があります。対象や OS の限定、別のソフトウェアや別の製品が必要、などです。条件はマークの下に書いています
    * - :m-n:`－`
      - 公開情報から参照できません。「できない」という意味ではありません
    * - :m-p:`－(*)`
@@ -131,7 +131,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-o">○</span><div class="nt">Webコンテンツ</div></td>
    <td><span class="m-o">○</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（Open Crawler）</div></td>
    <td><span class="m-s">○(*)</span><div class="nt">post ツールの簡易 Web クロール（深さ指定）。本番想定外</div></td>
    <td><span class="m-o">○</span></td>
    <td><span class="m-n">－</span></td>
@@ -145,7 +145,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-o">○</span></td>
    <td><span class="m-o">○</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（コネクタ）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-s">○(*)</span><div class="nt">SMB 非対応。OS でマウントした共有を file: で取得</div></td>
    <td><span class="m-o">○</span></td>
@@ -207,7 +207,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-s">○(*)</span><div class="nt">SharePoint Onlineのみ。Teams・OneDriveは初期設定で対象外</div></td>
    <td><span class="m-s">○(*)</span><div class="nt">SharePoint Online のみ。OneDrive・Teams は記載なし</div></td>
    <td><span class="m-s">○(*)</span><div class="nt">SPOは対応。OneDriveはLogic Apps経由・Teams記載なし</div></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別製品（Gemini Enterprise）</div></td>
    <td><span class="m-n">－</span></td>
    </tr>
    <tr><th scope="row">Box</th>
@@ -221,7 +221,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-n">－</span></td>
    <td><span class="m-o">○</span></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別製品（Gemini Enterprise）</div></td>
    <td><span class="m-n">－</span></td>
    </tr>
    <tr><th scope="row">Dropbox</th>
@@ -229,13 +229,13 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（コネクタ）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別製品（Gemini Enterprise）</div></td>
    <td><span class="m-n">－</span></td>
    </tr>
    <tr><th scope="row">Google ドライブ</th>
@@ -243,7 +243,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-s">○(*)</span><div class="nt">共有ドライブのみ・Windows 版のみ</div></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（コネクタ）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
@@ -271,7 +271,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（コネクタ）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
@@ -285,7 +285,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-o">○</span></td>
    <td><span class="m-o">○</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（Logstash）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
@@ -299,7 +299,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-s">○(*)</span><div class="nt">CSV のみ明記</div></td>
    <td><span class="m-o">○</span><div class="nt">CSV・XML</div></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（Kibana）</div></td>
    <td><span class="m-o">○</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
@@ -313,13 +313,13 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（コネクタ）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別製品（Gemini Enterprise）</div></td>
    <td><span class="m-n">－</span></td>
    </tr>
    <tr><th scope="row">Slack</th>
@@ -333,7 +333,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別製品（Gemini Enterprise）</div></td>
    <td><span class="m-n">－</span></td>
    </tr>
    <tr><th scope="row">Notion</th>
@@ -341,13 +341,13 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（コネクタ）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別製品（Gemini Enterprise）</div></td>
    <td><span class="m-n">－</span></td>
    </tr>
    <tr><th scope="row">Backlog</th>
@@ -369,13 +369,13 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-s">○(*)</span><div class="nt">JDBC 経由の事例のみ</div></td>
    <td><span class="m-s">○(*)</span><div class="nt">JDBC ドライバ経由の例</div></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（コネクタ）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別製品（Gemini Enterprise）</div></td>
    <td><span class="m-n">－</span></td>
    </tr>
    <tr><th scope="row">Git リポジトリ・ソースコード</th>
@@ -481,7 +481,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-o">○</span></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（クローラー・コネクタ）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-o">○</span></td>
    <td><span class="m-o">○</span></td>
@@ -495,7 +495,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-o">○</span><div class="nt">定期更新</div></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（クローラー・コネクタ）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-s">○(*)</span><div class="nt">再取得間隔の設定のみ。実行は外部から起動</div></td>
    <td><span class="m-o">○</span></td>
@@ -509,7 +509,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（Open Crawler）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-o">○</span></td>
    <td><span class="m-o">○</span></td>
@@ -959,7 +959,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-s">○(*)</span><div class="nt">類似文書の一覧のみ</div></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（Kibana）</div></td>
    <td><span class="m-o">○</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-o">○</span></td>
@@ -1015,7 +1015,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-o">○</span></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（Search UI）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-o">○</span></td>
@@ -1143,7 +1143,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-s">○(*)</span><div class="nt">Windows 版のみ</div></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（Kibana・Agent Builder）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-o">○</span></td>
@@ -1185,7 +1185,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-s">○(*)</span><div class="nt">Windows 版のみ</div></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（Kibana・Agent Builder）</div></td>
    <td><span class="m-s">○(*)</span><div class="nt">文書加工・ベクトル化用のみ。チャット用途ではない</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-o">○</span></td>
@@ -1199,7 +1199,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-s">○(*)</span><div class="nt">Windows 版のみ</div></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（Kibana・Agent Builder）</div></td>
    <td><span class="m-s">○(*)</span><div class="nt">文書加工用のみ（Gemini）。チャット用途ではない</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-o">○</span></td>
@@ -1213,7 +1213,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-s">○(*)</span><div class="nt">Windows 版のみ</div></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（Kibana・Agent Builder）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-o">○</span></td>
@@ -1227,7 +1227,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-s">○(*)</span><div class="nt">GPU サーバーは別途必要</div></td>
    <td><span class="m-s">○(*)</span><div class="nt">Windows 版のみ</div></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（Kibana・Agent Builder）</div></td>
    <td><span class="m-s">○(*)</span><div class="nt">文書加工用のみ（Ollama）。チャット用途ではない</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-s">○(*)</span><div class="nt">LLM実行用のLinuxサーバーが別途必要</div></td>
@@ -1241,7 +1241,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-o">○</span></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（Agent Builder）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
@@ -1298,7 +1298,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（Kibana）</div></td>
    <td><span class="m-o">○</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-o">○</span></td>
@@ -1382,7 +1382,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-o">○</span></td>
    <td><span class="m-s">○(*)</span><div class="nt">インデックス更新の状況と開始・終了の通知</div></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別コンポーネント（Kibana）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-s">○(*)</span><div class="nt">画面なし。readdb 等のコマンドで状況確認</div></td>
    <td><span class="m-o">○</span></td>
@@ -1540,7 +1540,7 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
-   <td><span class="m-o">○</span></td>
+   <td><span class="m-s">○(*)</span><div class="nt">別製品（File Server Optimizer）</div></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
    <td><span class="m-n">－</span></td>
@@ -1551,14 +1551,12 @@ Web、ファイルサーバー、データベース、SaaS など多くのデー
 ====
 
 #. 比較の観点は、ファイルサーバーやグループウェアを横断して検索する用途で一般に確認される機能から選びました。どの製品にも同じ観点と同じ基準を当てています。
-#. 各製品の欄は、公式の資料に書かれている内容だけをもとにしています。非公開の資料、契約条件、実機での検証は含みません。実際に導入するときは、自社の環境で評価してください。
+#. 各製品の欄は、公開されている公式の資料の内容をもとにしています。非公開の資料、契約条件、実機での検証は含みません。実際に導入するときは、自社の環境で評価してください。
 #. 「－」は、公開情報から参照できないことを示します。機能がないことや、できないことを意味しません。正確な情報は各開発元にお問い合わせください。
 #. 記載内容は、確認時点のものです。製品は更新されるため、最新の内容は各ベンダーの公式の資料で確認するか、各ベンダーにお問い合わせください。
 #. 製品名や会社名は、対象の製品を示すためだけに使っています。公式サイトの文章や画像は転載せず、要点を言い換えています。
 #. Fess の機能の多くは、プラグインや Docker イメージとして提供されます。導入には、必要なプラグインやイメージの選択が要ります。
-#. QuickSolution の「Windows 版のみ」は、公式のオプション一覧で Linux 版が対応していない機能です。多くは、Windows 版の拡張ライセンスでのみ使えます。このオプション一覧は 2025 年 4 月に保存されたページで、以降の版で変わっている可能性があります。
-#. 製品やサービスの名称は変更されることがあります。Azure AI Search は現在 Foundry IQ、Google Cloud の Vertex AI Search は Agent Search として案内されています。
-#. 「○」には、有償のオプションや上位のプラン、同じ開発元の別の製品として提供される機能を含みます。
+#. 「○」には、有償のオプションや上位のプランで提供される機能を含みます。別のコンポーネントや別の製品が必要な場合は「○(*)」です。
 #. Fess の AI 検索モード、セマンティック検索、ハイブリッド検索、ユーザータグ、画像の検索などは、Experimental として提供しています。
 
 導入支援・商用サポート
@@ -1574,8 +1572,7 @@ Fess はオープンソースとして無償で使えます。
 情報源と確認日
 ==============
 
-各製品の公式サイトで公開されている情報をもとにしています。確認時点は、QuickSolution が 2026 年 8 月、それ以外の製品が 2026 年 12 月です。
-QuickSolution は公式サイトに接続できなかったため、Internet Archive に保存されたページと、Ver.14.1 の発表（2026 年 8 月 27 日）で確認しています。OS ごとの対応を示すオプション一覧は、2025 年 4 月に保存されたページです。
+各製品の公式サイトなど、公開されている情報をもとにしています。確認時点は、各列の見出しに記載しています。
 Fess は、15.10 の公式ドキュメントと公開ソースコードで確認しています。
 
 - Neuron エンタープライズサーチ: https://www.brains-tech.co.jp/neuron/ とその配下の機能・価格・FAQ・事例・コラムのページ、およびニュース
