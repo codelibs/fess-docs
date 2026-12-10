@@ -16,16 +16,16 @@
    table.cmp th, table.cmp td { vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid rgba(128,128,128,0.25); word-break: break-word; text-align: left; box-sizing: border-box; width: 11rem; min-width: 11rem; max-width: 11rem; }
    table.cmp thead th { background: #eef3f1; font-weight: 600; }
    table.cmp .dt { font-weight: 400; font-size: 0.8rem; opacity: 0.85; margin-top: 0.2rem; }
-   table.cmp tbody th[scope=row], table.cmp thead th:first-child { position: sticky; left: 0; z-index: 2; background: #fff; font-weight: 600; }
-   table.cmp thead th:first-child { z-index: 3; background: #eef3f1; }
-   table.cmp th:nth-child(2), table.cmp td:nth-child(2) { position: sticky; left: 11rem; z-index: 2; background: #fff; width: 13rem; min-width: 13rem; max-width: 13rem; border-right: 2px solid rgba(128,128,128,0.45); }
-   table.cmp thead th:nth-child(2) { z-index: 3; background: #eef3f1; }
+   table.cmp tbody th[scope=row], table.cmp thead th:first-child { position: sticky; left: 0; z-index: 2; background: #fff !important; font-weight: 600; }
+   table.cmp thead th:first-child { z-index: 3; background: #eef3f1 !important; }
+   table.cmp th:nth-child(2), table.cmp td:nth-child(2) { position: sticky; left: 11rem; z-index: 2; background: #fff !important; width: 13rem; min-width: 13rem; max-width: 13rem; border-right: 2px solid rgba(128,128,128,0.45); }
+   table.cmp thead th:nth-child(2) { z-index: 3; background: #eef3f1 !important; }
    table.cmp tr.grp th { position: static; width: auto; min-width: 0; max-width: none; background: #dfe9e5; font-size: 1rem; padding: 0.4rem 0.6rem; border-right: 0; }
    table.cmp tr.grp .gt { position: sticky; left: 0.6rem; display: inline-block; }
    table.cmp .nt { margin-top: 0.25rem; }
    table.cmp .prov { display: block; margin-top: 0.25rem; }
-   html.dark-mode table.cmp tbody th[scope=row], html.dark-mode table.cmp td:nth-child(2), html.dark-mode table.cmp tbody th:nth-child(2) { background: #1c2027; }
-   html.dark-mode table.cmp thead th, html.dark-mode table.cmp thead th:first-child, html.dark-mode table.cmp thead th:nth-child(2) { background: #262c35; }
+   html.dark-mode table.cmp tbody th[scope=row], html.dark-mode table.cmp td:nth-child(2), html.dark-mode table.cmp tbody th:nth-child(2) { background: #1c2027 !important; }
+   html.dark-mode table.cmp thead th, html.dark-mode table.cmp thead th:first-child, html.dark-mode table.cmp thead th:nth-child(2) { background: #262c35 !important; }
    html.dark-mode table.cmp tr.grp th { background: #2a313b; }
    .m-o, .m-s, .m-n, .m-p { display: inline-block; font-weight: 700; font-size: 1.3rem; line-height: 1.2; }
    .m-o { color: #0b7a4b; }
