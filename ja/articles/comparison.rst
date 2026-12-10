@@ -233,6 +233,7 @@ Fess が向いているのは、自社の環境にデータを置いたまま、
 - まず手元で動かしたい: :doc:`guide-02`
 - 既存のサイトに検索を組み込みたい: :doc:`guide-03`
 - データベースや SaaS のデータを検索したい: :doc:`datastore-basics`
+- 国産のエンタープライズ検索製品と機能を比べたい: :doc:`comparison-enterprise-search`
 - ファイルサーバーのアクセス権を検索結果に反映したい: :doc:`file-server-search`
 - 生成 AI に社内文書から回答させたい: :doc:`guide-19`
 - 規模の拡大に備えたい: :doc:`guide-14`

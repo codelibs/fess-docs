@@ -80,6 +80,7 @@ AI で検索を強化する
 
 - :doc:`articles/use-cases` - 業種別・規模別の活用事例と、それぞれに役立つ記事
 - :doc:`articles/comparison` - Fess と他の検索ソリューション（OpenSearch 単体、Solr、商用製品など）の比較
+- :doc:`articles/comparison-enterprise-search` - Fess と国産のエンタープライズ検索製品（Neuron ES・QuickSolution・CBES）の機能を一覧で比較
 - :doc:`articles/file-server-search` - ファイルサーバーの全文検索を導入する前に確認すべき点
 - :doc:`articles/legacy-search-migration` - Namazu・Hyper Estraier などの全文検索から Fess へ移行する手順
 
@@ -112,5 +113,6 @@ AI で検索を強化する
    articles/guide-23
    articles/use-cases
    articles/comparison
+   articles/comparison-enterprise-search
    articles/file-server-search
    articles/legacy-search-migration
