@@ -103,6 +103,10 @@ not mix them up.
      - FessConfig
      - ``-Dfess.config.rag.chat.enabled=true``
      - No
+   * - ``rag.summary.enabled``
+     - FessConfig
+     - ``-Dfess.config.rag.summary.enabled=true``
+     - No
    * - ``rag.llm.name``
      - SystemProperty
      - ``-Dfess.system.rag.llm.name=gemini`` (initial default only)
@@ -568,6 +572,88 @@ Continuing a Conversation
 - Responses will consider the context of previous questions
 - Click "New Chat" to reset the session
 
+.. _rag-summary:
+
+AI Summary
+==========
+
+.. note::
+
+   The AI summary is experimental, like the AI search mode (see :doc:`experimental-features`).
+
+The AI summary writes a short answer from the top hits of a search, with citations such as ``[1]``, so that a theme can show it above the search results. It is a separate feature from the chat: it creates no session, makes one LLM call, and does not need ``rag.chat.enabled``. It is used through ``POST /api/v2/search/summary`` (see :doc:`../api/api-summary`). The theme must support it; the bundled ``bootstrap`` theme does not, and the ``helpdesk`` theme of the `fess-themes <https://github.com/codelibs/fess-themes>`__ repository (15.11.6 or later) does.
+
+Enabling the AI Summary
+-----------------------
+
+1. Install the ``fess-llm-*`` plugin of the LLM provider and select it with ``rag.llm.name`` (see :doc:`llm-overview`).
+2. Set the following in ``app/WEB-INF/conf/fess_config.properties`` (in Docker, ``-Dfess.config.rag.summary.enabled=true`` in ``FESS_JAVA_OPTS`` or the environment variable ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true``) and restart |Fess|.
+
+   ::
+
+       rag.summary.enabled=true
+
+3. Use a theme that supports it, and confirm that ``features.ai_summary_enabled`` of ``GET /api/v2/ui/config`` is ``true``.
+
+``rag.summary.enabled`` is a FessConfig-family property and cannot be set on the administration screen. While it is enabled, |Fess| writes a warning to ``fess.log`` at startup (see :doc:`experimental-features`). The LLM availability check also runs, even when ``rag.chat.enabled`` is ``false``.
+
+AI Summary Settings
+-------------------
+
+The following settings are configured in ``fess_config.properties``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 45 15
+
+   * - Property
+     - Description
+     - Default
+   * - ``rag.summary.enabled``
+     - Enable the AI summary (``POST /api/v2/search/summary``). An LLM must be configured with ``rag.llm.name``; ``rag.chat.enabled`` is not needed.
+     - ``false``
+   * - ``rag.summary.context.max.documents``
+     - Number of top search hits that the summary is written from and cites as ``[1]``, ``[2]``, ...
+     - ``5``
+   * - ``rag.summary.context.max.chars``
+     - Maximum number of characters of each hit that are given to the LLM.
+     - ``1500``
+   * - ``rag.summary.circuit.breaker.seconds``
+     - Seconds for which the LLM is not called after it answered ``rate_limit``, ``service_unavailable`` or ``auth_error``. In that time a request that misses the cache gets an ``error`` event at once. ``0`` or less disables the circuit breaker.
+     - ``60``
+   * - ``rag.summary.cache.max.entries``
+     - Maximum number of cached summaries per |Fess| node. The least recently used entries are evicted above it. ``0`` or less disables the cache.
+     - ``1000``
+   * - ``rag.summary.cache.ttl.seconds``
+     - Seconds for which a cached summary is served. ``0`` or less disables the cache.
+     - ``3600``
+   * - ``rag.summary.max.tokens``
+     - Upper bound of the tokens that the LLM may generate for one summary, applied after the ``summary`` prompt type settings below. ``0`` or less keeps what the LLM plugin sets for the ``summary`` prompt type.
+     - ``2048``
+   * - ``api.summary.rate.limit.per.user.per.minute``
+     - Maximum number of summary requests per minute for each user (each client IP for a guest). ``0`` or less disables the limit.
+     - ``30``
+
+Prompt Type Settings
+--------------------
+
+The prompt of the AI summary is fixed in |Fess|; it is not read from the ``fess_llm++.xml`` of the plugin, so overriding that file does not change it. The LLM request uses the parameters of the ``summary`` prompt type of the LLM plugin, as the AI search mode does for its own requests. These keys, which the ``summary`` prompt type of the chat shares, apply to the AI summary:
+
+- ``rag.llm.{provider}.summary.temperature``
+- ``rag.llm.{provider}.summary.max.tokens``
+- ``rag.llm.{provider}.summary.thinking.budget``
+- the provider-specific keys of the ``summary`` prompt type, such as ``rag.llm.ollama.summary.thinking.level``, ``rag.llm.openai.summary.reasoning.effort`` and ``rag.llm.bedrock.summary.additional.model.request.fields``
+
+``{provider}`` is replaced with the provider name. See the pages of each provider (:doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`) for the values and the defaults. ``rag.llm.{provider}.summary.context.max.chars`` is not used by the AI summary; ``rag.summary.context.max.chars`` is. The concurrency limit of the provider (``rag.llm.{provider}.max.concurrent.requests``) is shared with the chat.
+
+Notes
+-----
+
+- The titles, URLs and text of the top hits that the user may search are sent to the LLM provider. When a cloud provider is used, they leave your environment.
+- The summary is written only from the hits of the search, with the same role filter as the search. Settings of the chat such as ``rag.chat.permissions``, ``rag.chat.labels`` and ``rag.chat.response.language`` do not apply; the summary is written in the language of the question.
+- The usage of each LLM call is recorded in the chat log (chat type ``summary``) while ``rag.chat.log.enabled`` is ``true``; questions and summaries are not recorded. The search is recorded in the search log with the LLM name as the access type.
+- For the API, the events and the cache, see :doc:`../api/api-summary`.
+
 Troubleshooting
 ===============
 
@@ -687,4 +773,5 @@ References
 - :doc:`llm-gemini` - Google Gemini Configuration
 - :doc:`llm-bedrock` - Amazon Bedrock Configuration
 - :doc:`../api/api-chat` - Chat API Reference
+- :doc:`../api/api-summary` - AI Summary API Reference
 - :doc:`../user/chat-search` - End User Chat Search Guide

@@ -36,6 +36,10 @@ Experimental の機能は、今後、非互換な変更や削除を行う可能�
      - 15.11
      - ``api.search.similar=true``
      - :doc:`../api/api-similar`
+   * - AI要約
+     - 15.11
+     - ``rag.summary.enabled=true``
+     - :ref:`rag-summary` 、 :doc:`../api/api-summary`
    * - ユーザータグ
      - 15.9
      - ``user.tag.enabled=true``

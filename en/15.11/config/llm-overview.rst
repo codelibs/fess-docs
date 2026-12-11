@@ -262,7 +262,7 @@ This setting is configured in ``fess_config.properties``. |Fess| periodically ve
 
    If this property is set to a value of ``0`` or less, or to a non-numeric value, the value is ignored and the default (``60``) is used.
    This property cannot be used to disable the availability check.
-   The availability check is not performed when ``rag.chat.enabled`` is ``false``, or for providers not selected by ``rag.llm.name``.
+   The availability check is not performed when both ``rag.chat.enabled`` and ``rag.summary.enabled`` (the AI summary, see :ref:`rag-summary`) are ``false``, or for providers not selected by ``rag.llm.name``.
 
 Session Management
 ==================
