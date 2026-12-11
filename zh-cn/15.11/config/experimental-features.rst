@@ -36,6 +36,10 @@
      - 15.11
      - ``api.search.similar=true``
      - :doc:`../api/api-similar`
+   * - 机器人验证
+     - 15.11
+     - ``bot.challenge.enabled=true``
+     - :doc:`bot-challenge`
    * - 用户标签
      - 15.9
      - ``user.tag.enabled=true``

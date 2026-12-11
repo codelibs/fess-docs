@@ -36,6 +36,10 @@ Experimental の機能は、今後、非互換な変更や削除を行う可能�
      - 15.11
      - ``api.search.similar=true``
      - :doc:`../api/api-similar`
+   * - ボットチャレンジ
+     - 15.11
+     - ``bot.challenge.enabled=true``
+     - :doc:`bot-challenge`
    * - ユーザータグ
      - 15.9
      - ``user.tag.enabled=true``

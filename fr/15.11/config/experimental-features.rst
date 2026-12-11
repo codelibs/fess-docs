@@ -36,6 +36,10 @@ Fonctionnalités expérimentales de cette version
      - 15.11
      - ``api.search.similar=true``
      - :doc:`../api/api-similar`
+   * - Défi anti-bot
+     - 15.11
+     - ``bot.challenge.enabled=true``
+     - :doc:`bot-challenge`
    * - Tags utilisateur
      - 15.9
      - ``user.tag.enabled=true``
