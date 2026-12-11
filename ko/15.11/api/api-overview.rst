@@ -183,7 +183,7 @@ v2 API 는 세션 기반 인증을 채택하고 있습니다.
 v2 API의 OpenAPI 정의( ``openapi-user.yaml`` )는 각 작업이 받아들이는 인증 정보를 ``security`` 에 나열합니다. 인증 정보는 다음 두 가지입니다.
 
 - ``sessionCookie``: ``POST /auth/login`` (또는 패스키 로그인)의 응답이 설정하는 세션 쿠키 ``JSESSIONID`` 입니다. 로그인 후의 모든 요청에서 보내십시오. 로그인으로 세션 ID가 갱신되므로 로그인 응답의 쿠키를 계속 사용하십시오. 이 쿠키는 ``HttpOnly`` 이며, ``session.cookie.secure`` 가 활성화되어 있으면 ``Secure`` 속성이 붙고, ``SameSite`` 는 기본적으로 ``Lax`` 입니다( ``tomcat.sameSiteCookies`` ). 세션을 검색 엔진에 저장해도( ``FESS_SESSION_STORE`` ) 이름은 바뀌지 않습니다.
-- ``accessToken``: 관리자가 만든 액세스 토큰으로, ``Authorization: Bearer <토큰>`` 으로 보냅니다( ``Authorization: <토큰>`` 만 보내는 형식도 받아들입니다). 검색 계열 작업만 이것을 나열합니다. ``/search`` , ``/documents/all`` , ``/documents/export`` , ``/documents/{docId}/similar`` , ``/suggest-words`` , ``/labels`` , ``/popular-words`` 입니다. 토큰은 이들이 반환하는 문서를 결정하며, "로그인 필수"가 활성화되어 있는 동안에는 로그인을 대신합니다. 다른 엔드포인트(즐겨찾기, 태그, 검색 기록, 비밀번호 변경, 패스키, 채팅, 클릭, 캐시)에서는 로그인을 대신하지 않습니다. 형식이 올바르지 않거나, 등록되지 않았거나, 만료된 토큰에는 ``401 auth_required`` 가 반환됩니다.
+- ``accessToken``: 관리자가 만든 액세스 토큰으로, ``Authorization: Bearer <토큰>`` 으로 보냅니다( ``Authorization: <토큰>`` 만 보내는 형식도 받아들입니다). 검색 계열 작업만 이것을 나열합니다. ``/search`` , ``/documents/all`` , ``/documents/export`` , ``/documents/{docId}/similar`` , ``/suggest-words`` , ``/labels`` , ``/popular-words`` 입니다. 토큰은 이들이 반환하는 문서를 결정하며, "로그인 필수"가 활성화되어 있는 동안에는 로그인을 대신합니다. 다른 엔드포인트(즐겨찾기, 태그, 검색 기록, 비밀번호 변경, 패스키, 채팅, AI 요약, 클릭, 캐시)에서는 로그인을 대신하지 않습니다. 형식이 올바르지 않거나, 등록되지 않았거나, 만료된 토큰에는 ``401 auth_required`` 가 반환됩니다.
 
 ``security`` 에 빈 항목이 있는 작업은 인증 정보 없이도 사용할 수 있습니다. 이것은 "로그인 필수"가 비활성화되어 있는 동안에만 성립합니다. ``X-Fess-CSRF-Token`` 헤더는 인증 정보가 아니라 별도의 요건입니다(아래 참조).
 
@@ -219,6 +219,9 @@ CSRF 토큰은 다음 방법으로 취득할 수 있습니다.
    * - ``/chat/stream``
      - ``text/event-stream``
      - Server-Sent Events (SSE). 자세한 내용은 :doc:`api-chat` 을 참조하십시오.
+   * - ``/search/summary``
+     - ``text/event-stream``
+     - Server-Sent Events (SSE). 자세한 내용은 :doc:`api-summary` 을 참조하십시오.
    * - ``/documents/all``
      - ``application/x-ndjson``
      - NDJSON (각 행이 ``{"data":{...}}`` 형식의 1개 문서. 스트림 도중에 실패한 경우에만 마지막 행이 ``{"error":{...}}`` 가 됩니다). 자세한 내용은 :doc:`api-search` 를 참조하십시오.
@@ -272,6 +275,9 @@ API 종류
    * - :doc:`similar <api-similar>`
      - ``/documents/{docId}/similar``
      - 문서와 내용이 같은 문서를 가져오는 API.
+   * - :doc:`summary <api-summary>`
+     - ``/search/summary``
+     - 검색 결과의 AI 요약을 가져오는 API (Experimental).
    * - :doc:`chat <api-chat>`
      - ``/chat`` , ``/chat/stream``
      - AI 검색 모드 (RAG 채팅) 기능을 사용하는 API.

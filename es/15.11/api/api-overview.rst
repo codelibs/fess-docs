@@ -183,7 +183,7 @@ Credenciales
 La definición OpenAPI de la API v2 (``openapi-user.yaml``) enumera en la entrada ``security`` de cada operación las credenciales que acepta. Hay dos tipos:
 
 - ``sessionCookie``: la cookie de sesión ``JSESSIONID`` que establece la respuesta de ``POST /auth/login`` (o del inicio de sesión con llave de acceso). Envíela con cada solicitud posterior al inicio de sesión. El inicio de sesión rota el ID de sesión, así que conserve la cookie de la respuesta del inicio de sesión. La cookie es ``HttpOnly``; se añade el atributo ``Secure`` cuando ``session.cookie.secure`` está habilitado, y ``SameSite`` es ``Lax`` por defecto (``tomcat.sameSiteCookies``). Su nombre no cambia cuando las sesiones se guardan en el motor de búsqueda (``FESS_SESSION_STORE``).
-- ``accessToken``: un token de acceso creado por un administrador, enviado como ``Authorization: Bearer <token>`` (también se acepta un simple ``Authorization: <token>``). Solo lo enumeran las operaciones de búsqueda: ``/search``, ``/documents/all``, ``/documents/export``, ``/documents/{docId}/similar``, ``/suggest-words``, ``/labels`` y ``/popular-words``. El token determina qué documentos devuelven y, mientras "Inicio de sesión obligatorio" esté habilitado, sustituye al inicio de sesión. No sustituye al inicio de sesión en los demás endpoints (favoritos, etiquetas, historial de búsqueda, cambio de contraseña, llaves de acceso, chat, clic, caché). Un token mal formado, no registrado o caducado recibe la respuesta ``401 auth_required``.
+- ``accessToken``: un token de acceso creado por un administrador, enviado como ``Authorization: Bearer <token>`` (también se acepta un simple ``Authorization: <token>``). Solo lo enumeran las operaciones de búsqueda: ``/search``, ``/documents/all``, ``/documents/export``, ``/documents/{docId}/similar``, ``/suggest-words``, ``/labels`` y ``/popular-words``. El token determina qué documentos devuelven y, mientras "Inicio de sesión obligatorio" esté habilitado, sustituye al inicio de sesión. No sustituye al inicio de sesión en los demás endpoints (favoritos, etiquetas, historial de búsqueda, cambio de contraseña, llaves de acceso, chat, resumen con IA, clic, caché). Un token mal formado, no registrado o caducado recibe la respuesta ``401 auth_required``.
 
 Una entrada vacía en ``security`` significa que la operación también funciona sin credencial, lo cual solo es cierto mientras "Inicio de sesión obligatorio" esté deshabilitado. La cabecera ``X-Fess-CSRF-Token`` no es una credencial, sino un requisito aparte (véase más abajo).
 
@@ -219,6 +219,9 @@ Algunos endpoints devuelven respuestas en formato de streaming en lugar de JSON 
    * - ``/chat/stream``
      - ``text/event-stream``
      - Server-Sent Events (SSE). Consulte :doc:`api-chat` para más detalles.
+   * - ``/search/summary``
+     - ``text/event-stream``
+     - Server-Sent Events (SSE). Consulte :doc:`api-summary` para más detalles.
    * - ``/documents/all``
      - ``application/x-ndjson``
      - NDJSON (cada línea es un documento con formato ``{"data":{...}}``. Solo cuando hay un fallo a mitad del stream, la última línea será ``{"error":{...}}``). Consulte :doc:`api-search` para más detalles.
@@ -272,6 +275,9 @@ Tipos de API
    * - :doc:`similar <api-similar>`
      - ``/documents/{docId}/similar``
      - API para obtener los documentos que tienen el mismo contenido que un documento.
+   * - :doc:`summary <api-summary>`
+     - ``/search/summary``
+     - API para obtener un resumen con IA de los resultados de búsqueda (experimental).
    * - :doc:`chat <api-chat>`
      - ``/chat`` , ``/chat/stream``
      - API para utilizar la función de modo de búsqueda con IA (chat RAG).

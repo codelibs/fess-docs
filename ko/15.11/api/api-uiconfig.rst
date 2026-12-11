@@ -69,6 +69,7 @@ SPA 가 필요로 하는 초기 설정을 반환합니다.
           "sso_enabled": false,
           "osdd_link": true,
           "rag_chat_enabled": false,
+          "ai_summary_enabled": false,
           "passkey_enabled": false
         },
         "result_link_schemes": ["http", "https", "ftp", "ftps", "file", "smb", "smb1", "storage", "s3", "gcs"],
@@ -294,6 +295,9 @@ features
    * - ``rag_chat_enabled``
      - boolean
      - RAG 채팅 기능이 사용 가능한지 여부.
+   * - ``ai_summary_enabled``
+     - boolean
+     - AI 요약( ``POST /api/v2/search/summary`` )을 사용할 수 있는지 여부. ``rag.summary.enabled`` 가 ``true`` 이고 LLM 을 사용할 수 있을 때 ``true`` 입니다. ``rag.chat.enabled`` 에는 의존하지 않습니다( :doc:`api-summary` 참조).
    * - ``passkey_enabled``
      - boolean
      - 패스키(WebAuthn) 로그인을 사용할 수 있는지 여부입니다. ``passkey.enabled`` 가 ``true`` 이고 ``passkey.rp.id`` 와 ``passkey.origins`` 에 사용 가능한 값이 있으면 ``true`` 입니다. ``false`` 인 동안에는 ``/api/v2/auth/passkey`` 아래의 모든 엔드포인트가 ``404`` 를 반환합니다( :doc:`../config/security-passkey` 참조).
