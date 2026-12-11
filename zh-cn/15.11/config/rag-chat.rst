@@ -104,6 +104,10 @@ SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）
      - FessConfig
      - ``-Dfess.config.rag.chat.enabled=true``
      - 无
+   * - ``rag.summary.enabled``
+     - FessConfig
+     - ``-Dfess.config.rag.summary.enabled=true``
+     - 无
    * - ``rag.llm.name``
      - SystemProperty
      - ``-Dfess.system.rag.llm.name=gemini`` （仅作为初始默认值）
@@ -568,6 +572,88 @@ Web界面
 - 可以获得考虑前一个问题上下文的回答
 - 点击「新聊天」可重置会话
 
+.. _rag-summary:
+
+AI 摘要
+=======
+
+.. note::
+
+   与 AI 搜索模式一样，AI 摘要也是实验性（Experimental）功能（请参阅 :doc:`experimental-features` ）。
+
+AI 摘要根据搜索的前几条命中结果写出一段简短的回答，并标注 ``[1]`` 这样的出处，主题可以将其显示在搜索结果上方。它是独立于聊天的功能：不创建会话，只调用一次 LLM，也不需要 ``rag.chat.enabled`` 。通过 ``POST /api/v2/search/summary`` 使用（请参阅 :doc:`../api/api-summary` ）。主题必须支持它：内置的 ``bootstrap`` 主题不支持， `fess-themes <https://github.com/codelibs/fess-themes>`__ 仓库中的 ``helpdesk`` 主题（15.11.6 及以上）支持。
+
+启用 AI 摘要
+------------
+
+1. 安装 LLM 提供商的 ``fess-llm-*`` 插件，并通过 ``rag.llm.name`` 选择它（请参阅 :doc:`llm-overview` ）。
+2. 在 ``app/WEB-INF/conf/fess_config.properties`` 中进行如下设置，然后重启 |Fess| （在 Docker 中，在 ``FESS_JAVA_OPTS`` 中加入 ``-Dfess.config.rag.summary.enabled=true`` ，或设置环境变量 ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true`` ）。
+
+   ::
+
+       rag.summary.enabled=true
+
+3. 使用支持它的主题，并确认 ``GET /api/v2/ui/config`` 的 ``features.ai_summary_enabled`` 为 ``true`` 。
+
+``rag.summary.enabled`` 是 FessConfig 系列的属性，无法在管理界面中设置。启用期间， |Fess| 会在启动时向 ``fess.log`` 输出警告（请参阅 :doc:`experimental-features` ）。即使 ``rag.chat.enabled`` 为 ``false`` ，也会执行 LLM 的可用性检查。
+
+AI 摘要的设置
+-------------
+
+以下设置在 ``fess_config.properties`` 中进行。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 45 15
+
+   * - 属性
+     - 说明
+     - 默认值
+   * - ``rag.summary.enabled``
+     - 启用 AI 摘要（ ``POST /api/v2/search/summary`` ）。必须通过 ``rag.llm.name`` 配置 LLM。不需要 ``rag.chat.enabled`` 。
+     - ``false``
+   * - ``rag.summary.context.max.documents``
+     - 摘要所依据并以 ``[1]`` 、 ``[2]`` ... 引用的搜索前几条命中结果的数量。
+     - ``5``
+   * - ``rag.summary.context.max.chars``
+     - 每条命中结果中传递给 LLM 的最大字符数。
+     - ``1500``
+   * - ``rag.summary.circuit.breaker.seconds``
+     - LLM 返回 ``rate_limit`` 、 ``service_unavailable`` 或 ``auth_error`` 之后，不调用 LLM 的秒数。在此期间，对未命中缓存的请求立即返回 ``error`` 事件。设置为 ``0`` 以下的值将禁用熔断器。
+     - ``60``
+   * - ``rag.summary.cache.max.entries``
+     - 每个 |Fess| 节点缓存的摘要的最大数量。超过时从最久未使用的开始删除。设置为 ``0`` 以下的值将禁用缓存。
+     - ``1000``
+   * - ``rag.summary.cache.ttl.seconds``
+     - 提供已缓存摘要的秒数。设置为 ``0`` 以下的值将禁用缓存。
+     - ``3600``
+   * - ``rag.summary.max.tokens``
+     - LLM 为一条摘要可生成的令牌数的上限，在应用下述 ``summary`` 提示词类型的设置之后再施加。设置为 ``0`` 以下的值时，保持 LLM 插件为 ``summary`` 提示词类型所设置的值。
+     - ``2048``
+   * - ``api.summary.rate.limit.per.user.per.minute``
+     - 每个用户（访客为每个客户端 IP）每分钟的摘要请求数上限。设置为 ``0`` 以下的值将禁用该限制。
+     - ``30``
+
+提示词类型的设置
+----------------
+
+AI 摘要的提示词内置于 |Fess| 。它不会从插件的 ``fess_llm++.xml`` 中读取，因此覆盖该文件不会改变它。对 LLM 的请求会使用 LLM 插件的 ``summary`` 提示词类型的参数，与 AI 搜索模式对其自身请求的做法相同。与聊天的 ``summary`` 提示词类型共用的以下键也适用于 AI 摘要:
+
+- ``rag.llm.{provider}.summary.temperature``
+- ``rag.llm.{provider}.summary.max.tokens``
+- ``rag.llm.{provider}.summary.thinking.budget``
+- ``summary`` 提示词类型中各提供商特有的键（例如 ``rag.llm.ollama.summary.thinking.level`` 、 ``rag.llm.openai.summary.reasoning.effort`` 、 ``rag.llm.bedrock.summary.additional.model.request.fields`` ）
+
+``{provider}`` 替换为提供商名称。取值和默认值请参阅各提供商的页面（ :doc:`llm-ollama` 、 :doc:`llm-openai` 、 :doc:`llm-gemini` 、 :doc:`llm-bedrock` ）。AI 摘要不使用 ``rag.llm.{provider}.summary.context.max.chars`` ，而使用 ``rag.summary.context.max.chars`` 。提供商的并发数限制（ ``rag.llm.{provider}.max.concurrent.requests`` ）与聊天共用。
+
+注意事项
+--------
+
+- 用户可以搜索到的前几条命中结果的标题、URL 和文本会发送给 LLM 提供商。使用云端提供商时，这些内容会离开您的环境。
+- 摘要仅根据搜索的命中结果生成，使用与搜索相同的角色过滤器。 ``rag.chat.permissions`` 、 ``rag.chat.labels`` 、 ``rag.chat.response.language`` 等聊天设置不适用，摘要使用与问题相同的语言。
+- 当 ``rag.chat.log.enabled`` 为 ``true`` 时，每次 LLM 调用的使用情况会记录到聊天日志（聊天类型 ``summary`` ）中。不会记录问题和摘要。搜索会以 LLM 名称作为访问类型记录到搜索日志中。
+- 关于 API、事件和缓存，请参阅 :doc:`../api/api-summary` 。
+
 故障排除
 ======================
 
@@ -689,4 +775,5 @@ INFO级别输出聊天完成日志（耗时、来源数），DEBUG级别输出to
 - :doc:`llm-gemini` - Google Gemini配置
 - :doc:`llm-bedrock` - Amazon Bedrock配置
 - :doc:`../api/api-chat` - Chat API参考
+- :doc:`../api/api-summary` - AI 摘要 API 参考
 - :doc:`../user/chat-search` - 终端用户聊天搜索指南

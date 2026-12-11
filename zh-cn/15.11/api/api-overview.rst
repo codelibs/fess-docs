@@ -183,7 +183,7 @@ v2 API 采用基于会话的认证方式。
 v2 API 的 OpenAPI 定义（ ``openapi-user.yaml`` ）在每个操作的 ``security`` 条目中列出了该操作接受的认证信息。认证信息有两种：
 
 - ``sessionCookie`` ：由 ``POST /auth/login`` （或通行密钥登录）的响应设置的会话 Cookie ``JSESSIONID`` 。登录后请在每个请求中发送它。登录会更新会话 ID，因此请继续使用登录响应中的 Cookie。该 Cookie 带有 ``HttpOnly`` ；启用 ``session.cookie.secure`` 时会添加 ``Secure`` 属性， ``SameSite`` 默认为 ``Lax`` （ ``tomcat.sameSiteCookies`` ）。即使会话保存在搜索引擎中（ ``FESS_SESSION_STORE`` ），其名称也不会改变。
-- ``accessToken`` ：由管理员创建的访问令牌，以 ``Authorization: Bearer <令牌>`` 的形式发送（也接受仅有 ``Authorization: <令牌>`` 的形式）。只有搜索类操作列出了它： ``/search`` 、 ``/documents/all`` 、 ``/documents/export`` 、 ``/documents/{docId}/similar`` 、 ``/suggest-words`` 、 ``/labels`` 和 ``/popular-words`` 。令牌决定这些操作返回哪些文档，并且在“需要登录”启用期间可代替登录。在其他端点（收藏、标签、搜索历史、修改密码、通行密钥、聊天、点击、缓存）上，它不能代替登录。格式不正确、未注册或已过期的令牌会得到 ``401 auth_required`` 响应。
+- ``accessToken`` ：由管理员创建的访问令牌，以 ``Authorization: Bearer <令牌>`` 的形式发送（也接受仅有 ``Authorization: <令牌>`` 的形式）。只有搜索类操作列出了它： ``/search`` 、 ``/documents/all`` 、 ``/documents/export`` 、 ``/documents/{docId}/similar`` 、 ``/suggest-words`` 、 ``/labels`` 和 ``/popular-words`` 。令牌决定这些操作返回哪些文档，并且在“需要登录”启用期间可代替登录。在其他端点（收藏、标签、搜索历史、修改密码、通行密钥、聊天、AI 摘要、点击、缓存）上，它不能代替登录。格式不正确、未注册或已过期的令牌会得到 ``401 auth_required`` 响应。
 
 ``security`` 中有空条目的操作，在没有认证信息时也可使用，但这仅在“需要登录”被禁用期间成立。 ``X-Fess-CSRF-Token`` 头不是认证信息，而是一个独立的要求（见下文）。
 
@@ -218,6 +218,9 @@ CSRF 令牌可通过以下方式获取：
    * - ``/chat/stream``
      - ``text/event-stream``
      - Server-Sent Events（SSE）。详情请参阅 :doc:`api-chat`。
+   * - ``/search/summary``
+     - ``text/event-stream``
+     - Server-Sent Events（SSE）。详情请参阅 :doc:`api-summary`。
    * - ``/documents/all``
      - ``application/x-ndjson``
      - NDJSON（每行为 ``{"data":{...}}`` 格式的一条文档。仅当流中途失败时，最后一行为 ``{"error":{...}}``\ ）。详情请参阅 :doc:`api-search`。
@@ -271,6 +274,9 @@ API 种类
    * - :doc:`similar <api-similar>`
      - ``/documents/{docId}/similar``
      - 用于获取与某个文档内容相同的文档的 API。
+   * - :doc:`summary <api-summary>`
+     - ``/search/summary``
+     - 用于获取搜索结果的 AI 摘要的 API（实验性）。
    * - :doc:`chat <api-chat>`
      - ``/chat`` , ``/chat/stream``
      - 用于使用 AI 搜索模式（RAG 聊天）功能的 API。

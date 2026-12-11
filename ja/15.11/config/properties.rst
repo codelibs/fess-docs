@@ -2425,6 +2425,30 @@ Web
   * - rag.chat.response.language
     - LLMに回答を求める言語。browser - ユーザーのブラウザーまたはUIロケールの言語。英語の場合は指示なし（デフォルト） none - 言語の指示なし。LLMは通常、質問と同じ言語で回答する en, ja.. - 常にこの言語で回答する
     - ``browser``
+  * - rag.summary.enabled
+    - [Experimental] 検索結果の上のAI要約（POST /api/v2/search/summary）を有効にするかどうか。LLM（rag.llm.name）の設定が必要ですが rag.chat.enabled は不要なので、これによってチャットが公開されることはありません。
+    - ``false``
+  * - rag.summary.context.max.documents
+    - AI要約を書く元になる（[1]、[2]、... として引用する）、検索の上位ヒットの件数。
+    - ``5``
+  * - rag.summary.context.max.chars
+    - AI要約のためにLLMに渡す、各ヒットの最大文字数。
+    - ``1500``
+  * - rag.summary.circuit.breaker.seconds
+    - LLMが rate_limit、service_unavailable、auth_error のいずれかを返したあと、AI要約がLLMを呼び出さない秒数（0以下の場合は無効）。
+    - ``60``
+  * - rag.summary.cache.max.entries
+    - キャッシュするAI要約の最大件数。超えると、最も長く使われていないものから削除されます（0以下の場合はキャッシュを無効にします）。
+    - ``1000``
+  * - rag.summary.cache.ttl.seconds
+    - キャッシュしたAI要約を返す秒数（0以下の場合はキャッシュを無効にします）。
+    - ``3600``
+  * - rag.summary.max.tokens
+    - 1件のAI要約でLLMが生成してよいトークン数の上限（0以下の場合は、LLMプラグインが summary プロンプトタイプに設定した値のままになります）。AI要約のサンプリングと思考は、LLMプラグインの summary プロンプトタイプ（rag.llm.<name>.summary.\*）のものです。
+    - ``2048``
+  * - api.summary.rate.limit.per.user.per.minute
+    - ユーザーごと（ゲストの場合はクライアントIPごと）の、1分あたりのAI要約リクエストの最大数。0以下の場合は制限を無効にします。
+    - ``30``
   * - index.export.path
     - インデックスエクスポート
     - ``/var/lib/fess/export``

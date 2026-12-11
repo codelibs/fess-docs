@@ -2425,6 +2425,30 @@ Web
   * - rag.chat.response.language
     - Sprache, in der das LLM antworten soll. browser  - die Sprache des Browsers oder der UI-Locale des Benutzers; keine Anweisung für Englisch (Standard) none     - keine Sprachanweisung; das LLM antwortet normalerweise in der Sprache der Frage en, ja.. - immer in dieser Sprache antworten
     - ``browser``
+  * - rag.summary.enabled
+    - [Experimental] Ob die KI-Zusammenfassung oberhalb der Suchergebnisse (POST /api/v2/search/summary) aktiviert ist. Sie benötigt ein konfiguriertes LLM (rag.llm.name), aber nicht rag.chat.enabled; der Chat wird dadurch also nicht freigegeben.
+    - ``false``
+  * - rag.summary.context.max.documents
+    - Anzahl der obersten Suchtreffer, aus denen die KI-Zusammenfassung geschrieben wird (und die sie als [1], [2], ... zitiert).
+    - ``5``
+  * - rag.summary.context.max.chars
+    - Maximale Anzahl Zeichen jedes Treffers, die für die KI-Zusammenfassung an das LLM übergeben werden.
+    - ``1500``
+  * - rag.summary.circuit.breaker.seconds
+    - Sekunden, für die die KI-Zusammenfassung das LLM nicht aufruft, nachdem es mit rate_limit, service_unavailable oder auth_error geantwortet hat (0 oder kleiner deaktiviert).
+    - ``60``
+  * - rag.summary.cache.max.entries
+    - Maximale Anzahl zwischengespeicherter KI-Zusammenfassungen; darüber hinaus werden die am längsten nicht verwendeten entfernt (0 oder kleiner deaktiviert den Cache).
+    - ``1000``
+  * - rag.summary.cache.ttl.seconds
+    - Sekunden, für die eine zwischengespeicherte KI-Zusammenfassung ausgeliefert wird (0 oder kleiner deaktiviert den Cache).
+    - ``3600``
+  * - rag.summary.max.tokens
+    - Obergrenze der Tokens, die das LLM für eine KI-Zusammenfassung erzeugen darf (0 oder kleiner behält den Wert, den das LLM-Plugin für den Prompt-Typ summary setzt). Sampling und Thinking der KI-Zusammenfassung entsprechen dem Prompt-Typ summary des LLM-Plugins (rag.llm.<name>.summary.\*).
+    - ``2048``
+  * - api.summary.rate.limit.per.user.per.minute
+    - Maximale Anzahl von Anfragen für die KI-Zusammenfassung pro Minute für jeden Benutzer (bei Gästen für jede Client-IP). 0 oder kleiner deaktiviert das Limit.
+    - ``30``
   * - index.export.path
     - Index-Export
     - ``/var/lib/fess/export``

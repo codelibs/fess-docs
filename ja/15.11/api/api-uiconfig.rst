@@ -69,6 +69,7 @@ SPA が必要とする初期設定を返します。
           "sso_enabled": false,
           "osdd_link": true,
           "rag_chat_enabled": false,
+          "ai_summary_enabled": false,
           "passkey_enabled": false
         },
         "result_link_schemes": ["http", "https", "ftp", "ftps", "file", "smb", "smb1", "storage", "s3", "gcs"],
@@ -294,6 +295,9 @@ features
    * - ``rag_chat_enabled``
      - boolean
      - RAG チャット機能が利用可能かどうか。
+   * - ``ai_summary_enabled``
+     - boolean
+     - AI要約（ ``POST /api/v2/search/summary`` ）が利用可能かどうか。 ``rag.summary.enabled`` が ``true`` で、LLM が利用できるときに ``true`` です。 ``rag.chat.enabled`` には依存しません（ :doc:`api-summary` を参照）。
    * - ``passkey_enabled``
      - boolean
      - パスキー（WebAuthn）でのログインが利用できるかどうか（ ``passkey.enabled`` が ``true`` で、 ``passkey.rp.id`` と ``passkey.origins`` が使える値のとき ``true`` ）。 ``false`` の間、 ``/api/v2/auth/passkey`` 以下は ``404`` を返します（ :doc:`../config/security-passkey` を参照）。

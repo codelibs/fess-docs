@@ -2425,6 +2425,30 @@ Web
   * - rag.chat.response.language
     - Language the LLM is asked to answer in. browser  - the language of the user's browser or UI locale; no instruction for English (default) none     - no language instruction; the LLM usually answers in the language of the question en, ja.. - always answer in this language
     - ``browser``
+  * - rag.summary.enabled
+    - [Experimental] Whether the AI summary above the search results (POST /api/v2/search/summary) is enabled. It needs a configured LLM (rag.llm.name) but not rag.chat.enabled, so the chat is not exposed by it.
+    - ``false``
+  * - rag.summary.context.max.documents
+    - Number of top search hits the AI summary is written from (and cites as [1], [2], ...).
+    - ``5``
+  * - rag.summary.context.max.chars
+    - Maximum number of characters of each hit that is given to the LLM for the AI summary.
+    - ``1500``
+  * - rag.summary.circuit.breaker.seconds
+    - Seconds the AI summary skips the LLM after the LLM answered with rate_limit, service_unavailable or auth_error (0 or less disables).
+    - ``60``
+  * - rag.summary.cache.max.entries
+    - Maximum cached AI summaries; least recently used are evicted above it (0 or less disables the cache).
+    - ``1000``
+  * - rag.summary.cache.ttl.seconds
+    - Seconds a cached AI summary is served (0 or less disables the cache).
+    - ``3600``
+  * - rag.summary.max.tokens
+    - Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the summary prompt type). The sampling and the thinking of the AI summary are those of the summary prompt type of the LLM plugin (rag.llm.<name>.summary.\*).
+    - ``2048``
+  * - api.summary.rate.limit.per.user.per.minute
+    - Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit.
+    - ``30``
   * - index.export.path
     - Index Export
     - ``/var/lib/fess/export``
