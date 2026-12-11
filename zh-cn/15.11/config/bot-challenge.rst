@@ -4,7 +4,7 @@
 
 .. note::
 
-   此功能为实验性（Experimental）功能，今后可能进行不兼容的变更或被删除（请参阅 :doc:`experimental-features` ）。如发现任何问题，请通过论坛等方式告知我们。
+   机器人验证是 :doc:`实验性功能 <experimental-features>`。默认禁用，今后可能进行不兼容的变更或被删除。
 
 概述
 ====
@@ -55,11 +55,11 @@
      - ``16``
      - proof-of-work 的哈希值必须具有的前导零比特数。每增加 1，平均计算量翻倍。设为 0 时不进行 proof-of-work，仅确认浏览器的自我申报。
    * - ``bot.challenge.paths``
-     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v1/documents,/json``
+     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
      - 要求通行证的路径（不含上下文路径）。指定的路径及其下级（ ``/search`` 则为 ``/search/...`` ）为对象。
    * - ``bot.challenge.exempt.ips``
-     - ``127.0.0.1,::1``
-     - 免除挑战的客户端 IP。指定监控用 IP 等。
+     - （空）
+     - 免除挑战的客户端 IP。指定监控用 IP 等。在不发送 ``X-Forwarded-For`` 的反向代理之后，所有客户端都显示为代理的 IP，因此请不要指定 ``127.0.0.1``。
    * - ``bot.challenge.exempt.user.agents``
      - ``Googlebot,bingbot``
      - 免除挑战的 User-Agent 的子字符串（不区分大小写）。
@@ -99,6 +99,7 @@
 - 通行证在到期前可以重复使用，因此 proof-of-work 的计算是每个通行证 1 次，而不是每个请求 1 次。
 - 从其他源的浏览器调用 API 的客户端（使用 CORS 的小部件等），由于不会发送 ``SameSite=Lax`` 的 Cookie，因此始终会被拒绝。
 - 挑战页面没有翻译后的文案（仅有英文的 ``<noscript>`` 1 行）。
+- 默认不作为对象的路径有：``/api/v2/suggest-words`` （在第一次搜索之前被调用）、``/go/``、缩略图以及旧的 ``/suggest``。如有需要，请添加到 ``bot.challenge.paths``。
 - 如需可靠拦截，请使用前端的反向代理或 WAF（速率限制、机器人防护服务等）。
 
 日志

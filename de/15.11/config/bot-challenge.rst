@@ -4,7 +4,7 @@ Bot-Challenge-Konfiguration
 
 .. note::
 
-   Diese Funktion ist experimentell. Sie kann in einer zukünftigen Version inkompatibel geändert oder entfernt werden (siehe :doc:`experimental-features`). Wenn Ihnen etwas auffällt, lassen Sie es uns bitte im Forum oder auf anderem Weg wissen.
+   Die Bot-Challenge ist eine :doc:`experimentelle Funktion <experimental-features>`. Sie ist standardmäßig deaktiviert und kann in einer zukünftigen Version inkompatibel geändert oder entfernt werden.
 
 Übersicht
 =========
@@ -55,11 +55,11 @@ Die Konfiguration erfolgt in ``app/WEB-INF/classes/fess_config.properties``.
      - ``16``
      - Anzahl der führenden Nullbits, die der proof-of-work-Hash haben muss. Mit jedem zusätzlichen Bit verdoppelt sich der durchschnittliche Rechenaufwand. Bei 0 wird kein proof-of-work durchgeführt und nur die Angabe des Browsers geprüft.
    * - ``bot.challenge.paths``
-     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v1/documents,/json``
+     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
      - Pfade, für die ein Pass verlangt wird (ohne Kontextpfad). Die angegebenen Pfade und alles darunter (bei ``/search`` also ``/search/...``) sind betroffen.
    * - ``bot.challenge.exempt.ips``
-     - ``127.0.0.1,::1``
-     - Client-IPs, die von der Challenge ausgenommen sind. Geben Sie hier z. B. IPs für das Monitoring an.
+     - (leer)
+     - Client-IPs, die von der Challenge ausgenommen sind. Geben Sie hier z. B. IPs für das Monitoring an. Hinter einem Reverse-Proxy, der ``X-Forwarded-For`` nicht sendet, erscheint jeder Client mit der IP des Proxys; tragen Sie ``127.0.0.1`` daher nicht ein.
    * - ``bot.challenge.exempt.user.agents``
      - ``Googlebot,bingbot``
      - Teilzeichenfolgen von User-Agents, die von der Challenge ausgenommen sind (ohne Unterscheidung von Groß- und Kleinschreibung).
@@ -99,6 +99,7 @@ Einschränkungen
 - Da ein Pass bis zu seinem Ablauf wiederverwendet werden kann, wird die proof-of-work-Berechnung einmal pro Pass durchgeführt, nicht pro Anfrage.
 - Clients, die die API aus einem Browser eines anderen Origins aufrufen (z. B. Widgets, die CORS verwenden), werden immer abgewiesen, da das ``SameSite=Lax``-Cookie nicht gesendet wird.
 - Die Challenge-Seite enthält keine übersetzten Texte (nur eine englische ``<noscript>``-Zeile).
+- Einige Pfade sind standardmäßig nicht betroffen: ``/api/v2/suggest-words`` (wird vor der ersten Suche aufgerufen), ``/go/``, Thumbnails und das ältere ``/suggest``. Fügen Sie sie bei Bedarf zu ``bot.challenge.paths`` hinzu.
 - Wenn Sie zuverlässig blockieren möchten, verwenden Sie einen vorgeschalteten Reverse-Proxy oder eine WAF (Rate-Limiting, Bot-Schutzdienste usw.).
 
 Protokoll

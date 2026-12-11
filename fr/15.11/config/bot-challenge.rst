@@ -4,7 +4,7 @@ Configuration du défi anti-bot
 
 .. note::
 
-   Cette fonctionnalité est expérimentale. Elle pourra changer de manière incompatible ou être supprimée dans une version future (voir :doc:`experimental-features`). Si vous remarquez un problème, signalez-le-nous, par exemple sur le forum.
+   Le défi anti-bot est une :doc:`fonctionnalité expérimentale <experimental-features>`. Il est désactivé par défaut et pourra changer de manière incompatible ou être supprimé dans une version future.
 
 Vue d'ensemble
 ==============
@@ -55,11 +55,11 @@ La configuration se fait dans ``app/WEB-INF/classes/fess_config.properties``.
      - ``16``
      - Nombre de bits zéro de tête que doit avoir le hachage du proof-of-work. Chaque incrément de 1 double la quantité moyenne de calcul. Si la valeur est 0, aucun proof-of-work n'est effectué et seule la déclaration du navigateur est vérifiée.
    * - ``bot.challenge.paths``
-     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v1/documents,/json``
+     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
      - Chemins qui exigent un pass (hors chemin de contexte). Les chemins indiqués et tout ce qui se trouve en dessous (pour ``/search``, ``/search/...``) sont concernés.
    * - ``bot.challenge.exempt.ips``
-     - ``127.0.0.1,::1``
-     - IP de clients exemptées du défi. Indiquez par exemple les IP utilisées pour la supervision.
+     - (vide)
+     - IP de clients exemptées du défi. Indiquez par exemple les IP utilisées pour la supervision. Derrière un reverse proxy qui n'envoie pas ``X-Forwarded-For``, tous les clients apparaissent avec l'IP du proxy ; n'indiquez donc pas ``127.0.0.1``.
    * - ``bot.challenge.exempt.user.agents``
      - ``Googlebot,bingbot``
      - Sous-chaînes de User-Agent exemptées du défi (sans distinction de casse).
@@ -99,6 +99,7 @@ Limites
 - Comme un pass peut être réutilisé jusqu'à son expiration, le calcul du proof-of-work est effectué une fois par pass, et non une fois par requête.
 - Les clients qui appellent l'API depuis un navigateur d'une autre origine (comme les widgets qui utilisent CORS) sont toujours rejetés, car le Cookie ``SameSite=Lax`` n'est pas envoyé.
 - La page de défi ne contient aucun texte traduit (seulement une ligne ``<noscript>`` en anglais).
+- Certains chemins ne sont pas concernés par défaut : ``/api/v2/suggest-words`` (appelé avant la première recherche), ``/go/``, les miniatures et l'ancien ``/suggest``. Ajoutez-les à ``bot.challenge.paths`` si nécessaire.
 - Si vous avez besoin d'un blocage fiable, utilisez un reverse proxy ou un WAF placé en amont (limitation de débit, services de protection contre les bots, etc.).
 
 Journaux

@@ -4,7 +4,7 @@ Configuración del desafío para bots
 
 .. note::
 
-   Esta función es experimental. En una versión futura puede cambiar de forma incompatible o eliminarse (consulte :doc:`experimental-features`). Si observa algún problema, háganoslo saber en el foro o por otra vía.
+   El desafío para bots es una :doc:`función experimental <experimental-features>`. Está desactivado de forma predeterminada y, en una versión futura, puede cambiar de forma incompatible o eliminarse.
 
 Descripción general
 ===================
@@ -55,11 +55,11 @@ Se configura en ``app/WEB-INF/classes/fess_config.properties``.
      - ``16``
      - Número de bits cero iniciales que debe tener el hash del proof-of-work. Cada incremento de 1 duplica la cantidad media de cálculo. Si se establece en 0, no se realiza el proof-of-work y solo se comprueba lo que declara el navegador.
    * - ``bot.challenge.paths``
-     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v1/documents,/json``
+     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
      - Rutas que exigen un pase (sin incluir la ruta de contexto). Se aplica a las rutas indicadas y a todo lo que cuelga de ellas (para ``/search``, ``/search/...``).
    * - ``bot.challenge.exempt.ips``
-     - ``127.0.0.1,::1``
-     - IP de clientes exentas del desafío. Indique, por ejemplo, las IP utilizadas para la monitorización.
+     - (vacío)
+     - IP de clientes exentas del desafío. Indique, por ejemplo, las IP utilizadas para la monitorización. Detrás de un proxy inverso que no envía ``X-Forwarded-For``, todos los clientes aparecen con la IP del proxy, por lo que no debe indicar ``127.0.0.1``.
    * - ``bot.challenge.exempt.user.agents``
      - ``Googlebot,bingbot``
      - Subcadenas de User-Agent exentas del desafío (no distingue entre mayúsculas y minúsculas).
@@ -99,6 +99,7 @@ Limitaciones
 - Como el pase se puede reutilizar hasta que caduca, el cálculo del proof-of-work se realiza una vez por pase, no una vez por solicitud.
 - Los clientes que llaman a la API desde un navegador de otro origen (como los widgets que usan CORS) siempre son rechazados, porque no se envía la Cookie ``SameSite=Lax``.
 - La página de desafío no tiene textos traducidos (solo una línea ``<noscript>`` en inglés).
+- Algunas rutas no se aplican de forma predeterminada: ``/api/v2/suggest-words`` (se llama antes de la primera búsqueda), ``/go/``, las miniaturas y el antiguo ``/suggest``. Añádalas a ``bot.challenge.paths`` si lo necesita.
 - Si necesita bloquear de forma fiable, utilice un proxy inverso o un WAF situado delante (límite de tasa, servicios de protección contra bots, etc.).
 
 Registros

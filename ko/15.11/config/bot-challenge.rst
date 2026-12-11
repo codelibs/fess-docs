@@ -4,7 +4,7 @@
 
 .. note::
 
-   이 기능은 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다( :doc:`experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주세요.
+   :doc:`Experimental 기능 <experimental-features>` 입니다. 기본적으로 비활성화되어 있으며, 향후 호환되지 않게 변경되거나 제거될 수 있습니다.
 
 개요
 ====
@@ -55,11 +55,11 @@
      - ``16``
      - proof-of-work의 해시가 가져야 할 선두의 0 비트 수입니다. 1 늘어날 때마다 평균 계산량이 2배가 됩니다. 0으로 하면 proof-of-work를 수행하지 않고 브라우저의 신고 내용만 확인합니다.
    * - ``bot.challenge.paths``
-     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v1/documents,/json``
+     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
      - 통행증을 요구하는 경로입니다(컨텍스트 경로 제외). 지정한 경로와 그 하위( ``/search`` 라면 ``/search/...`` )가 대상입니다.
    * - ``bot.challenge.exempt.ips``
-     - ``127.0.0.1,::1``
-     - 챌린지를 면제하는 클라이언트 IP입니다. 모니터링용 IP 등을 지정합니다.
+     - (비어 있음)
+     - 챌린지를 면제하는 클라이언트 IP입니다. 모니터링용 IP 등을 지정합니다. ``X-Forwarded-For`` 를 보내지 않는 리버스 프록시 뒤에서는 모든 클라이언트가 프록시의 IP로 보이므로 ``127.0.0.1`` 을 지정하지 마십시오.
    * - ``bot.challenge.exempt.user.agents``
      - ``Googlebot,bingbot``
      - 챌린지를 면제하는 User-Agent의 부분 문자열입니다(대소문자를 구분하지 않습니다).
@@ -99,6 +99,7 @@
 - 통행증은 만료 시까지 재사용할 수 있으므로, proof-of-work 계산은 요청마다가 아니라 통행증마다 1회입니다.
 - 다른 오리진의 브라우저에서 API를 호출하는 클라이언트(CORS를 사용하는 위젯 등)는 ``SameSite=Lax`` Cookie가 전송되지 않으므로 항상 거부됩니다.
 - 챌린지 페이지에는 번역된 문구가 없습니다(영어 ``<noscript>`` 1행뿐입니다).
+- 기본적으로 대상이 아닌 경로가 있습니다: ``/api/v2/suggest-words`` (첫 검색 전에 호출됨), ``/go/``, 썸네일, 기존의 ``/suggest``. 필요하면 ``bot.challenge.paths`` 에 추가하십시오.
 - 확실하게 막고 싶다면 앞단의 리버스 프록시나 WAF(속도 제한, 봇 대책 서비스 등)를 사용해 주십시오.
 
 로그

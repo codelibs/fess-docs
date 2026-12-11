@@ -4,7 +4,7 @@ Bot Challenge Configuration
 
 .. note::
 
-   This feature is experimental. It may change incompatibly or be removed in a future release (see :doc:`experimental-features`). If you notice any issue, please let us know on the forum or elsewhere.
+   The bot challenge is an :doc:`experimental feature <experimental-features>`. It is disabled by default, and it may change incompatibly or be removed in a future release.
 
 Overview
 ========
@@ -55,11 +55,11 @@ Configure it in ``app/WEB-INF/classes/fess_config.properties``.
      - ``16``
      - Number of leading zero bits that the proof-of-work hash must have. Each increment of 1 doubles the average amount of computation. If set to 0, no proof-of-work is performed and only the browser's self-report is checked.
    * - ``bot.challenge.paths``
-     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v1/documents,/json``
+     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
      - Paths that require a pass (excluding the context path). The specified paths and everything under them (for ``/search``, ``/search/...``) are targeted.
    * - ``bot.challenge.exempt.ips``
-     - ``127.0.0.1,::1``
-     - Client IPs exempt from the challenge. Specify IPs such as those used for monitoring.
+     - (empty)
+     - Client IPs exempt from the challenge. Specify IPs such as those used for monitoring. Behind a reverse proxy that does not send ``X-Forwarded-For``, every client appears as the proxy's IP, so do not list ``127.0.0.1``.
    * - ``bot.challenge.exempt.user.agents``
      - ``Googlebot,bingbot``
      - Substrings of User-Agent values exempt from the challenge (case-insensitive).
@@ -99,6 +99,7 @@ Limitations
 - Because a pass can be reused until it expires, the proof-of-work computation is done once per pass, not once per request.
 - A client that calls the API from a browser of a different origin (such as a widget that uses CORS) is always rejected, because the ``SameSite=Lax`` Cookie is not sent.
 - The challenge page has no translated text (only one English ``<noscript>`` line).
+- Some paths are not targeted by default: ``/api/v2/suggest-words`` (it is called before the first search), ``/go/``, thumbnails and the legacy ``/suggest``. Add them to ``bot.challenge.paths`` if you need to.
 - If you need to block reliably, use a reverse proxy or WAF in front (rate limiting, a bot protection service, and so on).
 
 Logs

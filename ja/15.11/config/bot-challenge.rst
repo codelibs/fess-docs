@@ -55,11 +55,11 @@
      - ``16``
      - proof-of-work のハッシュが持つべき先頭のゼロビット数です。1 増えるごとに、平均の計算量が 2 倍になります。0 にすると proof-of-work を行わず、ブラウザの申告だけを確認します。
    * - ``bot.challenge.paths``
-     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v1/documents,/json``
+     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
      - 通行証を求めるパスです（コンテキストパスを除く）。指定したパスと、その配下（ ``/search`` なら ``/search/...`` ）が対象です。
    * - ``bot.challenge.exempt.ips``
-     - ``127.0.0.1,::1``
-     - チャレンジを免除するクライアント IP です。監視用の IP などを指定します。
+     - （空）
+     - チャレンジを免除するクライアント IP です。監視用の IP などを指定します。リバースプロキシが ``X-Forwarded-For`` を送らない構成では、全クライアントがプロキシの IP に見えるため、 ``127.0.0.1`` を指定しないでください。
    * - ``bot.challenge.exempt.user.agents``
      - ``Googlebot,bingbot``
      - チャレンジを免除する User-Agent の部分文字列です（大文字小文字を区別しません）。
@@ -99,6 +99,7 @@
 - 通行証は期限まで再利用できるため、proof-of-work の計算は、リクエストごとではなく通行証ごとに 1 回です。
 - 別のオリジンのブラウザから API を呼ぶクライアント（CORS を使うウィジェットなど）は、 ``SameSite=Lax`` の Cookie が送られないため、常に拒否されます。
 - チャレンジページには、翻訳した文言はありません（英語の ``<noscript>`` の 1 行のみ）。
+- 既定では対象にしないパスがあります: ``/api/v2/suggest-words`` （最初の検索の前に呼ばれるため）、 ``/go/`` 、サムネイル、従来の ``/suggest`` です。必要な場合は ``bot.challenge.paths`` に追加してください。
 - 確実に止めたい場合は、前段のリバースプロキシや WAF（レート制限、ボット対策サービスなど）を使ってください。
 
 ログ
