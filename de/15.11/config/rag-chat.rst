@@ -100,6 +100,10 @@ in OpenSearch persistiert). Die Konfigurationspfade unterscheiden sich, daher ni
      - FessConfig
      - ``-Dfess.config.rag.chat.enabled=true``
      - Nein
+   * - ``rag.summary.enabled``
+     - FessConfig
+     - ``-Dfess.config.rag.summary.enabled=true``
+     - Nein
    * - ``rag.llm.name``
      - SystemProperty
      - ``-Dfess.system.rag.llm.name=gemini`` (nur als initialer Default)
@@ -564,6 +568,88 @@ Gespräch fortsetzen
 - Antworten berücksichtigen den Kontext früherer Fragen
 - Klicken Sie auf "Neuer Chat", um die Sitzung zurückzusetzen
 
+.. _rag-summary:
+
+KI-Zusammenfassung
+==================
+
+.. note::
+
+   Die KI-Zusammenfassung ist wie der KI-Suchmodus experimentell (siehe :doc:`experimental-features`).
+
+Die KI-Zusammenfassung schreibt aus den obersten Treffern einer Suche eine kurze Antwort mit Quellenangaben wie ``[1]``, die ein Theme oberhalb der Suchergebnisse anzeigen kann. Sie ist eine eigene Funktion neben dem Chat: Sie legt keine Sitzung an, ruft das LLM nur einmal auf und benötigt ``rag.chat.enabled`` nicht. Sie wird über ``POST /api/v2/search/summary`` genutzt (siehe :doc:`../api/api-summary`). Das Theme muss sie unterstützen; das mitgelieferte Theme ``bootstrap`` tut das nicht, das Theme ``helpdesk`` aus dem Repository `fess-themes <https://github.com/codelibs/fess-themes>`__ (ab 15.11.6) schon.
+
+KI-Zusammenfassung aktivieren
+-----------------------------
+
+1. Installieren Sie das ``fess-llm-*``-Plugin des LLM-Anbieters und wählen Sie ihn mit ``rag.llm.name`` aus (siehe :doc:`llm-overview`).
+2. Setzen Sie Folgendes in ``app/WEB-INF/conf/fess_config.properties`` (in Docker ``-Dfess.config.rag.summary.enabled=true`` in ``FESS_JAVA_OPTS`` oder die Umgebungsvariable ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true``) und starten Sie |Fess| neu.
+
+   ::
+
+       rag.summary.enabled=true
+
+3. Verwenden Sie ein Theme, das sie unterstützt, und prüfen Sie, dass ``features.ai_summary_enabled`` von ``GET /api/v2/ui/config`` ``true`` ist.
+
+``rag.summary.enabled`` ist eine Eigenschaft der FessConfig-Familie und lässt sich nicht in der Administrationsoberfläche setzen. Solange sie aktiviert ist, schreibt |Fess| beim Start eine Warnung in ``fess.log`` (siehe :doc:`experimental-features`). Die Verfügbarkeitsprüfung des LLM wird auch dann ausgeführt, wenn ``rag.chat.enabled`` auf ``false`` steht.
+
+Einstellungen der KI-Zusammenfassung
+------------------------------------
+
+Die folgenden Einstellungen werden in ``fess_config.properties`` vorgenommen.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 45 15
+
+   * - Eigenschaft
+     - Beschreibung
+     - Standardwert
+   * - ``rag.summary.enabled``
+     - Aktiviert die KI-Zusammenfassung (``POST /api/v2/search/summary``). Ein LLM muss mit ``rag.llm.name`` konfiguriert sein; ``rag.chat.enabled`` ist nicht erforderlich.
+     - ``false``
+   * - ``rag.summary.context.max.documents``
+     - Anzahl der obersten Suchtreffer, aus denen die Zusammenfassung geschrieben wird und die sie als ``[1]``, ``[2]``, ... zitiert.
+     - ``5``
+   * - ``rag.summary.context.max.chars``
+     - Maximale Anzahl Zeichen jedes Treffers, die an das LLM übergeben werden.
+     - ``1500``
+   * - ``rag.summary.circuit.breaker.seconds``
+     - Sekunden, für die das LLM nicht aufgerufen wird, nachdem es mit ``rate_limit``, ``service_unavailable`` oder ``auth_error`` geantwortet hat. In dieser Zeit erhält eine Anfrage, die nicht im Cache ist, sofort das Ereignis ``error``. Bei ``0`` oder kleiner ist der Circuit Breaker deaktiviert.
+     - ``60``
+   * - ``rag.summary.cache.max.entries``
+     - Maximale Anzahl zwischengespeicherter Zusammenfassungen pro |Fess|-Knoten. Darüber hinaus werden die am längsten nicht verwendeten Einträge entfernt. Bei ``0`` oder kleiner ist der Cache deaktiviert.
+     - ``1000``
+   * - ``rag.summary.cache.ttl.seconds``
+     - Sekunden, für die eine zwischengespeicherte Zusammenfassung ausgeliefert wird. Bei ``0`` oder kleiner ist der Cache deaktiviert.
+     - ``3600``
+   * - ``rag.summary.max.tokens``
+     - Obergrenze der Tokens, die das LLM für eine Zusammenfassung erzeugen darf; sie wird nach den unten beschriebenen Einstellungen des Prompt-Typs ``summary`` angewendet. Bei ``0`` oder kleiner bleibt der Wert, den das LLM-Plugin für den Prompt-Typ ``summary`` setzt.
+     - ``2048``
+   * - ``api.summary.rate.limit.per.user.per.minute``
+     - Maximale Anzahl von Zusammenfassungsanfragen pro Minute für jeden Benutzer (bei Gästen für jede Client-IP). Bei ``0`` oder kleiner ist das Limit deaktiviert.
+     - ``30``
+
+Einstellungen des Prompt-Typs
+-----------------------------
+
+Der Prompt der KI-Zusammenfassung ist fest in |Fess| eingebaut. Er wird nicht aus der ``fess_llm++.xml`` des Plugins gelesen, das Überschreiben dieser Datei ändert ihn also nicht. Die LLM-Anfrage verwendet die Parameter des Prompt-Typs ``summary`` des LLM-Plugins, so wie es der KI-Suchmodus für seine eigenen Anfragen tut. Diese Schlüssel, die sich der Prompt-Typ ``summary`` mit dem Chat teilt, gelten auch für die KI-Zusammenfassung:
+
+- ``rag.llm.{provider}.summary.temperature``
+- ``rag.llm.{provider}.summary.max.tokens``
+- ``rag.llm.{provider}.summary.thinking.budget``
+- die anbieterspezifischen Schlüssel des Prompt-Typs ``summary``, etwa ``rag.llm.ollama.summary.thinking.level``, ``rag.llm.openai.summary.reasoning.effort`` und ``rag.llm.bedrock.summary.additional.model.request.fields``
+
+``{provider}`` wird durch den Anbieternamen ersetzt. Werte und Standardwerte finden Sie auf den Seiten der einzelnen Anbieter (:doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`). ``rag.llm.{provider}.summary.context.max.chars`` wird von der KI-Zusammenfassung nicht verwendet; es gilt ``rag.summary.context.max.chars``. Das Limit gleichzeitiger Anfragen des Anbieters (``rag.llm.{provider}.max.concurrent.requests``) teilt sie sich mit dem Chat.
+
+Hinweise
+--------
+
+- Titel, URLs und Text der obersten Treffer, die der Benutzer durchsuchen darf, werden an den LLM-Anbieter gesendet. Bei einem Cloud-Anbieter verlassen sie Ihre Umgebung.
+- Die Zusammenfassung wird nur aus den Treffern der Suche geschrieben, mit demselben Rollenfilter wie die Suche. Chat-Einstellungen wie ``rag.chat.permissions``, ``rag.chat.labels`` und ``rag.chat.response.language`` gelten nicht; die Zusammenfassung wird in der Sprache der Frage geschrieben.
+- Die Nutzung jedes LLM-Aufrufs wird im Chat-Protokoll (Chat-Typ ``summary``) aufgezeichnet, solange ``rag.chat.log.enabled`` auf ``true`` steht; Fragen und Zusammenfassungen werden nicht aufgezeichnet. Die Suche wird mit dem LLM-Namen als Zugriffstyp im Suchprotokoll aufgezeichnet.
+- Informationen zur API, zu den Ereignissen und zum Cache finden Sie in :doc:`../api/api-summary`.
+
 Fehlerbehebung
 ==============
 
@@ -683,4 +769,5 @@ Weiterführende Informationen
 - :doc:`llm-gemini` - Google Gemini-Konfiguration
 - :doc:`llm-bedrock` - Amazon Bedrock-Konfiguration
 - :doc:`../api/api-chat` - Chat-API-Referenz
+- :doc:`../api/api-summary` - Referenz der KI-Zusammenfassungs-API
 - :doc:`../user/chat-search` - Chat-Such-Anleitung für Endbenutzer

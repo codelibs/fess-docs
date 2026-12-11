@@ -264,7 +264,7 @@ Diese Einstellung wird in ``fess_config.properties`` vorgenommen. |Fess| überpr
 
    Wird für diese Eigenschaft ein Wert kleiner oder gleich ``0`` oder ein nicht-numerischer Wert angegeben, wird dieser ignoriert, und stattdessen wird der Standardwert (``60``) verwendet.
    Mit dieser Eigenschaft lässt sich die Verfügbarkeitsprüfung nicht deaktivieren.
-   Zudem wird die Verfügbarkeitsprüfung nicht ausgeführt, wenn ``rag.chat.enabled`` auf ``false`` gesetzt ist, sowie für Anbieter, die nicht über ``rag.llm.name`` ausgewählt sind.
+   Zudem wird die Verfügbarkeitsprüfung nicht ausgeführt, wenn sowohl ``rag.chat.enabled`` als auch ``rag.summary.enabled`` (die KI-Zusammenfassung, siehe :ref:`rag-summary`) auf ``false`` gesetzt sind, sowie für Anbieter, die nicht über ``rag.llm.name`` ausgewählt sind.
 
 Sitzungsverwaltung
 ==================

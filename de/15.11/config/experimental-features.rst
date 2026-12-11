@@ -36,6 +36,10 @@ Experimentelle Funktionen dieser Version
      - 15.11
      - ``api.search.similar=true``
      - :doc:`../api/api-similar`
+   * - KI-Zusammenfassung
+     - 15.11
+     - ``rag.summary.enabled=true``
+     - :ref:`rag-summary`, :doc:`../api/api-summary`
    * - Benutzer-Tags
      - 15.9
      - ``user.tag.enabled=true``

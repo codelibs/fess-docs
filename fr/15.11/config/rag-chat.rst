@@ -102,6 +102,10 @@ persistée dans OpenSearch). Les chemins de configuration diffèrent ; ne pas le
      - FessConfig
      - ``-Dfess.config.rag.chat.enabled=true``
      - Non
+   * - ``rag.summary.enabled``
+     - FessConfig
+     - ``-Dfess.config.rag.summary.enabled=true``
+     - Non
    * - ``rag.llm.name``
      - SystemProperty
      - ``-Dfess.system.rag.llm.name=gemini`` (défaut initial uniquement)
@@ -567,6 +571,88 @@ Continuer la conversation
 - Les réponses tiennent compte du contexte des questions précédentes
 - Cliquez sur "Nouveau chat" pour réinitialiser la session
 
+.. _rag-summary:
+
+Résumé IA
+=========
+
+.. note::
+
+   Le résumé IA est expérimental, comme le mode de recherche IA (voir :doc:`experimental-features`).
+
+Le résumé IA rédige une courte réponse à partir des premiers résultats d'une recherche, avec des citations telles que ``[1]``, afin qu'un thème puisse l'afficher au-dessus des résultats de recherche. C'est une fonctionnalité distincte du chat : elle ne crée aucune session, fait un seul appel au LLM et n'a pas besoin de ``rag.chat.enabled``. Elle s'utilise via ``POST /api/v2/search/summary`` (voir :doc:`../api/api-summary`). Le thème doit la prendre en charge ; le thème ``bootstrap`` fourni ne la prend pas en charge, le thème ``helpdesk`` du dépôt `fess-themes <https://github.com/codelibs/fess-themes>`__ (15.11.6 ou ultérieur) oui.
+
+Activer le résumé IA
+--------------------
+
+1. Installez le plugin ``fess-llm-*`` du fournisseur de LLM et sélectionnez-le avec ``rag.llm.name`` (voir :doc:`llm-overview`).
+2. Définissez ce qui suit dans ``app/WEB-INF/conf/fess_config.properties`` (avec Docker, ``-Dfess.config.rag.summary.enabled=true`` dans ``FESS_JAVA_OPTS`` ou la variable d'environnement ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true``), puis redémarrez |Fess|.
+
+   ::
+
+       rag.summary.enabled=true
+
+3. Utilisez un thème qui la prend en charge et vérifiez que ``features.ai_summary_enabled`` de ``GET /api/v2/ui/config`` vaut ``true``.
+
+``rag.summary.enabled`` est une propriété de la famille FessConfig et ne peut pas être définie depuis l'écran d'administration. Tant qu'elle est activée, |Fess| écrit un avertissement dans ``fess.log`` au démarrage (voir :doc:`experimental-features`). La vérification de disponibilité du LLM est également exécutée, même si ``rag.chat.enabled`` vaut ``false``.
+
+Paramètres du résumé IA
+-----------------------
+
+Les paramètres suivants se configurent dans ``fess_config.properties``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 45 15
+
+   * - Propriété
+     - Description
+     - Valeur par défaut
+   * - ``rag.summary.enabled``
+     - Active le résumé IA (``POST /api/v2/search/summary``). Un LLM doit être configuré avec ``rag.llm.name`` ; ``rag.chat.enabled`` n'est pas nécessaire.
+     - ``false``
+   * - ``rag.summary.context.max.documents``
+     - Nombre de premiers résultats de recherche à partir desquels le résumé est rédigé et qu'il cite sous la forme ``[1]``, ``[2]``, ...
+     - ``5``
+   * - ``rag.summary.context.max.chars``
+     - Nombre maximal de caractères de chaque résultat transmis au LLM.
+     - ``1500``
+   * - ``rag.summary.circuit.breaker.seconds``
+     - Nombre de secondes pendant lesquelles le LLM n'est pas appelé après qu'il a répondu ``rate_limit``, ``service_unavailable`` ou ``auth_error``. Pendant ce temps, une requête absente du cache reçoit aussitôt un événement ``error``. Une valeur de ``0`` ou inférieure désactive le disjoncteur (circuit breaker).
+     - ``60``
+   * - ``rag.summary.cache.max.entries``
+     - Nombre maximal de résumés en cache par nœud |Fess|. Au-delà, les moins récemment utilisés sont évincés. Une valeur de ``0`` ou inférieure désactive le cache.
+     - ``1000``
+   * - ``rag.summary.cache.ttl.seconds``
+     - Nombre de secondes pendant lesquelles un résumé en cache est servi. Une valeur de ``0`` ou inférieure désactive le cache.
+     - ``3600``
+   * - ``rag.summary.max.tokens``
+     - Limite supérieure du nombre de jetons que le LLM peut générer pour un résumé, appliquée après les paramètres du type de prompt ``summary`` décrits ci-dessous. Une valeur de ``0`` ou inférieure conserve ce que le plugin LLM définit pour le type de prompt ``summary``.
+     - ``2048``
+   * - ``api.summary.rate.limit.per.user.per.minute``
+     - Nombre maximal de requêtes de résumé par minute pour chaque utilisateur (pour chaque IP client dans le cas d'un invité). Une valeur de ``0`` ou inférieure désactive la limite.
+     - ``30``
+
+Paramètres du type de prompt
+----------------------------
+
+Le prompt du résumé IA est intégré à |Fess|. Il n'est pas lu depuis le ``fess_llm++.xml`` du plugin ; écraser ce fichier ne le modifie donc pas. La requête au LLM utilise les paramètres du type de prompt ``summary`` du plugin LLM, comme le fait le mode de recherche IA pour ses propres requêtes. Ces clés, que le type de prompt ``summary`` partage avec le chat, s'appliquent aussi au résumé IA :
+
+- ``rag.llm.{provider}.summary.temperature``
+- ``rag.llm.{provider}.summary.max.tokens``
+- ``rag.llm.{provider}.summary.thinking.budget``
+- les clés propres au fournisseur du type de prompt ``summary``, comme ``rag.llm.ollama.summary.thinking.level``, ``rag.llm.openai.summary.reasoning.effort`` et ``rag.llm.bedrock.summary.additional.model.request.fields``
+
+``{provider}`` est remplacé par le nom du fournisseur. Pour les valeurs et les valeurs par défaut, voir les pages de chaque fournisseur (:doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`). ``rag.llm.{provider}.summary.context.max.chars`` n'est pas utilisé par le résumé IA ; c'est ``rag.summary.context.max.chars`` qui l'est. La limite de concurrence du fournisseur (``rag.llm.{provider}.max.concurrent.requests``) est partagée avec le chat.
+
+Remarques
+---------
+
+- Les titres, les URL et le texte des premiers résultats que l'utilisateur peut rechercher sont envoyés au fournisseur de LLM. Avec un fournisseur cloud, ils quittent votre environnement.
+- Le résumé n'est rédigé qu'à partir des résultats de la recherche, avec le même filtre de rôles que la recherche. Les paramètres du chat tels que ``rag.chat.permissions``, ``rag.chat.labels`` et ``rag.chat.response.language`` ne s'appliquent pas ; le résumé est rédigé dans la langue de la question.
+- L'utilisation de chaque appel au LLM est enregistrée dans le journal de chat (type de chat ``summary``) tant que ``rag.chat.log.enabled`` vaut ``true`` ; les questions et les résumés ne sont pas enregistrés. La recherche est enregistrée dans le journal de recherche avec le nom du LLM comme type d'accès.
+- Pour l'API, les événements et le cache, voir :doc:`../api/api-summary`.
+
 Dépannage
 ======================
 
@@ -686,4 +772,5 @@ Informations de référence
 - :doc:`llm-gemini` - Configuration Google Gemini
 - :doc:`llm-bedrock` - Configuration Amazon Bedrock
 - :doc:`../api/api-chat` - Référence API Chat
+- :doc:`../api/api-summary` - Référence de l'API de résumé IA
 - :doc:`../user/chat-search` - Guide de recherche par chat pour les utilisateurs

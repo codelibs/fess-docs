@@ -36,6 +36,10 @@
      - 15.11
      - ``api.search.similar=true``
      - :doc:`../api/api-similar`
+   * - AI 摘要
+     - 15.11
+     - ``rag.summary.enabled=true``
+     - :ref:`rag-summary`、 :doc:`../api/api-summary`
    * - 用户标签
      - 15.9
      - ``user.tag.enabled=true``
