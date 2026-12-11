@@ -2425,6 +2425,30 @@ Web
   * - rag.chat.response.language
     - 要求 LLM 使用的回答语言。browser - 用户浏览器或 UI 区域设置的语言；英语时不添加指示（默认） none - 不添加语言指示；LLM 通常使用问题所用的语言回答 en, ja.. - 始终使用该语言回答
     - ``browser``
+  * - rag.summary.enabled
+    - [Experimental] 是否启用搜索结果上方的 AI 摘要（POST /api/v2/search/summary）。它需要配置 LLM（rag.llm.name），但不需要 rag.chat.enabled，因此不会借此开放聊天。
+    - ``false``
+  * - rag.summary.context.max.documents
+    - AI 摘要所依据（并以 [1]、[2]、... 引用）的搜索前几条命中结果的数量。
+    - ``5``
+  * - rag.summary.context.max.chars
+    - 为 AI 摘要传递给 LLM 的每条命中结果的最大字符数。
+    - ``1500``
+  * - rag.summary.circuit.breaker.seconds
+    - LLM 返回 rate_limit、service_unavailable 或 auth_error 之后，AI 摘要不调用 LLM 的秒数（0 以下表示禁用）。
+    - ``60``
+  * - rag.summary.cache.max.entries
+    - 缓存的 AI 摘要的最大数量；超过时从最久未使用的开始删除（0 以下表示禁用缓存）。
+    - ``1000``
+  * - rag.summary.cache.ttl.seconds
+    - 提供已缓存 AI 摘要的秒数（0 以下表示禁用缓存）。
+    - ``3600``
+  * - rag.summary.max.tokens
+    - LLM 为一条 AI 摘要可生成的令牌数的上限（0 以下表示保持 LLM 插件为 summary 提示词类型所设置的值）。AI 摘要的采样和思考（thinking）取自 LLM 插件的 summary 提示词类型（rag.llm.<name>.summary.\*）。
+    - ``2048``
+  * - api.summary.rate.limit.per.user.per.minute
+    - 每个用户（访客为每个客户端 IP）每分钟的 AI 摘要请求数上限。0 以下表示禁用该限制。
+    - ``30``
   * - index.export.path
     - 索引导出
     - ``/var/lib/fess/export``

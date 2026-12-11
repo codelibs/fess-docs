@@ -2425,6 +2425,30 @@ Web
   * - rag.chat.response.language
     - Idioma en el que se pide al LLM que responda. browser - el idioma del navegador del usuario o de la configuración regional de la UI; sin instrucción para el inglés (predeterminado) none - sin instrucción de idioma; el LLM suele responder en el idioma de la pregunta en, ja.. - responder siempre en este idioma
     - ``browser``
+  * - rag.summary.enabled
+    - [Experimental] Si el resumen con IA encima de los resultados de búsqueda (POST /api/v2/search/summary) está habilitado. Necesita un LLM configurado (rag.llm.name), pero no rag.chat.enabled, por lo que el chat no queda expuesto.
+    - ``false``
+  * - rag.summary.context.max.documents
+    - Número de primeros resultados de búsqueda a partir de los cuales se redacta el resumen con IA (y que cita como [1], [2], ...).
+    - ``5``
+  * - rag.summary.context.max.chars
+    - Número máximo de caracteres de cada resultado que se entregan al LLM para el resumen con IA.
+    - ``1500``
+  * - rag.summary.circuit.breaker.seconds
+    - Segundos durante los cuales el resumen con IA no llama al LLM después de que este haya respondido rate_limit, service_unavailable o auth_error (0 o menos lo deshabilita).
+    - ``60``
+  * - rag.summary.cache.max.entries
+    - Número máximo de resúmenes con IA en caché; por encima de este valor se eliminan los menos usados recientemente (0 o menos deshabilita la caché).
+    - ``1000``
+  * - rag.summary.cache.ttl.seconds
+    - Segundos durante los cuales se sirve un resumen con IA en caché (0 o menos deshabilita la caché).
+    - ``3600``
+  * - rag.summary.max.tokens
+    - Límite superior de tokens que el LLM puede generar para un resumen con IA (0 o menos mantiene lo que el plugin de LLM establece para el tipo de prompt summary). El muestreo y el razonamiento del resumen con IA son los del tipo de prompt summary del plugin de LLM (rag.llm.<name>.summary.\*).
+    - ``2048``
+  * - api.summary.rate.limit.per.user.per.minute
+    - Número máximo de solicitudes de resumen con IA por minuto para cada usuario (para cada IP de cliente en el caso de un invitado). 0 o menos deshabilita el límite.
+    - ``30``
   * - index.export.path
     - Exportación de índice
     - ``/var/lib/fess/export``
