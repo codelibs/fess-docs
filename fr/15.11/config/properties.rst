@@ -2435,7 +2435,7 @@ Web
     - Nombre maximal de caractères de chaque résultat transmis au LLM pour le résumé IA.
     - ``1500``
   * - rag.summary.circuit.breaker.seconds
-    - Nombre de secondes pendant lesquelles le résumé IA n'appelle pas le LLM après que celui-ci a répondu rate_limit, service_unavailable ou auth_error (0 ou moins désactive).
+    - Nombre de secondes pendant lesquelles le résumé IA n'appelle pas le LLM après que celui-ci a limité le débit, a été indisponible, a refusé les identifiants ou a été injoignable, ou n'avait pas le modèle (0 ou moins désactive).
     - ``60``
   * - rag.summary.cache.max.entries
     - Nombre maximal de résumés IA en cache ; au-delà, les moins récemment utilisés sont évincés (0 ou moins désactive le cache).

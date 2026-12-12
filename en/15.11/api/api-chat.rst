@@ -239,7 +239,11 @@ HTTP Status Codes
    * - 429
      - Rate limit exceeded.
    * - 500
-     - Internal server error.
+     - Internal server error. For a failure of the LLM, ``error.details.error_code`` is ``context_length_exceeded``, ``invalid_response`` or ``unknown``.
+   * - 503
+     - The LLM is not available (``service_unavailable``). ``error.details.error_code`` is ``rate_limit``, ``service_unavailable``, ``connection_error``, ``timeout``, ``auth_error`` or ``model_not_found``.
+
+When the LLM fails, ``error.details.error_code`` carries the error code of the LLM, the same code as in the ``error`` event of ``POST /chat/stream``. A rate limit of the LLM is answered 503, not 429, and these 503 answers have no ``Retry-After`` header. A 500 that is not caused by the LLM has no ``details``. ``message`` never contains the text of the failure.
 
 cURL Example
 ------------

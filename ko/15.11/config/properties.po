@@ -2079,8 +2079,8 @@ msgstr "AI 요약의 바탕이 되는( [1], [2], ... 로 인용하는) 검색 �
 msgid "Maximum number of characters of each hit that is given to the LLM for the AI summary."
 msgstr "AI 요약을 위해 LLM 에 전달하는 각 히트의 최대 문자 수."
 
-msgid "Seconds the AI summary skips the LLM after the LLM answered with rate_limit, service_unavailable or auth_error (0 or less disables)."
-msgstr "LLM 이 rate_limit, service_unavailable, auth_error 중 하나를 반환한 뒤 AI 요약이 LLM 을 호출하지 않는 초 수(0 이하이면 비활성)."
+msgid "Seconds the AI summary skips the LLM after it was rate limited, unavailable, unauthorized, unreachable or without the model (0 or less disables)."
+msgstr "LLM 이 속도 제한에 걸렸거나, 사용할 수 없거나, 인증에 실패했거나, 접속할 수 없거나, 모델이 없었던 뒤 AI 요약이 LLM 을 호출하지 않는 초 수(0 이하이면 비활성)."
 
 msgid "Maximum cached AI summaries; least recently used are evicted above it (0 or less disables the cache)."
 msgstr "캐시하는 AI 요약의 최대 건수. 초과하면 가장 오래 사용되지 않은 것부터 삭제됩니다(0 이하이면 캐시를 비활성화)."

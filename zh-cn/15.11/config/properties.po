@@ -2079,8 +2079,8 @@ msgstr "AI 摘要所依据（并以 [1]、[2]、... 引用）的搜索前几条�
 msgid "Maximum number of characters of each hit that is given to the LLM for the AI summary."
 msgstr "为 AI 摘要传递给 LLM 的每条命中结果的最大字符数。"
 
-msgid "Seconds the AI summary skips the LLM after the LLM answered with rate_limit, service_unavailable or auth_error (0 or less disables)."
-msgstr "LLM 返回 rate_limit、service_unavailable 或 auth_error 之后，AI 摘要不调用 LLM 的秒数（0 以下表示禁用）。"
+msgid "Seconds the AI summary skips the LLM after it was rate limited, unavailable, unauthorized, unreachable or without the model (0 or less disables)."
+msgstr "LLM 受到速率限制、不可用、认证失败、无法连接或缺少模型之后，AI 摘要不调用 LLM 的秒数（0 以下表示禁用）。"
 
 msgid "Maximum cached AI summaries; least recently used are evicted above it (0 or less disables the cache)."
 msgstr "缓存的 AI 摘要的最大数量；超过时从最久未使用的开始删除（0 以下表示禁用缓存）。"

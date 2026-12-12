@@ -239,7 +239,11 @@ HTTP 상태 코드
    * - 429
      - 속도 제한을 초과했습니다.
    * - 500
-     - 서버 내부 오류.
+     - 서버 내부 오류. LLM 이 실패한 경우 ``error.details.error_code`` 는 ``context_length_exceeded`` , ``invalid_response`` , ``unknown`` 중 하나입니다.
+   * - 503
+     - LLM 을 사용할 수 없습니다 ( ``service_unavailable`` ). ``error.details.error_code`` 는 ``rate_limit`` , ``service_unavailable`` , ``connection_error`` , ``timeout`` , ``auth_error`` , ``model_not_found`` 중 하나입니다.
+
+LLM 이 실패하면 ``error.details.error_code`` 에 LLM 의 오류 코드가 담깁니다. ``POST /chat/stream`` 의 ``error`` 이벤트와 같은 코드입니다. LLM 의 속도 제한은 429 가 아니라 503 이 되며, 이러한 503 응답에는 ``Retry-After`` 헤더가 없습니다. LLM 이 원인이 아닌 500 에는 ``details`` 가 없습니다. ``message`` 에는 실패 내용이 포함되지 않습니다.
 
 cURL 예
 -------

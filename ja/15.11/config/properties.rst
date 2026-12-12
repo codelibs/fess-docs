@@ -2435,7 +2435,7 @@ Web
     - AI要約のためにLLMに渡す、各ヒットの最大文字数。
     - ``1500``
   * - rag.summary.circuit.breaker.seconds
-    - LLMが rate_limit、service_unavailable、auth_error のいずれかを返したあと、AI要約がLLMを呼び出さない秒数（0以下の場合は無効）。
+    - LLMがレート制限中、利用不可、認証エラー、接続不可、またはモデルがない状態だったあと、AI要約がLLMを呼び出さない秒数（0以下の場合は無効）。
     - ``60``
   * - rag.summary.cache.max.entries
     - キャッシュするAI要約の最大件数。超えると、最も長く使われていないものから削除されます（0以下の場合はキャッシュを無効にします）。

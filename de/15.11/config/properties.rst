@@ -2435,7 +2435,7 @@ Web
     - Maximale Anzahl Zeichen jedes Treffers, die für die KI-Zusammenfassung an das LLM übergeben werden.
     - ``1500``
   * - rag.summary.circuit.breaker.seconds
-    - Sekunden, für die die KI-Zusammenfassung das LLM nicht aufruft, nachdem es mit rate_limit, service_unavailable oder auth_error geantwortet hat (0 oder kleiner deaktiviert).
+    - Sekunden, für die die KI-Zusammenfassung das LLM nicht aufruft, nachdem es ein Rate-Limit gemeldet hatte, nicht verfügbar, nicht autorisiert oder nicht erreichbar war oder das Modell nicht hatte (0 oder kleiner deaktiviert).
     - ``60``
   * - rag.summary.cache.max.entries
     - Maximale Anzahl zwischengespeicherter KI-Zusammenfassungen; darüber hinaus werden die am längsten nicht verwendeten entfernt (0 oder kleiner deaktiviert den Cache).

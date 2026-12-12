@@ -2435,7 +2435,7 @@ Web
     - Maximum number of characters of each hit that is given to the LLM for the AI summary.
     - ``1500``
   * - rag.summary.circuit.breaker.seconds
-    - Seconds the AI summary skips the LLM after the LLM answered with rate_limit, service_unavailable or auth_error (0 or less disables).
+    - Seconds the AI summary skips the LLM after it was rate limited, unavailable, unauthorized, unreachable or without the model (0 or less disables).
     - ``60``
   * - rag.summary.cache.max.entries
     - Maximum cached AI summaries; least recently used are evicted above it (0 or less disables the cache).

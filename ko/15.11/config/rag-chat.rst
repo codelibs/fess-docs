@@ -622,7 +622,7 @@ AI 요약 설정
      - 각 히트 중 LLM 에 전달하는 최대 문자 수.
      - ``1500``
    * - ``rag.summary.circuit.breaker.seconds``
-     - LLM 이 ``rate_limit`` , ``service_unavailable`` , ``auth_error`` 중 하나를 반환한 뒤 LLM 을 호출하지 않는 초 수. 이 동안 캐시에 없는 요청에는 ``error`` 이벤트를 바로 반환합니다. ``0`` 이하이면 서킷 브레이커를 비활성화합니다.
+     - LLM 이 ``rate_limit`` , ``service_unavailable`` , ``auth_error`` , ``model_not_found`` 중 하나를 반환한 뒤, 또는 답변 텍스트가 도착하기 전에 ``connection_error`` 나 ``timeout`` 이 발생한 뒤 LLM 을 호출하지 않는 초 수. 이 동안 캐시에 없는 요청에는 ``error`` 이벤트를 바로 반환합니다. ``0`` 이하이면 서킷 브레이커를 비활성화합니다.
      - ``60``
    * - ``rag.summary.cache.max.entries``
      - |Fess| 노드마다 캐시하는 요약의 최대 건수. 초과하면 가장 오래 사용되지 않은 것부터 삭제됩니다. ``0`` 이하이면 캐시를 비활성화합니다.

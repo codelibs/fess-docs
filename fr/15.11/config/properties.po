@@ -2079,8 +2079,8 @@ msgstr "Nombre de premiers résultats de recherche à partir desquels le résum�
 msgid "Maximum number of characters of each hit that is given to the LLM for the AI summary."
 msgstr "Nombre maximal de caractères de chaque résultat transmis au LLM pour le résumé IA."
 
-msgid "Seconds the AI summary skips the LLM after the LLM answered with rate_limit, service_unavailable or auth_error (0 or less disables)."
-msgstr "Nombre de secondes pendant lesquelles le résumé IA n'appelle pas le LLM après que celui-ci a répondu rate_limit, service_unavailable ou auth_error (0 ou moins désactive)."
+msgid "Seconds the AI summary skips the LLM after it was rate limited, unavailable, unauthorized, unreachable or without the model (0 or less disables)."
+msgstr "Nombre de secondes pendant lesquelles le résumé IA n'appelle pas le LLM après que celui-ci a limité le débit, a été indisponible, a refusé les identifiants ou a été injoignable, ou n'avait pas le modèle (0 ou moins désactive)."
 
 msgid "Maximum cached AI summaries; least recently used are evicted above it (0 or less disables the cache)."
 msgstr "Nombre maximal de résumés IA en cache ; au-delà, les moins récemment utilisés sont évincés (0 ou moins désactive le cache)."
