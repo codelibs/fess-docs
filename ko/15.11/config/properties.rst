@@ -2425,6 +2425,30 @@ one, fill in ``properties.po`` beside this file.
   * - rag.chat.response.language
     - LLM에게 답변을 요청하는 언어입니다. browser - 사용자 브라우저 또는 UI 로캘의 언어. 영어에 대한 지시는 없음(기본값) none - 언어 지시 없음. LLM은 보통 질문의 언어로 답변함 en, ja.. - 항상 이 언어로 답변
     - ``browser``
+  * - rag.summary.enabled
+    - [Experimental] 검색 결과 위의 AI 요약(POST /api/v2/search/summary)을 활성화할지 여부. LLM(rag.llm.name) 설정이 필요하지만 rag.chat.enabled 는 필요하지 않으므로, 이로 인해 채팅이 공개되지는 않습니다.
+    - ``false``
+  * - rag.summary.context.max.documents
+    - AI 요약의 바탕이 되는( [1], [2], ... 로 인용하는) 검색 상위 히트의 건수.
+    - ``5``
+  * - rag.summary.context.max.chars
+    - AI 요약을 위해 LLM 에 전달하는 각 히트의 최대 문자 수.
+    - ``1500``
+  * - rag.summary.circuit.breaker.seconds
+    - LLM 이 rate_limit, service_unavailable, auth_error 중 하나를 반환한 뒤 AI 요약이 LLM 을 호출하지 않는 초 수(0 이하이면 비활성).
+    - ``60``
+  * - rag.summary.cache.max.entries
+    - 캐시하는 AI 요약의 최대 건수. 초과하면 가장 오래 사용되지 않은 것부터 삭제됩니다(0 이하이면 캐시를 비활성화).
+    - ``1000``
+  * - rag.summary.cache.ttl.seconds
+    - 캐시한 AI 요약을 반환하는 초 수(0 이하이면 캐시를 비활성화).
+    - ``3600``
+  * - rag.summary.max.tokens
+    - AI 요약 1건에서 LLM 이 생성해도 되는 토큰 수의 상한(0 이하이면 LLM 플러그인이 summary 프롬프트 타입에 설정한 값이 그대로 유지됩니다). AI 요약의 샘플링과 사고(thinking)는 LLM 플러그인의 summary 프롬프트 타입(rag.llm.<name>.summary.\*)의 것입니다.
+    - ``2048``
+  * - api.summary.rate.limit.per.user.per.minute
+    - 사용자별(게스트는 클라이언트 IP 별) 1분당 AI 요약 요청의 최대 수. 0 이하이면 제한을 비활성화합니다.
+    - ``30``
   * - index.export.path
     - 인덱스 내보내기
     - ``/var/lib/fess/export``

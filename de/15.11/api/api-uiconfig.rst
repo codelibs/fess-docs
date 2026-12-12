@@ -69,6 +69,7 @@ Bei Erfolg (HTTP 200, UiConfigResponse) wird eine Antwort im gemeinsamen Envelop
           "sso_enabled": false,
           "osdd_link": true,
           "rag_chat_enabled": false,
+          "ai_summary_enabled": false,
           "passkey_enabled": false
         },
         "result_link_schemes": ["http", "https", "ftp", "ftps", "file", "smb", "smb1", "storage", "s3", "gcs"],
@@ -294,6 +295,9 @@ Alle Felder sind Pflichtfelder.
    * - ``rag_chat_enabled``
      - boolean
      - Gibt an, ob die RAG-Chat-Funktion verfügbar ist.
+   * - ``ai_summary_enabled``
+     - boolean
+     - Gibt an, ob die KI-Zusammenfassung (``POST /api/v2/search/summary``) verfügbar ist: ``true``, wenn ``rag.summary.enabled`` ``true`` ist und ein LLM verfügbar ist. Sie hängt nicht von ``rag.chat.enabled`` ab (siehe :doc:`api-summary`).
    * - ``passkey_enabled``
      - boolean
      - Gibt an, ob die Anmeldung mit Passkey (WebAuthn) verfügbar ist: ``true``, wenn ``passkey.enabled`` ``true`` ist und ``passkey.rp.id`` und ``passkey.origins`` verwendbare Werte enthalten. Solange es ``false`` ist, antwortet jeder Endpunkt unter ``/api/v2/auth/passkey`` mit ``404`` (siehe :doc:`../config/security-passkey`).

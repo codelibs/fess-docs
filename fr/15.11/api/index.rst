@@ -25,6 +25,7 @@ et l'authentification.
    api-search
    api-export
    api-similar
+   api-summary
    api-label
    api-popularword
    api-suggest

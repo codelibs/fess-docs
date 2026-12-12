@@ -105,6 +105,10 @@ OpenSearch에 영속화). 두 계열의 설정 경로가 다르므로 혼동하�
      - FessConfig
      - ``-Dfess.config.rag.chat.enabled=true``
      - 없음
+   * - ``rag.summary.enabled``
+     - FessConfig
+     - ``-Dfess.config.rag.summary.enabled=true``
+     - 없음
    * - ``rag.llm.name``
      - SystemProperty
      - ``-Dfess.system.rag.llm.name=gemini`` (초기 기본값으로만 작용)
@@ -571,6 +575,88 @@ SSE 이벤트:
 - 이전 질문의 문맥을 고려한 응답을 얻을 수 있습니다
 - "새 채팅"을 클릭하면 세션이 초기화됩니다
 
+.. _rag-summary:
+
+AI 요약
+=======
+
+.. note::
+
+   AI 요약은 AI 검색 모드와 마찬가지로 Experimental(실험적) 기능입니다( :doc:`experimental-features` 참조).
+
+AI 요약은 검색의 상위 히트로부터 짧은 답변을 작성하고 ``[1]`` 과 같은 출처를 붙입니다. 테마는 이를 검색 결과 위에 표시할 수 있습니다. 채팅과는 별도의 기능으로, 세션을 만들지 않고 LLM 호출은 한 번이며 ``rag.chat.enabled`` 도 필요하지 않습니다. ``POST /api/v2/search/summary`` 로 사용합니다( :doc:`../api/api-summary` 참조). 테마가 이를 지원해야 합니다. 번들 ``bootstrap`` 테마는 지원하지 않으며, `fess-themes <https://github.com/codelibs/fess-themes>`__ 저장소의 ``helpdesk`` 테마(15.11.6 이상)는 지원합니다.
+
+AI 요약 활성화
+--------------
+
+1. LLM 프로바이더의 ``fess-llm-*`` 플러그인을 설치하고 ``rag.llm.name`` 으로 선택합니다( :doc:`llm-overview` 참조).
+2. ``app/WEB-INF/conf/fess_config.properties`` 에 다음을 설정하고 |Fess| 를 재시작합니다(Docker 에서는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.config.rag.summary.enabled=true`` 를 넣거나 환경 변수 ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true`` 를 설정합니다).
+
+   ::
+
+       rag.summary.enabled=true
+
+3. 이를 지원하는 테마를 사용하고, ``GET /api/v2/ui/config`` 의 ``features.ai_summary_enabled`` 가 ``true`` 인지 확인합니다.
+
+``rag.summary.enabled`` 는 FessConfig 계열의 프로퍼티이며 관리 화면에서는 설정할 수 없습니다. 활성화되어 있는 동안 |Fess| 는 시작 시 ``fess.log`` 에 경고를 출력합니다( :doc:`experimental-features` 참조). LLM 가용성 체크도 ``rag.chat.enabled`` 가 ``false`` 여도 실행됩니다.
+
+AI 요약 설정
+------------
+
+다음 설정은 ``fess_config.properties`` 에서 합니다.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 45 15
+
+   * - 프로퍼티
+     - 설명
+     - 기본값
+   * - ``rag.summary.enabled``
+     - AI 요약( ``POST /api/v2/search/summary`` )을 활성화합니다. ``rag.llm.name`` 으로 LLM 을 설정해 두어야 합니다. ``rag.chat.enabled`` 는 필요하지 않습니다.
+     - ``false``
+   * - ``rag.summary.context.max.documents``
+     - 요약의 바탕이 되고 ``[1]`` , ``[2]`` ... 로 인용되는 검색 상위 히트의 건수.
+     - ``5``
+   * - ``rag.summary.context.max.chars``
+     - 각 히트 중 LLM 에 전달하는 최대 문자 수.
+     - ``1500``
+   * - ``rag.summary.circuit.breaker.seconds``
+     - LLM 이 ``rate_limit`` , ``service_unavailable`` , ``auth_error`` 중 하나를 반환한 뒤 LLM 을 호출하지 않는 초 수. 이 동안 캐시에 없는 요청에는 ``error`` 이벤트를 바로 반환합니다. ``0`` 이하이면 서킷 브레이커를 비활성화합니다.
+     - ``60``
+   * - ``rag.summary.cache.max.entries``
+     - |Fess| 노드마다 캐시하는 요약의 최대 건수. 초과하면 가장 오래 사용되지 않은 것부터 삭제됩니다. ``0`` 이하이면 캐시를 비활성화합니다.
+     - ``1000``
+   * - ``rag.summary.cache.ttl.seconds``
+     - 캐시한 요약을 반환하는 초 수. ``0`` 이하이면 캐시를 비활성화합니다.
+     - ``3600``
+   * - ``rag.summary.max.tokens``
+     - 요약 1건에서 LLM 이 생성해도 되는 토큰 수의 상한. 아래의 ``summary`` 프롬프트 타입 설정을 적용한 뒤에 적용됩니다. ``0`` 이하이면 LLM 플러그인이 ``summary`` 프롬프트 타입에 설정한 값이 그대로 유지됩니다.
+     - ``2048``
+   * - ``api.summary.rate.limit.per.user.per.minute``
+     - 사용자별(게스트는 클라이언트 IP 별) 1분당 요약 요청 수의 상한. ``0`` 이하이면 제한을 비활성화합니다.
+     - ``30``
+
+프롬프트 타입 설정
+------------------
+
+AI 요약의 프롬프트는 |Fess| 에 내장되어 있습니다. 플러그인의 ``fess_llm++.xml`` 에서는 읽지 않으므로 그 파일을 덮어써도 바뀌지 않습니다. LLM 에 대한 요청에는 AI 검색 모드가 자신의 요청에 대해 하는 것과 같이 LLM 플러그인의 ``summary`` 프롬프트 타입 파라미터가 사용됩니다. 채팅의 ``summary`` 프롬프트 타입과 공유하는 다음 키가 AI 요약에도 적용됩니다.
+
+- ``rag.llm.{provider}.summary.temperature``
+- ``rag.llm.{provider}.summary.max.tokens``
+- ``rag.llm.{provider}.summary.thinking.budget``
+- ``summary`` 프롬프트 타입의 프로바이더 고유 키( ``rag.llm.ollama.summary.thinking.level`` , ``rag.llm.openai.summary.reasoning.effort`` , ``rag.llm.bedrock.summary.additional.model.request.fields`` 등)
+
+``{provider}`` 는 프로바이더 이름으로 바꿉니다. 값과 기본값은 각 프로바이더의 페이지( :doc:`llm-ollama` , :doc:`llm-openai` , :doc:`llm-gemini` , :doc:`llm-bedrock` )를 참조하십시오. ``rag.llm.{provider}.summary.context.max.chars`` 는 AI 요약에서 사용되지 않으며, ``rag.summary.context.max.chars`` 가 사용됩니다. 프로바이더의 동시 실행 수 제한( ``rag.llm.{provider}.max.concurrent.requests`` )은 채팅과 공유됩니다.
+
+주의 사항
+---------
+
+- 사용자가 검색할 수 있는 상위 히트의 제목, URL, 텍스트가 LLM 프로바이더에 전송됩니다. 클라우드 프로바이더를 사용하는 경우 이들은 환경 밖으로 나갑니다.
+- 요약은 검색의 히트만으로, 검색과 같은 역할 필터로 작성됩니다. ``rag.chat.permissions`` , ``rag.chat.labels`` , ``rag.chat.response.language`` 등 채팅 설정은 적용되지 않으며, 요약은 질문과 같은 언어로 작성됩니다.
+- LLM 을 호출할 때마다의 사용 상황은 ``rag.chat.log.enabled`` 가 ``true`` 인 동안 채팅 로그(채팅 타입 ``summary`` )에 기록됩니다. 질문과 요약은 기록되지 않습니다. 검색은 LLM 이름을 액세스 타입으로 하여 검색 로그에 기록됩니다.
+- API, 이벤트, 캐시는 :doc:`../api/api-summary` 를 참조하십시오.
+
 문제 해결
 ======================
 
@@ -693,4 +779,5 @@ AI 검색 모드를 통한 검색은 검색 로그의 액세스 타입으로 LLM
 - :doc:`llm-gemini` - Google Gemini 설정
 - :doc:`llm-bedrock` - Amazon Bedrock 설정
 - :doc:`../api/api-chat` - Chat API 레퍼런스
+- :doc:`../api/api-summary` - AI 요약 API 레퍼런스
 - :doc:`../user/chat-search` - 최종 사용자용 채팅 검색 가이드

@@ -266,7 +266,7 @@ fess_config.properties
 
    이 프로퍼티에 ``0`` 이하의 값이나 숫자가 아닌 값을 지정한 경우, 그 값은 무시되고 기본값( ``60`` )이 사용됩니다.
    이 프로퍼티로는 가용성 체크를 비활성화할 수 없습니다.
-   또한 가용성 체크는 ``rag.chat.enabled`` 가 ``false`` 인 경우, 그리고 ``rag.llm.name`` 에서 선택되지 않은 프로바이더에서는 실행되지 않습니다.
+   또한 가용성 체크는 ``rag.chat.enabled`` 와 ``rag.summary.enabled`` (AI 요약, :ref:`rag-summary` 참조)가 모두 ``false`` 인 경우, 그리고 ``rag.llm.name`` 에서 선택되지 않은 프로바이더에서는 실행되지 않습니다.
 
 세션 관리
 ==============

@@ -2425,6 +2425,30 @@ Web
   * - rag.chat.response.language
     - Langue dans laquelle le LLM doit répondre. browser - la langue du navigateur de l'utilisateur ou de la locale de l'UI ; aucune instruction pour l'anglais (par défaut) none - aucune instruction de langue ; le LLM répond généralement dans la langue de la question en, ja.. - répondre toujours dans cette langue
     - ``browser``
+  * - rag.summary.enabled
+    - [Experimental] Indique si le résumé IA au-dessus des résultats de recherche (POST /api/v2/search/summary) est activé. Il nécessite un LLM configuré (rag.llm.name) mais pas rag.chat.enabled ; le chat n'est donc pas exposé par ce biais.
+    - ``false``
+  * - rag.summary.context.max.documents
+    - Nombre de premiers résultats de recherche à partir desquels le résumé IA est rédigé (et qu'il cite sous la forme [1], [2], ...).
+    - ``5``
+  * - rag.summary.context.max.chars
+    - Nombre maximal de caractères de chaque résultat transmis au LLM pour le résumé IA.
+    - ``1500``
+  * - rag.summary.circuit.breaker.seconds
+    - Nombre de secondes pendant lesquelles le résumé IA n'appelle pas le LLM après que celui-ci a répondu rate_limit, service_unavailable ou auth_error (0 ou moins désactive).
+    - ``60``
+  * - rag.summary.cache.max.entries
+    - Nombre maximal de résumés IA en cache ; au-delà, les moins récemment utilisés sont évincés (0 ou moins désactive le cache).
+    - ``1000``
+  * - rag.summary.cache.ttl.seconds
+    - Nombre de secondes pendant lesquelles un résumé IA en cache est servi (0 ou moins désactive le cache).
+    - ``3600``
+  * - rag.summary.max.tokens
+    - Limite supérieure du nombre de jetons que le LLM peut générer pour un résumé IA (0 ou moins conserve ce que le plugin LLM définit pour le type de prompt summary). L'échantillonnage et la réflexion du résumé IA sont ceux du type de prompt summary du plugin LLM (rag.llm.<name>.summary.\*).
+    - ``2048``
+  * - api.summary.rate.limit.per.user.per.minute
+    - Nombre maximal de requêtes de résumé IA par minute pour chaque utilisateur (pour chaque IP client dans le cas d'un invité). 0 ou moins désactive la limite.
+    - ``30``
   * - index.export.path
     - Exportation d'index
     - ``/var/lib/fess/export``

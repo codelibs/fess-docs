@@ -262,7 +262,7 @@ Esta configuración se realiza en ``fess_config.properties``. |Fess| verifica pe
 
    Si en esta propiedad se especifica un valor igual o inferior a ``0``, o un valor no numérico, dicho valor se ignora y se utiliza el valor predeterminado (``60``).
    Esta propiedad no permite deshabilitar la verificación de disponibilidad.
-   Además, la verificación de disponibilidad no se ejecuta cuando ``rag.chat.enabled`` es ``false``, ni para los proveedores que no estén seleccionados mediante ``rag.llm.name``.
+   Además, la verificación de disponibilidad no se ejecuta cuando ``rag.chat.enabled`` y ``rag.summary.enabled`` (el resumen con IA, consulte :ref:`rag-summary`) son ambos ``false``, ni para los proveedores que no estén seleccionados mediante ``rag.llm.name``.
 
 Gestión de sesiones
 ===================

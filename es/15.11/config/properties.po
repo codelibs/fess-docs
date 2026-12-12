@@ -2070,6 +2070,30 @@ msgstr "Número máximo de partes en que se divide un documento cuando se chatea
 msgid "Language the LLM is asked to answer in. browser  - the language of the user's browser or UI locale; no instruction for English (default) none     - no language instruction; the LLM usually answers in the language of the question en, ja.. - always answer in this language"
 msgstr "Idioma en el que se pide al LLM que responda. browser - el idioma del navegador del usuario o de la configuración regional de la UI; sin instrucción para el inglés (predeterminado) none - sin instrucción de idioma; el LLM suele responder en el idioma de la pregunta en, ja.. - responder siempre en este idioma"
 
+msgid "[Experimental] Whether the AI summary above the search results (POST /api/v2/search/summary) is enabled. It needs a configured LLM (rag.llm.name) but not rag.chat.enabled, so the chat is not exposed by it."
+msgstr "[Experimental] Si el resumen con IA encima de los resultados de búsqueda (POST /api/v2/search/summary) está habilitado. Necesita un LLM configurado (rag.llm.name), pero no rag.chat.enabled, por lo que el chat no queda expuesto."
+
+msgid "Number of top search hits the AI summary is written from (and cites as [1], [2], ...)."
+msgstr "Número de primeros resultados de búsqueda a partir de los cuales se redacta el resumen con IA (y que cita como [1], [2], ...)."
+
+msgid "Maximum number of characters of each hit that is given to the LLM for the AI summary."
+msgstr "Número máximo de caracteres de cada resultado que se entregan al LLM para el resumen con IA."
+
+msgid "Seconds the AI summary skips the LLM after the LLM answered with rate_limit, service_unavailable or auth_error (0 or less disables)."
+msgstr "Segundos durante los cuales el resumen con IA no llama al LLM después de que este haya respondido rate_limit, service_unavailable o auth_error (0 o menos lo deshabilita)."
+
+msgid "Maximum cached AI summaries; least recently used are evicted above it (0 or less disables the cache)."
+msgstr "Número máximo de resúmenes con IA en caché; por encima de este valor se eliminan los menos usados recientemente (0 o menos deshabilita la caché)."
+
+msgid "Seconds a cached AI summary is served (0 or less disables the cache)."
+msgstr "Segundos durante los cuales se sirve un resumen con IA en caché (0 o menos deshabilita la caché)."
+
+msgid "Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the summary prompt type). The sampling and the thinking of the AI summary are those of the summary prompt type of the LLM plugin (rag.llm.<name>.summary.*)."
+msgstr "Límite superior de tokens que el LLM puede generar para un resumen con IA (0 o menos mantiene lo que el plugin de LLM establece para el tipo de prompt summary). El muestreo y el razonamiento del resumen con IA son los del tipo de prompt summary del plugin de LLM (rag.llm.<name>.summary.*)."
+
+msgid "Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit."
+msgstr "Número máximo de solicitudes de resumen con IA por minuto para cada usuario (para cada IP de cliente en el caso de un invitado). 0 o menos deshabilita el límite."
+
 msgid "Index Export"
 msgstr "Exportación de índice"
 

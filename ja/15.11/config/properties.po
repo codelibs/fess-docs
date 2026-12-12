@@ -2070,6 +2070,30 @@ msgstr "LLMのコンテキスト予算より長い単一のドキュメントに
 msgid "Language the LLM is asked to answer in. browser  - the language of the user's browser or UI locale; no instruction for English (default) none     - no language instruction; the LLM usually answers in the language of the question en, ja.. - always answer in this language"
 msgstr "LLMに回答を求める言語。browser - ユーザーのブラウザーまたはUIロケールの言語。英語の場合は指示なし（デフォルト） none - 言語の指示なし。LLMは通常、質問と同じ言語で回答する en, ja.. - 常にこの言語で回答する"
 
+msgid "[Experimental] Whether the AI summary above the search results (POST /api/v2/search/summary) is enabled. It needs a configured LLM (rag.llm.name) but not rag.chat.enabled, so the chat is not exposed by it."
+msgstr "[Experimental] 検索結果の上のAI要約（POST /api/v2/search/summary）を有効にするかどうか。LLM（rag.llm.name）の設定が必要ですが rag.chat.enabled は不要なので、これによってチャットが公開されることはありません。"
+
+msgid "Number of top search hits the AI summary is written from (and cites as [1], [2], ...)."
+msgstr "AI要約を書く元になる（[1]、[2]、... として引用する）、検索の上位ヒットの件数。"
+
+msgid "Maximum number of characters of each hit that is given to the LLM for the AI summary."
+msgstr "AI要約のためにLLMに渡す、各ヒットの最大文字数。"
+
+msgid "Seconds the AI summary skips the LLM after the LLM answered with rate_limit, service_unavailable or auth_error (0 or less disables)."
+msgstr "LLMが rate_limit、service_unavailable、auth_error のいずれかを返したあと、AI要約がLLMを呼び出さない秒数（0以下の場合は無効）。"
+
+msgid "Maximum cached AI summaries; least recently used are evicted above it (0 or less disables the cache)."
+msgstr "キャッシュするAI要約の最大件数。超えると、最も長く使われていないものから削除されます（0以下の場合はキャッシュを無効にします）。"
+
+msgid "Seconds a cached AI summary is served (0 or less disables the cache)."
+msgstr "キャッシュしたAI要約を返す秒数（0以下の場合はキャッシュを無効にします）。"
+
+msgid "Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the summary prompt type). The sampling and the thinking of the AI summary are those of the summary prompt type of the LLM plugin (rag.llm.<name>.summary.*)."
+msgstr "1件のAI要約でLLMが生成してよいトークン数の上限（0以下の場合は、LLMプラグインが summary プロンプトタイプに設定した値のままになります）。AI要約のサンプリングと思考は、LLMプラグインの summary プロンプトタイプ（rag.llm.<name>.summary.*）のものです。"
+
+msgid "Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit."
+msgstr "ユーザーごと（ゲストの場合はクライアントIPごと）の、1分あたりのAI要約リクエストの最大数。0以下の場合は制限を無効にします。"
+
 msgid "Index Export"
 msgstr "インデックスエクスポート"
 

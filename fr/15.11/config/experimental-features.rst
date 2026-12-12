@@ -36,6 +36,10 @@ Fonctionnalités expérimentales de cette version
      - 15.11
      - ``api.search.similar=true``
      - :doc:`../api/api-similar`
+   * - Résumé IA
+     - 15.11
+     - ``rag.summary.enabled=true``
+     - :ref:`rag-summary`, :doc:`../api/api-summary`
    * - Défi anti-bot
      - 15.11
      - ``bot.challenge.enabled=true``
