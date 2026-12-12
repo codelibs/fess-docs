@@ -18,6 +18,14 @@ Web サイトやファイルサーバー、データベースなど社内に散�
 
    標準デモ
 
+.. figure:: ../resources/images/ja/demo-5.png
+   :scale: 100%
+   :alt: AI サイト内検索デモ
+   :figclass: side-by-side
+   :target: https://faqsearch.codelibs.org/
+
+   AI サイト内検索デモ（架空の自治体サイト）
+
 .. figure:: ../resources/images/ja/demo-3.png
    :scale: 100%
    :alt: サイト内検索デモ
