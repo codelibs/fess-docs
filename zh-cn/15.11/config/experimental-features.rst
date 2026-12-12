@@ -40,6 +40,10 @@
      - 15.11
      - ``rag.summary.enabled=true``
      - :ref:`rag-summary`、 :doc:`../api/api-summary`
+   * - 机器人验证
+     - 15.11
+     - ``bot.challenge.enabled=true``
+     - :doc:`bot-challenge`
    * - 用户标签
      - 15.9
      - ``user.tag.enabled=true``

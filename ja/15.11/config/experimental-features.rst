@@ -40,6 +40,10 @@ Experimental の機能は、今後、非互換な変更や削除を行う可能�
      - 15.11
      - ``rag.summary.enabled=true``
      - :ref:`rag-summary` 、 :doc:`../api/api-summary`
+   * - ボットチャレンジ
+     - 15.11
+     - ``bot.challenge.enabled=true``
+     - :doc:`bot-challenge`
    * - ユーザータグ
      - 15.9
      - ``user.tag.enabled=true``

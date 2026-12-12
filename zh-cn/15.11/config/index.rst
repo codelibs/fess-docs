@@ -91,6 +91,7 @@
    :caption: 性能与运维
 
    rate-limiting
+   bot-challenge
    load-control
 
 .. toctree::

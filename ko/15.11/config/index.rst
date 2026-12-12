@@ -91,6 +91,7 @@
    :caption: 성능 및 운영
 
    rate-limiting
+   bot-challenge
    load-control
 
 .. toctree::

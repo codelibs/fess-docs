@@ -40,6 +40,10 @@ Experimental Features in This Version
      - 15.11
      - ``rag.summary.enabled=true``
      - :ref:`rag-summary`, :doc:`../api/api-summary`
+   * - Bot challenge
+     - 15.11
+     - ``bot.challenge.enabled=true``
+     - :doc:`bot-challenge`
    * - User tags
      - 15.9
      - ``user.tag.enabled=true``

@@ -91,6 +91,7 @@ Ein umfassender Leitfaden zur Konfiguration von |Fess|. Jeder Abschnitt ist nach
    :caption: Leistung und Betrieb
 
    rate-limiting
+   bot-challenge
    load-control
 
 .. toctree::

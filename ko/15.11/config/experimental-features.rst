@@ -40,6 +40,10 @@ Experimental 기능은 향후 호환되지 않게 변경되거나 제거될 수 
      - 15.11
      - ``rag.summary.enabled=true``
      - :ref:`rag-summary`, :doc:`../api/api-summary`
+   * - 봇 챌린지
+     - 15.11
+     - ``bot.challenge.enabled=true``
+     - :doc:`bot-challenge`
    * - 사용자 태그
      - 15.9
      - ``user.tag.enabled=true``

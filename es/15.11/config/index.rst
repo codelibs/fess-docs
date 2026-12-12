@@ -91,6 +91,7 @@ Guía integral sobre la configuración de |Fess|. Cada sección está organizada
    :caption: Rendimiento y Operación
 
    rate-limiting
+   bot-challenge
    load-control
 
 .. toctree::
