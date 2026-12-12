@@ -396,6 +396,47 @@ Límite de tasa
   * - rate.limit.cleanup.interval
     - Número de solicitudes entre las operaciones de limpieza para evitar fugas de memoria.
     - ``1000``
+
+Desafío para bots
+-----------------
+
+.. list-table::
+  :header-rows: 1
+
+  * - Name
+    - Description
+    - Default
+  * - bot.challenge.enabled
+    - Si el desafío para bots (una comprobación de prueba de trabajo antes de las solicitudes de búsqueda) está habilitado. Experimental.
+    - ``false``
+  * - bot.challenge.secret
+    - Secreto usado para firmar la cookie de pase y el desafío. Si está vacío, se genera uno aleatorio por proceso, así que establezca el mismo valor en todos los nodos de un clúster.
+    - (empty)
+  * - bot.challenge.ttl.seconds
+    - Período de validez (segundos) de la cookie de pase que se emite tras resolver un desafío.
+    - ``1800``
+  * - bot.challenge.pow.difficulty.bits
+    - Número de bits cero iniciales que debe tener el hash de la prueba de trabajo. Cada bit adicional duplica el trabajo medio. 0 deshabilita la prueba de trabajo y comprueba solo lo que informa el navegador.
+    - ``16``
+  * - bot.challenge.paths
+    - Prefijos de ruta separados por comas (sin la ruta de contexto) que requieren la cookie de pase.
+    - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
+  * - bot.challenge.exempt.ips
+    - Lista separada por comas de IP de cliente que omiten el desafío (p. ej., monitorización). Vacía de forma predeterminada: detrás de un proxy inverso que no envíe X-Forwarded-For, todos los clientes aparecen con la dirección del proxy.
+    - (empty)
+  * - bot.challenge.exempt.user.agents
+    - Lista separada por comas de subcadenas de User-Agent (sin distinguir mayúsculas y minúsculas) que omiten el desafío. El User-Agent se puede falsificar.
+    - ``Googlebot,bingbot``
+
+HTTP
+----
+
+.. list-table::
+  :header-rows: 1
+
+  * - Name
+    - Description
+    - Default
   * - virtual.host.headers
     - Host virtual: Host:fess.codelibs.org=fess
     - (empty)
@@ -1881,6 +1922,9 @@ Web
   * - thumbnail.crawler.enabled
     - Indica si el rastreador de miniaturas está habilitado.
     - ``true``
+  * - thumbnail.fetch.other.host.enabled
+    - Si se obtiene una imagen en miniatura alojada en un host distinto del de su documento. Si es true, se obtiene por http o https sin las cabeceras de solicitud, la autenticación ni las cookies de la configuración de rastreo. Esto permite que Fess solicite cualquier dirección http o https que nombre una página rastreada, incluidas las que solo el servidor puede alcanzar.
+    - ``false``
   * - thumbnail.system.monitor.interval
     - Intervalo del monitor del sistema en el procesamiento de miniaturas.
     - ``60``

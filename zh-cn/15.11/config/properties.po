@@ -246,6 +246,33 @@ msgstr "受信任代理 IP 的逗号分隔列表。仅信任来自这些 IP 的 
 msgid "Number of requests between cleanup operations to prevent memory leaks."
 msgstr "为防止内存泄漏而执行清理操作之间的请求数。"
 
+msgid "Bot Challenge"
+msgstr "机器人验证"
+
+msgid "Whether the bot challenge (a proof-of-work check before search requests) is enabled. Experimental."
+msgstr "是否启用机器人验证（在搜索请求之前进行的工作量证明检查）。实验性功能。"
+
+msgid "Secret used to sign the pass cookie and the challenge. When empty, a random one is generated per process, so set the same value on every node of a cluster."
+msgstr "用于对通行 Cookie 和验证进行签名的密钥。为空时每个进程会随机生成一个，因此请在集群的所有节点上设置相同的值。"
+
+msgid "Validity period (seconds) of the pass cookie issued after a challenge is solved."
+msgstr "完成验证后签发的通行 Cookie 的有效期（秒）。"
+
+msgid "Number of leading zero bits the proof-of-work hash must have. Each additional bit doubles the average work. 0 disables the proof-of-work and checks only what the browser reports."
+msgstr "工作量证明哈希必须具有的前导零比特数。每增加一个比特，平均计算量翻倍。设为 0 时不进行工作量证明，只检查浏览器报告的内容。"
+
+msgid "Comma-separated path prefixes (without the context path) that require the pass cookie."
+msgstr "需要通行 Cookie 的路径前缀（不含上下文路径），以逗号分隔。"
+
+msgid "Comma-separated list of client IPs that skip the challenge (e.g., monitoring). Empty by default: behind a reverse proxy that does not send X-Forwarded-For, every client appears as the proxy's address."
+msgstr "跳过验证的客户端 IP 列表（例如监控），以逗号分隔。默认为空：在不发送 X-Forwarded-For 的反向代理之后，所有客户端都显示为代理的地址。"
+
+msgid "Comma-separated list of case-insensitive User-Agent substrings that skip the challenge. The User-Agent can be forged."
+msgstr "跳过验证的 User-Agent 子字符串列表（不区分大小写），以逗号分隔。User-Agent 可以被伪造。"
+
+msgid "HTTP"
+msgstr "HTTP"
+
 msgid "Virtual Host: Host:fess.codelibs.org=fess"
 msgstr "虚拟主机：Host:fess.codelibs.org=fess"
 
@@ -1529,6 +1556,9 @@ msgstr "缩略图生成器的目标（例如 all）。"
 
 msgid "Whether the thumbnail crawler is enabled."
 msgstr "是否启用缩略图爬虫。"
+
+msgid "Whether a thumbnail image on a host other than the one of its document is fetched. When true, it is fetched over http or https without the request headers, authentication and cookies of the crawl configuration. This lets Fess request any http or https address that a crawled page names, including ones that only the server can reach."
+msgstr "是否获取与其文档位于不同主机上的缩略图图片。为 true 时，通过 http 或 https 获取，且不带抓取配置中的请求头、认证和 Cookie。这使 Fess 可以请求被抓取页面指定的任意 http 或 https 地址，包括只有服务器才能访问的地址。"
 
 msgid "Interval for system monitor in thumbnail processing."
 msgstr "缩略图处理中系统监控的间隔。"

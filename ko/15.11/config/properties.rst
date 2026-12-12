@@ -396,6 +396,47 @@ one, fill in ``properties.po`` beside this file.
   * - rate.limit.cleanup.interval
     - 메모리 누수를 방지하기 위한 클린업 작업 간의 요청 수.
     - ``1000``
+
+봇 챌린지
+---------
+
+.. list-table::
+  :header-rows: 1
+
+  * - Name
+    - Description
+    - Default
+  * - bot.challenge.enabled
+    - 봇 챌린지(검색 요청 전에 수행하는 작업 증명 확인)를 활성화할지 여부. 실험적 기능입니다.
+    - ``false``
+  * - bot.challenge.secret
+    - 통과 쿠키와 챌린지에 서명하는 데 사용하는 비밀 값. 비어 있으면 프로세스마다 임의의 값이 생성되므로 클러스터의 모든 노드에 같은 값을 설정하십시오.
+    - (empty)
+  * - bot.challenge.ttl.seconds
+    - 챌린지를 푼 뒤 발급하는 통과 쿠키의 유효 기간(초).
+    - ``1800``
+  * - bot.challenge.pow.difficulty.bits
+    - 작업 증명 해시에 필요한 선행 0 비트 수. 1비트가 늘 때마다 평균 연산량이 두 배가 됩니다. 0 이면 작업 증명을 하지 않고 브라우저가 알려 주는 내용만 확인합니다.
+    - ``16``
+  * - bot.challenge.paths
+    - 통과 쿠키가 필요한 경로 접두사(컨텍스트 경로 제외, 쉼표로 구분).
+    - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
+  * - bot.challenge.exempt.ips
+    - 챌린지를 건너뛰는 클라이언트 IP 의 쉼표 구분 목록(모니터링 등). 기본값은 비어 있습니다. X-Forwarded-For 를 보내지 않는 리버스 프록시 뒤에서는 모든 클라이언트가 프록시 주소로 보입니다.
+    - (empty)
+  * - bot.challenge.exempt.user.agents
+    - 챌린지를 건너뛰는 User-Agent 부분 문자열(대소문자 구분 없음)의 쉼표 구분 목록. User-Agent 는 위조할 수 있습니다.
+    - ``Googlebot,bingbot``
+
+HTTP
+----
+
+.. list-table::
+  :header-rows: 1
+
+  * - Name
+    - Description
+    - Default
   * - virtual.host.headers
     - 가상 호스트: Host:fess.codelibs.org=fess
     - (empty)
@@ -1881,6 +1922,9 @@ one, fill in ``properties.po`` beside this file.
   * - thumbnail.crawler.enabled
     - 썸네일 크롤러 활성화 여부.
     - ``true``
+  * - thumbnail.fetch.other.host.enabled
+    - 문서와 다른 호스트에 있는 썸네일 이미지를 가져올지 여부. true 이면 크롤 설정의 요청 헤더, 인증, 쿠키 없이 http 또는 https 로 가져옵니다. 이렇게 하면 크롤한 페이지가 지정하는 임의의 http·https 주소(서버에서만 접근할 수 있는 주소 포함)로 Fess 가 요청할 수 있게 됩니다.
+    - ``false``
   * - thumbnail.system.monitor.interval
     - 썸네일 처리의 시스템 모니터링 간격.
     - ``60``

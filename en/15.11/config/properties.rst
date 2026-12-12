@@ -396,6 +396,47 @@ Rate Limiting
   * - rate.limit.cleanup.interval
     - Number of requests between cleanup operations to prevent memory leaks.
     - ``1000``
+
+Bot Challenge
+-------------
+
+.. list-table::
+  :header-rows: 1
+
+  * - Name
+    - Description
+    - Default
+  * - bot.challenge.enabled
+    - Whether the bot challenge (a proof-of-work check before search requests) is enabled. Experimental.
+    - ``false``
+  * - bot.challenge.secret
+    - Secret used to sign the pass cookie and the challenge. When empty, a random one is generated per process, so set the same value on every node of a cluster.
+    - (empty)
+  * - bot.challenge.ttl.seconds
+    - Validity period (seconds) of the pass cookie issued after a challenge is solved.
+    - ``1800``
+  * - bot.challenge.pow.difficulty.bits
+    - Number of leading zero bits the proof-of-work hash must have. Each additional bit doubles the average work. 0 disables the proof-of-work and checks only what the browser reports.
+    - ``16``
+  * - bot.challenge.paths
+    - Comma-separated path prefixes (without the context path) that require the pass cookie.
+    - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
+  * - bot.challenge.exempt.ips
+    - Comma-separated list of client IPs that skip the challenge (e.g., monitoring). Empty by default: behind a reverse proxy that does not send X-Forwarded-For, every client appears as the proxy's address.
+    - (empty)
+  * - bot.challenge.exempt.user.agents
+    - Comma-separated list of case-insensitive User-Agent substrings that skip the challenge. The User-Agent can be forged.
+    - ``Googlebot,bingbot``
+
+HTTP
+----
+
+.. list-table::
+  :header-rows: 1
+
+  * - Name
+    - Description
+    - Default
   * - virtual.host.headers
     - Virtual Host: Host:fess.codelibs.org=fess
     - (empty)
@@ -1881,6 +1922,9 @@ Web
   * - thumbnail.crawler.enabled
     - Whether the thumbnail crawler is enabled.
     - ``true``
+  * - thumbnail.fetch.other.host.enabled
+    - Whether a thumbnail image on a host other than the one of its document is fetched. When true, it is fetched over http or https without the request headers, authentication and cookies of the crawl configuration. This lets Fess request any http or https address that a crawled page names, including ones that only the server can reach.
+    - ``false``
   * - thumbnail.system.monitor.interval
     - Interval for system monitor in thumbnail processing.
     - ``60``

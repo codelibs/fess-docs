@@ -396,6 +396,47 @@ Rate-Limiting
   * - rate.limit.cleanup.interval
     - Anzahl der Anfragen zwischen Bereinigungsvorgängen zur Vermeidung von Speicherlecks.
     - ``1000``
+
+Bot-Challenge
+-------------
+
+.. list-table::
+  :header-rows: 1
+
+  * - Name
+    - Description
+    - Default
+  * - bot.challenge.enabled
+    - Ob die Bot-Challenge (eine Proof-of-Work-Prüfung vor Suchanfragen) aktiviert ist. Experimentell.
+    - ``false``
+  * - bot.challenge.secret
+    - Geheimnis zum Signieren des Pass-Cookies und der Challenge. Ist es leer, wird je Prozess ein zufälliges erzeugt; setzen Sie daher auf allen Knoten eines Clusters denselben Wert.
+    - (empty)
+  * - bot.challenge.ttl.seconds
+    - Gültigkeitsdauer (Sekunden) des Pass-Cookies, das nach dem Lösen einer Challenge ausgestellt wird.
+    - ``1800``
+  * - bot.challenge.pow.difficulty.bits
+    - Anzahl der führenden Null-Bits, die der Proof-of-Work-Hash haben muss. Jedes weitere Bit verdoppelt den durchschnittlichen Aufwand. 0 deaktiviert den Proof-of-Work und prüft nur, was der Browser meldet.
+    - ``16``
+  * - bot.challenge.paths
+    - Durch Kommas getrennte Pfadpräfixe (ohne Kontextpfad), die das Pass-Cookie erfordern.
+    - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
+  * - bot.challenge.exempt.ips
+    - Durch Kommas getrennte Liste von Client-IPs, die die Challenge überspringen (z. B. Monitoring). Standardmäßig leer: Hinter einem Reverse-Proxy, der kein X-Forwarded-For sendet, erscheint jeder Client mit der Adresse des Proxys.
+    - (empty)
+  * - bot.challenge.exempt.user.agents
+    - Durch Kommas getrennte Liste von User-Agent-Teilzeichenfolgen (Groß-/Kleinschreibung wird ignoriert), die die Challenge überspringen. Der User-Agent kann gefälscht werden.
+    - ``Googlebot,bingbot``
+
+HTTP
+----
+
+.. list-table::
+  :header-rows: 1
+
+  * - Name
+    - Description
+    - Default
   * - virtual.host.headers
     - Virtueller Host: Host:fess.codelibs.org=fess
     - (empty)
@@ -1881,6 +1922,9 @@ Web
   * - thumbnail.crawler.enabled
     - Gibt an, ob der Thumbnail-Crawler aktiviert ist.
     - ``true``
+  * - thumbnail.fetch.other.host.enabled
+    - Ob ein Vorschaubild auf einem anderen Host als dem seines Dokuments abgerufen wird. Bei true wird es über http oder https ohne die Anfrage-Header, die Authentifizierung und die Cookies der Crawl-Konfiguration abgerufen. Damit kann Fess jede http- oder https-Adresse anfragen, die eine gecrawlte Seite nennt, auch solche, die nur der Server erreichen kann.
+    - ``false``
   * - thumbnail.system.monitor.interval
     - Intervall für die Systemüberwachung bei der Thumbnail-Verarbeitung.
     - ``60``
