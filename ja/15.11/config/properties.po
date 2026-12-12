@@ -246,6 +246,33 @@ msgstr "信頼するプロキシIPのカンマ区切りリスト。これらのI
 msgid "Number of requests between cleanup operations to prevent memory leaks."
 msgstr "メモリリークを防ぐための、クリーンアップ操作の間のリクエスト数。"
 
+msgid "Bot Challenge"
+msgstr "ボットチャレンジ"
+
+msgid "Whether the bot challenge (a proof-of-work check before search requests) is enabled. Experimental."
+msgstr "ボットチャレンジ（検索リクエストの前に行うproof-of-workの確認）を有効にするかどうか。Experimental機能です。"
+
+msgid "Secret used to sign the pass cookie and the challenge. When empty, a random one is generated per process, so set the same value on every node of a cluster."
+msgstr "通行証Cookieとチャレンジの署名に使うシークレット。空の場合はプロセスごとにランダムな値が生成されるため、クラスタのすべてのノードに同じ値を設定してください。"
+
+msgid "Validity period (seconds) of the pass cookie issued after a challenge is solved."
+msgstr "チャレンジを解いた後に発行する通行証Cookieの有効期間（秒）。"
+
+msgid "Number of leading zero bits the proof-of-work hash must have. Each additional bit doubles the average work. 0 disables the proof-of-work and checks only what the browser reports."
+msgstr "proof-of-workのハッシュに必要な先頭のゼロビット数。1ビット増やすごとに平均の計算量は2倍になります。0の場合はproof-of-workを行わず、ブラウザの申告内容だけを確認します。"
+
+msgid "Comma-separated path prefixes (without the context path) that require the pass cookie."
+msgstr "通行証Cookieを必要とするパスの接頭辞（コンテキストパスを除く、カンマ区切り）。"
+
+msgid "Comma-separated list of client IPs that skip the challenge (e.g., monitoring). Empty by default: behind a reverse proxy that does not send X-Forwarded-For, every client appears as the proxy's address."
+msgstr "チャレンジを免除するクライアントIPのカンマ区切りリスト（監視など）。既定は空です。X-Forwarded-Forを送らないリバースプロキシの背後では、すべてのクライアントがプロキシのアドレスに見えます。"
+
+msgid "Comma-separated list of case-insensitive User-Agent substrings that skip the challenge. The User-Agent can be forged."
+msgstr "チャレンジを免除するUser-Agentの部分文字列（大文字小文字を区別しない）のカンマ区切りリスト。User-Agentは偽装できます。"
+
+msgid "HTTP"
+msgstr "HTTP"
+
 msgid "Virtual Host: Host:fess.codelibs.org=fess"
 msgstr "仮想ホスト: Host:fess.codelibs.org=fess"
 
@@ -1529,6 +1556,9 @@ msgstr "サムネイルジェネレーターの対象（例: all）。"
 
 msgid "Whether the thumbnail crawler is enabled."
 msgstr "サムネイルクローラーが有効かどうか。"
+
+msgid "Whether a thumbnail image on a host other than the one of its document is fetched. When true, it is fetched over http or https without the request headers, authentication and cookies of the crawl configuration. This lets Fess request any http or https address that a crawled page names, including ones that only the server can reach."
+msgstr "ドキュメントと異なるホストにあるサムネイル画像を取得するかどうか。trueの場合、クロール設定のリクエストヘッダー、認証、Cookieを付けずにhttpまたはhttpsで取得します。クロールしたページが指定する任意のhttp・httpsアドレス（サーバーからしか到達できないものを含む）へFessがリクエストできるようになります。"
 
 msgid "Interval for system monitor in thumbnail processing."
 msgstr "サムネイル処理におけるシステム監視の間隔。"

@@ -246,6 +246,33 @@ msgstr "Liste séparée par des virgules des IP de proxy de confiance. Ne faire 
 msgid "Number of requests between cleanup operations to prevent memory leaks."
 msgstr "Nombre de requêtes entre les opérations de nettoyage pour éviter les fuites de mémoire."
 
+msgid "Bot Challenge"
+msgstr "Défi anti-bot"
+
+msgid "Whether the bot challenge (a proof-of-work check before search requests) is enabled. Experimental."
+msgstr "Indique si le défi anti-bot (une vérification par proof-of-work avant les requêtes de recherche) est activé. Expérimental."
+
+msgid "Secret used to sign the pass cookie and the challenge. When empty, a random one is generated per process, so set the same value on every node of a cluster."
+msgstr "Secret utilisé pour signer le Cookie de pass et le défi. S'il est vide, un secret aléatoire est généré par processus ; définissez donc la même valeur sur tous les nœuds d'un cluster."
+
+msgid "Validity period (seconds) of the pass cookie issued after a challenge is solved."
+msgstr "Durée de validité (secondes) du Cookie de pass délivré après la résolution d'un défi."
+
+msgid "Number of leading zero bits the proof-of-work hash must have. Each additional bit doubles the average work. 0 disables the proof-of-work and checks only what the browser reports."
+msgstr "Nombre de bits à zéro en tête que doit avoir le hachage de la proof-of-work. Chaque bit supplémentaire double le travail moyen. 0 désactive la proof-of-work et ne vérifie que ce que le navigateur déclare."
+
+msgid "Comma-separated path prefixes (without the context path) that require the pass cookie."
+msgstr "Préfixes de chemin séparés par des virgules (sans le chemin de contexte) qui exigent le Cookie de pass."
+
+msgid "Comma-separated list of client IPs that skip the challenge (e.g., monitoring). Empty by default: behind a reverse proxy that does not send X-Forwarded-For, every client appears as the proxy's address."
+msgstr "Liste d'adresses IP de clients, séparées par des virgules, qui sont dispensées du défi (par exemple la supervision). Vide par défaut : derrière un proxy inverse qui n'envoie pas X-Forwarded-For, tous les clients apparaissent avec l'adresse du proxy."
+
+msgid "Comma-separated list of case-insensitive User-Agent substrings that skip the challenge. The User-Agent can be forged."
+msgstr "Liste de sous-chaînes de User-Agent (insensibles à la casse), séparées par des virgules, dispensées du défi. Le User-Agent peut être falsifié."
+
+msgid "HTTP"
+msgstr "HTTP"
+
 msgid "Virtual Host: Host:fess.codelibs.org=fess"
 msgstr "Hôte virtuel : Host:fess.codelibs.org=fess"
 
@@ -1529,6 +1556,9 @@ msgstr "Cibles du générateur de vignettes (par exemple, all)."
 
 msgid "Whether the thumbnail crawler is enabled."
 msgstr "Indique si le crawler de vignettes est activé."
+
+msgid "Whether a thumbnail image on a host other than the one of its document is fetched. When true, it is fetched over http or https without the request headers, authentication and cookies of the crawl configuration. This lets Fess request any http or https address that a crawled page names, including ones that only the server can reach."
+msgstr "Indique si une image miniature située sur un autre hôte que celui de son document est récupérée. Si true, elle est récupérée en http ou https sans les en-têtes de requête, l'authentification ni les cookies de la configuration de crawl. Fess peut ainsi interroger toute adresse http ou https nommée par une page crawlée, y compris celles que seul le serveur peut atteindre."
 
 msgid "Interval for system monitor in thumbnail processing."
 msgstr "Intervalle du moniteur système dans le traitement des vignettes."
