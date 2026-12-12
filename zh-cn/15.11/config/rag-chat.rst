@@ -619,7 +619,7 @@ AI 摘要的设置
      - 每条命中结果中传递给 LLM 的最大字符数。
      - ``1500``
    * - ``rag.summary.circuit.breaker.seconds``
-     - LLM 返回 ``rate_limit`` 、 ``service_unavailable`` 或 ``auth_error`` 之后，不调用 LLM 的秒数。在此期间，对未命中缓存的请求立即返回 ``error`` 事件。设置为 ``0`` 以下的值将禁用熔断器。
+     - LLM 返回 ``rate_limit`` 、 ``service_unavailable`` 、 ``auth_error`` 或 ``model_not_found`` 之后，或在回答文本到达之前出现 ``connection_error`` 或 ``timeout`` 之后，不调用 LLM 的秒数。在此期间，对未命中缓存的请求立即返回 ``error`` 事件。设置为 ``0`` 以下的值将禁用熔断器。
      - ``60``
    * - ``rag.summary.cache.max.entries``
      - 每个 |Fess| 节点缓存的摘要的最大数量。超过时从最久未使用的开始删除。设置为 ``0`` 以下的值将禁用缓存。

@@ -2435,7 +2435,7 @@ one, fill in ``properties.po`` beside this file.
     - AI 요약을 위해 LLM 에 전달하는 각 히트의 최대 문자 수.
     - ``1500``
   * - rag.summary.circuit.breaker.seconds
-    - LLM 이 rate_limit, service_unavailable, auth_error 중 하나를 반환한 뒤 AI 요약이 LLM 을 호출하지 않는 초 수(0 이하이면 비활성).
+    - LLM 이 속도 제한에 걸렸거나, 사용할 수 없거나, 접속할 수 없거나, 모델이 없었던 뒤 AI 요약이 LLM 을 호출하지 않는 초 수(0 이하이면 비활성).
     - ``60``
   * - rag.summary.cache.max.entries
     - 캐시하는 AI 요약의 최대 건수. 초과하면 가장 오래 사용되지 않은 것부터 삭제됩니다(0 이하이면 캐시를 비활성화).

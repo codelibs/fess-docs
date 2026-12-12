@@ -239,7 +239,11 @@ Codes de statut HTTP
    * - 429
      - Limite de débit dépassée.
    * - 500
-     - Erreur interne du serveur.
+     - Erreur interne du serveur. En cas d'échec du LLM, ``error.details.error_code`` vaut ``context_length_exceeded``, ``invalid_response`` ou ``unknown``.
+   * - 503
+     - Le LLM n'est pas disponible (``service_unavailable``). ``error.details.error_code`` vaut ``rate_limit``, ``service_unavailable``, ``connection_error``, ``timeout``, ``auth_error`` ou ``model_not_found``.
+
+Lorsque le LLM échoue, ``error.details.error_code`` contient le code d'erreur du LLM, le même que celui de l'événement ``error`` de ``POST /chat/stream``. Une limite de débit du LLM donne 503, et non 429, et ces réponses 503 n'ont pas d'en-tête ``Retry-After``. Une réponse 500 qui n'est pas due au LLM n'a pas de ``details``. ``message`` ne contient jamais le texte de l'erreur.
 
 Exemple cURL
 ------------

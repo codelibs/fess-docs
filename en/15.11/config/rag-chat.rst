@@ -619,7 +619,7 @@ The following settings are configured in ``fess_config.properties``.
      - Maximum number of characters of each hit that are given to the LLM.
      - ``1500``
    * - ``rag.summary.circuit.breaker.seconds``
-     - Seconds for which the LLM is not called after it answered ``rate_limit``, ``service_unavailable`` or ``auth_error``. In that time a request that misses the cache gets an ``error`` event at once. ``0`` or less disables the circuit breaker.
+     - Seconds for which the LLM is not called after it answered ``rate_limit``, ``service_unavailable``, ``auth_error`` or ``model_not_found``, or after ``connection_error`` or ``timeout`` before any answer text arrived. In that time a request that misses the cache gets an ``error`` event at once. ``0`` or less disables the circuit breaker.
      - ``60``
    * - ``rag.summary.cache.max.entries``
      - Maximum number of cached summaries per |Fess| node. The least recently used entries are evicted above it. ``0`` or less disables the cache.

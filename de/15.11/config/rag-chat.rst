@@ -615,7 +615,7 @@ Die folgenden Einstellungen werden in ``fess_config.properties`` vorgenommen.
      - Maximale Anzahl Zeichen jedes Treffers, die an das LLM übergeben werden.
      - ``1500``
    * - ``rag.summary.circuit.breaker.seconds``
-     - Sekunden, für die das LLM nicht aufgerufen wird, nachdem es mit ``rate_limit``, ``service_unavailable`` oder ``auth_error`` geantwortet hat. In dieser Zeit erhält eine Anfrage, die nicht im Cache ist, sofort das Ereignis ``error``. Bei ``0`` oder kleiner ist der Circuit Breaker deaktiviert.
+     - Sekunden, für die das LLM nicht aufgerufen wird, nachdem es mit ``rate_limit``, ``service_unavailable``, ``auth_error`` oder ``model_not_found`` geantwortet hat oder nachdem ``connection_error`` oder ``timeout`` auftrat, bevor Text der Antwort angekommen war. In dieser Zeit erhält eine Anfrage, die nicht im Cache ist, sofort das Ereignis ``error``. Bei ``0`` oder kleiner ist der Circuit Breaker deaktiviert.
      - ``60``
    * - ``rag.summary.cache.max.entries``
      - Maximale Anzahl zwischengespeicherter Zusammenfassungen pro |Fess|-Knoten. Darüber hinaus werden die am längsten nicht verwendeten Einträge entfernt. Bei ``0`` oder kleiner ist der Cache deaktiviert.

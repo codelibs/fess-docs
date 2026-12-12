@@ -239,7 +239,11 @@ Códigos de estado HTTP
    * - 429
      - Se superó el límite de velocidad.
    * - 500
-     - Error interno del servidor.
+     - Error interno del servidor. Si falló el LLM, ``error.details.error_code`` es ``context_length_exceeded``, ``invalid_response`` o ``unknown``.
+   * - 503
+     - El LLM no está disponible (``service_unavailable``). ``error.details.error_code`` es ``rate_limit``, ``service_unavailable``, ``connection_error``, ``timeout``, ``auth_error`` o ``model_not_found``.
+
+Cuando el LLM falla, ``error.details.error_code`` contiene el código de error del LLM, el mismo que el del evento ``error`` de ``POST /chat/stream``. Un límite de velocidad del LLM se responde con 503, no con 429, y estas respuestas 503 no llevan la cabecera ``Retry-After``. Una respuesta 500 que no se debe al LLM no tiene ``details``. ``message`` nunca incluye el texto del fallo.
 
 Ejemplo de cURL
 ---------------

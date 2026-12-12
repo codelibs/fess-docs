@@ -2079,8 +2079,8 @@ msgstr "Anzahl der obersten Suchtreffer, aus denen die KI-Zusammenfassung geschr
 msgid "Maximum number of characters of each hit that is given to the LLM for the AI summary."
 msgstr "Maximale Anzahl Zeichen jedes Treffers, die für die KI-Zusammenfassung an das LLM übergeben werden."
 
-msgid "Seconds the AI summary skips the LLM after the LLM answered with rate_limit, service_unavailable or auth_error (0 or less disables)."
-msgstr "Sekunden, für die die KI-Zusammenfassung das LLM nicht aufruft, nachdem es mit rate_limit, service_unavailable oder auth_error geantwortet hat (0 oder kleiner deaktiviert)."
+msgid "Seconds the AI summary skips the LLM after it was rate limited, unavailable, unreachable or without the model (0 or less disables)."
+msgstr "Sekunden, für die die KI-Zusammenfassung das LLM nicht aufruft, nachdem es ein Rate-Limit gemeldet hatte, nicht verfügbar oder nicht erreichbar war oder das Modell nicht hatte (0 oder kleiner deaktiviert)."
 
 msgid "Maximum cached AI summaries; least recently used are evicted above it (0 or less disables the cache)."
 msgstr "Maximale Anzahl zwischengespeicherter KI-Zusammenfassungen; darüber hinaus werden die am längsten nicht verwendeten entfernt (0 oder kleiner deaktiviert den Cache)."

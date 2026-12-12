@@ -2079,8 +2079,8 @@ msgstr "AI要約を書く元になる（[1]、[2]、... として引用する）
 msgid "Maximum number of characters of each hit that is given to the LLM for the AI summary."
 msgstr "AI要約のためにLLMに渡す、各ヒットの最大文字数。"
 
-msgid "Seconds the AI summary skips the LLM after the LLM answered with rate_limit, service_unavailable or auth_error (0 or less disables)."
-msgstr "LLMが rate_limit、service_unavailable、auth_error のいずれかを返したあと、AI要約がLLMを呼び出さない秒数（0以下の場合は無効）。"
+msgid "Seconds the AI summary skips the LLM after it was rate limited, unavailable, unreachable or without the model (0 or less disables)."
+msgstr "LLMがレート制限中、利用不可、接続不可、またはモデルがない状態だったあと、AI要約がLLMを呼び出さない秒数（0以下の場合は無効）。"
 
 msgid "Maximum cached AI summaries; least recently used are evicted above it (0 or less disables the cache)."
 msgstr "キャッシュするAI要約の最大件数。超えると、最も長く使われていないものから削除されます（0以下の場合はキャッシュを無効にします）。"

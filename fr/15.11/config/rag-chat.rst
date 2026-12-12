@@ -618,7 +618,7 @@ Les paramètres suivants se configurent dans ``fess_config.properties``.
      - Nombre maximal de caractères de chaque résultat transmis au LLM.
      - ``1500``
    * - ``rag.summary.circuit.breaker.seconds``
-     - Nombre de secondes pendant lesquelles le LLM n'est pas appelé après qu'il a répondu ``rate_limit``, ``service_unavailable`` ou ``auth_error``. Pendant ce temps, une requête absente du cache reçoit aussitôt un événement ``error``. Une valeur de ``0`` ou inférieure désactive le disjoncteur (circuit breaker).
+     - Nombre de secondes pendant lesquelles le LLM n'est pas appelé après qu'il a répondu ``rate_limit``, ``service_unavailable``, ``auth_error`` ou ``model_not_found``, ou après un ``connection_error`` ou un ``timeout`` survenu avant l'arrivée du texte de la réponse. Pendant ce temps, une requête absente du cache reçoit aussitôt un événement ``error``. Une valeur de ``0`` ou inférieure désactive le disjoncteur (circuit breaker).
      - ``60``
    * - ``rag.summary.cache.max.entries``
      - Nombre maximal de résumés en cache par nœud |Fess|. Au-delà, les moins récemment utilisés sont évincés. Une valeur de ``0`` ou inférieure désactive le cache.

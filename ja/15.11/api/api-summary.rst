@@ -223,7 +223,7 @@ SSEストリームの例:
 - LLM の呼び出しは 1 回で、LLM プラグインの ``summary`` プロンプトタイプのパラメーター（ ``rag.llm.<provider>.summary.*`` ）を使い、生成するトークンは最大でも ``rag.summary.max.tokens`` （既定 ``2048`` ）までです。 :ref:`rag-summary` を参照してください。
 - 出典のタイトル、URL、テキストは LLM プロバイダーに送られます。クラウドのプロバイダーを使う場合、これらは環境の外に出ます。AI検索モードと同じです。
 - 完成した要約と ``no_answer`` の結果は、 ``rag.summary.cache.ttl.seconds`` （既定 3600 秒）の間、最大 ``rag.summary.cache.max.entries`` 件（既定 ``1000`` ）までメモリにキャッシュされます。キーは、クエリ、絞り込み、言語、仮想ホスト、呼び出し元のロール、出典のドキュメント ID です。あるロールが見られるドキュメントから書かれた要約が、別のロールの呼び出し元に返ることはありません。キャッシュは |Fess| のノードごとに持ち、再起動すると失われます。エラーはキャッシュされません。
-- LLM が ``rate_limit`` 、 ``service_unavailable`` 、 ``auth_error`` のいずれかを返すと、 ``rag.summary.circuit.breaker.seconds`` （既定 60 秒）の間は LLM を呼び出さず、キャッシュにないリクエストには同じエラーコードの ``error`` をすぐに返します。
+- LLM が ``rate_limit`` 、 ``service_unavailable`` 、 ``auth_error`` 、 ``model_not_found`` のいずれかを返した場合、または回答のテキストが届く前に ``connection_error`` か ``timeout`` になった場合は、 ``rag.summary.circuit.breaker.seconds`` （既定 60 秒）の間は LLM を呼び出さず、キャッシュにないリクエストには同じエラーコードの ``error`` をすぐに返します。回答の途中で接続が切れたりタイムアウトしたりした場合と、 ``context_length_exceeded`` 、 ``invalid_response`` 、 ``unknown`` では、サーキットブレーカーは開きません。
 
 ログ
 ----

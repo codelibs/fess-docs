@@ -223,7 +223,7 @@ How the Summary Is Written
 - One LLM call is made with the parameters of the ``summary`` prompt type of the LLM plugin (``rag.llm.<provider>.summary.*``), and no more than ``rag.summary.max.tokens`` tokens (default ``2048``) are generated. See :ref:`rag-summary`.
 - The titles, URLs and text of the sources are sent to the LLM provider. If a cloud provider is used, they leave your environment, as they do in the AI search mode.
 - A completed summary and a ``no_answer`` result are cached in memory for ``rag.summary.cache.ttl.seconds`` (default 3600 seconds), up to ``rag.summary.cache.max.entries`` entries (default ``1000``). The key is the query, the filters, the languages, the virtual host, the roles of the caller and the IDs of the source documents, so a summary written from documents that one role may see is never served to a caller with other roles. The cache is held by each |Fess| node and is lost when it restarts. An error is never cached.
-- When the LLM answers ``rate_limit``, ``service_unavailable`` or ``auth_error``, the LLM is not called for ``rag.summary.circuit.breaker.seconds`` (default 60 seconds), and requests that miss the cache get ``error`` with the same error code at once.
+- When the LLM answers ``rate_limit``, ``service_unavailable``, ``auth_error`` or ``model_not_found``, or ``connection_error`` or ``timeout`` before any answer text has arrived, the LLM is not called for ``rag.summary.circuit.breaker.seconds`` (default 60 seconds), and requests that miss the cache get ``error`` with the same error code at once. A connection that breaks or times out in the middle of an answer does not open the circuit breaker, nor do ``context_length_exceeded``, ``invalid_response`` and ``unknown``.
 
 Logging
 -------

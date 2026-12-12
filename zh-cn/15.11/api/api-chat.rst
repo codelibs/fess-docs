@@ -239,7 +239,11 @@ HTTP 状态码
    * - 429
      - 超过速率限制。
    * - 500
-     - 服务器内部错误。
+     - 服务器内部错误。LLM 失败时，\ ``error.details.error_code`` 为 ``context_length_exceeded``\ 、\ ``invalid_response`` 或 ``unknown``\ 。
+   * - 503
+     - LLM 不可用（``service_unavailable``\ ）。\ ``error.details.error_code`` 为 ``rate_limit``\ 、\ ``service_unavailable``\ 、\ ``connection_error``\ 、\ ``timeout``\ 、\ ``auth_error`` 或 ``model_not_found``\ 。
+
+LLM 失败时，\ ``error.details.error_code`` 中是 LLM 的错误码，与 ``POST /chat/stream`` 的 ``error`` 事件中的错误码相同。LLM 的速率限制返回 503 而不是 429，这些 503 响应不带 ``Retry-After`` 头。并非由 LLM 引起的 500 没有 ``details``\ 。\ ``message`` 中从不包含失败的具体内容。
 
 cURL 示例
 ---------

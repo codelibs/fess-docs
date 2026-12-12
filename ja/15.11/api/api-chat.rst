@@ -239,7 +239,11 @@ HTTPステータスコード
    * - 429
      - レート制限を超えました。
    * - 500
-     - サーバー内部エラー。
+     - サーバー内部エラー。LLM の失敗の場合、 ``error.details.error_code`` は ``context_length_exceeded`` 、 ``invalid_response`` 、 ``unknown`` のいずれかです。
+   * - 503
+     - LLM を利用できません（ ``service_unavailable`` ）。 ``error.details.error_code`` は ``rate_limit`` 、 ``service_unavailable`` 、 ``connection_error`` 、 ``timeout`` 、 ``auth_error`` 、 ``model_not_found`` のいずれかです。
+
+LLM が失敗した場合、 ``error.details.error_code`` には LLM のエラーコードが入ります。 ``POST /chat/stream`` の ``error`` イベントと同じコードです。LLM のレート制限は 429 ではなく 503 になります。これらの 503 の応答には ``Retry-After`` ヘッダーがありません。LLM が原因でない 500 には ``details`` がありません。 ``message`` に失敗の内容が含まれることはありません。
 
 cURL の例
 ---------
