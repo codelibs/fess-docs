@@ -2435,7 +2435,7 @@ Web
     - Número máximo de caracteres de cada resultado que se entregan al LLM para el resumen con IA.
     - ``1500``
   * - rag.summary.circuit.breaker.seconds
-    - Segundos durante los cuales el resumen con IA no llama al LLM después de que este haya limitado la tasa de solicitudes, no estuviera disponible, no se pudiera alcanzar o no tuviera el modelo (0 o menos lo deshabilita).
+    - Segundos durante los cuales el resumen con IA no llama al LLM después de que este haya limitado la tasa de solicitudes, no estuviera disponible, rechazara las credenciales, no se pudiera alcanzar o no tuviera el modelo (0 o menos lo deshabilita).
     - ``60``
   * - rag.summary.cache.max.entries
     - Número máximo de resúmenes con IA en caché; por encima de este valor se eliminan los menos usados recientemente (0 o menos deshabilita la caché).
