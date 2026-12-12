@@ -250,19 +250,19 @@ msgid "Bot Challenge"
 msgstr "Desafío para bots"
 
 msgid "Whether the bot challenge (a proof-of-work check before search requests) is enabled. Experimental."
-msgstr "Si el desafío para bots (una comprobación de prueba de trabajo antes de las solicitudes de búsqueda) está habilitado. Experimental."
+msgstr "Si el desafío para bots (una comprobación de proof-of-work antes de las solicitudes de búsqueda) está habilitado. Experimental."
 
 msgid "Secret used to sign the pass cookie and the challenge. When empty, a random one is generated per process, so set the same value on every node of a cluster."
-msgstr "Secreto usado para firmar la cookie de pase y el desafío. Si está vacío, se genera uno aleatorio por proceso, así que establezca el mismo valor en todos los nodos de un clúster."
+msgstr "Secreto usado para firmar la Cookie de pase y el desafío. Si está vacío, se genera uno aleatorio por proceso, así que establezca el mismo valor en todos los nodos de un clúster."
 
 msgid "Validity period (seconds) of the pass cookie issued after a challenge is solved."
-msgstr "Período de validez (segundos) de la cookie de pase que se emite tras resolver un desafío."
+msgstr "Período de validez (segundos) de la Cookie de pase que se emite tras resolver un desafío."
 
 msgid "Number of leading zero bits the proof-of-work hash must have. Each additional bit doubles the average work. 0 disables the proof-of-work and checks only what the browser reports."
-msgstr "Número de bits cero iniciales que debe tener el hash de la prueba de trabajo. Cada bit adicional duplica el trabajo medio. 0 deshabilita la prueba de trabajo y comprueba solo lo que informa el navegador."
+msgstr "Número de bits cero iniciales que debe tener el hash de la proof-of-work. Cada bit adicional duplica el trabajo medio. 0 deshabilita la proof-of-work y comprueba solo lo que informa el navegador."
 
 msgid "Comma-separated path prefixes (without the context path) that require the pass cookie."
-msgstr "Prefijos de ruta separados por comas (sin la ruta de contexto) que requieren la cookie de pase."
+msgstr "Prefijos de ruta separados por comas (sin la ruta de contexto) que requieren la Cookie de pase."
 
 msgid "Comma-separated list of client IPs that skip the challenge (e.g., monitoring). Empty by default: behind a reverse proxy that does not send X-Forwarded-For, every client appears as the proxy's address."
 msgstr "Lista separada por comas de IP de cliente que omiten el desafío (p. ej., monitorización). Vacía de forma predeterminada: detrás de un proxy inverso que no envíe X-Forwarded-For, todos los clientes aparecen con la dirección del proxy."

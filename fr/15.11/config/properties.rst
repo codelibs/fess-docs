@@ -407,19 +407,19 @@ Défi anti-bot
     - Description
     - Default
   * - bot.challenge.enabled
-    - Indique si le défi anti-bot (une vérification par preuve de travail avant les requêtes de recherche) est activé. Expérimental.
+    - Indique si le défi anti-bot (une vérification par proof-of-work avant les requêtes de recherche) est activé. Expérimental.
     - ``false``
   * - bot.challenge.secret
-    - Secret utilisé pour signer le cookie de passage et le défi. S'il est vide, un secret aléatoire est généré par processus ; définissez donc la même valeur sur tous les nœuds d'un cluster.
+    - Secret utilisé pour signer le Cookie de pass et le défi. S'il est vide, un secret aléatoire est généré par processus ; définissez donc la même valeur sur tous les nœuds d'un cluster.
     - (empty)
   * - bot.challenge.ttl.seconds
-    - Durée de validité (secondes) du cookie de passage délivré après la résolution d'un défi.
+    - Durée de validité (secondes) du Cookie de pass délivré après la résolution d'un défi.
     - ``1800``
   * - bot.challenge.pow.difficulty.bits
-    - Nombre de bits à zéro en tête que doit avoir le hachage de la preuve de travail. Chaque bit supplémentaire double le travail moyen. 0 désactive la preuve de travail et ne vérifie que ce que le navigateur déclare.
+    - Nombre de bits à zéro en tête que doit avoir le hachage de la proof-of-work. Chaque bit supplémentaire double le travail moyen. 0 désactive la proof-of-work et ne vérifie que ce que le navigateur déclare.
     - ``16``
   * - bot.challenge.paths
-    - Préfixes de chemin séparés par des virgules (sans le chemin de contexte) qui exigent le cookie de passage.
+    - Préfixes de chemin séparés par des virgules (sans le chemin de contexte) qui exigent le Cookie de pass.
     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
   * - bot.challenge.exempt.ips
     - Liste d'adresses IP de clients, séparées par des virgules, qui sont dispensées du défi (par exemple la supervision). Vide par défaut : derrière un proxy inverse qui n'envoie pas X-Forwarded-For, tous les clients apparaissent avec l'adresse du proxy.
@@ -1923,7 +1923,7 @@ Web
     - Indique si le crawler de vignettes est activé.
     - ``true``
   * - thumbnail.fetch.other.host.enabled
-    - Indique si une image miniature située sur un autre hôte que celui de son document est récupérée. Si true, elle est récupérée en http ou https sans les en-têtes de requête, l'authentification ni les cookies de la configuration de crawl. Fess peut ainsi interroger toute adresse http ou https nommée par une page explorée, y compris celles que seul le serveur peut atteindre.
+    - Indique si une image miniature située sur un autre hôte que celui de son document est récupérée. Si true, elle est récupérée en http ou https sans les en-têtes de requête, l'authentification ni les cookies de la configuration de crawl. Fess peut ainsi interroger toute adresse http ou https nommée par une page crawlée, y compris celles que seul le serveur peut atteindre.
     - ``false``
   * - thumbnail.system.monitor.interval
     - Intervalle du moniteur système dans le traitement des vignettes.

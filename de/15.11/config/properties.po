@@ -250,7 +250,7 @@ msgid "Bot Challenge"
 msgstr "Bot-Challenge"
 
 msgid "Whether the bot challenge (a proof-of-work check before search requests) is enabled. Experimental."
-msgstr "Ob die Bot-Challenge (eine Proof-of-Work-Prüfung vor Suchanfragen) aktiviert ist. Experimentell."
+msgstr "Ob die Bot-Challenge (eine proof-of-work-Prüfung vor Suchanfragen) aktiviert ist. Experimentell."
 
 msgid "Secret used to sign the pass cookie and the challenge. When empty, a random one is generated per process, so set the same value on every node of a cluster."
 msgstr "Geheimnis zum Signieren des Pass-Cookies und der Challenge. Ist es leer, wird je Prozess ein zufälliges erzeugt; setzen Sie daher auf allen Knoten eines Clusters denselben Wert."
@@ -259,7 +259,7 @@ msgid "Validity period (seconds) of the pass cookie issued after a challenge is 
 msgstr "Gültigkeitsdauer (Sekunden) des Pass-Cookies, das nach dem Lösen einer Challenge ausgestellt wird."
 
 msgid "Number of leading zero bits the proof-of-work hash must have. Each additional bit doubles the average work. 0 disables the proof-of-work and checks only what the browser reports."
-msgstr "Anzahl der führenden Null-Bits, die der Proof-of-Work-Hash haben muss. Jedes weitere Bit verdoppelt den durchschnittlichen Aufwand. 0 deaktiviert den Proof-of-Work und prüft nur, was der Browser meldet."
+msgstr "Anzahl der führenden Null-Bits, die der proof-of-work-Hash haben muss. Jedes weitere Bit verdoppelt den durchschnittlichen Aufwand. 0 deaktiviert den proof-of-work und prüft nur, was der Browser meldet."
 
 msgid "Comma-separated path prefixes (without the context path) that require the pass cookie."
 msgstr "Durch Kommas getrennte Pfadpräfixe (ohne Kontextpfad), die das Pass-Cookie erfordern."

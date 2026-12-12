@@ -397,7 +397,7 @@ one, fill in ``properties.po`` beside this file.
     - 为防止内存泄漏而执行清理操作之间的请求数。
     - ``1000``
 
-机器人验证
+机器人挑战
 ----------
 
 .. list-table::
@@ -407,25 +407,25 @@ one, fill in ``properties.po`` beside this file.
     - Description
     - Default
   * - bot.challenge.enabled
-    - 是否启用机器人验证（在搜索请求之前进行的工作量证明检查）。实验性功能。
+    - 是否启用机器人挑战（在搜索请求之前进行的proof-of-work检查）。实验性功能。
     - ``false``
   * - bot.challenge.secret
-    - 用于对通行 Cookie 和验证进行签名的密钥。为空时每个进程会随机生成一个，因此请在集群的所有节点上设置相同的值。
+    - 用于对通行证 Cookie 和挑战进行签名的密钥。为空时每个进程会随机生成一个，因此请在集群的所有节点上设置相同的值。
     - (empty)
   * - bot.challenge.ttl.seconds
-    - 完成验证后签发的通行 Cookie 的有效期（秒）。
+    - 完成挑战后签发的通行证 Cookie 的有效期（秒）。
     - ``1800``
   * - bot.challenge.pow.difficulty.bits
-    - 工作量证明哈希必须具有的前导零比特数。每增加一个比特，平均计算量翻倍。设为 0 时不进行工作量证明，只检查浏览器报告的内容。
+    - proof-of-work哈希必须具有的前导零比特数。每增加一个比特，平均计算量翻倍。设为 0 时不进行proof-of-work，只检查浏览器报告的内容。
     - ``16``
   * - bot.challenge.paths
-    - 需要通行 Cookie 的路径前缀（不含上下文路径），以逗号分隔。
+    - 需要通行证 Cookie 的路径前缀（不含上下文路径），以逗号分隔。
     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
   * - bot.challenge.exempt.ips
-    - 跳过验证的客户端 IP 列表（例如监控），以逗号分隔。默认为空：在不发送 X-Forwarded-For 的反向代理之后，所有客户端都显示为代理的地址。
+    - 跳过挑战的客户端 IP 列表（例如监控），以逗号分隔。默认为空：在不发送 X-Forwarded-For 的反向代理之后，所有客户端都显示为代理的地址。
     - (empty)
   * - bot.challenge.exempt.user.agents
-    - 跳过验证的 User-Agent 子字符串列表（不区分大小写），以逗号分隔。User-Agent 可以被伪造。
+    - 跳过挑战的 User-Agent 子字符串列表（不区分大小写），以逗号分隔。User-Agent 可以被伪造。
     - ``Googlebot,bingbot``
 
 HTTP

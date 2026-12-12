@@ -407,7 +407,7 @@ Bot-Challenge
     - Description
     - Default
   * - bot.challenge.enabled
-    - Ob die Bot-Challenge (eine Proof-of-Work-Prüfung vor Suchanfragen) aktiviert ist. Experimentell.
+    - Ob die Bot-Challenge (eine proof-of-work-Prüfung vor Suchanfragen) aktiviert ist. Experimentell.
     - ``false``
   * - bot.challenge.secret
     - Geheimnis zum Signieren des Pass-Cookies und der Challenge. Ist es leer, wird je Prozess ein zufälliges erzeugt; setzen Sie daher auf allen Knoten eines Clusters denselben Wert.
@@ -416,7 +416,7 @@ Bot-Challenge
     - Gültigkeitsdauer (Sekunden) des Pass-Cookies, das nach dem Lösen einer Challenge ausgestellt wird.
     - ``1800``
   * - bot.challenge.pow.difficulty.bits
-    - Anzahl der führenden Null-Bits, die der Proof-of-Work-Hash haben muss. Jedes weitere Bit verdoppelt den durchschnittlichen Aufwand. 0 deaktiviert den Proof-of-Work und prüft nur, was der Browser meldet.
+    - Anzahl der führenden Null-Bits, die der proof-of-work-Hash haben muss. Jedes weitere Bit verdoppelt den durchschnittlichen Aufwand. 0 deaktiviert den proof-of-work und prüft nur, was der Browser meldet.
     - ``16``
   * - bot.challenge.paths
     - Durch Kommas getrennte Pfadpräfixe (ohne Kontextpfad), die das Pass-Cookie erfordern.

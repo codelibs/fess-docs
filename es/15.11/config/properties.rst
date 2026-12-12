@@ -407,19 +407,19 @@ Desafío para bots
     - Description
     - Default
   * - bot.challenge.enabled
-    - Si el desafío para bots (una comprobación de prueba de trabajo antes de las solicitudes de búsqueda) está habilitado. Experimental.
+    - Si el desafío para bots (una comprobación de proof-of-work antes de las solicitudes de búsqueda) está habilitado. Experimental.
     - ``false``
   * - bot.challenge.secret
-    - Secreto usado para firmar la cookie de pase y el desafío. Si está vacío, se genera uno aleatorio por proceso, así que establezca el mismo valor en todos los nodos de un clúster.
+    - Secreto usado para firmar la Cookie de pase y el desafío. Si está vacío, se genera uno aleatorio por proceso, así que establezca el mismo valor en todos los nodos de un clúster.
     - (empty)
   * - bot.challenge.ttl.seconds
-    - Período de validez (segundos) de la cookie de pase que se emite tras resolver un desafío.
+    - Período de validez (segundos) de la Cookie de pase que se emite tras resolver un desafío.
     - ``1800``
   * - bot.challenge.pow.difficulty.bits
-    - Número de bits cero iniciales que debe tener el hash de la prueba de trabajo. Cada bit adicional duplica el trabajo medio. 0 deshabilita la prueba de trabajo y comprueba solo lo que informa el navegador.
+    - Número de bits cero iniciales que debe tener el hash de la proof-of-work. Cada bit adicional duplica el trabajo medio. 0 deshabilita la proof-of-work y comprueba solo lo que informa el navegador.
     - ``16``
   * - bot.challenge.paths
-    - Prefijos de ruta separados por comas (sin la ruta de contexto) que requieren la cookie de pase.
+    - Prefijos de ruta separados por comas (sin la ruta de contexto) que requieren la Cookie de pase.
     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
   * - bot.challenge.exempt.ips
     - Lista separada por comas de IP de cliente que omiten el desafío (p. ej., monitorización). Vacía de forma predeterminada: detrás de un proxy inverso que no envíe X-Forwarded-For, todos los clientes aparecen con la dirección del proxy.

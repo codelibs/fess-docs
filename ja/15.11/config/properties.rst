@@ -407,25 +407,25 @@ one, fill in ``properties.po`` beside this file.
     - Description
     - Default
   * - bot.challenge.enabled
-    - ボットチャレンジ（検索リクエストの前に行う proof-of-work の確認）を有効にするかどうか。試験的機能です。
+    - ボットチャレンジ（検索リクエストの前に行うproof-of-workの確認）を有効にするかどうか。Experimental機能です。
     - ``false``
   * - bot.challenge.secret
-    - 通過クッキーとチャレンジの署名に使うシークレット。空の場合はプロセスごとにランダムな値が生成されるため、クラスタのすべてのノードに同じ値を設定してください。
+    - 通行証Cookieとチャレンジの署名に使うシークレット。空の場合はプロセスごとにランダムな値が生成されるため、クラスタのすべてのノードに同じ値を設定してください。
     - (empty)
   * - bot.challenge.ttl.seconds
-    - チャレンジを解いた後に発行する通過クッキーの有効期間（秒）。
+    - チャレンジを解いた後に発行する通行証Cookieの有効期間（秒）。
     - ``1800``
   * - bot.challenge.pow.difficulty.bits
-    - proof-of-work のハッシュに必要な先頭のゼロビット数。1 ビット増やすごとに平均の計算量は 2 倍になります。0 の場合は proof-of-work を行わず、ブラウザの申告内容だけを確認します。
+    - proof-of-workのハッシュに必要な先頭のゼロビット数。1ビット増やすごとに平均の計算量は2倍になります。0の場合はproof-of-workを行わず、ブラウザの申告内容だけを確認します。
     - ``16``
   * - bot.challenge.paths
-    - 通過クッキーを必要とするパスの接頭辞（コンテキストパスを除く、カンマ区切り）。
+    - 通行証Cookieを必要とするパスの接頭辞（コンテキストパスを除く、カンマ区切り）。
     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
   * - bot.challenge.exempt.ips
-    - チャレンジを免除するクライアント IP のカンマ区切りリスト（監視など）。既定は空です。X-Forwarded-For を送らないリバースプロキシの背後では、すべてのクライアントがプロキシのアドレスに見えます。
+    - チャレンジを免除するクライアントIPのカンマ区切りリスト（監視など）。既定は空です。X-Forwarded-Forを送らないリバースプロキシの背後では、すべてのクライアントがプロキシのアドレスに見えます。
     - (empty)
   * - bot.challenge.exempt.user.agents
-    - チャレンジを免除する User-Agent の部分文字列（大文字小文字を区別しない）のカンマ区切りリスト。User-Agent は偽装できます。
+    - チャレンジを免除するUser-Agentの部分文字列（大文字小文字を区別しない）のカンマ区切りリスト。User-Agentは偽装できます。
     - ``Googlebot,bingbot``
 
 HTTP
@@ -1923,7 +1923,7 @@ Web
     - サムネイルクローラーが有効かどうか。
     - ``true``
   * - thumbnail.fetch.other.host.enabled
-    - ドキュメントと異なるホストにあるサムネイル画像を取得するかどうか。true の場合、クロール設定のリクエストヘッダー、認証、クッキーを付けずに http または https で取得します。クロールしたページが指定する任意の http・https アドレス（サーバーからしか到達できないものを含む）へ Fess がリクエストできるようになります。
+    - ドキュメントと異なるホストにあるサムネイル画像を取得するかどうか。trueの場合、クロール設定のリクエストヘッダー、認証、Cookieを付けずにhttpまたはhttpsで取得します。クロールしたページが指定する任意のhttp・httpsアドレス（サーバーからしか到達できないものを含む）へFessがリクエストできるようになります。
     - ``false``
   * - thumbnail.system.monitor.interval
     - サムネイル処理におけるシステム監視の間隔。
