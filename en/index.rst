@@ -15,6 +15,14 @@ Fess is an open source **enterprise search server** built on OpenSearch — a **
 
    Standard Demo
 
+.. figure:: ../resources/images/en/demo-5.png
+   :scale: 100%
+   :alt: AI Site Search Demo
+   :figclass: side-by-side
+   :target: https://faqsearch.codelibs.org/
+
+   AI Site Search Demo (fictional city, mostly Japanese)
+
 .. figure:: ../resources/images/en/demo-3.png
    :scale: 100%
    :alt: Site Search Demo

@@ -19,6 +19,14 @@ Fess 是一款基于 OpenSearch 构建的开源**企业搜索服务器**——"*
 
    标准演示
 
+.. figure:: ../resources/images/en/demo-5.png
+   :scale: 100%
+   :alt: AI 站内搜索演示
+   :figclass: side-by-side
+   :target: https://faqsearch.codelibs.org/
+
+   AI 站内搜索演示（虚构城市，内容以日语为主）
+
 .. figure:: ../resources/images/en/demo-3.png
    :scale: 100%
    :alt: 站内搜索演示

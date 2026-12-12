@@ -19,6 +19,14 @@ OpenSearch를 검색 엔진으로 사용하며, 키워드 검색·패싯·역할
 
    표준 데모
 
+.. figure:: ../resources/images/en/demo-5.png
+   :scale: 100%
+   :alt: AI 사이트 내 검색 데모
+   :figclass: side-by-side
+   :target: https://faqsearch.codelibs.org/
+
+   AI 사이트 내 검색 데모 (가상 도시, 주로 일본어)
+
 .. figure:: ../resources/images/en/demo-3.png
    :scale: 100%
    :alt: 사이트 내 검색 데모

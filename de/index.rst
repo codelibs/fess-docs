@@ -17,6 +17,14 @@ Es handelt sich um eine Open-Source-Software für Enterprise Search (unternehmen
 
    Standard-Demo
 
+.. figure:: ../resources/images/en/demo-5.png
+   :scale: 100%
+   :alt: KI-Site-Suche Demo
+   :figclass: side-by-side
+   :target: https://faqsearch.codelibs.org/
+
+   KI-Site-Suche Demo (fiktive Stadt, meist Japanisch)
+
 .. figure:: ../resources/images/en/demo-3.png
    :scale: 100%
    :alt: Site-Suche Demo

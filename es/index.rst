@@ -18,6 +18,14 @@ Complementos opcionales añaden **búsqueda semántica (vectorial)**, **búsqued
 
    Demo Estándar
 
+.. figure:: ../resources/images/en/demo-5.png
+   :scale: 100%
+   :alt: Demo de Búsqueda con IA en el Sitio
+   :figclass: side-by-side
+   :target: https://faqsearch.codelibs.org/
+
+   Demo de Búsqueda con IA en el Sitio (ciudad ficticia, sobre todo en japonés)
+
 .. figure:: ../resources/images/en/demo-3.png
    :scale: 100%
    :alt: Demo de Búsqueda en el Sitio

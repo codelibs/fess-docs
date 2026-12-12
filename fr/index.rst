@@ -19,6 +19,14 @@ Des plugins optionnels ajoutent la recherche sémantique (vectorielle), la reche
 
    Démo standard
 
+.. figure:: ../resources/images/en/demo-5.png
+   :scale: 100%
+   :alt: Démo de recherche IA sur site
+   :figclass: side-by-side
+   :target: https://faqsearch.codelibs.org/
+
+   Démo de recherche IA sur site (ville fictive, surtout en japonais)
+
 .. figure:: ../resources/images/en/demo-3.png
    :scale: 100%
    :alt: Démo de recherche sur site
