@@ -165,7 +165,8 @@ Erstellen Sie nach der Änderung das Image neu und starten Sie die Container::
     $ docker compose up -d --build
 
 .. note::
-   Wenn Sie ein Basis-Image verwenden, das nicht auf Alpine basiert (z. B. ``-noble`` oder ``-al2023``), installieren Sie Tesseract statt mit ``apk`` mit dem Paketmanager der jeweiligen Distribution.
+   Wenn Sie ein Basis-Image verwenden, das nicht auf Alpine basiert (z. B. ``-noble``), installieren Sie Tesseract statt mit ``apk`` mit dem Paketmanager der jeweiligen Distribution.
+   Die Standard-Repositorys von Amazon Linux 2023 enthalten kein Paket ``tesseract``. Verwenden Sie für OCR daher das Alpine- oder das ``-noble``-Image.
 
 Weitere Informationen finden Sie unter :doc:`../install/install-docker`.
 
