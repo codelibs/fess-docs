@@ -673,7 +673,7 @@ classic API 플러그인이 login.required를 따름
 검색 결과 접기: 호스트·사이트 추가와 이름 변경
 ----------------------------------------------
 
-일반 화면의 "중복 결과 접기"( ``result.collapsed`` )는 더 이상 켜기/끄기 설정이 아니라 ``none`` , ``minhash`` (유사 콘텐츠, 이전의 "켜기"), ``host`` , ``site`` 중 하나를 선택하는 설정입니다. 저장되어 있는 ``true`` 와 ``on`` 은 ``minhash`` , ``false`` 는 ``none`` 으로 읽히므로 변경할 필요가 없습니다. ``host`` 와 ``site`` 는 플러그인이 필요 없으므로 ``search_engine.type`` 이 ``vanilla`` 또는 ``aws`` 여도 선택할 수 있습니다( ``minhash`` 는 사용할 수 없습니다). ``host`` 와 ``site`` 에서는 ``record_count`` , 페이지 수, 검색 로그의 히트 수가 문서가 아니라 호스트 또는 사이트의 수가 됩니다. 관리 API( ``/api/admin/general`` 의 ``result_collapsed`` )는 ``true`` / ``false`` 가 아니라 유형 이름을 반환합니다(입력은 두 형식 모두 허용).
+일반 화면의 "중복 결과 접기"( ``result.collapsed`` )는 더 이상 켜기/끄기 설정이 아니라 ``none`` , ``minhash`` (유사 콘텐츠, 이전의 "켜기"), ``host`` 중 하나를 선택하는 설정입니다. 저장되어 있는 ``true`` 와 ``on`` 은 ``minhash`` , ``false`` 는 ``none`` 으로 읽히므로 변경할 필요가 없습니다. ``host`` 는 플러그인이 필요 없으므로 ``search_engine.type`` 이 ``vanilla`` 또는 ``aws`` 여도 선택할 수 있습니다( ``minhash`` 는 사용할 수 없습니다). ``host`` 에서는 ``record_count`` , 페이지 수, 검색 로그의 히트 수가 문서가 아니라 호스트의 수가 됩니다. 관리 API( ``/api/admin/general`` 의 ``result_collapsed`` )는 ``true`` / ``false`` 가 아니라 유형 이름을 반환합니다(입력은 두 형식 모두 허용).
 
 자체 클라이언트나 테마가 있으면 다음 이름을 변경하십시오. 이전 이름은 읽지 않습니다. 동봉된 테마는 새 이름을 사용합니다.
 

@@ -243,7 +243,7 @@ features
      - 類似ドキュメント API（ ``GET /api/v2/documents/{docId}/similar`` ）が有効かどうか（ ``api.search.similar`` ）。
    * - ``collapse_type``
      - string
-     - 検索結果を何で折り畳むか（ ``result.collapsed`` ）。 ``none`` 、 ``minhash`` （類似コンテンツ）、 ``host`` 、 ``site`` のいずれかです。
+     - 検索結果を何で折り畳むか（ ``result.collapsed`` ）。 ``none`` 、 ``minhash`` （類似コンテンツ）、 ``host`` のいずれかです。
    * - ``user_tag``
      - boolean
      - ユーザーごとのタグ（ ``/api/v2/tags`` 、 ``/api/v2/documents/{docId}/tags`` ）が有効で、検索結果のヒットに ``tags`` が付くかどうか（ ``user.tag.enabled`` ）。

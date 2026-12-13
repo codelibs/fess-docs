@@ -40,13 +40,12 @@ Specifies what the search results are collapsed by. A collapsed search returns o
 * ``None``: The results are not collapsed.
 * ``Similar content``: Documents with similar (near-duplicate) content are collapsed into one hit.
 * ``Same host``: The documents of one host are collapsed into one hit.
-* ``Same site``: The documents of one site are collapsed into one hit.
 
-The setting (``result.collapsed``) and the Admin API express them as ``none``, ``minhash``, ``host`` and ``site``. Of the values of the former on/off switch, ``true`` and ``on`` are read as ``minhash`` and ``false`` as ``none``.
+The setting (``result.collapsed``) and the Admin API express them as ``none``, ``minhash`` and ``host``. Of the values of the former on/off switch, ``true`` and ``on`` are read as ``minhash`` and ``false`` as ``none``.
 
-When ``search_engine.type`` is ``vanilla`` or ``aws``, "Similar content" is not offered, and a stored ``minhash`` is treated as ``none``. "Same host" and "Same site" need no plugin, so they can be selected (see :doc:`../config/search-engine-type`).
+When ``search_engine.type`` is ``vanilla`` or ``aws``, "Similar content" is not offered, and a stored ``minhash`` is treated as ``none``. "Same host" needs no plugin, so it can be selected (see :doc:`../config/search-engine-type`).
 
-When collapsing by "Same host" or "Same site", the number of hits and the number of pages count the hosts or sites, not the documents.
+When collapsing by "Same host", the number of hits and the number of pages count the hosts, not the documents.
 
 Show Thumbnail
 ::::::::::::::

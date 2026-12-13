@@ -243,7 +243,7 @@ All fields are required.
      - Whether the similar documents API (``GET /api/v2/documents/{docId}/similar``) is enabled (``api.search.similar``).
    * - ``collapse_type``
      - string
-     - What the search results are collapsed by (``result.collapsed``): ``none``, ``minhash`` (similar content), ``host`` or ``site``.
+     - What the search results are collapsed by (``result.collapsed``): ``none``, ``minhash`` (similar content) or ``host``.
    * - ``user_tag``
      - boolean
      - Whether per-user tags are enabled (``user.tag.enabled``): the tag endpoints (``/api/v2/tags``, ``/api/v2/documents/{docId}/tags``) answer and search hits carry ``tags``.

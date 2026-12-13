@@ -243,7 +243,7 @@ Todos los campos son obligatorios.
      - Si la API de documentos similares (``GET /api/v2/documents/{docId}/similar``) está activada (``api.search.similar``).
    * - ``collapse_type``
      - string
-     - Por qué se contraen los resultados de búsqueda (``result.collapsed``): ``none``, ``minhash`` (contenido similar), ``host`` o ``site``.
+     - Por qué se contraen los resultados de búsqueda (``result.collapsed``): ``none``, ``minhash`` (contenido similar) o ``host``.
    * - ``user_tag``
      - boolean
      - Si las etiquetas de usuario están habilitadas (``user.tag.enabled``): los endpoints de etiquetas (``/api/v2/tags``, ``/api/v2/documents/{docId}/tags``) responden y los resultados de búsqueda incluyen ``tags``.

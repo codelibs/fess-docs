@@ -40,13 +40,12 @@ Indica por qué se contraen los resultados de búsqueda. Una búsqueda contraíd
 * ``Ninguno``: los resultados no se contraen.
 * ``Contenido similar``: los documentos de contenido similar (casi duplicados) se contraen en un solo resultado.
 * ``Mismo host``: los documentos de un mismo host se contraen en un solo resultado.
-* ``Mismo sitio``: los documentos de un mismo sitio se contraen en un solo resultado.
 
-El ajuste (``result.collapsed``) y la API de administración los expresan como ``none``, ``minhash``, ``host`` y ``site``. De los valores del antiguo interruptor de activación, ``true`` y ``on`` se leen como ``minhash`` y ``false`` como ``none``.
+El ajuste (``result.collapsed``) y la API de administración los expresan como ``none``, ``minhash`` y ``host``. De los valores del antiguo interruptor de activación, ``true`` y ``on`` se leen como ``minhash`` y ``false`` como ``none``.
 
-Si ``search_engine.type`` es ``vanilla`` o ``aws``, no se ofrece «Contenido similar» y un valor ``minhash`` almacenado se trata como ``none``. «Mismo host» y «Mismo sitio» no necesitan plugins, por lo que se pueden seleccionar (consulte :doc:`../config/search-engine-type`).
+Si ``search_engine.type`` es ``vanilla`` o ``aws``, no se ofrece «Contenido similar» y un valor ``minhash`` almacenado se trata como ``none``. «Mismo host» no necesita plugins, por lo que se puede seleccionar (consulte :doc:`../config/search-engine-type`).
 
-Al contraer por «Mismo host» o «Mismo sitio», el número de resultados y el número de páginas cuentan los hosts o los sitios, no los documentos.
+Al contraer por «Mismo host», el número de resultados y el número de páginas cuentan los hosts, no los documentos.
 
 Mostrar miniatura
 ::::::::::::::::::
