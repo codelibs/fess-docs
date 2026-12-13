@@ -656,7 +656,7 @@ classic API 插件遵循 login.required
 
 .. _upgrade-1511-result-collapsing:
 
-折叠搜索结果：新增主机和站点，名称变更
+折叠搜索结果：新增主机，名称变更
 --------------------------------------
 
 常规页面的“折叠重复结果”（ ``result.collapsed`` ）不再是开/关选项，而是从 ``none`` 、 ``minhash`` （相似内容，即以前的“开”）、 ``host`` 中选择。已保存的 ``true`` 和 ``on`` 视为 ``minhash`` ， ``false`` 视为 ``none`` ，因此无需修改。 ``host`` 不需要插件，因此当 ``search_engine.type`` 为 ``vanilla`` 或 ``aws`` 时也可以选择（不能使用 ``minhash`` ）。使用 ``host`` 时， ``record_count`` 、页数和搜索日志的命中数统计的是主机的数量，而不是文档数。管理 API（ ``/api/admin/general`` 的 ``result_collapsed`` ）返回类型名称而不是 ``true`` / ``false`` （两种形式都可以作为输入）。

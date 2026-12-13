@@ -709,7 +709,7 @@ Solange ``login.required`` aktiviert ist, antworten ``/json`` und ``/suggest`` d
 
 .. _upgrade-1511-result-collapsing:
 
-Zusammenfassen der Ergebnisse: Host und Site sowie neue Namen
+Zusammenfassen der Ergebnisse: Host sowie neue Namen
 -------------------------------------------------------------
 
 „Doppelte Ergebnisse ausblenden“ auf der Seite „Allgemein“ (``result.collapsed``) ist kein Ein/Aus-Schalter mehr, sondern hat einen der Werte ``none``, ``minhash`` (ähnlicher Inhalt, das frühere „Ein“) und ``host``. Ein gespeichertes ``true`` oder ``on`` wird als ``minhash`` und ``false`` als ``none`` gelesen, sodass nichts geändert werden muss. ``host`` benötigt kein Plugin und kann daher auch gewählt werden, wenn ``search_engine.type`` ``vanilla`` oder ``aws`` ist (``minhash`` ist dort nicht verwendbar). Bei ``host`` zählen ``record_count``, die Seitenzahl und die Trefferzahl des Suchprotokolls die Hosts, nicht die Dokumente. Die Admin-API (``result_collapsed`` von ``/api/admin/general``) gibt statt ``true`` / ``false`` den Typnamen zurück (als Eingabe werden beide Formen akzeptiert).

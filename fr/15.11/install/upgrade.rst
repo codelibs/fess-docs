@@ -712,7 +712,7 @@ Tant que ``login.required`` est activé, ``/json`` et ``/suggest`` du plugin cla
 
 .. _upgrade-1511-result-collapsing:
 
-Réduction des résultats : hôte et site, et nouveaux noms
+Réduction des résultats : hôte et nouveaux noms
 --------------------------------------------------------
 
 « Réduire les résultats en double » de l'écran Général (``result.collapsed``) n'est plus un interrupteur marche/arrêt, mais prend l'une des valeurs ``none``, ``minhash`` (contenu similaire, l'ancien « activé ») et ``host``. Une valeur ``true`` ou ``on`` enregistrée est lue comme ``minhash`` et ``false`` comme ``none`` : rien n'est à modifier. ``host`` ne nécessite aucun plugin et peut donc aussi être choisi lorsque ``search_engine.type`` vaut ``vanilla`` ou ``aws`` (``minhash`` n'y est pas utilisable). Avec ``host``, ``record_count``, le nombre de pages et le nombre de résultats du journal de recherche comptent les hôtes, et non les documents. L'API d'administration (``result_collapsed`` de ``/api/admin/general``) renvoie le nom du type au lieu de ``true`` / ``false`` (les deux formes sont acceptées en entrée).
