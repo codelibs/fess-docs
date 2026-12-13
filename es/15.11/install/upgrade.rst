@@ -695,6 +695,13 @@ Mientras el usuario ``admin`` conserve una contraseña de la lista, |Fess| escri
 
 Una sesión abierta antes de la actualización no se restringe, aunque se abriera con una contraseña así. Mientras convivan nodos 15.10 y 15.11, un nodo 15.10 no aplica la restricción, y una sesión que un nodo 15.10 haya guardado deja de estar restringida. Cambie la contraseña de esas cuentas después de la actualización.
 
+.. _upgrade-1511-classic-login:
+
+El plugin classic API respeta login.required
+--------------------------------------------
+
+Mientras ``login.required`` esté activado, ``/json`` y ``/suggest`` del plugin classic API (``fess-webapp-classic-api``) responden ``401`` a quien no haya iniciado sesión, igual que ``/api/v1`` y ``/api/v2``; el ping se sigue atendiendo. Con un token de acceso válido siguen funcionando la búsqueda, el scroll, las etiquetas, las palabras populares y las sugerencias, mientras que los favoritos requieren un usuario con sesión iniciada. Actualice el plugin a su versión 15.11 para obtener este comportamiento.
+
 .. _upgrade-1511-result-collapsing:
 
 Contracción de resultados: host y sitio, y nombres nuevos

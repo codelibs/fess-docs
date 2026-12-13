@@ -680,6 +680,13 @@ While the ``admin`` user still has a listed password, |Fess| writes a warning to
 
 A login session opened before the upgrade is not restricted, even if it was opened with such a password. While 15.10 and 15.11 nodes run together, a 15.10 node does not apply the restriction, and a session that a 15.10 node has stored is no longer restricted. Change the password of such an account after the upgrade.
 
+.. _upgrade-1511-classic-login:
+
+The classic API plugin honors login.required
+--------------------------------------------
+
+While ``login.required`` is on, ``/json`` and ``/suggest`` of the classic API plugin (``fess-webapp-classic-api``) answer ``401`` to a caller who is not logged in, as ``/api/v1`` and ``/api/v2`` do; the ping is still served. A valid access token still works for search, scroll, labels, popular words and suggest, and the favorites need a logged-in user. Update the plugin to its 15.11 version to get this behaviour.
+
 .. _upgrade-1511-result-collapsing:
 
 Result collapsing: host and site, and new names

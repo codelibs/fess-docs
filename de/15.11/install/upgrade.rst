@@ -700,6 +700,13 @@ Solange der Benutzer ``admin`` noch ein aufgeführtes Passwort hat, schreibt |Fe
 
 Eine vor dem Upgrade eröffnete Anmeldesitzung wird nicht eingeschränkt, auch wenn sie mit einem solchen Passwort eröffnet wurde. Solange Knoten mit 15.10 und 15.11 gemeinsam laufen, wendet ein 15.10-Knoten die Einschränkung nicht an, und eine von einem 15.10-Knoten gespeicherte Sitzung ist nicht mehr eingeschränkt. Ändern Sie das Passwort eines solchen Kontos nach dem Upgrade.
 
+.. _upgrade-1511-classic-login:
+
+Das classic-API-Plugin beachtet login.required
+----------------------------------------------
+
+Solange ``login.required`` aktiviert ist, antworten ``/json`` und ``/suggest`` des classic-API-Plugins (``fess-webapp-classic-api``) einem nicht angemeldeten Aufrufer mit ``401``, wie ``/api/v1`` und ``/api/v2``; der Ping wird weiterhin beantwortet. Mit einem gültigen Zugriffstoken funktionieren Suche, Scroll, Labels, beliebte Wörter und Suggest weiterhin, die Favoriten setzen einen angemeldeten Benutzer voraus. Aktualisieren Sie das Plugin auf seine Version 15.11, um dieses Verhalten zu erhalten.
+
 .. _upgrade-1511-result-collapsing:
 
 Zusammenfassen der Ergebnisse: Host und Site sowie neue Namen

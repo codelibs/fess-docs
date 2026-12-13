@@ -703,6 +703,13 @@ Tant que l'utilisateur ``admin`` a encore un mot de passe de la liste, |Fess| é
 
 Une session ouverte avant la mise à niveau n'est pas restreinte, même si elle a été ouverte avec un tel mot de passe. Tant que des nœuds 15.10 et 15.11 fonctionnent ensemble, un nœud 15.10 n'applique pas la restriction, et une session enregistrée par un nœud 15.10 n'est plus restreinte. Changez le mot de passe de ces comptes après la mise à niveau.
 
+.. _upgrade-1511-classic-login:
+
+Le plugin classic API respecte login.required
+---------------------------------------------
+
+Tant que ``login.required`` est activé, ``/json`` et ``/suggest`` du plugin classic API (``fess-webapp-classic-api``) répondent ``401`` à un appelant non connecté, comme ``/api/v1`` et ``/api/v2`` ; le ping reste servi. Un jeton d'accès valide permet toujours la recherche, le scroll, les labels, les mots populaires et les suggestions, et les favoris exigent un utilisateur connecté. Mettez le plugin à jour vers sa version 15.11 pour obtenir ce comportement.
+
 .. _upgrade-1511-result-collapsing:
 
 Réduction des résultats : hôte et site, et nouveaux noms
