@@ -630,6 +630,15 @@ Docker 版::
 
 このセクションの変更は、15.11 へのすべてのアップグレードに関係します。15.9 以前からアップグレードする場合は、続くセクションも読んでください。
 
+.. _upgrade-1511-plugins:
+
+プラグインも Fess と一緒に入れ替える
+------------------------------------
+
+|Fess| の配布物にはプラグインの JAR が含まれないため、 |Fess| をアップグレードしても ``app/WEB-INF/plugin`` の JAR は入れ替わりません。15.10 向けの ``fess-webapp-v1-api`` （ ``/api/v1`` ）、 ``fess-webapp-classic-api`` （ ``/json`` ）、 ``fess-webapp-mcp`` （ ``/mcp`` の ``search`` ツール）を残したままでも |Fess| 15.11 は起動しますが、これらの検索は ``AbstractMethodError`` で失敗します。 ``/api/v1`` と ``/json`` は ``500`` を返し、エラーは ``logs/server_0.log`` に出力されます。
+
+アップグレード後に ``bin/fess-setup upgrade plugins`` を実行してください（Docker では ``FESS_PLUGINS`` に指定したバージョンを変更します。 :ref:`upgrade-plugin-versions` を参照）。 ``SearchRequestParams`` を継承する独自のプラグインは、ビルドし直してください。 ``bin/fess-setup check`` は、別のリリース向けにビルドされた JAR を報告します。
+
 .. _upgrade-1511-password-change:
 
 初期パスワードのままのログインはパスワードの変更しかできない
