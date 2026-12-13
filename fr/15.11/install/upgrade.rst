@@ -695,7 +695,7 @@ Les changements de cette section concernent toute mise à niveau vers la 15.11. 
 Mettre à niveau les plugins en même temps que Fess
 --------------------------------------------------
 
-La distribution de |Fess| ne contient aucun JAR de plugin : la mise à niveau de |Fess| ne remplace donc pas les JAR de ``app/WEB-INF/plugin``. Avec le JAR 15.10 de ``fess-webapp-v1-api`` (``/api/v1``), de ``fess-webapp-classic-api`` (``/json``) ou de ``fess-webapp-mcp`` (l'outil ``search`` de ``/mcp``), |Fess| 15.11 démarre, mais leurs recherches échouent avec ``AbstractMethodError``. ``/api/v1`` et ``/json`` répondent ``500``, et l'erreur est écrite dans ``logs/server_0.log``.
+Les distributions ZIP, RPM et DEB de |Fess| ne contiennent aucun JAR de plugin : leur mise à niveau ne remplace donc pas les JAR de ``app/WEB-INF/plugin``. Avec le JAR 15.10 de ``fess-webapp-v1-api`` (``/api/v1``), de ``fess-webapp-classic-api`` (``/json``) ou de ``fess-webapp-mcp`` (l'outil ``search`` de ``/mcp``), |Fess| 15.11 démarre, mais leurs recherches échouent avec ``AbstractMethodError``. ``/api/v1`` et ``/json`` répondent ``500``, et l'erreur est écrite dans ``logs/server_0.log``.
 
 Exécutez ``bin/fess-setup upgrade plugins`` après la mise à niveau (avec Docker, modifiez les versions indiquées dans ``FESS_PLUGINS`` ; voir :ref:`upgrade-plugin-versions`). Recompilez vos propres plugins qui étendent ``SearchRequestParams``. ``bin/fess-setup check`` signale chaque JAR compilé pour une autre version.
 

@@ -639,7 +639,7 @@ Docker 版::
 插件需与 Fess 一起升级
 ----------------------
 
-|Fess| 的发行包中不包含插件 JAR，因此升级 |Fess| 不会替换 ``app/WEB-INF/plugin`` 中的 JAR。保留 15.10 版的 ``fess-webapp-v1-api`` （ ``/api/v1`` ）、 ``fess-webapp-classic-api`` （ ``/json`` ）或 ``fess-webapp-mcp`` （ ``/mcp`` 的 ``search`` 工具）时， |Fess| 15.11 可以启动，但它们的搜索会以 ``AbstractMethodError`` 失败。 ``/api/v1`` 和 ``/json`` 返回 ``500`` ，错误写入 ``logs/server_0.log`` 。
+|Fess| 的 ZIP、RPM 和 DEB 发行包中不包含插件 JAR，因此升级 |Fess| 不会替换 ``app/WEB-INF/plugin`` 中的 JAR。保留 15.10 版的 ``fess-webapp-v1-api`` （ ``/api/v1`` ）、 ``fess-webapp-classic-api`` （ ``/json`` ）或 ``fess-webapp-mcp`` （ ``/mcp`` 的 ``search`` 工具）时， |Fess| 15.11 可以启动，但它们的搜索会以 ``AbstractMethodError`` 失败。 ``/api/v1`` 和 ``/json`` 返回 ``500`` ，错误写入 ``logs/server_0.log`` 。
 
 升级后请执行 ``bin/fess-setup upgrade plugins`` （使用 Docker 时，请修改 ``FESS_PLUGINS`` 中指定的版本。请参阅 :ref:`upgrade-plugin-versions` ）。继承 ``SearchRequestParams`` 的自定义插件需要重新构建。 ``bin/fess-setup check`` 会报告为其他版本构建的 JAR。
 
