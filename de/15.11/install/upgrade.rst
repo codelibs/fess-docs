@@ -746,6 +746,20 @@ Status von LLM-Fehlern in der Chat-API
 
 ``POST /api/v2/chat`` beantwortet einen Fehler des LLM mit einem eigenen Status. Bis 15.10 war jeder solche Fehler ``500`` ``internal_error``. 15.11 antwortet ``503`` ``service_unavailable``, wenn das LLM ein Rate-Limit meldet, nicht erreichbar oder zu langsam ist, die Anmeldedaten ablehnt, das Modell nicht hat oder nicht verfügbar ist, und ``error.details.error_code`` enthält den Fehlercode des LLM. Ein Client, der ``500`` als einzigen Fehler behandelt hat, muss auch ``503`` behandeln. Siehe :doc:`../api/api-chat`.
 
+.. _upgrade-1511-too-long-search-parameters:
+
+Ein zu langes ``collapse_group`` oder ``track_total_hits`` ist eine ungültige Anfrage
+-------------------------------------------------------------------------------------
+
+``GET /api/v2/search`` beantwortet ein ``collapse_group``, das länger als ``api.param.max.length`` ist, und ein ``track_total_hits`` mit mehr als 100 Zeichen mit ``400`` ``invalid_request``. Siehe :doc:`../api/api-search`.
+
+.. _upgrade-1511-badword-length:
+
+Ausschlusswörter sind auf 120 Zeichen begrenzt
+----------------------------------------------
+
+Der Bildschirm für Ausschlusswörter (Bad Word) und die Admin-API lehnen ein längeres Wort ab, und ein CSV-Upload überspringt es und schreibt eine Warnung.
+
 Upgrade von 15.9 auf 15.11
 ==========================
 
