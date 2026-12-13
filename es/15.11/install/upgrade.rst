@@ -750,10 +750,10 @@ Un ``collapse_group`` o ``track_total_hits`` demasiado largo es una solicitud no
 
 .. _upgrade-1511-badword-length:
 
-Las palabras excluidas están limitadas a 120 caracteres
--------------------------------------------------------
+Las palabras no deseadas están limitadas a 120 caracteres
+---------------------------------------------------------
 
-La pantalla de palabras excluidas (Bad Word) y la API de administración rechazan una palabra más larga, y una carga CSV la omite y escribe una advertencia.
+La pantalla de palabras no deseadas (Bad Word) y la API de administración rechazan una palabra más larga, y una carga CSV la omite y escribe una advertencia.
 
 Actualización de 15.9 a 15.11
 =============================

@@ -758,10 +758,10 @@ Un ``collapse_group`` ou un ``track_total_hits`` trop long est une requête non 
 
 .. _upgrade-1511-badword-length:
 
-Les mots interdits sont limités à 120 caractères
-------------------------------------------------
+Les mots exclus sont limités à 120 caractères
+---------------------------------------------
 
-L'écran des mots interdits (Bad Word) et l'API d'administration refusent un mot plus long, et un import CSV l'ignore en écrivant un avertissement.
+L'écran des mots exclus (Bad Word) et l'API d'administration refusent un mot plus long, et un import CSV l'ignore en écrivant un avertissement.
 
 Mise à niveau de 15.9 vers 15.11
 ================================
