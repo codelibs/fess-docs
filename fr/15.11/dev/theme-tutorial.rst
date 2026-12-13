@@ -17,7 +17,7 @@ Dans les deux cas, vérifiez `Ce qu'un thème doit gérer`_. Si vous utilisez un
 Un thème minimal
 ================
 
-Les trois fichiers suivants forment un thème qui gère la recherche, la pagination, les résultats regroupés, la connexion et la déconnexion, le changement de mot de passe et le défi anti-robots.
+Les trois fichiers suivants forment un thème qui gère la recherche, la pagination, les résultats regroupés, la connexion et la déconnexion, le changement de mot de passe et le défi anti-bot.
 
 ::
 
@@ -35,7 +35,7 @@ Les trois fichiers suivants forment un thème qui gère la recherche, la paginat
     kind: StaticTheme
     name: minimal
     displayName: "Minimal Theme"
-    version: "1.0.0"
+    version: "15.11.0"
     minFessVersion: "15.11"
 
 ``index.html`` :
@@ -231,7 +231,7 @@ Gardez à l'esprit les points suivants.
 
 - |Fess| insère ``<base href>`` juste après ``<head>``. Écrivez les URL de l'API et des pages en chemins relatifs, comme ``api/v2/...`` et ``search``, pour qu'elles fonctionnent quel que soit le chemin de contexte. Notez qu'un lien ``href="#..."`` est résolu par rapport à ``<base href>``, et non par rapport à la page affichée.
 - Référencez les fichiers du thème depuis ``index.html`` sous la forme ``{{themePath}}/...``.
-- ``index.html`` est servi avec un en-tête ``Content-Security-Policy`` : les scripts en ligne ne s'exécutent donc pas. Placez les scripts dans des fichiers. Les fichiers d'un CDN externe ne sont pas chargés non plus.
+- ``index.html`` est servi avec un en-tête ``Content-Security-Policy`` : les scripts en ligne ne s'exécutent donc pas. Placez les scripts dans des fichiers. Les scripts, les feuilles de style et les polices d'un CDN externe ne sont pas chargés non plus.
 - Le même ``index.html`` est renvoyé pour chaque chemin de l'écran de recherche, comme ``/`` et ``/search``. Cet exemple envoie le formulaire à ``search`` avec ``GET`` et recherche le ``q`` de l'URL.
 - Les textes de l'exemple sont écrits directement en anglais et il n'a pas de style. Dans un vrai thème, ajoutez la traduction et les styles dont vous avez besoin.
 
@@ -249,12 +249,12 @@ Pour le détail de l'API, voir :doc:`../api/api-overview` et la page de chaque A
 Lire une réponse
 ----------------
 
-Le JSON de l'API v2 a la forme ``{"response": {"status": 0, ...}}``. Lorsque ``status`` n'est pas ``0``, décidez quoi faire d'après ``error.code``. Ne vous fiez pas au texte de ``message``. Les réponses du défi anti-robots et de la limitation de débit, ainsi que les pages d'erreur d'un proxy inverse, n'ont pas cette forme. Traitez aussi comme une erreur une réponse sans ``response``.
+Le JSON de l'API v2 a la forme ``{"response": {"status": 0, ...}}``. Lorsque ``status`` n'est pas ``0``, décidez quoi faire d'après ``error.code``. Ne vous fiez pas au texte de ``message``. Les réponses du défi anti-bot et de la limitation de débit, ainsi que les pages d'erreur d'un proxy inverse, n'ont pas cette forme. Traitez aussi comme une erreur une réponse sans ``response``.
 
 Jeton CSRF
 ----------
 
-Les requêtes ``POST``, ``PUT`` et ``DELETE`` nécessitent l'en-tête ``X-Fess-CSRF-Token`` (pas la connexion). Utilisez le ``csrf_token`` de ``GET /api/v2/ui/config`` ou de la réponse de connexion. Il change à chaque connexion, déconnexion et changement de mot de passe. Une requête envoyée après la fin de la session reçoit ``403 forbidden``, et non ``401`` : vérifiez donc l'état de connexion avec ``GET /api/v2/auth/me``.
+Les requêtes ``POST``, ``PUT`` et ``DELETE`` nécessitent l'en-tête ``X-Fess-CSRF-Token`` (pas la connexion). Utilisez le ``csrf_token`` de ``GET /api/v2/ui/config`` ou de la réponse de connexion. Il change à chaque connexion, déconnexion et changement de mot de passe. Une requête modifiant l'état envoyée après la fin de la session reçoit ``403 forbidden``, et non ``401`` : vérifiez donc l'état de connexion avec ``GET /api/v2/auth/me``.
 
 Connexion
 ---------
@@ -275,10 +275,10 @@ Lorsqu'un utilisateur local se connecte avec un mot de passe figurant dans ``pas
 
 Un utilisateur LDAP reçoit seulement ``password_change_required`` dans la réponse et n'est pas restreint.
 
-Défi anti-robots
+Défi anti-bot
 ----------------
 
-Lorsque le défi anti-robots est activé (expérimental, désactivé par défaut ; voir :doc:`../config/bot-challenge`), un navigateur sans laissez-passer reçoit la page du défi à la place de la page de recherche. Ce qu'un thème doit faire, c'est gérer la réponse de l'API. Les API concernées (par défaut la recherche, le chat, les requêtes associées, le contenu associé et tout ce qui se trouve sous ``/api/v2/documents``) répondent HTTP 403 avec le corps suivant lorsqu'il n'y a pas de laissez-passer ou qu'il a expiré. Il ne contient pas de ``response``.
+Lorsque le défi anti-bot est activé (expérimental, désactivé par défaut ; voir :doc:`../config/bot-challenge`), un navigateur sans pass reçoit la page du défi à la place de la page de recherche. Ce qu'un thème doit faire, c'est gérer la réponse de l'API. Les API concernées (par défaut la recherche, le chat, les requêtes associées, le contenu associé et tout ce qui se trouve sous ``/api/v2/documents``) répondent HTTP 403 avec le corps suivant lorsqu'il n'y a pas de pass ou qu'il a expiré. Il ne contient pas de ``response``.
 
 .. code-block:: json
 
@@ -306,7 +306,7 @@ Le thème affiche aussi les écrans d'erreur. ``index.html`` reçoit alors un é
 Utiliser un thème créé pour 15.10 ou antérieur
 ==============================================
 
-En 15.11, l'API utilisée par les thèmes a changé comme suit. Si votre thème est une copie modifiée du thème fourni, copiez à nouveau le thème fourni de la version 15.11 et appliquez-y vos modifications.
+En 15.11, l'API utilisée par les thèmes a changé comme suit. Pour un thème créé pour 15.9 ou antérieur, vérifiez aussi dans :doc:`../install/upgrade` quelles bibliothèques ne sont plus servies depuis la racine de l'application web. Si votre thème est une copie modifiée du thème fourni, copiez à nouveau le thème fourni de la version 15.11 et appliquez-y vos modifications.
 
 .. list-table::
    :header-rows: 1
@@ -318,8 +318,8 @@ En 15.11, l'API utilisée par les thèmes a changé comme suit. Si votre thème 
      - Remplacez les noms. Sinon, le lien qui ouvre les résultats regroupés n'apparaît pas, ou la recherche n'est pas limitée au groupe.
    * - Une session ouverte avec un mot de passe à changer n'est pas utilisable tant qu'il n'est pas changé.
      - Ajoutez la gestion du `Changement de mot de passe`_. Sans elle, cet utilisateur ne peut pas effectuer de recherche.
-   * - Le défi anti-robots a été ajouté (désactivé par défaut).
-     - Si vous l'activez, ajoutez la gestion du `Défi anti-robots`_.
+   * - Le défi anti-bot a été ajouté (désactivé par défaut).
+     - Si vous l'activez, ajoutez la gestion du `Défi anti-bot`_.
    * - ``POST /api/v2/chat`` peut répondre à un échec du LLM par ``503 service_unavailable`` au lieu de ``500``.
      - Un thème avec une fonction de chat traite aussi ``503`` comme une erreur (voir :doc:`../api/api-chat`).
    * - Un ``collapse_group`` ou un ``track_total_hits`` trop long reçoit ``400 invalid_request``.

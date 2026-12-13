@@ -35,7 +35,7 @@ The following three files make a theme that handles search, paging, collapsed re
     kind: StaticTheme
     name: minimal
     displayName: "Minimal Theme"
-    version: "1.0.0"
+    version: "15.11.0"
     minFessVersion: "15.11"
 
 ``index.html``:
@@ -231,11 +231,11 @@ Keep the following points in mind.
 
 - |Fess| inserts ``<base href>`` right after ``<head>``. Write the URLs of the API and the pages as relative paths, such as ``api/v2/...`` and ``search``, so that they work under any context path. Note that a ``href="#..."`` link is resolved against ``<base href>``, not against the page on screen.
 - Refer to the files of the theme from ``index.html`` as ``{{themePath}}/...``.
-- ``index.html`` is served with a ``Content-Security-Policy`` header, so inline scripts do not run. Put scripts in files. Files on an external CDN are not loaded either.
+- ``index.html`` is served with a ``Content-Security-Policy`` header, so inline scripts do not run. Put scripts in files. Scripts, stylesheets and fonts on an external CDN are not loaded either.
 - The same ``index.html`` is returned for each path of the search screen, such as ``/`` and ``/search``. This sample sends the form to ``search`` with ``GET`` and searches for the ``q`` of the URL.
 - The sample has its wording written directly in English and no styling. In a real theme, add localization and styles as you need.
 
-To try the theme, put the contents of the directory into a ZIP file, upload it in [System > Theme] of the administration screen, and set it as the default theme (see :doc:`../admin/theme-guide`).
+To try the theme, put the contents of the directory into a ZIP file, upload it in [System > Theme] of the admin console, and set it as the default theme (see :doc:`../admin/theme-guide`).
 
 ::
 
@@ -254,7 +254,7 @@ The JSON of the v2 API has the form ``{"response": {"status": 0, ...}}``. When `
 CSRF Token
 ----------
 
-``POST``, ``PUT`` and ``DELETE`` requests need the ``X-Fess-CSRF-Token`` header (login does not). Use the ``csrf_token`` of ``GET /api/v2/ui/config`` or of the login response. It changes at every login, logout and password change. A request after the session has ended is answered ``403 forbidden``, not ``401``, so check the login state with ``GET /api/v2/auth/me``.
+``POST``, ``PUT`` and ``DELETE`` requests need the ``X-Fess-CSRF-Token`` header (login does not). Use the ``csrf_token`` of ``GET /api/v2/ui/config`` or of the login response. It changes at every login, logout and password change. A state-changing request after the session has ended is answered ``403 forbidden``, not ``401``, so check the login state with ``GET /api/v2/auth/me``.
 
 Login
 -----
@@ -306,7 +306,7 @@ The theme also shows the error screens. ``index.html`` then gets a ``<meta name=
 Using a Theme Made for 15.10 or Earlier
 =======================================
 
-In 15.11, the API that themes use changed as follows. If your theme is a changed copy of the bundled theme, copy the 15.11 bundled theme again and apply your changes to it.
+In 15.11, the API that themes use changed as follows. For a theme made for 15.9 or earlier, also check in :doc:`../install/upgrade` which libraries are no longer served from the root of the web application. If your theme is a changed copy of the bundled theme, copy the 15.11 bundled theme again and apply your changes to it.
 
 .. list-table::
    :header-rows: 1

@@ -35,7 +35,7 @@ Die folgenden drei Dateien ergeben ein Theme, das Suche, Blättern, zusammengefa
     kind: StaticTheme
     name: minimal
     displayName: "Minimal Theme"
-    version: "1.0.0"
+    version: "15.11.0"
     minFessVersion: "15.11"
 
 ``index.html``:
@@ -231,7 +231,7 @@ Beachten Sie dabei Folgendes.
 
 - |Fess| fügt direkt nach ``<head>`` ein ``<base href>`` ein. Schreiben Sie die URLs der API und der Seiten als relative Pfade wie ``api/v2/...`` und ``search``, dann funktionieren sie unter jedem Kontextpfad. Beachten Sie, dass ein Link ``href="#..."`` relativ zu ``<base href>`` aufgelöst wird und nicht zur angezeigten Seite.
 - Verweisen Sie in ``index.html`` auf die Dateien des Themes mit ``{{themePath}}/...``.
-- ``index.html`` wird mit einem ``Content-Security-Policy``-Header ausgeliefert, daher werden Inline-Skripte nicht ausgeführt. Legen Sie Skripte in Dateien ab. Dateien von einem externen CDN werden ebenfalls nicht geladen.
+- ``index.html`` wird mit einem ``Content-Security-Policy``-Header ausgeliefert, daher werden Inline-Skripte nicht ausgeführt. Legen Sie Skripte in Dateien ab. Skripte, Stylesheets und Schriftarten von einem externen CDN werden ebenfalls nicht geladen.
 - Für jeden Pfad der Suchoberfläche, etwa ``/`` und ``/search``, wird dieselbe ``index.html`` zurückgegeben. Dieses Beispiel sendet das Formular mit ``GET`` an ``search`` und sucht nach dem ``q`` der URL.
 - Die Texte des Beispiels stehen direkt auf Englisch im Code, und es hat kein Styling. Ergänzen Sie in einem echten Theme nach Bedarf Mehrsprachigkeit und Styles.
 
@@ -254,7 +254,7 @@ Das JSON der v2 API hat die Form ``{"response": {"status": 0, ...}}``. Ist ``sta
 CSRF-Token
 ----------
 
-``POST``-, ``PUT``- und ``DELETE``-Anfragen benötigen den Header ``X-Fess-CSRF-Token`` (die Anmeldung nicht). Verwenden Sie das ``csrf_token`` aus ``GET /api/v2/ui/config`` oder aus der Antwort der Anmeldung. Es ändert sich bei jeder Anmeldung, Abmeldung und Kennwortänderung. Eine Anfrage nach Ende der Sitzung wird mit ``403 forbidden`` beantwortet, nicht mit ``401``; prüfen Sie deshalb den Anmeldestatus mit ``GET /api/v2/auth/me``.
+``POST``-, ``PUT``- und ``DELETE``-Anfragen benötigen den Header ``X-Fess-CSRF-Token`` (die Anmeldung nicht). Verwenden Sie das ``csrf_token`` aus ``GET /api/v2/ui/config`` oder aus der Antwort der Anmeldung. Es ändert sich bei jeder Anmeldung, Abmeldung und Kennwortänderung. Eine zustandsändernde Anfrage nach Ende der Sitzung wird mit ``403 forbidden`` beantwortet, nicht mit ``401``; prüfen Sie deshalb den Anmeldestatus mit ``GET /api/v2/auth/me``.
 
 Anmeldung
 ---------
@@ -278,7 +278,7 @@ Ein LDAP-Benutzer erhält nur ``password_change_required`` in der Antwort und wi
 Bot-Challenge
 -------------
 
-Ist die Bot-Challenge aktiviert (experimentell, standardmäßig aus; siehe :doc:`../config/bot-challenge`), erhält ein Browser ohne Passierschein statt der Suchseite die Challenge-Seite. Ein Theme muss die Antwort der API behandeln. Die betroffenen APIs (standardmäßig Suche, Chat, verwandte Suchanfragen, verwandte Inhalte und alles unter ``/api/v2/documents``) antworten ohne oder mit abgelaufenem Passierschein mit HTTP 403 und folgendem Inhalt. Er enthält kein ``response``.
+Ist die Bot-Challenge aktiviert (experimentell, standardmäßig aus; siehe :doc:`../config/bot-challenge`), erhält ein Browser ohne Pass statt der Suchseite die Challenge-Seite. Ein Theme muss die Antwort der API behandeln. Die betroffenen APIs (standardmäßig Suche, Chat, verwandte Suchanfragen, verwandte Inhalte und alles unter ``/api/v2/documents``) antworten ohne oder mit abgelaufenem Pass mit HTTP 403 und folgendem Inhalt. Er enthält kein ``response``.
 
 .. code-block:: json
 
@@ -306,7 +306,7 @@ Auch die Fehleransichten zeigt das Theme. ``index.html`` erhält dann ein Elemen
 Ein Theme für 15.10 oder früher verwenden
 =========================================
 
-In 15.11 hat sich die von Themes genutzte API wie folgt geändert. Ist Ihr Theme eine geänderte Kopie des mitgelieferten Themes, kopieren Sie das mitgelieferte Theme von 15.11 erneut und übertragen Sie Ihre Änderungen darauf.
+In 15.11 hat sich die von Themes genutzte API wie folgt geändert. Prüfen Sie bei einem Theme für 15.9 oder früher außerdem unter :doc:`../install/upgrade`, welche Bibliotheken nicht mehr aus dem Wurzelverzeichnis der Webanwendung ausgeliefert werden. Ist Ihr Theme eine geänderte Kopie des mitgelieferten Themes, kopieren Sie das mitgelieferte Theme von 15.11 erneut und übertragen Sie Ihre Änderungen darauf.
 
 .. list-table::
    :header-rows: 1

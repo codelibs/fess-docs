@@ -35,7 +35,7 @@ Los tres archivos siguientes forman un tema que gestiona la búsqueda, la pagina
     kind: StaticTheme
     name: minimal
     displayName: "Minimal Theme"
-    version: "1.0.0"
+    version: "15.11.0"
     minFessVersion: "15.11"
 
 ``index.html``:
@@ -231,11 +231,11 @@ Tenga en cuenta los siguientes puntos.
 
 - |Fess| inserta ``<base href>`` justo después de ``<head>``. Escriba las URL de la API y de las páginas como rutas relativas, como ``api/v2/...`` y ``search``, para que funcionen con cualquier ruta de contexto. Observe que un enlace ``href="#..."`` se resuelve respecto a ``<base href>``, no respecto a la página en pantalla.
 - Haga referencia a los archivos del tema desde ``index.html`` como ``{{themePath}}/...``.
-- ``index.html`` se sirve con una cabecera ``Content-Security-Policy``, por lo que los scripts en línea no se ejecutan. Coloque los scripts en archivos. Los archivos de un CDN externo tampoco se cargan.
+- ``index.html`` se sirve con una cabecera ``Content-Security-Policy``, por lo que los scripts en línea no se ejecutan. Coloque los scripts en archivos. Los scripts, las hojas de estilo y las fuentes de un CDN externo tampoco se cargan.
 - Se devuelve el mismo ``index.html`` para cada ruta de la pantalla de búsqueda, como ``/`` y ``/search``. Este ejemplo envía el formulario a ``search`` con ``GET`` y busca el ``q`` de la URL.
 - El ejemplo tiene los textos escritos directamente en inglés y no tiene estilos. En un tema real, añada la localización y los estilos que necesite.
 
-Para probar el tema, comprima el contenido del directorio en un archivo ZIP, súbalo en [Sistema > Tema] de la pantalla de administración y establézcalo como tema predeterminado (consulte :doc:`../admin/theme-guide`).
+Para probar el tema, comprima el contenido del directorio en un archivo ZIP, súbalo en [Sistema > Tema] de la consola de administración y establézcalo como tema predeterminado (consulte :doc:`../admin/theme-guide`).
 
 ::
 
@@ -254,7 +254,7 @@ El JSON de la API v2 tiene la forma ``{"response": {"status": 0, ...}}``. Cuando
 Token CSRF
 ----------
 
-Las solicitudes ``POST``, ``PUT`` y ``DELETE`` necesitan la cabecera ``X-Fess-CSRF-Token`` (el inicio de sesión no). Utilice el ``csrf_token`` de ``GET /api/v2/ui/config`` o de la respuesta del inicio de sesión. Cambia en cada inicio de sesión, cierre de sesión y cambio de contraseña. Una solicitud posterior al fin de la sesión se responde con ``403 forbidden``, no con ``401``, así que compruebe el estado de la sesión con ``GET /api/v2/auth/me``.
+Las solicitudes ``POST``, ``PUT`` y ``DELETE`` necesitan la cabecera ``X-Fess-CSRF-Token`` (el inicio de sesión no). Utilice el ``csrf_token`` de ``GET /api/v2/ui/config`` o de la respuesta del inicio de sesión. Cambia en cada inicio de sesión, cierre de sesión y cambio de contraseña. Una solicitud que cambia el estado, posterior al fin de la sesión, se responde con ``403 forbidden``, no con ``401``, así que compruebe el estado de la sesión con ``GET /api/v2/auth/me``.
 
 Inicio de sesión
 ----------------
@@ -306,7 +306,7 @@ El tema también muestra las pantallas de error. En ese caso ``index.html`` reci
 Uso de un tema creado para 15.10 o anterior
 ===========================================
 
-En 15.11, la API que utilizan los temas cambió como sigue. Si su tema es una copia modificada del tema incluido, vuelva a copiar el tema incluido de 15.11 y aplique en él sus cambios.
+En 15.11, la API que utilizan los temas cambió como sigue. Para un tema creado para 15.9 o anterior, compruebe además en :doc:`../install/upgrade` qué bibliotecas ya no se sirven desde la raíz de la aplicación web. Si su tema es una copia modificada del tema incluido, vuelva a copiar el tema incluido de 15.11 y aplique en él sus cambios.
 
 .. list-table::
    :header-rows: 1
