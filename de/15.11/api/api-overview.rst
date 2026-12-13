@@ -115,6 +115,9 @@ Abhängig von ``error.code`` wird ein standardmäßiger HTTP-Statuscode zurückg
    * - ``forbidden``
      - 403
      - Nicht erlaubt (z. B. fehlender oder abgelaufener CSRF-Token).
+   * - ``password_change_required``
+     - 403
+     - Die Anmeldesitzung muss zuerst ihr Passwort ändern (siehe :ref:`api-password-change-required`).
    * - ``not_found``
      - 404
      - Ressource nicht gefunden.
@@ -177,6 +180,22 @@ Die Anmeldung erfolgt über ``POST /auth/login``. Bei Erfolg wird eine Sitzung a
 Den aktuellen Authentifizierungsstatus kann man mit ``GET /auth/me`` abfragen. Details siehe :doc:`api-auth`.
 
 Endpunkte wie die Suche, für die keine Anmeldung erforderlich ist, können anonym genutzt werden (abhängig von der Option „Anmeldung erforderlich" in den Systemeinstellungen).
+
+.. _api-password-change-required:
+
+Sitzungen, die ihr Passwort ändern müssen
+-----------------------------------------
+
+Meldet sich ein lokaler Benutzer mit einem Passwort an, das in ``password.invalid.admin.passwords`` aufgeführt ist (standardmäßig ``admin``), kann die Sitzung nur das Passwort ändern, bis es geändert ist. Das gilt für die Anmeldung auf der Anmeldeseite (``/login/``) und über ``POST /auth/login``. Bis dahin antwortet die v2-API mit ``403 password_change_required``, außer bei den folgenden Endpunkten.
+
+- ``/auth/password``
+- ``/auth/me``, ``/auth/login``, ``/auth/logout``
+- Die Anmeldung mit Passkey (``/auth/passkey/login/options``, ``/auth/passkey/login/verify``)
+- ``/ui/config``, ``/health``
+
+Die Änderung des Passworts mit ``POST /auth/password`` hebt die Einschränkung auf. Eine erfolgreiche Änderung macht die Sitzung ungültig; melden Sie sich daher mit dem neuen Passwort erneut an. LDAP- und SSO-Benutzer sind nicht betroffen (ein LDAP-Benutzer, der ``POST /auth/login`` mit einem aufgeführten Passwort aufruft, erhält nur ``password_change_required`` in der Antwort). Ein leeres ``password.invalid.admin.passwords`` schaltet die Prüfung ab.
+
+Auch die von Plugins bereitgestellten Web-APIs (etwa ``/api/v1``, ``/json``, ``/suggest`` und ``/mcp``) antworten einer solchen Sitzung mit ``403 password_change_required``. Anfragen ohne Sitzung, etwa Aufrufe der Admin-API und andere Anfragen, die nur ein Zugriffstoken verwenden, sind nicht betroffen.
 
 Anmeldedaten
 ------------

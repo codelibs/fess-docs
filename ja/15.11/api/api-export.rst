@@ -32,7 +32,7 @@ HTTPメソッド        GET
 リクエストパラメーター
 ----------------------
 
-``q`` 、 ``ex_q`` 、 ``fields.*`` 、 ``sort`` 、 ``lang`` など、 ``/api/v2/documents/all`` と同じ検索条件のパラメーターを指定できます（ :doc:`api-search` を参照）。これに加えて次のパラメーターがあります。
+``q`` 、 ``ex_q`` 、 ``fields.*`` 、 ``sort`` 、 ``lang`` など、 ``/api/v2/documents/all`` と同じ検索条件のパラメーターを指定できます（ :doc:`api-search` を参照）。ただし、 ``collapse_group`` は適用されません。これに加えて次のパラメーターがあります。
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: リクエストパラメーター

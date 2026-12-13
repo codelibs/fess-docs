@@ -43,7 +43,7 @@ Request Parameters
 ------------------
 
 The same search condition parameters as ``/api/v2/documents/all`` can be given, such as ``q``,
-``ex_q``, ``fields.*``, ``sort`` and ``lang`` (see :doc:`api-search`). In addition:
+``ex_q``, ``fields.*``, ``sort`` and ``lang`` (see :doc:`api-search`). ``collapse_group``, however, is not applied. In addition:
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Request Parameters

@@ -242,7 +242,7 @@ If a failure occurs mid-stream, the final line is flushed as follows:
 
 Therefore, clients must check the first key of the last line to distinguish successful completion (``data``) from a server error (``error``).
 
-The query is built using the same parameter set as ``GET /search`` (``q``, ``sort``, ``num``, ``lang``, ``ex_q``, ``collapse_group``, ``fields.*``, ``as.*``, ``track_total_hits``, ``facet.*``, ``geo.*``).
+The query is built from ``q``, ``sort``, ``lang``, ``ex_q``, ``fields.*`` and ``as.*``. ``num`` is the number of documents read from the search engine in each batch, not a limit on the stream. The results are not collapsed, and ``collapse_group``, ``start``, ``offset``, ``track_total_hits``, ``facet.*`` and ``geo.*`` are ignored.
 Scroll search is disabled by default (``api.search.scroll=false``). While it is disabled, the endpoint returns ``invalid_request`` (400). To enable it, set ``api.search.scroll=true`` in ``fess_config.properties`` (see :doc:`../config/search-scroll`).
 
 Request Parameters
@@ -265,8 +265,6 @@ The parameters explicitly specified in the spec are as follows.
      - Additional query expression. Can be specified multiple times (array).
    * - ``fields.label``
      - Filter by label name. Can be specified multiple times (array). Part of the general ``fields.<name>`` family (see ``GET /search``).
-   * - ``collapse_group``
-     - Lists the documents of one collapse group: pass the ``collapsed_docs_group`` of a hit. The search is then not collapsed. While the results are not collapsed, it filters on the content signature (this needs the CodeLibs plugins; it is ignored without them).
 
 Table: Request Parameters
 

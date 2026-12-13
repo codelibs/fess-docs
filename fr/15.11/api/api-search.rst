@@ -242,7 +242,7 @@ En cas d'échec en cours de stream, la ligne finale sera la suivante.
 
 Le client doit donc vérifier la première clé de la dernière ligne pour distinguer une fin normale (``data``) d'une erreur serveur (``error``).
 
-La requête est construite avec le même ensemble de paramètres que ``GET /search`` (``q``, ``sort``, ``num``, ``lang``, ``ex_q``, ``collapse_group``, ``fields.*``, ``as.*``, ``track_total_hits``, ``facet.*``, ``geo.*``).
+La requête est construite à partir de ``q``, ``sort``, ``lang``, ``ex_q``, ``fields.*`` et ``as.*``. ``num`` est le nombre de documents lus dans le moteur de recherche à chaque lot, et non une limite pour le flux. Les résultats ne sont pas réduits, et ``collapse_group``, ``start``, ``offset``, ``track_total_hits``, ``facet.*`` et ``geo.*`` sont ignorés.
 La recherche par défilement est désactivée par défaut (``api.search.scroll=false``). Tant qu'elle est désactivée, une erreur ``invalid_request`` (400) est retournée. Pour l'activer, définissez ``api.search.scroll=true`` dans ``fess_config.properties`` (voir :doc:`../config/search-scroll`).
 
 Paramètres de requête
@@ -265,8 +265,6 @@ Les paramètres explicitement définis dans la spécification sont les suivants.
      - Expression de requête supplémentaire. Peut être répété (tableau).
    * - ``fields.label``
      - Filtre par nom d'étiquette. Peut être répété (tableau). Fait partie de la famille générique ``fields.<name>`` (voir ``GET /search``).
-   * - ``collapse_group``
-     - Liste les documents d'un groupe de regroupement : indiquez le ``collapsed_docs_group`` d'un résultat. La recherche n'est alors pas regroupée. Tant que les résultats ne sont pas regroupés, le filtre porte sur la signature de contenu (les plugins CodeLibs sont nécessaires ; sans eux, le paramètre est ignoré).
 
 Tableau : Paramètres de requête
 

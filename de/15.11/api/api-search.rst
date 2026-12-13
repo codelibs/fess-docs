@@ -242,7 +242,7 @@ Wenn der Stream während der Übertragung fehlschlägt, wird als letzte Zeile fo
 
 Daher müssen Clients den ersten Schlüssel der letzten Zeile prüfen, um zwischen normalem Abschluss (``data``) und einem Serverfehler (``error``) zu unterscheiden.
 
-Die Abfrage wird mit denselben Parametern wie ``GET /search`` erstellt (``q``, ``sort``, ``num``, ``lang``, ``ex_q``, ``collapse_group``, ``fields.*``, ``as.*``, ``track_total_hits``, ``facet.*``, ``geo.*``).
+Die Abfrage wird aus ``q``, ``sort``, ``lang``, ``ex_q``, ``fields.*`` und ``as.*`` aufgebaut. ``num`` ist die Anzahl der Dokumente, die je Durchgang aus der Suchmaschine gelesen werden, und keine Obergrenze für den Stream. Die Ergebnisse werden nicht zusammengefasst, und ``collapse_group``, ``start``, ``offset``, ``track_total_hits``, ``facet.*`` und ``geo.*`` werden ignoriert.
 Die Scroll-Suche ist standardmäßig deaktiviert (``api.search.scroll=false``). Solange sie deaktiviert ist, gibt der Endpunkt ``invalid_request`` (400) zurück. Zum Aktivieren setzen Sie in ``fess_config.properties`` ``api.search.scroll=true`` (siehe :doc:`../config/search-scroll`).
 
 Anfrageparameter
@@ -265,8 +265,6 @@ Folgende Parameter sind in der Spezifikation explizit aufgeführt:
      - Zusätzlicher Abfrageausdruck. Kann mehrfach angegeben werden (Array).
    * - ``fields.label``
      - Filtert nach Label-Name. Kann mehrfach angegeben werden (Array). Teil der allgemeinen ``fields.<name>``-Familie (siehe ``GET /search``).
-   * - ``collapse_group``
-     - Listet die Dokumente einer Zusammenfassungsgruppe (Collapse-Gruppe) auf: Übergeben Sie das ``collapsed_docs_group`` eines Treffers. Die Suche wird dann nicht zusammengefasst. Solange die Ergebnisse nicht zusammengefasst werden, wird nach der Inhaltssignatur gefiltert (dazu sind die CodeLibs-Plugins erforderlich; ohne sie wird der Parameter ignoriert).
 
 Tabelle: Anfrageparameter
 

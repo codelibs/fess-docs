@@ -275,6 +275,9 @@ Die einzelnen Elemente von ``response`` sind wie folgt beschrieben:
    * - ``return_to``
      - string
      - Wird nur zurückgegeben, wenn der Anfragewert die Zulässigkeitsprüfung bestanden hat.
+   * - ``password_change_required``
+     - boolean
+     - Wird nur dann mit ``true`` zurückgegeben, wenn das zur Anmeldung verwendete Passwort in ``password.invalid.admin.passwords`` aufgeführt ist. Die Sitzung eines lokalen Benutzers kann nichts anderes tun, bis das Passwort geändert ist (siehe :ref:`api-password-change-required`).
 
 Fehlerantwort
 ~~~~~~~~~~~~~

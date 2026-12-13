@@ -33,7 +33,7 @@ The default administrator password (``admin`` / ``admin``) must be changed.
 
 .. note::
 
-   If you log in as ``admin`` with the initial password, the password change screen is displayed right after login. This is a prompt to change the password, not server-side enforcement (the login has already succeeded, and you can open the admin console without changing it). To make sure the password is changed, set the initial password with ``bin/fess-setup init`` or ``index.user.initial_password`` before the first startup.
+   When a local user signs in with a password listed in ``password.invalid.admin.passwords`` (``admin`` by default), the session can do nothing but change the password until it is changed. The admin console and other pages are sent to the password change page, and ``/api/v2`` answers ``403 password_change_required`` (see :ref:`api-password-change-required`). The web APIs that plugins provide (such as ``/api/v1``, ``/json``, ``/suggest`` and ``/mcp``) also answer such a session ``403 password_change_required``. Requests without a session, such as admin API calls and other requests that use only an access token, are not affected. LDAP and SSO users are not affected. An empty ``password.invalid.admin.passwords`` turns the check off. If a script uses a session that signed in with the initial password, change the password first. For a new installation, you can instead set another initial password with ``bin/fess-setup init`` or ``index.user.initial_password`` before the first startup.
 
 **Recommended Password Policy:**
 

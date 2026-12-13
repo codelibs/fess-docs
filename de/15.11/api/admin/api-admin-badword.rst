@@ -158,7 +158,7 @@ Feldbeschreibungen
      - Beschreibung
    * - ``suggest_word``
      - Ja
-     - Das auszuschließende Schlüsselwort (darf keine Leerzeichen enthalten)
+     - Auszuschließendes Schlüsselwort (darf keine Leerraumzeichen enthalten; höchstens 120 Zeichen)
 
 Response
 --------
@@ -263,6 +263,7 @@ CSV-Format
 
 - Die erste Zeile wird als Kopfzeile übersprungen (der Spaltenname ist beliebig; beim Herunterladen wird ``BadWord`` ausgegeben).
 - Ab der zweiten Zeile wird pro Zeile ein Bad Word als ``suggest_word`` angegeben.
+- Ein Wort mit mehr als 120 Zeichen wird nicht registriert, sondern übersprungen, und eine Warnung wird in ``fess.log`` geschrieben (das Löschen mit ``--`` ist nicht betroffen).
 - Zeilen, deren Wert nur aus Leerzeichen besteht, werden ignoriert.
 - Stellen Sie einem Wort ``--`` voran, um es zu löschen (z. B. löscht ``--spam`` das Wort ``spam``).
 - Die Angabe eines bereits registrierten Worts wird als Aktualisierung behandelt (der Bearbeiter und der Aktualisierungszeitpunkt werden zurückgesetzt).

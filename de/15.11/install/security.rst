@@ -33,7 +33,7 @@ Das Standard-Administratorpasswort (``admin`` / ``admin``) muss unbedingt geänd
 
 .. note::
 
-   Wenn Sie sich mit dem Initialpasswort als ``admin`` anmelden, wird unmittelbar nach der Anmeldung die Seite zum Ändern des Passworts angezeigt. Das ist ein Hinweis, der zur Änderung auffordert, keine serverseitige Erzwingung (die Anmeldung ist bereits erfolgt, und die Verwaltungsoberfläche lässt sich auch ohne Änderung öffnen). Damit das Passwort sicher geändert wird, setzen Sie das Initialpasswort vor dem ersten Start mit ``bin/fess-setup init`` oder ``index.user.initial_password``.
+   Meldet sich ein lokaler Benutzer mit einem Passwort an, das in ``password.invalid.admin.passwords`` aufgeführt ist (standardmäßig ``admin``), kann die Sitzung nur das Passwort ändern, bis es geändert ist. Die Verwaltungsoberfläche und andere Seiten werden auf die Seite zum Ändern des Passworts geleitet, und ``/api/v2`` antwortet mit ``403 password_change_required`` (siehe :ref:`api-password-change-required`). Auch die von Plugins bereitgestellten Web-APIs (etwa ``/api/v1``, ``/json``, ``/suggest`` und ``/mcp``) antworten einer solchen Sitzung mit ``403 password_change_required``. Anfragen ohne Sitzung, etwa Aufrufe der Admin-API und andere Anfragen, die nur ein Zugriffstoken verwenden, sind nicht betroffen. LDAP- und SSO-Benutzer sind nicht betroffen. Ein leeres ``password.invalid.admin.passwords`` schaltet die Prüfung ab. Verwendet ein Skript eine Sitzung, die mit dem Initialpasswort angemeldet wurde, ändern Sie zuerst das Passwort. Bei einer Neuinstallation können Sie stattdessen vor dem ersten Start mit ``bin/fess-setup init`` oder ``index.user.initial_password`` ein anderes Initialpasswort setzen.
 
 **Empfohlene Passwort-Richtlinie:**
 

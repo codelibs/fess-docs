@@ -32,7 +32,7 @@ HTTP 메서드         GET
 요청 파라미터
 -------------
 
-``q`` , ``ex_q`` , ``fields.*`` , ``sort`` , ``lang`` 등 ``/api/v2/documents/all`` 과 같은 검색 조건 파라미터를 지정할 수 있습니다( :doc:`api-search` 참조). 이와 더불어 다음 파라미터가 있습니다.
+``q`` , ``ex_q`` , ``fields.*`` , ``sort`` , ``lang`` 등 ``/api/v2/documents/all`` 과 같은 검색 조건 파라미터를 지정할 수 있습니다( :doc:`api-search` 참조). 단, ``collapse_group`` 은 적용되지 않습니다. 이와 더불어 다음 파라미터가 있습니다.
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: 요청 파라미터

@@ -114,6 +114,9 @@ El código de estado HTTP predeterminado se determina según ``error.code``.
    * - ``forbidden``
      - 403
      - No está permitido (token CSRF ausente, expirado, etc.).
+   * - ``password_change_required``
+     - 403
+     - La sesión de inicio debe cambiar primero su contraseña (consulte :ref:`api-password-change-required`).
    * - ``not_found``
      - 404
      - No se encontró el recurso.
@@ -176,6 +179,22 @@ El inicio de sesión se realiza mediante ``POST /auth/login``; si tiene éxito, 
 El estado de autenticación actual puede verificarse con ``GET /auth/me``. Consulte :doc:`api-auth` para más detalles.
 
 Los endpoints que no requieren inicio de sesión, como la búsqueda, pueden utilizarse de forma anónima (dependiendo de la opción "Inicio de sesión obligatorio" en la Configuración del sistema).
+
+.. _api-password-change-required:
+
+Sesiones que deben cambiar su contraseña
+----------------------------------------
+
+Cuando un usuario local inicia sesión con una contraseña incluida en ``password.invalid.admin.passwords`` (``admin`` de forma predeterminada), la sesión solo puede cambiar la contraseña hasta que se cambie. Esto se aplica al inicio de sesión en la página de inicio de sesión (``/login/``) y mediante ``POST /auth/login``. Hasta entonces, la API v2 responde ``403 password_change_required``, salvo en los siguientes endpoints.
+
+- ``/auth/password``
+- ``/auth/me``, ``/auth/login``, ``/auth/logout``
+- El inicio de sesión con passkey (``/auth/passkey/login/options``, ``/auth/passkey/login/verify``)
+- ``/ui/config``, ``/health``
+
+Cambiar la contraseña con ``POST /auth/password`` levanta la restricción. Un cambio correcto invalida la sesión, por lo que debe volver a iniciar sesión con la contraseña nueva. Los usuarios de LDAP y SSO no se ven afectados (un usuario de LDAP que llama a ``POST /auth/login`` con una contraseña de la lista solo recibe ``password_change_required`` en la respuesta). Un ``password.invalid.admin.passwords`` vacío desactiva la comprobación.
+
+Las API web que proporcionan los plugins (como ``/api/v1``, ``/json``, ``/suggest`` y ``/mcp``) también responden a una sesión así con ``403 password_change_required``. Las solicitudes sin sesión, como las llamadas a la API de administración y otras que solo usan un token de acceso, no se ven afectadas.
 
 Credenciales
 ------------

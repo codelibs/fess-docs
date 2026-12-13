@@ -114,6 +114,9 @@ The default HTTP status code is determined by ``error.code``.
    * - ``forbidden``
      - 403
      - Not permitted (e.g., missing or expired CSRF token).
+   * - ``password_change_required``
+     - 403
+     - The login session must change its password first (see :ref:`api-password-change-required`).
    * - ``not_found``
      - 404
      - The resource was not found.
@@ -176,6 +179,22 @@ Log in via ``POST /auth/login``; on success, a session is established and a CSRF
 The current authentication state can be checked with ``GET /auth/me``. See :doc:`api-auth` for details.
 
 Endpoints such as search that do not require login can be used anonymously (depending on the System Settings "Login Required" option).
+
+.. _api-password-change-required:
+
+Sessions that must change their password
+----------------------------------------
+
+When a local user signs in with a password listed in ``password.invalid.admin.passwords`` (``admin`` by default), the session can do nothing but change the password until it is changed. This applies to logins on the login page (``/login/``) and by ``POST /auth/login``. Until then the v2 API answers ``403 password_change_required``, except for the following endpoints.
+
+- ``/auth/password``
+- ``/auth/me``, ``/auth/login``, ``/auth/logout``
+- The passkey login (``/auth/passkey/login/options``, ``/auth/passkey/login/verify``)
+- ``/ui/config``, ``/health``
+
+Changing the password with ``POST /auth/password`` lifts the restriction. A successful change invalidates the session, so sign in again with the new password. LDAP and SSO users are not affected (an LDAP user who calls ``POST /auth/login`` with a listed password only gets ``password_change_required`` in the response). An empty ``password.invalid.admin.passwords`` turns the check off.
+
+The web APIs that plugins provide (such as ``/api/v1``, ``/json``, ``/suggest`` and ``/mcp``) also answer such a session ``403 password_change_required``. Requests without a session, such as admin API calls and other requests that use only an access token, are not affected.
 
 Credentials
 -----------

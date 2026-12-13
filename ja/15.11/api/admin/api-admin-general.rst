@@ -246,7 +246,7 @@ General APIは、|Fess| の一般設定（システム全般に関わる設定�
      - サムネイル生成の有効/無効
    * - ``result_collapsed``
      - いいえ
-     - 検索結果を何で折り畳むか： ``none`` 、 ``minhash`` 、 ``host`` 、 ``site`` 。 ``true`` と ``on`` は ``minhash`` 、 ``false`` は ``none`` として扱われます。 ``minhash`` は ``search_engine.type`` が ``vanilla`` または ``aws`` の場合は指定できません
+     - 検索結果を何で折り畳むか： ``none`` 、 ``minhash`` 、 ``host`` 、 ``site`` 。 ``true`` と ``on`` は ``minhash`` 、 ``false`` は ``none`` として扱われます。 ``search_engine.type`` が ``vanilla`` または ``aws`` の場合、 ``minhash`` （ ``true`` と ``on`` を含む）を指定してもエラーにはなりませんが、保存されず、現在の設定のままになります。そのような環境では、保存されている ``minhash`` は ``none`` として返されます
    * - ``ignore_failure_type``
      - いいえ
      - 無視するクロール失敗タイプ

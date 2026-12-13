@@ -114,6 +114,9 @@ v2 의 모든 JSON 응답은 공통 엔벨로프 구조로 반환됩니다.
    * - ``forbidden``
      - 403
      - 허가되지 않았습니다 (CSRF 토큰 누락·만료 등).
+   * - ``password_change_required``
+     - 403
+     - 비밀번호를 먼저 변경해야 하는 로그인 세션입니다( :ref:`api-password-change-required` 를 참조).
    * - ``not_found``
      - 404
      - 리소스를 찾을 수 없습니다.
@@ -176,6 +179,22 @@ v2 API 는 세션 기반 인증을 채택하고 있습니다.
 현재 인증 상태는 ``GET /auth/me`` 로 확인할 수 있습니다. 자세한 내용은 :doc:`api-auth` 를 참조하십시오.
 
 로그인이 불필요한 검색 등의 엔드포인트는 익명으로도 사용할 수 있습니다 (시스템 설정의 "로그인 필수" 옵션에 따라 다릅니다).
+
+.. _api-password-change-required:
+
+비밀번호를 변경해야 하는 세션
+-----------------------------
+
+로컬 사용자가 ``password.invalid.admin.passwords`` 에 포함된 비밀번호(기본값은 ``admin`` )로 로그인하면, 비밀번호를 변경할 때까지 해당 세션에서는 비밀번호 변경만 할 수 있습니다. 로그인 화면( ``/login/`` )과 ``POST /auth/login`` 의 로그인이 모두 대상입니다. 그동안 v2 API 는 다음 엔드포인트를 제외하고 ``403 password_change_required`` 를 반환합니다.
+
+- ``/auth/password``
+- ``/auth/me`` , ``/auth/login`` , ``/auth/logout``
+- 패스키 로그인( ``/auth/passkey/login/options`` , ``/auth/passkey/login/verify`` )
+- ``/ui/config`` , ``/health``
+
+``POST /auth/password`` 로 비밀번호를 변경하면 제한이 해제됩니다. 변경에 성공하면 세션이 무효화되므로 새 비밀번호로 다시 로그인하십시오. LDAP 및 SSO 사용자는 대상이 아닙니다(해당 비밀번호로 ``POST /auth/login`` 을 호출한 LDAP 사용자는 응답에 ``password_change_required`` 가 붙을 뿐입니다). ``password.invalid.admin.passwords`` 를 비우면 이 확인은 비활성화됩니다.
+
+플러그인이 제공하는 Web API( ``/api/v1`` , ``/json`` , ``/suggest`` , ``/mcp`` 등)도 이러한 세션에는 ``403 password_change_required`` 를 반환합니다. Admin API 호출처럼 액세스 토큰만 사용하는 세션 없는 요청은 영향을 받지 않습니다.
 
 인증 정보
 ---------

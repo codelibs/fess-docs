@@ -33,7 +33,7 @@
 
 .. note::
 
-   初期パスワードのまま ``admin`` でログインすると、ログイン直後にパスワードの変更画面が表示されます。これは変更を促す案内で、サーバー側の強制ではありません（ログインはすでに成立しており、変更せずに管理画面を開くこともできます）。パスワードの変更を確実にするには、初回起動の前に ``bin/fess-setup init`` または ``index.user.initial_password`` で初期パスワードを設定してください。
+   ローカルユーザーが ``password.invalid.admin.passwords`` に含まれるパスワード（既定では ``admin`` ）でログインすると、パスワードを変更するまで、そのセッションではパスワードの変更しかできません。管理画面などの画面はパスワードの変更画面に移動し、 ``/api/v2`` は ``403 password_change_required`` を返します（ :ref:`api-password-change-required` を参照）。プラグインが提供する Web API（ ``/api/v1`` 、 ``/json`` 、 ``/suggest`` 、 ``/mcp`` など）も、このようなセッションには ``403 password_change_required`` を返します。Admin API の呼び出しなど、アクセストークンだけを使うセッションのないリクエストは影響を受けません。LDAP や SSO のユーザーは対象外です。 ``password.invalid.admin.passwords`` を空にすると、この確認は無効になります。初期パスワードでログインしたセッションを使うスクリプトがある場合は、先にパスワードを変更してください。新規に構築する場合は、初回起動の前に ``bin/fess-setup init`` または ``index.user.initial_password`` で別の初期パスワードを設定できます。
 
 **推奨パスワードポリシー:**
 

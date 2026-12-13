@@ -32,7 +32,7 @@ HTTP 方法           GET
 请求参数
 --------
 
-可以指定 ``q``\ 、\ ``ex_q``\ 、\ ``fields.*``\ 、\ ``sort``\ 、\ ``lang`` 等与 ``/api/v2/documents/all`` 相同的搜索条件参数（请参阅 :doc:`api-search` ）。此外还有以下参数。
+可以指定 ``q``\ 、\ ``ex_q``\ 、\ ``fields.*``\ 、\ ``sort``\ 、\ ``lang`` 等与 ``/api/v2/documents/all`` 相同的搜索条件参数（请参阅 :doc:`api-search` ）。但 ``collapse_group`` 不会应用。此外还有以下参数。
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: 请求参数

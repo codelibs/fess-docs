@@ -45,7 +45,7 @@ Anfrageparameter
 ----------------
 
 Es können dieselben Suchbedingungen wie bei ``/api/v2/documents/all`` angegeben werden, etwa ``q``,
-``ex_q``, ``fields.*``, ``sort`` und ``lang`` (siehe :doc:`api-search`). Zusätzlich:
+``ex_q``, ``fields.*``, ``sort`` und ``lang`` (siehe :doc:`api-search`). ``collapse_group`` wird jedoch nicht angewendet. Zusätzlich:
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Anfrageparameter

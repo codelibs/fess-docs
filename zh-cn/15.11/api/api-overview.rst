@@ -114,6 +114,9 @@ v2 的所有 JSON 响应均以公共信封结构返回。
    * - ``forbidden``
      - 403
      - 操作不被允许（如缺少或过期的 CSRF 令牌等）。
+   * - ``password_change_required``
+     - 403
+     - 该登录会话必须先修改密码（参见 :ref:`api-password-change-required` ）。
    * - ``not_found``
      - 404
      - 找不到资源。
@@ -176,6 +179,22 @@ v2 API 采用基于会话的认证方式。
 当前认证状态可通过 ``GET /auth/me`` 查询。详情请参阅 :doc:`api-auth`。
 
 无需登录的搜索等端点可以匿名使用（取决于系统设置中的"需要登录"选项）。
+
+.. _api-password-change-required:
+
+必须修改密码的会话
+------------------
+
+当本地用户使用 ``password.invalid.admin.passwords`` 中列出的密码（默认为 ``admin`` ）登录时，在修改密码之前，该会话只能修改密码。通过登录页面（ ``/login/`` ）和 ``POST /auth/login`` 的登录都适用。在此期间，除以下端点外，v2 API 返回 ``403 password_change_required`` 。
+
+- ``/auth/password``
+- ``/auth/me`` 、 ``/auth/login`` 、 ``/auth/logout``
+- 通行密钥登录（ ``/auth/passkey/login/options`` 、 ``/auth/passkey/login/verify`` ）
+- ``/ui/config`` 、 ``/health``
+
+使用 ``POST /auth/password`` 修改密码后即解除限制。修改成功后会话失效，请使用新密码重新登录。LDAP 和 SSO 用户不受影响（使用列表中的密码调用 ``POST /auth/login`` 的 LDAP 用户，只会在响应中得到 ``password_change_required`` ）。将 ``password.invalid.admin.passwords`` 留空即可关闭此检查。
+
+插件提供的 Web API（如 ``/api/v1`` 、 ``/json`` 、 ``/suggest`` 、 ``/mcp`` ）对这样的会话同样返回 ``403 password_change_required`` 。没有会话的请求（例如 Admin API 调用等仅使用访问令牌的请求）不受影响。
 
 认证信息
 --------

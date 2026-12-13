@@ -33,7 +33,7 @@
 
 .. note::
 
-   使用初始密码以 ``admin`` 登录后，会立即显示修改密码的页面。这只是促使修改的提示，并非服务器端的强制要求（登录已经成立，不修改密码也可以打开管理页面）。为确保修改密码，请在首次启动之前通过 ``bin/fess-setup init`` 或 ``index.user.initial_password`` 设置初始密码。
+   当本地用户使用 ``password.invalid.admin.passwords`` 中列出的密码（默认为 ``admin`` ）登录时，在修改密码之前，该会话只能修改密码。管理页面等页面会跳转到修改密码页面， ``/api/v2`` 返回 ``403 password_change_required`` （参见 :ref:`api-password-change-required` ）。插件提供的 Web API（如 ``/api/v1`` 、 ``/json`` 、 ``/suggest`` 、 ``/mcp`` ）对这样的会话同样返回 ``403 password_change_required`` 。没有会话的请求（例如 Admin API 调用等仅使用访问令牌的请求）不受影响。LDAP 和 SSO 用户不受影响。将 ``password.invalid.admin.passwords`` 留空即可关闭此检查。如果有脚本使用以初始密码登录的会话，请先修改密码。新安装时，也可以在首次启动之前通过 ``bin/fess-setup init`` 或 ``index.user.initial_password`` 设置其他初始密码。
 
 **推荐密码策略:**
 

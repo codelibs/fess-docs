@@ -275,6 +275,9 @@ Content-Type 为 ``application/json``\ （字符集 UTF-8）。请求体大小�
    * - ``return_to``
      - string
      - 仅当请求值通过允许列表时才回显。
+   * - ``password_change_required``
+     - boolean
+     - 仅当登录所用的密码在 ``password.invalid.admin.passwords`` 中时返回 ``true`` 。在修改密码之前，本地用户的会话无法进行其他操作（参见 :ref:`api-password-change-required` ）。
 
 错误响应
 --------
