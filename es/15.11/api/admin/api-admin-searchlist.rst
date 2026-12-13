@@ -121,10 +121,6 @@ Parámetros
      - String[]
      - No
      - Condiciones de búsqueda avanzada. Cualquier ``as.<name>`` (ej. ``as.q``) se pasa al constructor de condiciones de búsqueda avanzada. Se puede especificar repetidamente por nombre.
-   * - ``collapse_group``
-     - String
-     - No
-     - Lista los documentos de un grupo de colapso: indique el ``collapsed_docs_group`` de un resultado. La búsqueda ya no se colapsa. Mientras los resultados no se colapsan, filtra por la firma de contenido (requiere los plugins de CodeLibs; se ignora sin ellos).
 
 .. note::
 

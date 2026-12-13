@@ -250,7 +250,7 @@ settings are specified as the strings ``"true"`` / ``"false"``.
      - Enable/disable thumbnail generation
    * - ``result_collapsed``
      - No
-     - What the search results are collapsed by: ``none``, ``minhash``, ``host`` or ``site``. ``true`` and ``on`` are read as ``minhash`` and ``false`` as ``none``. ``minhash`` cannot be set when ``search_engine.type`` is ``vanilla`` or ``aws``
+     - What the search results are collapsed by: ``none``, ``minhash``, ``host`` or ``site``. ``true`` and ``on`` are read as ``minhash`` and ``false`` as ``none``. When ``search_engine.type`` is ``vanilla`` or ``aws``, specifying ``minhash`` (including ``true`` and ``on``) is not an error, but it is not saved and the current setting is kept. There, a stored ``minhash`` is returned as ``none``
    * - ``ignore_failure_type``
      - No
      - Crawl failure types to ignore

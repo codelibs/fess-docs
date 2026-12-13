@@ -46,7 +46,7 @@ Parámetros de solicitud
 -----------------------
 
 Se pueden indicar los mismos parámetros de condición de búsqueda que en ``/api/v2/documents/all``,
-como ``q``, ``ex_q``, ``fields.*``, ``sort`` y ``lang`` (consulte :doc:`api-search`). Además:
+como ``q``, ``ex_q``, ``fields.*``, ``sort`` y ``lang`` (consulte :doc:`api-search`). Sin embargo, ``collapse_group`` no se aplica. Además:
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Parámetros de solicitud

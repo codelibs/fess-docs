@@ -275,6 +275,9 @@ Each element of ``response`` is as follows:
    * - ``return_to``
      - string
      - Echoed only if the request value passed the allowlist.
+   * - ``password_change_required``
+     - boolean
+     - Returned as ``true`` only when the password used to sign in is listed in ``password.invalid.admin.passwords``. The session of a local user can do nothing else until the password is changed (see :ref:`api-password-change-required`).
 
 Error Response
 --------------

@@ -629,10 +629,67 @@ Docker 版::
    由于重新索引会以新的映射重建索引，在没有 k-NN 插件的 OpenSearch 中会失败。
    请确认步骤 4 中的注意事项。
 
+从 15.10 升级到 15.11
+=====================
+
+本节的变更适用于所有升级到 15.11 的情况。如果从 15.9 或更早版本升级，请同时阅读后续各节。
+
+.. _upgrade-1511-password-change:
+
+使用初始密码登录后只能修改密码
+------------------------------
+
+直到 15.10，使用 ``password.invalid.admin.passwords`` 中列出的密码（默认为 ``admin`` 用户的 ``admin`` ）登录时会要求设置新密码，但登录已经成立，不修改也可以使用管理页面和 ``/api/v2`` 。在 15.11 中，本地用户通过登录页面或 ``POST /api/v2/auth/login`` 使用此类密码打开的会话，在修改密码之前只能修改密码。管理页面等页面会跳转到修改密码页面， ``/api/v2`` 返回 ``403 password_change_required`` （仍可使用的端点请参见 :ref:`api-password-change-required` ）。插件提供的 Web API（如 ``/api/v1`` 、 ``/json`` 、 ``/suggest`` 、 ``/mcp`` ）对这样的会话同样返回 ``403 password_change_required`` 。没有会话的请求（例如 Admin API 调用等仅使用访问令牌的请求）不受影响。LDAP 和 SSO 用户不受影响。将 ``password.invalid.admin.passwords`` 留空即可关闭此检查。
+
+如果有脚本使用以初始密码登录的会话，请先修改密码。新安装时，也可以在创建 ``admin`` 用户的首次启动之前运行 ``bin/fess-setup init`` ，或设置 ``index.user.initial_password`` （也可以通过环境变量 ``FESS_CONFIG_INDEX_USER_INITIAL_PASSWORD`` 指定）。
+
+如果 ``admin`` 用户的密码仍在该列表中， |Fess| 会在启动时向 ``fess.log`` 输出警告。请以 ``admin`` 登录并设置新密码，或使用其他管理员账户在用户页面中修改。
+
+升级之前打开的登录会话不受限制，即使它是用此类密码打开的。在 15.10 和 15.11 节点同时运行期间，15.10 节点不施加此限制，由 15.10 节点保存过的会话也不再受限制。请在升级后修改此类账户的密码。
+
+.. _upgrade-1511-result-collapsing:
+
+折叠搜索结果：新增主机和站点，名称变更
+--------------------------------------
+
+常规页面的“折叠重复结果”（ ``result.collapsed`` ）不再是开/关选项，而是从 ``none`` 、 ``minhash`` （相似内容，即以前的“开”）、 ``host`` 、 ``site`` 中选择。已保存的 ``true`` 和 ``on`` 视为 ``minhash`` ， ``false`` 视为 ``none`` ，因此无需修改。 ``host`` 和 ``site`` 不需要插件，因此当 ``search_engine.type`` 为 ``vanilla`` 或 ``aws`` 时也可以选择（不能使用 ``minhash`` ）。使用 ``host`` 或 ``site`` 时， ``record_count`` 、页数和搜索日志的命中数统计的是主机或站点的数量，而不是文档数。管理 API（ ``/api/admin/general`` 的 ``result_collapsed`` ）返回类型名称而不是 ``true`` / ``false`` （两种形式都可以作为输入）。
+
+如果您有自己的客户端或主题，请修改以下名称。旧名称不再读取。随附的主题使用新名称。
+
+.. list-table::
+   :header-rows: 1
+
+   * - 15.10 及以前
+     - 15.11
+   * - 响应中的 ``similar_docs_count``
+     - ``collapsed_docs_count``
+   * - 响应中的 ``similar_docs_hash``
+     - ``collapsed_docs_group``
+   * - 搜索参数 ``sdh``
+     - ``collapse_group``
+
+这些响应键的前缀 ``query.collapse.inner.hits.name`` ，其默认值由 ``similar_docs`` 改为 ``collapsed_docs`` 。 ``fess_config.properties`` 中设置的值会保留，键也沿用该前缀。随附的主题只读取 ``collapsed_docs_*`` ，因此如果仍留有 ``query.collapse.inner.hits.name=similar_docs`` ，请改为 ``collapsed_docs`` 。
+
+在 15.11 中修改折叠设置后，值会以 ``minhash`` 等类型名称保存。15.10 将这些名称视为关闭，因此退回 15.10 后折叠会被禁用。
+
+.. _upgrade-1511-ai-summary:
+
+AI 摘要（Experimental）
+-----------------------
+
+AI 摘要是 15.11 新增的 Experimental 功能，默认禁用。 ``POST /api/v2/search/summary`` 返回搜索排名靠前结果的简短摘要。只有支持该功能的主题才能显示摘要：内置的 ``bootstrap`` 主题不支持， `fess-themes <https://github.com/codelibs/fess-themes>`__ 仓库中的 ``helpdesk`` 主题（15.11.6 及以上）支持。启用它需要 ``rag.summary.enabled=true`` 和 LLM 插件（ ``rag.llm.name`` ），不需要 ``rag.chat.enabled`` 。禁用期间，该端点返回 ``400`` ``invalid_request`` ， ``GET /api/v2/ui/config`` 的 ``features.ai_summary_enabled`` 为 ``false`` 。启用后，启动时会向 ``fess.log`` 输出警告。详情请参阅 :ref:`rag-summary` 和 :doc:`../api/api-summary` 。
+
+.. _upgrade-1511-chat-errors:
+
+聊天 API 中 LLM 错误的状态码
+----------------------------
+
+``POST /api/v2/chat`` 对 LLM 的失败返回各自的状态码。直到 15.10，这类失败全部为 ``500`` ``internal_error`` 。在 15.11 中，LLM 受到速率限制、无法连接、响应过慢、拒绝认证信息、缺少模型或不可用时返回 ``503`` ``service_unavailable`` ， ``error.details.error_code`` 中是 LLM 的错误码。只把 ``500`` 当作失败处理的客户端，也需要处理 ``503`` 。请参阅 :doc:`../api/api-chat` 。
+
 从 15.9 升级到 15.11
 ====================
 
-本节的变更适用于升级到 15.11 的所有情况。如果从 15.8 或更早版本升级，请在阅读本节之后，继续阅读下一节“从 15.8 升级到 15.11”。
+本节的变更适用于从 15.9 或更早版本升级到 15.11 的情况。如果从 15.8 或更早版本升级，请在阅读本节之后，继续阅读下一节“从 15.8 升级到 15.11”。
 
 .. _upgrade-1510-client-ip:
 
@@ -687,6 +744,10 @@ Docker 版::
      - ``noscript,script,style,header,footer,aside,nav,a[rel=nofollow]``
      - ``noscript,script,style,template,header,footer,aside,nav,a[rel=nofollow]``
      - 使用 15.11 的值时， ``<template>`` 元素的内容不再属于 HTML 页面的索引文本。保留 15.9 的值时，仍像以前一样被索引。添加 ``template`` 即可采用新行为；已建立索引的文档只有在重新爬取后才会改变。
+   * - ``query.collapse.inner.hits.name``
+     - ``similar_docs``
+     - ``collapsed_docs``
+     - 响应键仍为 ``similar_docs_*`` 。随附的主题只读取 ``collapsed_docs_*`` ，因此不会显示折叠的文档数。请改为 ``collapsed_docs`` 。
    * - ``online.help.name.sereq``
      - ``sereq``
      - ``esreq``
@@ -838,7 +899,6 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 - 已登录的用户打开 ``/login/`` 时，会被重定向到登录后会进入的页面：管理员为仪表板，拥有管理角色的用户为其角色允许访问的第一个管理页面，其他用户为搜索页面。匿名访问者仍会看到登录表单。要以其他账户登录，请先注销。其他网站上指向 ``/logout/`` 的链接（见上文）会保留会话，因此同样会到达该页面。
 - 以 ``$2b$`` （Python 的 bcrypt 及许多其他系统）或 ``$2y$`` （PHP、 ``htpasswd -B`` ）开头的已保存 ``{bcrypt}`` 哈希，现在会像 ``$2a$`` 哈希一样被验证。直到 15.9，此类用户的登录总是失败。新的哈希仍以 ``$2a$`` 写入。
 - 搜索引擎无法连接时，管理控制台返回 ``503`` （15.9 及更早版本为 500），登录表单会显示搜索引擎不可用的提示，而不是错误页面。搜索引擎不可用期间， ``/go/`` （搜索结果的链接）也会返回 ``503`` （15.9 及更早版本为 ``404`` ）。这些 ``503`` 响应带有 ``Retry-After: 5`` 。搜索引擎重置连接时也会被视为不可用，因此返回 ``503`` 而不是 ``500`` 。
-- ``POST /api/v2/chat`` 对 LLM 的失败返回各自的状态码。直到 15.10，这类失败全部为 ``500`` ``internal_error`` 。在 15.11 中，LLM 受到速率限制、无法连接、响应过慢、拒绝认证信息、缺少模型或不可用时返回 ``503`` ``service_unavailable`` ， ``error.details.error_code`` 中是 LLM 的错误码。只把 ``500`` 当作失败处理的客户端，也需要处理 ``503`` 。请参阅 :doc:`../api/api-chat` 。
 - 当某个 |Fess| 索引拒绝写入（带有写入阻止）时， ``GET /api/v2/health`` 的 ``engine.status`` 为 ``YELLOW`` ，直到 15.9 为 ``GREEN`` 。不属于 |Fess| 的索引上的写入阻止会被忽略。
 - 15.11 的 SAML 插件（ ``fess-sso-saml`` ）使用 saml4j 代替 java-saml。旧库中有而新库不使用的 ``saml.*`` 属性，例如 ``saml.security.digest_algorithm`` 或 ``saml.sp.contact`` ，会被忽略；会向 ``fess.log`` 输出一条列出它们的警告。15.11 的 OpenID Connect 插件（ ``fess-sso-oidc`` ）默认使用 PKCE（S256）。对于拒绝 PKCE 的 OpenID 提供方，请在 ``system.properties`` 中设置 ``oic.pkce=false`` （请参阅 :doc:`../config/sso-oidc` ）。
 - 设为 ``entraid.use.ds=true`` （默认值）时，15.11 的 Entra ID 插件（ ``fess-sso-entraid`` ）仅对租户的成员帐户（Microsoft Graph 中 ``userType`` 为 ``Member`` ）将登录用户名称的本地部分（ ``name@domain`` 中的 ``name`` ）添加为用户级权限。15.9 及之前对来宾帐户也会添加。来宾仅能通过该权限找到的文档将不再对其显示；完整的用户名和对象 ID 仍然是权限。登录刚完成、Microsoft Graph 作出响应之前，成员也暂时没有该权限。无论 ``entraid.use.ds`` 如何设置，如果在得到响应之前查询帐户是否为成员失败，搜索界面会提示用户无法完整加载其组和角色权限（请参阅 :doc:`../config/sso-entraid` ）。

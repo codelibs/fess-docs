@@ -662,10 +662,67 @@ For major version upgrades, it is recommended to recreate the index.
    Re-indexing rebuilds the index with the new mapping, so it fails on an OpenSearch without the
    k-NN plugin. Review the notes in Step 4.
 
+Upgrading from 15.10 to 15.11
+=============================
+
+The changes in this section concern every upgrade to 15.11. If you upgrade from 15.9 or earlier, read the following sections too.
+
+.. _upgrade-1511-password-change:
+
+A login with the initial password can only change the password
+--------------------------------------------------------------
+
+Up to 15.10, signing in with a password listed in ``password.invalid.admin.passwords`` (by default ``admin`` for the ``admin`` user) asked for a new password, but you were already signed in and could use the admin console and ``/api/v2`` without changing it. In 15.11, a session that a local user opens with such a password, on the login page or by ``POST /api/v2/auth/login``, can do nothing but change the password until it is changed. The admin console and other pages are sent to the password change page, and ``/api/v2`` answers ``403 password_change_required`` (see :ref:`api-password-change-required` for the endpoints that stay available). The web APIs that plugins provide (such as ``/api/v1``, ``/json``, ``/suggest`` and ``/mcp``) also answer such a session ``403 password_change_required``. Requests without a session, such as admin API calls and other requests that use only an access token, are not affected. LDAP and SSO users are not affected. An empty ``password.invalid.admin.passwords`` turns the check off.
+
+For a script that uses a session signed in with the initial password, change the password first. For a new installation, you can also run ``bin/fess-setup init`` or set ``index.user.initial_password`` (also possible with the environment variable ``FESS_CONFIG_INDEX_USER_INITIAL_PASSWORD``) before the first startup, which creates the ``admin`` user.
+
+While the ``admin`` user still has a listed password, |Fess| writes a warning to ``fess.log`` at startup. Sign in as ``admin`` and set a new password, or change it on the Users page from another administrator account.
+
+A login session opened before the upgrade is not restricted, even if it was opened with such a password. While 15.10 and 15.11 nodes run together, a 15.10 node does not apply the restriction, and a session that a 15.10 node has stored is no longer restricted. Change the password of such an account after the upgrade.
+
+.. _upgrade-1511-result-collapsing:
+
+Result collapsing: host and site, and new names
+-----------------------------------------------
+
+"Collapse Duplicate Results" on the General screen (``result.collapsed``) is no longer an on/off switch. It is one of ``none``, ``minhash`` (similar content, the former "on"), ``host`` and ``site``. A stored ``true`` or ``on`` is read as ``minhash`` and ``false`` as ``none``, so nothing has to be changed. ``host`` and ``site`` need no plugin, so they can also be chosen when ``search_engine.type`` is ``vanilla`` or ``aws`` (``minhash`` cannot be used there). With ``host`` or ``site``, ``record_count``, the number of pages and the hit count of the search log count hosts or sites, not documents. The admin API (``result_collapsed`` of ``/api/admin/general``) returns the type name instead of ``true`` / ``false`` (both forms are accepted as input).
+
+If you have your own client or theme, change the following names. The old names are not read. The bundled theme uses the new names.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Up to 15.10
+     - 15.11
+   * - ``similar_docs_count`` in the response
+     - ``collapsed_docs_count``
+   * - ``similar_docs_hash`` in the response
+     - ``collapsed_docs_group``
+   * - Search parameter ``sdh``
+     - ``collapse_group``
+
+The default of ``query.collapse.inner.hits.name``, the prefix of these response keys, changed from ``similar_docs`` to ``collapsed_docs``. A value set in ``fess_config.properties`` is kept, and the keys keep that prefix. The bundled theme reads only ``collapsed_docs_*``, so if ``query.collapse.inner.hits.name=similar_docs`` is still there, change it to ``collapsed_docs``.
+
+When you change the collapse setting in 15.11, it is stored as a type name such as ``minhash``. 15.10 reads these names as off, so collapsing is disabled if you go back to 15.10.
+
+.. _upgrade-1511-ai-summary:
+
+AI summary (experimental)
+-------------------------
+
+The AI summary is a new experimental feature of 15.11 and is disabled by default. ``POST /api/v2/search/summary`` returns a short summary of the top hits of a search. Only a theme that supports it can show the summary: the bundled ``bootstrap`` theme does not, and the ``helpdesk`` theme of the `fess-themes <https://github.com/codelibs/fess-themes>`__ repository (15.11.6 or later) does. It needs ``rag.summary.enabled=true`` and an LLM plugin (``rag.llm.name``), but not ``rag.chat.enabled``. While it is disabled, the endpoint answers ``400`` ``invalid_request`` and ``features.ai_summary_enabled`` of ``GET /api/v2/ui/config`` is ``false``. While it is enabled, a warning is written to ``fess.log`` at startup. See :ref:`rag-summary` and :doc:`../api/api-summary`.
+
+.. _upgrade-1511-chat-errors:
+
+Status of LLM errors in the chat API
+------------------------------------
+
+``POST /api/v2/chat`` answers a failure of the LLM with its own status. Up to 15.10 every such failure was ``500`` ``internal_error``. 15.11 answers ``503`` ``service_unavailable`` when the LLM is rate limited, unreachable, too slow, refuses the credentials, does not have the model or is not available, and ``error.details.error_code`` carries the error code of the LLM. A client that treated ``500`` as the only failure must also handle ``503``. See :doc:`../api/api-chat`.
+
 Upgrading from 15.9 to 15.11
 ============================
 
-The changes in this section apply to every upgrade to 15.11. If you are upgrading from 15.8 or earlier, also read the section "Upgrading from 15.8 to 15.11" that follows.
+The changes in this section apply to upgrades to 15.11 from 15.9 or earlier. If you are upgrading from 15.8 or earlier, also read the section "Upgrading from 15.8 to 15.11" that follows.
 
 .. _upgrade-1510-client-ip:
 
@@ -720,6 +777,10 @@ The ZIP procedure in Step 3 copies ``fess_config.properties`` from the old insta
      - ``noscript,script,style,header,footer,aside,nav,a[rel=nofollow]``
      - ``noscript,script,style,template,header,footer,aside,nav,a[rel=nofollow]``
      - With the 15.11 value, the content of a ``<template>`` element is no longer part of the indexed text of an HTML page. With the 15.9 value kept, it is indexed as before. Add ``template`` to take the new behavior; documents already indexed change only when they are crawled again.
+   * - ``query.collapse.inner.hits.name``
+     - ``similar_docs``
+     - ``collapsed_docs``
+     - The response keys stay ``similar_docs_*``. The bundled theme reads only ``collapsed_docs_*``, so the number of collapsed documents is not shown. Change it to ``collapsed_docs``.
    * - ``online.help.name.sereq``
      - ``sereq``
      - ``esreq``
@@ -871,7 +932,6 @@ Other Behavior Changes
 - A user who is already signed in and opens ``/login/`` is redirected to the page a login would lead to: the dashboard for an administrator, the first admin screen the roles allow for a user with an admin role, and the search screen for anyone else. An anonymous visitor still gets the login form. To sign in as another account, sign out first. A link on another site to ``/logout/`` (see above) keeps the session and therefore also ends on that page.
 - A stored ``{bcrypt}`` hash with the ``$2b$`` prefix (Python's bcrypt and many other systems) or the ``$2y$`` prefix (PHP, ``htpasswd -B``) now verifies like a ``$2a$`` one. Up to 15.9 the login of such a user always failed. New hashes are still written as ``$2a$``.
 - While the search engine cannot be reached, the admin console answers ``503`` (500 up to 15.9), and the login form shows a notice that the search engine is not available instead of an error page. ``/go/`` (the link of a search result) also answers ``503`` while the search engine is not available (``404`` up to 15.9). These ``503`` answers carry ``Retry-After: 5``. A connection reset by the search engine is treated as unavailable as well, so the answer is ``503`` instead of ``500``.
-- ``POST /api/v2/chat`` answers a failure of the LLM with its own status. Up to 15.10 every such failure was ``500`` ``internal_error``. 15.11 answers ``503`` ``service_unavailable`` when the LLM is rate limited, unreachable, too slow, refuses the credentials, does not have the model or is not available, and ``error.details.error_code`` carries the error code of the LLM. A client that treated ``500`` as the only failure must also handle ``503``. See :doc:`../api/api-chat`.
 - ``engine.status`` of ``GET /api/v2/health`` is ``YELLOW`` while a |Fess| index refuses writes (it has a write block) and was ``GREEN`` up to 15.9. A write block on an index that does not belong to |Fess| is ignored.
 - The SAML plugin (``fess-sso-saml``) of 15.11 uses saml4j instead of java-saml. A ``saml.*`` property that the old library had and the new one does not use, such as ``saml.security.digest_algorithm`` or ``saml.sp.contact``, is ignored; one warning that names them is written to ``fess.log``. The OpenID Connect plugin (``fess-sso-oidc``) of 15.11 uses PKCE (S256) by default. Set ``oic.pkce=false`` in ``system.properties`` for an OpenID provider that rejects it (see :doc:`../config/sso-oidc`).
 - With ``entraid.use.ds=true`` (the default), the Entra ID plugin (``fess-sso-entraid``) of 15.11 adds the local part of the signed-in user's name (``name`` of ``name@domain``) as a user-level permission only for a member account of the tenant (``userType`` is ``Member`` in Microsoft Graph). Up to 15.9 it was added for guest accounts as well. A document that a guest could find only through that permission no longer appears for the guest; the full user name and the object ID are still permissions. Right after login, until Microsoft Graph has answered, a member does not hold that permission yet either. Whatever ``entraid.use.ds`` is, if the lookup of whether the account is a member fails before it has been answered, the search screen tells the user that their group and role permissions could not be fully loaded (see :doc:`../config/sso-entraid`).

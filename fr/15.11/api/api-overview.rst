@@ -114,6 +114,9 @@ Le code de statut HTTP par défaut est déterminé en fonction de ``error.code``
    * - ``forbidden``
      - 403
      - Non autorisé (jeton CSRF manquant ou expiré, etc.).
+   * - ``password_change_required``
+     - 403
+     - La session de connexion doit d'abord changer son mot de passe (voir :ref:`api-password-change-required`).
    * - ``not_found``
      - 404
      - Ressource introuvable.
@@ -176,6 +179,22 @@ La connexion s'effectue via ``POST /auth/login`` ; en cas de succès, une sessio
 L'état d'authentification actuel peut être consulté via ``GET /auth/me``. Pour plus de détails, voir :doc:`api-auth`.
 
 Les points de terminaison qui ne nécessitent pas de connexion, comme la recherche, peuvent être utilisés de manière anonyme (selon l'option « Connexion requise » des Paramètres système).
+
+.. _api-password-change-required:
+
+Sessions devant changer leur mot de passe
+-----------------------------------------
+
+Lorsqu'un utilisateur local se connecte avec un mot de passe figurant dans ``password.invalid.admin.passwords`` (``admin`` par défaut), la session ne peut que changer le mot de passe tant qu'il n'a pas été changé. Cela vaut pour la connexion sur la page de connexion (``/login/``) et par ``POST /auth/login``. Jusque-là, l'API v2 répond ``403 password_change_required``, sauf pour les endpoints suivants.
+
+- ``/auth/password``
+- ``/auth/me``, ``/auth/login``, ``/auth/logout``
+- La connexion par passkey (``/auth/passkey/login/options``, ``/auth/passkey/login/verify``)
+- ``/ui/config``, ``/health``
+
+Le changement du mot de passe avec ``POST /auth/password`` lève la restriction. Un changement réussi invalide la session : reconnectez-vous avec le nouveau mot de passe. Les utilisateurs LDAP et SSO ne sont pas concernés (un utilisateur LDAP qui appelle ``POST /auth/login`` avec un mot de passe de la liste reçoit seulement ``password_change_required`` dans la réponse). Un ``password.invalid.admin.passwords`` vide désactive la vérification.
+
+Les API web fournies par des plugins (comme ``/api/v1``, ``/json``, ``/suggest`` et ``/mcp``) répondent elles aussi ``403 password_change_required`` à une telle session. Les requêtes sans session, par exemple les appels à l'API d'administration et les autres requêtes qui n'utilisent qu'un jeton d'accès, ne sont pas concernées.
 
 Informations d'authentification
 -------------------------------

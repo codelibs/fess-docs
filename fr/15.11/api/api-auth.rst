@@ -275,6 +275,9 @@ Les détails de chaque élément de ``response`` sont les suivants.
    * - ``return_to``
      - string
      - Renvoyé uniquement si la valeur de la requête a passé la liste d'autorisation.
+   * - ``password_change_required``
+     - boolean
+     - Renvoyé à ``true`` uniquement lorsque le mot de passe utilisé pour la connexion figure dans ``password.invalid.admin.passwords``. La session d'un utilisateur local ne peut rien faire d'autre tant que le mot de passe n'a pas été changé (voir :ref:`api-password-change-required`).
 
 Réponse d'erreur
 ~~~~~~~~~~~~~~~~

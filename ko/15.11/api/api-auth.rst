@@ -275,6 +275,9 @@ Content-Type 은 ``application/json`` (문자 인코딩 UTF-8) 입니다. 요청
    * - ``return_to``
      - string
      - 요청 값이 허용 목록을 통과한 경우에만 에코됩니다.
+   * - ``password_change_required``
+     - boolean
+     - 로그인에 사용한 비밀번호가 ``password.invalid.admin.passwords`` 에 포함된 경우에만 ``true`` 로 반환합니다. 로컬 사용자의 세션은 비밀번호를 변경할 때까지 다른 작업을 할 수 없습니다( :ref:`api-password-change-required` 를 참조).
 
 오류 응답
 ---------

@@ -259,7 +259,7 @@ Admin-Oberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
      - Generierung von Vorschaubildern aktivieren/deaktivieren
    * - ``result_collapsed``
      - Nein
-     - Wonach die Suchergebnisse zusammengefasst werden: ``none``, ``minhash``, ``host`` oder ``site``. ``true`` und ``on`` werden als ``minhash`` und ``false`` als ``none`` gelesen. ``minhash`` kann nicht gesetzt werden, wenn ``search_engine.type`` ``vanilla`` oder ``aws`` ist
+     - Wonach die Suchergebnisse zusammengefasst werden: ``none``, ``minhash``, ``host`` oder ``site``. ``true`` und ``on`` werden als ``minhash`` und ``false`` als ``none`` gelesen. Ist ``search_engine.type`` ``vanilla`` oder ``aws``, führt die Angabe von ``minhash`` (auch ``true`` und ``on``) nicht zu einem Fehler, der Wert wird aber nicht gespeichert und die aktuelle Einstellung bleibt erhalten. Dort wird ein gespeichertes ``minhash`` als ``none`` zurückgegeben
    * - ``ignore_failure_type``
      - Nein
      - Zu ignorierende Crawl-Fehlertypen

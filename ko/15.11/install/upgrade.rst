@@ -643,10 +643,67 @@ Docker 버전::
    재인덱싱에서는 새로운 매핑으로 인덱스가 다시 생성되므로, k-NN 플러그인이
    없는 OpenSearch에서는 실패합니다. 단계 4의 주의사항을 확인하십시오.
 
+15.10에서 15.11로의 업그레이드
+==============================
+
+이 섹션의 변경 사항은 15.11로의 모든 업그레이드에 해당합니다. 15.9 이하에서 업그레이드하는 경우에는 이어지는 섹션도 읽으십시오.
+
+.. _upgrade-1511-password-change:
+
+초기 비밀번호로 로그인하면 비밀번호 변경만 가능
+-----------------------------------------------
+
+15.10까지는 ``password.invalid.admin.passwords`` 에 포함된 비밀번호(기본값은 ``admin`` 사용자의 ``admin`` )로 로그인하면 비밀번호 변경을 요구받았지만, 로그인은 이미 성립되어 있어 변경하지 않아도 관리 화면과 ``/api/v2`` 를 사용할 수 있었습니다. 15.11에서는 로컬 사용자가 로그인 화면 또는 ``POST /api/v2/auth/login`` 에서 그러한 비밀번호로 연 세션은 비밀번호를 변경할 때까지 비밀번호 변경만 할 수 있습니다. 관리 화면 등의 화면은 비밀번호 변경 화면으로 이동하고, ``/api/v2`` 는 ``403 password_change_required`` 를 반환합니다(계속 사용할 수 있는 엔드포인트는 :ref:`api-password-change-required` 를 참조). 플러그인이 제공하는 Web API( ``/api/v1`` , ``/json`` , ``/suggest`` , ``/mcp`` 등)도 이러한 세션에는 ``403 password_change_required`` 를 반환합니다. Admin API 호출처럼 액세스 토큰만 사용하는 세션 없는 요청은 영향을 받지 않습니다. LDAP 및 SSO 사용자는 대상이 아닙니다. ``password.invalid.admin.passwords`` 를 비우면 이 확인은 비활성화됩니다.
+
+초기 비밀번호로 로그인한 세션을 사용하는 스크립트는 먼저 비밀번호를 변경하십시오. 새로 구축하는 경우에는 ``admin`` 사용자가 생성되는 최초 시작 전에 ``bin/fess-setup init`` 을 실행하거나 ``index.user.initial_password`` (환경 변수 ``FESS_CONFIG_INDEX_USER_INITIAL_PASSWORD`` 로도 지정 가능)를 설정할 수도 있습니다.
+
+``admin`` 사용자의 비밀번호가 목록에 포함된 상태이면 |Fess| 는 시작할 때 ``fess.log`` 에 경고를 출력합니다. ``admin`` 으로 로그인하여 새 비밀번호를 설정하거나, 다른 관리자 계정으로 사용자 화면에서 변경하십시오.
+
+업그레이드 전에 연 로그인 세션은 그러한 비밀번호로 연 것이라도 제한되지 않습니다. 15.10과 15.11 노드가 함께 동작하는 동안에는 15.10 노드는 이 제한을 적용하지 않으며, 15.10 노드가 저장한 세션은 더 이상 제한되지 않습니다. 해당 계정의 비밀번호는 업그레이드 후에 변경하십시오.
+
+.. _upgrade-1511-result-collapsing:
+
+검색 결과 접기: 호스트·사이트 추가와 이름 변경
+----------------------------------------------
+
+일반 화면의 "중복 결과 접기"( ``result.collapsed`` )는 더 이상 켜기/끄기 설정이 아니라 ``none`` , ``minhash`` (유사 콘텐츠, 이전의 "켜기"), ``host`` , ``site`` 중 하나를 선택하는 설정입니다. 저장되어 있는 ``true`` 와 ``on`` 은 ``minhash`` , ``false`` 는 ``none`` 으로 읽히므로 변경할 필요가 없습니다. ``host`` 와 ``site`` 는 플러그인이 필요 없으므로 ``search_engine.type`` 이 ``vanilla`` 또는 ``aws`` 여도 선택할 수 있습니다( ``minhash`` 는 사용할 수 없습니다). ``host`` 와 ``site`` 에서는 ``record_count`` , 페이지 수, 검색 로그의 히트 수가 문서가 아니라 호스트 또는 사이트의 수가 됩니다. 관리 API( ``/api/admin/general`` 의 ``result_collapsed`` )는 ``true`` / ``false`` 가 아니라 유형 이름을 반환합니다(입력은 두 형식 모두 허용).
+
+자체 클라이언트나 테마가 있으면 다음 이름을 변경하십시오. 이전 이름은 읽지 않습니다. 동봉된 테마는 새 이름을 사용합니다.
+
+.. list-table::
+   :header-rows: 1
+
+   * - 15.10까지
+     - 15.11
+   * - 응답의 ``similar_docs_count``
+     - ``collapsed_docs_count``
+   * - 응답의 ``similar_docs_hash``
+     - ``collapsed_docs_group``
+   * - 검색 파라미터 ``sdh``
+     - ``collapse_group``
+
+응답 키의 접두사인 ``query.collapse.inner.hits.name`` 의 기본값은 ``similar_docs`` 에서 ``collapsed_docs`` 로 바뀌었습니다. ``fess_config.properties`` 에 설정한 값은 그대로 사용되며 키도 해당 접두사를 유지합니다. 동봉된 테마는 ``collapsed_docs_*`` 만 읽으므로 ``query.collapse.inner.hits.name=similar_docs`` 가 남아 있으면 ``collapsed_docs`` 로 변경하십시오.
+
+15.11에서 접기 설정을 변경하면 값은 ``minhash`` 와 같은 유형 이름으로 저장됩니다. 15.10은 이러한 이름을 끄기로 읽으므로 15.10으로 되돌리면 접기가 비활성화됩니다.
+
+.. _upgrade-1511-ai-summary:
+
+AI 요약(Experimental)
+---------------------
+
+AI 요약은 15.11의 새로운 Experimental 기능으로 기본적으로 비활성화되어 있습니다. ``POST /api/v2/search/summary`` 가 검색 상위 히트의 짧은 요약을 반환합니다. 요약을 화면에 표시할 수 있는 것은 이를 지원하는 테마뿐입니다. 번들 ``bootstrap`` 테마는 지원하지 않으며, `fess-themes <https://github.com/codelibs/fess-themes>`__ 저장소의 ``helpdesk`` 테마(15.11.6 이상)는 지원합니다. 사용하려면 ``rag.summary.enabled=true`` 와 LLM 플러그인( ``rag.llm.name`` )이 필요하며 ``rag.chat.enabled`` 는 필요하지 않습니다. 비활성화되어 있는 동안 이 엔드포인트는 ``400`` ``invalid_request`` 를 반환하고, ``GET /api/v2/ui/config`` 의 ``features.ai_summary_enabled`` 는 ``false`` 입니다. 활성화하면 시작할 때 ``fess.log`` 에 경고를 출력합니다. 자세한 내용은 :ref:`rag-summary` 및 :doc:`../api/api-summary` 를 참조하십시오.
+
+.. _upgrade-1511-chat-errors:
+
+채팅 API의 LLM 오류 상태 코드
+-----------------------------
+
+``POST /api/v2/chat`` 은 LLM 의 실패에 각각의 상태 코드를 반환합니다. 15.10까지는 이러한 실패가 모두 ``500`` ``internal_error`` 였습니다. 15.11은 LLM 이 속도 제한 중이거나, 접속할 수 없거나, 너무 느리거나, 인증 정보를 거부하거나, 모델이 없거나, 사용할 수 없으면 ``503`` ``service_unavailable`` 을 반환하며, ``error.details.error_code`` 에 LLM 의 오류 코드가 담깁니다. ``500`` 만 실패로 처리하던 클라이언트는 ``503`` 도 처리해야 합니다. :doc:`../api/api-chat` 를 참조하십시오.
+
 15.9에서 15.11으로 업그레이드
 =============================
 
-이 절의 변경 사항은 15.11으로의 모든 업그레이드에 해당합니다. 15.8 이전 버전에서 업그레이드하는 경우에는 이어지는 「15.8에서 15.11로 업그레이드」도 읽으십시오.
+이 절의 변경 사항은 15.9 이하에서 15.11로 업그레이드하는 경우에 해당합니다. 15.8 이전 버전에서 업그레이드하는 경우에는 이어지는 「15.8에서 15.11로 업그레이드」도 읽으십시오.
 
 .. _upgrade-1510-client-ip:
 
@@ -701,6 +758,10 @@ Docker 버전::
      - ``noscript,script,style,header,footer,aside,nav,a[rel=nofollow]``
      - ``noscript,script,style,template,header,footer,aside,nav,a[rel=nofollow]``
      - 15.11의 값에서는 ``<template>`` 요소의 내용이 HTML 페이지의 색인 대상 텍스트에 포함되지 않습니다. 15.9의 값을 유지하면 이전처럼 색인됩니다. 새 동작을 적용하려면 ``template`` 을 추가하십시오. 이미 색인된 문서는 다시 크롤할 때만 바뀝니다.
+   * - ``query.collapse.inner.hits.name``
+     - ``similar_docs``
+     - ``collapsed_docs``
+     - 응답 키가 ``similar_docs_*`` 로 유지됩니다. 동봉된 테마는 ``collapsed_docs_*`` 만 읽으므로 접힌 문서 수가 표시되지 않습니다. ``collapsed_docs`` 로 변경하십시오.
    * - ``online.help.name.sereq``
      - ``sereq``
      - ``esreq``
@@ -852,7 +913,6 @@ URL의 스킴이 목록에 없는 검색 결과는 링크가 되지 않습니다
 - 이미 로그인한 사용자가 ``/login/`` 을 열면 로그인했을 때와 같은 페이지로 리다이렉트됩니다. 관리자는 대시보드, 관리 롤을 가진 사용자는 그 롤로 열 수 있는 첫 관리 화면, 그 밖의 사용자는 검색 화면입니다. 로그인하지 않은 방문자에게는 이전과 같이 로그인 폼이 표시됩니다. 다른 계정으로 로그인하려면 먼저 로그아웃하십시오. 다른 사이트에 있는 ``/logout/`` 링크(위 참조)는 세션을 유지하므로 역시 이 페이지로 이동합니다.
 - ``$2b$`` (Python의 bcrypt 등 많은 시스템)나 ``$2y$`` (PHP, ``htpasswd -B`` )로 시작하는 저장된 ``{bcrypt}`` 해시도 ``$2a$`` 와 같이 검증됩니다. 15.9까지는 이러한 사용자의 로그인이 항상 실패했습니다. 새 해시는 계속 ``$2a$`` 로 기록됩니다.
 - 검색 엔진에 접속할 수 없는 동안 관리 콘솔은 ``503`` 을 반환하며(15.9까지는 500), 로그인 폼에는 오류 페이지 대신 검색 엔진을 사용할 수 없다는 안내가 표시됩니다. 검색 엔진을 사용할 수 없는 동안에는 ``/go/`` (검색 결과의 링크)도 ``503`` 을 반환합니다(15.9까지는 ``404``). 이러한 ``503`` 응답에는 ``Retry-After: 5`` 가 붙습니다. 검색 엔진과의 연결이 재설정(reset)된 경우에도 사용할 수 없는 것으로 처리되어 ``500`` 이 아니라 ``503`` 을 반환합니다.
-- ``POST /api/v2/chat`` 은 LLM 의 실패에 각각의 상태 코드를 반환합니다. 15.10까지는 이러한 실패가 모두 ``500`` ``internal_error`` 였습니다. 15.11은 LLM 이 속도 제한 중이거나, 접속할 수 없거나, 너무 느리거나, 인증 정보를 거부하거나, 모델이 없거나, 사용할 수 없으면 ``503`` ``service_unavailable`` 을 반환하며, ``error.details.error_code`` 에 LLM 의 오류 코드가 담깁니다. ``500`` 만 실패로 처리하던 클라이언트는 ``503`` 도 처리해야 합니다. :doc:`../api/api-chat` 를 참조하십시오.
 - |Fess| 인덱스가 쓰기를 거부하는 동안(쓰기 차단이 걸려 있는 동안) ``GET /api/v2/health`` 의 ``engine.status`` 는 ``YELLOW`` 이며, 15.9까지는 ``GREEN`` 이었습니다. |Fess| 에 속하지 않는 인덱스의 쓰기 차단은 무시됩니다.
 - 15.11의 SAML 플러그인(``fess-sso-saml``)은 java-saml 대신 saml4j를 사용합니다. 이전 라이브러리에는 있었지만 새 라이브러리가 사용하지 않는 ``saml.*`` 속성(``saml.security.digest_algorithm``, ``saml.sp.contact`` 등)은 무시되며, 이를 알리는 경고가 ``fess.log`` 에 한 번 출력됩니다. 15.11의 OpenID Connect 플러그인(``fess-sso-oidc``)은 기본적으로 PKCE(S256)를 사용합니다. 이를 거부하는 OpenID 공급자에는 ``system.properties`` 에 ``oic.pkce=false`` 를 설정하십시오(:doc:`../config/sso-oidc` 참조).
 - ``entraid.use.ds=true`` (기본값)인 경우, 15.11의 Entra ID 플러그인(``fess-sso-entraid``)은 로그인한 사용자 이름의 로컬 부분(``name@domain`` 의 ``name``)을 테넌트의 멤버 계정(Microsoft Graph의 ``userType`` 이 ``Member``)인 경우에만 사용자 수준 권한으로 추가합니다. 15.9까지는 게스트 계정에도 추가했습니다. 게스트가 이 권한으로만 찾을 수 있던 문서는 더 이상 그 게스트의 검색 결과에 나타나지 않습니다. 사용자 이름 전체와 개체 ID는 계속 권한이 됩니다. 로그인 직후 Microsoft Graph가 응답하기 전까지는 멤버에게도 이 권한이 아직 없습니다. ``entraid.use.ds`` 설정과 관계없이, 응답을 받기 전에 멤버인지 여부의 조회가 실패하면 검색 화면에 그룹·역할 권한을 모두 불러오지 못했다는 메시지가 표시됩니다(:doc:`../config/sso-entraid` 참조).

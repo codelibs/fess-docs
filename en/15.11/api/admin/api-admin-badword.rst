@@ -158,7 +158,7 @@ Field Description
      - Description
    * - ``suggest_word``
      - Yes
-     - Keyword to exclude (cannot contain whitespace characters)
+     - Keyword to exclude (it cannot contain whitespace characters; 120 characters at most)
 
 Response
 --------
@@ -263,6 +263,7 @@ CSV Format
 
 - The first line is skipped as a header row (the column name is arbitrary; ``BadWord`` is written on download).
 - From the second line onward, write one bad word per line as the ``suggest_word``.
+- A word longer than 120 characters is not registered but skipped, and a warning is written to ``fess.log`` (deletion with ``--`` is not affected).
 - Lines whose value is blank are ignored.
 - Prefix a word with ``--`` to delete it (e.g., ``--spam`` deletes ``spam``).
 - Specifying an already-registered word is treated as an update (the updater and update time are reset).

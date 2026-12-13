@@ -158,7 +158,7 @@ Descripción de Campos
      - Descripción
    * - ``suggest_word``
      - Sí
-     - Palabra clave a excluir (no puede contener espacios en blanco)
+     - Palabra clave que se excluye (no puede contener espacios en blanco; 120 caracteres como máximo)
 
 Respuesta
 ---------
@@ -263,6 +263,7 @@ Formato CSV
 
 - La primera línea se omite como fila de encabezado (el nombre de la columna es arbitrario; al descargar se escribe ``BadWord``).
 - A partir de la segunda línea, escriba una palabra prohibida por línea como ``suggest_word``.
+- Una palabra de más de 120 caracteres no se registra, sino que se omite, y se escribe una advertencia en ``fess.log`` (la eliminación con ``--`` no se ve afectada).
 - Las líneas cuyo valor está en blanco se ignoran.
 - Anteponga ``--`` a una palabra para eliminarla (por ejemplo, ``--spam`` elimina ``spam``).
 - Especificar una palabra ya registrada se trata como una actualización (se restablecen el usuario y la fecha de actualización).

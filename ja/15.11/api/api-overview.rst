@@ -114,6 +114,9 @@ v2 のすべての JSON レスポンスは、共通のエンベロープ構造�
    * - ``forbidden``
      - 403
      - 許可されていません（CSRF トークンの欠落・失効など）。
+   * - ``password_change_required``
+     - 403
+     - パスワードの変更が必要なログインセッションです（ :ref:`api-password-change-required` を参照）。
    * - ``not_found``
      - 404
      - リソースが見つかりません。
@@ -176,6 +179,22 @@ v2 API はセッションベースの認証を採用しています。
 現在の認証状態は ``GET /auth/me`` で確認できます。詳細は :doc:`api-auth` を参照してください。
 
 ログインが不要な検索などのエンドポイントは、匿名のまま利用できます（システム設定の「ログイン必須」に依存します）。
+
+.. _api-password-change-required:
+
+パスワードの変更が必要なセッション
+----------------------------------
+
+ローカルユーザーが ``password.invalid.admin.passwords`` に含まれるパスワード（既定では ``admin`` ）でログインすると、パスワードを変更するまで、そのセッションではパスワードの変更しかできません。ログイン画面（ ``/login/`` ）と ``POST /auth/login`` のどちらのログインも対象です。その間、v2 API は次のエンドポイントを除いて ``403 password_change_required`` を返します。
+
+- ``/auth/password``
+- ``/auth/me`` 、 ``/auth/login`` 、 ``/auth/logout``
+- パスキーのログイン（ ``/auth/passkey/login/options`` 、 ``/auth/passkey/login/verify`` ）
+- ``/ui/config`` 、 ``/health``
+
+``POST /auth/password`` でパスワードを変更すると解除されます。変更に成功するとセッションは無効になるため、新しいパスワードでログインし直してください。LDAP や SSO のユーザーは対象外です（該当するパスワードで ``POST /auth/login`` した LDAP のユーザーには、レスポンスの ``password_change_required`` が付くだけです）。 ``password.invalid.admin.passwords`` を空にすると、この確認は無効になります。
+
+プラグインが提供する Web API（ ``/api/v1`` 、 ``/json`` 、 ``/suggest`` 、 ``/mcp`` など）も、このようなセッションには ``403 password_change_required`` を返します。Admin API の呼び出しなど、アクセストークンだけを使うセッションのないリクエストは影響を受けません。
 
 認証情報
 --------

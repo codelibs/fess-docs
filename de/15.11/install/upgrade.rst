@@ -682,10 +682,67 @@ Bei Major-Version-Upgrades wird die Neuerstellung des Index empfohlen.
    Da bei der Neuindizierung der Index mit dem neuen Mapping neu erstellt wird, schlägt dieser
    Vorgang bei OpenSearch ohne k-NN-Plugin fehl. Beachten Sie die Hinweise in Schritt 4.
 
+Upgrade von 15.10 auf 15.11
+===========================
+
+Die Änderungen in diesem Abschnitt betreffen jedes Upgrade auf 15.11. Wenn Sie von 15.9 oder älter aktualisieren, lesen Sie auch die folgenden Abschnitte.
+
+.. _upgrade-1511-password-change:
+
+Eine Anmeldung mit dem Initialpasswort kann nur das Passwort ändern
+-------------------------------------------------------------------
+
+Bis 15.10 wurde bei der Anmeldung mit einem Passwort, das in ``password.invalid.admin.passwords`` aufgeführt ist (standardmäßig ``admin`` für den Benutzer ``admin``), ein neues Passwort verlangt, die Anmeldung war aber bereits erfolgt, und Verwaltungsoberfläche und ``/api/v2`` ließen sich ohne Änderung nutzen. In 15.11 kann eine Sitzung, die ein lokaler Benutzer mit einem solchen Passwort auf der Anmeldeseite oder über ``POST /api/v2/auth/login`` eröffnet, nur das Passwort ändern, bis es geändert ist. Die Verwaltungsoberfläche und andere Seiten werden auf die Seite zum Ändern des Passworts geleitet, und ``/api/v2`` antwortet mit ``403 password_change_required`` (die weiterhin verfügbaren Endpunkte finden Sie unter :ref:`api-password-change-required`). Auch die von Plugins bereitgestellten Web-APIs (etwa ``/api/v1``, ``/json``, ``/suggest`` und ``/mcp``) antworten einer solchen Sitzung mit ``403 password_change_required``. Anfragen ohne Sitzung, etwa Aufrufe der Admin-API und andere Anfragen, die nur ein Zugriffstoken verwenden, sind nicht betroffen. LDAP- und SSO-Benutzer sind nicht betroffen. Ein leeres ``password.invalid.admin.passwords`` schaltet die Prüfung ab.
+
+Verwendet ein Skript eine Sitzung, die mit dem Initialpasswort angemeldet wurde, ändern Sie zuerst das Passwort. Bei einer Neuinstallation können Sie auch vor dem ersten Start, bei dem der Benutzer ``admin`` angelegt wird, ``bin/fess-setup init`` ausführen oder ``index.user.initial_password`` setzen (auch über die Umgebungsvariable ``FESS_CONFIG_INDEX_USER_INITIAL_PASSWORD`` möglich).
+
+Solange der Benutzer ``admin`` noch ein aufgeführtes Passwort hat, schreibt |Fess| beim Start eine Warnung in ``fess.log``. Melden Sie sich als ``admin`` an und setzen Sie ein neues Passwort, oder ändern Sie es mit einem anderen Administratorkonto auf der Seite „Benutzer“.
+
+Eine vor dem Upgrade eröffnete Anmeldesitzung wird nicht eingeschränkt, auch wenn sie mit einem solchen Passwort eröffnet wurde. Solange Knoten mit 15.10 und 15.11 gemeinsam laufen, wendet ein 15.10-Knoten die Einschränkung nicht an, und eine von einem 15.10-Knoten gespeicherte Sitzung ist nicht mehr eingeschränkt. Ändern Sie das Passwort eines solchen Kontos nach dem Upgrade.
+
+.. _upgrade-1511-result-collapsing:
+
+Zusammenfassen der Ergebnisse: Host und Site sowie neue Namen
+-------------------------------------------------------------
+
+„Doppelte Ergebnisse ausblenden“ auf der Seite „Allgemein“ (``result.collapsed``) ist kein Ein/Aus-Schalter mehr, sondern hat einen der Werte ``none``, ``minhash`` (ähnlicher Inhalt, das frühere „Ein“), ``host`` und ``site``. Ein gespeichertes ``true`` oder ``on`` wird als ``minhash`` und ``false`` als ``none`` gelesen, sodass nichts geändert werden muss. ``host`` und ``site`` benötigen kein Plugin und können daher auch gewählt werden, wenn ``search_engine.type`` ``vanilla`` oder ``aws`` ist (``minhash`` ist dort nicht verwendbar). Bei ``host`` oder ``site`` zählen ``record_count``, die Seitenzahl und die Trefferzahl des Suchprotokolls die Hosts oder Sites, nicht die Dokumente. Die Admin-API (``result_collapsed`` von ``/api/admin/general``) gibt statt ``true`` / ``false`` den Typnamen zurück (als Eingabe werden beide Formen akzeptiert).
+
+Wenn Sie einen eigenen Client oder ein eigenes Theme haben, ändern Sie die folgenden Namen. Die alten Namen werden nicht gelesen. Das mitgelieferte Theme verwendet die neuen Namen.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Bis 15.10
+     - 15.11
+   * - ``similar_docs_count`` in der Antwort
+     - ``collapsed_docs_count``
+   * - ``similar_docs_hash`` in der Antwort
+     - ``collapsed_docs_group``
+   * - Suchparameter ``sdh``
+     - ``collapse_group``
+
+Der Standardwert von ``query.collapse.inner.hits.name``, dem Präfix dieser Antwortschlüssel, hat sich von ``similar_docs`` auf ``collapsed_docs`` geändert. Ein in ``fess_config.properties`` gesetzter Wert bleibt erhalten, und die Schlüssel behalten dieses Präfix. Das mitgelieferte Theme liest nur ``collapsed_docs_*``. Steht dort noch ``query.collapse.inner.hits.name=similar_docs``, ändern Sie den Wert in ``collapsed_docs``.
+
+Wenn Sie die Einstellung in 15.11 ändern, wird sie als Typname wie ``minhash`` gespeichert. 15.10 liest diese Namen als ausgeschaltet, sodass das Zusammenfassen deaktiviert ist, wenn Sie zu 15.10 zurückkehren.
+
+.. _upgrade-1511-ai-summary:
+
+KI-Zusammenfassung (experimentell)
+----------------------------------
+
+Die KI-Zusammenfassung ist eine neue experimentelle Funktion von 15.11 und standardmäßig deaktiviert. ``POST /api/v2/search/summary`` gibt eine kurze Zusammenfassung der obersten Treffer einer Suche zurück. Anzeigen kann die Zusammenfassung nur ein Theme, das sie unterstützt: Das mitgelieferte Theme ``bootstrap`` tut das nicht, das Theme ``helpdesk`` aus dem Repository `fess-themes <https://github.com/codelibs/fess-themes>`__ (ab 15.11.6) schon. Erforderlich sind ``rag.summary.enabled=true`` und ein LLM-Plugin (``rag.llm.name``), nicht aber ``rag.chat.enabled``. Solange sie deaktiviert ist, antwortet der Endpunkt mit ``400`` ``invalid_request``, und ``features.ai_summary_enabled`` von ``GET /api/v2/ui/config`` ist ``false``. Ist sie aktiviert, wird beim Start eine Warnung in ``fess.log`` geschrieben. Siehe :ref:`rag-summary` und :doc:`../api/api-summary`.
+
+.. _upgrade-1511-chat-errors:
+
+Status von LLM-Fehlern in der Chat-API
+--------------------------------------
+
+``POST /api/v2/chat`` beantwortet einen Fehler des LLM mit einem eigenen Status. Bis 15.10 war jeder solche Fehler ``500`` ``internal_error``. 15.11 antwortet ``503`` ``service_unavailable``, wenn das LLM ein Rate-Limit meldet, nicht erreichbar oder zu langsam ist, die Anmeldedaten ablehnt, das Modell nicht hat oder nicht verfügbar ist, und ``error.details.error_code`` enthält den Fehlercode des LLM. Ein Client, der ``500`` als einzigen Fehler behandelt hat, muss auch ``503`` behandeln. Siehe :doc:`../api/api-chat`.
+
 Upgrade von 15.9 auf 15.11
 ==========================
 
-Die Änderungen in diesem Abschnitt betreffen jedes Upgrade auf 15.11. Wenn Sie von 15.8 oder früher aktualisieren, lesen Sie im Anschluss auch den Abschnitt „Upgrade von 15.8 auf 15.11“.
+Die Änderungen in diesem Abschnitt betreffen Upgrades auf 15.11 von 15.9 oder früher. Wenn Sie von 15.8 oder früher aktualisieren, lesen Sie im Anschluss auch den Abschnitt „Upgrade von 15.8 auf 15.11“.
 
 .. _upgrade-1510-client-ip:
 
@@ -740,6 +797,10 @@ Das ZIP-Verfahren in Schritt 3 kopiert die ``fess_config.properties`` aus der al
      - ``noscript,script,style,header,footer,aside,nav,a[rel=nofollow]``
      - ``noscript,script,style,template,header,footer,aside,nav,a[rel=nofollow]``
      - Mit dem Wert von 15.11 gehört der Inhalt eines ``<template>``-Elements nicht mehr zum indexierten Text einer HTML-Seite. Wird der Wert von 15.9 beibehalten, wird er wie bisher indexiert. Ergänzen Sie ``template``, um das neue Verhalten zu übernehmen; bereits indexierte Dokumente ändern sich erst, wenn sie erneut gecrawlt werden.
+   * - ``query.collapse.inner.hits.name``
+     - ``similar_docs``
+     - ``collapsed_docs``
+     - Die Antwortschlüssel bleiben ``similar_docs_*``. Das mitgelieferte Theme liest nur ``collapsed_docs_*``, sodass die Anzahl der zusammengefassten Dokumente nicht angezeigt wird. Ändern Sie den Wert in ``collapsed_docs``.
    * - ``online.help.name.sereq``
      - ``sereq``
      - ``esreq``
@@ -891,7 +952,6 @@ Weitere Verhaltensänderungen
 - Ein bereits angemeldeter Benutzer, der ``/login/`` öffnet, wird auf die Seite weitergeleitet, zu der eine Anmeldung führen würde: für einen Administrator das Dashboard, für einen Benutzer mit einer Administrationsrolle die erste Verwaltungsseite, die seine Rollen erlauben, und für alle anderen die Suchseite. Ein anonymer Besucher erhält weiterhin das Anmeldeformular. Um sich mit einem anderen Konto anzumelden, melden Sie sich zuerst ab. Ein Link auf einer anderen Website auf ``/logout/`` (siehe oben) behält die Sitzung und endet daher ebenfalls auf dieser Seite.
 - Ein gespeicherter ``{bcrypt}``-Hash mit dem Präfix ``$2b$`` (bcrypt für Python und viele andere Systeme) oder ``$2y$`` (PHP, ``htpasswd -B``) wird jetzt wie ein ``$2a$``-Hash verifiziert. Bis 15.9 schlug die Anmeldung eines solchen Benutzers immer fehl. Neue Hashes werden weiterhin als ``$2a$`` geschrieben.
 - Solange die Suchmaschine nicht erreichbar ist, antwortet die Administrationsoberfläche mit ``503`` (bis 15.9 mit 500), und das Anmeldeformular zeigt statt einer Fehlerseite einen Hinweis, dass die Suchmaschine nicht verfügbar ist. Auch ``/go/`` (der Link eines Suchergebnisses) antwortet mit ``503``, solange die Suchmaschine nicht verfügbar ist (bis 15.9 mit ``404``). Diese ``503``-Antworten enthalten ``Retry-After: 5``. Eine von der Suchmaschine zurückgesetzte Verbindung gilt ebenfalls als nicht verfügbar, sodass die Antwort ``503`` statt ``500`` lautet.
-- ``POST /api/v2/chat`` beantwortet einen Fehler des LLM mit einem eigenen Status. Bis 15.10 war jeder solche Fehler ``500`` ``internal_error``. 15.11 antwortet ``503`` ``service_unavailable``, wenn das LLM ein Rate-Limit meldet, nicht erreichbar oder zu langsam ist, die Anmeldedaten ablehnt, das Modell nicht hat oder nicht verfügbar ist, und ``error.details.error_code`` enthält den Fehlercode des LLM. Ein Client, der ``500`` als einzigen Fehler behandelt hat, muss auch ``503`` behandeln. Siehe :doc:`../api/api-chat`.
 - ``engine.status`` von ``GET /api/v2/health`` ist ``YELLOW``, solange ein |Fess|-Index Schreibzugriffe ablehnt (er hat eine Schreibsperre); bis 15.9 war er ``GREEN``. Eine Schreibsperre auf einem Index, der nicht zu |Fess| gehört, wird ignoriert.
 - Das SAML-Plugin (``fess-sso-saml``) von 15.11 verwendet saml4j statt java-saml. Eine ``saml.*``-Eigenschaft, die die alte Bibliothek hatte und die neue nicht verwendet, wie ``saml.security.digest_algorithm`` oder ``saml.sp.contact``, wird ignoriert; eine Warnung, die sie nennt, wird in ``fess.log`` geschrieben. Das OpenID-Connect-Plugin (``fess-sso-oidc``) von 15.11 verwendet standardmäßig PKCE (S256). Setzen Sie ``oic.pkce=false`` in ``system.properties`` für einen OpenID-Provider, der es ablehnt (siehe :doc:`../config/sso-oidc`).
 - Mit ``entraid.use.ds=true`` (Standard) fügt das Entra-ID-Plugin (``fess-sso-entraid``) von 15.11 den lokalen Teil des Namens des angemeldeten Benutzers (``name`` von ``name@domain``) nur noch bei einem Mitgliedskonto des Mandanten (``userType`` ist in Microsoft Graph ``Member``) als benutzerbezogene Berechtigung hinzu. Bis 15.9 wurde er auch bei Gastkonten hinzugefügt. Ein Dokument, das ein Gast nur über diese Berechtigung finden konnte, erscheint für ihn nicht mehr; der vollständige Benutzername und die Objekt-ID bleiben Berechtigungen. Direkt nach der Anmeldung, bis Microsoft Graph geantwortet hat, hat auch ein Mitglied diese Berechtigung noch nicht. Unabhängig von ``entraid.use.ds`` teilt die Suchseite dem Benutzer mit, dass seine Gruppen- und Rollenberechtigungen nicht vollständig geladen werden konnten, wenn die Abfrage, ob das Konto ein Mitglied ist, fehlschlägt, bevor sie beantwortet wurde (siehe :doc:`../config/sso-entraid`).

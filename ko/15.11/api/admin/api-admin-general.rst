@@ -247,7 +247,7 @@ General API는 |Fess| 의 일반 설정（시스템 전반에 관한 설정）�
      - 썸네일 생성 활성화/비활성화
    * - ``result_collapsed``
      - 아니오
-     - 검색 결과를 무엇을 기준으로 접는지: ``none`` , ``minhash`` , ``host`` , ``site`` . ``true`` 와 ``on`` 은 ``minhash`` , ``false`` 는 ``none`` 으로 처리됩니다. ``search_engine.type`` 이 ``vanilla`` 또는 ``aws`` 이면 ``minhash`` 는 지정할 수 없습니다
+     - 검색 결과를 무엇을 기준으로 접는지: ``none`` , ``minhash`` , ``host`` , ``site`` . ``true`` 와 ``on`` 은 ``minhash`` , ``false`` 는 ``none`` 으로 처리됩니다. ``search_engine.type`` 이 ``vanilla`` 또는 ``aws`` 이면 ``minhash`` ( ``true`` 와 ``on`` 포함)를 지정해도 오류가 되지 않지만 저장되지 않고 현재 설정이 유지됩니다. 이러한 환경에서는 저장되어 있는 ``minhash`` 가 ``none`` 으로 반환됩니다
    * - ``ignore_failure_type``
      - 아니오
      - 무시할 크롤링 실패 타입

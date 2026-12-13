@@ -275,6 +275,9 @@ Los elementos de ``response`` son los siguientes:
    * - ``return_to``
      - string
      - Solo se devuelve si el valor de la solicitud pasó la lista de permitidos.
+   * - ``password_change_required``
+     - boolean
+     - Se devuelve como ``true`` solo cuando la contraseña usada para iniciar sesión está en ``password.invalid.admin.passwords``. La sesión de un usuario local no puede hacer nada más hasta que se cambie la contraseña (consulte :ref:`api-password-change-required`).
 
 Respuesta de error
 ------------------

@@ -242,7 +242,7 @@ HTTP 方法            GET
 
 因此，客户端必须检查最后一行的第一个键，以区分正常完成（\ ``data``\ ）还是服务器异常（\ ``error``\ ）。
 
-查询使用与 ``GET /search`` 相同的参数集（\ ``q``\ 、\ ``sort``\ 、\ ``num``\ 、\ ``lang``\ 、\ ``ex_q``\ 、\ ``collapse_group``\ 、\ ``fields.*``\ 、\ ``as.*``\ 、\ ``track_total_hits``\ 、\ ``facet.*``\ 、\ ``geo.*``\ ）构建。
+查询由 ``q`` 、 ``sort`` 、 ``lang`` 、 ``ex_q`` 、 ``fields.*`` 、 ``as.*`` 构建。 ``num`` 是每批从搜索引擎读取的条数，并不是整个流的上限。结果不会折叠， ``collapse_group`` 、 ``start`` 、 ``offset`` 、 ``track_total_hits`` 、 ``facet.*`` 、 ``geo.*`` 会被忽略。
 滚动搜索默认是禁用的（``api.search.scroll=false``\ ）。禁用时返回 ``invalid_request``\ （400）。要启用它，请在 ``fess_config.properties`` 中设置 ``api.search.scroll=true``\ （参见 :doc:`../config/search-scroll`\ ）。
 
 请求参数
@@ -265,8 +265,6 @@ HTTP 方法            GET
      - 附加查询表达式。可重复指定（数组）。
    * - ``fields.label``
      - 按标签名过滤。可重复指定（数组）。属于通用 ``fields.<name>`` 系列参数（参见 ``GET /search``\ ）。
-   * - ``collapse_group``
-     - 列出一个折叠分组中的文档：指定某个结果的 ``collapsed_docs_group`` 。此时搜索不会折叠。在不折叠结果期间，按内容签名过滤（需要 CodeLibs 插件，没有插件时会被忽略）。
 
 表: 请求参数
 
