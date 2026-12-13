@@ -25,4 +25,5 @@
    :caption: 自定义
 
    theme-development
+   theme-tutorial
 

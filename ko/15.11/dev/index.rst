@@ -25,3 +25,4 @@
    :caption: 커스터마이즈
 
    theme-development
+   theme-tutorial

@@ -15,6 +15,8 @@ To change how the search screen looks, either install another theme
 is to copy the bundled theme and change the copy, as described in
 `Customizing the Bundled Theme`_.
 
+To write a theme from scratch, and for the API responses a theme has to handle, see :doc:`theme-tutorial`.
+
 .. note::
 
    ZIP-packaged themes are available in |Fess| 15.7 and later, and became the

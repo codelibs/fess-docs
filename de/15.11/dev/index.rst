@@ -25,3 +25,4 @@ Dokumentation zur Erweiterungsentwicklung von |Fess|.
    :caption: Anpassung
 
    theme-development
+   theme-tutorial

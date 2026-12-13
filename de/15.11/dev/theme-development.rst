@@ -17,6 +17,8 @@ ein anderes Theme (siehe :doc:`../admin/theme-guide`) oder erstellen ein
 eigenes: Am schnellsten kopieren Sie das mitgelieferte Theme und ändern
 die Kopie, wie unter `Mitgeliefertes Theme anpassen`_ beschrieben.
 
+Wie Sie ein Theme von Grund auf schreiben und welche API-Antworten ein Theme behandeln muss, beschreibt :doc:`theme-tutorial`.
+
 .. note::
 
    Als ZIP verteilte Themes stehen ab |Fess| 15.7 zur Verfügung und wurden in

@@ -25,4 +25,5 @@ Documentation for extending |Fess|.
    :caption: Customization
 
    theme-development
+   theme-tutorial
 
