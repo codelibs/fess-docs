@@ -9,7 +9,7 @@ Configuración del inicio de sesión con llave de acceso (WebAuthn)
 Descripción general
 ===================
 
-|Fess| permite que un usuario local (un usuario creado en «Usuario» de la pantalla de administración) inicie sesión con una llave de acceso (passkey, WebAuthn) en lugar de una contraseña. La función es nueva en 15.11 y está desactivada de forma predeterminada.
+|Fess| permite que un usuario local (un usuario creado en «Usuario» de la pantalla de administración) inicie sesión con una llave de acceso (passkey, WebAuthn) en lugar de una contraseña. La función es nueva en 15.10 y está desactivada de forma predeterminada.
 
 - Un usuario puede iniciar sesión con la contraseña o con una llave de acceso. No es una autenticación multifactor que exija ambas.
 - Solo se contemplan los usuarios locales del índice ``fess_user``. Un usuario de LDAP o SSO no puede registrar una llave de acceso, y un inicio de sesión con llave de acceso nunca consulta a LDAP.

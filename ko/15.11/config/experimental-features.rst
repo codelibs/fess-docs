@@ -25,15 +25,15 @@ Experimental 기능은 향후 호환되지 않게 변경되거나 제거될 수 
      - 활성화 설정
      - 문서
    * - 패스키(WebAuthn) 로그인
-     - 15.11
+     - 15.10
      - ``passkey.enabled=true``
      - :doc:`security-passkey`
    * - OpenSearch 세션 저장소
-     - 15.11
+     - 15.10
      - 환경 변수 ``FESS_SESSION_STORE=opensearch``
      - :doc:`session-store`
    * - 유사 문서 API
-     - 15.11
+     - 15.10
      - ``api.search.similar=true``
      - :doc:`../api/api-similar`
    * - AI 요약

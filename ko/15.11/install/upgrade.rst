@@ -76,7 +76,7 @@
      키 매치, 역할, 웹/파일 인증 등 19개 인덱스)
    - ``fess_config.bulk`` - 위 19개 인덱스에 더해 크롤 정보, 장애 URL, 작업 로그,
      썸네일 큐 등 실행 시 데이터를 포함하는 25개 인덱스(15.8 까지. 15.9 에서는 사용자 태그를
-     보관하는 ``tag_type`` 인덱스가 추가되어 26개. 15.11 에서는 ``session`` 인덱스가 추가되어 ``fess_config`` 별칭에는 27개가 되지만,
+     보관하는 ``tag_type`` 인덱스가 추가되어 26개. 15.10 에서는 ``session`` 인덱스가 추가되어 ``fess_config`` 별칭에는 27개가 되지만,
      파일에는 세션 레코드가 포함되지 않습니다. :ref:`세션용 fess_config.session 인덱스 <upgrade-1510-session-index>` 참조)
    - ``fess_user.bulk`` - 사용자, 역할, 그룹
    - ``system.properties`` - 전반 설정을 포함하는 시스템 설정
@@ -246,7 +246,7 @@ Docker 버전::
 .. warning::
 
    단계 3을 시작하기 전에 |Fess| 가 중지되어 있는지 확인하십시오. 실행 중인 |Fess| 의 패키지나
-   파일을 교체하지 마십시오. 실행 중인 15.8 |Fess| 의 DEB 패키지를 15.11 의 것으로 교체했더니
+   파일을 교체하지 마십시오. 실행 중인 15.8 |Fess| 의 DEB 패키지를 15.9 의 것으로 교체했더니
    |Fess| 를 재시작할 때까지 검색 화면이 ``404`` 를 반환했습니다. 패키지 버전에서는
    ``systemctl status fess.service`` 로 확인할 수 있습니다.
 
@@ -424,7 +424,7 @@ Docker 버전
    3.10.1 노드가 연 적이 있는 데이터 디렉터리에서는 OpenSearch 3.9.x가 시작되지 않습니다.
    롤백에 대비하여 업그레이드 전에 생성한 스냅샷을 보관해 두십시오(「롤백 절차」 참조).
 
-   |Fess| 15.11은 실행 중인 OpenSearch 3.x의 버전을 확인하지 않습니다. 변경하지 않은 OpenSearch 3.9.0에서도
+   |Fess| 15.11은 실행 중인 OpenSearch 3.x의 버전을 확인하지 않습니다. 15.10은 변경하지 않은 OpenSearch 3.9.0에서도
    시작되어 검색할 수 있는 것이 관찰되었으며, ``bin/fess-setup check`` 는 클러스터의 노드끼리 버전이 다른
    경우에만 경고합니다. 이 조합은 지원 대상이 아닙니다. OpenSearch용 |Fess| 플러그인은 실행되는
    OpenSearch의 버전용으로 빌드된 것이어야 합니다(|Fess| 15.11에서는 3.10.1).
@@ -693,6 +693,21 @@ classic API 플러그인이 login.required를 따름
 
 15.11에서 접기 설정을 변경하면 값은 ``minhash`` 와 같은 유형 이름으로 저장됩니다. 15.10은 이러한 이름을 끄기로 읽으므로 15.10으로 되돌리면 접기가 비활성화됩니다.
 
+.. _upgrade-1511-carried-over-config:
+
+15.10에서 이어받은 설정
+-----------------------
+
+15.10에서 이어받은 ``fess_config.properties`` (ZIP 절차에서 복사한 파일, 또는 RPM/DEB 업그레이드에서 유지되는 수정된 ``/etc/fess/fess_config.properties`` )에는 15.11에서 추가된 다음 키가 없습니다.
+
+- ``api.summary.rate.limit.per.user.per.minute``
+- ``bot.challenge.enabled`` , ``bot.challenge.exempt.ips`` , ``bot.challenge.exempt.user.agents`` , ``bot.challenge.paths`` , ``bot.challenge.pow.difficulty.bits`` , ``bot.challenge.secret`` , ``bot.challenge.ttl.seconds`` ( :doc:`../config/bot-challenge` 참조)
+- ``rag.summary.cache.max.entries`` , ``rag.summary.cache.ttl.seconds`` , ``rag.summary.circuit.breaker.seconds`` , ``rag.summary.context.max.chars`` , ``rag.summary.context.max.documents`` , ``rag.summary.enabled`` , ``rag.summary.max.tokens`` ( :ref:`rag-summary` 참조)
+
+15.11은 각 키에 대해 기본 제공 값을 사용하고, 그 키를 처음 읽을 때 키마다 한 번씩 ``fess.log`` 에 경고를 출력합니다. 동작에는 문제가 없습니다. 경고를 없애려면 15.11의 파일에서 키를 추가하십시오.
+
+또한 ``query.collapse.inner.hits.name`` 의 기본 제공 값이 바뀌었습니다. 이어받은 파일에는 ``similar_docs`` 가 남으므로 ``collapsed_docs`` 로 변경하십시오( :ref:`upgrade-1511-result-collapsing` 참조).
+
 .. _upgrade-1511-ai-summary:
 
 AI 요약(Experimental)
@@ -774,14 +789,14 @@ AI 요약은 15.11의 새로운 Experimental 기능으로 기본적으로 비활
      - ``esreq``
      - "OpenSearch에 요청" 화면(``/admin/sereq/``)의 도움말 아이콘이 존재하지 않는 ``sereq-guide.html`` 을 엽니다. 이 화면의 가이드 이름인 ``esreq`` 를 사용하십시오.
 
-15.11은 ``fess_config.properties`` 에 다음 키도 추가합니다: ``api.search.similar`` , ``api.search.similar.rate.limit.per.minute`` , ``authentication.local.username.policy`` , ``crawler.progress.interval`` , ``crawler.metadata.content.image.includes`` , ``passkey.enabled`` , ``passkey.origins`` , ``passkey.rp.id`` , ``passkey.rp.name`` , ``password.changed.check.interval`` , ``query.boost.fuzzy.cjk.enabled`` , ``query.boost.fuzzy.digit.enabled`` , ``search.result.link.schemes`` . 15.9에서 이어받은 파일에는 이 키들이 없으므로 15.11은 각 키에 대해 기본 제공 값을 사용하고 키마다 한 번씩 ``fess.log`` 에 경고를 출력합니다. 동작에는 문제가 없습니다. 경고를 없애려면 15.11 파일의 키를 추가하십시오.
+``fess_config.properties`` 에는 15.9 이후에 다음 키도 추가되었습니다. 15.10에서 추가된 키는 ``api.search.similar`` , ``api.search.similar.rate.limit.per.minute`` , ``authentication.local.username.policy`` , ``crawler.document.ocr.pdf.max.size`` , ``crawler.metadata.content.image.includes`` , ``crawler.progress.interval`` , ``job.stop.processes.on.shutdown`` , ``passkey.enabled`` , ``passkey.origins`` , ``passkey.rp.id`` , ``passkey.rp.name`` , ``password.changed.check.interval`` , ``query.boost.fuzzy.cjk.enabled`` , ``query.boost.fuzzy.digit.enabled`` , ``search.result.link.schemes`` , ``thumbnail.fetch.other.host.enabled`` 입니다. 15.11에서 추가된 키는 :ref:`upgrade-1511-carried-over-config` 에 정리되어 있습니다. 15.9에서 이어받은 파일에는 이 키들이 모두 없으므로 15.11은 각 키에 대해 기본 제공 값을 사용하고 키마다 한 번씩 ``fess.log`` 에 경고를 출력합니다. 동작에는 문제가 없습니다. 경고를 없애려면 15.11 파일의 키를 추가하십시오.
 
 .. _upgrade-1510-failure-url:
 
 장애 URL: HTTP 5xx와 zip 폭탄 의심
 ----------------------------------
 
-15.9까지는 ``crawler.failure.url.status.codes`` 의 기본값이 ``404,403,410,401`` 이었으므로 HTTP 500을 반환한 페이지는 색인되지도, 장애 URL로 기록되지도 않았습니다. 15.11은 500부터 599까지의 모든 상태를 나타내는 ``5xx`` 를 추가했으므로 이러한 URL은 "시스템 정보" → "장애 URL" 에 표시됩니다(:doc:`../admin/failureurl-guide` 와 :doc:`../config/crawler-advanced` 참조). 503은 크롤러가 재시도를 포기한 후에 기록됩니다.
+15.9까지는 ``crawler.failure.url.status.codes`` 의 기본값이 ``404,403,410,401`` 이었으므로 HTTP 500을 반환한 페이지는 색인되지도, 장애 URL로 기록되지도 않았습니다. 15.10은 500부터 599까지의 모든 상태를 나타내는 ``5xx`` 를 추가했으므로 이러한 URL은 "시스템 정보" → "장애 URL" 에 표시됩니다(:doc:`../admin/failureurl-guide` 와 :doc:`../config/crawler-advanced` 참조). 503은 크롤러가 재시도를 포기한 후에 기록됩니다.
 
 15.9에서 이어받은 ``fess_config.properties`` 에는 이전 목록이 남아 있어, HTTP 500을 반환하는 페이지는 계속 기록되지 않습니다. 목록에 ``5xx`` 를 추가하거나 15.11의 파일과 비교한 다음 |Fess|\ 를 다시 시작하십시오. 직접 설정한 목록은 업그레이드로 바뀌지 않으므로, 이러한 페이지를 기록하려면 그 목록에도 ``5xx`` 를 추가하십시오. 15.9 이전 버전은 목록의 각 항목을 숫자로 읽기 때문에 ``5xx`` 를 읽지 못합니다. 롤백하기 전에 제거하십시오(:ref:`롤백 절차 <upgrade-1510-rollback-5xx>` 의 경고 참조).
 
@@ -837,7 +852,7 @@ URL의 스킴이 목록에 없는 검색 결과는 링크가 되지 않습니다
 세션용 ``fess_config.session`` 인덱스
 -------------------------------------
 
-15.11은 HTTP 세션을 검색 엔진에 보관하여 여러 |Fess| 노드가 공유할 수 있게 하는 옵트인 저장소를 추가합니다. 노드의 환경 변수 ``FESS_SESSION_STORE`` 가 ``opensearch`` 일 때만 켜지며, 설정하지 않으면 모든 노드가 이전처럼 세션을 메모리에 보관합니다(:doc:`../config/session-store` 참조).
+15.10은 HTTP 세션을 검색 엔진에 보관하여 여러 |Fess| 노드가 공유할 수 있게 하는 옵트인 저장소를 추가합니다. 노드의 환경 변수 ``FESS_SESSION_STORE`` 가 ``opensearch`` 일 때만 켜지며, 설정하지 않으면 모든 노드가 이전처럼 세션을 메모리에 보관합니다(:doc:`../config/session-store` 참조).
 
 저장소가 꺼져 있어도 |Fess| 는 시작할 때마다 ``fess_config.session`` 인덱스를 만듭니다. 이 인덱스는 ``fess_config`` 별칭에 포함되므로 별칭의 인덱스 수는 15.11에서 27개입니다(15.9에서는 26개). 이 인덱스는 백업 내보내기에서 제외되므로, 세션이 저장되어 있어도 ``fess_config.bulk`` 에는 세션 레코드가 포함되지 않습니다.
 
@@ -846,7 +861,7 @@ URL의 스킴이 목록에 없는 검색 결과는 링크가 되지 않습니다
 패스키용 ``fess_user.passkey`` 인덱스
 -------------------------------------
 
-15.11은 패스키(WebAuthn)를 사용한 로컬 사용자의 로그인을 추가합니다. 기본적으로 꺼져 있습니다. 설정은 :doc:`../config/security-passkey` 를 참조하십시오.
+15.10은 패스키(WebAuthn)를 사용한 로컬 사용자의 로그인을 추가합니다. 기본적으로 꺼져 있습니다. 설정은 :doc:`../config/security-passkey` 를 참조하십시오.
 
 기능이 꺼져 있어도 |Fess| 는 시작할 때 새 인덱스 ``fess_user.passkey`` 를 만듭니다. 사용자의 삭제, 생성, 이름 변경과 관리 화면의 사용자 상세 페이지가 이 인덱스를 사용하기 때문입니다. |Fess| 가 인덱스를 만들 수 없는 환경에서는 업그레이드 전에 ``fess_indices/fess_user.passkey.json`` 과 ``fess_indices/fess_user.passkey/passkey.json`` 으로 ``fess_user.passkey`` 를 직접 만드십시오(접두사는 ``index.user.index`` 이며 기본값은 ``fess_user`` ). 이 인덱스는 ``fess_user`` 별칭에 포함되지 않으므로 패스키는 ``fess_user.bulk`` 백업에 들어 있지 않습니다. 복원한 후에는 사용자가 패스키를 다시 등록합니다.
 
@@ -861,7 +876,7 @@ URL의 스킴이 목록에 없는 검색 결과는 링크가 되지 않습니다
 
 삭제된 파일을 계속 링크하는 테마는 스타일, 스크립트, 아이콘을 잃습니다. 15.9에서 직접 만들었거나 업로드한 테마를 업그레이드 절차에 따라 15.11으로 복사한 경우도 마찬가지입니다( :doc:`../dev/theme-development` 참조).
 
-- |Fess| 프로젝트가 공개하는 테마는 Font Awesome 7을 포함한 15.11용 빌드를 설치하십시오( ``bin/fess-setup install theme <name>`` , 또는 「시스템」→「테마」→「설치」에서 목록의 최신 버전). 버전 목록에는 이전 15.11 빌드도 표시됩니다. 이 빌드는 삭제된 ``css/font-awesome.min.css`` 를 링크하고 있어 아이콘이 표시되지 않습니다.
+- |Fess| 프로젝트가 공개하는 테마는 Font Awesome 7을 포함한 15.11용 빌드를 설치하십시오( ``bin/fess-setup install theme <name>`` , 또는 「시스템」→「테마」→「설치」에서 목록의 최신 버전).
 - 직접 만든 테마는 라이브러리를 테마 안(예: ``assets/vendor/`` )에 복사하고 ``index.html`` 에서 ``{{themePath}}/assets/vendor/...`` 로 링크하십시오.
 
 .. _upgrade-1510-suggest-candidates:
@@ -869,7 +884,7 @@ URL의 스킴이 목록에 없는 검색 결과는 링크가 되지 않습니다
 문서에서 생성되는 추천 후보
 ---------------------------
 
-15.11은 일본어 문서의 인접한 명사의 연속(복합어. ``新型コロナ`` , ``健康診断`` 등)을 추천 후보에 추가하고, 의미 없는 조각(촉음과 장음 기호로만 이루어진 단어, 문자나 숫자를 포함하지 않는 단어, ``なかっ`` 같은 형용사의 활용형, 언어가 ``ja`` 이거나 설정되지 않은 문서의 1자 ASCII 영문자·숫자·히라가나·가타카나)을 더 이상 후보로 만들지 않습니다. 자세한 내용은 :doc:`../admin/suggest-guide` 를 참조하십시오.
+15.10은 일본어 문서의 인접한 명사의 연속(복합어. ``新型コロナ`` , ``健康診断`` 등)을 추천 후보에 추가하고, 의미 없는 조각(촉음과 장음 기호로만 이루어진 단어, 문자나 숫자를 포함하지 않는 단어, ``なかっ`` 같은 형용사의 활용형, 언어가 ``ja`` 이거나 설정되지 않은 문서의 1자 ASCII 영문자·숫자·히라가나·가타카나)을 더 이상 후보로 만들지 않습니다. 자세한 내용은 :doc:`../admin/suggest-guide` 를 참조하십시오.
 
 업그레이드 시 필요한 작업은 없습니다. 15.9가 만든 추천 인덱스는 「Suggest Indexer」 작업이 다음에 실행될 때까지 그대로 사용됩니다(기본적으로 매일 12:00에 실행되며, [시스템 > 스케줄러] 에서 지금 바로 시작할 수도 있습니다). 작업은 새 후보로 새 인덱스를 만들고 그 인덱스로 전환합니다. 제외 단어와 추가 단어는 이전과 마찬가지로 각 설정에서 새 인덱스에 등록되므로 그대로 유지됩니다. 추천 데이터를 삭제할 필요는 없습니다.
 
@@ -941,16 +956,16 @@ URL의 스킴이 목록에 없는 검색 결과는 링크가 되지 않습니다
 Experimental(실험적) 기능
 ---------------------------
 
-15.11부터 일부 기능을 Experimental 로 표시합니다( :doc:`../config/experimental-features` 참조). 대상은 패스키(WebAuthn) 로그인, OpenSearch 세션 저장소, 유사 문서 API, 사용자 태그, 검색 엔진 측에서의 Rank Fusion, 시맨틱 검색, 콘텐츠 청킹, AI 검색 모드입니다.
+15.10부터 일부 기능을 Experimental 로 표시합니다( :doc:`../config/experimental-features` 참조). 대상은 패스키(WebAuthn) 로그인, OpenSearch 세션 저장소, 유사 문서 API, 사용자 태그, 검색 엔진 측에서의 Rank Fusion, 시맨틱 검색, 콘텐츠 청킹, AI 검색 모드입니다.
 
 사용자 태그, 검색 엔진 측에서의 Rank Fusion, 시맨틱 검색, 콘텐츠 청킹, AI 검색 모드는 이전 버전부터 제공해 온 기능이지만, Experimental 지정 자체로 동작이나 설정이 바뀌지는 않습니다. 활성화한 Experimental 기능은 시작할 때 ``fess.log`` 에 경고를 출력합니다.
 
 .. _upgrade-1510-new-api:
 
-15.11에서 추가된 API
+15.10에서 추가된 API
 --------------------
 
-15.11은 다음 API를 추가했습니다. OpenAPI 변경은 추가뿐이므로 기존 클라이언트는 변경 없이 동작합니다.
+15.10은 다음 API를 추가했습니다. OpenAPI 변경은 추가뿐이므로 기존 클라이언트는 변경 없이 동작합니다.
 
 - ``GET /api/v2/documents/{docId}/similar``: 내용이 같은 문서를 나열합니다(:doc:`../api/api-similar`). 호출은 ``api.search.similar.rate.limit.per.minute`` (기본값 ``30``)로 제한됩니다. ``api.search.similar=true`` 를 설정한 경우에 사용할 수 있습니다(기본값은 비활성). 활성화 여부는 ``GET /api/v2/ui/config`` 의 ``features.similar_documents`` 로 확인할 수 있습니다.
 - ``GET /api/v2/ui/config`` 의 ``theme_settings``: 관리 화면 "시스템" → "일반"의 "테마 설정" 내용입니다(:doc:`../api/api-uiconfig`).
@@ -982,7 +997,7 @@ Experimental(실험적) 기능
 Apache Tika 4와 ``tika.xml``
 ----------------------------
 
-15.9.0은 Apache Tika 3.3.2를, 15.11은 Apache Tika 4.2.0을 사용합니다.
+15.9.0은 Apache Tika 3.3.2를, 15.11은 Apache Tika 4.3.0을 사용합니다.
 Tika 4에는 XML 설정 파일이 없으므로 |Fess| 15.11은 Tika 파서를 코드에서 구성하며 ``tika.xml``\ 을 읽지 않습니다.
 15.11의 ZIP 버전, RPM/DEB 버전, Docker 이미지에는 이 파일이 포함되어 있지 않습니다.
 
@@ -1115,7 +1130,7 @@ cipher가 없을 때 요청으로 전달되는 롤
 15.9용으로 빌드된 플러그인
 --------------------------
 
-15.9.0용으로 빌드된 플러그인은 다시 빌드하지 않아도 15.11의 war에서 설치, 기동, 크롤링이 가능한 것을 확인했습니다. 다만 이는 확인한 결과일 뿐 호환성을 보장하는 것은 아니며, ``fess-crawler`` 의 클래스를 사용하는 플러그인은 「플러그인 개발자를 위한 변경 사항」에 설명한 대로 다시 빌드해야 합니다.
+15.9.0용으로 빌드된 플러그인은 다시 빌드하지 않아도 15.10의 war에서 설치, 기동, 크롤링이 가능한 것을 확인했습니다. 다만 이는 확인한 결과일 뿐 호환성을 보장하는 것은 아니며, ``fess-crawler`` 의 클래스를 사용하는 플러그인은 「플러그인 개발자를 위한 변경 사항」에 설명한 대로 다시 빌드해야 합니다.
 
 그래도 플러그인은 15.11 버전으로 교체하십시오(:ref:`upgrade-plugin-versions` 참조). ``bin/fess-setup check`` 는 15.9.0 플러그인의 jar를 「다른 릴리스용으로 빌드됨」으로 FAIL 보고하고 ``upgrade plugins`` 를 안내합니다.
 
@@ -1301,7 +1316,7 @@ SSO 를 사용하지 않는 경우, 즉 ``sso.type`` 이 ``none`` 이거나 설�
 내장되지 않고 ``fess-script-groovy`` 플러그인이 제공합니다. ``scriptType`` 에 ``groovy`` 를
 지정하려면 이 플러그인을 설치해야 합니다.
 
-업그레이드는 각 설정에 저장된 스크립트 엔진을 바꾸지 않으며, 15.11 이전에 저장되어 엔진이 기록되지
+업그레이드는 각 설정에 저장된 스크립트 엔진을 바꾸지 않으며, 15.9 이전에 저장되어 엔진이 기록되지
 않은 설정은 ``groovy`` 로 취급됩니다. 플러그인이 없으면 다음이 동작하지 않게 됩니다.
 
 - ``groovy`` 로 저장된 스케줄 작업.

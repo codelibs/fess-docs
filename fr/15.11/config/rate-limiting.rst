@@ -115,7 +115,7 @@ enregistrée comme URL en échec.
 Request-rate
 ------------
 
-Depuis la version 15.11, |Fess| respecte aussi les lignes ``Request-rate`` et ``Visit-time`` de robots.txt (elles étaient ignorées jusqu'à la 15.9). Ni l'une ni l'autre ne fait partie de la RFC 9309 : toutes deux viennent de la `proposition étendue d'exclusion des robots <https://www.conman.org/people/spc/robots2.html>`__. SeznamBot utilise aussi Request-rate (`documentation de Seznam <https://www.napoveda.seznam.cz/en/crawling-control>`__). Comme Crawl-delay, elles ne s'appliquent que lorsque le traitement de robots.txt est activé : ``crawler.ignore.robots.txt=true`` désactive les trois, et il n'existe pas de réglage pour n'en désactiver qu'une seule. Ce ne sont pas des règles ``Allow:`` ou ``Disallow:`` : elles ne terminent jamais un groupe ``User-agent`` et ne changent jamais les URL interdites.
+Depuis la version 15.10, |Fess| respecte aussi les lignes ``Request-rate`` et ``Visit-time`` de robots.txt (elles étaient ignorées jusqu'à la 15.9). Ni l'une ni l'autre ne fait partie de la RFC 9309 : toutes deux viennent de la `proposition étendue d'exclusion des robots <https://www.conman.org/people/spc/robots2.html>`__. SeznamBot utilise aussi Request-rate (`documentation de Seznam <https://www.napoveda.seznam.cz/en/crawling-control>`__). Comme Crawl-delay, elles ne s'appliquent que lorsque le traitement de robots.txt est activé : ``crawler.ignore.robots.txt=true`` désactive les trois, et il n'existe pas de réglage pour n'en désactiver qu'une seule. Ce ne sont pas des règles ``Allow:`` ou ``Disallow:`` : elles ne terminent jamais un groupe ``User-agent`` et ne changent jamais les URL interdites.
 
 ``Request-rate: <documents>/<durée>[ unité]`` demande à un robot de ne pas récupérer plus de documents que ce nombre pendant cette durée. L'unité de la durée est ``s`` (secondes, par défaut), ``m``, ``h`` ou ``d``. Exemples :
 
@@ -226,7 +226,7 @@ Limitation des tentatives de connexion
 ======================================
 
 La connexion dispose de sa propre limitation, distincte de la précédente et configurée avec ``theme.api.login.*``.
-Depuis la 15.11, ``/api/v2/auth/login`` et le formulaire de connexion de l'écran de connexion (``/login/``) partagent la même limite et le même verrouillage.
+Depuis la 15.10, ``/api/v2/auth/login`` et le formulaire de connexion de l'écran de connexion (``/login/``) partagent la même limite et le même verrouillage.
 Chaque tentative consomme une place du quota par minute de l'IP client (valeur par défaut ``10``), et cette place est restituée lorsque la connexion réussit.
 Lorsque les tentatives d'une même adresse IP dépassent la limite, cette adresse IP est verrouillée pendant ``theme.api.login.lockout.seconds`` (valeur par défaut ``900``) secondes, et même des identifiants corrects ne permettent pas de se connecter pendant ce temps.
 Par conséquent, si une même adresse IP effectue plus de tentatives que la limite (par exemple des connexions simultanées) avant qu'une seule réussisse, cette adresse est verrouillée.
@@ -273,7 +273,7 @@ Vous pouvez exclure certaines adresses IP de la limitation de débit ou les bloq
    Seules les requêtes provenant de proxies de confiance permettent d'obtenir l'IP client
    via les en-têtes X-Forwarded-For et X-Real-IP.
    Lorsque X-Forwarded-For est réparti sur plusieurs lignes d'en-tête (par exemple lorsqu'un proxy ajoute sa
-   propre ligne, comme le fait ``option forwardfor`` de HAProxy), la version 15.11 et les suivantes joignent
+   propre ligne, comme le fait ``option forwardfor`` de HAProxy), la version 15.10 et les suivantes joignent
    toutes les lignes dans l'ordre de réception, lisent la chaîne de droite à gauche et utilisent comme IP du
    client la première adresse qui n'est pas un proxy de confiance. Jusqu'à la version 15.9, seule la première
    ligne, celle envoyée par le client, était lue.

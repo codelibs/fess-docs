@@ -619,7 +619,7 @@ base64에서는 n바이트가 4 * ceil(n / 3) 문자가 되므로 다음 대소 
     client.proxyUsername=proxyuser
     client.proxyPassword=proxypass
 
-**SOCKS5 프록시 (15.11 이후):**
+**SOCKS5 프록시 (15.10 이후):**
 
 ::
 
@@ -684,7 +684,7 @@ robots.txt 설정
 
 robots.txt 는 크롤러에 대해 크롤링 가부를 지시하는 파일입니다.
 |Fess| 는 기본적으로 robots.txt 를 준수합니다.
-``Allow:`` 와 ``Disallow:`` 규칙 외에 ``Crawl-delay`` 행도 준수하며, 15.11 부터는 ``Request-rate`` 행과 ``Visit-time`` 행도 준수합니다(:doc:`rate-limiting` 참조).
+``Allow:`` 와 ``Disallow:`` 규칙 외에 ``Crawl-delay`` 행도 준수하며, 15.10 부터는 ``Request-rate`` 행과 ``Visit-time`` 행도 준수합니다(:doc:`rate-limiting` 참조).
 
 설정 방법
 --------
@@ -711,7 +711,7 @@ robots 메타 태그와 X-Robots-Tag 헤더
 - ``nofollow`` : 페이지의 링크를 따라가지 않습니다.
 - ``none`` : ``noindex`` 와 ``nofollow`` 를 모두 지정한 것과 같습니다.
 
-HTML 페이지에서는 메타 태그와 헤더를 모두 읽습니다. PDF 나 Office 파일 등 HTML 이 아닌 문서에는 메타 태그가 없으므로, 15.11 부터는 ``X-Robots-Tag`` 헤더에 ``noindex`` 또는 ``none`` 이 있으면 색인하지 않습니다.
+HTML 페이지에서는 메타 태그와 헤더를 모두 읽습니다. PDF 나 Office 파일 등 HTML 이 아닌 문서에는 메타 태그가 없으므로, 15.10 부터는 ``X-Robots-Tag`` 헤더에 ``noindex`` 또는 ``none`` 이 있으면 색인하지 않습니다.
 
 값은 지시문 단위로 읽습니다.
 

@@ -250,10 +250,8 @@ Procesamiento de fechas
    El nombre del campo del índice es ``last_modified``, no ``lastModified``. Aunque escriba ``lastModified=...``, no se establecerá la fecha de última modificación.
 
 .. note::
-   En 15.9 y versiones anteriores, un valor creado con el ``new Date(...)`` integrado de JavaScript no puede registrarse en campos de fecha como ``last_modified``;
-   el registro que contiene ese documento falla y el documento no se añade al índice.
-   En 15.11 y posteriores, ``new Date(...)`` funciona tal cual.
-   El nombre completamente calificado ``new java.util.Date(...)`` funciona en todas las versiones.
+   En 15.9 y posteriores, un valor creado con el ``new Date(...)`` integrado de JavaScript puede registrarse tal cual en campos de fecha como ``last_modified``.
+   El nombre completamente calificado ``new java.util.Date(...)`` también funciona.
 
 Objetos disponibles
 ===================

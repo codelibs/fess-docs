@@ -113,7 +113,7 @@ robots.txt no permite se registra en INFO en ``fess-crawler.log`` y no se regist
 Request-rate
 ------------
 
-A partir de la versión 15.11, |Fess| también respeta las líneas ``Request-rate`` y ``Visit-time`` de robots.txt (hasta la 15.9 se ignoraban). Ninguna forma parte de RFC 9309: ambas proceden de la `propuesta ampliada de exclusión de robots <https://www.conman.org/people/spc/robots2.html>`__. SeznamBot también usa Request-rate (`documentación de Seznam <https://www.napoveda.seznam.cz/en/crawling-control>`__). Igual que Crawl-delay, solo actúan mientras el manejo de robots.txt está activado: ``crawler.ignore.robots.txt=true`` desactiva las tres, y no existe un ajuste para desactivar solo una de ellas. No son reglas ``Allow:`` ni ``Disallow:``: nunca terminan un grupo ``User-agent`` ni cambian qué URL están prohibidas.
+A partir de la versión 15.10, |Fess| también respeta las líneas ``Request-rate`` y ``Visit-time`` de robots.txt (hasta la 15.9 se ignoraban). Ninguna forma parte de RFC 9309: ambas proceden de la `propuesta ampliada de exclusión de robots <https://www.conman.org/people/spc/robots2.html>`__. SeznamBot también usa Request-rate (`documentación de Seznam <https://www.napoveda.seznam.cz/en/crawling-control>`__). Igual que Crawl-delay, solo actúan mientras el manejo de robots.txt está activado: ``crawler.ignore.robots.txt=true`` desactiva las tres, y no existe un ajuste para desactivar solo una de ellas. No son reglas ``Allow:`` ni ``Disallow:``: nunca terminan un grupo ``User-agent`` ni cambian qué URL están prohibidas.
 
 ``Request-rate: <documentos>/<tiempo>[ unidad]`` pide a un rastreador que obtenga como máximo ese número de documentos en ese tiempo. La unidad del tiempo es ``s`` (segundos, el valor predeterminado), ``m``, ``h`` o ``d``. Ejemplos:
 
@@ -223,7 +223,7 @@ Límite de intentos de inicio de sesión
 ======================================
 
 El inicio de sesión tiene su propio límite, independiente del anterior y configurado con ``theme.api.login.*``.
-Desde 15.11, ``/api/v2/auth/login`` y el formulario de inicio de sesión de la pantalla de inicio de sesión (``/login/``) comparten el mismo límite y el mismo bloqueo.
+Desde 15.10, ``/api/v2/auth/login`` y el formulario de inicio de sesión de la pantalla de inicio de sesión (``/login/``) comparten el mismo límite y el mismo bloqueo.
 Cada intento consume una plaza de la cuota por minuto de la IP del cliente (valor predeterminado ``10``), y la plaza se devuelve cuando el inicio de sesión tiene éxito.
 Cuando los intentos desde la misma dirección IP superan el límite, esa dirección IP queda bloqueada durante ``theme.api.login.lockout.seconds`` (valor predeterminado ``900``) segundos, y durante ese tiempo no se puede iniciar sesión ni siquiera con credenciales correctas.
 Por ello, si desde la misma dirección IP se hacen más intentos que el límite (por ejemplo, inicios de sesión simultáneos) antes de que alguno tenga éxito, esa dirección queda bloqueada.
@@ -270,7 +270,7 @@ Puede excluir direcciones IP específicas del límite de tasa o bloquearlas.
    Solo se obtendrá la IP del cliente de los encabezados X-Forwarded-For y X-Real-IP
    cuando la solicitud provenga de un proxy confiable.
    Si X-Forwarded-For está repartido en varias líneas de encabezado (por ejemplo, cuando un proxy añade
-   una línea propia, como hace ``option forwardfor`` de HAProxy), la versión 15.11 y posteriores unen todas
+   una línea propia, como hace ``option forwardfor`` de HAProxy), la versión 15.10 y posteriores unen todas
    las líneas en el orden recibido, leen la cadena de derecha a izquierda y usan como IP del cliente la
    primera dirección que no es un proxy confiable. Hasta la versión 15.9 solo se leía la primera línea,
    que es la enviada por el cliente.

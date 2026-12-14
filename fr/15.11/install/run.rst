@@ -232,8 +232,8 @@ Compte administrateur par défaut :
 
    **Note importante sur la sécurité**
 
-   Veuillez obligatoirement changer le mot de passe par défaut.
-   En particulier dans les environnements de production, il est fortement recommandé de changer le mot de passe immédiatement après la première connexion.
+   À la première connexion avec ``admin`` / ``admin``, il vous est demandé de définir un nouveau mot de passe, et la session ne permet rien d'autre tant que vous ne l'avez pas changé (voir :doc:`security`).
+   Si vous avez défini un autre mot de passe initial avec ``bin/fess-setup init`` avant le premier démarrage, connectez-vous avec celui-ci.
 
 Configuration initiale
 ======================
@@ -242,6 +242,8 @@ Après vous être connecté à l'écran d'administration, effectuez les configur
 
 Étape 1 : Modification du mot de passe administrateur
 ------------------------------------------------------
+
+Si vous avez défini un nouveau mot de passe à la première connexion, vous pouvez ignorer cette étape.
 
 1. Connexion à l'écran d'administration (http://localhost:8080/admin)
 2. Cliquez sur « Utilisateur » → « Utilisateur » dans le menu de gauche

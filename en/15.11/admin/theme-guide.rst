@@ -193,7 +193,7 @@ The values are visible to every user of the search UI, so do not enter secrets s
 ``filesearch.roots`` of the File Search Theme
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The File Search theme (``filesearch``, version 15.11.6 or later) lets you choose the folders shown at the top level of its folder tree with ``filesearch.roots``. Without it, the tree starts at the sources (hosts). It requires |Fess| 15.11 or later.
+The File Search theme (``filesearch``, version 15.10.6 or later) lets you choose the folders shown at the top level of its folder tree with ``filesearch.roots``. Without it, the tree starts at the sources (hosts). It requires |Fess| 15.10 or later.
 
 ::
 

@@ -268,7 +268,11 @@ cURL 示例
 
 .. code-block:: bash
 
+    # 获取 CSRF 令牌（response.csrf_token）和会话 Cookie，并将令牌填入 <token>
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/search/summary" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \

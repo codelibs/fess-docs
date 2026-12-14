@@ -246,10 +246,8 @@ Date Processing
    The index field name is ``last_modified``, not ``lastModified``. Writing ``lastModified=...`` does not set the last modified date.
 
 .. note::
-   In 15.9 and earlier, a value created with the JavaScript built-in ``new Date(...)`` cannot be registered in date fields such as ``last_modified``.
-   The registration that includes that document fails, and the document is not added to the index.
-   In 15.11 and later, ``new Date(...)`` works as is.
-   The fully qualified ``new java.util.Date(...)`` works in all versions.
+   In 15.9 and later, a value created with the JavaScript built-in ``new Date(...)`` can be registered in date fields such as ``last_modified`` as is.
+   The fully qualified ``new java.util.Date(...)`` works too.
 
 Available Objects
 =================

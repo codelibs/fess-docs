@@ -625,7 +625,7 @@ Agregue lo siguiente a "Parámetros de Configuración" en la configuración de r
     client.proxyUsername=proxyuser
     client.proxyPassword=proxypass
 
-**Proxy SOCKS5 (a partir de la versión 15.11):**
+**Proxy SOCKS5 (a partir de la versión 15.10):**
 
 ::
 
@@ -688,7 +688,7 @@ Descripción General
 
 robots.txt es un archivo que instruye a los rastreadores sobre si permitir o no el rastreo.
 |Fess| respeta robots.txt por defecto.
-Además de las reglas ``Allow:`` y ``Disallow:``, respeta la línea ``Crawl-delay`` y, desde la versión 15.11, las líneas ``Request-rate`` y ``Visit-time``; consulte :doc:`rate-limiting`.
+Además de las reglas ``Allow:`` y ``Disallow:``, respeta la línea ``Crawl-delay`` y, desde la versión 15.10, las líneas ``Request-rate`` y ``Visit-time``; consulte :doc:`rate-limiting`.
 
 Método de Configuración
 ------------------------
@@ -715,7 +715,7 @@ Metaetiqueta robots y encabezado X-Robots-Tag
 - ``nofollow``: no se siguen los enlaces de la página.
 - ``none``: equivale a ``noindex`` y ``nofollow``.
 
-En una página HTML se leen tanto la metaetiqueta como el encabezado. Un documento que no es HTML, como un PDF o un archivo de Office, no tiene metaetiqueta; desde 15.11 no se indexa cuando su encabezado ``X-Robots-Tag`` indica ``noindex`` o ``none``.
+En una página HTML se leen tanto la metaetiqueta como el encabezado. Un documento que no es HTML, como un PDF o un archivo de Office, no tiene metaetiqueta; desde 15.10 no se indexa cuando su encabezado ``X-Robots-Tag`` indica ``noindex`` o ``none``.
 
 El valor se lee directiva por directiva:
 

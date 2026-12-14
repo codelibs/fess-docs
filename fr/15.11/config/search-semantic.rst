@@ -777,7 +777,7 @@ d'administration la recrée, désactivée, au démarrage suivant.)
 .. note::
 
    Même si vous n'utilisez pas la recherche vectorielle, toute **création** d'index sous |Fess|
-   15.11 ou ultérieur (réindexation comprise) applique le mapping contenant
+   15.8 ou ultérieur (réindexation comprise) applique le mapping contenant
    ``content_chunk_vector`` (de type ``knn_vector``) ainsi que ``index.knn: true``. Sur une
    configuration où OpenSearch n'a pas le plugin k-NN installé, la création de l'index échoue à
    ce moment-là. Voir *Prérequis* sur cette page pour plus de détails.

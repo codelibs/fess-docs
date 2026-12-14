@@ -466,7 +466,11 @@ Chat API は以下の3つのエンドポイントを提供します。
 
 .. code-block:: bash
 
+    # CSRF トークン（response.csrf_token）とセッション Cookie を取得し、トークンを <token> に指定する
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -d '{"message":"Fessのインストール方法を教えてください"}'
@@ -504,7 +508,11 @@ Chat API は以下の3つのエンドポイントを提供します。
 
 .. code-block:: bash
 
+    # CSRF トークン（response.csrf_token）とセッション Cookie を取得し、トークンを <token> に指定する
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat/stream" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
@@ -698,7 +706,7 @@ AI検索モードボタンが検索画面に表示されない
 6. LLMプロバイダーへのネットワーク接続が可能か
 
    - クラウドAPI（Gemini / OpenAI / Bedrock）の場合、コンテナから外部に到達できる必要があります
-   - Proxy 経由が必要なら、 ``fess_config.properties`` の ``http.proxy.host`` / ``http.proxy.port`` （必要に応じて ``http.proxy.username`` / ``http.proxy.password`` ）を設定してください。Docker環境では ``FESS_JAVA_OPTS`` に ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` を追加します（ |Fess| 15.11 以降、LLMクライアントは |Fess| 共通のプロキシ設定を参照します）
+   - Proxy 経由が必要なら、 ``fess_config.properties`` の ``http.proxy.host`` / ``http.proxy.port`` （必要に応じて ``http.proxy.username`` / ``http.proxy.password`` ）を設定してください。Docker環境では ``FESS_JAVA_OPTS`` に ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` を追加します（ |Fess| 15.6.1 以降、LLMクライアントは |Fess| 共通のプロキシ設定を参照します）
 
 .. note::
 

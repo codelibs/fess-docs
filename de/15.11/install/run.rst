@@ -232,8 +232,8 @@ Standard-Administratorkonto:
 
    **Wichtiger Sicherheitshinweis**
 
-   Ändern Sie unbedingt das Standardpasswort.
-   Besonders in Produktionsumgebungen wird dringend empfohlen, das Passwort unmittelbar nach der ersten Anmeldung zu ändern.
+   Bei der ersten Anmeldung mit ``admin`` / ``admin`` werden Sie aufgefordert, ein neues Passwort festzulegen; bis Sie es geändert haben, ist in dieser Sitzung nichts anderes möglich (siehe :doc:`security`).
+   Wenn Sie vor dem ersten Start mit ``bin/fess-setup init`` ein anderes Anfangspasswort festgelegt haben, melden Sie sich stattdessen mit diesem an.
 
 Erstkonfiguration
 =================
@@ -242,6 +242,8 @@ Nach Anmeldung in der Verwaltungsseite führen Sie folgende Erstkonfigurationen 
 
 Schritt 1: Änderung des Administratorpassworts
 -----------------------------------------------
+
+Wenn Sie bei der ersten Anmeldung bereits ein neues Passwort festgelegt haben, können Sie diesen Schritt überspringen.
 
 1. Anmeldung in der Verwaltungsseite (http://localhost:8080/admin)
 2. Klicken Sie im linken Menü auf „Benutzer" → „Benutzer"

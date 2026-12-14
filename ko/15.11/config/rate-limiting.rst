@@ -110,7 +110,7 @@ robots.txt 는 RFC 9309 에 따라 해석됩니다. ``Allow:`` 와 ``Disallow:``
 Request-rate
 ------------
 
-15.11 부터 |Fess|\ 는 robots.txt 의 ``Request-rate`` 행과 ``Visit-time`` 행도 준수합니다(15.9 까지는 무시했습니다). 둘 다 RFC 9309 에는 포함되지 않으며, `확장 robots 배제 제안 <https://www.conman.org/people/spc/robots2.html>`__ 에서 정의된 것입니다. Request-rate 는 SeznamBot 도 사용합니다( `Seznam 문서 <https://www.napoveda.seznam.cz/en/crawling-control>`__ 참조). Crawl-delay 와 마찬가지로 robots.txt 처리가 활성화되어 있을 때만 동작하며, ``crawler.ignore.robots.txt=true`` 로 하면 세 가지 모두 비활성화됩니다. 이 중 하나만 비활성화하는 설정은 없습니다. ``Allow:`` 나 ``Disallow:`` 규칙이 아니므로 ``User-agent`` 그룹을 끝내지 않으며, 거부되는 URL 도 바꾸지 않습니다.
+15.10 부터 |Fess|\ 는 robots.txt 의 ``Request-rate`` 행과 ``Visit-time`` 행도 준수합니다(15.9 까지는 무시했습니다). 둘 다 RFC 9309 에는 포함되지 않으며, `확장 robots 배제 제안 <https://www.conman.org/people/spc/robots2.html>`__ 에서 정의된 것입니다. Request-rate 는 SeznamBot 도 사용합니다( `Seznam 문서 <https://www.napoveda.seznam.cz/en/crawling-control>`__ 참조). Crawl-delay 와 마찬가지로 robots.txt 처리가 활성화되어 있을 때만 동작하며, ``crawler.ignore.robots.txt=true`` 로 하면 세 가지 모두 비활성화됩니다. 이 중 하나만 비활성화하는 설정은 없습니다. ``Allow:`` 나 ``Disallow:`` 규칙이 아니므로 ``User-agent`` 그룹을 끝내지 않으며, 거부되는 URL 도 바꾸지 않습니다.
 
 ``Request-rate: <문서 수>/<시간>[ 단위]`` 는 그 시간 안에 가져올 문서 수의 상한을 크롤러에 요청합니다. 시간의 단위는 ``s`` (초, 기본값), ``m``, ``h``, ``d`` 중 하나입니다. 예:
 
@@ -215,7 +215,7 @@ robots.txt 처리 자체를 비활성화하려면 ``client.robotsTxtEnabled=fals
 ================
 
 로그인에는 위의 제한과는 별도로 ``theme.api.login.*`` 으로 설정하는 횟수 제한이 있습니다.
-15.11부터 ``/api/v2/auth/login`` 과 로그인 화면(``/login/``)의 로그인 폼은 같은 제한과 잠금을 공유합니다.
+15.10부터 ``/api/v2/auth/login`` 과 로그인 화면(``/login/``)의 로그인 폼은 같은 제한과 잠금을 공유합니다.
 각 시도는 클라이언트 IP별 분당 한도(기본값 ``10``) 중 하나를 소비하며, 로그인에 성공하면 되돌려집니다.
 같은 IP 주소에서의 시도가 상한을 넘으면 그 IP 주소는 ``theme.api.login.lockout.seconds`` (기본값 ``900``)초 동안 잠기며, 그동안에는 올바른 인증 정보로도 로그인할 수 없습니다.
 따라서 같은 IP 주소에서 성공하기 전에 상한을 넘는 수의 시도(동시 로그인 등)가 있으면 잠깁니다.
@@ -262,7 +262,7 @@ robots.txt 처리 자체를 비활성화하려면 ``client.robotsTxtEnabled=fals
    프록시의 IP 주소를 설정하세요. 신뢰하는 프록시에서의 요청만
    X-Forwarded-For 및 X-Real-IP 헤더에서 클라이언트 IP를 취득합니다.
    X-Forwarded-For가 여러 헤더 행으로 나뉘어 있는 경우(예: HAProxy의 ``option forwardfor`` 처럼 프록시가
-   자신의 행을 추가하는 경우) 15.11 이후에서는 모든 행을 받은 순서대로 이어 오른쪽부터 읽고, 신뢰하는
+   자신의 행을 추가하는 경우) 15.10 이후에서는 모든 행을 받은 순서대로 이어 오른쪽부터 읽고, 신뢰하는
    프록시가 아닌 첫 번째 주소를 클라이언트 IP로 사용합니다. 15.9까지는 클라이언트가 보낸 첫 번째 행만
    읽었습니다.
 

@@ -108,7 +108,7 @@ robots.txt 按照 RFC 9309 解释。 ``Allow:`` 和 ``Disallow:`` 以最长匹�
 Request-rate
 ------------
 
-从 15.11 起，|Fess| 也会遵守 robots.txt 中的 ``Request-rate`` 行和 ``Visit-time`` 行（15.9 及更早版本会忽略它们）。两者都不属于 RFC 9309，而是由 `扩展的机器人排除协议提案 <https://www.conman.org/people/spc/robots2.html>`__ 定义。SeznamBot 也使用 Request-rate（请参阅 `Seznam 文档 <https://www.napoveda.seznam.cz/en/crawling-control>`__ ）。与 Crawl-delay 一样，它们仅在 robots.txt 处理启用时生效：设置 ``crawler.ignore.robots.txt=true`` 会同时关闭这三者，没有只关闭其中一个的设置。它们不是 ``Allow:`` 或 ``Disallow:`` 规则，因此不会结束 ``User-agent`` 组，也不会改变被禁止的 URL。
+从 15.10 起，|Fess| 也会遵守 robots.txt 中的 ``Request-rate`` 行和 ``Visit-time`` 行（15.9 及更早版本会忽略它们）。两者都不属于 RFC 9309，而是由 `扩展的机器人排除协议提案 <https://www.conman.org/people/spc/robots2.html>`__ 定义。SeznamBot 也使用 Request-rate（请参阅 `Seznam 文档 <https://www.napoveda.seznam.cz/en/crawling-control>`__ ）。与 Crawl-delay 一样，它们仅在 robots.txt 处理启用时生效：设置 ``crawler.ignore.robots.txt=true`` 会同时关闭这三者，没有只关闭其中一个的设置。它们不是 ``Allow:`` 或 ``Disallow:`` 规则，因此不会结束 ``User-agent`` 组，也不会改变被禁止的 URL。
 
 ``Request-rate: <文档数>/<时间>[ 单位]`` 要求爬虫在该时间内最多获取这么多文档。时间的单位为 ``s`` （秒，默认）、 ``m`` 、 ``h`` 或 ``d`` 。示例：
 
@@ -206,7 +206,7 @@ Visit-time
 ============
 
 登录除上述限制外，还有通过 ``theme.api.login.*`` 设置的单独的次数限制。
-从 15.11 起，``/api/v2/auth/login`` 与登录页面（``/login/``）的登录表单共用同一限制和锁定。
+从 15.10 起，``/api/v2/auth/login`` 与登录页面（``/login/``）的登录表单共用同一限制和锁定。
 每次尝试会占用该客户端IP每分钟限额（默认值为 ``10``）中的一个名额，登录成功后会归还。
 同一IP地址的尝试超过上限时，该IP地址将被锁定 ``theme.api.login.lockout.seconds`` （默认值为 ``900``）秒，在此期间即使使用正确的凭据也无法登录。
 因此，如果同一IP地址在成功之前出现超过上限的尝试（例如同时登录），该地址将被锁定。
@@ -252,7 +252,7 @@ Visit-time
    使用反向代理时，请将代理的IP地址设置在 ``rate.limit.trusted.proxies`` 中。
    仅从信任的代理发出的请求，才会从X-Forwarded-For和X-Real-IP头获取客户端IP。
    当 X-Forwarded-For 被拆分为多个头部行时（例如代理像 HAProxy 的 ``option forwardfor`` 那样添加自己的一行），
-   15.11 及以后版本会按接收顺序连接所有行，从右向左读取，并将第一个不是信任代理的地址作为客户端IP。
+   15.10 及以后版本会按接收顺序连接所有行，从右向左读取，并将第一个不是信任代理的地址作为客户端IP。
    15.9 及之前只读取第一行，即客户端发送的那一行。
 
 监控与告警

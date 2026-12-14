@@ -195,7 +195,7 @@ Les valeurs sont visibles de tous les utilisateurs de l'interface de recherche :
 ``filesearch.roots`` du thème File Search
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Le thème File Search (``filesearch``, version 15.11.6 ou ultérieure) permet de choisir, avec ``filesearch.roots``, les dossiers affichés au premier niveau de son arborescence. Sans ce paramètre, l'arborescence commence aux sources (hôtes). |Fess| 15.11 ou ultérieur est requis.
+Le thème File Search (``filesearch``, version 15.10.6 ou ultérieure) permet de choisir, avec ``filesearch.roots``, les dossiers affichés au premier niveau de son arborescence. Sans ce paramètre, l'arborescence commence aux sources (hôtes). |Fess| 15.10 ou ultérieur est requis.
 
 ::
 

@@ -207,7 +207,7 @@ Compose 文件及启动步骤由 `docker-fess <https://github.com/codelibs/docke
 
    **关于安全的重要提示**
 
-   在生产环境中，请务必更改管理员密码。
+   首次使用该密码登录时，系统会要求设置新密码；在更改密码之前，该会话无法进行其他操作。
    详情请参阅 :doc:`security`。
 
 启用 AI 搜索模式（LLM 插件）

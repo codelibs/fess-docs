@@ -76,7 +76,7 @@
      キーマッチ、ロール、Web/ファイル認証など 19 インデックス）
    - ``fess_config.bulk`` - 上記 19 インデックスに加えて、クロール情報、障害 URL、ジョブログ、
      サムネイルキューなどの実行時データを含む 25 インデックス（15.8 まで。15.9 ではユーザータグを
-     保持する ``tag_type`` インデックスが加わり 26 インデックス。15.11 では ``session`` インデックスが
+     保持する ``tag_type`` インデックスが加わり 26 インデックス。15.10 では ``session`` インデックスが
      加わり、 ``fess_config`` エイリアスは 27 インデックスですが、ファイルにセッションのレコードは
      含まれません。 :ref:`セッション用のインデックス fess_config.session <upgrade-1510-session-index>` を参照）
    - ``fess_user.bulk`` - ユーザー、ロール、グループ
@@ -247,7 +247,7 @@ Docker 版::
 .. warning::
 
    ステップ 3 を始める前に |Fess| が停止していることを確認してください。起動中の |Fess| のパッケージや
-   ファイルを入れ替えないでください。起動中の 15.8 の |Fess| で DEB パッケージを 15.11 のものに
+   ファイルを入れ替えないでください。起動中の 15.8 の |Fess| で DEB パッケージを 15.9 のものに
    入れ替えたところ、|Fess| を再起動するまで検索画面が ``404`` を返しました。パッケージ版では
    ``systemctl status fess.service`` で確認できます。
 
@@ -423,7 +423,7 @@ Docker 版
 
    OpenSearch 3.10.1 で取得したスナップショットは、3.9.x 以前の OpenSearch には復元できません。また、3.10.1 のノードが一度開いたデータディレクトリでは、OpenSearch 3.9.x は起動しません。切り戻しに備えて、アップグレード前に取得したスナップショットを残しておいてください（「ロールバック手順」を参照）。
 
-   |Fess| 15.11 は、動作している OpenSearch の 3.x のバージョンを確認しません。変更していない OpenSearch 3.9.0 でも起動して検索できることが確認されていますが、この組み合わせはサポート対象外です。また、 ``bin/fess-setup check`` が警告するのは、クラスターのノード間で OpenSearch のバージョンが異なる場合だけです。OpenSearch 用の |Fess| のプラグインは、動作させる OpenSearch のバージョン（|Fess| 15.11 では 3.10.1）用にビルドされたものである必要があります。
+   |Fess| 15.11 は、動作している OpenSearch の 3.x のバージョンを確認しません。15.10 では変更していない OpenSearch 3.9.0 でも起動して検索できることが確認されていますが、この組み合わせはサポート対象外です。また、 ``bin/fess-setup check`` が警告するのは、クラスターのノード間で OpenSearch のバージョンが異なる場合だけです。OpenSearch 用の |Fess| のプラグインは、動作させる OpenSearch のバージョン（|Fess| 15.11 では 3.10.1）用にビルドされたものである必要があります。
 
 1. 新しいバージョンの OpenSearch をインストール
 
@@ -675,6 +675,21 @@ classic API プラグインが login.required に従う
 
 15.11 で折り畳みの設定を変更すると、値は ``minhash`` などの種類の名前で保存されます。15.10 はこれらの名前をオフとして読むため、15.10 に戻すと折り畳みは無効になります。
 
+.. _upgrade-1511-carried-over-config:
+
+15.10 から引き継いだ設定
+------------------------
+
+15.10 から引き継いだ ``fess_config.properties`` （ZIP の手順でコピーしたファイル、または RPM/DEB のアップグレードで残る、変更済みの ``/etc/fess/fess_config.properties`` ）には、15.11 で追加された次のキーがありません。
+
+- ``api.summary.rate.limit.per.user.per.minute``
+- ``bot.challenge.enabled`` 、 ``bot.challenge.exempt.ips`` 、 ``bot.challenge.exempt.user.agents`` 、 ``bot.challenge.paths`` 、 ``bot.challenge.pow.difficulty.bits`` 、 ``bot.challenge.secret`` 、 ``bot.challenge.ttl.seconds`` （ :doc:`../config/bot-challenge` を参照）
+- ``rag.summary.cache.max.entries`` 、 ``rag.summary.cache.ttl.seconds`` 、 ``rag.summary.circuit.breaker.seconds`` 、 ``rag.summary.context.max.chars`` 、 ``rag.summary.context.max.documents`` 、 ``rag.summary.enabled`` 、 ``rag.summary.max.tokens`` （ :ref:`rag-summary` を参照）
+
+15.11 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、 ``fess.log`` へ警告を出力します。動作に問題はありません。警告を止めるには、15.11 のファイルからキーを追加してください。
+
+また、 ``query.collapse.inner.hits.name`` は同梱の値が変わりました。引き継いだファイルは ``similar_docs`` のままになるため、 ``collapsed_docs`` に変更してください（ :ref:`upgrade-1511-result-collapsing` を参照）。
+
 .. _upgrade-1511-ai-summary:
 
 AI要約（Experimental）
@@ -756,14 +771,14 @@ AI要約は 15.11 の新しい Experimental の機能で、既定では無効で
      - ``esreq``
      - 「OpenSearchへのリクエスト」画面（ ``/admin/sereq/`` ）のヘルプアイコンが、存在しない ``sereq-guide.html`` を開きます。この画面のガイドの名前である ``esreq`` にしてください。
 
-15.11 は ``fess_config.properties`` に次のキーも追加します: ``api.search.similar`` 、 ``api.search.similar.rate.limit.per.minute`` 、 ``authentication.local.username.policy`` 、 ``crawler.progress.interval`` 、 ``crawler.metadata.content.image.includes`` 、 ``passkey.enabled`` 、 ``passkey.origins`` 、 ``passkey.rp.id`` 、 ``passkey.rp.name`` 、 ``password.changed.check.interval`` 、 ``query.boost.fuzzy.cjk.enabled`` 、 ``query.boost.fuzzy.digit.enabled`` 、 ``search.result.link.schemes`` 。15.9 から引き継いだファイルにはこれらがないため、15.11 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、 ``fess.log`` へ警告を出力します。設定で使われないキー（たとえばパスキーが無効のときの ``passkey.rp.id`` 、 ``passkey.origins`` 、 ``passkey.rp.name`` ）は警告を出力しません。動作に問題はありません。警告を止めるには、15.11 のファイルからキーを追加してください。
+``fess_config.properties`` には、15.9 より後に次のキーも追加されています。15.10 で追加されたキーは ``api.search.similar`` 、 ``api.search.similar.rate.limit.per.minute`` 、 ``authentication.local.username.policy`` 、 ``crawler.document.ocr.pdf.max.size`` 、 ``crawler.metadata.content.image.includes`` 、 ``crawler.progress.interval`` 、 ``job.stop.processes.on.shutdown`` 、 ``passkey.enabled`` 、 ``passkey.origins`` 、 ``passkey.rp.id`` 、 ``passkey.rp.name`` 、 ``password.changed.check.interval`` 、 ``query.boost.fuzzy.cjk.enabled`` 、 ``query.boost.fuzzy.digit.enabled`` 、 ``search.result.link.schemes`` 、 ``thumbnail.fetch.other.host.enabled`` です。15.11 で追加されたキーは :ref:`upgrade-1511-carried-over-config` に記載しています。15.9 から引き継いだファイルにはこれらがないため、15.11 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、 ``fess.log`` へ警告を出力します。設定で使われないキー（たとえばパスキーが無効のときの ``passkey.rp.id`` 、 ``passkey.origins`` 、 ``passkey.rp.name`` ）は警告を出力しません。動作に問題はありません。警告を止めるには、15.11 のファイルからキーを追加してください。
 
 .. _upgrade-1510-failure-url:
 
 障害 URL: HTTP 5xx と zip 爆弾の疑い
 ------------------------------------
 
-15.9 までは、 ``crawler.failure.url.status.codes`` の既定値が ``404,403,410,401`` だったため、HTTP 500 を返したページはインデックスされず、障害 URL にも記録されませんでした。15.11 は 500 から 599 までのすべてのステータスを表す ``5xx`` を追加したため、そのような URL は「システム情報」→「障害URL」に表示されます（ :doc:`../admin/failureurl-guide` と :doc:`../config/crawler-advanced` を参照）。503 は、クローラーが再試行をあきらめた後に記録されます。
+15.9 までは、 ``crawler.failure.url.status.codes`` の既定値が ``404,403,410,401`` だったため、HTTP 500 を返したページはインデックスされず、障害 URL にも記録されませんでした。15.10 は 500 から 599 までのすべてのステータスを表す ``5xx`` を追加したため、そのような URL は「システム情報」→「障害URL」に表示されます（ :doc:`../admin/failureurl-guide` と :doc:`../config/crawler-advanced` を参照）。503 は、クローラーが再試行をあきらめた後に記録されます。
 
 15.9 から引き継いだ ``fess_config.properties`` には古い一覧が残っており、HTTP 500 を返すページは引き続き記録されません。一覧に ``5xx`` を追加するか、15.11 のファイルと比較して、 |Fess| を再起動してください。自分で設定した一覧はアップグレードで変更されないため、これらのページを記録したい場合は、その一覧にも ``5xx`` を追加してください。15.9 以前は一覧の各項目を数値として読み、 ``5xx`` を読めないため、ロールバックする前に取り除いてください（ :ref:`ロールバック手順 <upgrade-1510-rollback-5xx>` の警告を参照）。
 
@@ -819,7 +834,7 @@ robots.txt の Request-rate と Visit-time
 セッション用のインデックス ``fess_config.session``
 --------------------------------------------------
 
-15.11 は、HTTP セッションを検索エンジンに保存し、複数の |Fess| ノードで共有できるようにする機能を追加しました。既定では無効で、ノードの環境変数 ``FESS_SESSION_STORE`` が ``opensearch`` のときだけ有効になります。設定しない場合は、これまでどおり各ノードがメモリ上にセッションを保持します（ :doc:`../config/session-store` を参照）。
+15.10 は、HTTP セッションを検索エンジンに保存し、複数の |Fess| ノードで共有できるようにする機能を追加しました。既定では無効で、ノードの環境変数 ``FESS_SESSION_STORE`` が ``opensearch`` のときだけ有効になります。設定しない場合は、これまでどおり各ノードがメモリ上にセッションを保持します（ :doc:`../config/session-store` を参照）。
 
 この機能が無効でも、 |Fess| は起動のたびにインデックス ``fess_config.session`` を作成します。このインデックスは ``fess_config`` エイリアスのメンバーであり、そのため 15.11 のエイリアスは 27 インデックスです（15.9 は 26 インデックス）。このインデックスはバックアップのエクスポートから除外されるため、セッションを保存していても ``fess_config.bulk`` にセッションのレコードは含まれません。
 
@@ -828,7 +843,7 @@ robots.txt の Request-rate と Visit-time
 パスキーのインデックス ``fess_user.passkey``
 --------------------------------------------
 
-15.11 は、ローカルユーザーがパスキー（WebAuthn）でログインする機能を追加しました。既定では無効で、設定は :doc:`../config/security-passkey` を参照してください。
+15.10 は、ローカルユーザーがパスキー（WebAuthn）でログインする機能を追加しました。既定では無効で、設定は :doc:`../config/security-passkey` を参照してください。
 
 機能が無効でも、 |Fess| は起動時に新しいインデックス ``fess_user.passkey`` を作成します。ユーザーの削除、作成、名前の変更と、管理画面のユーザーの詳細が、このインデックスを使うためです。|Fess| にインデックスの作成を許可していない環境では、アップグレードの前に、 ``fess_indices/fess_user.passkey.json`` と ``fess_indices/fess_user.passkey/passkey.json`` から、 ``fess_user.passkey`` を作成してください（接頭辞は ``index.user.index`` で、既定値は ``fess_user`` です）。このインデックスは ``fess_user`` のエイリアスに含まれないため、 ``fess_user.bulk`` のバックアップにパスキーは含まれません。バックアップから復元した後は、利用者がパスキーを登録し直します。
 
@@ -843,7 +858,7 @@ robots.txt の Request-rate と Visit-time
 
 削除されたファイルをリンクしたままのテーマは、スタイル、スクリプト、アイコンを失います。15.9 で自分で作成またはアップロードしたテーマを、アップグレードの手順に従って 15.11 へコピーした場合も同じです（ :doc:`../dev/theme-development` を参照）。
 
-- |Fess| プロジェクトが公開しているテーマは、Font Awesome 7 を含む 15.11 向けのビルドをインストールし直してください（ ``bin/fess-setup install theme <名前>`` 、または「システム」→「テーマ」→「インストール」で一覧の最新のバージョン）。バージョンの一覧には以前の 15.11 のビルドも表示されます。それらは削除された ``css/font-awesome.min.css`` をリンクしており、アイコンが表示されません。
+- |Fess| プロジェクトが公開しているテーマは、Font Awesome 7 を含む 15.11 向けのビルドをインストールし直してください（ ``bin/fess-setup install theme <名前>`` 、または「システム」→「テーマ」→「インストール」で一覧の最新のバージョン）。
 - 自作のテーマは、ライブラリをテーマの中（たとえば ``assets/vendor/`` ）にコピーし、 ``index.html`` から ``{{themePath}}/assets/vendor/...`` としてリンクしてください。
 
 .. _upgrade-1510-suggest-candidates:
@@ -851,7 +866,7 @@ robots.txt の Request-rate と Visit-time
 ドキュメントから作成されるサジェスト候補
 ----------------------------------------
 
-15.11 は、日本語のドキュメントの隣接する名詞の連続（複合語。 ``新型コロナ`` 、 ``健康診断`` など）をサジェスト候補に追加し、意味のない断片（促音と長音記号だけからなる語、文字も数字も含まない語、 ``なかっ`` のような形容詞の活用形、言語が ``ja`` または未設定のドキュメントの 1 文字の英数字・ひらがな・カタカナ）を候補にしなくなりました。詳細は :doc:`../admin/suggest-guide` を参照してください。
+15.10 は、日本語のドキュメントの隣接する名詞の連続（複合語。 ``新型コロナ`` 、 ``健康診断`` など）をサジェスト候補に追加し、意味のない断片（促音と長音記号だけからなる語、文字も数字も含まない語、 ``なかっ`` のような形容詞の活用形、言語が ``ja`` または未設定のドキュメントの 1 文字の英数字・ひらがな・カタカナ）を候補にしなくなりました。詳細は :doc:`../admin/suggest-guide` を参照してください。
 
 アップグレードの作業は必要ありません。15.9 が作成したサジェストのインデックスは、「Suggest Indexer」ジョブが次に実行されるまで、そのまま使われます（既定では毎日 12:00 に実行されます。 [システム > スケジューラ] から今すぐ開始することもできます）。ジョブは新しい候補で新しいインデックスを作成し、それに切り替えます。除外ワードと追加ワードは、これまでどおりそれぞれの設定から新しいインデックスに登録されるため、引き継がれます。サジェストのデータを消去する必要はありません。
 
@@ -923,16 +938,16 @@ robots.txt の Request-rate と Visit-time
 Experimental の機能
 ---------------------
 
-15.11 から、一部の機能を Experimental と表示します（ :doc:`../config/experimental-features` ）。対象は、パスキー（WebAuthn）ログイン、OpenSearch セッションストア、類似ドキュメント API、ユーザータグ、検索エンジン側でのランクフュージョン、セマンティック検索、コンテンツチャンク、AI検索モードです。
+15.10 から、一部の機能を Experimental と表示します（ :doc:`../config/experimental-features` ）。対象は、パスキー（WebAuthn）ログイン、OpenSearch セッションストア、類似ドキュメント API、ユーザータグ、検索エンジン側でのランクフュージョン、セマンティック検索、コンテンツチャンク、AI検索モードです。
 
 ユーザータグ、検索エンジン側でのランクフュージョン、セマンティック検索、コンテンツチャンク、AI検索モードは以前のバージョンから提供している機能ですが、Experimental の指定そのものによる動作や設定の変更はありません。有効にしている Experimental の機能は、起動時に ``fess.log`` へ警告を出力します。
 
 .. _upgrade-1510-new-api:
 
-15.11 で追加された API
+15.10 で追加された API
 ----------------------
 
-15.11 は次の API を追加しました。OpenAPI の変更は追加のみで、既存のクライアントは変更なしで動作します。
+15.10 は次の API を追加しました。OpenAPI の変更は追加のみで、既存のクライアントは変更なしで動作します。
 
 - ``GET /api/v2/documents/{docId}/similar``: 内容が同じドキュメントを一覧します（:doc:`../api/api-similar`）。呼び出しは ``api.search.similar.rate.limit.per.minute``\ （既定は ``30``）で制限されます。 ``api.search.similar=true`` を設定した場合に利用できます（既定は無効）。有効かどうかは ``GET /api/v2/ui/config`` の ``features.similar_documents`` で確認できます。
 - ``GET /api/v2/ui/config`` の ``theme_settings``: 管理画面「システム」→「全般」の「テーマ設定」の内容です（:doc:`../api/api-uiconfig`）。
@@ -964,7 +979,7 @@ Experimental の機能
 Apache Tika 4 と ``tika.xml``
 -----------------------------
 
-15.9.0 は Apache Tika 3.3.2 を使用していましたが、15.11 は Apache Tika 4.2.0 を使用します。
+15.9.0 は Apache Tika 3.3.2 を使用していましたが、15.11 は Apache Tika 4.3.0 を使用します。
 Tika 4 には XML 形式の設定ファイルがないため、|Fess| 15.11 は Tika のパーサーをコード内で構築し、``tika.xml`` を読み込みません。
 15.11 の ZIP 版、RPM/DEB 版、Docker イメージには、このファイルは含まれません。
 
@@ -1095,7 +1110,7 @@ cipher を設定していない場合のリクエストのロール
 15.9 向けにビルドされたプラグイン
 ---------------------------------
 
-15.9.0 向けにビルドされたプラグインは、再ビルドしなくても 15.11 の war で導入・起動・クロールができることを確認しています。ただしこれは確認した結果であり、互換性の保証ではありません。 ``fess-crawler`` のクラスを使うプラグインは、「プラグイン開発者向けの変更」のとおり再ビルドが必要です。
+15.9.0 向けにビルドされたプラグインは、再ビルドしなくても 15.10 の war で導入・起動・クロールができることを確認しています。ただしこれは確認した結果であり、互換性の保証ではありません。 ``fess-crawler`` のクラスを使うプラグインは、「プラグイン開発者向けの変更」のとおり再ビルドが必要です。
 
 それでもプラグインは 15.11 のものに入れ替えてください（ :ref:`upgrade-plugin-versions` ）。 ``bin/fess-setup check`` は、15.9.0 のプラグインの jar を「別のリリース向けにビルドされている」として FAIL と報告し、 ``upgrade plugins`` を案内します。
 
@@ -1275,7 +1290,7 @@ SSO を使用していない場合、つまり ``sso.type`` が ``none`` また�
 標準では組み込まれなくなり、 ``fess-script-groovy`` プラグインで提供されます。 ``scriptType``
 に ``groovy`` を指定するには、このプラグインをインストールしておく必要があります。
 
-アップグレードでは、各設定に保存されたスクリプトエンジンは変更されません。また、15.11 より前に
+アップグレードでは、各設定に保存されたスクリプトエンジンは変更されません。また、15.9 より前に
 保存され、エンジンを記録していない設定は ``groovy`` として扱われます。プラグインがない場合、
 次の設定が動作しなくなります。
 

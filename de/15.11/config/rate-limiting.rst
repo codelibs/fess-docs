@@ -113,7 +113,7 @@ verbotene URL wird in ``fess-crawler.log`` auf INFO protokolliert und nicht als 
 Request-rate
 ------------
 
-Ab 15.11 beachtet |Fess| auch die Zeilen ``Request-rate`` und ``Visit-time`` in robots.txt (bis 15.9 wurden sie ignoriert). Beide sind nicht Teil von RFC 9309, sondern stammen aus dem `erweiterten Robots-Exclusion-Vorschlag <https://www.conman.org/people/spc/robots2.html>`__. SeznamBot verwendet ebenfalls Request-rate (`Dokumentation von Seznam <https://www.napoveda.seznam.cz/en/crawling-control>`__). Wie Crawl-delay gelten sie nur, solange die robots.txt-Verarbeitung aktiv ist: ``crawler.ignore.robots.txt=true`` schaltet alle drei ab, eine Einstellung für nur eine davon gibt es nicht. Sie sind keine ``Allow:``- oder ``Disallow:``-Regeln: Sie beenden nie eine ``User-agent``-Gruppe und ändern nie, welche URLs verboten sind.
+Ab 15.10 beachtet |Fess| auch die Zeilen ``Request-rate`` und ``Visit-time`` in robots.txt (bis 15.9 wurden sie ignoriert). Beide sind nicht Teil von RFC 9309, sondern stammen aus dem `erweiterten Robots-Exclusion-Vorschlag <https://www.conman.org/people/spc/robots2.html>`__. SeznamBot verwendet ebenfalls Request-rate (`Dokumentation von Seznam <https://www.napoveda.seznam.cz/en/crawling-control>`__). Wie Crawl-delay gelten sie nur, solange die robots.txt-Verarbeitung aktiv ist: ``crawler.ignore.robots.txt=true`` schaltet alle drei ab, eine Einstellung für nur eine davon gibt es nicht. Sie sind keine ``Allow:``- oder ``Disallow:``-Regeln: Sie beenden nie eine ``User-agent``-Gruppe und ändern nie, welche URLs verboten sind.
 
 ``Request-rate: <Dokumente>/<Zeit>[ Einheit]`` bittet einen Crawler, in dieser Zeit höchstens so viele Dokumente abzurufen. Die Einheit der Zeit ist ``s`` (Sekunden, Standard), ``m``, ``h`` oder ``d``. Beispiele:
 
@@ -222,7 +222,7 @@ Begrenzung der Anmeldeversuche
 ==============================
 
 Für die Anmeldung gibt es eine eigene Begrenzung, die unabhängig von der obigen ist und mit ``theme.api.login.*`` konfiguriert wird.
-Ab 15.11 teilen sich ``/api/v2/auth/login`` und das Anmeldeformular der Anmeldeseite (``/login/``) dieselbe Begrenzung und Sperrung.
+Ab 15.10 teilen sich ``/api/v2/auth/login`` und das Anmeldeformular der Anmeldeseite (``/login/``) dieselbe Begrenzung und Sperrung.
 Jeder Versuch verbraucht einen Platz im Minutenkontingent der Client-IP (Standardwert ``10``); bei erfolgreicher Anmeldung wird der Platz zurückgegeben.
 Überschreiten die Versuche von derselben IP-Adresse das Limit, wird diese IP-Adresse für ``theme.api.login.lockout.seconds`` (Standardwert ``900``) Sekunden gesperrt, und in dieser Zeit ist auch mit korrekten Zugangsdaten keine Anmeldung möglich.
 Kommen daher von derselben IP-Adresse mehr Versuche als erlaubt (etwa gleichzeitige Anmeldungen), bevor einer erfolgreich ist, wird diese Adresse gesperrt.
@@ -269,7 +269,7 @@ Sie können bestimmte IP-Adressen vom Rate-Limiting ausschließen oder blockiere
    die IP-Adresse des Proxys. Nur bei Anfragen von vertrauenswürdigen Proxys wird die
    Client-IP aus den X-Forwarded-For- und X-Real-IP-Headern ermittelt.
    Ist X-Forwarded-For auf mehrere Header-Zeilen verteilt (zum Beispiel, wenn ein Proxy eine eigene
-   Zeile hinzufügt, wie es ``option forwardfor`` von HAProxy tut), verbindet 15.11 und neuer alle Zeilen
+   Zeile hinzufügt, wie es ``option forwardfor`` von HAProxy tut), verbindet 15.10 und neuer alle Zeilen
    in der empfangenen Reihenfolge, liest die Kette von rechts und verwendet die erste Adresse, die kein
    vertrauenswürdiger Proxy ist, als Client-IP. Bis 15.9 wurde nur die erste Zeile gelesen, also die vom
    Client gesendete.

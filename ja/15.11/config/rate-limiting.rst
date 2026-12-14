@@ -109,7 +109,7 @@ robots.txt は RFC 9309 に従って解釈されます。 ``Allow:`` と ``Disal
 Request-rate
 ------------
 
-15.11 から、 |Fess| は robots.txt の ``Request-rate`` 行と ``Visit-time`` 行も尊重します（15.9 までは無視していました）。どちらも RFC 9309 には含まれず、 `拡張版 robots 排除プロトコルの提案 <https://www.conman.org/people/spc/robots2.html>`__ で定義されたものです。 Request-rate は SeznamBot も使用しています（ `Seznam のドキュメント <https://www.napoveda.seznam.cz/en/crawling-control>`__ ）。Crawl-delay と同様に、robots.txt の処理が有効なときだけ働き、 ``crawler.ignore.robots.txt=true`` にすると 3 つともすべて無効になります。どれか 1 つだけを無効にする設定はありません。 ``Allow:`` や ``Disallow:`` の規則ではないため、 ``User-agent`` グループを終わらせることも、拒否される URL を変えることもありません。
+15.10 から、 |Fess| は robots.txt の ``Request-rate`` 行と ``Visit-time`` 行も尊重します（15.9 までは無視していました）。どちらも RFC 9309 には含まれず、 `拡張版 robots 排除プロトコルの提案 <https://www.conman.org/people/spc/robots2.html>`__ で定義されたものです。 Request-rate は SeznamBot も使用しています（ `Seznam のドキュメント <https://www.napoveda.seznam.cz/en/crawling-control>`__ ）。Crawl-delay と同様に、robots.txt の処理が有効なときだけ働き、 ``crawler.ignore.robots.txt=true`` にすると 3 つともすべて無効になります。どれか 1 つだけを無効にする設定はありません。 ``Allow:`` や ``Disallow:`` の規則ではないため、 ``User-agent`` グループを終わらせることも、拒否される URL を変えることもありません。
 
 ``Request-rate: <ドキュメント数>/<時間>[ 単位]`` は、その時間内に取得するドキュメント数の上限をクローラーに求めます。時間の単位は ``s`` （秒、既定）、 ``m`` 、 ``h`` 、 ``d`` のいずれかです。例:
 
@@ -209,7 +209,7 @@ robots.txt の処理そのものを無効にするには、 ``client.robotsTxtEn
 ==================
 
 ログインには、上記とは別に ``theme.api.login.*`` で設定する回数制限があります。
-``/api/v2/auth/login`` と、ログイン画面（``/login/``）のログインフォームは、15.11 から同じ制限とロックアウトを共有します。
+``/api/v2/auth/login`` と、ログイン画面（``/login/``）のログインフォームは、15.10 から同じ制限とロックアウトを共有します。
 各試行は、クライアントIPごとの毎分の枠（既定値は ``10`` ）を1つ消費し、ログインに成功すると戻ります。
 同じIPアドレスからの試行が上限を超えると、そのIPアドレスは ``theme.api.login.lockout.seconds`` （既定値は ``900`` ）秒間ロックアウトされ、その間は正しい資格情報でもログインできません。
 そのため、同じIPアドレスから成功する前に上限を超える数の試行（同時のログインなど）があると、ロックアウトされます。
@@ -256,7 +256,7 @@ robots.txt の処理そのものを無効にするには、 ``client.robotsTxtEn
    プロキシのIPアドレスを設定してください。信頼するプロキシからのリクエストのみ、
    X-Forwarded-ForおよびX-Real-IPヘッダーからクライアントIPを取得します。
    X-Forwarded-For が複数の行に分かれている場合（HAProxy の ``option forwardfor`` のように、
-   プロキシが自分の行を追加する場合など）は、15.11 から、すべての行を受け取った順につないで
+   プロキシが自分の行を追加する場合など）は、15.10 から、すべての行を受け取った順につないで
    右端から読み、信頼するプロキシではない最初のアドレスをクライアントの IP とします。
    15.9 までは 1 行目（クライアントが送った値）だけを読みました。
 

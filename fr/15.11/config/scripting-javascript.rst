@@ -251,10 +251,8 @@ Traitement des dates
    Le nom du champ de l'index est ``last_modified`` et non ``lastModified``. Avec ``lastModified=...``, la date de dernière modification n'est pas définie.
 
 .. note::
-   Dans la version 15.9 et les versions antérieures, une valeur créée avec le ``new Date(...)`` natif de JavaScript ne peut pas être enregistrée dans un champ de date tel que ``last_modified`` :
-   l'enregistrement contenant ce document échoue et le document n'est pas ajouté à l'index.
-   À partir de la version 15.11, ``new Date(...)`` fonctionne tel quel.
-   Le nom complet ``new java.util.Date(...)`` fonctionne dans toutes les versions.
+   À partir de la version 15.9, une valeur créée avec le ``new Date(...)`` natif de JavaScript peut être enregistrée telle quelle dans un champ de date tel que ``last_modified``.
+   Le nom complet ``new java.util.Date(...)`` fonctionne également.
 
 Objets disponibles
 ==================

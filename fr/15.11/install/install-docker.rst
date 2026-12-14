@@ -207,7 +207,7 @@ Compte administrateur par défaut :
 
    **Note importante sur la sécurité**
 
-   En environnement de production, veuillez obligatoirement changer le mot de passe administrateur.
+   À la première connexion avec ce mot de passe, il vous est demandé d'en définir un nouveau, et la session ne permet rien d'autre tant que vous ne l'avez pas changé.
    Pour plus de détails, consultez :doc:`security`.
 
 Activation du mode de recherche IA (plugins LLM)

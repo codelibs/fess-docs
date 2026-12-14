@@ -25,15 +25,15 @@ Experimentelle Funktionen dieser Version
      - Aktiviert durch
      - Dokumentation
    * - Anmeldung mit Passkey (WebAuthn)
-     - 15.11
+     - 15.10
      - ``passkey.enabled=true``
      - :doc:`security-passkey`
    * - OpenSearch-Sitzungsspeicher
-     - 15.11
+     - 15.10
      - Umgebungsvariable ``FESS_SESSION_STORE=opensearch``
      - :doc:`session-store`
    * - API für ähnliche Dokumente
-     - 15.11
+     - 15.10
      - ``api.search.similar=true``
      - :doc:`../api/api-similar`
    * - KI-Zusammenfassung

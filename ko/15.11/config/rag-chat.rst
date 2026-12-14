@@ -467,7 +467,11 @@ Chat API는 다음 3개의 엔드포인트를 제공합니다.
 
 .. code-block:: bash
 
+    # CSRF 토큰(response.csrf_token)과 세션 쿠키를 받아 토큰을 <token> 에 지정합니다
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -d '{"message":"Fessのインストール方法を教えてください"}'
@@ -505,7 +509,11 @@ Chat API는 다음 3개의 엔드포인트를 제공합니다.
 
 .. code-block:: bash
 
+    # CSRF 토큰(response.csrf_token)과 세션 쿠키를 받아 토큰을 <token> 에 지정합니다
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat/stream" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
@@ -700,7 +708,7 @@ AI 요약의 프롬프트는 |Fess| 에 내장되어 있습니다. 플러그인�
 6. LLM 프로바이더로의 네트워크 연결이 가능한가
 
    - 클라우드 API(Gemini / OpenAI / Bedrock)의 경우 컨테이너에서 외부로 도달할 수 있어야 합니다
-   - 프록시 경유가 필요한 경우, ``fess_config.properties`` 의 ``http.proxy.host`` / ``http.proxy.port`` (필요에 따라 ``http.proxy.username`` / ``http.proxy.password`` )를 설정하세요. Docker 환경에서는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` 를 추가합니다( |Fess| 15.11 이후, LLM 클라이언트는 |Fess| 공통의 프록시 설정을 참조합니다)
+   - 프록시 경유가 필요한 경우, ``fess_config.properties`` 의 ``http.proxy.host`` / ``http.proxy.port`` (필요에 따라 ``http.proxy.username`` / ``http.proxy.password`` )를 설정하세요. Docker 환경에서는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` 를 추가합니다( |Fess| 15.6.1 이후, LLM 클라이언트는 |Fess| 공통의 프록시 설정을 참조합니다)
 
 .. note::
 

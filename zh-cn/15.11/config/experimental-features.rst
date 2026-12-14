@@ -25,15 +25,15 @@
      - 启用设置
      - 文档
    * - 通行密钥（WebAuthn）登录
-     - 15.11
+     - 15.10
      - ``passkey.enabled=true``
      - :doc:`security-passkey`
    * - OpenSearch 会话存储
-     - 15.11
+     - 15.10
      - 环境变量 ``FESS_SESSION_STORE=opensearch``
      - :doc:`session-store`
    * - 相似文档 API
-     - 15.11
+     - 15.10
      - ``api.search.similar=true``
      - :doc:`../api/api-similar`
    * - AI 摘要

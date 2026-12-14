@@ -9,7 +9,7 @@ Konfiguration der Anmeldung mit Passkey (WebAuthn)
 Übersicht
 =========
 
-|Fess| ermöglicht es einem lokalen Benutzer (einem Benutzer, der unter „Benutzer“ in der Administrationsoberfläche angelegt wurde), sich statt mit einem Passwort mit einem Passkey (WebAuthn) anzumelden. Die Funktion ist neu in 15.11 und standardmäßig deaktiviert.
+|Fess| ermöglicht es einem lokalen Benutzer (einem Benutzer, der unter „Benutzer“ in der Administrationsoberfläche angelegt wurde), sich statt mit einem Passwort mit einem Passkey (WebAuthn) anzumelden. Die Funktion ist neu in 15.10 und standardmäßig deaktiviert.
 
 - Ein Benutzer kann sich entweder mit dem Passwort oder mit einem Passkey anmelden. Es handelt sich nicht um eine Multi-Faktor-Authentifizierung, die beides verlangt.
 - Erfasst werden nur lokale Benutzer des Index ``fess_user``. Ein LDAP- oder SSO-Benutzer kann keinen Passkey registrieren, und eine Anmeldung mit Passkey fragt nie LDAP ab.

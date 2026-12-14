@@ -207,7 +207,7 @@ Default administrator account:
 
    **Important Security Notice**
 
-   In production environments, be sure to change the administrator password.
+   The first time you sign in with this password, you are asked to set a new one, and the session can do nothing else until you have changed it.
    For details, refer to :doc:`security`.
 
 Enabling AI Search Mode (LLM Plugin)

@@ -78,7 +78,7 @@ Sauvegarde des données de configuration
    - ``fess_config.bulk`` - En plus des 19 index ci-dessus, données d'exécution telles que les
      informations d'exploration, les URL en échec, les journaux de tâches, la file d'attente des
      miniatures, etc. (25 index jusqu'à la 15.8 ; la 15.9 ajoute l'index ``tag_type`` qui contient
-     les tags des utilisateurs, soit 26 ; la 15.11 ajoute l'index ``session``, soit 27 dans l'alias
+     les tags des utilisateurs, soit 26 ; la 15.10 ajoute l'index ``session``, soit 27 dans l'alias
      ``fess_config``, mais le fichier ne contient aucun enregistrement de session, voir :ref:`L'index fess_config.session pour les sessions <upgrade-1510-session-index>`)
    - ``fess_user.bulk`` - Utilisateurs, rôles, groupes
    - ``system.properties`` - Paramètres système, y compris les paramètres généraux
@@ -251,7 +251,7 @@ Version Docker ::
 
    Assurez-vous que |Fess| est arrêté avant de commencer l'étape 3, et ne remplacez ni le paquet ni
    les fichiers d'un |Fess| encore en cours d'exécution. Après le remplacement du paquet DEB d'un
-   |Fess| 15.8 en cours d'exécution par celui de la 15.11, l'écran de recherche a répondu ``404``
+   |Fess| 15.8 en cours d'exécution par celui de la 15.9, l'écran de recherche a répondu ``404``
    jusqu'au redémarrage de |Fess|. Pour les versions des paquets, vérifiez avec
    ``systemctl status fess.service``.
 
@@ -445,8 +445,8 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
    ouvert. Conservez le snapshot pris avant la mise à niveau au cas où vous devriez revenir en
    arrière (voir « Procédure de retour arrière »).
 
-   |Fess| 15.11 ne vérifie pas sur quelle version d'OpenSearch 3.x il s'exécute : il a été observé
-   démarrant et recherchant sur un OpenSearch 3.9.0 inchangé, et ``bin/fess-setup check`` n'avertit
+   |Fess| 15.11 ne vérifie pas sur quelle version d'OpenSearch 3.x il s'exécute : il a été observé que la 15.10
+   démarrait et recherchait sur un OpenSearch 3.9.0 inchangé, et ``bin/fess-setup check`` n'avertit
    que lorsque les nœuds d'un cluster exécutent des versions différentes. Cette combinaison n'est
    pas prise en charge. Les plugins OpenSearch de |Fess| doivent être compilés pour la version
    d'OpenSearch dans laquelle ils s'exécutent (3.10.1 pour |Fess| 15.11).
@@ -735,6 +735,21 @@ La valeur par défaut de ``query.collapse.inner.hits.name``, le préfixe de ces 
 
 Lorsque vous modifiez ce réglage en 15.11, il est enregistré sous un nom de type tel que ``minhash``. La 15.10 lit ces noms comme désactivé ; la réduction est donc désactivée si vous revenez à la 15.10.
 
+.. _upgrade-1511-carried-over-config:
+
+Configuration reprise de la 15.10
+---------------------------------
+
+Un ``fess_config.properties`` repris de la 15.10 (copié lors de la procédure ZIP, ou un ``/etc/fess/fess_config.properties`` modifié qu'une mise à niveau RPM ou DEB conserve) ne contient pas les clés suivantes, ajoutées par la 15.11.
+
+- ``api.summary.rate.limit.per.user.per.minute``
+- ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (voir :doc:`../config/bot-challenge`)
+- ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.max.tokens`` (voir :ref:`rag-summary`)
+
+La 15.11 utilise pour chacune la valeur qu'elle livre et écrit un avertissement dans ``fess.log`` à la première lecture de la clé, une fois par clé. Rien n'est cassé ; pour faire cesser les avertissements, ajoutez les clés du fichier de la 15.11.
+
+La valeur livrée de ``query.collapse.inner.hits.name`` a également changé. Un fichier repris conserve ``similar_docs`` ; remplacez-la par ``collapsed_docs`` (voir :ref:`upgrade-1511-result-collapsing`).
+
 .. _upgrade-1511-ai-summary:
 
 Résumé par IA (expérimental)
@@ -816,14 +831,14 @@ La procédure ZIP de l'étape 3 copie ``fess_config.properties`` depuis l'ancien
      - ``esreq``
      - L'icône d'aide de l'écran « Requête à OpenSearch » (``/admin/sereq/``) ouvre ``sereq-guide.html``, qui n'existe pas. Utilisez ``esreq``, le nom du guide de cet écran.
 
-La version 15.11 ajoute aussi à ``fess_config.properties`` les clés suivantes : ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.progress.interval``, ``crawler.metadata.content.image.includes``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled`` et ``search.result.link.schemes``. Elles manquent dans un fichier repris de 15.9 ; 15.11 utilise donc la valeur qu'elle livre pour chacune d'elles et écrit un avertissement dans ``fess.log`` une fois par clé. Rien ne casse ; ajoutez les clés du fichier de 15.11 pour supprimer les avertissements.
+Des clés ont aussi été ajoutées à ``fess_config.properties`` après la 15.9. La 15.10 a ajouté ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.document.ocr.pdf.max.size``, ``crawler.metadata.content.image.includes``, ``crawler.progress.interval``, ``job.stop.processes.on.shutdown``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled``, ``search.result.link.schemes`` et ``thumbnail.fetch.other.host.enabled``. Les clés ajoutées par la 15.11 sont énumérées dans :ref:`upgrade-1511-carried-over-config`. Un fichier repris de 15.9 n'en contient aucune ; 15.11 utilise donc la valeur qu'elle livre pour chacune d'elles et écrit un avertissement dans ``fess.log`` une fois par clé. Rien ne casse ; ajoutez les clés du fichier de 15.11 pour supprimer les avertissements.
 
 .. _upgrade-1510-failure-url:
 
 URL en échec : HTTP 5xx et bombes zip suspectées
 ------------------------------------------------
 
-Jusqu'à 15.9, une page qui répondait avec HTTP 500 n'était ni indexée ni enregistrée comme URL en échec, car la valeur par défaut de ``crawler.failure.url.status.codes`` était ``404,403,410,401``. La version 15.11 ajoute ``5xx``, qui représente tous les statuts de 500 à 599 ; une telle URL apparaît donc sous « Informations système » → « URL en échec » (voir :doc:`../admin/failureurl-guide` et :doc:`../config/crawler-advanced`). Un 503 est enregistré une fois que le crawler a renoncé à le réessayer.
+Jusqu'à 15.9, une page qui répondait avec HTTP 500 n'était ni indexée ni enregistrée comme URL en échec, car la valeur par défaut de ``crawler.failure.url.status.codes`` était ``404,403,410,401``. La version 15.10 ajoute ``5xx``, qui représente tous les statuts de 500 à 599 ; une telle URL apparaît donc sous « Informations système » → « URL en échec » (voir :doc:`../admin/failureurl-guide` et :doc:`../config/crawler-advanced`). Un 503 est enregistré une fois que le crawler a renoncé à le réessayer.
 
 Un ``fess_config.properties`` repris de 15.9 contient encore l'ancienne liste, et une page qui répond avec HTTP 500 n'est alors toujours pas enregistrée. Ajoutez ``5xx`` à la liste, ou comparez le fichier avec celui de 15.11, puis redémarrez |Fess|. Une liste que vous avez définie vous-même n'est pas modifiée par la mise à niveau ; ajoutez-y aussi ``5xx`` si vous voulez que ces pages soient enregistrées. Les versions 15.9 et antérieures lisent chaque entrée de la liste comme un nombre et ne peuvent pas lire ``5xx`` ; supprimez donc l'entrée avant un retour en arrière (voir l'avertissement de :ref:`Procédure de retour arrière <upgrade-1510-rollback-5xx>`).
 
@@ -879,7 +894,7 @@ Un résultat de recherche dont l'URL a un schéma absent de la liste ne devient 
 L'index ``fess_config.session`` pour les sessions
 -------------------------------------------------
 
-La 15.11 ajoute un magasin optionnel qui conserve les sessions HTTP dans le moteur de recherche, afin que plusieurs nœuds |Fess| puissent les partager. Il n'est actif que si la variable d'environnement ``FESS_SESSION_STORE`` vaut ``opensearch`` sur le nœud ; sans elle, chaque nœud conserve ses sessions en mémoire comme avant (voir :doc:`../config/session-store`).
+La 15.10 ajoute un magasin optionnel qui conserve les sessions HTTP dans le moteur de recherche, afin que plusieurs nœuds |Fess| puissent les partager. Il n'est actif que si la variable d'environnement ``FESS_SESSION_STORE`` vaut ``opensearch`` sur le nœud ; sans elle, chaque nœud conserve ses sessions en mémoire comme avant (voir :doc:`../config/session-store`).
 
 Même lorsque le magasin est désactivé, |Fess| crée l'index ``fess_config.session`` à chaque démarrage. L'index est membre de l'alias ``fess_config``, ce qui explique que l'alias compte 27 index dans la 15.11 (26 dans la 15.9). L'index est exclu de l'export de sauvegarde ; ``fess_config.bulk`` ne contient donc aucun enregistrement de session, même lorsque des sessions sont stockées.
 
@@ -888,7 +903,7 @@ Même lorsque le magasin est désactivé, |Fess| crée l'index ``fess_config.ses
 L'index ``fess_user.passkey`` pour les clés d'accès
 ---------------------------------------------------
 
-La 15.11 ajoute la connexion d'un utilisateur local avec une clé d'accès (WebAuthn). Elle est désactivée par défaut ; voir :doc:`../config/security-passkey` pour les paramètres.
+La 15.10 ajoute la connexion d'un utilisateur local avec une clé d'accès (WebAuthn). Elle est désactivée par défaut ; voir :doc:`../config/security-passkey` pour les paramètres.
 
 Même lorsque la fonctionnalité est désactivée, |Fess| crée au démarrage le nouvel index ``fess_user.passkey``, car la suppression, la création et le renommage d'un utilisateur ainsi que la page de détails de l'utilisateur de l'écran d'administration l'utilisent. Si |Fess| n'est pas autorisé à créer des index, créez ``fess_user.passkey`` avant la mise à niveau à partir de ``fess_indices/fess_user.passkey.json`` et ``fess_indices/fess_user.passkey/passkey.json`` (le préfixe est ``index.user.index``, ``fess_user`` par défaut). L'index ne rejoint pas l'alias ``fess_user`` ; les clés d'accès ne figurent donc pas dans la sauvegarde ``fess_user.bulk``. Après une restauration, les utilisateurs réenregistrent leurs clés d'accès.
 
@@ -903,7 +918,7 @@ Un thème de recherche ne reçoit plus Bootstrap, Popper ni Font Awesome de la r
 
 Un thème qui référence encore un fichier supprimé perd ses styles, ses scripts ou ses icônes. C'est le cas aussi d'un thème que vous avez créé ou téléversé vous-même en 15.9 et que vous copiez vers 15.11 comme le décrit la procédure de mise à niveau (voir :doc:`../dev/theme-development`) :
 
-- Pour un thème publié par le projet |Fess|, installez une version pour 15.11 qui embarque Font Awesome 7 (``bin/fess-setup install theme <name>``, ou « Système » → « Thème » → « Installer » avec la version la plus récente de la liste). La liste des versions affiche aussi des versions antérieures de la 15.11 ; elles référencent le ``css/font-awesome.min.css`` supprimé et n'affichent aucune icône.
+- Pour un thème publié par le projet |Fess|, installez une version pour 15.11 qui embarque Font Awesome 7 (``bin/fess-setup install theme <name>``, ou « Système » → « Thème » → « Installer » avec la version la plus récente de la liste).
 - Pour un thème de votre cru, copiez les bibliothèques dans le thème (par exemple sous ``assets/vendor/``) et référencez-les depuis ``index.html`` sous la forme ``{{themePath}}/assets/vendor/...``.
 
 .. _upgrade-1510-suggest-candidates:
@@ -911,7 +926,7 @@ Un thème qui référence encore un fichier supprimé perd ses styles, ses scrip
 Candidats de suggestion issus des documents
 -------------------------------------------
 
-La 15.11 ajoute aux candidats de suggestion une suite de noms adjacents d'un document japonais (un mot composé comme ``新型コロナ`` ou ``健康診断``) et ne fait plus un candidat d'un fragment dénué de sens : un mot formé uniquement du petit tsu et de la marque de voyelle longue, un mot sans lettre ni chiffre, une forme fléchie d'adjectif comme ``なかっ`` et, dans un document dont la langue est ``ja`` ou n'est pas définie, une seule lettre ou un seul chiffre ASCII ou un seul caractère hiragana ou katakana. Voir :doc:`../admin/suggest-guide` pour les détails.
+La 15.10 ajoute aux candidats de suggestion une suite de noms adjacents d'un document japonais (un mot composé comme ``新型コロナ`` ou ``健康診断``) et ne fait plus un candidat d'un fragment dénué de sens : un mot formé uniquement du petit tsu et de la marque de voyelle longue, un mot sans lettre ni chiffre, une forme fléchie d'adjectif comme ``なかっ`` et, dans un document dont la langue est ``ja`` ou n'est pas définie, une seule lettre ou un seul chiffre ASCII ou un seul caractère hiragana ou katakana. Voir :doc:`../admin/suggest-guide` pour les détails.
 
 Rien n'est à faire lors de la mise à niveau. L'index de suggestions créé par la 15.9 est utilisé tel quel jusqu'à la prochaine exécution de la tâche « Suggest Indexer » (tous les jours à 12:00 par défaut ; elle peut aussi être démarrée immédiatement depuis [Système > Planificateur]). La tâche construit un nouvel index avec les nouveaux candidats et bascule vers celui-ci. Les mots exclus et les mots à élever sont enregistrés dans le nouvel index à partir de leur configuration, comme auparavant, et sont donc conservés. Il n'est pas nécessaire de purger les données de suggestion.
 
@@ -983,16 +998,16 @@ Autres changements de comportement
 Fonctionnalités expérimentales
 --------------------------------
 
-À partir de la 15.11, certaines fonctionnalités sont signalées comme expérimentales (voir :doc:`../config/experimental-features`) : la connexion par passkey (WebAuthn), le stockage des sessions dans OpenSearch, l'API des documents similaires, les tags utilisateur, le Rank Fusion dans le moteur de recherche, la recherche sémantique, le chunking de contenu et le mode de recherche IA.
+À partir de la 15.10, certaines fonctionnalités sont signalées comme expérimentales (voir :doc:`../config/experimental-features`) : la connexion par passkey (WebAuthn), le stockage des sessions dans OpenSearch, l'API des documents similaires, les tags utilisateur, le Rank Fusion dans le moteur de recherche, la recherche sémantique, le chunking de contenu et le mode de recherche IA.
 
 Les tags utilisateur, le Rank Fusion dans le moteur de recherche, la recherche sémantique, le chunking de contenu et le mode de recherche IA existaient dans des versions antérieures ; cette désignation ne modifie en elle-même ni leur comportement ni leurs paramètres. |Fess| écrit au démarrage un avertissement dans ``fess.log`` pour chaque fonctionnalité expérimentale activée.
 
 .. _upgrade-1510-new-api:
 
-API ajoutées dans 15.11
+API ajoutées dans 15.10
 -----------------------
 
-15.11 ajoute les API suivantes. Les modifications d'OpenAPI sont uniquement des ajouts : les clients existants continuent de fonctionner sans changement.
+15.10 ajoute les API suivantes. Les modifications d'OpenAPI sont uniquement des ajouts : les clients existants continuent de fonctionner sans changement.
 
 - ``GET /api/v2/documents/{docId}/similar`` : liste les documents au contenu identique (:doc:`../api/api-similar`). Les appels sont limités par ``api.search.similar.rate.limit.per.minute`` (par défaut ``30``). Elle est disponible avec ``api.search.similar=true`` (désactivée par défaut) ; ``features.similar_documents`` de ``GET /api/v2/ui/config`` l'indique.
 - ``theme_settings`` dans ``GET /api/v2/ui/config`` : le contenu de « Paramètres du thème » sous Système > Général dans l'écran d'administration (:doc:`../api/api-uiconfig`).
@@ -1024,7 +1039,7 @@ Un texte contenant des caractères Han, hiragana, katakana ou hangul ne reçoit 
 Apache Tika 4 et ``tika.xml``
 -----------------------------
 
-La version 15.9.0 utilisait Apache Tika 3.3.2 ; la version 15.11 utilise Apache Tika 4.2.0.
+La version 15.9.0 utilisait Apache Tika 3.3.2 ; la version 15.11 utilise Apache Tika 4.3.0.
 Tika 4 n'a pas de fichier de configuration XML : |Fess| 15.11 construit donc l'analyseur Tika dans le code et ne lit plus ``tika.xml``.
 Les paquets ZIP et RPM/DEB ainsi que les images Docker de la version 15.11 ne contiennent pas ce fichier.
 
@@ -1157,7 +1172,7 @@ Un plugin ou une personnalisation qui étend ``PasswordHashHelper`` doit être a
 Plugins construits pour la version 15.9
 ---------------------------------------
 
-Des plugins construits pour la version 15.9.0 ont pu être installés, démarrés et utilisés pour explorer sur le war de la version 15.11 sans être reconstruits. Il s'agit du résultat d'une vérification et non d'une garantie de compatibilité, et un plugin qui utilise des classes de ``fess-crawler`` doit toujours être reconstruit, comme indiqué dans « Modifications pour les développeurs de plugins ».
+Des plugins construits pour la version 15.9.0 ont pu être installés, démarrés et utilisés pour explorer sur le war de la version 15.10 sans être reconstruits. Il s'agit du résultat d'une vérification et non d'une garantie de compatibilité, et un plugin qui utilise des classes de ``fess-crawler`` doit toujours être reconstruit, comme indiqué dans « Modifications pour les développeurs de plugins ».
 
 Remplacez malgré tout les plugins par les versions de la 15.11 (voir :ref:`upgrade-plugin-versions`). ``bin/fess-setup check`` signale le jar d'un plugin de la 15.9.0 comme FAIL (« construit pour une autre version ») et renvoie à ``upgrade plugins``.
 
@@ -1360,7 +1375,7 @@ est ``javascript``. Groovy n'est plus intégré : il est fourni par le plugin
 être résolu.
 
 Une mise à niveau ne modifie pas le moteur enregistré avec un paramètre, et un paramètre enregistré
-avant la 15.11 sans moteur compte comme ``groovy``. Sans le plugin, les éléments suivants cessent de
+avant la 15.9 sans moteur compte comme ``groovy``. Sans le plugin, les éléments suivants cessent de
 fonctionner :
 
 - Les tâches planifiées enregistrées en ``groovy``. **Cela concerne aussi les tâches que la 15.8 a

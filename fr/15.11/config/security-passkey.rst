@@ -9,7 +9,7 @@ Configuration de la connexion par clé d'accès (WebAuthn)
 Aperçu
 ======
 
-|Fess| permet à un utilisateur local (un utilisateur créé sous « Utilisateur » dans l'écran d'administration) de se connecter avec une clé d'accès (passkey, WebAuthn) au lieu d'un mot de passe. La fonctionnalité est nouvelle dans la 15.11 et est désactivée par défaut.
+|Fess| permet à un utilisateur local (un utilisateur créé sous « Utilisateur » dans l'écran d'administration) de se connecter avec une clé d'accès (passkey, WebAuthn) au lieu d'un mot de passe. La fonctionnalité est nouvelle dans la 15.10 et est désactivée par défaut.
 
 - Un utilisateur peut se connecter avec le mot de passe ou avec une clé d'accès. Il ne s'agit pas d'une authentification multifacteur qui exigerait les deux.
 - Seul un utilisateur local de l'index ``fess_user`` est concerné. Un utilisateur LDAP ou SSO ne peut pas enregistrer de clé d'accès, et une connexion par clé d'accès n'interroge jamais LDAP.

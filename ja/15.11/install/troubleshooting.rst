@@ -181,7 +181,7 @@ OpenSearch が起動しない
 
 **症状:**
 
-- |Fess| 15.11 以降: Web アプリケーションの起動に失敗したため、プロセスが終了コード 1 で終了します（コンソールに ``Fess aborted the startup because the web application ... failed to initialize.`` と表示され、ポートも閉じます）。
+- |Fess| 15.10 以降: Web アプリケーションの起動に失敗したため、プロセスが終了コード 1 で終了します（コンソールに ``Fess aborted the startup because the web application ... failed to initialize.`` と表示され、ポートも閉じます）。
 - |Fess| 15.9 以前: プロセスは動作し続け、すべてのリクエストに HTTP 404 が返ります。
 
 いずれの場合も、 ``fess.log`` に次のエラーが出力されます::

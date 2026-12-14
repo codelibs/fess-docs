@@ -76,7 +76,7 @@
      关键词匹配、角色、Web/文件认证等 19 个索引）
    - ``fess_config.bulk`` - 除上述 19 个索引外，还包含爬取信息、失败 URL、作业日志、
      缩略图队列等运行时数据，共 25 个索引（15.8 及之前；15.9 增加了保存用户标签的
-     ``tag_type`` 索引，共 26 个；15.11 增加了 ``session`` 索引，``fess_config`` 别名下共 27 个，
+     ``tag_type`` 索引，共 26 个；15.10 增加了 ``session`` 索引，``fess_config`` 别名下共 27 个，
      但文件中不含任何会话记录，请参阅 :ref:`用于会话的 fess_config.session 索引 <upgrade-1510-session-index>`\ ）
    - ``fess_user.bulk`` - 用户、角色、群组
    - ``system.properties`` - 包含常规设置的系统设置
@@ -246,7 +246,7 @@ Docker 版::
 .. warning::
 
    开始步骤 3 之前，请确认 |Fess| 已经停止，不要替换仍在运行的 |Fess| 的软件包或文件。
-   在运行中的 15.8 的 |Fess| 上将 DEB 软件包替换为 15.11 的软件包后，直到重启 |Fess|，
+   在运行中的 15.8 的 |Fess| 上将 DEB 软件包替换为 15.9 的软件包后，直到重启 |Fess|，
    搜索页面一直返回 ``404``\ 。软件包版可以通过 ``systemctl status fess.service`` 确认。
 
 步骤 3: 安装新版本
@@ -416,7 +416,7 @@ Docker 版
    并且 OpenSearch 3.9.x 无法在已被 3.10.1 节点打开过的数据目录上启动。请保留升级前创建的快照，
    以备回滚（请参阅「回滚步骤」）。
 
-   |Fess| 15.11 不会检查所运行的 OpenSearch 3.x 版本：据观察，它可以在未升级的 OpenSearch 3.9.0
+   |Fess| 15.11 不会检查所运行的 OpenSearch 3.x 版本：据观察，15.10 可以在未升级的 OpenSearch 3.9.0
    上启动并搜索，而 ``bin/fess-setup check`` 只在集群中的节点运行不同版本时才发出警告。
    该组合不受支持。OpenSearch 的 |Fess| 插件必须针对其所运行的 OpenSearch 版本构建
    （|Fess| 15.11 对应 3.10.1）。
@@ -679,6 +679,21 @@ classic API 插件遵循 login.required
 
 在 15.11 中修改折叠设置后，值会以 ``minhash`` 等类型名称保存。15.10 将这些名称视为关闭，因此退回 15.10 后折叠会被禁用。
 
+.. _upgrade-1511-carried-over-config:
+
+沿用自 15.10 的配置
+-------------------
+
+沿用自 15.10 的 ``fess_config.properties`` （在 ZIP 步骤中复制的文件，或 RPM/DEB 升级时保留的、修改过的 ``/etc/fess/fess_config.properties`` ）中没有 15.11 新增的下列键。
+
+- ``api.summary.rate.limit.per.user.per.minute``
+- ``bot.challenge.enabled`` 、 ``bot.challenge.exempt.ips`` 、 ``bot.challenge.exempt.user.agents`` 、 ``bot.challenge.paths`` 、 ``bot.challenge.pow.difficulty.bits`` 、 ``bot.challenge.secret`` 、 ``bot.challenge.ttl.seconds`` （请参阅 :doc:`../config/bot-challenge` ）
+- ``rag.summary.cache.max.entries`` 、 ``rag.summary.cache.ttl.seconds`` 、 ``rag.summary.circuit.breaker.seconds`` 、 ``rag.summary.context.max.chars`` 、 ``rag.summary.context.max.documents`` 、 ``rag.summary.enabled`` 、 ``rag.summary.max.tokens`` （请参阅 :ref:`rag-summary` ）
+
+15.11 对每个键使用其内置值，并在首次读取该键时向 ``fess.log`` 输出一次警告（每个键一次）。不会出现故障；如需消除警告，请从 15.11 的文件中添加这些键。
+
+此外， ``query.collapse.inner.hits.name`` 的内置值也已更改。沿用的文件仍为 ``similar_docs`` ，请改为 ``collapsed_docs`` （请参阅 :ref:`upgrade-1511-result-collapsing` ）。
+
 .. _upgrade-1511-ai-summary:
 
 AI 摘要（Experimental）
@@ -760,14 +775,14 @@ AI 摘要是 15.11 新增的 Experimental 功能，默认禁用。 ``POST /api/v
      - ``esreq``
      - “对OpenSearch的请求”页面（ ``/admin/sereq/`` ）的帮助图标会打开不存在的 ``sereq-guide.html`` 。请使用该页面指南的名称 ``esreq`` 。
 
-15.11 还会向 ``fess_config.properties`` 添加下列键： ``api.search.similar`` 、 ``api.search.similar.rate.limit.per.minute`` 、 ``authentication.local.username.policy`` 、 ``crawler.progress.interval`` 、 ``crawler.metadata.content.image.includes`` 、 ``passkey.enabled`` 、 ``passkey.origins`` 、 ``passkey.rp.id`` 、 ``passkey.rp.name`` 、 ``password.changed.check.interval`` 、 ``query.boost.fuzzy.cjk.enabled`` 、 ``query.boost.fuzzy.digit.enabled`` 和 ``search.result.link.schemes`` 。沿用自 15.9 的文件中没有这些键，因此 15.11 对每个键使用其内置值，并为每个键向 ``fess.log`` 输出一次警告。不会出现故障；如需消除警告，请从 15.11 的文件中添加这些键。
+15.9 之后 ``fess_config.properties`` 中还新增了下列键。15.10 新增了 ``api.search.similar`` 、 ``api.search.similar.rate.limit.per.minute`` 、 ``authentication.local.username.policy`` 、 ``crawler.document.ocr.pdf.max.size`` 、 ``crawler.metadata.content.image.includes`` 、 ``crawler.progress.interval`` 、 ``job.stop.processes.on.shutdown`` 、 ``passkey.enabled`` 、 ``passkey.origins`` 、 ``passkey.rp.id`` 、 ``passkey.rp.name`` 、 ``password.changed.check.interval`` 、 ``query.boost.fuzzy.cjk.enabled`` 、 ``query.boost.fuzzy.digit.enabled`` 、 ``search.result.link.schemes`` 和 ``thumbnail.fetch.other.host.enabled`` 。15.11 新增的键见 :ref:`upgrade-1511-carried-over-config` 。沿用自 15.9 的文件中没有这些键，因此 15.11 对每个键使用其内置值，并为每个键向 ``fess.log`` 输出一次警告。不会出现故障；如需消除警告，请从 15.11 的文件中添加这些键。
 
 .. _upgrade-1510-failure-url:
 
 失败 URL: HTTP 5xx 与疑似 zip 炸弹
 ----------------------------------
 
-直到 15.9，返回 HTTP 500 的页面既不会被索引，也不会被记录为失败 URL，因为 ``crawler.failure.url.status.codes`` 的默认值是 ``404,403,410,401`` 。15.11 添加了代表 500 到 599 所有状态的 ``5xx`` ，因此这类 URL 会显示在“系统信息”→“失败URL”中（请参阅 :doc:`../admin/failureurl-guide` 和 :doc:`../config/crawler-advanced` ）。503 会在爬虫放弃重试之后被记录。
+直到 15.9，返回 HTTP 500 的页面既不会被索引，也不会被记录为失败 URL，因为 ``crawler.failure.url.status.codes`` 的默认值是 ``404,403,410,401`` 。15.10 添加了代表 500 到 599 所有状态的 ``5xx`` ，因此这类 URL 会显示在“系统信息”→“失败URL”中（请参阅 :doc:`../admin/failureurl-guide` 和 :doc:`../config/crawler-advanced` ）。503 会在爬虫放弃重试之后被记录。
 
 沿用自 15.9 的 ``fess_config.properties`` 仍保留旧列表，此时返回 HTTP 500 的页面仍不会被记录。请在列表中添加 ``5xx`` ，或与 15.11 的文件对比，然后重启 |Fess| 。您自行设置的列表不会因升级而改变，如果希望记录这些页面，也请在其中添加 ``5xx`` 。15.9 及更早版本会把列表的每一项都当作数字读取，无法读取 ``5xx`` ，因此回滚之前请将其删除（请参阅 :ref:`回滚步骤 <upgrade-1510-rollback-5xx>` 中的警告）。
 
@@ -823,7 +838,7 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 用于会话的 ``fess_config.session`` 索引
 ---------------------------------------
 
-15.11 新增了一个可选的存储，将 HTTP 会话保存在搜索引擎中，以便多个 |Fess| 节点共享会话。只有当节点上的环境变量 ``FESS_SESSION_STORE`` 为 ``opensearch`` 时才会启用；否则，每个节点仍像以前一样将会话保存在内存中（请参阅 :doc:`../config/session-store` ）。
+15.10 新增了一个可选的存储，将 HTTP 会话保存在搜索引擎中，以便多个 |Fess| 节点共享会话。只有当节点上的环境变量 ``FESS_SESSION_STORE`` 为 ``opensearch`` 时才会启用；否则，每个节点仍像以前一样将会话保存在内存中（请参阅 :doc:`../config/session-store` ）。
 
 即使该存储处于关闭状态， |Fess| 也会在每次启动时创建索引 ``fess_config.session`` 。该索引是 ``fess_config`` 别名的成员，因此该别名在 15.11 中有 27 个索引（15.9 中为 26 个）。该索引不包含在备份导出中，因此即使会话被保存， ``fess_config.bulk`` 中也不含任何会话记录。
 
@@ -832,7 +847,7 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 用于通行密钥的 ``fess_user.passkey`` 索引
 -----------------------------------------
 
-15.11 新增了本地用户使用通行密钥（WebAuthn）登录的功能。该功能默认关闭，设置请参见 :doc:`../config/security-passkey` 。
+15.10 新增了本地用户使用通行密钥（WebAuthn）登录的功能。该功能默认关闭，设置请参见 :doc:`../config/security-passkey` 。
 
 即使该功能处于关闭状态， |Fess| 也会在启动时创建新的索引 ``fess_user.passkey`` ，因为删除、创建和重命名用户以及管理界面的用户详情页面都会用到它。如果不允许 |Fess| 创建索引，请在升级之前根据 ``fess_indices/fess_user.passkey.json`` 和 ``fess_indices/fess_user.passkey/passkey.json`` 创建 ``fess_user.passkey`` （前缀为 ``index.user.index`` ，默认值为 ``fess_user`` ）。该索引不属于 ``fess_user`` 别名，因此通行密钥不在 ``fess_user.bulk`` 备份中。恢复之后，用户需要重新注册通行密钥。
 
@@ -847,7 +862,7 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 
 仍链接已删除文件的主题会丢失样式、脚本或图标。在 15.9 中自行创建或上传的主题，按升级步骤复制到 15.11 时也是如此（参见 :doc:`../dev/theme-development` ）：
 
-- 对于 |Fess| 项目发布的主题，请安装包含 Font Awesome 7 的 15.11 版构建（ ``bin/fess-setup install theme <name>`` ，或在「系统」→「主题」→「安装」中选择列表里最新的版本）。版本列表中也会显示较早的 15.11 构建，它们链接的是已删除的 ``css/font-awesome.min.css`` ，不会显示图标。
+- 对于 |Fess| 项目发布的主题，请安装包含 Font Awesome 7 的 15.11 版构建（ ``bin/fess-setup install theme <name>`` ，或在「系统」→「主题」→「安装」中选择列表里最新的版本）。
 - 对于自己的主题，请将这些库复制到主题内（例如 ``assets/vendor/`` 下），并在 ``index.html`` 中以 ``{{themePath}}/assets/vendor/...`` 的形式链接。
 
 .. _upgrade-1510-suggest-candidates:
@@ -855,7 +870,7 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 从文档生成的建议候选词
 ----------------------
 
-15.11 会将日语文档中相邻名词的连续序列（复合词，例如 ``新型コロナ`` 或 ``健康診断``）添加到建议候选词中，并且不再将无意义的片段作为候选词：仅由促音和长音符号组成的词、不含字母或数字的词、``なかっ`` 这样的形容词活用形，以及在语言为 ``ja`` 或未设置的文档中的单个 ASCII 字母或数字、单个平假名或片假名。详情请参见 :doc:`../admin/suggest-guide`。
+15.10 会将日语文档中相邻名词的连续序列（复合词，例如 ``新型コロナ`` 或 ``健康診断``）添加到建议候选词中，并且不再将无意义的片段作为候选词：仅由促音和长音符号组成的词、不含字母或数字的词、``なかっ`` 这样的形容词活用形，以及在语言为 ``ja`` 或未设置的文档中的单个 ASCII 字母或数字、单个平假名或片假名。详情请参见 :doc:`../admin/suggest-guide`。
 
 升级时无需任何操作。15.9 创建的建议索引会原样使用，直到下一次运行「Suggest Indexer」作业（默认每天 12:00 运行；也可以从 [系统 > 调度器] 立即启动）。该作业会使用新的候选词构建新索引并切换到新索引。排除词汇和追加词汇会像以前一样根据各自的配置注册到新索引中，因此会被保留。无需清除建议数据。
 
@@ -927,16 +942,16 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 实验性（Experimental）功能
 ----------------------------
 
-从 15.11 起，部分功能被标记为实验性功能（请参阅 :doc:`../config/experimental-features` ）：通行密钥（WebAuthn）登录、OpenSearch 会话存储、相似文档 API、用户标签、在搜索引擎中执行 Rank Fusion、语义搜索、内容分块以及 AI 搜索模式。
+从 15.10 起，部分功能被标记为实验性功能（请参阅 :doc:`../config/experimental-features` ）：通行密钥（WebAuthn）登录、OpenSearch 会话存储、相似文档 API、用户标签、在搜索引擎中执行 Rank Fusion、语义搜索、内容分块以及 AI 搜索模式。
 
 用户标签、在搜索引擎中执行 Rank Fusion、语义搜索、内容分块和 AI 搜索模式在以前的版本中就已提供；此项指定本身不改变它们的行为和设置。对于每个已启用的实验性功能，|Fess| 会在启动时向 ``fess.log`` 输出警告。
 
 .. _upgrade-1510-new-api:
 
-15.11 新增的 API
+15.10 新增的 API
 ----------------
 
-15.11 新增了以下 API。OpenAPI 的变更仅为新增，现有客户端无需修改即可继续使用。
+15.10 新增了以下 API。OpenAPI 的变更仅为新增，现有客户端无需修改即可继续使用。
 
 - ``GET /api/v2/documents/{docId}/similar``：列出内容相同的文档（:doc:`../api/api-similar`）。调用受 ``api.search.similar.rate.limit.per.minute`` （默认 ``30``）限制。 仅当设置了 ``api.search.similar=true`` 时可用（默认禁用）。可通过 ``GET /api/v2/ui/config`` 的 ``features.similar_documents`` 确认。
 - ``GET /api/v2/ui/config`` 中的 ``theme_settings``：管理界面“系统”→“常规”中“主题设置”的内容（:doc:`../api/api-uiconfig`）。
@@ -968,7 +983,7 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 Apache Tika 4 和 ``tika.xml``
 -----------------------------
 
-15.9.0 使用 Apache Tika 3.3.2，15.11 使用 Apache Tika 4.2.0。
+15.9.0 使用 Apache Tika 3.3.2，15.11 使用 Apache Tika 4.3.0。
 Tika 4 没有 XML 配置文件，因此 |Fess| 15.11 在代码中构建 Tika 解析器，不再读取 ``tika.xml``。
 15.11 的 ZIP 版、RPM/DEB 版和 Docker 镜像中不包含该文件。
 
@@ -1099,7 +1114,7 @@ LDAP 的角色 OU 与嵌套组
 为 15.9 构建的插件
 ------------------
 
-已确认，为 15.9.0 构建的插件无需重新构建，即可在 15.11 的 war 中安装、启动并执行爬取。但这只是检查的结果，并不是兼容性的保证，使用 ``fess-crawler`` 类的插件仍需按“面向插件开发者的变更”所述重新构建。
+已确认，为 15.9.0 构建的插件无需重新构建，即可在 15.10 的 war 中安装、启动并执行爬取。但这只是检查的结果，并不是兼容性的保证，使用 ``fess-crawler`` 类的插件仍需按“面向插件开发者的变更”所述重新构建。
 
 即便如此，也请将插件替换为 15.11 的版本（参见 :ref:`upgrade-plugin-versions`）。``bin/fess-setup check`` 会将 15.9.0 插件的 jar 报告为 FAIL（“为其他版本构建”），并提示使用 ``upgrade plugins``。
 
@@ -1263,7 +1278,7 @@ SSO 认证移至插件
 引擎为 JavaScript，默认值为 ``javascript`` 。Groovy 已不再内置，改由 ``fess-script-groovy``
 插件提供；要让 ``scriptType`` 的 ``groovy`` 生效，必须安装该插件。
 
-升级不会更改各设置中保存的脚本引擎，而 15.11 之前保存且未记录引擎的设置会被视为 ``groovy`` 。
+升级不会更改各设置中保存的脚本引擎，而 15.9 之前保存且未记录引擎的设置会被视为 ``groovy`` 。
 没有该插件时，以下内容将无法正常工作：
 
 - 以 ``groovy`` 保存的计划任务。

@@ -195,7 +195,7 @@ Die Werte sind für alle Benutzer der Suchoberfläche sichtbar. Geben Sie daher 
 ``filesearch.roots`` des Themes „File Search"
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Mit ``filesearch.roots`` legen Sie beim Theme „File Search" (``filesearch``, ab Version 15.11.6) fest, welche Ordner auf der obersten Ebene des Ordnerbaums erscheinen. Ohne diese Einstellung beginnt der Baum bei den Quellen (Hosts). Erforderlich ist |Fess| 15.11 oder neuer.
+Mit ``filesearch.roots`` legen Sie beim Theme „File Search" (``filesearch``, ab Version 15.10.6) fest, welche Ordner auf der obersten Ebene des Ordnerbaums erscheinen. Ohne diese Einstellung beginnt der Baum bei den Quellen (Hosts). Erforderlich ist |Fess| 15.10 oder neuer.
 
 ::
 

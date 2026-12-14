@@ -25,15 +25,15 @@ Experimental Features in This Version
      - Enabled by
      - Documentation
    * - Passkey (WebAuthn) login
-     - 15.11
+     - 15.10
      - ``passkey.enabled=true``
      - :doc:`security-passkey`
    * - OpenSearch session store
-     - 15.11
+     - 15.10
      - Environment variable ``FESS_SESSION_STORE=opensearch``
      - :doc:`session-store`
    * - Similar documents API
-     - 15.11
+     - 15.10
      - ``api.search.similar=true``
      - :doc:`../api/api-similar`
    * - AI summary

@@ -38,7 +38,7 @@ Anzahl der registrierten Wörter
 Vorschlagskandidaten aus Dokumenten
 ===================================
 
-Der Job „Suggest Indexer" erstellt Vorschlagskandidaten aus den Wörtern der indizierten Dokumente. Fess 15.11 fügt zwei Schritte hinzu:
+Der Job „Suggest Indexer" erstellt Vorschlagskandidaten aus den Wörtern der indizierten Dokumente. Fess 15.10 fügt zwei Schritte hinzu:
 
 - Komposita: Eine Folge benachbarter Substantive (``新型コロナ``, ``健康診断``) wird als ein Kandidat hinzugefügt; sie wird anhand der Wortarten erkannt, die der japanische Analyzer liefert. Verwendet wird nur eine Folge von 2 bis ``fess.suggest.compound.max.tokens`` Token mit höchstens ``fess.suggest.compound.max.length`` Zeichen, und aus einer längeren Folge wird kein Teil erzeugt. Die Wörter der Folge bleiben weiterhin eigene Kandidaten. Ein Dokument in einer Sprache, deren Analyzer keine Wortarten liefert, erhält keine Komposita.
 - Ausschluss von Fragmenten: Ein Wort, das nur aus dem kleinen tsu und dem Langvokalzeichen (``ッ``, ``ー``) besteht, ein Wort ohne Buchstaben oder Ziffer (ein Symbol, ein Emoji) und eine flektierte Form eines Adjektivs, die kein Wort ist (``なかっ``, ``大き``), werden nicht zu Kandidaten. In einem Dokument, dessen Sprache ``ja`` oder nicht festgelegt ist, gilt dies auch für einen einzelnen ASCII-Buchstaben oder eine einzelne Ziffer sowie für ein einzelnes Hiragana- oder Katakana-Zeichen. Die Kandidaten aus den Suchprotokollen werden nur nach den ersten beiden Regeln ausgeschlossen, sodass kurze Suchbegriffe wie ``ai`` und ``月`` erhalten bleiben.
