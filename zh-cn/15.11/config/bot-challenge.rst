@@ -105,7 +105,7 @@
 
   - ``/api/v2/suggest-words`` 和 ``/api/v2/popular-words`` ：附带的主题会从首页调用它们。首页不是对象，首次访问的用户在首页没有通行证，因此添加这些路径后，将不再显示搜索建议和热门词。
   - ``/api/v2/labels`` ：部分主题会从首页调用。
-  - ``/mcp`` （MCP 服务器插件）：MCP 客户端无法执行挑战。如需保护，请将 ``mcp.auth.mode`` 设置为 ``fess_token`` ，使访问令牌成为必需。如果将 ``/mcp`` 添加到 ``bot.challenge.paths`` ，即使带有访问令牌也会返回 HTML 挑战页面。
+  - ``/mcp`` （MCP 服务器插件）：MCP 客户端无法执行挑战。如需保护，请将 ``mcp.auth.mode`` 设置为 ``fess_token`` ，使访问令牌成为必需。不支持将 ``/mcp`` 添加到 ``bot.challenge.paths``：即使带有访问令牌也会返回 HTML 挑战页面。
   - ``/go/`` 和缩略图：如有需要，请添加到 ``bot.challenge.paths``。
 
 - 如需可靠拦截，请使用前端的反向代理或 WAF（速率限制、机器人防护服务等）。

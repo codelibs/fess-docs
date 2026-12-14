@@ -105,7 +105,7 @@ Limites
 
   - ``/api/v2/suggest-words`` et ``/api/v2/popular-words`` : le thème fourni les appelle depuis la page d'accueil. La page d'accueil n'est pas concernée, un visiteur n'y a donc pas de pass lors de son premier accès ; si vous ajoutez ces chemins, les suggestions et les mots populaires ne s'affichent plus.
   - ``/api/v2/labels`` : certains thèmes l'appellent depuis la page d'accueil.
-  - ``/mcp`` (plugin serveur MCP) : les clients MCP ne peuvent pas exécuter le défi. Pour le protéger, définissez ``mcp.auth.mode`` sur ``fess_token`` afin qu'un jeton d'accès soit exigé. Si vous ajoutez ``/mcp`` à ``bot.challenge.paths``, la page de défi HTML est renvoyée même avec un jeton d'accès.
+  - ``/mcp`` (plugin serveur MCP) : les clients MCP ne peuvent pas exécuter le défi. Pour le protéger, définissez ``mcp.auth.mode`` sur ``fess_token`` afin qu'un jeton d'accès soit exigé. L'ajout de ``/mcp`` à ``bot.challenge.paths`` n'est pas pris en charge : la page de défi HTML est renvoyée même avec un jeton d'accès.
   - ``/go/`` et les miniatures : ajoutez-les à ``bot.challenge.paths`` si nécessaire.
 
 - Si vous avez besoin d'un blocage fiable, utilisez un reverse proxy ou un WAF placé en amont (limitation de débit, services de protection contre les bots, etc.).

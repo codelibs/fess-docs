@@ -105,7 +105,7 @@ Limitations
 
   - ``/api/v2/suggest-words`` and ``/api/v2/popular-words``: the bundled theme calls them from the top page. The top page is not targeted, so a first-time visitor has no pass there, and suggestions and popular words stop appearing if you add these paths.
   - ``/api/v2/labels``: some themes call it from the top page.
-  - ``/mcp`` (MCP server plugin): MCP clients cannot run the challenge. To protect it, set ``mcp.auth.mode`` to ``fess_token`` so that an access token is required. If you add ``/mcp`` to ``bot.challenge.paths``, it answers the HTML challenge page even with an access token.
+  - ``/mcp`` (MCP server plugin): MCP clients cannot run the challenge. To protect it, set ``mcp.auth.mode`` to ``fess_token`` so that an access token is required. Adding ``/mcp`` to ``bot.challenge.paths`` is not supported: it answers the HTML challenge page even with an access token.
   - ``/go/`` and thumbnails: add them to ``bot.challenge.paths`` if you need to.
 
 - If you need to block reliably, use a reverse proxy or WAF in front (rate limiting, a bot protection service, and so on).

@@ -105,7 +105,7 @@ Limitaciones
 
   - ``/api/v2/suggest-words`` y ``/api/v2/popular-words``: el tema incluido las llama desde la página principal. La página principal no está afectada, por lo que en el primer acceso el visitante no tiene pase allí; si añade estas rutas, dejan de mostrarse las sugerencias y las palabras populares.
   - ``/api/v2/labels``: algunos temas la llaman desde la página principal.
-  - ``/mcp`` (plugin de servidor MCP): los clientes MCP no pueden ejecutar el desafío. Para protegerla, establezca ``mcp.auth.mode`` en ``fess_token`` para que se exija un token de acceso. Si añade ``/mcp`` a ``bot.challenge.paths``, devuelve la página HTML del desafío incluso con un token de acceso.
+  - ``/mcp`` (plugin de servidor MCP): los clientes MCP no pueden ejecutar el desafío. Para protegerla, establezca ``mcp.auth.mode`` en ``fess_token`` para que se exija un token de acceso. No se admite añadir ``/mcp`` a ``bot.challenge.paths``: devuelve la página HTML del desafío incluso con un token de acceso.
   - ``/go/`` y las miniaturas: añádalas a ``bot.challenge.paths`` si lo necesita.
 
 - Si necesita bloquear de forma fiable, utilice un proxy inverso o un WAF situado delante (límite de tasa, servicios de protección contra bots, etc.).

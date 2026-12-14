@@ -105,7 +105,7 @@ Einschränkungen
 
   - ``/api/v2/suggest-words`` und ``/api/v2/popular-words``: Das mitgelieferte Theme ruft sie von der Startseite aus auf. Die Startseite ist nicht betroffen, sodass Besucher beim ersten Zugriff dort keinen Pass haben. Wenn Sie diese Pfade hinzufügen, werden Suchvorschläge und beliebte Suchwörter nicht mehr angezeigt.
   - ``/api/v2/labels``: Manche Themes rufen ihn von der Startseite aus auf.
-  - ``/mcp`` (MCP-Server-Plugin): MCP-Clients können die Challenge nicht ausführen. Um den Pfad zu schützen, setzen Sie ``mcp.auth.mode`` auf ``fess_token``, sodass ein Zugriffstoken erforderlich ist. Wenn Sie ``/mcp`` zu ``bot.challenge.paths`` hinzufügen, wird auch mit Zugriffstoken die HTML-Challenge-Seite zurückgegeben.
+  - ``/mcp`` (MCP-Server-Plugin): MCP-Clients können die Challenge nicht ausführen. Um den Pfad zu schützen, setzen Sie ``mcp.auth.mode`` auf ``fess_token``, sodass ein Zugriffstoken erforderlich ist. Das Hinzufügen von ``/mcp`` zu ``bot.challenge.paths`` wird nicht unterstützt: Auch mit Zugriffstoken wird die HTML-Challenge-Seite zurückgegeben.
   - ``/go/`` und Thumbnails: Fügen Sie sie bei Bedarf zu ``bot.challenge.paths`` hinzu.
 
 - Wenn Sie zuverlässig blockieren möchten, verwenden Sie einen vorgeschalteten Reverse-Proxy oder eine WAF (Rate-Limiting, Bot-Schutzdienste usw.).
