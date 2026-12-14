@@ -63,7 +63,7 @@ Rate-Limiting
 Für ``POST /chat`` , ``POST /chat/stream`` und ``DELETE /chat/sessions/{session_id}`` gilt ein benutzerspezifisches Rate-Limit.
 
 - Standardwert: 30 Anfragen pro Minute (pro Benutzer)
-- Konfigurationsschlüssel: ``api.v2.chat.rate.limit.per.user.per.minute``
+- Konfigurationsschlüssel: ``api.chat.rate.limit.per.user.per.minute``
 - Bei einem Wert von ``0`` oder kleiner ist das Rate-Limit deaktiviert.
 
 Bei Überschreitung des Rate-Limits wird der Fehler ``rate_limited`` (HTTP 429) zurückgegeben. Der ``Retry-After``-Header ist auf den festen Wert ``60`` (Sekunden) gesetzt.
@@ -455,7 +455,7 @@ Sicherheitshinweise bei der Verwendung der Chat-API:
 
 1. **Authentifizierung**: Die v2-API verwendet sitzungsbasierte Authentifizierung. Details siehe :doc:`api-overview`.
 2. **CSRF**: Für zustandsändernde Anfragen ist der ``X-Fess-CSRF-Token``-Header erforderlich.
-3. **Rate-Limiting**: Zum Schutz vor DoS-Angriffen gilt ein benutzerspezifisches Rate-Limit (Standard: 30/Minute). Der Konfigurationsschlüssel ist ``api.v2.chat.rate.limit.per.user.per.minute``.
+3. **Rate-Limiting**: Zum Schutz vor DoS-Angriffen gilt ein benutzerspezifisches Rate-Limit (Standard: 30/Minute). Der Konfigurationsschlüssel ist ``api.chat.rate.limit.per.user.per.minute``.
 
 Referenzinformationen
 =====================

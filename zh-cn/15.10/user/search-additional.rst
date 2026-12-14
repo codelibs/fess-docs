@@ -27,4 +27,4 @@
 .. note::
 
     * ``ex_q`` 的各个值的长度超过 ``query.max.length`` (默认值:1000 字符)时,该值不会报错,而是被忽略。
-    * ``ex_q`` 不仅可用于 Web 界面的检索,也可用于检索 API(``/api/v2``)。在 API 中,适用每次请求 ``ex_q`` 元素数量的上限(``api.v2.param.max.array.size``,默认值:100)以及各元素长度的上限(``api.v2.param.max.length``,默认值:1000 字符)。
+    * ``ex_q`` 不仅可用于 Web 界面的检索,也可用于检索 API(``/api/v2``)。在 API 中,适用每次请求 ``ex_q`` 元素数量的上限(``api.param.max.array.size``,默认值:100)以及各元素长度的上限(``api.param.max.length``,默认值:1000 字符)。

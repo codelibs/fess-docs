@@ -27,4 +27,4 @@ Wird dagegen über das normale Suchfeld ein Suchbegriff eingegeben und erneut ge
 .. note::
 
     * Wenn die Länge eines einzelnen ``ex_q``-Werts ``query.max.length`` (Standardwert: 1000 Zeichen) überschreitet, wird dieser Wert ohne Fehlermeldung ignoriert.
-    * ``ex_q`` kann nicht nur für die Suche im Web-Bildschirm, sondern auch über die Such-API (``/api/v2``) verwendet werden. In der API gelten die Obergrenze für die Anzahl der ``ex_q``-Elemente pro Anfrage (``api.v2.param.max.array.size``, Standardwert: 100) sowie die Obergrenze für die Länge jedes Elements (``api.v2.param.max.length``, Standardwert: 1000 Zeichen).
+    * ``ex_q`` kann nicht nur für die Suche im Web-Bildschirm, sondern auch über die Such-API (``/api/v2``) verwendet werden. In der API gelten die Obergrenze für die Anzahl der ``ex_q``-Elemente pro Anfrage (``api.param.max.array.size``, Standardwert: 100) sowie die Obergrenze für die Länge jedes Elements (``api.param.max.length``, Standardwert: 1000 Zeichen).

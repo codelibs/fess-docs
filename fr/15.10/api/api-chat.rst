@@ -63,7 +63,7 @@ Limite de débit
 ``POST /chat`` , ``POST /chat/stream`` et ``DELETE /chat/sessions/{session_id}`` sont soumis à une limite de débit par utilisateur.
 
 - Valeur par défaut : 30 requêtes par minute (par utilisateur)
-- Clé de configuration : ``api.v2.chat.rate.limit.per.user.per.minute``
+- Clé de configuration : ``api.chat.rate.limit.per.user.per.minute``
 - Définir la valeur à ``0`` ou moins désactive la limite de débit.
 
 En cas de dépassement, une erreur ``rate_limited`` (HTTP 429) est retournée. L'en-tête ``Retry-After`` est défini à une valeur fixe de ``60`` (secondes).
@@ -455,7 +455,7 @@ Points de sécurité à noter lors de l'utilisation de la Chat API :
 
 1. **Authentification** : L'API v2 utilise une authentification basée sur les sessions. Pour plus de détails, voir :doc:`api-overview`.
 2. **CSRF** : Les requêtes modifiant l'état nécessitent l'en-tête ``X-Fess-CSRF-Token``.
-3. **Limite de débit** : Une limite de débit par utilisateur (30/minute par défaut) est appliquée pour prévenir les attaques DoS. La clé de configuration est ``api.v2.chat.rate.limit.per.user.per.minute``.
+3. **Limite de débit** : Une limite de débit par utilisateur (30/minute par défaut) est appliquée pour prévenir les attaques DoS. La clé de configuration est ``api.chat.rate.limit.per.user.per.minute``.
 
 Informations de référence
 =========================

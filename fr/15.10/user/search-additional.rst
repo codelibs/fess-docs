@@ -27,4 +27,4 @@ En revanche, si vous saisissez un terme dans le champ de recherche standard (la 
 .. note::
 
     * Si la longueur d'une valeur ``ex_q`` dépasse ``query.max.length`` (valeur par défaut : 1000 caractères), cette valeur est ignorée sans provoquer d'erreur.
-    * ``ex_q`` peut être utilisé non seulement pour la recherche depuis l'écran web, mais aussi avec l'API de recherche (``/api/v2``). Dans l'API, le nombre maximal d'éléments ``ex_q`` par requête (``api.v2.param.max.array.size``, valeur par défaut : 100) et la longueur maximale de chaque élément (``api.v2.param.max.length``, valeur par défaut : 1000 caractères) s'appliquent.
+    * ``ex_q`` peut être utilisé non seulement pour la recherche depuis l'écran web, mais aussi avec l'API de recherche (``/api/v2``). Dans l'API, le nombre maximal d'éléments ``ex_q`` par requête (``api.param.max.array.size``, valeur par défaut : 100) et la longueur maximale de chaque élément (``api.param.max.length``, valeur par défaut : 1000 caractères) s'appliquent.

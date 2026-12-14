@@ -63,7 +63,7 @@ CSRF 토큰 취득 방법 및 인증·세션의 자세한 내용은 :doc:`api-ov
 ``POST /chat`` , ``POST /chat/stream`` 및 ``DELETE /chat/sessions/{session_id}`` 에는 사용자별 속도 제한이 적용됩니다.
 
 - 기본값: 1분당 30 요청 (사용자별)
-- 설정 키: ``api.v2.chat.rate.limit.per.user.per.minute``
+- 설정 키: ``api.chat.rate.limit.per.user.per.minute``
 - 값을 ``0`` 이하로 설정하면 속도 제한이 비활성화됩니다.
 
 속도 제한을 초과한 경우 ``rate_limited`` 오류 (HTTP 429) 가 반환됩니다. ``Retry-After`` 헤더에는 고정값 ``60`` (초) 가 설정됩니다.
@@ -455,7 +455,7 @@ Chat API 를 사용할 때의 보안 상 주의사항:
 
 1. **인증**: v2 API 는 세션 기반 인증을 채택하고 있습니다. 자세한 내용은 :doc:`api-overview` 를 참조하십시오.
 2. **CSRF**: 상태 변경 요청에는 ``X-Fess-CSRF-Token`` 헤더가 필요합니다.
-3. **속도 제한**: DoS 공격을 방지하기 위해 사용자별 속도 제한 (기본 30/분) 이 적용됩니다. 설정 키는 ``api.v2.chat.rate.limit.per.user.per.minute`` 입니다.
+3. **속도 제한**: DoS 공격을 방지하기 위해 사용자별 속도 제한 (기본 30/분) 이 적용됩니다. 설정 키는 ``api.chat.rate.limit.per.user.per.minute`` 입니다.
 
 참고 정보
 =========

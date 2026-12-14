@@ -27,4 +27,4 @@ On the other hand, if you enter a keyword in the standard search keyword input f
 .. note::
 
     * If the length of an individual ``ex_q`` value exceeds ``query.max.length`` (default: 1000 characters), that value is ignored without causing an error.
-    * ``ex_q`` can be used not only for searches on the web screen but also with the search API (``/api/v2``). In the API, the maximum number of ``ex_q`` elements per request (``api.v2.param.max.array.size``, default: 100) and the maximum length of each element (``api.v2.param.max.length``, default: 1000 characters) apply.
+    * ``ex_q`` can be used not only for searches on the web screen but also with the search API (``/api/v2``). In the API, the maximum number of ``ex_q`` elements per request (``api.param.max.array.size``, default: 100) and the maximum length of each element (``api.param.max.length``, default: 1000 characters) apply.
