@@ -55,8 +55,8 @@ Die Konfiguration erfolgt in ``app/WEB-INF/classes/fess_config.properties``.
      - ``16``
      - Anzahl der führenden Nullbits, die der proof-of-work-Hash haben muss. Mit jedem zusätzlichen Bit verdoppelt sich der durchschnittliche Rechenaufwand. Bei 0 wird kein proof-of-work durchgeführt und nur die Angabe des Browsers geprüft.
    * - ``bot.challenge.paths``
-     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
-     - Pfade, für die ein Pass verlangt wird (ohne Kontextpfad). Die angegebenen Pfade und alles darunter (bei ``/search`` also ``/search/...``) sind betroffen.
+     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1,/json,/suggest``
+     - Pfade, für die ein Pass verlangt wird (ohne Kontextpfad). Die angegebenen Pfade und alles darunter (bei ``/search`` also ``/search/...``) sind betroffen. Die Health-Checks (``/api/v1/health``, ``/api/v2/health``) sind nie betroffen.
    * - ``bot.challenge.exempt.ips``
      - (leer)
      - Client-IPs, die von der Challenge ausgenommen sind. Geben Sie hier z. B. IPs für das Monitoring an. Hinter einem Reverse-Proxy, der ``X-Forwarded-For`` nicht sendet, erscheint jeder Client mit der IP des Proxys; tragen Sie ``127.0.0.1`` daher nicht ein.
@@ -74,6 +74,8 @@ Für die folgenden Anfragen wird kein Pass verlangt.
 - Anfragen von IP-Adressen, die in ``bot.challenge.exempt.ips`` enthalten sind
 - Anfragen, deren User-Agent einen der Werte in ``bot.challenge.exempt.user.agents`` enthält
 - API-Anfragen mit einem registrierten, noch gültigen Zugriffstoken (siehe :doc:`../admin/accesstoken-guide`)
+
+Wenn Ihr Monitoring ``/json?type=ping`` aufruft, tragen Sie dessen IP-Adresse in ``bot.challenge.exempt.ips`` ein oder senden Sie ein Zugriffstoken mit. Die Health-Checks (``/api/v1/health``, ``/api/v2/health``) benötigen keinen Pass, für sie ist daher keine Ausnahme nötig.
 
 Wenn Suchmaschinen eine öffentliche Instanz indizieren sollen, belassen Sie den Standardwert ``Googlebot,bingbot``. Da sich der User-Agent fälschen lässt, bedeutet diese Ausnahme, dass die gesamte Prüfung mit einem einzigen Header umgangen werden kann.
 
@@ -99,7 +101,13 @@ Einschränkungen
 - Da ein Pass bis zu seinem Ablauf wiederverwendet werden kann, wird die proof-of-work-Berechnung einmal pro Pass durchgeführt, nicht pro Anfrage.
 - Clients, die die API aus einem Browser eines anderen Origins aufrufen (z. B. Widgets, die CORS verwenden), werden immer abgewiesen, da das ``SameSite=Lax``-Cookie nicht gesendet wird.
 - Die Challenge-Seite enthält keine übersetzten Texte (nur eine englische ``<noscript>``-Zeile).
-- Einige Pfade sind standardmäßig nicht betroffen: ``/api/v2/suggest-words`` (wird vor der ersten Suche aufgerufen), ``/go/``, Thumbnails und das ältere ``/suggest``. Fügen Sie sie bei Bedarf zu ``bot.challenge.paths`` hinzu.
+- Die folgenden Pfade sind standardmäßig nicht betroffen.
+
+  - ``/api/v2/suggest-words`` und ``/api/v2/popular-words``: Das mitgelieferte Theme ruft sie von der Startseite aus auf. Die Startseite ist nicht betroffen, sodass Besucher beim ersten Zugriff dort keinen Pass haben. Wenn Sie diese Pfade hinzufügen, werden Suchvorschläge und beliebte Suchwörter nicht mehr angezeigt.
+  - ``/api/v2/labels``: Manche Themes rufen ihn von der Startseite aus auf.
+  - ``/mcp`` (MCP-Server-Plugin): MCP-Clients können die Challenge nicht ausführen. Um den Pfad zu schützen, setzen Sie ``mcp.auth.mode`` auf ``fess_token``, sodass ein Zugriffstoken erforderlich ist. Wenn Sie ``/mcp`` zu ``bot.challenge.paths`` hinzufügen, wird auch mit Zugriffstoken die HTML-Challenge-Seite zurückgegeben.
+  - ``/go/`` und Thumbnails: Fügen Sie sie bei Bedarf zu ``bot.challenge.paths`` hinzu.
+
 - Wenn Sie zuverlässig blockieren möchten, verwenden Sie einen vorgeschalteten Reverse-Proxy oder eine WAF (Rate-Limiting, Bot-Schutzdienste usw.).
 
 Protokoll

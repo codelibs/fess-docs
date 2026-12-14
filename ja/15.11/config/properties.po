@@ -261,8 +261,8 @@ msgstr "チャレンジを解いた後に発行する通行証Cookieの有効期
 msgid "Number of leading zero bits the proof-of-work hash must have. Each additional bit doubles the average work. 0 disables the proof-of-work and checks only what the browser reports."
 msgstr "proof-of-workのハッシュに必要な先頭のゼロビット数。1ビット増やすごとに平均の計算量は2倍になります。0の場合はproof-of-workを行わず、ブラウザの申告内容だけを確認します。"
 
-msgid "Comma-separated path prefixes (without the context path) that require the pass cookie."
-msgstr "通行証Cookieを必要とするパスの接頭辞（コンテキストパスを除く、カンマ区切り）。"
+msgid "Comma-separated path prefixes (without the context path) that require the pass cookie. The health checks (/api/v1/health, /api/v2/health) never require it."
+msgstr "通行証Cookieを必要とするパスの接頭辞（コンテキストパスを除く、カンマ区切り）。ヘルスチェック（/api/v1/health、/api/v2/health）は対象になりません。"
 
 msgid "Comma-separated list of client IPs that skip the challenge (e.g., monitoring). Empty by default: behind a reverse proxy that does not send X-Forwarded-For, every client appears as the proxy's address."
 msgstr "チャレンジを免除するクライアントIPのカンマ区切りリスト（監視など）。既定は空です。X-Forwarded-Forを送らないリバースプロキシの背後では、すべてのクライアントがプロキシのアドレスに見えます。"

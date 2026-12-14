@@ -261,8 +261,8 @@ msgstr "Gültigkeitsdauer (Sekunden) des Pass-Cookies, das nach dem Lösen einer
 msgid "Number of leading zero bits the proof-of-work hash must have. Each additional bit doubles the average work. 0 disables the proof-of-work and checks only what the browser reports."
 msgstr "Anzahl der führenden Null-Bits, die der proof-of-work-Hash haben muss. Jedes weitere Bit verdoppelt den durchschnittlichen Aufwand. 0 deaktiviert den proof-of-work und prüft nur, was der Browser meldet."
 
-msgid "Comma-separated path prefixes (without the context path) that require the pass cookie."
-msgstr "Durch Kommas getrennte Pfadpräfixe (ohne Kontextpfad), die das Pass-Cookie erfordern."
+msgid "Comma-separated path prefixes (without the context path) that require the pass cookie. The health checks (/api/v1/health, /api/v2/health) never require it."
+msgstr "Durch Kommas getrennte Pfadpräfixe (ohne Kontextpfad), die das Pass-Cookie erfordern. Die Health-Checks (/api/v1/health, /api/v2/health) sind nie betroffen."
 
 msgid "Comma-separated list of client IPs that skip the challenge (e.g., monitoring). Empty by default: behind a reverse proxy that does not send X-Forwarded-For, every client appears as the proxy's address."
 msgstr "Durch Kommas getrennte Liste von Client-IPs, die die Challenge überspringen (z. B. Monitoring). Standardmäßig leer: Hinter einem Reverse-Proxy, der kein X-Forwarded-For sendet, erscheint jeder Client mit der Adresse des Proxys."

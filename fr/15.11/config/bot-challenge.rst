@@ -55,8 +55,8 @@ La configuration se fait dans ``app/WEB-INF/classes/fess_config.properties``.
      - ``16``
      - Nombre de bits zéro de tête que doit avoir le hachage du proof-of-work. Chaque incrément de 1 double la quantité moyenne de calcul. Si la valeur est 0, aucun proof-of-work n'est effectué et seule la déclaration du navigateur est vérifiée.
    * - ``bot.challenge.paths``
-     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
-     - Chemins qui exigent un pass (hors chemin de contexte). Les chemins indiqués et tout ce qui se trouve en dessous (pour ``/search``, ``/search/...``) sont concernés.
+     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1,/json,/suggest``
+     - Chemins qui exigent un pass (hors chemin de contexte). Les chemins indiqués et tout ce qui se trouve en dessous (pour ``/search``, ``/search/...``) sont concernés. Les contrôles d'état (``/api/v1/health``, ``/api/v2/health``) ne sont jamais concernés.
    * - ``bot.challenge.exempt.ips``
      - (vide)
      - IP de clients exemptées du défi. Indiquez par exemple les IP utilisées pour la supervision. Derrière un reverse proxy qui n'envoie pas ``X-Forwarded-For``, tous les clients apparaissent avec l'IP du proxy ; n'indiquez donc pas ``127.0.0.1``.
@@ -74,6 +74,8 @@ Aucun pass n'est exigé pour les requêtes suivantes.
 - Les requêtes provenant d'une adresse IP incluse dans ``bot.challenge.exempt.ips``
 - Les requêtes dont le User-Agent contient l'une des valeurs de ``bot.challenge.exempt.user.agents``
 - Les requêtes vers l'API qui portent un jeton d'accès enregistré et encore valide (voir :doc:`../admin/accesstoken-guide`)
+
+Si votre supervision appelle ``/json?type=ping``, indiquez son adresse IP dans ``bot.challenge.exempt.ips`` ou envoyez un jeton d'accès. Les contrôles d'état (``/api/v1/health``, ``/api/v2/health``) n'exigent pas de pass et n'ont donc besoin d'aucune exemption.
 
 Si vous souhaitez que les moteurs de recherche indexent une instance publique, conservez la valeur par défaut ``Googlebot,bingbot``. Le User-Agent pouvant être usurpé, cette exemption signifie que l'ensemble de la vérification peut être contourné avec un seul en-tête.
 
@@ -99,7 +101,13 @@ Limites
 - Comme un pass peut être réutilisé jusqu'à son expiration, le calcul du proof-of-work est effectué une fois par pass, et non une fois par requête.
 - Les clients qui appellent l'API depuis un navigateur d'une autre origine (comme les widgets qui utilisent CORS) sont toujours rejetés, car le Cookie ``SameSite=Lax`` n'est pas envoyé.
 - La page de défi ne contient aucun texte traduit (seulement une ligne ``<noscript>`` en anglais).
-- Certains chemins ne sont pas concernés par défaut : ``/api/v2/suggest-words`` (appelé avant la première recherche), ``/go/``, les miniatures et l'ancien ``/suggest``. Ajoutez-les à ``bot.challenge.paths`` si nécessaire.
+- Les chemins suivants ne sont pas concernés par défaut.
+
+  - ``/api/v2/suggest-words`` et ``/api/v2/popular-words`` : le thème fourni les appelle depuis la page d'accueil. La page d'accueil n'est pas concernée, un visiteur n'y a donc pas de pass lors de son premier accès ; si vous ajoutez ces chemins, les suggestions et les mots populaires ne s'affichent plus.
+  - ``/api/v2/labels`` : certains thèmes l'appellent depuis la page d'accueil.
+  - ``/mcp`` (plugin serveur MCP) : les clients MCP ne peuvent pas exécuter le défi. Pour le protéger, définissez ``mcp.auth.mode`` sur ``fess_token`` afin qu'un jeton d'accès soit exigé. Si vous ajoutez ``/mcp`` à ``bot.challenge.paths``, la page de défi HTML est renvoyée même avec un jeton d'accès.
+  - ``/go/`` et les miniatures : ajoutez-les à ``bot.challenge.paths`` si nécessaire.
+
 - Si vous avez besoin d'un blocage fiable, utilisez un reverse proxy ou un WAF placé en amont (limitation de débit, services de protection contre les bots, etc.).
 
 Journaux

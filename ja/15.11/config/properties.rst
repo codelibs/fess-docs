@@ -419,8 +419,8 @@ one, fill in ``properties.po`` beside this file.
     - proof-of-workのハッシュに必要な先頭のゼロビット数。1ビット増やすごとに平均の計算量は2倍になります。0の場合はproof-of-workを行わず、ブラウザの申告内容だけを確認します。
     - ``16``
   * - bot.challenge.paths
-    - 通行証Cookieを必要とするパスの接頭辞（コンテキストパスを除く、カンマ区切り）。
-    - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
+    - 通行証Cookieを必要とするパスの接頭辞（コンテキストパスを除く、カンマ区切り）。ヘルスチェック（/api/v1/health、/api/v2/health）は対象になりません。
+    - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1,/json,/suggest``
   * - bot.challenge.exempt.ips
     - チャレンジを免除するクライアントIPのカンマ区切りリスト（監視など）。既定は空です。X-Forwarded-Forを送らないリバースプロキシの背後では、すべてのクライアントがプロキシのアドレスに見えます。
     - (empty)

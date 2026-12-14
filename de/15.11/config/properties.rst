@@ -419,8 +419,8 @@ Bot-Challenge
     - Anzahl der führenden Null-Bits, die der proof-of-work-Hash haben muss. Jedes weitere Bit verdoppelt den durchschnittlichen Aufwand. 0 deaktiviert den proof-of-work und prüft nur, was der Browser meldet.
     - ``16``
   * - bot.challenge.paths
-    - Durch Kommas getrennte Pfadpräfixe (ohne Kontextpfad), die das Pass-Cookie erfordern.
-    - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
+    - Durch Kommas getrennte Pfadpräfixe (ohne Kontextpfad), die das Pass-Cookie erfordern. Die Health-Checks (/api/v1/health, /api/v2/health) sind nie betroffen.
+    - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1,/json,/suggest``
   * - bot.challenge.exempt.ips
     - Durch Kommas getrennte Liste von Client-IPs, die die Challenge überspringen (z. B. Monitoring). Standardmäßig leer: Hinter einem Reverse-Proxy, der kein X-Forwarded-For sendet, erscheint jeder Client mit der Adresse des Proxys.
     - (empty)

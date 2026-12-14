@@ -55,8 +55,8 @@ Configure it in ``app/WEB-INF/classes/fess_config.properties``.
      - ``16``
      - Number of leading zero bits that the proof-of-work hash must have. Each increment of 1 doubles the average amount of computation. If set to 0, no proof-of-work is performed and only the browser's self-report is checked.
    * - ``bot.challenge.paths``
-     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
-     - Paths that require a pass (excluding the context path). The specified paths and everything under them (for ``/search``, ``/search/...``) are targeted.
+     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1,/json,/suggest``
+     - Paths that require a pass (excluding the context path). The specified paths and everything under them (for ``/search``, ``/search/...``) are targeted. The health checks (``/api/v1/health``, ``/api/v2/health``) are never targeted.
    * - ``bot.challenge.exempt.ips``
      - (empty)
      - Client IPs exempt from the challenge. Specify IPs such as those used for monitoring. Behind a reverse proxy that does not send ``X-Forwarded-For``, every client appears as the proxy's IP, so do not list ``127.0.0.1``.
@@ -74,6 +74,8 @@ A pass is not required for the following requests.
 - Requests from an IP address included in ``bot.challenge.exempt.ips``
 - Requests whose User-Agent contains any of the values in ``bot.challenge.exempt.user.agents``
 - API requests that carry a registered access token within its validity period (see :doc:`../admin/accesstoken-guide`)
+
+If your monitoring calls ``/json?type=ping``, list its IP address in ``bot.challenge.exempt.ips`` or send an access token. The health checks (``/api/v1/health``, ``/api/v2/health``) need no pass, so no exemption is needed for them.
 
 If you want search engines to index a public instance, keep the default ``Googlebot,bingbot``. Because the User-Agent can be spoofed, this exemption means that the whole check can be bypassed with a single header.
 
@@ -99,7 +101,13 @@ Limitations
 - Because a pass can be reused until it expires, the proof-of-work computation is done once per pass, not once per request.
 - A client that calls the API from a browser of a different origin (such as a widget that uses CORS) is always rejected, because the ``SameSite=Lax`` Cookie is not sent.
 - The challenge page has no translated text (only one English ``<noscript>`` line).
-- Some paths are not targeted by default: ``/api/v2/suggest-words`` (it is called before the first search), ``/go/``, thumbnails and the legacy ``/suggest``. Add them to ``bot.challenge.paths`` if you need to.
+- The following paths are not targeted by default.
+
+  - ``/api/v2/suggest-words`` and ``/api/v2/popular-words``: the bundled theme calls them from the top page. The top page is not targeted, so a first-time visitor has no pass there, and suggestions and popular words stop appearing if you add these paths.
+  - ``/api/v2/labels``: some themes call it from the top page.
+  - ``/mcp`` (MCP server plugin): MCP clients cannot run the challenge. To protect it, set ``mcp.auth.mode`` to ``fess_token`` so that an access token is required. If you add ``/mcp`` to ``bot.challenge.paths``, it answers the HTML challenge page even with an access token.
+  - ``/go/`` and thumbnails: add them to ``bot.challenge.paths`` if you need to.
+
 - If you need to block reliably, use a reverse proxy or WAF in front (rate limiting, a bot protection service, and so on).
 
 Logs

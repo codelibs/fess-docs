@@ -419,8 +419,8 @@ Bot Challenge
     - Number of leading zero bits the proof-of-work hash must have. Each additional bit doubles the average work. 0 disables the proof-of-work and checks only what the browser reports.
     - ``16``
   * - bot.challenge.paths
-    - Comma-separated path prefixes (without the context path) that require the pass cookie.
-    - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
+    - Comma-separated path prefixes (without the context path) that require the pass cookie. The health checks (/api/v1/health, /api/v2/health) never require it.
+    - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1,/json,/suggest``
   * - bot.challenge.exempt.ips
     - Comma-separated list of client IPs that skip the challenge (e.g., monitoring). Empty by default: behind a reverse proxy that does not send X-Forwarded-For, every client appears as the proxy's address.
     - (empty)

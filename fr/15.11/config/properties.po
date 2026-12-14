@@ -261,8 +261,8 @@ msgstr "Durée de validité (secondes) du Cookie de pass délivré après la ré
 msgid "Number of leading zero bits the proof-of-work hash must have. Each additional bit doubles the average work. 0 disables the proof-of-work and checks only what the browser reports."
 msgstr "Nombre de bits à zéro en tête que doit avoir le hachage de la proof-of-work. Chaque bit supplémentaire double le travail moyen. 0 désactive la proof-of-work et ne vérifie que ce que le navigateur déclare."
 
-msgid "Comma-separated path prefixes (without the context path) that require the pass cookie."
-msgstr "Préfixes de chemin séparés par des virgules (sans le chemin de contexte) qui exigent le Cookie de pass."
+msgid "Comma-separated path prefixes (without the context path) that require the pass cookie. The health checks (/api/v1/health, /api/v2/health) never require it."
+msgstr "Préfixes de chemin séparés par des virgules (sans le chemin de contexte) qui exigent le Cookie de pass. Les contrôles d'état (/api/v1/health, /api/v2/health) ne sont jamais concernés."
 
 msgid "Comma-separated list of client IPs that skip the challenge (e.g., monitoring). Empty by default: behind a reverse proxy that does not send X-Forwarded-For, every client appears as the proxy's address."
 msgstr "Liste d'adresses IP de clients, séparées par des virgules, qui sont dispensées du défi (par exemple la supervision). Vide par défaut : derrière un proxy inverse qui n'envoie pas X-Forwarded-For, tous les clients apparaissent avec l'adresse du proxy."

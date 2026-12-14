@@ -261,8 +261,8 @@ msgstr "챌린지를 푼 뒤 발급하는 통행증 Cookie의 유효 기간(초)
 msgid "Number of leading zero bits the proof-of-work hash must have. Each additional bit doubles the average work. 0 disables the proof-of-work and checks only what the browser reports."
 msgstr "proof-of-work 해시에 필요한 선행 0 비트 수. 1비트가 늘 때마다 평균 연산량이 두 배가 됩니다. 0 이면 proof-of-work을 하지 않고 브라우저가 알려 주는 내용만 확인합니다."
 
-msgid "Comma-separated path prefixes (without the context path) that require the pass cookie."
-msgstr "통행증 Cookie가 필요한 경로 접두사(컨텍스트 경로 제외, 쉼표로 구분)."
+msgid "Comma-separated path prefixes (without the context path) that require the pass cookie. The health checks (/api/v1/health, /api/v2/health) never require it."
+msgstr "통행증 Cookie가 필요한 경로 접두사(컨텍스트 경로 제외, 쉼표로 구분). 헬스 체크(/api/v1/health, /api/v2/health)는 대상이 되지 않습니다."
 
 msgid "Comma-separated list of client IPs that skip the challenge (e.g., monitoring). Empty by default: behind a reverse proxy that does not send X-Forwarded-For, every client appears as the proxy's address."
 msgstr "챌린지를 건너뛰는 클라이언트 IP 의 쉼표 구분 목록(모니터링 등). 기본값은 비어 있습니다. X-Forwarded-For 를 보내지 않는 리버스 프록시 뒤에서는 모든 클라이언트가 프록시 주소로 보입니다."

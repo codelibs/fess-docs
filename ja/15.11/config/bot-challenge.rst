@@ -55,8 +55,8 @@
      - ``16``
      - proof-of-work のハッシュが持つべき先頭のゼロビット数です。1 増えるごとに、平均の計算量が 2 倍になります。0 にすると proof-of-work を行わず、ブラウザの申告だけを確認します。
    * - ``bot.challenge.paths``
-     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
-     - 通行証を求めるパスです（コンテキストパスを除く）。指定したパスと、その配下（ ``/search`` なら ``/search/...`` ）が対象です。
+     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1,/json,/suggest``
+     - 通行証を求めるパスです（コンテキストパスを除く）。指定したパスと、その配下（ ``/search`` なら ``/search/...`` ）が対象です。ヘルスチェック（ ``/api/v1/health`` 、 ``/api/v2/health`` ）は対象になりません。
    * - ``bot.challenge.exempt.ips``
      - （空）
      - チャレンジを免除するクライアント IP です。監視用の IP などを指定します。リバースプロキシが ``X-Forwarded-For`` を送らない構成では、全クライアントがプロキシの IP に見えるため、 ``127.0.0.1`` を指定しないでください。
@@ -74,6 +74,8 @@
 - ``bot.challenge.exempt.ips`` に含まれる IP アドレスからのリクエスト
 - User-Agent が ``bot.challenge.exempt.user.agents`` のいずれかを含むリクエスト
 - API へのリクエストで、登録済みで有効期限内のアクセストークンを持つもの（ :doc:`../admin/accesstoken-guide` を参照）
+
+監視で ``/json?type=ping`` を使う場合は、監視元の IP アドレスを ``bot.challenge.exempt.ips`` に指定するか、アクセストークンを付けてください。ヘルスチェック（ ``/api/v1/health`` 、 ``/api/v2/health`` ）は通行証が不要なため、免除の設定は要りません。
 
 検索エンジンに公開インスタンスをインデックスさせる場合は、既定の ``Googlebot,bingbot`` を残してください。User-Agent は偽装できるため、この免除は、チェック全体を 1 つのヘッダーで迂回できることを意味します。
 
@@ -99,7 +101,13 @@
 - 通行証は期限まで再利用できるため、proof-of-work の計算は、リクエストごとではなく通行証ごとに 1 回です。
 - 別のオリジンのブラウザから API を呼ぶクライアント（CORS を使うウィジェットなど）は、 ``SameSite=Lax`` の Cookie が送られないため、常に拒否されます。
 - チャレンジページには、翻訳した文言はありません（英語の ``<noscript>`` の 1 行のみ）。
-- 既定では対象にしないパスがあります: ``/api/v2/suggest-words`` （最初の検索の前に呼ばれるため）、 ``/go/`` 、サムネイル、従来の ``/suggest`` です。必要な場合は ``bot.challenge.paths`` に追加してください。
+- 次のパスは、既定では対象にしていません。
+
+  - ``/api/v2/suggest-words`` と ``/api/v2/popular-words`` : 同梱テーマがトップページから呼びます。トップページは対象外で、初めてのアクセスでは通行証がないため、追加するとサジェストと人気ワードが表示されなくなります。
+  - ``/api/v2/labels`` : テーマによっては、トップページから呼びます。
+  - ``/mcp`` （MCP サーバープラグイン）: MCP クライアントはチャレンジを実行できません。保護する場合は、 ``mcp.auth.mode`` を ``fess_token`` にしてアクセストークンを必須にしてください。 ``/mcp`` を ``bot.challenge.paths`` に追加すると、アクセストークンがあっても HTML のチャレンジページが返ります。
+  - ``/go/`` とサムネイル: 必要な場合は ``bot.challenge.paths`` に追加してください。
+
 - 確実に止めたい場合は、前段のリバースプロキシや WAF（レート制限、ボット対策サービスなど）を使ってください。
 
 ログ

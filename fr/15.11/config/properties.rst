@@ -419,8 +419,8 @@ Défi anti-bot
     - Nombre de bits à zéro en tête que doit avoir le hachage de la proof-of-work. Chaque bit supplémentaire double le travail moyen. 0 désactive la proof-of-work et ne vérifie que ce que le navigateur déclare.
     - ``16``
   * - bot.challenge.paths
-    - Préfixes de chemin séparés par des virgules (sans le chemin de contexte) qui exigent le Cookie de pass.
-    - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
+    - Préfixes de chemin séparés par des virgules (sans le chemin de contexte) qui exigent le Cookie de pass. Les contrôles d'état (/api/v1/health, /api/v2/health) ne sont jamais concernés.
+    - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1,/json,/suggest``
   * - bot.challenge.exempt.ips
     - Liste d'adresses IP de clients, séparées par des virgules, qui sont dispensées du défi (par exemple la supervision). Vide par défaut : derrière un proxy inverse qui n'envoie pas X-Forwarded-For, tous les clients apparaissent avec l'adresse du proxy.
     - (empty)
