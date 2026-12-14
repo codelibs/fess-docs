@@ -463,7 +463,11 @@ Chat API는 다음 3개의 엔드포인트를 제공합니다.
 
 .. code-block:: bash
 
+    # CSRF 토큰(response.csrf_token)과 세션 쿠키를 받아 토큰을 <token> 에 지정합니다
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -d '{"message":"Fessのインストール方法を教えてください"}'
@@ -501,7 +505,11 @@ Chat API는 다음 3개의 엔드포인트를 제공합니다.
 
 .. code-block:: bash
 
+    # CSRF 토큰(response.csrf_token)과 세션 쿠키를 받아 토큰을 <token> 에 지정합니다
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat/stream" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \

@@ -459,7 +459,11 @@ Exemple de requête :
 
 .. code-block:: bash
 
+    # Récupérer le jeton CSRF (response.csrf_token) et le cookie de session, puis mettre le jeton à la place de <token>
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -d '{"message":"Comment installer Fess ?"}'
@@ -497,7 +501,11 @@ Exemple de requête :
 
 .. code-block:: bash
 
+    # Récupérer le jeton CSRF (response.csrf_token) et le cookie de session, puis mettre le jeton à la place de <token>
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat/stream" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
