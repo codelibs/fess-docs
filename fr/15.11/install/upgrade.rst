@@ -690,6 +690,15 @@ Mise à niveau de la 15.10 vers la 15.11
 
 Les changements de cette section concernent toute mise à niveau vers la 15.11. Si vous partez de la 15.9 ou d'une version antérieure, lisez aussi les sections suivantes.
 
+.. _upgrade-1511-plugins:
+
+Mettre à niveau les plugins en même temps que Fess
+--------------------------------------------------
+
+Les distributions ZIP, RPM et DEB de |Fess| ne contiennent aucun JAR de plugin : leur mise à niveau ne remplace donc pas les JAR de ``app/WEB-INF/plugin``. Avec le JAR 15.10 de ``fess-webapp-v1-api`` (``/api/v1``), de ``fess-webapp-classic-api`` (``/json``) ou de ``fess-webapp-mcp`` (l'outil ``search`` de ``/mcp``), |Fess| 15.11 démarre, mais leurs recherches échouent avec ``AbstractMethodError``. ``/api/v1`` et ``/json`` répondent ``500``, et l'erreur est écrite dans ``logs/server_0.log``.
+
+Exécutez ``bin/fess-setup upgrade plugins`` après la mise à niveau (avec Docker, modifiez les versions indiquées dans ``FESS_PLUGINS`` ; voir :ref:`upgrade-plugin-versions`). Recompilez vos propres plugins qui étendent ``SearchRequestParams``. ``bin/fess-setup check`` signale chaque JAR compilé pour une autre version.
+
 .. _upgrade-1511-password-change:
 
 Une connexion avec le mot de passe initial ne permet que de le changer
