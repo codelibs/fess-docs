@@ -736,7 +736,7 @@ Web爬虫有专用的“用户代理”字段。
 
 ::
 
-    crawler.crawling.data.encoding=
+    crawler.crawling.data.encoding=UTF-8
 
 文件名编码
 ----------------------------
@@ -745,7 +745,7 @@ Web爬虫有专用的“用户代理”字段。
 
 ::
 
-    crawler.document.file.name.encoding=UTF-8
+    crawler.document.file.name.encoding=
 
 文档字符编码的判定
 ----------------------------
@@ -900,6 +900,7 @@ Markdown（ ``.md`` ）不会判定字符编码。如果有 BOM（UTF-8、UTF-16
 5. **调整爬取间隔**
 
    根据更新频率设置适当的间隔。
+
    - 频繁更新的网站：每1小时～数小时
    - 不常更新的网站：每1天～1周
 

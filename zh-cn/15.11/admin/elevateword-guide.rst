@@ -86,8 +86,8 @@ CSV内容
 
 ::
 
-"SuggestWord","Reading","Permissions","Labels","Boost"
-"fess","ふぇす","{role}role1","label1","100"
+    "SuggestWord","Reading","Permissions","Labels","Boost"
+    "fess","ふぇす","{role}role1","label1","100"
 
 上传
 =========
@@ -105,8 +105,8 @@ CSV内容
 
 ::
 
-"SuggestWord","Reading","Permissions","Labels","Boost"
-"fess","ふぇす","{role}role1","label1","100"
+    "SuggestWord","Reading","Permissions","Labels","Boost"
+    "fess","ふぇす","{role}role1","label1","100"
 
 .. note::
    在 Permissions 列中，请使用 ``{role}``、``{user}``、``{group}`` 之一作为前缀，例如 ``{role}role1``\ （多个值以逗号分隔）。像 ``role1`` 这样没有前缀的值不会被视为角色，该词汇也不会建议给拥有该角色的用户。包含 ``(deny)`` 的行不会被注册（参见上文的“权限”）。

@@ -284,7 +284,7 @@ robots.txt 配置
      - ``true``
 
 配置示例
-~~~~~~~~
+--------
 
 ::
 
@@ -322,7 +322,7 @@ robots.txt 配置
 像 ``5xx`` 这样按类别指定时，表示 500～599 的所有状态码。
 
 配置示例
-~~~~~~~~
+--------
 
 ::
 
@@ -410,7 +410,7 @@ robots.txt 配置
      - ``title=title:string...``
 
 配置示例
-~~~~~~~~
+--------
 
 ::
 
@@ -984,7 +984,7 @@ HTTP 爬取的重试次数（默认5次）和重试间隔（默认500毫秒）�
 
 **症状：**
 
-- ``fess_crawler.log`` 中记录了 ``OutOfMemoryError``
+- ``fess-crawler.log`` 中记录了 ``OutOfMemoryError``
 - 爬取中途停止
 
 **对策：**
@@ -1074,7 +1074,7 @@ HTTP 爬取的重试次数（默认5次）和重试间隔（默认500毫秒）�
 
    ::
 
-       grep -i "encoding" /var/log/fess/fess_crawler.log
+       grep -i "encoding" /var/log/fess/fess-crawler.log
 
 最佳实践
 ==================
@@ -1093,7 +1093,7 @@ HTTP 爬取的重试次数（默认5次）和重试间隔（默认500毫秒）�
 
    ::
 
-       tail -f /var/log/fess/fess_crawler.log
+       tail -f /var/log/fess/fess-crawler.log
 
 4. **备份**
 
@@ -1391,7 +1391,7 @@ HTML，因此正文不会被索引。使用 Playwright 爬虫可以先用无头�
 
     client.blockedResourceTypes=image,media,font,ping,beacon,cspreport
 
-请仅指定爬取不会读取的类型。通过减少获取页面显示所需的资源，可以缩短爬取所需的时间并减少传输量。
+请仅指定爬取不会读取的类型。通过减少获取仅用于页面显示的资源（如图片和字体），可以缩短爬取所需的时间并减少传输量。
 
 .. warning::
    请不要指定 ``document``\ 。页面本体的获取会被屏蔽，导致爬取无法成立，因此会输出警告并忽略该指定。

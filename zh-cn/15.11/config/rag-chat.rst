@@ -272,11 +272,13 @@ SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）
 自定义提示词
 -------------------------
 
-如需自定义系统提示词，请覆盖插件JAR中的 ``fess_llm++.xml``\ 。
+如需自定义系统提示词，请重新定义插件的组件。
 
 1. 从正在使用的插件JAR文件中获取 ``fess_llm++.xml``
-2. 进行必要的修改
-3. 放置到 ``app/WEB-INF/`` 以下适当位置以进行覆盖
+2. 将包含所需修改的完整组件定义，以 ``fess_llm+<组件名>.xml`` （例如 ``fess_llm+openaiLlmClient.xml`` ）为名创建在 ``app/WEB-INF/classes/`` 中
+3. 不要将 ``fess_llm++.xml`` 本身的副本放入 ``app/WEB-INF/classes/`` 。这会导致组件被重复注册， |Fess| 无法启动
+
+详情请参阅 :doc:`llm-overview` 。
 
 每种提示词类型（意图分析、评估、生成）都定义了不同的系统提示词，并针对各自用途进行了优化。
 
@@ -678,7 +680,7 @@ AI 摘要的提示词内置于 |Fess| 。它不会从插件的 ``fess_llm++.xml`
 3. ``rag.llm.name`` 的值是否与已安装的插件一致
 
    - 默认值是 ``ollama``\ 。如仅安装 Gemini 插件等情况下，需要显式改为 ``gemini`` （或 ``openai``）
-   - 设置方法（a）：在管理界面 > 系统 > 通用 的 RAG 区段中编辑 ``rag.llm.name`` 并保存
+   - 设置方法（a）：在管理界面 > 系统 > 通用 的“AI搜索”区段中编辑 ``rag.llm.name`` 并保存
    - 设置方法（b）：在启动时的 ``FESS_JAVA_OPTS`` 中包含 ``-Dfess.system.rag.llm.name=gemini`` （仅在 OpenSearch 尚未保存值的首次启动时作为默认值生效）
 
 4. 启动日志中是否持续出现 ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` 类似的 WARN

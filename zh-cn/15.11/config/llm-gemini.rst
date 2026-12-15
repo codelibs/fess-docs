@@ -435,7 +435,7 @@ overlay 文件 ``compose-gemini.yaml``\ 。最小步骤：
 - ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` 让容器的 ``run.sh`` 自动下载并安装插件到 ``app/WEB-INF/plugin/``
 - ``-Dfess.config.rag.chat.enabled=true`` 启用 AI 搜索模式
 - 环境变量 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` 设置 API 密钥，``-Dfess.config.rag.llm.gemini.model=...`` 选择模型
-- ``-Dfess.system.rag.llm.name=gemini`` 仅在 OpenSearch 尚未保存值的首次启动时作为默认值生效。启动后也可在管理界面“系统 > 通用”的 RAG 区段进行修改
+- ``-Dfess.system.rag.llm.name=gemini`` 仅在 OpenSearch 尚未保存值的首次启动时作为默认值生效。启动后也可在管理界面“系统 > 通用”的“AI搜索”区段进行修改
 
 如果通过代理访问互联网，请通过 ``FESS_JAVA_OPTS`` 指定 |Fess| 的 ``http.proxy.*`` 配置（参见后述“通过 HTTP 代理使用”一节）。
 

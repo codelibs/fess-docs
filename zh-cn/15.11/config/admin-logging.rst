@@ -488,11 +488,10 @@ logrotate 轮转
 
 各元素说明：
 
-- ``%d{ISO8601}``：时间戳（ISO8601格式）
+- ``%d``：时间戳
 - ``[%t]``：线程名
 - ``%-5p``：日志级别（5字符宽，左对齐）
-- ``%c``：记录器名（包名）
-- ``%m``：消息
+- ``%msg``：消息
 - ``%n``：换行
 
 自定义格式示例
@@ -648,7 +647,7 @@ JSON格式输出日志
 
    ::
 
-       grep "org.codelibs" /usr/share/fess/app/WEB-INF/classes/log4j2.xml
+       grep "org.codelibs.fess" /usr/share/fess/app/WEB-INF/classes/log4j2.xml
 
 2. **确认日志文件路径**
 

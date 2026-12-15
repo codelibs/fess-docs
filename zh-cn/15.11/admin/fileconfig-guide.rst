@@ -189,7 +189,7 @@
 爬取Windows共享文件夹
 ---------------------------
 
-如果要爬取 \\SERVER\SharedFolder 下的文件，配置如下所示。
+如果要爬取 ``\\SERVER\SharedFolder`` 下的文件，配置如下所示。
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::

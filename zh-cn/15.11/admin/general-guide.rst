@@ -58,6 +58,19 @@ JSON响应
 配置 |Fess| 的系统属性。
 以 ``键=值`` 格式指定，每行一个。
 
+Google Analytics 4 衡量 ID
+::::::::::::::::::::::::::
+
+指定 Google Analytics 4 的衡量 ID（ ``G-XXXXXXXXXX`` ）。
+设置了 ID 期间，搜索页面会加载 Google 代码，并将搜索词和所点击文档的 ID 发送给 Google。
+如不发送任何数据，请将此项和 Google Tag Manager 容器 ID 都留空。
+
+Google Tag Manager 容器 ID
+::::::::::::::::::::::::::
+
+指定 Google Tag Manager 的容器 ID（ ``GTM-XXXXXXX`` ）。
+与 Google Analytics 4 衡量 ID 相同，设置了 ID 期间，搜索页面会加载 Google 代码。
+
 默认标签值
 :::::::::::::::
 
@@ -168,7 +181,7 @@ User Agent
 失败次数阈值
 ::::::::::::
 
-如果爬取对象的文档被记录为失败 URL 的次数超过此处指定的次数，则在下次爬取时将被排除。
+如果爬取对象的文档被记录为失败 URL 的次数至少达到此处指定的次数，则在下次爬取时将被排除。
 
 日志记录
 --------
@@ -594,6 +607,7 @@ Advanced Search Page
 
 指定爬取完成时通知的邮箱地址。
 可以用逗号分隔指定多个地址。使用此功能需要邮件服务器。
+单击输入框旁边的“发送测试邮件”按钮，会向指定的地址发送测试邮件。发送测试邮件时，这些地址也会被保存。
 
 通知邮件中的 ``Status`` 表示爬取处理或索引注册是否因异常而失败。个别URL未能获取不会反映在 ``Status`` 中（即使所有URL的获取都失败，也是 ``ok`` ），而是记录在失败URL中。获取失败请在管理页面的 [系统信息 > 失败URL] 中确认。
 
@@ -682,6 +696,34 @@ Log Notification Level
 
 指定 GCS 用服务账户凭证 JSON 文件的路径。
 
+AI搜索
+------
+
+仅当 ``rag.chat.enabled`` 为 ``true`` 且已安装 LLM 插件时才会显示。
+有关 AI 搜索模式，请参阅 :doc:`../config/rag-chat` 。
+
+LLM提供商
+:::::::::
+
+指定要使用的 LLM 提供商（ ``rag.llm.name`` ）。
+
+聊天权限
+::::::::
+
+以逗号分隔指定允许使用聊天的权限，写法与爬取配置的权限相同。
+如需允许匿名用户，请包含访客角色。留空则允许所有用户使用。
+
+聊天标签
+::::::::
+
+以逗号分隔指定聊天可从中检索文档的标签值。
+留空则使用用户可查看的所有文档。
+
+日志级别
+::::::::
+
+选择 LLM 相关包的日志级别（OFF、ERROR、WARN、INFO、DEBUG、TRACE）。
+
 示例
 ====
 
@@ -699,10 +741,10 @@ LDAP配置示例
      - ldap://SERVERNAME:389
      - ldap://SERVERNAME:389
    * - 基本DN
-     - cn=Directory Manager
+     - dc=fess,dc=codelibs,dc=org
      - dc=fess,dc=codelibs,dc=org
    * - 绑定DN
-     - uid=%s,ou=People,dc=fess,dc=codelibs,dc=org
+     - cn=Directory Manager
      - manager@fess.codelibs.org
    * - 用户DN
      - uid=%s,ou=People,dc=fess,dc=codelibs,dc=org

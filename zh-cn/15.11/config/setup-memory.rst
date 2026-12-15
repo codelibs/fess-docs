@@ -392,9 +392,9 @@ OpenSearch 的内存使用情况
 
 1. **获取堆转储**
 
-::
+   ::
 
-    jmap -dump:format=b,file=heap.bin <PID>
+       jmap -dump:format=b,file=heap.bin <PID>
 
 2. **堆转储分析**
 

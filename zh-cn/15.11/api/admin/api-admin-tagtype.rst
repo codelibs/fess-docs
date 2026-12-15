@@ -13,7 +13,7 @@ TagType API 是用于管理 |Fess| 用户标签（已登录的用户添加到文
 
 关于认证方式及响应的通用规范（``status`` 状态码、``version`` 字段、错误格式、
 HTTP状态码等），请参阅 :doc:`api-admin-overview`。
-访问本API需要使用具有管理API权限（``admin-api``）的访问令牌，
+访问本API需要使用具有管理API权限（``{role}admin-api``，内部保存为 ``Radmin-api``）的访问令牌，
 并通过 ``Authorization: Bearer <访问令牌>`` 请求头指定。
 
 本 API 的 JSON 字段名为蛇形命名（ ``sort_order`` 、 ``virtual_host`` 、 ``seq_no`` 、 ``primary_term`` 等）。
