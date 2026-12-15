@@ -10,6 +10,10 @@ Datenspeicher-Crawl registriert verschiedene Datenquellen jenseits von Websites 
 Mit |Fess| können Sie Datenquellen wie Datenbanken oder CSV als Crawl-Ziele festlegen.
 Hier wird die erforderliche Datenspeicherkonfiguration dafür erläutert.
 
+.. note::
+
+   ``DatabaseDataStore`` wird durch das Datenbank-Konnektor-Plugin (``fess-ds-db``) bereitgestellt, ``CsvDataStore`` / ``CsvListDataStore`` durch das CSV-Konnektor-Plugin (``fess-ds-csv``). Eine Übersicht der verfügbaren Konnektoren finden Sie unter :doc:`../config/datastore/ds-overview`.
+
 Verwaltung
 ==========
 
@@ -49,11 +53,7 @@ Der Handler-Name zur Verarbeitung des Datenspeichers.
 Die Auswahlliste für den Handler-Namen enthält nur die Handler der installierten Datenspeicher-Konnektor-Plugins (``fess-ds-*``).
 Ist kein Plugin installiert, kann kein Handler ausgewählt werden.
 Informationen zu weiteren Handlern finden Sie auf den Konnektor-Seiten, die in :doc:`../config/datastore/ds-overview` aufgeführt sind.
-Beachten Sie, dass ``EsDataStore`` (das Plugin ``fess-ds-elasticsearch``) aus der Dokumentation früherer Versionen seit 15.6.0 nicht mehr veröffentlicht wurde und in 15.11 nicht verfügbar ist.
-
-.. note::
-
-   ``DatabaseDataStore`` wird durch das Datenbank-Konnektor-Plugin (``fess-ds-db``) bereitgestellt, ``CsvDataStore`` / ``CsvListDataStore`` durch das CSV-Konnektor-Plugin (``fess-ds-csv``). Eine Übersicht der verfügbaren Konnektoren finden Sie unter :doc:`../config/datastore/ds-overview`.
+Beachten Sie, dass ``EsDataStore`` (das Plugin ``fess-ds-elasticsearch``) aus der Dokumentation früherer Versionen nach 15.6.0 nicht mehr veröffentlicht wurde und in 15.11 nicht verfügbar ist.
 
 Parameter
 :::::::::
@@ -129,7 +129,7 @@ Beispiele
 DatabaseDataStore
 -----------------
 
-Datenbank-Crawling wird erklärt.
+Hier wird das Datenbank-Crawling erläutert.
 
 Als Beispiel wird eine Tabelle in der MySQL-Datenbank testdb wie folgt angenommen, auf die mit Benutzername hoge und Passwort fuga zugegriffen werden kann.
 
@@ -248,7 +248,7 @@ Zum Verbinden mit der Datenbank ist ein Treiber erforderlich. Platzieren Sie die
 CsvDataStore
 ------------
 
-CSV-Datei-Crawling wird erklärt.
+Hier wird das Crawling von CSV-Dateien erläutert.
 
 Erstellen Sie beispielsweise eine test.csv-Datei im Verzeichnis /home/taro/csv mit folgendem Inhalt.
 Die Dateikodierung sollte Shift_JIS sein.

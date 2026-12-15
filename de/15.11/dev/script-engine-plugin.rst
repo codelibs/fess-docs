@@ -30,7 +30,7 @@ Erweitern Sie ``AbstractScriptEngine``, das das ``ScriptEngine``-Interface imple
 
         @Override
         public Object evaluate(final String template, final Map<String, Object> paramMap) {
-            // Skript-Auswertungslogik (ersetzen Sie dies durch die Auswertung des Templates)
+            // Skript-Auswertungslogik (hier wird das Template ausgewertet und das Ergebnis zurückgegeben)
             return template;
         }
     }
@@ -54,7 +54,7 @@ DI-Definitionsdatei (``fess_se++.xml``) im Plugin auf:
 Verwendungsbeispiel
 ===================
 
-Auswahl als Skripttyp in der Administrationsoberfläche:
+Auswahl als Skripttyp in der Verwaltungsoberfläche:
 
 ::
 

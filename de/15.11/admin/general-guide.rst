@@ -189,7 +189,7 @@ Der Standardwert ist ``3``; zulässig sind Werte von ``-1`` bis ``1000``. Bei ``
 Fehlertypen ignorieren
 ::::::::::::::::::::::
 
-Fehler-URLs, die den Schwellenwert überschreiten, werden vom Crawling ausgeschlossen, aber hier angegebene Ausnahmenamen werden auch dann gecrawlt, wenn sie den Schwellenwert überschreiten.
+Fehler-URLs, die den Schwellenwert überschreiten, werden vom Crawling ausgeschlossen, aber hier angegebene Ausnahmenamen usw. werden auch dann gecrawlt, wenn sie den Schwellenwert überschreiten.
 
 Fehleranzahlschwelle
 ::::::::::::::::::::
@@ -295,7 +295,7 @@ Geben Sie den Distinguished-Name des Benutzers an.
 Kontofilter
 :::::::::::
 
-Geben Sie den Common Name oder die UID des Benutzers an.
+Geben Sie z. B. den Common Name oder die UID des Benutzers an.
 
 Gruppenfilter
 :::::::::::::
@@ -312,12 +312,12 @@ Für andere LDAP-Server kann es isMemberOf sein.
 Sicherheitsauthentifizierung (Security Authentication)
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Gibt die LDAP-Sicherheitsauthentifizierungsmethode an (z.B. simple).
+Gibt die LDAP-Sicherheitsauthentifizierungsmethode an (z. B. simple).
 
 Initiale Kontextfabrik (Initial Context Factory)
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
-Gibt die LDAP-Klasse der initialen Kontextfabrik an (z.B. com.sun.jndi.ldap.LdapCtxFactory).
+Gibt die LDAP-Klasse der initialen Kontextfabrik an (z. B. com.sun.jndi.ldap.LdapCtxFactory).
 
 OpenID Connect
 --------------
@@ -332,7 +332,7 @@ Gibt die Client-ID des OpenID Connect-Anbieters an.
 Geheimer Clientschlüssel
 ::::::::::::::::::::::::
 
-Gibt das Client-Geheimnis des OpenID Connect-Anbieters an.
+Gibt den geheimen Clientschlüssel des OpenID Connect-Anbieters an.
 
 Autorisierungsserver-URL
 ::::::::::::::::::::::::
@@ -507,7 +507,7 @@ Dies ist aus Sicherheitsgründen standardmäßig deaktiviert, da bei Aktivierung
 Delegierung zulassen
 ::::::::::::::::::::
 
-Gibt an, ob Kerberos-Delegation erlaubt werden soll.
+Gibt an, ob Kerberos-Delegierung erlaubt werden soll.
 
 Zugelassene Realms
 ::::::::::::::::::
@@ -544,7 +544,7 @@ Gibt die Anwendungs-(Client-)ID für Microsoft Entra ID an.
 Geheimer Clientschlüssel
 ::::::::::::::::::::::::
 
-Gibt das Client-Geheimnis für Microsoft Entra ID an.
+Gibt den geheimen Clientschlüssel für Microsoft Entra ID an.
 
 Antwort-URL
 :::::::::::
@@ -589,11 +589,11 @@ Ankündigung
 
 .. note::
 
-   Die Hinweise akzeptieren HTML. Wenn ein Such-Theme einen Hinweis anzeigt, bleiben nur die Tags und Attribute einer Zulassungsliste erhalten: Die Elemente ``<script>`` und ``<style>``, ``<iframe>``, Ereignis-Handler-Attribute wie ``onclick`` sowie Links mit ``javascript:`` werden entfernt, und jedes andere Tag außerhalb der Liste, etwa ``<form>``, verliert sein Markup, behält aber seinen Text. Da das HTML jedem Besucher der Seite angezeigt wird, sollten nur vertrauenswürdige Administratoren diese Felder bearbeiten dürfen.
+   Die Ankündigungen akzeptieren HTML. Wenn ein Such-Theme eine Ankündigung anzeigt, bleiben nur die Tags und Attribute einer Zulassungsliste erhalten: Die Elemente ``<script>`` und ``<style>``, ``<iframe>``, Ereignis-Handler-Attribute wie ``onclick`` sowie Links mit ``javascript:`` werden entfernt, und jedes andere Tag außerhalb der Liste, etwa ``<form>``, verliert sein Markup, behält aber seinen Text. Da das HTML jedem Besucher der Seite angezeigt wird, sollten nur vertrauenswürdige Administratoren diese Felder bearbeiten dürfen.
 
 .. note::
 
-   Die Mitteilung der Anmeldeseite wird im Anmeldedialog des Themes angezeigt und auf dieselbe Weise gefiltert. Die Standard-Anmeldeseite der Verwaltungskonsole (``/login/``) zeigt sie nicht an.
+   Die Ankündigung der Anmeldeseite wird im Anmeldedialog des Themes angezeigt und auf dieselbe Weise gefiltert. Die Standard-Anmeldeseite der Verwaltungskonsole (``/login/``) zeigt sie nicht an.
 
 Anmeldeseite
 ::::::::::::
@@ -697,7 +697,7 @@ Geben Sie den geheimen Schlüssel für S3 oder S3-kompatiblen Speicher an.
 Region
 ::::::
 
-Geben Sie die S3-Region an (z.B. ap-northeast-1).
+Geben Sie die S3-Region an (z. B. ap-northeast-1).
 
 Projekt-ID
 ::::::::::

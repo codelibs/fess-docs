@@ -340,7 +340,7 @@ Build und Installation
 
 Im Verzeichnis ``target/`` wird eine JAR-Datei erzeugt (z. B.
 ``fess-webapp-example-15.11.0.jar``). Installieren Sie das erzeugte JAR
-entweder über die Administrationsoberfläche, oder legen Sie es im
+entweder über die Verwaltungsoberfläche, oder legen Sie es im
 Verzeichnis ``app/WEB-INF/plugin/`` ab und starten Sie |Fess| neu. Details
 zum Installationsvorgang finden Sie unter :doc:`../admin/plugin-guide`.
 

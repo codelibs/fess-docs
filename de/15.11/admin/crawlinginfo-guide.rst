@@ -5,22 +5,21 @@ Crawling-Informationen
 Übersicht
 =========
 
-Die Crawl-Ausführungsergebnisse werden aufgezeichnet, und Crawling-Informationen können auf diesem Verwaltungsbildschirm überprüft werden.
+Die Crawl-Ausführungsergebnisse werden aufgezeichnet, und Crawling-Informationen können in dieser Verwaltungsoberfläche überprüft werden.
 
 Verwaltung
 ==========
 
-Übersicht
-=========
+Liste
+=====
 
 Jedes Mal, wenn ein Crawl ausgeführt wird, wird er als Crawling-Information aufgezeichnet.
-In der Übersicht können Sie den Sitzungsnamen und die Ausführungszeit des durchgeführten Crawls überprüfen.
+In der Liste können Sie die Sitzungs-ID und die Erstellungszeit jeder Crawling-Information überprüfen.
 Um Details der Crawling-Informationen anzuzeigen, klicken Sie auf die entsprechende Crawling-Information.
+Um die Liste einzugrenzen, geben Sie im Suchformular eine Sitzungs-ID ein und klicken Sie auf die Schaltfläche „Suchen“ (mit der Schaltfläche „Zurücksetzen“ wird die Eingabe gelöscht).
+Klicken Sie unter der Liste auf die Schaltfläche „Alle löschen“, um alle Crawling-Informationen zu löschen. Es wird ein Bestätigungsdialog angezeigt.
 
 |image0|
-
-Die Übersicht zeigt die Sitzungs-ID und die Erstellungszeit jeder Crawling-Information. Um die Liste einzugrenzen, geben Sie im Suchformular eine Sitzungs-ID ein und klicken Sie auf die Schaltfläche „Suchen“ (mit der Schaltfläche „Zurücksetzen“ wird die Eingabe gelöscht).
-Klicken Sie unter der Liste auf die Schaltfläche „Alle löschen“, um alle Crawling-Informationen zu löschen. Es wird ein Bestätigungsdialog angezeigt.
 
 Laufende Crawls
 ===============
@@ -41,7 +40,7 @@ Hinweise:
 Details
 =======
 
-Durch Klicken auf die Sitzungs-ID der Crawling-Informationen in der Übersicht werden die Details der entsprechenden Crawling-Informationen angezeigt.
+Durch Klicken auf die Zeile der Crawling-Informationen in der Liste werden die Details der entsprechenden Crawling-Informationen angezeigt.
 
 |image1|
 

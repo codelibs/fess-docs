@@ -8,7 +8,7 @@ Theme-Entwicklungsleitfaden
 In |Fess| 15.9 ist die Suchoberfläche immer ein Theme. Ein
 Theme ist eine eigenständige SPA (Single-Page-Anwendung),
 die die ``/api/v2/*`` API nutzt. Themes werden als ZIP-Dateien
-verteilt, über die Administrationsoberfläche hochgeladen und dort
+verteilt, über die Verwaltungsoberfläche hochgeladen und dort
 aktiviert. Ist kein Theme ausgewählt, verwendet |Fess| ``bootstrap``,
 das mitgelieferte Theme.
 
@@ -94,7 +94,7 @@ Die folgenden Felder können angegeben werden.
        Auslieferungs-URL (``/themes/<name>/``).
    * - ``displayName``
      - Erforderlich
-     - Der in der Administrationsoberfläche angezeigte Name.
+     - Der in der Verwaltungsoberfläche angezeigte Name.
    * - ``version``
      - Erforderlich
      - Format nach Semantic Versioning (Beispiel: ``15.11.0``,
@@ -140,9 +140,9 @@ Die folgenden Felder können angegeben werden.
 
 .. note::
 
-   Das Vorschau-Thumbnail wird im Stammverzeichnis des Themes unter dem
+   Das Vorschaubild wird im Stammverzeichnis des Themes unter dem
    festen Namen ``thumbnail.png`` abgelegt (es wird in der Theme-Liste
-   der Administrationsoberfläche angezeigt). Dieses Bild wird anhand
+   der Verwaltungsoberfläche angezeigt). Dieses Bild wird anhand
    des Dateinamens erkannt, nicht über ein Feld im Manifest. Empfohlen
    wird eine Größe von maximal 512 KB und maximal 512×512 Pixeln.
 
@@ -160,7 +160,7 @@ Auslieferung und API
 - Auch Fehler werden vom Theme dargestellt: Schlägt eine Anfrage fehl,
   erhält ein Browser das Einstiegs-HTML des Themes unter der
   angeforderten URL, mit dem tatsächlichen HTTP-Status.
-- Die Administrationsoberfläche (``/admin/*``), ``/api/*``, die
+- Die Verwaltungsoberfläche (``/admin/*``), ``/api/*``, die
   Anmeldeseite und Ähnliches fallen nicht unter das Theme und
   werden vom |Fess|-Kern selbst verarbeitet.
 - ``{{themePath}}`` im Einstiegs-HTML wird bei der Auslieferung durch
@@ -247,7 +247,7 @@ dasselbe -- zu dem Zeitpunkt, an dem man es weiß.
 Installation und Aktivierung
 ------------------------------
 
-1. Öffnen Sie in der Administrationsoberfläche „System“ → „Theme“
+1. Öffnen Sie in der Verwaltungsoberfläche „System“ → „Theme“
    (``/admin/theme/``).
 2. Laden Sie die erstellte ZIP-Datei hoch. Ein veröffentlichtes Theme lässt sich
    stattdessen mit ``bin/fess-setup install theme <name>`` von der Kommandozeile
@@ -319,7 +319,7 @@ Sie es stattdessen unter einem neuen Namen.
    - Seitenstruktur: ``index.html``.
 
 5. Packen Sie das Verzeichnis als ZIP mit ``theme.yml`` im
-   Stammverzeichnis und laden Sie es in der Administrationsoberfläche
+   Stammverzeichnis und laden Sie es in der Verwaltungsoberfläche
    unter „System“ → „Theme“ hoch::
 
        $ cd /tmp/mytheme && zip -r ../mytheme.zip .
@@ -355,14 +355,14 @@ und sie als das nach dem Schlüssel eines virtuellen Hosts benannte Theme anwend
 - Für Farben, Layout und Logo der Suchoberfläche kopieren Sie das mitgelieferte Theme und
   ändern die Kopie (siehe `Mitgeliefertes Theme anpassen`_).
 - Wenn Sie das Aussehen pro virtuellem Host geändert haben, installieren Sie ein Theme, das nach dem virtuellen Host benannt ist (siehe :doc:`../config/security-virtual-host`).
-- Der Anmeldebildschirm (``/login/``) ist für alle virtuellen Hosts derselbe. Ein Theme
+- Die Anmeldeseite (``/login/``) ist für alle virtuellen Hosts derselbe. Ein Theme
   kann ihn nicht ändern.
 
 Beispiele für vorhandene Themes
 ===================================
 
 - `fess-themes <https://github.com/codelibs/fess-themes>`__ - Sammlung
-  Themes (enthält mehrere Themes wie
+  von Themes (enthält mehrere Themes wie
   ``codesearch`` und ``docsearch``)
 
 Referenzinformationen

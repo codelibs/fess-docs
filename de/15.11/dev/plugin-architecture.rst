@@ -154,7 +154,7 @@ bearbeiten.
         </component>
     </components>
 
-Je nach Plugin-Typ unterscheidet sich die Ziel-Datei für das Merging.
+Je nach Plugin-Typ unterscheidet sich die Zieldatei für das Zusammenführen.
 Beispielsweise verwendet die Skript-Engine ``fess_se++.xml``, Ingest
 ``fess_ingest++.xml``, der LLM-Anbieter ``fess_llm++.xml`` und die
 Webanwendung ``app++.xml``.
@@ -181,7 +181,7 @@ Komponente selbst bei ``DataStoreFactory`` registriert:
    ``@PostConstruct``, sondern über das Element ``<postConstruct>`` der
    DI-Konfigurationsdatei. Der registrierte Name ist der Rückgabewert von
    ``getName()`` und entspricht dem Namen, der bei der Auswahl des Plugins
-   in der Administrationsoberfläche verwendet wird.
+   in der Verwaltungsoberfläche verwendet wird.
 
 Plugin-Lebenszyklus
 =====================
@@ -250,8 +250,8 @@ Abrufen der Konfiguration
 Abrufen von Parametern und FessConfig
 ----------------------------------------
 
-In ``storeData()`` eines DataStore werden die in der
-Administrationsoberfläche konfigurierten Parameter aus ``DataStoreParams``
+In ``storeData()`` eines Datenspeichers werden die in der
+Verwaltungsoberfläche konfigurierten Parameter aus ``DataStoreParams``
 abgerufen. Zum Abrufen der Werte wird ``getAsString()`` verwendet (da
 ``DataStoreParams`` das Interface ``Map`` nicht implementiert, gibt
 ``get()`` keinen String zurück). Konfigurationswerte von |Fess| lassen sich
@@ -301,7 +301,7 @@ Im Verzeichnis ``target/`` wird eine JAR-Datei erzeugt (z. B.
 Installation
 ------------
 
-1. **Über die Administrationsoberfläche**:
+1. **Über die Verwaltungsoberfläche**:
 
    - Öffnen Sie „System“ → „Plugin“ → „Installieren“.
    - Wählen Sie aus der Liste des Plugin-Repositorys aus, oder laden Sie die

@@ -55,8 +55,8 @@ Label
 Legen Sie ein Label für das Wort fest.
 Wenn ein anderes als das festgelegte Label ausgewählt ist, wird das Wort nicht in den Vorschlägen angezeigt.
 
-Boost-Wert
-::::::::::
+Boost
+:::::
 
 Legen Sie einen Boost-Wert für das Wort fest.
 

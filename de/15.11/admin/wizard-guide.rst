@@ -1,6 +1,6 @@
-========================
-Konfigurations-Assistent
-========================
+=======================
+Konfigurationsassistent
+=======================
 
 Übersicht
 =========

@@ -8,7 +8,7 @@ Datenspeicher-Plugin-Entwicklung
 Durch die Entwicklung eines Datenspeicher-Plugins können Sie |Fess| um die Fähigkeit
 zur Inhaltserfassung aus neuen Datenquellen erweitern. Ein Datenspeicher ruft
 Datensätze aus externen Systemen wie Datenbanken, APIs oder Dateien ab, wandelt
-sie gemäß dem in der Administrationsoberfläche konfigurierten Mapping-Skript in
+sie gemäß dem in der Verwaltungsoberfläche konfigurierten Mapping-Skript in
 Indexfelder um und registriert sie anschließend im Index von |Fess|.
 
 Alle öffentlich verfügbaren Konnektoren (``fess-ds-*``) für CSV, JSON,
@@ -89,7 +89,7 @@ Komponente automatisch die von ``AbstractDataStore`` bereitgestellte Methode
 ``DataStoreFactory`` registriert. Der dabei registrierte Name ist der
 Rückgabewert von ``getName()`` (im obigen Beispiel ``ExampleDataStore``) und
 entspricht dem „Handler-Name“, der in der Datenspeicher-Konfiguration der
-Administrationsoberfläche ausgewählt wird.
+Verwaltungsoberfläche ausgewählt wird.
 
 AbstractDataStore
 =================
@@ -149,10 +149,10 @@ An die Methode ``storeData()`` übergebene Parameter:
      - Callback zur Registrierung des erzeugten Dokuments im Index
    * - ``paramMap``
      - ``DataStoreParams``
-     - Konfigurationswerte aus dem Feld „Parameter“ der Administrationsoberfläche. Zugriff über ``getAsString(key)`` / ``getAsString(key, default)`` / ``get(key)`` / ``asMap()`` / ``containsKey(key)``
+     - Konfigurationswerte aus dem Feld „Parameter“ der Verwaltungsoberfläche. Zugriff über ``getAsString(key)`` / ``getAsString(key, default)`` / ``get(key)`` / ``asMap()`` / ``containsKey(key)``
    * - ``scriptMap``
      - ``Map<String, String>``
-     - Konfiguration aus dem Feld „Skript“ der Administrationsoberfläche. Der Schlüssel ist der Indexfeldname, der Wert das auszuwertende Skript-Template
+     - Konfiguration aus dem Feld „Skript“ der Verwaltungsoberfläche. Der Schlüssel ist der Indexfeldname, der Wert das auszuwertende Skript-Template
    * - ``defaultDataMap``
      - ``Map<String, Object>``
      - Standardfeldwerte jedes Dokuments (Konfigurations-ID, Boost, Rolle, MIME-Type, virtueller Host usw.), die vom Framework bereitgestellt werden
@@ -352,7 +352,7 @@ Bei fatalen Fehlern, die die Verarbeitung abbrechen sollen, wird
    Bei tatsächlichen Konnektoren wie ``fess-ds-example`` wird
    ``CrawlingAccessException`` pro Datensatz abgefangen, damit ein Fehler bei
    einem einzelnen Datensatz nicht den gesamten Crawl-Vorgang stoppt; die
-   Fehler-URL wird dabei bei ``FailureUrlService`` protokolliert. Außerdem
+   Fehler-URL wird dabei über ``FailureUrlService`` protokolliert. Außerdem
    wird über das Abbruch-Flag von ``DataStoreCrawlingException`` gesteuert, ob
    der gesamte Crawl-Vorgang abgebrochen werden soll. Wenn Sie einen robusten
    Konnektor implementieren möchten, orientieren Sie sich an der
@@ -499,14 +499,14 @@ Installation
 Installieren Sie das erzeugte JAR in |Fess| und starten Sie |Fess| neu.
 Details zum Installationsvorgang finden Sie unter
 :doc:`../admin/plugin-guide`. Erstellen Sie nach der Installation über
-„Crawler > Datenspeicher“ in der Administrationsoberfläche eine neue
+„Crawler > Datenspeicher“ in der Verwaltungsoberfläche eine neue
 Konfiguration und geben Sie als „Handler-Name“ den von ``getName()``
 zurückgegebenen Namen an (in diesem Beispiel ``ExampleDataStore``).
 
 Konfigurationsbeispiel
 ========================
 
-Konfigurationsbeispiel in der Administrationsoberfläche:
+Konfigurationsbeispiel in der Verwaltungsoberfläche:
 
 Parameter
 ---------

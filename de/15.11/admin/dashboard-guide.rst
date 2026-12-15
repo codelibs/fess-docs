@@ -22,7 +22,7 @@ Das Dashboard bietet ein Web-Verwaltungstool zur Verwaltung der OpenSearch-Clust
    * - fess.suggest.yyyyMMddHHmmssSSS
      - Vorschlagswörter
    * - fess_config
-     - |Fess| Konfiguration
+     - Konfiguration von |Fess|
    * - fess_user
      - Benutzer-/Rollen-/Gruppendaten
    * - configsync
@@ -50,8 +50,8 @@ Die Anzahl der indizierten Dokumente wird im Kopfbereich des Fess-Index angezeig
 
 |image1|
 
-Wenn Sie auf den Namen eines Index klicken, wird ein Operationsmenü für den Index angezeigt.
-Um indizierte Dokumente zu löschen, löschen Sie sie über den Verwaltungssuchbildschirm. Achten Sie darauf, NICHT „Index löschen“ zu verwenden.
+Wenn Sie auf den Namen eines Index klicken, wird ein Aktionsmenü für den Index angezeigt.
+Um indizierte Dokumente zu löschen, löschen Sie sie über die Suchseite der Verwaltungsoberfläche. Achten Sie darauf, NICHT „Index löschen“ zu verwenden.
 
 .. |image0| image:: ../../../resources/images/de/15.11/admin/dashboard-1.png
 .. |image1| image:: ../../../resources/images/de/15.11/admin/dashboard-2.png

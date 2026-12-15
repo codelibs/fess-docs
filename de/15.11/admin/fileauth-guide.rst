@@ -1,11 +1,11 @@
-======================
-Dateiauthentifizierung
-======================
+=======================
+Datei-Authentifizierung
+=======================
 
 Übersicht
 =========
 
-Hier wird die Konfigurationsmethode erläutert, wenn Dateiauthentifizierung für das Crawling von Dateien erforderlich ist.
+Hier wird die Konfigurationsmethode erläutert, wenn Datei-Authentifizierung für das Crawling von Dateien erforderlich ist.
 |Fess| unterstützt die Authentifizierung für FTP oder Windows-Freigabeordner.
 
 Verwaltung
@@ -14,7 +14,7 @@ Verwaltung
 Anzeige
 -------
 
-Um die Übersichtsseite für die Dateiauthentifizierungskonfiguration zu öffnen, klicken Sie im linken Menü auf [Crawler > Datei-Authentifizierung].
+Um die Übersichtsseite für die Datei-Authentifizierungskonfiguration zu öffnen, klicken Sie im linken Menü auf [Crawler > Datei-Authentifizierung].
 
 |image0|
 
@@ -23,7 +23,7 @@ Klicken Sie auf den Konfigurationsnamen, um ihn zu bearbeiten.
 Konfiguration erstellen
 -----------------------
 
-Um die Dateiauthentifizierungskonfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
+Um die Datei-Authentifizierungskonfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 
@@ -64,7 +64,7 @@ Geben Sie das Passwort für die Anmeldung bei der Authentifizierungssite an.
 Parameter
 :::::::::
 
-Konfigurieren Sie dies, wenn Konfigurationswerte für die Anmeldung bei der Authentifizierungssite erforderlich sind. Für Samba können Sie den Domänenwert konfigurieren. Geben Sie ihn wie folgt an:
+Konfigurieren Sie dies, wenn Konfigurationswerte für die Anmeldung bei der Authentifizierungssite erforderlich sind. Für Samba können Sie den Wert ``domain`` konfigurieren. Geben Sie ihn wie folgt an:
 
 ::
 

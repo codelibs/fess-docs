@@ -5,7 +5,7 @@ Web-Authentifizierung
 Übersicht
 =========
 
-Hier wird die Konfigurationsmethode erläutert, wenn Web-Authentifizierung für das Crawling von Webs erforderlich ist.
+Hier wird die Konfigurationsmethode erläutert, wenn Web-Authentifizierung für das Crawling von Websites erforderlich ist.
 |Fess| unterstützt das Crawling mit BASIC-, DIGEST-, NTLM- und FORM-Authentifizierung.
 
 Verwaltung
@@ -115,7 +115,7 @@ Wenn die Authentifizierung fehlschlägt
 --------------------------------------
 
 Sind die Zugangsdaten falsch, oder stimmen Hostname, Port oder Realm nicht mit der Site überein, sodass keine Zugangsdaten gesendet werden, antwortet der Server mit 401 (Unauthorized), und die Dokumente der Site werden nicht indexiert.
-Ein 401 wird als Fehler-URL erfasst; prüfen Sie es unter :doc:`failureurl-guide`.
+Ein 401 wird als Fehler-URL erfasst; prüfen Sie dies unter :doc:`failureurl-guide`.
 Die HTTP-Statuscodes, die als Fehler-URL erfasst werden, lassen sich mit ``crawler.failure.url.status.codes`` ändern (:doc:`../config/crawler-advanced`).
 Ein 401 löscht bereits indexierte Dokumente nicht.
 

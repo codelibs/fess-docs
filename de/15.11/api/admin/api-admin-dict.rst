@@ -405,7 +405,7 @@ Die Antwort ist die Binärdatei des Wörterbuchs (``application/octet-stream``).
 Eintragsfelder je Wörterbuchtyp
 ===============================
 
-Die Felder im Request-Body zum Erstellen/Aktualisieren von Wörterbucheinträgen sowie in der Antwort unterscheiden sich je Wörterbuchtyp.
+Die Felder im Anfrage-Body zum Erstellen/Aktualisieren von Wörterbucheinträgen sowie in der Antwort unterscheiden sich je Wörterbuchtyp.
 ``id`` (Eintrags-ID) und ``dict_id`` (Wörterbuch-ID) sind in der Antwort gemeinsam enthalten.
 
 .. list-table::

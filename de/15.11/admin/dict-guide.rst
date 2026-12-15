@@ -14,15 +14,15 @@ Fehlerhafte Wörterbuchänderungen können dazu führen, dass auf den Index nich
 
    Ist ``search_engine.type`` auf ``vanilla`` oder ``aws`` gesetzt (das OpenSearch hat also keine CodeLibs-Plugins), steht die Wörterbuchverwaltung nicht zur Verfügung. Siehe :doc:`../config/search-engine-type`.
 
-Übersicht
-=========
+Liste
+=====
 
-Um die Übersichtsseite der verwaltbaren Wörterbücher zu öffnen, klicken Sie im linken Menü auf [System > Wörterbuch].
+Um die Listenseite der verwaltbaren Wörterbücher zu öffnen, klicken Sie im linken Menü auf [System > Wörterbuch].
 
 
 |image0|
 
-Die Übersicht zeigt den Namen (Dateipfad) und den Typ jedes Wörterbuchs. Klicken Sie auf eine Zeile, um die Wortliste des Wörterbuchs zu öffnen.
+Die Liste zeigt den Namen (Dateipfad) und den Typ jedes Wörterbuchs. Klicken Sie auf eine Zeile, um die Wortliste des Wörterbuchs zu öffnen.
 
 
 Geltungsbereich der Wörterbücher und Zeitpunkt der Wirksamkeit

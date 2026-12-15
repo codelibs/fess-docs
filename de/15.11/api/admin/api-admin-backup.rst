@@ -8,7 +8,7 @@ Backup API
 Die Backup API dient zum Anzeigen und Herunterladen der zu sichernden Daten in |Fess|.
 Sie können die Liste der Sicherungsziele abrufen und einzelne Sicherungsdateien (Systemeigenschaften, Bulk-Daten der einzelnen Indizes, NDJSON-Daten der Protokolle) herunterladen.
 
-Diese API ist ausschließlich zum Lesen und Herunterladen vorgesehen. Da die Wiederherstellung durch Hochladen von Sicherungsdateien nicht über die API bereitgestellt wird, führen Sie die Wiederherstellung bei Bedarf über Systeminformationen → Sicherung in der Verwaltungsoberfläche durch.
+Diese API ist ausschließlich zum Lesen und Herunterladen vorgesehen. Da die Wiederherstellung durch Hochladen von Sicherungsdateien nicht über die API bereitgestellt wird, führen Sie die Wiederherstellung bei Bedarf über „Systeminformationen“ → „Sicherung“ in der Verwaltungsoberfläche durch.
 
 Basis-URL
 =========
@@ -20,7 +20,7 @@ Basis-URL
 Authentifizierung
 =================
 
-Wie bei anderen Admin-APIs ist eine Authentifizierung über ein Zugriffstoken erforderlich. Das Zugriffstoken benötigt die Berechtigung ``Radmin-api`` (konfiguriert über ``api.admin.access.permissions``, Standardwert: ``Radmin-api``).
+Wie bei den anderen Admin APIs ist eine Authentifizierung über ein Zugriffstoken erforderlich. Das Zugriffstoken benötigt die Berechtigung ``Radmin-api`` (konfiguriert über ``api.admin.access.permissions``, Standardwert: ``Radmin-api``).
 Das Zugriffstoken wird im Anfrage-Header angegeben.
 
 ::
@@ -119,7 +119,7 @@ Je nach Art von ``{id}`` wechselt der Antwortinhalt wie folgt.
 .. note::
 
    Diese API bietet nur das Herunterladen. Zur Wiederherstellung (Hochladen) von Sicherungsdateien,
-   einschließlich ``fess.json`` und ``doc.json``, verwenden Sie bitte Systeminformationen → Sicherung
+   einschließlich ``fess.json`` und ``doc.json``, verwenden Sie bitte „Systeminformationen“ → „Sicherung“
    in der Verwaltungsoberfläche.
 
 Wird eine ``{id}`` angegeben, die nicht unter den Sicherungszielen existiert, wird eine Fehlerantwort zurückgegeben, die in ``status`` einen Wert ungleich 0 und eine Fehlermeldung (``Could not find any backup index.``) enthält.

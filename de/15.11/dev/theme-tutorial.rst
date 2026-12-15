@@ -235,7 +235,7 @@ Beachten Sie dabei Folgendes.
 - Für jeden Pfad der Suchoberfläche, etwa ``/`` und ``/search``, wird dieselbe ``index.html`` zurückgegeben. Dieses Beispiel sendet das Formular mit ``GET`` an ``search`` und sucht nach dem ``q`` der URL.
 - Die Texte des Beispiels stehen direkt auf Englisch im Code, und es hat kein Styling. Ergänzen Sie in einem echten Theme nach Bedarf Mehrsprachigkeit und Styles.
 
-Um das Theme auszuprobieren, packen Sie den Inhalt des Verzeichnisses in eine ZIP-Datei, laden Sie sie in der Administrationsoberfläche unter [System > Theme] hoch und setzen Sie es als Standard-Theme (siehe :doc:`../admin/theme-guide`).
+Um das Theme auszuprobieren, packen Sie den Inhalt des Verzeichnisses in eine ZIP-Datei, laden Sie sie in der Verwaltungsoberfläche unter [System > Theme] hoch und setzen Sie es als Standard-Theme (siehe :doc:`../admin/theme-guide`).
 
 ::
 

@@ -103,7 +103,7 @@ Benutzer zugegriffen hat. Auf einem über einen virtuellen Host aufgerufenen Suc
 die Tags sichtbar, die hier diesen virtuellen Hostnamen haben. Ein Zugriff, der keinem virtuellen
 Host entspricht, sieht die Tags unabhängig von diesem Feld. Beim erneuten Crawling, beim Ausführen des
 Jobs ``tag_updater`` und beim Hinzufügen eines Tags zu einem Dokument wird ein Tag mit virtuellem Host
-nur an die Dokumente der Crawl-Einstellungen vergeben, die diesen virtuellen Host haben. Weitere
+nur an die Dokumente der Crawl-Konfigurationen vergeben, die diesen virtuellen Host haben. Weitere
 Informationen finden Sie unter
 :doc:`Virtueller Host im Konfigurationshandbuch <../config/security-virtual-host>`.
 

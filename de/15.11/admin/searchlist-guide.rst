@@ -29,8 +29,8 @@ Die Dokumente in den angezeigten Suchergebnissen können Sie mit der Schaltfläc
 Massenlöschung
 --------------
 
-Wenn Sie alle Dokumente aus dem Index löschen möchten, können Sie dies tun, indem Sie „\*:\*“ eingeben und auf die Schaltfläche „Alle mit dieser Abfrage löschen“ am unteren Rand der Seite klicken. Es wird ein Bestätigungsdialog angezeigt.
-Es ist auch möglich, nur Zieldokumente zu löschen, indem Sie Suchbedingungen angeben.
+Wenn Sie alle Dokumente aus dem Index löschen möchten, können Sie dies tun, indem Sie „\*:\*“ eingeben und auf die Schaltfläche „Alle mit dieser Abfrage löschen“ am unteren Rand der Seite klicken.
+Es ist auch möglich, nur Zieldokumente zu löschen, indem Sie Suchbedingungen angeben. Es wird ein Bestätigungsdialog angezeigt.
 
 Dokument erstellen
 ------------------

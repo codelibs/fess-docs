@@ -57,7 +57,7 @@ Klicken Sie auf die Schaltfläche „Löschen“, um die Konfiguration zu lösch
 Aus Suchprotokollen generieren
 ------------------------------
 
-Klicken Sie auf der Listenseite auf [Aus Suchprotokollen generieren], um verwandte Abfragen aus den
+Klicken Sie auf der Übersichtsseite auf [Aus Suchprotokollen generieren], um verwandte Abfragen aus den
 letzten Suchprotokollen zu erstellen. Eine Suche, die dieselbe Benutzersitzung kurz nach einer
 anderen Suche ausführt (ein Tippfehler gefolgt von seiner Korrektur oder ein allgemeiner Begriff
 gefolgt von einem genaueren), gilt als Verfeinerung. Für häufig gesuchte Begriffe werden die
@@ -81,8 +81,8 @@ Generierung ist daher zurückhaltend:
   Anzahl der übersprungenen), und es werden nicht mehr Einträge erzeugt, als der Cache der
   verwandten Abfragen laden kann (``page.relatedquery.max.fetch.size``).
 
-Erzeugte verwandte Abfragen lassen sich wie manuell registrierte bearbeiten oder löschen. Sie
-können nicht erzeugt werden, solange „Suchprotokoll“ oder „Benutzerprotokoll“ unter
+Erzeugte verwandte Abfragen lassen sich wie manuell registrierte bearbeiten oder löschen. Die
+Generierung ist nicht möglich, solange „Suchprotokoll“ oder „Benutzerprotokoll“ unter
 [System > Allgemein] deaktiviert ist, und ein zweiter Lauf kann nicht starten, während einer läuft.
 
 Die folgenden Einstellungen in ``fess_config.properties`` steuern die Generierung.
@@ -116,7 +116,7 @@ Die folgenden Einstellungen in ``fess_config.properties`` steuern die Generierun
      - Höchstzahl der je Begriff gelesenen Sitzungen
      - ``200``
    * - ``related_query.generate.log.fetch.size``
-     - Höchstzahl der je Begriff gelesenen Folgesuchen
+     - Höchstzahl der je Begriff gelesenen nachfolgenden Suchprotokolle
      - ``2000``
    * - ``related_query.generate.query.min.length``
      - Mindestlänge eines Begriffs und einer verwandten Abfrage (Zeichen)

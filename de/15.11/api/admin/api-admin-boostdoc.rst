@@ -12,16 +12,16 @@ und dadurch erreichen, dass diese Dokumente in den Suchergebnissen weiter oben e
 Boosts werden zum Zeitpunkt der Indexierung (beim Crawling) auf die einzelnen Dokumente angewendet.
 Sowohl die Bedingung (``url_expr``) als auch der Boost-Wert (``boost_expr``) werden mit der im Feld ``script_type``
 angegebenen Skript-Engine ausgewertet. Für ``script_type`` können Sie ``javascript`` oder ``groovy`` (erfordert
-das Plugin ``fess-script-groovy``) angeben. Der Erstellungsbildschirm der Administrationsoberfläche füllt
-``script_type`` mit ``javascript`` vor; wird ``script_type`` im Request-Body dieser API jedoch weggelassen, erfolgt
+das Plugin ``fess-script-groovy``) angeben. Der Erstellungsbildschirm der Verwaltungsoberfläche füllt
+``script_type`` mit ``javascript`` vor; wird ``script_type`` im Anfrage-Body dieser API jedoch weggelassen, erfolgt
 keine automatische Vorbelegung, und die Ausdrücke werden als Groovy ausgewertet.
 Mehrere Regeln werden in aufsteigender Reihenfolge von ``sort_order`` ausgewertet; nur der Boost-Wert der ersten zutreffenden Regel wird angewendet
 (sobald eine passende Regel gefunden wurde, werden die nachfolgenden Regeln nicht mehr ausgewertet).
 
 .. note::
 
-   In der Administrationsoberfläche wird ``url_expr`` als „Bedingung“, ``boost_expr`` als „Boost-Ausdruck“ und
-   ``script_type`` als „Skripttyp“ angezeigt. ``script_type`` erscheint nur in den Request-Bodies und Responses
+   In der Verwaltungsoberfläche wird ``url_expr`` als „Bedingung“, ``boost_expr`` als „Boost-Ausdruck“ und
+   ``script_type`` als „Skripttyp“ angezeigt. ``script_type`` erscheint nur in den Anfrage-Bodies und Antworten
    von Erstellung/Aktualisierung/Abruf (Liste und Einzelabruf), nicht bei den Filterparametern der Listenabfrage
    (``url_expr``, ``boost_expr``).
    Einzelheiten zu den Konfigurationsfeldern finden Sie unter :doc:`../../admin/boostdoc-guide`.
@@ -128,7 +128,7 @@ Antwort
 .. note::
 
    Jedes Einstellungsobjekt in der Antwort enthält neben den oben gezeigten Feldern auch Metadaten zur Erstellung und Aktualisierung (``created_by``, ``created_time``, ``updated_by``, ``updated_time``).
-   ``version_no`` ist bei der Aktualisierung (PUT) erforderlich; rufen Sie den aktuellen Wert daher zuvor über die Get- oder List-API ab.
+   ``version_no`` ist bei der Aktualisierung (PUT) erforderlich; rufen Sie den aktuellen Wert daher zuvor über die Abruf- oder Listen-API ab.
 
 Dokument-Boost abrufen
 ======================
@@ -194,13 +194,13 @@ Feldbeschreibungen
      - Beschreibung
    * - ``url_expr``
      - Ja
-     - Bedingungsausdruck. Ein Skript-Ausdruck, der bestimmt, ob ein Dokument geboostet werden soll; muss einen ``Boolean``-Wert zurückgeben. Entspricht dem Feld „Bedingung“ in der Administrationsoberfläche (maximal 10000 Zeichen).
+     - Bedingungsausdruck. Ein Skript-Ausdruck, der bestimmt, ob ein Dokument geboostet werden soll; muss einen ``Boolean``-Wert zurückgeben. Entspricht dem Feld „Bedingung“ in der Verwaltungsoberfläche (maximal 10000 Zeichen).
    * - ``boost_expr``
      - Ja
-     - Boost-Ausdruck. Ein Skript-Ausdruck, der den Boost-Wert (Zahl) zurückgibt. Es kann auch ein fester Wert wie ``3.0`` angegeben werden. Entspricht dem Feld „Boost-Ausdruck“ in der Administrationsoberfläche (maximal 10000 Zeichen).
+     - Boost-Ausdruck. Ein Skript-Ausdruck, der den Boost-Wert (Zahl) zurückgibt. Es kann auch ein fester Wert wie ``3.0`` angegeben werden. Entspricht dem Feld „Boost-Ausdruck“ in der Verwaltungsoberfläche (maximal 10000 Zeichen).
    * - ``script_type``
      - Nein
-     - Die Skript-Engine zur Auswertung von ``url_expr`` und ``boost_expr``. Entweder ``javascript`` oder ``groovy`` (erfordert das Plugin ``fess-script-groovy``). Entspricht dem Feld „Skripttyp“ in der Administrationsoberfläche (maximal 100 Zeichen). Wird das Feld weggelassen, werden die Ausdrücke als Groovy ausgewertet.
+     - Die Skript-Engine zur Auswertung von ``url_expr`` und ``boost_expr``. Entweder ``javascript`` oder ``groovy`` (erfordert das Plugin ``fess-script-groovy``). Entspricht dem Feld „Skripttyp“ in der Verwaltungsoberfläche (maximal 100 Zeichen). Wird das Feld weggelassen, werden die Ausdrücke als Groovy ausgewertet.
    * - ``sort_order``
      - Ja
      - Anwendungsreihenfolge. Regeln werden in aufsteigender Reihenfolge ausgewertet; der Boost-Wert der ersten zutreffenden Regel wird angewendet (Formular-Standardwert: 0; ganze Zahl ≥ 0).
@@ -244,7 +244,7 @@ Anfrage-Body
     }
 
 Bei der Aktualisierung sind zusätzlich zu den Feldern beim Erstellen ``id`` (ID der Zielregel, bis zu 1000 Zeichen) und ``version_no`` (Versionsnummer für optimistisches Sperren) erforderlich.
-Geben Sie für ``version_no`` den aktuellen Wert aus der Antwort der Get- oder List-API an.
+Geben Sie für ``version_no`` den aktuellen Wert aus der Antwort der Abruf- oder Listen-API an.
 Die Aktualisierung schlägt fehl, wenn die Versionsnummer nicht übereinstimmt.
 
 Antwort
@@ -286,7 +286,7 @@ Bedingungsausdrücke und Boost-Ausdrücke
 
 Sowohl ``url_expr`` (Bedingung) als auch ``boost_expr`` (Boost-Ausdruck) werden mit der über ``script_type``
 angegebenen Skript-Engine ausgewertet (Standard: Groovy; nur der Erstellungsbildschirm der
-Administrationsoberfläche füllt ``javascript`` vor).
+Verwaltungsoberfläche füllt ``javascript`` vor).
 Innerhalb eines Ausdrucks können Sie auf die Feldwerte des zu indexierenden Dokuments über Variablen mit dem jeweiligen Feldnamen zugreifen.
 
 - ``url_expr`` muss einen ``Boolean``-Wert zurückgeben (Beispiel: ``url.startsWith("https://docs.example.com/")``). Eine einfache Zeichenkette mit einem regulären Ausdruck (z. B. ``.*docs\.example\.com.*``) gibt als Skript-Ausdruck keinen ``Boolean``-Wert zurück und funktioniert daher nicht als Bedingung. Für reguläre Ausdrücke verwenden Sie ``String#matches`` (in Groovy und JavaScript mit derselben Schreibweise verfügbar).

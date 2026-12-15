@@ -5,8 +5,8 @@ BadWord API
 Übersicht
 =========
 
-Die BadWord API dient zur Verwaltung von Ausschlusswörtern in |Fess|.
-Diese Wörter werden aus Suchvorschlägen ausgeschlossen.
+Die BadWord API dient zur Verwaltung von Ausschlusswörtern in |Fess| (Ausschluss unangemessener Suchvorschlagswörter).
+Sie können Schlüsselwörter festlegen, die in der Suggest-Funktion nicht angezeigt werden sollen.
 
 Basis-URL
 =========
@@ -81,7 +81,7 @@ Parameter
      - Nein
      - Auf das Ausschlusswort mit der angegebenen ID einschränken
 
-Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
+Diese Parameter werden im JSON-Anfrage-Body angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfrage-Body werden daher immer die ersten 25 Einträge zurückgegeben.
 
 Antwort
 -------

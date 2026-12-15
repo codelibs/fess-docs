@@ -1,12 +1,12 @@
-============
-Pfad-Mapping
-============
+=============
+Pfadzuordnung
+=============
 
 Übersicht
 =========
 
-Hier wird die Konfiguration des Pfad-Mappings erläutert.
-Pfad-Mapping ist eine Funktion, die reguläre Ausdrücke verwendet, um URLs von Dokumenten zu transformieren, die von |Fess| gecrawlt wurden.
+Hier wird die Konfiguration der Pfadzuordnung erläutert.
+Die Pfadzuordnung ist eine Funktion, die reguläre Ausdrücke verwendet, um URLs von Dokumenten zu transformieren, die von |Fess| gecrawlt wurden.
 Zum Beispiel kann es verwendet werden, wenn Sie Dokumente von einem Dateiserver (Pfade, die mit ``file://`` beginnen) crawlen und diese über einen Webserver (``http://``) aus den Suchergebnissen zugänglich machen möchten.
 
 Verwaltung
@@ -15,7 +15,7 @@ Verwaltung
 Anzeige
 -------
 
-Um die Pfad-Mapping-Konfigurationsübersichtsseite zu öffnen, klicken Sie im linken Menü auf [Crawler > Pfadzuordnung].
+Um die Konfigurationsübersichtsseite der Pfadzuordnung zu öffnen, klicken Sie im linken Menü auf [Crawler > Pfadzuordnung].
 
 |image0|
 
@@ -24,7 +24,7 @@ Klicken Sie auf den Konfigurationsnamen, um ihn zu bearbeiten.
 Konfiguration erstellen
 -----------------------
 
-Um die Pfad-Mapping-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
+Um die Konfigurationsseite der Pfadzuordnung zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 
@@ -50,7 +50,7 @@ Engine überein, wird der restliche Teil von dieser Engine als Skript ausgewerte
 JavaScript-Engine. Stimmt der Teil vor dem Doppelpunkt mit keiner registrierten
 Engine überein — etwa ``https://`` in einer gewöhnlichen Ersetzungszeichenkette —,
 wird die gesamte Zeichenkette nicht als Skript behandelt, sondern unverändert als
-regulärer Ersetzungsstring verwendet. Wird die Zeichenkette als Skript ausgewertet,
+Ersetzungszeichenkette des regulären Ausdrucks verwendet. Wird die Zeichenkette als Skript ausgewertet,
 stehen darin ``url`` (die zu transformierende URL-Zeichenkette) und ``matcher``
 (der ``java.util.regex.Matcher`` des regulären Ausdrucks) zur Verfügung.
 
@@ -66,7 +66,7 @@ Geben Sie den Zeitpunkt der Ersetzung an. Wählen Sie den geeigneten Typ entspre
 Crawling
   Ersetzt die URL nach dem Abrufen des Dokuments beim Crawling und vor der Indizierung.
   Die konvertierte URL wird im Index gespeichert.
-  Verwenden Sie dies, wenn Sie Dateipfade in Web-Server-URLs konvertieren und im Index speichern möchten.
+  Verwenden Sie dies, wenn Sie Dateipfade in Webserver-URLs konvertieren und im Index speichern möchten.
 
 Anzeige
   Ersetzt die URL vor der Anzeige der Suchergebnisse und beim Klicken auf Suchergebnis-Links.
@@ -92,7 +92,7 @@ Wird in aufsteigender Reihenfolge verarbeitet.
 User-Agent
 ::::::::::
 
-Geben Sie dies an, wenn Sie Pfad-Mapping nur auf bestimmte Benutzer-Agenten anwenden möchten.
+Geben Sie dies an, wenn Sie die Pfadzuordnung nur auf bestimmte User-Agents anwenden möchten.
 Das Matching erfolgt mittels regulärer Ausdrücke.
 Wenn nicht gesetzt, gilt es für alle Anfragen.
 
@@ -105,8 +105,8 @@ Klicken Sie auf die Schaltfläche „Löschen“, um die Konfiguration zu lösch
 Beispiele
 =========
 
-Dateiserver über Webserver zugreifen
-------------------------------------
+Zugriff auf einen Dateiserver über einen Webserver
+--------------------------------------------------
 
 Dies ist eine Beispielkonfiguration zum Crawling von Dokumenten von einem Dateiserver und zum Zugriff über einen Webserver aus den Suchergebnissen.
 
@@ -190,8 +190,8 @@ Reguläre Ausdrücke werden im Java-Format für reguläre Ausdrücke geschrieben
 Über die Sortierreihenfolge
 ---------------------------
 
-Pfad-Mappings werden sequentiell in der konfigurierten Sortierreihenfolge (aufsteigend) angewendet.
-Wenn mehrere Pfad-Mappings übereinstimmen, werden sie beginnend mit der ersten Übereinstimmung angewendet.
+Pfadzuordnungen werden sequentiell in der konfigurierten Sortierreihenfolge (aufsteigend) angewendet.
+Wenn mehrere Pfadzuordnungen übereinstimmen, werden sie beginnend mit der ersten Übereinstimmung angewendet.
 
 .. |image0| image:: ../../../resources/images/de/15.11/admin/pathmap-1.png
 .. |image1| image:: ../../../resources/images/de/15.11/admin/pathmap-2.png

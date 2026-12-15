@@ -22,7 +22,7 @@ Zeitraum und Filter
 Wählen Sie oben auf jeder Registerkarte den Zeitraum aus „Heute“, „Gestern“, „Letzte 7 Tage“,
 „Letzte 28 Tage“ und „Letzte 90 Tage“, oder geben Sie mit „Benutzerdefiniert“ ein Start- und
 Enddatum an (höchstens 366 Tage). Mit „Mit vorherigem Zeitraum vergleichen“ werden die Werte mit dem
-gleich langen Zeitraum davor verglichen. Außerdem lassen sich die Zugriffsart und die Zeilenzahl der
+gleich langen Zeitraum davor verglichen. Außerdem lassen sich der Zugriffstyp und die Zeilenzahl der
 Tabellen wählen. Zeiträume und Diagrammintervalle folgen den Kalendertagen der Zeitzone des Servers.
 
 Registerkarten
@@ -53,7 +53,7 @@ Registerkarten
 
   |image3|
 
-- **Zielgruppe**: neue und wiederkehrende Benutzer, Zugriffsarten, Suchanfragen nach Wochentag und
+- **Zielgruppe**: neue und wiederkehrende Benutzer, Zugriffstypen, Suchanfragen nach Wochentag und
   Uhrzeit sowie die häufigsten User-Agents, Referrer, Sprachen und virtuellen Hosts. „Suchanfragen
   nach Rolle und Gruppe“ zeigt für jede Rolle und Gruppe die Suchanfragen, Benutzer und die Quote ohne
   Treffer. Eine Suche zählt für jede Rolle und Gruppe des ausführenden Benutzers, daher kann die Summe
@@ -90,7 +90,7 @@ CSV herunterladen
 -----------------
 
 Jede Tabelle und jedes Diagramm der Analyseberichte hat einen CSV-Link, der die Werte für den
-aktuellen Zeitraum, Vergleich, die Zugriffsart und die Größe herunterlädt. Die Filterleiste hat
+aktuellen Zeitraum, den Vergleich, den Zugriffstyp und die Zeilenzahl herunterlädt. Die Filterleiste hat
 außerdem einen Link auf eine CSV-Datei der Kennzahlen. Zahlen werden unverändert ausgegeben
 (Anteile als 0 bis 1, Zeiten in Millisekunden). Ein verglichenes Diagramm erhält eine zusätzliche
 Spalte ``<series>_previous``.
@@ -99,7 +99,7 @@ Protokollliste
 ==============
 
 Die Registerkarte „Protokolle“ listet Suchprotokolle, Klickprotokolle, Favoritenprotokolle und
-Benutzerprotokolle auf. Sie lassen sich nach Protokollart, Abfrage-ID, Benutzer-ID, Zugriffsart,
+Benutzerprotokolle auf. Sie lassen sich nach Protokolltyp, Abfrage-ID, Benutzer-ID, Zugriffstyp,
 Suchbegriff und Zeitraum (Start- und Enddatum mit Uhrzeit) filtern, Suchprotokolle zusätzlich nach
 Trefferzahl („Alle“, „Nur ohne Treffer“, „Mindestens ein Treffer“). Mit [Suchen] werden die
 Bedingungen angewendet, mit [Zurücksetzen] gelöscht. Um die Details eines Protokolls anzuzeigen,

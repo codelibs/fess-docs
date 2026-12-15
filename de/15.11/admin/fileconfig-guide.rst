@@ -7,7 +7,7 @@ Datei-Crawl (Dateiserver-Suche)
 
 Datei-Crawl ist eine Funktion, mit der Dokumente von internen Dateiservern, freigegebenen Windows-Ordnern oder Cloud-Speichern in den Index von |Fess| aufgenommen werden, sodass sie per Volltextsuche (Dateiserver-Suche) auffindbar sind. Zahlreiche Dateiformate wie Word, Excel, PowerPoint und PDF werden unterstützt.
 
-Welche Pfade gecrawlt werden, richtet sich nach dem unter „Pfade“ angegebenen Protokoll:
+Auf der Datei-Crawl-Konfigurationsseite können Sie Konfigurationen zum Crawling von Dateien im Dateisystem oder in freigegebenen Netzwerkordnern verwalten. Welche Pfade gecrawlt werden, richtet sich nach dem unter „Pfade“ angegebenen Protokoll:
 
 - ``file:/`` … lokales oder eingehängtes Dateisystem
 - ``smb://`` … Windows-Dateiserver/freigegebene Ordner (SMB/CIFS)
@@ -15,8 +15,6 @@ Welche Pfade gecrawlt werden, richtet sich nach dem unter „Pfade“ angegebene
 - ``ftp://`` … FTP-Server
 - ``s3://`` … Amazon-S3-Bucket (erfordert das Plugin ``fess-storage-s3``)
 - ``gcs://`` … Google-Cloud-Storage-Bucket (erfordert das Plugin ``fess-storage-gcs``)
-
-Auf der Datei-Crawl-Konfigurationsseite können Sie Konfigurationen zum Crawling von Dateien im Dateisystem oder in freigegebenen Netzwerkordnern verwalten.
 
 Verwaltung
 ==========
@@ -49,7 +47,7 @@ Der Name der Konfiguration.
 Pfade
 :::::
 
-Diese Pfade geben an, wo das Crawling beginnen soll (z. B. file:/, smb://, s3://, gcs://). Geben Sie einen Pfad pro Zeile an.
+Geben Sie hier an, wo das Crawling beginnen soll (z. B. file:/, smb://, s3://, gcs://). Geben Sie einen Pfad pro Zeile an.
 
 Registerkarte „Ein- und Ausschlüsse“
 ------------------------------------
@@ -62,7 +60,7 @@ Eingeschlossene Pfade
 Pfade, die mit dem regulären Ausdruck (Java-Format) übereinstimmen, der in diesem Element angegeben ist, werden vom |Fess| Crawler gecrawlt.
 
 .. note::
-   Das Muster wird auf den gesamten Pfad jedes vom Crawler besuchten Pfads angewendet, einschließlich des Startpfads und der Unterverzeichnisse. Geben Sie nur Dateiendungen wie ``.*\.(md|rst|adoc)$`` an, passen der Startpfad und die Unterverzeichnisse nicht zum Muster, der Crawler erreicht die Dateien nicht und es wird nichts gecrawlt. Um die Dokumente nach Dateiendung einzugrenzen, geben Sie dasselbe Muster stattdessen unter „Eingeschlossene Dokumentenpfade“ an (die Verzeichnisse werden weiterhin durchlaufen, und nur die passenden Dateien werden durchsucht). Verwenden Sie „Eingeschlossene Pfade“ nur mit Mustern, die auch zum Startpfad und zu den Unterverzeichnissen passen.
+   Das Muster wird auf den gesamten Pfad jedes vom Crawler besuchten Pfads angewendet, einschließlich des Startpfads und der Unterverzeichnisse. Wenn Sie nur Dateiendungen wie ``.*\.(md|rst|adoc)$`` angeben, passen der Startpfad und die Unterverzeichnisse nicht zum Muster; der Crawler erreicht die Dateien nicht, und es wird nichts gecrawlt. Um die Dokumente nach Dateiendung einzugrenzen, geben Sie dasselbe Muster stattdessen unter „Eingeschlossene Dokumentenpfade“ an (die Verzeichnisse werden weiterhin durchlaufen, und nur die passenden Dateien werden durchsucht). Verwenden Sie „Eingeschlossene Pfade“ nur mit Mustern, die auch zum Startpfad und zu den Unterverzeichnissen passen.
 
 Ausgeschlossene Pfade
 :::::::::::::::::::::
@@ -116,7 +114,7 @@ Geben Sie die Anzahl der für diese Konfiguration zu verwendenden Threads an.
 Intervall
 :::::::::
 
-Geben Sie die Wartezeit an, die jeder Thread nach dem Crawling eines Pfads wartet, in Millisekunden.
+Geben Sie in Millisekunden an, wie lange ein Thread nach dem Crawlen eines Pfads wartet.
 
 Boost
 :::::
@@ -220,7 +218,7 @@ Die Konfiguration dafür würde wie folgt aussehen:
    * - Passwort
      - (Bitte eingeben)
 
-Amazon S3-Buckets crawlen
+Amazon-S3-Buckets crawlen
 -------------------------
 
 Um Dateien im Bucket my-bucket zu crawlen, würde die Konfiguration wie folgt aussehen:
@@ -241,17 +239,17 @@ Für den S3-Zugriff sind Anmeldeinformationen erforderlich. Fügen Sie Folgendes
 ::
 
     client.endpoint=https://s3.ap-northeast-1.amazonaws.com
-    client.accessKey=IHR_ZUGRIFFSSCHLÜSSEL
-    client.secretKey=IHR_GEHEIMER_SCHLÜSSEL
+    client.accessKey=YOUR_ACCESS_KEY
+    client.secretKey=YOUR_SECRET_KEY
     client.region=ap-northeast-1
 
 .. note::
    Die Unterstützung für Amazon S3 und S3-kompatible Speicher kommt aus dem Plugin
    ``fess-storage-s3``, das nicht Teil der Distribution ist. Installieren Sie es über die
-   Seite **System > Plugin** in der Administrationsoberfläche oder mit
+   Seite „System > Plugin“ in der Verwaltungsoberfläche oder mit
    ``bin/fess-setup install plugin fess-storage-s3``.
 
-Google Cloud Storage-Buckets crawlen
+Google-Cloud-Storage-Buckets crawlen
 ------------------------------------
 
 Um Dateien im Bucket my-gcs-bucket zu crawlen, würde die Konfiguration wie folgt aussehen:
@@ -271,13 +269,13 @@ Für den GCS-Zugriff sind Anmeldeinformationen erforderlich. Fügen Sie Folgende
 
 ::
 
-    client.projectId=ihre-projekt-id
-    client.credentialsFile=/pfad/zu/service-account.json
+    client.projectId=your-project-id
+    client.credentialsFile=/path/to/service-account.json
 
 .. note::
    Die Unterstützung für Google Cloud Storage kommt aus dem Plugin ``fess-storage-gcs``, das
-   nicht Teil der Distribution ist. Installieren Sie es über die Seite **System > Plugin** in
-   der Administrationsoberfläche oder mit ``bin/fess-setup install plugin fess-storage-gcs``.
+   nicht Teil der Distribution ist. Installieren Sie es über die Seite „System > Plugin“ in
+   der Verwaltungsoberfläche oder mit ``bin/fess-setup install plugin fess-storage-gcs``.
 
 Verwandte Seiten
 ================

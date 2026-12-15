@@ -38,7 +38,7 @@ Anzahl der registrierten Wörter
 Vorschlagskandidaten aus Dokumenten
 ===================================
 
-Der Job „Suggest Indexer“ erstellt Vorschlagskandidaten aus den Wörtern der indizierten Dokumente. Fess 15.10 fügt zwei Schritte hinzu:
+Der Job „Suggest Indexer“ erstellt Vorschlagskandidaten aus den Wörtern der indizierten Dokumente. Mit 15.10 kommen zwei Schritte hinzu:
 
 - Komposita: Eine Folge benachbarter Substantive (``新型コロナ``, ``健康診断``) wird als ein Kandidat hinzugefügt; sie wird anhand der Wortarten erkannt, die der japanische Analyzer liefert. Verwendet wird nur eine Folge von 2 bis ``fess.suggest.compound.max.tokens`` Token mit höchstens ``fess.suggest.compound.max.length`` Zeichen, und aus einer längeren Folge wird kein Teil erzeugt. Die Wörter der Folge bleiben weiterhin eigene Kandidaten. Ein Dokument in einer Sprache, deren Analyzer keine Wortarten liefert, erhält keine Komposita.
 - Ausschluss von Fragmenten: Ein Wort, das nur aus dem kleinen tsu und dem Langvokalzeichen (``ッ``, ``ー``) besteht, ein Wort ohne Buchstaben oder Ziffer (ein Symbol, ein Emoji) und eine flektierte Form eines Adjektivs, die kein Wort ist (``なかっ``, ``大き``), werden nicht zu Kandidaten. In einem Dokument, dessen Sprache ``ja`` oder nicht festgelegt ist, gilt dies auch für einen einzelnen ASCII-Buchstaben oder eine einzelne Ziffer sowie für ein einzelnes Hiragana- oder Katakana-Zeichen. Die Kandidaten aus den Suchprotokollen werden nur nach den ersten beiden Regeln ausgeschlossen, sodass kurze Suchbegriffe wie ``ai`` und ``月`` erhalten bleiben.
@@ -63,7 +63,7 @@ Die folgenden Systemeigenschaften ändern dieses Verhalten.
      - Die maximale Anzahl von Zeichen eines Kompositums. Ein Wert größer als 30 wird als 30 verwendet. Ein Wert von 0 oder kleiner oder ein Wert, der keine Zahl ist, fällt auf den Standardwert zurück.
    * - ``fess.suggest.compound.break.chars``
      - Die Klammern ``()[]{}<>`` sowie ihre Vollbreiten- und japanischen Formen (``（）［］｛｝＜＞〈〉《》「」『』【】〔〕``)
-     - Die Zeichen, die ein Kompositum unterbrechen; jedes Zeichen des Werts ist eines davon. Ein Token, das eines davon enthält, wird nicht in ein Kompositum aufgenommen, und die Folge endet davor. Der Wert ersetzt den Standardwert, statt ihn zu ergänzen. Ein leerer Wert bedeutet, dass es kein Trennzeichen gibt.
+     - Die Zeichen, die ein Kompositum unterbrechen; jedes Zeichen des Werts ist eines davon. Ein Token, das eines davon enthält, wird nicht in ein Kompositum aufgenommen, und die Folge wird davor und danach getrennt. Der Wert ersetzt den Standardwert, statt ihn zu ergänzen. Ein leerer Wert bedeutet, dass es kein Trennzeichen gibt.
    * - ``fess.suggest.compound.break.tokens``
      - ``ら``
      - Die Oberflächenformen der Token, die ein Kompositum unterbrechen, durch Kommas getrennt (zum Beispiel ``ら,たち,等``). Ein Token, dessen Oberflächenform genau einer davon entspricht (mit Beachtung der Groß-/Kleinschreibung), wird wie ein Token mit einem Trennzeichen behandelt. Der Wert ersetzt den Standardwert. Ein leerer Wert bedeutet, dass es kein trennendes Token gibt.

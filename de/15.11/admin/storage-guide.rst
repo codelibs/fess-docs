@@ -35,24 +35,24 @@ S3-Einstellungen
 .. note::
    Die Unterstützung für Amazon S3 und S3-kompatible Speicher kommt aus dem Plugin
    ``fess-storage-s3``, das nicht Teil der Distribution ist. Installieren Sie es über die
-   Seite **System > Plugin** in der Administrationsoberfläche oder mit
+   Seite **System > Plugin** in der Verwaltungsoberfläche oder mit
    ``bin/fess-setup install plugin fess-storage-s3``.
    Bei Auswahl von „Auto“ wird bei leerem Endpunkt ebenfalls S3 verwendet.
 
 GCS-Einstellungen
 ~~~~~~~~~~~~~~~~~
 
-- Endpunkt: GCS-Endpunkt (verwendet Google Cloud-Standard, wenn leer)
-- Projekt-ID: Google Cloud-Projekt-ID
+- Endpunkt: GCS-Endpunkt (verwendet Google-Cloud-Standard, wenn leer)
+- Projekt-ID: Google-Cloud-Projekt-ID
 - Anmeldedaten-Pfad: Pfad zur Dienstkonto-Anmeldedaten-JSON-Datei
 
 .. note::
    Die Unterstützung für Google Cloud Storage kommt aus dem Plugin ``fess-storage-gcs``, das
    nicht Teil der Distribution ist. Installieren Sie es über die Seite **System > Plugin** in
-   der Administrationsoberfläche oder mit ``bin/fess-setup install plugin fess-storage-gcs``.
+   der Verwaltungsoberfläche oder mit ``bin/fess-setup install plugin fess-storage-gcs``.
 
-MinIO (S3-kompatibel) Einstellungen
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Einstellungen für MinIO (S3-kompatibel)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Endpunkt: MinIO-Server-Endpunkt-URL
 - Zugriffsschlüssel: MinIO-Zugriffsschlüssel
