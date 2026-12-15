@@ -17,6 +17,8 @@ Pour modifier l'apparence de l'écran de recherche, installez un autre thème
 copier le thème fourni et de modifier la copie, comme décrit dans
 `Personnalisation du thème fourni`_.
 
+Pour écrire un thème à partir de zéro et connaître les réponses de l'API qu'un thème doit gérer, voir :doc:`theme-tutorial`.
+
 .. note::
 
    Les thèmes distribués au format ZIP sont disponibles à partir de |Fess| 15.7 et sont

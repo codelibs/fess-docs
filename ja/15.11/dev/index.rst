@@ -25,3 +25,4 @@
    :caption: カスタマイズ
 
    theme-development
+   theme-tutorial

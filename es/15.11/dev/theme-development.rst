@@ -17,6 +17,8 @@ Para cambiar el aspecto de la pantalla de búsqueda, instale otro tema
 más rápida es copiar el tema incluido y modificar la copia, como se
 describe en `Personalización del Tema Incluido`_.
 
+Para escribir un tema desde cero y conocer las respuestas de la API que un tema debe gestionar, consulte :doc:`theme-tutorial`.
+
 .. note::
 
    Los temas distribuidos como ZIP están disponibles a partir de |Fess| 15.7 y se

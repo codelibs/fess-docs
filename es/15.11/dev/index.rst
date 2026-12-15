@@ -25,3 +25,4 @@ Esta es la documentacion para el desarrollo de extensiones de |Fess|.
    :caption: Personalizacion
 
    theme-development
+   theme-tutorial
