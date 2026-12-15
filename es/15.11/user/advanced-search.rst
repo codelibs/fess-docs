@@ -11,31 +11,31 @@ Se puede acceder a la pantalla de búsqueda avanzada desde el enlace «Búsqueda
 
 |image0|
 
-Cuando se abre desde la pantalla de resultados de búsqueda, las palabras clave de búsqueda ya ingresadas se trasladan al campo «Contiene todas las palabras». Ingrese las condiciones en cada campo y presione el botón de búsqueda en la parte inferior de la página. Los múltiples campos ingresados se combinan en una única condición de búsqueda.
+Cuando se abre desde la pantalla de resultados de búsqueda, las palabras clave de búsqueda ya ingresadas se trasladan al campo «Todas estas palabras». Ingrese las condiciones en cada campo y presione el botón de búsqueda en la parte inferior de la página. Los múltiples campos ingresados se combinan en una única condición de búsqueda.
 
 Lista de elementos
 ------------------
 
-Contiene todas las palabras
-:::::::::::::::::::::::::::
+Todas estas palabras
+::::::::::::::::::::
 
 Busca documentos que contengan todas las palabras ingresadas (búsqueda AND).
 Se pueden especificar varias palabras separadas por espacios.
 
-Coincidencia exacta incluyendo el orden de las palabras
-:::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Coincidencia exacta de la frase
+:::::::::::::::::::::::::::::::
 
 Busca documentos que contengan exactamente la cadena de texto ingresada, incluido el orden de las palabras (búsqueda de frase).
 Dado que toda la cadena, incluidos los espacios, se trata como una única frase, no se puede dividir en palabras individuales para la búsqueda.
 
-Contiene alguna de las palabras
-:::::::::::::::::::::::::::::::
+Cualquiera de estas palabras
+::::::::::::::::::::::::::::
 
 Busca documentos que contengan alguna de las palabras ingresadas (búsqueda OR).
 Se pueden especificar varias palabras separadas por espacios.
 
-No contiene palabras
-::::::::::::::::::::
+No contiene las palabras
+::::::::::::::::::::::::
 
 Busca documentos que no contengan las palabras ingresadas.
 Se pueden especificar varias palabras separadas por espacios, y todas las palabras especificadas se excluyen de los resultados de búsqueda.
@@ -70,8 +70,8 @@ Formato de archivo
 
 Filtra la búsqueda por el formato de archivo del documento. Puede elegir entre Todos los formatos, HTML, PDF, MS Word, MS Excel y MS PowerPoint.
 
-Objetivo de búsqueda
-::::::::::::::::::::
+Buscar en
+:::::::::
 
 Especifica dónde buscar. Puede elegir entre Página completa, Título de la página y URL de la página. Si se selecciona la opción de título o URL, las palabras ingresadas se buscan únicamente en el título o en la URL respectivamente.
 

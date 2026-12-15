@@ -2,7 +2,7 @@
 Selección del Método de Instalación
 ====================================
 
-Esta página describe una descripción general de los métodos de instalación de |Fess|.
+Esta página ofrece una descripción general de los métodos de instalación de |Fess|.
 Seleccione el método de instalación apropiado según su entorno.
 
 .. note::

@@ -1,6 +1,6 @@
-==========================
+========================================================
 Configuración de la funcionalidad de modo de búsqueda IA
-==========================
+========================================================
 
 .. note::
 
@@ -30,7 +30,7 @@ Los dos tipos de solicitud ejecutan pipelines ligeramente distintos:
 En el flujo de streaming, una llamada adicional al LLM **evalúa los resultados de búsqueda** y conserva únicamente los documentos que considera relevantes antes de generar la respuesta.
 
 Cómo funciona el modo de búsqueda IA
-========================
+====================================
 
 El modo de búsqueda IA opera con el siguiente flujo de múltiples etapas.
 
@@ -330,7 +330,7 @@ El número de solicitudes simultáneas al LLM se controla por proveedor en ``fes
 
 ::
 
-    # Numero maximo de solicitudes simultaneas por proveedor (predeterminado: 5)
+    # Número máximo de solicitudes simultáneas por proveedor (predeterminado: 5)
     rag.llm.ollama.max.concurrent.requests=5
     rag.llm.openai.max.concurrent.requests=5
     rag.llm.gemini.max.concurrent.requests=5
@@ -712,7 +712,7 @@ de búsqueda y al acceder a ``/chat`` se redirige a la página principal.
    ``fess_config.properties`` o ``-Dfess.config.rag.chat.enabled=true``.
 
 El modo de búsqueda IA no se habilita
---------------------------
+-------------------------------------
 
 **Verificaciones**:
 

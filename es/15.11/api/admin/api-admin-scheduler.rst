@@ -429,7 +429,7 @@ Verificar Estado del Trabajo
     curl "http://localhost:8080/api/admin/scheduler/settings" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-    # Puede verificar el estado de ejecucion con el campo running
+    # Puede verificar el estado de ejecución con el campo running
 
 Información de Referencia
 =========================

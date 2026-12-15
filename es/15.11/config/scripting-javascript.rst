@@ -108,21 +108,21 @@ Operaciones de cadenas
     const id = 123;
     const url = `https://example.com/doc/${id}`;
 
-    // Cadena multilinea (literal de plantilla)
+    // Cadena multilínea (literal de plantilla)
     const content = `
     This is a
     multi-line string
     `;
 
-    // Reemplazo (con expresion regular; ECMAScript 6 no tiene String#replaceAll)
+    // Reemplazo (con expresión regular; ECMAScript 6 no tiene String#replaceAll)
     title.replace(/old/g, "new")
     title.replace(/\s+/g, " ")  // Colapsar espacios consecutivos en uno
 
-    // Division y union
+    // División y unión
     const tags = "tag1,tag2,tag3".split(",");
     const joined = tags.join(", ");
 
-    // Conversion de mayusculas/minusculas
+    // Conversión de mayúsculas/minúsculas
     title.toUpperCase()
     title.toLowerCase()
 
@@ -157,11 +157,11 @@ Estructuras condicionales
     // Operador ternario
     data.count > 0 ? "Hay" : "No hay"
 
-    // Valor por defecto (operador OR logico; JavaScript no tiene operador Elvis)
+    // Valor por defecto (operador OR lógico; JavaScript no tiene operador Elvis)
     data.title || "Sin titulo"
 
-    // El encadenamiento opcional (?.) es sintaxis de ES2020 y no esta disponible en ES6.
-    // Compruebe null explicitamente en su lugar.
+    // El encadenamiento opcional (?.) es sintaxis de ES2020 y no está disponible en ES6.
+    // Compruebe null explícitamente en su lugar.
     (data.content != null) ? data.content.length() : 0
 
 Bucles
@@ -174,13 +174,13 @@ Bucles
         // procesar cada elemento
     }
 
-    // forEach (funcion flecha)
+    // forEach (función flecha)
     items.forEach(item => {
         // procesar cada elemento
     });
 
     // Para un rango, genere un array o use un bucle for
-    // (JavaScript no tiene una expresion de rango como la de Groovy)
+    // (JavaScript no tiene una expresión de rango como la de Groovy)
     for (let i = 1; i <= 10; i++) {
         // ...
     }
@@ -212,10 +212,10 @@ Generación de URL
 
 ::
 
-    // Generacion de URL basada en ID
+    // Generación de URL basada en ID
     url="https://example.com/article/" + data.id
 
-    // Combinacion de multiples campos
+    // Combinación de múltiples campos
     url="https://example.com/" + data.category + "/" + data.slug + ".html"
 
     // URL condicional
@@ -226,13 +226,13 @@ Procesamiento de contenido
 
 ::
 
-    // Eliminacion de etiquetas HTML
+    // Eliminación de etiquetas HTML
     content=data.html_content.replace(/<[^>]+>/g, "")
 
-    // Concatenacion de multiples campos
+    // Concatenación de múltiples campos
     content=data.title + "\n" + data.description + "\n" + data.body
 
-    // Limitacion de longitud
+    // Limitación de longitud
     content=data.content.length() > 10000 ? data.content.substring(0, 10000) : data.content
 
 Procesamiento de fechas
@@ -321,10 +321,10 @@ Ejecución secuencial de múltiples trabajos
 
     const results = [];
 
-    // Actualizacion de suggest
+    // Actualización de suggest
     results.push(container.getComponent("suggestJob").logLevel("info").sessionId("SUGGEST").execute(executor));
 
-    // Ejecucion de crawl
+    // Ejecución de crawl
     results.push(container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor));
 
     return results.join("\n");
@@ -402,7 +402,7 @@ Ejecución de búsqueda
 ::
 
     const searchHelper = container.getComponent("searchHelper");
-    // Configurar parametros de busqueda y ejecutar
+    // Configurar parámetros de búsqueda y ejecutar
 
 Manejo de errores
 =================

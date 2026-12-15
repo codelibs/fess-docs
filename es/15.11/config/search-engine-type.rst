@@ -80,8 +80,8 @@ Instalaciones sin Docker
 
 ``bin/fess.in.sh`` no lee ``SEARCH_ENGINE_TYPE``. Utilice en su lugar una de las siguientes opciones.
 
-* Escriba ``search_engine.type`` en ``fess_config.properties`` (``app/WEB-INF/classes/fess_config.properties`` en la edición ZIP, ``/etc/fess/fess_config.properties`` en las ediciones RPM y DEB).
-* Añada una opción de JVM a ``FESS_JAVA_OPTS`` en ``bin/fess.in.sh`` de la edición ZIP (``bin\fess.in.bat`` en Windows).
+* Escriba ``search_engine.type`` en ``fess_config.properties`` (``app/WEB-INF/classes/fess_config.properties`` en la versión ZIP, ``/etc/fess/fess_config.properties`` en las versiones RPM y DEB).
+* Añada una opción de JVM a ``FESS_JAVA_OPTS`` en ``bin/fess.in.sh`` de la versión ZIP (``bin\fess.in.bat`` en Windows).
 
 ::
 

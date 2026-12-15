@@ -494,7 +494,7 @@ Ajustar la configuración de extractores:
     # Todos los archivos como objetivo
     extractors=.*:tikaExtractor,
 
-    # Agregar tipos MIME especificos
+    # Agregar tipos MIME específicos
     extractors=text/.*:textExtractor,application/json:textExtractor,application/xml:textExtractor,
 
 Repositorio grande

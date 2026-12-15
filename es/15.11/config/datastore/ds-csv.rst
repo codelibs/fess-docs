@@ -270,7 +270,7 @@ Deshabilitar el procesamiento de comillas (volver al comportamiento anterior):
 
 ::
 
-    # Parametros
+    # Parámetros
     quote_disabled=true
 
 Especificar ``quote_disabled=true`` también deshabilita el procesamiento de escape al mismo
@@ -280,7 +280,7 @@ Deshabilitar solo el procesamiento de escape:
 
 ::
 
-    # Parametros
+    # Parámetros
     escape_disabled=true
 
 Cambiar el separador
@@ -290,14 +290,14 @@ Delimitado por tabulador (TSV):
 
 ::
 
-    # Parametros
+    # Parámetros
     separator_character=\t
 
 Delimitado por punto y coma:
 
 ::
 
-    # Parametros
+    # Parámetros
     separator_character=;
 
 Comillas personalizadas
@@ -307,7 +307,7 @@ Comillas simples:
 
 ::
 
-    # Parametros
+    # Parámetros
     quote_character='
 
 Codificación
@@ -517,7 +517,7 @@ Especificar la codificación correcta:
     # EUC-JP
     file_encoding=EUC-JP
 
-    # Windows estandar (CP932)
+    # Windows estándar (CP932)
     file_encoding=Windows-31J
 
 Verificar la codificación del archivo:
@@ -863,7 +863,7 @@ Formato de fecha
     title=title
     content=content
     created=created_date
-    // Si se necesita conversion de formato de fecha, agregar procesamiento adicional
+    // Si se necesita conversión de formato de fecha, agregar procesamiento adicional
 
 Información de referencia
 =========================

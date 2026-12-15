@@ -22,7 +22,7 @@ Devuelve el HTML en caché de un documento tal como fue almacenado en el momento
 
 Este endpoint aplica el mismo filtrado de permisos (roles) que la búsqueda. Un documento al que los roles del llamante no tienen acceso devuelve ``not_found`` (404), como si no existiera.
 
-Cuando la configuracion de inicio de sesion obligatorio (la opcion "Inicio de sesion obligatorio" de la configuracion del sistema) esta habilitada y el llamante es anonimo, resulta en ``auth_required`` (401).
+Cuando el inicio de sesión obligatorio (la opción "Requiere inicio de sesión" de la configuración del sistema) está habilitado y el llamante es anónimo, resulta en ``auth_required`` (401).
 
 Parámetros de solicitud
 -----------------------
@@ -89,7 +89,7 @@ Consulte :doc:`api-overview` para detalles del modelo de errores. Los estados HT
    * - 400 Bad Request
      - Cuando la solicitud no es válida.
    * - 401 Unauthorized
-     - Cuando se requiere autenticación (la configuracion de inicio de sesion obligatorio esta habilitada y el llamante es anonimo).
+     - Cuando se requiere autenticación (el inicio de sesión obligatorio está habilitado y el llamante es anónimo).
    * - 404 Not Found
      - El documento no existe, no tiene contenido en caché, o no es accesible con los permisos del llamante.
    * - 405 Method Not Allowed

@@ -37,7 +37,7 @@ Declaración de variables
     def name = "Fess"
     def count = 100
 
-    // Especificacion de tipo explicita
+    // Especificación de tipo explícita
     String title = "Document Title"
     int pageNum = 1
 
@@ -46,11 +46,11 @@ Operaciones de cadenas
 
 ::
 
-    // Interpolacion de cadenas (GString)
+    // Interpolación de cadenas (GString)
     def id = 123
     def url = "https://example.com/doc/${id}"
 
-    // Cadena multilinea
+    // Cadena multilínea
     def content = """
     This is a
     multi-line string
@@ -58,13 +58,13 @@ Operaciones de cadenas
 
     // Reemplazo
     title.replace("old", "new")
-    title.replaceAll(/\s+/, " ")  // Expresion regular
+    title.replaceAll(/\s+/, " ")  // Expresión regular
 
-    // Division y union
+    // División y unión
     def tags = "tag1,tag2,tag3".split(",")
     def joined = tags.join(", ")
 
-    // Conversion de mayusculas/minusculas
+    // Conversión de mayúsculas/minúsculas
     title.toUpperCase()
     title.toLowerCase()
 
@@ -102,7 +102,7 @@ Estructuras condicionales
     // Operador Elvis (operador de coalescencia null)
     def value = data.title ?: "Sin titulo"
 
-    // Operador de navegacion segura
+    // Operador de navegación segura
     def length = data.content?.length() ?: 0
 
 Bucles
@@ -149,10 +149,10 @@ Generación de URL
 
 ::
 
-    // Generacion de URL basada en ID
+    // Generación de URL basada en ID
     url="https://example.com/article/" + data.id
 
-    // Combinacion de multiples campos
+    // Combinación de múltiples campos
     url="https://example.com/" + data.category + "/" + data.slug + ".html"
 
     // URL condicional
@@ -163,13 +163,13 @@ Procesamiento de contenido
 
 ::
 
-    // Eliminacion de etiquetas HTML
+    // Eliminación de etiquetas HTML
     content=data.html_content.replaceAll(/<[^>]+>/, "")
 
-    // Concatenacion de multiples campos
+    // Concatenación de múltiples campos
     content=data.title + "\n" + data.description + "\n" + data.body
 
-    // Limitacion de longitud
+    // Limitación de longitud
     content=data.content.length() > 10000 ? data.content.substring(0, 10000) : data.content
 
 Procesamiento de fechas
@@ -177,10 +177,10 @@ Procesamiento de fechas
 
 ::
 
-    // Parseo de fecha (expresion unica usando FQCN)
+    // Parseo de fecha (expresión única usando FQCN)
     last_modified=new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss").parse(data.date_string)
 
-    // Conversion desde segundos epoch
+    // Conversión desde segundos epoch
     last_modified=new Date(data.timestamp * 1000L)
 
 Objetos disponibles
@@ -253,10 +253,10 @@ Ejecución secuencial de múltiples trabajos
 
     def results = []
 
-    // Actualizacion de suggest
+    // Actualización de suggest
     results << container.getComponent("suggestJob").logLevel("info").sessionId("SUGGEST").execute(executor)
 
-    // Ejecucion de crawl
+    // Ejecución de crawl
     results << container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor)
 
     return results.join("\n")
@@ -328,7 +328,7 @@ Ejecución de búsqueda
 ::
 
     def searchHelper = container.getComponent("searchHelper")
-    // Configurar parametros de busqueda y ejecutar
+    // Configurar parámetros de búsqueda y ejecutar
 
 Manejo de errores
 =================

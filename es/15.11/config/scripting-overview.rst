@@ -153,13 +153,13 @@ Operaciones de cadenas
 
 ::
 
-    // Concatenacion
+    // Concatenación
     title + " - " + category
 
-    // Reemplazo (con expresion regular; ECMAScript 6 no tiene String#replaceAll)
+    // Reemplazo (con expresión regular; ECMAScript 6 no tiene String#replaceAll)
     content.replace(/old/g, "new")
 
-    // Division
+    // División
     tags.split(",")
 
 Estructuras condicionales
@@ -170,7 +170,7 @@ Estructuras condicionales
     // Operador ternario
     status === "active" ? "Activo" : "Inactivo"
 
-    // Valor por defecto cuando es null o vacio (operador OR logico; JavaScript no tiene operador Elvis)
+    // Valor por defecto cuando es null o vacío (operador OR lógico; JavaScript no tiene operador Elvis)
     description || "Sin descripcion"
 
 Operaciones de fecha
@@ -181,7 +181,7 @@ Operaciones de fecha
     // Fecha y hora actual
     new Date()
 
-    // Formato (la interoperabilidad con Java usa la misma notacion que Groovy)
+    // Formato (la interoperabilidad con Java usa la misma notación que Groovy)
     new java.text.SimpleDateFormat("yyyy-MM-dd").format(updated_at)
 
 Contexto de ejecución y objetos disponibles

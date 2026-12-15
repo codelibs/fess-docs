@@ -48,7 +48,7 @@ Método 2: Colocar el archivo JAR directamente
     # Descargar desde el repositorio de CodeLibs
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-db/X.X.X/fess-ds-db-X.X.X.jar
 
-    # Colocar el archivo (el mismo directorio en el que instala la consola de administracion)
+    # Colocar el archivo (el mismo directorio en el que instala la consola de administración)
     cp fess-ds-db-X.X.X.jar $FESS_HOME/app/WEB-INF/plugin/
     # o bien
     cp fess-ds-db-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
@@ -276,7 +276,7 @@ Método para obtener solo registros actualizados:
 
 ::
 
-    # Filtrar por fecha de actualizacion
+    # Filtrar por fecha de actualización
     sql=SELECT * FROM articles WHERE updated_at >= '2024-01-01 00:00:00'
 
     # Especificar rango por ID
@@ -300,10 +300,10 @@ Las URLs de documentos se generan en el script:
 
 ::
 
-    # Patron fijo
+    # Patrón fijo
     url="https://example.com/article/" + id
 
-    # Combinacion de multiples campos
+    # Combinación de múltiples campos
     url="https://example.com/" + category + "/" + slug
 
     # Usar URL almacenada en la base de datos

@@ -1,6 +1,6 @@
-=====================
+========================
 Configuración de Memoria
-=====================
+========================
 
 Descripción General
 ===================
@@ -101,16 +101,16 @@ Tamaños de Memoria Recomendados
      - Tamaño Heap Recomendado
      - Observaciones
    * - Entorno de Desarrollo/Prueba
-     - 512m〜1g
+     - 512m-1g
      - Índice de pequeña escala
    * - Entorno de Producción Pequeño
-     - 1g〜2g
+     - 1g-2g
      - Decenas a cientos de miles de documentos
    * - Entorno de Producción Mediano
-     - 2g〜4g
+     - 2g-4g
      - Cientos de miles a millones de documentos
    * - Entorno de Producción Grande
-     - 4g〜8g
+     - 4g-8g
      - Millones o más documentos
 
 Configuración de Memoria del Rastreador
@@ -146,9 +146,9 @@ Por ejemplo, para cambiar el heap máximo a 1GB, modifique la línea ``-Xmx512m`
 Configuración Recomendada
 --------------------------
 
-- **Rastreo Web normal**: 512m〜1g
-- **Rastreo paralelo masivo**: 1g〜2g
-- **Rastreo de archivos grandes**: 2g〜4g
+- **Rastreo Web normal**: 512m-1g
+- **Rastreo paralelo masivo**: 1g-2g
+- **Rastreo de archivos grandes**: 2g-4g
 
 Opciones Detalladas de JVM
 ---------------------------
@@ -234,17 +234,17 @@ Tamaños de Memoria Recomendados
    * - Tamaño del Índice
      - Tamaño Heap Recomendado
      - Memoria Total Recomendada
-   * - 〜10GB
+   * - Hasta 10GB
      - 2g
      - 4GB o más
-   * - 10GB〜50GB
+   * - 10GB-50GB
      - 4g
      - 8GB o más
-   * - 50GB〜100GB
+   * - 50GB-100GB
      - 8g
      - 16GB o más
    * - 100GB o más
-     - 16g〜31g
+     - 16g-31g
      - 32GB o más
 
 .. warning::

@@ -127,7 +127,7 @@ Configuración que limita solo las solicitudes de búsqueda web sin restringir l
     # Web: Rechazar solicitudes cuando el uso de CPU es 80% o superior
     web.load.control=80
 
-    # API: Sin restriccion
+    # API: Sin restricción
     api.load.control=100
 
     # Intervalo de monitoreo: 1 segundo
@@ -151,7 +151,7 @@ Ejemplo con diferentes umbrales para web y API:
 
 .. note::
    Al establecer el umbral de API más alto que el de web, puede lograr un control escalonado
-   donde las solicitudes web se restringen primero durante alta carga, y las solicitudes API tambien
+   donde las solicitudes web se restringen primero durante alta carga, y las solicitudes API también
    se restringen cuando la carga aumenta aún más.
 
 Diferencia con el límite de tasa

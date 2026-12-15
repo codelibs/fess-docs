@@ -1,6 +1,6 @@
-==================================
+=========================================================
 Descripción General de los Conectores de Almacén de Datos
-==================================
+=========================================================
 
 Descripción General
 ===================
@@ -168,7 +168,7 @@ Elementos de configuración comunes a todos los conectores de almacén de datos:
 Configuración de Parámetros
 ---------------------------
 
-Los parámetros se especifican en formato ``key=value`` separados por saltos de linea:
+Los parámetros se especifican en formato ``key=value`` separados por saltos de línea:
 
 ::
 

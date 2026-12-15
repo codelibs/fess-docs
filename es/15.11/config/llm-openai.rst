@@ -116,7 +116,7 @@ Configuración recomendada (entorno de producción)
 
 ::
 
-    # Configuracion del proveedor LLM
+    # Configuración del proveedor LLM
     rag.llm.name=openai
 
 ``app/WEB-INF/conf/fess_config.properties``:
@@ -129,16 +129,16 @@ Configuración recomendada (entorno de producción)
     # Clave API de OpenAI
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-    # Configuracion del modelo (usar modelo de alto rendimiento)
+    # Configuración del modelo (usar modelo de alto rendimiento)
     rag.llm.openai.model=gpt-4o
 
     # Endpoint de API (normalmente no necesita cambios)
     rag.llm.openai.api.url=https://api.openai.com/v1
 
-    # Configuracion de timeout
+    # Configuración de timeout
     rag.llm.openai.timeout=120000
 
-    # Limite de solicitudes simultaneas
+    # Límite de solicitudes simultáneas
     rag.llm.openai.max.concurrent.requests=5
 
 Elementos de configuración
@@ -340,16 +340,16 @@ Ejemplo de configuración
 
 ::
 
-    # Configuracion de temperatura del prompt answer
+    # Configuración de temperatura del prompt answer
     rag.llm.openai.answer.temperature=0.7
 
-    # Numero maximo de tokens del prompt answer
+    # Número máximo de tokens del prompt answer
     rag.llm.openai.answer.max.tokens=2048
 
-    # Configuracion de temperatura del prompt summary (se configura bajo para resumen)
+    # Configuración de temperatura del prompt summary (se configura bajo para resumen)
     rag.llm.openai.summary.temperature=0.3
 
-    # Configuracion de temperatura del prompt intent (se configura bajo para determinacion de intencion)
+    # Configuración de temperatura del prompt intent (se configura bajo para determinación de intención)
     rag.llm.openai.intent.temperature=0.1
 
 Comportamiento de reintentos
@@ -598,7 +598,7 @@ En |Fess|, el número de solicitudes simultáneas a la API de OpenAI se puede co
 
 ::
 
-    # Configurar el numero maximo de solicitudes simultaneas
+    # Configurar el número máximo de solicitudes simultáneas
     rag.llm.openai.max.concurrent.requests=5
 
 Esta configuración permite prevenir solicitudes excesivas a la API de OpenAI y evitar errores de límite de tasa.

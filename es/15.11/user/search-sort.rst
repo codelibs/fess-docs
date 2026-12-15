@@ -1,6 +1,6 @@
-========================
+=========================
 Búsqueda con ordenamiento
-========================
+=========================
 
 Puede ordenar los resultados de búsqueda especificando campos como la fecha de búsqueda.
 

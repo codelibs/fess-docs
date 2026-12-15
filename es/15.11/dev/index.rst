@@ -1,6 +1,6 @@
-==================================
+=====================================
 Documentación de Desarrollo de |Fess|
-==================================
+=====================================
 
 Esta es la documentación para el desarrollo de extensiones de |Fess|.
 

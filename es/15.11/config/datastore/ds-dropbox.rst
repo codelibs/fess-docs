@@ -157,9 +157,9 @@ Campos disponibles:
    * - ``file.size``
      - Tamaño del archivo (bytes)
    * - ``file.client_modified``
-     - Fecha de ultima modificacion del lado del cliente
+     - Fecha de última modificación del lado del cliente
    * - ``file.server_modified``
-     - Fecha de ultima modificacion del lado del servidor
+     - Fecha de última modificación del lado del servidor
    * - ``file.roles``
      - Permisos de acceso del archivo
    * - ``file.id``
@@ -400,7 +400,7 @@ las expresiones regulares de los tipos MIME permitidos, separadas por comas.
 
 .. note::
    Los scripts del almacén de datos evalúan cada línea como una expresión independiente con el formato ``campo=expresion``.
-   Por ello, no es posible asignar múltiples campos en un bloque ``if`` de varias lineas.
+   Por ello, no es posible asignar múltiples campos en un bloque ``if`` de varias líneas.
    El filtrado por tipo MIME debe realizarse mediante el parámetro ``supported_mimetypes``, no con scripts.
 
 Parámetros (solo PDF y archivos Word):
@@ -491,7 +491,7 @@ Cuando Hay un Gran Número de Archivos
 **Solución**:
 
 1. Divida los almacenes de datos en múltiples (por unidad de carpeta, etc.)
-2. Distribuya la carga con configuración de programacion
+2. Distribuya la carga con configuración de programación
 3. En el plan Basic, tenga en cuenta los límites de tasa de API
 
 Permisos y Control de Acceso

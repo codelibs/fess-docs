@@ -603,12 +603,12 @@ Se pueden especificar varias direcciones separadas por comas. Se requiere un ser
 El ``Status`` del correo de notificación indica si el procesamiento del rastreo o el registro en el índice falló con una excepción. El hecho de que no se pudiera obtener una URL concreta no se refleja en ``Status`` (aunque fallen todas las URL, es ``ok``) y se registra en las URL de fallo. Verifique los fallos de obtención en [Información del sistema > URL de fallo] de la pantalla de administración.
 
 Slack Webhook URLs
-:::::::::::::::::
+::::::::::::::::::
 
 Especifica la URL del webhook para las notificaciones de Slack.
 
 Google Chat Webhook URLs
-:::::::::::::::::::::::
+::::::::::::::::::::::::
 
 Especifica la URL del webhook para las notificaciones de Google Chat.
 

@@ -172,7 +172,7 @@ Parámetros de conexión (opcionales)
      - Número de puerto del proxy HTTP
    * - ``refresh_token_interval``
      - ``3540``
-     - Intervalo de actualizacion del token (segundos). El valor predeterminado es 59 minutos.
+     - Intervalo de actualización del token (segundos). El valor predeterminado es 59 minutos.
 
 Configuración de script
 -----------------------
@@ -484,7 +484,7 @@ Verifique que los saltos de línea de la clave privada estén correctamente conv
     # Formato correcto
     private_key=-----BEGIN ENCRYPTED PRIVATE KEY-----\nMIIFDj...\n-----END ENCRYPTED PRIVATE KEY-----\n
 
-    # Formato incorrecto (contiene saltos de linea reales)
+    # Formato incorrecto (contiene saltos de línea reales)
     private_key=-----BEGIN ENCRYPTED PRIVATE KEY-----
     MIIFDj...
     -----END ENCRYPTED PRIVATE KEY-----

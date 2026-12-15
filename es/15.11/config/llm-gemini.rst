@@ -71,7 +71,7 @@ Para usar Gemini es necesario instalar el plugin.
 
 ::
 
-    # Ejemplo de colocacion del plugin
+    # Ejemplo de colocación del plugin
     cp fess-llm-gemini-15.11.0.jar /path/to/fess/app/WEB-INF/plugin/
 
 .. note::
@@ -140,13 +140,13 @@ Configuración recomendada (entorno de producción)
     # Clave API de Gemini
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
-    # Configuracion del modelo (usar modelo rapido)
+    # Configuración del modelo (usar modelo rápido)
     rag.llm.gemini.model=gemini-3-flash-preview
 
     # Endpoint de API (normalmente no necesita cambios)
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta
 
-    # Configuracion de timeout
+    # Configuración de timeout
     rag.llm.gemini.timeout=60000
 
 Elementos de configuración
@@ -334,19 +334,19 @@ Ejemplo de configuración
 
 ::
 
-    # Configuracion de temperatura de generacion de respuestas
+    # Configuración de temperatura de generación de respuestas
     rag.llm.gemini.answer.temperature=0.7
 
-    # Numero maximo de tokens de generacion de resumenes
+    # Número máximo de tokens de generación de resúmenes
     rag.llm.gemini.summary.max.tokens=2048
 
-    # Numero maximo de caracteres de contexto de generacion de respuestas
+    # Número máximo de caracteres de contexto de generación de respuestas
     rag.llm.gemini.answer.context.max.chars=16000
 
-    # Numero maximo de caracteres de contexto de generacion de resumenes
+    # Número máximo de caracteres de contexto de generación de resúmenes
     rag.llm.gemini.summary.context.max.chars=16000
 
-    # Numero maximo de caracteres de contexto de generacion de FAQ
+    # Número máximo de caracteres de contexto de generación de FAQ
     rag.llm.gemini.faq.context.max.chars=10000
 
 .. note::
@@ -363,10 +363,10 @@ El presupuesto de pensamiento se configura por tipo de prompt en ``fess_config.p
 
 ::
 
-    # Configuracion del presupuesto de pensamiento para generacion de respuestas
+    # Configuración del presupuesto de pensamiento para generación de respuestas
     rag.llm.gemini.answer.thinking.budget=1024
 
-    # Configuracion del presupuesto de pensamiento para generacion de resumenes
+    # Configuración del presupuesto de pensamiento para generación de resúmenes
     rag.llm.gemini.summary.thinking.budget=1024
 
 Mapeo según la generación del modelo
@@ -539,7 +539,7 @@ Aprovechando esta característica, puede incluir más resultados de búsqueda en
 
 ::
 
-    # Incluir mas documentos en el contexto (configurar en fess_config.properties)
+    # Incluir más documentos en el contexto (configurar en fess_config.properties)
     rag.llm.gemini.answer.context.max.chars=20000
 
 Estimación de costos
@@ -578,7 +578,7 @@ Configure la siguiente propiedad en ``fess_config.properties``.
 
 ::
 
-    # Numero maximo de solicitudes simultaneas (predeterminado: 5)
+    # Número máximo de solicitudes simultáneas (predeterminado: 5)
     rag.llm.gemini.max.concurrent.requests=5
 
 Esta configuración permite prevenir solicitudes excesivas a la API de Google AI y evitar errores de límite de tasa.
