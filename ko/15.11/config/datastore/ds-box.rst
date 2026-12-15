@@ -39,14 +39,14 @@ Box 커넥터는 Box.com의 클라우드 스토리지에서 파일을 가져와
 
 방법2: 관리 화면에서 설치
 
-1. 「시스템」→「플러그인」 열기
+1. "시스템"→"플러그인" 열기
 2. JAR 파일 업로드
 3. |Fess| 재시작
 
 설정 방법
 =========
 
-관리 화면에서 「크롤러」→「데이터 저장소」→「새로 만들기」에서 설정합니다.
+관리 화면에서 "크롤러"→"데이터 저장소"→"새로 만들기"에서 설정합니다.
 
 기본 설정
 ---------
@@ -301,35 +301,35 @@ JWT 인증 설정 절차
 
 https://app.box.com/developers/console 에 접속:
 
-1. 「Create New App」 클릭
-2. 「Custom App」 선택
-3. 인증 방법에서 「Server Authentication (with JWT)」 선택
+1. "Create New App" 클릭
+2. "Custom App" 선택
+3. 인증 방법에서 "Server Authentication (with JWT)" 선택
 4. 앱 이름 입력 후 생성
 
 2. 애플리케이션 설정
 ~~~~~~~~~~~~~~~~~~~~~
 
-「Configuration」 탭에서 설정:
+"Configuration" 탭에서 설정:
 
 **Application Scopes**:
 
-- 「Read all files and folders stored in Box」 체크
+- "Read all files and folders stored in Box" 체크
 
 **Advanced Features**:
 
-- 「Generate a Public/Private Keypair」 클릭
+- "Generate a Public/Private Keypair" 클릭
 - 생성된 JSON 파일 다운로드(중요!)
 
 **App Access Level**:
 
-- 「App + Enterprise Access」 선택
+- "App + Enterprise Access" 선택
 
 3. 엔터프라이즈에서 승인
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Box 관리 콘솔에서:
 
-1. 「Apps」→「Custom Apps」 열기
+1. "Apps"→"Custom Apps" 열기
 2. 생성한 앱 승인
 
 4. 인증 정보 가져오기
@@ -496,8 +496,8 @@ PDF 파일만 크롤링
 
 **확인 사항**:
 
-1. Application Scopes에서 「Read all files and folders」가 활성화되어 있는지 확인
-2. App Access Level이 「App + Enterprise Access」로 되어 있는지 확인
+1. Application Scopes에서 "Read all files and folders"가 활성화되어 있는지 확인
+2. App Access Level이 "App + Enterprise Access"로 되어 있는지 확인
 3. Box 스토리지에 실제로 파일이 존재하는지 확인
 4. 서비스 계정에 적절한 권한이 있는지 확인
 

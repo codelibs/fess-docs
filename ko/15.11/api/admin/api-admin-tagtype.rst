@@ -327,7 +327,7 @@ HTTP 상태 코드 등)에 대해서는 :doc:`api-admin-overview` 를 참조하�
 문서에 대한 반영
 ================
 
-이 API에 의한 태그의 생성·업데이트·삭제는 즉시 태그 정보에 저장됩니다. ``user.tag.enabled`` 가 ``true`` 인 동안에는 문서에 대한 변경(추가·삭제한 경로, 이름 변경, 삭제)이 큐에 들어가 1분마다 실행되는 「Log Aggregator」( ``log_aggregator`` ) 작업으로 반영됩니다. ``false`` 인 동안에는 큐에 들어가지 않으므로, 태그 기능을 활성화한 뒤 「Tag Updater」( ``tag_updater`` ) 작업을 실행하십시오. :doc:`../../admin/tagtype-guide` 를 참조하십시오.
+이 API에 의한 태그의 생성·업데이트·삭제는 즉시 태그 정보에 저장됩니다. ``user.tag.enabled`` 가 ``true`` 인 동안에는 문서에 대한 변경(추가·삭제한 경로, 이름 변경, 삭제)이 큐에 들어가 1분마다 실행되는 "Log Aggregator"( ``log_aggregator`` ) 작업으로 반영됩니다. ``false`` 인 동안에는 큐에 들어가지 않으므로, 태그 기능을 활성화한 뒤 "Tag Updater"( ``tag_updater`` ) 작업을 실행하십시오. :doc:`../../admin/tagtype-guide` 를 참조하십시오.
 
 사용 예
 =========

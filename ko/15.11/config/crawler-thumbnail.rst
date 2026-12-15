@@ -256,7 +256,7 @@ HTML의 썸네일 이미지는 HTML 내에서 지정된 이미지 또는 포함�
     thumbnail.system.monitor.interval=60
 
 .. note::
-   다음 속성은 ``fess_config.properties`` 가 아니라 관리 화면의 「일반 설정」 또는 ``system.properties`` 에서 설정합니다.
+   다음 속성은 ``fess_config.properties`` 가 아니라 관리 화면의 "일반 설정" 또는 ``system.properties`` 에서 설정합니다.
 
 ::
 
@@ -390,7 +390,7 @@ RPM/Deb 패키지로 설치하면 ``/usr/share/fess/bin/generate-thumbnail`` 에
 
 썸네일 작업을 비활성화하는 경우 다음과 같이 설정합니다.
 
-1. 관리 화면의 시스템 > 일반에서 「썸네일 표시」 체크를 해제하고 「갱신」 버튼을 클릭합니다.
+1. 관리 화면의 시스템 > 일반에서 "썸네일 표시" 체크를 해제하고 "갱신" 버튼을 클릭합니다.
 2. ``app/WEB-INF/classes/fess_config.properties`` 또는 ``/etc/fess/fess_config.properties`` 의 ``thumbnail.crawler.enabled`` 에 ``false`` 를 설정합니다(기본값은 ``true``).
 
 ::

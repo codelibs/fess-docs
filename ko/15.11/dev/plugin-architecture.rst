@@ -64,7 +64,7 @@
 
 데이터 스토어 플러그인의 구현 템플릿인
 `fess-ds-example <https://github.com/codelibs/fess-ds-example>`__ 를 예로 들면,
-플러그인은 「구현 클래스」와 「DI 등록 파일」로 구성됩니다:
+플러그인은 "구현 클래스"와 "DI 등록 파일"로 구성됩니다:
 
 ::
 

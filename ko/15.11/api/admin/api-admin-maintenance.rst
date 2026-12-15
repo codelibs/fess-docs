@@ -257,7 +257,7 @@ Maintenance API는 관리 화면의 :doc:`../../admin/maintenance-guide` 페이�
 진단 정보 다운로드
 ==================
 
-유지보수 페이지의 「로그 다운로드」와 같은 진단용 zip 파일을 가져옵니다. 포함되는 파일은 :doc:`../../admin/maintenance-guide` 를 참조하십시오.
+유지보수 페이지의 "로그 다운로드"와 같은 진단용 zip 파일을 가져옵니다. 포함되는 파일은 :doc:`../../admin/maintenance-guide` 를 참조하십시오.
 
 요청
 ----

@@ -10,7 +10,7 @@ SAML 인증을 사용하면 IdP(Identity Provider)에서 인증된 사용자 정
 
 .. note::
    SAML 인증 지원은 ``fess-sso-saml`` 플러그인에서 제공됩니다. 배포물에 포함되어 있지
-   않으므로 관리 화면의 「시스템 > 플러그인」 페이지 또는
+   않으므로 관리 화면의 "시스템 > 플러그인" 페이지 또는
    ``bin/fess-setup install plugin fess-sso-saml`` 로 설치하십시오.
    이 플러그인은 SAML 라이브러리 `saml4j <https://github.com/codelibs/saml4j>`__ 로 SAML 메시지를 처리합니다.
    설치하기 전에는 ``sso.type=saml`` 설정만으로는 ``/sso/`` 요청이 로그인 페이지로
@@ -30,7 +30,7 @@ SAML 인증에서는 |Fess| 가 SP(Service Provider)로 동작하여 외부 IdP�
 .. note::
    지원되는 것은 위와 같이 |Fess| 측(``/sso/``)에서 시작하는 SP-Initiated 로그인뿐입니다.
    |Fess| 는 전송한 AuthnRequest의 ID와 SAML 응답을 대조하여 검증하므로,
-   IdP 포털(Okta 대시보드나 Microsoft Entra ID의 「내 앱」 등)에 배치한 타일에서 시작하는
+   IdP 포털(Okta 대시보드나 Microsoft Entra ID의 "내 앱" 등)에 배치한 타일에서 시작하는
    IdP-Initiated(미요청·unsolicited) SSO는 대조할 AuthnRequest가 없어 거부됩니다.
    IdP 측에 타일을 배치하는 경우에는 링크 대상을 |Fess| 의 ``/sso/`` 로 지정하십시오.
 
@@ -78,7 +78,7 @@ SAML 인증을 활성화하려면 ``app/WEB-INF/conf/system.properties`` 에 다
     sso.type=saml
 
 .. note::
-   ``sso.type`` 및 기본적인 SAML 설정(IdP 정보, SP 정보, 사용자 속성 매핑)은 관리 화면의 「시스템 > 일반」 페이지에서도 설정·변경할 수 있습니다.
+   ``sso.type`` 및 기본적인 SAML 설정(IdP 정보, SP 정보, 사용자 속성 매핑)은 관리 화면의 "시스템 > 일반" 페이지에서도 설정·변경할 수 있습니다.
    관리 화면에서 변경한 설정은 ``system.properties`` 에 저장되며, 재시작 후에도 유지됩니다.
    단, 서명·암호화 등의 보안 설정이나 SP 인증서·비밀 키는 관리 화면에서 설정할 수 없으므로 ``system.properties`` 에 직접 기술하거나 아래에 설명하는 방법으로 지정하십시오.
 

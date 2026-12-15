@@ -124,7 +124,7 @@ JVM 시스템 프로퍼티
   ``rank.fusion.searchers`` 그 자체를 지정하십시오. 다른 설정에서 흔히 사용되는
   ``-Dfess.config.`` 나 ``-Dfess.system.`` 을 붙인 형식(``-Dfess.config.rank.fusion.searchers``
   등)은 인식되지 않습니다.
-- JVM 옵션 대신 관리 화면의 「시스템 > 일반」에 있는 「시스템 속성」 칸에
+- JVM 옵션 대신 관리 화면의 "시스템 > 일반"에 있는 "시스템 속성" 칸에
   ``rank.fusion.searchers=default,semantic_chunk`` 와 같이 한 줄로 기술할 수도 있습니다.
   다만 이 칸의 값은 같은 이름의 시스템 프로퍼티가 아직 설정되어 있지 않은 경우에만 적용됩니다.
   따라서 ``-D`` 로 이미 지정되어 있으면 JVM 옵션이 우선하며, 한 번 적용된 값을 변경하려면

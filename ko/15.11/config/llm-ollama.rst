@@ -176,7 +176,7 @@ Ollama 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
      - 사용할 모델명(Ollama에 다운로드된 모델)
      - ``gemma4:e4b``
    * - ``rag.llm.ollama.timeout``
-     - 응답(읽기) 타임아웃 시간(밀리초). 이 타임아웃에 도달한 요청은 재시도하지 않습니다(「재시도」 참조)
+     - 응답(읽기) 타임아웃 시간(밀리초). 이 타임아웃에 도달한 요청은 재시도하지 않습니다("재시도" 참조)
      - ``60000``
    * - ``rag.llm.ollama.availability.check.interval``
      - 가용성 체크 간격(초). ``0`` 이하의 값은 무시되고 기본값이 사용됩니다(이 설정으로는 가용성 체크를 비활성화할 수 없습니다)
@@ -194,7 +194,7 @@ Ollama 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
      - TCP 연결 타임아웃(밀리초). ``rag.llm.ollama.timeout`` 과는 별도로 지정 가능
      - ``5000``
    * - ``rag.llm.ollama.retry.max``
-     - Ollama로의 요청 1건당 최대 시도 횟수(첫 시도 포함. 「재시도」 참조)
+     - Ollama로의 요청 1건당 최대 시도 횟수(첫 시도 포함. "재시도" 참조)
      - ``3``
    * - ``rag.llm.ollama.retry.base.delay.ms``
      - 지수 백오프의 기준 지연 시간(밀리초)
@@ -263,7 +263,7 @@ Ollama로의 각 요청은 첫 시도를 포함하여 최대 ``rag.llm.ollama.re
 
 이 한도는 Ollama로의 요청마다 적용됩니다. AI 검색 모드에서 질문 한 번에 의도 판정이나 답변 생성 등을 위해 여러 요청이 전송되며, 각 요청에 시도 횟수와 타임아웃이 따로 적용됩니다.
 
-모델의 응답이 느린 경우(첫 요청에서 모델을 로드하는 중인 경우 등)에는 「권장 구성(프로덕션 환경)」과 같이 ``rag.llm.ollama.timeout`` 을 늘리십시오. 응답 타임아웃은 재시도되지 않으므로 ``rag.llm.ollama.retry.max`` 를 늘려도 효과가 없습니다.
+모델의 응답이 느린 경우(첫 요청에서 모델을 로드하는 중인 경우 등)에는 "권장 구성(프로덕션 환경)"과 같이 ``rag.llm.ollama.timeout`` 을 늘리십시오. 응답 타임아웃은 재시도되지 않으므로 ``rag.llm.ollama.retry.max`` 를 늘려도 효과가 없습니다.
 
 시맨틱 검색에서 사용하는 Ollama 임베딩 클라이언트( ``content_chunker.embedding.name=ollama`` )도 같은 방식으로 재시도합니다. 설정은 ``system.properties`` 의 ``content_chunker.embedding.ollama.timeout``, ``content_chunker.embedding.ollama.retry.max``, ``content_chunker.embedding.ollama.retry.base.delay.ms`` 이며, 기본값은 위와 같습니다( :doc:`search-semantic` 참조).
 
@@ -278,8 +278,8 @@ Ollama로의 각 요청은 첫 시도를 포함하여 최대 ``rag.llm.ollama.re
 - ``rag.llm.ollama.{promptType}.temperature`` - 생성 시의 temperature
 - ``rag.llm.ollama.{promptType}.max.tokens`` - 최대 토큰 수(Ollama API의 ``num_predict`` 에 매핑됩니다)
 - ``rag.llm.ollama.{promptType}.context.max.chars`` - 컨텍스트의 최대 문자 수
-- ``rag.llm.ollama.{promptType}.thinking.budget`` - 사고 버짓(불리언 형식의 사고 제어. 자세한 내용은 「사고 모델 지원」 참조)
-- ``rag.llm.ollama.{promptType}.thinking.level`` - 사고 레벨( ``high`` / ``medium`` / ``low`` 의 문자열 형식. 자세한 내용은 「사고 모델 지원」 참조)
+- ``rag.llm.ollama.{promptType}.thinking.budget`` - 사고 버짓(불리언 형식의 사고 제어. 자세한 내용은 "사고 모델 지원" 참조)
+- ``rag.llm.ollama.{promptType}.thinking.level`` - 사고 레벨( ``high`` / ``medium`` / ``low`` 의 문자열 형식. 자세한 내용은 "사고 모델 지원" 참조)
 - ``rag.llm.ollama.{promptType}.top.p`` - Top-P 샘플링 값
 - ``rag.llm.ollama.{promptType}.top.k`` - Top-K 샘플링 값
 - ``rag.llm.ollama.{promptType}.num.ctx`` - 컨텍스트 윈도우 크기
@@ -535,7 +535,7 @@ Docker 구성
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` 으로 시작 스크립트가 플러그인 JAR을 자동으로 가져와 ``app/WEB-INF/plugin/`` 에 배치합니다(버전은 사용 중인 |Fess| 에 맞게 조정하십시오)
 - ``-Dfess.config.rag.chat.enabled=true`` 로 AI 검색 모드를 활성화
 - ``-Dfess.config.rag.llm.ollama.api.url=...`` 로 Ollama 서버의 URL을 지정(Docker Compose 네트워크 내에서는 ``ollama01`` 등의 서비스 이름으로 해결)
-- LLM 프로바이더( ``rag.llm.name`` )의 기본값은 ``ollama`` 이므로, Ollama만 사용하는 경우 명시적인 지정은 불필요합니다. 다른 프로바이더에서 전환하는 경우 등에는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.system.rag.llm.name=ollama`` 를 추가하거나, 시작 후 관리 화면 「시스템 > 일반」의 AI 검색 섹션에서 설정하십시오
+- LLM 프로바이더( ``rag.llm.name`` )의 기본값은 ``ollama`` 이므로, Ollama만 사용하는 경우 명시적인 지정은 불필요합니다. 다른 프로바이더에서 전환하는 경우 등에는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.system.rag.llm.name=ollama`` 를 추가하거나, 시작 후 관리 화면 "시스템 > 일반"의 AI 검색 섹션에서 설정하십시오
 - ``deploy.resources.reservations.devices`` 블록은 GPU를 사용하기 위한 설정입니다. GPU를 사용하지 않는 경우(CPU만으로 실행하는 경우)는 이 블록을 삭제하십시오
 
 .. note::

@@ -11,7 +11,7 @@ OpenID Connect 인증을 사용하면 OIDC 프로바이더(OP)에서 인증된 �
 
 .. note::
    OpenID Connect 인증 지원은 ``fess-sso-oidc`` 플러그인에서 제공됩니다. 배포물에 포함되어
-   있지 않으므로 관리 화면의 「시스템 > 플러그인」 페이지 또는
+   있지 않으므로 관리 화면의 "시스템 > 플러그인" 페이지 또는
    ``bin/fess-setup install plugin fess-sso-oidc`` 로 설치하십시오. 플러그인 이름은
    ``fess-sso-oidc`` 이지만 ``sso.type`` 의 값은 그대로 ``oic`` 입니다.
    설치하기 전에는 ``sso.type=oic`` 설정만으로는 ``/sso/`` 요청이 로그인 페이지로
@@ -76,7 +76,7 @@ OpenID Connect 인증을 활성화하려면 ``app/WEB-INF/conf/system.properties
     sso.type=oic
 
 .. note::
-   ``sso.type`` 및 이후에 설명하는 ``oic.*`` 의 각 설정(``oic.issuer`` 와 ``oic.jwks.uri`` 제외)은 관리 화면의 「시스템 > 일반」 페이지에서도 설정·변경할 수 있습니다.
+   ``sso.type`` 및 이후에 설명하는 ``oic.*`` 의 각 설정(``oic.issuer`` 와 ``oic.jwks.uri`` 제외)은 관리 화면의 "시스템 > 일반" 페이지에서도 설정·변경할 수 있습니다.
    관리 화면에서 변경한 설정은 ``system.properties`` 에 저장되며, 재시작 후에도 유지됩니다.
    ``oic.issuer`` 와 ``oic.jwks.uri`` 는 관리 화면에 항목이 없습니다. ``system.properties`` 에 기술하거나 아래에 설명하는 방법으로 지정하십시오.
 
@@ -167,7 +167,7 @@ OP 측에서 등록한 클라이언트 정보를 설정합니다.
    운영 환경에서는 ``oic.base.url`` 에 HTTPS URL을 설정하십시오.
 
 .. warning::
-   생략이란 키 자체가 존재하지 않는 것을 말합니다. 관리 화면의 「시스템 > 일반」 페이지에서 ``oic.redirect.url`` 을 비워 둔 채 저장하면 키가 삭제되므로 ``{oic.base.url}/sso/`` 가 사용됩니다.
+   생략이란 키 자체가 존재하지 않는 것을 말합니다. 관리 화면의 "시스템 > 일반" 페이지에서 ``oic.redirect.url`` 을 비워 둔 채 저장하면 키가 삭제되므로 ``{oic.base.url}/sso/`` 가 사용됩니다.
    반면 ``system.properties`` 에 ``oic.redirect.url=`` (값만 비어 있음)이라고 직접 적은 경우에는 생략이 아니라 빈 값으로 취급되어, 인가 요청에 값이 없는 ``redirect_uri`` 가 붙습니다.
    이는 OP에 등록한 리다이렉트 URI와 일치하지 않으므로 OP가 거부하여 로그인할 수 없습니다.
    값을 지정하거나 해당 줄을 삭제하십시오.

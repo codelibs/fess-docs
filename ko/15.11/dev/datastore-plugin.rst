@@ -81,7 +81,7 @@ CSV·JSON·데이터베이스·Git·각종 클라우드 서비스 등, 공개되
 ``<postConstruct name="register">`` 에 따라 컴포넌트 생성 후 ``AbstractDataStore``
 가 가진 ``register()`` 메서드가 자동으로 호출되어 ``DataStoreFactory`` 에 자신이 등록됩니다.
 이때 등록되는 이름이 ``getName()`` 의 반환값(위 예에서는 ``ExampleDataStore``)이며,
-관리 화면의 데이터 스토어 설정에서 선택하는 「핸들러 이름」이 됩니다.
+관리 화면의 데이터 스토어 설정에서 선택하는 "핸들러 이름"이 됩니다.
 
 AbstractDataStore
 =================
@@ -141,10 +141,10 @@ storeData의 파라미터
      - 생성한 문서를 인덱스에 등록하는 콜백
    * - ``paramMap``
      - ``DataStoreParams``
-     - 관리 화면 「파라미터」란의 설정값. ``getAsString(key)`` / ``getAsString(key, default)`` / ``get(key)`` / ``asMap()`` / ``containsKey(key)`` 로 접근한다
+     - 관리 화면 "파라미터"란의 설정값. ``getAsString(key)`` / ``getAsString(key, default)`` / ``get(key)`` / ``asMap()`` / ``containsKey(key)`` 로 접근한다
    * - ``scriptMap``
      - ``Map<String, String>``
-     - 관리 화면 「스크립트」란의 설정. 키가 인덱스 필드 이름, 값이 평가 대상 스크립트 템플릿
+     - 관리 화면 "스크립트"란의 설정. 키가 인덱스 필드 이름, 값이 평가 대상 스크립트 템플릿
    * - ``defaultDataMap``
      - ``Map<String, Object>``
      - 각 문서의 기본 필드 값(설정 ID·boost·role·mimetype·가상 호스트 등). 프레임워크가 준비한다
@@ -165,7 +165,7 @@ storeData의 파라미터
    (스크립트는 이 ``resultMap`` 에 대해 평가된다).
 #. ``scriptMap`` 의 각 엔트리를 ``convertValue(scriptType, template, resultMap)`` 로 평가하여
    결과를 ``dataMap`` 에 저장한다. 매핑을 코드 안에 하드코딩하는 것이 아니라
-   관리자가 「스크립트」란에서 정의한다는 점이 중요합니다.
+   관리자가 "스크립트"란에서 정의한다는 점이 중요합니다.
 #. ``callback.store(paramMap, dataMap)`` 을 호출하여 문서로 인덱스에 등록한다.
 
 구현 예
@@ -472,7 +472,7 @@ pom.xml
 
 생성한 JAR 를 |Fess| 에 설치하고 |Fess| 를 재시작합니다. 설치 절차의 자세한 내용은
 :doc:`../admin/plugin-guide` 을 참조하십시오. 설치 후 관리 화면의
-「크롤러 > 데이터 저장소」에서 새 설정을 만들고, 「핸들러 이름」에 ``getName()`` 이 반환하는 이름
+"크롤러 > 데이터 저장소"에서 새 설정을 만들고, "핸들러 이름"에 ``getName()`` 이 반환하는 이름
 (이 예에서는 ``ExampleDataStore``)을 지정합니다.
 
 설정 예
@@ -483,7 +483,7 @@ pom.xml
 파라미터
 ------------
 
-「파라미터」란에는 커넥터가 ``paramMap`` 에서 읽어들이는 키와 값을 기술합니다.
+"파라미터"란에는 커넥터가 ``paramMap`` 에서 읽어들이는 키와 값을 기술합니다.
 
 ::
 
@@ -493,7 +493,7 @@ pom.xml
 스크립트
 ----------
 
-「스크립트」란에는 ``좌변=우변`` 형식으로 매핑을 기술합니다. 좌변이 인덱스
+"스크립트"란에는 ``좌변=우변`` 형식으로 매핑을 기술합니다. 좌변이 인덱스
 필드 이름, 우변이 소스 레코드의 필드를 참조하는 스크립트(새로 만드는 설정에서는
 JavaScript. 스크립트 타입이 기록되어 있지 않은 설정은 Groovy로 취급됩니다)입니다.
 아래는 소스 레코드가 ``url`` / ``title`` / ``content`` / ``updated_at`` /

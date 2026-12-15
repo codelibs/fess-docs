@@ -11,7 +11,7 @@ Java 가상 머신(JVM) 위에서 동작하며, Java와의 높은 호환성을 �
 
 .. important::
    |Fess| 15.9부터 Groovy는 ``fess-script-groovy`` 플러그인으로 제공되며,
-   **플러그인은 배포물에 동봉되지 않습니다**. 관리 화면의 「시스템 > 플러그인」
+   **플러그인은 배포물에 동봉되지 않습니다**. 관리 화면의 "시스템 > 플러그인"
    페이지에서 설치하거나 ``bin/fess-setup install plugin fess-script-groovy`` 를
    실행하십시오. 수동으로 설치할 경우, 해당하는 JAR 파일(예:
    ``fess-script-groovy-15.11.0.jar`` )을 ``app/WEB-INF/plugin/``\ 에 배치하고

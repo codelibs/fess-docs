@@ -180,7 +180,7 @@ WebConfig API는 |Fess| 의 웹 크롤링 설정을 관리하기 위한 API입�
 
    응답에는 등록 및 업데이트 시 자동으로 설정되는 ``created_by``, ``created_time``,
    ``updated_by``, ``updated_time``, ``version_no`` 가 포함됩니다.
-   ``version_no`` 는 업데이트 시 필요합니다 (아래의 「웹 크롤링 설정 업데이트」를 참조).
+   ``version_no`` 는 업데이트 시 필요합니다 (아래의 "웹 크롤링 설정 업데이트"를 참조).
 
 웹 크롤링 설정 생성
 ====================

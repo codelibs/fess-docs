@@ -14,7 +14,7 @@ OGNL 스크립트는 ``title + " - " + siteName`` 이나 ``content.length() > 0`
 문이나 반복이 필요한 스크립트에는 :doc:`scripting-javascript` 또는 :doc:`scripting-groovy`\ 를 사용하십시오.
 
 .. important::
-   플러그인은 **배포물에 동봉되지 않습니다**. 관리 화면의 「시스템 > 플러그인」
+   플러그인은 **배포물에 동봉되지 않습니다**. 관리 화면의 "시스템 > 플러그인"
    페이지에서 설치하거나 ``bin/fess-setup install plugin fess-script-ognl`` 을
    실행하십시오. 수동으로 설치할 경우, JAR 파일(예: ``fess-script-ognl-15.11.0.jar`` )을
    ``app/WEB-INF/plugin/``\ 에 배치하고 |Fess|\ 를 재시작합니다.

@@ -218,7 +218,7 @@ Content-Type 은 ``application/x-ndjson; charset=UTF-8`` 입니다.
 
 .. note::
    클라이언트 측에서는 마지막 행에 ``error`` 키가 포함되어 있는지 확인함으로써
-   「스트림이 정상적으로 완료되었는지」 아니면 「서버 측에서 중간에 오류가 발생했는지」를
+   "스트림이 정상적으로 완료되었는지" 아니면 "서버 측에서 중간에 오류가 발생했는지"를
    판별할 수 있습니다. 또한 오류 종단 행의 기록 자체가 실패한 경우에는 종단 행이 출력되지 않고
    스트림이 중간에 종료되므로 예기치 않은 연결 끊김도 오류로 처리하십시오.
 
@@ -259,7 +259,7 @@ Content-Type 은 ``application/x-ndjson; charset=UTF-8`` 입니다.
 .. note::
    ``content`` (전문)은 기본적으로 포함되지 않습니다.
    ``query.additional.scroll.response.fields`` 와 ``query.additional.api.response.fields`` 양쪽에
-   추가하면 출력됩니다(「응답 필드 설정」 참조).
+   추가하면 출력됩니다("응답 필드 설정" 참조).
 
 데이터 처리 예
 ==============
