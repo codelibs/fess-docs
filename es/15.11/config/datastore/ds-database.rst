@@ -192,7 +192,7 @@ Mapee los nombres de columnas SQL a campos del índice:
 
 Campos disponibles:
 
-- ``<nombre_columna>`` - Columnas de resultado de la consulta SQL (se accede directamente por el nombre de la etiqueta de columna; no se usa prefijo como ``data.``)
+- ``<column_name>`` - Columnas de resultado de la consulta SQL (se accede directamente por el nombre de la etiqueta de columna; no se usa prefijo como ``data.``)
 - ``crawlingConfig`` - la configuración del almacén de datos
 - ``crawlingContext`` - el contexto del rastreo; ``crawlingContext.doc`` contiene el documento que se está construyendo
 

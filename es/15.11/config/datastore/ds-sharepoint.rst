@@ -444,7 +444,7 @@ Cualquier configuración fuera de esto no es compatible.
     auth.kerberos.debug={true o false. Salida de depuración de Krb5LoginModule. El valor predeterminado es false.}
 
 - ``krb5.conf`` **se configura en** ``jvm.crawler.options``, como
-  ``-Djava.security.krb5.conf=/ruta/a/krb5.conf``. El rastreo de almacenes de datos se ejecuta en el
+  ``-Djava.security.krb5.conf=/path/to/krb5.conf``. El rastreo de almacenes de datos se ejecuta en el
   **proceso hijo** del rastreador, por lo que configurar esto en cualquier lugar que solo afecte a
   la aplicación web no tiene ningún efecto, y reiniciar la aplicación web no recoge el cambio: hay
   que volver a ejecutar el trabajo de rastreo. ``auth.kerberos.krb5_conf`` es una comodidad para

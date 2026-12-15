@@ -82,7 +82,7 @@ etiquetas de usuario de la siguiente manera.
 - ``facet.field=tag`` devuelve en ``facet_field`` una faceta de las etiquetas que quien llama puede
   ver. Además de ``value`` y ``count``, cada grupo tiene ``label`` (el nombre de la etiqueta),
   ``owner``, ``mine`` y ``shared``.
-- ``fields.tag=<valor>`` acota los resultados a los documentos con una etiqueta. Indique tal cual el
+- ``fields.tag=<value>`` acota los resultados a los documentos con una etiqueta. Indique tal cual el
   ``value`` de ``tags`` de un resultado o de un grupo de la faceta.
 
 Una condición sobre etiquetas (``fields.tag``, ``tag:``, ``ex_q``, ``facet.query``) solo coincide

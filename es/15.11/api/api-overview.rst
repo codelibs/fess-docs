@@ -189,7 +189,7 @@ Cuando un usuario local inicia sesión con una contraseña incluida en ``passwor
 
 - ``/auth/password``
 - ``/auth/me``, ``/auth/login``, ``/auth/logout``
-- El inicio de sesión con passkey (``/auth/passkey/login/options``, ``/auth/passkey/login/verify``)
+- El inicio de sesión con llave de acceso (``/auth/passkey/login/options``, ``/auth/passkey/login/verify``)
 - ``/ui/config``, ``/health``
 
 Cambiar la contraseña con ``POST /auth/password`` levanta la restricción. Un cambio correcto invalida la sesión, por lo que debe volver a iniciar sesión con la contraseña nueva. Los usuarios de LDAP y SSO no se ven afectados (un usuario de LDAP que llama a ``POST /auth/login`` con una contraseña de la lista solo recibe ``password_change_required`` en la respuesta). Un ``password.invalid.admin.passwords`` vacío desactiva la comprobación.

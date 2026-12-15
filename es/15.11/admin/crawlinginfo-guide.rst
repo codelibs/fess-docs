@@ -14,13 +14,12 @@ Lista
 =====
 
 Cada vez que se ejecuta un rastreo, se registra como información de rastreo.
-En la lista puede verificar el nombre de sesión del rastreo ejecutado y la hora de ejecución.
+En la lista puede verificar el ID de sesión y la hora de creación de cada rastreo ejecutado.
 Si desea verificar los detalles de la información de rastreo, haga clic en la información de rastreo objetivo.
+Para acotar la lista, escriba un ID de sesión en el formulario de búsqueda y haga clic en el botón Buscar (el botón Restablecer lo borra).
+Haga clic en el botón Eliminar todo situado debajo de la lista para eliminar toda la información de rastreo. Aparecerá un cuadro de diálogo de confirmación.
 
 |image0|
-
-La lista muestra el ID de sesión y la hora de creación de cada información de rastreo. Para acotar la lista, escriba un ID de sesión en el formulario de búsqueda y haga clic en el botón Buscar (el botón Restablecer lo borra).
-Haga clic en el botón Eliminar todo situado debajo de la lista para eliminar toda la información de rastreo. Aparecerá un cuadro de diálogo de confirmación.
 
 Rastreos en ejecución
 =====================
@@ -41,7 +40,7 @@ Notas:
 Detalles
 ========
 
-Al hacer clic en el ID de sesión de la información de rastreo en la lista, se muestran los detalles de la información de rastreo objetivo.
+Al hacer clic en la fila de la información de rastreo en la lista, se muestran los detalles de la información de rastreo objetivo.
 
 |image1|
 

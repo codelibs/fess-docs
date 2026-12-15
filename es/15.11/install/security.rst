@@ -35,6 +35,8 @@ Asegúrese de cambiar la contraseña de administrador predeterminada (``admin`` 
 
    Cuando un usuario local inicia sesión con una contraseña incluida en ``password.invalid.admin.passwords`` (``admin`` de forma predeterminada), la sesión solo puede cambiar la contraseña hasta que se cambie. La pantalla de administración y las demás páginas se redirigen a la pantalla de cambio de contraseña, y ``/api/v2`` responde ``403 password_change_required`` (consulte :ref:`api-password-change-required`). Las API web que proporcionan los plugins (como ``/api/v1``, ``/json``, ``/suggest`` y ``/mcp``) también responden a una sesión así con ``403 password_change_required``. Las solicitudes sin sesión, como las llamadas a la API de administración y otras que solo usan un token de acceso, no se ven afectadas. Los usuarios de LDAP y SSO no se ven afectados. Un ``password.invalid.admin.passwords`` vacío desactiva la comprobación. Si un script usa una sesión iniciada con la contraseña inicial, cambie antes la contraseña. En una instalación nueva, también puede definir otra contraseña inicial con ``bin/fess-setup init`` o ``index.user.initial_password`` antes del primer inicio.
 
+**Política de contraseñas recomendada:**
+
 |Fess| ofrece una función integrada que aplica los requisitos de longitud mínima/máxima y de tipos de caracteres de la contraseña. Configure las siguientes propiedades en ``fess_config.properties`` (los valores predeterminados se indican entre paréntesis):
 
 - ``password.min.length`` (valor predeterminado: ``8``): Longitud mínima. Se recomienda 12 o más.

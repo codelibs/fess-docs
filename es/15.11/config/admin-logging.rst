@@ -170,12 +170,12 @@ Ejemplos de Configuración Básica
 
 **Nivel de registro predeterminado:**
 
+En el ``log4j2.xml`` predeterminado, el nivel de registro se especifica mediante la variable ``${log.level}``.
+Esta variable se resuelve al inicio con el valor de ``-Dfess.log.level`` (``FESS_LOG_LEVEL``, por defecto ``warn``).
+
 ::
 
     <Logger name="org.codelibs" level="${log.level}"/>
-
-En el ``log4j2.xml`` predeterminado, el nivel de registro se especifica mediante la variable ``${log.level}``.
-Esta variable se resuelve al inicio con el valor de ``-Dfess.log.level`` (``FESS_LOG_LEVEL``, por defecto ``warn``).
 
 También puede especificar un nivel directamente en lugar de usar la variable.
 

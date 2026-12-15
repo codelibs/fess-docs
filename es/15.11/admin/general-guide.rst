@@ -56,7 +56,7 @@ Propiedad del sistema
 :::::::::::::::::::::::
 
 Configura las propiedades del sistema de |Fess|.
-Especifique en formato ``clave=valor``, una por línea.
+Especifique en formato ``key=value``, una por línea.
 
 ID de medición de Google Analytics 4
 ::::::::::::::::::::::::::::::::::::

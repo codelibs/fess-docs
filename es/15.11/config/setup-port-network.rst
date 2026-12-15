@@ -103,10 +103,10 @@ En Windows, edite ``-Dfess.context.path`` directamente en ``bin\fess.in.bat``.
 
     set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.context.path=/search
 
+Con esta configuración, podrá acceder mediante ``http://localhost:8080/search/``.
+
 .. warning::
    La variable de entorno ``FESS_CONTEXT_PATH`` solo está disponible en Linux. En Windows, edite ``bin\fess.in.bat`` directamente.
-
-Con esta configuración, podrá acceder mediante ``http://localhost:8080/search/``.
 
 .. warning::
    Si cambia la ruta de contexto, también debe configurar apropiadamente las rutas de los archivos estáticos.
