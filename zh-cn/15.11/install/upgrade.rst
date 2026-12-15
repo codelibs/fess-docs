@@ -997,9 +997,9 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 - 用双引号括起该词（``"ABCD"``）。用双引号括起来的单个词会被当作短语，只匹配该词（参见上文「其他行为变更」）。
 - 若要在所有搜索中取消隐式模糊匹配条件，请在 ``fess_config.properties`` 中设置 ``query.boost.fuzzy.min.length=-1`` 并重启 |Fess|。
 
-如果希望含有数字的检索词也附加隐式模糊匹配条件（标识符将再次匹配拼写相近的标识符），请将 ``query.boost.fuzzy.digit.enabled`` 设置为 ``true``（默认值 ``false``）。此时上述避免方法也同样适用于这类标识符。
+如果希望含有数字的检索词也附加隐式模糊匹配条件（标识符将再次匹配拼写相近的标识符），请将 ``query.boost.fuzzy.digit.enabled`` 设置为 ``true``\ （默认值 ``false``）。此时上述避免方法也同样适用于这类标识符。
 
-对于包含汉字、平假名、片假名或谚文的文本，默认不附加隐式模糊匹配条件：内置的 ``standard_analyzer`` 会把这类文本切分为两个字符的词元，而 ``AUTO`` 模糊度对此不允许任何编辑。15.9 的条件也无法匹配这类文本中的拼写错误，因此搜索结果通常不会改变。如果 ``title`` 和 ``content`` 使用的分析器不会生成这类词元（例如形态素分析器），可将 ``query.boost.fuzzy.cjk.enabled`` 设置为 ``true``（默认值 ``false``），使条件也应用于这类文本。
+对于包含汉字、平假名、片假名或谚文的文本，默认不附加隐式模糊匹配条件：内置的 ``standard_analyzer`` 会把这类文本切分为两个字符的词元，而 ``AUTO`` 模糊度对此不允许任何编辑。15.9 的条件也无法匹配这类文本中的拼写错误，因此搜索结果通常不会改变。如果 ``title`` 和 ``content`` 使用的分析器不会生成这类词元（例如形态素分析器），可将 ``query.boost.fuzzy.cjk.enabled`` 设置为 ``true``\ （默认值 ``false``），使条件也应用于这类文本。
 
 .. _upgrade-1510-tika:
 
@@ -1046,7 +1046,7 @@ Tika 4 新增的元数据与其他元数据一样处理，只要名称不匹配 
 
 - Tesseract 文件中的 ``timeoutSeconds`` 变为 ``timeoutMillis``。|Fess| 会将 ``timeoutSeconds`` 转换为 ``timeoutMillis``\ （数值乘以 1000），但今后请在 ``timeoutMillis`` 中以毫秒为单位编写。``crawler.document.ocr.timeout`` 仍以秒为单位。
 - PDF 文件中的 ``ocrStrategy``、``ocrDPI``、``ocrImageType``、``ocrImageFormatName``、``ocrImageQuality``、``ocrRenderingStrategy``、``accessChecker`` 和 ``renderer`` 等属性已从 Tika 4 的 ``PDFParserConfig`` 中删除。|Fess| 会忽略这些属性，并在 ``fess-crawler.log`` 中输出警告。此时 PDF 的 OCR 遵循 Tika 4 的默认行为（自动）：在 ``tesseract`` 可用且 |Fess| 中启用了 OCR 时，对文字很少的页面执行 OCR。
-- ``tesseract`` 的位置不能再在 ``tika.xml`` 中设置，Tesseract 文件中的 ``tesseractPath``、``tessdataPath`` 和 ``imageMagickPath`` 也不起作用。``tesseract``（以及使用时的 ImageMagick）必须能在爬虫进程的 ``PATH`` 中找到。
+- ``tesseract`` 的位置不能再在 ``tika.xml`` 中设置，Tesseract 文件中的 ``tesseractPath``、``tessdataPath`` 和 ``imageMagickPath`` 也不起作用。``tesseract``\ （以及使用时的 ImageMagick）必须能在爬虫进程的 ``PATH`` 中找到。
 
 字符编码检测
 ------------
@@ -1075,7 +1075,7 @@ Tika 4 为文本文件报告的字符编码名称可能与 15.9 不同。例如�
 如果在爬取配置或类似设置的权限字段中，在 ``(deny)`` 后面加空格书写，例如 ``(deny) {user}name``，15.9 不会将其保存为拒绝，而是原样保存带空格的文本。随后在管理界面打开该配置并保存，它会变成允许（``{user}name``）。
 15.11 不会转换这样的条目。管理界面和管理 API 会拒绝在 ``(deny)`` 或 ``(allow)`` 后面有空格、或在 ``{user}``、``{group}``、``{role}`` 前面有空格的权限条目，并在权限字段上显示错误。请不加空格，写成 ``(deny){user}name`` 或 ``(allow){user}name``。不含 ``{user}``、``{group}`` 或 ``{role}`` 的 ``(deny)`` 行不会被保存。
 
-在 15.9 或更早版本中保存的设置不会自动修复，管理界面会按保存时的原样显示该条目，开头带有空格。不做修改直接保存，会因上述错误被拒绝。请检查每个使用 ``(deny)`` 的爬取配置的权限字段，将每一条这样的行按 ``(deny){user}name``（或 ``(allow){user}name``）的形式重新输入并保存，然后重新爬取。
+在 15.9 或更早版本中保存的设置不会自动修复，管理界面会按保存时的原样显示该条目，开头带有空格。不做修改直接保存，会因上述错误被拒绝。请检查每个使用 ``(deny)`` 的爬取配置的权限字段，将每一条这样的行按 ``(deny){user}name``\ （或 ``(allow){user}name``）的形式重新输入并保存，然后重新爬取。
 
 audit.log 中的控制字符
 ----------------------

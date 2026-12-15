@@ -58,7 +58,7 @@
 变量的设置位置取决于 |Fess| 的启动方式：
 
 - Docker：通过 ``compose.yaml`` 中的 ``environment:`` 或 ``docker run -e`` 传递。能够使用 Docker 套接字的人可以通过 ``docker inspect`` 看到该值。
-- RPM / DEB 软件包（systemd）：``/etc/sysconfig/fess``（DEB 为 ``/etc/default/fess``）会作为 systemd 的 ``EnvironmentFile`` 读取，因此请添加不带 ``export`` 的 ``FESS_CONFIG_<KEY>=value`` 行。SysV init 脚本只会向 |Fess| 传递固定列表中的变量，因此请在其中写成 ``export FESS_CONFIG_<KEY>=value``。请将该文件设置为仅 ``root`` 可读。
+- RPM / DEB 软件包（systemd）：``/etc/sysconfig/fess``\ （DEB 为 ``/etc/default/fess``）会作为 systemd 的 ``EnvironmentFile`` 读取，因此请添加不带 ``export`` 的 ``FESS_CONFIG_<KEY>=value`` 行。SysV init 脚本只会向 |Fess| 传递固定列表中的变量，因此请在其中写成 ``export FESS_CONFIG_<KEY>=value``。请将该文件设置为仅 ``root`` 可读。
 
 默认脚本
 --------------------

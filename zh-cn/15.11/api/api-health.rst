@@ -39,7 +39,7 @@ HTTP 方法            GET
 .. list-table:: engine 字段
 
    * - ``status``
-     - 集群状态。为大写的 ``GREEN`` / ``YELLOW`` / ``RED`` 之一。即使集群为 ``GREEN``，只要 |Fess| 的某个索引带有写入阻止，也为 ``YELLOW``（见上文）。无法连接搜索引擎时为 ``UNAVAILABLE``\ 。
+     - 集群状态。为大写的 ``GREEN`` / ``YELLOW`` / ``RED`` 之一。即使集群为 ``GREEN``，只要 |Fess| 的某个索引带有写入阻止，也为 ``YELLOW``\ （见上文）。无法连接搜索引擎时为 ``UNAVAILABLE``\ 。
    * - ``ping_status``
      - ping 的状态码（int）。集群为 ``RED`` 或无法连接搜索引擎时值为 ``1``\ ，其他情况（\ ``GREEN`` / ``YELLOW``\ ）值为 ``0``\ 。
 

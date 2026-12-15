@@ -58,11 +58,11 @@
 
 **密码更改后的会话：**
 
-本地用户的密码被更改后（无论是用户本人更改，还是管理员在用户管理界面或通过 Admin API 更改），该用户的其他登录会话会在下一次检查时结束（见下）。每个登录会话最多每隔 ``fess_config.properties`` 中的 ``password.changed.check.interval``（默认值：``60`` 秒；``0`` 或更小时每次请求都确认）从用户索引读取一次最近的密码更改时间，因此其他会话在任何节点上都会在该秒数内结束。通过 LDAP 或 SSO 认证的用户不受影响，因为其密码在 |Fess| 之外管理。
+本地用户的密码被更改后（无论是用户本人更改，还是管理员在用户管理界面或通过 Admin API 更改），该用户的其他登录会话会在下一次检查时结束（见下）。每个登录会话最多每隔 ``fess_config.properties`` 中的 ``password.changed.check.interval``\ （默认值：``60`` 秒；``0`` 或更小时每次请求都确认）从用户索引读取一次最近的密码更改时间，因此其他会话在任何节点上都会在该秒数内结束。通过 LDAP 或 SSO 认证的用户不受影响，因为其密码在 |Fess| 之外管理。
 
 **角色或组更改后的会话：**
 
-在会话建立之后，如果本地用户的角色或组被更改，该用户的登录会话会结束。这包括编辑用户（在用户管理界面或通过 Admin API），也包括删除该用户所属的角色或组。检查间隔与更改密码时相同，均为 ``password.changed.check.interval``（默认值：``60`` 秒）。与更改密码不同，执行更改操作的会话也不例外：例如，管理员更改自己的角色时，该管理员的会话同样会结束，需要重新登录。结束的会话会在审计日志中记录为 ``SESSION_END``，``reason`` 为 ``permissions_changed``。通过 LDAP 或 SSO 认证的用户不受影响，因为其角色和组在每次登录时从身份提供方获取。
+在会话建立之后，如果本地用户的角色或组被更改，该用户的登录会话会结束。这包括编辑用户（在用户管理界面或通过 Admin API），也包括删除该用户所属的角色或组。检查间隔与更改密码时相同，均为 ``password.changed.check.interval``\ （默认值：``60`` 秒）。与更改密码不同，执行更改操作的会话也不例外：例如，管理员更改自己的角色时，该管理员的会话同样会结束，需要重新登录。结束的会话会在审计日志中记录为 ``SESSION_END``，``reason`` 为 ``permissions_changed``。通过 LDAP 或 SSO 认证的用户不受影响，因为其角色和组在每次登录时从身份提供方获取。
 
 更改加密密钥
 ------------
@@ -73,7 +73,7 @@
 
     $ bin/fess-setup init
 
-RPM / DEB 包请运行 ``/usr/share/fess/bin/fess-setup init``。命令会生成随机密钥，也可以用 ``--cipher-key`` 指定（参见 :doc:`fess-setup`）。如需手动设置，请编辑 ``fess_config.properties`` 中的 ``app.cipher.key``（ZIP 包为 ``app/WEB-INF/classes/fess_config.properties``，RPM / DEB 包为 ``/etc/fess/fess_config.properties``）。在默认的 ``app.cipher.algorithm``（``aes``）下，密钥必须是 16、24 或 32 个字符。
+RPM / DEB 包请运行 ``/usr/share/fess/bin/fess-setup init``。命令会生成随机密钥，也可以用 ``--cipher-key`` 指定（参见 :doc:`fess-setup`）。如需手动设置，请编辑 ``fess_config.properties`` 中的 ``app.cipher.key``\ （ZIP 包为 ``app/WEB-INF/classes/fess_config.properties``，RPM / DEB 包为 ``/etc/fess/fess_config.properties``）。在默认的 ``app.cipher.algorithm``\ （``aes``）下，密钥必须是 16、24 或 32 个字符。
 
 .. warning::
 
@@ -340,7 +340,7 @@ Nginx 访问限制示例::
 安全头配置
 ------------------------
 
-|Fess| 默认会为 HTML 响应添加 ``X-Frame-Options: SAMEORIGIN``（``fess_config.properties`` 中的 ``response.headers``），因此无需在代理中重复添加。
+|Fess| 默认会为 HTML 响应添加 ``X-Frame-Options: SAMEORIGIN``\ （``fess_config.properties`` 中的 ``response.headers``），因此无需在代理中重复添加。
 
 根据需要，在 Nginx 或 Apache 中配置安全头::
 
