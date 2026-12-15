@@ -58,6 +58,19 @@ Propiedades del sistema
 Configura las propiedades del sistema de |Fess|.
 Especifique en formato ``clave=valor``, una por línea.
 
+ID de medición de Google Analytics 4
+::::::::::::::::::::::::::::::::::::
+
+Especifique el ID de medición de Google Analytics 4 (``G-XXXXXXXXXX``).
+Mientras haya un ID configurado, las páginas de búsqueda cargan la etiqueta de Google y envían a Google los términos de búsqueda y los ID de los documentos pulsados.
+Deje vacíos tanto este campo como el ID de contenedor de Google Tag Manager para no enviar nada.
+
+ID de contenedor de Google Tag Manager
+::::::::::::::::::::::::::::::::::::::
+
+Especifique el ID de contenedor de Google Tag Manager (``GTM-XXXXXXX``).
+Se aplica lo mismo que para el ID de medición de Google Analytics 4: mientras haya un ID configurado, las páginas de búsqueda cargan la etiqueta de Google.
+
 Valor de etiqueta por defecto
 :::::::::::::::::::::::::::::
 
@@ -173,7 +186,7 @@ Las URL de fallo que excedan el umbral se excluyen del rastreo, pero los nombres
 Umbral de recuento de fallos
 ::::::::::::::::::::::::::::
 
-Si un documento objeto de rastreo se registra en las URL de fallo más veces que el número especificado aquí, se excluirá del próximo rastreo.
+Si un documento objeto de rastreo se registra en las URL de fallo al menos tantas veces como el número especificado aquí, se excluirá del próximo rastreo.
 
 Registro
 --------
@@ -599,6 +612,7 @@ Correo de notificación
 
 Especifique las direcciones de correo electrónico que recibirán notificaciones al completarse el rastreo.
 Se pueden especificar varias direcciones separadas por comas. Se requiere un servidor de correo para su uso.
+Haga clic en el botón Enviar correo de prueba situado junto al campo para enviar un correo de prueba a las direcciones especificadas. Las direcciones también se guardan al enviar el correo de prueba.
 
 El ``Status`` del correo de notificación indica si el procesamiento del rastreo o el registro en el índice falló con una excepción. El hecho de que no se pudiera obtener una URL concreta no se refleja en ``Status`` (aunque fallen todas las URL, es ``ok``) y se registra en las URL de fallo. Verifique los fallos de obtención en [Información del sistema > URL de fallo] de la pantalla de administración.
 
@@ -687,6 +701,34 @@ Ruta de credenciales
 
 Especifique la ruta al archivo JSON de credenciales de la cuenta de servicio para GCS.
 
+Búsqueda IA
+-----------
+
+Esta sección solo se muestra cuando ``rag.chat.enabled`` es ``true`` y hay un plugin de LLM instalado.
+Para más detalles sobre el modo de búsqueda IA, consulte :doc:`Configuración del modo de búsqueda IA <../config/rag-chat>`.
+
+Proveedor de LLM
+::::::::::::::::
+
+Seleccione el proveedor de LLM que se utilizará (``rag.llm.name``).
+
+Permisos del chat
+:::::::::::::::::
+
+Especifique, separados por comas, los permisos que pueden usar el chat, con la misma notación que los permisos de una configuración de rastreo.
+Incluya el rol de invitado para permitir usuarios anónimos. Si se deja vacío, todos los usuarios pueden usar el chat.
+
+Etiquetas del chat
+::::::::::::::::::
+
+Especifique, separados por comas, los valores de etiqueta de los que el chat puede recuperar documentos.
+Si se deja vacío, se utilizan todos los documentos que el usuario puede ver.
+
+Nivel de registro
+:::::::::::::::::
+
+Seleccione el nivel de registro de los paquetes relacionados con LLM (OFF, ERROR, WARN, INFO, DEBUG, TRACE).
+
 Ejemplo
 =======
 
@@ -704,10 +746,10 @@ Ejemplo de configuración LDAP
      - ldap://SERVERNAME:389
      - ldap://SERVERNAME:389
    * - DN base
-     - cn=Directory Manager
+     - dc=fess,dc=codelibs,dc=org
      - dc=fess,dc=codelibs,dc=org
    * - DN de enlace
-     - uid=%s,ou=People,dc=fess,dc=codelibs,dc=org
+     - cn=Directory Manager
      - manager@fess.codelibs.org
    * - DN de usuario
      - uid=%s,ou=People,dc=fess,dc=codelibs,dc=org

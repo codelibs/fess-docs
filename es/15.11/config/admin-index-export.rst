@@ -205,8 +205,10 @@ Consejos de Rendimiento
 ------------------------
 
 - Ajuste ``index.export.scroll.size`` según el tamaño de los documentos:
+
   - Documentos pequeños: tamaño de lote mayor (200-500)
   - Documentos grandes: tamaño de lote menor (50-100)
+
 - Programe las exportaciones en períodos de bajo uso
 - Monitoree la E/S de disco durante las operaciones de exportación
 

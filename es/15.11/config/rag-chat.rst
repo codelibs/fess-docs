@@ -53,7 +53,7 @@ Configuración del núcleo (fess_config.properties)
 --------------------------------------------------
 
 Configuración básica para habilitar la funcionalidad de modo de búsqueda IA.
-Se configura en ``app/WEB-INF/conf/fess_config.properties``.
+Se configura en ``app/WEB-INF/classes/fess_config.properties``.
 
 ::
 
@@ -277,11 +277,13 @@ no en archivos de propiedades.
 Personalización de prompts
 --------------------------
 
-Para personalizar los prompts del sistema, anule el ``fess_llm++.xml`` dentro del JAR del plugin.
+Para personalizar los prompts del sistema, vuelva a definir el componente del plugin.
 
 1. Obtenga ``fess_llm++.xml`` del archivo JAR del plugin en uso
-2. Realice los cambios necesarios
-3. Colóquelo en el lugar apropiado bajo ``app/WEB-INF/`` para anularlo
+2. Cree ``fess_llm+<nombre del componente>.xml`` (por ejemplo, ``fess_llm+openaiLlmClient.xml``) en ``app/WEB-INF/classes/``, con la definición completa del componente y los cambios necesarios
+3. No coloque una copia del propio ``fess_llm++.xml`` en ``app/WEB-INF/classes/``. El componente se registra dos veces y |Fess| no se inicia
+
+Para más detalles, consulte :doc:`llm-overview`.
 
 Para cada tipo de prompt (análisis de intención, evaluación, generación), están definidos diferentes
 prompts del sistema, optimizados según el uso.
@@ -469,7 +471,7 @@ Ejemplo de solicitud:
          -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
-         -d '{"message":"Por favor explicame como instalar Fess"}'
+         -d '{"message":"Por favor, explícame cómo instalar Fess"}'
 
 Ejemplo de respuesta:
 
@@ -513,7 +515,7 @@ Ejemplo de solicitud:
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
          --no-buffer \
-         -d '{"message":"Por favor explicame las características de Fess"}'
+         -d '{"message":"Por favor, explícame las características de Fess"}'
 
 Eventos SSE:
 
@@ -593,7 +595,7 @@ Habilitar el resumen con IA
 ---------------------------
 
 1. Instale el plugin ``fess-llm-*`` del proveedor de LLM y selecciónelo con ``rag.llm.name`` (consulte :doc:`llm-overview`).
-2. Establezca lo siguiente en ``app/WEB-INF/conf/fess_config.properties`` (en Docker, ``-Dfess.config.rag.summary.enabled=true`` en ``FESS_JAVA_OPTS`` o la variable de entorno ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true``) y reinicie |Fess|.
+2. Establezca lo siguiente en ``app/WEB-INF/classes/fess_config.properties`` (en Docker, ``-Dfess.config.rag.summary.enabled=true`` en ``FESS_JAVA_OPTS`` o la variable de entorno ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true``) y reinicie |Fess|.
 
    ::
 
@@ -674,7 +676,7 @@ de búsqueda y al acceder a ``/chat`` se redirige a la página principal.
 1. ¿Está ``rag.chat.enabled=true`` configurado?
 
    - Docker: ¿``-Dfess.config.rag.chat.enabled=true`` está incluido en ``FESS_JAVA_OPTS``?
-   - Instalación por paquete: ¿está escrito en ``app/WEB-INF/conf/fess_config.properties``?
+   - Instalación por paquete: ¿está escrito en ``app/WEB-INF/classes/fess_config.properties``?
 
 2. ¿Está instalado el plugin ``fess-llm-*`` correspondiente?
 
@@ -685,7 +687,7 @@ de búsqueda y al acceder a ``/chat`` se redirige a la página principal.
 3. ¿Coincide ``rag.llm.name`` con un plugin instalado?
 
    - El valor por defecto es ``ollama``. Si solo el plugin Gemini está instalado, debe definir explícitamente ``gemini`` (igualmente ``openai`` para el plugin OpenAI)
-   - Método (a): editar ``rag.llm.name`` desde Administración > Sistema > General (sección RAG) y guardar
+   - Método (a): editar ``rag.llm.name`` desde Administración > Sistema > General (sección "Búsqueda IA") y guardar
    - Método (b): incluir ``-Dfess.system.rag.llm.name=gemini`` en ``FESS_JAVA_OPTS`` al inicio. Solo actúa como valor inicial por defecto antes de que se persista un valor en OpenSearch
 
 4. ¿Aparece repetidamente un WARN como ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` en el registro?

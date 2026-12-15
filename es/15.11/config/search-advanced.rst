@@ -58,7 +58,7 @@ Visualización del Número de Resultados
 Especifica el límite superior del número de resultados que se contabilizan con exactitud.
 Con el valor predeterminado, cuando hay más de 10.000 resultados, se muestra de la siguiente manera:
 
-``Resultados de búsqueda para xxxxx: aproximadamente 10.000 o más, 1 - 10 de (4,94 segundos)``
+``Resultados de búsqueda para xxxxx 1 - 10 de más de 10.000 (4,94 segundos)``
 
 Especifique un valor mayor cuando sea necesario mostrar el número exacto de resultados que supere los 10.000.
 ::

@@ -416,6 +416,7 @@ En entornos de nube como AWS, GCP, Azure, abra los puertos apropiados
 con grupos de seguridad o ACLs de red.
 
 Configuración recomendada:
+
 - Entrada: Puertos 80/443 (vía proxy inverso HTTP)
 - Puerto 8080 restringido solo para acceso interno
 - Puertos 9200/9300 de OpenSearch restringidos solo para acceso interno

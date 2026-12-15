@@ -285,7 +285,7 @@ Configuración de robots.txt
      - ``true``
 
 Ejemplo de Configuración
-~~~~~~~~~~~~~~~~~~~~~~~~~
+-------------------------
 
 ::
 
@@ -323,7 +323,7 @@ Configuración de Manejo de Errores
 Una clase como ``5xx`` representa todos los códigos de estado de 500 a 599.
 
 Ejemplo de Configuración
-~~~~~~~~~~~~~~~~~~~~~~~~~
+-------------------------
 
 ::
 
@@ -411,7 +411,7 @@ Configuración de Metadatos
      - ``title=title:string...``
 
 Ejemplo de Configuración
-~~~~~~~~~~~~~~~~~~~~~~~~~
+-------------------------
 
 ::
 
@@ -996,7 +996,7 @@ Falta de Memoria
 
 **Síntomas:**
 
-- Se registra ``OutOfMemoryError`` en ``fess_crawler.log``
+- Se registra ``OutOfMemoryError`` en ``fess-crawler.log``
 - El rastreo se detiene a mitad de camino
 
 **Soluciones:**
@@ -1086,7 +1086,7 @@ Caracteres Corruptos
 
    ::
 
-       grep -i "encoding" /var/log/fess/fess_crawler.log
+       grep -i "encoding" /var/log/fess/fess-crawler.log
 
 Mejores Prácticas
 =================
@@ -1105,7 +1105,7 @@ Mejores Prácticas
 
    ::
 
-       tail -f /var/log/fess/fess_crawler.log
+       tail -f /var/log/fess/fess-crawler.log
 
 4. **Respaldo**
 
@@ -1425,7 +1425,7 @@ tráfico de seguimiento de tipo baliza que la página nunca vuelve a leer.
     client.blockedResourceTypes=image,media,font,ping,beacon,cspreport
 
 Especifique únicamente los tipos que el rastreo no lee. Obtener menos recursos
-de los que la página necesita para mostrarse reduce tanto el tiempo que tarda
+de los que la página necesita solo para mostrarse (como imágenes y fuentes) reduce tanto el tiempo que tarda
 el rastreo como el volumen de datos transferidos.
 
 .. warning::
@@ -1472,7 +1472,7 @@ rastreador Playwright ha cambiado de la siguiente manera.
   destino de la redirección es una URL fuera del alcance del rastreo, se
   excluye por estar fuera de alcance.
 
-- **Espera de ``renderedState``**: que la espera agote su tiempo límite ya no
+- **Espera de** ``renderedState``: que la espera agote su tiempo límite ya no
   se considera un fallo; se utiliza tal cual el contenido que se hubiera
   cargado en ese momento. También se pueden indexar las páginas que nunca
   alcanzan ``NETWORKIDLE``.

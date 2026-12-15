@@ -347,22 +347,25 @@ Los códigos de estado HTTP que se devuelven realmente son los siguientes.
    * - Código
      - Descripción
    * - 200
-     - Respuesta normal. Además del caso de éxito (``status: 0``), la mayoría de los errores también se
-       devuelven con este código. Por ejemplo, si el token de acceso no se especifica o es inválido, o si los permisos son insuficientes, se devuelve
-       ``status: 3``; y un error del sistema se devuelve como ``status: 2``, ambos con HTTP ``200``.
+     - Respuesta normal. Además del caso de éxito (``status: 0``), algunos errores también se
+       devuelven con este código. Por ejemplo, un error del sistema se devuelve como ``status: 2`` con HTTP ``200``.
    * - 400
      - Error de validación de los parámetros de la solicitud. El ``status`` del cuerpo de la respuesta será ``1``.
        Este código también se devuelve cuando se intenta obtener un recurso inexistente.
    * - 401
-     - Cuando ocurre una excepción relacionada con la autenticación de inicio de sesión. El ``status`` del cuerpo de la respuesta será ``3``.
-       Tenga en cuenta que, si el token de acceso no se especifica o es inválido, no se devuelve este código, sino HTTP ``200`` con
-       ``status: 3``.
+     - Cuando el token de acceso no se especifica o es inválido, o el token no tiene el permiso
+       de ``api.admin.access.permissions``. El ``status`` del cuerpo de la respuesta será ``3``.
+       También se devuelve cuando ocurre una excepción relacionada con la autenticación de inicio de sesión.
+   * - 404
+     - La API solo funciona con los plugins de CodeLibs del motor de búsqueda (las API de diccionarios
+       y Reload de :doc:`api-admin-maintenance`) y el motor de búsqueda se ejecuta sin ellos.
+       El ``status`` del cuerpo de la respuesta será ``9``.
 
 .. note::
 
-   Admin API no devuelve códigos de estado HTTP como ``403``, ``404`` o ``500``.
-   Tanto los permisos insuficientes como la inexistencia de un recurso se indican mediante el
-   ``status`` incluido en el cuerpo de la respuesta HTTP ``200`` o ``400``.
+   Admin API no devuelve códigos de estado HTTP como ``403`` o ``500``.
+   Los permisos insuficientes se devuelven como ``401`` y la inexistencia de un recurso se
+   devuelve como ``400``.
 
 APIs Disponibles
 ================
@@ -390,7 +393,7 @@ Configuración de Rastreo
    Además, los siguientes recursos relacionados con credenciales de autenticación y control de rastreo
    también se ofrecen como API (actualmente no tienen una página propia): ``webauth`` (autenticación web), ``fileauth`` (autenticación de archivos),
    ``reqheader`` (encabezados de solicitud), ``pathmap`` (mapeo de rutas),
-   ``duplicatehost`` (hosts duplicados), ``searchlist`` (operaciones de búsqueda/lista de documentos).
+   ``duplicatehost`` (hosts duplicados).
 
 Gestión de Índices
 ------------------
@@ -408,7 +411,7 @@ Gestión de Índices
    * - :doc:`api-admin-failureurl`
      - Gestión de URLs fallidas
    * - :doc:`api-admin-backup`
-     - Copia de seguridad/Restauración
+     - Copia de seguridad (solo consulta y descarga)
    * - :doc:`api-admin-maintenance`
      - Operaciones de mantenimiento
 

@@ -112,7 +112,7 @@ Configuración mínima
     # Configurar el proveedor LLM como Ollama
     rag.llm.name=ollama
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -138,7 +138,7 @@ Configuración recomendada (entorno de producción)
     # Configuración del proveedor LLM
     rag.llm.name=ollama
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -179,7 +179,7 @@ Todos los elementos de configuración disponibles para el cliente de Ollama. Tod
      - Tiempo de espera de la respuesta (lectura) (milisegundos). Una solicitud que agota este tiempo de espera no se reintenta (consulte "Reintentos")
      - ``60000``
    * - ``rag.llm.ollama.availability.check.interval``
-     - Intervalo de verificación de disponibilidad (segundos). Si se especifica ``0`` o un valor menor, se deshabilita la verificación periódica de disponibilidad
+     - Intervalo de verificación de disponibilidad (segundos). Un valor de ``0`` o menor se ignora y se usa el valor predeterminado (la verificación no se puede deshabilitar con esta propiedad)
      - ``60``
    * - ``rag.llm.ollama.max.concurrent.requests``
      - Número máximo de solicitudes simultáneas
@@ -535,7 +535,7 @@ Puntos clave:
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` hace que el script de inicio obtenga automáticamente el JAR del plugin y lo coloque en ``app/WEB-INF/plugin/`` (ajuste la versión a la de su |Fess|)
 - ``-Dfess.config.rag.chat.enabled=true`` habilita el modo de búsqueda IA
 - ``-Dfess.config.rag.llm.ollama.api.url=...`` especifica la URL del servidor Ollama (dentro de la red de Docker Compose se resuelve por el nombre del servicio, como ``ollama01``)
-- El valor predeterminado del proveedor LLM (``rag.llm.name``) es ``ollama``, por lo que si solo se usa Ollama no es necesaria una especificación explícita. Si se cambia desde otro proveedor, agregue ``-Dfess.system.rag.llm.name=ollama`` a ``FESS_JAVA_OPTS`` o configúrelo después del inicio en la pantalla de administración "Sistema > General", sección RAG
+- El valor predeterminado del proveedor LLM (``rag.llm.name``) es ``ollama``, por lo que si solo se usa Ollama no es necesaria una especificación explícita. Si se cambia desde otro proveedor, agregue ``-Dfess.system.rag.llm.name=ollama`` a ``FESS_JAVA_OPTS`` o configúrelo después del inicio en la pantalla de administración "Sistema > General", sección "Búsqueda IA"
 - El bloque ``deploy.resources.reservations.devices`` es la configuración para usar GPU. Si no se usa GPU (ejecutando solo con CPU), elimine este bloque
 
 .. note::

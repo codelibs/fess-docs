@@ -939,6 +939,7 @@ Recomendaciones para Configuración de Rastreo
 5. **Ajuste del intervalo de rastreo**
 
    Configure un intervalo apropiado según la frecuencia de actualización.
+
    - Sitios actualizados frecuentemente: de cada hora a cada pocas horas
    - Sitios que no se actualizan mucho: de una vez al día a una vez a la semana
 

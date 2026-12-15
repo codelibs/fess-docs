@@ -13,7 +13,7 @@ Para conocer el método de autenticación y las especificaciones comunes de la r
 (código ``status``, campo ``version``, formato de errores, códigos de estado HTTP, etc.),
 consulte :doc:`api-admin-overview`.
 Para acceder a esta API, es necesario especificar un token de acceso con el permiso de Admin API
-(``admin-api``) en el encabezado ``Authorization: Bearer <token de acceso>``.
+(``{role}admin-api``, almacenado como ``Radmin-api``) en el encabezado ``Authorization: Bearer <token de acceso>``.
 
 URL base
 ========

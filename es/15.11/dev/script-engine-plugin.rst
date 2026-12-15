@@ -11,38 +11,45 @@ nuevos lenguajes de script a |Fess|.
 Implementación Básica
 =====================
 
-Implemente la interfaz ``ScriptEngine``:
+Extienda ``AbstractScriptEngine``, que implementa la interfaz ``ScriptEngine``:
 
 .. code-block:: java
 
     package org.codelibs.fess.script.example;
 
-    import org.codelibs.fess.script.ScriptEngine;
     import java.util.Map;
 
-    public class ExampleScriptEngine implements ScriptEngine {
+    import org.codelibs.fess.script.AbstractScriptEngine;
+
+    public class ExampleEngine extends AbstractScriptEngine {
 
         @Override
-        public String getName() {
+        protected String getName() {
             return "example";
         }
 
         @Override
-        public Object evaluate(String script, Map<String, Object> params) {
-            // Lógica de evaluación del script
-            return executeScript(script, params);
+        public Object evaluate(final String template, final Map<String, Object> paramMap) {
+            // Lógica de evaluación del script (sustituya esto por la evaluación de la plantilla)
+            return template;
         }
     }
 
 Registro
 ========
 
-.. code-block:: java
+``AbstractScriptEngine#register()`` agrega el motor a la factoría de motores de scripts
+con el nombre que devuelve ``getName()``. Llámelo como ``postConstruct`` desde un archivo de definición de DI
+(``fess_se++.xml``) del plugin:
 
-    @PostConstruct
-    public void register() {
-        ComponentUtil.getScriptEngineManager().add(this);
-    }
+.. code-block:: xml
+
+    <components>
+        <component name="exampleEngine"
+            class="org.codelibs.fess.script.example.ExampleEngine">
+            <postConstruct name="register"></postConstruct>
+        </component>
+    </components>
 
 Ejemplo de Uso
 ==============

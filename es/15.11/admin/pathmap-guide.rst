@@ -161,7 +161,7 @@ Este es un ejemplo de configuración para convertir enlaces en HTML de un servid
    * - Elemento de configuración
      - Valor
    * - Expresión regular
-     - ``http://old-server\\.example\\.com/``
+     - ``http://old-server\.example\.com/``
    * - Reemplazo
      - ``http://new-server.example.com/``
    * - Tipo de proceso
@@ -185,7 +185,7 @@ Sobre las expresiones regulares
 Las expresiones regulares se escriben en formato de expresiones regulares de Java.
 
 * Se pueden usar referencias hacia atrás (``$1``, ``$2``, etc.)
-* Los caracteres especiales deben escaparse (por ejemplo, ``.`` → ``\\.``)
+* Los caracteres especiales deben escaparse (por ejemplo, ``.`` → ``\.``)
 
 Sobre el orden de clasificación
 -------------------------------

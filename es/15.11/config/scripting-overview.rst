@@ -35,8 +35,9 @@ Lenguajes de scripting compatibles
    * - OGNL
      - ``ognl``
      - Se proporciona como el plugin ``fess-script-ognl``, que **no forma parte de la
-       distribución**. Evalúa una única expresión (sin sentencias). Consulte
-       :doc:`scripting-ognl`.
+       distribución**. Instálelo desde la pantalla de administración o con
+       ``bin/fess-setup install plugin fess-script-ognl``. Evalúa una única expresión
+       (sin sentencias). Consulte :doc:`scripting-ognl`.
 
 .. note::
    Una configuración de script que no tiene registrado un tipo de script se trata como

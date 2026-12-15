@@ -493,11 +493,10 @@ Formato de registro predeterminado de |Fess|:
 
 Explicación de cada elemento:
 
-- ``%d{ISO8601}``: Marca de tiempo (formato ISO8601)
+- ``%d``: Marca de tiempo
 - ``[%t]``: Nombre del hilo
 - ``%-5p``: Nivel de registro (ancho de 5 caracteres, alineado a la izquierda)
-- ``%c``: Nombre del registrador (nombre del paquete)
-- ``%m``: Mensaje
+- ``%msg``: Mensaje
 - ``%n``: Salto de línea
 
 Ejemplos de Formato Personalizado

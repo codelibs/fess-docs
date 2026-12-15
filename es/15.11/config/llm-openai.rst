@@ -83,7 +83,7 @@ Configuración básica
 
 Los elementos de configuración se dividen en los siguientes dos archivos según su uso.
 
-- ``app/WEB-INF/conf/fess_config.properties`` - Configuración del núcleo de |Fess| y configuración específica del proveedor LLM
+- ``app/WEB-INF/classes/fess_config.properties`` - Configuración del núcleo de |Fess| y configuración específica del proveedor LLM
 - ``system.properties`` / Pantalla de administración (Administración > Sistema > General) - Selección del proveedor LLM (``rag.llm.name``)
 
 Configuración mínima
@@ -96,7 +96,7 @@ Configuración mínima
     # Configurar el proveedor LLM como OpenAI
     rag.llm.name=openai
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -119,7 +119,7 @@ Configuración recomendada (entorno de producción)
     # Configuración del proveedor LLM
     rag.llm.name=openai
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -481,7 +481,7 @@ Notas:
 - ``FESS_PLUGINS=fess-llm-openai:15.11.0`` hace que el ``run.sh`` del contenedor descargue e instale automáticamente el plugin en ``app/WEB-INF/plugin/``
 - ``-Dfess.config.rag.chat.enabled=true`` habilita el modo IA
 - La variable de entorno ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` define la clave API, ``-Dfess.config.rag.llm.openai.model=...`` selecciona el modelo
-- ``-Dfess.system.rag.llm.name=openai`` solo actúa como valor inicial por defecto antes de que se persista un valor en OpenSearch. Después del inicio el ajuste también puede modificarse desde Administración > Sistema > General (sección RAG)
+- ``-Dfess.system.rag.llm.name=openai`` solo actúa como valor inicial por defecto antes de que se persista un valor en OpenSearch. Después del inicio el ajuste también puede modificarse desde Administración > Sistema > General (sección "Búsqueda IA")
 
 Si el acceso a Internet pasa por un proxy, especifique la configuración ``http.proxy.*`` de |Fess| a través de ``FESS_JAVA_OPTS`` (consulte la sección "Uso a través de proxy HTTP" más adelante).
 

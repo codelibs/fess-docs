@@ -388,7 +388,7 @@ Campos disponibles
    obtenido de los propios metadatos de archivo de cada servicio. No compare el ``content_length``
    de este conector con esos valores.
 
-**Claves dinámicas: ``val_*``**
+**Claves dinámicas:** ``val_*``
 
 Cada clave del ``FieldValuesAsText`` de un elemento de lista (el mapa de valores de campo en bruto
 que SharePoint devuelve para ese elemento, incluidas las claves de metadatos OData como
@@ -443,7 +443,7 @@ Cualquier configuración fuera de esto no es compatible.
     auth.kerberos.krb5_conf={ruta a un krb5.conf. Solo se aplica cuando java.security.krb5.conf aún no está configurado.}
     auth.kerberos.debug={true o false. Salida de depuración de Krb5LoginModule. El valor predeterminado es false.}
 
-- **``krb5.conf`` se configura en ``jvm.crawler.options``**, como
+- ``krb5.conf`` **se configura en** ``jvm.crawler.options``, como
   ``-Djava.security.krb5.conf=/ruta/a/krb5.conf``. El rastreo de almacenes de datos se ejecuta en el
   **proceso hijo** del rastreador, por lo que configurar esto en cualquier lugar que solo afecte a
   la aplicación web no tiene ningún efecto, y reiniciar la aplicación web no recoge el cambio: hay
@@ -452,29 +452,29 @@ Cualquier configuración fuera de esto no es compatible.
   la propiedad es global a la JVM y una única JVM de rastreo ejecuta todas las configuraciones de
   datos de un trabajo de rastreo. Cuando se abstiene de sobrescribir, registra una advertencia en el
   log indicando ambas rutas.
-- **Ponga ``udp_preference_limit = 1`` en la sección ``[libdefaults]`` de ``krb5.conf``.** Sin esto,
+- **Ponga** ``udp_preference_limit = 1`` **en la sección** ``[libdefaults]`` **de** ``krb5.conf``. Sin esto,
   el JDK intenta primero UDP, y cuando el KDC no responde (inalcanzable, un firewall que descarta
   UDP 88, o una respuesta mayor que el tamaño del datagrama), reintenta tres veces a treinta
   segundos cada una antes de recurrir a TCP. Un rastreo que parece bloqueado durante aproximadamente
   un minuto y medio por cada autenticación, sin nada en el log, suele deberse a esto.
-- **Escriba siempre el principal como ``user@REALM``.** ``default_realm`` es global a la JVM, y
+- **Escriba siempre el principal como** ``user@REALM``. ``default_realm`` es global a la JVM, y
   varias granjas de SharePoint en distintos realms pueden tener que compartir un mismo
   ``krb5.conf``, de modo que un ``user`` sin realm se resuelve contra el realm que ese archivo
   indique en ese momento.
-- **``auth.kerberos.use_canonical_hostname`` es ``false`` de forma predeterminada**, deliberadamente
+- ``auth.kerberos.use_canonical_hostname`` **es** ``false`` **de forma predeterminada**, deliberadamente
   distinto del valor predeterminado propio de Apache HttpClient. Con esta opción activada, el host
   de destino pasa por una resolución DNS inversa antes de construir el nombre principal de servicio,
   lo que en mapeos de acceso alternativos o detrás de un balanceador de carga puede producir un
   nombre para el que no hay ningún SPN registrado, y el fallo resultante no dice nada sobre el DNS.
   Actívela solo si el SPN está realmente registrado con el nombre canónico.
-- **IIS Extended Protection configurado como ``tokenChecking=Require`` no puede funcionar.** Ni
+- **IIS Extended Protection configurado como** ``tokenChecking=Require`` **no puede funcionar.** Ni
   Apache HttpClient 4.5 ni 5.x admiten channel binding. IIS establece esto en ``None`` de forma
   predeterminada, por lo que normalmente no se da el caso, y no hay ninguna solución alternativa
   cuando sí se da.
 - **El ticket se obtiene una sola vez, al construirse el cliente HTTP del rastreo, y nunca se
   renueva.** Un rastreo que se ejecuta más tiempo que la vida útil del ticket empieza a fallar en la
   autenticación a mitad de camino.
-- **``auth.kerberos.password`` se almacena y se muestra en texto sin cifrar**, exactamente igual que
+- ``auth.kerberos.password`` **se almacena y se muestra en texto sin cifrar**, exactamente igual que
   ``auth.ntlm.password``. Fess no cuenta con ningún mecanismo de enmascaramiento para los parámetros
   de los manejadores de almacén de datos; la pantalla de edición de la configuración de datos los
   muestra como un área de texto plano. Dé preferencia a ``auth.kerberos.keytab`` y asigne al archivo
@@ -507,7 +507,7 @@ Antes de activar OAuth solo se comprueba la presencia de ``auth.oauth.client_id`
 silencio si se omiten, lo que rompe la obtención del token sin ningún mensaje de validación
 dedicado.
 
-**``sp.version=2013`` y OAuth nunca han funcionado juntos.** Todas las llamadas a la API de
+``sp.version=2013`` **y OAuth nunca han funcionado juntos.** Todas las llamadas a la API de
 SharePoint 2013 que hace este conector pasan por el cliente XML/Atom, y ninguna ruta de código de
 ese cliente adjunta un token OAuth a una solicitud, de modo que, con ambos configurados, cada
 solicitud se envía sin autenticar. El rastreo registra una advertencia que indica exactamente esto y
@@ -608,7 +608,7 @@ predeterminada solo 2 conexiones por ruta, y todo el rastreo constituye una úni
 este límite, cada hilo a partir del segundo pasaría el rastreo esperando una conexión en lugar de
 hacer solicitudes.
 
-**``readInterval`` sigue marcando el ritmo de entrega de documentos, uno por intervalo, sea cual sea
+``readInterval`` **sigue marcando el ritmo de entrega de documentos, uno por intervalo, sea cual sea
 su valor.** Los hilos hacen que el rastreo descubra y obtenga contenido más rápido; no hacen que los
 documentos lleguen al indexador más rápido. Esto es intencional: dividir el intervalo configurado
 por el operador entre el número de hilos multiplicaría exactamente la carga que ese intervalo
@@ -648,7 +648,7 @@ hacer, pero no después del último: no retrasa inútilmente a un objetivo que, 
 **Cada respuesta** (exitosa o no, incluida una página de un listado que el rastreo está a punto de
 descartar) se inspecciona en busca del encabezado de respuesta ``X-SharePointHealthScore`` (0
 inactivo a 10 muy ocupado). Una puntuación de 9 o superior hace que el rastreo espere antes de hacer
-cualquier otra cosa: la puntuación 9 espera unos 2 segundos, la 10 unos 4 segundos, y así
+cualquier otra cosa: la puntuación 9 espera unos 2 segundos, lo mismo que el primer reintento por 503 indicado antes, la 10 unos 4 segundos, y así
 sucesivamente, duplicándose por cada punto por encima de 9. **Esto se va acumulando a lo largo de
 todo el rastreo, sin ningún límite agregado**: una granja que se mantiene en una puntuación de
 estado de 9 bajo carga sostenida añade aproximadamente 2 segundos a *cada solicitud* que hace este
@@ -775,12 +775,12 @@ Limitaciones
   configurada para alcanzar. ``delete_old_docs`` solo controla si los documentos que el rastreo
   completo actual no volvió a ver se eliminan después; eso es una limpieza posterior, no una
   obtención incremental.
-- **Los caracteres ``%`` y ``#`` en nombres de archivo/carpeta** se admiten en la ruta de código
+- **Los caracteres** ``%`` **y** ``#`` **en nombres de archivo/carpeta** se admiten en la ruta de código
   predeterminada (distinta de ``2013``). Solo SharePoint Server 2019 y Subscription Edition
   aceptan esos dos caracteres en un nombre; 2016 los sigue rechazando explícitamente, y 2013
   también. La ruta predeterminada llega a esos archivos mediante los puntos finales
   ``...ByServerRelativePath(decodedUrl=...)``, que reciben la ruta ya decodificada, y el rastreo
-  escapa ambos caracteres en el enlace con el que indexa el archivo. **Con ``sp.version=2013`` no
+  escapa ambos caracteres en el enlace con el que indexa el archivo. **Con** ``sp.version=2013`` **no
   es posible llegar a esos archivos**, porque usa los puntos finales más antiguos
   ``...ByServerRelativeUrl(...)``, que interpretan su argumento como una URL ya codificada. Es una
   limitación deliberada y no una carencia: una granja de SharePoint 2013 no puede contener un
@@ -790,7 +790,7 @@ Limitaciones
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2019>`__
   y `File names - expanded support for special characters
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2016>`__.
-- **IIS Extended Protection con ``tokenChecking=Require`` no se puede admitir.** Ni Apache
+- **IIS Extended Protection con** ``tokenChecking=Require`` **no se puede admitir.** Ni Apache
   HttpClient 4.5 ni 5.x implementan channel binding, del que depende Extended Protection en
   ``Require``. IIS establece este ajuste en ``None`` de forma predeterminada, por lo que la mayoría
   de las granjas no se ven afectadas, y no hay ninguna solución alternativa para una granja en la
@@ -801,12 +801,12 @@ Limitaciones
   almacén de datos, y la pantalla de edición de la configuración de datos los muestra en un área de
   texto plano. Dé preferencia a ``auth.kerberos.keytab`` frente a ``auth.kerberos.password`` cuando
   Kerberos esté disponible, y asigne al archivo keytab permisos restrictivos.
-- **``sp.version=2013`` y OAuth nunca han funcionado juntos.** Todas las llamadas a la API de
+- ``sp.version=2013`` **y OAuth nunca han funcionado juntos.** Todas las llamadas a la API de
   SharePoint 2013 pasan por el cliente XML/Atom, y ninguna ruta de código de ese cliente adjunta un
   token OAuth a una solicitud, de modo que, con ambos configurados, cada solicitud se envía sin
   autenticar. Use ``auth.ntlm.*`` para SharePoint 2013.
-- **Las rutas administradas distintas de ``/sites/`` y de la establecida mediante ``site.path``
-  siguen sin descubrirse por sí solas.** ``site.crawl_subsites`` recorre recursivamente solo desde
+- **Las rutas administradas distintas de** ``/sites/`` **y de la establecida mediante** ``site.path``
+  **siguen sin descubrirse por sí solas.** ``site.crawl_subsites`` recorre recursivamente solo desde
   el sitio raíz que configure, y ``site.path`` alcanza exactamente la única ruta administrada que
   establezca, no todas las rutas administradas de la granja.
 

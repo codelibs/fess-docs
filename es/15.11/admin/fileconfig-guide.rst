@@ -189,7 +189,7 @@ Los otros parámetros pueden usar la configuración predeterminada.
 Rastrear carpeta compartida de Windows
 ---------------------------------------
 
-Para rastrear archivos bajo \\SERVER\SharedFolder, la configuración sería la siguiente.
+Para rastrear archivos bajo ``\\SERVER\SharedFolder``, la configuración sería la siguiente.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
