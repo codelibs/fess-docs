@@ -390,7 +390,7 @@ Deaktivierung des Thumbnail-Jobs
 
 Um den Thumbnail-Job zu deaktivieren, konfigurieren Sie Folgendes:
 
-1. Entfernen Sie in der Verwaltungsoberfläche unter System > Allgemein das Häkchen bei "Miniaturansicht anzeigen" und klicken Sie auf "Aktualisieren".
+1. Entfernen Sie in der Verwaltungsoberfläche unter System > Allgemein das Häkchen bei „Miniaturansicht anzeigen“ und klicken Sie auf „Aktualisieren“.
 2. Setzen Sie ``thumbnail.crawler.enabled`` in ``app/WEB-INF/classes/fess_config.properties`` oder ``/etc/fess/fess_config.properties`` auf ``false`` (Standardwert ist ``true``).
 
 ::

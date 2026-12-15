@@ -7,6 +7,8 @@ Informationen zum gemeinsamen Antwort-Envelope, zum Fehlermodell und zu CSRF fin
 
 Die Basis-URL lautet ``http://<Server Name>/api/v2/`` (Beispiel für eine lokale Umgebung: ``http://localhost:8080/api/v2``).
 
+Der Parameter ``q`` unterstützt dieselbe Suchsyntax wie das reguläre Suchformular (z. B. AND-/OR-/NOT-Suche, Feldsuche, Wildcard-Suche, unscharfe Suche). Details zur Suchsyntax finden Sie unter :doc:`../user/index`.
+
 Dokumente suchen
 ================
 
@@ -14,17 +16,15 @@ Anfrage
 -------
 
 ==================  ====================================================
-HTTP-Methode         GET
-Endpunkt             ``/api/v2/search``
+HTTP-Methode        GET
+Endpunkt            ``/api/v2/search``
 ==================  ====================================================
 
 Sucht nach Dokumenten, die der Abfrage entsprechen, und gibt die Ergebnisse im gemeinsamen Envelope zurück.
 Alle Feldnamen im Payload verwenden ``snake_case``.
 
-Der Parameter ``q`` unterstützt dieselbe Suchsyntax wie das reguläre Suchformular (z. B. AND-/OR-/NOT-Suche, Feldsuche, Wildcard-Suche, unscharfe Suche). Details zur Suchsyntax finden Sie unter :doc:`../user/index`.
-
 Anfrageparameter
-~~~~~~~~~~~~~~~~
+----------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Anfrageparameter
@@ -34,9 +34,9 @@ Anfrageparameter
    * - ``start``
      - Startposition (0-basiert; integer, ``>=0``, Standardwert ``0``).
    * - ``offset``
-     - Senden Sie den ``offset`` der Antwort auf die vorherige Seite zurück, wenn Sie eine Seite anfordern, die bei oder hinter ``rank.fusion.window_size`` (Standardwert ``200``) beginnt (integer, ``>=0``, Standardwert ``0``). Bei der Rank-Fusion sind die ersten Seiten fusionierte Ergebnisse und die späteren Seiten Schlüsselwort-Ergebnisse. ``offset`` gibt an, wie viele der obersten fusionierten Ergebnisse nicht im Fenster der Schlüsselwort-Ergebnisse liegen; er verschiebt ``start`` entsprechend zurück, sodass die späteren Seiten ohne Lücke und ohne Wiederholung an die fusionierten anschließen. Ohne Angabe gilt ``0``.
+     - Senden Sie den ``offset`` der Antwort auf die vorherige Seite zurück, wenn Sie eine Seite anfordern, deren ``start`` bei ``rank.fusion.window_size`` (Standardwert ``200``) oder dahinter liegt (integer, ``>=0``, Standardwert ``0``). Bei Rank Fusion sind die ersten Seiten fusionierte Ergebnisse und die späteren Seiten Schlüsselwort-Ergebnisse. ``offset`` gibt an, wie viele der obersten fusionierten Ergebnisse nicht im Fenster der Schlüsselwort-Ergebnisse liegen; er verschiebt ``start`` entsprechend zurück, sodass die späteren Seiten ohne Lücke und ohne Wiederholung an die fusionierten anschließen. Ohne Angabe gilt ``0``.
    * - ``num``
-     - Seitengröße (integer, ``>=1``, Standardwert ``10``). ``<= 0`` ergibt ``invalid_request``. Werte über dem konfigurierten Maximum werden stillschweigend begrenzt. Ob eine Begrenzung stattfand, lässt sich durch Vergleich von ``num`` im Request und ``page_size`` im Response feststellen.
+     - Seitengröße (integer, ``>=1``, Standardwert ``10``). ``<= 0`` ergibt ``invalid_request``. Werte über dem konfigurierten Maximum werden stillschweigend begrenzt. Ob eine Begrenzung stattfand, lässt sich durch Vergleich von ``num`` in der Anfrage und ``page_size`` in der Antwort feststellen.
    * - ``sort``
      - Sortierung (z. B. ``score``).
    * - ``lang``
@@ -127,7 +127,7 @@ Bei Erfolg (200) werden die folgenden Felder direkt unter ``response`` im gemein
       }
     }
 
-Die einzelnen Felder sind wie folgt beschrieben:
+Die einzelnen Felder haben folgende Bedeutung:
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Antwortfelder
@@ -185,7 +185,7 @@ Die einzelnen Felder sind wie folgt beschrieben:
    * - ``facet_query``
      - Array, das nur vorhanden ist, wenn Facettenabfragen angefordert wurden. Jedes Element hat die Struktur ``{value, count}``.
    * - ``permission_state``
-     - Ob die Gruppen- und Rollenberechtigungen des suchenden Benutzers aufgelöst sind (``RESOLVED``, ``PENDING`` oder ``FAILED``). ``PENDING`` (wird noch aufgelöst) und ``FAILED`` (fehlgeschlagen oder nur teilweise aufgelöst) bedeuten, dass der Benutzer weniger Berechtigungen hat, als er haben sollte, sodass in den Ergebnissen Dokumente fehlen können, die er sehen dürfte. Ein Gast ist ``RESOLVED``.
+     - Ob die Gruppen- und Rollenberechtigungen des suchenden Benutzers aufgelöst sind (``RESOLVED``, ``PENDING`` oder ``FAILED``). ``PENDING`` (wird noch aufgelöst) und ``FAILED`` (fehlgeschlagen oder nur teilweise aufgelöst) bedeuten, dass der Benutzer weniger Berechtigungen hat, als er haben sollte, sodass in den Ergebnissen Dokumente fehlen können, die er sehen dürfte. Für einen Gast gilt ``RESOLVED``.
 
 Tabelle: Antwortfelder
 
@@ -198,7 +198,7 @@ Tabelle: Antwortfelder
    Ein Ergebnis mit ``partial: true``, ``record_count: 0`` und leerem ``data`` bedeutet nicht, dass kein Dokument passt. |Fess| antwortet in dieser Form mit HTTP-Status 200, wenn die Suchmaschine die Suche nicht ausführen kann, etwa weil sie angehalten wurde oder nicht erreichbar ist; die Suchseite des mitgelieferten Themes zeigt dies als unvollständige Suche und nicht als Fehler an. Prüfen Sie ``partial``, bevor ein Client 0 Treffer als „keine Ergebnisse“ behandelt, und ermitteln Sie über :doc:`api-health`, ob die Suchmaschine verfügbar ist: Solange sie es nicht ist, antwortet ``/api/v2/health`` mit 503. Lehnt die Suchmaschine die Suche wegen fehlender Kapazität ab oder ist der Index geschlossen, lautet die Antwort stattdessen 503, wie in der folgenden Tabelle beschrieben.
 
 Fehlerantwort
-~~~~~~~~~~~~~
+-------------
 
 Details zum Fehlermodell finden Sie unter :doc:`api-overview`. Folgende HTTP-Statuscodes können von diesem Endpunkt zurückgegeben werden:
 
@@ -227,8 +227,8 @@ Anfrage
 -------
 
 ==================  ====================================================
-HTTP-Methode         GET
-Endpunkt             ``/api/v2/documents/all``
+HTTP-Methode        GET
+Endpunkt            ``/api/v2/documents/all``
 ==================  ====================================================
 
 Überträgt alle zur Abfrage passenden Dokumente als NDJSON (``application/x-ndjson``).
@@ -246,7 +246,7 @@ Die Abfrage wird aus ``q``, ``sort``, ``lang``, ``ex_q``, ``fields.*`` und ``as.
 Die Scroll-Suche ist standardmäßig deaktiviert (``api.search.scroll=false``). Solange sie deaktiviert ist, gibt der Endpunkt ``invalid_request`` (400) zurück. Zum Aktivieren setzen Sie in ``fess_config.properties`` ``api.search.scroll=true`` (siehe :doc:`../config/search-scroll`).
 
 Anfrageparameter
-~~~~~~~~~~~~~~~~
+----------------
 
 Folgende Parameter sind in der Spezifikation explizit aufgeführt:
 
@@ -279,7 +279,7 @@ Bei Erfolg (200) ist der Content-Type ``application/x-ndjson``, und die Ausgabe 
     {"data":{"url":"https://example.org/","title":"Example Org"}}
 
 Fehlerantwort
-~~~~~~~~~~~~~
+-------------
 
 Details zum Fehlermodell finden Sie unter :doc:`api-overview`. Folgende HTTP-Statuscodes können von diesem Endpunkt zurückgegeben werden:
 

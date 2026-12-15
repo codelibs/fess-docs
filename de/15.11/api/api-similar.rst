@@ -1,6 +1,6 @@
-======================
-Ähnliche-Dokumente-API
-======================
+==========================
+API für ähnliche Dokumente
+==========================
 
 .. note::
 
@@ -102,7 +102,7 @@ Die Felder im Einzelnen:
    * - ``doc_id``
      - ID des angegebenen Dokuments.
    * - ``exec_time``
-     - Ausführungszeit in Sekunden (eine Dezimalzahl als Zeichenfolge, z. B. ``"0.01"``).
+     - Ausführungszeit in Sekunden (eine Dezimalzahl als Zeichenkette, z. B. ``"0.01"``).
    * - ``query_time``
      - Abfragezeit der Suchmaschine (int64, Millisekunden).
    * - ``page_size``

@@ -74,7 +74,7 @@ Der Index-Export-Job ist als geplanter Job registriert, aber standardmäßig dea
 
 So aktivieren Sie den Job:
 
-1. Melden Sie sich bei der |Fess|-Administrationskonsole an
+1. Melden Sie sich bei der |Fess|-Verwaltungsoberfläche an
 2. Navigieren Sie zu **System** > **Scheduler**
 3. Suchen Sie **Index Exporter** in der Job-Liste
 4. Klicken Sie, um die Job-Einstellungen zu bearbeiten

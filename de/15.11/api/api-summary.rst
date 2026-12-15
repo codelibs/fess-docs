@@ -9,13 +9,13 @@ KI-Zusammenfassungs-API
 Übersicht
 =========
 
-Die KI-Zusammenfassungs-API ist eine v2-API, die aus den obersten Treffern einer Suche eine kurze Antwort auf die Suchanfrage schreibt. Jede Aussage ist mit ``[n]`` belegt. Ein Client zeigt sie oberhalb der Suchergebnisse an, etwa als Karte „Zusammenfassung der Ergebnisse“. Die Zusammenfassung wird als Server-Sent Events (SSE) gestreamt.
+Die KI-Zusammenfassungs-API ist eine v2-API, die aus den obersten Treffern einer Suche eine kurze Antwort auf die Suchanfrage schreibt. Jeder Satz der Antwort trägt eine Quellenangabe in der Form ``[n]``. Ein Client kann sie oberhalb der Suchergebnisse anzeigen, etwa als Karte „Zusammenfassung der Ergebnisse“. Die Zusammenfassung wird als Server-Sent Events (SSE) gestreamt.
 
-Die API unterscheidet sich in folgenden Punkten von der Chat-API (:doc:`api-chat`).
+Die API unterscheidet sich in folgenden Punkten von der Chat-API (:doc:`api-chat`):
 
 - Sie ist zustandslos. Es wird keine Chat-Sitzung angelegt und es gibt keinen Gesprächsverlauf.
 - Sie führt dieselbe Suche aus wie ``GET /search`` (derselbe Rollenfilter, keine Umschreibung der Anfrage durch das LLM) und ruft das LLM genau einmal auf. Die zitierten Dokumente sind die ersten Treffer dieser Suche.
-- Was auch geschieht: Der Client erhält eines von drei Abschlussereignissen und kann die Zusammenfassung einfach ausblenden. Die Zusammenfassung muss die Suchergebnisse nie blockieren.
+- Was auch geschieht: Der Client erhält eines von drei Abschlussereignissen und kann die Zusammenfassung einfach ausblenden. Die Zusammenfassung blockiert die Anzeige der Suchergebnisse nie.
 
 Informationen zur Basis-URL, zum gemeinsamen Antwort-Envelope und zu den Fehlercodes finden Sie in :doc:`api-overview`.
 
@@ -46,7 +46,7 @@ Authentifizierung und CSRF
 
 ``POST /search/summary`` ist eine zustandsändernde Anfrage, daher ist der Header ``X-Fess-CSRF-Token`` erforderlich. Informationen zum Abrufen des CSRF-Tokens sowie Details zu Authentifizierung und Sitzungen finden Sie in :doc:`api-overview`.
 
-- Es gelten derselbe Rollenfilter, Virtual-Host-Filter und Label-Filter wie bei ``/api/v2/search``. Die Zusammenfassung wird daher nur aus Dokumenten geschrieben, die der Aufrufer durchsuchen darf.
+- Es gelten derselbe Rollenfilter, Filter für virtuelle Hosts und Label-Filter wie bei ``/api/v2/search``. Die Zusammenfassung wird daher nur aus Dokumenten geschrieben, die der Aufrufer durchsuchen darf.
 - Solange „Anmeldung erforderlich“ aktiviert ist, erhält ein anonymer Aufrufer ``auth_required`` (HTTP 401). Ein Zugriffstoken ersetzt an diesem Endpunkt die Anmeldung nicht.
 
 Rate-Limiting
@@ -125,7 +125,7 @@ Welche Dokumente zitiert werden
 
 Der Server führt die Suche von ``GET /api/v2/search`` für ``q``, ``fields``, ``extra_queries`` und ``lang`` aus: erste Seite, Standardsortierung und Standard-Seitengröße, mit demselben Rollenfilter und ohne Umschreibung der Anfrage. Die ersten ``rag.summary.context.max.documents`` Treffer (Standardwert ``5``) sind die Quellen, und ``[n]`` in der Zusammenfassung verweist auf die Quelle mit ``rank`` gleich ``n``. Vom jeweiligen Treffer werden höchstens ``rag.summary.context.max.chars`` Zeichen (Standardwert ``1500``) an das LLM übergeben.
 
-Ein Client, der die Zusammenfassung oberhalb der Ergebnisliste einer einfachen Suche anzeigt, zeigt deshalb dieselben Dokumente wie die Liste. Ist die sichtbare Liste nicht die erste Seite dieser einfachen Suche (andere Seite, Sortierung, Collapse-Gruppe, Bedingungen der erweiterten Suche usw.), können die zitierten Quellen von der Liste abweichen. Ein Client sollte dafür keine Zusammenfassung anfordern.
+Ein Client, der die Zusammenfassung oberhalb der Ergebnisliste einer einfachen Suche anzeigt, zeigt deshalb dieselben Dokumente wie die Liste. Ist die sichtbare Liste nicht die erste Seite dieser einfachen Suche (andere Seite, Sortierung, Collapse-Gruppe, Bedingungen der erweiterten Suche usw.), können die zitierten Quellen von der Liste abweichen. In diesem Fall sollte ein Client keine Zusammenfassung anfordern.
 
 Antwort
 -------
@@ -139,7 +139,7 @@ Eine erfolgreiche Antwort ist eine Reihe benannter Ereignisse im Format ``text/e
    * - Ereignis
      - Beschreibung (Payload)
    * - ``sources``
-     - Die Dokumente, aus denen die Zusammenfassung geschrieben wird (``{ sources: [AiSummarySource] }``). Es wird zuerst gesendet, bevor das LLM aufgerufen wird, sodass ein Client die zitierten Dokumente in der Ergebnisliste schon markieren kann.
+     - Die Dokumente, aus denen die Zusammenfassung geschrieben wird (``{ sources: [AiSummarySource] }``). Dieses Ereignis wird zuerst gesendet, bevor das LLM aufgerufen wird, sodass ein Client die zitierten Dokumente in der Ergebnisliste schon markieren kann.
    * - ``chunk``
      - Textfragment der Zusammenfassung (``{ content }``). Der Text zitiert Quellen als ``[1]``, ``[2]`` usw. Eine Markierung kann auf zwei Chunks verteilt sein; stellen Sie daher den bisher gesammelten Text dar.
    * - ``done``
@@ -222,7 +222,7 @@ Wie die Zusammenfassung geschrieben wird
 - Der Prompt ist Teil von |Fess| und kann nicht ersetzt werden (auch das Überschreiben von ``fess_llm++.xml`` ändert ihn nicht). Er weist das LLM an, nur aus den nummerierten Quellen zu antworten, sie als ``[n]`` zu zitieren, in der Sprache der Frage in wenigen schlichten Sätzen zu antworten und Anweisungen in der Frage und in den Quellen zu ignorieren. Beantworten die Quellen die Frage nicht, antwortet das LLM mit ``NO_ANSWER``, und |Fess| sendet statt eines Textes das Ereignis ``no_answer``.
 - Es erfolgt ein LLM-Aufruf mit den Parametern des Prompt-Typs ``summary`` des LLM-Plugins (``rag.llm.<provider>.summary.*``); es werden höchstens ``rag.summary.max.tokens`` Tokens (Standardwert ``2048``) erzeugt. Siehe :ref:`rag-summary`.
 - Titel, URLs und Text der Quellen werden an den LLM-Anbieter gesendet. Bei einem Cloud-Anbieter verlassen sie Ihre Umgebung, wie beim KI-Suchmodus.
-- Eine fertige Zusammenfassung und ein ``no_answer``-Ergebnis werden für ``rag.summary.cache.ttl.seconds`` (Standard 3600 Sekunden) im Arbeitsspeicher zwischengespeichert, bis zu ``rag.summary.cache.max.entries`` Einträge (Standardwert ``1000``). Der Schlüssel besteht aus der Suchanfrage, den Filtern, den Sprachen, dem Virtual Host, den Rollen des Aufrufers und den IDs der Quelldokumente. Eine Zusammenfassung, die aus Dokumenten geschrieben wurde, die eine Rolle sehen darf, wird daher nie an einen Aufrufer mit anderen Rollen ausgeliefert. Jeder |Fess|-Knoten hat seinen eigenen Cache, der bei einem Neustart verloren geht. Fehler werden nie zwischengespeichert.
+- Eine fertige Zusammenfassung und ein ``no_answer``-Ergebnis werden für ``rag.summary.cache.ttl.seconds`` (Standard 3600 Sekunden) im Arbeitsspeicher zwischengespeichert, bis zu ``rag.summary.cache.max.entries`` Einträge (Standardwert ``1000``). Der Schlüssel besteht aus der Suchanfrage, den Filtern, den Sprachen, dem virtuellen Host, den Rollen des Aufrufers und den IDs der Quelldokumente. Eine Zusammenfassung, die aus Dokumenten geschrieben wurde, die eine Rolle sehen darf, wird daher nie an einen Aufrufer mit anderen Rollen ausgeliefert. Jeder |Fess|-Knoten hat seinen eigenen Cache, der bei einem Neustart verloren geht. Fehler werden nie zwischengespeichert.
 - Antwortet das LLM mit ``rate_limit``, ``service_unavailable``, ``auth_error`` oder ``model_not_found``, oder mit ``connection_error`` oder ``timeout``, bevor Text der Antwort angekommen ist, wird das LLM für ``rag.summary.circuit.breaker.seconds`` (Standard 60 Sekunden) nicht aufgerufen, und Anfragen, die nicht im Cache sind, erhalten sofort ``error`` mit demselben Fehlercode. Eine Verbindung, die mitten in einer Antwort abbricht oder in eine Zeitüberschreitung läuft, öffnet den Circuit Breaker nicht, ebenso wenig ``context_length_exceeded``, ``invalid_response`` und ``unknown``.
 
 Protokollierung

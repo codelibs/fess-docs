@@ -1,9 +1,9 @@
 |Fess| API-Leitfaden
 ====================
 
-Die |Fess|-API: die Such-API, die Verwaltungs-API für Einstellungen,
-die KI-Chat-API, die Formate von Anfragen und Antworten sowie die
-Authentifizierung.
+Dieser Leitfaden beschreibt die |Fess|-API: die Such-API, die Verwaltungs-API
+zur Konfiguration, die KI-Chat-API, die Formate von Anfragen und Antworten
+sowie die Authentifizierung.
 
 .. toctree::
    :maxdepth: 2

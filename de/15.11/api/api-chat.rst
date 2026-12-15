@@ -21,7 +21,7 @@ Diese API stellt drei Endpunkte bereit:
    * - Endpunkt
      - Beschreibung
    * - ``POST /chat``
-     - Gebündelte (nicht-streaming) RAG-Chat-Vervollständigung.
+     - RAG-Chat-Vervollständigung als Gesamtantwort (ohne Streaming).
    * - ``POST /chat/stream``
      - Streaming-RAG-Chat-Vervollständigung (Server-Sent Events).
    * - ``DELETE /chat/sessions/{session_id}``
@@ -60,14 +60,14 @@ Informationen zum Abrufen des CSRF-Tokens sowie zu Authentifizierung und Sitzung
 Rate-Limiting
 =============
 
-Für ``POST /chat`` , ``POST /chat/stream`` und ``DELETE /chat/sessions/{session_id}`` gilt ein benutzerspezifisches Rate-Limit.
+Für ``POST /chat``, ``POST /chat/stream`` und ``DELETE /chat/sessions/{session_id}`` gilt ein benutzerspezifisches Rate-Limit.
 
 - Standardwert: 30 Anfragen pro Minute (pro Benutzer)
 - Konfigurationsschlüssel: ``api.chat.rate.limit.per.user.per.minute``
 - Bei einem Wert von ``0`` oder kleiner ist das Rate-Limit deaktiviert.
 
 Bei Überschreitung des Rate-Limits wird der Fehler ``rate_limited`` (HTTP 429) zurückgegeben. Der ``Retry-After``-Header ist auf den festen Wert ``60`` (Sekunden) gesetzt.
-Dieses Rate-Limit wird zwischen ``POST /chat`` , ``POST /chat/stream`` , ``DELETE /chat/sessions/{session_id}`` geteilt.
+Dieses Rate-Limit wird zwischen ``POST /chat``, ``POST /chat/stream`` und ``DELETE /chat/sessions/{session_id}`` geteilt.
 
 .. note::
 
@@ -229,7 +229,7 @@ HTTP-Statuscodes
    * - 400
      - Ungültige Anfrage (z. B. fehlendes ``message``-Feld, Überschreitung der maximalen Nachrichtenlänge, ``rag.chat.enabled=false``).
    * - 403
-     - Fehlender oder abgelaufener CSRF-Token.
+     - Fehlendes oder abgelaufenes CSRF-Token.
    * - 405
      - HTTP-Methode nicht erlaubt.
    * - 413
@@ -338,7 +338,7 @@ Wenn die Validierung vor dem Stream fehlschlägt, werden folgende Fehlercodes al
    * - 400
      - Ungültige Anfrage (z. B. fehlendes ``message``-Feld, ``rag.chat.enabled=false``).
    * - 403
-     - Fehlender oder abgelaufener CSRF-Token.
+     - Fehlendes oder abgelaufenes CSRF-Token.
    * - 405
      - HTTP-Methode nicht erlaubt.
    * - 413
@@ -442,7 +442,7 @@ HTTP-Statuscodes
    * - 400
      - Ungültige Anfrage (z. B. ``session_id`` entspricht nicht dem Muster ``^[A-Za-z0-9._-]+$`` oder der Längenbegrenzung von 1–100 Zeichen, oder ``rag.chat.enabled=false``).
    * - 403
-     - Fehlender oder abgelaufener CSRF-Token.
+     - Fehlendes oder abgelaufenes CSRF-Token.
    * - 404
      - Keine übereinstimmende aktive Sitzung gefunden.
    * - 405

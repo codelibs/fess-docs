@@ -139,18 +139,18 @@ Empfohlene Protokollebenen
      - ``DEBUG`` oder ``TRACE``
      - Temporär detaillierte Protokolle aktivieren
 
-Änderung über die Administrationsoberfläche
--------------------------------------------
+Änderung über die Verwaltungsoberfläche
+---------------------------------------
 
-Am einfachsten ändern Sie die Protokollebene über die Administrationsoberfläche.
+Am einfachsten ändern Sie die Protokollebene über die Verwaltungsoberfläche.
 
-1. Melden Sie sich an der Administrationsoberfläche an.
+1. Melden Sie sich an der Verwaltungsoberfläche an.
 2. Wählen Sie im Menü „System“ den Punkt „Allgemein“.
 3. Wählen Sie unter „Protokollebene“ die gewünschte Ebene.
 4. Klicken Sie auf die Schaltfläche „Aktualisieren“.
 
 .. note::
-   Änderungen der Protokollebene in der Administrationsoberfläche wirken sich nur auf die laufende Instanz aus.
+   Änderungen der Protokollebene in der Verwaltungsoberfläche wirken sich nur auf die laufende Instanz aus.
    Nach einem Neustart gilt wieder der Wert von ``FESS_LOG_LEVEL`` in ``fess.in.sh``.
    Für eine dauerhafte Änderung bearbeiten Sie ``FESS_LOG_LEVEL`` in ``fess.in.sh``.
 
@@ -226,7 +226,7 @@ Crawler-Protokolle werden standardmäßig auf der Ebene ``INFO`` ausgegeben.
 Konfiguration über den Scheduler
 --------------------------------
 
-1. Wählen Sie in der Administrationsoberfläche im Menü „System“ den Punkt „Scheduler“.
+1. Wählen Sie in der Verwaltungsoberfläche im Menü „System“ den Punkt „Scheduler“.
 2. Öffnen Sie den gewünschten Crawl-Job (z. B. „Default Crawler“).
 3. Ändern Sie ``.logLevel("info")`` im Skript auf die gewünschte Ebene.
 

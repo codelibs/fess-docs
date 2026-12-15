@@ -204,8 +204,8 @@ Die Suchprotokolle von |Fess| (``fess_log.search_log``) enthalten folgende Infor
 
 Mit diesen Feldern können Suchprotokolle aus verschiedenen Perspektiven analysiert werden.
 
-Fehlersuche
--------------
+Fehlerbehebung
+--------------
 
 Wenn Daten nicht angezeigt werden
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

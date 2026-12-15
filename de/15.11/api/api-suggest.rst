@@ -9,16 +9,16 @@ Anfrage
 -------
 
 ==================  ====================================================
-HTTP-Methode         GET
-Endpunkt             ``/api/v2/suggest-words``
+HTTP-Methode        GET
+Endpunkt            ``/api/v2/suggest-words``
 ==================  ====================================================
 
 Durch Senden einer Anfrage wie ``http://<Server Name>/api/v2/suggest-words?q=fes`` an |Fess| können Sie eine Liste von Vorschlagswörtern für das eingegebene Präfix im JSON-Format erhalten.
 
 Vorschlagswörter stammen aus drei Quellen:
 
-- **Dokumente** — Werden aus gecrawlten Dokumenten generiert. Um sie zu erhalten, aktivieren Sie „Vorschläge aus Dokumenten“ in der Administrationsoberfläche unter System > Allgemein.
-- **Suchbegriffe (Suchprotokoll)** — Werden aus den Suchprotokollen der Benutzer generiert. Um sie zu erhalten, aktivieren Sie „Vorschläge aus Suchbegriffen“ in der Administrationsoberfläche unter System > Allgemein.
+- **Dokumente** — Werden aus gecrawlten Dokumenten generiert. Um sie zu erhalten, aktivieren Sie „Vorschläge aus Dokumenten“ in der Verwaltungsoberfläche unter System > Allgemein.
+- **Suchbegriffe (Suchprotokoll)** — Werden aus den Suchprotokollen der Benutzer generiert. Um sie zu erhalten, aktivieren Sie „Vorschläge aus Suchbegriffen“ in der Verwaltungsoberfläche unter System > Allgemein.
 - **Benutzerwörterbuch** — Von Administratoren eingetragene Vorschlagswörter. Diese werden unabhängig von den obigen Einstellungen stets zurückgegeben.
 
 Auch wenn „Vorschläge aus Dokumenten“ und „Vorschläge aus Suchbegriffen“ deaktiviert sind, gibt die API keinen Fehler zurück; die entsprechenden Vorschlagswörter werden lediglich aus den Ergebnissen ausgelassen.
@@ -75,7 +75,7 @@ Bei Erfolg wird eine Antwort im gemeinsamen Envelope-Format zurückgegeben:
       }
     }
 
-Die einzelnen Elemente von ``response`` sind wie folgt beschrieben:
+Die einzelnen Elemente von ``response`` haben folgende Bedeutung:
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Antwortinformationen

@@ -10,10 +10,10 @@ In |Fess| ist die Funktion zum Zerlegen von Dokumenten in Wörter als Analyzer r
 Ein Analyzer besteht aus CharFilter, Tokenizer und TokenFilter.
 
 Grundsätzlich können Einheiten, die kleiner sind als die vom Analyzer aufgeteilten Einheiten, bei einer Suche nicht gefunden werden.
-Betrachten Sie zum Beispiel den Satz "Wohnen in Tokyo".
-Angenommen, dieser Satz wurde vom Analyzer in "Tokyo", "in" und "wohnen" aufgeteilt.
-In diesem Fall wird eine Suche nach "Tokyo" einen Treffer ergeben.
-Eine Suche nach "Kyoto" ergibt jedoch keinen Treffer.
+Betrachten Sie zum Beispiel den Satz „Wohnen in Tokyo“.
+Angenommen, dieser Satz wurde vom Analyzer in „Tokyo“, „in“ und „Wohnen“ aufgeteilt.
+In diesem Fall wird eine Suche nach „Tokyo“ einen Treffer ergeben.
+Eine Suche nach „Kyo“ ergibt jedoch keinen Treffer.
 
 |Fess| stellt für jede Sprache einen eigenen Analyzer bereit.
 Anhand des Suffixes des Feldnamens im Index (z. B. ``content_ja``, ``content_en``) wird der anzuwendende sprachspezifische Analyzer automatisch ausgewählt.
@@ -21,7 +21,7 @@ Anhand des Suffixes des Feldnamens im Index (z. B. ``content_ja``, ``content_en`
 Definitionsdateien für Analyzer
 ================================
 
-Analyzer verfügen über keine eigene Administrationsoberfläche; Änderungen erfolgen durch direkte Bearbeitung der Konfigurationsdateien.
+Analyzer verfügen über keine eigene Verwaltungsoberfläche; Änderungen erfolgen durch direkte Bearbeitung der Konfigurationsdateien.
 Die zugehörigen Dateien befinden sich unter ``app/WEB-INF/classes/fess_indices/``.
 
 .. list-table::
@@ -59,7 +59,7 @@ Wenn die Analyzer-Definition geändert wird, muss der Index daher neu erstellt w
 Anpassung über Wörterbücher
 =============================
 
-Die vom Analyzer verwendeten Wörterbücher können über die Administrationsoberfläche bearbeitet werden.
+Die vom Analyzer verwendeten Wörterbücher können über die Verwaltungsoberfläche bearbeitet werden.
 
 * :doc:`../admin/kuromoji-guide` - Benutzerwörterbuch für die japanische morphologische Analyse
 * :doc:`../admin/synonym-guide` - Synonymwörterbuch
@@ -71,7 +71,7 @@ Die vom Analyzer verwendeten Wörterbücher können über die Administrationsobe
 .. note::
    Bei den Typen für ein OpenSearch ohne die CodeLibs-Plugins (``vanilla``, ``aws``) steht die Wörterbuchverwaltung nicht zur Verfügung, und die Analyzer lesen keine Wörterbuchdateien. Siehe :doc:`search-engine-type`.
 
-Zur Zusammensetzungsmethode des Analyzers siehe die OpenSearch-Analyzer-Dokumentation.
+Wie ein Analyzer aufgebaut wird, entnehmen Sie der OpenSearch-Dokumentation zu Analyzern.
 
 Hinweise
 ========

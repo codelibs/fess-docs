@@ -273,7 +273,7 @@ Details zum Fehlermodell finden Sie unter :doc:`api-overview`. Folgende HTTP-Sta
    * - 405 Method Not Allowed
      - Wenn die HTTP-Methode nicht erlaubt ist.
    * - 413 Payload Too Large
-     - Wenn der Request-Body die Größenbegrenzung überschreitet.
+     - Wenn der Anfrage-Body die Größenbegrenzung überschreitet.
    * - 415 Unsupported Media Type
      - Wenn ein nicht unterstützter ``Content-Type`` angegeben wurde.
    * - 500 Internal Server Error

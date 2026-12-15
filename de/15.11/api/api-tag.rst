@@ -33,7 +33,7 @@ Funktionsweise der Tags
   auch kein freigegebenes.
 - Nur der Besitzer kann ein Tag ändern, löschen und an Dokumente vergeben oder davon entfernen. Ein
   freigegebenes Tag eines anderen Benutzers kann nur angezeigt und zum Filtern verwendet werden.
-  Administratoren verwalten alle Tags im Verwaltungsbildschirm (siehe :doc:`../admin/tagtype-guide`).
+  Administratoren verwalten alle Tags in der Verwaltungsoberfläche (siehe :doc:`../admin/tagtype-guide`).
 - Ein Tag wird an die URL eines Dokuments vergeben, sodass jedes indexierte Dokument mit dieser URL
   es erhält. Die Ausnahme ist ein Tag mit virtuellem Host: Es wird nur an die Dokumente der
   Crawl-Einstellungen vergeben, die diesen virtuellen Host haben; dieselbe URL, die für zwei virtuelle
@@ -53,7 +53,7 @@ Jedes Tag hat zwei Bezeichner.
     ``id``.
 
 Ein Tag-Name wird NFKC-normalisiert, Leerzeichenfolgen werden zu einem Leerzeichen zusammengefasst,
-und Anfang und Ende werden getrimmt. Das Ergebnis muss 1 bis ``user.tag.name.max.length``
+und Leerzeichen am Anfang und Ende werden entfernt. Das Ergebnis muss 1 bis ``user.tag.name.max.length``
 (Standard: ``50``) Zeichen lang sein; Namen mit einem Steuer- oder Formatzeichen (etwa einem
 Nullbreitenzeichen oder einer Bidi-Überschreibung) werden abgelehnt.
 
@@ -148,7 +148,7 @@ Bei Erfolg (200) werden die folgenden Felder direkt unter ``response`` des gemei
 
    * - ``tags``
      - Die Tags des Aufrufers. Jedes hat ``id``, ``value``, ``name``, ``shared`` (``true`` für ein
-       freigegebenes Tag), ``sort_order`` und ``path_count`` (die Anzahl der URLs mit dem Tag).
+       freigegebenes Tag), ``sort_order`` (Sortierreihenfolge) und ``path_count`` (die Anzahl der URLs mit dem Tag).
 
 Tabelle: Antwortfelder
 
@@ -382,9 +382,9 @@ HTTP-Status zurück.
    * - Statuscode
      - Beschreibung
    * - 400 Bad Request
-     - Wenn die Anfrage ungültig ist, auch wenn Tags deaktiviert sind, der Tag-Name ungültig ist, ein
-       erforderliches Feld fehlt oder ``user.tag.max.tags`` bzw. ``user.tag.max.paths``
-       überschritten würde.
+     - Wenn die Anfrage ungültig ist. Dazu zählen deaktivierte Tags, ein ungültiger Tag-Name, ein
+       fehlendes erforderliches Feld und das Überschreiten von ``user.tag.max.tags`` bzw.
+       ``user.tag.max.paths``.
    * - 401 Unauthorized
      - Ohne Anmeldung (ein Zugriffstoken ersetzt sie nicht).
    * - 403 Forbidden

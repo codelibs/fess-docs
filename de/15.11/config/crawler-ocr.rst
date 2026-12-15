@@ -1,6 +1,6 @@
-==================================
-OCR-Konfiguration
-==================================
+=====================================================
+OCR-Konfiguration (Texterkennung in Bildern)
+=====================================================
 
 Übersicht
 =========
@@ -113,9 +113,9 @@ Geben Sie sie zum Beispiel in ``FESS_JAVA_OPTS`` an. Das ist in Docker-Umgebunge
 OCR für große PDFs überspringen
 -------------------------------
 
-Die OCR eines gescannten PDFs einer großen Zeichnung oder Karte kostet viel Zeit und Speicher.
+Gescannte PDFs großer Zeichnungen oder Karten benötigen für die OCR viel Zeit und Speicher.
 Mit ``crawler.document.ocr.pdf.max.size`` wird auf ein PDF, das größer als die angegebene Größe ist, keine OCR angewendet.
-So nehmen Sie zum Beispiel PDFs über 10 MB aus::
+Um zum Beispiel PDFs über 10 MB auszunehmen, geben Sie Folgendes an::
 
     crawler.document.ocr.pdf.max.size=10485760
 
@@ -212,11 +212,11 @@ Betriebshinweise
 ================
 
 - OCR ist rechenintensiv und verlangsamt das Crawling erheblich. Erwägen Sie, die Anzahl der Crawler-Threads zu verringern oder OCR nur für die Crawl-Konfigurationen zu aktivieren, die sie benötigen.
-- Bei neuen Web-Crawl-Konfigurationen schließt das standardmäßige Ausschlussmuster Bild-URLs (jpg, png, gif usw.) aus. Um Bilder auf einer Website zu crawlen, entfernen Sie diese aus „Ausgeschlossene URLs“. Beim Dateisystem-Crawl werden Bilder berücksichtigt.
+- Bei neuen Web-Crawl-Konfigurationen schließt das standardmäßige Ausschlussmuster Bild-URLs (jpg, png, gif usw.) aus. Um Bilder auf einer Website zu crawlen, entfernen Sie diese aus „Ausgeschlossene URLs“. Beim Dateisystem-Crawl werden Bilder ebenfalls gecrawlt.
 - Auch die Größenbeschränkungen des Crawlers gelten. Die Größenbeschränkung für die Indexierung je Dateityp (Standard: 10 MB) finden Sie unter :doc:`crawler-basic`.
 - Die OCR-Genauigkeit hängt von der Qualität des Scans ab. Handschrift wird im Allgemeinen nicht gut erkannt.
 - Tesseract erkennt die Ausrichtung einer auf dem Kopf stehenden Seite mit wenig Text unter Umständen nicht; scannen Sie Seiten daher aufrecht.
-- Dateien, die vor dem Aktivieren von OCR indexiert wurden, werden nicht automatisch per OCR verarbeitet. Bei aktiviertem inkrementellem Crawling ("Letzte Änderung prüfen" in :doc:`../admin/general-guide`) wird eine Datei, deren Änderungszeit sich nicht geändert hat, beim erneuten Crawling nicht noch einmal abgerufen. Um OCR auf diese Dateien anzuwenden, deaktivieren Sie "Letzte Änderung prüfen" für einen Crawl, oder löschen Sie die Dokumente aus dem Index und crawlen Sie erneut.
+- Dateien, die vor dem Aktivieren von OCR indexiert wurden, werden nicht automatisch per OCR verarbeitet. Bei aktiviertem inkrementellem Crawling („Letzte Änderung prüfen“ in :doc:`../admin/general-guide`) wird eine Datei, deren Änderungszeit sich nicht geändert hat, beim erneuten Crawling nicht noch einmal abgerufen. Um OCR auf diese Dateien anzuwenden, deaktivieren Sie „Letzte Änderung prüfen“ für einen Crawl, oder löschen Sie die Dokumente aus dem Index und crawlen Sie erneut.
 
 Hinweise zum Upgrade
 ====================

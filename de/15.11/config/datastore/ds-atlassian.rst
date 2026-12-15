@@ -25,16 +25,16 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie über "System" -> "Plugin" in der Administrationsoberfläche:
+Installieren Sie über „System“ -> „Plugin“ in der Verwaltungsoberfläche:
 
-1. Laden Sie ``fess-ds-atlassian-X.X.X.jar`` von Maven Central herunter
+1. Laden Sie ``fess-ds-atlassian-X.X.X.jar`` aus dem `CodeLibs-Repository <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-atlassian/>`__ herunter (ab Version 15.8.0 nicht mehr auf Maven Central verfügbar)
 2. Laden Sie es hoch und installieren Sie es über die Plugin-Verwaltung
 3. Starten Sie |Fess| neu
 
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ -> „Datenspeicher“ -> „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -412,7 +412,7 @@ OAuth 2.0-Zugriffstokens haben ein Ablaufdatum. Durch Konfiguration des Aktualis
 
     oauth2.refresh_token=your_refresh_token
 
-Bei einer Token-Aktualisierung werden das neue Zugriffstoken und das neue Aktualisierungstoken automatisch in der Datenspeicher-Konfiguration gespeichert, sodass nachfolgende Crawl-Vorgänge die aktualisierten Tokens verwenden (eine manuelle Aktualisierung ist nicht erforderlich).
+Bei einer Token-Aktualisierung werden das neue Zugriffstoken und das neue Aktualisierungstoken automatisch in den Parametern der Datenspeicher-Konfiguration gespeichert, sodass nachfolgende Crawl-Vorgänge die aktualisierten Tokens verwenden (eine manuelle Aktualisierung ist nicht erforderlich).
 
 Weiterführende Informationen
 ============================

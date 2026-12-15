@@ -90,9 +90,9 @@ Crawling von Firmen-Intranet-Sites
     Name: Firmenportal
     URL: http://intranet.example.com/
     Crawl-Intervall: Einmal täglich
-    Thread-Anzahl: 10
+    Anzahl der Threads: 10
     Tiefe: leer (unbegrenzt)
-    Maximale Zugriffszahl: 10000
+    Maximale Zugriffsanzahl: 10000
 
 Crawling öffentlicher Websites
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -102,9 +102,9 @@ Crawling öffentlicher Websites
     Name: Produkt-Site
     URL: https://www.example.com/products/
     Crawl-Intervall: Einmal wöchentlich
-    Thread-Anzahl: 5
+    Anzahl der Threads: 5
     Tiefe: 5
-    Maximale Zugriffszahl: 1000
+    Maximale Zugriffsanzahl: 1000
 
 Beispiele für Datei-Crawler-Konfiguration
 -----------------------------------------
@@ -117,7 +117,7 @@ Lokales Dateisystem
     Name: Dokumentenordner
     URL: file:///home/share/documents/
     Crawl-Intervall: Einmal täglich
-    Thread-Anzahl: 3
+    Anzahl der Threads: 3
     Tiefe: leer (unbegrenzt)
 
 SMB/CIFS (Windows-Dateifreigabe)
@@ -128,7 +128,7 @@ SMB/CIFS (Windows-Dateifreigabe)
     Name: Dateiserver
     URL: smb://fileserver.example.com/share/
     Crawl-Intervall: Einmal täglich
-    Thread-Anzahl: 5
+    Anzahl der Threads: 5
     Tiefe: leer (unbegrenzt)
 
 .. note::
@@ -277,17 +277,17 @@ Beschränkung der Hierarchietiefe für das Folgen von Links:
 - **leer (nicht gesetzt)**: Unbegrenzt (allen Links folgen)
 
 .. note::
-   Das Tiefe-Feld der Verwaltungsoberfläche akzeptiert nur ganze Zahlen >= 0.
+   Das Feld „Tiefe“ der Verwaltungsoberfläche akzeptiert nur ganze Zahlen >= 0.
    Für unbegrenztes Crawling lassen Sie das Feld leer (intern als ``-1`` behandelt, was unbegrenzt bedeutet).
 
-Maximale Zugriffszahl
-~~~~~~~~~~~~~~~~~~~~~
+Maximale Zugriffsanzahl
+~~~~~~~~~~~~~~~~~~~~~~~
 
 Obergrenze für die Anzahl zu crawlender Seiten:
 
 ::
 
-    Maximale Zugriffszahl: 1000
+    Maximale Zugriffsanzahl: 1000
 
 Stoppt nach dem Crawling von 1000 Seiten. Wird das Feld leer gelassen, ist die Anzahl unbegrenzt (keine Obergrenze).
 
@@ -391,8 +391,8 @@ Standardreihenfolge wird verwendet.
 .. note::
    Die Werte ``config.crawl.order=sequential`` und ``config.crawl.order=random`` aus früheren Versionen funktionieren weiterhin.
 
-URLs ohne Beachtung der Groß-/Kleinschreibung
------------------------------------------------
+Groß-/Kleinschreibung in URLs
+-----------------------------
 
 Manche Server liefern dieselbe Seite für URLs, die sich nur in der Groß-/Kleinschreibung unterscheiden, etwa ``/Docs/Index.html`` und ``/docs/index.html``. Standardmäßig behandelt |Fess| diese als verschiedene URLs und indexiert jede als eigenes Dokument.
 
@@ -411,8 +411,8 @@ Beachten Sie Folgendes:
 
 - URL-Filter (einzuschließende/auszuschließende URLs), Pfadzuordnung, reguläre Ausdrücke von Labels und das Feld ``url`` erhalten die in Kleinbuchstaben umgewandelte URL. Schreiben Sie die Muster in Kleinbuchstaben.
 - Prozentcodierte Nicht-ASCII-Zeichen werden nicht umgewandelt. URLs mit ``s3:`` und ``gcs:`` bleiben unverändert, da Objektschlüssel zwischen Groß- und Kleinschreibung unterscheiden.
-- Dokumente, die bereits unter URLs in gemischter Schreibweise indexiert sind, werden nicht umgewandelt. Löschen Sie sie auf der Suchseite (Systeminformationen > Suche) der Administrationsoberfläche und crawlen Sie erneut.
-- Data-Store-Crawls sind nicht abgedeckt. Um die ``url`` eines Data-Store-Crawls umzuwandeln, verwenden Sie das Skript der Data-Store-Konfiguration.
+- Dokumente, die bereits unter URLs in gemischter Schreibweise indexiert sind, werden nicht umgewandelt. Löschen Sie sie auf der Suchseite (Systeminformationen > Suche) der Verwaltungsoberfläche und crawlen Sie erneut.
+- Datenspeicher-Crawls sind nicht abgedeckt. Um die ``url`` eines Datenspeicher-Crawls umzuwandeln, verwenden Sie das Skript der Datenspeicher-Konfiguration.
 
 Konfiguration der Dateigröße
 ============================
@@ -470,10 +470,10 @@ Sie können Obergrenzen für zu indizierende Größen nach Dateityp festlegen.
 
 ::
 
-                    <postConstruct name="addMaxLength">
-                            <arg>"application/pdf"</arg>
-                            <arg>5242880</arg><!-- 5M -->
-                    </postConstruct>
+    <postConstruct name="addMaxLength">
+            <arg>"application/pdf"</arg>
+            <arg>5242880</arg><!-- 5M -->
+    </postConstruct>
 
 .. warning::
    Bei größeren Dateigrößen erhöhen Sie auch die Crawler-Speichereinstellungen.
@@ -890,9 +890,9 @@ Bestimmte Seiten werden nicht gecrawlt
 
    - Überprüfen Sie, ob die Hierarchietiefe der Links die Tiefenbeschränkung überschreitet
 
-5. **Maximale Zugriffszahl**
+5. **Maximale Zugriffsanzahl**
 
-   - Überprüfen Sie, ob die maximale Zugriffszahl erreicht wurde
+   - Überprüfen Sie, ob die maximale Zugriffsanzahl erreicht wurde
 
 Crawling ist langsam
 --------------------
@@ -933,9 +933,9 @@ Empfehlungen für Crawl-Konfiguration
 3. **Tiefenbeschränkung konfigurieren**
 
    Konfigurieren Sie eine angemessene Tiefe entsprechend der Site-Struktur.
-   Verwenden Sie das leere Feld (unbegrenzt) nur zum Crawling der gesamten Site.
+   Lassen Sie die Tiefe nur dann leer (unbegrenzt), wenn Sie die gesamte Site crawlen.
 
-4. **Maximale Zugriffszahl konfigurieren**
+4. **Maximale Zugriffsanzahl konfigurieren**
 
    Legen Sie eine Obergrenze fest, um unerwartetes Crawling großer Seitenmengen zu vermeiden.
 
@@ -968,11 +968,11 @@ Referenzinformationen
 - :doc:`crawler-thumbnail` - Thumbnail-Konfiguration
 - :doc:`setup-memory` - Speicherkonfiguration
 - :doc:`admin-logging` - Protokollkonfiguration
-- :doc:`../admin/webconfig-guide` - Web-Crawl (Website-Suche)
-- :doc:`../admin/fileconfig-guide` - Datei-Crawl (Dateiserver-Suche)
-- :doc:`../admin/dataconfig-guide` - Datenspeicher-Crawl (Datenbank-Suche)
-- :doc:`datastore/index` - Datenspeicher-Konnektoren Leitfaden
-- :doc:`search-basic` - Suchfunktionen
 - :doc:`datastore/ds-overview` - Übersicht Datenspeicher-Crawling (Datenbanken und andere Datenquellen)
 - :doc:`datastore/ds-database` - Datenbank-Crawling-Konfiguration
 - :doc:`rank-fusion` - Hybride Suche und Rank Fusion
+- :doc:`../admin/webconfig-guide`
+- :doc:`../admin/fileconfig-guide`
+- :doc:`../admin/dataconfig-guide`
+- :doc:`datastore/index`
+- :doc:`search-basic`

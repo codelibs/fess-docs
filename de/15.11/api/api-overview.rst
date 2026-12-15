@@ -12,7 +12,7 @@ Durch die Verwendung der API kann |Fess| auch in bestehenden Websystemen und Sin
 .. note::
 
    In |Fess| 15.7 wurde die API auf **v2** erneuert. Die bisherige JSON-Such-API
-   und die Chat-API unter ``/api/v1`` wurden abgekündigt und in ``/api/v2``
+   und die Chat-API unter ``/api/v1`` wurden entfernt und in ``/api/v2``
    zusammengeführt. Clients, die ``/api/v1`` verwenden, sollten auf ``/api/v2``
    migrieren.
 
@@ -64,7 +64,7 @@ Es gilt stets: ``response.status >= 1`` entspricht einem HTTP-Statuscode von ``4
 Feldnamen
 ---------
 
-Alle JSON-Schlüssel – einschließlich Request-Body, Response-Body und SSE-Ereignisdaten – werden einheitlich in ``snake_case`` geschrieben.
+Alle JSON-Schlüssel – einschließlich Anfrage-Body, Antwort-Body und SSE-Ereignisdaten – werden einheitlich in ``snake_case`` geschrieben.
 
 Fehlerantwort
 =============
@@ -89,7 +89,7 @@ Im Fehlerfall wird dem Envelope ein ``error``-Objekt hinzugefügt.
    * - code
      - Stabiler Fehlercode (``snake_case``). Clients sollten diesen Wert als Basis für die Lokalisierung verwenden.
    * - message
-     - Für Menschen lesbarer Fehlermeldungstext. Meldungen, für die es eine Übersetzung gibt, etwa die Ablehnung von Suchparametern oder von Eingaben an die Tag-API, werden in der Sprache des Request-Headers ``Accept-Language`` zurückgegeben (fehlt der Header ``Accept-Language``, auf Englisch); die übrigen (zum Beispiel ``internal error`` oder ``invalid access token``) sind in jeder Sprache derselbe englische Text. ``code`` und der HTTP-Statuscode ändern sich nicht mit der Sprache, daher sollte der Client anhand von ``code`` entscheiden, nicht anhand des Textes von ``message``. Wenn alle Meldungen in der Sprache des Benutzers angezeigt werden müssen, sollte der Client den ``code`` zur Lokalisierung nutzen.
+     - Für Menschen lesbarer Fehlermeldungstext. Meldungen, für die es eine Übersetzung gibt, etwa die Ablehnung von Suchparametern oder von Eingaben an die Tag-API, werden in der Sprache des Anfrage-Headers ``Accept-Language`` zurückgegeben (fehlt der Header ``Accept-Language``, auf Englisch); die übrigen (zum Beispiel ``internal error`` oder ``invalid access token``) sind in jeder Sprache derselbe englische Text. ``code`` und der HTTP-Statuscode ändern sich nicht mit der Sprache, daher sollte der Client anhand von ``code`` entscheiden, nicht anhand des Textes von ``message``. Wenn alle Meldungen in der Sprache des Benutzers angezeigt werden müssen, sollte der Client den ``code`` zur Lokalisierung nutzen.
    * - details
      - Optionales Objekt mit zusätzlichen strukturierten Informationen (kann fehlen). Nur einige Endpunkte liefern dieses Feld. Beispielsweise bettet :doc:`api-health` einen Snapshot des Suchmaschinenclusters unter ``error.details.engine`` ein.
 
@@ -114,7 +114,7 @@ Abhängig von ``error.code`` wird ein standardmäßiger HTTP-Statuscode zurückg
      - Authentifizierung erforderlich oder Anmeldedaten ungültig.
    * - ``forbidden``
      - 403
-     - Nicht erlaubt (z. B. fehlender oder abgelaufener CSRF-Token).
+     - Nicht erlaubt (z. B. fehlendes oder abgelaufenes CSRF-Token).
    * - ``password_change_required``
      - 403
      - Die Anmeldesitzung muss zuerst ihr Passwort ändern (siehe :ref:`api-password-change-required`).
@@ -126,13 +126,13 @@ Abhängig von ``error.code`` wird ein standardmäßiger HTTP-Statuscode zurückg
      - HTTP-Methode nicht erlaubt. Der ``Allow``-Header listet die unterstützten Methoden auf.
    * - ``not_acceptable``
      - 406
-     - Anfrage nicht akzeptierbar. Reservierter Code, der derzeit von keinem Endpunkt zurückgegeben wird (eine Anfrage wird nicht wegen des Werts des ``Accept``-Headers abgelehnt).
+     - Die Anfrage kann nicht akzeptiert werden. Reservierter Code, der derzeit von keinem Endpunkt zurückgegeben wird (eine Anfrage wird nicht wegen des Werts des ``Accept``-Headers abgelehnt).
    * - ``conflict``
      - 409
      - Ressourcenkonflikt aufgetreten.
    * - ``payload_too_large``
      - 413
-     - Request-Body überschreitet die Größenbegrenzung.
+     - Der Anfrage-Body überschreitet die Größenbegrenzung.
    * - ``unsupported_media_type``
      - 415
      - Nicht unterstützter ``Content-Type`` (die meisten Endpunkte erfordern ``application/json``).
@@ -211,17 +211,17 @@ CSRF-Token
 ----------
 
 Für zustandsändernde Anfragen (``POST`` / ``PUT`` / ``DELETE``) ist der ``X-Fess-CSRF-Token``-Header erforderlich.
-Der CSRF-Token kann auf folgende Weise abgerufen werden:
+Das CSRF-Token kann auf folgende Weise abgerufen werden:
 
 - Feld ``csrf_token`` in der Antwort von ``POST /auth/login``
 - Antwort von ``GET /ui/config`` (Feld ``csrf_token``, wenn ``csrf_required=true``)
 
-Der Token wird bei jedem Anmelde-, Abmelde- oder Passwortänderungsvorgang rotiert.
+Das Token wird bei jedem Anmelde-, Abmelde- oder Passwortänderungsvorgang rotiert.
 
 .. note::
 
    Die CSRF-Überprüfung erfolgt **vor** der Authentifizierung. Daher erhalten
-   zustandsändernde Anfragen ohne gültige Sitzung und ohne gültigen CSRF-Token
+   zustandsändernde Anfragen ohne gültige Sitzung und ohne gültiges CSRF-Token
    den Fehler ``403 forbidden`` statt ``401 auth_required``. ``/auth/login``
    ist von der CSRF-Überprüfung ausgenommen, da vor dem Anmelden noch kein
    Token vorhanden ist.
@@ -261,7 +261,7 @@ API-Typen
      - Hauptendpunkte
      - Beschreibung
    * - :doc:`search <api-search>`
-     - ``/search`` , ``/documents/all``
+     - ``/search``, ``/documents/all``
      - API zum Suchen von Dokumenten und zum vollständigen Abruf aller Dokumente (Scroll).
    * - :doc:`label <api-label>`
      - ``/labels``
@@ -273,19 +273,19 @@ API-Typen
      - ``/popular-words``
      - API zum Abrufen beliebter Suchbegriffe.
    * - :doc:`related <api-related>`
-     - ``/related-queries`` , ``/related-content``
+     - ``/related-queries``, ``/related-content``
      - API zum Abrufen verwandter Abfragen und verwandter Inhalte.
    * - :doc:`health <api-health>`
      - ``/health``
      - API zum Abrufen des Zustands des Suchmaschinenclusters.
    * - :doc:`auth <api-auth>`
-     - ``/auth/login`` , ``/auth/logout`` , ``/auth/me`` , ``/auth/password``
+     - ``/auth/login``, ``/auth/logout``, ``/auth/me``, ``/auth/password``
      - API für Authentifizierungs- und Sitzungsoperationen (Anmelden, Abmelden, Authentifizierungsstatus abrufen, Passwort ändern).
    * - :doc:`ui <api-uiconfig>`
      - ``/ui/config``
      - API zum Abrufen der Anfangskonfiguration (UI-Einstellungen) für SPAs.
    * - :doc:`favorite <api-favorite>`
-     - ``/favorites`` , ``/documents/{docId}/favorite``
+     - ``/favorites``, ``/documents/{docId}/favorite``
      - API zum Verwalten von favorisierten Dokumenten.
    * - :doc:`click <api-click>`
      - ``/click``
@@ -300,7 +300,7 @@ API-Typen
      - ``/search/summary``
      - API zum Abrufen einer KI-Zusammenfassung der Suchergebnisse (experimentell).
    * - :doc:`chat <api-chat>`
-     - ``/chat`` , ``/chat/stream``
+     - ``/chat``, ``/chat/stream``
      - API zur Nutzung des KI-Suchmodus (RAG-Chat).
 
 Tabelle: API-Typen

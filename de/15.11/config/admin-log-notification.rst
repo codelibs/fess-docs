@@ -275,7 +275,7 @@ Benachrichtigungen werden nicht gesendet
 
 4. **Geplanten Job überprüfen**
 
-   Überprüfen Sie unter **System** → **Scheduler**, ob der Job **Log Notification** aktiviert ist.
+   Überprüfen Sie unter **System** → **Scheduler**, ob der Job „Log Notification“ aktiviert ist.
    Ist dieser Job deaktiviert, werden keine Benachrichtigungen gesendet.
 
 5. **Protokolle überprüfen**

@@ -60,8 +60,8 @@ Wo die Variable gesetzt wird, hängt davon ab, wie |Fess| gestartet wird:
 - Docker: Übergeben Sie sie mit ``environment:`` in ``compose.yaml`` oder mit ``docker run -e``. ``docker inspect`` zeigt den Wert jedem, der den Docker-Socket verwenden kann.
 - RPM-/DEB-Pakete (systemd): ``/etc/sysconfig/fess`` (bei DEB ``/etc/default/fess``) wird als systemd-``EnvironmentFile`` gelesen. Fügen Sie daher eine Zeile ``FESS_CONFIG_<KEY>=value`` ohne ``export`` hinzu. Das SysV-Init-Skript gibt nur eine feste Liste von Variablen an |Fess| weiter, schreiben Sie dort also ``export FESS_CONFIG_<KEY>=value``. Die Datei sollte nur für ``root`` lesbar sein.
 
-Standard-Skriptsprache
-----------------------
+Standard-Skript
+---------------
 
 ``crawler.default.script`` wurde in |Fess| 15.9 entfernt, und jede Dokument-Boosting-Regel wählt ihren Skripttyp jetzt einzeln auf der Seite :doc:`../admin/boostdoc-guide` aus.
 
@@ -100,7 +100,7 @@ Grundkonfiguration
      - Beschreibung
      - Standard
    * - ``crawler.document.max.site.length``
-     - Maximale Zeichenlänge des Sitenamenfelds
+     - Maximale Zeichenlänge des Site-Namen-Felds
      - ``100``
    * - ``crawler.document.site.encoding``
      - Codierung der Dokumentsite
@@ -214,7 +214,7 @@ Unterstützte Protokolle
      - Protokolle für Datei-Crawling
      - ``file,smb,smb1,ftp``
    * - ``crawler.crawling.data.encoding``
-     - Kodierung der Crawl-Daten
+     - Codierung der Crawl-Daten
      - ``UTF-8``
 
 Konfigurationsbeispiel
@@ -928,7 +928,7 @@ Durch Ausschluss von Bildern, CSS, JavaScript-Dateien usw. wird die Crawl-Geschw
     # URL-Ausschlussmuster
     .*\.(jpg|jpeg|png|gif|css|js|ico)$
 
-**4. Retry-Einstellungen**
+**4. Einstellungen für Wiederholungen**
 
 Die Anzahl der HTTP-Crawl-Wiederholungsversuche (Standard: 5) und das Wiederholungsintervall (Standard: 500 ms) sind fest eingebaut und können nicht über das Feld „Konfigurationsparameter“ einer Crawl-Konfiguration geändert werden. Um die Wartezeit bei nicht reagierenden URLs zu verkürzen, passen Sie die oben beschriebenen Timeouts an oder schließen Sie nicht benötigte URLs aus.
 
@@ -986,8 +986,8 @@ Schließen Sie unnötige Elemente (Navigation, Werbung usw.) aus.
         description=digest:string\n\
         keywords=label:string
 
-Fehlersuche
-======================
+Fehlerbehebung
+==============
 
 Speichermangel
 --------------
@@ -1057,12 +1057,12 @@ Bestimmte Inhalte können nicht extrahiert werden
 
 3. Bei dynamisch durch JavaScript generierten Inhalten alternative Methoden (z. B. API-Crawling) in Betracht ziehen
 
-Zeichenkodierungsprobleme treten auf
+Zeichencodierungsprobleme treten auf
 ------------------------------------
 
 **Symptome:**
 
-- Zeichenkodierungsprobleme in Suchergebnissen
+- Zeichencodierungsprobleme in Suchergebnissen
 - Bestimmte Sprachen werden nicht korrekt angezeigt
 
 **Gegenmaßnahmen:**
@@ -1126,7 +1126,7 @@ S3-Crawler
 .. note::
    Die Unterstützung für Amazon S3 und S3-kompatible Speicher kommt aus dem Plugin
    ``fess-storage-s3``, das nicht Teil der Distribution ist. Installieren Sie es über die
-   Seite **System > Plugin** in der Administrationsoberfläche oder mit
+   Seite **System > Plugin** in der Verwaltungsoberfläche oder mit
    ``bin/fess-setup install plugin fess-storage-s3``.
 
 Konfiguration für das Crawling von S3 und S3-kompatiblem Speicher (wie MinIO).
@@ -1156,7 +1156,7 @@ Fügen Sie Folgendes zu „Konfigurationsparameter“ in den Datei-Crawl-Einstel
      - (unbegrenzt)
    * - ``client.maxCachedContentSize``
      - Maximale Größe (Bytes), die im Arbeitsspeicher gecacht wird; größere Inhalte werden in einer temporären Datei gespeichert
-     - ``1048576`` (1MB)
+     - ``1048576`` (1 MB)
    * - ``client.accessTimeout``
      - Zugriffs-Timeout (Sekunden). Deaktiviert, wenn nicht gesetzt
      - (unbegrenzt)
@@ -1177,7 +1177,7 @@ GCS-Crawler
 .. note::
    Die Unterstützung für Google Cloud Storage kommt aus dem Plugin ``fess-storage-gcs``, das
    nicht Teil der Distribution ist. Installieren Sie es über die Seite **System > Plugin** in
-   der Administrationsoberfläche oder mit ``bin/fess-setup install plugin fess-storage-gcs``.
+   der Verwaltungsoberfläche oder mit ``bin/fess-setup install plugin fess-storage-gcs``.
 
 Konfiguration für das Crawling von Google Cloud Storage.
 Fügen Sie Folgendes zu „Konfigurationsparameter“ in den Datei-Crawl-Einstellungen hinzu.
@@ -1203,7 +1203,7 @@ Fügen Sie Folgendes zu „Konfigurationsparameter“ in den Datei-Crawl-Einstel
      - (unbegrenzt)
    * - ``client.maxCachedContentSize``
      - Maximale Größe (Bytes), die im Arbeitsspeicher gecacht wird; größere Inhalte werden in einer temporären Datei gespeichert
-     - ``1048576`` (1MB)
+     - ``1048576`` (1 MB)
    * - ``client.accessTimeout``
      - Zugriffs-Timeout (Sekunden). Deaktiviert, wenn nicht gesetzt
      - (unbegrenzt)
@@ -1309,7 +1309,7 @@ Die folgenden Parameter werden mit dem Präfix ``client.`` in
      - (leer)
 
 .. note::
-   Eine Seite, die sich mit ``location.replace(...)`` oder ``<meta http-equiv="refresh" content="0;url=...">`` selbst auf eine andere Seite weiterleitet, wird wie eine Weiterleitung behandelt: Das Ziel wird anhand der URL-Filter der Crawl-Konfiguration geprüft und unter seiner eigenen URL indiziert; ein Ziel außerhalb des Crawls wird ohne Fehler-URL übersprungen. Löst eine Weiterleitung erst aus, nachdem ``client.renderedState`` erreicht wurde (zum Beispiel ein Timer von einigen Sekunden bei ``NETWORKIDLE``), wird die Seite so indiziert, wie sie vor der Weiterleitung war; ``client.contentWaitDuration`` kann das abdecken.
+   Eine Seite, die sich mit ``location.replace(...)`` oder ``<meta http-equiv="refresh" content="0;url=...">`` selbst auf eine andere Seite weiterleitet, wird wie eine Weiterleitung behandelt: Das Ziel wird anhand der URL-Filter der Crawl-Konfiguration geprüft und unter seiner eigenen URL indiziert; ein Ziel außerhalb des Crawls wird ohne Fehler-URL übersprungen. Löst eine Weiterleitung erst aus, nachdem ``client.renderedState`` erreicht wurde (zum Beispiel ein Timer von einigen Sekunden bei ``NETWORKIDLE``), wird die Seite so indiziert, wie sie vor der Weiterleitung war; in diesem Fall können Sie die Wartezeit mit ``client.contentWaitDuration`` verlängern.
 
 Konfigurationsbeispiel
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -1425,9 +1425,9 @@ zurückliest.
 
     client.blockedResourceTypes=image,media,font,ping,beacon,cspreport
 
-Geben Sie nur Typen an, die ein Crawl nicht liest. Indem weniger der Ressourcen
-abgerufen werden, die eine Seite nur für die Anzeige benötigt (etwa Bilder und Schriftarten), verringern sich
-sowohl die Dauer eines Crawls als auch das übertragene Datenvolumen.
+Geben Sie nur Typen an, die ein Crawl nicht liest. Wenn weniger Ressourcen abgerufen werden, die eine Seite nur für die Anzeige
+benötigt (etwa Bilder und Schriftarten), verringern sich sowohl die Dauer eines
+Crawls als auch das übertragene Datenvolumen.
 
 .. warning::
    Geben Sie ``document`` nicht an. Der Abruf der Seite selbst würde blockiert
