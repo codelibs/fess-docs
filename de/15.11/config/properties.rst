@@ -2458,7 +2458,7 @@ Web
     - Anzahl der Hervorhebungsfragmente, die aus jedem übergroßen Dokument für den Antwortkontext entnommen werden.
     - ``5``
   * - rag.chat.history.assistant.content
-    - Verlaufsinhaltsmodus für Assistenten-Nachrichten. smart_summary           - Assistenten-Text verwerfen, pro Gesprächsrunde nur vergangene Suchabfrage + referenzierte Titel behalten (Standard, empfohlen) full                    - gesamte Assistenten-Antwort senden source_titles           - Text + Suffix aus referenzierten Titeln source_titles_and_urls  - nur "[References: title (url), ...]" truncated               - Assistenten-Antwort bei history.assistant.max.chars abschneiden none                    - Assistenten-Gesprächsrunden aus dem Verlauf verwerfen
+    - Verlaufsinhaltsmodus für Assistenten-Nachrichten. smart_summary: Assistenten-Text verwerfen, pro Gesprächsrunde nur vergangene Suchabfrage + referenzierte Titel behalten (Standard, empfohlen); full: gesamte Assistenten-Antwort senden; source_titles: Text + Suffix aus referenzierten Titeln; source_titles_and_urls: nur "[References: title (url), ...]"; truncated: Assistenten-Antwort bei history.assistant.max.chars abschneiden; none: Assistenten-Gesprächsrunden aus dem Verlauf verwerfen.
     - ``smart_summary``
   * - rag.chat.history.titles.max.count
     - Maximale Anzahl referenzierter Dokumenttitel, die pro Gesprächsrunde im Verlaufsmodus smart_summary enthalten sind.
@@ -2467,7 +2467,7 @@ Web
     - Maximale Anzahl von Teilen, in die ein Dokument aufgeteilt wird, wenn über ein einzelnes Dokument gechattet wird, das länger als das LLM-Kontextbudget ist. Jeder Teil wird separat zusammengefasst, und die Zusammenfassungen werden zur Antwort kombiniert; Teile über dieser Anzahl werden nicht verwendet. Eine Anfrage zu einem solchen Dokument führt in jeder Gesprächsrunde bis zu so viele LLM-Aufrufe plus einen für die Antwort aus.
     - ``10``
   * - rag.chat.response.language
-    - Sprache, in der das LLM antworten soll. browser  - die Sprache des Browsers oder der UI-Locale des Benutzers; keine Anweisung für Englisch (Standard) none     - keine Sprachanweisung; das LLM antwortet normalerweise in der Sprache der Frage en, ja.. - immer in dieser Sprache antworten
+    - Sprache, in der das LLM antworten soll. browser: die Sprache des Browsers oder der UI-Locale des Benutzers; keine Anweisung für Englisch (Standard); none: keine Sprachanweisung; das LLM antwortet normalerweise in der Sprache der Frage; en, ja..: immer in dieser Sprache antworten.
     - ``browser``
   * - rag.summary.enabled
     - [Experimental] Ob die KI-Zusammenfassung oberhalb der Suchergebnisse (POST /api/v2/search/summary) aktiviert ist. Sie benötigt ein konfiguriertes LLM (rag.llm.name), aber nicht rag.chat.enabled; der Chat wird dadurch also nicht freigegeben.

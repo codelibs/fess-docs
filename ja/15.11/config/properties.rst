@@ -2458,7 +2458,7 @@ Web
     - 回答コンテキスト用に、サイズの大きい各ドキュメントから取り出すハイライトフラグメント数。
     - ``5``
   * - rag.chat.history.assistant.content
-    - アシスタントメッセージの履歴コンテンツモード。smart_summary - アシスタントの本文を破棄し、ターンごとに過去の検索クエリ + 参照したタイトルのみを保持（デフォルト、推奨） full - アシスタントの応答全体を送信 source_titles - 本文 + 参照したタイトルを末尾に付加 source_titles_and_urls - "[References: title (url), ...]" のみ truncated - history.assistant.max.charsでアシスタントの応答を切り詰める none - 履歴からアシスタントのターンを破棄
+    - アシスタントメッセージの履歴コンテンツモード。smart_summary: アシスタントの本文を破棄し、ターンごとに過去の検索クエリ + 参照したタイトルのみを保持（デフォルト、推奨）；full: アシスタントの応答全体を送信；source_titles: 本文 + 参照したタイトルを末尾に付加；source_titles_and_urls: "[References: title (url), ...]" のみ；truncated: history.assistant.max.charsでアシスタントの応答を切り詰める；none: 履歴からアシスタントのターンを破棄。
     - ``smart_summary``
   * - rag.chat.history.titles.max.count
     - smart_summary履歴モードで、ターンごとに含める参照ドキュメントタイトルの最大数。
@@ -2467,7 +2467,7 @@ Web
     - LLMのコンテキスト予算より長い単一のドキュメントについてチャットするときに、ドキュメントを分割するパーツの最大数。各パーツは個別に要約され、要約は回答にまとめられます。この数を超えるパーツは使用されません。そのようなドキュメントに関するリクエストは、毎ターン、最大でこの数のLLM呼び出しに加えて回答用の1回のLLM呼び出しを行います。
     - ``10``
   * - rag.chat.response.language
-    - LLMに回答を求める言語。browser - ユーザーのブラウザーまたはUIロケールの言語。英語の場合は指示なし（デフォルト） none - 言語の指示なし。LLMは通常、質問と同じ言語で回答する en, ja.. - 常にこの言語で回答する
+    - LLMに回答を求める言語。browser: ユーザーのブラウザーまたはUIロケールの言語。英語の場合は指示なし（デフォルト）；none: 言語の指示なし。LLMは通常、質問と同じ言語で回答する；en, ja..: 常にこの言語で回答する。
     - ``browser``
   * - rag.summary.enabled
     - [Experimental] 検索結果の上のAI要約（POST /api/v2/search/summary）を有効にするかどうか。LLM（rag.llm.name）の設定が必要ですが rag.chat.enabled は不要なので、これによってチャットが公開されることはありません。

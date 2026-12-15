@@ -80,6 +80,29 @@ def _properties_unescape(value: str) -> str:
     return "".join(out)
 
 
+# An indented "name - meaning" comment line is an item of a list of values. Joined with a
+# space it would read as one run-on sentence, so the items become "name: meaning; ...".
+_LIST_ITEM = re.compile(r"^\s{2,}(\S.*?)\s+-\s+(\S.*?)\s*$")
+_ITEM_MARK = "\0"
+
+
+def _join_description(parts: list[str]) -> str:
+    out = ""
+    for part in parts:
+        is_item = part.startswith(_ITEM_MARK)
+        text = part[len(_ITEM_MARK):] if is_item else part
+        if not out:
+            out = text
+        elif is_item and out_is_item:
+            out += "; " + text
+        else:
+            out += " " + text
+        out_is_item = is_item
+    if out and parts[-1].startswith(_ITEM_MARK) and out[-1] not in ".!?":
+        out += "."
+    return out
+
+
 def parse_properties(text: str) -> list[Section]:
     """Read fess_config.properties into the sections, groups and entries it already has.
 
@@ -119,7 +142,8 @@ def parse_properties(text: str) -> list[Section]:
             body = line.lstrip("#").strip()
             # Skip the decorative rules that frame a banner and the file header.
             if body and not set(body) <= set("_/= -"):
-                description.append(body)
+                item = _LIST_ITEM.match(line.lstrip("#"))
+                description.append(_ITEM_MARK + "%s: %s" % item.groups() if item else body)
             i += 1
             continue
         match = _KEY.match(line)
@@ -132,7 +156,7 @@ def parse_properties(text: str) -> list[Section]:
             i += 1
             raw = raw[:-1] + lines[i]
         group().entries.append(
-            Entry(match.group(1), _properties_unescape(raw.strip()), " ".join(description))
+            Entry(match.group(1), _properties_unescape(raw.strip()), _join_description(description))
         )
         description = []
         i += 1

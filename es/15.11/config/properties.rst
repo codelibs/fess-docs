@@ -2458,7 +2458,7 @@ Web
     - Número de fragmentos de resaltado que se toman de cada documento sobredimensionado para el contexto de la respuesta.
     - ``5``
   * - rag.chat.history.assistant.content
-    - Modo de contenido del historial para los mensajes del asistente. smart_summary - descarta el cuerpo del asistente y conserva solo la consulta de búsqueda pasada y los títulos referenciados por turno (predeterminado, recomendado) full - envía la respuesta completa del asistente source_titles - cuerpo + sufijo de títulos referenciados source_titles_and_urls - solo "[References: title (url), ...]" truncated - trunca la respuesta del asistente en history.assistant.max.chars none - descarta los turnos del asistente del historial
+    - Modo de contenido del historial para los mensajes del asistente. smart_summary: descarta el cuerpo del asistente y conserva solo la consulta de búsqueda pasada y los títulos referenciados por turno (predeterminado, recomendado); full: envía la respuesta completa del asistente; source_titles: cuerpo + sufijo de títulos referenciados; source_titles_and_urls: solo "[References: title (url), ...]"; truncated: trunca la respuesta del asistente en history.assistant.max.chars; none: descarta los turnos del asistente del historial.
     - ``smart_summary``
   * - rag.chat.history.titles.max.count
     - Número máximo de títulos de documentos referenciados que se incluyen por turno en el modo de historial smart_summary.
@@ -2467,7 +2467,7 @@ Web
     - Número máximo de partes en que se divide un documento cuando se chatea sobre un único documento más largo que el presupuesto de contexto del LLM. Cada parte se resume por separado y los resúmenes se combinan en la respuesta; las partes que superan este número no se usan. Una solicitud sobre un documento así realiza hasta este número de llamadas al LLM más una para la respuesta, en cada turno.
     - ``10``
   * - rag.chat.response.language
-    - Idioma en el que se pide al LLM que responda. browser - el idioma del navegador del usuario o de la configuración regional de la UI; sin instrucción para el inglés (predeterminado) none - sin instrucción de idioma; el LLM suele responder en el idioma de la pregunta en, ja.. - responder siempre en este idioma
+    - Idioma en el que se pide al LLM que responda. browser: el idioma del navegador del usuario o de la configuración regional de la UI; sin instrucción para el inglés (predeterminado); none: sin instrucción de idioma; el LLM suele responder en el idioma de la pregunta; en, ja..: responder siempre en este idioma.
     - ``browser``
   * - rag.summary.enabled
     - [Experimental] Si el resumen con IA encima de los resultados de búsqueda (POST /api/v2/search/summary) está habilitado. Necesita un LLM configurado (rag.llm.name), pero no rag.chat.enabled, por lo que el chat no queda expuesto.

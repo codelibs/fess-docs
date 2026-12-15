@@ -107,6 +107,11 @@ class ParseProperties(unittest.TestCase):
         entry = self.sections[1].groups[0].entries[0]
         self.assertEqual(entry.description, "The number of results.")
 
+    def test_joins_a_list_of_values_into_items(self):
+        text = "#> G\n\n# Mode.\n#   full   - send all\n#   none   - send nothing\nmode=full\n"
+        entry = parse_properties(text)[0].groups[0].entries[0]
+        self.assertEqual(entry.description, "Mode. full: send all; none: send nothing.")
+
     def test_strips_whitespace_around_the_separator(self):
         sections = parse_properties("#> G\n\n# Desc.\ndomain.title = Fess\n")
         self.assertEqual(sections[0].groups[0].entries[0].default, "Fess")

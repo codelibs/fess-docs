@@ -2458,7 +2458,7 @@ HTTP
     - 답변 컨텍스트를 위해 크기가 큰 문서마다 가져오는 하이라이트 프래그먼트 수.
     - ``5``
   * - rag.chat.history.assistant.content
-    - 어시스턴트 메시지의 이력 콘텐츠 모드입니다. smart_summary - 어시스턴트 본문은 제외하고 턴마다 과거 검색 쿼리와 참조한 제목만 유지(기본값, 권장) full - 어시스턴트 응답 전체를 전송 source_titles - 본문 + 참조한 제목 접미 source_titles_and_urls - "[References: title (url), ...]" 만 truncated - history.assistant.max.chars 에서 어시스턴트 응답을 잘라냄 none - 이력에서 어시스턴트 턴을 제외
+    - 어시스턴트 메시지의 이력 콘텐츠 모드입니다. smart_summary: 어시스턴트 본문은 제외하고 턴마다 과거 검색 쿼리와 참조한 제목만 유지(기본값, 권장); full: 어시스턴트 응답 전체를 전송; source_titles: 본문 + 참조한 제목 접미; source_titles_and_urls: "[References: title (url), ...]" 만; truncated: history.assistant.max.chars 에서 어시스턴트 응답을 잘라냄; none: 이력에서 어시스턴트 턴을 제외.
     - ``smart_summary``
   * - rag.chat.history.titles.max.count
     - smart_summary 이력 모드에서 턴마다 포함하는 참조 문서 제목의 최대 수.
@@ -2467,7 +2467,7 @@ HTTP
     - LLM 컨텍스트 예산보다 긴 단일 문서에 대해 채팅할 때 문서를 분할하는 파트의 최대 수입니다. 각 파트는 개별적으로 요약되고 요약들이 답변으로 결합되며, 이 수를 넘는 파트는 사용되지 않습니다. 이러한 문서에 대한 요청은 매 턴마다 최대 이 수만큼의 LLM 호출에 답변용 호출 1회를 더해 수행합니다.
     - ``10``
   * - rag.chat.response.language
-    - LLM에게 답변을 요청하는 언어입니다. browser - 사용자 브라우저 또는 UI 로캘의 언어. 영어에 대한 지시는 없음(기본값) none - 언어 지시 없음. LLM은 보통 질문의 언어로 답변함 en, ja.. - 항상 이 언어로 답변
+    - LLM에게 답변을 요청하는 언어입니다. browser: 사용자 브라우저 또는 UI 로캘의 언어. 영어에 대한 지시는 없음(기본값); none: 언어 지시 없음. LLM은 보통 질문의 언어로 답변함; en, ja..: 항상 이 언어로 답변.
     - ``browser``
   * - rag.summary.enabled
     - [Experimental] 검색 결과 위의 AI 요약(POST /api/v2/search/summary)을 활성화할지 여부. LLM(rag.llm.name) 설정이 필요하지만 rag.chat.enabled 는 필요하지 않으므로, 이로 인해 채팅이 공개되지는 않습니다.

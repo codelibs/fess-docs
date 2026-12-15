@@ -2458,7 +2458,7 @@ Web
     - 从每个超大文档中获取并用于回答上下文的高亮片段数。
     - ``5``
   * - rag.chat.history.assistant.content
-    - 助手消息的历史内容模式。smart_summary - 丢弃助手正文，每轮仅保留过去的搜索查询和参照标题（默认，推荐） full - 发送完整的助手响应 source_titles - 正文加参照标题后缀 source_titles_and_urls - 仅 "[References: title (url), ...]" truncated - 在 history.assistant.max.chars 处截断助手响应 none - 从历史中丢弃助手轮次
+    - 助手消息的历史内容模式。smart_summary: 丢弃助手正文，每轮仅保留过去的搜索查询和参照标题（默认，推荐）；full: 发送完整的助手响应；source_titles: 正文加参照标题后缀；source_titles_and_urls: 仅 "[References: title (url), ...]"；truncated: 在 history.assistant.max.chars 处截断助手响应；none: 从历史中丢弃助手轮次。
     - ``smart_summary``
   * - rag.chat.history.titles.max.count
     - smart_summary 历史模式下每轮包含的参照文档标题的最大数量。
@@ -2467,7 +2467,7 @@ Web
     - 针对长于 LLM 上下文预算的单个文档进行聊天时，将该文档拆分成的最大部分数。每个部分会分别生成摘要，这些摘要会被合并为回答；超出该数量的部分不会被使用。针对此类文档的请求，每一轮最多产生这么多次 LLM 调用，外加一次用于生成回答的调用。
     - ``10``
   * - rag.chat.response.language
-    - 要求 LLM 使用的回答语言。browser - 用户浏览器或 UI 区域设置的语言；英语时不添加指示（默认） none - 不添加语言指示；LLM 通常使用问题所用的语言回答 en, ja.. - 始终使用该语言回答
+    - 要求 LLM 使用的回答语言。browser: 用户浏览器或 UI 区域设置的语言；英语时不添加指示（默认）；none: 不添加语言指示；LLM 通常使用问题所用的语言回答；en, ja..: 始终使用该语言回答。
     - ``browser``
   * - rag.summary.enabled
     - [Experimental] 是否启用搜索结果上方的 AI 摘要（POST /api/v2/search/summary）。它需要配置 LLM（rag.llm.name），但不需要 rag.chat.enabled，因此不会借此开放聊天。
