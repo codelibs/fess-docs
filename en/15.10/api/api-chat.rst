@@ -246,7 +246,11 @@ cURL Example
 
 .. code-block:: bash
 
+    # Get a CSRF token (response.csrf_token) and its session cookie, then put the token in <token>
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -d '{"message":"What is Fess?","session_id":"abc123def456"}'
@@ -347,7 +351,11 @@ cURL Example
 
 .. code-block:: bash
 
+    # Get a CSRF token (response.csrf_token) and its session cookie, then put the token in <token>
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat/stream" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
@@ -445,7 +453,11 @@ cURL Example
 
 .. code-block:: bash
 
+    # Get a CSRF token (response.csrf_token) and its session cookie, then put the token in <token>
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X DELETE "http://localhost:8080/api/v2/chat/sessions/abc123def456" \
+         -b cookies.txt \
          -H "X-Fess-CSRF-Token: <token>"
 
 Security

@@ -460,7 +460,11 @@ Chat API 提供以下3个端点。
 
 .. code-block:: bash
 
+    # 获取 CSRF 令牌（response.csrf_token）和会话 Cookie，并将令牌填入 <token>
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -d '{"message":"请告诉我Fess的安装方法"}'
@@ -498,7 +502,11 @@ Chat API 提供以下3个端点。
 
 .. code-block:: bash
 
+    # 获取 CSRF 令牌（response.csrf_token）和会话 Cookie，并将令牌填入 <token>
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat/stream" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \

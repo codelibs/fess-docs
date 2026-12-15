@@ -462,7 +462,11 @@ Chat API は以下の3つのエンドポイントを提供します。
 
 .. code-block:: bash
 
+    # CSRF トークン（response.csrf_token）とセッション Cookie を取得し、トークンを <token> に指定する
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -d '{"message":"Fessのインストール方法を教えてください"}'
@@ -500,7 +504,11 @@ Chat API は以下の3つのエンドポイントを提供します。
 
 .. code-block:: bash
 
+    # CSRF トークン（response.csrf_token）とセッション Cookie を取得し、トークンを <token> に指定する
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat/stream" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
