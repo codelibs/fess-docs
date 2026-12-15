@@ -32,7 +32,7 @@ Bang 的识别条件
 
 搜索界面和 ``/api/v2/search`` 支持重定向：API 返回 ``redirect_url`` （请参阅 :doc:`../api/api-search`），|Fess| 内置的 ``bootstrap`` 主题会跳转到该 URL。其他主题需要进行同样的处理。
 
-聊天、MCP、v1 API 和经典 JSON API、管理界面的搜索等无法重定向的调用方，不会把搜索发送到其他网站。它们会移除 bang，并搜索搜索词的其余部分。
+聊天、MCP、v1 API 和经典 JSON API、管理界面的搜索等无法重定向的调用方，不会把搜索发送到其他网站。它们会移除 bang，并以搜索词的其余部分进行搜索。
 
 定义 Bang
 =========
