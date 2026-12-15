@@ -246,7 +246,7 @@ Tous les champs sont obligatoires.
      - Selon quel critère les résultats de recherche sont réduits (``result.collapsed``) : ``none``, ``minhash`` (contenu similaire) ou ``host``.
    * - ``user_tag``
      - boolean
-     - Si les tags propres à chaque utilisateur sont activés (``user.tag.enabled``) : les endpoints des tags (``/api/v2/tags``, ``/api/v2/documents/{docId}/tags``) répondent et les résultats de recherche portent ``tags``.
+     - Si les tags propres à chaque utilisateur sont activés (``user.tag.enabled``) : les points de terminaison des tags (``/api/v2/tags``, ``/api/v2/documents/{docId}/tags``) répondent et les résultats de recherche portent ``tags``.
    * - ``popular_word``
      - boolean
      - Indique si la fonctionnalité de mots populaires est activée.

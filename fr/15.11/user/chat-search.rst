@@ -109,7 +109,7 @@ Restreindre le périmètre de recherche
 -----------------------------------------
 
 Selon le thème utilisé, le bouton « Filtre » situé en haut de l'écran permet de restreindre le
-périmètre de recherche selon des critères tels que le label, le type de fichier, la date de mise à
+périmètre de recherche selon des critères tels que l'étiquette, le type de fichier, la date de mise à
 jour ou la taille. Cela est utile lorsque vous souhaitez interroger l'IA sur un sous-ensemble précis
 de documents.
 
@@ -262,7 +262,7 @@ Remarques importantes
 - l'historique de conversation est conservé temporairement en mémoire sur le serveur ; il est
   supprimé lors de l'expiration de la session, de l'exécution de « Nouvelle conversation » ou d'un
   redémarrage du serveur
-- comme pour la recherche classique, le contrôle d'accès par rôle (permission) et par label
+- comme pour la recherche classique, le contrôle d'accès par rôle (permission) et par étiquette
   s'applique : les documents non consultables par l'utilisateur ne peuvent pas servir de base à la
   réponse
 - selon la configuration du système, des journaux peuvent être enregistrés

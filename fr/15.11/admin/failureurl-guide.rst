@@ -17,7 +17,7 @@ Gestion
 Affichage
 ---------
 
-Pour ouvrir la page de liste pour vérifier les URL en échec, cliquez sur [Informations système > URL en échec] dans le menu de gauche.
+Pour ouvrir la page de liste pour vérifier les URL en échec, cliquez sur [Informations système > URL d'échec] dans le menu de gauche.
 
 |image0|
 

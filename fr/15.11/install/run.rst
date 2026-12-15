@@ -267,8 +267,8 @@ Si vous avez défini un nouveau mot de passe à la première connexion, vous pou
 
 Créez une configuration pour explorer les sites ou systèmes de fichiers à rechercher.
 
-1. Cliquez sur « Explorateur » → « Web » dans le menu de gauche
-2. Cliquez sur le bouton « Nouveau »
+1. Cliquez sur « Robot d'exploration » → « Web » dans le menu de gauche
+2. Cliquez sur le bouton « Créer nouveau »
 3. Saisissez les informations nécessaires :
 
    - **Nom** : Nom de la configuration d'exploration (exemple : Site Web de l'entreprise)

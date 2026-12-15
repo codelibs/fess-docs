@@ -1,6 +1,6 @@
-====================
+=====================
 Configuration requise
-====================
+=====================
 
 Cette page décrit la configuration matérielle et logicielle requise pour exécuter |Fess|.
 

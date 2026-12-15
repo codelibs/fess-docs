@@ -22,7 +22,7 @@ Retourne le HTML en cache d'un document tel qu'il a été stocké lors de l'expl
 
 Ce point de terminaison applique le même filtrage par permissions (rôles) que la recherche. Un document auquel les rôles de l'appelant n'ont pas accès retourne ``not_found`` (404), comme s'il n'existait pas.
 
-Si le paramètre de connexion obligatoire (« Connexion obligatoire » dans les paramètres système) est activé et que l'appelant est anonyme, une erreur ``auth_required`` (401) est retournée.
+Si le paramètre de connexion obligatoire (« Connexion requise » dans les paramètres système) est activé et que l'appelant est anonyme, une erreur ``auth_required`` (401) est retournée.
 
 Paramètres de requête
 ---------------------

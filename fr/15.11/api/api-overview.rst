@@ -137,7 +137,7 @@ Le code de statut HTTP par défaut est déterminé en fonction de ``error.code``
      - ``Content-Type`` non pris en charge (la plupart des points de terminaison requièrent ``application/json``).
    * - ``rate_limited``
      - 429
-     - Limite de tentatives propre à un endpoint (connexion, changement de mot de passe, chat, etc.) dépassée. L'en-tête ``Retry-After`` indique le nombre de secondes d'attente.
+     - Limite de tentatives propre à un point de terminaison (connexion, changement de mot de passe, chat, etc.) dépassée. L'en-tête ``Retry-After`` indique le nombre de secondes d'attente.
    * - ``internal_error``
      - 500
      - Une erreur interne s'est produite sur le serveur.
