@@ -112,7 +112,7 @@ Minimal Configuration
     # Set LLM provider to Ollama
     rag.llm.name=ollama
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -138,7 +138,7 @@ Recommended Configuration (Production)
     # LLM provider setting
     rag.llm.name=ollama
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 

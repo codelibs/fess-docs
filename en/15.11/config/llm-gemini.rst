@@ -85,7 +85,7 @@ The LLM provider (``rag.llm.name``) is selected from the administration screen o
 fess_config.properties Settings
 --------------------------------
 
-Add the AI search mode enable setting to ``app/WEB-INF/conf/fess_config.properties``.
+Add the AI search mode enable setting to ``app/WEB-INF/classes/fess_config.properties``.
 
 ::
 
@@ -107,7 +107,7 @@ Minimal Configuration
     # Set LLM provider to Gemini
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -130,7 +130,7 @@ Recommended Configuration (Production)
     # Set LLM provider to Gemini
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 

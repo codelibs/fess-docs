@@ -85,7 +85,7 @@ LLMプロバイダーの選択（ ``rag.llm.name`` ）は管理画面または `
 fess_config.propertiesの設定
 ----------------------------
 
-``app/WEB-INF/conf/fess_config.properties`` にAI検索モード機能の有効化設定を追加します。
+``app/WEB-INF/classes/fess_config.properties`` にAI検索モード機能の有効化設定を追加します。
 
 ::
 
@@ -107,7 +107,7 @@ LLMプロバイダー名（ ``rag.llm.name`` ）は管理画面（管理画面 >
     # LLMプロバイダーをGeminiに設定
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -130,7 +130,7 @@ LLMプロバイダー名（ ``rag.llm.name`` ）は管理画面（管理画面 >
     # LLMプロバイダーをGeminiに設定
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 

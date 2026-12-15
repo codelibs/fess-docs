@@ -112,7 +112,7 @@ LLM関連の設定は複数の設定ファイルに分かれています。
     # LLMプロバイダーをOllamaに設定
     rag.llm.name=ollama
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -138,7 +138,7 @@ LLM関連の設定は複数の設定ファイルに分かれています。
     # LLMプロバイダー設定
     rag.llm.name=ollama
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 

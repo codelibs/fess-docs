@@ -53,7 +53,7 @@ Core Settings (fess_config.properties)
 ---------------------------------------
 
 Basic settings for enabling AI mode functionality.
-Configure in ``app/WEB-INF/conf/fess_config.properties``.
+Configure in ``app/WEB-INF/classes/fess_config.properties``.
 
 ::
 
@@ -595,7 +595,7 @@ Enabling the AI Summary
 -----------------------
 
 1. Install the ``fess-llm-*`` plugin of the LLM provider and select it with ``rag.llm.name`` (see :doc:`llm-overview`).
-2. Set the following in ``app/WEB-INF/conf/fess_config.properties`` (in Docker, ``-Dfess.config.rag.summary.enabled=true`` in ``FESS_JAVA_OPTS`` or the environment variable ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true``) and restart |Fess|.
+2. Set the following in ``app/WEB-INF/classes/fess_config.properties`` (in Docker, ``-Dfess.config.rag.summary.enabled=true`` in ``FESS_JAVA_OPTS`` or the environment variable ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true``) and restart |Fess|.
 
    ::
 
@@ -676,7 +676,7 @@ and accessing ``/chat`` redirects back to the top page.
 1. Is ``rag.chat.enabled=true`` set?
 
    - Docker: confirm that ``-Dfess.config.rag.chat.enabled=true`` is included in ``FESS_JAVA_OPTS``
-   - Package install: confirm it is written in ``app/WEB-INF/conf/fess_config.properties``
+   - Package install: confirm it is written in ``app/WEB-INF/classes/fess_config.properties``
 
 2. Is the matching ``fess-llm-*`` plugin installed?
 

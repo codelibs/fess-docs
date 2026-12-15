@@ -389,7 +389,7 @@ Zusammenfassen ähnlicher Dokumente (Collapse)
 
 Einstellungen für die Collapse-Funktion, die die Dokumente einer Gruppe zu einem Treffer zusammenfasst und gebündelt anzeigt.
 Wonach zusammengefasst wird, legen Sie in der Administrationsoberfläche unter [System > Allgemein] bei „Doppelte Ergebnisse ausblenden“ fest (siehe :doc:`../admin/general-guide`):
-``minhash`` fasst ähnliche (nahezu doppelte) Dokumente anhand des Feldes ``content_minhash_bits`` zusammen, ``host`` die Dokumente eines Hosts und ``site`` die Dokumente einer Site.
+``minhash`` fasst ähnliche (nahezu doppelte) Dokumente anhand des Feldes ``content_minhash_bits`` zusammen und ``host`` die Dokumente eines Hosts.
 ``query.collapse.inner.hits.name`` ist das Präfix der Antwortschlüssel eines zusammengefassten Treffers (Standardwert ``collapsed_docs``): Ein Treffer, der mehrere Dokumente vertritt, enthält ``collapsed_docs_count`` und ``collapsed_docs_group``;
 ``query.collapse.inner.hits.size`` ist die Anzahl der Dokumente, die pro Gruppe abgerufen werden (``0`` bedeutet kein Abruf);
 ``query.collapse.inner.hits.sorts`` gibt die Sortierreihenfolge beim Abruf dieser Dokumente an;

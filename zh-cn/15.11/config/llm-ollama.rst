@@ -112,7 +112,7 @@ LLM相关配置分布在多个配置文件中。
     # 将LLM提供商设置为Ollama
     rag.llm.name=ollama
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -138,7 +138,7 @@ LLM相关配置分布在多个配置文件中。
     # LLM提供商设置
     rag.llm.name=ollama
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 

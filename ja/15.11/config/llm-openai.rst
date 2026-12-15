@@ -83,7 +83,7 @@ OpenAI連携機能はプラグインとして提供されています。使用�
 
 設定項目は用途に応じて以下の2つのファイルに分かれています。
 
-- ``app/WEB-INF/conf/fess_config.properties`` - |Fess| 本体の設定およびLLMプロバイダー固有の設定
+- ``app/WEB-INF/classes/fess_config.properties`` - |Fess| 本体の設定およびLLMプロバイダー固有の設定
 - ``system.properties`` / 管理画面（管理画面 > システム > 全般） - ``rag.llm.name`` の設定のみ
 
 最小構成
@@ -96,7 +96,7 @@ OpenAI連携機能はプラグインとして提供されています。使用�
     # LLMプロバイダーをOpenAIに設定
     rag.llm.name=openai
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -119,7 +119,7 @@ OpenAI連携機能はプラグインとして提供されています。使用�
     # LLMプロバイダー設定
     rag.llm.name=openai
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 

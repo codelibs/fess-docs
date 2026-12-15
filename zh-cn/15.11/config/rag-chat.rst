@@ -55,7 +55,7 @@ AI搜索模式功能的配置分为核心配置和提供商配置两部分。
 ----------------------------------
 
 启用AI搜索模式功能的基本配置。
-在 ``app/WEB-INF/conf/fess_config.properties`` 中进行设置。
+在 ``app/WEB-INF/classes/fess_config.properties`` 中进行设置。
 
 ::
 
@@ -595,7 +595,7 @@ AI 摘要根据搜索的前几条命中结果写出一段简短的回答，并�
 ------------
 
 1. 安装 LLM 提供商的 ``fess-llm-*`` 插件，并通过 ``rag.llm.name`` 选择它（请参阅 :doc:`llm-overview` ）。
-2. 在 ``app/WEB-INF/conf/fess_config.properties`` 中进行如下设置，然后重启 |Fess| （在 Docker 中，在 ``FESS_JAVA_OPTS`` 中加入 ``-Dfess.config.rag.summary.enabled=true`` ，或设置环境变量 ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true`` ）。
+2. 在 ``app/WEB-INF/classes/fess_config.properties`` 中进行如下设置，然后重启 |Fess| （在 Docker 中，在 ``FESS_JAVA_OPTS`` 中加入 ``-Dfess.config.rag.summary.enabled=true`` ，或设置环境变量 ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true`` ）。
 
    ::
 
@@ -675,7 +675,7 @@ AI 摘要的提示词内置于 |Fess| 。它不会从插件的 ``fess_llm++.xml`
 1. 是否设置了 ``rag.chat.enabled=true``
 
    - Docker: ``FESS_JAVA_OPTS`` 中是否包含 ``-Dfess.config.rag.chat.enabled=true``
-   - 软件包安装: ``app/WEB-INF/conf/fess_config.properties`` 中是否填写
+   - 软件包安装: ``app/WEB-INF/classes/fess_config.properties`` 中是否填写
 
 2. 对应的 ``fess-llm-*`` 插件是否已安装
 

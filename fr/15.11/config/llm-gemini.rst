@@ -85,7 +85,7 @@ La sélection du fournisseur LLM ( ``rag.llm.name`` ) s'effectue via l'administr
 Configuration de fess_config.properties
 -----------------------------------------
 
-Ajoutez la configuration d'activation de la fonctionnalité de mode de recherche IA dans ``app/WEB-INF/conf/fess_config.properties``.
+Ajoutez la configuration d'activation de la fonctionnalité de mode de recherche IA dans ``app/WEB-INF/classes/fess_config.properties``.
 
 ::
 
@@ -107,7 +107,7 @@ Configuration minimale
     # Definir le fournisseur LLM sur Gemini
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties`` :
+``app/WEB-INF/classes/fess_config.properties`` :
 
 ::
 
@@ -130,7 +130,7 @@ Configuration recommandée (environnement de production)
     # Definir le fournisseur LLM sur Gemini
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties`` :
+``app/WEB-INF/classes/fess_config.properties`` :
 
 ::
 

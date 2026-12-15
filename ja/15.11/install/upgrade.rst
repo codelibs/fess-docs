@@ -711,7 +711,7 @@ AI要約は 15.11 の新しい Experimental の機能で、既定では無効で
 チャット API の LLM エラーのステータス
 --------------------------------------
 
-``POST /api/v2/chat`` は、LLM の失敗にそれぞれのステータスを返すようになりました。15.10 までは、これらはすべて ``500`` の ``internal_error`` でした。15.11 では、LLM がレート制限中、接続できない、応答が遅すぎる、認証情報が拒否された、モデルがない、または利用できない場合は ``503`` の ``service_unavailable`` を返し、 ``error.details.error_code`` に LLM のエラーコードが入ります。失敗を ``500`` だけで扱っていたクライアントは、 ``503`` も扱ってください。 :doc:`../api/api-chat` を参照してください。
+``POST /api/v2/chat`` は、LLM の失敗に専用のステータスを返すようになりました。15.10 までは、これらはすべて ``500`` の ``internal_error`` でした。15.11 では、LLM がレート制限中、接続できない、応答が遅すぎる、認証情報が拒否された、モデルがない、または利用できない場合は ``503`` の ``service_unavailable`` を返し、 ``error.details.error_code`` に LLM のエラーコードが入ります。失敗を ``500`` だけで扱っていたクライアントは、 ``503`` も扱ってください。 :doc:`../api/api-chat` を参照してください。
 
 .. _upgrade-1511-too-long-search-parameters:
 
@@ -1042,7 +1042,7 @@ Tika 4 で新たに加わったメタデータは、ほかのメタデータと�
 
 - Tesseract のファイルの ``timeoutSeconds`` は ``timeoutMillis`` になりました。|Fess| は ``timeoutSeconds`` を ``timeoutMillis``\ （値を 1000 倍）に変換しますが、今後は ``timeoutMillis`` にミリ秒で記述してください。``crawler.document.ocr.timeout`` は引き続き秒単位です。
 - PDF のファイルの ``ocrStrategy``、``ocrDPI``、``ocrImageType``、``ocrImageFormatName``、``ocrImageQuality``、``ocrRenderingStrategy``、``accessChecker``、``renderer`` などのプロパティは、Tika 4 の ``PDFParserConfig`` から削除されました。|Fess| はこれらを無視し、``fess-crawler.log`` に警告を出力します。この場合、PDF の OCR は Tika 4 の既定の動作（自動）に従います。つまり、``tesseract`` が使用でき、|Fess| で OCR が有効なときに、テキストの少ないページに対して OCR が実行されます。
-- ``tesseract`` の場所は ``tika.xml`` では設定できなくなり、Tesseract のファイルの ``tesseractPath``、``tessdataPath``、``imageMagickPath`` も効果がありません。``tesseract``（および使用する場合は ImageMagick）は、クローラープロセスの ``PATH`` から見つかる必要があります。
+- ``tesseract`` の場所は ``tika.xml`` では設定できなくなり、Tesseract のファイルの ``tesseractPath``、``tessdataPath``、``imageMagickPath`` も効果がありません。``tesseract``\ （および使用する場合は ImageMagick）は、クローラープロセスの ``PATH`` から見つかる必要があります。
 
 文字エンコーディングの判定
 --------------------------
@@ -1071,7 +1071,7 @@ Tika 4 がテキストファイルについて報告する文字エンコーデ�
 クロール設定などのパーミッション欄に ``(deny) {user}name`` のように ``(deny)`` の後に空白を入れて書くと、15.9 では拒否として保存されず、空白付きの文字列がそのまま保存されました。さらに、その設定を編集画面で開いて更新すると、許可（``{user}name``）に変わりました。
 15.11 ではこのような記述を変換して保存することはしません。管理画面と管理 API は、``(deny)`` や ``(allow)`` の後ろ、または ``{user}``、``{group}``、``{role}`` の前に空白がある記述を受け付けず、パーミッション欄にエラーを表示します。空白を入れずに ``(deny){user}name`` または ``(allow){user}name`` の形で記述してください。``{user}``、``{group}``、``{role}`` のいずれも伴わない ``(deny)`` の行は保存されません。
 
-15.9 以前に保存した設定は自動では直りません。管理画面にはその記述が保存されたまま、先頭に空白が付いた形で表示され、そのまま保存すると上記のエラーになります。``(deny)`` を使っているクロール設定のパーミッション欄を確認し、該当する行を ``(deny){user}name``（または ``(allow){user}name``）の形で入力し直して保存してから再クロールしてください。
+15.9 以前に保存した設定は自動では直りません。管理画面にはその記述が保存されたまま、先頭に空白が付いた形で表示され、そのまま保存すると上記のエラーになります。``(deny)`` を使っているクロール設定のパーミッション欄を確認し、該当する行を ``(deny){user}name``\ （または ``(allow){user}name``）の形で入力し直して保存してから再クロールしてください。
 
 監査ログの制御文字
 ------------------

@@ -83,13 +83,13 @@ Basic Configuration
 
 Configuration items are divided into the following two files based on their purpose.
 
-- ``app/WEB-INF/conf/fess_config.properties`` - |Fess| core settings and LLM provider-specific settings
+- ``app/WEB-INF/classes/fess_config.properties`` - |Fess| core settings and LLM provider-specific settings
 - ``system.properties`` (Administration > System > General) - LLM provider selection (``rag.llm.name`` only)
 
 Minimal Configuration
 ---------------------
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -112,7 +112,7 @@ Minimal Configuration
 Recommended Configuration (Production)
 ---------------------------------------
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 

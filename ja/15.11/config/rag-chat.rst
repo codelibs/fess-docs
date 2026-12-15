@@ -56,7 +56,7 @@ AI検索モード機能の設定は、コア設定とプロバイダー設定の
 ----------------------------------
 
 AI検索モード機能を有効にするための基本設定です。
-``app/WEB-INF/conf/fess_config.properties`` に設定します。
+``app/WEB-INF/classes/fess_config.properties`` に設定します。
 
 ::
 
@@ -597,7 +597,7 @@ AI要約を有効にする
 ------------------
 
 1. LLM プロバイダーの ``fess-llm-*`` プラグインをインストールし、 ``rag.llm.name`` で選択します（ :doc:`llm-overview` を参照）。
-2. ``app/WEB-INF/conf/fess_config.properties`` に次を設定して、 |Fess| を再起動します（Docker では、 ``FESS_JAVA_OPTS`` に ``-Dfess.config.rag.summary.enabled=true`` を入れるか、環境変数 ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true`` を設定します）。
+2. ``app/WEB-INF/classes/fess_config.properties`` に次を設定して、 |Fess| を再起動します（Docker では、 ``FESS_JAVA_OPTS`` に ``-Dfess.config.rag.summary.enabled=true`` を入れるか、環境変数 ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true`` を設定します）。
 
    ::
 
@@ -677,7 +677,7 @@ AI検索モードボタンが検索画面に表示されない
 1. ``rag.chat.enabled=true`` が設定されているか
 
    - Docker の場合: ``FESS_JAVA_OPTS`` に ``-Dfess.config.rag.chat.enabled=true`` が含まれているか
-   - パッケージインストールの場合: ``app/WEB-INF/conf/fess_config.properties`` に記述されているか
+   - パッケージインストールの場合: ``app/WEB-INF/classes/fess_config.properties`` に記述されているか
 
 2. 対応する ``fess-llm-*`` プラグインがインストールされているか
 
