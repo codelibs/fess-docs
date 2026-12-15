@@ -55,8 +55,8 @@ Se configura en ``app/WEB-INF/classes/fess_config.properties``.
      - ``16``
      - Número de bits cero iniciales que debe tener el hash del proof-of-work. Cada incremento de 1 duplica la cantidad media de cálculo. Si se establece en 0, no se realiza el proof-of-work y solo se comprueba lo que declara el navegador.
    * - ``bot.challenge.paths``
-     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
-     - Rutas que exigen un pase (sin incluir la ruta de contexto). Se aplica a las rutas indicadas y a todo lo que cuelga de ellas (para ``/search``, ``/search/...``).
+     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1,/json,/suggest``
+     - Rutas que exigen un pase (sin incluir la ruta de contexto). Se aplica a las rutas indicadas y a todo lo que cuelga de ellas (para ``/search``, ``/search/...``). Las comprobaciones de estado (``/api/v1/health``, ``/api/v2/health``) nunca se ven afectadas.
    * - ``bot.challenge.exempt.ips``
      - (vacío)
      - IP de clientes exentas del desafío. Indique, por ejemplo, las IP utilizadas para la monitorización. Detrás de un proxy inverso que no envía ``X-Forwarded-For``, todos los clientes aparecen con la IP del proxy, por lo que no debe indicar ``127.0.0.1``.
@@ -74,6 +74,8 @@ No se exige pase a las siguientes solicitudes.
 - Solicitudes desde una dirección IP incluida en ``bot.challenge.exempt.ips``
 - Solicitudes cuyo User-Agent contiene alguno de los valores de ``bot.challenge.exempt.user.agents``
 - Solicitudes a la API que llevan un token de acceso registrado y dentro de su periodo de validez (consulte :doc:`../admin/accesstoken-guide`)
+
+Si su monitorización llama a ``/json?type=ping``, incluya su dirección IP en ``bot.challenge.exempt.ips`` o envíe un token de acceso. Las comprobaciones de estado (``/api/v1/health``, ``/api/v2/health``) no requieren pase, por lo que no necesitan ninguna exención.
 
 Si desea que los motores de búsqueda indexen una instancia pública, conserve el valor predeterminado ``Googlebot,bingbot``. Como el User-Agent se puede falsificar, esta exención significa que toda la comprobación se puede eludir con una sola cabecera.
 
@@ -99,7 +101,13 @@ Limitaciones
 - Como el pase se puede reutilizar hasta que caduca, el cálculo del proof-of-work se realiza una vez por pase, no una vez por solicitud.
 - Los clientes que llaman a la API desde un navegador de otro origen (como los widgets que usan CORS) siempre son rechazados, porque no se envía la Cookie ``SameSite=Lax``.
 - La página de desafío no tiene textos traducidos (solo una línea ``<noscript>`` en inglés).
-- Algunas rutas no se aplican de forma predeterminada: ``/api/v2/suggest-words`` (se llama antes de la primera búsqueda), ``/go/``, las miniaturas y el antiguo ``/suggest``. Añádalas a ``bot.challenge.paths`` si lo necesita.
+- Las siguientes rutas no se aplican de forma predeterminada.
+
+  - ``/api/v2/suggest-words`` y ``/api/v2/popular-words``: el tema incluido las llama desde la página principal. La página principal no está afectada, por lo que en el primer acceso el visitante no tiene pase allí; si añade estas rutas, dejan de mostrarse las sugerencias y las palabras populares.
+  - ``/api/v2/labels``: algunos temas la llaman desde la página principal.
+  - ``/mcp`` (plugin de servidor MCP): los clientes MCP no pueden ejecutar el desafío. Para protegerla, establezca ``mcp.auth.mode`` en ``fess_token`` para que se exija un token de acceso. No se admite añadir ``/mcp`` a ``bot.challenge.paths``: devuelve la página HTML del desafío incluso con un token de acceso.
+  - ``/go/`` y las miniaturas: añádalas a ``bot.challenge.paths`` si lo necesita.
+
 - Si necesita bloquear de forma fiable, utilice un proxy inverso o un WAF situado delante (límite de tasa, servicios de protección contra bots, etc.).
 
 Registros

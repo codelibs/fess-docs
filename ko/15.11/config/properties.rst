@@ -419,8 +419,8 @@ one, fill in ``properties.po`` beside this file.
     - proof-of-work 해시에 필요한 선행 0 비트 수. 1비트가 늘 때마다 평균 연산량이 두 배가 됩니다. 0 이면 proof-of-work을 하지 않고 브라우저가 알려 주는 내용만 확인합니다.
     - ``16``
   * - bot.challenge.paths
-    - 통행증 Cookie가 필요한 경로 접두사(컨텍스트 경로 제외, 쉼표로 구분).
-    - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
+    - 통행증 Cookie가 필요한 경로 접두사(컨텍스트 경로 제외, 쉼표로 구분). 헬스 체크(/api/v1/health, /api/v2/health)는 대상이 되지 않습니다.
+    - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1,/json,/suggest``
   * - bot.challenge.exempt.ips
     - 챌린지를 건너뛰는 클라이언트 IP 의 쉼표 구분 목록(모니터링 등). 기본값은 비어 있습니다. X-Forwarded-For 를 보내지 않는 리버스 프록시 뒤에서는 모든 클라이언트가 프록시 주소로 보입니다.
     - (empty)

@@ -55,8 +55,8 @@
      - ``16``
      - proof-of-work 的哈希值必须具有的前导零比特数。每增加 1，平均计算量翻倍。设为 0 时不进行 proof-of-work，仅确认浏览器的自我申报。
    * - ``bot.challenge.paths``
-     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
-     - 要求通行证的路径（不含上下文路径）。指定的路径及其下级（ ``/search`` 则为 ``/search/...`` ）为对象。
+     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1,/json,/suggest``
+     - 要求通行证的路径（不含上下文路径）。指定的路径及其下级（ ``/search`` 则为 ``/search/...`` ）为对象。健康检查（ ``/api/v1/health`` 、 ``/api/v2/health`` ）不会成为对象。
    * - ``bot.challenge.exempt.ips``
      - （空）
      - 免除挑战的客户端 IP。指定监控用 IP 等。在不发送 ``X-Forwarded-For`` 的反向代理之后，所有客户端都显示为代理的 IP，因此请不要指定 ``127.0.0.1``。
@@ -74,6 +74,8 @@
 - 来自 ``bot.challenge.exempt.ips`` 所含 IP 地址的请求
 - User-Agent 包含 ``bot.challenge.exempt.user.agents`` 中任一项的请求
 - 对 API 的请求中，持有已注册且在有效期内的访问令牌的请求（请参阅 :doc:`../admin/accesstoken-guide` ）
+
+如果监控使用 ``/json?type=ping`` ，请将监控端的 IP 地址指定到 ``bot.challenge.exempt.ips`` ，或附带访问令牌。健康检查（ ``/api/v1/health`` 、 ``/api/v2/health`` ）不需要通行证，因此无需设置免除。
 
 如果希望搜索引擎对公开实例建立索引，请保留默认的 ``Googlebot,bingbot`` 。由于 User-Agent 可以伪造，这一免除意味着整个检查可以通过一个标头绕过。
 
@@ -99,7 +101,13 @@
 - 通行证在到期前可以重复使用，因此 proof-of-work 的计算是每个通行证 1 次，而不是每个请求 1 次。
 - 从其他源的浏览器调用 API 的客户端（使用 CORS 的小部件等），由于不会发送 ``SameSite=Lax`` 的 Cookie，因此始终会被拒绝。
 - 挑战页面没有翻译后的文案（仅有英文的 ``<noscript>`` 1 行）。
-- 默认不作为对象的路径有：``/api/v2/suggest-words`` （在第一次搜索之前被调用）、``/go/``、缩略图以及旧的 ``/suggest``。如有需要，请添加到 ``bot.challenge.paths``。
+- 以下路径默认不作为对象。
+
+  - ``/api/v2/suggest-words`` 和 ``/api/v2/popular-words`` ：附带的主题会从首页调用它们。首页不是对象，首次访问的用户在首页没有通行证，因此添加这些路径后，将不再显示搜索建议和热门词。
+  - ``/api/v2/labels`` ：部分主题会从首页调用。
+  - ``/mcp`` （MCP 服务器插件）：MCP 客户端无法执行挑战。如需保护，请将 ``mcp.auth.mode`` 设置为 ``fess_token`` ，使访问令牌成为必需。不支持将 ``/mcp`` 添加到 ``bot.challenge.paths``：即使带有访问令牌也会返回 HTML 挑战页面。
+  - ``/go/`` 和缩略图：如有需要，请添加到 ``bot.challenge.paths``。
+
 - 如需可靠拦截，请使用前端的反向代理或 WAF（速率限制、机器人防护服务等）。
 
 日志

@@ -419,8 +419,8 @@ one, fill in ``properties.po`` beside this file.
     - proof-of-work哈希必须具有的前导零比特数。每增加一个比特，平均计算量翻倍。设为 0 时不进行proof-of-work，只检查浏览器报告的内容。
     - ``16``
   * - bot.challenge.paths
-    - 需要通行证 Cookie 的路径前缀（不含上下文路径），以逗号分隔。
-    - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1/documents,/json``
+    - 需要通行证 Cookie 的路径前缀（不含上下文路径），以逗号分隔。健康检查（/api/v1/health、/api/v2/health）不会成为对象。
+    - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1,/json,/suggest``
   * - bot.challenge.exempt.ips
     - 跳过挑战的客户端 IP 列表（例如监控），以逗号分隔。默认为空：在不发送 X-Forwarded-For 的反向代理之后，所有客户端都显示为代理的地址。
     - (empty)
