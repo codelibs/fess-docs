@@ -411,9 +411,9 @@ La valeur par défaut est ``false``. Avec ``true``, |Fess| convertit en minuscul
 
 Points à noter :
 
-- Les filtres d'URL (URL incluses/exclues), le mappage de chemins, les expressions régulières des libellés et le champ ``url`` reçoivent l'URL convertie en minuscules. Écrivez les motifs en minuscules.
+- Les filtres d'URL (URL incluses/exclues), le mappage de chemins, les expressions régulières des étiquettes et le champ ``url`` reçoivent l'URL convertie en minuscules. Écrivez les motifs en minuscules.
 - Les caractères non ASCII encodés en pourcentage ne sont pas convertis. Les URL ``s3:`` et ``gcs:`` restent inchangées, car les clés d'objet sont sensibles à la casse.
-- Les documents déjà indexés avec des URL en casse mixte ne sont pas convertis. Supprimez-les dans la page de recherche (Informations système > Recherche) de la console d'administration, puis relancez l'exploration.
+- Les documents déjà indexés avec des URL en casse mixte ne sont pas convertis. Supprimez-les dans la page de recherche (Informations système > Rechercher) de la console d'administration, puis relancez l'exploration.
 - L'exploration des magasins de données n'est pas concernée. Pour convertir l'``url`` d'une exploration de magasin de données, utilisez le script de la configuration du magasin de données.
 
 Configuration de la taille des fichiers

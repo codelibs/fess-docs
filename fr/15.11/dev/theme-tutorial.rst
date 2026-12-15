@@ -325,4 +325,4 @@ En 15.11, l'API utilisée par les thèmes a changé comme suit. Pour un thème c
    * - Un ``collapse_group`` ou un ``track_total_hits`` trop long reçoit ``400 invalid_request``.
      - Rien à faire pour un thème qui envoie les valeurs reçues dans les réponses.
 
-Le résumé par IA (voir :doc:`../api/api-summary`) est une fonction facultative ajoutée en 15.11. Un thème fonctionne sans elle. Pour la procédure de mise à niveau complète et tous les changements, voir :doc:`../install/upgrade`.
+Le résumé IA (voir :doc:`../api/api-summary`) est une fonction facultative ajoutée en 15.11. Un thème fonctionne sans elle. Pour la procédure de mise à niveau complète et tous les changements, voir :doc:`../install/upgrade`.

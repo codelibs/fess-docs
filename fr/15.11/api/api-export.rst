@@ -45,8 +45,8 @@ Paramètres de requête
 ---------------------
 
 Les mêmes paramètres de condition de recherche que pour ``/api/v2/documents/all`` peuvent être
-indiqués, comme ``q``, ``ex_q``, ``fields.*``, ``sort`` et ``lang`` (voir :doc:`api-search`). Toutefois, ``collapse_group`` n'est pas appliqué. En
-plus :
+indiqués, comme ``q``, ``ex_q``, ``fields.*``, ``sort`` et ``lang`` (voir :doc:`api-search`). Toutefois, ``collapse_group`` n'est pas appliqué.
+Les paramètres suivants s'y ajoutent :
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Paramètres de requête

@@ -185,7 +185,7 @@ Les points de terminaison qui ne nécessitent pas de connexion, comme la recherc
 Sessions devant changer leur mot de passe
 -----------------------------------------
 
-Lorsqu'un utilisateur local se connecte avec un mot de passe figurant dans ``password.invalid.admin.passwords`` (``admin`` par défaut), la session ne peut que changer le mot de passe tant qu'il n'a pas été changé. Cela vaut pour la connexion sur la page de connexion (``/login/``) et par ``POST /auth/login``. Jusque-là, l'API v2 répond ``403 password_change_required``, sauf pour les endpoints suivants.
+Lorsqu'un utilisateur local se connecte avec un mot de passe figurant dans ``password.invalid.admin.passwords`` (``admin`` par défaut), la session ne peut que changer le mot de passe tant qu'il n'a pas été changé. Cela vaut pour la connexion sur la page de connexion (``/login/``) et par ``POST /auth/login``. Jusque-là, l'API v2 répond ``403 password_change_required``, sauf pour les points de terminaison suivants.
 
 - ``/auth/password``
 - ``/auth/me``, ``/auth/login``, ``/auth/logout``

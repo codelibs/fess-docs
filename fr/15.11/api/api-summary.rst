@@ -47,7 +47,7 @@ Authentification et CSRF
 ``POST /search/summary`` est une requête qui modifie l'état ; l'en-tête ``X-Fess-CSRF-Token`` est donc requis. Pour savoir comment obtenir le jeton CSRF et pour les détails sur l'authentification et les sessions, voir :doc:`api-overview`.
 
 - Les mêmes filtres de rôles, d'hôte virtuel et d'étiquettes que pour ``/api/v2/search`` s'appliquent ; le résumé n'est donc rédigé qu'à partir de documents que l'appelant peut rechercher.
-- Tant que « Connexion obligatoire » est activé, un appelant anonyme reçoit ``auth_required`` (HTTP 401). Sur ce point de terminaison, un jeton d'accès ne remplace pas la connexion.
+- Tant que « Connexion requise » est activé, un appelant anonyme reçoit ``auth_required`` (HTTP 401). Sur ce point de terminaison, un jeton d'accès ne remplace pas la connexion.
 
 Limite de débit
 ===============
@@ -247,7 +247,7 @@ Les échecs survenant avant le début du flux renvoient une enveloppe JSON. Une 
    * - 400
      - Requête non valide (``q`` manquant, valeur dépassant la longueur maximale, ``rag.summary.enabled=false``, requête invalide, etc.).
    * - 401
-     - Une authentification est requise (« Connexion obligatoire » est activé et l'appelant est anonyme).
+     - Une authentification est requise (« Connexion requise » est activé et l'appelant est anonyme).
    * - 403
      - Jeton CSRF manquant ou expiré.
    * - 405
