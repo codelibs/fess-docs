@@ -234,7 +234,7 @@ Fehlerbehandlung
 - Der Crawl wird nur bei HTTP ``401`` (das Token kann sich nicht authentifizieren) oder bei einer ``429``-Antwort mit ``public_api_request_blocked`` (das Ratenlimit von Notion blockiert die Integration) abgebrochen.
   Der Crawl wird auch abgebrochen, wenn die Suche von Notion fehlschlägt, während weder ``root_page_ids`` noch ``database_ids`` gesetzt ist, da es keinen Ausgangspunkt gibt.
 - Jeder andere Fehler wird pro Dokument behandelt: ein ``404`` oder ``403`` für eine Seite, Datenbank, einen Kommentar-Thread oder Block oder das Erschöpfen von ``max_retry_count`` bei einer Anfrage wird protokolliert und übersprungen, der Crawl läuft weiter.
-- Jeder Fehler pro Dokument wird unter "Crawler" -> "Fehler-URL" mit der URL dieses Dokuments aufgezeichnet (die Notion-URL einer Seite, ``<Seiten-URL>#<Block-ID>`` bei einem Anhang).
+- Jeder Fehler pro Dokument wird unter "Systeminformationen" -> "Fehler-URL" mit der URL dieses Dokuments aufgezeichnet (die Notion-URL einer Seite, ``<Seiten-URL>#<Block-ID>`` bei einem Anhang).
   Die signierte Download-URL eines Anhangs wird weder aufgezeichnet noch protokolliert.
 - Mit ``keep_expires_docs=false`` in den Parametern werden Dokumente des Datenspeichers, die in einem Crawl nicht erneut indexiert wurden, am Ende des Crawls gelöscht; das gilt auch für einen abgebrochenen Crawl.
   Standardmäßig tragen die Dokumente ein Ablaufdatum und bleiben bis zu dessen Ablauf im Index.
@@ -308,7 +308,7 @@ Seiten fehlen im Index
 1. Prüfen Sie, ob die Integration für die Seite oder Datenbank freigegeben wurde
 2. Wenn Sie sich auf die automatische Ermittlung verlassen, setzen Sie ``root_page_ids`` oder ``database_ids`` explizit, da die Suche von Notion nicht garantiert vollständig ist
 3. Prüfen Sie ``include_pattern`` und ``exclude_pattern``
-4. Prüfen Sie unter "Crawler" -> "Fehler-URL" auf Dokumente, die einzeln fehlgeschlagen sind
+4. Prüfen Sie unter "Systeminformationen" -> "Fehler-URL" auf Dokumente, die einzeln fehlgeschlagen sind
 
 Kommentare werden nicht indexiert
 ---------------------------------
