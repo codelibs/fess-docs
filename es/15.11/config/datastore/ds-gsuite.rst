@@ -241,7 +241,7 @@ Parámetros Avanzados
    * - ``ignore_folder``
      - Si se deben omitir las carpetas. Predeterminado: ``true``
    * - ``ignore_error``
-     - Si se debe continuar el procesamiento cuando ocurre un error. Predeterminado: ``true``
+     - Si se debe continuar el procesamiento cuando ocurre un error. Predeterminado: ``true``. En los archivos que no son de un formato nativo de Google, un fallo de descarga o de extracción se registra como URL de fallo solo si tanto este valor como ``crawler.ignore.content.exception`` en ``fess_config.properties`` (predeterminado: ``true``) son ``false``; en caso contrario, el archivo se indexa con el contenido vacío y se registra una advertencia.
    * - ``supported_mimetypes``
      - Tipos MIME a indexar (expresión regular, separados por comas). Predeterminado: ``.*`` (todos los tipos)
    * - ``include_pattern``

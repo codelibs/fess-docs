@@ -241,7 +241,7 @@ Paramètres avancés
    * - ``ignore_folder``
      - Ignorer les dossiers ou non. Par défaut : ``true``
    * - ``ignore_error``
-     - Continuer le traitement en cas d'erreur. Par défaut : ``true``
+     - Continuer le traitement en cas d'erreur. Par défaut : ``true``. Pour les fichiers qui ne sont pas dans un format natif de Google, un échec de téléchargement ou d'extraction n'est enregistré comme URL en échec que si cette valeur et ``crawler.ignore.content.exception`` dans ``fess_config.properties`` (par défaut : ``true``) valent toutes deux ``false`` ; sinon, le fichier est indexé avec un contenu vide et un avertissement est journalisé.
    * - ``supported_mimetypes``
      - Types MIME à indexer (expression régulière, séparés par des virgules). Par défaut : ``.*`` (tous les types)
    * - ``include_pattern``

@@ -233,7 +233,7 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
    * - ``ignore_folder``
      - 是否跳过文件夹。默认值：``true``
    * - ``ignore_error``
-     - 发生错误时是否继续处理。默认值：``true``
+     - 发生错误时是否继续处理。默认值：``true``。对于 Google 原生格式以外的文件，只有当此值和 ``fess_config.properties`` 中的 ``crawler.ignore.content.exception`` （默认值：``true``）均为 ``false`` 时，下载或提取失败才会被记录为失败 URL；否则会输出警告日志，并以空内容索引该文件。
    * - ``supported_mimetypes``
      - 索引对象的MIME类型（正则表达式，逗号分隔）。默认值：``.*``\ （所有类型）
    * - ``include_pattern``
