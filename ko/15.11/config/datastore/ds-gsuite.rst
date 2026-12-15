@@ -14,7 +14,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
 ==============
 
 |Fess| 15.9에서 커넥터가 대폭 재작성되었습니다. 기존 데이터 스토어 설정을 업그레이드하기 전에
-이 절을 읽어 주세요.
+이 절을 읽어 주십시오.
 
 .. warning::
 
@@ -25,7 +25,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
    이는 의도된 동작입니다. 기존 동작으로는 서비스 계정에 명시적으로 공유된 파일에만 도달할 수
    있으므로, 그대로 두면 아무것도 인덱싱하지 않는 크롤링이 조용히 성공해 버립니다.
    ``impersonate_user``\ 에 도메인 관리자 계정을 설정하거나, 기존 동작을 유지하려면
-   ``crawl_target=legacy``\ 를 설정하세요.
+   ``crawl_target=legacy``\ 를 설정하십시오.
 
 동작 변경
 ---------
@@ -64,12 +64,12 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
 
 - ``crawl_target``\ 으로 크롤링 대상을 선택할 수 있습니다. 서비스 계정 자신의 시점(``legacy``),
   도메인 내의 모든 공유 드라이브(``shared_drives``), 디렉터리 전체 사용자의 마이 드라이브
-  (``users``), 또는 둘 다(``both``)입니다. `크롤링 대상`_\ 을 참조하세요.
-- 공유 드라이브 항목에 올바른 ACL이 부여됩니다. `권한과 액세스 제어`_\ 를 참조하세요.
-- Drive 변경 피드를 이용한 증분 크롤링을 지원합니다. `증분 크롤링`_\ 을 참조하세요.
+  (``users``), 또는 둘 다(``both``)입니다. `크롤링 대상`_\ 을 참조하십시오.
+- 공유 드라이브 항목에 올바른 ACL이 부여됩니다. `권한과 액세스 제어`_\ 를 참조하십시오.
+- Drive 변경 피드를 이용한 증분 크롤링을 지원합니다. `증분 크롤링`_\ 을 참조하십시오.
 - ``Retry-After``\ 를 존중하는 지수 백오프 기반의 속도 제한 대응과, 하나의 공유 드라이브나
   사용자의 실패가 전체 크롤링을 중단시키지 않는 구조를 추가했습니다.
-  `속도 제한과 재시도`_\ 를 참조하세요.
+  `속도 제한과 재시도`_\ 를 참조하십시오.
 - 인증이 필요한 프록시를 위해 ``proxy_username``\ 과 ``proxy_password``\ 를 추가했습니다.
 
 지원 서비스
@@ -165,7 +165,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
      - 도메인 전체 위임으로 대신 액세스할 Google Workspace 계정. ``crawl_target=legacy`` 이외에서는 필수이며, 설정하지 않으면 크롤링이 시작 시점에 실패합니다. ``shared_drives``\ 와 ``both``\ 는 도메인 관리자 권한으로 공유 드라이브를 열거하므로, 이 계정은 도메인 관리자여야 합니다.
    * - ``crawl_target``
      - 아니오
-     - 크롤링 대상. ``legacy``, ``shared_drives``, ``users``, ``both`` 중 하나. 기본값: ``shared_drives``. `크롤링 대상`_\ 을 참조하세요.
+     - 크롤링 대상. ``legacy``, ``shared_drives``, ``users``, ``both`` 중 하나. 기본값: ``shared_drives``. `크롤링 대상`_\ 을 참조하십시오.
    * - ``scopes``
      - 아니오
      - OAuth 범위(쉼표 구분). 기본값: ``https://www.googleapis.com/auth/drive.readonly``. ``crawl_target=users`` 및 ``both``\ 에서는 ``https://www.googleapis.com/auth/admin.directory.user.readonly``\ 가 추가로 필요합니다.
@@ -195,7 +195,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
      - 병렬 처리 스레드 수. 기본값: ``1``
    * - ``incremental``
      - 아니오
-     - 전부 열거하는 대신 Drive 변경 피드로 크롤링할지 여부. 기본값: ``false``. 크롤링 시작 전에 데이터 스토어 설정의 파라미터 항목에서 직접 읽습니다. `증분 크롤링`_\ 을 참조하세요
+     - 전부 열거하는 대신 Drive 변경 피드로 크롤링할지 여부. 기본값: ``false``. 크롤링 시작 전에 데이터 스토어 설정의 파라미터 항목에서 직접 읽습니다. `증분 크롤링`_\ 을 참조하십시오
 
 고급 파라미터
 ~~~~~~~~~~~~~
@@ -229,9 +229,9 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
    * - ``proxy_host``
      - 프록시 서버 호스트명. 프록시는 ``proxy_host``\ 와 ``proxy_port``\ 가 모두 설정된 경우에만 사용되며, 한쪽만으로는 효과가 없습니다
    * - ``proxy_port``
-     - 프록시 서버 포트 번호. ``proxy_host``\ 를 참조하세요
+     - 프록시 서버 포트 번호. ``proxy_host``\ 를 참조하십시오
    * - ``proxy_username``
-     - 인증이 필요한 프록시의 사용자 이름. 설정하면 모든 요청에 ``Proxy-Authorization`` 헤더가 추가됩니다. 무엇이 인증되고 무엇이 인증되지 않는지는 `제한 사항`_\ 을 참조하세요
+     - 인증이 필요한 프록시의 사용자 이름. 설정하면 모든 요청에 ``Proxy-Authorization`` 헤더가 추가됩니다. 무엇이 인증되고 무엇이 인증되지 않는지는 `제한 사항`_\ 을 참조하십시오
    * - ``proxy_password``
      - 인증이 필요한 프록시의 비밀번호
    * - ``ignore_folder``
@@ -257,7 +257,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
 
    증분 크롤링을 활성화하면 커넥터가 ``start_page_tokens``\ 와 ``crawl_signature``\ 를
    데이터 스토어 설정의 파라미터 항목에 다시 기록합니다. 이 값들은 커넥터가 관리하며 사용자가
-   설정한 파라미터와 함께 표시되지만, 수정하지 마세요. 수정하거나 삭제하면 다음 실행에서
+   설정한 파라미터와 함께 표시되지만, 수정하지 마십시오. 수정하거나 삭제하면 다음 실행에서
    모든 스코프가 전체 크롤링이 됩니다.
 
 크롤링 대상
@@ -320,7 +320,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
    인덱스의 나머지 전부를 삭제하게 됩니다.
 
    Drive에서 사라진 문서를 삭제하려면 ``incremental=false``\ 인 별도의 데이터 스토어 설정을
-   스케줄링하세요.
+   스케줄링하십시오.
 
 변경 피드의 시작 위치는 크롤링이 완료되고 작업 스레드가 모두 종료된 경우에만 저장됩니다.
 도중에 중지된 크롤링에서는 저장되지 않으며, 다음 실행은 같은 변경을 다시 읽습니다.
@@ -401,9 +401,9 @@ Drive API의 속도 제한이나 일시적인 실패는 ``max_retries``, ``retry
 .. note::
 
    값이 채워지는 것은 ``fields`` 파라미터에 지정한 필드뿐입니다. 요청하지 않은 필드는
-   스크립트에서 null이 됩니다. 기존처럼 모든 필드를 가져오려면 ``fields=*``\ 를 설정하세요.
+   스크립트에서 null이 됩니다. 기존처럼 모든 필드를 가져오려면 ``fields=*``\ 를 설정하십시오.
 
-자세한 내용은 `Google Drive Files API <https://developers.google.com/drive/api/v3/reference/files>`_\ 를 참조하세요.
+자세한 내용은 `Google Drive Files API <https://developers.google.com/drive/api/v3/reference/files>`_\ 를 참조하십시오.
 
 Google 형식 파일의 텍스트 추출
 ------------------------------
@@ -692,7 +692,7 @@ Google 문서만:
    ``scopes``\ 와 도메인 전체 위임 설정에 이 범위를 추가합니다
 
 기존 설정을 그대로 업그레이드한 경우 이는 예상된 결과입니다. `15.9 변경 사항`_\ 을
-참조하세요.
+참조하십시오.
 
 인증 오류
 ---------
@@ -803,7 +803,7 @@ API 할당량 오류
 .. note::
    ``crawl_target=shared_drives``\ (기본값)에서는 도메인 관리자 권한으로 공유 드라이브를
    열거하므로, 개별 공유 드라이브에 서비스 계정을 멤버로 추가할 필요가 없습니다. 대신
-   ``impersonate_user``\ 에 도메인 관리자를 지정하세요.
+   ``impersonate_user``\ 에 도메인 관리자를 지정하십시오.
 
 ``crawl_target=legacy``\ 인 경우에는 각 공유 드라이브에 서비스 계정을 추가해야 합니다.
 

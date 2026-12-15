@@ -215,7 +215,7 @@
 1. 관리 화면에서 [시스템 > 테마](``/admin/theme/``)를 엽니다.
 2. 작성한 ZIP 파일을 업로드합니다. 공개된 테마는 명령줄에서
    ``bin/fess-setup install theme <name>`` 으로 설치할 수도 있습니다.
-   :doc:`../install/fess-setup` 를 참조하십시오.
+   :doc:`../install/fess-setup` 을 참조하십시오.
 3. 목록 페이지의 「기본 테마」 드롭다운에서 대상 테마를 선택하고, 「설정」 버튼을
    눌러 활성화합니다.
 

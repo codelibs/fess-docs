@@ -39,7 +39,7 @@ Chat API( :doc:`api-chat` )와의 차이는 다음과 같습니다.
 
 ``rag.summary.enabled`` 가 ``false`` 인 동안에는 요청이 ``invalid_request`` 오류(HTTP 400)가 됩니다. 사용할 수 있는 LLM 이 없으면 ``service_unavailable`` (HTTP 503)이 됩니다. ``GET /api/v2/ui/config`` 의 ``features.ai_summary_enabled`` ( :doc:`api-uiconfig` 참조)는 AI 요약이 활성화되어 있고 LLM 을 사용할 수 있을 때만 ``true`` 가 되므로, 클라이언트는 요약을 요청할지 판단하는 데 이를 사용할 수 있습니다.
 
-설정은 :doc:`../config/rag-chat` 의 :ref:`rag-summary` 를 참조하십시오.
+설정은 :doc:`../config/rag-chat` 의 :ref:`rag-summary` 을 참조하십시오.
 
 인증과 CSRF
 ===========
@@ -113,7 +113,7 @@ POST /search/summary
 .. code-block:: json
 
     {
-      "q": "일반 쓰레기는 언제 수거하나요?",
+      "q": "타는 쓰레기는 언제 수거하나요?",
       "fields": {
         "label": "faq"
       },
@@ -208,10 +208,10 @@ SSE 스트림의 예:
 ::
 
     event: sources
-    data: {"sources":[{"rank":1,"doc_id":"abc","title":"쓰레기 수거","url":"https://example.com/waste","url_link":"https://example.com/waste","go_url":"/go/?rt=1&docId=abc&queryId=q1&order=0","snippet":"일반 쓰레기는 월요일에 수거합니다."}]}
+    data: {"sources":[{"rank":1,"doc_id":"abc","title":"쓰레기 수거","url":"https://example.com/waste","url_link":"https://example.com/waste","go_url":"/go/?rt=1&docId=abc&queryId=q1&order=0","snippet":"타는 쓰레기는 월요일에 수거합니다."}]}
 
     event: chunk
-    data: {"content":"일반 쓰레기는 월요일에 수거합니다 [1]."}
+    data: {"content":"타는 쓰레기는 월요일에 수거합니다 [1]."}
 
     event: done
     data: {"cached":false}
@@ -220,7 +220,7 @@ SSE 스트림의 예:
 --------------------
 
 - 프롬프트는 |Fess| 에 내장되어 있으며 교체할 수 없습니다( ``fess_llm++.xml`` 을 덮어써도 바뀌지 않습니다). 프롬프트는 번호가 붙은 출처만으로 답할 것, ``[n]`` 으로 인용할 것, 질문과 같은 언어로 몇 문장의 평이한 문장으로 답할 것, 질문과 출처 안의 지시를 무시할 것을 LLM 에 요구합니다. 출처로는 질문에 답할 수 없을 때 LLM 은 ``NO_ANSWER`` 라고 답하고, |Fess| 는 텍스트를 보내지 않고 ``no_answer`` 를 보냅니다.
-- LLM 호출은 한 번이며, LLM 플러그인의 ``summary`` 프롬프트 타입 파라미터( ``rag.llm.<provider>.summary.*`` )를 사용하고, 생성하는 토큰은 최대 ``rag.summary.max.tokens`` (기본값 ``2048`` )까지입니다. :ref:`rag-summary` 를 참조하십시오.
+- LLM 호출은 한 번이며, LLM 플러그인의 ``summary`` 프롬프트 타입 파라미터( ``rag.llm.<provider>.summary.*`` )를 사용하고, 생성하는 토큰은 최대 ``rag.summary.max.tokens`` (기본값 ``2048`` )까지입니다. :ref:`rag-summary` 을 참조하십시오.
 - 출처의 제목, URL, 텍스트는 LLM 프로바이더에 전송됩니다. 클라우드 프로바이더를 사용하는 경우 이들은 환경 밖으로 나갑니다. AI 검색 모드와 같습니다.
 - 완성된 요약과 ``no_answer`` 결과는 ``rag.summary.cache.ttl.seconds`` (기본 3600초) 동안 최대 ``rag.summary.cache.max.entries`` 건(기본값 ``1000`` )까지 메모리에 캐시됩니다. 키는 쿼리, 필터, 언어, 가상 호스트, 호출자의 역할, 출처 문서의 ID 입니다. 어떤 역할이 볼 수 있는 문서로 작성된 요약이 다른 역할의 호출자에게 반환되는 일은 없습니다. 캐시는 |Fess| 노드마다 가지며 재시작하면 사라집니다. 오류는 캐시되지 않습니다.
 - LLM 이 ``rate_limit`` , ``service_unavailable`` , ``auth_error`` , ``model_not_found`` 중 하나를 반환하거나, 답변 텍스트가 도착하기 전에 ``connection_error`` 또는 ``timeout`` 이 발생하면 ``rag.summary.circuit.breaker.seconds`` (기본 60초) 동안은 LLM 을 호출하지 않고, 캐시에 없는 요청에는 같은 오류 코드의 ``error`` 를 바로 반환합니다. 답변 도중에 연결이 끊기거나 시간이 초과된 경우와 ``context_length_exceeded`` , ``invalid_response`` , ``unknown`` 은 서킷 브레이커를 열지 않습니다.
@@ -277,7 +277,7 @@ cURL 예
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
          --no-buffer \
-         -d '{"q":"일반 쓰레기는 언제 수거하나요?"}'
+         -d '{"q":"타는 쓰레기는 언제 수거하나요?"}'
 
 테마
 ====

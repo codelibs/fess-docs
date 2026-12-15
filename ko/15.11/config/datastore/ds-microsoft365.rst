@@ -52,7 +52,7 @@ Microsoft 365 커넥터는 Microsoft 365 서비스(OneDrive, OneNote, Teams, Sha
     mvn clean package
     cp target/fess-ds-microsoft365-*.jar $FESS_HOME/app/WEB-INF/plugin/
 
-설치 후 |Fess|\ 를 재시작하세요.
+설치 후 |Fess|\ 를 재시작하십시오.
 
 설정 방법
 =========

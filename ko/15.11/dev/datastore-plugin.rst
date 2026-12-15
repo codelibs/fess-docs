@@ -471,7 +471,7 @@ pom.xml
 ------------
 
 생성한 JAR 를 |Fess| 에 설치하고 |Fess| 를 재시작합니다. 설치 절차의 자세한 내용은
-:doc:`../admin/plugin-guide` 를 참조하십시오. 설치 후 관리 화면의
+:doc:`../admin/plugin-guide` 을 참조하십시오. 설치 후 관리 화면의
 「크롤러 > 데이터스토어」에서 신규 설정을 작성하고, 「핸들러 이름」에 ``getName()`` 이 반환하는 이름
 (이 예에서는 ``ExampleDataStore``)을 지정합니다.
 

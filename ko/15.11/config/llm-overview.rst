@@ -12,14 +12,14 @@ AI 검색(RAG) 및 LLM 통합 개요
 |Fess| 는 대규모 언어 모델(LLM)을 활용한 AI 검색 모드(RAG: Retrieval-Augmented Generation) 기능을 지원합니다.
 이 기능을 통해 사용자는 검색 결과를 기반으로 한 AI 어시스턴트와의 대화 형식으로 정보를 얻을 수 있으며, 사내 검색 인덱스를 기반으로 자연어 질문에 출처를 인용하여 직접 답변받을 수 있습니다.
 
-LLM 연계 기능은 ``fess-llm-*`` 플러그인으로 제공됩니다. 사용할 LLM 프로바이더에 해당하는 플러그인을 도입하세요.
+LLM 연계 기능은 ``fess-llm-*`` 플러그인으로 제공됩니다. 사용할 LLM 프로바이더에 해당하는 플러그인을 도입하십시오.
 
 AI 검색 모드는 전용 벡터 인덱스가 아닌 |Fess|\ 의 표준 검색 파이프라인(Rank Fusion)을 통해 문서를 취득하며,
 기본값으로 키워드(BM25) 검색이 사용됩니다. 이 표준 파이프라인을 재사용하기 때문에 코어에 통합된 시맨틱
 검색(콘텐츠 청킹 + 벡터 검색)을 활성화하면 해당 시맨틱 서처가 AI 검색 모드의 검색 단계를 포함한 모든
 검색에서 Rank Fusion에 참여합니다. 시맨틱 서처를 참여시키기 위한 AI 검색 모드 전용 설정은 필요하지
 않습니다. 다만 답변 생성에 전달할 청크 수는 ``content_chunker.chat.top_k`` 로 조정할 수 있습니다.
-자세한 내용은 :doc:`rank-fusion` 및 :doc:`search-semantic` 을 참조하세요.
+자세한 내용은 :doc:`rank-fusion` 및 :doc:`search-semantic` 을 참조하십시오.
 
 지원 프로바이더
 ================
@@ -88,12 +88,12 @@ AI 검색 모드는 전용 벡터 인덱스가 아닌 |Fess|\ 의 표준 검색 
    ``rag.llm.name`` 의 기본값은 ``ollama`` 입니다. 이 값은 로드할 DI 컴포넌트 이름( ``{rag.llm.name}LlmClient`` )을 결정하는 데 사용됩니다.
    따라서 ``rag.llm.name`` 을 기본값으로 둔 채 ``fess-llm-ollama`` 이외의 플러그인만 도입한 경우, LLM 클라이언트가 하나도 활성화되지 않습니다.
    이때 로그에 ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` 라는 경고가 출력되며, AI 검색 모드를 사용할 수 없습니다.
-   도입한 플러그인에 맞춰 반드시 ``rag.llm.name`` 을 설정하세요. ``none`` 을 지정하면 LLM 연계를 명시적으로 비활성화할 수 있습니다.
+   도입한 플러그인에 맞춰 반드시 ``rag.llm.name`` 을 설정하십시오. ``none`` 을 지정하면 LLM 연계를 명시적으로 비활성화할 수 있습니다.
 
 플러그인 도입
 ==============
 
-LLM 기능은 플러그인으로 제공됩니다. 사용할 프로바이더에 해당하는 ``fess-llm-{provider}`` 플러그인을 도입하세요.
+LLM 기능은 플러그인으로 제공됩니다. 사용할 프로바이더에 해당하는 ``fess-llm-{provider}`` 플러그인을 도입하십시오.
 
 관리 화면의 「시스템 > 플러그인」 페이지에서 설치할 수 있습니다. ``fess-llm-*`` 플러그인은 설치 가능한 플러그인 목록에 표시됩니다.
 
@@ -111,17 +111,17 @@ LLM 기능은 플러그인으로 제공됩니다. 사용할 프로바이더에 �
 AI 검색 모드 기능은 다음 흐름으로 동작합니다.
 
 1. **사용자 입력**: 사용자가 채팅 인터페이스에서 질문을 입력
-2. **의도 분석（intent）**: LLM이 사용자 질문을 분석하고 검색 키워드를 추출
-3. **검색 실행（search）**: |Fess| 의 검색 엔진으로 관련 문서를 검색
-4. **결과 평가（evaluate）**: LLM이 검색 결과의 관련성을 평가하고 최적의 문서를 선택
-5. **쿼리 재생성（필요에 따라）**: 검색 결과가 없거나, 평가에서 관련 문서가 발견되지 않은 경우 LLM이 쿼리를 재생성하여 재검색
-6. **콘텐츠 취득（fetch）**: 선택된 문서의 본문을 취득
-7. **응답 생성（answer）**: 취득한 문서를 기반으로 LLM이 응답을 생성（Markdown 렌더링 지원）
+2. **의도 분석(intent)**: LLM이 사용자 질문을 분석하고 검색 키워드를 추출
+3. **검색 실행(search)**: |Fess| 의 검색 엔진으로 관련 문서를 검색
+4. **결과 평가(evaluate)**: LLM이 검색 결과의 관련성을 평가하고 최적의 문서를 선택
+5. **쿼리 재생성(필요에 따라)**: 검색 결과가 없거나, 평가에서 관련 문서가 발견되지 않은 경우 LLM이 쿼리를 재생성하여 재검색
+6. **콘텐츠 취득(fetch)**: 선택된 문서의 본문을 취득
+7. **응답 생성(answer)**: 취득한 문서를 기반으로 LLM이 응답을 생성(Markdown 렌더링 지원)
 8. **출처 인용**: 응답에는 참조 문서로의 링크가 포함됨
 
 .. note::
 
-   내부 처리는 ``intent`` 、 ``search`` 、 ``evaluate`` 、 ``fetch`` 、 ``answer`` 의 5단계 페이즈로 구성되며, 각 페이즈의 진행 상황은 스트리밍（SSE）으로 클라이언트에 통보됩니다.
+   내부 처리는 ``intent`` , ``search`` , ``evaluate`` , ``fetch`` , ``answer`` 의 5단계 페이즈로 구성되며, 각 페이즈의 진행 상황은 스트리밍(SSE)으로 클라이언트에 통보됩니다.
    쿼리 재생성은 독립된 페이즈가 아니라 ``search`` 페이즈의 폴백으로 통보되며, 이후 ``search`` 가 재실행됩니다.
 
 .. note::
@@ -142,24 +142,24 @@ LLM 기능의 설정은 다음 두 곳에서 수행합니다.
 
 ::
 
-    # LLM 프로바이더 지정（ollama, openai, gemini, bedrock）
+    # LLM 프로바이더 지정(ollama, openai, gemini, bedrock)
     rag.llm.name=ollama
 
 fess_config.properties
 ----------------------
 
-``app/WEB-INF/classes/fess_config.properties`` (패키지 버전에서는 ``/etc/fess/fess_config.properties`` )에서 설정합니다. AI 검색 모드 활성화, 세션·이력 관련 설정 외에 프로바이더 고유의 설정（접속 URL, API 키, 생성 파라미터 등）도 이 파일에 기술합니다.
+``app/WEB-INF/classes/fess_config.properties`` (패키지 버전에서는 ``/etc/fess/fess_config.properties`` )에서 설정합니다. AI 검색 모드 활성화, 세션·이력 관련 설정 외에 프로바이더 고유의 설정(접속 URL, API 키, 생성 파라미터 등)도 이 파일에 기술합니다.
 
 ::
 
-    # AI 검색 모드 기능 활성화（기본값은 false）
+    # AI 검색 모드 기능 활성화(기본값은 false)
     rag.chat.enabled=true
 
-    # 프로바이더 고유 설정 예（OpenAI의 경우）
+    # 프로바이더 고유 설정 예(OpenAI의 경우)
     rag.llm.openai.api.key=sk-...
     rag.llm.openai.answer.temperature=0.7
 
-각 프로바이더의 상세 설정은 다음 문서를 참조하세요.
+각 프로바이더의 상세 설정은 다음 문서를 참조하십시오.
 
 - :doc:`llm-ollama` - Ollama 설정
 - :doc:`llm-openai` - OpenAI 설정
@@ -190,7 +190,7 @@ fess_config.properties
 
 .. note::
 
-   컨텍스트의 최대 문자 수（ ``context.max.chars`` ）는 프로바이더 및 프롬프트 타입별 설정으로 변경되었습니다. ``fess_config.properties`` 에서 ``rag.llm.{provider}.{promptType}.context.max.chars`` 로 설정하세요.
+   컨텍스트의 최대 문자 수( ``context.max.chars`` )는 프로바이더 및 프롬프트 타입별 설정으로 변경되었습니다. ``fess_config.properties`` 에서 ``rag.llm.{provider}.{promptType}.context.max.chars`` 로 설정하십시오.
 
 시스템 프롬프트
 ------------------
@@ -242,7 +242,7 @@ fess_config.properties
 
 .. warning::
 
-   ``fess_llm++.xml`` 자체를 복사하여 ``app/WEB-INF/classes/`` 에 배치하지 마세요.
+   ``fess_llm++.xml`` 자체를 복사하여 ``app/WEB-INF/classes/`` 에 배치하지 마십시오.
    파일명이 ``++`` 로 끝나는 DI XML은 클래스패스상의 모든 것이 "추가"로 로드되기 때문에 같은 이름의 컴포넌트가 이중으로 등록되어,
    ``TooManyRegistrationComponentException`` 이 발생하여 |Fess|\ 가 시작되지 않습니다.
 
@@ -281,7 +281,7 @@ fess_config.properties
      - 설명
      - 기본값
    * - ``rag.chat.session.timeout.minutes``
-     - 세션 타임아웃 시간（분）
+     - 세션 타임아웃 시간(분)
      - ``30``
    * - ``rag.chat.session.max.size``
      - 세션 최대 수
@@ -306,7 +306,7 @@ LLM으로의 요청 동시 실행 수를 제어하는 설정입니다. ``fess_co
      - 프로바이더로의 최대 동시 요청 수
      - ``5``
    * - ``rag.llm.{provider}.concurrency.wait.timeout``
-     - 동시 실행 수 상한에 도달했을 때 빈자리를 대기하는 최대 시간（밀리초）. 이 시간 내에 빈자리를 얻지 못한 경우 레이트 제한 오류가 발생합니다
+     - 동시 실행 수 상한에 도달했을 때 빈자리를 대기하는 최대 시간(밀리초). 이 시간 내에 빈자리를 얻지 못한 경우 레이트 제한 오류가 발생합니다
      - ``30000``
 
 예를 들어, OpenAI 프로바이더의 동시 실행 수를 설정하는 경우 다음과 같습니다.
@@ -388,7 +388,7 @@ LLM으로의 요청 동시 실행 수를 제어하는 설정입니다. ``fess_co
     rag.llm.{provider}.{promptType}.max.tokens
     rag.llm.{provider}.{promptType}.context.max.chars
 
-설정 예（OpenAI 프로바이더의 경우）:
+설정 예(OpenAI 프로바이더의 경우):
 
 ::
 
@@ -454,7 +454,7 @@ LLM으로의 요청 동시 실행 수를 제어하는 설정입니다. ``fess_co
 
 .. note::
 
-   "미지원" 파라미터를 지정해도 오류가 발생하지 않으며 단순히 무시됩니다. 각 파라미터의 의미나 설정 가능한 값에 대한 자세한 내용은 각 프로바이더의 문서를 참조하세요.
+   "미지원" 파라미터를 지정해도 오류가 발생하지 않으며 단순히 무시됩니다. 각 파라미터의 의미나 설정 가능한 값에 대한 자세한 내용은 각 프로바이더의 문서를 참조하십시오.
 
 .. note::
 
@@ -470,6 +470,6 @@ LLM으로의 요청 동시 실행 수를 제어하는 설정입니다. ``fess_co
 - :doc:`llm-gemini` - Google Gemini 상세 설정
 - :doc:`llm-bedrock` - Amazon Bedrock 상세 설정
 - :doc:`rag-chat` - AI 검색 모드 기능 상세 설정
-- :doc:`rank-fusion` - Rank Fusion 설정（하이브리드 검색 결과 통합）
+- :doc:`rank-fusion` - Rank Fusion 설정(하이브리드 검색 결과 통합)
 - :doc:`../user/chat-search` - AI 검색 모드 사용법
 - :doc:`../api/api-chat` - 채팅 API 레퍼런스

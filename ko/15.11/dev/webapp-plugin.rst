@@ -327,7 +327,7 @@ REST API 추가(fess_api++.xml)
 ``target/`` 디렉터리에 JAR 파일(예: ``fess-webapp-example-15.11.0.jar``)이
 생성됩니다. 생성한 JAR 는 관리 화면에서 설치하거나, ``app/WEB-INF/plugin/``
 디렉터리에 배치하고 |Fess| 를 재시작합니다. 설치 절차의 자세한 내용은
-:doc:`../admin/plugin-guide` 를 참조하십시오.
+:doc:`../admin/plugin-guide` 을 참조하십시오.
 
 공개 플러그인 예
 ================

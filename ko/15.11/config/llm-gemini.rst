@@ -37,7 +37,7 @@ Gemini에서 이용 가능한 주요 모델:
 전제조건
 ========
 
-Gemini를 사용하기 전에 다음을 준비하세요.
+Gemini를 사용하기 전에 다음을 준비하십시오.
 
 1. **Google 계정**: Google 계정 필요
 2. **Google AI Studio 액세스**: `https://aistudio.google.com/ <https://aistudio.google.com/>`__\ 에 액세스
@@ -53,7 +53,7 @@ API 키 발급
 5. 생성된 API 키를 안전하게 저장
 
 .. warning::
-   API 키는 기밀 정보입니다. 다음 사항에 주의하세요:
+   API 키는 기밀 정보입니다. 다음 사항에 주의하십시오:
 
    - 버전 관리 시스템에 커밋하지 않기
    - 로그에 출력하지 않기
@@ -75,7 +75,7 @@ Gemini를 사용하려면 플러그인 설치가 필요합니다.
     cp fess-llm-gemini-15.11.0.jar /path/to/fess/app/WEB-INF/plugin/
 
 .. note::
-   플러그인 버전은 |Fess| 버전과 맞춰주세요.
+   플러그인 버전은 |Fess| 버전과 맞춰 주십시오.
 
 기본 설정
 =========
@@ -401,12 +401,12 @@ Gemini 3.x의 버킷 매핑은 다음과 같습니다:
 
 .. note::
    사고 버짓을 크게 설정하면 응답 시간이 길어질 수 있습니다.
-   용도에 따라 적절한 값을 설정하세요.
+   용도에 따라 적절한 값을 설정하십시오.
 
 JVM 옵션 설정
 =============
 
-보안상의 이유로, API 키는 설정 파일이 아닌 환경 변수 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY``\ 로 설정하는 것을 권장합니다. ``-Dfess.config.rag.llm.gemini.api.key`` JVM 옵션으로 전달하면 값이 프로세스 목록(``ps`` 와 ``docker top``)에 표시되고 시작할 때 경고가 출력됩니다. 변수의 이름 규칙은 :ref:`config-env-override` 를 참조하세요.
+보안상의 이유로, API 키는 설정 파일이 아닌 환경 변수 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY``\ 로 설정하는 것을 권장합니다. ``-Dfess.config.rag.llm.gemini.api.key`` JVM 옵션으로 전달하면 값이 프로세스 목록(``ps`` 와 ``docker top``)에 표시되고 시작할 때 경고가 출력됩니다. 변수의 이름 규칙은 :ref:`config-env-override` 를 참조하십시오.
 
 Docker 환경
 -----------
@@ -436,7 +436,7 @@ API 키를 환경 변수로 전달하도록 고쳐 쓴 ``compose-gemini.yaml``\ 
 - 환경 변수 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY``\ 로 API 키, ``-Dfess.config.rag.llm.gemini.model=...``\ 로 모델 지정
 - ``-Dfess.system.rag.llm.name=gemini``\ 는 OpenSearch에 값이 아직 기록되지 않은 첫 시작 시에만 기본값으로 적용됩니다. 시작 후에는 관리 화면 "시스템 > 전반"의 RAG 섹션에서도 변경할 수 있습니다
 
-프록시 경유로 인터넷에 접속하는 경우, |Fess|\ 의 ``http.proxy.*`` 설정을 ``FESS_JAVA_OPTS`` 경유로 지정하세요(후술하는 "HTTP 프록시 경유 사용" 참조).
+프록시 경유로 인터넷에 접속하는 경우, |Fess|\ 의 ``http.proxy.*`` 설정을 ``FESS_JAVA_OPTS`` 경유로 지정하십시오(후술하는 "HTTP 프록시 경유 사용" 참조).
 
 systemd 환경
 ------------
@@ -451,7 +451,7 @@ systemd 환경
 HTTP 프록시 경유 사용
 =====================
 
-Gemini 클라이언트는 |Fess| 전체의 HTTP 프록시 설정을 공유합니다. ``fess_config.properties``\ 에서 다음 프로퍼티를 지정하세요.
+Gemini 클라이언트는 |Fess| 전체의 HTTP 프록시 설정을 공유합니다. ``fess_config.properties``\ 에서 다음 프로퍼티를 지정하십시오.
 
 .. list-table::
    :header-rows: 1
@@ -567,13 +567,13 @@ Google AI API는 사용량에 따라 요금이 부과됩니다(무료 할당량 
      - $5.00
 
 .. note::
-   최신 가격 및 무료 할당량 정보는 `Google AI Pricing <https://ai.google.dev/pricing>`__\ 에서 확인하세요.
+   최신 가격 및 무료 할당량 정보는 `Google AI Pricing <https://ai.google.dev/pricing>`__\ 에서 확인하십시오.
 
 동시 요청 제어
 ==============
 
 |Fess|\ 에서는 Gemini로의 동시 요청 수를 제어할 수 있습니다.
-``fess_config.properties``\ 에서 다음 프로퍼티를 설정하세요.
+``fess_config.properties``\ 에서 다음 프로퍼티를 설정하십시오.
 
 ::
 
@@ -630,7 +630,7 @@ Google AI API에는 무료 할당량이 있지만 다음 제한이 있습니다:
 **확인 사항**:
 
 Google AI API는 일부 지역에서만 사용 가능합니다. 지원되는 지역에 대해서는
-Google 문서를 확인하세요.
+Google 문서를 확인하십시오.
 
 타임아웃
 --------
@@ -659,7 +659,7 @@ Google 문서를 확인하세요.
 보안 관련 주의사항
 ==================
 
-Google AI API를 사용할 때는 다음 보안 사항에 주의하세요.
+Google AI API를 사용할 때는 다음 보안 사항에 주의하십시오.
 
 1. **데이터 프라이버시**: 검색 결과의 내용이 Google 서버로 전송됩니다
 2. **API 키 관리**: 키 유출은 부정 사용으로 이어집니다

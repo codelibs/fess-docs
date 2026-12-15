@@ -99,7 +99,7 @@ OR 검색에 의한 재검색 임계값
 
     query.geo.fields=location
 
-위치 정보 검색의 사용 방법에 대해서는 :doc:`search-geosearch` 를 참조하십시오.
+위치 정보 검색의 사용 방법에 대해서는 :doc:`search-geosearch` 을 참조하십시오.
 
 요청 매개변수의 언어 지정
 =======================

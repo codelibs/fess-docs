@@ -227,7 +227,7 @@
        엔진이며, 데이터스토어 설정의 신규 작성 화면에는 ``script_type=javascript`` 가 미리
        입력됩니다. ``groovy`` 는 ``fess-script-groovy`` 플러그인을 통해 계속 사용할 수 있습니다.
        ``script_type`` 이 기록되어 있지 않은 설정은 Groovy로 취급되므로, 15.9 이전에 작성된
-       설정은 그대로 동작합니다. 자세한 내용은 :doc:`../scripting-overview` 를 참조하세요.
+       설정은 그대로 동작합니다. 자세한 내용은 :doc:`../scripting-overview` 를 참조하십시오.
 
 문제 해결
 ======================

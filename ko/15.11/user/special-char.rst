@@ -20,10 +20,10 @@
    :header-rows: 1
 
    * - 특수 문자
-     - 의미・역할
+     - 의미·역할
      - 관련 페이지
    * - ``+`` ``-``
-     - 필수어・제외어 지정(AND 검색 / NOT 검색)
+     - 필수어·제외어 지정(AND 검색 / NOT 검색)
      - :doc:`search-and` / :doc:`search-not`
    * - ``&&`` ``||``
      - AND 검색 / OR 검색
@@ -88,4 +88,4 @@
 - :doc:`search-wildcard` - 와일드카드 검색
 - :doc:`search-fuzzy` - 유사 검색(퍼지 검색)
 - :doc:`search-proximity` - 근접 검색
-- :doc:`advanced-search` - 고급 검색
+- :doc:`advanced-search` - 상세 검색

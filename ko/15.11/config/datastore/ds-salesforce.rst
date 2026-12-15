@@ -19,7 +19,7 @@ Salesforce 커넥터는 Salesforce의 오브젝트(표준 오브젝트, 사용�
 .. note::
 
    표준 오브젝트는 항상 전체 크롤링됩니다(크롤링할 표준 오브젝트를 개별적으로 선택할 수 없습니다).
-   불필요한 오브젝트를 제외하려면 ``include_pattern`` / ``exclude_pattern`` 을 사용한 URL 필터링을 이용하세요.
+   불필요한 오브젝트를 제외하려면 ``include_pattern`` / ``exclude_pattern`` 을 사용한 URL 필터링을 이용하십시오.
 
 표준 오브젝트 목록
 ------------------
@@ -118,7 +118,7 @@ Salesforce 커넥터는 Salesforce의 오브젝트(표준 오브젝트, 사용�
 
 관리 화면의 "시스템" → "플러그인"에서 설치합니다.
 
-또는 자세한 내용은 :doc:`../../admin/plugin-guide` 를 참조하세요.
+또는 자세한 내용은 :doc:`../../admin/plugin-guide` 을 참조하십시오.
 
 설정 방법
 ========

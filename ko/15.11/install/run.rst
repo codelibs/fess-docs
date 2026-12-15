@@ -11,7 +11,7 @@
 
 .. tip::
 
-   처음 시작하기 전에 ``bin/fess-setup init`` 를 실행하여 ``fess_config.properties`` 에 ``admin`` 사용자의 초기 비밀번호와 암호화 키(``app.cipher.key``)를 설정하십시오. 암호화 키가 기본 제공 값 그대로이면 |Fess| 는 시작할 때 ``fess.log`` 에 경고를 출력합니다. :doc:`fess-setup` 와 :doc:`security` 를 참조하십시오.
+   처음 시작하기 전에 ``bin/fess-setup init`` 를 실행하여 ``fess_config.properties`` 에 ``admin`` 사용자의 초기 비밀번호와 암호화 키(``app.cipher.key``)를 설정하십시오. 암호화 키가 기본 제공 값 그대로이면 |Fess| 는 시작할 때 ``fess.log`` 에 경고를 출력합니다. :doc:`fess-setup` 과 :doc:`security` 을 참조하십시오.
 
 시작 방법
 =========
@@ -132,7 +132,7 @@ Docker 버전의 경우
 
    ``compose.yaml`` 및 ``compose-opensearch3.yaml`` 은 |Fess| 자체에 포함되어 있지 않습니다.
    이 파일들은 docker-fess 프로젝트(https://github.com/codelibs/docker-fess)에서 제공됩니다.
-   해당 리포지터리를 취득하여 ``compose`` 디렉터리 안에서 다음 명령을 실행하십시오.
+   해당 리포지터리를 가져와 ``compose`` 디렉터리 안에서 다음 명령을 실행하십시오.
 
 Docker Compose를 사용하여 시작::
 

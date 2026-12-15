@@ -3,7 +3,7 @@ Linux 설치 (상세 절차)
 ======================
 
 이 페이지에서는 Linux 환경에 |Fess| 를 설치하는 절차를 설명합니다.
-ZIP, RPM, DEB 각 패키지 형식에 대응합니다.
+ZIP, RPM, DEB 각 패키지 형식을 다룹니다.
 
 .. note::
 
@@ -65,7 +65,7 @@ OpenSearch는 다수의 메모리 맵을 사용하므로 ``vm.max_map_count`` �
 
 OpenSearch를 수동으로 실행하는 경우(TAR.GZ 버전)에는 OpenSearch를 실행하는 사용자의 파일 디스크립터 수 상한을 ``65535`` 이상으로 설정합니다.
 
-``/etc/security/limits.conf`` 에 다음을 추가합니다(``opensearch`` 는 OpenSearch를 실행하는 사용자 이름으로 바꿔주세요)::
+``/etc/security/limits.conf`` 에 다음을 추가합니다(``opensearch`` 는 OpenSearch를 실행하는 사용자 이름으로 바꿔 주십시오)::
 
     opensearch  -  nofile  65535
 
@@ -123,7 +123,7 @@ ZIP 버전 설치
    .. note::
 
       이 예제에서는 OpenSearch 3.10.1을 사용하고 있습니다.
-      |Fess| 15.11은 OpenSearch 3.10.1에 대응합니다.
+      |Fess| 15.11은 OpenSearch 3.10.1을 지원합니다.
 
 2. OpenSearch 플러그인 설치
 
@@ -171,7 +171,7 @@ ZIP 버전 설치
       ``plugins.security.disabled: true`` 는 개발 환경이나 테스트 환경에서만 사용하십시오.
       운영 환경에서는 OpenSearch의 보안 플러그인을 활성화하고 적절한 인증·인가 설정을 수행하십시오.
       OpenSearch 2.12 이후 버전에서 보안 플러그인을 활성화하는 경우, 최초 시작 시 관리자 비밀번호(환경 변수 ``OPENSEARCH_INITIAL_ADMIN_PASSWORD``)를 설정해야 합니다.
-      자세한 내용은 :doc:`security` 를 참조하십시오.
+      자세한 내용은 :doc:`security` 을 참조하십시오.
 
    .. tip::
 
@@ -286,7 +286,7 @@ RPM 버전은 Red Hat Enterprise Linux, CentOS, Fedora 등 RPM 기반 Linux 배�
 
       ``<password>`` 는 강력한 비밀번호로 바꾸십시오. 8~100자이며 대문자, 소문자, 숫자, 특수 문자를 각각 1자 이상 포함해야 하고, OpenSearch 의 강도 검사(``zxcvbn``)에서 ``strong`` 이상으로 평가되어야 합니다. 셸이 해석하는 문자가 포함된 경우에는 작은따옴표로 감싸십시오. 저장소에서 설치하는 경우에도 마찬가지입니다.
 
-      이 지정은 패키지 설치에만 필요합니다. 아래 항목 3 의 ``plugins.security.disabled: true`` 는 개발 환경용으로 보안 플러그인을 비활성화하는 설정 그대로입니다. 운영 환경의 보안 설정은 :doc:`security` 를 참조하십시오.
+      이 지정은 패키지 설치에만 필요합니다. 아래 항목 3 의 ``plugins.security.disabled: true`` 는 개발 환경용으로 보안 플러그인을 비활성화하는 설정 그대로입니다. 운영 환경의 보안 설정은 :doc:`security` 을 참조하십시오.
 
    또는 리포지토리를 추가하여 설치할 수도 있습니다.
    자세한 내용은 `Installing OpenSearch <https://opensearch.org/docs/latest/install-and-configure/install-opensearch/rpm/>`__ 를 참조하십시오.
@@ -328,7 +328,7 @@ RPM 버전은 Red Hat Enterprise Linux, CentOS, Fedora 등 RPM 기반 Linux 배�
    .. warning::
 
       운영 환경에서는 ``plugins.security.disabled: true`` 를 사용하지 마십시오.
-      :doc:`security` 를 참조하여 적절한 보안 설정을 수행하십시오.
+      :doc:`security` 을 참조하여 적절한 보안 설정을 수행하십시오.
 
 단계 2: Fess 설치
 -----------------
@@ -408,7 +408,7 @@ DEB 버전은 Debian, Ubuntu 등 DEB 기반 Linux 배포판에서 사용합니�
 
       ``<password>`` 는 강력한 비밀번호로 바꾸십시오. 8~100자이며 대문자, 소문자, 숫자, 특수 문자를 각각 1자 이상 포함해야 하고, OpenSearch 의 강도 검사(``zxcvbn``)에서 ``strong`` 이상으로 평가되어야 합니다. 셸이 해석하는 문자가 포함된 경우에는 작은따옴표로 감싸십시오. 저장소에서 설치하는 경우에도 마찬가지입니다.
 
-      이 지정은 패키지 설치에만 필요합니다. 아래 항목 3 의 ``plugins.security.disabled: true`` 는 개발 환경용으로 보안 플러그인을 비활성화하는 설정 그대로입니다. 운영 환경의 보안 설정은 :doc:`security` 를 참조하십시오.
+      이 지정은 패키지 설치에만 필요합니다. 아래 항목 3 의 ``plugins.security.disabled: true`` 는 개발 환경용으로 보안 플러그인을 비활성화하는 설정 그대로입니다. 운영 환경의 보안 설정은 :doc:`security` 을 참조하십시오.
 
    또는 리포지토리를 추가하여 설치할 수도 있습니다.
    자세한 내용은 `Installing OpenSearch <https://opensearch.org/docs/latest/install-and-configure/install-opensearch/debian/>`__ 를 참조하십시오.
@@ -450,7 +450,7 @@ DEB 버전은 Debian, Ubuntu 등 DEB 기반 Linux 배포판에서 사용합니�
    .. warning::
 
       운영 환경에서는 ``plugins.security.disabled: true`` 를 사용하지 마십시오.
-      :doc:`security` 를 참조하여 적절한 보안 설정을 수행하십시오.
+      :doc:`security` 을 참조하여 적절한 보안 설정을 수행하십시오.
 
 단계 2: Fess 설치
 -----------------

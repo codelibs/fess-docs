@@ -7,7 +7,7 @@ Windows 서비스로 등록
 
 |Fess| 를 Windows 서비스로 등록할 수 있습니다. 서비스로 등록하면 시스템 시작 시 |Fess| 를 자동으로 시작할 수 있습니다.
 |Fess| 를 실행하려면 OpenSearch를 미리 시작해 두어야 합니다.
-여기서는 |Fess| 를 ``c:\opt\fess`` 에, OpenSearch를 ``c:\opt\opensearch`` 에 설치했다고 가정합니다（경로는 환경에 맞게 읽어 주십시오）.
+여기서는 |Fess| 를 ``c:\opt\fess`` 에, OpenSearch를 ``c:\opt\opensearch`` 에 설치했다고 가정합니다(경로는 환경에 맞게 읽어 주십시오).
 
 .. note::
    |Fess| 및 OpenSearch는 64비트 버전만 지원합니다.
@@ -56,7 +56,7 @@ OpenSearch에 연결하기 위한 설정을 ``c:\opt\fess\bin\fess.in.bat`` 에 
 .. note::
    서비스로 등록하는 경우 ``bin\service.bat`` 의 ``FESS_PARAMS`` 에 ``-Dfess.port=8080`` 이 하드코딩되어 있습니다. 이 값은 ``fess.in.bat`` 의 설정보다 우선되므로 포트를 변경할 때는 ``service.bat`` 의 ``FESS_PARAMS`` 도 함께 편집하십시오.
 
-서비스 커스터마이즈（선택）
+서비스 커스터마이즈(선택)
 ----------------------------
 
 ``service.bat install`` 을 실행하기 전에 환경 변수를 설정하면 서비스 구성을 변경할 수 있습니다. 주요 환경 변수는 다음과 같습니다.
@@ -67,9 +67,9 @@ OpenSearch에 연결하기 위한 설정을 ``c:\opt\fess\bin\fess.in.bat`` 에 
    * - 환경 변수
      - 설명
    * - ``FESS_START_TYPE``
-     - 시작 유형（``auto`` 또는 ``manual``）. 기본값은 ``manual`` 입니다.
+     - 시작 유형(``auto`` 또는 ``manual``). 기본값은 ``manual`` 입니다.
    * - ``FESS_HEAP_SIZE``
-     - 힙 크기（예: ``1g``）. 최소·최대 힙 크기를 개별로 지정하는 경우 ``FESS_MIN_MEM``\ （기본값 ``256m``）과 ``FESS_MAX_MEM``\ （기본값 ``1g``）을 사용합니다.
+     - 힙 크기(예: ``1g``). 최소·최대 힙 크기를 개별로 지정하는 경우 ``FESS_MIN_MEM``\ (기본값 ``256m``)과 ``FESS_MAX_MEM``\ (기본값 ``1g``)을 사용합니다.
    * - ``SERVICE_USERNAME`` / ``SERVICE_PASSWORD``
      - 서비스를 실행할 Windows 계정.
    * - ``SERVICE_DISPLAY_NAME``

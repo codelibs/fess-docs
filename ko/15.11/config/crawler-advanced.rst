@@ -857,7 +857,7 @@ JVM 옵션
 
 기본값의 ``-XX:-HeapDumpOnOutOfMemoryError`` 줄을 이 두 줄로 바꿉니다.
 
-자세한 내용은 :doc:`setup-memory` 를 참조하십시오.
+자세한 내용은 :doc:`setup-memory` 을 참조하십시오.
 
 .. _crawler-smb-encryption:
 
@@ -958,7 +958,7 @@ HTTP 크롤의 재시도 횟수(기본값 5회)와 재시도 간격(기본값 50
     # 크롤 설정의 "설정 파라미터"에 추가
     client.maxContentLength=10485760  # 10MB
 
-자세한 내용은 :doc:`setup-memory` 를 참조하십시오.
+자세한 내용은 :doc:`setup-memory` 을 참조하십시오.
 
 인덱스 품질 향상
 ----------------------
@@ -1011,7 +1011,7 @@ HTTP 크롤의 재시도 횟수(기본값 5회)와 재시도 간격(기본값 50
 
 3. 큰 파일을 제외함
 
-자세한 내용은 :doc:`setup-memory` 를 참조하십시오.
+자세한 내용은 :doc:`setup-memory` 을 참조하십시오.
 
 크롤이 느림
 --------------

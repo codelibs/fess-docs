@@ -220,9 +220,9 @@ User API는 |Fess| 의 사용자 계정을 관리하기 위한 REST API입니다
 
 .. note::
 
-   ``roles`` 와 ``groups`` 에는 이름이 아니라 ID 를 지정합니다. 존재하지 않는 ID (롤 이름・그룹 이름 포함)는 ``400`` 이 됩니다.
+   ``roles`` 와 ``groups`` 에는 이름이 아니라 ID 를 지정합니다. 존재하지 않는 ID (역할 이름, 그룹 이름 포함)는 ``400`` 이 됩니다.
    ID 는 ``GET /api/admin/role/settings`` 와 ``GET /api/admin/group/settings`` 가 반환하는 ``id`` 로 확인할 수 있습니다.
-   관리 UI 또는 API 로 만든 롤・그룹의 ID 는 이름을 Base64 URL 로 인코딩한 값입니다 (예: 기본으로 존재하는 롤 ``admin`` 은 ``YWRtaW4=`` , ``guest`` 는 ``Z3Vlc3Q=`` ).
+   관리 UI 또는 API 로 만든 역할·그룹의 ID 는 이름을 Base64 URL 로 인코딩한 값입니다 (예: 기본으로 존재하는 역할 ``admin`` 은 ``YWRtaW4=`` , ``guest`` 는 ``Z3Vlc3Q=`` ).
 
 .. note::
 

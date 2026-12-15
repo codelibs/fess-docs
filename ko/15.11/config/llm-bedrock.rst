@@ -43,7 +43,7 @@ AI 검색 모드는 사용하는 리전에서 Converse API를 지원하는 모�
 애플리케이션 추론 프로파일의 ID는 의미를 알 수 없는 문자열이므로 판별되지 않습니다.
 
 .. note::
-   각 리전에서 사용 가능한 모델은 `Supported foundation models in Amazon Bedrock <https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html>`__ 를 참조하세요.
+   각 리전에서 사용 가능한 모델은 `Supported foundation models in Amazon Bedrock <https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html>`__ 를 참조하십시오.
 
 전제조건
 ========
@@ -63,7 +63,7 @@ Bedrock 연계 기능은 ``fess-llm-bedrock`` 플러그인으로 제공됩니다
     cp fess-llm-bedrock-15.11.0.jar /path/to/fess/app/WEB-INF/plugin/
 
 .. note::
-   플러그인 버전은 |Fess| 버전과 맞춰주세요.
+   플러그인 버전은 |Fess| 버전과 맞춰 주십시오.
 
 기본 설정
 =========
@@ -183,7 +183,7 @@ API 키
 ``rag.llm.bedrock.api.key`` 가 설정되어 있으면 ``Authorization: Bearer <key>`` 로 전송됩니다.
 단기 Bedrock API 키는 만료되며 생성된 리전에서만 유효합니다. 장기 키는 IAM 사용자에 연결됩니다.
 이 값이 ``fess_config.properties`` 에 설정된 경우( ``content_chunker.embedding.bedrock.api.key`` 는 ``system.properties`` 에 설정된 경우) 관리 화면 > 시스템 정보에서 마스킹됩니다.
-``-Dfess.config.rag.llm.bedrock.api.key`` JVM 옵션으로 전달하면 값이 프로세스 목록(``ps`` 와 ``docker top``)에 표시되고 시작할 때 경고가 출력됩니다. 대신 환경 변수 ``FESS_CONFIG_RAG_LLM_BEDROCK_API_KEY`` 로 전달하세요(:ref:`config-env-override` 참조).
+``-Dfess.config.rag.llm.bedrock.api.key`` JVM 옵션으로 전달하면 값이 프로세스 목록(``ps`` 와 ``docker top``)에 표시되고 시작할 때 경고가 출력됩니다. 대신 환경 변수 ``FESS_CONFIG_RAG_LLM_BEDROCK_API_KEY`` 로 전달하십시오(:ref:`config-env-override` 참조).
 
 AWS 인증 정보(SigV4)
 --------------------
@@ -199,17 +199,17 @@ API 키가 설정되어 있지 않으면 모든 요청이 AWS Signature Version 
 6. EC2 인스턴스 메타데이터 서비스(인스턴스 프로파일)
 
 JVM 시스템 프로퍼티(1번)는 |Fess| 웹 프로세스에만 전달됩니다.
-콘텐츠 청크(문서) 임베딩은 별도의 자식 JVM에서 실행되므로, 이 경우에는 환경 변수, 공유 인증 정보 프로파일 또는 IAM 역할을 사용하거나 ``jvm.chunk.options`` 에도 ``-Daws.*`` 옵션을 지정하세요.
+콘텐츠 청크(문서) 임베딩은 별도의 자식 JVM에서 실행되므로, 이 경우에는 환경 변수, 공유 인증 정보 프로파일 또는 IAM 역할을 사용하거나 ``jvm.chunk.options`` 에도 ``-Daws.*`` 옵션을 지정하십시오.
 
 리전은 항상 ``rag.llm.bedrock.region`` 에서 가져오며, ``AWS_REGION`` 은 읽지 않습니다.
 IAM Identity Center(SSO)를 사용하는 프로파일은 지원되지 않습니다.
 
 .. warning::
    IAM 역할(EC2 인스턴스 프로파일, ECS 태스크 역할, EKS 웹 ID) 또는 |Fess| 를 실행하는 사용자의 공유 인증 정보 파일을 사용하는 것을 권장합니다.
-   환경 변수와 JVM 시스템 프로퍼티는 관리 화면 > 시스템 정보에 마스킹 없이 표시되므로, 장기 키는 여기에 두지 마세요.
+   환경 변수와 JVM 시스템 프로퍼티는 관리 화면 > 시스템 정보에 마스킹 없이 표시되므로, 장기 키는 여기에 두지 마십시오.
 
 IAM 주체에는 사용하는 모델에 대한 ``bedrock:InvokeModel`` (Converse 및 InvokeModel)과 ``bedrock:InvokeModelWithResponseStream`` (ConverseStream) 권한이 필요합니다.
-모델이 추론 프로파일인 경우 추론 프로파일과 그것이 라우팅하는 파운데이션 모델을 모두 허용하세요.
+모델이 추론 프로파일인 경우 추론 프로파일과 그것이 라우팅하는 파운데이션 모델을 모두 허용하십시오.
 
 재시도 동작
 ===========
@@ -266,7 +266,7 @@ IAM 주체에는 사용하는 모델에 대한 ``bedrock:InvokeModel`` (Converse
 
 .. note::
    ``rag.llm.bedrock.{promptType}.thinking.budget`` 은 지원되지 않습니다. Bedrock에서는 추론 설정이 모델마다 다르기 때문입니다.
-   설정된 값은 전송되지 않으며 WARN이 기록됩니다. 대신 ``additional.model.request.fields`` 를 사용하세요.
+   설정된 값은 전송되지 않으며 WARN이 기록됩니다. 대신 ``additional.model.request.fields`` 를 사용하십시오.
 
 모델 고유 파라미터
 ==================
@@ -354,7 +354,7 @@ HTTP 프록시 경유 사용
 
 Bedrock으로의 요청은 |Fess| 전체의 HTTP 프록시 설정( ``fess_config.properties`` 의 ``http.proxy.host``, ``http.proxy.port``, ``http.proxy.username``, ``http.proxy.password`` )을 사용합니다.
 AWS 엔드포인트를 호출하는 인증 정보 조회(웹 ID용 STS, 컨테이너 인증 정보 엔드포인트, 인스턴스 메타데이터 서비스)는 이 설정을 사용하지 않습니다.
-VPC 인터페이스 엔드포인트를 통해 Bedrock에 접속하려면 ``rag.llm.bedrock.endpoint`` (및 ``content_chunker.embedding.bedrock.endpoint`` )에 해당 URL을 설정하세요. 서명 리전은 계속 리전 설정으로 선택됩니다.
+VPC 인터페이스 엔드포인트를 통해 Bedrock에 접속하려면 ``rag.llm.bedrock.endpoint`` (및 ``content_chunker.embedding.bedrock.endpoint`` )에 해당 URL을 설정하십시오. 서명 리전은 계속 리전 설정으로 선택됩니다.
 
 문제 해결
 =========
@@ -363,14 +363,14 @@ AI 검색 모드를 사용할 수 없음
 -----------------------------
 
 클라이언트는 모델과 리전이 설정되어 있고, 엔드포인트가 올바른 URL이며, API 키가 설정되어 있거나 AWS 인증 정보를 확인할 수 있을 때 자신이 사용 가능하다고 보고합니다.
-올바르지 않은 리전 또는 엔드포인트는 ERROR로 기록됩니다. 인증 정보를 확인하지 못한 이유를 보려면 ``org.codelibs.fess.llm.bedrock`` 의 DEBUG를 활성화하세요.
+올바르지 않은 리전 또는 엔드포인트는 ERROR로 기록됩니다. 인증 정보를 확인하지 못한 이유를 보려면 ``org.codelibs.fess.llm.bedrock`` 의 DEBUG를 활성화하십시오.
 인증 정보 조회 실패는 60초 동안 기억되므로, 나중에 사용 가능해진 인증 정보는 1분 이내에 반영됩니다.
 
 액세스 거부
 -----------
 
 WARN 로그에 ``type=AccessDeniedException`` 이 포함된 ``403`` 은 API 키 또는 IAM 주체에 모델 호출이 허용되지 않았음을 의미합니다.
-위의 IAM 권한과, 설정된 리전에서 계정으로 모델을 사용할 수 있는지 확인하세요.
+위의 IAM 권한과, 설정된 리전에서 계정으로 모델을 사용할 수 있는지 확인하십시오.
 
 검증 오류
 ---------
@@ -386,7 +386,7 @@ WARN 로그에 ``type=AccessDeniedException`` 이 포함된 ``403`` 은 API 키 
 
 .. warning::
    다른 두 로거는 DEBUG에서 인증 정보를 기록합니다. Apache HttpClient의 와이어 로깅은 ``Authorization`` 헤더를 기록하고, AWS SDK의 서명기( ``software.amazon.awssdk.http.auth.aws.internal.signer`` )는 임시 인증 정보의 ``x-amz-security-token`` 을 포함한 정규 요청(canonical request)을 기록합니다.
-   루트 로그 레벨을 DEBUG로 하여 |Fess| 를 시작하면 둘 다 활성화되므로, ``org.apache.hc`` 와 ``software.amazon.awssdk`` 는 INFO 이상으로 유지하세요.
+   루트 로그 레벨을 DEBUG로 하여 |Fess| 를 시작하면 둘 다 활성화되므로, ``org.apache.hc`` 와 ``software.amazon.awssdk`` 는 INFO 이상으로 유지하십시오.
 
 참고 정보
 =========

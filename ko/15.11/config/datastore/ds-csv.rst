@@ -27,7 +27,7 @@ CSV 커넥터는 CSV 파일에서 데이터를 가져와
     $ bin/fess-setup install plugin fess-ds-csv
 
 사용 중인 |Fess| 용으로 빌드된 버전이 ``app/WEB-INF/plugin/`` 에 설치됩니다. 설치 후 |Fess| 를
-재시작하십시오. :doc:`../../install/fess-setup` 를 참조하십시오.
+재시작하십시오. :doc:`../../install/fess-setup` 을 참조하십시오.
 
 방법 2: 관리 화면에서 설치
 

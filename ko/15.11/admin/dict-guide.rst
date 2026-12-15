@@ -12,7 +12,7 @@
 
 .. note::
 
-   ``search_engine.type`` 이 ``vanilla`` 또는 ``aws`` 인 경우(OpenSearch 에 CodeLibs 플러그인이 없는 경우) 사전 관리를 사용할 수 없습니다. 자세한 내용은 :doc:`../config/search-engine-type` 을 참조하십시오.
+   ``search_engine.type`` 이 ``vanilla`` 또는 ``aws`` 인 경우(OpenSearch 에 CodeLibs 플러그인이 없는 경우) 사전 관리를 사용할 수 없습니다. 자세한 내용은 :doc:`../config/search-engine-type` 를 참조하십시오.
 
 목록
 ====

@@ -108,7 +108,7 @@ Server 버전(OAuth 1.0a) 예:
      - Atlassian Cloud는 ``cloud``, Data Center 또는 Server는 ``datacenter`` (``data_center``, ``dc`` 도 지정 가능). 생략하면 호스트명이 ``.atlassian.net`` 으로 끝나는 URL은 Cloud, 그 외는 Data Center로 간주합니다
    * - ``is_cloud``
      - 아니요
-     - 더 이상 사용되지 않음(``deployment`` 를 사용하세요). Cloud는 ``true``, Data Center / Server는 ``false``. 현재도 동작하며 사용하면 로그에 경고가 출력되지만, 둘 다 지정하면 ``deployment`` 가 우선합니다. 16.0에서 제거될 예정입니다
+     - 더 이상 사용되지 않음(``deployment`` 를 사용하십시오). Cloud는 ``true``, Data Center / Server는 ``false``. 현재도 동작하며 사용하면 로그에 경고가 출력되지만, 둘 다 지정하면 ``deployment`` 가 우선합니다. 16.0에서 제거될 예정입니다
    * - ``auth_type``
      - 예
      - 인증 유형: ``oauth``, ``oauth2``, ``basic``, ``pat``
@@ -162,13 +162,13 @@ Server 버전(OAuth 1.0a) 예:
      - Confluence API 요청당 최대 콘텐츠 수 (기본값: ``25``, Confluence만)
    * - ``issue.jql``
      - 아니요
-     - 더 이상 사용되지 않음(``jira.jql`` 을 사용하세요). 현재도 동작하며 로그에 경고가 출력되지만, 둘 다 지정하면 새 이름이 우선합니다. 16.0에서 제거될 예정입니다
+     - 더 이상 사용되지 않음(``jira.jql`` 을 사용하십시오). 현재도 동작하며 로그에 경고가 출력되지만, 둘 다 지정하면 새 이름이 우선합니다. 16.0에서 제거될 예정입니다
    * - ``issue_max_results``
      - 아니요
-     - 더 이상 사용되지 않음(``jira.max_results`` 를 사용하세요). 처리 방식은 위와 같습니다
+     - 더 이상 사용되지 않음(``jira.max_results`` 를 사용하십시오). 처리 방식은 위와 같습니다
    * - ``content_limit``
      - 아니요
-     - 더 이상 사용되지 않음(``confluence.limit`` 을 사용하세요). 처리 방식은 위와 같습니다
+     - 더 이상 사용되지 않음(``confluence.limit`` 을 사용하십시오). 처리 방식은 위와 같습니다
    * - ``ignore_error``
      - 아니요
      - 오류 시 처리를 계속할지 여부 (기본값: ``true``)
@@ -278,7 +278,7 @@ Server 버전의 간단한 설정
 -------------------------
 
 .. warning::
-   Basic 인증은 보안상 권장되지 않습니다. 가능한 한 OAuth 인증을 사용하세요.
+   Basic 인증은 보안상 권장되지 않습니다. 가능한 한 OAuth 인증을 사용하십시오.
 
 Basic 인증을 사용할 경우:
 
@@ -308,7 +308,7 @@ Jira 이슈를 JQL로 필터링
     # 복수 조건 조합
     jira.jql=project IN ("PROJ1", "PROJ2") AND updated >= -90d AND status != "Done"
 
-JQL 자세한 내용은 `Atlassian JQL 문서 <https://confluence.atlassian.com/jirasoftwarecloud/advanced-searching-764478330.html>`_ 를 참조하세요.
+JQL 자세한 내용은 `Atlassian JQL 문서 <https://confluence.atlassian.com/jirasoftwarecloud/advanced-searching-764478330.html>`_ 를 참조하십시오.
 
 사용 예
 =======

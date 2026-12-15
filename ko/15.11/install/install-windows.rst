@@ -130,7 +130,7 @@ OpenSearch 설정
 
    ``plugins.security.disabled: true`` 는 개발 환경이나 테스트 환경에서만 사용하십시오.
    운영 환경에서는 OpenSearch의 보안 플러그인을 활성화하고 적절한 인증·권한 설정을 수행하십시오.
-   자세한 내용은 :doc:`security` 를 참조하십시오.
+   자세한 내용은 :doc:`security` 을 참조하십시오.
 
 .. note::
 

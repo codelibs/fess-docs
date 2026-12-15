@@ -23,7 +23,7 @@
 설치 방법은 세 가지입니다.
 
 * 이 페이지에서 저장소로부터 설치합니다. 아래의 `저장소에서 설치`_ 절차를 참조하십시오.
-* ``bin/fess-setup install theme <name>`` 은 이 |Fess| 용으로 만들어진 테마를 내려받아 공개된 체크섬과 대조한 뒤 설치합니다. :doc:`../install/fess-setup` 를 참조하십시오.
+* ``bin/fess-setup install theme <name>`` 은 이 |Fess| 용으로 만들어진 테마를 내려받아 공개된 체크섬과 대조한 뒤 설치합니다. :doc:`../install/fess-setup` 을 참조하십시오.
 * ZIP 을 내려받아 이 페이지의 `테마 업로드`_ 절차로 업로드합니다.
 
 `fess-themes <https://github.com/codelibs/fess-themes>`__ 저장소의 체크아웃에서 테마를 패키징할 수도 있습니다. 손에 있는 소스와 반드시 일치합니다. :doc:`../dev/theme-development` 를 참조하십시오.

@@ -5,10 +5,10 @@ General API
 개요
 ====
 
-General API는 |Fess| 의 일반 설정（시스템 전반에 관한 설정）을 관리하기 위한 API입니다.
-크롤링, 로그, 검색 결과 표시, 서제스트, 로그 보존 기간, 알림, 인증（LDAP / SSO）,
+General API는 |Fess| 의 일반 설정(시스템 전반에 관한 설정)을 관리하기 위한 API입니다.
+크롤링, 로그, 검색 결과 표시, 서제스트, 로그 보존 기간, 알림, 인증(LDAP / SSO),
 클라우드 스토리지 연동 등의 설정을 조회·업데이트할 수 있습니다. 이러한 설정은 관리
-화면의 「일반」 설정（:doc:`../../admin/general-guide`）에 대응합니다.
+화면의 「일반」 설정(:doc:`../../admin/general-guide`)에 대응합니다.
 
 기본 URL
 =========
@@ -101,7 +101,7 @@ General API는 |Fess| 의 일반 설정（시스템 전반에 관한 설정）�
 .. note::
 
    위는 대표적인 필드만을 예시로 나타낸 것입니다. 실제 응답의 ``setting`` 에는
-   일반 설정의 모든 필드（크롤링·검색·알림·LDAP·SSO·스토리지 관련 등）가
+   일반 설정의 모든 필드(크롤링·검색·알림·LDAP·SSO·스토리지 관련 등)가
    포함됩니다. 전체 필드 목록은 관리 화면의 「일반」 설정 페이지를 참조하십시오.
 
 .. note::
@@ -111,10 +111,10 @@ General API는 |Fess| 의 일반 설정（시스템 전반에 관한 설정）�
 
    - LDAP 관리자 비밀번호 ``ldap_admin_security_credentials`` 는 항상
      응답에 포함되지 않습니다.
-   - 그 외 시크릿（``storage_access_key`` / ``storage_secret_key`` /
+   - 그 외 시크릿(``storage_access_key`` / ``storage_secret_key`` /
      ``oic_client_id`` / ``oic_client_secret`` / ``spnego_preauth_password`` /
-     ``entraid_client_id`` / ``entraid_client_secret``）은 설정되어 있는 경우
-     마스크 값 ``"**********"`` 으로, 설정되어 있지 않은 경우 빈 문자열（``""``）
+     ``entraid_client_id`` / ``entraid_client_secret``)은 설정되어 있는 경우
+     마스크 값 ``"**********"`` 으로, 설정되어 있지 않은 경우 빈 문자열(``""``)
      로 반환됩니다.
 
 일반 설정 업데이트
@@ -131,14 +131,14 @@ General API는 |Fess| 의 일반 설정（시스템 전반에 관한 설정）�
 요청 본문
 ~~~~~~~~~~~~~~~~
 
-업데이트는 부분 업데이트（merge）로 처리됩니다. 서버는 현재 설정 값을 읽어들인 후,
+업데이트는 부분 업데이트(merge)로 처리됩니다. 서버는 현재 설정 값을 읽어들인 후,
 요청에 포함된 ``null`` 이 아닌 필드만 덮어씁니다. 요청에 포함되지 않은 필드나
 ``null`` 인 필드는 기존 값이 유지됩니다.
 
 .. warning::
 
-   다음 4개의 필드는 필수이며, **모든** PUT 요청에 반드시 포함해야 합니다（부분
-   업데이트의 경우에도 마찬가지입니다）.
+   다음 4개의 필드는 필수이며, **모든** PUT 요청에 반드시 포함해야 합니다(부분
+   업데이트의 경우에도 마찬가지입니다).
 
    - ``day_for_cleanup``
    - ``crawling_thread_count``
@@ -154,15 +154,15 @@ General API는 |Fess| 의 일반 설정（시스템 전반에 관한 설정）�
 .. note::
 
    수치 필드에는 타입 및 범위 유효성 검사가 있습니다. 정수로 해석할 수 없는 값이나
-   범위를 벗어난 값을 전송하면 유효성 검사 오류（HTTP 400, ``status: 1``）가
+   범위를 벗어난 값을 전송하면 유효성 검사 오류(HTTP 400, ``status: 1``)가
    발생합니다. 각 수치 필드의 유효 범위는 아래의 필드 표에 기재되어 있습니다.
 
 .. note::
 
-   켜기/끄기（``available`` 계열）필드에서는 ``"true"`` 또는 ``"on"``
-   （모두 대소문자 구분 없음）만이 활성화를 의미합니다. 그 외의 값
-   （``"false"`` 나 빈 문자열 등）을 전송한 경우 비활성화（``false``）로
-   처리됩니다. 필드를 생략（전송하지 않음）한 경우에만 기존 값이 유지됩니다.
+   켜기/끄기(``available`` 계열) 필드에서는 ``"true"`` 또는 ``"on"``
+   (모두 대소문자 구분 없음)만이 활성화를 의미합니다. 그 외의 값
+   (``"false"`` 나 빈 문자열 등)을 전송한 경우 비활성화(``false``)로
+   처리됩니다. 필드를 생략(전송하지 않음)한 경우에만 기존 값이 유지됩니다.
    또한 ``GET`` 응답에서 이들 필드는 ``"true"`` / ``"false"`` 문자열로
    반환됩니다.
 
@@ -180,8 +180,8 @@ General API는 |Fess| 의 일반 설정（시스템 전반에 관한 설정）�
 주요 필드
 ~~~~~~~~~~~~~~
 
-설정 항목은 매우 다양합니다. 대표적인 필드를 아래에 나타냅니다（모든 필드는 관리
-화면의 「일반」 설정에 대응합니다）. 켜기/끄기 설정은 ``"true"`` / ``"false"``
+설정 항목은 매우 다양합니다. 대표적인 필드를 아래에 나타냅니다(모든 필드는 관리
+화면의 「일반」 설정에 대응합니다). 켜기/끄기 설정은 ``"true"`` / ``"false"``
 문자열로 지정합니다.
 
 .. list-table::
@@ -223,7 +223,7 @@ General API는 |Fess| 의 일반 설정（시스템 전반에 관한 설정）�
      - 애플리케이션 고유의 추가 설정값
    * - ``virtual_host_value``
      - 아니오
-     - 가상 호스트 설정（멀티 테넌트 구성용）
+     - 가상 호스트 설정(멀티 테넌트 구성용)
    * - ``popular_word``
      - 아니오
      - 인기 워드 집계·표시 활성화/비활성화
@@ -318,9 +318,9 @@ General API는 |Fess| 의 일반 설정（시스템 전반에 관한 설정）�
 인증 관련 필드
 ~~~~~~~~~~~~~~~~~~
 
-LDAP 및 SSO（OpenID Connect, SAML, SPNEGO, Entra ID）에 관한 설정도 이 API로
-관리합니다. 대표적인 필드를 아래에 나타냅니다（모든 필드는 관리 화면의 「일반」
-설정에 대응합니다）.
+LDAP 및 SSO(OpenID Connect, SAML, SPNEGO, Entra ID)에 관한 설정도 이 API로
+관리합니다. 대표적인 필드를 아래에 나타냅니다(모든 필드는 관리 화면의 「일반」
+설정에 대응합니다).
 
 .. list-table::
    :header-rows: 1
@@ -356,7 +356,7 @@ LDAP 및 SSO（OpenID Connect, SAML, SPNEGO, Entra ID）에 관한 설정도 이
 스토리지 관련 필드
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-클라우드 스토리지（S3 / GCS） 연동 설정도 관리할 수 있습니다.
+클라우드 스토리지(S3 / GCS) 연동 설정도 관리할 수 있습니다.
 
 .. list-table::
    :header-rows: 1
@@ -379,22 +379,22 @@ LDAP 및 SSO（OpenID Connect, SAML, SPNEGO, Entra ID）에 관한 설정도 이
 
 .. note::
 
-   ``ldap_admin_security_credentials``、``storage_access_key`` / ``storage_secret_key``、
-   ``oic_client_id`` / ``oic_client_secret``、``entraid_client_id`` / ``entraid_client_secret``、
+   ``ldap_admin_security_credentials``, ``storage_access_key`` / ``storage_secret_key``,
+   ``oic_client_id`` / ``oic_client_secret``, ``entraid_client_id`` / ``entraid_client_secret``,
    ``spnego_preauth_password`` 등의 시크릿 계열 필드에 마스크 값 ``"**********"`` 을
    그대로 전송한 경우, 해당 값은 업데이트되지 않으며 저장된 값이 유지됩니다.
    값을 변경하는 경우에만 실제 값을 전송하십시오.
 
    이 판정은 아스테리스크를 제거한 문자열이 공백인지 여부에 따라 이루어지므로,
-   빈 문자열（``""``）이나 아스테리스크만으로 이루어진 값을 전송한 경우도 마찬가지로
+   빈 문자열(``""``)이나 아스테리스크만으로 이루어진 값을 전송한 경우도 마찬가지로
    업데이트되지 않습니다. 따라서 이러한 시크릿 계열 필드를 API를 통해 빈 값으로
    초기화하는 것은 불가능합니다.
 
 응답
 ----------
 
-업데이트 성공 시 ``version`` 과 ``status`` 만 반환됩니다（``id`` 나 ``created`` 는
-포함되지 않습니다）.
+업데이트 성공 시 ``version`` 과 ``status`` 만 반환됩니다(``id`` 나 ``created`` 는
+포함되지 않습니다).
 
 .. code-block:: json
 
@@ -406,7 +406,7 @@ LDAP 및 SSO（OpenID Connect, SAML, SPNEGO, Entra ID）에 관한 설정도 이
     }
 
 검증 오류 등으로 업데이트에 실패한 경우, API는 HTTP 400 을 반환하며 응답의
-``status`` 에 0 이외의 값（검증 오류는 ``1``）이 설정되고 ``message`` 에 오류
+``status`` 에 0 이외의 값(검증 오류는 ``1``)이 설정되고 ``message`` 에 오류
 내용이 포함됩니다. ``status`` 값의 목록은 :doc:`api-admin-overview` 를 참조하십시오.
 
 사용 예
@@ -414,10 +414,10 @@ LDAP 및 SSO（OpenID Connect, SAML, SPNEGO, Entra ID）에 관한 설정도 이
 
 .. note::
 
-   아래 예시에서는 필수 필드（``day_for_cleanup``, ``crawling_thread_count``,
-   ``failure_count_threshold``, ``csv_file_encoding``）를 포함하고 있습니다. 이 필드들은
+   아래 예시에서는 필수 필드(``day_for_cleanup``, ``crawling_thread_count``,
+   ``failure_count_threshold``, ``csv_file_encoding``)를 포함하고 있습니다. 이 필드들은
    변경 내용에 관계없이 항상 전송해야 하므로, 실제 운용 시에는 ``GET`` 으로 조회한
-   현재 값을 지정하십시오（아래 예시에서는 기본값을 사용합니다）.
+   현재 값을 지정하십시오(아래 예시에서는 기본값을 사용합니다).
 
 크롤링 설정 업데이트
 --------------------

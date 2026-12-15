@@ -76,7 +76,7 @@ CSRF 토큰 취득 방법 및 교체 메커니즘, 공통 응답 엔벨로프 �
      - 사용자가 설정된 ``authentication.admin.roles`` 중 하나를 가질 때 ``true`` 가 됩니다. SPA 의 "Administration" 항목 표시를 제어합니다. (필수)
    * - ``permission_state``
      - string
-     - 사용자의 그룹·롤 권한이 어디까지 확정되었는지 (``RESOLVED``, ``PENDING``, ``FAILED`` 중 하나). ``PENDING`` (확정 중) 과 ``FAILED`` (실패 또는 일부만 확정) 는 사용자가 본래보다 적은 권한만 가지고 있어, 검색에서 본래 보여야 할 문서가 빠질 수 있음을 나타냅니다. (필수)
+     - 사용자의 그룹·역할 권한이 어디까지 확정되었는지 (``RESOLVED``, ``PENDING``, ``FAILED`` 중 하나). ``PENDING`` (확정 중) 과 ``FAILED`` (실패 또는 일부만 확정) 는 사용자가 본래보다 적은 권한만 가지고 있어, 검색에서 본래 보여야 할 문서가 빠질 수 있음을 나타냅니다. (필수)
 
 인증 상태 취득
 ==============
@@ -277,7 +277,7 @@ Content-Type 은 ``application/json`` (문자 인코딩 UTF-8) 입니다. 요청
      - 요청 값이 허용 목록을 통과한 경우에만 에코됩니다.
    * - ``password_change_required``
      - boolean
-     - 로그인에 사용한 비밀번호가 ``password.invalid.admin.passwords`` 에 포함된 경우에만 ``true`` 로 반환합니다. 로컬 사용자의 세션은 비밀번호를 변경할 때까지 다른 작업을 할 수 없습니다( :ref:`api-password-change-required` 를 참조).
+     - 로그인에 사용한 비밀번호가 ``password.invalid.admin.passwords`` 에 포함된 경우에만 ``true`` 로 반환합니다. 로컬 사용자의 세션은 비밀번호를 변경할 때까지 다른 작업을 할 수 없습니다( :ref:`api-password-change-required` 을 참조).
 
 오류 응답
 ---------

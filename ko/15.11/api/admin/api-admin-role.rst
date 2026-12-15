@@ -65,11 +65,11 @@ Role API는 |Fess| 의 역할을 관리하기 위한 API입니다.
    * - ``size``
      - Integer
      - 아니오
-     - 페이지당 건수 (기본값: 25。\ ``fess_config.properties`` 의 ``paging.page.size`` 로 변경 가능)
+     - 페이지당 건수 (기본값: 25. ``fess_config.properties`` 의 ``paging.page.size`` 로 변경 가능)
    * - ``page``
      - Integer
      - 아니오
-     - 페이지 번호 (1부터 시작, 기본값: 1。0 이하를 지정한 경우 1로 처리됩니다)
+     - 페이지 번호 (1부터 시작, 기본값: 1. 0 이하를 지정한 경우 1로 처리됩니다)
    * - ``id``
      - String
      - 아니오

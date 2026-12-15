@@ -116,7 +116,7 @@ v2 의 모든 JSON 응답은 공통 엔벨로프 구조로 반환됩니다.
      - 허가되지 않았습니다 (CSRF 토큰 누락·만료 등).
    * - ``password_change_required``
      - 403
-     - 비밀번호를 먼저 변경해야 하는 로그인 세션입니다( :ref:`api-password-change-required` 를 참조).
+     - 비밀번호를 먼저 변경해야 하는 로그인 세션입니다( :ref:`api-password-change-required` 을 참조).
    * - ``not_found``
      - 404
      - 리소스를 찾을 수 없습니다.
@@ -237,7 +237,7 @@ CSRF 토큰은 다음 방법으로 취득할 수 있습니다.
      - 설명
    * - ``/chat/stream``
      - ``text/event-stream``
-     - Server-Sent Events (SSE). 자세한 내용은 :doc:`api-chat` 을 참조하십시오.
+     - Server-Sent Events (SSE). 자세한 내용은 :doc:`api-chat` 를 참조하십시오.
    * - ``/search/summary``
      - ``text/event-stream``
      - Server-Sent Events (SSE). 자세한 내용은 :doc:`api-summary` 를 참조하십시오.

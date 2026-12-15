@@ -293,7 +293,7 @@ Fess 본체 의존성
    - JAR 파일을 ``app/WEB-INF/plugin/`` 디렉터리에 복사
    - |Fess| 를 재시작
 
-설치 절차의 자세한 내용은 :doc:`../admin/plugin-guide` 를 참조하십시오.
+설치 절차의 자세한 내용은 :doc:`../admin/plugin-guide` 을 참조하십시오.
 
 디버깅
 ========

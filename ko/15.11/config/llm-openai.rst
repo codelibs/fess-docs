@@ -41,7 +41,7 @@ OpenAI에서 이용 가능한 주요 모델:
 전제조건
 ========
 
-OpenAI를 사용하기 전에 다음을 준비하세요.
+OpenAI를 사용하기 전에 다음을 준비하십시오.
 
 1. **OpenAI 계정**: `https://platform.openai.com/ <https://platform.openai.com/>`__\ 에서 계정 생성
 2. **API 키**: OpenAI 대시보드에서 API 키 생성
@@ -57,7 +57,7 @@ API 키 발급
 5. 표시된 키를 안전하게 저장(한 번만 표시됨)
 
 .. warning::
-   API 키는 기밀 정보입니다. 다음 사항에 주의하세요:
+   API 키는 기밀 정보입니다. 다음 사항에 주의하십시오:
 
    - 버전 관리 시스템에 커밋하지 않기
    - 로그에 출력하지 않기
@@ -76,7 +76,7 @@ OpenAI 연계 기능은 플러그인으로 제공됩니다. 사용하려면 ``fe
 3. |Fess| 를 재시작합니다
 
 .. note::
-   플러그인 버전은 |Fess| 본체 버전과 맞춰주세요.
+   플러그인 버전은 |Fess| 본체 버전과 맞춰 주십시오.
 
 기본 설정
 ========
@@ -370,14 +370,14 @@ OpenAI API로의 요청은 다음 HTTP 상태 코드에 대해 자동으로 재�
 스트리밍 요청에서는 초기 연결만 재시도 대상이며, 응답 본문 수신이 시작된 이후 발생한 오류는 즉시 전파됩니다.
 
 .. note::
-   기본 설정(최대 10회, 기준 2초)의 최악의 경우, 9회 분의 백오프 합계는 ``2 + 4 + 8 + ... + 512 ≈ 1022초(약 17분)`` 가 됩니다. ``Retry-After`` (최대 600초)가 매번 반환되는 상황에서는 최악의 경우 ``9 × 600초 = 90분`` 까지 늘어날 수 있습니다. 레이턴시를 더 엄격하게 제어하려면 ``rag.llm.openai.retry.max`` 를 작게 설정하세요.
+   기본 설정(최대 10회, 기준 2초)의 최악의 경우, 9회 분의 백오프 합계는 ``2 + 4 + 8 + ... + 512 ≈ 1022초(약 17분)`` 가 됩니다. ``Retry-After`` (최대 600초)가 매번 반환되는 상황에서는 최악의 경우 ``9 × 600초 = 90분`` 까지 늘어날 수 있습니다. 레이턴시를 더 엄격하게 제어하려면 ``rag.llm.openai.retry.max`` 를 작게 설정하십시오.
 
 스트리밍과 사용량 정보
 ======================
 
 기본적으로 ``stream_options.include_usage=true`` 를 요청에 부여하여 스트리밍 응답의 마지막 SSE 청크에서 ``usage`` 객체(추론 모델에서는 ``completion_tokens_details.reasoning_tokens`` , 프롬프트 캐시 사용 시에는 ``prompt_tokens_details.cached_tokens`` 를 포함)를 수신합니다.
 
-vLLM이나 Azure OpenAI 호환 게이트웨이 등 ``stream_options.include_usage`` 필드를 받아들이지 않는 백엔드를 이용하는 경우, 다음과 같이 비활성화하세요::
+vLLM이나 Azure OpenAI 호환 게이트웨이 등 ``stream_options.include_usage`` 필드를 받아들이지 않는 백엔드를 이용하는 경우, 다음과 같이 비활성화하십시오::
 
     rag.llm.openai.stream.include.usage=false
 
@@ -452,7 +452,7 @@ o1/o3/o4계열 또는 gpt-5계열 추론 모델을 사용하는 경우, |Fess|\ 
 JVM 옵션 설정
 =============
 
-보안상의 이유로 API 키는 체크인된 파일이 아니라 환경 변수 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 로 설정하는 것을 권장합니다. ``-Dfess.config.rag.llm.openai.api.key`` JVM 옵션으로 전달하면 값이 프로세스 목록(``ps`` 와 ``docker top``)에 표시되고 시작할 때 경고가 출력됩니다. 변수의 이름 규칙은 :ref:`config-env-override` 를 참조하세요.
+보안상의 이유로 API 키는 체크인된 파일이 아니라 환경 변수 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 로 설정하는 것을 권장합니다. ``-Dfess.config.rag.llm.openai.api.key`` JVM 옵션으로 전달하면 값이 프로세스 목록(``ps`` 와 ``docker top``)에 표시되고 시작할 때 경고가 출력됩니다. 변수의 이름 규칙은 :ref:`config-env-override` 를 참조하십시오.
 
 Docker 환경
 -----------
@@ -483,7 +483,7 @@ API 키를 환경 변수로 전달하도록 고쳐 쓴 ``compose-openai.yaml`` (
 - 환경 변수 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 로 API 키, ``-Dfess.config.rag.llm.openai.model=...`` 로 모델 지정
 - ``-Dfess.system.rag.llm.name=openai`` 는 OpenSearch에 값이 아직 기록되지 않은 첫 시작 시에만 기본값으로 적용됩니다. 시작 후에는 관리 화면 "시스템 > 전체 설정" 의 RAG 섹션에서도 변경할 수 있습니다
 
-프록시 경유로 인터넷에 접속하는 경우, |Fess| 의 ``http.proxy.*`` 설정을 ``FESS_JAVA_OPTS`` 를 통해 지정하세요(후술하는 "HTTP 프록시 경유 사용" 참조).
+프록시 경유로 인터넷에 접속하는 경우, |Fess| 의 ``http.proxy.*`` 설정을 ``FESS_JAVA_OPTS`` 를 통해 지정하십시오(후술하는 "HTTP 프록시 경유 사용" 참조).
 
 systemd 환경
 ------------
@@ -498,7 +498,7 @@ systemd 환경
 HTTP 프록시 경유 사용
 =====================
 
-OpenAI 클라이언트는 |Fess| 전체의 HTTP 프록시 설정을 공유합니다. ``fess_config.properties`` 에서 다음 프로퍼티를 지정하세요.
+OpenAI 클라이언트는 |Fess| 전체의 HTTP 프록시 설정을 공유합니다. ``fess_config.properties`` 에서 다음 프로퍼티를 지정하십시오.
 
 .. list-table::
    :header-rows: 1
@@ -547,7 +547,7 @@ Microsoft Azure를 통해 OpenAI 모델을 사용하는 경우 API 엔드포인�
 
 .. note::
    Azure OpenAI를 사용하는 경우 API 요청 형식이 약간 다를 수 있습니다.
-   자세한 내용은 Azure OpenAI 문서를 참조하세요.
+   자세한 내용은 Azure OpenAI 문서를 참조하십시오.
 
 모델 선택 가이드
 ==================
@@ -589,7 +589,7 @@ Microsoft Azure를 통해 OpenAI 모델을 사용하는 경우 API 엔드포인�
 OpenAI API는 사용량에 따라 요금이 부과됩니다.
 
 .. note::
-   최신 가격은 `OpenAI Pricing <https://openai.com/pricing>`__\ 에서 확인하세요.
+   최신 가격은 `OpenAI Pricing <https://openai.com/pricing>`__\ 에서 확인하십시오.
 
 동시 요청 제어
 ==================
@@ -613,7 +613,7 @@ OpenAI 계정의 Tier에 따라 API 측 제한이 다릅니다:
 - **Tier 2**: 5,000 RPM
 - **Tier 3+**: 더 높은 제한
 
-OpenAI 계정의 Tier에 따라 ``rag.llm.openai.max.concurrent.requests`` 를 적절히 조정하세요.
+OpenAI 계정의 Tier에 따라 ``rag.llm.openai.max.concurrent.requests`` 를 적절히 조정하십시오.
 
 문제 해결
 ======================
@@ -679,7 +679,7 @@ OpenAI 계정의 Tier에 따라 ``rag.llm.openai.max.concurrent.requests`` 를 �
 보안 관련 주의사항
 ========================
 
-OpenAI API를 사용할 때는 다음 보안 사항에 주의하세요.
+OpenAI API를 사용할 때는 다음 보안 사항에 주의하십시오.
 
 1. **데이터 프라이버시**: 검색 결과의 내용이 OpenAI 서버로 전송됩니다
 2. **API 키 관리**: 키 유출은 부정 사용으로 이어집니다

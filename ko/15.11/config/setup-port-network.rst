@@ -60,7 +60,7 @@ Linux 환경에서 포트 번호를 변경하는 경우 ``bin/fess.in.sh`` 를 �
     export FESS_PORT=8080
 
 .. warning::
-   ``FESS_PORT`` 환경 변수는 Linux 환경에서만 사용할 수 있습니다. Windows 환경에서는 ``bin\fess.in.bat`` 의 ``-Dfess.port`` 를 직접 편집하세요.
+   ``FESS_PORT`` 환경 변수는 Linux 환경에서만 사용할 수 있습니다. Windows 환경에서는 ``bin\fess.in.bat`` 의 ``-Dfess.port`` 를 직접 편집하십시오.
 
 RPM/DEB 패키지의 경우
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -84,7 +84,7 @@ Windows 서비스로 등록하는 경우
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Windows 환경에서 서비스 등록하여 사용하는 경우 ``bin\service.bat`` 의 포트 설정도 변경하십시오.
-자세한 내용은 :doc:`setup-windows-service` 를 참조하십시오.
+자세한 내용은 :doc:`setup-windows-service` 을 참조하십시오.
 
 컨텍스트 경로 설정
 ----------------------
@@ -112,7 +112,7 @@ Linux 환경에서는 환경 변수 ``FESS_CONTEXT_PATH`` 를 사용할 수도 �
     export FESS_CONTEXT_PATH=/search
 
 .. warning::
-   ``FESS_CONTEXT_PATH`` 환경 변수는 Linux 환경에서만 사용할 수 있습니다. Windows 환경에서는 ``FESS_JAVA_OPTS`` 에서 ``-Dfess.context.path`` 를 직접 설정하세요.
+   ``FESS_CONTEXT_PATH`` 환경 변수는 Linux 환경에서만 사용할 수 있습니다. Windows 환경에서는 ``FESS_JAVA_OPTS`` 에서 ``-Dfess.context.path`` 를 직접 설정하십시오.
 
 .. warning::
    컨텍스트 경로를 변경한 경우 정적 파일의 경로도 적절히 설정해야 합니다.

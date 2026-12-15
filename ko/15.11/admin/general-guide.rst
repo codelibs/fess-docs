@@ -107,10 +107,10 @@ SSO 유형
 싱글 사인온(Single Sign-On) 유형을 지정합니다.
 
 - **None**: SSO를 사용하지 않음
-- **OpenID Connect**: OpenID Connect 사용（ ``fess-sso-oidc`` 플러그인 필요）
-- **SAML**: SAML 사용（ ``fess-sso-saml`` 플러그인 필요）
-- **SPNEGO**: SPNEGO 사용（ ``fess-sso-spnego`` 플러그인 필요）
-- **Entra ID**: Microsoft Entra ID 사용（ ``fess-sso-entraid`` 플러그인 필요）
+- **OpenID Connect**: OpenID Connect 사용( ``fess-sso-oidc`` 플러그인 필요)
+- **SAML**: SAML 사용( ``fess-sso-saml`` 플러그인 필요)
+- **SPNEGO**: SPNEGO 사용( ``fess-sso-spnego`` 플러그인 필요)
+- **Entra ID**: Microsoft Entra ID 사용( ``fess-sso-entraid`` 플러그인 필요)
 
 테마 설정
 :::::::::
@@ -487,7 +487,7 @@ Kerberos 위임을 허용할지 여부를 지정합니다.
 :::::::::::
 
 서버 영역 외에 허용할 Kerberos 영역을 쉼표로 구분하여 지정합니다.
-자세한 내용은 :doc:`../config/sso-spnego` 를 참조하십시오.
+자세한 내용은 :doc:`../config/sso-spnego` 을 참조하십시오.
 
 로거 레벨
 ::::::::
@@ -529,7 +529,7 @@ Microsoft Entra ID의 응답(리다이렉트) URL을 지정합니다.
 :::::::::
 
 인증 응답을 반환하는 방식을 ``query`` 또는 ``form_post`` 로 지정합니다. 기본값은 ``query`` 입니다.
-``form_post`` 가 동작하는 조건은 :doc:`../config/sso-entraid` 를 참조하십시오.
+``form_post`` 가 동작하는 조건은 :doc:`../config/sso-entraid` 을 참조하십시오.
 
 상태 TTL
 ::::::
@@ -640,8 +640,8 @@ ERROR 및 WARN 레벨의 로그 이벤트를 자동으로 캡처하여 알림을
 「자동」을 선택하면 엔드포인트에서 자동으로 스토리지 유형을 판정합니다.
 
 - **자동**: 엔드포인트에서 자동 판정
-- **S3**: Amazon S3（ ``fess-storage-s3`` 플러그인 필요）
-- **GCS**: Google Cloud Storage（ ``fess-storage-gcs`` 플러그인 필요）
+- **S3**: Amazon S3( ``fess-storage-s3`` 플러그인 필요)
+- **GCS**: Google Cloud Storage( ``fess-storage-gcs`` 플러그인 필요)
 
 버킷
 ::::::

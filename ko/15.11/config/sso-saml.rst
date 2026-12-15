@@ -5,8 +5,8 @@ SAML 인증을 통한 SSO 설정
 개요
 ====
 
-|Fess| 에서는 SAML（Security Assertion Markup Language）2.0을 사용한 싱글 사인온（SSO）인증을 지원합니다.
-SAML 인증을 사용하면 IdP（Identity Provider）에서 인증된 사용자 정보를 |Fess| 에 연동하고, 역할 기반 검색과 결합하여 사용자의 권한에 따른 검색 결과 구분이 가능해집니다.
+|Fess| 에서는 SAML(Security Assertion Markup Language) 2.0을 사용한 싱글 사인온(SSO) 인증을 지원합니다.
+SAML 인증을 사용하면 IdP(Identity Provider)에서 인증된 사용자 정보를 |Fess| 에 연동하고, 역할 기반 검색과 결합하여 사용자의 권한에 따른 검색 결과 구분이 가능해집니다.
 
 .. note::
    SAML 인증 지원은 ``fess-sso-saml`` 플러그인에서 제공됩니다. 배포물에 포함되어 있지
@@ -19,19 +19,19 @@ SAML 인증을 사용하면 IdP（Identity Provider）에서 인증된 사용자
 SAML 인증의 구조
 ----------------
 
-SAML 인증에서는 |Fess| 가 SP（Service Provider）로 동작하여 외부 IdP와 연동하여 인증을 수행합니다.
+SAML 인증에서는 |Fess| 가 SP(Service Provider)로 동작하여 외부 IdP와 연동하여 인증을 수행합니다.
 
-1. 사용자가 |Fess| 의 SSO 엔드포인트（``/sso/``）에 접근
+1. 사용자가 |Fess| 의 SSO 엔드포인트(``/sso/``)에 접근
 2. |Fess| 가 IdP에 인증 요청을 리다이렉트
 3. 사용자가 IdP에서 인증 실행
 4. IdP가 SAML 어서션을 |Fess| 에 전송
 5. |Fess| 가 어서션을 검증하고 사용자를 로그인
 
 .. note::
-   지원되는 것은 위와 같이 |Fess| 측（``/sso/``）에서 시작하는 SP-Initiated 로그인뿐입니다.
+   지원되는 것은 위와 같이 |Fess| 측(``/sso/``)에서 시작하는 SP-Initiated 로그인뿐입니다.
    |Fess| 는 전송한 AuthnRequest의 ID와 SAML 응답을 대응시켜 검증하므로,
-   IdP 포털（Okta 대시보드나 Microsoft Entra ID의 「내 앱」 등）에 배치한 타일에서 시작하는
-   IdP-Initiated（미요청·unsolicited）SSO는 대응시킬 AuthnRequest가 없어 거부됩니다.
+   IdP 포털(Okta 대시보드나 Microsoft Entra ID의 「내 앱」 등)에 배치한 타일에서 시작하는
+   IdP-Initiated(미요청·unsolicited) SSO는 대응시킬 AuthnRequest가 없어 거부됩니다.
    IdP 측에 타일을 배치하는 경우에는 링크 대상을 |Fess| 의 ``/sso/`` 로 지정하십시오.
 
    참고로 15.7에서는 ``tomcat.sameSiteCookies=none`` 을 설정하면 IdP-Initiated 로그인이 결과적으로
@@ -52,13 +52,13 @@ SAML 인증에서는 |Fess| 가 SP（Service Provider）로 동작하여 외부 
 SAML 인증을 설정하기 전에 다음 전제 조건을 확인하십시오.
 
 - |Fess| 15.11 이상이 설치되어 있을 것
-- SAML 2.0 대응 IdP（Identity Provider）를 사용할 수 있을 것
-- |Fess| 가 HTTPS로 접근 가능할 것（운영 환경에서는 필수）
+- SAML 2.0 대응 IdP(Identity Provider)를 사용할 수 있을 것
+- |Fess| 가 HTTPS로 접근 가능할 것(운영 환경에서는 필수)
 - IdP 측에서 |Fess| 를 SP로 등록할 수 있는 권한이 있을 것
 
 지원 IdP의 예:
 
-- Microsoft Entra ID（Azure AD）
+- Microsoft Entra ID(Azure AD)
 - Okta
 - Google Workspace
 - Keycloak
@@ -78,7 +78,7 @@ SAML 인증을 활성화하려면 ``app/WEB-INF/conf/system.properties`` 에 다
     sso.type=saml
 
 .. note::
-   ``sso.type`` 및 기본적인 SAML 설정（IdP 정보, SP 정보, 사용자 속성 매핑）은 관리 화면의 「시스템 > 전체」 페이지에서도 설정·변경할 수 있습니다.
+   ``sso.type`` 및 기본적인 SAML 설정(IdP 정보, SP 정보, 사용자 속성 매핑)은 관리 화면의 「시스템 > 전체」 페이지에서도 설정·변경할 수 있습니다.
    관리 화면에서 변경한 설정은 ``system.properties`` 에 저장되며, 재시작 후에도 유지됩니다.
    단, 서명·암호화 등의 보안 설정이나 SP 인증서·비밀 키는 관리 화면에서 설정할 수 없으므로 ``system.properties`` 에 직접 기술하거나 아래에 설명하는 방법으로 지정하십시오.
 
@@ -113,7 +113,7 @@ IdP는 어설션을 |Fess| 로 **크로스 사이트 POST** 로 반환합니다.
 .. note::
    기본값 ``lax`` 는 콜백이 리디렉션(GET)으로 돌아오는 SSO 방식을 위한 것입니다. SAML의 HTTP-POST 바인딩은 여기에 해당하지 않으므로 SAML을 사용할 때만 변경이 필요합니다. 설정 변경 후에는 |Fess| 를 재시작해야 합니다.
 
-SP（Service Provider）설정
+SP(Service Provider) 설정
 --------------------------
 
 |Fess| 를 SP로 설정하려면 SP Base URL을 지정합니다.
@@ -131,7 +131,7 @@ SP（Service Provider）설정
 
 .. note::
    ``saml.sp.base.url`` 의 기본값은 ``http://localhost:8080`` 입니다.
-   검증 환경 이외에서는 반드시 |Fess| 에 외부에서 접근할 때의 URL（운영 환경에서는 HTTPS）을 설정하십시오.
+   검증 환경 이외에서는 반드시 |Fess| 에 외부에서 접근할 때의 URL(운영 환경에서는 HTTPS)을 설정하십시오.
 
 이 설정에 의해 다음 엔드포인트가 자동으로 구성됩니다.
 
@@ -166,7 +166,7 @@ SP（Service Provider）설정
      - Single Logout Service URL
      - ``{saml.sp.base.url}/sso/logout``
 
-IdP（Identity Provider）설정
+IdP(Identity Provider) 설정
 ----------------------------
 
 IdP에서 취득한 정보를 설정합니다.
@@ -180,19 +180,19 @@ IdP에서 취득한 정보를 설정합니다.
      - 기본값
    * - ``saml.idp.entityid``
      - IdP의 Entity ID
-     - （필수）
+     - (필수)
    * - ``saml.idp.single_sign_on_service.url``
      - IdP의 SSO 서비스 URL
-     - （필수）
+     - (필수)
    * - ``saml.idp.x509cert``
-     - IdP의 서명용 X.509 인증서（Base64 인코딩, 줄 바꿈 없음）
-     - （필수）
+     - IdP의 서명용 X.509 인증서(Base64 인코딩, 줄 바꿈 없음)
+     - (필수)
    * - ``saml.idp.single_logout_service.url``
      - IdP의 SLO 서비스 URL
-     - （선택 사항）
+     - (선택 사항)
    * - ``saml.idp.x509certMulti.1``, ``.2``, ...
-     - 추가 IdP 서명용 인증서（예: 키 롤오버 중）
-     - （선택 사항）
+     - 추가 IdP 서명용 인증서(예: 키 롤오버 중)
+     - (선택 사항)
 
 .. note::
    IdP 인증서는 서명에 대한 유일한 신뢰 기점이며, 메시지에 포함된 인증서는 결코 신뢰하지 않습니다.
@@ -215,7 +215,7 @@ SP 메타데이터 취득
 이 메타데이터를 IdP에 임포트하거나, 메타데이터의 내용을 참고하여 IdP 측에서 SP를 수동으로 등록하십시오.
 
 .. note::
-   메타데이터를 취득하려면 먼저 기본적인 SAML 설정（``sso.type=saml`` 과 ``saml.sp.base.url``）을 완료하고 |Fess| 를 시작해 두어야 합니다.
+   메타데이터를 취득하려면 먼저 기본적인 SAML 설정(``sso.type=saml`` 과 ``saml.sp.base.url``)을 완료하고 |Fess| 를 시작해 두어야 합니다.
 
 IdP 측 설정
 ===========
@@ -233,7 +233,7 @@ IdP 측에서 |Fess| 를 SP로 등록할 때 다음 정보를 설정합니다.
    * - Entity ID / Audience URI
      - ``https://<Fess의 호스트>/sso/metadata``
    * - Name ID Format
-     - ``urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress`` （권장）
+     - ``urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress`` (권장)
 
 IdP에서 취득하는 정보
 ---------------------
@@ -241,11 +241,11 @@ IdP에서 취득하는 정보
 IdP의 설정 화면 또는 메타데이터에서 다음 정보를 취득하여 |Fess| 의 설정에 사용합니다.
 
 - **IdP Entity ID**: IdP를 식별하기 위한 URI
-- **SSO URL（HTTP-Redirect）**: 싱글 사인온의 엔드포인트 URL
+- **SSO URL(HTTP-Redirect)**: 싱글 사인온의 엔드포인트 URL
 - **X.509 인증서**: SAML 어서션의 서명 검증에 사용하는 공개 키 인증서
 
 .. note::
-   |Fess| 는 모든 어서션에 대해 다음을 검사합니다. URL은 수신한 요청이 아니라 ``saml.sp.base.url`` （또는 개별 URL 프로퍼티）에서 도출됩니다.
+   |Fess| 는 모든 어서션에 대해 다음을 검사합니다. URL은 수신한 요청이 아니라 ``saml.sp.base.url`` (또는 개별 URL 프로퍼티)에서 도출됩니다.
 
    - 어서션에 SP의 Entity ID를 지정하는 ``AudienceRestriction`` 이 있을 것
    - 서명된 Response의 ``Destination`` 과 SubjectConfirmation의 ``Recipient`` 가 Assertion Consumer Service URL일 것
@@ -269,8 +269,8 @@ SAML 어서션에서 취득한 사용자 속성을 |Fess| 의 그룹이나 역�
      - 그룹 정보를 포함하는 속성명
      - ``memberOf``
    * - ``saml.default.groups``
-     - 기본 그룹（쉼표로 구분）
-     - （없음）
+     - 기본 그룹(쉼표로 구분)
+     - (없음)
 
 설정 예::
 
@@ -294,10 +294,10 @@ SAML 어서션에서 취득한 사용자 속성을 |Fess| 의 그룹이나 역�
      - 기본값
    * - ``saml.attribute.role.name``
      - 역할 정보를 포함하는 속성명
-     - （없음）
+     - (없음)
    * - ``saml.default.roles``
-     - 기본 역할（쉼표로 구분）
-     - （없음）
+     - 기본 역할(쉼표로 구분)
+     - (없음)
 
 설정 예::
 
@@ -331,8 +331,8 @@ Keycloak은 기본적으로 이러한 형태의 어서션을 보냅니다. 역�
 다음 보안 설정은 관리 화면에 항목이 없습니다. ``system.properties`` 에 기술하거나, 앞에서 설명한 JVM 옵션 또는 환경 변수로 지정하십시오.
 
 .. note::
-   기본값을 약화시키는 설정（싱글 로그아웃을 설정한 상태에서의 ``saml.security.want_logout_signed=false``,
-   ``saml.security.allow_deprecated_alg=true`` 또는 ``saml.security.allow_rsa_1_5=true``）이 남아 있으면
+   기본값을 약화시키는 설정(싱글 로그아웃을 설정한 상태에서의 ``saml.security.want_logout_signed=false``,
+   ``saml.security.allow_deprecated_alg=true`` 또는 ``saml.security.allow_rsa_1_5=true``)이 남아 있으면
    SAML 설정을 읽어 들일 때 ``Insecure SAML settings: ...`` 경고가 로그에 출력됩니다.
 
 .. list-table::
@@ -347,7 +347,7 @@ Keycloak은 기본적으로 이러한 형태의 어서션을 보냅니다. 역�
      - ``true``
 
 .. note::
-   IdP가 ``SessionNotOnOrAfter`` 를 보내지 않는 경우 이 설정은 동작하지 않습니다. IdP가 세션의 상한을 짧게 두는 경우（Keycloak의 기본값은 10시간）, 이전보다 일찍 로그아웃될 수 있습니다. IdP에서 로그아웃해도 |Fess| 의 로그인은 이 시각까지 유지됩니다. 이렇게 로그인이 종료되면 감사 로그에 이유가 ``idp_session_ended`` 인 ``SESSION_END`` 레코드가 기록됩니다(:doc:`../install/security` 참조).
+   IdP가 ``SessionNotOnOrAfter`` 를 보내지 않는 경우 이 설정은 동작하지 않습니다. IdP가 세션의 상한을 짧게 두는 경우(Keycloak의 기본값은 10시간), 이전보다 일찍 로그아웃될 수 있습니다. IdP에서 로그아웃해도 |Fess| 의 로그인은 이 시각까지 유지됩니다. 이렇게 로그인이 종료되면 감사 로그에 이유가 ``idp_session_ended`` 인 ``SESSION_END`` 레코드가 기록됩니다(:doc:`../install/security` 참조).
 
 서명 설정
 ---------
@@ -360,7 +360,7 @@ Keycloak은 기본적으로 이러한 형태의 어서션을 보냅니다. 역�
      - 설명
      - 기본값
    * - ``saml.security.authnrequest_signed``
-     - 인증 요청에 서명한다（``saml.sp.privatekey`` 필요）
+     - 인증 요청에 서명한다(``saml.sp.privatekey`` 필요)
      - ``false``
    * - ``saml.security.want_messages_signed``
      - Response의 서명을 요구한다
@@ -381,15 +381,15 @@ Keycloak은 기본적으로 이러한 형태의 어서션을 보냅니다. 역�
 .. note::
    이 설정들과 관계없이 Response 또는 Assertion 중 하나는 반드시 서명되어 있어야 합니다.
    IdP가 서명하는 요소에 대해 서명을 요구하려면 ``saml.security.want_messages_signed`` 또는 ``saml.security.want_assertions_signed`` 를 사용하십시오.
-   서명은 서명 대상 요소를 해당 요소 자신의 ID로 참조해야 하며, ``rsa-sha256``, ``rsa-sha384`` 또는 ``rsa-sha512`` （또는 ECDSA 변형）를 사용해야 합니다.
+   서명은 서명 대상 요소를 해당 요소 자신의 ID로 참조해야 하며, ``rsa-sha256``, ``rsa-sha384`` 또는 ``rsa-sha512`` (또는 ECDSA 변형)를 사용해야 합니다.
    ``saml.security.allow_deprecated_alg=true`` 가 아니면 SHA-1 서명은 거부되므로, IdP가 SHA-256 이상으로 서명하는지 확인하십시오.
 
 .. note::
-   싱글 로그아웃（``saml.idp.single_logout_service.url``）을 설정한 경우, IdP가 보내는 LogoutRequest와
+   싱글 로그아웃(``saml.idp.single_logout_service.url``)을 설정한 경우, IdP가 보내는 LogoutRequest와
    LogoutResponse는 ``saml.idp.x509cert`` 의 키로 서명되어 있어야 합니다
-   （``saml.security.want_logout_signed=true`` 가 기본값입니다）.
+   (``saml.security.want_logout_signed=true`` 가 기본값입니다).
    서명할 수 없는 IdP에 대해서만 ``saml.security.want_logout_signed=false`` 를 설정하십시오.
-   싱글 로그아웃 서비스（``/sso/logout``）는 리디렉션 바인딩（GET）과 POST 바인딩을 받아들입니다.
+   싱글 로그아웃 서비스(``/sso/logout``)는 리디렉션 바인딩(GET)과 POST 바인딩을 받아들입니다.
    IdP 측에도 ``/sso/logout`` URL을 POST 바인딩용으로 등록하십시오. IdP가 Assertion Consumer Service로
    POST하는 LogoutResponse는 인식되지 않습니다.
 
@@ -404,10 +404,10 @@ Keycloak은 기본적으로 이러한 형태의 어서션을 보냅니다. 역�
      - 설명
      - 기본값
    * - ``saml.security.want_assertions_encrypted``
-     - 어서션의 암호화를 요구한다（``saml.sp.privatekey`` 필요）
+     - 어서션의 암호화를 요구한다(``saml.sp.privatekey`` 필요)
      - ``false``
    * - ``saml.security.allow_rsa_1_5``
-     - RSA 1.5 키 전송을 허용한다（``saml.sp.privatekey`` 필요）. 설정하지 않으면 OAEP만 허용됩니다
+     - RSA 1.5 키 전송을 허용한다(``saml.sp.privatekey`` 필요). 설정하지 않으면 OAEP만 허용됩니다
      - ``false``
 
 .. note::
@@ -416,9 +416,9 @@ Keycloak은 기본적으로 이러한 형태의 어서션을 보냅니다. 역�
 SP 인증서 및 비밀 키 설정
 --------------------------
 
-SP 측에서 인증 요청이나 로그아웃 메시지에 서명하는 경우（``saml.security.authnrequest_signed`` 등）,
-또는 어서션이나 NameID의 암호화를 요구하는 경우（``saml.security.want_assertions_encrypted`` 등）는,
-SP의 비밀 키（PKCS#8）와 X.509 인증서를 설정해야 합니다.
+SP 측에서 인증 요청이나 로그아웃 메시지에 서명하는 경우(``saml.security.authnrequest_signed`` 등),
+또는 어서션이나 NameID의 암호화를 요구하는 경우(``saml.security.want_assertions_encrypted`` 등)는,
+SP의 비밀 키(PKCS#8)와 X.509 인증서를 설정해야 합니다.
 
 .. list-table::
    :header-rows: 1
@@ -428,15 +428,15 @@ SP의 비밀 키（PKCS#8）와 X.509 인증서를 설정해야 합니다.
      - 설명
      - 기본값
    * - ``saml.sp.x509cert``
-     - SP의 X.509 인증서（Base64 인코딩, 줄 바꿈 없음）
-     - （빈 문자열）
+     - SP의 X.509 인증서(Base64 인코딩, 줄 바꿈 없음)
+     - (빈 문자열)
    * - ``saml.sp.privatekey``
-     - SP의 비밀 키（Base64 인코딩, 줄 바꿈 없음）
-     - （빈 문자열）
+     - SP의 비밀 키(Base64 인코딩, 줄 바꿈 없음)
+     - (빈 문자열)
 
 .. note::
    ``saml.sp.x509cert`` 와 ``saml.sp.privatekey`` 에는 ``saml.idp.x509cert`` 와 마찬가지로,
-   Base64 인코딩된 내용을 줄 바꿈 없이 1행으로 지정합니다（``-----BEGIN ...-----`` 와 ``-----END ...-----`` 행은 포함하지 않습니다）.
+   Base64 인코딩된 내용을 줄 바꿈 없이 1행으로 지정합니다(``-----BEGIN ...-----`` 와 ``-----END ...-----`` 행은 포함하지 않습니다).
    서명·암호화를 활성화하는 경우 SP 인증서를 IdP 측에도 등록하십시오. SP 인증서는 ``/sso/metadata`` 의 SP 메타데이터에 포함되어 공개됩니다.
 
 기타 보안 설정
@@ -450,16 +450,16 @@ SP의 비밀 키（PKCS#8）와 X.509 인증서를 설정해야 합니다.
      - 설명
      - 기본값
    * - ``saml.security.requested_authncontext``
-     - 요구하는 인증 컨텍스트（빈 값이면 요구하지 않음）
+     - 요구하는 인증 컨텍스트(빈 값이면 요구하지 않음)
      - ``urn:oasis:names:tc:SAML:2.0:ac:classes:Password``
    * - ``saml.security.requested_authncontextcomparison``
-     - 요구하는 인증 컨텍스트의 비교 방식（``exact``, ``minimum``, ``maximum`` 또는 ``better``）
+     - 요구하는 인증 컨텍스트의 비교 방식(``exact``, ``minimum``, ``maximum`` 또는 ``better``)
      - ``exact``
    * - ``saml.security.clock_drift``
-     - 유효 기간을 확인할 때 허용하는 시계 오차（초, 0~600）
+     - 유효 기간을 확인할 때 허용하는 시계 오차(초, 0~600)
      - ``120``
    * - ``saml.security.max_message_size``
-     - 허용하는 디코딩 후 메시지의 최대 크기（바이트, 1024~16777216）
+     - 허용하는 디코딩 후 메시지의 최대 크기(바이트, 1024~16777216)
      - ``1048576``
    * - ``saml.sp.nameidformat``
      - NameID 형식
@@ -512,7 +512,7 @@ IdP에서 반환된 SAML 응답은 기록된 ID와 대응시켜 검증됩니다.
      - 설명
      - 기본값
    * - ``saml.request.id.ttl``
-     - 응답이 없는 AuthnRequest의 ID를 보관하는 기간（초）
+     - 응답이 없는 AuthnRequest의 ID를 보관하는 기간(초)
      - ``3600``
 
 기록된 ID는 이 기간이 지나면 폐기됩니다.
@@ -521,7 +521,7 @@ IdP 로그인 화면을 열어둔 채로 방치하는 등의 이유로 유효 �
 설정 예
 =======
 
-최소 구성（검증 환경용）
+최소 구성(검증 환경용)
 ------------------------
 
 다음은 검증 환경에서 동작을 확인하기 위한 최소한의 설정 예입니다.
@@ -534,7 +534,7 @@ IdP 로그인 화면을 열어둔 채로 방치하는 등의 이유로 유효 �
     # SP 설정
     saml.sp.base.url=https://fess.example.com
 
-    # IdP 설정（IdP의 관리 화면에서 취득한 값을 설정）
+    # IdP 설정(IdP의 관리 화면에서 취득한 값을 설정)
     saml.idp.entityid=https://idp.example.com/saml/metadata
     saml.idp.single_sign_on_service.url=https://idp.example.com/saml/sso
     saml.idp.x509cert=MIIDpDCCAoygAwIBAgI...（Base64 인코딩된 인증서）
@@ -542,7 +542,7 @@ IdP 로그인 화면을 열어둔 채로 방치하는 등의 이유로 유효 �
     # 기본 그룹
     saml.default.groups=user
 
-권장 구성（운영 환경용）
+권장 구성(운영 환경용)
 ------------------------
 
 다음은 운영 환경에서 사용하기 위한 권장 설정 예입니다.
@@ -566,9 +566,9 @@ IdP 로그인 화면을 열어둔 채로 방치하는 등의 이유로 유효 �
     saml.attribute.role.name=roles
     saml.default.groups=user
 
-    # 보안 설정（운영 환경에서는 활성화 권장）
+    # 보안 설정(운영 환경에서는 활성화 권장)
     # IdP가 서명하는 요소에 대해 서명을 요구한다
-    # （Response의 경우 saml.security.want_messages_signed=true）
+    # (Response의 경우 saml.security.want_messages_signed=true)
     saml.security.want_assertions_signed=true
 
 문제 해결
@@ -598,11 +598,11 @@ Destination 또는 Recipient 검증에 실패함
 
 서명된 Response의 ``Destination`` 과 SubjectConfirmation의 ``Recipient`` 는 |Fess| 의
 Assertion Consumer Service URL이어야 합니다. 이 URL은 |Fess| 에 도달한 요청이 아니라
-``saml.sp.base.url`` （또는 ``saml.sp.assertion_consumer_service.url``）에서 도출되므로,
+``saml.sp.base.url`` (또는 ``saml.sp.assertion_consumer_service.url``)에서 도출되므로,
 TLS를 종단하는 리버스 프록시는 이 비교에 영향을 주지 않습니다.
 
 - ``saml.sp.base.url`` 을 스킴과 포트를 포함한 외부에서 보이는 URL로 설정하십시오
-- IdP 측에도 같은 ACS URL（``{saml.sp.base.url}/sso/``）을 등록하십시오
+- IdP 측에도 같은 ACS URL(``{saml.sp.base.url}/sso/``)을 등록하십시오
 - ``saml.sp.entityid`` 를 덮어쓴 경우 IdP는 그 값을 Audience로 사용해야 합니다
 
 서명 검증 오류
@@ -613,13 +613,13 @@ TLS를 종단하는 리버스 프록시는 이 비교에 영향을 주지 않습
 - 인증서는 Base64 인코딩된 내용만 줄 바꿈 없이 설정하십시오
 - IdP 인증서는 2048비트 이상의 RSA 키여야 합니다
 - Response 또는 Assertion 중 하나는 서명되어 있어야 하며, 서명은 SHA-256 이상을 사용해야 합니다
-  （SHA-1은 ``saml.security.allow_deprecated_alg=true`` 인 경우에만 허용됩니다）
+  (SHA-1은 ``saml.security.allow_deprecated_alg=true`` 인 경우에만 허용됩니다)
 - 응답이 거부된 이유는 ``Authentication failed: <reason> - <detail>`` 형식으로 로그에 출력됩니다
 
 사용자의 그룹·역할이 반영되지 않음
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- IdP 측에서 속성（Attribute）이 올바르게 설정되어 있는지 확인하십시오
+- IdP 측에서 속성(Attribute)이 올바르게 설정되어 있는지 확인하십시오
 - ``saml.attribute.group.name`` 의 값이 IdP에서 전송되는 속성명과 일치하는지 확인하십시오
 - Microsoft Entra ID에서는 소스 속성을 변경하지 않는 한 그룹 클레임의 값이 그룹의 ``ObjectId`` (GUID)이므로
   그룹 이름과 일치하지 않습니다

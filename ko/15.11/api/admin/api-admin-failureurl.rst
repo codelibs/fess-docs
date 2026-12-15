@@ -161,7 +161,7 @@ FailureUrl API는 |Fess| 의 크롤링 실패 URL을 관리하기 위한 API입�
 
 .. note::
 
-   ``content_length`` , ``mime_type`` , ``http_status_code`` 는 크롤러가 파악한 경우에만 포함되며, 파악하지 못한 경우에는 필드 자체가 생략됩니다. 기록되는 실패에 대해서는 :doc:`../../admin/failureurl-guide` 를 참조하십시오.
+   ``content_length`` , ``mime_type`` , ``http_status_code`` 는 크롤러가 파악한 경우에만 포함되며, 파악하지 못한 경우에는 필드 자체가 생략됩니다. 기록되는 실패에 대해서는 :doc:`../../admin/failureurl-guide` 을 참조하십시오.
 
 실패 URL 조회
 =============

@@ -5,7 +5,7 @@
 개요
 ====
 
-데이터베이스 커넥터는 JDBC 호환 관계형 데이터베이스(MySQL・PostgreSQL・Oracle・SQL Server 등)의 레코드를 |Fess| 의 인덱스에 등록하여 데이터베이스 검색(데이터베이스의 전문 검색)을 구현하는 기능입니다. SELECT 문으로 가져온 각 열을 검색 필드에 매핑하여 등록합니다.
+데이터베이스 커넥터는 JDBC 호환 관계형 데이터베이스(MySQL, PostgreSQL, Oracle, SQL Server 등)의 레코드를 |Fess| 의 인덱스에 등록하여 데이터베이스 검색(데이터베이스의 전문 검색)을 구현하는 기능입니다. SELECT 문으로 가져온 각 열을 검색 필드에 매핑하여 등록합니다.
 
 데이터베이스 커넥터는 JDBC 호환 관계형 데이터베이스에서 데이터를 가져와
 |Fess| 의 인덱스에 등록하는 기능을 제공합니다.
@@ -48,7 +48,7 @@ JDBC 호환 모든 데이터베이스를 지원합니다. 주요 예:
     # CodeLibs 리포지토리에서 다운로드
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-db/X.X.X/fess-ds-db-X.X.X.jar
 
-    # 배치（관리 화면에서 설치되는 디렉터리와 동일）
+    # 배치(관리 화면에서 설치되는 디렉터리와 동일)
     cp fess-ds-db-X.X.X.jar $FESS_HOME/app/WEB-INF/plugin/
     # 또는
     cp fess-ds-db-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
@@ -132,13 +132,13 @@ PostgreSQL 예:
      - 설명
    * - ``driver``
      - 예
-     - JDBC 드라이버의 클래스명（미지정 시 ``DataStoreException`` 발생）
+     - JDBC 드라이버의 클래스명(미지정 시 ``DataStoreException`` 발생)
    * - ``url``
      - 예
-     - JDBC 연결 URL（연결에 필수）
+     - JDBC 연결 URL(연결에 필수)
    * - ``sql``
      - 예
-     - 데이터 취득용 SQL 쿼리（미지정 시 ``DataStoreException`` 발생）
+     - 데이터 취득용 SQL 쿼리(미지정 시 ``DataStoreException`` 발생)
    * - ``username``
      - 아니요
      - 데이터베이스 사용자명
@@ -147,30 +147,30 @@ PostgreSQL 예:
      - 데이터베이스 비밀번호
    * - ``fetch_size``
      - 아니요
-     - JDBC 페치 크기. ``MIN_VALUE`` 는 MySQL에서 결과 세트를 한 행씩 읽게 하기 위한 지정이며, 다른 드라이버는 음수 값을 받아들이지 않습니다（경고를 출력하고 드라이버 기본값으로 계속합니다）. 음수 값이나 숫자가 아닌 값은 경고를 출력하고 무시됩니다
+     - JDBC 페치 크기. ``MIN_VALUE`` 는 MySQL에서 결과 세트를 한 행씩 읽게 하기 위한 지정이며, 다른 드라이버는 음수 값을 받아들이지 않습니다(경고를 출력하고 드라이버 기본값으로 계속합니다). 음수 값이나 숫자가 아닌 값은 경고를 출력하고 무시됩니다
    * - ``query_timeout``
      - 아니요
-     - 쿼리 타임아웃（초）. ``0`` 은 무제한（JDBC 기본값）. 미지정 시 타임아웃을 설정하지 않습니다
+     - 쿼리 타임아웃(초). ``0`` 은 무제한(JDBC 기본값). 미지정 시 타임아웃을 설정하지 않습니다
    * - ``default_mimetype``
      - 아니요
      - BLOB·바이너리 열의 콘텐츠 추출 시 사용할 기본 MIME 타입
    * - ``column_label.mimetype``
      - 아니요
-     - BLOB·바이너리 열 추출에 사용할 MIME 타입을 저장한 열 이름을 지정（예: ``column_label.mimetype=content_type``）
+     - BLOB·바이너리 열 추출에 사용할 MIME 타입을 저장한 열 이름을 지정(예: ``column_label.mimetype=content_type``)
    * - ``column_label.filename``
      - 아니요
-     - BLOB·바이너리 열 추출에 사용할 파일명을 저장한 열 이름을 지정（확장자에서 MIME 타입을 추정）
+     - BLOB·바이너리 열 추출에 사용할 파일명을 저장한 열 이름을 지정(확장자에서 MIME 타입을 추정)
    * - ``info.*``
      - 아니요
-     - 추가 JDBC 연결 프로퍼티（예: ``info.ssl=true``）. ``info.`` 를 제외한 키가 JDBC 드라이버에 전달됩니다
+     - 추가 JDBC 연결 프로퍼티(예: ``info.ssl=true``). ``info.`` 를 제외한 키가 JDBC 드라이버에 전달됩니다
    * - ``readInterval``
      - 아니요
-     - 각 행 처리 사이의 지연 시간（밀리초）. 기본값: 0
+     - 각 행 처리 사이의 지연 시간(밀리초). 기본값: 0
    * - ``script_type``
      - 아니요
      - 스크립트 엔진의 종류. 신규 작성 시에는 ``javascript`` 가 미리 입력됩니다. 값이 기록되어
        있지 않은 설정은 ``groovy`` 로 취급됩니다. 자세한 내용은 :doc:`ds-overview` 를
-       참조하세요.
+       참조하십시오.
 
 .. note::
    쿼리가 멈춘 경우, 작업을 중지해도 크롤러 스레드는 해제되지 않습니다.
@@ -192,24 +192,24 @@ SQL 열 이름을 인덱스 필드에 매핑합니다:
 
 사용 가능한 필드:
 
-- ``<column_name>`` - SQL 쿼리 결과의 열（컬럼 라벨명으로 직접 접근합니다. ``data.`` 와 같은 접두사는 붙지 않습니다）
+- ``<column_name>`` - SQL 쿼리 결과의 열(컬럼 라벨명으로 직접 접근합니다. ``data.`` 와 같은 접두사는 붙지 않습니다)
 - ``crawlingConfig`` - 데이터스토어 설정
 - ``crawlingContext`` - 크롤링 중의 컨텍스트. ``crawlingContext.doc`` 로 생성 중인 문서를 참조할 수 있습니다
 
 .. note::
-   열 이름은 ``SELECT`` 절의 컬럼 라벨（별칭）과 일치시켜야 합니다.
-   집계 함수나 식을 사용하는 경우 ``AS`` 로 명시적으로 별칭을 붙여 주세요
-   （예: ``COUNT(*) AS total``）.
+   열 이름은 ``SELECT`` 절의 컬럼 라벨(별칭)과 일치시켜야 합니다.
+   집계 함수나 식을 사용하는 경우 ``AS`` 로 명시적으로 별칭을 붙여 주십시오
+   (예: ``COUNT(*) AS total``).
 
 .. note::
    컬럼 라벨의 대소문자는 데이터베이스마다 다릅니다. PostgreSQL은 따옴표로 감싸지 않은
    식별자를 소문자로, H2는 대문자로 변환하며, MySQL은 선언한 그대로 반환합니다.
    스크립트에서 참조한 이름을 해석할 수 없는 경우, 해당 필드는 오류 없이 설정되지 않은
-   상태로 남습니다. 이식성이 중요한 경우에는 ``AS`` 로 명시적으로 별칭을 붙여 주세요.
+   상태로 남습니다. 이식성이 중요한 경우에는 ``AS`` 로 명시적으로 별칭을 붙여 주십시오.
 
 .. warning::
    스크립트에서는 SQL 결과 열뿐만 아니라 **데이터스토어 파라미터 전체** 를 같은 이름의
-   변수로 참조할 수 있습니다. ``driver`` ・ ``url`` ・ ``username`` ・ ``password`` ・
+   변수로 참조할 수 있습니다. ``driver`` , ``url`` , ``username`` , ``password`` ,
    ``sql`` 등도 변수로 보이기 때문에, 같은 이름의 열이 의도치 않게 가려지거나, 반대로
    열이 없을 때 파라미터 값이 들어갈 수 있습니다. 같은 이름의 열이 있는 경우에는 열의
    값이 우선합니다.
@@ -217,32 +217,32 @@ SQL 열 이름을 인덱스 필드에 매핑합니다:
 BLOB·바이너리 데이터 취득
 ==========================
 
-바이너리 열（BLOB・ ``BYTEA`` ・바이트 배열・바이너리 스트림）은 콘텐츠 추출 처리
-（파일 크롤링과 동일한 추출기）에 적용되어 텍스트로 취득됩니다.
+바이너리 열(BLOB, ``BYTEA`` , 바이트 배열, 바이너리 스트림)은 콘텐츠 추출 처리
+(파일 크롤링과 동일한 추출기)에 적용되어 텍스트로 취득됩니다.
 
-한편 CLOB・NCLOB・문자 스트림은 **추출기를 거치지 않고** 문자열로 그대로 읽힙니다.
-MIME 타입 지정（후술）은 이들에는 적용되지 않습니다.
+한편 CLOB, NCLOB, 문자 스트림은 **추출기를 거치지 않고** 문자열로 그대로 읽힙니다.
+MIME 타입 지정(후술)은 이들에는 적용되지 않습니다.
 
 배열형 열은 요소를 공백으로 연결한 문자열이 됩니다. NULL 값은 빈 문자열이 됩니다.
 
 .. note::
    같은 BLOB 열이라도 JDBC 드라이버에 따라 ``java.sql.Blob`` 을 반환하는 것과 바이트
-   배열을 반환하는 것이 있습니다（MySQL과 PostgreSQL은 바이트 배열）. 어느 쪽이든
+   배열을 반환하는 것이 있습니다(MySQL과 PostgreSQL은 바이트 배열). 어느 쪽이든
    동일하게 추출됩니다.
 
 .. note::
-   CLOB・NCLOB은 크기 제한 없이 메모리에 읽어 들입니다. 매우 큰 텍스트 열을 다루는
+   CLOB, NCLOB은 크기 제한 없이 메모리에 읽어 들입니다. 매우 큰 텍스트 열을 다루는
    경우에는 SQL 측에서 ``SUBSTRING`` 등을 사용하여 잘라내는 것을 검토하십시오.
    추출기를 거치는 경로에는 크롤러의 최대 크기 설정이 적용됩니다.
 
-BLOB나 바이너리 스트림에서 올바르게 텍스트를 추출하려면 데이터의 종류（MIME 타입）를
+BLOB나 바이너리 스트림에서 올바르게 텍스트를 추출하려면 데이터의 종류(MIME 타입)를
 판별해야 합니다. 판별에는 다음 우선순위가 사용됩니다:
 
 1. ``column_label.mimetype=<열 이름>`` - 지정한 열의 값을 MIME 타입으로 사용
 2. ``column_label.filename=<열 이름>`` - 지정한 열의 값을 파일명으로 취급하여 확장자에서 MIME 타입을 추정
 3. ``default_mimetype`` - 위에서 판별할 수 없는 경우에 사용할 기본 MIME 타입
 
-예（ ``file_data`` 열의 BLOB를 ``content_type`` 열의 MIME 타입을 사용하여 추출）:
+예( ``file_data`` 열의 BLOB를 ``content_type`` 열의 MIME 타입을 사용하여 추출):
 
 ::
 
@@ -256,7 +256,7 @@ SQL 쿼리 설계
 -------------
 
 대량의 데이터를 다룰 경우, 쿼리 성능이 중요합니다.
-SQL은 그대로 데이터베이스에 전송됩니다（파라미터 바인딩은 수행되지 않습니다）:
+SQL은 그대로 데이터베이스에 전송됩니다(파라미터 바인딩은 수행되지 않습니다):
 
 ::
 
@@ -344,7 +344,7 @@ PostgreSQL은 보통 UTF-8이 기본입니다. 필요한 경우:
 
 1. 자동 암호화 이용
 
-   ``app.encrypt.property.pattern`` （기본값 ``.*password|.*key|.*token|.*secret`` ）에
+   ``app.encrypt.property.pattern`` (기본값 ``.*password|.*key|.*token|.*secret`` )에
    일치하는 파라미터 이름의 값은 관리 화면에서 저장하면 자동으로 암호화되어
    ``{cipher}`` 접두사가 붙은 상태로 저장됩니다. ``password`` 는 이 패턴에 일치하므로,
    관리 화면에서 설정했다면 평문으로 저장되지 않습니다.
@@ -359,7 +359,7 @@ PostgreSQL은 보통 UTF-8이 기본입니다. 필요한 경우:
        password=${FESS_ENV_DB_PASSWORD}
 
    전개 대상이 되는 환경 변수 이름의 패턴은 ``crawler.data.env.param.key.pattern``
-   （기본값 ``^FESS_ENV_.*`` ）으로 설정합니다.
+   (기본값 ``^FESS_ENV_.*`` )으로 설정합니다.
 
 3. 읽기 전용 사용자 사용
 
@@ -471,7 +471,7 @@ JDBC 드라이버를 찾을 수 없음
 설정 누락
 ---------
 
-**증상**: ``The driver parameter is required.`` ・ ``The url parameter is required.`` ・ ``The sql parameter is required.``
+**증상**: ``The driver parameter is required.`` , ``The url parameter is required.`` , ``The sql parameter is required.``
 
 필수 파라미터가 설정되어 있지 않습니다. 파라미터 란을 확인하십시오.
 
@@ -485,8 +485,8 @@ JDBC 드라이버를 찾을 수 없음
 검색 결과에 나오지 않음
 -----------------------
 
-1. 스크립트에서 ``url`` ・ ``title`` ・ ``content`` 가 설정되어 있는지 확인
-2. 컬럼 라벨의 대소문자가 스크립트와 일치하는지 확인（「스크립트 설정」 참조）
+1. 스크립트에서 ``url`` , ``title`` , ``content`` 가 설정되어 있는지 확인
+2. 컬럼 라벨의 대소문자가 스크립트와 일치하는지 확인(「스크립트 설정」 참조)
 3. 크롤링 작업의 로그에서 문서 수를 확인
 
 참고 정보

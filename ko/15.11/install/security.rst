@@ -8,7 +8,7 @@
 
    **보안은 매우 중요합니다**
 
-   운영 환경에서는 이 페이지에 기재된 모든 보안 설정을 실시할 것을 강력히 권장합니다.
+   운영 환경에서는 이 페이지에 기재된 모든 보안 설정을 적용할 것을 강력히 권장합니다.
    보안 설정을 소홀히 하면 무단 액세스, 데이터 유출, 시스템 침해 등의 위험이 높아집니다.
 
 필수 보안 설정
@@ -33,7 +33,7 @@
 
 .. note::
 
-   로컬 사용자가 ``password.invalid.admin.passwords`` 에 포함된 비밀번호(기본값은 ``admin`` )로 로그인하면, 비밀번호를 변경할 때까지 해당 세션에서는 비밀번호 변경만 할 수 있습니다. 관리 화면 등의 화면은 비밀번호 변경 화면으로 이동하고, ``/api/v2`` 는 ``403 password_change_required`` 를 반환합니다( :ref:`api-password-change-required` 를 참조). 플러그인이 제공하는 Web API( ``/api/v1`` , ``/json`` , ``/suggest`` , ``/mcp`` 등)도 이러한 세션에는 ``403 password_change_required`` 를 반환합니다. Admin API 호출처럼 액세스 토큰만 사용하는 세션 없는 요청은 영향을 받지 않습니다. LDAP 및 SSO 사용자는 대상이 아닙니다. ``password.invalid.admin.passwords`` 를 비우면 이 확인은 비활성화됩니다. 초기 비밀번호로 로그인한 세션을 사용하는 스크립트가 있으면 먼저 비밀번호를 변경하십시오. 새로 구축하는 경우에는 최초 시작 전에 ``bin/fess-setup init`` 또는 ``index.user.initial_password`` 로 다른 초기 비밀번호를 설정할 수도 있습니다.
+   로컬 사용자가 ``password.invalid.admin.passwords`` 에 포함된 비밀번호(기본값은 ``admin`` )로 로그인하면, 비밀번호를 변경할 때까지 해당 세션에서는 비밀번호 변경만 할 수 있습니다. 관리 화면 등의 화면은 비밀번호 변경 화면으로 이동하고, ``/api/v2`` 는 ``403 password_change_required`` 를 반환합니다( :ref:`api-password-change-required` 을 참조). 플러그인이 제공하는 Web API( ``/api/v1`` , ``/json`` , ``/suggest`` , ``/mcp`` 등)도 이러한 세션에는 ``403 password_change_required`` 를 반환합니다. Admin API 호출처럼 액세스 토큰만 사용하는 세션 없는 요청은 영향을 받지 않습니다. LDAP 및 SSO 사용자는 대상이 아닙니다. ``password.invalid.admin.passwords`` 를 비우면 이 확인은 비활성화됩니다. 초기 비밀번호로 로그인한 세션을 사용하는 스크립트가 있으면 먼저 비밀번호를 변경하십시오. 새로 구축하는 경우에는 최초 시작 전에 ``bin/fess-setup init`` 또는 ``index.user.initial_password`` 로 다른 초기 비밀번호를 설정할 수도 있습니다.
 
 **권장 비밀번호 정책:**
 
@@ -141,7 +141,7 @@ Nginx 설정 예::
         }
     }
 
-TLS를 리버스 프록시에서 종료하는 경우, 세션 쿠키에 ``Secure`` 속성이 붙도록 ``fess_config.properties`` 에 다음 설정도 추가하세요. 변경 후에는 |Fess| 를 재시작합니다. 설정하면 HTTP로는 세션을 만들 수 없으므로, HTTP로도 접속하는 경우에는 설정하지 마세요::
+TLS를 리버스 프록시에서 종료하는 경우, 세션 쿠키에 ``Secure`` 속성이 붙도록 ``fess_config.properties`` 에 다음 설정도 추가하십시오. 변경 후에는 |Fess| 를 재시작합니다. 설정하면 HTTP로는 세션을 만들 수 없으므로, HTTP로도 접속하는 경우에는 설정하지 마십시오::
 
     session.cookie.secure=true
 
@@ -311,7 +311,7 @@ Nginx에서 액세스 제한 예::
     $ tar czf fess-backup.tar.gz /etc/fess
     $ gpg --symmetric --cipher-algo AES256 fess-backup.tar.gz
 
-실행 중인 OpenSearch의 데이터 디렉터리(``/var/lib/opensearch``)는 파일을 복사하는 방식으로는 일관된 백업을 만들 수 없습니다. 인덱스 데이터에는 `OpenSearch 스냅샷 기능 <https://docs.opensearch.org/latest/tuning-your-cluster/availability-and-recovery/snapshots/index/>`__ 을 사용하세요. |Fess| 의 설정 데이터는 관리 화면의 백업 페이지에서 다운로드할 수 있습니다(:doc:`../admin/backup-guide` 참조).
+실행 중인 OpenSearch의 데이터 디렉터리(``/var/lib/opensearch``)는 파일을 복사하는 방식으로는 일관된 백업을 만들 수 없습니다. 인덱스 데이터에는 `OpenSearch 스냅샷 기능 <https://docs.opensearch.org/latest/tuning-your-cluster/availability-and-recovery/snapshots/index/>`__ 을 사용하십시오. |Fess| 의 설정 데이터는 관리 화면의 백업 페이지에서 다운로드할 수 있습니다(:doc:`../admin/backup-guide` 참조).
 
 보안 모범 사례
 ============================
@@ -335,7 +335,7 @@ Nginx에서 액세스 제한 예::
 
 - 액세스 로그를 정기적으로 확인
 - 비정상적인 액세스 패턴 검출
-- 정기적으로 취약점 스캔 실시
+- 정기적으로 취약점 스캔 수행
 
 보안 헤더 설정
 ------------------------
@@ -427,7 +427,7 @@ Nginx에서 액세스 제한 예::
 5. **사후 대응**
 
    - 사고 보고서 작성
-   - 재발 방지 대책 실시
+   - 재발 방지 대책 시행
    - 관계자에게 보고
 
 참고 정보

@@ -9,7 +9,7 @@
 
 |Fess| 15.8\ 에서는 시맨틱 검색(콘텐츠 청킹 + 벡터 검색)이 코어 기능으로 제공됩니다. 이를
 활성화하면 시맨틱 서처가 자동으로 Rank Fusion에 등록됩니다. 설정 방법은 :doc:`search-semantic`
-을 참조하세요.
+을 참조하십시오.
 
 |Fess| 의 Rank Fusion 기능은 여러 검색 결과를 통합하여
 보다 정확한 검색 결과를 제공합니다.
@@ -121,7 +121,7 @@ JVM 시스템 프로퍼티
 이 프로퍼티의 동작은 다음과 같습니다:
 
 - ``fess_config.properties`` 가 아닌 JVM 옵션으로 설정합니다. 키 이름은
-  ``rank.fusion.searchers`` 그 자체를 지정하세요. 다른 설정에서 흔히 사용되는
+  ``rank.fusion.searchers`` 그 자체를 지정하십시오. 다른 설정에서 흔히 사용되는
   ``-Dfess.config.`` 나 ``-Dfess.system.`` 을 붙인 형식(``-Dfess.config.rank.fusion.searchers``
   등)은 인식되지 않습니다.
 - JVM 옵션 대신 관리 화면의 "시스템 > 일반"에 있는 "시스템 속성" 칸에
@@ -146,9 +146,9 @@ JVM 시스템 프로퍼티
    코어에 통합된 시맨틱 검색(콘텐츠 청킹 + 벡터 검색)은 **전혀 동작하지 않습니다** — |Fess|\ 는
    아무런 표시 없이 일반 키워드 검색 결과만 계속 반환합니다(시작 시에는 경고 로그가 남지만,
    요청별 제외 자체는 DEBUG 레벨로만 로그에 남습니다). 설정에 ``default,semantic`` 이 지정되어
-   있다면 이 설정을 제거하거나 ``semantic_chunk`` 를 추가하세요. 자세한 내용은
+   있다면 이 설정을 제거하거나 ``semantic_chunk`` 를 추가하십시오. 자세한 내용은
    :doc:`search-semantic` 의 "15.7 이전 버전에서 업그레이드하는 경우의 마이그레이션"을
-   참조하세요.
+   참조하십시오.
 
 .. _rank-fusion-engine:
 
@@ -157,7 +157,7 @@ JVM 시스템 프로퍼티
 
 .. note::
 
-   이 기능은 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다( :doc:`experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주세요.
+   이 기능은 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다( :doc:`experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주십시오.
 
 ``rank.fusion.engine.enabled=true`` 를 설정하면 융합을 |Fess|\ 가 아닌 OpenSearch가 수행합니다.
 각 검색기의 쿼리를 하나의 검색 요청(``hybrid`` 쿼리)으로 묶고, OpenSearch의 검색 파이프라인에서
@@ -250,7 +250,7 @@ JVM 시스템 프로퍼티
   벡터 검색은 유사도가 낮은 문서도 이웃으로
   반환하므로, ``content_chunker.search.min_score`` 를 설정하지 않은 경우 총 히트 건수에는 그만큼의
   벡터 검색 히트가 더해지며, 소규모 인덱스에서는 열람할 수 있는 문서의 대부분이 건수에 포함될 수
-  있습니다. 건수를 줄이려면 ``content_chunker.search.min_score`` 를 설정하세요
+  있습니다. 건수를 줄이려면 ``content_chunker.search.min_score`` 를 설정하십시오
   (:doc:`search-semantic` 참조).
 - 검색 결과의 ``searcher`` 필드는 동일하게 부여되지만, ``rf_score`` 는 부여되지 않습니다.
 
@@ -260,7 +260,7 @@ JVM 시스템 프로퍼티
 Rank Fusion은 키워드 검색과 시맨틱 검색을 결합한
 하이브리드 검색에서 특히 효과적입니다.
 시맨틱 검색을 사용하려면 콘텐츠 청킹 기능을 설정한 뒤
-``content_chunker.search.enabled=true`` 를 설정하세요.
+``content_chunker.search.enabled=true`` 를 설정하십시오.
 
 .. warning::
 
@@ -268,11 +268,11 @@ Rank Fusion은 키워드 검색과 시맨틱 검색을 결합한
    ``content_chunker.*`` 설정은 ``fess_config.properties`` 가 아니라
    **시스템 프로퍼티**\ 입니다. ``conf/system.properties`` 에 작성하거나
    ``-Dfess.system.content_chunker.search.enabled=true`` 와 같이 JVM 옵션으로
-   지정하세요. ``fess_config.properties`` 에 작성해도 반영되지 않습니다.
+   지정하십시오. ``fess_config.properties`` 에 작성해도 반영되지 않습니다.
    또한 ``content_chunker.search.enabled`` 는 시작 시에만 평가되므로
    활성화한 뒤에는 |Fess|\ 를 재시작해야 합니다.
 
-자세한 내용은 :doc:`search-semantic` 을 참조하세요.
+자세한 내용은 :doc:`search-semantic` 을 참조하십시오.
 
 융합 결과 확인
 ===============
@@ -292,7 +292,7 @@ Rank Fusion이 실제로 동작하고 있는지는 검색 결과에 부여되는
 
 둘 다 검색 시 동적으로 부여되는 값이며 인덱스에는 저장되지 않습니다.
 또한 기본적으로는 ``/api/v2/search`` 응답에 포함되지 않으므로, 확인하려면
-``fess_config.properties`` 에 다음을 설정하고 |Fess|\ 를 재시작하세요::
+``fess_config.properties`` 에 다음을 설정하고 |Fess|\ 를 재시작하십시오::
 
     query.additional.api.response.fields=rf_score,searcher
 
@@ -301,7 +301,7 @@ Rank Fusion이 실제로 동작하고 있는지는 검색 결과에 부여되는
    ``query.additional.api.response.fields`` 는 v2 검색 API 응답에 포함해도 되는
    필드의 허용 목록에 항목을 추가하는 설정입니다. ``role`` 이나 ``virtual_host`` 등
    접근 제어용 필드를 추가하면 접근 제어 정보가 검색 API 응답에 노출되므로
-   추가하지 마세요.
+   추가하지 마십시오.
 
 히트 건수에 대한 영향
 ======================
@@ -432,12 +432,12 @@ WARN 로그를 출력합니다. 시맨틱 검색이 비활성화된 경우나 �
 2. 시맨틱 검색이 건너뛰어지지 않았는지 확인합니다. 구문 등의 검색 구문을
    포함하는 쿼리 외에, 정렬, 위치 정보 검색, 유사 문서 검색에서는 시맨틱 서처가 결과를 반환하지
    않고 키워드 검색만의 결과가 됩니다. 건너뛰는 조건에 대한 자세한 내용은 :doc:`search-semantic`
-   을 참조하세요.
+   을 참조하십시오.
 3. 각 검색 유형의 결과를 개별적으로 확인
 4. ``rank.fusion.rank_constant`` 값을 조정
 5. 깊은 페이지(``시작 위치 × 2`` 가 ``rank.fusion.window_size`` 이상이 되는 위치. 기본값에서는
    101번째 이후)에서는 융합이 수행되지 않고 메인 검색기만으로 검색됩니다. 더 많은 페이지에서
-   융합 결과를 사용하려면 ``rank.fusion.window_size`` 를 크게 늘려 주세요. 검색 엔진 측에서
+   융합 결과를 사용하려면 ``rank.fusion.window_size`` 를 크게 늘려 주십시오. 검색 엔진 측에서
    융합하는 경우에는 이 경계가 없으며, 최대 ``rank.fusion.pagination_depth`` 건까지의 모든 페이지가
    융합됩니다(:ref:`rank-fusion-engine` 참조).
 
@@ -458,10 +458,10 @@ WARN 로그를 출력합니다. 시맨틱 검색이 비활성화된 경우나 �
        paging.search.page.max.size=50
        rank.fusion.window_size=100
 
-   한 페이지에 요청할 수 있는 최대 건수도 함께 낮아진다는 점에 주의하세요. 설정 후에는 재시작이 필요합니다.
+   한 페이지에 요청할 수 있는 최대 건수도 함께 낮아진다는 점에 주의하십시오. 설정 후에는 재시작이 필요합니다.
 
 3. 검색 엔진 측에서 융합하는 경우에는 ``rank.fusion.pagination_depth`` 를 줄이기. 융합 결과를
-   페이징할 수 있는 깊이도 함께 얕아진다는 점에 주의하세요. 설정 후에는 재시작이 필요합니다.
+   페이징할 수 있는 깊이도 함께 얕아진다는 점에 주의하십시오. 설정 후에는 재시작이 필요합니다.
 
 메모리 부족
 ------------

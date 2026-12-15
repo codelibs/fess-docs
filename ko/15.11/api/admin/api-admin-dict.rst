@@ -8,7 +8,7 @@ Dict API
 Dict API는 |Fess| 의 사전을 관리하기 위한 API입니다.
 루트 엔드포인트에서 사용 가능한 사전 목록을 조회할 수 있습니다.
 개별 사전 항목의 참조, 생성, 업데이트, 삭제 및 사전 파일의 업로드, 다운로드는
-사전 종류별 서브 엔드포인트(synonym、kuromoji、mapping、protwords、stopwords、stemmeroverride)에서 조작합니다.
+사전 종류별 서브 엔드포인트(synonym, kuromoji, mapping, protwords, stopwords, stemmeroverride)에서 조작합니다.
 
 기본 URL
 =========
@@ -37,7 +37,7 @@ Dict API는 |Fess| 의 사전을 관리하기 위한 API입니다.
 사전 종류별 엔드포인트
 ----------------------
 
-``{type}`` 에는 ``synonym`` 、 ``kuromoji`` 、 ``mapping`` 、 ``protwords`` 、 ``stopwords`` 、 ``stemmeroverride`` 중 하나를 지정합니다.
+``{type}`` 에는 ``synonym`` , ``kuromoji`` , ``mapping`` , ``protwords`` , ``stopwords`` , ``stemmeroverride`` 중 하나를 지정합니다.
 이 값은 사전 목록 응답에 포함된 ``type`` 필드의 값과 일치합니다.
 ``{dictId}`` 는 사전 목록 조회에서 얻은 사전의 ID입니다.
 
@@ -416,13 +416,13 @@ Dict API는 |Fess| 의 사전을 관리하기 위한 API입니다.
      - 항목 필드
      - 업로드 파일 필드
    * - ``synonym``
-     - ``inputs`` (필수)、 ``outputs`` (필수)
+     - ``inputs`` (필수), ``outputs`` (필수)
      - ``synonymFile``
    * - ``kuromoji``
-     - ``token`` (필수)、 ``segmentation`` (필수)、 ``reading`` (필수)、 ``pos`` (필수)
+     - ``token`` (필수), ``segmentation`` (필수), ``reading`` (필수), ``pos`` (필수)
      - ``kuromojiFile``
    * - ``mapping``
-     - ``inputs`` (필수)、 ``output`` (필수)
+     - ``inputs`` (필수), ``output`` (필수)
      - ``charMappingFile``
    * - ``protwords``
      - ``input`` (필수)
@@ -431,7 +431,7 @@ Dict API는 |Fess| 의 사전을 관리하기 위한 API입니다.
      - ``input`` (필수)
      - ``stopwordsFile``
    * - ``stemmeroverride``
-     - ``input`` (필수)、 ``output`` (필수)
+     - ``input`` (필수), ``output`` (필수)
      - ``stemmerOverrideFile``
 
 .. note::

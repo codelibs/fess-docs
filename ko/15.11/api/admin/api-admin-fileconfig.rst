@@ -402,7 +402,7 @@ FileConfig API는 |Fess| 의 파일 크롤링 설정을 관리하기 위한 API�
 .. note::
 
    SMB/CIFS 및 FTP의 인증 정보 (사용자 이름, 비밀번호)는 경로에 포함하지 않고
-   「파일 인증」 설정에서 구성합니다. 자세한 내용은 :doc:`../../admin/fileauth-guide` 를 참조하십시오.
+   「파일 인증」 설정에서 구성합니다. 자세한 내용은 :doc:`../../admin/fileauth-guide` 을 참조하십시오.
 
 사용 예
 ==========
