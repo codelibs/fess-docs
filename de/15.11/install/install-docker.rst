@@ -264,7 +264,7 @@ Beispiel für die Verwendung von Ollama::
 
 .. tip::
 
-   Nach dem Start können Sie im Verwaltungsbildschirm unter „System > Allgemein“ den verwendeten LLM-Anbieter (``rag.llm.name``)
+   Nach dem Start können Sie in der Verwaltungsoberfläche unter „System > Allgemein“ den verwendeten LLM-Anbieter (``rag.llm.name``)
    und anbieterspezifische Einstellungen ändern. Diese Änderungen werden jedoch in einer Konfigurationsdatei innerhalb des Containers gespeichert
    und gehen daher verloren, wenn der Container neu erstellt wird (``docker compose down`` gefolgt von ``up``).
    Um die Einstellungen dauerhaft zu speichern, geben Sie sie wie in den obigen Beispielen über ``FESS_JAVA_OPTS`` in der Compose-Datei an.

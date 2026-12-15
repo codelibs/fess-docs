@@ -88,7 +88,7 @@ Schritt 1: Installation von OpenSearch
 
 .. tip::
 
-   ``bin/fess-setup``, das |Fess| beiliegt, führt die Schritte 1 bis 3 unten in einem Befehl aus.
+   ``bin/fess-setup``, das |Fess| beiliegt, führt die Punkte 1 bis 3 unten in einem Befehl aus.
    Es lädt OpenSearch herunter und entpackt es nach ``opensearch/`` im |Fess|-Verzeichnis,
    installiert die benötigten Plugins und fügt ``configsync.config_path`` und
    ``plugins.security.disabled: true`` zu dessen ``config/opensearch.yml`` hinzu. Entpacken Sie
@@ -102,7 +102,7 @@ Schritt 1: Installation von OpenSearch
    ``bin/fess.in.sh`` findet ein so installiertes OpenSearch und setzt ``FESS_DICTIONARY_PATH``
    selbst, sodass „Konfiguration von Fess“ in Schritt 2 keine Änderung erfordert, solange OpenSearch
    auf demselben Host läuft. Der Befehl gibt die hinzugefügten Einstellungen aus und ob
-   ``bin/fess.in.sh`` die Installation findet. Lesen Sie die Warnung in Schritt 3, bevor OpenSearch
+   ``bin/fess.in.sh`` die Installation findet. Lesen Sie die Warnung in Punkt 3, bevor OpenSearch
    auf einer anderen Adresse als ``localhost`` lauscht.
 
    Folgen Sie den Schritten unten, um sie einzeln durchzugehen oder ein vorhandenes OpenSearch
@@ -120,7 +120,7 @@ Schritt 1: Installation von OpenSearch
        $ brew install opensearch
        $ bin/fess-setup install opensearch-plugins --opensearch-home $(brew --prefix opensearch)
 
-   Konfigurieren Sie dieses OpenSearch anschließend wie in Schritt 3, und setzen Sie
+   Konfigurieren Sie dieses OpenSearch anschließend wie in Punkt 3, und setzen Sie
    ``FESS_DICTIONARY_PATH`` wie unter „Konfiguration von Fess“ in Schritt 2 beschrieben.
 
 1. Download von OpenSearch
@@ -243,7 +243,7 @@ Schritt 2: Installation von Fess
 
    Bearbeiten Sie ``bin/fess.in.sh`` in den folgenden Fällen:
 
-   - OpenSearch wurde auf andere Weise installiert, etwa mit den Schritten 1 bis 3 oben oder mit
+   - OpenSearch wurde auf andere Weise installiert, etwa mit den Punkten 1 bis 3 oben oder mit
      Homebrew, oder mit ``--dest`` außerhalb des |Fess|-Verzeichnisses.
    - ``opensearch/`` im |Fess|-Verzeichnis enthält mehr als ein von ``bin/fess-setup``
      installiertes OpenSearch, zum Beispiel zwei Versionen. ``bin/fess.in.sh`` kann nicht erkennen,
@@ -320,7 +320,7 @@ Schritt 1: Installation von OpenSearch
 
       Ab OpenSearch 2.12 richtet die Installation des Pakets auch die Demo-Sicherheitskonfiguration ein. Dafür ist ein Administratorpasswort für OpenSearch erforderlich (nicht das Konto ``admin`` von |Fess|). Übergeben Sie es wie oben gezeigt in der Umgebungsvariablen ``OPENSEARCH_INITIAL_ADMIN_PASSWORD``. Ohne diese Variable schlägt die Einrichtung im Paket fehl: rpm meldet ``%post scriptlet failed``, beendet sich aber trotzdem mit 0 und lässt das Paket installiert. Entfernen Sie das Paket in diesem Fall mit ``sudo rpm -e opensearch`` und installieren Sie es mit der Variablen erneut.
 
-      Ersetzen Sie ``<password>`` durch ein starkes Passwort: 8 bis 100 Zeichen mit mindestens einem Großbuchstaben, einem Kleinbuchstaben, einer Ziffer und einem Sonderzeichen, das von der Stärkeprüfung ``zxcvbn`` von OpenSearch mindestens als ``strong`` bewertet wird. Enthält das Passwort Zeichen, die die Shell interpretiert, setzen Sie es in einfache Anführungszeichen. Dasselbe gilt, wenn Sie das Paket aus einem Repository installieren.
+      Ersetzen Sie ``<password>`` durch ein starkes Passwort: 8 bis 100 Zeichen mit mindestens einem Großbuchstaben, einem Kleinbuchstaben, einer Ziffer und einem Sonderzeichen; die Stärkeprüfung ``zxcvbn`` von OpenSearch muss das Passwort mindestens mit ``strong`` bewerten. Enthält das Passwort Zeichen, die die Shell interpretiert, setzen Sie es in einfache Anführungszeichen. Dasselbe gilt, wenn Sie das Paket aus einem Repository installieren.
 
       Diese Angabe ist nur für die Installation des Pakets nötig. ``plugins.security.disabled: true`` in Punkt 3 weiter unten deaktiviert das Sicherheits-Plugin für die Entwicklung weiterhin. Die Sicherheitskonfiguration für Produktionsumgebungen finden Sie unter :doc:`security`.
 
@@ -387,7 +387,7 @@ Schritt 2: Installation von Fess
 
        $ sudo vi /etc/sysconfig/fess
 
-   Konfigurieren Sie die Verbindungsinformationen zu OpenSearch. Der Standardwert ``/var/lib/opensearch/config/`` von ``FESS_DICTIONARY_PATH`` weicht von ``configsync.config_path`` aus Schritt 3 ab. Ändern Sie ihn daher wie folgt. Ändern Sie ``SEARCH_ENGINE_HTTP_URL`` bei Bedarf::
+   Konfigurieren Sie die Verbindungsinformationen zu OpenSearch. Der Standardwert ``/var/lib/opensearch/config/`` von ``FESS_DICTIONARY_PATH`` weicht von ``configsync.config_path`` aus Punkt 3 ab. Ändern Sie ihn daher wie folgt. Ändern Sie ``SEARCH_ENGINE_HTTP_URL`` bei Bedarf::
 
        SEARCH_ENGINE_HTTP_URL=http://localhost:9200
        FESS_DICTIONARY_PATH=/etc/opensearch/dictionary/
@@ -442,7 +442,7 @@ Schritt 1: Installation von OpenSearch
 
       Ab OpenSearch 2.12 richtet die Installation des Pakets auch die Demo-Sicherheitskonfiguration ein. Dafür ist ein Administratorpasswort für OpenSearch erforderlich (nicht das Konto ``admin`` von |Fess|). Übergeben Sie es wie oben gezeigt in der Umgebungsvariablen ``OPENSEARCH_INITIAL_ADMIN_PASSWORD``. Ohne diese Variable schlägt die Installation fehl (dpkg meldet ``error processing package opensearch``).
 
-      Ersetzen Sie ``<password>`` durch ein starkes Passwort: 8 bis 100 Zeichen mit mindestens einem Großbuchstaben, einem Kleinbuchstaben, einer Ziffer und einem Sonderzeichen, das von der Stärkeprüfung ``zxcvbn`` von OpenSearch mindestens als ``strong`` bewertet wird. Enthält das Passwort Zeichen, die die Shell interpretiert, setzen Sie es in einfache Anführungszeichen. Dasselbe gilt, wenn Sie das Paket aus einem Repository installieren.
+      Ersetzen Sie ``<password>`` durch ein starkes Passwort: 8 bis 100 Zeichen mit mindestens einem Großbuchstaben, einem Kleinbuchstaben, einer Ziffer und einem Sonderzeichen; die Stärkeprüfung ``zxcvbn`` von OpenSearch muss das Passwort mindestens mit ``strong`` bewerten. Enthält das Passwort Zeichen, die die Shell interpretiert, setzen Sie es in einfache Anführungszeichen. Dasselbe gilt, wenn Sie das Paket aus einem Repository installieren.
 
       Diese Angabe ist nur für die Installation des Pakets nötig. ``plugins.security.disabled: true`` in Punkt 3 weiter unten deaktiviert das Sicherheits-Plugin für die Entwicklung weiterhin. Die Sicherheitskonfiguration für Produktionsumgebungen finden Sie unter :doc:`security`.
 
@@ -509,7 +509,7 @@ Schritt 2: Installation von Fess
 
        $ sudo vi /etc/default/fess
 
-   Konfigurieren Sie die Verbindungsinformationen zu OpenSearch. Der Standardwert ``/var/lib/opensearch/config/`` von ``FESS_DICTIONARY_PATH`` weicht von ``configsync.config_path`` aus Schritt 3 ab. Ändern Sie ihn daher wie folgt. Ändern Sie ``SEARCH_ENGINE_HTTP_URL`` bei Bedarf::
+   Konfigurieren Sie die Verbindungsinformationen zu OpenSearch. Der Standardwert ``/var/lib/opensearch/config/`` von ``FESS_DICTIONARY_PATH`` weicht von ``configsync.config_path`` aus Punkt 3 ab. Ändern Sie ihn daher wie folgt. Ändern Sie ``SEARCH_ENGINE_HTTP_URL`` bei Bedarf::
 
        SEARCH_ENGINE_HTTP_URL=http://localhost:9200
        FESS_DICTIONARY_PATH=/etc/opensearch/dictionary/
