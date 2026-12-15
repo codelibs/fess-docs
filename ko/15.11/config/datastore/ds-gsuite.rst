@@ -20,7 +20,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
 
    ``crawl_target``\ 의 기본값이 ``shared_drives``\ 가 되었고, ``legacy`` 이외의 값에서는
    ``impersonate_user``\ 가 필수가 되었습니다. 따라서 기존 설정을 그대로 업그레이드하면
-   실행되지 않고 ``DataStoreException``\ 과 함께 **시작 시점에 실패합니다** .
+   크롤링 시작 시점에 ``DataStoreException``\ 이 발생하여 **시작에 실패합니다**.
 
    이는 의도된 동작입니다. 기존 동작으로는 서비스 계정에 명시적으로 공유된 파일에만 도달할 수
    있으므로, 그대로 두면 아무것도 인덱싱하지 않는 크롤링이 조용히 성공해 버립니다.
@@ -38,7 +38,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
      - 필요한 조치
    * - ``crawl_target``\ 의 기본값이 ``shared_drives``\ 가 되고 ``impersonate_user``\ 가 필수가 됨
      - ``impersonate_user``\ 를 설정하거나 ``crawl_target=legacy``\ 를 설정합니다. 그렇지 않으면 크롤링이 시작 시점에 실패합니다.
-   * - 기본 OAuth 범위가 ``https://www.googleapis.com/auth/drive``\ 에서 ``https://www.googleapis.com/auth/drive.readonly``\ 로 축소됨
+   * - 기본 OAuth 범위가 ``https://www.googleapis.com/auth/drive``\ 에서 ``https://www.googleapis.com/auth/drive.readonly``\ 로 변경됨
      - Google Workspace 관리 콘솔의 도메인 전체 위임 설정은 범위를 명시적으로 나열하므로 업데이트가 필요합니다.
    * - ``crawl_target=users`` 및 ``crawl_target=both``\ 에서 ``https://www.googleapis.com/auth/admin.directory.user.readonly``\ 가 추가로 필요해짐
      - ``scopes`` 파라미터와 관리 콘솔의 위임 설정 양쪽에 범위를 추가합니다. 이는 시작 시점에 검증됩니다.
@@ -128,7 +128,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
      - Company Google Drive
    * - 핸들러 이름
      - GoogleDriveDataStore
-   * - 활성화
+   * - 유효
      - 켬
 
 파라미터 설정
@@ -390,7 +390,7 @@ Drive API의 속도 제한이나 일시적인 실패는 ``max_retries``, ``retry
    * - ``file.web_view_link``
      - 브라우저에서 열기 링크
    * - ``file.url``
-     - 파일 URL. ``webViewLink``\ 가 사용되며, 없는 경우에는 ``https://drive.google.com/open?id=<파일 ID>``\ 가 사용됩니다
+     - 파일 URL. ``webViewLink``\ 이 사용되며, 없는 경우에는 ``https://drive.google.com/open?id=<파일 ID>``\ 가 사용됩니다
    * - ``file.thumbnail_link``
      - 썸네일 링크(단기간 유효)
    * - ``file.size``
@@ -937,7 +937,7 @@ Google Drive 공유 설정을 Fess 권한에 반영:
 - 증분 크롤링 중에 스코프가 전체 크롤링으로 대체된 경우에도 오래된 문서 삭제 처리는 계속
   억제되므로, 스코프의 시작 위치가 기록되지 않은 동안 Drive에서 삭제된 문서는 인덱스에
   남습니다. 이를 삭제하려면 ``incremental=false``\ 인 별도의 데이터 스토어 설정이 필요합니다.
-- 삭제의 반영은 인덱싱된 URL에 Drive 파일 ID가 포함되어 있음을 전제로 합니다. ``webViewLink``\ 와
+- 삭제의 반영은 인덱싱된 URL에 Drive 파일 ID가 포함되어 있음을 전제로 합니다. ``webViewLink``\ 과
   대체 URL은 이 조건을 만족하지만, 크롤링 스크립트에서 ``url``\ 을 파일 ID가 포함되지 않은
   값으로 바꾸는 경우 삭제는 반영되지 않습니다.
 - 변경 피드는 ``query``\ 로 좁혀지지 않습니다. ``query``\ 를 설정하고 ``incremental=true``\ 로

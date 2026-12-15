@@ -194,6 +194,9 @@ OAuth Password 인증:
    * - ``username``
      - 예
      - Salesforce 사용자명
+   * - ``password``
+     - oauth_password인 경우
+     - Salesforce 비밀번호
    * - ``client_id``
      - 예
      - Connected App의 Consumer Key
@@ -203,9 +206,6 @@ OAuth Password 인증:
    * - ``client_secret``
      - oauth_password인 경우
      - Connected App의 Consumer Secret
-   * - ``password``
-     - oauth_password인 경우
-     - Salesforce 비밀번호
    * - ``security_token``
      - oauth_password인 경우
      - 사용자의 보안 토큰
@@ -218,18 +218,6 @@ OAuth Password 인증:
    * - ``custom``
      - 아니오
      - 사용자 정의 오브젝트명(쉼표 구분)
-   * - ``<오브젝트>.title``
-     - 아니오
-     - 제목에 사용할 필드명
-   * - ``<오브젝트>.contents``
-     - 아니오
-     - 콘텐츠에 사용할 필드명(쉼표 구분)
-   * - ``<오브젝트>.descriptions``
-     - 아니오
-     - 설명에 사용할 필드명 (쉼표 구분)
-   * - ``<오브젝트>.thumbnail``
-     - 아니오
-     - 썸네일에 사용할 필드명
    * - ``include_pattern``
      - 아니오
      - URL 필터 포함 패턴 (정규식)
@@ -251,6 +239,18 @@ OAuth Password 인증:
    * - ``read_timeout``
      - 아니오
      - Salesforce에 대한 각 요청의 읽기 타임아웃(밀리초, 기본값: 0(타임아웃 없음)). 요청이 타임아웃되면 해당 오브젝트를 건너뛰거나 크롤링이 중단됩니다. 해당 크롤링에서 다시 등록되지 않은 문서는 유효 기간이 없으면 오래된 문서로 삭제됩니다
+   * - ``<오브젝트>.title``
+     - 아니오
+     - 제목에 사용할 필드명
+   * - ``<오브젝트>.contents``
+     - 아니오
+     - 콘텐츠에 사용할 필드명(쉼표 구분)
+   * - ``<오브젝트>.descriptions``
+     - 아니오
+     - 설명에 사용할 필드명(쉼표 구분)
+   * - ``<오브젝트>.thumbnail``
+     - 아니오
+     - 썸네일에 사용할 필드명
 
 스크립트 설정
 --------------
@@ -404,7 +404,7 @@ OAuth 설정에서:
 - ``<오브젝트명>.title`` - 제목에 사용할 필드(단일 필드)
 - ``<오브젝트명>.contents`` - 콘텐츠에 사용할 필드(쉼표 구분으로 복수 지정 가능)
 - ``<오브젝트명>.descriptions`` - 설명에 사용할 필드(쉼표 구분으로 복수 지정 가능)
-- ``<오브젝트명>.thumbnail`` - 썸네일에 사용할 필드(단일 필드)
+- ``<오브젝트명>.thumbnail`` - 썸네일에 사용할 필드
 
 .. note::
 

@@ -25,8 +25,8 @@ Notion 내부 통합(internal integration)으로 인증하고, 그 통합에 공
 - Notion 휴지통에 있는 페이지와 데이터베이스 행
 - 페이지 단위의 접근 제어(아래 "권한" 참조)
 
-전제조건
-========
+전제 조건
+=========
 
 1. 플러그인 설치가 필요합니다
 2. Notion 내부 통합 생성이 필요합니다
@@ -328,4 +328,4 @@ Notion API는 페이지의 공유 설정을 제공하지 않으므로, 이 커�
 - :doc:`../../admin/dataconfig-guide` - 데이터 스토어 설정 가이드
 - :doc:`../../admin/failureurl-guide` - 장애 URL
 - :doc:`../../admin/plugin-guide` - 플러그인 관리 가이드
-- `Notion API Documentation <https://developers.notion.com/>`_
+- `Notion API 문서 <https://developers.notion.com/>`_

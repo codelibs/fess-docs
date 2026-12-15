@@ -28,11 +28,11 @@ Dropbox 커넥터는 Dropbox 클라우드 스토리지에서 파일을 가져와
 
 관리 화면의 "시스템" → "플러그인"에서 설치합니다:
 
-1. Maven Central에서 ``fess-ds-dropbox-X.X.X.jar`` 를 다운로드
+1. `CodeLibs 리포지토리 <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-dropbox/>`__ 에서 ``fess-ds-dropbox-X.X.X.jar`` 를 다운로드 (15.8.0 이후는 Maven Central에 없습니다)
 2. 플러그인 관리 화면에서 업로드하여 설치
 3. |Fess| 를 재시작
 
-자세한 내용은 :doc:`../../admin/plugin-guide` 을 참조하십시오.
+또는 자세한 내용은 :doc:`../../admin/plugin-guide` 를 참조하십시오.
 
 설정 방법
 =========
@@ -52,7 +52,7 @@ Dropbox 커넥터는 Dropbox 클라우드 스토리지에서 파일을 가져와
      - Company Dropbox
    * - 핸들러 이름
      - DropboxDataStore 또는 DropboxPaperDataStore
-   * - 활성화
+   * - 유효
      - 켬
 
 파라미터 설정
@@ -83,7 +83,7 @@ Dropbox 커넥터는 Dropbox 클라우드 스토리지에서 파일을 가져와
      - 아니오
      - Dropbox에 연결할 때 거치는 HTTP 프록시의 호스트 이름. 설정하지 않으면 Dropbox에 직접 연결합니다. JVM의 프록시 설정(``-Dhttps.proxyHost`` 등)은 Dropbox SDK가 사용하지 않으므로, 프록시를 거쳐야만 외부에 연결할 수 있는 환경에서는 이 파라미터를 설정하십시오. Dropbox와 Dropbox Paper 데이터 스토어 모두에 적용됩니다. 프록시 인증용 파라미터는 없습니다
    * - ``proxy_port``
-     - ``proxy_host`` 지정 시
+     - ``proxy_host`` 지정 시에만
      - HTTP 프록시의 포트 번호. ``proxy_host`` 를 지정했는데 이 값이 없거나 숫자가 아니면 데이터 스토어가 오류로 실패합니다
    * - ``max_size``
      - 아니오
@@ -231,7 +231,7 @@ Dropbox 인증 설정
      - Dropbox Business (팀) 계정용입니다. 팀 관리자 권한을 가진 액세스 토큰이 필요하며, 팀 멤버의 파일과 팀 폴더를 전체적으로 크롤링합니다.
    * - 개인 계정
      - ``true``
-     - 개인 (비팀) 계정용입니다. 일반 범위 지정 액세스 토큰을 사용하여 해당 계정 내 파일을 직접 크롤링합니다.
+     - 개인 (비팀) 계정용입니다. 스코프가 지정된 일반 액세스 토큰을 사용하여 해당 계정 내 파일을 직접 크롤링합니다.
 
 .. note::
    기본값(``basic_plan=false``)에서는 팀 관리용 API(팀 멤버 목록, 멤버 단위 파일 액세스, 팀 폴더)를 사용하므로
@@ -261,7 +261,7 @@ https://www.dropbox.com/developers/apps 에 접속:
 - ``files.content.read`` - 파일 및 Paper 문서 콘텐츠 읽기
 - ``sharing.read`` - 공유 정보 읽기
 
-**팀 계정(**\ ``basic_plan=false``\ **) 에서 추가로 필요한 권한**:
+**팀 계정(**\ ``basic_plan=false``\ **)에서 추가로 필요한 권한**:
 
 - ``members.read`` - 팀 멤버 목록 읽기
 - 팀 데이터/팀 스페이스 액세스 권한 (멤버 단위 파일 및 팀 폴더 크롤링에 필요)

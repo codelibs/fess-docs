@@ -203,7 +203,7 @@ Ollama 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
 상세 설정
 ---------
 
-히스토리 및 컨텍스트 크기에 관한 상세 설정 항목입니다.
+이력 및 컨텍스트 크기에 관한 상세 설정 항목입니다.
 
 .. list-table::
    :header-rows: 1
@@ -216,19 +216,19 @@ Ollama 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
      - 평가 시 설명의 최대 문자 수
      - ``500``
    * - ``rag.llm.ollama.history.max.chars``
-     - 대화 히스토리의 최대 문자 수
+     - 대화 이력의 최대 문자 수
      - ``4000``
    * - ``rag.llm.ollama.intent.history.max.messages``
-     - 의도 판정 시 히스토리 최대 메시지 수
+     - 의도 판정 시 이력 최대 메시지 수
      - ``6``
    * - ``rag.llm.ollama.intent.history.max.chars``
-     - 의도 판정 시 히스토리 최대 문자 수
+     - 의도 판정 시 이력 최대 문자 수
      - ``3000``
    * - ``rag.llm.ollama.history.assistant.max.chars``
-     - 어시스턴트 응답의 히스토리 최대 문자 수
+     - 어시스턴트 응답의 이력 최대 문자 수
      - ``500``
    * - ``rag.llm.ollama.history.assistant.summary.max.chars``
-     - 어시스턴트 요약의 히스토리 최대 문자 수
+     - 어시스턴트 요약의 이력 최대 문자 수
      - ``500``
 
 동시 실행 제어
@@ -284,7 +284,7 @@ Ollama로의 각 요청은 첫 시도를 포함하여 최대 ``rag.llm.ollama.re
 - ``rag.llm.ollama.{promptType}.top.k`` - Top-K 샘플링 값
 - ``rag.llm.ollama.{promptType}.num.ctx`` - 컨텍스트 윈도우 크기
 
-각 파라미터는 다음 순서로 해결됩니다: ``rag.llm.ollama.{promptType}.<param>`` (프롬프트 타입별 설정) → ``rag.llm.ollama.default.<param>`` (전체 프롬프트 타입 공통 폴백) → 프롬프트 타입별 하드코딩된 기본값. 요청에 명시적으로 지정된 값은 항상 우선됩니다.
+각 파라미터는 다음 순서로 결정됩니다: ``rag.llm.ollama.{promptType}.<param>`` (프롬프트 타입별 설정) → ``rag.llm.ollama.default.<param>`` (전체 프롬프트 타입 공통 폴백) → 프롬프트 타입별 하드코딩된 기본값. 요청에 명시적으로 지정된 값은 항상 우선됩니다.
 
 이용 가능한 프롬프트 타입:
 
@@ -534,7 +534,7 @@ Docker 구성
 
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` 으로 시작 스크립트가 플러그인 JAR을 자동으로 가져와 ``app/WEB-INF/plugin/`` 에 배치합니다(버전은 사용 중인 |Fess| 에 맞게 조정하십시오)
 - ``-Dfess.config.rag.chat.enabled=true`` 로 AI 검색 모드를 활성화
-- ``-Dfess.config.rag.llm.ollama.api.url=...`` 로 Ollama 서버의 URL을 지정(Docker Compose 네트워크 내에서는 ``ollama01`` 등의 서비스 이름으로 해결)
+- ``-Dfess.config.rag.llm.ollama.api.url=...`` 로 Ollama 서버의 URL을 지정(Docker Compose 네트워크 내에서는 ``ollama01`` 등의 서비스 이름으로 이름 확인이 가능)
 - LLM 프로바이더( ``rag.llm.name`` )의 기본값은 ``ollama`` 이므로, Ollama만 사용하는 경우 명시적인 지정은 불필요합니다. 다른 프로바이더에서 전환하는 경우 등에는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.system.rag.llm.name=ollama`` 를 추가하거나, 시작 후 관리 화면 "시스템 > 일반"의 AI 검색 섹션에서 설정하십시오
 - ``deploy.resources.reservations.devices`` 블록은 GPU를 사용하기 위한 설정입니다. GPU를 사용하지 않는 경우(CPU만으로 실행하는 경우)는 이 블록을 삭제하십시오
 
@@ -573,7 +573,7 @@ Ollama 클라이언트는 |Fess| 전체의 HTTP 프록시 설정을 공유합니
      - 프록시 포트 번호
      - ``8080``
    * - ``http.proxy.username``
-     - 프록시 인증의 사용자 이름(임의. 지정하면 Basic 인증이 활성화됨)
+     - 프록시 인증의 사용자 이름(선택 사항. 지정하면 Basic 인증이 활성화됨)
      - ``""``
    * - ``http.proxy.password``
      - 프록시 인증의 비밀번호
@@ -653,7 +653,7 @@ Ollama는 GPU 가속을 지원합니다. NVIDIA GPU를 사용하면
 
 **해결 방법**:
 
-1. 모델명이 정확한지 확인(``:latest`` 태그를 포함하는 경우 있음)::
+1. 모델명이 정확한지 확인(``:latest`` 태그를 포함해야 하는 경우가 있음)::
 
     # 모델 목록 확인
     ollama list

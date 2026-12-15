@@ -18,12 +18,12 @@ Slack 커넥터는 Slack 워크스페이스의 채널 메시지를 가져와서
 - 스레드 답글 메시지(``conversations.replies`` 로 가져옵니다)
 - 파일 첨부(옵션)
 
-다음은 대상 외입니다:
+다음은 지원 대상이 아닙니다:
 
 - 시스템 이벤트 메시지(``channel_join``, ``channel_topic``, ``pinned_item`` 등)는 기본적으로
   색인 대상에서 제외됩니다(``ignore_system_events``)
 - 다이렉트 메시지(DM) 및 그룹 DM
-- Huddle의 녹취록과 Clips(Slack에 공개 API가 없어 크롤링할 수 없습니다)
+- Huddle의 녹취록과 Clips(Slack에 공식 API가 없어 크롤링할 수 없습니다)
 
 전제조건
 ========
@@ -37,7 +37,7 @@ Slack 커넥터는 Slack 워크스페이스의 채널 메시지를 가져와서
 
 관리 화면의 "시스템" → "플러그인"에서 설치합니다:
 
-1. Maven Central에서 ``fess-ds-slack-X.X.X.jar``\ 를 다운로드
+1. `CodeLibs 리포지토리 <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-slack/>`__\ 에서 ``fess-ds-slack-X.X.X.jar``\ 를 다운로드(15.8.0 이후는 Maven Central에 없습니다)
 2. 플러그인 관리 화면에서 업로드하여 설치
 3. |Fess| 재시작
 
@@ -122,7 +122,7 @@ Slack 커넥터는 Slack 워크스페이스의 채널 메시지를 가져와서
      - HTTP 프록시 포트(``proxy_host`` 지정 시 필수)
    * - ``file_types``
      - 아니오
-     - Slack API의 파일 타입 필터(기본값: ``all``)
+     - 크롤링 대상 파일 타입(Slack API의 파일 타입 필터, 기본값: ``all``)
    * - ``channel_count``
      - 아니오
      - 채널 목록의 페이지당 가져오기 건수(기본값: ``100``)

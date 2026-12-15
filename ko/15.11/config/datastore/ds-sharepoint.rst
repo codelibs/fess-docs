@@ -486,7 +486,7 @@ Kerberos(SPNEGO)
   크롤링이 멈춘 것처럼 보인다면 대개 이것이 원인입니다.
 - **프린시펄은 항상** ``user@REALM`` **형식으로 작성하십시오.** ``default_realm`` 은 JVM
   전역 설정이며, 서로 다른 렐름에 속한 여러 SharePoint 팜이 하나의 ``krb5.conf`` 를
-  공유해야 하는 경우도 있으므로, 렐름을 생략한 ``user`` 는 그 파일이 우연히 지정하고
+  공유하는 경우도 있으므로, 렐름을 생략한 ``user`` 는 그 파일이 우연히 지정하고
   있는 렐름을 기준으로 해석되어 버립니다.
 - ``auth.kerberos.use_canonical_hostname`` **은 기본값이** ``false`` 입니다. Apache
   HttpClient 자체의 기본값과는 의도적으로 다릅니다. 활성화하면 서비스 프린시펄 이름을
@@ -544,7 +544,7 @@ SharePoint 2013을 대상으로 수행하는 모든 API 호출은 XML/Atom 클�
 
 ``role.skip=true`` (기본값 ``false``)로 설정하면 항목별 권한 가져오기를 완전히
 건너뜁니다: ``GetListItemRole`` 호출이 전혀 이루어지지 않고, 항목에 ``role`` 키가
-설정되는 일도 없으며, 문서에는 데이터 설정 자체의 정적 Permission 설정과, 설정되어
+설정되는 일도 없으며, 문서에는 데이터 설정 자체의 정적 권한 설정과, 설정되어
 있다면 ``default_permissions`` 만 반영됩니다 — SharePoint에서 유래한 권한은 전혀
 반영되지 않습니다.
 
@@ -566,7 +566,7 @@ Fess의 검색 권한으로 매핑됩니다:
 ``default_permissions`` (쉼표 구분)는 위의 모든 처리가 끝난 **뒤에** 병합되며,
 SharePoint가 해당 항목에 대해 권한을 전혀 반환하지 않은 경우(``role.skip=true`` 인
 경우와 "SharePoint가 아무것도 반환하지 않은" 경우 양쪽 모두에 해당)에도 적용됩니다.
-최종 권한 목록은 데이터 설정 자체의 정적 Permission 설정, SharePoint에서 유래한 권한
+최종 권한 목록은 데이터 설정 자체의 정적 권한 설정, SharePoint에서 유래한 권한
 (건너뛰지 않은 경우), 그리고 ``default_permissions`` 의 합집합에서 중복을 제거한
 것입니다.
 

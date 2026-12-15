@@ -406,7 +406,7 @@ Gemini 3.x의 버킷 매핑은 다음과 같습니다:
 JVM 옵션 설정
 =============
 
-보안상의 이유로, API 키는 설정 파일이 아닌 환경 변수 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY``\ 로 설정하는 것을 권장합니다. ``-Dfess.config.rag.llm.gemini.api.key`` JVM 옵션으로 전달하면 값이 프로세스 목록(``ps`` 와 ``docker top``)에 표시되고 시작할 때 경고가 출력됩니다. 변수의 이름 규칙은 :ref:`config-env-override` 를 참조하십시오.
+보안상의 이유로, API 키는 설정 파일이 아닌 환경 변수 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY``\ 로 설정하는 것을 권장합니다. ``-Dfess.config.rag.llm.gemini.api.key`` JVM 옵션으로 전달하면 값이 프로세스 목록(``ps`` 와 ``docker top``)에 표시되고 시작할 때 경고가 출력됩니다. 환경 변수 이름 규칙은 :ref:`config-env-override` 를 참조하십시오.
 
 Docker 환경
 -----------
@@ -418,7 +418,7 @@ Docker 환경
     export GEMINI_API_KEY="AIzaSy..."
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-gemini.yaml up -d
 
-API 키를 환경 변수로 전달하도록 고쳐 쓴 ``compose-gemini.yaml``\ (동등 구성을 직접 작성할 때의 참고):
+``compose-gemini.yaml``\ 을 바탕으로 API 키를 환경 변수로 전달하도록 고친 예(동등한 구성을 직접 작성할 때의 참고):
 
 .. code-block:: yaml
 
@@ -441,7 +441,7 @@ API 키를 환경 변수로 전달하도록 고쳐 쓴 ``compose-gemini.yaml``\ 
 systemd 환경
 ------------
 
-``/etc/sysconfig/fess``\ (또는 ``/etc/default/fess``)에 추가합니다. API 키 행은 ``export`` 없이 작성합니다(SysV init 스크립트와 기타 주의 사항은 :ref:`config-env-override` 참조).
+``/etc/sysconfig/fess``\ (또는 ``/etc/default/fess``)에 추가합니다. API 키 행은 ``export`` 없이 작성합니다(SysV init 스크립트로 시작하는 경우 등의 주의 사항은 :ref:`config-env-override` 를 참조하십시오).
 
 ::
 
@@ -467,7 +467,7 @@ Gemini 클라이언트는 |Fess| 전체의 HTTP 프록시 설정을 공유합니
      - 프록시 포트 번호
      - ``8080``
    * - ``http.proxy.username``
-     - 프록시 인증의 사용자 이름(임의. 지정하면 Basic 인증이 활성화됨)
+     - 프록시 인증의 사용자 이름(선택 사항. 지정하면 Basic 인증이 활성화됨)
      - ``""``
    * - ``http.proxy.password``
      - 프록시 인증의 비밀번호

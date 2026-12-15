@@ -51,7 +51,7 @@ Git 커넥터는 Git 리포지토리의 파일을 가져와서
      - Project Git Repository
    * - 핸들러 이름
      - GitDataStore
-   * - 활성화
+   * - 유효
      - 켬
 
 파라미터 설정
@@ -104,7 +104,7 @@ Git 커넥터는 Git 리포지토리의 파일을 가져와서
      - MIME 타입별 추출기 설정
    * - ``default_extractor``
      - 아니오
-     - MIME 패턴이 일치하지 않을 때의 폴백 추출기 (기본값: ``tikaExtractor``)
+     - ``extractors``\ 의 패턴과 일치하지 않을 때의 폴백 추출기 (기본값: ``tikaExtractor``)
    * - ``prev_commit_id``
      - 아니오
      - 이전 커밋 ID(증분 크롤링용). 크롤링 성공 후 자동으로 업데이트됩니다
@@ -197,8 +197,8 @@ https://github.com/settings/tokens 에 접속:
 4. "Generate token" 클릭
 5. 생성된 토큰 복사
 
-2. 토큰을 비밀번호로 지정
-~~~~~~~~~~~~~~~~~~~~~~~~~
+2. 사용자 이름과 비밀번호에 토큰 설정
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -219,8 +219,8 @@ GitLab의 User Settings → Access Tokens:
 3. "Create personal access token" 클릭
 4. 생성된 토큰 복사
 
-2. 토큰을 비밀번호로 지정
-~~~~~~~~~~~~~~~~~~~~~~~~~
+2. 사용자 이름과 비밀번호에 토큰 설정
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -403,32 +403,25 @@ GitLab(셀프 호스팅)
     uri=https://github.com/codelibs/fess.git
     base_url=https://github.com/codelibs/fess/blob/main/
     extractors=text/markdown:textExtractor,text/plain:textExtractor,
+    include_pattern=.*\.(md|txt)
 
 스크립트:
 
 ::
 
-    if (mimetype.startsWith("text/")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-    }
+    url=url
+    title=name
+    content=content
+    last_modified=timestamp
 
 특정 디렉터리만 크롤링
 ------------------------------
 
-스크립트로 필터링:
+``include_pattern``\ 으로 필터링(파일 경로 전체에 일치하는 정규표현식):
 
 ::
 
-    if (path.startsWith("docs/") || path.startsWith("README")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-        mimetype=mimetype
-    }
+    include_pattern=docs/.*|README.*
 
 문제 해결
 ======================
