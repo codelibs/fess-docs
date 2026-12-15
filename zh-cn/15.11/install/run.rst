@@ -241,9 +241,9 @@ Docker 版::
 1. 登录管理界面（http://localhost:8080/admin）
 2. 点击左侧菜单的“用户”→“用户”
 3. 点击 ``admin`` 用户
-4. 在 [密码] 字段输入新密码
-5. 在 [密码 (确认)] 字段再次输入相同密码
-6. 点击 [更新] 按钮
+4. 在“密码”字段输入新密码
+5. 在“密码 (确认)”字段再次输入相同密码
+6. 点击“更新”按钮
 
 .. important::
 
@@ -279,8 +279,8 @@ Docker 版::
 步骤 3: 执行爬取
 -----------------------
 
-1. 点击左侧菜单的 [系统] → [调度器]
-2. 打开 [Default Crawler] 作业，点击“立即开始”按钮
+1. 点击左侧菜单的“系统”→“调度器”
+2. 打开“Default Crawler”作业，点击“立即开始”按钮
 3. 等待爬取完成（可在仪表板查看进度）
 
 步骤 4: 确认搜索
@@ -344,12 +344,13 @@ ZIP 版请编辑 ``bin/fess.in.sh``，RPM 版请编辑 ``/etc/sysconfig/fess``�
 
 .. note::
 
-   Windows ZIP 版的 ``bin\fess.in.bat`` 读取的环境变量，除了这些环境变量中的
-   ``FESS_HEAP_SIZE``、``FESS_HEAP_NEWSIZE``、``FESS_USE_IPV4`` 和 ``FESS_USE_GC_LOGGING`` 之外，还有表中没有列出的以下环境变量。
+   ZIP 版（Windows）的 ``bin\fess.in.bat`` 读取的环境变量，是上表中的
+   ``FESS_HEAP_SIZE``、``FESS_HEAP_NEWSIZE``、``FESS_USE_IPV4`` 和 ``FESS_USE_GC_LOGGING``，
+   以及表中没有列出的以下环境变量。
 
    - ``FESS_MIN_MEM``、``FESS_MAX_MEM``：分别指定最小和最大堆大小（设置了 ``FESS_HEAP_SIZE`` 时将被忽略）。
    - ``FESS_DIRECT_SIZE``：直接内存的上限（``-XX:MaxDirectMemorySize``）。
-   - ``FESS_DICTIONARY_PATH``：OpenSearch 的词典目录，须与其 ``configsync.config_path`` 一致。``dictionary/`` 指向该 OpenSearch 的 ``config\dictionary`` 目录，在此变量未设置且 ``opensearch\`` 中恰好有一个通过 ``bin\fess-setup`` 安装的 OpenSearch 时，``bin\fess.in.bat`` 会设置该值。
+   - ``FESS_DICTIONARY_PATH``：OpenSearch 的词典目录，对应其 ``configsync.config_path``。``dictionary/`` 指向该 OpenSearch 的 ``config\dictionary`` 目录，在此变量未设置且 ``opensearch\`` 中恰好有一个通过 ``bin\fess-setup`` 安装的 OpenSearch 时，``bin\fess.in.bat`` 会设置该值。
    - ``FESS_PROXY_HOST``、``FESS_PROXY_PORT``、``FESS_NON_PROXY_HOSTS``：代理设置。
    - ``FESS_JAVA_OPTS``：``fess.in.bat`` 会将 JVM 选项追加到已设置的值之后。
    - ``PLAYWRIGHT_NODEJS_PATH``：Playwright 插件使用的 Node.js 可执行文件。
@@ -363,11 +364,11 @@ ZIP 版请编辑 ``bin/fess.in.sh``，RPM 版请编辑 ``/etc/sysconfig/fess``�
 
 为了通过邮件接收故障通知等消息，请配置 SMTP 服务器和通知收件人地址。
 
-1. 在 ``fess_env_web.properties`` 和 ``fess_env_crawler.properties`` 中，通过 ``mail.smtp.server.main.host.and.port``\ （默认值：``localhost:25``）指定 SMTP 服务器的主机名和端口。ZIP 包的这些文件位于 ``app/WEB-INF/classes/`` 中，RPM/DEB 包则位于 ``/etc/fess/`` 中。|Fess| Web 进程读取前者，发送爬取完成邮件的爬虫读取后者；不使用 ``fess_env.properties``\ 。更改后需要重启 |Fess|\ 。
-2. 在管理界面中，点击左侧菜单的 [系统] → [通用]。
-3. 在 [通知邮件] 字段输入收件人邮件地址。
-4. 点击 [更新] 按钮。
-5. 可使用 [发送测试邮件] 按钮验证邮件是否正常发送。
+1. 在 ``fess_env_web.properties`` 和 ``fess_env_crawler.properties`` 中，通过 ``mail.smtp.server.main.host.and.port``\ （默认值：``localhost:25``）指定 SMTP 服务器的主机名和端口。ZIP 版的这些文件位于 ``app/WEB-INF/classes/`` 中，RPM/DEB 版则位于 ``/etc/fess/`` 中。|Fess| Web 进程读取前者，发送爬取完成邮件的爬虫读取后者；不使用 ``fess_env.properties``\ 。更改后需要重启 |Fess|\ 。
+2. 在管理界面中，点击左侧菜单的“系统”→“通用”。
+3. 在“通知邮件”字段输入收件人邮件地址。
+4. 点击“更新”按钮。
+5. 可使用“发送测试邮件”按钮验证邮件是否正常发送。
 
 时区设置
 ----------------
@@ -382,7 +383,7 @@ ZIP 版请编辑 ``bin/fess.in.sh``，RPM 版请编辑 ``/etc/sysconfig/fess``�
 
 |Fess| 的整体日志级别可通过 ``FESS_LOG_LEVEL`` 环境变量更改（默认值：``warn``）。
 如需对各个日志记录器进行精细控制，请编辑配置文件 ``app/WEB-INF/classes/log4j2.xml``\ 。
-爬取、suggest 和缩略图生成作为独立进程运行，因此请分别在 ``app/WEB-INF/env/{crawler,suggest,thumbnail}/resources/log4j2.xml`` 中配置各自的日志级别。
+爬取、建议和缩略图生成作为独立进程运行，因此请分别在 ``app/WEB-INF/env/{crawler,suggest,thumbnail}/resources/log4j2.xml`` 中配置各自的日志级别。
 
 详情请参阅 :doc:`../admin/index`。
 

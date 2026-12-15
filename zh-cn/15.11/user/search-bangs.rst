@@ -45,8 +45,8 @@ Bang 通过系统属性 ``bangs.definitions`` 定义。可以写在 ``app/WEB-IN
 
     bangs.definitions=g=https://www.google.com/search?q={query} w=https://en.wikipedia.org/wiki/Special:Search?search={query}
 
-- 触发词不能包含空白、 ``(`` 、 ``)`` 、 ``!`` 、 ``"`` 、 ``=`` 或 ``:`` 。
-- 只接受绝对 URL 的 ``http`` 或 ``https`` 。
+- 触发词不能包含空白、``(``、``)``、``!``、``"``、``=`` 或 ``:``。
+- 只接受绝对 URL 的 ``http`` 或 ``https``。
 - 不符合这些规则的条目不会被使用。|Fess| 日志中会输出警告，其他条目保持有效。
 - 同一个触发词被定义两次时，使用第一个定义。
 - 值为空时，所有 bang 都会被关闭。

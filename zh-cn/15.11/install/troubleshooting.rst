@@ -425,7 +425,7 @@ Docker 特有的问题
 
 **症状：**
 
-``docker compose up`` 容器无法启动。
+执行 ``docker compose up`` 后容器无法启动。
 
 **解决方法：**
 
