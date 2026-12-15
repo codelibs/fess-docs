@@ -24,7 +24,7 @@ Recherche les documents correspondant à la requête et retourne les résultats 
 Tous les noms de champs dans le corps de la réponse utilisent le format ``snake_case``.
 
 Paramètres de requête
-~~~~~~~~~~~~~~~~~~~~~
+---------------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Paramètres de requête
@@ -36,7 +36,7 @@ Paramètres de requête
    * - ``offset``
      - Renvoyez le ``offset`` de la réponse de la page précédente lorsque vous demandez une page qui commence à ``rank.fusion.window_size`` (``200`` par défaut) ou au-delà (entier, ``>=0``, valeur par défaut ``0``). Avec la fusion des classements, les premières pages sont des résultats fusionnés et les suivantes des résultats par mots-clés. ``offset`` est le nombre des premiers résultats fusionnés qui ne figurent pas dans la fenêtre des résultats par mots-clés ; il ramène ``start`` en arrière de cette valeur pour que les pages suivantes prolongent les pages fusionnées sans trou ni répétition. S'il est omis, il vaut ``0``.
    * - ``num``
-     - Taille de la page (entier, ``>=1``, valeur par défaut ``10``). Une valeur ``<= 0`` provoque une erreur ``invalid_request``. Les valeurs dépassant la limite maximale configurée sont réduites silencieusement. Vous pouvez détecter ce rognage en comparant ``num`` dans la requête avec ``page_size`` dans la réponse.
+     - Taille de la page (entier, ``>=1``, valeur par défaut ``10``). Une valeur ``<= 0`` provoque une erreur ``invalid_request``. Les valeurs dépassant la limite maximale configurée sont plafonnées silencieusement. Vous pouvez détecter ce plafonnement en comparant ``num`` dans la requête avec ``page_size`` dans la réponse.
    * - ``sort``
      - Critère de tri (ex. : ``score``).
    * - ``lang``
@@ -167,7 +167,7 @@ Les détails de chaque champ sont les suivants.
    * - ``partial``
      - Indique si les résultats peuvent être partiels (bool). Vaut toujours ``true`` lorsque ``timed_out`` ou ``shard_failed`` vaut ``true`` ; peut aussi valoir ``true`` sans que ce soit le cas de l'un ou l'autre, par exemple lorsque la recherche n'a pas pu être exécutée ou lorsque la recherche sémantique d'une recherche hybride n'a pas pu être exécutée (par exemple parce que le fournisseur d'embedding est injoignable ; seuls les résultats de la recherche par mots-clés sont alors retournés).
    * - ``timed_out``
-     - Indique si le délai d'attente de la requête (``query.timeout``) a été dépassé et si le moteur de recherche a cessé de collecter les résultats, ou si la recherche sémantique d'une recherche hybride n'a pas répondu dans le délai ``rank.fusion.timeout`` et a été écartée (bool).
+     - Indique si le délai d'attente de la requête (``query.timeout``) a été dépassé et que le moteur de recherche a cessé de collecter les résultats, ou si la recherche sémantique d'une recherche hybride n'a pas répondu dans le délai ``rank.fusion.timeout`` et a été écartée (bool).
    * - ``shard_failed``
      - Indique si un ou plusieurs shards ont échoué (bool).
    * - ``search_query``
@@ -198,7 +198,7 @@ Tableau : Champs de réponse
    Un résultat avec ``partial: true``, ``record_count: 0`` et ``data`` vide ne signifie pas qu'aucun document ne correspond. |Fess| répond sous cette forme, avec le statut HTTP 200, lorsque le moteur de recherche ne peut pas exécuter la recherche, par exemple parce qu'il est arrêté ou injoignable ; la page de recherche du thème fourni l'affiche comme une recherche incomplète, et non comme une erreur. Vérifiez ``partial`` avant qu'un client ne traite 0 résultat comme « aucun résultat », et utilisez :doc:`api-health` pour savoir si le moteur de recherche est disponible : tant qu'il ne l'est pas, ``/api/v2/health`` répond 503. Lorsque le moteur de recherche refuse la recherche faute de capacité ou que l'index est fermé, la réponse est à la place le 503 décrit dans le tableau ci-dessous.
 
 Réponse d'erreur
-~~~~~~~~~~~~~~~~
+----------------
 
 Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP retournés par ce point de terminaison sont les suivants.
 
@@ -234,7 +234,7 @@ Point de terminaison  ``/api/v2/documents/all``
 Diffuse en continu tous les documents correspondant à la requête au format NDJSON (``application/x-ndjson``).
 Chaque ligne est un objet ``{"data":{...}}`` contenant les champs autorisés par ``QueryFieldConfig#isApiResponseField``. Contrairement à ``GET /search``, le score de recherche ``score`` n'est pas inclus.
 
-En cas d'échec en cours de stream, la ligne finale sera la suivante.
+En cas d'échec en cours de diffusion, la ligne suivante est écrite en dernière ligne et le flux est vidé (flush).
 
 ::
 
@@ -242,11 +242,11 @@ En cas d'échec en cours de stream, la ligne finale sera la suivante.
 
 Le client doit donc vérifier la première clé de la dernière ligne pour distinguer une fin normale (``data``) d'une erreur serveur (``error``).
 
-La requête est construite à partir de ``q``, ``sort``, ``lang``, ``ex_q``, ``fields.*`` et ``as.*``. ``num`` est le nombre de documents lus dans le moteur de recherche à chaque lot, et non une limite pour le flux. Les résultats ne sont pas réduits, et ``collapse_group``, ``start``, ``offset``, ``track_total_hits``, ``facet.*`` et ``geo.*`` sont ignorés.
+La requête est construite à partir de ``q``, ``sort``, ``lang``, ``ex_q``, ``fields.*`` et ``as.*``. ``num`` est le nombre de documents lus dans le moteur de recherche à chaque lot, et non une limite pour le flux. Les résultats ne sont pas regroupés, et ``collapse_group``, ``start``, ``offset``, ``track_total_hits``, ``facet.*`` et ``geo.*`` sont ignorés.
 La recherche par défilement est désactivée par défaut (``api.search.scroll=false``). Tant qu'elle est désactivée, une erreur ``invalid_request`` (400) est retournée. Pour l'activer, définissez ``api.search.scroll=true`` dans ``fess_config.properties`` (voir :doc:`../config/search-scroll`).
 
 Paramètres de requête
-~~~~~~~~~~~~~~~~~~~~~
+---------------------
 
 Les paramètres explicitement définis dans la spécification sont les suivants.
 
@@ -279,7 +279,7 @@ En cas de succès (200), le Content-Type est ``application/x-ndjson``, et les r�
     {"data":{"url":"https://example.org/","title":"Example Org"}}
 
 Réponse d'erreur
-~~~~~~~~~~~~~~~~
+----------------
 
 Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP retournés par ce point de terminaison sont les suivants.
 

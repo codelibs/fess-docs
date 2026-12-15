@@ -301,7 +301,7 @@ Avec ``permission_sync=false``, seuls ``default_permissions`` et le champ « Aut
 .. warning::
 
    Videz le champ « Autorisations » de la configuration du magasin de données. L'interface d'administration le préremplit avec ``{role}guest``,
-   que détiennent tous les utilisateurs, y compris les chercheurs anonymes. S'il est conservé, il est fusionné dans les rôles de chaque document
+   que détiennent tous les utilisateurs, y compris les utilisateurs de recherche anonymes. S'il est conservé, il est fusionné dans les rôles de chaque document
    et tout le contenu de Backlog devient consultable par tous.
    Avec ``permission_sync=true``, le connecteur consigne un avertissement par projet lorsqu'un rôle invité se retrouve parmi ses rôles.
 

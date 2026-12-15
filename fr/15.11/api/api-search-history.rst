@@ -32,7 +32,7 @@ avec les conditions renvoyées.
   sont fusionnées dans la plus récente, et les recherches sans requête sont omises.
 - Au plus ``search.history.size`` (par défaut : ``10``) recherches sont renvoyées.
 - Les journaux de recherche sont écrits par une tâche exécutée chaque minute ; une recherche peut donc
-  mettre environ une minute à apparaître.
+  mettre jusqu'à une minute environ à apparaître.
 - L'historique est lié à l'utilisateur connecté de la session. Les appelants anonymes reçoivent
   ``auth_required`` (401) ; un jeton d'accès ne remplace pas une connexion.
 - Si l'historique de recherche est désactivé, le point de terminaison répond ``invalid_request`` (400).

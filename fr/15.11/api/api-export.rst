@@ -33,9 +33,9 @@ Renvoie les documents correspondant à la recherche sous forme de téléchargeme
   jeton d'accès s'utilise comme avec ``/api/v2/search``.
 - Au plus ``api.search.export.max.size`` (par défaut : ``1000``) documents sont exportés. Les
   paramètres de pagination (``start``, ``num``) ne sont pas utilisés.
-- Les champs exportés sont ceux de ``api.search.export.fields`` (par défaut :
-  ``title,url_link,last_modified,content_length,filetype``) qui peuvent aussi figurer dans les
-  réponses de l'API.
+- Seuls les champs de ``api.search.export.fields`` (par défaut :
+  ``title,url_link,last_modified,content_length,filetype``) qui peuvent figurer dans les
+  réponses de l'API sont exportés.
 - Les requêtes sont limitées à ``api.search.export.rate.limit.per.minute`` (par défaut : ``10`` ;
   ``0`` signifie illimité) par minute, comptées par utilisateur connecté ou, pour un invité, par IP
   cliente. Au-delà, le point de terminaison répond ``429`` avec un en-tête ``Retry-After``.

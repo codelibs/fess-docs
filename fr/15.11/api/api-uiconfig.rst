@@ -5,7 +5,7 @@ API de configuration UI
 Vue d'ensemble
 ==============
 
-L'API de configuration UI retourne la configuration initiale dont a besoin une application monopage (SPA) : thème, indicateurs de fonctionnalités, limite de pagination, et — si CSRF est requis — un nouveau jeton CSRF.
+L'API de configuration UI renvoie la configuration initiale dont a besoin une application monopage (SPA) : thème, indicateurs de fonctionnalités, limite de pagination, et — si CSRF est requis — un nouveau jeton CSRF.
 Ce point de terminaison est appelé de manière anonyme avant la connexion.
 
 Pour l'enveloppe de réponse commune et le modèle d'erreur, voir :doc:`api-overview`.
@@ -21,12 +21,12 @@ Méthode HTTP          GET
 Point de terminaison  ``/api/v2/ui/config``
 ====================  ====================================================
 
-Retourne la configuration initiale dont a besoin la SPA.
+Renvoie la configuration initiale dont a besoin la SPA.
 
 Réponse
 -------
 
-En cas de succès (HTTP 200, UiConfigResponse), une réponse au format d'enveloppe commune est retournée (extrait).
+En cas de succès (HTTP 200, UiConfigResponse), une réponse au format d'enveloppe commune est renvoyée (extrait).
 
 .. code-block:: json
 
@@ -122,16 +122,16 @@ Les détails de chaque élément de ``response`` sont les suivants. Tous les cha
      - La langue d'affichage de l'écran de recherche sous forme d'étiquette BCP 47 (par exemple ``ja`` ou ``pt-BR``). Elle est déterminée à partir du paramètre de requête ``browser_lang`` (mémorisé dans la session une fois indiqué), puis de la session, puis de l'en-tête ``Accept-Language``. Vide si elle ne peut pas être déterminée. À ne pas confondre avec ``locales``, qui liste les langues de recherche. Sans paramètre de requête, sans session et sans en-tête ``Accept-Language``, il s'agit de la locale par défaut du serveur.
    * - ``default_label_values``
      - string[]
-     - Valeurs d'étiquette que l'écran de recherche présélectionne. Pour l'utilisateur courant, elles sont tirées de « Valeur d'étiquette par défaut » dans la page « Général » de l'écran d'administration, y compris les valeurs définies par rôle ou par groupe. Tableau vide lorsque ``label_options`` est vide. ``/api/v2/search`` ne les applique pas.
+     - Valeurs d'étiquette que l'écran de recherche présélectionne. Pour l'utilisateur courant, elles sont tirées de « Valeur d'étiquette par défaut » dans Système > Général de l'écran d'administration, y compris les valeurs définies par rôle ou par groupe. Tableau vide lorsque ``label_options`` est vide. ``/api/v2/search`` ne les applique pas.
    * - ``default_sort``
      - string
-     - Valeur de tri que l'écran de recherche présélectionne. Pour l'utilisateur courant, elle est tirée de « Valeur de tri par défaut » dans la même page. Vide si aucune ne s'applique. ``/api/v2/search`` ne l'applique pas.
+     - Valeur de tri que l'écran de recherche présélectionne. Pour l'utilisateur courant, elle est tirée de « Valeur de tri par défaut » au même endroit. Vide si aucune ne s'applique. ``/api/v2/search`` ne l'applique pas.
    * - ``theme``
      - object
      - Descripteur du thème actif. Voir le tableau ci-dessous.
    * - ``theme_settings``
      - object
-     - Contenu de « Paramètres du thème » dans Système > Général de l'interface d'administration, sous forme d'objet plat de valeurs textuelles par clé ; ``{}`` si rien n'est défini. Voir ``theme_settings`` ci-dessous.
+     - Contenu de « Paramètres du thème » dans Système > Général de l'écran d'administration, sous forme d'objet plat de valeurs textuelles par clé ; ``{}`` si rien n'est défini. Voir ``theme_settings`` ci-dessous.
    * - ``features``
      - object
      - Indicateurs de fonctionnalités. Voir le tableau ci-dessous.
@@ -202,7 +202,7 @@ Les clés issues du manifeste (``display_name`` / ``version`` / ``supported_loca
 theme_settings
 ~~~~~~~~~~~~~~
 
-Renvoie les paramètres saisis par un administrateur dans « Paramètres du thème » de Système > Général de l'interface d'administration (propriété système ``theme.settings``), sous forme d'objet plat de valeurs textuelles par clé. |Fess| ne les interprète pas : le thème actif définit les clés et leur signification. L'objet est vide si rien n'est défini.
+Renvoie les paramètres saisis par un administrateur dans « Paramètres du thème » de Système > Général de l'écran d'administration (propriété système ``theme.settings``), sous forme d'objet plat de valeurs textuelles par clé. |Fess| ne les interprète pas : le thème actif définit les clés et leur signification. L'objet est vide si rien n'est défini.
 
 .. code-block:: json
 
@@ -234,10 +234,10 @@ Tous les champs sont obligatoires.
      - Indique si la fonctionnalité de favoris utilisateur est activée.
    * - ``search_history``
      - boolean
-     - Si l'historique de recherche (``GET /api/v2/search-history``) est disponible (``true`` lorsque ``search.history.enabled`` et le journal de recherche sont activés).
+     - Indique si l'historique de recherche (``GET /api/v2/search-history``) est disponible (``true`` lorsque ``search.history.enabled`` et le journal de recherche sont activés).
    * - ``search_export``
      - boolean
-     - Si l'exportation des résultats de recherche (``GET /api/v2/documents/export``) est activée (``api.search.export``).
+     - Indique si l'exportation des résultats de recherche (``GET /api/v2/documents/export``) est activée (``api.search.export``).
    * - ``similar_documents``
      - boolean
      - Indique si l'API des documents similaires (``GET /api/v2/documents/{docId}/similar``) est activée (``api.search.similar``).
@@ -246,7 +246,7 @@ Tous les champs sont obligatoires.
      - Selon quel critère les résultats de recherche sont réduits (``result.collapsed``) : ``none``, ``minhash`` (contenu similaire) ou ``host``.
    * - ``user_tag``
      - boolean
-     - Si les tags propres à chaque utilisateur sont activés (``user.tag.enabled``) : les points de terminaison des tags (``/api/v2/tags``, ``/api/v2/documents/{docId}/tags``) répondent et les résultats de recherche portent ``tags``.
+     - Indique si les tags propres à chaque utilisateur sont activés (``user.tag.enabled``) : les points de terminaison des tags (``/api/v2/tags``, ``/api/v2/documents/{docId}/tags``) répondent et les résultats de recherche portent ``tags``.
    * - ``popular_word``
      - boolean
      - Indique si la fonctionnalité de mots populaires est activée.
@@ -285,7 +285,7 @@ Tous les champs sont obligatoires.
      - URL résolue du guide d'installation. Chaîne vide si l'URL ne peut pas être résolue.
    * - ``login_link``
      - boolean ou string
-     - Indique si le lien de connexion doit être affiché (« Afficher le lien de connexion » dans la page « Général » de l'écran d'administration). Si le lien est activé et que la connexion passe par le SSO (``sso_enabled`` ci-dessous vaut ``true``), la chaîne ``"sso/"``, une URL relative à l'URL de base de la page, est retournée à la place d'un booléen.
+     - Indique si le lien de connexion doit être affiché (« Afficher le lien de connexion » dans Système > Général de l'écran d'administration). Si le lien est activé et que la connexion passe par le SSO (``sso_enabled`` ci-dessous vaut ``true``), la chaîne ``"sso/"``, une URL relative à l'URL de base de la page, est renvoyée à la place d'un booléen.
    * - ``sso_enabled``
      - boolean
      - ``true`` lorsque ``sso.type`` est défini et que le plugin ``fess-sso-*`` qui le prend en charge est installé.

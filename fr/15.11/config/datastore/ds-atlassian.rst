@@ -188,10 +188,10 @@ Liste des paramètres
      - Numéro de port du proxy HTTP
    * - ``connection_timeout``
      - Non
-     - Délai de connexion HTTP (millisecondes, défaut : ``20000``)
+     - Délai d'attente de connexion HTTP (millisecondes, défaut : ``20000``)
    * - ``read_timeout``
      - Non
-     - Délai de lecture HTTP (millisecondes, défaut : ``60000``)
+     - Délai d'attente de lecture HTTP (millisecondes, défaut : ``60000``)
    * - ``read_interval``
      - Non
      - Intervalle minimal entre les requêtes API (en millisecondes, défaut : ``0``). L'intervalle est partagé par tous les threads ; il est donc conservé même si ``number_of_threads`` est supérieur à ``1``.

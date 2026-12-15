@@ -53,7 +53,7 @@ Le nom de la variable est le préfixe (``FESS_CONFIG_`` ou ``FESS_SYSTEM_``) sui
 - Les variables sont héritées par les processus que |Fess| démarre, tels que le robot d'exploration.
 - Un paramètre pour lequel l'option ``-D`` n'est pas prise en compte ne prend pas non plus en compte la variable d'environnement.
 
-Transmettez un secret tel qu'un mot de passe ou une clé API par une variable d'environnement. Une option ``-D`` fait partie de la ligne de commande que montrent ``ps`` et ``docker top``, et elle est répétée sur la ligne de commande des processus du robot d'exploration, suggest, thumbnail et chunk que |Fess| démarre. Lorsqu'un secret est transmis par une option ``-Dfess.config.*`` ou ``-Dfess.system.*``, |Fess| écrit un avertissement dans ``fess.log`` au démarrage. L'avertissement nomme la clé et la variable, jamais la valeur. Il concerne les clés dont les valeurs sont masquées comme secrets sous Administration > Informations système > Informations de configuration (par exemple ``search_engine.password``, ``app.cipher.key`` et ``rag.llm.*.api.key``), et non une option à valeur vide. Un identifiant client SSO (``*.client.id``) est envoyé dans l'URL de la redirection de connexion et n'est pas un secret ; il ne donne donc pas lieu à un avertissement. Les valeurs des variables ``FESS_CONFIG_*`` et ``FESS_SYSTEM_*`` sont masquées sous Administration > Informations système > Informations de configuration.
+Transmettez un secret tel qu'un mot de passe ou une clé API par une variable d'environnement. Une option ``-D`` fait partie de la ligne de commande que montrent ``ps`` et ``docker top``, et elle est répétée sur la ligne de commande des processus d'exploration, de suggestion, de vignettes et de chunks que |Fess| démarre. Lorsqu'un secret est transmis par une option ``-Dfess.config.*`` ou ``-Dfess.system.*``, |Fess| écrit un avertissement dans ``fess.log`` au démarrage. L'avertissement nomme la clé et la variable, jamais la valeur. Il concerne les clés dont les valeurs sont masquées comme secrets sous Administration > Informations système > Informations de configuration (par exemple ``search_engine.password``, ``app.cipher.key`` et ``rag.llm.*.api.key``), et non une option à valeur vide. Un identifiant client SSO (``*.client.id``) est envoyé dans l'URL de la redirection de connexion et n'est pas un secret ; il ne donne donc pas lieu à un avertissement. Les valeurs des variables ``FESS_CONFIG_*`` et ``FESS_SYSTEM_*`` sont masquées sous Administration > Informations système > Informations de configuration.
 
 L'endroit où définir la variable dépend de la manière dont |Fess| est démarré :
 
@@ -243,7 +243,7 @@ Paramètres de variables d'environnement
 
 ::
 
-    # Les variables d'environnement commençant par FESS_ENV_ peuvent être utilisées dans la configuration d'indexation
+    # Les variables d'environnement commençant par FESS_ENV_ peuvent être utilisées dans la configuration d'exploration
     crawler.data.env.param.key.pattern=^FESS_ENV_.*
 
 Sérialiseur de données
@@ -870,7 +870,7 @@ Le client SMB du robot (``smb://``) lit ses paramètres ``jcifs.*`` uniquement d
 
 **Pour un serveur qui exige le chiffrement SMB3 :**
 
-Avec les réglages par défaut, le client ne propose pas le chiffrement : un partage qui l'exige, parce que tout le serveur exige le chiffrement (par exemple Samba avec ``server smb encrypt = required``) ou parce que le partage lui-même l'exige, ne peut donc pas être exploré : l'exploration échoue avec ``SmbAuthException: Access is denied.`` et rien de ce partage n'est indexé. Ajoutez la ligne suivante à la valeur de ``jvm.crawler.options`` en conservant les autres lignes :
+Avec les réglages par défaut, le client ne propose pas le chiffrement. Un partage qui l'exige, que ce soit parce que tout le serveur exige le chiffrement (par exemple Samba avec ``server smb encrypt = required``) ou parce que le partage lui-même l'exige, ne peut donc pas être exploré : l'exploration échoue avec ``SmbAuthException: Access is denied.`` et rien de ce partage n'est indexé. Ajoutez la ligne suivante à la valeur de ``jvm.crawler.options`` en conservant les autres lignes :
 
 ::
 
@@ -888,7 +888,7 @@ Pour chiffrer chaque connexion SMB dès le début, utilisez plutôt la ligne sui
 
 Une connexion qui ne peut pas être chiffrée échoue alors au lieu de passer en clair : un serveur ou une version du protocole sans chiffrement SMB3, et une session anonyme.
 
-La tâche des miniatures lit les fichiers dans son propre processus, démarré avec ``jvm.thumbnail.options``. Si des miniatures sont générées pour des fichiers d'un tel partage, ajoutez aussi à cette option la ligne ajoutée à ``jvm.crawler.options``.
+La tâche des vignettes lit les fichiers dans son propre processus, démarré avec ``jvm.thumbnail.options``. Si des vignettes sont générées pour des fichiers d'un tel partage, ajoutez aussi à cette option la ligne ajoutée à ``jvm.crawler.options``.
 
 Un fichier téléchargé depuis les résultats de recherche est lu par le processus du serveur |Fess| lui-même. Pour les fichiers d'un partage qui exige le chiffrement, ajoutez aussi l'option choisie, sans ``\n\``, à ``FESS_JAVA_OPTS`` : dans ``bin/fess.in.sh`` (``bin\fess.in.bat`` sous Windows) ou, avec Docker, dans la variable d'environnement ``FESS_JAVA_OPTS`` du conteneur.
 
@@ -906,7 +906,7 @@ Vous pouvez améliorer la vitesse d'exploration en augmentant le nombre d'explor
 
 ::
 
-    # Ajuster le nombre de threads dans la configuration d'indexation de l'interface d'administration
+    # Ajuster le nombre de threads dans la configuration d'exploration de l'interface d'administration
     Nombre de threads : 10
 
 Cependant, faites attention à la charge sur le serveur cible.
@@ -917,7 +917,7 @@ Pour les sites à réponse lente, ajustez les délais d'attente.
 
 ::
 
-    # Ajouter aux « Paramètres de configuration » de la configuration d'indexation
+    # Ajouter aux « Paramètres de configuration » de la configuration d'exploration
     client.connectionTimeout=10000
     client.soTimeout=30000
 
@@ -956,7 +956,7 @@ Modifiez les lignes ``-Xms128m`` et ``-Xmx512m`` de la valeur par défaut comme 
 
 ::
 
-    # Ajouter aux « Paramètres de configuration » de la configuration d'indexation
+    # Ajouter aux « Paramètres de configuration » de la configuration d'exploration
     client.maxContentLength=10485760  # 10 Mo
 
 Consultez :doc:`setup-memory` pour plus de détails.
@@ -1326,7 +1326,7 @@ Exemple de configuration
     client.blockedResourceTypes=image,media,font,ping,beacon,cspreport
 
 .. note::
-   L'agent utilisateur et les en-têtes de requête définis dans la
+   L'« Agent utilisateur » et les en-têtes de requête définis dans la
    configuration d'exploration sont utilisés tels quels. Les paramètres communs
    tels que ``client.proxyHost``, ``client.proxyPort`` et
    ``client.maxContentLength`` s'appliquent également au navigateur.
@@ -1426,8 +1426,8 @@ la page ne relit.
 
     client.blockedResourceTypes=image,media,font,ping,beacon,cspreport
 
-Ne spécifiez que les types qu'une exploration ne lit pas. Récupérer moins de
-ressources qu'une page ne requiert que pour son affichage (telles que les images et les polices) réduit à la fois la durée de
+Ne spécifiez que les types qu'une exploration ne lit pas. Réduire la récupération des
+ressources qui ne servent qu'à l'affichage de la page (telles que les images et les polices) diminue à la fois la durée de
 l'exploration et le volume de données transféré.
 
 .. warning::

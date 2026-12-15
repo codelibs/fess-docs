@@ -256,14 +256,14 @@ Les options suivantes peuvent être configurées dans ``app/WEB-INF/classes/fess
     thumbnail.system.monitor.interval=60
 
 .. note::
-   Les propriétés suivantes sont configurées dans l'interface d'administration sous « Paramètres généraux » ou dans ``system.properties``, et non dans ``fess_config.properties``.
+   Les propriétés suivantes sont configurées dans l'interface d'administration sous « Configuration générale » ou dans ``system.properties``, et non dans ``fess_config.properties``.
 
 ::
 
-    # Délai d'expiration de l'exécution de commande (millisecondes)
+    # Délai d'attente de l'exécution de commande (millisecondes)
     thumbnail.command.timeout=30000
 
-    # Délai de destruction du processus (millisecondes)
+    # Délai d'attente de destruction du processus (millisecondes)
     thumbnail.command.destroy.timeout=5000
 
 Script generate-thumbnail

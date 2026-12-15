@@ -9,9 +9,9 @@ Lors de la création d'un index pour la recherche, il est nécessaire de segment
 |Fess| enregistre la fonctionnalité de décomposition des documents en mots en tant qu'Analyzer.
 L'Analyzer est composé de CharFilter, de Tokenizer et de TokenFilter.
 
-Fondamentalement, les éléments plus petits que l'unité segmentée par l'Analyzer ne seront pas trouvés lors d'une recherche.
+En principe, les éléments plus petits que l'unité segmentée par l'Analyzer ne seront pas trouvés lors d'une recherche.
 Par exemple, considérons la phrase « Habiter à Tokyo ».
-Supposons que cette phrase ait été divisée par l'Analyzer en « Tokyo », « à » et « habiter ».
+Supposons que cette phrase ait été divisée par l'Analyzer en « Habiter », « à » et « Tokyo ».
 Dans ce cas, une recherche du terme « Tokyo » donnera des résultats.
 Cependant, une recherche du terme « Kyo » ne donnera pas de résultats.
 

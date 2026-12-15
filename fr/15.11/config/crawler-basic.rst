@@ -24,7 +24,7 @@ Le robot d'exploration de |Fess| présente les caractéristiques suivantes :
 - **Support multi-protocole** : HTTP/HTTPS, système de fichiers, SMB, FTP, etc.
 - **Exécution planifiée** : Exploration périodique automatique
 - **Exploration incrémentale** : Mise à jour uniquement du contenu modifié
-- **Traitement parallèle** : Exploration simultanée de plusieurs URLs
+- **Traitement parallèle** : Exploration simultanée de plusieurs URL
 - **Conformité aux règles des robots** : Respect du fichier robots.txt
 
 Types de robots d'exploration
@@ -89,7 +89,7 @@ Exploration d'un site intranet d'entreprise
 
     Nom : Portail d'entreprise
     URL : http://intranet.example.com/
-    Intervalle d'indexation : 1 fois par jour
+    Intervalle d'exploration : 1 fois par jour
     Nombre de threads : 10
     Profondeur : vide (illimitée)
     Nombre d'accès maximum : 10000
@@ -101,7 +101,7 @@ Exploration d'un site Web public
 
     Nom : Site produit
     URL : https://www.example.com/products/
-    Intervalle d'indexation : 1 fois par semaine
+    Intervalle d'exploration : 1 fois par semaine
     Nombre de threads : 5
     Profondeur : 5
     Nombre d'accès maximum : 1000
@@ -116,7 +116,7 @@ Système de fichiers local
 
     Nom : Dossier Documents
     URL : file:///home/share/documents/
-    Intervalle d'indexation : 1 fois par jour
+    Intervalle d'exploration : 1 fois par jour
     Nombre de threads : 3
     Profondeur : vide (illimitée)
 
@@ -127,7 +127,7 @@ SMB/CIFS (Partage de fichiers Windows)
 
     Nom : Serveur de fichiers
     URL : smb://fileserver.example.com/share/
-    Intervalle d'indexation : 1 fois par jour
+    Intervalle d'exploration : 1 fois par jour
     Nombre de threads : 5
     Profondeur : vide (illimitée)
 
@@ -154,7 +154,7 @@ Pour accéder à des sites ou des serveurs de fichiers nécessitant une authenti
    .. note::
       Le champ « Schéma » permet de choisir parmi De base / Digest / NTLM / Formulaire.
       Vous devez également sélectionner la configuration d'exploration cible dans le champ « Configuration Web »
-      (ou la configuration de système de fichiers pour l'authentification de fichier).
+      (ou « Configuration de l'exploration de fichiers » pour l'authentification de fichier).
       Les informations d'authentification sont associées à une configuration d'exploration.
 
 4. Cliquez sur « Créer »
@@ -297,7 +297,7 @@ L'exploration s'arrête après 1000 pages. Laisser le champ vide signifie illimi
 Nombre d'explorations parallèles (nombre de threads)
 ----------------------------------------------------
 
-Spécifie le nombre d'URLs à explorer simultanément.
+Spécifie le nombre d'URL à explorer simultanément.
 
 .. list-table:: Nombre de threads recommandé
    :header-rows: 1
@@ -342,7 +342,7 @@ Spécifie la fréquence d'exécution de l'exploration.
 ::
 
     # Spécification horaire
-    Intervalle d'indexation : 3600000  # millisecondes (1 heure)
+    Intervalle d'exploration : 3600000  # millisecondes (1 heure)
 
     # Ou configuré dans le planificateur
     0 2 * * *  # Tous les jours à 2h du matin
@@ -371,12 +371,12 @@ valeur est l'un des noms de composant suivants.
    * - ``weightFirstUrlQueueOrder``
      - Par poids décroissant uniquement, les égalités étant laissées au moteur de recherche
 
-Les poids sont uniformes par défaut, sauf si un ``UrlQueueWeigher`` personnalisé est
-installé ; toutes les entrées sont alors à égalité et ``sequentialUrlQueueOrder`` s'ordonne en
-pratique par ordre de découverte. Le poids en est la clé de tri principale : installer un
+Les poids sont uniformes par défaut : tant qu'aucun ``UrlQueueWeigher`` personnalisé n'est
+installé, toutes les entrées ont le même poids et ``sequentialUrlQueueOrder`` s'ordonne en
+pratique par ordre de découverte. Comme le poids en est la clé de tri principale, installer un
 weigher modifie l'ordre de récupération sans même définir ``config.crawl.order``.
 ``weightFirstUrlQueueOrder`` ne diffère que sur les entrées de poids égal ; choisissez-le pour
-un grand arriéré pondéré où seul le poids doit décider de la suite.
+une file d'attente volumineuse et pondérée où seul le poids doit décider de la suite.
 
 ::
 
@@ -413,13 +413,13 @@ Points à noter :
 
 - Les filtres d'URL (URL incluses/exclues), le mappage de chemins, les expressions régulières des étiquettes et le champ ``url`` reçoivent l'URL convertie en minuscules. Écrivez les motifs en minuscules.
 - Les caractères non ASCII encodés en pourcentage ne sont pas convertis. Les URL ``s3:`` et ``gcs:`` restent inchangées, car les clés d'objet sont sensibles à la casse.
-- Les documents déjà indexés avec des URL en casse mixte ne sont pas convertis. Supprimez-les dans la page de recherche (Informations système > Rechercher) de la console d'administration, puis relancez l'exploration.
+- Les documents déjà indexés avec des URL en casse mixte ne sont pas convertis. Supprimez-les dans la page de recherche (Informations système > Rechercher) de l'interface d'administration, puis relancez l'exploration.
 - L'exploration des magasins de données n'est pas concernée. Pour convertir l'``url`` d'une exploration de magasin de données, utilisez le script de la configuration du magasin de données.
 
 Configuration de la taille des fichiers
 =======================================
 
-Vous pouvez définir la limite supérieure de la taille des fichiers à indexer.
+Vous pouvez définir la limite supérieure de la taille des fichiers à explorer.
 
 Limite supérieure de la taille des fichiers à récupérer
 -------------------------------------------------------
@@ -472,10 +472,10 @@ Vous pouvez définir la limite supérieure de la taille à indexer pour chaque t
 
 ::
 
-                    <postConstruct name="addMaxLength">
-                            <arg>"application/pdf"</arg>
-                            <arg>5242880</arg><!-- 5M -->
-                    </postConstruct>
+    <postConstruct name="addMaxLength">
+            <arg>"application/pdf"</arg>
+            <arg>5242880</arg><!-- 5M -->
+    </postConstruct>
 
 .. warning::
    Lors de l'augmentation de la taille des fichiers traités, augmentez également les paramètres de mémoire du robot d'exploration.
@@ -744,22 +744,22 @@ Vous pouvez modifier le User-Agent du robot d'exploration.
 Pour le robot Web
 -----------------
 
-Le robot Web dispose d'un champ dédié « User Agent » dans l'écran de modification de la configuration
+Le robot Web dispose d'un champ dédié « Agent utilisateur » dans l'écran de modification de la configuration
 d'exploration. Saisissez la valeur souhaitée dans ce champ.
 
 ::
 
-    User Agent : MyCompanyCrawler/1.0
+    Agent utilisateur : MyCompanyCrawler/1.0
 
 .. note::
    Pour les configurations d'exploration Web, spécifier ``client.userAgent`` dans les
-   « Paramètres de configuration » sera écrasé par la valeur du champ dédié « User Agent ».
+   « Paramètres de configuration » sera écrasé par la valeur du champ dédié « Agent utilisateur ».
    Utilisez toujours le champ dédié pour le robot Web.
 
 Pour le robot de fichiers et autres
 -------------------------------------
 
-Pour les robots qui ne disposent pas d'un champ User Agent dédié, ajoutez le paramètre suivant
+Pour les robots qui ne disposent pas d'un champ « Agent utilisateur » dédié, ajoutez le paramètre suivant
 aux « Paramètres de configuration » de la configuration d'exploration :
 
 ::
@@ -872,8 +872,8 @@ L'exploration s'arrête en cours de route
    - Vérifier s'il y a de nombreuses erreurs 404
    - Vérifier les détails des erreurs dans les journaux
 
-Une page spécifique n'est pas indexée
--------------------------------------
+Une page spécifique n'est pas explorée
+--------------------------------------
 
 **Points à vérifier :**
 
@@ -906,7 +906,7 @@ L'exploration est lente
 
    - Augmenter le nombre d'explorations parallèles (mais attention à la charge sur le serveur cible)
 
-2. **Exclure les URLs inutiles**
+2. **Exclure les URL inutiles**
 
    - Ajouter les images et les fichiers CSS aux motifs d'URL exclus
 
@@ -936,11 +936,11 @@ Recommandations pour la configuration d'exploration
 3. **Configuration de la limitation de profondeur**
 
    Définissez une profondeur appropriée en fonction de la structure du site.
-   Laissez le champ Profondeur vide (illimitée) uniquement pour indexer l'ensemble du site.
+   Laissez le champ Profondeur vide (illimitée) uniquement pour explorer l'ensemble du site.
 
 4. **Configuration du nombre maximum d'accès**
 
-   Définissez une limite supérieure pour éviter d'indexer un nombre inattendu de pages.
+   Définissez une limite supérieure pour éviter d'explorer un nombre inattendu de pages.
 
 5. **Ajustement de l'intervalle d'exploration**
 

@@ -141,7 +141,7 @@ Une réponse réussie est une série d'événements nommés au format ``text/eve
    * - ``sources``
      - Les documents à partir desquels le résumé est rédigé (``{ sources: [AiSummarySource] }``). Il est envoyé en premier, avant l'appel au LLM, de sorte qu'un client peut déjà repérer dans la liste de résultats les documents cités.
    * - ``chunk``
-     - Fragment du texte du résumé (``{ content }``). Le texte cite les sources sous la forme ``[1]``, ``[2]``, etc. Un marqueur peut être coupé entre deux fragments ; affichez donc le texte collecté jusque-là.
+     - Fragment du texte du résumé (``{ content }``). Le texte cite les sources sous la forme ``[1]``, ``[2]``, etc. Un marqueur peut être coupé entre deux fragments ; affichez donc l'ensemble du texte collecté jusque-là.
    * - ``done``
      - Événement final : le résumé est complet (``{ cached }``). ``cached`` vaut ``true`` lorsque le résumé a été servi depuis le cache.
    * - ``no_answer``

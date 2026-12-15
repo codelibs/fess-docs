@@ -1,6 +1,6 @@
-==================================
-Configuration de l'OCR
-==================================
+================================================================
+Configuration de l'OCR (reconnaissance de texte dans les images)
+================================================================
 
 Aperçu
 ======
@@ -78,7 +78,7 @@ Définissez les propriétés suivantes dans ``fess_config.properties``.
     # Langue(s) de Tesseract, reliées par + (par défaut : eng)
     crawler.document.ocr.language=jpn+eng
 
-    # Délai d'expiration en secondes pour une exécution de Tesseract (par défaut : 120)
+    # Délai d'attente en secondes pour une exécution de Tesseract (par défaut : 120)
     crawler.document.ocr.timeout=120
 
     # Taille maximale en octets d'un PDF soumis à l'OCR (0 : sans limite, par défaut : 0)
@@ -126,7 +126,7 @@ Par exemple, pour exclure les PDF de plus de 10 Mo::
     crawler.document.ocr.pdf.max.size=10485760
 
 Un PDF qui dépasse cette taille est tout de même indexé et peut être trouvé, par exemple, par son nom de fichier. Le contenu d'un PDF numérisé sans texte reste vide.
-L'extraction du texte des PDF qui contiennent du texte ne change pas. L'OCR ignorée est consignée dans ``fess-crawler.log``.
+L'extraction du texte des PDF qui contiennent du texte ne change pas. L'omission de l'OCR est consignée dans ``fess-crawler.log``.
 
 Un PDF qui dépasse la :doc:`taille maximale des fichiers à indexer <crawler-basic>` (10 Mo par défaut) n'est pas indexé, quelle que soit cette propriété.
 Pour indexer des PDF de plus de 10 Mo, augmentez cette limite dans ``crawler/contentlength.xml``. Par exemple, pour porter la limite des PDF à 50 Mo, ajoutez la définition suivante::
@@ -211,7 +211,7 @@ Une clé que ``TesseractOCRConfig`` ne peut pas définir est ignorée, avec un a
 
 Le fichier n'est pas fusionné avec les paramètres globaux : une propriété que le fichier ne définit pas prend la valeur par défaut de Tika, et non la valeur de ``crawler.document.ocr.*``. La valeur par défaut de ``language`` est ``eng``, celle de ``timeoutMillis`` est ``120000`` et celle de ``preserveInterwordSpacing`` est ``false``.
 Écrivez toujours ``language`` lorsque vous indiquez ce fichier.
-Si vous reconnaissez du japonais, du chinois ou du coréen, écrivez aussi ``preserveInterwordSpacing=true``, que |Fess| définit pour les paramètres globaux. Sans lui, Tesseract insère une espace entre les caractères (par exemple, ``請 求 書``), et une recherche de ``請求書`` ne trouve pas le document.
+Pour reconnaître du japonais, du chinois ou du coréen, écrivez aussi ``preserveInterwordSpacing=true``, que |Fess| définit pour les paramètres globaux. Sans lui, Tesseract insère une espace entre les caractères (par exemple, ``請 求 書``), et une recherche de ``請求書`` ne trouve pas le document.
 
 Indiquer ``config.tika.tesseract.config`` active ou désactive aussi l'OCR pour cette configuration d'exploration :
 
@@ -222,7 +222,7 @@ Remarques d'exploitation
 ========================
 
 - L'OCR sollicite fortement le processeur et ralentit considérablement l'exploration. Envisagez de réduire le nombre de threads du robot d'exploration ou de n'activer l'OCR que pour les configurations d'exploration qui en ont besoin.
-- Pour les nouvelles configurations d'exploration Web, le motif d'URL exclues par défaut exclut les URL d'images (jpg, png, gif, etc.). Pour explorer les images d'un site Web, supprimez-les de « URL exclues pour l'exploration ». L'exploration de fichiers inclut les images.
+- Pour les nouvelles configurations d'exploration Web, le motif d'URL exclues par défaut exclut les URL d'images (jpg, png, gif, etc.). Pour explorer les images d'un site Web, supprimez-les de « URL exclues ». L'exploration de fichiers inclut les images.
 - Les limites de taille du robot d'exploration s'appliquent également. Pour la limite de taille d'indexation par type de fichier (par défaut : 10 Mo), consultez :doc:`crawler-basic`.
 - La précision de l'OCR dépend de la qualité de la numérisation. L'écriture manuscrite n'est en général pas bien reconnue.
 - Tesseract peut ne pas détecter l'orientation d'une page à l'envers contenant peu de texte ; numérisez donc les pages à l'endroit.

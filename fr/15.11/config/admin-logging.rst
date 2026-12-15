@@ -228,7 +228,7 @@ Configuration depuis le planificateur
 
 1. Sélectionnez « Planificateur » dans le menu « Système » de l'interface d'administration.
 2. Ouvrez la tâche d'exploration cible (par exemple, Default Crawler).
-3. Modifiez ``.logLevel("info")`` dans le script au niveau souhaité.
+3. Dans le script, remplacez le niveau de ``.logLevel("info")`` par le niveau souhaité.
 
 ::
 
@@ -249,7 +249,7 @@ Rotation des journaux
 Aperçu
 ------
 
-Les fichiers journaux grossissent avec le temps, une rotation régulière (gestion des générations) est donc nécessaire.
+Les fichiers journaux grossissent avec le temps ; une rotation régulière (gestion des générations) est donc nécessaire.
 
 Rotation automatique avec Log4j2
 --------------------------------
@@ -648,11 +648,11 @@ Impossible de trouver un journal spécifique
 
 1. **Vérifier le niveau de journalisation**
 
-   Si le niveau de journalisation est trop bas, il ne sera pas généré.
+   Si le niveau de journalisation est trop restrictif, les journaux correspondants ne sont pas générés.
 
    ::
 
-       grep "org.codelibs" /usr/share/fess/app/WEB-INF/classes/log4j2.xml
+       grep "org.codelibs.fess" /usr/share/fess/app/WEB-INF/classes/log4j2.xml
 
 2. **Vérifier le chemin du fichier journal**
 

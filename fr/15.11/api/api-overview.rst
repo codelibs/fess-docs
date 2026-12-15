@@ -189,7 +189,7 @@ Lorsqu'un utilisateur local se connecte avec un mot de passe figurant dans ``pas
 
 - ``/auth/password``
 - ``/auth/me``, ``/auth/login``, ``/auth/logout``
-- La connexion par passkey (``/auth/passkey/login/options``, ``/auth/passkey/login/verify``)
+- La connexion par clé d'accès (``/auth/passkey/login/options``, ``/auth/passkey/login/verify``)
 - ``/ui/config``, ``/health``
 
 Le changement du mot de passe avec ``POST /auth/password`` lève la restriction. Un changement réussi invalide la session : reconnectez-vous avec le nouveau mot de passe. Les utilisateurs LDAP et SSO ne sont pas concernés (un utilisateur LDAP qui appelle ``POST /auth/login`` avec un mot de passe de la liste reçoit seulement ``password_change_required`` dans la réponse). Un ``password.invalid.admin.passwords`` vide désactive la vérification.
