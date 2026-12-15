@@ -87,7 +87,7 @@ Das letzte Änderungsdatum des Objekts
 Download
 --------
 
-Durch Klicken auf die Schaltfläche „Download" können Sie das Objekt herunterladen.
+Durch Klicken auf die Schaltfläche „Herunterladen" können Sie das Objekt herunterladen.
 
 
 Löschen

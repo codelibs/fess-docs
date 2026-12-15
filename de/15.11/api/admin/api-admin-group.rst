@@ -301,6 +301,6 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-user` - Benutzerverwaltung API
-- :doc:`api-admin-role` - Rollenverwaltung API
+- :doc:`api-admin-user` - Benutzerverwaltungs-API
+- :doc:`api-admin-role` - Rollenverwaltungs-API
 - :doc:`../../admin/group-guide` - Gruppenverwaltungsanleitung

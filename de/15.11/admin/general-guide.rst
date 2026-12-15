@@ -52,8 +52,8 @@ Miniaturansicht anzeigen
 
 Konfiguriert, ob die Miniaturansicht aktiviert werden soll.
 
-Systemeigenschaften
-:::::::::::::::::::
+Systemeigenschaft
+:::::::::::::::::
 
 Konfiguriert die Systemeigenschaften von |Fess|.
 Geben Sie im Format ``key=value`` an, eine pro Zeile.
@@ -161,8 +161,8 @@ Gleichzeitige Crawler-Konfiguration
 
 Geben Sie die Anzahl der gleichzeitig auszuführenden Crawl-Konfigurationen an.
 
-Benutzer-Agent
-::::::::::::::
+User Agent
+::::::::::
 
 Geben Sie den Benutzer-Agent-Namen an, der vom Crawler verwendet wird.
 
@@ -296,13 +296,13 @@ Geben Sie den memberOf-Attributnamen an, der auf dem LDAP-Server verfügbar ist.
 Für Active Directory ist es memberOf.
 Für andere LDAP-Server kann es isMemberOf sein.
 
-Sicherheitsauthentifizierung
-::::::::::::::::::::::::::::
+Security Authentication
+:::::::::::::::::::::::
 
 Gibt die LDAP-Sicherheitsauthentifizierungsmethode an (z.B. simple).
 
-Initiale Kontextfabrik
-::::::::::::::::::::::
+Initial Context Factory
+:::::::::::::::::::::::
 
 Gibt die LDAP-Klasse der initialen Kontextfabrik an (z.B. com.sun.jndi.ldap.LdapCtxFactory).
 
@@ -316,8 +316,8 @@ Client-ID
 
 Gibt die Client-ID des OpenID Connect-Anbieters an.
 
-Client-Geheimnis
-::::::::::::::::
+Geheimer Clientschlüssel
+::::::::::::::::::::::::
 
 Gibt das Client-Geheimnis des OpenID Connect-Anbieters an.
 
@@ -336,8 +336,8 @@ Weiterleitungs-URL
 
 Gibt die Weiterleitungs-URL für OpenID Connect an.
 
-Geltungsbereich
-:::::::::::::::
+Scope
+:::::
 
 Gibt den Geltungsbereich für OpenID Connect an.
 
@@ -361,8 +361,8 @@ SAML
 
 |image6|
 
-IdP-Entitäts-ID
-:::::::::::::::
+IdP Entity ID
+:::::::::::::
 
 Gibt die Entitäts-ID des IdP (Identity Provider) an.
 
@@ -376,7 +376,7 @@ IdP SLO URL
 
 Gibt die Single Logout-Dienst-URL des IdP an.
 
-IdP X.509-Zertifikat
+IdP-X.509-Zertifikat
 ::::::::::::::::::::
 
 Gibt das öffentliche X.509-Schlüsselzertifikat für die SAML-Assertion-Signaturverifizierung des IdP an.
@@ -387,8 +387,8 @@ SP-Basis-URL
 
 Gibt die Basis-URL des SAML Service Providers an.
 
-SP-Entitäts-ID
-::::::::::::::
+SP Entity ID
+::::::::::::
 
 Gibt die Entitäts-ID des SP (Service Provider) an.
 Wird automatisch konfiguriert, wenn ``SP-Basis-URL`` gesetzt ist.
@@ -405,18 +405,18 @@ SP SLO URL
 Gibt die Single Logout-Dienst-URL des SP an.
 Wird automatisch konfiguriert, wenn ``SP-Basis-URL`` gesetzt ist.
 
-SP NameID-Format
+SP-NameID-Format
 ::::::::::::::::
 
 Gibt das NameID-Format an, das in SAML-Assertions verwendet wird.
 
-Gruppenattributname
-:::::::::::::::::::
+Name des Gruppenattributs
+:::::::::::::::::::::::::
 
 Gibt den Attributnamen zum Abrufen von Gruppen aus der SAML-Antwort an.
 
-Rollenattributname
-::::::::::::::::::
+Name des Rollenattributs
+::::::::::::::::::::::::
 
 Gibt den Attributnamen zum Abrufen von Rollen aus der SAML-Antwort an.
 
@@ -443,56 +443,56 @@ Krb5-Konfiguration
 
 Gibt den Pfad zur Kerberos 5-Konfigurationsdatei an.
 
-Anmeldekonfiguration
-::::::::::::::::::::
+Login-Konfiguration
+:::::::::::::::::::
 
 Gibt den Pfad zur JAAS-Anmeldekonfigurationsdatei (Java Authentication and Authorization Service) an.
 
-Anmelde-Client-Modul
-::::::::::::::::::::
+Login-Client-Modul
+::::::::::::::::::
 
 Gibt den Namen des JAAS-Client-Anmeldemoduls an.
 
-Anmelde-Server-Modul
-::::::::::::::::::::
+Login-Server-Modul
+::::::::::::::::::
 
 Gibt den Namen des JAAS-Server-Anmeldemoduls an.
 
-Vorab-Authentifizierung Benutzername
-::::::::::::::::::::::::::::::::::::
+Pre-Auth-Benutzername
+:::::::::::::::::::::
 
 Gibt den Benutzernamen für die SPNEGO-Vorab-Authentifizierung an.
 Werden Benutzername und Passwort leer gelassen, wird die keytab-basierte Serveranmeldung verwendet.
 
-Vorab-Authentifizierung Passwort
-::::::::::::::::::::::::::::::::
+Pre-Auth-Passwort
+:::::::::::::::::
 
 Gibt das Passwort für die SPNEGO-Vorab-Authentifizierung an.
 
-Basic-Authentifizierung erlauben
+Basic-Authentifizierung zulassen
 ::::::::::::::::::::::::::::::::
 
 Gibt an, ob Basic-Authentifizierung als Fallback erlaubt werden soll.
 
-Unsichere Basic-Authentifizierung erlauben
+Unsichere Basic-Authentifizierung zulassen
 ::::::::::::::::::::::::::::::::::::::::::
 
 Gibt an, ob Basic-Authentifizierung über unsichere (HTTP) Verbindungen erlaubt werden soll.
 Dies ist standardmäßig deaktiviert, damit Anmeldedaten nicht im Klartext übertragen werden (über HTTPS-Verbindungen wird Basic-Authentifizierung weiterhin angeboten).
 
-NTLM-Aufforderung
-::::::::::::::::::
+Prompt NTLM
+:::::::::::
 
 Gibt an, ob die NTLM-Aufforderung aktiviert werden soll.
 
-Localhost erlauben
+Localhost zulassen
 ::::::::::::::::::
 
 Gibt an, ob der Zugriff vom Localhost erlaubt werden soll.
 Dies ist aus Sicherheitsgründen standardmäßig deaktiviert, da bei Aktivierung Anfragen vom selben Host ohne Kerberos-Prüfung als Server-Betriebssystembenutzer authentifiziert werden.
 
-Delegation erlauben
-:::::::::::::::::::
+Delegierung zulassen
+::::::::::::::::::::
 
 Gibt an, ob Kerberos-Delegation erlaubt werden soll.
 
@@ -502,8 +502,8 @@ Zugelassene Realms
 Gibt die Kerberos-Realms an, die zusätzlich zum Server-Realm akzeptiert werden, durch Kommas getrennt.
 Weitere Details finden Sie unter :doc:`../config/sso-spnego`.
 
-Logger-Ebene
-::::::::::::
+Protokollebene
+::::::::::::::
 
 Gibt die Protokollausgabeebene für die SPNEGO-Authentifizierung als numerischen Wert von 0 bis 7 an.
 Wird das Feld leer gelassen oder ein nicht-numerischer Wert angegeben, wird die Protokollebene automatisch ermittelt.
@@ -518,7 +518,7 @@ Mandant (ID oder Domäne)
 
 Gibt die Mandanten-ID oder Domäne für Microsoft Entra ID an.
 
-Autorität
+Authority
 :::::::::
 
 Gibt die Autoritäts-URL für Microsoft Entra ID an.
@@ -528,8 +528,8 @@ Client-ID
 
 Gibt die Anwendungs-(Client-)ID für Microsoft Entra ID an.
 
-Client-Geheimnis
-::::::::::::::::
+Geheimer Clientschlüssel
+::::::::::::::::::::::::
 
 Gibt das Client-Geheimnis für Microsoft Entra ID an.
 
@@ -544,8 +544,8 @@ Antwortmodus
 Gibt an, wie die Autorisierungsantwort zurückgegeben wird: ``query`` oder ``form_post``. Der Standardwert ist ``query``.
 Zu den Bedingungen, unter denen ``form_post`` funktioniert, siehe :doc:`../config/sso-entraid`.
 
-Status-TTL
-::::::::::
+State TTL
+:::::::::
 
 Gibt die Gültigkeitsdauer (TTL) des Authentifizierungsstatus an.
 
@@ -564,13 +564,13 @@ Standardrollen
 
 Gibt die Standardrollen an, die Benutzern bei der Entra ID-Authentifizierung zugewiesen werden.
 
-Domänendienst verwenden
-:::::::::::::::::::::::
+Domänendienste verwenden
+::::::::::::::::::::::::
 
 Gibt an, ob der Entra ID-Domänendienst verwendet werden soll.
 
-Hinweis
--------
+Ankündigung
+-----------
 
 |image9|
 
@@ -592,7 +592,7 @@ Such-Startseite
 
 Beschreiben Sie die Nachricht, die auf dem Such-Startbildschirm angezeigt werden soll.
 
-Erweiterte Suchseite
+Advanced Search Page
 ::::::::::::::::::::
 
 Beschreiben Sie die Nachricht, die auf dem erweiterten Suchbildschirm angezeigt werden soll.
@@ -620,14 +620,14 @@ Google Chat Webhook URLs
 
 Gibt die Webhook-URL für Google Chat-Benachrichtigungen an.
 
-Protokollbenachrichtigung
-:::::::::::::::::::::::::
+Log Notification
+::::::::::::::::
 
 Gibt an, ob die Protokollbenachrichtigungsfunktion aktiviert werden soll, die automatisch ERROR- und WARN-Protokollereignisse erfasst und Benachrichtigungen sendet.
 Weitere Informationen finden Sie unter :doc:`Protokollbenachrichtigungskonfiguration <../config/admin-log-notification>`.
 
-Protokollbenachrichtigungsebene
-:::::::::::::::::::::::::::::::
+Log Notification Level
+::::::::::::::::::::::
 
 Gibt die Protokollebene für Protokollbenachrichtigungen an.
 Protokollereignisse auf der ausgewählten Ebene und darüber werden benachrichtigt.
@@ -650,9 +650,9 @@ Typ
 :::
 
 Geben Sie den Speichertyp an.
-Bei Auswahl von „Automatisch" wird der Speichertyp automatisch anhand des Endpunkts bestimmt.
+Bei Auswahl von „Auto" wird der Speichertyp automatisch anhand des Endpunkts bestimmt.
 
-- **Automatisch**: Automatische Erkennung vom Endpunkt
+- **Auto**: Automatische Erkennung vom Endpunkt
 - **S3**: Amazon S3 (erfordert das Plugin ``fess-storage-s3``)
 - **GCS**: Google Cloud Storage (erfordert das Plugin ``fess-storage-gcs``)
 

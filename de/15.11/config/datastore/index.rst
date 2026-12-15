@@ -1,6 +1,6 @@
-===================================
-Datenspeicher-Konnektoren Leitfaden
-===================================
+==========================================
+Leitfaden zu den Datenspeicher-Konnektoren
+==========================================
 
 Die Datenspeicher-Konnektoren von |Fess| ermöglichen es, Inhalte aus verschiedenen Datenquellen abzurufen und durchsuchbar zu machen.
 

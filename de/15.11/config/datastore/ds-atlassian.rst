@@ -25,7 +25,7 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie über "System" -> "Plugins" in der Administrationsoberfläche:
+Installieren Sie über "System" -> "Plugin" in der Administrationsoberfläche:
 
 1. Laden Sie ``fess-ds-atlassian-X.X.X.jar`` von Maven Central herunter
 2. Laden Sie es hoch und installieren Sie es über die Plugin-Verwaltung

@@ -7,7 +7,7 @@ Datei-Crawl (Dateiserver-Suche)
 
 Datei-Crawl ist eine Funktion, mit der Dokumente von internen Dateiservern, freigegebenen Windows-Ordnern oder Cloud-Speichern in den Index von |Fess| aufgenommen werden, sodass sie per Volltextsuche (Dateiserver-Suche) auffindbar sind. Zahlreiche Dateiformate wie Word, Excel, PowerPoint und PDF werden unterstützt.
 
-Welche Pfade gecrawlt werden, richtet sich nach dem im „Pfad" angegebenen Protokoll:
+Welche Pfade gecrawlt werden, richtet sich nach dem unter „Pfade" angegebenen Protokoll:
 
 - ``file:/`` … lokales oder eingehängtes Dateisystem
 - ``smb://`` … Windows-Dateiserver/freigegebene Ordner (SMB/CIFS)
@@ -56,26 +56,26 @@ Registerkarte „Ein- und Ausschlüsse"
 
 |image2|
 
-Zu crawlender Pfad
-::::::::::::::::::
+Eingeschlossene Pfade
+:::::::::::::::::::::
 
 Pfade, die mit dem regulären Ausdruck (Java-Format) übereinstimmen, der in diesem Element angegeben ist, werden vom |Fess| Crawler gecrawlt.
 
 .. note::
-   Das Muster wird auf den gesamten Pfad jedes vom Crawler besuchten Pfads angewendet, einschließlich des Startpfads und der Unterverzeichnisse. Geben Sie nur Dateiendungen wie ``.*\.(md|rst|adoc)$`` an, passen der Startpfad und die Unterverzeichnisse nicht zum Muster, der Crawler erreicht die Dateien nicht und es wird nichts gecrawlt. Um die Dokumente nach Dateiendung einzugrenzen, geben Sie dasselbe Muster stattdessen unter „Zu durchsuchender Pfad" an (die Verzeichnisse werden weiterhin durchlaufen, und nur die passenden Dateien werden durchsucht). Verwenden Sie „Zu crawlender Pfad" nur mit Mustern, die auch zum Startpfad und zu den Unterverzeichnissen passen.
+   Das Muster wird auf den gesamten Pfad jedes vom Crawler besuchten Pfads angewendet, einschließlich des Startpfads und der Unterverzeichnisse. Geben Sie nur Dateiendungen wie ``.*\.(md|rst|adoc)$`` an, passen der Startpfad und die Unterverzeichnisse nicht zum Muster, der Crawler erreicht die Dateien nicht und es wird nichts gecrawlt. Um die Dokumente nach Dateiendung einzugrenzen, geben Sie dasselbe Muster stattdessen unter „Eingeschlossene Dokumentenpfade" an (die Verzeichnisse werden weiterhin durchlaufen, und nur die passenden Dateien werden durchsucht). Verwenden Sie „Eingeschlossene Pfade" nur mit Mustern, die auch zum Startpfad und zu den Unterverzeichnissen passen.
 
-Vom Crawlen ausgeschlossener Pfad
-::::::::::::::::::::::::::::::::::
+Ausgeschlossene Pfade
+:::::::::::::::::::::
 
 Pfade, die mit dem regulären Ausdruck (Java-Format) übereinstimmen, der in diesem Element angegeben ist, werden vom |Fess| Crawler nicht gecrawlt.
 
-Zu durchsuchender Pfad
-:::::::::::::::::::::::
+Eingeschlossene Dokumentenpfade
+:::::::::::::::::::::::::::::::
 
 Pfade, die mit dem regulären Ausdruck (Java-Format) übereinstimmen, der in diesem Element angegeben ist, werden in die Suche einbezogen.
 
-Von der Suche ausgeschlossener Pfad
-::::::::::::::::::::::::::::::::::::
+Ausgeschlossene Dokumentenpfade
+:::::::::::::::::::::::::::::::
 
 Pfade, die mit dem regulären Ausdruck (Java-Format) übereinstimmen, der in diesem Element angegeben ist, werden von der Suche ausgeschlossen.
 
@@ -103,13 +103,13 @@ Tiefe
 
 Geben Sie die Tiefe der zu crawlenden Dateisystemstruktur an.
 
-Maximale Zugriffszahl
-:::::::::::::::::::::
+Maximale Zugriffsanzahl
+:::::::::::::::::::::::
 
 Geben Sie die Anzahl der zu indizierenden Pfade an.
 
-Thread-Anzahl
-:::::::::::::
+Anzahl der Threads
+::::::::::::::::::
 
 Geben Sie die Anzahl der für diese Konfiguration zu verwendenden Threads an.
 

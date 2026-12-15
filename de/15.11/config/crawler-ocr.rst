@@ -196,7 +196,7 @@ Zuverlässig angewendet werden nur einfache Schlüssel wie ``language`` und ``ti
 
 ``timeoutMillis`` ist in Millisekunden angegeben (die globale Einstellung ``crawler.document.ocr.timeout`` ist in Sekunden angegeben).
 Den Schlüssel ``timeoutSeconds`` von Tika 3 wandelt |Fess| in ``timeoutMillis`` um (Wert mal 1000) und schreibt eine Warnung in ``fess-crawler.log``.
-Ein Schlüssel, den ``TesseractOCRConfig`` nicht setzen kann, wird ignoriert; |Fess| schreibt dafür eine Warnung in dieselbe Logdatei.
+Ein Schlüssel, den ``TesseractOCRConfig`` nicht setzen kann, wird ignoriert; |Fess| schreibt dafür eine Warnung in dieselbe Protokolldatei.
 ``tesseractPath``, ``tessdataPath`` und ``imageMagickPath`` haben in dieser Datei keine Wirkung.
 
 Die Datei wird nicht mit den globalen Einstellungen zusammengeführt: Eine Eigenschaft, die in der Datei nicht gesetzt ist, hat den Standardwert von Tika und nicht den Wert von ``crawler.document.ocr.*``. Der Standardwert von ``language`` ist ``eng``, der von ``timeoutMillis`` ist ``120000`` und der von ``preserveInterwordSpacing`` ist ``false``.
@@ -212,7 +212,7 @@ Betriebshinweise
 ================
 
 - OCR ist rechenintensiv und verlangsamt das Crawlen erheblich. Erwägen Sie, die Anzahl der Crawler-Threads zu verringern oder OCR nur für die Crawl-Konfigurationen zu aktivieren, die sie benötigen.
-- Bei neuen Web-Crawl-Konfigurationen schließt das standardmäßige Ausschlussmuster Bild-URLs (jpg, png, gif usw.) aus. Um Bilder auf einer Website zu crawlen, entfernen Sie diese aus „Vom Crawlen ausgeschlossene URL“. Beim Dateisystem-Crawl werden Bilder berücksichtigt.
+- Bei neuen Web-Crawl-Konfigurationen schließt das standardmäßige Ausschlussmuster Bild-URLs (jpg, png, gif usw.) aus. Um Bilder auf einer Website zu crawlen, entfernen Sie diese aus „Ausgeschlossene URLs“. Beim Dateisystem-Crawl werden Bilder berücksichtigt.
 - Auch die Größenbeschränkungen des Crawlers gelten. Die Größenbeschränkung für die Indexierung je Dateityp (Standard: 10 MB) finden Sie unter :doc:`crawler-basic`.
 - Die OCR-Genauigkeit hängt von der Qualität des Scans ab. Handschrift wird im Allgemeinen nicht gut erkannt.
 - Tesseract erkennt die Ausrichtung einer auf dem Kopf stehenden Seite mit wenig Text unter Umständen nicht; scannen Sie Seiten daher aufrecht.

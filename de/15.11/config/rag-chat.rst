@@ -55,7 +55,7 @@ Konfiguration in ``app/WEB-INF/classes/fess_config.properties``.
 
 ::
 
-    # AI-Suchmodus-Funktion aktivieren
+    # KI-Suchmodus-Funktion aktivieren
     rag.chat.enabled=true
 
 Anbieterauswahl (system.properties / Administrationsoberfläche)
@@ -178,7 +178,7 @@ Liste der Kerneinstellungen, die in ``fess_config.properties`` konfiguriert werd
      - Aus Dokumenten abzurufende Felder
      - ``title,url,content,doc_id,content_title,content_description``
    * - ``rag.chat.message.max.length``
-     - Maximale Zeichenzahl von Benutzernachrichten. Dieser Wert wird als System Property gelesen. Legen Sie ihn über System Properties oder ``-Dfess.system.rag.chat.message.max.length`` fest.
+     - Maximale Zeichenzahl von Benutzernachrichten. Dieser Wert wird als Systemeigenschaft gelesen. Legen Sie ihn über die Systemeigenschaften oder ``-Dfess.system.rag.chat.message.max.length`` fest.
      - ``4000``
    * - ``rag.chat.highlight.fragment.size``
      - Fragmentgröße für Such-Hervorhebungen
@@ -332,7 +332,7 @@ Die Anzahl gleichzeitiger LLM-Anfragen wird pro Anbieter in ``fess_config.proper
     rag.llm.openai.max.concurrent.requests=5
     rag.llm.gemini.max.concurrent.requests=5
 
-    # Timeout für das Warten auf einen Gleichzeitigkeits-Permit (Millisekunden, Standard: 30000)
+    # Timeout für das Warten auf ein Gleichzeitigkeits-Permit (Millisekunden, Standard: 30000)
     rag.llm.ollama.concurrency.wait.timeout=30000
 
 Überlegungen zur Gleichzeitigkeitssteuerung
@@ -341,7 +341,7 @@ Die Anzahl gleichzeitiger LLM-Anfragen wird pro Anbieter in ``fess_config.proper
 - Berücksichtigen Sie auch die Ratenbegrenzung des LLM-Anbieters
 - In Hochlastumgebungen wird ein niedrigerer Wert empfohlen
 - Bei Erreichen der maximalen gleichzeitigen Anfragen werden weitere Anfragen in die Warteschlange gestellt und der Reihe nach verarbeitet
-- Wenn das Warten auf einen Permit die ``concurrency.wait.timeout``-Grenze überschreitet, schlägt die Anfrage mit einem Timeout-Fehler fehl
+- Wenn das Warten auf ein Permit die ``concurrency.wait.timeout``-Grenze überschreitet, schlägt die Anfrage mit einem Timeout-Fehler fehl
 
 Gesprächsverlaufsmodus
 ======================
@@ -527,7 +527,7 @@ SSE-Ereignisse:
    * - ``retry``
      - Wird gesendet, wenn eine LLM-Anfrage wiederholt wird (``{ phase, operation, attempt, max_attempts, sleep_ms, cause? }``)
    * - ``waiting``
-     - Fortschritt bei lang andauernden Phasen wie dem Warten auf einen Gleichzeitigkeits-Permit (``{ phase, reason, elapsed_ms, timeout_ms }``)
+     - Fortschritt bei lang andauernden Phasen wie dem Warten auf ein Gleichzeitigkeits-Permit (``{ phase, reason, elapsed_ms, timeout_ms }``)
    * - ``fallback``
      - Wird gesendet, wenn die Abfrage neu generiert wurde, z. B. bei fehlenden oder nicht relevanten Ergebnissen (``{ phase, reason, original_query?, new_query? }``, Grund: ``no_results`` oder ``no_relevant_results``)
    * - ``warning``
@@ -661,10 +661,10 @@ Hinweise
 Fehlerbehebung
 ==============
 
-KI-Modus-Schaltfläche erscheint nicht im Suchbildschirm
--------------------------------------------------------
+Schaltfläche „KI-Suche“ erscheint nicht im Suchbildschirm
+---------------------------------------------------------
 
-**Symptom**: Die KI-Modus-Schaltfläche wird nicht im Header der Suchergebnisse angezeigt
+**Symptom**: Die Schaltfläche „KI-Suche“ wird nicht im Header der Suchergebnisse angezeigt
 und der Aufruf von ``/chat`` leitet zur Startseite zurück.
 
 **Checkliste**: Überprüfen Sie die folgenden Punkte der Reihe nach.
@@ -678,7 +678,7 @@ und der Aufruf von ``/chat`` leitet zur Startseite zurück.
 
    - Docker: ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` (oder ``fess-llm-openai`` / ``fess-llm-ollama`` / ``fess-llm-bedrock``) gesetzt?
    - Paketinstallation: JAR liegt in ``app/WEB-INF/plugin/``?
-   - Startup-Log enthält ``Installing fess-llm-XXX-15.11.0.jar``?
+   - Startprotokoll enthält ``Installing fess-llm-XXX-15.11.0.jar``?
 
 3. Stimmt ``rag.llm.name`` mit dem installierten Plugin überein?
 
@@ -686,7 +686,7 @@ und der Aufruf von ``/chat`` leitet zur Startseite zurück.
    - Methode (a): ``rag.llm.name`` unter Administration > System > Allgemein (RAG-Sektion) bearbeiten und speichern
    - Methode (b): ``-Dfess.system.rag.llm.name=gemini`` in ``FESS_JAVA_OPTS`` beim Start. Wirkt nur als initialer Default, bevor ein Wert in OpenSearch persistiert wurde
 
-4. Erscheint im Startup-Log wiederholt ein WARN wie ``[LLM] LlmClient not found. componentName=ollamaLlmClient``?
+4. Erscheint im Startprotokoll wiederholt ein WARN wie ``[LLM] LlmClient not found. componentName=ollamaLlmClient``?
 
    - Typisches Symptom, wenn ``rag.llm.name`` weiterhin ``ollama`` ist, das Ollama-Plugin aber nicht installiert ist
    - Das Setzen von ``rag.llm.name`` auf den tatsächlich verwendeten Anbieter behebt es
@@ -694,7 +694,7 @@ und der Aufruf von ``/chat`` leitet zur Startseite zurück.
 
 5. Ist der anbieterspezifische API-Key konfiguriert?
 
-   - Wenn ``rag.llm.gemini.api.key`` / ``rag.llm.openai.api.key`` leer ist, liefert ``checkAvailabilityNow`` ``false`` und der KI-Modus ist deaktiviert
+   - Wenn ``rag.llm.gemini.api.key`` / ``rag.llm.openai.api.key`` leer ist, liefert ``checkAvailabilityNow`` ``false`` und der KI-Suchmodus ist deaktiviert
    - Mit DEBUG auf ``org.codelibs.fess.llm.gemini`` in ``log4j2.xml`` erscheinen Meldungen wie ``[LLM:GEMINI] Gemini is not available. apiKey is blank``
    - Bei ``bedrock`` muss entweder ``rag.llm.bedrock.api.key`` gesetzt sein, oder es müssen AWS-Zugangsdaten verfügbar sein; mit DEBUG auf ``org.codelibs.fess.llm.bedrock`` sehen Sie, warum die Zugangsdaten nicht aufgelöst werden konnten
 
@@ -750,7 +750,7 @@ Sitzung wird nicht beibehalten
 Debug-Einstellungen
 -------------------
 
-Zur Untersuchung von Problemen können Sie den Log-Level anpassen, um detaillierte Logs auszugeben.
+Zur Untersuchung von Problemen können Sie die Protokollebene anpassen, um detaillierte Protokolle auszugeben.
 
 ``app/WEB-INF/classes/log4j2.xml``:
 
@@ -760,8 +760,8 @@ Zur Untersuchung von Problemen können Sie den Log-Level anpassen, um detaillier
     <Logger name="org.codelibs.fess.api.v2.handlers" level="DEBUG"/>
     <Logger name="org.codelibs.fess.chat" level="DEBUG"/>
 
-Die Log-Meldungen verwenden das Präfix ``[RAG]``, mit Unterpräfixen wie ``[RAG:INTENT]``, ``[RAG:EVAL]`` und ``[RAG:ANSWER]`` für jede Phase.
-Auf INFO-Ebene werden Chat-Abschluss-Logs (Dauer, Quellenanzahl) ausgegeben. Auf DEBUG-Ebene werden Tokenverbrauch, Gleichzeitigkeitssteuerung und Verlaufspaketierungsdetails ausgegeben.
+Die Protokollmeldungen verwenden das Präfix ``[RAG]``, mit Unterpräfixen wie ``[RAG:INTENT]``, ``[RAG:EVAL]`` und ``[RAG:ANSWER]`` für jede Phase.
+Auf INFO-Ebene werden Protokolle zum Chat-Abschluss (Dauer, Quellenanzahl) ausgegeben. Auf DEBUG-Ebene werden Tokenverbrauch, Gleichzeitigkeitssteuerung und Verlaufspaketierungsdetails ausgegeben.
 
 Suchprotokoll und Zugriffstyp
 ------------------------------

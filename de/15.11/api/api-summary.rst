@@ -287,7 +287,7 @@ Nur ein Theme, das die Zusammenfassung unterstützt, zeigt sie an. Das mitgelief
 Referenzinformationen
 =====================
 
-- :doc:`../config/rag-chat` - Konfiguration des KI-Modus und der KI-Zusammenfassung
+- :doc:`../config/rag-chat` - Konfiguration des KI-Suchmodus und der KI-Zusammenfassung
 - :doc:`../config/llm-overview` - Überblick über die LLM-Integration
 - :doc:`api-chat` - Chat-API-Referenz
 - :doc:`api-uiconfig` - UI-Konfigurations-API

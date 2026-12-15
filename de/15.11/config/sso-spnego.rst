@@ -21,13 +21,13 @@ Wie die Windows-integrierte Authentifizierung funktioniert
 
 Bei der Windows-integrierten Authentifizierung verwendet |Fess| das SPNEGO-Protokoll (Simple and Protected GSSAPI Negotiation Mechanism) für die Kerberos-Authentifizierung.
 
-1. Benutzer meldet sich an der Windows-Domäne an
-2. Benutzer greift auf |Fess| zu
-3. |Fess| sendet eine SPNEGO-Herausforderung
-4. Browser erhält ein Kerberos-Ticket und sendet es an den Server
+1. Der Benutzer meldet sich an der Windows-Domäne an
+2. Der Benutzer greift auf |Fess| zu
+3. |Fess| sendet eine SPNEGO-Challenge
+4. Der Browser erhält ein Kerberos-Ticket und sendet es an den Server
 5. |Fess| validiert das Ticket und ruft den Benutzernamen ab
 6. Gruppeninformationen des Benutzers werden über LDAP abgerufen
-7. Benutzer ist angemeldet und Gruppeninformationen werden auf die rollenbasierte Suche angewendet
+7. Der Benutzer ist angemeldet und Gruppeninformationen werden auf die rollenbasierte Suche angewendet
 
 Informationen zur Integration mit der rollenbasierten Suche finden Sie unter :doc:`security-role`.
 
@@ -225,7 +225,7 @@ Die folgenden Einstellungen können bei Bedarf hinzugefügt werden.
      - Zusätzlich zur Server-Realm akzeptierte Kerberos-Realms (kommagetrennt)
      - (Keine)
    * - ``spnego.logger.level``
-     - Interner Protokollierungsgrad der SPNEGO-Bibliothek (``1`` =FINEST, ``2`` =FINER, ``3`` =FINE, ``4`` =CONFIG, ``6`` =WARNING, ``7`` =SEVERE; alle anderen Werte einschließlich ``0`` und ``5`` werden als INFO behandelt)
+     - Interne Protokollebene der SPNEGO-Bibliothek (``1`` =FINEST, ``2`` =FINER, ``3`` =FINE, ``4`` =CONFIG, ``6`` =WARNING, ``7`` =SEVERE; alle anderen Werte einschließlich ``0`` und ``5`` werden als INFO behandelt)
      - (Automatisch)
 
 .. warning::
@@ -275,8 +275,8 @@ Die folgenden Einstellungen können bei Bedarf hinzugefügt werden.
    Wird diese Bedingung nicht erfüllt, tritt bei der SPNEGO-Initialisierung ein Fehler auf.
 
 .. note::
-   ``spnego.logger.level`` steuert den Protokollierungsgrad des internen Loggers der SPNEGO-Bibliothek (``java.util.logging``-Logger mit dem Namen ``Spnego``).
-   Wenn nicht gesetzt, wird er automatisch entsprechend dem Protokollierungsgrad von |Fess| bestimmt.
+   ``spnego.logger.level`` steuert die Protokollebene des internen Loggers der SPNEGO-Bibliothek (``java.util.logging``-Logger mit dem Namen ``Spnego``).
+   Wenn nicht gesetzt, wird sie automatisch entsprechend der Protokollebene von |Fess| bestimmt.
 
 .. note::
    Ein ``spnego.*``-Schlüssel, den ``system.properties`` nicht enthält, wird auch aus der Option ``-Dfess.system.<key>``
@@ -346,7 +346,7 @@ Konfigurieren Sie LDAP-Einstellungen im |Fess|-Administrationsbereich unter "Sys
    Um verschachtelte AD-Gruppen abzubilden, setzen Sie unter „System“ → „Allgemein“ in der
    Administrationsoberfläche den Gruppenfilter (``ldap.group.filter``) auf
    ``(member:1.2.840.113556.1.4.1941:=%s)``. Die Auflösung läuft nach der Anmeldung asynchron,
-   daher enthält der Anmeldeeintrag im Audit-Log nur die zuvor aufgelösten Gruppen.
+   daher enthält der Anmeldeeintrag im Audit-Protokoll nur die zuvor aufgelösten Gruppen.
 
 Browser-Einstellungen
 =====================
@@ -383,7 +383,7 @@ Konfigurationsbeispiele
 Minimale Konfiguration (zum Testen)
 ------------------------------------
 
-Das Folgende ist ein minimales Konfigurationsbeispiel für eine Testumgebung.
+Nachfolgend finden Sie ein minimales Konfigurationsbeispiel für eine Testumgebung.
 
 ``app/WEB-INF/conf/system.properties``:
 
@@ -433,7 +433,7 @@ Das Folgende ist ein minimales Konfigurationsbeispiel für eine Testumgebung.
 Empfohlene Konfiguration (für Produktion)
 ------------------------------------------
 
-Das Folgende ist ein empfohlenes Konfigurationsbeispiel für Produktionsumgebungen.
+Nachfolgend finden Sie ein empfohlenes Konfigurationsbeispiel für Produktionsumgebungen.
 
 ``app/WEB-INF/conf/system.properties``:
 

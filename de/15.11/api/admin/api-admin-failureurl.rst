@@ -74,17 +74,17 @@ Parameter
    * - ``error_count_min``
      - Integer
      - Nein
-     - Untergrenze für die Fehleranzahl (größer als oder gleich dem angegebenen Wert)
+     - Untergrenze für die Fehleranzahl (größer oder gleich dem angegebenen Wert)
    * - ``error_count_max``
      - Integer
      - Nein
-     - Obergrenze für die Fehleranzahl (kleiner als oder gleich dem angegebenen Wert)
+     - Obergrenze für die Fehleranzahl (kleiner oder gleich dem angegebenen Wert)
    * - ``error_name``
      - String
      - Nein
      - Fehlername-Filter (Wildcard-Abgleich mit dem gespeicherten vollständig qualifizierten Klassennamen; ``*`` ``?`` werden unterstützt)
 
-Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte in der URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
+Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
 
 Response
 --------
@@ -339,6 +339,6 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-crawlinginfo` - Crawl-Informationen API
-- :doc:`api-admin-joblog` - Job-Protokoll API
-- :doc:`../../admin/failureurl-guide` - Fehlgeschlagene URLs Verwaltungsanleitung
+- :doc:`api-admin-crawlinginfo` - Crawl-Informationen-API
+- :doc:`api-admin-joblog` - Job-Protokoll-API
+- :doc:`../../admin/failureurl-guide` - Verwaltungsanleitung für fehlgeschlagene URLs

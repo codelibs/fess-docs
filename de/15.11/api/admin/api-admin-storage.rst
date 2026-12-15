@@ -22,14 +22,14 @@ Basis-URL
 Authentifizierung
 =================
 
-Alle Endpunkte der Admin API einschließlich der Storage API erfordern eine Authentifizierung mit einem Access Token.
-Geben Sie den Access Token im ``Authorization``-Header des Requests an.
+Alle Endpunkte der Admin API einschließlich der Storage API erfordern eine Authentifizierung mit einem Zugriffstoken.
+Geben Sie das Zugriffstoken im ``Authorization``-Header des Requests an.
 
 ::
 
     Authorization: Bearer <Access Token>
 
-Einzelheiten zur Beschaffung des Access Tokens und zu den erforderlichen Berechtigungen (standardmäßig die Rolle ``admin-api``) finden Sie unter
+Einzelheiten zur Beschaffung des Zugriffstokens und zu den erforderlichen Berechtigungen (standardmäßig die Rolle ``admin-api``) finden Sie unter
 :doc:`api-admin-overview`.
 
 Endpunktliste

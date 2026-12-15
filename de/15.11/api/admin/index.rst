@@ -66,6 +66,7 @@ Admin API Referenz
    api-admin-systeminfo
    api-admin-stats
    api-admin-log
+   api-admin-searchlist
    api-admin-storage
    api-admin-plugin
 
@@ -74,9 +75,3 @@ Admin API Referenz
    :caption: Wörterbuch
 
    api-admin-dict
-
-.. toctree::
-   :maxdepth: 2
-   :caption: Protokolle
-
-   api-admin-searchlist

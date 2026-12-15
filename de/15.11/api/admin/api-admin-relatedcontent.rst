@@ -348,5 +348,5 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-relatedquery` - Verwandte Abfragen API
-- :doc:`../../admin/relatedcontent-guide` - Verwandte Inhalte Verwaltungsanleitung
+- :doc:`api-admin-relatedquery` - API für verwandte Abfragen
+- :doc:`../../admin/relatedcontent-guide` - Verwaltungsanleitung für verwandte Inhalte

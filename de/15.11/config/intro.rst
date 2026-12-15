@@ -16,7 +16,7 @@ Grundlegende Kenntnisse im Umgang mit Computern sind erforderlich.
 Voraussetzungen
 ===============
 
-Für die Installation und den Betrieb von |Fess| sind folgende Komponenten erforderlich:
+Für die Installation und den Betrieb von |Fess| 15.11 sind folgende Komponenten erforderlich:
 
 - Java 21 oder höher
 - OpenSearch 3.x

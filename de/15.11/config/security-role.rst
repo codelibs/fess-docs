@@ -24,7 +24,7 @@ Bei Reverse-Proxy-basierten Single-Sign-On-Systemen können Rolleninformationen 
 
 .. note::
     Der Abruf von Rolleninformationen aus Request-Parametern, Request-Headern und Cookies ist standardmäßig deaktiviert.
-    Wenn Sie diese verwenden möchten, müssen Sie im ``roleQueryHelper``-Komponenten in ``app/WEB-INF/classes/fess.xml`` den zu referenzierenden Schlüsselnamen (``parameterKey``, ``headerKey``, ``cookieKey``), die Verschlüsselung der Werte (``encryptedParameterValue`` usw.) sowie die Trennzeichen (``valueSeparator``, ``roleSeparator``) konfigurieren.
+    Wenn Sie diese verwenden möchten, müssen Sie in der Komponente ``roleQueryHelper`` in ``app/WEB-INF/classes/fess.xml`` den zu referenzierenden Schlüsselnamen (``parameterKey``, ``headerKey``, ``cookieKey``), die Verschlüsselung der Werte (``encryptedParameterValue`` usw.) sowie die Trennzeichen (``valueSeparator``, ``roleSeparator``) konfigurieren.
     Standardmäßig ist nur die rollenbasierte Suche unter Verwendung der |Fess|-Authentifizierungsinformationen aktiviert.
 
 Konfiguration rollenbasierter Suche

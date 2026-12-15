@@ -20,7 +20,7 @@ Mehrere Regeln werden in aufsteigender Reihenfolge von ``sort_order`` ausgewerte
 
 .. note::
 
-   In der Administrationsoberfläche wird ``url_expr`` als „Bedingung", ``boost_expr`` als „Boost-Wert-Ausdruck" und
+   In der Administrationsoberfläche wird ``url_expr`` als „Bedingung", ``boost_expr`` als „Boost-Ausdruck" und
    ``script_type`` als „Skripttyp" angezeigt. ``script_type`` erscheint nur in den Request-Bodies und Responses
    von Erstellung/Aktualisierung/Abruf (Liste und Einzelabruf), nicht bei den Filterparametern der Listenabfrage
    (``url_expr``, ``boost_expr``).
@@ -36,8 +36,8 @@ Basis-URL
 Authentifizierung
 =================
 
-Für die Nutzung dieser API ist ein Access Token mit der Berechtigung ``Radmin-api`` erforderlich.
-Informationen zum Erhalt und zur Angabe des Access Tokens finden Sie unter :doc:`api-admin-overview`.
+Für die Nutzung dieser API ist ein Zugriffstoken mit der Berechtigung ``Radmin-api`` erforderlich.
+Informationen zum Erhalt und zur Angabe des Zugriffstokens finden Sie unter :doc:`api-admin-overview`.
 
 Endpunktliste
 =============
@@ -101,7 +101,7 @@ Parameter
    * - ``boost_expr``
      - String
      - Nein
-     - Filterung nach Boost-Wert-Ausdruck (Teilübereinstimmung)
+     - Filterung nach Boost-Ausdruck (Teilübereinstimmung)
 
 Response
 --------
@@ -197,7 +197,7 @@ Feldbeschreibungen
      - Bedingungsausdruck. Ein Skript-Ausdruck, der bestimmt, ob ein Dokument geboostet werden soll; muss einen ``Boolean``-Wert zurückgeben. Entspricht dem Feld „Bedingung" in der Administrationsoberfläche (maximal 10000 Zeichen).
    * - ``boost_expr``
      - Ja
-     - Boost-Wert-Ausdruck. Ein Skript-Ausdruck, der den Boost-Wert (Zahl) zurückgibt. Es kann auch ein fester Wert wie ``3.0`` angegeben werden. Entspricht dem Feld „Boost-Wert-Ausdruck" in der Administrationsoberfläche (maximal 10000 Zeichen).
+     - Boost-Ausdruck. Ein Skript-Ausdruck, der den Boost-Wert (Zahl) zurückgibt. Es kann auch ein fester Wert wie ``3.0`` angegeben werden. Entspricht dem Feld „Boost-Ausdruck" in der Administrationsoberfläche (maximal 10000 Zeichen).
    * - ``script_type``
      - Nein
      - Die Skript-Engine zur Auswertung von ``url_expr`` und ``boost_expr``. Entweder ``javascript`` oder ``groovy`` (erfordert das Plugin ``fess-script-groovy``). Entspricht dem Feld „Skripttyp" in der Administrationsoberfläche (maximal 100 Zeichen). Wird das Feld weggelassen, werden die Ausdrücke als Groovy ausgewertet.
@@ -281,15 +281,15 @@ Response
       }
     }
 
-Bedingungsausdrücke und Boost-Wert-Ausdrücke
+Bedingungsausdrücke und Boost-Ausdrücke
 ============================================
 
-Sowohl ``url_expr`` (Bedingung) als auch ``boost_expr`` (Boost-Wert-Ausdruck) werden mit der über ``script_type``
+Sowohl ``url_expr`` (Bedingung) als auch ``boost_expr`` (Boost-Ausdruck) werden mit der über ``script_type``
 angegebenen Skript-Engine ausgewertet (Standard: Groovy; nur der Erstellungsbildschirm der
 Administrationsoberfläche füllt ``javascript`` vor).
 Innerhalb eines Ausdrucks können Sie auf die Feldwerte des zu indexierenden Dokuments über Variablen mit dem jeweiligen Feldnamen zugreifen.
 
-- ``url_expr`` muss einen ``Boolean``-Wert zurückgeben (Beispiel: ``url.startsWith("https://docs.example.com/")``). Ein einfacher regulärer Ausdrucks-String (z. B. ``.*docs\.example\.com.*``) gibt als Skript-Ausdruck keinen ``Boolean``-Wert zurück und funktioniert daher nicht als Bedingung. Für reguläre Ausdrücke verwenden Sie ``String#matches`` (in Groovy und JavaScript mit derselben Schreibweise verfügbar).
+- ``url_expr`` muss einen ``Boolean``-Wert zurückgeben (Beispiel: ``url.startsWith("https://docs.example.com/")``). Eine einfache Zeichenkette mit einem regulären Ausdruck (z. B. ``.*docs\.example\.com.*``) gibt als Skript-Ausdruck keinen ``Boolean``-Wert zurück und funktioniert daher nicht als Bedingung. Für reguläre Ausdrücke verwenden Sie ``String#matches`` (in Groovy und JavaScript mit derselben Schreibweise verfügbar).
 - ``boost_expr`` muss einen numerischen Wert zurückgeben. Das Ergebnis wird in ``float`` umgewandelt; ein Boost wird nur angewendet, wenn der Wert größer als 0 ist.
 
 .. note::
@@ -315,14 +315,14 @@ Beispiele für Bedingungsausdrücke (``url_expr``)
    * - ``title.contains("Versionshinweise")``
      - Dokumente, deren Titel einen bestimmten Begriff enthält, als Ziel festlegen
 
-Beispiele für Boost-Wert-Ausdrücke (``boost_expr``)
+Beispiele für Boost-Ausdrücke (``boost_expr``)
 ---------------------------------------------------
 
 .. list-table::
    :header-rows: 1
    :widths: 45 55
 
-   * - Boost-Wert-Ausdruck
+   * - Boost-Ausdruck
      - Beschreibung
    * - ``3.0``
      - Boost mit einem festen Wert

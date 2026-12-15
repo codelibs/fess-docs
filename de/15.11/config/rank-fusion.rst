@@ -129,7 +129,7 @@ Diese Eigenschaft verhält sich wie folgt:
   vorangestelltem ``-Dfess.config.`` oder ``-Dfess.system.`` (etwa
   ``-Dfess.config.rank.fusion.searchers``) werden nicht erkannt.
 - Anstelle einer JVM-Option können Sie den Wert auch in der Verwaltungsoberfläche unter
-  „System > Allgemein" im Feld „Systemeigenschaften" als einzelne Zeile eintragen, etwa
+  „System > Allgemein" im Feld „Systemeigenschaft" als einzelne Zeile eintragen, etwa
   ``rank.fusion.searchers=default,semantic_chunk``. Beachten Sie jedoch, dass ein Wert in diesem
   Feld nur angewendet wird, wenn noch keine gleichnamige Systemeigenschaft gesetzt ist. Eine
   Angabe per ``-D`` hat also Vorrang, und um einen bereits angewendeten Wert zu ändern, ist ein

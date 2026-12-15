@@ -36,7 +36,7 @@ Plugin-Installation
 
 Methode 1: Installation über die Administrationsoberfläche
 
-1. "System" -> "Plugins" öffnen
+1. "System" -> "Plugin" öffnen
 2. JAR-Datei hochladen
 3. |Fess| neu starten
 
@@ -223,8 +223,8 @@ unterzogen - derselbe Extraktor wie beim Datei-Crawling - und als Text indiziert
 CLOB, NCLOB und Zeichen-Streams durchlaufen **keinen** Extraktor. Sie werden unverändert als
 Text gelesen; die unten beschriebenen MIME-Typ-Hinweise gelten für sie nicht.
 
-Spalten vom Array-Typ werden zu ihren mit Leerzeichen verbundenen Elementen. NULL-Werte
-werden zu leeren Zeichenketten.
+Werte von Spalten vom Array-Typ werden zu einer Zeichenkette, in der die Elemente durch
+Leerzeichen verbunden sind. NULL-Werte werden zu leeren Zeichenketten.
 
 .. note::
    Ob eine BLOB-Spalte als ``java.sql.Blob`` oder als Byte-Array ankommt, entscheidet der
@@ -482,7 +482,7 @@ Ein erforderlicher Parameter ist nicht gesetzt. Überprüfen Sie das Parameterfe
 Nur einzelne Zeilen schlagen fehl
 ---------------------------------
 
-Eine fehlgeschlagene Zeile bricht das Crawling nicht ab; sie wird unter "System" -> "Fehlerhafte URL"
+Eine fehlgeschlagene Zeile bricht das Crawling nicht ab; sie wird unter "System" -> "Fehler-URL"
 protokolliert. Verwendet wird die Dokument-URL, sofern die Skripte eine erzeugt haben, und
 ``datastore://<ID der Datenspeicher-Konfiguration>/<Zeilennummer>``, wenn nicht.
 

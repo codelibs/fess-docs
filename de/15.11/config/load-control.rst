@@ -59,7 +59,7 @@ Wenn die Laststeuerung aktiviert ist (ein Schwellenwert unter 100), überwacht L
 - Ruft OS-Statistiken von allen Knoten im OpenSearch-Cluster ab
 - Zeichnet die höchste CPU-Auslastung aller Knoten auf
 - Überwacht im durch ``load.control.monitor.interval`` angegebenen Intervall (Standard: 1 Sekunde)
-- Die Überwachung wird verzögert initialisiert und beim ersten Request gestartet
+- Die Überwachung wird verzögert initialisiert und bei der ersten Anfrage gestartet
 
 .. note::
    Wenn das Abrufen der Überwachungsinformationen fehlschlägt, wird die CPU-Auslastung auf 0 zurückgesetzt.
@@ -108,11 +108,11 @@ Wenn eine Anfrage eintrifft, verarbeitet LoadControlFilter sie in folgender Reih
     }
 
 .. note::
-   Wenn eine Anfrage abgelehnt wird, wird auf INFO-Ebene im Server-Log
+   Wenn eine Anfrage abgelehnt wird, wird auf INFO-Ebene im Server-Protokoll
    ``Rejecting request due to high CPU load: path=..., cpu=...%, threshold=...%``
    ausgegeben. Damit lässt sich nachvollziehen, welcher Pfad mit welchem Schwellenwert abgelehnt wurde.
 
-   Diese Meldung wird auf INFO-Ebene ausgegeben und daher bei der Standard-Protokollstufe (``warn``) nicht geschrieben. Setzen Sie ``FESS_LOG_LEVEL`` auf ``info`` und starten Sie |Fess| neu, um sie zu sehen (siehe :doc:`admin-logging`).
+   Diese Meldung wird auf INFO-Ebene ausgegeben und daher bei der Standard-Protokollebene (``warn``) nicht geschrieben. Setzen Sie ``FESS_LOG_LEVEL`` auf ``info`` und starten Sie |Fess| neu, um sie zu sehen (siehe :doc:`admin-logging`).
 
 Konfigurationsbeispiele
 =======================
@@ -279,7 +279,7 @@ Crawling ist langsam
 
 **Prüfen**:
 
-1. Ob ``Cpu Load XX% is greater than YY%`` in den Logs erscheint
+1. Ob ``Cpu Load XX% is greater than YY%`` in den Protokollen erscheint
 2. Ob der ``adaptive.load.control``-Schwellenwert zu niedrig ist
 
 **Lösungen**:

@@ -25,7 +25,7 @@ Worttyp
 
 - Alle: Alle registrierten Wörter
 - Dokument: Aus indizierten Dokumenten generierte Wörter
-- Suchbegriff: Aus Suchprotokollen generierte Wörter
+- Abfrage: Aus Suchprotokollen generierte Wörter
 
 Anzahl der Wörter
 :::::::::::::::::

@@ -47,13 +47,13 @@ Registerkarte „Ein- und Ausschlüsse"
 
 |image2|
 
-Zu crawlende URL
-::::::::::::::::
+Eingeschlossene URLs
+::::::::::::::::::::
 
 URLs, die mit dem regulären Ausdruck (Java-Format) übereinstimmen, der in diesem Element angegeben ist, werden vom |Fess| Crawler gecrawlt.
 
-Vom Crawlen ausgeschlossene URL
-::::::::::::::::::::::::::::::::
+Ausgeschlossene URLs
+::::::::::::::::::::
 
 URLs, die mit dem regulären Ausdruck (Java-Format) übereinstimmen, der in diesem Element angegeben ist, werden vom |Fess| Crawler nicht gecrawlt.
 
@@ -64,13 +64,13 @@ URLs, die mit dem regulären Ausdruck (Java-Format) übereinstimmen, der in dies
    Um eine solche URL zu crawlen, entfernen Sie den passenden Begriff aus dem Standardwert.
    Passt eine Start-URL auf ein Muster dieses Feldes, werden der Name der Crawl-Konfiguration, die Start-URL und das passende Muster als WARN in ``fess-crawler.log`` protokolliert.
 
-Zu durchsuchende URL
-:::::::::::::::::::::
+Eingeschlossene Dokumenten-URLs
+:::::::::::::::::::::::::::::::
 
 URLs, die mit dem regulären Ausdruck (Java-Format) übereinstimmen, der in diesem Element angegeben ist, werden in die Suche einbezogen.
 
-Von der Suche ausgeschlossene URL
-::::::::::::::::::::::::::::::::::
+Ausgeschlossene Dokumenten-URLs
+:::::::::::::::::::::::::::::::
 
 URLs, die mit dem regulären Ausdruck (Java-Format) übereinstimmen, der in diesem Element angegeben ist, werden von der Suche ausgeschlossen.
 
@@ -92,8 +92,8 @@ Tiefe
 
 Sie können die Tiefe beim Verfolgen von Links angeben, die in gecrawlten Dokumenten enthalten sind.
 
-Maximale Zugriffszahl
-:::::::::::::::::::::
+Maximale Zugriffsanzahl
+:::::::::::::::::::::::
 
 Die Anzahl der zu indizierenden URLs.
 
@@ -102,8 +102,8 @@ User-Agent
 
 Der Name des |Fess| Crawlers.
 
-Thread-Anzahl
-:::::::::::::
+Anzahl der Threads
+::::::::::::::::::
 
 Die Anzahl der Crawl-Threads für diese Konfiguration.
 
@@ -177,7 +177,7 @@ Um eine Web-Crawl-Konfiguration zu erstellen, die Seiten unter https://fess.code
      - Fess
    * - URLs
      - https://fess.codelibs.org/
-   * - Zu crawlende URL
+   * - Eingeschlossene URLs
      - ``https://fess.codelibs.org/.*``
 
 Andere Konfigurationswerte verwenden Standardwerte.
@@ -203,7 +203,7 @@ Um eine Web-Crawl-Konfiguration zu erstellen, die passwortgeschützte Redmine-Se
      - Redmine
    * - URLs
      - https://<server>/my/page
-   * - Zu crawlende URL
+   * - Eingeschlossene URLs
      - https://<server>/.\*
    * - Konfigurationsparameter
      - client.robotsTxtEnabled=false (Optional)
@@ -250,7 +250,7 @@ Um eine Web-Crawl-Konfiguration zu erstellen, die XWiki-Seiten (z. B. https://<s
      - XWiki
    * - URLs
      - https://<server>/xwiki/bin/view/Main/
-   * - Zu crawlende URL
+   * - Eingeschlossene URLs
      - https://<server>/.\*
    * - Konfigurationsparameter
      - client.robotsTxtEnabled=false (Optional)

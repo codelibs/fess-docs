@@ -304,13 +304,13 @@ Admin-Oberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
      - Suggest aus Dokumenten aktivieren/deaktivieren
    * - ``log_level``
      - Nein
-     - Log-Level des Systemprotokolls
+     - Protokollebene des Systemprotokolls
    * - ``log_notification_enabled``
      - Nein
      - Benachrichtigung über ERROR/WARN-Protokolle aktivieren/deaktivieren
    * - ``log_notification_level``
      - Nein
-     - Log-Benachrichtigungsstufe
+     - Protokollebene für Benachrichtigungen
    * - ``slack_webhook_urls``
      - Nein
      - Slack-Webhook-URL für Benachrichtigungen
@@ -319,13 +319,13 @@ Admin-Oberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
      - Google-Chat-Webhook-URL für Benachrichtigungen
    * - ``search_use_browser_locale``
      - Nein
-     - Ob der Browser-Locale bei der Suche verwendet werden soll
+     - Ob das Browser-Gebietsschema bei der Suche verwendet werden soll
    * - ``rag_llm_name``
      - Nein
      - Name des LLM-Anbieters für RAG
    * - ``llm_log_level``
      - Nein
-     - Log-Level für LLM-bezogene Pakete
+     - Protokollebene für LLM-bezogene Pakete
 
 Authentifizierungsbezogene Felder
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -492,5 +492,5 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-systeminfo` - Systeminformationen API
-- :doc:`../../admin/general-guide` - Allgemeine Einstellungen Anleitung
+- :doc:`api-admin-systeminfo` - Systeminformationen-API
+- :doc:`../../admin/general-guide` - Anleitung zu den allgemeinen Einstellungen

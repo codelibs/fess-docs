@@ -11,10 +11,8 @@ Durch angemessene Protokollkonfiguration werden Fehlersuche und Systemüberwachu
 Arten von Protokolldateien
 ==========================
 
-Hauptprotokoll
-
-dateien
-------------------
+Hauptprotokolldateien
+---------------------
 
 Hauptprotokolldateien, die |Fess| ausgibt:
 
@@ -83,6 +81,14 @@ Bei Problemen überprüfen Sie Protokolle wie folgt:
        grep -i "error" /var/log/fess/fess.log
        grep -i "exception" /var/log/fess/fess.log
 
+4. **Kontext des Fehlers überprüfen**
+
+   Überprüfen Sie die Protokolle vor und nach dem Auftreten des Fehlers, um die Ursache zu ermitteln.
+
+   ::
+
+       grep -B 10 -A 10 "OutOfMemoryError" /var/log/fess/fess.log
+
 Konfiguration der Protokollebenen
 =================================
 
@@ -133,6 +139,21 @@ Empfohlene Protokollebenen
      - ``DEBUG`` oder ``TRACE``
      - Temporär detaillierte Protokolle aktivieren
 
+Änderung über die Administrationsoberfläche
+-------------------------------------------
+
+Am einfachsten ändern Sie die Protokollebene über die Administrationsoberfläche.
+
+1. Melden Sie sich an der Administrationsoberfläche an.
+2. Wählen Sie im Menü „System" den Punkt „Allgemein".
+3. Wählen Sie unter „Protokollebene" die gewünschte Ebene.
+4. Klicken Sie auf die Schaltfläche „Aktualisieren".
+
+.. note::
+   Änderungen der Protokollebene in der Administrationsoberfläche wirken sich nur auf die laufende Instanz aus.
+   Nach einem Neustart gilt wieder der Wert von ``FESS_LOG_LEVEL`` in ``fess.in.sh``.
+   Für eine dauerhafte Änderung bearbeiten Sie ``FESS_LOG_LEVEL`` in ``fess.in.sh``.
+
 Änderung über Konfigurationsdatei
 ----------------------------------
 
@@ -156,9 +177,9 @@ Diese Variable wird beim Start mit dem Wert von ``-Dfess.log.level`` (``FESS_LOG
 
     <Logger name="org.codelibs" level="${log.level}"/>
 
-Sie können anstelle der Variable auch direkt eine Ebene angeben.
-
 **Beispiel: Auf DEBUG-Ebene ändern**
+
+Sie können anstelle der Variable auch direkt eine Ebene angeben.
 
 ::
 
@@ -196,6 +217,31 @@ Der Standardwert ist ``warn``.
    ::
 
        set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.log.level=debug
+
+Konfiguration der Crawler-Protokolle
+====================================
+
+Crawler-Protokolle werden standardmäßig auf der Ebene ``INFO`` ausgegeben.
+
+Konfiguration über den Scheduler
+--------------------------------
+
+1. Wählen Sie in der Administrationsoberfläche im Menü „System" den Punkt „Scheduler".
+2. Öffnen Sie den gewünschten Crawl-Job (z. B. „Default Crawler").
+3. Ändern Sie ``.logLevel("info")`` im Skript auf die gewünschte Ebene.
+
+::
+
+    return container.getComponent("crawlJob").logLevel("DEBUG")...
+
+Mögliche Werte:
+
+- ``FATAL``
+- ``ERROR``
+- ``WARN``
+- ``INFO``
+- ``DEBUG``
+- ``TRACE``
 
 Protokollrotation
 ==================
@@ -258,8 +304,99 @@ Beispiel für Konfigurationsdatei (``log4j2.xml``):
         </DefaultRolloverStrategy>
     </RollingFile>
 
+Konfiguration der täglichen Rotation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Für eine tägliche statt einer größenbasierten Rotation:
+
+::
+
+    <RollingFile name="AppFile"
+                 fileName="${log.file.basedir}/fess.log"
+                 filePattern="${log.file.basedir}/fess.log.%d{yyyy-MM-dd}">
+        <PatternLayout pattern="%d [%t] %-5p %msg%n"/>
+        <Policies>
+            <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+        </Policies>
+        <DefaultRolloverStrategy max="30"/>
+    </RollingFile>
+
+Konfiguration der Komprimierung
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Für eine automatische Komprimierung bei der Rotation:
+
+::
+
+    <RollingFile name="AppFile"
+                 fileName="${log.file.basedir}/fess.log"
+                 filePattern="${log.file.basedir}/fess.log.%d{yyyy-MM-dd}.gz">
+        <PatternLayout pattern="%d [%t] %-5p %msg%n"/>
+        <Policies>
+            <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+        </Policies>
+        <DefaultRolloverStrategy max="30"/>
+    </RollingFile>
+
+Rotation mit logrotate
+----------------------
+
+In Linux-Umgebungen können Sie die Protokollrotation auch mit logrotate verwalten.
+
+Beispiel für ``/etc/logrotate.d/fess``:
+
+::
+
+    /var/log/fess/*.log {
+        daily
+        rotate 14
+        compress
+        delaycompress
+        missingok
+        notifempty
+        create 0644 fess fess
+        sharedscripts
+        postrotate
+            systemctl reload fess > /dev/null 2>&1 || true
+        endscript
+    }
+
+Erläuterung der Konfiguration:
+
+- ``daily``: Tägliche Rotation
+- ``rotate 14``: 14 Generationen aufbewahren
+- ``compress``: Alte Protokolle komprimieren
+- ``delaycompress``: Die jeweils vorherige Generation nicht komprimieren (die Anwendung schreibt möglicherweise noch hinein)
+- ``missingok``: Kein Fehler, wenn die Protokolldatei fehlt
+- ``notifempty``: Leere Protokolldateien nicht rotieren
+- ``create 0644 fess fess``: Berechtigungen und Besitzer der neuen Protokolldatei
+
 Protokollüberwachung
 ====================
+
+In Produktionsumgebungen wird empfohlen, Protokolldateien zur frühzeitigen Fehlererkennung zu überwachen.
+
+Zu überwachende Protokollmuster
+-------------------------------
+
+Wichtige Fehlermuster
+~~~~~~~~~~~~~~~~~~~~~
+
+- Protokolle der Ebenen ``ERROR`` und ``FATAL``
+- ``OutOfMemoryError``
+- ``Connection refused``
+- ``Timeout``
+- ``Exception``
+- ``circuit_breaker_exception``
+- ``Too many open files``
+
+Muster, vor denen zu warnen ist
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Häufige Protokolle der Ebene ``WARN``
+- ``Retrying``
+- ``Slow query``
+- ``Queue full``
 
 Dokumentanzahl im Index und Aktualität des Crawls
 -------------------------------------------------
@@ -272,6 +409,294 @@ Prüfen Sie daher mit einer externen Überwachung regelmäßig die folgenden zwe
 
 - Dokumentanzahl im Index: Prüfen Sie ``record_count`` der Such-API (:doc:`../api/api-search`) und achten Sie darauf, dass der Wert gegenüber dem letzten Wert nicht plötzlich stark sinkt. Wenn Sie die genaue Anzahl benötigen, geben Sie ``track_total_hits=true`` an und prüfen Sie, dass ``record_count_relation`` ``EQUAL_TO`` ist.
 - Zeitpunkt des letzten abgeschlossenen Crawls: Prüfen Sie ``end_time`` im Job-Protokoll (``GET /api/admin/joblog/logs``, siehe :doc:`../api/admin/api-admin-joblog`) und lösen Sie eine Warnung aus, wenn der Wert länger als das erwartete Intervall nicht aktualisiert wurde.
+
+Echtzeitüberwachung
+-------------------
+
+Echtzeitüberwachung mit dem Befehl ``tail``:
+
+::
+
+    tail -f /var/log/fess/fess.log | grep -i "error\|exception"
+
+Gleichzeitige Überwachung mehrerer Protokolldateien:
+
+::
+
+    tail -f /var/log/fess/*.log
+
+Beispiele für Überwachungswerkzeuge
+-----------------------------------
+
+**Logwatch**
+
+Periodische Analyse von Protokolldateien und Berichterstellung.
+
+::
+
+    # Installation (CentOS/RHEL)
+    yum install logwatch
+
+    # Täglichen Bericht senden
+    logwatch --service fess --mailto admin@example.com
+
+**Logstash + OpenSearch + OpenSearch Dashboards**
+
+Echtzeit-Analyse und Visualisierung von Protokollen.
+
+**Fluentd**
+
+Sammlung und Weiterleitung von Protokollen.
+
+::
+
+    <source>
+      @type tail
+      path /var/log/fess/fess.log
+      pos_file /var/log/fluentd/fess.log.pos
+      tag fess.app
+      <parse>
+        @type multiline
+        format_firstline /^\d{4}-\d{2}-\d{2}/
+        format1 /^(?<time>\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2},\d{3}) \[(?<thread>.*?)\] (?<level>\w+)\s+(?<logger>.*?) - (?<message>.*)/
+      </parse>
+    </source>
+
+**Prometheus + Grafana**
+
+Überwachung von Metriken und Alarmierung.
+
+Alarmkonfiguration
+------------------
+
+Beispiel für eine Benachrichtigung bei erkannten Fehlern:
+
+::
+
+    # Einfaches Skript für E-Mail-Benachrichtigungen
+    tail -n 0 -f /var/log/fess/fess.log | while read line; do
+        echo "$line" | grep -i "error\|fatal" && \
+        echo "$line" | mail -s "Fess Error Alert" admin@example.com
+    done
+
+Protokollformat
+===============
+
+Standardformat
+--------------
+
+Standardmäßiges Protokollformat von |Fess|:
+
+::
+
+    %d [%t] %-5p %msg%n
+
+Erläuterung der einzelnen Elemente:
+
+- ``%d``: Zeitstempel
+- ``[%t]``: Thread-Name
+- ``%-5p``: Protokollebene (5 Zeichen breit, linksbündig)
+- ``%msg``: Nachricht
+- ``%n``: Zeilenumbruch
+
+Beispiele für benutzerdefinierte Formate
+----------------------------------------
+
+Protokollausgabe im JSON-Format
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+    <PatternLayout>
+        <pattern>{"timestamp":"%d{ISO8601}","thread":"%t","level":"%-5p","logger":"%c","message":"%m"}%n</pattern>
+    </PatternLayout>
+
+Ausführlichere Informationen einbeziehen
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+    <PatternLayout pattern="%d{ISO8601} [%t] %-5p %c{1.} [%F:%L] - %m%n"/>
+
+Zusätzliche Informationen:
+
+- ``%c{1.}``: Abgekürzter Paketname
+- ``%F``: Dateiname
+- ``%L``: Zeilennummer
+
+Auswirkungen auf die Leistung
+=============================
+
+Die Protokollausgabe beeinflusst die Festplatten-E/A und die Leistung.
+
+Best Practices
+--------------
+
+1. **In Produktionsumgebungen die Ebene WARN oder höher verwenden**
+
+   Vermeiden Sie die Ausgabe unnötiger detaillierter Protokolle.
+
+2. **Protokolldateien regelmäßig bereinigen**
+
+   Löschen oder komprimieren Sie alte Protokolldateien.
+
+3. **Asynchrone Protokollausgabe verwenden**
+
+   Verwenden Sie den asynchronen Appender von Log4j2, um den Aufwand der Protokollausgabe zu verringern.
+
+   ::
+
+       <Async name="AsyncFile">
+           <AppenderRef ref="AppFile"/>
+       </Async>
+
+4. **Ausreichend Speicherplatz sicherstellen**
+
+   Stellen Sie ausreichend Speicherplatz für Protokolldateien bereit.
+
+5. **Geeignete Protokollebene wählen**
+
+   Legen Sie eine zur Umgebung passende Protokollebene fest.
+
+Leistungsmessung
+----------------
+
+Auswirkungen der Protokollausgabe messen:
+
+::
+
+    # Umfang der Protokollausgabe prüfen
+    du -sh /var/log/fess/
+
+    # Protokollzuwachs pro Stunde
+    watch -n 3600 'du -sh /var/log/fess/'
+
+Fehlerbehebung
+==============
+
+Protokolle werden nicht ausgegeben
+----------------------------------
+
+**Ursachen und Lösungen:**
+
+1. **Berechtigungen des Protokollverzeichnisses**
+
+   ::
+
+       ls -ld /var/log/fess/
+       # Berechtigungen bei Bedarf ändern
+       sudo chown -R fess:fess /var/log/fess/
+       sudo chmod 755 /var/log/fess/
+
+2. **Speicherplatz**
+
+   ::
+
+       df -h /var/log
+       # Bei Platzmangel alte Protokolle löschen
+       find /var/log/fess/ -name "*.log.*" -mtime +30 -delete
+
+3. **Log4j2-Konfigurationsdatei**
+
+   ::
+
+       # Syntax der Konfigurationsdatei prüfen
+       xmllint --noout /usr/share/fess/app/WEB-INF/classes/log4j2.xml
+
+4. **SELinux prüfen**
+
+   ::
+
+       # Wenn SELinux aktiviert ist
+       getenforce
+       # Kontext bei Bedarf setzen
+       restorecon -R /var/log/fess/
+
+Protokolldateien werden zu groß
+-------------------------------
+
+1. **Protokollebene anpassen**
+
+   Setzen Sie sie auf ``WARN`` oder höher.
+
+2. **Konfiguration der Protokollrotation prüfen**
+
+   ::
+
+       # Konfiguration in log4j2.xml prüfen
+       grep -A 5 "RollingFile" /usr/share/fess/app/WEB-INF/classes/log4j2.xml
+
+3. **Unnötige Protokollausgabe deaktivieren**
+
+   ::
+
+       # Protokolle für bestimmte Pakete unterdrücken
+       <Logger name="org.apache.http" level="error"/>
+
+4. **Vorübergehende Maßnahmen**
+
+   ::
+
+       # Alte Protokolldateien komprimieren
+       gzip /var/log/fess/fess.log.[1-9]
+
+       # Alte Protokolldateien löschen
+       find /var/log/fess/ -name "*.log.*" -mtime +7 -delete
+
+Bestimmte Protokolle sind nicht auffindbar
+------------------------------------------
+
+1. **Protokollebene prüfen**
+
+   Liegt die Protokollebene höher als die Ebene der gesuchten Meldungen, werden diese Protokolle nicht ausgegeben.
+
+   ::
+
+       grep "org.codelibs.fess" /usr/share/fess/app/WEB-INF/classes/log4j2.xml
+
+2. **Pfad der Protokolldatei prüfen**
+
+   ::
+
+       # Tatsächliches Ausgabeziel der Protokolle prüfen
+       ps aux | grep fess
+       lsof -p <PID> | grep log
+
+3. **Zeitstempel prüfen**
+
+   Überprüfen Sie, ob die Systemzeit korrekt ist.
+
+   ::
+
+       date
+       timedatectl status
+
+4. **Pufferung der Protokolle**
+
+   Protokolle werden möglicherweise nicht sofort geschrieben.
+
+   ::
+
+       # Protokollausgabe erzwingen (Flush)
+       systemctl reload fess
+
+Protokolle weisen Probleme mit der Zeichencodierung auf
+-------------------------------------------------------
+
+1. **Konfiguration der Zeichencodierung**
+
+   Geben Sie die Zeichencodierung in ``log4j2.xml`` an:
+
+   ::
+
+       <PatternLayout pattern="%d [%t] %-5p %msg%n" charset="UTF-8"/>
+
+2. **Konfiguration über Umgebungsvariablen**
+
+   ::
+
+       export LANG=ja_JP.UTF-8
+       export LC_ALL=ja_JP.UTF-8
 
 Referenzinformationen
 =====================

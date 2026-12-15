@@ -35,13 +35,13 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugins":
+Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugin":
 
 1. Laden Sie ``fess-ds-slack-X.X.X.jar`` von Maven Central herunter
 2. Laden Sie es über die Plugin-Verwaltungsoberfläche hoch und installieren Sie es
 3. Starten Sie |Fess| neu
 
-Oder weitere Details finden Sie unter :doc:`../../admin/plugin-guide`.
+Weitere Details finden Sie unter :doc:`../../admin/plugin-guide`.
 
 Konfiguration
 =============
@@ -353,7 +353,7 @@ sichtbar.
 Die Berechtigungsprüfung zur Suchzeit verwendet den |Fess|-Anmeldenamen (den Principal-Namen).
 Da die von dieser Funktion berechneten Rollen aus Slack-E-Mail-Adressen abgeleitet werden, muss
 der |Fess|-Anmeldename mit der Slack-E-Mail-Adresse übereinstimmen. Slack normalisiert
-E-Mail-Adressen auf Kleinschreibung, halten Sie daher auch die |Fess|-Anmeldenamen in
+E-Mail-Adressen auf Kleinschreibung; halten Sie daher auch die |Fess|-Anmeldenamen in
 Kleinschreibung. Eine Abweichung legt nicht die Inhalte eines anderen Benutzers offen -- sie
 führt lediglich dazu, dass die Suchergebnisse des betroffenen Benutzers stets leer sind, was
 leicht mit einem unabhängigen Fehler verwechselt werden kann.
@@ -366,7 +366,7 @@ Weitere Hinweise
 - Mit ``default_permissions`` können Sie unabhängig von der Kanalmitgliedschaft zusätzliche
   Berechtigungen für jedes Dokument vergeben (wird nur angewendet, wenn ``permission_sync=true``)
 - Bleibt ``permission_sync=false``, während ``include_private=true`` gesetzt ist, wird der
-  Inhalt privater Kanäle ausschließlich anhand der im Feld "Berechtigung" der
+  Inhalt privater Kanäle ausschließlich anhand der im Feld "Berechtigungen" der
   Datenspeicher-Konfiguration hinterlegten Berechtigungen indexiert; bleibt dieses Feld leer,
   ist der Inhalt de facto für alle öffentlich
 - Wird ``permission_sync`` erst nachträglich aktiviert, werden bereits durch einen früheren,
@@ -517,14 +517,14 @@ Funktionsweise der Fehlerbehandlung
 
 Der Slack-Konnektor unterscheidet bei Slack-API-Fehlern drei Arten:
 
-- **Fatale Fehler**\ (``invalid_auth``, ``token_revoked``, ``account_inactive``,
+- **Fatale Fehler** (``invalid_auth``, ``token_revoked``, ``account_inactive``,
   ``missing_scope``, ``not_authed``, ``token_expired``): Das Token selbst ist unbrauchbar,
   daher schlägt der gesamte Crawl-Job fehl
-- **Vorübergehende Fehler**\ (``ratelimited``, ``internal_error``, ``fatal_error``,
+- **Vorübergehende Fehler** (``ratelimited``, ``internal_error``, ``fatal_error``,
   ``service_unavailable``, ``request_timeout``): Löst sich der Fehler auch durch
   Wiederholungsversuche nicht, schlägt der gesamte Crawl-Job fehl (zum Wiederholungsverhalten
   siehe "API-Ratenbegrenzung" weiter unten)
-- **Kanalbezogene Fehler**\ (``channel_not_found``, ``not_in_channel`` usw.): Nur dieser Kanal
+- **Kanalbezogene Fehler** (``channel_not_found``, ``not_in_channel`` usw.): Nur dieser Kanal
   wird mit einer Warnung übersprungen, das Crawling der übrigen Kanäle wird fortgesetzt
 
 In früheren Versionen konnte ein fataler Fehler dennoch als "erfolgreicher" Crawl gemeldet
@@ -596,7 +596,7 @@ Fehler wegen fehlender Berechtigungen
 
 1. Fügen Sie die erforderlichen Scopes in den Slack-App-Einstellungen hinzu:
 
-   **Basis**\ (immer erforderlich):
+   **Basis** (immer erforderlich):
 
    - ``channels:history``
    - ``channels:read``
@@ -612,7 +612,7 @@ Fehler wegen fehlender Berechtigungen
 
    - ``files:read``
 
-   **Berechtigungssynchronisierung**\ (``permission_sync=true``):
+   **Berechtigungssynchronisierung** (``permission_sync=true``):
 
    - ``users:read.email``
 

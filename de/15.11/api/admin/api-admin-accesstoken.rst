@@ -14,7 +14,7 @@ HTTP-Statuscodes) einschließlich dieser API finden Sie unter :doc:`api-admin-ov
 
 .. note::
 
-   Für den Zugriff auf diese API benötigt der verwendete Zugriffstoken eine Berechtigung,
+   Für den Zugriff auf diese API benötigt das verwendete Zugriffstoken eine Berechtigung,
    die ``api.admin.access.permissions`` (Standardwert ``{role}admin-api`` ) entspricht.
 
 Basis-URL
@@ -82,7 +82,7 @@ Parameter
    * - ``id``
      - String
      - Nein
-     - Filter, um nur den Token mit der angegebenen ID abzurufen
+     - Filter, um nur das Token mit der angegebenen ID abzurufen
 
 Response
 --------
@@ -197,7 +197,7 @@ Feldbeschreibungen
      - Name des Request-Parameters zur Übergabe zusätzlicher Berechtigungen. Enthält eine mit diesem Token authentifizierte Anfrage einen Parameter mit dem hier angegebenen Namen, wird dessen Wert zu ``permissions`` hinzugefügt. Wird dieses Feld weggelassen, wird kein Parameter konfiguriert.
    * - ``expires``
      - Nein
-     - Ablaufzeitpunkt. Als Zeichenkette im Format ``YYYY-MM-DDTHH:MM:SS`` angeben (Beispiel: ``2026-01-01T00:00:00`` ). Wird das Feld weggelassen, läuft der Token nie ab.
+     - Ablaufzeitpunkt. Als Zeichenkette im Format ``YYYY-MM-DDTHH:MM:SS`` angeben (Beispiel: ``2026-01-01T00:00:00`` ). Wird das Feld weggelassen, läuft das Token nie ab.
 
 .. note::
 
@@ -319,7 +319,7 @@ API-Token erstellen
 API-Aufruf mit Token
 --------------------
 
-Der erstellte Token wird zur Authentifizierung beim Aufruf der Such-API und anderer APIs verwendet.
+Das erstellte Token wird zur Authentifizierung beim Aufruf der Such-API und anderer APIs verwendet.
 
 .. code-block:: bash
 

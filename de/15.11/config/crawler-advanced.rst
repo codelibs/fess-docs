@@ -864,7 +864,7 @@ Details siehe :doc:`setup-memory`.
 Einstellungen des SMB-Clients
 -----------------------------
 
-Der SMB-Client des Crawlers (``smb://``) liest seine Einstellungen ``jcifs.*`` nur aus den JVM-Systemeigenschaften des Crawler-Prozesses. Setzen Sie sie als ``-D``-Optionen in ``jvm.crawler.options``, wie es der Standardwert für die SMB-Timeouts tut. Eine Zeile ``jcifs.*`` in den „Konfigurationsparameter“ einer Dateisystem-Crawl-Konfiguration erreicht den SMB-Client nicht.
+Der SMB-Client des Crawlers (``smb://``) liest seine Einstellungen ``jcifs.*`` nur aus den JVM-Systemeigenschaften des Crawler-Prozesses. Setzen Sie sie als ``-D``-Optionen in ``jvm.crawler.options``, wie es der Standardwert für die SMB-Timeouts tut. Eine Zeile ``jcifs.*`` in den „Konfigurationsparametern“ einer Dateisystem-Crawl-Konfiguration erreicht den SMB-Client nicht.
 
 **Für einen Server, der SMB3-Verschlüsselung verlangt:**
 

@@ -112,9 +112,9 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugins".
+Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugin".
 
-Oder weitere Details finden Sie unter :doc:`../../admin/plugin-guide`.
+Weitere Details finden Sie unter :doc:`../../admin/plugin-guide`.
 
 Konfiguration
 =============
@@ -583,7 +583,7 @@ Bei großen Datenmengen
 1. Teilen Sie Objekte in mehrere Datenspeicher auf
 2. Passen Sie ``number_of_threads`` an (ca. 2-4)
 3. Verteilen Sie die Crawl-Zeitplanung
-4. Mappen Sie nur benötigte Felder
+4. Ordnen Sie nur die benötigten Felder zu
 
 Formatfehler beim privaten Schlüssel
 ------------------------------------

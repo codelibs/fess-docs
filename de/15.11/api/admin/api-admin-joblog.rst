@@ -69,7 +69,7 @@ Parameter
      - Nein
      - Filter nach Job-Protokoll-ID (vollständige Übereinstimmung)
 
-Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte in der URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
+Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
 
 Response
 --------
@@ -257,5 +257,5 @@ Referenzinformationen
 
 - :doc:`api-admin-overview` - Admin API Übersicht
 - :doc:`api-admin-scheduler` - Scheduler API
-- :doc:`api-admin-crawlinginfo` - Crawl-Informationen API
-- :doc:`../../admin/joblog-guide` - Job-Protokoll Verwaltungsanleitung
+- :doc:`api-admin-crawlinginfo` - Crawl-Informationen-API
+- :doc:`../../admin/joblog-guide` - Job-Protokoll-Verwaltungsanleitung

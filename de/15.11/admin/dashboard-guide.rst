@@ -32,7 +32,7 @@ Das Dashboard bietet ein Web-Verwaltungstool zur Verwaltung der OpenSearch-Clust
    * - fess_suggest_array
      - Vorschlags-Metadaten
    * - fess_suggest_badword
-     - Liste unerwünschter Vorschlagswörter
+     - Ausschlusswörter für Vorschläge
    * - fess_suggest_analyzer
      - Vorschlags-Metadaten
    * - fess_crawler

@@ -113,6 +113,6 @@ Einschränkungen
 Protokoll
 =========
 
-- Bei Aktivierung wird beim Start eine Warnzeile in ``fess.log`` ausgegeben, dass eine Experimental-Funktion aktiviert ist.
+- Bei Aktivierung wird beim Start eine Warnzeile in ``fess.log`` ausgegeben, dass eine experimentelle Funktion aktiviert ist.
 - Ist ``bot.challenge.secret`` leer, wird eine INFO-Zeile ausgegeben, dass ein Schlüssel erzeugt wurde.
 - Abgewiesene Anfragen werden nur auf DEBUG-Ebene protokolliert.

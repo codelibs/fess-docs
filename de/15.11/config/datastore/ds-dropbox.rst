@@ -26,7 +26,7 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugins":
+Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugin":
 
 1. Laden Sie ``fess-ds-dropbox-X.X.X.jar`` von Maven Central herunter
 2. Laden Sie es über die Plugin-Verwaltungsoberfläche hoch und installieren Sie es
@@ -102,10 +102,10 @@ Parameterliste
      - Regex-Muster für erlaubte MIME-Typen, kommagetrennt (Standard: ``.*``)
    * - ``include_pattern``
      - Nein
-     - URL-Muster für einzuschließendes Crawling
+     - URL-Muster, die in das Crawling eingeschlossen werden sollen
    * - ``exclude_pattern``
      - Nein
-     - URL-Muster für auszuschließendes Crawling
+     - URL-Muster, die vom Crawling ausgeschlossen werden sollen
    * - ``default_permissions``
      - Nein
      - Standardberechtigungen für indizierte Dokumente, kommagetrennt

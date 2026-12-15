@@ -69,7 +69,7 @@ Sie können BASIC-, DIGEST-, NTLM- oder FORM-Authentifizierung verwenden.
    Ein als DIGEST gespeicherter Eintrag wird beispielsweise per BASIC gesendet, wenn der Server nur BASIC anfordert (über HTTP liegen die Zugangsdaten dann praktisch im Klartext vor).
    Ein als BASIC gespeicherter Eintrag antwortet mit DIGEST, wenn der Server DIGEST anfordert.
    NTLM und BASIC/DIGEST sind nicht gegeneinander austauschbar.
-   Wählen Sie ein Schema, das der Server nicht verwendet, werden keine Zugangsdaten gesendet und die Dokumente der Site nicht indexiert.
+   Wenn Sie ein Schema wählen, das der Server nicht verwendet, werden keine Zugangsdaten gesendet und die Dokumente der Site nicht indexiert.
    Wählen Sie das vom Server verwendete Verfahren und verwenden Sie nach Möglichkeit HTTPS.
 
 Benutzername

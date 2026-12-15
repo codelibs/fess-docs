@@ -939,7 +939,7 @@ Es wird nichts indexiert
    gegen die in den Suchergebnissen angezeigte URL. Prüfen Sie, ob ein Muster versehentlich für
    eine vollständige URL geschrieben wurde
 5. Prüfen Sie, ob ``supported_mimetypes`` oder ``max_content_length`` die erwarteten Dateien
-   ausschließt
+   ausschließen
 6. Prüfen Sie, ob ``site.exclude_list`` oder ``site.exclude_folder`` das Ziel unbeabsichtigt
    ausschließt
 

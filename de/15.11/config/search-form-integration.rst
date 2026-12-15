@@ -30,7 +30,7 @@ Setzen Sie ``maxlength`` auf einen Wert, der ``query.max.length`` (Standardwert 
 Vorschläge
 ----------
 
-Sie können auch Vorschlagsfunktion für platzierte Suchformulare konfigurieren.
+Sie können auch die Vorschlagsfunktion für platzierte Suchformulare konfigurieren.
 Zur Konfiguration fügen Sie folgenden Code vor </body> hinzu:
 
 ::

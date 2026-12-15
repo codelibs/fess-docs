@@ -162,7 +162,7 @@ Plugins
 Mit Plugins können Funktionen hinzugefügt werden.
 
 - **DataStore-Plugin**: Crawling von neuen Datenquellen (erbt von ``AbstractDataStore``)
-- **Script-Engine-Plugin**: Unterstützung neuer Skriptsprachen (implementiert ``ScriptEngine``)
+- **Skript-Engine-Plugin**: Unterstützung neuer Skriptsprachen (implementiert ``ScriptEngine``)
 - **WebApp-Plugin**: Erweiterung der Weboberfläche (Überschreiben von Lasta-Di-Komponenten und Zusammenführen von Ressourcen)
 - **Ingest-Plugin**: Datenverarbeitung beim Indexieren (erbt von ``Ingester``)
 
@@ -196,7 +196,7 @@ Für Details zur Plugin-Entwicklung siehe:
 
 - :doc:`plugin-architecture` - Plugin-Architektur
 - :doc:`datastore-plugin` - DataStore-Plugin-Entwicklung
-- :doc:`script-engine-plugin` - Script-Engine-Plugin
+- :doc:`script-engine-plugin` - Skript-Engine-Plugin
 - :doc:`webapp-plugin` - WebApp-Plugin
 - :doc:`ingest-plugin` - Ingest-Plugin
 

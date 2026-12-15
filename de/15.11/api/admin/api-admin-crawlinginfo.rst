@@ -75,7 +75,7 @@ Parameter
      - Nein
      - Filter nach Sitzungs-ID (Teilübereinstimmung)
 
-Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte in der URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
+Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
 
 Response
 --------
@@ -136,7 +136,7 @@ Fortschritt laufender Crawls abrufen
 
 Gibt den Fortschritt der aktuell laufenden Crawls zurück, ein Eintrag je Crawl-Konfiguration (Web, Dateisystem oder Datenspeicher). Es sind dieselben Informationen wie unter „Laufende Crawls" auf der Seite „Crawling-Informationen" der Verwaltungsoberfläche (siehe :doc:`../../admin/crawlinginfo-guide`).
 
-Anfrage
+Request
 -------
 
 ::
@@ -145,8 +145,8 @@ Anfrage
 
 Dieser Endpunkt akzeptiert keine Parameter.
 
-Antwort
--------
+Response
+--------
 
 .. code-block:: json
 
@@ -174,8 +174,8 @@ Antwort
       }
     }
 
-Antwortfelder
-~~~~~~~~~~~~~
+Response-Felder
+~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -338,6 +338,6 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-failureurl` - Fehlgeschlagene URLs API
-- :doc:`api-admin-joblog` - Job-Protokoll API
-- :doc:`../../admin/crawlinginfo-guide` - Crawl-Informationen Anleitung
+- :doc:`api-admin-failureurl` - API für fehlgeschlagene URLs
+- :doc:`api-admin-joblog` - Job-Protokoll-API
+- :doc:`../../admin/crawlinginfo-guide` - Crawl-Informationen-Anleitung

@@ -21,12 +21,12 @@ Wie die Entra ID-Authentifizierung funktioniert
 
 Bei der Entra ID-Authentifizierung fungiert |Fess| als OAuth 2.0/OpenID Connect-Client und arbeitet mit Microsoft Entra ID für die Authentifizierung zusammen.
 
-1. Benutzer greift auf den |Fess| SSO-Endpunkt (``/sso/``) zu
+1. Der Benutzer greift auf den |Fess|-SSO-Endpunkt (``/sso/``) zu
 2. |Fess| leitet zum Entra ID-Autorisierungsendpunkt weiter
-3. Benutzer authentifiziert sich bei Entra ID (Microsoft-Anmeldung)
+3. Der Benutzer authentifiziert sich bei Entra ID (Microsoft-Anmeldung)
 4. Entra ID leitet den Autorisierungscode an |Fess| weiter
 5. |Fess| verwendet den Autorisierungscode, um ein Zugriffstoken zu erhalten
-6. Benutzer wird angemeldet
+6. Der Benutzer wird angemeldet
 7. Im Hintergrund verwendet |Fess| die Microsoft Graph API, um die Gruppen- und Rolleninformationen des Benutzers abzurufen, und wendet sie nach Abschluss der Auflösung auf die rollenbasierte Suche an
 
 .. note::
@@ -314,7 +314,7 @@ Konfigurationsbeispiele
 Minimale Konfiguration (zum Testen)
 -----------------------------------
 
-Das Folgende ist ein minimales Konfigurationsbeispiel zur Verifizierung in einer Testumgebung.
+Nachfolgend finden Sie ein minimales Konfigurationsbeispiel zur Verifizierung in einer Testumgebung.
 
 ::
 
@@ -330,7 +330,7 @@ Das Folgende ist ein minimales Konfigurationsbeispiel zur Verifizierung in einer
 Empfohlene Konfiguration (für Produktion)
 -----------------------------------------
 
-Das Folgende ist ein empfohlenes Konfigurationsbeispiel für Produktionsumgebungen.
+Nachfolgend finden Sie ein empfohlenes Konfigurationsbeispiel für Produktionsumgebungen.
 
 ::
 
@@ -370,8 +370,8 @@ Fehlerbehebung
 Häufige Probleme und Lösungen
 -----------------------------
 
-Kann nach der Authentifizierung nicht zu Fess zurückkehren
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Rückkehr zu |Fess| nach der Authentifizierung nicht möglich
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Überprüfen Sie, ob die Umleitungs-URI in der Azure Portal-App-Registrierung korrekt konfiguriert ist
 - Stellen Sie sicher, dass der Wert von ``entraid.reply.url`` genau mit der Azure Portal-Konfiguration übereinstimmt

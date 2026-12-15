@@ -714,7 +714,7 @@ Antwortgenerierung für Dokumente, deren ``content_chunk_status`` ``done`` ist, 
 zu jedem Chunk und verwendet nur die ``content_chunker.chat.top_k`` relevantesten Chunks
 (Standard: ``3``) als Kontext für das LLM.
 
-Eingebettet wird dabei nicht die Äußerung der Nutzenden selbst, sondern die **vom LLM in der
+Eingebettet wird dabei nicht die Äußerung des Benutzers selbst, sondern die **vom LLM in der
 Phase der Absichtserkennung generierte Suchanfrage** (bei einer erneuten Suche entsprechend die
 neu generierte Anfrage). Wird keine Suchanfrage generiert — etwa wenn um die Zusammenfassung
 eines Dokuments gebeten wird —, findet keine Chunk-Auswahl statt.
@@ -981,7 +981,7 @@ mehrere Läufe aufzuteilen. ``jvm.chunk.options`` überschreiben Sie in
 ``/etc/fess/fess_config.properties``); siehe :doc:`setup-memory` zum Umgang mit JVM-Optionen.
 
 Derselbe unbegrenzte Standardwert hat auch Kostenfolgen bei einem nutzungsabhängig abgerechneten
-Embedding-Anbieter (``openai``, ``gemini``, ``bedrock``): Der erste Indexer-Lauf embedded den gesamten
+Embedding-Anbieter (``openai``, ``gemini``, ``bedrock``): Der erste Indexer-Lauf embeddet den gesamten
 vorhandenen Korpus in einem Durchgang und verursacht dafür die gesamten Kosten auf einmal. Setzen
 Sie ``content_chunker.job.max_documents_per_run`` auf einen endlichen Wert, um diese Kosten
 stattdessen auf mehrere Läufe zu verteilen.

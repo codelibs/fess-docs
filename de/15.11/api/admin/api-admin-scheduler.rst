@@ -236,8 +236,8 @@ Response
       }
     }
 
-Cron-Ausdrücke Beispiele
-~~~~~~~~~~~~~~~~~~~~~~~~
+Beispiele für Cron-Ausdrücke
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -435,5 +435,5 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-joblog` - Job-Protokoll API
+- :doc:`api-admin-joblog` - Job-Protokoll-API
 - :doc:`../../admin/scheduler-guide` - Scheduler-Verwaltungsanleitung

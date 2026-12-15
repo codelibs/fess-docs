@@ -32,7 +32,7 @@ Konfiguration
     # Maximale Anfragen pro Fenster (Standard: 100)
     rate.limit.requests.per.window=100
 
-    # Fenstergroesse (Millisekunden) (Standard: 60000)
+    # Fenstergröße (Millisekunden) (Standard: 60000)
     rate.limit.window.ms=60000
 
 Verhalten
@@ -65,10 +65,10 @@ Sie können Anfrage-Intervalle konfigurieren, um zu verhindern, dass der Crawler
 Web-Crawl-Konfiguration
 -----------------------
 
-Konfigurieren Sie Folgendes im Admin-Panel unter "Crawler" -> "Web":
+Konfigurieren Sie Folgendes in der Verwaltungsoberfläche unter "Crawler" -> "Web":
 
-- **Anfrage-Intervall**: Wartezeit zwischen Anfragen (Millisekunden)
-- **Thread-Anzahl**: Anzahl paralleler Crawling-Threads
+- **Intervall**: Wartezeit zwischen Anfragen (Millisekunden)
+- **Anzahl der Threads**: Anzahl paralleler Crawling-Threads
 
 Empfohlene Einstellungen:
 
@@ -191,7 +191,7 @@ Alle in ``app/WEB-INF/classes/fess_config.properties`` konfigurierbaren Eigensch
      - Maximale Anfragen pro Fenster
      - ``100``
    * - ``rate.limit.window.ms``
-     - Fenstergroesse (Millisekunden)
+     - Fenstergröße (Millisekunden)
      - ``60000``
    * - ``rate.limit.block.duration.ms``
      - IP-Blockierungsdauer bei Überschreitung (Millisekunden)
@@ -288,7 +288,7 @@ Wenn Rate-Limiting angewendet wird, wird es in den Protokollen aufgezeichnet:
 
     <Logger name="org.codelibs.fess.helper.RateLimitHelper" level="INFO"/>
 
-Die Meldung steht auf INFO-Ebene und wird bei der Standard-Protokollstufe (``warn``) daher nicht geschrieben. Fügen Sie den obigen ``Logger`` in ``log4j2.xml`` ein (Speicherort siehe :doc:`admin-logging`) oder setzen Sie ``FESS_LOG_LEVEL`` auf ``info``.
+Die Meldung steht auf INFO-Ebene und wird bei der Standard-Protokollebene (``warn``) daher nicht geschrieben. Fügen Sie den obigen ``Logger`` in ``log4j2.xml`` ein (Speicherort siehe :doc:`admin-logging`) oder setzen Sie ``FESS_LOG_LEVEL`` auf ``info``.
 
 Fehlerbehebung
 ==============
@@ -302,7 +302,7 @@ Legitime Anfragen werden blockiert
 
 1. ``rate.limit.requests.per.window`` erhöhen
 2. Bestimmte IPs zur Whitelist hinzufügen (``rate.limit.whitelist.ips``)
-3. Fenstergroesse (``rate.limit.window.ms``) anpassen
+3. Fenstergröße (``rate.limit.window.ms``) anpassen
 
 Rate-Limiting funktioniert nicht
 --------------------------------

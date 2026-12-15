@@ -206,14 +206,14 @@ Das folgende Beispiel gilt für den CSV-Konnektor mit den Spaltenüberschriften 
 Authentifizierung
 =================
 
+Viele Datenspeicher-Konnektoren erfordern eine Authentifizierung (OAuth 2.0, API-Schlüssel, Dienstkonten usw.).
 Die Authentifizierungsparameter sind konnektorspezifisch.
-Jeder Konnektor erfordert unterschiedliche Anmeldedaten und Konfigurationsschlüssel.
-Weitere Informationen finden Sie in der Dokumentation des jeweiligen Konnektors.
+Weitere Informationen zu den erforderlichen Einstellungen finden Sie in der Dokumentation des jeweiligen Konnektors.
 
 Gemeinsame Parameter
 ====================
 
-Der folgende Parameter wird von ``AbstractDataStore`` vererbt und steht in allen Konnektoren zur Verfügung:
+Die folgenden Parameter werden von ``AbstractDataStore`` vererbt und stehen in allen Konnektoren zur Verfügung:
 
 .. list-table::
    :header-rows: 1
@@ -228,7 +228,7 @@ Der folgende Parameter wird von ``AbstractDataStore`` vererbt und steht in allen
    * - ``script_type``
      - ``javascript``
      - Typ der Skript-Engine für das Mapping der Indexfelder. JavaScript ist die in |Fess|
-       eingebaute Skript-Engine, und die Anlegemaske einer neuen Data-Store-Konfiguration ist mit
+       eingebaute Skript-Engine, und die Anlegemaske einer neuen Datenspeicher-Konfiguration ist mit
        ``script_type=javascript`` vorbelegt. ``groovy`` steht weiterhin über das Plugin
        ``fess-script-groovy`` zur Verfügung. Eine Konfiguration ohne hinterlegten ``script_type``
        wird als Groovy behandelt, sodass eine vor 15.9 erstellte Konfiguration unverändert

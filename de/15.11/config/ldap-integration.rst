@@ -111,14 +111,14 @@ Konfigurationsbeispiel (bei direkter Bearbeitung von ``system.properties``):
     # Basis-DN
     ldap.base.dn=dc=example,dc=com
 
-    # Bind-DN-Vorlage fuer die Benutzerauthentifizierung (%s wird durch den Benutzernamen ersetzt)
+    # Bind-DN-Vorlage für die Benutzerauthentifizierung (%s wird durch den Benutzernamen ersetzt)
     ldap.security.principal=uid=%s,ou=People,dc=example,dc=com
 
-    # Bind-DN und Passwort des Dienstkontos fuer Suchen
+    # Bind-DN und Passwort des Dienstkontos für Suchen
     ldap.admin.security.principal=cn=fess,ou=services,dc=example,dc=com
     ldap.admin.security.credentials=your_password
 
-    # Filter fuer die Rollenaufloesung
+    # Filter für die Rollenauflösung
     ldap.account.filter=uid=%s
     ldap.group.filter=(member=%s)
 
@@ -326,7 +326,7 @@ sie kann jedoch bei abweichendem Schema angepasst werden. Typische Beispiele:
 .. note::
 
    Einige Eigenschaften stimmen nicht mit dem LDAP-Attributnamen überein, z. B. wird
-   ``ldap.attr.state`` auf ``st`` und ``ldap.attr.city`` auf ``l`` gemappt.
+   ``ldap.attr.state`` auf ``st`` und ``ldap.attr.city`` auf ``l`` abgebildet.
    Die vollständige Liste finden Sie in ``fess_config.properties`` in den Zeilen,
    die mit ``ldap.attr.`` beginnen.
 
@@ -340,10 +340,10 @@ Konfigurationsbeispiel für Microsoft Active Directory (``system.properties`` od
     ldap.provider.url=ldap://ad.example.com:389
     ldap.base.dn=dc=example,dc=com
 
-    # Bind-DN-Vorlage fuer die Benutzerauthentifizierung (UPN-Format)
+    # Bind-DN-Vorlage für die Benutzerauthentifizierung (UPN-Format)
     ldap.security.principal=%s@example.com
 
-    # Dienstkonto fuer Suchen
+    # Dienstkonto für Suchen
     ldap.admin.security.principal=cn=fess,cn=Users,dc=example,dc=com
     ldap.admin.security.credentials=your_password
 
@@ -373,17 +373,17 @@ Konfigurationsbeispiel für OpenLDAP.
     ldap.provider.url=ldap://openldap.example.com:389
     ldap.base.dn=dc=example,dc=com
 
-    # Bind-DN-Vorlage fuer die Benutzerauthentifizierung
+    # Bind-DN-Vorlage für die Benutzerauthentifizierung
     ldap.security.principal=uid=%s,ou=People,dc=example,dc=com
 
-    # Dienstkonto fuer Suchen
+    # Dienstkonto für Suchen
     ldap.admin.security.principal=cn=admin,dc=example,dc=com
     ldap.admin.security.credentials=your_password
 
     # Kontofilter
     ldap.account.filter=uid=%s
 
-    # Gruppenfilter (fuer posixGroup)
+    # Gruppenfilter (für posixGroup)
     ldap.group.filter=(memberUid=%s)
 
 .. note::

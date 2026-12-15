@@ -28,9 +28,9 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugins".
+Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugin".
 
-Oder weitere Details finden Sie unter :doc:`../../admin/plugin-guide`.
+Weitere Details finden Sie unter :doc:`../../admin/plugin-guide`.
 
 Konfiguration
 =============

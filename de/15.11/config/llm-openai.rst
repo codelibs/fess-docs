@@ -60,7 +60,7 @@ API-Schlüssel abrufen
    Der API-Schlüssel ist vertraulich. Beachten Sie folgende Punkte:
 
    - Nicht in Versionskontrollsysteme committen
-   - Nicht in Logs ausgeben
+   - Nicht in Protokolle schreiben
    - Mit Umgebungsvariablen oder sicheren Konfigurationsdateien verwalten
 
 Plugin-Installation
@@ -83,17 +83,17 @@ Grundeinstellungen
 
 Die Einstellungen sind je nach Verwendungszweck auf folgende zwei Dateien aufgeteilt.
 
-- ``app/WEB-INF/conf/fess_config.properties`` - Einstellungen für |Fess| selbst und anbieterspezifische LLM-Einstellungen
+- ``app/WEB-INF/classes/fess_config.properties`` - Einstellungen für |Fess| selbst und anbieterspezifische LLM-Einstellungen
 - ``system.properties`` - LLM-Anbieterauswahl (``rag.llm.name``), die über die Administrationsoberfläche (Administration > System > Allgemein) oder direkt in der Datei konfiguriert wird
 
 Minimalkonfiguration
 --------------------
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
-    # AI-Suchmodus-Funktion aktivieren
+    # KI-Suchmodus-Funktion aktivieren
     rag.chat.enabled=true
 
     # OpenAI API-Schlüssel
@@ -112,11 +112,11 @@ Minimalkonfiguration
 Empfohlene Konfiguration (Produktionsumgebung)
 ----------------------------------------------
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
-    # AI-Suchmodus-Funktion aktivieren
+    # KI-Suchmodus-Funktion aktivieren
     rag.chat.enabled=true
 
     # OpenAI API-Schlüssel
@@ -370,7 +370,7 @@ Beachten Sie, dass ``IOException`` (Verbindungstimeout, Socket-Reset, DNS-Fehler
 Bei Streaming-Anfragen wird nur der initiale Verbindungsaufbau wiederholt; Fehler, die nach Beginn des Empfangs des Antwortkörpers auftreten, werden sofort weitergegeben.
 
 .. note::
-   Im Worst Case mit den Standardwerten (max. 10 Versuche, Basis 2 Sekunden) beträgt die Summe der Backoff-Zeiten für 9 Versuche ``2 + 4 + 8 + ... + 512 ≈ 1022 Sekunden (etwa 17 Minuten)``. Wenn jedes Mal ein ``Retry-After`` (max. 600 Sekunden) zurückgegeben wird, kann sich dies im Extremfall auf ``9 × 600 Sekunden = 90 Minuten`` ausdehnen. Wenn Sie die Latenz strenger kontrollieren möchten, setzen Sie ``rag.llm.openai.retry.max`` auf einen kleineren Wert.
+   Im ungünstigsten Fall mit den Standardwerten (max. 10 Versuche, Basis 2 Sekunden) beträgt die Summe der Backoff-Zeiten für 9 Versuche ``2 + 4 + 8 + ... + 512 ≈ 1022 Sekunden (etwa 17 Minuten)``. Wenn jedes Mal ein ``Retry-After`` (max. 600 Sekunden) zurückgegeben wird, kann sich dies im Extremfall auf ``9 × 600 Sekunden = 90 Minuten`` ausdehnen. Wenn Sie die Latenz strenger kontrollieren möchten, setzen Sie ``rag.llm.openai.retry.max`` auf einen kleineren Wert.
 
 Streaming und Nutzungsinformationen
 ===================================
@@ -381,24 +381,24 @@ Wenn Sie Backends verwenden, die das Feld ``stream_options.include_usage`` nicht
 
     rag.llm.openai.stream.include.usage=false
 
-Logging und Anomalieerkennung
-=============================
+Protokollierung und Anomalieerkennung
+=====================================
 
-Der OpenAI-Client gibt folgende strukturierten Logmeldungen aus. Damit können Token-Nutzung und Antwortanomalien überwacht werden, ohne dass die ``DEBUG``-Stufe aktiviert werden muss.
+Der OpenAI-Client gibt folgende strukturierte Protokollmeldungen aus. Damit können Token-Nutzung und Antwortanomalien überwacht werden, ohne dass die Ebene ``DEBUG`` aktiviert werden muss.
 
 - ``[LLM:OPENAI] Stream completed.`` (INFO) – Wird beim Abschluss einer Streaming-Antwort ausgegeben und enthält die Anzahl der Chunks, die Zeit bis zum ersten Chunk, Token-Nutzungsinformationen usw.
 - ``[LLM:OPENAI] Chat response received.`` (INFO) – Wird beim Abschluss einer nicht-streamenden Antwort mit den gleichen Informationen ausgegeben.
 - ``[LLM:OPENAI] Chat finished abnormally`` / ``Stream finished abnormally`` (WARN) – Wird ausgegeben, wenn ``finish_reason`` nicht ``stop`` ist (z. B. ``length`` für Abschneidung durch max_tokens, ``content_filter`` für Moderation, ``tool_calls`` / ``function_call`` für nicht beabsichtigte Tool-Aufrufkonfigurationen).
 - ``[LLM:OPENAI] Stream refusal.`` (WARN) – Wird ausgegeben, wenn bei strukturierter Ausgabe ein ``delta.refusal`` zurückgegeben wird.
 
-Diese WARN-Logs lassen sich nutzen, um ``max_tokens`` anzupassen, Content-Filter zu überprüfen und Fehlkonfigurationen von ``extra_params`` zu erkennen.
+Diese WARN-Protokolle lassen sich nutzen, um ``max_tokens`` anzupassen, Content-Filter zu überprüfen und Fehlkonfigurationen von ``extra_params`` zu erkennen.
 
-Maskierung von Anmeldeinformationen in URL-Logs
------------------------------------------------
+Maskierung von Anmeldeinformationen in URL-Protokollen
+------------------------------------------------------
 
-In den geloggten URLs werden Query-Parameter, die Anmeldeinformationen enthalten (``api_key``, ``apikey``, ``api-key``, ``key``, ``token``, ``access_token``, ``access-token``; Groß-/Kleinschreibung wird ignoriert), automatisch durch ``***`` ersetzt.
+In den protokollierten URLs werden Query-Parameter, die Anmeldeinformationen enthalten (``api_key``, ``apikey``, ``api-key``, ``key``, ``token``, ``access_token``, ``access-token``; Groß-/Kleinschreibung wird ignoriert), automatisch durch ``***`` ersetzt.
 
-Der offizielle OpenAI-Endpunkt (``https://api.openai.com``) authentifiziert sich über den Header ``Authorization: Bearer``, sodass keine Anmeldeinformationen in der URL enthalten sind. Auch bei Verwendung benutzerdefinierter Proxys, die Anmeldeinformationen über Query-Parameter akzeptieren (z. B. einige Azure-Deployments oder vLLM-Gateways) und über ``rag.llm.openai.api.url`` konfiguriert werden, wird so verhindert, dass API-Schlüssel in den Logs erscheinen.
+Der offizielle OpenAI-Endpunkt (``https://api.openai.com``) authentifiziert sich über den Header ``Authorization: Bearer``, sodass keine Anmeldeinformationen in der URL enthalten sind. Auch bei Verwendung benutzerdefinierter Proxys, die Anmeldeinformationen über Query-Parameter akzeptieren (z. B. einige Azure-Deployments oder vLLM-Gateways) und über ``rag.llm.openai.api.url`` konfiguriert werden, wird so verhindert, dass API-Schlüssel in den Protokollen erscheinen.
 
 Unterstützung für Reasoning-Modelle
 =====================================
@@ -479,7 +479,7 @@ liefert ein OpenAI-Overlay (``compose-openai.yaml``) mit. Die minimalen Schritte
 Hinweise:
 
 - ``FESS_PLUGINS=fess-llm-openai:15.11.0`` lässt das ``run.sh`` des Containers das Plugin automatisch herunterladen und in ``app/WEB-INF/plugin/`` installieren
-- ``-Dfess.config.rag.chat.enabled=true`` aktiviert den KI-Modus
+- ``-Dfess.config.rag.chat.enabled=true`` aktiviert den KI-Suchmodus
 - Die Umgebungsvariable ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` setzt den API-Schlüssel, ``-Dfess.config.rag.llm.openai.model=...`` wählt das Modell
 - ``-Dfess.system.rag.llm.name=openai`` wirkt nur als initialer Default, bevor ein Wert in OpenSearch persistiert wurde. Nach dem Start kann der Wert auch unter Administration > System > Allgemein (RAG-Sektion) geändert werden
 
@@ -640,7 +640,7 @@ Ratenbegrenzungsfehler
 
     rag.llm.openai.max.concurrent.requests=3
 
-2. Upgraden Sie die OpenAI-Kontostufe
+2. Wechseln Sie zu einer höheren OpenAI-Kontostufe
 
 Kontingentüberschreitung
 ------------------------
@@ -655,7 +655,7 @@ Kontingentüberschreitung
 Timeout
 -------
 
-**Symptom**: Anfragen laufen in Timeout
+**Symptom**: Anfragen führen zu einem Timeout
 
 **Lösung**:
 
@@ -668,7 +668,7 @@ Timeout
 Debug-Einstellungen
 -------------------
 
-Zur Untersuchung von Problemen können Sie den Log-Level anpassen, um detaillierte Logs zu OpenAI auszugeben.
+Zur Untersuchung von Problemen können Sie die Protokollebene anpassen, um detaillierte Protokolle zu OpenAI auszugeben.
 
 ``app/WEB-INF/classes/log4j2.xml``:
 

@@ -34,7 +34,7 @@ Um die genaue Trefferzahl bis zu einer größeren Anzahl anzuzeigen, ändern Sie
     query.track.total.hits=100000
 
 Mit obiger Einstellung können Sie die genaue Trefferzahl bis zu maximal 100.000 Treffern abrufen.
-Der Schwellenwert, ab dem die Anzeige „ca. N oder mehr Treffer" erscheint, ändert sich ebenfalls in Abhängigkeit von diesem Konfigurationswert.
+Der Schwellenwert, ab dem die Anzeige „über N" erscheint, ändert sich ebenfalls in Abhängigkeit von diesem Konfigurationswert.
 Beachten Sie jedoch, dass große Werte die Leistung beeinträchtigen können.
 
 .. warning::
@@ -236,7 +236,7 @@ Keine Suchergebnisse angezeigt
 
 1. Überprüfen Sie, ob der Index korrekt erstellt wurde.
 2. Überprüfen Sie, ob das Crawling erfolgreich abgeschlossen wurde.
-3. Überprüfen Sie, ob die rolle- bzw. berechtigungsbasierte Suchfilterung das Zieldokument für den aktuellen Benutzer (einschließlich Gastbenutzer) ausblendet.
+3. Überprüfen Sie, ob die rollen- bzw. berechtigungsbasierte Suchfilterung das Zieldokument für den aktuellen Benutzer (einschließlich Gastbenutzer) ausblendet.
 4. Überprüfen Sie, ob OpenSearch ordnungsgemäß funktioniert.
 
 Langsame Suchgeschwindigkeit

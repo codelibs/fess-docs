@@ -32,7 +32,7 @@ Endpunktliste
      - Beschreibung
    * - GET
      - /settings
-     - Verwandte Abfragen Liste abrufen
+     - Liste der verwandten Abfragen abrufen
    * - GET
      - /setting/{id}
      - Verwandte Abfrage abrufen
@@ -46,8 +46,8 @@ Endpunktliste
      - /setting/{id}
      - Verwandte Abfrage löschen
 
-Verwandte Abfragen Liste abrufen
-=================================
+Liste der verwandten Abfragen abrufen
+=====================================
 
 Request
 -------
@@ -328,6 +328,6 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-relatedcontent` - Verwandte Inhalte API
-- :doc:`api-admin-suggest` - Suggest-Verwaltung API
-- :doc:`../../admin/relatedquery-guide` - Verwandte Abfragen Verwaltungsanleitung
+- :doc:`api-admin-relatedcontent` - API für verwandte Inhalte
+- :doc:`api-admin-suggest` - Suggest-Verwaltungs-API
+- :doc:`../../admin/relatedquery-guide` - Verwaltungsanleitung für verwandte Abfragen

@@ -25,7 +25,7 @@ Der Crawler von |Fess| hat folgende Merkmale:
 - **Geplante Ausführung**: Regelmäßiges automatisches Crawlen
 - **Inkrementelles Crawlen**: Aktualisierung nur geänderter Inhalte
 - **Parallele Verarbeitung**: Gleichzeitiges Crawlen mehrerer URLs
-- **Einhaltung von Roboter-Regeln**: Einhaltung von robots.txt
+- **Beachtung von Robots-Regeln**: Einhaltung von robots.txt
 
 Crawler-Typen
 ----------------
@@ -72,7 +72,7 @@ Hinzufügen grundlegender Crawl-Konfigurationen
    - **Name**: Identifikationsname der Crawl-Konfiguration (z. B. Firmen-Wiki)
    - **URL**: Start-URL für das Crawling (z. B. ``https://wiki.example.com/``)
    - **Intervall**: Zugriffsintervall pro URL in Millisekunden (z. B. 10000)
-   - **Thread-Anzahl**: Anzahl paralleler Crawls (z. B. 5)
+   - **Anzahl der Threads**: Anzahl paralleler Crawls (z. B. 5)
    - **Tiefe**: Hierarchietiefe für das Folgen von Links (z. B. 3)
 
 5. **Speichern**
@@ -152,8 +152,8 @@ Für Sites oder Dateiserver, die Authentifizierung erfordern, konfigurieren Sie 
        Passwort: ********
 
    .. note::
-      „Schema" wird aus Basic / Digest / NTLM / Form ausgewählt.
-      Wählen Sie außerdem im Feld „Web Config" (bei Datei-Authentifizierung: „Dateisystem-Konfiguration")
+      „Schema" wird aus Basic / Digest / NTLM / Formular ausgewählt.
+      Wählen Sie außerdem im Feld „Web-Konfiguration" (bei Datei-Authentifizierung: „Datei-Crawl-Konfiguration")
       die zugehörige Crawl-Konfiguration aus. Die Authentifizierungsdaten sind
       an eine Crawl-Konfiguration gebunden.
 
@@ -878,7 +878,7 @@ Bestimmte Seiten werden nicht gecrawlt
 
 1. **URL-Muster überprüfen**
 
-   - Überprüfen Sie, ob URL dem Ausschlussmuster entspricht
+   - Überprüfen Sie, ob die URL dem Ausschlussmuster entspricht
 
 2. **robots.txt überprüfen**
 
@@ -886,15 +886,15 @@ Bestimmte Seiten werden nicht gecrawlt
 
 3. **Authentifizierung überprüfen**
 
-   - Bei Seiten, die Authentifizierung erfordern, überprüfen Sie Authentifizierungseinstellungen
+   - Bei Seiten, die eine Authentifizierung erfordern, überprüfen Sie die Authentifizierungseinstellungen
 
 4. **Tiefenbeschränkung**
 
-   - Überprüfen Sie, ob Hierarchietiefe der Links die Tiefenbeschränkung überschreitet
+   - Überprüfen Sie, ob die Hierarchietiefe der Links die Tiefenbeschränkung überschreitet
 
 5. **Maximale Zugriffszahl**
 
-   - Überprüfen Sie, ob maximale Zugriffszahl erreicht wurde
+   - Überprüfen Sie, ob die maximale Zugriffszahl erreicht wurde
 
 Crawling ist langsam
 --------------------
@@ -903,7 +903,7 @@ Crawling ist langsam
 
 1. **Thread-Anzahl erhöhen**
 
-   - Erhöhen Sie Anzahl paralleler Crawls (beachten Sie jedoch Last auf Zielserver)
+   - Erhöhen Sie die Anzahl paralleler Crawls (beachten Sie jedoch die Last auf dem Zielserver)
 
 2. **Unnötige URLs ausschließen**
 
@@ -911,7 +911,7 @@ Crawling ist langsam
 
 3. **Timeout-Einstellungen anpassen**
 
-   - Bei langsamen Sites verkürzen Sie Timeout
+   - Bei langsamen Sites verkürzen Sie die Timeouts
 
 4. **Crawler-Speicher erhöhen**
 
@@ -925,25 +925,25 @@ Empfehlungen für Crawl-Konfiguration
 
 1. **Angemessene Thread-Anzahl konfigurieren**
 
-   Konfigurieren Sie angemessene Thread-Anzahl, um Zielserver nicht übermäßig zu belasten.
+   Konfigurieren Sie eine angemessene Thread-Anzahl, um den Zielserver nicht übermäßig zu belasten.
 
 2. **URL-Muster optimieren**
 
    Durch Ausschluss unnötiger Dateien (Bilder, CSS, JavaScript usw.)
-   verkürzen Sie Crawl-Zeit und verbessern Indexqualität.
+   verkürzen Sie die Crawl-Zeit und verbessern die Indexqualität.
 
 3. **Tiefenbeschränkung konfigurieren**
 
-   Konfigurieren Sie angemessene Tiefe entsprechend der Site-Struktur.
-   Das leere Feld (unbegrenzt) nur zum Crawlen der gesamten Site verwenden.
+   Konfigurieren Sie eine angemessene Tiefe entsprechend der Site-Struktur.
+   Verwenden Sie das leere Feld (unbegrenzt) nur zum Crawlen der gesamten Site.
 
 4. **Maximale Zugriffszahl konfigurieren**
 
-   Legen Sie Obergrenze fest, um unerwartetes Crawlen großer Seitenmengen zu vermeiden.
+   Legen Sie eine Obergrenze fest, um unerwartetes Crawlen großer Seitenmengen zu vermeiden.
 
 5. **Crawl-Intervall anpassen**
 
-   Konfigurieren Sie angemessenes Intervall entsprechend der Aktualisierungshäufigkeit.
+   Konfigurieren Sie ein angemessenes Intervall entsprechend der Aktualisierungshäufigkeit.
    - Häufig aktualisierte Sites: Jede Stunde bis alle paar Stunden
    - Selten aktualisierte Sites: Täglich bis wöchentlich
 

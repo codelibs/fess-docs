@@ -38,7 +38,7 @@ Registrieren Sie unerwünschte Wörter.
 Wörter, die hier registriert sind, werden nicht in den Vorschlägen angezeigt.
 
 .. note::
-   Ein registriertes unerwünschtes Wort wird nicht sofort auf die Vorschläge angewendet. Es wird aus den vorhandenen Vorschlagskandidaten entfernt, wenn der Job „Suggest Indexer" läuft, der den Vorschlagsindex neu aufbaut (standardmäßig täglich um 12:00 Uhr). Um es sofort anzuwenden, klicken Sie unter [System > Scheduler] auf „Suggest Indexer" und dann auf die Schaltfläche „Jetzt starten". Dasselbe gilt für Wörter, die per CSV-Upload registriert wurden.
+   Ein registriertes Ausschlusswort wird nicht sofort auf die Vorschläge angewendet. Es wird aus den vorhandenen Vorschlagskandidaten entfernt, wenn der Job „Suggest Indexer" läuft, der den Vorschlagsindex neu aufbaut (standardmäßig täglich um 12:00 Uhr). Um es sofort anzuwenden, klicken Sie unter [System > Scheduler] auf „Suggest Indexer" und dann auf die Schaltfläche „Jetzt starten". Dasselbe gilt für Wörter, die per CSV-Upload registriert wurden.
 
 Konfiguration löschen
 ---------------------
@@ -62,8 +62,8 @@ Ab Zeile 2 werden die Ausschlusswörter aufgeführt.
 
 ::
 
-"BadWord"
-"Suchmaschine"
+    "BadWord"
+    "Suchmaschine"
 
 Upload
 ======
@@ -81,10 +81,10 @@ Ab Zeile 2 beschreiben Sie die Ausschlusswörter.
 
 ::
 
-"BadWord"
-"Suchmaschine"
+    "BadWord"
+    "Suchmaschine"
 
-Die Datei wird als CSV nach RFC 4180 gelesen, im selben Format wie eine heruntergeladene Datei. Schließen Sie einen Wert, der ein Komma (``,``) oder ein doppeltes Anführungszeichen (``"``) enthält, in doppelte Anführungszeichen ein, und schreiben Sie ein doppeltes Anführungszeichen innerhalb eines Werts doppelt (``"a""b"`` ergibt ``a"b``). Zum Beispiel wird ``"search,engine"`` als ein unerwünschtes Wort registriert, das ein Komma enthält.
+Die Datei wird als CSV nach RFC 4180 gelesen, im selben Format wie eine heruntergeladene Datei. Schließen Sie einen Wert, der ein Komma (``,``) oder ein doppeltes Anführungszeichen (``"``) enthält, in doppelte Anführungszeichen ein, und schreiben Sie ein doppeltes Anführungszeichen innerhalb eines Werts doppelt (``"a""b"`` ergibt ``a"b``). Zum Beispiel wird ``"search,engine"`` als ein Ausschlusswort registriert, das ein Komma enthält.
 
 .. |image0| image:: ../../../resources/images/de/15.11/admin/badword-1.png
 .. |image1| image:: ../../../resources/images/de/15.11/admin/badword-2.png

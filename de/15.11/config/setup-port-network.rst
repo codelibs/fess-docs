@@ -426,9 +426,10 @@ Konfiguration von Sicherheitsgruppen (Cloud-Umgebungen)
 In Cloud-Umgebungen wie AWS, GCP oder Azure öffnen Sie bitte die entsprechenden Ports über Sicherheitsgruppen oder Netzwerk-ACLs.
 
 Empfohlene Konfiguration:
+
 - Eingehend: Ports 80/443 (über HTTP-Reverse-Proxy)
-- Port 8080 nur intern zugänglich beschränken
-- OpenSearch-Ports 9200/9300 nur intern zugänglich beschränken
+- Zugriff auf Port 8080 nur intern erlauben
+- Zugriff auf die OpenSearch-Ports 9200/9300 nur intern erlauben
 
 Fehlersuche
 ======================

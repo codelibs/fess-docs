@@ -228,7 +228,7 @@ Empfohlene Einstellungen
      - Begründung
    * - Produktionsumgebung
      - ``ERROR``
-     - Nur kritische Fehler benachrichtigen, um Störgeräusche zu reduzieren. Fehlgeschlagene geplante
+     - Nur kritische Fehler benachrichtigen, um unwichtige Benachrichtigungen zu reduzieren. Fehlgeschlagene geplante
        Jobs werden auf dieser Ebene nicht benachrichtigt; verwenden Sie ``WARN``, wenn Sie sie benötigen
    * - Staging-Umgebung
      - ``WARN``

@@ -9,6 +9,12 @@ Der Microsoft 365-Konnektor bietet die Funktionalität, Daten von Microsoft 365-
 
 Für diese Funktion ist das Plugin ``fess-ds-microsoft365`` erforderlich.
 
+.. note::
+
+   Der SharePoint, den dieser Konnektor anspricht, ist SharePoint Online (Microsoft 365).
+   Zum Crawlen einer On-Premises-Installation von SharePoint Server (2013, 2016, 2019,
+   Subscription Edition) verwenden Sie :doc:`ds-sharepoint`.
+
 Unterstützte Dienste
 ====================
 
@@ -34,7 +40,7 @@ Methode 1: JAR-Datei direkt platzieren
 
 ::
 
-    # Aus dem CodeLibs-Repository herunterladen (15.8.0 und später sind nicht auf Maven Central)
+    # Aus dem CodeLibs-Repository herunterladen (ab 15.8.0 nicht auf Maven Central verfügbar)
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-microsoft365/X.X.X/fess-ds-microsoft365-X.X.X.jar
 
     # Platzieren
@@ -653,6 +659,7 @@ Weiterführende Informationen
 
 - :doc:`ds-overview` - Übersicht der Datenspeicher-Konnektoren
 - :doc:`ds-gsuite` - Google Workspace-Konnektor
+- :doc:`ds-sharepoint` - SharePoint Server-Konnektor (On-Premises)
 - :doc:`../../admin/dataconfig-guide` - Leitfaden zur Datenspeicher-Konfiguration
 - `Microsoft Graph API <https://docs.microsoft.com/en-us/graph/>`_
 - `Azure AD App Registration <https://docs.microsoft.com/en-us/azure/active-directory/develop/>`_

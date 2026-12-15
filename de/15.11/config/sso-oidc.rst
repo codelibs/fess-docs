@@ -23,17 +23,17 @@ Funktionsweise der OpenID Connect Authentifizierung
 
 Bei der OpenID Connect Authentifizierung fungiert |Fess| als Relying Party (RP) und arbeitet mit einem externen OpenID Provider (OP) für die Authentifizierung zusammen.
 
-1. Benutzer greift auf den |Fess| SSO-Endpunkt (``/sso/``) zu
+1. Der Benutzer greift auf den |Fess|-SSO-Endpunkt (``/sso/``) zu
 2. |Fess| leitet zum Autorisierungsendpunkt des OP weiter
-3. Benutzer authentifiziert sich beim OP
-4. OP leitet den Autorisierungscode an |Fess| weiter
+3. Der Benutzer authentifiziert sich beim OP
+4. Der OP leitet den Autorisierungscode an |Fess| weiter
 5. |Fess| verwendet den Autorisierungscode, um ein ID-Token vom Token-Endpunkt zu erhalten
 6. |Fess| prüft die Claims des ID-Tokens (JWT), ruft daraus Benutzerinformationen ab und meldet den Benutzer an
 
 .. note::
    |Fess| verwendet den Authorization Code Flow. Das ID-Token wird nicht über den Browser, sondern direkt vom Token-Endpunkt über einen Backkanal (Server-zu-Server-Kommunikation) zwischen |Fess| und dem OP abgerufen.
    |Fess| dekodiert das ID-Token und entnimmt daraus Claims (z. B. ``email`` und ``groups``), um die Benutzerinformationen zusammenzustellen, führt jedoch keine kryptografische Überprüfung der JWT-Signatur durch. OpenID Connect Core erlaubt dies, weil das Token direkt vom Token-Endpunkt über TLS empfangen wird; daher muss die Token-Endpunkt-URL (``oic.token.server.url``) HTTPS verwenden. ``http`` wird nur für ``localhost``, ``127.x.x.x`` und ``::1`` akzeptiert.
-   |Fess| prüft aber die Claims: ``aud`` muss ``oic.client.id`` enthalten (und ``azp`` muss, sofern vorhanden, ihm entsprechen), ``exp`` muss vorhanden und darf nicht abgelaufen sein (eine Zeitabweichung von bis zu 300 Sekunden wird toleriert), und ``iss`` muss ``oic.issuer`` entsprechen, sofern dieser Schlüssel gesetzt ist. Ohne ``oic.issuer`` wird ``iss`` nicht geprüft, und bei der ersten Anmeldung nach jedem Start wird eine Warnung protokolliert. Mit jeder Autorisierungsanfrage wird ein ``nonce`` gesendet, und der ``nonce``-Claim des ID Tokens muss ihm entsprechen; ein Token ohne diesen Claim oder mit einem anderen Wert wird abgelehnt. Ein OP, der den ``nonce`` nicht zurückgibt, kann nicht verwendet werden, und es gibt keine Einstellung, die diese Prüfung abschaltet. PKCE (S256) wird standardmäßig verwendet: Jede Autorisierungsanfrage enthält einen ``code_challenge``, und die Token-Anfrage sendet den ``code_verifier``. Setzen Sie ``oic.pkce=false`` in ``system.properties`` nur für einen OP, der PKCE ablehnt (die Administrationsseite hat dafür kein Feld; der Schlüssel wird bei jeder Anmeldung gelesen, ein Neustart ist daher nicht nötig). ``iat`` und ``nbf`` werden nicht geprüft.
+   |Fess| prüft aber die Claims: ``aud`` muss ``oic.client.id`` enthalten (und ``azp`` muss, sofern vorhanden, ihm entsprechen), ``exp`` muss vorhanden und darf nicht abgelaufen sein (eine Zeitabweichung von bis zu 300 Sekunden wird toleriert), und ``iss`` muss ``oic.issuer`` entsprechen, sofern dieser Schlüssel gesetzt ist. Ohne ``oic.issuer`` wird ``iss`` nicht geprüft, und bei der ersten Anmeldung nach jedem Start wird eine Warnung protokolliert. Mit jeder Autorisierungsanfrage wird ein ``nonce`` gesendet, und der ``nonce``-Claim des ID-Tokens muss ihm entsprechen; ein Token ohne diesen Claim oder mit einem anderen Wert wird abgelehnt. Ein OP, der den ``nonce`` nicht zurückgibt, kann nicht verwendet werden, und es gibt keine Einstellung, die diese Prüfung abschaltet. PKCE (S256) wird standardmäßig verwendet: Jede Autorisierungsanfrage enthält einen ``code_challenge``, und die Token-Anfrage sendet den ``code_verifier``. Setzen Sie ``oic.pkce=false`` in ``system.properties`` nur für einen OP, der PKCE ablehnt (die Administrationsseite hat dafür kein Feld; der Schlüssel wird bei jeder Anmeldung gelesen, ein Neustart ist daher nicht nötig). ``iat`` und ``nbf`` werden nicht geprüft.
 
 Für die Integration mit rollenbasierter Suche siehe :doc:`security-role`.
 
@@ -162,7 +162,7 @@ Konfigurieren Sie die Callback-URL nach der Authentifizierung.
      - Redirect-URL (Callback-URL)
      - ``{oic.base.url}/sso/``
    * - ``oic.base.url``
-     - |Fess| Basis-URL
+     - |Fess|-Basis-URL
      - ``http://localhost:8080``
 
 .. note::
@@ -235,7 +235,7 @@ Wenn Sie |Fess| als Client (RP) auf der OP-Seite registrieren, konfigurieren Sie
 Vom OP zu erhaltende Informationen
 -----------------------------------
 
-Rufen Sie die folgenden Informationen vom Konfigurationsbildschirm oder Discovery-Endpunkt des OP für die |Fess| Konfiguration ab:
+Rufen Sie die folgenden Informationen vom Konfigurationsbildschirm oder Discovery-Endpunkt des OP für die |Fess|-Konfiguration ab:
 
 - **Autorisierungsendpunkt (Authorization Endpoint)**: URL zum Starten der Benutzerauthentifizierung
 - **Token-Endpunkt (Token Endpoint)**: URL zum Abrufen von Token
@@ -279,7 +279,7 @@ Verhalten
 - Der OP sendet einen ``logout_token``-Parameter per POST an ``/sso/logout``. |Fess| antwortet mit ``200``, wenn das Logout erfasst wurde, und sonst mit ``400``, in beiden Fällen mit ``Cache-Control: no-store``.
 - Geprüft werden die Signatur des Logout-Tokens (RS256, RS384, RS512, ES256, ES384 oder ES512 mit einem Schlüssel des ``jwks_uri``-Dokuments), ``iss`` (``oic.issuer``), ``aud`` (``oic.client.id``), ``iat`` und ``exp`` (mit derselben Zeitabweichung von 300 Sekunden wie beim ID-Token; ein Token, das vor mehr als einer Stunde ausgestellt wurde, wird abgelehnt), ``jti``, ``events``, das Fehlen von ``nonce`` und das Vorhandensein von ``sid`` oder ``sub``. Ein Token, das eine Prüfung nicht besteht, und ein bereits angenommenes Token (dieselbe ``jti``) werden mit ``400`` abgelehnt, und keine Sitzung endet. Ist ``oic.jwks.uri`` nicht gesetzt, wird ebenfalls jede Logout-Anfrage mit ``400`` abgelehnt.
 - Enthält das Token ``sid``, endet nur die Sitzung der Anmeldung mit dieser ``sid``. Enthält es nur ``sub``, endet jede Sitzung dieses Benutzers, die geöffnet wurde, bevor |Fess| die Anfrage erhielt. Eine Anmeldung, deren ID-Token keine ``sid`` enthielt, wird durch ein Token mit ``sid`` nicht beendet.
-- Eine Sitzung endet, wenn sie das nächste Mal verwendet wird, und diese Anfrage wird als anonym behandelt. An den OP wird kein Logout zurückgesendet; nur die |Fess|-Sitzung endet. Das Audit-Log erfasst ``SESSION_END`` mit dem ``reason`` ``idp_session_ended`` (siehe :doc:`../install/security`).
+- Eine Sitzung endet, wenn sie das nächste Mal verwendet wird, und diese Anfrage wird als anonym behandelt. An den OP wird kein Logout zurückgesendet; nur die |Fess|-Sitzung endet. Das Audit-Protokoll erfasst ``SESSION_END`` mit dem ``reason`` ``idp_session_ended`` (siehe :doc:`../install/security`).
 - Das Logout wird im Koordinator-Index der Suchmaschine (``fess_config.coordinator``) erfasst, den jeder Knoten liest. Es funktioniert daher mit mehreren Knoten, unabhängig davon, ob die HTTP-Sitzungen mit ``FESS_SESSION_STORE=opensearch`` geteilt werden. Auf dem Knoten, der die Anfrage erhalten hat, endet die Sitzung ohne Verzögerung bei ihrer nächsten Anfrage. Ein anderer Knoten prüft den Eintrag höchstens alle 30 Sekunden, sodass eine Sitzung dort bis zu 30 Sekunden nach der Anfrage weiterbestehen kann.
 - Kann der Koordinator-Index nicht gelesen werden, endet keine Sitzung (es wird eine Warnung protokolliert). Bei einem Token mit nur ``sub`` kann der Zeitpunkt einer Anmeldung mit dem Zeitpunkt verglichen werden, zu dem ein anderer Knoten die Anfrage erhielt; halten Sie daher die Uhren der Knoten synchron.
 - Die erste abgelehnte Anfrage jeder Art wird als Warnung protokolliert, die späteren auf DEBUG-Ebene. Weder Token noch ``sid`` oder ``sub`` werden protokolliert.
@@ -375,7 +375,7 @@ Benutzerinformationen können nicht abgerufen werden
 Debug-Einstellungen
 --------------------
 
-Um Probleme zu untersuchen, können Sie detaillierte OpenID Connect-bezogene Protokolle ausgeben, indem Sie die |Fess| Protokollebene anpassen.
+Um Probleme zu untersuchen, können Sie detaillierte OpenID Connect-bezogene Protokolle ausgeben, indem Sie die |Fess|-Protokollebene anpassen.
 
 In ``app/WEB-INF/classes/log4j2.xml`` können Sie den folgenden Logger hinzufügen, um die Protokollebene zu ändern:
 

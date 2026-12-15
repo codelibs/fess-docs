@@ -39,8 +39,8 @@ Lesen
 
 Geben Sie die Lesung des Vorschlagskandidatenworts an.
 
-Berechtigung
-::::::::::::
+Berechtigungen
+::::::::::::::
 
 Legen Sie Rolleninformationen für das Wort fest.
 Nur Benutzer mit der festgelegten Rolle können das Wort in den Vorschlägen sehen.
@@ -109,7 +109,7 @@ Ab Zeile 2 beschreiben Sie die zusätzlichen Wörter.
 "fess","ふぇす","{role}role1","label1","100"
 
 .. note::
-   Geben Sie in der Spalte „Permissions" jeden Wert mit ``{role}``, ``{user}`` oder ``{group}`` an, etwa ``{role}role1`` (mehrere Werte durch Kommas trennen). Ein Wert ohne Präfix wie ``role1`` wird nicht als Rolle behandelt, und das Wort wird Benutzern mit dieser Rolle nicht vorgeschlagen. Zeilen mit ``(deny)`` werden nicht registriert (siehe „Berechtigung" oben).
+   Geben Sie in der Spalte „Permissions" jeden Wert mit ``{role}``, ``{user}`` oder ``{group}`` an, etwa ``{role}role1`` (mehrere Werte durch Kommas trennen). Ein Wert ohne Präfix wie ``role1`` wird nicht als Rolle behandelt, und das Wort wird Benutzern mit dieser Rolle nicht vorgeschlagen. Zeilen mit ``(deny)`` werden nicht registriert (siehe „Berechtigungen" oben).
 
 
 .. |image0| image:: ../../../resources/images/de/15.11/admin/elevateword-1.png

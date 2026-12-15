@@ -20,8 +20,8 @@ Basis-URL
 Authentifizierung
 =================
 
-Um diese API aufzurufen, ist eine Authentifizierung mit einem Access Token erforderlich, wie in :doc:`api-admin-overview` beschrieben.
-Der Token muss mit der Zugriffsberechtigung für die Admin API (standardmäßig ``Radmin-api``) ausgestattet sein.
+Um diese API aufzurufen, ist eine Authentifizierung mit einem Zugriffstoken erforderlich, wie in :doc:`api-admin-overview` beschrieben.
+Das Zugriffstoken muss mit der Zugriffsberechtigung für die Admin API (standardmäßig ``Radmin-api``) ausgestattet sein.
 Diese Berechtigung kann über den Konfigurationsschlüssel ``api.admin.access.permissions`` geändert werden.
 
 Endpunktliste
@@ -589,5 +589,5 @@ Referenzinformationen
 
 - :doc:`api-admin-overview` - Admin API Übersicht
 - :doc:`api-admin-documents` - API zur Massenregistrierung von Dokumenten
-- :doc:`api-admin-crawlinginfo` - Crawl-Informationen API
+- :doc:`api-admin-crawlinginfo` - Crawl-Informationen-API
 - :doc:`../../admin/searchlist-guide` - Anleitung zur Verwaltung der Suchliste

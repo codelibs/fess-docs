@@ -46,14 +46,14 @@ Wert
 Geben Sie die Kennung zur Klassifizierung von Dokumenten an.
 Geben Sie alphanumerische Zeichen an.
 
-Zielpfad
-::::::::
+Eingeschlossene Pfade
+:::::::::::::::::::::
 
 Konfigurieren Sie Pfade, auf die Labels angewendet werden sollen, mithilfe regulärer Ausdrücke.
 Sie können mehrere Pfade angeben, indem Sie mehrere Zeilen schreiben.
 Dokumente, die mit den hier angegebenen Pfaden übereinstimmen, erhalten das Label.
 
-Ausgeschlossener Pfad
+Ausgeschlossene Pfade
 :::::::::::::::::::::
 
 Konfigurieren Sie Pfade, die vom Crawl-Ziel ausgeschlossen werden sollen, mithilfe regulärer Ausdrücke.

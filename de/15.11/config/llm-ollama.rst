@@ -112,11 +112,11 @@ Minimalkonfiguration
     # LLM-Anbieter auf Ollama setzen
     rag.llm.name=ollama
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
-    # AI-Suchmodus-Funktion aktivieren
+    # KI-Suchmodus-Funktion aktivieren
     rag.chat.enabled=true
 
     # Ollama-URL (lokale Umgebung)
@@ -138,11 +138,11 @@ Empfohlene Konfiguration (Produktionsumgebung)
     # LLM-Anbieter-Einstellungen
     rag.llm.name=ollama
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
-    # AI-Suchmodus-Funktion aktivieren
+    # KI-Suchmodus-Funktion aktivieren
     rag.chat.enabled=true
 
     # Ollama-URL
@@ -647,7 +647,7 @@ Verbindungsfehler
 Modell nicht gefunden
 ---------------------
 
-**Symptom**: Log gibt „Configured model not found" aus
+**Symptom**: Das Protokoll enthält „Configured model not found"
 
 **Lösung**:
 
@@ -663,7 +663,7 @@ Modell nicht gefunden
 Timeout
 -------
 
-**Symptom**: Anfragen laufen in Timeout
+**Symptom**: Anfragen führen zu einem Timeout
 
 **Lösung**:
 
@@ -676,7 +676,7 @@ Timeout
 Debug-Einstellungen
 -------------------
 
-Zur Untersuchung von Problemen können Sie den Log-Level von |Fess| anpassen, um detaillierte Logs zu Ollama auszugeben.
+Zur Untersuchung von Problemen können Sie die Protokollebene von |Fess| anpassen, um detaillierte Protokolle zu Ollama auszugeben.
 
 ``app/WEB-INF/classes/log4j2.xml``:
 

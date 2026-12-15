@@ -45,8 +45,8 @@ Segmentierung
 Wenn das Wort aus zusammengesetzten Wörtern besteht, kann es so konfiguriert werden, dass es auch bei der Suche nach segmentierten Wörtern gefunden wird.
 Zum Beispiel können Sie „全文検索エンジン" als „全文 検索 エンジン" eingeben, damit auch nach segmentierten Wörtern gesucht werden kann.
 
-Lesung
-::::::
+Lesen
+:::::
 
 Geben Sie die Lesung des als Token eingegebenen Worts in Katakana ein.
 Wenn Sie segmentiert haben, geben Sie die Lesung segmentiert ein.

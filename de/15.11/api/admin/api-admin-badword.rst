@@ -5,7 +5,7 @@ BadWord API
 Übersicht
 =========
 
-Die BadWord API dient zur Verwaltung von verbotenen Wörtern (Bad Words) in |Fess|.
+Die BadWord API dient zur Verwaltung von Ausschlusswörtern (Bad Words) in |Fess|.
 Diese Wörter werden aus Suchvorschlägen ausgeschlossen.
 
 Basis-URL
@@ -27,28 +27,28 @@ Endpunktliste
      - Beschreibung
    * - GET
      - /settings
-     - Bad Word Liste abrufen
+     - Liste der Ausschlusswörter abrufen
    * - GET
      - /setting/{id}
-     - Bad Word abrufen
+     - Ausschlusswort abrufen
    * - POST
      - /setting
-     - Bad Word erstellen
+     - Ausschlusswort erstellen
    * - PUT
      - /setting
-     - Bad Word aktualisieren
+     - Ausschlusswort aktualisieren
    * - DELETE
      - /setting/{id}
-     - Bad Word löschen
+     - Ausschlusswort löschen
    * - POST
      - /upload
-     - Bad Word CSV hochladen
+     - CSV-Datei mit Ausschlusswörtern hochladen
    * - GET
      - /download
-     - Bad Word CSV herunterladen
+     - CSV-Datei mit Ausschlusswörtern herunterladen
 
-Bad Word Liste abrufen
-======================
+Liste der Ausschlusswörter abrufen
+==================================
 
 Request
 -------
@@ -79,9 +79,9 @@ Parameter
    * - ``id``
      - String
      - Nein
-     - Auf das Bad Word mit der angegebenen ID einschränken
+     - Auf das Ausschlusswort mit der angegebenen ID einschränken
 
-Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte in der URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
+Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
 
 Response
 --------
@@ -101,8 +101,8 @@ Response
       }
     }
 
-Bad Word abrufen
-================
+Ausschlusswort abrufen
+======================
 
 Request
 -------
@@ -126,8 +126,8 @@ Response
       }
     }
 
-Bad Word erstellen
-==================
+Ausschlusswort erstellen
+========================
 
 Request
 -------
@@ -173,8 +173,8 @@ Response
       }
     }
 
-Bad Word aktualisieren
-======================
+Ausschlusswort aktualisieren
+============================
 
 Request
 -------
@@ -208,8 +208,8 @@ Response
       }
     }
 
-Bad Word löschen
-================
+Ausschlusswort löschen
+======================
 
 Request
 -------
@@ -231,10 +231,10 @@ Response
       }
     }
 
-Bad Word CSV hochladen
-======================
+CSV-Datei mit Ausschlusswörtern hochladen
+=========================================
 
-Registriert Bad Words gesammelt aus einer CSV-Datei. Die Datei wird als ``multipart/form-data`` gesendet. Der Import wird serverseitig asynchron ausgeführt.
+Registriert Ausschlusswörter gesammelt aus einer CSV-Datei. Die Datei wird als ``multipart/form-data`` gesendet. Der Import wird serverseitig asynchron ausgeführt.
 
 Request
 -------
@@ -256,13 +256,13 @@ Parameter
      - Beschreibung
    * - ``badWordFile``
      - Ja
-     - Hochzuladende Bad-Word-CSV-Datei
+     - Hochzuladende CSV-Datei mit Ausschlusswörtern
 
 CSV-Format
 ~~~~~~~~~~
 
 - Die erste Zeile wird als Kopfzeile übersprungen (der Spaltenname ist beliebig; beim Herunterladen wird ``BadWord`` ausgegeben).
-- Ab der zweiten Zeile wird pro Zeile ein Bad Word als ``suggest_word`` angegeben.
+- Ab der zweiten Zeile wird pro Zeile ein Ausschlusswort als ``suggest_word`` angegeben.
 - Ein Wort mit mehr als 120 Zeichen wird nicht registriert, sondern übersprungen, und eine Warnung wird in ``fess.log`` geschrieben (das Löschen mit ``--`` ist nicht betroffen).
 - Zeilen, deren Wert nur aus Leerzeichen besteht, werden ignoriert.
 - Stellen Sie einem Wort ``--`` voran, um es zu löschen (z. B. löscht ``--spam`` das Wort ``spam``).
@@ -284,11 +284,11 @@ Response
       }
     }
 
-Bad Word CSV herunterladen
-==========================
+CSV-Datei mit Ausschlusswörtern herunterladen
+=============================================
 
-Lädt die registrierten Bad Words als CSV-Datei (``badword.csv``) herunter. Die Antwort ist ein Stream vom Typ ``application/octet-stream``.
-Die CSV-Datei enthält in der ersten Zeile eine ``BadWord``-Kopfzeile, gefolgt von einem registrierten Bad Word pro Zeile.
+Lädt die registrierten Ausschlusswörter als CSV-Datei (``badword.csv``) herunter. Die Antwort ist ein Stream vom Typ ``application/octet-stream``.
+Die CSV-Datei enthält in der ersten Zeile eine ``BadWord``-Kopfzeile, gefolgt von einem registrierten Ausschlusswort pro Zeile.
 
 Request
 -------
@@ -300,8 +300,8 @@ Request
 Verwendungsbeispiele
 ====================
 
-Liste der Bad Words abrufen
----------------------------
+Liste der Ausschlusswörter abrufen
+----------------------------------
 
 .. code-block:: bash
 
@@ -346,4 +346,4 @@ Referenzinformationen
 - :doc:`api-admin-overview` - Admin API Übersicht
 - :doc:`api-admin-suggest` - Suggest API
 - :doc:`api-admin-elevateword` - ElevateWord API
-- :doc:`../../admin/badword-guide` - Bad Word Verwaltungsanleitung
+- :doc:`../../admin/badword-guide` - Ausschlusswort-Verwaltungsanleitung

@@ -337,5 +337,5 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-elevateword` - Elevate Word API
-- :doc:`../../admin/keymatch-guide` - KeyMatch Verwaltungsanleitung
+- :doc:`api-admin-elevateword` - ElevateWord API
+- :doc:`../../admin/keymatch-guide` - KeyMatch-Verwaltungsanleitung

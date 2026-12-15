@@ -156,6 +156,6 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-stats` - Statistik API
-- :doc:`api-admin-general` - Allgemeine Einstellungen API
-- :doc:`../../admin/systeminfo-guide` - Systeminformationen Anleitung
+- :doc:`api-admin-stats` - Statistik-API
+- :doc:`api-admin-general` - API für allgemeine Einstellungen
+- :doc:`../../admin/systeminfo-guide` - Systeminformationen-Anleitung

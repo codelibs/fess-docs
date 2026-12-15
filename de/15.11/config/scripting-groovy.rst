@@ -56,13 +56,13 @@ Zeichenkettenoperationen
 
     // Ersetzung
     title.replace("alt", "neu")
-    title.replaceAll(/\s+/, " ")  // Regulaerer Ausdruck
+    title.replaceAll(/\s+/, " ")  // Regulärer Ausdruck
 
     // Teilen und Verbinden
     def tags = "tag1,tag2,tag3".split(",")
     def joined = tags.join(", ")
 
-    // Gross-/Kleinschreibung aendern
+    // Groß-/Kleinschreibung ändern
     title.toUpperCase()
     title.toLowerCase()
 
@@ -94,13 +94,13 @@ Bedingte Verzweigung
         return "Inaktiv"
     }
 
-    // Ternaerer Operator
+    // Ternärer Operator
     def result = data.count > 0 ? "Vorhanden" : "Keine"
 
     // Elvis-Operator (Null-Koaleszenz-Operator)
     def value = data.title ?: "Ohne Titel"
 
-    // Sichere Navigationsoperator
+    // Safe-Navigation-Operator
     def length = data.content?.length() ?: 0
 
 Schleifenverarbeitung
@@ -124,13 +124,13 @@ Schleifenverarbeitung
 Datenspeicher-Skripte
 =====================
 
-Beispiele fuer Skripte zur Datenspeicher-Konfiguration.
+Beispiele für Skripte zur Datenspeicher-Konfiguration.
 
 .. note::
-   In Datenspeicher-Skripten wird jede ``Feldname=Ausdruck``-Zeile unabhaengig als einzelner Ausdruck ausgewertet.
-   Daher koennen ``import``-Anweisungen, mehrzeilige ``def``-Deklarationen und mehrzeilige Kontrollstrukturen, die mehrere Felder gleichzeitig setzen (z. B. ``if``-Bloecke), nicht verwendet werden.
-   Wenn Sie Java-Klassen verwenden, schreiben Sie diese als einzelnen Ausdruck mit vollstaendig qualifiziertem Klassennamen (FQCN), und verwenden Sie fuer bedingte Werte den Ternaeroperator pro Feld (zum Beispiel ``url=data.published ? data.url : null`` ).
-   Der hier verwendete Variablenname ``data`` ist nur ein Beispiel; der tatsaechliche Variablenname haengt vom verwendeten Datenspeicher-Konnektor ab. Details finden Sie unter :doc:`../admin/dataconfig-guide`.
+   In Datenspeicher-Skripten wird jede ``Feldname=Ausdruck``-Zeile unabhängig als einzelner Ausdruck ausgewertet.
+   Daher können ``import``-Anweisungen, mehrzeilige ``def``-Deklarationen und mehrzeilige Kontrollstrukturen, die mehrere Felder gleichzeitig setzen (z. B. ``if``-Blöcke), nicht verwendet werden.
+   Wenn Sie Java-Klassen verwenden, schreiben Sie diese als einzelnen Ausdruck mit vollständig qualifiziertem Klassennamen (FQCN), und verwenden Sie für bedingte Werte den Ternäroperator pro Feld (zum Beispiel ``url=data.published ? data.url : null`` ).
+   Der hier verwendete Variablenname ``data`` ist nur ein Beispiel; der tatsächliche Variablenname hängt vom verwendeten Datenspeicher-Konnektor ab. Details finden Sie unter :doc:`../admin/dataconfig-guide`.
 
 Grundlegendes Mapping
 ---------------------
@@ -167,7 +167,7 @@ Inhaltsverarbeitung
     // Mehrere Felder kombinieren
     content=data.title + "\n" + data.description + "\n" + data.body
 
-    // Laengenbeschraenkung
+    // Längenbeschränkung
     content=data.content.length() > 10000 ? data.content.substring(0, 10000) : data.content
 
 Datumsverarbeitung
@@ -181,10 +181,10 @@ Datumsverarbeitung
     // Konvertierung von Epochensekunden
     last_modified=new Date(data.timestamp * 1000L)
 
-Verfuegbare Objekte
+Verfügbare Objekte
 ===================
 
-Die in Skripten verfuegbaren Objekte variieren je nach Ausfuehrungskontext.
+Die in Skripten verfügbaren Objekte variieren je nach Ausführungskontext.
 
 .. list-table::
    :header-rows: 1
@@ -195,33 +195,33 @@ Die in Skripten verfuegbaren Objekte variieren je nach Ausfuehrungskontext.
      - Beschreibung
    * - Alle Kontexte
      - ``container``
-     - DI-Container. Wird fuer den Zugriff auf Komponenten ueber ``container.getComponent("...")`` verwendet
+     - DI-Container. Wird für den Zugriff auf Komponenten über ``container.getComponent("...")`` verwendet
    * - Geplante Aufgaben
      - ``executor``
-     - Job-Ausfuehrungssteuerung ( ``JobExecutor`` ). Erforderlich fuer die Unterstuetzung des Jobstopps
+     - Job-Ausführungssteuerung ( ``JobExecutor`` ). Erforderlich für die Unterstützung des Jobstopps
    * - Datenspeicher
-     - (Connector-spezifisch)
-     - Von jedem Datenspeicher bereitgestellte Datensatzvariablen. Der Variablenname haengt vom Konnektor ab
+     - (Konnektor-spezifisch)
+     - Von jedem Datenspeicher bereitgestellte Datensatzvariablen. Der Variablenname hängt vom Konnektor ab
    * - Pfad-Mapping
      - ``url`` , ``matcher``
-     - Die zu konvertierende URL-Zeichenkette und das Ergebnis des Regulaerausdruck-Abgleichs ( ``Matcher`` ). Verfuegbar in Ersetzungseinstellungen mit dem Praefix ``groovy:``
+     - Die zu konvertierende URL-Zeichenkette und das Ergebnis des Regulärausdruck-Abgleichs ( ``Matcher`` ). Verfügbar in Ersetzungseinstellungen mit dem Präfix ``groovy:``
    * - Dokument-Boost
      - (Dokumentfelder)
-     - Jedes Feld des Zieldokuments ist als Variable verfuegbar (wird in Bedingungs- und Boost-Wert-Ausdruecken verwendet)
+     - Jedes Feld des Zieldokuments ist als Variable verfügbar (wird in Bedingungs- und Boost-Wert-Ausdrücken verwendet)
 
 Geplante Aufgaben-Skripte
 =========================
 
-Beispiele fuer Groovy-Skripte in geplanten Aufgaben.
-In geplanten Aufgaben sind ``container`` und ``executor`` verfuegbar.
-Durch Uebergabe von ``executor`` an die ``execute()``-Methode des Jobs wird die Jobstoppsteuerung aktiviert.
+Beispiele für Groovy-Skripte in geplanten Aufgaben.
+In geplanten Aufgaben sind ``container`` und ``executor`` verfügbar.
+Durch Übergabe von ``executor`` an die ``execute()``-Methode des Jobs wird die Jobstoppsteuerung aktiviert.
 
 .. note::
-   Ein geplantes Aufgaben-Skript wird als vollstaendiges Groovy-Skript in einem einzigen Durchlauf ausgewertet.
-   Daher koennen Sie im Gegensatz zu Datenspeicher-Skripten ``import``-Anweisungen, mehrzeilige ``def``-Deklarationen und mehrzeilige Kontrollstrukturen verwenden.
-   Die nachfolgenden Beispiele unter „Java-Klassen verwenden", „Zugriff auf Fess-Komponenten", „Fehlerbehandlung" und „Debugging und Protokollausgabe" setzen ebenfalls diesen vollstaendigen Skript-Kontext voraus.
+   Ein geplantes Aufgaben-Skript wird als vollständiges Groovy-Skript in einem einzigen Durchlauf ausgewertet.
+   Daher können Sie im Gegensatz zu Datenspeicher-Skripten ``import``-Anweisungen, mehrzeilige ``def``-Deklarationen und mehrzeilige Kontrollstrukturen verwenden.
+   Die nachfolgenden Beispiele unter „Java-Klassen verwenden", „Zugriff auf Fess-Komponenten", „Fehlerbehandlung" und „Debugging und Protokollausgabe" setzen ebenfalls diesen vollständigen Skript-Kontext voraus.
 
-Crawl-Aufgabe ausfuehren
+Crawl-Aufgabe ausführen
 ------------------------
 
 ::
@@ -238,13 +238,13 @@ Bedingtes Crawling
     def cal = Calendar.getInstance()
     def hour = cal.get(Calendar.HOUR_OF_DAY)
 
-    // Nur ausserhalb der Geschaeftszeiten crawlen
+    // Nur außerhalb der Geschäftszeiten crawlen
     if (hour < 9 || hour >= 18) {
         return container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor)
     }
     return "Waehrend der Geschaeftszeiten uebersprungen"
 
-Mehrere Aufgaben nacheinander ausfuehren
+Mehrere Aufgaben nacheinander ausführen
 ----------------------------------------
 
 ::
@@ -254,7 +254,7 @@ Mehrere Aufgaben nacheinander ausfuehren
     // Suggest aktualisieren
     results << container.getComponent("suggestJob").logLevel("info").sessionId("SUGGEST").execute(executor)
 
-    // Crawl ausfuehren
+    // Crawl ausführen
     results << container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor)
 
     return results.join("\n")
@@ -262,7 +262,7 @@ Mehrere Aufgaben nacheinander ausfuehren
 Java-Klassen verwenden
 ======================
 
-Innerhalb von Groovy-Skripten koennen Sie Java-Standardbibliotheken und Fess-Klassen verwenden.
+Innerhalb von Groovy-Skripten können Sie Java-Standardbibliotheken und Fess-Klassen verwenden.
 
 Datum und Uhrzeit
 -----------------
@@ -296,13 +296,13 @@ HTTP-Kommunikation
     def response = url.text
 
 .. warning::
-   Der Zugriff auf externe Ressourcen beeintraechtigt die Leistung,
+   Der Zugriff auf externe Ressourcen beeinträchtigt die Leistung,
    halten Sie ihn daher auf ein Minimum.
 
 Zugriff auf Fess-Komponenten
 ============================
 
-Sie koennen mit ``container`` auf Fess-Komponenten zugreifen.
+Sie können mit ``container`` auf Fess-Komponenten zugreifen.
 
 System-Helfer
 -------------
@@ -320,19 +320,19 @@ Konfigurationswerte abrufen
     def fessConfig = container.getComponent("fessConfig")
     def indexName = fessConfig.getIndexDocumentUpdateIndex()
 
-Suchen ausfuehren
+Suchen ausführen
 -----------------
 
 ::
 
     def searchHelper = container.getComponent("searchHelper")
-    // Suchparameter festlegen und Suche ausfuehren
+    // Suchparameter festlegen und Suche ausführen
 
 Fehlerbehandlung
 ================
 
-``import``-Anweisungen muessen am Anfang des Skripts stehen (sie koennen nicht innerhalb von Bloecken wie ``try-catch`` platziert werden).
-Mit ``try-catch`` koennen Ausnahmen abgefangen und Job-Fehler gesteuert werden.
+``import``-Anweisungen müssen am Anfang des Skripts stehen (sie können nicht innerhalb von Blöcken wie ``try-catch`` platziert werden).
+Mit ``try-catch`` können Ausnahmen abgefangen und Job-Fehler gesteuert werden.
 
 ::
 
@@ -377,15 +377,15 @@ Best Practices
 ==============
 
 1. **Einfach halten**: Komplexe Logik vermeiden und lesbaren Code schreiben
-2. **Null-Pruefungen**: ``?.`` und ``?:`` Operatoren nutzen
+2. **Null-Prüfungen**: ``?.`` und ``?:`` Operatoren nutzen
 3. **Ausnahmebehandlung**: Unerwartete Fehler mit geeignetem try-catch behandeln
-4. **Protokollausgabe**: Protokolle fuer einfacheres Debugging ausgeben
+4. **Protokollausgabe**: Protokolle für einfacheres Debugging ausgeben
 5. **Leistung**: Zugriff auf externe Ressourcen minimieren
 
 Referenzinformationen
 =====================
 
-- `Groovy Offizielle Dokumentation <https://groovy-lang.org/documentation.html>`__
+- `Offizielle Groovy-Dokumentation <https://groovy-lang.org/documentation.html>`__
 - :doc:`scripting-overview` - Skripting-Übersicht
 - :doc:`scripting-javascript` - JavaScript-Skripting-Leitfaden (die Standard-Skriptsprache)
 - :doc:`../admin/dataconfig-guide` - Datenspeicher-Konfigurationsleitfaden

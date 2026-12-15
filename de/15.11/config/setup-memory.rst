@@ -171,7 +171,7 @@ Die Standardkonfiguration umfasst folgende Optimierungen:
    * - ``-XX:+UseG1GC``
      - Verwendung des G1-Garbage-Collectors
    * - ``-XX:MaxGCPauseMillis=60000``
-     - Maximales GC-Pausenzeit-Ziel (60 Sekunden) – ein bewusst lockeres Ziel für Crawler-Workloads (typischer Standardwert ~200 ms)
+     - Ziel für die maximale GC-Pausenzeit (60 Sekunden) – ein bewusst lockeres Ziel für Crawler-Workloads (typischer Standardwert ~200 ms)
    * - ``-XX:-HeapDumpOnOutOfMemoryError``
      - Deaktivierung von Heap-Dumps bei OutOfMemory
 
@@ -418,7 +418,7 @@ OutOfMemoryError tritt auf
 
 1. Erhöhen Sie ``FESS_HEAP_SIZE``.
 2. Beschränken Sie die Anzahl gleichzeitiger Zugriffe.
-3. Senken Sie den Log-Level, um Speichernutzung durch Protokollierung zu reduzieren.
+3. Senken Sie die Protokollebene, um Speichernutzung durch Protokollierung zu reduzieren.
 
 **Crawler:**
 

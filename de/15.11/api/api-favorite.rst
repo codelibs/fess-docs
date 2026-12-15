@@ -36,7 +36,7 @@ Anfrageparameter
 .. list-table:: Anfrageparameter
 
    * - ``query_id``
-     - Undurchsichtiger ``query_id`` (query, Pflicht, str), der von der Such-API (``/search``) zurückgegeben wird.
+     - Undurchsichtige ``query_id`` (query, Pflicht, str), die von der Such-API (``/search``) zurückgegeben wird.
 
 Tabelle: Anfrageparameter
 
@@ -201,7 +201,7 @@ Tabelle: Anfrageparameter
 Anfrage-Body
 ~~~~~~~~~~~~
 
-Sendet ein JSON (FavoritePostRequest) mit ``Content-Type: application/json`` (Zeichensatz UTF-8) und den folgenden Feldern. Die maximale Größe des Anfrage-Bodys beträgt 1 KiB (1024 Byte); wird diese überschritten, wird ``payload_too_large`` (413) zurückgegeben.
+Senden Sie ein JSON (FavoritePostRequest) mit ``Content-Type: application/json`` (Zeichensatz UTF-8) und den folgenden Feldern. Die maximale Größe des Anfrage-Bodys beträgt 1 KiB (1024 Byte); wird diese überschritten, wird ``payload_too_large`` (413) zurückgegeben.
 
 ::
 
@@ -213,7 +213,7 @@ Sendet ein JSON (FavoritePostRequest) mit ``Content-Type: application/json`` (Ze
 .. list-table:: Anfrage-Body
 
    * - ``query_id``
-     - Undurchsichtiger ``query_id`` (str, Pflicht), der von der Such-API (``/search``) zurückgegeben wird.
+     - Undurchsichtige ``query_id`` (str, Pflicht), die von der Such-API (``/search``) zurückgegeben wird.
 
 Tabelle: Anfrage-Body
 

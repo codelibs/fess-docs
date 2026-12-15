@@ -494,5 +494,4 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`../../admin/dict-guide` - Wörterbuch Verwaltungsanleitung
-- :doc:`../../admin/synonym-guide` - Synonym Verwaltungsanleitung
+- :doc:`../../admin/dict-guide` - Wörterbuch-Verwaltungsanleitung

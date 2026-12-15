@@ -40,7 +40,7 @@ Das Embedding von Inhalts-Chunks unterstützt die folgenden Modelle.
      - bis zu 96
 
 Das Embedding-Modell wird anhand des Basismodellnamens innerhalb der konfigurierten ID erkannt: einer Basismodell-ID, einer regionsübergreifenden Inferenzprofil-ID (``us.``, ``eu.``, ``global.`` ...) oder eines ARN, der eine davon enthält.
-Anwendungs-Inferenzprofile haben undurchsichtige IDs und werden nicht erkannt.
+Anwendungs-Inferenzprofile haben IDs, die keinen Modellnamen enthalten, und werden nicht erkannt.
 
 .. note::
    Welche Modelle in welcher Region verfügbar sind, finden Sie unter `Supported foundation models in Amazon Bedrock <https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html>`__.
@@ -56,7 +56,7 @@ Plugin-Installation
 ===================
 
 Die Bedrock-Integration wird als Plugin ``fess-llm-bedrock`` bereitgestellt.
-Installieren Sie es in der Administrationsoberfläche unter „System" > „Plugins" oder legen Sie die JAR-Datei manuell ab und starten Sie |Fess| neu.
+Installieren Sie es in der Administrationsoberfläche unter „System" > „Plugin" oder legen Sie die JAR-Datei manuell ab und starten Sie |Fess| neu.
 
 ::
 
@@ -199,7 +199,7 @@ Die Zugangsdaten stammen aus der ersten der folgenden Quellen, die sie bereitste
 6. der EC2-Instance-Metadata-Service (Instanzprofil)
 
 Die JVM-Systemeigenschaften (Quelle 1) erreichen nur den Webprozess von |Fess|.
-Die Einbettung von Inhalts-Chunks (Dokumenten) läuft in einer separaten Kind-JVM; verwenden Sie dafür daher Umgebungsvariablen, ein gemeinsames Zugangsdatenprofil oder eine IAM-Rolle oder wiederholen Sie die Optionen ``-Daws.*`` in ``jvm.chunk.options``.
+Die Einbettung von Inhalts-Chunks (Dokumenten) läuft in einem separaten Kindprozess (eigene JVM); verwenden Sie dafür daher Umgebungsvariablen, ein gemeinsames Zugangsdatenprofil oder eine IAM-Rolle oder wiederholen Sie die Optionen ``-Daws.*`` in ``jvm.chunk.options``.
 
 Die Region stammt immer aus ``rag.llm.bedrock.region``; ``AWS_REGION`` wird nicht gelesen.
 Profile, die IAM Identity Center (SSO) verwenden, werden nicht unterstützt.
@@ -344,7 +344,7 @@ Anders als ``rag.llm.bedrock.*`` werden diese Schlüssel nicht aus ``fess_config
      - Obergrenze einer einzelnen Backoff-Wartezeit, ``Retry-After`` eingeschlossen (in Millisekunden)
      - ``60000``
 
-``content_chunker.embedding.dimension`` muss eine Größe sein, die das Modell erzeugt (siehe `Unterstützte Modelle`_); andernfalls wird der Embedding-Anbieter mit einem ERROR-Log als nicht verfügbar gemeldet.
+``content_chunker.embedding.dimension`` muss eine Größe sein, die das Modell erzeugt (siehe `Unterstützte Modelle`_); andernfalls wird der Embedding-Anbieter mit einer ERROR-Meldung als nicht verfügbar gemeldet.
 Dokumente werden mit Coheres ``input_type=search_document`` und Anfragen mit ``search_query`` eingebettet.
 Cohere Embed v3 akzeptiert höchstens 2048 Zeichen pro Text. Bedrock weist einen längeren Text mit ``400 ValidationException`` ab, unabhängig davon, was ``truncate`` festlegt; das Plugin kürzt oder teilt Texte nicht.
 ``truncate`` (``END``, wenn nicht gesetzt) gilt nur für einen Text innerhalb von 2048 Zeichen, der 512 Tokens überschreitet.
@@ -369,7 +369,7 @@ Eine fehlgeschlagene Abfrage der Zugangsdaten wird 60 Sekunden lang gemerkt, sod
 Zugriff verweigert
 ------------------
 
-Ein ``403`` mit ``type=AccessDeniedException`` im WARN-Log bedeutet, dass der API-Schlüssel oder der IAM-Principal das Modell nicht aufrufen darf.
+Ein ``403`` mit ``type=AccessDeniedException`` im WARN-Protokoll bedeutet, dass der API-Schlüssel oder der IAM-Principal das Modell nicht aufrufen darf.
 Prüfen Sie die oben genannten IAM-Berechtigungen sowie, ob das Modell von Ihrem Konto aus in der konfigurierten Region genutzt werden kann.
 
 Validierungsfehler
@@ -386,7 +386,7 @@ API-Schlüssel, AWS-Zugangsdaten und Signaturen werden von diesen Loggern nie ge
 
 .. warning::
    Zwei andere Logger schreiben bei DEBUG Zugangsdaten: Das Wire-Logging des Apache HttpClient schreibt den ``Authorization``-Header, und der Signierer des AWS SDK (``software.amazon.awssdk.http.auth.aws.internal.signer``) schreibt die kanonische Anfrage, einschließlich des ``x-amz-security-token`` temporärer Zugangsdaten.
-   Wird |Fess| mit dem Root-Log-Level DEBUG gestartet, sind beide aktiviert; belassen Sie ``org.apache.hc`` und ``software.amazon.awssdk`` bei INFO oder höher.
+   Wird |Fess| mit der Root-Protokollebene DEBUG gestartet, sind beide aktiviert; belassen Sie ``org.apache.hc`` und ``software.amazon.awssdk`` bei INFO oder höher.
 
 Weiterführende Informationen
 ============================

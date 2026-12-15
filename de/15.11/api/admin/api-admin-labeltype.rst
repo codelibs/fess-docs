@@ -13,7 +13,7 @@ verwendet werden.
 Informationen zur Authentifizierung sowie zu den gemeinsamen Spezifikationen von Antworten
 (``status``-Code, ``version``-Feld, Fehlerformat, HTTP-Statuscodes usw.) finden Sie unter
 :doc:`api-admin-overview`.
-Für den Zugriff auf diese API ist ein Access Token mit Admin-API-Berechtigung (``admin-api``)
+Für den Zugriff auf diese API ist ein Zugriffstoken mit Admin-API-Berechtigung (``admin-api``)
 im Header ``Authorization: Bearer <Access Token>`` erforderlich.
 
 Basis-URL
@@ -369,4 +369,4 @@ Siehe auch
 
 - :doc:`api-admin-overview` - Admin API Übersicht
 - :doc:`../api-search` - Such-API
-- :doc:`../../admin/labeltype-guide` - Label-Typ Verwaltungsanleitung
+- :doc:`../../admin/labeltype-guide` - Label-Typ-Verwaltungsanleitung

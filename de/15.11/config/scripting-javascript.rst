@@ -122,7 +122,7 @@ Zeichenkettenoperationen
     const tags = "tag1,tag2,tag3".split(",");
     const joined = tags.join(", ");
 
-    // Gross-/Kleinschreibung ändern
+    // Groß-/Kleinschreibung ändern
     title.toUpperCase()
     title.toLowerCase()
 
@@ -272,7 +272,7 @@ Die in Skripten verfügbaren Objekte variieren je nach Ausführungskontext.
      - ``executor``
      - Job-Ausführungssteuerung ( ``JobExecutor`` ). Erforderlich für die Unterstützung des Jobstopps
    * - Datenspeicher
-     - (Connector-spezifisch)
+     - (Konnektor-spezifisch)
      - Von jedem Datenspeicher bereitgestellte Datensatzvariablen. Der Variablenname hängt vom Konnektor ab
    * - Pfad-Mapping
      - ``url`` , ``matcher``

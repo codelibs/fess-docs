@@ -28,34 +28,34 @@ Beispiel für eine lokale Umgebung:
 Authentifizierung
 =================
 
-Für den Zugriff auf die Admin API ist eine Authentifizierung mit einem Access Token erforderlich.
+Für den Zugriff auf die Admin API ist eine Authentifizierung mit einem Zugriffstoken erforderlich.
 
-Access Token erhalten
----------------------
+Zugriffstoken erhalten
+----------------------
 
 1. Melden Sie sich in der Administrationsoberfläche an
-2. Navigieren Sie zu "System" -> "Access Token"
+2. Navigieren Sie zu "System" -> "Zugriffstoken"
 3. Klicken Sie auf "Neu erstellen"
 4. Geben Sie einen Token-Namen ein und legen Sie im Feld "Berechtigungen" die dem Token zu erteilenden Berechtigungen fest (für die Nutzung der Admin API geben Sie ``{role}admin-api`` ein)
-5. Klicken Sie auf "Erstellen", um den Token zu erhalten
+5. Klicken Sie auf "Erstellen", um das Token zu erhalten
 
 Token verwenden
 ---------------
 
-Fügen Sie den Access Token in den Request-Header ein:
+Fügen Sie das Zugriffstoken in den Request-Header ein:
 
 ::
 
     Authorization: Bearer <Access Token>
 
-Sie können ``Bearer`` auch weglassen und nur den Token angeben:
+Sie können ``Bearer`` auch weglassen und nur das Token angeben:
 
 ::
 
     Authorization: <Access Token>
 
 Eine Angabe als Query-Parameter ist ebenfalls möglich, ist aber standardmäßig deaktiviert. Wenn Sie in
-``fess_config.properties`` unter ``api.access.token.request.parameter`` einen Parameternamen festlegen, können Sie den
+``fess_config.properties`` unter ``api.access.token.request.parameter`` einen Parameternamen festlegen, können Sie das
 Token unter diesem Namen übergeben (da der Standardwert leer ist, ist nur die Angabe über den Header wirksam).
 Wenn Sie zum Beispiel ``api.access.token.request.parameter=token`` festlegen:
 
@@ -75,11 +75,11 @@ Erforderliche Berechtigungen
 ----------------------------
 
 Der Zugriff auf die Admin API wird nicht pro Funktion, sondern über ein einziges Berechtigungsset gesteuert. Um einen
-beliebigen Endpunkt der Admin API zu nutzen, muss dem Access Token eine der Berechtigungen erteilt sein, die in
+beliebigen Endpunkt der Admin API zu nutzen, muss dem Zugriffstoken eine der Berechtigungen erteilt sein, die in
 ``fess_config.properties`` unter ``api.admin.access.permissions`` festgelegt sind.
 
 Der Standardwert ist ``Radmin-api``, was die kodierte Form der Rolle ``admin-api`` ist
-(das vorangestellte ``R`` ist der Wert von ``role.search.role.prefix``). Wenn Sie beim Erstellen des Access Tokens
+(das vorangestellte ``R`` ist der Wert von ``role.search.role.prefix``). Wenn Sie beim Erstellen des Zugriffstokens
 im Berechtigungsfeld ``{role}admin-api`` eingeben, wird dies intern als ``Radmin-api`` gespeichert.
 
 .. note::
@@ -347,14 +347,14 @@ Die tatsächlich zurückgegebenen HTTP-Statuscodes sind wie folgt.
      - Beschreibung
    * - 200
      - Normale Antwort. Neben dem Erfolgsfall (``status: 0``) werden auch die meisten Fehler mit diesem Code
-       zurückgegeben. Wenn beispielsweise der Access Token nicht angegeben oder ungültig ist oder die Berechtigung
+       zurückgegeben. Wenn beispielsweise das Zugriffstoken nicht angegeben oder ungültig ist oder die Berechtigung
        fehlt, wird ``status: 3``, bei einem Systemfehler ``status: 2`` zurückgegeben, jeweils mit HTTP ``200``.
    * - 400
      - Validierungsfehler der Request-Parameter. Das Feld ``status`` im Antwortkörper ist ``1``.
        Auch beim Versuch, eine nicht vorhandene Ressource abzurufen, wird dieser Code zurückgegeben.
    * - 401
      - Wenn eine Ausnahme im Zusammenhang mit der Login-Authentifizierung auftritt. Das Feld ``status`` im Antwortkörper ist ``3``.
-       Hinweis: Wenn der Access Token nicht angegeben oder ungültig ist, wird nicht dieser Code, sondern HTTP ``200`` mit
+       Hinweis: Wenn das Zugriffstoken nicht angegeben oder ungültig ist, wird nicht dieser Code, sondern HTTP ``200`` mit
        ``status: 3`` zurückgegeben.
 
 .. note::
@@ -405,7 +405,7 @@ Index-Verwaltung
    * - :doc:`api-admin-crawlinginfo`
      - Crawl-Informationen
    * - :doc:`api-admin-failureurl`
-     - Fehlgeschlagene URL-Verwaltung
+     - Verwaltung fehlgeschlagener URLs
    * - :doc:`api-admin-backup`
      - Backup/Wiederherstellung
    * - :doc:`api-admin-maintenance`
@@ -463,7 +463,7 @@ Such-Tuning
    * - :doc:`api-admin-elevateword`
      - Elevate Word
    * - :doc:`api-admin-badword`
-     - Verbotene Wörter
+     - Ausschlusswörter
    * - :doc:`api-admin-relatedcontent`
      - Verwandte Inhalte
    * - :doc:`api-admin-relatedquery`
@@ -562,4 +562,4 @@ Referenzinformationen
 =====================
 
 - :doc:`../api-overview` - API-Übersicht
-- :doc:`../../admin/accesstoken-guide` - Access Token Verwaltungsanleitung
+- :doc:`../../admin/accesstoken-guide` - Zugriffstoken-Verwaltungsanleitung

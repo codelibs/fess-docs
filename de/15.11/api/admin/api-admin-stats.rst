@@ -20,7 +20,7 @@ Basis-URL
 
     /api/admin/stats
 
-Für den Zugriff auf diese API ist ein Access Token mit der Berechtigung ``Radmin-api`` erforderlich.
+Für den Zugriff auf diese API ist ein Zugriffstoken mit der Berechtigung ``Radmin-api`` erforderlich.
 Informationen zur Authentifizierung finden Sie unter :doc:`api-admin-overview`.
 
 Endpunktliste
@@ -227,7 +227,7 @@ Response-Felder (oberste Ebene)
    * - ``file_fescriptor.open``
      - Anzahl der aktuell geöffneten Dateideskriptoren.
    * - ``file_fescriptor.max``
-     - Maximale Anzahl der öffenbaren Dateideskriptoren.
+     - Maximale Anzahl der Dateideskriptoren, die geöffnet werden können.
    * - ``cpu.percent``
      - CPU-Auslastung des Prozesses in Prozent (%).
    * - ``cpu.total``
@@ -338,5 +338,5 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-systeminfo` - Systeminformationen API
+- :doc:`api-admin-systeminfo` - Systeminformationen-API
 - :doc:`api-admin-searchlist` - Dokumentsuche- und -verwaltungs-API

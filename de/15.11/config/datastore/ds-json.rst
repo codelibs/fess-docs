@@ -39,7 +39,7 @@ Plugin-Installation
 
 Methode 1: Installation über die Administrationsoberfläche
 
-1. Öffnen Sie "System" -> "Plugins"
+1. Öffnen Sie "System" -> "Plugin"
 2. Laden Sie die JAR-Datei hoch
 3. Starten Sie |Fess| neu
 
@@ -286,7 +286,7 @@ Verfügbare Felder
   JSON-Objekts über seinen Namen
 - ``<Elternteil>.<Kind>`` - Feld eines verschachtelten Objekts
 - ``<Array>[<Index>]`` - Array-Element
-- ``<Array>.<Methode>`` - Methoden der übergebenen ``java.util.List`` , etwa ``size()`` .
+- ``<Array>.<Methode>`` - Methoden der übergebenen ``java.util.List``, etwa ``size()``.
   JavaScript-Array-Methoden wie ``join()`` und ``map()`` stehen darauf **nicht** zur
   Verfügung (siehe "Array-Verknüpfung")
 
@@ -431,10 +431,10 @@ Array-Verknüpfung
    JSON-Objekt als ``java.util.Map`` - nicht als JavaScript-Array bzw. -Objekt. Die
    JavaScript-Array-Methoden existieren darauf daher nicht: ``tags.join(", ")`` schlägt mit
    ``TypeError: tags.join is not a function`` fehl und das Feld wird verworfen. Verwenden Sie
-   ``java.lang.String.join()`` , um eine Liste von Zeichenketten zu verketten, oder wandeln Sie
+   ``java.lang.String.join()``, um eine Liste von Zeichenketten zu verketten, oder wandeln Sie
    die Liste mit ``Java.from()`` in ein JavaScript-Array um, wenn Sie ``map()`` und die übrigen
-   Array-Methoden benötigen. Indexzugriff ( ``categories[0]`` ) und Eigenschaftszugriff auf ein
-   verschachteltes Objekt ( ``.name`` ) stehen über die Java-Interoperabilität zur Verfügung und
+   Array-Methoden benötigen. Indexzugriff (``categories[0]``) und Eigenschaftszugriff auf ein
+   verschachteltes Objekt (``.name``) stehen über die Java-Interoperabilität zur Verfügung und
    funktionieren wie angegeben.
 
 Standardwerte festlegen

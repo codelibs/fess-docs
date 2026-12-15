@@ -304,7 +304,7 @@ SSE-Ereignisse
    * - ``done``
      - Stream-Ende (``{ session_id, html_content? }``).
    * - ``error``
-     - Terminaler Stream-Fehler mitten im Stream (``{ phase?, message, error_code }``). Das Feld ``message`` enthält denselben Wert wie ``error_code``. Clients sollten ``error_code`` zur Lokalisierung verwenden.
+     - Abschließender Fehler mitten im Stream (``{ phase?, message, error_code }``). Das Feld ``message`` enthält denselben Wert wie ``error_code``. Clients sollten ``error_code`` zur Lokalisierung verwenden.
 
 SSE-Stream-Beispiel:
 

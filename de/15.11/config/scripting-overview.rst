@@ -230,7 +230,7 @@ Sicherheit
 - Skripte werden auf dem Server ausgeführt
 - Zugriff auf das Dateisystem und Netzwerk ist möglich
 - Stellen Sie sicher, dass nur Benutzer mit Administratorrechten Skripte bearbeiten können
-- Die Skriptausführung wird im Audit-Log (``audit.log``) protokolliert.
+- Die Skriptausführung wird im Audit-Protokoll (``audit.log``) protokolliert.
   Die Protokollierung wird über ``script.audit.log.enabled`` gesteuert; der Standardwert
   ist ``true``. Die maximale Länge der protokollierten Skriptzeichenkette wird über
   ``script.audit.log.max.length`` gesteuert; der Standardwert beträgt ``100`` Zeichen.
@@ -265,7 +265,7 @@ in ``app/WEB-INF/classes/log4j2.xml`` ein.
 
     <Logger name="fess.script" level="DEBUG"/>
 
-Um Debug-Protokolle der Skript-Engine selbst zu aktivieren, setzen Sie den Protokolllevel
+Um Debug-Protokolle der Skript-Engine selbst zu aktivieren, setzen Sie die Protokollebene
 des Pakets ``org.codelibs.fess.script`` auf ``DEBUG``.
 
 ::

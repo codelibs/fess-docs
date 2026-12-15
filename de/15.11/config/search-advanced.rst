@@ -58,7 +58,7 @@ Anzeige der Trefferzahl
 Gibt die Obergrenze für die exakt ermittelte Trefferzahl an.
 Bei der Standardeinstellung wird bei über 10.000 Treffern folgende Anzeige ausgegeben:
 
-``Suchergebnisse für xxxxx ca. 10.000 oder mehr Treffer 1 - 10 von (4,94 Sekunden)``
+``Ergebnisse 1 - 10 von über 10.000 für xxxxx (4,94 Sekunden)``
 
 Wenn eine genaue Trefferzahl über 10.000 angezeigt werden soll, geben Sie einen größeren Wert an.
 ::
@@ -373,7 +373,7 @@ Danach lassen sich die Felder über die Such-API verwenden::
    und die Mapping-API kann ihn danach nicht mehr ändern. Um den Typ eines bereits indizierten
    Felds zu ändern, etwa einer Zeichenkette oder eines ``float``, fügen Sie die Definition wie in
    Schritt 2 oben zu ``doc.json`` hinzu und führen Sie auf der Seite
-   :doc:`../admin/maintenance-guide` eine Neuindizierung mit aktiviertem „Alias aktualisieren“ aus.
+   :doc:`../admin/maintenance-guide` eine Neuindizierung mit aktiviertem „Aliase ersetzen“ aus.
    Die Dokumente werden in einen neuen Index kopiert, der aus ``doc.json`` erstellt wird.
 
 .. note::
@@ -538,7 +538,7 @@ Gibt die Standard-Sortierung bei Verwendung des GSA-kompatiblen XML-Formats an.
 
         query.gsa.default.sort=
 
-Gibt den Metadaten-Präfix bei Verwendung des GSA-kompatiblen XML-Formats an.
+Gibt das Metadaten-Präfix bei Verwendung des GSA-kompatiblen XML-Formats an.
     ::
 
         query.gsa.meta.prefix=MT_

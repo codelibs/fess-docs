@@ -1,6 +1,6 @@
-=======================================================
-Übersicht über KI-Suchmodus (RAG) und LLM-Integration
-=======================================================
+=========================================================
+Übersicht über den KI-Suchmodus (RAG) und LLM-Integration
+=========================================================
 
 .. note::
 
@@ -82,7 +82,7 @@ Anbietervergleich
 
    Der Standardwert von ``rag.llm.name`` ist ``ollama``. Dieser Wert bestimmt den Namen der zu ladenden DI-Komponente (``{rag.llm.name}LlmClient``).
    Wenn Sie daher ``rag.llm.name`` auf dem Standardwert belassen und nur ein anderes Plugin als ``fess-llm-ollama`` installieren, wird kein einziger LLM-Client aktiv.
-   In diesem Fall erscheint im Log die Warnung ``[LLM] LlmClient not found. componentName=ollamaLlmClient``, und der KI-Suchmodus steht nicht zur Verfügung.
+   In diesem Fall erscheint im Protokoll die Warnung ``[LLM] LlmClient not found. componentName=ollamaLlmClient``, und der KI-Suchmodus steht nicht zur Verfügung.
    Setzen Sie ``rag.llm.name`` unbedingt entsprechend dem installierten Plugin. Mit ``none`` lässt sich die LLM-Integration explizit deaktivieren.
 
 Plugin-Installation

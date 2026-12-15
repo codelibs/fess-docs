@@ -30,7 +30,7 @@ Damit wird die für Ihr |Fess| gebaute Version in ``app/WEB-INF/plugin/`` instal
 
 Methode 2: Über die Administrationsoberfläche installieren
 
-1. Öffnen Sie "System" -> "Plugins"
+1. Öffnen Sie "System" -> "Plugin"
 2. Installieren Sie ``fess-ds-csv`` oder laden Sie die JAR-Datei hoch
 3. Starten Sie |Fess| neu
 
@@ -613,7 +613,7 @@ einspeisen und deren Inhalte kumulieren möchten, geben Sie Folgendes an.
 
 .. note::
 
-   Mit den Standardeinstellungen tragen die Dokumente eines Data Stores ein Ablaufdatum (die Einstellung „Alte Dokumente löschen“ unter „Allgemein“), und ``keep_expires_docs`` (Standard: true) behält die Dokumente, die eines haben. ``delete_old_docs`` löscht daher standardmäßig nichts, und ein Dokument, dessen Zeile aus der CSV-Datei entfernt wurde, bleibt im Index, bis sein Ablaufdatum verstrichen ist und der Doc Purger es entfernt. Das oben beschriebene Symptom tritt auf, wenn ``keep_expires_docs=false`` angegeben ist oder „Alte Dokumente löschen“ deaktiviert wurde.
+   Mit den Standardeinstellungen tragen die Dokumente eines Datenspeichers ein Ablaufdatum (die Einstellung „Alte Dokumente löschen“ unter „Allgemein“), und ``keep_expires_docs`` (Standard: true) behält die Dokumente, die eines haben. ``delete_old_docs`` löscht daher standardmäßig nichts, und ein Dokument, dessen Zeile aus der CSV-Datei entfernt wurde, bleibt im Index, bis sein Ablaufdatum verstrichen ist und der Doc Purger es entfernt. Das oben beschriebene Symptom tritt auf, wenn ``keep_expires_docs=false`` angegeben ist oder „Alte Dokumente löschen“ deaktiviert wurde.
 
 Große CSV-Dateien
 -----------------
@@ -776,8 +776,8 @@ CSV gesetzten Wert überschrieben.
 -----------------------------------------------------------
 
 ``CsvListDataStore`` crawlt tatsächlich die in der CSV enthaltenen URLs; Authentifizierungs- und
-Proxy-Einstellungen, die in der Datenspeicher-Konfiguration des Datei- oder Web-Crawlings
-konfiguriert sind, werden dabei jedoch nicht übernommen. Geben Sie benötigte Einstellungen
+Proxy-Einstellungen, die in der Konfiguration des Dateicrawlings oder des Web-Crawlings
+hinterlegt sind, werden dabei jedoch nicht übernommen. Geben Sie benötigte Einstellungen
 einzeln als Parameter dieser Datenspeicher-Konfiguration an.
 
 Beispiel für SMB-Authentifizierung:

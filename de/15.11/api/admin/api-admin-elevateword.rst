@@ -27,7 +27,7 @@ Endpunktliste
      - Beschreibung
    * - GET
      - /settings
-     - Elevate Word Liste abrufen
+     - Liste der Elevate Words abrufen
    * - GET
      - /setting/{id}
      - Elevate Word abrufen
@@ -42,13 +42,13 @@ Endpunktliste
      - Elevate Word löschen
    * - POST
      - /upload
-     - Elevate Word CSV hochladen
+     - CSV-Datei mit Elevate Words hochladen
    * - GET
      - /download
-     - Elevate Word CSV herunterladen
+     - CSV-Datei mit Elevate Words herunterladen
 
-Elevate Word Liste abrufen
-==========================
+Liste der Elevate Words abrufen
+===============================
 
 Request
 -------
@@ -81,7 +81,7 @@ Parameter
      - Nein
      - Exact-Match-Filter nach Elevate-Word-ID
 
-Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte in der URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
+Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
 
 Response
 --------
@@ -266,8 +266,8 @@ Response
       }
     }
 
-Elevate Word CSV hochladen
-==========================
+CSV-Datei mit Elevate Words hochladen
+=====================================
 
 Registriert Elevate Words gesammelt aus einer CSV-Datei. Die Datei wird als ``multipart/form-data`` gesendet. Der Import wird serverseitig asynchron ausgeführt.
 
@@ -304,8 +304,8 @@ Response
       }
     }
 
-Elevate Word CSV herunterladen
-==============================
+CSV-Datei mit Elevate Words herunterladen
+=========================================
 
 Lädt die registrierten Elevate Words als CSV-Datei (``elevate.csv``) herunter. Die Antwort ist ein Stream vom Typ ``application/octet-stream``.
 
@@ -372,4 +372,4 @@ Referenzinformationen
 - :doc:`api-admin-overview` - Admin API Übersicht
 - :doc:`api-admin-keymatch` - KeyMatch API
 - :doc:`api-admin-boostdoc` - BoostDoc API
-- :doc:`../../admin/elevateword-guide` - Elevate Word Verwaltungsanleitung
+- :doc:`../../admin/elevateword-guide` - Elevate-Word-Verwaltungsanleitung

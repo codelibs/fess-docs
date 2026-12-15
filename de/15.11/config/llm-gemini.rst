@@ -56,7 +56,7 @@ API-Schlüssel abrufen
    Der API-Schlüssel ist vertraulich. Beachten Sie folgende Punkte:
 
    - Nicht in Versionskontrollsysteme committen
-   - Nicht in Logs ausgeben
+   - Nicht in Protokolle schreiben
    - Mit Umgebungsvariablen oder sicheren Konfigurationsdateien verwalten
 
 Plugin-Installation
@@ -89,7 +89,7 @@ Fügen Sie die Aktivierungseinstellung für die KI-Suchmodus-Funktion in ``app/W
 
 ::
 
-    # AI-Suchmodus-Funktion aktivieren
+    # KI-Suchmodus-Funktion aktivieren
     rag.chat.enabled=true
 
 LLM-Anbieter konfigurieren
@@ -111,7 +111,7 @@ Minimalkonfiguration
 
 ::
 
-    # AI-Suchmodus-Funktion aktivieren
+    # KI-Suchmodus-Funktion aktivieren
     rag.chat.enabled=true
 
     # Gemini API-Schlüssel
@@ -134,7 +134,7 @@ Empfohlene Konfiguration (Produktionsumgebung)
 
 ::
 
-    # AI-Suchmodus-Funktion aktivieren
+    # KI-Suchmodus-Funktion aktivieren
     rag.chat.enabled=true
 
     # Gemini API-Schlüssel
@@ -214,7 +214,7 @@ Authentifizierung
 =================
 
 Der API-Schlüssel wird über den HTTP-Anfrageheader ``x-goog-api-key`` gesendet (die von Google empfohlene Methode).
-Er wird nicht mehr wie zuvor über den Query-Parameter ``?key=...`` an die URL angehängt, sodass der API-Schlüssel nicht in den Zugriffslogs erscheint.
+Er wird nicht mehr wie zuvor über den Query-Parameter ``?key=...`` an die URL angehängt, sodass der API-Schlüssel nicht in den Zugriffsprotokollen erscheint.
 
 Retry-Verhalten
 ===============
@@ -396,8 +396,8 @@ Das Bucket-Mapping für Gemini 3.x ist wie folgt:
 
 .. note::
    Gemini 3.x verbraucht in jedem Bucket eine bestimmte Anzahl an Thinking-Tokens (selbst bei ``thinkingLevel=MINIMAL`` können einige hundert Tokens verbraucht werden).
-   Aus diesem Grund fügt |Fess| bei Verwendung von Gemini 3.x-Modellen den standardmäßigen ``maxOutputTokens`` automatisch zusätzlichen Headroom (1024 Tokens) hinzu, um das Abschneiden der Antwort durch ``finishReason=MAX_TOKENS`` zu vermeiden.
-   Bei Gemini 2.x wird mit ``thinkingBudget=0`` das Thinking selbst deaktiviert, daher wird kein zusätzlicher Headroom hinzugefügt.
+   Aus diesem Grund fügt |Fess| bei Verwendung von Gemini 3.x-Modellen dem standardmäßigen ``maxOutputTokens`` automatisch zusätzlichen Spielraum (1024 Tokens) hinzu, um das Abschneiden der Antwort durch ``finishReason=MAX_TOKENS`` zu vermeiden.
+   Bei Gemini 2.x wird mit ``thinkingBudget=0`` das Thinking selbst deaktiviert, daher wird kein zusätzlicher Spielraum hinzugefügt.
 
 .. note::
    Ein hoch konfiguriertes Thinking-Budget kann die Antwortzeit verlängern.
@@ -573,7 +573,7 @@ Gleichzeitige Anfragensteuerung
 =================================
 
 In |Fess| kann die Anzahl gleichzeitiger Anfragen an Gemini gesteuert werden.
-Konfigurieren Sie dazu folgendes Property in ``fess_config.properties``.
+Konfigurieren Sie dazu folgende Eigenschaft in ``fess_config.properties``.
 
 ::
 
@@ -634,7 +634,7 @@ Die Google AI API ist nur in bestimmten Regionen verfügbar. Überprüfen Sie di
 Timeout
 -------
 
-**Symptom**: Anfragen laufen in Timeout
+**Symptom**: Anfragen führen zu einem Timeout
 
 **Lösung**:
 
@@ -647,7 +647,7 @@ Timeout
 Debug-Einstellungen
 -------------------
 
-Zur Untersuchung von Problemen können Sie den Log-Level anpassen, um detaillierte Logs zu Gemini auszugeben.
+Zur Untersuchung von Problemen können Sie die Protokollebene anpassen, um detaillierte Protokolle zu Gemini auszugeben.
 
 ``app/WEB-INF/classes/log4j2.xml``:
 

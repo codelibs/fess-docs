@@ -353,6 +353,6 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-webconfig` - Web-Crawl-Konfiguration API
-- :doc:`api-admin-fileconfig` - Datei-Crawl-Konfiguration API
+- :doc:`api-admin-webconfig` - Web-Crawl-Konfigurations-API
+- :doc:`api-admin-fileconfig` - Datei-Crawl-Konfigurations-API
 - :doc:`../../admin/dataconfig-guide` - Datenspeicher-Konfigurationsanleitung

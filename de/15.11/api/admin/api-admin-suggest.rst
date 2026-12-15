@@ -229,6 +229,6 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-badword` - Bad Word API
-- :doc:`api-admin-elevateword` - Elevate Word API
-- :doc:`../../admin/suggest-guide` - Suggest Verwaltungsanleitung
+- :doc:`api-admin-badword` - BadWord API
+- :doc:`api-admin-elevateword` - ElevateWord API
+- :doc:`../../admin/suggest-guide` - Suggest-Verwaltungsanleitung

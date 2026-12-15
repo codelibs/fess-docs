@@ -34,8 +34,8 @@ Crawl-Pfad
 
 Geben Sie die Start-URL oder den Dateipfad für das Crawling an (z. B. https://fess.codelibs.org/).
 
-Maximale Zugriffszahl
-:::::::::::::::::::::
+Maximale Zugriffsanzahl
+:::::::::::::::::::::::
 
 Legen Sie die Obergrenze der zu crawlenden Seiten fest.
 
@@ -54,7 +54,7 @@ Schaltflächen
 Crawler
 -------
 
-Um den |Fess| Crawler zu starten, klicken Sie auf die Schaltfläche „Crawlen starten". Wenn Sie noch nicht crawlen möchten, klicken Sie auf die Schaltfläche „Überspringen".
+Um den |Fess| Crawler zu starten, klicken Sie auf die Schaltfläche „Crawling starten". Wenn Sie noch nicht crawlen möchten, klicken Sie auf die Schaltfläche „Überspringen".
 
 |image2|
 

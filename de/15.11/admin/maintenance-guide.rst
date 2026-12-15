@@ -28,10 +28,10 @@ Aliase ersetzen
 Durch Aktivierung können Sie nach Abschluss der Neuindizierung die Aliasse fess.search und fess.update, die dem vorhandenen Index zugewiesen sind, auf den neuen Index umstellen.
 
 
-Wörterbuch initialisieren
+Wörterbücher zurücksetzen
 :::::::::::::::::::::::::
 
-Durch Aktivierung können Sie die Wörterbuchkonfiguration initialisieren.
+Durch Aktivierung können Sie die Wörterbuchkonfiguration zurücksetzen.
 
 Ist ``search_engine.type`` auf ``vanilla`` oder ``aws`` gesetzt, wird dieser Eintrag nicht angezeigt.
 

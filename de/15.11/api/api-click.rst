@@ -26,7 +26,7 @@ Da es sich um eine zustandsändernde Anfrage handelt, ist der ``X-Fess-CSRF-Toke
 Anfrage-Body
 ~~~~~~~~~~~~
 
-Sendet ein JSON (ClickRequest) mit ``Content-Type: application/json`` und den folgenden Feldern:
+Senden Sie ein JSON (ClickRequest) mit ``Content-Type: application/json`` und den folgenden Feldern:
 
 ::
 
