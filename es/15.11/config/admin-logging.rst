@@ -146,7 +146,7 @@ La forma más sencilla es cambiar desde la pantalla de administración.
 
 1. Inicie sesión en la pantalla de administración.
 2. Seleccione "General" del menú "Sistema".
-3. Seleccione el nivel deseado en "Nivel de Registro".
+3. Seleccione el nivel deseado en "Nivel de registro".
 4. Haga clic en el botón "Actualizar".
 
 .. note::
@@ -223,10 +223,10 @@ Configuración de Registros del Rastreador
 
 Los registros del rastreador se generan de forma predeterminada en el nivel ``INFO``.
 
-Configuración desde el Planificador
+Configuración desde el Programador
 -------------------------------------
 
-1. Seleccione "Planificador" en el menú "Sistema" de la pantalla de administración.
+1. Seleccione "Programador" en el menú "Sistema" de la pantalla de administración.
 2. Abra el trabajo de rastreo objetivo (por ejemplo, Default Crawler).
 3. Cambie ``.logLevel("info")`` en el script al nivel deseado.
 
@@ -702,7 +702,7 @@ Aparecen Caracteres Corruptos en el Registro
 Información de Referencia
 ==========================
 
-- :doc:`admin-log-notification` - Configuración de notificaciones de log
+- :doc:`admin-log-notification` - Configuración de notificaciones de registros
 - :doc:`setup-memory` - Configuración de memoria
 - :doc:`crawler-advanced` - Configuración avanzada del rastreador
 - :doc:`admin-index-backup` - Copia de seguridad de índices

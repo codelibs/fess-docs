@@ -79,9 +79,9 @@ Para habilitar la autenticación SAML, agregue la siguiente configuración en ``
     sso.type=saml
 
 .. note::
-   ``sso.type`` y la configuración SAML básica (información del IdP, información del SP, mapeo de atributos de usuario) también pueden configurarse desde la página «Sistema > General» del panel de administración.
-   Los cambios realizados en el panel de administración se guardan en ``system.properties`` y se conservan tras el reinicio.
-   Sin embargo, los ajustes de seguridad como firma/cifrado y el certificado/clave privada del SP no pueden configurarse desde el panel de administración, por lo que deben escribirse directamente en ``system.properties`` o indicarse como se describe a continuación.
+   ``sso.type`` y la configuración SAML básica (información del IdP, información del SP, mapeo de atributos de usuario) también pueden configurarse desde la página «Sistema > General» de la pantalla de administración.
+   Los cambios realizados en la pantalla de administración se guardan en ``system.properties`` y se conservan tras el reinicio.
+   Sin embargo, los ajustes de seguridad como firma/cifrado y el certificado/clave privada del SP no pueden configurarse desde la pantalla de administración, por lo que deben escribirse directamente en ``system.properties`` o indicarse como se describe a continuación.
 
 .. note::
    Una clave ``saml.*`` que no está en ``system.properties`` también se lee de la opción ``-Dfess.system.<key>`` y de
@@ -103,7 +103,7 @@ Configuración de la cookie de sesión
 
 El IdP devuelve la aserción a |Fess| mediante un **POST entre sitios**. Una cookie ``SameSite=Lax`` no se envía en ese tipo de petición, por lo que el inicio de sesión SAML no se completa con el valor predeterminado que incluye |Fess|.
 
-Cambie ``tomcat.sameSiteCookies`` a ``none`` en ``tomcat_config.properties``. Este archivo se encuentra en ``lib/classes/`` en el paquete ZIP y en ``/etc/fess/`` en los paquetes DEB/RPM.
+Cambie ``tomcat.sameSiteCookies`` a ``none`` en ``tomcat_config.properties``. Este archivo se encuentra en ``lib/classes/`` en la versión ZIP y en ``/etc/fess/`` en las versiones DEB/RPM.
 
 ::
 
@@ -351,7 +351,7 @@ La pantalla de administración no tiene ningún campo para los siguientes ajuste
      - ``true``
 
 .. note::
-   El ajuste no tiene efecto cuando el IdP no envía ``SessionNotOnOrAfter``. Cuando el IdP limita su sesión a un tiempo corto (el valor predeterminado en Keycloak es de 10 horas), los usuarios pueden ver cerrada su sesión antes que antes. Cerrar la sesión en el IdP no finaliza el inicio de sesión de |Fess| antes de ese momento. Cuando el inicio de sesión termina de esta forma, se escribe en el registro de auditoría un registro ``SESSION_END`` con el motivo ``idp_session_ended`` (consulte :doc:`../install/security`).
+   El ajuste no tiene efecto cuando el IdP no envía ``SessionNotOnOrAfter``. Cuando el IdP limita su sesión a un tiempo corto (el valor predeterminado en Keycloak es de 10 horas), es posible que la sesión de los usuarios se cierre antes de lo que ocurría hasta ahora. Cerrar la sesión en el IdP no finaliza el inicio de sesión de |Fess| antes de ese momento. Cuando el inicio de sesión termina de esta forma, se escribe en el registro de auditoría un registro ``SESSION_END`` con el motivo ``idp_session_ended`` (consulte :doc:`../install/security`).
 
 Configuración de firma
 ----------------------

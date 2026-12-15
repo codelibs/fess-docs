@@ -47,12 +47,12 @@ Pestaña Inclusiones y exclusiones
 
 |image2|
 
-URL a rastrear
-::::::::::::::
+URLs a incluir en el rastreo
+::::::::::::::::::::::::::::
 
 Las URL que coincidan con la expresión regular (formato Java) especificada en este elemento serán objeto del rastreador de |Fess|.
 
-URL excluidas del rastreo
+URLs a excluir del rastreo
 ::::::::::::::::::::::::::
 
 Las URL que coincidan con la expresión regular (formato Java) especificada en este elemento no serán objeto del rastreador de |Fess|.
@@ -64,13 +64,13 @@ Las URL que coincidan con la expresión regular (formato Java) especificada en e
    Para rastrear una URL así, elimine del valor predeterminado el término que coincide.
    Cuando una URL de inicio coincide con un patrón de este campo, el nombre de la configuración de rastreo, la URL de inicio y el patrón coincidente se registran como WARN en ``fess-crawler.log``.
 
-URL a buscar
-::::::::::::
+URLs a incluir en la búsqueda
+:::::::::::::::::::::::::::::
 
 Las URL que coincidan con la expresión regular (formato Java) especificada en este elemento serán objeto de búsqueda.
 
-URL excluidas de la búsqueda
-:::::::::::::::::::::::::::::
+URLs a excluir de la búsqueda
+::::::::::::::::::::::::::::::
 
 Las URL que coincidan con la expresión regular (formato Java) especificada en este elemento no serán objeto de búsqueda.
 
@@ -177,7 +177,7 @@ Para crear una configuración de rastreo web que rastree páginas debajo de http
      - Fess
    * - URLs
      - https://fess.codelibs.org/
-   * - URL a rastrear
+   * - URLs a incluir en el rastreo
      - ``https://fess.codelibs.org/.*``
 
 Use los valores predeterminados para los otros valores de configuración.
@@ -203,7 +203,7 @@ Para crear una configuración de rastreo web que rastree páginas de Redmine pro
      - Redmine
    * - URLs
      - https://<server>/my/page
-   * - URL a rastrear
+   * - URLs a incluir en el rastreo
      - https://<server>/.\*
    * - Parámetro de configuración
      - client.robotsTxtEnabled=false (Opcional)
@@ -250,7 +250,7 @@ Para crear una configuración de rastreo web que rastree páginas de XWiki (ej. 
      - XWiki
    * - URLs
      - https://<server>/xwiki/bin/view/Main/
-   * - URL a rastrear
+   * - URLs a incluir en el rastreo
      - https://<server>/.\*
    * - Parámetro de configuración
      - client.robotsTxtEnabled=false (Opcional)

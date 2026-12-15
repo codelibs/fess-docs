@@ -185,7 +185,7 @@ Especifique ``geo.location.point`` y ``geo.location.distance`` como parámetros 
 
     curl "http://localhost:8080/api/v2/search?q=hotel&geo.location.point=35.681236,139.767125&geo.location.distance=5km"
 
-Los resultados de búsqueda se devuelven en el arreglo ``response.data`` del envelope común. Para más detalles sobre la API,
+Los resultados de búsqueda se devuelven en el array ``response.data`` del envelope común. Para más detalles sobre la API,
 consulte :doc:`../api/api-search` y :doc:`../api/api-overview`.
 
 .. note::
@@ -269,7 +269,7 @@ Ejemplo de visualización de resultados de búsqueda con marcadores en Google Ma
     fetch('/api/v2/search?q=tienda&geo.location.point=35.681236,139.767125&geo.location.distance=5km')
         .then(response => response.json())
         .then(json => {
-            // Mostrar los resultados (arreglo response.data) como marcadores
+            // Mostrar los resultados (array response.data) como marcadores
             json.response.data.forEach(doc => {
                 if (doc.location) {
                     const [lat, lng] = doc.location.split(',').map(Number);

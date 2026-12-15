@@ -4,8 +4,8 @@ Inicio rápido de la API
 
 Esta página proporciona una guía práctica para comenzar a utilizar rápidamente la API (v2) de |Fess|.
 
-Comience la API en 5 minutos
-============================
+Empiece a usar la API en 5 minutos
+==================================
 
 Requisitos previos
 ------------------

@@ -37,17 +37,17 @@ Para abrir la página de configuración de anulación de Stemmer, haga clic en e
 Parámetros de configuración
 ----------------------------
 
-Origen de la conversión
-:::::::::::::::::::::::
+Fuente
+::::::
 
 Ingrese la palabra cuya raíz desea anular. El análisis convierte la palabra a minúsculas antes de compararla con este diccionario, por lo que debe ingresarla en minúsculas.
 
-Después de la conversión
-:::::::::::::::::::::::::
+Destino
+:::::::
 
-Ingrese la palabra que se usará como raíz de la palabra ingresada en el origen de la conversión.
+Ingrese la palabra que se usará como raíz de la palabra ingresada en Fuente.
 La palabra de destino se indexa tal cual, sin aplicar stemming. Como los términos de búsqueda sí pasan por el stemming, para obtener los mismos resultados que con la palabra original ingrese el resultado de pasar la palabra normal por el stemmer (``mous`` para ``mouse``).
-Por ejemplo, ingrese ``mice`` como origen y ``mous`` como destino.
+Por ejemplo, ingrese ``mice`` como Fuente y ``mous`` como Destino.
 
 Descarga
 ========

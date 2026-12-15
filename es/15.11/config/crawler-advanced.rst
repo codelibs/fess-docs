@@ -53,7 +53,7 @@ El nombre de la variable es el prefijo (``FESS_CONFIG_`` o ``FESS_SYSTEM_``) seg
 - Las variables son heredadas por los procesos que |Fess| inicia, como el rastreador.
 - Un ajuste para el que no se respeta la opción ``-D`` tampoco respeta la variable de entorno.
 
-Pase un secreto, como una contraseña o una clave de API, mediante una variable de entorno. Una opción ``-D`` forma parte de la línea de comandos que muestran ``ps`` y ``docker top``, y se repite en la línea de comandos de los procesos del rastreador, de sugerencias, de miniaturas y de fragmentos que |Fess| inicia. Cuando se pasa un secreto como opción ``-Dfess.config.*`` o ``-Dfess.system.*``, |Fess| escribe una advertencia en ``fess.log`` al iniciar. La advertencia nombra la clave y la variable, nunca el valor. Abarca las claves cuyos valores se enmascaran como secretos en Administración > Sistema > Información del sistema (por ejemplo ``search_engine.password``, ``app.cipher.key`` y ``rag.llm.*.api.key``), y no una opción con valor vacío. Un ID de cliente SSO (``*.client.id``) se envía en la URL de la redirección de inicio de sesión y no es un secreto, por lo que no genera advertencia. Los valores de las variables ``FESS_CONFIG_*`` y ``FESS_SYSTEM_*`` se enmascaran en Administración > Sistema > Información del sistema.
+Pase un secreto, como una contraseña o una clave de API, mediante una variable de entorno. Una opción ``-D`` forma parte de la línea de comandos que muestran ``ps`` y ``docker top``, y se repite en la línea de comandos de los procesos del rastreador, de sugerencias, de miniaturas y de fragmentos que |Fess| inicia. Cuando se pasa un secreto como opción ``-Dfess.config.*`` o ``-Dfess.system.*``, |Fess| escribe una advertencia en ``fess.log`` al iniciar. La advertencia nombra la clave y la variable, nunca el valor. Abarca las claves cuyos valores se enmascaran como secretos en Administración > Información del sistema (por ejemplo ``search_engine.password``, ``app.cipher.key`` y ``rag.llm.*.api.key``), y no una opción con valor vacío. Un ID de cliente SSO (``*.client.id``) se envía en la URL de la redirección de inicio de sesión y no es un secreto, por lo que no genera advertencia. Los valores de las variables ``FESS_CONFIG_*`` y ``FESS_SYSTEM_*`` se enmascaran en Administración > Información del sistema.
 
 El lugar donde definir la variable depende de cómo se inicie |Fess|:
 
@@ -492,7 +492,7 @@ Estas son opciones de todo el sistema y se aplican a todas las configuraciones d
    XPath anterior. Para aplicar el cambio a los documentos ya rastreados, reconstruya el índice, por ejemplo
    eliminando esos documentos del índice y volviendo a rastrear.
 
-Para usar un XPath distinto en una configuración de rastreo, indíquelo en los «Parámetros de configuración»
+Para usar un XPath distinto en una configuración de rastreo, indíquelo en el campo «Parámetro de configuración»
 de la configuración de rastreo web como se muestra a continuación.
 En esa configuración de rastreo tiene prioridad sobre el valor de ``crawler.document.html.*.xpath``.
 El idioma y el resumen también se pueden indicar con ``field.xpath.default.lang`` y ``field.xpath.default.digest``.
@@ -917,7 +917,7 @@ Para sitios con respuesta lenta, ajuste los tiempos de espera.
 
 ::
 
-    # Agregar a "Parámetros de configuración" en la configuración de rastreo
+    # Agregar a "Parámetro de configuración" en la configuración de rastreo
     client.connectionTimeout=10000
     client.soTimeout=30000
 
@@ -932,7 +932,7 @@ Excluir imágenes, CSS, archivos JavaScript, etc. puede mejorar la velocidad de 
 
 **4. Configuración de Reintentos**
 
-El número de reintentos del rastreo HTTP (predeterminado 5) y el intervalo de reintento (predeterminado 500 ms) son valores fijos integrados y no pueden modificarse desde el campo "Parámetros de configuración" de una configuración de rastreo. Para reducir el tiempo de espera ante URLs que no responden, ajuste los tiempos de espera descritos anteriormente o excluya las URLs innecesarias.
+El número de reintentos del rastreo HTTP (predeterminado 5) y el intervalo de reintento (predeterminado 500 ms) son valores fijos integrados y no pueden modificarse desde el campo "Parámetro de configuración" de una configuración de rastreo. Para reducir el tiempo de espera ante URLs que no responden, ajuste los tiempos de espera descritos anteriormente o excluya las URLs innecesarias.
 
 Optimización del Uso de Memoria
 --------------------------------
@@ -956,7 +956,7 @@ Modifique las líneas ``-Xms128m`` y ``-Xmx512m`` del valor predeterminado de la
 
 ::
 
-    # Agregar a "Parámetros de configuración" en la configuración de rastreo
+    # Agregar a "Parámetro de configuración" en la configuración de rastreo
     client.maxContentLength=10485760  # 10MB
 
 Para más detalles, consulte :doc:`setup-memory`.
@@ -1132,7 +1132,7 @@ Rastreador S3
    ``bin/fess-setup install plugin fess-storage-s3``.
 
 Configuración para rastrear Amazon S3 y almacenamiento compatible con S3 (MinIO, etc.).
-Escriba lo siguiente en "Parámetros de configuración" de la configuración de rastreo de archivos.
+Escriba lo siguiente en "Parámetro de configuración" de la configuración de rastreo de archivos.
 
 .. list-table::
    :header-rows: 1
@@ -1182,7 +1182,7 @@ Rastreador GCS
    pantalla de administración o con ``bin/fess-setup install plugin fess-storage-gcs``.
 
 Configuración para rastrear Google Cloud Storage.
-Escriba lo siguiente en "Parámetros de configuración" de la configuración de rastreo de archivos.
+Escriba lo siguiente en "Parámetro de configuración" de la configuración de rastreo de archivos.
 
 .. list-table::
    :header-rows: 1
@@ -1232,7 +1232,7 @@ en un navegador sin interfaz gráfica y después obtiene el contenido.
 Habilitación
 ------------
 
-Escriba lo siguiente en "Parámetros de configuración" de una configuración de
+Escriba lo siguiente en "Parámetro de configuración" de una configuración de
 rastreo web.
 
 ::
@@ -1274,7 +1274,7 @@ sitios, especifíquelos de la siguiente manera.
 Parámetros de Configuración
 ---------------------------
 
-Los siguientes parámetros se escriben en "Parámetros de configuración" de una
+Los siguientes parámetros se escriben en "Parámetro de configuración" de una
 configuración de rastreo con el prefijo ``client.``.
 
 .. list-table::
@@ -1325,7 +1325,7 @@ Ejemplo de Configuración
     client.blockedResourceTypes=image,media,font,ping,beacon,cspreport
 
 .. note::
-   El User Agent y los encabezados de solicitud definidos en la configuración
+   El User-Agent y los encabezados de solicitud definidos en la configuración
    de rastreo se utilizan tal cual. Los parámetros comunes como
    ``client.proxyHost``, ``client.proxyPort`` y ``client.maxContentLength``
    también se aplican al navegador.
@@ -1339,7 +1339,7 @@ Ejemplo de Configuración
 Elementos Configurables Solo en la Definición DI
 ------------------------------------------------
 
-Los siguientes elementos no se pueden cambiar desde "Parámetros de
+Los siguientes elementos no se pueden cambiar desde "Parámetro de
 configuración". Para modificarlos, cree
 ``app/WEB-INF/classes/crawler/client+playwrightClient.xml`` y redefina el
 componente ``playwrightClient``.
@@ -1456,10 +1456,10 @@ Cambios en 15.8
 Al actualizar desde la versión 15.7 o anterior, el comportamiento del
 rastreador Playwright ha cambiado de la siguiente manera.
 
-- **User Agent**: el User Agent de la configuración de rastreo ahora se envía
+- **User-Agent**: el User-Agent de la configuración de rastreo ahora se envía
   realmente desde el navegador. En 15.7 y versiones anteriores se enviaba el
   valor predeterminado del navegador ``HeadlessChrome/...``. En los sitios
-  que varían su respuesta según el User Agent, el contenido obtenido puede
+  que varían su respuesta según el User-Agent, el contenido obtenido puede
   cambiar.
 
 - **Encabezados de solicitud**: los encabezados de solicitud de la

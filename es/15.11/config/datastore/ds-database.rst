@@ -37,7 +37,7 @@ Instalación del Plugin
 
 Método 1: Instalar desde la consola de administración
 
-1. Abrir "Sistema" -> "Plugins"
+1. Abrir "Sistema" -> "Plugin"
 2. Subir el archivo JAR
 3. Reiniciar |Fess|
 
@@ -79,7 +79,7 @@ Después de colocar el controlador JDBC, reinicie |Fess| para cargarlo.
 Método de Configuración
 =======================
 
-Configure desde la consola de administración en "Rastreador" -> "Almacén de Datos" -> "Crear Nuevo".
+Configure desde la consola de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración Básica
 --------------------
@@ -92,7 +92,7 @@ Configuración Básica
      - Ejemplo de Configuración
    * - Nombre
      - Products Database
-   * - Nombre del Manejador
+   * - Nombre del manejador
      - DatabaseDataStore
    * - Habilitado
      - Activado
@@ -131,13 +131,13 @@ Lista de Parámetros
      - Requerido
      - Descripción
    * - ``driver``
-     - Si
+     - Sí
      - Nombre de la clase del controlador JDBC (si no se especifica, se produce ``DataStoreException``)
    * - ``url``
-     - Si
+     - Sí
      - URL de conexión JDBC (obligatorio para la conexión)
    * - ``sql``
-     - Si
+     - Sí
      - Consulta SQL para obtener datos (si no se especifica, se produce ``DataStoreException``)
    * - ``username``
      - No
@@ -236,7 +236,7 @@ NULL se convierten en cadenas vacías.
 .. note::
    CLOB y NCLOB se leen enteros en memoria, sin límite de tamaño. Para columnas de texto muy
    grandes, considere truncarlas en el SQL con ``SUBSTRING`` o similar. La ruta que pasa por
-   el extractor si respeta la longitud máxima de contenido del rastreador.
+   el extractor sí respeta la longitud máxima de contenido del rastreador.
 
 Para extraer correctamente el texto de datos BLOB o flujos binarios, es necesario
 determinar el tipo de dato (tipo MIME). La determinación sigue el siguiente orden de
@@ -485,7 +485,7 @@ Falta un parámetro obligatorio. Revise el campo de parámetros.
 Solo Fallan Algunas Filas
 --------------------------
 
-Una fila que falla no detiene el rastreo; queda registrada en "Sistema" -> "URL con Errores".
+Una fila que falla no detiene el rastreo; queda registrada en "Información del sistema" -> "URL de fallo".
 Se usa la URL del documento cuando los scripts la generaron, y
 ``datastore://<id de la configuracion del almacen de datos>/<numero de fila>`` cuando no.
 

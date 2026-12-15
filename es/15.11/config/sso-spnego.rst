@@ -1,6 +1,6 @@
-====================================================
-Configuración de SSO con Auth Integrada de Windows
-====================================================
+===========================================================
+Configuración de SSO con Autenticación Integrada de Windows
+===========================================================
 
 Descripción general
 ===================
@@ -235,10 +235,10 @@ Las siguientes configuraciones pueden agregarse según sea necesario.
    Con ``spnego.allow.unsecure.basic=false`` (valor predeterminado), la autenticación básica solo
    se ofrece en las peticiones en las que ``HttpServletRequest#isSecure()`` devuelve ``true``.
    Si TLS se termina en un proxy inverso y la petición se reenvía a |Fess| por HTTP, ese valor es
-   ``false``, por lo que un cliente que no puede obtener un tique de Kerberos y recurre a NTLM no
+   ``false``, por lo que un cliente que no puede obtener un ticket de Kerberos y recurre a NTLM no
    puede iniciar sesión. Establezca ``tomcat.secure=true`` en ``tomcat_config.properties`` para
    indicar a |Fess| que la petición llegó por HTTPS. Ese archivo se encuentra en ``lib/classes/``
-   en la distribución ZIP y en ``/etc/fess/`` en los paquetes DEB/RPM, y hay que reiniciar |Fess|
+   en la versión ZIP y en ``/etc/fess/`` en las versiones DEB/RPM, y hay que reiniciar |Fess|
    después de modificarlo.
 
 .. warning::
@@ -286,7 +286,7 @@ Las siguientes configuraciones pueden agregarse según sea necesario.
    Un inicio de sesión Basic se confirma con un ticket de servicio para el principal del servidor: en Active Directory,
    la cuenta de ese principal necesita un nombre de principal de servicio, y un usuario de otro reino necesita una
    relación de confianza que lleve al reino del servidor. Un inicio de sesión rechazado por este motivo responde 401,
-   igual que una contraseña incorrecta, y el motivo se registra en ``logs/server_0.log`` (distribución ZIP) como
+   igual que una contraseña incorrecta, y el motivo se registra en ``logs/server_0.log`` (versión ZIP) como
    ``Basic Auth refused: ...``.
 
 Límite de intentos fallidos de autenticación Basic
@@ -315,7 +315,7 @@ Configuración LDAP
 ==================
 
 La configuración LDAP es requerida para recuperar información de grupo de usuarios autenticados vía Autenticación Integrada de Windows.
-Configure los ajustes LDAP en el panel de administración de |Fess| bajo "Sistema" -> "General".
+Configure los ajustes LDAP en la pantalla de administración de |Fess| en "Sistema" -> "General".
 
 .. list-table::
    :header-rows: 1
@@ -323,15 +323,15 @@ Configure los ajustes LDAP en el panel de administración de |Fess| bajo "Sistem
 
    * - Elemento
      - Ejemplo
-   * - URL LDAP
+   * - URL de LDAP
      - ``ldap://AD-SERVER.example.local:389``
-   * - Base DN
+   * - DN base
      - ``dc=example,dc=local``
-   * - Bind DN
+   * - DN de enlace
      - ``svc_fess@example.local``
    * - Contraseña
      - Contraseña del usuario de acceso AD
-   * - User DN
+   * - DN de usuario
      - ``%s@example.local``
    * - Filtro de cuenta
      - ``(&(objectClass=user)(sAMAccountName=%s))``
@@ -480,7 +480,7 @@ No se puede recuperar la información de grupo
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Verifique que la configuración LDAP es correcta
-- Verifique que el Bind DN y la contraseña son correctos
+- Verifique que el DN de enlace y la contraseña son correctos
 - Verifique que el usuario pertenece a grupos en AD
 
 El inicio de sesión devuelve HTTP 400

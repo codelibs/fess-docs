@@ -23,7 +23,7 @@ Si desea eliminar las palabras de un tipo de palabra, haga clic en el botón Eli
 Tipo de palabra
 :::::::::::::::
 
-- Todas: Todas las palabras registradas
+- Todo: Todas las palabras registradas
 - Documento: Palabras generadas a partir de documentos indexados
 - Término de búsqueda: Palabras generadas a partir de registros de búsqueda
 
@@ -33,7 +33,7 @@ Número de palabras
 Número de palabras registradas
 
 .. note::
-   Eliminar todas las palabras (tipo "Todas") no quita las palabras adicionales de las sugerencias: se vuelven a registrar a partir de la configuración de palabras adicionales justo después de la eliminación. Para que una palabra adicional deje de sugerirse, elimine su configuración en [Sugerir > Palabra elevada] (consulte :doc:`elevateword-guide`).
+   Eliminar todas las palabras (tipo "Todo") no quita las palabras adicionales de las sugerencias: se vuelven a registrar a partir de la configuración de palabras adicionales justo después de la eliminación. Para que una palabra adicional deje de sugerirse, elimine su configuración en [Sugerir > Palabra elevada] (consulte :doc:`elevateword-guide`).
 
 Candidatos de sugerencia a partir de documentos
 ===============================================

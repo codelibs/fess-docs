@@ -319,8 +319,8 @@ Para más detalles sobre el procedimiento de instalación, consulte
 Depuración
 ==========
 
-Salida de Logs
----------------
+Salida de Registros
+-------------------
 
 |Fess| utiliza Log4j2. El logger se obtiene mediante
 ``LogManager.getLogger()``:
@@ -336,7 +336,7 @@ Salida de Logs
 
 .. note::
 
-   No registre en los logs información sensible, como contraseñas o
+   No registre en los registros información sensible, como contraseñas o
    tokens.
 
 Modo de Desarrollo

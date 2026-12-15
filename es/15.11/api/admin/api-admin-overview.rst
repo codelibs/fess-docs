@@ -34,8 +34,8 @@ Obtención del Token de Acceso
 -----------------------------
 
 1. Inicie sesión en el panel de administración
-2. Vaya a "Sistema" -> "Tokens de Acceso"
-3. Haga clic en "Crear Nuevo"
+2. Vaya a "Sistema" -> "Token de acceso"
+3. Haga clic en "Crear nuevo"
 4. Ingrese el nombre del token y configure en el campo "Permisos" los permisos que desea otorgar al token (para usar Admin API, ingrese ``{role}admin-api``)
 5. Haga clic en "Crear" para obtener el token
 

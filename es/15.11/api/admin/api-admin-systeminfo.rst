@@ -6,7 +6,7 @@ Visión General
 ==============
 
 La API de SystemInfo es para obtener información del sistema de |Fess|.
-Permite verificar las variables de entorno, las propiedades del sistema de Java, las propiedades de configuración de |Fess| y la información para reportes de errores.
+Permite verificar las variables de entorno, las propiedades del sistema de Java, las propiedades de configuración de |Fess| y la información para informes de errores.
 
 URL Base
 ========
@@ -97,7 +97,7 @@ Campos de Respuesta
    * - ``fess_props``
      - Lista de propiedades de configuración de |Fess| (arreglo de ``label`` / ``value``). Incluye los valores de configuración de ``fess_config.properties`` y las propiedades del sistema establecidas desde la pantalla de administración. Los elementos sensibles son enmascarados (véase la nota a continuación).
    * - ``bug_report_props``
-     - Lista de información recopilada para reportes de errores (arreglo de ``label`` / ``value``). Incluye las principales propiedades del sistema relacionadas con el SO y el entorno de ejecución de Java (``os.name``, ``os.version``, ``java.vm.version``, etc.) y los valores de propiedades del sistema de |Fess|.
+     - Lista de información recopilada para informes de errores (arreglo de ``label`` / ``value``). Incluye las principales propiedades del sistema relacionadas con el SO y el entorno de ejecución de Java (``os.name``, ``os.version``, ``java.vm.version``, etc.) y los valores de propiedades del sistema de |Fess|.
 
 .. note::
 

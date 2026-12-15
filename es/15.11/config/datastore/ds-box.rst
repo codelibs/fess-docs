@@ -8,8 +8,8 @@ Descripción general
 El conector de Box proporciona la funcionalidad de obtener archivos del almacenamiento
 en la nube Box.com y registrarlos en el índice de |Fess|.
 
-Este conector se conecta a la empresa mediante JWT (Server Authentication) y rastreo
-recursivo de los archivos accesibles para cada usuario de la empresa suplantando su
+Este conector se conecta a la empresa mediante JWT (Server Authentication) y rastrea de
+forma recursiva los archivos accesibles para cada usuario de la empresa, suplantando su
 identidad (impersonation). Los usuarios a rastrear pueden acotarse mediante el
 parámetro ``filter_term``.
 
@@ -39,7 +39,7 @@ Método 1: Colocar el archivo JAR directamente
 
 Método 2: Instalar desde la consola de administración
 
-1. Abra "Sistema" -> "Plugins"
+1. Abra "Sistema" -> "Plugin"
 2. Cargue el archivo JAR
 3. Reinicie |Fess|
 
@@ -143,7 +143,7 @@ Parámetros de rastreo (opcionales)
      - Indica si se debe continuar el procesamiento cuando ocurre un error
    * - ``filter_term``
      - (ninguno)
-     - Condición de filtro para acotar los usuarios de la empresa a rastrear. Si no se específica, se incluyen todos los usuarios de la empresa.
+     - Condición de filtro para acotar los usuarios de la empresa a rastrear. Si no se especifica, se incluyen todos los usuarios de la empresa.
    * - ``fields``
      - (todos los campos)
      - Especificación de los campos a obtener desde la API de Box
@@ -318,7 +318,7 @@ Configure en la pestaña "Configuration":
 **Advanced Features**:
 
 - Haga clic en "Generate a Public/Private Keypair"
-- Descargue el archivo JSON generado (importante!)
+- Descargue el archivo JSON generado (¡importante!)
 
 **App Access Level**:
 

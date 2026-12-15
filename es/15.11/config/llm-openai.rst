@@ -59,9 +59,9 @@ Obtención de clave API
 .. warning::
    La clave API es información confidencial. Tenga en cuenta lo siguiente:
 
-   - No la commita en sistemas de control de versiones
-   - No la imprima en logs
-   - Adminístrela con variables de entorno o archivos de configuración seguros
+   - No la incluya en commits de sistemas de control de versiones
+   - No la escriba en los registros
+   - Gestiónela con variables de entorno o archivos de configuración seguros
 
 Instalación del plugin
 ======================
@@ -135,7 +135,7 @@ Configuración recomendada (entorno de producción)
     # Endpoint de API (normalmente no necesita cambios)
     rag.llm.openai.api.url=https://api.openai.com/v1
 
-    # Configuración de timeout
+    # Configuración del tiempo de espera
     rag.llm.openai.timeout=120000
 
     # Límite de solicitudes simultáneas
@@ -171,7 +171,7 @@ Todos los elementos de configuración disponibles para el cliente de OpenAI. Exc
      - ``https://api.openai.com/v1``
      - fess_config.properties
    * - ``rag.llm.openai.timeout``
-     - Timeout de solicitud (milisegundos)
+     - Tiempo de espera de la solicitud (milisegundos)
      - ``120000``
      - fess_config.properties
    * - ``rag.llm.openai.availability.check.interval``
@@ -187,7 +187,7 @@ Todos los elementos de configuración disponibles para el cliente de OpenAI. Exc
      - ``3``
      - fess_config.properties
    * - ``rag.llm.openai.concurrency.wait.timeout``
-     - Timeout de espera de solicitudes simultáneas (ms)
+     - Tiempo de espera de solicitudes simultáneas (ms)
      - ``30000``
      - fess_config.properties
    * - ``rag.llm.openai.reasoning.token.multiplier``
@@ -366,7 +366,7 @@ Las solicitudes a la API de OpenAI se reintentan automáticamente para los sigui
 Durante los reintentos se aplica un backoff exponencial (valor base ``rag.llm.openai.retry.base.delay.ms`` milisegundos, hasta ``rag.llm.openai.retry.max`` intentos, con jitter de +/-20%).
 Si el servidor devuelve un encabezado ``Retry-After`` (segundos enteros, limitado a ``600`` segundos como máximo), ese valor tiene prioridad sobre el backoff exponencial. Esto sigue la guía oficial de OpenAI.
 
-Tenga en cuenta que las ``IOException`` (timeouts de conexión, reset de socket, fallos de DNS) no se reintentan, ya que la solicitud podría haber llegado al servidor y un reintento podría provocar un cobro doble.
+Tenga en cuenta que las ``IOException`` (tiempos de espera de conexión, reset de socket, fallos de DNS) no se reintentan, ya que la solicitud podría haber llegado al servidor y un reintento podría provocar un cobro doble.
 En las solicitudes de streaming, solo la conexión inicial es objeto de reintentos; los errores que ocurren después de comenzar a recibir el cuerpo de la respuesta se propagan inmediatamente.
 
 .. note::
@@ -381,24 +381,24 @@ Si utiliza un backend que no admite el campo ``stream_options.include_usage`` (c
 
     rag.llm.openai.stream.include.usage=false
 
-Salida de logs y detección de anomalías
-=======================================
+Salida de registros y detección de anomalías
+============================================
 
-El cliente de OpenAI emite los siguientes logs estructurados, que permiten supervisar el uso de tokens y las anomalías de respuesta sin necesidad de habilitar el nivel ``DEBUG``.
+El cliente de OpenAI emite los siguientes registros estructurados, que permiten supervisar el uso de tokens y las anomalías de respuesta sin necesidad de habilitar el nivel ``DEBUG``.
 
 - ``[LLM:OPENAI] Stream completed.`` (INFO) - Al finalizar la respuesta de streaming, emite el número de chunks, el tiempo hasta el primer chunk y la información de uso de tokens
 - ``[LLM:OPENAI] Chat response received.`` (INFO) - Al finalizar la respuesta no-streaming, emite información equivalente
 - ``[LLM:OPENAI] Chat finished abnormally`` / ``Stream finished abnormally`` (WARN) - Cuando ``finish_reason`` es distinto de ``stop`` (``length``: truncado por max_tokens, ``content_filter``: moderación, ``tool_calls`` / ``function_call``: invocación de herramientas no esperada por configuración errónea, etc.)
 - ``[LLM:OPENAI] Stream refusal.`` (WARN) - Cuando se devuelve ``delta.refusal`` con salida estructurada
 
-Estos logs WARN pueden utilizarse para ajustar ``max_tokens``, auditar filtros de contenido y detectar configuraciones incorrectas de ``extra_params``.
+Estos registros WARN pueden utilizarse para ajustar ``max_tokens``, auditar filtros de contenido y detectar configuraciones incorrectas de ``extra_params``.
 
 Enmascaramiento de credenciales en URLs registradas
 ---------------------------------------------------
 
-Las URLs emitidas en los logs se enmascaran automáticamente sustituyendo por ``***`` los parámetros de consulta que contienen credenciales (``api_key``, ``apikey``, ``api-key``, ``key``, ``token``, ``access_token``, ``access-token``; sin distinguir mayúsculas y minúsculas).
+Las URLs emitidas en los registros se enmascaran automáticamente sustituyendo por ``***`` los parámetros de consulta que contienen credenciales (``api_key``, ``apikey``, ``api-key``, ``key``, ``token``, ``access_token``, ``access-token``; sin distinguir mayúsculas y minúsculas).
 
-El endpoint oficial de OpenAI (``https://api.openai.com``) se autentica mediante el encabezado ``Authorization: Bearer``, por lo que la URL no contiene credenciales. No obstante, este enmascaramiento evita que la clave API se filtre en los logs incluso cuando ``rag.llm.openai.api.url`` apunta a un proxy personalizado que acepta credenciales como parámetro de consulta (algunas implementaciones de Azure, gateways vLLM, etc.).
+El endpoint oficial de OpenAI (``https://api.openai.com``) se autentica mediante el encabezado ``Authorization: Bearer``, por lo que la URL no contiene credenciales. No obstante, este enmascaramiento evita que la clave API se filtre en los registros incluso cuando ``rag.llm.openai.api.url`` apunta a un proxy personalizado que acepta credenciales como parámetro de consulta (algunas implementaciones de Azure, gateways vLLM, etc.).
 
 Soporte de modelos de inferencia
 =================================
@@ -652,14 +652,14 @@ Cuota excedida
 1. Verificar el uso en el dashboard de OpenAI
 2. Revisar la configuración de facturación y aumentar el límite si es necesario
 
-Timeout
--------
+Tiempo de espera agotado
+------------------------
 
-**Síntoma**: Las solicitudes tienen timeout
+**Síntoma**: Las solicitudes agotan el tiempo de espera
 
 **Solución**:
 
-1. Extender el tiempo de timeout::
+1. Aumentar el tiempo de espera::
 
     rag.llm.openai.timeout=180000
 
@@ -668,7 +668,7 @@ Timeout
 Configuración de depuración
 ---------------------------
 
-Para investigar problemas, puede ajustar el nivel de log de |Fess| para obtener logs detallados relacionados con OpenAI.
+Para investigar problemas, puede ajustar el nivel de registro de |Fess| para obtener registros detallados relacionados con OpenAI.
 
 ``app/WEB-INF/classes/log4j2.xml``:
 

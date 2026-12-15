@@ -130,7 +130,7 @@ Esta propiedad se comporta de la siguiente manera:
   ``-Dfess.system.``, habituales en otros ajustes (por ejemplo,
   ``-Dfess.config.rank.fusion.searchers``), no se reconocen.
 - En lugar de una opción JVM, también puede escribirlo en una sola línea, como
-  ``rank.fusion.searchers=default,semantic_chunk``, en el campo "Propiedades del sistema" de
+  ``rank.fusion.searchers=default,semantic_chunk``, en el campo "Propiedad del sistema" de
   "Sistema > General" de la pantalla de administración. Tenga en cuenta que el valor de ese campo
   solo se aplica cuando todavía no existe una propiedad del sistema con el mismo nombre. Por ello,
   si se ha indicado con ``-D``, la opción JVM tiene prioridad, y para modificar un valor que ya se

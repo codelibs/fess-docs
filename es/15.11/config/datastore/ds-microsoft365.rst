@@ -10,6 +10,12 @@ El conector de Microsoft 365 proporciona la funcionalidad para obtener datos de 
 
 Esta funcionalidad requiere el plugin ``fess-ds-microsoft365``.
 
+.. note::
+
+   El SharePoint al que se dirige este conector es SharePoint Online (Microsoft 365). Para rastrear
+   una implementación local (on-premises) de SharePoint Server (2013, 2016, 2019 o Subscription
+   Edition), utilice :doc:`ds-sharepoint` en su lugar.
+
 Servicios compatibles
 =====================
 
@@ -57,7 +63,7 @@ Después de la instalación, reinicie |Fess|.
 Método de configuración
 =======================
 
-Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración básica
 --------------------
@@ -654,6 +660,7 @@ Información de referencia
 =========================
 
 - :doc:`ds-overview` - Descripción general de conectores de almacén de datos
+- :doc:`ds-sharepoint` - Conector de SharePoint Server (on-premises)
 - :doc:`ds-gsuite` - Conector de Google Workspace
 - :doc:`../../admin/dataconfig-guide` - Guía de configuración del almacén de datos
 - `Microsoft Graph API <https://docs.microsoft.com/en-us/graph/>`_

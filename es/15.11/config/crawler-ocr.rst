@@ -173,7 +173,7 @@ Consulte :doc:`../install/install-docker` para más detalles.
 Configuración por configuración de rastreo
 ==========================================
 
-Si especifica ``config.tika.tesseract.config`` en los "Parámetros de configuración" de una configuración de rastreo, puede sobrescribir los ajustes de OCR solo para esa configuración de rastreo.
+Si especifica ``config.tika.tesseract.config`` en el campo "Parámetro de configuración" de una configuración de rastreo, puede sobrescribir los ajustes de OCR solo para esa configuración de rastreo.
 
 ::
 
@@ -212,7 +212,7 @@ Notas operativas
 ================
 
 - El OCR consume mucha CPU y ralentiza considerablemente el rastreo. Considere reducir el número de hilos del rastreador o activar el OCR solo en las configuraciones de rastreo que lo necesiten.
-- En las configuraciones de rastreo web nuevas, el patrón de URL excluidas predeterminado excluye las URL de imágenes (jpg, png, gif, etc.). Para rastrear imágenes de un sitio web, elimínelas de "URL excluidas del rastreo". El rastreo de archivos incluye las imágenes.
+- En las configuraciones de rastreo web nuevas, el patrón de URL excluidas predeterminado excluye las URL de imágenes (jpg, png, gif, etc.). Para rastrear imágenes de un sitio web, elimínelas de "URLs a excluir del rastreo". El rastreo de archivos incluye las imágenes.
 - También se aplican los límites de tamaño del rastreador. Para el límite de tamaño de indexación por tipo de archivo (predeterminado: 10 MB), consulte :doc:`crawler-basic`.
 - La precisión del OCR depende de la calidad del escaneo. En general, la escritura a mano no se reconoce bien.
 - Tesseract puede no detectar la orientación de una página al revés con poco texto, por lo que conviene escanear las páginas en posición vertical.

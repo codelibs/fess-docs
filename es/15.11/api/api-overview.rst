@@ -58,7 +58,7 @@ Todas las respuestas JSON de v2 se devuelven con una estructura de sobre común.
 
 Tabla: Valores de status
 
-Tenga en cuenta que ``response.status >= 1`` y que el código de estado HTTP sea ``400`` o superior siempre son coincidentes.
+Tenga en cuenta que ``response.status >= 1`` y un código de estado HTTP ``400`` o superior siempre coinciden.
 
 Nombres de campos
 -----------------

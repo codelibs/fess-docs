@@ -75,7 +75,7 @@ Las principales opciones que se pueden especificar para ``suggestor`` son las si
    * - ``ajaxinfo.url``
      - La URL de la API de sugerencias. Especifique ``/api/v2/suggest-words`` de su servidor |Fess|.
    * - ``ajaxinfo.fn``
-     - Un arreglo de nombres de campos de los que obtener sugerencias. Puede usar el valor predeterminado ``["_default", "content", "title"]`` tal cual.
+     - Un array de nombres de campos de los que obtener sugerencias. Puede usar el valor predeterminado ``["_default", "content", "title"]`` tal cual.
    * - ``ajaxinfo.num``
      - El número máximo de candidatos de sugerencia que se muestran.
    * - ``ajaxinfo.lang``
@@ -102,5 +102,5 @@ Especifique un valor para "z-index" que no se superponga con otros elementos.
 
 .. note::
     ``/api/v2/suggest-words`` es la API proporcionada por el propio |Fess|.
-    El endpoint ``/api/v1/suggest-words`` utilizado en versiones anteriores ya no es proporcionado por el núcleo de |Fess|, y se debe instalar el complemento ``fess-webapp-v1-api`` para usarlo.
+    El endpoint ``/api/v1/suggest-words`` utilizado en versiones anteriores ya no es proporcionado por el núcleo de |Fess|, y se debe instalar el plugin ``fess-webapp-v1-api`` para usarlo.
     Para nuevas instalaciones, utilice ``/api/v2/suggest-words``.

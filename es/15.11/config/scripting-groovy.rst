@@ -100,7 +100,7 @@ Estructuras condicionales
     def result = data.count > 0 ? "Hay" : "No hay"
 
     // Operador Elvis (operador de coalescencia null)
-    def value = data.title ?: "Sin titulo"
+    def value = data.title ?: "Sin título"
 
     // Operador de navegación segura
     def length = data.content?.length() ?: 0
@@ -207,7 +207,7 @@ Los objetos disponibles en los scripts varían según el contexto de ejecución.
    * - Mapeo de rutas
      - ``url`` , ``matcher``
      - La cadena de URL a convertir y el resultado de coincidencia de expresión regular ( ``Matcher`` ). Disponible en configuraciones de reemplazo con el prefijo ``groovy:``
-   * - Boost de documento
+   * - Impulso de documento
      - (campos del documento)
      - Cada campo del documento objetivo está disponible como variable (se usa en expresiones de condición y de valor de boost)
 

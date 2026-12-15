@@ -68,7 +68,8 @@ Nuevas Funcionalidades
   (``legacy``), todas las unidades compartidas del dominio (``shared_drives``), Mi unidad
   de cada usuario del directorio (``users``) o ambas (``both``). Consulte
   `Objetivo de Rastreo`_.
-- Los elementos de las unidades compartidas obtienen ahora la ACL correcta.
+- Los elementos de las unidades compartidas obtienen ahora la ACL correcta. Consulte
+  `Permisos y Control de Acceso`_.
 - Rastreo incremental mediante el feed de cambios de Drive. Consulte
   `Rastreo Incremental`_.
 - Límite de velocidad con retroceso exponencial que respeta ``Retry-After``, y una unidad
@@ -110,14 +111,14 @@ Método 1: Colocar el archivo JAR directamente
 
 Método 2: Instalar desde la pantalla de administración
 
-1. Abra "Sistema" -> "Plugins"
+1. Abra "Sistema" -> "Plugin"
 2. Cargue el archivo JAR
 3. Reinicie |Fess|
 
 Método de Configuración
 =======================
 
-Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración Básica
 --------------------
@@ -410,6 +411,28 @@ Campos Disponibles
      - Tamaño del archivo (bytes)
    * - ``file.roles``
      - Permisos de acceso
+   * - ``file.web_content_link``
+     - Enlace de descarga
+   * - ``file.id``
+     - ID del archivo de Google Drive
+   * - ``file.file_extension``
+     - Extensión del archivo
+   * - ``file.original_filename``
+     - Nombre del archivo en el momento de la carga
+   * - ``file.md5_checksum``
+     - Suma de comprobación MD5
+   * - ``file.owners``
+     - Propietarios del archivo
+   * - ``file.parents``
+     - ID de la carpeta padre
+   * - ``file.shared``
+     - Si el archivo está compartido
+   * - ``file.version``
+     - Número de versión del archivo
+   * - ``file.icon_link``
+     - URL del icono del tipo de archivo
+   * - ``file.kind``
+     - Tipo de recurso (``drive#file``)
 
 .. note::
 
@@ -417,6 +440,7 @@ Campos Disponibles
    solicitado se lee como null en el script. Establezca ``fields=*`` para solicitar todos los
    campos, como en versiones anteriores.
 
+Hay muchos más campos disponibles.
 Para más detalles, consulte `Google Drive Files API <https://developers.google.com/drive/api/v3/reference/files>`_.
 
 Extracción de Texto de los Tipos Nativos de Google
@@ -579,6 +603,131 @@ Formato de Clave Privada
 
     private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG...\n-----END PRIVATE KEY-----\n
 
+Ejemplos de Uso
+===============
+
+Rastrear Todas las Unidades Compartidas
+---------------------------------------
+
+Parámetros:
+
+::
+
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+    private_key_id=46812a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p8q9r
+    client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
+    crawl_target=shared_drives
+    impersonate_user=admin@example.com
+
+Script:
+
+::
+
+    title=file.name
+    content=file.description + "\n" + file.contents
+    mimetype=file.mimetype
+    created=file.created_time
+    last_modified=file.modified_time
+    url=file.web_view_link
+    thumbnail=file.thumbnail_link
+    content_length=file.size
+    filetype=file.filetype
+    role=file.roles
+    filename=file.name
+
+Rastrear Mi Unidad de Todos los Usuarios
+----------------------------------------
+
+Parámetros:
+
+::
+
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+    private_key_id=46812a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p8q9r
+    client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
+    crawl_target=users
+    impersonate_user=admin@example.com
+    scopes=https://www.googleapis.com/auth/drive.readonly,https://www.googleapis.com/auth/admin.directory.user.readonly
+
+Para acotar los usuarios, añada una consulta del Admin SDK:
+
+::
+
+    user_query=orgUnitPath=/Sales
+
+Mantener el Comportamiento Anterior
+-----------------------------------
+
+``crawl_target=legacy`` mantiene el recorrido anterior a 15.9, en el que solo se encuentran
+los archivos compartidos explícitamente con la cuenta de servicio. ``impersonate_user`` no es
+necesario.
+
+Parámetros:
+
+::
+
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+    private_key_id=46812a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p8q9r
+    client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
+    crawl_target=legacy
+
+Rastrear con Permisos
+---------------------
+
+Parámetros:
+
+::
+
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+    private_key_id=46812a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p8q9r
+    client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
+    crawl_target=shared_drives
+    impersonate_user=admin@example.com
+    default_permissions={role}drive-users
+
+Script:
+
+::
+
+    title=file.name
+    content=file.description + "\n" + file.contents
+    mimetype=file.mimetype
+    created=file.created_time
+    last_modified=file.modified_time
+    url=file.web_view_link
+    role=file.roles
+    filename=file.name
+
+``default_permissions`` solo se utiliza para un documento cuya ACL de Drive no resuelve nada.
+
+Rastrear Solo Tipos de Archivo Específicos
+------------------------------------------
+
+Para rastrear únicamente los Documentos de Google, utilice el parámetro ``supported_mimetypes``.
+
+Parámetros:
+
+::
+
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+    private_key_id=46812a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p8q9r
+    client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
+    crawl_target=shared_drives
+    impersonate_user=admin@example.com
+    supported_mimetypes=application/vnd\.google-apps\.document
+
+Script:
+
+::
+
+    title=file.name
+    content=file.description + "\n" + file.contents
+    mimetype=file.mimetype
+    created=file.created_time
+    last_modified=file.modified_time
+    url=file.web_view_link
+    filename=file.name
+
 Solución de Problemas
 =====================
 
@@ -672,6 +821,137 @@ no en la lista de URL fallidas.
 3. Compruebe si el documento se comparte solo mediante enlace. Un permiso ``domain`` o
    ``anyone`` con ``allowFileDiscovery=false`` no concede ningún rol de búsqueda, porque
    Drive tampoco hace localizable ese documento mediante la búsqueda.
+
+Error de Cuota de la API
+------------------------
+
+**Síntoma**: ``403 Rate Limit Exceeded`` o ``429 Too Many Requests``
+
+**Solución**:
+
+1. Un fallo de este tipo se reintenta automáticamente con un retroceso exponencial. Aumente
+   ``max_retries`` o ``max_backoff_ms`` si el rastreo sigue fallando.
+2. Reduzca ``number_of_threads`` para disminuir la frecuencia de las peticiones
+3. Verificar la cuota en Google Cloud Platform
+4. Aumentar el intervalo de rastreo
+5. Solicitar un aumento de cuota si es necesario
+
+Error de Formato de Clave Privada
+---------------------------------
+
+**Síntoma**: ``Invalid private key format``
+
+**Solución**:
+
+Verifique que los saltos de línea tengan correctamente el formato ``\n``:
+
+::
+
+    # Correcto
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+
+    # Incorrecto (contiene saltos de línea reales)
+    private_key=-----BEGIN PRIVATE KEY-----
+    MIIEvgIBADANBgkqhkiG9w0BAQE...
+    -----END PRIVATE KEY-----
+
+Rastreo de Unidades Compartidas
+-------------------------------
+
+.. note::
+   Con ``crawl_target=shared_drives`` (el valor predeterminado), las unidades compartidas se
+   enumeran con acceso de administrador del dominio, por lo que la cuenta de servicio no
+   tiene que ser miembro de cada unidad compartida. En su lugar, ``impersonate_user`` debe
+   indicar un administrador del dominio.
+
+Con ``crawl_target=legacy`` hay que añadir la cuenta de servicio a cada unidad compartida:
+
+1. Abra la unidad compartida en Google Drive
+2. Haga clic en "Administrar miembros"
+3. Añada la dirección de correo de la cuenta de servicio
+4. Establezca el nivel de permiso en "Lector"
+
+Gran Cantidad de Archivos
+-------------------------
+
+**Síntoma**: El rastreo tarda demasiado o agota el tiempo de espera
+
+**Solución**:
+
+1. Habilite ``incremental=true`` para rastrear solo los cambios desde la ejecución anterior
+2. Reparta las unidades compartidas y los usuarios en configuraciones de almacén de datos
+   distintas en lugar de usar ``crawl_target=both``
+3. Acote el alcance con ``query``, ``user_query`` o ``supported_mimetypes``
+4. Distribuya la carga con el rastreo programado
+5. Ajuste el intervalo de rastreo
+
+Permisos y Control de Acceso
+============================
+
+Cómo se Convierten los Permisos de Drive en Roles de Fess
+---------------------------------------------------------
+
+La ACL de un documento se resuelve en tres pasos, de modo que el número de llamadas
+adicionales a la API sea proporcional al número de unidades compartidas y no al número de
+archivos:
+
+1. los permisos en línea que devuelve el listado de archivos, que no cuestan nada adicional;
+2. para un elemento de una unidad compartida, cuyos permisos en línea la API de Drive no
+   rellena, la ACL de la propia unidad compartida. Se obtiene una vez por unidad con acceso
+   de administrador del dominio y se almacena en caché;
+3. para un elemento que tiene permisos adicionales propios, esos permisos.
+
+Cada permiso de Drive se convierte en un rol de búsqueda de |Fess|:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Permiso de Drive
+     - Rol de búsqueda
+   * - ``user``
+     - El rol de búsqueda correspondiente a la dirección de correo de ese usuario. Los propietarios del archivo se añaden siempre de esta forma.
+   * - ``group``
+     - El rol de búsqueda correspondiente a la dirección de correo de ese grupo. La pertenencia a un grupo de Google nunca se expande; se espera que |Fess| la resuelva en el lado del usuario mediante SSO o LDAP.
+   * - ``domain``
+     - ``domain_permission_format`` con ``{domain}`` sustituido por el nombre del dominio. Predeterminado: ``{group}{domain}``
+   * - ``anyone``
+     - El rol ``guest``
+   * - Cualquiera de los anteriores con ``allowFileDiscovery=false``, o un permiso eliminado
+     - Ningún rol. Tampoco en el propio Drive se puede encontrar mediante la búsqueda un archivo compartido solo mediante enlace.
+
+Cuando el resultado está vacío se utiliza ``default_permissions``, como valor de reserva y
+no como añadido. Si ``default_permissions`` tampoco está definido, el documento se omite.
+
+Reflejar los Permisos de Uso Compartido de Google Drive
+-------------------------------------------------------
+
+Para reflejar la configuración de uso compartido de Google Drive en los permisos de |Fess|:
+
+Parámetros:
+
+::
+
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+    private_key_id=46812a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p8q9r
+    client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
+    crawl_target=shared_drives
+    impersonate_user=admin@example.com
+    default_permissions={role}drive-users
+
+Script:
+
+::
+
+    title=file.name
+    content=file.description + "\n" + file.contents
+    role=file.roles
+    mimetype=file.mimetype
+    created=file.created_time
+    last_modified=file.modified_time
+    url=file.web_view_link
+
+``file.roles`` contiene la información de uso compartido de Google Drive.
 
 Limitaciones
 ============

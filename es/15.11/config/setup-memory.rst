@@ -196,7 +196,7 @@ Método de Configuración
 Entorno Linux
 ~~~~~~~~~~~~~
 
-La memoria heap de OpenSearch se configura editando el archivo ``config/jvm.options``:
+Se recomienda configurar la memoria heap de OpenSearch en ``config/jvm.options``. Edite el archivo ``config/jvm.options``:
 
 ::
 
@@ -207,8 +207,8 @@ La memoria heap de OpenSearch se configura editando el archivo ``config/jvm.opti
    Se recomienda configurar el tamaño heap mínimo (``-Xms``) y el tamaño heap máximo (``-Xmx``) al mismo valor.
 
 .. note::
-   La variable de entorno ``OPENSEARCH_HEAP_SIZE`` está obsoleta en OpenSearch 3.x y puede no tener efecto.
-   Si necesita configurar el heap mediante una variable de entorno, use ``OPENSEARCH_JAVA_OPTS``:
+   La variable de entorno ``OPENSEARCH_HEAP_SIZE`` está obsoleta en OpenSearch 3.x y versiones posteriores.
+   Use en su lugar ``config/jvm.options`` o la variable de entorno ``OPENSEARCH_JAVA_OPTS``:
 
    ::
 
@@ -324,7 +324,7 @@ Verificación del Uso de Memoria
 Uso de Memoria de Fess
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-Puede verificar en "Información del Sistema" en la pantalla de administración.
+Puede verificar en "Información del sistema" en la pantalla de administración.
 
 O utilice herramientas de monitoreo de JVM:
 

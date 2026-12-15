@@ -112,7 +112,7 @@ Respuesta
       }
     }
 
-- ``settings`` : El array de usuarios en la página actual.
+- ``settings`` : El arreglo de usuarios en la página actual.
 - ``total`` : El número total de usuarios coincidentes.
 
 Obtener Usuario
@@ -213,10 +213,10 @@ Descripción de Campos
      - Mapa de atributos (véase más adelante)
    * - ``roles``
      - No
-     - Array de IDs de roles
+     - Arreglo de IDs de roles
    * - ``groups``
      - No
-     - Array de IDs de grupos
+     - Arreglo de IDs de grupos
 
 .. note::
 
@@ -322,10 +322,10 @@ Descripción de Campos
      - Mapa de atributos (véase "Crear Usuario")
    * - ``roles``
      - No
-     - Array de IDs de roles
+     - Arreglo de IDs de roles
    * - ``groups``
      - No
-     - Array de IDs de grupos
+     - Arreglo de IDs de grupos
 
 .. note::
 

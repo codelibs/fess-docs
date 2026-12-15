@@ -212,8 +212,8 @@ Si no se Muestran Datos
 
 - Verifique que OpenSearch se esté ejecutando correctamente.
 - Verifique que la configuración de ``opensearch.hosts`` en ``opensearch_dashboards.yml`` sea correcta.
-- Verifique que se estén ejecutando búsquedas en |Fess| y que se estén registrando los logs.
-- Verifique que el rango de tiempo en la parte superior derecha esté configurado para incluir el período en que se registraron los logs.
+- Verifique que se estén ejecutando búsquedas en |Fess| y que se estén generando registros.
+- Verifique que el rango de tiempo en la parte superior derecha esté configurado para incluir el período en que se generaron los registros.
 - Si la visualización de la hora está desfasada, verifique la configuración de ``dateFormat:tz``.
 
 Si se Producen Errores de Conexión

@@ -56,25 +56,25 @@ Pestaña Inclusiones y exclusiones
 
 |image2|
 
-Rutas a rastrear
-::::::::::::::::
+Rutas a incluir en el rastreo
+:::::::::::::::::::::::::::::
 
 Las rutas que coincidan con la expresión regular (formato Java) especificada en este elemento serán objeto del rastreador de |Fess|.
 
 .. note::
-   El patrón se aplica a la ruta completa de cada ruta que visita el rastreador, incluidas la ruta de inicio y los subdirectorios. Si especifica solo extensiones de archivo como ``.*\.(md|rst|adoc)$``, la ruta de inicio y los subdirectorios no coinciden con el patrón, el rastreador no llega a los archivos y no se rastrea nada. Para limitar los documentos por extensión, especifique el mismo patrón en "Rutas a buscar" (los directorios se siguen recorriendo y solo los archivos que coinciden son objeto de búsqueda). Use "Rutas a rastrear" únicamente con patrones que también coincidan con la ruta de inicio y los subdirectorios.
+   El patrón se aplica a la ruta completa de cada ruta que visita el rastreador, incluidas la ruta de inicio y los subdirectorios. Si especifica solo extensiones de archivo como ``.*\.(md|rst|adoc)$``, la ruta de inicio y los subdirectorios no coinciden con el patrón, el rastreador no llega a los archivos y no se rastrea nada. Para limitar los documentos por extensión, especifique el mismo patrón en "Rutas a incluir en la búsqueda" (los directorios se siguen recorriendo y solo los archivos que coinciden son objeto de búsqueda). Use "Rutas a incluir en el rastreo" únicamente con patrones que también coincidan con la ruta de inicio y los subdirectorios.
 
-Rutas excluidas del rastreo
-::::::::::::::::::::::::::::
+Rutas a excluir del rastreo
+:::::::::::::::::::::::::::
 
 Las rutas que coincidan con la expresión regular (formato Java) especificada en este elemento no serán objeto del rastreador de |Fess|.
 
-Rutas a buscar
-::::::::::::::
+Rutas a incluir en la búsqueda
+::::::::::::::::::::::::::::::
 
 Las rutas que coincidan con la expresión regular (formato Java) especificada en este elemento serán objeto de búsqueda.
 
-Rutas excluidas de la búsqueda
+Rutas a excluir de la búsqueda
 :::::::::::::::::::::::::::::::
 
 Las rutas que coincidan con la expresión regular (formato Java) especificada en este elemento no serán objeto de búsqueda.

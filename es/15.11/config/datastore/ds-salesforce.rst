@@ -13,17 +13,17 @@ Esta funcionalidad requiere el plugin ``fess-ds-salesforce``.
 Objetos compatibles
 ===================
 
-- **Objetos estándar**: objetos estándar predefinidos (Account, Contact, Lead, Opportunity, Case, Solution, etc.). El conjunto de objetos estándar es fijo y todos ellos se recuperan en cada crawl.
+- **Objetos estándar**: objetos estándar predefinidos (Account, Contact, Lead, Opportunity, Case, Solution, etc.). El conjunto de objetos estándar es fijo y todos ellos se recuperan en cada rastreo.
 - **Objetos personalizados**: objetos definidos por el usuario y especificados mediante el parámetro ``custom`` (objetos cuyos nombres de API terminan en ``__c``).
 
 .. note::
 
-   Los objetos estándar se crawlean siempre en su totalidad (no es posible seleccionar individualmente cuáles se crawlean). Para excluir objetos no deseados, utilice el filtrado por URL mediante ``include_pattern`` / ``exclude_pattern``.
+   Los objetos estándar se rastrean siempre en su totalidad (no es posible seleccionar individualmente cuáles se rastrean). Para excluir objetos no deseados, utilice el filtrado por URL mediante ``include_pattern`` / ``exclude_pattern``.
 
 Lista de objetos estándar
 -------------------------
 
-Los siguientes objetos estándar son crawleados. El "Nombre de objeto" es el identificador que se usa en el mapeo de campos (p. ej. ``<NombreObjeto>.title``); ``object.type`` es el valor del tipo de objeto al que puede hacer referencia en los scripts.
+Los siguientes objetos estándar se rastrean. El "Nombre de objeto" es el identificador que se usa en el mapeo de campos (p. ej. ``<NombreObjeto>.title``); ``object.type`` es el valor del tipo de objeto al que puede hacer referencia en los scripts.
 
 .. list-table::
    :header-rows: 1
@@ -113,14 +113,14 @@ Requisitos previos
 Instalación del plugin
 ----------------------
 
-Instale desde la pantalla de administración en "Sistema" -> "Plugins".
+Instale desde la pantalla de administración en "Sistema" -> "Plugin".
 
 O consulte :doc:`../../admin/plugin-guide` para más detalles.
 
 Configuración
 =============
 
-Configure desde la pantalla de administración en "Crawler" -> "Data Store" -> "Crear nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración básica
 --------------------
@@ -129,11 +129,11 @@ Configuración básica
    :header-rows: 1
    :widths: 25 75
 
-   * - Campo
+   * - Elemento
      - Ejemplo
    * - Nombre
      - Salesforce CRM
-   * - Handler
+   * - Nombre del manejador
      - SalesforceDataStore
    * - Habilitado
      - Activado
@@ -247,7 +247,7 @@ Lista de parámetros
      - Tiempo de espera de conexión de cada solicitud a Salesforce en milisegundos (predeterminado: 20000, 0: sin límite)
    * - ``read_timeout``
      - No
-     - Tiempo de espera de lectura de cada solicitud a Salesforce en milisegundos (predeterminado: 0, sin límite). Una solicitud que agota el tiempo omite ese objeto o aborta el rastreo. Los documentos que no se vuelven a rastrear en esa ejecución se eliminan como obsoletos, salvo que tengan fecha de caducidad
+     - Tiempo de espera de lectura de cada solicitud a Salesforce en milisegundos (predeterminado: 0, sin límite). Una solicitud que agota el tiempo de espera omite ese objeto o aborta el rastreo. Los documentos que no se vuelven a rastrear en esa ejecución se eliminan como obsoletos, salvo que tengan fecha de caducidad
 
 Configuración de scripts
 ------------------------
@@ -289,7 +289,7 @@ Campos disponibles
    * - ``object.url``
      - URL del objeto
    * - ``object.thumbnail``
-     - URL del thumbnail
+     - URL de la miniatura
 
 Configuración de aplicación conectada de Salesforce
 ===================================================
@@ -373,8 +373,8 @@ En "Manage" -> "Manage Connected Apps":
 Configuración de objetos personalizados
 =======================================
 
-Crawl de objetos personalizados
--------------------------------
+Rastreo de objetos personalizados
+---------------------------------
 
 Especifique los nombres de objetos personalizados en el parámetro ``custom``:
 
@@ -413,8 +413,8 @@ Reglas de mapeo de campos
 Ejemplos de uso
 ===============
 
-Crawl de objetos estándar
--------------------------
+Rastreo de objetos estándar
+---------------------------
 
 Parámetros:
 
@@ -439,8 +439,8 @@ Script:
     timestamp=object.last_modified
     url=object.url
 
-Crawl de objetos personalizados
--------------------------------
+Rastreo de objetos personalizados
+---------------------------------
 
 Parámetros:
 
@@ -469,8 +469,8 @@ Script:
     timestamp=object.last_modified
     url=object.url
 
-Crawl de entorno Sandbox
-------------------------
+Rastreo de entorno Sandbox
+--------------------------
 
 Parámetros:
 
@@ -526,7 +526,7 @@ Error de autenticación
 No se obtienen objetos
 ----------------------
 
-**Síntoma**: El crawl tiene éxito pero hay 0 objetos
+**Síntoma**: El rastreo tiene éxito pero hay 0 objetos
 
 **Verificaciones**:
 
@@ -571,20 +571,20 @@ Límite de tasa de API
 **Solución**:
 
 1. Reducir ``number_of_threads`` (configurar a 1)
-2. Aumentar el intervalo de crawl
+2. Aumentar el intervalo de rastreo
 3. Verificar el uso de la API de Salesforce
 4. Comprar límite de API adicional si es necesario
 
 Gran volumen de datos
 ---------------------
 
-**Síntoma**: El crawl toma mucho tiempo o tiene timeout
+**Síntoma**: El rastreo tarda mucho tiempo o se agota el tiempo de espera
 
 **Solución**:
 
-1. Dividir objetos en múltiples data stores
+1. Dividir objetos en múltiples almacenes de datos
 2. Ajustar ``number_of_threads`` (aproximadamente 2-4)
-3. Distribuir el horario de crawl
+3. Distribuir el horario de rastreo
 4. Mapear solo los campos necesarios
 
 Error de formato de clave privada
@@ -609,9 +609,9 @@ Verificar que los saltos de línea en la clave privada sean correctamente ``\n``
 Información de referencia
 =========================
 
-- :doc:`ds-overview` - Descripción general de conectores de Data Store
+- :doc:`ds-overview` - Descripción general de conectores de almacén de datos
 - :doc:`ds-database` - Conector de base de datos
-- :doc:`../../admin/dataconfig-guide` - Guía de configuración de Data Store
+- :doc:`../../admin/dataconfig-guide` - Guía de configuración de almacén de datos
 - `Salesforce REST API <https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/>`_
 - `Salesforce OAuth 2.0 JWT Bearer Flow <https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_jwt_flow.htm>`_
 - `Salesforce Connected Apps <https://help.salesforce.com/s/articleView?id=sf.connected_app_overview.htm>`_

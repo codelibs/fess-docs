@@ -28,10 +28,10 @@ Actualizar alias
 Al habilitarlo, después de que se complete la reindexación, puede reasignar los alias fess.search y fess.update asignados al índice existente al nuevo índice.
 
 
-Inicializar diccionarios
-:::::::::::::::::::::::::
+Restablecer diccionarios
+::::::::::::::::::::::::::
 
-Al habilitarlo, puede inicializar la configuración de los diccionarios.
+Al habilitarlo, puede restablecer la configuración de los diccionarios.
 
 Si ``search_engine.type`` es ``vanilla`` o ``aws``, este elemento no se muestra.
 
@@ -76,8 +76,8 @@ en él. Consulte :ref:`dict-apply-changes`.
 Si ``search_engine.type`` es ``vanilla`` o ``aws``, esta función no se muestra.
 
 
-Índice de Rastreador
---------------------
+Índice del rastreador
+---------------------
 
 Puede eliminar el índice fess_crawler (información de rastreo).
 No lo ejecute mientras el rastreador esté en ejecución.

@@ -79,7 +79,7 @@ estructuras de control.
 Sintaxis básica
 ===============
 
-Una línea sin punto y coma final es a continuación una **expresión** y puede usarse en
+En lo que sigue, una línea sin punto y coma final es una **expresión** y puede usarse en
 cualquier sitio, incluida una línea ``campo=expresion`` de un data store. Las declaraciones
 ( ``let`` / ``const`` ), los bloques ``if`` y los bucles son **sentencias**: solo pueden
 usarse allí donde se evalúa el script completo, como en un trabajo programado, y el script
@@ -158,7 +158,7 @@ Estructuras condicionales
     data.count > 0 ? "Hay" : "No hay"
 
     // Valor por defecto (operador OR lógico; JavaScript no tiene operador Elvis)
-    data.title || "Sin titulo"
+    data.title || "Sin título"
 
     // El encadenamiento opcional (?.) es sintaxis de ES2020 y no está disponible en ES6.
     // Compruebe null explícitamente en su lugar.
@@ -277,7 +277,7 @@ Los objetos disponibles en los scripts varían según el contexto de ejecución.
    * - Mapeo de rutas
      - ``url`` , ``matcher``
      - La cadena de URL a convertir y el resultado de coincidencia de expresión regular ( ``Matcher`` ). Disponible cuando el reemplazo lleva el prefijo del nombre de un motor registrado, por ejemplo ``javascript:`` (alias ``js:``, ``sai:``)
-   * - Boost de documento
+   * - Impulso de documento
      - (campos del documento)
      - Cada campo del documento objetivo está disponible como variable (se usa en expresiones de condición y de valor de boost)
 

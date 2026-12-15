@@ -189,16 +189,16 @@ Descripción de Campos
      - Descripción
    * - ``name``
      - Sí
-     - Nombre del trabajo (max. 100 caracteres)
+     - Nombre del trabajo (máx. 100 caracteres)
    * - ``target``
      - Sí
-     - Objetivo de ejecución (max. 100 caracteres). Especifique ``all`` o un nombre de objetivo específico
+     - Objetivo de ejecución (máx. 100 caracteres). Especifique ``all`` o un nombre de objetivo específico
    * - ``cron_expression``
      - No
-     - Expresión Cron (cinco campos: minuto hora día mes día-semana, en formato cron4j). Max. 100 caracteres, validada como expresión cron. No se puede usar un campo de segundos al estilo Quartz ni ``?`` (``0 0 * * * ?`` se rechaza). Si está vacía, el trabajo no se ejecuta de forma programada y solo puede iniciarse manualmente
+     - Expresión Cron (cinco campos: minuto hora día mes día-semana, en formato cron4j). Máx. 100 caracteres, validada como expresión cron. No se puede usar un campo de segundos al estilo Quartz ni ``?`` (``0 0 * * * ?`` se rechaza). Si está vacía, el trabajo no se ejecuta de forma programada y solo puede iniciarse manualmente
    * - ``script_type``
      - Sí
-     - Tipo de script (max. 100 caracteres). ``javascript`` (valor predeterminado para trabajos nuevos, determinado por la propiedad ``job.default.script``) o ``groovy`` (requiere el plugin ``fess-script-groovy``)
+     - Tipo de script (máx. 100 caracteres). ``javascript`` (valor predeterminado para trabajos nuevos, determinado por la propiedad ``job.default.script``) o ``groovy`` (requiere el plugin ``fess-script-groovy``)
    * - ``script_data``
      - No
      - Script de ejecución. El tamaño máximo sigue ``form.admin.max.input.size`` en ``fess_config.properties``
@@ -286,7 +286,7 @@ Cuerpo de la Solicitud
 
 .. note::
 
-   Para las actualizaciones, ``id`` (max. 1000 caracteres) y ``version_no`` son obligatorios. ``version_no`` se utiliza para el bloqueo optimista; especifique el valor devuelto en la respuesta de obtención. Si el valor no coincide, la actualización falla. Los demás campos obligatorios (``name`` / ``target`` / ``script_type`` / ``sort_order``) son los mismos que para la creación.
+   Para las actualizaciones, ``id`` (máx. 1000 caracteres) y ``version_no`` son obligatorios. ``version_no`` se utiliza para el bloqueo optimista; especifique el valor devuelto en la respuesta de obtención. Si el valor no coincide, la actualización falla. Los demás campos obligatorios (``name`` / ``target`` / ``script_type`` / ``sort_order``) son los mismos que para la creación.
 
 Respuesta
 ---------

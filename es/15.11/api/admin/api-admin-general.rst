@@ -2,8 +2,8 @@
 API de General
 ==========================
 
-Descripción General
-===================
+Visión General
+==============
 
 La API de General es una API para gestionar la configuración general de |Fess|
 (configuración de todo el sistema). Puede obtener y actualizar configuraciones
@@ -139,7 +139,7 @@ Cuerpo de la Solicitud
 ~~~~~~~~~~~~~~~~~~~~~~
 
 Las actualizaciones se procesan como una actualización parcial (merge). El
-servidor carga la configuración actual y luego sobreescribe únicamente los
+servidor carga la configuración actual y luego sobrescribe únicamente los
 campos no nulos (no ``null``) incluidos en la solicitud. Los campos no
 incluidos en la solicitud, y los campos establecidos como ``null``, conservan
 sus valores existentes.
@@ -155,7 +155,7 @@ sus valores existentes.
    - ``csv_file_encoding``
 
    Si falta alguno de ellos, la solicitud falla la validación y la API devuelve HTTP 400
-   con ``status: 1`` y un ``message`` de error. Dado que el valor enviado sobreescribe la
+   con ``status: 1`` y un ``message`` de error. Dado que el valor enviado sobrescribe la
    configuración existente, para mantener un valor sin cambios primero recupérelo con
    ``GET`` y envíelo tal cual. Todos los demás campos son opcionales; los campos omitidos
    conservan sus valores existentes.

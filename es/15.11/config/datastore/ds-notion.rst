@@ -35,7 +35,7 @@ Requisitos Previos
 Instalación del Plugin
 ----------------------
 
-Instale desde "Sistema" -> "Plugins" en la pantalla de administración, o ejecute ``bin/fess-setup install plugin fess-ds-notion``
+Instale desde "Sistema" -> "Plugin" en la pantalla de administración, o ejecute ``bin/fess-setup install plugin fess-ds-notion``
 y reinicie |Fess|.
 Consulte :doc:`../../admin/plugin-guide` para más detalles.
 
@@ -68,7 +68,7 @@ Configuración de la Integración de Notion
 Método de Configuración
 =======================
 
-Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración Básica
 --------------------
@@ -234,7 +234,7 @@ Manejo de Errores
 - El rastreo se aborta solo ante HTTP ``401`` (el token no puede autenticarse) o ante una respuesta ``429`` que nombra ``public_api_request_blocked`` (el limitador de frecuencia de Notion está bloqueando la integración).
   El rastreo también se aborta si falla la búsqueda de Notion mientras no se ha establecido ni ``root_page_ids`` ni ``database_ids``, porque no hay punto de partida.
 - Cualquier otro fallo se trata por documento: un ``404`` o ``403`` en una página, base de datos, hilo de comentarios o bloque, o agotar ``max_retry_count`` en una solicitud, se registra y se omite, y el rastreo continúa.
-- Cada fallo por documento se registra en "Rastreador" -> "URL de fallo" con la URL de ese documento (la URL de Notion de una página, ``<URL de la página>#<ID del bloque>`` en un adjunto).
+- Cada fallo por documento se registra en "Información del sistema" -> "URL de fallo" con la URL de ese documento (la URL de Notion de una página, ``<URL de la página>#<ID del bloque>`` en un adjunto).
   La URL de descarga firmada de un adjunto nunca se registra ni se escribe en el log.
 - Con ``keep_expires_docs=false`` en los parámetros, los documentos del almacén de datos que no se reindexaron en un rastreo se eliminan al final de este, incluido un rastreo que se aborta.
   De forma predeterminada, los documentos llevan una fecha de expiración y permanecen en el índice hasta que esta pasa.
@@ -308,7 +308,7 @@ Faltan páginas en el índice
 1. Compruebe que la integración se ha compartido con la página o base de datos
 2. Si se basa en el descubrimiento automático, establezca ``root_page_ids`` o ``database_ids`` de forma explícita, porque la búsqueda de Notion no garantiza ser exhaustiva
 3. Revise ``include_pattern`` y ``exclude_pattern``
-4. Revise "Rastreador" -> "URL de fallo" para ver los documentos que fallaron individualmente
+4. Revise "Información del sistema" -> "URL de fallo" para ver los documentos que fallaron individualmente
 
 Los comentarios no se indexan
 -----------------------------

@@ -42,7 +42,7 @@ Ingrese la palabra a procesar en el análisis morfológico.
 Segmentación
 ::::::::::::
 
-Si una palabra está compuesta de una palabra compuesta, puede hacer que se encuentre incluso cuando se busca con la palabra segmentada.
+Si una palabra es una palabra compuesta, puede hacer que se encuentre incluso cuando se busca con las palabras segmentadas.
 Por ejemplo, al ingresar "全文検索エンジン" como "全文 検索 エンジン", puede permitir que se busque también con palabras segmentadas.
 
 Lectura
@@ -66,7 +66,7 @@ Carga
 =====
 
 Puede cargar en el formato de diccionario de Kuromoji.
-El formato de diccionario de Kuromoji está separado por comas (,) como "token,token segmentado,lectura del token segmentado,parte del discurso".
+El formato de diccionario de Kuromoji está separado por comas (,) como "token,token segmentado,lectura del token segmentado,parte de la oración".
 Los tokens segmentados se separan con espacios.
 Si no es necesario segmentar, el token y el token segmentado serán iguales.
 Por ejemplo, sería como sigue:

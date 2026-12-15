@@ -73,7 +73,7 @@ Todos los campos de tipo array son no nulos; cuando no hay valores, se devuelve 
      - Si la información del usuario es editable. (Obligatorio)
    * - ``admin``
      - boolean
-     - ``true`` cuando el usuario tiene alguno de los ``authentication.admin.roles`` configurados. Controla la visualización del elemento "Administration" en la SPA. (Obligatorio)
+     - ``true`` cuando el usuario tiene alguno de los ``authentication.admin.roles`` configurados. Controla la visualización del elemento "Administración" en la SPA. (Obligatorio)
    * - ``permission_state``
      - string
      - Indica si se han resuelto los permisos de grupo y de rol del usuario (``RESOLVED``, ``PENDING`` o ``FAILED``). ``PENDING`` (todavía se están resolviendo) y ``FAILED`` (han fallado o solo se han resuelto en parte) significan que el usuario tiene menos permisos de los que debería, por lo que una búsqueda puede omitir documentos que el usuario debería poder ver. (Obligatorio)
@@ -164,7 +164,7 @@ Endpoint            ``/api/v2/auth/login``
 ==================  ====================================================
 
 Inicia sesión con nombre de usuario y contraseña.
-Cuando el inicio de sesión es exitoso, se rota el ID de sesión del servlet, se emite un nuevo token CSRF. Además, se borra el registro de los intentos fallidos anteriores para la misma combinación de IP del cliente y nombre de usuario (el cubo por usuario). El cubo por IP no se borra, porque también cuenta los intentos realizados contra otros usuarios desde la misma IP; solo se devuelve la plaza que consumió este intento.
+Cuando el inicio de sesión es exitoso, se rota el ID de sesión del servlet y se emite un nuevo token CSRF. Además, se borra el registro de los intentos fallidos anteriores para la misma combinación de IP del cliente y nombre de usuario (el cubo por usuario). El cubo por IP no se borra, porque también cuenta los intentos realizados contra otros usuarios desde la misma IP; solo se devuelve el cupo que consumió este intento.
 
 El límite de velocidad se aplica en dos ejes: por IP del cliente y por usuario. Cuando se supera el límite por IP, se devuelve ``429 Too Many Requests`` junto con una cabecera ``Retry-After`` (en segundos). Cuando se supera el límite por usuario, se devuelve el mismo ``401 Unauthorized`` que para credenciales inválidas (sin cabecera ``Retry-After``), de modo que el estado del contador no pueda inferirse desde el exterior.
 
@@ -186,7 +186,7 @@ Además, las rutas relativas al protocolo (que comienzan con ``//``) y las que c
    Los límites de velocidad para el inicio de sesión y el cambio de contraseña pueden configurarse con las siguientes propiedades (valor predeterminado entre paréntesis):
 
    - ``theme.api.login.rate.limit.per.ip.per.minute`` (``10``): Número máximo de intentos por minuto por dirección IP. Se aplica tanto a ``/auth/login`` como al formulario de inicio de sesión ``POST /login/login``, que comparten el mismo cubo.
-   - ``theme.api.login.rate.limit.per.user.per.minute`` (``5``): Número máximo de intentos por minuto por usuario. Se aplica a ``/auth/login`` y ``POST /login/login`` (que comparten un cubo por cada combinación de IP del cliente y nombre de usuario) y a ``/auth/password``. En el inicio de sesión, los nombres de usuario se comparan sin distinguir mayúsculas de minúsculas (``alice`` y ``Alice`` comparten un mismo bucket).
+   - ``theme.api.login.rate.limit.per.user.per.minute`` (``5``): Número máximo de intentos por minuto por usuario. Se aplica a ``/auth/login`` y ``POST /login/login`` (que comparten un cubo por cada combinación de IP del cliente y nombre de usuario) y a ``/auth/password``. En el inicio de sesión, los nombres de usuario se comparan sin distinguir mayúsculas de minúsculas (``alice`` y ``Alice`` comparten un mismo cubo).
    - ``theme.api.login.lockout.seconds`` (``900``): Duración del bloqueo (en segundos) una vez superado el límite. Se devuelve como valor de la cabecera ``Retry-After``.
 
    El formulario de inicio de sesión (``POST /login/login``) comparte los cubos y el bloqueo con ``/auth/login``, por lo que los fallos en el formulario cuentan para el límite de ``/auth/login`` y viceversa. Cuando se supera el límite en el formulario, se trata como un error de inicio de sesión normal en lugar de ``429``.

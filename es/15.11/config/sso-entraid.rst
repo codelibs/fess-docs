@@ -129,7 +129,7 @@ Las siguientes configuraciones pueden agregarse según sea necesario.
      - Campos de grupo/rol (separados por comas) que se utilizan adicionalmente como valores de permiso. El ID de grupo/rol (GUID) siempre se usa como permiso, y los valores de los campos especificados aquí (ej: ``mail``) se agregan. Solo pueden utilizarse campos cuyo valor sea una cadena de texto. Microsoft Graph devuelve un campo como ``securityEnabled`` en forma de booleano y ``groupTypes`` en forma de lista, y ninguno de los dos puede convertirse en un valor de permiso, por lo que un campo así se ignora y se escribe en el registro una advertencia que indica su nombre.
      - ``mail``
    * - ``entraid.use.ds``
-     - Integración con el servicio de dominio. Cuando es ``true``, para los valores de permiso en formato ``name@domain``, la parte local (``name``) con la parte del dominio eliminada también se agrega como permiso. Esto se aplica no solo a los grupos y roles, sino también al propio usuario que ha iniciado sesión: la parte local de su nombre principal de usuario (UPN) se agrega como permiso a nivel de usuario, pero solo para una cuenta miembro del inquilino (``userType`` es ``Member`` en Microsoft Graph), no para una cuenta de invitado. Por lo tanto, establecerlo en ``false`` elimina también ese permiso a nivel de usuario, no solo los de los grupos. |Fess| obtiene de Microsoft Graph si la cuenta es miembro en segundo plano, junto con la pertenencia a grupos, después del inicio de sesión; para ello usa el permiso ``User.Read`` que ya necesita la consulta de grupos. Hasta que Microsoft Graph responda, la parte local todavía no es un permiso; el nombre principal de usuario completo y el ID de objeto siempre lo son. Si esa consulta falla antes de obtener respuesta, la pantalla de búsqueda indica al usuario que sus permisos de grupo y rol no se pudieron cargar por completo, igual que cuando falla la consulta de grupos.
+     - Integración con el servicio de dominio. Cuando es ``true``, para los valores de permiso en formato ``name@domain``, la parte local (``name``) con la parte del dominio eliminada también se agrega como permiso. Esto se aplica no solo a los grupos y roles, sino también al propio usuario que ha iniciado sesión: la parte local de su nombre principal de usuario (UPN) se agrega como permiso a nivel de usuario, pero solo para una cuenta miembro del tenant (``userType`` es ``Member`` en Microsoft Graph), no para una cuenta de invitado. Por lo tanto, establecerlo en ``false`` elimina también ese permiso a nivel de usuario, no solo los de los grupos. |Fess| obtiene de Microsoft Graph si la cuenta es miembro en segundo plano, junto con la pertenencia a grupos, después del inicio de sesión; para ello usa el permiso ``User.Read`` que ya necesita la consulta de grupos. Hasta que Microsoft Graph responda, la parte local todavía no es un permiso; el nombre principal de usuario completo y el ID de objeto siempre lo son. Si esa consulta falla antes de obtener respuesta, la pantalla de búsqueda indica al usuario que sus permisos de grupo y rol no se pudieron cargar por completo, igual que cuando falla la consulta de grupos.
      - ``true``
 
 .. note::
@@ -157,9 +157,9 @@ Las siguientes configuraciones pueden agregarse según sea necesario.
 
    Con ``entraid.use.ds=true``, la parte local del ``mail`` de un grupo también se agrega como
    permiso. La dirección de correo de un grupo de Microsoft 365 se elige al crear el grupo y, de
-   forma predeterminada, cualquier usuario del inquilino puede crear uno, por lo que su parte local
+   forma predeterminada, cualquier usuario del tenant puede crear uno, por lo que su parte local
    puede coincidir con el nombre de un grupo no relacionado en los derechos de acceso del sistema de
-   archivos. Si los usuarios pueden crear grupos de Microsoft 365 en su inquilino, compruebe los
+   archivos. Si los usuarios pueden crear grupos de Microsoft 365 en su tenant, compruebe los
    nombres que se usan en sus derechos de acceso o establezca ``entraid.use.ds=false``, lo que
    también elimina la parte local a nivel de usuario descrita arriba.
 
@@ -182,7 +182,7 @@ Las siguientes configuraciones pueden agregarse según sea necesario.
    aplicarlos en cada resolución posterior, por lo que Microsoft Graph nunca los retira. En
    particular, no ponga nunca el rol de administrador de |Fess| — ``admin`` con el valor
    ``authentication.admin.roles`` que se incluye — en ``entraid.default.roles``: eso concede a
-   todos los usuarios del inquilino acceso permanente a las pantallas de administración.
+   todos los usuarios del tenant acceso permanente a las pantallas de administración.
 
 Configuración del lado de Entra ID
 ==================================
@@ -418,7 +418,7 @@ No se puede recuperar la información de grupo
   vuelva a iniciarla, y que contacte con el administrador si el problema persiste. Lo de «por
   completo» es deliberado: la resolución solo se considera correcta si han tenido éxito tanto la
   consulta de pertenencias directas como el recorrido de los grupos anidados, así que un usuario
-  que tiene sus grupos directos pero no sus grupos padre también recibe ese mensaje. El mensaje también aparece cuando |Fess| no pudo averiguar si la cuenta es miembro del inquilino o invitada. Hay un caso
+  que tiene sus grupos directos pero no sus grupos padre también recibe ese mensaje. El mensaje también aparece cuando |Fess| no pudo averiguar si la cuenta es miembro del tenant o invitada. Hay un caso
   exento, y es precisamente el que describe el punto anterior: cuando Microsoft Graph rechaza la
   consulta de grupos anidados con ``Authorization_RequestDenied`` porque nunca se otorgó
   ``GroupMember.Read.All``, |Fess| lo interpreta como una respuesta que significa que el grupo no

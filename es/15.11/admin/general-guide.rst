@@ -161,19 +161,19 @@ Especifica el nombre del agente de usuario utilizado por el rastreador.
 Eliminar documentos anteriores
 :::::::::::::::::::::::::::::::
 
-Especifique el período de validez de los documentos en días. Un documento registrado o actualizado por un rastreo caduca esa cantidad de días después del inicio del rastreo, y la validez de un documento que vuelve a encontrarse en el siguiente rastreo se prolonga. El trabajo Doc Purger del programador de tareas (se ejecuta cada minuto de forma predeterminada) elimina del índice los documentos caducados.
+Especifique el período de validez de los documentos en días. Un documento registrado o actualizado por un rastreo caduca esa cantidad de días después del inicio del rastreo, y la validez de un documento que vuelve a encontrarse en el siguiente rastreo se prolonga. El trabajo Doc Purger del programador de trabajos (se ejecuta cada minuto de forma predeterminada) elimina del índice los documentos caducados.
 
 El valor predeterminado es ``3`` y los valores permitidos van de ``-1`` a ``1000``. Con ``-1`` no se establece caducidad en los documentos registrados o actualizados por rastreos posteriores (una caducidad ya establecida no se prolonga).
 
 Tipos de error a ignorar
 :::::::::::::::::::::::::
 
-Las URL con fallas que excedan el umbral se excluyen del rastreo, pero los nombres de excepción especificados aquí seguirán siendo objeto de rastreo incluso si exceden el umbral de URL con fallas.
+Las URL de fallo que excedan el umbral se excluyen del rastreo, pero los nombres de excepción especificados aquí seguirán siendo objeto de rastreo incluso si exceden el umbral de URL de fallo.
 
 Umbral de recuento de fallos
 ::::::::::::::::::::::::::::
 
-Si un documento objeto de rastreo se registra en las URL con fallas más veces que el número especificado aquí, se excluirá del próximo rastreo.
+Si un documento objeto de rastreo se registra en las URL de fallo más veces que el número especificado aquí, se excluirá del próximo rastreo.
 
 Registro
 --------
@@ -402,13 +402,13 @@ Formato NameID del SP
 
 Especifica el formato NameID utilizado en las aserciones SAML.
 
-Nombre de atributo de grupo
+Nombre del atributo de grupo
 ::::::::::::::::::::::::::::
 
 Especifica el nombre del atributo para obtener grupos de la respuesta SAML.
 
-Nombre de atributo de rol
-:::::::::::::::::::::::::
+Nombre del atributo de rol
+::::::::::::::::::::::::::
 
 Especifica el nombre del atributo para obtener roles de la respuesta SAML.
 
@@ -461,13 +461,13 @@ Contraseña de preautenticación
 
 Especifica la contraseña para la preautenticación SPNEGO.
 
-Permitir autenticación básica
-:::::::::::::::::::::::::::::
+Permitir autenticación Basic
+::::::::::::::::::::::::::::
 
 Especifique si desea permitir la autenticación básica como alternativa.
 
-Permitir autenticación básica no segura
-::::::::::::::::::::::::::::::::::::::::
+Permitir autenticación Basic no segura
+::::::::::::::::::::::::::::::::::::::
 
 Especifique si desea permitir la autenticación básica a través de conexiones no seguras (HTTP).
 Esto está deshabilitado de forma predeterminada para evitar que las credenciales se envíen en texto claro (la autenticación básica sigue estando disponible en las conexiones HTTPS).
@@ -494,8 +494,8 @@ Dominios de autenticación permitidos
 Especifica los dominios (realms) Kerberos que se aceptan además del dominio del servidor, separados por comas.
 Para más detalles, consulte :doc:`../config/sso-spnego`.
 
-Nivel de registrador
-::::::::::::::::::::
+Nivel de registro
+:::::::::::::::::
 
 Especifica el nivel de salida de registro para la autenticación SPNEGO como valor numérico de 0 a 7.
 Si se deja vacío o se establece un valor no numérico, el nivel de registro se detecta automáticamente.
@@ -556,13 +556,13 @@ Roles por defecto
 
 Especifica los roles por defecto que se asignarán a los usuarios durante la autenticación Entra ID.
 
-Usar servicio de dominio
-::::::::::::::::::::::::
+Usar servicios de dominio
+:::::::::::::::::::::::::
 
 Especifique si desea utilizar el servicio de dominio de Entra ID.
 
-Aviso
------
+Mostrar notificación
+--------------------
 
 |image9|
 

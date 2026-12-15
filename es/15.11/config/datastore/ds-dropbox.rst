@@ -26,7 +26,7 @@ Requisitos Previos
 Instalación del Plugin
 ----------------------
 
-Instale desde la consola de administración en "Sistema" -> "Plugins":
+Instale desde la consola de administración en "Sistema" -> "Plugin":
 
 1. Descargue ``fess-ds-dropbox-X.X.X.jar`` de Maven Central
 2. Cargue e instale desde la pantalla de administración de plugins
@@ -37,7 +37,7 @@ O consulte :doc:`../../admin/plugin-guide` para más detalles.
 Método de Configuración
 =======================
 
-Configure desde la consola de administración en "Rastreador" -> "Almacén de Datos" -> "Crear Nuevo".
+Configure desde la consola de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración Básica
 --------------------
@@ -50,7 +50,7 @@ Configuración Básica
      - Ejemplo de Configuración
    * - Nombre
      - Company Dropbox
-   * - Nombre del Manejador
+   * - Nombre del manejador
      - DropboxDataStore o DropboxPaperDataStore
    * - Habilitado
      - Activado

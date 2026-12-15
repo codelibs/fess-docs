@@ -1,11 +1,11 @@
-=====================
-Programador de Tareas
-=====================
+=======================
+Programador de Trabajos
+=======================
 
 Descripción general
 ===================
 
-Aquí se explica la configuración relacionada con el programador de tareas.
+Aquí se explica la configuración relacionada con el programador de trabajos.
 
 Método de gestión
 ==================
@@ -13,7 +13,7 @@ Método de gestión
 Método de visualización
 -----------------------
 
-Para abrir la página de lista de configuración del programador de tareas que se muestra a continuación, haga clic en [Sistema > Programador] en el menú izquierdo.
+Para abrir la página de lista de configuración del programador de trabajos que se muestra a continuación, haga clic en [Sistema > Programador] en el menú izquierdo.
 
 |image0|
 
@@ -83,8 +83,8 @@ Registro
 
 Al habilitarlo, se registrará en el registro de trabajos.
 
-Trabajo del rastreador
-::::::::::::::::::::::
+Trabajo de rastreador
+:::::::::::::::::::::
 
 Al habilitarlo, se tratará como un trabajo del rastreador.
 Al configurar job.max.crawler.processes en fess_config.properties, puede evitar que se inicien más rastreadores de lo necesario.

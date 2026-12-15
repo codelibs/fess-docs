@@ -103,13 +103,13 @@ Lista de parámetros
      - Ruta administrada relativa al servidor del sitio (p. ej., ``/teams/eng``; use ``/`` para la colección de sitios raíz). Cuando se configura, se usa tal cual en lugar del prefijo fijo ``/sites/``, y ``site.name`` deja de ser necesario
    * - ``site.list_id``
      - No
-     - Rastrea una única lista mediante su GUID (modo Crawl de lista)
+     - Rastrea una única lista mediante su GUID (modo de rastreo de lista)
    * - ``site.list_name``
      - No
-     - Rastrea una única lista mediante su nombre visible (modo Crawl de lista)
+     - Rastrea una única lista mediante su nombre visible (modo de rastreo de lista)
    * - ``site.doclib_path``
      - No
-     - Ruta de la biblioteca de documentos dentro del sitio (modo Crawl de biblioteca de documentos), p. ej., ``/Shared Documents``
+     - Ruta de la biblioteca de documentos dentro del sitio (modo de rastreo de biblioteca de documentos), p. ej., ``/Shared Documents``
    * - ``site.exclude_list``
      - No
      - Patrones regex (separados por comas) de nombres de tipo de entidad de lista que se excluirán. Solo se aplica a un rastreo de todo el sitio
@@ -236,7 +236,7 @@ Lista de parámetros
      - Descripción
    * - ``include_pattern``
      - No
-     - Expresión regular que debe coincidir con el valor de un elemento para que se rastree. Consulte la nota bajo esta tabla para saber cuál es ese valor
+     - Expresión regular con la que debe coincidir el valor de un elemento para que se rastree. Se compara con la ruta relativa al servidor (para un archivo de biblioteca de documentos o un archivo adjunto de elemento de lista) o con ``FileRef`` (para un elemento de lista), no con la URL que se muestra en los resultados de búsqueda
    * - ``exclude_pattern``
      - No
      - Expresión regular que excluye del rastreo a un elemento que coincida
@@ -329,7 +329,7 @@ Campos disponibles
      - Nombre de archivo
    * - ``titleWithListName``
      - ``"[listName] title"``
-     - ``"[listName] filename"`` (el nombre de lista siempre está vacío en un crawl de biblioteca de documentos, por lo que en la práctica es solo el nombre de archivo)
+     - ``"[listName] filename"`` (el nombre de lista siempre está vacío en un rastreo de biblioteca de documentos, por lo que en la práctica es solo el nombre de archivo)
      - ``"[listName] filename"``
    * - ``listName``
      - Nombre visible de la lista, o ``""``
@@ -396,7 +396,7 @@ que SharePoint devuelve para ese elemento, incluidas las claves de metadatos ODa
 con alguna de las claves fijas anteriores) y otro, incondicionalmente, con el prefijo ``val_`` - por
 ejemplo, un campo ``Status`` se convierte tanto en ``Status`` como en ``val_Status``.
 
-Las claves ``val_*`` solo existen en la **ruta de crawl de elementos de lista (ItemCrawl)**. Un
+Las claves ``val_*`` solo existen en la **ruta de rastreo de elementos de lista (ItemCrawl)**. Un
 archivo de biblioteca de documentos (FolderCrawl->FileCrawl) o un archivo adjunto de elemento de
 lista (ItemAttachmentsCrawl->FileCrawl) nunca produce ninguna clave ``val_*``.
 
@@ -519,7 +519,7 @@ Permisos
 
 ``role.skip=true`` (predeterminado ``false``) omite por completo la obtención de permisos por
 elemento: no se realiza ninguna llamada a ``GetListItemRole``, nunca se establece la clave ``role``
-para el elemento, y el documento termina llevando únicamente el ajuste estático de Permission de la
+para el elemento, y el documento termina llevando únicamente el ajuste estático de permisos de la
 configuración de datos y, si está configurado, ``default_permissions``; ningún permiso derivado de
 SharePoint llega a él en absoluto.
 
@@ -542,7 +542,7 @@ expanden y se asignan a roles de búsqueda de Fess:
 ``default_permissions`` (separado por comas) se combina **después** de todo lo anterior, y se aplica
 incluso cuando SharePoint no devolvió ningún rol para el elemento, el caso que producen tanto
 ``role.skip=true`` como «SharePoint no devolvió nada». La lista final de roles es la unión, sin
-duplicados, del ajuste estático de Permission de la configuración de datos, los roles derivados de
+duplicados, del ajuste estático de permisos de la configuración de datos, los roles derivados de
 SharePoint (salvo que se omitan) y ``default_permissions``.
 
 Subsitios y rutas administradas
@@ -642,7 +642,8 @@ Hay dos factores que ponen un techo a lo que más hilos realmente aportan:
 con una espera creciente antes de cada reintento: 2 segundos, luego 4, luego 8, duplicándose hasta
 un límite de 30 segundos, cada uno aleatorizado entre el 70 % y el 129 % de ese valor. Un objetivo
 de rastreo que sigue devolviendo 503 paga esta espera antes de cada reintento que realmente llega a
-hacer, pero no después del último.
+hacer, pero no después del último: no retrasa inútilmente a un objetivo que, al alcanzar
+``retry_limit``, acabará por rendirse.
 
 **Cada respuesta** (exitosa o no, incluida una página de un listado que el rastreo está a punto de
 descartar) se inspecciona en busca del encabezado de respuesta ``X-SharePointHealthScore`` (0
@@ -662,8 +663,8 @@ Ejemplos de configuración
 Todos estos ejemplos asumen NTLM. Para usar Kerberos u OAuth en su lugar, consulte `Autenticación`_
 y sustituya las líneas ``auth.ntlm.*``.
 
-Crawl de lista
---------------
+Rastreo de lista
+----------------
 
 Parámetros:
 
@@ -686,8 +687,8 @@ Script:
     content_length=content.length()
     last_modified=last_modified
 
-Crawl de biblioteca de documentos
----------------------------------
+Rastreo de biblioteca de documentos
+-----------------------------------
 
 Parámetros:
 
@@ -710,8 +711,8 @@ Script:
     content_length=content.length()
     last_modified=last_modified
 
-Crawl de un sitio ``/teams/``
------------------------------
+Rastreo de un sitio ``/teams/``
+-------------------------------
 
 ``site.path`` permite apuntar directamente a una biblioteca de documentos de un sitio bajo una ruta
 administrada distinta de ``/sites/``.
@@ -737,8 +738,8 @@ Script:
     content_length=content.length()
     last_modified=last_modified
 
-Crawl recursivo de subsitios
-----------------------------
+Rastreo recursivo de subsitios
+------------------------------
 
 Comienza en la colección de sitios raíz y sigue los subsitios hasta 3 niveles de profundidad.
 
@@ -768,7 +769,7 @@ Script:
 Limitaciones
 ============
 
-- **No hay ningún tipo de crawl incremental ni de delta.** En este conector no existe en ningún
+- **No hay ningún tipo de rastreo incremental ni de delta.** En este conector no existe en ningún
   sitio un token de cambio, una consulta de delta ni un filtrado de tipo «modificado desde la última
   vez»: cada ejecución hace un listado completo de todas las listas, carpetas y archivos que está
   configurada para alcanzar. ``delete_old_docs`` solo controla si los documentos que el rastreo

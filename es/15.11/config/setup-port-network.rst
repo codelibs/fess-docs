@@ -97,14 +97,14 @@ En Linux:
 
     export FESS_CONTEXT_PATH=/search
 
-En Windows:
+En Windows, edite ``-Dfess.context.path`` directamente en ``bin\fess.in.bat``.
 
 ::
 
     set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.context.path=/search
 
 .. warning::
-   La variable de entorno ``FESS_CONTEXT_PATH`` solo está disponible en Linux. En Windows, use ``-Dfess.context.path`` directamente en ``FESS_JAVA_OPTS``.
+   La variable de entorno ``FESS_CONTEXT_PATH`` solo está disponible en Linux. En Windows, edite ``bin\fess.in.bat`` directamente.
 
 Con esta configuración, podrá acceder mediante ``http://localhost:8080/search/``.
 
@@ -161,7 +161,7 @@ Configuración de Proxy Predeterminado del Rastreador
 -----------------------------------------------------
 
 Para establecer un proxy predeterminado cuando ``client.proxyHost`` no se especifica en las configuraciones individuales de rastreo, configure en ``fess_config.properties``.
-Esta configuración se aplica al proxy predeterminado del rastreador, así como a la comunicación HTTP de la integración con LLM y a las descargas de complementos. Sin embargo, no se aplica a la comunicación de algunas bibliotecas de Java, como la autenticación SSO. Para aplicar un proxy a toda la aplicación Fess (incluida la autenticación SSO), utilice las variables de entorno descritas más adelante (``FESS_PROXY_HOST``, etc.).
+Esta configuración se aplica al proxy predeterminado del rastreador, así como a la comunicación HTTP de la integración con LLM y a las descargas de plugins. Sin embargo, no se aplica a la comunicación de algunas bibliotecas de Java, como la autenticación SSO. Para aplicar un proxy a toda la aplicación Fess (incluida la autenticación SSO), utilice las variables de entorno descritas más adelante (``FESS_PROXY_HOST``, etc.).
 
 ::
 
@@ -191,7 +191,7 @@ Estas variables de entorno se convierten en propiedades del sistema Java (``http
 Para paquetes RPM, configure en ``/etc/sysconfig/fess``. Para paquetes DEB, configure en ``/etc/default/fess``.
 
 .. note::
-   Las configuraciones ``http.proxy.*`` en ``fess_config.properties`` se utilizan para el proxy predeterminado del rastreador, así como para la integración con LLM y las descargas de complementos. Para usar un proxy en toda la aplicación Fess, incluida la autenticación SSO (comunicación HTTP a nivel de toda la JVM), defina las variables de entorno anteriores.
+   Las configuraciones ``http.proxy.*`` en ``fess_config.properties`` se utilizan para el proxy predeterminado del rastreador, así como para la integración con LLM y las descargas de plugins. Para usar un proxy en toda la aplicación Fess, incluida la autenticación SSO (comunicación HTTP a nivel de toda la JVM), defina las variables de entorno anteriores.
 
 Configuración de Comunicación HTTP
 ===================================
@@ -243,21 +243,21 @@ Cambio de Destino de Conexión de OpenSearch
 
 La URL a la que se conecta |Fess| se especifica con la variable de entorno
 ``SEARCH_ENGINE_HTTP_URL``. Tiene prioridad sobre ``search_engine.http.url`` de
-``fess_config.properties``. El ``bin/fess.in.sh`` del paquete ZIP y el archivo
-de entorno de los paquetes RPM/DEB asignan a esta variable
+``fess_config.properties``. El ``bin/fess.in.sh`` de la versión ZIP y el archivo
+de entorno de las versiones RPM/DEB asignan a esta variable
 ``http://localhost:9200`` de forma predeterminada, por lo que cambiar
 ``search_engine.http.url`` no cambia el destino de la conexión.
 
 Dónde se establece depende del tipo de instalación:
 
-- Paquete ZIP: edite la línea ``SEARCH_ENGINE_HTTP_URL`` de
+- Versión ZIP: edite la línea ``SEARCH_ENGINE_HTTP_URL`` de
   ``bin/fess.in.sh`` o exporte ``SEARCH_ENGINE_HTTP_URL`` en el entorno que
   inicia |Fess| (consulte :doc:`../install/install-linux`).
-- Paquete RPM/DEB: ``SEARCH_ENGINE_HTTP_URL`` en ``/etc/sysconfig/fess`` (RPM)
+- Versiones RPM/DEB: ``SEARCH_ENGINE_HTTP_URL`` en ``/etc/sysconfig/fess`` (RPM)
   o ``/etc/default/fess`` (DEB).
 - Docker: la variable de entorno del contenedor ``SEARCH_ENGINE_HTTP_URL``
   (consulte :doc:`../install/install-docker`).
-- Paquete ZIP en Windows: la línea ``-Dfess.search_engine.http_address`` de
+- Versión ZIP en Windows: la línea ``-Dfess.search_engine.http_address`` de
   ``bin\fess.in.bat`` (consulte :doc:`../install/install-windows`).
 
 ::

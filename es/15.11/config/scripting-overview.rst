@@ -86,7 +86,7 @@ Consulte la documentación de cada conector de data store para conocer las varia
 Mapeo de rutas
 --------------
 
-El mapeo de rutas es una función para normalizar y transformar las URLs a crawlear.
+El mapeo de rutas es una función para normalizar y transformar las URLs a rastrear.
 De forma predeterminada, se configura mediante un par de "expresión regular" y "cadena de
 reemplazo", y no es un script. Por ejemplo, si se especifica ``http://`` como
 expresión regular y ``https://`` como cadena de reemplazo, se sustituye el esquema de la URL.
@@ -171,7 +171,7 @@ Estructuras condicionales
     status === "active" ? "Activo" : "Inactivo"
 
     // Valor por defecto cuando es null o vacío (operador OR lógico; JavaScript no tiene operador Elvis)
-    description || "Sin descripcion"
+    description || "Sin descripción"
 
 Operaciones de fecha
 --------------------
@@ -276,4 +276,4 @@ Información de referencia
 - :doc:`scripting-groovy` - Guía de scripting Groovy (plugin)
 - :doc:`scripting-ognl` - Guía de scripting OGNL (plugin)
 - :doc:`../admin/dataconfig-guide` - Guía de configuración de data store
-- :doc:`../admin/scheduler-guide` - Guía de configuración del planificador
+- :doc:`../admin/scheduler-guide` - Guía de configuración del programador

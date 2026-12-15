@@ -131,7 +131,7 @@ Desde la Consola de Administración
 Conceptos Básicos de Configuración del Almacén de Datos
 =======================================================
 
-La configuración de los conectores de almacén de datos se realiza en la consola de administración bajo "Rastreador" -> "Almacén de Datos".
+La configuración de los conectores de almacén de datos se realiza en la consola de administración bajo "Rastreador" -> "Almacén de datos".
 
 Elementos de Configuración Comunes
 ----------------------------------
@@ -148,7 +148,7 @@ Elementos de configuración comunes a todos los conectores de almacén de datos:
      - Nombre identificador de la configuración
    * - Descripción
      - Texto descriptivo de la configuración
-   * - Nombre del Manejador
+   * - Nombre del manejador
      - Nombre del manejador del conector a utilizar (ej., ``CsvDataStore``)
    * - Parámetros
      - Parámetros de configuración específicos del conector (formato key=value)

@@ -156,7 +156,7 @@ Parámetros que se pasan al método ``storeData()``:
      - Callback para registrar en el índice los documentos generados
    * - ``paramMap``
      - ``DataStoreParams``
-     - Valores configurados en el campo «Parámetros» de la consola de
+     - Valores configurados en el campo «Parámetro» de la consola de
        administración. Se accede a ellos mediante ``getAsString(key)``,
        ``getAsString(key, default)``, ``get(key)``, ``asMap()`` y
        ``containsKey(key)``
@@ -515,7 +515,7 @@ Instalación
 Instale el JAR generado en |Fess| y reinicie |Fess|. Para más detalles
 sobre el procedimiento de instalación, consulte
 :doc:`../admin/plugin-guide`. Después de la instalación, cree una nueva
-configuración desde «Rastreador > Almacén de Datos» en la consola de
+configuración desde «Rastreador > Almacén de datos» en la consola de
 administración y especifique en «Nombre del manejador» el nombre que
 devuelve ``getName()`` (``ExampleDataStore`` en este ejemplo).
 
@@ -527,7 +527,7 @@ Ejemplo de configuración en la consola de administración:
 Parámetros
 ----------
 
-En el campo «Parámetros» se describen las claves y los valores que el
+En el campo «Parámetro» se describen las claves y los valores que el
 conector lee desde ``paramMap``.
 
 ::

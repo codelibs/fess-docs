@@ -125,7 +125,7 @@ Qué documentos se citan
 
 El servidor ejecuta la búsqueda de ``GET /api/v2/search`` para ``q``, ``fields``, ``extra_queries`` y ``lang``: la primera página, la ordenación predeterminada y el tamaño de página predeterminado, con el mismo filtro de roles y sin reescritura de la consulta. Los primeros ``rag.summary.context.max.documents`` resultados (valor predeterminado: ``5``) son las fuentes, y ``[n]`` en el resumen se refiere a la fuente cuyo ``rank`` es ``n``. De cada resultado se entregan al LLM como máximo ``rag.summary.context.max.chars`` caracteres (valor predeterminado: ``1500``).
 
-Por ello, un cliente que muestra el resumen encima de la lista de resultados de una búsqueda simple muestra los mismos documentos que la lista. Cuando la lista visible no es la primera página de esa búsqueda simple (otra página, una ordenación, un grupo de colapso, condiciones de búsqueda avanzada, etc.), las fuentes citadas pueden diferir de la lista, por lo que un cliente no debería solicitar un resumen en ese caso.
+Por ello, un cliente que muestra el resumen encima de la lista de resultados de una búsqueda simple muestra los mismos documentos que la lista. Cuando la lista visible no es la primera página de esa búsqueda simple (otra página, una ordenación, un grupo de resultados contraídos, condiciones de búsqueda avanzada, etc.), las fuentes citadas pueden diferir de la lista, por lo que un cliente no debería solicitar un resumen en ese caso.
 
 Respuesta
 ---------

@@ -63,13 +63,13 @@ Cuerpo de la Solicitud
       "documents": [
         {
           "url": "https://example.com/page1",
-          "title": "Pagina de ejemplo 1",
-          "content": "Este es el texto del cuerpo de la pagina 1."
+          "title": "Página de ejemplo 1",
+          "content": "Este es el texto del cuerpo de la página 1."
         },
         {
           "url": "https://example.com/page2",
-          "title": "Pagina de ejemplo 2",
-          "content": "Este es el texto del cuerpo de la pagina 2."
+          "title": "Página de ejemplo 2",
+          "content": "Este es el texto del cuerpo de la página 2."
         }
       ]
     }
@@ -233,8 +233,8 @@ Registro Masivo de Documentos
            "documents": [
              {
                "url": "https://example.com/page1",
-               "title": "Pagina de ejemplo 1",
-               "content": "Este es el texto del cuerpo de la pagina 1."
+               "title": "Página de ejemplo 1",
+               "content": "Este es el texto del cuerpo de la página 1."
              }
            ]
          }'

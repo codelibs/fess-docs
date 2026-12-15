@@ -15,7 +15,7 @@ Comportamiento predeterminado
 ------------------------------
 
 El valor predeterminado de ``query.track.total.hits`` es ``10000``.
-Por ello, cuando los resultados de búsqueda superan los 10,000 elementos, la pantalla de resultados muestra el número de resultados como "más de 10.000".
+Por ello, cuando los resultados de búsqueda superan los 10.000 elementos, la pantalla de resultados muestra el número de resultados como "más de 10.000".
 Esta es la configuración predeterminada que limita a ``query.track.total.hits`` el umbral hasta el que OpenSearch cuenta el total exacto de coincidencias, con el fin de reducir el impacto en el rendimiento en búsquedas de gran escala.
 
 Ejemplo de búsqueda
@@ -33,8 +33,8 @@ Para mostrar el número exacto de coincidencias hasta un valor superior, cambie 
 
     query.track.total.hits=100000
 
-Con el ejemplo anterior se pueden obtener hasta 100,000 coincidencias exactas.
-El umbral a partir del cual la visualización pasa a mostrar "Aproximadamente N o más" también cambia de forma acorde al valor configurado.
+Con el ejemplo anterior se pueden obtener hasta 100.000 coincidencias exactas.
+El umbral a partir del cual la visualización pasa a mostrar "más de N" también cambia de forma acorde al valor configurado.
 Sin embargo, configurar un valor demasiado grande puede afectar al rendimiento.
 
 .. warning::

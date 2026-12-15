@@ -26,7 +26,7 @@ Requisitos Previos
 Instalación del Plugin
 ----------------------
 
-Instale desde la consola de administración en "Sistema" -> "Plugins":
+Instale desde la consola de administración en "Sistema" -> "Plugin":
 
 1. Descargue ``fess-ds-atlassian-X.X.X.jar`` de Maven Central
 2. Cargue e instale desde la pantalla de administración de plugins
@@ -35,7 +35,7 @@ Instale desde la consola de administración en "Sistema" -> "Plugins":
 Método de Configuración
 =======================
 
-Configure desde la consola de administración en "Rastreador" -> "Almacén de Datos" -> "Crear Nuevo".
+Configure desde la consola de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración Básica
 --------------------
@@ -48,7 +48,7 @@ Configuración Básica
      - Ejemplo de Configuración
    * - Nombre
      - Company Jira/Confluence
-   * - Nombre del Manejador
+   * - Nombre del manejador
      - JiraDataStore o ConfluenceDataStore
    * - Habilitado
      - Activado
@@ -141,7 +141,7 @@ Lista de Parámetros
      - URL del token (OAuth 2.0, predeterminado: ``https://auth.atlassian.com/oauth/token``)
    * - ``oauth2.grant_type``
      - No
-     - Tipo de concesión (OAuth 2.0): ``authorization_code`` (predeterminado) o ``client_credentials``. Con ``client_credentials`` solo se requieren ``oauth2.client_id`` y ``oauth2.client_secret``, y los tokens obtenidos no se vuelven a guardar en la configuración del data store.
+     - Tipo de concesión (OAuth 2.0): ``authorization_code`` (predeterminado) o ``client_credentials``. Con ``client_credentials`` solo se requieren ``oauth2.client_id`` y ``oauth2.client_secret``, y los tokens obtenidos no se vuelven a guardar en la configuración del almacén de datos.
    * - ``basic.username``
      - Para autenticación básica
      - Nombre de usuario
@@ -247,7 +247,7 @@ Para la Versión Cloud (Recomendado)
 
 1. Cree una aplicación en Atlassian Developer Console
 2. Obtenga credenciales de OAuth 2.0
-3. Configure los alcances requeridos:
+3. Configure los ámbitos requeridos:
 
    - Jira: ``read:jira-work``, ``read:jira-user``
    - Confluence: ``read:confluence-content.all``, ``read:confluence-user``
@@ -372,7 +372,7 @@ Errores de Autenticación
 **Verifique**:
 
 1. Verifique que las credenciales de autenticación sean correctas
-2. Para la versión Cloud, verifique que los alcances apropiados estén configurados
+2. Para la versión Cloud, verifique que los ámbitos apropiados estén configurados
 3. Para la versión Server, verifique que el usuario tenga los permisos apropiados
 4. Para OAuth 2.0, verifique la expiración del token
 

@@ -41,7 +41,7 @@ El panel de control proporciona una herramienta de administración web para gest
 La parte que sigue a ``fess.`` y ``fess.suggest.`` es la fecha y hora de creación del índice (17 dígitos, ``yyyyMMddHHmmssSSS``).
 
 Los nombres de índices que comienzan con un punto (.) son índices del sistema y no se muestran.
-Para mostrar también los índices del sistema, active la casilla de verificación "Special".
+Para mostrar también los índices del sistema, active la casilla de verificación "Especiales".
 
 Verificar el número de documentos indexados
 ============================================

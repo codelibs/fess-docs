@@ -77,7 +77,7 @@ No se exige pase a las siguientes solicitudes.
 
 Si su monitorización llama a ``/json?type=ping``, incluya su dirección IP en ``bot.challenge.exempt.ips`` o envíe un token de acceso. Las comprobaciones de estado (``/api/v1/health``, ``/api/v2/health``) no requieren pase, por lo que no necesitan ninguna exención.
 
-Si desea que los motores de búsqueda indexen una instancia pública, conserve el valor predeterminado ``Googlebot,bingbot``. Como el User-Agent se puede falsificar, esta exención significa que toda la comprobación se puede eludir con una sola cabecera.
+Si desea que los motores de búsqueda indexen una instancia pública, conserve el valor predeterminado ``Googlebot,bingbot``. Como el User-Agent se puede falsificar, esta exención significa que toda la comprobación se puede eludir con un solo encabezado.
 
 Uso con varios nodos
 ====================

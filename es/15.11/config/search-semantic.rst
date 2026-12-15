@@ -486,7 +486,7 @@ hora prevista de finalización del rastreo.
 
    En una implementación multinodo, recomendamos anclar este trabajo para que se ejecute
    exactamente en un nodo. Ejecutarlo en todos los nodos a la vez no rompe la corrección, pero
-   cada nodo procesa y embebe los mismos documentos de forma redundante, multiplicando la carga
+   cada nodo procesa y genera los embeddings de los mismos documentos de forma redundante, multiplicando la carga
    y el coste en su proveedor de embedding por el número de nodos.
 
    Anclarlo requiere **ambas** de las siguientes configuraciones — una sola de ellas no ancla el
@@ -513,8 +513,8 @@ hora prevista de finalización del rastreo.
 
    Una vez anclado el trabajo, pulse **Iniciar ahora** también **desde la interfaz de
    administración del nodo en el que estableció el identificador en el paso 1**. Si lo pulsa en
-   un nodo que no es el destino, la pantalla muestra igualmente el mensaje de éxito ("Se ha
-   iniciado el trabajo …"), pero el trabajo **no se ejecuta**, porque el campo **Objetivo** no
+   un nodo que no es el destino, la pantalla muestra igualmente el mensaje de éxito ("Trabajo …
+   iniciado."), pero el trabajo **no se ejecuta**, porque el campo **Objetivo** no
    coincide (en el registro de ese nodo solo aparece una línea ``Ignoring job`` de nivel INFO).
 
 5. Verificar el estado de procesamiento
@@ -816,7 +816,7 @@ El plugin ``fess-webapp-semantic-search``, que proporcionaba la búsqueda semán
 habilitar la búsqueda vectorial* anteriores, también debe hacer lo siguiente.
 
 1. **Eliminar el plugin**: elimine ``fess-webapp-semantic-search-*.jar`` de
-   ``app/WEB-INF/plugin/`` (en Docker, excúyalo de ``FESS_PLUGINS``).
+   ``app/WEB-INF/plugin/`` (en Docker, exclúyalo de ``FESS_PLUGINS``).
 
 2. **Eliminar la configuración antigua**: elimine todas las opciones de inicio
    ``-Dfess.semantic_search.*``. Además, si había especificado

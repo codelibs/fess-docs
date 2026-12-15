@@ -256,7 +256,7 @@ Campos incluidos por defecto:
 .. note::
    ``content`` (texto completo) no está incluido por defecto.
    Se emite si se agrega tanto a ``query.additional.scroll.response.fields`` como a
-   ``query.additional.api.response.fields`` (consulte Configuración de Campos de Respuesta).
+   ``query.additional.api.response.fields`` (consulte "Configuración de Campos de Respuesta").
 
 Ejemplos de Procesamiento de Datos
 ====================================

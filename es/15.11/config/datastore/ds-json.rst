@@ -38,7 +38,7 @@ Instalación del plugin
 
 Método 1: Instalar desde la pantalla de administración
 
-1. Abrir "Sistema" -> "Plugins"
+1. Abrir "Sistema" -> "Plugin"
 2. Subir el archivo JAR
 3. Reiniciar |Fess|
 
@@ -64,7 +64,7 @@ Método 2: Colocar el archivo JAR directamente
 Configuración
 =============
 
-Configure desde la pantalla de administración en "Crawler" -> "Data Store" -> "Crear nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración básica
 --------------------
@@ -73,11 +73,11 @@ Configuración básica
    :header-rows: 1
    :widths: 25 75
 
-   * - Campo
+   * - Elemento
      - Ejemplo
    * - Nombre
      - Products JSON
-   * - Nombre del handler
+   * - Nombre del manejador
      - JsonDataStore
    * - Habilitado
      - Activado
@@ -173,7 +173,7 @@ directamente en ``files``. Los archivos cuya extensión no coincide se omiten, y
 se registra en el log.
 
 Las rutas inexistentes, los directorios especificados en ``files`` y los archivos
-especificados en ``directories`` se registran como advertencias en el log, y el crawl
+especificados en ``directories`` se registran como advertencias en el log, y el rastreo
 continúa.
 
 ``format``
@@ -227,9 +227,9 @@ llega mediante el JSON Pointer no se lee línea por línea; si se especifica jun
 .. warning::
 
    ``root_path`` debe comenzar con ``/``. Si se olvida el ``/`` inicial, como en
-   ``data/items``, no puede interpretarse como un JSON Pointer y toda la configuración de
-   Data Store termina en error. En este caso, la URL fallida se registra con el nombre de
-   la configuración de Data Store, no con el nombre del parámetro, por lo que debe
+   ``data/items``, no puede interpretarse como un JSON Pointer y toda la configuración del
+   almacén de datos termina en error. En este caso, la URL fallida se registra con el nombre de
+   la configuración del almacén de datos, no con el nombre del parámetro, por lo que debe
    identificar el parámetro causante a partir del mensaje
    ``JSON Pointer expression must start with '/'`` en el log.
 
@@ -289,7 +289,7 @@ Campos disponibles
 
    En |Fess| 15.9, el motor de scripts integrado pasó a ser JavaScript. Groovy se ofrece
    como el plugin ``fess-script-groovy``. El motor a utilizar se especifica mediante el
-   parámetro de Data Store ``script_type`` (por ejemplo, ``script_type=javascript``). Si
+   parámetro del almacén de datos ``script_type`` (por ejemplo, ``script_type=javascript``). Si
    se omite, se utiliza ``groovy``. Las referencias simples y la concatenación de cadenas
    como en los ejemplos anteriores funcionan igual en ambos motores, pero el resto de la
    sintaxis difiere según el motor.
@@ -299,8 +299,8 @@ Consideraciones
 
 Los parámetros cuyo nombre coincide con ``app.encrypt.property.pattern`` (por defecto,
 los que terminan en ``password``, ``key``, ``token`` o ``secret``) se referencian desde
-el script como ``null``. Esto evita que las credenciales escritas en los parámetros de
-Data Store se copien a los campos del índice.
+el script como ``null``. Esto evita que las credenciales escritas en los parámetros del
+almacén de datos se copien a los campos del índice.
 
 Si existe un campo con el mismo nombre en el registro, al igual que con los demás
 parámetros, tiene prioridad el valor del registro.
@@ -316,7 +316,7 @@ Errores en los parámetros
 =========================
 
 Si se especifica un valor no válido para ``format``, ``include_pattern``,
-``exclude_pattern`` o ``urls``, el crawl finaliza antes de leer ningún archivo, y se
+``exclude_pattern`` o ``urls``, el rastreo finaliza antes de leer ningún archivo, y se
 registra una URL fallida que incluye el nombre del parámetro (por ejemplo,
 ``JsonDataStore:format``).
 
@@ -325,7 +325,7 @@ utiliza el valor predeterminado.
 
 .. note::
 
-   El crawl de Data Store finaliza como un trabajo exitoso incluso si no se obtiene
+   El rastreo del almacén de datos finaliza como un trabajo exitoso incluso si no se obtiene
    ningún objetivo. Si el número de elementos obtenidos difiere de lo esperado, verifique
    el número de documentos en el índice, las URL fallidas y el archivo
    ``fess-crawler.log``.
@@ -502,7 +502,7 @@ registra una URL fallida
 No se obtienen datos
 --------------------
 
-**Síntoma**: el crawl tiene éxito pero el conteo es 0
+**Síntoma**: el rastreo tiene éxito pero el conteo es 0
 
 **Verificaciones**:
 
@@ -532,7 +532,7 @@ existe, se registra una URL fallida por cada archivo.
 Archivo JSON grande
 -------------------
 
-**Síntoma**: memoria insuficiente o timeout
+**Síntoma**: memoria insuficiente o tiempo de espera agotado
 
 Los registros se leen uno por uno, por lo que el tamaño total del archivo no afecta
 directamente al uso de memoria. Sin embargo, pueden surgir problemas cuando un registro
@@ -546,10 +546,10 @@ individual es extremadamente grande o cuando la carga del registro en el índice
 Información de referencia
 =========================
 
-- :doc:`ds-overview` - Descripción general de conectores de Data Store
+- :doc:`ds-overview` - Descripción general de conectores de almacén de datos
 - :doc:`ds-csv` - Conector CSV
 - :doc:`ds-database` - Conector de base de datos
-- :doc:`../../admin/dataconfig-guide` - Guía de configuración de Data Store
+- :doc:`../../admin/dataconfig-guide` - Guía de configuración de almacén de datos
 - `JSON (JavaScript Object Notation) <https://www.json.org/>`_
 - `JSON Lines <https://jsonlines.org/>`_
 - `JSON Pointer (RFC 6901) <https://datatracker.ietf.org/doc/html/rfc6901>`_

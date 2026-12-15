@@ -36,7 +36,7 @@ Configuración de encabezados de host virtual
 Para habilitar la funcionalidad de host virtual, configure la correspondencia entre los encabezados de la solicitud HTTP
 y las claves de host virtual. Existen dos métodos de configuración:
 
-- **Pantalla de administración (recomendado)**: Configure el campo "Host Virtual" en "Sistema" -> "General".
+- **Pantalla de administración (recomendado)**: Configure el campo "Host virtual" en "Sistema" -> "General".
   Este valor se guarda como configuración del sistema y se conserva tras el reinicio. Tiene prioridad sobre
   ``virtual.host.headers`` en ``fess_config.properties``.
 - **Archivo de configuración**: Configure la propiedad ``virtual.host.headers`` en ``fess_config.properties``.
@@ -78,19 +78,19 @@ Las claves de host virtual tienen las siguientes restricciones:
 Configuración desde la pantalla de administración
 ==================================================
 
-Configuración de crawl
-----------------------
+Configuración de rastreo
+------------------------
 
-Puede separar el contenido especificando el host virtual en la configuración de crawl web:
+Puede separar el contenido especificando el host virtual en la configuración de rastreo web:
 
 1. Iniciar sesión en la pantalla de administración
-2. Crear configuración de crawl en "Crawler" -> "Web"
-3. Seleccionar la clave de host virtual configurada en el campo "Host Virtual" (se admite selección múltiple)
-4. El contenido crawleado con esta configuración solo será buscable en el host virtual especificado
+2. Crear configuración de rastreo en "Rastreador" -> "Web"
+3. Seleccionar la clave de host virtual configurada en el campo "Host virtual" (se admite selección múltiple)
+4. El contenido rastreado con esta configuración solo será buscable en el host virtual especificado
 
 .. note::
-   El campo "Host Virtual" está disponible en las configuraciones de crawl de web, sistema de archivos y almacén de datos.
-   La clave de host virtual seleccionada aquí se asigna a cada documento crawleado y se usa para filtrar
+   El campo "Host virtual" está disponible en las configuraciones de rastreo de web, sistema de archivos y almacén de datos.
+   La clave de host virtual seleccionada aquí se asigna a cada documento rastreado y se usa para filtrar
    por el host virtual actual en el momento de la búsqueda.
 
 Control de acceso
@@ -102,14 +102,14 @@ Combinación de host virtual y roles
 Al combinar hosts virtuales con control de acceso basado en roles,
 es posible un control de acceso más detallado.
 
-Configure el host virtual y los permisos juntos en la configuración de crawl:
+Configure el host virtual y los permisos juntos en la configuración de rastreo:
 
 ::
 
-    # Host virtual en la configuración de crawl
+    # Host virtual en la configuración de rastreo
     tenant1
 
-    # Permisos en la configuración de crawl
+    # Permisos en la configuración de rastreo
     {role}tenant1_user
 
 Búsqueda basada en roles
@@ -175,7 +175,7 @@ en formato ``Bearer``:
    cualquier host virtual; el host virtual de destino se determina por el nombre de host al que se
    envía la solicitud. Si se envía el mismo token a un nombre de host diferente, se aplica al
    host virtual correspondiente. Si desea controlar el alcance del acceso independientemente del
-   host virtual, combinen con el control de acceso basado en roles (:doc:`security-role`).
+   host virtual, combínelo con el control de acceso basado en roles (:doc:`security-role`).
 
 Configuración de DNS
 ====================

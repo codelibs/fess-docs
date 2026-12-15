@@ -41,16 +41,16 @@ Además, al registrar sinónimos, es necesario registrar de la siguiente manera:
 * Registrar caracteres alfanuméricos de ancho completo en caracteres alfanuméricos de ancho medio
 * No registrar sinónimos duplicados
 
-Origen de la conversión
-:::::::::::::::::::::::
+Fuente
+::::::
 
 Ingrese la palabra que será objeto de tratamiento como sinónimo.
 
-Después de la conversión
-:::::::::::::::::::::::::
+Destino
+:::::::
 
-Expanda la palabra ingresada en el origen de la conversión con la palabra después de la conversión.
-Por ejemplo, si desea tratar "TV" como "TV" y "テレビ", ingrese "TV" en el origen de la conversión e ingrese "TV" y "テレビ" en después de la conversión.
+Expanda la palabra ingresada en Fuente con la palabra convertida.
+Por ejemplo, si desea tratar "TV" como "TV" y "テレビ", ingrese "TV" en Fuente e ingrese "TV" y "テレビ" en Destino.
 
 .. note::
 

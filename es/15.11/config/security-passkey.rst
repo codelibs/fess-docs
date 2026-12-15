@@ -18,7 +18,7 @@ Descripción general
 Configuración
 =============
 
-Los ajustes de las llaves de acceso se escriben en ``fess_config.properties`` (``app/WEB-INF/classes/fess_config.properties`` en el paquete ZIP, ``/etc/fess/fess_config.properties`` en RPM/DEB). No hay ningún elemento para ellos en «Sistema» > «General» de la pantalla de administración, y no se pueden definir en ``system.properties``. Para aplicar un cambio es necesario reiniciar |Fess|. Con Docker, puede pasarlos como ``-Dfess.config.passkey.enabled=true`` en ``FESS_JAVA_OPTS`` (consulte :doc:`../install/install-docker`).
+Los ajustes de las llaves de acceso se escriben en ``fess_config.properties`` (``app/WEB-INF/classes/fess_config.properties`` en la versión ZIP, ``/etc/fess/fess_config.properties`` en las versiones RPM/DEB). No hay ningún elemento para ellos en «Sistema» > «General» de la pantalla de administración, y no se pueden definir en ``system.properties``. Para aplicar un cambio es necesario reiniciar |Fess|. Con Docker, puede pasarlos como ``-Dfess.config.passkey.enabled=true`` en ``FESS_JAVA_OPTS`` (consulte :doc:`../install/install-docker`).
 
 .. list-table::
    :header-rows: 1

@@ -36,7 +36,7 @@ Requisitos Previos
 Instalación del Plugin
 ----------------------
 
-Instale desde "Sistema" -> "Plugins" en la pantalla de administración:
+Instale desde "Sistema" -> "Plugin" en la pantalla de administración:
 
 1. Descargue ``fess-ds-slack-X.X.X.jar`` desde Maven Central
 2. Cargue e instale desde la pantalla de gestión de plugins
@@ -47,7 +47,7 @@ O consulte :doc:`../../admin/plugin-guide` para más detalles.
 Método de Configuración
 =======================
 
-Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración Básica
 --------------------
@@ -369,7 +369,7 @@ Otras Notas
   independientemente de la membresía del canal (se aplica solo cuando ``permission_sync=true``)
 - Dejar ``permission_sync=false`` mientras se establece ``include_private=true`` indexa el
   contenido de canales privados usando únicamente los permisos configurados en el campo
-  "Permiso" del almacén de datos; si ese campo se deja vacío, el contenido queda efectivamente
+  "Permisos" del almacén de datos; si ese campo se deja vacío, el contenido queda efectivamente
   público para todos
 - Habilitar ``permission_sync`` más tarde no asegura de forma retroactiva el contenido ya
   indexado por un rastreo anterior sin restricciones. Para aplicar roles a ese contenido,
@@ -628,7 +628,7 @@ No se Pueden Rastrear Archivos
 1. Verificar que se haya otorgado el ámbito ``files:read``
 2. Verificar que realmente se hayan publicado archivos en el canal
 3. Verificar los permisos de acceso a los archivos
-4. Un archivo que supere ``max_filesize`` no se descarga (verifique el registro en busca de
+4. Un archivo que supere ``max_filesize`` no se descarga (verifique el log en busca de
    una advertencia)
 
 Límite de Tasa de API
@@ -686,7 +686,7 @@ Ejemplos Avanzados de Script
 Procesamiento de Mensajes
 -------------------------
 
-Digest de mensajes largos:
+Resumen de mensajes largos:
 
 ::
 

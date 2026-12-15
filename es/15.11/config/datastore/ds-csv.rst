@@ -31,7 +31,7 @@ después. Consulte :doc:`../../install/fess-setup`.
 
 Método 2: Instalar desde la pantalla de administración
 
-1. Abrir "Sistema" -> "Plugins"
+1. Abrir "Sistema" -> "Plugin"
 2. Instalar ``fess-ds-csv``, o subir el archivo JAR
 3. Reiniciar |Fess|
 
@@ -56,7 +56,7 @@ Método 3: Colocar el archivo JAR directamente
 Configuración
 =============
 
-Configure desde la pantalla de administración en "Crawler" -> "Data Store" -> "Crear nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración básica
 --------------------
@@ -65,11 +65,11 @@ Configuración básica
    :header-rows: 1
    :widths: 25 75
 
-   * - Campo
+   * - Elemento
      - Ejemplo
    * - Nombre
      - Products CSV
-   * - Nombre del handler
+   * - Nombre del manejador
      - CsvDataStore
    * - Habilitado
      - Activado
@@ -160,7 +160,7 @@ Los siguientes parámetros controlan de forma detallada el comportamiento del an
    * - ``escape_disabled``
      - Si deshabilitar el procesamiento de escape (predeterminado: igual al valor resuelto de ``quote_disabled``). Un valor especificado explícitamente tiene prioridad.
    * - ``delete_old_docs``
-     - Si eliminar del índice, al finalizar el crawl, los documentos que pertenecen a esta configuración de Data Store y no fueron re-registrados durante la sesión de crawl actual (predeterminado: true). Si envía varios archivos CSV a la misma configuración de Data Store en momentos distintos, especifique ``false``; de lo contrario, se eliminarán los documentos registrados por los archivos anteriores (vea la sección de solución de problemas más adelante para más detalles).
+     - Si eliminar del índice, al finalizar el rastreo, los documentos que pertenecen a esta configuración de almacén de datos y no fueron registrados de nuevo durante la sesión de rastreo actual (predeterminado: true). Si envía varios archivos CSV a la misma configuración de almacén de datos en momentos distintos, especifique ``false``; de lo contrario, se eliminarán los documentos registrados por los archivos anteriores (vea la sección de solución de problemas más adelante para más detalles).
    * - ``keep_expires_docs``
      - Al eliminar documentos mediante ``delete_old_docs``, si excluir de la eliminación los documentos cuya fecha de expiración (el valor "expires" establecido, por ejemplo, mediante ``time_to_live``) aún no ha llegado (predeterminado: true). Con ``false``, los documentos no re-registrados se eliminan incluso dentro de su periodo de validez.
    * - ``time_to_live``
@@ -258,11 +258,11 @@ necesidad de ningún parámetro.
    comilla ``"`` sin su comilla de cierre correspondiente, todo el resto del archivo a partir de
    esa comilla (incluidas las líneas siguientes) se lee como un único valor de campo, y no se
    generan documentos a partir de las filas restantes. Como las versiones anteriores analizaban
-   cada línea de forma independiente, este comportamiento puede aparecer por primera vez recién
+   cada línea de forma independiente, este comportamiento puede aparecer por primera vez
    después de actualizar.
    Dado que ``delete_old_docs`` (descrito anteriormente) está habilitado por defecto, esto puede
    eliminar no solo los documentos que no llegaron a generarse, sino también documentos ya
-   registrados por un crawl anterior.
+   registrados por un rastreo anterior.
    Antes de actualizar, verifique que sus archivos CSV no contengan comillas sin cerrar, o
    considere especificar ``quote_disabled=true`` para volver al método de análisis anterior.
 
@@ -487,7 +487,7 @@ Solución de problemas
 Archivo no encontrado
 ---------------------
 
-**Síntoma**: El crawl se ejecuta pero el archivo no se procesa; el log muestra ``is not found``
+**Síntoma**: El rastreo se ejecuta pero el archivo no se procesa; el log muestra ``is not found``
 
 **Verificaciones**:
 
@@ -576,7 +576,7 @@ Cuando no hay fila de encabezado:
 No se obtienen datos
 --------------------
 
-**Síntoma**: El crawl tiene éxito pero el conteo es 0
+**Síntoma**: El rastreo tiene éxito pero el conteo es 0
 
 **Verificaciones**:
 
@@ -588,25 +588,25 @@ No se obtienen datos
    reconocido se ignora sin ninguna advertencia; por ejemplo, ``has_headerline=true``
    deja ``has_header_line`` en su valor predeterminado ``false``)
 
-Los documentos de un crawl anterior desaparecen tras una segunda importación de CSV
------------------------------------------------------------------------------------
+Los documentos de un rastreo anterior desaparecen tras una segunda importación de CSV
+-------------------------------------------------------------------------------------
 
-**Síntoma**: Después de hacer crawl de un primer archivo CSV, al hacer crawl de un segundo
-archivo CSV con la misma configuración de Data Store en un día posterior, los documentos
+**Síntoma**: Después de rastrear un primer archivo CSV, al rastrear un segundo
+archivo CSV con la misma configuración de almacén de datos en un día posterior, los documentos
 registrados a partir del primer archivo CSV desaparecen de los resultados de búsqueda.
 
 **Causa**:
 
-Al finalizar un crawl, |Fess| elimina del índice los documentos que pertenecen a esa
-configuración de Data Store y que no fueron re-registrados durante la sesión actual
+Al finalizar un rastreo, |Fess| elimina del índice los documentos que pertenecen a esa
+configuración de almacén de datos y que no fueron registrados de nuevo durante la sesión actual
 (``delete_old_docs``, predeterminado: true). Si envía varios archivos CSV a la misma
-configuración de Data Store en momentos distintos, en el momento del crawl del archivo posterior
-el contenido registrado por el archivo anterior se considera "no re-registrado durante la sesión
+configuración de almacén de datos en momentos distintos, en el momento del rastreo del archivo posterior
+el contenido registrado por el archivo anterior se considera "no registrado de nuevo durante la sesión
 actual" y se elimina.
 
 **Solución**:
 
-Si envía varios archivos CSV a la misma configuración de Data Store en momentos distintos y desea
+Si envía varios archivos CSV a la misma configuración de almacén de datos en momentos distintos y desea
 que su contenido se acumule, especifique lo siguiente.
 
 ::
@@ -620,7 +620,7 @@ que su contenido se acumule, especifique lo siguiente.
 Archivo CSV grande
 ------------------
 
-**Síntoma**: Memoria insuficiente o timeout
+**Síntoma**: Memoria insuficiente o tiempo de espera agotado
 
 **Solución**:
 
@@ -656,7 +656,7 @@ Parámetros:
 CsvListDataStore
 =================
 
-El plugin ``fess-ds-csv`` incluye, además de ``CsvDataStore``, el handler ``CsvListDataStore``.
+El plugin ``fess-ds-csv`` incluye, además de ``CsvDataStore``, el manejador ``CsvListDataStore``.
 
 ``CsvListDataStore`` extiende ``CsvDataStore`` y proporciona las siguientes funciones adicionales:
 
@@ -673,9 +673,9 @@ Configuración básica
    :header-rows: 1
    :widths: 25 75
 
-   * - Campo
+   * - Elemento
      - Ejemplo
-   * - Nombre del handler
+   * - Nombre del manejador
      - CsvListDataStore
 
 Parámetros adicionales
@@ -699,7 +699,7 @@ Parámetros adicionales
      - Si eliminar el archivo CSV una vez finalizado el procesamiento (predeterminado: true)
    * - ``ignore_data_store_exception``
      - No
-     - Si continuar todo el crawl aunque ocurra una excepción al procesar un archivo CSV (predeterminado: true)
+     - Si continuar todo el rastreo aunque ocurra una excepción al procesar un archivo CSV (predeterminado: true)
 
 .. warning::
 
@@ -722,7 +722,7 @@ El tipo de evento puede ser uno de los siguientes tres valores.
 - ``modify`` - se actualizó un archivo
 - ``delete`` - se eliminó un archivo
 
-``create`` y ``modify`` se tratan como la misma operación (crawl e indexación de la URL de
+``create`` y ``modify`` se tratan como la misma operación (rastreo e indexación de la URL de
 destino). No hay diferencia de comportamiento entre ambos.
 
 El nombre de columna (cuando hay encabezado) y el valor de cada tipo de evento pueden cambiarse
@@ -762,7 +762,7 @@ Sobrescritura de valores de campo (.overwrite)
 
 Al agregar ``.overwrite`` al final del nombre de un campo de índice construido en el script, el
 valor de ese campo se sobrescribe con el valor establecido desde el CSV, en lugar del valor
-obtenido del crawl real del archivo de destino.
+obtenido del rastreo real del archivo de destino.
 
 ::
 
@@ -777,10 +777,10 @@ obtenido del crawl real del archivo de destino.
 Herencia de la configuración de autenticación y proxy
 -------------------------------------------------------
 
-``CsvListDataStore`` hace crawl real de las URL escritas en el CSV, pero la configuración de
-autenticación y proxy definida en la configuración de Data Store del crawl de archivos o del
-crawl web no se hereda. Especifique los ajustes necesarios individualmente como parámetros de
-esta configuración de Data Store.
+``CsvListDataStore`` rastrea realmente las URL escritas en el CSV, pero la configuración de
+autenticación y proxy definida en la configuración de almacén de datos del rastreo de archivos o del
+rastreo web no se hereda. Especifique los ajustes necesarios individualmente como parámetros de
+esta configuración de almacén de datos.
 
 Ejemplo de autenticación SMB:
 
@@ -802,7 +802,7 @@ Ejemplos avanzados de scripts
 ==============================
 
 Los ejemplos siguientes utilizan el motor JavaScript (``script_type=javascript``), que es el que
-usa de forma predeterminada una configuración de Data Store creada en 15.9.
+usa de forma predeterminada una configuración de almacén de datos creada en 15.9.
 
 Procesamiento de datos
 -----------------------
@@ -868,8 +868,8 @@ Formato de fecha
 Información de referencia
 =========================
 
-- :doc:`ds-overview` - Descripción general de conectores de Data Store
+- :doc:`ds-overview` - Descripción general de conectores de almacén de datos
 - :doc:`ds-json` - Conector JSON
 - :doc:`ds-database` - Conector de base de datos
-- :doc:`../../admin/dataconfig-guide` - Guía de configuración de Data Store
+- :doc:`../../admin/dataconfig-guide` - Guía de configuración de almacén de datos
 - `RFC 4180 - Formato CSV <https://datatracker.ietf.org/doc/html/rfc4180>`_

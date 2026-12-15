@@ -29,14 +29,14 @@ Requisitos previos
 Instalación del plugin
 ----------------------
 
-Instale desde la pantalla de administración en "Sistema" -> "Plugins".
+Instale desde la pantalla de administración en "Sistema" -> "Plugin".
 
 O consulte :doc:`../../admin/plugin-guide` para más detalles.
 
 Configuración
 =============
 
-Configure desde la pantalla de administración en "Crawler" -> "Data Store" -> "Crear nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración básica
 --------------------
@@ -45,11 +45,11 @@ Configuración básica
    :header-rows: 1
    :widths: 25 75
 
-   * - Campo
+   * - Elemento
      - Ejemplo
    * - Nombre
      - Project Git Repository
-   * - Handler
+   * - Nombre del manejador
      - GitDataStore
    * - Habilitado
      - Activado
@@ -88,7 +88,7 @@ Lista de parámetros
      - Requerido
      - Descripción
    * - ``uri``
-     - Si
+     - Sí
      - URI del repositorio Git (para clonar). No incluya credenciales (nombre de usuario, contraseña, token) en la URI; indíquelas con ``username`` y ``password``. ``uri`` no se cifra
    * - ``base_url``
      - No
@@ -107,16 +107,16 @@ Lista de parámetros
      - Extractor de respaldo cuando ningún patrón MIME coincide (predeterminado: ``tikaExtractor``)
    * - ``prev_commit_id``
      - No
-     - ID del commit anterior (para crawl diferencial). Se actualiza automáticamente después de un crawl exitoso
+     - ID del commit anterior (para rastreo diferencial). Se actualiza automáticamente después de un rastreo exitoso
    * - ``commit_id``
      - No
-     - ID de commit objetivo (predeterminado: HEAD). Se puede especificar rama o etiqueta (para una etiqueta, consulte también «Especificar una rama» más abajo)
+     - ID de commit objetivo (predeterminado: HEAD). Se puede especificar rama o etiqueta (para una etiqueta, consulte también «Especificación de rama» más abajo)
    * - ``ref_specs``
      - No
-     - Git ref specs (predeterminado: ``+refs/heads/*:refs/heads/*``). Para obtener las etiquetas, especifique ``+refs/tags/*:refs/tags/*`` (consulte «Especificar una rama» más abajo)
+     - Git ref specs (predeterminado: ``+refs/heads/*:refs/heads/*``). Para obtener las etiquetas, especifique ``+refs/tags/*:refs/tags/*`` (consulte «Especificación de rama» más abajo)
    * - ``repository_path``
      - No
-     - Ruta del repositorio local. Si no se configura, se crea un directorio temporal que se elimina después del crawl
+     - Ruta del repositorio local. Si no se configura, se crea un directorio temporal que se elimina después del rastreo
    * - ``include_pattern``
      - No
      - Filtro de inclusión de rutas de archivo (regex)
@@ -128,7 +128,7 @@ Lista de parámetros
      - Tamaño máximo de archivo para indexar en bytes (predeterminado: ``10000000``)
    * - ``cache_threshold``
      - No
-     - Umbral en bytes para cambiar entre buffering en memoria y disco (predeterminado: ``1000000``)
+     - Umbral en bytes para cambiar entre el almacenamiento en memoria y en disco (predeterminado: ``1000000``)
    * - ``readInterval``
      - No
      - Intervalo de procesamiento entre cada archivo (en milisegundos, predeterminado: ``0``)
@@ -193,7 +193,7 @@ Acceda a https://github.com/settings/tokens:
 
 1. Haga clic en "Generate new token" -> "Generate new token (classic)"
 2. Ingrese el nombre del token (ej: Fess Crawler)
-3. Marque "repo" en los scopes
+3. Marque "repo" en los ámbitos (scopes)
 4. Haga clic en "Generate token"
 5. Copie el token generado
 
@@ -215,7 +215,7 @@ GitLab Private Token
 En GitLab User Settings -> Access Tokens:
 
 1. Ingrese el nombre del token
-2. Marque "read_repository" en los scopes
+2. Marque "read_repository" en los ámbitos (scopes)
 3. Haga clic en "Create personal access token"
 4. Copie el token generado
 
@@ -289,13 +289,13 @@ Solo tipos de archivo específicos
     # Solo Markdown, YAML, JSON
     extractors=text/markdown:textExtractor,text/yaml:textExtractor,application/json:textExtractor,
 
-Crawl diferencial
-=================
+Rastreo diferencial
+===================
 
-Crawl solo de cambios desde el último commit
---------------------------------------------
+Rastreo solo de los cambios desde el último commit
+--------------------------------------------------
 
-Después del primer crawl, configure ``prev_commit_id`` con el ID del commit anterior:
+Después del primer rastreo, configure ``prev_commit_id`` con el ID del commit anterior:
 
 ::
 
@@ -304,15 +304,15 @@ Después del primer crawl, configure ``prev_commit_id`` con el ID del commit ant
     prev_commit_id=a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
 
 .. note::
-   ``prev_commit_id`` se actualiza automáticamente al último ID de commit después de un crawl exitoso.
-   Déjelo vacío para el crawl inicial para procesar todos los archivos; los crawls posteriores solo procesarán los cambios.
+   ``prev_commit_id`` se actualiza automáticamente al último ID de commit después de un rastreo exitoso.
+   Déjelo vacío para el rastreo inicial para procesar todos los archivos; los rastreos posteriores solo procesarán los cambios.
 
 Procesamiento de archivos eliminados
 ------------------------------------
 
 Cuando ``base_url`` está configurado, los archivos detectados como eliminados a través de Git DiffEntry (``ChangeType.DELETE``) se eliminan automáticamente del índice.
 
-Cuando un archivo es renombrado (``ChangeType.RENAME``), el documento en la ruta antigua se elimina del índice y el archivo en la nueva ruta se reindexiza.
+Cuando un archivo es renombrado (``ChangeType.RENAME``), el documento en la ruta antigua se elimina del índice y el archivo en la nueva ruta se vuelve a indexar.
 
 .. note::
    La eliminación automática de archivos eliminados solo es efectiva cuando ``base_url`` está configurado. Si ``base_url`` no está configurado, la URL del documento estará vacía y la eliminación no se realizará.
@@ -441,7 +441,7 @@ Error de autenticación
 **Verificaciones**:
 
 1. Verificar que el Personal Access Token sea correcto
-2. Confirmar que el token tenga los permisos apropiados (scope ``repo``)
+2. Confirmar que el token tenga los permisos apropiados (ámbito ``repo``)
 3. Verificar que el formato de la URI sea correcto:
 
    ::
@@ -471,7 +471,7 @@ Repositorio no encontrado
 No se pueden obtener archivos
 -----------------------------
 
-**Síntoma**: El crawl tiene éxito pero hay 0 archivos
+**Síntoma**: El rastreo tiene éxito pero hay 0 archivos
 
 **Verificaciones**:
 
@@ -500,14 +500,14 @@ Ajustar la configuración de extractores:
 Repositorio grande
 ------------------
 
-**Síntoma**: El crawl toma mucho tiempo o hay memoria insuficiente
+**Síntoma**: El rastreo tarda mucho tiempo o hay memoria insuficiente
 
 **Solución**:
 
 1. Limitar archivos objetivo con ``extractors``
 2. Filtrar solo directorios específicos con script
-3. Usar crawl diferencial (configurar ``prev_commit_id``)
-4. Ajustar el intervalo de crawl
+3. Usar rastreo diferencial (configurar ``prev_commit_id``)
+4. Ajustar el intervalo de rastreo
 
 Especificación de rama
 ----------------------
@@ -577,8 +577,8 @@ O con URL personalizada:
 Información de referencia
 =========================
 
-- :doc:`ds-overview` - Descripción general de conectores de Data Store
+- :doc:`ds-overview` - Descripción general de conectores de almacén de datos
 - :doc:`ds-database` - Conector de base de datos
-- :doc:`../../admin/dataconfig-guide` - Guía de configuración de Data Store
+- :doc:`../../admin/dataconfig-guide` - Guía de configuración de almacén de datos
 - `GitHub Personal Access Tokens <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token>`_
 - `GitLab Personal Access Tokens <https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html>`_

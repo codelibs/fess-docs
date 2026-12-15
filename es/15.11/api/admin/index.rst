@@ -66,6 +66,7 @@ Referencia de Admin API
    api-admin-systeminfo
    api-admin-stats
    api-admin-log
+   api-admin-searchlist
    api-admin-storage
    api-admin-plugin
 
@@ -74,9 +75,3 @@ Referencia de Admin API
    :caption: Diccionario
 
    api-admin-dict
-
-.. toctree::
-   :maxdepth: 2
-   :caption: Registro de Búsqueda
-
-   api-admin-searchlist

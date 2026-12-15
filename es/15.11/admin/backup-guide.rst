@@ -29,7 +29,7 @@ fess_config.bulk contiene la información de configuración de |Fess|.
 fess_basic_config.bulk
 ::::::::::::::::::::::
 
-fess_basic_config.bulk contiene la información de configuración de |Fess| excluyendo la información de rastreo, las URL con falla, los registros de tareas, la cola de miniaturas, las etiquetas de usuario y datos similares.
+fess_basic_config.bulk contiene la información de configuración de |Fess| excluyendo la información de rastreo, las URL de fallo, los registros de trabajos, la cola de miniaturas, las etiquetas de usuario y datos similares.
 
 fess_user.bulk
 ::::::::::::::

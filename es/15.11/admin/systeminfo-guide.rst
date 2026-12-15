@@ -19,8 +19,8 @@ La página tiene cuatro pestañas, que se describen a continuación.
 Elementos mostrados
 -------------------
 
-Propiedades de variables de entorno
-::::::::::::::::::::::::::::::::::::
+Propiedades de la variable de entorno
+:::::::::::::::::::::::::::::::::::::
 
 |image0|
 

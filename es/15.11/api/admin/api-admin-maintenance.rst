@@ -273,7 +273,7 @@ La respuesta es un archivo ``application/octet-stream`` llamado ``log<yyyyMMddHH
 
 .. warning::
 
-   Los archivos de log y ``fess_basic_config.bulk`` no se enmascaran. Revise el contenido antes de enviar el archivo zip a terceros.
+   Los archivos de registro y ``fess_basic_config.bulk`` no se enmascaran. Revise el contenido antes de enviar el archivo zip a terceros.
 
 Respuestas de error
 ===================
@@ -377,6 +377,6 @@ Descargar información de diagnóstico
 Referencias
 ===========
 
-- :doc:`api-admin-overview` - Descripción general de la Admin API
+- :doc:`api-admin-overview` - Visión general de Admin API
 - :doc:`api-admin-backup` - API de copia de seguridad
 - :doc:`../../admin/maintenance-guide` - Guía de administración de mantenimiento

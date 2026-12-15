@@ -10,7 +10,7 @@ Esta funcionalidad protege el sistema de solicitudes excesivas y permite una dis
 
 El límite de tasa se aplica en los siguientes escenarios:
 
-- Todas las solicitudes HTTP, incluyendo API de búsqueda, API de modo de búsqueda IA y pantallas de administración (``RateLimitFilter``)
+- Todas las solicitudes HTTP, incluyendo la API de búsqueda y la API del modo de búsqueda IA (``RateLimitFilter``)
 - Solicitudes del crawler (controladas por la configuración de crawl)
 
 Limitación de tasa de solicitudes HTTP
@@ -65,7 +65,7 @@ Puede configurar el intervalo entre solicitudes para evitar que el crawler sobre
 Configuración de crawl web
 --------------------------
 
-Configure lo siguiente en "Crawler" -> "Web" en la pantalla de administración:
+Configure lo siguiente en "Rastreador" -> "Web" en la pantalla de administración:
 
 - **Intervalo de solicitudes**: Tiempo de espera entre solicitudes (milisegundos)
 - **Número de hilos**: Número de hilos de crawl paralelos
@@ -162,7 +162,7 @@ Cuando la obtención de robots.txt falla con un 5xx, un 429 o un tiempo de esper
 ese origen vuelven a la cola hasta que termina la espera. Si tras el primer fallo también fallan tres
 reintentos, no se rastrea ninguna URL de ese origen durante el resto del rastreo y se escribe un único
 WARN en ``fess-crawler.log``. Hasta la versión 15.8, un robots.txt que no se podía obtener significaba
-"permitir todo". Para recuperar ese comportamiento, indique lo siguiente en los "Parámetros de
+"permitir todo". Para recuperar ese comportamiento, indique lo siguiente en los "Parámetro de
 configuración" de la configuración de rastreo web:
 
 ::

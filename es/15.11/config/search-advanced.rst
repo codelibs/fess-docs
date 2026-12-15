@@ -385,10 +385,10 @@ Después, los campos se pueden utilizar a través de la API de búsqueda::
 Agrupación de Documentos Similares (collapse)
 ==============================================
 
-Configuración de la función collapse que agrupa (colapsa) los documentos de un grupo en un solo resultado.
-Lo que se colapsa se elige en «Contraer resultados duplicados» de [Sistema > General] en la consola de administración (consulte :doc:`../admin/general-guide`):
-``minhash`` colapsa documentos similares (casi duplicados) mediante el campo ``content_minhash_bits``, ``host`` colapsa los documentos de un mismo host y ``site`` los de un mismo sitio.
-``query.collapse.inner.hits.name`` es el prefijo de las claves de respuesta de un resultado colapsado (valor predeterminado ``collapsed_docs``): un resultado que representa más de un documento incluye ``collapsed_docs_count`` y ``collapsed_docs_group``,
+Configuración de la función collapse que agrupa (contrae) los documentos de un grupo en un solo resultado.
+Lo que se contrae se elige en «Contraer resultados duplicados» de [Sistema > General] en la consola de administración (consulte :doc:`../admin/general-guide`):
+``minhash`` contrae documentos similares (casi duplicados) mediante el campo ``content_minhash_bits``, ``host`` contrae los documentos de un mismo host y ``site`` los de un mismo sitio.
+``query.collapse.inner.hits.name`` es el prefijo de las claves de respuesta de un resultado contraído (valor predeterminado ``collapsed_docs``): un resultado que representa más de un documento incluye ``collapsed_docs_count`` y ``collapsed_docs_group``,
 ``query.collapse.inner.hits.size`` es el número de documentos a obtener por grupo (``0`` significa no obtener ninguno),
 ``query.collapse.inner.hits.sorts`` es el criterio de ordenación al obtener esos documentos,
 ``query.collapse.max.concurrent.group.results`` es el número máximo de solicitudes simultáneas al obtener grupos.

@@ -55,9 +55,9 @@ Obtención de clave API
 .. warning::
    La clave API es información confidencial. Tenga en cuenta lo siguiente:
 
-   - No la commita en sistemas de control de versiones
-   - No la imprima en logs
-   - Adminístrela con variables de entorno o archivos de configuración seguros
+   - No la incluya en commits de sistemas de control de versiones
+   - No la escriba en los registros
+   - Gestiónela con variables de entorno o archivos de configuración seguros
 
 Instalación del plugin
 ======================
@@ -146,13 +146,13 @@ Configuración recomendada (entorno de producción)
     # Endpoint de API (normalmente no necesita cambios)
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta
 
-    # Configuración de timeout
+    # Configuración del tiempo de espera
     rag.llm.gemini.timeout=60000
 
 Elementos de configuración
 ==========================
 
-Todos los elementos de configuración disponibles para el cliente de Gemini. Todos se configuran en ``fess_config.properties``.
+Todos los elementos de configuración disponibles para el cliente de Gemini. Excepto ``rag.llm.name``, todos se configuran en ``fess_config.properties``.
 
 .. list-table::
    :header-rows: 1
@@ -171,7 +171,7 @@ Todos los elementos de configuración disponibles para el cliente de Gemini. Tod
      - URL base de la API
      - ``https://generativelanguage.googleapis.com/v1beta``
    * - ``rag.llm.gemini.timeout``
-     - Timeout de solicitud (milisegundos)
+     - Tiempo de espera de la solicitud (milisegundos)
      - ``60000``
    * - ``rag.llm.gemini.availability.check.interval``
      - Intervalo de verificación de disponibilidad (segundos)
@@ -214,7 +214,7 @@ Método de autenticación
 =======================
 
 La clave API se envía mediante el encabezado HTTP ``x-goog-api-key`` (método recomendado por Google).
-Ya no se añade a la URL como parámetro de consulta ``?key=...`` como anteriormente, por lo que la clave API no queda registrada en los logs de acceso.
+Ya no se añade a la URL como parámetro de consulta ``?key=...`` como anteriormente, por lo que la clave API no queda registrada en los registros de acceso.
 
 Comportamiento de reintentos
 ============================
@@ -633,14 +633,14 @@ Restricción de región
 La API de Google AI solo está disponible en ciertas regiones.
 Consulte la documentación de Google para las regiones soportadas.
 
-Timeout
--------
+Tiempo de espera agotado
+------------------------
 
-**Síntoma**: Las solicitudes tienen timeout
+**Síntoma**: Las solicitudes agotan el tiempo de espera
 
 **Solución**:
 
-1. Extender el tiempo de timeout::
+1. Aumentar el tiempo de espera::
 
     rag.llm.gemini.timeout=120000
 
@@ -649,7 +649,7 @@ Timeout
 Configuración de depuración
 ---------------------------
 
-Para investigar problemas, puede ajustar el nivel de log de |Fess| para obtener logs detallados relacionados con Gemini.
+Para investigar problemas, puede ajustar el nivel de registro de |Fess| para obtener registros detallados relacionados con Gemini.
 
 ``app/WEB-INF/classes/log4j2.xml``:
 

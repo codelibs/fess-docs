@@ -175,7 +175,7 @@ msgid "Maximum number of search result exports per minute for each user (each cl
 msgstr "Número máximo de exportaciones de resultados de búsqueda por minuto para cada usuario (cada IP de cliente en el caso de un invitado). 0 o menos deshabilita el límite."
 
 msgid "[Experimental] Whether to enable the similar-documents API (/api/v2/documents/{docId}/similar)."
-msgstr "[Experimental] Si se activa la API de documentos similares (/api/v2/documents/{docId}/similar)."
+msgstr "[Experimental] Indica si se activa la API de documentos similares (/api/v2/documents/{docId}/similar)."
 
 msgid "Maximum number of similar-document requests (/api/v2/documents/{docId}/similar) per minute for each user (each client IP for a guest). 0 or less disables the limit."
 msgstr "Número máximo de solicitudes de documentos similares (/api/v2/documents/{docId}/similar) por minuto para cada usuario (cada IP de cliente en el caso de un invitado). 0 o menos deshabilita el límite."
@@ -250,19 +250,19 @@ msgid "Bot Challenge"
 msgstr "Desafío para bots"
 
 msgid "Whether the bot challenge (a proof-of-work check before search requests) is enabled. Experimental."
-msgstr "Si el desafío para bots (una comprobación de proof-of-work antes de las solicitudes de búsqueda) está habilitado. Experimental."
+msgstr "Indica si el desafío para bots (una comprobación de proof-of-work antes de las solicitudes de búsqueda) está habilitado. Experimental."
 
 msgid "Secret used to sign the pass cookie and the challenge. When empty, a random one is generated per process, so set the same value on every node of a cluster."
-msgstr "Secreto usado para firmar la Cookie de pase y el desafío. Si está vacío, se genera uno aleatorio por proceso, así que establezca el mismo valor en todos los nodos de un clúster."
+msgstr "Secreto usado para firmar la cookie de pase y el desafío. Si está vacío, se genera uno aleatorio por proceso, así que establezca el mismo valor en todos los nodos de un clúster."
 
 msgid "Validity period (seconds) of the pass cookie issued after a challenge is solved."
-msgstr "Período de validez (segundos) de la Cookie de pase que se emite tras resolver un desafío."
+msgstr "Período de validez (segundos) de la cookie de pase que se emite tras resolver un desafío."
 
 msgid "Number of leading zero bits the proof-of-work hash must have. Each additional bit doubles the average work. 0 disables the proof-of-work and checks only what the browser reports."
 msgstr "Número de bits cero iniciales que debe tener el hash de la proof-of-work. Cada bit adicional duplica el trabajo medio. 0 deshabilita la proof-of-work y comprueba solo lo que informa el navegador."
 
 msgid "Comma-separated path prefixes (without the context path) that require the pass cookie. The health checks (/api/v1/health, /api/v2/health) never require it."
-msgstr "Prefijos de ruta separados por comas (sin la ruta de contexto) que requieren la Cookie de pase. Las comprobaciones de estado (/api/v1/health, /api/v2/health) nunca se ven afectadas."
+msgstr "Prefijos de ruta separados por comas (sin la ruta de contexto) que requieren la cookie de pase. Las comprobaciones de estado (/api/v1/health, /api/v2/health) nunca se ven afectadas."
 
 msgid "Comma-separated list of client IPs that skip the challenge (e.g., monitoring). Empty by default: behind a reverse proxy that does not send X-Forwarded-For, every client appears as the proxy's address."
 msgstr "Lista separada por comas de IP de cliente que omiten el desafío (p. ej., monitorización). Vacía de forma predeterminada: detrás de un proxy inverso que no envíe X-Forwarded-For, todos los clientes aparecen con la dirección del proxy."
@@ -1045,7 +1045,7 @@ msgid "Minimum length for fuzzy boosting in queries."
 msgstr "Longitud mínima para el impulso fuzzy en las consultas."
 
 msgid "Whether to add the fuzzy clause for text containing Han, Hiragana, Katakana or Hangul characters. The shipped standard_analyzer splits such text into two-character bigrams, for which AUTO fuzziness allows no edit, so the clause is skipped by default. Set true if title/content use an analyzer that does not produce bigrams."
-msgstr "Indica si se añade la cláusula difusa para texto que contiene caracteres han, hiragana, katakana o hangul. El standard_analyzer incluido divide ese texto en bigramas de dos caracteres, para los que la difusión AUTO no permite ninguna edición, por lo que la cláusula se omite de forma predeterminada. Establézcalo en true si title/content usan un analizador que no genera bigramas."
+msgstr "Indica si se añade la cláusula difusa para texto que contiene caracteres han, hiragana, katakana o hangul. El standard_analyzer incluido divide ese texto en bigramas de dos caracteres, para los que la fuzziness AUTO no permite ninguna edición, por lo que la cláusula se omite de forma predeterminada. Establézcalo en true si title/content usan un analizador que no genera bigramas."
 
 msgid "Whether to add the fuzzy clause for text containing a digit. Text with a digit is usually an identifier (a part number, a ticket number, an error code), and a fuzzy match would also hit its neighbours (AB-1234 would match AB-1235), so the clause is skipped by default. A phrase in double quotes never gets the fuzzy clause."
 msgstr "Indica si se añade la cláusula difusa para texto que contiene un dígito. El texto con un dígito suele ser un identificador (un número de pieza, un número de ticket, un código de error), y una coincidencia difusa alcanzaría también a sus valores vecinos (AB-1234 coincidiría con AB-1235), por lo que la cláusula se omite de forma predeterminada. Una frase entre comillas dobles nunca recibe la cláusula difusa."
@@ -1558,7 +1558,7 @@ msgid "Whether the thumbnail crawler is enabled."
 msgstr "Indica si el rastreador de miniaturas está habilitado."
 
 msgid "Whether a thumbnail image on a host other than the one of its document is fetched. When true, it is fetched over http or https without the request headers, authentication and cookies of the crawl configuration. This lets Fess request any http or https address that a crawled page names, including ones that only the server can reach."
-msgstr "Si se obtiene una imagen en miniatura alojada en un host distinto del de su documento. Si es true, se obtiene por http o https sin las cabeceras de solicitud, la autenticación ni las cookies de la configuración de rastreo. Esto permite que Fess solicite cualquier dirección http o https que nombre una página rastreada, incluidas las que solo el servidor puede alcanzar."
+msgstr "Indica si se obtiene una imagen en miniatura alojada en un host distinto del de su documento. Si es true, se obtiene por http o https sin los encabezados de solicitud, la autenticación ni las cookies de la configuración de rastreo. Esto permite que Fess solicite cualquier dirección http o https que nombre una página rastreada, incluidas las que solo el servidor puede alcanzar."
 
 msgid "Interval for system monitor in thumbnail processing."
 msgstr "Intervalo del monitor del sistema en el procesamiento de miniaturas."
@@ -2101,7 +2101,7 @@ msgid "Language the LLM is asked to answer in. browser  - the language of the us
 msgstr "Idioma en el que se pide al LLM que responda. browser - el idioma del navegador del usuario o de la configuración regional de la UI; sin instrucción para el inglés (predeterminado) none - sin instrucción de idioma; el LLM suele responder en el idioma de la pregunta en, ja.. - responder siempre en este idioma"
 
 msgid "[Experimental] Whether the AI summary above the search results (POST /api/v2/search/summary) is enabled. It needs a configured LLM (rag.llm.name) but not rag.chat.enabled, so the chat is not exposed by it."
-msgstr "[Experimental] Si el resumen con IA encima de los resultados de búsqueda (POST /api/v2/search/summary) está habilitado. Necesita un LLM configurado (rag.llm.name), pero no rag.chat.enabled, por lo que el chat no queda expuesto."
+msgstr "[Experimental] Indica si el resumen con IA encima de los resultados de búsqueda (POST /api/v2/search/summary) está habilitado. Necesita un LLM configurado (rag.llm.name), pero no rag.chat.enabled, por lo que el chat no queda expuesto."
 
 msgid "Number of top search hits the AI summary is written from (and cites as [1], [2], ...)."
 msgstr "Número de primeros resultados de búsqueda a partir de los cuales se redacta el resumen con IA (y que cita como [1], [2], ...)."
@@ -2137,7 +2137,7 @@ msgid "Output format for exported documents; only html and json are accepted, an
 msgstr "Formato de salida de los documentos exportados; solo se aceptan html y json, cualquier otro hace fallar el trabajo."
 
 msgid "Log Notification Interval (seconds) for flushing log notification buffer to search engine."
-msgstr "Notificación de registros Intervalo (segundos) para vaciar el búfer de notificaciones de registros al motor de búsqueda."
+msgstr "Notificación de registros: intervalo (segundos) para vaciar el búfer de notificaciones de registros al motor de búsqueda."
 
 msgid "Maximum length of notification details text."
 msgstr "Longitud máxima del texto de detalles de la notificación."

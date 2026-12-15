@@ -65,14 +65,14 @@ Agregar Configuración Básica de Rastreo
 
 3. **Crear Nueva Configuración**
 
-   Haga clic en el botón "Nuevo".
+   Haga clic en el botón "Crear nuevo".
 
 4. **Ingresar Información Básica**
 
    - **Nombre**: Nombre de identificación de la configuración de rastreo (ej: Wiki Corporativo)
    - **URL**: URL de inicio del rastreo (ej: ``https://wiki.example.com/``)
    - **Intervalo**: Intervalo de acceso por URL en milisegundos (ej: 10000)
-   - **Número de Hilos**: Número de rastreos paralelos (ej: 5)
+   - **Número de hilos**: Número de rastreos paralelos (ej: 5)
    - **Profundidad**: Profundidad de niveles de enlaces a seguir (ej: 3)
 
 5. **Guardar**
@@ -140,7 +140,7 @@ Configuración de Información de Autenticación
 Para acceder a sitios o servidores de archivos que requieren autenticación, configure la información de autenticación.
 
 1. Seleccione "Rastreador" → "Autenticación web" (o "Autenticación de archivos" para servidores de archivos) en la pantalla de administración
-2. Haga clic en "Nuevo"
+2. Haga clic en "Crear nuevo"
 3. Ingrese la información de autenticación:
 
    ::
@@ -153,7 +153,7 @@ Para acceder a sitios o servidores de archivos que requieren autenticación, con
 
    .. note::
       "Esquema" se selecciona entre Basic / Digest / NTLM / Form.
-      Asimismo, asegúrese de seleccionar la configuración de rastreo objetivo en el campo "Web Config"
+      Asimismo, asegúrese de seleccionar la configuración de rastreo objetivo en el campo "Configuración web"
       (o la configuración del sistema de archivos en caso de autenticación de archivos).
       Las credenciales están vinculadas a una configuración de rastreo.
 
@@ -229,7 +229,7 @@ Para verificar el estado del rastreo en ejecución:
 
 1. Abra el menú "Programador"
 2. Verifique los trabajos en ejecución
-3. Verifique los detalles en los logs:
+3. Verifique los detalles en los registros:
 
    ::
 
@@ -397,7 +397,7 @@ URL sin distinguir mayúsculas y minúsculas
 
 Algunos servidores devuelven la misma página para URL que solo difieren en mayúsculas y minúsculas, como ``/Docs/Index.html`` y ``/docs/index.html``. De forma predeterminada, |Fess| las trata como URL distintas e indexa cada una como un documento independiente.
 
-Desde 15.11, si añade lo siguiente a los "Parámetros de configuración" de una configuración de rastreo web o de archivos, |Fess| las trata como una sola URL:
+Desde 15.11, si añade lo siguiente al campo "Parámetro de configuración" de una configuración de rastreo web o de archivos, |Fess| las trata como una sola URL:
 
 ::
 
@@ -423,7 +423,7 @@ Puede configurar el límite superior del tamaño de archivo a rastrear.
 Límite Superior del Tamaño de Archivo a Obtener
 ------------------------------------------------
 
-Agregue lo siguiente a "Parámetros de Configuración" en la configuración del rastreador:
+Agregue lo siguiente a "Parámetro de configuración" en la configuración del rastreador:
 
 ::
 
@@ -607,7 +607,7 @@ En ese caso, rastree a través de un servidor proxy.
 Método de Configuración
 ------------------------
 
-Agregue lo siguiente a "Parámetros de Configuración" en la configuración de rastreo de la pantalla de administración.
+Agregue lo siguiente a "Parámetro de configuración" en la configuración de rastreo de la pantalla de administración.
 
 **Configuración básica de proxy:**
 
@@ -741,7 +741,7 @@ Puede cambiar el User-Agent del rastreador.
 Para el Rastreador Web
 -----------------------
 
-El rastreador Web dispone de un campo dedicado "User Agent" en la pantalla de edición de la configuración de rastreo.
+El rastreador Web dispone de un campo dedicado "User-Agent" en la pantalla de edición de la configuración de rastreo.
 Introduzca el valor directamente en ese campo:
 
 ::
@@ -749,13 +749,13 @@ Introduzca el valor directamente en ese campo:
     User Agent: MyCompanyCrawler/1.0
 
 .. note::
-   En las configuraciones de rastreo Web, si se especifica ``client.userAgent`` en "Parámetros de Configuración",
-   el valor del campo dedicado "User Agent" lo sobreescribirá. Para el rastreador Web, utilice siempre el campo dedicado.
+   En las configuraciones de rastreo Web, si se especifica ``client.userAgent`` en "Parámetro de configuración",
+   el valor del campo dedicado "User-Agent" lo sobrescribirá. Para el rastreador Web, utilice siempre el campo dedicado.
 
 Para el Rastreador de Archivos y Otros
 ---------------------------------------
 
-Los rastreadores sin campo de User Agent dedicado utilizan "Parámetros de Configuración" en la configuración de rastreo:
+Los rastreadores sin campo de User-Agent dedicado utilizan "Parámetro de configuración" en la configuración de rastreo:
 
 ::
 
@@ -832,7 +832,7 @@ El Rastreo No Inicia
 
    - Verificar si la configuración objetivo está habilitada en la lista de configuraciones de rastreo
 
-3. Verificar logs
+3. Verificar registros
 
    ::
 
@@ -851,7 +851,7 @@ El Rastreo se Detiene a Mitad
 
 2. **Error de red**
 
-   - Ajuste los tiempos de espera mediante los "Parámetros de Configuración" del rastreo:
+   - Ajuste los tiempos de espera mediante el "Parámetro de configuración" del rastreo:
 
      ::
 
@@ -864,7 +864,7 @@ El Rastreo se Detiene a Mitad
 3. **Error en objetivo de rastreo**
 
    - Verificar si hay muchos errores 404
-   - Verificar detalles de error en logs
+   - Verificar detalles de error en los registros
 
 Páginas Específicas No se Rastrean
 -----------------------------------
@@ -904,9 +904,9 @@ El Rastreo es Lento
 
    - Agregar imágenes y archivos CSS al patrón de URL excluido
 
-3. **Ajustar configuración de timeout**
+3. **Ajustar la configuración de tiempo de espera**
 
-   - Para sitios con respuesta lenta, acortar el timeout
+   - Para sitios con respuesta lenta, acortar el tiempo de espera
 
 4. **Aumentar memoria del rastreador**
 
@@ -963,7 +963,7 @@ Información de Referencia
 - :doc:`crawler-advanced` - Configuración Avanzada del Rastreador
 - :doc:`crawler-thumbnail` - Configuración de Miniaturas
 - :doc:`setup-memory` - Configuración de Memoria
-- :doc:`admin-logging` - Configuración de Logs
+- :doc:`admin-logging` - Configuración de Registro
 - :doc:`datastore/ds-overview` - Descripción General del Rastreo de Almacén de Datos (bases de datos y otras fuentes de datos)
 - :doc:`datastore/ds-database` - Configuración del Rastreo de Bases de Datos
 - :doc:`rank-fusion` - Búsqueda Híbrida y Rank Fusion

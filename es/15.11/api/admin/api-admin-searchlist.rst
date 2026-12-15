@@ -2,8 +2,8 @@
 SearchList API
 ==========================
 
-Descripción General
-===================
+Visión General
+==============
 
 La SearchList API es una Admin API de |Fess| para buscar y gestionar documentos en el índice.
 Permite buscar, obtener, crear, actualizar y eliminar documentos.
@@ -108,11 +108,11 @@ Parámetros
    * - ``lang``
      - String[]
      - No
-     - Idioma de búsqueda. Se puede especificar repetidamente (array). Ej. ``en``.
+     - Idioma de búsqueda. Se puede especificar repetidamente (arreglo). Ej. ``en``.
    * - ``ex_q``
      - String[]
      - No
-     - Expresiones de consulta adicionales. Se pueden especificar repetidamente (array).
+     - Expresiones de consulta adicionales. Se pueden especificar repetidamente (arreglo).
    * - ``fields.<name>``
      - String[]
      - No
@@ -178,7 +178,7 @@ Campos de Respuesta
    * - ``query_id``
      - ID de la consulta de búsqueda.
    * - ``docs``
-     - Array de documentos resultantes de la búsqueda. Cada documento es un mapa de nombres de campo y valores, usando los nombres de campo del índice tal como son (``doc_id``, ``url``, ``title``, ``content_description``, etc.).
+     - Arreglo de documentos resultantes de la búsqueda. Cada documento es un mapa de nombres de campo y valores, usando los nombres de campo del índice tal como son (``doc_id``, ``url``, ``title``, ``content_description``, etc.).
    * - ``exec_time``
      - Tiempo de ejecución de la búsqueda (segundos, cadena de texto).
    * - ``query_time``
@@ -202,7 +202,7 @@ Campos de Respuesta
    * - ``end_record_number``
      - Número de registro de fin de esta página.
    * - ``page_numbers``
-     - Array de números de página para mostrar en el paginador (cadenas de texto).
+     - Arreglo de números de página para mostrar en el paginador (cadenas de texto).
    * - ``partial``
      - Si los resultados son parciales (bool).
    * - ``search_query``
@@ -587,7 +587,7 @@ Eliminar Documentos por Consulta
 Información de Referencia
 =========================
 
-- :doc:`api-admin-overview` - Descripción general de Admin API
+- :doc:`api-admin-overview` - Visión general de Admin API
 - :doc:`api-admin-documents` - API de registro masivo de documentos
 - :doc:`api-admin-crawlinginfo` - API de información de rastreo
 - :doc:`../../admin/searchlist-guide` - Guía de gestión de lista de búsqueda
