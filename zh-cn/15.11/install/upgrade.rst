@@ -715,7 +715,7 @@ AI 摘要是 15.11 新增的 Experimental 功能，默认禁用。 ``POST /api/v
 聊天 API 中 LLM 错误的状态码
 ----------------------------
 
-``POST /api/v2/chat`` 对 LLM 的失败返回专用的状态码。直到 15.10，这类失败全部为 ``500`` ``internal_error`` 。在 15.11 中，LLM 受到速率限制、无法连接、响应过慢、拒绝认证信息、缺少模型或不可用时返回 ``503`` ``service_unavailable`` ， ``error.details.error_code`` 中是 LLM 的错误码。只把 ``500`` 当作失败处理的客户端，也需要处理 ``503`` 。请参阅 :doc:`../api/api-chat` 。
+``POST /api/v2/chat`` 对 LLM 的失败返回各自的状态码。直到 15.10，这类失败全部为 ``500`` ``internal_error`` 。在 15.11 中，LLM 受到速率限制、无法连接、响应过慢、拒绝认证信息、缺少模型或不可用时返回 ``503`` ``service_unavailable`` ， ``error.details.error_code`` 中是 LLM 的错误码。只把 ``500`` 当作失败处理的客户端，也需要处理 ``503`` 。请参阅 :doc:`../api/api-chat` 。
 
 .. _upgrade-1511-too-long-search-parameters:
 

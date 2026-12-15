@@ -491,7 +491,7 @@ Windows 特有的问题
 
 **解决方法:**
 
-使用自带的 ``bin\service.bat`` 将 |Fess| 注册为 Windows 服务，无需 NSSM 等第三方工具。
+使用 NSSM 等第三方工具注册为 Windows 服务。
 
 详情请参阅 :doc:`install-windows`。
 

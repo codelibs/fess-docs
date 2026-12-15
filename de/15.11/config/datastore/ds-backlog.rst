@@ -294,7 +294,7 @@ Mit ``permission_sync=true`` (Standard) erhält jedes Dokument eines Projekts di
 - den Wert des Felds „Berechtigungen“ der Datenspeicher-Konfiguration
 
 Können die Projektmitglieder nicht abgerufen werden oder hat keines von ihnen eine verwendbare ``mailAddress`` oder ``userId``,
-wird das gesamte Projekt übersprungen und unter "Systeminformationen" -> "Fehler-URL" aufgezeichnet. Es wird nie ohne seine Mitgliederrollen indexiert.
+wird das gesamte Projekt übersprungen und unter "Crawler" -> "Fehler-URLs" aufgezeichnet. Es wird nie ohne seine Mitgliederrollen indexiert.
 
 Mit ``permission_sync=false`` gelten nur ``default_permissions`` und das Feld „Berechtigungen“.
 
@@ -377,7 +377,7 @@ Fehlerbehandlung
   Bei HTTP ``5xx`` und Verbindungsfehlern wird die Anfrage mit exponentiellem Backoff wiederholt (1 Sekunde, 2 Sekunden, 4 Sekunden, bis zu 60 Sekunden).
   Sind ``max_retry_count`` Wiederholungen aufgebraucht, schlägt dieses Element fehl.
 - Jeder andere Fehler (``403``, ``404``, aufgebrauchte Wiederholungen) wird für dieses eine Element aufgezeichnet und der Crawl läuft weiter.
-- Ein fehlgeschlagenes Element lässt den Crawl-Job nicht fehlschlagen. Prüfen Sie nach einem Crawl "Systeminformationen" -> "Fehler-URL" und das Crawler-Log.
+- Ein fehlgeschlagenes Element lässt den Crawl-Job nicht fehlschlagen. Prüfen Sie nach einem Crawl "Crawler" -> "Fehler-URLs" und das Crawler-Log.
 - Mit ``keep_expires_docs=false`` werden Inhalte unter einem Fehler nicht erneut indexiert und deshalb am Ende dieses Crawls gelöscht:
   alles unter einer fehlgeschlagenen Auflistung, einem übersprungenen Projekt oder einer bei einem 403 übersprungenen Funktion verschwindet aus dem Index, bis ein späterer Crawl ohne diesen Fehler abgeschlossen wird.
   Dasselbe gilt für einen abgebrochenen Crawl. Standardmäßig bleiben solche Inhalte bis zu ihrem Ablauf durchsuchbar.
@@ -396,7 +396,7 @@ Ein Projekt wird nicht indexiert
 --------------------------------
 
 1. Prüfen Sie, ob der API-Benutzer Mitglied des Projekts ist
-2. Bei ``permission_sync=true`` wird ein Projekt übersprungen, dessen Mitglieder nicht abgerufen werden können oder von denen keines eine verwendbare E-Mail-Adresse oder Benutzer-ID hat. Siehe "Systeminformationen" -> "Fehler-URL"
+2. Bei ``permission_sync=true`` wird ein Projekt übersprungen, dessen Mitglieder nicht abgerufen werden können oder von denen keines eine verwendbare E-Mail-Adresse oder Benutzer-ID hat. Siehe "Crawler" -> "Fehler-URLs"
 3. Prüfen Sie ``project_keys`` und ``include_archived``
 
 Anhänge oder freigegebene Dateien fehlen
