@@ -95,7 +95,7 @@ SystemInfo API是用于获取 |Fess| 系统信息的API。
    * - ``system_props``
      - Java系统属性列表（``label`` / ``value`` 的对象数组）。返回通过 ``System.getProperties()`` 获取的值，敏感项会被屏蔽（参见下方说明）。
    * - ``fess_props``
-     - |Fess| 配置属性列表（``label`` / ``value`` 的对象数组）。包含 ``fess_config.properties`` 中的配置值以及通过管理界面设置的系统属性。敏感项目将被屏蔽（参见下方注意事项）。
+     - |Fess| 配置属性列表（``label`` / ``value`` 的对象数组）。包含 ``fess_config.properties`` 中的配置值以及通过管理界面设置的系统属性。敏感项会被屏蔽（参见下方说明）。
    * - ``bug_report_props``
      - 为错误报告收集的信息列表（``label`` / ``value`` 的对象数组）。包含与OS及Java运行环境相关的主要系统属性（``os.name``、``os.version``、``java.vm.version`` 等）以及 |Fess| 的系统属性设置值。
 
@@ -110,12 +110,12 @@ SystemInfo API是用于获取 |Fess| 系统信息的API。
    名为 ``fess.system.<键>`` 或 ``fess.config.<键>`` 的系统属性（以 ``-D`` 选项传递设置值的形式）
    按与 ``<键>`` 相同的规则屏蔽。
    名称以 ``FESS_CONFIG_`` 或 ``FESS_SYSTEM_`` 开头的环境变量（传递设置值的形式，参见 :ref:`config-env-override`）的值，无论键是什么，都会被屏蔽。
-   在 ``env_props`` 和 ``system_props`` 中，``FESS_JAVA_OPTS`` 或 ``JAVA_TOOL_OPTIONS`` 等较长字符串内的敏感 ``-D键=值`` 选项的值也会被屏蔽，字符串的其余部分保持可读。
+   在 ``env_props`` 和 ``system_props`` 中，``FESS_JAVA_OPTS`` 或 ``JAVA_TOOL_OPTIONS`` 等较长字符串内的敏感 ``-D键=值`` 选项的值也会被屏蔽，字符串的其余部分原样返回。
 
 .. warning::
 
    仅屏蔽上述键。如果将认证信息等敏感数据以其他名称（例如 ``DB_PASSWORD``）存放在环境变量或Java系统属性中，
-   则不会被屏蔽，其值将原样返回并出现在响应中，请注意。
+   则不会被屏蔽，其值将原样包含在响应中。
 
 使用示例
 ========

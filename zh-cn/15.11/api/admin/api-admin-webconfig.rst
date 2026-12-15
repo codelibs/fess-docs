@@ -180,7 +180,7 @@ WebConfig API是用于管理 |Fess| Web爬取设置的API。
 
    响应中包含在注册和更新时由服务器自动设置的 ``created_by`` 、 ``created_time`` 、
    ``updated_by`` 、 ``updated_time`` 、 ``version_no`` 字段。
-   ``version_no`` 在更新时为必填项（请参阅后述的"更新Web爬取设置"）。
+   ``version_no`` 在更新时为必填项（请参阅后述的“更新Web爬取设置”）。
 
 创建Web爬取设置
 ===============

@@ -260,7 +260,7 @@ FailureUrl API是用于管理 |Fess| 爬取失败URL的API。
    * - ``java.io.IOException``
      - I/O错误
    * - ``org.codelibs.fess.exception.ContentNotFoundException``
-     - URL返回的HTTP状态码在 ``crawler.failure.url.status.codes`` 中配置（默认：404、403、410、401、5xx。``5xx`` 表示 500～599）
+     - 返回了 ``crawler.failure.url.status.codes`` 中配置的HTTP状态码（默认：404、403、410、401、5xx。``5xx`` 表示 500～599）的URL
    * - ``org.codelibs.fess.crawler.exception.MaxLengthExceededException``
      - 内容超过最大长度限制
 
