@@ -38,7 +38,7 @@ Devuelve los documentos que coinciden con la búsqueda como una descarga de arch
   respuestas de la API.
 - Las solicitudes se limitan a ``api.search.export.rate.limit.per.minute`` (predeterminado: ``10``;
   ``0`` significa sin límite) por minuto, contadas por usuario con sesión iniciada o, para un
-  invitado, por IP de cliente. Por encima del límite, el endpoint responde ``429`` con una cabecera
+  invitado, por IP de cliente. Por encima del límite, el endpoint responde ``429`` con un encabezado
   ``Retry-After``.
 - Una exportación no se registra en el registro de búsqueda.
 
@@ -62,7 +62,7 @@ Respuesta
 El archivo CSV tiene una fila de encabezado con los nombres de los campos y se escribe con la
 codificación de ``csv.file.encoding`` (un archivo UTF-8 empieza con una marca de orden de bytes). Un
 valor que empieza por ``=``, ``+``, ``-``, ``@``, un tabulador o un retorno de carro recibe un ``'``
-inicial para que una hoja de cálculo no lo ejecute como fórmula. Un campo con varios valores se une
+inicial para que una hoja de cálculo no lo trate como una fórmula. Un campo con varios valores se une
 con un espacio.
 
 ::

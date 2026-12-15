@@ -412,4 +412,4 @@ Información de Referencia
 - :doc:`../../admin/dataconfig-guide` - Guía de configuración de almacén de datos
 - :doc:`../../admin/failureurl-guide` - URL de fallo
 - :doc:`../../admin/plugin-guide` - Guía de gestión de plugins
-- `Backlog API Documentation <https://developer.nulab.com/docs/backlog/>`_
+- `Documentación de la API de Backlog <https://developer.nulab.com/docs/backlog/>`_

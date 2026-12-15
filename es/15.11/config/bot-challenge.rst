@@ -96,7 +96,7 @@ Si utiliza un tema SPA propio, necesita el mismo tratamiento. Cuando la respuest
 Limitaciones
 ============
 
-- El desafío para bots sirve para detener a los clientes que no tienen previsto este mecanismo. Se detiene a los clientes HTTP que no ejecutan JS y a los clientes que automatizan un navegador con la configuración predeterminada.
+- El desafío para bots sirve para detener a los clientes que no contemplan este mecanismo. Se detiene a los clientes HTTP que no ejecutan JS y a los clientes que automatizan un navegador con la configuración predeterminada.
 - No se puede detener a los scrapers creados teniendo en cuenta este mecanismo. Un cliente que obtiene el desafío, resuelve por su cuenta el proof-of-work y envía ``webdriver=false`` y un User-Agent normal puede obtener un pase. Lo mismo ocurre con un navegador que oculta los indicios de automatización.
 - Como el pase se puede reutilizar hasta que caduca, el cálculo del proof-of-work se realiza una vez por pase, no una vez por solicitud.
 - Los clientes que llaman a la API desde un navegador de otro origen (como los widgets que usan CORS) siempre son rechazados, porque no se envía la cookie ``SameSite=Lax``.

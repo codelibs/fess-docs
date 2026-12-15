@@ -120,7 +120,7 @@ Método HTTP         GET
 Endpoint            ``/api/v2/tags``
 ==================  ====================================================
 
-Devuelve las etiquetas de quien llama, por orden de clasificación y nombre. No incluye las etiquetas
+Devuelve las etiquetas de quien llama, por orden de visualización y nombre. No incluye las etiquetas
 compartidas de otros usuarios.
 
 Respuesta
@@ -151,8 +151,8 @@ Si tiene éxito (200), se devuelven los siguientes campos directamente bajo ``re
 
    * - ``tags``
      - Las etiquetas de quien llama. Cada una tiene ``id``, ``value``, ``name``, ``shared``
-       (``true`` para una etiqueta compartida), ``sort_order`` y ``path_count`` (el número de URL
-       con la etiqueta).
+       (``true`` para una etiqueta compartida), ``sort_order`` (el orden de visualización) y
+       ``path_count`` (el número de URL con la etiqueta).
 
 Tabla: Campos de respuesta
 
@@ -167,7 +167,7 @@ Método HTTP         POST
 Endpoint            ``/api/v2/tags``
 ==================  ====================================================
 
-Crea una etiqueta de quien llama. Como solicitud que cambia el estado, requiere la cabecera
+Crea una etiqueta de quien llama. Como solicitud que cambia el estado, requiere el encabezado
 ``X-Fess-CSRF-Token`` (consulte :doc:`api-overview`).
 
 - Un usuario puede tener como máximo ``user.tag.max.tags`` (predeterminado: ``1000``) etiquetas. Si
@@ -212,7 +212,7 @@ Método HTTP         PUT
 Endpoint            ``/api/v2/tags/{tagId}``
 ==================  ====================================================
 
-Renombra una etiqueta de quien llama o cambia si está compartida. Se requiere la cabecera
+Renombra una etiqueta de quien llama o cambia si está compartida. Se requiere el encabezado
 ``X-Fess-CSRF-Token``.
 
 - El cuerpo contiene ``name``, ``shared`` o ambos.
@@ -248,7 +248,7 @@ Endpoint            ``/api/v2/tags/{tagId}``
 ==================  ====================================================
 
 Elimina una etiqueta de quien llama. Los documentos pierden su valor cuando se procesa la cola. Se
-requiere la cabecera ``X-Fess-CSRF-Token``. Una etiqueta compartida de otro usuario responde
+requiere el encabezado ``X-Fess-CSRF-Token``. Una etiqueta compartida de otro usuario responde
 ``forbidden`` (403), y una etiqueta que quien llama no puede ver, ``not_found`` (404).
 
 Si tiene éxito (200), ``response`` contiene ``id`` (el ID de la etiqueta eliminada) y ``deleted``
@@ -334,7 +334,7 @@ Método HTTP         POST
 Endpoint            ``/api/v2/documents/{docId}/tags``
 ==================  ====================================================
 
-Añade la URL del documento a una etiqueta de quien llama. Se requiere la cabecera
+Añade la URL del documento a una etiqueta de quien llama. Se requiere el encabezado
 ``X-Fess-CSRF-Token``.
 
 El cuerpo (``Content-Type: application/json``, como máximo 1 KiB) indica ``id``, una etiqueta
@@ -368,8 +368,8 @@ Método HTTP         DELETE
 Endpoint            ``/api/v2/documents/{docId}/tags/{tagId}``
 ==================  ====================================================
 
-Quita la URL del documento de la etiqueta de quien llama indicada por ``tagId``. Se requiere la
-cabecera ``X-Fess-CSRF-Token``. Una etiqueta de otro usuario responde ``forbidden`` (403) si quien
+Quita la URL del documento de la etiqueta de quien llama indicada por ``tagId``. Se requiere el
+encabezado ``X-Fess-CSRF-Token``. Una etiqueta de otro usuario responde ``forbidden`` (403) si quien
 llama puede verla y ``not_found`` (404) en caso contrario. Si tiene éxito, la respuesta contiene los
 campos de "Obtener las etiquetas de un documento" más ``removed``.
 

@@ -917,7 +917,7 @@ Para sitios con respuesta lenta, ajuste los tiempos de espera.
 
 ::
 
-    # Agregar a "Parámetro de configuración" en la configuración de rastreo
+    # Agregar a «Parámetro de configuración» en la configuración de rastreo
     client.connectionTimeout=10000
     client.soTimeout=30000
 
@@ -932,7 +932,7 @@ Excluir imágenes, CSS, archivos JavaScript, etc. puede mejorar la velocidad de 
 
 **4. Configuración de Reintentos**
 
-El número de reintentos del rastreo HTTP (predeterminado 5) y el intervalo de reintento (predeterminado 500 ms) son valores fijos integrados y no pueden modificarse desde el campo "Parámetro de configuración" de una configuración de rastreo. Para reducir el tiempo de espera ante URLs que no responden, ajuste los tiempos de espera descritos anteriormente o excluya las URLs innecesarias.
+El número de reintentos del rastreo HTTP (predeterminado 5) y el intervalo de reintento (predeterminado 500 ms) son valores fijos integrados y no pueden modificarse desde el campo «Parámetro de configuración» de una configuración de rastreo. Para reducir el tiempo de espera ante URLs que no responden, ajuste los tiempos de espera descritos anteriormente o excluya las URLs innecesarias.
 
 Optimización del Uso de Memoria
 --------------------------------
@@ -956,7 +956,7 @@ Modifique las líneas ``-Xms128m`` y ``-Xmx512m`` del valor predeterminado de la
 
 ::
 
-    # Agregar a "Parámetro de configuración" en la configuración de rastreo
+    # Agregar a «Parámetro de configuración» en la configuración de rastreo
     client.maxContentLength=10485760  # 10MB
 
 Para más detalles, consulte :doc:`setup-memory`.
@@ -1107,7 +1107,7 @@ Mejores Prácticas
 
        tail -f /var/log/fess/fess-crawler.log
 
-4. **Respaldo**
+4. **Copia de Seguridad**
 
    Siempre realice una copia de seguridad antes de modificar archivos de configuración.
 
@@ -1132,7 +1132,7 @@ Rastreador S3
    ``bin/fess-setup install plugin fess-storage-s3``.
 
 Configuración para rastrear Amazon S3 y almacenamiento compatible con S3 (MinIO, etc.).
-Escriba lo siguiente en "Parámetro de configuración" de la configuración de rastreo de archivos.
+Escriba lo siguiente en «Parámetro de configuración» de la configuración de rastreo de archivos.
 
 .. list-table::
    :header-rows: 1
@@ -1182,7 +1182,7 @@ Rastreador GCS
    pantalla de administración o con ``bin/fess-setup install plugin fess-storage-gcs``.
 
 Configuración para rastrear Google Cloud Storage.
-Escriba lo siguiente en "Parámetro de configuración" de la configuración de rastreo de archivos.
+Escriba lo siguiente en «Parámetro de configuración» de la configuración de rastreo de archivos.
 
 .. list-table::
    :header-rows: 1
@@ -1232,7 +1232,7 @@ en un navegador sin interfaz gráfica y después obtiene el contenido.
 Habilitación
 ------------
 
-Escriba lo siguiente en "Parámetro de configuración" de una configuración de
+Escriba lo siguiente en «Parámetro de configuración» de una configuración de
 rastreo web.
 
 ::
@@ -1274,7 +1274,7 @@ sitios, especifíquelos de la siguiente manera.
 Parámetros de Configuración
 ---------------------------
 
-Los siguientes parámetros se escriben en "Parámetro de configuración" de una
+Los siguientes parámetros se escriben en «Parámetro de configuración» de una
 configuración de rastreo con el prefijo ``client.``.
 
 .. list-table::
@@ -1339,8 +1339,8 @@ Ejemplo de Configuración
 Elementos Configurables Solo en la Definición DI
 ------------------------------------------------
 
-Los siguientes elementos no se pueden cambiar desde "Parámetro de
-configuración". Para modificarlos, cree
+Los siguientes elementos no se pueden cambiar desde «Parámetro de
+configuración». Para modificarlos, cree
 ``app/WEB-INF/classes/crawler/client+playwrightClient.xml`` y redefina el
 componente ``playwrightClient``.
 

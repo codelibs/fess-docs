@@ -54,20 +54,20 @@ Para el método de configuración detallado, consulte :doc:`../config/rag-chat` 
 Autenticación y CSRF
 ====================
 
-Dado que todos los endpoints de la Chat API son solicitudes que modifican el estado (``POST`` / ``DELETE``), se requiere la cabecera ``X-Fess-CSRF-Token``.
+Dado que todos los endpoints de la Chat API son solicitudes que modifican el estado (``POST`` / ``DELETE``), se requiere el encabezado ``X-Fess-CSRF-Token``.
 Para la obtención del token CSRF y los detalles de autenticación y sesión, consulte :doc:`api-overview`.
 
 Límite de velocidad
 ===================
 
-``POST /chat`` , ``POST /chat/stream`` y ``DELETE /chat/sessions/{session_id}`` tienen un límite de velocidad por usuario.
+``POST /chat``, ``POST /chat/stream`` y ``DELETE /chat/sessions/{session_id}`` tienen un límite de velocidad por usuario.
 
 - Valor predeterminado: 30 solicitudes por minuto (por usuario)
 - Clave de configuración: ``api.chat.rate.limit.per.user.per.minute``
 - Establecer el valor en ``0`` o menos desactiva el límite de velocidad.
 
-Cuando se supera el límite de velocidad, se devuelve el error ``rate_limited`` (HTTP 429). La cabecera ``Retry-After`` se establece con un valor fijo de ``60`` (segundos).
-Este límite de velocidad es compartido entre ``POST /chat`` , ``POST /chat/stream`` , ``DELETE /chat/sessions/{session_id}``.
+Cuando se supera el límite de velocidad, se devuelve el error ``rate_limited`` (HTTP 429). El encabezado ``Retry-After`` se establece con un valor fijo de ``60`` (segundos).
+Este límite de velocidad se comparte entre ``POST /chat``, ``POST /chat/stream`` y ``DELETE /chat/sessions/{session_id}``.
 
 .. note::
 
@@ -243,7 +243,7 @@ Códigos de estado HTTP
    * - 503
      - El LLM no está disponible (``service_unavailable``). ``error.details.error_code`` es ``rate_limit``, ``service_unavailable``, ``connection_error``, ``timeout``, ``auth_error`` o ``model_not_found``.
 
-Cuando el LLM falla, ``error.details.error_code`` contiene el código de error del LLM, el mismo que el del evento ``error`` de ``POST /chat/stream``. Un límite de velocidad del LLM se responde con 503, no con 429, y estas respuestas 503 no llevan la cabecera ``Retry-After``. Una respuesta 500 que no se debe al LLM no tiene ``details``. ``message`` nunca incluye el texto del fallo.
+Cuando el LLM falla, ``error.details.error_code`` contiene el código de error del LLM, el mismo que el del evento ``error`` de ``POST /chat/stream``. Un límite de velocidad del LLM se responde con 503, no con 429, y estas respuestas 503 no llevan el encabezado ``Retry-After``. Una respuesta 500 que no se debe al LLM no tiene ``details``. ``message`` nunca incluye el texto del fallo.
 
 Ejemplo de cURL
 ---------------
@@ -470,7 +470,7 @@ Seguridad
 Notas de seguridad al usar la Chat API:
 
 1. **Autenticación**: La API v2 utiliza autenticación basada en sesión. Consulte :doc:`api-overview` para más detalles.
-2. **CSRF**: Las solicitudes que modifican el estado requieren la cabecera ``X-Fess-CSRF-Token``.
+2. **CSRF**: Las solicitudes que modifican el estado requieren el encabezado ``X-Fess-CSRF-Token``.
 3. **Límite de velocidad**: Para prevenir ataques DoS, se aplica un límite de velocidad por usuario (predeterminado 30/min). La clave de configuración es ``api.chat.rate.limit.per.user.per.minute``.
 
 Información de referencia

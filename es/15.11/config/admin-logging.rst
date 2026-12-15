@@ -177,9 +177,9 @@ Esta variable se resuelve al inicio con el valor de ``-Dfess.log.level`` (``FESS
 
     <Logger name="org.codelibs" level="${log.level}"/>
 
-También puede especificar un nivel directamente en lugar de usar la variable.
-
 **Ejemplo: Cambiar al nivel DEBUG**
+
+También puede especificar un nivel directamente en lugar de usar la variable.
 
 ::
 
@@ -403,7 +403,7 @@ Número de documentos del índice y actualidad del rastreo
 
 Los registros y los resultados de los trabajos por sí solos pueden no revelar situaciones en las que se van perdiendo documentos del índice, como cuando un sitio devuelve errores en todas las solicitudes o cuando caducan los documentos.
 Esto se debe a que el trabajo de rastreo puede terminar con ``ok`` y a que la :doc:`Health API <../api/api-health>` indica el estado del clúster del motor de búsqueda (por ejemplo, ``GREEN``), no el contenido del índice.
-El ``Status`` del correo de notificación de fin de rastreo tampoco refleja los fallos de obtención de URL concretas (consulte «Correo de notificación» en :doc:`../admin/general-guide`).
+El ``Status`` del correo de notificación de fin de rastreo tampoco refleja los fallos de obtención de URL concretas (consulte "Correo de notificación" en :doc:`../admin/general-guide`).
 
 Verifique periódicamente con una supervisión externa los dos puntos siguientes.
 

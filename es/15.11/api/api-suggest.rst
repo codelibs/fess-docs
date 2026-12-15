@@ -17,8 +17,8 @@ Al enviar a |Fess| una solicitud como ``http://<Server Name>/api/v2/suggest-word
 
 Las palabras sugeridas provienen de tres fuentes:
 
-- **Documentos** — Generadas a partir de documentos rastreados. Para obtenerlas, habilite "Sugerir por documentos" en la consola de administración en Sistema > General.
-- **Términos de búsqueda (registro de búsqueda)** — Generadas a partir de los registros de búsqueda de los usuarios. Para obtenerlas, habilite "Sugerir por término de búsqueda" en la consola de administración en Sistema > General.
+- **Documentos** — Generadas a partir de documentos rastreados. Para obtenerlas, habilite "Sugerir por documentos" en la pantalla de administración en Sistema > General.
+- **Términos de búsqueda (registro de búsqueda)** — Generadas a partir de los registros de búsqueda de los usuarios. Para obtenerlas, habilite "Sugerir por término de búsqueda" en la pantalla de administración en Sistema > General.
 - **Diccionario de usuario** — Palabras sugeridas registradas por los administradores. Siempre se devuelven independientemente de la configuración anterior.
 
 Incluso cuando "Sugerir por documentos" y "Sugerir por término de búsqueda" están deshabilitados, la API no devuelve un error; simplemente se omiten las palabras sugeridas correspondientes de los resultados.
@@ -37,7 +37,7 @@ Los parámetros de solicitud disponibles son los siguientes:
    * - q
      - Término de búsqueda (prefijo) para realizar sugerencias. Si se omite, se devuelven palabras sugeridas sin filtrado por prefijo. (Ejemplo) ``q=fes``
    * - num
-     - Número máximo de palabras sugeridas (entero mayor o igual a 1). Predeterminado ``10``. Un valor de ``0`` o menos produce ``invalid_request`` (HTTP 400). Un valor superior a ``paging.search.page.max.size`` (por defecto ``100``) se limita a ese máximo. Si se especifica un valor no numérico, se utiliza el valor predeterminado. (Ejemplo) ``num=20``
+     - Número máximo de palabras sugeridas (entero mayor o igual a 1). Predeterminado ``10``. Un valor de ``0`` o menos produce ``invalid_request`` (HTTP 400). Un valor superior a ``paging.search.page.max.size`` (predeterminado ``100``) se limita a ese máximo. Si se especifica un valor no numérico, se utiliza el valor predeterminado. (Ejemplo) ``num=20``
    * - fn
      - Nombre de campo para filtrar el objetivo de sugerencia. Se puede especificar varias veces (array). (Ejemplo) ``fn=content&fn=title``
    * - lang
@@ -124,7 +124,7 @@ Si la API de sugerencias falla, se devuelve el sobre de error común. Consulte :
    * - 401 Unauthorized
      - Cuando se requiere autenticación (el inicio de sesión obligatorio está habilitado y el llamante es anónimo, o la solicitud lleva un token de acceso no registrado o caducado).
    * - 405 Method Not Allowed
-     - Cuando se especifica un método HTTP no admitido. La cabecera ``Allow`` indica ``GET``.
+     - Cuando se especifica un método HTTP no admitido. El encabezado ``Allow`` indica ``GET``.
    * - 500 Internal Server Error
      - Cuando se produce un error interno del servidor.
    * - 503 Service Unavailable

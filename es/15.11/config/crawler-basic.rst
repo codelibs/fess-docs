@@ -290,7 +290,7 @@ Límite superior del número de páginas a rastrear:
 
     Máximo Número de Accesos: 1000
 
-Detenerse después de rastrear hasta 1000 páginas. Dejar el campo en blanco significa ilimitado (sin tope).
+El rastreo se detiene al llegar a 1000 páginas. Si deja el campo en blanco, no hay límite (sin tope).
 
 Número de Rastreos Paralelos (Número de Hilos)
 -----------------------------------------------
@@ -304,13 +304,13 @@ Especifique el número de URLs a rastrear simultáneamente.
    * - Entorno
      - Valor Recomendado
      - Descripción
-   * - Sitio Pequeño (hasta 10,000 páginas)
+   * - Sitio Pequeño (hasta 10.000 páginas)
      - 3-5
      - Reducir la carga en el servidor objetivo
-   * - Sitio Mediano (10,000-100,000 páginas)
+   * - Sitio Mediano (10.000-100.000 páginas)
      - 5-10
      - Configuración equilibrada
-   * - Sitio Grande (más de 100,000 páginas)
+   * - Sitio Grande (más de 100.000 páginas)
      - 10-20
      - Rastreo de alta velocidad requerido
    * - Servidor de Archivos
@@ -429,7 +429,7 @@ Agregue lo siguiente a "Parámetro de configuración" en la configuración del r
 
     client.maxContentLength=10485760
 
-Obtiene archivos de hasta 10MB. Por defecto no hay límite.
+Obtiene archivos de hasta 10 MB. Por defecto no hay límite.
 
 .. note::
    Si rastrea archivos grandes, también ajuste la configuración de memoria.
@@ -442,8 +442,8 @@ Puede configurar el límite superior del tamaño a indexar para cada tipo de arc
 
 **Valores predeterminados:**
 
-- Archivos HTML: 2.5MB
-- Otros archivos: 10MB
+- Archivos HTML: 2,5 MB
+- Otros archivos: 10 MB
 
 **Archivo de configuración:** ``app/WEB-INF/classes/crawler/contentlength.xml``
 
@@ -467,14 +467,14 @@ Puede configurar el límite superior del tamaño a indexar para cada tipo de arc
             </component>
     </components>
 
-**Ejemplo de personalización (agregar procesamiento de archivos PDF hasta 5MB):**
+**Ejemplo de personalización (agregar procesamiento de archivos PDF hasta 5 MB):**
 
 ::
 
-                    <postConstruct name="addMaxLength">
-                            <arg>"application/pdf"</arg>
-                            <arg>5242880</arg><!-- 5M -->
-                    </postConstruct>
+    <postConstruct name="addMaxLength">
+            <arg>"application/pdf"</arg>
+            <arg>5242880</arg><!-- 5M -->
+    </postConstruct>
 
 .. warning::
    Si aumenta el tamaño de archivo a manejar, también aumente la configuración de memoria del rastreador.
@@ -503,7 +503,7 @@ De forma predeterminada, |Fess| funciona dentro del límite:
 Aumentar el límite
 ------------------
 
-Para indexar textos más grandes, aumente juntos los cuatro ajustes siguientes. Los ejemplos fijan el límite en 100 MB (104857600).
+Para indexar textos más grandes, aumente a la vez los cuatro ajustes siguientes. Los ejemplos fijan el límite en 100 MB (104857600).
 
 1. **OpenSearch**: añada la siguiente línea a ``config/jvm.options`` de OpenSearch (o a la variable de entorno ``OPENSEARCH_JAVA_OPTS``, por ejemplo en el archivo compose del contenedor) y reinicie todos los nodos de OpenSearch. Es una propiedad del sistema de la JVM; si se escribe en ``opensearch.yml``, OpenSearch no arranca (``unknown setting``).
 
@@ -731,7 +731,7 @@ Para ignorar la metaetiqueta robots y el encabezado ``X-Robots-Tag``, establezca
 
     crawler.ignore.robots.tags=true
 
-Para ignorarlos solo en una configuración de rastreo, añada ``config.ignore.robots.tags=true`` a su «Parámetro de configuración». Ese valor tiene prioridad sobre la propiedad, de modo que con ``config.ignore.robots.tags=false`` esa configuración obedece las directivas aunque la propiedad sea ``true``.
+Para ignorarlos solo en una configuración de rastreo, añada ``config.ignore.robots.tags=true`` a su "Parámetro de configuración". Ese valor tiene prioridad sobre la propiedad, de modo que con ``config.ignore.robots.tags=false`` esa configuración obedece las directivas aunque la propiedad sea ``true``.
 
 Configuración de User-Agent
 ============================
@@ -746,7 +746,7 @@ Introduzca el valor directamente en ese campo:
 
 ::
 
-    User Agent: MyCompanyCrawler/1.0
+    User-Agent: MyCompanyCrawler/1.0
 
 .. note::
    En las configuraciones de rastreo Web, si se especifica ``client.userAgent`` en "Parámetro de configuración",

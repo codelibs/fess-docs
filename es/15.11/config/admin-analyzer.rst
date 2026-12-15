@@ -11,7 +11,7 @@ El Analyzer está compuesto por CharFilter, Tokenizer y TokenFilter.
 
 Básicamente, los elementos más pequeños que las unidades divididas por el Analyzer no generarán resultados en una búsqueda.
 Por ejemplo, consideremos la oración "Vivir en Tokio".
-Supongamos que esta oración fue dividida por el Analyzer en "Tokio", "en" y "Vivir".
+Supongamos que esta oración fue dividida por el Analyzer en "Vivir", "en" y "Tokio".
 En este caso, una búsqueda con la palabra "Tokio" producirá resultados.
 Sin embargo, una búsqueda con la palabra "Kio" no producirá resultados.
 

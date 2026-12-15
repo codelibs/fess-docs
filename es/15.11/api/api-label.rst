@@ -23,13 +23,13 @@ Obtiene la lista de etiquetas configuradas registradas en |Fess| a través del s
 La lista de etiquetas devuelta se filtra en función del usuario que realiza la solicitud y el contenido de la misma, de la siguiente manera:
 
 - **Filtrado por permisos**: Las etiquetas se filtran en función de los permisos de acceso configurados en cada etiqueta y los roles del usuario. Dado que v2 utiliza autenticación basada en sesión, los usuarios que han iniciado sesión solo pueden obtener las etiquetas accesibles con sus propios roles. Las etiquetas cuyos permisos de acceso no coincidan no se incluyen en la lista.
-- **Filtrado por configuración regional**: Las etiquetas pueden registrarse por configuración regional. Se devuelven las etiquetas registradas con una configuración regional que coincida con la cabecera de solicitud ``Accept-Language``, así como las etiquetas registradas sin una configuración regional específica.
+- **Filtrado por configuración regional**: Las etiquetas pueden registrarse por configuración regional. Se devuelven las etiquetas registradas con una configuración regional que coincida con el encabezado de solicitud ``Accept-Language``, así como las etiquetas registradas sin una configuración regional específica.
 - **Filtrado por host virtual**: Cuando se utilizan hosts virtuales, solo se devuelven las etiquetas asignadas al host virtual correspondiente.
 
 Parámetros de solicitud
 -----------------------
 
-No hay parámetros de consulta. El filtrado de las etiquetas devueltas se realiza en función de los permisos del usuario autenticado y la cabecera de solicitud ``Accept-Language``, tal como se describe anteriormente.
+No hay parámetros de consulta. El filtrado de las etiquetas devueltas se realiza en función de los permisos del usuario autenticado y el encabezado de solicitud ``Accept-Language``, tal como se describe anteriormente.
 
 Respuesta
 ---------
@@ -95,7 +95,7 @@ Consulte :doc:`api-overview` para detalles del modelo de errores. Los estados HT
    * - 401 Unauthorized
      - Cuando se requiere autenticación (el inicio de sesión obligatorio está habilitado y el llamante es anónimo, o la solicitud lleva un token de acceso no registrado o caducado). ``error.code`` es ``auth_required``.
    * - 405 Method Not Allowed
-     - Se especificó un método HTTP distinto de GET. El ``error.code`` es ``method_not_allowed`` y la respuesta incluye la cabecera ``Allow: GET``.
+     - Se especificó un método HTTP distinto de GET. El ``error.code`` es ``method_not_allowed`` y la respuesta incluye el encabezado ``Allow: GET``.
    * - 500 Internal Server Error
      - Se produjo un error interno del servidor. El ``error.code`` es ``internal_error``.
 

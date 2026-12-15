@@ -83,7 +83,7 @@ Respuesta de error
    * - 401 Unauthorized
      - Cuando se requiere autenticación (el inicio de sesión obligatorio está habilitado y el llamante es anónimo). ``error.code`` es ``auth_required``.
    * - 405 Method Not Allowed
-     - Cuando se especifica un método HTTP no admitido. La cabecera ``Allow`` indica ``GET``.
+     - Cuando se especifica un método HTTP no admitido. El encabezado ``Allow`` indica ``GET``.
    * - 500 Internal Server Error
      - Cuando se produce un error interno del servidor.
 
@@ -159,6 +159,6 @@ Respuesta de error
    * - 401 Unauthorized
      - Cuando se requiere autenticación (el inicio de sesión obligatorio está habilitado y el llamante es anónimo). ``error.code`` es ``auth_required``.
    * - 405 Method Not Allowed
-     - Cuando se especifica un método HTTP no admitido. La cabecera ``Allow`` indica ``GET``.
+     - Cuando se especifica un método HTTP no admitido. El encabezado ``Allow`` indica ``GET``.
    * - 500 Internal Server Error
      - Cuando se produce un error interno del servidor.

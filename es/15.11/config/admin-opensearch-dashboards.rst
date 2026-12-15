@@ -23,7 +23,7 @@ Al importar la definición de dashboard incluida (``fess_log.ndjson``), se regis
 -  Clasificación de palabras clave de búsqueda con 0 resultados (``search-term-rank-of-no-results``)
 -  Número promedio de resultados de búsqueda (``hit-counts``)
 
-Además de estos, también puede construir su propio panel de monitoreo personalizado creando nuevos gráficos usando la función Visualize y añadiéndolos al dashboard.
+Además de estos, también puede construir su propio dashboard de monitoreo creando nuevos gráficos usando la función Visualize y añadiéndolos al dashboard.
 
 Configuración de Visualización de Datos mediante OpenSearch Dashboards
 =======================================================================

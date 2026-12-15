@@ -182,7 +182,7 @@ Endpoint            ``/api/v2/documents/{docId}/favorite``
 ==================  ====================================================
 
 Registra el documento especificado como favorito.
-Al ser una solicitud que modifica el estado, se requiere la cabecera ``X-Fess-CSRF-Token`` (consulte :doc:`api-overview`).
+Al ser una solicitud que modifica el estado, se requiere el encabezado ``X-Fess-CSRF-Token`` (consulte :doc:`api-overview`).
 Además, el usuario que realiza la llamada debe estar autenticado; los llamantes anónimos reciben ``auth_required`` (401).
 
 El ``query_id`` se utiliza para confirmar que el documento de destino pertenece a un resultado de búsqueda reciente. Cuando ``query_id`` no coincide con ningún conjunto de resultados en caché en la sesión, el endpoint responde con ``invalid_request`` (400); cuando ``docId`` no está contenido en ese conjunto de resultados, responde con ``not_found`` (404).

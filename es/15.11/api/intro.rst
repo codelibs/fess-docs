@@ -23,7 +23,7 @@ Requisitos previos para el uso de la API
 Antes de utilizar las API de |Fess|, es necesario realizar las siguientes configuraciones:
 
 - |Fess| 15.11 o posterior debe estar instalado y en funcionamiento normal
-- Habilitar la configuración necesaria para cada API desde la consola de administración (consulte la documentación de cada API)
+- Habilitar la configuración necesaria para cada API desde la pantalla de administración (consulte la documentación de cada API)
 - El acceso a los endpoints de la API debe ser posible a través de la red
 
 Acceso en línea

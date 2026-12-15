@@ -88,7 +88,7 @@ En caso de error, se añade un objeto ``error`` al sobre.
    * - code
      - Código de error estable (``snake_case``). Se recomienda que los clientes realicen la localización basándose en este valor.
    * - message
-     - Mensaje de error legible por humanos. Los mensajes que tienen traducción, como el rechazo de parámetros de búsqueda o de entradas de la API de etiquetas, se devuelven en el idioma de la cabecera de solicitud ``Accept-Language`` (si la solicitud no tiene la cabecera ``Accept-Language``, en inglés); los demás (por ejemplo, ``internal error`` o ``invalid access token``) son el mismo texto en inglés en todos los idiomas. ``code`` y el código de estado HTTP no cambian con el idioma, por lo que el cliente debe decidir según ``code`` y no según el texto de ``message``. Si todos los mensajes deben mostrarse en el idioma del usuario, localice en el lado del cliente basándose en ``code``.
+     - Mensaje de error legible por humanos. Los mensajes que tienen traducción, como el rechazo de parámetros de búsqueda o de entradas de la API de etiquetas de usuario, se devuelven en el idioma del encabezado de solicitud ``Accept-Language`` (si la solicitud no tiene el encabezado ``Accept-Language``, en inglés); los demás (por ejemplo, ``internal error`` o ``invalid access token``) son el mismo texto en inglés en todos los idiomas. ``code`` y el código de estado HTTP no cambian con el idioma, por lo que el cliente debe decidir según ``code`` y no según el texto de ``message``. Si todos los mensajes deben mostrarse en el idioma del usuario, localice en el lado del cliente basándose en ``code``.
    * - details
      - Objeto opcional que contiene información estructurada adicional (puede omitirse). Solo algunos endpoints lo incluyen. Por ejemplo, :doc:`api-health` incorpora una instantánea del clúster del motor de búsqueda en ``error.details.engine``.
 
@@ -122,10 +122,10 @@ El código de estado HTTP predeterminado se determina según ``error.code``.
      - No se encontró el recurso.
    * - ``method_not_allowed``
      - 405
-     - El método HTTP no está permitido. Los métodos admitidos se enumeran en la cabecera ``Allow``.
+     - El método HTTP no está permitido. Los métodos admitidos se enumeran en el encabezado ``Allow``.
    * - ``not_acceptable``
      - 406
-     - La solicitud no es aceptable. Es un código reservado y actualmente ningún endpoint lo devuelve (no se rechaza una solicitud por el valor de la cabecera ``Accept``).
+     - La solicitud no es aceptable. Es un código reservado y actualmente ningún endpoint lo devuelve (no se rechaza una solicitud por el valor del encabezado ``Accept``).
    * - ``conflict``
      - 409
      - Se produjo un conflicto de recursos.
@@ -137,7 +137,7 @@ El código de estado HTTP predeterminado se determina según ``error.code``.
      - ``Content-Type`` no admitido (la mayoría de los endpoints requieren ``application/json``).
    * - ``rate_limited``
      - 429
-     - Se superó el límite de intentos propio de un endpoint, como el inicio de sesión, el cambio de contraseña o el chat. La cabecera ``Retry-After`` indica los segundos que se deben esperar.
+     - Se superó el límite de intentos propio de un endpoint, como el inicio de sesión, el cambio de contraseña o el chat. El encabezado ``Retry-After`` indica los segundos que se deben esperar.
    * - ``internal_error``
      - 500
      - Se produjo un error interno en el servidor.
@@ -149,15 +149,15 @@ Tabla: Lista de códigos de error
 
 .. note::
 
-   La respuesta ``method_not_allowed`` incluye una cabecera ``Allow`` que enumera
+   La respuesta ``method_not_allowed`` incluye un encabezado ``Allow`` que enumera
    los métodos HTTP admitidos.
 
 .. note::
 
    El límite de velocidad de solicitudes HTTP de todo el servidor (``rate.limit.enabled=true``, consulte
    :doc:`../config/rate-limiting`) se aplica antes que la API v2, por lo que su respuesta no usa el
-   formato de sobre anterior. Una solicitud que supera el límite recibe HTTP 429 con la cabecera
-   ``Retry-After`` (``rate.limit.retry.after.seconds``, por defecto ``60``) y este cuerpo:
+   formato de sobre anterior. Una solicitud que supera el límite recibe HTTP 429 con el encabezado
+   ``Retry-After`` (``rate.limit.retry.after.seconds``, predeterminado ``60``) y este cuerpo:
 
    ::
 
@@ -165,7 +165,7 @@ Tabla: Lista de códigos de error
 
    La dirección IP que supera el límite queda bloqueada durante ``rate.limit.block.duration.ms``, y las
    solicitudes durante ese tiempo (igual que las de las direcciones IP incluidas en ``rate.limit.blocked.ips``)
-   reciben HTTP 403 con el cuerpo siguiente. Esta respuesta no incluye la cabecera ``Retry-After``.
+   reciben HTTP 403 con el cuerpo siguiente. Esta respuesta no incluye el encabezado ``Retry-After``.
 
    ::
 
@@ -201,15 +201,15 @@ Credenciales
 
 La definición OpenAPI de la API v2 (``openapi-user.yaml``) enumera en la entrada ``security`` de cada operación las credenciales que acepta. Hay dos tipos:
 
-- ``sessionCookie``: la cookie de sesión ``JSESSIONID`` que establece la respuesta de ``POST /auth/login`` (o del inicio de sesión con passkey). Envíela con cada solicitud posterior al inicio de sesión. El inicio de sesión rota el ID de sesión, así que conserve la cookie de la respuesta del inicio de sesión. La cookie es ``HttpOnly``; se añade el atributo ``Secure`` cuando ``session.cookie.secure`` está habilitado, y ``SameSite`` es ``Lax`` por defecto (``tomcat.sameSiteCookies``). Su nombre no cambia cuando las sesiones se guardan en el motor de búsqueda (``FESS_SESSION_STORE``).
-- ``accessToken``: un token de acceso creado por un administrador, enviado como ``Authorization: Bearer <token>`` (también se acepta un simple ``Authorization: <token>``). Solo lo enumeran las operaciones de búsqueda: ``/search``, ``/documents/all``, ``/documents/export``, ``/documents/{docId}/similar``, ``/suggest-words``, ``/labels`` y ``/popular-words``. El token determina qué documentos devuelven y, mientras "Requiere inicio de sesión" esté habilitado, sustituye al inicio de sesión. No sustituye al inicio de sesión en los demás endpoints (favoritos, etiquetas, historial de búsqueda, cambio de contraseña, passkeys, chat, resumen con IA, clic, caché). Un token mal formado, no registrado o caducado recibe la respuesta ``401 auth_required``.
+- ``sessionCookie``: la cookie de sesión ``JSESSIONID`` que establece la respuesta de ``POST /auth/login`` (o del inicio de sesión con passkey). Envíela con cada solicitud posterior al inicio de sesión. El inicio de sesión rota el ID de sesión, así que conserve la cookie de la respuesta del inicio de sesión. La cookie es ``HttpOnly``; se añade el atributo ``Secure`` cuando ``session.cookie.secure`` está habilitado, y ``SameSite`` es ``Lax`` de forma predeterminada (``tomcat.sameSiteCookies``). Su nombre no cambia cuando las sesiones se guardan en el motor de búsqueda (``FESS_SESSION_STORE``).
+- ``accessToken``: un token de acceso creado por un administrador, enviado como ``Authorization: Bearer <token>`` (también se acepta un simple ``Authorization: <token>``). Solo lo enumeran las operaciones de búsqueda: ``/search``, ``/documents/all``, ``/documents/export``, ``/documents/{docId}/similar``, ``/suggest-words``, ``/labels`` y ``/popular-words``. El token determina qué documentos devuelven y, mientras "Requiere inicio de sesión" esté habilitado, sustituye al inicio de sesión. No sustituye al inicio de sesión en los demás endpoints (favoritos, etiquetas de usuario, historial de búsqueda, cambio de contraseña, passkeys, chat, resumen con IA, clic, caché). Un token mal formado, no registrado o caducado recibe la respuesta ``401 auth_required``.
 
-Una entrada vacía en ``security`` significa que la operación también funciona sin credencial, lo cual solo es cierto mientras "Requiere inicio de sesión" esté deshabilitado. La cabecera ``X-Fess-CSRF-Token`` no es una credencial, sino un requisito aparte (véase más abajo).
+Una entrada vacía en ``security`` significa que la operación también funciona sin credencial, lo cual solo es cierto mientras "Requiere inicio de sesión" esté deshabilitado. El encabezado ``X-Fess-CSRF-Token`` no es una credencial, sino un requisito aparte (véase más abajo).
 
 Token CSRF
 ----------
 
-Las solicitudes que modifican el estado (``POST`` / ``PUT`` / ``DELETE``) requieren la cabecera ``X-Fess-CSRF-Token``.
+Las solicitudes que modifican el estado (``POST`` / ``PUT`` / ``DELETE``) requieren el encabezado ``X-Fess-CSRF-Token``.
 El token CSRF se puede obtener de las siguientes formas:
 
 - Campo ``csrf_token`` en la respuesta de ``POST /auth/login``
