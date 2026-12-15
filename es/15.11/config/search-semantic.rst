@@ -556,7 +556,7 @@ Puede verificar la distribución de estados consultando directamente el motor de
     {"size": 0, "aggs": {"status": {"terms": {"field": "content_chunk_status", "missing": "pending"}}}}'
 
 Gracias a la opción ``missing``, los documentos que no tienen ``content_chunk_status`` (es decir,
-los que aún no se han procesado) se agrupan en un bucket con la clave ``pending``.
+los que aún no se han procesado) se agrupan en un cubo con la clave ``pending``.
 
 Evalúe el estado del trabajo de chunking según esta distribución de ``content_chunk_status``. Si
 ``pending`` disminuye y ``done`` (``chunked`` en el modo solo chunking) aumenta con cada

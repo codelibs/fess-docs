@@ -24,7 +24,7 @@ Considere ajustar el tamaño de memoria en los siguientes casos:
 
 - Se registran errores OutOfMemory en ``fess.log``
 - Es necesario procesar un gran número de accesos simultáneos
-- Las operaciones de la pantalla de administración son lentas o se produce timeout
+- Las operaciones de la pantalla de administración son lentas o se agota el tiempo de espera
 
 El tamaño de memoria predeterminado es suficiente para uso general, pero se requiere incremento en entornos de alta carga.
 
@@ -349,7 +349,7 @@ Si aparecen los siguientes síntomas, es posible que haya falta de memoria.
 **Aplicación Web Fess:**
 
 - Respuesta lenta
-- ``OutOfMemoryError`` registrado en logs
+- ``OutOfMemoryError`` en los registros
 - El proceso termina inesperadamente
 
 **Rastreador:**
@@ -416,7 +416,7 @@ Ocurre OutOfMemoryError
 
 1. Aumente ``FESS_HEAP_SIZE``.
 2. Limite el número de accesos simultáneos.
-3. Reduzca el nivel de log para disminuir el uso de memoria por salida de logs.
+3. Reduzca el nivel de registro para disminuir el uso de memoria por la salida de registros.
 
 **Rastreador:**
 
@@ -449,6 +449,6 @@ Información de Referencia
 
 - :doc:`setup-port-network` - Configuración de Puerto y Red
 - :doc:`crawler-advanced` - Configuración Avanzada del Rastreador
-- :doc:`admin-logging` - Configuración de Logs
+- :doc:`admin-logging` - Configuración de Registro
 - `OpenSearch Memory Settings <https://opensearch.org/docs/latest/install-and-configure/install-opensearch/index/#important-settings>`_
 - `Java GC Tuning <https://docs.oracle.com/en/java/javase/21/gctuning/>`_

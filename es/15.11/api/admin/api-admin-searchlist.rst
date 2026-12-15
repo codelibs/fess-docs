@@ -108,11 +108,11 @@ Parámetros
    * - ``lang``
      - String[]
      - No
-     - Idioma de búsqueda. Se puede especificar repetidamente (arreglo). Ej. ``en``.
+     - Idioma de búsqueda. Se puede especificar repetidamente (array). Ej. ``en``.
    * - ``ex_q``
      - String[]
      - No
-     - Expresiones de consulta adicionales. Se pueden especificar repetidamente (arreglo).
+     - Expresiones de consulta adicionales. Se pueden especificar repetidamente (array).
    * - ``fields.<name>``
      - String[]
      - No
@@ -178,7 +178,7 @@ Campos de Respuesta
    * - ``query_id``
      - ID de la consulta de búsqueda.
    * - ``docs``
-     - Arreglo de documentos resultantes de la búsqueda. Cada documento es un mapa de nombres de campo y valores, usando los nombres de campo del índice tal como son (``doc_id``, ``url``, ``title``, ``content_description``, etc.).
+     - Array de documentos resultantes de la búsqueda. Cada documento es un mapa de nombres de campo y valores, usando los nombres de campo del índice tal como son (``doc_id``, ``url``, ``title``, ``content_description``, etc.).
    * - ``exec_time``
      - Tiempo de ejecución de la búsqueda (segundos, cadena de texto).
    * - ``query_time``
@@ -202,7 +202,7 @@ Campos de Respuesta
    * - ``end_record_number``
      - Número de registro de fin de esta página.
    * - ``page_numbers``
-     - Arreglo de números de página para mostrar en el paginador (cadenas de texto).
+     - Array de números de página para mostrar en el paginador (cadenas de texto).
    * - ``partial``
      - Si los resultados son parciales (bool).
    * - ``search_query``

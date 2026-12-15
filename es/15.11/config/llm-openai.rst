@@ -526,7 +526,7 @@ En entornos Docker, especifique en ``FESS_JAVA_OPTS`` de la siguiente forma::
     -Dfess.config.http.proxy.port=8080
 
 .. note::
-   Esta configuración también afecta el acceso HTTP de todo |Fess|, incluido el crawler.
+   Esta configuración también afecta el acceso HTTP de todo |Fess|, incluido el rastreador.
    Las propiedades de sistema Java tradicionales (como ``-Dhttps.proxyHost``) no son consultadas por el cliente de OpenAI.
 
 Uso de Azure OpenAI

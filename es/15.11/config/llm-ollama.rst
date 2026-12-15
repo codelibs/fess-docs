@@ -581,7 +581,7 @@ El cliente de Ollama comparte la configuración de proxy HTTP común de |Fess|. 
 
 .. note::
    Como Ollama normalmente se ejecuta en local o dentro de la red interna, la configuración de proxy solo es necesaria en casos limitados (por ejemplo, cuando se usa un servidor Ollama remoto al que solo se puede llegar a través del proxy corporativo).
-   Esta configuración también afecta el acceso HTTP de todo |Fess|, incluido el crawler.
+   Esta configuración también afecta el acceso HTTP de todo |Fess|, incluido el rastreador.
 
 Guía de selección de modelos
 ============================

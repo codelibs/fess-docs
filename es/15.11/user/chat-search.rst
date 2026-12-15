@@ -78,7 +78,8 @@ Introducir una pregunta
 3. El asistente de IA comenzará a generar la respuesta
 
 .. note::
-   Si desea insertar un salto de línea, pulse Shift+Enter en lugar de Enter.
+   Si desea insertar un salto de línea, pulse Shift+Enter en lugar de Enter, como indica la sugerencia
+   situada bajo el cuadro de texto: «Enter para enviar, Shift+Enter para nueva línea».
 
 .. note::
    La generación de la respuesta puede tardar entre varios segundos y algo más de diez
@@ -150,7 +151,7 @@ Las preguntas específicas obtienen respuestas más adecuadas que las preguntas 
      - ¿Cómo cambio la configuración de memoria de Fess?
    * - Aparece un error
      - Al buscar aparece el error "no se encuentra el índice"
-   * - Sobre el crawling
+   * - Sobre el rastreo
      - ¿Cómo configuro las exclusiones al rastrear un sitio web?
 
 Incluir información de contexto
@@ -271,7 +272,7 @@ Sobre la privacidad
 - Al igual que en la búsqueda, se aplica el control de acceso basado en roles (permisos) y
   etiquetas, por lo que los documentos que no se pueden visualizar no forman parte de la
   respuesta
-- Según la configuración del sistema, es posible que se registren logs
+- Según la configuración del sistema, es posible que se guarden registros
 
 Información de referencia
 ============================

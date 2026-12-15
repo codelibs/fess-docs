@@ -126,7 +126,7 @@ Creación de Visualizaciones
 2. Haga clic en el botón «Create visualization».
 3. Seleccione el tipo de visualización (gráfico de líneas, gráfico circular, gráfico de barras, etc.).
 4. Seleccione el patrón de índice creado ``fess_log*``.
-5. Configure las métricas y buckets (unidades de agregación) necesarios.
+5. Configure las métricas y cubos (unidades de agregación) necesarios.
 6. Haga clic en el botón «Save» para guardar la visualización.
 
 Creación de Dashboards

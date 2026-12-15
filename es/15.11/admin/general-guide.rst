@@ -52,7 +52,7 @@ Mostrar miniatura
 
 Configure si desea habilitar la visualización de miniaturas.
 
-Propiedades del sistema
+Propiedad del sistema
 :::::::::::::::::::::::
 
 Configura las propiedades del sistema de |Fess|.
@@ -80,7 +80,7 @@ Si especifica por rol o grupo, añada "role:" o "group:" como en "role:admin=lab
 Valor de ordenación por defecto
 ::::::::::::::::::::::::::::::::
 
-Describa el valor de ordenamiento que se agregará a las condiciones de búsqueda de forma predeterminada.
+Describa el valor de ordenación que se agregará a las condiciones de búsqueda de forma predeterminada.
 Si especifica por rol o grupo, añada "role:" o "group:" como en "role:admin=content_length.desc".
 
 Host virtual
@@ -166,8 +166,8 @@ Configuración de rastreadores simultáneos
 
 Especifique el número de configuraciones de rastreo que se ejecutarán simultáneamente.
 
-Agente de usuario
-:::::::::::::::::
+Agente de usuario (User Agent)
+::::::::::::::::::::::::::::::
 
 Especifica el nombre del agente de usuario utilizado por el rastreador.
 
@@ -301,13 +301,13 @@ Especifique el nombre del atributo memberOf disponible en el servidor LDAP.
 Para Active Directory, es memberOf.
 Para otros servidores LDAP, puede ser isMemberOf.
 
-Autenticación de seguridad
-::::::::::::::::::::::::::
+Autenticación de seguridad (Security Authentication)
+::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Especifica el método de autenticación de seguridad LDAP (ej.: simple).
 
-Fábrica de contexto inicial
-::::::::::::::::::::::::::::
+Fábrica de contexto inicial (Initial Context Factory)
+:::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Especifica la clase de fábrica de contexto inicial LDAP (ej.: com.sun.jndi.ldap.LdapCtxFactory).
 
@@ -341,10 +341,10 @@ URL de redirección
 
 Especifica la URL de redirección para OpenID Connect.
 
-Alcance
-:::::::
+Ámbito (Scope)
+::::::::::::::
 
-Especifica el alcance para OpenID Connect.
+Especifica el ámbito (scope) para OpenID Connect.
 
 URL base
 ::::::::
@@ -366,18 +366,18 @@ SAML
 
 |image6|
 
-ID de entidad del IdP
-:::::::::::::::::::::
+ID de entidad del IdP (IdP Entity ID)
+:::::::::::::::::::::::::::::::::::::
 
 Especifica el ID de entidad del IdP (Identity Provider).
 
-URL SSO del IdP
-:::::::::::::::
+URL SSO del IdP (IdP SSO URL)
+:::::::::::::::::::::::::::::
 
 Especifica la URL del servicio de inicio de sesión único del IdP.
 
-URL SLO del IdP
-:::::::::::::::
+URL SLO del IdP (IdP SLO URL)
+:::::::::::::::::::::::::::::
 
 Especifica la URL del servicio de cierre de sesión único del IdP.
 
@@ -392,20 +392,20 @@ URL base del SP
 
 Especifica la URL base del proveedor de servicios SAML.
 
-ID de entidad del SP
-::::::::::::::::::::
+ID de entidad del SP (SP Entity ID)
+:::::::::::::::::::::::::::::::::::
 
 Especifica el ID de entidad del SP (Service Provider).
 Se configura automáticamente cuando se establece la ``URL base del SP``.
 
-URL ACS del SP
-::::::::::::::
+URL ACS del SP (SP ACS URL)
+:::::::::::::::::::::::::::
 
 Especifica la URL del Assertion Consumer Service (ACS) que recibe las aserciones SAML.
 Se configura automáticamente cuando se establece la ``URL base del SP``.
 
-URL SLO del SP
-::::::::::::::
+URL SLO del SP (SP SLO URL)
+:::::::::::::::::::::::::::
 
 Especifica la URL del servicio de cierre de sesión único del SP.
 Se configura automáticamente cuando se establece la ``URL base del SP``.
@@ -485,8 +485,8 @@ Permitir autenticación Basic no segura
 Especifique si desea permitir la autenticación básica a través de conexiones no seguras (HTTP).
 Esto está deshabilitado de forma predeterminada para evitar que las credenciales se envíen en texto claro (la autenticación básica sigue estando disponible en las conexiones HTTPS).
 
-Solicitud NTLM
-:::::::::::::::
+Solicitud NTLM (Prompt NTLM)
+::::::::::::::::::::::::::::
 
 Especifique si desea habilitar la solicitud NTLM.
 
@@ -523,8 +523,8 @@ Inquilino (ID o dominio)
 
 Especifica el ID de inquilino o dominio para Microsoft Entra ID.
 
-Autoridad
-:::::::::
+Autoridad (Authority)
+:::::::::::::::::::::
 
 Especifica la URL de autoridad para Microsoft Entra ID.
 
@@ -549,8 +549,8 @@ Modo de respuesta
 Especifica cómo se devuelve la respuesta de autorización: ``query`` o ``form_post``. El valor predeterminado es ``query``.
 Para conocer las condiciones en las que funciona ``form_post``, consulte :doc:`../config/sso-entraid`.
 
-TTL de estado
-:::::::::::::
+TTL de estado (State TTL)
+:::::::::::::::::::::::::
 
 Especifica el tiempo de vida (TTL) del estado de autenticación.
 
@@ -597,8 +597,8 @@ Página superior de búsqueda
 
 Describa el mensaje que se mostrará en la pantalla principal de búsqueda.
 
-Página de búsqueda avanzada
-::::::::::::::::::::::::::::
+Página de búsqueda avanzada (Advanced Search Page)
+::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Describa el mensaje que se mostrará en la pantalla de búsqueda avanzada.
 
@@ -616,24 +616,24 @@ Haga clic en el botón Enviar correo de prueba situado junto al campo para envia
 
 El ``Status`` del correo de notificación indica si el procesamiento del rastreo o el registro en el índice falló con una excepción. El hecho de que no se pudiera obtener una URL concreta no se refleja en ``Status`` (aunque fallen todas las URL, es ``ok``) y se registra en las URL de fallo. Verifique los fallos de obtención en [Información del sistema > URL de fallo] de la pantalla de administración.
 
-Slack Webhook URLs
-::::::::::::::::::
+URL de webhook de Slack (Slack Webhook URLs)
+::::::::::::::::::::::::::::::::::::::::::::
 
 Especifica la URL del webhook para las notificaciones de Slack.
 
-Google Chat Webhook URLs
-::::::::::::::::::::::::
+URL de webhook de Google Chat (Google Chat Webhook URLs)
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Especifica la URL del webhook para las notificaciones de Google Chat.
 
-Notificación de registro
-::::::::::::::::::::::::
+Notificación de registro (Log Notification)
+:::::::::::::::::::::::::::::::::::::::::::
 
 Especifica si se habilita la función de notificación de registro que captura automáticamente eventos de registro de nivel ERROR y WARN y envía notificaciones.
 Para más detalles, consulte :doc:`Configuración de notificaciones de registro <../config/admin-log-notification>`.
 
-Nivel de notificación de registro
-:::::::::::::::::::::::::::::::::
+Nivel de notificación de registro (Log Notification Level)
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Especifica el nivel de registro para las notificaciones de registro.
 Los eventos de registro en el nivel seleccionado y superiores serán notificados.

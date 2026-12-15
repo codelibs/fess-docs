@@ -177,9 +177,9 @@ Campos de Respuesta (Nivel Superior)
    * - ``memory.non_heap.percent``
      - Porcentaje de uso de la memoria no-heap (%). En la implementación actual este valor no se establece y siempre devuelve ``0``.
    * - ``pools``
-     - Arreglo de grupos de buffers. Cada elemento incluye ``key`` (nombre del grupo), ``count`` (número de buffers), ``used`` (memoria utilizada, bytes) y ``capacity`` (capacidad total, bytes).
+     - Array de grupos de buffers. Cada elemento incluye ``key`` (nombre del grupo), ``count`` (número de buffers), ``used`` (memoria utilizada, bytes) y ``capacity`` (capacidad total, bytes).
    * - ``gc``
-     - Arreglo de recolectores de basura. Cada elemento incluye ``key`` (nombre del recolector), ``count`` (número de recolecciones) y ``time`` (tiempo acumulado de recolección, milisegundos).
+     - Array de recolectores de basura. Cada elemento incluye ``key`` (nombre del recolector), ``count`` (número de recolecciones) y ``time`` (tiempo acumulado de recolección, milisegundos).
    * - ``threads.count``
      - Número actual de hilos.
    * - ``threads.peak``
@@ -213,7 +213,7 @@ Campos de Respuesta (Nivel Superior)
    * - ``cpu.percent``
      - Porcentaje de uso de CPU a nivel del sistema (%).
    * - ``load_averages``
-     - Arreglo de promedios de carga (1, 5 y 15 minutos). Los valores que no se pueden obtener pueden ser ``-1``.
+     - Array de promedios de carga (1, 5 y 15 minutos). Los valores que no se pueden obtener pueden ser ``-1``.
 
 ``process``: Estadísticas del Proceso
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -284,7 +284,7 @@ Información de salud del clúster del motor de búsqueda (OpenSearch).
 ``fs``: Estadísticas del Sistema de Archivos
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Arreglo de estadísticas para cada raíz (las raíces obtenidas de ``File.listRoots()``).
+Array de estadísticas para cada raíz (las raíces obtenidas de ``File.listRoots()``).
 
 .. list-table::
    :header-rows: 1

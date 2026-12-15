@@ -628,7 +628,7 @@ No se Pueden Rastrear Archivos
 1. Verificar que se haya otorgado el ámbito ``files:read``
 2. Verificar que realmente se hayan publicado archivos en el canal
 3. Verificar los permisos de acceso a los archivos
-4. Un archivo que supere ``max_filesize`` no se descarga (verifique el log en busca de
+4. Un archivo que supere ``max_filesize`` no se descarga (verifique el registro en busca de
    una advertencia)
 
 Límite de Tasa de API

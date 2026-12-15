@@ -47,7 +47,7 @@ Este endpoint no acepta parámetros de consulta.
 Respuesta
 ---------
 
-La respuesta incluye ``version``, que indica la versión del producto, ``status``, que indica el resultado del procesamiento, y los siguientes cuatro grupos de propiedades. Cada grupo de propiedades es un arreglo de objetos que tienen ``label`` y ``value``.
+La respuesta incluye ``version``, que indica la versión del producto, ``status``, que indica el resultado del procesamiento, y los siguientes cuatro grupos de propiedades. Cada grupo de propiedades es un array de objetos que tienen ``label`` y ``value``.
 
 .. code-block:: json
 
@@ -91,13 +91,13 @@ Campos de Respuesta
    * - ``status``
      - Código que indica el resultado del procesamiento. ``0`` significa finalización exitosa.
    * - ``env_props``
-     - Lista de variables de entorno (arreglo de ``label`` / ``value``). Se devuelven los valores obtenidos mediante ``System.getenv()``; los elementos sensibles se enmascaran (consulte la nota siguiente).
+     - Lista de variables de entorno (array de ``label`` / ``value``). Se devuelven los valores obtenidos mediante ``System.getenv()``; los elementos sensibles se enmascaran (consulte la nota siguiente).
    * - ``system_props``
-     - Lista de propiedades del sistema de Java (arreglo de ``label`` / ``value``). Se devuelven los valores obtenidos mediante ``System.getProperties()``; los elementos sensibles se enmascaran (consulte la nota siguiente).
+     - Lista de propiedades del sistema de Java (array de ``label`` / ``value``). Se devuelven los valores obtenidos mediante ``System.getProperties()``; los elementos sensibles se enmascaran (consulte la nota siguiente).
    * - ``fess_props``
-     - Lista de propiedades de configuración de |Fess| (arreglo de ``label`` / ``value``). Incluye los valores de configuración de ``fess_config.properties`` y las propiedades del sistema establecidas desde la pantalla de administración. Los elementos sensibles son enmascarados (véase la nota a continuación).
+     - Lista de propiedades de configuración de |Fess| (array de ``label`` / ``value``). Incluye los valores de configuración de ``fess_config.properties`` y las propiedades del sistema establecidas desde la pantalla de administración. Los elementos sensibles son enmascarados (véase la nota a continuación).
    * - ``bug_report_props``
-     - Lista de información recopilada para informes de errores (arreglo de ``label`` / ``value``). Incluye las principales propiedades del sistema relacionadas con el SO y el entorno de ejecución de Java (``os.name``, ``os.version``, ``java.vm.version``, etc.) y los valores de propiedades del sistema de |Fess|.
+     - Lista de información recopilada para informes de errores (array de ``label`` / ``value``). Incluye las principales propiedades del sistema relacionadas con el SO y el entorno de ejecución de Java (``os.name``, ``os.version``, ``java.vm.version``, etc.) y los valores de propiedades del sistema de |Fess|.
 
 .. note::
 

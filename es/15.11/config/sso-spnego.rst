@@ -224,7 +224,7 @@ Las siguientes configuraciones pueden agregarse según sea necesario.
      - Reinos Kerberos aceptados además del reino del servidor (separados por comas)
      - (Ninguno)
    * - ``spnego.logger.level``
-     - Nivel de log interno de la biblioteca SPNEGO (``1`` =FINEST, ``2`` =FINER, ``3`` =FINE, ``4`` =CONFIG, ``6`` =WARNING, ``7`` =SEVERE; cualquier otro valor, incluidos ``0`` y ``5``, se trata como INFO)
+     - Nivel de registro interno de la biblioteca SPNEGO (``1`` =FINEST, ``2`` =FINER, ``3`` =FINE, ``4`` =CONFIG, ``6`` =WARNING, ``7`` =SEVERE; cualquier otro valor, incluidos ``0`` y ``5``, se trata como INFO)
      - (Automático)
 
 .. warning::
@@ -273,8 +273,8 @@ Las siguientes configuraciones pueden agregarse según sea necesario.
    Si no se cumple esta condición, se producirá un error durante la inicialización de SPNEGO.
 
 .. note::
-   ``spnego.logger.level`` controla el nivel de log del logger interno de la biblioteca SPNEGO (el logger llamado ``Spnego`` de ``java.util.logging``).
-   Si no se especifica, el nivel se determina automáticamente en función del nivel de log de |Fess|.
+   ``spnego.logger.level`` controla el nivel de registro del logger interno de la biblioteca SPNEGO (el logger llamado ``Spnego`` de ``java.util.logging``).
+   Si no se especifica, el nivel se determina automáticamente en función del nivel de registro de |Fess|.
 
 .. note::
    Una clave ``spnego.*`` que no está en ``system.properties`` también se lee de la opción ``-Dfess.system.<key>`` y de
@@ -488,7 +488,7 @@ El inicio de sesión devuelve HTTP 400
 
 Para un usuario que pertenece a muchos grupos, el ticket Kerberos (PAC) crece y la cabecera
 ``Authorization`` puede superar el límite predeterminado de Tomcat de 8 KB, que se responde con 400.
-La petición nunca llega a |Fess|, por lo que no se registra nada en el log.
+La petición nunca llega a |Fess|, por lo que no se escribe nada en el registro.
 Aumente el límite en ``tomcat_config.properties``.
 
 ::
@@ -509,24 +509,24 @@ Solo se comparan los ajustes: si sustituye un keytab, o edita únicamente el con
 Configuración de depuración
 -----------------------------
 
-Para investigar problemas, puede mostrar logs detallados relacionados con SPNEGO.
+Para investigar problemas, puede mostrar registros detallados relacionados con SPNEGO.
 
-Para obtener el log detallado interno de la biblioteca SPNEGO, agregue lo siguiente a ``app/WEB-INF/conf/system.properties``.
-``spnego.logger.level=1`` produce el log más detallado (FINEST).
+Para obtener el registro detallado interno de la biblioteca SPNEGO, agregue lo siguiente a ``app/WEB-INF/conf/system.properties``.
+``spnego.logger.level=1`` produce el registro más detallado (FINEST).
 
 ::
 
     spnego.logger.level=1
 
-Para obtener el log detallado del procesamiento de integración SPNEGO del lado de |Fess| (paquete ``org.codelibs.fess.sso.spnego``), agregue el siguiente logger a ``app/WEB-INF/classes/log4j2.xml``:
+Para obtener el registro detallado del procesamiento de integración SPNEGO del lado de |Fess| (paquete ``org.codelibs.fess.sso.spnego``), agregue el siguiente logger a ``app/WEB-INF/classes/log4j2.xml``:
 
 ::
 
     <Logger name="org.codelibs.fess.sso.spnego" level="DEBUG"/>
 
 .. note::
-   Los logs de la propia biblioteca SPNEGO se emiten mediante ``java.util.logging`` y se controlan con ``spnego.logger.level``, no a través de ``log4j2.xml``.
-   Los logs del procesamiento de integración del lado de |Fess| se controlan con el logger de ``log4j2.xml``.
+   Los registros de la propia biblioteca SPNEGO se emiten mediante ``java.util.logging`` y se controlan con ``spnego.logger.level``, no a través de ``log4j2.xml``.
+   Los registros del procesamiento de integración del lado de |Fess| se controlan con el logger de ``log4j2.xml``.
 
 Referencia
 ==========

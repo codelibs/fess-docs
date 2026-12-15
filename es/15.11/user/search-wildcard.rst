@@ -21,19 +21,18 @@ Para utilizar un comodín de varios caracteres, use \* de la siguiente manera:
 
     test*
 
-En el caso anterior, esto coincide con cualquier cadena de cero o más caracteres en la posición de \*, como test, tests o tester. Además,
+En el caso anterior, esto coincide con cualquier cadena de cero o más caracteres en la posición de \*, como test, tests o tester. También puede utilizarlo en medio del término de búsqueda, como se muestra a continuación:
 
 ::
 
     te*t
 
-también se puede utilizar en medio del término de búsqueda. Además,
+Asimismo, puede utilizar un comodín al principio del término de búsqueda, como se muestra a continuación:
 
 ::
 
     *test
 
-también se puede utilizar un comodín al principio del término de búsqueda.
 
 También puede realizar una búsqueda con comodines especificando un campo. En el siguiente ejemplo, se buscan documentos que contengan, en el campo title, una palabra que empiece por te y termine en t.
 

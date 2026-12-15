@@ -125,7 +125,7 @@ El primero permite usar la búsqueda con comodines, por lo que también se puede
 
 Al especificar campos cuyo valor contiene "/", como mimetype, filetype o site, enciérrelo entre comillas, como en ``mimetype:"text/html"``, o bien escápelo, como en ``mimetype:text\/html``.
 
-Para conocer la sintaxis de búsqueda relacionada, consulte también :doc:`Búsqueda con comodines <search-wildcard>`, :doc:`Búsqueda por rango de valores <search-range>`, :doc:`Búsqueda con ordenamiento <search-sort>` y :doc:`Caracteres especiales <special-char>`.
+Para conocer la sintaxis de búsqueda relacionada, consulte también :doc:`Búsqueda con comodines <search-wildcard>`, :doc:`Búsqueda por rango de valores <search-range>`, :doc:`Búsqueda con ordenación <search-sort>` y :doc:`Caracteres especiales <special-char>`.
 
 
 Véase también

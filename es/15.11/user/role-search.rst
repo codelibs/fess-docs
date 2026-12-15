@@ -36,7 +36,7 @@ Al hacer clic en «Cambiar contraseña» dentro del menú, se muestra la pantall
 
 |image1|
 
-Introduzca la contraseña actual, la nueva contraseña y la confirmación de la nueva contraseña (reintroducida), y haga clic en el botón «Actualizar» para actualizar la contraseña.
+Introduzca «Contraseña actual», «Nueva contraseña» y «Confirmar nueva contraseña» (reintroduzca la nueva contraseña), y haga clic en el botón «Actualizar» para actualizar la contraseña.
 Al cambiar la contraseña se cierra la sesión, así que vuelva a iniciar sesión con la nueva contraseña.
 Esta pantalla es la página ``/profile`` del tema de la pantalla de búsqueda, y la contraseña se cambia con ``POST /api/v2/auth/password`` (consulte :doc:`../api/api-auth`).
 
@@ -47,7 +47,7 @@ Esta pantalla es la página ``/profile`` del tema de la pantalla de búsqueda, y
 Cerrar sesión
 --------------
 
-Estando conectado, puede cerrar sesión haciendo clic en el nombre de usuario que aparece en la parte superior de la pantalla de búsqueda y seleccionando «Cerrar sesión» en el menú.
+Con la sesión iniciada, puede cerrar sesión haciendo clic en el nombre de usuario que aparece en la parte superior de la pantalla de búsqueda y seleccionando «Cerrar sesión» en el menú.
 Si el usuario tiene privilegios de administrador, también puede ir a la pantalla de administración seleccionando «Administración» en el mismo menú.
 
 

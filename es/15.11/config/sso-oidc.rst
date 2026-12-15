@@ -373,9 +373,9 @@ No se puede recuperar información del usuario
 Configuración de depuración
 -----------------------------
 
-Para investigar problemas, puede mostrar logs detallados relacionados con OpenID Connect ajustando el nivel de log de |Fess|.
+Para investigar problemas, puede mostrar registros detallados relacionados con OpenID Connect ajustando el nivel de registro de |Fess|.
 
-En ``app/WEB-INF/classes/log4j2.xml``, puede agregar el siguiente logger para cambiar el nivel de log:
+En ``app/WEB-INF/classes/log4j2.xml``, puede agregar el siguiente logger para cambiar el nivel de registro:
 
 ::
 
@@ -383,7 +383,7 @@ En ``app/WEB-INF/classes/log4j2.xml``, puede agregar el siguiente logger para ca
 
 .. warning::
    Con este logger en DEBUG, los claims del ID Token (como ``email`` y ``groups``) se escriben en el
-   archivo de log. Restaure el nivel de log cuando termine la investigación y trate la salida del log
+   archivo de registro. Restaure el nivel de registro cuando termine la investigación y trate la salida del registro
    en consecuencia.
 
 Referencia

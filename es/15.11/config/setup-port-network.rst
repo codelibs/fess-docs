@@ -429,14 +429,14 @@ No se Puede Acceder Después de Cambiar el Puerto
 
 1. Verifique que haya reiniciado |Fess|.
 2. Verifique que el puerto correspondiente esté abierto en el firewall.
-3. Verifique errores en el archivo de log (``fess.log``).
+3. Verifique errores en el archivo de registro (``fess.log``).
 
 No se Puede Rastrear a Través del Proxy
 ----------------------------------------
 
 1. Verifique que el nombre de host y puerto del servidor proxy sean correctos.
 2. Si el servidor proxy requiere autenticación, configure el nombre de usuario y contraseña.
-3. Verifique que los intentos de conexión se registren en los logs del servidor proxy.
+3. Verifique que los intentos de conexión se anoten en los registros del servidor proxy.
 4. Verifique que la configuración de ``nonProxyHosts`` sea apropiada.
 
 No se Puede Conectar a OpenSearch
@@ -445,7 +445,7 @@ No se Puede Conectar a OpenSearch
 1. Verifique que OpenSearch esté en ejecución.
 2. Verifique que la configuración de ``search_engine.http.url`` sea correcta.
 3. Verifique la conexión de red: ``curl http://localhost:9200``
-4. Verifique errores en los logs de OpenSearch.
+4. Verifique errores en los registros de OpenSearch.
 
 No Funciona Correctamente al Acceder Vía Proxy Inverso
 -------------------------------------------------------
@@ -453,7 +453,7 @@ No Funciona Correctamente al Acceder Vía Proxy Inverso
 1. Verifique que el encabezado ``X-Forwarded-Host`` esté configurado correctamente.
 2. Verifique que el encabezado ``X-Forwarded-Proto`` esté configurado correctamente. Este encabezado por sí solo no cambia el esquema de las URL absolutas que construye |Fess|; también se necesitan ``tomcat.secure``, ``tomcat.scheme`` y ``tomcat.proxyPort`` (consulte la nota de la sección de terminación SSL/TLS anterior).
 3. Verifique que la ruta de contexto esté configurada correctamente.
-4. Verifique errores en los logs del proxy inverso.
+4. Verifique errores en los registros del proxy inverso.
 
 Información de Referencia
 ==========================

@@ -11,7 +11,7 @@ Esta funcionalidad protege el sistema de solicitudes excesivas y permite una dis
 El límite de tasa se aplica en los siguientes escenarios:
 
 - Todas las solicitudes HTTP, incluyendo la API de búsqueda y la API del modo de búsqueda IA (``RateLimitFilter``)
-- Solicitudes del crawler (controladas por la configuración de crawl)
+- Solicitudes del rastreador (controladas por la configuración de rastreo)
 
 Limitación de tasa de solicitudes HTTP
 =======================================
@@ -57,18 +57,18 @@ Para la configuración específica del límite de tasa del modo de búsqueda IA,
    El límite de tasa del modo de búsqueda IA se aplica por separado del límite de tasa del proveedor LLM.
    Considere ambos límites al configurar.
 
-Límite de tasa del crawler
-==========================
+Límite de tasa del rastreador
+=============================
 
-Puede configurar el intervalo entre solicitudes para evitar que el crawler sobrecargue los sitios objetivo.
+Puede configurar el intervalo entre solicitudes para evitar que el rastreador sobrecargue los sitios objetivo.
 
-Configuración de crawl web
---------------------------
+Configuración de rastreo web
+----------------------------
 
 Configure lo siguiente en "Rastreador" -> "Web" en la pantalla de administración:
 
 - **Intervalo de solicitudes**: Tiempo de espera entre solicitudes (milisegundos)
-- **Número de hilos**: Número de hilos de crawl paralelos
+- **Número de hilos**: Número de hilos de rastreo paralelos
 
 Configuración recomendada:
 
@@ -280,16 +280,16 @@ Monitoreo y alertas
 
 Configuración para monitorear el estado del límite de tasa:
 
-Salida de logs
---------------
+Salida de registros
+-------------------
 
-Cuando se aplica el límite de tasa, se registra en el log:
+Cuando se aplica el límite de tasa, se anota en el registro:
 
 ::
 
     <Logger name="org.codelibs.fess.helper.RateLimitHelper" level="INFO"/>
 
-El mensaje se registra a nivel INFO, por lo que no se escribe con el nivel de log predeterminado (``warn``). Añada el ``Logger`` anterior a ``log4j2.xml`` (para su ubicación, consulte :doc:`admin-logging`) o establezca ``FESS_LOG_LEVEL`` en ``info``.
+El mensaje se registra a nivel INFO, por lo que no se escribe con el nivel de registro predeterminado (``warn``). Añada el ``Logger`` anterior a ``log4j2.xml`` (para su ubicación, consulte :doc:`admin-logging`) o establezca ``FESS_LOG_LEVEL`` en ``info``.
 
 Solución de problemas
 =====================
@@ -328,5 +328,5 @@ Información de referencia
 =========================
 
 - :doc:`rag-chat` - Configuración de la funcionalidad de modo de búsqueda IA
-- :doc:`../admin/webconfig-guide` - Guía de configuración de crawl web
+- :doc:`../admin/webconfig-guide` - Guía de configuración de rastreo web
 - :doc:`../api/api-overview` - Descripción general de API

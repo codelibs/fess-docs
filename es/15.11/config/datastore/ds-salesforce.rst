@@ -533,7 +533,7 @@ No se obtienen objetos
 1. Confirmar que el usuario tiene permisos de lectura en los objetos
 2. Para objetos personalizados, verificar que el nombre del objeto sea correcto (API Name)
 3. Verificar que el mapeo de campos sea correcto
-4. Revisar los mensajes de error en el log
+4. Revisar los mensajes de error en el registro
 
 Nombre de objeto personalizado
 ------------------------------

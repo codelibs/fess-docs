@@ -375,7 +375,7 @@ Mapeo según la generación del modelo
 - **Gemini 2.x** (por ejemplo, ``gemini-2.5-flash``): el valor entero configurado se envía tal cual como ``thinkingConfig.thinkingBudget``. Si se especifica ``0``, el pensamiento se desactiva por completo.
 - **Gemini 3.x** (por ejemplo, ``gemini-3.1-flash-lite-preview``): el valor entero se agrupa en los valores enumerados de ``thinkingConfig.thinkingLevel`` (``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``) antes de enviarse.
 
-El mapeo de buckets para Gemini 3.x es el siguiente:
+El mapeo de intervalos para Gemini 3.x es el siguiente:
 
 .. list-table::
    :header-rows: 1
@@ -395,7 +395,7 @@ El mapeo de buckets para Gemini 3.x es el siguiente:
      -
 
 .. note::
-   Gemini 3.x siempre consume una cantidad fija de tokens de pensamiento en cualquier bucket (incluso con ``thinkingLevel=MINIMAL`` puede consumir varios cientos de tokens).
+   Gemini 3.x siempre consume una cantidad fija de tokens de pensamiento en cualquier intervalo (incluso con ``thinkingLevel=MINIMAL`` puede consumir varios cientos de tokens).
    Por este motivo, |Fess| añade automáticamente un margen adicional (1024 tokens) al ``maxOutputTokens`` predeterminado cuando se utiliza un modelo Gemini 3.x, evitando el truncado de la respuesta por ``finishReason=MAX_TOKENS``.
    En Gemini 2.x, ``thinkingBudget=0`` desactiva el pensamiento en sí, por lo que no se añade margen adicional.
 
@@ -480,7 +480,7 @@ En entornos Docker, especifique en ``FESS_JAVA_OPTS`` de la siguiente forma::
     -Dfess.config.http.proxy.port=8080
 
 .. note::
-   Esta configuración también afecta el acceso HTTP de todo |Fess|, incluido el crawler.
+   Esta configuración también afecta el acceso HTTP de todo |Fess|, incluido el rastreador.
    Las propiedades de sistema Java tradicionales (como ``-Dhttps.proxyHost``) no son consultadas por el cliente de Gemini.
 
 Uso a través de Vertex AI

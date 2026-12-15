@@ -133,11 +133,11 @@ De forma predeterminada, para palabras clave de 4 o más caracteres, se ejecuta 
 
 Puede especificar la distancia de edición agregando un número después de ``~``.
 
-Ordenamiento de resultados de búsqueda
+Ordenación de resultados de búsqueda
 =======================================
 
 Por defecto, los resultados de búsqueda se ordenan por relevancia.
-Puede especificar los siguientes criterios de ordenamiento en la configuración de la pantalla de administración o mediante parámetros de API.
+Puede especificar los siguientes criterios de ordenación en la configuración de la pantalla de administración o mediante parámetros de API.
 
 - Por relevancia (``score``, predeterminado)
 - Por fecha de actualización (``last_modified``)
@@ -147,7 +147,7 @@ Puede especificar los siguientes criterios de ordenamiento en la configuración 
 - Por número de clics (``click_count``)
 - Por número de favoritos (``favorite_count``)
 
-Los campos de ordenamiento adicionales se pueden añadir mediante ``query.additional.sort.fields`` en ``fess_config.properties``.
+Los campos de ordenación adicionales se pueden añadir mediante ``query.additional.sort.fields`` en ``fess_config.properties``.
 
 Búsqueda por facetas
 ====================

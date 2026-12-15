@@ -230,7 +230,7 @@ Parámetros comunes disponibles para todos los conectores de almacén de datos:
      - Tipo de motor de scripts usado para el mapeo de campos del índice. JavaScript es el motor
        de scripts integrado en |Fess|, y la pantalla de creación de una nueva configuración de
        almacén de datos viene rellenada con ``script_type=javascript``. ``groovy`` sigue estando
-       disponible a través del complemento ``fess-script-groovy``. Una configuración que no tiene
+       disponible a través del plugin ``fess-script-groovy``. Una configuración que no tiene
        registrado un ``script_type`` se trata como Groovy, por lo que una configuración creada
        antes de 15.9 sigue funcionando sin cambios. Consulte :doc:`../scripting-overview` para
        más detalles.
@@ -243,7 +243,7 @@ El Conector No Aparece
 
 1. Verifique que el plugin esté instalado correctamente
 2. Reinicie |Fess|
-3. Revise los logs en busca de errores
+3. Revise los registros en busca de errores
 
 Errores de Autenticación
 ------------------------
@@ -259,12 +259,12 @@ No Se Pueden Obtener Datos
 1. Verifique que el formato de los parámetros sea correcto
 2. Verifique los permisos de acceso a las carpetas/archivos de destino
 3. Revise la configuración de filtros
-4. Revise los logs para mensajes de error detallados
+4. Revise los registros para mensajes de error detallados
 
 Configuración de Depuración
 ---------------------------
 
-Al investigar problemas, ajuste el nivel de log. El rastreo de almacenes de datos se ejecuta en el proceso del rastreador, por lo que debe editar el archivo de configuración de log del rastreador:
+Al investigar problemas, ajuste el nivel de registro. El rastreo de almacenes de datos se ejecuta en el proceso del rastreador, por lo que debe editar el archivo de configuración de registro del rastreador:
 
 ``app/WEB-INF/env/crawler/resources/log4j2.xml``:
 

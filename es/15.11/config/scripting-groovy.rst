@@ -123,16 +123,16 @@ Bucles
     // Rango
     (1..10).each { println it }
 
-Scripts de Data Store
-=====================
+Scripts de almacén de datos
+===========================
 
-Ejemplos de scripts en configuración de data store.
+Ejemplos de scripts en configuración de almacén de datos.
 
 .. note::
-   En los scripts de data store, cada línea ``campo=expresion`` se evalúa de forma independiente como una única expresión.
+   En los scripts de almacén de datos, cada línea ``campo=expresion`` se evalúa de forma independiente como una única expresión.
    Por lo tanto, no se pueden usar sentencias ``import``, declaraciones ``def`` multilínea ni estructuras de control multilínea que establezcan varios campos a la vez (como bloques ``if``).
    Al usar clases Java, escríbalas como una única expresión con el nombre de clase completamente calificado (FQCN), y use el operador ternario por campo para los valores condicionales (por ejemplo, ``url=data.published ? data.url : null`` ).
-   Además, el nombre de variable ``data`` usado aquí es solo un ejemplo; el nombre de variable real depende del conector de data store utilizado. Consulte :doc:`../admin/dataconfig-guide` para más detalles.
+   Además, el nombre de variable ``data`` usado aquí es solo un ejemplo; el nombre de variable real depende del conector de almacén de datos utilizado. Consulte :doc:`../admin/dataconfig-guide` para más detalles.
 
 Mapeo básico
 ------------
@@ -201,9 +201,9 @@ Los objetos disponibles en los scripts varían según el contexto de ejecución.
    * - Trabajos programados
      - ``executor``
      - Control de ejecución de trabajos ( ``JobExecutor`` ). Necesario para el soporte de detención de trabajos
-   * - Data Store
+   * - Almacén de datos
      - (específico del conector)
-     - Variables de registro de datos proporcionadas por cada data store. El nombre de la variable depende del conector
+     - Variables de registro de datos proporcionadas por cada almacén de datos. El nombre de la variable depende del conector
    * - Mapeo de rutas
      - ``url`` , ``matcher``
      - La cadena de URL a convertir y el resultado de coincidencia de expresión regular ( ``Matcher`` ). Disponible en configuraciones de reemplazo con el prefijo ``groovy:``
@@ -220,18 +220,18 @@ Pasar ``executor`` al método ``execute()`` del trabajo habilita el control de d
 
 .. note::
    Un script de trabajo programado se evalúa como un único script Groovy completo.
-   Por lo tanto, a diferencia de los scripts de data store, puede usar sentencias ``import``, declaraciones ``def`` multilínea y estructuras de control multilínea.
-   Los ejemplos de "Uso de clases Java", "Acceso a componentes de Fess", "Manejo de errores" y "Depuración y salida de logs" que aparecen a continuación también asumen este contexto de script completo.
+   Por lo tanto, a diferencia de los scripts de almacén de datos, puede usar sentencias ``import``, declaraciones ``def`` multilínea y estructuras de control multilínea.
+   Los ejemplos de "Uso de clases Java", "Acceso a componentes de Fess", "Manejo de errores" y "Depuración y salida de registros" que aparecen a continuación también asumen este contexto de script completo.
 
-Ejecución de trabajo de crawl
------------------------------
+Ejecución de trabajo de rastreo
+-------------------------------
 
 ::
 
     return container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor);
 
-Crawl condicional
------------------
+Rastreo condicional
+-------------------
 
 ::
 
@@ -240,7 +240,7 @@ Crawl condicional
     def cal = Calendar.getInstance()
     def hour = cal.get(Calendar.HOUR_OF_DAY)
 
-    // Crawl solo fuera de horario laboral
+    // Rastreo solo fuera de horario laboral
     if (hour < 9 || hour >= 18) {
         return container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor)
     }
@@ -256,7 +256,7 @@ Ejecución secuencial de múltiples trabajos
     // Actualización de suggest
     results << container.getComponent("suggestJob").logLevel("info").sessionId("SUGGEST").execute(executor)
 
-    // Ejecución de crawl
+    // Ejecución de rastreo
     results << container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor)
 
     return results.join("\n")
@@ -349,11 +349,11 @@ Puede capturar excepciones con ``try-catch`` para controlar los errores del trab
         return "Error: " + e.message
     }
 
-Depuración y salida de logs
-===========================
+Depuración y salida de registros
+================================
 
-Salida de logs
---------------
+Salida de registros
+-------------------
 
 ::
 
@@ -381,7 +381,7 @@ Mejores prácticas
 1. **Mantenerlo simple**: Evitar lógica compleja, escribir código legible
 2. **Verificación de null**: Usar operadores ``?.`` y ``?:``
 3. **Manejo de excepciones**: Manejar errores inesperados con try-catch apropiado
-4. **Salida de logs**: Registrar logs para facilitar la depuración
+4. **Salida de registros**: Escribir registros para facilitar la depuración
 5. **Rendimiento**: Minimizar acceso a recursos externos
 
 Información de referencia
@@ -390,5 +390,5 @@ Información de referencia
 - `Documentación oficial de Groovy <https://groovy-lang.org/documentation.html>`__
 - :doc:`scripting-overview` - Descripción general de scripting
 - :doc:`scripting-javascript` - Guía de scripting JavaScript (el lenguaje de scripting predeterminado)
-- :doc:`../admin/dataconfig-guide` - Guía de configuración de Data Store
+- :doc:`../admin/dataconfig-guide` - Guía de configuración de almacén de datos
 - :doc:`../admin/scheduler-guide` - Guía de configuración del programador

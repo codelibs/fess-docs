@@ -272,7 +272,7 @@ Objetivo de Rastreo
 Una cuenta de servicio no tiene un Drive propio ni pertenece a ningún grupo de Google, por
 lo que un rastreo que se autentica como la propia cuenta de servicio solo alcanza los
 archivos compartidos explícitamente con su dirección. Por eso ``crawl_target`` selecciona
-qué vista de Drive se rastrea.
+de quién es la vista de Drive que se rastrea.
 
 .. list-table::
    :header-rows: 1
@@ -358,7 +358,7 @@ fallo de autorización que un reintento no puede resolver, y se informa de inmed
 
 Un listado de archivos que no ha podido completarse ya no interrumpe todo el rastreo: las
 unidades compartidas y los usuarios restantes se siguen rastreando, y el fallo queda
-registrado en el log del rastreador y en la lista de URL fallidas de la pantalla de
+anotado en el registro del rastreador y en la lista de URL fallidas de la pantalla de
 administración.
 
 Configuración de Script
@@ -805,14 +805,14 @@ No se Pueden Obtener Archivos
 Documentos Omitidos
 -------------------
 
-**Síntoma**: ``Skipped ... because no permission could be resolved`` en el log del rastreador
+**Síntoma**: ``Skipped ... because no permission could be resolved`` en el registro del rastreador
 
 **Solución**:
 
 La ACL de Drive del documento no resolvió ningún rol de búsqueda, por lo que se omitió en
 lugar de indexarse. Indexar un documento sin ningún rol desactiva el filtro de permisos de
 |Fess| para ese documento y lo hace visible para todos los usuarios; por eso se omite. Un
-documento omitido no es un fallo de rastreo, así que aparece solo en el log del rastreador y
+documento omitido no es un fallo de rastreo, así que aparece solo en el registro del rastreador y
 no en la lista de URL fallidas.
 
 1. Establezca ``default_permissions`` para indexar esos documentos con un permiso de reserva
@@ -832,9 +832,9 @@ Error de Cuota de la API
 1. Un fallo de este tipo se reintenta automáticamente con un retroceso exponencial. Aumente
    ``max_retries`` o ``max_backoff_ms`` si el rastreo sigue fallando.
 2. Reduzca ``number_of_threads`` para disminuir la frecuencia de las peticiones
-3. Verificar la cuota en Google Cloud Platform
-4. Aumentar el intervalo de rastreo
-5. Solicitar un aumento de cuota si es necesario
+3. Verifique la cuota en Google Cloud Platform
+4. Aumente el intervalo de rastreo
+5. Solicite un aumento de cuota si es necesario
 
 Error de Formato de Clave Privada
 ---------------------------------

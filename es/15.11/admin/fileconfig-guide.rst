@@ -15,8 +15,8 @@ El objetivo del rastreo se determina según el protocolo especificado en la «Ru
 - ``smb://`` … servidor de archivos o carpeta compartida de Windows (SMB/CIFS)
 - ``smb1://`` … servidor de archivos o carpeta compartida de Windows mediante el antiguo protocolo SMB1
 - ``ftp://`` … servidor FTP
-- ``s3://`` … bucket de Amazon S3 (requiere el plugin ``fess-storage-s3``)
-- ``gcs://`` … bucket de Google Cloud Storage (requiere el plugin ``fess-storage-gcs``)
+- ``s3://`` … cubo de Amazon S3 (requiere el plugin ``fess-storage-s3``)
+- ``gcs://`` … cubo de Google Cloud Storage (requiere el plugin ``fess-storage-gcs``)
 
 Método de gestión
 ==================
@@ -220,10 +220,10 @@ En ese caso, la configuración sería la siguiente.
    * - Contraseña
      - (Ingrese)
 
-Rastrear buckets de Amazon S3
+Rastrear cubos de Amazon S3
 -----------------------------
 
-Para rastrear archivos en el bucket my-bucket, la configuración sería la siguiente.
+Para rastrear archivos en el cubo my-bucket, la configuración sería la siguiente.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -232,7 +232,7 @@ Para rastrear archivos en el bucket my-bucket, la configuración sería la sigui
    * - Nombre
      - Valor
    * - Nombre
-     - Bucket S3
+     - Cubo S3
    * - Rutas
      - s3://my-bucket/
 
@@ -251,10 +251,10 @@ El acceso a S3 requiere credenciales de autenticación. Agregue lo siguiente en 
    **Sistema > Plugin** de la pantalla de administración o con
    ``bin/fess-setup install plugin fess-storage-s3``.
 
-Rastrear buckets de Google Cloud Storage
+Rastrear cubos de Google Cloud Storage
 -----------------------------------------
 
-Para rastrear archivos en el bucket my-gcs-bucket, la configuración sería la siguiente.
+Para rastrear archivos en el cubo my-gcs-bucket, la configuración sería la siguiente.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -263,7 +263,7 @@ Para rastrear archivos en el bucket my-gcs-bucket, la configuración sería la s
    * - Nombre
      - Valor
    * - Nombre
-     - Bucket GCS
+     - Cubo GCS
    * - Rutas
      - gcs://my-gcs-bucket/
 

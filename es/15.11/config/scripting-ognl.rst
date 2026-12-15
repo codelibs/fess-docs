@@ -32,8 +32,8 @@ OGNL solo se usa donde su tipo de script se selecciona de forma explícita.
 
    * - Dónde
      - Cómo seleccionar OGNL
-   * - Data store
-     - Añada ``script_type=ognl`` a los parámetros de la configuración del data store
+   * - Almacén de datos
+     - Añada ``script_type=ognl`` a los parámetros de la configuración del almacén de datos
    * - Rastreo web y de archivos
      - Añada ``config.script.type=ognl`` a los parámetros de la configuración y escriba los
        scripts de campo como ``field.script.<campo>=<expresión>``
@@ -51,7 +51,7 @@ OGNL solo se usa donde su tipo de script se selecciona de forma explícita.
 Cómo escribir expresiones
 =========================
 
-En los scripts de data store y de campo, escriba un ``campo=expresión`` por línea. Cada parámetro
+En los scripts de almacén de datos y de campo, escriba un ``campo=expresión`` por línea. Cada parámetro
 está disponible tanto como ``name`` como ``#name``.
 
 ::

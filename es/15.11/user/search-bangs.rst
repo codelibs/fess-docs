@@ -32,7 +32,7 @@ Cómo se reconoce un bang
 
 La página de búsqueda y ``/api/v2/search`` siguen la redirección: la API devuelve ``redirect_url`` (véase :doc:`../api/api-search`) y el tema ``bootstrap`` incluido con |Fess| navega a esa URL. Otros temas necesitan el mismo tratamiento.
 
-Los llamadores que no pueden redirigir, como el chat, MCP, las API JSON v1 y clásica y la búsqueda de la consola de administración, no envían la búsqueda a otro sitio. Eliminan el bang y buscan el resto de la consulta.
+Los clientes que no pueden redirigir, como el chat, MCP, las API JSON v1 y clásica y la búsqueda de la consola de administración, no envían la búsqueda a otro sitio. Eliminan el bang y buscan el resto de la consulta.
 
 Definir bangs
 =============

@@ -167,7 +167,7 @@ Parámetros
 Respuesta
 ---------
 
-Los campos de cada elemento del arreglo ``settings`` de la respuesta varían según el tipo de diccionario (consulte "Campos de Elementos por Tipo de Diccionario" más adelante).
+Los campos de cada elemento del array ``settings`` de la respuesta varían según el tipo de diccionario (consulte "Campos de Elementos por Tipo de Diccionario" más adelante).
 
 .. code-block:: json
 

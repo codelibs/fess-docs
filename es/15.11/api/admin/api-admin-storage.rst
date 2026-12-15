@@ -71,7 +71,7 @@ Solicitud
 Respuesta
 ---------
 
-En ``items`` se almacena un arreglo de objetos que representan la información de archivos y directorios (primero los directorios, luego los archivos).
+En ``items`` se almacena un array de objetos que representan la información de archivos y directorios (primero los directorios, luego los archivos).
 Cada objeto tiene los siguientes campos.
 
 .. list-table::
@@ -196,7 +196,7 @@ Descripción de los Campos
      - Descripción
    * - ``path``
      - No
-     - Ruta del directorio de destino (sin barras al inicio ni al final). Si se omite, el archivo se guarda en la raíz (directamente bajo el bucket).
+     - Ruta del directorio de destino (sin barras al inicio ni al final). Si se omite, el archivo se guarda en la raíz (directamente bajo el cubo).
    * - ``file``
      - Sí
      - Archivo a subir

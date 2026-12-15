@@ -108,7 +108,7 @@ Lista de Parámetros
      - ``cloud`` para Atlassian Cloud, ``datacenter`` para Data Center o Server (también se aceptan ``data_center`` y ``dc``). Si se omite, un nombre de host que termina en ``.atlassian.net`` se trata como Cloud y cualquier otro como Data Center.
    * - ``is_cloud``
      - No
-     - **Obsoleto** (use ``deployment``). ``true`` para Cloud, ``false`` para Data Center / Server. Sigue funcionando y registra una advertencia en el log; si se indican ambos, ``deployment`` tiene prioridad. Se eliminará en la versión 16.0.
+     - **Obsoleto** (use ``deployment``). ``true`` para Cloud, ``false`` para Data Center / Server. Sigue funcionando y registra una advertencia en el registro; si se indican ambos, ``deployment`` tiene prioridad. Se eliminará en la versión 16.0.
    * - ``auth_type``
      - Sí
      - Tipo de autenticación: ``oauth``, ``oauth2``, ``basic``, ``pat``
@@ -162,7 +162,7 @@ Lista de Parámetros
      - Elementos máximos por solicitud de API de Confluence (predeterminado: ``25``, solo Confluence)
    * - ``issue.jql``
      - No
-     - **Obsoleto** (use ``jira.jql``). Sigue funcionando y registra una advertencia en el log; si se indican ambos, el nombre nuevo tiene prioridad. Se eliminará en la versión 16.0.
+     - **Obsoleto** (use ``jira.jql``). Sigue funcionando y registra una advertencia en el registro; si se indican ambos, el nombre nuevo tiene prioridad. Se eliminará en la versión 16.0.
    * - ``issue_max_results``
      - No
      - **Obsoleto** (use ``jira.max_results``). Mismo tratamiento que el anterior.
@@ -398,7 +398,7 @@ No Se Pueden Obtener Datos
 1. Verifique que JQL no esté filtrando demasiado
 2. Verifique que el usuario tenga permisos de lectura en los proyectos/espacios
 3. Verifique la configuración del script
-4. Revise los logs en busca de errores
+4. Revise los registros en busca de errores
 
 Actualización de Token OAuth 2.0
 --------------------------------

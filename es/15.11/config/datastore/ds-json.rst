@@ -170,10 +170,10 @@ Orden de exploración de archivos
 
 El filtrado mediante ``file_suffixes`` también se aplica a los archivos especificados
 directamente en ``files``. Los archivos cuya extensión no coincide se omiten, y el motivo
-se registra en el log.
+se anota en el registro.
 
 Las rutas inexistentes, los directorios especificados en ``files`` y los archivos
-especificados en ``directories`` se registran como advertencias en el log, y el rastreo
+especificados en ``directories`` se anotan como advertencias en el registro, y el rastreo
 continúa.
 
 ``format``
@@ -185,7 +185,7 @@ archivo esté escrito correctamente.
 
 Especifique explícitamente ``format=jsonl`` cuando el archivo esté en formato JSON Lines
 y exista la posibilidad de que las líneas cercanas al inicio estén dañadas (líneas de
-banner, logs de progreso, registros cortados a mitad de una transferencia, etc.), ya que
+banner, mensajes de progreso, registros cortados a mitad de una transferencia, etc.), ya que
 la detección automática necesitaría omitir esas líneas para poder determinar el formato.
 
 Esta configuración también determina el alcance del impacto de los registros no válidos.
@@ -222,7 +222,7 @@ registran como registros.
 
 ``root_path`` tiene prioridad sobre ``format``. Esto se debe a que el documento al que se
 llega mediante el JSON Pointer no se lee línea por línea; si se especifica junto con
-``format=jsonl``, se registra en el log una advertencia al respecto.
+``format=jsonl``, se anota en el registro una advertencia al respecto.
 
 .. warning::
 
@@ -231,7 +231,7 @@ llega mediante el JSON Pointer no se lee línea por línea; si se especifica jun
    almacén de datos termina en error. En este caso, la URL fallida se registra con el nombre de
    la configuración del almacén de datos, no con el nombre del parámetro, por lo que debe
    identificar el parámetro causante a partir del mensaje
-   ``JSON Pointer expression must start with '/'`` en el log.
+   ``JSON Pointer expression must start with '/'`` en el registro.
 
 .. note::
 
@@ -320,7 +320,7 @@ Si se especifica un valor no válido para ``format``, ``include_pattern``,
 registra una URL fallida que incluye el nombre del parámetro (por ejemplo,
 ``JsonDataStore:format``).
 
-Si se especifica un valor no numérico para ``max_depth``, esto se registra en el log y se
+Si se especifica un valor no numérico para ``max_depth``, esto se anota en el registro y se
 utiliza el valor predeterminado.
 
 .. note::
@@ -466,7 +466,7 @@ Solución de problemas
 Archivo no encontrado
 ---------------------
 
-**Síntoma**: en el log aparece ``... does not exist.``, ``... is not a file.`` o
+**Síntoma**: en el registro aparece ``... does not exist.``, ``... is not a file.`` o
 ``... is skipped because its suffix is not one of ...``
 
 **Verificaciones**:
@@ -480,7 +480,7 @@ Archivo no encontrado
 Error de análisis de JSON
 -------------------------
 
-**Síntoma**: en el log aparece ``Failed to parse ...`` o ``Failed to read ...``, o se
+**Síntoma**: en el registro aparece ``Failed to parse ...`` o ``Failed to read ...``, o se
 registra una URL fallida
 
 **Verificaciones**:
@@ -510,7 +510,7 @@ No se obtienen datos
    estructura del documento (si no coincide, no se produce un error, sino que el
    resultado es 0 registros)
 2. Verificar que ``include_pattern``, ``exclude_pattern`` o ``file_suffixes`` no estén
-   excluyendo todos los objetivos. En ese caso, en el log aparece
+   excluyendo todos los objetivos. En ese caso, en el registro aparece
    ``No sources to process``
 3. Verificar que la configuración del script sea correcta (comprobar que las referencias
    a campos no llevan el prefijo ``data.``)

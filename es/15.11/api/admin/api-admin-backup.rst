@@ -61,7 +61,7 @@ Solicitud
 Respuesta
 ---------
 
-En ``files`` se almacena un arreglo de objetos que representan los objetivos de copia de seguridad, y en ``total`` el número de elementos.
+En ``files`` se almacena un array de objetos que representan los objetivos de copia de seguridad, y en ``total`` el número de elementos.
 Cada objeto tiene ``id`` y ``name``, y en ambos se establece el nombre del objetivo (``fess_config.bulk``, ``system.properties``, ``search_log.ndjson``, etc.).
 
 A continuación se muestra un ejemplo con la configuración predeterminada (cuando ``index.backup.targets`` e ``index.backup.log.targets`` tienen sus valores por defecto).

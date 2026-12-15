@@ -103,7 +103,7 @@ Respuesta
 
    Tenga en cuenta lo siguiente al consultar ``running``.
 
-   - ``false`` no significa éxito. También es ``false`` después de una operación fallida. Los errores se registran en el log del servidor.
+   - ``false`` no significa éxito. También es ``false`` después de una operación fallida. Los errores se anotan en el registro del servidor.
    - Una reindexación con ``replace_aliases`` en ``false`` libera el estado de ejecución en cuanto la copia se envía al motor de búsqueda, por lo que muestra ``false`` mientras todavía se están copiando documentos.
    - El estado de ejecución caduca según ``coordinator.operation.ttl`` (por defecto 7200000 milisegundos, es decir, 2 horas) y no se prolonga. Una operación que tarde más muestra ``false`` aunque siga en ejecución, y la misma operación vuelve a aceptarse.
    - También es ``false`` cuando el estado no se puede leer del motor de búsqueda.

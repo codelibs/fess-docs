@@ -41,7 +41,7 @@ Para la integración con la búsqueda basada en roles, consulte :doc:`security-r
 .. note::
    La sesión de inicio de sesión de |Fess| no termina cuando caducan los tokens emitidos por Entra ID. El inicio de sesión dura hasta que el usuario cierra sesión, se alcanza el tiempo de espera de la sesión o Entra ID rechaza renovar los tokens. SAML es distinto: su sesión termina con la sesión del IdP (consulte :doc:`sso-saml`).
 
-   |Fess| renueva los tokens cuando el token de acceso está a punto de caducar. Si Entra ID rechaza la renovación (se revocó el token de actualización, se deshabilitó la cuenta, se restableció su contraseña, se bloqueó su inicio de sesión, o Entra ID exige volver a iniciar sesión por un motivo de directiva, como el acceso condicional o una directiva de frecuencia de inicio de sesión), |Fess| termina la sesión de inicio de sesión en la siguiente solicitud, tanto en la pantalla de búsqueda como en ``/api/v2`` y en las pantallas de administración, y el usuario vuelve a iniciar sesión a través de Entra ID. Una renovación que falla por otro motivo, como un tiempo de espera agotado o un punto de conexión inaccesible, no termina la sesión.
+   |Fess| renueva los tokens cuando el token de acceso está a punto de caducar. Si Entra ID rechaza la renovación (se revocó el token de actualización, se deshabilitó la cuenta, se restableció su contraseña, se bloqueó su inicio de sesión, o Entra ID exige volver a iniciar sesión por un motivo de directiva, como el acceso condicional o una directiva de frecuencia de inicio de sesión), |Fess| termina la sesión de inicio de sesión en la siguiente solicitud, tanto en la pantalla de búsqueda como en ``/api/v2`` y en las pantallas de administración, y el usuario vuelve a iniciar sesión a través de Entra ID. Una renovación que falla por otro motivo, como un tiempo de espera agotado o un endpoint inaccesible, no termina la sesión.
 
 .. note::
    Si ejecuta varios nodos, defina la variable de entorno ``FESS_SESSION_STORE=opensearch`` para compartir la sesión HTTP entre ellos; un inicio de sesión iniciado en un nodo podrá entonces completarse en otro. Actualice el plugin en cada nodo a 15.11 antes de activarlo: un plugin 15.9.0 no comparte el estado del inicio de sesión, y un usuario que vuelve a otro nodo permanece como anónimo. Sin una sesión compartida, haga que el balanceador de carga fije cada sesión a un nodo. Una sesión que se usa en un nodo distinto del que procesó el inicio de sesión no puede saber allí que Entra ID rechazó renovar los tokens, y no se termina en ese nodo. También con una sesión compartida, un usuario solo se almacena en ella una vez resueltas las pertenencias a grupos y roles (o cuando su consulta ha fallado); hasta entonces, los demás nodos consideran que la sesión no ha iniciado sesión, así que siga configurando la afinidad de sesión (sticky sessions sobre la cookie ``JSESSIONID``) en el balanceador de carga.
@@ -439,9 +439,9 @@ No se puede recuperar la información de grupo
 Configuración de depuración
 ---------------------------
 
-Para investigar problemas, puede mostrar logs detallados relacionados con Entra ID ajustando el nivel de log de |Fess|.
+Para investigar problemas, puede mostrar registros detallados relacionados con Entra ID ajustando el nivel de registro de |Fess|.
 
-En ``app/WEB-INF/classes/log4j2.xml``, puede agregar el siguiente logger para cambiar el nivel de log:
+En ``app/WEB-INF/classes/log4j2.xml``, puede agregar el siguiente logger para cambiar el nivel de registro:
 
 ::
 

@@ -7,7 +7,7 @@ Descripción general
 
 En |Fess|, puede implementar lógica personalizada usando scripts en diversos escenarios.
 Al aprovechar los scripts, puede controlar de manera flexible el procesamiento de datos
-durante el crawl, la transformación de URLs y la ejecución de trabajos programados.
+durante el rastreo, la transformación de URLs y la ejecución de trabajos programados.
 
 Lenguajes de scripting compatibles
 ===================================
@@ -55,10 +55,10 @@ Lenguajes de scripting compatibles
 Casos de uso del scripting
 ===========================
 
-Configuración de data store
-----------------------------
+Configuración de almacén de datos
+---------------------------------
 
-En los conectores de data store, se usan scripts para mapear los datos obtenidos
+En los conectores de almacén de datos, se usan scripts para mapear los datos obtenidos
 a los campos del índice. La configuración se escribe en formato ``nombre_de_campo=expresion``
 una línea por entrada, y cada línea se evalúa como una expresión de script independiente
 (JavaScript de forma predeterminada).
@@ -70,15 +70,15 @@ una línea por entrada, y cada línea se evalúa como una expresión de script i
     content=description
     last_modified=updated_at
 
-Los nombres de variables disponibles en los scripts de data store varían según el tipo de conector.
-Por ejemplo, en el data store CSV y en el data store JSON, cada nombre de columna o campo
+Los nombres de variables disponibles en los scripts de almacén de datos varían según el tipo de conector.
+Por ejemplo, en el almacén de datos CSV y en el almacén de datos JSON, cada nombre de columna o campo
 puede usarse directamente como variable (sin prefijo común como ``data``).
 En los conectores de tipo archivo (Box, Google Drive, OneDrive, etc.) se usa el prefijo ``file.*``,
 en Slack se usa ``message.*``, y cada conector tiene su propio prefijo.
-Consulte la documentación de cada conector de data store para conocer las variables disponibles.
+Consulte la documentación de cada conector de almacén de datos para conocer las variables disponibles.
 
 .. note::
-   Cada línea de un data store se evalúa como una expresión única, por lo que no es posible
+   Cada línea de un almacén de datos se evalúa como una expresión única, por lo que no es posible
    usar bloques ``if`` de varias líneas ni sentencias de declaración de variables como
    ``let`` / ``const``. Para cambiar un valor según una condición, use el operador ternario por campo
    (por ejemplo: ``title=enabled === "true" ? name : null`` ). Para referenciar clases,
@@ -143,7 +143,7 @@ Acceso a variables
 
 ::
 
-    // Campo del data store (en CSV/JSON, se accede por nombre de columna o campo)
+    // Campo del almacén de datos (en CSV/JSON, se accede por nombre de columna o campo)
     title
 
     // Obtener un componente del contenedor DI
@@ -203,9 +203,9 @@ Solo ``container`` está disponible en todos los contextos.
      - Contenedor DI. Acceso a componentes mediante
        ``container.getComponent("systemHelper")`` o
        ``container.getComponent("fessConfig")``
-   * - Script de data store
+   * - Script de almacén de datos
      - Variables de campo específicas del conector
-     - Cada campo obtenido del data store está disponible como variable
+     - Cada campo obtenido del almacén de datos está disponible como variable
        (los nombres de variable y prefijos varían según el conector; en CSV/JSON el nombre del campo se usa directamente como variable)
    * - Mapeo de rutas
      - ``url`` ``matcher``
@@ -217,7 +217,7 @@ Solo ``container`` está disponible en todos los contextos.
 .. note::
    Los objetos distintos de ``container`` solo se inyectan en contextos específicos.
    Por ejemplo, ``executor`` solo está disponible en trabajos programados y no puede
-   usarse en scripts de data store ni en mapeo de rutas.
+   usarse en scripts de almacén de datos ni en mapeo de rutas.
 
 Seguridad
 =========
@@ -228,7 +228,7 @@ Seguridad
 - Los scripts se ejecutan en el servidor
 - Es posible acceder al sistema de archivos y a la red
 - Asegúrese de que solo los usuarios con privilegios de administrador puedan editar scripts
-- La ejecución de scripts se registra en el log de auditoría ( ``audit.log`` ).
+- La ejecución de scripts se anota en el registro de auditoría ( ``audit.log`` ).
   El registro puede controlarse con ``script.audit.log.enabled`` y está activado por defecto ( ``true`` ).
   La longitud máxima de la cadena de script registrada se controla con ``script.audit.log.max.length``
   y el valor por defecto es ``100`` caracteres.
@@ -238,7 +238,7 @@ Rendimiento
 
 Consejos para optimizar el rendimiento de los scripts:
 
-1. **Evitar procesamiento complejo**: Los scripts de data store se ejecutan por cada documento
+1. **Evitar procesamiento complejo**: Los scripts de almacén de datos se ejecutan por cada documento
 2. **Minimizar el acceso a recursos externos**: Las llamadas de red son una fuente de latencia
 3. **Aprovechar la caché**: Considere usar caché para valores que se usan repetidamente
 
@@ -246,8 +246,8 @@ Depuración
 ==========
 
 En los scripts de trabajos programados, el script completo se evalúa como un único
-script, por lo que puede usar la salida de logs para depurar.
-(En los scripts de data store, cada línea se evalúa como una expresión individual, por lo que
+script, por lo que puede usar la salida de registros para depurar.
+(En los scripts de almacén de datos, cada línea se evalúa como una expresión individual, por lo que
 no es posible usar procesamiento en varias líneas.)
 
 ::
@@ -256,15 +256,15 @@ no es posible usar procesamiento en varias líneas.)
     logger.info("executor = {}", executor);
 
 El ejemplo anterior usa un logger denominado ``fess.script``.
-Para que este log se emita, agregue la configuración del logger correspondiente
+Para que este registro se emita, agregue la configuración del logger correspondiente
 en ``app/WEB-INF/classes/log4j2.xml``.
 
 ::
 
     <Logger name="fess.script" level="DEBUG"/>
 
-Además, para activar los logs de depuración del propio motor de scripting, establezca
-el nivel de log del paquete ``org.codelibs.fess.script`` en ``DEBUG``.
+Además, para activar los registros de depuración del propio motor de scripting, establezca
+el nivel de registro del paquete ``org.codelibs.fess.script`` en ``DEBUG``.
 
 ::
 
@@ -276,5 +276,5 @@ Información de referencia
 - :doc:`scripting-javascript` - Guía de scripting JavaScript
 - :doc:`scripting-groovy` - Guía de scripting Groovy (plugin)
 - :doc:`scripting-ognl` - Guía de scripting OGNL (plugin)
-- :doc:`../admin/dataconfig-guide` - Guía de configuración de data store
+- :doc:`../admin/dataconfig-guide` - Guía de configuración de almacén de datos
 - :doc:`../admin/scheduler-guide` - Guía de configuración del programador

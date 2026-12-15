@@ -270,7 +270,7 @@ Lista de parámetros
      - Omite por completo la obtención de permisos por elemento (predeterminado: ``false``). Consulte `Permisos`_
    * - ``ignore_error``
      - No
-     - Registra en el log y omite un fallo de extracción de contenido de un archivo en lugar de hacer fallar el objetivo de rastreo (predeterminado: ``false``)
+     - Anota en el registro y omite un fallo de extracción de contenido de un archivo en lugar de hacer fallar el objetivo de rastreo (predeterminado: ``false``)
    * - ``default_permissions``
      - No
      - Cadenas de permisos separadas por comas que se combinan en la lista de roles de cada documento, además de lo que haya devuelto SharePoint
@@ -408,7 +408,7 @@ más de uno de ``auth.kerberos.principal``, ``auth.ntlm.user`` y ``auth.oauth.cl
 de configuración de datos falla con un error de validación antes de que se realice ninguna
 solicitud. Esto es intencional: solo se registra una credencial en el cliente HTTP, y el ámbito bajo
 el que se registra coincide tanto con un desafío ``Negotiate`` como con uno ``NTLM``, por lo que
-configurar más de una produciría errores 401 que el log no explicaría en absoluto.
+configurar más de una produciría errores 401 que el registro no explicaría en absoluto.
 
 NTLM
 ----
@@ -451,12 +451,12 @@ Cualquier configuración fuera de esto no es compatible.
   cuando aún nada ha configurado la propiedad: **nunca sobrescribe un valor ya configurado**, ya que
   la propiedad es global a la JVM y una única JVM de rastreo ejecuta todas las configuraciones de
   datos de un trabajo de rastreo. Cuando se abstiene de sobrescribir, registra una advertencia en el
-  log indicando ambas rutas.
+  registro indicando ambas rutas.
 - **Ponga** ``udp_preference_limit = 1`` **en la sección** ``[libdefaults]`` **de** ``krb5.conf``. Sin esto,
   el JDK intenta primero UDP, y cuando el KDC no responde (inalcanzable, un firewall que descarta
   UDP 88, o una respuesta mayor que el tamaño del datagrama), reintenta tres veces a treinta
   segundos cada una antes de recurrir a TCP. Un rastreo que parece bloqueado durante aproximadamente
-  un minuto y medio por cada autenticación, sin nada en el log, suele deberse a esto.
+  un minuto y medio por cada autenticación, sin nada en el registro, suele deberse a esto.
 - **Escriba siempre el principal como** ``user@REALM``. ``default_realm`` es global a la JVM, y
   varias granjas de SharePoint en distintos realms pueden tener que compartir un mismo
   ``krb5.conf``, de modo que un ``user`` sin realm se resuelve contra el realm que ese archivo
@@ -480,7 +480,7 @@ Cualquier configuración fuera de esto no es compatible.
   muestra como un área de texto plano. Dé preferencia a ``auth.kerberos.keytab`` y asigne al archivo
   keytab permisos restrictivos.
 - ``auth.kerberos.debug=true`` hace que ``Krb5LoginModule`` escriba en la salida estándar del
-  proceso del rastreador, no en el log de Fess.
+  proceso del rastreador, no en el registro de Fess.
 
 OAuth (ACS)
 -----------
@@ -778,10 +778,10 @@ Limitaciones
 - **Los caracteres** ``%`` **y** ``#`` **en nombres de archivo/carpeta** se admiten en la ruta de código
   predeterminada (distinta de ``2013``). Solo SharePoint Server 2019 y Subscription Edition
   aceptan esos dos caracteres en un nombre; 2016 los sigue rechazando explícitamente, y 2013
-  también. La ruta predeterminada llega a esos archivos mediante los puntos finales
+  también. La ruta predeterminada llega a esos archivos mediante los endpoints
   ``...ByServerRelativePath(decodedUrl=...)``, que reciben la ruta ya decodificada, y el rastreo
   escapa ambos caracteres en el enlace con el que indexa el archivo. **Con** ``sp.version=2013`` **no
-  es posible llegar a esos archivos**, porque usa los puntos finales más antiguos
+  es posible llegar a esos archivos**, porque usa los endpoints más antiguos
   ``...ByServerRelativeUrl(...)``, que interpretan su argumento como una URL ya codificada. Es una
   limitación deliberada y no una carencia: una granja de SharePoint 2013 no puede contener un
   nombre así. Solo importa si se apunta ``sp.version=2013`` a un servidor 2019 o Subscription
@@ -816,7 +816,7 @@ Solución de problemas
 La autenticación falla en silencio
 ----------------------------------
 
-**Síntoma**: las solicitudes devuelven 401 (o algo similar) sin nada claro en el log que lo explique
+**Síntoma**: las solicitudes devuelven 401 (o algo similar) sin nada claro en el registro que lo explique
 
 **Puntos a verificar**:
 
@@ -830,7 +830,7 @@ La autenticación falla en silencio
 3. Para Kerberos, confirme que ``udp_preference_limit = 1`` está configurado en la sección
    ``[libdefaults]`` de ``krb5.conf``. Sin esto, un KDC que no responda puede hacer que cada
    autenticación se bloquee durante unos 90 segundos (tres reintentos UDP de 30 segundos) sin nada
-   en el log
+   en el registro
 4. Confirme que el principal está escrito como ``user@REALM``; un ``user`` sin realm se resuelve
    contra el ``default_realm`` que en ese momento indique el ``krb5.conf`` compartido
 5. Para OAuth, confirme que ``client_secret``, ``tenant`` y ``realm`` no están vacíos; solo se
@@ -867,7 +867,7 @@ No se indexa nada
 
 **Puntos a verificar**:
 
-1. Compruebe el log del rastreador en busca de errores o advertencias (establezca
+1. Compruebe el registro del rastreador en busca de errores o advertencias (establezca
    ``org.codelibs.fess.ds`` en ``DEBUG`` en ``app/WEB-INF/env/crawler/resources/log4j2.xml``)
 2. Compruebe si hay errores tipográficos en ``url``, ``site.name`` (o ``site.path``) y
    ``site.list_name``; recuerde que ``site.name`` no es necesario una vez que se configura

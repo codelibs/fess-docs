@@ -487,7 +487,7 @@ Solución de problemas
 Archivo no encontrado
 ---------------------
 
-**Síntoma**: El rastreo se ejecuta pero el archivo no se procesa; el log muestra ``is not found``
+**Síntoma**: El rastreo se ejecuta pero el archivo no se procesa; el registro muestra ``is not found``
 
 **Verificaciones**:
 
@@ -583,7 +583,7 @@ No se obtienen datos
 1. Verificar que el archivo CSV no esté vacío
 2. Verificar que la configuración del script sea correcta (comprobar que las referencias a nombres de columna o ``cell<N>`` no llevan el prefijo ``data.``)
 3. Verificar que los nombres de columna sean correctos (cuando has_header_line=true)
-4. Revisar los mensajes de error en el log
+4. Revisar los mensajes de error en el registro
 5. Comprobar que ningún nombre de parámetro esté mal escrito (un nombre de parámetro no
    reconocido se ignora sin ninguna advertencia; por ejemplo, ``has_headerline=true``
    deja ``has_header_line`` en su valor predeterminado ``false``)
@@ -840,9 +840,9 @@ Indexado condicional
 
    Como se muestra arriba, una fila en la que ``url`` devuelve ``null`` no se trata como un
    fallo, sino que se omite silenciosamente. La cantidad de filas omitidas se cuenta por archivo
-   CSV y se muestra como un único log WARN resumen cada vez que finaliza la lectura de ese
+   CSV y se muestra como un único mensaje de registro WARN de resumen cada vez que finaliza la lectura de ese
    archivo (no se registra cada URL fallida individualmente; al procesar varios archivos CSV, se
-   genera un log WARN por cada archivo).
+   genera un mensaje de registro WARN por cada archivo).
 
 Concatenación de múltiples columnas
 ------------------------------------

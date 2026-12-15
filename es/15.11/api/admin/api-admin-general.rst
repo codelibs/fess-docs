@@ -304,13 +304,13 @@ activación/desactivación se especifican como las cadenas ``"true"`` /
      - Habilitar/deshabilitar las sugerencias a partir de los documentos
    * - ``log_level``
      - No
-     - Nivel de registro del log del sistema
+     - Nivel de registro del sistema
    * - ``log_notification_enabled``
      - No
-     - Habilitar/deshabilitar la notificación de logs ERROR/WARN
+     - Habilitar/deshabilitar la notificación de registros ERROR/WARN
    * - ``log_notification_level``
      - No
-     - Nivel de notificación de logs
+     - Nivel de notificación de registros
    * - ``slack_webhook_urls``
      - No
      - URL de Slack Webhook para notificaciones
@@ -385,7 +385,7 @@ en la nube (S3 / GCS).
    * - ``storage_access_key`` / ``storage_secret_key``
      - Clave de acceso/clave secreta para la autenticación
    * - ``storage_bucket``
-     - Nombre del bucket
+     - Nombre del cubo
    * - ``storage_region``
      - Región de S3
    * - ``storage_project_id`` / ``storage_credentials_path``

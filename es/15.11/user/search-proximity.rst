@@ -27,7 +27,7 @@ También puede realizar una búsqueda de proximidad en un campo específico. En 
 
 Si omite el número y especifica únicamente "~" (por ejemplo, ``"Fess búsqueda"~``), la frase se busca como una frase normal en la que las palabras deben ser contiguas. Un número decimal se trunca a un entero (``~2.5`` se trata como ``~2``).
 
-La búsqueda de proximidad se puede combinar con un impulso (boost). En el siguiente ejemplo, la búsqueda de proximidad se multiplica por 2 (consulte :doc:`search-boost`).
+La búsqueda de proximidad se puede combinar con un boost. En el siguiente ejemplo, la búsqueda de proximidad se multiplica por 2 (consulte :doc:`search-boost`).
 
 ::
 
@@ -66,5 +66,5 @@ Véase también
 
 - :doc:`search-fuzzy` - Búsqueda difusa
 - :doc:`search-boost` - Búsqueda con boost
-- :doc:`search-field` - Búsqueda con especificación de campos
+- :doc:`search-field` - Búsqueda por campo
 - :doc:`special-char` - Caracteres especiales

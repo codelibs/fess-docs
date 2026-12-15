@@ -183,7 +183,7 @@ Descripción de Campos
      - Valor de impulso (valor inicial del formulario: 100.0)
    * - ``label_type_ids``
      - No
-     - IDs de etiqueta objetivo (arreglo de cadenas)
+     - IDs de etiqueta objetivo (array de cadenas)
 
 Respuesta
 ---------

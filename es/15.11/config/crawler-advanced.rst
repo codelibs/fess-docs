@@ -1472,7 +1472,7 @@ rastreador Playwright ha cambiado de la siguiente manera.
   destino de la redirección es una URL fuera del alcance del rastreo, se
   excluye por estar fuera de alcance.
 
-- **Espera de** ``renderedState``: que la espera agote su tiempo límite ya no
+- **Espera de** ``renderedState``: que se agote el tiempo de espera ya no
   se considera un fallo; se utiliza tal cual el contenido que se hubiera
   cargado en ese momento. También se pueden indexar las páginas que nunca
   alcanzan ``NETWORKIDLE``.
