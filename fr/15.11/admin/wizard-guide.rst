@@ -54,7 +54,7 @@ Boutons
 Robot d'exploration
 -------------------
 
-Pour démarrer le robot d'exploration |Fess|, cliquez sur le bouton Démarrer l'exploration. Si vous ne souhaitez pas encore explorer, cliquez sur le bouton Ignorer.
+Pour démarrer le robot d'exploration |Fess|, cliquez sur le bouton Démarrer l'exploration. Si vous ne souhaitez pas encore lancer l'exploration, cliquez sur le bouton Ignorer.
 
 |image2|
 

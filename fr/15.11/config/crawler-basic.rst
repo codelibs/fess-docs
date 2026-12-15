@@ -193,7 +193,7 @@ Pour exécuter immédiatement une exploration configurée, démarrez la tâche d
    (normalement par nom) (valeur par défaut de ``page.web.config.max.fetch.size``,
    ``page.file.config.max.fetch.size`` et ``page.data.config.max.fetch.size``). Ces valeurs ne
    correspondent pas à un nombre d'éléments par page : elles plafonnent le nombre total de
-   configurations chargées. Lorsque le nombre de configurations atteint la limite, les configurations au-delà ne sont pas indexées et une ligne WARN est écrite dans le journal du robot d'exploration, ``fess-crawler.log`` (une fois par clé et par processus d'exploration). Comme elle est écrite dès que le nombre de configurations chargées est égal à la limite, elle apparaît aussi lorsqu'il y a exactement 100 configurations. Exemple : ``page.web.config.max.fetch.size=100 limits how many crawling configs are loaded, and that many were found. Any further configs are ignored and are not crawled. Increase page.web.config.max.fetch.size to load more.`` Si vous créez plus de 100 configurations, augmentez ces
+   configurations chargées. Lorsque le nombre de configurations atteint la limite, les configurations au-delà ne sont pas explorées et une ligne WARN est écrite dans le journal du robot d'exploration, ``fess-crawler.log`` (une fois par clé et par processus d'exploration). Comme elle est écrite dès que le nombre de configurations chargées est égal à la limite, elle apparaît aussi lorsqu'il y a exactement 100 configurations. Exemple : ``page.web.config.max.fetch.size=100 limits how many crawling configs are loaded, and that many were found. Any further configs are ignored and are not crawled. Increase page.web.config.max.fetch.size to load more.`` Si vous créez plus de 100 configurations, augmentez ces
    valeurs dans ``fess_config.properties`` (un redémarrage de |Fess| est nécessaire après la
    modification).
 
@@ -286,7 +286,7 @@ Limiter la profondeur des niveaux de liens à suivre :
 Nombre maximum d'accès
 ~~~~~~~~~~~~~~~~~~~~~~
 
-Limite supérieure du nombre de pages à indexer :
+Limite supérieure du nombre de pages à explorer :
 
 ::
 
@@ -297,7 +297,7 @@ L'exploration s'arrête après 1000 pages. Laisser le champ vide signifie illimi
 Nombre d'explorations parallèles (nombre de threads)
 ----------------------------------------------------
 
-Spécifie le nombre d'URLs à indexer simultanément.
+Spécifie le nombre d'URLs à explorer simultanément.
 
 .. list-table:: Nombre de threads recommandé
    :header-rows: 1
@@ -689,7 +689,7 @@ Configuration de robots.txt
 Présentation
 ------------
 
-robots.txt est un fichier qui indique aux robots d'exploration s'ils peuvent ou non indexer.
+robots.txt est un fichier qui indique aux robots d'exploration si l'exploration est autorisée ou non.
 |Fess| respecte robots.txt par défaut.
 Outre les règles ``Allow:`` et ``Disallow:``, il respecte la ligne ``Crawl-delay`` et, depuis la version 15.10, les lignes ``Request-rate`` et ``Visit-time`` ; voir :doc:`rate-limiting`.
 

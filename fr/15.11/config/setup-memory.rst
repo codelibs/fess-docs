@@ -146,8 +146,8 @@ Par exemple, pour porter le heap maximal à 1 Go, modifiez comme suit la ligne `
 Paramètres recommandés
 ----------------------
 
-- **Exploration web normal** : 512m à 1g
-- **Exploration parallèle intensif** : 1g à 2g
+- **Exploration web normale** : 512m à 1g
+- **Exploration parallèle intensive** : 1g à 2g
 - **Exploration de fichiers volumineux** : 2g à 4g
 
 Options JVM détaillées

@@ -23,7 +23,7 @@ Il est possible de sélectionner une étiquette lors de la recherche. Les inform
 
 En créant un index avec des étiquettes configurées, il est possible d'effectuer une recherche pour chaque document auquel une étiquette a été attribuée. Une recherche sans spécifier d'étiquette correspond à une recherche complète classique, comme d'habitude.
 
-L'attribution des étiquettes aux documents s'effectue, lors de l'exploration et de la création de l'index, en comparant l'URL du document avec le chemin défini pour l'étiquette. Par conséquent, si vous ajoutez ou modifiez la définition d'une étiquette (chemins cibles ou chemins exclus), ce changement ne sera pas automatiquement répercuté sur les documents déjà indexés. Pour appliquer les modifications, recrawlez les documents concernés ou exécutez la tâche « Label Updater » enregistrée dans le planificateur afin de mettre à jour l'index.
+L'attribution des étiquettes aux documents s'effectue, lors de l'exploration et de la création de l'index, en comparant l'URL du document avec le chemin défini pour l'étiquette. Par conséquent, si vous ajoutez ou modifiez la définition d'une étiquette (chemins cibles ou chemins exclus), ce changement ne sera pas automatiquement répercuté sur les documents déjà indexés. Pour appliquer les modifications, explorez de nouveau les documents concernés ou exécutez la tâche « Label Updater » enregistrée dans le planificateur afin de mettre à jour l'index.
 
 .. |image0| image:: ../../../resources/images/en/15.11/user/search-label-1.png
 .. pdf   :width: 300 px

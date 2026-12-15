@@ -250,7 +250,7 @@ Avant la deuxième tentative, le client attend ``rag.llm.ollama.retry.base.delay
 
 Les échecs suivants ne sont pas retentés :
 
-- Un délai d'attente de la réponse : Ollama a accepté la requête mais n'a pas répondu dans le délai ``rag.llm.ollama.timeout``. Une nouvelle tentative ne ferait qu'attendre à nouveau tout le délai
+- Un dépassement du délai d'attente de la réponse : Ollama a accepté la requête mais n'a pas répondu dans le délai ``rag.llm.ollama.timeout``. Une nouvelle tentative ne ferait qu'attendre à nouveau tout le délai
 - Tout autre code d'erreur HTTP, par exemple ``400`` ou ``404``
 - Une erreur signalée par Ollama à l'intérieur d'une réponse en streaming
 
@@ -259,11 +259,11 @@ Avec les valeurs par défaut (``retry.max`` ``3``, ``retry.base.delay.ms`` ``200
 - Environ 6 secondes lorsque la connexion est refusée (3 tentatives)
 - Environ 21 secondes lorsque chaque tentative de connexion expire (3 × 5 secondes plus les attentes)
 - Environ 6 secondes plus le temps que met Ollama à renvoyer chaque erreur, pour un code HTTP retenté (3 tentatives)
-- 60 secondes pour un délai d'attente de la réponse (1 tentative)
+- 60 secondes en cas de dépassement du délai d'attente de la réponse (1 tentative)
 
 Ces limites s'appliquent à chaque requête vers Ollama. Une question en mode de recherche IA envoie plusieurs requêtes, par exemple pour la détermination de l'intention et pour la génération de la réponse, chacune avec ses propres tentatives et son propre délai d'attente.
 
-Si un modèle répond lentement, par exemple parce qu'il est encore en cours de chargement pour sa première requête, augmentez ``rag.llm.ollama.timeout`` comme dans « Configuration recommandée (environnement de production) ». Augmenter ``rag.llm.ollama.retry.max`` n'aide pas, car un délai d'attente de la réponse n'est pas retenté.
+Si un modèle répond lentement, par exemple parce qu'il est encore en cours de chargement pour sa première requête, augmentez ``rag.llm.ollama.timeout`` comme dans « Configuration recommandée (environnement de production) ». Augmenter ``rag.llm.ollama.retry.max`` n'aide pas, car un dépassement du délai d'attente de la réponse n'est pas retenté.
 
 Le client d'embeddings Ollama de la recherche sémantique (``content_chunker.embedding.name=ollama``) procède de la même manière. Ses paramètres sont ``content_chunker.embedding.ollama.timeout``, ``content_chunker.embedding.ollama.retry.max`` et ``content_chunker.embedding.ollama.retry.base.delay.ms`` dans ``system.properties``, avec les mêmes valeurs par défaut (voir :doc:`search-semantic`).
 

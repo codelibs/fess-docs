@@ -378,7 +378,7 @@ Erreur d'authentification
 Erreur de connexion
 -------------------
 
-**Symptôme** : ``Connection refused`` ou délai d'attente de connexion
+**Symptôme** : ``Connection refused`` ou dépassement du délai d'attente de connexion
 
 **Points à vérifier** :
 

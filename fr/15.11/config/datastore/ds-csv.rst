@@ -783,8 +783,8 @@ Transmission des paramètres d'authentification et de proxy
 ------------------------------------------------------------
 
 ``CsvListDataStore`` effectue réellement l'exploration des URL écrites dans le CSV, mais les paramètres
-d'authentification et de proxy configurés dans la configuration de magasin de données de l'exploration de fichiers ou
-de l'exploration Web ne sont pas transmis. Spécifiez individuellement les paramètres nécessaires en tant
+d'authentification et de proxy configurés dans une configuration de magasin de données destinée à l'exploration de fichiers ou
+à l'exploration Web ne sont pas transmis. Spécifiez individuellement les paramètres nécessaires en tant
 que paramètres de cette configuration de magasin de données.
 
 Exemple d'authentification SMB :

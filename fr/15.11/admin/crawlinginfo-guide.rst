@@ -88,7 +88,7 @@ Temps nécessaire pour indexer les résultats de l'exploration Web et du systèm
 Taille de l'index (Web/Fichier)
 :::::::::::::::::::::::::::::::
 
-Nombre de documents indexés par l'exploration Web et du système de fichiers.
+Nombre de documents indexés par l'exploration Web et par celle du système de fichiers.
 
 Durée d'exécution de l'exploration (Magasin de données)
 :::::::::::::::::::::::::::::::::::::::::::::::::::::::

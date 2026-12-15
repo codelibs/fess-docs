@@ -842,7 +842,7 @@ Exemples de configuration personnalisée
 
 Les exemples suivants ne montrent que les lignes de la valeur par défaut à modifier. Laissez toutes les autres lignes inchangées.
 
-**Pour indexer des fichiers volumineux :**
+**Pour explorer des fichiers volumineux :**
 
 ::
 
@@ -1020,7 +1020,7 @@ L'exploration est lente
 **Symptômes :**
 
 - L'exploration prend trop de temps
-- Les délais d'attente se produisent fréquemment
+- Les dépassements de délai d'attente sont fréquents
 
 **Solutions :**
 

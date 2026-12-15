@@ -430,8 +430,8 @@ La recherche par défilement n'est pas disponible
 2. Vérifiez que vous avez redémarré |Fess|.
 3. Consultez les journaux d'erreurs.
 
-Une erreur de délai d'attente se produit
----------------------------------------------
+Une erreur de dépassement du délai d'attente se produit
+-------------------------------------------------------
 
 1. Réduisez le paramètre ``num`` pour répartir le traitement.
 2. Affinez les conditions de recherche pour réduire la quantité de données récupérées.

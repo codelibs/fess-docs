@@ -9,7 +9,7 @@ L'exploration de fichiers permet d'enregistrer dans l'index de |Fess| les docume
 
 La page de configuration d'exploration de fichiers permet de gérer la configuration pour explorer les fichiers sur le système de fichiers ou les dossiers partagés sur le réseau.
 
-L'exploration cible est déterminée par le protocole spécifié dans le « chemin » :
+Les cibles d'exploration sont déterminées par le protocole spécifié dans le « chemin » :
 
 - ``file:/`` … système de fichiers local ou monté
 - ``smb://`` … serveur de fichiers/dossier partagé Windows (SMB/CIFS)

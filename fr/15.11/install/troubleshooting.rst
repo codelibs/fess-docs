@@ -357,9 +357,9 @@ L'exploration est lente
 
    Augmentez le « Nombre de threads » de la configuration d'exploration dans l'écran d'administration. La valeur par défaut est 1 pour l'exploration Web et 5 pour l'exploration du système de fichiers.
 
-3. **Ajustez la valeur de délai d'attente**
+3. **Ajustez la valeur du délai d'attente**
 
-   Pour les sites à réponse lente, augmentez la valeur de délai d'attente.
+   Pour les sites à réponse lente, augmentez la valeur du délai d'attente.
 
 Problèmes de données
 =====================

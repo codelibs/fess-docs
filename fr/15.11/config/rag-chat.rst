@@ -347,7 +347,7 @@ Considérations sur le contrôle de la concurrence
 - Tenez compte également des limitations de débit côté fournisseur LLM
 - Dans les environnements à forte charge, il est recommandé de configurer des valeurs plus petites
 - Lorsque la limite de concurrence est atteinte, les requêtes entrent dans une file d'attente et sont traitées séquentiellement
-- Si l'attente d'un permis dépasse ``concurrency.wait.timeout``, la requête échoue avec une erreur de délai d'attente
+- Si l'attente d'un permis dépasse ``concurrency.wait.timeout``, la requête échoue avec une erreur de dépassement du délai d'attente
 
 Mode d'historique de conversation
 =================================
@@ -543,7 +543,7 @@ Exemple de requête :
    * - ``done``
      - Traitement terminé (``{ session_id, html_content? }``). ``html_content`` contient la chaîne HTML rendue depuis Markdown
    * - ``error``
-     - Échec terminal en cours de stream (``{ phase?, message, error_code }``). Délai d'attente, dépassement de la longueur de contexte, modèle introuvable, réponse invalide, erreur de connexion, etc.
+     - Échec terminal en cours de stream (``{ phase?, message, error_code }``). Délai d'attente dépassé, dépassement de la longueur de contexte, modèle introuvable, réponse invalide, erreur de connexion, etc.
 
 Effacer une session
 --------------------

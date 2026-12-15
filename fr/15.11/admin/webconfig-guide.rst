@@ -5,7 +5,7 @@ Exploration Web (recherche de site Web)
 Présentation
 ============
 
-L'exploration Web permet de parcourir les sites Web publics ou les sites Web de l'intranet à l'aide du robot d'exploration Web, puis d'enregistrer les pages collectées dans l'index de |Fess| afin de les rendre disponibles pour une recherche en texte intégral (recherche de site Web). L'exploration de sites protégés par une authentification BASIC, DIGEST, NTLM ou par formulaire est également pris en charge.
+L'exploration Web permet de parcourir les sites Web publics ou les sites Web de l'intranet à l'aide du robot d'exploration Web, puis d'enregistrer les pages collectées dans l'index de |Fess| afin de les rendre disponibles pour une recherche en texte intégral (recherche de site Web). L'exploration de sites protégés par une authentification BASIC, DIGEST, NTLM ou par formulaire est également prise en charge.
 
 La page de configuration d'exploration Web configure l'exploration Web.
 

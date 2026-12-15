@@ -350,8 +350,8 @@ Un seul document est indexé
 
 Voir « Valeurs déduites de l'emplacement du dump ». Vérifiez que le script définit ``url`` pour chaque page.
 
-L'exploration est trop long
----------------------------
+L'exploration est trop longue
+-----------------------------
 
 1. Commencez avec ``limit`` pour confirmer la configuration
 2. Utilisez ``source=cirrus``, ou ``text_extractor=regex`` pour un dump XML
