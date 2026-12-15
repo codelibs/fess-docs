@@ -354,6 +354,36 @@ Ergebnisse pro Shard, und der semantische Sucher ist zusätzlich auf
 kleinen Index fallen sie tendenziell größer aus, wenn die Suchmaschine die Fusion durchführt, weil
 die semantische Suche ihre Treffer beisteuert.
 
+.. _rank-fusion-collapse:
+
+Zusammenfassen von Ergebnissen und Rank Fusion
+==============================================
+
+„Doppelte Ergebnisse ausblenden“ (``result.collapsed``, ``minhash`` oder ``host``; siehe :doc:`../admin/general-guide`) wird nur auf die Anfrage des Hauptsuchers angewendet. Der semantische Sucher fasst seine Ergebnisse nicht zusammen. Bei Hybridsuche hat das die folgenden Auswirkungen.
+
+Führt |Fess| die Fusion durch (Standard):
+
+- Ein Dokument, das nur die semantische Suche gefunden hat, wird den fusionierten Ergebnissen auch dann hinzugefügt, wenn sein Host oder seine Gruppe ähnlicher Dokumente bereits unter den Treffern ist. Eine Antwort kann daher mehrere Treffer desselben Hosts enthalten.
+- ``record_count``, die Seitenzahl und die Trefferzahl des Suchprotokolls entsprechen der Zahl des Hauptsuchers plus der unter `Auswirkungen auf die Trefferzahl`_ beschriebenen Korrektur. Bei ``host`` ist es daher nicht die Zahl der Hosts.
+- Ein Treffer, den nur die semantische Suche gefunden hat, trägt weder ``collapsed_docs_count`` noch ``collapsed_docs_group``.
+
+Führt die Suchmaschine die Fusion durch (siehe :ref:`rank-fusion-engine`), wird das Zusammenfassen in der Suchmaschine angewendet, und die Treffer sowie ``record_count`` richten sich nach den Gruppen. Beachten Sie Folgendes.
+
+- ``collapsed_docs_count`` eines Treffers zählt auch die Dokumente seiner Gruppe, die die semantische Suche gefunden hat. Die Auflistung von ``collapse_group`` ist eine Schlüsselwortsuche (der semantische Sucher läuft dabei nicht). Sie kann daher weniger Dokumente enthalten, als der Treffer angekündigt hat, und bei einem Treffer, den nur die semantische Suche gefunden hat, keines.
+- Eine Seite, die nach der letzten Gruppe beginnt (zum Beispiel über einen veralteten Link), ist die Ausnahme zu der oben beschriebenen leeren Seite: Sie wird nicht leer beantwortet. |Fess| fusioniert diese Suche selbst, sodass die Seite nicht zusammengefasst wird.
+
+``minhash`` und in Chunks aufgeteilte Dokumente
+-----------------------------------------------
+
+Der Scheduler-Job **Content Chunk Vector Indexer** (siehe :doc:`search-semantic`) speichert den Text eines Dokuments in ``content`` als mehrere Chunks, und jeder Chunk erhält in ``content_minhash_bits`` eine eigene Signatur für ähnliche Inhalte. Ein Dokument, dessen Chunks sich unterscheiden, hat dort daher mehr als einen Wert, und ein Zusammenfassen nach ``minhash`` kann nicht nach einem Feld mit mehr als einem Wert gruppieren. Trifft eine Suche mit ``minhash`` auf ein solches Dokument, lehnt die Suchmaschine das Zusammenfassen ab, mit oder ohne Hybridsuche:
+
+- Bei einem einzigen Shard oder wenn jeder Shard ein solches Dokument enthält, schlägt die Suche fehl (``400`` ``invalid_request`` in der Such-API v2). Der Fehler wird nur auf DEBUG-Ebene protokolliert.
+- Bei mehreren Shards schlagen die Shards, die ein solches Dokument enthalten, fehl, und die Antwort wird mit ``partial`` auf ``true`` zurückgegeben, ohne die Treffer dieser Shards.
+
+Ein Dokument, das in nur einen Chunk aufgeteilt ist oder dessen Chunks denselben Text haben, ist nicht betroffen. ``host`` ist nicht betroffen. Wählen Sie ``host`` oder ``none``, wenn der Index in Chunks aufgeteilte Dokumente enthält.
+
+Muss eine zusammengefasste Antwort einen Treffer pro Gruppe enthalten, lassen Sie die semantische Suche für diesen Zweck ausgeschaltet (eine Suche mit angegebener Sortierreihenfolge ist ohnehin reine Schlüsselwortsuche), oder wählen Sie die Fusion in der Suchmaschine und bleiben Sie bei den Seiten der Antwort.
+
 Anwendungsbeispiele
 ===================
 

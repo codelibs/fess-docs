@@ -353,6 +353,36 @@ en un índice pequeño suelen
 ser mayores cuando la fusión la realiza el motor de búsqueda, porque la búsqueda semántica aporta
 sus resultados.
 
+.. _rank-fusion-collapse:
+
+Contracción de resultados y Rank Fusion
+=======================================
+
+«Contraer resultados duplicados» (``result.collapsed``, ``minhash`` o ``host``; consulte :doc:`../admin/general-guide`) se aplica únicamente a la consulta del buscador principal. El buscador semántico no contrae sus resultados. Esto tiene los siguientes efectos cuando se usa la búsqueda híbrida.
+
+Cuando |Fess| realiza la fusión (valor predeterminado):
+
+- Un documento que solo encontró la búsqueda semántica se añade a los resultados fusionados aunque su host o su grupo de documentos similares ya esté entre los resultados. Por ello, una misma respuesta puede contener varios resultados del mismo host.
+- ``record_count``, el número de páginas y el número de resultados del registro de búsqueda son el número del buscador principal más el ajuste descrito en `Impacto en el número de resultados`_. Con ``host``, por tanto, no son el número de hosts.
+- Un resultado que solo encontró la búsqueda semántica no lleva ``collapsed_docs_count`` ni ``collapsed_docs_group``.
+
+Cuando la fusión la realiza el motor de búsqueda (consulte :ref:`rank-fusion-engine`), la contracción se aplica en el motor de búsqueda, y los resultados y ``record_count`` siguen a los grupos. Tenga en cuenta lo siguiente.
+
+- ``collapsed_docs_count`` de un resultado cuenta también los documentos de su grupo que encontró la búsqueda semántica. El listado de ``collapse_group`` es una búsqueda por palabras clave (no ejecuta el buscador semántico), por lo que puede contener menos documentos que los anunciados por el resultado, y ninguno si el resultado solo lo encontró la búsqueda semántica.
+- Una página que empieza después del último grupo (por ejemplo, desde un enlace obsoleto) es la excepción a la página vacía descrita más arriba: no se responde vacía. |Fess| realiza por sí mismo la fusión de esa búsqueda, por lo que la página no se contrae.
+
+``minhash`` y documentos divididos en chunks
+--------------------------------------------
+
+El trabajo del programador **Content Chunk Vector Indexer** (consulte :doc:`search-semantic`) almacena el texto de un documento en ``content`` como varios chunks, y cada chunk recibe su propia firma de contenido similar en ``content_minhash_bits``. Por ello, un documento cuyos chunks difieren tiene más de un valor en ese campo, y una contracción por ``minhash`` no puede agrupar por un campo con más de un valor. Cuando una búsqueda con ``minhash`` encuentra un documento así, el motor de búsqueda rechaza la contracción, con o sin búsqueda híbrida:
+
+- Con un solo shard, o cuando todos los shards contienen un documento así, la búsqueda falla (``400`` ``invalid_request`` en la API de búsqueda v2). El error se registra solo en el nivel DEBUG.
+- Con varios shards, los shards que contienen un documento así fallan y la respuesta se devuelve con ``partial`` en ``true``, sin los resultados de esos shards.
+
+Un documento dividido en un único chunk, o cuyos chunks tienen el mismo texto, no se ve afectado. ``host`` no se ve afectado. Elija ``host`` o ``none`` cuando el índice contenga documentos divididos en chunks.
+
+Cuando una respuesta contraída deba contener un resultado por grupo, deje desactivada la búsqueda semántica para ese uso (una búsqueda que especifica un orden de clasificación ya es solo por palabras clave), o elija la fusión en el motor de búsqueda y limítese a las páginas de la respuesta.
+
 Ejemplos de uso
 ===============
 

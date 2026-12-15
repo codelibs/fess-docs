@@ -334,6 +334,36 @@ reports different counts and facet counts depending on ``rank.fusion.engine.enab
 small index they tend to be larger when the search engine performs the fusion, because semantic
 search contributes its hits.
 
+.. _rank-fusion-collapse:
+
+Result Collapsing and Rank Fusion
+=================================
+
+"Collapse Duplicate Results" (``result.collapsed``, ``minhash`` or ``host``; see :doc:`../admin/general-guide`) is applied to the query of the main searcher only. The semantic searcher does not collapse its results. This has the following effects when hybrid search is used.
+
+When |Fess| performs the fusion (the default):
+
+- A document that only semantic search found is added to the fused results even when its host or its group of similar documents is already among the hits, so one answer can hold several hits of the same host.
+- ``record_count``, the number of pages and the hit count of the search log are the count of the main searcher plus the adjustment described in `Impact on Hit Counts`_. With ``host`` they are therefore not the number of hosts.
+- A hit that only semantic search found carries no ``collapsed_docs_count`` or ``collapsed_docs_group``.
+
+When the search engine performs the fusion (see :ref:`rank-fusion-engine`), the collapse is applied in the search engine and the hits and ``record_count`` follow the groups. Keep the following in mind.
+
+- ``collapsed_docs_count`` of a hit counts the documents of its group that semantic search found as well. The listing of ``collapse_group`` is a keyword search (it does not run the semantic searcher), so it can hold fewer documents than the hit announced, and none for a hit that only semantic search found.
+- A page that starts after the last group (for example, from an outdated link) is the exception to the empty page described above: it is not returned empty. |Fess| fuses that search itself, so the page is not collapsed.
+
+``minhash`` and chunked documents
+---------------------------------
+
+The content chunk job (see :doc:`search-semantic`) stores the text of a document in ``content`` as several chunks, and each chunk gets its own similar-content signature in ``content_minhash_bits``. A document whose chunks differ therefore has more than one value there, and a collapse by ``minhash`` cannot group by a field with more than one value. When a search with ``minhash`` matches such a document, the search engine refuses the collapse, with or without hybrid search:
+
+- With one shard, or when every shard holds such a document, the search fails (``400`` ``invalid_request`` in the v2 search API). The error is logged only at DEBUG level.
+- With several shards, the shards that hold such a document fail and the answer is returned with ``partial`` set, without the hits of those shards.
+
+A document that is split into a single chunk, or whose chunks are the same text, is not affected. ``host`` is not affected. Choose ``host`` or ``none`` when the index holds chunked documents.
+
+When a collapsed answer must hold one hit per group, leave semantic search off for that use (a search that specifies a sort order is already keyword-only), or choose the search engine fusion and keep to the pages of the answer.
+
 Usage Examples
 ==============
 
