@@ -474,7 +474,7 @@ Chat API는 다음 3개의 엔드포인트를 제공합니다.
          -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
-         -d '{"message":"Fessのインストール方法を教えてください"}'
+         -d '{"message":"Fess 설치 방법을 알려 주세요"}'
 
 응답 예:
 
@@ -484,11 +484,11 @@ Chat API는 다음 3개의 엔드포인트를 제공합니다.
       "response": {
         "status": 0,
         "session_id": "abc123",
-        "content": "Fessのインストール方法は...",
+        "content": "Fess를 설치하려면...",
         "sources": [
           {
             "rank": 1,
-            "title": "インストールガイド",
+            "title": "설치 가이드",
             "url": "https://...",
             "doc_id": "...",
             "snippet": "..."
@@ -518,7 +518,7 @@ Chat API는 다음 3개의 엔드포인트를 제공합니다.
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
          --no-buffer \
-         -d '{"message":"Fessの特徴を教えてください"}'
+         -d '{"message":"Fess의 특징을 알려 주세요"}'
 
 SSE 이벤트:
 

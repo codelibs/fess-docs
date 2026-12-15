@@ -129,7 +129,7 @@ POST /chat
 .. code-block:: json
 
     {
-      "message": "Fessとは何ですか？",
+      "message": "Fess란 무엇입니까?",
       "session_id": "abc123def456",
       "fields": {
         "label": "news"
@@ -200,14 +200,14 @@ POST /chat
       "response": {
         "status": 0,
         "session_id": "abc123def456",
-        "content": "Fessは全文検索サーバーです。主な特徴として...",
+        "content": "Fess는 전문 검색 서버입니다. 주요 특징으로는...",
         "sources": [
           {
             "rank": 1,
-            "title": "Fessの概要",
+            "title": "Fess 개요",
             "url": "https://fess.codelibs.org/ja/overview.html",
             "doc_id": "abcdef0123456789",
-            "snippet": "Fessは...",
+            "snippet": "Fess는...",
             "url_link": "https://fess.codelibs.org/ja/overview.html",
             "go_url": "/go/?docId=abcdef0123456789"
           }
@@ -257,7 +257,7 @@ cURL 예
          -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
-         -d '{"message":"Fessとは何ですか？","session_id":"abc123def456"}'
+         -d '{"message":"Fess란 무엇입니까?","session_id":"abc123def456"}'
 
 POST /chat/stream
 =================
@@ -311,13 +311,13 @@ SSE 스트림 예:
 ::
 
     event: phase
-    data: {"phase":"search","status":"start","message":"Searching documents...","keywords":"Fess インストール"}
+    data: {"phase":"search","status":"start","message":"Searching documents...","keywords":"Fess 설치"}
 
     event: chunk
-    data: {"content":"Fessは"}
+    data: {"content":"Fess는"}
 
     event: sources
-    data: {"sources":[{"rank":1,"title":"インストールガイド","url":"https://fess.codelibs.org/ja/install.html"}]}
+    data: {"sources":[{"rank":1,"title":"설치 가이드","url":"https://fess.codelibs.org/ja/install.html"}]}
 
     event: done
     data: {"session_id":"abc123def456"}
@@ -364,7 +364,7 @@ cURL 예
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
          --no-buffer \
-         -d '{"message":"Fessの特徴を教えてください"}'
+         -d '{"message":"Fess의 특징을 알려 주세요"}'
 
 DELETE /chat/sessions/{session_id}
 ==================================

@@ -54,9 +54,9 @@ v2 의 응답은 ``response`` 엔벨로프로 반환됩니다.
         "page_number": 1,
         "data": [
           {
-            "title": "Fess - オープンソース全文検索サーバー",
+            "title": "Fess - 오픈소스 엔터프라이즈 검색 서버",
             "url": "https://fess.codelibs.org/ja/",
-            "content_description": "<strong>Fess</strong>は簡単に構築できる...",
+            "content_description": "<strong>Fess</strong>는 간단하게 구축할 수 있는...",
             "host": "fess.codelibs.org",
             "mimetype": "text/html"
           }
@@ -191,8 +191,8 @@ Python
         return response.json()
 
     # 사용 예
-    results = search("Fess 検索")
-    print(f"ヒット件数: {results['response']['record_count']}")
+    results = search("Fess 검색")
+    print(f"히트 건수: {results['response']['record_count']}")
     for doc in results["response"]["data"]:
         print(f"- {doc['title']}")
         print(f"  URL: {doc['url']}")
@@ -213,8 +213,8 @@ JavaScript (Node.js)
     }
 
     // 使用例
-    search('Fess 検索').then(results => {
-      console.log(`ヒット件数: ${results.response.record_count}`);
+    search('Fess 검색').then(results => {
+      console.log(`히트 건수: ${results.response.record_count}`);
       results.response.data.forEach(doc => {
         console.log(`- ${doc.title}`);
         console.log(`  URL: ${doc.url}`);
@@ -251,7 +251,7 @@ Java
 
         public static void main(String[] args) throws Exception {
             FessApiClient client = new FessApiClient();
-            String result = client.search("Fess 検索");
+            String result = client.search("Fess 검색");
             System.out.println(result);
         }
     }
