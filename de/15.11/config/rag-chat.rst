@@ -51,7 +51,7 @@ Kerneinstellungen (fess_config.properties)
 -------------------------------------------
 
 Grundlegende Einstellungen zur Aktivierung der KI-Suchmodus-Funktion.
-Konfiguration in ``app/WEB-INF/conf/fess_config.properties``.
+Konfiguration in ``app/WEB-INF/classes/fess_config.properties``.
 
 ::
 
@@ -591,7 +591,7 @@ KI-Zusammenfassung aktivieren
 -----------------------------
 
 1. Installieren Sie das ``fess-llm-*``-Plugin des LLM-Anbieters und wählen Sie ihn mit ``rag.llm.name`` aus (siehe :doc:`llm-overview`).
-2. Setzen Sie Folgendes in ``app/WEB-INF/conf/fess_config.properties`` (in Docker ``-Dfess.config.rag.summary.enabled=true`` in ``FESS_JAVA_OPTS`` oder die Umgebungsvariable ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true``) und starten Sie |Fess| neu.
+2. Setzen Sie Folgendes in ``app/WEB-INF/classes/fess_config.properties`` (in Docker ``-Dfess.config.rag.summary.enabled=true`` in ``FESS_JAVA_OPTS`` oder die Umgebungsvariable ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true``) und starten Sie |Fess| neu.
 
    ::
 
@@ -672,7 +672,7 @@ und der Aufruf von ``/chat`` leitet zur Startseite zurück.
 1. Ist ``rag.chat.enabled=true`` gesetzt?
 
    - Docker: ``-Dfess.config.rag.chat.enabled=true`` in ``FESS_JAVA_OPTS`` enthalten?
-   - Paketinstallation: in ``app/WEB-INF/conf/fess_config.properties`` gesetzt?
+   - Paketinstallation: in ``app/WEB-INF/classes/fess_config.properties`` gesetzt?
 
 2. Ist das passende ``fess-llm-*``-Plugin installiert?
 

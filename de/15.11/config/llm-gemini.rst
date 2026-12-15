@@ -85,7 +85,7 @@ Die Auswahl des LLM-Anbieters (``rag.llm.name``) erfolgt über die Administratio
 fess_config.properties konfigurieren
 -------------------------------------
 
-Fügen Sie die Aktivierungseinstellung für die KI-Suchmodus-Funktion in ``app/WEB-INF/conf/fess_config.properties`` hinzu.
+Fügen Sie die Aktivierungseinstellung für die KI-Suchmodus-Funktion in ``app/WEB-INF/classes/fess_config.properties`` hinzu.
 
 ::
 
@@ -107,7 +107,7 @@ Minimalkonfiguration
     # LLM-Anbieter auf Gemini setzen
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -130,7 +130,7 @@ Empfohlene Konfiguration (Produktionsumgebung)
     # LLM-Anbieter auf Gemini setzen
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
