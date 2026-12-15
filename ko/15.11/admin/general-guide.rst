@@ -319,7 +319,7 @@ OpenID Connect 공급자의 클라이언트 ID를 지정합니다.
 클라이언트 암호
 :::::::::::::::
 
-OpenID Connect 공급자의 클라이언트 시크릿을 지정합니다.
+OpenID Connect 공급자의 클라이언트 암호(클라이언트 시크릿)를 지정합니다.
 
 권한 부여 서버 URL
 ::::::::::::::::::
@@ -339,7 +339,7 @@ OpenID Connect의 리다이렉트 URL을 지정합니다.
 범위
 ::::
 
-OpenID Connect의 스코프를 지정합니다.
+OpenID Connect의 범위(스코프)를 지정합니다.
 
 베이스 URL
 ::::::::::
@@ -531,7 +531,7 @@ Microsoft Entra ID의 애플리케이션(클라이언트) ID를 지정합니다.
 클라이언트 암호
 :::::::::::::::
 
-Microsoft Entra ID의 클라이언트 시크릿을 지정합니다.
+Microsoft Entra ID의 클라이언트 암호(클라이언트 시크릿)를 지정합니다.
 
 회신 URL
 ::::::::
