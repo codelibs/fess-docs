@@ -131,7 +131,7 @@ compat模式和strict模式
 --------
 
 ``script.ognl.allowed.classes`` 按完整类名精确匹配，或按包名、类名后加 ``.`` 进行前缀匹配。
-例如，``java.time`` 允许 ``java.time.LocalDate`` 在内的该包下的所有类。默认值如下。
+例如，``java.time`` 允许包括 ``java.time.LocalDate`` 在内的该包下的所有类。默认值如下。
 
 ``java.lang.Math`` 、 ``java.lang.String`` 、 ``java.lang.Boolean`` 、 ``java.lang.Integer`` 、
 ``java.lang.Long`` 、 ``java.lang.Float`` 、 ``java.lang.Double`` 、 ``java.lang.Number`` 、
@@ -159,4 +159,4 @@ compat模式和strict模式
 
 .. warning::
    ``strict`` 模式限制的是表达式能够访问的类和成员，并不会把表达式与传给它的对象隔离开。
-   如果将 |Fess| 的辅助对象或实体作为参数传入，则在两种模式下，表达式都可以调用其public方法。
+   如果将 |Fess| 的帮助器或实体作为参数传入，则在两种模式下，表达式都可以调用其public方法。

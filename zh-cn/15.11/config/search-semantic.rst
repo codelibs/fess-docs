@@ -278,7 +278,7 @@ opensearch 提供商的连接配置
 ``openai`` 与 ``gemini`` 提供商的配置方式相同，
 分别对应 ``content_chunker.embedding.openai.`` 和 ``content_chunker.embedding.gemini.`` 前缀。
 完整的配置项列表请参阅各插件自身的文档。``bedrock`` 提供商使用 ``content_chunker.embedding.bedrock.``
-前缀，并且 ``content_chunker.embedding.dimension`` 必须是所配置模型能够生成的大小，
+前缀，并且 ``content_chunker.embedding.dimension`` 必须设置为所配置模型能够输出的维度，
 请参阅 :doc:`llm-bedrock`。
 
 配置步骤（以 opensearch 提供商为例）
@@ -632,7 +632,7 @@ Vector Indexer** 会在启动时自动注册，但由于默认处于禁用状态
          "script": {"source": "ctx._source.remove(\"content_vector\")"}
        }'
 
-   之后，请在「系统信息」→「维护」下运行「重新索引」，然后启用并运行 Content Chunk Vector
+   之后，请在“系统信息”→“维护”下运行“重新索引”，然后启用并运行 Content Chunk Vector
    Indexer 作业，重新生成向量。
 
 注意事项
@@ -693,8 +693,8 @@ Vector Indexer** 会在启动时自动注册，但由于默认处于禁用状态
 磁盘使用量
 ----------
 
-除搜索索引结构外，分块向量还会保留在 ``_source`` 中，因此每个文档会额外消耗与「分块数 ×
-向量维度」成正比的磁盘空间。如果磁盘空间成为问题，请调整 ``content_chunker.length.chunk_size``
+除搜索索引结构外，分块向量还会保留在 ``_source`` 中，因此每个文档会额外消耗与“分块数 ×
+向量维度”成正比的磁盘空间。如果磁盘空间成为问题，请调整 ``content_chunker.length.chunk_size``
 或 ``content_chunker.max_chunks_per_document``\ 。
 
 chunk-only 模式
@@ -715,7 +715,7 @@ chunk-only 模式
 ``/etc/fess/fess_config.properties``）中覆盖（有关 JVM 选项的概念，请参阅
 :doc:`setup-memory`）。
 
-同样的无限制默认值，在使用按量计费的嵌入提供商（``openai``、``gemini``、``bedrock``）时还会带来成本上的影响：首次索引器运行会一次性为现有语料库全部生成嵌入，相应的费用也会一次性产生。如果希望将费用分摊到多次运行中，请为 ``content_chunker.job.max_documents_per_run`` 设置一个有限值。
+同样的无限制默认值，在使用按量计费的嵌入提供商（如 ``openai``、``gemini``、``bedrock`` 等）时还会带来成本上的影响：首次索引器运行会一次性为现有语料库全部生成嵌入，相应的费用也会一次性产生。如果希望将费用分摊到多次运行中，请为 ``content_chunker.job.max_documents_per_run`` 设置一个有限值。
 
 参考信息
 ========

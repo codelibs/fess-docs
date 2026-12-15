@@ -386,7 +386,7 @@ Rank Fusion 在结合关键词搜索与语义搜索的混合搜索中尤为有�
    跳过条件的详细信息请参阅 :doc:`search-semantic`\ 。
 3. 分别确认各搜索类型的结果
 4. 调整 ``rank.fusion.rank_constant`` 的值
-5. 在翻页较深的页面（``起始位置 × 2`` 大于等于 ``rank.fusion.window_size`` 的位置，默认情况下为第 101 条之后）不会执行融合，仅使用主搜索器进行搜索。若希望在更多页面上获得融合结果，
+5. 在翻页较深的页面（``起始位置 × 2`` 大于等于 ``rank.fusion.window_size`` 的位置，默认情况下为第 101 条起）不会执行融合，仅使用主搜索器进行搜索。若希望在更多页面上获得融合结果，
    请增大 ``rank.fusion.window_size``\ 。由搜索引擎执行融合时没有此分界，
    最多 ``rank.fusion.pagination_depth`` 条结果以内的所有页面都会被融合（请参阅
    :ref:`rank-fusion-engine`\ ）。

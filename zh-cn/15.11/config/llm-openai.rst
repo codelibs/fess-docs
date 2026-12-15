@@ -1,6 +1,6 @@
-===========================
-OpenAI配置（AI 搜索 / RAG）
-===========================
+==========================
+OpenAI配置（AI搜索 / RAG）
+==========================
 
 概述
 ====
@@ -89,6 +89,13 @@ OpenAI集成功能以插件形式提供。使用前需要安装 ``fess-llm-opena
 最小配置
 --------
 
+``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）：
+
+::
+
+    # 将LLM提供商设置为OpenAI
+    rag.llm.name=openai
+
 ``app/WEB-INF/classes/fess_config.properties``：
 
 ::
@@ -102,15 +109,15 @@ OpenAI集成功能以插件形式提供。使用前需要安装 ``fess-llm-opena
     # 使用的模型
     rag.llm.openai.model=gpt-5-mini
 
+推荐配置（生产环境）
+--------------------
+
 ``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）：
 
 ::
 
-    # 将LLM提供商设置为OpenAI
+    # LLM提供商设置
     rag.llm.name=openai
-
-推荐配置（生产环境）
---------------------
 
 ``app/WEB-INF/classes/fess_config.properties``：
 
@@ -133,13 +140,6 @@ OpenAI集成功能以插件形式提供。使用前需要安装 ``fess-llm-opena
 
     # 并发请求数限制
     rag.llm.openai.max.concurrent.requests=5
-
-``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）：
-
-::
-
-    # LLM提供商设置
-    rag.llm.name=openai
 
 配置项
 ======
@@ -452,7 +452,7 @@ OpenAI官方端点（ ``https://api.openai.com`` ）通过 ``Authorization: Bear
 通过 JVM 选项配置
 =================
 
-出于安全考虑，建议通过环境变量 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 而非签入文件来配置 API 密钥。如果将其作为 JVM 选项 ``-Dfess.config.rag.llm.openai.api.key`` 传递，该值会显示在进程列表（``ps`` 和 ``docker top``）中，并且启动时会写入警告。变量的命名方式请参见 :ref:`config-env-override`。
+出于安全考虑，建议通过环境变量 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 而不是通过文件来配置 API 密钥。如果将其作为 JVM 选项 ``-Dfess.config.rag.llm.openai.api.key`` 传递，该值会显示在进程列表（``ps`` 和 ``docker top``）中，并且启动时会写入警告。变量的命名方式请参见 :ref:`config-env-override`。
 
 Docker环境
 ----------
@@ -465,7 +465,7 @@ overlay 文件 ``compose-openai.yaml``\ 。最小步骤：
     export OPENAI_API_KEY="sk-..."
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
-改写为通过环境变量传递 API 密钥的 ``compose-openai.yaml`` （自行编写等价配置时的参考）：
+以 ``compose-openai.yaml`` 为基础、改为通过环境变量传递 API 密钥的示例（自行编写等价配置时的参考）：
 
 .. code-block:: yaml
 
@@ -552,7 +552,7 @@ OpenAI客户端会共享 |Fess| 整体的HTTP代理配置。请在 ``fess_config
 模型选择指南
 ============
 
-根据使用目的的模型选择指南。
+以下是按使用目的选择模型的参考。
 
 .. list-table::
    :header-rows: 1

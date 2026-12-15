@@ -108,7 +108,7 @@ Slack 使用 ``message.*``，不同连接器的前缀各不相同。
 ========
 
 以下是 JavaScript 的基本语法示例。注释使用 ``//`` （行注释）或
-``/* */`` （块注释）。请注意，以 ``#`` 开头的注释在 JavaScript 中同样不可使用。
+``/* */`` （块注释）。请注意，以 ``#`` 开头的注释在 JavaScript 中不可使用。
 
 变量访问
 --------
@@ -244,6 +244,6 @@ Slack 使用 ``message.*``，不同连接器的前缀各不相同。
 
 - :doc:`scripting-javascript` - JavaScript 脚本指南
 - :doc:`scripting-groovy` - Groovy 脚本指南（插件）
-- :doc:`scripting-ognl` - OGNL脚本指南（插件）
+- :doc:`scripting-ognl` - OGNL 脚本指南（插件）
 - :doc:`../admin/dataconfig-guide` - 数据存储配置指南
 - :doc:`../admin/scheduler-guide` - 调度器配置指南

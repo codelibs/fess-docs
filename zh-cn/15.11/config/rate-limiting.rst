@@ -29,7 +29,7 @@ HTTP请求的速率限制
     # 启用速率限制（默认: false）
     rate.limit.enabled=true
 
-    # 每个IP地址每个窗口的最大请求数（默认: 100）
+    # 每个窗口的最大请求数（默认: 100）
     rate.limit.requests.per.window=100
 
     # 窗口大小（毫秒）（默认: 60000）

@@ -106,7 +106,7 @@ Linux 环境：
 此配置将使您可以通过 ``http://localhost:8080/search/`` 访问。
 
 .. warning::
-   ``FESS_CONTEXT_PATH`` 环境变量仅在 Linux 环境中可用。在 Windows 环境中，请直接编辑 ``bin\fess.in.bat`` 中的 ``-Dfess.context.path``\ 。
+   ``FESS_CONTEXT_PATH`` 环境变量仅在 Linux 环境中可用。在 Windows 环境中，请直接编辑 ``bin\fess.in.bat``\ 。
 
 .. warning::
    变更上下文路径后，还需要正确配置静态文件的路径。

@@ -146,7 +146,7 @@ OR搜索再搜索阈值
 ==========
 
 用此处指定的字符串分隔句子，实现自然的高亮显示。
-指定的字符串以u为起始分隔符，转换为Unicode字符。
+指定的字符串以u作为起始分隔符，用Unicode字符表示。
 ::
 
     query.highlight.terminal.chars=u0021u002Cu002Eu003Fu0589u061Fu06D4u0700u0701u0702u0964u104Au104Bu1362u1367u1368u166Eu1803u1809u203Cu203Du2047u2048u2049u3002uFE52uFE57uFF01uFF0EuFF1FuFF61

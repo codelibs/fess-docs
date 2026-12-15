@@ -33,7 +33,7 @@ SAML认证的工作原理
    如果要在IdP侧放置磁贴，请将其链接指向\ |Fess|\ 的\ ``/sso/``\ 端点。
 
    请注意，在15.7中，若设置了\ ``tomcat.sameSiteCookies=none``\ ，IdP发起的登录会碰巧可用：
-   |Fess|\ 会将无法匹配的响应退回给IdP，而IdP会立即返回一个经过请求的断言。
+   |Fess|\ 会将无法匹配的响应退回给IdP，而IdP会立即返回SP发起（SP-Initiated）的断言。
    15.8不再执行这种退回，因此IdP发起的登录无法使用。
 
 有关基于角色的搜索集成，请参阅 :doc:`security-role`。
@@ -326,20 +326,6 @@ Keycloak 默认发送这种形式的断言：除非启用其角色映射器和�
    ``saml.security.allow_deprecated_alg=true``\ 或\ ``saml.security.allow_rsa_1_5=true``\ ），
    在加载SAML设置时会向日志输出\ ``Insecure SAML settings: ...``\ 警告。
 
-.. list-table::
-   :header-rows: 1
-   :widths: 35 45 20
-
-   * - 属性
-     - 描述
-     - 默认值
-   * - ``saml.session.end_with_idp``
-     - IdP会话结束时，同时结束 |Fess| 的登录，结束时间为断言的 ``SessionNotOnOrAfter`` 加上 ``saml.security.clock_drift``。``false`` 表示关闭
-     - ``true``
-
-.. note::
-   IdP不发送 ``SessionNotOnOrAfter`` 时，此设置不起作用。当IdP将其会话上限设为较短时间时（Keycloak的默认值为10小时），用户可能比以前更早被登出。在IdP处登出并不会在该时间之前结束 |Fess| 的登录。登录以这种方式结束时，审计日志中会写入原因为 ``idp_session_ended`` 的 ``SESSION_END`` 记录（参见 :doc:`../install/security`）。
-
 签名设置
 --------
 
@@ -382,6 +368,20 @@ Keycloak 默认发送这种形式的断言：除非启用其角色映射器和�
    仅当IdP无法对其签名时，才设置\ ``saml.security.want_logout_signed=false``\ 。
    单点登出服务（``/sso/logout``）接受重定向绑定（GET）和POST绑定。
    请同时在IdP侧为POST绑定注册\ ``/sso/logout``\ URL；IdP向断言消费者服务POST的LogoutResponse不会被识别。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 45 20
+
+   * - 属性
+     - 描述
+     - 默认值
+   * - ``saml.session.end_with_idp``
+     - IdP会话结束时，同时结束 |Fess| 的登录，结束时间为断言的 ``SessionNotOnOrAfter`` 加上 ``saml.security.clock_drift``。``false`` 表示关闭
+     - ``true``
+
+.. note::
+   IdP不发送 ``SessionNotOnOrAfter`` 时，此设置不起作用。当IdP将其会话上限设为较短时间时（Keycloak的默认值为10小时），用户可能比以前更早被登出。在IdP处登出并不会在该时间之前结束 |Fess| 的登录。登录以这种方式结束时，审计日志中会写入原因为 ``idp_session_ended`` 的 ``SESSION_END`` 记录（参见 :doc:`../install/security`）。
 
 加密设置
 --------
@@ -468,7 +468,7 @@ SP证书与私钥配置
    :widths: 45 55
 
    * - 属性
-     - 现在
+     - 当前处理
    * - ``saml.security.reject_deprecated_alg``
      - SHA-1签名默认被拒绝；``saml.security.allow_deprecated_alg=true`` 可接受
    * - ``saml.security.allowed_key_transport_algorithms``
@@ -564,8 +564,8 @@ IdP返回的SAML响应会根据记录的ID进行校验。
 常见问题和解决方案
 ------------------
 
-认证后无法返回Fess
-~~~~~~~~~~~~~~~~~~
+认证后无法返回 |Fess|
+~~~~~~~~~~~~~~~~~~~~~
 
 - 验证ACS URL是否在IdP侧正确配置
 - 确保\ ``saml.sp.base.url``\ 的值与IdP配置匹配
@@ -615,14 +615,14 @@ Destination或Recipient验证失败
 当SAML认证失败时，原因始终会作为警告输出到日志中。
 ``saml.debug`` 属性没有任何效果。
 
-要输出详细的SAML相关日志，请在 ``app/WEB-INF/classes/log4j2.xml`` 中添加以下logger：
+要输出详细的SAML相关日志，请在 ``app/WEB-INF/classes/log4j2.xml`` 中添加以下日志记录器：
 
 ::
 
     <Logger name="org.codelibs.fess.sso.saml" level="DEBUG"/>
 
-参考
-====
+参考信息
+========
 
 - :doc:`security-role` - 基于角色的搜索配置
 - :doc:`sso-oidc` - 关于使用OpenID Connect进行SSO配置

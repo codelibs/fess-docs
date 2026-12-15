@@ -38,13 +38,13 @@
 
 索引生成时，将纬度和经度用逗号分隔设置到 ``location`` 字段中。
 
-**格式:**
+**格式：**
 
 ::
 
     纬度,经度
 
-**示例:**
+**示例：**
 
 ::
 
@@ -58,7 +58,7 @@
 
 使用数据存储爬取时，从具有位置信息的数据源将经纬度设置到 ``location`` 字段。
 
-**示例: 从数据库获取**
+**示例：从数据库获取**
 
 如果纬度和经度分别保存在不同的列中，请在 SQL 中将其拼接为逗号分隔的字符串。
 数据存储的参数是每行一项，因此请在 ``sql=`` 之后用一行写出 SQL
@@ -226,7 +226,7 @@ v2 JSON 搜索 API（``/api/v2/search``）同样支持位置信息搜索。
 Web 应用程序实现
 ----------------
 
-JavaScript 获取当前位置并执行搜索的示例：
+使用 JavaScript 获取当前位置并执行搜索的示例：
 
 .. code-block:: javascript
 
@@ -250,7 +250,7 @@ Google 地图集成
 
 .. note::
    此示例从搜索结果中引用 ``location`` 字段。需要事先设置
-   ``query.additional.response.fields=location`` 和 ``query.additional.api.response.fields=location``,
+   ``query.additional.response.fields=location`` 和 ``query.additional.api.response.fields=location``，
    以便在响应中包含经纬度。
 
 .. code-block:: javascript
@@ -325,7 +325,7 @@ API 响应中不包含位置信息
 ------------------------
 
 ``location`` 字段默认不包含在 API 响应中。
-如需在搜索结果中包含经纬度，请在 ``fess_config.properties`` 中同时设置 ``query.additional.response.fields=location`` 和 ``query.additional.api.response.fields=location``,
+如需在搜索结果中包含经纬度，请在 ``fess_config.properties`` 中同时设置 ``query.additional.response.fields=location`` 和 ``query.additional.api.response.fields=location``，
 并重启 |Fess|\ 。
 
 位置信息未正确注册

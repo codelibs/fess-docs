@@ -100,7 +100,7 @@ NOT 搜索
 - ``url``：文档 URL
 - ``filetype``：文件类型（例：pdf, html, doc）
 - ``label``：标签（分类）
-- ``mimetype``: MIME 类型（例：text/html, application/pdf）
+- ``mimetype``：MIME 类型（例：text/html, application/pdf）
 - ``filename``：文件名
 - ``host``：主机名
 - ``site``：站点（主机名与路径的组合）
@@ -113,7 +113,7 @@ NOT 搜索
 
 可以使用通配符进行搜索。
 
-- ``*``: 0个或多个任意字符
+- ``*``：0个或多个任意字符
 - ``?``：任意单个字符
 
 ::

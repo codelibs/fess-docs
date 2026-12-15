@@ -83,7 +83,7 @@
 搜索结果以 NDJSON（Newline Delimited JSON）格式返回。
 每行以 JSON 格式输出一个文档。
 
-**示例:**
+**示例：**
 
 ::
 
@@ -188,7 +188,7 @@ NDJSON 格式
 Content-Type 为 ``application/x-ndjson; charset=UTF-8``\ 。
 每行表示以 ``{"data": {...}}`` 形式包装的一个文档。
 
-**示例:**
+**示例：**
 
 ::
 
@@ -229,7 +229,7 @@ Content-Type 为 ``application/x-ndjson; charset=UTF-8``\ 。
 - ``site``：站点
 - ``last_modified``：最后更新时间
 - ``timestamp``：时间戳
-- ``mimetype``: MIME 类型
+- ``mimetype``：MIME 类型
 - ``filetype``：文件类型
 - ``filename``：文件名
 - ``created``：创建时间

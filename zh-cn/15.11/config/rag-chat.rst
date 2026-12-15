@@ -12,7 +12,7 @@ AI搜索模式功能配置
 AI搜索模式（RAG：检索增强生成）是通过LLM（大型语言模型）扩展 |Fess| 搜索结果，以对话形式提供信息的功能。用户可以用自然语言提问，获得基于搜索结果的详细回答。
 
 |Fess| 15.6 中，LLM功能已作为 ``fess-llm-*`` 插件分离提供。
-核心配置及LLM提供商专属配置在 ``fess_config.properties`` 中进行，LLM提供商名称（ ``rag.llm.name`` ）在 ``system.properties`` 或管理界面中进行。
+核心配置及LLM提供商专属配置在 ``fess_config.properties`` 中进行，LLM提供商的选择（ ``rag.llm.name`` ）仅在 ``system.properties`` 或管理界面中进行。
 
 搜索流水线
 ==========
@@ -138,7 +138,7 @@ SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）
 
 .. note::
 
-   API 密钥（``rag.llm.*.api.key``）请通过 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` 之类的环境变量传递，而不要作为 ``-D`` 选项传递（参见 :ref:`config-env-override`）。如果像上表中的 ``-Dfess.config.rag.llm.gemini.api.key=...`` 这样指定，该值会显示在进程列表中，并且启动时会写入警告。
+   API 密钥（``rag.llm.*.api.key``）请通过 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` 之类的环境变量传递，而不要作为 ``-D`` 选项传递（参见 :ref:`config-env-override`）。如果像上表中的 ``-Dfess.config.rag.llm.gemini.api.key=...`` 这样指定，该值会显示在进程列表中，并且启动时会输出警告。
 
 .. note::
 
@@ -354,7 +354,7 @@ SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）
    * - 模式
      - 说明
    * - ``smart_summary``
-     - （默认）省略助手响应的正文，每轮仅保留过去的搜索查询和参照文档的标题（最多 ``rag.chat.history.titles.max.count`` 条）
+     - （默认）省略助手响应的正文，每轮仅保留过去的搜索查询和参照文档的标题（从开头起最多 ``rag.chat.history.titles.max.count`` 条）
    * - ``full``
      - 完整保留响应原文
    * - ``source_titles``
@@ -630,7 +630,7 @@ AI 摘要的设置
      - 提供已缓存摘要的秒数。设置为 ``0`` 以下的值将禁用缓存。
      - ``3600``
    * - ``rag.summary.max.tokens``
-     - LLM 为一条摘要可生成的令牌数的上限，在应用下述 ``summary`` 提示词类型的设置之后再施加。设置为 ``0`` 以下的值时，保持 LLM 插件为 ``summary`` 提示词类型所设置的值。
+     - LLM 为一条摘要可生成的 token 数的上限，在应用下述 ``summary`` 提示词类型的设置之后再施加。设置为 ``0`` 以下的值时，保持 LLM 插件为 ``summary`` 提示词类型所设置的值。
      - ``2048``
    * - ``api.summary.rate.limit.per.user.per.minute``
      - 每个用户（访客为每个客户端 IP）每分钟的摘要请求数上限。设置为 ``0`` 以下的值将禁用该限制。
