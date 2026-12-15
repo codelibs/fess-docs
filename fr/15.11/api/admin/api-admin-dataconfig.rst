@@ -95,7 +95,7 @@ Réponse
           {
             "id": "dataconfig_id_1",
             "name": "Database Crawler",
-            "description": "Crawler de base de données",
+            "description": "Robot d'exploration de base de données",
             "handler_name": "DatabaseDataStore",
             "handler_parameter": "driver=org.postgresql.Driver\nurl=jdbc:postgresql://localhost/mydb",
             "handler_script": "...",
@@ -131,7 +131,7 @@ Réponse
         "setting": {
           "id": "dataconfig_id_1",
           "name": "Database Crawler",
-          "description": "Crawler de base de données",
+          "description": "Robot d'exploration de base de données",
           "handler_name": "DatabaseDataStore",
           "handler_parameter": "driver=org.postgresql.Driver\nurl=jdbc:postgresql://localhost/mydb\nusername=dbuser\npassword=dbpass",
           "handler_script": "...",
@@ -267,7 +267,7 @@ Les requêtes de mise à jour nécessitent les mêmes champs obligatoires que la
      - ID de la configuration à mettre à jour
    * - ``version_no``
      - Oui
-     - Numéro de version pour le verrouillage optimiste (indiquer la valeur obtenue lors de la récupération du paramètre)
+     - Numéro de version pour le verrouillage optimiste (indiquer la valeur obtenue lors de la récupération de la configuration)
 
 Réponse
 -------

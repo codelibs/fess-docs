@@ -7,7 +7,7 @@ Présentation
 
 Cette page d'administration vous permet de gérer les paramètres de |Fess|.
 Vous pouvez modifier divers paramètres de |Fess| sans redémarrer |Fess|.
-Les paramètres sont répartis en onglets (Système, Robot d'exploration, Journalisation, Suggérer, LDAP, OpenID Connect, SAML, SPNEGO, Entra ID, Avis, Notification et Stockage). Les onglets sont enregistrés ensemble avec le bouton [Mettre à jour] au bas du formulaire.
+Les paramètres sont répartis en onglets (Système, Robot d'exploration, Journalisation, Suggérer, LDAP, OpenID Connect, SAML, SPNEGO, Entra ID, Avis, Notification et Stockage). Les paramètres de tous les onglets sont enregistrés ensemble avec le bouton [Mettre à jour] au bas du formulaire.
 
 Contenu de la configuration
 ===========================
@@ -50,10 +50,10 @@ Lorsque la réduction se fait par « Même hôte », le nombre de résultats et 
 Afficher la miniature
 :::::::::::::::::::::
 
-Configure l'activation de l'affichage des vignettes.
+Configure l'activation de l'affichage des miniatures.
 
-Propriétés système
-::::::::::::::::::
+Propriété système
+:::::::::::::::::
 
 Configure les propriétés système de |Fess|.
 Spécifiez au format ``key=value``, une par ligne.
@@ -321,10 +321,10 @@ ID client
 
 Spécifie l'ID client du fournisseur OpenID Connect.
 
-Secret client
-:::::::::::::
+Clé secrète client
+::::::::::::::::::
 
-Spécifie le secret client du fournisseur OpenID Connect.
+Spécifie la clé secrète client du fournisseur OpenID Connect.
 
 URL du serveur d'autorisation
 ::::::::::::::::::::::::::::::
@@ -381,8 +381,8 @@ URL SLO IdP (IdP SLO URL)
 
 Spécifie l'URL du service de déconnexion unique de l'IdP.
 
-Certificat X.509 IdP
-::::::::::::::::::::
+Certificat X.509 de l'IdP
+:::::::::::::::::::::::::
 
 Spécifie le certificat de clé publique X.509 pour la vérification de signature d'assertion SAML de l'IdP.
 Spécifiez uniquement le contenu encodé en Base64 sans les lignes ``-----BEGIN CERTIFICATE-----`` et ``-----END CERTIFICATE-----``.
@@ -415,13 +415,13 @@ Format NameID du SP
 
 Spécifie le format NameID utilisé dans les assertions SAML.
 
-Nom d'attribut de groupe
-::::::::::::::::::::::::
+Nom de l'attribut de groupe
+:::::::::::::::::::::::::::
 
 Spécifie le nom d'attribut pour récupérer les groupes de la réponse SAML.
 
-Nom d'attribut de rôle
-::::::::::::::::::::::
+Nom de l'attribut de rôle
+:::::::::::::::::::::::::
 
 Spécifie le nom d'attribut pour récupérer les rôles de la réponse SAML.
 
@@ -463,16 +463,16 @@ Module serveur de connexion
 
 Spécifie le nom du module de connexion serveur JAAS.
 
-Nom d'utilisateur de pré-authentification
-::::::::::::::::::::::::::::::::::::::::::
+Nom d'utilisateur de préauthentification
+:::::::::::::::::::::::::::::::::::::::::
 
-Spécifie le nom d'utilisateur pour la pré-authentification SPNEGO.
+Spécifie le nom d'utilisateur pour la préauthentification SPNEGO.
 Laisser le nom d'utilisateur et le mot de passe vides active la connexion du serveur basée sur un keytab.
 
-Mot de passe de pré-authentification
-:::::::::::::::::::::::::::::::::::::
+Mot de passe de préauthentification
+::::::::::::::::::::::::::::::::::::
 
-Spécifie le mot de passe pour la pré-authentification SPNEGO.
+Spécifie le mot de passe pour la préauthentification SPNEGO.
 
 Autoriser l'authentification Basic
 :::::::::::::::::::::::::::::::::::
@@ -533,10 +533,10 @@ ID client
 
 Spécifie l'ID d'application (client) pour Microsoft Entra ID.
 
-Secret client
-:::::::::::::
+Clé secrète client
+::::::::::::::::::
 
-Spécifie le secret client pour Microsoft Entra ID.
+Spécifie la clé secrète client pour Microsoft Entra ID.
 
 URL de réponse
 ::::::::::::::
@@ -554,10 +554,10 @@ TTL de l'état (State TTL)
 
 Spécifie la durée de vie (TTL) de l'état d'authentification.
 
-Champs de permissions
+Champs d'autorisation
 :::::::::::::::::::::
 
-Spécifie les champs pour récupérer les informations de permissions depuis Entra ID.
+Spécifie les champs pour récupérer les informations d'autorisation depuis Entra ID.
 
 Groupes par défaut
 ::::::::::::::::::
@@ -569,10 +569,10 @@ Rôles par défaut
 
 Spécifie les rôles par défaut à attribuer aux utilisateurs lors de l'authentification Entra ID.
 
-Utiliser le service de domaine
-:::::::::::::::::::::::::::::::
+Utiliser les services de domaine
+::::::::::::::::::::::::::::::::
 
-Spécifie s'il faut utiliser le service de domaine Entra ID.
+Spécifie s'il faut utiliser les services de domaine Entra ID.
 
 Avis
 ----
@@ -656,9 +656,9 @@ Type
 ::::
 
 Spécifie le type de stockage.
-Lorsque « Automatique » est sélectionné, le type de stockage est automatiquement déterminé à partir du point de terminaison.
+Lorsque « Auto » est sélectionné, le type de stockage est automatiquement déterminé à partir du point de terminaison.
 
-- **Automatique** : Détection automatique à partir du point de terminaison
+- **Auto** : Détection automatique à partir du point de terminaison
 - **S3** : Amazon S3 (nécessite le plugin ``fess-storage-s3``)
 - **GCS** : Google Cloud Storage (nécessite le plugin ``fess-storage-gcs``)
 
@@ -691,7 +691,7 @@ Région
 
 Spécifie la région S3 (ex. : ap-northeast-1).
 
-ID de projet
+ID du projet
 ::::::::::::
 
 Spécifie l'ID de projet Google Cloud pour GCS.

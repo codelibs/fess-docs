@@ -147,11 +147,11 @@ Structure des répertoires
     │   │   └── pager/       # Pagination
     │   ├── api/             # API REST (api/v2, etc.)
     │   ├── helper/          # Classes utilitaires
-    │   ├── crawler/         # Fonctionnalités liées au crawler
+    │   ├── crawler/         # Fonctionnalités liées au robot d'exploration
     │   ├── indexer/         # Traitement d'indexation
     │   ├── opensearch/      # Accès OpenSearch (généré par ESFlute/FreeGen)
     │   ├── llm/             # Intégration LLM
-    │   ├── ds/              # Connecteurs de datastore
+    │   ├── ds/              # Connecteurs de magasin de données
     │   ├── ingest/          # Ingest (traitement des données lors de l'indexation)
     │   ├── script/          # Moteur de script
     │   ├── entity/          # Entités

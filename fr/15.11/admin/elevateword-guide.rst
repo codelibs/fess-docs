@@ -39,8 +39,8 @@ Lecture
 
 Spécifie la lecture phonétique du mot candidat de suggestion.
 
-Permission
-::::::::::
+Autorisations
+:::::::::::::
 
 Configure les informations de rôle pour le mot.
 La suggestion n'est affichée que pour les utilisateurs ayant le rôle configuré.
@@ -53,10 +53,10 @@ La spécification par utilisateur est {user}nom_utilisateur, par rôle {role}nom
 :::::::::
 
 Configure l'étiquette pour le mot.
-Si une étiquette autre que celle configurée est sélectionnée, elle ne sera pas affichée dans les suggestions.
+Si une étiquette autre que celle configurée est sélectionnée, le mot ne sera pas affiché dans les suggestions.
 
-Valeur de boost
-:::::::::::::::
+Boost
+:::::
 
 Configure la valeur de boost pour le mot.
 
@@ -109,7 +109,7 @@ Décrivez les mots à élever à partir de la deuxième ligne.
     "fess","ふぇす","{role}role1","label1","100"
 
 .. note::
-   Dans la colonne Permissions, indiquez chaque valeur avec ``{role}``, ``{user}`` ou ``{group}``, par exemple ``{role}role1`` (séparez plusieurs valeurs par des virgules). Une valeur sans préfixe, comme ``role1``, n'est pas traitée comme un rôle et le mot n'est pas suggéré aux utilisateurs qui ont ce rôle. Les lignes contenant ``(deny)`` ne sont pas enregistrées (voir « Permission » ci-dessus).
+   Dans la colonne Permissions, indiquez chaque valeur avec ``{role}``, ``{user}`` ou ``{group}``, par exemple ``{role}role1`` (séparez plusieurs valeurs par des virgules). Une valeur sans préfixe, comme ``role1``, n'est pas traitée comme un rôle et le mot n'est pas suggéré aux utilisateurs qui ont ce rôle. Les lignes contenant ``(deny)`` ne sont pas enregistrées (voir « Autorisations » ci-dessus).
 
 
 .. |image0| image:: ../../../resources/images/fr/15.11/admin/elevateword-1.png

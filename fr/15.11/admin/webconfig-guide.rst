@@ -7,7 +7,7 @@ Présentation
 
 L'exploration Web permet de parcourir les sites Web publics ou les sites Web de l'intranet à l'aide du robot d'exploration Web, puis d'enregistrer les pages collectées dans l'index de |Fess| afin de les rendre disponibles pour une recherche en texte intégral (recherche de site Web). L'exploration de sites protégés par une authentification BASIC, DIGEST, NTLM ou par formulaire est également prise en charge.
 
-La page de configuration d'exploration Web configure l'exploration Web.
+La page de configuration d'exploration Web permet de définir les paramètres de l'exploration Web.
 
 Gestion
 =======
@@ -136,8 +136,8 @@ Hôtes virtuels
 Spécifie les noms d'hôte des hôtes virtuels, un par ligne.
 Pour plus de détails, consultez :doc:`../config/security-virtual-host`.
 
-État
-::::
+Statut
+::::::
 
 Si activé, la tâche planifiée du robot d'exploration par défaut inclura cette configuration.
 

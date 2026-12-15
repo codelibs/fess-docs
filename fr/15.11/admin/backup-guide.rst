@@ -49,7 +49,7 @@ fess.json contient les informations de configuration de l'index fess.
 doc.json
 ::::::::
 
-doc.json contient les informations de mapping de l'index fess.
+doc.json contient les informations de mappage de l'index fess.
 
 chat_log.ndjson
 :::::::::::::::

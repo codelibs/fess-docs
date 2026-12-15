@@ -198,7 +198,7 @@ enregistrant dans l'index.
 
         // Type d'évaluation du script (Groovy par défaut)
         final String scriptType = getScriptType(paramMap);
-        // Délai d'attente entre les enregistrements (en millisecondes)
+        // Temps d'attente entre les enregistrements (en millisecondes)
         final long readInterval = getReadInterval(paramMap);
 
         try {

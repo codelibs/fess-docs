@@ -46,7 +46,7 @@ Valeur
 Spécifie l'identifiant lors de la classification des documents.
 Spécifiez en caractères alphanumériques.
 
-Chemins cibles
+Chemins inclus
 ::::::::::::::
 
 Configure les chemins auxquels ajouter l'étiquette par expression régulière.

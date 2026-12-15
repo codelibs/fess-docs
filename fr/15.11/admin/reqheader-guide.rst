@@ -6,7 +6,7 @@ Présentation
 ============
 
 Cette section explique la configuration des en-têtes de requête.
-La fonctionnalité d'en-tête de requête constitue les informations d'en-tête de requête ajoutées à la requête lors de l'obtention de documents par exploration.
+La fonctionnalité d'en-tête de requête permet d'ajouter des informations d'en-tête aux requêtes envoyées lors de l'obtention de documents par exploration.
 Par exemple, elle peut être utilisée lorsqu'un système d'authentification examine les informations d'en-tête et se connecte automatiquement si une valeur spécifique est présente.
 
 Gestion

@@ -30,7 +30,7 @@ Fichier de requête
 
 Spécifiez le fichier qui contient la requête.
 
-Écrivez sur la première ligne ``<méthode> <chemin>``, séparés par un seul espace, puis le corps de la requête (par exemple un DSL de requête) sur les lignes suivantes.
+Écrivez sur la première ligne ``<méthode> <chemin>``, séparés par une seule espace, puis le corps de la requête (par exemple un DSL de requête) sur les lignes suivantes.
 La méthode peut être GET, POST, PUT ou DELETE. Le chemin est le chemin sur OpenSearch ; le ``/`` initial peut être omis.
 Par exemple, le contenu du fichier serait comme suit.
 

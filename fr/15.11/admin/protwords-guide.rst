@@ -7,7 +7,7 @@ Présentation
 
 Vous pouvez gérer les mots à exclure du traitement de stemming.
 Le traitement de stemming étant essentiellement basé sur des règles, une normalisation non intentionnelle peut se produire.
-Par exemple, le mot Maine (nom d'un état américain) serait normalisé en main.
+Par exemple, le mot Maine (nom d'un État américain) serait normalisé en main.
 
 Pour que ce mot reste recherchable tel quel, enregistrez ``maine`` (écrivez les mots en minuscules ; voir « Paramètres de configuration »).
 
@@ -49,12 +49,12 @@ Entrez les mots en minuscules. L'analyse convertit le mot en minuscules avant de
 Téléchargement
 ==============
 
-Vous pouvez télécharger au format de dictionnaire Protwords.
+Vous pouvez télécharger les données au format de dictionnaire Protwords.
 
 Téléversement
 =============
 
-Vous pouvez téléverser au format de dictionnaire Protwords.
+Vous pouvez téléverser des données au format de dictionnaire Protwords.
 
 .. warning::
 

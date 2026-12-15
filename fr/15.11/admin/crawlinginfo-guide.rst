@@ -74,13 +74,13 @@ Heure de fin de l'exploration (Web/Fichier)
 
 Heure de fin de l'exploration Web et du système de fichiers.
 
-Durée d'exécution de l'exploration (Web/Fichier)
+Temps d'exécution de l'exploration (Web/Fichier)
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 Durée d'exécution de l'exploration Web et du système de fichiers (en millisecondes).
 
-Durée d'exécution de l'indexation (Web/Fichier)
-::::::::::::::::::::::::::::::::::::::::::::::::
+Temps d'exécution de l'indexation (Web/Fichier)
+:::::::::::::::::::::::::::::::::::::::::::::::
 
 Temps nécessaire pour indexer les résultats de l'exploration Web et du système de fichiers (en millisecondes).
 
@@ -89,13 +89,13 @@ Taille de l'index (Web/Fichier)
 
 Nombre de documents indexés par l'exploration Web et par celle du système de fichiers.
 
-Durée d'exécution de l'exploration (Magasin de données)
+Temps d'exécution de l'exploration (Magasin de données)
 :::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Durée d'exécution de l'exploration du magasin de données (en millisecondes).
 
-Durée d'exécution de l'indexation (Magasin de données)
-:::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Temps d'exécution de l'indexation (Magasin de données)
+::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Temps nécessaire pour indexer les résultats de l'exploration du magasin de données (en millisecondes).
 
@@ -109,8 +109,8 @@ Heure de fin de l'exploration (Magasin de données)
 
 Heure de fin de l'exploration du magasin de données.
 
-État du robot d'exploration
-:::::::::::::::::::::::::::
+Statut du robot d'exploration
+:::::::::::::::::::::::::::::
 
 Si l'exploration a réussi ou non.
 
@@ -119,7 +119,7 @@ Heure de fin du robot d'exploration
 
 Heure de fin de l'ensemble de l'exploration.
 
-Durée d'exécution du robot d'exploration
+Temps d'exécution du robot d'exploration
 ::::::::::::::::::::::::::::::::::::::::
 
 Durée d'exécution de l'ensemble de l'exploration (en millisecondes).

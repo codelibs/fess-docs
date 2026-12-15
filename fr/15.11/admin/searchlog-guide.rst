@@ -92,7 +92,7 @@ Télécharger le CSV
 ------------------
 
 Chaque tableau et chaque graphique des rapports d'analyse a un lien CSV qui télécharge ce qu'il agrège
-pour la période, la comparaison, le type d'accès et la taille en cours. La barre de filtres a aussi
+pour la période, la comparaison, le type d'accès et le nombre de lignes en cours. La barre de filtres a aussi
 un lien vers un CSV des métriques. Les nombres sont écrits tels quels (proportions de 0 à 1, durées
 en millisecondes). Un graphique comparé reçoit une colonne supplémentaire ``<series>_previous``.
 

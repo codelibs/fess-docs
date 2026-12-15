@@ -90,8 +90,8 @@ Si cette option est activée, la tâche est traitée comme une tâche d'explorat
 En configurant job.max.crawler.processes dans fess_config.properties, vous pouvez empêcher le démarrage excessif du robot d'exploration.
 Par défaut, il n'y a aucune limite au nombre de démarrages du robot d'exploration.
 
-État
-::::
+Statut
+::::::
 
 Spécifie l'état actif/inactif de la tâche.
 Si désactivé, la tâche ne sera pas exécutée.

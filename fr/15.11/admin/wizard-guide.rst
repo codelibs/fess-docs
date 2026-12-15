@@ -27,12 +27,12 @@ Paramètres de configuration
 Nom
 ::::
 
-Spécifiez le nom de la configuration (par exemple : Site Fess).
+Spécifie le nom de la configuration (par exemple : Site Fess).
 
 Chemin d'exploration
 ::::::::::::::::::::
 
-Spécifiez l'URL ou le chemin du fichier du point de départ de l'exploration (par exemple : https://fess.codelibs.org/).
+Spécifie l'URL ou le chemin du fichier du point de départ de l'exploration (par exemple : https://fess.codelibs.org/).
 
 Nombre d'accès maximum
 ::::::::::::::::::::::

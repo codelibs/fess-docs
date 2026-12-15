@@ -264,7 +264,7 @@ Format CSV
 - La première ligne est ignorée en tant que ligne d'en-tête (le nom de colonne est arbitraire ; ``BadWord`` est écrit lors du téléchargement).
 - À partir de la deuxième ligne, écrivez un mot interdit par ligne en tant que ``suggest_word``.
 - Un mot de plus de 120 caractères n'est pas enregistré mais ignoré, et un avertissement est écrit dans ``fess.log`` (la suppression avec ``--`` n'est pas concernée).
-- Les lignes dont la valeur est vide sont ignorées.
+- Les lignes dont la valeur ne contient que des espaces sont ignorées.
 - Préfixez un mot par ``--`` pour le supprimer (par exemple, ``--spam`` supprime ``spam``).
 - Spécifier un mot déjà enregistré est traité comme une mise à jour (l'auteur et la date de mise à jour sont réinitialisés).
 
@@ -300,8 +300,8 @@ Requête
 Exemples d'utilisation
 ======================
 
-Obtenir la liste des mots interdits
------------------------------------
+Obtention de la liste des mots interdits
+----------------------------------------
 
 .. code-block:: bash
 

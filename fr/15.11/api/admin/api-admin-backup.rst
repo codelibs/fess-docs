@@ -8,7 +8,7 @@ Vue d'ensemble
 L'API Backup permet de consulter et de télécharger les données cibles de sauvegarde de |Fess|.
 Vous pouvez obtenir la liste des cibles de sauvegarde et télécharger individuellement chaque fichier de sauvegarde (propriétés système, données en masse de chaque index, données NDJSON des journaux).
 
-Cette API est réservée à la consultation et au téléchargement (lecture seule). La fonctionnalité de restauration permettant de téléverser des fichiers de sauvegarde pour les restaurer n'est pas fournie par l'API. Si vous avez besoin d'effectuer une restauration, utilisez Informations système → Sauvegarde dans la console d'administration.
+Cette API est réservée à la consultation et au téléchargement (lecture seule). La fonctionnalité de restauration permettant de téléverser des fichiers de sauvegarde pour les restaurer n'est pas fournie par l'API. Si vous avez besoin d'effectuer une restauration, utilisez « Informations système » → « Sauvegarde » dans l'écran d'administration.
 
 URL de base
 ===========
@@ -119,8 +119,8 @@ Selon le type de ``{id}``, le contenu de la réponse change comme suit.
 .. note::
 
    Cette API permet uniquement le téléchargement. Pour restaurer (téléverser) des fichiers de
-   sauvegarde, y compris ``fess.json`` et ``doc.json``, utilisez Informations système → Sauvegarde
-   dans la console d'administration.
+   sauvegarde, y compris ``fess.json`` et ``doc.json``, utilisez « Informations système » → « Sauvegarde »
+   dans l'écran d'administration.
 
 Si vous spécifiez un ``{id}`` inexistant parmi les cibles de sauvegarde, une réponse d'erreur est renvoyée avec une valeur différente de 0 dans ``status`` et le message d'erreur (``Could not find any backup index.``).
 

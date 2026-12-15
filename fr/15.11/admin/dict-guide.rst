@@ -79,9 +79,9 @@ recherche ne changent pas, commencez par consulter ce tableau.
 
 .. warning::
 
-   Le dictionnaire de substitution de caractères qui s'applique à ``content``,
+   Le dictionnaire de remplacement de caractères qui s'applique à ``content``,
    le champ auquel répondent la plupart des recherches, est le ``mapping.txt``
-   de la **racine**, et non ``ja/mapping.txt``. Ils portent le même nom Mappage
+   de la **racine**, et non ``ja/mapping.txt``. Ils portent le même nom « Mappage »
    mais ce sont deux fichiers distincts.
 
 .. _dict-apply-changes:
@@ -127,7 +127,7 @@ Le dictionnaire utilisateur Kuromoji et les résultats de recherche
 
 Le champ ``content`` est analysé avec le tokenizer standard et ``cjk_bigram`` ;
 il ne dépend donc pas de la façon dont Kuromoji découpe un mot. Enregistrer un
-mot composé japonais dans le dictionnaire utilisateur Kuromoji puis relancer une exploration ne change donc rien à ce que renvoie une recherche sur ``content``.
+mot composé japonais dans le dictionnaire utilisateur Kuromoji puis relancer une exploration ne change rien à ce que renvoie une recherche sur ``content``.
 L'enregistrement se manifeste dans ``content_ja``, qui est ajouté à la requête
 selon la langue de la demande.
 
@@ -137,13 +137,13 @@ Kuromoji
 Gère le dictionnaire pour l'analyse morphologique japonaise.
 ja/kuromoji.txt est le fichier de dictionnaire pour l'analyse morphologique japonaise.
 
-Synonyme
-========
+Synonymes
+=========
 
 Gère le dictionnaire de synonymes.
 synonym.txt est le fichier de dictionnaire de synonymes utilisé en commun pour toutes les langues.
 
-Mapping
+Mappage
 =======
 
 Gère le dictionnaire de remplacement de caractères.
@@ -161,7 +161,7 @@ Mots vides
 Gère le dictionnaire de mots vides.
 stopwords.txt est placé pour chaque langue et est un fichier de liste de mots à exclure lors de la création de l'index.
 
-Remplacement de Stemmer
+Remplacement du stemmer
 =======================
 
 Gère le dictionnaire de remplacement de stemmer.

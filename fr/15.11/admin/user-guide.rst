@@ -32,7 +32,7 @@ Paramètres de configuration
 Nom d'utilisateur
 :::::::::::::::::
 
-Nom d'utilisateur. Il ne peut pas être modifié après la création de l'utilisateur.
+Spécifie le nom d'utilisateur. Il ne peut pas être modifié après la création de l'utilisateur.
 
 Mot de passe, Mot de passe (confirmer)
 ::::::::::::::::::::::::::::::::::::::
@@ -44,8 +44,8 @@ Nom de famille, Prénom, E-mail
 
 Spécifie le nom de famille, le prénom et l'adresse e-mail de l'utilisateur. Ces champs sont facultatifs.
 
-Rôle
-::::
+Rôles
+:::::
 
 Spécifie les rôles auxquels l'utilisateur appartient.
 
@@ -53,8 +53,8 @@ Spécifie les rôles auxquels l'utilisateur appartient.
 
    Un utilisateur disposant du rôle ``admin-user`` peut attribuer n'importe quel rôle existant, y compris le rôle administrateur, à n'importe quel utilisateur. Traitez les rôles ``admin-*`` comme équivalents au rôle administrateur ; voir :doc:`../install/security`.
 
-Groupe
-::::::
+Groupes
+:::::::
 
 Spécifie les groupes auxquels l'utilisateur appartient.
 

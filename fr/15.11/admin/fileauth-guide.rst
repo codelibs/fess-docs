@@ -6,7 +6,7 @@ Présentation
 ============
 
 Cette section explique la méthode de configuration lorsqu'une authentification de fichier est requise pour l'exploration ciblant les fichiers.
-|Fess| prend en charge l'authentification FTP ou pour les dossiers partagés Windows.
+|Fess| prend en charge l'authentification pour FTP ou pour les dossiers partagés Windows.
 
 Gestion
 =======
@@ -48,7 +48,7 @@ Si le champ est laissé vide, la liste affiche « N'importe lequel ». La signif
 Schéma
 ::::::
 
-Sélectionnez la méthode d'authentification.
+Sélectionne la méthode d'authentification.
 Vous pouvez utiliser FTP ou Samba (authentification de dossier partagé Windows).
 
 Nom d'utilisateur
@@ -64,7 +64,7 @@ Spécifie le mot de passe pour se connecter au site d'authentification.
 Paramètres
 ::::::::::
 
-Configure s'il existe des valeurs de configuration nécessaires pour se connecter au site d'authentification. Pour Samba, vous pouvez définir la valeur de domain. Pour la configurer, décrivez comme suit :
+À configurer lorsque des valeurs de configuration sont nécessaires pour se connecter au site d'authentification. Pour Samba, vous pouvez définir la valeur de domain. Pour la configurer, décrivez comme suit :
 
 ::
 

@@ -5,7 +5,7 @@ Exploration de magasin de données
 Présentation
 ============
 
-L'exploration de magasin de données permet d'enregistrer dans l'index de |Fess| diverses sources de données autres que les sites Web ou les fichiers, telles que les bases de données relationnelles (MySQL, PostgreSQL, Oracle) et les fichiers CSV, pour la recherche en texte intégral. Les sources de données prises en charge peuvent être étendues à l'aide de plugins connecteurs de magasin de données.
+L'exploration de magasin de données permet d'enregistrer dans l'index de |Fess| diverses sources de données autres que les sites Web ou les fichiers, telles que les bases de données relationnelles (MySQL, PostgreSQL, Oracle, etc.) et les fichiers CSV, pour la recherche en texte intégral. Les sources de données prises en charge peuvent être étendues à l'aide de plugins connecteurs de magasin de données.
 
 Dans |Fess|, vous pouvez cibler des sources de données telles que des bases de données ou des fichiers CSV pour l'exploration.
 Cette section explique la configuration du magasin de données nécessaire à cet effet.
@@ -86,8 +86,8 @@ Boost
 
 Spécifie la valeur de boost des documents lors de l'exploration avec cette configuration.
 
-Permission
-::::::::::
+Autorisations
+:::::::::::::
 
 Spécifie la permission pour cette configuration.
 Pour la méthode de spécification de permission, par exemple, pour afficher les résultats de recherche aux utilisateurs appartenant au groupe developer, spécifiez {group}developer.
@@ -100,8 +100,8 @@ Hôtes virtuels
 Spécifie les noms d'hôte des hôtes virtuels, un par ligne.
 Pour plus de détails, consultez :doc:`Configuration de l'hôte virtuel dans le guide de configuration <../config/security-virtual-host>`.
 
-État
-::::
+Statut
+::::::
 
 Spécifie si cette configuration d'exploration doit être utilisée.
 

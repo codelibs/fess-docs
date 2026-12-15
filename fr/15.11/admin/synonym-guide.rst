@@ -7,9 +7,9 @@ Présentation
 
 Un synonyme est un mot dont la graphie diffère mais dont le sens est identique (ou proche). Par exemple, « Go » et « gigaoctet », « PC » et « ordinateur », ou encore « télé » et « TV » sont des synonymes.
 
-Vous pouvez gérer les synonymes de mots ayant la même signification (comme GB, gigabyte, etc.).
+Lorsque ces mots sont enregistrés dans le dictionnaire de synonymes de |Fess|, une recherche effectuée avec l'un des mots inclut également, dans les résultats, les documents contenant les autres mots enregistrés comme synonymes. Cela permet d'éviter les recherches infructueuses dues à des variations orthographiques et d'améliorer le taux de succès des recherches.
 
-En les enregistrant dans le dictionnaire de synonymes de |Fess|, une recherche effectuée avec l'un des mots inclut également, dans les résultats, les documents contenant les autres mots enregistrés comme synonymes. Cela permet d'éviter les recherches infructueuses dues à des variations orthographiques et d'améliorer le taux de succès des recherches.
+Vous pouvez gérer les synonymes de mots ayant la même signification (comme GB, gigabyte, etc.).
 
 Gestion
 =======
@@ -62,12 +62,12 @@ Par exemple, si vous souhaitez traiter « TV » comme « TV » et « テレビ �
 Téléchargement
 ==============
 
-Vous pouvez télécharger au format de dictionnaire de synonymes fourni par Apache Lucene.
+Vous pouvez télécharger les données au format de dictionnaire de synonymes fourni par Apache Lucene.
 
 Téléversement
 =============
 
-Vous pouvez téléverser au format de dictionnaire de synonymes fourni par Apache Lucene.
+Vous pouvez téléverser des données au format de dictionnaire de synonymes fourni par Apache Lucene.
 Comme les synonymes sont un remplacement d'un groupe de mots par un autre groupe de mots, la description du dictionnaire utilise la virgule (,) et la conversion (=>).
 Par exemple, pour remplacer « TV » par « テレビ », utilisez => et décrivez comme suit.
 

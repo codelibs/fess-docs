@@ -15,8 +15,6 @@ Affichage
 
 Pour ouvrir la page de recherche illustrée ci-dessous, cliquez sur [Informations système > Rechercher] dans le menu de gauche.
 
-Saisissez un mot-clé dans le formulaire de recherche, puis cliquez sur le bouton Rechercher. Les résultats de recherche s'affichent comme ci-dessous.
-
 |image0|
 
 Liste de recherche
@@ -24,7 +22,6 @@ Liste de recherche
 
 Vous pouvez effectuer une recherche avec les conditions spécifiées.
 Dans l'écran de recherche normal, les conditions de rôle et de navigateur sont ajoutées implicitement, mais elles ne le sont pas dans cette recherche d'administration.
-Vous pouvez également supprimer des documents spécifiques de l'index à partir des résultats de recherche affichés.
 
 Pour modifier un document des résultats, cliquez sur le bouton Mettre à jour du document.
 Pour supprimer un document de l'index, cliquez sur le bouton Supprimer du document, puis sur le bouton Supprimer dans la boîte de dialogue de confirmation.
@@ -32,7 +29,7 @@ Pour supprimer un document de l'index, cliquez sur le bouton Supprimer du docume
 Suppression en masse
 --------------------
 
-Si vous souhaitez supprimer tous les documents de l'index, cliquez sur le bouton « Tout supprimer par cette requête » en bas de la page avec « \*:\* » pour les supprimer. Une boîte de dialogue de confirmation s'affiche.
+Si vous souhaitez supprimer tous les documents de l'index, recherchez « \*:\* », puis cliquez sur le bouton « Tout supprimer par cette requête » en bas de la page. Une boîte de dialogue de confirmation s'affiche.
 Il est également possible de supprimer uniquement les documents cibles en spécifiant les conditions de recherche.
 
 Création d'un document

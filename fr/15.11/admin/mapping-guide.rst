@@ -39,17 +39,17 @@ Entrez les caractères (symboles, codes de caractères, pleine/demi-largeur) à 
 Cible
 :::::
 
-Développe les caractères entrés dans la source de conversion avec les caractères après conversion.
+Les caractères entrés dans Source sont développés en les caractères indiqués ici.
 
 Téléchargement
 ==============
 
-Vous pouvez télécharger au format de dictionnaire de mapping.
+Vous pouvez télécharger les données au format de dictionnaire de mapping.
 
 Téléversement
 =============
 
-Vous pouvez téléverser au format de dictionnaire de mapping.
+Vous pouvez téléverser des données au format de dictionnaire de mapping.
 
 Dictionnaires de mapping fournis
 ================================

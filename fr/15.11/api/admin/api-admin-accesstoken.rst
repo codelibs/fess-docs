@@ -321,7 +321,7 @@ Création d'un jeton API
 Appel API utilisant un jeton
 ----------------------------
 
-Le jeton créé est utilisé pour l'authentification lors d'appels à l'API de recherche ou à d'autres APIs.
+Le jeton créé est utilisé pour l'authentification lors d'appels à l'API de recherche ou à d'autres API.
 
 .. code-block:: bash
 

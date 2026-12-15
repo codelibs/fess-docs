@@ -75,7 +75,7 @@ le modèle d'implémentation d'un plugin de magasin de données, un plugin se co
     ├── pom.xml
     └── src/main/
         ├── java/org/codelibs/fess/ds/example/
-        │   └── ExampleDataStore.java     # Implémentation du DataStore
+        │   └── ExampleDataStore.java     # Implémentation du magasin de données
         └── resources/
             └── fess_ds++.xml             # Enregistrement du composant DI
 

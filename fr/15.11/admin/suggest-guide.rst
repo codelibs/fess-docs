@@ -25,7 +25,7 @@ Type de mot
 
 - Tous : Tous les mots enregistrés
 - Document : Mots générés à partir de documents indexés
-- Terme de recherche : Mots générés à partir des journaux de recherche
+- Requête : Mots générés à partir des journaux de recherche
 
 Nombre de mots
 ::::::::::::::
@@ -38,7 +38,7 @@ Nombre de mots enregistrés
 Candidats de suggestion issus des documents
 ===========================================
 
-La tâche « Suggest Indexer » crée des candidats de suggestion à partir des mots des documents indexés. Fess 15.10 ajoute deux étapes :
+La tâche « Suggest Indexer » crée des candidats de suggestion à partir des mots des documents indexés. |Fess| 15.10 ajoute deux étapes :
 
 - Mots composés : une suite de noms adjacents (``新型コロナ``, ``健康診断``) est ajoutée comme un seul candidat ; elle est repérée à partir des parties du discours que renvoie l'analyseur japonais. Seule une suite de 2 à ``fess.suggest.compound.max.tokens`` jetons comptant au plus ``fess.suggest.compound.max.length`` caractères est utilisée, et aucune partie d'une suite plus longue n'est créée. Les mots de la suite restent des candidats à part entière. Un document dans une langue dont l'analyseur ne renvoie pas de partie du discours n'obtient aucun mot composé.
 - Exclusion des fragments : un mot formé uniquement du petit tsu et de la marque de voyelle longue (``ッ``, ``ー``), un mot sans lettre ni chiffre (un symbole, un emoji) et une forme fléchie d'adjectif qui n'est pas un mot (``なかっ``, ``大き``) ne deviennent pas des candidats. Dans un document dont la langue est ``ja`` ou n'est pas définie, une seule lettre ou un seul chiffre ASCII et un seul caractère hiragana ou katakana ne le deviennent pas non plus. Les candidats issus des journaux de recherche ne sont exclus que par les deux premières règles, si bien que des termes de recherche courts comme ``ai`` et ``月`` sont conservés.
@@ -75,7 +75,7 @@ Les propriétés système suivantes modifient ce comportement.
      - Exclut les formes fléchies d'adjectifs qui ne sont pas des mots (``なかっ``, ``大き``, ``難し``). Elle ne dépend pas de ``fess.suggest.fragment.filter.enabled`` ; toute valeur autre que ``true`` la désactive.
    * - ``fess.suggest.fragment.latin.short.enabled``
      - ``false``
-     - ``true`` exclut aussi les mots de 2 lettres ou chiffres ASCII (``jp``, et aussi ``ai``). Utilisée uniquement lorsque ``fess.suggest.fragment.filter.enabled`` est activée.
+     - ``true`` exclut aussi les mots de 2 lettres ou chiffres ASCII (``jp``, ``ai``, etc.). Utilisée uniquement lorsque ``fess.suggest.fragment.filter.enabled`` est activée.
    * - ``fess.suggest.fragment.single.han.enabled``
      - ``false``
      - ``true`` exclut aussi un seul caractère han (``月``). Utilisée uniquement lorsque ``fess.suggest.fragment.filter.enabled`` est activée.

@@ -39,8 +39,8 @@ Jeton
 
 Entrez le mot à traiter lors de l'analyse morphologique.
 
-Division
-::::::::
+Segmentation
+::::::::::::
 
 Si le mot est un mot composé, vous pouvez le faire correspondre même lorsqu'il est recherché avec des mots divisés.
 Par exemple, en entrant « 全文 検索 エンジン » pour « 全文検索エンジン », vous pouvez également effectuer une recherche avec des mots divisés.
@@ -49,7 +49,7 @@ Lecture
 :::::::
 
 Entrez la lecture du mot entré comme jeton en katakana.
-Si une division est effectuée, entrez-la de manière divisée.
+Si une segmentation est effectuée, entrez-la de manière divisée.
 Par exemple, entrez « ゼンブン ケンサク エンジン ».
 
 Partie du discours

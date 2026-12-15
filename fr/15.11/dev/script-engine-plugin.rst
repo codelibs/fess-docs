@@ -1,11 +1,11 @@
 ==================================
-Plugin Script Engine
+Plugin de moteur de script
 ==================================
 
 Vue d'ensemble
 ==============
 
-En développant un plugin Script Engine, vous pouvez ajouter le support de nouveaux
+En développant un plugin de moteur de script, vous pouvez ajouter le support de nouveaux
 langages de script à |Fess|.
 
 Implémentation de base
@@ -54,7 +54,7 @@ de définition DI (``fess_se++.xml``) du plugin :
 Exemple d'utilisation
 =====================
 
-Sélection du type de script dans l'interface d'administration :
+Sélection du type de script dans l'écran d'administration :
 
 ::
 

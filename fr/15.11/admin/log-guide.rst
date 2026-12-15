@@ -55,7 +55,7 @@ Les journaux de la fonctionnalité de suggestion sont enregistrés.
 fess-llm.log
 ::::::::::::
 
-Fichier journal du chat LLM/RAG.
+Les journaux du chat LLM/RAG sont enregistrés.
 
 fess-urls.log
 :::::::::::::

@@ -31,10 +31,10 @@ Pour ouvrir la page de création de mots interdits dans les suggestions, cliquez
 Paramètres de configuration
 ---------------------------
 
-Candidat de suggestion
-::::::::::::::::::::::
+Mot incorrect
+:::::::::::::
 
-Enregistre les mots NG.
+Enregistre les mots interdits.
 Les mots enregistrés ici ne seront plus affichés dans les suggestions.
 
 .. note::

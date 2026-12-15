@@ -13,9 +13,9 @@ Le boost est appliqué à chaque document lors de l'indexation (au moment de l'e
 La condition (``url_expr``) et la valeur de boost (``boost_expr``) sont toutes deux évaluées avec le moteur de
 script indiqué dans le champ ``script_type``. ``script_type`` peut valoir ``javascript`` ou ``groovy`` (qui
 nécessite le plugin ``fess-script-groovy``). L'écran de création de l'interface d'administration préremplit
-``script_type`` avec ``javascript``, mais si cette API omet ``script_type`` dans le corps de la requête, il n'est
+``script_type`` avec ``javascript``, mais si ``script_type`` est omis dans le corps de la requête de cette API, il n'est
 pas prérempli automatiquement et les expressions sont évaluées en tant que Groovy.
-Les règles multiples sont évaluées dans l'ordre croissant de ``sort_order``, et seule la valeur de boost de la première règle
+Plusieurs règles sont évaluées dans l'ordre croissant de ``sort_order``, et seule la valeur de boost de la première règle
 dont la condition correspond est appliquée (une fois qu'une règle correspondante est trouvée, les règles suivantes ne sont pas évaluées).
 
 .. note::

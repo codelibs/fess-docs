@@ -60,7 +60,7 @@ Nom
 :::
 
 Spécifie le nom du tag. Le nom est normalisé en NFKC, les suites d'espaces sont réduites à une seule
-et les extrémités sont rognées. Le résultat doit compter de 1 à ``user.tag.name.max.length`` (par
+et les espaces de début et de fin sont supprimés. Le résultat doit compter de 1 à ``user.tag.name.max.length`` (par
 défaut : 50) caractères et ne peut contenir ni caractère de contrôle ni caractère de format.
 
 Propriétaire

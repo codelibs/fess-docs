@@ -30,7 +30,7 @@ Liste des points de terminaison
      - Obtention de la liste des informations d'exploration
    * - GET
      - /progress
-     - Obtenir la progression des explorations en cours
+     - Obtention de la progression des explorations en cours
    * - GET
      - /log/{id}
      - Obtention d'une information d'exploration
@@ -131,8 +131,8 @@ Champs de la réponse
    (un entier indiquant le mode d'opération CRUD, toujours ``0`` pour les opérations de lecture).
    Les clients peuvent l'ignorer en toute sécurité.
 
-Obtenir la progression des explorations en cours
-================================================
+Obtention de la progression des explorations en cours
+=====================================================
 
 Renvoie la progression des explorations en cours, une entrée par configuration d'exploration (web, système de fichiers ou magasin de données). Ce sont les mêmes informations que « Explorations en cours » sur la page Informations sur l'exploration de l'interface d'administration (voir :doc:`../../admin/crawlinginfo-guide`).
 

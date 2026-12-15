@@ -51,9 +51,9 @@ Dans ce cas, il sera appliqué à tout port dans la configuration d'exploration 
 Domaine
 :::::::
 
-Spécifie le nom de domaine du site nécessitant une authentification.
-Si omis, il sera appliqué à tout nom de domaine dans la configuration d'exploration Web spécifiée.
-Ce champ correspond au realm. Pour l'authentification BASIC et DIGEST, le realm est comparé à celui que renvoie le serveur, en distinguant majuscules et minuscules. S'ils ne correspondent pas, les identifiants ne sont pas envoyés.
+Spécifie le nom de realm du site nécessitant une authentification.
+Si omis, il sera appliqué à tout nom de realm dans la configuration d'exploration Web spécifiée.
+Pour l'authentification BASIC et DIGEST, le realm est comparé à celui que renvoie le serveur, en distinguant majuscules et minuscules. S'ils ne correspondent pas, les identifiants ne sont pas envoyés.
 Le défi NTLM ne contient pas de realm ; ce champ n'est donc pas utilisé pour l'authentification NTLM (l'authentification réussit même avec un realm incorrect).
 
 Schéma
@@ -87,7 +87,7 @@ Spécifie le mot de passe pour se connecter au site d'authentification.
 Paramètres
 ::::::::::
 
-Configure s'il existe des valeurs de configuration nécessaires pour se connecter au site d'authentification.
+À renseigner si des valeurs de configuration sont nécessaires pour se connecter au site d'authentification.
 Pour l'authentification NTLM, vous pouvez définir les valeurs de workstation et domain.
 Pour les configurer, décrivez comme suit :
 

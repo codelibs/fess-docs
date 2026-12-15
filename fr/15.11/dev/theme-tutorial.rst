@@ -233,7 +233,7 @@ Gardez à l'esprit les points suivants.
 - Référencez les fichiers du thème depuis ``index.html`` sous la forme ``{{themePath}}/...``.
 - ``index.html`` est servi avec un en-tête ``Content-Security-Policy`` : les scripts en ligne ne s'exécutent donc pas. Placez les scripts dans des fichiers. Les scripts, les feuilles de style et les polices d'un CDN externe ne sont pas chargés non plus.
 - Le même ``index.html`` est renvoyé pour chaque chemin de l'écran de recherche, comme ``/`` et ``/search``. Cet exemple envoie le formulaire à ``search`` avec ``GET`` et recherche le ``q`` de l'URL.
-- Les textes de l'exemple sont écrits directement en anglais et il n'a pas de style. Dans un vrai thème, ajoutez la traduction et les styles dont vous avez besoin.
+- Les textes de l'exemple sont écrits directement en anglais et il n'a pas de style. Dans un vrai thème, ajoutez la prise en charge multilingue et les styles dont vous avez besoin.
 
 Pour essayer le thème, placez le contenu du répertoire dans un fichier ZIP, téléversez-le dans [Système > Thème] de l'écran d'administration et définissez-le comme thème par défaut (voir :doc:`../admin/theme-guide`).
 
