@@ -388,7 +388,7 @@ Edition）通过其 REST/OData API（2013 版本还包括 XML/Atom API）获取�
    后者是各服务自身文件元数据中的实际字节大小。请勿将本连接器的 ``content_length``
    与它们进行比较。
 
-**动态键: ``val_*``**
+**动态键：**\ ``val_*``
 
 列表项 ``FieldValuesAsText`` （SharePoint 针对该项目返回的原始字段值映射，包括
 ``odata.metadata`` 等 OData 元数据键）中的每个键都会以两种名称公开：一种不带前缀
@@ -440,30 +440,30 @@ OAuth 互斥。超出此范围的配置均不受支持。
     auth.kerberos.krb5_conf={krb5.conf 文件的路径。仅在尚未设置 java.security.krb5.conf 时应用。}
     auth.kerberos.debug={true 或 false。Krb5LoginModule 的调试输出。默认值为 false。}
 
-- **``krb5.conf`` 应配置在 ``jvm.crawler.options`` 中**，写作
+- ``krb5.conf`` **应配置在** ``jvm.crawler.options`` **中**，写作
   ``-Djava.security.krb5.conf=/path/to/krb5.conf``。数据存储爬取运行在爬虫的 **子进程** 中，
   因此在只影响 webapp 的地方设置该项不会有任何效果，重启 webapp 也不会使其生效 —— 必须重新
   运行爬取作业才能生效。``auth.kerberos.krb5_conf`` 是在该属性尚未被设置时使用的便捷方式：
   它 **绝不会覆盖已经设置的值** （因为该属性是 JVM 全局的，一个爬虫 JVM 会运行一次爬取作业中
   的所有数据设置）。当它因此未能覆盖时，会在日志中记录一条同时列出两个路径的警告。
-- **请在 ``krb5.conf`` 的 ``[libdefaults]`` 中设置 ``udp_preference_limit = 1``。** 如果不
+- **请在** ``krb5.conf`` **的** ``[libdefaults]`` **中设置** ``udp_preference_limit = 1``\ **。** 如果不
   设置，JDK 会先尝试 UDP，当 KDC 无响应时（不可达、防火墙丢弃了 UDP 88 端口，或响应大小超过
   数据报大小限制），会以每次 30 秒的间隔重试三次，然后才回退到 TCP。如果爬取看起来在每次认证
   时都会卡住约一分半钟，且日志中没有任何记录，通常就是这个原因。
-- **务必将主体写成 ``user@REALM`` 的形式。** ``default_realm`` 是 JVM 全局设置，而多个位于
+- **务必将主体写成** ``user@REALM`` **的形式。** ``default_realm`` 是 JVM 全局设置，而多个位于
   不同领域（realm）的 SharePoint 场可能需要共享同一个 ``krb5.conf``，因此省略领域的 ``user``
   会按照该文件当时所指定的领域进行解析。
-- **``auth.kerberos.use_canonical_hostname`` 默认值为 ``false``**，这是特意做出的与 Apache
+- ``auth.kerberos.use_canonical_hostname`` **默认值为** ``false``\ ，这是特意做出的与 Apache
   HttpClient 自身默认值不同的选择。启用后，会在构建服务主体名称之前对目标主机执行反向 DNS
   解析，在存在备用访问映射（alternate access mapping）或位于负载均衡器之后的环境中，可能会
   解析出一个未注册任何 SPN 的名称 —— 而由此产生的失败完全看不出与 DNS 有关。只有在 SPN
   确实是针对规范名称注册的情况下，才应启用此项。
-- **IIS Extended Protection 设置为 ``tokenChecking=Require`` 时无法工作。** Apache HttpClient
+- **IIS Extended Protection 设置为** ``tokenChecking=Require`` **时无法工作。** Apache HttpClient
   的 4.5 系列和 5.x 系列均不支持通道绑定（channel binding）。IIS 该设置的默认值为 ``None``，
   因此通常不会遇到这个问题，但一旦遇到就没有变通方法。
 - **票据仅在构建爬取用的 HTTP 客户端时获取一次，此后不会更新。** 运行时间超过票据有效期的
   爬取，会从中途开始出现认证失败。
-- **``auth.kerberos.password`` 与 ``auth.ntlm.password`` 一样，会以明文形式保存和显示。**
+- ``auth.kerberos.password`` **与** ``auth.ntlm.password`` **一样，会以明文形式保存和显示。**
   Fess 没有为数据存储处理器参数提供掩码机制，数据设置编辑界面会将它们渲染为普通文本区域。
   请优先使用 ``auth.kerberos.keytab``，并为 keytab 文件设置严格的访问权限。
 - 设置 ``auth.kerberos.debug=true`` 会使 ``Krb5LoginModule`` 将输出写入爬虫进程的标准输出，
@@ -491,7 +491,7 @@ OAuth（ACS）
 ``tenant`` 、``realm`` 则是无条件读取的，如果省略就会在不产生任何专门校验提示的情况下
 悄然保持为空，从而导致令牌获取失败。
 
-**``sp.version=2013`` 与 OAuth 从未能一起正常工作。** 本连接器针对 SharePoint 2013 发出的
+``sp.version=2013`` **与 OAuth 从未能一起正常工作。** 本连接器针对 SharePoint 2013 发出的
 所有 API 调用都会经过 XML/Atom 客户端，而该客户端的任何代码路径都不会为请求附加 OAuth
 令牌 —— 因此两者同时设置时，所有请求都会以未认证状态发出。爬取过程会准确记录这一情况的
 警告日志，并指出 ``auth.ntlm.*`` 作为替代方案；但不会使该作业失败。SharePoint 2013 请
@@ -502,7 +502,7 @@ OAuth（ACS）
 
 设置 ``role.skip=true`` （默认 ``false``）会完全跳过逐项权限的获取：不会调用
 ``GetListItemRole``，也不会为该项目设置 ``role`` 键，文档最终只会带有数据设置本身的
-静态权限设置，以及（如果配置了的话）``default_permissions`` —— 完全不会带有任何
+静态权限设置，以及（如果配置了的话）\ ``default_permissions`` —— 完全不会带有任何
 来自 SharePoint 的权限。
 
 获取角色时，SharePoint 自身的用户、安全组和 SharePoint 组都会被展开，并映射为 Fess
@@ -577,7 +577,7 @@ HTTP 连接池的大小会随之调整。Apache HttpClient 默认每条路由（
 而整次爬取被视为一条路由：如果不提高这个上限，第三个及以后的线程就会把大部分时间花在
 等待连接上，而不是发出请求。
 
-**无论 ``readInterval`` 设置为多少，它仍然会以每个间隔一个文档的节奏控制文档的移交。**
+**无论** ``readInterval`` **设置为多少，它仍然会以每个间隔一个文档的节奏控制文档的移交。**
 线程能让爬取的发现和获取速度更快，但不会让文档到达索引器的速度更快。这是有意为之的设计 ——
 如果把运维人员配置的间隔除以线程数，恰好会把该间隔原本要限制的负载放大相同的倍数。如果某个
 worker 完成了一个文档处理，而之前的文档仍在移交中，它就只能等待。
@@ -727,11 +727,11 @@ worker 完成了一个文档处理，而之前的文档仍在移交中，它就�
   差分查询（delta-query）或「自上次以来已修改」之类的过滤机制 —— 每次运行都会对配置要
   到达的每个列表、文件夹和文件进行完整列举。``delete_old_docs`` 只是控制本次完整爬取
   未再次发现的文档事后是否会被删除，这只是善后清理，并不是增量获取。
-- **文件名/文件夹名中的 ``%`` 和 ``#``** 在默认（非 ``2013``）代码路径下受支持。只有
+- **文件名/文件夹名中的** ``%`` **和** ``#`` 在默认（非 ``2013``）代码路径下受支持。只有
   SharePoint Server 2019 和 Subscription Edition 才允许名称中出现这两个字符；2016 明确
   仍然拒绝，2013 同样拒绝。默认代码路径通过接收已解码路径的
   ``...ByServerRelativePath(decodedUrl=...)`` 系列端点访问这类文件，并且在建立索引所用的
-  链接中也会对这两个字符进行转义。**``sp.version=2013`` 无法访问这类文件**，因为它使用更老的
+  链接中也会对这两个字符进行转义。\ ``sp.version=2013`` **无法访问这类文件**，因为它使用更老的
   ``...ByServerRelativeUrl(...)`` 系列端点，而这些端点会把参数当作已编码的 URL 来解释。
   这是有意的限制而非缺陷：SharePoint 2013 的场本身就无法保存这样的名称，因此只有把
   ``sp.version=2013`` 指向 2019 或 Subscription Edition 服务器时才有影响，而这种组合并不推荐。
@@ -739,7 +739,7 @@ worker 完成了一个文档处理，而之前的文档仍在移交中，它就�
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2019>`__
   和 `File names - expanded support for special characters
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2016>`__。
-- **无法支持 IIS Extended Protection 的 ``tokenChecking=Require`` 设置。** Apache
+- **无法支持 IIS Extended Protection 的** ``tokenChecking=Require`` **设置。** Apache
   HttpClient 的 4.5 系列和 5.x 系列都没有实现通道绑定（channel binding），而
   Extended Protection 在 ``Require`` 级别正是依赖于此。IIS 该设置的默认值为 ``None``，
   因此大多数场不受影响，但对于设置为 ``Require`` 的场，没有任何变通方法。
@@ -748,10 +748,10 @@ worker 完成了一个文档处理，而之前的文档仍在移交中，它就�
   数据设置编辑界面会将它们渲染在普通文本区域中。在可以使用 Kerberos 的环境中，请优先
   使用 ``auth.kerberos.keytab`` 而非 ``auth.kerberos.password``，并为 keytab 文件设置
   严格的访问权限。
-- **``sp.version=2013`` 与 OAuth 从未能一起正常工作。** 所有 SharePoint 2013 的 API 调用
+- ``sp.version=2013`` **与 OAuth 从未能一起正常工作。** 所有 SharePoint 2013 的 API 调用
   都经过 XML/Atom 客户端，而该客户端的任何代码路径都不会为请求附加 OAuth 令牌，因此两者
   同时设置时所有请求都会以未认证状态发出。SharePoint 2013 请使用 ``auth.ntlm.*``。
-- **除 ``/sites/`` 以及通过 ``site.path`` 设置的那一个托管路径之外，其余托管路径仍然不会
+- **除** ``/sites/`` **以及通过** ``site.path`` **设置的那一个托管路径之外，其余托管路径仍然不会
   被自动发现。** ``site.crawl_subsites`` 只会从你所配置的根站点开始递归，而 ``site.path``
   也只能到达你所设置的那一个托管路径，并不会覆盖场上的所有托管路径。
 

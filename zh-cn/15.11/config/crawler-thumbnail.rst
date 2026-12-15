@@ -256,7 +256,7 @@ HTML 的缩略图使用 HTML 中指定的图片或包含的图片。
     thumbnail.system.monitor.interval=60
 
 .. note::
-   以下属性在管理页面的"常规设置"或 ``system.properties`` 中配置，而不是在 ``fess_config.properties`` 中。
+   以下属性在管理页面的"通用"设置或 ``system.properties`` 中配置，而不是在 ``fess_config.properties`` 中。
 
 ::
 
@@ -390,7 +390,7 @@ generate-thumbnail 脚本
 
 要禁用缩略图任务，请进行以下设置：
 
-1. 在管理页面的"系统">"常规"中取消勾选"缩略图显示"，然后点击"更新"按钮。
+1. 在管理页面的"系统">"通用"中取消勾选"缩略图显示"，然后点击"更新"按钮。
 2. 在 ``app/WEB-INF/classes/fess_config.properties`` 或 ``/etc/fess/fess_config.properties`` 的 ``thumbnail.crawler.enabled`` 中设置 ``false``\ （默认值为 ``true``）。
 
 ::

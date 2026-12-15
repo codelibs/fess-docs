@@ -195,8 +195,7 @@ Compose 文件及启动步骤由 `docker-fess <https://github.com/codelibs/docke
 - **搜索页面**：http://localhost:8080/
 - **管理页面**：http://localhost:8080/admin
 
-搜索页面使用 |Fess| 内置的主题 ``bootstrap`` 。要更改其外观，
-请参阅 :doc:`../admin/theme-guide` 。
+搜索页面使用 |Fess| 内置的主题 ``bootstrap`` 。要更改其外观，请参阅 :doc:`../admin/theme-guide` 。
 
 默认管理员账号：
 
@@ -231,10 +230,8 @@ Compose 文件及启动步骤由 `docker-fess <https://github.com/codelibs/docke
 
 每个 overlay 都会通过 ``FESS_PLUGINS`` 自动获取相应的插件，并在 ``FESS_JAVA_OPTS`` 中设置
 ``-Dfess.config.rag.chat.enabled=true`` 以启用 RAG Chat。
-对于使用云端 API 的 Gemini 和 OpenAI，还需通过 ``-Dfess.system.rag.llm.name`` 指定所使用的提供商，
-并设置 API 密钥 (``rag.llm.<provider>.api.key``) 和模型 (``rag.llm.<provider>.model``)。
-Ollama 会直接使用 ``rag.llm.name`` 的默认值 (``ollama``)，因此无需显式指定，
-只需设置连接地址 (``rag.llm.ollama.api.url``)。
+对于使用云端 API 的 Gemini 和 OpenAI，还需通过 ``-Dfess.system.rag.llm.name`` 指定所使用的提供商，并设置 API 密钥 (``rag.llm.<provider>.api.key``) 和模型 (``rag.llm.<provider>.model``)。
+Ollama 会直接使用 ``rag.llm.name`` 的默认值 (``ollama``)，因此无需显式指定，只需设置连接地址 (``rag.llm.ollama.api.url``)。
 
 使用 Gemini 的示例::
 
@@ -248,8 +245,7 @@ Ollama 会直接使用 ``rag.llm.name`` 的默认值 (``ollama``)，因此无需
 
 .. note::
 
-   使用的模型可以通过 ``GEMINI_MODEL`` 和 ``OPENAI_MODEL`` 环境变量更改
-   （默认值分别为 ``gemini-2.5-flash`` 和 ``gpt-5-mini``）。
+   使用的模型可以通过 ``GEMINI_MODEL`` 和 ``OPENAI_MODEL`` 环境变量更改（默认值分别为 ``gemini-2.5-flash`` 和 ``gpt-5-mini``）。
 
 使用 Ollama 的示例::
 
@@ -265,8 +261,7 @@ Ollama 会直接使用 ``rag.llm.name`` 的默认值 (``ollama``)，因此无需
 .. tip::
 
    启动后，可以在管理界面「系统 > 全局设置」的设置页面中更改所使用的 LLM 提供商 (``rag.llm.name``)
-   以及各提供商专属的设置。但这些更改会保存到容器内的配置文件中，
-   一旦重新创建容器（先执行 ``docker compose down`` 再执行 ``up``），这些更改就会丢失。
+   以及各提供商专属的设置。但这些更改会保存到容器内的配置文件中，一旦重新创建容器（先执行 ``docker compose down`` 再执行 ``up``），这些更改就会丢失。
    如需持久化保存设置，请像上面的示例一样在 Compose 文件的 ``FESS_JAVA_OPTS`` 中指定。
 
 数据持久化
@@ -413,8 +408,7 @@ Fess 本体（``fess01``）的容器本身不保存状态，也没有专用的�
 
 可以通过环境变量，以系统属性的形式覆盖 ``fess_config.properties`` 中的配置项。
 
-``fess_config.properties`` 中记载的配置项（例如 ``crawler.document.cache.enabled=false``），
-可以用 ``-Dfess.config.配置项名称=值`` 的格式指定。
+``fess_config.properties`` 中记载的配置项（例如 ``crawler.document.cache.enabled=false``），可以用 ``-Dfess.config.配置项名称=值`` 的格式指定。
 
 在 ``compose.yaml`` 的 ``fess01`` 服务的环境变量中添加 ``FESS_JAVA_OPTS``::
 
@@ -596,8 +590,7 @@ A：Fess 和 OpenSearch 的镜像会在首次启动时下载，合计需要几 G
 Q: 可以在 Kubernetes 上运行吗？
 -------------------------------
 
-A：可以。可以使用 ``kompose`` 等工具将 Docker Compose 文件转换为 Kubernetes 清单，
-也可以自行编写清单进行运维（官方未提供 Helm chart）。
+A：可以。可以使用 ``kompose`` 等工具将 Docker Compose 文件转换为 Kubernetes 清单，也可以自行编写清单进行运维（官方未提供 Helm chart）。
 
 Q: 如何更新容器？
 -----------------
@@ -620,7 +613,6 @@ A：按以下步骤进行更新：
 Q: 可以配置多节点吗？
 ---------------------
 
-A：可以。可以参考 ``docker-fess`` 仓库中的 ``snapshot/compose-cluster.yaml``，将 OpenSearch 配置为多个节点，
-也可以参考 ``multi-instance/``，配置多个共享同一个 OpenSearch 的 Fess 实例。
+A：可以。可以参考 ``docker-fess`` 仓库中的 ``snapshot/compose-cluster.yaml``，将 OpenSearch 配置为多个节点，也可以参考 ``multi-instance/``，配置多个共享同一个 OpenSearch 的 Fess 实例。
 不过，在生产环境中建议使用 Kubernetes 等编排工具。
 在负载均衡器之后运行多个 |Fess| 实例时，请参阅 :doc:`../config/session-store` 了解如何在它们之间共享HTTP会话。

@@ -84,7 +84,7 @@ Java 未安装，或 PATH 环境变量未正确设置。
        $ /path/to/opensearch/bin/opensearch-plugin install ...
 
 启动时的问题
-==========
+============
 
 Fess 无法启动
 ---------------
@@ -224,7 +224,7 @@ OpenSearch 无法启动
 
 2. 停止使用中的进程，或更改 Fess 的端口号
 
-    有关更改端口号，请参阅 :doc:端口与网络配置 <../config/setup-port-network>。
+    有关更改端口号，请参阅 :doc:`端口与网络配置 <../config/setup-port-network>`。
 
 连接问题
 ========
@@ -300,7 +300,7 @@ Fess 无法连接到 OpenSearch
 ==================
 
 搜索速度慢
---------
+----------
 
 **原因:**
 
@@ -418,7 +418,7 @@ Fess 无法连接到 OpenSearch
    从管理页面执行「Default Crawler」，重新登记要检索的文档。
 
 Docker 特有的问题
-===============
+=================
 
 容器无法启动
 ------------------
@@ -468,7 +468,7 @@ Docker 特有的问题
        $ docker network inspect <network_name>
 
 Windows 特有的问题
-================
+==================
 
 路径问题
 --------

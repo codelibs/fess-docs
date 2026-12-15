@@ -7,8 +7,7 @@
 
 .. note::
 
-   |Fess| 不包含搜索引擎。需要单独准备 OpenSearch 服务器，
-   下面的步骤将进行构建。
+   |Fess| 不包含搜索引擎。需要单独准备 OpenSearch 服务器，下面的步骤将进行构建。
 
 前提条件
 ============
@@ -239,7 +238,7 @@
 
       - ``FESS_DICTIONARY_PATH`` 请设置与 OpenSearch 的 ``opensearch.yml`` 中指定的 ``configsync.config_path`` 相同的路径。未设置时，|Fess| 无法创建索引，也无法启动。
       - 如果 ``configsync.config_path`` 就是该 OpenSearch 的 ``config/dictionary`` 目录（\ ``bin/fess-setup`` 写入的就是这个值），可以用 ``FESS_DICTIONARY_PATH=dictionary/`` 代替绝对路径。
-      - 如果 OpenSearch 在其他主机上运行，请将 ``SEARCH_ENGINE_HTTP_URL`` 行中的 URL 更改为该主机。例: ``SEARCH_ENGINE_HTTP_URL=${SEARCH_ENGINE_HTTP_URL:-http://192.168.1.100:9200}``\ 。此时 ``FESS_DICTIONARY_PATH`` 为该服务器的 ``configsync.config_path``\ 。
+      - 如果 OpenSearch 在其他主机上运行，请将 ``SEARCH_ENGINE_HTTP_URL`` 行中的 URL 更改为该主机。例： ``SEARCH_ENGINE_HTTP_URL=${SEARCH_ENGINE_HTTP_URL:-http://192.168.1.100:9200}``\ 。此时 ``FESS_DICTIONARY_PATH`` 为该服务器的 ``configsync.config_path``\ 。
       - 也可以不编辑文件，而在启动 |Fess| 的环境中 export 这两个变量。export 的 ``SEARCH_ENGINE_HTTP_URL`` 优先于文件中的 URL；只要文件中的对应行保持注释状态，就会使用 export 的 ``FESS_DICTIONARY_PATH``\ 。
       - 请勿新增 ``SEARCH_ENGINE_HTTP_URL=...`` 行，而应编辑已有的行。
 

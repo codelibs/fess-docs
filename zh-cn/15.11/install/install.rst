@@ -32,7 +32,7 @@
      - 详细文档
    * - Docker
      - Linux, Windows, macOS
-     - 开发・评估环境、快速设置
+     - 开发、评估环境、快速设置
      - :doc:`install-docker`
    * - ZIP
      - Linux, macOS
@@ -48,21 +48,21 @@
      - :doc:`install-linux`
    * - ZIP
      - Windows
-     - Windows 环境的开发・生产
+     - Windows 环境的开发、生产
      - :doc:`install-windows`
 
 各安装方法的特点
 ======================
 
 Docker 版
---------
+---------
 
 **优点:**
 
 - 设置最快速
 - 无需管理依赖关系
 - 最适合开发环境的构建
-- 容器启动・停止简便
+- 容器启动、停止简便
 
 **缺点:**
 
@@ -70,7 +70,7 @@ Docker 版
 
 **推荐环境:** 开发环境、评估环境、POC、生产环境
 
-详情: :doc:`install-docker`
+详情： :doc:`install-docker`
 
 Linux 包版 (ZIP/RPM/DEB)
 ---------------------------------
@@ -88,10 +88,10 @@ Linux 包版 (ZIP/RPM/DEB)
 
 **推荐环境:** 生产环境（推荐使用可作为系统服务管理的 RPM/DEB）、需要定制化的环境
 
-详情: :doc:`install-linux`
+详情： :doc:`install-linux`
 
 Windows 版 (ZIP)
----------------
+----------------
 
 **优点:**
 
@@ -103,9 +103,9 @@ Windows 版 (ZIP)
 - 需要手动安装 Java 和 OpenSearch
 - 配置较为繁琐
 
-**推荐环境:** Windows 环境的开发・评估、Windows Server 的生产运维
+**推荐环境:** Windows 环境的开发、评估、Windows Server 的生产运维
 
-详情: :doc:`install-windows`
+详情： :doc:`install-windows`
 
 安装的基本流程
 ========================
@@ -148,7 +148,7 @@ Windows 版 (ZIP)
 运行 |Fess| 需要以下组件。
 
 Fess 本体
---------
+---------
 
 全文搜索系统的主体。提供 Web 界面、爬虫、索引器等功能。
 
@@ -183,11 +183,11 @@ OpenSearch
    如果使用的 OpenSearch 无法安装这些插件（例如托管服务），请将 ``search_engine.type`` 指定为 ``vanilla`` （\ |Fess| 15.9 及更高版本）。此时词典管理等部分功能不可用。详情请参阅 :doc:`../config/search-engine-type` 。
 
 Java (Docker 版除外)
--------------------
+--------------------
 
 ZIP/RPM/DEB 版需要 Java 21 或更高版本。
 
-- 推荐: `Eclipse Temurin <https://adoptium.net/temurin>`__
+- 推荐： `Eclipse Temurin <https://adoptium.net/temurin>`__
 - 也可使用 OpenJDK 21 或更高版本
 
 .. note::
@@ -200,7 +200,7 @@ ZIP/RPM/DEB 版需要 Java 21 或更高版本。
 确认系统要求后，请选择适当的安装方法。
 
 1. :doc:`prerequisites` - 确认系统要求
-2. 选择安装方法:
+2. 选择安装方法：
 
    - :doc:`install-docker` - 使用 Docker 安装
    - :doc:`install-linux` - 在 Linux 上安装

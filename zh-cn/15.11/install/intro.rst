@@ -47,7 +47,7 @@
 
 有关下载、专业服务、支持和其他开发者信息，请访问：
 
--  项目网站: `https://fess.codelibs.org/ <https://fess.codelibs.org/>`__
+-  项目网站： `https://fess.codelibs.org/ <https://fess.codelibs.org/>`__
 
 技术支持联系方式
 ==================
@@ -66,5 +66,5 @@
 
 如有问题或改进建议，请通过以下方式提交：
 
-- 产品问题: `https://github.com/codelibs/fess/issues <https://github.com/codelibs/fess/issues>`__
-- 文档问题: `https://github.com/codelibs/fess-docs/issues <https://github.com/codelibs/fess-docs/issues>`__
+- 产品问题： `https://github.com/codelibs/fess/issues <https://github.com/codelibs/fess/issues>`__
+- 文档问题： `https://github.com/codelibs/fess-docs/issues <https://github.com/codelibs/fess-docs/issues>`__

@@ -21,7 +21,7 @@
 
 **步骤:**
 
-1. 登录管理页面: http://localhost:8080/admin
+1. 登录管理页面： http://localhost:8080/admin
 2. 点击「用户」→「用户」
 3. 选择 ``admin`` 用户
 4. 设置强密码
@@ -39,12 +39,12 @@
 
 |Fess| 具备强制密码最小/最大长度及字符类型要求的内置功能。请在 ``fess_config.properties`` 中设置以下属性（括号内为默认值）。
 
-- ``password.min.length`` （默认值: ``8``）：最小长度。建议设置为 12 以上。
-- ``password.max.length`` （默认值: ``100``）：最大字符数。无论该值为多少，密码还会受到密码哈希算法按 UTF-8 字节数的限制（见下文）。
-- ``password.require.uppercase`` （默认值: ``false``）：要求包含大写字母。
-- ``password.require.lowercase`` （默认值: ``false``）：要求包含小写字母。
-- ``password.require.digit`` （默认值: ``false``）：要求包含数字。
-- ``password.require.special.char`` （默认值: ``false``）：要求包含符号。
+- ``password.min.length`` （默认值： ``8``）：最小长度。建议设置为 12 以上。
+- ``password.max.length`` （默认值： ``100``）：最大字符数。无论该值为多少，密码还会受到密码哈希算法按 UTF-8 字节数的限制（见下文）。
+- ``password.require.uppercase`` （默认值： ``false``）：要求包含大写字母。
+- ``password.require.lowercase`` （默认值： ``false``）：要求包含小写字母。
+- ``password.require.digit`` （默认值： ``false``）：要求包含数字。
+- ``password.require.special.char`` （默认值： ``false``）：要求包含符号。
 
 .. note::
 
@@ -52,7 +52,7 @@
 
 **密码哈希与字节数限制：**
 
-|Fess| 将本地用户的密码保存为哈希。 ``app.password.algorithm`` （默认值: ``bcrypt`` ）选择新设置和修改的密码所用的算法， ``app.password.bcrypt.cost`` （默认值: ``10`` ）设置 BCrypt 的成本。只要 ``app.password.upgrade.enabled`` 为 ``true`` （默认值），保存的哈希较旧的用户（没有 ``{id}`` 前缀的旧哈希、其他算法的哈希或成本较低的 BCrypt 哈希）会在下次成功登录时得到新的哈希。算法是一个组件，因此插件可以提供其他算法（参见 :ref:`webapp-plugin-password-encoder` ）。
+|Fess| 将本地用户的密码保存为哈希。 ``app.password.algorithm`` （默认值： ``bcrypt`` ）选择新设置和修改的密码所用的算法， ``app.password.bcrypt.cost`` （默认值： ``10`` ）设置 BCrypt 的成本。只要 ``app.password.upgrade.enabled`` 为 ``true`` （默认值），保存的哈希较旧的用户（没有 ``{id}`` 前缀的旧哈希、其他算法的哈希或成本较低的 BCrypt 哈希）会在下次成功登录时得到新的哈希。算法是一个组件，因此插件可以提供其他算法（参见 :ref:`webapp-plugin-password-encoder` ）。
 
 字节数限制属于算法。BCrypt 只读取 UTF-8 密码的前 72 字节，因此自 15.10 起，超过 72 字节的密码在设置时（用户管理页面、登录表单中的强制修改密码、 ``/api/v2/auth/password`` 和 Admin API）会被以“密码长度不能超过 72 个字节。”拒绝，与 ``password.max.length`` （默认 100 个字符）允许的长度无关。非 ASCII 字符占用多个字节（大多数日文、中文和韩文字符占 3 字节）。此前以超过 72 字节设置了密码的账户仍可登录，因为验证密码时不应用长度限制。但只比较前 72 字节，因此第 72 字节之后的任何内容都会被接受。设置新的密码（不超过 72 字节）即可消除这一点。
 
@@ -168,7 +168,7 @@ Nginx 配置示例::
 
 **应开放的端口:**
 
-- **8080**\ （或 HTTPS 的 443）: |Fess| Web 界面（如需要外部访问）
+- **8080**\ （或 HTTPS 的 443）： |Fess| Web 界面（如需要外部访问）
 - **22**: SSH（仅限管理用，仅允许可信 IP 地址）
 
 **应关闭的端口:**
@@ -256,13 +256,13 @@ Nginx 访问限制示例::
      - 登录表单、登录 API 或 SSO 拒绝登录时。SSO 认证器以异常拒绝登录时也会记录。
    * - ``ACCESS``
      - ``user`` 、 ``path`` 、 ``execute`` 、 ``method`` 、 ``id``
-     - 对管理画面或 Admin API 的请求在执行处理之前到达时。对于 Admin API，是在访问令牌被接受之后。
+     - 对管理页面或 Admin API 的请求在执行处理之前到达时。对于 Admin API，是在访问令牌被接受之后。
    * - ``ACCESS_DENIED``
      - ``user`` 、 ``path``
-     - 对管理画面的请求因用户的角色被拒绝时，或对 Admin API 的请求被访问令牌检查拒绝时（API 返回 HTTP 401）。
+     - 对管理页面的请求因用户的角色被拒绝时，或对 Admin API 的请求被访问令牌检查拒绝时（API 返回 HTTP 401）。
    * - ``UPDATE_PASSWORD``
      - ``user`` 、 ``target``
-     - 密码被更改时。包括用户自己通过登录画面或 ``/api/v2/auth/password`` 更改，以及管理员在用户管理画面或通过 Admin API 为用户设置新密码。
+     - 密码被更改时。包括用户自己通过登录页面或 ``/api/v2/auth/password`` 更改，以及管理员在用户管理页面或通过 Admin API 为用户设置新密码。
    * - ``UPDATE_PERMISSION``
      - ``user`` 、 ``permissions``
      - LDAP 用户的权限被更新时。
@@ -271,13 +271,13 @@ Nginx 访问限制示例::
      - 注册通行密钥（passkey）时。
    * - ``DELETE_PASSKEY``
      - ``user`` 、 ``target`` 、 ``credentialId``
-     - 删除通行密钥时：由用户本人删除，或由管理员在用户管理画面删除。管理员为用户设置新密码时，该用户的所有通行密钥都会被删除，并为每个通行密钥各写入一条记录。
+     - 删除通行密钥时：由用户本人删除，或由管理员在用户管理页面删除。管理员为用户设置新密码时，该用户的所有通行密钥都会被删除，并为每个通行密钥各写入一条记录。
    * - ``SCRIPT_EXECUTION``
      - ``scriptType`` 、 ``source`` 、 ``user`` 、 ``result`` 、 ``script``
      - 脚本被执行时。请参阅 :doc:`../config/scripting-overview` 。
 
 - ``LOGIN_FAILURE``： ``user`` 是输入的用户名， ``class`` 是凭据的类型。SSO 认证器以异常拒绝登录时，尚未确定凭据，因此记录中既没有 ``user`` 也没有 ``class``，也不会写入异常的任何内容。
-- ``ACCESS``： ``user`` 是登录用户（请求带有会话时）。仅使用访问令牌而没有会话调用 Admin API 时，是访问令牌的名称（绝不会记录令牌本身；无法获取名称时为 ``-``）。 ``ACCESS_DENIED`` 的 ``user`` 遵循相同的规则。 ``method`` 是 HTTP 方法。 ``id`` 是请求参数 ``id`` 的值，仅在请求中带有该参数时记录（不会从上传请求中读取）。由于管理画面的表单包含密码和密钥，因此不会记录其他请求参数。
+- ``ACCESS``： ``user`` 是登录用户（请求带有会话时）。仅使用访问令牌而没有会话调用 Admin API 时，是访问令牌的名称（绝不会记录令牌本身；无法获取名称时为 ``-``）。 ``ACCESS_DENIED`` 的 ``user`` 遵循相同的规则。 ``method`` 是 HTTP 方法。 ``id`` 是请求参数 ``id`` 的值，仅在请求中带有该参数时记录（不会从上传请求中读取）。由于管理页面的表单包含密码和密钥，因此不会记录其他请求参数。
 - ``ACCESS_DENIED``：对于被拒绝的 Admin API 请求，仅记录请求路径。访问令牌及传递它的参数都不会被记录。
 - ``REGISTER_PASSKEY`` 和 ``DELETE_PASSKEY``： ``user`` 是执行操作的用户， ``target`` 是拥有该通行密钥的用户的名称。 ``credentialId`` 是凭据 ID 的前 8 个字符，超过 8 个字符时后面带有 ``...``。通行密钥的密钥本身不会被记录。
 - ``UPDATE_PASSWORD``： ``user`` 是更改密码的用户， ``target`` 是被更改密码的用户的名称。密码及其哈希值不会被记录，被拒绝的更改也不会被记录。
@@ -375,7 +375,7 @@ Nginx 访问限制示例::
 - [ ] 已配置密码策略
 
 监控和日志
---------
+----------
 
 - [ ] 已确认审计日志已启用
 - [ ] 已配置日志保存期限
@@ -431,7 +431,7 @@ Nginx 访问限制示例::
    - 向相关人员报告
 
 参考信息
-======
+========
 
 - `OpenSearch Security Plugin <https://opensearch.org/docs/latest/security-plugin/>`__
 - `OWASP Top 10 <https://owasp.org/www-project-top-ten/>`__
@@ -440,4 +440,4 @@ Nginx 访问限制示例::
 如有安全相关的问题或疑问，请联系：
 
 - Issues: https://github.com/codelibs/fess/issues
-- 商业支持: https://www.n2sm.net/
+- 商业支持： https://www.n2sm.net/

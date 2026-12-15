@@ -460,7 +460,7 @@ Chat API 提供以下3个端点。
      - 否
      - 分面过滤用的附加查询表达式
 
-请求示例:
+请求示例：
 
 .. code-block:: bash
 
@@ -473,7 +473,7 @@ Chat API 提供以下3个端点。
          -H "X-Fess-CSRF-Token: <token>" \
          -d '{"message":"请告诉我Fess的安装方法"}'
 
-响应示例:
+响应示例：
 
 .. code-block:: json
 
@@ -502,7 +502,7 @@ Chat API 提供以下3个端点。
 请求体与 ``POST /api/v2/chat`` 相同（JSON）。
 响应以 Server-Sent Events（SSE）格式流式返回。
 
-请求示例:
+请求示例：
 
 .. code-block:: bash
 

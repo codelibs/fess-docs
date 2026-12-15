@@ -836,12 +836,12 @@ robots.txt 中的 Request-rate 和 Visit-time
 
 .. _upgrade-1510-user-agent:
 
-常规页面保存的用户代理
+通用页面保存的用户代理
 ----------------------
 
-爬虫的默认用户代理包含 |Fess| 的版本（ ``Mozilla/5.0 (compatible; Fess/<version>; +http://fess.codelibs.org/bot.html)`` ）。如果您在 15.8 或 15.9 中保存过管理界面的“系统”→“常规”，“用户代理”字段中显示的字符串就会作为 ``crawling.user.agent`` 保存在 ``system.properties`` 中，已保存的值优先于默认值。因此升级后，爬虫仍会沿用保存时的版本，而不是 15.11。
+爬虫的默认用户代理包含 |Fess| 的版本（ ``Mozilla/5.0 (compatible; Fess/<version>; +http://fess.codelibs.org/bot.html)`` ）。如果您在 15.8 或 15.9 中保存过管理界面的“系统”→“通用”，“用户代理”字段中显示的字符串就会作为 ``crawling.user.agent`` 保存在 ``system.properties`` 中，已保存的值优先于默认值。因此升级后，爬虫仍会沿用保存时的版本，而不是 15.11。
 
-要使用新的默认值，请从 ``system.properties`` （ZIP 包为 ``app/WEB-INF/conf/`` ，RPM/DEB 包为 ``/etc/fess/`` ）中删除 ``crawling.user.agent`` 这一行，或者清空常规页面的“用户代理”字段后保存（空字段会删除该键）。如果不清空字段就保存页面，旧值会被再次写入。凡是把 ``system.properties`` 沿用到 15.11 的情况都适用，例如保留该文件的 ZIP、RPM/DEB 和 Docker 步骤。
+要使用新的默认值，请从 ``system.properties`` （ZIP 包为 ``app/WEB-INF/conf/`` ，RPM/DEB 包为 ``/etc/fess/`` ）中删除 ``crawling.user.agent`` 这一行，或者清空通用页面的“用户代理”字段后保存（空字段会删除该键）。如果不清空字段就保存页面，旧值会被再次写入。凡是把 ``system.properties`` 沿用到 15.11 的情况都适用，例如保留该文件的 ZIP、RPM/DEB 和 Docker 步骤。
 
 .. _upgrade-1510-link-schemes:
 
@@ -931,7 +931,7 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 - 新增设置 ``authentication.local.username.policy`` （默认 ``preserved`` ）。与 15.9 相同， |Fess| 仍按输入原样比较本地用户的名称，因此 ``Alice`` 和 ``alice`` 是两个用户。设为 ``mapped`` 后，在用户管理页面或通过 Admin API 创建或重命名本地用户时，如果忽略字符宽度、大小写和 Unicode 组合方式后名称与其他用户的名称相同，或是 ``authentication.admin.users`` 中某个条目的另一种写法，就会被拒绝。登录、用户 ID、保存的名称、权限和已建立索引的文档都不会改变。详细信息和限制请参见 :ref:`local-username-policy` 。
 - 1 KB 及以上的脚本、样式和 SVG 文件现在默认以 gzip 压缩后发送；15.9 不压缩任何内容。页面和 JSON 不会被压缩。可通过 ``tomcat_config.properties`` 中的 ``tomcat.compression`` （ ``on`` 或 ``off`` ）和 ``tomcat.compression.mime`` （添加到列表中的类型，以逗号分隔）进行控制。沿用自 15.9 的 ``tomcat_config.properties`` 中没有这两个键，因此压缩处于开启状态。如果 |Fess| 前面的反向代理自行压缩响应，请设置 ``tomcat.compression=off`` 。
 - 内置 ``bootstrap`` 主题的文件以 ``Cache-Control: no-cache`` 和 ``ETag`` 发送，文件未变化时，浏览器会携带 ``If-None-Match`` 再次请求并得到 ``304`` 。直到 15.9，它们带有 ``max-age=86400`` ，因此浏览器会将已更新的文件保留最长 24 小时。
-- 设置可以通过环境变量而不是 ``-D`` 选项来指定： ``fess_config.properties`` 的键使用 ``FESS_CONFIG_<KEY>`` ， ``system.properties`` 的键使用 ``FESS_SYSTEM_<KEY>`` （键使用大写，字母和数字以外的每个字符都替换为 ``_`` ； ``search_engine.password`` 对应 ``FESS_CONFIG_SEARCH_ENGINE_PASSWORD`` ）。有值的 ``-D`` 选项优先于环境变量，环境变量优先于 ``fess_config.properties`` ； ``system.properties`` 中已有的键不会被覆盖。与 ``-D`` 选项不同，环境变量不会被 ``ps`` 或 ``docker top`` 显示，系统信息也会屏蔽其值。在 15.9.0 中，保存常规页面时会把常规的设置（包括保持默认值的值）写入 ``system.properties`` ，而保存在那里的键优先于 ``FESS_SYSTEM_<KEY>`` 。因此升级后，对于 15.9.0 中保存常规页面时存入的键， ``FESS_SYSTEM_*`` 环境变量不起作用，直到从 ``system.properties`` 中删除这些行为止。15.11 在保存常规页面时，对于 ``system.properties`` 中尚未包含的键，如果字段保持为来自 ``-Dfess.system.<key>`` 或 ``FESS_SYSTEM_<KEY>`` 的值，则不会写入；在页面上更改的值会被保存，并从此优先。
+- 设置可以通过环境变量而不是 ``-D`` 选项来指定： ``fess_config.properties`` 的键使用 ``FESS_CONFIG_<KEY>`` ， ``system.properties`` 的键使用 ``FESS_SYSTEM_<KEY>`` （键使用大写，字母和数字以外的每个字符都替换为 ``_`` ； ``search_engine.password`` 对应 ``FESS_CONFIG_SEARCH_ENGINE_PASSWORD`` ）。有值的 ``-D`` 选项优先于环境变量，环境变量优先于 ``fess_config.properties`` ； ``system.properties`` 中已有的键不会被覆盖。与 ``-D`` 选项不同，环境变量不会被 ``ps`` 或 ``docker top`` 显示，系统信息也会屏蔽其值。在 15.9.0 中，保存通用页面时会把常规的设置（包括保持默认值的值）写入 ``system.properties`` ，而保存在那里的键优先于 ``FESS_SYSTEM_<KEY>`` 。因此升级后，对于 15.9.0 中保存通用页面时存入的键， ``FESS_SYSTEM_*`` 环境变量不起作用，直到从 ``system.properties`` 中删除这些行为止。15.11 在保存通用页面时，对于 ``system.properties`` 中尚未包含的键，如果字段保持为来自 ``-Dfess.system.<key>`` 或 ``FESS_SYSTEM_<KEY>`` 的值，则不会写入；在页面上更改的值会被保存，并从此优先。
 - 当密钥（密码、API 密钥或密钥串）以 ``-Dfess.config.<key>`` 或 ``-Dfess.system.<key>`` 选项给出时，15.11 会在启动时向 ``fess.log`` 输出一条警告，其中包含键名和应改用的变量，但不包含值。
 - 环境变量 ``FESS_SESSION_STORE=opensearch`` 会把 HTTP 会话保存在搜索引擎中，以便多个节点共享。默认关闭（请参阅 :ref:`用于会话的 fess_config.session 索引 <upgrade-1510-session-index>` 和 :doc:`../config/session-store` ）。
 - 另外 19 个管理 API（例如 ``webconfig`` 、 ``fileconfig`` 、 ``dataconfig`` 、 ``role`` 、 ``group`` 、 ``labeltype`` 、 ``pathmap`` 和 ``scheduler`` ；不包括 ``tagtype`` 、 ``general`` 、 ``theme`` 和 ``dict`` ）的 ``PUT /api/admin/<name>/setting`` 会像上面的用户 API 一样拒绝过期的 ``version_no`` ，返回 HTTP 400， ``status`` 为 ``1`` 。直到 15.9，该值从不比较，列表返回 ``-1`` ，因此发送固定 ``version_no`` 的脚本现在会失败：请发送从 ``GET /api/admin/<name>/setting/{id}`` 读取的值，被拒绝后请重新读取该设置。对同一设置的并发更新也会被拒绝：使用相同的 ``version_no`` 同时发送 5 个 ``PUT`` 请求时，只有 1 个生效，其余 4 个返回 HTTP 400， ``status`` 为 ``1`` 。请使用当前的 ``version_no`` 重新发送更新。
@@ -977,7 +977,7 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 15.10 新增了以下 API。OpenAPI 的变更仅为新增，现有客户端无需修改即可继续使用。
 
 - ``GET /api/v2/documents/{docId}/similar``：列出内容相同的文档（:doc:`../api/api-similar`）。调用受 ``api.search.similar.rate.limit.per.minute`` （默认 ``30``）限制。 仅当设置了 ``api.search.similar=true`` 时可用（默认禁用）。可通过 ``GET /api/v2/ui/config`` 的 ``features.similar_documents`` 确认。
-- ``GET /api/v2/ui/config`` 中的 ``theme_settings``：管理界面“系统”→“常规”中“主题设置”的内容（:doc:`../api/api-uiconfig`）。
+- ``GET /api/v2/ui/config`` 中的 ``theme_settings``：管理界面“系统”→“通用”中“主题设置”的内容（:doc:`../api/api-uiconfig`）。
 - ``GET /api/admin/crawlinginfo/progress``：正在运行的爬取设置各自的进度（:doc:`../api/admin/api-admin-crawlinginfo`）。
 - ``/api/admin/failureurl`` 中的 ``mime_type``、``http_status_code``、``content_length``：失败 URL 的响应信息（:doc:`../api/admin/api-admin-failureurl`）。
 - ``/api/v2/auth/passkey``：使用通行密钥（WebAuthn）登录，以及注册、列出和删除通行密钥。默认关闭；关闭时所有端点都返回 ``404`` （:doc:`../config/security-passkey`）。
@@ -1272,7 +1272,7 @@ SSO 认证移至插件
 
 ``sso.type`` 与 ``saml.*``\ 、 ``spnego.*``\ 、 ``entraid.*``\ 、 ``aad.*``\ 、 ``oic.*``
 各项位于 ``WEB-INF/conf/system.properties``\ ，因此设置值会保留下来。管理页面
-「系统」→「常规」也仍将四种类型全部列为选项，设置项也保留。这是因为插件无法提供 JSP，
+「系统」→「通用」也仍将四种类型全部列为选项，设置项也保留。这是因为插件无法提供 JSP，
 因此该页面不会提示插件尚未安装。
 
 安装插件之前，对 ``/sso/`` 的请求会被重定向回登录页面，页面上会提示 SSO 登录失败，无法
@@ -1496,7 +1496,7 @@ RPM 版请以同样方式比较 ``/etc/fess/fess_config.properties`` 与
 如果要有意更改 ``app.cipher.key`` ，请在更改后重新输入已保存的机密值。从编辑页面打开每个含有加密值的 Web 或文件爬取配置、
 Web 认证或文件认证以及数据存储配置，把每个以 ``{cipher}`` 开头的参数值替换为其明文值。只要还剩一个，保存就会失败，并显示
 “无法更新数据。”和指明该键的 ``Failed to decrypt a parameter: key=...`` 。对于 Web 认证或文件认证，还要重新输入密码：
-页面上的密码字段为空，并显示“无法使用当前的 app.cipher.key 解密已保存的密码。请重新输入密码。”还要重新输入常规页面中的 LDAP 管理员密码（Bind DN 的密码）：它以 ``{cipher}`` 值的形式
+页面上的密码字段为空，并显示“无法使用当前的 app.cipher.key 解密已保存的密码。请重新输入密码。”还要重新输入通用页面中的 LDAP 管理员密码（Bind DN 的密码）：它以 ``{cipher}`` 值的形式
 加密保存在 ``system.properties`` 中。保存失败后，请重新打开编辑页面，
 而不要从错误页面再次提交。保存时 |Fess| 会用新密钥加密这些值，下一次爬取会对其解密。已登录用户的用户代码是用 ``app.cipher.key`` 加密的用户 ID，因此更改后已登录用户
 会获得新的用户代码；以旧用户代码记录的数据（例如收藏和搜索日志）不会与新的用户代码关联。
@@ -1572,7 +1572,7 @@ SMB 爬取一直以 jcifs 的默认值运行。15.11 传递新名称：
 
 以下两项也已不再提供。
 
-- 按虚拟主机区分的登录界面。在 15.8 之前，保存「系统」→「常规」时，包括登录界面在内的 JSP
+- 按虚拟主机区分的登录界面。在 15.8 之前，保存「系统」→「通用」时，包括登录界面在内的 JSP
   会被复制到 ``WEB-INF/view/<虚拟主机名>/`` ，可以按虚拟主机分别编辑。15.11 不再创建这些副本。
   登录界面（ ``/login/`` ）仍然是 JSP，但所有虚拟主机都显示共用的 ``WEB-INF/view/admin/login/``
   中的界面。以前复制的 JSP 不会被使用。
@@ -1768,7 +1768,7 @@ CSV 文件的数据存储配置。要保持 15.8 的行为，请在「参数」�
 .. note::
 
    由 15.8 或更早版本索引的文件没有所有者和最后修改者的值。增量爬取不会重新获取未更改的文件，
-   因此要添加这些值，请暂时禁用「系统」→「常规」中的「检查上次修改时间」后再进行爬取。
+   因此要添加这些值，请暂时禁用「系统」→「通用」中的「检查上次修改时间」后再进行爬取。
 
 
 按功能划分的迁移工作

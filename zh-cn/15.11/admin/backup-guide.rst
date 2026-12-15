@@ -94,7 +94,7 @@ user_info.ndjson包含搜索用户的信息。
 
 .. note::
 
-   跳过的记录以 INFO 级别输出，因此在默认的日志级别（ ``warn`` ）下不会写入 ``fess.log`` 。要查看这些记录，请在恢复之前将日志级别改为 ``info`` 。可以在管理页面的 [系统 > 常规] 的 [日志记录] 选项卡的“日志级别”中更改（重启 |Fess| 后会恢复原值），在 Linux 上也可以通过 ``FESS_LOG_LEVEL=info`` 指定。详情请参阅 :doc:`../config/admin-logging` 。
+   跳过的记录以 INFO 级别输出，因此在默认的日志级别（ ``warn`` ）下不会写入 ``fess.log`` 。要查看这些记录，请在恢复之前将日志级别改为 ``info`` 。可以在管理页面的 [系统 > 通用] 的 [日志记录] 选项卡的“日志级别”中更改（重启 |Fess| 后会恢复原值），在 Linux 上也可以通过 ``FESS_LOG_LEVEL=info`` 指定。详情请参阅 :doc:`../config/admin-logging` 。
 
 .. note::
 

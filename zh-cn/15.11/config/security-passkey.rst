@@ -18,7 +18,7 @@
 配置
 ====
 
-通行密钥的设置写在 ``fess_config.properties`` 中（ZIP 包为 ``app/WEB-INF/classes/fess_config.properties`` ，RPM/DEB 包为 ``/etc/fess/fess_config.properties`` ）。管理界面「系统」→「常规」中没有这些设置项，也不能在 ``system.properties`` 中设置。修改后需要重启\ |Fess|\ 才能生效。使用 Docker 时，可以在 ``FESS_JAVA_OPTS`` 中以 ``-Dfess.config.passkey.enabled=true`` 的形式传入（参见 :doc:`../install/install-docker` ）。
+通行密钥的设置写在 ``fess_config.properties`` 中（ZIP 包为 ``app/WEB-INF/classes/fess_config.properties`` ，RPM/DEB 包为 ``/etc/fess/fess_config.properties`` ）。管理界面「系统」→「通用」中没有这些设置项，也不能在 ``system.properties`` 中设置。修改后需要重启\ |Fess|\ 才能生效。使用 Docker 时，可以在 ``FESS_JAVA_OPTS`` 中以 ``-Dfess.config.passkey.enabled=true`` 的形式传入（参见 :doc:`../install/install-docker` ）。
 
 .. list-table::
    :header-rows: 1

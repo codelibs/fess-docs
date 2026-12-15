@@ -66,7 +66,7 @@ ZIP 版的情况
    ZIP 版会在解压后的目录中写入内容（除 ``logs/`` 、 ``temp/`` 外，还有 ``app/WEB-INF/conf/system.properties`` 等）。请解压到运行 |Fess| 的用户所拥有的位置。解压到只读位置或其他用户所拥有的位置不在支持范围内。即使通过 ``FESS_LOG_PATH`` 和 ``FESS_TEMP_PATH`` 转移日志和临时文件的位置， ``system.properties`` 仍会写入解压目录，因此 |Fess| 会启动失败。无法写入的路径会显示在启动时的错误消息中。
 
 ZIP 版的情况（Windows）
----------------------
+-----------------------
 
 启动 OpenSearch
 ~~~~~~~~~~~~~~~~
@@ -91,7 +91,7 @@ ZIP 版的情况（Windows）
     C:\fess-15.11.0> bin\fess.bat
 
 RPM/DEB 版的情况 (chkconfig)
---------------------------
+----------------------------
 
 启动 OpenSearch::
 
@@ -106,7 +106,7 @@ RPM/DEB 版的情况 (chkconfig)
     $ sudo service fess status
 
 RPM/DEB 版的情况 (systemd)
-------------------------
+--------------------------
 
 启动 OpenSearch::
 
@@ -126,7 +126,7 @@ RPM/DEB 版的情况 (systemd)
     $ sudo systemctl enable fess.service
 
 Docker 版的情况
--------------
+---------------
 
 .. note::
 
@@ -208,10 +208,8 @@ Docker 版::
 
 显示 Fess 的搜索页面。初始状态下，由于未进行爬取配置，不会显示搜索结果。
 
-搜索页面使用 |Fess| 内置的主题 ``bootstrap`` 。要更改其外观，
-可以在管理页面的「系统」→「主题」中或使用
-``bin/fess-setup install theme <name>`` （参见 :doc:`fess-setup` ）安装其他主题，
-也可以复制内置主题并修改副本（参见 :ref:`theme-customize-bundled` ）。
+搜索页面使用 |Fess| 内置的主题 ``bootstrap`` 。要更改其外观，可以在管理页面的「系统」→「主题」中或使用
+``bin/fess-setup install theme <name>`` （参见 :doc:`fess-setup` ）安装其他主题，也可以复制内置主题并修改副本（参见 :ref:`theme-customize-bundled` ）。
 
 管理页面
 --------
@@ -347,8 +345,7 @@ ZIP 版请编辑 ``bin/fess.in.sh``，RPM 版请编辑 ``/etc/sysconfig/fess``�
 .. note::
 
    Windows ZIP 版的 ``bin\fess.in.bat`` 读取的环境变量，除了这些环境变量中的
-   ``FESS_HEAP_SIZE``、``FESS_HEAP_NEWSIZE``、``FESS_USE_IPV4`` 和 ``FESS_USE_GC_LOGGING`` 之外，
-   还有表中没有列出的以下环境变量。
+   ``FESS_HEAP_SIZE``、``FESS_HEAP_NEWSIZE``、``FESS_USE_IPV4`` 和 ``FESS_USE_GC_LOGGING`` 之外，还有表中没有列出的以下环境变量。
 
    - ``FESS_MIN_MEM``、``FESS_MAX_MEM``：分别指定最小和最大堆大小（设置了 ``FESS_HEAP_SIZE`` 时将被忽略）。
    - ``FESS_DIRECT_SIZE``：直接内存的上限（``-XX:MaxDirectMemorySize``）。
@@ -411,7 +408,7 @@ ZIP 版的情况
     $ kill <PID>
 
 RPM/DEB 版的情况 (chkconfig)
---------------------------
+----------------------------
 
 停止 Fess::
 
@@ -422,7 +419,7 @@ RPM/DEB 版的情况 (chkconfig)
     $ sudo service opensearch stop
 
 RPM/DEB 版的情况 (systemd)
-------------------------
+--------------------------
 
 停止 Fess::
 
@@ -433,7 +430,7 @@ RPM/DEB 版的情况 (systemd)
     $ sudo systemctl stop opensearch.service
 
 Docker 版的情况
--------------
+---------------
 
 停止容器::
 
@@ -457,7 +454,7 @@ ZIP 版的情况
 先停止后启动。
 
 RPM/DEB 版的情况
---------------
+----------------
 
 chkconfig::
 
@@ -468,7 +465,7 @@ systemd::
     $ sudo systemctl restart fess.service
 
 Docker 版的情况
--------------
+---------------
 
 ::
 
@@ -478,7 +475,7 @@ Docker 版的情况
 ====================
 
 无法启动的情况
-------------
+--------------
 
 1. **确认 OpenSearch 是否启动**
 

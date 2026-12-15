@@ -121,7 +121,7 @@ JVM 系统属性
 - 以 JVM 选项形式设置，而非在 ``fess_config.properties`` 中配置。键名请直接指定
   ``rank.fusion.searchers`` 本身。其他设置中常用的 ``-Dfess.config.`` 或 ``-Dfess.system.``
   前缀形式（例如 ``-Dfess.config.rank.fusion.searchers``\ ）不会被识别。
-- 除了 JVM 选项之外，也可以在管理界面“系统 > 常规”的“系统属性”栏中，以
+- 除了 JVM 选项之外，也可以在管理界面“系统 > 通用”的“系统属性”栏中，以
   ``rank.fusion.searchers=default,semantic_chunk`` 这样的形式写成一行。
   但该栏中的值仅在同名系统属性尚未设置时才会被应用。
   因此，若已通过 ``-D`` 指定，则 JVM 选项优先；而要更改已经应用的值，
