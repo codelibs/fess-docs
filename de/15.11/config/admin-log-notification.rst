@@ -46,8 +46,8 @@ Aktivierung über die Verwaltungsoberfläche
 
 1. Melden Sie sich an der Verwaltungsoberfläche an.
 2. Wählen Sie im Menü **System** den Punkt **Allgemein**.
-3. Aktivieren Sie das Kontrollkästchen **Log Notification**.
-4. Wählen Sie unter **Log Notification Level** die zu benachrichtigende Ebene aus (``ERROR``, ``WARN``, ``INFO``, ``DEBUG``, ``TRACE``).
+3. Aktivieren Sie das Kontrollkästchen **Protokollbenachrichtigung**.
+4. Wählen Sie unter **Protokollbenachrichtigungsebene** die zu benachrichtigende Ebene aus (``ERROR``, ``WARN``, ``INFO``, ``DEBUG``, ``TRACE``).
 5. Klicken Sie auf die Schaltfläche „Aktualisieren“.
 
 .. note::
@@ -259,7 +259,7 @@ Benachrichtigungen werden nicht gesendet
 
 1. **Aktivierung überprüfen**
 
-   Überprüfen Sie in den **Allgemein**-Einstellungen der Verwaltungsoberfläche, ob **Log Notification** aktiviert ist.
+   Überprüfen Sie in den **Allgemein**-Einstellungen der Verwaltungsoberfläche, ob **Protokollbenachrichtigung** aktiviert ist.
 
 2. **Benachrichtigungsziel überprüfen**
 

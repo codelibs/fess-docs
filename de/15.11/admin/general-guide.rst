@@ -605,8 +605,8 @@ Such-Startseite
 
 Beschreiben Sie die Nachricht, die auf dem Such-Startbildschirm angezeigt werden soll.
 
-Erweiterte Suchseite (Advanced Search Page)
-:::::::::::::::::::::::::::::::::::::::::::
+Seite für die erweiterte Suche
+::::::::::::::::::::::::::::::
 
 Beschreiben Sie die Nachricht, die auf dem erweiterten Suchbildschirm angezeigt werden soll.
 
@@ -634,14 +634,14 @@ Google-Chat-Webhook-URLs (Google Chat Webhook URLs)
 
 Gibt die Webhook-URL für Google Chat-Benachrichtigungen an.
 
-Protokollbenachrichtigung (Log Notification)
-::::::::::::::::::::::::::::::::::::::::::::
+Protokollbenachrichtigung
+:::::::::::::::::::::::::
 
 Gibt an, ob die Protokollbenachrichtigungsfunktion aktiviert werden soll, die automatisch ERROR- und WARN-Protokollereignisse erfasst und Benachrichtigungen sendet.
 Weitere Informationen finden Sie unter :doc:`Protokollbenachrichtigungskonfiguration <../config/admin-log-notification>`.
 
-Protokollbenachrichtigungsebene (Log Notification Level)
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Protokollbenachrichtigungsebene
+:::::::::::::::::::::::::::::::
 
 Gibt die Protokollebene für Protokollbenachrichtigungen an.
 Protokollereignisse auf der ausgewählten Ebene und darüber werden benachrichtigt.
