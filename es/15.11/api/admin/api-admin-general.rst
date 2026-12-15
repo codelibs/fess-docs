@@ -259,7 +259,7 @@ activación/desactivación se especifican como las cadenas ``"true"`` /
      - Habilitar/deshabilitar la generación de miniaturas
    * - ``result_collapsed``
      - No
-     - Por qué se contraen los resultados de búsqueda: ``none``, ``minhash`` o ``host``. ``true`` y ``on`` se leen como ``minhash`` y ``false`` como ``none``. Si ``search_engine.type`` es ``vanilla`` o ``aws``, indicar ``minhash`` (también ``true`` y ``on``) no produce un error, pero no se guarda y se mantiene la configuración actual. En esos casos, un ``minhash`` guardado se devuelve como ``none``
+     - Criterio por el que se contraen los resultados de búsqueda: ``none``, ``minhash`` o ``host``. ``true`` y ``on`` se leen como ``minhash`` y ``false`` como ``none``. Si ``search_engine.type`` es ``vanilla`` o ``aws``, indicar ``minhash`` (también ``true`` y ``on``) no produce un error, pero no se guarda y se mantiene la configuración actual. En esos casos, un ``minhash`` guardado se devuelve como ``none``
    * - ``ignore_failure_type``
      - No
      - Tipos de fallo de rastreo a ignorar

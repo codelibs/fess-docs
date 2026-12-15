@@ -304,17 +304,17 @@ Especifique el número de URLs a rastrear simultáneamente.
    * - Entorno
      - Valor Recomendado
      - Descripción
-   * - Sitio Pequeño (〜10,000 páginas)
-     - 3〜5
+   * - Sitio Pequeño (hasta 10,000 páginas)
+     - 3-5
      - Reducir la carga en el servidor objetivo
-   * - Sitio Mediano (10,000〜100,000 páginas)
-     - 5〜10
+   * - Sitio Mediano (10,000-100,000 páginas)
+     - 5-10
      - Configuración equilibrada
    * - Sitio Grande (más de 100,000 páginas)
-     - 10〜20
+     - 10-20
      - Rastreo de alta velocidad requerido
    * - Servidor de Archivos
-     - 3〜5
+     - 3-5
      - Considerar la carga de I/O de archivos
 
 .. warning::
@@ -939,8 +939,8 @@ Recomendaciones para Configuración de Rastreo
 5. **Ajuste del intervalo de rastreo**
 
    Configure un intervalo apropiado según la frecuencia de actualización.
-   - Sitios actualizados frecuentemente: cada 1 hora〜varias horas
-   - Sitios que no se actualizan mucho: cada 1 día〜1 semana
+   - Sitios actualizados frecuentemente: de cada hora a cada pocas horas
+   - Sitios que no se actualizan mucho: de una vez al día a una vez a la semana
 
 Recomendaciones para Configuración de Programación
 ---------------------------------------------------

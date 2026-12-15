@@ -38,9 +38,9 @@ Método 1: Colocar el archivo JAR directamente
     # Descargar desde el repositorio de CodeLibs (15.8.0 y posteriores no están en Maven Central)
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-microsoft365/X.X.X/fess-ds-microsoft365-X.X.X.jar
 
-    # 配置
+    # Colocar el archivo
     cp fess-ds-microsoft365-X.X.X.jar $FESS_HOME/app/WEB-INF/plugin/
-    # または
+    # O
     sudo cp fess-ds-microsoft365-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
 
 Método 2: Compilar desde el código fuente

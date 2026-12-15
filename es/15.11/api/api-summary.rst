@@ -47,7 +47,7 @@ Autenticación y CSRF
 ``POST /search/summary`` es una solicitud que modifica el estado, por lo que se requiere la cabecera ``X-Fess-CSRF-Token``. Para saber cómo obtener el token CSRF y para los detalles de autenticación y sesiones, consulte :doc:`api-overview`.
 
 - Se aplican el mismo filtro de roles, filtro de host virtual y filtro de etiquetas que en ``/api/v2/search``, de modo que el resumen se redacta solo a partir de documentos que el llamante puede buscar.
-- Mientras «Inicio de sesión obligatorio» esté habilitado, un llamante anónimo recibe ``auth_required`` (HTTP 401). En este endpoint, un token de acceso no sustituye al inicio de sesión.
+- Mientras «Requiere inicio de sesión» esté habilitado, un llamante anónimo recibe ``auth_required`` (HTTP 401). En este endpoint, un token de acceso no sustituye al inicio de sesión.
 
 Límite de velocidad
 ===================
@@ -94,15 +94,15 @@ El límite de tamaño del cuerpo de la solicitud es de 32 KiB. Si se supera, se 
      - No
      - Campos de filtro opcionales para la búsqueda.
    * - ``fields.label``
-     - string / matriz de string
+     - string / array de string
      - No
      - Restringe la búsqueda a etiquetas de la lista de permitidos.
    * - ``extra_queries``
-     - string / matriz de string
+     - string / array de string
      - No
      - Expresiones de consulta de facetas de la lista de permitidos.
    * - ``lang``
-     - string / matriz de string
+     - string / array de string
      - No
      - Idiomas a los que se limita la búsqueda.
 
@@ -247,7 +247,7 @@ Los fallos antes de que comience el flujo devuelven un sobre JSON. Una vez comen
    * - 400
      - Solicitud no válida (falta ``q``, un valor que supera la longitud máxima, ``rag.summary.enabled=false``, una consulta no válida, etc.).
    * - 401
-     - Se requiere autenticación («Inicio de sesión obligatorio» está habilitado y el llamante es anónimo).
+     - Se requiere autenticación («Requiere inicio de sesión» está habilitado y el llamante es anónimo).
    * - 403
      - Falta el token CSRF o ha caducado.
    * - 405

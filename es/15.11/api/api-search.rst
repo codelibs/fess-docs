@@ -44,7 +44,7 @@ Parámetros de solicitud
    * - ``ex_q``
      - Expresión de consulta adicional. Se puede repetir.
    * - ``collapse_group``
-     - Lista los documentos de un grupo de colapso: indique el ``collapsed_docs_group`` de un resultado. La búsqueda ya no se colapsa. Mientras los resultados no se colapsan, filtra por la firma de contenido (requiere los plugins de CodeLibs; se ignora sin ellos).
+     - Lista los documentos de un grupo de colapso: indique el ``collapsed_docs_group`` de un resultado. En ese caso la búsqueda no se contrae. Mientras los resultados no se contraen, filtra por la firma de contenido (requiere los plugins de CodeLibs; se ignora sin ellos).
    * - ``fields.label``
      - Filtra por nombre de etiqueta. Se puede repetir. Este es el caso más común de la familia genérica ``fields.<name>``: cualquier parámetro de consulta ``fields.<name>`` limita los resultados a documentos donde el campo ``<name>`` coincide con el valor especificado.
    * - ``as.*``

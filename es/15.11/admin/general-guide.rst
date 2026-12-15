@@ -35,7 +35,7 @@ Configure si desea mostrar el enlace a la página de inicio de sesión en la pan
 Contraer resultados duplicados
 :::::::::::::::::::::::::::::::
 
-Indica por qué se contraen los resultados de búsqueda. Una búsqueda contraída devuelve un resultado por cada grupo de documentos.
+Indica según qué criterio se contraen los resultados de búsqueda. Una búsqueda contraída devuelve un resultado por cada grupo de documentos.
 
 * ``Ninguno``: los resultados no se contraen.
 * ``Contenido similar``: los documentos de contenido similar (casi duplicados) se contraen en un solo resultado.
