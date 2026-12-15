@@ -54,24 +54,24 @@ Lors de la génération de l'index, définissez la latitude et la longitude sép
 .. note::
    La latitude doit être spécifiée dans la plage de -90 à 90, et la longitude dans la plage de -180 à 180.
 
-Exemple de configuration pour l'exploration de source de données
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Exemple de configuration pour l'exploration d'un magasin de données
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Lors de l'utilisation de l'exploration de source de données, définissez la latitude et la longitude dans le champ ``location``
+Lors de l'utilisation de l'exploration d'un magasin de données, définissez la latitude et la longitude dans le champ ``location``
 à partir d'une source de données contenant des informations de géolocalisation.
 
 **Exemple : Récupération depuis une base de données**
 
 Si la latitude et la longitude sont stockées dans des colonnes séparées, concaténez-les en une chaîne séparée par une virgule via SQL.
-Les paramètres d'une source de données comptent un élément par ligne : écrivez donc le SQL sur une seule ligne, à la suite de ``sql=``
+Les paramètres d'un magasin de données comptent un élément par ligne : écrivez donc le SQL sur une seule ligne, à la suite de ``sql=``
 (si vous le répartissez sur plusieurs lignes, seul le ``SELECT`` de la première ligne est traité comme SQL, ce qui provoque une erreur de syntaxe).
 
 ::
 
     sql=SELECT id, name, address, CONCAT(latitude, ',', longitude) AS location FROM stores
 
-Dans le script de configuration de la source de données, mappez la valeur récupérée vers le champ ``location``.
-Pour la source de données de base de données, les noms de colonnes du SQL (y compris les alias définis avec ``AS``) deviennent directement les noms de variables du script.
+Dans le script de configuration du magasin de données, mappez la valeur récupérée vers le champ ``location``.
+Pour le magasin de données de base de données, les noms de colonnes du SQL (y compris les alias définis avec ``AS``) deviennent directement les noms de variables du script.
 Aucun préfixe tel que ``data.`` n'est ajouté.
 
 ::

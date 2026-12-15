@@ -30,8 +30,8 @@ URL de base
 
     /api/admin/tagtype
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -88,11 +88,11 @@ Paramètres
    * - ``name``
      - String
      - Non
-     - Filtre sur le nom du tag (recherche avec joker : correspond aux noms qui contiennent le texte).
+     - Filtre sur le nom du tag (recherche avec caractères génériques : correspond aux noms qui contiennent le texte).
    * - ``owner``
      - String
      - Non
-     - Filtre sur le propriétaire (recherche avec joker : correspond aux propriétaires qui contiennent le texte).
+     - Filtre sur le propriétaire (recherche avec caractères génériques : correspond aux propriétaires qui contiennent le texte).
 
 Les tags sont triés par ordre de tri, nom et propriétaire.
 
@@ -230,8 +230,7 @@ Description des champs
 
 L'identifiant d'un tag est le SHA-256 de sa valeur, formée du nom et du propriétaire ; il est donc
 décidé par le serveur. Le propriétaire et le nom identifient ensemble un tag : si le propriétaire a
-déjà un tag de ce nom, la création échoue avec une erreur de validation (``status: 1``, « A tag with
-the same name and owner already exists. »).
+déjà un tag de ce nom, la création échoue avec une erreur de validation (``status: 1``, « Un tag portant le même nom et le même propriétaire existe déjà. »).
 
 Réponse
 -------
@@ -301,12 +300,10 @@ entier : envoyez aussi les ``paths`` à conserver.
      - Le ``primary_term`` du tag renvoyé par ``GET /setting/{id}``.
 
 - Si le tag a été modifié après sa lecture, c'est-à-dire que ``seq_no`` et ``primary_term`` ne
-  correspondent plus, la mise à jour échoue avec une erreur de validation (``status: 1``, « The tag
-  was changed by someone else. Reload it and try again. »). Obtenez à nouveau le tag et
+  correspondent plus, la mise à jour échoue avec une erreur de validation (``status: 1``, « Le tag a été modifié par quelqu'un d'autre. Rechargez-le et réessayez. »). Obtenez à nouveau le tag et
   recommencez.
 - Modifier ``name`` ou ``owner`` donne au tag un nouvel identifiant ; l'``id`` de la réponse est le
-  nouveau. Si le propriétaire a déjà un tag du nouveau nom, la mise à jour échoue avec « A tag with
-  the same name and owner already exists. ».
+  nouveau. Si le propriétaire a déjà un tag du nouveau nom, la mise à jour échoue avec « Un tag portant le même nom et le même propriétaire existe déjà. ».
 - Lorsque le propriétaire change, la permission utilisateur de l'ancien propriétaire dans
   ``permissions`` est remplacée par celle du nouveau propriétaire.
 
@@ -346,8 +343,7 @@ Réponse
       }
     }
 
-Si le tag est modifié pendant sa suppression, celle-ci échoue avec « The tag was changed by someone
-else. Reload it and try again. ».
+Si le tag est modifié pendant sa suppression, celle-ci échoue avec « Le tag a été modifié par quelqu'un d'autre. Rechargez-le et réessayez. ».
 
 Comment les modifications atteignent les documents
 ==================================================

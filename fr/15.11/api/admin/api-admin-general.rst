@@ -10,7 +10,7 @@ L'API General est une API permettant de gérer les paramètres généraux de |Fe
 paramètres relatifs au crawl, aux journaux, à l'affichage des résultats de
 recherche, aux suggestions, aux périodes de conservation des journaux, aux
 notifications, à l'authentification (LDAP / SSO) et à l'intégration du stockage
-cloud. Ces paramètres correspondent aux réglages « General » de l'interface
+cloud. Ces paramètres correspondent aux réglages « Général » de l'interface
 d'administration (:doc:`../../admin/general-guide`).
 
 URL de base
@@ -23,8 +23,8 @@ URL de base
 L'accès à cette API requiert un jeton d'accès disposant de la permission ``Radmin-api``.
 Consultez :doc:`api-admin-overview` pour les détails d'authentification.
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -50,7 +50,7 @@ Requête
 
     GET /api/admin/general
 
-Cet endpoint n'accepte pas de paramètres de requête.
+Ce point de terminaison n'accepte pas de paramètres de requête.
 
 Réponse
 -------
@@ -108,7 +108,7 @@ nombres.
    Ce qui précède ne montre que les champs représentatifs à titre d'exemple. L'objet
    ``setting`` réel dans la réponse contient tous les champs des paramètres généraux
    (crawl, recherche, notification, LDAP, SSO, stockage, etc.). Consultez la page des
-   réglages « General » de l'interface d'administration pour la liste complète des champs.
+   réglages « Général » de l'interface d'administration pour la liste complète des champs.
 
 .. note::
 
@@ -190,7 +190,7 @@ Principaux champs
 ~~~~~~~~~~~~~~~~~
 
 Les options de configuration sont nombreuses. Les champs représentatifs sont
-indiqués ci-dessous (tous les champs correspondent aux réglages « General » de
+indiqués ci-dessous (tous les champs correspondent aux réglages « Général » de
 l'interface d'administration). Les paramètres d'activation/désactivation sont
 spécifiés sous forme de chaînes ``"true"`` / ``"false"``.
 
@@ -239,7 +239,7 @@ spécifiés sous forme de chaînes ``"true"`` / ``"false"``.
      - Activer/désactiver l'agrégation et l'affichage des mots populaires
    * - ``default_label_value``
      - Non
-     - Valeur de label par défaut
+     - Valeur d'étiquette par défaut
    * - ``default_sort_value``
      - Non
      - Ordre de tri par défaut
@@ -330,7 +330,7 @@ Champs relatifs à l'authentification
 
 Les paramètres relatifs à LDAP et au SSO (OpenID Connect, SAML, SPNEGO, Entra ID)
 sont également gérés par cette API. Les champs représentatifs sont indiqués
-ci-dessous (tous les champs correspondent aux réglages « General » de l'interface
+ci-dessous (tous les champs correspondent aux réglages « Général » de l'interface
 d'administration).
 
 .. list-table::
@@ -400,7 +400,7 @@ Les paramètres d'intégration du stockage cloud (S3 / GCS) peuvent également �
    Cette vérification étant basée sur le fait que la chaîne est vide après
    suppression des astérisques, l'envoi d'une chaîne vide (``""``) ou d'une valeur
    composée uniquement d'astérisques laisse également la valeur inchangée. Par
-   conséquent, ces champs secrets ne peuvent pas être vides via l'API.
+   conséquent, ces champs secrets ne peuvent pas être vidés via l'API.
 
 Réponse
 -------

@@ -10,6 +10,12 @@ depuis les services Microsoft 365 (OneDrive, OneNote, Teams, SharePoint) et de l
 
 Cette fonctionnalité nécessite le plugin ``fess-ds-microsoft365``.
 
+.. note::
+
+   Le SharePoint ciblé par ce connecteur est SharePoint Online (Microsoft 365). Pour explorer un
+   déploiement SharePoint Server sur site (2013, 2016, 2019 ou Subscription Edition), utilisez
+   plutôt :doc:`ds-sharepoint`.
+
 Services pris en charge
 =======================
 
@@ -26,7 +32,7 @@ Prérequis
 1. L'installation du plugin est requise
 2. L'enregistrement de l'application Azure AD est nécessaire
 3. La configuration des permissions de l'API Microsoft Graph et le consentement administrateur sont requis
-4. Java 21 ou supérieur, Fess 15.2.0 ou supérieur
+4. Java 21 ou supérieur, |Fess| 15.2.0 ou supérieur
 
 Installation du plugin
 ----------------------
@@ -57,7 +63,7 @@ Après l'installation, redémarrez |Fess|.
 Configuration
 =============
 
-Configurez depuis l'interface d'administration via « Crawler » → « Data Store » → « Nouveau ».
+Configurez depuis l'interface d'administration via « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -163,7 +169,7 @@ Dans « Autorisations des API » :
 4. Ajoutez les permissions nécessaires (voir ci-dessous)
 5. Cliquez sur « Accorder un consentement d'administrateur »
 
-Permissions requises par Data Store
+Permissions requises par DataStore
 =====================================
 
 OneDriveDataStore
@@ -328,7 +334,7 @@ Champs disponibles :
 - ``message.mentions`` - Informations sur les mentions
 - ``message.attachments`` - Informations sur les pièces jointes
 - ``message.replies`` - Messages de réponse
-- ``message.hosted_contents`` - Contenu inline (images, etc.)
+- ``message.hosted_contents`` - Contenu en ligne (images, etc.)
 - ``message.roles`` - Permissions d'accès
 
 Champs de premier niveau (définis uniquement pour les messages de canal) :
@@ -418,7 +424,7 @@ Champs disponibles :
 - ``page.promotion_state`` - État de promotion
 - ``page.roles`` - Permissions d'accès
 
-Paramètres supplémentaires par Data Store
+Paramètres supplémentaires par DataStore
 ==========================================
 
 OneDrive
@@ -614,7 +620,7 @@ Erreur de limitation de débit API
 Impossible de récupérer les données
 -------------------------------------
 
-**Symptôme** : Le crawl réussit mais 0 documents
+**Symptôme** : Le crawl réussit mais aucun document n'est récupéré
 
 **Points à vérifier** :
 
@@ -644,7 +650,7 @@ Crawl de données volumineuses
 
 **Solution** :
 
-1. Diviser en plusieurs data stores (par site, par drive, etc.)
+1. Diviser en plusieurs DataStores (par site, par drive, etc.)
 2. Répartir la charge avec les paramètres de planification
 3. Ajuster ``number_of_threads`` pour le traitement parallèle
 4. Crawler uniquement des dossiers/sites spécifiques
@@ -652,8 +658,8 @@ Crawl de données volumineuses
 Informations de référence
 ===========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs Data Store
+- :doc:`ds-overview` - Aperçu des connecteurs DataStore
 - :doc:`ds-gsuite` - Connecteur Google Workspace
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration Data Store
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
 - `Microsoft Graph API <https://docs.microsoft.com/en-us/graph/>`_
 - `Azure AD App Registration <https://docs.microsoft.com/en-us/azure/active-directory/develop/>`_

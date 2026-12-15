@@ -45,7 +45,7 @@ Implémentation minimale
 
         @Override
         protected String getName() {
-            // Utilisé comme nom de handler. Il est d'usage de retourner le nom simple de la classe
+            // Utilisé comme nom du gestionnaire. Il est d'usage de retourner le nom simple de la classe
             return this.getClass().getSimpleName();
         }
 
@@ -86,7 +86,7 @@ Grâce à ``<postConstruct name="register">``, la méthode ``register()`` fourni
 par ``AbstractDataStore`` est appelée automatiquement après la création du
 composant, ce qui enregistre celui-ci auprès de ``DataStoreFactory``. Le nom
 enregistré à ce moment est la valeur de retour de ``getName()`` (``ExampleDataStore``
-dans l'exemple ci-dessus), qui devient le « nom de handler » sélectionnable dans
+dans l'exemple ci-dessus), qui devient le « nom du gestionnaire » sélectionnable dans
 la configuration du DataStore de l'écran d'administration.
 
 AbstractDataStore
@@ -104,7 +104,7 @@ Méthodes principales
      - Description
    * - ``getName()``
      - Implémentation (obligatoire)
-     - Méthode abstraite retournant le nom de handler du DataStore. Il est d'usage de retourner ``getClass().getSimpleName()``
+     - Méthode abstraite retournant le nom du gestionnaire du DataStore. Il est d'usage de retourner ``getClass().getSimpleName()``
    * - ``storeData()``
      - Implémentation (obligatoire)
      - Méthode abstraite effectuant la récupération, la conversion et l'enregistrement des données dans l'index
@@ -141,7 +141,7 @@ Paramètres passés à la méthode ``storeData()`` :
      - Description
    * - ``dataConfig``
      - ``DataConfig``
-     - Configuration du DataStore (ID, nom de handler, paramètres, scripts, etc.)
+     - Configuration du DataStore (ID, nom du gestionnaire, paramètres, scripts, etc.)
    * - ``callback``
      - ``IndexUpdateCallback``
      - Callback permettant d'enregistrer le document généré dans l'index
@@ -492,8 +492,8 @@ Installation
 
 Installez le fichier JAR généré dans |Fess| puis redémarrez |Fess|. Pour les
 détails de la procédure d'installation, référez-vous à :doc:`../admin/plugin-guide`.
-Après l'installation, créez une nouvelle configuration depuis « Crawler >
-DataStore » dans l'écran d'administration, et indiquez dans « Nom de handler »
+Après l'installation, créez une nouvelle configuration depuis « Robot d'exploration >
+Magasin de données » dans l'écran d'administration, et indiquez dans « Nom du gestionnaire »
 le nom retourné par ``getName()`` (``ExampleDataStore`` dans cet exemple).
 
 Exemple de configuration

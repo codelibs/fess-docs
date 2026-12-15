@@ -25,16 +25,16 @@ Prérequis
 Installation du plugin
 ----------------------
 
-Installez depuis l'interface d'administration sous "Système" -> "Plugins" :
+Installez depuis l'interface d'administration sous « Système » → « Plugin » :
 
 1. Téléchargez ``fess-ds-atlassian-X.X.X.jar`` depuis Maven Central
-2. Uploadez et installez depuis l'interface de gestion des plugins
+2. Téléversez et installez depuis l'interface de gestion des plugins
 3. Redémarrez |Fess|
 
 Méthode de configuration
 ========================
 
-Configurez depuis l'interface d'administration : "Crawler" -> "DataStore" -> "Nouveau".
+Configurez depuis l'interface d'administration : « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -47,9 +47,9 @@ Configuration de base
      - Exemple de configuration
    * - Nom
      - Company Jira/Confluence
-   * - Nom du handler
+   * - Nom du gestionnaire
      - JiraDataStore ou ConfluenceDataStore
-   * - Actif
+   * - Activé
      - Oui
 
 Configuration des paramètres
@@ -122,7 +122,7 @@ Liste des paramètres
      - Code de vérification
    * - ``oauth.access_token``
      - Pour OAuth 1.0a
-     - Token d'accès
+     - Jeton d'accès
    * - ``oauth2.client_id``
      - Pour OAuth 2.0
      - ID client
@@ -131,16 +131,16 @@ Liste des paramètres
      - Secret client
    * - ``oauth2.access_token``
      - Pour OAuth 2.0
-     - Token d'accès
+     - Jeton d'accès
    * - ``oauth2.refresh_token``
      - Non
-     - Token de rafraîchissement (OAuth 2.0)
+     - Jeton d'actualisation (OAuth 2.0)
    * - ``oauth2.token_url``
      - Non
-     - URL du token (OAuth 2.0, défaut : ``https://auth.atlassian.com/oauth/token``)
+     - URL du jeton (OAuth 2.0, défaut : ``https://auth.atlassian.com/oauth/token``)
    * - ``oauth2.grant_type``
      - Non
-     - Type d'autorisation (OAuth 2.0) : ``authorization_code`` (défaut) ou ``client_credentials``. Avec ``client_credentials``, seuls ``oauth2.client_id`` et ``oauth2.client_secret`` sont requis, et les tokens obtenus ne sont pas réécrits dans la configuration du datastore.
+     - Type d'autorisation (OAuth 2.0) : ``authorization_code`` (défaut) ou ``client_credentials``. Avec ``client_credentials``, seuls ``oauth2.client_id`` et ``oauth2.client_secret`` sont requis, et les jetons obtenus ne sont pas réécrits dans la configuration du DataStore.
    * - ``basic.username``
      - Pour auth basique
      - Nom d'utilisateur
@@ -251,7 +251,7 @@ Pour la version Cloud (recommandé)
    - Jira : ``read:jira-work``, ``read:jira-user``
    - Confluence : ``read:confluence-content.all``, ``read:confluence-user``
 
-4. Obtenez le token d'accès et le token de rafraîchissement
+4. Obtenez le jeton d'accès et le jeton d'actualisation
 
 Configuration de l'authentification OAuth 1.0a
 ==============================================
@@ -295,13 +295,13 @@ Explorer uniquement les tickets correspondant à des conditions spécifiques :
 
 ::
 
-    # Projet specifique uniquement
+    # Projet spécifique uniquement
     jira.jql=project = "MYPROJECT"
 
     # Exclure certains statuts
     jira.jql=project = "MYPROJECT" AND status != "Closed"
 
-    # Specifier une periode
+    # Spécifier une période
     jira.jql=updated >= -30d
 
     # Combinaison de conditions multiples
@@ -373,7 +373,7 @@ Erreur d'authentification
 1. Vérifiez que les informations d'authentification sont correctes
 2. Pour la version Cloud, vérifiez que les scopes appropriés sont configurés
 3. Pour la version Server, vérifiez que l'utilisateur dispose des autorisations appropriées
-4. Pour OAuth 2.0, vérifiez la date d'expiration du token
+4. Pour OAuth 2.0, vérifiez la date d'expiration du jeton
 
 Erreur de connexion
 -------------------
@@ -390,7 +390,7 @@ Erreur de connexion
 Impossible de récupérer les données
 -----------------------------------
 
-**Symptôme** : L'exploration réussit mais 0 document
+**Symptôme** : L'exploration réussit mais aucun document n'est récupéré
 
 **Points à vérifier** :
 
@@ -399,20 +399,20 @@ Impossible de récupérer les données
 3. Vérifiez la configuration du script
 4. Vérifiez les erreurs dans les logs
 
-Rafraîchissement du token OAuth 2.0
+Actualisation du jeton OAuth 2.0
 -----------------------------------
 
 **Symptôme** : Des erreurs d'authentification se produisent après un certain temps
 
 **Solution** :
 
-Les tokens d'accès OAuth 2.0 ont une date d'expiration. Configurez le token de rafraîchissement pour permettre le renouvellement automatique :
+Les jetons d'accès OAuth 2.0 ont une date d'expiration. Configurez le jeton d'actualisation pour permettre le renouvellement automatique :
 
 ::
 
     oauth2.refresh_token=your_refresh_token
 
-Lors du renouvellement des tokens, le nouveau token d'accès et le nouveau token de rafraîchissement sont automatiquement enregistrés dans la configuration du data store, de sorte que les explorations suivantes utilisent les tokens mis à jour (aucune mise à jour manuelle n'est nécessaire).
+Lors du renouvellement des jetons, le nouveau jeton d'accès et le nouveau jeton d'actualisation sont automatiquement enregistrés dans la configuration du DataStore, de sorte que les explorations suivantes utilisent les jetons mis à jour (aucune mise à jour manuelle n'est nécessaire).
 
 Informations de référence
 =========================

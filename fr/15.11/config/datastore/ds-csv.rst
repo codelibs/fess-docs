@@ -31,7 +31,7 @@ redémarrez ensuite |Fess|. Voir :doc:`../../install/fess-setup`.
 
 Méthode 2 : Installation depuis l'interface d'administration
 
-1. Ouvrir « Système » → « Plugins »
+1. Ouvrir « Système » → « Plugin »
 2. Installer ``fess-ds-csv``, ou téléverser le fichier JAR
 3. Redémarrer |Fess|
 
@@ -56,7 +56,7 @@ Méthode 3 : Placement direct du fichier JAR
 Configuration
 =============
 
-Configurez depuis l'interface d'administration via « Crawler » → « Data Store » → « Nouveau ».
+Configurez depuis l'interface d'administration via « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -160,7 +160,7 @@ Les paramètres suivants permettent de contrôler finement le comportement d'ana
    * - ``escape_disabled``
      - Désactive le traitement des échappements (par défaut : identique à la valeur résolue de ``quote_disabled``). Une valeur spécifiée explicitement est prioritaire.
    * - ``delete_old_docs``
-     - Détermine si, une fois le crawl terminé, les documents appartenant à cette configuration Data Store et n'ayant pas été réenregistrés durant la session de crawl en cours doivent être supprimés de l'index (par défaut : true). Si vous injectez plusieurs fichiers CSV dans la même configuration Data Store à des moments différents, spécifiez ``false`` — sinon les documents enregistrés par les fichiers précédents seront supprimés (voir la section de dépannage ci-dessous pour plus de détails).
+     - Détermine si, une fois le crawl terminé, les documents appartenant à cette configuration DataStore et n'ayant pas été réenregistrés durant la session de crawl en cours doivent être supprimés de l'index (par défaut : true). Si vous injectez plusieurs fichiers CSV dans la même configuration DataStore à des moments différents, spécifiez ``false`` — sinon les documents enregistrés par les fichiers précédents seront supprimés (voir la section de dépannage ci-dessous pour plus de détails).
    * - ``keep_expires_docs``
      - Lors de la suppression via ``delete_old_docs``, détermine si les documents dont la date d'expiration (la valeur « expires » définie par exemple via ``time_to_live``) n'est pas encore atteinte doivent être exclus de la suppression (par défaut : true). Avec ``false``, les documents non réenregistrés sont supprimés même s'ils sont encore dans leur période de validité.
    * - ``time_to_live``
@@ -578,7 +578,7 @@ Si aucune ligne d'en-tête n'existe :
 Impossible de récupérer les données
 -------------------------------------
 
-**Symptôme** : Le crawl réussit mais le nombre d'éléments est 0
+**Symptôme** : Le crawl réussit mais aucun élément n'est récupéré
 
 **Points à vérifier** :
 
@@ -595,21 +595,21 @@ Les documents d'un crawl précédent disparaissent après un second import CSV
 ---------------------------------------------------------------------------
 
 **Symptôme** : Après le crawl d'un premier fichier CSV, le crawl d'un second fichier CSV avec la
-même configuration Data Store un jour ultérieur fait disparaître des résultats de recherche les
+même configuration DataStore un jour ultérieur fait disparaître des résultats de recherche les
 documents enregistrés à partir du premier fichier CSV.
 
 **Cause** :
 
 Une fois un crawl terminé, |Fess| supprime de l'index les documents appartenant à cette
-configuration Data Store qui n'ont pas été réenregistrés pendant la session en cours
+configuration DataStore qui n'ont pas été réenregistrés pendant la session en cours
 (``delete_old_docs``, par défaut : true). Si vous injectez plusieurs fichiers CSV dans la même
-configuration Data Store à des moments différents, alors au moment du crawl du fichier le plus
+configuration DataStore à des moments différents, alors au moment du crawl du fichier le plus
 récent, le contenu enregistré par le fichier précédent est considéré comme « non réenregistré
 pendant la session en cours » et est supprimé.
 
 **Solution** :
 
-Si vous injectez plusieurs fichiers CSV dans la même configuration Data Store à des moments
+Si vous injectez plusieurs fichiers CSV dans la même configuration DataStore à des moments
 différents et souhaitez que leur contenu s'accumule, spécifiez ce qui suit.
 
 ::
@@ -618,12 +618,12 @@ différents et souhaitez que leur contenu s'accumule, spécifiez ce qui suit.
 
 .. note::
 
-   Avec les paramètres par défaut, les documents d'un data store portent une date d'expiration (le paramètre « Supprimer les anciens documents » de Général), et ``keep_expires_docs`` (par défaut : true) conserve les documents qui en ont une. ``delete_old_docs`` ne supprime donc rien par défaut, et un document dont la ligne a été retirée du fichier CSV reste dans l'index jusqu'à ce que son expiration soit passée et que le Doc Purger le supprime. Le symptôme décrit ci-dessus apparaît lorsque ``keep_expires_docs=false`` est spécifié ou que « Supprimer les anciens documents » est désactivé.
+   Avec les paramètres par défaut, les documents d'un DataStore portent une date d'expiration (le paramètre « Supprimer les anciens documents » de Général), et ``keep_expires_docs`` (par défaut : true) conserve les documents qui en ont une. ``delete_old_docs`` ne supprime donc rien par défaut, et un document dont la ligne a été retirée du fichier CSV reste dans l'index jusqu'à ce que son expiration soit passée et que le Doc Purger le supprime. Le symptôme décrit ci-dessus apparaît lorsque ``keep_expires_docs=false`` est spécifié ou que « Supprimer les anciens documents » est désactivé.
 
 Fichiers CSV volumineux
 ------------------------
 
-**Symptôme** : Mémoire insuffisante ou timeout
+**Symptôme** : Mémoire insuffisante ou dépassement du délai d'attente
 
 **Solution** :
 
@@ -783,9 +783,9 @@ Transmission des paramètres d'authentification et de proxy
 ------------------------------------------------------------
 
 ``CsvListDataStore`` effectue réellement le crawl des URL écrites dans le CSV, mais les paramètres
-d'authentification et de proxy configurés dans la configuration Data Store du crawl de fichiers ou
+d'authentification et de proxy configurés dans la configuration DataStore du crawl de fichiers ou
 du crawl Web ne sont pas transmis. Spécifiez individuellement les paramètres nécessaires en tant
-que paramètres de cette configuration Data Store.
+que paramètres de cette configuration DataStore.
 
 Exemple d'authentification SMB :
 
@@ -807,7 +807,7 @@ Exemples d'utilisation avancée des scripts
 ==========================================
 
 Les exemples ci-dessous utilisent le moteur JavaScript (``script_type=javascript``), qu'une
-configuration Data Store créée en 15.9 utilise par défaut.
+configuration DataStore créée en 15.9 utilise par défaut.
 
 Traitement des données
 -----------------------
@@ -873,8 +873,8 @@ Format de date
 Informations de référence
 ==========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs Data Store
+- :doc:`ds-overview` - Aperçu des connecteurs DataStore
 - :doc:`ds-json` - Connecteur JSON
 - :doc:`ds-database` - Connecteur de base de données
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration Data Store
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
 - `RFC 4180 - Format CSV <https://datatracker.ietf.org/doc/html/rfc4180>`_

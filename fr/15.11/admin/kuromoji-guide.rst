@@ -42,7 +42,7 @@ Entrez le mot à traiter lors de l'analyse morphologique.
 Division
 ::::::::
 
-Si le mot est composé d'un mot composé, vous pouvez le faire correspondre même lorsqu'il est recherché avec des mots divisés.
+Si le mot est un mot composé, vous pouvez le faire correspondre même lorsqu'il est recherché avec des mots divisés.
 Par exemple, en entrant « 全文 検索 エンジン » pour « 全文検索エンジン », vous pouvez également effectuer une recherche avec des mots divisés.
 
 Lecture

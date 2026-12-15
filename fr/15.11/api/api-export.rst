@@ -38,7 +38,7 @@ Renvoie les documents correspondant à la recherche sous forme de téléchargeme
   réponses de l'API.
 - Les requêtes sont limitées à ``api.search.export.rate.limit.per.minute`` (par défaut : ``10`` ;
   ``0`` signifie illimité) par minute, comptées par utilisateur connecté ou, pour un invité, par IP
-  cliente. Au-delà, l'endpoint répond ``429`` avec un en-tête ``Retry-After``.
+  cliente. Au-delà, le point de terminaison répond ``429`` avec un en-tête ``Retry-After``.
 - Une exportation n'est pas enregistrée dans le journal de recherche.
 
 Paramètres de requête

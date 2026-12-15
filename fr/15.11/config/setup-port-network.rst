@@ -1,15 +1,15 @@
-======================
+==================================
 Configuration du port et du réseau
-======================
+==================================
 
 Vue d'ensemble
-====
+==============
 
 Cette section décrit les paramètres liés au réseau de |Fess|.
 Elle couvre les paramètres relatifs aux connexions réseau, tels que la modification des numéros de port, la configuration du proxy et les paramètres de communication HTTP.
 
 Configuration des ports utilisés
-================
+================================
 
 Ports par défaut
 ----------------
@@ -30,10 +30,10 @@ Ports par défaut
      - 9300
 
 Modification du port de l'application web Fess
---------------------------------------
+----------------------------------------------
 
 Configuration sous Linux
-~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 Pour modifier le numéro de port sous Linux, éditez ``bin/fess.in.sh``.
 
@@ -51,7 +51,7 @@ Par exemple, pour utiliser le port 80 :
    Pour utiliser un numéro de port inférieur ou égal à 1024, vous devez disposer des privilèges root ou d'une configuration de privilèges appropriée (CAP_NET_BIND_SERVICE).
 
 Configuration par variable d'environnement
-~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Vous pouvez également spécifier le numéro de port via une variable d'environnement.
 
@@ -62,17 +62,17 @@ Vous pouvez également spécifier le numéro de port via une variable d'environn
 .. warning::
    La variable d'environnement ``FESS_PORT`` n'est disponible que sous Linux. Sous Windows, modifiez ``-Dfess.port`` directement dans ``bin\fess.in.bat``.
 
-Pour les packages RPM/DEB
-~~~~~~~~~~~~~~~~~~~~~~~~
+Pour les paquets RPM/DEB
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Pour le package RPM, éditez ``/etc/sysconfig/fess``, et pour le package DEB, éditez ``/etc/default/fess``.
+Pour le paquet RPM, éditez ``/etc/sysconfig/fess``, et pour le paquet DEB, éditez ``/etc/default/fess``.
 
 ::
 
     FESS_PORT=8080
 
 Configuration sous Windows
-~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Sous Windows, éditez ``bin\fess.in.bat``.
 
@@ -81,13 +81,13 @@ Sous Windows, éditez ``bin\fess.in.bat``.
     set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.port=8080
 
 Lors de l'enregistrement en tant que service Windows
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Lorsque vous utilisez un enregistrement en tant que service sous Windows, modifiez également les paramètres de port dans ``bin\service.bat``.
 Consultez :doc:`setup-windows-service` pour plus de détails.
 
 Configuration du chemin de contexte
-----------------------
+-----------------------------------
 
 Si vous publiez |Fess| dans un sous-répertoire, vous pouvez configurer le chemin de contexte.
 
@@ -95,15 +95,11 @@ Si vous publiez |Fess| dans un sous-répertoire, vous pouvez configurer le chemi
 
 ::
 
-    FESS_JAVA_OPTS="$FESS_JAVA_OPTS -Dfess.context.path=/search"
-
-Ou via la variable d'environnement :
-
-::
-
     export FESS_CONTEXT_PATH=/search
 
 **Sous Windows :**
+
+Modifiez directement ``-Dfess.context.path`` dans ``bin\fess.in.bat``.
 
 ::
 
@@ -118,20 +114,20 @@ Avec cette configuration, vous pourrez accéder à ``http://localhost:8080/searc
    Si vous modifiez le chemin de contexte, vous devez également configurer correctement le chemin des fichiers statiques.
 
 Configuration du proxy
-============
+======================
 
 Vue d'ensemble
-----
+--------------
 
 Lors du crawl de sites externes depuis un intranet ou de l'accès à des API externes,
 les communications peuvent être bloquées par un pare-feu.
 Dans de tels environnements, il est nécessaire de configurer la communication via un serveur proxy.
 
 Configuration du proxy pour le crawler
---------------------------
+--------------------------------------
 
 Configuration de base
-~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
 
 Dans l'interface d'administration, spécifiez dans les paramètres de configuration du crawl comme suit.
 
@@ -141,7 +137,7 @@ Dans l'interface d'administration, spécifiez dans les paramètres de configurat
     client.proxyPort=8080
 
 Configuration d'un proxy avec authentification
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Si le serveur proxy nécessite une authentification, ajoutez ce qui suit.
 
@@ -153,7 +149,7 @@ Si le serveur proxy nécessite une authentification, ajoutez ce qui suit.
     client.proxyPassword=proxypass
 
 Exclusion d'hôtes spécifiques du proxy
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Les paramètres de proxy du crawler ne prennent pas en charge nonProxyHosts.
 Pour exclure des hôtes spécifiques du proxy, utilisez la variable d'environnement ``FESS_NON_PROXY_HOSTS``.
@@ -164,10 +160,10 @@ Ce paramètre est converti en propriété système Java ``http.nonProxyHosts`` e
     FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
 
 Configuration du proxy par défaut du crawler
-------------------------------
+--------------------------------------------
 
 Pour définir un proxy par défaut lorsque ``client.proxyHost`` n'est pas spécifié dans les configurations de crawl individuelles, configurez dans ``fess_config.properties``.
-Ce paramètre s'applique au proxy par défaut du robot d'exploration, ainsi qu'à la communication HTTP de l'intégration LLM et aux téléchargements de plugins. En revanche, il ne s'applique pas à la communication de certaines bibliothèques Java telles que l'authentification SSO. Pour appliquer un proxy à l'ensemble de l'application Fess (y compris l'authentification SSO), utilisez les variables d'environnement décrites ci-dessous (``FESS_PROXY_HOST``, etc.).
+Ce paramètre s'applique au proxy par défaut du crawler, ainsi qu'à la communication HTTP de l'intégration LLM et aux téléchargements de plugins. En revanche, il ne s'applique pas à la communication de certaines bibliothèques Java telles que l'authentification SSO. Pour appliquer un proxy à l'ensemble de l'application Fess (y compris l'authentification SSO), utilisez les variables d'environnement décrites ci-dessous (``FESS_PROXY_HOST``, etc.).
 
 ::
 
@@ -194,19 +190,19 @@ Ces variables d'environnement sont converties en propriétés système Java (``h
     FESS_PROXY_PORT=8080
     FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
 
-Pour les packages RPM, configurez dans ``/etc/sysconfig/fess``. Pour les packages DEB, configurez dans ``/etc/default/fess``.
+Pour les paquets RPM, configurez dans ``/etc/sysconfig/fess``. Pour les paquets DEB, configurez dans ``/etc/default/fess``.
 
 .. note::
-   Les paramètres ``http.proxy.*`` de ``fess_config.properties`` sont utilisés pour le proxy par défaut du robot d'exploration, ainsi que pour l'intégration LLM et les téléchargements de plugins.
+   Les paramètres ``http.proxy.*`` de ``fess_config.properties`` sont utilisés pour le proxy par défaut du crawler, ainsi que pour l'intégration LLM et les téléchargements de plugins.
    Pour utiliser un proxy pour l'ensemble de l'application Fess, y compris l'authentification SSO (communication HTTP à l'échelle de la JVM), définissez les variables d'environnement ci-dessus.
 
 Configuration de la communication HTTP
-============
+======================================
 
-Limitation du téléchargement de fichiers
---------------------------
+Limitation du téléversement de fichiers
+----------------------------------------
 
-Vous pouvez limiter la taille des fichiers téléchargés depuis l'interface d'administration.
+Vous pouvez limiter la taille des fichiers téléversés depuis l'interface d'administration.
 
 .. list-table::
    :header-rows: 1
@@ -215,11 +211,11 @@ Vous pouvez limiter la taille des fichiers téléchargés depuis l'interface d'a
    * - Élément de configuration
      - Description
    * - ``http.fileupload.max.size``
-     - Taille maximale de téléchargement de fichier (par défaut : 262144000 octets = 250 Mo)
+     - Taille maximale de téléversement de fichier (par défaut : 262144000 octets = 250 Mo)
    * - ``http.fileupload.threshold.size``
      - Taille de seuil pour la conservation en mémoire (par défaut : 262144 octets = 256 Ko)
    * - ``http.fileupload.max.file.count``
-     - Nombre de fichiers pouvant être téléchargés en une fois (par défaut : 10)
+     - Nombre de fichiers pouvant être téléversés en une fois (par défaut : 10)
 
 Exemple de configuration dans ``fess_config.properties`` :
 
@@ -246,7 +242,7 @@ Vous pouvez configurer l'URL de connexion à OpenSearch et l'intervalle de véri
      - Intervalle de vérification de santé (millisecondes, par défaut : 10000)
 
 Modification de la destination de connexion OpenSearch
-----------------------
+------------------------------------------------------
 
 L'URL à laquelle |Fess| se connecte se définit avec la variable
 d'environnement ``SEARCH_ENGINE_HTTP_URL``. Elle est prioritaire sur
@@ -273,7 +269,7 @@ L'endroit où la définir dépend du mode d'installation :
     SEARCH_ENGINE_HTTP_URL=http://opensearch-cluster.example.com:9200
 
 Connexion à plusieurs nœuds
-~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Pour se connecter à plusieurs nœuds OpenSearch, séparez les URL par des
 virgules. Si certains nœuds sont arrêtés, |Fess| se connecte aux nœuds
@@ -284,7 +280,7 @@ restants.
     SEARCH_ENGINE_HTTP_URL=http://node1:9200,http://node2:9200,http://node3:9200
 
 Configuration de la connexion SSL/TLS
------------------
+-------------------------------------
 
 Pour se connecter à OpenSearch via HTTPS, indiquez une URL ``https://`` de la
 même manière que ci-dessus :
@@ -306,16 +302,16 @@ dans ``fess_config.properties`` :
    Pour effectuer la vérification du certificat, spécifiez le chemin du certificat CA dans ``certificate_authorities``.
 
 Configuration de l'hôte virtuel
-==============
+===============================
 
 Vue d'ensemble
-----
+--------------
 
 Vous pouvez différencier les résultats de recherche en fonction du nom d'hôte utilisé pour accéder à |Fess|.
 Consultez :doc:`security-virtual-host` pour plus de détails.
 
 Configuration de base
---------
+---------------------
 
 Configurez les hôtes virtuels depuis l'interface d'administration « Système > Général » (``virtual.host.headers``). Spécifiez un hôte virtuel par ligne au format ``Host:nomdhote[:port]=nomdhotevirtuel``. La valeur par défaut est vide (non définie) et la fonction d'hôte virtuel est désactivée.
 
@@ -328,10 +324,10 @@ Configurez les hôtes virtuels depuis l'interface d'administration « Système >
    La valeur de ``virtual.host.headers`` n'est PAS une liste de noms d'en-tête tels que ``X-Forwarded-Host,Host``. Chaque ligne décrit une correspondance au format ``NomDEnTête:ValeurDEnTête=nomdhotevirtuel``. Pour le format détaillé et les contraintes, voir :doc:`security-virtual-host`.
 
 Intégration avec un reverse proxy
-========================
+=================================
 
 Exemple de configuration Nginx
---------------
+------------------------------
 
 ::
 
@@ -350,7 +346,7 @@ Exemple de configuration Nginx
     }
 
 Exemple de configuration Apache
----------------
+-------------------------------
 
 ::
 
@@ -366,7 +362,7 @@ Exemple de configuration Apache
     </VirtualHost>
 
 Terminaison SSL/TLS
------------
+-------------------
 
 Exemple de configuration pour la terminaison SSL/TLS sur le reverse proxy (Nginx) :
 
@@ -390,13 +386,13 @@ Exemple de configuration pour la terminaison SSL/TLS sur le reverse proxy (Nginx
     }
 
 .. note::
-   Transmettre l'en-tête ``X-Forwarded-Proto`` ne change pas le schéma que |Fess| utilise pour construire les URL absolues (par exemple, dans le document de description OpenSearch et la destination SAML). Le schéma est déterminé par la configuration du connecteur. Définissez ``tomcat.secure=true``, ``tomcat.scheme=https`` et ``tomcat.proxyPort=443`` dans ``tomcat_config.properties`` (ils sont commentés par défaut), faites transmettre l'en-tête ``Host`` d'origine sans modification par le proxy inverse, puis redémarrez |Fess|.
+   Transmettre l'en-tête ``X-Forwarded-Proto`` ne change pas le schéma que |Fess| utilise pour construire les URL absolues (par exemple, dans le document de description OpenSearch et la destination SAML). Le schéma est déterminé par la configuration du connecteur. Définissez ``tomcat.secure=true``, ``tomcat.scheme=https`` et ``tomcat.proxyPort=443`` dans ``tomcat_config.properties`` (ils sont commentés par défaut), faites transmettre l'en-tête ``Host`` d'origine sans modification par le reverse proxy, puis redémarrez |Fess|.
 
 Configuration du pare-feu
-====================
+=========================
 
 Ouverture des ports nécessaires
-------------------
+-------------------------------
 
 Pour rendre |Fess| accessible depuis l'extérieur, ouvrez les ports suivants.
 
@@ -419,28 +415,28 @@ Pour rendre |Fess| accessible depuis l'extérieur, ouvrez les ports suivants.
     firewall-cmd --reload
 
 Configuration du groupe de sécurité (environnements cloud)
-------------------------------------------
+----------------------------------------------------------
 
 Dans les environnements cloud comme AWS, GCP ou Azure, ouvrez les ports appropriés
 avec les groupes de sécurité ou les ACL réseau.
 
 Configuration recommandée :
 - Entrant : ports 80/443 (via reverse proxy HTTP)
-- Restreindre l'accès au port 8080 uniquement depuis l'interne
-- Restreindre l'accès aux ports 9200/9300 d'OpenSearch uniquement depuis l'interne
+- Restreindre l'accès au port 8080 uniquement depuis le réseau interne
+- Restreindre l'accès aux ports 9200/9300 d'OpenSearch uniquement depuis le réseau interne
 
 Dépannage
 ======================
 
 Impossible d'accéder après modification du port
-------------------------------
+-----------------------------------------------
 
 1. Vérifiez si vous avez redémarré |Fess|.
 2. Vérifiez si le port correspondant est ouvert dans le pare-feu.
 3. Vérifiez les erreurs dans le fichier journal (``fess.log``).
 
 Impossible de crawler via le proxy
-------------------------------
+----------------------------------
 
 1. Vérifiez si le nom d'hôte et le port du serveur proxy sont corrects.
 2. Si le serveur proxy nécessite une authentification, configurez le nom d'utilisateur et le mot de passe.
@@ -448,7 +444,7 @@ Impossible de crawler via le proxy
 4. Vérifiez si la configuration de ``nonProxyHosts`` est appropriée.
 
 Impossible de se connecter à OpenSearch
--------------------------
+---------------------------------------
 
 1. Vérifiez si OpenSearch est démarré.
 2. Vérifiez si la configuration de ``search_engine.http.url`` est correcte.
@@ -456,7 +452,7 @@ Impossible de se connecter à OpenSearch
 4. Vérifiez les erreurs dans les journaux d'OpenSearch.
 
 Fonctionnement anormal lors de l'accès via reverse proxy
-----------------------------------------------------
+--------------------------------------------------------
 
 1. Vérifiez si l'en-tête ``X-Forwarded-Host`` est correctement configuré.
 2. Vérifiez si l'en-tête ``X-Forwarded-Proto`` est correctement configuré. Cet en-tête seul ne change pas le schéma des URL absolues construites par |Fess| ; ``tomcat.secure``, ``tomcat.scheme`` et ``tomcat.proxyPort`` sont également nécessaires (voir la note de la section sur la terminaison SSL/TLS ci-dessus).
@@ -464,7 +460,7 @@ Fonctionnement anormal lors de l'accès via reverse proxy
 4. Vérifiez les erreurs dans les journaux du reverse proxy.
 
 Informations de référence
-========
+=========================
 
 - :doc:`setup-memory` - Configuration de la mémoire
 - :doc:`setup-windows-service` - Configuration du service Windows

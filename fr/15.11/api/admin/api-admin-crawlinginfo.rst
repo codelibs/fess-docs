@@ -15,8 +15,8 @@ URL de base
 
     /api/admin/crawlinginfo
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -143,7 +143,7 @@ Requête
 
     GET /api/admin/crawlinginfo/progress
 
-Ce point d'accès n'accepte aucun paramètre.
+Ce point de terminaison n'accepte aucun paramètre.
 
 Réponse
 -------

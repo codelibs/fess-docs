@@ -3,7 +3,7 @@ Connecteur Salesforce
 ==================================
 
 Aperçu
-====
+======
 
 Le connecteur Salesforce fournit la fonctionnalité permettant de récupérer des données
 depuis les objets Salesforce (objets standard, objets personnalisés) et de les enregistrer dans l'index |Fess|.
@@ -11,7 +11,7 @@ depuis les objets Salesforce (objets standard, objets personnalisés) et de les 
 Cette fonctionnalité nécessite le plugin ``fess-ds-salesforce``.
 
 Objets pris en charge
-================
+=====================
 
 - **Objets standard** : objets standard prédéfinis (Account, Contact, Lead, Opportunity, Case, Solution, etc.). L'ensemble des objets standard est fixe et la totalité d'entre eux est récupérée à chaque crawl.
 - **Objets personnalisés** : objets définis par l'utilisateur, spécifiés via le paramètre ``custom`` (objets dont le nom API se termine par ``__c``).
@@ -23,7 +23,7 @@ Objets pris en charge
 Liste des objets standard
 -------------------------
 
-Les objets standard suivants sont crawlés. La colonne "Nom de l'objet" est l'identifiant utilisé dans le mapping des champs (par exemple ``<NomObjet>.title``) ; ``object.type`` est la valeur du type d'objet que vous pouvez référencer dans les scripts.
+Les objets standard suivants sont crawlés. La colonne « Nom de l'objet » est l'identifiant utilisé dans le mapping des champs (par exemple ``<NomObjet>.title``) ; ``object.type`` est la valeur du type d'objet que vous pouvez référencer dans les scripts.
 
 .. list-table::
    :header-rows: 1
@@ -103,7 +103,7 @@ Les objets standard suivants sont crawlés. La colonne "Nom de l'objet" est l'id
      - D&B Company
 
 Prérequis
-========
+=========
 
 1. L'installation du plugin est requise
 2. La création d'une application connectée (Connected App) Salesforce est nécessaire
@@ -113,17 +113,17 @@ Prérequis
 Installation du plugin
 ------------------------
 
-Installez depuis l'interface d'administration via "Système" -> "Plugins".
+Installez depuis l'interface d'administration via « Système » → « Plugin ».
 
 Ou consultez :doc:`../../admin/plugin-guide` pour plus de détails.
 
 Configuration
-========
+=============
 
-Configurez depuis l'interface d'administration via "Crawler" -> "Data Store" -> "Nouveau".
+Configurez depuis l'interface d'administration via « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
---------
+---------------------
 
 .. list-table::
    :header-rows: 1
@@ -135,11 +135,11 @@ Configuration de base
      - Salesforce CRM
    * - Nom du gestionnaire
      - SalesforceDataStore
-   * - Active
+   * - Activé
      - Oui
 
 Configuration des paramètres
-----------------
+----------------------------
 
 Authentification OAuth Token (recommandée) :
 
@@ -173,7 +173,7 @@ Authentification OAuth Password :
     ignore_error=true
 
 Liste des paramètres
-~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -205,7 +205,7 @@ Liste des paramètres
      - Consumer Secret de l'application connectée
    * - ``security_token``
      - Pour oauth_password
-     - Token de sécurité de l'utilisateur
+     - Jeton de sécurité de l'utilisateur
    * - ``number_of_threads``
      - Non
      - Nombre de threads de traitement parallèle (par défaut : 1)
@@ -250,7 +250,7 @@ Liste des paramètres
      - Délai de lecture de chaque requête vers Salesforce en millisecondes (par défaut : 0, aucun délai). Une requête expirée ignore l'objet ou interrompt le crawl. Les documents non réexplorés pendant cette exécution sont supprimés comme obsolètes, sauf s'ils ont une date d'expiration
 
 Configuration du script
---------------
+-----------------------
 
 ::
 
@@ -271,7 +271,7 @@ Champs disponibles
    * - Champ
      - Description
    * - ``object.type``
-     - Type de l'objet (ex: Case, User, Solution)
+     - Type de l'objet (ex. : Case, User, Solution)
    * - ``object.title``
      - Nom de l'objet
    * - ``object.description``
@@ -292,56 +292,56 @@ Champs disponibles
      - URL de la miniature
 
 Configuration de l'application connectée Salesforce
-====================================
+===================================================
 
 1. Création de l'application connectée
------------------------------
+--------------------------------------
 
 Dans Salesforce Setup :
 
-1. Ouvrez "Gestionnaire d'applications"
-2. Cliquez sur "Nouvelle application connectée"
+1. Ouvrez « Gestionnaire d'applications »
+2. Cliquez sur « Nouvelle application connectée »
 3. Entrez les informations de base :
 
    - Nom de l'application connectée : Fess Crawler
    - Nom de l'API : Fess_Crawler
    - Email de contact : your-email@example.com
 
-4. Cochez "Activer les paramètres OAuth (Activer OAuth)"
+4. Cochez « Activer les paramètres OAuth (Activer OAuth) »
 
 2. Configuration de l'authentification OAuth Token (recommandée)
---------------------------------
+----------------------------------------------------------------
 
 Dans les paramètres OAuth :
 
-1. Cochez "Utiliser les signatures numériques"
-2. Téléchargez un certificat (créé selon les étapes ci-dessous)
+1. Cochez « Utiliser les signatures numériques »
+2. Téléversez un certificat (créé selon les étapes ci-dessous)
 3. Scopes OAuth sélectionnés :
 
    - Full access (full)
    - Perform requests on your behalf at any time (refresh_token, offline_access)
 
-4. Cliquez sur "Enregistrer"
+4. Cliquez sur « Enregistrer »
 5. Copiez la Consumer Key
 
 Création du certificat :
 
 ::
 
-    # Generation de la cle privee
+    # Génération de la clé privée
     openssl genrsa -out private_key.pem 2048
 
-    # Generation du certificat
+    # Génération du certificat
     openssl req -new -x509 -key private_key.pem -out certificate.crt -days 365
 
-    # Verification de la cle privee
+    # Vérification de la clé privée
     cat private_key.pem
 
-Téléchargez le certificat (certificate.crt) sur Salesforce et
+Téléversez le certificat (certificate.crt) sur Salesforce et
 configurez le contenu de la clé privée (private_key.pem) dans les paramètres.
 
 3. Configuration de l'authentification OAuth Password
----------------------------
+-----------------------------------------------------
 
 Dans les paramètres OAuth :
 
@@ -351,27 +351,27 @@ Dans les paramètres OAuth :
    - Full access (full)
    - Perform requests on your behalf at any time (refresh_token, offline_access)
 
-3. Cliquez sur "Enregistrer"
+3. Cliquez sur « Enregistrer »
 4. Copiez la Consumer Key et le Consumer Secret
 
-Obtention du token de sécurité :
+Obtention du jeton de sécurité :
 
 1. Ouvrez les paramètres personnels dans Salesforce
-2. Cliquez sur "Réinitialiser mon token de sécurité"
-3. Copiez le token envoyé par email
+2. Cliquez sur « Réinitialiser mon jeton de sécurité »
+3. Copiez le jeton envoyé par email
 
 4. Autorisation de l'application connectée
------------------------------
+------------------------------------------
 
-Dans "Administration" -> "Gérer les applications connectées" :
+Dans « Administration » → « Gérer les applications connectées » :
 
 1. Sélectionnez l'application connectée créée
-2. Cliquez sur "Modifier"
-3. Changez "Utilisateurs autorisés" en "Les utilisateurs approuvés par l'administrateur sont préautorisés"
-4. Attribuez des profils ou des ensembles de permissions
+2. Cliquez sur « Modifier »
+3. Changez « Utilisateurs autorisés » en « Les utilisateurs approuvés par l'administrateur sont préautorisés »
+4. Attribuez des profils ou des ensembles d'autorisations
 
 Configuration des objets personnalisés
-==========================
+======================================
 
 Crawl des objets personnalisés
 ------------------------------
@@ -406,12 +406,12 @@ Règles de mapping des champs
 .. note::
 
    Pour le mapping des champs des objets standard, le nom de l'objet utilise la notation UPPER_SNAKE_CASE
-   (la valeur de la colonne "Nom de l'objet" dans la section `Liste des objets standard`_)
+   (la valeur de la colonne « Nom de l'objet » dans la section `Liste des objets standard`_)
    (ex. : ``ACCOUNT.title=Name``, ``DAND_B_COMPANY.title=Name``).
    Pour les objets personnalisés, le nom de référence API est utilisé tel quel (ex. : ``Product__c.title=Name``).
 
 Exemples d'utilisation
-======
+======================
 
 Crawl des objets standard
 --------------------------
@@ -470,7 +470,7 @@ Script :
     url=object.url
 
 Crawl d'un environnement Sandbox
----------------------
+--------------------------------
 
 Paramètres :
 
@@ -499,7 +499,7 @@ Dépannage
 ======================
 
 Erreur d'authentification
-----------
+-------------------------
 
 **Symptôme** : ``Authentication failed`` ou ``invalid_grant``
 
@@ -509,14 +509,14 @@ Erreur d'authentification
 
    - Vérifier si la Consumer Key est correcte
    - Vérifier si la clé privée est correctement copiée (sauts de ligne en ``\n``)
-   - Vérifier si le certificat a été téléchargé sur Salesforce
+   - Vérifier si le certificat a été téléversé sur Salesforce
    - Vérifier si le nom d'utilisateur est correct
 
 2. Pour l'authentification OAuth Password :
 
    - Vérifier si la Consumer Key et le Consumer Secret sont corrects
-   - Vérifier si le token de sécurité est correct
-   - Vérifier que le mot de passe et le token de sécurité ne sont pas concaténés (configurer séparément)
+   - Vérifier si le jeton de sécurité est correct
+   - Vérifier que le mot de passe et le jeton de sécurité ne sont pas concaténés (configurer séparément)
 
 3. Commun :
 
@@ -524,9 +524,9 @@ Erreur d'authentification
    - Vérifier si l'application connectée est autorisée
 
 Impossible de récupérer les objets
---------------------------
+----------------------------------
 
-**Symptôme** : Le crawl réussit mais 0 objets
+**Symptôme** : Le crawl réussit mais aucun objet n'est récupéré
 
 **Points à vérifier** :
 
@@ -536,35 +536,35 @@ Impossible de récupérer les objets
 4. Vérifier les messages d'erreur dans les logs
 
 Nom des objets personnalisés
---------------------------
+----------------------------
 
 Vérifier le nom de référence API de l'objet personnalisé :
 
-1. Ouvrez "Gestionnaire d'objets" dans Salesforce Setup
+1. Ouvrez « Gestionnaire d'objets » dans Salesforce Setup
 2. Sélectionnez l'objet personnalisé
-3. Copiez le "Nom de l'API" (se termine généralement par ``__c``)
+3. Copiez le « Nom de l'API » (se termine généralement par ``__c``)
 
 Exemple :
 
-- Label d'affichage : Product
+- Libellé d'affichage : Product
 - Nom de l'API : Product__c (utilisez celui-ci)
 
 Vérification des noms de champs
-------------------
+-------------------------------
 
 Vérifier le nom de référence API des champs personnalisés :
 
-1. Ouvrez "Champs et relations" de l'objet
+1. Ouvrez « Champs et relations » de l'objet
 2. Sélectionnez le champ personnalisé
-3. Copiez le "Nom du champ" (se termine généralement par ``__c``)
+3. Copiez le « Nom du champ » (se termine généralement par ``__c``)
 
 Exemple :
 
-- Label d'affichage du champ : Product Description
+- Libellé d'affichage du champ : Product Description
 - Nom du champ : Product_Description__c (utilisez celui-ci)
 
 Limitation de débit API
--------------
+-----------------------
 
 **Symptôme** : ``REQUEST_LIMIT_EXCEEDED``
 
@@ -576,19 +576,19 @@ Limitation de débit API
 4. Acheter des limites API supplémentaires si nécessaire
 
 Cas de nombreuses données
-----------------------
+-------------------------
 
-**Symptôme** : Le crawl prend du temps ou expire
+**Symptôme** : Le crawl prend du temps ou dépasse le délai d'attente
 
 **Solution** :
 
-1. Diviser les objets en plusieurs data stores
+1. Diviser les objets en plusieurs DataStores
 2. Ajuster ``number_of_threads`` (environ 2-4)
-3. Répartir le calendrier de crawl
+3. Répartir la planification des crawls
 4. Mapper uniquement les champs nécessaires
 
 Erreur de format de clé privée
---------------------------
+------------------------------
 
 **Symptôme** : ``Invalid private key format``
 
@@ -601,17 +601,17 @@ Vérifier si les sauts de ligne de la clé privée sont correctement en ``\n`` :
     # Format correct
     private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
 
-    # Format incorrect (contient des sauts de ligne reels)
+    # Format incorrect (contient des sauts de ligne réels)
     private_key=-----BEGIN PRIVATE KEY-----
     MIIEvgIBADANBgkqhkiG9w0BAQE...
     -----END PRIVATE KEY-----
 
 Informations de référence
-========
+=========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs Data Store
+- :doc:`ds-overview` - Aperçu des connecteurs DataStore
 - :doc:`ds-database` - Connecteur de base de données
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration Data Store
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
 - `Salesforce REST API <https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/>`_
 - `Salesforce OAuth 2.0 JWT Bearer Flow <https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_jwt_flow.htm>`_
 - `Salesforce Connected Apps <https://help.salesforce.com/s/articleView?id=sf.connected_app_overview.htm>`_

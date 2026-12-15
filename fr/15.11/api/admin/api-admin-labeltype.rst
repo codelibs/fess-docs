@@ -5,10 +5,10 @@ LabelType API
 Vue d'ensemble
 ==============
 
-L'API LabelType permet de gérer les types de labels de |Fess|.
-Les types de labels permettent de classer les résultats de recherche en fonction des chemins
+L'API LabelType permet de gérer les types d'étiquettes de |Fess|.
+Les types d'étiquettes permettent de classer les résultats de recherche en fonction des chemins
 cibles du crawl et des hôtes virtuels, et peuvent être utilisés pour le filtrage
-(restriction) par label dans l'interface de recherche.
+(restriction) par étiquette dans l'interface de recherche.
 
 Pour les méthodes d'authentification et les spécifications communes des réponses
 (code ``status``, champ ``version``, format des erreurs, codes de statut HTTP, etc.),
@@ -23,8 +23,8 @@ URL de base
 
     /api/admin/labeltype
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -35,22 +35,22 @@ Liste des endpoints
      - Description
    * - GET
      - /settings
-     - Obtention de la liste des types de labels
+     - Obtention de la liste des types d'étiquettes
    * - GET
      - /setting/{id}
-     - Obtention d'un type de label
+     - Obtention d'un type d'étiquette
    * - POST
      - /setting
-     - Création d'un type de label
+     - Création d'un type d'étiquette
    * - PUT
      - /setting
-     - Mise à jour d'un type de label
+     - Mise à jour d'un type d'étiquette
    * - DELETE
      - /setting/{id}
-     - Suppression d'un type de label
+     - Suppression d'un type d'étiquette
 
-Obtention de la liste des types de labels
-==========================================
+Obtention de la liste des types d'étiquettes
+============================================
 
 Requête
 -------
@@ -85,7 +85,7 @@ Paramètres
    * - ``value``
      - String
      - Non
-     - Filtrage par valeur de label (recherche avec caractères génériques).
+     - Filtrage par valeur d'étiquette (recherche avec caractères génériques).
 
 Réponse
 -------
@@ -125,8 +125,8 @@ Réponse
    ``response`` contient toujours ``version``, indiquant la version du produit, mais
    celui-ci peut être omis dans les exemples suivants par souci de concision.
 
-Obtention d'un type de label
-=============================
+Obtention d'un type d'étiquette
+===============================
 
 Requête
 -------
@@ -161,8 +161,8 @@ Réponse
       }
     }
 
-Création d'un type de label
-============================
+Création d'un type d'étiquette
+==============================
 
 Requête
 -------
@@ -200,19 +200,19 @@ Description des champs
    * - ``name``
      - String
      - Oui
-     - Nom d'affichage du label (100 caractères maximum).
+     - Nom d'affichage de l'étiquette (100 caractères maximum).
    * - ``value``
      - String
      - Oui
-     - Valeur du label (utilisée avec le paramètre ``label`` lors des recherches). Seuls les caractères alphanumériques et les tirets bas (``_``) sont autorisés ; la valeur doit correspondre à l'expression régulière ``^[a-zA-Z0-9_]+$`` (100 caractères maximum).
+     - Valeur de l'étiquette (utilisée avec le paramètre ``label`` lors des recherches). Seuls les caractères alphanumériques et les tirets bas (``_``) sont autorisés ; la valeur doit correspondre à l'expression régulière ``^[a-zA-Z0-9_]+$`` (100 caractères maximum).
    * - ``included_paths``
      - String
      - Non
-     - Expression régulière des chemins cibles du label. Si plusieurs valeurs sont spécifiées, elles sont séparées par un saut de ligne (``\n``).
+     - Expression régulière des chemins cibles de l'étiquette. Si plusieurs valeurs sont spécifiées, elles sont séparées par un saut de ligne (``\n``).
    * - ``excluded_paths``
      - String
      - Non
-     - Expression régulière des chemins à exclure du label. Si plusieurs valeurs sont spécifiées, elles sont séparées par un saut de ligne (``\n``).
+     - Expression régulière des chemins à exclure de l'étiquette. Si plusieurs valeurs sont spécifiées, elles sont séparées par un saut de ligne (``\n``).
    * - ``permissions``
      - String
      - Non
@@ -246,8 +246,8 @@ Réponse
 
 En cas de création réussie, ``created`` prend la valeur ``true``.
 
-Mise à jour d'un type de label
-================================
+Mise à jour d'un type d'étiquette
+=================================
 
 Requête
 -------
@@ -286,7 +286,7 @@ Lors d'une mise à jour, les champs suivants sont obligatoires en plus de ceux u
    * - ``id``
      - String
      - Oui
-     - ID du type de label à mettre à jour.
+     - ID du type d'étiquette à mettre à jour.
    * - ``version_no``
      - Integer
      - Oui
@@ -307,8 +307,8 @@ Réponse
 
 Dans le cas d'une mise à jour, ``created`` prend la valeur ``false``.
 
-Suppression d'un type de label
-================================
+Suppression d'un type d'étiquette
+=================================
 
 Requête
 -------
@@ -331,8 +331,8 @@ Réponse
 Exemples d'utilisation
 =======================
 
-Création d'un label pour la documentation
-------------------------------------------
+Création d'une étiquette pour la documentation
+----------------------------------------------
 
 .. code-block:: bash
 
@@ -347,8 +347,8 @@ Création d'un label pour la documentation
            "permissions": "{role}guest"
          }'
 
-Obtention de la liste des types de labels
-------------------------------------------
+Obtention de la liste des types d'étiquettes
+--------------------------------------------
 
 .. code-block:: bash
 
@@ -357,12 +357,12 @@ Obtention de la liste des types de labels
          -H "Content-Type: application/json" \
          -d '{"size": 50, "page": 1}'
 
-Recherche avec un label
-------------------------
+Recherche avec une étiquette
+----------------------------
 
 .. code-block:: bash
 
-    # Filtrage par label
+    # Filtrage par étiquette
     curl "http://localhost:8080/api/v2/search?q=search&fields.label=tech_docs"
 
 Informations complémentaires
@@ -370,4 +370,4 @@ Informations complémentaires
 
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
 - :doc:`../api-search` - API de recherche
-- :doc:`../../admin/labeltype-guide` - Guide de gestion des types de labels
+- :doc:`../../admin/labeltype-guide` - Guide de gestion des types d'étiquettes

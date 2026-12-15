@@ -1,6 +1,6 @@
-===================================================
-Configuration SSO avec Auth Intégrée Windows
-===================================================
+==========================================================
+Configuration SSO avec l'authentification intégrée Windows
+==========================================================
 
 Aperçu
 ======
@@ -235,7 +235,7 @@ Les paramètres suivants peuvent être ajoutés si nécessaire.
 .. note::
    Avec ``spnego.allow.unsecure.basic=false`` (valeur par défaut), l'authentification Basic n'est
    proposée que pour les requêtes dont ``HttpServletRequest#isSecure()`` renvoie ``true``.
-   Lorsque TLS est terminé par un proxy inverse et que la requête est transmise à |Fess| en HTTP,
+   Lorsque TLS est terminé par un reverse proxy et que la requête est transmise à |Fess| en HTTP,
    cette valeur est ``false`` : un client qui ne peut pas obtenir de ticket Kerberos et bascule
    vers NTLM ne peut donc pas se connecter. Définissez ``tomcat.secure=true`` dans
    ``tomcat_config.properties`` pour indiquer à |Fess| que la requête est arrivée en HTTPS.
@@ -293,8 +293,8 @@ Les paramètres suivants peuvent être ajoutés si nécessaire.
 Limite des échecs d'authentification Basic
 ------------------------------------------
 
-Le repli sur l'authentification Basic envoie au répertoire un mot de passe saisi, depuis ``/sso/``, accessible à tous sans connexion ; |Fess| 15.11 le limite donc.
-Ce sont les limites et le blocage du formulaire de connexion et de ``/api/v2/auth/login`` qui s'appliquent (voir :doc:`rate-limiting`), et le compteur de l'adresse IP cliente est partagé avec eux : alterner entre les points d'accès ne donne donc pas plus de tentatives depuis une même adresse.
+Le repli sur l'authentification Basic envoie à l'annuaire, pour vérification, un mot de passe saisi depuis ``/sso/``, accessible à tous sans connexion ; |Fess| 15.11 limite donc ces tentatives.
+Ce sont les limites et le blocage du formulaire de connexion et de ``/api/v2/auth/login`` qui s'appliquent (voir :doc:`rate-limiting`), et le compteur de l'adresse IP cliente est partagé avec eux : alterner entre les points de terminaison ne donne donc pas plus de tentatives depuis une même adresse.
 Les paramètres se trouvent dans ``fess_config.properties`` (valeurs par défaut entre parenthèses) :
 
 - ``theme.api.login.rate.limit.per.ip.per.minute`` (``10``) : requêtes Basic par minute depuis une adresse IP cliente. Chaque requête portant un en-tête ``Authorization`` Basic utilise une place, qu'une connexion réussie rend.
@@ -316,7 +316,7 @@ Configuration LDAP
 ==================
 
 La configuration LDAP est requise pour récupérer les informations de groupe des utilisateurs authentifiés via l'authentification intégrée Windows.
-Configurez les paramètres LDAP dans le panneau d'administration de |Fess| sous "Système" -> "Général".
+Configurez les paramètres LDAP dans le panneau d'administration de |Fess| sous « Système » → « Général ».
 
 .. list-table::
    :header-rows: 1
@@ -326,13 +326,13 @@ Configurez les paramètres LDAP dans le panneau d'administration de |Fess| sous 
      - Exemple
    * - URL LDAP
      - ``ldap://AD-SERVER.example.local:389``
-   * - Base DN
+   * - DN de base
      - ``dc=example,dc=local``
-   * - Bind DN
+   * - DN de liaison
      - ``svc_fess@example.local``
    * - Mot de passe
      - Mot de passe de l'utilisateur d'accès AD
-   * - User DN
+   * - DN de l'utilisateur
      - ``%s@example.local``
    * - Filtre de compte
      - ``(&(objectClass=user)(sAMAccountName=%s))``
@@ -357,12 +357,12 @@ Internet Explorer / Microsoft Edge
 ----------------------------------
 
 1. Ouvrir les Options Internet
-2. Sélectionner l'onglet "Sécurité"
-3. Cliquer sur "Sites" pour la zone "Intranet local"
-4. Cliquer sur "Avancé" et ajouter l'URL de Fess
-5. Cliquer sur "Personnaliser le niveau" pour la zone "Intranet local"
-6. Sous "Authentification utilisateur" -> "Connexion", sélectionner "Connexion automatique uniquement dans la zone Intranet"
-7. Dans l'onglet "Avancé", cocher "Activer l'authentification Windows intégrée"
+2. Sélectionner l'onglet « Sécurité »
+3. Cliquer sur « Sites » pour la zone « Intranet local »
+4. Cliquer sur « Avancé » et ajouter l'URL de Fess
+5. Cliquer sur « Personnaliser le niveau » pour la zone « Intranet local »
+6. Sous « Authentification utilisateur » → « Connexion », sélectionner « Connexion automatique uniquement dans la zone Intranet »
+7. Dans l'onglet « Avancé », cocher « Activer l'authentification Windows intégrée »
 
 Google Chrome
 -------------
@@ -468,7 +468,7 @@ La boîte de dialogue d'authentification apparaît
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Vérifiez que le serveur Fess est ajouté à la zone Intranet local dans les paramètres du navigateur
-- Vérifiez que "Activer l'authentification Windows intégrée" est activé
+- Vérifiez que « Activer l'authentification Windows intégrée » est activé
 - Vérifiez que le SPN est correctement enregistré (``setspn -L <nom d'utilisateur>``)
 
 Des erreurs d'authentification se produisent
@@ -482,7 +482,7 @@ Impossible de récupérer les informations de groupe
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Vérifiez que les paramètres LDAP sont corrects
-- Vérifiez que le Bind DN et le mot de passe sont corrects
+- Vérifiez que le DN de liaison et le mot de passe sont corrects
 - Vérifiez que l'utilisateur appartient à des groupes dans AD
 
 La connexion renvoie HTTP 400
@@ -511,7 +511,7 @@ Seuls les paramètres sont comparés : remplacer un keytab, ou modifier uniqueme
 Paramètres de débogage
 ----------------------
 
-Pour investiguer les problèmes, vous pouvez afficher des logs détaillés liés à SPNEGO.
+Pour examiner les problèmes, vous pouvez afficher des logs détaillés liés à SPNEGO.
 
 Pour afficher les logs détaillés internes de la bibliothèque SPNEGO, ajoutez ce qui suit à ``app/WEB-INF/conf/system.properties``.
 ``spnego.logger.level=1`` produit les logs les plus détaillés (FINEST).

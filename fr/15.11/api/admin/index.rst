@@ -1,6 +1,6 @@
-==================================
+===================================
 Référence de l'API d'administration
-==================================
+===================================
 
 L'API d'administration |Fess| est une API RESTful permettant d'accéder aux fonctions d'administration par programmation.
 
@@ -66,6 +66,7 @@ L'API d'administration |Fess| est une API RESTful permettant d'accéder aux fonc
    api-admin-systeminfo
    api-admin-stats
    api-admin-log
+   api-admin-searchlist
    api-admin-storage
    api-admin-plugin
 
@@ -74,9 +75,3 @@ L'API d'administration |Fess| est une API RESTful permettant d'accéder aux fonc
    :caption: Dictionnaire
 
    api-admin-dict
-
-.. toctree::
-   :maxdepth: 2
-   :caption: Journal de recherche
-
-   api-admin-searchlist

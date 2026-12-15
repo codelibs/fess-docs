@@ -29,7 +29,7 @@ La configuration se fait dans ``app/WEB-INF/classes/fess_config.properties``.
 
 ::
 
-    # Activer le défi anti-bot (défaut: false)
+    # Activer le défi anti-bot (défaut : false)
     bot.challenge.enabled=true
 
     # Clé utilisée pour la signature. Avec plusieurs nœuds, définissez la même valeur sur tous les nœuds

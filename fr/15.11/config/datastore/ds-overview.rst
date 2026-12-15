@@ -122,16 +122,16 @@ Depuis l'interface d'administration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. Connectez-vous à l'interface d'administration
-2. Naviguez vers "Système" -> "Plugin"
-3. Cliquez sur le bouton "Installer"
-4. Sélectionnez le plugin dans l'onglet "Distant" (ou téléchargez un fichier JAR depuis l'onglet "Local")
-5. Cliquez sur "Installer"
+2. Naviguez vers « Système » → « Plugin »
+3. Cliquez sur le bouton « Installer »
+4. Sélectionnez le plugin dans l'onglet « Distant » (ou téléversez un fichier JAR depuis l'onglet « Local »)
+5. Cliquez sur « Installer »
 6. Redémarrez |Fess|
 
 Configuration de base des DataStores
 ====================================
 
-La configuration des connecteurs DataStore s'effectue dans l'interface d'administration sous "Crawler" -> "DataStore".
+La configuration des connecteurs DataStore s'effectue dans l'interface d'administration sous « Robot d'exploration » → « Magasin de données ».
 
 Éléments de configuration communs
 ---------------------------------
@@ -148,8 +148,8 @@ La configuration des connecteurs DataStore s'effectue dans l'interface d'adminis
      - Nom d'identification de la configuration
    * - Description
      - Description de la configuration
-   * - Nom du handler
-     - Nom du handler du connecteur à utiliser (ex: ``CsvDataStore``)
+   * - Nom du gestionnaire
+     - Nom du gestionnaire du connecteur à utiliser (ex. : ``CsvDataStore``)
    * - Paramètres
      - Paramètres de configuration spécifiques au connecteur (format key=value)
    * - Script
@@ -162,7 +162,7 @@ La configuration des connecteurs DataStore s'effectue dans l'interface d'adminis
      - Hôte virtuel auquel cette configuration s'applique
    * - Ordre d'affichage
      - Ordre d'affichage dans la liste des configurations
-   * - Actif
+   * - Activé
      - Activer ou non cette configuration
 
 Configuration des paramètres
@@ -248,7 +248,7 @@ Erreur d'authentification
 -------------------------
 
 1. Vérifiez que les informations d'authentification sont correctes
-2. Vérifiez la date d'expiration du token
+2. Vérifiez la date d'expiration du jeton
 3. Vérifiez que les autorisations nécessaires sont accordées
 4. Vérifiez que l'accès API est autorisé côté service
 
@@ -263,7 +263,7 @@ Impossible de récupérer les données
 Configuration de débogage
 -------------------------
 
-Pour investiguer les problèmes, ajustez le niveau de log. Le crawling des datastores s'exécute dans le processus crawler ; c'est donc le fichier de configuration des logs du crawler qu'il faut modifier :
+Pour diagnostiquer les problèmes, ajustez le niveau de log. Le crawling des DataStores s'exécute dans le processus crawler ; c'est donc le fichier de configuration des logs du crawler qu'il faut modifier :
 
 ``app/WEB-INF/env/crawler/resources/log4j2.xml`` :
 

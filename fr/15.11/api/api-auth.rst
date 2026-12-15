@@ -196,7 +196,7 @@ De plus, les chemins relatifs aux protocoles (commençant par ``//``) et les che
 Corps de la requête (LoginRequest)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Le Content-Type est ``application/json`` (charset UTF-8). La taille maximale du corps de la requête est de 4 KiB.
+Le Content-Type est ``application/json`` (charset UTF-8). La taille maximale du corps de la requête est de 4 Kio.
 
 .. tabularcolumns:: |p{3cm}|p{2cm}|p{2cm}|p{7cm}|
 .. list-table:: LoginRequest
@@ -391,7 +391,7 @@ Si deux requêtes d'un utilisateur local portant le même ``current_password`` a
 Corps de la requête (PasswordChangeRequest)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Le Content-Type est ``application/json`` (charset UTF-8). La taille maximale du corps de la requête est de 4 KiB.
+Le Content-Type est ``application/json`` (charset UTF-8). La taille maximale du corps de la requête est de 4 Kio.
 
 .. tabularcolumns:: |p{3.5cm}|p{2cm}|p{2cm}|p{6.5cm}|
 .. list-table:: PasswordChangeRequest

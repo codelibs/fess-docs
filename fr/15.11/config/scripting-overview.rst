@@ -35,8 +35,9 @@ Langages de script pris en charge
    * - OGNL
      - ``ognl``
      - Fourni sous forme de plugin ``fess-script-ognl``, qui **ne fait pas partie de la
-       distribution**. Il évalue une expression unique (sans instruction). Voir
-       :doc:`scripting-ognl`.
+       distribution**. Installez-le depuis l'écran d'administration ou avec
+       ``bin/fess-setup install plugin fess-script-ognl``. Il évalue une expression unique
+       (sans instruction). Voir :doc:`scripting-ognl`.
 
 .. note::
    Une configuration de script sans type de script enregistré est traitée comme du
@@ -79,12 +80,12 @@ Consultez la documentation de chaque connecteur Data Store pour connaître les v
    ainsi que les déclarations de variables telles que ``let`` / ``const`` ne peuvent pas être utilisés.
    Pour conditionner une valeur, utilisez l'opérateur ternaire pour chaque champ
    (exemple : ``title=enabled === "true" ? name : null``). Pour référencer une classe, utilisez
-   le nom complètement qualifié (FQCN) en ligne.
+   le nom de classe complet (FQCN) en ligne.
 
-Mapping de chemin
+Mappage de chemin
 -----------------
 
-Le mapping de chemin est une fonctionnalité permettant de normaliser et de transformer les URL crawlées.
+Le mappage de chemin est une fonctionnalité permettant de normaliser et de transformer les URL crawlées.
 Par défaut, il se configure avec un couple « expression régulière » / « chaîne de remplacement » et
 ne constitue pas un script. Par exemple, en indiquant ``http://`` comme expression régulière
 et ``https://`` comme chaîne de remplacement, le schéma de l'URL est remplacé.
@@ -131,18 +132,18 @@ Syntaxe de base
 ===============
 
 Voici des exemples de syntaxe JavaScript de base. Les commentaires utilisent ``//`` (commentaire de ligne)
-ou ``/* */`` (commentaire de bloc). Notez que les commentaires commençant par ``#`` ne sont pas non plus
-utilisables en JavaScript.
+ou ``/* */`` (commentaire de bloc). Notez que les commentaires commençant par ``#`` ne sont pas utilisables
+en JavaScript.
 
 Accès aux variables
 -------------------
 
 ::
 
-    // Champ d'un Data Store (CSV/JSON : acces par nom de colonne ou de champ)
+    // Champ d'un Data Store (CSV/JSON : accès par nom de colonne ou de champ)
     title
 
-    // Recuperer un composant depuis le conteneur DI
+    // Récupérer un composant depuis le conteneur DI
     container.getComponent("systemHelper")
 
 Manipulation de chaînes
@@ -150,10 +151,10 @@ Manipulation de chaînes
 
 ::
 
-    // Concatenation
+    // Concaténation
     title + " - " + category
 
-    // Remplacement (avec une expression reguliere ; ECMAScript 6 ne possede pas String#replaceAll)
+    // Remplacement (avec une expression régulière ; ECMAScript 6 ne possède pas String#replaceAll)
     content.replace(/old/g, "new")
 
     // Division
@@ -164,10 +165,10 @@ Conditions
 
 ::
 
-    // Operateur ternaire
+    // Opérateur ternaire
     status === "active" ? "Actif" : "Inactif"
 
-    // Valeur par defaut si null ou vide (operateur OR logique ; JavaScript n'a pas d'operateur Elvis)
+    // Valeur par défaut si null ou vide (opérateur OR logique ; JavaScript n'a pas d'opérateur Elvis)
     description || "Aucune description"
 
 Manipulation de dates
@@ -178,7 +179,7 @@ Manipulation de dates
     // Date et heure actuelles
     new Date()
 
-    // Formatage (l'interoperabilite Java utilise la meme notation qu'en Groovy)
+    // Formatage (l'interopérabilité Java utilise la même notation qu'en Groovy)
     new java.text.SimpleDateFormat("yyyy-MM-dd").format(updated_at)
 
 Contexte d'exécution et objets disponibles
@@ -203,7 +204,7 @@ Seul ``container`` est disponible dans tous les contextes.
      - Chaque champ récupéré du Data Store est disponible en tant que variable
        (le nom de variable et le préfixe varient selon le connecteur ; CSV/JSON utilisent
        directement le nom du champ comme variable)
-   * - Mapping de chemin
+   * - Mappage de chemin
      - ``url`` ``matcher``
      - La chaîne URL à transformer et le ``Matcher`` de l'expression régulière
        (uniquement lorsque le remplacement porte le préfixe ``(nom du moteur):`` ; le nom
@@ -215,13 +216,13 @@ Seul ``container`` est disponible dans tous les contextes.
 .. note::
    Les objets autres que ``container`` ne sont injectés que dans des contextes spécifiques.
    Par exemple, ``executor`` n'est disponible que dans les tâches planifiées et ne l'est pas
-   dans les scripts Data Store ni dans le mapping de chemin.
+   dans les scripts Data Store ni dans le mappage de chemin.
 
 Sécurité
 ========
 
 .. warning::
-   Les scripts disposant de capacités puissantes, utilisez-les uniquement depuis des sources fiables.
+   Les scripts offrant des fonctionnalités puissantes, n'utilisez que des scripts provenant de sources fiables.
 
 - Les scripts sont exécutés sur le serveur
 - L'accès au système de fichiers et au réseau est possible

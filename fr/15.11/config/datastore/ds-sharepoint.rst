@@ -53,8 +53,7 @@ Consultez :doc:`../../admin/plugin-guide` pour plus de détails.
 Configuration
 =============
 
-Configurez ce connecteur depuis l'interface d'administration via « Crawler » → « Data
-Store » → « Nouveau ».
+Configurez ce connecteur depuis l'interface d'administration via « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -207,7 +206,7 @@ Liste des paramètres
      - Secret client OAuth
    * - ``auth.oauth.tenant``
      - Non
-     - Nom du tenant, sans ``.sharepoint.com``
+     - Nom du locataire, sans ``.sharepoint.com``
    * - ``auth.oauth.realm``
      - Non
      - ID de royaume/répertoire (realm/directory) Azure AD
@@ -488,7 +487,7 @@ Champs disponibles
    à chaque service. Ne comparez pas le ``content_length`` de ce connecteur à ces
    valeurs.
 
-**Clés dynamiques : ``val_*``**
+**Clés dynamiques :** ``val_*``
 
 Chaque clé du ``FieldValuesAsText`` d'un élément de liste (la map brute des valeurs de
 champs que SharePoint renvoie pour cet élément, y compris les clés de métadonnées OData
@@ -534,7 +533,7 @@ Kerberos (SPNEGO)
 -----------------
 
 **Périmètre pris en charge :** une seule JVM crawler, un ``krb5.conf`` par instance
-Fess, un keytab ou un mot de passe, aucune délégation, aucune liaison de canal (channel
+|Fess|, un keytab ou un mot de passe, aucune délégation, aucune liaison de canal (channel
 binding), et mutuellement exclusif avec NTLM et OAuth. Tout ce qui sort de ce périmètre
 n'est pas pris en charge.
 
@@ -548,8 +547,8 @@ n'est pas pris en charge.
     auth.kerberos.krb5_conf={Chemin vers un krb5.conf. Appliqué uniquement si java.security.krb5.conf n'est pas déjà défini.}
     auth.kerberos.debug={true ou false. Sortie de débogage de Krb5LoginModule. Par défaut false.}
 
-- **``krb5.conf`` doit être placé dans ``jvm.crawler.options``**, sous la forme
-  ``-Djava.security.krb5.conf=/path/to/krb5.conf``. Le crawl des data stores s'exécute
+- ``krb5.conf`` **doit être placé dans** ``jvm.crawler.options``, sous la forme
+  ``-Djava.security.krb5.conf=/path/to/krb5.conf``. Le crawl des DataStores s'exécute
   dans le **processus enfant** du crawler, donc définir ce paramètre à un endroit qui
   n'affecte que le webapp n'a aucun effet, et un redémarrage du webapp ne prend pas en
   compte un changement - le job de crawl doit être réexécuté.
@@ -558,37 +557,37 @@ n'est pas pris en charge.
   est globale à la JVM et une seule JVM crawler exécute toutes les configurations de
   données d'un job de crawl. Lorsqu'il renonce à écraser, il journalise un avertissement
   nommant les deux chemins.
-- **Placez ``udp_preference_limit = 1`` dans la section ``[libdefaults]`` de
-  ``krb5.conf``.** Sans cela, le JDK tente d'abord l'UDP, et lorsque le KDC ne répond
+- **Placez** ``udp_preference_limit = 1`` **dans la section** ``[libdefaults]`` **de**
+  ``krb5.conf``. Sans cela, le JDK tente d'abord l'UDP, et lorsque le KDC ne répond
   pas (injoignable, un pare-feu qui bloque l'UDP 88, ou une réponse plus grande que la
   taille du datagramme), il retente trois fois à trente secondes d'intervalle avant de
   basculer sur TCP. Un crawl qui semble bloqué pendant environ une minute et demie par
   authentification, sans rien dans le journal, en est généralement la cause.
-- **Écrivez toujours le principal sous la forme ``user@REALM``.** ``default_realm`` est
+- **Écrivez toujours le principal sous la forme** ``user@REALM``. ``default_realm`` est
   global à la JVM, et plusieurs fermes SharePoint dans des royaumes (realms) différents
   peuvent avoir à partager un seul ``krb5.conf``, donc un simple ``user`` se résout par
   rapport au royaume que ce fichier indique, quel qu'il soit.
-- **``auth.kerberos.use_canonical_hostname`` vaut ``false`` par défaut**, délibérément à
+- ``auth.kerberos.use_canonical_hostname`` **vaut** ``false`` **par défaut**, délibérément à
   l'inverse du défaut propre d'Apache HttpClient. Une fois activé, l'hôte cible passe
   par une résolution DNS inverse avant que le nom de principal de service ne soit
   construit, ce qui, sous des mappages d'accès alternatifs ou derrière un équilibreur de
   charge, peut produire un nom pour lequel aucun SPN n'est enregistré - et l'échec
   résultant ne dit rien sur le DNS. Ne l'activez que si le SPN est réellement enregistré
   sous le nom canonique.
-- **IIS Extended Protection réglé sur ``tokenChecking=Require`` ne peut pas
+- **IIS Extended Protection réglé sur** ``tokenChecking=Require`` **ne peut pas
   fonctionner.** Ni Apache HttpClient 4.5 ni 5.x ne prennent en charge la liaison de
   canal (channel binding). IIS règle ce paramètre par défaut sur ``None``, donc ce n'est
   généralement pas rencontré, et il n'existe aucun contournement lorsque c'est le cas.
 - **Le ticket est obtenu une seule fois, lors de la construction du client HTTP du
   crawl, et n'est jamais renouvelé.** Un crawl qui dure plus longtemps que la durée de
   vie du ticket commence à échouer à s'authentifier en cours de route.
-- **``auth.kerberos.password`` est stocké et affiché en texte clair**, exactement comme
-  ``auth.ntlm.password``. Fess n'a aucun mécanisme de masquage pour les paramètres des
-  gestionnaires de data store ; l'écran d'édition de la configuration de données les
+- ``auth.kerberos.password`` **est stocké et affiché en texte clair**, exactement comme
+  ``auth.ntlm.password``. |Fess| n'a aucun mécanisme de masquage pour les paramètres des
+  gestionnaires de DataStore ; l'écran d'édition de la configuration de données les
   affiche dans une zone de texte brut. Préférez ``auth.kerberos.keytab``, et donnez au
   fichier keytab des permissions restrictives.
 - ``auth.kerberos.debug=true`` fait écrire ``Krb5LoginModule`` sur la sortie standard du
-  processus crawler, et non dans le journal de Fess.
+  processus crawler, et non dans le journal de |Fess|.
 
 OAuth (ACS)
 -----------
@@ -616,7 +615,7 @@ Seule la présence de ``auth.oauth.client_id`` est vérifiée avant l'activation
 rester vides en silence s'ils sont omis, ce qui casse l'acquisition du jeton sans
 message de validation dédié.
 
-**``sp.version=2013`` et OAuth n'ont jamais fonctionné ensemble.** Tous les appels d'API
+``sp.version=2013`` **et OAuth n'ont jamais fonctionné ensemble.** Tous les appels d'API
 SharePoint 2013 effectués par ce connecteur passent par le client XML/Atom, et aucun
 chemin de code de ce client n'attache de jeton OAuth à une requête - donc si les deux
 sont définis, chaque requête est envoyée sans authentification. Le crawl journalise un
@@ -634,7 +633,7 @@ paramètre de permission statique de la configuration de données et, si configu
 
 Lorsque les rôles sont récupérés, les utilisateurs, groupes de sécurité et groupes
 SharePoint propres à SharePoint sont développés et mappés vers les rôles de recherche
-Fess :
+|Fess| :
 
 - Un compte ou groupe **AD sur site** (nom de connexion contenant une barre oblique
   inverse, ne commençant pas par un préfixe de revendication (claim) Azure) est mappé
@@ -714,7 +713,7 @@ simultanément. Avec la valeur par défaut, le crawl s'exécute exactement comme
 chaque cible est crawlée sur le thread de crawl et **aucun pool de threads n'est créé**.
 
 La valeur est **plafonnée au double du nombre de processeurs** de la machine exécutant
-Fess, de sorte qu'une configuration de données ne peut pas demander plus de parallélisme
+|Fess|, de sorte qu'une configuration de données ne peut pas demander plus de parallélisme
 que l'hôte ne peut en servir. Une valeur inférieure à ``1`` - ou une valeur vide ou
 impossible à analyser - retombe à ``1`` plutôt que d'être honorée ou de faire échouer le
 job. Une valeur qui a été plafonnée, ou une valeur inférieure à ``1``, est journalisée
@@ -727,7 +726,7 @@ par défaut que 2 connexions par route, et un crawl entier constitue une seule r
 sans l'augmenter, chaque thread au-delà du deuxième passerait le crawl à attendre une
 connexion plutôt qu'à émettre des requêtes.
 
-**``readInterval`` continue de cadencer la remise des documents, un document par
+``readInterval`` **continue de cadencer la remise des documents, un document par
 intervalle, quelle que soit sa valeur.** Les threads accélèrent la découverte et la
 récupération par le crawl ; ils n'accélèrent pas l'arrivée des documents à l'indexeur.
 C'est voulu : diviser l'intervalle configuré par l'opérateur par le nombre de threads
@@ -900,13 +899,13 @@ Limitations
   fichier qu'elle est configurée pour atteindre. ``delete_old_docs`` contrôle uniquement
   si les documents que le crawl complet en cours n'a pas revus sont supprimés après coup
   ; il s'agit d'un nettoyage a posteriori, pas d'une récupération incrémentale.
-- **``%`` et ``#`` dans les noms de fichiers/dossiers** sont pris en charge sur le
+- ``%`` et ``#`` **dans les noms de fichiers/dossiers** sont pris en charge sur le
   chemin de code par défaut (non ``2013``). Seuls SharePoint Server 2019 et la
   Subscription Edition acceptent ces deux caractères dans un nom ; 2016 les refuse
   toujours explicitement, et 2013 également. Le chemin par défaut atteint un tel
   fichier via les points de terminaison ``...ByServerRelativePath(decodedUrl=...)``,
   qui reçoivent le chemin décodé, et l'exploration échappe les deux caractères dans
-  le lien sous lequel elle indexe le fichier. **``sp.version=2013`` ne permet pas
+  le lien sous lequel elle indexe le fichier. ``sp.version=2013`` **ne permet pas
   d'atteindre un tel fichier**, car ce chemin utilise les points de terminaison plus
   anciens ``...ByServerRelativeUrl(...)``, qui lisent leur argument comme une URL
   déjà encodée. Il s'agit d'une limite délibérée et non d'une lacune : une ferme
@@ -917,24 +916,24 @@ Limitations
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2019>`__
   et `File names - expanded support for special characters
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2016>`__.
-- **IIS Extended Protection avec ``tokenChecking=Require`` ne peut pas être pris en
+- **IIS Extended Protection avec** ``tokenChecking=Require`` **ne peut pas être pris en
   charge.** Ni Apache HttpClient 4.5 ni 5.x n'implémentent la liaison de canal (channel
   binding), dont dépend Extended Protection en mode ``Require``. IIS règle ce paramètre
   par défaut sur ``None``, donc la plupart des fermes ne sont pas concernées, et il
   n'existe aucun contournement pour une ferme où il est réglé sur ``Require``.
 - **Les mots de passe dans les paramètres de la configuration de données sont stockés et
   affichés en texte clair.** Cela s'applique aussi bien à ``auth.ntlm.password`` qu'à
-  ``auth.kerberos.password`` : Fess n'a aucun mécanisme de masquage pour les paramètres
-  des gestionnaires de data store, et l'écran d'édition de la configuration de données
+  ``auth.kerberos.password`` : |Fess| n'a aucun mécanisme de masquage pour les paramètres
+  des gestionnaires de DataStore, et l'écran d'édition de la configuration de données
   les affiche dans une zone de texte brut. Préférez ``auth.kerberos.keytab`` à
   ``auth.kerberos.password`` là où Kerberos est disponible, et donnez au fichier keytab
   des permissions restrictives.
-- **``sp.version=2013`` et OAuth n'ont jamais fonctionné ensemble.** Tout appel d'API
+- ``sp.version=2013`` **et OAuth n'ont jamais fonctionné ensemble.** Tout appel d'API
   SharePoint 2013 passe par le client XML/Atom, et aucun chemin de code de ce client
   n'attache de jeton OAuth à une requête, donc si les deux sont définis, chaque requête
   est envoyée sans authentification. Utilisez ``auth.ntlm.*`` pour SharePoint 2013.
-- **Les chemins d'accès gérés autres que ``/sites/`` et celui défini via ``site.path``
-  ne sont toujours pas découverts automatiquement.** ``site.crawl_subsites`` ne parcourt
+- **Les chemins d'accès gérés autres que** ``/sites/`` **et celui défini via** ``site.path``
+  **ne sont toujours pas découverts automatiquement.** ``site.crawl_subsites`` ne parcourt
   récursivement qu'à partir du site racine que vous configurez, et ``site.path``
   n'atteint que le seul chemin d'accès géré que vous définissez, pas tous les chemins
   d'accès gérés de la ferme.
@@ -1027,7 +1026,7 @@ résultat
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs Data Store
+- :doc:`ds-overview` - Aperçu des connecteurs DataStore
 - :doc:`ds-microsoft365` - Connecteur Microsoft 365 (pour SharePoint Online)
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration Data Store
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
 - :doc:`../../admin/plugin-guide` - Guide de gestion des plugins

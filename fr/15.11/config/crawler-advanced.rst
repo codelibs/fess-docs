@@ -53,12 +53,12 @@ Le nom de la variable est le préfixe (``FESS_CONFIG_`` ou ``FESS_SYSTEM_``) sui
 - Les variables sont héritées par les processus que |Fess| démarre, tels que le crawler.
 - Un paramètre pour lequel l'option ``-D`` n'est pas prise en compte ne prend pas non plus en compte la variable d'environnement.
 
-Transmettez un secret tel qu'un mot de passe ou une clé API par une variable d'environnement. Une option ``-D`` fait partie de la ligne de commande que montrent ``ps`` et ``docker top``, et elle est répétée sur la ligne de commande des processus crawler, suggest, thumbnail et chunk que |Fess| démarre. Lorsqu'un secret est transmis par une option ``-Dfess.config.*`` ou ``-Dfess.system.*``, |Fess| écrit un avertissement dans ``fess.log`` au démarrage. L'avertissement nomme la clé et la variable, jamais la valeur. Il concerne les clés dont les valeurs sont masquées comme secrets sous Administration > Système > Informations système (par exemple ``search_engine.password``, ``app.cipher.key`` et ``rag.llm.*.api.key``), et non une option à valeur vide. Un identifiant client SSO (``*.client.id``) est envoyé dans l'URL de la redirection de connexion et n'est pas un secret ; il ne donne donc pas lieu à un avertissement. Les valeurs des variables ``FESS_CONFIG_*`` et ``FESS_SYSTEM_*`` sont masquées sous Administration > Système > Informations système.
+Transmettez un secret tel qu'un mot de passe ou une clé API par une variable d'environnement. Une option ``-D`` fait partie de la ligne de commande que montrent ``ps`` et ``docker top``, et elle est répétée sur la ligne de commande des processus crawler, suggest, thumbnail et chunk que |Fess| démarre. Lorsqu'un secret est transmis par une option ``-Dfess.config.*`` ou ``-Dfess.system.*``, |Fess| écrit un avertissement dans ``fess.log`` au démarrage. L'avertissement nomme la clé et la variable, jamais la valeur. Il concerne les clés dont les valeurs sont masquées comme secrets sous Administration > Informations système > Informations de configuration (par exemple ``search_engine.password``, ``app.cipher.key`` et ``rag.llm.*.api.key``), et non une option à valeur vide. Un identifiant client SSO (``*.client.id``) est envoyé dans l'URL de la redirection de connexion et n'est pas un secret ; il ne donne donc pas lieu à un avertissement. Les valeurs des variables ``FESS_CONFIG_*`` et ``FESS_SYSTEM_*`` sont masquées sous Administration > Informations système > Informations de configuration.
 
 L'endroit où définir la variable dépend de la manière dont |Fess| est démarré :
 
 - Docker : transmettez-la avec ``environment:`` dans ``compose.yaml`` ou avec ``docker run -e``. ``docker inspect`` montre la valeur à toute personne pouvant utiliser le socket Docker.
-- Packages RPM / DEB (systemd) : ``/etc/sysconfig/fess`` (``/etc/default/fess`` pour DEB) est lu comme un ``EnvironmentFile`` de systemd ; ajoutez donc une ligne ``FESS_CONFIG_<KEY>=value`` sans ``export``. Le script d'init SysV ne transmet à |Fess| qu'une liste fixe de variables ; écrivez donc ``export FESS_CONFIG_<KEY>=value`` à cet endroit. Rendez le fichier lisible uniquement par ``root``.
+- Paquets RPM / DEB (systemd) : ``/etc/sysconfig/fess`` (``/etc/default/fess`` pour DEB) est lu comme un ``EnvironmentFile`` de systemd ; ajoutez donc une ligne ``FESS_CONFIG_<KEY>=value`` sans ``export``. Le script d'init SysV ne transmet à |Fess| qu'une liste fixe de variables ; écrivez donc ``export FESS_CONFIG_<KEY>=value`` à cet endroit. Rendez le fichier lisible uniquement par ``root``.
 
 Script par défaut
 --------------------
@@ -1158,7 +1158,7 @@ Ajoutez ce qui suit aux « Paramètres de configuration » dans les paramètres 
      - (illimité)
    * - ``client.maxCachedContentSize``
      - Taille maximale (octets) mise en cache en mémoire ; le contenu plus volumineux utilise un fichier temporaire
-     - ``1048576`` (1MB)
+     - ``1048576`` (1 Mo)
    * - ``client.accessTimeout``
      - Délai d'accès (secondes). Désactivé si non défini
      - (illimité)
@@ -1205,7 +1205,7 @@ Ajoutez ce qui suit aux « Paramètres de configuration » dans les paramètres 
      - (illimité)
    * - ``client.maxCachedContentSize``
      - Taille maximale (octets) mise en cache en mémoire ; le contenu plus volumineux utilise un fichier temporaire
-     - ``1048576`` (1MB)
+     - ``1048576`` (1 Mo)
    * - ``client.accessTimeout``
      - Délai d'accès (secondes). Désactivé si non défini
      - (illimité)

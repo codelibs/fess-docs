@@ -27,8 +27,8 @@ Indiquez le jeton d'accès dans l'en-tête de la requête.
 
 Pour plus de détails sur l'authentification et l'obtention d'un jeton d'accès, consultez :doc:`api-admin-overview`.
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1

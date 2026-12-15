@@ -11,7 +11,7 @@ langages de script à |Fess|.
 Implémentation de base
 ======================
 
-Implémentez l'interface ``ScriptEngine``:
+Implémentez l'interface ``ScriptEngine`` :
 
 .. code-block:: java
 
@@ -29,7 +29,7 @@ Implémentez l'interface ``ScriptEngine``:
 
         @Override
         public Object evaluate(String script, Map<String, Object> params) {
-            // Logique d'evaluation du script
+            // Logique d'évaluation du script
             return executeScript(script, params);
         }
     }
@@ -47,7 +47,7 @@ Enregistrement
 Exemple d'utilisation
 =====================
 
-Sélection du type de script dans l'interface d'administration:
+Sélection du type de script dans l'interface d'administration :
 
 ::
 

@@ -8,7 +8,7 @@ Aperçu
 Le connecteur Backlog fournit la fonctionnalité permettant de récupérer les tickets, pages Wiki, documents et fichiers d'un espace Backlog
 et de les enregistrer dans l'index |Fess|.
 Il s'authentifie auprès de l'espace avec une clé d'API.
-Chaque document indexé est limité aux membres de son projet Backlog (voir « Permissions » ci-dessous).
+Chaque document indexé est limité aux membres de son projet Backlog (voir « Autorisations » ci-dessous).
 
 Cette fonctionnalité nécessite le plugin ``fess-ds-backlog``.
 
@@ -34,14 +34,14 @@ Prérequis
 Installation du plugin
 ----------------------
 
-Installez depuis l'interface d'administration via "Système" -> "Plugins", ou exécutez ``bin/fess-setup install plugin fess-ds-backlog``
+Installez depuis l'interface d'administration via « Système » → « Plugin », ou exécutez ``bin/fess-setup install plugin fess-ds-backlog``
 puis redémarrez |Fess|.
 Consultez :doc:`../../admin/plugin-guide` pour plus de détails.
 
 Configuration côté Backlog
 --------------------------
 
-1. Créez un utilisateur Backlog dédié à l'exploration et émettez-lui une clé d'API (« Paramètres personnels » -> « API »).
+1. Créez un utilisateur Backlog dédié à l'exploration et émettez-lui une clé d'API (« Paramètres personnels » → « API »).
    Le crawl voit exactement ce que voit cet utilisateur.
 2. Ajoutez l'utilisateur à chaque projet à explorer. Le connecteur ne demande pas les projets que l'utilisateur n'a pas rejoints,
    même si l'utilisateur est administrateur de l'espace.
@@ -64,7 +64,7 @@ ce connecteur ne l'écrit pas dans les journaux, et les redirections HTTP ne son
 Configuration
 =============
 
-Configurez depuis l'interface d'administration via "Crawler" -> "Data Store" -> "Nouveau".
+Configurez depuis l'interface d'administration via « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -79,8 +79,8 @@ Configuration de base
      - Company Backlog
    * - Nom du gestionnaire
      - BacklogDataStore
-   * - Permissions
-     - (laissez vide ; voir « Permissions »)
+   * - Autorisations
+     - (laissez vide ; voir « Autorisations »)
    * - Activé
      - Oui
 
@@ -134,10 +134,10 @@ Liste des paramètres
      - Télécharger et indexer les fichiers partagés, dans les projets où le partage de fichiers est activé (par défaut : ``true``)
    * - ``permission_sync``
      - Non
-     - Donner à chaque document d'un projet un rôle ``{user}`` par membre du projet (par défaut : ``true``). Voir « Permissions »
+     - Donner à chaque document d'un projet un rôle ``{user}`` par membre du projet (par défaut : ``true``). Voir « Autorisations »
    * - ``default_permissions``
      - Non
-     - Permissions séparées par des virgules (``{user}name``, ``{group}name`` ou ``{role}name``) ajoutées à chaque document
+     - Autorisations séparées par des virgules (``{user}name``, ``{group}name`` ou ``{role}name``) ajoutées à chaque document
    * - ``max_file_size``
      - Non
      - Les fichiers plus grands que ce nombre d'octets sont ignorés et non indexés (par défaut : ``10485760``)
@@ -188,7 +188,7 @@ Configuration du script
 .. important::
 
    ``role=backlog.roles`` est nécessaire pour que la restriction aux membres du projet prenne effet.
-   Sans cette ligne, seul le champ « Permissions » de la configuration du Data Store parvient à l'index.
+   Sans cette ligne, seul le champ « Autorisations » de la configuration du DataStore parvient à l'index.
 
 Champs disponibles
 ~~~~~~~~~~~~~~~~~~
@@ -231,7 +231,7 @@ Chaque document est exposé au script sous l'objet ``backlog``.
      - Noms d'utilisateur, lorsque Backlog les renvoie
    * - ``backlog.roles``
      - tous
-     - Les rôles de recherche (voir « Permissions »)
+     - Les rôles de recherche (voir « Autorisations »)
    * - ``backlog.issue_key``, ``backlog.issue_type``, ``backlog.status``, ``backlog.priority``, ``backlog.assignee``
      - ticket
      - Attributs du ticket (noms)
@@ -283,24 +283,24 @@ URL
    n'ont pas été confirmés sur un véritable espace Backlog. Si un lien n'ouvre pas la page attendue,
    le document est tout de même indexé et consultable ; seule la cible du lien est erronée.
 
-Permissions
-===========
+Autorisations
+=============
 
 Avec ``permission_sync=true`` (par défaut), chaque document d'un projet reçoit les rôles suivants :
 
 - un rôle ``{user}`` pour le ``mailAddress`` et un pour le ``userId`` de chaque membre du projet
   (les valeurs vides sont ignorées), de sorte qu'un membre peut se connecter à |Fess| avec l'un ou l'autre
 - la valeur de ``default_permissions``
-- la valeur du champ « Permissions » de la configuration du Data Store
+- la valeur du champ « Autorisations » de la configuration du DataStore
 
 Si les membres du projet ne peuvent pas être récupérés, ou si aucun d'eux n'a de ``mailAddress`` ou de ``userId`` utilisable,
-le projet entier est ignoré et enregistré sous "Crawler" -> "URL en échec". Il n'est jamais indexé sans les rôles de ses membres.
+le projet entier est ignoré et enregistré sous « Informations système » → « URL d'échec ». Il n'est jamais indexé sans les rôles de ses membres.
 
-Avec ``permission_sync=false``, seuls ``default_permissions`` et le champ « Permissions » s'appliquent.
+Avec ``permission_sync=false``, seuls ``default_permissions`` et le champ « Autorisations » s'appliquent.
 
 .. warning::
 
-   Videz le champ « Permissions » de la configuration du Data Store. L'interface d'administration le préremplit avec ``{role}guest``,
+   Videz le champ « Autorisations » de la configuration du DataStore. L'interface d'administration le préremplit avec ``{role}guest``,
    que détiennent tous les utilisateurs, y compris les chercheurs anonymes. S'il est conservé, il est fusionné dans les rôles de chaque document
    et tout le contenu de Backlog devient consultable par tous.
    Avec ``permission_sync=true``, le connecteur consigne un avertissement par projet lorsqu'un rôle invité se retrouve parmi ses rôles.
@@ -326,7 +326,7 @@ et ne supprime pas à la fin d'un crawl les documents qui en ont une. Les docume
   Le crawl suivant les indexe à nouveau sous de nouveaux ID de document (l'ID inclut la liste des rôles), et les anciennes copies, avec les anciens rôles,
   restent jusqu'à leur expiration. Pendant ce temps, les autres membres voient des résultats en double
 
-Pour supprimer ces documents à la fin du crawl, ajoutez ``keep_expires_docs=false`` aux paramètres de la configuration du Data Store.
+Pour supprimer ces documents à la fin du crawl, ajoutez ``keep_expires_docs=false`` aux paramètres de la configuration du DataStore.
 |Fess| supprime alors tous les documents de cette configuration que le crawl n'a pas réindexés, ce qui s'applique aussi à tout ce que le crawl n'a pas atteint (voir « Gestion des erreurs »).
 
 Exemples d'utilisation
@@ -377,7 +377,7 @@ Gestion des erreurs
   Sur HTTP ``5xx`` et les échecs de connexion, la requête est relancée avec un délai exponentiel (1 seconde, 2 secondes, 4 secondes, jusqu'à 60 secondes).
   Une fois les ``max_retry_count`` nouvelles tentatives épuisées, cet élément échoue.
 - Toute autre erreur (``403``, ``404``, tentatives épuisées) est enregistrée pour cet élément seulement et le crawl continue.
-- Un élément en échec ne fait pas échouer la tâche de crawl. Après un crawl, consultez "Crawler" -> "URL en échec" et le journal du crawler.
+- Un élément en échec ne fait pas échouer la tâche de crawl. Après un crawl, consultez « Informations système » → « URL d'échec » et le journal du crawler.
 - Avec ``keep_expires_docs=false``, le contenu situé sous un échec n'est pas réindexé et est donc supprimé à la fin de ce crawl :
   tout ce qui se trouve sous un listage en échec, un projet ignoré ou une fonctionnalité ignorée sur un 403 disparaît de l'index jusqu'à ce qu'un crawl ultérieur se termine sans cet échec.
   Il en va de même pour un crawl interrompu. Par défaut, ce contenu reste consultable jusqu'à son expiration.
@@ -396,7 +396,7 @@ Un projet n'est pas indexé
 --------------------------
 
 1. Vérifiez que l'utilisateur de l'API est membre du projet
-2. Avec ``permission_sync=true``, un projet dont les membres ne peuvent pas être récupérés, ou dont aucun n'a d'adresse e-mail ou d'ID d'utilisateur utilisable, est ignoré. Consultez "Crawler" -> "URL en échec"
+2. Avec ``permission_sync=true``, un projet dont les membres ne peuvent pas être récupérés, ou dont aucun n'a d'adresse e-mail ou d'ID d'utilisateur utilisable, est ignoré. Consultez « Informations système » → « URL d'échec »
 3. Vérifiez ``project_keys`` et ``include_archived``
 
 Des pièces jointes ou fichiers partagés manquent
@@ -407,9 +407,9 @@ Attribuez à l'utilisateur de l'API un rôle sans restriction. Le journal contie
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs Data Store
+- :doc:`ds-overview` - Aperçu des connecteurs DataStore
 - :doc:`ds-atlassian` - Connecteur Atlassian
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration Data Store
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
 - :doc:`../../admin/failureurl-guide` - URL en échec
 - :doc:`../../admin/plugin-guide` - Guide de gestion des plugins
 - `Backlog API Documentation <https://developer.nulab.com/docs/backlog/>`_

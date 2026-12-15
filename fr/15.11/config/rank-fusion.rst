@@ -133,7 +133,7 @@ Ce paramètre se comporte comme suit :
   les autres réglages, ``-Dfess.config.`` ou ``-Dfess.system.`` (par exemple
   ``-Dfess.config.rank.fusion.searchers``), ne sont pas reconnues.
 - À la place d'une option JVM, vous pouvez également le saisir sur une seule ligne, sous la forme
-  ``rank.fusion.searchers=default,semantic_chunk``, dans le champ « Propriétés système » de la
+  ``rank.fusion.searchers=default,semantic_chunk``, dans le champ « Propriété système » de la
   page « Système > Général » de l'interface d'administration. Notez que la valeur de ce champ
   n'est appliquée que si aucune propriété système du même nom n'est déjà définie. Une option
   ``-D`` est donc prioritaire, et modifier une valeur déjà appliquée nécessite un redémarrage de

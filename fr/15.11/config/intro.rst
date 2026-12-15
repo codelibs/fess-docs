@@ -16,7 +16,7 @@ Des connaissances de base en informatique sont requises.
 Prérequis
 =========
 
-Les composants suivants sont nécessaires pour exécuter |Fess| :
+Les composants suivants sont nécessaires pour utiliser |Fess| 15.11 :
 
 - Java 21 ou supérieur
 - OpenSearch 3.x

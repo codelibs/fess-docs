@@ -11,7 +11,7 @@ Cette fonctionnalité permet de détecter rapidement les anomalies du système e
 Principales caractéristiques :
 
 - **Canaux de notification pris en charge** : e-mail, Slack, Google Chat
-- **Processus concernés** : application principale, explorateur, génération de suggestions, génération de miniatures
+- **Processus concernés** : application principale, crawler, génération de suggestions, génération de miniatures
 - **Désactivé par défaut** : fonctionnement par opt-in, une activation explicite est nécessaire
 
 Fonctionnement

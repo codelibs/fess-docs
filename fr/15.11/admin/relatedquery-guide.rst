@@ -120,10 +120,10 @@ Les réglages suivants de ``fess_config.properties`` ajustent la génération.
      - Nombre maximal de recherches suivantes lues par terme
      - ``2000``
    * - ``related_query.generate.query.min.length``
-     - Longueur minimale d’un terme et d’une requête associée (caractères)
+     - Longueur minimale d'un terme et d'une requête associée (caractères)
      - ``2``
    * - ``related_query.generate.query.max.length``
-     - Longueur maximale d’un terme et d’une requête associée (caractères)
+     - Longueur maximale d'un terme et d'une requête associée (caractères)
      - ``50``
 
 .. |image0| image:: ../../../resources/images/fr/15.11/admin/relatedquery-1.png

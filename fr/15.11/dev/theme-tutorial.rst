@@ -254,7 +254,7 @@ Le JSON de l'API v2 a la forme ``{"response": {"status": 0, ...}}``. Lorsque ``s
 Jeton CSRF
 ----------
 
-Les requêtes ``POST``, ``PUT`` et ``DELETE`` nécessitent l'en-tête ``X-Fess-CSRF-Token`` (pas la connexion). Utilisez le ``csrf_token`` de ``GET /api/v2/ui/config`` ou de la réponse de connexion. Il change à chaque connexion, déconnexion et changement de mot de passe. Une requête modifiant l'état envoyée après la fin de la session reçoit ``403 forbidden``, et non ``401`` : vérifiez donc l'état de connexion avec ``GET /api/v2/auth/me``.
+Les requêtes ``POST``, ``PUT`` et ``DELETE`` nécessitent l'en-tête ``X-Fess-CSRF-Token`` (la connexion n'en a pas besoin). Utilisez le ``csrf_token`` de ``GET /api/v2/ui/config`` ou de la réponse de connexion. Il change à chaque connexion, déconnexion et changement de mot de passe. Une requête modifiant l'état envoyée après la fin de la session reçoit ``403 forbidden``, et non ``401`` : vérifiez donc l'état de connexion avec ``GET /api/v2/auth/me``.
 
 Connexion
 ---------

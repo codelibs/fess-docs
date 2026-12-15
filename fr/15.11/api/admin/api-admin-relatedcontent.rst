@@ -15,8 +15,8 @@ URL de base
 
     /api/admin/relatedcontent
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -33,7 +33,7 @@ Liste des endpoints
      - Obtenir un contenu associé
    * - POST
      - /setting
-     - Creer un contenu associé
+     - Créer un contenu associé
    * - PUT
      - /setting
      - Mettre à jour un contenu associé
@@ -109,7 +109,7 @@ Réponse
 .. note::
 
    Chaque élément de ``settings`` ainsi que l'objet ``setting`` retourné par
-   l'endpoint d'obtention contiennent les champs de l'entité stockée tels quels.
+   le point de terminaison d'obtention contiennent les champs de l'entité stockée tels quels.
    En plus de ``term``, ``content``, ``sort_order`` et ``virtual_host``, les champs
    d'audit ``created_by``, ``created_time``, ``updated_by``, ``updated_time`` ainsi que
    le champ de verrouillage optimiste ``version_no`` sont également retournés.
@@ -157,7 +157,7 @@ Réponse
    La valeur de ``version_no`` requise lors d'une mise à jour (PUT) est celle
    incluse dans cette réponse d'obtention.
 
-Creer un contenu associé
+Créer un contenu associé
 ========================
 
 Requête
@@ -191,16 +191,16 @@ Description des champs
      - Requis
      - Description
    * - ``term``
-     - **Oui**
+     - Oui
      - Mot-clé de recherche (maximum 10000 caractères)
    * - ``content``
-     - **Oui**
+     - Oui
      - Contenu HTML à afficher (maximum 10000 caractères)
    * - ``sort_order``
-     - **Non**
+     - Non
      - Ordre d'affichage (entier compris entre 0 et 2147483647)
    * - ``virtual_host``
-     - **Non**
+     - Non
      - Hôte virtuel (maximum 1000 caractères)
 
 Réponse
@@ -253,23 +253,23 @@ Description des champs
      - Requis
      - Description
    * - ``id``
-     - **Oui**
+     - Oui
      - Identifiant du contenu associé à mettre à jour (maximum 1000 caractères)
    * - ``term``
-     - **Oui**
+     - Oui
      - Mot-clé de recherche (maximum 10000 caractères)
    * - ``content``
-     - **Oui**
+     - Oui
      - Contenu HTML à afficher (maximum 10000 caractères)
    * - ``sort_order``
-     - **Non**
+     - Non
      - Ordre d'affichage (entier compris entre 0 et 2147483647)
    * - ``virtual_host``
-     - **Non**
+     - Non
      - Hôte virtuel (maximum 1000 caractères)
    * - ``version_no``
-     - **Oui**
-     - Numéro de version pour le verrouillage optimiste. Specifier la valeur incluse dans la réponse de ``setting/{id}``.
+     - Oui
+     - Numéro de version pour le verrouillage optimiste. Spécifiez la valeur incluse dans la réponse de ``setting/{id}``.
 
 Réponse
 -------
@@ -349,5 +349,5 @@ Informations complémentaires
 ============================
 
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
-- :doc:`api-admin-relatedquery` - API des requetes associées
+- :doc:`api-admin-relatedquery` - API des requêtes associées
 - :doc:`../../admin/relatedcontent-guide` - Guide de gestion des contenus associés

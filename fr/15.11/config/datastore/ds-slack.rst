@@ -36,10 +36,10 @@ Prérequis
 Installation du plugin
 ----------------------
 
-Installez depuis l'interface d'administration via "Système" -> "Plugins" :
+Installez depuis l'interface d'administration via « Système » → « Plugin » :
 
 1. Téléchargez ``fess-ds-slack-X.X.X.jar`` depuis Maven Central
-2. Téléchargez et installez depuis l'interface de gestion des plugins
+2. Téléversez et installez depuis l'interface de gestion des plugins
 3. Redémarrez |Fess|
 
 Ou consultez :doc:`../../admin/plugin-guide` pour plus de détails.
@@ -47,7 +47,7 @@ Ou consultez :doc:`../../admin/plugin-guide` pour plus de détails.
 Configuration
 =============
 
-Configurez depuis l'interface d'administration via "Crawler" -> "Data Store" -> "Nouveau".
+Configurez depuis l'interface d'administration via « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -111,10 +111,10 @@ Liste des paramètres
      - Regex pour les types MIME autorisés (par défaut : ``.*``)
    * - ``include_pattern``
      - Non
-     - Modèle regex pour les URLs à inclure
+     - Modèle regex pour les URL à inclure
    * - ``exclude_pattern``
      - Non
-     - Modèle regex pour les URLs à exclure
+     - Modèle regex pour les URL à exclure
    * - ``proxy_host``
      - Non
      - Hôte du proxy HTTP
@@ -185,7 +185,7 @@ périmètre fin du crawl, ainsi que la synchronisation des permissions :
 
    ``ignore_system_events`` vaut ``true`` par défaut. Même une configuration de crawl existante
    qui ne définit pas ce paramètre cessera, après une mise à niveau de |Fess|, d'indexer les
-   messages d'événements système tels que ``channel_join`` -- le nombre de documents indexés
+   messages d'événements système tels que ``channel_join`` — le nombre de documents indexés
    diminuera sans aucune erreur ni avertissement. Spécifiez explicitement
    ``ignore_system_events=false`` pour continuer à indexer ces messages comme auparavant.
 
@@ -235,16 +235,16 @@ Configuration de l'application Slack
 
 Accédez à https://api.slack.com/apps :
 
-1. Cliquez sur "Create New App"
-2. Sélectionnez "From scratch"
-3. Entrez le nom de l'application (ex: Fess Crawler)
+1. Cliquez sur « Create New App »
+2. Sélectionnez « From scratch »
+3. Entrez le nom de l'application (ex. : Fess Crawler)
 4. Sélectionnez l'espace de travail
-5. Cliquez sur "Create App"
+5. Cliquez sur « Create App »
 
 2. Configuration OAuth & Permissions
 ------------------------------------
 
-Dans le menu "OAuth & Permissions" :
+Dans le menu « OAuth & Permissions » :
 
 **Ajoutez les Bot Token Scopes suivants** :
 
@@ -275,11 +275,11 @@ Pour synchroniser également les permissions des canaux privés (``permission_sy
 3. Installation de l'application
 --------------------------------
 
-Dans le menu "Install App" :
+Dans le menu « Install App » :
 
-1. Cliquez sur "Install to Workspace"
-2. Vérifiez les permissions et cliquez sur "Autoriser"
-3. Copiez le "Bot User OAuth Token" (commence par ``xoxb-``)
+1. Cliquez sur « Install to Workspace »
+2. Vérifiez les permissions et cliquez sur « Autoriser »
+3. Copiez le « Bot User OAuth Token » (commence par ``xoxb-``)
 
 .. note::
    Normalement, utilisez le Bot User OAuth Token qui commence par ``xoxb-``,
@@ -292,8 +292,8 @@ Ajoutez l'application aux canaux à crawler :
 
 1. Ouvrez le canal dans Slack
 2. Cliquez sur le nom du canal
-3. Sélectionnez l'onglet "Intégrations"
-4. Cliquez sur "Ajouter des applications"
+3. Sélectionnez l'onglet « Intégrations »
+4. Cliquez sur « Ajouter des applications »
 5. Ajoutez l'application créée
 
 Synchronisation des permissions (ACL)
@@ -340,7 +340,7 @@ présente (il s'agit d'un comportement « fail-closed » : le risque est une sou
 jamais une exposition accidentelle du contenu à tout le monde) :
 
 - La récupération de la liste des membres du canal a échoué
-- La liste des membres est revenue vide (cela se produit lorsque l'utilisateur bot du token de
+- La liste des membres est revenue vide (cela se produit lorsque l'utilisateur bot du jeton de
   crawl n'est lui-même pas membre de ce canal privé)
 - Le canal a des membres, mais aucune de leurs adresses e-mail n'a pu être résolue (le plus
   souvent parce que le scope ``users:read.email`` est manquant)
@@ -369,7 +369,7 @@ Autres remarques
   ``permission_sync=true``)
 - Laisser ``permission_sync=false`` tout en définissant ``include_private=true`` indexe le
   contenu des canaux privés en utilisant uniquement les permissions configurées dans le champ
-  « Permission » du Data Store ; si ce champ est laissé vide, le contenu devient de fait
+  « Autorisations » du DataStore ; si ce champ est laissé vide, le contenu devient de fait
   public pour tous
 - Activer ``permission_sync`` ultérieurement ne sécurise pas rétroactivement le contenu déjà
   indexé par un crawl antérieur sans restriction. Pour appliquer des rôles à ce contenu,
@@ -519,14 +519,14 @@ Fonctionnement de la gestion des erreurs
 
 Le connecteur Slack classe les erreurs de l'API Slack en trois catégories :
 
-- **Erreurs fatales**\ (``invalid_auth``, ``token_revoked``, ``account_inactive``,
-  ``missing_scope``, ``not_authed``, ``token_expired``) : le token lui-même est inutilisable,
+- **Erreurs fatales** (``invalid_auth``, ``token_revoked``, ``account_inactive``,
+  ``missing_scope``, ``not_authed``, ``token_expired``) : le jeton lui-même est inutilisable,
   ce qui fait échouer l'ensemble du job de crawl
-- **Erreurs transitoires**\ (``ratelimited``, ``internal_error``, ``fatal_error``,
+- **Erreurs transitoires** (``ratelimited``, ``internal_error``, ``fatal_error``,
   ``service_unavailable``, ``request_timeout``) : si les nouvelles tentatives ne résolvent pas
   l'erreur, l'ensemble du job de crawl échoue (voir « Limitation de débit API » ci-dessous pour
   le comportement de nouvelle tentative)
-- **Erreurs propres à un canal**\ (``channel_not_found``, ``not_in_channel``, etc.) : seul ce
+- **Erreurs propres à un canal** (``channel_not_found``, ``not_in_channel``, etc.) : seul ce
   canal est ignoré avec un avertissement, et le crawl se poursuit avec le canal suivant
 
 Dans les versions précédentes, une erreur fatale pouvait tout de même être rapportée comme un
@@ -541,8 +541,8 @@ Erreur d'authentification
 
 **Points à vérifier** :
 
-1. Vérifier si le token a été correctement copié
-2. Vérifier le format du token :
+1. Vérifier si le jeton a été correctement copié
+2. Vérifier le format du jeton :
 
    - Bot User OAuth Token : commence par ``xoxb-``
    - User OAuth Token : commence par ``xoxp-``
@@ -596,7 +596,7 @@ Erreur de permission insuffisante
 
 1. Ajouter les scopes nécessaires dans les paramètres de l'application Slack :
 
-   **Base**\ (toujours requis) :
+   **Base** (toujours requis) :
 
    - ``channels:history``
    - ``channels:read``
@@ -612,7 +612,7 @@ Erreur de permission insuffisante
 
    - ``files:read``
 
-   **Synchronisation des permissions**\ (``permission_sync=true``) :
+   **Synchronisation des permissions** (``permission_sync=true``) :
 
    - ``users:read.email``
 
@@ -642,7 +642,7 @@ Limitation de débit API
 1. Si les valeurs par défaut de ``max_retry_count`` et ``retry_interval`` ne résolvent pas le
    problème, augmentez-les
 2. Définissez ``read_interval`` pour ralentir le crawl
-3. Réduisez le nombre de canaux, ou répartissez en plusieurs Data Store avec des
+3. Réduisez le nombre de canaux, ou répartissez en plusieurs DataStore avec des
    planifications différentes
 
 Une erreur ``ratelimited`` de l'API Slack est automatiquement réessayée : en utilisant la
@@ -654,12 +654,12 @@ tentatives, l'ensemble du job de crawl échoue.
 Niveaux (tiers) de l'API Slack (limites de fréquence d'appel) :
 
 - Niveau 1 : 1+ requêtes/minute
-- Niveau 2 : 20+ requêtes/minute -- ``conversations.list``, ``users.list`` (récupérées
+- Niveau 2 : 20+ requêtes/minute — ``conversations.list``, ``users.list`` (récupérées
   intégralement et inconditionnellement au début de chaque crawl, ce qui rend ce niveau le
   plus susceptible d'être épuisé)
-- Niveau 3 : 50+ requêtes/minute -- ``conversations.history``, ``conversations.replies``,
+- Niveau 3 : 50+ requêtes/minute — ``conversations.history``, ``conversations.replies``,
   ``files.list``
-- Niveau 4 : 100+ requêtes/minute -- ``conversations.members`` (uniquement lorsque
+- Niveau 4 : 100+ requêtes/minute — ``conversations.members`` (uniquement lorsque
   ``permission_sync=true``), ``files.info`` (non appelé actuellement par le crawl de ce
   connecteur)
 
@@ -674,12 +674,12 @@ Niveaux (tiers) de l'API Slack (limites de fréquence d'appel) :
 Cas de nombreux messages
 ------------------------
 
-**Symptôme** : Le crawl prend du temps ou expire
+**Symptôme** : Le crawl prend du temps ou dépasse le délai d'attente
 
 **Solution** :
 
-1. Diviser les canaux et configurer plusieurs Data Store
-2. Répartir le calendrier de crawl
+1. Diviser les canaux et configurer plusieurs DataStore
+2. Répartir la planification des crawls
 
 Exemples d'utilisation avancée des scripts
 ==========================================
@@ -709,9 +709,9 @@ Formatage du nom du canal :
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs Data Store
+- :doc:`ds-overview` - Aperçu des connecteurs DataStore
 - :doc:`ds-atlassian` - Connecteur Atlassian
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration Data Store
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
 - :doc:`../security-role` - Guide de configuration de la recherche basée sur les rôles
 - `Slack API Documentation <https://api.slack.com/>`_
 - `Slack Bot Token Scopes <https://api.slack.com/scopes>`_

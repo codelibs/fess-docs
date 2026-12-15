@@ -37,7 +37,7 @@ Installation du plugin
 
 Méthode 1 : Installer depuis l'interface d'administration
 
-1. Ouvrir « Système » → « Plugins »
+1. Ouvrir « Système » → « Plugin »
 2. Téléverser le fichier JAR
 3. Redémarrer |Fess|
 
@@ -79,7 +79,7 @@ Une fois le pilote JDBC déposé, redémarrez |Fess| pour le charger.
 Méthode de configuration
 ========================
 
-Configurez depuis l'interface d'administration : « Crawler » → « DataStore » → « Nouveau ».
+Configurez depuis l'interface d'administration : « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -92,9 +92,9 @@ Configuration de base
      - Exemple de configuration
    * - Nom
      - Products Database
-   * - Nom du handler
+   * - Nom du gestionnaire
      - DatabaseDataStore
-   * - Actif
+   * - Activé
      - Oui
 
 Configuration des paramètres
@@ -147,7 +147,7 @@ Liste des paramètres
      - Mot de passe de la base de données
    * - ``fetch_size``
      - Non
-     - Taille de fetch JDBC. ``MIN_VALUE`` demande à MySQL de lire le jeu de résultats ligne par ligne ; les autres pilotes rejettent une valeur négative, et le crawl se poursuit avec la valeur par défaut du pilote après un avertissement. Une valeur négative ou non numérique est signalée puis ignorée
+     - Taille de récupération (fetch size) JDBC. ``MIN_VALUE`` demande à MySQL de lire le jeu de résultats ligne par ligne ; les autres pilotes rejettent une valeur négative, et le crawl se poursuit avec la valeur par défaut du pilote après un avertissement. Une valeur négative ou non numérique est signalée puis ignorée
    * - ``query_timeout``
      - Non
      - Délai d'expiration de la requête, en secondes. ``0`` signifie aucune limite (valeur par défaut de JDBC). Si le paramètre est absent, aucun délai n'est défini
@@ -486,8 +486,7 @@ Un paramètre obligatoire n'est pas défini. Vérifiez le champ des paramètres.
 Seules certaines lignes échouent
 --------------------------------
 
-Une ligne en échec n'interrompt pas le crawl : elle est enregistrée sous « Système » →
-« URL en échec ». L'URL du document est utilisée lorsque les scripts en ont produit une, et
+Une ligne en échec n'interrompt pas le crawl : elle est enregistrée sous « Informations système » → « URL d'échec ». L'URL du document est utilisée lorsque les scripts en ont produit une, et
 ``datastore://<id de la configuration DataStore>/<numéro de ligne>`` dans le cas contraire.
 
 Les documents n'apparaissent pas dans les résultats de recherche

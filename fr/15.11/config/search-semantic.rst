@@ -491,7 +491,7 @@ un crawl, planifiez-la après l'heure de fin prévue de la tâche de crawl.
 
    Dans un déploiement multi-nœuds, nous recommandons d'épingler cette tâche pour qu'elle
    s'exécute sur exactement un nœud. L'exécuter sur chaque nœud simultanément ne compromet pas
-   l'exactitude, mais chaque nœud traite et embed les mêmes documents de manière redondante, ce
+   l'exactitude, mais chaque nœud traite et vectorise les mêmes documents de manière redondante, ce
    qui multiplie la charge et le coût chez votre fournisseur d'embedding par le nombre de nœuds.
 
    L'épinglage nécessite **les deux** réglages suivants — l'un sans l'autre n'épingle pas la
@@ -803,7 +803,7 @@ suivantes sont donc requises.
 4. Une fois seulement que vous avez confirmé que le remplacement des alias ci-dessus est terminé,
    activez et exécutez la tâche Content Chunk Vector Indexer sous **Système > Planificateur**
    (inutile de relancer un crawl : la tâche lit ``content`` depuis le ``_source`` de l'index
-   existant pour le découper en chunks et l'embedder).
+   existant pour le découper en chunks et en générer les embeddings).
 
 .. note::
 
@@ -818,7 +818,7 @@ Si vous utilisiez le plugin fess-webapp-semantic-search
 
 Le plugin ``fess-webapp-semantic-search``, qui fournissait la recherche sémantique dans |Fess|
 15.7 et versions antérieures, a été intégré au cœur en 15.8 et est désormais **inutile
-(obsolète)**. En plus des étapes décrites dans *Utilisateurs existants souhaitant activer la
+(déprécié)**. En plus des étapes décrites dans *Utilisateurs existants souhaitant activer la
 recherche vectorielle* ci-dessus, vous devez également effectuer ce qui suit.
 
 1. **Supprimer le plugin** : supprimez ``fess-webapp-semantic-search-*.jar`` de

@@ -161,7 +161,7 @@ Spécifie le nom de l'agent utilisateur utilisé par le robot d'exploration.
 Supprimer les anciens documents
 ::::::::::::::::::::::::::::::::
 
-Spécifie la durée de validité des documents, en jours. Un document enregistré ou mis à jour par un crawl expire ce nombre de jours après le début du crawl, et un document retrouvé lors du crawl suivant voit sa validité prolongée. Le travail Doc Purger du planificateur de tâches (exécuté chaque minute par défaut) supprime de l'index les documents expirés.
+Spécifie la durée de validité des documents, en jours. Un document enregistré ou mis à jour par un crawl expire ce nombre de jours après le début du crawl, et un document retrouvé lors du crawl suivant voit sa validité prolongée. La tâche Doc Purger du planificateur de tâches (exécutée chaque minute par défaut) supprime de l'index les documents expirés.
 
 La valeur par défaut est ``3`` et les valeurs autorisées vont de ``-1`` à ``1000``. Avec ``-1``, aucune expiration n'est définie pour les documents enregistrés ou mis à jour par les crawls suivants (une expiration déjà définie n'est pas prolongée).
 
@@ -173,7 +173,7 @@ Les URL en échec qui dépassent le seuil sont exclues des cibles de crawl, mais
 Seuil de nombre d'échecs
 ::::::::::::::::::::::::
 
-Si le document cible de crawl est enregistré dans les URL en échec plus que le nombre de fois spécifié ici, il sera exclu du prochain crawl.
+Si le document cible de crawl est enregistré dans les URL en échec au moins le nombre de fois spécifié ici, il sera exclu du prochain crawl.
 
 Journalisation
 --------------
@@ -600,15 +600,15 @@ E-mail de notification
 Spécifie l'adresse e-mail pour la notification à la fin du crawl.
 Plusieurs adresses peuvent être spécifiées séparées par des virgules. Un serveur de messagerie est requis pour l'utilisation.
 
-Le ``Status`` de l'e-mail de notification indique si le traitement du crawl ou l'enregistrement dans l'index a échoué à cause d'une exception. L'impossibilité d'obtenir une URL donnée n'est pas reflétée dans ``Status`` (même si l'obtention de toutes les URL échoue, il vaut ``ok``) ; elle est enregistrée dans les URL en échec. Vérifiez les échecs d'obtention dans [Informations système > URL en échec] de l'interface d'administration.
+Le ``Status`` de l'e-mail de notification indique si le traitement du crawl ou l'enregistrement dans l'index a échoué à cause d'une exception. L'impossibilité d'obtenir une URL donnée n'est pas reflétée dans ``Status`` (même si l'obtention de toutes les URL échoue, il vaut ``ok``) ; elle est enregistrée dans les URL en échec. Vérifiez les échecs d'obtention dans [Informations système > URL d'échec] de l'interface d'administration.
 
 Slack Webhook URLs
-:::::::::::::::::
+::::::::::::::::::
 
 Spécifie l'URL du webhook pour les notifications Slack.
 
 Google Chat Webhook URLs
-:::::::::::::::::::::::
+::::::::::::::::::::::::
 
 Spécifie l'URL du webhook pour les notifications Google Chat.
 

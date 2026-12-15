@@ -92,7 +92,7 @@ Permission
 Spécifie la permission pour cette configuration.
 Pour la méthode de spécification de permission, par exemple, pour afficher les résultats de recherche aux utilisateurs appartenant au groupe developer, spécifiez {group}developer.
 La spécification par utilisateur est {user}nom_utilisateur, par rôle {role}nom_rôle, par groupe {group}nom_groupe.
-Faites précéder une entrée de ``(deny)``, par exemple ``(deny){role}nom_rôle``, pour refuser l'accès. Depuis la version 15.10, les entrées suivantes sont rejetées avec une erreur lors de l'enregistrement : un espace (y compris une espace pleine chasse ou une espace insécable) juste après ``(allow)`` / ``(deny)``, ou en début de ligne avant ``{user}``, ``{group}`` ou ``{role}`` ; ``(deny)``, ``{role}`` et similaires saisis en caractères pleine chasse ; et un caractère invisible (par exemple une espace de largeur nulle ou une marque d'ordre des octets) au début d'une entrée ou juste après ``(allow)`` / ``(deny)``. Si une valeur enregistrée par une version antérieure a l'une de ces formes, saisissez-la de nouveau. Voir :doc:`../config/security-role` pour plus de détails.
+Faites précéder une entrée de ``(deny)``, par exemple ``(deny){role}nom_rôle``, pour refuser l'accès. Depuis la version 15.10, les entrées suivantes sont rejetées avec une erreur lors de l'enregistrement : une espace (y compris une espace pleine chasse ou une espace insécable) juste après ``(allow)`` / ``(deny)``, ou en début de ligne avant ``{user}``, ``{group}`` ou ``{role}`` ; ``(deny)``, ``{role}`` et similaires saisis en caractères pleine chasse ; et un caractère invisible (par exemple une espace de largeur nulle ou une marque d'ordre des octets) au début d'une entrée ou juste après ``(allow)`` / ``(deny)``. Si une valeur enregistrée par une version antérieure a l'une de ces formes, saisissez-la de nouveau. Voir :doc:`../config/security-role` pour plus de détails.
 
 Hôtes virtuels
 ::::::::::::::
@@ -118,7 +118,7 @@ Appuyer sur le bouton Supprimer supprimera la configuration.
 
 .. note::
 
-   La suppression d'une configuration ne supprime pas les documents qu'elle a déjà enregistrés dans l'index. Ils restent consultables jusqu'à leur expiration. Un document expire après le nombre de jours indiqué par « Supprimer les anciens documents » dans :doc:`general-guide` (``day.for.cleanup``, ``3`` par défaut), compté à partir du début du dernier crawl qui l'a enregistré ou mis à jour ; le travail Doc Purger le supprime alors de l'index. Avec ``-1``, les documents enregistrés sans expiration ne sont jamais supprimés de cette façon.
+   La suppression d'une configuration ne supprime pas les documents qu'elle a déjà enregistrés dans l'index. Ils restent consultables jusqu'à leur expiration. Un document expire après le nombre de jours indiqué par « Supprimer les anciens documents » dans :doc:`general-guide` (``day.for.cleanup``, ``3`` par défaut), compté à partir du début du dernier crawl qui l'a enregistré ou mis à jour ; la tâche Doc Purger le supprime alors de l'index. Avec ``-1``, les documents enregistrés sans expiration ne sont jamais supprimés de cette façon.
 
    Pour supprimer les documents immédiatement, supprimez-les vous-même de l'index. Dans l'écran Recherche (:doc:`searchlist-guide`), recherchez les documents de la configuration (par exemple avec ``url:`` ou ``host:``), vérifiez les résultats, puis cliquez sur le bouton « Tout supprimer par cette requête ». Vous pouvez faire de même avec ``DELETE /api/admin/searchlist/query`` (voir :doc:`../api/admin/api-admin-searchlist`).
 
@@ -254,15 +254,15 @@ L'encodage du fichier est Shift_JIS.
 
 ::
 
-    1,タイトル 1,テスト1です。
-    2,タイトル 2,テスト2です。
-    3,タイトル 3,テスト3です。
-    4,タイトル 4,テスト4です。
-    5,タイトル 5,テスト5です。
-    6,タイトル 6,テスト6です。
-    7,タイトル 7,テスト7です。
-    8,タイトル 8,テスト8です。
-    9,タイトル 9,テスト9です。
+    1,Titre 1,Ceci est le test 1.
+    2,Titre 2,Ceci est le test 2.
+    3,Titre 3,Ceci est le test 3.
+    4,Titre 4,Ceci est le test 4.
+    5,Titre 5,Ceci est le test 5.
+    6,Titre 6,Ceci est le test 6.
+    7,Titre 7,Ceci est le test 7.
+    8,Titre 8,Ceci est le test 8.
+    9,Titre 9,Ceci est le test 9.
 
 
 Paramètres

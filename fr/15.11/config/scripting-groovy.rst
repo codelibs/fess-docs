@@ -3,7 +3,7 @@ Guide de script Groovy
 ==================================
 
 Aperçu
-====
+======
 
 Groovy est l'un des langages de script disponibles dans |Fess|.
 Il fonctionne sur la machine virtuelle Java (JVM) et, tout en étant hautement compatible avec Java,
@@ -26,31 +26,31 @@ permet d'écrire des scripts avec une syntaxe plus concise.
    JavaScript.
 
 Syntaxe de base
-========
+===============
 
 Déclaration de variables
---------
+------------------------
 
 ::
 
-    // Inference de type (def)
+    // Inférence de type (def)
     def name = "Fess"
     def count = 100
 
-    // Specification de type explicite
+    // Spécification de type explicite
     String title = "Document Title"
     int pageNum = 1
 
 Manipulation de chaînes
-----------
+-----------------------
 
 ::
 
-    // Interpolation de chaines (GString)
+    // Interpolation de chaînes (GString)
     def id = 123
     def url = "https://example.com/doc/${id}"
 
-    // Chaines multi-lignes
+    // Chaînes multilignes
     def content = """
     This is a
     multi-line string
@@ -58,7 +58,7 @@ Manipulation de chaînes
 
     // Remplacement
     title.replace("old", "new")
-    title.replaceAll(/\s+/, " ")  // Expression reguliere
+    title.replaceAll(/\s+/, " ")  // Expression régulière
 
     // Division et jointure
     def tags = "tag1,tag2,tag3".split(",")
@@ -69,7 +69,7 @@ Manipulation de chaînes
     title.toLowerCase()
 
 Opérations sur les collections
-----------------
+------------------------------
 
 ::
 
@@ -85,7 +85,7 @@ Opérations sur les collections
     println map["version"]
 
 Conditions
---------
+----------
 
 ::
 
@@ -96,13 +96,13 @@ Conditions
         return "Inactif"
     }
 
-    // Operateur ternaire
-    def result = data.count > 0 ? "Present" : "Absent"
+    // Opérateur ternaire
+    def result = data.count > 0 ? "Présent" : "Absent"
 
-    // Operateur Elvis (operateur de coalescence null)
+    // Opérateur Elvis (opérateur de coalescence null)
     def value = data.title ?: "Sans titre"
 
-    // Operateur de navigation securisee
+    // Opérateur de navigation sécurisée
     def length = data.content?.length() ?: 0
 
 Boucles
@@ -145,11 +145,11 @@ Mapping de base
     last_modified=data.updated_at
 
 Génération d'URL
----------
+----------------
 
 ::
 
-    // Generation d'URL basee sur l'ID
+    // Génération d'URL basée sur l'ID
     url="https://example.com/article/" + data.id
 
     // Combinaison de plusieurs champs
@@ -159,21 +159,21 @@ Génération d'URL
     url=data.external_url ?: "https://example.com/default/" + data.id
 
 Traitement du contenu
-----------------
+---------------------
 
 ::
 
     // Suppression des balises HTML
     content=data.html_content.replaceAll(/<[^>]+>/, "")
 
-    // Concatenation de plusieurs champs
+    // Concaténation de plusieurs champs
     content=data.title + "\n" + data.description + "\n" + data.body
 
     // Limitation de longueur
     content=data.content.length() > 10000 ? data.content.substring(0, 10000) : data.content
 
 Traitement des dates
-----------
+--------------------
 
 ::
 
@@ -204,7 +204,7 @@ Les objets disponibles dans les scripts varient en fonction du contexte d'exécu
    * - Data Store
      - (spécifique au connecteur)
      - Variables d'enregistrement de données fournies par chaque data store. Le nom de la variable dépend du connecteur
-   * - Mappage de chemins
+   * - Mappage de chemin
      - ``url`` , ``matcher``
      - La chaîne URL à convertir et le résultat de la correspondance par expression régulière ( ``Matcher`` ). Disponible dans les paramètres de remplacement avec le préfixe ``groovy:``
    * - Boost de document
@@ -224,14 +224,14 @@ Passer ``executor`` à la méthode ``execute()`` du job active le contrôle d'ar
    Les exemples ci-dessous « Utilisation des classes Java », « Accès aux composants Fess », « Gestion des erreurs » et « Débogage et journalisation » supposent également ce contexte de script complet.
 
 Exécution d'un job de crawl
---------------------
+---------------------------
 
 ::
 
     return container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor);
 
 Crawl conditionnel
-----------------
+------------------
 
 ::
 
@@ -247,27 +247,27 @@ Crawl conditionnel
     return "Skipped during business hours"
 
 Exécution séquentielle de plusieurs jobs
-------------------------
+----------------------------------------
 
 ::
 
     def results = []
 
-    // Mise a jour des suggestions
+    // Mise à jour des suggestions
     results << container.getComponent("suggestJob").logLevel("info").sessionId("SUGGEST").execute(executor)
 
-    // Execution du crawl
+    // Exécution du crawl
     results << container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor)
 
     return results.join("\n")
 
 Utilisation des classes Java
-================
+============================
 
 Dans les scripts Groovy, vous pouvez utiliser les bibliothèques standard Java et les classes Fess.
 
 Date et heure
-----------
+-------------
 
 ::
 
@@ -278,7 +278,7 @@ Date et heure
     def formatted = now.format(DateTimeFormatter.ISO_LOCAL_DATE_TIME)
 
 Opérations sur les fichiers
-------------
+---------------------------
 
 ::
 
@@ -288,7 +288,7 @@ Opérations sur les fichiers
     def content = new String(Files.readAllBytes(Paths.get("/path/to/file.txt")))
 
 Communication HTTP
---------
+------------------
 
 ::
 
@@ -315,7 +315,7 @@ System Helper
     def currentTime = systemHelper.getCurrentTimeAsLong()
 
 Récupération des valeurs de configuration
-------------
+-----------------------------------------
 
 ::
 
@@ -323,15 +323,15 @@ Récupération des valeurs de configuration
     def indexName = fessConfig.getIndexDocumentUpdateIndex()
 
 Exécution de recherche
-----------
+----------------------
 
 ::
 
     def searchHelper = container.getComponent("searchHelper")
-    // Configurer les parametres de recherche et executer
+    // Configurer les paramètres de recherche et exécuter
 
 Gestion des erreurs
-==================
+===================
 
 Les instructions ``import`` doivent être placées en haut du script (elles ne peuvent pas être placées dans des blocs tels que ``try-catch`` ).
 Vous pouvez intercepter les exceptions avec ``try-catch`` pour contrôler les erreurs de job.
@@ -350,10 +350,10 @@ Vous pouvez intercepter les exceptions avec ``try-catch`` pour contrôler les er
     }
 
 Débogage et journalisation
-==================
+==========================
 
 Sortie de logs
---------
+--------------
 
 ::
 
@@ -367,11 +367,11 @@ Sortie de logs
     logger.error("Error: {}", e.message, e)
 
 Sortie de débogage
-----------------
+------------------
 
 ::
 
-    // Sortie console (developpement uniquement)
+    // Sortie console (développement uniquement)
     println "data.id = ${data.id}"
     println "data.title = ${data.title}"
 
@@ -385,7 +385,7 @@ Bonnes pratiques
 5. **Performance** : Minimiser les accès aux ressources externes
 
 Informations de référence
-========
+=========================
 
 - `Documentation officielle Groovy <https://groovy-lang.org/documentation.html>`__
 - :doc:`scripting-overview` - Aperçu du scripting

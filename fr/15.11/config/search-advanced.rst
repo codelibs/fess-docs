@@ -58,7 +58,7 @@ Affichage du nombre de correspondances
 Spécifie la limite supérieure du nombre de correspondances comptabilisé avec précision.
 Par défaut, lorsque plus de 10 000 résultats sont trouvés, l'affichage est le suivant :
 
-``Résultats de recherche pour xxxxx environ 10 000 ou plus 1 - 10 sur (4.94 secondes)``
+``Résultats 1 - 10 sur plus de 10 000 pour xxxxx (4.94 secondes)``
 
 Si l'affichage du nombre exact de correspondances supérieur à 10 000 est nécessaire, spécifiez une valeur plus grande.
 ::
@@ -281,7 +281,7 @@ La signification de chaque paramètre est la suivante :
 Utiliser un champ personnalisé pour les facettes, le tri et la recherche par plage
 ----------------------------------------------------------------------------------
 
-Un champ ajouté par un script de banque de données ou par une configuration d'exploration, comme
+Un champ ajouté par un script de magasin de données ou par une configuration d'exploration, comme
 ``category`` ou ``price``, n'a pas de définition dans le mapping de l'index. OpenSearch en crée
 une à partir de la première valeur qu'il indexe pour ce champ :
 
@@ -316,7 +316,7 @@ Chaque usage nécessite le bon champ :
 
 Une valeur lue depuis un CSV, du JSON ou une base de données est une chaîne, sauf si le script la
 convertit : convertissez donc les valeurs que vous souhaitez trier ou rechercher par plage. Avec le
-moteur JavaScript, utilisé par défaut par les configurations de banque de données créées en 15.9
+moteur JavaScript, utilisé par défaut par les configurations de magasin de données créées en 15.9
 (``script_type=javascript``) :
 
 ::
@@ -378,8 +378,8 @@ Les champs peuvent alors être utilisés via l'API de recherche :
    Le type d'un champ est fixé lors de l'indexation du premier document qui le contient, et l'API
    de mapping ne peut plus le modifier ensuite. Pour changer le type d'un champ déjà indexé, comme
    chaîne ou comme ``float``, ajoutez la définition à ``doc.json`` comme à l'étape 2 ci-dessus,
-   puis lancez une réindexation depuis la page :doc:`../admin/maintenance-guide` avec « Mise à jour
-   de l'alias » activée. Les documents sont copiés dans un nouvel index créé à partir de
+   puis lancez une réindexation depuis la page :doc:`../admin/maintenance-guide` avec « Remplacer
+   les alias » activé. Les documents sont copiés dans un nouvel index créé à partir de
    ``doc.json``.
 
 .. note::

@@ -34,7 +34,7 @@ Pour afficher le nombre exact de correspondances au-delà de 10 000 éléments, 
     query.track.total.hits=100000
 
 Dans l'exemple ci-dessus, le nombre exact de correspondances peut être obtenu jusqu'à 100 000 éléments.
-Le seuil à partir duquel l'affichage indique « environ N ou plus » évolue également en fonction de cette valeur de configuration.
+Le seuil à partir duquel l'affichage indique « plus de N » évolue également en fonction de cette valeur de configuration.
 Cependant, une valeur élevée peut affecter les performances.
 
 .. warning::

@@ -25,7 +25,7 @@ Types
    * - ``aws``
      - Identique à ``vanilla``, prévu pour Amazon OpenSearch Service. Voir :ref:`search-engine-type-aws`.
    * - ``cloud``
-     - Un alias obsolète de ``vanilla``. |Fess| consigne un avertissement au démarrage. Remplacez-le par ``vanilla``.
+     - Un alias déprécié de ``vanilla``. |Fess| consigne un avertissement au démarrage. Remplacez-le par ``vanilla``.
    * - Toute autre valeur
      - Traitée comme ``default``, sauf que les fichiers de définition situés sous ``fess_indices/_<type>/`` ont priorité sur les fichiers du même nom situés sous ``fess_indices/``.
 

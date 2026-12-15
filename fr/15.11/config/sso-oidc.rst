@@ -23,16 +23,16 @@ Fonctionnement de l'authentification OpenID Connect
 
 Dans l'authentification OpenID Connect, |Fess| fonctionne comme une Relying Party (RP) et collabore avec un OpenID Provider (OP) externe pour l'authentification.
 
-1. L'utilisateur accède au endpoint SSO de |Fess| (``/sso/``)
-2. |Fess| redirige vers le endpoint d'autorisation de l'OP
+1. L'utilisateur accède au point de terminaison SSO de |Fess| (``/sso/``)
+2. |Fess| redirige vers le point de terminaison d'autorisation de l'OP
 3. L'utilisateur s'authentifie auprès de l'OP
 4. L'OP redirige le code d'autorisation vers |Fess|
-5. |Fess| utilise le code d'autorisation pour obtenir un ID Token depuis le endpoint de token
+5. |Fess| utilise le code d'autorisation pour obtenir un ID Token depuis le point de terminaison de token
 6. |Fess| vérifie les claims de l'ID Token (JWT), en extrait les informations utilisateur et connecte l'utilisateur
 
 .. note::
-   |Fess| utilise le flux de code d'autorisation (Authorization Code Flow). L'ID Token est obtenu directement depuis le endpoint de token via un canal arrière (communication serveur à serveur) entre |Fess| et l'OP, sans passer par le navigateur.
-   |Fess| décode l'ID Token pour extraire les claims (``email``, ``groups``, etc.) et constituer les informations utilisateur, mais ne procède pas à la vérification cryptographique de la signature JWT. OpenID Connect Core l'autorise, car le token est reçu directement depuis le endpoint de token via TLS ; l'URL du endpoint de token (``oic.token.server.url``) doit donc être en HTTPS. ``http`` n'est accepté que pour ``localhost``, ``127.x.x.x`` et ``::1``.
+   |Fess| utilise le flux de code d'autorisation (Authorization Code Flow). L'ID Token est obtenu directement depuis le point de terminaison de token via un canal arrière (communication serveur à serveur) entre |Fess| et l'OP, sans passer par le navigateur.
+   |Fess| décode l'ID Token pour extraire les claims (``email``, ``groups``, etc.) et constituer les informations utilisateur, mais ne procède pas à la vérification cryptographique de la signature JWT. OpenID Connect Core l'autorise, car le token est reçu directement depuis le point de terminaison de token via TLS ; l'URL du point de terminaison de token (``oic.token.server.url``) doit donc être en HTTPS. ``http`` n'est accepté que pour ``localhost``, ``127.x.x.x`` et ``::1``.
    |Fess| vérifie en revanche les claims : ``aud`` doit contenir ``oic.client.id`` (et ``azp``, lorsqu'il est présent, doit lui être égal), ``exp`` doit être présent et ne pas être dépassé (un décalage d'horloge pouvant atteindre 300 secondes est toléré), et ``iss`` doit être égal à ``oic.issuer`` lorsque cette clé est définie. Sans ``oic.issuer``, ``iss`` n'est pas vérifié et un avertissement est journalisé lors de la première connexion après chaque démarrage. Un ``nonce`` est envoyé avec chaque requête d'autorisation, et le claim ``nonce`` de l'ID Token doit lui être égal ; un jeton sans ce claim, ou avec une autre valeur, est refusé. Un OP qui ne renvoie pas le ``nonce`` ne peut pas être utilisé, et aucun paramètre ne permet de désactiver cette vérification. PKCE (S256) est utilisé par défaut : chaque requête d'autorisation comporte un ``code_challenge``, et la requête de jeton envoie le ``code_verifier``. Définissez ``oic.pkce=false`` dans ``system.properties`` uniquement pour un OP qui rejette PKCE (l'interface d'administration n'a pas de champ pour cela ; la clé est lue à chaque connexion, aucun redémarrage n'est donc nécessaire). ``iat`` et ``nbf`` ne sont pas vérifiés.
 
 Pour l'intégration avec la recherche basée sur les rôles, voir :doc:`security-role`.
@@ -101,10 +101,10 @@ Configurez les informations obtenues de votre OP.
      - Description
      - Par défaut
    * - ``oic.auth.server.url``
-     - URL du endpoint d'autorisation
+     - URL du point de terminaison d'autorisation
      - ``https://accounts.google.com/o/oauth2/auth``
    * - ``oic.token.server.url``
-     - URL du endpoint de token
+     - URL du point de terminaison de token
      - ``https://accounts.google.com/o/oauth2/token``
    * - ``oic.issuer``
      - Identifiant de l'émetteur (optionnel). Lorsqu'il est défini, le claim ``iss`` de l'ID Token doit lui être strictement égal (une barre oblique finale compte)
@@ -114,11 +114,11 @@ Configurez les informations obtenues de votre OP.
      - (vide : pas de back-channel logout)
 
 .. note::
-   Ces URLs et l'émetteur peuvent être obtenus depuis le endpoint Discovery de l'OP (``/.well-known/openid-configuration``) ; l'émetteur correspond à sa valeur ``issuer``.
+   Ces URLs et l'émetteur peuvent être obtenus depuis le point de terminaison Discovery de l'OP (``/.well-known/openid-configuration``) ; l'émetteur correspond à sa valeur ``issuer``.
 
-   L'URL du endpoint de token (``oic.token.server.url``) doit être en HTTPS. ``http`` n'est accepté que si l'hôte est ``localhost`` (sans distinction de casse), une adresse IPv4 de la forme ``127.x.x.x`` ou ``::1``. L'hôte est comparé tel qu'il est écrit et n'est jamais résolu ; un nom de service Docker Compose (par exemple ``http://keycloak:8080/...``) ou un nom d'hôte interne est donc refusé en ``http``, même s'il désigne la même machine.
+   L'URL du point de terminaison de token (``oic.token.server.url``) doit être en HTTPS. ``http`` n'est accepté que si l'hôte est ``localhost`` (sans distinction de casse), une adresse IPv4 de la forme ``127.x.x.x`` ou ``::1``. L'hôte est comparé tel qu'il est écrit et n'est jamais résolu ; un nom de service Docker Compose (par exemple ``http://keycloak:8080/...``) ou un nom d'hôte interne est donc refusé en ``http``, même s'il désigne la même machine.
 
-   Seul le endpoint de token est contrôlé, pas le endpoint d'autorisation (``oic.auth.server.url``). Le contrôle a lieu à la connexion, pas au démarrage. Définir ``oic.issuer`` n'assouplit pas cette règle ; cela active seulement la vérification du claim ``iss``.
+   Seul le point de terminaison de token est contrôlé, pas le point de terminaison d'autorisation (``oic.auth.server.url``). Le contrôle a lieu à la connexion, pas au démarrage. Définir ``oic.issuer`` n'assouplit pas cette règle ; cela active seulement la vérification du claim ``iss``.
 
 Configuration du client
 -----------------------
@@ -235,17 +235,17 @@ Lors de l'enregistrement de |Fess| comme client (RP) côté OP, configurez les i
 Informations à obtenir de l'OP
 -------------------------------
 
-Obtenez les informations suivantes depuis l'écran de configuration ou le endpoint Discovery de l'OP pour la configuration de |Fess| :
+Obtenez les informations suivantes depuis l'écran de configuration ou le point de terminaison Discovery de l'OP pour la configuration de |Fess| :
 
-- **Endpoint d'autorisation (Authorization Endpoint)** : URL pour initier l'authentification utilisateur
-- **Endpoint de token (Token Endpoint)** : URL pour obtenir les tokens
+- **Point de terminaison d'autorisation (Authorization Endpoint)** : URL pour initier l'authentification utilisateur
+- **Point de terminaison de token (Token Endpoint)** : URL pour obtenir les tokens
 - **Issuer** (optionnel) : valeur ``issuer`` du document Discovery, utilisée pour ``oic.issuer``
 - **ID client** : Identifiant client émis par l'OP
 - **Secret client** : Clé secrète utilisée pour l'authentification du client
 
 .. note::
-   La plupart des OP vous permettent de vérifier les URLs des endpoints d'autorisation et de token depuis le
-   endpoint Discovery (``https://<OP>/.well-known/openid-configuration``).
+   La plupart des OP vous permettent de vérifier les URLs des points de terminaison d'autorisation et de token depuis le
+   point de terminaison Discovery (``https://<OP>/.well-known/openid-configuration``).
 
 Déconnexion par canal arrière (back-channel logout)
 ===================================================
@@ -264,8 +264,8 @@ Définissez le ``jwks_uri`` de l'OP dans ``app/WEB-INF/conf/system.properties``.
 
 - L'interface d'administration n'a pas de champ pour ``oic.jwks.uri``.
 - ``oic.issuer`` et ``oic.client.id`` doivent aussi être définis, car le jeton de déconnexion est vérifié par rapport à eux. Si l'un d'eux est vide, toutes les requêtes de déconnexion sont refusées.
-- ``oic.jwks.uri`` doit être en HTTPS. Comme pour le endpoint de token, ``http`` n'est accepté que lorsque l'hôte est ``localhost``, ``127.x.x.x`` ou ``::1``. Le contrôle a lieu lorsque les clés sont récupérées pour une requête de déconnexion, et une URL qui ne le respecte pas fait refuser la requête.
-- ``jwks_uri`` et ``issuer`` peuvent être obtenus depuis le endpoint Discovery de l'OP (``/.well-known/openid-configuration``), où ``backchannel_logout_supported`` indique si l'OP prend en charge cette fonction.
+- ``oic.jwks.uri`` doit être en HTTPS. Comme pour le point de terminaison de token, ``http`` n'est accepté que lorsque l'hôte est ``localhost``, ``127.x.x.x`` ou ``::1``. Le contrôle a lieu lorsque les clés sont récupérées pour une requête de déconnexion, et une URL qui ne le respecte pas fait refuser la requête.
+- ``jwks_uri`` et ``issuer`` peuvent être obtenus depuis le point de terminaison Discovery de l'OP (``/.well-known/openid-configuration``), où ``backchannel_logout_supported`` indique si l'OP prend en charge cette fonction.
 
 Enregistrement auprès de l'OP
 -----------------------------
@@ -353,12 +353,12 @@ Des erreurs d'authentification se produisent
 
 - Vérifiez que l'ID client et le secret client sont correctement configurés
 - Assurez-vous que le scope inclut ``openid``
-- Vérifiez que l'URL du endpoint d'autorisation et l'URL du endpoint de token sont correctes
+- Vérifiez que l'URL du point de terminaison d'autorisation et l'URL du point de terminaison de token sont correctes
 - Si la connexion échoue, ``fess.log`` contient un avertissement ``Failed to process the OpenID Connect callback:`` suivi du motif
 - ``The ID token was not issued for this client`` : le claim ``aud`` de l'ID Token n'est pas ``oic.client.id`` ; vérifiez l'ID client
 - ``The ID token has expired`` : les horloges de l'hôte |Fess| et de l'OP diffèrent de plus de 300 secondes ; synchronisez l'heure (NTP)
 - ``The ID token was not issued by the configured issuer`` : ``oic.issuer`` diffère du ``iss`` indiqué dans le message ; copiez exactement la valeur ``issuer`` du document Discovery
-- ``oic.token.server.url must be https`` : utilisez une URL de endpoint de token en HTTPS (``http`` ne fonctionne que pour ``localhost``, ``127.x.x.x`` et ``::1`` ; ``http`` vers un nom de service Docker Compose ou un nom d'hôte interne est également refusé)
+- ``oic.token.server.url must be https`` : utilisez une URL de point de terminaison de token en HTTPS (``http`` ne fonctionne que pour ``localhost``, ``127.x.x.x`` et ``::1`` ; ``http`` vers un nom de service Docker Compose ou un nom d'hôte interne est également refusé)
 
 Impossible de récupérer les informations utilisateur
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -375,7 +375,7 @@ Impossible de récupérer les informations utilisateur
 Configuration de débogage
 --------------------------
 
-Pour investiguer les problèmes, vous pouvez afficher des logs détaillés liés à OpenID Connect en ajustant le niveau de log de |Fess|.
+Pour examiner les problèmes, vous pouvez afficher des logs détaillés liés à OpenID Connect en ajustant le niveau de log de |Fess|.
 
 Dans ``app/WEB-INF/classes/log4j2.xml``, vous pouvez ajouter le logger suivant pour changer le niveau de log :
 

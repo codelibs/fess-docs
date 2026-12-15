@@ -218,7 +218,7 @@ Publication
 
 Les thèmes développés par le projet |Fess| sont publiés sous
 https://maven.codelibs.org/release/org/codelibs/fess/themes/ , en
-``<name>/<version>/<name>-<version>.zip`` avec un ``.sha1`` à côté, et un
+``<name>/<version>/<name>-<version>.zip`` avec une somme de contrôle ``.sha1`` à côté, et un
 ``maven-metadata.xml`` par thème qui liste les versions publiées.
 ``bin/fess-setup install theme <name>`` lit ces métadonnées pour choisir la version construite
 pour le |Fess| en cours d'exécution.
@@ -230,7 +230,7 @@ version n'est donc tout simplement jamais distribuée.
 C'est aussi pourquoi le manifeste n'a pas de champ de borne supérieure. Une archive publiée ne
 changeant jamais, une borne ne pourrait pas être ajoutée plus tard pour un thème qui cesse de
 fonctionner sur un |Fess| plus récent. Ne pas publier ce thème pour la nouvelle ligne dit la même
-chose, au moment où on le sait.
+chose, dès que l'on s'en rend compte.
 
 .. note::
 

@@ -9,7 +9,7 @@ L'API BoostDoc est une API permettant de gérer les configurations de boost de d
 En configurant le boost de documents, vous pouvez augmenter le score des documents correspondant à certaines conditions
 et les faire apparaître plus haut dans les résultats de recherche.
 
-Le boost est appliqué à chaque document lors de la création de l'index (au moment du crawl).
+Le boost est appliqué à chaque document lors de l'indexation (au moment du crawl).
 La condition (``url_expr``) et la valeur de boost (``boost_expr``) sont toutes deux évaluées avec le moteur de
 script indiqué dans le champ ``script_type``. ``script_type`` peut valoir ``javascript`` ou ``groovy`` (qui
 nécessite le plugin ``fess-script-groovy``). L'écran de création de l'interface d'administration préremplit
@@ -21,7 +21,7 @@ dont la condition correspond est appliquée (une fois qu'une règle correspondan
 .. note::
 
    Dans l'interface d'administration, ``url_expr`` est affiché sous le nom « Condition », ``boost_expr`` sous le
-   nom « Expression de valeur de boost » et ``script_type`` sous le nom « Type de Script ». ``script_type``
+   nom « Expression de boost » et ``script_type`` sous le nom « Type de Script ». ``script_type``
    n'apparaît que dans les corps de requête et les réponses de création/mise à jour/obtention (liste et détail),
    pas dans les paramètres de filtre de la liste (``url_expr``, ``boost_expr``).
    Pour plus de détails sur les éléments de configuration, consultez :doc:`../../admin/boostdoc-guide`.
@@ -39,8 +39,8 @@ Authentification
 Pour utiliser cette API, un jeton d'accès avec la permission ``Radmin-api`` est requis.
 Pour savoir comment obtenir et spécifier un jeton d'accès, consultez :doc:`api-admin-overview`.
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -101,7 +101,7 @@ Paramètres
    * - ``boost_expr``
      - String
      - Non
-     - Filtrage par expression de valeur de boost (correspondance partielle)
+     - Filtrage par expression de boost (correspondance partielle)
 
 Réponse
 -------
@@ -197,7 +197,7 @@ Description des champs
      - Expression de condition. Expression de script retournant un ``Boolean`` permettant de déterminer les documents à booster. Correspond au champ « Condition » de l'interface d'administration (maximum 10000 caractères).
    * - ``boost_expr``
      - Oui
-     - Expression de valeur de boost. Expression de script retournant la valeur de boost (numérique). Une valeur fixe telle que ``3.0`` peut également être spécifiée. Correspond au champ « Expression de valeur de boost » de l'interface d'administration (maximum 10000 caractères).
+     - Expression de boost. Expression de script retournant la valeur de boost (numérique). Une valeur fixe telle que ``3.0`` peut également être spécifiée. Correspond au champ « Expression de boost » de l'interface d'administration (maximum 10000 caractères).
    * - ``script_type``
      - Non
      - Moteur de script utilisé pour évaluer ``url_expr`` et ``boost_expr``. ``javascript`` ou ``groovy`` (nécessite le plugin ``fess-script-groovy``). Correspond au champ « Type de Script » de l'interface d'administration (maximum 100 caractères). Si omis, les expressions sont évaluées en tant que Groovy.
@@ -279,10 +279,10 @@ Réponse
       }
     }
 
-Expressions de condition et de valeur de boost
+Expressions de condition et de boost
 ===============================================
 
-``url_expr`` (condition) et ``boost_expr`` (expression de valeur de boost) sont toutes deux évaluées avec le
+``url_expr`` (condition) et ``boost_expr`` (expression de boost) sont toutes deux évaluées avec le
 moteur de script indiqué par ``script_type`` (valeur par défaut : Groovy ; seul l'écran de création de
 l'interface d'administration préremplit ``javascript``).
 Dans les expressions, les valeurs des champs du document cible de l'indexation peuvent être référencées comme des variables portant le nom du champ.
@@ -313,14 +313,14 @@ Exemples d'expressions de condition (``url_expr``)
    * - ``title.contains("Notes de version")``
      - Cible les documents dont le titre contient un mot spécifique
 
-Exemples d'expressions de valeur de boost (``boost_expr``)
+Exemples d'expressions de boost (``boost_expr``)
 ----------------------------------------------------------
 
 .. list-table::
    :header-rows: 1
    :widths: 45 55
 
-   * - Expression de valeur de boost
+   * - Expression de boost
      - Description
    * - ``3.0``
      - Boost avec une valeur fixe

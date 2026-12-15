@@ -261,7 +261,7 @@ récupérées via ``ComponentUtil.getFessConfig()`` :
 
         @Override
         protected String getName() {
-            // Utilisé comme nom de handler. Il est d'usage de retourner le nom simple de la classe
+            // Utilisé comme nom du gestionnaire. Il est d'usage de retourner le nom simple de la classe
             return this.getClass().getSimpleName();
         }
 

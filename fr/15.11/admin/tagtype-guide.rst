@@ -39,7 +39,7 @@ modification et la suppression requièrent ``admin-tagtype``.
 
 |image0|
 
-La liste affiche le nom et le propriétaire de chaque tag, par ordre de tri, nom et propriétaire. Lorsqu'aucun
+La liste affiche le nom et le propriétaire de chaque tag, triés par ordre de tri, puis par nom, puis par propriétaire. Lorsqu'aucun
 tag n'est enregistré, la liste affiche « Non enregistré. » Cliquez sur le bouton [Rechercher] au-dessus de la liste pour afficher
 le formulaire de recherche. Vous pouvez rechercher par nom et par propriétaire ; chacun correspond aux tags qui contiennent le texte
 saisi.

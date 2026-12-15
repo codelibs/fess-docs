@@ -39,7 +39,7 @@ Installation du plugin
 
 Méthode 1 : Installation depuis l'interface d'administration
 
-1. Ouvrir « Système » → « Plugins »
+1. Ouvrir « Système » → « Plugin »
 2. Téléverser le fichier JAR
 3. Redémarrer |Fess|
 
@@ -65,7 +65,7 @@ Méthode 2 : Placement direct du fichier JAR
 Configuration
 =============
 
-Configurez depuis l'interface d'administration via « Crawler » → « Data Store » → « Nouveau ».
+Configurez depuis l'interface d'administration via « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -229,9 +229,9 @@ n'est pas lu ligne par ligne ; si ``root_path`` est spécifié en même temps qu
 
    ``root_path`` doit commencer par ``/``. Si le ``/`` initial est omis, comme dans
    ``data/items``, la valeur ne peut pas être interprétée comme un JSON Pointer et l'ensemble
-   de la configuration Data Store échoue.
+   de la configuration DataStore échoue.
    Dans ce cas, l'URL en échec est enregistrée non pas sous le nom du paramètre mais sous celui
-   de la configuration Data Store ; déterminez quel paramètre en est la cause à partir du
+   de la configuration DataStore ; déterminez quel paramètre en est la cause à partir du
    message ``JSON Pointer expression must start with '/'`` figurant dans le log.
 
 .. note::
@@ -279,9 +279,9 @@ Champs disponibles
   JSON
 - ``<parent>.<enfant>`` — Champ d'un objet imbriqué
 - ``<tableau>[<index>]`` — Élément d'un tableau
-- ``<tableau>.<méthode>`` — Méthodes du ``java.util.List`` transmis, par exemple ``size()`` .
+- ``<tableau>.<méthode>`` — Méthodes du ``java.util.List`` transmis, par exemple ``size()``.
   Les méthodes de tableau JavaScript telles que ``join()`` et ``map()`` n'y sont **pas**
-  disponibles (voir "Jointure de tableaux")
+  disponibles (voir « Jointure de tableaux »)
 
 .. note::
 
@@ -291,7 +291,7 @@ Champs disponibles
 
    Dans |Fess| 15.9, le moteur de script intégré est devenu JavaScript.
    Groovy est fourni sous forme de plugin ``fess-script-groovy``.
-   Le moteur à utiliser est indiqué via le paramètre de la configuration Data Store
+   Le moteur à utiliser est indiqué via le paramètre de la configuration DataStore
    ``script_type`` (par exemple ``script_type=javascript``). Si ce paramètre est omis,
    ``groovy`` est utilisé.
    Les références simples et les concaténations de chaînes telles que dans les exemples
@@ -304,7 +304,7 @@ Remarques
 Un paramètre dont le nom correspond à ``app.encrypt.property.pattern`` (par défaut, les
 paramètres se terminant par ``password``, ``key``, ``token`` ou ``secret``) est référencé
 depuis le script comme valant ``null``. Cela permet d'éviter que des identifiants inscrits dans
-les paramètres de la configuration Data Store ne soient copiés dans un champ de l'index.
+les paramètres de la configuration DataStore ne soient copiés dans un champ de l'index.
 
 Si un champ de même nom existe côté enregistrement, la valeur de l'enregistrement est
 prioritaire, comme pour les autres paramètres.
@@ -329,7 +329,7 @@ la valeur par défaut est utilisée.
 
 .. note::
 
-   Le crawl d'une configuration Data Store se termine comme un job normal même si aucun élément
+   Le crawl d'une configuration DataStore se termine comme un job normal même si aucun élément
    n'a pu être récupéré. Si le nombre d'éléments récupérés diffère de ce qui était attendu,
    vérifiez le nombre de documents dans l'index, les URL en échec, ainsi que le fichier
    ``fess-crawler.log``.
@@ -421,13 +421,13 @@ Jointure de tableaux
 .. note::
 
    Un tableau JSON est transmis au script sous la forme d'un ``java.util.List`` et un objet
-   JSON imbriqué sous la forme d'un ``java.util.Map`` , et non sous la forme d'un tableau ou
+   JSON imbriqué sous la forme d'un ``java.util.Map``, et non sous la forme d'un tableau ou
    d'un objet JavaScript. Les méthodes de tableau JavaScript n'existent donc pas sur eux :
    ``tags.join(", ")`` échoue avec ``TypeError: tags.join is not a function`` et le champ est
    abandonné. Utilisez ``java.lang.String.join()`` pour joindre une liste de chaînes, ou
    convertissez la liste en tableau JavaScript avec ``Java.from()`` lorsque vous avez besoin de
-   ``map()`` et des autres méthodes de tableau. L'accès par indice ( ``categories[0]`` ) et
-   l'accès aux propriétés d'un objet imbriqué ( ``.name`` ) sont fournis par
+   ``map()`` et des autres méthodes de tableau. L'accès par indice (``categories[0]``) et
+   l'accès aux propriétés d'un objet imbriqué (``.name``) sont fournis par
    l'interopérabilité Java et fonctionnent tels quels.
 
 Configuration des valeurs par défaut
@@ -510,12 +510,12 @@ Erreur d'analyse JSON
 Impossible de récupérer les données
 -----------------------------------
 
-**Symptôme** : le crawl réussit mais le nombre d'éléments est 0
+**Symptôme** : le crawl réussit mais aucun élément n'est récupéré
 
 **Points à vérifier** :
 
 1. Si ``root_path`` est spécifié, vérifier que ce JSON Pointer correspond à la structure du
-   document (si ce n'est pas le cas, il n'y a pas d'erreur, mais le nombre d'éléments est de 0)
+   document (si ce n'est pas le cas, il n'y a pas d'erreur, mais aucun élément n'est récupéré)
 2. Vérifier que ``include_pattern``, ``exclude_pattern`` et ``file_suffixes`` n'excluent pas la
    totalité des fichiers ciblés. Dans ce cas, le log affiche ``No sources to process``
 3. Vérifier que la configuration du script est correcte (les références de champs doivent être
@@ -537,7 +537,7 @@ n'existe pas, une URL en échec est enregistrée pour chaque fichier concerné.
 Fichiers JSON volumineux
 ------------------------
 
-**Symptôme** : mémoire insuffisante ou timeout
+**Symptôme** : mémoire insuffisante ou dépassement du délai d'attente
 
 Comme les enregistrements sont lus un par un, la taille totale du fichier n'a pas d'impact
 direct sur la consommation de mémoire. Cependant, un problème peut survenir si un enregistrement
@@ -551,10 +551,10 @@ est extrêmement volumineux, ou si la charge liée à l'indexation est élevée.
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs Data Store
+- :doc:`ds-overview` - Aperçu des connecteurs DataStore
 - :doc:`ds-csv` - Connecteur CSV
 - :doc:`ds-database` - Connecteur de base de données
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration Data Store
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
 - `JSON (JavaScript Object Notation) <https://www.json.org/>`_
 - `JSON Lines <https://jsonlines.org/>`_
 - `JSON Pointer (RFC 6901) <https://datatracker.ietf.org/doc/html/rfc6901>`_

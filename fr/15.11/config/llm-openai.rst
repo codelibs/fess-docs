@@ -51,8 +51,8 @@ Obtention de la clé API
 -------------------------
 
 1. Connectez-vous à `OpenAI Platform <https://platform.openai.com/>`__
-2. Accédez à la section "API keys"
-3. Cliquez sur "Create new secret key"
+2. Accédez à la section « API keys »
+3. Cliquez sur « Create new secret key »
 4. Entrez un nom pour la clé et créez-la
 5. Enregistrez la clé affichée en lieu sûr (elle ne sera affichée qu'une seule fois)
 
@@ -89,7 +89,7 @@ Les éléments de configuration sont répartis dans les deux fichiers suivants s
 Configuration minimale
 -------------------------
 
-``system.properties``\ (configurable également via Administration > Système > Général) :
+``system.properties`` (configurable également via Administration > Système > Général) :
 
 ::
 
@@ -112,7 +112,7 @@ Configuration minimale
 Configuration recommandée (environnement de production)
 -----------------------------------------------------------
 
-``system.properties``\ (configurable également via Administration > Système > Général) :
+``system.properties`` (configurable également via Administration > Système > Général) :
 
 ::
 
@@ -240,10 +240,10 @@ Configuration par type de prompt
 
 Dans |Fess|, des paramètres individuels peuvent être configurés pour chaque type de prompt. La configuration s'effectue dans ``fess_config.properties``.
 
-Patterns de configuration
-----------------------------
+Formats de configuration
+------------------------
 
-La configuration par type de prompt se spécifie selon les patterns suivants :
+La configuration par type de prompt se spécifie selon les formats suivants :
 
 - ``rag.llm.openai.{promptType}.temperature`` - Caractère aléatoire de la génération (0.0 à 2.0). Ignoré pour les modèles de raisonnement (série o1/o3/o4/gpt-5)
 - ``rag.llm.openai.{promptType}.max.tokens`` - Nombre maximum de tokens
@@ -381,7 +381,7 @@ Pour les backends qui n'acceptent pas le champ ``stream_options.include_usage`` 
 
     rag.llm.openai.stream.include.usage=false
 
-Logs et détection d'anomalies
+Journaux et détection d'anomalies
 =================================
 
 Le client OpenAI émet les journaux structurés suivants. Cela permet de surveiller l'utilisation des tokens et les anomalies de réponse sans activer le niveau ``DEBUG``.
@@ -465,7 +465,7 @@ fournit un overlay OpenAI (``compose-openai.yaml``). Étapes minimales :
     export OPENAI_API_KEY="sk-..."
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
-``compose-openai.yaml`` réécrit pour transmettre la clé API par une variable d'environnement (référence pour un setup équivalent) :
+``compose-openai.yaml`` réécrit pour transmettre la clé API par une variable d'environnement (référence pour une configuration équivalente) :
 
 .. code-block:: yaml
 
@@ -479,11 +479,11 @@ fournit un overlay OpenAI (``compose-openai.yaml``). Étapes minimales :
 Notes :
 
 - ``FESS_PLUGINS=fess-llm-openai:15.11.0`` fait que ``run.sh`` du conteneur télécharge et installe automatiquement le plugin dans ``app/WEB-INF/plugin/``
-- ``-Dfess.config.rag.chat.enabled=true`` active le mode IA
+- ``-Dfess.config.rag.chat.enabled=true`` active le mode de recherche IA
 - La variable d'environnement ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` définit la clé API, ``-Dfess.config.rag.llm.openai.model=...`` choisit le modèle
 - ``-Dfess.system.rag.llm.name=openai`` n'agit que comme valeur par défaut initiale avant qu'une valeur ne soit persistée dans OpenSearch. Après démarrage, le paramètre peut aussi être modifié sous Administration > Système > Général (section RAG)
 
-Si l'accès Internet passe par un proxy, spécifiez la configuration ``http.proxy.*`` de |Fess| via ``FESS_JAVA_OPTS`` (voir la section "Utilisation via un proxy HTTP" ci-dessous).
+Si l'accès Internet passe par un proxy, spécifiez la configuration ``http.proxy.*`` de |Fess| via ``FESS_JAVA_OPTS`` (voir la section « Utilisation via un proxy HTTP » ci-dessous).
 
 Environnement systemd
 -------------------------
@@ -610,7 +610,7 @@ Les limites varient selon le niveau de votre compte OpenAI :
 
 - **Free** : 3 RPM (requêtes/minute)
 - **Tier 1** : 500 RPM
-- **Tier 2** : 5,000 RPM
+- **Tier 2** : 5 000 RPM
 - **Tier 3+** : Limites plus élevées
 
 Ajustez ``rag.llm.openai.max.concurrent.requests`` de manière appropriée selon le niveau de votre compte OpenAI.
@@ -621,7 +621,7 @@ Dépannage
 Erreur d'authentification
 ------------------------------
 
-**Symptôme** : Erreur "401 Unauthorized"
+**Symptôme** : Erreur « 401 Unauthorized »
 
 **Points à vérifier** :
 
@@ -632,7 +632,7 @@ Erreur d'authentification
 Erreur de limitation de débit
 ---------------------------------
 
-**Symptôme** : Erreur "429 Too Many Requests"
+**Symptôme** : Erreur « 429 Too Many Requests »
 
 **Solution** :
 
@@ -645,7 +645,7 @@ Erreur de limitation de débit
 Dépassement de quota
 ------------------------
 
-**Symptôme** : Erreur "You exceeded your current quota"
+**Symptôme** : Erreur « You exceeded your current quota »
 
 **Solution** :
 
@@ -668,7 +668,7 @@ Timeout
 Configuration de débogage
 ------------------------------
 
-Pour investiguer les problèmes, ajustez le niveau de log de |Fess| pour afficher des journaux détaillés liés à OpenAI.
+Pour investiguer les problèmes, ajustez le niveau de journalisation de |Fess| pour afficher des journaux détaillés liés à OpenAI.
 
 ``app/WEB-INF/classes/log4j2.xml`` :
 

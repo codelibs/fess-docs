@@ -1,15 +1,15 @@
-==============
+====================================
 Placement du formulaire de recherche
-==============
+====================================
 
 Méthode de placement du formulaire de recherche
-=================
+===============================================
 
 En plaçant un formulaire de recherche sur un site existant, vous pouvez rediriger vers les résultats de recherche de |Fess|.
 Ici, nous expliquons avec un exemple où |Fess| est configuré sur https://search.n2sm.co.jp/ et où un formulaire de recherche est placé sur chaque page d'un site existant.
 
 Formulaire de recherche
----------
+-----------------------
 
 Placez le code suivant à l'endroit où vous souhaitez afficher le formulaire de recherche sur la page.
 
@@ -21,14 +21,14 @@ Placez le code suivant à l'endroit où vous souhaitez afficher le formulaire de
     </form>
 
 Ajustez selon les besoins avec CSS en ajoutant un nom de classe avec l'attribut class pour correspondre au design de votre site.
-Modifiez l'URL https://search.n2sm.co.jp/ avec l'URL de votre serveur |Fess| configuré.
+Remplacez l'URL https://search.n2sm.co.jp/ par l'URL de votre serveur |Fess| configuré.
 
 Le mot-clé de recherche est envoyé en tant que paramètre ``q`` à la page de recherche de |Fess| (``/search/``).
 Définissez ``maxlength`` sur une valeur qui correspond à ``query.max.length`` (valeur par défaut ``1000``), qui est la longueur maximale du mot-clé du côté de |Fess|.
 
 
 Suggestions
---------
+-----------
 
 Vous pouvez également configurer la fonction de suggestion dans le formulaire de recherche placé.
 Pour configurer cela, ajoutez le code suivant avant </body>.
@@ -93,7 +93,7 @@ Les principales options pouvant être spécifiées pour ``suggestor`` sont les s
    * - ``listDeselectedCssInfo``
      - Le CSS appliqué aux candidats non sélectionnés (facultatif).
 
-Pour la valeur spécifiée dans "z-index", veuillez spécifier une valeur qui ne chevauche pas avec d'autres éléments.
+Pour la valeur de « z-index », spécifiez une valeur qui ne chevauche pas d'autres éléments.
 
 .. note::
     Lorsque le formulaire de recherche est placé sur une page dont le domaine diffère du serveur |Fess|, la requête vers l'API de suggestion devient une requête cross-origin.

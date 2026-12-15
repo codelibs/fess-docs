@@ -1,15 +1,15 @@
-==========================
+=====================================
 Configuration du mode de recherche IA
-==========================
+=====================================
 
 .. note::
 
    Cette fonctionnalité est expérimentale. Elle pourra changer de manière incompatible ou être supprimée dans une version future (voir :doc:`experimental-features`). Si vous remarquez un problème, signalez-le-nous, par exemple sur le forum.
 
 Aperçu
-====
+======
 
-Le mode de recherche IA (RAG: Retrieval-Augmented Generation) est une fonctionnalité qui enrichit les résultats de recherche de |Fess|
+Le mode de recherche IA (RAG : Retrieval-Augmented Generation) est une fonctionnalité qui enrichit les résultats de recherche de |Fess|
 avec un LLM (grand modèle de langage) pour fournir des informations sous forme de dialogue.
 Les utilisateurs peuvent poser des questions en langage naturel et obtenir des réponses détaillées basées sur les résultats de recherche.
 
@@ -20,7 +20,7 @@ et la sélection du fournisseur LLM (``rag.llm.name``) s'effectue dans ``system.
 Pipeline de recherche
 ======================
 
-Le mode de recherche IA récupère ses documents source via le pipeline de recherche standard de |Fess| (rank fusion), avec le contrôle d'accès habituel de |Fess| par rôle et par étiquette (label). Par défaut, il s'agit d'une recherche par mots-clés (BM25) ; le LLM ne recherche, ne classe ni n'effectue lui-même d'embedding des documents.
+Le mode de recherche IA récupère ses documents source via le pipeline de recherche standard de |Fess| (rank fusion), avec le contrôle d'accès habituel de |Fess| par rôle et par étiquette. Par défaut, il s'agit d'une recherche par mots-clés (BM25) ; le LLM ne recherche, ne classe ni n'effectue lui-même d'embedding des documents.
 
 Deux types de requêtes exécutent des pipelines légèrement différents :
 
@@ -30,50 +30,50 @@ Deux types de requêtes exécutent des pipelines légèrement différents :
 Dans le flux en streaming, un appel LLM supplémentaire **évalue les résultats de recherche** et ne conserve que les documents jugés pertinents avant que la réponse ne soit générée.
 
 Fonctionnement du mode de recherche IA
-================
+======================================
 
 Le mode de recherche IA fonctionne selon un flux en plusieurs étapes.
 
 1. **Phase d'analyse d'intention** : Analyse la question de l'utilisateur et extrait les mots-clés optimaux pour la recherche
 2. **Phase de recherche** : Recherche des documents avec les mots-clés extraits en utilisant le moteur de recherche |Fess|
-3. **Fallback de régénération de requête** : Lorsqu'aucun résultat n'est trouvé, le LLM régénère la requête et réessaie
+3. **Repli par régénération de requête** : Lorsqu'aucun résultat n'est trouvé, le LLM régénère la requête et réessaie
 4. **Phase d'évaluation** : Évalue la pertinence des résultats de recherche et sélectionne les documents les plus appropriés
 5. **Phase de génération** : Le LLM génère une réponse basée sur les documents sélectionnés
 6. **Phase de sortie** : Retourne la réponse et les informations sources à l'utilisateur (avec rendu Markdown)
 
-Ce flux permet des réponses de haute qualité comprenant le contexte, supérieur à la simple recherche par mots-clés.
+Ce flux permet des réponses de haute qualité qui tiennent compte du contexte, supérieures à celles d'une simple recherche par mots-clés.
 La régénération de requête améliore la couverture des réponses lorsque la requête initiale n'est pas optimale.
 
 Configuration de base
-========
+=====================
 
 La configuration de la fonctionnalité de mode de recherche IA est divisée en configuration principale et en configuration du fournisseur.
 
 Configuration principale (fess_config.properties)
-----------------------------------
+-------------------------------------------------
 
 Configuration de base pour activer la fonctionnalité de mode de recherche IA.
 À configurer dans ``app/WEB-INF/conf/fess_config.properties``.
 
 ::
 
-    # Activer la fonctionnalite de mode de recherche IA
+    # Activer la fonctionnalité de mode de recherche IA
     rag.chat.enabled=true
 
 Configuration du fournisseur (system.properties / administration)
--------------------------------------------------
+-----------------------------------------------------------------
 
 La sélection du fournisseur LLM s'effectue via l'administration ou les propriétés système.
 
 **Via l'administration** :
 
-Depuis l'écran de configuration Administration > Système > General, sélectionnez le fournisseur LLM à utiliser.
+Depuis l'écran de configuration Administration > Système > Général, sélectionnez le fournisseur LLM à utiliser.
 
 **Via system.properties** :
 
 ::
 
-    # Selectionner le fournisseur LLM (ollama, openai, gemini, bedrock)
+    # Sélectionner le fournisseur LLM (ollama, openai, gemini, bedrock)
     rag.llm.name=ollama
 
 Pour la configuration détaillée des fournisseurs LLM, consultez :
@@ -150,7 +150,7 @@ persistée dans OpenSearch). Les chemins de configuration diffèrent ; ne pas le
    sous ``rag.llm.type`` ne sont pas lues.
 
 Liste des configurations principales
-============
+====================================
 
 Liste des configurations principales disponibles dans ``fess_config.properties``.
 
@@ -180,7 +180,7 @@ Liste des configurations principales disponibles dans ``fess_config.properties``
      - Champs à récupérer des documents
      - ``title,url,content,doc_id,content_title,content_description``
    * - ``rag.chat.message.max.length``
-     - Nombre maximum de caractères du message utilisateur. Cette valeur est lue en tant que System Property. Définissez-la via les System Properties ou ``-Dfess.system.rag.chat.message.max.length``.
+     - Nombre maximum de caractères du message utilisateur. Cette valeur est lue en tant que propriété système. Définissez-la via les propriétés système ou ``-Dfess.system.rag.chat.message.max.length``.
      - ``4000``
    * - ``rag.chat.highlight.fragment.size``
      - Taille du fragment pour le surlignage de recherche
@@ -205,7 +205,7 @@ Liste des configurations principales disponibles dans ``fess_config.properties``
      - ``5``
 
 Paramètres de génération
-================
+========================
 
 Dans |Fess| 15.11, les paramètres de génération (nombre maximum de tokens, température, etc.) se configurent par fournisseur
 et par type de prompt. Ces configurations sont gérées comme paramètres de chaque plugin ``fess-llm-*``
@@ -219,12 +219,12 @@ Pour les détails, consultez la documentation de chaque fournisseur :
 - :doc:`llm-bedrock` - Paramètres de génération Amazon Bedrock
 
 Configuration du contexte
-================
+=========================
 
 Configuration du contexte passé au LLM depuis les résultats de recherche.
 
 Configuration principale
---------
+------------------------
 
 Les configurations suivantes s'effectuent dans ``fess_config.properties``.
 
@@ -243,7 +243,7 @@ Les configurations suivantes s'effectuent dans ``fess_config.properties``.
      - ``title,url,content,doc_id,content_title,content_description``
 
 Configuration spécifique au fournisseur
------------------------
+---------------------------------------
 
 Les configurations suivantes s'effectuent dans ``fess_config.properties`` pour chaque fournisseur.
 
@@ -276,7 +276,7 @@ Dans |Fess| 15.11, les prompts système sont définis dans le DI XML (``fess_llm
 et non dans les fichiers de propriétés.
 
 Personnalisation des prompts
--------------------------
+----------------------------
 
 Pour personnaliser les prompts système, surchargez le fichier ``fess_llm++.xml`` dans le JAR du plugin.
 
@@ -295,7 +295,7 @@ Pour les détails, consultez la documentation de chaque fournisseur :
 - :doc:`llm-bedrock` - Configuration des prompts Amazon Bedrock
 
 Gestion des sessions
-==============
+====================
 
 Configuration de la gestion des sessions de chat.
 
@@ -317,7 +317,7 @@ Configuration de la gestion des sessions de chat.
      - ``30``
 
 Comportement des sessions
-----------------
+-------------------------
 
 - Lorsqu'un utilisateur commence un nouveau chat, une nouvelle session est créée
 - L'historique de conversation est sauvegardé dans la session, permettant un dialogue contextuel
@@ -325,22 +325,22 @@ Comportement des sessions
 - Lorsque l'historique dépasse le nombre maximum de messages, les anciens messages sont supprimés
 
 Contrôle de la concurrence
-============
+==========================
 
 Le nombre de requêtes simultanées vers le LLM est contrôlé par fournisseur dans ``fess_config.properties``.
 
 ::
 
-    # Nombre maximum de requetes simultanees par fournisseur (defaut : 5)
+    # Nombre maximum de requêtes simultanées par fournisseur (défaut : 5)
     rag.llm.ollama.max.concurrent.requests=5
     rag.llm.openai.max.concurrent.requests=5
     rag.llm.gemini.max.concurrent.requests=5
 
-    # Timeout d'attente pour l'obtention d'un permis de concurrence (millisecondes, defaut : 30000)
+    # Timeout d'attente pour l'obtention d'un permis de concurrence (millisecondes, défaut : 30000)
     rag.llm.ollama.concurrency.wait.timeout=30000
 
 Considérations sur le contrôle de la concurrence
------------------------
+------------------------------------------------
 
 - Tenez compte également des limitations de débit côté fournisseur LLM
 - Dans les environnements à forte charge, il est recommandé de configurer des valeurs plus petites
@@ -382,9 +382,9 @@ Régénération de requête
 
 Lorsqu'aucun résultat de recherche n'est trouvé ou qu'aucun résultat pertinent n'est identifié, le LLM régénère automatiquement la requête et relance la recherche.
 
-- Avec zéro résultats de recherche : Régénération de requête avec raison ``no_results``
+- Avec zéro résultat de recherche : Régénération de requête avec raison ``no_results``
 - Lorsqu'aucun document pertinent n'est trouvé : Régénération de requête avec raison ``no_relevant_results``
-- Retombe sur la requête originale si la régénération échoue
+- Repli sur la requête d'origine si la régénération échoue
 
 Cette fonctionnalité est activée par défaut et intégrée dans les flux RAG synchrones et en streaming.
 Les prompts de régénération de requête sont définis dans chaque plugin ``fess-llm-*``.
@@ -400,7 +400,7 @@ Les réponses du mode de recherche IA sont rendues au format Markdown.
 - Côté client, ``marked.js`` et ``DOMPurify`` sont utilisés ; côté serveur, le sanitizer OWASP
 
 Utilisation de l'API
-=========
+====================
 
 La fonctionnalité de mode de recherche IA est accessible via API REST (API v2).
 L'URL de base est ``http://<nom du serveur>/api/v2/``.
@@ -480,7 +480,7 @@ Exemple de réponse :
       "response": {
         "status": 0,
         "session_id": "abc123",
-        "content": "La methode d'installation de Fess est...",
+        "content": "La méthode d'installation de Fess est...",
         "sources": [
           {
             "rank": 1,
@@ -514,7 +514,7 @@ Exemple de requête :
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
          --no-buffer \
-         -d '{"message":"Quelles sont les caracteristiques de Fess ?"}'
+         -d '{"message":"Quelles sont les caractéristiques de Fess ?"}'
 
 Événements SSE :
 
@@ -558,14 +558,14 @@ Interface Web
 La fonctionnalité de mode de recherche IA est accessible depuis l'écran de recherche de l'interface Web |Fess|.
 
 Démarrer un chat
---------------
+----------------
 
 1. Accédez à l'écran de recherche |Fess|
 2. Cliquez sur l'icône de chat
 3. Le panneau de chat s'affiche
 
 Utiliser le chat
---------------
+----------------
 
 1. Entrez votre question dans la zone de texte
 2. Cliquez sur le bouton d'envoi ou appuyez sur Entrée
@@ -573,11 +573,11 @@ Utiliser le chat
 4. La réponse inclut des liens vers les sources
 
 Continuer la conversation
-----------
+-------------------------
 
 - Vous pouvez continuer la conversation dans la même session de chat
 - Les réponses tiennent compte du contexte des questions précédentes
-- Cliquez sur "Nouveau chat" pour réinitialiser la session
+- Cliquez sur « Nouvelle conversation » pour réinitialiser la session
 
 .. _rag-summary:
 
@@ -664,10 +664,10 @@ Remarques
 Dépannage
 ======================
 
-Le bouton mode IA n'apparaît pas sur l'écran de recherche
----------------------------------------------------------
+Le bouton « Recherche IA » n'apparaît pas sur l'écran de recherche
+-------------------------------------------------------------------
 
-**Symptôme** : Le bouton mode IA ne s'affiche pas dans l'en-tête des résultats
+**Symptôme** : Le bouton « Recherche IA » ne s'affiche pas dans l'en-tête des résultats
 de recherche, et accéder à ``/chat`` redirige vers la page d'accueil.
 
 **Liste de vérifications** : vérifier les points suivants dans l'ordre.
@@ -686,7 +686,7 @@ de recherche, et accéder à ``/chat`` redirige vers la page d'accueil.
 3. ``rag.llm.name`` correspond-il à un plugin installé ?
 
    - La valeur par défaut est ``ollama``. Si seul le plugin Gemini est installé, vous devez explicitement le définir à ``gemini`` (de même ``openai`` pour le plugin OpenAI)
-   - Méthode (a) : modifier ``rag.llm.name`` depuis Administration > Système > General (section RAG) et enregistrer
+   - Méthode (a) : modifier ``rag.llm.name`` depuis Administration > Système > Général (section RAG) et enregistrer
    - Méthode (b) : inclure ``-Dfess.system.rag.llm.name=gemini`` dans ``FESS_JAVA_OPTS`` au démarrage. N'agit que comme valeur par défaut initiale avant qu'une valeur ne soit persistée dans OpenSearch
 
 4. Un WARN comme ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` se répète-t-il dans le journal ?
@@ -708,12 +708,12 @@ de recherche, et accéder à ``/chat`` redirige vers la page d'accueil.
 
 .. note::
 
-   La page "General" n'expose pas de case à cocher pour ``rag.chat.enabled`` (par conception).
+   La page « Général » n'expose pas de case à cocher pour ``rag.chat.enabled`` (par conception).
    Cette propriété de la famille FessConfig ne peut être définie qu'à travers
    ``fess_config.properties`` ou ``-Dfess.config.rag.chat.enabled=true``.
 
 Le mode de recherche IA ne s'active pas
-------------------------
+---------------------------------------
 
 **Points à vérifier** :
 
@@ -723,7 +723,7 @@ Le mode de recherche IA ne s'active pas
 4. Vérifier si la connexion au fournisseur LLM est possible
 
 Qualité des réponses insuffisante
-----------------
+---------------------------------
 
 **Améliorations** :
 
@@ -751,9 +751,9 @@ Sessions non maintenues
 3. Vérifier la capacité de stockage des sessions
 
 Configuration de débogage
-------------
+-------------------------
 
-Pour investiguer les problèmes, ajustez le niveau de log pour afficher des logs détaillés.
+Pour investiguer les problèmes, ajustez le niveau de journalisation pour afficher des journaux détaillés.
 
 ``app/WEB-INF/classes/log4j2.xml`` :
 
@@ -763,8 +763,8 @@ Pour investiguer les problèmes, ajustez le niveau de log pour afficher des logs
     <Logger name="org.codelibs.fess.api.v2.handlers" level="DEBUG"/>
     <Logger name="org.codelibs.fess.chat" level="DEBUG"/>
 
-Les messages de log utilisent le préfixe ``[RAG]``, avec des sous-préfixes tels que ``[RAG:INTENT]``, ``[RAG:EVAL]`` et ``[RAG:ANSWER]`` pour chaque phase.
-Au niveau INFO, les logs de fin de chat (durée, nombre de sources) sont émis. Au niveau DEBUG, les détails d'utilisation des tokens, de contrôle de concurrence et d'empaquetage de l'historique sont émis.
+Les messages de journal utilisent le préfixe ``[RAG]``, avec des sous-préfixes tels que ``[RAG:INTENT]``, ``[RAG:EVAL]`` et ``[RAG:ANSWER]`` pour chaque phase.
+Au niveau INFO, les journaux de fin de chat (durée, nombre de sources) sont émis. Au niveau DEBUG, les détails d'utilisation des tokens, de contrôle de concurrence et d'empaquetage de l'historique sont émis.
 
 Journal de recherche et type d'accès
 -------------------------------------
@@ -772,7 +772,7 @@ Journal de recherche et type d'accès
 Les recherches via le mode de recherche IA sont enregistrées avec le nom du fournisseur LLM (par ex. ``ollama``, ``openai``, ``gemini``, ``bedrock``) comme type d'accès dans les journaux de recherche. Cela permet de distinguer les recherches du mode IA des recherches web ou API régulières dans les analyses.
 
 Informations de référence
-========
+=========================
 
 - :doc:`llm-overview` - Aperçu de l'intégration LLM
 - :doc:`llm-ollama` - Configuration Ollama

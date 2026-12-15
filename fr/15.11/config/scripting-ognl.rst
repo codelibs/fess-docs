@@ -11,7 +11,7 @@ Il est fourni par le plugin ``fess-script-ognl`` et son identifiant est ``ognl``
 Un script OGNL est une expression unique qui produit une valeur, comme
 ``title + " - " + siteName`` ou ``content.length() > 0``. Il n'y a ni instruction, ni structure
 de contrôle, ni ``return``. Utilisez-le pour des expressions courtes, par exemple pour le mappage
-de champs, le boost de documents et le mappage de chemins. Pour un script qui nécessite des
+de champs, le boost de documents et le mappage de chemin. Pour un script qui nécessite des
 instructions ou des boucles, utilisez :doc:`scripting-javascript` ou :doc:`scripting-groovy`.
 
 .. important::
@@ -40,7 +40,7 @@ OGNL n'est utilisé que là où son type de script est sélectionné expliciteme
    * - Règle de boost de documents
      - Définissez le type de script de la règle sur ``ognl`` (chaque règle a son propre type de
        script)
-   * - Mappage de chemins
+   * - Mappage de chemin
      - Commencez le remplacement par ``ognl:``. Le résultat de l'expression devient l'URL de
        remplacement ; l'URL d'origine et le ``Matcher`` sont disponibles sous les noms ``url`` et
        ``matcher``
@@ -149,8 +149,8 @@ bien pris effet.
 Liste d'autorisation
 --------------------
 
-``script.ognl.allowed.classes`` compare soit un nom de classe complet de façon exacte, soit un nom
-de paquet ou de classe suivi de ``.``. Par exemple, ``java.time`` autorise
+``script.ognl.allowed.classes`` applique soit une correspondance exacte avec un nom de classe
+complet, soit une correspondance par préfixe avec un nom de paquet ou de classe suivi de ``.``. Par exemple, ``java.time`` autorise
 ``java.time.LocalDate`` et toutes les classes de ce paquet. La valeur par défaut est :
 
 ``java.lang.Math``, ``java.lang.String``, ``java.lang.Boolean``, ``java.lang.Integer``,

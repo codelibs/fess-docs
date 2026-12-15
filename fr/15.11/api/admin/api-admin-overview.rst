@@ -34,10 +34,10 @@ Obtention d'un jeton d'accès
 -----------------------------
 
 1. Connectez-vous à l'interface d'administration
-2. Allez dans "Système" -> "Jetons d'accès"
-3. Cliquez sur "Nouveau"
-4. Entrez un nom de jeton et définissez, dans le champ "Permissions", les permissions à accorder au jeton (pour utiliser l'API d'administration, saisissez ``{role}admin-api``)
-5. Cliquez sur "Créer" pour obtenir le jeton
+2. Allez dans « Système » -> « Jeton d'accès »
+3. Cliquez sur « Créer nouveau »
+4. Entrez un nom de jeton et définissez, dans le champ « Autorisations », les permissions à accorder au jeton (pour utiliser l'API d'administration, saisissez ``{role}admin-api``)
+5. Cliquez sur « Créer » pour obtenir le jeton
 
 Utilisation du jeton
 ---------------------
@@ -71,13 +71,13 @@ Exemple cURL
 Permissions requises
 ---------------------
 
-L'accès à l'API d'administration n'est pas contrôlé par fonction, mais par un unique jeu de permissions. Pour utiliser l'un quelconque des endpoints de l'API d'administration, le jeton d'accès doit s'être vu accorder l'une des permissions définies dans ``api.admin.access.permissions`` du fichier ``fess_config.properties``.
+L'accès à l'API d'administration n'est pas contrôlé par fonction, mais par un unique jeu de permissions. Pour utiliser l'un quelconque des points de terminaison de l'API d'administration, le jeton d'accès doit s'être vu accorder l'une des permissions définies dans ``api.admin.access.permissions`` du fichier ``fess_config.properties``.
 
 La valeur par défaut est ``Radmin-api``, qui est la forme encodée du rôle ``admin-api`` (le ``R`` initial est la valeur de ``role.search.role.prefix``). Lors de la création du jeton d'accès, si vous saisissez ``{role}admin-api`` dans le champ des permissions, il est enregistré en interne sous la forme ``Radmin-api``.
 
 .. note::
 
-   Il n'existe pas de permissions distinctes par ressource (telles que ``admin-scheduler`` ou ``admin-user``), ni de caractère générique (``admin-*``). Un jeton disposant de la permission configurée peut accéder à tous les endpoints de l'API d'administration. Si vous souhaitez modifier les permissions qui autorisent l'accès, changez la valeur de ``api.admin.access.permissions``.
+   Il n'existe pas de permissions distinctes par ressource (telles que ``admin-scheduler`` ou ``admin-user``), ni de caractère générique (``admin-*``). Un jeton disposant de la permission configurée peut accéder à tous les points de terminaison de l'API d'administration. Si vous souhaitez modifier les permissions qui autorisent l'accès, changez la valeur de ``api.admin.access.permissions``.
 
 Patterns communs
 =================
@@ -85,7 +85,7 @@ Patterns communs
 Les ressources possédant des paramètres (webconfig, user, role, etc.) suivent le
 pattern CRUD commun ci-dessous. Toutefois, certaines ressources (systeminfo, stats,
 storage, plugin, log, backup, maintenance, documents, suggest, racine dict, etc.) disposent d'une
-structure d'endpoints propre, différente de ce pattern commun ; reportez-vous à la
+structure de points de terminaison propre, différente de ce pattern commun ; reportez-vous à la
 page de chaque ressource.
 
 Obtention de la liste (GET /settings)
@@ -376,7 +376,7 @@ Configuration du crawl
    :header-rows: 1
    :widths: 30 70
 
-   * - Endpoint
+   * - Point de terminaison
      - Description
    * - :doc:`api-admin-webconfig`
      - Configuration du crawl Web
@@ -402,7 +402,7 @@ Gestion de l'index
    :header-rows: 1
    :widths: 30 70
 
-   * - Endpoint
+   * - Point de terminaison
      - Description
    * - :doc:`api-admin-documents`
      - Opérations groupées sur les documents
@@ -416,13 +416,13 @@ Gestion de l'index
      - Opérations de maintenance
 
 Planificateur
-===============
+---------------
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
-   * - Endpoint
+   * - Point de terminaison
      - Description
    * - :doc:`api-admin-scheduler`
      - Planification des tâches
@@ -430,13 +430,13 @@ Planificateur
      - Obtention des journaux de tâches
 
 Gestion des utilisateurs et des droits
-=========================================
+-----------------------------------------
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
-   * - Endpoint
+   * - Point de terminaison
      - Description
    * - :doc:`api-admin-user`
      - Gestion des utilisateurs
@@ -448,24 +448,24 @@ Gestion des utilisateurs et des droits
      - Gestion des jetons API
 
 Optimisation de la recherche
-===============================
+-------------------------------
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
-   * - Endpoint
+   * - Point de terminaison
      - Description
    * - :doc:`api-admin-labeltype`
-     - Types de labels
+     - Types d'étiquettes
    * - :doc:`api-admin-tagtype`
      - Tags
    * - :doc:`api-admin-keymatch`
-     - Key Match
+     - Correspondance de clé
    * - :doc:`api-admin-boostdoc`
-     - Boost de documents
+     - Boost de document
    * - :doc:`api-admin-elevateword`
-     - Mots élevés
+     - Élever un mot
    * - :doc:`api-admin-badword`
      - Mots interdits
    * - :doc:`api-admin-relatedcontent`
@@ -476,13 +476,13 @@ Optimisation de la recherche
      - Gestion des suggestions
 
 Système
-=========
+---------
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
-   * - Endpoint
+   * - Point de terminaison
      - Description
    * - :doc:`api-admin-general`
      - Paramètres généraux
@@ -500,13 +500,13 @@ Système
      - Gestion des plugins
 
 Dictionnaire
-==============
+--------------
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
-   * - Endpoint
+   * - Point de terminaison
      - Description
    * - :doc:`api-admin-dict`
      - Gestion des dictionnaires (synonymes, mots vides, etc.)

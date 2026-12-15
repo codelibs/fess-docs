@@ -39,14 +39,14 @@ Méthode 1 : Placement direct du fichier JAR
 
 Méthode 2 : Installation depuis l'interface d'administration
 
-1. Ouvrez « Système » → « Plugins »
-2. Uploadez le fichier JAR
+1. Ouvrez « Système » → « Plugin »
+2. Téléversez le fichier JAR
 3. Redémarrez |Fess|
 
 Méthode de configuration
 ========================
 
-Configurez depuis l'interface d'administration : « Crawler » → « DataStore » → « Nouveau ».
+Configurez depuis l'interface d'administration : « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -59,9 +59,9 @@ Configuration de base
      - Exemple de configuration
    * - Nom
      - Company Box Storage
-   * - Nom du handler
+   * - Nom du gestionnaire
      - BoxDataStore
-   * - Actif
+   * - Activé
      - Oui
 
 Configuration des paramètres
@@ -172,7 +172,7 @@ Paramètres de connexion (optionnels)
      - Numéro de port du proxy HTTP
    * - ``refresh_token_interval``
      - ``3540``
-     - Intervalle de renouvellement du token (en secondes). Par défaut 59 minutes.
+     - Intervalle de renouvellement du jeton (en secondes). Par défaut 59 minutes.
 
 Configuration du script
 -----------------------
@@ -492,7 +492,7 @@ Vérifiez que les retours à la ligne sont correctement convertis en ``\n`` :
 Impossible de récupérer les fichiers
 --------------------------------------
 
-**Symptôme** : L'exploration réussit mais 0 fichier
+**Symptôme** : L'exploration réussit mais aucun fichier n'est récupéré
 
 **Points à vérifier** :
 
@@ -504,7 +504,7 @@ Impossible de récupérer les fichiers
 Nombre de fichiers important
 -----------------------------
 
-**Symptôme** : L'exploration prend du temps ou expire
+**Symptôme** : L'exploration prend du temps ou dépasse le délai d'attente
 
 **Solution** :
 

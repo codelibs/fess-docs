@@ -213,7 +213,7 @@ Renvoie les paramètres saisis par un administrateur dans « Paramètres du thè
 - Une clé correspond à ``[A-Za-z0-9][A-Za-z0-9_.-]{0,63}`` et n'est ni ``__proto__``, ni ``constructor``, ni ``prototype``.
 - Une valeur compte 1000 caractères au maximum et ne contient pas de caractères de contrôle.
 - Seules les entrées valides sont renvoyées, 100 au maximum, dans l'ordre enregistré. Lorsqu'une clé apparaît plusieurs fois, la valeur de la dernière ligne est utilisée.
-- Ce point d'accès peut être appelé sans connexion, même lorsque « Connexion requise » est activé. Dans ce cas, un appelant anonyme reçoit un objet vide.
+- Ce point de terminaison peut être appelé sans connexion, même lorsque « Connexion requise » est activé. Dans ce cas, un appelant anonyme reçoit un objet vide.
 - Les valeurs sont visibles de tous les utilisateurs de l'interface de recherche et ne doivent donc contenir aucun secret. Un thème doit traiter les valeurs comme de simples données : ne jamais les insérer comme HTML et ne jamais les utiliser comme cible d'un lien ou d'une redirection.
 
 features
@@ -300,7 +300,7 @@ Tous les champs sont obligatoires.
      - Indique si le résumé IA (``POST /api/v2/search/summary``) est disponible : ``true`` lorsque ``rag.summary.enabled`` vaut ``true`` et qu'un LLM est disponible. Il ne dépend pas de ``rag.chat.enabled`` (voir :doc:`api-summary`).
    * - ``passkey_enabled``
      - boolean
-     - Indique si la connexion avec une clé d'accès (WebAuthn) est disponible : ``true`` lorsque ``passkey.enabled`` vaut ``true`` et que ``passkey.rp.id`` et ``passkey.origins`` contiennent des valeurs utilisables. Tant que la valeur est ``false``, tous les points d'accès sous ``/api/v2/auth/passkey`` répondent ``404`` (voir :doc:`../config/security-passkey`).
+     - Indique si la connexion avec une clé d'accès (WebAuthn) est disponible : ``true`` lorsque ``passkey.enabled`` vaut ``true`` et que ``passkey.rp.id`` et ``passkey.origins`` contiennent des valeurs utilisables. Tant que la valeur est ``false``, tous les points de terminaison sous ``/api/v2/auth/passkey`` répondent ``404`` (voir :doc:`../config/security-passkey`).
 
 sort_options
 ~~~~~~~~~~~~

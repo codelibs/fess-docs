@@ -18,20 +18,20 @@ Obtenir un thème
 
 Les thèmes développés par le projet |Fess| sont publiés sous forme d'archives ZIP sous
 https://maven.codelibs.org/release/org/codelibs/fess/themes/ , en
-``<name>/<version>/<name>-<version>.zip``, avec une somme ``.sha1`` à côté de chacune.
+``<name>/<version>/<name>-<version>.zip``, avec une somme de contrôle ``.sha1`` à côté de chacune.
 
 La version d'un thème indique la ligne |Fess| qu'il vise : ``15.11.0`` est un thème pour
 |Fess| 15.11, et ``minFessVersion`` dit la même chose. Il n'existe pas de champ de borne
 supérieure. Une archive publiée ne change jamais : une borne supérieure ne pourrait donc pas être
-ajoutée après coup pour un thème qui cesse de fonctionner sur un |Fess| plus récent. Ne pas le
-publier pour cette ligne dit la même chose, au moment où on le sait.
+ajoutée après coup pour un thème qui cesse de fonctionner sur un |Fess| plus récent. Ne pas publier
+de thème pour cette ligne dit la même chose, dès que l'on s'en rend compte.
 
 Il y a trois façons d'en installer un.
 
 * L'installer depuis le dépôt sur cette page, comme décrit dans `Installation depuis le dépôt`_
   ci-dessous.
 * ``bin/fess-setup install theme <name>`` télécharge le thème construit pour ce |Fess|, le
-  vérifie contre la somme publiée et l'installe. Voir :doc:`../install/fess-setup`.
+  vérifie avec la somme de contrôle publiée et l'installe. Voir :doc:`../install/fess-setup`.
 * Télécharger le ZIP et le téléverser depuis cette page, comme décrit dans
   `Téléversement d'un thème`_.
 
@@ -91,7 +91,7 @@ Dans la section « Installer le thème » située sous la liste, choisissez le t
 
 Lorsque l'index du dépôt ne peut pas être lu ou qu'aucun thème n'est publié, la section affiche un message à la place. Installez alors le thème en téléversant son fichier ZIP (voir `Téléversement d'un thème`_).
 
-Le ZIP est téléchargé depuis le dépôt, vérifié contre sa somme ``.sha1`` publiée, puis installé de la même manière qu'un téléversement ; les mêmes vérifications s'appliquent donc. Définissez ensuite le thème comme thème par défaut pour l'utiliser.
+Le ZIP est téléchargé depuis le dépôt, vérifié avec sa somme de contrôle ``.sha1`` publiée, puis installé de la même manière qu'un téléversement ; les mêmes vérifications s'appliquent donc. Définissez ensuite le thème comme thème par défaut pour l'utiliser.
 
 
 Téléversement d'un thème

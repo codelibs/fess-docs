@@ -51,10 +51,10 @@ Boutons
 - **Créer en continu** : enregistre la configuration de crawl et revient à ce formulaire pour que vous puissiez en enregistrer une autre.
 - **Annuler** : revient à la page Configuration facile sans enregistrer.
 
-Crawler
--------
+Robot d'exploration
+-------------------
 
-Pour démarrer le crawler |Fess|, cliquez sur le bouton Démarrer le crawl. Si vous ne souhaitez pas encore crawler, cliquez sur le bouton Ignorer.
+Pour démarrer le crawler |Fess|, cliquez sur le bouton Démarrer l'exploration. Si vous ne souhaitez pas encore crawler, cliquez sur le bouton Ignorer.
 
 |image2|
 

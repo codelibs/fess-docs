@@ -44,14 +44,14 @@ Prérequis
 Installation du plugin
 ----------------------
 
-Installez depuis l'interface d'administration via "Système" -> "Plugins", ou exécutez ``bin/fess-setup install plugin fess-ds-wikipedia``
+Installez depuis l'interface d'administration via « Système » → « Plugin », ou exécutez ``bin/fess-setup install plugin fess-ds-wikipedia``
 puis redémarrez |Fess|.
 Consultez :doc:`../../admin/plugin-guide` pour plus de détails.
 
 Configuration
 =============
 
-Configurez depuis l'interface d'administration via "Crawler" -> "Data Store" -> "Nouveau".
+Configurez depuis l'interface d'administration via « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -372,8 +372,8 @@ Le dump ne peut pas être lu
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs Data Store
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration Data Store
+- :doc:`ds-overview` - Aperçu des connecteurs DataStore
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
 - :doc:`../../admin/plugin-guide` - Guide de gestion des plugins
 - `Wikimedia Downloads <https://dumps.wikimedia.org/>`_
 - `CirrusSearch index dumps <https://dumps.wikimedia.org/other/cirrus_search_index/>`_

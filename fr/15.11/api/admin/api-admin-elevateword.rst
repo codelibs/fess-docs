@@ -5,7 +5,7 @@ ElevateWord API
 Vue d'ensemble
 ==============
 
-L'API ElevateWord permet de gérer les mots élevés (manipulation du classement de recherche pour des mots-clés spécifiques) dans |Fess|.
+L'API ElevateWord permet de gérer les mots à élever (manipulation du classement de recherche pour des mots-clés spécifiques) dans |Fess|.
 Vous pouvez placer des documents spécifiques en haut ou en bas des résultats pour certaines requêtes de recherche.
 
 URL de base
@@ -15,8 +15,8 @@ URL de base
 
     /api/admin/elevateword
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -27,28 +27,28 @@ Liste des endpoints
      - Description
    * - GET
      - /settings
-     - Obtention de la liste des mots élevés
+     - Obtention de la liste des mots à élever
    * - GET
      - /setting/{id}
-     - Obtention d'un mot élevé
+     - Obtention d'un mot à élever
    * - POST
      - /setting
-     - Création d'un mot élevé
+     - Création d'un mot à élever
    * - PUT
      - /setting
-     - Mise à jour d'un mot élevé
+     - Mise à jour d'un mot à élever
    * - DELETE
      - /setting/{id}
-     - Suppression d'un mot élevé
+     - Suppression d'un mot à élever
    * - POST
      - /upload
-     - Téléversement CSV des mots élevés
+     - Téléversement CSV des mots à élever
    * - GET
      - /download
-     - Téléchargement CSV des mots élevés
+     - Téléchargement CSV des mots à élever
 
-Obtention de la liste des mots élevés
-======================================
+Obtention de la liste des mots à élever
+=======================================
 
 Requête
 -------
@@ -79,7 +79,7 @@ Paramètres
    * - ``id``
      - String
      - Non
-     - Filtre par correspondance exacte sur l'ID du mot élevé
+     - Filtre par correspondance exacte sur l'ID du mot à élever
 
 Ces paramètres sont indiqués dans le corps JSON de la requête (par exemple ``{"size": 50, "page": 1}``). Les valeurs indiquées dans la chaîne de requête de l'URL (par exemple ``?size=50``) sont ignorées ; si elles ne figurent pas dans le corps, les 25 premiers éléments sont donc toujours retournés.
 
@@ -105,8 +105,8 @@ Réponse
       }
     }
 
-Obtention d'un mot élevé
-=========================
+Obtention d'un mot à élever
+===========================
 
 Requête
 -------
@@ -134,8 +134,8 @@ Réponse
       }
     }
 
-Création d'un mot élevé
-=========================
+Création d'un mot à élever
+==========================
 
 Requête
 -------
@@ -182,7 +182,7 @@ Description des champs
      - Valeur de boost (valeur initiale du formulaire : 100.0)
    * - ``label_type_ids``
      - Non
-     - ID des labels cibles (tableau de chaînes)
+     - ID des étiquettes cibles (tableau de chaînes)
 
 Réponse
 -------
@@ -197,8 +197,8 @@ Réponse
       }
     }
 
-Mise à jour d'un mot élevé
-============================
+Mise à jour d'un mot à élever
+=============================
 
 Requête
 -------
@@ -227,7 +227,7 @@ Corps de la requête
 
    Lors de la mise à jour, les champs suivants sont requis en plus des champs utilisés pour la création :
 
-   - ``id`` - ID du mot élevé à mettre à jour
+   - ``id`` - ID du mot à élever à mettre à jour
    - ``version_no`` - Numéro de version pour le verrouillage optimiste. Indiquez la valeur obtenue via ``GET /setting/{id}``.
 
 Réponse
@@ -243,8 +243,8 @@ Réponse
       }
     }
 
-Suppression d'un mot élevé
-============================
+Suppression d'un mot à élever
+=============================
 
 Requête
 -------
@@ -266,10 +266,10 @@ Réponse
       }
     }
 
-Téléversement CSV des mots élevés
+Téléversement CSV des mots à élever
 ====================================
 
-Enregistre en masse des mots élevés depuis un fichier CSV. Le fichier est envoyé en ``multipart/form-data``. L'import est exécuté de manière asynchrone côté serveur.
+Enregistre en masse des mots à élever depuis un fichier CSV. Le fichier est envoyé en ``multipart/form-data``. L'import est exécuté de manière asynchrone côté serveur.
 
 Requête
 -------
@@ -291,7 +291,7 @@ Paramètres
      - Description
    * - ``elevateWordFile``
      - Oui
-     - Fichier CSV des mots élevés à téléverser
+     - Fichier CSV des mots à élever à téléverser
 
 Réponse
 -------
@@ -304,10 +304,10 @@ Réponse
       }
     }
 
-Téléchargement CSV des mots élevés
+Téléchargement CSV des mots à élever
 =====================================
 
-Télécharge les mots élevés enregistrés sous forme de fichier CSV (``elevate.csv``). La réponse est un flux ``application/octet-stream``.
+Télécharge les mots à élever enregistrés sous forme de fichier CSV (``elevate.csv``). La réponse est un flux ``application/octet-stream``.
 
 Requête
 -------
@@ -333,8 +333,8 @@ Exemples d'utilisation
            "permissions": "{role}guest"
          }'
 
-Élévation vers un label spécifique
--------------------------------------
+Élévation vers une étiquette spécifique
+---------------------------------------
 
 .. code-block:: bash
 
@@ -372,4 +372,4 @@ Informations complémentaires
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
 - :doc:`api-admin-keymatch` - API KeyMatch
 - :doc:`api-admin-boostdoc` - API BoostDoc
-- :doc:`../../admin/elevateword-guide` - Guide de gestion des mots élevés
+- :doc:`../../admin/elevateword-guide` - Guide de gestion des mots à élever

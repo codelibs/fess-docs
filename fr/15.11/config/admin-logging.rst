@@ -1,18 +1,18 @@
-==================
+==========================
 Configuration des journaux
-==================
+==========================
 
 Aperçu
-====
+======
 
 |Fess| génère plusieurs fichiers journaux pour enregistrer l'état de fonctionnement du système et les informations d'erreur.
 Une configuration appropriée des journaux facilite le dépannage et la surveillance du système.
 
 Types de fichiers journaux
-==================
+==========================
 
 Fichiers journaux principaux
-------------------
+----------------------------
 
 Les principaux fichiers journaux générés par |Fess| sont les suivants.
 
@@ -42,7 +42,7 @@ Les principaux fichiers journaux générés par |Fess| sont les suivants.
      - Journaux d'audit pour l'authentification des utilisateurs, connexion/déconnexion, opérations importantes
 
 Emplacement des fichiers journaux
-------------------
+---------------------------------
 
 **Pour l'installation Zip :**
 
@@ -57,7 +57,7 @@ Emplacement des fichiers journaux
     /var/log/fess/
 
 Vérification des journaux lors du dépannage
-----------------------------------
+-------------------------------------------
 
 En cas de problème, vérifiez les journaux en suivant ces étapes.
 
@@ -90,10 +90,10 @@ En cas de problème, vérifiez les journaux en suivant ces étapes.
        grep -B 10 -A 10 "OutOfMemoryError" /var/log/fess/fess.log
 
 Configuration du niveau de journalisation
-================
+=========================================
 
 À propos des niveaux de journalisation
---------------
+--------------------------------------
 
 Les niveaux de journalisation contrôlent le niveau de détail des journaux générés.
 
@@ -117,7 +117,7 @@ Les niveaux de journalisation contrôlent le niveau de détail des journaux gén
      - Informations de trace (le plus détaillé)
 
 Niveaux de journalisation recommandés
---------------
+-------------------------------------
 
 .. list-table::
    :header-rows: 1
@@ -140,7 +140,7 @@ Niveaux de journalisation recommandés
      - Activer temporairement les journaux détaillés
 
 Modification via l'interface d'administration
-------------------
+---------------------------------------------
 
 La méthode la plus simple consiste à modifier via l'interface d'administration.
 
@@ -155,18 +155,18 @@ La méthode la plus simple consiste à modifier via l'interface d'administration
    Pour des modifications permanentes, éditez ``FESS_LOG_LEVEL`` dans ``fess.in.sh``.
 
 Modification via le fichier de configuration
-----------------------
+--------------------------------------------
 
 Pour une configuration plus détaillée des journaux, modifiez le fichier de configuration Log4j2.
 
 Emplacement du fichier de configuration
-~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - **Installation Zip** : ``app/WEB-INF/classes/log4j2.xml``
 - **Paquets RPM/DEB** : ``/usr/share/fess/app/WEB-INF/classes/log4j2.xml``
 
 Exemples de configuration de base
-~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **Niveau de journalisation par défaut :**
 
@@ -198,7 +198,7 @@ Vous pouvez également spécifier un niveau directement au lieu d'utiliser la va
    ne les utilisez pas en environnement de production. Cela affecte l'espace disque et les performances.
 
 Configuration via les variables d'environnement
-~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Vous pouvez également spécifier le niveau de journalisation lors du démarrage du système.
 Sous Linux, configurez ``FESS_LOG_LEVEL`` dans ``fess.in.sh``.
@@ -219,7 +219,7 @@ La valeur par défaut est ``warn``.
        set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.log.level=debug
 
 Configuration des journaux d'exploration
-====================
+========================================
 
 Les journaux d'exploration sont générés au niveau ``INFO`` par défaut.
 
@@ -244,20 +244,20 @@ Valeurs configurables :
 - ``TRACE``
 
 Rotation des journaux
-==================
+=====================
 
 Aperçu
-----
+------
 
 Les fichiers journaux grossissent avec le temps, une rotation régulière (gestion des générations) est donc nécessaire.
 
 Rotation automatique avec Log4j2
--------------------------------
+--------------------------------
 
 |Fess| utilise le RollingFileAppender de Log4j2 pour effectuer automatiquement la rotation des journaux.
 
 Configuration par défaut
-~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 - **Taille du fichier** : Rotation lorsque 100 Mo sont dépassés
 - **Nombre de générations conservées** : Maximum 10 fichiers pour une même date
@@ -305,7 +305,7 @@ Exemple de fichier de configuration (``log4j2.xml``) :
     </RollingFile>
 
 Configuration de rotation quotidienne
-~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Pour une rotation quotidienne plutôt que par taille :
 
@@ -322,7 +322,7 @@ Pour une rotation quotidienne plutôt que par taille :
     </RollingFile>
 
 Configuration de compression
-~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Pour compresser automatiquement lors de la rotation :
 
@@ -372,15 +372,15 @@ Explication de la configuration :
 - ``create 0644 fess fess`` : Permissions et propriétaire du nouveau fichier journal
 
 Surveillance des journaux
-========
+=========================
 
 En environnement de production, il est recommandé de surveiller les fichiers journaux pour détecter rapidement les erreurs.
 
 Modèles de journaux à surveiller
-----------------------
+--------------------------------
 
 Modèles d'erreurs importants
-~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Journaux de niveau ``ERROR`` et ``FATAL``
 - ``OutOfMemoryError``
@@ -411,7 +411,7 @@ Vérifiez périodiquement les deux points suivants avec une surveillance externe
 - Heure de la dernière fin de crawl : vérifiez-la avec le journal des tâches (``end_time`` de ``GET /api/admin/joblog/logs`` ; voir :doc:`../api/admin/api-admin-joblog`) et déclenchez une alerte si elle n'a pas été mise à jour dans l'intervalle prévu.
 
 Surveillance en temps réel
-----------------
+--------------------------
 
 Surveillance en temps réel avec la commande tail :
 
@@ -426,7 +426,7 @@ Surveillance simultanée de plusieurs fichiers journaux :
     tail -f /var/log/fess/*.log
 
 Exemples d'outils de surveillance
---------------
+---------------------------------
 
 **Logwatch**
 
@@ -467,7 +467,7 @@ Collecte et transfert de journaux.
 Surveillance des métriques et alertes.
 
 Configuration des alertes
-------------
+-------------------------
 
 Exemple de notification lors de la détection d'erreur :
 
@@ -480,7 +480,7 @@ Exemple de notification lors de la détection d'erreur :
     done
 
 Format des journaux
-================
+===================
 
 Format par défaut
 ----------------------
@@ -493,18 +493,17 @@ Format de journal par défaut de |Fess| :
 
 Explication de chaque élément :
 
-- ``%d{ISO8601}`` : Horodatage (format ISO8601)
+- ``%d`` : Horodatage
 - ``[%t]`` : Nom du thread
 - ``%-5p`` : Niveau de journalisation (largeur de 5 caractères, aligné à gauche)
-- ``%c`` : Nom du logger (nom du paquet)
-- ``%m`` : Message
+- ``%msg`` : Message
 - ``%n`` : Saut de ligne
 
 Exemples de formats personnalisés
-----------------------
+---------------------------------
 
 Sortie des journaux au format JSON
-~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -513,7 +512,7 @@ Sortie des journaux au format JSON
     </PatternLayout>
 
 Inclure des informations plus détaillées
-~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -526,7 +525,7 @@ Informations supplémentaires :
 - ``%L`` : Numéro de ligne
 
 Impact sur les performances
-======================
+===========================
 
 La sortie des journaux affecte les E/S disque et les performances.
 
@@ -560,7 +559,7 @@ Bonnes pratiques
    Configurer le niveau de journalisation en fonction de l'environnement.
 
 Mesure des performances
-------------------
+-----------------------
 
 Mesurer l'impact de la sortie des journaux :
 
@@ -576,7 +575,7 @@ Dépannage
 ======================
 
 Les journaux ne sont pas générés
-------------------
+--------------------------------
 
 **Causes et solutions :**
 
@@ -614,7 +613,7 @@ Les journaux ne sont pas générés
        restorecon -R /var/log/fess/
 
 Le fichier journal devient trop volumineux
-------------------------------
+------------------------------------------
 
 1. **Ajuster le niveau de journalisation**
 
@@ -645,7 +644,7 @@ Le fichier journal devient trop volumineux
        find /var/log/fess/ -name "*.log.*" -mtime +7 -delete
 
 Impossible de trouver un journal spécifique
-------------------------
+-------------------------------------------
 
 1. **Vérifier le niveau de journalisation**
 
@@ -682,7 +681,7 @@ Impossible de trouver un journal spécifique
        systemctl reload fess
 
 Caractères corrompus dans les journaux
-------------------------
+--------------------------------------
 
 1. **Configuration de l'encodage**
 
@@ -700,10 +699,10 @@ Caractères corrompus dans les journaux
        export LC_ALL=ja_JP.UTF-8
 
 Informations de référence
-========
+=========================
 
-- :doc:`admin-log-notification` - Configuration des notifications de log
+- :doc:`admin-log-notification` - Configuration de la notification des journaux
 - :doc:`setup-memory` - Configuration de la mémoire
-- :doc:`crawler-advanced` - Configuration avancée de l'explorateur
+- :doc:`crawler-advanced` - Configuration avancée du crawler
 - :doc:`admin-index-backup` - Sauvegarde de l'index
 - `Documentation Log4j2 <https://logging.apache.org/log4j/2.x/>`_

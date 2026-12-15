@@ -31,8 +31,8 @@ URL de base
 
     /api/admin/suggest
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1

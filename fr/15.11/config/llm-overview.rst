@@ -110,7 +110,7 @@ La fonctionnalité de mode de recherche IA fonctionne selon le flux suivant.
 2. **Analyse d'intention (intent)** : Le LLM analyse la question de l'utilisateur et extrait les mots-clés de recherche
 3. **Exécution de la recherche (search)** : Recherche de documents pertinents avec le moteur de recherche |Fess|
 4. **Évaluation des résultats (evaluate)** : Le LLM évalue la pertinence des résultats de recherche et sélectionne les meilleurs documents
-5. **Regénération de requête (si nécessaire)** : Lorsqu'aucun résultat n'est trouvé ou qu'aucun document pertinent n'est identifié lors de l'évaluation, le LLM régénère la requête et relance la recherche
+5. **Régénération de requête (si nécessaire)** : Lorsqu'aucun résultat n'est trouvé ou qu'aucun document pertinent n'est identifié lors de l'évaluation, le LLM régénère la requête et relance la recherche
 6. **Récupération du contenu (fetch)** : Récupération du corps des documents sélectionnés
 7. **Génération de réponse (answer)** : Le LLM génère une réponse à partir des documents récupérés (avec rendu Markdown)
 8. **Citation des sources** : La réponse inclut des liens vers les documents sources
@@ -118,7 +118,7 @@ La fonctionnalité de mode de recherche IA fonctionne selon le flux suivant.
 .. note::
 
    Le traitement interne est composé de cinq phases : ``intent``, ``search``, ``evaluate``, ``fetch`` et ``answer``. La progression de chaque phase est notifiée au client par streaming (SSE).
-   La regénération de requête n'est pas une phase indépendante ; elle est notifiée comme un repli de la phase ``search``, après quoi la phase ``search`` est réexécutée.
+   La régénération de requête n'est pas une phase indépendante ; elle est notifiée comme un repli de la phase ``search``, après quoi la phase ``search`` est réexécutée.
 
 .. note::
 
@@ -370,9 +370,9 @@ Liste des types de prompt
    * - Réponse directe
      - ``direct``
      - Génère une réponse directe sans passer par la recherche (non appelé dans la version actuelle)
-   * - Regénération de requête
+   * - Régénération de requête
      - ``queryregeneration``
-     - Regénère la requête lorsqu'aucun résultat de recherche n'est trouvé
+     - Régénère la requête lorsqu'aucun résultat de recherche n'est trouvé
 
 Modèles de configuration
 -------------------------

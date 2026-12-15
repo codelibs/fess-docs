@@ -38,7 +38,7 @@ autorisé. Mais comme il ne peut pas être compilé en tant qu'expression, il es
 réinterprété comme un bloc d'instructions et s'exécute comme un script valide.
 
 Aux endroits où chaque ligne est traitée comme une expression unique, comme dans les
-scripts Data Store, un script compose de plusieurs instructions ne peut pas être utilisé.
+scripts Data Store, un script composé de plusieurs instructions ne peut pas être utilisé.
 Aux endroits où l'ensemble du script est évalué, comme dans les tâches planifiées, vous
 pouvez librement utiliser des instructions multi-lignes, des déclarations de variables
 ``let`` / ``const`` et des structures de contrôle.
@@ -156,7 +156,7 @@ Conditions
     }
 
     // Opérateur ternaire
-    data.count > 0 ? "Present" : "Absent"
+    data.count > 0 ? "Présent" : "Absent"
 
     // Valeur par défaut (opérateur OR logique ; JavaScript n'a pas d'opérateur Elvis)
     data.title || "Sans titre"
@@ -213,7 +213,7 @@ Génération d'URL
 
 ::
 
-    // Generation d'URL basee sur l'ID
+    // Génération d'URL basée sur l'ID
     url="https://example.com/article/" + data.id
 
     // Combinaison de plusieurs champs
@@ -230,7 +230,7 @@ Traitement du contenu
     // Suppression des balises HTML
     content=data.html_content.replace(/<[^>]+>/g, "")
 
-    // Concatenation de plusieurs champs
+    // Concaténation de plusieurs champs
     content=data.title + "\n" + data.description + "\n" + data.body
 
     // Limitation de longueur
@@ -241,7 +241,7 @@ Traitement des dates
 
 ::
 
-    // Analyse de date (expression unique utilisant FQCN ; l'interoperabilite Java utilise la meme notation qu'en Groovy)
+    // Analyse de date (expression unique utilisant FQCN ; l'interopérabilité Java utilise la même notation qu'en Groovy)
     last_modified=new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss").parse(data.date_string)
 
     // Conversion depuis un timestamp Unix (le suffixe L des littéraux long n'est pas nécessaire ; utilisez le FQCN java.util.Date)
@@ -275,7 +275,7 @@ Les objets disponibles dans les scripts varient en fonction du contexte d'exécu
    * - Data Store
      - (spécifique au connecteur)
      - Variables d'enregistrement de données fournies par chaque data store. Le nom de la variable dépend du connecteur
-   * - Mappage de chemins
+   * - Mappage de chemin
      - ``url`` , ``matcher``
      - La chaîne URL à convertir et le résultat de la correspondance par expression régulière ( ``Matcher`` ). Disponible lorsque le remplacement porte le préfixe du nom d'un moteur enregistré, par exemple ``javascript:`` (alias ``js:``, ``sai:``)
    * - Boost de document
@@ -322,10 +322,10 @@ Exécution séquentielle de plusieurs jobs
 
     const results = [];
 
-    // Mise a jour des suggestions
+    // Mise à jour des suggestions
     results.push(container.getComponent("suggestJob").logLevel("info").sessionId("SUGGEST").execute(executor));
 
-    // Execution du crawl
+    // Exécution du crawl
     results.push(container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor));
 
     return results.join("\n");
@@ -403,7 +403,7 @@ Exécution de recherche
 ::
 
     const searchHelper = container.getComponent("searchHelper");
-    // Configurer les parametres de recherche et executer
+    // Configurer les paramètres de recherche et exécuter
 
 Gestion des erreurs
 ====================
@@ -492,7 +492,7 @@ La syntaxe suivante, propre à Groovy, doit être réécrite pour JavaScript.
 Interopérabilité Java
 ----------------------
 
-La notation de l'interopérabilité Java est la même que celle de Nashorn, et diffère peu
+La notation de l'interopérabilité Java suit celle de Nashorn, et diffère peu
 de celle de Groovy. Les appels de constructeurs entièrement qualifiés tels que
 ``new java.io.File(...)``, ``java.lang.System.getProperty(...)`` et
 ``new org.codelibs.fess.job.IndexExportJob()`` se résolvent tels quels.

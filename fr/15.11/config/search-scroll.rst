@@ -180,10 +180,10 @@ Vous pouvez récupérer uniquement les documents appartenant à une étiquette s
    consultation ne sont pas inclus dans les résultats.
 
 .. warning::
-   Par défaut, l'endpoint de la recherche par défilement ne requiert pas d'authentification
+   Par défaut, le point de terminaison de la recherche par défilement ne requiert pas d'authentification
    (tout le monde peut y accéder). Cependant, les documents renvoyés sont filtrés par le
    contrôle d'accès basé sur les rôles décrit ci-dessus. Si vous souhaitez restreindre l'accès
-   à l'endpoint lui-même, configurez une restriction par adresse IP ou une authentification
+   au point de terminaison lui-même, configurez une restriction par adresse IP ou une authentification
    via un proxy inverse.
 
 Format de réponse
@@ -211,8 +211,8 @@ Chaque ligne représente un document encapsulé dans le format ``{"data": {...}}
 Comportement en cas d'erreur
 ------------------------------
 
-Si une erreur survient côté serveur après le début de l'envoi du flux, une ligne terminatrice
-d'erreur est émise sur la dernière ligne de la réponse, comme suit :
+Si une erreur survient côté serveur après le début de l'envoi du flux, une ligne d'erreur
+finale est émise sur la dernière ligne de la réponse, comme suit :
 
 ::
 
@@ -222,7 +222,7 @@ d'erreur est émise sur la dernière ligne de la réponse, comme suit :
    Côté client, vous pouvez déterminer si « le flux s'est terminé normalement » ou si
    « une erreur est survenue côté serveur en cours de traitement » en vérifiant si la
    dernière ligne contient la clé ``error``. Notez que si l'écriture de la ligne
-   terminatrice d'erreur elle-même échoue, cette ligne ne sera pas émise et le flux
+   d'erreur finale elle-même échoue, cette ligne ne sera pas émise et le flux
    se terminera en cours de route ; traitez donc également les déconnexions inattendues
    comme des erreurs.
 
@@ -401,7 +401,7 @@ Restrictions d'accès
 ----------------------
 
 Étant donné que la recherche par défilement renvoie de grandes quantités de données, veuillez configurer des restrictions d'accès appropriées.
-L'endpoint lui-même ne requiert pas d'authentification par défaut ; envisagez les mesures suivantes si nécessaire.
+Le point de terminaison lui-même ne requiert pas d'authentification par défaut ; envisagez les mesures suivantes si nécessaire.
 
 1. **Restriction par adresse IP**
 

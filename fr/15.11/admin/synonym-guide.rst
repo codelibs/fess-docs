@@ -36,7 +36,7 @@ Paramètres de configuration
 ---------------------------
 
 Concernant la création d'index, comme la configuration standard est bi-gram, il est nécessaire de s'assurer que le mot après conversion ne soit pas un caractère unique.
-De plus, lors de l'enregistrement de synonymes, il est nécessaire de s'enregistrer comme suit :
+De plus, lors de l'enregistrement de synonymes, il est nécessaire d'enregistrer les mots comme suit :
 
 * Enregistrer les hiragana en katakana
 * Enregistrer les petits katakana en grands katakana

@@ -47,8 +47,8 @@ Obtention de la clé API
 ------------------------
 
 1. Accédez à `Google AI Studio <https://aistudio.google.com/>`__
-2. Cliquez sur "Get API key"
-3. Sélectionnez "Create API key"
+2. Cliquez sur « Get API key »
+3. Sélectionnez « Create API key »
 4. Sélectionnez ou créez un projet
 5. Enregistrez la clé API générée en lieu sûr
 
@@ -56,7 +56,7 @@ Obtention de la clé API
    La clé API est une information confidentielle. Faites attention aux points suivants :
 
    - Ne pas la commiter dans un système de gestion de versions
-   - Ne pas l'afficher dans les logs
+   - Ne pas l'afficher dans les journaux
    - La gérer via des variables d'environnement ou des fichiers de configuration sécurisés
 
 Installation du plugin
@@ -89,61 +89,61 @@ Ajoutez la configuration d'activation de la fonctionnalité de mode de recherche
 
 ::
 
-    # Activer la fonctionnalite de mode de recherche IA
+    # Activer la fonctionnalité de mode de recherche IA
     rag.chat.enabled=true
 
 Configuration du fournisseur LLM
 ----------------------------------
 
-Le nom du fournisseur LLM ( ``rag.llm.name`` ) se configure via l'administration (Administration > Système > General) ou dans ``system.properties``. Les paramètres spécifiques à Gemini se décrivent dans ``fess_config.properties``.
+Le nom du fournisseur LLM ( ``rag.llm.name`` ) se configure via l'administration (Administration > Système > Général) ou dans ``system.properties``. Les paramètres spécifiques à Gemini se décrivent dans ``fess_config.properties``.
 
 Configuration minimale
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-``system.properties`` (configurable également via Administration > Système > General) :
+``system.properties`` (configurable également via Administration > Système > Général) :
 
 ::
 
-    # Definir le fournisseur LLM sur Gemini
+    # Définir le fournisseur LLM sur Gemini
     rag.llm.name=gemini
 
 ``app/WEB-INF/conf/fess_config.properties`` :
 
 ::
 
-    # Activer la fonctionnalite de mode de recherche IA
+    # Activer la fonctionnalité de mode de recherche IA
     rag.chat.enabled=true
 
-    # Cle API Gemini
+    # Clé API Gemini
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
-    # Modele a utiliser
+    # Modèle à utiliser
     rag.llm.gemini.model=gemini-3.1-flash-lite-preview
 
 Configuration recommandée (environnement de production)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``system.properties`` (configurable également via Administration > Système > General) :
+``system.properties`` (configurable également via Administration > Système > Général) :
 
 ::
 
-    # Definir le fournisseur LLM sur Gemini
+    # Définir le fournisseur LLM sur Gemini
     rag.llm.name=gemini
 
 ``app/WEB-INF/conf/fess_config.properties`` :
 
 ::
 
-    # Activer la fonctionnalite de mode de recherche IA
+    # Activer la fonctionnalité de mode de recherche IA
     rag.chat.enabled=true
 
-    # Cle API Gemini
+    # Clé API Gemini
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
-    # Configuration du modele (utiliser le modele rapide)
+    # Configuration du modèle (utiliser le modèle rapide)
     rag.llm.gemini.model=gemini-3-flash-preview
 
-    # Point de terminaison API (generalement pas besoin de modifier)
+    # Point de terminaison API (généralement pas besoin de modifier)
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta
 
     # Configuration du timeout
@@ -334,19 +334,19 @@ Exemple de configuration
 
 ::
 
-    # Configuration de la temperature pour la generation de reponse
+    # Configuration de la température pour la génération de réponse
     rag.llm.gemini.answer.temperature=0.7
 
-    # Nombre maximum de tokens pour la generation de resume
+    # Nombre maximum de tokens pour la génération de résumé
     rag.llm.gemini.summary.max.tokens=2048
 
-    # Nombre maximum de caracteres du contexte pour la generation de reponse
+    # Nombre maximum de caractères du contexte pour la génération de réponse
     rag.llm.gemini.answer.context.max.chars=16000
 
-    # Nombre maximum de caracteres du contexte pour la generation de resume
+    # Nombre maximum de caractères du contexte pour la génération de résumé
     rag.llm.gemini.summary.context.max.chars=16000
 
-    # Nombre maximum de caracteres du contexte pour la generation de FAQ
+    # Nombre maximum de caractères du contexte pour la génération de FAQ
     rag.llm.gemini.faq.context.max.chars=10000
 
 .. note::
@@ -363,10 +363,10 @@ Le budget de réflexion se configure par type de prompt dans ``fess_config.prope
 
 ::
 
-    # Budget de reflexion pour la generation de reponse
+    # Budget de réflexion pour la génération de réponse
     rag.llm.gemini.answer.thinking.budget=1024
 
-    # Budget de reflexion pour la generation de resume
+    # Budget de réflexion pour la génération de résumé
     rag.llm.gemini.summary.thinking.budget=1024
 
 Mappage selon la génération du modèle
@@ -419,7 +419,7 @@ inclut un overlay Gemini (``compose-gemini.yaml``). Étapes minimales :
     export GEMINI_API_KEY="AIzaSy..."
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-gemini.yaml up -d
 
-``compose-gemini.yaml`` réécrit pour transmettre la clé API par une variable d'environnement (référence pour un setup équivalent) :
+``compose-gemini.yaml`` réécrit pour transmettre la clé API par une variable d'environnement (référence pour une configuration équivalente) :
 
 .. code-block:: yaml
 
@@ -435,9 +435,9 @@ Points clés :
 - ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` fait que ``run.sh`` télécharge automatiquement le plugin JAR et le place dans ``app/WEB-INF/plugin/``
 - ``-Dfess.config.rag.chat.enabled=true`` active le mode de recherche IA
 - La variable d'environnement ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` définit la clé API, ``-Dfess.config.rag.llm.gemini.model=...`` choisit le modèle
-- ``-Dfess.system.rag.llm.name=gemini`` n'agit que comme valeur par défaut initiale avant qu'une valeur ne soit persistée dans OpenSearch. Après démarrage, le paramètre peut aussi être modifié sous Administration > Système > General (section RAG)
+- ``-Dfess.system.rag.llm.name=gemini`` n'agit que comme valeur par défaut initiale avant qu'une valeur ne soit persistée dans OpenSearch. Après démarrage, le paramètre peut aussi être modifié sous Administration > Système > Général (section RAG)
 
-Si l'accès Internet passe par un proxy, spécifiez la configuration ``http.proxy.*`` de |Fess| via ``FESS_JAVA_OPTS`` (voir la section "Utilisation via un proxy HTTP" ci-dessous).
+Si l'accès Internet passe par un proxy, spécifiez la configuration ``http.proxy.*`` de |Fess| via ``FESS_JAVA_OPTS`` (voir la section « Utilisation via un proxy HTTP » ci-dessous).
 
 Environnement systemd
 ----------------------
@@ -539,7 +539,7 @@ Cette caractéristique permet d'inclure davantage de résultats de recherche dan
 
 ::
 
-    # Inclure davantage de documents dans le contexte (a configurer dans fess_config.properties)
+    # Inclure davantage de documents dans le contexte (à configurer dans fess_config.properties)
     rag.llm.gemini.answer.context.max.chars=20000
 
 Estimation des coûts
@@ -578,7 +578,7 @@ Configurez la propriété suivante dans ``fess_config.properties``.
 
 ::
 
-    # Nombre maximum de requetes simultanees (par defaut : 5)
+    # Nombre maximum de requêtes simultanées (par défaut : 5)
     rag.llm.gemini.max.concurrent.requests=5
 
 Cette configuration permet d'éviter les requêtes excessives vers l'API Google AI et de prévenir les erreurs de limitation de débit.
@@ -590,7 +590,7 @@ L'API Google AI dispose d'une offre gratuite avec les limites suivantes :
 
 - Requêtes/minute : 15 RPM
 - Tokens/minute : 1 million TPM
-- Requêtes/jour : 1,500 RPD
+- Requêtes/jour : 1 500 RPD
 
 Lors de l'utilisation de l'offre gratuite, il est recommandé de configurer ``rag.llm.gemini.max.concurrent.requests`` à une valeur basse.
 
@@ -612,7 +612,7 @@ Erreur d'authentification
 Erreur de limitation de débit
 -------------------------------
 
-**Symptôme** : Erreur "429 Resource has been exhausted"
+**Symptôme** : Erreur « 429 Resource has been exhausted »
 
 **Solution** :
 
@@ -649,7 +649,7 @@ Timeout
 Configuration de débogage
 --------------------------
 
-Pour investiguer les problèmes, ajustez le niveau de log de |Fess| pour afficher des logs détaillés liés à Gemini.
+Pour investiguer les problèmes, ajustez le niveau de journalisation de |Fess| pour afficher des journaux détaillés liés à Gemini.
 
 ``app/WEB-INF/classes/log4j2.xml`` :
 

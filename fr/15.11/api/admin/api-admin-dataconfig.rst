@@ -15,8 +15,8 @@ URL de base
 
     /api/admin/dataconfig
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -253,7 +253,7 @@ Corps de la requête
       "version_no": 1
     }
 
-Les requêtes de mise a jour nécessitent les mêmes champs obligatoires que la création (``name``, ``handler_name``, ``boost``, ``available``, ``sort_order``), ainsi que les champs suivants :
+Les requêtes de mise à jour nécessitent les mêmes champs obligatoires que la création (``name``, ``handler_name``, ``boost``, ``available``, ``sort_order``), ainsi que les champs suivants :
 
 .. list-table::
    :header-rows: 1

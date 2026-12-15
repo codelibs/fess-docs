@@ -56,7 +56,7 @@ Installation du plugin
 ======================
 
 L'intégration de Bedrock est fournie sous forme de plugin ``fess-llm-bedrock``.
-Installez-le depuis « Système » > « Plugins » dans l'écran d'administration, ou placez manuellement le fichier JAR puis redémarrez |Fess|.
+Installez-le depuis « Système » > « Plugin » dans l'écran d'administration, ou placez manuellement le fichier JAR puis redémarrez |Fess|.
 
 ::
 
@@ -68,10 +68,10 @@ Installez-le depuis « Système » > « Plugins » dans l'écran d'administratio
 Configuration de base
 =====================
 
-Le fournisseur LLM (``rag.llm.name``) se sélectionne depuis l'écran d'administration (Administration > Système > General) ou dans ``system.properties``.
+Le fournisseur LLM (``rag.llm.name``) se sélectionne depuis l'écran d'administration (Administration > Système > Général) ou dans ``system.properties``.
 L'activation du mode de recherche IA et les paramètres ``rag.llm.bedrock.*`` se définissent dans ``fess_config.properties``.
 
-``system.properties`` (configurable également via Administration > Système > General) :
+``system.properties`` (configurable également via Administration > Système > Général) :
 
 ::
 
@@ -182,7 +182,7 @@ Clé API
 
 Lorsque ``rag.llm.bedrock.api.key`` est définie, elle est envoyée sous la forme ``Authorization: Bearer <key>``.
 Les clés API Bedrock à court terme expirent et ne sont valides que dans la région où elles ont été créées ; les clés à long terme sont rattachées à un utilisateur IAM.
-La valeur est masquée dans Administration > Système > Informations système lorsqu'elle est définie dans ``fess_config.properties`` (ou, pour ``content_chunker.embedding.bedrock.api.key``, dans ``system.properties``).
+La valeur est masquée dans Administration > Informations système > Informations de configuration lorsqu'elle est définie dans ``fess_config.properties`` (ou, pour ``content_chunker.embedding.bedrock.api.key``, dans ``system.properties``).
 Si elle est transmise par l'option JVM ``-Dfess.config.rag.llm.bedrock.api.key``, la valeur apparaît dans la liste des processus (``ps`` et ``docker top``) et un avertissement est écrit au démarrage. Transmettez-la plutôt par la variable d'environnement ``FESS_CONFIG_RAG_LLM_BEDROCK_API_KEY`` (voir :ref:`config-env-override`).
 
 Identifiants AWS (SigV4)
@@ -206,7 +206,7 @@ Les profils qui utilisent IAM Identity Center (SSO) ne sont pas pris en charge.
 
 .. warning::
    Privilégiez un rôle IAM (profil d'instance EC2, rôle de tâche ECS, identité web EKS) ou le fichier d'identifiants partagé de l'utilisateur qui exécute |Fess|.
-   Les variables d'environnement et les propriétés système JVM sont affichées sans masquage sous Administration > Système > Informations système ; n'y placez donc pas de clés de longue durée.
+   Les variables d'environnement et les propriétés système JVM sont affichées sans masquage sous Administration > Informations système > Informations de configuration ; n'y placez donc pas de clés de longue durée.
 
 Le principal IAM a besoin de ``bedrock:InvokeModel`` (Converse et InvokeModel) et de ``bedrock:InvokeModelWithResponseStream`` (ConverseStream) sur les modèles qu'il utilise.
 Lorsque le modèle est un profil d'inférence, autorisez à la fois le profil d'inférence et les modèles de fondation vers lesquels il route les requêtes.
@@ -386,7 +386,7 @@ Les clés API, les identifiants AWS et les signatures ne sont jamais écrits par
 
 .. warning::
    Deux autres loggers écrivent des identifiants au niveau DEBUG : la journalisation « wire » d'Apache HttpClient écrit l'en-tête ``Authorization``, et le signataire du SDK AWS (``software.amazon.awssdk.http.auth.aws.internal.signer``) écrit la requête canonique, y compris le ``x-amz-security-token`` des identifiants temporaires.
-   Démarrer |Fess| avec le niveau de log racine à DEBUG active les deux ; maintenez ``org.apache.hc`` et ``software.amazon.awssdk`` au niveau INFO ou supérieur.
+   Démarrer |Fess| avec le niveau de journalisation racine à DEBUG active les deux ; maintenez ``org.apache.hc`` et ``software.amazon.awssdk`` au niveau INFO ou supérieur.
 
 Informations de référence
 =========================

@@ -23,8 +23,8 @@ Pour appeler cette API, une authentification par jeton d'accès est requise, com
 Le jeton doit disposer des permissions d'accès à l'API d'administration (par défaut ``Radmin-api``).
 Cette permission peut être modifiée via la clé de configuration ``api.admin.access.permissions``.
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -39,7 +39,7 @@ Liste des endpoints
 
 .. note::
 
-   Cet endpoint accepte uniquement la méthode ``PUT``.
+   Ce point de terminaison accepte uniquement la méthode ``PUT``.
 
 Enregistrement en masse de documents
 =====================================
@@ -93,7 +93,7 @@ Champs du document
 
 Chaque document peut spécifier librement les champs de l'index sous forme de correspondance entre nom et valeur.
 Au minimum, ``url`` et ``title`` doivent être spécifiés (conformément au paramètre
-``index.admin.required.fields``. La valeur par défaut est ``url,title,role,boost`` ;
+``index.admin.required.fields``, dont la valeur par défaut est ``url,title,role,boost`` ;
 ``role`` et ``boost`` étant complétés automatiquement comme indiqué ci-après, seuls ``url`` et ``title`` sont en pratique obligatoires).
 
 Les champs suivants sont complétés automatiquement lorsqu'ils sont omis :

@@ -69,7 +69,7 @@ Lorsque le cluster est ``GREEN`` ou ``YELLOW`` (200), l'enveloppe de succès est
       }
     }
 
-Lorsque le cluster est ``RED`` (503), l'enveloppe d'erreur est retournée, avec l'instantané du moteur intégré sous ``error.details.engine``.
+Lorsque le cluster est ``RED`` (503), l'enveloppe d'erreur est retournée ; l'instantané du moteur y est intégré sous ``error.details.engine``.
 
 ::
 

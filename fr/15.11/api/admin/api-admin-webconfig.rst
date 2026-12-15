@@ -17,11 +17,11 @@ URL de base
 
 .. note::
 
-   Tous les endpoints nécessitent des droits d'administration et un jeton d'accès valide.
+   Tous les points de terminaison nécessitent des droits d'administration et un jeton d'accès valide.
    Consultez :doc:`api-admin-overview` pour les modalités d'authentification.
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -58,7 +58,7 @@ Requête
 
 .. note::
 
-   L'endpoint de liste est accessible à la fois via ``GET`` et via ``PUT``.
+   Le point de terminaison de liste est accessible à la fois via ``GET`` et via ``PUT``.
 
 Paramètres
 ~~~~~~~~~~
@@ -310,8 +310,8 @@ Requête
 Corps de la requête
 ~~~~~~~~~~~~~~~~~~~
 
-Lors d'une mise à jour, les champs de création sont complétés par ``id``, qui identifie la configuration à mettre à jour, et ``version_no``, le numéro de version actuel.
-Indiquez pour ``version_no`` la valeur renvoyée par l'API de récupération (GET).
+Lors d'une mise à jour, ``id`` (qui identifie la configuration à mettre à jour) et ``version_no`` sont obligatoires, en plus des champs utilisés lors de la création.
+Indiquez pour ``version_no`` la valeur actuelle renvoyée par la réponse de l'API de récupération (GET).
 
 .. code-block:: json
 

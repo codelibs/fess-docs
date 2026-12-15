@@ -14,7 +14,7 @@ Modifications dans la version 15.9
 ==================================
 
 Le connecteur a été profondément remanié dans |Fess| 15.9. Lisez cette section avant de
-mettre à niveau une configuration de data store existante.
+mettre à niveau une configuration de DataStore existante.
 
 .. warning::
 
@@ -100,7 +100,7 @@ Méthode 1 : Placement direct du fichier JAR
 
 ::
 
-    # Telecharger depuis le dépôt CodeLibs (les versions 15.8.0 et ultérieures ne sont pas sur Maven Central)
+    # Télécharger depuis le dépôt CodeLibs (les versions 15.8.0 et ultérieures ne sont pas sur Maven Central)
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-gsuite/X.X.X/fess-ds-gsuite-X.X.X.jar
 
     # Placement
@@ -110,14 +110,14 @@ Méthode 1 : Placement direct du fichier JAR
 
 Méthode 2 : Installation depuis l'interface d'administration
 
-1. Ouvrir "Système" -> "Plugins"
-2. Télécharger le fichier JAR
+1. Ouvrir « Système » → « Plugin »
+2. Téléverser le fichier JAR
 3. Redémarrer |Fess|
 
 Configuration
 =============
 
-Configurez depuis l'interface d'administration via "Crawler" -> "Data Store" -> "Nouveau".
+Configurez depuis l'interface d'administration via « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -132,7 +132,7 @@ Configuration de base
      - Company Google Drive
    * - Nom du gestionnaire
      - GoogleDriveDataStore
-   * - Active
+   * - Activé
      - Oui
 
 Configuration des paramètres
@@ -199,7 +199,7 @@ Liste des paramètres
      - Nombre de threads de traitement parallèle. Par défaut : ``1``
    * - ``incremental``
      - Non
-     - Indique s'il faut crawler via le flux de modifications de Drive au lieu de tout lister. Par défaut : ``false``. La valeur est lue directement dans le champ de paramètres de la configuration du data store, avant le démarrage du crawl. Voir `Crawl incrémentiel`_.
+     - Indique s'il faut crawler via le flux de modifications de Drive au lieu de tout lister. Par défaut : ``false``. La valeur est lue directement dans le champ de paramètres de la configuration du DataStore, avant le démarrage du crawl. Voir `Crawl incrémentiel`_.
 
 Paramètres avancés
 ~~~~~~~~~~~~~~~~~~
@@ -260,7 +260,7 @@ Paramètres avancés
 .. note::
 
    Lorsque le crawl incrémentiel est activé, le connecteur réécrit ``start_page_tokens`` et
-   ``crawl_signature`` dans le champ de paramètres de la configuration du data store. Ces
+   ``crawl_signature`` dans le champ de paramètres de la configuration du DataStore. Ces
    valeurs sont gérées par le connecteur et apparaissent à côté des paramètres que vous
    définissez ; ne les modifiez pas. Les modifier ou les supprimer amène l'exécution
    suivante à crawler intégralement chaque portée.
@@ -308,8 +308,8 @@ Les points suivants sont vérifiés au démarrage du crawl ; une combinaison inv
 Crawl incrémentiel
 ------------------
 
-Définir ``incremental=true`` amène chaque portée -- un Drive partagé, ou la vue d'un
-utilisateur dont l'identité est empruntée -- à lire le flux de modifications de Drive au
+Définir ``incremental=true`` amène chaque portée — un Drive partagé, ou la vue d'un
+utilisateur dont l'identité est empruntée — à lire le flux de modifications de Drive au
 lieu de tout lister. Une portée sans jeton enregistré est listée intégralement et son flux
 de modifications est ancré pour l'exécution suivante.
 
@@ -328,7 +328,7 @@ de modifications est ancré pour l'exécution suivante.
    exécution incrémentielle ne touche que les documents modifiés, si bien que cette
    suppression effacerait le reste de l'index.
 
-   Pour supprimer les documents disparus de Drive, planifiez une configuration de data store
+   Pour supprimer les documents disparus de Drive, planifiez une configuration de DataStore
    distincte avec ``incremental=false``.
 
 Les jetons ne sont enregistrés que si le crawl s'est terminé et que les threads de
@@ -411,6 +411,28 @@ Champs disponibles
      - Taille du fichier (octets)
    * - ``file.roles``
      - Permissions d'accès
+   * - ``file.web_content_link``
+     - Lien de téléchargement
+   * - ``file.id``
+     - ID du fichier Google Drive
+   * - ``file.file_extension``
+     - Extension du fichier
+   * - ``file.original_filename``
+     - Nom du fichier au moment du téléversement
+   * - ``file.md5_checksum``
+     - Somme de contrôle MD5
+   * - ``file.owners``
+     - Propriétaires du fichier
+   * - ``file.parents``
+     - ID du dossier parent
+   * - ``file.shared``
+     - Indique si le fichier est partagé
+   * - ``file.version``
+     - Numéro de version du fichier
+   * - ``file.icon_link``
+     - URL de l'icône du type de fichier
+   * - ``file.kind``
+     - Type de ressource (``drive#file``)
 
 .. note::
 
@@ -418,7 +440,7 @@ Champs disponibles
    demandé vaut null dans le script. Définissez ``fields=*`` pour demander tous les champs,
    comme dans les versions précédentes.
 
-Pour plus de détails, consultez `Google Drive Files API <https://developers.google.com/drive/api/v3/reference/files>`_.
+De nombreux autres champs sont disponibles. Pour plus de détails, consultez `Google Drive Files API <https://developers.google.com/drive/api/v3/reference/files>`_.
 
 Extraction de texte des types Google natifs
 -------------------------------------------
@@ -455,8 +477,8 @@ figée, et un export est limité à 10 Mo.
 .. note::
 
    Les cibles d'export sont lues une fois par crawl depuis l'API Drive. Si cet appel échoue,
-   le connecteur retombe sur les conversions que Drive a toujours prises en charge -- texte
-   brut pour les Google Docs et CSV pour les Google Sheets -- et journalise un avertissement.
+   le connecteur retombe sur les conversions que Drive a toujours prises en charge — texte
+   brut pour les Google Docs et CSV pour les Google Sheets — et journalise un avertissement.
 
 Configuration Google Cloud Platform
 ===================================
@@ -473,22 +495,22 @@ Accédez à https://console.cloud.google.com/ :
 2. Activation de l'API Google Drive
 -----------------------------------
 
-Dans "APIs et services" -> "Bibliothèque" :
+Dans « API et services » → « Bibliothèque » :
 
-1. Recherchez "Google Drive API"
-2. Cliquez sur "Activer"
-3. Activez également "Admin SDK API" si ``crawl_target`` vaut ``users`` ou ``both``
+1. Recherchez « Google Drive API »
+2. Cliquez sur « Activer »
+3. Activez également « Admin SDK API » si ``crawl_target`` vaut ``users`` ou ``both``
 
 3. Création du compte de service
 --------------------------------
 
-Dans "APIs et services" -> "Identifiants" :
+Dans « API et services » → « Identifiants » :
 
-1. Sélectionnez "Créer des identifiants" -> "Compte de service"
-2. Entrez le nom du compte de service (ex: fess-crawler)
-3. Cliquez sur "Créer et continuer"
+1. Sélectionnez « Créer des identifiants » → « Compte de service »
+2. Entrez le nom du compte de service (ex. : fess-crawler)
+3. Cliquez sur « Créer et continuer »
 4. Les rôles ne sont pas nécessaires (ignorez)
-5. Cliquez sur "Terminer"
+5. Cliquez sur « Terminer »
 
 4. Création de la clé du compte de service
 ------------------------------------------
@@ -496,8 +518,8 @@ Dans "APIs et services" -> "Identifiants" :
 Pour le compte de service créé :
 
 1. Cliquez sur le compte de service
-2. Ouvrez l'onglet "Clés"
-3. "Ajouter une clé" -> "Créer une nouvelle clé"
+2. Ouvrez l'onglet « Clés »
+3. « Ajouter une clé » → « Créer une nouvelle clé »
 4. Sélectionnez le format JSON
 5. Enregistrez le fichier JSON téléchargé
 
@@ -506,18 +528,18 @@ Pour le compte de service créé :
 
 Dans les paramètres du compte de service :
 
-1. Cochez "Activer la délégation à l'échelle du domaine"
-2. Cliquez sur "Enregistrer"
-3. Copiez "l'ID client OAuth 2"
+1. Cochez « Activer la délégation à l'échelle du domaine »
+2. Cliquez sur « Enregistrer »
+3. Copiez l'« ID client OAuth 2 »
 
 6. Autorisation dans la console d'administration Google Workspace
 -----------------------------------------------------------------
 
 Accédez à https://admin.google.com/ :
 
-1. Ouvrez "Sécurité" -> "Accès et contrôle des données" -> "Contrôles d'API"
-2. Sélectionnez "Délégation à l'échelle du domaine"
-3. Cliquez sur "Ajouter nouveau"
+1. Ouvrez « Sécurité » → « Accès et contrôle des données » → « Contrôles d'API »
+2. Sélectionnez « Délégation à l'échelle du domaine »
+3. Cliquez sur « Ajouter nouveau »
 4. Entrez l'ID client
 5. Entrez les scopes OAuth :
 
@@ -531,7 +553,7 @@ Accédez à https://admin.google.com/ :
 
        https://www.googleapis.com/auth/drive.readonly,https://www.googleapis.com/auth/admin.directory.user.readonly
 
-6. Cliquez sur "Autoriser"
+6. Cliquez sur « Autoriser »
 
 .. warning::
 
@@ -539,7 +561,7 @@ Accédez à https://admin.google.com/ :
    version antérieure impose donc de la mettre à jour. Le scope par défaut est passé de
    ``https://www.googleapis.com/auth/drive`` à
    ``https://www.googleapis.com/auth/drive.readonly`` en 15.9, et les scopes accordés ici
-   doivent correspondre au paramètre ``scopes`` de la configuration du data store.
+   doivent correspondre au paramètre ``scopes`` de la configuration du DataStore.
 
 Configuration des identifiants
 ==============================
@@ -566,9 +588,9 @@ Fichier JSON téléchargé :
 
 Configurez les informations suivantes dans les paramètres :
 
-- ``private_key_id`` -> ``private_key_id``
-- ``private_key`` -> ``private_key`` (conservez les sauts de ligne en ``\n``)
-- ``client_email`` -> ``client_email``
+- ``private_key_id`` → ``private_key_id``
+- ``private_key`` → ``private_key`` (conservez les sauts de ligne en ``\n``)
+- ``client_email`` → ``client_email``
 
 Format de la clé privée
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -753,7 +775,7 @@ Erreur de délégation à l'échelle du domaine
 Impossible de récupérer les fichiers
 ------------------------------------
 
-**Symptôme** : Le crawl réussit mais 0 fichiers
+**Symptôme** : Le crawl réussit mais aucun fichier n'est récupéré
 
 **Points à vérifier** :
 
@@ -795,9 +817,9 @@ Erreur de quota API
 1. Ce type d'échec est retenté automatiquement avec un back-off exponentiel. Augmentez
    ``max_retries`` ou ``max_backoff_ms`` si le crawl échoue toujours.
 2. Diminuez ``number_of_threads`` pour réduire le débit de requêtes
-3. Vérifier le quota dans Google Cloud Platform
-4. Augmenter l'intervalle de crawl
-5. Demander une augmentation de quota si nécessaire
+3. Vérifiez le quota dans Google Cloud Platform
+4. Augmentez l'intervalle de crawl
+5. Demandez une augmentation de quota si nécessaire
 
 Erreur de format de clé privée
 ------------------------------
@@ -813,7 +835,7 @@ Vérifier si les sauts de ligne sont correctement en ``\n`` :
     # Correct
     private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
 
-    # Incorrect (contient des sauts de ligne reels)
+    # Incorrect (contient des sauts de ligne réels)
     private_key=-----BEGIN PRIVATE KEY-----
     MIIEvgIBADANBgkqhkiG9w0BAQE...
     -----END PRIVATE KEY-----
@@ -830,30 +852,30 @@ Crawl des Drive partagés
 Avec ``crawl_target=legacy``, le compte de service doit être ajouté à chaque Drive partagé :
 
 1. Ouvrez le Drive partagé dans Google Drive
-2. Cliquez sur "Gérer les membres"
+2. Cliquez sur « Gérer les membres »
 3. Ajoutez l'adresse email du compte de service
-4. Définissez le niveau de permission sur "Lecteur"
+4. Définissez le niveau de permission sur « Lecteur »
 
 Cas de nombreux fichiers
 ------------------------
 
-**Symptôme** : Le crawl prend du temps ou expire
+**Symptôme** : Le crawl prend du temps ou dépasse le délai d'attente
 
 **Solution** :
 
 1. Activez ``incremental=true`` afin que seules les modifications depuis l'exécution
    précédente soient crawlées
-2. Répartissez les Drive partagés et les utilisateurs dans des configurations de data store
+2. Répartissez les Drive partagés et les utilisateurs dans des configurations de DataStore
    distinctes plutôt que d'utiliser ``crawl_target=both``
 3. Restreignez la portée avec ``query``, ``user_query`` ou ``supported_mimetypes``
-4. Répartir la charge avec les paramètres de planification
-5. Ajuster l'intervalle de crawl
+4. Répartissez la charge avec les paramètres de planification
+5. Ajustez l'intervalle de crawl
 
 Permissions et contrôle d'accès
 ===============================
 
-Conversion des permissions Drive en rôles Fess
-----------------------------------------------
+Conversion des permissions Drive en rôles |Fess|
+------------------------------------------------
 
 L'ACL d'un document est résolue en trois étapes, afin que le nombre d'appels d'API
 supplémentaires reste proportionnel au nombre de Drive partagés plutôt qu'au nombre de
@@ -884,14 +906,14 @@ Chaque permission Drive devient un rôle de recherche |Fess| :
    * - L'une des précédentes avec ``allowFileDiscovery=false``, ainsi qu'une permission supprimée
      - Aucun rôle. Le partage par lien seul n'est pas non plus détectable par la recherche dans Drive.
 
-Lorsque le résultat est vide, ``default_permissions`` est utilisé à la place -- comme valeur
+Lorsque le résultat est vide, ``default_permissions`` est utilisé à la place — comme valeur
 de repli, et non comme ajout. Lorsque ``default_permissions`` n'est pas défini non plus, le
 document est ignoré.
 
 Reflet des permissions de partage Google Drive
 ----------------------------------------------
 
-Reflet des paramètres de partage Google Drive dans les permissions Fess :
+Reflet des paramètres de partage Google Drive dans les permissions de |Fess| :
 
 Paramètres :
 
@@ -939,7 +961,7 @@ Limitations
 - ``crawl_target=both`` sur un grand domaine déclenche environ
   ``2 + (nombre de Drive partagés) + (nombre d'utilisateurs)`` séquences de listage. La
   parade pratique consiste à répartir les Drive partagés et les utilisateurs dans des
-  configurations de data store distinctes.
+  configurations de DataStore distinctes.
 - ``proxy_username`` et ``proxy_password`` sont envoyés dans un en-tête de requête
   ``Proxy-Authorization``, qui n'authentifie qu'une requête HTTP en clair. Tout le trafic
   des API Google est en HTTPS, et une connexion HTTPS via un proxy avec authentification est
@@ -950,10 +972,10 @@ Limitations
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs Data Store
+- :doc:`ds-overview` - Aperçu des connecteurs DataStore
 - :doc:`ds-microsoft365` - Connecteur Microsoft 365
 - :doc:`ds-box` - Connecteur Box
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration Data Store
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
 - `Google Drive API <https://developers.google.com/drive/api>`_
 - `Google Cloud Platform <https://console.cloud.google.com/>`_
 - `Google Workspace Admin <https://admin.google.com/>`_

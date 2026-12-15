@@ -65,10 +65,10 @@ Les réglages suivants de ``fess_config.properties`` ajustent le rapport.
      - Description
      - Défaut
    * - ``docreport.duplicate.group.size``
-     - Nombre maximal de groupes de doublons affichés par l’écran
+     - Nombre maximal de groupes de doublons affichés par l'écran
      - ``100``
    * - ``docreport.duplicate.docs.size``
-     - Nombre maximal de documents listés par groupe à l’écran
+     - Nombre maximal de documents listés par groupe à l'écran
      - ``10``
    * - ``docreport.duplicate.export.page.size``
      - Nombre de signatures de contenu lues par requête lors du téléchargement du CSV

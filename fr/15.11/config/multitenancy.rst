@@ -14,7 +14,7 @@ En utilisant la fonctionnalité d'hôte virtuel, vous pouvez fournir pour chaque
 - Du contenu isolé
 - Un design personnalisé
 
-L'hôte virtuel courant se reflète dans les résultats de recherche, les labels, le contenu associé,
+L'hôte virtuel courant se reflète dans les résultats de recherche, les étiquettes, le contenu associé,
 les requêtes associées, le design (thème), et les autres fonctionnalités de |Fess|.
 
 Fonctionnalité d'hôte virtuel
@@ -86,7 +86,7 @@ Configuration du crawl
 Vous pouvez isoler le contenu en spécifiant l'hôte virtuel dans la configuration du crawl Web :
 
 1. Connectez-vous à l'écran d'administration
-2. Créez une configuration de crawl dans « Crawler » → « Web »
+2. Créez une configuration de crawl dans « Robot d'exploration » → « Web »
 3. Sélectionnez la clé d'hôte virtuel configurée dans le champ « Hôte virtuel » (sélection multiple possible)
 4. Le contenu crawlé avec cette configuration ne sera recherchable que sur l'hôte virtuel spécifié
 
@@ -142,13 +142,13 @@ CSS personnalisé
 Pour appliquer un CSS personnalisé par hôte virtuel, modifiez ``assets/styles.css`` dans le thème de
 cet hôte virtuel.
 
-Configuration des labels
--------------------------
+Configuration des étiquettes
+----------------------------
 
-Limiter les labels affichés par hôte virtuel :
+Limiter les étiquettes affichées par hôte virtuel :
 
-1. Spécifiez l'hôte virtuel dans la configuration du type de label
-2. Le label ne sera affiché que sur l'hôte virtuel spécifié
+1. Spécifiez l'hôte virtuel dans la configuration du type d'étiquette
+2. L'étiquette ne sera affichée que sur l'hôte virtuel spécifié
 
 Accès via l'API
 ===============

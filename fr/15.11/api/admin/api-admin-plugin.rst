@@ -15,8 +15,8 @@ URL de base
 
     /api/admin/plugin
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -41,7 +41,7 @@ Liste des endpoints
 Champs des informations de plugin
 ==================================
 
-Chaque élément du tableau ``plugins`` renvoyé par les endpoints de liste
+Chaque élément du tableau ``plugins`` renvoyé par les points de terminaison de liste
 (``/installed`` et ``/available``) est un objet possédant les champs suivants.
 
 .. list-table::

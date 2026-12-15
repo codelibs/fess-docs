@@ -105,7 +105,7 @@ Les configurations LLM sont réparties dans plusieurs fichiers de configuration.
 Configuration minimale
 ------------------------
 
-``system.properties``\ (configurable également via Administration > Système > Général) :
+``system.properties`` (configurable également via Administration > Système > Général) :
 
 ::
 
@@ -131,7 +131,7 @@ Configuration minimale
 Configuration recommandée (environnement de production)
 -----------------------------------------------------------
 
-``system.properties``\ (configurable également via Administration > Système > Général) :
+``system.properties`` (configurable également via Administration > Système > Général) :
 
 ::
 
@@ -678,7 +678,7 @@ Délai d'expiration
 Configuration du débogage
 ------------------------------
 
-Pour investiguer un problème, ajustez le niveau de log de |Fess| afin d'afficher des journaux détaillés liés à Ollama.
+Pour investiguer un problème, ajustez le niveau de journalisation de |Fess| afin d'afficher des journaux détaillés liés à Ollama.
 
 ``app/WEB-INF/classes/log4j2.xml`` :
 

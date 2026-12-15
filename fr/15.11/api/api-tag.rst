@@ -16,7 +16,7 @@ L'URL de base est ``http://<Server Name>/api/v2/`` (exemple en environnement loc
 
    Les tags sont désactivés par défaut. Pour les utiliser, définissez ``user.tag.enabled=true`` dans
    ``fess_config.properties``. ``features.user_tag`` de ``/api/v2/ui/config`` indique l'état. Tant
-   que les tags sont désactivés, les endpoints des tags répondent ``invalid_request`` (400) à une
+   que les tags sont désactivés, les points de terminaison des tags répondent ``invalid_request`` (400) à une
    requête qui passe les contrôles CSRF et Origin et utilise une méthode prise en charge.
 
 Fonctionnement des tags
@@ -25,7 +25,7 @@ Fonctionnement des tags
 - Les tags sont gérés par utilisateur. L'utilisateur qui crée un tag en est le propriétaire, et le
   propriétaire est l'identifiant de connexion. Deux utilisateurs peuvent employer le même nom et avoir
   malgré tout deux tags distincts.
-- Seuls les utilisateurs connectés peuvent utiliser les tags. Chaque endpoint agit en tant
+- Seuls les utilisateurs connectés peuvent utiliser les tags. Chaque point de terminaison agit en tant
   qu'utilisateur de la session de connexion ; un jeton d'accès ne remplace pas une connexion. Un
   appelant non connecté reçoit ``auth_required`` (401).
 - Un nouveau tag est privé : seul son propriétaire le voit. Quand le propriétaire partage le tag,
@@ -64,9 +64,9 @@ Hôtes virtuels
 Lorsque des hôtes virtuels sont configurés, les tags suivent l'hôte virtuel de la requête, comme la facette des tags.
 
 - Un tag enregistre l'hôte virtuel de la requête qui l'a créé.
-- Pour une requête qui correspond à un hôte virtuel, ``GET /api/v2/tags`` et le champ ``addable`` des points d'accès de tags de document ne listent que les tags de l'appelant de cet hôte virtuel. Un tag d'un autre hôte virtuel, ou un tag sans hôte virtuel, n'est pas listé. Le renommer, le supprimer ou le poser sur un document par ``id`` renvoie ``not_found`` (404). Le poser sur un document par ``name`` renvoie ``conflict`` (409), car un appelant n'a qu'un tag par nom pour l'ensemble des hôtes virtuels. Une requête qui ne correspond à aucun hôte virtuel voit tous les tags.
+- Pour une requête qui correspond à un hôte virtuel, ``GET /api/v2/tags`` et le champ ``addable`` des points de terminaison de tags de document ne listent que les tags de l'appelant de cet hôte virtuel. Un tag d'un autre hôte virtuel, ou un tag sans hôte virtuel, n'est pas listé. Le renommer, le supprimer ou le poser sur un document par ``id`` renvoie ``not_found`` (404). Le poser sur un document par ``name`` renvoie ``conflict`` (409), car un appelant n'a qu'un tag par nom pour l'ensemble des hôtes virtuels. Une requête qui ne correspond à aucun hôte virtuel voit tous les tags.
 - Un tag d'un hôte virtuel n'est posé sur un document que si les paramètres d'exploration du document ont cet hôte virtuel. Cela s'applique lorsque le document est indexé à nouveau, lorsque la tâche ``tag_updater`` s'exécute et lorsque le tag est posé sur le document. Un tag sans hôte virtuel et un document sans hôte virtuel ne sont pas limités.
-- Un administrateur peut modifier l'hôte virtuel d'un tag, ou supprimer le tag, sur l'écran Type de tag (voir :doc:`../admin/tagtype-guide`).
+- Un administrateur peut modifier l'hôte virtuel d'un tag, ou supprimer le tag, sur l'écran Tag (voir :doc:`../admin/tagtype-guide`).
 
 Les tags dans la recherche
 ==========================
@@ -100,7 +100,7 @@ Quand les documents reflètent les modifications
 ===============================================
 
 La création, la modification et la suppression des tags, ainsi que leur pose et leur retrait sur
-les documents, apparaissent immédiatement dans les endpoints des tags. Le champ ``tag`` des documents
+les documents, apparaissent immédiatement dans les points de terminaison des tags. Le champ ``tag`` des documents
 indexés, en revanche, est mis à jour via une file d'attente en mémoire que la tâche « Log Aggregator »
 (``log_aggregator``) applique en bloc chaque minute. Les résultats, la facette et les filtres
 reflètent donc une modification au bout d'une minute environ au plus. Après un renommage, les
@@ -170,8 +170,8 @@ Crée un tag de l'appelant. Comme requête qui modifie l'état, elle exige l'en-
 ``X-Fess-CSRF-Token`` (voir :doc:`api-overview`).
 
 - Un utilisateur peut avoir au plus ``user.tag.max.tags`` (par défaut : ``1000``) tags. Au-delà,
-  l'endpoint répond ``invalid_request`` (400).
-- Si l'appelant a déjà un tag de ce nom, l'endpoint répond ``conflict`` (409). Qu'un autre
+  le point de terminaison répond ``invalid_request`` (400).
+- Si l'appelant a déjà un tag de ce nom, le point de terminaison répond ``conflict`` (409). Qu'un autre
   utilisateur ait un tag de même nom n'a pas d'importance.
 
 Envoyez ``Content-Type: application/json`` ; le corps fait au plus 1 Kio (1024 octets).
@@ -345,11 +345,11 @@ soit ``name``, un nom de tag. Si les deux sont indiqués, ``id`` l'emporte.
 - Avec ``name``, si l'appelant n'a aucun tag de ce nom, un tag privé est créé et posé. Le nouveau tag
   compte dans ``user.tag.max.tags``.
 - Un tag peut être posé sur au plus ``user.tag.max.paths`` (par défaut : ``10000``) URL. Au-delà,
-  l'endpoint répond ``invalid_request`` (400).
+  le point de terminaison répond ``invalid_request`` (400).
 - L'``id`` d'un tag d'un autre utilisateur répond ``forbidden`` (403) si l'appelant peut voir le tag,
   et ``not_found`` (404) sinon.
 - En cas de succès, la réponse contient les champs de « Obtenir les tags d'un document » plus
-  ``added`` et ``tag``. Les endpoints des tags montrent le tag immédiatement ; les résultats de
+  ``added`` et ``tag``. Les points de terminaison des tags montrent le tag immédiatement ; les résultats de
   recherche des documents ayant cette URL le reflètent au prochain traitement de la file (environ une
   minute plus tard).
 
@@ -372,7 +372,7 @@ d'un document » plus ``removed``.
 Réponses d'erreur
 =================
 
-Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les endpoints des tags renvoient les
+Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les points de terminaison des tags renvoient les
 statuts HTTP suivants.
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|

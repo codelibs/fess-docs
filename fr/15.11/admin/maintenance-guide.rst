@@ -28,7 +28,7 @@ Remplacer les alias
 En l'activant, après la fin de la réindexation, vous pouvez réattribuer les alias fess.search et fess.update assignés à l'index existant au nouvel index.
 
 
-Initialisation du dictionnaire
+Réinitialiser les dictionnaires
 :::::::::::::::::::::::::::::::
 
 En l'activant, vous pouvez initialiser la configuration du dictionnaire.
@@ -45,7 +45,7 @@ Vous pouvez spécifier le nombre de shards OpenSearch (index.number_of_shards).
 Développer automatiquement les répliques
 ::::::::::::::::::::::::::::::::::::::::
 
-Vous pouvez spécifier le nombre maximum de réplicas OpenSearch (index.auto_expand_replicas).
+Vous pouvez spécifier le nombre maximum de répliques OpenSearch (index.auto_expand_replicas).
 
 
 Reconstruire l'index de configuration

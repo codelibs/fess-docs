@@ -93,7 +93,7 @@ Corps de la requête
 
 Corps JSON avec ``Content-Type: application/json``.
 
-La taille du corps de la requête est limitée à 32 KiB. La dépasser entraîne une erreur ``payload_too_large`` (HTTP 413).
+La taille du corps de la requête est limitée à 32 Kio. La dépasser entraîne une erreur ``payload_too_large`` (HTTP 413).
 
 .. tabularcolumns:: |p{3.5cm}|p{2.5cm}|p{1.5cm}|p{7cm}|
 .. list-table:: ChatRequest
@@ -233,7 +233,7 @@ Codes de statut HTTP
    * - 405
      - La méthode HTTP n'est pas autorisée.
    * - 413
-     - Le corps de la requête dépasse la limite de taille (32 KiB).
+     - Le corps de la requête dépasse la limite de taille (32 Kio).
    * - 415
      - ``Content-Type`` n'est pas ``application/json``, est absent, ou le ``charset`` n'est pas UTF-8.
    * - 429
@@ -342,7 +342,7 @@ En cas d'échec de validation avant le démarrage du stream, les codes d'erreur 
    * - 405
      - La méthode HTTP n'est pas autorisée.
    * - 413
-     - Le corps de la requête dépasse la limite de taille (32 KiB).
+     - Le corps de la requête dépasse la limite de taille (32 Kio).
    * - 415
      - ``Content-Type`` n'est pas ``application/json``, est absent, ou le ``charset`` n'est pas UTF-8.
    * - 429

@@ -97,7 +97,7 @@ Configurez les informations obtenues d'Entra ID.
      - Utilise l'URL de la requête
 
 .. note::
-   Au lieu du préfixe ``entraid.*``, vous pouvez également utiliser le préfixe legacy ``aad.*`` pour la rétrocompatibilité.
+   Au lieu du préfixe ``entraid.*``, vous pouvez également utiliser le préfixe hérité ``aad.*`` pour la rétrocompatibilité.
 
 Paramètres optionnels
 ---------------------
@@ -130,7 +130,7 @@ Les paramètres suivants peuvent être ajoutés si nécessaire.
      - Champs de groupe/rôle (séparés par des virgules) à utiliser en plus comme valeurs de permission. L'ID (GUID) du groupe/rôle est toujours utilisé comme permission, et les valeurs des champs indiqués ici (ex : ``mail``) sont ajoutées. Seuls les champs dont la valeur est une chaîne de caractères peuvent être utilisés. Microsoft Graph renvoie un champ tel que ``securityEnabled`` sous forme de booléen et ``groupTypes`` sous forme de liste ; ni l'un ni l'autre ne peut devenir une valeur de permission, un tel champ est donc ignoré et un avertissement mentionnant son nom est écrit dans le journal.
      - ``mail``
    * - ``entraid.use.ds``
-     - Intégration avec le service de domaine. Quand ``true``, pour les valeurs de permission au format ``name@domain``, la partie locale (``name``) sans la partie domaine est également ajoutée comme permission. Cela s'applique non seulement aux groupes et aux rôles, mais aussi à l'utilisateur connecté lui-même : la partie locale de son nom principal d'utilisateur (UPN) est ajoutée comme permission au niveau utilisateur, mais uniquement pour un compte membre du locataire (``userType`` vaut ``Member`` dans Microsoft Graph), pas pour un compte invité. Le passage à ``false`` supprime donc également cette permission au niveau utilisateur, et pas seulement celles des groupes. |Fess| lit dans Microsoft Graph si le compte est membre, en arrière-plan avec l'appartenance aux groupes, après la connexion ; cette lecture utilise l'autorisation ``User.Read`` dont la requête des groupes a déjà besoin. Tant que Microsoft Graph n'a pas répondu, la partie locale n'est pas encore une permission ; le nom principal d'utilisateur complet et l'ID d'objet le sont toujours. Si cette requête échoue avant d'avoir obtenu une réponse, l'écran de recherche indique à l'utilisateur que ses autorisations de groupe et de rôle n'ont pas pu être entièrement chargées, comme lorsque la requête des groupes échoue.
+     - Intégration avec le service de domaine. Quand ``true``, pour les valeurs de permission au format ``name@domain``, la partie locale (``name``) sans la partie domaine est également ajoutée comme permission. Cela s'applique non seulement aux groupes et aux rôles, mais aussi à l'utilisateur connecté lui-même : la partie locale de son nom principal d'utilisateur (UPN) est ajoutée comme permission au niveau utilisateur, mais uniquement pour un compte membre du tenant (``userType`` vaut ``Member`` dans Microsoft Graph), pas pour un compte invité. Le passage à ``false`` supprime donc également cette permission au niveau utilisateur, et pas seulement celles des groupes. |Fess| lit dans Microsoft Graph si le compte est membre, en arrière-plan avec l'appartenance aux groupes, après la connexion ; cette lecture utilise l'autorisation ``User.Read`` dont la requête des groupes a déjà besoin. Tant que Microsoft Graph n'a pas répondu, la partie locale n'est pas encore une permission ; le nom principal d'utilisateur complet et l'ID d'objet le sont toujours. Si cette requête échoue avant d'avoir obtenu une réponse, l'écran de recherche indique à l'utilisateur que ses autorisations de groupe et de rôle n'ont pas pu être entièrement chargées, comme lorsque la requête des groupes échoue.
      - ``true``
 
 .. note::
@@ -159,9 +159,9 @@ Les paramètres suivants peuvent être ajoutés si nécessaire.
 
    Avec ``entraid.use.ds=true``, la partie locale du ``mail`` d'un groupe est également ajoutée
    comme permission. L'adresse de messagerie d'un groupe Microsoft 365 est choisie à la création du
-   groupe et, par défaut, tout utilisateur du locataire peut en créer un : sa partie locale peut
+   groupe et, par défaut, tout utilisateur du tenant peut en créer un : sa partie locale peut
    donc correspondre au nom d'un groupe sans rapport dans les droits d'accès du système de
-   fichiers. Si les utilisateurs peuvent créer des groupes Microsoft 365 dans votre locataire,
+   fichiers. Si les utilisateurs peuvent créer des groupes Microsoft 365 dans votre tenant,
    vérifiez les noms utilisés dans vos droits d'accès ou définissez ``entraid.use.ds=false``, ce
    qui supprime aussi la partie locale au niveau utilisateur décrite ci-dessus.
 
@@ -184,7 +184,7 @@ Les paramètres suivants peuvent être ajoutés si nécessaire.
    connexion et les réapplique à chaque résolution ultérieure, si bien que Microsoft Graph ne les
    retire jamais. En particulier, ne placez jamais le rôle d'administrateur |Fess| — ``admin`` avec
    la valeur ``authentication.admin.roles`` livrée — dans ``entraid.default.roles`` : cela
-   accorderait à tous les utilisateurs du locataire un accès permanent aux écrans
+   accorderait à tous les utilisateurs du tenant un accès permanent aux écrans
    d'administration.
 
 Configuration côté Entra ID
@@ -210,7 +210,7 @@ Enregistrement de l'application dans le portail Azure
       * - Nom
         - Tout nom (ex: Fess SSO)
       * - Types de comptes pris en charge
-        - "Comptes de cet annuaire d'organisation uniquement"
+        - « Comptes de cet annuaire d'organisation uniquement »
       * - Plateforme
         - Web
       * - URI de redirection
@@ -244,7 +244,7 @@ Configuration des autorisations d'API
 
 4. Sélectionnez **Autorisations déléguées**
 
-5. Ajoutez l'autorisation suivante :
+5. Ajoutez les autorisations suivantes :
 
    - ``User.Read`` - Requis pour récupérer les appartenances aux groupes de l'utilisateur connecté (``/me/memberOf``). Accordé par défaut lors de la création de l'inscription d'application
    - ``GroupMember.Read.All`` - Requis pour lire les attributs de groupe tels que le nom du groupe et pour résoudre les groupes imbriqués
@@ -266,8 +266,8 @@ Configuration des autorisations d'API
    Les autorisations ci-dessus ne couvrent pas le ``displayName`` d'un rôle d'annuaire :
    Microsoft Graph le renvoie à null. Indiquer ``displayName`` dans
    ``entraid.permission.fields`` n'apporte donc rien pour un rôle d'annuaire, et seul
-   l'identifiant (GUID) du rôle devient une autorisation. Pour utiliser les noms de rôle comme
-   valeurs d'autorisation, accordez également ``RoleManagement.Read.Directory`` (ou
+   l'identifiant (GUID) du rôle devient une permission. Pour utiliser les noms de rôle comme
+   valeurs de permission, accordez également ``RoleManagement.Read.Directory`` (ou
    ``Directory.Read.All``).
 
 .. note::
@@ -281,8 +281,8 @@ Informations à obtenir
 
 Les informations suivantes sont utilisées pour la configuration de Fess :
 
-- **ID d'application (Client)** : Sur la page Vue d'ensemble, sous "ID d'application (client)"
-- **ID du tenant** : Sur la page Vue d'ensemble, sous "ID de répertoire (tenant)" ou au format ``xxx.onmicrosoft.com``
+- **ID d'application (Client)** : Sur la page Vue d'ensemble, sous « ID d'application (client) »
+- **ID du tenant** : Sur la page Vue d'ensemble, sous « ID de répertoire (tenant) » ou au format ``xxx.onmicrosoft.com``
 - **Valeur du secret client** : La valeur créée dans Certificats et secrets
 
 Mappage des groupes et rôles
@@ -345,8 +345,8 @@ Voici un exemple de configuration recommandée pour les environnements de produc
     # Groupes par défaut (optionnel)
     entraid.default.groups=authenticated_users
 
-Configuration legacy (rétrocompatibilité)
------------------------------------------
+Configuration héritée (rétrocompatibilité)
+------------------------------------------
 
 Pour la compatibilité avec les versions antérieures, le préfixe ``aad.*`` peut également être utilisé.
 Quand une propriété ``entraid.*`` n'est pas définie, la valeur de la propriété ``aad.*`` correspondante est utilisée. De plus, ``sso.type=aad`` est traité de la même manière que ``sso.type=entraid``.
@@ -356,7 +356,7 @@ Quand une propriété ``entraid.*`` n'est pas définie, la valeur de la proprié
     # Activer SSO (sso.type=aad peut également être utilisé)
     sso.type=entraid
 
-    # Clés de configuration legacy
+    # Clés de configuration héritées
     aad.tenant=yourcompany.onmicrosoft.com
     aad.client.id=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
     aad.client.secret=your-client-secret-value
@@ -380,7 +380,7 @@ Impossible de revenir à Fess après l'authentification
   par défaut ``lax``, le navigateur n'envoie pas le cookie de session avec le POST inter-sites du
   callback ; avec ``none`` en HTTP simple, le navigateur n'enregistre pas du tout ce cookie, car
   ``none`` exige l'attribut ``Secure``. Dans les deux cas, la connexion échoue une seule fois : le
-  navigateur revient à la page de connexion en affichant "Le processus de connexion SSO a échoué."
+  navigateur revient à la page de connexion en affichant « Le processus de connexion SSO a échoué. »
   et un avertissement indiquant ``Failed to process SSO login: could not validate state`` est écrit
   dans le journal
 
@@ -404,7 +404,7 @@ Impossible de récupérer les informations de groupe
   ``GroupMember.Read.All``
 - |Fess| résout l'appartenance aux groupes et rôles de l'utilisateur en arrière-plan une fois la
   connexion terminée, si bien que la connexion elle-même n'attend jamais Microsoft Graph. Tant que
-  la résolution n'est pas terminée, l'utilisateur ne dispose que de sa propre autorisation au
+  la résolution n'est pas terminée, l'utilisateur ne dispose que de sa propre permission au
   niveau utilisateur et de ce qu'apportent ``entraid.default.groups`` et
   ``entraid.default.roles``. Si aucun des deux n'est défini — la valeur livrée par défaut —, une
   recherche effectuée pendant cette fenêtre ne renvoie aucun document :
@@ -423,12 +423,12 @@ Impossible de récupérer les informations de groupe
   « Entièrement » est délibéré : la résolution n'est considérée comme réussie que si la requête
   des appartenances directes et le parcours des groupes imbriqués ont tous deux abouti ; un
   utilisateur qui possède ses groupes directs mais pas ses groupes parents reçoit donc aussi ce
-  message. Ce message s'affiche aussi lorsque |Fess| n'a pas pu déterminer si le compte est membre du locataire ou invité. Un cas fait exception, et c'est celui que décrit le point précédent : lorsque
+  message. Ce message s'affiche aussi lorsque |Fess| n'a pas pu déterminer si le compte est membre du tenant ou invité. Un cas fait exception, et c'est celui que décrit le point précédent : lorsque
   Microsoft Graph refuse la recherche des groupes imbriqués avec ``Authorization_RequestDenied``
   parce que ``GroupMember.Read.All`` n'a jamais été accordé, |Fess| l'interprète non pas comme un
   échec, mais comme une réponse signifiant que le groupe n'a pas de groupe parent. La résolution
   est alors considérée comme réussie et **aucun message n'est affiché**, bien que les
-  autorisations des groupes parents manquent. Le seul indice est l'avertissement
+  permissions des groupes parents manquent. Le seul indice est l'avertissement
   ``Not allowed to read the parent groups of ...`` dans le journal ; vérifiez donc sa présence dès
   que des groupes imbriqués sont utilisés. La cause habituelle du cas partiel est la limitation de
   débit : un seul HTTP 429 ou 503
@@ -437,7 +437,7 @@ Impossible de récupérer les informations de groupe
   toute recherche de groupes imbriqués est ignorée dans l'ensemble de l'instance |Fess| alors que
   les requêtes directes continuent de répondre. L'échec
   n'est pas nécessairement définitif : la résolution est relancée à chaque renouvellement du jeton
-  d'accès, et une réussite ultérieure fait disparaître le message et restaure les autorisations
+  d'accès, et une réussite ultérieure fait disparaître le message et restaure les permissions
   manquantes. Se déconnecter puis se reconnecter relance la résolution immédiatement — ouvrir
   l'URL de connexion SSO alors qu'il est encore connecté ne fait que le rediriger vers l'écran de
   recherche
@@ -445,7 +445,7 @@ Impossible de récupérer les informations de groupe
 Paramètres de débogage
 ----------------------
 
-Pour investiguer les problèmes, vous pouvez afficher des logs détaillés liés à Entra ID en ajustant le niveau de log de |Fess|.
+Pour examiner les problèmes, vous pouvez afficher des logs détaillés liés à Entra ID en ajustant le niveau de log de |Fess|.
 
 Dans ``app/WEB-INF/classes/log4j2.xml``, vous pouvez ajouter le logger suivant pour changer le niveau de log :
 

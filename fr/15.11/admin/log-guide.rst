@@ -74,7 +74,7 @@ Pour ne pas inclure les champs des documents retournés dans le journal de reche
 gc-crawler.log
 ::::::::::::::
 
-Les journaux GC du processus de crawl sont enregistrés (écrits par le travail par défaut « Default Crawler »).
+Les journaux GC du processus de crawl sont enregistrés (écrits par la tâche par défaut « Default Crawler »).
 
 gc-fess.log
 :::::::::::

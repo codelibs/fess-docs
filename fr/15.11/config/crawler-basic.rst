@@ -3,7 +3,7 @@ Configuration du robot d'indexation : exploration Web, serveur de fichiers et ba
 ==================================================================================================
 
 Présentation
-====
+============
 
 Le robot d'indexation (crawler) de |Fess| est une fonctionnalité qui collecte automatiquement du contenu à partir de sites Web et de systèmes de fichiers, et l'enregistre dans l'index de recherche.
 Du robot Web pour la recherche de site Web, en passant par le robot de fichiers pour la recherche sur serveur de fichiers, jusqu'au robot de magasin de données pour la recherche de bases de données et d'autres sources de données, un seul |Fess| permet de mettre en place une recherche en texte intégral transversale.
@@ -12,10 +12,10 @@ Ce guide explique les concepts de base et les méthodes de configuration du robo
 Pour l'exploration de bases de données et d'autres sources de données, consultez :doc:`datastore/ds-database` et :doc:`datastore/ds-overview`. Pour améliorer la pertinence sur l'ensemble du contenu exploré grâce à la recherche hybride (mots-clés + sémantique), consultez :doc:`rank-fusion`.
 
 Concepts de base du robot d'indexation
-====================
+======================================
 
 Qu'est-ce qu'un robot d'indexation
---------------
+----------------------------------
 
 Un robot d'indexation (Crawler) est un programme qui collecte automatiquement du contenu en suivant des liens à partir d'une URL ou d'un chemin de fichier spécifié.
 
@@ -28,7 +28,7 @@ Le robot d'indexation de |Fess| présente les caractéristiques suivantes :
 - **Conformité aux règles des robots** : Respect du fichier robots.txt
 
 Types de robots d'indexation
-----------------
+----------------------------
 
 |Fess| propose les types de robots d'indexation suivants selon la cible.
 
@@ -50,10 +50,10 @@ Types de robots d'indexation
      - Sources de données RDB, CSV, JSON, etc.
 
 Création de la configuration d'indexation
-==================
+=========================================
 
 Ajout d'une configuration d'indexation de base
---------------------------
+----------------------------------------------
 
 1. **Accéder à l'interface d'administration**
 
@@ -65,7 +65,7 @@ Ajout d'une configuration d'indexation de base
 
 3. **Créer une nouvelle configuration**
 
-   Cliquez sur le bouton « Nouveau ».
+   Cliquez sur le bouton « Créer nouveau ».
 
 4. **Saisir les informations de base**
 
@@ -80,10 +80,10 @@ Ajout d'une configuration d'indexation de base
    Cliquez sur le bouton « Créer » pour enregistrer la configuration.
 
 Exemples de configuration du robot Web
----------------------
+--------------------------------------
 
 Indexation d'un site intranet d'entreprise
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -95,7 +95,7 @@ Indexation d'un site intranet d'entreprise
     Nombre maximum d'accès : 10000
 
 Indexation d'un site Web public
-~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -107,10 +107,10 @@ Indexation d'un site Web public
     Nombre maximum d'accès : 1000
 
 Exemples de configuration du robot de fichiers
---------------------------
+----------------------------------------------
 
 Système de fichiers local
-~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -121,7 +121,7 @@ Système de fichiers local
     Profondeur : vide (illimitée)
 
 SMB/CIFS (Partage de fichiers Windows)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -135,12 +135,12 @@ SMB/CIFS (Partage de fichiers Windows)
    Pour un serveur qui exige le chiffrement SMB3, voir :ref:`crawler-smb-encryption`.
 
 Configuration des informations d'authentification
---------------
+-------------------------------------------------
 
 Pour accéder à des sites ou des serveurs de fichiers nécessitant une authentification, configurez les informations d'authentification.
 
 1. Dans l'interface d'administration, sélectionnez « Robot d'exploration » → « Authentification Web » (ou « Authentification de fichier » pour les serveurs de fichiers)
-2. Cliquez sur « Nouveau »
+2. Cliquez sur « Créer nouveau »
 3. Saisissez les informations d'authentification :
 
    ::
@@ -152,18 +152,18 @@ Pour accéder à des sites ou des serveurs de fichiers nécessitant une authenti
        Mot de passe : ********
 
    .. note::
-      Le champ « Schéma » permet de choisir parmi Basic / Digest / NTLM / Form.
-      Vous devez également sélectionner la configuration d'indexation cible dans le champ « Web Config »
+      Le champ « Schéma » permet de choisir parmi De base / Digest / NTLM / Formulaire.
+      Vous devez également sélectionner la configuration d'indexation cible dans le champ « Configuration Web »
       (ou la configuration de système de fichiers pour l'authentification de fichier).
       Les informations d'authentification sont associées à une configuration d'indexation.
 
 4. Cliquez sur « Créer »
 
 Exécution de l'indexation
-==============
+=========================
 
 Exécution manuelle
---------
+------------------
 
 Pour exécuter immédiatement une indexation configurée, démarrez le travail d'indexation depuis le menu « Planificateur » :
 
@@ -198,7 +198,7 @@ Pour exécuter immédiatement une indexation configurée, démarrez le travail d
    modification).
 
 Exécution planifiée
-----------------
+-------------------
 
 Pour exécuter l'indexation périodiquement :
 
@@ -225,11 +225,11 @@ Pour exécuter l'indexation périodiquement :
    Le jour de la semaine est exprimé de ``0`` (dimanche) à ``6`` (samedi).
 
 Vérification de l'état de l'indexation
-------------------
+--------------------------------------
 
 Pour vérifier l'état de l'indexation en cours :
 
-1. Ouvrez le menu « Scheduler »
+1. Ouvrez le menu « Planificateur »
 2. Vérifiez les travaux en cours d'exécution
 3. Consultez les détails dans les journaux :
 
@@ -241,13 +241,13 @@ Pour vérifier l'état de l'indexation en cours :
       Le chemin ci-dessus correspond aux installations par paquets RPM/DEB. Pour les déploiements ZIP, les journaux se trouvent dans le répertoire ``logs/``.
 
 Paramètres de configuration de base
-================
+===================================
 
 Limitation des cibles d'indexation
-------------------
+----------------------------------
 
 Limitation par motif d'URL
-~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Vous pouvez cibler ou exclure des motifs d'URL spécifiques pour l'indexation.
 
@@ -270,7 +270,7 @@ Vous pouvez cibler ou exclure des motifs d'URL spécifiques pour l'indexation.
     .*\.(jpg|png|gif|css|js)$
 
 Limitation de profondeur
-~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 Limiter la profondeur des niveaux de liens à suivre :
 
@@ -284,7 +284,7 @@ Limiter la profondeur des niveaux de liens à suivre :
    (traité en interne comme ``-1``, ce qui signifie illimité).
 
 Nombre maximum d'accès
-~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
 
 Limite supérieure du nombre de pages à indexer :
 
@@ -295,7 +295,7 @@ Limite supérieure du nombre de pages à indexer :
 L'indexation s'arrête après 1000 pages. Laisser le champ vide signifie illimité (aucune limite supérieure).
 
 Nombre d'indexations parallèles (nombre de threads)
---------------------------
+---------------------------------------------------
 
 Spécifie le nombre d'URLs à indexer simultanément.
 
@@ -335,7 +335,7 @@ Spécifie le nombre d'URLs à indexer simultanément.
    cible.
 
 Intervalle d'indexation
-------------
+-----------------------
 
 Spécifie la fréquence d'exécution de l'indexation.
 
@@ -417,12 +417,12 @@ Points à noter :
 - L'exploration des magasins de données n'est pas concernée. Pour convertir l'``url`` d'une exploration de magasin de données, utilisez le script de la configuration du magasin de données.
 
 Configuration de la taille des fichiers
-====================
+=======================================
 
 Vous pouvez définir la limite supérieure de la taille des fichiers à indexer.
 
 Limite supérieure de la taille des fichiers à récupérer
-----------------------------
+-------------------------------------------------------
 
 Ajoutez ce qui suit aux « Paramètres de configuration » de la configuration du robot d'indexation :
 
@@ -437,7 +437,7 @@ Récupère les fichiers jusqu'à 10 Mo. Par défaut, il n'y a pas de limite.
    Consultez :doc:`setup-memory` pour plus de détails.
 
 Limite supérieure de la taille des fichiers à indexer
-------------------------------------
+-----------------------------------------------------
 
 Vous pouvez définir la limite supérieure de la taille à indexer pour chaque type de fichier.
 
@@ -560,10 +560,10 @@ La valeur de ``opensearch.xcontent.string.length.max`` est un entier allant jusq
    La limite supérieure de la taille du fichier à explorer est un paramètre distinct (voir `Limite supérieure de la taille des fichiers à indexer`_).
 
 Limitation de la longueur des mots
-==============
+==================================
 
 Présentation
-----
+------------
 
 Les longues chaînes de caractères alphanumériques uniquement ou les symboles consécutifs entraînent une augmentation de la taille de l'index et une dégradation des performances.
 Par conséquent, |Fess| impose par défaut les limites suivantes :
@@ -572,7 +572,7 @@ Par conséquent, |Fess| impose par défaut les limites suivantes :
 - **Symboles consécutifs** : jusqu'à 10 caractères
 
 Méthode de configuration
---------
+------------------------
 
 Modifiez ``fess_config.properties``.
 
@@ -597,16 +597,16 @@ Modifiez ``fess_config.properties``.
    augmentez cette valeur et relancez le crawl. Cependant, la taille de l'index augmentera.
 
 Configuration du proxy
-==============
+======================
 
 Présentation
-----
+------------
 
 Lors de l'indexation de sites externes depuis un intranet, ils peuvent être bloqués par un pare-feu.
 Dans ce cas, effectuez l'indexation via un serveur proxy.
 
 Méthode de configuration
---------
+------------------------
 
 Dans la configuration d'indexation de l'interface d'administration, ajoutez ce qui suit aux « Paramètres de configuration ».
 
@@ -684,17 +684,17 @@ proxy, définissez les variables d'environnement dans ``fess.in.sh`` (Linux/Mac)
    pas lues par la JVM et n'ont donc aucun effet.
 
 Configuration de robots.txt
-=================
+===========================
 
 Présentation
-----
+------------
 
 robots.txt est un fichier qui indique aux robots d'indexation s'ils peuvent ou non indexer.
 |Fess| respecte robots.txt par défaut.
 Outre les règles ``Allow:`` et ``Disallow:``, il respecte la ligne ``Crawl-delay`` et, depuis la version 15.10, les lignes ``Request-rate`` et ``Visit-time`` ; voir :doc:`rate-limiting`.
 
 Méthode de configuration
---------
+------------------------
 
 Pour ignorer robots.txt, modifiez ``fess_config.properties``.
 
@@ -737,7 +737,7 @@ Pour ignorer la balise meta robots et l'en-tête ``X-Robots-Tag``, définissez l
 Pour les ignorer dans une seule configuration de crawl, ajoutez ``config.ignore.robots.tags=true`` à ses « Paramètres de configuration ». Cette valeur prime sur la propriété : avec ``config.ignore.robots.tags=false``, cette configuration respecte les directives même si la propriété vaut ``true``.
 
 Configuration du User-Agent
-=================
+===========================
 
 Vous pouvez modifier le User-Agent du robot d'indexation.
 
@@ -768,10 +768,10 @@ aux « Paramètres de configuration » de la configuration d'indexation :
 
 
 Configuration de l'encodage
-====================
+===========================
 
 Encodage des données d'indexation
---------------------------------
+---------------------------------
 
 Configurez dans ``fess_config.properties`` :
 
@@ -780,7 +780,7 @@ Configurez dans ``fess_config.properties`` :
     crawler.crawling.data.encoding=
 
 Encodage des noms de fichiers
-----------------------------
+-----------------------------
 
 Encodage des noms de fichiers du système de fichiers :
 
@@ -826,13 +826,13 @@ Dépannage de l'indexation
 ================================
 
 L'indexation ne démarre pas
-----------------------
+---------------------------
 
 **Points à vérifier :**
 
 1. Vérifier si le planificateur est activé
 
-   - Dans le menu « Scheduler », vérifiez si le travail « Default Crawler » est activé
+   - Dans le menu « Planificateur », vérifiez si le travail « Default Crawler » est activé
 
 2. Vérifier si la configuration d'indexation est activée
 
@@ -846,7 +846,7 @@ L'indexation ne démarre pas
        tail -f /var/log/fess/fess-crawler.log
 
 L'indexation s'arrête en cours de route
-------------------------
+---------------------------------------
 
 **Causes possibles :**
 
@@ -873,7 +873,7 @@ L'indexation s'arrête en cours de route
    - Vérifier les détails des erreurs dans les journaux
 
 Une page spécifique n'est pas indexée
-------------------------------
+-------------------------------------
 
 **Points à vérifier :**
 
@@ -898,7 +898,7 @@ Une page spécifique n'est pas indexée
    - Vérifier si le nombre maximum d'accès a été atteint
 
 L'indexation est lente
---------------
+----------------------
 
 **Solutions :**
 
@@ -922,7 +922,7 @@ Bonnes pratiques
 ==================
 
 Recommandations pour la configuration d'indexation
-----------------------
+--------------------------------------------------
 
 1. **Définir un nombre de threads approprié**
 
@@ -945,11 +945,11 @@ Recommandations pour la configuration d'indexation
 5. **Ajustement de l'intervalle d'indexation**
 
    Définissez un intervalle approprié en fonction de la fréquence de mise à jour.
-   - Sites fréquemment mis à jour : toutes les 1 heure à quelques heures
-   - Sites rarement mis à jour : tous les 1 jour à 1 semaine
+   - Sites fréquemment mis à jour : d'une heure à quelques heures d'intervalle
+   - Sites rarement mis à jour : d'un jour à une semaine d'intervalle
 
 Recommandations pour la configuration de la planification
---------------------------
+---------------------------------------------------------
 
 1. **Exécution nocturne**
 
@@ -964,7 +964,7 @@ Recommandations pour la configuration de la planification
    Configurez une notification par e-mail en cas d'échec de l'indexation.
 
 Informations de référence
-========
+=========================
 
 - :doc:`crawler-advanced` - Configuration avancée du robot d'indexation
 - :doc:`crawler-thumbnail` - Configuration des vignettes

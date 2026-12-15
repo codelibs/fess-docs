@@ -212,7 +212,7 @@ Remarques d'exploitation
 ========================
 
 - L'OCR sollicite fortement le processeur et ralentit considérablement le crawl. Envisagez de réduire le nombre de threads du crawler ou de n'activer l'OCR que pour les configurations de crawl qui en ont besoin.
-- Pour les nouvelles configurations de crawl Web, le motif d'URL exclues par défaut exclut les URL d'images (jpg, png, gif, etc.). Pour explorer les images d'un site Web, supprimez-les de « URL exclues du crawl ». Le crawl de fichiers inclut les images.
+- Pour les nouvelles configurations de crawl Web, le motif d'URL exclues par défaut exclut les URL d'images (jpg, png, gif, etc.). Pour explorer les images d'un site Web, supprimez-les de « URL exclues pour l'exploration ». Le crawl de fichiers inclut les images.
 - Les limites de taille du crawler s'appliquent également. Pour la limite de taille d'indexation par type de fichier (par défaut : 10 Mo), consultez :doc:`crawler-basic`.
 - La précision de l'OCR dépend de la qualité de la numérisation. L'écriture manuscrite n'est en général pas bien reconnue.
 - Tesseract peut ne pas détecter l'orientation d'une page à l'envers contenant peu de texte ; numérisez donc les pages à l'endroit.

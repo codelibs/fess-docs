@@ -5,7 +5,7 @@ KeyMatch API
 Vue d'ensemble
 ==============
 
-L'API KeyMatch permet de gérer les correspondances de mots-clés (association entre mots-clés de recherche et résultats) dans |Fess|.
+L'API KeyMatch permet de gérer les correspondances de clé (association entre mots-clés de recherche et résultats) dans |Fess|.
 Vous pouvez faire apparaître des documents spécifiques en haut des résultats pour certains mots-clés.
 
 URL de base
@@ -15,8 +15,8 @@ URL de base
 
     /api/admin/keymatch
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -27,22 +27,22 @@ Liste des endpoints
      - Description
    * - GET
      - /settings
-     - Obtention de la liste des KeyMatch
+     - Obtention de la liste des correspondances de clé
    * - GET
      - /setting/{id}
-     - Obtention d'un KeyMatch
+     - Obtention d'une correspondance de clé
    * - POST
      - /setting
-     - Création d'un KeyMatch
+     - Création d'une correspondance de clé
    * - PUT
      - /setting
-     - Mise à jour d'un KeyMatch
+     - Mise à jour d'une correspondance de clé
    * - DELETE
      - /setting/{id}
-     - Suppression d'un KeyMatch
+     - Suppression d'une correspondance de clé
 
-Obtention de la liste des KeyMatch
-===================================
+Obtention de la liste des correspondances de clé
+================================================
 
 Requête
 -------
@@ -107,8 +107,8 @@ Réponse
    En plus des champs ci-dessus, chaque objet de configuration peut inclure ``virtual_host``,
    ``created_by``, ``created_time``, ``updated_by`` et ``updated_time`` lorsque des valeurs sont définies.
 
-Obtention d'un KeyMatch
-=======================
+Obtention d'une correspondance de clé
+=====================================
 
 Requête
 -------
@@ -142,12 +142,12 @@ Réponse
 
 .. note::
 
-   ``version_no`` est le numéro de version utilisé pour le verrouillage optimiste. Lors de la mise à jour d'un KeyMatch,
+   ``version_no`` est le numéro de version utilisé pour le verrouillage optimiste. Lors de la mise à jour d'une correspondance de clé,
    spécifiez la valeur de ``version_no`` obtenue lors de la récupération dans le corps de la requête.
    Si l'identifiant spécifié n'existe pas, une erreur est renvoyée.
 
-Création d'un KeyMatch
-======================
+Création d'une correspondance de clé
+====================================
 
 Requête
 -------
@@ -199,7 +199,7 @@ Description des champs
    * - ``virtual_host``
      - String
      - Non
-     - Nom d'hôte virtuel (1000 caractères maximum ; à spécifier pour basculer les KeyMatch par hôte virtuel)
+     - Nom d'hôte virtuel (1000 caractères maximum ; à spécifier pour basculer les correspondances de clé par hôte virtuel)
 
 .. note::
 
@@ -220,8 +220,8 @@ Réponse
       }
     }
 
-Mise à jour d'un KeyMatch
-==========================
+Mise à jour d'une correspondance de clé
+=======================================
 
 Requête
 -------
@@ -262,7 +262,7 @@ les champs suivants doivent être spécifiés.
    * - ``id``
      - String
      - Oui
-     - Identifiant du KeyMatch à mettre à jour (1000 caractères maximum)
+     - Identifiant de la correspondance de clé à mettre à jour (1000 caractères maximum)
    * - ``version_no``
      - Integer
      - Oui
@@ -281,8 +281,8 @@ Réponse
       }
     }
 
-Suppression d'un KeyMatch
-==========================
+Suppression d'une correspondance de clé
+=======================================
 
 Requête
 -------
@@ -305,8 +305,8 @@ Réponse
 Exemples d'utilisation
 ======================
 
-Création d'un KeyMatch pour une page produit
---------------------------------------------
+Création d'une correspondance de clé pour une page produit
+----------------------------------------------------------
 
 .. code-block:: bash
 
@@ -320,8 +320,8 @@ Création d'un KeyMatch pour une page produit
            "boost": 15.0
          }'
 
-KeyMatch pour les pages de support
------------------------------------
+Correspondance de clé pour les pages de support
+-----------------------------------------------
 
 .. code-block:: bash
 
@@ -340,4 +340,4 @@ Informations complémentaires
 
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
 - :doc:`api-admin-elevateword` - API ElevateWord
-- :doc:`../../admin/keymatch-guide` - Guide de gestion des KeyMatch
+- :doc:`../../admin/keymatch-guide` - Guide de gestion des correspondances de clé

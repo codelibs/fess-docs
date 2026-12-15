@@ -25,8 +25,8 @@ URL de base
 
     /api/admin/maintenance
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -374,8 +374,8 @@ Télécharger les informations de diagnostic
          -H "Authorization: Bearer YOUR_TOKEN" \
          -o diagnostic.zip
 
-Références
-==========
+Informations complémentaires
+============================
 
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
 - :doc:`api-admin-backup` - API de sauvegarde

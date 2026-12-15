@@ -47,7 +47,7 @@ Configure la planification.
 La tâche décrite dans le script sera exécutée selon la planification configurée ici.
 
 Le format de description est le format CRON et s'écrit sous la forme « minute heure jour mois jour_de_la_semaine ».
-Par exemple, « 0 12 \* \* 3 » exécutera la tâche tous les mercredis à 12:00 pm.
+Par exemple, « 0 12 \* \* 3 » exécutera la tâche tous les mercredis à 12:00.
 
 Méthode d'exécution
 :::::::::::::::::::
@@ -81,12 +81,12 @@ Par exemple, si vous souhaitez exécuter uniquement trois configurations de craw
 Journalisation
 ::::::::::::::
 
-L'activation enregistre dans le journal des tâches.
+Si cette option est activée, l'exécution est enregistrée dans le journal des tâches.
 
 Tâche du robot d'exploration
 :::::::::::::::::::::::::::::
 
-L'activation traite comme une tâche de crawl.
+Si cette option est activée, la tâche est traitée comme une tâche de crawl.
 En configurant job.max.crawler.processes dans fess_config.properties, vous pouvez empêcher le démarrage excessif du crawler.
 Par défaut, il n'y a aucune limite au nombre de démarrages du crawler.
 

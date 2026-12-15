@@ -92,8 +92,8 @@ Les fichiers ``*.ndjson`` (journaux de recherche et autres journaux) ne peuvent 
 Un document d'un fichier \*.bulk qui possède un ``updatedTime`` n'est écrit que si le document
 stocké n'existe pas, n'a pas de ``updatedTime`` ou est plus ancien. Un document qui n'est pas plus
 récent est ignoré et consigné au niveau INFO dans ``fess.log`` : une restauration n'annule donc pas
-les modifications faites après la sauvegarde, et les jobs planifiés fournis avec la version
-installée (``updatedTime`` 0) sont conservés tels quels. Les documents sans ``updatedTime`` sont
+les modifications faites après la sauvegarde, et les tâches planifiées fournies avec la version
+installée (``updatedTime`` 0) sont conservées telles quelles. Les documents sans ``updatedTime`` sont
 toujours écrits.
 
 .. note::

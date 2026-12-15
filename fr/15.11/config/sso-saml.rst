@@ -21,19 +21,19 @@ Fonctionnement de l'authentification SAML
 
 Dans l'authentification SAML, |Fess| fonctionne comme un SP (Service Provider) et collabore avec un IdP externe pour l'authentification.
 
-1. L'utilisateur accède au point d'accès SSO de |Fess| (``/sso/``)
+1. L'utilisateur accède au point de terminaison SSO de |Fess| (``/sso/``)
 2. |Fess| redirige la demande d'authentification vers l'IdP
 3. L'utilisateur s'authentifie auprès de l'IdP
 4. L'IdP envoie l'assertion SAML à |Fess|
 5. |Fess| valide l'assertion et connecte l'utilisateur
 
 .. note::
-   Seule la connexion initiée par le SP, qui démarre au point d'accès SSO de |Fess| (``/sso/``) comme
+   Seule la connexion initiée par le SP, qui démarre au point de terminaison SSO de |Fess| (``/sso/``) comme
    décrit ci-dessus, est prise en charge. |Fess| associe chaque réponse SAML à l'identifiant de
    l'AuthnRequest qu'il a émise ; une réponse initiée par l'IdP (non sollicitée), par exemple depuis
    une vignette |Fess| dans le tableau de bord Okta ou dans le portail « Mes applications » de
    Microsoft Entra ID, n'a donc aucune AuthnRequest correspondante et est rejetée. Si vous placez une
-   vignette côté IdP, faites-la pointer vers le point d'accès ``/sso/`` de |Fess|.
+   vignette côté IdP, faites-la pointer vers le point de terminaison ``/sso/`` de |Fess|.
 
    Notez qu'en 15.7, une connexion initiée par l'IdP fonctionnait incidemment lorsque
    ``tomcat.sameSiteCookies=none`` était défini : |Fess| renvoyait à l'IdP la réponse qu'il ne pouvait
@@ -102,7 +102,7 @@ Pour activer l'authentification SAML, ajoutez le paramètre suivant dans ``app/W
 Configuration du cookie de session
 ----------------------------------
 
-L'IdP renvoie l'assertion à |Fess| via un **POST intersites**. Un cookie ``SameSite=Lax`` n'est pas envoyé sur une telle requête, si bien que la connexion SAML n'aboutit pas avec la valeur par défaut livrée avec |Fess|.
+L'IdP renvoie l'assertion à |Fess| via un **POST inter-sites**. Un cookie ``SameSite=Lax`` n'est pas envoyé sur une telle requête, si bien que la connexion SAML n'aboutit pas avec la valeur par défaut livrée avec |Fess|.
 
 Remplacez ``tomcat.sameSiteCookies`` par ``none`` dans ``tomcat_config.properties``. Ce fichier se trouve dans ``lib/classes/`` pour le paquet ZIP et dans ``/etc/fess/`` pour les paquets DEB/RPM.
 
@@ -136,7 +136,7 @@ Pour configurer |Fess| comme SP, spécifiez l'URL de base du SP.
    La valeur par défaut de ``saml.sp.base.url`` est ``http://localhost:8080``.
    En dehors des environnements de test, définissez toujours l'URL utilisée pour accéder à |Fess| depuis l'extérieur (HTTPS en production).
 
-Ce paramètre configure automatiquement les points d'accès suivants :
+Ce paramètre configure automatiquement les points de terminaison suivants :
 
 - **Entity ID** : ``{saml.sp.base.url}/sso/metadata``
 - **ACS URL** : ``{saml.sp.base.url}/sso/``
@@ -149,7 +149,7 @@ Exemple ::
 Configuration d'URL individuelle
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-En principe, la configuration de ``saml.sp.base.url`` permet de configurer automatiquement chaque URL de point d'accès, mais vous pouvez si nécessaire surcharger les URL individuelles explicitement avec les propriétés suivantes.
+En principe, la configuration de ``saml.sp.base.url`` permet de configurer automatiquement chaque URL de point de terminaison, mais vous pouvez si nécessaire surcharger les URL individuelles explicitement avec les propriétés suivantes.
 
 .. list-table::
    :header-rows: 1
@@ -208,7 +208,7 @@ Configurez les informations obtenues de votre IdP.
 Récupération des métadonnées SP
 -------------------------------
 
-Après le démarrage de |Fess|, vous pouvez récupérer les métadonnées SP au format XML depuis le point d'accès ``/sso/metadata``.
+Après le démarrage de |Fess|, vous pouvez récupérer les métadonnées SP au format XML depuis le point de terminaison ``/sso/metadata``.
 
 ::
 
@@ -243,7 +243,7 @@ Informations à obtenir de l'IdP
 Obtenez les informations suivantes depuis l'écran de configuration ou les métadonnées de votre IdP pour la configuration de |Fess| :
 
 - **Entity ID de l'IdP** : URI identifiant l'IdP
-- **URL SSO (HTTP-Redirect)** : URL du point d'accès Single Sign-On
+- **URL SSO (HTTP-Redirect)** : URL du point de terminaison Single Sign-On
 - **Certificat X.509** : Certificat de clé publique utilisé pour la vérification de signature de l'assertion SAML
 
 .. note::
@@ -586,7 +586,7 @@ Impossible de retourner à Fess après l'authentification
 
 - Vérifiez que l'URL ACS est correctement configurée côté IdP
 - Assurez-vous que la valeur de ``saml.sp.base.url`` correspond à la configuration de l'IdP
-- L'assertion SAML arrive sous forme de POST intersite depuis l'IdP. Lorsque
+- L'assertion SAML arrive sous forme de POST inter-sites depuis l'IdP. Lorsque
   ``tomcat.sameSiteCookies`` dans ``tomcat_config.properties`` vaut ``lax`` (la valeur par défaut),
   le navigateur n'envoie pas le cookie de session avec cette requête et la connexion échoue une seule
   fois. Dans ce cas, définissez ``tomcat.sameSiteCookies = none`` (``SameSite=None`` nécessite HTTPS)

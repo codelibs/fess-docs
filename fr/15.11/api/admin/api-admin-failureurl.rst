@@ -15,8 +15,8 @@ URL de base
 
     /api/admin/failureurl
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -70,7 +70,7 @@ Paramètres
    * - ``url``
      - String
      - Non
-     - Filtre par URL (les caractères génériques ``*`` ``?`` sont supportés)
+     - Filtre par URL (les caractères génériques ``*`` ``?`` sont pris en charge)
    * - ``error_count_min``
      - Integer
      - Non
@@ -82,7 +82,7 @@ Paramètres
    * - ``error_name``
      - String
      - Non
-     - Filtre par nom d'erreur (correspondance avec caractères génériques sur le nom de classe complet stocké ; ``*`` ``?`` supportés)
+     - Filtre par nom d'erreur (correspondance avec caractères génériques sur le nom de classe complet stocké ; ``*`` ``?`` pris en charge)
 
 Ces paramètres sont indiqués dans le corps JSON de la requête (par exemple ``{"size": 50, "page": 1}``). Les valeurs indiquées dans la chaîne de requête de l'URL (par exemple ``?size=50``) sont ignorées ; si elles ne figurent pas dans le corps, les 25 premiers éléments sont donc toujours retournés.
 
@@ -282,7 +282,7 @@ Filtrage par nombre d'erreurs
 
 .. code-block:: bash
 
-    # Obtenir uniquement les URLs ayant echoue 3 fois ou plus
+    # Obtenir uniquement les URLs ayant échoué 3 fois ou plus
     curl -X GET "http://localhost:8080/api/admin/failureurl/logs" \
          -H "Authorization: Bearer YOUR_TOKEN" \
          -H "Content-Type: application/json" \
@@ -293,7 +293,7 @@ Filtrage par nom d'erreur
 
 .. code-block:: bash
 
-    # error_name contient le nom de classe complet ; specifier avec un caractere generique
+    # error_name contient le nom de classe complet ; spécifiez-le avec un caractère générique
     curl -X GET "http://localhost:8080/api/admin/failureurl/logs" \
          -H "Authorization: Bearer YOUR_TOKEN" \
          -H "Content-Type: application/json" \
