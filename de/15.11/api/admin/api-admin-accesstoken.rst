@@ -53,7 +53,7 @@ Endpunktliste
 Zugriffstoken-Liste abrufen
 ============================
 
-Request
+Anfrage
 -------
 
 ::
@@ -84,8 +84,8 @@ Parameter
      - Nein
      - Filter, um nur das Token mit der angegebenen ID abzurufen
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -123,15 +123,15 @@ Response
 Zugriffstoken abrufen
 ======================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/accesstoken/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -157,7 +157,7 @@ Response
 Zugriffstoken erstellen
 ========================
 
-Request
+Anfrage
 -------
 
 ::
@@ -165,7 +165,7 @@ Request
     POST /api/admin/accesstoken/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -205,8 +205,8 @@ Feldbeschreibungen
    angegebenes ``token``-Feld wird ignoriert. Da die Erstellungs-Response keinen Token-String enthält,
    rufen Sie den generierten Token-String über "Zugriffstoken abrufen" ( ``GET /setting/{id}`` ) ab.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -221,7 +221,7 @@ Response
 Zugriffstoken aktualisieren
 ============================
 
-Request
+Anfrage
 -------
 
 ::
@@ -229,7 +229,7 @@ Request
     PUT /api/admin/accesstoken/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -266,8 +266,8 @@ Bei der Aktualisierung werden zusätzlich zu den Feldern der Erstellung folgende
    Der Token-String ( ``token`` ) kann nicht aktualisiert werden. Ein im Request-Body angegebenes
    ``token``-Feld wird ignoriert und der vorhandene Wert bleibt erhalten.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -282,15 +282,15 @@ Response
 Zugriffstoken löschen
 ======================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/accesstoken/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 

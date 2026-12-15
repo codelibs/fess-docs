@@ -41,7 +41,7 @@ Endpunktliste
 Fehler-URLs auflisten
 =====================
 
-Request
+Anfrage
 -------
 
 ::
@@ -86,8 +86,8 @@ Parameter
 
 Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -123,8 +123,8 @@ Response
       }
     }
 
-Response-Felder
-~~~~~~~~~~~~~~~
+Antwortfelder
+~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -166,15 +166,15 @@ Response-Felder
 Fehler-URL abrufen
 ==================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/failureurl/log/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -197,15 +197,15 @@ Response
 Fehler-URL löschen
 ==================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/failureurl/log/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -220,15 +220,15 @@ Alle Fehler-URLs löschen
 
 Löscht alle Fehler-URLs. Es gibt keine Parameter.
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/failureurl/all
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 

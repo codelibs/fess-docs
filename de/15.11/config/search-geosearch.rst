@@ -96,8 +96,8 @@ Konfiguration bei der Suche
 
 Für die Standortsuche geben Sie Mittelpunkt und Suchradius über Request-Parameter an.
 
-Request-Parameter
-~~~~~~~~~~~~~~~~~
+Anfrageparameter
+~~~~~~~~~~~~~~~~
 
 Der Parametername für die Standortsuche hat das Format ``geo.<Feldname>.point`` und ``geo.<Feldname>.distance``.
 Für ``<Feldname>`` wird der in ``query.geo.fields`` konfigurierte Feldname eingesetzt

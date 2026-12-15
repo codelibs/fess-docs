@@ -44,7 +44,7 @@ Endpunktliste
 Allgemeine Einstellungen abrufen
 ================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -53,8 +53,8 @@ Request
 
 Dieser Endpunkt akzeptiert keine Abfrageparameter.
 
-Response
---------
+Antwort
+-------
 
 ``response.setting`` enthält die aktuellen allgemeinen Einstellungen. Die Antwort
 enthält alle aktualisierbaren Einstellungsfelder; das nachstehende Beispiel zeigt nur
@@ -126,7 +126,7 @@ Zahlen ausgedrückt werden.
 Allgemeine Einstellungen aktualisieren
 ======================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -134,7 +134,7 @@ Request
     PUT /api/admin/general
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 Aktualisierungen werden als partielle Aktualisierung (merge) verarbeitet. Der
@@ -406,8 +406,8 @@ verwaltet werden.
    bleibt. Daher können diese Secret-Felder über die API nicht auf einen leeren Wert
    zurückgesetzt werden.
 
-Response
---------
+Antwort
+-------
 
 Bei erfolgreicher Aktualisierung werden nur ``version`` und ``status``
 zurückgegeben (``id`` und ``created`` sind nicht enthalten).

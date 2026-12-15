@@ -61,15 +61,15 @@ Dateien und Verzeichnisse auflisten
 Gibt die Liste der Dateien und Verzeichnisse unterhalb des angegebenen Verzeichnisses zurück.
 Für ``{id}`` wird die beim Auflisten erhaltene ``id`` eines Verzeichnisses angegeben. Wird ``{id}`` weggelassen, wird die Liste des Wurzelverzeichnisses abgerufen.
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/storage/list/{id}
 
-Response
---------
+Antwort
+-------
 
 In ``items`` wird ein Array von Objekten gespeichert, die die Informationen der Dateien und Verzeichnisse darstellen (Verzeichnisse zuerst, Dateien danach).
 Jedes Objekt hat die folgenden Felder.
@@ -129,15 +129,15 @@ Datei herunterladen
 Lädt eine Datei aus dem Speicher herunter. Für ``{id}`` wird die beim Auflisten erhaltene ``id`` angegeben.
 Die Antwort wird als Stream vom Typ ``application/octet-stream`` zurückgegeben.
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/storage/download/{id}
 
-Response
---------
+Antwort
+-------
 
 Binärer Stream der Datei (``Content-Type: application/octet-stream``).
 
@@ -151,15 +151,15 @@ Datei löschen
 
 Löscht eine Datei aus dem Speicher. Für ``{id}`` wird die beim Auflisten erhaltene ``id`` angegeben.
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/storage/delete/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -176,7 +176,7 @@ Datei hochladen
 Lädt eine Datei in den Speicher hoch. Die Übertragung erfolgt im Format ``multipart/form-data``.
 Das Zielverzeichnis wird nicht im URL-Pfad, sondern über das Formularfeld ``path`` angegeben.
 
-Request
+Anfrage
 -------
 
 ::
@@ -201,8 +201,8 @@ Feldbeschreibungen
      - Ja
      - Hochzuladende Datei
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 

@@ -51,7 +51,7 @@ Endpunktliste
 Liste der Elevate Words abrufen
 ===============================
 
-Request
+Anfrage
 -------
 
 ::
@@ -84,8 +84,8 @@ Parameter
 
 Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -109,15 +109,15 @@ Response
 Elevate Word abrufen
 ====================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/elevateword/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -138,7 +138,7 @@ Response
 Elevate Word erstellen
 ======================
 
-Request
+Anfrage
 -------
 
 ::
@@ -146,7 +146,7 @@ Request
     POST /api/admin/elevateword/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -185,8 +185,8 @@ Feldbeschreibungen
      - Nein
      - Ziel-Label-IDs (Array von Zeichenketten)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -201,7 +201,7 @@ Response
 Elevate Word aktualisieren
 ==========================
 
-Request
+Anfrage
 -------
 
 ::
@@ -209,7 +209,7 @@ Request
     PUT /api/admin/elevateword/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -231,8 +231,8 @@ Request-Body
    - ``id`` - ID des zu aktualisierenden Elevate Words
    - ``version_no`` - Versionsnummer für optimistisches Sperren. Geben Sie den Wert an, der über ``GET /setting/{id}`` abgerufen wurde.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -247,15 +247,15 @@ Response
 Elevate Word löschen
 ====================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/elevateword/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -272,7 +272,7 @@ CSV-Datei mit Elevate Words hochladen
 
 Registriert Elevate Words in einem Durchgang aus einer CSV-Datei. Die Datei wird als ``multipart/form-data`` gesendet. Der Import wird serverseitig asynchron ausgeführt.
 
-Request
+Anfrage
 -------
 
 ::
@@ -294,8 +294,8 @@ Parameter
      - Ja
      - Hochzuladende Elevate-Word-CSV-Datei
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -310,7 +310,7 @@ CSV-Datei mit Elevate Words herunterladen
 
 Lädt die registrierten Elevate Words als CSV-Datei (``elevate.csv``) herunter. Die Antwort ist ein Stream vom Typ ``application/octet-stream``.
 
-Request
+Anfrage
 -------
 
 ::

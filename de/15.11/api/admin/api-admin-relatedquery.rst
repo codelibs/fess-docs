@@ -49,7 +49,7 @@ Endpunktliste
 Liste der verwandten Abfragen abrufen
 =====================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -76,8 +76,8 @@ Parameter
      - Nein
      - Seitennummer (beginnt bei 1; Standard: 1)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -106,15 +106,15 @@ Response
 Verwandte Abfrage abrufen
 ==========================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/relatedquery/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -135,7 +135,7 @@ Response
 Verwandte Abfrage erstellen
 ============================
 
-Request
+Anfrage
 -------
 
 ::
@@ -143,7 +143,7 @@ Request
     POST /api/admin/relatedquery/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -178,8 +178,8 @@ Feldbeschreibungen
 
    ``crud_mode`` wird serverseitig automatisch gesetzt und muss nicht im Request-Body angegeben werden.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -195,7 +195,7 @@ Response
 Verwandte Abfrage aktualisieren
 ================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -203,7 +203,7 @@ Request
     PUT /api/admin/relatedquery/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -242,8 +242,8 @@ Feldbeschreibungen
      - Ja
      - Versionsnummer für optimistisches Sperren. Geben Sie den beim Abrufen in der Response enthaltenen Wert an.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -259,15 +259,15 @@ Response
 Verwandte Abfrage löschen
 ==========================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/relatedquery/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -278,8 +278,8 @@ Response
       }
     }
 
-Fehler-Response
-===============
+Fehlerantwort
+=============
 
 Schlägt ein Request fehl, wird in ``status`` ein von 0 verschiedener Wert gesetzt und ``message`` enthält
 eine Fehlerbeschreibung. Bei Validierungsfehlern, z. B. fehlenden Pflichtfeldern, wird ``status`` auf ``1`` gesetzt.

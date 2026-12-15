@@ -35,7 +35,7 @@ Endpunktliste
 Systeminformationen abrufen
 ===========================
 
-Request
+Anfrage
 -------
 
 ::
@@ -44,8 +44,8 @@ Request
 
 Dieser Endpunkt akzeptiert keine Query-Parameter.
 
-Response
---------
+Antwort
+-------
 
 Die Antwort enthält ``version`` (die Produktversion), ``status`` (das Verarbeitungsergebnis) sowie
 die folgenden vier Eigenschaftsgruppen. Jede Eigenschaftsgruppe ist ein Array von Objekten
@@ -79,8 +79,8 @@ mit ``label`` und ``value``.
       }
     }
 
-Response-Felder
-~~~~~~~~~~~~~~~
+Antwortfelder
+~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1

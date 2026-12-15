@@ -40,7 +40,7 @@ Endpunktliste
 Systemstatistiken abrufen
 =========================
 
-Request
+Anfrage
 -------
 
 ::
@@ -49,8 +49,8 @@ Request
 
 Dieser Endpunkt akzeptiert keine Query-Parameter.
 
-Response
---------
+Antwort
+-------
 
 Die Antwort enthält ``version`` (die Produktversion), ``status`` (das Verarbeitungsergebnis) sowie
 das Objekt ``stats``, das die Systemmetriken speichert.

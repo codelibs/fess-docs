@@ -101,7 +101,7 @@ Liste abrufen (GET /settings)
 
 Ruft eine Liste von Einstellungen ab.
 
-Request
+Anfrage
 ~~~~~~~
 
 ::
@@ -126,8 +126,8 @@ Parameter (Paginierung):
 
 Diese Parameter sowie die Filterparameter der einzelnen Ressourcen werden in einem JSON-Request-Body mit Schlüsseln in snake_case angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im Query-String der URL werden ignoriert.
 
-Response
-~~~~~~~~
+Antwort
+~~~~~~~
 
 .. code-block:: json
 
@@ -150,15 +150,15 @@ Einzelne Einstellung abrufen (GET /setting/{id})
 
 Ruft eine einzelne Einstellung anhand der ID ab.
 
-Request
+Anfrage
 ~~~~~~~
 
 ::
 
     GET /api/admin/<resource>/setting/{id}
 
-Response
-~~~~~~~~
+Antwort
+~~~~~~~
 
 .. code-block:: json
 
@@ -174,7 +174,7 @@ Neu erstellen (POST /setting)
 
 Erstellt eine neue Einstellung.
 
-Request
+Anfrage
 ~~~~~~~
 
 ::
@@ -187,8 +187,8 @@ Request
       "...": "..."
     }
 
-Response
-~~~~~~~~
+Antwort
+~~~~~~~
 
 .. code-block:: json
 
@@ -205,7 +205,7 @@ Aktualisieren (PUT /setting)
 
 Aktualisiert eine bestehende Einstellung.
 
-Request
+Anfrage
 ~~~~~~~
 
 ::
@@ -219,8 +219,8 @@ Request
       "...": "..."
     }
 
-Response
-~~~~~~~~
+Antwort
+~~~~~~~
 
 .. code-block:: json
 
@@ -237,15 +237,15 @@ Löschen (DELETE /setting/{id})
 
 Löscht eine Einstellung.
 
-Request
+Anfrage
 ~~~~~~~
 
 ::
 
     DELETE /api/admin/<resource>/setting/{id}
 
-Response
-~~~~~~~~
+Antwort
+~~~~~~~
 
 Das Format der Löschantwort unterscheidet sich je Ressource (Aktion). Viele Ressourcen
 geben nur ``status`` zurück.
@@ -274,8 +274,8 @@ Bei einigen Ressourcen wird das Löschergebnis als ``ApiUpdateResponse`` zurück
 Außerdem kann bei Ressourcen, die ein ``ApiDeleteResponse`` zurückgeben, ``count``
 (Anzahl der Löschungen, Standardwert ``1``) hinzugefügt werden. Das tatsächliche Format siehe auf der Seite der jeweiligen Ressource.
 
-Response-Format
-===============
+Antwortformat
+=============
 
 Alle Antworten werden in ein ``response``-Objekt verpackt und enthalten stets
 ``version`` (die Produktversion) und ``status`` (das Verarbeitungsergebnis).
@@ -314,8 +314,8 @@ Erfolgreiche Response
 
 ``status: 0`` zeigt Erfolg an.
 
-Fehler-Response
----------------
+Fehlerantwort
+-------------
 
 Im Fehlerfall wird in ``status`` ein von 0 verschiedener Wert gesetzt und in ``message`` ist
 eine Fehlermeldung enthalten.

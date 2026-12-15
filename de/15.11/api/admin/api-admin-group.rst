@@ -44,7 +44,7 @@ Endpunktliste
 Gruppenliste abrufen
 ====================
 
-Request
+Anfrage
 -------
 
 ::
@@ -75,8 +75,8 @@ Parameter
      - Nein
      - Filtert anhand der exakten Übereinstimmung mit der angegebenen Gruppen-ID
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -108,15 +108,15 @@ Response
 Gruppe abrufen
 ==============
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/group/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -137,7 +137,7 @@ Response
 Gruppe erstellen
 ================
 
-Request
+Anfrage
 -------
 
 ::
@@ -145,7 +145,7 @@ Request
     POST /api/admin/group/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -174,8 +174,8 @@ Feldbeschreibungen
      - Nein
      - Attribut-Map (enthält LDAP-Attribute wie ``gidNumber``). Werte werden als Zeichenketten angegeben
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -190,7 +190,7 @@ Response
 Gruppe aktualisieren
 ====================
 
-Request
+Anfrage
 -------
 
 ::
@@ -198,7 +198,7 @@ Request
     PUT /api/admin/group/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -235,8 +235,8 @@ Feldbeschreibungen
      - Ja
      - Versionsnummer für optimistisches Sperren. Geben Sie den Wert von ``version_no`` an, der beim Abrufen der Gruppe ermittelt wurde
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -251,15 +251,15 @@ Response
 Gruppe löschen
 ==============
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/group/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 

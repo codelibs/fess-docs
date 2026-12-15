@@ -51,15 +51,15 @@ Sicherungsziele auflisten
 
 Gibt die Liste der Sicherungsziele zurück. Die Ziele basieren auf den Einstellungen ``index.backup.targets`` und ``index.backup.log.targets``; es wird eine kombinierte Liste beider Einstellungen zurückgegeben.
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/backup/files
 
-Response
---------
+Antwort
+-------
 
 In ``files`` wird ein Array von Objekten gespeichert, die die Sicherungsziele darstellen, und in ``total`` die Anzahl.
 Jedes Objekt hat ``id`` und ``name``, wobei beide auf den Zielnamen gesetzt werden (z. B. ``fess_config.bulk``, ``system.properties``, ``search_log.ndjson``).
@@ -124,7 +124,7 @@ Je nach Art von ``{id}`` wechselt der Antwortinhalt wie folgt.
 
 Wird eine ``{id}`` angegeben, die nicht unter den Sicherungszielen existiert, wird eine Fehlerantwort zurückgegeben, die in ``status`` einen Wert ungleich 0 und eine Fehlermeldung (``Could not find any backup index.``) enthält.
 
-Request
+Anfrage
 -------
 
 ::
@@ -139,8 +139,8 @@ Request
    letztes Segment einen Punkt enthält, wird als Anfrage nach einer Datei mit Dateiendung behandelt.
    Er erreicht die API nicht, und es wird 404 Not Found zurückgegeben.
 
-Response
---------
+Antwort
+-------
 
 Stream der Sicherungsdatei. Im NDJSON-Format wird ``Content-Type: application/x-ndjson`` zurückgegeben, ansonsten ``application/octet-stream``.
 

@@ -50,15 +50,15 @@ Protokolldateien auflisten
 Gibt eine Liste der im Protokollausgabeverzeichnis des Servers vorhandenen Protokolldateien (``.log`` und ``.log.gz``) zurück.
 Die Dateien werden in aufsteigender Reihenfolge nach Dateinamen sortiert zurückgegeben.
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/log/files
 
-Response
---------
+Antwort
+-------
 
 In ``files`` wird ein Array von Objekten gespeichert, die die Informationen der einzelnen Protokolldateien darstellen, und in ``total`` die Anzahl.
 Jedes Objekt hat die folgenden Felder.
@@ -116,15 +116,15 @@ Wird ein nicht existierender Dateiname, ein als Protokolldatei nicht zulässiger
 
    Die ``id`` ist URL-sicheres Base64 (mit ``-`` und ``_``). Eine ``id`` im Standardalphabet (``+`` und ``/``) wird ebenfalls akzeptiert; um Mehrdeutigkeiten beim Einfügen in eine URL zu vermeiden, verwenden Sie jedoch die beim Auflisten erhaltene ``id`` unverändert.
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/log/file/{id}
 
-Response
---------
+Antwort
+-------
 
 Binärer Stream der Protokolldatei (``Content-Type: application/octet-stream``).
 

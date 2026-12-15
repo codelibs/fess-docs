@@ -58,8 +58,8 @@ Dieser Wert kann über ``fess_config.properties`` nicht geändert werden.
    -löschungen verbunden sind. Sie hat keinen Einfluss auf den Timeout dieser Funktion
    (Scroll-Suche).
 
-Konfiguration der Response-Felder
------------------------------------
+Konfiguration der Antwortfelder
+-------------------------------
 
 Sie können die Felder anpassen, die in den Suchergebnissen enthalten sind.
 Standardmäßig werden zahlreiche Felder zurückgegeben; Sie können jedoch zusätzliche Felder
@@ -100,8 +100,8 @@ Pro Zeile wird ein Dokument im JSON-Format ausgegeben.
 
     curl "http://localhost:8080/api/v2/documents/all?q=Fess"
 
-Request-Parameter
-------------------
+Anfrageparameter
+----------------
 
 Für die Scroll-Suche können folgende Parameter verwendet werden:
 
@@ -193,8 +193,8 @@ Zugriffskontrolle
    eingeschränkt werden soll, konfigurieren Sie eine IP-Adressen-Beschränkung oder
    Authentifizierung über einen Reverse-Proxy.
 
-Response-Format
-===============
+Antwortformat
+=============
 
 NDJSON-Format
 --------------
@@ -232,8 +232,8 @@ wird in der letzten Zeile der Response folgende Fehler-Abschlusszeile ausgegeben
    wird keine Abschlusszeile ausgegeben und der Stream endet vorzeitig. Behandeln Sie daher auch
    unerwartete Verbindungsabbrüche als Fehler.
 
-Response-Felder
-----------------
+Antwortfelder
+-------------
 
 Standardmäßig enthaltene Felder:
 
@@ -453,8 +453,8 @@ Speichermangel-Fehler
 2. Erhöhen Sie den Heap-Speicher von |Fess|.
 3. Überprüfen Sie den Heap-Speicher von OpenSearch.
 
-Response ist leer
-------------------
+Die Antwort ist leer
+--------------------
 
 1. Überprüfen Sie, ob die Suchabfrage korrekt ist.
 2. Überprüfen Sie, ob die angegebenen Labels oder Filterbedingungen korrekt sind.

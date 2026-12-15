@@ -50,7 +50,7 @@ Endpunktliste
 Geplante Jobs auflisten
 =======================
 
-Request
+Anfrage
 -------
 
 ::
@@ -77,8 +77,8 @@ Parameter
      - Nein
      - Seitennummer (1-basiert; Standard: 1)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -117,15 +117,15 @@ Response
 Geplanten Job abrufen
 =====================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/scheduler/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -152,7 +152,7 @@ Response
 Geplanten Job erstellen
 =======================
 
-Request
+Anfrage
 -------
 
 ::
@@ -160,7 +160,7 @@ Request
     POST /api/admin/scheduler/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -223,8 +223,8 @@ Feldbeschreibungen
 
    ``crud_mode`` wird serverseitig automatisch gesetzt und muss im Request nicht angegeben werden. Audit-Felder wie ``created_by`` / ``created_time`` werden ebenfalls serverseitig gesetzt.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -257,7 +257,7 @@ Beispiele für Cron-Ausdrücke
 Geplanten Job aktualisieren
 ===========================
 
-Request
+Anfrage
 -------
 
 ::
@@ -265,7 +265,7 @@ Request
     PUT /api/admin/scheduler/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -288,8 +288,8 @@ Request-Body
 
    Für Aktualisierungen sind ``id`` (max. 1000 Zeichen) und ``version_no`` Pflichtfelder. ``version_no`` wird für optimistisches Sperren verwendet; geben Sie den Wert an, der im GET-Response zurückgegeben wurde. Stimmt der Wert nicht überein, schlägt die Aktualisierung fehl. Die weiteren Pflichtfelder (``name`` / ``target`` / ``script_type`` / ``sort_order``) sind dieselben wie beim Erstellen.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -306,15 +306,15 @@ Geplanten Job löschen
 
 Ein laufender Job wird vor dem Löschen angehalten. |Fess| wartet bis zu 30 Sekunden auf das Ende des Jobs, sodass die Antwort so lange dauern kann. Lässt sich der Job nicht anhalten oder ist er nach 30 Sekunden noch nicht beendet, wird er nicht gelöscht und ein Fehler zurückgegeben (HTTP-Status ``400``, ``status`` ``1``).
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/scheduler/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -331,15 +331,15 @@ Job starten
 
 Führt einen geplanten Job sofort aus.
 
-Request
+Anfrage
 -------
 
 ::
 
     PUT /api/admin/scheduler/{id}/start
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -350,8 +350,8 @@ Response
       }
     }
 
-Response-Felder
-~~~~~~~~~~~~~~~
+Antwortfelder
+~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -374,15 +374,15 @@ Job stoppen
 
 Stoppt einen laufenden Job.
 
-Request
+Anfrage
 -------
 
 ::
 
     PUT /api/admin/scheduler/{id}/stop
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 

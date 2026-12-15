@@ -44,7 +44,7 @@ Endpunktliste
 Crawling-Informationen auflisten
 ================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -77,8 +77,8 @@ Parameter
 
 Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -105,8 +105,8 @@ Response
       }
     }
 
-Response-Felder
-~~~~~~~~~~~~~~~
+Antwortfelder
+~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -136,7 +136,7 @@ Fortschritt laufender Crawls abrufen
 
 Gibt den Fortschritt der aktuell laufenden Crawls zurück, ein Eintrag je Crawl-Konfiguration (Web, Dateisystem oder Datenspeicher). Es sind dieselben Informationen wie unter „Laufende Crawls“ auf der Seite „Crawling-Informationen“ der Verwaltungsoberfläche (siehe :doc:`../../admin/crawlinginfo-guide`).
 
-Request
+Anfrage
 -------
 
 ::
@@ -145,8 +145,8 @@ Request
 
 Dieser Endpunkt akzeptiert keine Parameter.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -174,8 +174,8 @@ Response
       }
     }
 
-Response-Felder
-~~~~~~~~~~~~~~~
+Antwortfelder
+~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -216,15 +216,15 @@ Jedes Element von ``progress`` hat die folgenden Felder.
 Crawling-Information abrufen
 ============================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/crawlinginfo/log/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -244,15 +244,15 @@ Response
 Crawling-Information löschen
 ============================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/crawlinginfo/log/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -269,15 +269,15 @@ Löscht alle Crawl-Sitzungen (einschließlich ihrer Parameterdaten), mit Ausnahm
 laufenden Sitzungen. Es gibt keine Zeit- oder Altersgrenze; jede Sitzung, die nicht aktiv
 läuft, wird gelöscht.
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/crawlinginfo/all
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 

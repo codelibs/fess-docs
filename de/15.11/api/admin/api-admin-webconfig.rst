@@ -49,7 +49,7 @@ Endpunktliste
 Web-Crawl-Konfigurationsliste abrufen
 ======================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -92,8 +92,8 @@ Parameter
      - Nein
      - Filterung nach Beschreibung
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -132,15 +132,15 @@ Response
 Web-Crawl-Konfiguration abrufen
 ================================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/webconfig/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -185,7 +185,7 @@ Response
 Web-Crawl-Konfiguration erstellen
 ===================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -193,7 +193,7 @@ Request
     POST /api/admin/webconfig/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -282,8 +282,8 @@ Feldbeschreibungen
    Audit-Felder wie ``created_by``, ``created_time``, ``updated_by`` und ``updated_time`` werden
    serverseitig automatisch gesetzt und müssen nicht im Request-Body angegeben werden.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -298,7 +298,7 @@ Response
 Web-Crawl-Konfiguration aktualisieren
 =======================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -306,7 +306,7 @@ Request
     PUT /api/admin/webconfig/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 Bei der Aktualisierung sind neben den Feldern aus der Erstellung zusätzlich ``id`` zur Identifikation der Zielkonfiguration und ``version_no`` als Versionsnummer erforderlich.
@@ -348,8 +348,8 @@ Zusätzliche Felder bei der Aktualisierung
      - Ja
      - Aktuelle Versionsnummer der zu aktualisierenden Konfiguration. Anzugeben ist der ``version_no``-Wert aus der Response der Abruf-API (GET)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -364,15 +364,15 @@ Response
 Web-Crawl-Konfiguration löschen
 =================================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/webconfig/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 

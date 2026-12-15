@@ -44,7 +44,7 @@ Endpunktliste
 KeyMatch-Liste abrufen
 ======================
 
-Request
+Anfrage
 -------
 
 ::
@@ -79,8 +79,8 @@ Parameter
      - Nein
      - Filterung nach Match-Abfrage (Platzhalter-Übereinstimmung)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -110,15 +110,15 @@ Response
 KeyMatch abrufen
 ================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/keymatch/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -148,7 +148,7 @@ Response
 KeyMatch erstellen
 ==================
 
-Request
+Anfrage
 -------
 
 ::
@@ -156,7 +156,7 @@ Request
     POST /api/admin/keymatch/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -206,8 +206,8 @@ Feldbeschreibungen
    nicht automatisch für die API. Werden diese Felder ausgelassen, wird ein Validierungsfehler zurückgegeben.
    Hinweis: ``created_by`` und ``created_time`` werden auch dann vom Server überschrieben, wenn sie im Request angegeben werden.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -222,7 +222,7 @@ Response
 KeyMatch aktualisieren
 ======================
 
-Request
+Anfrage
 -------
 
 ::
@@ -230,7 +230,7 @@ Request
     PUT /api/admin/keymatch/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -266,8 +266,8 @@ Zusätzlich zu den Feldern beim Erstellen (``term``, ``query``, ``max_size``, ``
      - Ja
      - Versionsnummer für optimistisches Sperren; anzugeben ist der beim Abrufen erhaltene Wert
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -282,15 +282,15 @@ Response
 KeyMatch löschen
 ================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/keymatch/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 

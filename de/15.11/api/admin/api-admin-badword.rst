@@ -50,7 +50,7 @@ Endpunktliste
 Liste der Ausschlusswörter abrufen
 ==================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -83,8 +83,8 @@ Parameter
 
 Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -104,15 +104,15 @@ Response
 Ausschlusswort abrufen
 ======================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/badword/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -129,7 +129,7 @@ Response
 Ausschlusswort erstellen
 ========================
 
-Request
+Anfrage
 -------
 
 ::
@@ -137,7 +137,7 @@ Request
     POST /api/admin/badword/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -160,8 +160,8 @@ Feldbeschreibungen
      - Ja
      - Auszuschließendes Schlüsselwort (darf keine Leerraumzeichen enthalten; höchstens 120 Zeichen)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -176,7 +176,7 @@ Response
 Ausschlusswort aktualisieren
 ============================
 
-Request
+Anfrage
 -------
 
 ::
@@ -184,7 +184,7 @@ Request
     PUT /api/admin/badword/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -195,8 +195,8 @@ Request-Body
       "version_no": 1
     }
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -211,15 +211,15 @@ Response
 Ausschlusswort löschen
 ======================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/badword/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -236,7 +236,7 @@ CSV-Datei mit Ausschlusswörtern hochladen
 
 Registriert Ausschlusswörter in einem Durchgang aus einer CSV-Datei. Die Datei wird als ``multipart/form-data`` gesendet. Der Import wird serverseitig asynchron ausgeführt.
 
-Request
+Anfrage
 -------
 
 ::
@@ -273,8 +273,8 @@ CSV-Format
    Da der Import serverseitig asynchron ausgeführt wird, zeigt eine Antwort mit ``status: 0``
    an, dass die Anfrage angenommen wurde, nicht dass der Import abgeschlossen ist.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -290,7 +290,7 @@ CSV-Datei mit Ausschlusswörtern herunterladen
 Lädt die registrierten Ausschlusswörter als CSV-Datei (``badword.csv``) herunter. Die Antwort ist ein Stream vom Typ ``application/octet-stream``.
 Die CSV-Datei enthält in der ersten Zeile eine ``BadWord``-Kopfzeile, gefolgt von einem registrierten Ausschlusswort pro Zeile.
 
-Request
+Anfrage
 -------
 
 ::

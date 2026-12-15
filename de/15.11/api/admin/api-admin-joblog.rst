@@ -38,7 +38,7 @@ Endpunktliste
 Jobprotokolle auflisten
 =======================
 
-Request
+Anfrage
 -------
 
 ::
@@ -71,8 +71,8 @@ Parameter
 
 Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -107,8 +107,8 @@ Response
       }
     }
 
-Response-Felder
-~~~~~~~~~~~~~~~
+Antwortfelder
+~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -144,15 +144,15 @@ Response-Felder
 Jobprotokoll abrufen
 ====================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/joblog/log/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -179,15 +179,15 @@ zurückgegeben, bei der ``status`` einen von 0 verschiedenen Wert enthält.
 Jobprotokoll löschen
 ====================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/joblog/log/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 

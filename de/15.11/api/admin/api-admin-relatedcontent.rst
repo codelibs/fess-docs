@@ -44,7 +44,7 @@ Endpunktliste
 Verwandte Inhalte auflisten
 ============================
 
-Request
+Anfrage
 -------
 
 ::
@@ -79,8 +79,8 @@ Parameter
      - Nein
      - Filterung nach Inhaltstext (Platzhaltersuche)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -120,15 +120,15 @@ Response
 Verwandten Inhalt abrufen
 ==========================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/relatedcontent/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -159,7 +159,7 @@ Response
 Verwandten Inhalt erstellen
 ============================
 
-Request
+Anfrage
 -------
 
 ::
@@ -167,7 +167,7 @@ Request
     POST /api/admin/relatedcontent/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -202,8 +202,8 @@ Feldbeschreibungen
      - Nein
      - Virtueller Host (max. 1000 Zeichen)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -219,7 +219,7 @@ Response
 Verwandten Inhalt aktualisieren
 ================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -227,7 +227,7 @@ Request
     PUT /api/admin/relatedcontent/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -270,8 +270,8 @@ Feldbeschreibungen
      - Ja
      - Versionsnummer zur optimistischen Sperrung. Geben Sie den in der Antwort von ``setting/{id}`` enthaltenen Wert an.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -294,15 +294,15 @@ Response
 Verwandten Inhalt löschen
 ==========================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/relatedcontent/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 

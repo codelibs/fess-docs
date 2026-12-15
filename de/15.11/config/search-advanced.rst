@@ -101,8 +101,8 @@ Standardwert ist ``location``.
 
 Informationen zur Verwendung der Standortsuche finden Sie unter :doc:`search-geosearch`.
 
-Sprachangabe über Request-Parameter
-=====================================
+Sprachangabe über Anfrageparameter
+==================================
 
 Gibt den Parameternamen für die Sprachangabe über Request-Parameter an.
 Wird beispielsweise ``browser_lang=en`` als Request-Parameter in der URL übergeben, wechselt die Anzeigesprache des Bildschirms zu Englisch.
@@ -211,8 +211,8 @@ Einstellungen zur Steuerung des detaillierten Hervorhebungsverhaltens.
     query.highlight.text.fragment.prefix.length=5
     query.highlight.text.fragment.suffix.length=5
 
-Zu Response hinzuzufügende Feldnamen
-======================================
+Zur Antwort hinzuzufügende Feldnamen
+====================================
 
 Gibt Feldnamen an, die zur Response bei normaler Suche oder API-Suche hinzugefügt werden.
 Jeweils entsprechend für normale Suche, API-(JSON/GSA-)Suche, Scroll-Suche und Cache-Anzeige.

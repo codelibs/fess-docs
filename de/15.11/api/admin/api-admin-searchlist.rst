@@ -58,7 +58,7 @@ Dokumente suchen
 
 Sucht nach Dokumenten, die den Suchbedingungen entsprechen.
 
-Request
+Anfrage
 -------
 
 ::
@@ -126,8 +126,8 @@ Parameter
 
    Dieser Endpunkt unterstützt kein Faceting, keine Hervorhebung und keine Geo-Suche. Entsprechende Parameter werden ignoriert, wenn sie angegeben werden.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -162,8 +162,8 @@ Response
       }
     }
 
-Response-Felder
-~~~~~~~~~~~~~~~
+Antwortfelder
+~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -217,7 +217,7 @@ Dokument abrufen
 
 Ruft ein einzelnes Dokument anhand der Dokument-ID ab.
 
-Request
+Anfrage
 -------
 
 ::
@@ -240,8 +240,8 @@ Parameter
      - Ja
      - Dokument-ID (der Wert von ``doc_id``, Pfadparameter).
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -264,7 +264,7 @@ Dokument erstellen
 
 Erstellt ein neues Dokument im Index.
 
-Request
+Anfrage
 -------
 
 ::
@@ -272,7 +272,7 @@ Request
     POST /api/admin/searchlist/doc
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -326,8 +326,8 @@ Die Werte der einzelnen Felder werden gemäß den Feldtypkonfigurationen validie
    * - ``index.admin.double.fields``
      - (leer)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -356,7 +356,7 @@ Dokument aktualisieren
 
 Aktualisiert ein vorhandenes Dokument.
 
-Request
+Anfrage
 -------
 
 ::
@@ -364,7 +364,7 @@ Request
     PUT /api/admin/searchlist/doc
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -397,8 +397,8 @@ Feldbeschreibungen
 Das zu aktualisierende Dokument wird über ``doc_id`` innerhalb von ``doc`` identifiziert. Wenn ``doc_id`` nicht angegeben ist oder kein passendes Dokument vorhanden ist, wird ein Fehler (``status`` = ``1``) zurückgegeben.
 Wie beim Erstellen müssen alle Pflichtfelder, die in ``index.admin.required.fields`` konfiguriert sind (Standard ``url,title,role,boost``), angegeben werden, und die Feldwerte werden gemäß den Typkonfigurationen validiert.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -427,7 +427,7 @@ Dokument löschen (per ID)
 
 Löscht ein Dokument anhand der Dokument-ID.
 
-Request
+Anfrage
 -------
 
 ::
@@ -450,8 +450,8 @@ Parameter
      - Ja
      - Dokument-ID (der Wert von ``doc_id``, Pfadparameter).
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -467,7 +467,7 @@ Dokumente löschen (per Query)
 
 Löscht alle Dokumente, die einer Suchanfrage entsprechen, in einem Vorgang.
 
-Request
+Anfrage
 -------
 
 ::
@@ -492,8 +492,8 @@ Parameter
 
 Das Löschziel wird mit derselben Abfrage wie bei „Dokumente suchen“ erstellt, sodass Einschränkungsparameter wie ``fields.<name>`` und ``ex_q`` gemeinsam verwendet werden können. Wenn ``q`` nicht angegeben ist, wird ein Fehler (``status`` = ``1``) zurückgegeben.
 
-Response
---------
+Antwort
+-------
 
 Gibt die Anzahl der gelöschten Dokumente in ``count`` zurück.
 

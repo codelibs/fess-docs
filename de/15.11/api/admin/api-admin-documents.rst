@@ -46,7 +46,7 @@ Dokumente gesammelt registrieren
 
 Registriert mehrere Dokumente gesammelt im Index.
 
-Request
+Anfrage
 -------
 
 ::
@@ -54,7 +54,7 @@ Request
     PUT /api/admin/documents/bulk
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -143,8 +143,8 @@ Ergänzende Hinweise
   ``index.admin.date.fields``, ``index.admin.long.fields`` usw.) validiert.
   Bei Typinkonsistenz wird ein Fehler zurückgegeben (``status`` = ``1``).
 
-Response
---------
+Antwort
+-------
 
 Die Antwort gibt das Verarbeitungsergebnis jedes registrierten Dokuments im Array ``items`` zurück.
 Erfolgreiche Einträge enthalten ``result`` und ``id``, fehlgeschlagene Einträge enthalten ``result`` und ``message``.
@@ -202,8 +202,8 @@ wie ``CONFLICT`` oder ``BAD_REQUEST``). Erfolgreiche Einträge geben weiterhin i
    eine Fehlerantwort mit ``status`` = ``1`` (BAD_REQUEST) und ``message`` zurückgegeben.
    In diesem Fall wird kein ``items``-Array zurückgegeben.
 
-Response-Felder
-~~~~~~~~~~~~~~~
+Antwortfelder
+~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1

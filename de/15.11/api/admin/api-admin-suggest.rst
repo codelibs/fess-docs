@@ -57,15 +57,15 @@ Statistische Informationen zu Suggest-Wörtern abrufen
 
 Ruft statistische Informationen zur Anzahl der Suggest-Wörter ab.
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/suggest
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -81,8 +81,8 @@ Response
       }
     }
 
-Response-Felder
-~~~~~~~~~~~~~~~
+Antwortfelder
+~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -106,15 +106,15 @@ Alle Suggest-Wörter löschen
 
 Löscht alle Suggest-Wörter. Es werden alle Suggest-Wörter im Suggest-Index gelöscht, unabhängig davon, ob sie aus Dokumenten oder Suchanfragen stammen.
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/suggest/all
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -130,15 +130,15 @@ Aus Dokumenten abgeleitete Suggest-Wörter löschen
 
 Löscht die aus Dokumenten generierten Suggest-Wörter (Suggest-Wörter mit Dokument-Herkunft).
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/suggest/document
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -154,15 +154,15 @@ Aus Suchanfragen abgeleitete Suggest-Wörter löschen
 
 Löscht die aus Suchanfragen generierten Suggest-Wörter (Suggest-Wörter mit Suchanfrage-Herkunft).
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/suggest/query
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 

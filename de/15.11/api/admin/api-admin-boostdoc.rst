@@ -68,7 +68,7 @@ Endpunktliste
 Dokument-Boost-Liste abrufen
 =============================
 
-Request
+Anfrage
 -------
 
 ::
@@ -103,8 +103,8 @@ Parameter
      - Nein
      - Filterung nach Boost-Ausdruck (Teilübereinstimmung)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -133,15 +133,15 @@ Response
 Dokument-Boost abrufen
 ======================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/boostdoc/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -162,7 +162,7 @@ Response
 Dokument-Boost erstellen
 ========================
 
-Request
+Anfrage
 -------
 
 ::
@@ -170,7 +170,7 @@ Request
     POST /api/admin/boostdoc/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -205,8 +205,8 @@ Feldbeschreibungen
      - Ja
      - Anwendungsreihenfolge. Regeln werden in aufsteigender Reihenfolge ausgewertet; der Boost-Wert der ersten zutreffenden Regel wird angewendet (Formular-Standardwert: 0; ganze Zahl ≥ 0).
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -221,7 +221,7 @@ Response
 Dokument-Boost aktualisieren
 ============================
 
-Request
+Anfrage
 -------
 
 ::
@@ -229,7 +229,7 @@ Request
     PUT /api/admin/boostdoc/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -247,8 +247,8 @@ Bei der Aktualisierung sind zusätzlich zu den Feldern beim Erstellen ``id`` (ID
 Geben Sie für ``version_no`` den aktuellen Wert aus der Antwort der Get- oder List-API an.
 Die Aktualisierung schlägt fehl, wenn die Versionsnummer nicht übereinstimmt.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -263,15 +263,15 @@ Response
 Dokument-Boost löschen
 =======================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/boostdoc/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
