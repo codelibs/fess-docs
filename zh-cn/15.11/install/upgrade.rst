@@ -668,9 +668,9 @@ classic API 插件遵循 login.required
 折叠搜索结果：新增主机，名称变更
 --------------------------------------
 
-常规页面的“折叠重复结果”（ ``result.collapsed`` ）不再是开/关选项，而是从 ``none`` 、 ``minhash`` （相似内容，即以前的“开”）、 ``host`` 中选择。已保存的 ``true`` 和 ``on`` 视为 ``minhash`` ， ``false`` 视为 ``none`` ，因此无需修改。 ``host`` 不需要插件，因此当 ``search_engine.type`` 为 ``vanilla`` 或 ``aws`` 时也可以选择（不能使用 ``minhash`` ）。使用 ``host`` 时， ``record_count`` 、页数和搜索日志的命中数统计的是主机的数量，而不是文档数。管理 API（ ``/api/admin/general`` 的 ``result_collapsed`` ）返回类型名称而不是 ``true`` / ``false`` （两种形式都可以作为输入）。
+“通用”页面的“折叠重复结果”（ ``result.collapsed`` ）不再是开/关选项，而是从 ``none`` 、 ``minhash`` （相似内容，即以前的“开”）、 ``host`` 中选择。已保存的 ``true`` 和 ``on`` 视为 ``minhash`` ， ``false`` 视为 ``none`` ，因此无需修改。 ``host`` 不需要插件，因此当 ``search_engine.type`` 为 ``vanilla`` 或 ``aws`` 时也可以选择（不能使用 ``minhash`` ）。使用 ``host`` 时， ``record_count`` 、页数和搜索日志的命中数统计的是主机的数量，而不是文档数。管理 API（ ``/api/admin/general`` 的 ``result_collapsed`` ）返回类型名称而不是 ``true`` / ``false`` （两种形式都可以作为输入）。
 
-如果您有自己的客户端或主题，请修改以下名称。旧名称不再读取。随附的主题使用新名称。
+如果您有自己的客户端或主题，请修改以下名称。旧名称不再读取。内置的主题使用新名称。
 
 .. list-table::
    :header-rows: 1
@@ -684,7 +684,7 @@ classic API 插件遵循 login.required
    * - 搜索参数 ``sdh``
      - ``collapse_group``
 
-这些响应键的前缀 ``query.collapse.inner.hits.name`` ，其默认值由 ``similar_docs`` 改为 ``collapsed_docs`` 。 ``fess_config.properties`` 中设置的值会保留，键也沿用该前缀。随附的主题只读取 ``collapsed_docs_*`` ，因此如果仍留有 ``query.collapse.inner.hits.name=similar_docs`` ，请改为 ``collapsed_docs`` 。
+这些响应键的前缀 ``query.collapse.inner.hits.name`` ，其默认值由 ``similar_docs`` 改为 ``collapsed_docs`` 。 ``fess_config.properties`` 中设置的值会保留，键也沿用该前缀。内置的主题只读取 ``collapsed_docs_*`` ，因此如果仍留有 ``query.collapse.inner.hits.name=similar_docs`` ，请改为 ``collapsed_docs`` 。
 
 在 15.11 中修改折叠设置后，值会以 ``minhash`` 等类型名称保存。15.10 将这些名称视为关闭，因此退回 15.10 后折叠会被禁用。
 
@@ -792,13 +792,13 @@ AI 摘要是 15.11 新增的 Experimental 功能，默认禁用。 ``POST /api/v
    * - ``query.collapse.inner.hits.name``
      - ``similar_docs``
      - ``collapsed_docs``
-     - 响应键仍为 ``similar_docs_*`` 。随附的主题只读取 ``collapsed_docs_*`` ，因此不会显示折叠的文档数。请改为 ``collapsed_docs`` 。
+     - 响应键仍为 ``similar_docs_*`` 。内置的主题只读取 ``collapsed_docs_*`` ，因此不会显示折叠的文档数。请改为 ``collapsed_docs`` 。
    * - ``online.help.name.sereq``
      - ``sereq``
      - ``esreq``
      - “对OpenSearch的请求”页面（ ``/admin/sereq/`` ）的帮助图标会打开不存在的 ``sereq-guide.html`` 。请使用该页面指南的名称 ``esreq`` 。
 
-15.9 之后 ``fess_config.properties`` 中还新增了下列键。15.10 新增了 ``api.search.similar`` 、 ``api.search.similar.rate.limit.per.minute`` 、 ``authentication.local.username.policy`` 、 ``crawler.document.ocr.pdf.max.size`` 、 ``crawler.metadata.content.image.includes`` 、 ``crawler.progress.interval`` 、 ``job.stop.processes.on.shutdown`` 、 ``passkey.enabled`` 、 ``passkey.origins`` 、 ``passkey.rp.id`` 、 ``passkey.rp.name`` 、 ``password.changed.check.interval`` 、 ``query.boost.fuzzy.cjk.enabled`` 、 ``query.boost.fuzzy.digit.enabled`` 、 ``search.result.link.schemes`` 和 ``thumbnail.fetch.other.host.enabled`` 。15.11 新增的键见 :ref:`upgrade-1511-carried-over-config` 。沿用自 15.9 的文件中没有这些键，因此 15.11 对每个键使用其内置值，并为每个键向 ``fess.log`` 输出一次警告。不会出现故障；如需消除警告，请从 15.11 的文件中添加这些键。
+15.9 之后 ``fess_config.properties`` 中还新增了下列键。15.10 新增了 ``api.search.similar`` 、 ``api.search.similar.rate.limit.per.minute`` 、 ``authentication.local.username.policy`` 、 ``crawler.document.ocr.pdf.max.size`` 、 ``crawler.metadata.content.image.includes`` 、 ``crawler.progress.interval`` 、 ``job.stop.processes.on.shutdown`` 、 ``passkey.enabled`` 、 ``passkey.origins`` 、 ``passkey.rp.id`` 、 ``passkey.rp.name`` 、 ``password.changed.check.interval`` 、 ``query.boost.fuzzy.cjk.enabled`` 、 ``query.boost.fuzzy.digit.enabled`` 、 ``search.result.link.schemes`` 和 ``thumbnail.fetch.other.host.enabled`` 。15.11 新增的键见 :ref:`upgrade-1511-carried-over-config` 。沿用自 15.9 的文件中没有这些键，因此 15.11 对每个键使用其内置值，并在首次读取该键时向 ``fess.log`` 输出警告（每个键一次）。当前设置下没有任何地方读取的键（例如禁用通行密钥时的 ``passkey.rp.id`` 、 ``passkey.origins`` 和 ``passkey.rp.name`` ）不会输出警告。不会出现故障；如需消除警告，请从 15.11 的文件中添加这些键。
 
 .. _upgrade-1510-failure-url:
 

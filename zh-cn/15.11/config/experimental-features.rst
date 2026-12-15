@@ -40,7 +40,7 @@
      - 15.11
      - ``rag.summary.enabled=true``
      - :ref:`rag-summary`、 :doc:`../api/api-summary`
-   * - 机器人验证
+   * - 机器人挑战
      - 15.11
      - ``bot.challenge.enabled=true``
      - :doc:`bot-challenge`

@@ -297,7 +297,7 @@ features
      - RAG 聊天功能是否可用。
    * - ``ai_summary_enabled``
      - boolean
-     - AI 摘要（ ``POST /api/v2/search/summary`` ）是否可用: 当 ``rag.summary.enabled`` 为 ``true`` 且 LLM 可用时为 ``true`` 。它不依赖于 ``rag.chat.enabled`` （请参阅 :doc:`api-summary` ）。
+     - AI 摘要（ ``POST /api/v2/search/summary`` ）是否可用：当 ``rag.summary.enabled`` 为 ``true`` 且 LLM 可用时为 ``true`` 。它不依赖于 ``rag.chat.enabled`` （请参阅 :doc:`api-summary` ）。
    * - ``passkey_enabled``
      - boolean
      - 是否可以使用通行密钥（WebAuthn）登录： ``passkey.enabled`` 为 ``true`` ，且 ``passkey.rp.id`` 和 ``passkey.origins`` 有可用的值时为 ``true`` 。为 ``false`` 时， ``/api/v2/auth/passkey`` 下的所有端点都返回 ``404`` （参见 :doc:`../config/security-passkey` ）。

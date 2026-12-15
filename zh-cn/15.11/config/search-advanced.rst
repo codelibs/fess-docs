@@ -375,7 +375,7 @@ OpenSearch 会根据该字段首次被索引的值来创建定义：
 ========================
 
 这是将每个分组的文档折叠为一条结果显示的collapse功能配置。
-按什么折叠，在管理界面的 [系统] > [常规] 中通过“折叠重复结果”选择（请参阅 :doc:`../admin/general-guide` ）。
+按什么折叠，在管理界面的 [系统] > [通用] 中通过“折叠重复结果”选择（请参阅 :doc:`../admin/general-guide` ）。
 ``minhash`` 使用 ``content_minhash_bits`` 字段折叠相似（近似重复）文档， ``host`` 折叠同一主机的文档， ``site`` 折叠同一站点的文档。
 ``query.collapse.inner.hits.name`` 是折叠后的结果的响应键前缀（默认值为 ``collapsed_docs`` ），代表多个文档的结果带有 ``collapsed_docs_count`` 和 ``collapsed_docs_group`` ，
 ``query.collapse.inner.hits.size`` 是每组获取的文档数量（``0`` 表示不获取），

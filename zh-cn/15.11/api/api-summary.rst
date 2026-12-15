@@ -23,7 +23,7 @@ AI 摘要 API 是一个 v2 API，它根据搜索的前几条命中结果，为�
 
     http://<Server Name>/api/v2/
 
-本地环境示例:
+本地环境示例：
 
 ::
 
@@ -54,8 +54,8 @@ AI 摘要 API 是一个 v2 API，它根据搜索的前几条命中结果，为�
 
 ``POST /search/summary`` 有独立于 Chat API 的、按用户计算的速率限制。
 
-- 默认值: 每分钟 30 个请求（按用户计算，访客按客户端 IP 计算）
-- 配置键: ``api.summary.rate.limit.per.user.per.minute``
+- 默认值：每分钟 30 个请求（按用户计算，访客按客户端 IP 计算）
+- 配置键： ``api.summary.rate.limit.per.user.per.minute``
 - 设置为 ``0`` 以下的值将禁用速率限制。
 
 超出速率限制时，将以 JSON 信封返回 ``rate_limited`` 错误（HTTP 429）。 ``Retry-After`` 头为固定值 ``60`` （秒）。
@@ -108,7 +108,7 @@ POST /search/summary
 
 ``fields.label`` 或 ``extra_queries`` 中的无效值与 Chat API 一样会被静默移除。
 
-请求示例:
+请求示例：
 
 .. code-block:: json
 
@@ -143,11 +143,11 @@ POST /search/summary
    * - ``chunk``
      - 摘要文本的片段（ ``{ content }`` ）。文本以 ``[1]`` 、 ``[2]`` 的形式引用出处。标记可能被拆分到两个片段中，因此请渲染到目前为止收集到的全部文本。
    * - ``done``
-     - 最终事件: 摘要已完成（ ``{ cached }`` ）。从缓存返回时 ``cached`` 为 ``true`` 。
+     - 最终事件：摘要已完成（ ``{ cached }`` ）。从缓存返回时 ``cached`` 为 ``true`` 。
    * - ``no_answer``
-     - 最终事件（ ``{}`` ）: 没有可显示的内容。搜索没有找到文档，或者 LLM 判断出处无法回答问题。客户端应隐藏摘要。在极少数情况下，它会出现在 ``chunk`` 事件之后（LLM 先写了文本又放弃时），此时应丢弃已收集的文本。
+     - 最终事件（ ``{}`` ）：没有可显示的内容。搜索没有找到文档，或者 LLM 判断出处无法回答问题。客户端应隐藏摘要。在极少数情况下，它会出现在 ``chunk`` 事件之后（LLM 先写了文本又放弃时），此时应丢弃已收集的文本。
    * - ``error``
-     - 最终事件（ ``{ error_code }`` ）: 未能生成摘要。客户端应隐藏摘要。 ``error_code`` 是 LLM 的错误码，例如 ``rate_limit`` 、 ``auth_error`` 、 ``service_unavailable`` 、 ``timeout`` 、 ``context_length_exceeded`` 、 ``model_not_found`` 、 ``invalid_response`` 、 ``connection_error`` 或 ``unknown`` 。没有 ``message`` 字段。它可能出现在 ``chunk`` 事件之后。
+     - 最终事件（ ``{ error_code }`` ）：未能生成摘要。客户端应隐藏摘要。 ``error_code`` 是 LLM 的错误码，例如 ``rate_limit`` 、 ``auth_error`` 、 ``service_unavailable`` 、 ``timeout`` 、 ``context_length_exceeded`` 、 ``model_not_found`` 、 ``invalid_response`` 、 ``connection_error`` 或 ``unknown`` 。没有 ``message`` 字段。它可能出现在 ``chunk`` 事件之后。
 
 事件按以下顺序之一到达。
 
@@ -203,7 +203,7 @@ POST /search/summary
 
 没有值的字段不会包含在内。
 
-SSE 流示例:
+SSE 流示例：
 
 ::
 
