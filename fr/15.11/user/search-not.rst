@@ -34,7 +34,7 @@ Il est également possible d'effectuer une recherche NOT en spécifiant un champ
 
     title:terme1 NOT title:terme2
 
-La recherche NOT est également appelée « recherche par exclusion » ou « recherche NOT ».
+La recherche NOT est également appelée « recherche par exclusion » ou « recherche d'exclusion ».
 
 .. note::
 

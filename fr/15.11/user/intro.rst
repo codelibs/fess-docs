@@ -12,7 +12,7 @@ Ce document est destiné aux utilisateurs de |Fess|.
 Avant de commencer
 ==================
 
-Ce document explique comment effectuer une recherche avec |Fess|. En plus de la recherche par mots-clés de base, il explique aussi comment affiner votre recherche grâce à l'écran de recherche avancée et au mode de recherche IA, qui permet de rechercher des informations sous forme de conversation naturelle. Des connaissances de base en informatique sont requises.
+Ce document explique comment effectuer une recherche avec |Fess|. En plus de la recherche par mots-clés de base, il présente aussi l'affinage de la recherche à l'aide de l'écran de recherche avancée, ainsi que le mode de recherche IA, qui permet de rechercher des informations sous forme de conversation naturelle. Des connaissances de base en informatique sont requises.
 
 Accès en ligne
 ==============

@@ -15,8 +15,8 @@ Cette page décrit la procédure de désinstallation complète de |Fess|.
 Préparation avant la désinstallation
 ====================================
 
-Récupération de la sauvegarde
------------------------------
+Création de la sauvegarde
+-------------------------
 
 Veuillez sauvegarder les données nécessaires :
 

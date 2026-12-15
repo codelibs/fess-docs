@@ -130,8 +130,8 @@ Pour les champs dont la valeur contient « / », comme mimetype, filetype ou sit
 Pour la syntaxe de recherche associée, consultez également :doc:`Recherche avec caractères génériques <search-wildcard>`, :doc:`Recherche par plage <search-range>`, :doc:`Recherche avec tri <search-sort>` et :doc:`Caractères spéciaux <special-char>`.
 
 Voir aussi
-==========
+----------
 
-- :doc:`search-range`
-- :doc:`search-wildcard`
-- :doc:`special-char`
+- :doc:`search-range` - Recherche par plage
+- :doc:`search-wildcard` - Recherche avec caractères génériques
+- :doc:`special-char` - Caractères spéciaux et échappement

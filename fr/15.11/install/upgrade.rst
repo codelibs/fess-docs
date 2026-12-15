@@ -78,7 +78,7 @@ Sauvegarde des données de configuration
    - ``fess_config.bulk`` - En plus des 19 index ci-dessus, données d'exécution telles que les
      informations d'exploration, les URL d'échec, les journaux de tâches, la file d'attente des
      miniatures, etc. (25 index jusqu'à la 15.8 ; la 15.9 ajoute l'index ``tag_type`` qui contient
-     les tags des utilisateurs, soit 26 ; la 15.10 ajoute l'index ``session``, soit 27 dans l'alias
+     les tags utilisateur, soit 26 ; la 15.10 ajoute l'index ``session``, soit 27 dans l'alias
      ``fess_config``, mais le fichier ne contient aucun enregistrement de session, voir :ref:`L'index fess_config.session pour les sessions <upgrade-1510-session-index>`)
    - ``fess_user.bulk`` - Utilisateurs, rôles, groupes
    - ``system.properties`` - Paramètres système, y compris les paramètres généraux
@@ -610,8 +610,8 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
       de configuration d'OpenSearch, plutôt que l'ancien chemin absolu. Avec l'ancienne valeur absolue,
       chaque index que la « Réindexation » de l'étape 7 crée enregistre de nouveau des paramètres
       ``*_path`` absolus ; avec ``dictionary/``, les nouveaux index enregistrent des chemins relatifs et
-      sont verts et interrogeables à côté des anciens index. Une installation neuve avec
-      ``bin/fess-setup install opensearch`` de 15.11 définit aussi ``dictionary/``. Définissez-le explicitement (variable d'environnement ou
+      sont verts et interrogeables à côté des anciens index. Une nouvelle installation avec
+      le ``bin/fess-setup install opensearch`` de la 15.11 définit aussi ``dictionary/``. Définissez-le explicitement (variable d'environnement ou
       ``bin/fess.in.sh``), car ``bin/fess.in.sh`` ne le définit de lui-même que pour un OpenSearch situé sous
       ``opensearch/`` dans le répertoire de |Fess| : avec le ``bin/fess.in.sh`` de 15.9.0 copié à
       l'étape 3 (Version ZIP, étape 2) et rien de défini, ``FESS_DICTIONARY_PATH`` n'est pas défini dans
@@ -770,7 +770,7 @@ Jusqu'à la 15.10, une connexion avec un mot de passe figurant dans ``password.i
 
 Si un script utilise une session ouverte avec le mot de passe initial, changez d'abord le mot de passe. Pour une nouvelle installation, vous pouvez aussi exécuter ``bin/fess-setup init`` ou définir ``index.user.initial_password`` (également possible avec la variable d'environnement ``FESS_CONFIG_INDEX_USER_INITIAL_PASSWORD``) avant le premier démarrage, qui crée l'utilisateur ``admin``.
 
-Tant que l'utilisateur ``admin`` a encore un mot de passe de la liste, |Fess| écrit un avertissement dans ``fess.log`` au démarrage. Connectez-vous en tant que ``admin`` et définissez un nouveau mot de passe, ou changez-le sur la page des utilisateurs avec un autre compte administrateur.
+Tant que l'utilisateur ``admin`` a encore un mot de passe de la liste, |Fess| écrit un avertissement dans ``fess.log`` au démarrage. Connectez-vous en tant que ``admin`` et définissez un nouveau mot de passe, ou changez-le depuis l'écran « Utilisateur » avec un autre compte administrateur.
 
 Une session ouverte avant la mise à niveau n'est pas restreinte, même si elle a été ouverte avec un tel mot de passe. Tant que des nœuds 15.10 et 15.11 fonctionnent ensemble, un nœud 15.10 n'applique pas la restriction, et une session enregistrée par un nœud 15.10 n'est plus restreinte. Changez le mot de passe de ces comptes après la mise à niveau.
 
@@ -847,7 +847,7 @@ Un ``collapse_group`` ou un ``track_total_hits`` trop long est une requête non 
 Les mots interdits sont limités à 120 caractères
 ------------------------------------------------
 
-L'écran des mots interdits (Bad Word) et l'API d'administration refusent un mot plus long, et un téléversement CSV l'ignore en écrivant un avertissement.
+L'écran des mots interdits et l'API d'administration refusent un mot plus long, et un téléversement CSV l'ignore en écrivant un avertissement.
 
 Mise à niveau de 15.9 vers 15.11
 ================================
@@ -1083,7 +1083,7 @@ Autres changements de comportement
 Fonctionnalités expérimentales
 --------------------------------
 
-À partir de la 15.10, certaines fonctionnalités sont signalées comme expérimentales (voir :doc:`../config/experimental-features`) : la connexion par passkey (WebAuthn), le stockage des sessions dans OpenSearch, l'API des documents similaires, les tags utilisateur, le Rank Fusion dans le moteur de recherche, la recherche sémantique, le chunking de contenu et le mode de recherche IA.
+À partir de la 15.10, certaines fonctionnalités sont signalées comme expérimentales (voir :doc:`../config/experimental-features`) : la connexion par clé d'accès (WebAuthn), le stockage des sessions dans OpenSearch, l'API des documents similaires, les tags utilisateur, le Rank Fusion dans le moteur de recherche, la recherche sémantique, le chunking de contenu et le mode de recherche IA.
 
 Les tags utilisateur, le Rank Fusion dans le moteur de recherche, la recherche sémantique, le chunking de contenu et le mode de recherche IA existaient dans des versions antérieures ; cette désignation ne modifie en elle-même ni leur comportement ni leurs paramètres. |Fess| écrit au démarrage un avertissement dans ``fess.log`` pour chaque fonctionnalité expérimentale activée.
 
@@ -1095,7 +1095,7 @@ API ajoutées dans 15.10
 15.10 ajoute les API suivantes. Les modifications d'OpenAPI sont uniquement des ajouts : les clients existants continuent de fonctionner sans changement.
 
 - ``GET /api/v2/documents/{docId}/similar`` : liste les documents au contenu identique (:doc:`../api/api-similar`). Les appels sont limités par ``api.search.similar.rate.limit.per.minute`` (par défaut ``30``). Elle est disponible avec ``api.search.similar=true`` (désactivée par défaut) ; ``features.similar_documents`` de ``GET /api/v2/ui/config`` l'indique.
-- ``theme_settings`` dans ``GET /api/v2/ui/config`` : le contenu de « Paramètres du thème » sous Système > Général dans l'écran d'administration (:doc:`../api/api-uiconfig`).
+- ``theme_settings`` dans ``GET /api/v2/ui/config`` : le contenu de « Paramètres du thème » sous « Système » → « Général » dans l'écran d'administration (:doc:`../api/api-uiconfig`).
 - ``GET /api/admin/crawlinginfo/progress`` : la progression de chaque configuration d'exploration en cours (:doc:`../api/admin/api-admin-crawlinginfo`).
 - ``mime_type``, ``http_status_code`` et ``content_length`` dans ``/api/admin/failureurl`` : informations sur la réponse de l'URL d'échec (:doc:`../api/admin/api-admin-failureurl`).
 - ``/api/v2/auth/passkey`` : connexion avec une clé d'accès (WebAuthn) et enregistrement, liste et suppression des clés d'accès. Désactivé par défaut ; tous les points de terminaison répondent ``404`` tant qu'il est désactivé (:doc:`../config/security-passkey`).
@@ -1154,7 +1154,7 @@ Jusqu'à la version 15.9, toutes les métadonnées d'un fichier image (PNG, JPEG
 Dans la version 15.11, seules les métadonnées dont le nom correspond à ``crawler.metadata.content.image.includes`` sont ajoutées au contenu d'un document dont le type MIME est ``image/*``. Par défaut, ce sont le titre, la description, le créateur, les mots-clés, les commentaires, le copyright et les noms de lieux d'EXIF, XMP et IPTC, les propriétés de l'Explorateur Windows et les segments de texte d'un PNG.
 Les autres métadonnées sont toujours extraites ; elles peuvent donc être utilisées dans ``crawler.metadata.name.mapping`` et dans les scripts. ``crawler.metadata.content.excludes`` s'applique aussi aux noms que la liste retient.
 
-Le contenu d'une image indexée avant la mise à niveau ne change qu'à la prochaine exploration de cette image. Lorsque « Vérifier la dernière modification » (exploration incrémentale, :doc:`../admin/general-guide`) est activé, ce qui est la valeur par défaut, une nouvelle exploration ignore une image inchangée ; son contenu reste donc tel quel. Pour l'actualiser, désactivez « Vérifier la dernière modification » le temps d'une exploration, ou supprimez les documents de l'index puis relancez l'exploration.
+Le contenu d'une image indexée avant la mise à niveau ne change qu'à la prochaine exploration de cette image. Lorsque « Vérifier la dernière modification » (:doc:`../admin/general-guide`) est activé, ce qui est la valeur par défaut, une nouvelle exploration ignore une image inchangée ; son contenu reste donc tel quel. Pour l'actualiser, désactivez « Vérifier la dernière modification » le temps d'une exploration, ou supprimez les documents de l'index puis relancez l'exploration.
 
 Fichiers de propriétés Tesseract et PDF d'une configuration d'exploration
 -------------------------------------------------------------------------
@@ -1307,8 +1307,8 @@ HTTP une telle requête reste bloquée au lieu d'échouer.
 .. warning::
 
    Les données d'index d'une installation intégrée ne peuvent pas être reprises. Mettez en place
-   un nouveau serveur OpenSearch externe, transférez les paramètres via la page Sauvegarde de
-   l'administration, puis relancez une exploration. La sauvegarde couvre les paramètres
+   un nouveau serveur OpenSearch externe, transférez les paramètres via « Sauvegarde » dans
+   l'écran d'administration, puis relancez une exploration. La sauvegarde couvre les paramètres
    d'exploration, les utilisateurs et les journaux ; elle ne contient **pas** les documents
    explorés.
 
@@ -1338,7 +1338,7 @@ les exécutables Node.js occupait 204,3 Mio.
 
 Si une configuration d'exploration désigne le client Playwright, par exemple avec
 ``client.crawlerClients=playwright:http://.*`` dans ses paramètres, installez à la fois le
-plugin et Node.js. Le plugin s'installe également depuis la page **Système > Plugin** de l'écran
+plugin et Node.js. Le plugin s'installe également depuis la page « Système » → « Plugin » de l'écran
 d'administration. ``bin/fess.in.sh`` détecte Node.js et définit ``PLAYWRIGHT_NODEJS_PATH``.
 
 ::
@@ -1363,7 +1363,7 @@ Google Cloud Storage passe dans un plugin
 
 Le SDK Google Cloud Storage ne fait plus partie de la distribution : l'exploration ``gcs://``
 et le type de stockage ``gcs`` proviennent désormais du plugin ``fess-storage-gcs``.
-Installez-le depuis la page **Système > Plugin** de l'écran d'administration ou avec la
+Installez-le depuis la page « Système » → « Plugin » de l'écran d'administration ou avec la
 commande ci-dessous.
 
 ::
@@ -1390,7 +1390,7 @@ Amazon S3 passe dans un plugin
 
 Le SDK AWS ne fait plus partie de la distribution : l'exploration ``s3://`` et les types de
 stockage ``s3`` et ``s3_compat`` proviennent désormais du plugin ``fess-storage-s3``.
-Installez-le depuis la page **Système > Plugin** de l'écran d'administration ou avec la
+Installez-le depuis la page « Système » → « Plugin » de l'écran d'administration ou avec la
 commande ci-dessous.
 
 ::
@@ -1416,7 +1416,7 @@ d'identité dont il a besoin : ``saml`` de ``fess-sso-saml``, ``spnego`` de
 ``fess-sso-spnego``, ``entraid`` (et l'ancien ``aad``) de ``fess-sso-entraid`` et ``oic`` de
 ``fess-sso-oidc``. Notez la dernière paire : le plugin s'appelle ``fess-sso-oidc`` alors que la
 valeur de ``sso.type`` reste ``oic`` ; c'est le seul endroit où les deux diffèrent. Installez
-celui que vous utilisez depuis la page **Système > Plugin** de l'écran d'administration ou avec
+celui que vous utilisez depuis la page « Système » → « Plugin » de l'écran d'administration ou avec
 la commande ci-dessous.
 
 ::
@@ -1441,7 +1441,7 @@ Le plugin ``oic`` est plus strict que l'authentificateur de la 15.8. ``oic.token
 
 En 15.8, ``oic.token.server.url`` pouvait être une URL ``http`` vers n'importe quel hôte. En 15.11, ``http`` vers un nom de service Docker Compose (par exemple ``http://keycloak:8080/...``) ou un nom d'hôte interne est refusé, même s'il désigne la même machine. La connexion échoue alors et ``fess.log`` contient un avertissement commençant par ``Failed to process the OpenID Connect callback: oic.token.server.url must be https``. Remplacez le point de terminaison de jeton par une URL HTTPS avant la mise à niveau.
 
-Définissez aussi ``oic.issuer`` avec la valeur ``issuer`` du document Discovery de l'OP. Sans cette valeur, ``iss`` n'est pas vérifié et un avertissement est journalisé lors de la première connexion après le démarrage. Définir ``oic.issuer`` n'assouplit pas la règle HTTPS.
+Il est aussi recommandé de définir ``oic.issuer`` avec la valeur ``issuer`` du document Discovery de l'OP. Sans cette valeur, ``iss`` n'est pas vérifié et un avertissement est journalisé lors de la première connexion après le démarrage. Définir ``oic.issuer`` n'assouplit pas la règle HTTPS.
 
 15.11 vérifie aussi le ``nonce`` de l'ID Token. Un ``nonce`` est envoyé avec chaque requête d'autorisation, et la connexion est refusée si l'ID Token ne contient pas de claim ``nonce`` de même valeur. OpenID Connect Core exige que l'OP renvoie le ``nonce``, mais un OP qui ne le fait pas ne permet plus de se connecter, et aucun paramètre ne permet de désactiver cette vérification. Avant la mise à jour, vérifiez que l'OP utilisé renvoie le claim ``nonce``. Une connexion commencée avant la mise à jour du plugin échoue une fois ; recommencez-la.
 
@@ -1669,7 +1669,7 @@ Pour une mise à niveau RPM, comparez de la même manière ``/etc/fess/fess_conf
 modifié est remplacé par le fichier de la 15.11 lors d'une mise à niveau DEB (voir l'étape 3) : il
 part donc des valeurs de la 15.11.
 
-``app.cipher.key`` est la seule valeur à reprendre même si la 15.11 ne l'a pas modifiée. C'est la
+``app.cipher.key`` est une valeur à reprendre impérativement, même si la 15.11 ne l'a pas modifiée. C'est la
 clé qui chiffre les mots de passe et secrets enregistrés dans les paramètres de l'authentification
 Web, des configurations d'exploration et des configurations de magasin de données. L'installation que vous mettez
 à niveau ou dans laquelle vous restaurez doit utiliser la même ``app.cipher.key`` que l'installation
@@ -1699,7 +1699,7 @@ utilisateur chiffré avec ``app.cipher.key`` ; après le changement, les utilisa
 donc de nouveaux codes utilisateur, et les données enregistrées sous les anciens codes, comme les favoris
 et les journaux de recherche, ne sont pas liées aux nouveaux.
 
-Modifiez les paramétrages sur place plutôt que de les supprimer et de les recréer. Une configuration
+Modifiez les configurations sur place plutôt que de les supprimer et de les recréer. Une configuration
 d'exploration recréée reçoit un nouvel ID, alors que ses authentifications Web ou de fichiers et ses
 en-têtes de requête, les tâches planifiées qui nomment l'ID et les documents indexés (leur
 ``config_id``) font référence à l'ancien ID. Supprimer une configuration d'exploration Web supprime
@@ -1967,7 +1967,7 @@ Les modifications suivantes ne sont pas des refus, mais peuvent affecter les scr
 
 La version 15.9 ajoute la valeur ``vanilla`` à ``search_engine.type`` pour un OpenSearch standard sans les plugins CodeLibs (voir :doc:`../config/search-engine-type`). ``cloud`` devient un alias obsolète de ``vanilla`` : il continue de fonctionner, mais |Fess| consigne un avertissement au démarrage. Remplacez-le par ``vanilla`` dès que l'installation fonctionne en 15.11. ``aws`` continue de fonctionner comme avant.
 
-* ``vanilla`` nécessite la 15.9. |Fess| 15.8 et les versions antérieures ne connaissent pas cette valeur ; conservez donc ``cloud`` tant que vous pouvez encore revenir à la 15.8.
+* ``vanilla`` est disponible à partir de la 15.9. |Fess| 15.8 et les versions antérieures ne connaissent pas cette valeur ; conservez donc ``cloud`` tant que vous pouvez encore revenir à la 15.8.
 * Les définitions d'index de ``aws`` et de ``cloud`` sont désormais lues dans ``fess_indices/_vanilla/``. Les répertoires ``fess_indices/_aws/`` et ``fess_indices/_cloud/`` fournis n'existent plus, et un répertoire ``fess_indices/_aws/`` ou ``fess_indices/_cloud/`` que vous avez ajouté n'est plus lu. Reportez vos modifications dans ``fess_indices/_vanilla/``. Les index déjà existants ne sont pas modifiés.
 * Les paramètres de suggestion que la 15.8 a enregistrés dans le moteur de recherche sont migrés automatiquement ; vous n'avez rien à faire.
 
@@ -2167,7 +2167,7 @@ est réévaluée à chaque requête de la même session, si bien qu'une fois la 
    ultérieure : elle donnerait à tous les utilisateurs du locataire des droits d'administrateur
    |Fess| permanents.
 
-Si vous utilisez LDAP / Active Directory
+Si vous utilisiez LDAP / Active Directory
 -----------------------------------------
 
 À partir de 15.8, le nom de permission d'un groupe ou d'un rôle correspond à la valeur du RDN de

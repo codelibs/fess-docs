@@ -11,7 +11,7 @@ Cette page décrit les procédures de démarrage, d'arrêt et de configuration i
 
 .. tip::
 
-   Avant le premier démarrage, exécutez ``bin/fess-setup init`` pour définir dans ``fess_config.properties`` le mot de passe initial de l'utilisateur ``admin`` et la clé de chiffrement (``app.cipher.key``). Avec la clé de chiffrement fournie, |Fess| écrit un avertissement dans ``fess.log`` au démarrage. Voir :doc:`fess-setup` et :doc:`security`.
+   Avant le premier démarrage, exécutez ``bin/fess-setup init`` pour définir dans ``fess_config.properties`` le mot de passe initial de l'utilisateur ``admin`` et la clé de chiffrement (``app.cipher.key``). Tant que la clé de chiffrement reste celle fournie avec |Fess|, il écrit un avertissement dans ``fess.log`` au démarrage. Voir :doc:`fess-setup` et :doc:`security`.
 
 Méthodes de démarrage
 =====================
@@ -290,9 +290,9 @@ Si vous avez défini un nouveau mot de passe à la première connexion, vous pou
 1. Connexion à l'écran d'administration (http://localhost:8080/admin)
 2. Cliquez sur « Utilisateur » → « Utilisateur » dans le menu de gauche
 3. Cliquez sur l'utilisateur ``admin``
-4. Saisissez un nouveau mot de passe dans le champ [Mot de passe]
-5. Saisissez à nouveau le même mot de passe dans le champ [Mot de passe (confirmer)]
-6. Cliquez sur le bouton [Mettre à jour]
+4. Saisissez un nouveau mot de passe dans le champ « Mot de passe »
+5. Saisissez à nouveau le même mot de passe dans le champ « Mot de passe (confirmer) »
+6. Cliquez sur le bouton « Mettre à jour »
 
 .. important::
 
@@ -327,8 +327,8 @@ Créez une configuration pour explorer les sites ou systèmes de fichiers à rec
 Étape 3 : Exécution de l'exploration
 -------------------------------------
 
-1. Cliquez sur [Système] → [Planificateur] dans le menu de gauche
-2. Ouvrez la tâche [Default Crawler] et cliquez sur le bouton « Démarrer maintenant »
+1. Cliquez sur « Système » → « Planificateur » dans le menu de gauche
+2. Ouvrez la tâche « Default Crawler » et cliquez sur le bouton « Démarrer maintenant »
 3. Attendez la fin de l'exploration (la progression peut être vérifiée sur le tableau de bord)
 
 Étape 4 : Vérification de la recherche
@@ -365,7 +365,7 @@ Les paramètres tels que le numéro de port, la taille du tas JVM et l'URL de co
      - Port HTTP sur lequel |Fess| écoute.
    * - ``FESS_HEAP_SIZE``
      - (non défini)
-     - Taille du tas JVM. Définit la même valeur pour le minimum et le maximum. Lorsqu'elle n'est pas définie, un minimum de ``256m`` et un maximum de ``2g`` sont utilisés (la version ZIP Windows utilise un maximum de ``1g``) ; l'édition RPM/DEB utilise ``512m``.
+     - Taille du tas JVM. Définit la même valeur pour le minimum et le maximum. Lorsqu'elle n'est pas définie, un minimum de ``256m`` et un maximum de ``2g`` sont utilisés (la version ZIP Windows utilise un maximum de ``1g``) ; la version RPM/DEB utilise ``512m``.
    * - ``SEARCH_ENGINE_HTTP_URL``
      - ``http://localhost:9200``
      - URL de l'OpenSearch auquel se connecter. Pour la version ZIP, ``bin/fess.in.sh`` définit cette valeur par défaut. Exportez la variable, ou modifiez ``bin/fess.in.sh``, lorsqu'OpenSearch s'exécute sur un port ou un hôte différent. La version RPM/DEB la définit dans le fichier d'environnement du paquet.
@@ -410,10 +410,10 @@ Configuration du serveur de messagerie
 Pour recevoir des notifications d'échec et autres messages par e-mail, configurez le serveur SMTP et l'adresse du destinataire des notifications.
 
 1. Dans ``fess_env_web.properties`` et ``fess_env_crawler.properties``, spécifiez l'hôte et le port du serveur SMTP dans ``mail.smtp.server.main.host.and.port`` (valeur par défaut : ``localhost:25``). Les fichiers se trouvent dans ``app/WEB-INF/classes/`` pour la version ZIP et dans ``/etc/fess/`` pour la version RPM/DEB. Le processus web de |Fess| lit le premier, et le robot d'exploration, qui envoie l'e-mail de fin d'exploration, lit le second ; ``fess_env.properties`` n'est pas utilisé. Un redémarrage de |Fess| est requis après la modification.
-2. Dans l'interface d'administration, cliquez sur [Système] → [Général] dans le menu de gauche.
-3. Saisissez l'adresse e-mail du destinataire dans le champ [E-mail de notification].
-4. Cliquez sur le bouton [Mettre à jour].
-5. Vous pouvez vérifier que l'envoi d'e-mail fonctionne correctement avec le bouton [Envoyer un e-mail de test].
+2. Dans l'interface d'administration, cliquez sur « Système » → « Général » dans le menu de gauche.
+3. Saisissez l'adresse e-mail du destinataire dans le champ « E-mail de notification ».
+4. Cliquez sur le bouton « Mettre à jour ».
+5. Vous pouvez vérifier que l'envoi d'e-mail fonctionne correctement avec le bouton « Envoyer un e-mail de test ».
 
 Configuration du fuseau horaire
 --------------------------------

@@ -154,7 +154,7 @@ Une erreur se produit lors de l'exécution de la commande de démarrage de Fess,
 
    Vérifiez que Java 21 ou ultérieur est installé.
 
-5. **Vérifiez la mémoire insuffisante** :
+5. **Vérifiez s'il y a un manque de mémoire** :
 
    ::
 
@@ -453,7 +453,7 @@ Les résultats de recherche ne s'affichent pas
 
 2. **Vérifiez les journaux d'exploration**
 
-   Téléchargez le journal d'exploration (``fess-crawler.log``) depuis « Informations système » → « Fichier journal » dans l'écran d'administration et recherchez-y les erreurs.
+   Téléchargez des fichiers journaux tels que ``fess-crawler.log`` depuis « Informations système » → « Fichier journal » dans l'écran d'administration et recherchez-y les erreurs.
 
 3. **Réexécutez l'exploration**
 
@@ -508,7 +508,7 @@ Le conteneur ne démarre pas avec ``docker compose up``.
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml logs
 
-2. **Vérifiez la mémoire insuffisante**
+2. **Vérifiez s'il y a un manque de mémoire**
 
    Augmentez la mémoire allouée à Docker (depuis les paramètres de Docker Desktop).
 

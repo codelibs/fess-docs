@@ -234,7 +234,7 @@ Après modification :
    - Si ``configsync.config_path`` est le répertoire ``config\dictionary`` de cet OpenSearch, comme l'écrit ``bin\fess-setup``, ``fess.dictionary.path`` peut être à la place le chemin relatif ``dictionary/``, qu'OpenSearch résout par rapport à son répertoire de configuration.
    - Si vous exécutez OpenSearch sur un autre hôte, modifiez le nom d'hôte ou l'adresse IP de ``fess.search_engine.http_address`` avec la valeur appropriée.
    - Utilisez ``/`` comme séparateur de chemin. |Fess| insère le chemin dans les paramètres de l'index, où un ``\`` est perdu : un chemin écrit avec ``\`` n'est donc pas trouvé.
-   - Ne pas ajouter de nouvelles lignes ``set FESS_JAVA_OPTS=...`` ; décommentez et éditez les lignes existantes. La spécification dupliquée d'une même option peut provoquer un comportement inattendu.
+   - N'ajoutez pas de nouvelles lignes ``set FESS_JAVA_OPTS=...`` ; décommentez et modifiez les lignes existantes. Spécifier la même option en double peut provoquer un comportement inattendu.
 
 .. tip::
 
