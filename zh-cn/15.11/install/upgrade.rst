@@ -624,7 +624,7 @@ AI 摘要是 15.11 新增的 Experimental 功能，默认禁用。``POST /api/v2
 聊天 API 中 LLM 错误的状态码
 ----------------------------
 
-``POST /api/v2/chat`` 对 LLM 的失败返回各自的状态码。直到 15.10，这类失败全部为 ``500`` ``internal_error``。在 15.11 中，LLM 受到速率限制、无法连接、响应过慢、拒绝认证信息、缺少模型或不可用时返回 ``503`` ``service_unavailable``，``error.details.error_code`` 中是 LLM 的错误码。只把 ``500`` 当作失败处理的客户端，也需要处理 ``503``。请参阅 :doc:`../api/api-chat`。
+``POST /api/v2/chat`` 对 LLM 的失败返回专用的状态码。直到 15.10，这类失败全部为 ``500`` ``internal_error``。在 15.11 中，LLM 受到速率限制、无法连接、响应过慢、拒绝认证信息、缺少模型或不可用时返回 ``503`` ``service_unavailable``，``error.details.error_code`` 中是 LLM 的错误码。只把 ``500`` 当作失败处理的客户端，也需要处理 ``503``。请参阅 :doc:`../api/api-chat`。
 
 .. _upgrade-1511-too-long-search-parameters:
 
@@ -906,7 +906,7 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 
 如果希望含有数字的搜索词也附加隐式模糊匹配条件（标识符将再次匹配拼写相近的标识符），请将 ``query.boost.fuzzy.digit.enabled`` 设置为 ``true``\ （默认值 ``false``）。此时上述避免方法也同样适用于这类标识符。
 
-对于包含汉字、平假名、片假名或谚文的文本，默认不附加隐式模糊匹配条件：内置的 ``standard_analyzer`` 会把这类文本切分为两个字符的词元，而 ``AUTO`` 模糊度对此不允许任何编辑。15.9 的条件也无法匹配这类文本中的拼写错误，因此搜索结果通常不会改变。如果 ``title`` 和 ``content`` 使用的分析器不会生成这类词元（例如形态分析分析器），可将 ``query.boost.fuzzy.cjk.enabled`` 设置为 ``true``\ （默认值 ``false``），使条件也应用于这类文本。
+对于包含汉字、平假名、片假名或谚文的文本，默认不附加隐式模糊匹配条件：内置的 ``standard_analyzer`` 会把这类文本切分为两个字符的词元，而 ``AUTO`` 模糊度对此不允许任何编辑。15.9 的条件也无法匹配这类文本中的拼写错误，因此搜索结果通常不会改变。如果 ``title`` 和 ``content`` 使用的分析器不会生成这类词元（例如形态分析器），可将 ``query.boost.fuzzy.cjk.enabled`` 设置为 ``true``\ （默认值 ``false``），使条件也应用于这类文本。
 
 .. _upgrade-1510-tika:
 
