@@ -16,23 +16,23 @@ Geben Sie in jedem Feld die gewünschten Bedingungen ein und klicken Sie auf die
 Elementliste
 -------------
 
-Alle Wörter enthalten
-:::::::::::::::::::::::::
+Alle diese Wörter
+:::::::::::::::::
 
 Sucht nach Dokumenten, die alle eingegebenen Wörter enthalten (UND-Suche). Mehrere Wörter können durch Leerzeichen getrennt angegeben werden.
 
-Exakte Übereinstimmung einschließlich Wortreihenfolge
-:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+mit der exakten Wortgruppe
+::::::::::::::::::::::::::
 
 Sucht nach Dokumenten, die die eingegebene Zeichenkette exakt, einschließlich der Wortreihenfolge, enthalten (Phrasensuche). Da die gesamte Zeichenkette einschließlich der Leerzeichen als eine einzige Phrase behandelt wird, kann sie nicht in einzelne Wörter für die Suche aufgeteilt werden.
 
-Eines der Wörter enthalten
-::::::::::::::::::::::::::::::::
+Eines dieser Wörter
+:::::::::::::::::::
 
 Sucht nach Dokumenten, die eines der eingegebenen Wörter enthalten (ODER-Suche). Mehrere Wörter können durch Leerzeichen getrennt angegeben werden.
 
-Auszuschließende Wörter
-::::::::::::::::::::::::::::
+ohne die Wörter
+:::::::::::::::
 
 Sucht nach Dokumenten, die die eingegebenen Wörter nicht enthalten. Mehrere Wörter können durch Leerzeichen getrennt angegeben werden; alle angegebenen Wörter werden aus den Suchergebnissen ausgeschlossen.
 
