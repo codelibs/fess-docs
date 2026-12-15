@@ -702,6 +702,20 @@ AI 摘要是 15.11 新增的 Experimental 功能，默认禁用。 ``POST /api/v
 
 ``POST /api/v2/chat`` 对 LLM 的失败返回各自的状态码。直到 15.10，这类失败全部为 ``500`` ``internal_error`` 。在 15.11 中，LLM 受到速率限制、无法连接、响应过慢、拒绝认证信息、缺少模型或不可用时返回 ``503`` ``service_unavailable`` ， ``error.details.error_code`` 中是 LLM 的错误码。只把 ``500`` 当作失败处理的客户端，也需要处理 ``503`` 。请参阅 :doc:`../api/api-chat` 。
 
+.. _upgrade-1511-too-long-search-parameters:
+
+过长的 ``collapse_group`` 和 ``track_total_hits`` 为无效请求
+------------------------------------------------------------
+
+``GET /api/v2/search`` 对超过 ``api.param.max.length`` 的 ``collapse_group`` 和超过 100 个字符的 ``track_total_hits`` 返回 ``400`` ``invalid_request`` 。请参阅 :doc:`../api/api-search` 。
+
+.. _upgrade-1511-badword-length:
+
+排除词汇最长为 120 个字符
+-------------------------
+
+排除词汇页面和管理 API 不接受更长的词，CSV 上传时会跳过该词并输出警告。
+
 从 15.9 升级到 15.11
 ====================
 

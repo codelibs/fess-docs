@@ -716,6 +716,20 @@ AI 요약은 15.11의 새로운 Experimental 기능으로 기본적으로 비활
 
 ``POST /api/v2/chat`` 은 LLM 의 실패에 각각의 상태 코드를 반환합니다. 15.10까지는 이러한 실패가 모두 ``500`` ``internal_error`` 였습니다. 15.11은 LLM 이 속도 제한 중이거나, 접속할 수 없거나, 너무 느리거나, 인증 정보를 거부하거나, 모델이 없거나, 사용할 수 없으면 ``503`` ``service_unavailable`` 을 반환하며, ``error.details.error_code`` 에 LLM 의 오류 코드가 담깁니다. ``500`` 만 실패로 처리하던 클라이언트는 ``503`` 도 처리해야 합니다. :doc:`../api/api-chat` 를 참조하십시오.
 
+.. _upgrade-1511-too-long-search-parameters:
+
+너무 긴 ``collapse_group`` 과 ``track_total_hits`` 는 잘못된 요청
+-----------------------------------------------------------------
+
+``GET /api/v2/search`` 는 ``api.param.max.length`` 보다 긴 ``collapse_group`` 과 100자를 넘는 ``track_total_hits`` 에 ``400`` ``invalid_request`` 를 반환합니다. :doc:`../api/api-search` 를 참조하십시오.
+
+.. _upgrade-1511-badword-length:
+
+제외 단어는 120자까지
+---------------------
+
+제외 단어 화면과 관리 API는 이보다 긴 단어를 거부하며, CSV 업로드는 그 단어를 건너뛰고 경고를 기록합니다.
+
 15.9에서 15.11으로 업그레이드
 =============================
 
