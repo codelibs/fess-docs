@@ -63,7 +63,7 @@ Desde la segunda línea en adelante se describen las palabras excluidas.
 ::
 
 "BadWord"
-"検索エンジン"
+"motor de búsqueda"
 
 Carga
 =====
@@ -82,7 +82,7 @@ Desde la segunda línea en adelante se describen las palabras excluidas.
 ::
 
 "BadWord"
-"検索エンジン"
+"motor de búsqueda"
 
 El archivo se lee como CSV según RFC 4180, con el mismo formato que un archivo descargado. Encierre entre comillas dobles un valor que contenga una coma (``,``) o una comilla doble (``"``), y escriba dos veces una comilla doble dentro de un valor (``"a""b"`` es ``a"b``). Por ejemplo, ``"search,engine"`` se registra como una palabra no deseada que contiene una coma.
 
