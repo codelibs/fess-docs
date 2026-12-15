@@ -74,7 +74,7 @@ La tâche d'exportation d'index est enregistrée comme tâche planifiée mais es
 
 Pour activer la tâche :
 
-1. Connectez-vous à la console d'administration |Fess|
+1. Connectez-vous à l'interface d'administration |Fess|
 2. Naviguez vers **Système** > **Planificateur**
 3. Trouvez **Index Exporter** dans la liste des tâches
 4. Cliquez pour modifier les paramètres de la tâche

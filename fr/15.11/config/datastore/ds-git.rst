@@ -242,7 +242,7 @@ Indiquez les identifiants avec les paramètres ``username`` et ``password`` au l
 Les identifiants sont utilisés uniquement lorsque ``username`` et ``password`` sont tous les deux spécifiés.
 
 .. warning::
-   N'incluez pas d'identifiants dans ``uri`` (par exemple ``https://<token>@github.com/...``). ``uri`` n'est pas chiffré et s'affiche tel quel dans les paramètres du magasin de données de la console d'administration et dans l'API d'administration. ``password`` est chiffré lors de l'enregistrement. Une configuration avec des identifiants incorporés dans l'URI fonctionne toujours, mais séparez-les en ``username`` et ``password``.
+   N'incluez pas d'identifiants dans ``uri`` (par exemple ``https://<token>@github.com/...``). ``uri`` n'est pas chiffré et s'affiche tel quel dans les paramètres du magasin de données de l'interface d'administration et dans l'API d'administration. ``password`` est chiffré lors de l'enregistrement. Une configuration avec des identifiants incorporés dans l'URI fonctionne toujours, mais séparez-les en ``username`` et ``password``.
 
 .. note::
    Le connecteur Git prend en charge uniquement l'authentification HTTP/HTTPS (nom d'utilisateur et mot de passe, ou un jeton d'accès). L'authentification par clé SSH (URI de style ``git@...``) n'est pas prise en charge. Utilisez une URI de style HTTPS.

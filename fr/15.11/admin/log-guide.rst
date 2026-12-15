@@ -60,7 +60,7 @@ Les journaux du chat LLM/RAG sont enregistrés.
 fess-urls.log
 :::::::::::::
 
-Le temps nécessaire pour une exploration est enregistré.
+Les statistiques d'exploration de chaque URL, comme le temps nécessaire à chaque étape de traitement, sont enregistrées.
 
 searchlog.log
 :::::::::::::

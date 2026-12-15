@@ -557,7 +557,7 @@ La valeur de ``opensearch.xcontent.string.length.max`` est un entier allant jusq
 .. warning::
    OpenSearch conserve en mémoire une chaîne aussi grande que la limite à chaque analyse d'un tel document, et le robot fait de même ; relevez donc aussi le heap d'OpenSearch et du robot.
    La même limite s'applique lors de l'indexation du document, le texte extrait indexé doit donc aussi y tenir.
-   La limite supérieure de la taille du fichier à explorer est un paramètre distinct (voir `Limite supérieure de la taille des fichiers à indexer`_).
+   La limite supérieure de la taille du fichier à explorer est un paramètre distinct (voir `Limite supérieure de la taille des fichiers à récupérer`_).
 
 Limitation de la longueur des mots
 ==================================

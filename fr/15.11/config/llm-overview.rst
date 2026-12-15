@@ -64,12 +64,12 @@ Comparaison des fournisseurs
      - Aucune (local)
      - Local / auto-hébergé — la question et les documents restent sur votre hôte
    * - OpenAI (``openai``)
-     - ``gpt-5-mini``
+     - ``gpt-6-luna``
      - ``https://api.openai.com/v1``
      - ``Authorization: Bearer`` (``rag.llm.openai.api.key``)
      - Cloud — la question et les documents récupérés sont envoyés à OpenAI
    * - Google Gemini (``gemini``)
-     - ``gemini-3.1-flash-lite-preview``
+     - ``gemini-3.5-flash-lite``
      - ``https://generativelanguage.googleapis.com/v1beta``
      - ``x-goog-api-key`` (``rag.llm.gemini.api.key``)
      - Cloud — la question et les documents récupérés sont envoyés à Google

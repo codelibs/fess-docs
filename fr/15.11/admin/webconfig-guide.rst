@@ -58,7 +58,7 @@ URL exclues
 Les URL correspondant à l'expression régulière (format Java) spécifiée dans cet élément ne seront pas ciblées par le robot d'exploration |Fess|.
 
 .. note::
-   Dans le formulaire de création de la console d'administration, ce champ est prérempli avec ``(?i).*(css|js|jpeg|jpg|gif|png|bmp|wmv|xml|ico|exe)``.
+   Dans le formulaire de création de l'interface d'administration, ce champ est prérempli avec ``(?i).*(css|js|jpeg|jpg|gif|png|bmp|wmv|xml|ico|exe)``.
    Le motif est comparé à l'URL entière et s'applique aussi aux URL de départ d'une exploration.
    La valeur par défaut correspond à toute URL qui se termine par un terme tel que ``css``, ``js`` ou ``xml`` (sans distinction de casse) ; une URL de départ comme ``sitemap.xml`` n'est donc pas récupérée et rien n'est exploré à partir d'elle.
    Pour explorer une telle URL, retirez le terme correspondant de la valeur par défaut.

@@ -85,6 +85,8 @@ Lorsqu'une requête arrive, LoadControlFilter la traite dans l'ordre suivant :
 - Chemins commençant par ``/error`` (pages d'erreur)
 - Chemins commençant par ``/login`` (pages de connexion)
 - ``/api/v1/health`` et ``/api/v2/health`` (contrôle de santé, afin que la sonde de vivacité d'un conteneur n'échoue pas sous forte charge et ne redémarre pas Fess)
+- ``/robots.txt`` (robots.txt)
+- Chemins commençant par ``/themes/`` (ressources du thème)
 - Ressources statiques (``.css``, ``.js``, ``.png``, ``.jpg``, ``.gif``, ``.ico``, ``.svg``, ``.woff``, ``.woff2``, ``.ttf``, ``.eot``)
 
 **Pour les requêtes web :**

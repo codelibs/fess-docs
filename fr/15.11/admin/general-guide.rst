@@ -585,7 +585,7 @@ Avis
 
 .. note::
 
-   L'avis de la page de connexion est affiché dans la boîte de dialogue de connexion du thème et filtré de la même manière. La page de connexion standard de la console d'administration (``/login/``) ne l'affiche pas.
+   L'avis de la page de connexion est affiché dans la boîte de dialogue de connexion du thème et filtré de la même manière. La page de connexion standard de l'interface d'administration (``/login/``) ne l'affiche pas.
 
 Page de connexion
 :::::::::::::::::

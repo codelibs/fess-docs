@@ -348,6 +348,20 @@ L'interface d'administration n'a pas de champ pour les paramètres de sécurité
    ``saml.security.allow_rsa_1_5=true``), un avertissement ``Insecure SAML settings: ...`` est écrit dans le
    journal lors du chargement des paramètres SAML.
 
+.. list-table::
+   :header-rows: 1
+   :widths: 35 45 20
+
+   * - Propriété
+     - Description
+     - Par défaut
+   * - ``saml.session.end_with_idp``
+     - Mettre fin à la connexion à |Fess| lorsque la session de l'IdP se termine, au ``SessionNotOnOrAfter`` de l'assertion plus ``saml.security.clock_drift``. ``false`` le désactive
+     - ``true``
+
+.. note::
+   Ce paramètre n'a aucun effet lorsque l'IdP n'envoie pas de ``SessionNotOnOrAfter``. Lorsque l'IdP limite sa session à une durée courte (la valeur par défaut dans Keycloak est de 10 heures), les utilisateurs peuvent être déconnectés plus tôt qu'auparavant. Se déconnecter de l'IdP ne met pas fin à la connexion à |Fess| avant cet instant. Lorsque la connexion prend fin ainsi, un enregistrement ``SESSION_END`` avec la raison ``idp_session_ended`` est écrit dans le journal d'audit (voir :doc:`../install/security`).
+
 Paramètres de signature
 -----------------------
 
@@ -391,20 +405,6 @@ Paramètres de signature
    Le service de déconnexion unique (``/sso/logout``) accepte la liaison par redirection (GET) et la liaison POST.
    Enregistrez aussi l'URL ``/sso/logout`` pour la liaison POST côté IdP ; une LogoutResponse que l'IdP
    envoie par POST au service Assertion Consumer n'est pas reconnue.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 35 45 20
-
-   * - Propriété
-     - Description
-     - Par défaut
-   * - ``saml.session.end_with_idp``
-     - Mettre fin à la connexion à |Fess| lorsque la session de l'IdP se termine, au ``SessionNotOnOrAfter`` de l'assertion plus ``saml.security.clock_drift``. ``false`` le désactive
-     - ``true``
-
-.. note::
-   Ce paramètre n'a aucun effet lorsque l'IdP n'envoie pas de ``SessionNotOnOrAfter``. Lorsque l'IdP limite sa session à une durée courte (la valeur par défaut dans Keycloak est de 10 heures), les utilisateurs peuvent être déconnectés plus tôt qu'auparavant. Se déconnecter de l'IdP ne met pas fin à la connexion à |Fess| avant cet instant. Lorsque la connexion prend fin ainsi, un enregistrement ``SESSION_END`` avec la raison ``idp_session_ended`` est écrit dans le journal d'audit (voir :doc:`../install/security`).
 
 Paramètres de chiffrement
 -------------------------

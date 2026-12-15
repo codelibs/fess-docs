@@ -25,7 +25,7 @@ Modèles pris en charge
 
 Principaux modèles disponibles avec Gemini :
 
-- ``gemini-3.1-flash-lite-preview`` - Modèle rapide léger et à faible coût (par défaut)
+- ``gemini-3.5-flash-lite`` - Modèle rapide léger et à faible coût (par défaut)
 - ``gemini-3-flash-preview`` - Modèle Flash standard
 - ``gemini-3.1-pro`` / ``gemini-3-pro`` - Modèles de raisonnement avancé
 - ``gemini-2.5-flash`` - Version stable du modèle rapide
@@ -118,7 +118,7 @@ Configuration minimale
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Modèle à utiliser
-    rag.llm.gemini.model=gemini-3.1-flash-lite-preview
+    rag.llm.gemini.model=gemini-3.5-flash-lite
 
 Configuration recommandée (environnement de production)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -166,7 +166,7 @@ Tous les éléments de configuration disponibles pour le client Gemini. Tous sau
      - ``""``
    * - ``rag.llm.gemini.model``
      - Nom du modèle à utiliser
-     - ``gemini-3.1-flash-lite-preview``
+     - ``gemini-3.5-flash-lite``
    * - ``rag.llm.gemini.api.url``
      - URL de base de l'API
      - ``https://generativelanguage.googleapis.com/v1beta``
@@ -508,7 +508,7 @@ Guide pour la sélection du modèle selon l'usage.
      - Vitesse
      - Qualité
      - Usage
-   * - ``gemini-3.1-flash-lite-preview``
+   * - ``gemini-3.5-flash-lite``
      - Rapide
      - Élevée
      - Léger et à faible coût (par défaut, prend en charge ``thinkingLevel=MINIMAL``)
