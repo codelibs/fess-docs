@@ -136,13 +136,13 @@ AI搜索模式客户端的所有配置项。它们在 ``fess_config.properties``
      - 并发请求等待超时（毫秒）
      - ``30000``
    * - ``rag.llm.bedrock.answer.context.max.chars``
-     - 生成回答时检索上下文的最大字符数
+     - 生成回答时搜索上下文的最大字符数
      - ``16000``
    * - ``rag.llm.bedrock.summary.context.max.chars``
      - 生成摘要时文档的最大字符数
      - ``16000``
    * - ``rag.llm.bedrock.faq.context.max.chars``
-     - 生成FAQ时检索上下文的最大字符数
+     - 生成FAQ时搜索上下文的最大字符数
      - ``10000``
    * - ``rag.llm.bedrock.chat.evaluation.max.relevant.docs``
      - 评估时的最大相关文档数

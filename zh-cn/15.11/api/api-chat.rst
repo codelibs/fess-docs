@@ -114,11 +114,11 @@ POST /chat
    * - ``fields``
      - object
      - 否
-     - 用于检索步骤的任意过滤字段。
+     - 用于搜索步骤的任意过滤字段。
    * - ``fields.label``
      - string / string 数组
      - 否
-     - 将检索限制在允许列表中的标签。
+     - 将搜索限制在允许列表中的标签。
    * - ``extra_queries``
      - string / string 数组
      - 否
@@ -172,7 +172,7 @@ POST /chat
      - 说明
    * - ``rank``
      - integer
-     - 在检索集中从 1 开始的位置。
+     - 在搜索集中从 1 开始的位置。
    * - ``title``
      - string (nullable)
      - 文档标题。
@@ -292,7 +292,7 @@ SSE 事件
    * - ``chunk``
      - 生成文本的片段（\ ``{ content }``\ ）。
    * - ``sources``
-     - 已检索到的来源（\ ``{ sources: [ChatSource] }``\ ）。
+     - 已搜索到的来源（\ ``{ sources: [ChatSource] }``\ ）。
    * - ``retry``
      - 临时失败的退避（\ ``{ phase, operation, attempt, max_attempts, sleep_ms, cause? }``\ ）。
    * - ``waiting``

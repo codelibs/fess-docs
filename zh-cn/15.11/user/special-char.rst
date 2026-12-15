@@ -22,34 +22,34 @@
      - 含义
      - 相关页面
    * - ``+`` ``-``
-     - 指定必需词与排除词（AND 检索 / NOT 检索）
+     - 指定必需词与排除词（AND 搜索 / NOT 搜索）
      - :doc:`search-and` / :doc:`search-not`
    * - ``&&`` ``||``
-     - AND 检索 / OR 检索
+     - AND 搜索 / OR 搜索
      - :doc:`search-and` / :doc:`search-or`
    * - ``!``
-     - NOT 检索（排除检索）
+     - NOT 搜索（排除搜索）
      - :doc:`search-not`
    * - ``( )``
-     - 对检索条件进行分组
+     - 对搜索条件进行分组
      - :doc:`advanced-search`
    * - ``[ ]`` ``{ }``
-     - 范围指定检索（``[ ]`` 包含边界值，``{ }`` 不包含边界值）
+     - 范围指定搜索（``[ ]`` 包含边界值，``{ }`` 不包含边界值）
      - :doc:`search-range`
    * - ``^``
-     - 提升检索（加权检索）
+     - 提升搜索（加权搜索）
      - :doc:`search-boost`
    * - ``"``
-     - 短语检索（将引号内的内容作为一个整体检索词处理，也可代替转义使用）
+     - 短语搜索（将引号内的内容作为一个整体搜索词处理，也可代替转义使用）
      - :doc:`advanced-search`
    * - ``~``
-     - 模糊检索（用于单词后）/ 邻近检索（用于短语后）
+     - 模糊搜索（用于单词后）/ 邻近搜索（用于短语后）
      - :doc:`search-fuzzy` / :doc:`search-proximity`
    * - ``*`` ``?``
-     - 通配符检索
+     - 通配符搜索
      - :doc:`search-wildcard`
    * - ``:``
-     - 指定检索字段
+     - 指定搜索字段
      - :doc:`search-field`
    * - ``\``
      - 转义字符
@@ -72,7 +72,7 @@
     aaa\/bbb
     "aaa/bbb"
 
-例如，要将"C++"作为搜索词进行检索时，可以按如下方式转义。
+例如，要将"C++"作为搜索词进行搜索时，可以按如下方式转义。
 
 ::
 
@@ -82,8 +82,8 @@
 相关主题
 ------------
 
-- :doc:`search-field` - 字段指定检索
-- :doc:`search-wildcard` - 通配符检索
-- :doc:`search-fuzzy` - 模糊检索
-- :doc:`search-proximity` - 邻近检索
+- :doc:`search-field` - 字段指定搜索
+- :doc:`search-wildcard` - 通配符搜索
+- :doc:`search-fuzzy` - 模糊搜索
+- :doc:`search-proximity` - 邻近搜索
 - :doc:`advanced-search` - 高级搜索

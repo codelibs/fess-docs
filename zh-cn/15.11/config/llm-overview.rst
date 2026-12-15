@@ -14,8 +14,8 @@ AI 搜索（RAG）与 LLM 集成概述
 
 LLM 集成功能以 ``fess-llm-*`` 插件的形式提供。请安装与所用 LLM 提供商对应的插件。
 
-AI 搜索模式并非通过专用的向量索引，而是通过标准的 |Fess| 搜索流水线（Rank Fusion）获取文档，默认使用关键词（BM25）检索。
-由于该功能重用了这一标准流水线，启用核心集成的语义搜索（内容分块 + 向量搜索）后，其语义搜索器会参与所有搜索（包括 AI 搜索模式的检索步骤）中的
+AI 搜索模式并非通过专用的向量索引，而是通过标准的 |Fess| 搜索流水线（Rank Fusion）获取文档，默认使用关键词（BM25）搜索。
+由于该功能重用了这一标准流水线，启用核心集成的语义搜索（内容分块 + 向量搜索）后，其语义搜索器会参与所有搜索（包括 AI 搜索模式的搜索步骤）中的
 Rank Fusion，无需为了让语义搜索器参与其中而进行 AI 搜索模式专属的配置。不过，传递给回答生成的分块数量可以通过 ``content_chunker.chat.top_k`` 进行调整。详情请参阅 :doc:`rank-fusion` 和 :doc:`search-semantic`。
 
 支持的提供商
@@ -68,17 +68,17 @@ Rank Fusion，无需为了让语义搜索器参与其中而进行 AI 搜索模�
      - ``gpt-5-mini``
      - ``https://api.openai.com/v1``
      - ``Authorization: Bearer`` （ ``rag.llm.openai.api.key`` ）
-     - 云端 — 问题及检索到的文档会被发送至 OpenAI
+     - 云端 — 问题及搜索到的文档会被发送至 OpenAI
    * - Google Gemini（ ``gemini`` ）
      - ``gemini-3.1-flash-lite-preview``
      - ``https://generativelanguage.googleapis.com/v1beta``
      - ``x-goog-api-key`` （ ``rag.llm.gemini.api.key`` ）
-     - 云端 — 问题及检索到的文档会被发送至 Google
+     - 云端 — 问题及搜索到的文档会被发送至 Google
    * - Amazon Bedrock（ ``bedrock`` ）
      - ``us.amazon.nova-2-lite-v1:0``
      - ``https://bedrock-runtime.<region>.amazonaws.com``
      - ``Authorization: Bearer`` （ ``rag.llm.bedrock.api.key`` ）或 AWS SigV4（AWS 凭据）
-     - 云端 — 问题及检索到的文档会被发送至所配置 AWS 区域中的 Amazon Bedrock
+     - 云端 — 问题及搜索到的文档会被发送至所配置 AWS 区域中的 Amazon Bedrock
 
 .. note::
 

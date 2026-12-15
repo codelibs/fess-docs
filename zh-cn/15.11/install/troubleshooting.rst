@@ -415,7 +415,7 @@ Fess 无法连接到 OpenSearch
 
 3. **重新执行爬取**
 
-   从管理界面执行「Default Crawler」，重新登记要检索的文档。
+   从管理界面执行「Default Crawler」，重新登记要搜索的文档。
 
 Docker 特有的问题
 =================
