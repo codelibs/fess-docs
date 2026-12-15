@@ -48,7 +48,7 @@ Tabelle: engine-Felder
 Der Clustername (``cluster_name``) wird nicht zurückgegeben, da dieser Endpunkt ohne Authentifizierung aufgerufen werden kann.
 
 Anfrageparameter
-~~~~~~~~~~~~~~~~
+----------------
 
 Es sind keine Anfrageparameter verfügbar.
 

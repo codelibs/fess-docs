@@ -274,7 +274,7 @@ Die in Skripten verfügbaren Objekte variieren je nach Ausführungskontext.
    * - Datenspeicher
      - (Konnektor-spezifisch)
      - Von jedem Datenspeicher bereitgestellte Datensatzvariablen. Der Variablenname hängt vom Konnektor ab
-   * - Pfad-Mapping
+   * - Pfadzuordnung
      - ``url`` , ``matcher``
      - Die zu konvertierende URL-Zeichenkette und das Ergebnis des Regulärausdruck-Abgleichs ( ``Matcher`` ). Verfügbar, wenn die Ersetzung mit dem Namen einer registrierten Engine vorangestellt ist, z. B. ``javascript:`` (Aliase ``js:``, ``sai:``)
    * - Dokument-Boost

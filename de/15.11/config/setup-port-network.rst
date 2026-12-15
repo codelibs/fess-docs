@@ -97,9 +97,7 @@ Wenn Sie |Fess| in einem Unterverzeichnis veröffentlichen möchten, können Sie
 
     export FESS_CONTEXT_PATH=/search
 
-**Windows:**
-
-Bearbeiten Sie ``bin\fess.in.bat``:
+Unter Windows bearbeiten Sie ``-Dfess.context.path`` direkt in ``bin\fess.in.bat``.
 
 ::
 

@@ -270,7 +270,7 @@ Response
 CSV-Datei mit Elevate Words hochladen
 =====================================
 
-Registriert Elevate Words gesammelt aus einer CSV-Datei. Die Datei wird als ``multipart/form-data`` gesendet. Der Import wird serverseitig asynchron ausgeführt.
+Registriert Elevate Words in einem Durchgang aus einer CSV-Datei. Die Datei wird als ``multipart/form-data`` gesendet. Der Import wird serverseitig asynchron ausgeführt.
 
 Request
 -------

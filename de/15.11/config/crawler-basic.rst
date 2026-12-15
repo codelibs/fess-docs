@@ -475,8 +475,6 @@ Sie können Obergrenzen für zu indizierende Größen nach Dateityp festlegen.
                             <arg>5242880</arg><!-- 5M -->
                     </postConstruct>
 
-Fügt Konfiguration für PDF-Dateien bis zu 5 MB hinzu.
-
 .. warning::
    Bei größeren Dateigrößen erhöhen Sie auch die Crawler-Speichereinstellungen.
 

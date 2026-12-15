@@ -21,7 +21,7 @@ Platzieren Sie an der Stelle auf der Seite, wo Sie das Suchformular einfügen m�
     </form>
 
 Passen Sie das Design entsprechend Ihrer Website an, indem Sie z. B. Klassennamen per class-Attribut hinzufügen und mit CSS nach Bedarf anpassen.
-Ändern Sie die URL https://search.n2sm.co.jp/ zur URL Ihres aufgebauten |Fess|-Servers.
+Ersetzen Sie die URL https://search.n2sm.co.jp/ durch die URL Ihres eingerichteten |Fess|-Servers.
 
 Das Suchwort wird als Parameter ``q`` an die Suchseite von |Fess| (``/search/``) gesendet.
 Setzen Sie ``maxlength`` auf einen Wert, der ``query.max.length`` (Standardwert ``1000``) entspricht, der maximalen Suchwortlänge auf der |Fess|-Seite.

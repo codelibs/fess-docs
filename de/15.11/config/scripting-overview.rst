@@ -83,11 +83,11 @@ Datenspeicher-Konnektors.
    (z. B. ``title=enabled === "true" ? name : null``). Klassen werden über ihren
    vollständig qualifizierten Namen (FQCN) inline referenziert.
 
-Pfad-Mapping
-------------
+Pfadzuordnung
+-------------
 
-Pfad-Mapping dient zur Normalisierung und Transformation von Crawl-URLs.
-Standardmäßig wird es als Paar aus „Regulärem Ausdruck“ und „Ersetzungszeichenkette“
+Die Pfadzuordnung dient zur Normalisierung und Transformation von Crawl-URLs.
+Standardmäßig wird sie als Paar aus den Feldern „Regulärer Ausdruck“ und „Ersetzung“
 konfiguriert — dies ist kein Skript.
 Beispielsweise ersetzt der reguläre Ausdruck ``http://`` mit der Ersetzungszeichenkette
 ``https://`` das URL-Schema.
@@ -207,7 +207,7 @@ Nur ``container`` ist in allen Kontexten verfügbar.
      - Die vom Datenspeicher abgerufenen Felder stehen als Variablen zur Verfügung
        (Variablennamen und Präfixe variieren je nach Konnektor; bei CSV/JSON werden
        Feldnamen direkt als Variablen verwendet)
-   * - Pfad-Mapping
+   * - Pfadzuordnung
      - ``url`` ``matcher``
      - Die zu transformierende URL-Zeichenkette und der ``Matcher`` des regulären Ausdrucks
        (nur wenn die Ersetzung das Präfix ``(Engine-Name):`` trägt; der vorangestellte
@@ -219,7 +219,7 @@ Nur ``container`` ist in allen Kontexten verfügbar.
 .. note::
    Andere Objekte als ``container`` werden nur in bestimmten Kontexten injiziert.
    Beispielsweise ist ``executor`` ausschließlich in geplanten Aufgaben verfügbar und
-   steht in Datenspeicher-Skripten oder beim Pfad-Mapping nicht zur Verfügung.
+   steht in Datenspeicher-Skripten oder bei der Pfadzuordnung nicht zur Verfügung.
 
 Sicherheit
 ==========

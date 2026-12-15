@@ -24,7 +24,7 @@ Bei anonymen Aufrufern sowie bei Installationen, bei denen die Suchprotokollfunk
 Da es sich um eine zustandsändernde Anfrage handelt, ist der ``X-Fess-CSRF-Token``-Header erforderlich (siehe :doc:`api-overview`).
 
 Anfrage-Body
-~~~~~~~~~~~~
+------------
 
 Senden Sie ein JSON (ClickRequest) mit ``Content-Type: application/json`` und den folgenden Feldern:
 
@@ -83,7 +83,7 @@ Tabelle: Antwortfelder
    ``logged: true`` zeigt an, dass der Klick in die Warteschlange des Suchprotokolls aufgenommen wurde. Die Persistierung erfolgt asynchron.
 
 Fehlerantwort
-~~~~~~~~~~~~~
+-------------
 
 Details zum Fehlermodell finden Sie unter :doc:`api-overview`. Folgende HTTP-Statuscodes können von diesem Endpunkt zurückgegeben werden:
 

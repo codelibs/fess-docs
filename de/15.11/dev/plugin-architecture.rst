@@ -23,7 +23,7 @@ Artefaktnamens (``PluginHelper.ArtifactType``). Die wichtigsten Typen sind:
    * - Typ
      - Präfix
      - Beschreibung
-   * - DataStore
+   * - Datenspeicher
      - ``fess-ds-*``
      - Inhaltserfassung aus neuen Datenquellen (Box, Slack, Git usw.)
    * - Webanwendung
@@ -64,7 +64,7 @@ Grundstruktur
 -------------
 
 Am Beispiel von `fess-ds-example <https://github.com/codelibs/fess-ds-example>`__,
-der Implementierungsvorlage für DataStore-Plugins, besteht ein Plugin aus
+der Implementierungsvorlage für Datenspeicher-Plugins, besteht ein Plugin aus
 einer „Implementierungsklasse“ und einer „DI-Registrierungsdatei“:
 
 ::
@@ -73,7 +73,7 @@ einer „Implementierungsklasse“ und einer „DI-Registrierungsdatei“:
     ├── pom.xml
     └── src/main/
         ├── java/org/codelibs/fess/ds/example/
-        │   └── ExampleDataStore.java     # DataStore-Implementierung
+        │   └── ExampleDataStore.java     # Datenspeicher-Implementierung
         └── resources/
             └── fess_ds++.xml             # DI-Komponentenregistrierung
 
@@ -164,7 +164,7 @@ Initialisierung der Komponente
 
 ``<postConstruct name="register">`` ist eine Lifecycle-Konfiguration von
 Lasta Di, die die nach der Erzeugung der Komponente aufzurufende Methode
-angibt. Im Fall eines DataStore wird die von ``AbstractDataStore``
+angibt. Im Fall eines Datenspeichers wird die von ``AbstractDataStore``
 bereitgestellte Methode ``register()`` aufgerufen, wodurch sich die
 Komponente selbst bei ``DataStoreFactory`` registriert:
 
@@ -206,7 +206,7 @@ Beendigung
 
 .. note::
 
-   Im Fall eines DataStore wird ein laufender Crawl-Vorgang durch
+   Im Fall eines Datenspeichers wird ein laufender Crawl-Vorgang durch
    ``AbstractDataStore.stop()`` mit einem Stopp-Flag versehen, sodass die
    Verarbeitungsschleife für die Datensätze sicher beendet wird.
 
@@ -383,7 +383,7 @@ Entwicklung auf `GitHub <https://github.com/codelibs>`__ veröffentlicht.
 Referenzinformationen
 =======================
 
-- :doc:`datastore-plugin` - DataStore-Plugin-Entwicklung
+- :doc:`datastore-plugin` - Datenspeicher-Plugin-Entwicklung
 - :doc:`script-engine-plugin` - Skript-Engine-Plugin
 - :doc:`webapp-plugin` - Webanwendungs-Plugin
 - :doc:`ingest-plugin` - Ingest-Plugin

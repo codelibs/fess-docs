@@ -20,7 +20,7 @@ Wenn ``web.api.popularword=false`` gesetzt ist, gibt diese API ``invalid_request
 Informationen zum gemeinsamen Antwort-Envelope und zum Fehlermodell finden Sie unter :doc:`api-overview`.
 
 Anfrageparameter
-~~~~~~~~~~~~~~~~
+----------------
 
 Die verfügbaren Anfrageparameter sind wie folgt:
 

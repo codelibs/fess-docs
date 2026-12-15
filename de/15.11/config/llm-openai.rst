@@ -144,7 +144,7 @@ Empfohlene Konfiguration (Produktionsumgebung)
 Einstellungselemente
 ====================
 
-Alle verfügbaren Einstellungselemente für den OpenAI-Client.
+Alle verfügbaren Einstellungselemente für den OpenAI-Client. Alle Einstellungen außer ``rag.llm.name`` werden in ``fess_config.properties`` vorgenommen.
 
 .. list-table::
    :header-rows: 1
@@ -527,7 +527,7 @@ In Docker-Umgebungen geben Sie die Werte wie folgt über ``FESS_JAVA_OPTS`` an::
 
 .. note::
    Diese Einstellung wirkt sich auch auf den HTTP-Zugriff von |Fess| insgesamt (z. B. Crawler) aus.
-   Die bisherigen Java-Systemeigenschaften (``-Dhttps.proxyHost`` usw.) werden vom OpenAI-Client nicht mehr ausgewertet.
+   Die herkömmlichen Java-Systemeigenschaften (``-Dhttps.proxyHost`` usw.) werden vom OpenAI-Client nicht ausgewertet.
 
 Azure OpenAI verwenden
 ======================

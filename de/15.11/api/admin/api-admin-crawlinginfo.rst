@@ -39,7 +39,7 @@ Endpunktliste
      - Crawling-Information löschen
    * - DELETE
      - /all
-     - Crawl-Sitzungen gesammelt löschen (laufende ausgenommen)
+     - Crawl-Sitzungen auf einmal löschen (laufende ausgenommen)
 
 Crawling-Informationen auflisten
 ================================
@@ -262,7 +262,7 @@ Response
       }
     }
 
-Crawl-Sitzungen gesammelt löschen
+Crawl-Sitzungen auf einmal löschen
 ======================================
 
 Löscht alle Crawl-Sitzungen (einschließlich ihrer Parameterdaten), mit Ausnahme der gerade
@@ -326,8 +326,8 @@ Crawling-Information löschen
     curl -X DELETE "http://localhost:8080/api/admin/crawlinginfo/log/crawling_info_id_1" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-Sitzungen gesammelt löschen
----------------------------
+Sitzungen auf einmal löschen
+----------------------------
 
 .. code-block:: bash
 

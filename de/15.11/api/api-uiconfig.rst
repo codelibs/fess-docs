@@ -438,7 +438,7 @@ Jedes Element enthält ``value`` und ``label_key``.
      - Label-Schlüssel.
 
 Fehlerantwort
-~~~~~~~~~~~~~
+-------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Fehlerantwort

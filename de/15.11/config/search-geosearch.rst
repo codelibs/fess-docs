@@ -2,7 +2,6 @@
 Standortsuche
 =============
 
-=========
 Übersicht
 =========
 
@@ -13,7 +12,6 @@ oder Suchsysteme in Verbindung mit Kartendiensten wie Google Maps aufbauen.
 Intern wird die geo-distance-Abfrage von OpenSearch verwendet, um Dokumente zu filtern,
 die innerhalb einer angegebenen Entfernung vom angegebenen Mittelpunkt liegen.
 
-===============
 Anwendungsfälle
 ===============
 
@@ -24,7 +22,6 @@ Standortsuche kann für folgende Zwecke genutzt werden:
 - Veranstaltungssuche: Suche nach Veranstaltungsinformationen in der Umgebung eines bestimmten Ortes
 - Einrichtungssuche: Suche nach Sehenswürdigkeiten oder öffentlichen Einrichtungen in der Nähe
 
-=============
 Konfiguration
 =============
 
@@ -156,7 +153,6 @@ Die Ergebnisse werden wie gewohnt nach Relevanz (oder der mit dem ``sort``-Param
    |Fess| unterstützt keine Sortierung nach Entfernung (Sortierung nach Nähe).
    Wenn Sie Ergebnisse nach Entfernung sortiert anzeigen möchten, verwenden Sie die im Response enthaltenen Koordinaten und sortieren Sie clientseitig.
 
-=============
 Suchbeispiele
 =============
 
@@ -203,7 +199,6 @@ und :doc:`../api/api-overview`.
        query.additional.response.fields=location
        query.additional.api.response.fields=location
 
-=======================
 Anpassung von Feldnamen
 =======================
 
@@ -229,7 +224,6 @@ Zur Angabe mehrerer Feldnamen trennen Sie diese durch Kommas.
      ``geo.coordinates.distance`` verwendet.
    - Jedes hier angegebene Feld muss im Index-Mapping als ``geo_point``-Typ definiert sein.
 
-=========================
 Implementierungsbeispiele
 =========================
 
@@ -288,7 +282,6 @@ Beispiel für die Anzeige von Suchergebnissen als Marker auf Google Maps:
             });
         });
 
-====================
 Leistungsoptimierung
 ====================
 
@@ -314,7 +307,6 @@ Ein größerer Suchradius erhöht die Anzahl der übereinstimmenden Dokumente, w
 - Legen Sie je nach Verwendungszweck einen angemessenen Suchradius fest.
 - Wenn viele Ergebnisse für die Kartenanzeige verarbeitet werden, begrenzen Sie die Anzahl der abgerufenen Einträge durch Anpassen der Seitengröße (``num``-Parameter).
 
-==============
 Fehlerbehebung
 ==============
 
@@ -348,7 +340,6 @@ Standortinformationen werden nicht korrekt gespeichert
 2. Überprüfen Sie, ob Breiten-/Längengrad aus der Datenquelle korrekt abgerufen werden.
 3. Wenn Standortinformationen per Skript gesetzt werden, überprüfen Sie, ob das Zeichenfolgenformat ``Breitengrad,Längengrad`` korrekt ist.
 
-=====================
 Referenzinformationen
 =====================
 

@@ -25,7 +25,7 @@ Dieser Endpunkt wendet dieselbe Berechtigungs- (Rollen-) Filterung wie die Suche
 Wenn die Anmeldepflicht-Einstellung (Systemeinstellung „Anmeldung erforderlich“) aktiviert ist und der Aufrufer anonym ist, wird ``auth_required`` (401) zurückgegeben.
 
 Anfrageparameter
-~~~~~~~~~~~~~~~~
+----------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Anfrageparameter
@@ -77,7 +77,7 @@ Die einzelnen Felder sind wie folgt beschrieben:
 Tabelle: Antwortfelder
 
 Fehlerantwort
-~~~~~~~~~~~~~
+-------------
 
 Details zum Fehlermodell finden Sie unter :doc:`api-overview`. Folgende HTTP-Statuscodes können von diesem Endpunkt zurückgegeben werden:
 

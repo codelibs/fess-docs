@@ -247,7 +247,7 @@ Da Ereignisse nach dem Versand der Benachrichtigungen gelöscht werden, wächst 
 
 .. note::
    Die Anzahl der pro Jobausführung verarbeiteten Ereignisse ist durch ``log.notification.search.size`` (Standard
-   1.000 Einträge) begrenzt. Über diese Grenze hinaus angesammelte Ereignisse werden nach dem Versand der Benachrichtigungen gesammelt verworfen
+   1.000 Einträge) begrenzt. Über diese Grenze hinaus angesammelte Ereignisse werden nach dem Versand der Benachrichtigungen auf einmal verworfen
    und nicht in nachfolgende Ausführungen übernommen. In Umgebungen, in denen in kurzer Zeit große Mengen an Protokollen anfallen, erhöhen Sie
    bei Bedarf ``log.notification.search.size``.
 

@@ -45,8 +45,8 @@ Verhalten
 - Pro IP-Adresse beginnt das Fenster mit der ersten Anfrage; nach Ablauf der Fensterperiode wird der Zähler zurückgesetzt (Festes-Fenster-Verfahren)
 - Bei Überschreitung wird die IP für die Dauer von ``rate.limit.block.duration.ms`` blockiert
 
-KI-Suchmodus Rate-Limiting
-==========================
+Rate-Limiting im KI-Suchmodus
+=============================
 
 Die KI-Suchmodus-Funktionalität verfügt über Rate-Limiting zur Kontrolle von LLM-API-Kosten und Ressourcenverbrauch.
 Für den KI-Suchmodus gilt zusätzlich zur oben beschriebenen HTTP-Anfrage-Ratenbegrenzung eine eigene, KI-Suchmodus-spezifische Ratenbegrenzung.
@@ -57,8 +57,8 @@ KI-Suchmodus-spezifische Rate-Limiting-Einstellungen finden Sie unter :doc:`rag-
    Das KI-Suchmodus-Rate-Limiting wird separat vom Rate-Limiting des LLM-Anbieters angewendet.
    Konfigurieren Sie beide Limits entsprechend.
 
-Crawler Rate-Limiting
-=====================
+Rate-Limiting des Crawlers
+==========================
 
 Sie können Anfrage-Intervalle konfigurieren, um zu verhindern, dass der Crawler Zielseiten überlastet.
 

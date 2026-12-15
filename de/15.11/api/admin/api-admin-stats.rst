@@ -265,7 +265,7 @@ Zustandsinformationen des Suchmaschinen-Clusters (OpenSearch).
    * - ``active_shards_percent``
      - Anteil der aktiven Shards in Prozent (%).
    * - ``relocating_shards``
-     - Anzahl der verschobenen Shards.
+     - Anzahl der Shards, die gerade verschoben werden.
    * - ``initializing_shards``
      - Anzahl der initialisierenden Shards.
    * - ``unassigned_shards``

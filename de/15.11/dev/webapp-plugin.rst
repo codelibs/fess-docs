@@ -48,7 +48,7 @@ aus einer „Implementierungsklasse“ und einer „DI-Registrierungsdatei“:
    Das Paket der Implementierungsklasse folgt dem Schema
    ``org.codelibs.fess.webapp.<Plugin-Name>``. Die DI-Konfigurationsdateien
    werden unter ``src/main/resources/`` abgelegt. Anders als bei
-   DataStore-Plugins enthält das Projekt kein ``src/main/webapp/`` und
+   Datenspeicher-Plugins enthält das Projekt kein ``src/main/webapp/`` und
    keine JSPs.
 
 pom.xml und Manifest

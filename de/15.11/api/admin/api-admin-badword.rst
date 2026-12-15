@@ -234,7 +234,7 @@ Response
 CSV-Datei mit Ausschlusswörtern hochladen
 =========================================
 
-Registriert Ausschlusswörter gesammelt aus einer CSV-Datei. Die Datei wird als ``multipart/form-data`` gesendet. Der Import wird serverseitig asynchron ausgeführt.
+Registriert Ausschlusswörter in einem Durchgang aus einer CSV-Datei. Die Datei wird als ``multipart/form-data`` gesendet. Der Import wird serverseitig asynchron ausgeführt.
 
 Request
 -------

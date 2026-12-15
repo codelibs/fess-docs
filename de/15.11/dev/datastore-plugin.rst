@@ -1,12 +1,12 @@
 ==================================
-DataStore-Plugin-Entwicklung
+Datenspeicher-Plugin-Entwicklung
 ==================================
 
 Übersicht
 =========
 
-Durch die Entwicklung eines DataStore-Plugins können Sie |Fess| um die Fähigkeit
-zur Inhaltserfassung aus neuen Datenquellen erweitern. Ein DataStore ruft
+Durch die Entwicklung eines Datenspeicher-Plugins können Sie |Fess| um die Fähigkeit
+zur Inhaltserfassung aus neuen Datenquellen erweitern. Ein Datenspeicher ruft
 Datensätze aus externen Systemen wie Datenbanken, APIs oder Dateien ab, wandelt
 sie gemäß dem in der Administrationsoberfläche konfigurierten Mapping-Skript in
 Indexfelder um und registriert sie anschließend im Index von |Fess|.
@@ -21,7 +21,7 @@ Repository zu kopieren und darauf aufzubauen.
 Grundstruktur
 =============
 
-Ein DataStore-Plugin besteht aus den folgenden drei Elementen:
+Ein Datenspeicher-Plugin besteht aus den folgenden drei Elementen:
 
 - Erstellen einer Klasse, die von ``AbstractDataStore`` erbt
 - Implementieren der beiden Methoden ``getName()`` und ``storeData()``
@@ -69,7 +69,7 @@ Minimale Implementierung
 Komponenten-Registrierung
 --------------------------
 
-Damit |Fess| den erstellten DataStore erkennt, wird die Komponente in
+Damit |Fess| den erstellten Datenspeicher erkennt, wird die Komponente in
 ``src/main/resources/fess_ds++.xml`` registriert.
 
 .. code-block:: xml
@@ -106,7 +106,7 @@ Wichtige Methoden
      - Beschreibung
    * - ``getName()``
      - Implementierung (erforderlich)
-     - Abstrakte Methode, die den Handler-Namen des DataStore zurückgibt. Es ist üblich, ``getClass().getSimpleName()`` zurückzugeben
+     - Abstrakte Methode, die den Handler-Namen des Datenspeichers zurückgibt. Es ist üblich, ``getClass().getSimpleName()`` zurückzugeben
    * - ``storeData()``
      - Implementierung (erforderlich)
      - Abstrakte Methode, die Datenabruf, -umwandlung und Index-Registrierung durchführt
@@ -183,8 +183,8 @@ Die Implementierung von ``storeData()`` verarbeitet Daten in folgendem Ablauf.
 Implementierungsbeispiel
 ==========================
 
-Einfacher DataStore
----------------------
+Einfacher Datenspeicher
+-----------------------
 
 Ein Beispiel, das Datensätze von einer externen API abruft und im Index
 registriert.
@@ -553,5 +553,5 @@ Referenzinformationen
 - :doc:`plugin-architecture` - Plugin-Architektur
 - :doc:`../admin/plugin-guide` - Plugin-Installation
 - :doc:`../config/datastore/ds-overview` - Übersicht der Datenspeicher-Konnektoren
-- `fess-ds-example <https://github.com/codelibs/fess-ds-example>`__ - Implementierungsvorlage für DataStore-Plugins
+- `fess-ds-example <https://github.com/codelibs/fess-ds-example>`__ - Implementierungsvorlage für Datenspeicher-Plugins
 - `GitHub: fess-ds-* <https://github.com/codelibs?q=fess-ds>`__ - Beispiele veröffentlichter Konnektoren

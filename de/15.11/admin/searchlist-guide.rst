@@ -19,15 +19,12 @@ Geben Sie ein Stichwort in das Suchformular ein und klicken Sie auf die Schaltfl
 
 |image0|
 
-Um ein Dokument in den Ergebnissen zu bearbeiten, klicken Sie beim Dokument auf die Schaltfläche „Aktualisieren“.
-Um ein Dokument aus dem Index zu löschen, klicken Sie beim Dokument auf die Schaltfläche „Löschen“ und anschließend im Bestätigungsdialog auf die Schaltfläche „Löschen“.
-
 Suchliste
 ---------
 
 Sie können nach angegebenen Bedingungen suchen.
 Im normalen Suchbildschirm werden Rollen- und Browser-Bedingungen implizit hinzugefügt, aber in dieser Verwaltungssuche werden sie nicht hinzugefügt.
-Sie können auch bestimmte Dokumente aus dem Index aus den angezeigten Suchergebnissen löschen.
+Die Dokumente in den angezeigten Suchergebnissen können Sie mit der Schaltfläche „Aktualisieren“ bearbeiten. Außerdem können Sie ein bestimmtes Dokument aus dem Index löschen, indem Sie auf die Schaltfläche „Löschen“ und anschließend im Bestätigungsdialog auf die Schaltfläche „Löschen“ klicken.
 
 Massenlöschung
 --------------

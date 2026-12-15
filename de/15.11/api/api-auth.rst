@@ -136,7 +136,7 @@ Die einzelnen Elemente von ``response`` sind wie folgt beschrieben:
      - :ref:`UserPayload <api-auth-userpayload>`. Ist nur vorhanden, wenn ``authenticated`` ``true`` ist.
 
 Fehlerantwort
-~~~~~~~~~~~~~
+-------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Fehlerantwort
@@ -280,7 +280,7 @@ Die einzelnen Elemente von ``response`` sind wie folgt beschrieben:
      - Wird nur dann mit ``true`` zurückgegeben, wenn das zur Anmeldung verwendete Passwort in ``password.invalid.admin.passwords`` aufgeführt ist. Die Sitzung eines lokalen Benutzers kann nichts anderes tun, bis das Passwort geändert ist (siehe :ref:`api-password-change-required`).
 
 Fehlerantwort
-~~~~~~~~~~~~~
+-------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Fehlerantwort
@@ -348,7 +348,7 @@ Die einzelnen Elemente von ``response`` sind wie folgt beschrieben:
      - Stets ``true``. (Pflichtfeld)
 
 Fehlerantwort
-~~~~~~~~~~~~~
+-------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Fehlerantwort
@@ -448,7 +448,7 @@ Die einzelnen Elemente von ``response`` sind wie folgt beschrieben:
      - Stets ``true``. Die aktuelle Sitzung wurde serverseitig invalidiert. Die SPA muss zur Anmeldeseite weiterleiten, um eine neue Sitzung und ein neues CSRF-Token zu erhalten. (Pflichtfeld)
 
 Fehlerantwort
-~~~~~~~~~~~~~
+-------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Fehlerantwort

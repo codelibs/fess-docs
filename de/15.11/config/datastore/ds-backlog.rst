@@ -168,7 +168,7 @@ Parameterliste
 
 .. note::
 
-   Ein ungültiger Wert (eine Nichtzahl, ein negatives Intervall oder eine negative Wiederholungsanzahl, ein nicht positives Timeout oder ``max_file_size``
+   Ein ungültiger Wert (ein nicht numerischer Wert, ein negatives Intervall oder eine negative Wiederholungsanzahl, ein nicht positives Timeout oder ``max_file_size``
    oder ein anderer Wahrheitswert als ``true``/``false``) wird als Warnung protokolliert und der Standardwert verwendet.
    ``0`` ist für ``request_interval``, ``search_request_interval`` und ``max_retry_count`` gültig.
 
@@ -289,7 +289,7 @@ Berechtigungen
 Mit ``permission_sync=true`` (Standard) erhält jedes Dokument eines Projekts die folgenden Rollen:
 
 - eine ``{user}``-Rolle für die ``mailAddress`` und eine für die ``userId`` jedes Projektmitglieds
-  (leere Werte werden übersprungen), sodass sich ein Mitglied mit beiden bei |Fess| anmelden kann
+  (leere Werte werden übersprungen), sodass sich ein Mitglied mit einem von beiden bei |Fess| anmelden kann
 - den Wert von ``default_permissions``
 - den Wert des Felds „Berechtigungen“ der Datenspeicher-Konfiguration
 

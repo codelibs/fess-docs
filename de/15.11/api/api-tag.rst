@@ -80,7 +80,7 @@ wie folgt.
 - ``facet.field=tag`` liefert in ``facet_field`` eine Facette der für den Aufrufer sichtbaren Tags.
   Neben ``value`` und ``count`` hat jeder Bucket ``label`` (den Tag-Namen), ``owner``, ``mine`` und
   ``shared``.
-- ``fields.tag=<Wert>`` grenzt die Ergebnisse auf Dokumente mit einem Tag ein. Übergeben Sie den
+- ``fields.tag=<value>`` grenzt die Ergebnisse auf Dokumente mit einem Tag ein. Übergeben Sie den
   ``value`` aus ``tags`` eines Treffers oder aus einem Facetten-Bucket unverändert.
 
 Eine Bedingung auf Tags (``fields.tag``, ``tag:``, ``ex_q``, ``facet.query``) trifft nur den exakten

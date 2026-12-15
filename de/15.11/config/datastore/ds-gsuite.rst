@@ -211,7 +211,7 @@ Erweiterte Parameter
    * - Parameter
      - Beschreibung
    * - ``domain_permission_format``
-     - Rollenformat für eine Drive-Berechtigung des Typs ``domain``. ``{domain}`` wird durch den Domainnamen ersetzt. Standard: ``{group}{domain}``
+     - Rollenformat für eine Drive-Berechtigung mit ``type=domain``. ``{domain}`` wird durch den Domainnamen ersetzt. Standard: ``{group}{domain}``
    * - ``thread_pool_timeout_seconds``
      - Wie lange am Ende eines Crawls auf das Beenden der Worker-Threads gewartet wird (Sekunden). Standard: ``60``
    * - ``page_size``

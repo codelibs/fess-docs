@@ -140,7 +140,7 @@ Verzeichnisstruktur
     │   ├── indexer/         # Indexverarbeitung
     │   ├── opensearch/      # OpenSearch-Zugriff (ESFlute/FreeGen-generiert)
     │   ├── llm/             # LLM-Integration
-    │   ├── ds/              # DataStore-Konnektoren
+    │   ├── ds/              # Datenspeicher-Konnektoren
     │   ├── ingest/          # Ingest (Datenverarbeitung beim Indexieren)
     │   ├── script/          # Skript-Engine
     │   ├── entity/          # Entitäten
@@ -161,7 +161,7 @@ Plugins
 
 Mit Plugins können Funktionen hinzugefügt werden.
 
-- **DataStore-Plugin**: Crawling von neuen Datenquellen (erbt von ``AbstractDataStore``)
+- **Datenspeicher-Plugin**: Crawling von neuen Datenquellen (erbt von ``AbstractDataStore``)
 - **Skript-Engine-Plugin**: Unterstützung neuer Skriptsprachen (implementiert ``ScriptEngine``)
 - **WebApp-Plugin**: Erweiterung der Weboberfläche (Überschreiben von Lasta-Di-Komponenten und Zusammenführen von Ressourcen)
 - **Ingest-Plugin**: Datenverarbeitung beim Indexieren (erbt von ``Ingester``)
@@ -195,7 +195,7 @@ Plugin-Entwicklung
 Für Details zur Plugin-Entwicklung siehe:
 
 - :doc:`plugin-architecture` - Plugin-Architektur
-- :doc:`datastore-plugin` - DataStore-Plugin-Entwicklung
+- :doc:`datastore-plugin` - Datenspeicher-Plugin-Entwicklung
 - :doc:`script-engine-plugin` - Skript-Engine-Plugin
 - :doc:`webapp-plugin` - WebApp-Plugin
 - :doc:`ingest-plugin` - Ingest-Plugin
