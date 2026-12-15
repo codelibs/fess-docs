@@ -56,26 +56,26 @@ Onglet Inclusions et exclusions
 
 |image2|
 
-Chemins à explorer
-::::::::::::::::::
+Chemins inclus pour l'exploration
+:::::::::::::::::::::::::::::::::
 
 Les chemins correspondant à l'expression régulière (format Java) spécifiée dans cet élément seront ciblés par le robot d'exploration |Fess|.
 
 .. note::
    Le motif est appliqué au chemin complet de chaque chemin visité par le robot d'exploration, y compris le chemin de départ et les sous-répertoires. Si vous ne spécifiez que des extensions de fichier comme ``.*\.(md|rst|adoc)$``, le chemin de départ et les sous-répertoires ne correspondent pas au motif, le robot d'exploration n'atteint pas les fichiers et rien n'est exploré. Pour limiter les documents par extension, spécifiez le même motif dans « Chemins à indexer » (les répertoires sont toujours parcourus et seuls les fichiers correspondants sont ciblés pour la recherche). N'utilisez « Chemins à explorer » qu'avec des motifs qui correspondent aussi au chemin de départ et aux sous-répertoires.
 
-Chemins exclus de l'exploration
-:::::::::::::::::::::::::::::::
+Chemins exclus pour l'exploration
+:::::::::::::::::::::::::::::::::
 
 Les chemins correspondant à l'expression régulière (format Java) spécifiée dans cet élément ne seront pas ciblés par le robot d'exploration |Fess|.
 
-Chemins à indexer
-:::::::::::::::::
+Chemins inclus pour la recherche
+::::::::::::::::::::::::::::::::
 
 Les chemins correspondant à l'expression régulière (format Java) spécifiée dans cet élément seront ciblés pour la recherche.
 
-Chemins exclus de l'indexation
-:::::::::::::::::::::::::::::::
+Chemins exclus pour la recherche
+::::::::::::::::::::::::::::::::
 
 Les chemins correspondant à l'expression régulière (format Java) spécifiée dans cet élément ne seront pas ciblés pour la recherche.
 

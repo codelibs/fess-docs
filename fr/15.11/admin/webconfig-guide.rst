@@ -47,13 +47,13 @@ Onglet Inclusions et exclusions
 
 |image2|
 
-URL à explorer
-::::::::::::::
+URL incluses pour l'exploration
+:::::::::::::::::::::::::::::::
 
 Les URL correspondant à l'expression régulière (format Java) spécifiée dans cet élément seront ciblées par le robot d'exploration |Fess|.
 
-URL exclues de l'exploration
-::::::::::::::::::::::::::::
+URL exclues pour l'exploration
+::::::::::::::::::::::::::::::
 
 Les URL correspondant à l'expression régulière (format Java) spécifiée dans cet élément ne seront pas ciblées par le robot d'exploration |Fess|.
 
@@ -64,13 +64,13 @@ Les URL correspondant à l'expression régulière (format Java) spécifiée dans
    Pour explorer une telle URL, retirez le terme correspondant de la valeur par défaut.
    Lorsqu'une URL de départ correspond à un motif de ce champ, le nom de la configuration d'exploration, l'URL de départ et le motif correspondant sont journalisés en WARN dans ``fess-crawler.log``.
 
-URL à indexer
-:::::::::::::
+URL incluses pour la recherche
+::::::::::::::::::::::::::::::
 
 Les URL correspondant à l'expression régulière (format Java) spécifiée dans cet élément seront ciblées pour la recherche.
 
-URL exclues de l'indexation
-::::::::::::::::::::::::::::
+URL exclues pour la recherche
+:::::::::::::::::::::::::::::
 
 Les URL correspondant à l'expression régulière (format Java) spécifiée dans cet élément ne seront pas ciblées pour la recherche.
 
@@ -177,7 +177,7 @@ Pour créer une configuration d'exploration Web qui explore les pages sous https
      - Fess
    * - URL
      - https://fess.codelibs.org/
-   * - URL à explorer
+   * - URL incluses pour l'exploration
      - ``https://fess.codelibs.org/.*``
 
 Les autres valeurs de configuration utilisent les valeurs par défaut.
@@ -203,7 +203,7 @@ Pour créer une configuration d'exploration Web qui explore les pages de Redmine
      - Redmine
    * - URL
      - https://<serveur>/my/page
-   * - URL à explorer
+   * - URL incluses pour l'exploration
      - https://<serveur>/.\*
    * - Paramètres de configuration
      - client.robotsTxtEnabled=false (Optionnel)
@@ -250,7 +250,7 @@ Pour créer une configuration d'exploration Web qui explore les pages de XWiki (
      - XWiki
    * - URL
      - https://<serveur>/xwiki/bin/view/Main/
-   * - URL à explorer
+   * - URL incluses pour l'exploration
      - https://<serveur>/.\*
    * - Paramètres de configuration
      - client.robotsTxtEnabled=false (Optionnel)
