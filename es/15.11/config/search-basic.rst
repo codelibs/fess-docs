@@ -243,14 +243,14 @@ La búsqueda es lenta
 --------------------
 
 1. Verifique el tamaño de la memoria heap de OpenSearch.
-2. Optimice el número de fragmentos (shards) y réplicas del índice.
+2. Optimice el número de shards y réplicas del índice.
 3. Verifique la complejidad de la consulta de búsqueda.
 4. Verifique los recursos de hardware (CPU, memoria, E/S de disco).
 
 Se muestran resultados de baja relevancia
 ------------------------------------------
 
-1. Ajuste la configuración de impulso (boost) (``query.boost.title``, ``query.boost.content``, etc.).
+1. Ajuste la configuración de boost (``query.boost.title``, ``query.boost.content``, etc.).
 2. Revise la configuración de búsqueda difusa.
 3. Verifique la configuración del analizador (Analyzer).
 4. Si es necesario, consulte con el soporte comercial.

@@ -121,7 +121,7 @@ y ``geo.<nombre_campo>.distance``. En ``<nombre_campo>`` se utiliza el nombre de
 
 .. note::
    La búsqueda geográfica funciona como un filtro sobre el término de búsqueda ``q``. Si ``q`` está vacío, la búsqueda no se ejecuta
-   y el resultado es de 0 elementos. Especifique un término de búsqueda en las solicitudes de búsqueda geográfica.
+   y no se devuelve ningún resultado. Especifique un término de búsqueda en las solicitudes de búsqueda geográfica.
 
 .. note::
    Si se especifican varios ``point`` para el mismo campo, se tratarán como condición OR (dentro de cualquiera de los rangos).
@@ -185,7 +185,7 @@ Especifique ``geo.location.point`` y ``geo.location.distance`` como parámetros 
 
     curl "http://localhost:8080/api/v2/search?q=hotel&geo.location.point=35.681236,139.767125&geo.location.distance=5km"
 
-Los resultados de búsqueda se devuelven en el array ``response.data`` del envelope común. Para más detalles sobre la API,
+Los resultados de búsqueda se devuelven en el array ``response.data`` del sobre común. Para más detalles sobre la API,
 consulte :doc:`../api/api-search` y :doc:`../api/api-overview`.
 
 .. note::

@@ -12,7 +12,7 @@ Al utilizar la autenticación de Entra ID, puede integrar la información de usu
    La compatibilidad con la autenticación de Entra ID proviene del plugin ``fess-sso-entraid``,
    que no forma parte de la distribución. Instálelo desde la página **Sistema > Plugin** de la
    pantalla de administración o con ``bin/fess-setup install plugin fess-sso-entraid``.
-   Hasta entonces, con ``sso.type=entraid`` (o el antiguo ``aad``) toda petición a ``/sso/``
+   Hasta entonces, con ``sso.type=entraid`` (o el antiguo ``aad``) toda solicitud a ``/sso/``
    solo se redirige de vuelta a la página de inicio de sesión.
 
 Cómo funciona la autenticación de Entra ID
@@ -44,7 +44,7 @@ Para la integración con la búsqueda basada en roles, consulte :doc:`security-r
    |Fess| renueva los tokens cuando el token de acceso está a punto de caducar. Si Entra ID rechaza la renovación (se revocó el token de actualización, se deshabilitó la cuenta, se restableció su contraseña, se bloqueó su inicio de sesión, o Entra ID exige volver a iniciar sesión por un motivo de directiva, como el acceso condicional o una directiva de frecuencia de inicio de sesión), |Fess| termina la sesión de inicio de sesión en la siguiente solicitud, tanto en la pantalla de búsqueda como en ``/api/v2`` y en las pantallas de administración, y el usuario vuelve a iniciar sesión a través de Entra ID. Una renovación que falla por otro motivo, como un tiempo de espera agotado o un endpoint inaccesible, no termina la sesión.
 
 .. note::
-   Si ejecuta varios nodos, defina la variable de entorno ``FESS_SESSION_STORE=opensearch`` para compartir la sesión HTTP entre ellos; un inicio de sesión iniciado en un nodo podrá entonces completarse en otro. Actualice el plugin en cada nodo a 15.11 antes de activarlo: un plugin 15.9.0 no comparte el estado del inicio de sesión, y un usuario que vuelve a otro nodo permanece como anónimo. Sin una sesión compartida, haga que el balanceador de carga fije cada sesión a un nodo. Una sesión que se usa en un nodo distinto del que procesó el inicio de sesión no puede saber allí que Entra ID rechazó renovar los tokens, y no se termina en ese nodo. También con una sesión compartida, un usuario solo se almacena en ella una vez resueltas las pertenencias a grupos y roles (o cuando su consulta ha fallado); hasta entonces, los demás nodos consideran que la sesión no ha iniciado sesión, así que siga configurando la afinidad de sesión (sticky sessions sobre la cookie ``JSESSIONID``) en el balanceador de carga.
+   Si ejecuta varios nodos, defina la variable de entorno ``FESS_SESSION_STORE=opensearch`` para compartir la sesión HTTP entre ellos; un inicio de sesión iniciado en un nodo podrá entonces completarse en otro. Actualice el plugin en cada nodo a 15.11 antes de activarlo: un plugin 15.9.0 no comparte el estado del inicio de sesión, y un usuario que vuelve a otro nodo permanece como anónimo. Sin una sesión compartida, haga que el balanceador de carga fije cada sesión a un nodo. Una sesión que se usa en un nodo distinto del que procesó el inicio de sesión no puede saber allí que Entra ID rechazó renovar los tokens, y no se termina en ese nodo. También con una sesión compartida, un usuario solo se almacena en ella una vez resueltas las pertenencias a grupos y roles (o cuando su consulta ha fallado); hasta entonces, los demás nodos tratan esa sesión como no autenticada, así que siga configurando la afinidad de sesión (sticky sessions sobre la cookie ``JSESSIONID``) en el balanceador de carga.
 
    Con ``FESS_SESSION_STORE=opensearch``, añadir o quitar un plugin SSO (``fess-sso-saml``, ``fess-sso-oidc`` o ``fess-sso-entraid``) cambia la versión de formato de las sesiones almacenadas. Todas las sesiones almacenadas dejan entonces de ser válidas y todos los usuarios deben iniciar sesión de nuevo. Instale o quite estos plugins en todos los nodos: un nodo cuyo conjunto de estos plugins difiere del de los demás nodos no puede leer las sesiones que estos almacenaron, y ellos no pueden leer las suyas. Los demás plugins, como los de almacenamiento, de scripts y SPNEGO, no cambian el formato.
 
@@ -129,7 +129,7 @@ Las siguientes configuraciones pueden agregarse según sea necesario.
      - Campos de grupo/rol (separados por comas) que se utilizan adicionalmente como valores de permiso. El ID de grupo/rol (GUID) siempre se usa como permiso, y los valores de los campos especificados aquí (ej: ``mail``) se agregan. Solo pueden utilizarse campos cuyo valor sea una cadena de texto. Microsoft Graph devuelve un campo como ``securityEnabled`` en forma de booleano y ``groupTypes`` en forma de lista, y ninguno de los dos puede convertirse en un valor de permiso, por lo que un campo así se ignora y se escribe en el registro una advertencia que indica su nombre.
      - ``mail``
    * - ``entraid.use.ds``
-     - Integración con el servicio de dominio. Cuando es ``true``, para los valores de permiso en formato ``name@domain``, la parte local (``name``) con la parte del dominio eliminada también se agrega como permiso. Esto se aplica no solo a los grupos y roles, sino también al propio usuario que ha iniciado sesión: la parte local de su nombre principal de usuario (UPN) se agrega como permiso a nivel de usuario, pero solo para una cuenta miembro del tenant (``userType`` es ``Member`` en Microsoft Graph), no para una cuenta de invitado. Por lo tanto, establecerlo en ``false`` elimina también ese permiso a nivel de usuario, no solo los de los grupos. |Fess| obtiene de Microsoft Graph si la cuenta es miembro en segundo plano, junto con la pertenencia a grupos, después del inicio de sesión; para ello usa el permiso ``User.Read`` que ya necesita la consulta de grupos. Hasta que Microsoft Graph responda, la parte local todavía no es un permiso; el nombre principal de usuario completo y el ID de objeto siempre lo son. Si esa consulta falla antes de obtener respuesta, la pantalla de búsqueda indica al usuario que sus permisos de grupo y rol no se pudieron cargar por completo, igual que cuando falla la consulta de grupos.
+     - Integración con el servicio de dominio. Cuando es ``true``, para los valores de permiso en formato ``name@domain``, la parte local (``name``) con la parte del dominio eliminada también se agrega como permiso. Esto se aplica no solo a los grupos y roles, sino también al propio usuario que ha iniciado sesión: la parte local de su nombre principal de usuario (UPN) se agrega como permiso a nivel de usuario. Por lo tanto, establecerlo en ``false`` elimina también ese permiso a nivel de usuario, no solo los de los grupos. Además, la parte local del usuario solo se agrega para una cuenta miembro del tenant (``userType`` es ``Member`` en Microsoft Graph), no para una cuenta de invitado. |Fess| obtiene de Microsoft Graph si la cuenta es miembro en segundo plano, junto con la pertenencia a grupos, después del inicio de sesión; para ello usa el permiso ``User.Read`` que ya necesita la consulta de grupos. Hasta que Microsoft Graph responda, la parte local todavía no es un permiso; el nombre principal de usuario completo y el ID de objeto siempre lo son. Si esa consulta falla antes de obtener respuesta, la pantalla de búsqueda indica al usuario que sus permisos de grupo y rol no se pudieron cargar por completo, igual que cuando falla la consulta de grupos.
      - ``true``
 
 .. note::
@@ -194,7 +194,7 @@ Registro de aplicación en Azure Portal
 
 2. Seleccione **Microsoft Entra ID**
 
-3. Vaya a **Administrar** → **Registros de aplicaciones** → **Nuevo registro**
+3. En el menú izquierdo, vaya a **Administrar** → **Registros de aplicaciones** → **Nuevo registro**
 
 4. Registre la aplicación:
 
@@ -241,7 +241,7 @@ Configurar permisos de API
 
 4. Seleccione **Permisos delegados**
 
-5. Agregue el siguiente permiso:
+5. Agregue los siguientes permisos:
 
    - ``User.Read`` - Requerido para recuperar las pertenencias a grupos del usuario que ha iniciado sesión (``/me/memberOf``). Se concede por defecto al crear el registro de la aplicación
    - ``GroupMember.Read.All`` - Requerido para leer atributos del grupo, como su nombre, y para resolver los grupos anidados
@@ -426,8 +426,8 @@ No se puede recuperar la información de grupo
   muestra ningún mensaje**, aunque falten los permisos de los grupos padre. La única señal es la
   advertencia ``Not allowed to read the parent groups of ...`` en el registro, así que conviene
   buscarla siempre que se utilicen grupos anidados. La causa
-  habitual del caso parcial es la limitación de peticiones: un solo HTTP 429 o 503 de Microsoft
-  Graph hace que |Fess| espere el tiempo que pida la cabecera ``Retry-After`` (60 segundos si no
+  habitual del caso parcial es la limitación de solicitudes: un solo HTTP 429 o 503 de Microsoft
+  Graph hace que |Fess| espere el tiempo que pida el encabezado ``Retry-After`` (60 segundos si no
   indica nada utilizable, 60 minutos como máximo), y durante ese tiempo se omite toda consulta de
   grupos anidados en la instancia entera de |Fess| mientras las consultas directas siguen
   respondiendo. El fallo no es necesariamente definitivo:

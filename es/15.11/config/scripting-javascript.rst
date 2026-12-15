@@ -73,15 +73,15 @@ estructuras de control.
    Esta es la única diferencia de la migración que no produce ningún error, ninguna línea de
    registro ni ningún síntoma más allá de un campo que se queda vacío en silencio: un mapeo de
    almacén de datos cuyo script devuelve ``null`` simplemente no establece ese campo. Escriba cada
-   línea ``campo=expresion`` de un almacén de datos como una expresión pura sin punto y coma final, y
+   línea ``campo=expresión`` de un almacén de datos como una expresión pura sin punto y coma final, y
    dé a todo script de trabajo programado un ``return`` explícito.
 
 Sintaxis básica
 ===============
 
 En lo que sigue, una línea sin punto y coma final es una **expresión** y puede usarse en
-cualquier sitio, incluida una línea ``campo=expresion`` de un almacén de datos. Las declaraciones
-( ``let`` / ``const`` ), los bloques ``if`` y los bucles son **sentencias**: solo pueden
+cualquier sitio, incluida una línea ``campo=expresión`` de un almacén de datos. Las declaraciones
+(``let`` / ``const``), los bloques ``if`` y los bucles son **sentencias**: solo pueden
 usarse allí donde se evalúa el script completo, como en un trabajo programado, y el script
 debe contener un ``return`` explícito para producir un valor. Consulte "Cómo se evalúan los
 scripts" más arriba.
@@ -191,9 +191,9 @@ Scripts de almacén de datos
 Ejemplos de scripts en configuración de almacén de datos.
 
 .. note::
-   En los scripts de almacén de datos, cada línea ``campo=expresion`` se evalúa de forma independiente como una única expresión.
+   En los scripts de almacén de datos, cada línea ``campo=expresión`` se evalúa de forma independiente como una única expresión.
    Por lo tanto, no se pueden usar declaraciones de variables como ``let`` / ``const`` ni estructuras de control multilínea que establezcan varios campos a la vez (como bloques ``if``).
-   Al usar clases Java, escríbalas como una única expresión con el nombre de clase completamente calificado (FQCN), y use el operador ternario por campo para los valores condicionales (por ejemplo, ``url=data.published ? data.url : null`` ).
+   Al usar clases Java, escríbalas como una única expresión con el nombre de clase completamente calificado (FQCN), y use el operador ternario por campo para los valores condicionales (por ejemplo, ``url=data.published ? data.url : null``).
    Además, el nombre de variable ``data`` usado aquí es solo un ejemplo; el nombre de variable real depende del conector de almacén de datos utilizado. Consulte :doc:`../admin/dataconfig-guide` para más detalles.
    Escriba la expresión sin punto y coma final: una línea que solo puede analizarse como bloque de sentencias se evalúa como ``null`` y el campo se queda sin establecer; consulte :ref:`javascript-statement-null`.
 
@@ -270,13 +270,13 @@ Los objetos disponibles en los scripts varían según el contexto de ejecución.
      - Contenedor DI. Se usa para acceder a los componentes mediante ``container.getComponent("...")``
    * - Trabajos programados
      - ``executor``
-     - Control de ejecución de trabajos ( ``JobExecutor`` ). Necesario para el soporte de detención de trabajos
+     - Control de ejecución de trabajos (``JobExecutor``). Necesario para el soporte de detención de trabajos
    * - Almacén de datos
      - (específico del conector)
      - Variables de registro de datos proporcionadas por cada almacén de datos. El nombre de la variable depende del conector
    * - Mapeo de rutas
-     - ``url`` , ``matcher``
-     - La cadena de URL a convertir y el resultado de coincidencia de expresión regular ( ``Matcher`` ). Disponible cuando el reemplazo lleva el prefijo del nombre de un motor registrado, por ejemplo ``javascript:`` (alias ``js:``, ``sai:``)
+     - ``url``, ``matcher``
+     - La cadena de URL a convertir y el resultado de coincidencia de expresión regular (``Matcher``). Disponible cuando el reemplazo lleva el prefijo del nombre de un motor registrado, por ejemplo ``javascript:`` (alias ``js:``, ``sai:``)
    * - Impulso de documento
      - (campos del documento)
      - Cada campo del documento objetivo está disponible como variable (se usa en expresiones de condición y de valor de boost)

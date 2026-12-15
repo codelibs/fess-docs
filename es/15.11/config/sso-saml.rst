@@ -13,7 +13,7 @@ Al utilizar autenticación SAML, la información del usuario autenticada por un 
    forma parte de la distribución. Instálelo desde la página **Sistema > Plugin** de la
    pantalla de administración o con ``bin/fess-setup install plugin fess-sso-saml``.
    El plugin procesa los mensajes SAML con la biblioteca SAML `saml4j <https://github.com/codelibs/saml4j>`__.
-   Hasta entonces, con ``sso.type=saml`` toda petición a ``/sso/`` solo se redirige de vuelta a
+   Hasta entonces, con ``sso.type=saml`` toda solicitud a ``/sso/`` solo se redirige de vuelta a
    la página de inicio de sesión.
 
 Cómo funciona la autenticación SAML
@@ -101,7 +101,7 @@ Para habilitar la autenticación SAML, agregue la siguiente configuración en ``
 Configuración de la cookie de sesión
 ------------------------------------
 
-El IdP devuelve la aserción a |Fess| mediante un **POST entre sitios**. Una cookie ``SameSite=Lax`` no se envía en ese tipo de petición, por lo que el inicio de sesión SAML no se completa con el valor predeterminado que incluye |Fess|.
+El IdP devuelve la aserción a |Fess| mediante un **POST entre sitios**. Una cookie ``SameSite=Lax`` no se envía en ese tipo de solicitud, por lo que el inicio de sesión SAML no se completa con el valor predeterminado que incluye |Fess|.
 
 Cambie ``tomcat.sameSiteCookies`` a ``none`` en ``tomcat_config.properties``. Este archivo se encuentra en ``lib/classes/`` en la versión ZIP y en ``/etc/fess/`` en las versiones DEB/RPM.
 
@@ -246,7 +246,7 @@ Obtenga la siguiente información de la pantalla de configuración o metadatos d
 - **Certificado X.509**: Certificado de clave pública usado para verificación de firma de la aserción SAML
 
 .. note::
-   |Fess| comprueba lo siguiente en cada aserción. Las URL se derivan de ``saml.sp.base.url`` (o de las propiedades de URL individuales), no de la petición entrante.
+   |Fess| comprueba lo siguiente en cada aserción. Las URL se derivan de ``saml.sp.base.url`` (o de las propiedades de URL individuales), no de la solicitud entrante.
 
    - La aserción incluye un ``AudienceRestriction`` que nombra el entity ID del SP
    - El ``Destination`` de una Response firmada y el ``Recipient`` del SubjectConfirmation son la URL del servicio Assertion Consumer
@@ -339,20 +339,6 @@ La pantalla de administración no tiene ningún campo para los siguientes ajuste
    ``saml.security.allow_rsa_1_5=true``), se escribe en el registro una advertencia
    ``Insecure SAML settings: ...`` al cargar la configuración SAML.
 
-.. list-table::
-   :header-rows: 1
-   :widths: 35 45 20
-
-   * - Propiedad
-     - Descripción
-     - Por defecto
-   * - ``saml.session.end_with_idp``
-     - Finalizar el inicio de sesión de |Fess| cuando termina la sesión del IdP, en el ``SessionNotOnOrAfter`` de la aserción más ``saml.security.clock_drift``. ``false`` lo desactiva
-     - ``true``
-
-.. note::
-   El ajuste no tiene efecto cuando el IdP no envía ``SessionNotOnOrAfter``. Cuando el IdP limita su sesión a un tiempo corto (el valor predeterminado en Keycloak es de 10 horas), es posible que la sesión de los usuarios se cierre antes de lo que ocurría hasta ahora. Cerrar la sesión en el IdP no finaliza el inicio de sesión de |Fess| antes de ese momento. Cuando el inicio de sesión termina de esta forma, se escribe en el registro de auditoría un registro ``SESSION_END`` con el motivo ``idp_session_ended`` (consulte :doc:`../install/security`).
-
 Configuración de firma
 ----------------------
 
@@ -396,6 +382,20 @@ Configuración de firma
    El servicio de cierre de sesión único (``/sso/logout``) acepta el enlace de redirección (GET) y el enlace POST.
    Registre también en el IdP la URL ``/sso/logout`` para el enlace POST; una LogoutResponse
    que el IdP envía por POST al servicio Assertion Consumer no se reconoce.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 45 20
+
+   * - Propiedad
+     - Descripción
+     - Por defecto
+   * - ``saml.session.end_with_idp``
+     - Finalizar el inicio de sesión de |Fess| cuando termina la sesión del IdP, en el ``SessionNotOnOrAfter`` de la aserción más ``saml.security.clock_drift``. ``false`` lo desactiva
+     - ``true``
+
+.. note::
+   El ajuste no tiene efecto cuando el IdP no envía ``SessionNotOnOrAfter``. Cuando el IdP limita su sesión a un tiempo corto (el valor predeterminado en Keycloak es de 10 horas), es posible que la sesión de los usuarios se cierre antes de lo que ocurría hasta ahora. Cerrar la sesión en el IdP no finaliza el inicio de sesión de |Fess| antes de ese momento. Cuando el inicio de sesión termina de esta forma, se escribe en el registro de auditoría una entrada ``SESSION_END`` con el motivo ``idp_session_ended`` (consulte :doc:`../install/security`).
 
 Configuración de cifrado
 ------------------------
@@ -578,8 +578,8 @@ Solución de problemas
 Problemas comunes y soluciones
 ------------------------------
 
-No se puede regresar a Fess después de la autenticación
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+No se puede regresar a |Fess| después de la autenticación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Verifique que la URL ACS esté configurada correctamente en el lado del IdP
 - Asegúrese de que el valor de ``saml.sp.base.url`` coincida con la configuración del IdP
@@ -601,7 +601,7 @@ Falla la validación de Destination o Recipient
 
 El ``Destination`` de una Response firmada y el ``Recipient`` del SubjectConfirmation deben ser la
 URL del servicio Assertion Consumer de |Fess|. Esa URL procede de ``saml.sp.base.url`` (o de
-``saml.sp.assertion_consumer_service.url``), no de la petición que llega a |Fess|, por lo que un
+``saml.sp.assertion_consumer_service.url``), no de la solicitud que llega a |Fess|, por lo que un
 proxy inverso que termina TLS no afecta a la comparación.
 
 - Establezca ``saml.sp.base.url`` en la URL visible desde el exterior, incluidos el esquema y el puerto

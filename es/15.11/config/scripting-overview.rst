@@ -136,7 +136,7 @@ Sintaxis básica
 
 A continuación se muestran ejemplos de sintaxis básica de JavaScript. Los comentarios se
 escriben con ``//`` (comentario de línea) o ``/* */`` (comentario de bloque). Tenga en
-cuenta que los comentarios que comienzan con ``#`` tampoco son válidos en JavaScript.
+cuenta que los comentarios que comienzan con ``#`` no son válidos en JavaScript.
 
 Acceso a variables
 ------------------

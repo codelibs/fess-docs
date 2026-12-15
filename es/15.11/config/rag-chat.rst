@@ -360,7 +360,7 @@ Modo de historial de conversación
    * - Modo
      - Descripción
    * - ``smart_summary``
-     - (Predeterminado) Omite el cuerpo de la respuesta del asistente y conserva, por turno, únicamente la consulta de búsqueda pasada y los títulos de los documentos referenciados (hasta ``rag.chat.history.titles.max.count`` elementos)
+     - (Predeterminado) Omite el cuerpo de la respuesta del asistente y conserva, por turno, únicamente la consulta de búsqueda pasada y los títulos de los documentos referenciados (los primeros, hasta ``rag.chat.history.titles.max.count`` elementos)
    * - ``full``
      - Preserva la respuesta completa tal cual
    * - ``source_titles``
@@ -376,7 +376,7 @@ Modo de historial de conversación
 
    En el modo ``smart_summary``, el cuerpo de la respuesta se reemplaza por la consulta de búsqueda y los títulos referenciados, preservando el contexto de forma eficiente y reduciendo el uso de tokens.
    Los pares de mensajes de usuario y asistente se agrupan como turnos y se empaquetan óptimamente dentro de un presupuesto de caracteres.
-   Los límites máximos de caracteres para el historial y el resumen, así como el control por plugin, son gestionados por la implementación ``LlmClient`` de cada plugin ``fess-llm-*``.
+   Los límites máximos de caracteres para el historial y el resumen son gestionados por la implementación ``LlmClient`` de cada plugin ``fess-llm-*``.
 
 Regeneración de consulta
 ========================
@@ -415,9 +415,9 @@ La Chat API proporciona los siguientes tres endpoints:
    * - Endpoint
      - Descripción
    * - ``POST /api/v2/chat``
-     - Completado RAG por lotes (sin streaming)
+     - Completado de chat RAG por lotes (sin streaming)
    * - ``POST /api/v2/chat/stream``
-     - Streaming de completado RAG (Server-Sent Events)
+     - Completado de chat RAG en streaming (Server-Sent Events)
    * - ``DELETE /api/v2/chat/sessions/{session_id}``
      - Borrar el historial de conversación de una sesión
 
@@ -540,7 +540,7 @@ Eventos SSE:
    * - ``sources``
      - Información de documentos de referencia (``{ sources: [...] }``)
    * - ``done``
-     - Procesamiento completado (``{ session_id, html_content? }``). ``html_content`` contiene el string HTML renderizado desde Markdown
+     - Procesamiento completado (``{ session_id, html_content? }``). ``html_content`` contiene la cadena HTML renderizada desde Markdown
    * - ``error``
      - Fallo terminal a mitad del stream (``{ phase?, message, error_code }``). Cubre tiempo de espera agotado, longitud de contexto excedida, modelo no encontrado, respuesta inválida y errores de conexión
 
@@ -702,7 +702,7 @@ de búsqueda y al acceder a ``/chat`` se redirige a la página principal.
    - Activar DEBUG en ``org.codelibs.fess.llm.gemini`` en ``log4j2.xml`` muestra mensajes como ``[LLM:GEMINI] Gemini is not available. apiKey is blank``
    - Para ``bedrock``, debe estar disponible ``rag.llm.bedrock.api.key`` o bien credenciales de AWS; activar DEBUG en ``org.codelibs.fess.llm.bedrock`` muestra por qué no se pudieron resolver las credenciales
 
-6. ¿Puede el host de Fess alcanzar al proveedor LLM?
+6. ¿Hay conectividad de red con el proveedor LLM?
 
    - Para APIs cloud (Gemini / OpenAI / Bedrock), el contenedor debe tener acceso saliente a Internet
    - Si se requiere un proxy, configure ``http.proxy.host`` / ``http.proxy.port`` (y opcionalmente ``http.proxy.username`` / ``http.proxy.password``) en ``fess_config.properties``. En entornos Docker, agregue ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` a ``FESS_JAVA_OPTS`` (desde |Fess| 15.6.1, los clientes LLM utilizan la configuración de proxy común de |Fess|)
@@ -742,8 +742,8 @@ Respuestas lentas
 2. Reducir la configuración de max.tokens específica del proveedor (consulte la documentación de cada plugin ``fess-llm-*``)
 3. Reducir ``rag.chat.context.max.documents``
 
-Sesiones no se mantienen
-------------------------
+Las sesiones no se mantienen
+----------------------------
 
 **Verificaciones**:
 

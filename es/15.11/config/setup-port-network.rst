@@ -174,7 +174,7 @@ Esta configuración se aplica al proxy predeterminado del rastreador, así como 
    Las contraseñas se almacenan sin cifrar. Configure los permisos de archivo apropiados.
 
 .. note::
-   Las configuraciones ``http.proxy.*`` no se aplican a la autenticación SSO, etc. Para usar un proxy en toda la aplicación Fess, incluida la autenticación SSO (comunicación HTTP a nivel de toda la JVM), defina las variables de entorno ``FESS_PROXY_HOST`` y ``FESS_PROXY_PORT``. Para más detalles, consulte «Configuración del proxy mediante variables de entorno» más adelante.
+   Las configuraciones ``http.proxy.*`` no se aplican a la autenticación SSO, etc. Para usar un proxy en toda la aplicación Fess, incluida la autenticación SSO (comunicación HTTP a nivel de toda la JVM), defina las variables de entorno ``FESS_PROXY_HOST`` y ``FESS_PROXY_PORT``. Para más detalles, consulte «Configuración de Proxy mediante Variables de Entorno» más adelante.
 
 Configuración de Proxy mediante Variables de Entorno
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -436,7 +436,7 @@ No se Puede Rastrear a Través del Proxy
 
 1. Verifique que el nombre de host y puerto del servidor proxy sean correctos.
 2. Si el servidor proxy requiere autenticación, configure el nombre de usuario y contraseña.
-3. Verifique que los intentos de conexión se anoten en los registros del servidor proxy.
+3. Verifique que los intentos de conexión queden registrados en los registros del servidor proxy.
 4. Verifique que la configuración de ``nonProxyHosts`` sea apropiada.
 
 No se Puede Conectar a OpenSearch

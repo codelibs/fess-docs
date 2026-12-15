@@ -127,7 +127,7 @@ Los modos compat y strict
      - Disponible como ``container``
      - No disponible (``container`` se evalúa como ``null``)
    * - Clases
-     - ``@cualquier.Clase@metodo(...)`` alcanza cualquier clase
+     - ``@cualquier.Clase@método(...)`` alcanza cualquier clase
      - Solo se pueden alcanzar las clases de ``script.ognl.allowed.classes``
    * - Miembros
      - Sin restricción

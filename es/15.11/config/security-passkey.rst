@@ -68,21 +68,21 @@ Uso
 Inicio de sesión
 ----------------
 
-Cuando las passkeys están activadas y el navegador admite WebAuthn, aparece un botón «Iniciar sesión con una passkey» en el inicio de sesión de la pantalla de búsqueda y en la página de inicio de sesión de la pantalla de administración. El navegador solicita el autenticador y el usuario inicia sesión sin escribir un nombre de usuario.
+Cuando las passkeys están activadas y el navegador admite WebAuthn, aparece un botón «Iniciar sesión con una llave de acceso» en el inicio de sesión de la pantalla de búsqueda y en la página de inicio de sesión de la pantalla de administración. El navegador solicita el autenticador y el usuario inicia sesión sin escribir un nombre de usuario.
 
 Un inicio de sesión con passkey usa el mismo límite de tasa por dirección IP (``theme.api.login.*``) que un inicio de sesión con contraseña. Un fallo cuenta para el límite y un éxito devuelve el recuento (consulte :doc:`rate-limiting`). La pantalla no indica el motivo del fallo; muestra el mismo mensaje que ante una contraseña incorrecta.
 
 Registro y eliminación de passkeys
 ------------------------------------------
 
-Un usuario local registra y elimina sus propias passkeys en «Passkeys» dentro de «Cambiar contraseña» (``/profile``) en el menú de usuario de la pantalla de búsqueda.
+Un usuario local registra y elimina sus propias passkeys en «Llaves de acceso» dentro de «Cambiar contraseña» (``/profile``) en el menú de usuario de la pantalla de búsqueda.
 
-1. Introduzca un nombre para la passkey (hasta 64 caracteres) y la contraseña actual, y pulse «Registrar una passkey».
+1. Introduzca un nombre para la passkey (hasta 64 caracteres) y la contraseña actual, y pulse «Registrar una llave de acceso».
 2. Siga las indicaciones del navegador para crear la passkey en un autenticador.
 
 - La contraseña actual es necesaria en cada registro. Un usuario local cuyo nombre y contraseña también acepta el directorio (LDAP) no puede registrar una passkey, porque la comprobación de la contraseña no puede saber qué cuenta ha verificado.
 - Un usuario puede tener hasta 20 passkeys.
-- La sección «Passkeys» no se muestra a un usuario que no tiene passkeys y no puede registrar ninguna (un usuario de LDAP o SSO, o un navegador sin WebAuthn).
+- La sección «Llaves de acceso» no se muestra a un usuario que no tiene passkeys y no puede registrar ninguna (un usuario de LDAP o SSO, o un navegador sin WebAuthn).
 - Eliminar una passkey **cierra las demás sesiones de inicio de sesión** del usuario, para que no sobreviva una sesión abierta con un autenticador perdido. Funciona igual que un cambio de contraseña (consulte «Relación con la contraseña» más abajo). La sesión que realizó la eliminación se mantiene.
 
 Acciones del administrador

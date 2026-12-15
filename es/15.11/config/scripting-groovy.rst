@@ -129,9 +129,9 @@ Scripts de almacén de datos
 Ejemplos de scripts en configuración de almacén de datos.
 
 .. note::
-   En los scripts de almacén de datos, cada línea ``campo=expresion`` se evalúa de forma independiente como una única expresión.
+   En los scripts de almacén de datos, cada línea ``campo=expresión`` se evalúa de forma independiente como una única expresión.
    Por lo tanto, no se pueden usar sentencias ``import``, declaraciones ``def`` multilínea ni estructuras de control multilínea que establezcan varios campos a la vez (como bloques ``if``).
-   Al usar clases Java, escríbalas como una única expresión con el nombre de clase completamente calificado (FQCN), y use el operador ternario por campo para los valores condicionales (por ejemplo, ``url=data.published ? data.url : null`` ).
+   Al usar clases Java, escríbalas como una única expresión con el nombre de clase completamente calificado (FQCN), y use el operador ternario por campo para los valores condicionales (por ejemplo, ``url=data.published ? data.url : null``).
    Además, el nombre de variable ``data`` usado aquí es solo un ejemplo; el nombre de variable real depende del conector de almacén de datos utilizado. Consulte :doc:`../admin/dataconfig-guide` para más detalles.
 
 Mapeo básico
@@ -200,13 +200,13 @@ Los objetos disponibles en los scripts varían según el contexto de ejecución.
      - Contenedor DI. Se usa para acceder a los componentes mediante ``container.getComponent("...")``
    * - Trabajos programados
      - ``executor``
-     - Control de ejecución de trabajos ( ``JobExecutor`` ). Necesario para el soporte de detención de trabajos
+     - Control de ejecución de trabajos (``JobExecutor``). Necesario para el soporte de detención de trabajos
    * - Almacén de datos
      - (específico del conector)
      - Variables de registro de datos proporcionadas por cada almacén de datos. El nombre de la variable depende del conector
    * - Mapeo de rutas
-     - ``url`` , ``matcher``
-     - La cadena de URL a convertir y el resultado de coincidencia de expresión regular ( ``Matcher`` ). Disponible en configuraciones de reemplazo con el prefijo ``groovy:``
+     - ``url``, ``matcher``
+     - La cadena de URL a convertir y el resultado de coincidencia de expresión regular (``Matcher``). Disponible en configuraciones de reemplazo con el prefijo ``groovy:``
    * - Impulso de documento
      - (campos del documento)
      - Cada campo del documento objetivo está disponible como variable (se usa en expresiones de condición y de valor de boost)
@@ -333,7 +333,7 @@ Ejecución de búsqueda
 Manejo de errores
 =================
 
-Las sentencias ``import`` deben colocarse al principio del script (no pueden colocarse dentro de bloques como ``try-catch`` ).
+Las sentencias ``import`` deben colocarse al principio del script (no pueden colocarse dentro de bloques como ``try-catch``).
 Puede capturar excepciones con ``try-catch`` para controlar los errores del trabajo.
 
 ::

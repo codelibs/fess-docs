@@ -40,7 +40,7 @@ Comportamiento
 
 - Las solicitudes que excedan el límite de tasa devuelven HTTP 429 (Too Many Requests)
 - Las solicitudes de IPs bloqueadas por superar el límite y de IPs incluidas en la lista de bloqueo devuelven HTTP 403 (Forbidden)
-- El cuerpo de la respuesta es JSON (429: ``{"error":"rate_limit_exceeded",...,"retry_after":60}``; 403: ``{"error":"ip_blocked",...}``). La respuesta 429 incluye la cabecera ``Retry-After``
+- El cuerpo de la respuesta es JSON (429: ``{"error":"rate_limit_exceeded",...,"retry_after":60}``; 403: ``{"error":"ip_blocked",...}``). La respuesta 429 incluye el encabezado ``Retry-After``
 - El límite se aplica por dirección IP
 - La ventana se inicia con la primera solicitud de cada IP y el contador se reinicia después de que expire el período de ventana (método de ventana fija)
 - Cuando se excede el límite, la IP se bloquea durante el período definido en ``rate.limit.block.duration.ms``
@@ -152,7 +152,7 @@ Espera tras respuestas 429/503
 
 Cuando un servidor responde ``429 Too Many Requests`` o ``503 Service Unavailable``, |Fess| detiene
 temporalmente las solicitudes a ese origen y reintenta la URL hasta tres veces. La espera es el valor
-de la cabecera ``Retry-After`` si existe; si no, una espera exponencial que empieza en 10 segundos
+del encabezado ``Retry-After`` si existe; si no, una espera exponencial que empieza en 10 segundos
 (hasta 5 minutos). Si el último reintento también falla, se escribe un WARN en ``fess-crawler.log``.
 
 Cuando no se puede obtener robots.txt
@@ -162,7 +162,7 @@ Cuando la obtención de robots.txt falla con un 5xx, un 429 o un tiempo de esper
 ese origen vuelven a la cola hasta que termina la espera. Si tras el primer fallo también fallan tres
 reintentos, no se rastrea ninguna URL de ese origen durante el resto del rastreo y se escribe un único
 WARN en ``fess-crawler.log``. Hasta la versión 15.8, un robots.txt que no se podía obtener significaba
-"permitir todo". Para recuperar ese comportamiento, indique lo siguiente en los "Parámetro de
+"permitir todo". Para recuperar ese comportamiento, indique lo siguiente en "Parámetro de
 configuración" de la configuración de rastreo web:
 
 ::
