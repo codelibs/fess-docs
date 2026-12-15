@@ -1,5 +1,5 @@
 ======================================
-Google Gemini配置（AI 搜索 / RAG）
+Google Gemini配置（AI搜索 / RAG）
 ======================================
 
 概述
@@ -32,7 +32,7 @@ Gemini可用的主要模型：
 - ``gemini-2.5-pro`` - 稳定版高推理模型
 
 .. note::
-   可用模型的最新信息请查阅 `Google AI for Developers <https://ai.google.dev/models/gemini>`__
+   可用模型的最新信息请查阅 `Google AI for Developers <https://ai.google.dev/models/gemini>`__。
 
 前提条件
 ========
@@ -406,7 +406,7 @@ Gemini 3.x 的分桶映射如下：
 通过 JVM 选项配置
 =================
 
-出于安全考虑，建议通过环境变量 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` 而非签入文件来配置 API 密钥。如果将其作为 JVM 选项 ``-Dfess.config.rag.llm.gemini.api.key`` 传递，该值会显示在进程列表（``ps`` 和 ``docker top``）中，并且启动时会写入警告。变量的命名方式请参见 :ref:`config-env-override`。
+出于安全考虑，建议通过环境变量 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` 而非签入文件来配置 API密钥。如果将其作为 JVM 选项 ``-Dfess.config.rag.llm.gemini.api.key`` 传递，该值会显示在进程列表（``ps`` 和 ``docker top``）中，并且启动时会写入警告。变量的命名方式请参见 :ref:`config-env-override`。
 
 Docker环境
 ----------
@@ -419,7 +419,7 @@ overlay 文件 ``compose-gemini.yaml``\ 。最小步骤：
     export GEMINI_API_KEY="AIzaSy..."
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-gemini.yaml up -d
 
-改写为通过环境变量传递 API 密钥的 ``compose-gemini.yaml`` （自行编写等价配置时的参考）：
+改写为通过环境变量传递 API密钥的 ``compose-gemini.yaml`` （自行编写等价配置时的参考）：
 
 .. code-block:: yaml
 
@@ -433,8 +433,8 @@ overlay 文件 ``compose-gemini.yaml``\ 。最小步骤：
 要点：
 
 - ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` 让容器的 ``run.sh`` 自动下载并安装插件到 ``app/WEB-INF/plugin/``
-- ``-Dfess.config.rag.chat.enabled=true`` 启用 AI 搜索模式
-- 环境变量 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` 设置 API 密钥，``-Dfess.config.rag.llm.gemini.model=...`` 选择模型
+- ``-Dfess.config.rag.chat.enabled=true`` 启用 AI搜索模式
+- 环境变量 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` 设置 API密钥，``-Dfess.config.rag.llm.gemini.model=...`` 选择模型
 - ``-Dfess.system.rag.llm.name=gemini`` 仅在 OpenSearch 尚未保存值的首次启动时作为默认值生效。启动后也可在管理界面“系统 > 通用”的“AI搜索”区段进行修改
 
 如果通过代理访问互联网，请通过 ``FESS_JAVA_OPTS`` 指定 |Fess| 的 ``http.proxy.*`` 配置（参见后述“通过 HTTP 代理使用”一节）。
@@ -442,7 +442,7 @@ overlay 文件 ``compose-gemini.yaml``\ 。最小步骤：
 systemd环境
 -----------
 
-在 ``/etc/sysconfig/fess`` （或 ``/etc/default/fess`` ）中追加。API 密钥行请不要带 ``export`` （SysV init 脚本及其他注意事项请参见 :ref:`config-env-override`）：
+在 ``/etc/sysconfig/fess`` （或 ``/etc/default/fess`` ）中追加。API密钥行请不要带 ``export`` （SysV init 脚本及其他注意事项请参见 :ref:`config-env-override`）：
 
 ::
 
@@ -532,8 +532,8 @@ Gemini客户端会共享 |Fess| 整体的HTTP代理配置。请在 ``fess_config
 
 Gemini模型支持非常长的上下文窗口：
 
-- **Gemini 3 Flash / 2.5 Flash**：最大100万令牌
-- **Gemini 3.1 Pro / 2.5 Pro**：最大100万令牌（3.1 Pro）/ 200万令牌（2.5 Pro）
+- **Gemini 3 Flash / 2.5 Flash**：最大100万token
+- **Gemini 3.1 Pro / 2.5 Pro**：最大100万token（3.1 Pro）/ 200万token（2.5 Pro）
 
 利用此特性，可以在上下文中包含更多搜索结果。
 
@@ -568,7 +568,7 @@ Google AI API按使用量计费（有免费额度）。
      - $5.00
 
 .. note::
-   最新价格和免费额度信息请查阅 `Google AI Pricing <https://ai.google.dev/pricing>`__
+   最新价格和免费额度信息请查阅 `Google AI Pricing <https://ai.google.dev/pricing>`__。
 
 并发请求控制
 ==================
@@ -589,7 +589,7 @@ Google AI API按使用量计费（有免费额度）。
 Google AI API有免费额度，但有以下限制：
 
 - 请求/分钟：15 RPM
-- 令牌/分钟：100万 TPM
+- token/分钟：100万 TPM
 - 请求/日：1,500 RPD
 
 使用免费额度时，建议将 ``rag.llm.gemini.max.concurrent.requests`` 设置得低一些。
@@ -676,4 +676,4 @@ Google AI API仅在部分地区可用。请查阅Google文档确认支持的地�
 - :doc:`llm-overview` - LLM集成概述
 - :doc:`rag-chat` - AI搜索模式功能详情
 - :doc:`rank-fusion` - 混合搜索：结合关键词与语义（向量）搜索
-- :doc:`../user/chat-search` - 使用 AI 搜索模式（面向普通用户）
+- :doc:`../user/chat-search` - 使用 AI搜索模式（面向普通用户）

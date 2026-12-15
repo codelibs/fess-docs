@@ -142,7 +142,7 @@ Azure AD应用程序注册
 1. 在Azure Portal注册应用程序
 ------------------------------
 
-在 https://portal.azure.com 打开Azure Active Directory:
+在 https://portal.azure.com 打开Azure Active Directory：
 
 1. 点击“应用注册”→“新注册”
 2. 输入应用程序名称

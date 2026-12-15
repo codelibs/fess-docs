@@ -136,13 +136,13 @@ AI搜索模式客户端的所有配置项。它们在 ``fess_config.properties``
      - 并发请求等待超时（毫秒）
      - ``30000``
    * - ``rag.llm.bedrock.answer.context.max.chars``
-     - 生成回答时搜索上下文的最大字符数
+     - 生成回答时获取的上下文的最大字符数
      - ``16000``
    * - ``rag.llm.bedrock.summary.context.max.chars``
      - 生成摘要时文档的最大字符数
      - ``16000``
    * - ``rag.llm.bedrock.faq.context.max.chars``
-     - 生成FAQ时搜索上下文的最大字符数
+     - 生成FAQ时获取的上下文的最大字符数
      - ``10000``
    * - ``rag.llm.bedrock.chat.evaluation.max.relevant.docs``
      - 评估时的最大相关文档数
@@ -182,7 +182,7 @@ API密钥
 
 设置 ``rag.llm.bedrock.api.key`` 后，它会以 ``Authorization: Bearer <key>`` 的形式发送。
 短期 Bedrock API 密钥会过期，且仅在其创建所在的区域有效；长期密钥则与 IAM 用户绑定。
-当该值设置在 ``fess_config.properties`` 中（对于 ``content_chunker.embedding.bedrock.api.key`` 则是设置在 ``system.properties`` 中）时，会在管理界面 > 系统信息中被掩码显示。
+当该值设置在 ``fess_config.properties`` 中（对于 ``content_chunker.embedding.bedrock.api.key`` 则是设置在 ``system.properties`` 中）时，会在管理界面“系统信息”中被掩码显示。
 如果将其作为 JVM 选项 ``-Dfess.config.rag.llm.bedrock.api.key`` 传递，该值会显示在进程列表（``ps`` 和 ``docker top``）中，并且启动时会写入警告。请改用环境变量 ``FESS_CONFIG_RAG_LLM_BEDROCK_API_KEY`` 传递（参见 :ref:`config-env-override`）。
 
 AWS凭据（SigV4）
@@ -206,7 +206,7 @@ JVM系统属性（第1项）只会传递给 |Fess| 的Web进程。
 
 .. warning::
    建议使用IAM角色（EC2实例配置文件、ECS任务角色、EKS Web身份），或运行 |Fess| 的用户的共享凭据文件。
-   环境变量和JVM系统属性会不加掩码地列在管理界面 > 系统信息下，因此请勿在其中放置长期有效的密钥。
+   环境变量和JVM系统属性会不加掩码地列在管理界面“系统信息”下，因此请勿在其中放置长期有效的密钥。
 
 IAM主体需要对其所用模型拥有 ``bedrock:InvokeModel`` （Converse 和 InvokeModel）以及 ``bedrock:InvokeModelWithResponseStream`` （ConverseStream）权限。
 当模型是推理配置文件时，需同时允许该推理配置文件及其路由到的基础模型。

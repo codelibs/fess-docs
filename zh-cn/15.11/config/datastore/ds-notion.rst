@@ -21,7 +21,7 @@ Notion连接器提供从Notion获取页面和数据库行并注册到
 
 以下内容不在支持范围内：
 
-- 仅在Notion中以链接形式存在的文件（外部文件）。只会下载Notion托管的 ``file`` 块和 ``pdf`` 块
+- 位于Notion外部的文件（外部链接的文件）。只会下载Notion托管的 ``file`` 块和 ``pdf`` 块
 - Notion回收站中的页面和数据库行
 - 以页面为单位的访问控制（参见下文的“权限”）
 
@@ -322,4 +322,4 @@ Notion API不提供页面的共享设置，因此此连接器无法同步以页�
 - :doc:`../../admin/dataconfig-guide` - 数据存储配置指南
 - :doc:`../../admin/failureurl-guide` - 失败URL
 - :doc:`../../admin/plugin-guide` - 插件管理指南
-- `Notion API Documentation <https://developers.notion.com/>`_
+- `Notion API文档 <https://developers.notion.com/>`_

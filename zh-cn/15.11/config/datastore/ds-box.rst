@@ -35,14 +35,14 @@ Box连接器提供从Box.com云存储获取文件并注册到 |Fess| 索引的�
 
 方法2：从管理界面安装
 
-1. 打开"系统"→"插件"
+1. 打开“系统”→“插件”
 2. 上传JAR文件
 3. 重启 |Fess|
 
 设置方法
 ========
 
-从管理界面的"爬虫"→"数据存储"→"新建"进行设置。
+从管理界面的“爬虫”→“数据存储”→“新建”进行设置。
 
 基本设置
 --------
@@ -297,35 +297,35 @@ JWT认证设置步骤
 
 访问 https://app.box.com/developers/console：
 
-1. 点击"Create New App"
-2. 选择"Custom App"
-3. 在认证方法中选择"Server Authentication (with JWT)"
+1. 点击“Create New App”
+2. 选择“Custom App”
+3. 在认证方法中选择“Server Authentication (with JWT)”
 4. 输入应用名称并创建
 
 2. 应用程序设置
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-在"Configuration"标签页设置：
+在“Configuration”标签页设置：
 
 **Application Scopes**：
 
-- 勾选"Read all files and folders stored in Box"
+- 勾选“Read all files and folders stored in Box”
 
 **Advanced Features**：
 
-- 点击"Generate a Public/Private Keypair"
+- 点击“Generate a Public/Private Keypair”
 - 下载生成的JSON文件（重要！）
 
 **App Access Level**：
 
-- 选择"App + Enterprise Access"
+- 选择“App + Enterprise Access”
 
 3. 在企业中批准
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 在Box管理控制台：
 
-1. 打开"Apps"→"Custom Apps"
+1. 打开“Apps”→“Custom Apps”
 2. 批准创建的应用
 
 4. 获取认证信息
@@ -492,8 +492,8 @@ JWT认证设置步骤
 
 **检查项**：
 
-1. 确认Application Scopes中"Read all files and folders"是否启用
-2. 确认App Access Level是否为"App + Enterprise Access"
+1. 确认Application Scopes中“Read all files and folders”是否启用
+2. 确认App Access Level是否为“App + Enterprise Access”
 3. 确认Box存储中是否确实存在文件
 4. 确认服务账户是否有适当权限
 

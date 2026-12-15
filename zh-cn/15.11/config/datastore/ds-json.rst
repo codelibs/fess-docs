@@ -247,7 +247,7 @@ JSON对象的顶层字段在脚本中可作为 **无前缀的变量**
 - ``<数组>[<索引>]`` - 数组元素
 - ``<数组>.<方法>`` - 所传入的 ``java.util.List`` 的方法（如 ``size()`` ）。
   ``join()`` 、 ``map()`` 等 JavaScript 数组方法在其上\ **不可用**
-  （参见"数组合并"）
+  （参见“数组合并”）
 
 .. note::
 
@@ -284,7 +284,7 @@ JSON对象的顶层字段在脚本中可作为 **无前缀的变量**
 
 .. note::
 
-   数据存储的爬取即使一个对象都未能获取到，作为作业也会正常结束。若获取的数量与预期不符，请确认索引中的文档数、失败URL，以及 ``fess-crawler.log`` 。
+   数据存储的爬取即使一个目标都未能获取到，作为作业也会正常结束。若获取的数量与预期不符，请确认索引中的文档数、失败URL，以及 ``fess-crawler.log`` 。
 
 使用示例
 ========
@@ -372,7 +372,7 @@ JSON对象的顶层字段在脚本中可作为 **无前缀的变量**
 .. note::
 
    JSON 数组以 ``java.util.List`` 、嵌套的 JSON 对象以 ``java.util.Map`` 的形式传递给脚本，而不是 JavaScript 的数组或对象。因此其上不存在 JavaScript 的数组方法，
-   ``tags.join(", ")`` 会以 ``TypeError: tags.join is not a function`` 失败，该字段将被丢弃。
+   ``tags.join(", ")`` 会以 ``TypeError: tags.join is not a function`` 失败，该字段不会被注册。
    连接字符串列表时请使用 ``java.lang.String.join()`` ；需要 ``map()`` 等数组方法时，请先用 ``Java.from()`` 转换为 JavaScript 数组。
    索引访问（ ``categories[0]`` ）和嵌套对象的属性访问（ ``.name`` ）由 Java 互操作提供，可按原样使用。
 
@@ -455,7 +455,7 @@ JSON解析错误
 **确认事项**：
 
 1. 若指定了 ``root_path`` ，请确认该JSON Pointer是否与文档结构相符（不相符时不会报错，而是文档数为0）
-2. 确认是否因 ``include_pattern`` 、 ``exclude_pattern`` 、 ``file_suffixes`` 而将对象全部排除在外。此时日志中会输出 ``No sources to process``
+2. 确认是否因 ``include_pattern`` 、 ``exclude_pattern`` 、 ``file_suffixes`` 而将目标全部排除在外。此时日志中会输出 ``No sources to process``
 3. 确认脚本设置是否正确（字段引用是否未带 ``data.`` 前缀）
 4. 确认字段名是否正确（含大小写）
 5. 确认 ``url`` 是否已构建成功。若 ``url`` 为空，则每条记录都会失败

@@ -476,7 +476,7 @@ Google Cloud Platform设置
 
 在服务账号设置中：
 
-1. 勾选“启用G Suite域全域委派”
+1. 勾选“启用域全域委派”
 2. 点击“保存”
 3. 复制“OAuth 2客户端ID”
 
@@ -890,7 +890,7 @@ Drive权限到Fess角色的转换
 - 在大型域中使用 ``crawl_target=both`` 时，大约会产生
   ``2 + 共享云端硬盘数量 + 用户数量`` 次列表获取。将共享云端硬盘和用户拆分到不同的数据存储配置中是切实可行的缓解方式。
 - ``proxy_username`` 和 ``proxy_password`` 以 ``Proxy-Authorization`` 请求头发送，因此只能认证明文HTTP请求。Google API的通信全部为HTTPS，而经由需要认证的代理建立HTTPS连接是通过
-  ``CONNECT`` 完成的，该过程由JDK的 ``java.net.Authenticator`` 处理，而不是请求头。这类环境需要改用JVM选项 ``-Djdk.http.auth.tunneling.disabledSchemes=`` 并配置 ``Authenticator``\ 。
+  ``CONNECT`` 完成的，该过程由JDK的 ``java.net.Authenticator`` 处理，而不是请求头。这类环境需要设置JVM选项 ``-Djdk.http.auth.tunneling.disabledSchemes=`` 并配置 ``Authenticator``\ 。
 
 参考信息
 ========

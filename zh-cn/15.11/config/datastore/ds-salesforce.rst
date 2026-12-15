@@ -18,13 +18,15 @@ Salesforce连接器提供从Salesforce对象（标准对象、自定义对象）
 
 .. note::
 
-   标准对象始终进行全量爬取（无法单独选择要爬取的标准对象）。
+   标准对象始终全部爬取（无法单独选择要爬取的标准对象）。
    若要排除不需要的对象，请使用 ``include_pattern`` / ``exclude_pattern`` 进行URL过滤。
 
 标准对象列表
 --------------------
 
-以下为爬取对象的标准对象。“对象名称”是字段映射中使用的标识符（例如 ``<对象名称>.title``）；``object.type`` 是可在脚本中引用的对象类型值。
+爬取对象的标准对象如下。
+“对象名称”是字段映射（例如 ``<对象名称>.title``）中使用的标识符，
+``object.type`` 是可在脚本中引用的对象类型值。
 
 .. list-table::
    :header-rows: 1
@@ -118,10 +120,10 @@ Salesforce连接器提供从Salesforce对象（标准对象、自定义对象）
 
 或者，详情请参阅 :doc:`../../admin/plugin-guide`。
 
-配置方法
+设置方法
 ========
 
-从管理界面的“爬虫”→“数据存储”→“新建”进行配置。
+从管理界面的“爬虫”→“数据存储”→“新建”进行设置。
 
 基本设置
 --------
@@ -192,6 +194,9 @@ OAuth Password认证：
    * - ``username``
      - 是
      - Salesforce用户名
+   * - ``password``
+     - oauth_password时
+     - Salesforce密码
    * - ``client_id``
      - 是
      - Connected App的Consumer Key
@@ -201,9 +206,6 @@ OAuth Password认证：
    * - ``client_secret``
      - oauth_password时
      - Connected App的Consumer Secret
-   * - ``password``
-     - oauth_password时
-     - Salesforce密码
    * - ``security_token``
      - oauth_password时
      - 用户的安全令牌
@@ -216,18 +218,6 @@ OAuth Password认证：
    * - ``custom``
      - 否
      - 自定义对象名（逗号分隔）
-   * - ``<对象>.title``
-     - 否
-     - 用于标题的字段名
-   * - ``<对象>.contents``
-     - 否
-     - 用于内容的字段名（逗号分隔）
-   * - ``<对象>.descriptions``
-     - 否
-     - 用于描述的字段名（逗号分隔）
-   * - ``<对象>.thumbnail``
-     - 否
-     - 用于缩略图的字段名
    * - ``include_pattern``
      - 否
      - URL过滤器包含模式（正则表达式）
@@ -236,7 +226,7 @@ OAuth Password认证：
      - URL过滤器排除模式（正则表达式）
    * - ``refresh_token_interval``
      - 否
-     - 令牌刷新间隔（秒，默认值：3540）
+     - 令牌刷新间隔（秒，默认：3540）
    * - ``proxy_host``
      - 否
      - HTTP代理主机名
@@ -249,6 +239,18 @@ OAuth Password认证：
    * - ``read_timeout``
      - 否
      - 向Salesforce发送的每个请求的读取超时时间（毫秒，默认：0，表示不超时）。请求超时会跳过该对象或中止爬取。本次运行中未重新爬取的文档，如果没有过期时间，将作为旧文档删除
+   * - ``<对象>.title``
+     - 否
+     - 用于标题的字段名
+   * - ``<对象>.contents``
+     - 否
+     - 用于内容的字段名（逗号分隔）
+   * - ``<对象>.descriptions``
+     - 否
+     - 用于描述的字段名（逗号分隔）
+   * - ``<对象>.thumbnail``
+     - 否
+     - 用于缩略图的字段名
 
 脚本设置
 --------------
@@ -401,11 +403,13 @@ Salesforce Connected App设置
 - ``<对象名>.title`` - 用于标题的字段（单个字段）
 - ``<对象名>.contents`` - 用于内容的字段（可用逗号分隔指定多个）
 - ``<对象名>.descriptions`` - 用于描述的字段（可用逗号分隔指定多个）
-- ``<对象名>.thumbnail`` - 用于缩略图的字段（单个字段）
+- ``<对象名>.thumbnail`` - 用于缩略图的字段
 
 .. note::
 
-   标准对象的字段映射中，对象名称使用大写下划线命名（UPPER_SNAKE_CASE）（即 `标准对象列表`_ 中“对象名称”列的值）（例如：``ACCOUNT.title=Name``、``DAND_B_COMPANY.title=Name``）。
+   标准对象的字段映射中，对象名称使用大写蛇形命名
+   （`标准对象列表`_ 中“对象名称”列的值）
+   （例如：``ACCOUNT.title=Name``、``DAND_B_COMPANY.title=Name``）。
    自定义对象则直接使用API名称（例如：``Product__c.title=Name``）。
 
 使用示例
@@ -592,7 +596,7 @@ API速率限制
 
 **解决方法**：
 
-确认私钥的换行是否正确为 ``\n``:
+确认私钥的换行是否正确为 ``\n``：
 
 ::
 
@@ -609,7 +613,7 @@ API速率限制
 
 - :doc:`ds-overview` - 数据存储连接器概述
 - :doc:`ds-database` - 数据库连接器
-- :doc:`../../admin/dataconfig-guide` - 数据存储配置指南
+- :doc:`../../admin/dataconfig-guide` - 数据存储设置指南
 - `Salesforce REST API <https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/>`_
 - `Salesforce OAuth 2.0 JWT Bearer Flow <https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_jwt_flow.htm>`_
 - `Salesforce Connected Apps <https://help.salesforce.com/s/articleView?id=sf.connected_app_overview.htm>`_

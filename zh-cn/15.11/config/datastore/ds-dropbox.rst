@@ -25,9 +25,9 @@ Dropbox连接器提供从Dropbox云存储获取文件并注册到 |Fess| 索引�
 插件安装
 --------
 
-从管理界面的"系统"→"插件"安装：
+从管理界面的“系统”→“插件”安装：
 
-1. 从Maven Central下载 ``fess-ds-dropbox-X.X.X.jar``
+1. 从 `CodeLibs仓库 <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-dropbox/>`__ 下载 ``fess-ds-dropbox-X.X.X.jar``\ （15.8.0及以后的版本不在Maven Central上）
 2. 从插件管理界面上传并安装
 3. 重启 |Fess|
 
@@ -36,7 +36,7 @@ Dropbox连接器提供从Dropbox云存储获取文件并注册到 |Fess| 索引�
 设置方法
 ========
 
-从管理界面的"爬虫"→"数据存储"→"新建"进行设置。
+从管理界面的“爬虫”→“数据存储”→“新建”进行设置。
 
 基本设置
 --------
@@ -243,15 +243,15 @@ Dropbox认证设置
 
 访问 https://www.dropbox.com/developers/apps：
 
-1. 点击"Create app"
-2. 在API类型中选择"Scoped access"
-3. 选择访问类型（跨团队账户爬取时推荐选择"Full Dropbox"）
+1. 点击“Create app”
+2. 在API类型中选择“Scoped access”
+3. 选择访问类型（跨团队账户爬取时推荐选择“Full Dropbox”）
 4. 输入应用名称并创建
 
 2. 权限设置
 ~~~~~~~~~~~
 
-在"Permissions"标签页选择所需权限：
+在“Permissions”标签页选择所需权限：
 
 **爬取文件和Paper所需的权限**：
 
@@ -271,10 +271,10 @@ Dropbox认证设置
 3. 生成访问令牌
 ~~~~~~~~~~~~~~~
 
-在"Settings"标签页：
+在“Settings”标签页：
 
-1. 滚动到"Generated access token"部分
-2. 点击"Generate"按钮
+1. 滚动到“Generated access token”部分
+2. 点击“Generate”按钮
 3. 复制生成的令牌（此令牌只显示一次）
 
 .. warning::
@@ -438,10 +438,10 @@ Dropbox认证设置
 
 **检查项**：
 
-1. 确认应用的"Access type"是否适当：
+1. 确认应用的“Access type”是否适当：
 
-   - "Full Dropbox"：可访问整个Dropbox
-   - "App folder"：只能访问特定文件夹
+   - “Full Dropbox”：可访问整个Dropbox
+   - “App folder”：只能访问特定文件夹
 
 2. 确认是否授予了所需权限：
 

@@ -36,7 +36,7 @@ Slack连接器提供从Slack工作区获取频道消息并注册到
 
 从管理界面的“系统”→“插件”进行安装：
 
-1. 从Maven Central下载 ``fess-ds-slack-X.X.X.jar``
+1. 从 `CodeLibs仓库 <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-slack/>`__ 下载 ``fess-ds-slack-X.X.X.jar``\ （15.8.0及以后的版本不在Maven Central上）
 2. 从插件管理界面上传并安装
 3. 重启 |Fess|
 
@@ -109,10 +109,10 @@ Slack连接器提供从Slack工作区获取频道消息并注册到
      - 允许的MIME类型（正则表达式，默认：``.*``）
    * - ``include_pattern``
      - 否
-     - 包含URL的正则表达式模式
+     - 要包含的URL的正则表达式模式
    * - ``exclude_pattern``
      - 否
-     - 排除URL的正则表达式模式
+     - 要排除的URL的正则表达式模式
    * - ``proxy_host``
      - 否
      - HTTP代理主机

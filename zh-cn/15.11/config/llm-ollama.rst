@@ -179,7 +179,7 @@ Ollama客户端可用的所有配置项。 ``rag.llm.name`` 以外的所有配�
      - 响应（读取）超时时间（毫秒）。达到该超时的请求不会重试（详见“重试”）
      - ``60000``
    * - ``rag.llm.ollama.availability.check.interval``
-     - 可用性检查间隔（秒）。 ``0`` 或以下的值会被忽略并使用默认值（无法通过此属性禁用可用性检查）
+     - 可用性检查间隔（秒）。 ``0`` 及以下的值会被忽略并使用默认值（无法通过此属性禁用可用性检查）
      - ``60``
    * - ``rag.llm.ollama.max.concurrent.requests``
      - 最大并发请求数
@@ -693,4 +693,4 @@ Ollama支持GPU加速。使用NVIDIA GPU可显著提高推理速度。
 - :doc:`llm-overview` - LLM集成概述
 - :doc:`rag-chat` - AI搜索模式功能详情
 - :doc:`rank-fusion` - 混合搜索：结合关键词与语义（向量）搜索
-- :doc:`../user/chat-search` - 使用 AI 搜索模式（面向普通用户）
+- :doc:`../user/chat-search` - 使用AI搜索模式（面向普通用户）
