@@ -386,7 +386,7 @@ Agrupación de Documentos Similares (collapse)
 ==============================================
 
 Configuración de la función collapse que agrupa (contrae) los documentos de un grupo en un solo resultado.
-Lo que se contrae se elige en «Contraer resultados duplicados» de [Sistema > General] en la consola de administración (consulte :doc:`../admin/general-guide`):
+Lo que se contrae se elige en «Contraer resultados duplicados» de [Sistema > General] en la pantalla de administración (consulte :doc:`../admin/general-guide`):
 ``minhash`` contrae documentos similares (casi duplicados) mediante el campo ``content_minhash_bits`` y ``host`` contrae los documentos de un mismo host.
 ``query.collapse.inner.hits.name`` es el prefijo de las claves de respuesta de un resultado contraído (valor predeterminado ``collapsed_docs``): un resultado que representa más de un documento incluye ``collapsed_docs_count`` y ``collapsed_docs_group``,
 ``query.collapse.inner.hits.size`` es el número de documentos a obtener por grupo (``0`` significa no obtener ninguno),

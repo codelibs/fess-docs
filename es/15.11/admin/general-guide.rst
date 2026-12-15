@@ -585,7 +585,7 @@ Mostrar notificación
 
 .. note::
 
-   El aviso de la página de inicio de sesión se muestra en el cuadro de diálogo de inicio de sesión del tema y se filtra de la misma manera. La página de inicio de sesión estándar de la consola de administración (``/login/``) no lo muestra.
+   El aviso de la página de inicio de sesión se muestra en el cuadro de diálogo de inicio de sesión del tema y se filtra de la misma manera. La página de inicio de sesión estándar de la pantalla de administración (``/login/``) no lo muestra.
 
 Página de inicio de sesión
 :::::::::::::::::::::::::::

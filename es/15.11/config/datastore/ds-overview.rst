@@ -116,12 +116,12 @@ Instalación de Conectores
 Instalación de Plugins
 ----------------------
 
-Los plugins de conectores de almacén de datos pueden instalarse desde la consola de administración.
+Los plugins de conectores de almacén de datos pueden instalarse desde la pantalla de administración.
 
 Desde la Consola de Administración
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. Inicie sesión en la consola de administración
+1. Inicie sesión en la pantalla de administración
 2. Vaya a "Sistema" -> "Plugin"
 3. Haga clic en el botón "Instalar"
 4. Seleccione el plugin en la pestaña "Remoto" (o suba un archivo JAR desde la pestaña "Local")
@@ -131,7 +131,7 @@ Desde la Consola de Administración
 Conceptos Básicos de Configuración del Almacén de Datos
 =======================================================
 
-La configuración de los conectores de almacén de datos se realiza en la consola de administración bajo "Rastreador" -> "Almacén de datos".
+La configuración de los conectores de almacén de datos se realiza en la pantalla de administración bajo "Rastreador" -> "Almacén de datos".
 
 Elementos de Configuración Comunes
 ----------------------------------

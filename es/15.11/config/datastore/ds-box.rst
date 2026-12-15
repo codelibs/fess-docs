@@ -37,7 +37,7 @@ Método 1: Colocar el archivo JAR directamente
     # o
     cp fess-ds-box-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
 
-Método 2: Instalar desde la consola de administración
+Método 2: Instalar desde la pantalla de administración
 
 1. Abra "Sistema" -> "Plugin"
 2. Cargue el archivo JAR
@@ -46,7 +46,7 @@ Método 2: Instalar desde la consola de administración
 Método de configuración
 =======================
 
-Configure desde la consola de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración básica
 --------------------

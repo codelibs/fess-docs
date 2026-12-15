@@ -74,7 +74,7 @@ El trabajo de Exportación de Índice está registrado como trabajo programado p
 
 Para habilitar el trabajo:
 
-1. Inicie sesión en la consola de administración de |Fess|
+1. Inicie sesión en la pantalla de administración de |Fess|
 2. Navegue a **Sistema** > **Programador**
 3. Busque **Index Exporter** en la lista de trabajos
 4. Haga clic para editar la configuración del trabajo

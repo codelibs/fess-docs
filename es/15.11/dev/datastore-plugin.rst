@@ -9,7 +9,7 @@ Al desarrollar un plugin de almacén de datos, puede agregar a |Fess| la
 funcionalidad de obtener contenido desde nuevas fuentes de datos. El almacén
 de datos obtiene registros de sistemas externos, como bases de datos, API o
 archivos, los convierte en campos de índice de acuerdo con el script de
-mapeo configurado en la consola de administración, y los registra en el
+mapeo configurado en la pantalla de administración, y los registra en el
 índice de |Fess|.
 
 Todos los conectores públicos (``fess-ds-*``), como CSV, JSON, bases de
@@ -89,7 +89,7 @@ componente se invoca automáticamente el método ``register()`` que posee
 ``DataStoreFactory``. El nombre registrado en este momento es el valor
 devuelto por ``getName()`` (``ExampleDataStore`` en el ejemplo anterior), y
 es el que se selecciona como «nombre del manejador» en la configuración del
-almacén de datos de la consola de administración.
+almacén de datos de la pantalla de administración.
 
 AbstractDataStore
 =================
@@ -162,7 +162,7 @@ Parámetros que se pasan al método ``storeData()``:
        ``containsKey(key)``
    * - ``scriptMap``
      - ``Map<String, String>``
-     - Configuración del campo «Script» de la consola de administración.
+     - Configuración del campo «Script» de la pantalla de administración.
        La clave es el nombre del campo de índice, y el valor es la
        plantilla de script que se evalúa
    * - ``defaultDataMap``
@@ -522,7 +522,7 @@ devuelve ``getName()`` (``ExampleDataStore`` en este ejemplo).
 Ejemplo de Configuración
 ========================
 
-Ejemplo de configuración en la consola de administración:
+Ejemplo de configuración en la pantalla de administración:
 
 Parámetros
 ----------

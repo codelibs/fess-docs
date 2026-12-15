@@ -35,7 +35,7 @@ Requisitos Previos
 Instalación del Plugin
 ----------------------
 
-Método 1: Instalar desde la consola de administración
+Método 1: Instalar desde la pantalla de administración
 
 1. Abrir "Sistema" -> "Plugin"
 2. Subir el archivo JAR
@@ -48,7 +48,7 @@ Método 2: Colocar el archivo JAR directamente
     # Descargar desde el repositorio de CodeLibs
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-db/X.X.X/fess-ds-db-X.X.X.jar
 
-    # Colocar el archivo (el mismo directorio en el que instala el plugin la consola de administración)
+    # Colocar el archivo (el mismo directorio en el que instala el plugin la pantalla de administración)
     cp fess-ds-db-X.X.X.jar $FESS_HOME/app/WEB-INF/plugin/
     # o bien
     cp fess-ds-db-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
@@ -79,7 +79,7 @@ Después de colocar el controlador JDBC, reinicie |Fess| para cargarlo.
 Método de Configuración
 =======================
 
-Configure desde la consola de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración Básica
 --------------------
@@ -352,9 +352,9 @@ Métodos recomendados:
 
    El valor de un parámetro cuyo nombre coincide con ``app.encrypt.property.pattern``
    (predeterminado ``.*password|.*key|.*token|.*secret``) se cifra al guardarlo desde la
-   consola de administración y se almacena con el prefijo ``{cipher}``. ``password`` coincide
+   pantalla de administración y se almacena con el prefijo ``{cipher}``. ``password`` coincide
    con ese patrón, por lo que no se almacena en texto plano cuando se establece desde la
-   consola de administración.
+   pantalla de administración.
 
 2. Usar variables de entorno
 

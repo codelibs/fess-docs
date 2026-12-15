@@ -339,6 +339,20 @@ La pantalla de administración no tiene ningún campo para los siguientes ajuste
    ``saml.security.allow_rsa_1_5=true``), se escribe en el registro una advertencia
    ``Insecure SAML settings: ...`` al cargar la configuración SAML.
 
+.. list-table::
+   :header-rows: 1
+   :widths: 35 45 20
+
+   * - Propiedad
+     - Descripción
+     - Por defecto
+   * - ``saml.session.end_with_idp``
+     - Finalizar el inicio de sesión de |Fess| cuando termina la sesión del IdP, en el ``SessionNotOnOrAfter`` de la aserción más ``saml.security.clock_drift``. ``false`` lo desactiva
+     - ``true``
+
+.. note::
+   El ajuste no tiene efecto cuando el IdP no envía ``SessionNotOnOrAfter``. Cuando el IdP limita su sesión a un tiempo corto (el valor predeterminado en Keycloak es de 10 horas), es posible que la sesión de los usuarios se cierre antes de lo que ocurría hasta ahora. Cerrar la sesión en el IdP no finaliza el inicio de sesión de |Fess| antes de ese momento. Cuando el inicio de sesión termina de esta forma, se escribe en el registro de auditoría una entrada ``SESSION_END`` con el motivo ``idp_session_ended`` (consulte :doc:`../install/security`).
+
 Configuración de firma
 ----------------------
 
@@ -382,20 +396,6 @@ Configuración de firma
    El servicio de cierre de sesión único (``/sso/logout``) acepta el enlace de redirección (GET) y el enlace POST.
    Registre también en el IdP la URL ``/sso/logout`` para el enlace POST; una LogoutResponse
    que el IdP envía por POST al servicio Assertion Consumer no se reconoce.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 35 45 20
-
-   * - Propiedad
-     - Descripción
-     - Por defecto
-   * - ``saml.session.end_with_idp``
-     - Finalizar el inicio de sesión de |Fess| cuando termina la sesión del IdP, en el ``SessionNotOnOrAfter`` de la aserción más ``saml.security.clock_drift``. ``false`` lo desactiva
-     - ``true``
-
-.. note::
-   El ajuste no tiene efecto cuando el IdP no envía ``SessionNotOnOrAfter``. Cuando el IdP limita su sesión a un tiempo corto (el valor predeterminado en Keycloak es de 10 horas), es posible que la sesión de los usuarios se cierre antes de lo que ocurría hasta ahora. Cerrar la sesión en el IdP no finaliza el inicio de sesión de |Fess| antes de ese momento. Cuando el inicio de sesión termina de esta forma, se escribe en el registro de auditoría una entrada ``SESSION_END`` con el motivo ``idp_session_ended`` (consulte :doc:`../install/security`).
 
 Configuración de cifrado
 ------------------------

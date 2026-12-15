@@ -84,6 +84,8 @@ Cuando llega una solicitud, LoadControlFilter la procesa en el siguiente orden:
 - Rutas que comienzan con ``/error`` (páginas de error)
 - Rutas que comienzan con ``/login`` (páginas de inicio de sesión)
 - ``/api/v1/health`` y ``/api/v2/health`` (comprobación de estado, para que la sonda de actividad de un contenedor no falle con carga alta y reinicie Fess)
+- ``/robots.txt`` (robots.txt)
+- Rutas que comienzan con ``/themes/`` (recursos del tema)
 - Recursos estáticos (``.css``, ``.js``, ``.png``, ``.jpg``, ``.gif``, ``.ico``, ``.svg``, ``.woff``, ``.woff2``, ``.ttf``, ``.eot``)
 
 **Para solicitudes web:**

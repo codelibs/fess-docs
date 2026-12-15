@@ -26,7 +26,7 @@ Requisitos Previos
 Instalación del Plugin
 ----------------------
 
-Instale desde la consola de administración en "Sistema" -> "Plugin":
+Instale desde la pantalla de administración en "Sistema" -> "Plugin":
 
 1. Descargue ``fess-ds-dropbox-X.X.X.jar`` del `repositorio de CodeLibs <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-dropbox/>`__ (a partir de la versión 15.8.0 ya no está en Maven Central)
 2. Cargue e instale desde la pantalla de administración de plugins
@@ -37,7 +37,7 @@ O consulte :doc:`../../admin/plugin-guide` para más detalles.
 Método de Configuración
 =======================
 
-Configure desde la consola de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración Básica
 --------------------

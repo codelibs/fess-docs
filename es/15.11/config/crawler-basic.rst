@@ -412,7 +412,7 @@ Tenga en cuenta lo siguiente:
 
 - Los filtros de URL (URL incluidas/excluidas), la asignación de rutas, las expresiones regulares de las etiquetas y el campo ``url`` reciben la URL convertida a minúsculas. Escriba los patrones en minúsculas.
 - Los caracteres no ASCII codificados con porcentaje no se convierten. Las URL ``s3:`` y ``gcs:`` no se modifican, porque las claves de objeto distinguen mayúsculas y minúsculas.
-- Los documentos ya indexados con URL en mayúsculas y minúsculas mezcladas no se convierten. Elimínelos en la página de búsqueda (Información del sistema > Búsqueda) de la consola de administración y vuelva a rastrear.
+- Los documentos ya indexados con URL en mayúsculas y minúsculas mezcladas no se convierten. Elimínelos en la página de búsqueda (Información del sistema > Búsqueda) de la pantalla de administración y vuelva a rastrear.
 - El rastreo de almacenes de datos no está cubierto. Para convertir la ``url`` de un rastreo de almacén de datos, use el script de la configuración del almacén de datos.
 
 Configuración de Tamaño de Archivo
@@ -556,7 +556,7 @@ El valor de ``opensearch.xcontent.string.length.max`` es un entero de hasta 2.14
 .. warning::
    OpenSearch mantiene en memoria una cadena tan grande como el límite cada vez que analiza un documento así, y el rastreador hace lo mismo, así que aumente también el heap de OpenSearch y del rastreador.
    El mismo límite se aplica al indexar el documento, por lo que el texto extraído que se indexa también debe caber en él.
-   El límite superior del tamaño del archivo que se rastrea es un ajuste distinto (consulte `Límite Superior del Tamaño de Archivo a Indexar`_).
+   El límite superior del tamaño del archivo que se rastrea es un ajuste distinto (consulte `Límite Superior del Tamaño de Archivo a Obtener`_).
 
 Limitación de Longitud de Palabras
 ===================================

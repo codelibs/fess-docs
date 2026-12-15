@@ -60,7 +60,7 @@ Se guardan los registros del chat LLM/RAG.
 fess-urls.log
 :::::::::::::
 
-Se guarda el tiempo que tardó un rastreo.
+Se guardan las estadísticas de rastreo de cada URL, como el tiempo que tardó cada paso del procesamiento.
 
 searchlog.log
 :::::::::::::
