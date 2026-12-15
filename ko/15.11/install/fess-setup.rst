@@ -107,7 +107,7 @@ init
 
 초기 비밀번호는 |Fess| 가 처음 시작할 때 사용자 인덱스를 만들면서 읽습니다. 이후에는 ``admin`` 계정이 인덱스에 저장되어 있으므로, 나중에 ``init`` 을 실행해도 ``admin`` 사용자의 비밀번호는 바뀌지 않습니다.
 
-암호화 키는 |Fess| 가 크롤 설정과 데이터스토어 설정에 저장하는 비밀번호를 암호화하는 데 사용되며, 어떤 키로 저장한 값은 다른 키로는 읽을 수 없습니다. 따라서 ``init`` 은 암호화 키가 기본 제공 값 그대로이거나 비어 있는 동안에만 키를 바꿉니다. 이 때문에 두 번째 실행은 어느 값도 바꾸지 않고 실패합니다. ``--force`` 를 지정하면 바꿉니다.
+암호화 키는 |Fess| 가 크롤 설정과 데이터 스토어 설정에 저장하는 비밀번호를 암호화하는 데 사용되며, 어떤 키로 저장한 값은 다른 키로는 읽을 수 없습니다. 따라서 ``init`` 은 암호화 키가 기본 제공 값 그대로이거나 비어 있는 동안에만 키를 바꿉니다. 이 때문에 두 번째 실행은 어느 값도 바꾸지 않고 실패합니다. ``--force`` 를 지정하면 바꿉니다.
 
 .. list-table::
    :header-rows: 1
@@ -133,7 +133,7 @@ init
 
 ``install plugin`` , ``list plugins`` , ``list installed`` , ``upgrade plugins`` , ``remove plugin`` , ``check`` 에는 ``--dest <dir>`` 을 지정할 수 있습니다. ``app/WEB-INF/plugin`` 대신 사용할 플러그인 디렉터리를 지정하며, 플러그인 jar 가 놓이는 디렉터리 자체를 가리킵니다(그 상위 디렉터리가 아닙니다). 상대 경로는 |Fess| 디렉터리가 아니라 명령을 실행한 현재 디렉터리를 기준으로 합니다. ``install opensearch`` 와 ``install nodejs`` 의 ``--dest`` 는 아카이브를 압축 해제할 디렉터리를 가리킵니다.
 
-``install plugin`` , ``list plugins`` , ``upgrade plugins`` 에는 ``--repository <url>`` 을 지정할 수 있습니다. 지정하면 버전 목록, jar, 체크섬을 모두 그 하나의 Maven 저장소(사내 미러 등)에서 가져오며, 기본 릴리스 저장소, 스냅숏 저장소, GitHub 은 사용하지 않습니다.
+``install plugin`` , ``list plugins`` , ``upgrade plugins`` 에는 ``--repository <url>`` 을 지정할 수 있습니다. 지정하면 버전 목록, jar, 체크섬을 모두 그 하나의 Maven 저장소(사내 미러 등)에서 가져오며, 기본 릴리스 저장소, 스냅샷 저장소, GitHub 은 사용하지 않습니다.
 
 ``--repository`` 에는 ``file:///`` 로 시작하는 URL 도 지정할 수 있습니다. 인터넷에 연결할 수 없는 서버에서는 Maven 저장소의 사본을 서버에 두고 그 디렉터리를 지정합니다. 지정하는 것은 각 플러그인의 디렉터리( ``<name>/maven-metadata.xml`` 등)를 포함하는 디렉터리로, 기본 저장소의 ``https://maven.codelibs.org/release/org/codelibs/fess/`` 에 해당하는 위치입니다. 버전 확인과 체크섬 검증은 HTTP 저장소와 같은 방식으로 이루어집니다.
 
@@ -152,7 +152,7 @@ install plugin
 
 ``fess-script-groovy`` 나 ``fess-ds-git`` 등 |Fess| 플러그인을 하나 이상 설치합니다. 버전을 붙이지 않은 이름에는 이 |Fess| 용으로 빌드된 최신 버전이 설치됩니다. ``<name>:<version>`` 으로 해당 플러그인의 버전을 고정할 수 있으며, ``--version`` 은 자체 버전이 없는 모든 이름에 사용됩니다. 새 버전의 설치가 완료된 후에 같은 플러그인의 이전 버전이 삭제됩니다.
 
-jar 는 플러그인의 GitHub 릴리스에서 가져오며, 릴리스에 해당 파일이 없으면 Maven 저장소에서 가져옵니다. 어느 경우든 Maven 저장소가 공개하는 SHA-1 체크섬으로 검증합니다. |Fess| 의 개발 빌드에서는 같은 계열의 스냅숏 빌드도 설치 대상이 되며, 스냅숏이 우선됩니다.
+jar 는 플러그인의 GitHub 릴리스에서 가져오며, 릴리스에 해당 파일이 없으면 Maven 저장소에서 가져옵니다. 어느 경우든 Maven 저장소가 공개하는 SHA-1 체크섬으로 검증합니다. |Fess| 의 개발 빌드에서는 같은 계열의 스냅샷 빌드도 설치 대상이 되며, 스냅샷이 우선됩니다.
 
 사용 예는 :doc:`../admin/plugin-guide` 을 참조하십시오.
 
@@ -165,7 +165,7 @@ list plugins
 
     $ bin/fess-setup list plugins [--repository <url>] [--dest <dir>]
 
-이 |Fess| 용으로 공개된 플러그인 목록을 표시하고, 설치된 플러그인에는 ``(installed: <version>)`` 을 붙입니다. 설치되어 있지만 저장소에 공개되지 않은 플러그인(로컬에서 빌드한 jar 등)은 따로 표시합니다. |Fess| 의 개발 빌드에서는 스냅숏 저장소도 참조합니다.
+이 |Fess| 용으로 공개된 플러그인 목록을 표시하고, 설치된 플러그인에는 ``(installed: <version>)`` 을 붙입니다. 설치되어 있지만 저장소에 공개되지 않은 플러그인(로컬에서 빌드한 jar 등)은 따로 표시합니다. |Fess| 의 개발 빌드에서는 스냅샷 저장소도 참조합니다.
 
 저장소에 공개되어 있어도 이 |Fess| 계열용 빌드가 없는 플러그인에는 ``(no build for <line>)`` (예: ``(no build for 15.11)`` )이 붙습니다. ``install plugin`` 은 이러한 플러그인을 설치하지 않습니다. 플러그인의 공개 버전을 읽을 수 없는 경우에는 아무것도 붙지 않습니다.
 
@@ -203,9 +203,9 @@ remove plugin
 
 ``install plugin`` , ``list plugins`` , ``upgrade plugins`` 는 플러그인을 인터넷상의 저장소에서 가져옵니다. 관리 화면의 「시스템 > 플러그인」 설치 화면도 설치할 수 있는 플러그인 목록을 저장소( ``plugin.repositories`` )에서 가져오므로, 외부에 연결할 수 없는 환경에서는 목록을 표시할 수 없습니다.
 
-이러한 환경에서는 플러그인 jar 를 반입하여 설치합니다.
+이러한 환경에서는 플러그인 jar 를 직접 가져와 설치합니다.
 
-1. 인터넷에 연결할 수 있는 환경에서 |Fess| ZIP 패키지와 필요한 플러그인 jar 를 다운로드합니다. jar 는 ``https://maven.codelibs.org/release/org/codelibs/fess/<name>/<version>/<name>-<version>.jar`` 에서 가져올 수 있습니다. 이 |Fess| 에 대응하는 버전( |Fess| 15.11 라면 15.11.x)을 선택하십시오.
+1. 인터넷에 연결할 수 있는 환경에서 |Fess| ZIP 패키지와 필요한 플러그인 jar 를 다운로드합니다. jar 는 ``https://maven.codelibs.org/release/org/codelibs/fess/<name>/<version>/<name>-<version>.jar`` 에서 가져올 수 있습니다. 이 |Fess| 에 맞는 버전( |Fess| 15.11 이라면 15.11.x)을 선택하십시오.
 2. 대상 환경에서 ZIP 을 압축 해제하고, jar 를 ``app/WEB-INF/plugin/`` 에 둡니다. |Fess| 시작 후에 관리 화면 플러그인 설치 화면의 「로컬」 탭에서 업로드할 수도 있습니다( :doc:`../admin/plugin-guide` 참조).
 3. |Fess| 를 시작합니다. 실행 중에 jar 를 둔 경우에는 재시작하십시오.
 
@@ -229,9 +229,9 @@ install theme
 
 ``docuforge`` 나 ``voicebox`` 같은 테마를 설치합니다. 버전이 없는 이름은 이 |Fess| 용으로 만들어진 최신 버전을 설치합니다. ``<name>:<version>`` 은 그 테마의 버전을 고정하고, ``--version`` 은 자체 버전이 없는 모든 이름에 적용됩니다.
 
-아카이브는 Maven 저장소가 공개한 SHA-1 체크섬과 대조된 뒤 ``app/themes/<name>`` 에 전개됩니다. 같은 이름으로 이미 설치된 테마는 관리 화면에서 교체한 경우와 같은 기간 동안 백업으로 보관됩니다(기본 7일, ``theme.upload.attic.retention.days`` ).
+아카이브는 Maven 저장소가 공개한 SHA-1 체크섬과 대조된 뒤 ``app/themes/<name>`` 에 압축 해제됩니다. 같은 이름으로 이미 설치된 테마는 관리 화면에서 교체한 경우와 같은 기간 동안 백업으로 보관됩니다(기본 7일, ``theme.upload.attic.retention.days`` ).
 
-다운로드, 전개, 매니페스트 검사는 모두 이미 설치된 것에 손대기 전에 이루어집니다. 따라서 설치에 실패해도 기존 테마는 그대로 남습니다. ``theme.yml`` 이 다른 테마 이름을 가리키는 아카이브는 거부됩니다.
+다운로드, 압축 해제, 매니페스트 검사는 모두 이미 설치된 것에 손대기 전에 이루어집니다. 따라서 설치에 실패해도 기존 테마는 그대로 남습니다. ``theme.yml`` 이 다른 테마 이름을 가리키는 아카이브는 거부됩니다.
 
 list themes
 -----------

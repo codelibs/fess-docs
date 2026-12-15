@@ -384,7 +384,7 @@ Admin API는 대부분의 경우 HTTP 상태 ``200`` 을 반환하며, 처리 �
    * - :doc:`api-admin-fileconfig`
      - 파일 크롤링 설정
    * - :doc:`api-admin-dataconfig`
-     - 데이터스토어 설정
+     - 데이터 스토어 설정
 
 .. note::
 

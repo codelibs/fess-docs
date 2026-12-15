@@ -508,10 +508,10 @@ PDF 파일만 크롤링
 
 **해결 방법**:
 
-데이터스토어 설정에서 처리를 분할:
+데이터 스토어 설정에서 처리를 분할:
 
 1. 크롤링 간격 조정
-2. 복수의 데이터스토어로 나누어 설정(폴더 단위 등)
+2. 복수의 데이터 스토어로 나누어 설정(폴더 단위 등)
 3. ``number_of_threads`` 파라미터로 스레드 수 증가
 4. 스케줄 설정으로 부하 분산
 
@@ -557,9 +557,9 @@ Box의 협업 정보를 |Fess| 의 검색 역할에 매핑할 수 있습니다.
 참고 정보
 =========
 
-- :doc:`ds-overview` - 데이터스토어 커넥터 개요
+- :doc:`ds-overview` - 데이터 스토어 커넥터 개요
 - :doc:`ds-dropbox` - Dropbox 커넥터
 - :doc:`ds-gsuite` - Google Workspace 커넥터
-- :doc:`../../admin/dataconfig-guide` - 데이터스토어 설정 가이드
+- :doc:`../../admin/dataconfig-guide` - 데이터 스토어 설정 가이드
 - `Box Developer Documentation <https://developer.box.com/>`_
 - `Box Platform Authentication <https://developer.box.com/guides/authentication/>`_

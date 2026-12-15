@@ -1,12 +1,12 @@
 ==================================
-데이터스토어 플러그인 개발
+데이터 스토어 플러그인 개발
 ==================================
 
 개요
 ====
 
-데이터스토어 플러그인을 개발하여 |Fess| 에 새로운 데이터 소스로부터
-콘텐츠 수집 기능을 추가할 수 있습니다. 데이터스토어는 데이터베이스·API·파일 등의
+데이터 스토어 플러그인을 개발하여 |Fess| 에 새로운 데이터 소스로부터
+콘텐츠 수집 기능을 추가할 수 있습니다. 데이터 스토어는 데이터베이스·API·파일 등의
 외부 시스템에서 레코드를 가져오고, 관리 화면에서 설정한 매핑 스크립트에 따라
 인덱스 필드로 변환한 다음, |Fess| 의 인덱스에 등록합니다.
 
@@ -18,7 +18,7 @@ CSV·JSON·데이터베이스·Git·각종 클라우드 서비스 등, 공개되
 기본 구조
 =========
 
-데이터스토어 플러그인은 다음 3가지 요소로 구성됩니다.
+데이터 스토어 플러그인은 다음 3가지 요소로 구성됩니다.
 
 - ``AbstractDataStore`` 를 상속한 클래스를 작성한다
 - ``getName()`` 과 ``storeData()`` 두 개의 메서드를 구현한다
@@ -64,7 +64,7 @@ CSV·JSON·데이터베이스·Git·각종 클라우드 서비스 등, 공개되
 컴포넌트 등록
 --------------------
 
-작성한 데이터스토어를 |Fess| 가 인식하도록 하기 위해, ``src/main/resources/fess_ds++.xml`` 에
+작성한 데이터 스토어를 |Fess| 가 인식하도록 하기 위해, ``src/main/resources/fess_ds++.xml`` 에
 컴포넌트를 등록합니다.
 
 .. code-block:: xml
@@ -81,7 +81,7 @@ CSV·JSON·데이터베이스·Git·각종 클라우드 서비스 등, 공개되
 ``<postConstruct name="register">`` 에 따라 컴포넌트 생성 후 ``AbstractDataStore``
 가 가진 ``register()`` 메서드가 자동으로 호출되어 ``DataStoreFactory`` 에 자신이 등록됩니다.
 이때 등록되는 이름이 ``getName()`` 의 반환값(위 예에서는 ``ExampleDataStore``)이며,
-관리 화면의 데이터스토어 설정에서 선택하는 「핸들러 이름」이 됩니다.
+관리 화면의 데이터 스토어 설정에서 선택하는 「핸들러 이름」이 됩니다.
 
 AbstractDataStore
 =================
@@ -98,7 +98,7 @@ AbstractDataStore
      - 설명
    * - ``getName()``
      - 구현(필수)
-     - 데이터스토어의 핸들러 이름을 반환하는 추상 메서드. ``getClass().getSimpleName()`` 을 반환하는 것이 관례
+     - 데이터 스토어의 핸들러 이름을 반환하는 추상 메서드. ``getClass().getSimpleName()`` 을 반환하는 것이 관례
    * - ``storeData()``
      - 구현(필수)
      - 데이터의 가져오기·변환·인덱스 등록을 수행하는 추상 메서드
@@ -135,7 +135,7 @@ storeData의 파라미터
      - 설명
    * - ``dataConfig``
      - ``DataConfig``
-     - 데이터스토어 설정(ID·핸들러 이름·파라미터·스크립트 등)
+     - 데이터 스토어 설정(ID·핸들러 이름·파라미터·스크립트 등)
    * - ``callback``
      - ``IndexUpdateCallback``
      - 생성한 문서를 인덱스에 등록하는 콜백
@@ -171,7 +171,7 @@ storeData의 파라미터
 구현 예
 ========
 
-심플한 데이터스토어
+심플한 데이터 스토어
 ----------------------
 
 외부 API 에서 레코드를 가져와 인덱스에 등록하는 예입니다.
@@ -519,6 +519,6 @@ JavaScript. 스크립트 타입이 기록되어 있지 않은 설정은 Groovy�
 
 - :doc:`plugin-architecture` - 플러그인 아키텍처
 - :doc:`../admin/plugin-guide` - 플러그인 설치
-- :doc:`../config/datastore/ds-overview` - 데이터스토어 커넥터 개요
-- `fess-ds-example <https://github.com/codelibs/fess-ds-example>`__ - 데이터스토어 플러그인 구현 템플릿
+- :doc:`../config/datastore/ds-overview` - 데이터 스토어 커넥터 개요
+- `fess-ds-example <https://github.com/codelibs/fess-ds-example>`__ - 데이터 스토어 플러그인 구현 템플릿
 - `GitHub: fess-ds-* <https://github.com/codelibs?q=fess-ds>`__ - 공개 커넥터 예시

@@ -13,7 +13,7 @@ ZIP, RPM, DEB 각 패키지 형식을 다룹니다.
 전제 조건
 =========
 
-- :doc:`prerequisites` 에 기재된 시스템 요구사항을 충족할 것
+- :doc:`prerequisites` 에 설명된 시스템 요구사항을 충족할 것
 - Java 21이 설치되어 있을 것
 - OpenSearch 3.10.1을 사용 가능한 상태로 할 것(또는 신규 설치)
 
@@ -44,7 +44,7 @@ OpenSearch 실행을 위한 시스템 설정
 
 OpenSearch를 Linux에서 안정적으로 동작시키려면 다음 커널 매개변수 및 리소스 제한을 설정합니다.
 이는 주로 TAR.GZ 버전(OpenSearch를 수동으로 설치하는 경우)에서 필요합니다.
-RPM / DEB 버전에서는 OpenSearch 및 |Fess| 패키지가 systemd를 통해 파일 디스크립터 수 등을 설정하지만, ``vm.max_map_count`` 는 호스트 측 커널 설정이므로 어느 방식이든 확인하시기 바랍니다.
+RPM / DEB 버전에서는 OpenSearch 및 |Fess| 패키지가 systemd를 통해 파일 디스크립터 수 등을 설정하지만, ``vm.max_map_count`` 는 호스트 측 커널 설정이므로 어느 방식이든 확인하십시오.
 
 가상 메모리 최대 맵 수
 ----------------------
@@ -288,7 +288,7 @@ RPM 버전은 Red Hat Enterprise Linux, CentOS, Fedora 등 RPM 기반 Linux 배�
 
       이 지정은 패키지 설치에만 필요합니다. 아래 항목 3 의 ``plugins.security.disabled: true`` 는 개발 환경용으로 보안 플러그인을 비활성화하는 설정 그대로입니다. 운영 환경의 보안 설정은 :doc:`security` 을 참조하십시오.
 
-   또는 리포지토리를 추가하여 설치할 수도 있습니다.
+   또는 저장소를 추가하여 설치할 수도 있습니다.
    자세한 내용은 `Installing OpenSearch <https://opensearch.org/docs/latest/install-and-configure/install-opensearch/rpm/>`__ 를 참조하십시오.
 
 2. OpenSearch 플러그인 설치
@@ -410,7 +410,7 @@ DEB 버전은 Debian, Ubuntu 등 DEB 기반 Linux 배포판에서 사용합니�
 
       이 지정은 패키지 설치에만 필요합니다. 아래 항목 3 의 ``plugins.security.disabled: true`` 는 개발 환경용으로 보안 플러그인을 비활성화하는 설정 그대로입니다. 운영 환경의 보안 설정은 :doc:`security` 을 참조하십시오.
 
-   또는 리포지토리를 추가하여 설치할 수도 있습니다.
+   또는 저장소를 추가하여 설치할 수도 있습니다.
    자세한 내용은 `Installing OpenSearch <https://opensearch.org/docs/latest/install-and-configure/install-opensearch/debian/>`__ 를 참조하십시오.
 
 2. OpenSearch 플러그인 설치

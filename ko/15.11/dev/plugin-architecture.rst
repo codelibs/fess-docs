@@ -23,7 +23,7 @@
    * - 종류
      - 프리픽스
      - 설명
-   * - 데이터스토어
+   * - 데이터 스토어
      - ``fess-ds-*``
      - 새로운 데이터 소스로부터의 콘텐츠 수집(Box, Slack, Git 등)
    * - 웹앱
@@ -62,7 +62,7 @@
 기본 구조
 ---------
 
-데이터스토어 플러그인의 구현 템플릿인
+데이터 스토어 플러그인의 구현 템플릿인
 `fess-ds-example <https://github.com/codelibs/fess-ds-example>`__ 를 예로 들면,
 플러그인은 「구현 클래스」와 「DI 등록 파일」로 구성됩니다:
 
@@ -156,7 +156,7 @@ DI 컨테이너 등록
 ----------------------
 
 ``<postConstruct name="register">`` 는 컴포넌트 생성 후에 호출할
-메서드를 지정하는 Lasta Di 의 라이프사이클 설정입니다. 데이터스토어의 경우,
+메서드를 지정하는 Lasta Di 의 라이프사이클 설정입니다. 데이터 스토어의 경우,
 ``AbstractDataStore`` 가 가진 ``register()`` 메서드가 호출되어
 자신이 ``DataStoreFactory`` 에 등록됩니다:
 
@@ -193,7 +193,7 @@ DI 컨테이너 등록
 
 .. note::
 
-   데이터스토어의 경우, 실행 중인 크롤링은 ``AbstractDataStore.stop()`` 에 의해
+   데이터 스토어의 경우, 실행 중인 크롤링은 ``AbstractDataStore.stop()`` 에 의해
    정지 플래그가 설정되어 레코드 처리 루프가 안전하게 종료됩니다.
 
 의존 관계
@@ -234,7 +234,7 @@ Fess 본체 의존성
 파라미터와 FessConfig 가져오기
 ------------------------------
 
-데이터스토어의 ``storeData()`` 에서는 관리 화면에서 설정한 파라미터를
+데이터 스토어의 ``storeData()`` 에서는 관리 화면에서 설정한 파라미터를
 ``DataStoreParams`` 에서 가져옵니다. 값을 가져올 때는 ``getAsString()`` 을 사용합니다
 (``DataStoreParams`` 는 ``Map`` 을 구현하지 않으므로 ``get()`` 은 문자열을 반환하지 않습니다).
 또한 |Fess| 의 설정값은 ``ComponentUtil.getFessConfig()`` 에서 가져올 수 있습니다:
@@ -351,7 +351,7 @@ Fess 본체 의존성
      - OpenAI LLM 프로바이더
 
 이 밖에도 ``fess-ds-csv`` / ``fess-ds-db`` / ``fess-ds-json`` /
-``fess-ds-microsoft365`` / ``fess-ds-sharepoint`` 등의 데이터스토어 커넥터나,
+``fess-ds-microsoft365`` / ``fess-ds-sharepoint`` 등의 데이터 스토어 커넥터나,
 ``fess-llm-ollama`` / ``fess-llm-gemini`` / ``fess-llm-bedrock`` 등의 LLM 프로바이더가 공개되어 있습니다.
 이들 플러그인은 개발 참고용으로
 `GitHub <https://github.com/codelibs>`__ 에 공개되어 있습니다.
@@ -359,7 +359,7 @@ Fess 본체 의존성
 참고 정보
 =========
 
-- :doc:`datastore-plugin` - 데이터스토어 플러그인 개발
+- :doc:`datastore-plugin` - 데이터 스토어 플러그인 개발
 - :doc:`script-engine-plugin` - 스크립트 엔진 플러그인
 - :doc:`webapp-plugin` - 웹앱 플러그인
 - :doc:`ingest-plugin` - Ingest 플러그인

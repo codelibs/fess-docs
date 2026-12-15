@@ -45,7 +45,7 @@
 
    구현 클래스의 패키지는 ``org.codelibs.fess.webapp.<플러그인 이름>`` 을
    사용합니다. DI 설정 파일은 ``src/main/resources/`` 에 배치합니다.
-   데이터스토어 플러그인과 달리 ``src/main/webapp/`` 나 JSP 는 포함하지
+   데이터 스토어 플러그인과 달리 ``src/main/webapp/`` 나 JSP 는 포함하지
    않습니다.
 
 pom.xml과 매니페스트

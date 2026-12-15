@@ -6,7 +6,7 @@
 ==================
 
 이 설치 가이드는 |Fess| 의 설치, 시작, 업그레이드 및 제거 절차를 설명합니다.
-사용자의 환경에 맞는 적절한 설치 방법을 선택하시기 바랍니다.
+사용자의 환경에 맞는 적절한 설치 방법을 선택하십시오.
 
 대상 독자
 =========
@@ -59,12 +59,12 @@
 상용 지원
 ---------
 
-본 제품에 대한 기술 지원 및 유지보수 등의 상용 지원이 필요한 경우 `N2SM, Inc. <https://www.n2sm.net/>`__ 에 문의하시기 바랍니다.
+본 제품에 대한 기술 지원 및 유지보수 등의 상용 지원이 필요한 경우 `N2SM, Inc. <https://www.n2sm.net/>`__ 에 문의하십시오.
 
 의견 및 제안 보내기
 =====================
 
-문제점이나 개선사항이 있으시면 다음을 통해 보내주시기 바랍니다.
+문제점이나 개선 사항이 있으면 다음을 통해 보내 주십시오.
 
 - 제품 문제: `https://github.com/codelibs/fess/issues <https://github.com/codelibs/fess/issues>`__
 - 문서 문제: `https://github.com/codelibs/fess-docs/issues <https://github.com/codelibs/fess-docs/issues>`__

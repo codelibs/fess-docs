@@ -966,7 +966,7 @@ Markdown( ``.md`` )은 문자 코드를 판정하지 않습니다. BOM(UTF-8, UT
 - :doc:`../admin/webconfig-guide` - 웹 크롤링(웹사이트 검색) 설정
 - :doc:`../admin/fileconfig-guide` - 파일 크롤링(파일 서버 검색) 설정
 - :doc:`../admin/dataconfig-guide` - 데이터 저장소 크롤링(데이터베이스 검색) 설정
-- :doc:`datastore/index` - 데이터스토어 커넥터 가이드
+- :doc:`datastore/index` - 데이터 스토어 커넥터 가이드
 - :doc:`search-basic` - 검색 기능
 - :doc:`datastore/ds-overview` - 데이터 스토어 크롤링 개요(데이터베이스 등 기타 데이터 소스)
 - :doc:`datastore/ds-database` - 데이터베이스 크롤링 설정

@@ -413,12 +413,12 @@ OAuth 2.0의 액세스 토큰은 유효 기간이 있습니다. 리프레시 토
 
     oauth2.refresh_token=your_refresh_token
 
-토큰이 갱신되면 새로운 액세스 토큰과 리프레시 토큰이 자동으로 데이터스토어 설정의 파라미터에 저장되므로, 이후 크롤링에서는 갱신된 토큰이 사용됩니다 (수동 업데이트 불필요).
+토큰이 갱신되면 새로운 액세스 토큰과 리프레시 토큰이 자동으로 데이터 스토어 설정의 파라미터에 저장되므로, 이후 크롤링에서는 갱신된 토큰이 사용됩니다 (수동 업데이트 불필요).
 
 참고 정보
 =========
 
-- :doc:`ds-overview` - 데이터스토어 커넥터 개요
+- :doc:`ds-overview` - 데이터 스토어 커넥터 개요
 - :doc:`ds-database` - 데이터베이스 커넥터
-- :doc:`../../admin/dataconfig-guide` - 데이터스토어 설정 가이드
+- :doc:`../../admin/dataconfig-guide` - 데이터 스토어 설정 가이드
 - `Atlassian Developer <https://developer.atlassian.com/>`_

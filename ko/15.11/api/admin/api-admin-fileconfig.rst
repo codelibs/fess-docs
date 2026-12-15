@@ -460,6 +460,6 @@ SMB 공유 크롤링 설정
 
 - :doc:`api-admin-overview` - Admin API 개요
 - :doc:`api-admin-webconfig` - 웹 크롤링 설정 API
-- :doc:`api-admin-dataconfig` - 데이터스토어 설정 API
+- :doc:`api-admin-dataconfig` - 데이터 스토어 설정 API
 - :doc:`../../admin/fileconfig-guide` - 파일 크롤링 설정 가이드
 - :doc:`../../admin/fileauth-guide` - 파일 인증 설정 가이드

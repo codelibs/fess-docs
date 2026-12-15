@@ -161,7 +161,7 @@
 
 플러그인을 사용하여 기능을 추가할 수 있습니다.
 
-- **데이터스토어 플러그인**: 새로운 데이터 소스로부터의 크롤링(``AbstractDataStore`` 를 상속)
+- **데이터 스토어 플러그인**: 새로운 데이터 소스로부터의 크롤링(``AbstractDataStore`` 를 상속)
 - **스크립트 엔진 플러그인**: 새로운 스크립트 언어 지원(``ScriptEngine`` 을 구현)
 - **웹앱 플러그인**: 웹 인터페이스 확장(Lasta Di의 컴포넌트 오버라이드와 리소스 병합)
 - **Ingest 플러그인**: 인덱싱 시 데이터 가공(``Ingester`` 를 상속)
@@ -194,7 +194,7 @@
 플러그인 개발의 자세한 내용은 다음을 참조하십시오:
 
 - :doc:`plugin-architecture` - 플러그인 아키텍처
-- :doc:`datastore-plugin` - 데이터스토어 플러그인 개발
+- :doc:`datastore-plugin` - 데이터 스토어 플러그인 개발
 - :doc:`script-engine-plugin` - 스크립트 엔진 플러그인
 - :doc:`webapp-plugin` - 웹앱 플러그인
 - :doc:`ingest-plugin` - Ingest 플러그인

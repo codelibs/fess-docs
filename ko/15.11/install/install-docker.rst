@@ -8,7 +8,7 @@ Docker를 사용하면 간단하고 신속하게 |Fess| 환경을 구축할 수 
 전제 조건
 ============
 
-- :doc:`prerequisites` 에 기재된 시스템 요구 사항을 충족할 것
+- :doc:`prerequisites` 에 설명된 시스템 요구사항을 충족할 것
 - Docker 20.10 이상이 설치되어 있을 것
 - Docker Compose 2.0 이상이 설치되어 있을 것
 
@@ -36,7 +36,7 @@ Docker 이미지 정보
 - **OpenSearch** (``search01``): 검색 엔진
 
 공식 Docker 이미지는 `GitHub Container Registry <https://github.com/codelibs/docker-fess/pkgs/container/fess>`__ 에서 공개되고 있습니다.
-Compose 파일 및 시작 절차는 `docker-fess <https://github.com/codelibs/docker-fess>`__ 리포지토리에서 관리됩니다.
+Compose 파일 및 시작 절차는 `docker-fess <https://github.com/codelibs/docker-fess>`__ 저장소에서 관리됩니다.
 
 단계 1: Docker Compose 파일 가져오기
 ========================================
@@ -55,10 +55,10 @@ Docker Compose를 사용한 시작에는 다음 파일이 필요합니다.
     $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.11.0/compose/compose.yaml
     $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.11.0/compose/compose-opensearch3.yaml
 
-방법 2: Git으로 리포지토리 복제
+방법 2: Git으로 저장소 복제
 ----------------------------------
 
-Git이 설치되어 있는 경우 리포지토리 전체를 클론할 수도 있습니다:
+Git이 설치되어 있는 경우 저장소 전체를 클론할 수도 있습니다:
 
 ::
 
@@ -214,7 +214,7 @@ AI 검색 모드(LLM 플러그인) 활성화
 ====================================
 
 |Fess| 15.6부터 AI 검색 모드(RAG Chat) 기능은 ``fess-llm-*`` 플러그인으로 분리되었습니다.
-공식 `docker-fess <https://github.com/codelibs/docker-fess>`__ 리포지토리에는 주요 LLM 프로바이더용 오버레이 파일이 동봉되어 있습니다.
+공식 `docker-fess <https://github.com/codelibs/docker-fess>`__ 저장소에는 주요 LLM 프로바이더용 오버레이 파일이 동봉되어 있습니다.
 
 .. list-table::
    :header-rows: 1
@@ -334,7 +334,7 @@ Docker 컨테이너 중지
    * - ``FESS_HEAP_SIZE``
      - Fess의 JVM 힙 크기(Docker 이미지의 기본값: 512m)
    * - ``FESS_JAVA_OPTS``
-     - 추가 JVM 옵션 지정(``-Dfess.config.*`` 에 의한 설정 오버라이드 등)
+     - 추가 JVM 옵션 지정(``-Dfess.config.*`` 로 설정 오버라이드 등)
    * - ``FESS_PLUGINS``
      - 시작 시 자동으로 설치할 플러그인(공백으로 구분된 ``name:version`` 형식. 예: ``fess-ds-wikipedia:15.11.0``)
    * - ``SEARCH_ENGINE_HTTP_URL``
@@ -408,12 +408,12 @@ Docker 환경에서 설정을 반영시키려면 다음 방법이 있습니다.
    일부 항목만 변경하고 싶은 경우에는 다음의 "방법 2"를 이용하십시오.
    같은 항목을 이 파일과 "방법 2"의 ``-Dfess.config.`` 로 모두 지정한 경우에는 ``-D`` 로 지정한 값이 사용됩니다.
 
-방법 2: 시스템 속성에 의한 설정
+방법 2: 시스템 속성으로 설정
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ``fess_config.properties`` 의 설정 항목을 환경 변수를 통해 시스템 속성으로 오버라이드할 수 있습니다.
 
-``fess_config.properties`` 에 기재되는 설정 항목(예: ``crawler.document.cache.enabled=false``)을
+``fess_config.properties`` 의 설정 항목(예: ``crawler.document.cache.enabled=false``)을
 ``-Dfess.config.설정항목명=값`` 형식으로 지정합니다.
 
 ``compose.yaml`` 의 ``fess01`` 서비스의 환경 변수에 ``FESS_JAVA_OPTS`` 를 추가::
@@ -425,7 +425,7 @@ Docker 환경에서 설정을 반영시키려면 다음 방법이 있습니다.
 
 .. note::
 
-   ``-Dfess.config.`` 뒤에 이어지는 부분이 ``fess_config.properties`` 의 설정 항목명에 대응합니다.
+   ``-Dfess.config.`` 뒤에 이어지는 부분이 ``fess_config.properties`` 의 설정 항목명에 해당합니다.
    일부 항목만 오버라이드하는 경우에는 이 방법이 간단합니다.
 
 .. warning::
@@ -462,7 +462,7 @@ Docker 환경에서 설정을 반영시키려면 다음 방법이 있습니다.
 기타 오버레이 및 구성
 ------------------------
 
-``docker-fess`` 리포지토리에는 위에서 설명한 것 외에도 용도별 Compose 파일 및 디렉터리가 포함되어 있습니다.
+``docker-fess`` 저장소에는 위에서 설명한 것 외에도 용도별 Compose 파일 및 디렉터리가 포함되어 있습니다.
 
 .. list-table::
    :header-rows: 1
@@ -620,7 +620,7 @@ A: 다음 절차로 업데이트합니다:
 Q: 다중 노드 구성이 가능합니까?
 --------------------------------------
 
-A: 가능합니다. ``docker-fess`` 리포지토리의 ``snapshot/compose-cluster.yaml`` 을 참고하여 OpenSearch를 여러 노드로 구성하거나,
+A: 가능합니다. ``docker-fess`` 저장소의 ``snapshot/compose-cluster.yaml`` 을 참고하여 OpenSearch를 여러 노드로 구성하거나,
 ``multi-instance/`` 를 참고하여 하나의 OpenSearch를 공유하는 여러 개의 Fess 인스턴스를 구성할 수 있습니다.
 다만 운영 환경에서는 Kubernetes 등의 오케스트레이션 도구 사용을 권장합니다.
 여러 |Fess| 인스턴스를 로드 밸런서 뒤에서 실행하는 경우에는 :doc:`../config/session-store` 에서 HTTP 세션 공유를 확인하십시오.

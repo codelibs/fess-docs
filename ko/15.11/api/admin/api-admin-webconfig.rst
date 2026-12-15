@@ -458,5 +458,5 @@ URL 패턴 예시
 
 - :doc:`api-admin-overview` - Admin API 개요
 - :doc:`api-admin-fileconfig` - 파일 크롤링 설정 API
-- :doc:`api-admin-dataconfig` - 데이터스토어 설정 API
+- :doc:`api-admin-dataconfig` - 데이터 스토어 설정 API
 - :doc:`../../admin/webconfig-guide` - 웹 크롤링 설정 가이드
