@@ -16,23 +16,23 @@ Saisissez les conditions dans chaque champ, puis cliquez sur le bouton Recherche
 Liste des champs
 ----------------
 
-Tous les mots
+Tous ces mots
 :::::::::::::
 
 Recherche les documents contenant tous les mots saisis (recherche ET). Vous pouvez spécifier plusieurs mots séparés par des espaces.
 
-Correspondance exacte incluant l'ordre des mots
-:::::::::::::::::::::::::::::::::::::::::::::::::
+avec la phrase exacte
+:::::::::::::::::::::
 
 Recherche les documents contenant exactement la chaîne de caractères saisie, ordre des mots compris (recherche par expression). Comme l'ensemble de la chaîne, espaces compris, est traité comme une seule expression, il n'est pas possible de la scinder en mots distincts pour la recherche.
 
-N'importe quel mot
-::::::::::::::::::
+L'un de ces mots
+::::::::::::::::
 
 Recherche les documents contenant l'un quelconque des mots saisis (recherche OU). Vous pouvez spécifier plusieurs mots séparés par des espaces.
 
-Mots à exclure
-::::::::::::::
+sans les mots
+:::::::::::::
 
 Recherche les documents ne contenant aucun des mots saisis. Vous pouvez spécifier plusieurs mots séparés par des espaces ; tous les mots spécifiés sont exclus des résultats de recherche.
 
