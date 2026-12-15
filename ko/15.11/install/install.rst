@@ -169,18 +169,18 @@ OpenSearch
 
 .. note::
 
-   ``analysis-nori`` 와 ``analysis-smartcn`` 은 OpenSearch 의 공식 플러그인으로, ``opensearch-analysis-fess`` 가 한국어·중국어의 언어별 분석에 사용합니다. 이들이 없으면 ``opensearch-analysis-fess`` 의 한국어와 중국어 토크나이저는 단어를 출력하지 않으며(빈 토크나이저를 반환합니다), 한국어·중국어의 언어별 분석에서 단어를 얻을 수 없습니다. 일본어는 영향을 받지 않습니다. |Fess| 의 Docker 버전이 사용하는 OpenSearch 이미지(``ghcr.io/codelibs/fess-opensearch``)에는 3.10.1 부터 이 2개가 포함되어 있습니다. Docker 이외의 환경(ZIP 버전, RPM / DEB 버전)과 3.10.1 이전의 이미지에서는 OpenSearch 디렉터리에서 ``bin/opensearch-plugin install analysis-nori`` 와 ``bin/opensearch-plugin install analysis-smartcn`` 을 실행하여 설치하십시오. ``bin/fess-setup install opensearch`` 가 설치하는 플러그인은 |Fess| 용 4개뿐입니다.
+   ``analysis-nori`` 와 ``analysis-smartcn`` 은 OpenSearch의 공식 플러그인으로, ``opensearch-analysis-fess`` 가 한국어·중국어의 언어별 분석에 사용합니다. 이들이 없으면 ``opensearch-analysis-fess`` 의 한국어와 중국어 토크나이저는 단어를 출력하지 않으며(빈 토크나이저를 반환합니다), 한국어·중국어의 언어별 분석에서 단어를 얻을 수 없습니다. 일본어는 영향을 받지 않습니다. |Fess| 의 Docker 버전이 사용하는 OpenSearch 이미지(``ghcr.io/codelibs/fess-opensearch``)에는 3.10.1부터 이 2개가 포함되어 있습니다. Docker 이외의 환경(ZIP 버전, RPM / DEB 버전)과 3.10.1 이전의 이미지에서는 OpenSearch 디렉터리에서 ``bin/opensearch-plugin install analysis-nori`` 와 ``bin/opensearch-plugin install analysis-smartcn`` 을 실행하여 설치하십시오. ``bin/fess-setup install opensearch`` 가 설치하는 플러그인은 |Fess| 용 4개뿐입니다.
 
 .. important::
 
    OpenSearch 버전과 플러그인 버전을 일치시켜야 합니다.
    버전 불일치는 시작 오류 또는 예기치 않은 동작의 원인이 됩니다.
 
-``bin/fess-setup install opensearch`` 는 Linux 와 Windows 에서 |Fess| 용 4개의 플러그인(``analysis-nori`` 와 ``analysis-smartcn`` 제외)을 포함하여 OpenSearch 를 준비합니다. 자세한 내용은 OpenSearch 를 다른 방법으로 설치해야 하는 macOS 의 경우를 포함하여 :doc:`install-linux` 를, 모든 명령에 대해서는 :doc:`fess-setup` 을 참조하십시오.
+``bin/fess-setup install opensearch`` 는 Linux와 Windows에서 |Fess| 용 4개의 플러그인(``analysis-nori`` 와 ``analysis-smartcn`` 제외)을 포함하여 OpenSearch를 준비합니다. 자세한 내용은 OpenSearch를 다른 방법으로 설치해야 하는 macOS의 경우를 포함하여 :doc:`install-linux` 를, 모든 명령에 대해서는 :doc:`fess-setup` 을 참조하십시오.
 
 .. note::
 
-   매니지드 서비스 등 이러한 플러그인을 설치할 수 없는 OpenSearch 를 사용하는 경우에는 ``search_engine.type`` 에 ``vanilla`` 를 지정합니다(|Fess| 15.9 이상). 이 경우 사전 관리 등 일부 기능은 사용할 수 없습니다. 자세한 내용은 :doc:`../config/search-engine-type` 를 참조하십시오.
+   매니지드 서비스 등 이러한 플러그인을 설치할 수 없는 OpenSearch를 사용하는 경우에는 ``search_engine.type`` 에 ``vanilla`` 를 지정합니다(|Fess| 15.9 이상). 이 경우 사전 관리 등 일부 기능은 사용할 수 없습니다. 자세한 내용은 :doc:`../config/search-engine-type` 를 참조하십시오.
 
 Java (Docker 버전 제외)
 -----------------------

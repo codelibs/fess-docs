@@ -19,7 +19,7 @@
    * - content_length
      - 크롤링한 문서 크기
    * - last_modified
-     - 크롤링한 문서의 최종 수정 일시
+     - 크롤링한 문서의 최종 갱신 일시
    * - filename
      - 파일명
    * - score

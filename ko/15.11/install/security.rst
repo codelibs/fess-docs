@@ -29,7 +29,7 @@
 
 .. note::
 
-   한 번 ``admin`` 에서 변경한 비밀번호는 ``admin`` 과 같은 단순한 문자열로는 다시 설정할 수 없습니다(``password.invalid.admin.passwords`` 에 관리자 비밀번호의 블랙리스트가 설정되어 있습니다). 또한 최초 시작 전이라면 ``fess_config.properties`` 의 ``index.user.initial_password`` 로 ``admin`` 사용자의 초기 비밀번호를 변경할 수 있습니다. ``bin/fess-setup init`` 로 설정할 수도 있습니다( :doc:`fess-setup` 참조).
+   한 번 ``admin`` 에서 변경한 비밀번호는 ``admin`` 과 같은 단순한 문자열로는 다시 설정할 수 없습니다(``password.invalid.admin.passwords`` 에 관리자 비밀번호의 블랙리스트가 설정되어 있습니다). 또한 최초 시작 전이라면 ``fess_config.properties`` 의 ``index.user.initial_password`` 로 ``admin`` 사용자의 초기 비밀번호를 변경할 수 있습니다. ``bin/fess-setup init`` 으로 설정할 수도 있습니다( :doc:`fess-setup` 참조).
 
 .. note::
 
@@ -73,7 +73,7 @@
 
     $ bin/fess-setup init
 
-RPM / DEB 패키지에서는 ``/usr/share/fess/bin/fess-setup init`` 를 실행합니다. 명령은 임의의 키를 생성하며, ``--cipher-key`` 로 지정할 수도 있습니다( :doc:`fess-setup` 참조). 직접 설정하려면 ``fess_config.properties`` 의 ``app.cipher.key`` 를 편집합니다(ZIP 패키지는 ``app/WEB-INF/classes/fess_config.properties`` , RPM / DEB 패키지는 ``/etc/fess/fess_config.properties`` ). 기본 ``app.cipher.algorithm`` (``aes``)에서는 키가 16, 24 또는 32자여야 합니다.
+RPM / DEB 패키지에서는 ``/usr/share/fess/bin/fess-setup init`` 을 실행합니다. 명령은 임의의 키를 생성하며, ``--cipher-key`` 로 지정할 수도 있습니다( :doc:`fess-setup` 참조). 직접 설정하려면 ``fess_config.properties`` 의 ``app.cipher.key`` 를 편집합니다(ZIP 패키지는 ``app/WEB-INF/classes/fess_config.properties`` , RPM / DEB 패키지는 ``/etc/fess/fess_config.properties`` ). 기본 ``app.cipher.algorithm`` (``aes``)에서는 키가 16, 24 또는 32자여야 합니다.
 
 .. warning::
 

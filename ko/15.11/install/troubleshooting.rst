@@ -40,7 +40,7 @@ Java가 설치되어 있지 않거나 PATH 환경 변수가 올바르게 설정�
        # RHEL/CentOS
        $ sudo yum install java-21-openjdk
 
-   Debian 12 의 표준 저장소에는 ``openjdk-21-jdk`` 패키지가 없습니다. Debian 12 에서는 대신 `Adoptium의 Linux 설치 안내 <https://adoptium.net/installation/linux/>`__ 의 Debian 용 절차에 따라 Eclipse Temurin 21 을 설치하십시오.
+   Debian 12의 표준 저장소에는 ``openjdk-21-jdk`` 패키지가 없습니다. Debian 12에서는 대신 `Adoptium의 Linux 설치 안내 <https://adoptium.net/installation/linux/>`__ 의 Debian용 절차에 따라 Eclipse Temurin 21을 설치하십시오.
 
 3. JAVA_HOME 환경 변수 설정::
 
@@ -101,11 +101,11 @@ Fess 시작 명령을 실행해도 오류가 발생하거나 즉시 종료됨.
 
    정상인 경우 JSON 응답이 반환됩니다.
 
-   OpenSearch 가 응답하지 않으면 |Fess| 는 1분 정도 재시도한 후 시작을 중단하고, 콘솔과 ``logs/fess.log`` 에 다음 메시지를 출력합니다::
+   OpenSearch가 응답하지 않으면 |Fess| 는 1분 정도 재시도한 후 시작을 중단하고, 콘솔과 ``logs/fess.log`` 에 다음 메시지를 출력합니다::
 
        The search engine at http://localhost:9200 did not become available within 60221ms. Check that OpenSearch is running and reachable. If there is none yet, run bin/fess-setup install opensearch to set one up.
 
-   OpenSearch 를 시작하거나 ``SEARCH_ENGINE_HTTP_URL`` 을 확인하십시오. 새로 설치한 ZIP 버전에는 ``bin/fess-setup install opensearch`` 로 설치하기 전까지 OpenSearch 가 없습니다. :doc:`install-linux` 를 참조하십시오.
+   OpenSearch를 시작하거나 ``SEARCH_ENGINE_HTTP_URL`` 을 확인하십시오. 새로 설치한 ZIP 버전에는 ``bin/fess-setup install opensearch`` 로 설치하기 전까지 OpenSearch가 없습니다. :doc:`install-linux` 를 참조하십시오.
 
 2. **포트 번호 충돌 확인**::
 
@@ -336,15 +336,15 @@ Fess가 OpenSearch에 연결할 수 없음
 
 **원인:**
 
-- 크롤 간격이 김
+- 크롤링 간격이 김
 - 대상 사이트 응답이 느림
 - 스레드 수가 적음
 
 **해결 방법:**
 
-1. **크롤 간격 조정**
+1. **크롤링 간격 조정**
 
-   관리 화면에서 크롤 설정의 "간격"을 짧게 합니다(밀리초 단위).
+   관리 화면에서 크롤링 설정의 "간격"을 짧게 합니다(밀리초 단위).
 
    .. warning::
 
@@ -352,7 +352,7 @@ Fess가 OpenSearch에 연결할 수 없음
 
 2. **스레드 수 증가**
 
-   관리 화면에서 크롤링 설정의 "스레드 수"를 늘립니다. 기본값은 웹 크롤이 1, 파일 시스템 크롤이 5입니다.
+   관리 화면에서 크롤링 설정의 "스레드 수"를 늘립니다. 기본값은 웹 크롤링이 1, 파일 시스템 크롤링이 5입니다.
 
 3. **타임아웃 값 조정**
 
@@ -378,13 +378,13 @@ Fess가 OpenSearch에 연결할 수 없음
 
    |Fess| 의 인덱스가 존재하는지 확인합니다.
 
-2. **크롤 로그 확인**
+2. **크롤링 로그 확인**
 
-   관리 화면의 "시스템 정보"→"로그 파일"에서 크롤 로그(``fess-crawler.log``)를 다운로드하여 오류가 없는지 조사합니다.
+   관리 화면의 "시스템 정보"→"로그 파일"에서 ``fess-crawler.log`` 등의 로그를 다운로드하여 오류가 없는지 조사합니다.
 
-3. **크롤 재실행**
+3. **크롤링 재실행**
 
-   관리 화면에서 "시스템"→"스케줄러"에서 "Default Crawler"를 실행합니다.
+   관리 화면의 "시스템"→"스케줄러"에서 "Default Crawler"를 실행합니다.
 
 4. **검색 쿼리를 간단하게**
 
@@ -413,7 +413,7 @@ Fess가 OpenSearch에 연결할 수 없음
 
    인덱스는 |Fess| 시작 시에 생성됩니다. 삭제한 직후에는 사용자 정보 인덱스도 함께 사라졌으므로 관리 화면에 로그인할 수 없습니다(``/api/v2/health`` 는 ``200`` 을 계속 반환합니다). |Fess| 를 재시작하면 인덱스와 기본 작업, 초기 사용자(``admin``)가 다시 생성됩니다.
 
-3. **크롤 재실행**
+3. **크롤링 재실행**
 
    관리 화면에서 "Default Crawler"를 실행하여 검색 대상 문서를 다시 등록합니다.
 
@@ -521,7 +521,7 @@ Windows 고유 문제
 관리자 비밀번호를 잊은 경우
 ---------------------------
 
-관리자 비밀번호를 잊은 경우에는 OpenSearch 의 ``fess_user.user`` 인덱스에 있는 사용자 문서를 직접 갱신하여 비밀번호를 다시 설정할 수 있습니다. 비밀번호는 ``password`` 필드에 ``{bcrypt}$2a$...`` 형식의 해시로 저장되어 있습니다. 갱신은 |Fess| 를 재시작하지 않아도 유효합니다.
+관리자 비밀번호를 잊은 경우에는 OpenSearch의 ``fess_user.user`` 인덱스에 있는 사용자 문서를 직접 갱신하여 비밀번호를 다시 설정할 수 있습니다. 비밀번호는 ``password`` 필드에 ``{bcrypt}$2a$...`` 형식의 해시로 저장되어 있습니다. 갱신은 |Fess| 를 재시작하지 않아도 유효합니다.
 
 1. 새 비밀번호의 해시를 만듭니다. |Fess| 가 받아들이는 것은 ``$2a$`` 로 시작하는 bcrypt 해시뿐이므로, ``htpasswd`` (``apache2-utils`` 또는 ``httpd-tools`` 패키지에 포함)가 출력하는 ``$2y$`` 를 ``$2a$`` 로 바꿉니다. ``NewPassword`` 는 새 비밀번호로 바꾸십시오::
 
@@ -533,7 +533,7 @@ Windows 고유 문제
               -H 'Content-Type: application/json' \
               -d "{\"doc\":{\"password\":\"{bcrypt}${HASH}\"}}"
 
-   다른 사용자의 비밀번호를 다시 설정하는 경우에는 ``curl 'http://localhost:9200/fess_user.user/_search?q=name:사용자명'`` 로 ``_id`` 를 조회하여 그 ID를 지정합니다. OpenSearch 에 인증을 설정한 경우에는 curl 에 인증 정보를 지정하십시오.
+   다른 사용자의 비밀번호를 다시 설정하는 경우에는 ``curl 'http://localhost:9200/fess_user.user/_search?q=name:사용자명'`` 로 ``_id`` 를 조회하여 그 ID를 지정합니다. OpenSearch에 인증을 설정한 경우에는 curl에 인증 정보를 지정하십시오.
 
 3. 새 비밀번호로 관리 화면에 로그인할 수 있는지 확인합니다. 명령 이력에 비밀번호가 남는 경우에는 로그인 후 [사용자 > 사용자] 에서 비밀번호를 다시 설정하십시오.
 
