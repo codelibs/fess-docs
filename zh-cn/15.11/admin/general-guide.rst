@@ -40,13 +40,12 @@ JSON响应
 * ``无``：不折叠搜索结果。
 * ``相似内容``：将内容相似（几乎重复）的文档折叠为一条。
 * ``相同主机``：将同一主机的文档折叠为一条。
-* ``相同站点``：将同一站点的文档折叠为一条。
 
-设置值（ ``result.collapsed`` ）和管理 API 分别用 ``none`` 、 ``minhash`` 、 ``host`` 、 ``site`` 表示。以前的开/关值中， ``true`` 和 ``on`` 视为 ``minhash`` ， ``false`` 视为 ``none`` 。
+设置值（ ``result.collapsed`` ）和管理 API 分别用 ``none`` 、 ``minhash`` 、 ``host`` 表示。以前的开/关值中， ``true`` 和 ``on`` 视为 ``minhash`` ， ``false`` 视为 ``none`` 。
 
-当 ``search_engine.type`` 为 ``vanilla`` 或 ``aws`` 时，无法选择“相似内容”，已保存的 ``minhash`` 视为 ``none`` 。“相同主机”和“相同站点”不需要插件，因此可以选择（请参阅 :doc:`../config/search-engine-type` ）。
+当 ``search_engine.type`` 为 ``vanilla`` 或 ``aws`` 时，无法选择“相似内容”，已保存的 ``minhash`` 视为 ``none`` 。“相同主机”不需要插件，因此可以选择（请参阅 :doc:`../config/search-engine-type` ）。
 
-按“相同主机”或“相同站点”折叠时，搜索结果的数量和页数统计的是主机或站点的数量，而不是文档的数量。
+按“相同主机”折叠时，搜索结果的数量和页数统计的是主机的数量，而不是文档的数量。
 
 显示缩略图
 :::::::::::

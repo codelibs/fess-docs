@@ -257,7 +257,7 @@ spécifiés sous forme de chaînes ``"true"`` / ``"false"``.
      - Activer/désactiver la génération de vignettes
    * - ``result_collapsed``
      - Non
-     - Selon quel critère les résultats de recherche sont réduits : ``none``, ``minhash``, ``host`` ou ``site``. ``true`` et ``on`` sont lues comme ``minhash`` et ``false`` comme ``none``. Lorsque ``search_engine.type`` vaut ``vanilla`` ou ``aws``, indiquer ``minhash`` (y compris ``true`` et ``on``) ne provoque pas d'erreur, mais la valeur n'est pas enregistrée et le réglage actuel est conservé. Dans ce cas, une valeur ``minhash`` enregistrée est renvoyée comme ``none``
+     - Selon quel critère les résultats de recherche sont réduits : ``none``, ``minhash`` ou ``host``. ``true`` et ``on`` sont lues comme ``minhash`` et ``false`` comme ``none``. Lorsque ``search_engine.type`` vaut ``vanilla`` ou ``aws``, indiquer ``minhash`` (y compris ``true`` et ``on``) ne provoque pas d'erreur, mais la valeur n'est pas enregistrée et le réglage actuel est conservé. Dans ce cas, une valeur ``minhash`` enregistrée est renvoyée comme ``none``
    * - ``ignore_failure_type``
      - Non
      - Types d'échec de crawl à ignorer

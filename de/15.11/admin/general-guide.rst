@@ -40,13 +40,12 @@ Legt fest, wonach die Suchergebnisse zusammengefasst werden. Eine zusammengefass
 * ``Keine``: Die Ergebnisse werden nicht zusammengefasst.
 * ``Ähnlicher Inhalt``: Dokumente mit ähnlichem (nahezu doppeltem) Inhalt werden zu einem Treffer zusammengefasst.
 * ``Gleicher Host``: Die Dokumente eines Hosts werden zu einem Treffer zusammengefasst.
-* ``Gleiche Site``: Die Dokumente einer Site werden zu einem Treffer zusammengefasst.
 
-Die Einstellung (``result.collapsed``) und die Admin-API verwenden dafür ``none``, ``minhash``, ``host`` und ``site``. Von den Werten des früheren Ein/Aus-Schalters werden ``true`` und ``on`` als ``minhash`` und ``false`` als ``none`` gelesen.
+Die Einstellung (``result.collapsed``) und die Admin-API verwenden dafür ``none``, ``minhash`` und ``host``. Von den Werten des früheren Ein/Aus-Schalters werden ``true`` und ``on`` als ``minhash`` und ``false`` als ``none`` gelesen.
 
-Ist ``search_engine.type`` auf ``vanilla`` oder ``aws`` gesetzt, steht „Ähnlicher Inhalt“ nicht zur Auswahl, und ein gespeichertes ``minhash`` wird als ``none`` behandelt. „Gleicher Host“ und „Gleiche Site“ benötigen kein Plugin und können gewählt werden (siehe :doc:`../config/search-engine-type`).
+Ist ``search_engine.type`` auf ``vanilla`` oder ``aws`` gesetzt, steht „Ähnlicher Inhalt“ nicht zur Auswahl, und ein gespeichertes ``minhash`` wird als ``none`` behandelt. „Gleicher Host“ benötigt kein Plugin und kann gewählt werden (siehe :doc:`../config/search-engine-type`).
 
-Beim Zusammenfassen nach „Gleicher Host“ oder „Gleiche Site“ zählen die Trefferzahl und die Seitenzahl die Hosts bzw. Sites, nicht die Dokumente.
+Beim Zusammenfassen nach „Gleicher Host“ zählen die Trefferzahl und die Seitenzahl die Hosts, nicht die Dokumente.
 
 Miniaturansicht anzeigen
 ::::::::::::::::::::::::

@@ -243,7 +243,7 @@ features
      - 相似文档 API（ ``GET /api/v2/documents/{docId}/similar`` ）是否启用（ ``api.search.similar`` ）。
    * - ``collapse_type``
      - string
-     - 按什么折叠搜索结果（ ``result.collapsed`` ）： ``none`` 、 ``minhash`` （相似内容）、 ``host`` 或 ``site`` 。
+     - 按什么折叠搜索结果（ ``result.collapsed`` ）： ``none`` 、 ``minhash`` （相似内容）或 ``host`` 。
    * - ``user_tag``
      - boolean
      - 是否启用了按用户管理的用户标签（ ``user.tag.enabled`` ）。启用时，用户标签端点（ ``/api/v2/tags`` 、 ``/api/v2/documents/{docId}/tags`` ）可用，搜索命中中包含 ``tags`` 。

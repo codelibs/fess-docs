@@ -698,10 +698,10 @@ While ``login.required`` is on, ``/json`` and ``/suggest`` of the classic API pl
 
 .. _upgrade-1511-result-collapsing:
 
-Result collapsing: host and site, and new names
+Result collapsing by host, and new names
 -----------------------------------------------
 
-"Collapse Duplicate Results" on the General screen (``result.collapsed``) is no longer an on/off switch. It is one of ``none``, ``minhash`` (similar content, the former "on"), ``host`` and ``site``. A stored ``true`` or ``on`` is read as ``minhash`` and ``false`` as ``none``, so nothing has to be changed. ``host`` and ``site`` need no plugin, so they can also be chosen when ``search_engine.type`` is ``vanilla`` or ``aws`` (``minhash`` cannot be used there). With ``host`` or ``site``, ``record_count``, the number of pages and the hit count of the search log count hosts or sites, not documents. The admin API (``result_collapsed`` of ``/api/admin/general``) returns the type name instead of ``true`` / ``false`` (both forms are accepted as input).
+"Collapse Duplicate Results" on the General screen (``result.collapsed``) is no longer an on/off switch. It is one of ``none``, ``minhash`` (similar content, the former "on") and ``host``. A stored ``true`` or ``on`` is read as ``minhash`` and ``false`` as ``none``, so nothing has to be changed. ``host`` needs no plugin, so it can also be chosen when ``search_engine.type`` is ``vanilla`` or ``aws`` (``minhash`` cannot be used there). With ``host``, ``record_count``, the number of pages and the hit count of the search log count hosts, not documents. The admin API (``result_collapsed`` of ``/api/admin/general``) returns the type name instead of ``true`` / ``false`` (both forms are accepted as input).
 
 If you have your own client or theme, change the following names. The old names are not read. The bundled theme uses the new names.
 

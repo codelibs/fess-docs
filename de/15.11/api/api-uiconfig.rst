@@ -243,7 +243,7 @@ Alle Felder sind Pflichtfelder.
      - Ob die API für ähnliche Dokumente (``GET /api/v2/documents/{docId}/similar``) aktiviert ist (``api.search.similar``).
    * - ``collapse_type``
      - string
-     - Wonach die Suchergebnisse zusammengefasst werden (``result.collapsed``): ``none``, ``minhash`` (ähnlicher Inhalt), ``host`` oder ``site``.
+     - Wonach die Suchergebnisse zusammengefasst werden (``result.collapsed``): ``none``, ``minhash`` (ähnlicher Inhalt) oder ``host``.
    * - ``user_tag``
      - boolean
      - Ob benutzereigene Tags aktiviert sind (``user.tag.enabled``): Die Tag-Endpunkte (``/api/v2/tags``, ``/api/v2/documents/{docId}/tags``) antworten, und Suchtreffer enthalten ``tags``.
