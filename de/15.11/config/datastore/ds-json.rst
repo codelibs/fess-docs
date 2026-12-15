@@ -37,9 +37,9 @@ Voraussetzungen
 Plugin-Installation
 ----------------------
 
-Methode 1: Installation über die Administrationsoberfläche
+Methode 1: Installation über die Verwaltungsoberfläche
 
-1. Öffnen Sie "System" -> "Plugin"
+1. Öffnen Sie „System“ -> „Plugin“
 2. Laden Sie die JAR-Datei hoch
 3. Starten Sie |Fess| neu
 
@@ -65,7 +65,7 @@ Methode 2: JAR-Datei direkt platzieren
 Konfiguration
 ===============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ -> „Datenspeicher“ -> „Neu erstellen“.
 
 Grundeinstellungen
 ----------------------
@@ -288,7 +288,7 @@ Verfügbare Felder
 - ``<Array>[<Index>]`` - Array-Element
 - ``<Array>.<Methode>`` - Methoden der übergebenen ``java.util.List``, etwa ``size()``.
   JavaScript-Array-Methoden wie ``join()`` und ``map()`` stehen darauf **nicht** zur
-  Verfügung (siehe "Array-Verknüpfung")
+  Verfügung (siehe „Array-Verknüpfung“)
 
 .. note::
 

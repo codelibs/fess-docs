@@ -33,16 +33,16 @@ Methode 1: JAR-Datei direkt platzieren
     # oder
     cp fess-ds-box-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
 
-Methode 2: Über die Administrationsoberfläche installieren
+Methode 2: Über die Verwaltungsoberfläche installieren
 
-1. Öffnen Sie "System" -> "Plugin"
+1. Öffnen Sie „System“ -> „Plugin“
 2. Laden Sie die JAR-Datei hoch
 3. Starten Sie |Fess| neu
 
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ -> „Datenspeicher“ -> „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -297,35 +297,35 @@ Schritte zur JWT-Authentifizierung
 
 Besuchen Sie https://app.box.com/developers/console:
 
-1. Klicken Sie auf "Create New App"
-2. Wählen Sie "Custom App"
-3. Wählen Sie als Authentifizierungsmethode "Server Authentication (with JWT)"
+1. Klicken Sie auf „Create New App“
+2. Wählen Sie „Custom App“
+3. Wählen Sie als Authentifizierungsmethode „Server Authentication (with JWT)“
 4. Geben Sie den App-Namen ein und erstellen Sie sie
 
 2. Anwendungskonfiguration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Konfigurieren Sie im Tab "Configuration":
+Konfigurieren Sie im Tab „Configuration“:
 
 **Application Scopes**:
 
-- Aktivieren Sie "Read all files and folders stored in Box"
+- Aktivieren Sie „Read all files and folders stored in Box“
 
 **Advanced Features**:
 
-- Klicken Sie auf "Generate a Public/Private Keypair"
+- Klicken Sie auf „Generate a Public/Private Keypair“
 - Laden Sie die generierte JSON-Datei herunter (wichtig!)
 
 **App Access Level**:
 
-- Wählen Sie "App + Enterprise Access"
+- Wählen Sie „App + Enterprise Access“
 
 3. Enterprise-Genehmigung
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 In der Box-Admin-Konsole:
 
-1. Öffnen Sie "Apps" -> "Custom Apps"
+1. Öffnen Sie „Apps“ -> „Custom Apps“
 2. Genehmigen Sie die erstellte App
 
 4. Authentifizierungsinformationen abrufen
@@ -492,8 +492,8 @@ Keine Dateien abrufbar
 
 **Zu überprüfen**:
 
-1. Überprüfen Sie, ob "Read all files and folders" in den Application Scopes aktiviert ist
-2. Überprüfen Sie, ob der App Access Level auf "App + Enterprise Access" gesetzt ist
+1. Überprüfen Sie, ob „Read all files and folders“ in den Application Scopes aktiviert ist
+2. Überprüfen Sie, ob der App Access Level auf „App + Enterprise Access“ gesetzt ist
 3. Überprüfen Sie, ob tatsächlich Dateien im Box-Speicher existieren
 4. Überprüfen Sie, ob das Service-Konto die entsprechenden Berechtigungen hat
 

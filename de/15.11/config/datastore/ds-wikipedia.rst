@@ -44,14 +44,14 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugin" oder führen Sie ``bin/fess-setup install plugin fess-ds-wikipedia`` aus
+Installieren Sie über die Verwaltungsoberfläche unter „System“ → „Plugin“ oder führen Sie ``bin/fess-setup install plugin fess-ds-wikipedia`` aus
 und starten Sie |Fess| neu.
 Weitere Details finden Sie unter :doc:`../../admin/plugin-guide`.
 
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ → „Datenspeicher“ → „Neu erstellen“.
 
 Grundeinstellungen
 ------------------

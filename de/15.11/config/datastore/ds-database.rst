@@ -34,9 +34,9 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Methode 1: Installation über die Administrationsoberfläche
+Methode 1: Installation über die Verwaltungsoberfläche
 
-1. "System" -> "Plugin" öffnen
+1. „System“ → „Plugin“ öffnen
 2. JAR-Datei hochladen
 3. |Fess| neu starten
 
@@ -47,7 +47,7 @@ Methode 2: JAR-Datei direkt platzieren
     # Herunterladen aus dem CodeLibs-Repository
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-db/X.X.X/fess-ds-db-X.X.X.jar
 
-    # Platzieren (dasselbe Verzeichnis, in das auch über die Administrationsoberfläche installiert wird)
+    # Platzieren (dasselbe Verzeichnis, in das auch über die Verwaltungsoberfläche installiert wird)
     cp fess-ds-db-X.X.X.jar $FESS_HOME/app/WEB-INF/plugin/
     # oder
     cp fess-ds-db-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
@@ -78,7 +78,7 @@ Starten Sie |Fess| neu, um den Treiber zu laden.
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ → „Datenspeicher“ → „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -349,9 +349,9 @@ Empfohlene Methoden:
 
    Der Wert eines Parameters, dessen Name auf ``app.encrypt.property.pattern`` passt
    (Standard ``.*password|.*key|.*token|.*secret``), wird beim Speichern über die
-   Administrationsoberfläche verschlüsselt und mit dem Präfix ``{cipher}`` abgelegt.
+   Verwaltungsoberfläche verschlüsselt und mit dem Präfix ``{cipher}`` abgelegt.
    ``password`` passt auf dieses Muster und wird daher nicht im Klartext gespeichert,
-   wenn es über die Administrationsoberfläche gesetzt wird.
+   wenn es über die Verwaltungsoberfläche gesetzt wird.
 
 2. Umgebungsvariablen verwenden
 
@@ -482,7 +482,7 @@ Ein erforderlicher Parameter ist nicht gesetzt. Überprüfen Sie das Parameterfe
 Nur einzelne Zeilen schlagen fehl
 ---------------------------------
 
-Eine fehlgeschlagene Zeile bricht das Crawling nicht ab; sie wird unter "Systeminformationen" -> "Fehler-URL"
+Eine fehlgeschlagene Zeile bricht das Crawling nicht ab; sie wird unter „Systeminformationen“ → „Fehler-URL“
 protokolliert. Verwendet wird die Dokument-URL, sofern die Skripte eine erzeugt haben, und
 ``datastore://<ID der Datenspeicher-Konfiguration>/<Zeilennummer>``, wenn nicht.
 
@@ -490,7 +490,7 @@ Dokumente erscheinen nicht in den Suchergebnissen
 -------------------------------------------------
 
 1. Überprüfen Sie, ob die Skripte ``url``, ``title`` und ``content`` setzen
-2. Überprüfen Sie, ob die Groß-/Kleinschreibung der Spaltenbezeichner mit der in den Skripten verwendeten übereinstimmt (siehe "Skript-Einstellungen")
+2. Überprüfen Sie, ob die Groß-/Kleinschreibung der Spaltenbezeichner mit der in den Skripten verwendeten übereinstimmt (siehe „Skript-Einstellungen“)
 3. Überprüfen Sie die Anzahl der Dokumente im Protokoll des Crawl-Jobs
 
 Weiterführende Informationen

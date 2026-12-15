@@ -105,7 +105,7 @@ Die LLM-bezogenen Einstellungen sind auf mehrere Konfigurationsdateien aufgeteil
 Minimalkonfiguration
 --------------------
 
-``system.properties`` (auch über Administration > System > Allgemein konfigurierbar):
+``system.properties`` (auch in der Verwaltungsoberfläche unter System > Allgemein konfigurierbar):
 
 ::
 
@@ -126,12 +126,12 @@ Minimalkonfiguration
     rag.llm.ollama.model=gemma4:e4b
 
 .. note::
-   Die LLM-Anbietereinstellung kann auch über die Administrationsoberfläche (Administration > System > Allgemein) durch Setzen von ``rag.llm.name`` konfiguriert werden.
+   Die LLM-Anbietereinstellung kann auch über die Verwaltungsoberfläche (System > Allgemein) durch Setzen von ``rag.llm.name`` konfiguriert werden.
 
 Empfohlene Konfiguration (Produktionsumgebung)
 ----------------------------------------------
 
-``system.properties`` (auch über Administration > System > Allgemein konfigurierbar):
+``system.properties`` (auch in der Verwaltungsoberfläche unter System > Allgemein konfigurierbar):
 
 ::
 
@@ -535,7 +535,7 @@ Hinweise:
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` bewirkt, dass das Startskript die Plugin-JAR automatisch herunterlädt und in ``app/WEB-INF/plugin/`` ablegt (passen Sie die Version an Ihre |Fess|-Version an)
 - ``-Dfess.config.rag.chat.enabled=true`` aktiviert den KI-Suchmodus
 - ``-Dfess.config.rag.llm.ollama.api.url=...`` legt die URL des Ollama-Servers fest (innerhalb des Docker-Compose-Netzwerks wird der Servicename wie ``ollama01`` aufgelöst)
-- Da der Standard-LLM-Anbieter (``rag.llm.name``) bereits ``ollama`` ist, ist bei ausschließlicher Verwendung von Ollama keine explizite Angabe erforderlich. Beim Wechsel von einem anderen Anbieter fügen Sie ``-Dfess.system.rag.llm.name=ollama`` zu ``FESS_JAVA_OPTS`` hinzu oder konfigurieren Sie den Wert nach dem Start unter Administration > System > Allgemein im Abschnitt „KI-Suche“
+- Da der Standard-LLM-Anbieter (``rag.llm.name``) bereits ``ollama`` ist, ist bei ausschließlicher Verwendung von Ollama keine explizite Angabe erforderlich. Beim Wechsel von einem anderen Anbieter fügen Sie ``-Dfess.system.rag.llm.name=ollama`` zu ``FESS_JAVA_OPTS`` hinzu oder konfigurieren Sie den Wert nach dem Start in der Verwaltungsoberfläche unter System > Allgemein im Abschnitt „KI-Suche“
 - Der Block ``deploy.resources.reservations.devices`` dient der GPU-Nutzung. Wenn Sie keine GPU verwenden (nur CPU), entfernen Sie diesen Block
 
 .. note::
@@ -544,7 +544,7 @@ Hinweise:
 Remote-Ollama-Server
 --------------------
 
-Wenn Ollama auf einem separaten Server als Fess läuft:
+Wenn Ollama auf einem anderen Server als Fess läuft:
 
 ::
 

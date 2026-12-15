@@ -5,7 +5,7 @@ Slack-Konnektor
 Übersicht
 =========
 
-Der Slack-Konnektor bietet die Funktionalität, Channel-Nachrichten aus Slack-Workspaces abzurufen und im |Fess|-Index zu registrieren.
+Der Slack-Konnektor bietet die Funktionalität, Kanalnachrichten aus Slack-Workspaces abzurufen und im |Fess|-Index zu registrieren.
 
 Für diese Funktion ist das Plugin ``fess-ds-slack`` erforderlich.
 
@@ -35,9 +35,9 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugin":
+Installieren Sie über die Verwaltungsoberfläche unter „System“ -> „Plugin“:
 
-1. Laden Sie ``fess-ds-slack-X.X.X.jar`` von Maven Central herunter
+1. Laden Sie ``fess-ds-slack-X.X.X.jar`` aus dem `CodeLibs-Repository <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-slack/>`__ herunter (ab 15.8.0 nicht mehr auf Maven Central verfügbar)
 2. Laden Sie es über die Plugin-Verwaltungsoberfläche hoch und installieren Sie es
 3. Starten Sie |Fess| neu
 
@@ -46,7 +46,7 @@ Weitere Details finden Sie unter :doc:`../../admin/plugin-guide`.
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ -> „Datenspeicher“ -> „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -176,7 +176,7 @@ Steuerung des Crawl-Umfangs sowie die Berechtigungssynchronisierung:
    * - ``max_content_length``
      - Maximale Anzahl an Zeichen, die die Inhaltsextraktion (Tika) aus einer Datei extrahieren darf (Standard: nicht gesetzt, es gilt dann das MIME-Typ-spezifische Limit von |Fess|). ``max_filesize`` ist das übertragungsseitige Limit, das Dateien anhand ihrer Größe bereits vor dem Download ablehnt, während ``max_content_length`` das extraktionsseitige Limit für die nach dem Download extrahierte Textmenge ist; beide wirken unabhängig voneinander. Ein kleineres ``max_filesize`` ersetzt ``max_content_length`` nicht (z. B. kann ein 1-MB-Archiv nach der Extraktion in weit mehr Text resultieren)
    * - ``permission_sync``
-     - Gibt an, ob die Mitgliedschaft in privaten Kanälen in Suchberechtigungen (Rollen) umgewandelt wird (Standard: ``false``). Details siehe Abschnitt "Berechtigungssynchronisierung (ACL)" weiter unten
+     - Gibt an, ob die Mitgliedschaft in privaten Kanälen in Suchberechtigungen (Rollen) umgewandelt wird (Standard: ``false``). Details siehe Abschnitt „Berechtigungssynchronisierung (ACL)“ weiter unten
    * - ``default_permissions``
      - Zusätzliche Berechtigungen, die unabhängig von der Kanalmitgliedschaft allen indexierten Dokumenten zugewiesen werden (Format ``{user}``/``{group}``/``{role}``, kommagetrennt, Standard: leer). Wird nur angewendet, wenn ``permission_sync`` aktiviert ist
 
@@ -234,16 +234,16 @@ Slack-App konfigurieren
 
 Besuchen Sie https://api.slack.com/apps:
 
-1. Klicken Sie auf "Create New App"
-2. Wählen Sie "From scratch"
-3. Geben Sie den App-Namen ein (z.B.: Fess Crawler)
+1. Klicken Sie auf „Create New App“
+2. Wählen Sie „From scratch“
+3. Geben Sie den App-Namen ein (z. B.: Fess Crawler)
 4. Wählen Sie den Workspace
-5. Klicken Sie auf "Create App"
+5. Klicken Sie auf „Create App“
 
 2. OAuth & Permissions konfigurieren
 ------------------------------------
 
-Im Menü "OAuth & Permissions":
+Im Menü „OAuth & Permissions“:
 
 **Fügen Sie zu den Bot Token Scopes hinzu**:
 
@@ -274,11 +274,11 @@ Bei zusätzlicher Synchronisierung von Berechtigungen privater Kanäle (``permis
 3. App installieren
 -------------------
 
-Im Menü "Install App":
+Im Menü „Install App“:
 
-1. Klicken Sie auf "Install to Workspace"
-2. Überprüfen Sie die Berechtigungen und klicken Sie auf "Zulassen"
-3. Kopieren Sie das "Bot User OAuth Token" (beginnt mit ``xoxb-``)
+1. Klicken Sie auf „Install to Workspace“
+2. Überprüfen Sie die Berechtigungen und klicken Sie auf „Zulassen“
+3. Kopieren Sie das „Bot User OAuth Token“ (beginnt mit ``xoxb-``)
 
 .. note::
    Normalerweise wird das Bot User OAuth Token verwendet, das mit ``xoxb-`` beginnt,
@@ -291,8 +291,8 @@ Fügen Sie die App zu den zu crawlenden Kanälen hinzu:
 
 1. Öffnen Sie den Kanal in Slack
 2. Klicken Sie auf den Kanalnamen
-3. Wählen Sie den Tab "Integrationen"
-4. Klicken Sie auf "App hinzufügen"
+3. Wählen Sie den Tab „Integrationen“
+4. Klicken Sie auf „App hinzufügen“
 5. Fügen Sie die erstellte App hinzu
 
 Berechtigungssynchronisierung (ACL)
@@ -335,7 +335,7 @@ Fail-Closed-Verhalten
 ---------------------
 
 Ein privater Kanal wird in einem gegebenen Crawl überhaupt nicht indexiert, wenn einer der
-folgenden Fälle zutrifft (dies ist ein "Fail-Closed"-Verhalten: das Risiko besteht in einer
+folgenden Fälle zutrifft (dies ist ein „Fail-Closed“-Verhalten: das Risiko besteht in einer
 Unter-Indexierung, niemals darin, Inhalte versehentlich für alle offenzulegen):
 
 - Das Abrufen der Mitgliederliste des Kanals ist fehlgeschlagen
@@ -366,9 +366,9 @@ Weitere Hinweise
 - Mit ``default_permissions`` können Sie unabhängig von der Kanalmitgliedschaft zusätzliche
   Berechtigungen für jedes Dokument vergeben (wird nur angewendet, wenn ``permission_sync=true``)
 - Bleibt ``permission_sync=false``, während ``include_private=true`` gesetzt ist, wird der
-  Inhalt privater Kanäle ausschließlich anhand der im Feld "Berechtigungen" der
+  Inhalt privater Kanäle ausschließlich anhand der im Feld „Berechtigungen“ der
   Datenspeicher-Konfiguration hinterlegten Berechtigungen indexiert; bleibt dieses Feld leer,
-  ist der Inhalt de facto für alle öffentlich
+  ist der Inhalt faktisch für alle zugänglich
 - Wird ``permission_sync`` erst nachträglich aktiviert, werden bereits durch einen früheren,
   uneingeschränkten Crawl indexierte Inhalte nicht rückwirkend abgesichert. Um Rollen auf diese
   Inhalte anzuwenden, setzen Sie ``permission_sync=true`` und ``role=message.roles`` und
@@ -506,8 +506,8 @@ Skript:
 
 .. note::
 
-   Vergessen Sie ``role=message.roles``, werden die berechneten Rollen nie in den indexierten
-   Dokumenten übernommen. Details siehe "Berechtigungssynchronisierung (ACL)".
+   Wird ``role=message.roles`` vergessen, werden die berechneten Rollen nie in den indexierten
+   Dokumenten übernommen. Details siehe „Berechtigungssynchronisierung (ACL)“.
 
 Fehlerbehebung
 ==============
@@ -523,11 +523,11 @@ Der Slack-Konnektor unterscheidet bei Slack-API-Fehlern drei Arten:
 - **Vorübergehende Fehler** (``ratelimited``, ``internal_error``, ``fatal_error``,
   ``service_unavailable``, ``request_timeout``): Löst sich der Fehler auch durch
   Wiederholungsversuche nicht, schlägt der gesamte Crawl-Job fehl (zum Wiederholungsverhalten
-  siehe "API-Ratenbegrenzung" weiter unten)
+  siehe „API-Ratenbegrenzung“ weiter unten)
 - **Kanalbezogene Fehler** (``channel_not_found``, ``not_in_channel`` usw.): Nur dieser Kanal
   wird mit einer Warnung übersprungen, das Crawling der übrigen Kanäle wird fortgesetzt
 
-In früheren Versionen konnte ein fataler Fehler dennoch als "erfolgreicher" Crawl gemeldet
+In früheren Versionen konnte ein fataler Fehler dennoch als „erfolgreicher“ Crawl gemeldet
 werden, der stillschweigend null oder nur einen Teil der Dokumente indexierte. Diese
 Dreiteilung stellt nun sicher, dass fatale und vorübergehende Fehler stets als Job-Fehlschlag
 gemeldet werden.
@@ -573,19 +573,19 @@ indexiert
 
 1. ``ignore_system_events`` hat den Standardwert ``true``. Bestehen die Nachrichten eines
    Kanals ausschließlich aus Systemereignissen wie ``channel_join``, werden für ihn null
-   Dokumente indexiert (siehe "Erweiterte Parameter")
+   Dokumente indexiert (siehe „Erweiterte Parameter“)
 2. Prüfen Sie, ob tatsächlich Nachrichten im Kanal vorhanden sind
 3. Prüfen Sie, ob die App zum Kanal hinzugefügt wurde
 4. Bei ``permission_sync=true`` wird ein privater Kanal, dessen Mitgliedschaft nicht
    aufgelöst werden kann, in diesem Crawl nicht indexiert (Fail-Closed; siehe
-   "Berechtigungssynchronisierung (ACL)")
+   „Berechtigungssynchronisierung (ACL)“)
 
 .. note::
 
    In früheren Versionen konnte ein fehlender Scope (``missing_scope``) den Crawl dennoch mit
-   null Nachrichten "erfolgreich" abschließen lassen. Fatale Fehler, einschließlich
+   null Nachrichten „erfolgreich“ abschließen lassen. Fatale Fehler, einschließlich
    ``missing_scope``, lassen den gesamten Crawl-Job jetzt fehlschlagen. Schlägt Ihr Job fehl,
-   prüfen Sie stattdessen den folgenden Abschnitt "Fehler wegen fehlender Berechtigungen".
+   prüfen Sie stattdessen den folgenden Abschnitt „Fehler wegen fehlender Berechtigungen“.
 
 Fehler wegen fehlender Berechtigungen
 -------------------------------------

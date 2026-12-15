@@ -128,7 +128,7 @@ Konfigurationsbeispiel (bei direkter Bearbeitung von ``system.properties``):
    ``ldap.security.principal``, ``ldap.account.filter``, ``ldap.group.filter`` und
    alle administrativen Filter verwenden das ``%s``-Format (nicht das ``{0}``-Format).
    Der an die Filter übergebene Benutzername wird in |Fess| intern automatisch
-   gegen LDAP-Injection-Angriffe escapet.
+   gegen LDAP-Injection-Angriffe maskiert.
 
 LDAP-Verwaltungsfunktionen und Verhaltenseinstellungen
 ======================================================
@@ -234,7 +234,7 @@ Steuert das Verhalten bei der Rollen- und Gruppenauflösung nach der Anmeldung.
      - Verwendet das Attribut ``sAMAccountName`` als Gruppenname (für Active Directory).
    * - ``ldap.max.username.length``
      - ``-1``
-     - Ein eingegebener Benutzername, der länger ist, wird auf diese Anzahl der ersten Zeichen gekürzt (gedacht für den 20 Zeichen langen Anmeldenamen eines älteren Active Directory). Der gekürzte Name wird für den Bind, den Benutzernamen, die Rollensuche, die Berechtigungsnamen und die Sitzung verwendet; die Anmeldung wird nie wegen der Länge abgelehnt. Ein negativer Wert (Standard ``-1``) kürzt nicht.
+     - Ist ein eingegebener Benutzername länger als diese Zeichenanzahl, wird er auf seine ersten Zeichen in dieser Anzahl gekürzt (gedacht für den 20 Zeichen langen Anmeldenamen eines älteren Active Directory). Der gekürzte Name wird für den Bind, den Benutzernamen, die Rollensuche, die Berechtigungsnamen und die Sitzung verwendet; die Anmeldung wird nie wegen der Länge abgelehnt. Ein negativer Wert (Standard ``-1``) kürzt nicht.
 
 .. note::
    Bei einer Anmeldung mit LDAP-Benutzername und -Passwort werden Leerzeichen vor und nach dem eingegebenen Benutzernamen entfernt (Leerzeichen innerhalb des Namens bleiben erhalten). Danach wird gekürzt; ein Leerzeichen am Ende des gekürzten Namens wird ebenfalls entfernt.
@@ -272,10 +272,10 @@ bestimmt, wie verglichen wird.
      - Reservierte Administrator-Benutzernamen, durch Kommas getrennt.
    * - ``authentication.admin.users.ignore.case``
      - ``auto``
-     - Wie die reservierten Namen verglichen werden. ``auto`` ignoriert die Groß- und Kleinschreibung nur, wenn ``ldap.provider.url`` gesetzt ist, andernfalls wird exakt verglichen. ``true`` und ``false`` legen es unmittelbar fest.
+     - Wie die reservierten Namen verglichen werden. ``auto`` ignoriert die Groß- und Kleinschreibung nur, wenn ``ldap.provider.url`` gesetzt ist, andernfalls wird exakt verglichen. ``true`` und ``false`` legen den Vergleich ausdrücklich fest.
 
 .. note::
-   Ist ``ldap.provider.url`` gesetzt, ignoriert ``auto`` die Groß- und Kleinschreibung. Ein Verzeichniskonto, dessen Name sich von einem reservierten nur in der Schreibweise unterscheidet, kann sich dann nicht mehr anmelden und wird nicht mehr aus der Administrationsoberfläche in das Verzeichnis synchronisiert. Setzen Sie ``authentication.admin.users.ignore.case=false``, um weiterhin exakt zu vergleichen.
+   Ist ``ldap.provider.url`` gesetzt, ignoriert ``auto`` die Groß- und Kleinschreibung. Ein Verzeichniskonto, dessen Name sich von einem reservierten nur in der Schreibweise unterscheidet, kann sich dann nicht mehr anmelden und wird nicht mehr aus der Verwaltungsoberfläche in das Verzeichnis synchronisiert. Setzen Sie ``authentication.admin.users.ignore.case=false``, um weiterhin exakt zu vergleichen.
 
 .. _local-username-policy:
 
@@ -465,7 +465,7 @@ Gruppen/Rollen können nicht abgerufen werden
 
 1. Ist ``ldap.group.filter`` korrekt?
 2. Ist ``ldap.memberof.attribute`` korrekt (bei Active Directory)?
-3. Befinden sich die Gruppen innerhalb des Suche-Basis-DN?
+3. Befinden sich die Gruppen innerhalb des Such-Basis-DN?
 4. Sind die ``ldap.role.search.*.enabled``-Einstellungen aktiviert?
 
 Benutzerverwaltung über die Verwaltungsoberfläche nicht möglich

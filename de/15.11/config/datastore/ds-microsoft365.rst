@@ -62,7 +62,7 @@ Starten Sie |Fess| nach der Installation neu.
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ -> „Datenspeicher“ -> „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -143,30 +143,30 @@ Azure AD-Anwendungsregistrierung
 
 Öffnen Sie Azure Active Directory unter https://portal.azure.com:
 
-1. Klicken Sie auf "App-Registrierungen" -> "Neue Registrierung"
+1. Klicken Sie auf „App-Registrierungen“ -> „Neue Registrierung“
 2. Geben Sie den Anwendungsnamen ein
 3. Wählen Sie den unterstützten Kontotyp
-4. Klicken Sie auf "Registrieren"
+4. Klicken Sie auf „Registrieren“
 
 2. Client-Secret erstellen
 --------------------------
 
-Unter "Zertifikate und Geheimnisse":
+Unter „Zertifikate und Geheimnisse“:
 
-1. Klicken Sie auf "Neuer geheimer Clientschlüssel"
+1. Klicken Sie auf „Neuer geheimer Clientschlüssel“
 2. Legen Sie Beschreibung und Ablaufdatum fest
-3. Kopieren Sie den Geheimniswert (kann später nicht mehr eingesehen werden)
+3. Kopieren Sie den Wert des Client-Secrets (kann später nicht mehr eingesehen werden)
 
 3. API-Berechtigungen hinzufügen
 --------------------------------
 
-Unter "API-Berechtigungen":
+Unter „API-Berechtigungen“:
 
-1. Klicken Sie auf "Berechtigung hinzufügen"
-2. Wählen Sie "Microsoft Graph"
-3. Wählen Sie "Anwendungsberechtigungen"
+1. Klicken Sie auf „Berechtigung hinzufügen“
+2. Wählen Sie „Microsoft Graph“
+3. Wählen Sie „Anwendungsberechtigungen“
 4. Fügen Sie die erforderlichen Berechtigungen hinzu (siehe unten)
-5. Klicken Sie auf "Administratoreinwilligung erteilen"
+5. Klicken Sie auf „Administratoreinwilligung erteilen“
 
 Erforderliche Berechtigungen nach Datenspeicher
 ===============================================
@@ -514,8 +514,8 @@ SharePoint Pages
 Anwendungsbeispiele
 ===================
 
-Alle OneDrive-Laufwerke crawlen
--------------------------------
+Alle OneDrive-Drives crawlen
+-----------------------------
 
 Parameter:
 

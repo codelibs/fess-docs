@@ -40,7 +40,7 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie es über die Administrationsoberfläche unter "System" -> "Plugin":
+Installieren Sie es über die Verwaltungsoberfläche unter „System“ -> „Plugin“:
 
 1. Laden Sie ``fess-ds-sharepoint-X.X.X.jar`` herunter
 2. Platzieren Sie es unter ``$FESS_HOME/app/WEB-INF/lib`` (oder
@@ -52,8 +52,8 @@ Details finden Sie unter :doc:`../../admin/plugin-guide`.
 Konfiguration
 =============
 
-Konfigurieren Sie diesen Konnektor über die Administrationsoberfläche unter "Crawler" ->
-"Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie diesen Konnektor über die Verwaltungsoberfläche unter „Crawler“ ->
+„Datenspeicher“ -> „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -545,7 +545,7 @@ dieser Konnektor protokolliert bei jedem OAuth-konfigurierten Crawl eine entspre
 Ein Entra-ID-App-Registrierungsflow (per Zertifikat oder Client-Secret) ist hier nicht
 implementiert – nur die veraltete anwendungsspezifische ACS-Authentifizierung.
 
-Bevor OAuth verdrahtet wird, wird nur geprüft, ob ``auth.oauth.client_id`` vorhanden ist;
+Ob OAuth aktiviert wird, richtet sich allein danach, ob ``auth.oauth.client_id`` vorhanden ist;
 ``client_secret``, ``tenant`` und ``realm`` werden bedingungslos gelesen und können, wenn sie
 weggelassen werden, stillschweigend leer bleiben – das lässt den Tokenerwerb scheitern, ohne
 dass eine eigene Validierungsmeldung erscheint.
@@ -577,7 +577,7 @@ SharePoint-Gruppen expandiert und auf Fess-Suchrollen abgebildet:
   AD-Kontoanteil vor dem ``@`` in diesem Claim –, sodass für denselben Benutzer sowohl eine
   Rolle im Entra-ID-Stil als auch eine im AD-Stil hinzugefügt wird. Eine Sicherheitsgruppe, die
   als Azure-Gruppe erkannt wird (anhand eines von mehreren Claim-Stil-Präfixen, darunter die
-  spezielle "Alle"-Gruppe ``spo-grid-all-users``), wird auf dieselbe Weise in beiden Formen
+  spezielle „Alle“-Gruppe ``spo-grid-all-users``), wird auf dieselbe Weise in beiden Formen
   abgebildet.
 - Bei einer **SharePoint-Gruppe** wird deren eigene Mitgliedschaft (Benutzer,
   Sicherheitsgruppen, verschachtelte Gruppen) rekursiv expandiert, wobei eine Schutzmaßnahme
@@ -586,7 +586,7 @@ SharePoint-Gruppen expandiert und auf Fess-Suchrollen abgebildet:
 
 ``default_permissions`` (kommagetrennt) wird **nach** all dem Vorstehenden eingemischt und gilt
 selbst dann, wenn SharePoint für das Element überhaupt keine Rolle zurückgegeben hat – der Fall,
-den sowohl ``role.skip=true`` als auch "SharePoint hat nichts zurückgegeben" erzeugen. Die
+den sowohl ``role.skip=true`` als auch „SharePoint hat nichts zurückgegeben“ erzeugen. Die
 endgültige Rollenliste ist die – dedupliziert – Vereinigung aus der statischen
 Permission-Einstellung der Datenspeicher-Konfiguration, den von SharePoint abgeleiteten Rollen
 (sofern nicht übersprungen) und ``default_permissions``.
@@ -628,8 +628,8 @@ bei ``site.crawl_subsites=true`` ein Wert unter ``1`` gesetzt, schaltet das die 
 ab – es wird dann überhaupt keine Subsite gecrawlt – und dies wird beim Start des Crawls als
 Warnung protokolliert.
 
-Das Aktivieren des Subsite-Crawlings **vervielfacht die Gesamtdauer des Crawls** ungefähr um die
-Anzahl der gefundenen Subsites (begrenzt durch ``site.max_depth``): Jede Subsite erhält ihre
+Das Aktivieren des Subsite-Crawlings **verlängert die Gesamtdauer des Crawls** ungefähr
+proportional zur Anzahl der gefundenen Subsites (begrenzt durch ``site.max_depth``): Jede Subsite erhält ihre
 eigene vollständige Ordner- und Listenauflistung sowie, falls die Tiefenbegrenzung noch nicht
 erreicht ist, ihren eigenen ``webinfos``-Aufruf – zusätzlich zu allem, was der Crawl der
 Root-Site ohnehin schon leistet.
@@ -682,11 +682,11 @@ Zwei Dinge setzen dem tatsächlichen Nutzen zusätzlicher Threads eine Obergrenz
   würde, dass die von dieser Gruppe geschützten Elemente ohne jede ihrer Berechtigungen
   indexiert werden. Sobald eine Gruppe im Cache liegt, ist jeder spätere Zugriff darauf eine
   billige Abfrage; es handelt sich also um **Cold-Cache-Kosten**: Der Crawl einer Site mit vielen
-  unterschiedlichen Gruppen verbringt seine ersten Minuten näher an einem einzelnen Thread als
+  unterschiedlichen Gruppen verbringt seine Anfangsphase näher an einem einzelnen Thread als
   an ``n`` Threads, während eine Site, deren Elemente sich eine Handvoll Gruppen teilen, davon
   kaum etwas merkt. ``role.skip=true``, das überhaupt keine Berechtigungen liest, vermeidet
   diese Kosten vollständig.
-- Die Discovery erfolgt pro Site sequenziell: Die Ordner- und Listenauflistung einer Site bilden
+- Die Ermittlung der Inhalte erfolgt pro Site sequenziell: Die Ordner- und Listenauflistung einer Site bilden
   ein einziges Crawl-Ziel, sodass es für Threads nichts zu verteilen gibt, bis dieses Ziel
   abgeschlossen ist und seine Funde in die Warteschlange eingereiht hat.
 
@@ -823,7 +823,7 @@ Einschränkungen
 ===============
 
 - **Keinerlei inkrementelles oder Delta-Crawling.** Es gibt in diesem Konnektor nirgends ein
-  Change-Token, eine Delta-Query oder eine Filterung nach "zuletzt geändert seit" – jeder
+  Change-Token, eine Delta-Query oder eine Filterung nach „zuletzt geändert seit“ – jeder
   Durchlauf listet vollständig jede Liste, jeden Ordner und jede Datei auf, die er erreichen
   soll. ``delete_old_docs`` steuert lediglich, ob Dokumente, die der aktuelle vollständige Crawl
   nicht erneut gesehen hat, im Nachhinein gelöscht werden; das ist nachträgliches Aufräumen,

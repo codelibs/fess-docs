@@ -115,23 +115,23 @@ Installation von Konnektoren
 Plugin-Installation
 -------------------
 
-Datenspeicher-Konnektor-Plugins können über die Administrationsoberfläche installiert werden.
+Datenspeicher-Konnektor-Plugins können über die Verwaltungsoberfläche installiert werden.
 
-Über die Administrationsoberfläche
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Über die Verwaltungsoberfläche
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. Bei der Administrationsoberfläche anmelden
-2. Zu "System" → "Plugin" navigieren
-3. Auf die Schaltfläche "Installieren" klicken
-4. Das Plugin im Tab "Remote" auswählen (oder im Tab "Lokal" eine JAR-Datei hochladen)
-5. Auf "Installieren" klicken
+1. Bei der Verwaltungsoberfläche anmelden
+2. Zu „System“ → „Plugin“ navigieren
+3. Auf die Schaltfläche „Installieren“ klicken
+4. Das Plugin im Tab „Remote“ auswählen (oder im Tab „Lokal“ eine JAR-Datei hochladen)
+5. Auf „Installieren“ klicken
 6. |Fess| neu starten
 
 
 Grundlagen der Datenspeicher-Konfiguration
 ==========================================
 
-Die Konfiguration der Datenspeicher-Konnektoren erfolgt in der Administrationsoberfläche unter "Crawler" -> "Datenspeicher".
+Die Konfiguration der Datenspeicher-Konnektoren erfolgt in der Verwaltungsoberfläche unter „Crawler“ → „Datenspeicher“.
 
 Gemeinsame Einstellungen
 ------------------------
@@ -146,10 +146,12 @@ Einstellungen, die allen Datenspeicher-Konnektoren gemeinsam sind:
      - Beschreibung
    * - Name
      - Identifikationsname der Konfiguration
+   * - Beschreibung
+     - Beschreibung der Konfiguration
    * - Handler-Name
      - Name des zu verwendenden Konnektor-Handlers (z.B. ``CsvDataStore``)
    * - Parameter
-     - Konnektor-spezifische Konfigurationsparameter (Schlüssel=Wert-Format)
+     - Konnektor-spezifische Konfigurationsparameter (Format key=value)
    * - Skript
      - Mapping-Skript für Index-Felder
    * - Boost
@@ -158,8 +160,6 @@ Einstellungen, die allen Datenspeicher-Konnektoren gemeinsam sind:
      - Zugriffsberechtigungen für die gecrawlten Dokumente
    * - Virtuelle Hosts
      - Virtuelle Hosts, denen diese Konfiguration zugeordnet ist
-   * - Beschreibung
-     - Optionale Beschreibung dieser Konfiguration
    * - Sortierreihenfolge
      - Reihenfolge zur Sortierung der Konfigurationen in der Verwaltungsliste
    * - Aktiviert
@@ -168,7 +168,7 @@ Einstellungen, die allen Datenspeicher-Konnektoren gemeinsam sind:
 Parameter-Einstellungen
 -----------------------
 
-Parameter werden im Format ``Schlüssel=Wert`` mit Zeilenumbrüchen als Trennzeichen angegeben:
+Parameter werden im Format ``key=value`` mit Zeilenumbrüchen als Trennzeichen angegeben:
 
 ::
 

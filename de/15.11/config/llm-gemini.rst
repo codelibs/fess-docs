@@ -47,8 +47,8 @@ API-Schlüssel abrufen
 ---------------------
 
 1. Besuchen Sie `Google AI Studio <https://aistudio.google.com/>`__
-2. Klicken Sie auf "Get API key"
-3. Wählen Sie "Create API key"
+2. Klicken Sie auf „Get API key“
+3. Wählen Sie „Create API key“
 4. Wählen Sie ein Projekt aus oder erstellen Sie ein neues
 5. Speichern Sie den generierten API-Schlüssel sicher
 
@@ -80,7 +80,7 @@ Zur Verwendung von Gemini ist die Installation des Plugins erforderlich.
 Grundeinstellungen
 ==================
 
-Die Auswahl des LLM-Anbieters (``rag.llm.name``) erfolgt über die Administrationsoberfläche oder in ``system.properties``; die Aktivierung der KI-Suchmodus-Funktion und Gemini-spezifische Einstellungen werden in ``fess_config.properties`` vorgenommen.
+Die Auswahl des LLM-Anbieters (``rag.llm.name``) erfolgt über die Verwaltungsoberfläche oder in ``system.properties``; die Aktivierung der KI-Suchmodus-Funktion und Gemini-spezifische Einstellungen werden in ``fess_config.properties`` vorgenommen.
 
 fess_config.properties konfigurieren
 -------------------------------------
@@ -95,12 +95,12 @@ Fügen Sie die Aktivierungseinstellung für die KI-Suchmodus-Funktion in ``app/W
 LLM-Anbieter konfigurieren
 ---------------------------
 
-Der LLM-Anbietername (``rag.llm.name``) wird über die Administrationsoberfläche (Administration > System > Allgemein) oder in ``system.properties`` konfiguriert. Gemini-spezifische Einstellungen werden in ``fess_config.properties`` eingetragen.
+Der LLM-Anbietername (``rag.llm.name``) wird über die Verwaltungsoberfläche (System > Allgemein) oder in ``system.properties`` konfiguriert. Gemini-spezifische Einstellungen werden in ``fess_config.properties`` eingetragen.
 
 Minimalkonfiguration
 ~~~~~~~~~~~~~~~~~~~~
 
-``system.properties`` (auch über Administration > System > Allgemein konfigurierbar):
+``system.properties`` (auch in der Verwaltungsoberfläche unter System > Allgemein konfigurierbar):
 
 ::
 
@@ -123,7 +123,7 @@ Minimalkonfiguration
 Empfohlene Konfiguration (Produktionsumgebung)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``system.properties`` (auch über Administration > System > Allgemein konfigurierbar):
+``system.properties`` (auch in der Verwaltungsoberfläche unter System > Allgemein konfigurierbar):
 
 ::
 
@@ -216,8 +216,8 @@ Authentifizierung
 Der API-Schlüssel wird über den HTTP-Anfrageheader ``x-goog-api-key`` gesendet (die von Google empfohlene Methode).
 Er wird nicht mehr wie zuvor über den Query-Parameter ``?key=...`` an die URL angehängt, sodass der API-Schlüssel nicht in den Zugriffsprotokollen erscheint.
 
-Retry-Verhalten
-===============
+Wiederholungsverhalten
+======================
 
 Anfragen an die Gemini API werden bei folgenden HTTP-Statuscodes automatisch wiederholt:
 
@@ -434,9 +434,9 @@ Hinweise:
 - ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` lässt das ``run.sh`` des Containers das Plugin automatisch herunterladen und in ``app/WEB-INF/plugin/`` installieren
 - ``-Dfess.config.rag.chat.enabled=true`` aktiviert den KI-Suchmodus
 - Die Umgebungsvariable ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` setzt den API-Schlüssel, ``-Dfess.config.rag.llm.gemini.model=...`` wählt das Modell
-- ``-Dfess.system.rag.llm.name=gemini`` wirkt nur als initialer Default, bevor ein Wert in OpenSearch persistiert wurde. Nach dem Start kann der Wert auch unter Administration > System > Allgemein (Abschnitt „KI-Suche“) geändert werden
+- ``-Dfess.system.rag.llm.name=gemini`` wirkt nur als initialer Standardwert, bevor ein Wert in OpenSearch persistiert wurde. Nach dem Start kann der Wert auch in der Verwaltungsoberfläche unter System > Allgemein (Abschnitt „KI-Suche“) geändert werden
 
-Bei Internetzugang über einen Proxy geben Sie die ``http.proxy.*``-Einstellungen von |Fess| über ``FESS_JAVA_OPTS`` an (siehe Abschnitt "HTTP-Proxy verwenden" weiter unten).
+Bei Internetzugang über einen Proxy geben Sie die ``http.proxy.*``-Einstellungen von |Fess| über ``FESS_JAVA_OPTS`` an (siehe Abschnitt „HTTP-Proxy verwenden“ weiter unten).
 
 systemd-Umgebung
 ----------------
@@ -569,7 +569,7 @@ Die Google AI API wird nutzungsbasiert abgerechnet (mit Gratiskontingent).
 .. note::
    Aktuelle Preise und Informationen zum Gratiskontingent finden Sie unter `Google AI Pricing <https://ai.google.dev/pricing>`__.
 
-Gleichzeitige Anfragensteuerung
+Steuerung gleichzeitiger Anfragen
 =================================
 
 In |Fess| kann die Anzahl gleichzeitiger Anfragen an Gemini gesteuert werden.
@@ -611,7 +611,7 @@ Authentifizierungsfehler
 Ratenbegrenzungsfehler
 ----------------------
 
-**Symptom**: "429 Resource has been exhausted"-Fehler
+**Symptom**: Fehler „429 Resource has been exhausted“
 
 **Lösung**:
 

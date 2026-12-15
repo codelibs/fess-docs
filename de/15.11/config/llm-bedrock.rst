@@ -56,7 +56,7 @@ Plugin-Installation
 ===================
 
 Die Bedrock-Integration wird als Plugin ``fess-llm-bedrock`` bereitgestellt.
-Installieren Sie es in der Administrationsoberfläche unter „System“ > „Plugin“ oder legen Sie die JAR-Datei manuell ab und starten Sie |Fess| neu.
+Installieren Sie es in der Verwaltungsoberfläche unter „System“ > „Plugin“ oder legen Sie die JAR-Datei manuell ab und starten Sie |Fess| neu.
 
 ::
 
@@ -68,10 +68,10 @@ Installieren Sie es in der Administrationsoberfläche unter „System“ > „Pl
 Grundeinstellungen
 ==================
 
-Der LLM-Anbieter (``rag.llm.name``) wird über die Administrationsoberfläche (Administration > System > Allgemein) oder in ``system.properties`` ausgewählt.
+Der LLM-Anbieter (``rag.llm.name``) wird über die Verwaltungsoberfläche („System“ > „Allgemein“) oder in ``system.properties`` ausgewählt.
 Die Aktivierung des KI-Suchmodus und die Einstellungen ``rag.llm.bedrock.*`` werden in ``fess_config.properties`` vorgenommen.
 
-``system.properties`` (auch über Administration > System > Allgemein konfigurierbar):
+``system.properties`` (auch über die Verwaltungsoberfläche unter „System“ > „Allgemein“ konfigurierbar):
 
 ::
 
@@ -96,7 +96,7 @@ Mit einem Bedrock-API-Schlüssel anstelle von AWS-Zugangsdaten:
 Einstellungselemente
 ====================
 
-Alle Einstellungselemente des Clients für den KI-Suchmodus. Sie werden in ``fess_config.properties`` (oder als JVM-Optionen ``-Dfess.config.<key>``) vorgenommen.
+Alle Einstellungselemente des Clients für den KI-Suchmodus. Sie werden in ``fess_config.properties`` (oder als JVM-Optionen ``-Dfess.config.<key>``) festgelegt.
 
 .. list-table::
    :header-rows: 1
@@ -182,7 +182,7 @@ API-Schlüssel
 
 Wenn ``rag.llm.bedrock.api.key`` gesetzt ist, wird er als ``Authorization: Bearer <key>`` gesendet.
 Kurzlebige Bedrock-API-Schlüssel laufen ab und sind nur in der Region gültig, in der sie erstellt wurden; langlebige Schlüssel sind an einen IAM-Benutzer gebunden.
-Der Wert wird unter Administration > Systeminformationen maskiert angezeigt, wenn er in ``fess_config.properties`` gesetzt ist (bzw. bei ``content_chunker.embedding.bedrock.api.key`` in ``system.properties``).
+Der Wert wird in der Verwaltungsoberfläche unter „Systeminformationen“ maskiert angezeigt, wenn er in ``fess_config.properties`` gesetzt ist (bzw. bei ``content_chunker.embedding.bedrock.api.key`` in ``system.properties``).
 Wird er als JVM-Option ``-Dfess.config.rag.llm.bedrock.api.key`` übergeben, ist der Wert in der Prozessliste (``ps`` und ``docker top``) sichtbar, und beim Start wird eine Warnung geschrieben. Übergeben Sie ihn stattdessen über die Umgebungsvariable ``FESS_CONFIG_RAG_LLM_BEDROCK_API_KEY`` (siehe :ref:`config-env-override`).
 
 AWS-Zugangsdaten (SigV4)
@@ -199,14 +199,14 @@ Die Zugangsdaten stammen aus der ersten der folgenden Quellen, die sie bereitste
 6. der EC2-Instance-Metadata-Service (Instanzprofil)
 
 Die JVM-Systemeigenschaften (Quelle 1) erreichen nur den Webprozess von |Fess|.
-Die Einbettung von Inhalts-Chunks (Dokumenten) läuft in einem separaten Kindprozess (eigene JVM); verwenden Sie dafür daher Umgebungsvariablen, ein gemeinsames Zugangsdatenprofil oder eine IAM-Rolle oder wiederholen Sie die Optionen ``-Daws.*`` in ``jvm.chunk.options``.
+Das Embedding von Inhalts-Chunks (Dokumenten) läuft in einem separaten Kindprozess (eigene JVM); verwenden Sie dafür daher Umgebungsvariablen, ein gemeinsames Zugangsdatenprofil oder eine IAM-Rolle oder wiederholen Sie die Optionen ``-Daws.*`` in ``jvm.chunk.options``.
 
 Die Region stammt immer aus ``rag.llm.bedrock.region``; ``AWS_REGION`` wird nicht gelesen.
 Profile, die IAM Identity Center (SSO) verwenden, werden nicht unterstützt.
 
 .. warning::
    Bevorzugen Sie eine IAM-Rolle (EC2-Instanzprofil, ECS-Task-Rolle, EKS-Web-Identity) oder die gemeinsame Zugangsdatendatei des Benutzers, unter dem |Fess| läuft.
-   Umgebungsvariablen und JVM-Systemeigenschaften werden unter Administration > Systeminformationen unmaskiert aufgelistet; halten Sie langlebige Schlüssel daher aus ihnen heraus.
+   Umgebungsvariablen und JVM-Systemeigenschaften werden in der Verwaltungsoberfläche unter „Systeminformationen“ unmaskiert aufgelistet; halten Sie langlebige Schlüssel daher aus ihnen heraus.
 
 Der IAM-Principal benötigt ``bedrock:InvokeModel`` (Converse und InvokeModel) sowie ``bedrock:InvokeModelWithResponseStream`` (ConverseStream) für die Modelle, die er verwendet.
 Handelt es sich bei dem Modell um ein Inferenzprofil, erlauben Sie sowohl das Inferenzprofil als auch die Foundation-Modelle, an die es weiterleitet.
@@ -344,8 +344,8 @@ Anders als ``rag.llm.bedrock.*`` werden diese Schlüssel nicht aus ``fess_config
      - Obergrenze einer einzelnen Backoff-Wartezeit, ``Retry-After`` eingeschlossen (in Millisekunden)
      - ``60000``
 
-``content_chunker.embedding.dimension`` muss eine Größe sein, die das Modell erzeugt (siehe `Unterstützte Modelle`_); andernfalls wird der Embedding-Anbieter mit einer ERROR-Meldung als nicht verfügbar gemeldet.
-Dokumente werden mit Coheres ``input_type=search_document`` und Anfragen mit ``search_query`` eingebettet.
+``content_chunker.embedding.dimension`` muss eine Dimensionszahl sein, die das Modell ausgeben kann (siehe `Unterstützte Modelle`_); andernfalls wird der Embedding-Anbieter mit einer ERROR-Meldung als nicht verfügbar gemeldet.
+Dokumente werden mit Coheres ``input_type=search_document`` und Abfragen mit ``search_query`` eingebettet.
 Cohere Embed v3 akzeptiert höchstens 2048 Zeichen pro Text. Bedrock weist einen längeren Text mit ``400 ValidationException`` ab, unabhängig davon, was ``truncate`` festlegt; das Plugin kürzt oder teilt Texte nicht.
 ``truncate`` (``END``, wenn nicht gesetzt) gilt nur für einen Text innerhalb von 2048 Zeichen, der 512 Tokens überschreitet.
 
@@ -381,7 +381,7 @@ Debug-Einstellungen
 -------------------
 
 Aktivieren Sie DEBUG für ``org.codelibs.fess.llm.bedrock``, um die Anfrage- und Antwortkörper des KI-Suchmodus sowie den Grund zu protokollieren, warum AWS-Zugangsdaten nicht aufgelöst werden konnten.
-DEBUG für ``org.codelibs.fess.embedding.bedrock`` protokolliert, wie der Anfragetext normalisiert wurde, sowie denselben Grund für die Zugangsdaten; Embedding-Anfragen werden nicht protokolliert.
+DEBUG für ``org.codelibs.fess.embedding.bedrock`` protokolliert, wie der Abfragetext normalisiert wurde, sowie denselben Grund für die Zugangsdaten; Embedding-Anfragen werden nicht protokolliert.
 API-Schlüssel, AWS-Zugangsdaten und Signaturen werden von diesen Loggern nie geschrieben.
 
 .. warning::

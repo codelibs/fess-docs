@@ -22,7 +22,7 @@ Unterstützte Objekte
 Liste der Standardobjekte
 --------------------------
 
-Die folgenden Standardobjekte werden gecrawlt. "Objektname" ist der Bezeichner, der im Feldmapping verwendet wird (z.B. ``<Objektname>.title``); ``object.type`` ist der Objekttyp-Wert, den Sie in Skripten referenzieren können.
+Die folgenden Standardobjekte werden gecrawlt. „Objektname“ ist der Bezeichner, der im Feldmapping verwendet wird (z.B. ``<Objektname>.title``); ``object.type`` ist der Objekttyp-Wert, den Sie in Skripten referenzieren können.
 
 .. list-table::
    :header-rows: 1
@@ -112,14 +112,14 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugin".
+Installieren Sie über die Verwaltungsoberfläche unter „System“ → „Plugin“.
 
 Weitere Details finden Sie unter :doc:`../../admin/plugin-guide`.
 
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ → „Datenspeicher“ → „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -214,18 +214,6 @@ Parameterliste
    * - ``custom``
      - Nein
      - Namen benutzerdefinierter Objekte (kommagetrennt)
-   * - ``<Objekt>.title``
-     - Nein
-     - Feldname für Titel
-   * - ``<Objekt>.contents``
-     - Nein
-     - Feldnamen für Inhalt (kommagetrennt)
-   * - ``<Objekt>.descriptions``
-     - Nein
-     - Feldnamen für Beschreibung (kommagetrennt)
-   * - ``<Objekt>.thumbnail``
-     - Nein
-     - Feldname für Thumbnail
    * - ``include_pattern``
      - Nein
      - URL-Filter Einschlussmuster (Regex)
@@ -239,14 +227,26 @@ Parameterliste
      - Nein
      - HTTP-Proxy-Hostname
    * - ``proxy_port``
-     - Wenn proxy_host gesetzt
+     - wenn proxy_host gesetzt ist
      - HTTP-Proxy-Port
    * - ``connection_timeout``
      - Nein
      - Verbindungs-Timeout jeder Anfrage an Salesforce in Millisekunden (Standard: 20000, 0: kein Timeout)
    * - ``read_timeout``
      - Nein
-     - Lese-Timeout jeder Anfrage an Salesforce in Millisekunden (Standard: 0, kein Timeout). Eine abgelaufene Anfrage überspringt das Objekt oder bricht den Crawl ab. In diesem Lauf nicht erneut gecrawlte Dokumente werden als veraltet gelöscht, sofern sie kein Ablaufdatum haben
+     - Lese-Timeout jeder Anfrage an Salesforce in Millisekunden (Standard: 0, kein Timeout). Läuft das Timeout einer Anfrage ab, wird das Objekt übersprungen oder der Crawl abgebrochen. In diesem Lauf nicht erneut gecrawlte Dokumente werden als veraltet gelöscht, sofern sie kein Ablaufdatum haben
+   * - ``<Objekt>.title``
+     - Nein
+     - Feldname für Titel
+   * - ``<Objekt>.contents``
+     - Nein
+     - Feldnamen für Inhalt (kommagetrennt)
+   * - ``<Objekt>.descriptions``
+     - Nein
+     - Feldnamen für Beschreibung (kommagetrennt)
+   * - ``<Objekt>.thumbnail``
+     - Nein
+     - Feldname für Thumbnail
 
 Skript-Einstellungen
 --------------------
@@ -298,29 +298,29 @@ Salesforce Connected App konfigurieren
 
 Im Salesforce Setup:
 
-1. Öffnen Sie "App-Manager"
-2. Klicken Sie auf "Neue verbundene App"
+1. Öffnen Sie „App-Manager“
+2. Klicken Sie auf „Neue verbundene App“
 3. Geben Sie die grundlegenden Informationen ein:
 
    - Name der verbundenen App: Fess Crawler
    - API-Name: Fess_Crawler
    - Kontakt-E-Mail: your-email@example.com
 
-4. Aktivieren Sie "API aktivieren (OAuth-Einstellungen aktivieren)"
+4. Aktivieren Sie „API aktivieren (OAuth-Einstellungen aktivieren)“
 
 2. OAuth Token-Authentifizierung konfigurieren (empfohlen)
 ----------------------------------------------------------
 
 In den OAuth-Einstellungen:
 
-1. Aktivieren Sie "Digitale Signatur verwenden"
+1. Aktivieren Sie „Digitale Signatur verwenden“
 2. Laden Sie ein Zertifikat hoch (im folgenden Schritt erstellt)
 3. Ausgewählte OAuth-Bereiche:
 
    - Full access (full)
    - Perform requests on your behalf at any time (refresh_token, offline_access)
 
-4. Klicken Sie auf "Speichern"
+4. Klicken Sie auf „Speichern“
 5. Kopieren Sie den Consumer Key
 
 Zertifikaterstellung:
@@ -349,23 +349,23 @@ In den OAuth-Einstellungen:
    - Full access (full)
    - Perform requests on your behalf at any time (refresh_token, offline_access)
 
-3. Klicken Sie auf "Speichern"
+3. Klicken Sie auf „Speichern“
 4. Kopieren Sie Consumer Key und Consumer Secret
 
 Sicherheitstoken abrufen:
 
 1. Öffnen Sie die persönlichen Einstellungen in Salesforce
-2. Klicken Sie auf "Mein Sicherheitstoken zurücksetzen"
+2. Klicken Sie auf „Mein Sicherheitstoken zurücksetzen“
 3. Kopieren Sie das per E-Mail gesendete Token
 
 4. Connected App genehmigen
 ---------------------------
 
-Unter "Verwalten" -> "Verbundene Apps verwalten":
+Unter „Verwalten“ → „Verbundene Apps verwalten“:
 
 1. Wählen Sie die erstellte Connected App
-2. Klicken Sie auf "Bearbeiten"
-3. Ändern Sie "Zulässige Benutzer" auf "Vom Administrator genehmigte Benutzer sind vorab genehmigt"
+2. Klicken Sie auf „Bearbeiten“
+3. Ändern Sie „Zulässige Benutzer“ auf „Vom Administrator genehmigte Benutzer sind vorab genehmigt“
 4. Weisen Sie Profile oder Berechtigungssets zu
 
 Benutzerdefinierte Objekte konfigurieren
@@ -399,14 +399,14 @@ Feldmapping-Regeln
 - ``<Objektname>.title`` - Feld für Titel (einzelnes Feld)
 - ``<Objektname>.contents`` - Felder für Inhalt (mehrere kommagetrennt)
 - ``<Objektname>.descriptions`` - Felder für Beschreibung (mehrere kommagetrennt)
-- ``<Objektname>.thumbnail`` - Feld für Thumbnail (einzelnes Feld)
+- ``<Objektname>.thumbnail`` - Feld für Thumbnail
 
 .. note::
 
    Beim Feldmapping für Standardobjekte wird der UPPER_SNAKE_CASE-Objektname verwendet
-   (der Wert aus der Spalte "Objektname" in der `Liste der Standardobjekte`_)
+   (der Wert aus der Spalte „Objektname“ in der `Liste der Standardobjekte`_)
    (z.B. ``ACCOUNT.title=Name``, ``DAND_B_COMPANY.title=Name``).
-   Bei benutzerdefinierten Objekten wird der API-Referenzname direkt verwendet (z.B. ``Product__c.title=Name``).
+   Bei benutzerdefinierten Objekten wird der API-Name direkt verwendet (z.B. ``Product__c.title=Name``).
 
 Anwendungsbeispiele
 ===================
@@ -516,7 +516,7 @@ Authentifizierungsfehler
    - Überprüfen Sie das Sicherheitstoken
    - Überprüfen Sie, dass Passwort und Sicherheitstoken nicht verkettet sind (separat konfigurieren)
 
-3. Gemeinsam:
+3. Allgemein:
 
    - Überprüfen Sie, ob base_url korrekt ist (Produktions- oder Sandbox-Umgebung)
    - Überprüfen Sie, ob die Connected App genehmigt wurde
@@ -538,9 +538,9 @@ Name des benutzerdefinierten Objekts
 
 API-Namen des benutzerdefinierten Objekts ermitteln:
 
-1. Öffnen Sie "Objekt-Manager" im Salesforce Setup
+1. Öffnen Sie „Objekt-Manager“ im Salesforce Setup
 2. Wählen Sie das benutzerdefinierte Objekt
-3. Kopieren Sie den "API-Namen" (endet normalerweise mit ``__c``)
+3. Kopieren Sie den „API-Namen“ (endet normalerweise mit ``__c``)
 
 Beispiel:
 
@@ -552,9 +552,9 @@ Feldname ermitteln
 
 API-Namen des benutzerdefinierten Felds ermitteln:
 
-1. Öffnen Sie "Felder und Beziehungen" des Objekts
+1. Öffnen Sie „Felder und Beziehungen“ des Objekts
 2. Wählen Sie das benutzerdefinierte Feld
-3. Kopieren Sie den "Feldnamen" (endet normalerweise mit ``__c``)
+3. Kopieren Sie den „Feldnamen“ (endet normalerweise mit ``__c``)
 
 Beispiel:
 

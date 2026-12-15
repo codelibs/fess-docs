@@ -28,14 +28,14 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugin".
+Installieren Sie über die Verwaltungsoberfläche unter „System“ -> „Plugin“.
 
 Weitere Details finden Sie unter :doc:`../../admin/plugin-guide`.
 
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ -> „Datenspeicher“ -> „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -190,10 +190,10 @@ GitHub Personal Access Token
 
 Besuchen Sie https://github.com/settings/tokens:
 
-1. Klicken Sie auf "Generate new token" -> "Generate new token (classic)"
+1. Klicken Sie auf „Generate new token“ -> „Generate new token (classic)“
 2. Geben Sie den Token-Namen ein (z.B.: Fess Crawler)
-3. Aktivieren Sie unter Scopes "repo"
-4. Klicken Sie auf "Generate token"
+3. Aktivieren Sie unter Scopes „repo“
+4. Klicken Sie auf „Generate token“
 5. Kopieren Sie das generierte Token
 
 2. Das Token als Passwort angeben
@@ -214,8 +214,8 @@ GitLab Private Token
 Unter GitLab User Settings -> Access Tokens:
 
 1. Geben Sie den Token-Namen ein
-2. Aktivieren Sie unter Scopes "read_repository"
-3. Klicken Sie auf "Create personal access token"
+2. Aktivieren Sie unter Scopes „read_repository“
+3. Klicken Sie auf „Create personal access token“
 4. Kopieren Sie das generierte Token
 
 2. Das Token als Passwort angeben
@@ -241,7 +241,7 @@ Geben Sie Anmeldedaten über die Parameter ``username`` und ``password`` an, ans
 Anmeldedaten werden nur verwendet, wenn sowohl ``username`` als auch ``password`` angegeben sind.
 
 .. warning::
-   Geben Sie in ``uri`` keine Anmeldedaten an (zum Beispiel ``https://<token>@github.com/...``). ``uri`` wird nicht verschlüsselt und in den Datenspeicher-Einstellungen der Administrationsoberfläche sowie in der Admin-API unverändert angezeigt. ``password`` wird beim Speichern verschlüsselt. Eine Einstellung mit in der URI eingebetteten Anmeldedaten funktioniert weiterhin, sollte aber auf ``username`` und ``password`` aufgeteilt werden.
+   Geben Sie in ``uri`` keine Anmeldedaten an (zum Beispiel ``https://<token>@github.com/...``). ``uri`` wird nicht verschlüsselt und in den Datenspeicher-Einstellungen der Verwaltungsoberfläche sowie in der Admin-API unverändert angezeigt. ``password`` wird beim Speichern verschlüsselt. Eine Einstellung mit in der URI eingebetteten Anmeldedaten funktioniert weiterhin, sollte aber auf ``username`` und ``password`` aufgeteilt werden.
 
 .. note::
    Der Git-Konnektor unterstützt ausschließlich HTTP/HTTPS-Authentifizierung (Benutzername und Passwort oder ein Zugriffstoken). SSH-Schlüssel-Authentifizierung (URIs im Stil ``git@...``) wird nicht unterstützt. Verwenden Sie eine URI im HTTPS-Format.
@@ -402,32 +402,25 @@ Parameter:
     uri=https://github.com/codelibs/fess.git
     base_url=https://github.com/codelibs/fess/blob/main/
     extractors=text/markdown:textExtractor,text/plain:textExtractor,
+    include_pattern=.*\.(md|txt)
 
 Skript:
 
 ::
 
-    if (mimetype.startsWith("text/")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-    }
+    url=url
+    title=name
+    content=content
+    last_modified=timestamp
 
 Nur bestimmte Verzeichnisse crawlen
 -----------------------------------
 
-Filterung im Skript:
+Filterung mit ``include_pattern`` (ein regulärer Ausdruck, der auf den gesamten Dateipfad passen muss):
 
 ::
 
-    if (path.startsWith("docs/") || path.startsWith("README")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-        mimetype=mimetype
-    }
+    include_pattern=docs/.*|README.*
 
 Fehlerbehebung
 ==============

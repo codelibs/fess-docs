@@ -48,7 +48,7 @@ Verhaltensänderungen
    * - ``default_permissions`` ist jetzt ein Rückfallwert, keine Ergänzung
      - Ein Dokument mit auflösbarer ACL erhält nur diese ACL, nicht mehr die Vereinigung aus ACL und ``default_permissions``. Das Ergebnis ist strikt restriktiver.
    * - Eine reine Link-Freigabe vergibt keine Suchrolle mehr
-     - Eine ``domain``- oder ``anyone``-Berechtigung mit ``allowFileDiscovery=false`` bedeutet "jeder, der über den Link verfügt"; Drive selbst macht solche Dateien ebenfalls nicht über die Suche auffindbar.
+     - Eine ``domain``- oder ``anyone``-Berechtigung mit ``allowFileDiscovery=false`` bedeutet „jeder, der über den Link verfügt“; Drive selbst macht solche Dateien ebenfalls nicht über die Suche auffindbar.
    * - Ein Dokument, dessen ACL nichts ergibt, wird übersprungen, statt ohne Rollen indiziert zu werden
      - Setzen Sie ``default_permissions``, um solche Dokumente weiterhin zu indizieren. Bisher waren sie für jeden Benutzer sichtbar, da eine leere Rollenliste den Berechtigungsfilter deaktiviert.
    * - ``fields`` hat nicht mehr den Standardwert ``*``, sondern eine explizite Feldliste
@@ -64,8 +64,8 @@ Neue Funktionen
 ---------------
 
 - ``crawl_target`` bestimmt, was gecrawlt wird: die Sicht des Dienstkontos selbst
-  (``legacy``), jede freigegebene Ablage der Domain (``shared_drives``), die "Meine
-  Ablage" jedes Verzeichnisbenutzers (``users``) oder beides (``both``). Siehe
+  (``legacy``), jede freigegebene Ablage der Domain (``shared_drives``), die „Meine
+  Ablage“ jedes Verzeichnisbenutzers (``users``) oder beides (``both``). Siehe
   `Crawl-Ziel`_.
 - Elemente in freigegebenen Ablagen erhalten jetzt die korrekte ACL. Siehe
   `Berechtigungen und Zugriffskontrolle`_.
@@ -108,16 +108,16 @@ Methode 1: JAR-Datei direkt platzieren
     # oder
     cp fess-ds-gsuite-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
 
-Methode 2: Über die Administrationsoberfläche installieren
+Methode 2: Über die Verwaltungsoberfläche installieren
 
-1. Öffnen Sie "System" -> "Plugin"
+1. Öffnen Sie „System“ -> „Plugin“
 2. Laden Sie die JAR-Datei hoch
 3. Starten Sie |Fess| neu
 
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ -> „Datenspeicher“ -> „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -181,7 +181,7 @@ Parameterliste
      - Google Drive API-Suchabfragezeichenfolge. Wird nicht auf den Änderungs-Feed des inkrementellen Crawlings angewendet.
    * - ``corpora``
      - Nein
-     - Zu durchsuchende Korpora. Standard: ``allDrives``. Wird nur von ``crawl_target=legacy`` ausgewertet und hat daher beim Standardziel keine Wirkung: ``shared_drives`` listet jede Ablage mit ``drive`` und ``users`` jede "Meine Ablage" mit ``user`` auf, beides fest vorgegeben.
+     - Zu durchsuchende Korpora. Standard: ``allDrives``. Wird nur von ``crawl_target=legacy`` ausgewertet und hat daher beim Standardziel keine Wirkung: ``shared_drives`` listet jede Ablage mit ``drive`` und ``users`` jede „Meine Ablage“ mit ``user`` auf, beides fest vorgegeben.
    * - ``spaces``
      - Nein
      - Zu durchsuchende Bereiche (Google Drive API ``spaces``-Parameter, z.B. ``drive``, ``appDataFolder``). Standard: nicht gesetzt (API-Standard). Wird von ``crawl_target=legacy`` und ``users`` verwendet; bei ``shared_drives`` ignoriert.
@@ -284,7 +284,7 @@ bestimmt deshalb, wessen Sicht auf Drive gecrawlt wird.
    * - ``shared_drives``
      - Standard. Jede freigegebene Ablage der Domain wird ermittelt und einzeln durchlaufen.
    * - ``users``
-     - Jeder Benutzer des Verzeichnisses wird über das Admin SDK ermittelt, und die "Meine Ablage" jedes Benutzers wird durch Übernahme seiner Identität durchlaufen.
+     - Jeder Benutzer des Verzeichnisses wird über das Admin SDK ermittelt, und die „Meine Ablage“ jedes Benutzers wird durch Übernahme seiner Identität durchlaufen.
    * - ``both``
      - ``shared_drives``, gefolgt von ``users``. Eine Datei, die in mehreren Bereichen erscheint, wird nur einmal indiziert.
 
@@ -361,7 +361,7 @@ sofort gemeldet.
 Eine Dateiauflistung, die nicht abgeschlossen werden konnte, bricht nicht mehr den gesamten
 Crawl ab: Die übrigen freigegebenen Ablagen und Benutzer werden weiterhin gecrawlt, und der
 Fehler wird im Crawler-Protokoll und in der Fehler-URL-Liste der
-Administrationsoberfläche festgehalten.
+Verwaltungsoberfläche festgehalten.
 
 Skript-Einstellungen
 --------------------
@@ -499,22 +499,22 @@ Besuchen Sie https://console.cloud.google.com/:
 2. Google Drive API aktivieren
 ------------------------------
 
-Unter "APIs und Dienste" -> "Bibliothek":
+Unter „APIs und Dienste“ -> „Bibliothek“:
 
-1. Suchen Sie nach "Google Drive API"
-2. Klicken Sie auf "Aktivieren"
-3. Aktivieren Sie außerdem "Admin SDK API", wenn ``crawl_target`` ``users`` oder ``both`` ist
+1. Suchen Sie nach „Google Drive API“
+2. Klicken Sie auf „Aktivieren“
+3. Aktivieren Sie außerdem „Admin SDK API“, wenn ``crawl_target`` ``users`` oder ``both`` ist
 
 3. Dienstkonto erstellen
 ------------------------
 
-Unter "APIs und Dienste" -> "Anmeldedaten":
+Unter „APIs und Dienste“ -> „Anmeldedaten“:
 
-1. Wählen Sie "Anmeldedaten erstellen" -> "Dienstkonto"
+1. Wählen Sie „Anmeldedaten erstellen“ -> „Dienstkonto“
 2. Geben Sie den Dienstkontonamen ein (z.B.: fess-crawler)
-3. Klicken Sie auf "Erstellen und fortfahren"
+3. Klicken Sie auf „Erstellen und fortfahren“
 4. Rolle ist nicht erforderlich (überspringen)
-5. Klicken Sie auf "Fertig"
+5. Klicken Sie auf „Fertig“
 
 4. Dienstkonto-Schlüssel erstellen
 ----------------------------------
@@ -522,8 +522,8 @@ Unter "APIs und Dienste" -> "Anmeldedaten":
 Beim erstellten Dienstkonto:
 
 1. Klicken Sie auf das Dienstkonto
-2. Öffnen Sie den Tab "Schlüssel"
-3. "Schlüssel hinzufügen" -> "Neuen Schlüssel erstellen"
+2. Öffnen Sie den Tab „Schlüssel“
+3. „Schlüssel hinzufügen“ -> „Neuen Schlüssel erstellen“
 4. Wählen Sie JSON-Format
 5. Speichern Sie die heruntergeladene JSON-Datei
 
@@ -532,18 +532,18 @@ Beim erstellten Dienstkonto:
 
 In den Dienstkonto-Einstellungen:
 
-1. Aktivieren Sie "Domain-weite Delegierung aktivieren"
-2. Klicken Sie auf "Speichern"
-3. Kopieren Sie die "OAuth 2.0-Client-ID"
+1. Aktivieren Sie „Domain-weite Delegierung aktivieren“
+2. Klicken Sie auf „Speichern“
+3. Kopieren Sie die „OAuth 2-Client-ID“
 
 6. In der Google Workspace-Admin-Konsole genehmigen
 ---------------------------------------------------
 
 Besuchen Sie https://admin.google.com/:
 
-1. Öffnen Sie "Sicherheit" -> "Zugriffs- und Datenverwaltung" -> "API-Steuerung"
-2. Wählen Sie "Domain-weite Delegierung"
-3. Klicken Sie auf "Neu hinzufügen"
+1. Öffnen Sie „Sicherheit“ -> „Zugriffs- und Datenverwaltung“ -> „API-Steuerung“
+2. Wählen Sie „Domain-weite Delegierung“
+3. Klicken Sie auf „Neu hinzufügen“
 4. Geben Sie die Client-ID ein
 5. Geben Sie den OAuth-Bereich ein:
 
@@ -557,7 +557,7 @@ Besuchen Sie https://admin.google.com/:
 
        https://www.googleapis.com/auth/drive.readonly,https://www.googleapis.com/auth/admin.directory.user.readonly
 
-6. Klicken Sie auf "Autorisieren"
+6. Klicken Sie auf „Autorisieren“
 
 .. warning::
 
@@ -637,7 +637,7 @@ Skript:
     role=file.roles
     filename=file.name
 
-Die "Meine Ablage" jedes Benutzers crawlen
+Die „Meine Ablage“ jedes Benutzers crawlen
 ------------------------------------------
 
 Parameter:
@@ -869,9 +869,9 @@ Freigegebene Ablagen crawlen
 Mit ``crawl_target=legacy`` muss das Dienstkonto jeder freigegebenen Ablage hinzugefügt werden:
 
 1. Öffnen Sie die freigegebene Ablage in Google Drive
-2. Klicken Sie auf "Mitglieder verwalten"
+2. Klicken Sie auf „Mitglieder verwalten“
 3. Fügen Sie die E-Mail-Adresse des Dienstkontos hinzu
-4. Setzen Sie die Berechtigungsstufe auf "Betrachter"
+4. Setzen Sie die Berechtigungsstufe auf „Betrachter“
 
 Bei großen Dateimengen
 ----------------------
@@ -960,7 +960,7 @@ Skript:
 Einschränkungen
 ===============
 
-- Das Signal "entfernt" von Drive umfasst neben einer Löschung auch den Verlust des
+- Das Signal „entfernt“ von Drive umfasst neben einer Löschung auch den Verlust des
   Zugriffs. Mit ``crawl_target=users`` oder ``both`` führt der Entzug des Zugriffs eines
   Benutzers dazu, dass das Dokument aus dem Index entfernt wird, obwohl ein anderer
   Benutzer es weiterhin lesen kann. Es kehrt bei der nächsten Änderung dieser Datei oder
