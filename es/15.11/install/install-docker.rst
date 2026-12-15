@@ -478,7 +478,7 @@ Si desea utilizar un clúster de OpenSearch existente, inicie solo con ``compose
    ``SEARCH_ENGINE_USERNAME`` y ``SEARCH_ENGINE_PASSWORD``.
 
 Otros Overlays y Configuraciones
-=================================
+--------------------------------
 
 El repositorio ``docker-fess`` incluye, además de lo anterior, archivos Compose y directorios para otros usos.
 
