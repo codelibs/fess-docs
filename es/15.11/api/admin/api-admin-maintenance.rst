@@ -10,7 +10,7 @@ La API de Maintenance ejecuta con un token de acceso las operaciones de la pági
 Autenticación
 =============
 
-El acceso a esta API requiere autenticación mediante un token de acceso. Especifique el token de acceso en la cabecera de la solicitud.
+El acceso a esta API requiere autenticación mediante un token de acceso. Especifique el token de acceso en el encabezado de la solicitud.
 
 ::
 
@@ -257,7 +257,7 @@ Establezca en ``true`` al menos uno de los campos ``rebuild_config_index``, ``re
 Descargar información de diagnóstico
 ====================================
 
-Devuelve el mismo archivo zip de diagnóstico que la descarga de registros de la página de mantenimiento. Para saber qué archivos contiene, consulte :doc:`../../admin/maintenance-guide`.
+Devuelve el mismo archivo zip de diagnóstico que el botón «Descargar registros» de la página de mantenimiento. Para saber qué archivos contiene, consulte :doc:`../../admin/maintenance-guide`.
 
 Solicitud
 ---------

@@ -16,7 +16,7 @@ Autenticación
 =============
 
 El acceso a esta API requiere autenticación mediante un token de acceso. Especifique el token de acceso
-en la cabecera de la solicitud.
+en el encabezado de la solicitud.
 
 ::
 

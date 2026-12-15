@@ -5,7 +5,7 @@ API de Plugin
 Visión General
 ==============
 
-La API de Plugin es para gestionar los plugins (artefactos) de |Fess|.
+La API de Plugin es una API para gestionar los plugins (artefactos) de |Fess|.
 Permite obtener la lista de plugins instalados y de plugins instalables, así como instalar y eliminar plugins.
 
 URL Base
@@ -53,7 +53,7 @@ cuyos elementos son objetos con los siguientes campos.
    * - ``type``
      - ID de tipo del artefacto. Puede ser uno de: ``fess-ds`` (almacén de datos),
        ``fess-ingest`` (Ingest), ``fess-script`` (script), ``fess-webapp`` (aplicación web),
-       ``fess-thumbnail`` (miniatura), ``fess-crawler`` (crawler), ``fess-llm`` (LLM),
+       ``fess-thumbnail`` (miniatura), ``fess-crawler`` (rastreador), ``fess-llm`` (LLM),
        ``fess-storage`` (almacenamiento), ``fess-sso`` (SSO),
        ``jar`` (JAR de propósito general no incluido en los anteriores). ``fess-theme`` se eliminó en
        15.9, y un JAR ``fess-theme-*`` se trata como ``jar``.

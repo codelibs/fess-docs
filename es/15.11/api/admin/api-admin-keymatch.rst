@@ -5,7 +5,7 @@ API de KeyMatch
 Visión General
 ==============
 
-La API de KeyMatch es para gestionar las coincidencias de claves (vinculación de palabras clave de búsqueda con resultados) de |Fess|.
+La API de KeyMatch es una API para gestionar las coincidencias de claves (vinculación de palabras clave de búsqueda con resultados) de |Fess|.
 Permite que documentos específicos aparezcan en los primeros lugares para determinadas palabras clave.
 
 URL Base

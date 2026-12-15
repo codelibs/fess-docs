@@ -288,7 +288,7 @@ En la actualización, además de los campos de creación, los siguientes campos 
    * - ``version_no``
      - Integer
      - Sí
-     - Número de versión para bloqueo optimista. Especifique el valor de ``version_no`` incluido en la respuesta al obtener el registro. Si la versión especificada no coincide con la actual, la actualización fallará.
+     - Número de versión para bloqueo optimista. Especifique el valor de ``version_no`` incluido en la respuesta al obtener el tipo de etiqueta. Si la versión especificada no coincide con la actual, la actualización fallará.
 
 Respuesta
 ---------

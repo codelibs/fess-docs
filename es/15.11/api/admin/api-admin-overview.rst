@@ -357,8 +357,8 @@ Los códigos de estado HTTP que se devuelven realmente son los siguientes.
        de ``api.admin.access.permissions``. El ``status`` del cuerpo de la respuesta será ``3``.
        También se devuelve cuando ocurre una excepción relacionada con la autenticación de inicio de sesión.
    * - 404
-     - La API solo funciona con los plugins de CodeLibs del motor de búsqueda (las API de diccionarios
-       y Reload de :doc:`api-admin-maintenance`) y el motor de búsqueda se ejecuta sin ellos.
+     - Cuando se llama, con un motor de búsqueda sin plugins, a una API que requiere los plugins de CodeLibs
+       del motor de búsqueda (las API de diccionarios y la recarga de :doc:`api-admin-maintenance`).
        El ``status`` del cuerpo de la respuesta será ``9``.
 
 .. note::

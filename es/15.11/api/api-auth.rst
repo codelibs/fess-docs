@@ -8,7 +8,7 @@ Descripción general
 La API v2 utiliza autenticación basada en sesión.
 El inicio de sesión se realiza mediante ``POST /auth/login``; si tiene éxito, se establece una sesión y se emite un token CSRF.
 
-Las solicitudes que modifican el estado (``POST``) requieren la cabecera ``X-Fess-CSRF-Token``.
+Las solicitudes que modifican el estado (``POST``) requieren el encabezado ``X-Fess-CSRF-Token``.
 Para la obtención del token CSRF, el mecanismo de rotación, el sobre de respuesta común y el modelo de errores, consulte :doc:`api-overview`.
 
 Esta página describe los siguientes cuatro endpoints:
@@ -166,7 +166,7 @@ Endpoint            ``/api/v2/auth/login``
 Inicia sesión con nombre de usuario y contraseña.
 Cuando el inicio de sesión es exitoso, se rota el ID de sesión del servlet y se emite un nuevo token CSRF. Además, se borra el registro de los intentos fallidos anteriores para la misma combinación de IP del cliente y nombre de usuario (el cubo por usuario). El cubo por IP no se borra, porque también cuenta los intentos realizados contra otros usuarios desde la misma IP; solo se devuelve el cupo que consumió este intento.
 
-El límite de velocidad se aplica en dos ejes: por IP del cliente y por usuario. Cuando se supera el límite por IP, se devuelve ``429 Too Many Requests`` junto con una cabecera ``Retry-After`` (en segundos). Cuando se supera el límite por usuario, se devuelve el mismo ``401 Unauthorized`` que para credenciales inválidas (sin cabecera ``Retry-After``), de modo que el estado del contador no pueda inferirse desde el exterior.
+El límite de velocidad se aplica en dos ejes: por IP del cliente y por usuario. Cuando se supera el límite por IP, se devuelve ``429 Too Many Requests`` junto con un encabezado ``Retry-After`` (en segundos). Cuando se supera el límite por usuario, se devuelve el mismo ``401 Unauthorized`` que para credenciales inválidas (sin encabezado ``Retry-After``), de modo que el estado del contador no pueda inferirse desde el exterior.
 
 Incluso con una sesión ya autenticada, no se realiza un cortocircuito; las credenciales proporcionadas se verifican siempre.
 
@@ -187,7 +187,7 @@ Además, las rutas relativas al protocolo (que comienzan con ``//``) y las que c
 
    - ``theme.api.login.rate.limit.per.ip.per.minute`` (``10``): Número máximo de intentos por minuto por dirección IP. Se aplica tanto a ``/auth/login`` como al formulario de inicio de sesión ``POST /login/login``, que comparten el mismo cubo.
    - ``theme.api.login.rate.limit.per.user.per.minute`` (``5``): Número máximo de intentos por minuto por usuario. Se aplica a ``/auth/login`` y ``POST /login/login`` (que comparten un cubo por cada combinación de IP del cliente y nombre de usuario) y a ``/auth/password``. En el inicio de sesión, los nombres de usuario se comparan sin distinguir mayúsculas de minúsculas (``alice`` y ``Alice`` comparten un mismo cubo).
-   - ``theme.api.login.lockout.seconds`` (``900``): Duración del bloqueo (en segundos) una vez superado el límite. Se devuelve como valor de la cabecera ``Retry-After``.
+   - ``theme.api.login.lockout.seconds`` (``900``): Duración del bloqueo (en segundos) una vez superado el límite. Se devuelve como valor del encabezado ``Retry-After``.
 
    El formulario de inicio de sesión (``POST /login/login``) comparte los cubos y el bloqueo con ``/auth/login``, por lo que los fallos en el formulario cuentan para el límite de ``/auth/login`` y viceversa. Cuando se supera el límite en el formulario, se trata como un error de inicio de sesión normal en lugar de ``429``.
 
@@ -294,11 +294,11 @@ Respuesta de error
    * - 401 Unauthorized
      - Cuando las credenciales son inválidas.
    * - 403 Forbidden
-     - Cuando la solicitud se ha bloqueado por ser de origen cruzado: su encabezado ``Origin`` (o ``Referer``) indica un origen no permitido. Es la comprobación básica que supera toda solicitud que modifica el estado y es independiente del token CSRF, que el inicio de sesión no necesita.
+     - Cuando la solicitud se ha bloqueado por ser de origen cruzado: su encabezado ``Origin`` (o ``Referer``) indica un origen no permitido. Es la comprobación básica común a toda solicitud que modifica el estado y es independiente del token CSRF, que el inicio de sesión no necesita.
    * - 405 Method Not Allowed
      - Cuando se especifica un método HTTP no admitido.
    * - 429 Too Many Requests
-     - Cuando se supera el límite de velocidad. La cabecera ``Retry-After`` indica los segundos que se deben esperar.
+     - Cuando se supera el límite de velocidad. El encabezado ``Retry-After`` indica los segundos que se deben esperar.
    * - 500 Internal Server Error
      - Cuando se produce un error interno del servidor.
    * - 503 Service Unavailable
@@ -317,7 +317,7 @@ Endpoint            ``/api/v2/auth/logout``
 
 Cierra la sesión. Esta operación es idempotente; si no hay sesión activa, funciona como no-op sin devolver un error. Siempre devuelve ``ok: true``.
 
-Se requiere la cabecera ``X-Fess-CSRF-Token``.
+Se requiere el encabezado ``X-Fess-CSRF-Token``.
 
 Respuesta
 ---------
@@ -362,7 +362,7 @@ Respuesta de error
    * - 403 Forbidden
      - Cuando el token CSRF está ausente o ha expirado.
    * - 405 Method Not Allowed
-     - Cuando se especifica un método distinto a POST. Se añade la cabecera ``Allow: POST``.
+     - Cuando se especifica un método distinto a POST. Se añade el encabezado ``Allow: POST``.
    * - 500 Internal Server Error
      - Cuando se produce un error interno del servidor.
 
@@ -382,9 +382,9 @@ Verifica ``current_password``, aplica la política de contraseñas configurada a
 
 Dado que la sesión se destruye en el servidor, no se devuelve ``csrf_token``. La SPA debe obtener un nuevo token tras la reautenticación.
 
-Se requiere la cabecera ``X-Fess-CSRF-Token``.
+Se requiere el encabezado ``X-Fess-CSRF-Token``.
 
-Este endpoint tiene un límite de velocidad por usuario; cuando se supera, se devuelve ``429 Too Many Requests`` junto con una cabecera ``Retry-After`` (la configuración es compartida con el inicio de sesión).
+Este endpoint tiene un límite de velocidad por usuario; cuando se supera, se devuelve ``429 Too Many Requests`` junto con un encabezado ``Retry-After`` (la configuración es compartida con el inicio de sesión).
 
 Si dos solicitudes de un usuario local con el mismo ``current_password`` llegan en el mismo instante, solo la primera cambia la contraseña. La posterior responde ``409`` (``conflict``) y no la cambia. La comparación se hace con la contraseña almacenada del usuario local. En un usuario que inicia sesión a través del directorio (LDAP), la contraseña actual no se compara con un hash local y la contraseña se cambia en el directorio, por lo que dos solicitudes simultáneas pueden tener éxito las dos.
 

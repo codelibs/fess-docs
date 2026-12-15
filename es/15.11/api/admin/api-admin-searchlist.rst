@@ -80,7 +80,7 @@ Parámetros
    * - ``q``
      - String
      - No
-     - Consulta de búsqueda (máximo 1000 caracteres). Si no se especifica, se apunta a todos los documentos.
+     - Consulta de búsqueda (máximo 1000 caracteres). Si no se especifica, se consideran todos los documentos.
    * - ``sort``
      - String
      - No

@@ -5,8 +5,8 @@ API de Role
 Visión General
 ==============
 
-La API de Role es para gestionar roles de |Fess|.
-Puede operar creación, actualización y eliminación de roles.
+La API de Role es una API para gestionar los roles de |Fess|.
+Permite crear, actualizar y eliminar roles, entre otras operaciones.
 
 URL Base
 ========

@@ -7,7 +7,7 @@ Visión General
 
 La API de ElevateWord es para gestionar las palabras elevadas (palabras que se añaden a los candidatos de sugerencia) de |Fess|.
 Las palabras de sugerencia de palabras clave se generan automáticamente a partir de las consultas de búsqueda y del contenido indexado, y usted puede añadirles palabras.
-Una palabra elevada no cambia el orden de los resultados de búsqueda; para ello, consulte las API de Key Match y de Document Boost.
+Una palabra elevada no cambia el orden de los resultados de búsqueda; para ello, consulte las API de coincidencia de claves y de impulso de documentos.
 
 URL Base
 ========

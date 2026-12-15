@@ -248,7 +248,7 @@ Ejemplos de Expresiones Cron
    * - ``0 2 * * *``
      - Ejecutar diariamente a las 2 AM
    * - ``0 */6 * * *``
-     - Ejecutar cada 6 horas
+     - Ejecutar cada 6 horas (a las 0:00, 6:00, 12:00 y 18:00)
    * - ``0 2 * * 1``
      - Ejecutar cada lunes a las 2 AM (los días de la semana van de ``0`` para domingo a ``6`` para sábado)
    * - ``0 2 1 * *``

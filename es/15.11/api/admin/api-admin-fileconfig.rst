@@ -6,7 +6,7 @@ Visión General
 ==============
 
 La API de FileConfig es para gestionar la configuración de rastreo de archivos de |Fess|.
-Puede operar configuraciones de rastreo para sistemas de archivos locales, carpetas compartidas SMB/CIFS, FTP y diversos almacenes de objetos.
+Puede operar configuraciones de rastreo para sistemas de archivos locales, carpetas compartidas SMB/CIFS, FTP y diversos servicios de almacenamiento de objetos.
 
 URL Base
 ========
@@ -179,7 +179,7 @@ Respuesta
    La respuesta incluye los campos de auditoría ``created_by``, ``created_time``,
    ``updated_by``, ``updated_time`` y ``version_no``, que son asignados automáticamente
    en el momento del registro o la actualización.
-   ``version_no`` es obligatorio al actualizar (consulte la sección "Actualizar configuración de rastreo de archivos" a continuación).
+   ``version_no`` es obligatorio al actualizar (consulte la sección "Actualizar Configuración de Rastreo de Archivos" a continuación).
 
 Crear Configuración de Rastreo de Archivos
 ==========================================

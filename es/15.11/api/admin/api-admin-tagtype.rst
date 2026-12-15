@@ -94,7 +94,7 @@ Parámetros
      - No
      - Filtrar por propietario (búsqueda con comodines: coincide con los propietarios que contienen el texto).
 
-Las etiquetas se ordenan por orden de clasificación, nombre y propietario.
+Las etiquetas se ordenan por orden de visualización, nombre y propietario.
 
 Respuesta
 ---------
@@ -397,8 +397,8 @@ Obtener las etiquetas de un usuario
          -H "Content-Type: application/json" \
          -d '{"owner": "alice", "size": 50, "page": 1}'
 
-Véase también
-=============
+Información de Referencia
+=========================
 
 - :doc:`api-admin-overview` - Visión general de Admin API
 - :doc:`../api-tag` - API de etiquetas de usuario

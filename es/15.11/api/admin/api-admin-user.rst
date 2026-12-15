@@ -420,8 +420,8 @@ Cambiar Roles de Usuario
            "version_no": 1
          }'
 
-Referencia
-==========
+Información de Referencia
+=========================
 
 - :doc:`api-admin-overview` - Visión general de Admin API
 - :doc:`api-admin-role` - API de gestión de roles

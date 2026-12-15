@@ -6,7 +6,7 @@ Visión General
 ==============
 
 La API de Group es para gestionar grupos de |Fess|.
-Puede operar creación, actualización y eliminación de grupos.
+Permite realizar operaciones como la creación, la actualización y la eliminación de grupos.
 
 URL Base
 ========

@@ -5,8 +5,8 @@ API de WebConfig
 Visión General
 ==============
 
-La API de WebConfig es para gestionar la configuración de rastreo web de |Fess|.
-Puede operar configuraciones como URLs de rastreo, profundidad de rastreo y patrones de exclusión.
+La API de WebConfig sirve para gestionar la configuración de rastreo web de |Fess|.
+Permite operar con ajustes como las URL de rastreo, la profundidad de rastreo y los patrones de exclusión.
 
 URL Base
 ========
@@ -387,7 +387,7 @@ Respuesta
 Ejemplos de Patrones de URL
 ============================
 
-En ``included_urls`` / ``excluded_urls`` / ``included_doc_urls`` / ``excluded_doc_urls`` se utilizan expresiones regulares.
+En ``included_urls`` / ``excluded_urls`` / ``included_doc_urls`` / ``excluded_doc_urls`` se especifican expresiones regulares.
 
 .. list-table::
    :header-rows: 1

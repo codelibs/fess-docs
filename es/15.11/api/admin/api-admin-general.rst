@@ -253,7 +253,7 @@ activación/desactivación se especifican como las cadenas ``"true"`` /
      - Si se requiere inicio de sesión para buscar
    * - ``login_link``
      - No
-     - Habilitar o deshabilitar la visualización del enlace de inicio de sesión en la pantalla de búsqueda
+     - Habilitar/deshabilitar la visualización del enlace de inicio de sesión en la pantalla de búsqueda
    * - ``thumbnail``
      - No
      - Habilitar/deshabilitar la generación de miniaturas
