@@ -11,38 +11,45 @@ für neue Skriptsprachen hinzufügen.
 Grundimplementierung
 ====================
 
-Implementieren Sie das ``ScriptEngine``-Interface:
+Erweitern Sie ``AbstractScriptEngine``, das das ``ScriptEngine``-Interface implementiert:
 
 .. code-block:: java
 
     package org.codelibs.fess.script.example;
 
-    import org.codelibs.fess.script.ScriptEngine;
     import java.util.Map;
 
-    public class ExampleScriptEngine implements ScriptEngine {
+    import org.codelibs.fess.script.AbstractScriptEngine;
+
+    public class ExampleEngine extends AbstractScriptEngine {
 
         @Override
-        public String getName() {
+        protected String getName() {
             return "example";
         }
 
         @Override
-        public Object evaluate(String script, Map<String, Object> params) {
-            // Skript-Auswertungslogik
-            return executeScript(script, params);
+        public Object evaluate(final String template, final Map<String, Object> paramMap) {
+            // Skript-Auswertungslogik (ersetzen Sie dies durch die Auswertung des Templates)
+            return template;
         }
     }
 
 Registrierung
 =============
 
-.. code-block:: java
+``AbstractScriptEngine#register()`` fügt die Engine unter dem von ``getName()`` zurückgegebenen
+Namen zur Script-Engine-Factory hinzu. Rufen Sie die Methode als ``postConstruct`` aus einer
+DI-Definitionsdatei (``fess_se++.xml``) im Plugin auf:
 
-    @PostConstruct
-    public void register() {
-        ComponentUtil.getScriptEngineManager().add(this);
-    }
+.. code-block:: xml
+
+    <components>
+        <component name="exampleEngine"
+            class="org.codelibs.fess.script.example.ExampleEngine">
+            <postConstruct name="register"></postConstruct>
+        </component>
+    </components>
 
 Verwendungsbeispiel
 ===================

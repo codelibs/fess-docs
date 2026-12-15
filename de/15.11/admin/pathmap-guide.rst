@@ -161,7 +161,7 @@ Dies ist eine Beispielkonfiguration zum Konvertieren von Links in HTML von einem
    * - Konfigurationselement
      - Wert
    * - Regulärer Ausdruck
-     - ``http://old-server\\.example\\.com/``
+     - ``http://old-server\.example\.com/``
    * - Ersetzung
      - ``http://new-server.example.com/``
    * - Prozesstyp
@@ -185,7 +185,7 @@ Außerdem werden im Index gespeicherte URLs nicht geändert; es werden nur URLs 
 Reguläre Ausdrücke werden im Java-Format für reguläre Ausdrücke geschrieben.
 
 * Rückverweise (``$1``, ``$2`` usw.) können verwendet werden
-* Sonderzeichen müssen maskiert werden (z.B. ``.`` → ``\\.``)
+* Sonderzeichen müssen maskiert werden (z.B. ``.`` → ``\.``)
 
 Über die Sortierreihenfolge
 ---------------------------

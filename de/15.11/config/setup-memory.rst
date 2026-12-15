@@ -396,9 +396,9 @@ Bei Verdacht auf Speicherlecks:
 
 1. **Heap-Dump erstellen**
 
-::
+   ::
 
-    jmap -dump:format=b,file=heap.bin <PID>
+       jmap -dump:format=b,file=heap.bin <PID>
 
 2. **Heap-Dump analysieren**
 

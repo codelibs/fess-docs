@@ -346,22 +346,24 @@ Die tatsächlich zurückgegebenen HTTP-Statuscodes sind wie folgt.
    * - Code
      - Beschreibung
    * - 200
-     - Normale Antwort. Neben dem Erfolgsfall (``status: 0``) werden auch die meisten Fehler mit diesem Code
-       zurückgegeben. Wenn beispielsweise das Zugriffstoken nicht angegeben oder ungültig ist oder die Berechtigung
-       fehlt, wird ``status: 3``, bei einem Systemfehler ``status: 2`` zurückgegeben, jeweils mit HTTP ``200``.
+     - Normale Antwort. Neben dem Erfolgsfall (``status: 0``) werden auch einige Fehler mit diesem Code
+       zurückgegeben. Beispielsweise wird bei einem Systemfehler ``status: 2`` mit HTTP ``200`` zurückgegeben.
    * - 400
      - Validierungsfehler der Request-Parameter. Das Feld ``status`` im Antwortkörper ist ``1``.
        Auch beim Versuch, eine nicht vorhandene Ressource abzurufen, wird dieser Code zurückgegeben.
    * - 401
-     - Wenn eine Ausnahme im Zusammenhang mit der Login-Authentifizierung auftritt. Das Feld ``status`` im Antwortkörper ist ``3``.
-       Hinweis: Wenn das Zugriffstoken nicht angegeben oder ungültig ist, wird nicht dieser Code, sondern HTTP ``200`` mit
-       ``status: 3`` zurückgegeben.
+     - Wenn das Zugriffstoken nicht angegeben oder ungültig ist oder dem Token die Berechtigung
+       ``api.admin.access.permissions`` fehlt. Das Feld ``status`` im Antwortkörper ist ``3``.
+       Der Code wird auch zurückgegeben, wenn eine Ausnahme im Zusammenhang mit der Login-Authentifizierung auftritt.
+   * - 404
+     - Die API funktioniert nur mit den CodeLibs-Plugins der Suchmaschine (die Wörterbuch-APIs und Reload in
+       :doc:`api-admin-maintenance`), und die Suchmaschine läuft ohne diese Plugins.
+       Das Feld ``status`` im Antwortkörper ist ``9``.
 
 .. note::
 
-   Die Admin API gibt keine HTTP-Statuscodes wie ``403``, ``404`` oder ``500`` zurück.
-   Fehlende Berechtigungen oder nicht vorhandene Ressourcen werden ebenfalls durch das im Antwortkörper der
-   HTTP-``200``- oder ``400``-Antwort enthaltene ``status`` angezeigt.
+   Die Admin API gibt keine HTTP-Statuscodes wie ``403`` oder ``500`` zurück.
+   Fehlende Berechtigungen werden als ``401`` und nicht vorhandene Ressourcen als ``400`` zurückgegeben.
 
 Verfügbare APIs
 ===============
@@ -389,7 +391,7 @@ Crawl-Konfiguration
    Darüber hinaus werden auch die folgenden Ressourcen zu Anmeldeinformationen und Crawl-Steuerung als API bereitgestellt
    (derzeit gibt es noch keine eigenen Seiten): ``webauth`` (Web-Authentifizierung), ``fileauth`` (Datei-Authentifizierung),
    ``reqheader`` (Request-Header), ``pathmap`` (Pfad-Mapping),
-   ``duplicatehost`` (doppelte Hosts), ``searchlist`` (Such-/Dokumentlisten-Operationen).
+   ``duplicatehost`` (doppelte Hosts).
 
 Index-Verwaltung
 ----------------
@@ -407,7 +409,7 @@ Index-Verwaltung
    * - :doc:`api-admin-failureurl`
      - Verwaltung fehlgeschlagener URLs
    * - :doc:`api-admin-backup`
-     - Backup/Wiederherstellung
+     - Backup (nur Abfrage und Download)
    * - :doc:`api-admin-maintenance`
      - Wartungsoperationen
 

@@ -5,8 +5,9 @@ ElevateWord API
 Übersicht
 =========
 
-Die ElevateWord API dient zur Verwaltung von Elevate Words (Beeinflussung des Suchrangs für bestimmte Schlüsselwörter) in |Fess|.
-Für bestimmte Suchanfragen können Sie bestimmte Dokumente höher oder niedriger platzieren.
+Die ElevateWord API dient zur Verwaltung von Elevate Words (Wörter, die den Vorschlagskandidaten hinzugefügt werden) in |Fess|.
+Die Vorschlagswörter für Schlüsselwörter werden automatisch aus Suchanfragen und indexierten Inhalten erzeugt; Sie können ihnen Wörter hinzufügen.
+Ein Elevate Word ändert den Rang der Suchergebnisse nicht; dazu siehe die :doc:`api-admin-keymatch` und die :doc:`api-admin-boostdoc`.
 
 Basis-URL
 =========

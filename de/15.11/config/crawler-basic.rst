@@ -944,6 +944,7 @@ Empfehlungen für Crawl-Konfiguration
 5. **Crawl-Intervall anpassen**
 
    Konfigurieren Sie ein angemessenes Intervall entsprechend der Aktualisierungshäufigkeit.
+
    - Häufig aktualisierte Sites: Jede Stunde bis alle paar Stunden
    - Selten aktualisierte Sites: Täglich bis wöchentlich
 

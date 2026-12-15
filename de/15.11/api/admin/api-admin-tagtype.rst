@@ -16,7 +16,7 @@ verwaltet die Tags aller Benutzer, unabhängig davon, ob ``user.tag.enabled`` de
 Informationen zur Authentifizierung sowie zu den gemeinsamen Spezifikationen von Antworten
 (``status``-Code, ``version``-Feld, Fehlerformat, HTTP-Statuscodes usw.) finden Sie unter
 :doc:`api-admin-overview`.
-Für den Zugriff auf diese API ist ein Zugriffstoken mit Admin-API-Berechtigung (``admin-api``)
+Für den Zugriff auf diese API ist ein Zugriffstoken mit Admin-API-Berechtigung (``{role}admin-api``, gespeichert als ``Radmin-api``)
 im Header ``Authorization: Bearer <access_token>`` erforderlich.
 
 Die JSON-Feldnamen dieser API sind in snake_case (``sort_order``, ``virtual_host``, ``seq_no``,

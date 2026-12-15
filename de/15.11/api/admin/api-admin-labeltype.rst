@@ -13,7 +13,7 @@ verwendet werden.
 Informationen zur Authentifizierung sowie zu den gemeinsamen Spezifikationen von Antworten
 (``status``-Code, ``version``-Feld, Fehlerformat, HTTP-Statuscodes usw.) finden Sie unter
 :doc:`api-admin-overview`.
-Für den Zugriff auf diese API ist ein Zugriffstoken mit Admin-API-Berechtigung (``admin-api``)
+Für den Zugriff auf diese API ist ein Zugriffstoken mit Admin-API-Berechtigung (``{role}admin-api``, gespeichert als ``Radmin-api``)
 im Header ``Authorization: Bearer <Access Token>`` erforderlich.
 
 Basis-URL

@@ -284,7 +284,7 @@ robots.txt-Konfiguration
      - ``true``
 
 Konfigurationsbeispiel
-~~~~~~~~~~~~~~~~~~~~~~
+----------------------
 
 ::
 
@@ -321,7 +321,7 @@ Fehlerbehandlungs-Konfiguration
 Eine Klasse wie ``5xx`` steht für alle Statuscodes von 500 bis 599.
 
 Konfigurationsbeispiel
-~~~~~~~~~~~~~~~~~~~~~~
+----------------------
 
 ::
 
@@ -409,7 +409,7 @@ Metadaten-Konfiguration
      - ``title=title:string...``
 
 Konfigurationsbeispiel
-~~~~~~~~~~~~~~~~~~~~~~
+----------------------
 
 ::
 
@@ -994,7 +994,7 @@ Speichermangel
 
 **Symptome:**
 
-- ``OutOfMemoryError`` in ``fess_crawler.log`` aufgezeichnet
+- ``OutOfMemoryError`` in ``fess-crawler.log`` aufgezeichnet
 - Crawling stoppt mittendrin
 
 **Gegenmaßnahmen:**
@@ -1084,7 +1084,7 @@ Zeichenkodierungsprobleme treten auf
 
    ::
 
-       grep -i "encoding" /var/log/fess/fess_crawler.log
+       grep -i "encoding" /var/log/fess/fess-crawler.log
 
 Best Practices
 ==================
@@ -1103,7 +1103,7 @@ Best Practices
 
    ::
 
-       tail -f /var/log/fess/fess_crawler.log
+       tail -f /var/log/fess/fess-crawler.log
 
 4. **Backup**
 
@@ -1425,8 +1425,8 @@ zurückliest.
 
     client.blockedResourceTypes=image,media,font,ping,beacon,cspreport
 
-Geben Sie nur Typen an, die ein Crawl nicht liest. Indem weniger der für die
-Anzeige einer Seite benötigten Ressourcen abgerufen werden, verringern sich
+Geben Sie nur Typen an, die ein Crawl nicht liest. Indem weniger der Ressourcen
+abgerufen werden, die eine Seite nur für die Anzeige benötigt (etwa Bilder und Schriftarten), verringern sich
 sowohl die Dauer eines Crawls als auch das übertragene Datenvolumen.
 
 .. warning::
@@ -1471,7 +1471,7 @@ Playwright-Crawlers wie folgt geändert.
   Ist das Weiterleitungsziel eine URL außerhalb des Crawl-Bereichs, wird sie
   als außerhalb des Bereichs ausgeschlossen.
 
-- **Warten auf ``renderedState``**: Eine Zeitüberschreitung während des
+- **Warten auf** ``renderedState``: Eine Zeitüberschreitung während des
   Wartens gilt nicht mehr als Fehler; der zu diesem Zeitpunkt geladene Inhalt
   wird unverändert verwendet. Auch Seiten, die ``NETWORKIDLE`` nie erreichen,
   können indiziert werden.

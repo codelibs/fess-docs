@@ -205,8 +205,10 @@ Leistungstipps
 --------------
 
 - Passen Sie ``index.export.scroll.size`` je nach Dokumentgröße an:
+
   - Kleinere Dokumente: größere Stapelgröße (200-500)
   - Größere Dokumente: kleinere Stapelgröße (50-100)
+
 - Planen Sie Exporte in Zeiten geringer Auslastung
 - Überwachen Sie die Festplatten-E/A während Export-Vorgängen
 

@@ -269,9 +269,12 @@ API-Versionskompatibilität
    * - Fess-Version
      - API-Version
      - Hinweise
-   * - 15.x
+   * - 15.7 und höher
      - v2
      - Neueste Version. Unterstützt alle Funktionen.
+   * - 15.0 - 15.6
+     - v1
+     - Mit 15.7 durch v2 ersetzt.
    * - 14.x
      - v1
      - Nur ältere API unterstützt.

@@ -86,8 +86,8 @@ Ab Zeile 2 werden die zusätzlichen Wörter aufgeführt.
 
 ::
 
-"SuggestWord","Reading","Permissions","Labels","Boost"
-"fess","ふぇす","{role}role1","label1","100"
+    "SuggestWord","Reading","Permissions","Labels","Boost"
+    "fess","ふぇす","{role}role1","label1","100"
 
 Upload
 ======
@@ -105,8 +105,8 @@ Ab Zeile 2 beschreiben Sie die zusätzlichen Wörter.
 
 ::
 
-"SuggestWord","Reading","Permissions","Labels","Boost"
-"fess","ふぇす","{role}role1","label1","100"
+    "SuggestWord","Reading","Permissions","Labels","Boost"
+    "fess","ふぇす","{role}role1","label1","100"
 
 .. note::
    Geben Sie in der Spalte „Permissions" jeden Wert mit ``{role}``, ``{user}`` oder ``{group}`` an, etwa ``{role}role1`` (mehrere Werte durch Kommas trennen). Ein Wert ohne Präfix wie ``role1`` wird nicht als Rolle behandelt, und das Wort wird Benutzern mit dieser Rolle nicht vorgeschlagen. Zeilen mit ``(deny)`` werden nicht registriert (siehe „Berechtigungen" oben).

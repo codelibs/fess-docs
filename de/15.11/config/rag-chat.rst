@@ -275,11 +275,13 @@ In |Fess| 15.11 werden Systemprompts nicht in Property-Dateien, sondern im DI-XM
 Prompt anpassen
 ---------------
 
-Um den Systemprompt anzupassen, überschreiben Sie die ``fess_llm++.xml`` im Plugin-JAR.
+Um den Systemprompt anzupassen, definieren Sie die Komponente des Plugins neu.
 
 1. Rufen Sie ``fess_llm++.xml`` aus der JAR-Datei des verwendeten Plugins ab
-2. Nehmen Sie die erforderlichen Änderungen vor
-3. Legen Sie die Datei am geeigneten Ort unter ``app/WEB-INF/`` ab, um die Datei zu überschreiben
+2. Erstellen Sie in ``app/WEB-INF/classes/`` die Datei ``fess_llm+<Komponentenname>.xml`` (zum Beispiel ``fess_llm+openaiLlmClient.xml``), die die gesamte Komponentendefinition mit den erforderlichen Änderungen enthält
+3. Legen Sie keine Kopie von ``fess_llm++.xml`` selbst in ``app/WEB-INF/classes/`` ab. Sie registriert die Komponente doppelt, und |Fess| startet nicht
+
+Einzelheiten finden Sie unter :doc:`llm-overview`.
 
 Für jeden Prompttyp (Absichtsanalyse, Bewertung, Generierung) ist ein eigener Systemprompt definiert, der für den jeweiligen Verwendungszweck optimiert ist.
 
@@ -683,7 +685,7 @@ und der Aufruf von ``/chat`` leitet zur Startseite zurück.
 3. Stimmt ``rag.llm.name`` mit dem installierten Plugin überein?
 
    - Standardwert ist ``ollama``. Ist nur das Gemini-Plugin installiert, muss explizit ``gemini`` (bzw. ``openai``) gesetzt werden
-   - Methode (a): ``rag.llm.name`` unter Administration > System > Allgemein (RAG-Sektion) bearbeiten und speichern
+   - Methode (a): ``rag.llm.name`` unter Administration > System > Allgemein (Abschnitt „KI-Suche") bearbeiten und speichern
    - Methode (b): ``-Dfess.system.rag.llm.name=gemini`` in ``FESS_JAVA_OPTS`` beim Start. Wirkt nur als initialer Default, bevor ein Wert in OpenSearch persistiert wurde
 
 4. Erscheint im Startprotokoll wiederholt ein WARN wie ``[LLM] LlmClient not found. componentName=ollamaLlmClient``?

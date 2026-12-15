@@ -58,6 +58,19 @@ Systemeigenschaft
 Konfiguriert die Systemeigenschaften von |Fess|.
 Geben Sie im Format ``key=value`` an, eine pro Zeile.
 
+Google Analytics 4 Mess-ID
+::::::::::::::::::::::::::
+
+Gibt die Mess-ID von Google Analytics 4 (``G-XXXXXXXXXX``) an.
+Solange eine ID gesetzt ist, laden die Suchseiten das Google-Tag und senden Suchbegriffe und die IDs angeklickter Dokumente an Google.
+Lassen Sie dieses Feld und die Google Tag Manager Container-ID leer, um nichts zu senden.
+
+Google Tag Manager Container-ID
+:::::::::::::::::::::::::::::::
+
+Gibt die Container-ID von Google Tag Manager (``GTM-XXXXXXX``) an.
+Es gilt dasselbe wie für die Google Analytics 4 Mess-ID: Solange eine ID gesetzt ist, laden die Suchseiten das Google-Tag.
+
 Standard-Labelwert
 :::::::::::::::::::
 
@@ -181,7 +194,7 @@ Fehler-URLs, die den Schwellenwert überschreiten, werden vom Crawlen ausgeschlo
 Fehleranzahlschwelle
 ::::::::::::::::::::
 
-Wenn ein zu crawlendes Dokument mehr als die hier angegebene Anzahl in Fehler-URLs aufgezeichnet wurde, wird es beim nächsten Crawl ausgeschlossen.
+Wenn ein zu crawlendes Dokument mindestens so oft, wie hier angegeben, in Fehler-URLs aufgezeichnet wurde, wird es beim nächsten Crawl ausgeschlossen.
 
 Protokollierung
 ---------------
@@ -607,6 +620,7 @@ Benachrichtigungs-E-Mail
 
 Geben Sie die E-Mail-Adresse an, die bei Abschluss des Crawls benachrichtigt werden soll.
 Mehrere Adressen können durch Kommas getrennt angegeben werden. Ein E-Mail-Server ist erforderlich.
+Klicken Sie auf die Schaltfläche „Test-E-Mail senden" neben dem Feld, um eine Test-E-Mail an die angegebenen Adressen zu senden. Die Adressen werden beim Senden der Test-E-Mail ebenfalls gespeichert.
 
 Der ``Status`` in der Benachrichtigungs-E-Mail gibt an, ob die Verarbeitung des Crawls oder die Registrierung im Index durch eine Ausnahme fehlgeschlagen ist. Dass einzelne URLs nicht abgerufen werden konnten, spiegelt sich nicht im ``Status`` wider (auch wenn der Abruf aller URLs fehlschlägt, lautet er ``ok``); diese Fehler werden als Fehler-URLs aufgezeichnet. Prüfen Sie fehlgeschlagene Abrufe in der Verwaltungsoberfläche unter [Systeminformationen > Fehler-URL].
 
@@ -695,6 +709,34 @@ Anmeldedaten-Pfad
 
 Geben Sie den Pfad zur Dienstkonto-Anmeldedaten-JSON-Datei für GCS an.
 
+KI-Suche
+--------
+
+Dieser Abschnitt wird nur angezeigt, wenn ``rag.chat.enabled`` auf ``true`` gesetzt und ein LLM-Plugin installiert ist.
+Einzelheiten zum KI-Suchmodus finden Sie unter :doc:`KI-Suchmodus-Funktion konfigurieren <../config/rag-chat>`.
+
+LLM-Anbieter
+::::::::::::
+
+Wählt den zu verwendenden LLM-Anbieter aus (``rag.llm.name``).
+
+Chat-Berechtigungen
+:::::::::::::::::::
+
+Gibt, durch Kommas getrennt, die Berechtigungen an, die den Chat verwenden dürfen, in derselben Schreibweise wie die Berechtigungen einer Crawl-Konfiguration.
+Fügen Sie die Gastrolle hinzu, um anonyme Benutzer zuzulassen. Bei leerem Feld können alle Benutzer den Chat verwenden.
+
+Chat-Labels
+:::::::::::
+
+Gibt, durch Kommas getrennt, die Label-Werte an, aus denen der Chat Dokumente abrufen darf.
+Bei leerem Feld werden alle Dokumente verwendet, die der Benutzer sehen darf.
+
+Protokollebene
+::::::::::::::
+
+Wählt die Protokollebene der LLM-bezogenen Pakete aus (OFF, ERROR, WARN, INFO, DEBUG, TRACE).
+
 Beispiele
 =========
 
@@ -712,10 +754,10 @@ LDAP-Konfigurationsbeispiele
      - ldap://SERVERNAME:389
      - ldap://SERVERNAME:389
    * - Basis-DN
-     - cn=Directory Manager
+     - dc=fess,dc=codelibs,dc=org
      - dc=fess,dc=codelibs,dc=org
    * - Bind-DN
-     - uid=%s,ou=People,dc=fess,dc=codelibs,dc=org
+     - cn=Directory Manager
      - manager@fess.codelibs.org
    * - Benutzer-DN
      - uid=%s,ou=People,dc=fess,dc=codelibs,dc=org

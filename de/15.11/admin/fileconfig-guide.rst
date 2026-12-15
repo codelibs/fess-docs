@@ -189,7 +189,7 @@ Andere Parameter können mit Standardeinstellungen belassen werden.
 Windows-Freigabeordner crawlen
 -------------------------------
 
-Um Dateien unter \\SERVER\SharedFolder zu crawlen, würde die Konfiguration wie folgt aussehen:
+Um Dateien unter ``\\SERVER\SharedFolder`` zu crawlen, würde die Konfiguration wie folgt aussehen:
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
