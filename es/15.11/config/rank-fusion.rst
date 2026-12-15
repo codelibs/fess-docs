@@ -371,17 +371,17 @@ Cuando la fusión la realiza el motor de búsqueda (consulte :ref:`rank-fusion-e
 - ``collapsed_docs_count`` de un resultado cuenta también los documentos de su grupo que encontró la búsqueda semántica. El listado de ``collapse_group`` es una búsqueda por palabras clave (no ejecuta el buscador semántico), por lo que puede contener menos documentos que los anunciados por el resultado, y ninguno si el resultado solo lo encontró la búsqueda semántica.
 - Una página que empieza después del último grupo (por ejemplo, desde un enlace obsoleto) es la excepción a la página vacía descrita más arriba: no se responde vacía. |Fess| realiza por sí mismo la fusión de esa búsqueda, por lo que la página no se contrae.
 
+Cuando una respuesta contraída deba contener un resultado por grupo, deje desactivada la búsqueda semántica para ese uso (una búsqueda que especifica un orden de clasificación ya es solo por palabras clave), o elija la fusión en el motor de búsqueda y limítese a las páginas de la respuesta.
+
 ``minhash`` y documentos divididos en chunks
 --------------------------------------------
 
 El trabajo del programador **Content Chunk Vector Indexer** (consulte :doc:`search-semantic`) almacena el texto de un documento en ``content`` como varios chunks, y cada chunk recibe su propia firma de contenido similar en ``content_minhash_bits``. Por ello, un documento cuyos chunks difieren tiene más de un valor en ese campo, y una contracción por ``minhash`` no puede agrupar por un campo con más de un valor. Cuando una búsqueda con ``minhash`` encuentra un documento así, el motor de búsqueda rechaza la contracción, con o sin búsqueda híbrida:
 
-- Con un solo shard, o cuando todos los shards contienen un documento así, la búsqueda falla (``400`` ``invalid_request`` en la API de búsqueda v2). El error se registra solo en el nivel DEBUG.
-- Con varios shards, los shards que contienen un documento así fallan y la respuesta se devuelve con ``partial`` en ``true``, sin los resultados de esos shards.
+- Cuando |Fess| realiza la fusión, o la búsqueda es solo por palabras clave: con un solo shard, o cuando todos los shards contienen un documento coincidente, la búsqueda falla (``400`` ``invalid_request`` en la API de búsqueda v2); con varios shards, los shards que contienen un documento coincidente fallan y la respuesta se devuelve con ``partial`` en ``true``, sin los resultados de esos shards. El error se registra solo en el nivel DEBUG.
+- Cuando la fusión la realiza el motor de búsqueda (consulte :ref:`rank-fusion-engine`): la contracción también abarca los vecinos que encuentra la búsqueda semántica, por lo que la mayoría de las búsquedas encuentran un documento así y fallan con ``400`` ``invalid_request``, también con varios shards.
 
-Un documento dividido en un único chunk, o cuyos chunks tienen el mismo texto, no se ve afectado. ``host`` no se ve afectado. Elija ``host`` o ``none`` cuando el índice contenga documentos divididos en chunks.
-
-Cuando una respuesta contraída deba contener un resultado por grupo, deje desactivada la búsqueda semántica para ese uso (una búsqueda que especifica un orden de clasificación ya es solo por palabras clave), o elija la fusión en el motor de búsqueda y limítese a las páginas de la respuesta.
+Una búsqueda que no encuentra ningún documento así, un documento dividido en un único chunk o cuyos chunks tienen el mismo texto, y ``host`` no se ven afectados. Elija ``host`` o ``none`` cuando el índice contenga documentos divididos en chunks.
 
 Ejemplos de uso
 ===============

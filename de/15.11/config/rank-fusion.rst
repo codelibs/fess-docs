@@ -372,17 +372,17 @@ Führt die Suchmaschine die Fusion durch (siehe :ref:`rank-fusion-engine`), wird
 - ``collapsed_docs_count`` eines Treffers zählt auch die Dokumente seiner Gruppe, die die semantische Suche gefunden hat. Die Auflistung von ``collapse_group`` ist eine Schlüsselwortsuche (der semantische Sucher läuft dabei nicht). Sie kann daher weniger Dokumente enthalten, als der Treffer angekündigt hat, und bei einem Treffer, den nur die semantische Suche gefunden hat, keines.
 - Eine Seite, die nach der letzten Gruppe beginnt (zum Beispiel über einen veralteten Link), ist die Ausnahme zu der oben beschriebenen leeren Seite: Sie wird nicht leer beantwortet. |Fess| fusioniert diese Suche selbst, sodass die Seite nicht zusammengefasst wird.
 
+Muss eine zusammengefasste Antwort einen Treffer pro Gruppe enthalten, lassen Sie die semantische Suche für diesen Zweck ausgeschaltet (eine Suche mit angegebener Sortierreihenfolge ist ohnehin reine Schlüsselwortsuche), oder wählen Sie die Fusion in der Suchmaschine und bleiben Sie bei den Seiten der Antwort.
+
 ``minhash`` und in Chunks aufgeteilte Dokumente
 -----------------------------------------------
 
 Der Scheduler-Job **Content Chunk Vector Indexer** (siehe :doc:`search-semantic`) speichert den Text eines Dokuments in ``content`` als mehrere Chunks, und jeder Chunk erhält in ``content_minhash_bits`` eine eigene Signatur für ähnliche Inhalte. Ein Dokument, dessen Chunks sich unterscheiden, hat dort daher mehr als einen Wert, und ein Zusammenfassen nach ``minhash`` kann nicht nach einem Feld mit mehr als einem Wert gruppieren. Trifft eine Suche mit ``minhash`` auf ein solches Dokument, lehnt die Suchmaschine das Zusammenfassen ab, mit oder ohne Hybridsuche:
 
-- Bei einem einzigen Shard oder wenn jeder Shard ein solches Dokument enthält, schlägt die Suche fehl (``400`` ``invalid_request`` in der Such-API v2). Der Fehler wird nur auf DEBUG-Ebene protokolliert.
-- Bei mehreren Shards schlagen die Shards, die ein solches Dokument enthalten, fehl, und die Antwort wird mit ``partial`` auf ``true`` zurückgegeben, ohne die Treffer dieser Shards.
+- Führt |Fess| die Fusion durch oder ist die Suche eine reine Schlüsselwortsuche: Bei einem einzigen Shard oder wenn jeder Shard ein passendes Dokument enthält, schlägt die Suche fehl (``400`` ``invalid_request`` in der Such-API v2); bei mehreren Shards schlagen die Shards, die ein passendes Dokument enthalten, fehl, und die Antwort wird mit ``partial`` auf ``true`` zurückgegeben, ohne die Treffer dieser Shards. Der Fehler wird nur auf DEBUG-Ebene protokolliert.
+- Führt die Suchmaschine die Fusion durch (siehe :ref:`rank-fusion-engine`): Das Zusammenfassen erfasst auch die Nachbarn, die die semantische Suche findet, sodass die meisten Suchen auf ein solches Dokument treffen und mit ``400`` ``invalid_request`` fehlschlagen, auch bei mehreren Shards.
 
-Ein Dokument, das in nur einen Chunk aufgeteilt ist oder dessen Chunks denselben Text haben, ist nicht betroffen. ``host`` ist nicht betroffen. Wählen Sie ``host`` oder ``none``, wenn der Index in Chunks aufgeteilte Dokumente enthält.
-
-Muss eine zusammengefasste Antwort einen Treffer pro Gruppe enthalten, lassen Sie die semantische Suche für diesen Zweck ausgeschaltet (eine Suche mit angegebener Sortierreihenfolge ist ohnehin reine Schlüsselwortsuche), oder wählen Sie die Fusion in der Suchmaschine und bleiben Sie bei den Seiten der Antwort.
+Eine Suche, die auf kein solches Dokument trifft, ein Dokument, das in nur einen Chunk aufgeteilt ist oder dessen Chunks denselben Text haben, sowie ``host`` sind nicht betroffen. Wählen Sie ``host`` oder ``none``, wenn der Index in Chunks aufgeteilte Dokumente enthält.
 
 Anwendungsbeispiele
 ===================

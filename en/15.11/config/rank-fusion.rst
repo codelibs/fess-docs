@@ -352,17 +352,17 @@ When the search engine performs the fusion (see :ref:`rank-fusion-engine`), the 
 - ``collapsed_docs_count`` of a hit counts the documents of its group that semantic search found as well. The listing of ``collapse_group`` is a keyword search (it does not run the semantic searcher), so it can hold fewer documents than the hit announced, and none for a hit that only semantic search found.
 - A page that starts after the last group (for example, from an outdated link) is the exception to the empty page described above: it is not returned empty. |Fess| fuses that search itself, so the page is not collapsed.
 
+When a collapsed answer must hold one hit per group, leave semantic search off for that use (a search that specifies a sort order is already keyword-only), or choose the search engine fusion and keep to the pages of the answer.
+
 ``minhash`` and chunked documents
 ---------------------------------
 
 The content chunk job (see :doc:`search-semantic`) stores the text of a document in ``content`` as several chunks, and each chunk gets its own similar-content signature in ``content_minhash_bits``. A document whose chunks differ therefore has more than one value there, and a collapse by ``minhash`` cannot group by a field with more than one value. When a search with ``minhash`` matches such a document, the search engine refuses the collapse, with or without hybrid search:
 
-- With one shard, or when every shard holds such a document, the search fails (``400`` ``invalid_request`` in the v2 search API). The error is logged only at DEBUG level.
-- With several shards, the shards that hold such a document fail and the answer is returned with ``partial`` set, without the hits of those shards.
+- When |Fess| performs the fusion, or the search is keyword-only: with one shard, or when every shard holds a matching document, the search fails (``400`` ``invalid_request`` in the v2 search API); with several shards, the shards that hold a matching document fail and the answer is returned with ``partial`` set, without the hits of those shards. The error is logged only at DEBUG level.
+- When the search engine performs the fusion (see :ref:`rank-fusion-engine`): the collapse also covers the neighbours that semantic search finds, so most searches match such a document and fail with ``400`` ``invalid_request``, also with several shards.
 
-A document that is split into a single chunk, or whose chunks are the same text, is not affected. ``host`` is not affected. Choose ``host`` or ``none`` when the index holds chunked documents.
-
-When a collapsed answer must hold one hit per group, leave semantic search off for that use (a search that specifies a sort order is already keyword-only), or choose the search engine fusion and keep to the pages of the answer.
+A search that matches no such document, a document that is split into a single chunk or whose chunks are the same text, and ``host`` are not affected. Choose ``host`` or ``none`` when the index holds chunked documents.
 
 Usage Examples
 ==============
