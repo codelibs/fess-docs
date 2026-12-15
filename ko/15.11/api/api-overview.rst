@@ -240,7 +240,7 @@ CSRF 토큰은 다음 방법으로 취득할 수 있습니다.
      - Server-Sent Events (SSE). 자세한 내용은 :doc:`api-chat` 을 참조하십시오.
    * - ``/search/summary``
      - ``text/event-stream``
-     - Server-Sent Events (SSE). 자세한 내용은 :doc:`api-summary` 을 참조하십시오.
+     - Server-Sent Events (SSE). 자세한 내용은 :doc:`api-summary` 를 참조하십시오.
    * - ``/documents/all``
      - ``application/x-ndjson``
      - NDJSON (각 행이 ``{"data":{...}}`` 형식의 1개 문서. 스트림 도중에 실패한 경우에만 마지막 행이 ``{"error":{...}}`` 가 됩니다). 자세한 내용은 :doc:`api-search` 를 참조하십시오.

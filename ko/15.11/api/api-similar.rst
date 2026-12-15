@@ -4,7 +4,7 @@
 
 .. note::
 
-   이 기능은 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다( :doc:`../config/experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주세요.
+   이 기능은 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다( :doc:`../config/experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주십시오.
 
 이 문서에서는 지정한 문서와 내용이 같은 문서를 목록으로 반환하는 |Fess| 의 v2 유사 문서 API 에 대해 설명합니다. 공통 응답 엔벨로프·오류 모델에 대해서는 :doc:`api-overview` 를 참조하십시오.
 

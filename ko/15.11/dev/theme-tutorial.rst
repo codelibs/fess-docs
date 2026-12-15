@@ -284,7 +284,7 @@ LDAP 사용자는 응답에 ``password_change_required`` 가 붙을 뿐 제한�
 
     {"error":"challenge_required","message":"...","challenge_url":"/search"}
 
-이 응답을 받으면 검색 페이지를 표시 중이면 페이지를 새로 고치고, 그렇지 않으면 ``challenge_url`` 로 이동합니다. Cookie 를 받지 않는 브라우저에서 반복되지 않도록 간격을 두십시오.
+이 응답을 받았을 때 검색 페이지를 표시 중이면 페이지를 새로 고치고, 그렇지 않으면 ``challenge_url`` 로 이동합니다. Cookie 를 받지 않는 브라우저에서 반복되지 않도록 간격을 두십시오.
 
 검색 결과 표시
 --------------

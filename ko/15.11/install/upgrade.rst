@@ -682,7 +682,7 @@ classic API 플러그인이 login.required를 따름
 검색 결과 접기: 호스트 추가와 이름 변경
 ----------------------------------------------
 
-일반 화면의 "중복 결과 접기"( ``result.collapsed`` )는 더 이상 켜기/끄기 설정이 아니라 ``none`` , ``minhash`` (유사 콘텐츠, 이전의 "켜기"), ``host`` 중 하나를 선택하는 설정입니다. 저장되어 있는 ``true`` 와 ``on`` 은 ``minhash`` , ``false`` 는 ``none`` 으로 읽히므로 변경할 필요가 없습니다. ``host`` 는 플러그인이 필요 없으므로 ``search_engine.type`` 이 ``vanilla`` 또는 ``aws`` 여도 선택할 수 있습니다( ``minhash`` 는 사용할 수 없습니다). ``host`` 에서는 ``record_count`` , 페이지 수, 검색 로그의 히트 수가 문서가 아니라 호스트의 수가 됩니다. 관리 API( ``/api/admin/general`` 의 ``result_collapsed`` )는 ``true`` / ``false`` 가 아니라 유형 이름을 반환합니다(입력은 두 형식 모두 허용).
+일반 화면의 "중복 결과 접기"( ``result.collapsed`` )는 더 이상 켜기/끄기 설정이 아니라 ``none`` , ``minhash`` (유사한 콘텐츠, 이전의 "켜기"), ``host`` 중 하나를 선택하는 설정입니다. 저장되어 있는 ``true`` 와 ``on`` 은 ``minhash`` , ``false`` 는 ``none`` 으로 읽히므로 변경할 필요가 없습니다. ``host`` 는 플러그인이 필요 없으므로 ``search_engine.type`` 이 ``vanilla`` 또는 ``aws`` 여도 선택할 수 있습니다( ``minhash`` 는 사용할 수 없습니다). ``host`` 에서는 ``record_count`` , 페이지 수, 검색 로그의 히트 수가 문서가 아니라 호스트의 수가 됩니다. 관리 API( ``/api/admin/general`` 의 ``result_collapsed`` )는 ``true`` / ``false`` 가 아니라 유형 이름을 반환합니다(입력은 두 형식 모두 허용).
 
 자체 클라이언트나 테마가 있으면 다음 이름을 변경하십시오. 이전 이름은 읽지 않습니다. 동봉된 테마는 새 이름을 사용합니다.
 
@@ -812,7 +812,7 @@ AI 요약은 15.11의 새로운 Experimental 기능으로 기본적으로 비활
      - ``esreq``
      - "OpenSearch에 요청" 화면(``/admin/sereq/``)의 도움말 아이콘이 존재하지 않는 ``sereq-guide.html`` 을 엽니다. 이 화면의 가이드 이름인 ``esreq`` 를 사용하십시오.
 
-``fess_config.properties`` 에는 15.9 이후에 다음 키도 추가되었습니다. 15.10에서 추가된 키는 ``api.search.similar`` , ``api.search.similar.rate.limit.per.minute`` , ``authentication.local.username.policy`` , ``crawler.document.ocr.pdf.max.size`` , ``crawler.metadata.content.image.includes`` , ``crawler.progress.interval`` , ``job.stop.processes.on.shutdown`` , ``passkey.enabled`` , ``passkey.origins`` , ``passkey.rp.id`` , ``passkey.rp.name`` , ``password.changed.check.interval`` , ``query.boost.fuzzy.cjk.enabled`` , ``query.boost.fuzzy.digit.enabled`` , ``search.result.link.schemes`` , ``thumbnail.fetch.other.host.enabled`` 입니다. 15.11에서 추가된 키는 :ref:`upgrade-1511-carried-over-config` 에 정리되어 있습니다. 15.9에서 이어받은 파일에는 이 키들이 모두 없으므로 15.11은 각 키에 대해 기본 제공 값을 사용하고 키마다 한 번씩 ``fess.log`` 에 경고를 출력합니다. 동작에는 문제가 없습니다. 경고를 없애려면 15.11 파일의 키를 추가하십시오.
+``fess_config.properties`` 에는 15.9 이후에 다음 키도 추가되었습니다. 15.10에서 추가된 키는 ``api.search.similar`` , ``api.search.similar.rate.limit.per.minute`` , ``authentication.local.username.policy`` , ``crawler.document.ocr.pdf.max.size`` , ``crawler.metadata.content.image.includes`` , ``crawler.progress.interval`` , ``job.stop.processes.on.shutdown`` , ``passkey.enabled`` , ``passkey.origins`` , ``passkey.rp.id`` , ``passkey.rp.name`` , ``password.changed.check.interval`` , ``query.boost.fuzzy.cjk.enabled`` , ``query.boost.fuzzy.digit.enabled`` , ``search.result.link.schemes`` , ``thumbnail.fetch.other.host.enabled`` 입니다. 15.11에서 추가된 키는 :ref:`upgrade-1511-carried-over-config` 에 정리되어 있습니다. 15.9에서 이어받은 파일에는 이 키들이 모두 없으므로 15.11은 각 키에 대해 기본 제공 값을 사용하고 키마다 한 번씩 ``fess.log`` 에 경고를 출력합니다. 설정에서 사용되지 않는 키(예: 패스키가 비활성일 때의 ``passkey.rp.id`` , ``passkey.origins`` , ``passkey.rp.name`` )는 경고를 출력하지 않습니다. 동작에는 문제가 없습니다. 경고를 없애려면 15.11 파일의 키를 추가하십시오.
 
 .. _upgrade-1510-failure-url:
 

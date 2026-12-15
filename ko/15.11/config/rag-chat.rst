@@ -4,7 +4,7 @@ AI 검색 모드 기능 설정
 
 .. note::
 
-   이 기능은 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다( :doc:`experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주세요.
+   이 기능은 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다( :doc:`experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주십시오.
 
 개요
 ====
@@ -662,7 +662,7 @@ AI 요약의 프롬프트는 |Fess| 에 내장되어 있습니다. 플러그인�
 
 - 사용자가 검색할 수 있는 상위 히트의 제목, URL, 텍스트가 LLM 프로바이더에 전송됩니다. 클라우드 프로바이더를 사용하는 경우 이들은 환경 밖으로 나갑니다.
 - 요약은 검색의 히트만으로, 검색과 같은 역할 필터로 작성됩니다. ``rag.chat.permissions`` , ``rag.chat.labels`` , ``rag.chat.response.language`` 등 채팅 설정은 적용되지 않으며, 요약은 질문과 같은 언어로 작성됩니다.
-- LLM 을 호출할 때마다의 사용 상황은 ``rag.chat.log.enabled`` 가 ``true`` 인 동안 채팅 로그(채팅 타입 ``summary`` )에 기록됩니다. 질문과 요약은 기록되지 않습니다. 검색은 LLM 이름을 액세스 타입으로 하여 검색 로그에 기록됩니다.
+- LLM 호출별 사용 상황은 ``rag.chat.log.enabled`` 가 ``true`` 인 동안 채팅 로그(채팅 타입 ``summary`` )에 기록됩니다. 질문과 요약은 기록되지 않습니다. 검색은 LLM 이름을 액세스 타입으로 하여 검색 로그에 기록됩니다.
 - API, 이벤트, 캐시는 :doc:`../api/api-summary` 를 참조하십시오.
 
 문제 해결
@@ -708,7 +708,7 @@ AI 요약의 프롬프트는 |Fess| 에 내장되어 있습니다. 플러그인�
 6. LLM 프로바이더로의 네트워크 연결이 가능한가
 
    - 클라우드 API(Gemini / OpenAI / Bedrock)의 경우 컨테이너에서 외부로 도달할 수 있어야 합니다
-   - 프록시 경유가 필요한 경우, ``fess_config.properties`` 의 ``http.proxy.host`` / ``http.proxy.port`` (필요에 따라 ``http.proxy.username`` / ``http.proxy.password`` )를 설정하세요. Docker 환경에서는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` 를 추가합니다( |Fess| 15.6.1 이후, LLM 클라이언트는 |Fess| 공통의 프록시 설정을 참조합니다)
+   - 프록시 경유가 필요한 경우, ``fess_config.properties`` 의 ``http.proxy.host`` / ``http.proxy.port`` (필요에 따라 ``http.proxy.username`` / ``http.proxy.password`` )를 설정하십시오. Docker 환경에서는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` 를 추가합니다( |Fess| 15.6.1 이후, LLM 클라이언트는 |Fess| 공통의 프록시 설정을 참조합니다)
 
 .. note::
 

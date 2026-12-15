@@ -4,7 +4,7 @@ AI 요약 API
 
 .. note::
 
-   이 기능은 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다( :doc:`../config/experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주세요.
+   이 기능은 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다( :doc:`../config/experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주십시오.
 
 개요
 ====
@@ -113,7 +113,7 @@ POST /search/summary
 .. code-block:: json
 
     {
-      "q": "타는 쓰레기는 언제 수거하나요?",
+      "q": "일반 쓰레기는 언제 수거하나요?",
       "fields": {
         "label": "faq"
       },
@@ -130,7 +130,7 @@ POST /search/summary
 응답
 ----
 
-성공 시 응답은 ``text/event-stream`` 형식(Server-Sent Events)의 이름 있는 이벤트 열입니다. 각 이벤트는 ``event: <이름>`` 과 ``data: <JSON>`` 으로 이루어지며, 데이터의 키는 ``snake_case`` 입니다. LLM 의 처리를 기다리는 동안에는 프록시가 연결을 끊지 않도록 ``api.chat.stream.keepalive.interval.ms`` 간격(기본 15초, ``0`` 이면 비활성)으로 주석 행( ``: keepalive`` )이 전송됩니다.
+성공 시 응답은 ``text/event-stream`` 형식(Server-Sent Events)의 이름이 붙은 이벤트의 연속입니다. 각 이벤트는 ``event: <이름>`` 과 ``data: <JSON>`` 으로 이루어지며, 데이터의 키는 ``snake_case`` 입니다. LLM 의 처리를 기다리는 동안에는 프록시가 연결을 끊지 않도록 ``api.chat.stream.keepalive.interval.ms`` 간격(기본 15초, ``0`` 이면 비활성)으로 주석 행( ``: keepalive`` )이 전송됩니다.
 
 .. tabularcolumns:: |p{2.5cm}|p{12.5cm}|
 .. list-table:: SSE 이벤트
@@ -208,10 +208,10 @@ SSE 스트림의 예:
 ::
 
     event: sources
-    data: {"sources":[{"rank":1,"doc_id":"abc","title":"쓰레기 수거","url":"https://example.com/waste","url_link":"https://example.com/waste","go_url":"/go/?rt=1&docId=abc&queryId=q1&order=0","snippet":"타는 쓰레기는 월요일에 수거합니다."}]}
+    data: {"sources":[{"rank":1,"doc_id":"abc","title":"쓰레기 수거","url":"https://example.com/waste","url_link":"https://example.com/waste","go_url":"/go/?rt=1&docId=abc&queryId=q1&order=0","snippet":"일반 쓰레기는 월요일에 수거합니다."}]}
 
     event: chunk
-    data: {"content":"타는 쓰레기는 월요일에 수거합니다 [1]."}
+    data: {"content":"일반 쓰레기는 월요일에 수거합니다 [1]."}
 
     event: done
     data: {"cached":false}
@@ -277,7 +277,7 @@ cURL 예
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
          --no-buffer \
-         -d '{"q":"타는 쓰레기는 언제 수거하나요?"}'
+         -d '{"q":"일반 쓰레기는 언제 수거하나요?"}'
 
 테마
 ====
