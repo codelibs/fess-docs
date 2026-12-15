@@ -419,7 +419,7 @@ one, fill in ``properties.po`` beside this file.
     - proof-of-work哈希必须具有的前导零比特数。每增加一个比特，平均计算量翻倍。设为 0 时不进行proof-of-work，只检查浏览器报告的内容。
     - ``16``
   * - bot.challenge.paths
-    - 需要通行证 Cookie 的路径前缀（不含上下文路径），以逗号分隔。健康检查（/api/v1/health、/api/v2/health）不会成为对象。
+    - 需要通行证 Cookie 的路径前缀（不含上下文路径），以逗号分隔。健康检查（/api/v1/health、/api/v2/health）不需要通行证。
     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1,/json,/suggest``
   * - bot.challenge.exempt.ips
     - 跳过挑战的客户端 IP 列表（例如监控），以逗号分隔。默认为空：在不发送 X-Forwarded-For 的反向代理之后，所有客户端都显示为代理的地址。
@@ -1923,7 +1923,7 @@ Web
     - 是否启用缩略图爬虫。
     - ``true``
   * - thumbnail.fetch.other.host.enabled
-    - 是否获取与其文档位于不同主机上的缩略图图片。为 true 时，通过 http 或 https 获取，且不带抓取配置中的请求头、认证和 Cookie。这使 Fess 可以请求被抓取页面指定的任意 http 或 https 地址，包括只有服务器才能访问的地址。
+    - 是否获取与其文档位于不同主机上的缩略图图片。为 true 时，通过 http 或 https 获取，且不带爬取配置中的请求头、认证和 Cookie。这使 Fess 可以请求被抓取页面指定的任意 http 或 https 地址，包括只有服务器才能访问的地址。
     - ``false``
   * - thumbnail.system.monitor.interval
     - 缩略图处理中系统监控的间隔。
