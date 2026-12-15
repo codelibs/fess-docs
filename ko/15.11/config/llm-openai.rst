@@ -84,7 +84,7 @@ OpenAI 연계 기능은 플러그인으로 제공됩니다. 사용하려면 ``fe
 설정 항목은 용도에 따라 다음 두 파일로 나뉩니다.
 
 - ``app/WEB-INF/classes/fess_config.properties`` - |Fess| 본체 설정 및 LLM 프로바이더 고유 설정
-- ``system.properties`` - 관리 화면(관리 화면 > 시스템 > 일반) 또는 파일에서 설정하는 LLM 프로바이더 선택
+- ``system.properties`` / 관리 화면(관리 화면 > 시스템 > 일반) - ``rag.llm.name`` 만 설정
 
 최소 구성
 ---------

@@ -242,7 +242,7 @@ GitLab의 User Settings → Access Tokens:
 ``username``\ 과 ``password`` 모두 지정된 경우에만 인증 정보가 사용됩니다.
 
 .. warning::
-   ``uri``\ 에 인증 정보(``https://<토큰>@github.com/...`` 형식 등)를 포함하지 마십시오. ``uri``\ 는 암호화되지 않으며 관리 콘솔의 데이터 스토어 설정과 관리 API에 그대로 표시됩니다. ``password``\ 는 저장 시 암호화됩니다. URI에 인증 정보를 포함한 설정도 동작하지만, ``username``\ 과 ``password``\ 로 나누어 설정하십시오.
+   ``uri``\ 에 인증 정보(``https://<토큰>@github.com/...`` 형식 등)를 포함하지 마십시오. ``uri``\ 는 암호화되지 않으며 관리 화면의 데이터 스토어 설정과 관리 API에 그대로 표시됩니다. ``password``\ 는 저장 시 암호화됩니다. URI에 인증 정보를 포함한 설정도 동작하지만, ``username``\ 과 ``password``\ 로 나누어 설정하십시오.
 
 .. note::
    Git 커넥터는 HTTP/HTTPS 인증(사용자 이름 및 비밀번호, 또는 액세스 토큰)만 지원합니다. SSH 키 인증(``git@...`` 형식의 URI)은 지원되지 않습니다. HTTPS 형식의 URI를 사용하십시오.

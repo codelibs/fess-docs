@@ -27,7 +27,7 @@
    * - ``fess-crawler.log``
      - 크롤 실행 시의 로그, 크롤 대상 URL, 가져온 문서 정보, 오류
    * - ``fess-suggest.log``
-     - 제안(검색 후보) 생성 시의 로그, 인덱스 업데이트 정보
+     - 추천(검색 후보) 생성 시의 로그, 인덱스 업데이트 정보
    * - ``fess-thumbnail.log``
      - 썸네일 생성 프로세스의 로그
    * - ``fess-llm.log``
@@ -170,16 +170,16 @@
 
 **기본 로그 레벨:**
 
+기본 ``log4j2.xml`` 에서는 로그 레벨을 변수 ``${log.level}`` 로 지정합니다.
+이 변수는 시작 시 ``-Dfess.log.level`` (``FESS_LOG_LEVEL``, 기본값: ``warn``)의 값으로 해석됩니다.
+
 ::
 
     <Logger name="org.codelibs" level="${log.level}"/>
 
-기본 log4j2.xml 에서는 로그 레벨을 변수 ``${log.level}`` 로 지정합니다.
-이 변수는 시작 시 ``-Dfess.log.level`` (``FESS_LOG_LEVEL``, 기본값: ``warn``)의 값으로 해석됩니다.
-
-변수를 사용하는 대신 레벨을 직접 지정할 수도 있습니다.
-
 **예: DEBUG 레벨로 변경**
+
+변수를 사용하지 않고 특정 레벨을 직접 지정할 수도 있습니다.
 
 ::
 

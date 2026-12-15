@@ -15,7 +15,7 @@ AI 검색 모드(RAG: Retrieval-Augmented Generation)는 |Fess|\ 의 검색 결�
 
 |Fess| 15.6에서는 LLM 기능이 ``fess-llm-*`` 플러그인으로 분리되었습니다.
 코어 설정 및 LLM 프로바이더 고유의 설정은 ``fess_config.properties`` 에서 수행하고,
-LLM 프로바이더 선택(``rag.llm.name``)은 ``system.properties`` 또는 관리 화면에서 수행합니다.
+LLM 프로바이더 선택(``rag.llm.name``)만 ``system.properties`` 또는 관리 화면에서 수행합니다.
 
 검색 파이프라인
 ================

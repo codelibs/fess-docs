@@ -312,11 +312,11 @@ RFC 4180 형식의 CSV는 파라미터 없이 그대로 해석할 수 있습니�
 
     file_encoding=EUC-KR
 
-한국어 파일(CP949):
+한국어 파일(MS949):
 
 ::
 
-    file_encoding=CP949
+    file_encoding=MS949
 
 사용 예
 =======
@@ -503,8 +503,8 @@ TSV 파일(data.tsv):
     # EUC-KR
     file_encoding=EUC-KR
 
-    # Windows 표준(CP949)
-    file_encoding=CP949
+    # Windows 표준(MS949)
+    file_encoding=MS949
 
 파일 인코딩 확인:
 

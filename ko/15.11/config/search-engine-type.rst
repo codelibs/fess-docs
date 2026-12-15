@@ -160,7 +160,7 @@ DNS 캐시 TTL
 
        FESS_JAVA_OPTS="$FESS_JAVA_OPTS -Dsun.net.inetaddr.ttl=5"
 
-2. 작업 프로세스: 크롤러, Suggest, 청크, 썸네일 프로세스는 |Fess| 가 별도의 JVM 으로 시작하므로 ``FESS_JAVA_OPTS`` 를 이어받지 않습니다. ``fess_config.properties`` 의 ``jvm.crawler.options``, ``jvm.suggest.options``, ``jvm.chunk.options``, ``jvm.thumbnail.options`` 끝에 같은 옵션을 추가합니다. 이 값들은 한 줄에 옵션 하나씩 기술하며, 각 줄의 끝은 ``\n\`` 입니다.
+2. 작업 프로세스: 크롤러, 추천, 청크, 썸네일 프로세스는 |Fess| 가 별도의 JVM 으로 시작하므로 ``FESS_JAVA_OPTS`` 를 이어받지 않습니다. ``fess_config.properties`` 의 ``jvm.crawler.options``, ``jvm.suggest.options``, ``jvm.chunk.options``, ``jvm.thumbnail.options`` 끝에 같은 옵션을 추가합니다. 이 값들은 한 줄에 옵션 하나씩 기술하며, 각 줄의 끝은 ``\n\`` 입니다.
 
    ::
 
