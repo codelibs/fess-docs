@@ -247,7 +247,7 @@ KeyMatch API는 |Fess| 의 키 매치(검색 키워드와 결과의 연결)를 �
 필드 설명
 ~~~~~~~~~~~~~~
 
-만들기 시의 필드( ``term`` , ``query`` , ``max_size`` , ``boost`` , ``virtual_host`` )에 더해,
+생성 시의 필드( ``term`` , ``query`` , ``max_size`` , ``boost`` , ``virtual_host`` )에 더해,
 아래 필드를 지정합니다.
 
 .. list-table::

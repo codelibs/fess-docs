@@ -226,7 +226,7 @@ General API는 |Fess| 의 일반 설정(시스템 전반에 관한 설정)을 �
      - 가상 호스트 설정(멀티 테넌트 구성용)
    * - ``popular_word``
      - 아니오
-     - 인기 워드 집계·표시 활성화/비활성화
+     - 인기 검색어 집계·표시 활성화/비활성화
    * - ``default_label_value``
      - 아니오
      - 기본 라벨 값
@@ -247,7 +247,7 @@ General API는 |Fess| 의 일반 설정(시스템 전반에 관한 설정)을 �
      - 썸네일 생성 활성화/비활성화
    * - ``result_collapsed``
      - 아니오
-     - 검색 결과를 무엇을 기준으로 접는지: ``none`` , ``minhash`` , ``host`` . ``true`` 와 ``on`` 은 ``minhash`` , ``false`` 는 ``none`` 으로 처리됩니다. ``search_engine.type`` 이 ``vanilla`` 또는 ``aws`` 이면 ``minhash`` ( ``true`` 와 ``on`` 포함)를 지정해도 오류가 되지 않지만 저장되지 않고 현재 설정이 유지됩니다. 이러한 환경에서는 저장되어 있는 ``minhash`` 가 ``none`` 으로 반환됩니다
+     - 검색 결과를 무엇을 기준으로 접는지: ``none``, ``minhash``, ``host``. ``true`` 와 ``on`` 은 ``minhash``, ``false`` 는 ``none`` 으로 처리됩니다. ``search_engine.type`` 이 ``vanilla`` 또는 ``aws`` 이면 ``minhash`` (``true`` 와 ``on`` 포함)를 지정해도 오류가 되지 않지만 저장되지 않고 현재 설정이 유지됩니다. 이러한 환경에서는 저장되어 있는 ``minhash`` 가 ``none`` 으로 반환됩니다
    * - ``ignore_failure_type``
      - 아니오
      - 무시할 크롤링 실패 타입
@@ -277,7 +277,7 @@ General API는 |Fess| 의 일반 설정(시스템 전반에 관한 설정)을 �
      - 로그인 페이지에 표시할 알림 메시지
    * - ``notification_search_top``
      - 아니오
-     - 검색 톱 페이지에 표시할 알림 메시지
+     - 검색 상단 페이지에 표시할 알림 메시지
    * - ``notification_advance_search``
      - 아니오
      - 상세 검색 페이지에 표시할 알림 메시지

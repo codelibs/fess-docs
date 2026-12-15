@@ -91,7 +91,7 @@ Maintenance API는 관리 화면의 :doc:`../../admin/maintenance-guide` 페이�
    * - 필드
      - 설명
    * - ``operations[].name``
-     - 작업 이름: ``reindex``\ (``/reindex``), ``reload_doc_index``\ (``/reload``), ``clear_crawler_index``\ (``/crawler``), ``reindex_config``\ (``/rebuild``)
+     - 작업 이름: ``reindex``\ (재색인, ``/reindex``), ``reload_doc_index``\ (리로드, ``/reload``), ``clear_crawler_index``\ (크롤러 인덱스 삭제, ``/crawler``), ``reindex_config``\ (설정 인덱스 재구축, ``/rebuild``)
    * - ``operations[].running``
      - 실행 중이면 ``true``
    * - ``operations[].hostname``
@@ -257,7 +257,7 @@ Maintenance API는 관리 화면의 :doc:`../../admin/maintenance-guide` 페이�
 진단 정보 다운로드
 ==================
 
-유지보수 페이지의 "로그 다운로드"와 같은 진단용 zip 파일을 가져옵니다. 포함되는 파일은 :doc:`../../admin/maintenance-guide` 를 참조하십시오.
+관리 화면의 "로그 다운로드"와 같은 진단용 zip 파일을 가져옵니다. 포함되는 파일은 :doc:`../../admin/maintenance-guide` 를 참조하십시오.
 
 요청
 ----

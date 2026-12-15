@@ -82,7 +82,7 @@ FailureUrl API는 |Fess| 의 크롤링 장애 URL을 관리하기 위한 API입�
    * - ``error_name``
      - String
      - 아니오
-     - 오류 이름 필터 (저장된 완전한정 클래스명에 대한 와일드카드 매칭; ``*`` ``?`` 지원)
+     - 오류 이름 필터 (저장되어 있는 정규화된 클래스 이름에 대한 와일드카드 매칭; ``*`` ``?`` 지원)
 
 이 파라미터들은 JSON 요청 본문(예: ``{"size": 50, "page": 1}`` )으로 지정합니다. URL 쿼리 문자열(예: ``?size=50`` )로 지정한 값은 무시되므로, 본문에 지정하지 않으면 항상 처음 25건이 반환됩니다.
 
@@ -139,7 +139,7 @@ FailureUrl API는 |Fess| 의 크롤링 장애 URL을 관리하기 위한 API입�
    * - ``thread_name``
      - 스레드 이름
    * - ``error_name``
-     - 오류 이름 (발생한 예외의 완전한정 클래스명; 예: ``java.net.ConnectException``)
+     - 오류 이름 (발생한 예외의 정규화된 클래스 이름; 예: ``java.net.ConnectException``)
    * - ``error_log``
      - 오류 로그 (예외 메시지 또는 스택 트레이스)
    * - ``error_count``
@@ -241,7 +241,7 @@ FailureUrl API는 |Fess| 의 크롤링 장애 URL을 관리하기 위한 API입�
 오류 타입
 ============
 
-``error_name`` 에는 크롤링 중 발생한 예외의 완전한정 클래스명이 있는 그대로 저장됩니다. 고정된 열거형이 아니며, 발생한 예외에 따라 어떠한 클래스명도 나타날 수 있습니다. 다음은 대표적인 예시입니다.
+``error_name`` 에는 크롤링 중 발생한 예외의 정규화된 클래스 이름이 있는 그대로 저장됩니다. 고정된 열거값이 아니며, 발생한 예외에 따라 임의의 클래스 이름이 저장됩니다. 다음은 대표적인 예시입니다.
 
 .. list-table::
    :header-rows: 1
@@ -293,7 +293,7 @@ FailureUrl API는 |Fess| 의 크롤링 장애 URL을 관리하기 위한 API입�
 
 .. code-block:: bash
 
-    # error_name에는 완전한정 클래스명을 저장하므로 와일드카드를 사용하여 지정합니다
+    # error_name에는 정규화된 클래스 이름을 저장하므로 와일드카드를 사용하여 지정합니다
     curl -X GET "http://localhost:8080/api/admin/failureurl/logs" \
          -H "Authorization: Bearer YOUR_TOKEN" \
          -H "Content-Type: application/json" \

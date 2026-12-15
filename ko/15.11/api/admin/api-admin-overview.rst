@@ -352,7 +352,7 @@ Admin API는 대부분의 경우 HTTP 상태 ``200`` 을 반환하며, 처리 �
      - 요청 파라미터의 검증 오류. 응답 본문의 ``status`` 는 ``1`` 이 됩니다.
        존재하지 않는 리소스를 조회하려고 한 경우에도 이 코드로 반환됩니다.
    * - 401
-     - 액세스 토큰이 미지정·무효한 경우, 또는 토큰이 ``api.admin.access.permissions`` 의
+     - 액세스 토큰이 지정되지 않았거나 유효하지 않은 경우, 또는 토큰이 ``api.admin.access.permissions`` 의
        권한을 가지고 있지 않은 경우. 응답 본문의 ``status`` 는 ``3`` 이 됩니다.
        로그인 인증에 관한 예외가 발생한 경우에도 이 코드로 반환됩니다.
    * - 404
@@ -463,9 +463,9 @@ Admin API는 대부분의 경우 HTTP 상태 ``200`` 을 반환하며, 처리 �
    * - :doc:`api-admin-boostdoc`
      - 문서 부스트
    * - :doc:`api-admin-elevateword`
-     - 엘리베이트 워드
+     - 추가 단어
    * - :doc:`api-admin-badword`
-     - NG 워드
+     - 제외 단어
    * - :doc:`api-admin-relatedcontent`
      - 관련 콘텐츠
    * - :doc:`api-admin-relatedquery`

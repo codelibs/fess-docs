@@ -165,7 +165,7 @@ JVM, OS, 프로세스, 검색 엔진(OpenSearch) 클러스터, 파일 시스템�
    * - ``memory.heap.committed``
      - 확보된 힙 메모리 (바이트).
    * - ``memory.heap.max``
-     - 힙 메모리의 최대값 (바이트).
+     - 힙 메모리의 최댓값 (바이트).
    * - ``memory.heap.percent``
      - 힙 메모리 사용률 (%).
    * - ``memory.non_heap.used``
@@ -173,7 +173,7 @@ JVM, OS, 프로세스, 검색 엔진(OpenSearch) 클러스터, 파일 시스템�
    * - ``memory.non_heap.committed``
      - 확보된 비힙 메모리 (바이트).
    * - ``memory.non_heap.max``
-     - 비힙 메모리의 최대값 (바이트). 현재 구현에서는 값이 설정되지 않으며 항상 ``0`` 이 반환됩니다.
+     - 비힙 메모리의 최댓값 (바이트). 현재 구현에서는 값이 설정되지 않으며 항상 ``0`` 이 반환됩니다.
    * - ``memory.non_heap.percent``
      - 비힙 메모리 사용률 (%). 현재 구현에서는 값이 설정되지 않으며 항상 ``0`` 이 반환됩니다.
    * - ``pools``
