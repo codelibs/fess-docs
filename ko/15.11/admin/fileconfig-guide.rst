@@ -189,7 +189,7 @@
 Windows 공유 폴더 크롤링
 ---------------------------
 
-\\SERVER\SharedFolder 아래의 파일을 크롤링하는 경우 설정은 다음과 같습니다.
+``\\SERVER\SharedFolder`` 아래의 파일을 크롤링하는 경우 설정은 다음과 같습니다.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::

@@ -179,7 +179,7 @@ Ollama 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
      - 응답(읽기) 타임아웃 시간(밀리초). 이 타임아웃에 도달한 요청은 재시도하지 않습니다(「재시도」 참조)
      - ``60000``
    * - ``rag.llm.ollama.availability.check.interval``
-     - 가용성 체크 간격(초). ``0`` 이하를 지정하면 정기적인 가용성 체크를 비활성화합니다
+     - 가용성 체크 간격(초). ``0`` 이하의 값은 무시되고 기본값이 사용됩니다(이 설정으로는 가용성 체크를 비활성화할 수 없습니다)
      - ``60``
    * - ``rag.llm.ollama.max.concurrent.requests``
      - 최대 동시 요청 수
@@ -535,7 +535,7 @@ Docker 구성
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` 으로 시작 스크립트가 플러그인 JAR을 자동으로 가져와 ``app/WEB-INF/plugin/`` 에 배치합니다(버전은 사용 중인 |Fess| 에 맞게 조정하십시오)
 - ``-Dfess.config.rag.chat.enabled=true`` 로 AI 검색 모드를 활성화
 - ``-Dfess.config.rag.llm.ollama.api.url=...`` 로 Ollama 서버의 URL을 지정(Docker Compose 네트워크 내에서는 ``ollama01`` 등의 서비스 이름으로 해결)
-- LLM 프로바이더( ``rag.llm.name`` )의 기본값은 ``ollama`` 이므로, Ollama만 사용하는 경우 명시적인 지정은 불필요합니다. 다른 프로바이더에서 전환하는 경우 등에는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.system.rag.llm.name=ollama`` 를 추가하거나, 시작 후 관리 화면 「시스템 > 일반」의 RAG 섹션에서 설정하십시오
+- LLM 프로바이더( ``rag.llm.name`` )의 기본값은 ``ollama`` 이므로, Ollama만 사용하는 경우 명시적인 지정은 불필요합니다. 다른 프로바이더에서 전환하는 경우 등에는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.system.rag.llm.name=ollama`` 를 추가하거나, 시작 후 관리 화면 「시스템 > 일반」의 AI 검색 섹션에서 설정하십시오
 - ``deploy.resources.reservations.devices`` 블록은 GPU를 사용하기 위한 설정입니다. GPU를 사용하지 않는 경우(CPU만으로 실행하는 경우)는 이 블록을 삭제하십시오
 
 .. note::

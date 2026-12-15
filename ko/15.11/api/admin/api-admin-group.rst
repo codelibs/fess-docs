@@ -188,7 +188,7 @@ Group API는 |Fess| 의 그룹을 관리하기 위한 API입니다.
     }
 
 그룹 업데이트
-============
+=============
 
 요청
 ----------
@@ -272,7 +272,7 @@ Group API는 |Fess| 의 그룹을 관리하기 위한 API입니다.
     }
 
 사용 예
-======
+=======
 
 새 그룹 만들기
 ----------------
@@ -298,7 +298,7 @@ Group API는 |Fess| 의 그룹을 관리하기 위한 API입니다.
          -H "Authorization: Bearer YOUR_TOKEN"
 
 참고 정보
-========
+=========
 
 - :doc:`api-admin-overview` - Admin API 개요
 - :doc:`api-admin-user` - 사용자 관리 API

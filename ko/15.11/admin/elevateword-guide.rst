@@ -86,8 +86,8 @@ CSV 내용
 
 ::
 
-"SuggestWord","Reading","Permissions","Labels","Boost"
-"fess","ふぇす","{role}role1","label1","100"
+    "SuggestWord","Reading","Permissions","Labels","Boost"
+    "fess","ふぇす","{role}role1","label1","100"
 
 업로드
 =========
@@ -105,8 +105,8 @@ CSV 내용
 
 ::
 
-"SuggestWord","Reading","Permissions","Labels","Boost"
-"fess","ふぇす","{role}role1","label1","100"
+    "SuggestWord","Reading","Permissions","Labels","Boost"
+    "fess","ふぇす","{role}role1","label1","100"
 
 .. note::
    Permissions 열에는 ``{role}role1`` 처럼 ``{role}``, ``{user}``, ``{group}`` 중 하나를 붙여서 지정합니다(여러 개는 쉼표로 구분). ``role1`` 처럼 접두사가 없는 값은 역할로 취급되지 않으며, 해당 역할을 가진 사용자에게 추천되지 않습니다. ``(deny)`` 를 포함하는 행은 등록되지 않습니다(위의 "권한" 참조).

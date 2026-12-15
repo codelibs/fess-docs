@@ -42,7 +42,7 @@ CrawlingInfo API는 |Fess| 의 크롤링 정보(크롤링 세션)를 참조 및 
      - 크롤링 세션 일괄 삭제 (실행 중 제외)
 
 크롤링 정보 목록 조회
-====================
+=====================
 
 요청
 ----------
@@ -287,7 +287,7 @@ CrawlingInfo API는 |Fess| 의 크롤링 정보(크롤링 세션)를 참조 및 
     }
 
 사용 예
-======
+=======
 
 크롤링 정보 목록 조회
 ----------------------
@@ -334,7 +334,7 @@ CrawlingInfo API는 |Fess| 의 크롤링 정보(크롤링 세션)를 참조 및 
          -H "Authorization: Bearer YOUR_TOKEN"
 
 참고 정보
-========
+=========
 
 - :doc:`api-admin-overview` - Admin API 개요
 - :doc:`api-admin-failureurl` - 장애 URL API

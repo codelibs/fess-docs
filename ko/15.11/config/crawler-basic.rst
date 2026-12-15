@@ -769,7 +769,7 @@ User-Agent 설정
 
 ::
 
-    crawler.crawling.data.encoding=
+    crawler.crawling.data.encoding=UTF-8
 
 파일명 인코딩
 ----------------------------
@@ -778,7 +778,7 @@ User-Agent 설정
 
 ::
 
-    crawler.document.file.name.encoding=UTF-8
+    crawler.document.file.name.encoding=
 
 문서 문자 코드 판정
 ----------------------
@@ -937,6 +937,7 @@ Markdown( ``.md`` )은 문자 코드를 판정하지 않습니다. BOM(UTF-8, UT
 5. **크롤링 간격 조정**
 
    업데이트 빈도에 맞게 적절한 간격을 설정합니다.
+
    - 자주 업데이트되는 사이트: 1시간~수 시간마다
    - 업데이트가 적은 사이트: 1일~1주일마다
 

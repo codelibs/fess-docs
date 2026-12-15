@@ -393,9 +393,9 @@ OpenSearch의 메모리 사용 상황
 
 1. **힙 덤프 생성**
 
-::
+   ::
 
-    jmap -dump:format=b,file=heap.bin <PID>
+       jmap -dump:format=b,file=heap.bin <PID>
 
 2. **힙 덤프 분석**
 

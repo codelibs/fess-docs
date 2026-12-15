@@ -58,6 +58,19 @@ JSON API를 활성화할지 여부를 지정합니다.
 |Fess| 의 시스템 속성을 설정합니다.
 ``키=값`` 형식으로 한 줄씩 지정합니다.
 
+Google Analytics 4 측정 ID
+::::::::::::::::::::::::::
+
+Google Analytics 4 측정 ID(``G-XXXXXXXXXX``)를 지정합니다.
+ID를 설정하는 동안 검색 화면은 Google 태그를 불러와 검색어와 클릭한 문서의 ID를 Google에 전송합니다.
+아무것도 전송하지 않으려면 이 항목과 Google Tag Manager 컨테이너 ID를 모두 비워 두십시오.
+
+Google Tag Manager 컨테이너 ID
+::::::::::::::::::::::::::::::
+
+Google Tag Manager 컨테이너 ID(``GTM-XXXXXXX``)를 지정합니다.
+Google Analytics 4 측정 ID와 마찬가지로 ID를 설정하는 동안 검색 화면은 Google 태그를 불러옵니다.
+
 기본 라벨 값
 :::::::::::::::
 
@@ -594,6 +607,7 @@ Entra ID 도메인 서비스를 사용할지 여부를 지정합니다.
 
 크롤 완료 시 알림을 받을 메일 주소를 지정합니다.
 쉼표로 구분하여 여러 개 지정할 수 있습니다. 사용하려면 메일 서버가 필요합니다.
+입력란 옆의 테스트 메일 보내기 버튼을 클릭하면 지정한 주소로 테스트 메일을 보냅니다. 테스트 메일을 보낼 때 이 주소도 저장됩니다.
 
 알림 메일의 ``Status`` 는 크롤링 처리나 색인 등록이 예외로 실패했는지 여부를 나타냅니다. 개별 URL을 가져오지 못한 것은 ``Status`` 에 반영되지 않으며(모든 URL의 가져오기에 실패해도 ``ok`` 가 됩니다), 장애 URL에 기록됩니다. 가져오기 실패는 관리 화면의 [시스템 정보 > 장애 URL]에서 확인하십시오.
 
@@ -682,6 +696,34 @@ GCS의 Google Cloud 프로젝트 ID를 지정합니다.
 
 GCS용 서비스 계정 인증 정보 JSON 파일의 경로를 지정합니다.
 
+AI 검색
+-------
+
+이 섹션은 ``rag.chat.enabled`` 가 ``true`` 이고 LLM 플러그인이 설치된 경우에만 표시됩니다.
+AI 검색 모드에 대해서는 :doc:`../config/rag-chat` 를 참조하십시오.
+
+LLM 제공자
+::::::::::
+
+사용할 LLM 제공자를 선택합니다(``rag.llm.name``).
+
+채팅 권한
+:::::::::
+
+채팅을 사용할 수 있는 권한을 쉼표로 구분하여 지정합니다. 크롤링 설정의 권한과 같은 표기법을 사용합니다.
+익명 사용자를 허용하려면 게스트 역할을 포함하십시오. 비워 두면 모든 사용자가 사용할 수 있습니다.
+
+채팅 라벨
+:::::::::
+
+채팅이 문서를 검색할 수 있는 라벨 값을 쉼표로 구분하여 지정합니다.
+비워 두면 사용자가 볼 수 있는 모든 문서를 대상으로 합니다.
+
+로그 레벨
+:::::::::
+
+LLM 관련 패키지의 로그 레벨을 선택합니다(OFF, ERROR, WARN, INFO, DEBUG, TRACE).
+
 예제
 ====
 
@@ -699,10 +741,10 @@ LDAP 설정 예제
      - ldap://SERVERNAME:389
      - ldap://SERVERNAME:389
    * - 베이스 DN
-     - cn=Directory Manager
+     - dc=fess,dc=codelibs,dc=org
      - dc=fess,dc=codelibs,dc=org
    * - 바인드 DN
-     - uid=%s,ou=People,dc=fess,dc=codelibs,dc=org
+     - cn=Directory Manager
      - manager@fess.codelibs.org
    * - 사용자 DN
      - uid=%s,ou=People,dc=fess,dc=codelibs,dc=org

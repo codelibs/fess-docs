@@ -281,12 +281,13 @@ OpenSearch에 영속화). 두 계열의 설정 경로가 다르므로 혼동하�
 프롬프트 커스터마이즈
 -------------------------
 
-시스템 프롬프트를 커스터마이즈하려면 플러그인 JAR 내의 ``fess_llm++.xml`` 을
-오버라이드합니다.
+시스템 프롬프트를 커스터마이즈하려면 플러그인의 컴포넌트를 재정의합니다.
 
 1. 사용 중인 플러그인의 JAR 파일에서 ``fess_llm++.xml`` 을 가져옴
-2. 필요한 변경을 가함
-3. ``app/WEB-INF/`` 아래의 적절한 위치에 배치하여 오버라이드
+2. 필요한 변경을 가한 컴포넌트 정의 전체를 ``app/WEB-INF/classes/`` 에 ``fess_llm+<컴포넌트명>.xml`` (예: ``fess_llm+openaiLlmClient.xml``)로 생성
+3. ``fess_llm++.xml`` 자체의 복사본을 ``app/WEB-INF/classes/`` 에 두지 않음. 컴포넌트가 이중으로 등록되어 |Fess| 가 시작되지 않습니다
+
+자세한 내용은 :doc:`llm-overview` 를 참조하십시오.
 
 각 프롬프트 타입(의도 분석, 평가, 생성)별로 서로 다른 시스템 프롬프트가
 정의되어 있어 용도에 따른 최적화가 이루어집니다.
@@ -690,7 +691,7 @@ AI 요약의 프롬프트는 |Fess| 에 내장되어 있습니다. 플러그인�
 3. ``rag.llm.name`` 의 값이 설치된 플러그인과 일치하는가
 
    - 기본값은 ``ollama`` 입니다. Gemini 플러그인만 설치한 경우에는 명시적으로 ``gemini`` (또는 ``openai`` )로 변경해야 합니다
-   - 설정 방법 (a): 관리 화면 > 시스템 > 일반의 RAG 섹션에서 ``rag.llm.name`` 을 편집하고 저장
+   - 설정 방법 (a): 관리 화면 > 시스템 > 일반의 AI 검색 섹션에서 ``rag.llm.name`` 을 편집하고 저장
    - 설정 방법 (b): 시작 시 ``FESS_JAVA_OPTS`` 에 ``-Dfess.system.rag.llm.name=gemini`` 를 포함 (OpenSearch에 값이 아직 저장되지 않은 첫 시작 시에만 기본값으로 적용됨)
 
 4. 시작 로그에 ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` 와 같은 WARN이 계속 출력되는가

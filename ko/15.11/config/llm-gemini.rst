@@ -434,7 +434,7 @@ API 키를 환경 변수로 전달하도록 고쳐 쓴 ``compose-gemini.yaml``\ 
 - ``FESS_PLUGINS=fess-llm-gemini:15.11.0``\ 으로 ``run.sh``\ 가 플러그인 JAR을 자동으로 가져와 ``app/WEB-INF/plugin/``\ 에 배치합니다
 - ``-Dfess.config.rag.chat.enabled=true``\ 로 AI 검색 모드를 활성화
 - 환경 변수 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY``\ 로 API 키, ``-Dfess.config.rag.llm.gemini.model=...``\ 로 모델 지정
-- ``-Dfess.system.rag.llm.name=gemini``\ 는 OpenSearch에 값이 아직 기록되지 않은 첫 시작 시에만 기본값으로 적용됩니다. 시작 후에는 관리 화면 "시스템 > 일반"의 RAG 섹션에서도 변경할 수 있습니다
+- ``-Dfess.system.rag.llm.name=gemini``\ 는 OpenSearch에 값이 아직 기록되지 않은 첫 시작 시에만 기본값으로 적용됩니다. 시작 후에는 관리 화면 "시스템 > 일반"의 AI 검색 섹션에서도 변경할 수 있습니다
 
 프록시 경유로 인터넷에 접속하는 경우, |Fess|\ 의 ``http.proxy.*`` 설정을 ``FESS_JAVA_OPTS`` 경유로 지정하십시오(후술하는 "HTTP 프록시 경유 사용" 참조).
 

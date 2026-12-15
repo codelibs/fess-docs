@@ -11,7 +11,7 @@ LabelType API는 |Fess| 의 라벨 타입을 관리하기 위한 API입니다.
 
 인증 방법 및 응답의 공통 사양(``status`` 코드, ``version`` 필드, 오류 형식,
 HTTP 상태 코드 등)에 대해서는 :doc:`api-admin-overview` 를 참조하십시오.
-이 API에 접근하려면 관리 API 권한(``admin-api``)을 가진 액세스 토큰을
+이 API에 접근하려면 관리 API 권한(``{role}admin-api``, 내부적으로는 ``Radmin-api`` 로 저장됩니다)을 가진 액세스 토큰을
 ``Authorization: Bearer <액세스 토큰>`` 헤더로 지정해야 합니다.
 
 기본 URL

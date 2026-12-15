@@ -35,7 +35,9 @@
    * - OGNL
      - ``ognl``
      - ``fess-script-ognl`` 플러그인으로 제공됩니다. **플러그인은 배포물에
-       동봉되지 않습니다**. 하나의 식(문 없음)을 평가합니다. 자세한 내용은
+       동봉되지 않습니다**. 관리 화면 또는
+       ``bin/fess-setup install plugin fess-script-ognl`` 로 설치해야 합니다.
+       하나의 식(문 없음)을 평가합니다. 자세한 내용은
        :doc:`scripting-ognl`\ 를 참조하십시오.
 
 .. note::

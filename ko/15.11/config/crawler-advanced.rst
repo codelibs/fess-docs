@@ -285,7 +285,7 @@ robots.txt 설정
      - ``true``
 
 설정 예
-~~~~~~~
+-------
 
 ::
 
@@ -323,7 +323,7 @@ robots.txt 설정
 ``5xx`` 와 같이 클래스로 지정하면 500~599의 모든 상태 코드를 의미합니다.
 
 설정 예
-~~~~~~~
+-------
 
 ::
 
@@ -411,7 +411,7 @@ robots.txt 설정
      - ``title=title:string...``
 
 설정 예
-~~~~~~~
+-------
 
 ::
 
@@ -995,7 +995,7 @@ HTTP 크롤의 재시도 횟수(기본값 5회)와 재시도 간격(기본값 50
 
 **증상:**
 
-- ``OutOfMemoryError`` 가 ``fess_crawler.log`` 에 기록됨
+- ``OutOfMemoryError`` 가 ``fess-crawler.log`` 에 기록됨
 - 크롤이 중간에 중지됨
 
 **대책:**
@@ -1085,7 +1085,7 @@ HTTP 크롤의 재시도 횟수(기본값 5회)와 재시도 간격(기본값 50
 
    ::
 
-       grep -i "encoding" /var/log/fess/fess_crawler.log
+       grep -i "encoding" /var/log/fess/fess-crawler.log
 
 모범 사례
 ==================
@@ -1104,7 +1104,7 @@ HTTP 크롤의 재시도 횟수(기본값 5회)와 재시도 간격(기본값 50
 
    ::
 
-       tail -f /var/log/fess/fess_crawler.log
+       tail -f /var/log/fess/fess-crawler.log
 
 4. **백업**
 
@@ -1416,7 +1416,7 @@ DI 정의에서만 설정할 수 있는 항목
 
     client.blockedResourceTypes=image,media,font,ping,beacon,cspreport
 
-크롤이 읽지 않는 종류만 지정하십시오. 페이지 표시에 필요한 리소스를
+크롤이 읽지 않는 종류만 지정하십시오. 페이지 표시에만 필요한 리소스(이미지, 글꼴 등)를
 가져오는 횟수를 줄임으로써 크롤 소요 시간과 전송량을 줄일 수 있습니다.
 
 .. warning::
@@ -1456,7 +1456,7 @@ DI 정의에서만 설정할 수 있는 항목
   (실제로 파일을 반환한 URL)이 되었습니다. 리다이렉트 대상이 크롤 대상 외의
   URL인 경우에는 대상 외로 제외됩니다.
 
-- **``renderedState`` 대기**: 대기가 타임아웃되어도 실패로 간주되지 않고,
+- ``renderedState`` **대기**: 대기가 타임아웃되어도 실패로 간주되지 않고,
   그 시점에 읽어들인 내용이 그대로 사용되도록 되었습니다.
   ``NETWORKIDLE`` 에 도달하지 않는 페이지도 인덱싱할 수 있습니다.
 

@@ -11,38 +11,45 @@
 기본 구현
 =========
 
-``ScriptEngine`` 인터페이스를 구현합니다:
+``ScriptEngine`` 인터페이스를 구현한 ``AbstractScriptEngine`` 을 상속합니다:
 
 .. code-block:: java
 
     package org.codelibs.fess.script.example;
 
-    import org.codelibs.fess.script.ScriptEngine;
     import java.util.Map;
 
-    public class ExampleScriptEngine implements ScriptEngine {
+    import org.codelibs.fess.script.AbstractScriptEngine;
+
+    public class ExampleEngine extends AbstractScriptEngine {
 
         @Override
-        public String getName() {
+        protected String getName() {
             return "example";
         }
 
         @Override
-        public Object evaluate(String script, Map<String, Object> params) {
-            // 스크립트 평가 로직
-            return executeScript(script, params);
+        public Object evaluate(final String template, final Map<String, Object> paramMap) {
+            // 스크립트 평가 로직(여기서 템플릿을 평가하여 결과를 반환합니다)
+            return template;
         }
     }
 
 등록
 ====
 
-.. code-block:: java
+``AbstractScriptEngine#register()`` 는 ``getName()`` 이 반환하는 이름으로 스크립트 엔진 팩토리에
+엔진을 등록합니다. 플러그인 내의 DI 정의 파일(``fess_se++.xml``)에서 ``postConstruct`` 로
+호출합니다:
 
-    @PostConstruct
-    public void register() {
-        ComponentUtil.getScriptEngineManager().add(this);
-    }
+.. code-block:: xml
+
+    <components>
+        <component name="exampleEngine"
+            class="org.codelibs.fess.script.example.ExampleEngine">
+            <postConstruct name="register"></postConstruct>
+        </component>
+    </components>
 
 사용 예
 ========

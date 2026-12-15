@@ -79,7 +79,7 @@
      보관하는 ``tag_type`` 인덱스가 추가되어 26개. 15.10 에서는 ``session`` 인덱스가 추가되어 ``fess_config`` 별칭에는 27개가 되지만,
      파일에는 세션 레코드가 포함되지 않습니다. :ref:`세션용 fess_config.session 인덱스 <upgrade-1510-session-index>` 참조)
    - ``fess_user.bulk`` - 사용자, 역할, 그룹
-   - ``system.properties`` - 전반 설정을 포함하는 시스템 설정
+   - ``system.properties`` - 일반 설정을 포함하는 시스템 설정
    - ``fess.json`` - 인덱스 설정(샤드 수, ``index.knn`` 등)
    - ``doc.json`` - 문서 매핑(필드 정의)
 
@@ -216,7 +216,7 @@ OpenSearch의 데이터는 Docker 볼륨에 저장됩니다. ``compose-opensearc
 .. note::
 
    |Fess| 본체(``fess01``) 컨테이너에는 전용 볼륨이 없으므로 백업 대상은
-   위 2개뿐입니다. 다만 관리 화면에서 변경한 전반 설정이나 관리 화면에서 설치한
+   위 2개뿐입니다. 다만 관리 화면에서 변경한 일반 설정이나 관리 화면에서 설치한
    플러그인은 컨테이너 내부에만 저장되며, 컨테이너를 재생성하면 유실됩니다.
    이러한 항목은 Compose 파일의 ``FESS_JAVA_OPTS`` 나 ``FESS_PLUGINS`` 로 지정하여 영속화하십시오.
 
@@ -729,7 +729,7 @@ AI 요약은 15.11의 새로운 Experimental 기능으로 기본적으로 비활
 채팅 API의 LLM 오류 상태 코드
 -----------------------------
 
-``POST /api/v2/chat`` 은 LLM 의 실패에 각각의 상태 코드를 반환합니다. 15.10까지는 이러한 실패가 모두 ``500`` ``internal_error`` 였습니다. 15.11은 LLM 이 속도 제한 중이거나, 접속할 수 없거나, 너무 느리거나, 인증 정보를 거부하거나, 모델이 없거나, 사용할 수 없으면 ``503`` ``service_unavailable`` 을 반환하며, ``error.details.error_code`` 에 LLM 의 오류 코드가 담깁니다. ``500`` 만 실패로 처리하던 클라이언트는 ``503`` 도 처리해야 합니다. :doc:`../api/api-chat` 를 참조하십시오.
+``POST /api/v2/chat`` 은 LLM 의 실패에 전용 상태 코드를 반환합니다. 15.10까지는 이러한 실패가 모두 ``500`` ``internal_error`` 였습니다. 15.11은 LLM 이 속도 제한 중이거나, 접속할 수 없거나, 너무 느리거나, 인증 정보를 거부하거나, 모델이 없거나, 사용할 수 없으면 ``503`` ``service_unavailable`` 을 반환하며, ``error.details.error_code`` 에 LLM 의 오류 코드가 담깁니다. ``500`` 만 실패로 처리하던 클라이언트는 ``503`` 도 처리해야 합니다. :doc:`../api/api-chat` 를 참조하십시오.
 
 .. _upgrade-1511-too-long-search-parameters:
 
