@@ -112,7 +112,7 @@ Antwort
 
 .. note::
 
-   Im Response werden ``job_logging`` / ``crawler`` / ``available`` als Zeichenketten (``"true"`` / ``"false"``) zurückgegeben. ``running`` ist ein boolescher Wert und ein reines Response-Feld, das anzeigt, ob der Job gerade ausgeführt wird (kann im Request nicht gesetzt werden). ``total`` ist die Gesamtanzahl der zur Abfrage passenden Jobs.
+   In der Antwort werden ``job_logging`` / ``crawler`` / ``available`` als Zeichenketten (``"true"`` / ``"false"``) zurückgegeben. ``running`` ist ein boolescher Wert und ein reines Antwortfeld, das anzeigt, ob der Job gerade ausgeführt wird (kann in der Anfrage nicht gesetzt werden). ``total`` ist die Gesamtanzahl der zur Abfrage passenden Jobs.
 
 Geplanten Job abrufen
 =====================
@@ -217,11 +217,11 @@ Feldbeschreibungen
 
 .. note::
 
-   ``job_logging`` / ``crawler`` / ``available`` sind Zeichenkettenfelder. Im Request aktiviert die Angabe von ``"on"`` oder ``"true"`` (Groß-/Kleinschreibung wird nicht berücksichtigt) das jeweilige Feld; jeder andere Wert (``"false"``, leere Zeichenkette oder nicht angegeben) wird als deaktiviert behandelt. Im Response werden die Werte als ``"true"`` / ``"false"`` zurückgegeben.
+   ``job_logging`` / ``crawler`` / ``available`` sind Zeichenkettenfelder. In der Anfrage aktiviert die Angabe von ``"on"`` oder ``"true"`` (Groß-/Kleinschreibung wird nicht berücksichtigt) das jeweilige Feld; jeder andere Wert (``"false"``, leere Zeichenkette oder nicht angegeben) wird als deaktiviert behandelt. In der Antwort werden die Werte als ``"true"`` / ``"false"`` zurückgegeben.
 
 .. note::
 
-   ``crud_mode`` wird serverseitig automatisch gesetzt und muss im Request nicht angegeben werden. Audit-Felder wie ``created_by`` / ``created_time`` werden ebenfalls serverseitig gesetzt.
+   ``crud_mode`` wird serverseitig automatisch gesetzt und muss in der Anfrage nicht angegeben werden. Audit-Felder wie ``created_by`` / ``created_time`` werden ebenfalls serverseitig gesetzt.
 
 Antwort
 -------
@@ -248,7 +248,7 @@ Beispiele für Cron-Ausdrücke
    * - ``0 2 * * *``
      - Täglich um 2:00 Uhr ausführen
    * - ``0 */6 * * *``
-     - Alle 6 Stunden ausführen
+     - Alle 6 Stunden (um 0, 6, 12 und 18 Uhr) ausführen
    * - ``0 2 * * 1``
      - Jeden Montag um 2:00 Uhr ausführen (Wochentage: ``0`` für Sonntag bis ``6`` für Samstag)
    * - ``0 2 1 * *``
@@ -286,7 +286,7 @@ Anfrage-Body
 
 .. note::
 
-   Für Aktualisierungen sind ``id`` (max. 1000 Zeichen) und ``version_no`` Pflichtfelder. ``version_no`` wird für optimistisches Sperren verwendet; geben Sie den Wert an, der im GET-Response zurückgegeben wurde. Stimmt der Wert nicht überein, schlägt die Aktualisierung fehl. Die weiteren Pflichtfelder (``name`` / ``target`` / ``script_type`` / ``sort_order``) sind dieselben wie beim Erstellen.
+   Für Aktualisierungen sind ``id`` (max. 1000 Zeichen) und ``version_no`` Pflichtfelder. ``version_no`` wird für optimistisches Sperren verwendet; geben Sie den Wert an, der in der Antwort beim Abrufen zurückgegeben wurde. Stimmt der Wert nicht überein, schlägt die Aktualisierung fehl. Die weiteren Pflichtfelder (``name`` / ``target`` / ``script_type`` / ``sort_order``) sind dieselben wie beim Erstellen.
 
 Antwort
 -------

@@ -141,17 +141,17 @@ Antwortfelder
    * - ``error_name``
      - Fehlername (vollständig qualifizierter Klassenname der aufgetretenen Ausnahme; z. B. ``java.net.ConnectException``)
    * - ``error_log``
-     - Fehlerprotokoll (Ausnahme-Meldung oder Stack-Trace)
+     - Fehlerprotokoll (Ausnahmemeldung oder Stacktrace)
    * - ``error_count``
      - Anzahl der aufgetretenen Fehler (numerischer Wert als Zeichenkette)
    * - ``last_access_time``
      - Letzte Zugriffszeit (Epoch-Millisekunden als Zeichenkette)
    * - ``content_length``
-     - Größe des Dokuments in Bytes (ein numerischer Wert als Zeichenfolge)
+     - Größe des Dokuments in Bytes (ein numerischer Wert als Zeichenkette)
    * - ``mime_type``
      - MIME-Typ des Dokuments
    * - ``http_status_code``
-     - HTTP-Status (ein numerischer Wert als Zeichenfolge; nur ``http``-/``https``-URLs)
+     - HTTP-Status (ein numerischer Wert als Zeichenkette; nur ``http``-/``https``-URLs)
    * - ``config_id``
      - Crawl-Konfigurations-ID
 
@@ -161,7 +161,7 @@ Antwortfelder
 
 .. note::
 
-   ``content_length``, ``mime_type`` und ``http_status_code`` sind nur enthalten, wenn der Crawler sie kannte; andernfalls entfällt das Feld. Welche Fehler diese Angaben haben, steht unter :doc:`../../admin/failureurl-guide`.
+   ``content_length``, ``mime_type`` und ``http_status_code`` sind nur enthalten, wenn der Crawler sie kannte; andernfalls entfällt das Feld. Zu den erfassten Fehlern siehe :doc:`../../admin/failureurl-guide`.
 
 Fehler-URL abrufen
 ==================

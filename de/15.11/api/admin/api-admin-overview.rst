@@ -6,7 +6,7 @@ Admin API Übersicht
 =========
 
 |Fess| Admin API ist eine RESTful API für den programmatischen Zugriff auf Verwaltungsfunktionen.
-Die meisten Operationen, die über die Administrationsoberfläche durchgeführt werden können, wie Crawl-Konfiguration, Benutzerverwaltung und Scheduler-Steuerung, können über die API ausgeführt werden.
+Die meisten Operationen, die über die Verwaltungsoberfläche durchgeführt werden können, wie Crawl-Konfiguration, Benutzerverwaltung und Scheduler-Steuerung, können über die API ausgeführt werden.
 
 Mit dieser API können Sie die Konfiguration von |Fess| automatisieren oder mit externen Systemen integrieren.
 
@@ -33,26 +33,26 @@ Für den Zugriff auf die Admin API ist eine Authentifizierung mit einem Zugriffs
 Zugriffstoken erhalten
 ----------------------
 
-1. Melden Sie sich in der Administrationsoberfläche an
-2. Navigieren Sie zu "System" -> "Zugriffstoken"
-3. Klicken Sie auf "Neu erstellen"
-4. Geben Sie einen Token-Namen ein und legen Sie im Feld "Berechtigungen" die dem Token zu erteilenden Berechtigungen fest (für die Nutzung der Admin API geben Sie ``{role}admin-api`` ein)
-5. Klicken Sie auf "Erstellen", um das Token zu erhalten
+1. Melden Sie sich in der Verwaltungsoberfläche an
+2. Navigieren Sie zu „System“ -> „Zugriffstoken“
+3. Klicken Sie auf „Neu erstellen“
+4. Geben Sie einen Token-Namen ein und legen Sie im Feld „Berechtigungen“ die dem Token zu erteilenden Berechtigungen fest (für die Nutzung der Admin API geben Sie ``{role}admin-api`` ein)
+5. Klicken Sie auf „Erstellen“, um das Token zu erhalten
 
 Token verwenden
 ---------------
 
-Fügen Sie das Zugriffstoken in den Request-Header ein:
+Fügen Sie das Zugriffstoken in den Anfrage-Header ein:
 
 ::
 
-    Authorization: Bearer <Access Token>
+    Authorization: Bearer <Zugriffstoken>
 
 Sie können ``Bearer`` auch weglassen und nur das Token angeben:
 
 ::
 
-    Authorization: <Access Token>
+    Authorization: <Zugriffstoken>
 
 Eine Angabe als Query-Parameter ist ebenfalls möglich, ist aber standardmäßig deaktiviert. Wenn Sie in
 ``fess_config.properties`` unter ``api.access.token.request.parameter`` einen Parameternamen festlegen, können Sie das
@@ -61,7 +61,7 @@ Wenn Sie zum Beispiel ``api.access.token.request.parameter=token`` festlegen:
 
 ::
 
-    ?token=<Access Token>
+    ?token=<Zugriffstoken>
 
 cURL-Beispiel
 ~~~~~~~~~~~~~
@@ -124,7 +124,7 @@ Parameter (Paginierung):
      - Integer
      - Seitennummer (beginnt bei 1; Standard: 1; Werte <= 0 werden als 1 behandelt)
 
-Diese Parameter sowie die Filterparameter der einzelnen Ressourcen werden in einem JSON-Request-Body mit Schlüsseln in snake_case angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im Query-String der URL werden ignoriert.
+Diese Parameter sowie die Filterparameter der einzelnen Ressourcen werden in einem JSON-Anfragetext mit Schlüsseln in snake_case angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im Query-String der URL werden ignoriert.
 
 Antwort
 ~~~~~~~
@@ -272,7 +272,7 @@ Bei einigen Ressourcen wird das Löschergebnis als ``ApiUpdateResponse`` zurück
     }
 
 Außerdem kann bei Ressourcen, die ein ``ApiDeleteResponse`` zurückgeben, ``count``
-(Anzahl der Löschungen, Standardwert ``1``) hinzugefügt werden. Das tatsächliche Format siehe auf der Seite der jeweiligen Ressource.
+(Anzahl der Löschungen, Standardwert ``1``) hinzugefügt werden. Das tatsächliche Format ist auf der Seite der jeweiligen Ressource beschrieben.
 
 Antwortformat
 =============
@@ -299,8 +299,8 @@ Die Werte von ``status`` sind wie folgt.
    * - ``9``
      - FAILED (Verarbeitung fehlgeschlagen)
 
-Erfolgreiche Response
----------------------
+Erfolgreiche Antwort
+--------------------
 
 .. code-block:: json
 
@@ -349,7 +349,7 @@ Die tatsächlich zurückgegebenen HTTP-Statuscodes sind wie folgt.
      - Normale Antwort. Neben dem Erfolgsfall (``status: 0``) werden auch einige Fehler mit diesem Code
        zurückgegeben. Beispielsweise wird bei einem Systemfehler ``status: 2`` mit HTTP ``200`` zurückgegeben.
    * - 400
-     - Validierungsfehler der Request-Parameter. Das Feld ``status`` im Antwortkörper ist ``1``.
+     - Validierungsfehler der Anfrageparameter. Das Feld ``status`` im Antwortkörper ist ``1``.
        Auch beim Versuch, eine nicht vorhandene Ressource abzurufen, wird dieser Code zurückgegeben.
    * - 401
      - Wenn das Zugriffstoken nicht angegeben oder ungültig ist oder dem Token die Berechtigung
@@ -390,7 +390,7 @@ Crawl-Konfiguration
 
    Darüber hinaus werden auch die folgenden Ressourcen zu Anmeldeinformationen und Crawl-Steuerung als API bereitgestellt
    (derzeit gibt es noch keine eigenen Seiten): ``webauth`` (Web-Authentifizierung), ``fileauth`` (Datei-Authentifizierung),
-   ``reqheader`` (Request-Header), ``pathmap`` (Pfad-Mapping),
+   ``reqheader`` (Anfrage-Header), ``pathmap`` (Pfadzuordnung),
    ``duplicatehost`` (doppelte Hosts).
 
 Index-Verwaltung

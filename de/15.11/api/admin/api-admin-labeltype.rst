@@ -14,7 +14,7 @@ Informationen zur Authentifizierung sowie zu den gemeinsamen Spezifikationen von
 (``status``-Code, ``version``-Feld, Fehlerformat, HTTP-Statuscodes usw.) finden Sie unter
 :doc:`api-admin-overview`.
 Für den Zugriff auf diese API ist ein Zugriffstoken mit Admin-API-Berechtigung (``{role}admin-api``, gespeichert als ``Radmin-api``)
-im Header ``Authorization: Bearer <Access Token>`` erforderlich.
+im Header ``Authorization: Bearer <Zugriffstoken>`` erforderlich.
 
 Basis-URL
 =========
@@ -327,8 +327,8 @@ Antwort
       }
     }
 
-Anwendungsbeispiele
-===================
+Verwendungsbeispiele
+====================
 
 Dokumentations-Label erstellen
 ------------------------------
@@ -364,8 +364,8 @@ Suche mit Label-Typ
     # Mit Label filtern
     curl "http://localhost:8080/api/v2/search?q=search&fields.label=tech_docs"
 
-Siehe auch
-==========
+Referenzinformationen
+=====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
 - :doc:`../api-search` - Such-API

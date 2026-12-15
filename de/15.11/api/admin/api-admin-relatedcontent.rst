@@ -287,7 +287,7 @@ Antwort
 .. note::
 
    Audit-Felder wie ``created_by``, ``created_time``, ``updated_by``, ``updated_time`` sowie
-   ``crud_mode`` werden ignoriert, auch wenn sie im Request-Body enthalten sind, da sie
+   ``crud_mode`` werden ignoriert, auch wenn sie im Anfrage-Body enthalten sind, da sie
    serverseitig automatisch gesetzt werden. Sie müssen diese beim Erstellen oder Aktualisieren
    nicht angeben.
 

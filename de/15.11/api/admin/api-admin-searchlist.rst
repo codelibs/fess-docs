@@ -51,7 +51,7 @@ Endpunktliste
      - Dokument löschen (per ID)
    * - DELETE
      - /query
-     - Dokumente löschen (per Query)
+     - Dokumente löschen (per Abfrage)
 
 Dokumente suchen
 ================
@@ -176,7 +176,7 @@ Antwortfelder
    * - ``status``
      - Statuscode (``0`` für Erfolg; siehe „Statuscodes“).
    * - ``query_id``
-     - Such-Query-ID.
+     - Suchanfrage-ID.
    * - ``docs``
      - Array der Suchergebnis-Dokumente. Jedes Dokument ist eine Map aus Feldnamen und Werten, wobei die Index-Feldnamen unverändert verwendet werden (``doc_id``, ``url``, ``title``, ``content_description`` usw.).
    * - ``exec_time``
@@ -462,8 +462,8 @@ Antwort
       }
     }
 
-Dokumente löschen (per Query)
-==============================
+Dokumente löschen (per Abfrage)
+===============================
 
 Löscht alle Dokumente, die einer Suchanfrage entsprechen, in einem Vorgang.
 
@@ -490,7 +490,7 @@ Parameter
      - Ja
      - Suchanfrage für die zu löschenden Dokumente.
 
-Das Löschziel wird mit derselben Abfrage wie bei „Dokumente suchen“ erstellt, sodass Einschränkungsparameter wie ``fields.<name>`` und ``ex_q`` gemeinsam verwendet werden können. Wenn ``q`` nicht angegeben ist, wird ein Fehler (``status`` = ``1``) zurückgegeben.
+Die Abfrage für die Löschung wird auf dieselbe Weise wie bei „Dokumente suchen“ aufgebaut, sodass Einschränkungsparameter wie ``fields.<name>`` und ``ex_q`` gemeinsam verwendet werden können. Wenn ``q`` nicht angegeben ist, wird ein Fehler (``status`` = ``1``) zurückgegeben.
 
 Antwort
 -------
@@ -574,8 +574,8 @@ Dokument erstellen
            }
          }'
 
-Dokumente per Query löschen
-----------------------------
+Dokumente per Abfrage löschen
+-----------------------------
 
 .. code-block:: bash
 

@@ -73,7 +73,7 @@ Alle Array-Felder sind nicht-null; bei fehlenden Werten wird ein leeres Array zu
      - Gibt an, ob die Benutzerinformationen bearbeitbar sind. (Pflichtfeld)
    * - ``admin``
      - boolean
-     - Wird ``true``, wenn der Benutzer eine der konfigurierten ``authentication.admin.roles`` besitzt. Steuert die Anzeige des Menüpunkts „Verwaltung“ in der SPA. (Pflichtfeld)
+     - Wird ``true``, wenn der Benutzer eine der konfigurierten ``authentication.admin.roles`` besitzt. Steuert die Anzeige des Menüpunkts „Administration“ in der SPA. (Pflichtfeld)
    * - ``permission_state``
      - string
      - Ob die Gruppen- und Rollenberechtigungen des Benutzers aufgelöst sind (``RESOLVED``, ``PENDING`` oder ``FAILED``). ``PENDING`` (wird noch aufgelöst) und ``FAILED`` (fehlgeschlagen oder nur teilweise aufgelöst) bedeuten, dass der Benutzer weniger Berechtigungen hat, als er haben sollte, sodass bei einer Suche Dokumente fehlen können, die er sehen dürfte. (Pflichtfeld)
@@ -179,7 +179,7 @@ Außerdem werden protokollrelative Pfade (führendes ``//``) und Pfade mit ASCII
 
 .. note::
 
-   Anders als bei anderen zustandsändernden Endpunkten fasst dieser Endpunkt übermäßig große Request-Bodys und nicht unterstützte ``Content-Type``-Werte zu ``400 invalid_request`` zusammen (andere Endpunkte geben ``413`` bzw. ``415`` zurück).
+   Anders als bei anderen zustandsändernden Endpunkten fasst dieser Endpunkt übermäßig große Anfrage-Bodys und nicht unterstützte ``Content-Type``-Werte zu ``400 invalid_request`` zusammen (andere Endpunkte geben ``413`` bzw. ``415`` zurück).
 
 .. note::
 
@@ -290,7 +290,7 @@ Fehlerantwort
    * - Statuscode
      - Beschreibung
    * - 400 Bad Request
-     - Wenn die Anfrage ungültig ist (einschließlich übermäßig großer Request-Bodys und nicht unterstützter ``Content-Type``-Werte).
+     - Wenn die Anfrage ungültig ist (einschließlich übermäßig großer Anfrage-Bodys und nicht unterstützter ``Content-Type``-Werte).
    * - 401 Unauthorized
      - Wenn die Anmeldedaten ungültig sind.
    * - 403 Forbidden
@@ -360,7 +360,7 @@ Fehlerantwort
    * - 400 Bad Request
      - Wenn ein Anfrageparameter angegeben wurde, der sich nicht dekodieren lässt (zum Beispiel ``?q=%ff``). ``error.code`` ist ``invalid_request``.
    * - 403 Forbidden
-     - Wenn der CSRF-Token fehlt oder abgelaufen ist.
+     - Wenn das CSRF-Token fehlt oder abgelaufen ist.
    * - 405 Method Not Allowed
      - Wenn eine andere Methode als POST angegeben wurde. Es wird ein ``Allow: POST``-Header beigefügt.
    * - 500 Internal Server Error
@@ -462,13 +462,13 @@ Fehlerantwort
    * - 401 Unauthorized
      - Wenn Authentifizierung erforderlich ist oder ``current_password`` ungültig ist.
    * - 403 Forbidden
-     - Wenn der CSRF-Token fehlt oder abgelaufen ist.
+     - Wenn das CSRF-Token fehlt oder abgelaufen ist.
    * - 405 Method Not Allowed
      - Wenn eine nicht unterstützte HTTP-Methode angegeben wurde.
    * - 409 Conflict
      - Eine andere Anfrage hat das Passwort eines lokalen Benutzers geändert, nachdem ``current_password`` geprüft wurde (zum Beispiel zwei gleichzeitig gesendete Anfragen mit demselben ``current_password``); es wurde nichts geändert. ``error.code`` ist ``conflict``. Prüfen Sie das aktuelle Passwort und versuchen Sie es erneut.
    * - 413 Payload Too Large
-     - Wenn der Request-Body die Größenbegrenzung überschreitet.
+     - Wenn der Anfrage-Body die Größenbegrenzung überschreitet.
    * - 415 Unsupported Media Type
      - Wenn ein nicht unterstützter ``Content-Type`` angegeben wurde.
    * - 429 Too Many Requests

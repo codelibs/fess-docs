@@ -135,8 +135,8 @@ das Objekt ``stats``, das die Systemmetriken speichert.
       }
     }
 
-Response-Felder (oberste Ebene)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Antwortfelder (oberste Ebene)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -177,13 +177,13 @@ Response-Felder (oberste Ebene)
    * - ``memory.non_heap.percent``
      - Nicht-Heap-Speicherauslastung in Prozent (%). In der aktuellen Implementierung ist dieser Wert nicht gesetzt und gibt stets ``0`` zurück.
    * - ``pools``
-     - Array der Buffer-Pools. Jedes Element enthält ``key`` (Pool-Name), ``count`` (Anzahl der Puffer), ``used`` (verwendeter Speicher, Bytes) und ``capacity`` (Gesamtkapazität, Bytes).
+     - Array der Pufferpools. Jedes Element enthält ``key`` (Pool-Name), ``count`` (Anzahl der Puffer), ``used`` (verwendeter Speicher, Bytes) und ``capacity`` (Gesamtkapazität, Bytes).
    * - ``gc``
      - Array der Garbage Collectors. Jedes Element enthält ``key`` (Collector-Name), ``count`` (Anzahl der Durchläufe) und ``time`` (kumulierte Laufzeit in Millisekunden).
    * - ``threads.count``
      - Aktuelle Anzahl der Threads.
    * - ``threads.peak``
-     - Maximale Anzahl der Threads.
+     - Spitzenwert der Thread-Anzahl.
    * - ``classes.loaded``
      - Anzahl der aktuell geladenen Klassen.
    * - ``classes.total_loaded``

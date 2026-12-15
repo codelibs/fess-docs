@@ -11,7 +11,7 @@ Zu einem vom Benutzer eingegebenen Suchbegriff (``term``) können verwandte Such
 auf der Suchoberfläche als verwandte Suchvorschläge angezeigt.
 
 Informationen zur Authentifizierung, zum gemeinsamen Antwortformat (``version``-Feld und ``status``-Codes),
-zur Paginierung sowie zu Fehler-Responses finden Sie unter :doc:`api-admin-overview`.
+zur Paginierung sowie zu Fehlerantworten finden Sie unter :doc:`api-admin-overview`.
 
 Basis-URL
 =========
@@ -101,7 +101,7 @@ Antwort
 
    Jede Einstellung enthält ``version_no`` (Versionsnummer für optimistisches Sperren). ``virtual_host``
    und Audit-Felder (``created_by``, ``created_time``, ``updated_by``, ``updated_time``) werden nur dann
-   aufgenommen, wenn ein Wert gesetzt ist. Ein leerer ``virtual_host`` wird nicht in die Response aufgenommen.
+   aufgenommen, wenn ein Wert gesetzt ist. Ein leerer ``virtual_host`` wird nicht in die Antwort aufgenommen.
 
 Verwandte Abfrage abrufen
 ==========================
@@ -176,7 +176,7 @@ Feldbeschreibungen
 
 .. note::
 
-   ``crud_mode`` wird serverseitig automatisch gesetzt und muss nicht im Request-Body angegeben werden.
+   ``crud_mode`` wird serverseitig automatisch gesetzt und muss nicht im Anfrage-Body angegeben werden.
 
 Antwort
 -------
@@ -240,7 +240,7 @@ Feldbeschreibungen
      - Virtueller Host (maximal 1000 Zeichen)
    * - ``version_no``
      - Ja
-     - Versionsnummer für optimistisches Sperren. Geben Sie den beim Abrufen in der Response enthaltenen Wert an.
+     - Versionsnummer für optimistisches Sperren. Geben Sie den beim Abrufen in der Antwort enthaltenen Wert an.
 
 Antwort
 -------
@@ -281,7 +281,7 @@ Antwort
 Fehlerantwort
 =============
 
-Schlägt ein Request fehl, wird in ``status`` ein von 0 verschiedener Wert gesetzt und ``message`` enthält
+Schlägt eine Anfrage fehl, wird in ``status`` ein von 0 verschiedener Wert gesetzt und ``message`` enthält
 eine Fehlerbeschreibung. Bei Validierungsfehlern, z. B. fehlenden Pflichtfeldern, wird ``status`` auf ``1`` gesetzt.
 Eine Übersicht der Statuscodes finden Sie unter :doc:`api-admin-overview`.
 

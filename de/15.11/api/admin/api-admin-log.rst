@@ -70,7 +70,7 @@ Jedes Objekt hat die folgenden Felder.
    * - Feld
      - Beschreibung
    * - ``id``
-     - Base64-URL-codierter Wert des Dateinamens (wird beim Herunterladen als ``{id}`` verwendet)
+     - Base64-URL-kodierter Wert des Dateinamens (wird beim Herunterladen als ``{id}`` verwendet)
    * - ``name``
      - Name der Protokolldatei
    * - ``lastModified``
@@ -107,7 +107,7 @@ Protokolldatei herunterladen
 ============================
 
 Lädt den Inhalt der angegebenen Protokolldatei herunter.
-Für ``{id}`` wird die beim Auflisten erhaltene ``id`` (der mit Base64-URL-Kodierung codierte Dateiname) unverändert angegeben.
+Für ``{id}`` wird die beim Auflisten erhaltene ``id`` (der Base64-URL-kodierte Dateiname) unverändert angegeben.
 Die Antwort wird als Stream vom Typ ``application/octet-stream`` zurückgegeben.
 Aus Sicherheitsgründen werden nur Namen akzeptiert, die auf ``.log`` oder ``.log.gz`` enden; Namen mit Pfadmanipulationssequenzen wie ``..`` werden abgelehnt.
 Wird ein nicht existierender Dateiname, ein als Protokolldatei nicht zulässiger Name oder eine ``id`` angegeben, die kein gültiges Base64 ist, wird ein Validierungsfehler zurückgegeben (HTTP ``400``, ``status`` im Antwort-Body ist ``1``).

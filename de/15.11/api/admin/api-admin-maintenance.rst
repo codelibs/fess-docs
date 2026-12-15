@@ -10,7 +10,7 @@ Mit der Maintenance API lassen sich die Operationen der Seite :doc:`../../admin/
 Authentifizierung
 =================
 
-Für den Zugriff auf diese API ist eine Authentifizierung mittels Zugriffstoken erforderlich. Geben Sie das Zugriffstoken im Request-Header an.
+Für den Zugriff auf diese API ist eine Authentifizierung mittels Zugriffstoken erforderlich. Geben Sie das Zugriffstoken im Anfrage-Header an.
 
 ::
 
@@ -246,7 +246,7 @@ Anfrage
      - ``false``
      - Beim Neuerstellen die Standarddaten laden. Vorhandene Daten werden nicht überschrieben
 
-Setzen Sie mindestens eines der Felder ``rebuild_config_index``, ``rebuild_user_index`` und ``rebuild_log_index`` auf ``true``. Anders als in der Administrationsoberfläche ist kein Ziel vorausgewählt.
+Setzen Sie mindestens eines der Felder ``rebuild_config_index``, ``rebuild_user_index`` und ``rebuild_log_index`` auf ``true``. Anders als in der Verwaltungsoberfläche ist kein Ziel vorausgewählt.
 
 .. warning::
 
@@ -257,7 +257,7 @@ Setzen Sie mindestens eines der Felder ``rebuild_config_index``, ``rebuild_user_
 Diagnoseinformationen herunterladen
 ===================================
 
-Liefert dieselbe Diagnose-ZIP-Datei wie der Protokoll-Download auf der Wartungsseite. Die enthaltenen Dateien sind unter :doc:`../../admin/maintenance-guide` beschrieben.
+Liefert dieselbe Diagnose-ZIP-Datei wie „Protokolle herunterladen“ in der Verwaltungsoberfläche. Die enthaltenen Dateien sind unter :doc:`../../admin/maintenance-guide` beschrieben.
 
 Anfrage
 -------
@@ -318,8 +318,8 @@ Eine andere Zeichenkette als ``true`` oder ``false`` in einem booleschen Feld wi
 
 Einzelheiten zu den Werten von ``status`` und zu den HTTP-Statuscodes finden Sie unter :doc:`api-admin-overview`.
 
-Anwendungsbeispiele
-===================
+Verwendungsbeispiele
+====================
 
 Ausführungsstatus abrufen
 -------------------------
@@ -379,4 +379,4 @@ Referenzinformationen
 
 - :doc:`api-admin-overview` - Übersicht der Admin API
 - :doc:`api-admin-backup` - Backup API
-- :doc:`../../admin/maintenance-guide` - Administrationshandbuch Wartung
+- :doc:`../../admin/maintenance-guide` - Verwaltungsanleitung für die Wartung

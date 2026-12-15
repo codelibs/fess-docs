@@ -176,7 +176,7 @@ Antwort
 
 .. note::
 
-   Die Response enthält die vom Server automatisch gesetzten Felder ``created_by``, ``created_time``,
+   Die Antwort enthält die vom Server automatisch gesetzten Felder ``created_by``, ``created_time``,
    ``updated_by``, ``updated_time`` und ``version_no``.
    ``version_no`` wird bei der Aktualisierung benötigt (siehe „Datei-Crawl-Konfiguration aktualisieren“ weiter unten).
 
@@ -266,7 +266,7 @@ Feldbeschreibungen
      - Anzeigereihenfolge (0 oder größer)
    * - ``permissions``
      - Nein
-     - Zugriffsberechtigte Rollen (bei mehreren durch Zeilenumbruch getrennt). Wenn der Wert beim Erstellen (POST) fehlt oder leer ist, wird der Wert von ``role.search.default.display.permissions`` (Standard: ``{role}guest``) gesetzt. Beim Aktualisieren (PUT) bleibt der gespeicherte Wert erhalten, wenn das Feld fehlt, und eine leere Zeichenfolge wird als leer gespeichert. Ein Eintrag mit fehlerhaftem Format, etwa ein Leerzeichen nach ``(deny)`` oder Zeichen in Vollbreite bzw. unsichtbare Zeichen, führt zu einem Validierungsfehler (siehe :doc:`../../config/security-role`)
+     - Zugriffsberechtigte Rollen (bei mehreren durch Zeilenumbruch getrennt). Wenn der Wert beim Erstellen (POST) fehlt oder leer ist, wird der Wert von ``role.search.default.display.permissions`` (Standard: ``{role}guest``) gesetzt. Beim Aktualisieren (PUT) bleibt der gespeicherte Wert erhalten, wenn das Feld fehlt, und eine leere Zeichenkette wird als leer gespeichert. Ein Eintrag mit fehlerhaftem Format, etwa ein Leerzeichen nach ``(deny)`` oder Zeichen in Vollbreite bzw. unsichtbare Zeichen, führt zu einem Validierungsfehler (siehe :doc:`../../config/security-role`)
    * - ``virtual_hosts``
      - Nein
      - Virtuelle Hosts (bei mehreren durch Zeilenumbruch getrennt)
@@ -274,7 +274,7 @@ Feldbeschreibungen
 .. note::
 
    Audit-Felder wie ``created_by``, ``created_time``, ``updated_by`` und ``updated_time`` werden
-   serverseitig automatisch gesetzt und müssen nicht im Request-Body angegeben werden.
+   serverseitig automatisch gesetzt und müssen nicht im Anfrage-Body angegeben werden.
 
 Antwort
 -------
@@ -304,7 +304,7 @@ Anfrage-Body
 ~~~~~~~~~~~~
 
 Bei der Aktualisierung sind neben den Feldern aus der Erstellung zusätzlich ``id`` zur Identifikation der Zielkonfiguration und ``version_no`` als Versionsnummer erforderlich.
-Für ``version_no`` ist der aktuelle Wert aus der Response der Abruf-API (GET) anzugeben.
+Für ``version_no`` ist der aktuelle Wert aus der Antwort der Abruf-API (GET) anzugeben.
 
 .. code-block:: json
 
@@ -339,7 +339,7 @@ Zusätzliche Felder bei der Aktualisierung
      - Konfigurations-ID der zu aktualisierenden Konfiguration (max. 1000 Zeichen)
    * - ``version_no``
      - Ja
-     - Aktuelle Versionsnummer der zu aktualisierenden Konfiguration. Anzugeben ist der ``version_no``-Wert aus der Response der Abruf-API (GET)
+     - Aktuelle Versionsnummer der zu aktualisierenden Konfiguration. Anzugeben ist der ``version_no``-Wert aus der Antwort der Abruf-API (GET)
 
 Antwort
 -------

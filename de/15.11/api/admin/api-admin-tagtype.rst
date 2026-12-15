@@ -17,7 +17,7 @@ Informationen zur Authentifizierung sowie zu den gemeinsamen Spezifikationen von
 (``status``-Code, ``version``-Feld, Fehlerformat, HTTP-Statuscodes usw.) finden Sie unter
 :doc:`api-admin-overview`.
 Für den Zugriff auf diese API ist ein Zugriffstoken mit Admin-API-Berechtigung (``{role}admin-api``, gespeichert als ``Radmin-api``)
-im Header ``Authorization: Bearer <access_token>`` erforderlich.
+im Header ``Authorization: Bearer <Zugriffstoken>`` erforderlich.
 
 Die JSON-Feldnamen dieser API sind in snake_case (``sort_order``, ``virtual_host``, ``seq_no``,
 ``primary_term`` usw.).
@@ -172,8 +172,8 @@ Anfrage
     POST /api/admin/tagtype/setting
     Content-Type: application/json
 
-Anfragetext
-~~~~~~~~~~~
+Anfragekörper
+~~~~~~~~~~~~~
 
 .. code-block:: json
 
@@ -199,13 +199,13 @@ Feldbeschreibung
    * - ``name``
      - String
      - Ja
-     - Tag-Name. Er wird NFKC-normalisiert, Leerzeichenfolgen werden zusammengefasst und Anfang und
-       Ende getrimmt; das Ergebnis muss 1 bis ``user.tag.name.max.length`` (Standard: ``50``)
+     - Tag-Name. Er wird NFKC-normalisiert, Leerzeichenfolgen werden zusammengefasst, führende und
+       nachgestellte Leerzeichen werden entfernt; das Ergebnis muss 1 bis ``user.tag.name.max.length`` (Standard: ``50``)
        Zeichen ohne Steuer- oder Formatzeichen umfassen.
    * - ``owner``
      - String
      - Ja
-     - Benutzer-ID der Anmeldung des Besitzers (max. 1000 Zeichen).
+     - Anmelde-Benutzer-ID des Benutzers, der das Tag besitzt (max. 1000 Zeichen).
    * - ``paths``
      - String
      - Nein
@@ -226,7 +226,7 @@ Feldbeschreibung
    * - ``sort_order``
      - Integer
      - Nein
-     - Anzeigereihenfolge (nicht negative Ganzzahl). Ohne Angabe ``0``.
+     - Sortierreihenfolge (nicht negative Ganzzahl). Ohne Angabe ``0``.
 
 Die ID eines Tags ist der SHA-256 seines aus Name und Besitzer gebildeten Werts und wird daher vom
 Server bestimmt. Besitzer und Name kennzeichnen ein Tag gemeinsam: Hat der Besitzer bereits ein Tag
@@ -259,8 +259,8 @@ Anfrage
     PUT /api/admin/tagtype/setting
     Content-Type: application/json
 
-Anfragetext
-~~~~~~~~~~~
+Anfragekörper
+~~~~~~~~~~~~~
 
 .. code-block:: json
 
@@ -276,7 +276,7 @@ Anfragetext
       "sort_order": 0
     }
 
-Der Text enthält alle Felder der Erstellung und zusätzlich die folgenden Felder. Das Tag wird als
+Zusätzlich zu allen Feldern der Erstellung sind die folgenden Felder erforderlich. Das Tag wird als
 Ganzes ersetzt; senden Sie also auch die ``paths``, die erhalten bleiben sollen.
 
 .. list-table::
@@ -396,8 +396,8 @@ Die Tags eines Benutzers auflisten
          -H "Content-Type: application/json" \
          -d '{"owner": "alice", "size": 50, "page": 1}'
 
-Siehe auch
-==========
+Referenzinformationen
+=====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
 - :doc:`../api-tag` - Tags-API

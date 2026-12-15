@@ -97,7 +97,7 @@ Antwortfelder
    * - ``system_props``
      - Liste der Java-Systemeigenschaften (Array aus ``label`` / ``value``). Zurückgegeben werden die über ``System.getProperties()`` ermittelten Werte; vertrauliche Einträge werden maskiert (siehe den Hinweis unten).
    * - ``fess_props``
-     - Liste der |Fess|-Konfigurationseigenschaften (Array aus ``label`` / ``value``). Enthält die Einstellungen aus ``fess_config.properties`` sowie die über die Administrationsoberfläche gesetzten Systemeigenschaften. Vertrauliche Einträge werden maskiert (siehe Hinweis unten).
+     - Liste der |Fess|-Konfigurationseigenschaften (Array aus ``label`` / ``value``). Enthält die Einstellungen aus ``fess_config.properties`` sowie die über die Verwaltungsoberfläche gesetzten Systemeigenschaften. Vertrauliche Einträge werden maskiert (siehe Hinweis unten).
    * - ``bug_report_props``
      - Liste der für Fehlerberichte gesammelten Informationen (Array aus ``label`` / ``value``). Enthält wichtige Systemeigenschaften zu Betriebssystem und Java-Laufzeitumgebung (``os.name``, ``os.version``, ``java.vm.version`` u. a.) sowie die |Fess|-Systemeigenschaftswerte.
 
@@ -117,9 +117,9 @@ Antwortfelder
 
 .. warning::
 
-   Maskiert werden nur die oben genannten Schlüssel. Wenn Sie ein Geheimnis unter einem anderen Namen
-   (z. B. ``DB_PASSWORD``) in einer Umgebungsvariablen oder einer Java-Systemeigenschaft ablegen, wird es NICHT maskiert:
-   Der Wert wird unverändert zurückgegeben und erscheint im Response.
+   Maskiert werden nur die oben genannten Schlüssel. Wenn Sie Zugangsdaten oder andere vertrauliche Informationen unter einem anderen Namen
+   (z. B. ``DB_PASSWORD``) in einer Umgebungsvariablen oder einer Java-Systemeigenschaft ablegen, werden sie NICHT maskiert:
+   Der Wert wird unverändert zurückgegeben und erscheint in der Antwort.
 
 Verwendungsbeispiele
 ====================

@@ -178,7 +178,7 @@ Antwort
 
 .. note::
 
-   Die Response enthält die vom Server automatisch gesetzten Felder ``created_by``, ``created_time``,
+   Die Antwort enthält die vom Server automatisch gesetzten Felder ``created_by``, ``created_time``,
    ``updated_by``, ``updated_time`` und ``version_no``.
    ``version_no`` wird bei der Aktualisierung benötigt (siehe „Web-Crawl-Konfiguration aktualisieren“ weiter unten).
 
@@ -230,7 +230,7 @@ Feldbeschreibungen
      - Beschreibung der Konfiguration (max. 1000 Zeichen)
    * - ``urls``
      - Ja
-     - Crawl-Start-URLs (bei mehreren durch Zeilenumbruch getrennt). Anzugeben mit ``http:`` oder ``https:``
+     - Crawl-Start-URLs (bei mehreren durch Zeilenumbruch getrennt). Die Angabe erfolgt mit ``http:`` oder ``https:``
    * - ``included_urls``
      - Nein
      - Regex-Muster für zu crawlende URLs
@@ -280,7 +280,7 @@ Feldbeschreibungen
 .. note::
 
    Audit-Felder wie ``created_by``, ``created_time``, ``updated_by`` und ``updated_time`` werden
-   serverseitig automatisch gesetzt und müssen nicht im Request-Body angegeben werden.
+   serverseitig automatisch gesetzt und müssen nicht im Anfrage-Body angegeben werden.
 
 Antwort
 -------
@@ -310,7 +310,7 @@ Anfrage-Body
 ~~~~~~~~~~~~
 
 Bei der Aktualisierung sind neben den Feldern aus der Erstellung zusätzlich ``id`` zur Identifikation der Zielkonfiguration und ``version_no`` als Versionsnummer erforderlich.
-Für ``version_no`` ist der aktuelle Wert aus der Response der Abruf-API (GET) anzugeben.
+Für ``version_no`` ist der aktuelle Wert aus der Antwort der Abruf-API (GET) anzugeben.
 
 .. code-block:: json
 
@@ -346,7 +346,7 @@ Zusätzliche Felder bei der Aktualisierung
      - Konfigurations-ID der zu aktualisierenden Konfiguration (max. 1000 Zeichen)
    * - ``version_no``
      - Ja
-     - Aktuelle Versionsnummer der zu aktualisierenden Konfiguration. Anzugeben ist der ``version_no``-Wert aus der Response der Abruf-API (GET)
+     - Aktuelle Versionsnummer der zu aktualisierenden Konfiguration. Anzugeben ist der ``version_no``-Wert aus der Antwort der Abruf-API (GET)
 
 Antwort
 -------

@@ -72,7 +72,7 @@ Die einzelnen Felder sind wie folgt beschrieben:
    * - ``created``
      - Erstellungszeitstempel des Dokuments (str, ISO 8601-Format, z. B. ``2024-05-31T12:00:00.000Z``). Wird weggelassen, wenn der Index keinen Wert enthält.
    * - ``charset``
-     - Zeichensatz, der aus dem Mimetype des Dokuments ermittelt wurde (str). Wenn nicht vorhanden, ist ``UTF-8`` der Standardwert.
+     - Zeichensatz, der aus dem MIME-Typ des Dokuments ermittelt wurde (str). Wenn nicht vorhanden, ist ``UTF-8`` der Standardwert.
 
 Tabelle: Antwortfelder
 

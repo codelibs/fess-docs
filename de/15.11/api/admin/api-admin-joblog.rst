@@ -69,7 +69,7 @@ Parameter
      - Nein
      - Filter nach Jobprotokoll-ID (vollständige Übereinstimmung)
 
-Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
+Diese Parameter werden im JSON-Anfrage-Body angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfrage-Body werden daher immer die ersten 25 Einträge zurückgegeben.
 
 Antwort
 -------
@@ -173,7 +173,7 @@ Antwort
       }
     }
 
-Wenn das Jobprotokoll mit der angegebenen ID nicht vorhanden ist, wird eine Fehler-Response
+Wenn das Jobprotokoll mit der angegebenen ID nicht vorhanden ist, wird eine Fehlerantwort
 zurückgegeben, bei der ``status`` einen von 0 verschiedenen Wert enthält.
 
 Jobprotokoll löschen
@@ -197,7 +197,7 @@ Antwort
       }
     }
 
-Wenn das Jobprotokoll mit der angegebenen ID nicht vorhanden ist, wird eine Fehler-Response
+Wenn das Jobprotokoll mit der angegebenen ID nicht vorhanden ist, wird eine Fehlerantwort
 zurückgegeben, bei der ``status`` einen von 0 verschiedenen Wert enthält.
 
 Verwendungsbeispiele

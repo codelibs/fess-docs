@@ -10,7 +10,7 @@ Konfiguration) von |Fess|. Sie können Einstellungen für Crawling, Protokollier
 Anzeige von Suchergebnissen, Suggest, Protokoll-Aufbewahrungszeiträume,
 Benachrichtigungen, Authentifizierung (LDAP / SSO) und Cloud-Speicher-Anbindung
 abrufen und aktualisieren. Diese Einstellungen entsprechen den
-„Allgemein“-Einstellungen in der Admin-Oberfläche
+„Allgemein“-Einstellungen in der Verwaltungsoberfläche
 (:doc:`../../admin/general-guide`).
 
 Basis-URL
@@ -108,7 +108,7 @@ Zahlen ausgedrückt werden.
    Das obige Beispiel zeigt nur repräsentative Felder. Das ``setting``-Objekt in der
    tatsächlichen Antwort enthält alle Felder der allgemeinen Einstellungen (Crawling,
    Suche, Benachrichtigungen, LDAP, SSO, Speicher usw.). Die vollständige Feldliste
-   finden Sie auf der Admin-Seite „Allgemein“.
+   finden Sie auf der Seite „Allgemein“ der Verwaltungsoberfläche.
 
 .. note::
 
@@ -145,7 +145,7 @@ ihre vorhandenen Werte.
 
 .. warning::
 
-   Die folgenden vier Felder sind erforderlich und MÜSSEN in **jedem** PUT-Request
+   Die folgenden vier Felder sind erforderlich und MÜSSEN in **jeder** PUT-Anfrage
    enthalten sein, auch bei einer partiellen Aktualisierung:
 
    - ``day_for_cleanup``
@@ -174,7 +174,7 @@ ihre vorhandenen Werte.
    ``"on"`` (jeweils unabhängig von Groß-/Kleinschreibung) eine Aktivierung. Jeder
    andere Wert (z. B. ``"false"`` oder eine leere Zeichenkette) wird als deaktiviert
    (``false``) behandelt. Der bestehende Wert bleibt nur dann erhalten, wenn das Feld
-   weggelassen (nicht gesendet) wird. Im GET-Response werden diese Felder als
+   weggelassen (nicht gesendet) wird. In der GET-Antwort werden diese Felder als
    Zeichenketten ``"true"`` / ``"false"`` zurückgegeben.
 
 .. code-block:: json
@@ -193,7 +193,7 @@ Wichtigste Felder
 
 Es gibt zahlreiche Konfigurationselemente. Im Folgenden sind die wichtigsten
 Felder aufgeführt (alle Felder entsprechen den „Allgemein“-Einstellungen in der
-Admin-Oberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
+Verwaltungsoberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
 ``"false"`` angegeben.
 
 .. list-table::
@@ -333,7 +333,7 @@ Authentifizierungsbezogene Felder
 Auch die Einstellungen zu LDAP und SSO (OpenID Connect, SAML, SPNEGO, Entra ID)
 werden über diese API verwaltet. Im Folgenden sind die wichtigsten Felder
 aufgeführt (alle Felder entsprechen den „Allgemein“-Einstellungen in der
-Admin-Oberfläche).
+Verwaltungsoberfläche).
 
 .. list-table::
    :header-rows: 1

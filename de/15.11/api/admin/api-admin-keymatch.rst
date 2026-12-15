@@ -143,7 +143,7 @@ Antwort
 .. note::
 
    ``version_no`` ist die Versionsnummer für optimistisches Sperren. Beim Aktualisieren eines KeyMatch-Eintrags muss der beim Abrufen erhaltene
-   ``version_no``-Wert im Request-Body angegeben werden. Falls die angegebene ID nicht existiert, wird ein Fehler zurückgegeben.
+   ``version_no``-Wert im Anfrage-Body angegeben werden. Falls die angegebene ID nicht existiert, wird ein Fehler zurückgegeben.
 
 KeyMatch erstellen
 ==================
@@ -204,7 +204,7 @@ Feldbeschreibungen
 
    ``max_size`` und ``boost`` sind bei der Verwendung über die API Pflichtfelder. Die Standardwerte werden im Verwaltungsformular angezeigt und gelten
    nicht automatisch für die API. Werden diese Felder ausgelassen, wird ein Validierungsfehler zurückgegeben.
-   Hinweis: ``created_by`` und ``created_time`` werden auch dann vom Server überschrieben, wenn sie im Request angegeben werden.
+   Außerdem werden ``created_by`` und ``created_time`` auch dann vom Server überschrieben, wenn sie in der Anfrage angegeben werden.
 
 Antwort
 -------

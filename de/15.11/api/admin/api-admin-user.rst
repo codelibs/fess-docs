@@ -13,7 +13,7 @@ Informationen zur Authentifizierungsmethode und zu den gemeinsamen Spezifikation
 
 Jede Antwort ist in ein ``response``-Objekt eingebettet und enthält die folgenden gemeinsamen Felder:
 
-- ``version`` : Der |Fess|-Produktversionsstring.
+- ``version`` : Die Produktversion von |Fess| als Zeichenfolge.
 - ``status`` : Der Ergebnisstatuscode (``0`` =Erfolg, ``1`` =Ungültige Anfrage, ``2`` =Systemfehler, ``3`` =Nicht autorisiert, ``9`` =Fehlgeschlagen).
 
 Basis-URL
@@ -171,8 +171,8 @@ Anfrage
     POST /api/admin/user/setting
     Content-Type: application/json
 
-Anfrage-Body
-~~~~~~~~~~~~
+Anfragekörper
+~~~~~~~~~~~~~
 
 .. code-block:: json
 
@@ -222,11 +222,11 @@ Feldbeschreibungen
 
    Geben Sie in ``roles`` und ``groups`` die ID der Rolle bzw. Gruppe an, nicht deren Namen. Eine nicht vorhandene ID (auch ein Rollen- oder Gruppenname) wird mit ``400`` abgelehnt.
    Die IDs finden Sie im ``id`` der Antworten von ``GET /api/admin/role/settings`` und ``GET /api/admin/group/settings``.
-   Die ID einer in der Admin-Oberfläche oder über die API angelegten Rolle oder Gruppe ist ihr Name im Base64-URL-Format (zum Beispiel ``YWRtaW4=`` für die standardmäßig vorhandene Rolle ``admin`` und ``Z3Vlc3Q=`` für ``guest``).
+   Die ID einer in der Verwaltungsoberfläche oder über die API angelegten Rolle oder Gruppe ist ihr Name im Base64-URL-Format (zum Beispiel ``YWRtaW4=`` für die standardmäßig vorhandene Rolle ``admin`` und ``Z3Vlc3Q=`` für ``guest``).
 
 .. note::
 
-   Für das Passwort gelten dieselben Prüfungen wie in der Admin-Oberfläche. Eine Anlage ohne ``password``, ein ``confirm_password``, das von ``password`` abweicht (``confirm_password`` selbst kann entfallen), und ein Passwort, das die Passwortrichtlinie verletzt (``password.min.length`` (Standard ``8``), ``password.max.length``, ``password.require.*`` und ``password.invalid.admin.passwords`` in ``fess_config.properties``), werden jeweils mit ``400`` abgelehnt.
+   Für das Passwort gelten dieselben Prüfungen wie in der Verwaltungsoberfläche. Eine Erstellung ohne ``password``, ein ``confirm_password``, das von ``password`` abweicht (``confirm_password`` selbst kann entfallen), und ein Passwort, das die Passwortrichtlinie verletzt (``password.min.length`` (Standard ``8``), ``password.max.length``, ``password.require.*`` und ``password.invalid.admin.passwords`` in ``fess_config.properties``), werden jeweils mit ``400`` abgelehnt.
 
 Die Schlüssel von ``attributes`` sind die Attributnamen der Benutzerentität (die aus LDAP abgeleiteten Schemaelementnamen).
 Die häufigsten Schlüssel sind:
@@ -272,8 +272,8 @@ Anfrage
     PUT /api/admin/user/setting
     Content-Type: application/json
 
-Anfrage-Body
-~~~~~~~~~~~~
+Anfragekörper
+~~~~~~~~~~~~~
 
 .. code-block:: json
 

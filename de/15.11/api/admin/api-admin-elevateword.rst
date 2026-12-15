@@ -80,7 +80,7 @@ Parameter
    * - ``id``
      - String
      - Nein
-     - Exact-Match-Filter nach Elevate-Word-ID
+     - Filtert anhand der exakten Übereinstimmung mit der Elevate-Word-ID
 
 Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
 
