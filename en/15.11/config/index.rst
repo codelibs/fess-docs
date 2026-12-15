@@ -70,6 +70,7 @@ This is a comprehensive guide for configuring |Fess|. Each section is organized 
    :maxdepth: 2
    :caption: LLM/AI Search Mode Settings
 
+   llm-quickstart
    llm-overview
    llm-ollama
    llm-openai
