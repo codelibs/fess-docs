@@ -230,7 +230,7 @@ La tâche d'exportation ne s'exécute pas
 2. Vérifiez la syntaxe de l'expression cron
 3. Consultez les journaux |Fess| pour les messages d'erreur :
 
-::
+   ::
 
     tail -f /var/log/fess/fess.log | grep IndexExport
 

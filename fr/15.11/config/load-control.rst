@@ -98,7 +98,7 @@ Lorsqu'une requête arrive, LoadControlFilter la traite dans l'ordre suivant :
 - Ajoute l'en-tête de réponse HTTP ``Retry-After: 60``
 - Retourne une réponse JSON :
 
-::
+  ::
 
     {
         "response": {

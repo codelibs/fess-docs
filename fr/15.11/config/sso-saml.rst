@@ -142,7 +142,9 @@ Ce paramètre configure automatiquement les points de terminaison suivants :
 - **ACS URL** : ``{saml.sp.base.url}/sso/``
 - **SLO URL** : ``{saml.sp.base.url}/sso/logout``
 
-Exemple ::
+Exemple :
+
+::
 
     saml.sp.base.url=https://fess.example.com
 
@@ -274,7 +276,9 @@ Configuration des attributs de groupe
      - Groupes par défaut (séparés par des virgules)
      - (Aucun)
 
-Exemple ::
+Exemple :
+
+::
 
     saml.attribute.group.name=groups
     saml.default.groups=user
@@ -303,7 +307,9 @@ Configuration des attributs de rôle
      - Rôles par défaut (séparés par des virgules)
      - (Aucun)
 
-Exemple ::
+Exemple :
+
+::
 
     saml.attribute.role.name=roles
     saml.default.roles=viewer

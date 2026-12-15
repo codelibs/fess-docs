@@ -102,19 +102,25 @@ Sauvegarde des données de configuration
 
 2. **Sauvegarde des fichiers de configuration**
 
-   Version ZIP ::
+   Version ZIP :
+
+   ::
 
        $ cp /path/to/fess/app/WEB-INF/conf/system.properties /backup/
        $ cp /path/to/fess/app/WEB-INF/classes/fess_config.properties /backup/
        $ cp /path/to/fess/bin/fess.in.sh /backup/
 
-   Version RPM ::
+   Version RPM :
+
+   ::
 
        $ sudo cp /etc/fess/system.properties /backup/
        $ sudo cp /etc/fess/fess_config.properties /backup/
        $ sudo cp /etc/sysconfig/fess /backup/
 
-   Version DEB ::
+   Version DEB :
+
+   ::
 
        $ sudo cp /etc/fess/system.properties /backup/
        $ sudo cp /etc/fess/fess_config.properties /backup/
@@ -129,7 +135,9 @@ Sauvegarde des données de configuration
 
 3. **Fichiers de configuration personnalisés**
 
-   Si vous avez des fichiers de configuration personnalisés, sauvegardez-les également ::
+   Si vous avez des fichiers de configuration personnalisés, sauvegardez-les également :
+
+   ::
 
        $ cp /path/to/fess/app/WEB-INF/classes/log4j2.xml /backup/
        $ cp /path/to/fess/lib/classes/tomcat_config.properties /backup/
@@ -157,7 +165,9 @@ Sauvegardez l'index en utilisant la fonction de snapshot d'OpenSearch.
    Pour enregistrer un dépôt de système de fichiers (``fs``), vous devez au préalable spécifier le répertoire de destination de sauvegarde dans
    ``path.repo`` du fichier ``opensearch.yml`` d'OpenSearch, puis redémarrer OpenSearch.
 
-1. Configuration du dépôt ::
+1. Configuration du dépôt :
+
+   ::
 
        $ curl -X PUT "http://localhost:9200/_snapshot/fess_backup" -H 'Content-Type: application/json' -d'
        {
@@ -167,11 +177,15 @@ Sauvegardez l'index en utilisant la fonction de snapshot d'OpenSearch.
          }
        }'
 
-2. Création du snapshot ::
+2. Création du snapshot :
+
+   ::
 
        $ curl -X PUT "http://localhost:9200/_snapshot/fess_backup/snapshot_1?wait_for_completion=true"
 
-3. Vérification du snapshot ::
+3. Vérification du snapshot :
+
+   ::
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
@@ -196,12 +210,16 @@ pour les fichiers de dictionnaire.
 .. note::
 
    Le nom réel du volume est préfixé par le nom de projet Compose (par défaut, le nom du répertoire
-   où le fichier Compose est placé). Vérifiez le nom exact avec la commande suivante ::
+   où le fichier Compose est placé). Vérifiez le nom exact avec la commande suivante :
+
+   ::
 
        $ docker volume ls
 
 Arrêtez les conteneurs, puis sauvegardez les volumes. Pour l'option ``-v`` de ``docker run``,
-indiquez le nom réel du volume, préfixe inclus ::
+indiquez le nom réel du volume, préfixe inclus :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml stop
     $ PROJECT=$(basename "$(pwd)")
@@ -230,7 +248,9 @@ indiquez le nom réel du volume, préfixe inclus ::
 Arrêtez Fess et OpenSearch.
 
 La version ZIP ne fournit pas de script d'arrêt. Si vous aviez démarré ``bin/fess`` avec
-l'option ``-p``, arrêtez-le à l'aide du fichier PID ::
+l'option ``-p``, arrêtez-le à l'aide du fichier PID :
+
+::
 
     $ kill $(cat /path/to/fess/fess.pid)
     $ kill <opensearch_pid>
@@ -238,12 +258,16 @@ l'option ``-p``, arrêtez-le à l'aide du fichier PID ::
 Si vous l'aviez démarré sans ``-p``, identifiez le PID du processus et exécutez ``kill``
 manuellement (``-d`` seul ne crée pas de fichier PID).
 
-Version RPM/DEB (systemd) ::
+Version RPM/DEB (systemd) :
+
+::
 
     $ sudo systemctl stop fess.service
     $ sudo systemctl stop opensearch.service
 
-Version Docker ::
+Version Docker :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down
 
@@ -263,7 +287,9 @@ Les procédures diffèrent selon la méthode d'installation.
 Version ZIP
 ------------------
 
-1. Téléchargez et décompressez la nouvelle version ::
+1. Téléchargez et décompressez la nouvelle version :
+
+   ::
 
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.11.0/fess-15.11.0.zip
        $ unzip fess-15.11.0.zip
@@ -273,7 +299,9 @@ Version ZIP
       La version archive de |Fess| n'est distribuée qu'au format ZIP (``fess-15.11.0.tar.gz``
       n'est pas fourni).
 
-2. Copiez la configuration de l'ancienne version ::
+2. Copiez la configuration de l'ancienne version :
+
+   ::
 
        $ cp /path/to/old-fess/app/WEB-INF/conf/system.properties /path/to/fess-15.11.0/app/WEB-INF/conf/
        $ cp /path/to/old-fess/app/WEB-INF/classes/fess_config.properties /path/to/fess-15.11.0/app/WEB-INF/classes/
@@ -288,7 +316,9 @@ Version ZIP
       valeurs que vous avez modifiées vous-même. Voir :ref:`upgrade-159-carried-over-config` (depuis 15.8) et :ref:`upgrade-1510-carried-over-config` (depuis 15.9) pour
       les éléments à vérifier.
 
-3. Si vous avez des personnalisations, copiez également ce qui suit ::
+3. Si vous avez des personnalisations, copiez également ce qui suit :
+
+   ::
 
        # Paramètres de Tomcat (le paramètre SAML tomcat.sameSiteCookies=none se trouve ici)
        $ cp /path/to/old-fess/lib/classes/tomcat_config.properties /path/to/fess-15.11.0/lib/classes/
@@ -343,7 +373,9 @@ Version ZIP
 Version RPM/DEB
 ---------------
 
-Installez le paquet de la nouvelle version ::
+Installez le paquet de la nouvelle version :
+
+::
 
     # RPM
     $ sudo rpm -Uvh fess-15.11.0.rpm
@@ -387,12 +419,16 @@ Installez le paquet de la nouvelle version ::
 Version Docker
 --------------
 
-1. Obtenez les fichiers Compose de la nouvelle version ::
+1. Obtenez les fichiers Compose de la nouvelle version :
+
+   ::
 
        $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.11.0/compose/compose.yaml
        $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.11.0/compose/compose-opensearch3.yaml
 
-2. Récupérez la nouvelle image ::
+2. Récupérez la nouvelle image :
+
+   ::
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml pull
 
@@ -463,14 +499,18 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
 
 2. Réinstallez les plugins. Supprimez d'abord les quatre plugins de l'ancienne version si le
    répertoire d'OpenSearch les contient déjà (``bin/fess-setup install opensearch`` installe lui aussi
-   les quatre plugins) ::
+   les quatre plugins) :
+
+   ::
 
        $ sudo /usr/share/opensearch/bin/opensearch-plugin remove analysis-fess
        $ sudo /usr/share/opensearch/bin/opensearch-plugin remove analysis-extension
        $ sudo /usr/share/opensearch/bin/opensearch-plugin remove minhash
        $ sudo /usr/share/opensearch/bin/opensearch-plugin remove configsync
 
-   Installez ensuite les plugins de la nouvelle version ::
+   Installez ensuite les plugins de la nouvelle version :
+
+   ::
 
        $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.1/opensearch-analysis-fess-3.10.1.zip
        $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.1/opensearch-analysis-extension-3.10.1.zip
@@ -504,7 +544,9 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
    À partir d'OpenSearch 3.8.0, la création d'un index est refusée si les fichiers de dictionnaire se trouvent en dehors du répertoire de configuration d'OpenSearch.
    Si, conformément à l'ancienne procédure, ``configsync.config_path`` pointe vers un emplacement situé en dehors du répertoire de configuration, comme ``/var/lib/opensearch/data/config/`` (``/path/to/opensearch/data/config/`` pour la version ZIP),
    |Fess| ne peut pas créer ses index et ne démarre pas.
-   Pour les versions RPM/DEB, copiez les fichiers de dictionnaire vers ``/etc/opensearch/dictionary/`` comme suit ::
+   Pour les versions RPM/DEB, copiez les fichiers de dictionnaire vers ``/etc/opensearch/dictionary/`` comme suit :
+
+   ::
 
        $ sudo install -d -o opensearch -g opensearch -m 0750 /etc/opensearch/dictionary
        $ sudo cp -a /var/lib/opensearch/data/config/. /etc/opensearch/dictionary/
@@ -513,7 +555,9 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
    Modifiez ensuite ``configsync.config_path`` dans ``/etc/opensearch/opensearch.yml`` et ``FESS_DICTIONARY_PATH`` de |Fess| (``/etc/sysconfig/fess`` pour la version RPM, ``/etc/default/fess`` pour la version DEB) pour qu'ils pointent tous deux vers ``/etc/opensearch/dictionary/``.
    Pour la version ZIP, utilisez le répertoire ``config/dictionary/`` d'OpenSearch. Pour plus de détails, consultez :doc:`install-linux`.
 
-4. Démarrez OpenSearch ::
+4. Démarrez OpenSearch :
+
+   ::
 
        $ sudo systemctl start opensearch.service
 
@@ -540,7 +584,9 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
 
    1. OpenSearch étant arrêté (étape 2), installez OpenSearch 3.10.1 et ses plugins dans un autre
       répertoire (par exemple avec ``bin/fess-setup install opensearch`` dans ``fess-15.11.0``), sans
-      le démarrer. Copiez-y ``data/`` et ``config/dictionary/`` de l'ancien répertoire racine ::
+      le démarrer. Copiez-y ``data/`` et ``config/dictionary/`` de l'ancien répertoire racine :
+
+      ::
 
           $ OLD=/path/to/fess-15.9.0/opensearch/opensearch-3.9.0
           $ NEW=/path/to/fess-15.11.0/opensearch/opensearch-3.10.1
@@ -551,7 +597,9 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
    2. Écartez l'ancien répertoire racine, en dehors du répertoire ``opensearch/`` (conservez-le jusqu'à
       la fin de la mise à niveau ; deux répertoires OpenSearch sous ``opensearch/`` laissent
       ``FESS_DICTIONARY_PATH`` non défini dans ``bin/fess.in.sh``), et placez le nouveau répertoire racine
-      à l'ancien chemin. Le nom du répertoire garde l'ancien numéro de version ::
+      à l'ancien chemin. Le nom du répertoire garde l'ancien numéro de version :
+
+      ::
 
           $ mv $OLD /path/to/opensearch-3.9.0-orig
           $ mv $NEW $OLD
@@ -578,7 +626,9 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
 
    4. Démarrez OpenSearch depuis ``$OLD``, demandez-lui de réessayer l'allocation des shards en échec (nécessaire
       lorsque le cluster est rouge parce qu'OpenSearch a été démarré auparavant à un autre chemin), et vérifiez
-      l'état de santé ::
+      l'état de santé :
+
+      ::
 
           $ curl -X POST "http://localhost:9200/_cluster/reroute?retry_failed=true"
           $ curl "http://localhost:9200/_cluster/health"
@@ -586,7 +636,9 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
 Étape 5 : Démarrage de la nouvelle version
 ============================================
 
-Version ZIP ::
+Version ZIP :
+
+::
 
     $ cd /path/to/fess-15.11.0
     $ ./bin/fess -d -p /path/to/fess-15.11.0/fess.pid
@@ -596,12 +648,16 @@ Version ZIP ::
    L'option ``-p`` crée un fichier PID, qui permet d'arrêter |Fess| lors du prochain arrêt avec
    ``kill $(cat /path/to/fess-15.11.0/fess.pid)``.
 
-Version RPM/DEB ::
+Version RPM/DEB :
+
+::
 
     $ sudo systemctl start opensearch.service
     $ sudo systemctl start fess.service
 
-Version Docker ::
+Version Docker :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 
@@ -612,15 +668,21 @@ Version Docker ::
 
    Vérifiez qu'il n'y a pas d'erreurs.
 
-   Version ZIP ::
+   Version ZIP :
+
+   ::
 
        $ tail -f /path/to/fess/logs/fess.log
 
-   Version RPM/DEB ::
+   Version RPM/DEB :
+
+   ::
 
        $ sudo tail -f /var/log/fess/fess.log
 
-   Version Docker ::
+   Version Docker :
+
+   ::
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml logs -f fess01
 
@@ -1578,7 +1640,9 @@ l'en-tête ne restreint donc rien et n'ajoute qu'une erreur dans la console. La 
 cette ligne (les lignes ``X-XSS-Protection`` et ``X-Frame-Options`` ne changent pas), mais un
 ``response.headers`` repris de la 15.8 la conserve. Supprimez uniquement cette ligne de
 ``response.headers`` dans ``fess_config.properties``. Le ``\n\`` à la fin de chaque ligne poursuit la
-valeur sur la ligne suivante ; si vous supprimez la ligne entière, les autres restent intactes ::
+valeur sur la ligne suivante ; si vous supprimez la ligne entière, les autres restent intactes :
+
+::
 
     text/html=Content-Security-Policy: reflected-xss block\n\
 
@@ -1592,7 +1656,9 @@ installé par ``bin/fess-setup install nodejs`` : les plugins Playwright ne trou
 vous définissez ``PLAYWRIGHT_NODEJS_PATH``.
 
 Plutôt que de copier l'un ou l'autre fichier en entier, partez du fichier fourni avec la 15.11 et
-réappliquez les valeurs que vous avez modifiées. ``diff`` les affiche ::
+réappliquez les valeurs que vous avez modifiées. ``diff`` les affiche :
+
+::
 
     $ diff /path/to/old-fess/app/WEB-INF/classes/fess_config.properties /path/to/fess-15.11.0/app/WEB-INF/classes/fess_config.properties
     $ diff /path/to/old-fess/bin/fess.in.sh /path/to/fess-15.11.0/bin/fess.in.sh
@@ -2227,11 +2293,15 @@ En cas d'échec de la mise à niveau, vous pouvez revenir en arrière avec les p
 
 Restaurez les fichiers de configuration et les données depuis la sauvegarde.
 
-Version RPM/DEB ::
+Version RPM/DEB :
+
+::
 
     $ sudo rpm -Uvh --oldpackage --nodeps fess-<old-version>.rpm
 
-Ou ::
+Ou :
+
+::
 
     $ sudo dpkg -i fess-<old-version>.deb
 
@@ -2296,7 +2366,9 @@ Ou ::
 
 Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et |Fess| arrêté :
 
-1. Démarrez OpenSearch ::
+1. Démarrez OpenSearch :
+
+   ::
 
        $ sudo systemctl start opensearch.service
 
@@ -2304,14 +2376,18 @@ Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et 
    les index Fess, y compris ceux créés après la mise à niveau (par exemple par une
    réindexation), ainsi que l'index ``configsync`` que crée le plugin OpenSearch. Si vous ne
    supprimez que les index présents dans le snapshot, un index créé par la réindexation subsiste,
-   ``fess.search`` pointe sur deux index et la 15.8.0 ne démarre pas ::
+   ``fess.search`` pointe sur deux index et la 15.8.0 ne démarre pas :
+
+   ::
 
        $ curl "http://localhost:9200/_cat/indices/fess*,configsync?h=index"
        $ curl -X DELETE "http://localhost:9200/<index name>"
 
    Exécutez la seconde commande pour chaque index que la première liste.
 
-3. Restaurez le snapshot en indiquant les index à restaurer ::
+3. Restaurez le snapshot en indiquant les index à restaurer :
+
+   ::
 
        $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" \
            -H 'Content-Type: application/json' \
@@ -2326,7 +2402,9 @@ Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et 
    index qui utilisent les dictionnaires restent en rouge.
 
 Ou restauration du répertoire depuis la sauvegarde (utilisez le nom de l'archive que vous avez
-créée à l'étape 1) ::
+créée à l'étape 1) :
+
+::
 
     $ sudo systemctl stop opensearch
     $ sudo rm -rf /var/lib/opensearch/data/*
@@ -2334,7 +2412,9 @@ créée à l'étape 1) ::
     $ sudo systemctl start opensearch
 
 Pour la version Docker, revenez au fichier Compose de l'ancienne version, puis restaurez le
-contenu du volume ::
+contenu du volume :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down
     $ PROJECT=$(basename "$(pwd)")

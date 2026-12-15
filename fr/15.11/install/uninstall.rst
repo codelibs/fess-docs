@@ -27,12 +27,16 @@ Veuillez sauvegarder les données nécessaires :
 
 2. **Fichiers de configuration personnalisés**
 
-   Version ZIP ::
+   Version ZIP :
+
+   ::
 
        $ cp -r /path/to/fess/app/WEB-INF/conf /backup/
        $ cp -r /path/to/fess/app/WEB-INF/classes /backup/
 
-   Version RPM/DEB ::
+   Version RPM/DEB :
+
+   ::
 
        $ sudo cp -r /etc/fess /backup/
 
@@ -47,18 +51,24 @@ Arrêt des services
 
 Avant la désinstallation, arrêtez tous les services.
 
-Version ZIP ::
+Version ZIP :
+
+::
 
     $ ps aux | grep -E 'fess|opensearch'
     $ kill <fess_pid>
     $ kill <opensearch_pid>
 
-Version RPM/DEB ::
+Version RPM/DEB :
+
+::
 
     $ sudo systemctl stop fess.service
     $ sudo systemctl stop opensearch.service
 
-Version Docker ::
+Version Docker :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down
 
@@ -68,14 +78,18 @@ Désinstallation de la version ZIP
 Étape 1 : Suppression de Fess
 -----------------------------
 
-Supprimez le répertoire d'installation ::
+Supprimez le répertoire d'installation :
+
+::
 
     $ rm -rf /path/to/fess-15.11.0
 
 Étape 2 : Suppression d'OpenSearch
 ----------------------------------
 
-Supprimez le répertoire d'installation d'OpenSearch ::
+Supprimez le répertoire d'installation d'OpenSearch :
+
+::
 
     $ rm -rf /path/to/opensearch-3.10.1
 
@@ -84,14 +98,18 @@ Supprimez le répertoire d'installation d'OpenSearch ::
 
 Les données d'index de |Fess| sont stockées dans OpenSearch.
 Par défaut, elles sont stockées dans le répertoire d'installation d'OpenSearch (``opensearch-3.10.1/data``, etc.),
-mais si vous avez spécifié un autre emplacement avec ``path.data``, supprimez également ce répertoire ::
+mais si vous avez spécifié un autre emplacement avec ``path.data``, supprimez également ce répertoire :
+
+::
 
     $ rm -rf /path/to/data
 
 Étape 4 : Suppression du répertoire de journaux (optionnel)
 -----------------------------------------------------------
 
-Supprimez les fichiers journaux ::
+Supprimez les fichiers journaux :
+
+::
 
     $ rm -rf /path/to/fess-15.11.0/logs
     $ rm -rf /path/to/opensearch-3.10.1/logs
@@ -102,7 +120,9 @@ Désinstallation de la version RPM
 Étape 1 : Désinstallation de Fess
 ---------------------------------
 
-Désinstallez le package RPM ::
+Désinstallez le package RPM :
+
+::
 
     $ sudo rpm -e fess
 
@@ -126,13 +146,17 @@ Désinstallez le package RPM ::
 
 Normalement, le service est désactivé lors de la suppression du package, mais pour vérifier ou désactiver par précaution, exécutez ce qui suit.
 
-Avec systemd ::
+Avec systemd :
+
+::
 
     $ sudo systemctl disable fess.service
     $ sudo systemctl disable opensearch.service
     $ sudo systemctl daemon-reload
 
-Dans un ancien environnement SysV init (chkconfig) ::
+Dans un ancien environnement SysV init (chkconfig) :
+
+::
 
     $ sudo /sbin/chkconfig --del fess
     $ sudo /sbin/chkconfig --del opensearch
@@ -144,7 +168,9 @@ Dans un ancien environnement SysV init (chkconfig) ::
 
    L'exécution de cette opération supprimera complètement toutes les données d'index.
 
-Le répertoire de données n'étant pas supprimé lors de la désinstallation du package, supprimez-le manuellement ::
+Le répertoire de données n'étant pas supprimé lors de la désinstallation du package, supprimez-le manuellement :
+
+::
 
     $ sudo rm -rf /var/lib/fess
     $ sudo rm -rf /var/lib/opensearch
@@ -152,7 +178,9 @@ Le répertoire de données n'étant pas supprimé lors de la désinstallation du
 Étape 5 : Suppression des fichiers de configuration
 ---------------------------------------------------
 
-Supprimez les fichiers de configuration et les fichiers de configuration d'environnement ::
+Supprimez les fichiers de configuration et les fichiers de configuration d'environnement :
+
+::
 
     $ sudo rm -rf /etc/fess
     $ sudo rm -rf /etc/sysconfig/fess
@@ -182,7 +210,9 @@ Supprimez les fichiers de configuration et les fichiers de configuration d'envir
 -------------------------------------------------------------
 
 Normalement, l'utilisateur et le groupe ``fess`` sont supprimés lors de la suppression du package.
-S'ils subsistent, ou pour supprimer l'utilisateur et le groupe d'OpenSearch, exécutez ce qui suit ::
+S'ils subsistent, ou pour supprimer l'utilisateur et le groupe d'OpenSearch, exécutez ce qui suit :
+
+::
 
     $ sudo userdel fess
     $ sudo groupdel fess
@@ -195,11 +225,15 @@ Désinstallation de la version DEB
 Étape 1 : Désinstallation de Fess
 ---------------------------------
 
-Désinstallez le package DEB ::
+Désinstallez le package DEB :
+
+::
 
     $ sudo dpkg -r fess
 
-Pour supprimer complètement, y compris les fichiers de configuration et les fichiers de configuration d'environnement, utilisez purge ::
+Pour supprimer complètement, y compris les fichiers de configuration et les fichiers de configuration d'environnement, utilisez purge :
+
+::
 
     $ sudo dpkg -P fess
 
@@ -215,14 +249,18 @@ Pour supprimer complètement, y compris les fichiers de configuration et les fic
 
     $ sudo dpkg -r opensearch
 
-Ou, pour supprimer y compris les fichiers de configuration ::
+Ou, pour supprimer y compris les fichiers de configuration :
+
+::
 
     $ sudo dpkg -P opensearch
 
 Étape 3 : Vérification de la désactivation des services
 -------------------------------------------------------
 
-Normalement, le service est désactivé lors de la suppression du package. Pour vérifier ou désactiver par précaution, exécutez ce qui suit ::
+Normalement, le service est désactivé lors de la suppression du package. Pour vérifier ou désactiver par précaution, exécutez ce qui suit :
+
+::
 
     $ sudo systemctl disable fess.service
     $ sudo systemctl disable opensearch.service
@@ -261,7 +299,9 @@ Normalement, le service est désactivé lors de la suppression du package. Pour 
 -------------------------------------------------------------
 
 Si vous n'avez pas utilisé ``dpkg -P``, l'utilisateur et le groupe ``fess`` subsistent.
-Pour les supprimer, exécutez ce qui suit ::
+Pour les supprimer, exécutez ce qui suit :
+
+::
 
     $ sudo userdel fess
     $ sudo groupdel fess
@@ -274,7 +314,9 @@ Désinstallation de la version Docker
 Étape 1 : Suppression des conteneurs et réseaux
 -----------------------------------------------
 
-Supprimez les conteneurs ainsi que le réseau créé par Docker Compose (``search_net``) ::
+Supprimez les conteneurs ainsi que le réseau créé par Docker Compose (``search_net``) :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down
 
@@ -286,11 +328,15 @@ Supprimez les conteneurs ainsi que le réseau créé par Docker Compose (``searc
    L'exécution de cette opération supprimera complètement toutes les données.
 
 Les données de |Fess| (index, dictionnaires, etc.) sont stockées dans les volumes d'OpenSearch.
-Vérifiez d'abord la liste des volumes ::
+Vérifiez d'abord la liste des volumes :
+
+::
 
     $ docker volume ls
 
-Supprimez les volumes liés à OpenSearch ::
+Supprimez les volumes liés à OpenSearch :
+
+::
 
     $ docker volume rm <project>_search01_data
     $ docker volume rm <project>_search01_dictionary
@@ -300,14 +346,18 @@ Supprimez les volumes liés à OpenSearch ::
    Les noms de volumes sont préfixés par le nom du projet Docker Compose (généralement le nom du
    répertoire dans lequel se trouve le fichier Compose). Vérifiez les noms réels avec ``docker volume ls``.
 
-Pour supprimer en bloc les conteneurs et les volumes, ajoutez l'option ``-v`` à ``down`` ::
+Pour supprimer en bloc les conteneurs et les volumes, ajoutez l'option ``-v`` à ``down`` :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down -v
 
 Étape 3 : Suppression des images (optionnel)
 --------------------------------------------
 
-Pour supprimer les images Docker et libérer de l'espace disque ::
+Pour supprimer les images Docker et libérer de l'espace disque :
+
+::
 
     $ docker images | grep fess
     $ docker rmi ghcr.io/codelibs/fess:15.11.0
@@ -348,16 +398,22 @@ Vérifiez que les ports ne sont pas utilisés.
 Vérification des fichiers
 -------------------------
 
-Version ZIP ::
+Version ZIP :
+
+::
 
     $ ls /path/to/fess-15.11.0  # Vérifiez que le répertoire n'existe pas
 
-Version RPM/DEB ::
+Version RPM/DEB :
+
+::
 
     $ ls /var/lib/fess  # Vérifiez que le répertoire n'existe pas
     $ ls /etc/fess      # Vérifiez que le répertoire n'existe pas
 
-Version Docker ::
+Version Docker :
+
+::
 
     $ docker ps -a | grep -E 'fess01|search01'  # Vérifiez que le conteneur n'existe pas
     $ docker volume ls | grep search01           # Vérifiez que le volume n'existe pas
@@ -365,12 +421,16 @@ Version Docker ::
 Vérification des packages
 -------------------------
 
-Version RPM ::
+Version RPM :
+
+::
 
     $ rpm -qa | grep fess
     $ rpm -qa | grep opensearch
 
-Version DEB ::
+Version DEB :
+
+::
 
     $ dpkg -l | grep fess
     $ dpkg -l | grep opensearch
@@ -425,16 +485,22 @@ Erreur avec ``rpm -e`` ou ``dpkg -r``.
 
 **Solution :**
 
-1. Vérifiez que le service est arrêté ::
+1. Vérifiez que le service est arrêté :
+
+   ::
 
        $ sudo systemctl stop fess.service
 
-2. Vérifiez les dépendances ::
+2. Vérifiez les dépendances :
+
+   ::
 
        $ rpm -qa | grep fess
        $ dpkg -l | grep fess
 
-3. Suppression forcée (dernier recours) ::
+3. Suppression forcée (dernier recours) :
+
+   ::
 
        $ sudo rpm -e --nodeps fess
        $ sudo dpkg -r --force-all fess
@@ -448,15 +514,21 @@ Impossible de supprimer le répertoire avec ``rm -rf``.
 
 **Solution :**
 
-1. Vérifiez les permissions ::
+1. Vérifiez les permissions :
+
+   ::
 
        $ ls -ld /path/to/directory
 
-2. Suppression avec sudo ::
+2. Suppression avec sudo :
+
+   ::
 
        $ sudo rm -rf /path/to/directory
 
-3. Vérifiez qu'aucun processus n'utilise le fichier ::
+3. Vérifiez qu'aucun processus n'utilise le fichier :
+
+   ::
 
        $ sudo lsof | grep /path/to/directory
 

@@ -640,7 +640,9 @@ Délai d'attente
 
 **Solution** :
 
-1. Augmenter le délai d'attente ::
+1. Augmenter le délai d'attente :
+
+   ::
 
     rag.llm.gemini.timeout=120000
 

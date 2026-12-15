@@ -424,14 +424,18 @@ dimensions) :
 -----------------------
 
 ``app/WEB-INF/conf/system.properties`` (``/etc/fess/system.properties`` pour les paquets RPM/DEB,
-``/opt/fess/system.properties`` sous Docker ; tout ce qui suit va dans le même fichier) ::
+``/opt/fess/system.properties`` sous Docker ; tout ce qui suit va dans le même fichier) :
+
+::
 
     content_chunker.enabled=true
     content_chunker.embedding.name=opensearch
     content_chunker.embedding.dimension=384
     content_chunker.embedding.opensearch.model.id=<model_id>
 
-Si vous souhaitez également utiliser la recherche sémantique, ajoutez aussi ce qui suit ::
+Si vous souhaitez également utiliser la recherche sémantique, ajoutez aussi ce qui suit :
+
+::
 
     content_chunker.search.enabled=true
 
@@ -555,7 +559,9 @@ Vous pouvez vérifier le résultat pour chaque document dans son champ ``content
        ``true`` pour le retraiter
 
 Vous pouvez vérifier la répartition des statuts en interrogeant directement le moteur de
-recherche ::
+recherche :
+
+::
 
     curl -XPOST "http://localhost:9200/fess.search/_search" \
          -H "Content-Type: application/json" -d '
@@ -581,7 +587,9 @@ mais si presque tous les documents sont ``skipped``, soupçonnez une valeur erro
    avec un ``content_chunker.chunker.name`` erroné et que tous les documents sont devenus
    ``skipped``, corrigez le nom, supprimez ``content_chunk_status`` comme indiqué ci-dessous,
    puis relancez la tâche (le champ ``content`` d'un document ``skipped`` n'a pas été réécrit ;
-   il peut donc être traité tel quel) ::
+   il peut donc être traité tel quel) :
+
+   ::
 
        curl -XPOST "http://localhost:9200/fess.search/_update_by_query" \
             -H "Content-Type: application/json" -d '
@@ -648,7 +656,9 @@ résultats de la recherche sémantique les documents dont même le chunk le plus
 n'atteint pas cette valeur (le score d'un document étant celui de son meilleur chunk, la coupure
 s'applique au niveau du document et non du chunk). Utilisez ce réglage pour maîtriser le nombre
 de résultats lorsque des requêtes sans chevauchement de vocabulaire correspondent de manière trop
-large ::
+large :
+
+::
 
     content_chunker.search.min_score=0.4
 
@@ -838,14 +848,18 @@ recherche vectorielle* ci-dessus, vous devez également effectuer ce qui suit.
    *Utilisateurs existants souhaitant activer la recherche vectorielle*. Le nouvel index issu de
    la réindexation ne porte pas ce réglage : l'exécuter après coup n'aurait aucun effet. Repérez
    avec ``_cat/aliases`` l'index ``fess.<timestamp>`` vers lequel pointe ``fess.search``, et
-   ciblez l'index physique plutôt que l'alias ::
+   ciblez l'index physique plutôt que l'alias :
+
+   ::
 
        curl -XPUT "http://localhost:9200/fess.<timestamp>/_settings" \
             -H "Content-Type: application/json" -d '
        {"index": {"default_pipeline": "_none"}}'
 
    Détacher le réglage de l'index ne supprime pas le pipeline d'ingestion lui-même, qui reste
-   présent côté moteur de recherche. Supprimez-le si vous ne comptez plus l'utiliser ::
+   présent côté moteur de recherche. Supprimez-le si vous ne comptez plus l'utiliser :
+
+   ::
 
        curl -XDELETE "http://localhost:9200/_ingest/pipeline/<nom_du_pipeline>"
 
@@ -862,7 +876,9 @@ recherche vectorielle* ci-dessus, vous devez également effectuer ce qui suit.
    réindexation recopiant ``_source`` tel quel, ces anciens vecteurs sont bel et bien dupliqués
    dans le nouvel index, où ils continuent de consommer de l'espace disque via le mapping
    dynamique. Nous recommandons de les supprimer **avant** la réindexation (adaptez le nom du
-   champ si vous l'aviez modifié) ::
+   champ si vous l'aviez modifié) :
+
+   ::
 
        curl -XPOST "http://localhost:9200/fess.search/_update_by_query" \
             -H "Content-Type: application/json" -d '
@@ -886,7 +902,9 @@ Pour passer à un modèle d'embedding avec une dimension différente, suivez cet
    au moment de la réindexation, le nouveau mapping ne peut pas les accepter et les documents
    concernés ne sont pas copiés dans le nouvel index, sans que le traitement s'interrompe pour
    autant. |Fess| ne vérifiant que le statut HTTP de la réindexation, aucune erreur n'apparaît
-   dans l'interface d'administration alors même que des documents ont disparu ::
+   dans l'interface d'administration alors même que des documents ont disparu :
+
+   ::
 
        curl -XPOST "http://localhost:9200/fess.search/_update_by_query" \
             -H "Content-Type: application/json" -d '

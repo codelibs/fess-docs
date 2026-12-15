@@ -44,15 +44,21 @@ Pour reconnaître le texte japonais, vous avez aussi besoin des données d'entra
 
 La commande ``tesseract`` (et ImageMagick, si vous l'utilisez) doit être trouvée dans le ``PATH`` du processus du robot d'exploration de |Fess|. Le chemin de ``tesseract`` ne peut plus être défini dans ``tika.xml``, car |Fess| 15.11 ne lit pas ce fichier.
 
-Debian / Ubuntu ::
+Debian / Ubuntu :
+
+::
 
     $ sudo apt-get install tesseract-ocr tesseract-ocr-jpn
 
-RHEL / Rocky Linux / AlmaLinux (activez d'abord EPEL) ::
+RHEL / Rocky Linux / AlmaLinux (activez d'abord EPEL) :
+
+::
 
     $ sudo dnf install tesseract tesseract-langpack-jpn
 
-Pour vérifier les langues installées, exécutez ::
+Pour vérifier les langues installées, exécutez :
+
+::
 
     $ tesseract --list-langs
 
@@ -140,7 +146,9 @@ Utiliser l'OCR avec Docker
 Pour utiliser l'OCR dans un environnement Docker, ajoutez Tesseract à l'image de |Fess|.
 Construisez une image avec Tesseract à l'aide de ``compose/tesseract/Dockerfile`` de `docker-fess <https://github.com/codelibs/docker-fess>`__.
 
-Exemple de ``compose/tesseract/Dockerfile`` ::
+Exemple de ``compose/tesseract/Dockerfile`` :
+
+::
 
     FROM ghcr.io/codelibs/fess:15.11.0
 
@@ -160,7 +168,9 @@ Cela fonctionne comme ``build: ./playwright``.
           - "SEARCH_ENGINE_HTTP_URL=http://search01:9200"
           - "FESS_JAVA_OPTS=-Dfess.config.crawler.document.ocr.enabled=true -Dfess.config.crawler.document.ocr.language=jpn+eng"
 
-Après la modification, reconstruisez l'image et démarrez les conteneurs ::
+Après la modification, reconstruisez l'image et démarrez les conteneurs :
+
+::
 
     $ docker compose up -d --build
 

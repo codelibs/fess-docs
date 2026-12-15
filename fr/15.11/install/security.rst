@@ -69,7 +69,9 @@ Modifier la clé de chiffrement
 
 ``app.cipher.key`` dans ``fess_config.properties`` est la clé qui chiffre les mots de passe enregistrés dans les configurations d'exploration et de magasin de données. La valeur fournie (``___change__me___``) est publique. Si la clé conserve la valeur fournie, |Fess| écrit un avertissement dans ``fess.log`` au démarrage. Si la clé est vide, |Fess| interrompt le démarrage (voir :ref:`upgrade-1510-cipher-key`). |Fess| ne modifie pas la clé automatiquement.
 
-Définissez-la avant le premier démarrage, avec le mot de passe initial de l'utilisateur ``admin`` ::
+Définissez-la avant le premier démarrage, avec le mot de passe initial de l'utilisateur ``admin`` :
+
+::
 
     $ bin/fess-setup init
 
@@ -84,11 +86,15 @@ Activation du plugin de sécurité OpenSearch
 
 **Procédure :**
 
-1. Supprimez ou commentez la ligne suivante dans ``opensearch.yml`` ::
+1. Supprimez ou commentez la ligne suivante dans ``opensearch.yml`` :
+
+   ::
 
        # plugins.security.disabled: true
 
-2. Configuration du plugin de sécurité ::
+2. Configuration du plugin de sécurité :
+
+   ::
 
        plugins.security.allow_default_init_securityindex: true
        plugins.security.authcz.admin_dn:
@@ -100,11 +106,15 @@ Activation du plugin de sécurité OpenSearch
 
 5. Configurez la connexion à OpenSearch du côté |Fess|.
 
-   Spécifiez l'URL de connexion via la variable d'environnement ``SEARCH_ENGINE_HTTP_URL`` (modifiez ``bin/fess.in.sh`` ou le fichier d'environnement du service ; la valeur par défaut provient de ``search_engine.http.url`` dans ``fess_config.properties``) ::
+   Spécifiez l'URL de connexion via la variable d'environnement ``SEARCH_ENGINE_HTTP_URL`` (modifiez ``bin/fess.in.sh`` ou le fichier d'environnement du service ; la valeur par défaut provient de ``search_engine.http.url`` dans ``fess_config.properties``) :
+
+   ::
 
        SEARCH_ENGINE_HTTP_URL=https://opensearch:9200
 
-   Spécifiez les informations d'authentification via les propriétés suivantes dans ``fess_config.properties`` (les paquets ZIP, RPM et DEB n'ont pas les variables d'environnement ``SEARCH_ENGINE_USERNAME`` / ``SEARCH_ENGINE_PASSWORD`` ; les images docker-fess les prennent en charge) ::
+   Spécifiez les informations d'authentification via les propriétés suivantes dans ``fess_config.properties`` (les paquets ZIP, RPM et DEB n'ont pas les variables d'environnement ``SEARCH_ENGINE_USERNAME`` / ``SEARCH_ENGINE_PASSWORD`` ; les images docker-fess les prennent en charge) :
+
+   ::
 
        search_engine.username=admin
        search_engine.password=<strong_password>
@@ -120,7 +130,9 @@ La communication HTTP n'est pas chiffrée, ce qui présente des risques d'écout
 
 Placez Nginx ou Apache devant |Fess| pour terminer HTTPS.
 
-Exemple de configuration Nginx ::
+Exemple de configuration Nginx :
+
+::
 
     server {
         listen 443 ssl http2;
@@ -141,13 +153,17 @@ Exemple de configuration Nginx ::
         }
     }
 
-Lorsque TLS est terminé au niveau du proxy inverse, ajoutez également ce qui suit dans ``fess_config.properties`` afin que le cookie de session reçoive l'attribut ``Secure``. Redémarrez |Fess| après la modification. Ne le définissez pas si des utilisateurs accèdent aussi à |Fess| en HTTP simple, car la session ne peut alors plus être établie en HTTP ::
+Lorsque TLS est terminé au niveau du proxy inverse, ajoutez également ce qui suit dans ``fess_config.properties`` afin que le cookie de session reçoive l'attribut ``Secure``. Redémarrez |Fess| après la modification. Ne le définissez pas si des utilisateurs accèdent aussi à |Fess| en HTTP simple, car la session ne peut alors plus être établie en HTTP :
+
+::
 
     session.cookie.secure=true
 
 **Méthode 2 : Configuration HTTPS directement dans Fess**
 
-Ajoutez ce qui suit à ``tomcat_config.properties`` ::
+Ajoutez ce qui suit à ``tomcat_config.properties`` :
+
+::
 
     tomcat.secure=true
     tomcat.scheme=https
@@ -175,13 +191,17 @@ Ouvrez uniquement les ports nécessaires et fermez les ports inutiles.
 
 - **9200, 9300** : OpenSearch (communication interne uniquement, bloquer l'accès externe)
 
-Exemple de configuration Linux (firewalld) ::
+Exemple de configuration Linux (firewalld) :
+
+::
 
     $ sudo firewall-cmd --permanent --add-service=https
     $ sudo firewall-cmd --permanent --add-port=8080/tcp  # uniquement en cas d'accès direct à Fess sur le port 8080
     $ sudo firewall-cmd --reload
 
-Restriction d'adresse IP ::
+Restriction d'adresse IP :
+
+::
 
     $ sudo firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="192.168.1.0/24" port port="8080" protocol="tcp" accept'
 
@@ -190,7 +210,9 @@ Configuration du contrôle d'accès
 
 Envisagez de restreindre l'accès à l'écran d'administration à des adresses IP spécifiques.
 
-Exemple de restriction d'accès avec Nginx ::
+Exemple de restriction d'accès avec Nginx :
+
+::
 
     location /admin {
         allow 192.168.1.0/24;
@@ -227,7 +249,9 @@ Journalisation d'audit
 
 L'historique des opérations du système, telles que l'authentification et les opérations d'administration, est enregistré par défaut sous forme de journal d'audit. Le journal d'audit est généré par le logger ``fess.log.audit`` défini dans ``log4j2.xml``, et sa destination de sortie par défaut est ``audit.log``.
 
-Étant activé par défaut, aucune configuration supplémentaire n'est nécessaire. Pour personnaliser la destination de sortie ou le niveau de journalisation, modifiez la définition suivante dans ``log4j2.xml`` ::
+Étant activé par défaut, aucune configuration supplémentaire n'est nécessaire. Pour personnaliser la destination de sortie ou le niveau de journalisation, modifiez la définition suivante dans ``log4j2.xml`` :
+
+::
 
     <Logger name="fess.log.audit" additivity="false" level="info">
         <AppenderRef ref="AuditFile"/>
@@ -306,7 +330,9 @@ Chiffrement des sauvegardes
 
 Les données de sauvegarde peuvent contenir des informations confidentielles. Veuillez chiffrer et stocker les fichiers de sauvegarde.
 
-Exemple de sauvegarde chiffrée ::
+Exemple de sauvegarde chiffrée :
+
+::
 
     $ tar czf fess-backup.tar.gz /etc/fess
     $ gpg --symmetric --cipher-algo AES256 fess-backup.tar.gz
@@ -342,7 +368,9 @@ Configuration des en-têtes de sécurité
 
 |Fess| ajoute par défaut ``X-Frame-Options: SAMEORIGIN`` aux réponses HTML (``response.headers`` dans ``fess_config.properties``) ; il n'est donc pas nécessaire de l'ajouter dans le proxy.
 
-Si nécessaire, configurez les en-têtes de sécurité dans Nginx ou Apache ::
+Si nécessaire, configurez les en-têtes de sécurité dans Nginx ou Apache :
+
+::
 
     add_header X-Content-Type-Options "nosniff" always;
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;

@@ -29,7 +29,9 @@ Démarrage d'OpenSearch
     $ cd /path/to/opensearch-3.10.1
     $ ./bin/opensearch
 
-Pour un démarrage en arrière-plan ::
+Pour un démarrage en arrière-plan :
+
+::
 
     $ ./bin/opensearch -d
 
@@ -44,7 +46,9 @@ Pour un démarrage en arrière-plan ::
    et se termine avec ``can not run opensearch as root``. Ce démarrage refusé laisse néanmoins des
    fichiers tels que ``config/opensearch.keystore`` appartenant à ``root``, et le démarrage suivant
    avec un utilisateur ordinaire échoue alors avec ``AccessDeniedException``. Rendez le répertoire
-   d'OpenSearch à cet utilisateur avant de le démarrer à nouveau, par exemple ::
+   d'OpenSearch à cet utilisateur avant de le démarrer à nouveau, par exemple :
+
+   ::
 
        $ sudo chown -R <user> /path/to/opensearch-3.10.1
 
@@ -56,7 +60,9 @@ Démarrage de Fess
     $ cd /path/to/fess-15.11.0
     $ ./bin/fess
 
-Pour un démarrage en arrière-plan ::
+Pour un démarrage en arrière-plan :
+
+::
 
     $ ./bin/fess -d
 
@@ -80,7 +86,9 @@ Démarrage d'OpenSearch
 1. Ouvrez le répertoire d'installation d'OpenSearch
 2. Double-cliquez sur ``opensearch.bat`` dans le dossier ``bin``
 
-Ou depuis l'invite de commandes ::
+Ou depuis l'invite de commandes :
+
+::
 
     C:\> cd C:\opensearch-3.10.1
     C:\opensearch-3.10.1> bin\opensearch.bat
@@ -91,7 +99,9 @@ Démarrage de Fess
 1. Ouvrez le répertoire d'installation de Fess
 2. Double-cliquez sur ``fess.bat`` dans le dossier ``bin``
 
-Ou depuis l'invite de commandes ::
+Ou depuis l'invite de commandes :
+
+::
 
     C:\> cd C:\fess-15.11.0
     C:\fess-15.11.0> bin\fess.bat
@@ -99,34 +109,48 @@ Ou depuis l'invite de commandes ::
 Version RPM/DEB (chkconfig)
 ---------------------------
 
-Démarrage d'OpenSearch ::
+Démarrage d'OpenSearch :
+
+::
 
     $ sudo service opensearch start
 
-Démarrage de Fess ::
+Démarrage de Fess :
+
+::
 
     $ sudo service fess start
 
-Vérification de l'état de démarrage ::
+Vérification de l'état de démarrage :
+
+::
 
     $ sudo service fess status
 
 Version RPM/DEB (systemd)
 -------------------------
 
-Démarrage d'OpenSearch ::
+Démarrage d'OpenSearch :
+
+::
 
     $ sudo systemctl start opensearch.service
 
-Démarrage de Fess ::
+Démarrage de Fess :
+
+::
 
     $ sudo systemctl start fess.service
 
-Vérification de l'état de démarrage ::
+Vérification de l'état de démarrage :
+
+::
 
     $ sudo systemctl status fess.service
 
-Activation du démarrage automatique du service ::
+Activation du démarrage automatique du service :
+
+::
 
     $ sudo systemctl enable opensearch.service
     $ sudo systemctl enable fess.service
@@ -138,15 +162,21 @@ Version Docker
 
    ``compose.yaml`` et ``compose-opensearch3.yaml`` ne sont pas inclus dans |Fess| lui-même. Ils sont fournis par le projet docker-fess (https://github.com/codelibs/docker-fess) ; récupérez le dépôt et exécutez les commandes suivantes dans le répertoire ``compose``.
 
-Démarrage avec Docker Compose ::
+Démarrage avec Docker Compose :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 
-Vérification de l'état de démarrage ::
+Vérification de l'état de démarrage :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml ps
 
-Vérification des journaux ::
+Vérification des journaux :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml logs -f fess01
 
@@ -158,13 +188,17 @@ Vérifiez que |Fess| a démarré normalement.
 Vérification de l'état de santé
 --------------------------------
 
-Accédez à l'URL suivante via un navigateur ou la commande curl ::
+Accédez à l'URL suivante via un navigateur ou la commande curl :
+
+::
 
     http://localhost:8080/
 
 Si le démarrage est normal, l'écran de recherche de Fess s'affiche.
 
-Vérification en ligne de commande ::
+Vérification en ligne de commande :
+
+::
 
     $ curl -I http://localhost:8080/
 
@@ -175,19 +209,27 @@ Vérification des journaux
 
 Vérifiez les journaux de démarrage pour confirmer qu'il n'y a pas d'erreurs.
 
-Version ZIP ::
+Version ZIP :
+
+::
 
     $ tail -f /path/to/fess-15.11.0/logs/fess.log
 
-Version RPM/DEB ::
+Version RPM/DEB :
+
+::
 
     $ sudo tail -f /var/log/fess/fess.log
 
-Ou en utilisant journalctl ::
+Ou en utilisant journalctl :
+
+::
 
     $ sudo journalctl -u fess.service -f
 
-Version Docker ::
+Version Docker :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml logs -f fess01
 
@@ -396,14 +438,18 @@ Version ZIP
 Arrêt de Fess
 ~~~~~~~~~~~~~
 
-Tuez le processus ::
+Tuez le processus :
+
+::
 
     $ ps aux | grep fess
     $ kill <PID>
 
 Ou arrêtez depuis la console avec ``Ctrl+C`` (si vous l'exécutez au premier plan).
 
-Arrêt d'OpenSearch ::
+Arrêt d'OpenSearch :
+
+::
 
     $ ps aux | grep opensearch
     $ kill <PID>
@@ -411,33 +457,45 @@ Arrêt d'OpenSearch ::
 Version RPM/DEB (chkconfig)
 ---------------------------
 
-Arrêt de Fess ::
+Arrêt de Fess :
+
+::
 
     $ sudo service fess stop
 
-Arrêt d'OpenSearch ::
+Arrêt d'OpenSearch :
+
+::
 
     $ sudo service opensearch stop
 
 Version RPM/DEB (systemd)
 -------------------------
 
-Arrêt de Fess ::
+Arrêt de Fess :
+
+::
 
     $ sudo systemctl stop fess.service
 
-Arrêt d'OpenSearch ::
+Arrêt d'OpenSearch :
+
+::
 
     $ sudo systemctl stop opensearch.service
 
 Version Docker
 --------------
 
-Arrêt des conteneurs ::
+Arrêt des conteneurs :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml stop
 
-Arrêt et suppression des conteneurs ::
+Arrêt et suppression des conteneurs :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down
 
@@ -457,11 +515,15 @@ Arrêtez puis démarrez.
 Version RPM/DEB
 ---------------
 
-chkconfig ::
+chkconfig :
+
+::
 
     $ sudo service fess restart
 
-systemd ::
+systemd :
+
+::
 
     $ sudo systemctl restart fess.service
 

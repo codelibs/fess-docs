@@ -4,8 +4,8 @@ Commande fess-setup
 
 ``bin/fess-setup`` (``bin\fess-setup.bat`` sous Windows) est fourni avec le package ZIP de |Fess|.
 Il installe ce dont |Fess| a besoin sans l'intégrer : OpenSearch avec les plugins requis par
-|Fess|, Node.js pour les plugins Playwright, les plugins |Fess| et les thèmes. Il établit également un diagnostic
-d'une installation. Il définit également le mot de passe initial de l'utilisateur ``admin`` et la clé de chiffrement (``init``).
+|Fess|, Node.js pour les plugins Playwright, les plugins |Fess| et les thèmes. Il peut aussi établir un diagnostic
+de l'installation. Il définit en outre le mot de passe initial de l'utilisateur ``admin`` et la clé de chiffrement (``init``).
 
 Exécutez-le depuis le répertoire de |Fess|. Sans argument, il affiche la liste des commandes.
 
@@ -56,8 +56,8 @@ les paramètres suivants à son ``config/opensearch.yml`` :
 - ``plugins.security.disabled: true``
 
 La commande supprime également les plugins fournis ``opensearch-security-analytics`` et
-``opensearch-performance-analyzer``, que |Fess| n'utilise pas ; l'OpenSearch de l'image Docker ne
-les contient pas non plus. Un plugin absent du téléchargement est ignoré.
+``opensearch-performance-analyzer``, que |Fess| n'utilise pas. La configuration est ainsi la même que
+celle de l'OpenSearch de l'image Docker. Un plugin absent du téléchargement est ignoré.
 
 Un paramètre déjà présent dans ``opensearch.yml`` n'est pas ajouté une seconde fois, et
 ``plugins.security.disabled: true`` n'est pas ajouté lorsque le fichier contient un paramètre
@@ -90,7 +90,7 @@ défini.
    * - ``--version <version>``
      - Version d'OpenSearch à installer. Les plugins sont installés dans la même version.
    * - ``--keep-bundled-plugins``
-     - Conserve les plugins fournis (``opensearch-security-analytics`` et ``opensearch-performance-analyzer``) au lieu de les supprimer, et laisse le téléchargement tel quel.
+     - Conserve les plugins fournis (``opensearch-security-analytics`` et ``opensearch-performance-analyzer``) au lieu de les supprimer, et les laisse tels qu'ils sont dans le téléchargement.
 
 OpenSearch ne publie de versions officielles que pour Linux et Windows. Sur les autres plateformes,
 comme macOS, la commande se termine avec le code ``1`` avant tout téléchargement et suggère
@@ -174,7 +174,7 @@ Gestion des plugins
 
 Ces commandes agissent sur le répertoire des plugins ``app/WEB-INF/plugin`` de l'installation de
 |Fess|. Redémarrez |Fess| après avoir installé, mis à niveau ou supprimé des plugins. Les plugins
-peuvent aussi être gérés depuis la page **Système > Plugin** de l'écran d'administration ; consultez
+peuvent aussi être gérés depuis la page Système > Plugin de l'écran d'administration ; consultez
 :doc:`../admin/plugin-guide`.
 
 ``install plugin``, ``list plugins``, ``list installed``, ``upgrade plugins``, ``remove plugin`` et ``check`` acceptent ``--dest <dir>``. Il désigne le répertoire de plugins à utiliser à la place de ``app/WEB-INF/plugin`` : le répertoire qui contient lui-même les jars des plugins, et non son parent. Un chemin relatif est résolu à partir du répertoire courant, et non du répertoire de |Fess|. Pour ``install opensearch`` et ``install nodejs``, en revanche, ``--dest`` est le répertoire dans lequel l'archive est extraite.
@@ -279,7 +279,7 @@ donc pas afficher cette liste dans un environnement sans accès à l'extérieur.
 
 Dans un tel environnement, apportez les jars des plugins et installez-les ainsi :
 
-1. Dans un environnement ayant accès à Internet, téléchargez le paquet ZIP de |Fess| et les jars des
+1. Dans un environnement ayant accès à Internet, téléchargez le package ZIP de |Fess| et les jars des
    plugins nécessaires. Les jars sont disponibles à l'adresse
    ``https://maven.codelibs.org/release/org/codelibs/fess/<name>/<version>/<name>-<version>.jar``.
    Choisissez la version correspondant à ce |Fess| (15.11.x pour |Fess| 15.11).

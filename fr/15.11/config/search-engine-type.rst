@@ -61,7 +61,9 @@ Définir le type
 Docker
 ------
 
-Définissez la variable d'environnement ``SEARCH_ENGINE_TYPE`` sur le service ``fess01`` dans ``compose.yaml`` ::
+Définissez la variable d'environnement ``SEARCH_ENGINE_TYPE`` sur le service ``fess01`` dans ``compose.yaml`` :
+
+::
 
     services:
       fess01:
