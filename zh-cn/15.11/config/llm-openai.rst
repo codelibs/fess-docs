@@ -107,7 +107,7 @@ OpenAI集成功能以插件形式提供。使用前需要安装 ``fess-llm-opena
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 使用的模型
-    rag.llm.openai.model=gpt-5-mini
+    rag.llm.openai.model=gpt-6-luna
 
 推荐配置（生产环境）
 --------------------
@@ -164,7 +164,7 @@ OpenAI客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
      - fess_config.properties
    * - ``rag.llm.openai.model``
      - 使用的模型名称
-     - ``gpt-5-mini``
+     - ``gpt-6-luna``
      - fess_config.properties
    * - ``rag.llm.openai.api.url``
      - API的基础URL

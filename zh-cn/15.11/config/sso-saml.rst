@@ -326,6 +326,20 @@ Keycloak 默认发送这种形式的断言：除非启用其角色映射器和�
    ``saml.security.allow_deprecated_alg=true``\ 或\ ``saml.security.allow_rsa_1_5=true``\ ），
    在加载SAML设置时会向日志输出\ ``Insecure SAML settings: ...``\ 警告。
 
+.. list-table::
+   :header-rows: 1
+   :widths: 35 45 20
+
+   * - 属性
+     - 描述
+     - 默认值
+   * - ``saml.session.end_with_idp``
+     - IdP会话结束时，同时结束 |Fess| 的登录，结束时间为断言的 ``SessionNotOnOrAfter`` 加上 ``saml.security.clock_drift``。``false`` 表示关闭
+     - ``true``
+
+.. note::
+   IdP不发送 ``SessionNotOnOrAfter`` 时，此设置不起作用。当IdP将其会话上限设为较短时间时（Keycloak的默认值为10小时），用户可能比以前更早被登出。在IdP处登出并不会在该时间之前结束 |Fess| 的登录。登录以这种方式结束时，审计日志中会写入原因为 ``idp_session_ended`` 的 ``SESSION_END`` 记录（参见 :doc:`../install/security`）。
+
 签名设置
 --------
 
@@ -368,20 +382,6 @@ Keycloak 默认发送这种形式的断言：除非启用其角色映射器和�
    仅当IdP无法对其签名时，才设置\ ``saml.security.want_logout_signed=false``\ 。
    单点登出服务（``/sso/logout``）接受重定向绑定（GET）和POST绑定。
    请同时在IdP侧为POST绑定注册\ ``/sso/logout``\ URL；IdP向断言消费者服务POST的LogoutResponse不会被识别。
-
-.. list-table::
-   :header-rows: 1
-   :widths: 35 45 20
-
-   * - 属性
-     - 描述
-     - 默认值
-   * - ``saml.session.end_with_idp``
-     - IdP会话结束时，同时结束 |Fess| 的登录，结束时间为断言的 ``SessionNotOnOrAfter`` 加上 ``saml.security.clock_drift``。``false`` 表示关闭
-     - ``true``
-
-.. note::
-   IdP不发送 ``SessionNotOnOrAfter`` 时，此设置不起作用。当IdP将其会话上限设为较短时间时（Keycloak的默认值为10小时），用户可能比以前更早被登出。在IdP处登出并不会在该时间之前结束 |Fess| 的登录。登录以这种方式结束时，审计日志中会写入原因为 ``idp_session_ended`` 的 ``SESSION_END`` 记录（参见 :doc:`../install/security`）。
 
 加密设置
 --------

@@ -25,7 +25,7 @@ Google Gemini是Google公司提供的最先进的大型语言模型（LLM）。
 
 Gemini可用的主要模型：
 
-- ``gemini-3.1-flash-lite-preview`` - 轻量、低成本的高速模型（默认）
+- ``gemini-3.5-flash-lite`` - 轻量、低成本的高速模型（默认）
 - ``gemini-3-flash-preview`` - 标准的Flash模型
 - ``gemini-3.1-pro`` / ``gemini-3-pro`` - 高推理模型
 - ``gemini-2.5-flash`` - 稳定版高速模型
@@ -118,7 +118,7 @@ LLM提供商名称（ ``rag.llm.name`` ）可在管理界面（管理界面 > �
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 使用的模型
-    rag.llm.gemini.model=gemini-3.1-flash-lite-preview
+    rag.llm.gemini.model=gemini-3.5-flash-lite
 
 推荐配置（生产环境）
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -166,7 +166,7 @@ Gemini客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
      - ``""``
    * - ``rag.llm.gemini.model``
      - 使用的模型名称
-     - ``gemini-3.1-flash-lite-preview``
+     - ``gemini-3.5-flash-lite``
    * - ``rag.llm.gemini.api.url``
      - API的基础URL
      - ``https://generativelanguage.googleapis.com/v1beta``
@@ -506,7 +506,7 @@ Gemini客户端会共享 |Fess| 整体的HTTP代理配置。请在 ``fess_config
      - 速度
      - 质量
      - 用途
-   * - ``gemini-3.1-flash-lite-preview``
+   * - ``gemini-3.5-flash-lite``
      - 高速
      - 高
      - 轻量、低成本（默认，支持 ``thinkingLevel=MINIMAL`` ）

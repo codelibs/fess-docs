@@ -83,6 +83,8 @@ HTTP请求负载控制配置
 - 以 ``/error`` 开头的路径（错误页面）
 - 以 ``/login`` 开头的路径（登录页面）
 - ``/api/v1/health`` 和 ``/api/v2/health``\ （健康检查。避免高负载时容器的存活探测失败而导致 Fess 被重启）
+- ``/robots.txt``\ （robots.txt）
+- 以 ``/themes/`` 开头的路径（主题资源）
 - 静态资源（``.css``、``.js``、``.png``、``.jpg``、``.gif``、``.ico``、``.svg``、``.woff``、``.woff2``、``.ttf``、``.eot``）
 
 **Web请求的情况：**

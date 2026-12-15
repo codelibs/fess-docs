@@ -65,12 +65,12 @@ Rank Fusion，无需为了让语义搜索器参与其中而进行 AI 搜索模�
      - 无（本地）
      - 本地 / 自托管 — 问题和文档保留在主机内
    * - OpenAI（ ``openai`` ）
-     - ``gpt-5-mini``
+     - ``gpt-6-luna``
      - ``https://api.openai.com/v1``
      - ``Authorization: Bearer`` （ ``rag.llm.openai.api.key`` ）
      - 云端 — 问题及搜索到的文档会被发送至 OpenAI
    * - Google Gemini（ ``gemini`` ）
-     - ``gemini-3.1-flash-lite-preview``
+     - ``gemini-3.5-flash-lite``
      - ``https://generativelanguage.googleapis.com/v1beta``
      - ``x-goog-api-key`` （ ``rag.llm.gemini.api.key`` ）
      - 云端 — 问题及搜索到的文档会被发送至 Google
