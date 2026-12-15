@@ -242,8 +242,9 @@ may be set. See `Authentication`_ below.
      - Description
    * - ``include_pattern``
      - No
-     - Regex an item's value must match to be crawled. See the note under this table for what
-       value that is
+     - Regex an item's value must match to be crawled. Note that the value compared is the
+       server-relative path of the file or list-item attachment (the ``FileRef`` for a list
+       item), not the URL shown in search results
    * - ``exclude_pattern``
      - No
      - Regex that excludes a matching item from being crawled
@@ -634,12 +635,13 @@ Two things put a ceiling on what more threads actually buy:
 **A 503 response** is retried the same as any other error, up to ``retry_limit``, but with an
 increasing wait before each retry: 2 seconds, then 4, then 8, doubling up to a 30-second cap, each
 randomized to 70-129% of that value. A crawl target that keeps returning 503 pays this wait before
-every retry it actually gets, but not after its last one.
+every retry it actually gets, but not after its last one - it does not needlessly delay a target
+that is going to be given up on anyway once ``retry_limit`` is reached.
 
 **Every response** - successful or not, including a page of a listing the crawl is about to
 discard - is inspected for the ``X-SharePointHealthScore`` response header (0 idle to 10 very
 busy). A score of 9 or above makes the crawl wait before doing anything else: score 9 waits about
-2 seconds, score 10 about 4 seconds, and so on, doubling for each point past 9. **This adds up
+2 seconds, the same as the first 503 retry above, score 10 about 4 seconds, and so on, doubling for each point past 9. **This adds up
 across the whole crawl, with no aggregate cap**: a farm sitting at health score 9 under sustained
 load adds roughly 2 seconds to *every single request* this connector makes - including every page
 of every folder and list listing - which can turn a crawl that would otherwise take hours into one

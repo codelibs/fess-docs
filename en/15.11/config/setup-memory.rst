@@ -1,6 +1,6 @@
-==================
+====================
 Memory Configuration
-==================
+====================
 
 Overview
 ========
@@ -395,9 +395,9 @@ If a memory leak is suspected:
 
 1. **Obtain Heap Dump**
 
-::
+   ::
 
-    jmap -dump:format=b,file=heap.bin <PID>
+       jmap -dump:format=b,file=heap.bin <PID>
 
 2. **Analyze Heap Dump**
 

@@ -62,7 +62,12 @@ Click Upload at the top right of the page to open the upload page, select the CS
 CSV File
 --------
 
-The content of downloaded/uploaded CSV file is 1 column, and contains only a word.
+The content of downloaded/uploaded CSV file is 1 column. The first line is a header, and the words to exclude are written from the second line.
+
+::
+
+    "BadWord"
+    "example"
 
 The file is read as RFC 4180 CSV, in the same format as a downloaded file. Enclose a value that has a comma (``,``) or a double quote (``"``) in double quotes, and write a double quote in a value twice (``"a""b"`` is ``a"b``). For example, ``"search,engine"`` is registered as one bad word that has a comma.
 

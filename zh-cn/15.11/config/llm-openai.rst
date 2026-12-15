@@ -83,13 +83,13 @@ OpenAI集成功能以插件形式提供。使用前需要安装 ``fess-llm-opena
 
 配置项根据用途分别存放在以下两个文件中。
 
-- ``app/WEB-INF/classes/fess_config.properties`` - |Fess| 本体配置及LLM提供商专属配置
+- ``app/WEB-INF/conf/fess_config.properties`` - |Fess| 本体配置及LLM提供商专属配置
 - ``system.properties`` - 在管理界面（管理界面 > 系统 > 通用）或文件中配置LLM提供商名称（ ``rag.llm.name`` ）
 
 最小配置
 --------
 
-``app/WEB-INF/classes/fess_config.properties``:
+``app/WEB-INF/conf/fess_config.properties``:
 
 ::
 
@@ -112,7 +112,7 @@ OpenAI集成功能以插件形式提供。使用前需要安装 ``fess-llm-opena
 推荐配置（生产环境）
 --------------------
 
-``app/WEB-INF/classes/fess_config.properties``:
+``app/WEB-INF/conf/fess_config.properties``:
 
 ::
 

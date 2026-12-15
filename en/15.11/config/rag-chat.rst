@@ -279,11 +279,13 @@ plugin rather than in properties files.
 Customizing Prompts
 -------------------
 
-To customize system prompts, override the ``fess_llm++.xml`` from the plugin JAR.
+To customize system prompts, redefine the component of the plugin.
 
 1. Retrieve ``fess_llm++.xml`` from the plugin JAR file you are using
-2. Make the necessary changes
-3. Place it in the appropriate location under ``app/WEB-INF/`` to override
+2. Create ``fess_llm+<component name>.xml`` (for example ``fess_llm+openaiLlmClient.xml``) in ``app/WEB-INF/classes/``, containing the whole component definition with the necessary changes
+3. Do not place a copy of ``fess_llm++.xml`` itself in ``app/WEB-INF/classes/``. It registers the component twice and |Fess| does not start
+
+For details, see :doc:`llm-overview`.
 
 Different system prompts are defined for each prompt type (intent analysis, evaluation, generation),
 optimized for their respective purposes.
@@ -687,7 +689,7 @@ and accessing ``/chat`` redirects back to the top page.
 3. Does ``rag.llm.name`` match an installed plugin?
 
    - The default value is ``ollama``. If only the Gemini plugin is installed, you must explicitly set ``gemini`` (likewise ``openai`` for the OpenAI plugin)
-   - Method (a): edit ``rag.llm.name`` from Administration > System > General (RAG section) and save
+   - Method (a): edit ``rag.llm.name`` from Administration > System > General (AI Search section) and save
    - Method (b): include ``-Dfess.system.rag.llm.name=gemini`` in ``FESS_JAVA_OPTS`` at startup. This only acts as the initial default before a value is persisted in OpenSearch
 
 4. Is a WARN like ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` repeating in the startup log?

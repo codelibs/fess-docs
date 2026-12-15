@@ -294,7 +294,7 @@ Avec ``permission_sync=true`` (par défaut), chaque document d'un projet reçoit
 - la valeur du champ « Permissions » de la configuration du Data Store
 
 Si les membres du projet ne peuvent pas être récupérés, ou si aucun d'eux n'a de ``mailAddress`` ou de ``userId`` utilisable,
-le projet entier est ignoré et enregistré sous "Informations système" -> "URL d'échec". Il n'est jamais indexé sans les rôles de ses membres.
+le projet entier est ignoré et enregistré sous "Crawler" -> "URL en échec". Il n'est jamais indexé sans les rôles de ses membres.
 
 Avec ``permission_sync=false``, seuls ``default_permissions`` et le champ « Permissions » s'appliquent.
 
@@ -377,7 +377,7 @@ Gestion des erreurs
   Sur HTTP ``5xx`` et les échecs de connexion, la requête est relancée avec un délai exponentiel (1 seconde, 2 secondes, 4 secondes, jusqu'à 60 secondes).
   Une fois les ``max_retry_count`` nouvelles tentatives épuisées, cet élément échoue.
 - Toute autre erreur (``403``, ``404``, tentatives épuisées) est enregistrée pour cet élément seulement et le crawl continue.
-- Un élément en échec ne fait pas échouer la tâche de crawl. Après un crawl, consultez "Informations système" -> "URL d'échec" et le journal du crawler.
+- Un élément en échec ne fait pas échouer la tâche de crawl. Après un crawl, consultez "Crawler" -> "URL en échec" et le journal du crawler.
 - Avec ``keep_expires_docs=false``, le contenu situé sous un échec n'est pas réindexé et est donc supprimé à la fin de ce crawl :
   tout ce qui se trouve sous un listage en échec, un projet ignoré ou une fonctionnalité ignorée sur un 403 disparaît de l'index jusqu'à ce qu'un crawl ultérieur se termine sans cet échec.
   Il en va de même pour un crawl interrompu. Par défaut, ce contenu reste consultable jusqu'à son expiration.
@@ -396,7 +396,7 @@ Un projet n'est pas indexé
 --------------------------
 
 1. Vérifiez que l'utilisateur de l'API est membre du projet
-2. Avec ``permission_sync=true``, un projet dont les membres ne peuvent pas être récupérés, ou dont aucun n'a d'adresse e-mail ou d'ID d'utilisateur utilisable, est ignoré. Consultez "Informations système" -> "URL d'échec"
+2. Avec ``permission_sync=true``, un projet dont les membres ne peuvent pas être récupérés, ou dont aucun n'a d'adresse e-mail ou d'ID d'utilisateur utilisable, est ignoré. Consultez "Crawler" -> "URL en échec"
 3. Vérifiez ``project_keys`` et ``include_archived``
 
 Des pièces jointes ou fichiers partagés manquent

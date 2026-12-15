@@ -769,7 +769,7 @@ Filename encoding for file systems:
 
 ::
 
-    crawler.document.file.name.encoding=UTF-8
+    crawler.document.file.name.encoding=
 
 Document Character Encoding Detection
 -------------------------------------
@@ -928,6 +928,7 @@ Crawl Configuration Recommendations
 5. **Adjust crawl interval**
 
    Set appropriate intervals based on update frequency.
+
    - Frequently updated sites: Every 1 hour to several hours
    - Infrequently updated sites: Once per day to once per week
 

@@ -997,7 +997,7 @@ HTTPクロールのリトライ回数(デフォルト5回)とリトライ間隔(
 
 **症状:**
 
-- ``OutOfMemoryError`` が ``fess_crawler.log`` に記録される
+- ``OutOfMemoryError`` が ``fess-crawler.log`` に記録される
 - クロールが途中で停止する
 
 **対策:**
@@ -1087,7 +1087,7 @@ HTTPクロールのリトライ回数(デフォルト5回)とリトライ間隔(
 
    ::
 
-       grep -i "encoding" /var/log/fess/fess_crawler.log
+       grep -i "encoding" /var/log/fess/fess-crawler.log
 
 ベストプラクティス
 ==================
@@ -1106,7 +1106,7 @@ HTTPクロールのリトライ回数(デフォルト5回)とリトライ間隔(
 
    ::
 
-       tail -f /var/log/fess/fess_crawler.log
+       tail -f /var/log/fess/fess-crawler.log
 
 4. **バックアップ**
 
@@ -1419,8 +1419,8 @@ DI 定義でのみ設定できる項目
 
     client.blockedResourceTypes=image,media,font,ping,beacon,cspreport
 
-クロールが読み取らない種別だけを指定してください。ページの表示に必要な
-リソースの取得を減らすことで、クロールの所要時間と転送量を削減できます。
+クロールが読み取らない種別だけを指定してください。ページの表示にのみ必要な
+リソース（画像やフォントなど）の取得を減らすことで、クロールの所要時間と転送量を削減できます。
 
 .. warning::
    ``document`` は指定しないでください。ページ本体の取得がブロックされて

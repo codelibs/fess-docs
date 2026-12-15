@@ -481,7 +481,7 @@ Notes:
 - ``FESS_PLUGINS=fess-llm-openai:15.11.0`` makes the container's ``run.sh`` download and install the plugin into ``app/WEB-INF/plugin/`` automatically
 - ``-Dfess.config.rag.chat.enabled=true`` enables AI mode
 - The ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` environment variable sets the API key, ``-Dfess.config.rag.llm.openai.model=...`` selects the model
-- ``-Dfess.system.rag.llm.name=openai`` only acts as the initial default before a value is persisted in OpenSearch. After startup you can also change it from Administration > System > General (RAG section)
+- ``-Dfess.system.rag.llm.name=openai`` only acts as the initial default before a value is persisted in OpenSearch. After startup you can also change it from Administration > System > General (AI Search section)
 
 If outbound Internet access goes through a proxy, configure |Fess|'s ``http.proxy.*`` settings via ``FESS_JAVA_OPTS`` (see "Using HTTP Proxy" below).
 

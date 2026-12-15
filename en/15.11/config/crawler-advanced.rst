@@ -1,6 +1,6 @@
-===========================
+==============================
 Advanced Crawler Configuration
-===========================
+==============================
 
 Overview
 ========
@@ -996,7 +996,7 @@ Memory Shortage
 
 **Symptoms:**
 
-- ``OutOfMemoryError`` recorded in ``fess_crawler.log``
+- ``OutOfMemoryError`` recorded in ``fess-crawler.log``
 - Crawling stops midway
 
 **Solutions:**
@@ -1086,7 +1086,7 @@ Character Encoding Issues
 
    ::
 
-       grep -i "encoding" /var/log/fess/fess_crawler.log
+       grep -i "encoding" /var/log/fess/fess-crawler.log
 
 Best Practices
 ==============
@@ -1105,7 +1105,7 @@ Best Practices
 
    ::
 
-       tail -f /var/log/fess/fess_crawler.log
+       tail -f /var/log/fess/fess-crawler.log
 
 4. **Backups**
 
@@ -1420,7 +1420,7 @@ page reads back.
     client.blockedResourceTypes=image,media,font,ping,beacon,cspreport
 
 Specify only the types a crawl does not read. Fetching fewer of the resources
-that a page needs for display reduces both the time a crawl takes and the
+that a page needs only for display (such as images and fonts) reduces both the time a crawl takes and the
 amount of data transferred.
 
 .. warning::

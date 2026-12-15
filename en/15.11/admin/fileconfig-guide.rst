@@ -189,7 +189,7 @@ Other parameters can use default settings.
 Crawling Windows Shared Folders
 --------------------------------
 
-To crawl files under \\SERVER\SharedFolder, the configuration values are as follows:
+To crawl files under ``\\SERVER\SharedFolder``, the configuration values are as follows:
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::

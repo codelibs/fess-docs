@@ -58,7 +58,7 @@ Hit Count Display
 Specifies the upper limit for the exact hit count to be counted.
 By default, when there are more than 10,000 hits, the result is displayed as follows:
 
-``Search results for xxxxx: approximately 10,000 or more, 1 - 10 of (4.94 seconds)``
+``Results 1 - 10 of over 10,000 for xxxxx (4.94 seconds)``
 
 Specify a larger value when you need to display exact hit counts exceeding 10,000.
 ::
@@ -371,7 +371,7 @@ The fields can then be used through the search API::
    The type of a field is fixed when the first document that has it is indexed, and the mapping
    API cannot change it afterwards. To change the type of a field that is already indexed, as a
    string or as ``float``, add the definition to ``doc.json`` as in step 2 above, then run Reindex
-   on the :doc:`../admin/maintenance-guide` page with Update Aliases enabled. The documents are
+   on the :doc:`../admin/maintenance-guide` page with Replace Aliases enabled. The documents are
    copied into a new index created from ``doc.json``.
 
 .. note::

@@ -56,7 +56,7 @@ AI 검색 모드 기능의 설정은 코어 설정과 프로바이더 설정의 
 ----------------------------------
 
 AI 검색 모드 기능을 활성화하기 위한 기본 설정입니다.
-``app/WEB-INF/classes/fess_config.properties`` 에 설정합니다.
+``app/WEB-INF/conf/fess_config.properties`` 에 설정합니다.
 
 ::
 
@@ -598,7 +598,7 @@ AI 요약 활성화
 --------------
 
 1. LLM 프로바이더의 ``fess-llm-*`` 플러그인을 설치하고 ``rag.llm.name`` 으로 선택합니다( :doc:`llm-overview` 참조).
-2. ``app/WEB-INF/classes/fess_config.properties`` 에 다음을 설정하고 |Fess| 를 재시작합니다(Docker 에서는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.config.rag.summary.enabled=true`` 를 넣거나 환경 변수 ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true`` 를 설정합니다).
+2. ``app/WEB-INF/conf/fess_config.properties`` 에 다음을 설정하고 |Fess| 를 재시작합니다(Docker 에서는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.config.rag.summary.enabled=true`` 를 넣거나 환경 변수 ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true`` 를 설정합니다).
 
    ::
 
@@ -679,7 +679,7 @@ AI 요약의 프롬프트는 |Fess| 에 내장되어 있습니다. 플러그인�
 1. ``rag.chat.enabled=true`` 가 설정되어 있는가
 
    - Docker: ``FESS_JAVA_OPTS`` 에 ``-Dfess.config.rag.chat.enabled=true`` 가 포함되어 있는가
-   - 패키지 설치: ``app/WEB-INF/classes/fess_config.properties`` 에 기재되어 있는가
+   - 패키지 설치: ``app/WEB-INF/conf/fess_config.properties`` 에 기재되어 있는가
 
 2. 해당 ``fess-llm-*`` 플러그인이 설치되어 있는가
 

@@ -35,8 +35,9 @@ Supported Scripting Languages
    * - OGNL
      - ``ognl``
      - Provided as the ``fess-script-ognl`` plugin, which is **not part of the
-       distribution**. It evaluates a single expression (no statements). See
-       :doc:`scripting-ognl`.
+       distribution**. Install it from the administration screen or with
+       ``bin/fess-setup install plugin fess-script-ognl``. It evaluates a single expression
+       (no statements). See :doc:`scripting-ognl`.
 
 .. note::
    A script configuration that has no recorded script type is treated as Groovy.

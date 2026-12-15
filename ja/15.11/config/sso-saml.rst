@@ -566,7 +566,6 @@ IdPから返されたSAMLレスポンスは、記録されたIDと対応付け�
     saml.default.groups=user
 
     # セキュリティ設定（本番環境では有効化を推奨）
-    saml.security.want_assertions_signed=true
     # IdPが署名する要素に対して署名を要求する
     # （Responseの場合は saml.security.want_messages_signed=true）
     saml.security.want_assertions_signed=true

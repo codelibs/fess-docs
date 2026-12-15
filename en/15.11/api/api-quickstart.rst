@@ -269,9 +269,12 @@ API Version Compatibility
    * - Fess Version
      - API Version
      - Notes
-   * - 15.x
+   * - 15.7 and later
      - v2
      - Latest version. Full feature support.
+   * - 15.0 - 15.6
+     - v1
+     - Replaced by v2 in 15.7.
    * - 14.x
      - v1
      - Legacy API only.

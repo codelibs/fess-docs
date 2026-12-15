@@ -15,7 +15,7 @@ put on documents (see :doc:`../../admin/tagtype-guide`). It manages the tags of 
 
 For common specifications regarding authentication, responses (``status`` codes, ``version`` field,
 error format, HTTP status codes, etc.), refer to :doc:`api-admin-overview`.
-To access this API, you must provide an access token with admin API permission (``admin-api``)
+To access this API, you must provide an access token with the admin API permission (``{role}admin-api``, stored as ``Radmin-api``)
 in the ``Authorization: Bearer <access_token>`` header.
 
 The JSON field names of this API are snake_case (``sort_order``, ``virtual_host``, ``seq_no``,

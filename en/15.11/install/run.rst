@@ -1,6 +1,6 @@
-=============================
+====================================
 Startup, Shutdown, and Initial Setup
-=============================
+====================================
 
 This page describes the procedures for starting, stopping, and initial setup of the |Fess| server.
 

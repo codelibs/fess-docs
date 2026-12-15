@@ -433,7 +433,7 @@ Key points:
 - ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` makes ``run.sh`` automatically download and install the plugin JAR into ``app/WEB-INF/plugin/``
 - ``-Dfess.config.rag.chat.enabled=true`` enables AI search mode
 - The ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` environment variable sets the API key; ``-Dfess.config.rag.llm.gemini.model=...`` selects the model
-- ``-Dfess.system.rag.llm.name=gemini`` acts as the initial default when no value has yet been persisted in OpenSearch on first startup. After startup, you can also change it from Administration > System > General (RAG section)
+- ``-Dfess.system.rag.llm.name=gemini`` acts as the initial default when no value has yet been persisted in OpenSearch on first startup. After startup, you can also change it from Administration > System > General (AI Search section)
 
 If outbound Internet access goes through a proxy, configure |Fess|'s ``http.proxy.*`` settings via ``FESS_JAVA_OPTS`` (see "Using HTTP Proxy" below).
 

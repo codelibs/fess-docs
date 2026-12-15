@@ -69,9 +69,9 @@ Table: list of log files
      - Contents.
    * - ``fess.log``
      - Logs of operations on the admin and search screens.
-   * - ``fess_crawler.log``
+   * - ``fess-crawler.log``
      - Output logs when crawling is executed.
-   * - ``fess_suggest.log``
+   * - ``fess-suggest.log``
      - Output logs when suggestions are generated.
    * - ``server_? .log``
      - Outputs the system log.

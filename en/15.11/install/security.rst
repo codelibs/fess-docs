@@ -1,6 +1,6 @@
-====================
+======================
 Security Configuration
-====================
+======================
 
 This page describes the security configurations recommended for safe operation of |Fess| in production environments.
 
