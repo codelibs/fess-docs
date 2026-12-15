@@ -7,6 +7,8 @@
 
 基础 URL 为 ``http://<Server Name>/api/v2/``\ （本地环境示例：\ ``http://localhost:8080/api/v2``\ ）。
 
+``q`` 参数可以使用与常规搜索界面相同的搜索语法，包括 AND/OR/NOT 搜索、字段指定搜索、通配符搜索、模糊搜索等。搜索语法的详细说明请参阅 :doc:`../user/index`。
+
 搜索文档
 ========
 
@@ -20,8 +22,6 @@ HTTP 方法            GET
 
 搜索匹配查询的文档，并以公共信封格式返回结果。
 载荷中的所有字段名均使用 ``snake_case``\ 。
-
-``q`` 参数可以使用与常规搜索界面相同的搜索语法，包括 AND/OR/NOT 搜索、字段指定搜索、通配符搜索、模糊搜索等。搜索语法的详细说明请参阅 :doc:`../user/index`。
 
 请求参数
 --------
@@ -210,7 +210,7 @@ HTTP 方法            GET
    * - 400 Bad Request
      - 请求不合法时（例如查询不正确、 ``num`` 小于等于 ``0`` 、 ``facet.*`` 参数不正确、 ``track_total_hits=false`` 等）。
    * - 401 Unauthorized
-     - 需要认证时（登录必需设置有效且调用方为匿名，或请求携带了未注册或已过期的访问令牌）。
+     - 需要认证时（“需要登录”设置已启用且调用方为匿名，或请求携带了未注册或已过期的访问令牌）。
    * - 405 Method Not Allowed
      - 不允许使用该 HTTP 方法时。
    * - 500 Internal Server Error
@@ -291,7 +291,7 @@ HTTP 方法            GET
    * - 400 Bad Request
      - 查询不合法、\ ``num <= 0``\ ，或 ``api.search.scroll=false`` 禁用了滚动搜索时。
    * - 401 Unauthorized
-     - 需要认证时（登录必需设置有效且调用方为匿名，或请求携带了未注册或已过期的访问令牌）。
+     - 需要认证时（“需要登录”设置已启用且调用方为匿名，或请求携带了未注册或已过期的访问令牌）。
    * - 405 Method Not Allowed
      - 不允许使用该 HTTP 方法时。
    * - 500 Internal Server Error

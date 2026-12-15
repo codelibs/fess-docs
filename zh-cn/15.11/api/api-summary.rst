@@ -117,7 +117,7 @@ POST /search/summary
       "fields": {
         "label": "faq"
       },
-      "lang": "zh-CN"
+      "lang": "zh_CN"
     }
 
 被引用的文档

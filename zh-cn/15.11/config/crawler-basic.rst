@@ -633,7 +633,7 @@ base64 会将 n 字节变为 4 * ceil(n / 3) 个字符，因此请保持以下�
 系统全局（JVM）代理配置
 --------------------------
 
-如需将 |Fess| 的所有HTTP通信（爬虫、SSO、LLM联动等）都通过代理，请在 ``fess.in.sh`` （Linux/Mac）或 ``fess.in.bat`` （Windows） 中设置环境变量。
+如需让 |Fess| 的所有HTTP通信（不限于爬虫，还包括 SSO、LLM集成等）都通过代理，请在 ``fess.in.sh`` （Linux/Mac）或 ``fess.in.bat`` （Windows） 中设置环境变量。
 这些环境变量会被转换为JVM系统属性（``-Dhttp.proxyHost`` 等）。
 
 ::
@@ -926,11 +926,11 @@ Markdown（ ``.md`` ）不会判定字符编码。如果有 BOM（UTF-8、UTF-16
 - :doc:`crawler-thumbnail` - 缩略图配置
 - :doc:`setup-memory` - 内存配置
 - :doc:`admin-logging` - 日志配置
-- :doc:`../admin/webconfig-guide` - 网页爬取设置指南
-- :doc:`../admin/fileconfig-guide` - 文件爬取设置指南
-- :doc:`../admin/dataconfig-guide` - 数据存储爬取设置指南
-- :doc:`datastore/index` - 数据存储连接器指南
-- :doc:`search-basic` - 搜索功能
 - :doc:`datastore/ds-overview` - 数据存储爬取概述（数据库及其他数据源）
 - :doc:`datastore/ds-database` - 数据库爬取配置
 - :doc:`rank-fusion` - 混合搜索与 Rank Fusion
+- :doc:`../admin/webconfig-guide`
+- :doc:`../admin/fileconfig-guide`
+- :doc:`../admin/dataconfig-guide`
+- :doc:`datastore/index`
+- :doc:`search-basic`

@@ -25,16 +25,16 @@ Atlassian连接器提供从Atlassian产品（Jira、Confluence）获取数据并
 插件安装
 ------------------------
 
-从管理界面的"系统"→"插件"安装：
+从管理界面的“系统”→“插件”安装：
 
-1. 从Maven Central下载 ``fess-ds-atlassian-X.X.X.jar``
+1. 从 `CodeLibs仓库 <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-atlassian/>`__ 下载 ``fess-ds-atlassian-X.X.X.jar``\ （15.8.0及以后版本不在Maven Central上）
 2. 从插件管理界面上传并安装
 3. 重启 |Fess|
 
 设置方法
 ========
 
-从管理界面的"爬虫"→"数据存储"→"新建"进行设置。
+从管理界面的“爬虫”→“数据存储”→“新建”进行设置。
 
 基本设置
 --------
@@ -394,8 +394,8 @@ Confluence Server爬取
 
 **检查项**：
 
-1. 确认是否JQL过滤条件过于严格
-2. 确认用户是否有读取权限的项目/空间
+1. 确认JQL是否过滤得过于严格
+2. 确认是否为用户拥有读取权限的项目/空间
 3. 确认脚本设置是否正确
 4. 检查日志中是否有错误
 

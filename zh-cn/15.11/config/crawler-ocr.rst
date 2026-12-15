@@ -122,7 +122,7 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
 超过大小的 PDF 仍会写入索引，可以按文件名等进行搜索。没有文本的扫描 PDF 的正文为空。
 含有文本的 PDF 的文本提取不受影响。跳过 OCR 的信息会输出到 ``fess-crawler.log``。
 
-超过 :doc:`可索引文件大小上限 <crawler-basic>`\ （默认为 10MB）的 PDF，无论该属性如何设置，都不会写入索引。
+超过 :doc:`索引文件大小上限 <crawler-basic>`\ （默认为 10MB）的 PDF，无论该属性如何设置，都不会写入索引。
 要索引超过 10MB 的 PDF，请在 ``crawler/contentlength.xml`` 中提高上限。例如，要将 PDF 的上限设为 50MB，请添加以下定义::
 
     <postConstruct name="addMaxLength">

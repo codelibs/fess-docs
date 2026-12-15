@@ -10,7 +10,7 @@
 
 .. warning::
    本页的配置可能会影响整个系统。
-   变更配置时，请在测试环境中充分测试后再应用到生产环境。
+   变更配置时，请充分测试后再应用到生产环境。
 
 全局配置
 ========
@@ -48,12 +48,12 @@
 变量名由前缀（``FESS_CONFIG_`` 或 ``FESS_SYSTEM_``）加上大写的键构成，其中字母和数字以外的每个字符都替换为 ``_``。例如，``http.proxy.password`` 对应 ``FESS_CONFIG_HTTP_PROXY_PASSWORD``，``rag.llm.gemini.api.key`` 对应 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY``，``rag.llm.name`` 对应 ``FESS_SYSTEM_RAG_LLM_NAME``。
 
 - ``fess_config.properties`` 的键按以下顺序读取：``-D`` 选项、环境变量、``fess_config.properties``、|Fess| 内置的默认值。
-- 对于 ``system.properties`` 的键，如果 ``system.properties`` 中有值（包括在管理界面 > 系统 > 通用中设置的值），则使用该值。仅当 ``system.properties`` 中没有值时，``-D`` 选项和环境变量才生效，且 ``-D`` 选项优先。
+- 对于 ``system.properties`` 的键，如果 ``system.properties`` 中有值（包括在管理界面“系统 > 通用”中设置的值），则使用该值。仅当 ``system.properties`` 中没有值时，``-D`` 选项和环境变量才生效，且 ``-D`` 选项优先。
 - 空的环境变量视为未设置。值为空的 ``-D`` 选项不会遮盖已设置的环境变量。
-- 这些变量会被 |Fess| 启动的进程（例如爬虫）继承。
+- 环境变量会被 |Fess| 启动的子进程（例如爬虫）继承。
 - 对于不支持 ``-D`` 选项的设置，环境变量同样不生效。
 
-密码、API 密钥等机密信息请通过环境变量传递。``-D`` 选项会成为 ``ps`` 和 ``docker top`` 所显示命令行的一部分，并且会在 |Fess| 启动的爬虫、suggest、缩略图和 chunk 进程的命令行中重复出现。当机密信息以 ``-Dfess.config.*`` 或 ``-Dfess.system.*`` 选项传递时，|Fess| 会在启动时向 ``fess.log`` 写入警告。警告中会写明键和变量名，但绝不会写入值。警告的对象是在管理界面 > 系统信息中作为机密被掩码显示值的键（例如 ``search_engine.password``、``app.cipher.key`` 和 ``rag.llm.*.api.key``），值为空的选项不在其列。SSO 的客户端 ID（``*.client.id``）会出现在登录重定向的 URL 中，不属于机密，因此不会发出警告。``FESS_CONFIG_*`` 和 ``FESS_SYSTEM_*`` 变量的值会在管理界面 > 系统信息中被掩码显示。
+密码、API 密钥等机密信息请通过环境变量传递。``-D`` 选项会成为 ``ps`` 和 ``docker top`` 所显示命令行的一部分，并且会在 |Fess| 启动的爬虫、搜索建议、缩略图和分块各进程的命令行中重复出现。当机密信息以 ``-Dfess.config.*`` 或 ``-Dfess.system.*`` 选项传递时，|Fess| 会在启动时向 ``fess.log`` 写入警告。警告中会写明键和变量名，但绝不会写入值。警告的对象是在管理界面“系统信息”中作为机密被掩码显示值的键（例如 ``search_engine.password``、``app.cipher.key`` 和 ``rag.llm.*.api.key``），值为空的选项不在其列。SSO 的客户端 ID（``*.client.id``）会出现在登录重定向的 URL 中，不属于机密，因此不会发出警告。``FESS_CONFIG_*`` 和 ``FESS_SYSTEM_*`` 变量的值会在管理界面“系统信息”中被掩码显示。
 
 变量的设置位置取决于 |Fess| 的启动方式：
 
@@ -1117,6 +1117,7 @@ S3 爬虫
    Amazon S3 与 S3 兼容存储的支持由 ``fess-storage-s3`` 插件提供，该插件不随发行包分发。请从管理界面的“系统 > 插件”页面安装，或执行 ``bin/fess-setup install plugin fess-storage-s3`` 。
 
 用于爬取 Amazon S3 和 S3 兼容存储（MinIO 等）的配置。
+在文件爬取配置的“配置参数”中添加以下内容。
 
 .. list-table::
    :header-rows: 1
@@ -1150,8 +1151,6 @@ S3 爬虫
 配置示例
 ~~~~~~~~
 
-在文件爬取配置的“配置参数”中添加以下内容。
-
 ::
 
     client.endpoint=https://s3.ap-northeast-1.amazonaws.com
@@ -1166,6 +1165,7 @@ GCS 爬虫
    Google Cloud Storage 支持由 ``fess-storage-gcs`` 插件提供，该插件不随发行包分发。请从管理界面的“系统 > 插件”页面安装，或执行 ``bin/fess-setup install plugin fess-storage-gcs`` 。
 
 用于爬取 Google Cloud Storage 的配置。
+在文件爬取配置的“配置参数”中添加以下内容。
 
 .. list-table::
    :header-rows: 1
@@ -1196,8 +1196,6 @@ GCS 爬虫
 配置示例
 ~~~~~~~~
 
-在文件爬取配置的“配置参数”中添加以下内容。
-
 ::
 
     client.projectId=my-gcp-project
@@ -1215,7 +1213,7 @@ HTML，因此正文不会被索引。使用 Playwright 爬虫可以先用无头�
 启用
 ----
 
-在网页爬取配置的“配置参数”中添加以下内容。
+在 Web 爬取配置的“配置参数”中添加以下内容。
 
 ::
 

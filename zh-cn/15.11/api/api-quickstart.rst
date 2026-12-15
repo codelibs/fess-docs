@@ -163,7 +163,7 @@ v2 的响应以 ``response`` 信封返回。
 
 建议使用 Postman 的环境变量来管理服务器 URL。
 
-1. 在"Environments"中创建新环境
+1. 在“Environments”中创建新环境
 2. 添加变量：\ ``fess_url`` = ``http://localhost:8080``
 3. 将请求 URL 改为 ``{{fess_url}}/api/v2/search``
 
