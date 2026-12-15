@@ -15,7 +15,7 @@ ZIP, RPM, DEB 각 패키지 형식을 다룹니다.
 
 - :doc:`prerequisites` 에 설명된 시스템 요구사항을 충족할 것
 - Java 21이 설치되어 있을 것
-- OpenSearch 3.10.1을 사용 가능한 상태로 할 것(또는 신규 설치)
+- OpenSearch 3.10.1을 사용할 수 있는 상태로 준비할 것(또는 신규 설치)
 
 설치 방법 선택
 ==============
@@ -81,7 +81,7 @@ ZIP 버전 설치
 
 .. important::
 
-   OpenSearch 는 ``root`` 로는 시작되지 않으므로 일반 사용자로 설치하고 실행하십시오. 아래의 ``bin/fess-setup`` 도 같은 사용자로 실행하여, 압축 해제되는 파일의 소유자가 그 사용자가 되도록 하십시오. ``root`` 로 시작하려다 이미 거부된 경우에는 :doc:`run` 을 참조하십시오.
+   OpenSearch 는 ``root`` 로는 시작할 수 없으므로 일반 사용자로 설치하고 실행하십시오. 아래의 ``bin/fess-setup`` 도 같은 사용자로 실행하여, 압축 해제되는 파일의 소유자가 그 사용자가 되도록 하십시오. ``root`` 로 시작하려다 이미 거부된 경우에는 :doc:`run` 을 참조하십시오.
 
 .. tip::
 
@@ -207,7 +207,7 @@ ZIP 버전 설치
 
 2. Fess 설정
 
-   OpenSearch 연결 정보는 ``bin/fess.in.sh`` 에 있습니다. ``bin/fess-setup install opensearch`` 로 |Fess| 디렉터리의 ``opensearch/`` 에 설치하고 같은 호스트에서 실행하는 OpenSearch 라면 이 파일을 변경할 필요가 없습니다. ``SEARCH_ENGINE_HTTP_URL`` 의 기본값은 ``http://localhost:9200`` 이며, ``FESS_DICTIONARY_PATH`` 에는 ``dictionary/`` 가 설정됩니다. OpenSearch 는 이 상대 경로를 자신의 설정 디렉터리를 기준으로 해석하므로, 이는 해당 OpenSearch 의 ``config/dictionary`` 디렉터리를 가리킵니다. |Fess| 는 생성하는 각 인덱스의 Analyzer 설정에 이 값을 기록하므로, 상대 경로이면 OpenSearch 디렉터리가 이동하더라도(예: 인접한 디렉터리로 업그레이드) 인덱스를 계속 사용할 수 있습니다. 아래에 설명하는 대로 절대 경로를 설정할 수도 있습니다.
+   OpenSearch 연결 정보는 ``bin/fess.in.sh`` 에 있습니다. ``bin/fess-setup install opensearch`` 로 |Fess| 디렉터리의 ``opensearch/`` 에 설치하고 같은 호스트에서 실행하는 OpenSearch 라면 이 파일을 변경할 필요가 없습니다. ``SEARCH_ENGINE_HTTP_URL`` 의 기본값은 ``http://localhost:9200`` 이며, ``FESS_DICTIONARY_PATH`` 에는 ``dictionary/`` 가 설정됩니다. OpenSearch 는 이 상대 경로를 자신의 설정 디렉터리를 기준으로 해석하므로, 이는 해당 OpenSearch 의 ``config/dictionary`` 디렉터리를 가리킵니다. |Fess| 는 생성하는 각 인덱스의 애널라이저 설정에 이 값을 기록하므로, 상대 경로이면 OpenSearch 디렉터리가 이동하더라도(예: 인접한 디렉터리로 업그레이드) 인덱스를 계속 사용할 수 있습니다. 아래에 설명하는 대로 절대 경로를 설정할 수도 있습니다.
 
    .. note::
 
@@ -239,7 +239,7 @@ ZIP 버전 설치
 
       - ``FESS_DICTIONARY_PATH`` 에는 OpenSearch의 ``opensearch.yml`` 에서 지정한 ``configsync.config_path`` 와 동일한 경로를 설정하십시오. 설정하지 않으면 |Fess| 는 인덱스를 생성할 수 없어 시작되지 않습니다.
       - ``configsync.config_path`` 가 해당 OpenSearch 의 ``config/dictionary`` 디렉터리( ``bin/fess-setup`` 이 설정하는 값)라면, 절대 경로 대신 ``FESS_DICTIONARY_PATH=dictionary/`` 를 지정할 수 있습니다.
-      - OpenSearch를 다른 호스트에서 실행하는 경우 ``SEARCH_ENGINE_HTTP_URL`` 줄의 URL 을 그 호스트로 변경하십시오. 예: ``SEARCH_ENGINE_HTTP_URL=${SEARCH_ENGINE_HTTP_URL:-http://192.168.1.100:9200}`` . 이때 ``FESS_DICTIONARY_PATH`` 에는 그 서버의 ``configsync.config_path`` 를 설정합니다.
+      - OpenSearch를 다른 호스트에서 실행하는 경우 ``SEARCH_ENGINE_HTTP_URL`` 줄의 URL 을 그 호스트로 변경하십시오. 예: ``SEARCH_ENGINE_HTTP_URL=${SEARCH_ENGINE_HTTP_URL:-http://192.168.1.100:9200}``. 이때 ``FESS_DICTIONARY_PATH`` 에는 그 서버의 ``configsync.config_path`` 를 설정합니다.
       - 파일을 편집하는 대신 |Fess| 를 시작하는 환경에서 두 변수를 export 할 수도 있습니다. export 한 ``SEARCH_ENGINE_HTTP_URL`` 은 파일의 URL 보다 우선하며, export 한 ``FESS_DICTIONARY_PATH`` 는 파일의 해당 줄이 주석 상태로 남아 있으면 사용됩니다.
       - 새로 ``SEARCH_ENGINE_HTTP_URL=...`` 줄을 추가하지 말고 기존 줄을 편집하십시오.
 
@@ -351,7 +351,7 @@ RPM 버전은 Red Hat Enterprise Linux, CentOS, Fedora 등 RPM 기반 Linux 배�
 
        $ sudo vi /etc/sysconfig/fess
 
-   OpenSearch 연결 정보를 설정합니다. ``FESS_DICTIONARY_PATH`` 의 기본값 ``/var/lib/opensearch/config/`` 는 단계 3의 ``configsync.config_path`` 와 다르므로 다음과 같이 변경합니다. ``SEARCH_ENGINE_HTTP_URL`` 은 필요에 따라 변경하십시오::
+   OpenSearch 연결 정보를 설정합니다. ``FESS_DICTIONARY_PATH`` 의 기본값 ``/var/lib/opensearch/config/`` 는 절차 3의 ``configsync.config_path`` 와 다르므로 다음과 같이 변경합니다. ``SEARCH_ENGINE_HTTP_URL`` 은 필요에 따라 변경하십시오::
 
        SEARCH_ENGINE_HTTP_URL=http://localhost:9200
        FESS_DICTIONARY_PATH=/etc/opensearch/dictionary/
@@ -473,7 +473,7 @@ DEB 버전은 Debian, Ubuntu 등 DEB 기반 Linux 배포판에서 사용합니�
 
        $ sudo vi /etc/default/fess
 
-   OpenSearch 연결 정보를 설정합니다. ``FESS_DICTIONARY_PATH`` 의 기본값 ``/var/lib/opensearch/config/`` 는 단계 3의 ``configsync.config_path`` 와 다르므로 다음과 같이 변경합니다. ``SEARCH_ENGINE_HTTP_URL`` 은 필요에 따라 변경하십시오::
+   OpenSearch 연결 정보를 설정합니다. ``FESS_DICTIONARY_PATH`` 의 기본값 ``/var/lib/opensearch/config/`` 는 절차 3의 ``configsync.config_path`` 와 다르므로 다음과 같이 변경합니다. ``SEARCH_ENGINE_HTTP_URL`` 은 필요에 따라 변경하십시오::
 
        SEARCH_ENGINE_HTTP_URL=http://localhost:9200
        FESS_DICTIONARY_PATH=/etc/opensearch/dictionary/

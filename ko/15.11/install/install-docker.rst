@@ -475,7 +475,7 @@ Docker 환경에서 설정을 반영시키려면 다음 방법이 있습니다.
    * - ``compose-minio.yaml``
      - MinIO(오브젝트 스토리지)를 추가하여 Fess의 스토리지 기능의 저장 위치로 이용
    * - ``vanilla/``
-     - CodeLibs 플러그인을 포함하지 않는 순정 OpenSearch와 조합하는 구성(``SEARCH_ENGINE_TYPE=vanilla``. Fess 15.9 이상의 이미지에서 지정할 수 있으며, 그보다 이전 이미지에서는 ``cloud`` 를 지정합니다). 사전 관리 등 일부 기능은 이용 불가( :doc:`../config/search-engine-type` 참조)
+     - CodeLibs 플러그인을 포함하지 않는 순정 OpenSearch와 조합하는 구성(``SEARCH_ENGINE_TYPE=vanilla``. Fess 15.9 이상의 이미지에서 지정할 수 있으며, 그보다 이전 이미지에서는 ``cloud`` 를 지정합니다). 사전 관리 등 일부 기능은 이용할 수 없습니다( :doc:`../config/search-engine-type` 참조)
    * - ``snapshot/``
      - 개발판(snapshot) 이미지를 사용하는 구성(클러스터 구성 및 Elasticsearch 8과의 조합을 포함)
    * - ``multi-instance/``
@@ -497,8 +497,8 @@ Docker 네트워크 설정
         networks:
           - fess-network
 
-Docker Compose로 운영 환경 운용
-====================================
+Docker Compose를 이용한 운영
+============================
 
 운영 환경에서 Docker Compose를 사용하는 경우의 권장 설정:
 

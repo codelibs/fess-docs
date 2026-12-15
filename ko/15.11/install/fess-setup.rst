@@ -91,7 +91,7 @@ install nodejs
 
     $ bin/fess-setup install nodejs [--dest <dir>] [--version <version>]
 
-Playwright 플러그인(Playwright 크롤러용 ``fess-crawler-playwright`` 와 썸네일용 ``fess-thumbnail-playwright`` )이 필요로 하는 Node.js 를 |Fess| 디렉터리의 ``nodejs/`` 에 다운로드합니다. ``bin/fess.in.sh`` (Windows 에서는 ``bin\fess.in.bat`` )가 이를 찾아 ``PLAYWRIGHT_NODEJS_PATH`` 를 설정합니다. ``--dest`` 로 |Fess| 디렉터리 밖에 압축 해제한 경우에는 대신 ``bin/fess.in.sh`` 에 추가할 ``PLAYWRIGHT_NODEJS_PATH`` 줄을 표시합니다. ``--version`` 으로 다른 버전의 Node.js 를 지정할 수 있습니다. Playwright 크롤러에 대해서는 :doc:`../config/crawler-advanced` 을 참조하십시오.
+Playwright 플러그인(Playwright 크롤러용 ``fess-crawler-playwright`` 와 썸네일 생성용 ``fess-thumbnail-playwright`` )이 필요로 하는 Node.js 를 |Fess| 디렉터리의 ``nodejs/`` 에 다운로드합니다. ``bin/fess.in.sh`` (Windows 에서는 ``bin\fess.in.bat`` )가 이를 찾아 ``PLAYWRIGHT_NODEJS_PATH`` 를 설정합니다. ``--dest`` 로 |Fess| 디렉터리 밖에 압축 해제한 경우에는 대신 ``bin/fess.in.sh`` 에 추가할 ``PLAYWRIGHT_NODEJS_PATH`` 줄을 표시합니다. ``--version`` 으로 다른 버전의 Node.js 를 지정할 수 있습니다. Playwright 크롤러에 대해서는 :doc:`../config/crawler-advanced` 을 참조하십시오.
 
 초기 설정
 =========
@@ -107,7 +107,7 @@ init
 
 초기 비밀번호는 |Fess| 가 처음 시작할 때 사용자 인덱스를 만들면서 읽습니다. 이후에는 ``admin`` 계정이 인덱스에 저장되어 있으므로, 나중에 ``init`` 을 실행해도 ``admin`` 사용자의 비밀번호는 바뀌지 않습니다.
 
-암호화 키는 |Fess| 가 크롤 설정과 데이터 스토어 설정에 저장하는 비밀번호를 암호화하는 데 사용되며, 어떤 키로 저장한 값은 다른 키로는 읽을 수 없습니다. 따라서 ``init`` 은 암호화 키가 기본 제공 값 그대로이거나 비어 있는 동안에만 키를 바꿉니다. 이 때문에 두 번째 실행은 어느 값도 바꾸지 않고 실패합니다. ``--force`` 를 지정하면 바꿉니다.
+암호화 키는 |Fess| 가 크롤링 설정과 데이터 스토어 설정에 저장하는 비밀번호를 암호화하는 데 사용되며, 어떤 키로 저장한 값은 다른 키로는 읽을 수 없습니다. 따라서 ``init`` 은 암호화 키가 기본 제공 값 그대로이거나 비어 있는 동안에만 키를 바꿉니다. 이 때문에 두 번째 실행은 어느 값도 바꾸지 않고 실패합니다. ``--force`` 를 지정하면 바꿉니다.
 
 .. list-table::
    :header-rows: 1
@@ -214,7 +214,7 @@ remove plugin
 테마 관리
 =========
 
-이 명령들은 |Fess| 설치 디렉터리의 ``app/themes`` 를 대상으로 합니다. 테마를 설치하거나 삭제한 뒤에는 |Fess| 를 재시작하거나 [시스템 > 테마] 페이지에서 [다시 읽기] 를 클릭하십시오. 테마는 같은 페이지에서 업로드할 수도 있습니다. :doc:`../admin/theme-guide` 를 참조하십시오.
+이 명령들은 |Fess| 설치 디렉터리의 ``app/themes`` 를 대상으로 합니다. 테마를 설치하거나 삭제한 뒤에는 |Fess| 를 재시작하거나 [시스템 > 테마] 페이지에서 [다시 로드] 를 클릭하십시오. 테마는 같은 페이지에서 업로드할 수도 있습니다. :doc:`../admin/theme-guide` 를 참조하십시오.
 
 ``install theme`` , ``list themes`` , ``remove theme`` 에도 같은 방식으로 ``--dest <dir>`` 을 지정할 수 있으며, ``app/themes`` 대신 사용할 테마 디렉터리를 지정합니다.
 
@@ -279,7 +279,7 @@ check
 - 검색 엔진: 접속할 수 있는지, 버전(노드 간에 버전이 다르면 경고), |Fess| 가 필요로 하는 4개의 플러그인이 설치되어 있는지, ``configsync`` 가 응답하는지
 - |Fess| : 플러그인 디렉터리가 존재하고 쓰기 가능한지, 설치된 각 플러그인(다른 |Fess| 릴리스용이거나 두 버전이 설치되어 있으면 실패), |Fess| 디렉터리의 ``nodejs/`` 에 Node.js 가 설치되어 있는지
 
-검색 엔진의 버전이 ``install opensearch-plugins`` 가 ``--version`` 없이 설치하는 플러그인의 버전과 다른 경우에도 버전 항목은 경고가 됩니다. 그러한 엔진에 플러그인을 설치하려면 해당 명령에 ``--version <엔진 버전>`` 을 지정하십시오.
+검색 엔진의 버전이 ``install opensearch-plugins`` 가 ``--version`` 없이 설치하는 플러그인의 버전과 다른 경우에도 버전 항목은 경고가 됩니다. 그 엔진에 플러그인을 설치하려면 ``--version <엔진 버전>`` 을 지정하십시오.
 
 검색 엔진 URL 은 ``--url`` , 지정하지 않으면 환경 변수 ``SEARCH_ENGINE_HTTP_URL`` , 그것도 없으면 ``http://localhost:9200`` 입니다. ``bin/fess-setup`` 은 ``bin/fess.in.sh`` 를 읽지 않으므로, OpenSearch 가 다른 곳에 있으면 ``--url`` 을 지정하십시오. Node.js 가 없는 것은 보고만 되지만, ``--playwright`` 를 지정하면 실패로 처리됩니다.
 
