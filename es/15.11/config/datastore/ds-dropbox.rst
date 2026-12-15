@@ -263,7 +263,7 @@ En la pestaña "Permissions", seleccione los permisos requeridos:
 - ``files.content.read`` - Lectura de contenido de archivos y documentos Paper
 - ``sharing.read`` - Lectura de información de uso compartido
 
-**Permisos adicionales requeridos para cuentas de equipo (**\ ``basic_plan=false``):
+**Permisos adicionales requeridos para cuentas de equipo (``basic_plan=false``)**:
 
 - ``members.read`` - Lectura de la lista de miembros del equipo
 - Permisos de acceso a datos de equipo y espacios de equipo (necesarios para rastrear archivos por miembro y carpetas de equipo)

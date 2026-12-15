@@ -83,13 +83,13 @@ Grundeinstellungen
 
 Die Einstellungen sind je nach Verwendungszweck auf folgende zwei Dateien aufgeteilt.
 
-- ``app/WEB-INF/classes/fess_config.properties`` - Einstellungen für |Fess| selbst und anbieterspezifische LLM-Einstellungen
+- ``app/WEB-INF/conf/fess_config.properties`` - Einstellungen für |Fess| selbst und anbieterspezifische LLM-Einstellungen
 - ``system.properties`` - LLM-Anbieterauswahl (``rag.llm.name``), die über die Administrationsoberfläche (Administration > System > Allgemein) oder direkt in der Datei konfiguriert wird
 
 Minimalkonfiguration
 --------------------
 
-``app/WEB-INF/classes/fess_config.properties``:
+``app/WEB-INF/conf/fess_config.properties``:
 
 ::
 
@@ -112,7 +112,7 @@ Minimalkonfiguration
 Empfohlene Konfiguration (Produktionsumgebung)
 ----------------------------------------------
 
-``app/WEB-INF/classes/fess_config.properties``:
+``app/WEB-INF/conf/fess_config.properties``:
 
 ::
 
