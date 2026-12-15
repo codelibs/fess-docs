@@ -140,7 +140,7 @@ Pass the key with ``rag.llm.openai.api.key``, or configure ``http.proxy.*`` if a
 
 If the server rejects the ``stream_options`` field in streaming requests, set ``rag.llm.openai.stream.include.usage=false`` (see :doc:`llm-openai`).
 
-In Docker, ``FESS_JAVA_OPTS`` of ``compose-openai.yaml`` is replaced, not merged, by any file that comes after it.
+In Docker Compose, a variable such as ``FESS_JAVA_OPTS`` or ``FESS_PLUGINS`` that an overlay file sets is replaced, not merged, by a later file that sets the same variable.
 Save the following as a file (here named ``compose-compatible.yaml``) that contains all the options.
 The API key must be a non-empty string.
 If your server does not check the key, any placeholder value is enough, but the value must still be set.

@@ -145,7 +145,7 @@ URL に ``user:password@host`` の形で認証情報を含めることはでき�
 
 ストリーミングのリクエストにある ``stream_options`` をサーバーが拒否する場合は、 ``rag.llm.openai.stream.include.usage=false`` を設定します（ :doc:`llm-openai` を参照）。
 
-Docker では、 ``compose-openai.yaml`` の ``FESS_JAVA_OPTS`` は、後に指定したファイルで置き換えられ、結合されません。
+Docker Compose では、オーバーレイファイルが設定した ``FESS_JAVA_OPTS`` や ``FESS_PLUGINS`` などの変数は、同じ変数を設定する後のファイルで置き換えられ、結合されません。
 必要なオプションをすべて含めた次のファイルを用意してください（ここでは ``compose-compatible.yaml`` という名前にします）。
 API キーは空でない文字列にします。
 サーバーがキーを確認しない場合は任意の値で足りますが、値の設定は必要です。
