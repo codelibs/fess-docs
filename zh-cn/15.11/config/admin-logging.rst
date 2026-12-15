@@ -129,7 +129,7 @@
    * - 生产环境
      - ``WARN``
      - 重视性能和磁盘容量
-   * - 演示环境
+   * - 预发布环境
      - ``INFO``
      - 记录重要事件
    * - 开发环境
@@ -170,15 +170,16 @@
 
 **默认日志级别：**
 
+在默认的 ``log4j2.xml`` 中，日志级别由变量 ``${log.level}`` 指定。
+该变量在启动时解析为 ``-Dfess.log.level`` （``FESS_LOG_LEVEL``，默认为 ``warn``）的值。
+
 ::
 
     <Logger name="org.codelibs" level="${log.level}"/>
 
-在默认的 log4j2.xml 中，日志级别由变量 ``${log.level}`` 指定。该变量在启动时解析为 ``-Dfess.log.level`` 的值（``FESS_LOG_LEVEL``，默认为 ``warn``）。
-
-也可以不使用变量，而是直接指定级别。
-
 **示例：更改为DEBUG级别**
+
+也可以不使用变量，而直接指定特定的级别。
 
 ::
 

@@ -46,7 +46,7 @@
 
        git clone https://github.com/codelibs/fess.git
 
-2. 导入到IDE:
+2. 导入到IDE：
 
    将获取到的目录作为Maven项目导入到IDE中。
 

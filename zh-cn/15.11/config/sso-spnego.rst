@@ -255,7 +255,7 @@ Kerberos配置文件
 
 .. note::
    ``spnego.prompt.ntlm=true``\ （默认值）时，``spnego.allow.basic`` 也必须为 ``true``\ 。
-   若要将 ``spnego.allow.basic`` 设为 ``false``，则必须同时将 ``spnego.prompt.ntlm`` 设为 ``false``\ 。
+   若要设置 ``spnego.allow.basic=false``，则必须同时设置 ``spnego.prompt.ntlm=false``\ 。
    不满足此条件时，SPNEGO初始化时将发生错误。
 
 .. note::
