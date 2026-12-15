@@ -84,7 +84,7 @@
 
 .. tip::
 
-   |Fess| 内置的 ``bin/fess-setup`` 可以一条命令完成下面的步骤 1 到 3：将 OpenSearch 下载并解压到 |Fess| 目录下的 ``opensearch/`` 中，安装所需插件，并向其 ``config/opensearch.yml`` 添加 ``configsync.config_path`` 和 ``plugins.security.disabled: true``\ 。请先按照步骤 2 的说明解压 |Fess| 的 ZIP。
+   |Fess| 内置的 ``bin/fess-setup`` 可以一条命令完成下面的第 1 到 3 步：将 OpenSearch 下载并解压到 |Fess| 目录下的 ``opensearch/`` 中，安装所需插件，并向其 ``config/opensearch.yml`` 添加 ``configsync.config_path`` 和 ``plugins.security.disabled: true``\ 。请先按照步骤 2 的说明解压 |Fess| 的 ZIP。
 
    ::
 
@@ -136,7 +136,7 @@
        $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.1/opensearch-minhash-3.10.1.zip
        $ ./bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.1/opensearch-configsync-3.10.1.zip
 
-   在没有连接终端的环境（例如脚本、容器构建或自动化工具）中，无人能应答 ``opensearch-plugin install`` 对请求额外权限的插件提出的确认（``Continue with installation?``），这样的插件不会被安装：输入来自 ``/dev/null`` 时（没有终端的 ``sudo`` 也一样），命令会在几秒后输出 ``IllegalStateException: unable to read from standard input`` 并以代码 ``1`` 退出；输入保持打开却始终没有应答时，命令会一直等待而不会结束。在命令中加上 ``--batch`` （ ``-b`` ）即可跳过确认。
+   在没有连接终端的环境（例如脚本、容器构建或自动化工具）中，无人能应答 ``opensearch-plugin install`` 对请求额外权限的插件提出的确认（``Continue with installation?``），这样的插件不会被安装：输入来自 ``/dev/null`` 时（没有终端的 ``sudo`` 也一样），命令会在几秒后输出 ``IllegalStateException: unable to read from standard input`` 并以退出码 ``1`` 结束；输入保持打开却始终没有应答时，命令会一直等待而不会结束。在命令中加上 ``--batch`` （ ``-b`` ）即可跳过确认。
 
    .. important::
 
@@ -299,7 +299,7 @@ RPM 版用于 Red Hat Enterprise Linux、CentOS、Fedora 等基于 RPM 的 Linux
        $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.1/opensearch-minhash-3.10.1.zip
        $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.1/opensearch-configsync-3.10.1.zip
 
-   在没有连接终端的环境（例如脚本、容器构建或自动化工具）中，无人能应答 ``opensearch-plugin install`` 对请求额外权限的插件提出的确认（``Continue with installation?``），这样的插件不会被安装：输入来自 ``/dev/null`` 时（没有终端的 ``sudo`` 也一样），命令会在几秒后输出 ``IllegalStateException: unable to read from standard input`` 并以代码 ``1`` 退出；输入保持打开却始终没有应答时，命令会一直等待而不会结束。在命令中加上 ``--batch`` （ ``-b`` ）即可跳过确认。
+   在没有连接终端的环境（例如脚本、容器构建或自动化工具）中，无人能应答 ``opensearch-plugin install`` 对请求额外权限的插件提出的确认（``Continue with installation?``），这样的插件不会被安装：输入来自 ``/dev/null`` 时（没有终端的 ``sudo`` 也一样），命令会在几秒后输出 ``IllegalStateException: unable to read from standard input`` 并以退出码 ``1`` 结束；输入保持打开却始终没有应答时，命令会一直等待而不会结束。在命令中加上 ``--batch`` （ ``-b`` ）即可跳过确认。
 
 3. 配置 OpenSearch
 
@@ -350,7 +350,7 @@ RPM 版用于 Red Hat Enterprise Linux、CentOS、Fedora 等基于 RPM 的 Linux
 
        $ sudo vi /etc/sysconfig/fess
 
-   设置到 OpenSearch 的连接信息。\ ``FESS_DICTIONARY_PATH`` 的默认值 ``/var/lib/opensearch/config/`` 与步骤 3 中的 ``configsync.config_path`` 不同，因此请按如下方式进行更改。\ ``SEARCH_ENGINE_HTTP_URL`` 请根据需要进行更改::
+   设置到 OpenSearch 的连接信息。\ ``FESS_DICTIONARY_PATH`` 的默认值 ``/var/lib/opensearch/config/`` 与第 3 步中的 ``configsync.config_path`` 不同，因此请按如下方式进行更改。\ ``SEARCH_ENGINE_HTTP_URL`` 请根据需要进行更改::
 
        SEARCH_ENGINE_HTTP_URL=http://localhost:9200
        FESS_DICTIONARY_PATH=/etc/opensearch/dictionary/
@@ -421,7 +421,7 @@ DEB 版用于 Debian、Ubuntu 等基于 DEB 的 Linux 发行版。
        $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-minhash/3.10.1/opensearch-minhash-3.10.1.zip
        $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-configsync/3.10.1/opensearch-configsync-3.10.1.zip
 
-   在没有连接终端的环境（例如脚本、容器构建或自动化工具）中，无人能应答 ``opensearch-plugin install`` 对请求额外权限的插件提出的确认（``Continue with installation?``），这样的插件不会被安装：输入来自 ``/dev/null`` 时（没有终端的 ``sudo`` 也一样），命令会在几秒后输出 ``IllegalStateException: unable to read from standard input`` 并以代码 ``1`` 退出；输入保持打开却始终没有应答时，命令会一直等待而不会结束。在命令中加上 ``--batch`` （ ``-b`` ）即可跳过确认。
+   在没有连接终端的环境（例如脚本、容器构建或自动化工具）中，无人能应答 ``opensearch-plugin install`` 对请求额外权限的插件提出的确认（``Continue with installation?``），这样的插件不会被安装：输入来自 ``/dev/null`` 时（没有终端的 ``sudo`` 也一样），命令会在几秒后输出 ``IllegalStateException: unable to read from standard input`` 并以退出码 ``1`` 结束；输入保持打开却始终没有应答时，命令会一直等待而不会结束。在命令中加上 ``--batch`` （ ``-b`` ）即可跳过确认。
 
 3. 配置 OpenSearch
 
@@ -472,7 +472,7 @@ DEB 版用于 Debian、Ubuntu 等基于 DEB 的 Linux 发行版。
 
        $ sudo vi /etc/default/fess
 
-   设置到 OpenSearch 的连接信息。\ ``FESS_DICTIONARY_PATH`` 的默认值 ``/var/lib/opensearch/config/`` 与步骤 3 中的 ``configsync.config_path`` 不同，因此请按如下方式进行更改。\ ``SEARCH_ENGINE_HTTP_URL`` 请根据需要进行更改::
+   设置到 OpenSearch 的连接信息。\ ``FESS_DICTIONARY_PATH`` 的默认值 ``/var/lib/opensearch/config/`` 与第 3 步中的 ``configsync.config_path`` 不同，因此请按如下方式进行更改。\ ``SEARCH_ENGINE_HTTP_URL`` 请根据需要进行更改::
 
        SEARCH_ENGINE_HTTP_URL=http://localhost:9200
        FESS_DICTIONARY_PATH=/etc/opensearch/dictionary/

@@ -80,7 +80,7 @@ install opensearch-plugins
 
 向已有的 OpenSearch 安装 |Fess| 所需的 4 个插件，可代替执行 4 次该 OpenSearch 的 ``bin/opensearch-plugin install``\ 。\ ``--opensearch-home`` 为 OpenSearch 的安装目录，必须指定。\ ``--version`` 用于设置插件版本，该版本必须与 OpenSearch 版本一致。
 
-已按请求版本安装的插件会保持原样。如果某个插件安装的是其他版本（例如 OpenSearch 目录中仍留有上一版本的插件），该命令仍会尝试其余插件，然后列出每个这样的插件及其已安装的版本、请求的版本和 ``opensearch-plugin remove`` 命令，并以代码 ``1`` 退出。请删除这些插件后重新执行该命令（请参阅 :doc:`upgrade`\ ）。
+已按请求版本安装的插件会保持原样。如果某个插件安装的是其他版本（例如 OpenSearch 目录中仍留有上一版本的插件），该命令仍会尝试其余插件，然后列出每个这样的插件及其已安装的版本、请求的版本和 ``opensearch-plugin remove`` 命令，并以退出码 ``1`` 结束。请删除这些插件后重新执行该命令（请参阅 :doc:`upgrade`\ ）。
 
 此命令不会修改 ``opensearch.yml``\ 。请按照 :doc:`install-linux` 或 :doc:`install-windows` 的说明，自行添加 ``configsync.config_path`` 等配置。
 
@@ -152,7 +152,7 @@ install plugin
 
 安装一个或多个 |Fess| 插件，例如 ``fess-script-groovy`` 或 ``fess-ds-git``\ 。未指定版本的名称会安装为此 |Fess| 构建的最新版本。\ ``<name>:<version>`` 用于固定该插件的版本，\ ``--version`` 则作为所有未指定版本的名称的版本。新版本安装完成后，将删除同一插件之前安装的版本。
 
-jar 从插件的 GitHub 发布获取；发布中没有对应文件时，则从 Maven 仓库获取，并使用 Maven 仓库公布的 SHA-1 校验和进行校验。\ |Fess| 的开发版还会安装其同一版本系列的快照构建，并优先使用快照构建。
+jar 从插件的 GitHub 发布获取；发布中没有对应文件时，则从 Maven 仓库获取。两种来源都使用 Maven 仓库公布的 SHA-1 校验和进行校验。\ |Fess| 的开发版还会安装其同一版本系列的快照构建，并优先使用快照构建。
 
 使用示例请参阅 :doc:`../admin/plugin-guide`\ 。
 
