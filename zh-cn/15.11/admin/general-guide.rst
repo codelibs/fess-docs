@@ -75,13 +75,13 @@ Google Tag Manager 容器 ID
 :::::::::::::::
 
 描述默认添加到搜索条件的标签值。
-按角色或组指定时，请加上 role: 或 group: 前缀，如"role:admin=label1"。
+按角色或组指定时，请加上 role: 或 group: 前缀，如“role:admin=label1”。
 
 默认排序值
 :::::::::::::::
 
 描述默认添加到搜索条件的排序值。
-按角色或组指定时，请加上 role: 或 group: 前缀，如"role:admin=content_length.desc"。
+按角色或组指定时，请加上 role: 或 group: 前缀，如“role:admin=content_length.desc”。
 
 虚拟主机
 ::::::::
@@ -119,7 +119,7 @@ SSO 类型
 
 指定单点登录（Single Sign-On）类型。
 
-- **无**: 不使用SSO
+- **None**: 不使用SSO
 - **OpenID Connect**: 使用OpenID Connect（需要 ``fess-sso-oidc`` 插件）
 - **SAML**: 使用SAML（需要 ``fess-sso-saml`` 插件）
 - **SPNEGO**: 使用SPNEGO（需要 ``fess-sso-spnego`` 插件）
@@ -319,7 +319,7 @@ OpenID Connect
 客户端密码
 ::::::::::
 
-指定 OpenID Connect 提供商的客户端密钥。
+指定 OpenID Connect 提供商的客户端密码。
 
 授权服务器URL
 :::::::::::::
@@ -344,7 +344,7 @@ OpenID Connect
 基本URL
 :::::::
 
-指定 OpenID Connect 的基础 URL。
+指定 OpenID Connect 的基本 URL。
 
 默认组
 ::::::
@@ -385,7 +385,7 @@ IdP X.509证书
 SP基本URL
 :::::::::
 
-指定 SAML Service Provider 的基础 URL。
+指定 SAML Service Provider 的基本 URL。
 
 SP实体ID
 ::::::::
@@ -531,7 +531,7 @@ Entra ID
 客户端密码
 ::::::::::
 
-指定 Microsoft Entra ID 的客户端密钥。
+指定 Microsoft Entra ID 的客户端密码。
 
 回复URL
 :::::::
@@ -576,7 +576,7 @@ Entra ID
 
 .. note::
 
-   公告中可以使用 HTML。搜索主题显示公告时，只会保留允许列表中的标签和属性：``<script>`` 元素和 ``<style>`` 元素、``<iframe>``、``onclick`` 等事件处理程序属性以及 ``javascript:`` 链接会被移除，不在列表中的其他标签（例如 ``<form>``）只会去掉标记而保留文本。由于该 HTML 会显示给页面的所有访问者，请仅允许受信任的管理员编辑这些项目。
+   通知中可以使用 HTML。搜索主题显示通知时，只会保留允许列表中的标签和属性：``<script>`` 元素和 ``<style>`` 元素、``<iframe>``、``onclick`` 等事件处理程序属性以及 ``javascript:`` 链接会被移除，不在列表中的其他标签（例如 ``<form>``）只会去掉标记而保留文本。由于该 HTML 会显示给页面的所有访问者，请仅允许受信任的管理员编辑这些项目。
 
 .. note::
 
@@ -609,7 +609,7 @@ Entra ID
 可以用逗号分隔指定多个地址。使用此功能需要邮件服务器。
 单击输入框旁边的“发送测试邮件”按钮，会向指定的地址发送测试邮件。发送测试邮件时，这些地址也会被保存。
 
-通知邮件中的 ``Status`` 表示爬取处理或索引注册是否因异常而失败。个别URL未能获取不会反映在 ``Status`` 中（即使所有URL的获取都失败，也是 ``ok`` ），而是记录在失败URL中。获取失败请在管理界面的 [系统信息 > 失败URL] 中确认。
+通知邮件中的 ``Status`` 表示爬取处理或索引注册是否因异常而失败。个别URL未能获取不会反映在 ``Status`` 中（即使所有URL的获取都失败，也是 ``ok`` ），而是记录在失败URL中。获取失败请在管理界面的 [配置信息 > 失败URL] 中确认。
 
 Slack Webhook 地址（Slack Webhook URLs）
 ::::::::::::::::::::::::::::::::::::::::
@@ -651,7 +651,7 @@ Google Chat Webhook 地址（Google Chat Webhook URLs）
 ::::
 
 指定存储类型。
-选择"自动"时，将根据端点自动判断存储类型。
+选择“自动”时，将根据端点自动判断存储类型。
 
 - **自动**: 根据端点自动判断
 - **S3**: Amazon S3（需要 ``fess-storage-s3`` 插件）

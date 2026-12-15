@@ -51,8 +51,8 @@
 
 .. note::
 
-   提供 JSP 的 ``fess-theme-*`` （JAR 主题）种类已在 15.9 中删除。
-   搜索界面的外观不是通过插件，而是通过主题来更改（参见 :doc:`theme-development` ）。
+   提供 JSP 的 ``fess-theme-*``\ （JAR 主题）种类已在 15.9 中删除。
+   搜索界面的外观不是通过插件，而是通过主题来更改（参见 :doc:`theme-development`\ ）。
 
 插件结构
 ========
@@ -61,7 +61,7 @@
 --------
 
 以数据存储插件的实现模板
-`fess-ds-example <https://github.com/codelibs/fess-ds-example>`__ 为例，插件由"实现类"和"DI 注册文件"构成：
+`fess-ds-example <https://github.com/codelibs/fess-ds-example>`__ 为例，插件由“实现类”和“DI 注册文件”构成：
 
 ::
 
@@ -272,7 +272,7 @@ DI容器注册
 
 1. **从管理界面**：
 
-   - 打开[系统 > 插件 > 安装]
+   - 打开“系统”→“插件”→“安装”
    - 从插件仓库列表中选择，或上传已构建的 JAR 文件进行安装
 
 2. **手动安装**：

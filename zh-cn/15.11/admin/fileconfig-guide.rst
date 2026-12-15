@@ -213,7 +213,7 @@
      - 值
    * - 主机名
      - SERVER
-   * - 协议
+   * - 方案
      - Samba
    * - 用户名
      - （请输入）
@@ -236,13 +236,13 @@
    * - 路径
      - s3://my-bucket/
 
-访问 S3 需要认证凭据。在"配置参数"中添加以下内容：
+访问 S3 需要认证凭据。在“配置参数”中添加以下内容：
 
 ::
 
     client.endpoint=https://s3.ap-northeast-1.amazonaws.com
-    client.accessKey=您的访问密钥
-    client.secretKey=您的私密密钥
+    client.accessKey=YOUR_ACCESS_KEY
+    client.secretKey=YOUR_SECRET_KEY
     client.region=ap-northeast-1
 
 .. note::
@@ -264,11 +264,11 @@
    * - 路径
      - gcs://my-gcs-bucket/
 
-访问 GCS 需要认证凭据。在"配置参数"中添加以下内容：
+访问 GCS 需要认证凭据。在“配置参数”中添加以下内容：
 
 ::
 
-    client.projectId=您的项目ID
+    client.projectId=your-project-id
     client.credentialsFile=/path/to/service-account.json
 
 .. note::

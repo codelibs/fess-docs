@@ -34,14 +34,14 @@ S3 设置
 
 .. note::
    Amazon S3 与 S3 兼容存储的支持由 ``fess-storage-s3`` 插件提供，该插件不随发行包分发。请从管理界面的“系统 > 插件”页面安装，或执行 ``bin/fess-setup install plugin fess-storage-s3`` 。
-   端点为空时，类型"自动"也会解析为 S3 。
+   端点为空时，类型“自动”也会解析为 S3 。
 
 GCS 设置
 ~~~~~~~~
 
 - 端点：GCS 端点（为空时使用 Google Cloud 默认值）
 - 项目ID：Google Cloud 项目 ID
-- 凭证路径：服务账户凭据 JSON 文件路径
+- 凭证路径：服务账户凭证 JSON 文件路径
 
 .. note::
    Google Cloud Storage 支持由 ``fess-storage-gcs`` 插件提供，该插件不随发行包分发。请从管理界面的“系统 > 插件”页面安装，或执行 ``bin/fess-setup install plugin fess-storage-gcs`` 。
@@ -82,19 +82,19 @@ MinIO（S3 兼容）设置
 下载
 ---------
 
-单击"下载"按钮，即可下载对象。
+单击“下载”按钮，即可下载对象。
 
 
 删除
 ----
 
-单击"删除"按钮，即可删除对象。
+单击“删除”按钮，即可删除对象。
 
 
 上传
 ---------
 
-单击右上角的"上传"按钮，即可打开文件上传窗口。
+单击右上角的“上传”按钮，即可打开文件上传窗口。
 
 
 创建文件夹

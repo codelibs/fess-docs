@@ -69,7 +69,7 @@ DataConfig API是用于管理 |Fess| 数据存储设置的API。
    * - ``page``
      - Integer
      - 否
-     - 页码（从 1 开始，默认值：1）
+     - 页码（从1开始，默认：1）
    * - ``name``
      - String
      - 否

@@ -9,10 +9,10 @@
 
 |Fess| 的搜索界面由使用 ``/api/v2/*`` API 的主题显示。制作自己的主题有以下两种方法。
 
-- 复制内置主题 ``bootstrap`` 并修改副本。如果只修改外观或文字，这是最简单的方法（参见 :ref:`theme-customize-bundled` ）。
+- 复制内置主题 ``bootstrap`` 并修改副本。如果只修改外观或文字，这是最简单的方法（参见 :ref:`theme-customize-bundled`\ ）。
 - 从零编写。本页以一个最小主题为例进行说明。
 
-无论哪种方法，都请确认 `主题需要处理的事项`_ 。如果使用为旧版 |Fess| 制作的主题，还请确认 `使用为 15.10 及更早版本制作的主题`_ 。目录结构、 ``theme.yml`` 的字段、打包和发布请参见 :doc:`theme-development` 。
+无论哪种方法，都请确认 `主题需要处理的事项`_\ 。如果使用为旧版 |Fess| 制作的主题，还请确认 `使用为 15.10 及更早版本制作的主题`_\ 。目录结构、\ ``theme.yml`` 的字段、打包和发布请参见 :doc:`theme-development`\ 。
 
 最小主题
 ========
@@ -27,7 +27,7 @@
     └── assets/
         └── app.js
 
-``theme.yml`` ：
+``theme.yml``\ ：
 
 .. code-block:: yaml
 
@@ -38,7 +38,7 @@
     version: "15.11.0"
     minFessVersion: "15.11"
 
-``index.html`` ：
+``index.html``\ ：
 
 .. code-block:: html
 
@@ -78,7 +78,7 @@
     </body>
     </html>
 
-``assets/app.js`` ：
+``assets/app.js``\ ：
 
 .. code-block:: javascript
 
@@ -229,13 +229,13 @@
 
 制作时的要点如下。
 
-- |Fess| 会在 ``<head>`` 之后插入 ``<base href>`` 。API 和页面的 URL 请使用 ``api/v2/...`` 、 ``search`` 这样的相对路径，这样在任何上下文路径下都能工作。请注意，``href="#..."`` 链接以 ``<base href>`` 为基准解析，而不是以当前页面为基准。
-- 在 ``index.html`` 中引用主题文件时，写作 ``{{themePath}}/...`` 。
+- |Fess| 会在 ``<head>`` 之后插入 ``<base href>``\ 。API 和页面的 URL 请使用 ``api/v2/...``\ 、\ ``search`` 这样的相对路径，这样在任何上下文路径下都能工作。请注意，``href="#..."`` 链接以 ``<base href>`` 为基准解析，而不是以当前页面为基准。
+- 在 ``index.html`` 中引用主题文件时，写作 ``{{themePath}}/...``\ 。
 - ``index.html`` 带有 ``Content-Security-Policy`` 响应头，因此内联脚本不会执行。请将脚本写在文件中。外部 CDN 上的脚本、样式表和字体也不会加载。
-- ``/`` 、 ``/search`` 等搜索界面的各个路径返回同一个 ``index.html`` 。本示例将表单以 ``GET`` 提交到 ``search`` ，并读取 URL 中的 ``q`` 进行搜索。
+- ``/``\ 、\ ``/search`` 等搜索界面的各个路径返回同一个 ``index.html``\ 。本示例将表单以 ``GET`` 提交到 ``search``\ ，并读取 URL 中的 ``q`` 进行搜索。
 - 示例中的界面文字直接用英语编写，且没有样式。实际的主题请按需添加多语言支持和样式。
 
-要试用该主题，请将目录内容打包为 ZIP，在管理界面的 [系统 > 主题] 中上传，并设置为默认主题（参见 :doc:`../admin/theme-guide` ）。
+要试用该主题，请将目录内容打包为 ZIP，在管理界面的 [系统 > 主题] 中上传，并设置为默认主题（参见 :doc:`../admin/theme-guide`\ ）。
 
 ::
 
@@ -254,54 +254,54 @@ v2 API 的 JSON 以 ``{"response": {"status": 0, ...}}`` 的形式返回。当 `
 CSRF 令牌
 ---------
 
-``POST`` 、 ``PUT`` 、 ``DELETE`` 请求需要 ``X-Fess-CSRF-Token`` 请求头（登录除外）。其值使用 ``GET /api/v2/ui/config`` 的 ``csrf_token`` 或登录响应中的 ``csrf_token`` 。每次登录、注销、修改密码后都会改变。会话结束后修改状态的请求返回的是 ``403 forbidden`` 而不是 ``401`` ，请用 ``GET /api/v2/auth/me`` 确认登录状态。
+``POST``\ 、\ ``PUT``\ 、\ ``DELETE`` 请求需要 ``X-Fess-CSRF-Token`` 请求头（登录除外）。其值使用 ``GET /api/v2/ui/config`` 的 ``csrf_token`` 或登录响应中的 ``csrf_token``\ 。每次登录、注销、修改密码后都会改变。会话结束后修改状态的请求返回的是 ``403 forbidden`` 而不是 ``401``\ ，请用 ``GET /api/v2/auth/me`` 确认登录状态。
 
 登录
 ----
 
 - 当 ``GET /api/v2/ui/config`` 的 ``login_required`` 为 ``true`` 时，向未登录的用户显示登录表单。
-- 当搜索等 API 返回 ``401 auth_required`` 时，也要求登录。输入的密码错误时同样返回 ``auth_required`` 。
-- 只要 ``features.login_link`` 不为 ``false`` ，就显示登录操作。在启用 SSO 的环境中，该值为字符串 ``sso/`` ，此时应跳转到那里，而不是打开登录表单。
-- 在 ``features.sso_enabled`` 为 ``true`` 的环境中需要登录时，内置主题也会跳转到 ``sso/`` 。上面的示例不支持 SSO。
+- 当搜索等 API 返回 ``401 auth_required`` 时，也要求登录。输入的密码错误时同样返回 ``auth_required``\ 。
+- 只要 ``features.login_link`` 不为 ``false``\ ，就显示登录操作。在启用 SSO 的环境中，该值为字符串 ``sso/``\ ，此时应跳转到那里，而不是打开登录表单。
+- 在 ``features.sso_enabled`` 为 ``true`` 的环境中需要登录时，内置主题也会跳转到 ``sso/``\ 。上面的示例不支持 SSO。
 
 修改密码
 --------
 
-当本地用户使用包含在 ``password.invalid.admin.passwords`` 中的密码（默认为 ``admin`` ）登录时，登录响应中会包含 ``password_change_required: true`` ，并且在修改密码之前，该会话在搜索等 API 上会收到 ``403 password_change_required`` （参见 :ref:`api-password-change-required` ）。主题按如下方式处理。
+当本地用户使用包含在 ``password.invalid.admin.passwords`` 中的密码（默认为 ``admin``\ ）登录时，登录响应中会包含 ``password_change_required: true``\ ，并且在修改密码之前，该会话在搜索等 API 上会收到 ``403 password_change_required``\ （参见 :ref:`api-password-change-required`\ ）。主题按如下方式处理。
 
-- 显示输入当前密码、新密码和确认密码的表单，并调用 ``POST /api/v2/auth/password`` （参见 :doc:`../api/api-auth` ）。
+- 显示输入当前密码、新密码和确认密码的表单，并调用 ``POST /api/v2/auth/password``\ （参见 :doc:`../api/api-auth`\ ）。
 - 修改成功后会话失效，请让用户使用新密码重新登录。
 - 考虑到用户可能重新加载页面，不仅在登录响应时，在 API 返回 ``password_change_required`` 错误时也要显示该表单。
 
-LDAP 用户只是在响应中带有 ``password_change_required`` ，不会受到限制。
+LDAP 用户只是在响应中带有 ``password_change_required``\ ，不会受到限制。
 
 机器人挑战
 ----------
 
-启用机器人挑战（Experimental，默认禁用。参见 :doc:`../config/bot-challenge` ）后，没有通行证的浏览器看到的是挑战页面而不是搜索页面。主题需要做的是处理 API 的响应。目标 API（默认为搜索、聊天、相关查询、相关内容以及 ``/api/v2/documents`` 之下的接口）在没有通行证或通行证过期时，以 HTTP 403 返回以下内容，其中没有 ``response`` 。
+启用机器人挑战（Experimental，默认禁用。参见 :doc:`../config/bot-challenge`\ ）后，没有通行证的浏览器看到的是挑战页面而不是搜索页面。主题需要做的是处理 API 的响应。目标 API（默认为搜索、聊天、相关查询、相关内容以及 ``/api/v2/documents`` 之下的接口）在没有通行证或通行证过期时，以 HTTP 403 返回以下内容，其中没有 ``response``\ 。
 
 .. code-block:: json
 
     {"error":"challenge_required","message":"...","challenge_url":"/search"}
 
-收到该响应时，如果当前仍是搜索页面则重新加载页面，否则跳转到 ``challenge_url`` 。请在两次尝试之间留出间隔，以免拒绝 Cookie 的浏览器陷入循环。
+收到该响应时，如果当前仍是搜索页面则重新加载页面，否则跳转到 ``challenge_url``\ 。请在两次尝试之间留出间隔，以免拒绝 Cookie 的浏览器陷入循环。
 
 显示搜索结果
 ------------
 
-- ``content_title`` 和 ``content_description`` 是经 |Fess| 转义后添加了高亮标签的 HTML。 ``title`` 、 ``digest`` 等其他字段未经转义，请作为文本显示（例如使用 ``textContent`` ）。
-- 结果链接经由 ``go/`` 时会记录点击。参数请参见示例中的 ``addResult`` 。
-- 当 ``partial`` 为 ``true`` 且结果为 0 条时，表示的不是没有匹配，而是搜索未能执行（参见 :doc:`../api/api-search` ）。
+- ``content_title`` 和 ``content_description`` 是经 |Fess| 转义后添加了高亮标签的 HTML。\ ``title``\ 、\ ``digest`` 等其他字段未经转义，请作为文本显示（例如使用 ``textContent``\ ）。
+- 结果链接经由 ``go/`` 时会记录点击。参数请参见示例中的 ``addResult``\ 。
+- 当 ``partial`` 为 ``true`` 且结果为 0 条时，表示的不是没有匹配，而是搜索未能执行（参见 :doc:`../api/api-search`\ ）。
 
 折叠结果
 --------
 
-当设置为折叠搜索结果时，命中项带有 ``collapsed_docs_count`` （它所代表的文档数）和 ``collapsed_docs_group`` （表示该组的值）。将 ``collapsed_docs_group`` 的值指定给 ``collapse_group`` 参数进行搜索，会列出该组的文档。按什么折叠可通过 ``features.collapse_type`` 得知（参见 :doc:`../api/api-uiconfig` ）。
+当设置为折叠搜索结果时，命中项带有 ``collapsed_docs_count``\ （它所代表的文档数）和 ``collapsed_docs_group``\ （表示该组的值）。将 ``collapsed_docs_group`` 的值指定给 ``collapse_group`` 参数进行搜索，会列出该组的文档。按什么折叠可通过 ``features.collapse_type`` 得知（参见 :doc:`../api/api-uiconfig`\ ）。
 
 错误页面
 --------
 
-错误界面也由主题显示。此时 ``index.html`` 中会插入 ``<meta name="x-fess-error-code">`` ，其值根据 HTTP 状态码为 ``400`` 、 ``403`` 、 ``404`` 、 ``429`` 、 ``500`` 、 ``503`` 之一。
+错误界面也由主题显示。此时 ``index.html`` 中会插入 ``<meta name="x-fess-error-code">``\ ，其值根据 HTTP 状态码为 ``400``\ 、\ ``403``\ 、\ ``404``\ 、\ ``429``\ 、\ ``500``\ 、\ ``503`` 之一。
 
 使用为 15.10 及更早版本制作的主题
 =================================
@@ -314,15 +314,15 @@ LDAP 用户只是在响应中带有 ``password_change_required`` ，不会受到
 
    * - 变化
      - 主题需要做的处理
-   * - 命中项的 ``similar_docs_count`` 、 ``similar_docs_hash`` 变为 ``collapsed_docs_count`` 、 ``collapsed_docs_group`` ，搜索参数 ``sdh`` 变为 ``collapse_group`` 。旧名称不再读取。
+   * - 命中项的 ``similar_docs_count``\ 、\ ``similar_docs_hash`` 变为 ``collapsed_docs_count``\ 、\ ``collapsed_docs_group``\ ，搜索参数 ``sdh`` 变为 ``collapse_group``\ 。旧名称不再读取。
      - 替换名称。否则打开折叠结果的链接不会显示，或者搜索不会限定到该组。
    * - 使用必须修改的密码登录的会话，在修改密码之前无法使用。
      - 添加 `修改密码`_ 的处理。没有该处理时，这样的用户无法搜索。
    * - 新增了机器人挑战（默认禁用）。
      - 启用时添加 `机器人挑战`_ 的处理。
-   * - ``POST /api/v2/chat`` 对 LLM 的故障可能返回 ``503 service_unavailable`` 而不是 ``500`` 。
-     - 带聊天功能的主题应将 ``503`` 也作为错误处理（参见 :doc:`../api/api-chat` ）。
-   * - 过长的 ``collapse_group`` 和 ``track_total_hits`` 返回 ``400 invalid_request`` 。
+   * - ``POST /api/v2/chat`` 对 LLM 的故障可能返回 ``503 service_unavailable`` 而不是 ``500``\ 。
+     - 带聊天功能的主题应将 ``503`` 也作为错误处理（参见 :doc:`../api/api-chat`\ ）。
+   * - 过长的 ``collapse_group`` 和 ``track_total_hits`` 返回 ``400 invalid_request``\ 。
      - 原样发送响应中所得值的主题无需处理。
 
-AI 摘要（参见 :doc:`../api/api-summary` ）是 15.11 新增的可选功能，不支持它，主题也能正常工作。升级的完整步骤和变更请参见 :doc:`../install/upgrade` 。
+AI 摘要（参见 :doc:`../api/api-summary`\ ）是 15.11 新增的可选功能，不支持它，主题也能正常工作。升级的完整步骤和变更请参见 :doc:`../install/upgrade`\ 。

@@ -7,7 +7,7 @@
 
 主题功能用于管理主题，即搜索界面外观（HTML / CSS / JavaScript 等静态资源集合）的集合。主题以 ZIP 压缩包的形式上传，并解压到服务器上的主题目录（默认值：``themes`` ，可通过 ``theme.directory.path`` 更改）。每个主题的根目录下需放置描述主题元数据的 ``theme.yml`` 清单文件。
 
-搜索界面始终是主题。未设置默认主题时，|Fess| 使用其内置的主题 ``bootstrap`` 。内置主题无法删除或替换；如需修改，请以新名称复制后再修改（参见 :ref:`theme-customize-bundled` ）。
+搜索界面始终通过主题显示。未设置默认主题时，|Fess| 使用其内置的主题 ``bootstrap`` 。内置主题无法删除或替换；如需修改，请以新名称复制后再修改（参见 :ref:`theme-customize-bundled` ）。
 
 .. note::
    基于 JSP 的主题（ ``fess-theme-*`` JAR 主题插件）已在 15.9 中删除。要更改外观，请使用主题（参见 :ref:`upgrade-159-static-theme` ）。
@@ -16,9 +16,9 @@
 获取主题
 ========
 
-|Fess| 项目开发的主题以 ZIP 归档的形式公开在 https://maven.codelibs.org/release/org/codelibs/fess/themes/ 之下，路径为 ``<name>/<version>/<name>-<version>.zip``\ ，每个归档旁都有 ``.sha1`` 校验和。
+|Fess| 项目开发的主题以 ZIP 压缩包的形式公开在 https://maven.codelibs.org/release/org/codelibs/fess/themes/ 之下，路径为 ``<name>/<version>/<name>-<version>.zip``\ ，每个压缩包旁都有 ``.sha1`` 校验和。
 
-主题的版本表示该主题面向的 |Fess| 系列。 ``15.11.0`` 是面向 |Fess| 15.11 的主题，``minFessVersion`` 表达的是同一件事。没有表示上限的字段：公开的归档不会再改变，因此无法事后为在更新的 |Fess| 上不再可用的主题补加上限；不为该系列发布，就在知道的那一刻表达了同样的意思。
+主题的版本表示该主题面向的 |Fess| 系列。 ``15.11.0`` 是面向 |Fess| 15.11 的主题，``minFessVersion`` 表达的是同一件事。没有表示上限的字段：公开的压缩包不会再改变，因此无法事后为在更新的 |Fess| 上不再可用的主题补加上限；只要不为该系列发布该主题，就能在得知问题的时点表达同样的意思。
 
 安装方式有三种。
 

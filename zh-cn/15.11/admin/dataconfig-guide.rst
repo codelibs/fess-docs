@@ -44,16 +44,16 @@
 处理程序名称
 ::::::::::::
 
-处理数据存储的处理器名称。
+处理数据存储的处理程序名称。
 
 * DatabaseDataStore：爬取数据库
 * CsvDataStore：以CSV/TSV文件为对象进行爬取
 * CsvListDataStore：爬取包含索引目标文件路径的CSV文件
 
-处理程序名称下拉列表中只显示已安装的数据存储连接器插件（``fess-ds-*``）所提供的处理器。
-如果没有安装插件，则没有可选择的处理器。
-其他处理器请参阅 :doc:`../config/datastore/ds-overview` 中列出的各连接器页面。
-另外，早期版本文档中的 ``EsDataStore`` （``fess-ds-elasticsearch`` 插件）自 15.6.0 起未再发布，在 15.11 中无法使用。
+处理程序名称下拉列表中只显示已安装的数据存储连接器插件（ ``fess-ds-*`` ）所提供的处理程序。
+如果没有安装插件，则没有可选择的处理程序。
+其他处理程序请参阅 :doc:`../config/datastore/ds-overview` 中列出的各连接器页面。
+另外，早期版本文档中的 ``EsDataStore`` （ ``fess-ds-elasticsearch`` 插件）自 15.6.0 起未再发布，在 15.11 中无法使用。
 
 参数
 :::::::::
@@ -113,9 +113,9 @@
 
 .. note::
 
-   删除配置时，该配置已注册到索引中的文档不会被删除。这些文档在过期之前仍可被搜索。文档从最后一次注册或更新它的爬取开始时刻起，经过 :doc:`general-guide` 中“删除以前的文档”（ ``day.for.cleanup``，默认为 ``3``）所指定的天数后过期，随后由Doc Purger作业从索引中删除。指定 ``-1`` 时，注册时未设置过期时间的文档不会通过这种方式被删除。
+   删除配置时，该配置已注册到索引中的文档不会被删除。这些文档在过期之前仍可被搜索。文档从最后一次注册或更新它的爬取开始时刻起，经过 :doc:`general-guide` 中“删除以前的文档”（ ``day.for.cleanup``，默认为 ``3`` ）所指定的天数后过期，随后由Doc Purger作业从索引中删除。指定 ``-1`` 时，注册时未设置过期时间的文档不会通过这种方式被删除。
 
-   要立即删除这些文档，请自行从索引中删除。在搜索界面（ :doc:`searchlist-guide`）中搜索该配置的文档（例如用 ``url:`` 或 ``host:`` 缩小范围），确认命中的文档后，点击“删除此查询的所有内容”按钮。也可以使用 ``DELETE /api/admin/searchlist/query`` 完成同样的操作（请参阅 :doc:`../api/admin/api-admin-searchlist`）。
+   要立即删除这些文档，请自行从索引中删除。在搜索界面（ :doc:`searchlist-guide` ）中搜索该配置的文档（例如用 ``url:`` 或 ``host:`` 缩小范围），确认命中的文档后，点击“删除此查询的所有内容”按钮。也可以使用 ``DELETE /api/admin/searchlist/query`` 完成同样的操作（请参阅 :doc:`../api/admin/api-admin-searchlist` ）。
 
 示例
 ====
@@ -162,7 +162,7 @@ DatabaseDataStore
     password=fuga
     sql=select * from doc
 
-参数采用"键=值"格式。键的说明如下。
+参数采用“键=值”格式。键的说明如下。
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -202,7 +202,7 @@ DatabaseDataStore
     latitude=latitude
     longitude=longitude
 
-参数采用"键=值"格式。键的说明如下。
+参数采用“键=值”格式。键的说明如下。
 
 值的部分使用 ``script_type`` 参数所指定脚本引擎的语法编写。
 字符串请用双引号括起来。通过数据库列名访问即可获取其值。
@@ -270,7 +270,7 @@ CsvDataStore
     directories=/home/taro/csv
     fileEncoding=Shift_JIS
 
-参数采用"键=值"格式。键的说明如下。
+参数采用“键=值”格式。键的说明如下。
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -306,7 +306,7 @@ CsvDataStore
     content_length=cell3.length()
     last_modified=new java.util.Date()
 
-参数采用"键=值"格式。
+参数采用“键=值”格式。
 键与数据库爬取的情况相同。
 CSV文件中的数据保存在cell[数字]中（数字从1开始）。
 如果CSV文件的单元格中不存在数据，可能会为null。
@@ -333,7 +333,7 @@ CsvListDataStore
 文件编码设置为Shift_JIS。
 
 路径的描述方式与在文件爬取中指定爬取目标路径时相同。
-如下所示，指定为"file:/[路径]"或"smb://[路径]"的形式。
+如下所示，指定为“file:/[路径]”或“smb://[路径]”的形式。
 
 ::
 
@@ -359,7 +359,7 @@ CsvListDataStore
     directories=/home/taro/csv
     fileEncoding=Shift_JIS
 
-参数采用"键=值"格式。键的说明如下。
+参数采用“键=值”格式。键的说明如下。
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -385,7 +385,7 @@ CsvListDataStore
     event_type=cell1
     url=cell2
 
-参数采用"键=值"格式。
+参数采用“键=值”格式。
 键与数据库爬取的情况相同。
 
 如果爬取目标需要身份验证，还需要设置以下内容。

@@ -31,7 +31,7 @@ Protwords词典
 配置方法
 --------
 
-要打开 Protwords 配置页面，请单击"新建"按钮。
+要打开 Protwords 配置页面，请单击“新建”按钮。
 
 |image1|
 

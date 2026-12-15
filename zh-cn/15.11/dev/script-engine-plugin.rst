@@ -38,7 +38,7 @@
 ====
 
 ``AbstractScriptEngine#register()`` 会以 ``getName()`` 返回的名称将引擎注册到脚本引擎工厂。
-请在插件内的 DI 定义文件（ ``fess_se++.xml`` ）中将其作为 ``postConstruct`` 调用：
+请在插件内的 DI 定义文件（\ ``fess_se++.xml``\ ）中将其作为 ``postConstruct`` 调用：
 
 .. code-block:: xml
 

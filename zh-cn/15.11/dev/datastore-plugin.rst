@@ -38,7 +38,7 @@ CSV、JSON、数据库、Git、各类云服务等公开的连接器（``fess-ds-
 
         @Override
         protected String getName() {
-            // 用作处理器名。按照惯例返回类的简单名称
+            // 用作处理程序名称。按照惯例返回类的简单名称
             return this.getClass().getSimpleName();
         }
 
@@ -75,7 +75,7 @@ CSV、JSON、数据库、Git、各类云服务等公开的连接器（``fess-ds-
 
 通过 ``<postConstruct name="register">``，组件生成后会自动调用 ``AbstractDataStore``
 所具有的 ``register()`` 方法，将自身注册到 ``DataStoreFactory`` 中。此时注册的名称即为
-``getName()`` 的返回值（上例中为 ``ExampleDataStore``），也就是在管理界面的数据存储设置中选择的"处理程序名称"。
+``getName()`` 的返回值（上例中为 ``ExampleDataStore``），也就是在管理界面的数据存储设置中选择的“处理程序名称”。
 
 AbstractDataStore
 =================
@@ -92,7 +92,7 @@ AbstractDataStore
      - 说明
    * - ``getName()``
      - 实现（必需）
-     - 返回数据存储处理器名的抽象方法。按照惯例返回 ``getClass().getSimpleName()``
+     - 返回数据存储处理程序名称的抽象方法。按照惯例返回 ``getClass().getSimpleName()``
    * - ``storeData()``
      - 实现（必需）
      - 执行数据获取、转换及索引注册的抽象方法
@@ -129,16 +129,16 @@ storeData 的参数
      - 说明
    * - ``dataConfig``
      - ``DataConfig``
-     - 数据存储设置（ID、处理器名、参数、脚本等）
+     - 数据存储设置（ID、处理程序名称、参数、脚本等）
    * - ``callback``
      - ``IndexUpdateCallback``
      - 将生成的文档注册到索引的回调
    * - ``paramMap``
      - ``DataStoreParams``
-     - 管理界面"参数"栏中设置的值。可通过 ``getAsString(key)`` / ``getAsString(key, default)`` / ``get(key)`` / ``asMap()`` / ``containsKey(key)`` 进行访问
+     - 管理界面“参数”栏中设置的值。可通过 ``getAsString(key)`` / ``getAsString(key, default)`` / ``get(key)`` / ``asMap()`` / ``containsKey(key)`` 进行访问
    * - ``scriptMap``
      - ``Map<String, String>``
-     - 管理界面"脚本"栏中的设置。键为索引字段名，值为待求值的脚本模板
+     - 管理界面“脚本”栏中的设置。键为索引字段名，值为待求值的脚本模板
    * - ``defaultDataMap``
      - ``Map<String, Object>``
      - 各文档的默认字段值（配置ID、boost、role、mimetype、虚拟主机等）。由框架准备
@@ -157,7 +157,7 @@ storeData 的参数
 #. 从外部系统获取源记录。
 #. 将源记录的字段合并到 ``paramMap.asMap()`` 中，构建 ``resultMap``
    （脚本将针对该 ``resultMap`` 进行求值）。
-#. 使用 ``convertValue(scriptType, template, resultMap)`` 对 ``scriptMap`` 中的每个条目求值，并将结果存入 ``dataMap``\ 。需要注意的是，映射关系并非硬编码在代码中，而是由管理员在"脚本"栏中定义。
+#. 使用 ``convertValue(scriptType, template, resultMap)`` 对 ``scriptMap`` 中的每个条目求值，并将结果存入 ``dataMap``\ 。需要注意的是，映射关系并非硬编码在代码中，而是由管理员在“脚本”栏中定义。
 #. 调用 ``callback.store(paramMap, dataMap)``，将其作为文档注册到索引中。
 
 实现示例
@@ -452,8 +452,8 @@ pom.xml
 ------------
 
 将生成的 JAR 安装到 |Fess| 中，并重启 |Fess|\ 。安装步骤的详细信息请参考
-:doc:`../admin/plugin-guide`。安装后，从管理界面的"爬虫 > 数据存储"创建新设置，并在
-"处理程序名称"中指定 ``getName()`` 返回的名称（本例中为 ``ExampleDataStore``）。
+:doc:`../admin/plugin-guide`。安装后，从管理界面的“爬虫 > 数据存储”创建新设置，并在
+“处理程序名称”中指定 ``getName()`` 返回的名称（本例中为 ``ExampleDataStore``）。
 
 配置示例
 ========
@@ -463,7 +463,7 @@ pom.xml
 参数
 ------------
 
-"参数"栏中填写连接器从 ``paramMap`` 读取的键和值。
+“参数”栏中填写连接器从 ``paramMap`` 读取的键和值。
 
 ::
 
@@ -473,7 +473,7 @@ pom.xml
 脚本
 ----------
 
-"脚本"栏中以 ``左边=右边`` 的形式描述映射关系。左边为索引字段名，右边为引用源记录字段的脚本（新建的配置为 JavaScript；未记录脚本类型的配置将被视为 Groovy）。
+“脚本”栏中以 ``左边=右边`` 的形式描述映射关系。左边为索引字段名，右边为引用源记录字段的脚本（新建的配置为 JavaScript；未记录脚本类型的配置将被视为 Groovy）。
 以下是源记录具有 ``url`` / ``title`` / ``content`` /
 ``updated_at`` / ``content_type`` 字段时的示例。
 
