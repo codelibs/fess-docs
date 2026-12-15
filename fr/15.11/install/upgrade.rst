@@ -782,10 +782,10 @@ Un ``collapse_group`` ou un ``track_total_hits`` trop long est une requête non 
 
 .. _upgrade-1511-badword-length:
 
-Les mots exclus sont limités à 120 caractères
----------------------------------------------
+Les mots interdits sont limités à 120 caractères
+------------------------------------------------
 
-L'écran des mots exclus (Bad Word) et l'API d'administration refusent un mot plus long, et un téléversement CSV l'ignore en écrivant un avertissement.
+L'écran des mots interdits (Bad Word) et l'API d'administration refusent un mot plus long, et un téléversement CSV l'ignore en écrivant un avertissement.
 
 Mise à niveau de 15.9 vers 15.11
 ================================
@@ -951,7 +951,7 @@ Candidats de suggestion issus des documents
 
 La 15.10 ajoute aux candidats de suggestion une suite de noms adjacents d'un document japonais (un mot composé comme ``新型コロナ`` ou ``健康診断``) et ne fait plus un candidat d'un fragment dénué de sens : un mot formé uniquement du petit tsu et de la marque de voyelle longue, un mot sans lettre ni chiffre, une forme fléchie d'adjectif comme ``なかっ`` et, dans un document dont la langue est ``ja`` ou n'est pas définie, une seule lettre ou un seul chiffre ASCII ou un seul caractère hiragana ou katakana. Voir :doc:`../admin/suggest-guide` pour les détails.
 
-Rien n'est à faire lors de la mise à niveau. L'index de suggestions créé par la 15.9 est utilisé tel quel jusqu'à la prochaine exécution de la tâche « Suggest Indexer » (tous les jours à 12:00 par défaut ; elle peut aussi être démarrée immédiatement depuis [Système > Planificateur]). La tâche construit un nouvel index avec les nouveaux candidats et bascule vers celui-ci. Les mots exclus et les mots à élever sont enregistrés dans le nouvel index à partir de leur configuration, comme auparavant, et sont donc conservés. Il n'est pas nécessaire de purger les données de suggestion.
+Rien n'est à faire lors de la mise à niveau. L'index de suggestions créé par la 15.9 est utilisé tel quel jusqu'à la prochaine exécution de la tâche « Suggest Indexer » (tous les jours à 12:00 par défaut ; elle peut aussi être démarrée immédiatement depuis [Système > Planificateur]). La tâche construit un nouvel index avec les nouveaux candidats et bascule vers celui-ci. Les mots interdits et les mots à élever sont enregistrés dans le nouvel index à partir de leur configuration, comme auparavant, et sont donc conservés. Il n'est pas nécessaire de purger les données de suggestion.
 
 Pour retrouver les candidats de la 15.9, ajoutez les trois options suivantes à ``FESS_JAVA_OPTS``, redémarrez |Fess| et exécutez la tâche « Suggest Indexer ».
 
