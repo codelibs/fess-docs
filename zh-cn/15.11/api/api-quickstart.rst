@@ -54,9 +54,9 @@ v2 的响应以 ``response`` 信封返回。
         "page_number": 1,
         "data": [
           {
-            "title": "Fess - オープンソース全文検索サーバー",
+            "title": "Fess - 开源企业搜索服务器",
             "url": "https://fess.codelibs.org/ja/",
-            "content_description": "<strong>Fess</strong>は簡単に構築できる...",
+            "content_description": "<strong>Fess</strong>易于部署...",
             "host": "fess.codelibs.org",
             "mimetype": "text/html"
           }
@@ -183,7 +183,7 @@ Python
     FESS_URL = "http://localhost:8080"
 
     def search(query, num=20, start=0):
-        """Fess検索APIを呼び出す"""
+        """调用Fess搜索API"""
         params = {
             "q": query,
             "num": num,
@@ -193,8 +193,8 @@ Python
         return response.json()
 
     # 使用例
-    results = search("Fess 検索")
-    print(f"ヒット件数: {results['response']['record_count']}")
+    results = search("Fess 搜索")
+    print(f"命中数量: {results['response']['record_count']}")
     for doc in results["response"]["data"]:
         print(f"- {doc['title']}")
         print(f"  URL: {doc['url']}")
@@ -215,8 +215,8 @@ JavaScript (Node.js)
     }
 
     // 使用例
-    search('Fess 検索').then(results => {
-      console.log(`ヒット件数: ${results.response.record_count}`);
+    search('Fess 搜索').then(results => {
+      console.log(`命中数量: ${results.response.record_count}`);
       results.response.data.forEach(doc => {
         console.log(`- ${doc.title}`);
         console.log(`  URL: ${doc.url}`);
@@ -253,7 +253,7 @@ Java
 
         public static void main(String[] args) throws Exception {
             FessApiClient client = new FessApiClient();
-            String result = client.search("Fess 検索");
+            String result = client.search("Fess 搜索");
             System.out.println(result);
         }
     }

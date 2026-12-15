@@ -129,7 +129,7 @@ POST /chat
 .. code-block:: json
 
     {
-      "message": "Fessとは何ですか？",
+      "message": "什么是Fess？",
       "session_id": "abc123def456",
       "fields": {
         "label": "news"
@@ -200,14 +200,14 @@ POST /chat
       "response": {
         "status": 0,
         "session_id": "abc123def456",
-        "content": "Fessは全文検索サーバーです。主な特徴として...",
+        "content": "Fess是全文搜索服务器。主要特点包括...",
         "sources": [
           {
             "rank": 1,
-            "title": "Fessの概要",
+            "title": "Fess概述",
             "url": "https://fess.codelibs.org/ja/overview.html",
             "doc_id": "abcdef0123456789",
-            "snippet": "Fessは...",
+            "snippet": "Fess是...",
             "url_link": "https://fess.codelibs.org/ja/overview.html",
             "go_url": "/go/?docId=abcdef0123456789"
           }
@@ -257,7 +257,7 @@ cURL 示例
          -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
-         -d '{"message":"Fessとは何ですか？","session_id":"abc123def456"}'
+         -d '{"message":"什么是Fess？","session_id":"abc123def456"}'
 
 POST /chat/stream
 =================
@@ -311,13 +311,13 @@ SSE 流示例：
 ::
 
     event: phase
-    data: {"phase":"search","status":"start","message":"Searching documents...","keywords":"Fess インストール"}
+    data: {"phase":"search","status":"start","message":"Searching documents...","keywords":"Fess 安装"}
 
     event: chunk
-    data: {"content":"Fessは"}
+    data: {"content":"Fess是"}
 
     event: sources
-    data: {"sources":[{"rank":1,"title":"インストールガイド","url":"https://fess.codelibs.org/ja/install.html"}]}
+    data: {"sources":[{"rank":1,"title":"安装指南","url":"https://fess.codelibs.org/ja/install.html"}]}
 
     event: done
     data: {"session_id":"abc123def456"}
@@ -364,7 +364,7 @@ cURL 示例
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
          --no-buffer \
-         -d '{"message":"Fessの特徴を教えてください"}'
+         -d '{"message":"请介绍一下Fess的功能"}'
 
 DELETE /chat/sessions/{session_id}
 ===================================
