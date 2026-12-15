@@ -85,6 +85,8 @@ When a request arrives, LoadControlFilter processes it in the following order:
 - Paths starting with ``/error`` (error pages)
 - Paths starting with ``/login`` (login pages)
 - ``/api/v1/health`` and ``/api/v2/health`` (health check, so that a container's liveness probe does not fail under high load and restart Fess)
+- ``/robots.txt`` (robots.txt)
+- Paths starting with ``/themes/`` (theme assets)
 - Static resources (``.css``, ``.js``, ``.png``, ``.jpg``, ``.gif``, ``.ico``, ``.svg``, ``.woff``, ``.woff2``, ``.ttf``, ``.eot``)
 
 **For web requests:**

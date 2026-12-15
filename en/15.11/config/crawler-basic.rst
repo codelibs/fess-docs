@@ -548,7 +548,7 @@ The value of ``opensearch.xcontent.string.length.max`` is an integer up to 2,147
 .. warning::
    OpenSearch holds a string as big as the limit in memory each time it parses such a document, and the crawler does the same, so raise the heap of OpenSearch and the crawler as well.
    The same limit applies when the document is indexed, so the extracted text that is indexed has to fit in it too.
-   The upper limit of the size of the file to crawl is a separate setting (see `Maximum File Size to Index`_).
+   The upper limit of the size of the file to crawl is a separate setting (see `Maximum File Size to Retrieve`_).
 
 Word Length Restrictions
 =========================

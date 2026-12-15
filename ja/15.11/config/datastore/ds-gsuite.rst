@@ -175,7 +175,7 @@ Google Workspaceコネクタは、Google Drive（旧G Suite）からファイル
      - Google Drive API検索クエリ文字列。差分クロールで使用する変更フィードには適用されません
    * - ``corpora``
      - いいえ
-     - 検索対象のコーパス。デフォルト: ``allDrives`` 。 ``crawl_target=legacy`` でのみ使用されるため、デフォルトのクロール対象では効果がありません。 ``shared_drives`` は各ドライブを ``drive`` で、 ``users`` は各マイドライブを ``user`` で列挙します
+     - 検索対象のコーパス。デフォルト: ``allDrives`` 。 ``crawl_target=legacy`` でのみ使用されるため、デフォルトのクロール対象では効果がありません。 ``shared_drives`` は各ドライブを ``drive`` で、 ``users`` は各マイドライブを ``user`` で列挙し、いずれも固定です
    * - ``spaces``
      - いいえ
      - 検索対象とするスペース（Google Drive APIの ``spaces`` パラメーター。例: ``drive``、``appDataFolder``）。デフォルトは未指定（API既定値）。 ``crawl_target=legacy`` と ``users`` で使用され、 ``shared_drives`` では無視されます

@@ -107,7 +107,7 @@ OpenAI連携機能はプラグインとして提供されています。使用�
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 使用するモデル
-    rag.llm.openai.model=gpt-5-mini
+    rag.llm.openai.model=gpt-6-luna
 
 推奨構成（本番環境）
 --------------------
@@ -164,7 +164,7 @@ OpenAIクライアントで使用可能なすべての設定項目です。 ``ra
      - fess_config.properties
    * - ``rag.llm.openai.model``
      - 使用するモデル名
-     - ``gpt-5-mini``
+     - ``gpt-6-luna``
      - fess_config.properties
    * - ``rag.llm.openai.api.url``
      - APIのベースURL

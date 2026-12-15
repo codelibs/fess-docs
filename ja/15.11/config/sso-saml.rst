@@ -334,6 +334,20 @@ Keycloakのアカウントは既定で複数のレルムロールを持つため
    ``saml.security.allow_deprecated_alg=true`` 、``saml.security.allow_rsa_1_5=true``）、
    SAMLの設定を読み込んだ時点で ``Insecure SAML settings: ...`` という警告がログに出力されます。
 
+.. list-table::
+   :header-rows: 1
+   :widths: 35 45 20
+
+   * - プロパティ
+     - 説明
+     - デフォルト
+   * - ``saml.session.end_with_idp``
+     - IdPのセッションが終了したら |Fess| のログインも終了する。Assertionの ``SessionNotOnOrAfter`` に ``saml.security.clock_drift`` を加えた時刻に終了します。``false`` で無効
+     - ``true``
+
+.. note::
+   IdPが ``SessionNotOnOrAfter`` を指定しない場合、この設定は働きません。IdPのセッションの上限が短い場合（Keycloakの既定は10時間）、以前より早くログアウトされることがあります。IdP側でログアウトしても、 |Fess| のログインはこの時刻まで続きます。この理由でログインが終了すると、監査ログに理由 ``idp_session_ended`` の ``SESSION_END`` が記録されます（ :doc:`../install/security` を参照）。
+
 署名の設定
 ----------
 
@@ -377,20 +391,6 @@ Keycloakのアカウントは既定で複数のレルムロールを持つため
    シングルログアウトサービス（``/sso/logout``）は、リダイレクトバインディング（GET）とPOSTバインディングを受け付けます。
    IdP側にも、POSTバインディング用として ``/sso/logout`` のURLを登録してください。
    IdPがAssertion Consumer ServiceにPOSTしてくるLogoutResponseは認識されません。
-
-.. list-table::
-   :header-rows: 1
-   :widths: 35 45 20
-
-   * - プロパティ
-     - 説明
-     - デフォルト
-   * - ``saml.session.end_with_idp``
-     - IdPのセッションが終了したら |Fess| のログインも終了する。Assertionの ``SessionNotOnOrAfter`` に ``saml.security.clock_drift`` を加えた時刻に終了します。``false`` で無効
-     - ``true``
-
-.. note::
-   IdPが ``SessionNotOnOrAfter`` を指定しない場合、この設定は働きません。IdPのセッションの上限が短い場合（Keycloakの既定は10時間）、以前より早くログアウトされることがあります。IdP側でログアウトしても、 |Fess| のログインはこの時刻まで続きます。この理由でログインが終了すると、監査ログに理由 ``idp_session_ended`` の ``SESSION_END`` が記録されます（ :doc:`../install/security` を参照）。
 
 暗号化の設定
 ------------

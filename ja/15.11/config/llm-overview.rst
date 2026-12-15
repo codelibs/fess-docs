@@ -68,12 +68,12 @@ AI検索モードの検索ステップを含むすべての検索でRank Fusion�
      - なし（ローカル）
      - ローカル / セルフホスト — 質問とドキュメントはホスト内に留まります
    * - OpenAI（ ``openai`` ）
-     - ``gpt-5-mini``
+     - ``gpt-6-luna``
      - ``https://api.openai.com/v1``
      - ``Authorization: Bearer`` （ ``rag.llm.openai.api.key`` ）
      - クラウド — 質問と取得されたドキュメントがOpenAIに送信されます
    * - Google Gemini（ ``gemini`` ）
-     - ``gemini-3.1-flash-lite-preview``
+     - ``gemini-3.5-flash-lite``
      - ``https://generativelanguage.googleapis.com/v1beta``
      - ``x-goog-api-key`` （ ``rag.llm.gemini.api.key`` ）
      - クラウド — 質問と取得されたドキュメントがGoogleに送信されます
