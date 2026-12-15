@@ -364,7 +364,7 @@ OpenAI客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
 - ``504`` Gateway Timeout
 
 重试时采用指数退避（基准值 ``rag.llm.openai.retry.base.delay.ms`` 毫秒、最多 ``rag.llm.openai.retry.max`` 次、带±20%抖动）进行等待。
-当服务器返回 ``Retry-After`` 头（整数秒，最大限制为 ``600`` 秒）时，该值优先于指数退避使用。这遵循OpenAI官方指南。
+当服务器返回 ``Retry-After`` 响应头（整数秒，最大限制为 ``600`` 秒）时，该值优先于指数退避使用。这遵循OpenAI官方指南。
 
 需要注意， ``IOException`` （连接超时、套接字重置、DNS失败）不会被重试。因为请求可能已到达服务器，重试可能导致重复计费。
 对于流式请求，仅初次连接会被重试，响应主体接收开始后发生的错误会立即向上传播。
@@ -398,7 +398,7 @@ URL日志中的认证信息屏蔽
 
 输出到日志的URL中，包含认证信息的查询参数（ ``api_key`` 、 ``apikey`` 、 ``api-key`` 、 ``key`` 、 ``token`` 、 ``access_token`` 、 ``access-token``，不区分大小写）会自动用 ``***`` 进行屏蔽。
 
-OpenAI官方端点（ ``https://api.openai.com`` ）通过 ``Authorization: Bearer`` 头进行认证，URL中不包含认证信息。但当将以查询参数接受认证信息的自定义代理（部分Azure部署、vLLM网关等）设置到 ``rag.llm.openai.api.url`` 时，该机制也能防止API密钥泄露到日志中。
+OpenAI官方端点（ ``https://api.openai.com`` ）通过 ``Authorization: Bearer`` 请求头进行认证，URL中不包含认证信息。但当将以查询参数接受认证信息的自定义代理（部分Azure部署、vLLM网关等）设置到 ``rag.llm.openai.api.url`` 时，该机制也能防止API密钥泄露到日志中。
 
 推理模型支持
 ==============
@@ -457,7 +457,7 @@ OpenAI官方端点（ ``https://api.openai.com`` ）通过 ``Authorization: Bear
 Docker环境
 ----------
 
-官方 `docker-fess <https://github.com/codelibs/docker-fess>`__ 仓库附带了 OpenAI 用的
+官方 `docker-fess <https://github.com/codelibs/docker-fess>`__ 仓库包含了 OpenAI 用的
 overlay 文件 ``compose-openai.yaml``\ 。最小步骤：
 
 ::

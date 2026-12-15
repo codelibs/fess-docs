@@ -7,7 +7,7 @@
 
 .. note::
 
-   |Fess| 不包含搜索引擎。需要单独准备 OpenSearch 服务器，下面的步骤将进行构建。
+   |Fess| 不包含搜索引擎。需要单独准备 OpenSearch 服务器，下面的步骤也包含其搭建方法。
 
 前提条件
 ============
@@ -84,7 +84,7 @@
 
 .. tip::
 
-   |Fess| 附带的 ``bin/fess-setup`` 可以一条命令完成下面的步骤 1 到 3：将 OpenSearch 下载并解压到 |Fess| 目录下的 ``opensearch/`` 中，安装所需插件，并向其 ``config/opensearch.yml`` 添加 ``configsync.config_path`` 和 ``plugins.security.disabled: true``\ 。请先按照步骤 2 的说明解压 |Fess| 的 ZIP。
+   |Fess| 内置的 ``bin/fess-setup`` 可以一条命令完成下面的步骤 1 到 3：将 OpenSearch 下载并解压到 |Fess| 目录下的 ``opensearch/`` 中，安装所需插件，并向其 ``config/opensearch.yml`` 添加 ``configsync.config_path`` 和 ``plugins.security.disabled: true``\ 。请先按照步骤 2 的说明解压 |Fess| 的 ZIP。
 
    ::
 

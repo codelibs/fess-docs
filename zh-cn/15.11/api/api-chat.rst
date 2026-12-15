@@ -54,7 +54,7 @@ Chat API 是用于以编程方式访问 |Fess| AI 搜索模式（RAG 聊天）�
 认证与 CSRF
 ===========
 
-Chat API 的所有端点均为修改状态的请求（\ ``POST`` / ``DELETE``\ ），因此需要携带 ``X-Fess-CSRF-Token`` 头。
+Chat API 的所有端点均为修改状态的请求（\ ``POST`` / ``DELETE``\ ），因此需要携带 ``X-Fess-CSRF-Token`` 请求头。
 有关 CSRF 令牌的获取方式及认证与会话的详情，请参阅 :doc:`api-overview`。
 
 速率限制
@@ -66,7 +66,7 @@ Chat API 的所有端点均为修改状态的请求（\ ``POST`` / ``DELETE``\ �
 - 配置键：\ ``api.chat.rate.limit.per.user.per.minute``
 - 将值设置为 ``0`` 以下时，速率限制将被禁用。
 
-超过速率限制时，返回 ``rate_limited`` 错误（HTTP 429）。\ ``Retry-After`` 头将设为固定值 ``60``\ （秒）。
+超过速率限制时，返回 ``rate_limited`` 错误（HTTP 429）。\ ``Retry-After`` 响应头将设为固定值 ``60``\ （秒）。
 该速率限制由 ``POST /chat`` 、 ``POST /chat/stream`` 、 ``DELETE /chat/sessions/{session_id}`` 共享。
 
 .. note::
@@ -243,7 +243,7 @@ HTTP 状态码
    * - 503
      - LLM 不可用（``service_unavailable``\ ）。\ ``error.details.error_code`` 为 ``rate_limit``\ 、\ ``service_unavailable``\ 、\ ``connection_error``\ 、\ ``timeout``\ 、\ ``auth_error`` 或 ``model_not_found``\ 。
 
-LLM 失败时，\ ``error.details.error_code`` 中是 LLM 的错误码，与 ``POST /chat/stream`` 的 ``error`` 事件中的错误码相同。LLM 的速率限制返回 503 而不是 429，这些 503 响应不带 ``Retry-After`` 头。并非由 LLM 引起的 500 没有 ``details``\ 。\ ``message`` 中从不包含失败的具体内容。
+LLM 失败时，\ ``error.details.error_code`` 中是 LLM 的错误码，与 ``POST /chat/stream`` 的 ``error`` 事件中的错误码相同。LLM 的速率限制返回 503 而不是 429，这些 503 响应不带 ``Retry-After`` 响应头。并非由 LLM 引起的 500 没有 ``details``\ 。\ ``message`` 中从不包含失败的具体内容。
 
 cURL 示例
 ---------
@@ -470,7 +470,7 @@ cURL 示例
 使用 Chat API 时的安全注意事项：
 
 1. **认证**：v2 API 采用基于会话的认证方式。详情请参阅 :doc:`api-overview`。
-2. **CSRF**：修改状态的请求需要携带 ``X-Fess-CSRF-Token`` 头。
+2. **CSRF**：修改状态的请求需要携带 ``X-Fess-CSRF-Token`` 请求头。
 3. **速率限制**：为防止 DoS 攻击，适用每用户速率限制（默认 30 次/分钟）。配置键为 ``api.chat.rate.limit.per.user.per.minute``\ 。
 
 参考信息

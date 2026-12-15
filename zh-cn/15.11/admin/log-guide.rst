@@ -74,7 +74,7 @@ searchlog.log
 gc-crawler.log
 ::::::::::::::
 
-记录爬虫进程的GC日志（由默认的"Default Crawler"任务输出）。
+记录爬虫进程的GC日志（由默认的"Default Crawler"作业输出）。
 
 gc-fess.log
 :::::::::::

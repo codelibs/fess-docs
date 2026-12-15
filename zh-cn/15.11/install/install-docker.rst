@@ -141,7 +141,7 @@ Compose 文件及启动步骤由 `docker-fess <https://github.com/codelibs/docke
      - 不会生成
      - 不会生成
 
-无论使用哪种镜像，HTML 页面的缩略图都是根据页面中的图片生成的。要显示缩略图，还需要在管理页面的常规设置中启用缩略图显示。详情请参阅 :doc:`../config/crawler-thumbnail` 。
+无论使用哪种镜像，HTML 页面的缩略图都是根据页面中的图片生成的。要显示缩略图，还需要在管理界面的通用设置中启用缩略图显示。详情请参阅 :doc:`../config/crawler-thumbnail` 。
 
 .. warning::
 
@@ -192,10 +192,10 @@ Compose 文件及启动步骤由 `docker-fess <https://github.com/codelibs/docke
 
 启动完成后，访问以下 URL：
 
-- **搜索页面**：http://localhost:8080/
-- **管理页面**：http://localhost:8080/admin
+- **搜索界面**：http://localhost:8080/
+- **管理界面**：http://localhost:8080/admin
 
-搜索页面使用 |Fess| 内置的主题 ``bootstrap`` 。要更改其外观，请参阅 :doc:`../admin/theme-guide` 。
+搜索界面使用 |Fess| 内置的主题 ``bootstrap`` 。要更改其外观，请参阅 :doc:`../admin/theme-guide` 。
 
 默认管理员账号：
 
@@ -213,7 +213,7 @@ Compose 文件及启动步骤由 `docker-fess <https://github.com/codelibs/docke
 ============================
 
 自 |Fess| 15.6 起，AI 搜索模式（RAG Chat）功能已拆分为 ``fess-llm-*`` 插件。
-官方 `docker-fess <https://github.com/codelibs/docker-fess>`__ 仓库中附带了面向主要 LLM 提供商的 overlay 文件。
+官方 `docker-fess <https://github.com/codelibs/docker-fess>`__ 仓库中包含面向主要 LLM 提供商的 overlay 文件。
 
 .. list-table::
    :header-rows: 1
@@ -260,14 +260,14 @@ Ollama 会直接使用 ``rag.llm.name`` 的默认值 (``ollama``)，因此无需
 
 .. tip::
 
-   启动后，可以在管理界面「系统 > 全局设置」的设置页面中更改所使用的 LLM 提供商 (``rag.llm.name``)
+   启动后，可以在管理界面「系统 > 通用」的设置界面中更改所使用的 LLM 提供商 (``rag.llm.name``)
    以及各提供商专属的设置。但这些更改会保存到容器内的配置文件中，一旦重新创建容器（先执行 ``docker compose down`` 再执行 ``up``），这些更改就会丢失。
    如需持久化保存设置，请像上面的示例一样在 Compose 文件的 ``FESS_JAVA_OPTS`` 中指定。
 
 数据持久化
 ==========
 
-|Fess| 的数据（索引、抓取的文档、用户信息、设置等）全部保存在 OpenSearch 中。
+|Fess| 的数据（索引、已爬取的文档、用户信息、设置等）全部保存在 OpenSearch 中。
 这些数据会持久化保存在 OpenSearch 的卷中，因此即使删除容器，数据也会被保留。
 Fess 本体（``fess01``）的容器本身不保存状态，也没有专用的卷。
 
@@ -396,9 +396,9 @@ Fess 本体（``fess01``）的容器本身不保存状态，也没有专用的�
 .. note::
 
    由于 ``/opt/fess`` 会被添加到类路径开头，放置在此处的 ``fess_config.properties``
-   会优先于镜像自带的 ``/etc/fess/fess_config.properties``\ 。
+   会优先于镜像内置的 ``/etc/fess/fess_config.properties``\ 。
    属性文件是按文件为单位加载的，不会按配置项逐项合并。
-   文件中缺少的配置项不会导致 |Fess| 无法启动：它会使用该版本自带的默认值，并为每个缺少的配置项在日志中输出一条警告。
+   文件中缺少的配置项不会导致 |Fess| 无法启动：它会使用该版本内置的默认值，并为每个缺少的配置项在日志中输出一条警告。
    因此，只包含想要更改的配置项的文件同样可以使用。若要避免这些警告，请像步骤 2 那样从完整文件开始。
    如果只想更改部分配置项，请使用下面的「方法 2」。
    如果同一配置项既写在此文件中，又通过「方法 2」的 ``-Dfess.config.`` 指定，则使用 ``-D`` 指定的值。
@@ -453,7 +453,7 @@ Fess 本体（``fess01``）的容器本身不保存状态，也没有专用的�
 
    如果要连接到已启用认证的 OpenSearch，还需要指定 ``SEARCH_ENGINE_USERNAME`` 和 ``SEARCH_ENGINE_PASSWORD``\ 。
 
-其他 Overlay 与构成
+其他 Overlay 与配置
 -------------------
 
 ``docker-fess`` 仓库中除上述内容外，还包含按用途划分的 Compose 文件和目录。
@@ -469,11 +469,11 @@ Fess 本体（``fess01``）的容器本身不保存状态，也没有专用的�
    * - ``compose-minio.yaml``
      - 添加 MinIO（对象存储），并将其用作 Fess 存储功能的保存位置
    * - ``vanilla/``
-     - 与不含 CodeLibs 插件的原生 OpenSearch 组合使用的构成（ ``SEARCH_ENGINE_TYPE=vanilla`` ，需要 Fess 15.9 及更高版本的镜像，更早的镜像请使用 ``cloud`` ）。词典管理等部分功能不可用（请参阅 :doc:`../config/search-engine-type` ）
+     - 与不含 CodeLibs 插件的原生 OpenSearch 组合使用的配置（ ``SEARCH_ENGINE_TYPE=vanilla`` ，需要 Fess 15.9 及更高版本的镜像，更早的镜像请使用 ``cloud`` ）。词典管理等部分功能不可用（请参阅 :doc:`../config/search-engine-type` ）
    * - ``snapshot/``
-     - 使用开发版（snapshot）镜像的构成（包括集群构成以及与 Elasticsearch 8 的组合）
+     - 使用开发版（snapshot）镜像的配置（包括集群配置以及与 Elasticsearch 8 的组合）
    * - ``multi-instance/``
-     - 启动多个共享同一个 OpenSearch 的 Fess 实例的构成
+     - 启动多个共享同一个 OpenSearch 的 Fess 实例的配置
 
 Docker 网络配置
 ---------------
@@ -584,18 +584,18 @@ Linux 的情况::
 Q: 下载镜像需要多少磁盘空间？
 -----------------------------
 
-A：Fess 和 OpenSearch 的镜像会在首次启动时下载，合计需要几 GB 左右的磁盘空间。
+A: Fess 和 OpenSearch 的镜像会在首次启动时下载，合计需要几 GB 左右的磁盘空间。
 根据网络环境的不同，下载可能需要较长时间。
 
 Q: 可以在 Kubernetes 上运行吗？
 -------------------------------
 
-A：可以。可以使用 ``kompose`` 等工具将 Docker Compose 文件转换为 Kubernetes 清单，也可以自行编写清单进行运维（官方未提供 Helm chart）。
+A: 可以。可以使用 ``kompose`` 等工具将 Docker Compose 文件转换为 Kubernetes 清单，也可以自行编写清单进行运维（官方未提供 Helm chart）。
 
 Q: 如何更新容器？
 -----------------
 
-A：按以下步骤进行更新：
+A: 按以下步骤进行更新：
 
 1. 获取最新的 Compose 文件
 2. 停止容器::
@@ -613,6 +613,6 @@ A：按以下步骤进行更新：
 Q: 可以配置多节点吗？
 ---------------------
 
-A：可以。可以参考 ``docker-fess`` 仓库中的 ``snapshot/compose-cluster.yaml``，将 OpenSearch 配置为多个节点，也可以参考 ``multi-instance/``，配置多个共享同一个 OpenSearch 的 Fess 实例。
+A: 可以。可以参考 ``docker-fess`` 仓库中的 ``snapshot/compose-cluster.yaml``，将 OpenSearch 配置为多个节点，也可以参考 ``multi-instance/``，配置多个共享同一个 OpenSearch 的 Fess 实例。
 不过，在生产环境中建议使用 Kubernetes 等编排工具。
 在负载均衡器之后运行多个 |Fess| 实例时，请参阅 :doc:`../config/session-store` 了解如何在它们之间共享HTTP会话。

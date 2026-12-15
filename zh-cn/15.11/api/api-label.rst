@@ -95,7 +95,7 @@ HTTP 方法            GET
    * - 401 Unauthorized
      - 需要认证时（登录必需设置有效且调用方为匿名，或请求携带了未注册或已过期的访问令牌）。 ``error.code`` 为 ``auth_required``\ 。
    * - 405 Method Not Allowed
-     - 指定了 GET 以外的 HTTP 方法时。\ ``error.code`` 为 ``method_not_allowed``\ ，响应中会附带 ``Allow: GET`` 头。
+     - 指定了 GET 以外的 HTTP 方法时。\ ``error.code`` 为 ``method_not_allowed``\ ，响应中会附带 ``Allow: GET`` 响应头。
    * - 500 Internal Server Error
      - 发生服务器内部错误时。\ ``error.code`` 为 ``internal_error``\ 。
 

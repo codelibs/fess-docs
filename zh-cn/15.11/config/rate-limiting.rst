@@ -40,7 +40,7 @@ HTTP请求的速率限制
 
 - 超过速率限制的请求返回HTTP 429 (Too Many Requests)
 - 因超过限制而被阻止的IP地址，以及阻止IP列表中的IP地址的请求返回HTTP 403 (Forbidden)
-- 响应体为JSON（429 为 ``{"error":"rate_limit_exceeded",...,"retry_after":60}``，403 为 ``{"error":"ip_blocked",...}``）。429 附带 ``Retry-After`` 头
+- 响应体为JSON（429 为 ``{"error":"rate_limit_exceeded",...,"retry_after":60}``，403 为 ``{"error":"ip_blocked",...}``）。429 附带 ``Retry-After`` 响应头
 - 限制按IP地址应用
 - 每个IP从首次请求开始计算窗口，窗口时间过后计数重置（固定窗口方式）
 - 超过限制时，该IP会被阻止 ``rate.limit.block.duration.ms`` 所指定的时间
@@ -145,7 +145,7 @@ Visit-time
 429/503 响应时的退避
 --------------------
 
-当服务器返回 ``429 Too Many Requests`` 或 ``503 Service Unavailable`` 时，会暂时停止对该源的访问，并最多重试该 URL 3 次。等待时间在有 ``Retry-After`` 头时为该值，否则为从 10 秒开始的指数增长时间（最长 5 分钟）。最后一次重试也失败时，会在 ``fess-crawler.log`` 中输出 WARN。
+当服务器返回 ``429 Too Many Requests`` 或 ``503 Service Unavailable`` 时，会暂时停止对该源的访问，并最多重试该 URL 3 次。等待时间在有 ``Retry-After`` 响应头时为该值，否则为从 10 秒开始的指数增长时间（最长 5 分钟）。最后一次重试也失败时，会在 ``fess-crawler.log`` 中输出 WARN。
 
 无法获取 robots.txt 时
 ----------------------
@@ -206,7 +206,7 @@ Visit-time
 ============
 
 登录除上述限制外，还有通过 ``theme.api.login.*`` 设置的单独的次数限制。
-从 15.10 起，``/api/v2/auth/login`` 与登录页面（``/login/``）的登录表单共用同一限制和锁定。
+从 15.10 起，``/api/v2/auth/login`` 与登录界面（``/login/``）的登录表单共用同一限制和锁定。
 每次尝试会占用该客户端IP每分钟限额（默认值为 ``10``）中的一个名额，登录成功后会归还。
 同一IP地址的尝试超过上限时，该IP地址将被锁定 ``theme.api.login.lockout.seconds`` （默认值为 ``900``）秒，在此期间即使使用正确的凭据也无法登录。
 因此，如果同一IP地址在成功之前出现超过上限的尝试（例如同时登录），该地址将被锁定。
@@ -250,8 +250,8 @@ Visit-time
 
 .. note::
    使用反向代理时，请将代理的IP地址设置在 ``rate.limit.trusted.proxies`` 中。
-   仅从信任的代理发出的请求，才会从X-Forwarded-For和X-Real-IP头获取客户端IP。
-   当 X-Forwarded-For 被拆分为多个头部行时（例如代理像 HAProxy 的 ``option forwardfor`` 那样添加自己的一行），
+   仅从信任的代理发出的请求，才会从X-Forwarded-For和X-Real-IP 请求头获取客户端IP。
+   当 X-Forwarded-For 被拆分为多个请求头行时（例如代理像 HAProxy 的 ``option forwardfor`` 那样添加自己的一行），
    15.10 及以后版本会按接收顺序连接所有行，从右向左读取，并将第一个不是信任代理的地址作为客户端IP。
    15.9 及之前只读取第一行，即客户端发送的那一行。
 

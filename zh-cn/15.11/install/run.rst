@@ -11,7 +11,7 @@
 
 .. tip::
 
-   首次启动之前，请运行 ``bin/fess-setup init``，在 ``fess_config.properties`` 中设置 ``admin`` 用户的初始密码和加密密钥（``app.cipher.key``）。如果加密密钥仍是随附的值，|Fess| 会在启动时向 ``fess.log`` 输出警告。参见 :doc:`fess-setup` 和 :doc:`security`。
+   首次启动之前，请运行 ``bin/fess-setup init``，在 ``fess_config.properties`` 中设置 ``admin`` 用户的初始密码和加密密钥（``app.cipher.key``）。如果加密密钥仍是内置的值，|Fess| 会在启动时向 ``fess.log`` 输出警告。参见 :doc:`fess-setup` 和 :doc:`security`。
 
 启动方法
 ========
@@ -59,7 +59,7 @@ ZIP 版的情况
 
    启动可能需要几分钟。
    可以在 ``logs/`` 目录的日志文件中确认启动状态。``fess.log`` 记录 |Fess| 本身的消息，
-   ``server_0.log`` 记录内嵌 Tomcat 的消息（包括启动完成消息）。
+   ``server_0.log`` 记录内置 Tomcat 的消息（包括启动完成消息）。
 
 .. important::
 
@@ -158,7 +158,7 @@ Docker 版的情况
 
     http://localhost:8080/
 
-如果正常启动，会显示 Fess 的搜索页面。
+如果正常启动，会显示 Fess 的搜索界面。
 
 在命令行确认::
 
@@ -201,25 +201,25 @@ Docker 版::
 
 访问以下 URL 确认 Web 界面。
 
-搜索页面
+搜索界面
 --------
 
-**URL**: http://localhost:8080/
+**URL**：http://localhost:8080/
 
-显示 Fess 的搜索页面。初始状态下，由于未进行爬取配置，不会显示搜索结果。
+显示 Fess 的搜索界面。初始状态下，由于未进行爬取配置，不会显示搜索结果。
 
-搜索页面使用 |Fess| 内置的主题 ``bootstrap`` 。要更改其外观，可以在管理页面的「系统」→「主题」中或使用
+搜索界面使用 |Fess| 内置的主题 ``bootstrap`` 。要更改其外观，可以在管理界面的「系统」→「主题」中或使用
 ``bin/fess-setup install theme <name>`` （参见 :doc:`fess-setup` ）安装其他主题，也可以复制内置主题并修改副本（参见 :ref:`theme-customize-bundled` ）。
 
-管理页面
+管理界面
 --------
 
-**URL**: http://localhost:8080/admin
+**URL**：http://localhost:8080/admin
 
 默认管理员账号：
 
-- **用户名**: ``admin``
-- **密码**: ``admin``
+- **用户名**：``admin``
+- **密码**：``admin``
 
 .. warning::
 
@@ -231,14 +231,14 @@ Docker 版::
 初始设置
 ==============
 
-登录管理页面后，进行以下初始配置。
+登录管理界面后，进行以下初始配置。
 
 步骤 1: 更改管理员密码
 -------------------------------
 
 如果首次登录时已设置了新密码，可以跳过此步骤。
 
-1. 登录管理页面（http://localhost:8080/admin）
+1. 登录管理界面（http://localhost:8080/admin）
 2. 点击左侧菜单的「用户」→「用户」
 3. 点击 ``admin`` 用户
 4. 在 [密码] 字段输入新密码
@@ -261,14 +261,14 @@ Docker 版::
 
 创建要爬取的网站或文件系统的配置。
 
-1. 点击左侧菜单的「爬虫」→「网页」
+1. 点击左侧菜单的「爬虫」→「Web」
 2. 点击「新建」按钮
 3. 输入必要信息：
 
-   - **名称**: 爬取配置的名称（例：公司网站）
-   - **URL**: 要爬取的目标 URL（例：https://www.example.com/）。如需指定多个 URL，请每行输入一个 URL
-   - **最大访问数**: 爬取文档数的上限（可选）
-   - **间隔**: 各次访问之间的等待时间（毫秒；默认值：``10000``）
+   - **名称**：爬取配置的名称（例：公司网站）
+   - **URL**：要爬取的目标 URL（例：https://www.example.com/）。如需指定多个 URL，请每行输入一个 URL
+   - **最大访问数**：爬取文档数的上限（可选）
+   - **间隔**：各次访问之间的等待时间（毫秒；默认值：``10000``）
 
    .. note::
 
@@ -286,7 +286,7 @@ Docker 版::
 步骤 4: 确认搜索
 -------------------
 
-1. 访问搜索页面（http://localhost:8080/）
+1. 访问搜索界面（http://localhost:8080/）
 2. 输入搜索关键词
 3. 确认显示搜索结果
 
@@ -331,7 +331,7 @@ ZIP 版请编辑 ``bin/fess.in.sh``，RPM 版请编辑 ``/etc/sysconfig/fess``�
      - JVM 堆新生代的大小（``-Xmn``），例如 ``256m``。未设置时由 JVM 决定。
    * - ``FESS_TEMP_PATH``
      - |Fess| 目录下的 ``temp``\ （RPM/DEB 版为 ``/var/tmp/fess``）
-     - 存放临时文件的目录，包括内嵌 Tomcat 的工作目录。运行 |Fess| 的用户必须对其有写入权限。
+     - 存放临时文件的目录，包括内置 Tomcat 的工作目录。运行 |Fess| 的用户必须对其有写入权限。
    * - ``FESS_CONF_PATH``
      - （未设置）\ （RPM/DEB 版为 ``/etc/fess``）
      - 存放配置文件的目录。 ``bin/fess`` 会将该目录添加到类路径开头，并以 ``-Dfess.conf.path`` 传递给 |Fess|\ 。对于 ``lib/classes`` 中的 ``tomcat_config.properties`` 等文件，优先使用该目录中的文件。但在 ZIP 版中，Web 应用程序会先读取 ``app/WEB-INF/classes`` 中的文件，因此放在该目录中的 ``fess_config.properties`` 无法覆盖 ``app/WEB-INF/classes`` 中 ``fess_config.properties`` 的值（爬虫等子进程会先于 ``WEB-INF/classes`` 读取该目录）。在 ZIP 版中要修改 ``fess_config.properties`` 时，请编辑 ``app/WEB-INF/classes`` 中的文件。RPM/DEB 版不会在 ``app/WEB-INF/classes`` 中放置 ``fess_config.properties``\ ，只使用 ``/etc/fess`` 中的文件。

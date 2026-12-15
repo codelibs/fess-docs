@@ -57,53 +57,53 @@
 Docker 版
 ---------
 
-**优点:**
+**优点：**
 
 - 设置最快速
 - 无需管理依赖关系
 - 最适合开发环境的构建
 - 容器启动、停止简便
 
-**缺点:**
+**缺点：**
 
 - 需要 Docker 知识
 
-**推荐环境:** 开发环境、评估环境、POC、生产环境
+**推荐环境：** 开发环境、评估环境、POC、生产环境
 
 详情： :doc:`install-docker`
 
 Linux 包版 (ZIP/RPM/DEB)
 ---------------------------------
 
-**优点:**
+**优点：**
 
 - 原生环境的高性能
 - 可作为系统服务管理（RPM/DEB）
 - 可进行细致的定制化
 
-**缺点:**
+**缺点：**
 
 - 需要手动安装 Java 和 OpenSearch
 - 配置较为繁琐
 
-**推荐环境:** 生产环境（推荐使用可作为系统服务管理的 RPM/DEB）、需要定制化的环境
+**推荐环境：** 生产环境（推荐使用可作为系统服务管理的 RPM/DEB）、需要定制化的环境
 
 详情： :doc:`install-linux`
 
 Windows 版 (ZIP)
 ----------------
 
-**优点:**
+**优点：**
 
 - 在 Windows 原生环境中运行
 - 无需安装程序
 
-**缺点:**
+**缺点：**
 
 - 需要手动安装 Java 和 OpenSearch
 - 配置较为繁琐
 
-**推荐环境:** Windows 环境的开发、评估、Windows Server 的生产运维
+**推荐环境：** Windows 环境的开发、评估、Windows Server 的生产运维
 
 详情： :doc:`install-windows`
 
@@ -157,8 +157,8 @@ OpenSearch
 
 使用 OpenSearch 作为搜索引擎。
 
-- **支持版本**: OpenSearch 3.10.1
-- **必需插件**:
+- **支持版本**：OpenSearch 3.10.1
+- **必需插件**：
 
   - opensearch-analysis-fess
   - opensearch-analysis-extension
@@ -223,7 +223,7 @@ Q: 可以从旧版本升级吗？
 
 A: 可以。详情请参阅 :doc:`upgrade`。
 
-Q: 可以使用多个服务器构成吗？
+Q: 可以使用多台服务器部署吗？
 ---------------------------------
 
 A: 可以。Fess 和 OpenSearch 可以在不同的服务器上运行。
@@ -234,20 +234,20 @@ A: 可以。Fess 和 OpenSearch 可以在不同的服务器上运行。
 
 |Fess| 及相关组件可从以下位置下载：
 
-- **Fess**: `下载站点 <https://fess.codelibs.org/zh-cn/downloads.html>`__
-- **OpenSearch**: `Download OpenSearch <https://opensearch.org/downloads.html>`__
-- **Java (Adoptium)**: `Adoptium <https://adoptium.net/>`__
-- **Docker**: `Get Docker <https://docs.docker.com/get-docker/>`__
+- **Fess**：`下载站点 <https://fess.codelibs.org/zh-cn/downloads.html>`__
+- **OpenSearch**：`Download OpenSearch <https://opensearch.org/downloads.html>`__
+- **Java (Adoptium)**：`Adoptium <https://adoptium.net/>`__
+- **Docker**：`Get Docker <https://docs.docker.com/get-docker/>`__
 
 版本信息
 ============
 
 本文档适用于以下版本：
 
-- **Fess**: 15.11.0
-- **OpenSearch**: 3.10.1
-- **Java**: 21 或更高版本
-- **Docker**: 20.10 或更高版本
-- **Docker Compose**: 2.0 或更高版本
+- **Fess**：15.11.0
+- **OpenSearch**：3.10.1
+- **Java**：21 或更高版本
+- **Docker**：20.10 或更高版本
+- **Docker Compose**：2.0 或更高版本
 
 关于旧版本的文档，请参阅各版本的文档。

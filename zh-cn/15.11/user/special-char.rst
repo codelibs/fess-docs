@@ -86,4 +86,4 @@
 - :doc:`search-wildcard` - 通配符检索
 - :doc:`search-fuzzy` - 模糊检索
 - :doc:`search-proximity` - 邻近检索
-- :doc:`advanced-search` - 高级检索
+- :doc:`advanced-search` - 高级搜索

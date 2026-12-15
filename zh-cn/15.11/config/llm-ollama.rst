@@ -489,7 +489,7 @@ gpt-oss等部分模型会忽略布尔形式的 ``think`` 标志，需要使用 `
 Docker配置
 ----------
 
-|Fess| 官方的 `docker-fess <https://github.com/codelibs/docker-fess>`__ 中附带了Ollama用的overlay文件 ``compose-ollama.yaml``\ 。最小步骤如下。
+|Fess| 官方的 `docker-fess <https://github.com/codelibs/docker-fess>`__ 中包含了Ollama用的overlay文件 ``compose-ollama.yaml``\ 。最小步骤如下。
 
 ::
 

@@ -19,9 +19,9 @@
 
 必须更改默认管理员密码（``admin`` / ``admin``）。
 
-**步骤:**
+**步骤：**
 
-1. 登录管理页面： http://localhost:8080/admin
+1. 登录管理界面： http://localhost:8080/admin
 2. 点击「用户」→「用户」
 3. 选择 ``admin`` 用户
 4. 设置强密码
@@ -33,9 +33,9 @@
 
 .. note::
 
-   当本地用户使用 ``password.invalid.admin.passwords`` 中列出的密码（默认为 ``admin`` ）登录时，在修改密码之前，该会话只能修改密码。管理页面等页面会跳转到修改密码页面， ``/api/v2`` 返回 ``403 password_change_required`` （参见 :ref:`api-password-change-required` ）。插件提供的 Web API（如 ``/api/v1`` 、 ``/json`` 、 ``/suggest`` 、 ``/mcp`` ）对这样的会话同样返回 ``403 password_change_required`` 。没有会话的请求（例如 Admin API 调用等仅使用访问令牌的请求）不受影响。LDAP 和 SSO 用户不受影响。将 ``password.invalid.admin.passwords`` 留空即可关闭此检查。如果有脚本使用以初始密码登录的会话，请先修改密码。新安装时，也可以在首次启动之前通过 ``bin/fess-setup init`` 或 ``index.user.initial_password`` 设置其他初始密码。
+   当本地用户使用 ``password.invalid.admin.passwords`` 中列出的密码（默认为 ``admin`` ）登录时，在修改密码之前，该会话只能修改密码。管理界面等页面会跳转到修改密码页面， ``/api/v2`` 返回 ``403 password_change_required`` （参见 :ref:`api-password-change-required` ）。插件提供的 Web API（如 ``/api/v1`` 、 ``/json`` 、 ``/suggest`` 、 ``/mcp`` ）对这样的会话同样返回 ``403 password_change_required`` 。没有会话的请求（例如 Admin API 调用等仅使用访问令牌的请求）不受影响。LDAP 和 SSO 用户不受影响。将 ``password.invalid.admin.passwords`` 留空即可关闭此检查。如果有脚本使用以初始密码登录的会话，请先修改密码。新安装时，也可以在首次启动之前通过 ``bin/fess-setup init`` 或 ``index.user.initial_password`` 设置其他初始密码。
 
-**推荐密码策略:**
+**推荐密码策略：**
 
 |Fess| 具备强制密码最小/最大长度及字符类型要求的内置功能。请在 ``fess_config.properties`` 中设置以下属性（括号内为默认值）。
 
@@ -54,7 +54,7 @@
 
 |Fess| 将本地用户的密码保存为哈希。 ``app.password.algorithm`` （默认值： ``bcrypt`` ）选择新设置和修改的密码所用的算法， ``app.password.bcrypt.cost`` （默认值： ``10`` ）设置 BCrypt 的成本。只要 ``app.password.upgrade.enabled`` 为 ``true`` （默认值），保存的哈希较旧的用户（没有 ``{id}`` 前缀的旧哈希、其他算法的哈希或成本较低的 BCrypt 哈希）会在下次成功登录时得到新的哈希。算法是一个组件，因此插件可以提供其他算法（参见 :ref:`webapp-plugin-password-encoder` ）。
 
-字节数限制属于算法。BCrypt 只读取 UTF-8 密码的前 72 字节，因此自 15.10 起，超过 72 字节的密码在设置时（用户管理页面、登录表单中的强制修改密码、 ``/api/v2/auth/password`` 和 Admin API）会被以“密码长度不能超过 72 个字节。”拒绝，与 ``password.max.length`` （默认 100 个字符）允许的长度无关。非 ASCII 字符占用多个字节（大多数日文、中文和韩文字符占 3 字节）。此前以超过 72 字节设置了密码的账户仍可登录，因为验证密码时不应用长度限制。但只比较前 72 字节，因此第 72 字节之后的任何内容都会被接受。设置新的密码（不超过 72 字节）即可消除这一点。
+字节数限制属于算法。BCrypt 只读取 UTF-8 密码的前 72 字节，因此自 15.10 起，超过 72 字节的密码在设置时（用户管理界面、登录表单中的强制修改密码、 ``/api/v2/auth/password`` 和 Admin API）会被以“密码长度不能超过 72 个字节。”拒绝，与 ``password.max.length`` （默认 100 个字符）允许的长度无关。非 ASCII 字符占用多个字节（大多数日文、中文和韩文字符占 3 字节）。此前以超过 72 字节设置了密码的账户仍可登录，因为验证密码时不应用长度限制。但只比较前 72 字节，因此第 72 字节之后的任何内容都会被接受。设置新的密码（不超过 72 字节）即可消除这一点。
 
 **密码更改后的会话：**
 
@@ -67,7 +67,7 @@
 更改加密密钥
 ------------
 
-``fess_config.properties`` 中的 ``app.cipher.key`` 是用于加密爬取设置和数据存储设置中所保存密码的密钥。随附的值（``___change__me___``）是公开的。如果密钥仍是随附的值，|Fess| 会在启动时向 ``fess.log`` 输出警告。如果密钥为空，|Fess| 会中止启动（参见 :ref:`upgrade-1510-cipher-key`）。|Fess| 不会自动更改密钥。
+``fess_config.properties`` 中的 ``app.cipher.key`` 是用于加密爬取设置和数据存储设置中所保存密码的密钥。内置的值（``___change__me___``）是公开的。如果密钥仍是内置的值，|Fess| 会在启动时向 ``fess.log`` 输出警告。如果密钥为空，|Fess| 会中止启动（参见 :ref:`upgrade-1510-cipher-key`）。|Fess| 不会自动更改密钥。
 
 请在首次启动之前，与 ``admin`` 用户的初始密码一起设置::
 
@@ -82,7 +82,7 @@ RPM / DEB 包请运行 ``/usr/share/fess/bin/fess-setup init``。命令会生成
 启用 OpenSearch 安全插件
 --------------------------------------
 
-**步骤:**
+**步骤：**
 
 1. 从 ``opensearch.yml`` 中删除或注释掉以下行::
 
@@ -166,14 +166,14 @@ Nginx 配置示例::
 
 仅开放必要的端口，关闭不必要的端口。
 
-**应开放的端口:**
+**应开放的端口：**
 
 - **8080**\ （或 HTTPS 的 443）： |Fess| Web 界面（如需要外部访问）
-- **22**: SSH（仅限管理用，仅允许可信 IP 地址）
+- **22**：SSH（仅限管理用，仅允许可信 IP 地址）
 
-**应关闭的端口:**
+**应关闭的端口：**
 
-- **9200, 9300**: OpenSearch（仅限内部通信，阻止外部访问）
+- **9200, 9300**：OpenSearch（仅限内部通信，阻止外部访问）
 
 Linux (firewalld) 配置示例::
 
@@ -188,7 +188,7 @@ IP 地址限制::
 访问控制设置
 ----------------
 
-考虑将管理页面的访问限制为特定 IP 地址。
+考虑将管理界面的访问限制为特定 IP 地址。
 
 Nginx 访问限制示例::
 
@@ -205,20 +205,20 @@ Nginx 访问限制示例::
 
 |Fess| 预置了两个角色。
 
-- ``admin``: 可执行包括管理页面在内的所有操作的管理员角色
-- ``guest``: 分配给未登录（匿名）用户的角色
+- ``admin``：可执行包括管理界面在内的所有操作的管理员角色
+- ``guest``：分配给未登录（匿名）用户的角色
 
-除此之外的角色可以在管理页面中自由创建。\ |Fess| 中的角色只是一个仅有名称的标签，主要用于搜索结果的访问控制（决定用户可以查看哪些文档）。但是，名称为 ``admin-`` 后接管理页面名称的角色（例如 ``admin-user`` 或 ``admin-scheduler``）是打开相应管理页面的权限；带有 ``-view`` 的角色（例如 ``admin-user-view``）仅允许只读访问。
+除此之外的角色可以在管理界面中自由创建。\ |Fess| 中的角色只是一个仅有名称的标签，主要用于搜索结果的访问控制（决定用户可以查看哪些文档）。但是，名称为 ``admin-`` 后接管理界面名称的角色（例如 ``admin-user`` 或 ``admin-scheduler``）是打开相应管理界面的权限；带有 ``-view`` 的角色（例如 ``admin-user-view``）仅允许只读访问。
 
 .. warning::
 
-   ``admin-*`` 角色用于将日常使用的管理页面分配给不同的运维人员，但它并不是权限边界。例如，拥有 ``admin-user`` 的用户可以将包括管理员角色在内的任意现有角色授予任意用户；``admin-accesstoken`` 可以颁发带有 ``Radmin-api`` 权限（可使用 Admin API 的全部功能）的访问令牌；``admin-scheduler`` 可以在服务器上执行脚本作业；``admin-plugin`` 可以安装插件。请将所有 ``admin-*`` 角色视同管理员角色（``authentication.admin.roles``，默认值为 ``admin``），仅授予受信任的运维人员。
+   ``admin-*`` 角色用于将日常使用的管理界面分配给不同的运维人员，但它并不是权限边界。例如，拥有 ``admin-user`` 的用户可以将包括管理员角色在内的任意现有角色授予任意用户；``admin-accesstoken`` 可以颁发带有 ``Radmin-api`` 权限（可使用 Admin API 的全部功能）的访问令牌；``admin-scheduler`` 可以在服务器上执行脚本作业；``admin-plugin`` 可以安装插件。请将所有 ``admin-*`` 角色视同管理员角色（``authentication.admin.roles``，默认值为 ``admin``），仅授予受信任的运维人员。
 
 遵循最小权限原则，管理员角色（``admin``）仅应授予执行管理业务的用户，不要授予普通搜索用户。
 
-**步骤:**
+**步骤：**
 
-1. 在管理页面点击「用户」→「角色」
+1. 在管理界面点击「用户」→「角色」
 2. 创建必要的角色
 3. 在「用户」→「用户」中为用户分配角色
 
@@ -256,13 +256,13 @@ Nginx 访问限制示例::
      - 登录表单、登录 API 或 SSO 拒绝登录时。SSO 认证器以异常拒绝登录时也会记录。
    * - ``ACCESS``
      - ``user`` 、 ``path`` 、 ``execute`` 、 ``method`` 、 ``id``
-     - 对管理页面或 Admin API 的请求在执行处理之前到达时。对于 Admin API，是在访问令牌被接受之后。
+     - 对管理界面或 Admin API 的请求在执行处理之前到达时。对于 Admin API，是在访问令牌被接受之后。
    * - ``ACCESS_DENIED``
      - ``user`` 、 ``path``
-     - 对管理页面的请求因用户的角色被拒绝时，或对 Admin API 的请求被访问令牌检查拒绝时（API 返回 HTTP 401）。
+     - 对管理界面的请求因用户的角色被拒绝时，或对 Admin API 的请求被访问令牌检查拒绝时（API 返回 HTTP 401）。
    * - ``UPDATE_PASSWORD``
      - ``user`` 、 ``target``
-     - 密码被更改时。包括用户自己通过登录页面或 ``/api/v2/auth/password`` 更改，以及管理员在用户管理页面或通过 Admin API 为用户设置新密码。
+     - 密码被更改时。包括用户自己通过登录界面或 ``/api/v2/auth/password`` 更改，以及管理员在用户管理界面或通过 Admin API 为用户设置新密码。
    * - ``UPDATE_PERMISSION``
      - ``user`` 、 ``permissions``
      - LDAP 用户的权限被更新时。
@@ -271,13 +271,13 @@ Nginx 访问限制示例::
      - 注册通行密钥（passkey）时。
    * - ``DELETE_PASSKEY``
      - ``user`` 、 ``target`` 、 ``credentialId``
-     - 删除通行密钥时：由用户本人删除，或由管理员在用户管理页面删除。管理员为用户设置新密码时，该用户的所有通行密钥都会被删除，并为每个通行密钥各写入一条记录。
+     - 删除通行密钥时：由用户本人删除，或由管理员在用户管理界面删除。管理员为用户设置新密码时，该用户的所有通行密钥都会被删除，并为每个通行密钥各写入一条记录。
    * - ``SCRIPT_EXECUTION``
      - ``scriptType`` 、 ``source`` 、 ``user`` 、 ``result`` 、 ``script``
      - 脚本被执行时。请参阅 :doc:`../config/scripting-overview` 。
 
 - ``LOGIN_FAILURE``： ``user`` 是输入的用户名， ``class`` 是凭据的类型。SSO 认证器以异常拒绝登录时，尚未确定凭据，因此记录中既没有 ``user`` 也没有 ``class``，也不会写入异常的任何内容。
-- ``ACCESS``： ``user`` 是登录用户（请求带有会话时）。仅使用访问令牌而没有会话调用 Admin API 时，是访问令牌的名称（绝不会记录令牌本身；无法获取名称时为 ``-``）。 ``ACCESS_DENIED`` 的 ``user`` 遵循相同的规则。 ``method`` 是 HTTP 方法。 ``id`` 是请求参数 ``id`` 的值，仅在请求中带有该参数时记录（不会从上传请求中读取）。由于管理页面的表单包含密码和密钥，因此不会记录其他请求参数。
+- ``ACCESS``： ``user`` 是登录用户（请求带有会话时）。仅使用访问令牌而没有会话调用 Admin API 时，是访问令牌的名称（绝不会记录令牌本身；无法获取名称时为 ``-``）。 ``ACCESS_DENIED`` 的 ``user`` 遵循相同的规则。 ``method`` 是 HTTP 方法。 ``id`` 是请求参数 ``id`` 的值，仅在请求中带有该参数时记录（不会从上传请求中读取）。由于管理界面的表单包含密码和密钥，因此不会记录其他请求参数。
 - ``ACCESS_DENIED``：对于被拒绝的 Admin API 请求，仅记录请求路径。访问令牌及传递它的参数都不会被记录。
 - ``REGISTER_PASSKEY`` 和 ``DELETE_PASSKEY``： ``user`` 是执行操作的用户， ``target`` 是拥有该通行密钥的用户的名称。 ``credentialId`` 是凭据 ID 的前 8 个字符，超过 8 个字符时后面带有 ``...``。通行密钥的密钥本身不会被记录。
 - ``UPDATE_PASSWORD``： ``user`` 是更改密码的用户， ``target`` 是被更改密码的用户的名称。密码及其哈希值不会被记录，被拒绝的更改也不会被记录。
@@ -288,7 +288,7 @@ Nginx 访问限制示例::
 
 请定期应用 |Fess| 和 OpenSearch 的安全更新。
 
-**推荐步骤:**
+**推荐步骤：**
 
 1. 定期确认安全信息
 
@@ -311,7 +311,7 @@ Nginx 访问限制示例::
     $ tar czf fess-backup.tar.gz /etc/fess
     $ gpg --symmetric --cipher-algo AES256 fess-backup.tar.gz
 
-无法通过复制文件的方式一致地备份正在运行的 OpenSearch 的数据目录（``/var/lib/opensearch``）。索引数据请使用 `OpenSearch 快照功能 <https://docs.opensearch.org/latest/tuning-your-cluster/availability-and-recovery/snapshots/index/>`__。|Fess| 的配置数据可以在管理界面的备份页面下载（参见 :doc:`../admin/backup-guide`）。
+无法通过复制文件的方式一致地备份正在运行的 OpenSearch 的数据目录（``/var/lib/opensearch``）。索引数据请使用 `OpenSearch 快照功能 <https://docs.opensearch.org/latest/tuning-your-cluster/availability-and-recovery/snapshots/index/>`__。|Fess| 的配置数据可以在管理界面的备份界面下载（参见 :doc:`../admin/backup-guide`）。
 
 安全最佳实践
 ============================
@@ -335,14 +335,14 @@ Nginx 访问限制示例::
 
 - 定期确认访问日志
 - 检测异常访问模式
-- 定期实施脆弱性扫描
+- 定期实施漏洞扫描
 
-安全头配置
+安全响应头配置
 ------------------------
 
 |Fess| 默认会为 HTML 响应添加 ``X-Frame-Options: SAMEORIGIN``\ （``fess_config.properties`` 中的 ``response.headers``），因此无需在代理中重复添加。
 
-根据需要，在 Nginx 或 Apache 中配置安全头::
+根据需要，在 Nginx 或 Apache 中配置安全响应头::
 
     add_header X-Content-Type-Options "nosniff" always;
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
@@ -356,7 +356,7 @@ Nginx 访问限制示例::
 --------
 
 - [ ] 已更改管理员密码
-- [ ] 已将加密密钥（``app.cipher.key``）从随附的值更改
+- [ ] 已将加密密钥（``app.cipher.key``）从内置的值更改
 - [ ] 已启用 HTTPS
 - [ ] 已更改默认端口号（可选）
 
@@ -364,7 +364,7 @@ Nginx 访问限制示例::
 ----------------------
 
 - [ ] 已用防火墙关闭不必要的端口
-- [ ] 已对管理页面进行 IP 限制（如可能）
+- [ ] 已对管理界面进行 IP 限制（如可能）
 - [ ] 已将 OpenSearch 的访问限制为仅限内部网络
 
 访问控制
@@ -392,7 +392,7 @@ Nginx 访问限制示例::
 ----------------------
 
 - [ ] 已建立接收安全更新通知的机制
-- [ ] 已文档化更新步骤
+- [ ] 已将更新步骤形成文档
 - [ ] 已建立在测试环境验证更新的体系
 
 安全事件响应
@@ -406,7 +406,7 @@ Nginx 访问限制示例::
    - 检测异常访问模式
    - 确认系统行为异常
 
-2. **初期响应**
+2. **初步响应**
 
    - 确定影响范围
    - 防止损害扩大（停止相关服务等）
@@ -420,14 +420,14 @@ Nginx 访问限制示例::
 
 4. **恢复**
 
-   - 修复脆弱性
+   - 修复漏洞
    - 恢复系统
    - 加强监控
 
 5. **事后处理**
 
    - 创建事件报告
-   - 实施防止再发措施
+   - 实施防止再次发生的措施
    - 向相关人员报告
 
 参考信息

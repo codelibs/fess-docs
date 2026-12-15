@@ -22,7 +22,7 @@
 1. Log4j2 的 ``LogNotificationAppender`` 捕获达到或超过设定级别的日志事件。
 2. 捕获的事件存储在内存缓冲区中（默认最多 1,000 条）。当缓冲区超过上限时，将从最旧的事件开始依次丢弃。
 3. 定时器每隔 30 秒将缓冲区中的事件写入 OpenSearch 的索引（``fess_log.notification_queue``）。
-4. “Log Notification”计划任务每隔 5 分钟从 OpenSearch 读取事件，按日志级别分组后，逐级发送通知。
+4. “Log Notification”计划作业每隔 5 分钟从 OpenSearch 读取事件，按日志级别分组后，逐级发送通知。
 5. 通知发送后，已处理的事件将从索引中删除。
 
 .. note::
@@ -40,10 +40,10 @@
 启用
 ----
 
-从管理页面启用
+从管理界面启用
 ~~~~~~~~~~~~~~
 
-1. 登录管理页面。
+1. 登录管理界面。
 2. 从“系统”菜单选择“通用”。
 3. 启用“Log Notification”复选框。
 4. 在“Log Notification Level”中选择通知对象级别（``ERROR``、``WARN``、``INFO``、``DEBUG``、``TRACE``）。
@@ -54,14 +54,14 @@
    选择 ``WARN`` 时，\ ``WARN`` 和 ``ERROR`` 都会被通知。
 
 .. important::
-   执行失败的计划任务（在作业日志中以状态 ``fail`` 记录）是以 ``WARN``
-   （``Failed to execute job: ...``）而不是 ``ERROR`` 级别输出日志的。因此，级别设置为 ``ERROR`` 时，失败的计划任务 **不会被通知**\ 。要接收这些通知，请将级别设置为 ``WARN``\ ；此时其他所有
+   执行失败的计划作业（在作业日志中以状态 ``fail`` 记录）是以 ``WARN``
+   （``Failed to execute job: ...``）而不是 ``ERROR`` 级别输出日志的。因此，级别设置为 ``ERROR`` 时，失败的计划作业 **不会被通知**\ 。要接收这些通知，请将级别设置为 ``WARN``\ ；此时其他所有
    ``WARN`` 事件也都会被通知。
 
 通过系统属性启用
 ~~~~~~~~~~~~~~~~
 
-也可以直接设置在管理页面的“通用”设置中保存的系统属性（``system.properties``）。
+也可以直接设置在管理界面的“通用”设置中保存的系统属性（``system.properties``）。
 
 ::
 
@@ -71,8 +71,8 @@
 通知目标设置
 ------------
 
-通知目标（邮件收件地址、Slack / Google Chat 的 Webhook URL）均可在管理页面的“系统”→“通用”设置中进行配置。请至少设置一个通知目标。
-如果未设置任何通知目标，日志通知任务将不发送任何内容直接结束。
+通知目标（邮件收件地址、Slack / Google Chat 的 Webhook URL）均可在管理界面的“系统”→“通用”设置中进行配置。请至少设置一个通知目标。
+如果未设置任何通知目标，日志通知作业将不发送任何内容直接结束。
 
 邮件通知
 ~~~~~~~~
@@ -90,20 +90,20 @@
    包则位于 ``/etc/fess/`` 中。仅在 ``fess_env.properties`` 中设置的值不会被使用，因为 ``bin/fess``
    以 ``-Dlasta.env=web`` 启动 |Fess|\ 。更改后请重启 |Fess|\ 。
 
-2. 在管理页面的“通用”设置的“通知邮件”中输入邮件地址。
+2. 在管理界面的“通用”设置的“通知邮件”中输入邮件地址。
    多个地址可以用逗号分隔指定。
 
 Slack 通知
 ~~~~~~~~~~
 
-在管理页面的“通用”设置的“Slack Webhook URLs”中输入 Slack 的 Incoming Webhook URL。
+在管理界面的“通用”设置的“Slack Webhook URLs”中输入 Slack 的 Incoming Webhook URL。
 多个 URL 可以用逗号或空格分隔指定。
 此值将作为系统属性 ``slack.webhook.urls`` 保存。
 
 Google Chat 通知
 ~~~~~~~~~~~~~~~~
 
-在管理页面的“通用”设置的“Google Chat Webhook URLs”中输入 Google Chat 的 Webhook URL。
+在管理界面的“通用”设置的“Google Chat Webhook URLs”中输入 Google Chat 的 Webhook URL。
 多个 URL 可以用逗号或空格分隔指定。
 此值将作为系统属性 ``google.chat.webhook.urls`` 保存。
 
@@ -131,10 +131,10 @@ Google Chat 通知
      - 内存缓冲区中保持的最大事件数
    * - ``log.notification.interval``
      - ``300``
-     - 通知消息中显示的统计周期（秒）。这是仅用于显示的值，并非实际的任务执行间隔（请参阅后述的注记）。
+     - 通知消息中显示的统计周期（秒）。这是仅用于显示的值，并非实际的作业执行间隔（请参阅后述的注记）。
    * - ``log.notification.search.size``
      - ``1000``
-     - 单次任务执行从 OpenSearch 获取的最大事件数
+     - 单次作业执行从 OpenSearch 获取的最大事件数
    * - ``log.notification.max.display.events``
      - ``50``
      - 单次通知消息中包含的最大事件数
@@ -150,8 +150,8 @@ Google Chat 通知
    其他属性将从下一个通知周期开始生效。
 
 .. note::
-   ``log.notification.interval`` 是用于通知消息内“过去 N 秒内”显示文本的值，并不会改变任务的执行频率。实际的执行间隔由“Log Notification”计划任务的
-   cron 设置（默认每隔 5 分钟）决定。若要更改任务的执行间隔，请从“系统”→“调度器”更改此任务的 cron 表达式，并同时调整
+   ``log.notification.interval`` 是用于通知消息内“过去 N 秒内”显示文本的值，并不会改变作业的执行频率。实际的执行间隔由“Log Notification”计划作业的
+   cron 设置（默认每隔 5 分钟）决定。若要更改作业的执行间隔，请从“系统”→“调度器”更改此作业的 cron 表达式，并同时调整
    ``log.notification.interval`` 使显示与实际情况保持一致。
 
 通知消息格式
@@ -215,7 +215,7 @@ Slack 和 Google Chat 的通知也以相同的内容作为消息发送。
      - 理由
    * - 生产环境
      - ``ERROR``
-     - 仅通知重要错误，减少噪音。此级别下不会通知失败的计划任务；如需通知，请使用 ``WARN``
+     - 仅通知重要错误，减少噪音。此级别下不会通知失败的计划作业；如需通知，请使用 ``WARN``
    * - 演示环境
      - ``WARN``
      - 包含潜在问题一并通知
@@ -231,7 +231,7 @@ OpenSearch 索引
 由于通知发送后事件会被删除，通常索引大小不会变大。
 
 .. note::
-   单次任务执行处理的事件数以 ``log.notification.search.size``\ （默认 1,000 条）为上限。
+   单次作业执行处理的事件数以 ``log.notification.search.size``\ （默认 1,000 条）为上限。
    超过此上限累积的事件，将在通知发送后被一并丢弃，不会延续到此后的执行中。
    在短时间内产生大量日志的环境中，请根据需要提高
    ``log.notification.search.size``\ 。
@@ -244,11 +244,11 @@ OpenSearch 索引
 
 1. **确认启用状态**
 
-   在管理页面的“通用”设置中确认“Log Notification”是否已启用。
+   在管理界面的“通用”设置中确认“Log Notification”是否已启用。
 
 2. **确认通知目标**
 
-   确认是否已设置至少一个通知目标（“通知邮件”、“Slack Webhook URLs”、“Google Chat Webhook URLs”中的任意一个）。如果均未设置，任务将输出
+   确认是否已设置至少一个通知目标（“通知邮件”、“Slack Webhook URLs”、“Google Chat Webhook URLs”中的任意一个）。如果均未设置，作业将输出
    ``No notification targets configured.`` 而不发送任何内容。
 
 3. **确认邮件服务器设置**
@@ -256,10 +256,10 @@ OpenSearch 索引
    使用邮件通知时，确认 ``fess_env_web.properties`` 中邮件服务器是否正确配置（参见“设置”中的“邮件通知”）。
    **通用** 设置中的 [发送测试邮件] 按钮会使用相同的配置发送邮件。
 
-4. **确认计划任务**
+4. **确认计划作业**
 
-   在“系统”→“调度器”中确认“Log Notification”任务是否已启用。
-   如果此任务被禁用，将不会发送通知。
+   在“系统”→“调度器”中确认“Log Notification”作业是否已启用。
+   如果此作业被禁用，将不会发送通知。
 
 5. **确认日志**
 

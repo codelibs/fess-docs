@@ -30,7 +30,7 @@ Bang 的识别条件
 - 未定义的触发词不是 bang。``!unknown`` 照常检索，并排除词 ``unknown``。
 - ``-g`` 和 ``NOT g`` 仍然排除词 ``g``。只有 ``!g`` 是 bang。
 
-搜索页面和 ``/api/v2/search`` 支持重定向：API 返回 ``redirect_url`` （请参阅 :doc:`../api/api-search`），|Fess| 自带的 ``bootstrap`` 主题会跳转到该 URL。其他主题需要进行同样的处理。
+搜索界面和 ``/api/v2/search`` 支持重定向：API 返回 ``redirect_url`` （请参阅 :doc:`../api/api-search`），|Fess| 内置的 ``bootstrap`` 主题会跳转到该 URL。其他主题需要进行同样的处理。
 
 聊天、MCP、v1 API 和经典 JSON API、管理界面的搜索等无法重定向的调用方，不会把搜索发送到其他网站。它们会移除 bang，并检索检索词的其余部分。
 

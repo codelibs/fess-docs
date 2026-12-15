@@ -215,7 +215,7 @@ IAM主体需要对其所用模型拥有 ``bedrock:InvokeModel`` （Converse 和 
 ========
 
 遇到 ``429`` 、 ``500`` 、 ``502`` 、 ``503`` 和 ``504`` ，以及无法建立到 Bedrock 的连接时，请求会被重试。
-重试时采用指数退避进行等待（基准值 ``rag.llm.bedrock.retry.base.delay.ms`` 、±20%抖动、最多 ``rag.llm.bedrock.retry.max`` 次尝试）； ``Retry-After`` 头优先。
+重试时采用指数退避进行等待（基准值 ``rag.llm.bedrock.retry.base.delay.ms`` 、±20%抖动、最多 ``rag.llm.bedrock.retry.max`` 次尝试）； ``Retry-After`` 响应头优先。
 对于流式请求，仅初次请求会被重试；回答开始流式传输之后发生的错误（包括流内的异常事件）会终止该请求。
 
 按提示词类型配置
@@ -385,7 +385,7 @@ WARN 日志中出现带有 ``type=AccessDeniedException`` 的 ``403`` ，表示�
 这些日志记录器绝不会写入API密钥、AWS凭据和签名。
 
 .. warning::
-   另有两个日志记录器在 DEBUG 级别会写入凭据：Apache HttpClient 的 wire 日志会写入 ``Authorization`` 头，而 AWS SDK 的签名器（ ``software.amazon.awssdk.http.auth.aws.internal.signer`` ）会写入规范请求，其中包含临时凭据的 ``x-amz-security-token`` 。
+   另有两个日志记录器在 DEBUG 级别会写入凭据：Apache HttpClient 的 wire 日志会写入 ``Authorization`` 请求头，而 AWS SDK 的签名器（ ``software.amazon.awssdk.http.auth.aws.internal.signer`` ）会写入规范请求，其中包含临时凭据的 ``x-amz-security-token`` 。
    以根日志级别 DEBUG 启动 |Fess| 会同时启用这两者；请将 ``org.apache.hc`` 和 ``software.amazon.awssdk`` 保持在 INFO 或更高级别。
 
 参考信息

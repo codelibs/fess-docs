@@ -277,7 +277,7 @@ Basic认证失败次数的限制
 
 Basic认证回退会从任何人无需登录即可访问的 ``/sso/`` 把输入的密码发送给目录服务进行确认，因此 |Fess| 15.11 会限制其次数。限制和锁定与登录表单及 ``/api/v2/auth/login`` 相同（参见 :doc:`rate-limiting`），按客户端IP地址计算的计数器也与它们共用，所以在这些端点之间交替使用并不会增加同一地址的尝试次数。设置位于 ``fess_config.properties``\ （括号内为默认值）。
 
-- ``theme.api.login.rate.limit.per.ip.per.minute``\ （``10``）：每个客户端IP地址每分钟的Basic认证请求数。带有Basic ``Authorization`` 头的请求每次占用一个名额，登录成功后该名额会被退还。
+- ``theme.api.login.rate.limit.per.ip.per.minute``\ （``10``）：每个客户端IP地址每分钟的Basic认证请求数。带有Basic ``Authorization`` 请求头的请求每次占用一个名额，登录成功后该名额会被退还。
 - ``theme.api.login.rate.limit.per.user.per.minute``\ （``5``）：每个客户端IP地址与账户的组合每分钟被拒绝的密码次数。达到该次数后，来自该IP地址、针对该账户的Basic认证请求将被拒绝。登录成功后计数会被清除。
 - ``theme.api.login.lockout.seconds``\ （``900``）：超过任一限制后，该客户端IP地址或IP地址与账户的组合被拒绝的秒数。
 

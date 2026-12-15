@@ -103,11 +103,11 @@ init
 
     $ bin/fess-setup init [--admin-password <password>] [--cipher-key <key>] [--config <file>] [--force]
 
-设置 ``fess_config.properties`` 中两个默认值已公开的项目：``admin`` 用户的初始密码（ ``index.user.initial_password`` ，随附的值为 ``admin`` ）和加密密钥（ ``app.cipher.key`` ，随附的值为 ``___change__me___`` ）。请在 |Fess| 首次启动之前运行一次。文件中没有的键会追加到文件末尾，并附带说明由 ``fess-setup`` 添加的注释。
+设置 ``fess_config.properties`` 中两个默认值已公开的项目：``admin`` 用户的初始密码（ ``index.user.initial_password`` ，内置的值为 ``admin`` ）和加密密钥（ ``app.cipher.key`` ，内置的值为 ``___change__me___`` ）。请在 |Fess| 首次启动之前运行一次。文件中没有的键会追加到文件末尾，并附带说明由 ``fess-setup`` 添加的注释。
 
 初始密码在 |Fess| 首次启动创建用户索引时读取。此后 ``admin`` 账户已保存在索引中，因此之后再运行 ``init`` 也不会改变 ``admin`` 用户的密码。
 
-加密密钥用于加密 |Fess| 保存在爬取配置和数据存储配置中的密码，用某个密钥保存的值无法用其他密钥读取。因此，只有当加密密钥仍是随附的值（或为空）时， ``init`` 才会替换它。出于这个原因，第二次运行会失败，且不会更改任何一个值；指定 ``--force`` 则会替换。
+加密密钥用于加密 |Fess| 保存在爬取配置和数据存储配置中的密码，用某个密钥保存的值无法用其他密钥读取。因此，只有当加密密钥仍是内置的值（或为空）时， ``init`` 才会替换它。出于这个原因，第二次运行会失败，且不会更改任何一个值；指定 ``--force`` 则会替换。
 
 .. list-table::
    :header-rows: 1
@@ -118,11 +118,11 @@ init
    * - ``--admin-password <password>``
      - 初始密码。省略时， ``init`` 会随机生成由 16 个字母和数字组成的密码，并在 ``Password of the admin user:`` 之后仅显示一次。该密码也会以明文写入文件。在命令行中指定的密码，同一台机器上的其他用户可以看到。不能指定 ``admin``、空值、首尾带空白的值，或包含控制字符的值。当 ``app.password.algorithm`` 为 ``bcrypt``\ （默认值）或未设置时，密码按 UTF-8 计算也不能超过 72 字节。
    * - ``--cipher-key <key>``
-     - 加密密钥。省略时， ``init`` 会随机生成由 32 个字母和数字组成的密钥。指定的密钥必须是不含空格的 16、24 或 32 个可打印 ASCII 字符（AES 的密钥长度），且不能是随附的值。请妥善保管密钥：用某个密钥保存的值无法用其他密钥读取。
+     - 加密密钥。省略时， ``init`` 会随机生成由 32 个字母和数字组成的密钥。指定的密钥必须是不含空格的 16、24 或 32 个可打印 ASCII 字符（AES 的密钥长度），且不能是内置的值。请妥善保管密钥：用某个密钥保存的值无法用其他密钥读取。
    * - ``--config <file>``
      - 要修改的 ``fess_config.properties`` 。默认为 |Fess| 目录下的 ``app/WEB-INF/classes/fess_config.properties`` 。没有该文件时（如 RPM / DEB 包），为 ``/etc/fess/fess_config.properties`` 。
    * - ``--force``
-     - 替换已不是随附值的加密密钥。用旧密钥保存的值之后将无法读取。
+     - 替换已不是内置值的加密密钥。用旧密钥保存的值之后将无法读取。
 
 在值不被接受（参见上面的选项）、 ``--config`` 指定的文件不存在、加密密钥已被更改且未指定 ``--force``，或文件中的 ``app.cipher.algorithm`` 设置为 ``aes`` 以外的值（ ``init`` 只设置 ``aes`` 的密钥）时， ``init`` 不做任何更改，并以退出码 ``1`` 结束。未知的选项或没有值的选项以退出码 ``2`` 结束。
 
@@ -227,7 +227,7 @@ install theme
 
     $ bin/fess-setup install theme <name>[:<version>]... [--version <version>] [--repository <url>] [--dest <dir>]
 
-安装一个或多个主题，例如 ``docuforge`` 或 ``voicebox``\ 。不带版本的名称会安装为当前 |Fess| 构建的最新版本。 ``<name>:<version>`` 固定该主题的版本， ``--version`` 适用于所有没有自带版本的名称。
+安装一个或多个主题，例如 ``docuforge`` 或 ``voicebox``\ 。不带版本的名称会安装为当前 |Fess| 构建的最新版本。 ``<name>:<version>`` 固定该主题的版本， ``--version`` 适用于所有未单独指定版本的名称。
 
 归档会与 Maven 仓库公开的 SHA-1 校验和比对，并解压到 ``app/themes/<name>``\ 。同名主题若已安装，会作为备份保留，保留期与从管理界面替换时相同（默认 7 天， ``theme.upload.attic.retention.days``\ ）。
 

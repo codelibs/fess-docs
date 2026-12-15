@@ -21,7 +21,7 @@
 --------
 
 1. 爬虫像往常一样对文档进行索引（此时尚不存在任何分块）。
-2. 调度器任务 **Content Chunk Vector Indexer** 会查找尚未处理的文档，将其正文（``content`` 字段）
+2. 调度器作业 **Content Chunk Vector Indexer** 会查找尚未处理的文档，将其正文（``content`` 字段）
    拆分为分块并生成嵌入向量，然后存入 ``content_chunk_vector`` 字段。此时 ``content`` 字段本身也会被改写为分块数组（``content_length`` 仍保留原来的值）。
 3. 该处理的结果会被记录到 ``content_chunk_status`` 字段中（说明见下文）。
 4. 当 ``content_chunker.search.enabled=true`` 时，语义搜索器会在搜索时参与 Rank Fusion。
@@ -147,13 +147,13 @@ system.properties 配置
        ``768``\ 。而在执行嵌入处理时没有任何回退，未设置、非数字、小于等于 0 都会直接出错。由于超过 ``16000`` 的值在运行时并不会被拒绝，届时只有映射会以 ``768`` 创建，从而导致维度不一致。映射的维度在索引创建之后无法更改；对于在未设置该值的情况下创建的索引，恢复方法请参阅“注意事项”中的“在未设置维度的情况下创建了索引”
    * - ``content_chunker.job.concurrency``
      - ``2``
-     - 索引器任务的并行工作线程数
+     - 索引器作业的并行工作线程数
    * - ``content_chunker.job.bulk_size``
      - ``20``
      - 每批获取并写入的文档数
    * - ``content_chunker.job.max_documents_per_run``
      - ``-1``\ （无限制）
-     - 每次任务运行处理的最大文档数。任何小于等于 ``0`` 的值都视为无限制
+     - 每次作业运行处理的最大文档数。任何小于等于 ``0`` 的值都视为无限制
    * - ``content_chunker.job.retry_failed``
      - ``false``
      - 设置为 ``true`` 时，上一次运行中以 ``content_chunk_status=fail`` 结束的文档也会被纳入下一次运行的处理对象。没有自动重试或尝试次数跟踪；预期的使用方式是先修复根本原因，然后临时启用此项以进行重试
@@ -357,40 +357,40 @@ Docker 为 ``/opt/fess/system.properties``\ 。以下各项均写入同一个文
 
 .. warning::
 
-   「重新索引」以后台异步方式运行，管理界面不会显示完成通知。``_cat/indices`` 只能说明新索引已经存在（状态、文档数等），并不能说明别名指向的是哪个索引。在进行下面的索引器任务步骤之前，请改用 ``_cat/aliases`` 确认 ``fess.search`` 和 ``fess.update`` 是否都已指向新索引；
+   「重新索引」以后台异步方式运行，管理界面不会显示完成通知。``_cat/indices`` 只能说明新索引已经存在（状态、文档数等），并不能说明别名指向的是哪个索引。在进行下面的索引器作业步骤之前，请改用 ``_cat/aliases`` 确认 ``fess.search`` 和 ``fess.update`` 是否都已指向新索引；
    |Fess| 的日志只会在失败时记录警告，因此日志安静并不代表成功，只说明没有出现已知的失败。
    旧索引（此前 ``fess.search`` 别名所指向的实体索引，名称形如 ``fess.<timestamp>``）不会被自动删除，请在不再需要时手动删除。在新旧两个索引同时存在期间，索引磁盘占用大约会是平时的两倍。
 
-4. 启用索引器任务
+4. 启用索引器作业
 -------------------
 
-分块与嵌入生成由调度器任务 **Content Chunk Vector Indexer**\ （ID：
+分块与嵌入生成由调度器作业 **Content Chunk Vector Indexer**\ （ID：
 ``content-chunk-vector-indexer``；默认禁用；调度 ``0 13 * * *``）执行。
 
-请在「系统」→「调度器」中启用此任务，然后通过「立即开始」运行一次。此后，系统会与爬取是否完成无关地，按照所配置的调度（默认为每天 13:00）处理尚未处理的文档。该任务并未与爬取任务串联，
-因此如果希望在爬取结束后立即处理，请将其调度时间设置在爬取任务的预计完成时刻之后。
+请在「系统」→「调度器」中启用此作业，然后通过「立即开始」运行一次。此后，系统会与爬取是否完成无关地，按照所配置的调度（默认为每天 13:00）处理尚未处理的文档。该作业并未与爬取作业串联，
+因此如果希望在爬取结束后立即处理，请将其调度时间设置在爬取作业的预计完成时刻之后。
 
 .. note::
 
-   在多节点部署中，建议将此任务固定到某一个节点上运行。在每个节点上同时运行并不会破坏正确性，
+   在多节点部署中，建议将此作业固定到某一个节点上运行。在每个节点上同时运行并不会破坏正确性，
    但每个节点都会冗余地处理并嵌入相同的文档，从而使嵌入提供商承受的负载与成本随节点数量成倍增加。
 
-   固定该任务需要\ **同时**\ 满足以下两项设置——仅设置其中一项无法完成固定。
+   固定该作业需要\ **同时**\ 满足以下两项设置——仅设置其中一项无法完成固定。
 
-   1. **在您希望运行该任务的节点上**：在 ``app/WEB-INF/classes/fess_config.properties``\ （RPM/DEB
+   1. **在您希望运行该作业的节点上**：在 ``app/WEB-INF/classes/fess_config.properties``\ （RPM/DEB
       软件包为 ``/etc/fess/fess_config.properties``）中设置
       ``scheduler.target.name=<某个标识符>``\ （或通过
       ``-Dfess.config.scheduler.target.name=<某个标识符>`` 指定），然后重启该节点。（默认值为空；其他所有节点保持默认值不变。）
-   2. 在管理界面的「系统」→「调度器」中打开 Content Chunk Vector Indexer 任务，将其「目标」字段从 ``all`` 更改为与步骤 1 中设置的相同标识符，然后保存。
+   2. 在管理界面的「系统」→「调度器」中打开 Content Chunk Vector Indexer 作业，将其「目标」字段从 ``all`` 更改为与步骤 1 中设置的相同标识符，然后保存。
 
    关于「目标」字段的含义，请参阅 :doc:`../admin/scheduler-guide`\ 。如果仅设置了
-   ``scheduler.target.name``\ ，而「目标」字段仍保留为 ``all``\ ，任务将\ **不会**\ 被固定：``all``
+   ``scheduler.target.name``\ ，而「目标」字段仍保留为 ``all``\ ，作业将\ **不会**\ 被固定：``all``
    被视为始终匹配的特殊值，因此仅执行步骤 1 或仅执行步骤 2 都是不够的——必须同时完成两者。
 
 .. warning::
 
    固定之后，「立即开始」也必须\ **从步骤 1 中设置了标识符的那个节点的管理界面**\ 执行。如果在非目标节点上点击「立即开始」，界面上虽然会显示「作业 … 已启动。」，但由于「目标」不匹配，
-   任务实际上不会运行（只会在该节点的日志中输出一条 INFO 级别的 ``Ignoring job``）。
+   作业实际上不会运行（只会在该节点的日志中输出一条 INFO 级别的 ``Ignoring job``）。
 
 5. 检查处理状态
 -----------------
@@ -404,7 +404,7 @@ Docker 为 ``/opt/fess/system.properties``\ 。以下各项均写入同一个文
    * - 值
      - 含义
    * - （字段不存在）
-     - 尚未处理（将在下次任务运行时被处理）。重新爬取后的文档也会回到此状态
+     - 尚未处理（将在下次作业运行时被处理）。重新爬取后的文档也会回到此状态
    * - ``done``
      - 分块与向量生成均已完成
    * - ``chunked``
@@ -412,9 +412,9 @@ Docker 为 ``/opt/fess/system.properties``\ 。以下各项均写入同一个文
        所指定的提供商对应的插件未安装时，也会进入此状态
    * - ``skipped``
      - 处理被跳过。包括正文为空（含仅有空白字符）的文档、没有生成任何分块的文档，以及超过
-       ``max_chunks_per_document`` 的文档。如果 ``content_chunker.chunker.name`` 指定了不存在的分块器，则找不到分块器、不会生成分块，所有文档都会进入此状态。这是终止状态：重新运行任务不会再次处理该文档
+       ``max_chunks_per_document`` 的文档。如果 ``content_chunker.chunker.name`` 指定了不存在的分块器，则找不到分块器、不会生成分块，所有文档都会进入此状态。这是终止状态：重新运行作业不会再次处理该文档
    * - ``fail``
-     - 处理失败（请检查日志）。这是终止状态：默认情况下，重新运行任务不会再次处理该文档。
+     - 处理失败（请检查日志）。这是终止状态：默认情况下，重新运行作业不会再次处理该文档。
        将 ``content_chunker.job.retry_failed`` 设为 ``true`` 才会再次处理
 
 您可以直接查询搜索引擎来查看状态分布::
@@ -426,18 +426,18 @@ Docker 为 ``/opt/fess/system.properties``\ 。以下各项均写入同一个文
 借助 ``missing`` 选项，不带 ``content_chunk_status``\ （即尚未处理）的文档会被聚合到键名为
 ``pending`` 的分桶中。
 
-请根据 ``content_chunk_status`` 的这一数量分布来判断分块任务的状况。如果每次运行任务时
+请根据 ``content_chunk_status`` 的这一数量分布来判断分块作业的状况。如果每次运行作业时
 ``pending`` 都在减少、``done``\ （仅分块模式下为 ``chunked``\ ）都在增加，说明进展顺利。
 如果出现 ``fail``\ ，请在 |Fess| 日志中确认原因。对于正文为空的文档等，出现 ``skipped`` 是正常的，
 但如果几乎所有文档都是 ``skipped``\ ，请怀疑 ``content_chunker.chunker.name`` 有误（找不到分块器时会输出 ``Chunker not found`` 的 WARN 日志）。
 
 .. warning::
 
-   仅仅修正配置并不会让 ``skipped`` 和 ``fail`` 恢复原状。重新运行任务时不会选中 ``skipped``
+   仅仅修正配置并不会让 ``skipped`` 和 ``fail`` 恢复原状。重新运行作业时不会选中 ``skipped``
    文档（被重新爬取的文档会回到未处理状态），而 ``fail`` 文档只有在
    ``content_chunker.job.retry_failed`` 为 ``true`` 时才会再次成为处理对象。例如，如果
-   ``content_chunker.chunker.name`` 有误的情况下运行了任务，导致所有文档都变成 ``skipped``\ ，
-   请在修正名称后，先按如下方式删除 ``content_chunk_status``\ ，再重新运行任务（``skipped``
+   ``content_chunker.chunker.name`` 有误的情况下运行了作业，导致所有文档都变成 ``skipped``\ ，
+   请在修正名称后，先按如下方式删除 ``content_chunk_status``\ ，再重新运行作业（``skipped``
    文档的 ``content`` 没有被改写，因此可以直接重新处理）::
 
        curl -XPOST "http://localhost:9200/fess.search/_update_by_query" \
@@ -565,8 +565,8 @@ exact 模式与 ann 模式
 --------------------------
 
 无需任何操作。``content_chunker.enabled`` 与 ``content_chunker.search.enabled`` 默认均为
-``false``，因此升级后您的搜索结果和现有索引行为不会改变。新增的调度器任务 **Content Chunk
-Vector Indexer** 会在启动时自动注册，但由于默认处于禁用状态，它不会运行，语义搜索器也不会被注册到 Rank Fusion 中（该任务在每次启动时都会被注册，因此即使在管理界面中将其删除，下次启动时也会以禁用状态重新创建）。
+``false``，因此升级后您的搜索结果和现有索引行为不会改变。新增的调度器作业 **Content Chunk
+Vector Indexer** 会在启动时自动注册，但由于默认处于禁用状态，它不会运行，语义搜索器也不会被注册到 Rank Fusion 中（该作业在每次启动时都会被注册，因此即使在管理界面中将其删除，下次启动时也会以禁用状态重新创建）。
 
 .. note::
 
@@ -584,7 +584,7 @@ Vector Indexer** 会在启动时自动注册，但由于默认处于禁用状态
 3. 在管理界面中，于「系统信息」→「维护」下运行「重新索引」，并启用「更新别名」。该操作会以后台异步方式进行，不会显示完成通知。``_cat/indices`` 只能说明新索引已存在，不能说明别名是否已切换——请改用 ``_cat/aliases`` 确认 ``fess.search``/``fess.update`` 是否已指向新索引
    （|Fess| 的日志只在失败时发出警告，安静不代表成功）。旧索引不会被自动删除（请在不再需要时手动删除），在此之前索引磁盘占用会大约翻倍。
 4. 仅在确认上述别名切换已完成后，才在「系统」→「调度器」中启用并运行 Content Chunk Vector
-   Indexer 任务（无需重新爬取：该任务会从现有索引的 ``_source`` 中读取 ``content`` 字段进行分块和嵌入）。
+   Indexer 作业（无需重新爬取：该作业会从现有索引的 ``_source`` 中读取 ``content`` 字段进行分块和嵌入）。
 
 .. note::
 
@@ -623,7 +623,7 @@ Vector Indexer** 会在启动时自动注册，但由于默认处于禁用状态
    ``content_chunker.embedding.name=opensearch``\ ，并将其现有的 ``model_id`` 填入
    ``content_chunker.embedding.opensearch.model.id``\ 。
 
-5. **重新创建索引并运行任务**：旧插件存储的向量字段（默认配置下为 ``content_vector``）与新的核心功能所使用的 ``content_chunk_vector`` 字段是不同的字段，因此旧的向量无法被新功能使用。另一方面，重新索引会原样复制 ``_source``\ ，所以旧向量仍会被复制到新索引中，并通过动态映射持续占用磁盘空间。建议在重新索引\ **之前**\ 先将其清除（如果您更改过字段名，请相应替换）::
+5. **重新创建索引并运行作业**：旧插件存储的向量字段（默认配置下为 ``content_vector``）与新的核心功能所使用的 ``content_chunk_vector`` 字段是不同的字段，因此旧的向量无法被新功能使用。另一方面，重新索引会原样复制 ``_source``\ ，所以旧向量仍会被复制到新索引中，并通过动态映射持续占用磁盘空间。建议在重新索引\ **之前**\ 先将其清除（如果您更改过字段名，请相应替换）::
 
        curl -XPOST "http://localhost:9200/fess.search/_update_by_query" \
             -H "Content-Type: application/json" -d '
@@ -633,7 +633,7 @@ Vector Indexer** 会在启动时自动注册，但由于默认处于禁用状态
        }'
 
    之后，请在「系统信息」→「维护」下运行「重新索引」，然后启用并运行 Content Chunk Vector
-   Indexer 任务，重新生成向量。
+   Indexer 作业，重新生成向量。
 
 注意事项
 ========
@@ -656,11 +656,11 @@ Vector Indexer** 会在启动时自动注册，但由于默认处于禁用状态
    .. note::
 
       操作对象也可以指定为 ``fess.update``\ （重新索引时的读取来源别名）。另外，此操作不会改变
-      ``content`` 字段，它仍保持分块数组的形态。下次任务运行时会重新拼接并再次切分，因此如果您为
+      ``content`` 字段，它仍保持分块数组的形态。下次作业运行时会重新拼接并再次切分，因此如果您为
       ``content_chunker.length.overlap`` 设置了非 0 的值，重叠部分会被重复计入后再切分。若对此有顾虑，请重新爬取相应的文档。
 
 2. 更改 ``content_chunker.embedding.dimension`` 以及所用提供商的模型设置。
-3. 按照“配置步骤”中的“3. 重新创建索引（在现有部署上启用时）”重新创建索引，并重新运行索引器任务。
+3. 按照“配置步骤”中的“3. 重新创建索引（在现有部署上启用时）”重新创建索引，并重新运行索引器作业。
 
 更换为维度相同的其他模型
 --------------------------
@@ -672,7 +672,7 @@ Vector Indexer** 会在启动时自动注册，但由于默认处于禁用状态
 ``content_chunker.search.min_score`` 对新模型可能过于严格，导致大部分结果被截掉。
 
 更换模型时，请先设置新模型，再用与上面“更改嵌入模型（维度）”步骤 1 相同的 ``_update_by_query``
-删除 ``content_chunk_vector`` 和 ``content_chunk_status``\ ，然后重新运行索引器任务，为所有文档重新生成向量（维度相同，因此无需重新创建索引）。如果设置了 ``content_chunker.search.min_score``\ ，
+删除 ``content_chunk_vector`` 和 ``content_chunk_status``\ ，然后重新运行索引器作业，为所有文档重新生成向量（维度相同，因此无需重新创建索引）。如果设置了 ``content_chunker.search.min_score``\ ，
 请用新模型重新评估。
 
 在未设置维度的情况下创建了索引
@@ -680,15 +680,15 @@ Vector Indexer** 会在启动时自动注册，但由于默认处于禁用状态
 
 如果在 ``content_chunker.embedding.dimension`` 未设置的情况下创建 ``fess.search`` 索引，
 ``content_chunk_vector`` 的映射会不带任何警告地采用 ``768`` 维，并且之后无法更改。
-此时运行索引器任务，执行嵌入处理时无法读取维度而出错，文档会变为 ``fail``\ 。
+此时运行索引器作业，执行嵌入处理时无法读取维度而出错，文档会变为 ``fail``\ 。
 
 - 如果所用模型的维度是 ``768``\ ，请设置 ``content_chunker.embedding.dimension=768``\ 。
   它与映射一致，因此无需重新创建索引。
-- 否则，请设置正确的维度。在映射（``768``\ ）与设置值不一致期间，索引器任务会输出 ERROR 日志并跳过本次运行。请按上面“更改嵌入模型（维度）”步骤 3 的相同方法重新创建索引。
+- 否则，请设置正确的维度。在映射（``768``\ ）与设置值不一致期间，索引器作业会输出 ERROR 日志并跳过本次运行。请按上面“更改嵌入模型（维度）”步骤 3 的相同方法重新创建索引。
 
 无论哪种情况，已经变为 ``fail`` 的文档都不会被自动重新处理。如果重新创建索引，上面“更改嵌入模型
 （维度）”步骤 1 的 ``_update_by_query`` 也会删除 ``content_chunk_status``\ 。如果不重新创建，
-请临时将 ``content_chunker.job.retry_failed`` 设为 ``true`` 后重新运行任务。
+请临时将 ``content_chunker.job.retry_failed`` 设为 ``true`` 后重新运行作业。
 
 磁盘使用量
 ----------
@@ -701,12 +701,12 @@ chunk-only 模式
 -----------------
 
 设置 ``content_chunker.embedding.name=none`` 后，将只执行分块而不生成嵌入向量
-（``content_chunk_status`` 会变为 ``chunked``）。这样一来，您可以在嵌入提供商就绪之前提前进行分块；之后配置好提供商并重新运行任务时，系统只会为已存储的分块生成向量（不会重新分块）。
+（``content_chunk_status`` 会变为 ``chunked``）。这样一来，您可以在嵌入提供商就绪之前提前进行分块；之后配置好提供商并重新运行作业时，系统只会为已存储的分块生成向量（不会重新分块）。
 
 大规模语料库的内存配置
 ------------------------
 
-索引器任务的子 JVM 通过 ``fess_config.properties`` 中的 ``jvm.chunk.options``\ （默认包含
+索引器作业的子 JVM 通过 ``fess_config.properties`` 中的 ``jvm.chunk.options``\ （默认包含
 ``-Xms128m -Xmx1g`` 的 JVM 选项）启动。由于 ``content_chunker.job.max_documents_per_run``
 默认无限制，单次运行会将所有待处理的文档 ID 保留在内存中。文档 ID 是 SHA-512 摘要（128 个字符），
 每条约占用 200 字节堆内存；分块处理本身还需要 200-250MB 左右。因此，对于\ **超过 100 万至 200 万文档**\ 的语料库，请提高 ``jvm.chunk.options`` 中的 ``-Xmx`` 值，或者为

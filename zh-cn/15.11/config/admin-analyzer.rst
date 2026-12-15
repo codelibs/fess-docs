@@ -61,7 +61,7 @@ Analyzer 的设置在 |Fess| 启动时，如果搜索用索引不存在，则会
 
 Analyzer 所引用的词典可以通过管理界面进行编辑。
 
-* :doc:`../admin/kuromoji-guide` - 日语形态素分析的用户词典
+* :doc:`../admin/kuromoji-guide` - 日语形态分析的用户词典
 * :doc:`../admin/synonym-guide` - 同义词词典
 * :doc:`../admin/mapping-guide` - 字符映射
 * :doc:`../admin/stopwords-guide` - 停用词
@@ -71,7 +71,7 @@ Analyzer 所引用的词典可以通过管理界面进行编辑。
 .. note::
    对于面向不含 CodeLibs 插件的 OpenSearch 的类型（ ``vanilla`` 、 ``aws`` ），无法使用词典管理，Analyzer 也不会读取词典文件。详情请参阅 :doc:`search-engine-type` 。
 
-Analyzer 的构成方法请参考 OpenSearch 的 Analyzer 文档。
+Analyzer 的配置方法请参考 OpenSearch 的 Analyzer 文档。
 
 注意事项
 ========

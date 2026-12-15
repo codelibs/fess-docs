@@ -168,7 +168,7 @@ Entra ID认证的工作原理
    ``entraid.default.groups`` 和 ``entraid.default.roles`` 是无法按用户区分的单个全局设置。
    |Fess| 会在登录时将它们应用于每一个Entra ID用户，并在之后每次解析时重新应用，
    因此Microsoft Graph的结果绝不会将其收回。尤其不要把 |Fess| 的管理员角色
-   （在附带的 ``authentication.admin.roles`` 中为 ``admin``\ ）配置到 ``entraid.default.roles``\ ：
+   （在内置的 ``authentication.admin.roles`` 中为 ``admin``\ ）配置到 ``entraid.default.roles``\ ：
    这会让租户中的所有用户永久获得管理界面的访问权限。
 
 Entra ID侧配置
@@ -360,7 +360,7 @@ Entra ID侧配置
   ``tomcat.sameSiteCookies = none``\ ，并且 |Fess| 通过 HTTPS 提供服务。使用默认值 ``lax`` 时，
   浏览器不会在回调的跨站 POST 中发送会话 Cookie；设置为 ``none`` 但仍使用普通 HTTP 时，
   由于 ``none`` 要求 ``Secure`` 属性，浏览器根本不会保存该 Cookie。
-  两种情况下登录都会当场失败一次，浏览器返回登录页面并显示“SSO登录处理失败。”，
+  两种情况下登录都会当场失败一次，浏览器返回登录界面并显示“SSO登录处理失败。”，
   日志中会输出 ``Failed to process SSO login: could not validate state`` 警告
 
 发生认证错误
@@ -382,16 +382,16 @@ Entra ID侧配置
   此时请授予 ``GroupMember.Read.All``
 - |Fess| 会在登录完成后于后台解析用户所属的组和角色，因此登录本身不会等待Microsoft Graph的响应。
   在解析完成之前，用户拥有的仅有其自身的用户级权限，以及在 ``entraid.default.groups`` 和
-  ``entraid.default.roles`` 中配置的组和角色。若两者都未配置（即附带的默认值），
+  ``entraid.default.roles`` 中配置的组和角色。若两者都未配置（即内置的默认值），
   这段时间内的搜索将一条文档都搜不到：\ ``role.search.default.permissions`` 出厂时为空，
-  而按附带的 ``role.search.default.display.permissions`` 创建的爬取配置会授予 ``{role}guest``\ ，
+  而按内置的 ``role.search.default.display.permissions`` 创建的爬取配置会授予 ``{role}guest``\ ，
   已登录用户并不持有该角色。这段时间为最多约1秒的调度延迟，加上Microsoft Graph调用本身
   （直接所属查询1次，再为每个直接所属的组各1次以遍历嵌套组，依次串行执行，且缓存为空时），
   因此会随用户所属组的数量增加而变长。在此期间，搜索界面会提示用户组和角色权限仍在加载中，
   并请其稍后重新搜索
 - 如果解析未能完全成功，搜索界面会提示用户无法完整加载其组和角色权限，请其注销后重新登录，
   并在问题反复出现时联系管理员。“完全”是特意的措辞：只有直接所属查询和嵌套组遍历都成功，
-  解析才算成功，因此已取得直接所属的组、但未能取得父组的用户也会看到该提示。此外，如果无法确定该帐户是租户成员还是来宾，也会显示该提示。
+  解析才算成功，因此已获取直接所属的组、但未能获取父组的用户也会看到该提示。此外，如果无法确定该帐户是租户成员还是来宾，也会显示该提示。
   但有一个例外，即上一条所描述的情况：当因未授予 ``GroupMember.Read.All`` 而导致
   Microsoft Graph以 ``Authorization_RequestDenied`` 拒绝嵌套组查询时，\ |Fess| 不会将其视为失败，
   而是视为“该组没有父组”的回答。此时即使缺少父组的权限，解析也会被视为成功，\ **不会显示该提示**\ 。

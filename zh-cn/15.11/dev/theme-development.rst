@@ -135,10 +135,10 @@
 - 入口 HTML 中的 ``{{themePath}}`` 在返回时会被替换为 ``themes/<name>`` 。
   在 ``index.html`` 中引用主题自身的文件时，请写成 ``{{themePath}}/assets/styles.css``
   这样的形式。由于页面中不直接写主题名，无论以什么名称安装，主题都会加载自身的文件。
-- 入口 HTML 在返回时附带 ``Content-Security-Policy`` 头，仅允许来自
+- 入口 HTML 在返回时附带 ``Content-Security-Policy`` 响应头，仅允许来自
   |Fess| 自身的脚本、样式、图片和连接（允许内联样式，不允许内联脚本）。
   因此，来自外部 CDN 的字体或脚本不会被加载；请将它们包含在主题中。
-- 入口 HTML 的 ``Content-Security-Policy`` 中包含 ``frame-ancestors 'none'``\ ，并且还带有 ``X-Frame-Options: DENY`` 头，因此页面不会显示在其他页面的框架中。
+- 入口 HTML 的 ``Content-Security-Policy`` 中包含 ``frame-ancestors 'none'``\ ，并且还带有 ``X-Frame-Options: DENY`` 响应头，因此页面不会显示在其他页面的框架中。
   ``frame-ancestors`` 的值可以通过 ``fess_config.properties`` 中的
   ``theme.index.frame.ancestors`` （默认值：``'none'`` ）更改。设为空值时不再附加
   ``frame-ancestors`` （ ``X-Frame-Options: DENY`` 仍会附加）。在 ``frame-ancestors 'none'``

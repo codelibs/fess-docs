@@ -54,7 +54,7 @@
 功能保持关闭的情况
 ------------------
 
-即使设置了 ``passkey.enabled=true``，在下列情况下通行密钥也会\ **保持关闭，且界面上不会显示任何错误**\ 。登录页面不显示通行密钥按钮，``/api/v2/auth/passkey`` 下的所有 API 都返回 ``404``，``/api/v2/ui/config`` 的 ``features.passkey_enabled`` 为 ``false``。原因记录在 ``fess.log`` 的警告中，每条警告在启动后只输出一次。
+即使设置了 ``passkey.enabled=true``，在下列情况下通行密钥也会\ **保持关闭，且界面上不会显示任何错误**\ 。登录界面不显示通行密钥按钮，``/api/v2/auth/passkey`` 下的所有 API 都返回 ``404``，``/api/v2/ui/config`` 的 ``features.passkey_enabled`` 为 ``false``。原因记录在 ``fess.log`` 的警告中，每条警告在启动后只输出一次。
 
 - ``passkey.rp.id`` 或 ``passkey.origins`` 为空：``passkey.enabled is true but passkey.rp.id or passkey.origins is empty, so passkeys are disabled.``
 - ``passkey.origins`` 中没有任何条目：``passkey.enabled is true but passkey.origins holds no origin, so passkeys are disabled.``
@@ -68,7 +68,7 @@
 登录
 ----
 
-启用通行密钥且浏览器支持 WebAuthn 时，搜索界面的登录以及管理界面的登录页面上会出现「使用通行密钥登录」按钮。浏览器会请求认证器，用户无需输入用户名即可登录。
+启用通行密钥且浏览器支持 WebAuthn 时，搜索界面的登录以及管理界面的登录界面上会出现「使用通行密钥登录」按钮。浏览器会请求认证器，用户无需输入用户名即可登录。
 
 通行密钥登录与密码登录使用相同的按 IP 地址的速率限制（``theme.api.login.*``）。失败会计入限制，成功则退还计数（参见 :doc:`rate-limiting`）。界面不会告知失败的原因，而是显示与密码错误时相同的消息。
 

@@ -411,7 +411,7 @@ Gemini 3.x 的分桶映射如下：
 Docker环境
 ----------
 
-官方 `docker-fess <https://github.com/codelibs/docker-fess>`__ 仓库附带了 Gemini 用的
+官方 `docker-fess <https://github.com/codelibs/docker-fess>`__ 仓库包含了 Gemini 用的
 overlay 文件 ``compose-gemini.yaml``\ 。最小步骤：
 
 ::

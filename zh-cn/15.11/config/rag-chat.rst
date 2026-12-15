@@ -416,7 +416,7 @@ Chat API 提供以下3个端点。
      - 清除聊天会话的对话历史
 
 请求以 ``Content-Type: application/json`` 的 JSON 请求体发送。
-状态变更请求（ ``POST`` / ``DELETE`` ）需要 CSRF 令牌（ ``X-Fess-CSRF-Token`` 头）。
+状态变更请求（ ``POST`` / ``DELETE`` ）需要 CSRF 令牌（ ``X-Fess-CSRF-Token`` 请求头）。
 响应存储在公共信封 ``response`` 中。
 
 .. note::
@@ -550,12 +550,12 @@ SSE事件：
 Web界面
 ===================
 
-在 |Fess| 的Web界面中，可以从搜索页面使用AI搜索模式功能。
+在 |Fess| 的Web界面中，可以从搜索界面使用AI搜索模式功能。
 
 开始聊天
 --------------
 
-1. 访问 |Fess| 搜索页面
+1. 访问 |Fess| 搜索界面
 2. 点击聊天图标
 3. 显示聊天面板
 

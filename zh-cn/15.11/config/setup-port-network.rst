@@ -127,7 +127,7 @@ Linux 环境：
 基本配置
 ~~~~~~~~
 
-在管理页面的爬虫配置中，在配置参数中指定如下内容。
+在管理界面的爬虫配置中，在配置参数中指定如下内容。
 
 ::
 
@@ -200,7 +200,7 @@ HTTP 通信配置
 文件上传限制
 --------------------------
 
-可以限制从管理页面上传文件的大小。
+可以限制从管理界面上传文件的大小。
 
 .. list-table::
    :header-rows: 1
@@ -309,7 +309,7 @@ CA 证书和认证信息在 ``fess_config.properties`` 中设置。
     Host:search2.example.com=site2
 
 .. note::
-   ``virtual.host.headers`` 的值不是诸如 ``X-Forwarded-Host,Host`` 之类的请求头名称列表。每行描述一个 ``标头名称:标头值=虚拟主机名`` 格式的映射。有关详细格式和约束，请参阅 :doc:`security-virtual-host`。
+   ``virtual.host.headers`` 的值不是诸如 ``X-Forwarded-Host,Host`` 之类的请求头名称列表。每行描述一个 ``请求头名:请求头值=虚拟主机名`` 格式的映射。有关详细格式和约束，请参阅 :doc:`security-virtual-host`。
 
 反向代理集成
 ========================
@@ -374,7 +374,7 @@ SSL/TLS 终止
     }
 
 .. note::
-   传递 ``X-Forwarded-Proto`` 头不会改变 |Fess| 构建绝对 URL（例如 OpenSearch 描述文档和 SAML 目标 URL）时使用的协议。协议由连接器设置决定。请在 ``tomcat_config.properties`` 中设置 ``tomcat.secure=true``、``tomcat.scheme=https`` 和 ``tomcat.proxyPort=443``\ （默认处于注释状态），让反向代理原样传递原始的 ``Host`` 头，然后重启 |Fess|。
+   传递 ``X-Forwarded-Proto`` 请求头不会改变 |Fess| 构建绝对 URL（例如 OpenSearch 描述文档和 SAML 目标 URL）时使用的协议。协议由连接器设置决定。请在 ``tomcat_config.properties`` 中设置 ``tomcat.secure=true``、``tomcat.scheme=https`` 和 ``tomcat.proxyPort=443``\ （默认处于注释状态），让反向代理原样传递原始的 ``Host`` 请求头，然后重启 |Fess|。
 
 防火墙配置
 ====================
@@ -442,8 +442,8 @@ SSL/TLS 终止
 通过反向代理访问时无法正常工作
 ----------------------------------------------------
 
-1. 请确认 ``X-Forwarded-Host`` 头是否配置正确。
-2. 请确认 ``X-Forwarded-Proto`` 头是否配置正确。此外，仅靠该头不会改变 |Fess| 构建的绝对 URL 的协议，还需要设置 ``tomcat.secure``、``tomcat.scheme`` 和 ``tomcat.proxyPort``\ （参见上面 SSL/TLS 终止一节中的说明）。
+1. 请确认 ``X-Forwarded-Host`` 请求头是否配置正确。
+2. 请确认 ``X-Forwarded-Proto`` 请求头是否配置正确。此外，仅靠该头不会改变 |Fess| 构建的绝对 URL 的协议，还需要设置 ``tomcat.secure``、``tomcat.scheme`` 和 ``tomcat.proxyPort``\ （参见上面 SSL/TLS 终止一节中的说明）。
 3. 请确认上下文路径是否配置正确。
 4. 请在反向代理日志中确认错误信息。
 

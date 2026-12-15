@@ -12,23 +12,23 @@
 
 以下是评估和开发环境的最低要求：
 
-- CPU: 2核或以上
-- 内存： 4GB或以上
-- 磁盘空间： 10GB或以上的可用空间
+- CPU：2核或以上
+- 内存：4GB或以上
+- 磁盘空间：10GB或以上的可用空间
 
 推荐配置
 --------
 
 对于生产环境，推荐以下配置：
 
-- CPU: 4核或以上
-- 内存： 8GB或以上（根据索引大小进行扩展）
+- CPU：4核或以上
+- 内存：8GB或以上（根据索引大小进行扩展）
 - 磁盘空间：
 
-  - 系统空间： 20GB或以上
+  - 系统空间：20GB或以上
   - 数据空间：索引大小的3倍或以上（包含副本）
 
-- 网络： 1Gbps或以上
+- 网络：1Gbps或以上
 
 .. note::
 
@@ -68,21 +68,21 @@
 ZIP/RPM/DEB 版
 ~~~~~~~~~~~~~~~~~~~~
 
-- **Java 21**: 推荐使用 `Eclipse Temurin <https://adoptium.net/temurin>`__
+- **Java 21**：推荐使用 `Eclipse Temurin <https://adoptium.net/temurin>`__
 
   - OpenJDK 21 或更高版本
   - Eclipse Temurin 21 或更高版本
 
-- **OpenSearch 3.10.1**: 必需。使用早于 OpenSearch 3 的引擎时 |Fess| 无法启动
+- **OpenSearch 3.10.1**：必需。使用早于 OpenSearch 3 的引擎时 |Fess| 无法启动
 
-  - 支持版本： OpenSearch 3.10.1
+  - 支持版本：OpenSearch 3.10.1
   - 其他版本需要注意插件兼容性
 
 Docker 版
 ~~~~~~~~~
 
-- **Docker**: 20.10 或更高版本
-- **Docker Compose**: 2.0 或更高版本
+- **Docker**：20.10 或更高版本
+- **Docker Compose**：2.0 或更高版本
 
 网络要求
 ==============
@@ -101,7 +101,7 @@ Docker 版
      - 用途
    * - 8080
      - HTTP
-     - |Fess| Web 界面（搜索页面、管理页面）
+     - |Fess| Web 界面（搜索界面、管理界面）
    * - 9200
      - HTTP
      - OpenSearch HTTP API（|Fess| 与 OpenSearch 的通信）
@@ -136,7 +136,7 @@ Docker 版
 浏览器要求
 ============
 
-对于 |Fess| 的管理页面和搜索页面，推荐使用以下浏览器：
+对于 |Fess| 的管理界面和搜索界面，推荐使用以下浏览器：
 
 - Google Chrome（最新版）
 - Mozilla Firefox（最新版）

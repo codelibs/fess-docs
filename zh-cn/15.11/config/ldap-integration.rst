@@ -266,7 +266,7 @@ LDAP 的角色 OU 与嵌套组
 本地用户名策略
 --------------
 
-|Fess| 对本地用户（用户管理页面中的用户，不包括 LDAP 或 SSO 用户）的名称按输入原样进行比较。 ``Alice`` 、 ``alice`` 和 ``ＡＬＩＣＥ`` （全角字母）是三个用户，各有自己的登录。 ``authentication.local.username.policy`` 决定创建或重命名本地用户时，是否也拒绝与其他用户的名称仅在大小写、字符宽度或 Unicode 组合方式上不同的名称。
+|Fess| 对本地用户（用户管理界面中的用户，不包括 LDAP 或 SSO 用户）的名称按输入原样进行比较。 ``Alice`` 、 ``alice`` 和 ``ＡＬＩＣＥ`` （全角字母）是三个用户，各有自己的登录。 ``authentication.local.username.policy`` 决定创建或重命名本地用户时，是否也拒绝与其他用户的名称仅在大小写、字符宽度或 Unicode 组合方式上不同的名称。
 
 .. list-table:: 本地用户名策略
    :header-rows: 1
@@ -279,7 +279,7 @@ LDAP 的角色 OU 与嵌套组
      - ``preserved``
      - ``preserved`` 与 15.9 相同，按输入原样比较名称。 ``mapped`` 会拒绝经过映射（见下文）后与其他用户的名称相同的新名称或重命名后的名称。该值的比较不区分大小写。未知的值按 ``preserved`` 处理，并记录一次警告。
 
-使用 ``mapped`` 时，在用户管理页面或通过 Admin API（ ``/api/admin/user/setting`` 的 ``POST`` 和 ``PUT`` ）创建或重命名用户，在以下两种情况下会被拒绝：
+使用 ``mapped`` 时，在用户管理界面或通过 Admin API（ ``/api/admin/user/setting`` 的 ``POST`` 和 ``PUT`` ）创建或重命名用户，在以下两种情况下会被拒绝：
 
 - 映射后的名称与其他用户映射后的名称相同。映射与 RFC 8265 的 ``UsernameCaseMapped`` 相同：全角形式和半角形式（如半角片假名）以及表意文字空格被替换为其分解映射，使用根区域设置转换为小写，结果转换为 Unicode 规范化形式 C（不是 NFKC）。 ``Alice`` 、 ``alice`` 和 ``ＡＬＩＣＥ`` 映射后是同一个名称。
 - 名称是 ``authentication.admin.users`` 中某个条目的另一种写法（见上文）。 ``admin`` 因为就是条目本身的写法，所以仍可重新创建，而 ``Admin`` 、 ``ADMIN`` 和全角写法会被拒绝。

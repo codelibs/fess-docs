@@ -95,7 +95,7 @@ SAML认证的工作原理
 会话Cookie配置
 --------------
 
-IdP 通过 **跨站 POST** 将断言返回给 |Fess|。``SameSite=Lax`` 的 Cookie 不会随此类请求发送，因此使用 |Fess| 附带的默认值时，SAML 登录无法完成。
+IdP 通过 **跨站 POST** 将断言返回给 |Fess|。``SameSite=Lax`` 的 Cookie 不会随此类请求发送，因此使用 |Fess| 内置的默认值时，SAML 登录无法完成。
 
 请将 ``tomcat_config.properties`` 中的 ``tomcat.sameSiteCookies`` 改为 ``none``。该文件在 ZIP 软件包中位于 ``lib/classes/``，在 DEB/RPM 软件包中位于 ``/etc/fess/``。
 
@@ -503,7 +503,7 @@ IdP返回的SAML响应会根据记录的ID进行校验。
      - ``3600``
 
 记录的ID在超过该时长后会被丢弃。
-如果超出有效期（例如IdP登录页面一直处于打开状态未处理），返回的断言将无法匹配，登录会当场失败一次。
+如果超出有效期（例如IdP登录界面一直处于打开状态未处理），返回的断言将无法匹配，登录会当场失败一次。
 
 配置示例
 ========

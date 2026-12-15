@@ -323,7 +323,7 @@ HTTP状态码），请参阅 :doc:`api-admin-overview` 。
 
 .. code-block:: bash
 
-    # 将令牌作为Authorization头使用
+    # 将令牌作为 Authorization 请求头使用
     curl "http://localhost:8080/api/v2/search?q=test" \
          -H "Authorization: Bearer your_token_here"
 

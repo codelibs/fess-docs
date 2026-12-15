@@ -350,8 +350,7 @@ Admin API在大多数情况下返回 HTTP 状态 ``200``，处理结果通过响
      - 访问令牌未指定或无效，或令牌不具有 ``api.admin.access.permissions`` 的权限时。响应正文的 ``status`` 为 ``3``\ 。
        发生登录认证相关的异常时，也以此状态码返回。
    * - 404
-     - 在未安装CodeLibs插件的搜索引擎上调用以搜索引擎的CodeLibs插件为前提的API（词典API，以及 :doc:`api-admin-maintenance` 的
-       重新加载）时。响应正文的 ``status`` 为 ``9``\ 。
+     - 在未安装CodeLibs插件的搜索引擎上调用以搜索引擎的CodeLibs插件为前提的API（词典API，以及 :doc:`api-admin-maintenance` 的重新加载）时。响应正文的 ``status`` 为 ``9``\ 。
 
 .. note::
 

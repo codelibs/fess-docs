@@ -47,7 +47,7 @@
 
 变量名由前缀（``FESS_CONFIG_`` 或 ``FESS_SYSTEM_``）加上大写的键构成，其中字母和数字以外的每个字符都替换为 ``_``。例如，``http.proxy.password`` 对应 ``FESS_CONFIG_HTTP_PROXY_PASSWORD``，``rag.llm.gemini.api.key`` 对应 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY``，``rag.llm.name`` 对应 ``FESS_SYSTEM_RAG_LLM_NAME``。
 
-- ``fess_config.properties`` 的键按以下顺序读取：``-D`` 选项、环境变量、``fess_config.properties``、|Fess| 自带的默认值。
+- ``fess_config.properties`` 的键按以下顺序读取：``-D`` 选项、环境变量、``fess_config.properties``、|Fess| 内置的默认值。
 - 对于 ``system.properties`` 的键，如果 ``system.properties`` 中有值（包括在管理界面 > 系统 > 通用中设置的值），则使用该值。仅当 ``system.properties`` 中没有值时，``-D`` 选项和环境变量才生效，且 ``-D`` 选项优先。
 - 空的环境变量视为未设置。值为空的 ``-D`` 选项不会遮盖已设置的环境变量。
 - 这些变量会被 |Fess| 启动的进程（例如爬虫）继承。
@@ -876,7 +876,7 @@ SMB 客户端设置
 
 此时无法加密的连接会直接失败，而不会改用明文：不支持 SMB3 加密的服务器或协议版本，以及匿名会话。
 
-缩略图任务在以 ``jvm.thumbnail.options`` 启动的独立进程中读取文件。如果要为这类共享上的文件生成缩略图，请在该选项中也添加您在 ``jvm.crawler.options`` 中添加的那一行。
+缩略图作业在以 ``jvm.thumbnail.options`` 启动的独立进程中读取文件。如果要为这类共享上的文件生成缩略图，请在该选项中也添加您在 ``jvm.crawler.options`` 中添加的那一行。
 
 从搜索结果下载的文件由 |Fess| 服务器自身的进程读取。对于要求加密的共享上的文件，还需将所选的选项（不带 ``\n\`` ）添加到 ``FESS_JAVA_OPTS``\ ：在 ``bin/fess.in.sh`` （Windows 上为 ``bin\fess.in.bat`` ）中指定；使用 Docker 时，在容器的环境变量 ``FESS_JAVA_OPTS`` 中指定。
 
@@ -894,7 +894,7 @@ SMB 客户端设置
 
 ::
 
-    # 在管理页面的爬取配置中调整线程数
+    # 在管理界面的爬取配置中调整线程数
     线程数: 10
 
 但需注意目标服务器的负载。

@@ -44,7 +44,7 @@ AI 摘要 API 是一个 v2 API，它根据搜索的前几条命中结果，为�
 认证与 CSRF
 ===========
 
-``POST /search/summary`` 是会更改状态的请求，因此需要 ``X-Fess-CSRF-Token`` 头。关于如何获取 CSRF 令牌以及认证、会话的详细信息，请参阅 :doc:`api-overview` 。
+``POST /search/summary`` 是会更改状态的请求，因此需要 ``X-Fess-CSRF-Token`` 请求头。关于如何获取 CSRF 令牌以及认证、会话的详细信息，请参阅 :doc:`api-overview` 。
 
 - 适用与 ``/api/v2/search`` 相同的角色过滤器、虚拟主机过滤器和标签过滤器，因此摘要只会根据调用方可以搜索的文档生成。
 - 在“需要登录”启用期间，未登录的调用方会得到 ``auth_required`` （HTTP 401）。在此端点上，访问令牌不能代替登录。
@@ -58,7 +58,7 @@ AI 摘要 API 是一个 v2 API，它根据搜索的前几条命中结果，为�
 - 配置键：``api.summary.rate.limit.per.user.per.minute``
 - 设置为 ``0`` 以下的值将禁用速率限制。
 
-超出速率限制时，将以 JSON 信封返回 ``rate_limited`` 错误（HTTP 429）。 ``Retry-After`` 头为固定值 ``60`` （秒）。
+超出速率限制时，将以 JSON 信封返回 ``rate_limited`` 错误（HTTP 429）。 ``Retry-After`` 响应头为固定值 ``60`` （秒）。
 
 POST /search/summary
 ====================
@@ -261,7 +261,7 @@ HTTP 状态码
    * - 500
      - 服务器内部错误。
    * - 503
-     - 没有可用的 LLM（ ``service_unavailable`` ），或者搜索引擎无法接受搜索（ ``Retry-After`` 头中给出需要等待的秒数）。
+     - 没有可用的 LLM（ ``service_unavailable`` ），或者搜索引擎无法接受搜索（ ``Retry-After`` 响应头中给出需要等待的秒数）。
 
 cURL 示例
 ---------

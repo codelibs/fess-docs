@@ -30,7 +30,7 @@ HTTP 方法           GET
 - 此 API 默认禁用。要使用它，请在 ``fess_config.properties`` 中设置 ``api.search.similar=true`` 并重启 |Fess| 。禁用期间返回 ``invalid_request`` （400）。可通过 ``/api/v2/ui/config`` 的 ``features.similar_documents`` 确认是否已启用。
 - 指定的文档和返回的文档都适用与 ``/api/v2/search`` 相同的角色过滤、虚拟主机过滤和附加查询。不存在的文档和调用方不可见的文档都会返回 ``not_found`` （404）。指定的文档本身以及 URL 相同的其他文档不会被返回。
 - 当 ``login.required=true`` 时，未登录的调用方会得到 ``auth_required`` （401）。访问令牌的使用方式与 ``/api/v2/search`` 相同。
-- 请求限制为每分钟 ``api.search.similar.rate.limit.per.minute`` （默认：``30`` ，``0`` 表示不限制）次，按已登录用户统计，访客按客户端 IP 统计。超过限制时返回 ``429`` 和 ``Retry-After`` 头。
+- 请求限制为每分钟 ``api.search.similar.rate.limit.per.minute`` （默认：``30`` ，``0`` 表示不限制）次，按已登录用户统计，访客按客户端 IP 统计。超过限制时返回 ``429`` 和 ``Retry-After`` 响应头。
 - 只返回一页，按 URL、文档 ID 的顺序排列。没有 ``start`` 或偏移量参数。
 - 未确定虚拟主机的请求（默认主机）不会附加虚拟主机过滤器，因此具有虚拟主机值的文档也在范围之内（与 ``/api/v2/search`` 相同）。默认主机的用户不应看到的文档，请用角色加以限制。
 - 文档内容发生变化并被重新爬取后，其 ``doc_id`` 会改变。保存下来的 ``doc_id`` 在重新爬取后可能变为 ``not_found`` （404）。
@@ -141,10 +141,10 @@ HTTP 方法           GET
    * - 405 Method Not Allowed
      - 使用了不被允许的 HTTP 方法。
    * - 429 Too Many Requests
-     - 超过每分钟的请求数上限。 ``Retry-After`` 头给出需要等待的秒数（ ``60`` ）。
+     - 超过每分钟的请求数上限。 ``Retry-After`` 响应头给出需要等待的秒数（ ``60`` ）。
    * - 500 Internal Server Error
      - 发生服务器内部错误。
    * - 503 Service Unavailable
-     - 搜索引擎无法受理请求（无法连接，或因容量不足而拒绝）。 ``error.code`` 为 ``service_unavailable`` ，``Retry-After`` 头给出需要等待的秒数（ ``5`` ）。请求本身没有问题，请稍等后重试。
+     - 搜索引擎无法受理请求（无法连接，或因容量不足而拒绝）。 ``error.code`` 为 ``service_unavailable`` ，``Retry-After`` 响应头给出需要等待的秒数（ ``5`` ）。请求本身没有问题，请稍等后重试。
 
 表：错误响应

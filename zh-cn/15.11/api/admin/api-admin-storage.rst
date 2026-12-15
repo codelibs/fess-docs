@@ -23,7 +23,7 @@ Storage API是用于管理 |Fess| 对象存储的API。
 ==========
 
 Storage API所属的Admin API全部端点均需要通过访问令牌进行认证。
-请在请求的 ``Authorization`` 头中指定访问令牌。
+请在请求的 ``Authorization`` 请求头中指定访问令牌。
 
 ::
 
@@ -143,7 +143,7 @@ Storage API所属的Admin API全部端点均需要通过访问令牌进行认证
 
 .. note::
 
-   此API的响应不附带 ``Content-Disposition`` 头。
+   此API的响应不附带 ``Content-Disposition`` 响应头。
    请由客户端侧指定保存时的文件名（使用cURL时请使用 ``-o`` 选项）。
 
 删除文件

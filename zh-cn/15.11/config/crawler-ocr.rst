@@ -221,9 +221,9 @@ Tika 3 的 ``timeoutSeconds`` 键会由 |Fess| 转换为 ``timeoutMillis``\ （�
 升级注意事项
 ============
 
-15.8 及更早版本中自带的 ``tika.xml`` 排除了 ``org.apache.tika.parser.ocr.TesseractOCRParser``，因此即使指定了 ``crawler.document.ocr.enabled=true``，OCR 仍然保持禁用。
+15.8 及更早版本中内置的 ``tika.xml`` 排除了 ``org.apache.tika.parser.ocr.TesseractOCRParser``，因此即使指定了 ``crawler.document.ocr.enabled=true``，OCR 仍然保持禁用。
 15.9 的 ``tika.xml`` 不再排除该解析器。
-15.11 使用没有 XML 配置文件的 Apache Tika 4。|Fess| 不再自带 ``tika.xml``，也不会读取它。OCR 通过 ``crawler.document.ocr.enabled`` 启用。如果爬取配置的 Tesseract 属性文件中指定了 ``skipOcr=true``、不存在 ``tesseract`` 命令，或者 OCR 设置无效，OCR 也会保持禁用。
+15.11 使用没有 XML 配置文件的 Apache Tika 4。|Fess| 不再内置 ``tika.xml``，也不会读取它。OCR 通过 ``crawler.document.ocr.enabled`` 启用。如果爬取配置的 Tesseract 属性文件中指定了 ``skipOcr=true``、不存在 ``tesseract`` 命令，或者 OCR 设置无效，OCR 也会保持禁用。
 
 对于以前版本遗留的 ``tika.xml`` 以及爬取配置中的属性文件，请参阅 :ref:`upgrade-1510-tika`。
 

@@ -53,7 +53,7 @@ OpenSearch Dashboards 是用于可视化 |Fess| 所使用的 OpenSearch 数据�
 --------------------
 
 |Fess| 安装步骤中引入的 OpenSearch 已禁用安全插件（``plugins.security.disabled: true``）。
-OpenSearch Dashboards 也自带安全插件，如果保持启用，则会要求认证，仅设置 ``opensearch.hosts`` 时 ``/api/status`` 等会返回 ``401 Unauthorized``，无法直接使用。
+OpenSearch Dashboards 也内置安全插件，如果保持启用，则会要求认证，仅设置 ``opensearch.hosts`` 时 ``/api/status`` 等会返回 ``401 Unauthorized``，无法直接使用。
 与 OpenSearch 一侧相同，请同时禁用 OpenSearch Dashboards 一侧的安全插件。
 
 使用 Docker 镜像时，请指定环境变量 ``DISABLE_SECURITY_DASHBOARDS_PLUGIN=true`` 来启动容器。

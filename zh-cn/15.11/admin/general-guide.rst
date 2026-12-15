@@ -62,14 +62,14 @@ Google Analytics 4 衡量 ID
 ::::::::::::::::::::::::::
 
 指定 Google Analytics 4 的衡量 ID（ ``G-XXXXXXXXXX`` ）。
-设置了 ID 期间，搜索页面会加载 Google 代码，并将搜索词和所点击文档的 ID 发送给 Google。
+设置了 ID 期间，搜索界面会加载 Google 代码，并将搜索词和所点击文档的 ID 发送给 Google。
 如不发送任何数据，请将此项和 Google Tag Manager 容器 ID 都留空。
 
 Google Tag Manager 容器 ID
 ::::::::::::::::::::::::::
 
 指定 Google Tag Manager 的容器 ID（ ``GTM-XXXXXXX`` ）。
-与 Google Analytics 4 衡量 ID 相同，设置了 ID 期间，搜索页面会加载 Google 代码。
+与 Google Analytics 4 衡量 ID 相同，设置了 ID 期间，搜索界面会加载 Google 代码。
 
 默认标签值
 :::::::::::::::
@@ -161,8 +161,8 @@ HEAD 响应的 ``Last-Modified`` 小于等于索引中记录的最后修改时�
 
 指定同时执行的爬取配置数。
 
-User Agent
-::::::::::
+用户代理（User Agent）
+::::::::::::::::::::::
 
 指定爬虫使用的用户代理名称。
 
@@ -296,13 +296,13 @@ memberOf属性
 对于 Active Directory，为 memberOf。
 对于其他 LDAP 服务器，也可能是 isMemberOf。
 
-Security Authentication
-:::::::::::::::::::::::
+安全认证（Security Authentication）
+:::::::::::::::::::::::::::::::::::
 
 指定 LDAP 的安全认证方式（例如：simple）。
 
-Initial Context Factory
-:::::::::::::::::::::::
+初始上下文工厂（Initial Context Factory）
+:::::::::::::::::::::::::::::::::::::::::
 
 指定 LDAP 的初始上下文工厂类（例如：com.sun.jndi.ldap.LdapCtxFactory）。
 
@@ -480,8 +480,8 @@ Krb5配置
 指定是否允许在非安全（HTTP）连接上使用 Basic 认证。
 为防止凭据以明文形式发送，默认情况下此项处于禁用状态（HTTPS 连接仍会提供 Basic 认证）。
 
-Prompt NTLM
-:::::::::::
+NTLM 提示（Prompt NTLM）
+::::::::::::::::::::::::
 
 指定是否启用 NTLM 提示。
 
@@ -518,8 +518,8 @@ Entra ID
 
 指定 Microsoft Entra ID 的租户 ID 或域。
 
-Authority
-:::::::::
+认证机构（Authority）
+:::::::::::::::::::::
 
 指定 Microsoft Entra ID 的认证机构 URL。
 
@@ -544,8 +544,8 @@ Authority
 指定授权响应的返回方式：``query`` 或 ``form_post`` 。默认值为 ``query`` 。
 关于 ``form_post`` 可用的条件，请参阅 :doc:`../config/sso-entraid`。
 
-State TTL
-:::::::::
+状态 TTL（State TTL）
+:::::::::::::::::::::
 
 指定认证状态的有效期（TTL）。
 
@@ -580,7 +580,7 @@ State TTL
 
 .. note::
 
-   登录页面的通知显示在主题的登录对话框中，并经过同样的过滤。管理控制台自带的登录页面（``/login/``）不显示该通知。
+   登录页面的通知显示在主题的登录对话框中，并经过同样的过滤。管理控制台内置的登录页面（``/login/``）不显示该通知。
 
 登录页面
 :::::::::::
@@ -592,8 +592,8 @@ State TTL
 
 描述在搜索首页界面显示的消息。
 
-Advanced Search Page
-::::::::::::::::::::
+高级搜索页面（Advanced Search Page）
+::::::::::::::::::::::::::::::::::::
 
 描述在高级搜索界面显示的消息。
 
@@ -609,26 +609,26 @@ Advanced Search Page
 可以用逗号分隔指定多个地址。使用此功能需要邮件服务器。
 单击输入框旁边的“发送测试邮件”按钮，会向指定的地址发送测试邮件。发送测试邮件时，这些地址也会被保存。
 
-通知邮件中的 ``Status`` 表示爬取处理或索引注册是否因异常而失败。个别URL未能获取不会反映在 ``Status`` 中（即使所有URL的获取都失败，也是 ``ok`` ），而是记录在失败URL中。获取失败请在管理页面的 [系统信息 > 失败URL] 中确认。
+通知邮件中的 ``Status`` 表示爬取处理或索引注册是否因异常而失败。个别URL未能获取不会反映在 ``Status`` 中（即使所有URL的获取都失败，也是 ``ok`` ），而是记录在失败URL中。获取失败请在管理界面的 [系统信息 > 失败URL] 中确认。
 
-Slack Webhook URLs
-::::::::::::::::::
+Slack Webhook 地址（Slack Webhook URLs）
+::::::::::::::::::::::::::::::::::::::::
 
 指定用于 Slack 通知的 Webhook URL。
 
-Google Chat Webhook URLs
-::::::::::::::::::::::::
+Google Chat Webhook 地址（Google Chat Webhook URLs）
+::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 指定用于 Google Chat 通知的 Webhook URL。
 
-Log Notification
-::::::::::::::::
+日志通知（Log Notification）
+::::::::::::::::::::::::::::
 
 指定是否启用日志通知功能，该功能会自动捕获 ERROR 和 WARN 级别的日志事件并发送通知。
 详情请参阅 :doc:`日志通知配置 <../config/admin-log-notification>` 。
 
-Log Notification Level
-::::::::::::::::::::::
+日志通知级别（Log Notification Level）
+::::::::::::::::::::::::::::::::::::::
 
 指定日志通知的日志级别。
 所选级别及以上的日志事件将被通知。

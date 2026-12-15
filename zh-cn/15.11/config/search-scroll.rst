@@ -96,7 +96,7 @@
 
 .. note::
    滚动搜索仅支持 GET 方法。对于 ``POST`` 等会改变状态的方法，会先进行 CSRF 令牌的验证，
-   因此没有有效 ``X-Fess-CSRF-Token`` 头的请求将返回 ``403 Forbidden`` （``forbidden``）
+   因此没有有效 ``X-Fess-CSRF-Token`` 请求头的请求将返回 ``403 Forbidden`` （``forbidden``）
    （参见 :doc:`../api/api-overview`）。附带有效令牌时，将返回
    ``405 Method Not Allowed`` （ ``method_not_allowed`` ）。
 
@@ -358,7 +358,7 @@ Python 处理示例
 
 4. **批处理使用**
 
-   - 定期数据同步等作为批处理任务执行
+   - 定期数据同步等作为批处理作业执行
 
 内存使用量优化
 --------------

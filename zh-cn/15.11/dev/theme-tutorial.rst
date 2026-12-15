@@ -231,7 +231,7 @@
 
 - |Fess| 会在 ``<head>`` 之后插入 ``<base href>`` 。API 和页面的 URL 请使用 ``api/v2/...`` 、 ``search`` 这样的相对路径，这样在任何上下文路径下都能工作。请注意，``href="#..."`` 链接以 ``<base href>`` 为基准解析，而不是以当前页面为基准。
 - 在 ``index.html`` 中引用主题文件时，写作 ``{{themePath}}/...`` 。
-- ``index.html`` 带有 ``Content-Security-Policy`` 头，因此内联脚本不会执行。请将脚本写在文件中。外部 CDN 上的脚本、样式表和字体也不会加载。
+- ``index.html`` 带有 ``Content-Security-Policy`` 响应头，因此内联脚本不会执行。请将脚本写在文件中。外部 CDN 上的脚本、样式表和字体也不会加载。
 - ``/`` 、 ``/search`` 等搜索界面的各个路径返回同一个 ``index.html`` 。本示例将表单以 ``GET`` 提交到 ``search`` ，并读取 URL 中的 ``q`` 进行搜索。
 - 示例中的界面文字直接用英语编写，且没有样式。实际的主题请按需添加多语言支持和样式。
 
@@ -254,7 +254,7 @@ v2 API 的 JSON 以 ``{"response": {"status": 0, ...}}`` 的形式返回。当 `
 CSRF 令牌
 ---------
 
-``POST`` 、 ``PUT`` 、 ``DELETE`` 请求需要 ``X-Fess-CSRF-Token`` 头（登录除外）。其值使用 ``GET /api/v2/ui/config`` 的 ``csrf_token`` 或登录响应中的 ``csrf_token`` 。每次登录、注销、修改密码后都会改变。会话结束后修改状态的请求返回的是 ``403 forbidden`` 而不是 ``401`` ，请用 ``GET /api/v2/auth/me`` 确认登录状态。
+``POST`` 、 ``PUT`` 、 ``DELETE`` 请求需要 ``X-Fess-CSRF-Token`` 请求头（登录除外）。其值使用 ``GET /api/v2/ui/config`` 的 ``csrf_token`` 或登录响应中的 ``csrf_token`` 。每次登录、注销、修改密码后都会改变。会话结束后修改状态的请求返回的是 ``403 forbidden`` 而不是 ``401`` ，请用 ``GET /api/v2/auth/me`` 确认登录状态。
 
 登录
 ----

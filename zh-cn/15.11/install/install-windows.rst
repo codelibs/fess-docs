@@ -7,7 +7,7 @@
 
 .. note::
 
-   |Fess| 不包含搜索引擎。需要单独准备 OpenSearch 服务器，下面的步骤将进行构建。
+   |Fess| 不包含搜索引擎。需要单独准备 OpenSearch 服务器，下面的步骤也包含其搭建方法。
 
 前提条件
 ========
@@ -61,7 +61,7 @@ PowerShell 的情况::
 
 .. tip::
 
-   |Fess| 附带的 ``bin\fess-setup`` 可以一条命令完成下面的步骤：将 OpenSearch 下载并解压到 |Fess| 目录下的 ``opensearch\`` 中，安装所需插件，并向其 ``config\opensearch.yml`` 添加 ``configsync.config_path`` 和 ``plugins.security.disabled: true``\ 。请先按照步骤 2 的说明解压 |Fess| 的 ZIP。
+   |Fess| 内置的 ``bin\fess-setup`` 可以一条命令完成下面的步骤：将 OpenSearch 下载并解压到 |Fess| 目录下的 ``opensearch\`` 中，安装所需插件，并向其 ``config\opensearch.yml`` 添加 ``configsync.config_path`` 和 ``plugins.security.disabled: true``\ 。请先按照步骤 2 的说明解压 |Fess| 的 ZIP。
 
    ::
 
@@ -188,7 +188,7 @@ PowerShell 的情况::
     REM set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.search_engine.http_address=http://localhost:9200
     REM set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.dictionary.path=C:/opensearch/config/dictionary
 
-删除下面两行行首的 ``REM `` 以取消注释，并将 ``fess.dictionary.path`` 的值更改为 OpenSearch 配置同步路径。
+删除下面两行行首的 ``REM`` 以取消注释，并将 ``fess.dictionary.path`` 的值更改为 OpenSearch 配置同步路径。
 
 修改后::
 
@@ -277,9 +277,9 @@ PowerShell 的情况::
 2. 在「入站规则」中创建新规则
 
    - 规则类型：端口
-   - 协议和端口： TCP、8080
+   - 协议和端口：TCP、8080
    - 操作：允许连接
-   - 名称： Fess Web Interface
+   - 名称：Fess Web Interface
 
 或者，在 PowerShell 中执行::
 

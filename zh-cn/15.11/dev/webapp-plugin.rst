@@ -16,8 +16,7 @@ Web应用插件（``fess-webapp-*``）是用于扩展 |Fess| 的Web应用程序�
 .. note::
 
    Web应用插件以 JAR 文件的形式分发，其中的类和 DI 配置文件会被加载到
-   |Fess| 的Web应用程序的类路径中。它并不能添加 JSP 视图。如果需要自定义
-   搜索界面的设计，请参考 :doc:`theme-development`。
+   |Fess| 的Web应用程序的类路径中。它并不能添加 JSP 视图。如果需要自定义搜索界面的设计，请参考 :doc:`theme-development`。
 
 基本结构
 ========
@@ -74,7 +73,7 @@ Web应用插件中最重要的一点，是在 JAR 清单文件中添加
 
    如果不添加 ``Fess-WebAppJar: true``，插件的类和 DI 配置文件将不会被加载到Web应用程序的类路径中，组件的添加与替换也将不会生效。
 
-关于 pom.xml 的完整构成（父 POM、依赖关系的声明方法等），请参考
+关于 pom.xml 的完整配置（父 POM、依赖关系的声明方法等），请参考
 :doc:`plugin-architecture`。
 
 扩展模式
@@ -279,7 +278,7 @@ REST API的添加（fess_api++.xml）
 请注意以下几点：
 
 - 编码器是由所有线程共享的单例，因此必须是线程安全的。
-- 长度限制属于编码器。设置密码时（用户管理页面、强制修改密码、 ``/api/v2/auth/password`` 和 Admin API），|Fess| 会以“密码长度不能超过 N 个字节。”拒绝长于 ``app.password.algorithm`` 所指算法的 ``getMaxPasswordBytes()`` 的密码；为 ``0`` 或更小时，只检查 ``password.max.length`` 。验证已保存的哈希时，|Fess| 不应用任何长度限制；较长的密码是否可以匹配由 ``matches`` 决定。
+- 长度限制属于编码器。设置密码时（用户管理界面、强制修改密码、 ``/api/v2/auth/password`` 和 Admin API），|Fess| 会以“密码长度不能超过 N 个字节。”拒绝长于 ``app.password.algorithm`` 所指算法的 ``getMaxPasswordBytes()`` 的密码；为 ``0`` 或更小时，只检查 ``password.max.length`` 。验证已保存的哈希时，|Fess| 不应用任何长度限制；较长的密码是否可以匹配由 ``matches`` 决定。
 - 只要仍保存着带有该 ID 的密码，就请保持插件处于安装状态。没有该组件，带有该 ID 的哈希永远无法匹配：这些用户无法登录，其哈希也不会被重新生成。
 - 如果 ``app.password.algorithm`` 指定了没有组件的 ID（例如删除插件 jar 之后），|Fess| 仍会启动，哈希带有其他 ID 的用户仍可登录，但设置密码会失败，并给出指明 ``app.password.algorithm`` 的错误。
 
