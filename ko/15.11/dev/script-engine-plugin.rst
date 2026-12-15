@@ -9,7 +9,7 @@
 지원을 추가할 수 있습니다.
 
 기본 구현
-========
+=========
 
 ``ScriptEngine`` 인터페이스를 구현합니다:
 
@@ -45,7 +45,7 @@
     }
 
 사용 예
-======
+========
 
 관리 화면에서 스크립트 유형으로 선택:
 
@@ -55,7 +55,7 @@
     scriptData=your script here
 
 참고 정보
-========
+=========
 
 - :doc:`plugin-architecture` - 플러그인 아키텍처
 - :doc:`../config/scripting-overview` - 스크립팅 개요

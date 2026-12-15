@@ -12,7 +12,7 @@
    본 페이지의 설정은 시스템 전체에 영향을 미칠 수 있습니다.
    설정을 변경할 때는 충분히 테스트를 수행한 후 운영 환경에 적용하십시오.
 
-전반 설정
+일반 설정
 =========
 
 설정 파일 위치
@@ -48,7 +48,7 @@
 환경 변수의 이름은 접두사(``FESS_CONFIG_`` 또는 ``FESS_SYSTEM_``)에 키를 대문자로 바꾼 것을 붙이고, 영문자와 숫자 이외의 문자는 모두 ``_`` 로 바꾼 것입니다. 예를 들어 ``http.proxy.password`` 는 ``FESS_CONFIG_HTTP_PROXY_PASSWORD``, ``rag.llm.gemini.api.key`` 는 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY``, ``rag.llm.name`` 은 ``FESS_SYSTEM_RAG_LLM_NAME`` 이 됩니다.
 
 - ``fess_config.properties`` 의 키는 ``-D`` 옵션, 환경 변수, ``fess_config.properties``, |Fess| 에 포함된 기본값 순으로 읽습니다.
-- ``system.properties`` 의 키는 ``system.properties`` 에 값이 있으면(관리 화면 > 시스템 > 전반 에서 설정한 값 포함) 그 값을 사용합니다. ``-D`` 옵션과 환경 변수는 ``system.properties`` 에 값이 없을 때만 적용되며, ``-D`` 옵션이 우선합니다.
+- ``system.properties`` 의 키는 ``system.properties`` 에 값이 있으면(관리 화면 > 시스템 > 일반에서 설정한 값 포함) 그 값을 사용합니다. ``-D`` 옵션과 환경 변수는 ``system.properties`` 에 값이 없을 때만 적용되며, ``-D`` 옵션이 우선합니다.
 - 비어 있는 환경 변수는 설정되지 않은 것으로 취급합니다. 값이 빈 ``-D`` 옵션은 설정된 환경 변수를 가리지 않습니다.
 - 이 환경 변수는 |Fess| 가 시작하는 크롤러 등의 프로세스에도 상속됩니다.
 - ``-D`` 옵션이 적용되지 않는 설정은 환경 변수도 적용되지 않습니다.
@@ -488,10 +488,10 @@ HTML 요소를 추출하기 위한 XPath 설정입니다.
    변경 사항은 다음에 크롤되어 인덱스에 등록되는 문서부터 반영됩니다.
    시스템 설정의 「최종 갱신 일시 확인」(차분 크롤)이 활성화된 경우, 이전 크롤 이후 갱신되지 않은
    ( ``Last-Modified`` 가 인덱스의 최종 갱신 일시보다 새롭지 않은) 문서는 재크롤에서도 다시 가져오지 않으므로,
-   이전 XPath 로 추출한 내용 그대로 남습니다. 이미 크롤된 문서에 반영하려면
+   이전 XPath로 추출한 내용 그대로 남습니다. 이미 크롤된 문서에 반영하려면
    대상 문서를 인덱스에서 삭제한 후 다시 크롤하는 등 인덱스를 다시 작성하십시오.
 
-크롤 설정별로 XPath 를 바꾸려면 웹 크롤 설정의 「설정 파라미터」에 다음과 같이 지정합니다.
+크롤 설정별로 XPath를 바꾸려면 웹 크롤 설정의 「설정 파라미터」에 다음과 같이 지정합니다.
 지정한 크롤 설정에서는 ``crawler.document.html.*.xpath`` 값보다 우선합니다.
 언어와 다이제스트도 각각 ``field.xpath.default.lang`` , ``field.xpath.default.digest`` 로 지정할 수 있습니다.
 
@@ -584,7 +584,7 @@ URL 패턴 필터
      - 파일명 인코딩
      - (빈 값)
    * - ``crawler.document.file.no.title.label``
-     - 제목 없는 파일의 레이블
+     - 제목 없는 파일의 라벨
      - ``No title.``
    * - ``crawler.document.file.ignore.empty.content``
      - 빈 콘텐츠 무시
@@ -604,7 +604,7 @@ URL 패턴 필터
     # Windows-31J 파일명 처리
     crawler.document.file.name.encoding=Windows-31J
 
-    # 제목 없는 파일의 레이블
+    # 제목 없는 파일의 라벨
     crawler.document.file.no.title.label=제목 없음
 
     # 빈 파일 무시
@@ -874,7 +874,7 @@ SMB 클라이언트 설정
 
     -Djcifs.client.encryptionEnabled=true\n\
 
-그러면 클라이언트가 암호화를 제안합니다. 서버가 암호화를 요청하는 세션과 공유는 암호화하며(암호화를 선호하기만 하는 서버, 즉 ``server smb encrypt = desired`` 를 설정한 Samba 도 포함), 그 밖의 서버는 이전과 같이 암호화 없이 읽습니다. 이 옵션은 모든 파일 크롤 설정에 적용됩니다.
+그러면 클라이언트가 암호화를 제안합니다. 서버가 암호화를 요청하는 세션과 공유는 암호화하며(암호화를 선호하기만 하는 서버, 즉 ``server smb encrypt = desired`` 를 설정한 Samba도 포함), 그 밖의 서버는 이전과 같이 암호화 없이 읽습니다. 이 옵션은 모든 파일 크롤 설정에 적용됩니다.
 
 이 옵션을 지정하면 ``server smb encrypt = desired`` 인 서버에 계정 없이(파일 인증 없이) 접근할 수 없게 됩니다. 옵션이 없으면 이 방식으로 읽을 수 있는 게스트 공유가 ``Encryption is required but no session key is available`` 로 실패합니다. 이러한 서버에는 계정을 지정한 파일 인증을 설정하십시오.
 
@@ -888,9 +888,9 @@ SMB 클라이언트 설정
 
 썸네일 작업은 ``jvm.thumbnail.options`` 로 시작되는 별도의 프로세스에서 파일을 읽습니다. 이러한 공유의 파일에 대해 썸네일을 생성한다면 ``jvm.crawler.options`` 에 추가한 줄을 이 옵션에도 추가하십시오.
 
-검색 결과에서 다운로드하는 파일은 |Fess| 서버 자체의 프로세스가 읽습니다. 암호화를 요구하는 공유의 파일에 대해서는 선택한 옵션을 ``\n\`` 없이 ``FESS_JAVA_OPTS`` 에도 추가하십시오. ``bin/fess.in.sh`` (Windows 에서는 ``bin\fess.in.bat`` )에 지정하거나, Docker 의 경우 컨테이너의 환경 변수 ``FESS_JAVA_OPTS`` 에 지정합니다.
+검색 결과에서 다운로드하는 파일은 |Fess| 서버 자체의 프로세스가 읽습니다. 암호화를 요구하는 공유의 파일에 대해서는 선택한 옵션을 ``\n\`` 없이 ``FESS_JAVA_OPTS`` 에도 추가하십시오. ``bin/fess.in.sh`` (Windows에서는 ``bin\fess.in.bat`` )에 지정하거나, Docker의 경우 컨테이너의 환경 변수 ``FESS_JAVA_OPTS`` 에 지정합니다.
 
-``smb1://`` 은 암호화가 없는 SMB1 을 사용합니다.
+``smb1://`` 은 암호화가 없는 SMB1을 사용합니다.
 
 성능 튜닝
 ==========================
@@ -1237,7 +1237,7 @@ Playwright 크롤러를 사용하면 헤드리스 브라우저에서 페이지�
     client.crawlerClients=playwright:http://.*,playwright:https://.*
 
 ``playwright:`` 에 이어지는 부분은 Playwright로 가져올 URL의 정규 표현식입니다.
-위의 예에서는 모든 HTTP/HTTPS URL이 Playwright로 취득됩니다.
+위의 예에서는 모든 HTTP/HTTPS URL을 Playwright로 가져옵니다.
 특정 사이트만 Playwright로 가져오려면 다음과 같이 지정합니다.
 
 ::
@@ -1254,7 +1254,7 @@ Playwright 크롤러를 사용하면 헤드리스 브라우저에서 페이지�
        npx playwright install --with-deps
 
 .. note::
-   15.9 부터 Playwright 가 사용하는 Node.js 실행 파일도 |Fess| 패키지에 포함되지
+   15.9부터 Playwright가 사용하는 Node.js 실행 파일도 |Fess| 패키지에 포함되지
    않습니다. 아래 명령으로 설치하십시오. ``bin/fess.in.sh`` 가 설치 위치를 찾아
    크롤러 프로세스에 ``PLAYWRIGHT_NODEJS_PATH`` 를 전달합니다.
 
@@ -1262,9 +1262,9 @@ Playwright 크롤러를 사용하면 헤드리스 브라우저에서 페이지�
 
        $ bin/fess-setup install nodejs
 
-   다른 위치의 Node.js 를 사용하려면 ``bin/fess.in.sh`` 에서
+   다른 위치의 Node.js를 사용하려면 ``bin/fess.in.sh`` 에서
    ``PLAYWRIGHT_NODEJS_PATH`` 에 실행 파일의 전체 경로를 설정하십시오.
-   Playwright 는 ``PATH`` 를 참조하지 않습니다.
+   Playwright는 ``PATH`` 를 참조하지 않습니다.
 
 설정 파라미터
 -------------
@@ -1305,7 +1305,7 @@ Playwright 크롤러를 사용하면 헤드리스 브라우저에서 페이지�
      - (빈 값)
 
 .. note::
-   ``location.replace(...)`` 또는 ``<meta http-equiv="refresh" content="0;url=...">`` 로 스스로 다른 페이지로 이동하는 페이지는 리디렉션과 동일하게 처리됩니다. 이동 대상은 크롤 설정의 URL 필터로 판정되어 대상 자신의 URL로 색인되며, 크롤 범위 밖의 대상은 실패 URL로 만들지 않고 건너뜁니다. ``client.renderedState`` 에 도달한 뒤에 동작하는 리디렉션(예: ``NETWORKIDLE`` 에서 몇 초 뒤에 동작하는 타이머)은 리디렉션 이전의 내용이 색인됩니다. 이 경우 ``client.contentWaitDuration`` 으로 대기 시간을 늘릴 수 있습니다.
+   ``location.replace(...)`` 또는 ``<meta http-equiv="refresh" content="0;url=...">`` 로 스스로 다른 페이지로 이동하는 페이지는 리다이렉트와 동일하게 처리됩니다. 이동 대상은 크롤 설정의 URL 필터로 판정되어 대상 자신의 URL로 색인되며, 크롤 범위 밖의 대상은 실패 URL로 만들지 않고 건너뜁니다. ``client.renderedState`` 에 도달한 뒤에 동작하는 리다이렉트(예: ``NETWORKIDLE`` 에서 몇 초 뒤에 동작하는 타이머)는 리다이렉트 이전의 내용이 색인됩니다. 이 경우 ``client.contentWaitDuration`` 으로 대기 시간을 늘릴 수 있습니다.
 
 설정 예
 ~~~~~~~
@@ -1328,7 +1328,7 @@ Playwright 크롤러를 사용하면 헤드리스 브라우저에서 페이지�
 .. note::
    하나의 Playwright 클라이언트는 하나의 브라우저 페이지를 사용하며,
    요청은 직렬로 처리됩니다. 크롤 설정의 스레드 수를 늘려도
-   Playwright에서의 취득이 그만큼 빨라지지는 않습니다.
+   Playwright로 가져오는 속도가 그만큼 빨라지지는 않습니다.
 
 DI 정의에서만 설정할 수 있는 항목
 ---------------------------------
@@ -1416,11 +1416,11 @@ DI 정의에서만 설정할 수 있는 항목
 
     client.blockedResourceTypes=image,media,font,ping,beacon,cspreport
 
-크롤이 읽지 않는 종류만 지정하십시오. 페이지 표시에 필요한 리소스의
-취득을 줄임으로써 크롤 소요 시간과 전송량을 줄일 수 있습니다.
+크롤이 읽지 않는 종류만 지정하십시오. 페이지 표시에 필요한 리소스를
+가져오는 횟수를 줄임으로써 크롤 소요 시간과 전송량을 줄일 수 있습니다.
 
 .. warning::
-   ``document`` 는 지정하지 마십시오. 페이지 본체의 취득이 차단되어
+   ``document`` 는 지정하지 마십시오. 페이지 본체를 가져오는 요청이 차단되어
    크롤을 진행할 수 없기 때문에, 경고를 출력하고 무시됩니다.
 
 .. note::
@@ -1444,12 +1444,12 @@ DI 정의에서만 설정할 수 있는 항목
 다음과 같이 변경되었습니다.
 
 - **사용자 에이전트**: 크롤 설정의 "사용자 에이전트"가
-  실제로 브라우저에서 전송되도록 되었습니다. 15.7 이전에서는 브라우저 기본값인
+  실제로 브라우저에서 전송되도록 변경되었습니다. 15.7 이전에서는 브라우저 기본값인
   ``HeadlessChrome/...`` 이 전송되었습니다. 사용자 에이전트에 따라
-  응답을 다르게 하는 사이트에서는 취득 내용이 달라질 수 있습니다.
+  응답을 다르게 하는 사이트에서는 가져오는 내용이 달라질 수 있습니다.
 
 - **요청 헤더**: 크롤 설정의 요청 헤더가 브라우저에
-  반영되도록 되었습니다. 같은 이름의 헤더가 여러 개 있는 경우에는
+  반영되도록 변경되었습니다. 같은 이름의 헤더가 여러 개 있는 경우에는
   쉼표로 구분된 하나의 값으로 통합됩니다.
 
 - **리다이렉트를 경유한 다운로드**: 기록되는 URL이 리다이렉트 대상

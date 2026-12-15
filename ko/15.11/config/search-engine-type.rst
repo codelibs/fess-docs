@@ -7,7 +7,7 @@
 
 |Fess| 는 데이터를 OpenSearch 에 저장합니다. ``search_engine.type`` 은 접속 대상 OpenSearch 가 어떤 종류인지를 |Fess| 에 알려 주는 설정입니다. 이 설정에 따라 |Fess| 가 생성하는 인덱스 정의와 사용할 수 있는 기능이 결정됩니다.
 
-기본값인 ``default`` 는 CodeLibs 의 플러그인 4개(``opensearch-analysis-fess``, ``opensearch-analysis-extension``, ``opensearch-minhash``, ``opensearch-configsync``)가 설치된 OpenSearch 를 전제로 합니다( :doc:`../install/install` 참조). 자체 플러그인을 설치할 수 없는 매니지드 서비스 등, 이러한 플러그인이 없는 순정 OpenSearch 에 접속하는 경우에는 ``vanilla`` 를 지정합니다.
+기본값인 ``default`` 는 CodeLibs 의 플러그인 4개(``opensearch-analysis-fess``, ``opensearch-analysis-extension``, ``opensearch-minhash``, ``opensearch-configsync``)가 설치된 OpenSearch 를 전제로 합니다( :doc:`../install/install` 참조). 플러그인을 설치할 수 없는 매니지드 서비스 등, 이러한 플러그인이 없는 순정 OpenSearch 에 접속하는 경우에는 ``vanilla`` 를 지정합니다.
 
 종류
 ====

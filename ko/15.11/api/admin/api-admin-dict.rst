@@ -8,7 +8,7 @@ Dict API
 Dict API는 |Fess| 의 사전을 관리하기 위한 API입니다.
 루트 엔드포인트에서 사용 가능한 사전 목록을 조회할 수 있습니다.
 개별 사전 항목의 참조, 생성, 업데이트, 삭제 및 사전 파일의 업로드, 다운로드는
-사전 종류별 서브 엔드포인트(synonym, kuromoji, mapping, protwords, stopwords, stemmeroverride)에서 조작합니다.
+사전 종류별 서브 엔드포인트(synonym, kuromoji, mapping, protwords, stopwords, stemmeroverride)에서 수행합니다.
 
 기본 URL
 =========

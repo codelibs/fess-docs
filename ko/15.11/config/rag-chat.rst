@@ -21,19 +21,19 @@ LLM 프로바이더 선택(``rag.llm.name``)은 ``system.properties`` 또는 관
 ================
 
 AI 검색 모드는 전용 벡터 인덱스가 아닌 |Fess|\ 의 표준 검색 파이프라인(Rank Fusion)을 통해
-소스 문서를 취득합니다. 역할·레이블에 의한 |Fess| 통상의 접근 제어도 그대로 적용됩니다.
+소스 문서를 가져옵니다. 역할·라벨에 따른 |Fess| 의 일반적인 접근 제어도 그대로 적용됩니다.
 기본값으로 키워드(BM25) 검색이 사용되며, LLM 자체가 문서의 검색·순위 결정·임베딩
 (embedding)을 수행하지 않습니다.
 
 요청 종류에 따라 실행되는 파이프라인이 약간 다릅니다.
 
-- ``POST /api/v2/chat/stream`` (웹 UI에서 사용)은 **의도 검출 → 검색 → LLM에 의한 관련도 평가 → 내용 취득 → 응답 생성** 의 전체 흐름을 실행합니다(스트리밍).
-- ``POST /api/v2/chat`` (비스트리밍)은 **의도 검출 → 검색 → 응답 생성** 의 축소된 흐름을 실행합니다(관련도 평가 및 독립된 내용 취득 단계는 없습니다).
+- ``POST /api/v2/chat/stream`` (웹 UI에서 사용)은 **의도 검출 → 검색 → LLM에 의한 관련도 평가 → 내용 가져오기 → 응답 생성** 의 전체 흐름을 실행합니다(스트리밍).
+- ``POST /api/v2/chat`` (비스트리밍)은 **의도 검출 → 검색 → 응답 생성** 의 축소된 흐름을 실행합니다(관련도 평가 및 독립된 내용 가져오기 단계는 없습니다).
 
 스트리밍 흐름에서는 추가 LLM 호출을 통해 **검색 결과를 평가한 뒤**, 관련성이 있다고 판단된 문서만 응답 생성 전 단계까지 남깁니다.
 
 AI 검색 모드의 구조
-==============
+===================
 
 AI 검색 모드는 다음과 같은 다단계 플로우로 동작합니다.
 
@@ -48,7 +48,7 @@ AI 검색 모드는 다음과 같은 다단계 플로우로 동작합니다.
 쿼리 재생성을 통해 초기 검색 쿼리가 최적이 아닌 경우에도 응답 범위가 향상됩니다.
 
 기본 설정
-========
+=========
 
 AI 검색 모드 기능의 설정은 코어 설정과 프로바이더 설정의 두 가지로 나뉩니다.
 
@@ -70,9 +70,9 @@ LLM 프로바이더 선택은 관리 화면 또는 시스템 프로퍼티에서 
 
 **관리 화면에서 설정하는 경우**:
 
-관리 화면 > 시스템 > 전반 설정 화면에서 사용할 LLM 프로바이더를 선택합니다.
+관리 화면 > 시스템 > 일반 설정 화면에서 사용할 LLM 프로바이더를 선택합니다.
 
-**system.properties 에서 설정하는 경우**:
+**system.properties에서 설정하는 경우**:
 
 ::
 
@@ -87,7 +87,7 @@ LLM 프로바이더의 상세 설정은 다음을 참조하십시오:
 - :doc:`llm-bedrock` - Amazon Bedrock 설정
 
 설정 경로 빠른 참조
-================
+===================
 
 |Fess| 15.11에서는 설정이 두 가지 계열로 분리되어 있습니다: FessConfig 계열
 ( ``fess_config.properties`` )과 SystemProperty 계열( ``system.properties``,
@@ -112,7 +112,7 @@ OpenSearch에 영속화). 두 계열의 설정 경로가 다르므로 혼동하�
    * - ``rag.llm.name``
      - SystemProperty
      - ``-Dfess.system.rag.llm.name=gemini`` (초기 기본값으로만 작용)
-     - 있음 (전체 설정)
+     - 있음 (일반 설정)
    * - ``rag.llm.gemini.api.key``
      - FessConfig
      - ``-Dfess.config.rag.llm.gemini.api.key=...``
@@ -150,10 +150,10 @@ OpenSearch에 영속화). 두 계열의 설정 경로가 다르므로 혼동하�
 
    ``rag.llm.type`` 은 |Fess| 15.5 이전의 옛 프로퍼티 이름입니다.
    15.6 이후에는 ``rag.llm.name`` 으로 변경되었으며, ``rag.llm.type`` 에 작성된 값은
-   읽혀지지 않습니다.
+   읽히지 않습니다.
 
 코어 설정 목록
-============
+==============
 
 ``fess_config.properties`` 에서 설정 가능한 코어 설정 목록입니다.
 
@@ -183,7 +183,7 @@ OpenSearch에 영속화). 두 계열의 설정 경로가 다르므로 혼동하�
      - 문서에서 가져올 필드
      - ``title,url,content,doc_id,content_title,content_description``
    * - ``rag.chat.message.max.length``
-     - 사용자 메시지의 최대 문자 수. 이 값은 System Property로 읽어들여집니다. System Properties 또는 ``-Dfess.system.rag.chat.message.max.length`` 로 설정합니다.
+     - 사용자 메시지의 최대 문자 수. 이 값은 System Property에서 읽습니다. System Properties 또는 ``-Dfess.system.rag.chat.message.max.length`` 로 설정합니다.
      - ``4000``
    * - ``rag.chat.highlight.fragment.size``
      - 검색 하이라이트의 프래그먼트 크기
@@ -192,13 +192,13 @@ OpenSearch에 영속화). 두 계열의 설정 경로가 다르므로 혼동하�
      - 검색 하이라이트의 프래그먼트 수
      - ``3``
    * - ``rag.chat.content.fulltext.max.length``
-     - 이 값을 초과하는 ``content_length`` 의 문서는 회답 컨텍스트에서 본문 전체가 아닌 하이라이트 발췌를 사용하는 임계값
+     - 이 값을 초과하는 ``content_length`` 의 문서는 응답 컨텍스트에서 본문 전체가 아닌 하이라이트 발췌를 사용하는 임계값
      - ``3000``
    * - ``rag.chat.answer.highlight.fragment.size``
-     - 대형 문서에서 회답 컨텍스트용으로 발췌할 때의 하이라이트 프래그먼트 크기
+     - 대형 문서에서 응답 컨텍스트용으로 발췌할 때의 하이라이트 프래그먼트 크기
      - ``1000``
    * - ``rag.chat.answer.highlight.number.of.fragments``
-     - 대형 문서에서 회답 컨텍스트용으로 발췌할 때의 하이라이트 프래그먼트 수
+     - 대형 문서에서 응답 컨텍스트용으로 발췌할 때의 하이라이트 프래그먼트 수
      - ``5``
    * - ``rag.chat.history.assistant.content``
      - 어시스턴트 이력에 포함할 콘텐츠 종류( ``full`` / ``smart_summary`` / ``source_titles`` / ``source_titles_and_urls`` / ``truncated`` / ``none`` )
@@ -227,7 +227,7 @@ OpenSearch에 영속화). 두 계열의 설정 경로가 다르므로 혼동하�
 검색 결과에서 LLM에 전달하는 컨텍스트 설정입니다.
 
 코어 설정
---------
+---------
 
 다음 설정은 ``fess_config.properties`` 에서 수행합니다.
 
@@ -284,7 +284,7 @@ OpenSearch에 영속화). 두 계열의 설정 경로가 다르므로 혼동하�
 시스템 프롬프트를 커스터마이즈하려면 플러그인 JAR 내의 ``fess_llm++.xml`` 을
 오버라이드합니다.
 
-1. 사용 중인 플러그인의 JAR 파일에서 ``fess_llm++.xml`` 을 취득
+1. 사용 중인 플러그인의 JAR 파일에서 ``fess_llm++.xml`` 을 가져옴
 2. 필요한 변경을 가함
 3. ``app/WEB-INF/`` 아래의 적절한 위치에 배치하여 오버라이드
 
@@ -340,16 +340,16 @@ LLM으로의 요청 동시 실행 수는 프로바이더별로 ``fess_config.pro
     rag.llm.openai.max.concurrent.requests=5
     rag.llm.gemini.max.concurrent.requests=5
 
-    # 동시 실행 퍼밋 취득 대기 타임아웃(밀리초, 기본값: 30000)
+    # 동시 실행 퍼밋 획득 대기 타임아웃(밀리초, 기본값: 30000)
     rag.llm.ollama.concurrency.wait.timeout=30000
 
 동시 실행 제어 고려 사항
------------------------
+------------------------
 
 - LLM 프로바이더 측의 레이트 제한도 고려하여 설정하십시오
 - 고부하 환경에서는 더 작은 값을 설정하는 것을 권장합니다
 - 동시 실행 수의 상한에 도달한 경우 요청은 큐에 들어가 순차적으로 처리됩니다
-- 퍼밋 취득 대기가 ``concurrency.wait.timeout`` 을 초과한 경우 타임아웃 오류가 발생합니다
+- 퍼밋 획득 대기가 ``concurrency.wait.timeout`` 을 초과한 경우 타임아웃 오류가 발생합니다
 
 대화 이력 모드
 ==============
@@ -455,10 +455,10 @@ Chat API는 다음 3개의 엔드포인트를 제공합니다.
      - 세션 ID(대화를 계속하는 경우). 생략 시 서버가 생성하여 응답으로 반환합니다
    * - ``fields``
      - 아니오
-     - 취득 단계용 임의 필터 필드(object)
+     - 가져오기 단계용 임의 필터 필드(object)
    * - ``fields.label``
      - 아니오
-     - 레이블에 의한 검색 필터
+     - 라벨에 의한 검색 필터
    * - ``extra_queries``
      - 아니오
      - 패싯 필터용 추가 쿼리 식
@@ -535,7 +535,7 @@ SSE 이벤트:
    * - ``retry``
      - LLM 요청이 재시도될 때 통지( ``{ phase, operation, attempt, max_attempts, sleep_ms, cause? }`` )
    * - ``waiting``
-     - 동시 실행 퍼밋 취득 대기 등 장시간 단계의 진행 상황( ``{ phase, reason, elapsed_ms, timeout_ms }`` )
+     - 동시 실행 퍼밋 획득 대기 등 장시간 단계의 진행 상황( ``{ phase, reason, elapsed_ms, timeout_ms }`` )
    * - ``fallback``
      - 검색 결과 0건 등으로 쿼리가 재생성되었을 때 통지( ``{ phase, reason, original_query?, new_query? }`` , 이유는 ``no_results`` 또는 ``no_relevant_results`` )
    * - ``warning``
@@ -598,7 +598,7 @@ AI 요약 활성화
 --------------
 
 1. LLM 프로바이더의 ``fess-llm-*`` 플러그인을 설치하고 ``rag.llm.name`` 으로 선택합니다( :doc:`llm-overview` 참조).
-2. ``app/WEB-INF/conf/fess_config.properties`` 에 다음을 설정하고 |Fess| 를 재시작합니다(Docker 에서는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.config.rag.summary.enabled=true`` 를 넣거나 환경 변수 ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true`` 를 설정합니다).
+2. ``app/WEB-INF/conf/fess_config.properties`` 에 다음을 설정하고 |Fess| 를 재시작합니다(Docker에서는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.config.rag.summary.enabled=true`` 를 넣거나 환경 변수 ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true`` 를 설정합니다).
 
    ::
 
@@ -621,16 +621,16 @@ AI 요약 설정
      - 설명
      - 기본값
    * - ``rag.summary.enabled``
-     - AI 요약( ``POST /api/v2/search/summary`` )을 활성화합니다. ``rag.llm.name`` 으로 LLM 을 설정해 두어야 합니다. ``rag.chat.enabled`` 는 필요하지 않습니다.
+     - AI 요약( ``POST /api/v2/search/summary`` )을 활성화합니다. ``rag.llm.name`` 으로 LLM을 설정해 두어야 합니다. ``rag.chat.enabled`` 는 필요하지 않습니다.
      - ``false``
    * - ``rag.summary.context.max.documents``
      - 요약의 바탕이 되고 ``[1]`` , ``[2]`` ... 로 인용되는 검색 상위 히트의 건수.
      - ``5``
    * - ``rag.summary.context.max.chars``
-     - 각 히트 중 LLM 에 전달하는 최대 문자 수.
+     - 각 히트 중 LLM에 전달하는 최대 문자 수.
      - ``1500``
    * - ``rag.summary.circuit.breaker.seconds``
-     - LLM 이 ``rate_limit`` , ``service_unavailable`` , ``auth_error`` , ``model_not_found`` 중 하나를 반환한 뒤, 또는 답변 텍스트가 도착하기 전에 ``connection_error`` 나 ``timeout`` 이 발생한 뒤 LLM 을 호출하지 않는 초 수. 이 동안 캐시에 없는 요청에는 ``error`` 이벤트를 바로 반환합니다. ``0`` 이하이면 서킷 브레이커를 비활성화합니다.
+     - LLM이 ``rate_limit`` , ``service_unavailable`` , ``auth_error`` , ``model_not_found`` 중 하나를 반환한 뒤, 또는 답변 텍스트가 도착하기 전에 ``connection_error`` 나 ``timeout`` 이 발생한 뒤 LLM을 호출하지 않는 초 수. 이 동안 캐시에 없는 요청에는 ``error`` 이벤트를 바로 반환합니다. ``0`` 이하이면 서킷 브레이커를 비활성화합니다.
      - ``60``
    * - ``rag.summary.cache.max.entries``
      - |Fess| 노드마다 캐시하는 요약의 최대 건수. 초과하면 가장 오래 사용되지 않은 것부터 삭제됩니다. ``0`` 이하이면 캐시를 비활성화합니다.
@@ -639,16 +639,16 @@ AI 요약 설정
      - 캐시한 요약을 반환하는 초 수. ``0`` 이하이면 캐시를 비활성화합니다.
      - ``3600``
    * - ``rag.summary.max.tokens``
-     - 요약 1건에서 LLM 이 생성해도 되는 토큰 수의 상한. 아래의 ``summary`` 프롬프트 타입 설정을 적용한 뒤에 적용됩니다. ``0`` 이하이면 LLM 플러그인이 ``summary`` 프롬프트 타입에 설정한 값이 그대로 유지됩니다.
+     - 요약 1건에서 LLM이 생성해도 되는 토큰 수의 상한. 아래의 ``summary`` 프롬프트 타입 설정을 적용한 뒤에 적용됩니다. ``0`` 이하이면 LLM 플러그인이 ``summary`` 프롬프트 타입에 설정한 값이 그대로 유지됩니다.
      - ``2048``
    * - ``api.summary.rate.limit.per.user.per.minute``
-     - 사용자별(게스트는 클라이언트 IP 별) 1분당 요약 요청 수의 상한. ``0`` 이하이면 제한을 비활성화합니다.
+     - 사용자별(게스트는 클라이언트 IP별) 1분당 요약 요청 수의 상한. ``0`` 이하이면 제한을 비활성화합니다.
      - ``30``
 
 프롬프트 타입 설정
 ------------------
 
-AI 요약의 프롬프트는 |Fess| 에 내장되어 있습니다. 플러그인의 ``fess_llm++.xml`` 에서는 읽지 않으므로 그 파일을 덮어써도 바뀌지 않습니다. LLM 에 대한 요청에는 AI 검색 모드가 자신의 요청에 대해 하는 것과 같이 LLM 플러그인의 ``summary`` 프롬프트 타입 파라미터가 사용됩니다. 채팅의 ``summary`` 프롬프트 타입과 공유하는 다음 키가 AI 요약에도 적용됩니다.
+AI 요약의 프롬프트는 |Fess| 에 내장되어 있습니다. 플러그인의 ``fess_llm++.xml`` 에서는 읽지 않으므로 그 파일을 덮어써도 바뀌지 않습니다. LLM에 대한 요청에는 AI 검색 모드가 자신의 요청에 대해 하는 것과 같이 LLM 플러그인의 ``summary`` 프롬프트 타입 파라미터가 사용됩니다. 채팅의 ``summary`` 프롬프트 타입과 공유하는 다음 키가 AI 요약에도 적용됩니다.
 
 - ``rag.llm.{provider}.summary.temperature``
 - ``rag.llm.{provider}.summary.max.tokens``
@@ -669,7 +669,7 @@ AI 요약의 프롬프트는 |Fess| 에 내장되어 있습니다. 플러그인�
 ======================
 
 검색 화면에 AI 모드 버튼이 표시되지 않음
---------------------------------------
+----------------------------------------
 
 **증상**: 검색 결과 화면 헤더에 AI 모드 버튼이 표시되지 않고, ``/chat`` 에 접근하면
 최상위 페이지로 리다이렉트됩니다.
@@ -690,7 +690,7 @@ AI 요약의 프롬프트는 |Fess| 에 내장되어 있습니다. 플러그인�
 3. ``rag.llm.name`` 의 값이 설치된 플러그인과 일치하는가
 
    - 기본값은 ``ollama`` 입니다. Gemini 플러그인만 설치한 경우에는 명시적으로 ``gemini`` (또는 ``openai`` )로 변경해야 합니다
-   - 설정 방법 (a): 관리 화면 > 시스템 > 전체의 RAG 섹션에서 ``rag.llm.name`` 을 편집하고 저장
+   - 설정 방법 (a): 관리 화면 > 시스템 > 일반의 RAG 섹션에서 ``rag.llm.name`` 을 편집하고 저장
    - 설정 방법 (b): 시작 시 ``FESS_JAVA_OPTS`` 에 ``-Dfess.system.rag.llm.name=gemini`` 를 포함 (OpenSearch에 값이 아직 저장되지 않은 첫 시작 시에만 기본값으로 적용됨)
 
 4. 시작 로그에 ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` 와 같은 WARN이 계속 출력되는가
@@ -712,12 +712,12 @@ AI 요약의 프롬프트는 |Fess| 에 내장되어 있습니다. 플러그인�
 
 .. note::
 
-   관리 화면 "전체 설정"에는 ``rag.chat.enabled`` 의 체크박스가 없습니다(사양).
+   관리 화면 "일반 설정"에는 ``rag.chat.enabled`` 의 체크박스가 없습니다(사양).
    이 값은 FessConfig 계열 프로퍼티이므로 ``fess_config.properties`` 또는
    ``-Dfess.config.rag.chat.enabled=true`` 경유로만 설정할 수 있습니다.
 
 AI 검색 모드가 활성화되지 않음
----------------------------
+------------------------------
 
 **확인 사항**:
 
@@ -779,7 +779,7 @@ AI 검색 모드를 통한 검색은 검색 로그의 액세스 타입으로 LLM
 기록됩니다. 이를 통해 일반 웹 검색이나 API 검색과 AI 검색 모드 경유 검색을 구분하여 분석할 수 있습니다.
 
 참고 정보
-========
+=========
 
 - :doc:`llm-overview` - LLM 통합 개요
 - :doc:`llm-ollama` - Ollama 설정

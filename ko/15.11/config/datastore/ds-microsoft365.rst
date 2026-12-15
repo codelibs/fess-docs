@@ -10,6 +10,12 @@ Microsoft 365 커넥터는 Microsoft 365 서비스(OneDrive, OneNote, Teams, Sha
 
 이 기능을 사용하려면 ``fess-ds-microsoft365`` 플러그인이 필요합니다.
 
+.. note::
+
+   이 커넥터가 대상으로 하는 SharePoint는 SharePoint Online(Microsoft 365)입니다. 온프레미스 SharePoint
+   Server(2013, 2016, 2019, Subscription Edition)를 크롤링하려면
+   :doc:`ds-sharepoint` 를 사용하십시오.
+
 지원 서비스
 ============
 
@@ -35,7 +41,7 @@ Microsoft 365 커넥터는 Microsoft 365 서비스(OneDrive, OneNote, Teams, Sha
 
 ::
 
-    # CodeLibs 저장소에서 다운로드 (15.8.0 이후는 Maven Central 에 없음)
+    # CodeLibs 저장소에서 다운로드 (15.8.0 이후는 Maven Central에 없음)
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-microsoft365/X.X.X/fess-ds-microsoft365-X.X.X.jar
 
     # 배치
@@ -57,7 +63,7 @@ Microsoft 365 커넥터는 Microsoft 365 서비스(OneDrive, OneNote, Teams, Sha
 설정 방법
 =========
 
-관리 화면에서 "크롤러" → "데이터 스토어" → "새로 만들기"에서 설정합니다.
+관리 화면에서 "크롤러" → "데이터 저장소" → "새로 만들기"에서 설정합니다.
 
 기본 설정
 ---------
@@ -653,6 +659,7 @@ PowerShell로 확인:
 =========
 
 - :doc:`ds-overview` - 데이터 스토어 커넥터 개요
+- :doc:`ds-sharepoint` - SharePoint Server 커넥터(온프레미스 버전)
 - :doc:`ds-gsuite` - Google Workspace 커넥터
 - :doc:`../../admin/dataconfig-guide` - 데이터 스토어 설정 가이드
 - `Microsoft Graph API <https://docs.microsoft.com/en-us/graph/>`_

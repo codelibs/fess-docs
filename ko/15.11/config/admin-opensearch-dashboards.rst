@@ -14,7 +14,7 @@
 시각화 가능한 정보
 ------------------
 
-동봉된 대시보드 정의 (``fess_log.ndjson``) 를 임포트하면, ``fess_log`` 대시보드와 다음 6가지 시각화가 등록됩니다.
+동봉된 대시보드 정의(``fess_log.ndjson``)를 임포트하면, ``fess_log`` 대시보드와 다음 6가지 시각화가 등록됩니다.
 
 -  검색 결과 표시에 걸리는 평균 응답 시간 (``average-response-time``)
 -  일정 시간당 검색 요청 수 (``search-query-counts-per-sec``)
@@ -23,7 +23,7 @@
 -  검색 결과가 0건인 검색 키워드 순위 (``search-term-rank-of-no-results``)
 -  검색 결과 평균 히트 건수 (``hit-counts``)
 
-이들에 더하여 Visualize 기능을 사용하여 새 그래프를 생성하고 대시보드에 추가하는 것으로, 독자적인 모니터링 대시보드를 구축할 수도 있습니다.
+이들에 더하여 Visualize 기능을 사용하여 새 그래프를 생성하여 대시보드에 추가하면 독자적인 모니터링 대시보드를 구축할 수도 있습니다.
 
 OpenSearch Dashboards를 통한 데이터 시각화 설정
 ================================================
@@ -159,7 +159,7 @@ OpenSearch Dashboards 시작
 주요 검색 로그 필드
 -------------------
 
-|Fess| 의 검색 로그 (``fess_log.search_log``) 에는 다음과 같은 정보가 포함됩니다.
+|Fess| 의 검색 로그(``fess_log.search_log``)에는 다음과 같은 정보가 포함됩니다.
 
 .. list-table::
    :header-rows: 1
@@ -182,13 +182,13 @@ OpenSearch Dashboards 시작
    * - ``hitCountRelation``
      - 히트 건수가 정확한 값인지 하한값인지를 나타내는 관계(``eq``: 정확한 건수, ``gte``: 지정값 이상)
    * - ``queryOffset``
-     - 검색 결과 취득 시작 위치
+     - 검색 결과 가져오기 시작 위치
    * - ``queryPageSize``
      - 1페이지당 표시 건수
    * - ``userAgent``
      - 사용자의 브라우저 정보
    * - ``referer``
-     - 검색을 실행한 페이지의 참조 원 URL
+     - 검색을 실행한 페이지의 리퍼러 URL
    * - ``clientIp``
      - 클라이언트 IP 주소
    * - ``languages``

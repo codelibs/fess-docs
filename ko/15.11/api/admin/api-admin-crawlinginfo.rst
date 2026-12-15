@@ -6,7 +6,7 @@ CrawlingInfo API
 ====
 
 CrawlingInfo API는 |Fess| 의 크롤링 정보(크롤링 세션)를 참조 및 관리하기 위한 API입니다.
-크롤링 세션의 목록 조회, 개별 조회, 삭제 등을 조작할 수 있습니다.
+크롤링 세션의 목록 조회, 개별 조회, 삭제 등의 작업을 수행할 수 있습니다.
 
 기본 URL
 =========
@@ -337,6 +337,6 @@ CrawlingInfo API는 |Fess| 의 크롤링 정보(크롤링 세션)를 참조 및 
 ========
 
 - :doc:`api-admin-overview` - Admin API 개요
-- :doc:`api-admin-failureurl` - 실패 URL API
+- :doc:`api-admin-failureurl` - 장애 URL API
 - :doc:`api-admin-joblog` - 작업 로그 API
 - :doc:`../../admin/crawlinginfo-guide` - 크롤링 정보 가이드

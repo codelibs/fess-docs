@@ -86,7 +86,7 @@ RPM·DEB 버전에서는 ``/etc/fess/system.properties`` 입니다.
    * - ``script.ognl.mode``
      - ``compat``
      - ``compat`` 또는 ``strict`` 입니다. 다음 섹션을 참조하십시오. 그 외의 값은
-       경고를 로그에 기록하고 ``compat`` 로 취급합니다
+       경고를 로그에 기록하고 ``compat`` 으로 취급합니다
    * - ``script.ognl.allowed.classes``
      - 아래 참조
      - 허용할 클래스의 쉼표 구분 목록. ``strict`` 모드에서만 사용됩니다
@@ -104,7 +104,7 @@ RPM·DEB 버전에서는 ``/etc/fess/system.properties`` 입니다.
      - 로그 메시지에 기록하는 식의 최대 문자 수. 최솟값은 ``3`` 입니다
 
 정수가 아닌 값은 경고를 남기고 무시되며 기본값이 사용됩니다. 최솟값보다 작은 값은 경고를 남기고
-최솟값으로 올려집니다.
+최솟값으로 상향 조정됩니다.
 
 compat 모드와 strict 모드
 =========================
@@ -127,7 +127,7 @@ compat 모드와 strict 모드
      - ``script.ognl.denied.packages`` 의 클래스가 선언한 멤버는 호출할 수 없습니다.
        public이 아닌 멤버는 항상 거부됩니다
 
-``compat`` 는 기존 설정의 동작을 유지합니다. ``strict`` 모드에서는
+``compat`` 은 기존 설정의 동작을 유지합니다. ``strict`` 모드에서는
 ``@java.lang.System@getProperty("user.name")`` 이나 ``new java.io.File("/etc/hosts")`` 와 같은
 식이 거부됩니다. 거부된 식은 ``null`` 로 평가되는 것이 아니라, 경고가 로그에 기록되고
 평가가 오류로 실패합니다.

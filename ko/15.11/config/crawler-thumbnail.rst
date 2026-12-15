@@ -10,7 +10,7 @@
 지원하는 MIME Type이면 검색 결과 표시 시 썸네일 이미지를 생성합니다.
 썸네일 이미지를 생성하는 처리는 MIME Type별로 설정하여 추가할 수 있습니다.
 
-썸네일 이미지를 표시하려면 관리자로 로그인하여 전반 설정에서 썸네일 표시를 활성화하고 저장하십시오.
+썸네일 이미지를 표시하려면 관리자로 로그인하여 일반 설정에서 썸네일 표시를 활성화하고 저장하십시오.
 
 지원하는 파일 형식
 ==================
@@ -256,7 +256,7 @@ HTML의 썸네일 이미지는 HTML 내에서 지정된 이미지 또는 포함�
     thumbnail.system.monitor.interval=60
 
 .. note::
-   다음 속성은 ``fess_config.properties`` 가 아니라 관리 화면의 「전반 설정」 또는 ``system.properties`` 에서 설정합니다.
+   다음 속성은 ``fess_config.properties`` 가 아니라 관리 화면의 「일반 설정」 또는 ``system.properties`` 에서 설정합니다.
 
 ::
 
@@ -390,7 +390,7 @@ RPM/Deb 패키지로 설치하면 ``/usr/share/fess/bin/generate-thumbnail`` 에
 
 썸네일 작업을 비활성화하는 경우 다음과 같이 설정합니다.
 
-1. 관리 화면의 시스템 > 전반에서 「썸네일 표시」 체크를 해제하고 「업데이트」 버튼을 클릭합니다.
+1. 관리 화면의 시스템 > 일반에서 「썸네일 표시」 체크를 해제하고 「갱신」 버튼을 클릭합니다.
 2. ``app/WEB-INF/classes/fess_config.properties`` 또는 ``/etc/fess/fess_config.properties`` 의 ``thumbnail.crawler.enabled`` 에 ``false`` 를 설정합니다(기본값은 ``true``).
 
 ::
@@ -399,7 +399,7 @@ RPM/Deb 패키지로 설치하면 ``/usr/share/fess/bin/generate-thumbnail`` 에
 
 3. Fess 서비스를 재시작합니다.
 
-트러블슈팅
+문제 해결
 ==========
 
 썸네일이 생성되지 않는 경우

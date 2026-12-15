@@ -16,7 +16,7 @@ Maintenance API는 관리 화면의 :doc:`../../admin/maintenance-guide` 페이�
 
     Authorization: Bearer <액세스 토큰>
 
-액세스 토큰에는 Admin API 권한(기본값: ``Radmin-api``)이 부여되어 있어야 합니다. 액세스 토큰 취득 방법 및 권한에 대한 자세한 내용은 :doc:`api-admin-overview` 를 참조하십시오.
+액세스 토큰에는 Admin API 권한(기본값: ``Radmin-api``)이 부여되어 있어야 합니다. 액세스 토큰 발급 방법 및 권한에 대한 자세한 내용은 :doc:`api-admin-overview` 를 참조하십시오.
 
 기본 URL
 ========
@@ -257,7 +257,7 @@ Maintenance API는 관리 화면의 :doc:`../../admin/maintenance-guide` 페이�
 진단 정보 다운로드
 ==================
 
-유지보수 페이지의 로그 다운로드와 같은 진단용 zip 파일을 가져옵니다. 포함되는 파일은 :doc:`../../admin/maintenance-guide` 를 참조하십시오.
+유지보수 페이지의 「로그 다운로드」와 같은 진단용 zip 파일을 가져옵니다. 포함되는 파일은 :doc:`../../admin/maintenance-guide` 를 참조하십시오.
 
 요청
 ----

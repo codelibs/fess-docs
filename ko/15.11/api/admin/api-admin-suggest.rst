@@ -23,7 +23,7 @@ Suggest API는 |Fess| 의 서제스트 기능에서 사용되는 서제스트 �
     Authorization: Bearer <액세스 토큰>
 
 액세스 토큰에는 Admin API 권한(기본값: ``Radmin-api``)이 부여되어 있어야 합니다.
-액세스 토큰 취득 방법 및 권한에 대한 자세한 내용은 :doc:`api-admin-overview` 를 참조하십시오.
+액세스 토큰 발급 방법 및 권한에 대한 자세한 내용은 :doc:`api-admin-overview` 를 참조하십시오.
 
 기본 URL
 =========

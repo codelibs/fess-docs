@@ -39,7 +39,7 @@ fess_user.bulk는 사용자, 역할 및 그룹 정보를 포함합니다.
 system.properties
 :::::::::::::::::
 
-system.properties는 전체 설정 정보를 포함합니다.
+system.properties는 일반 설정 정보를 포함합니다.
 
 fess.json
 :::::::::
@@ -85,7 +85,7 @@ user_info.ndjson은 검색 사용자 정보를 포함합니다.
 - ``*.bulk``
 - ``system.properties``
 - ``fess.json`` , ``doc.json``: |Fess| 가 사용하는 인덱스 정의 파일을 교체합니다. 기존 인덱스의 설정이나 매핑은 그 자리에서 변경되지 않습니다.
-- ``gsa*.xml``: Google Search Appliance 의 설정 파일입니다. 웹 크롤링 설정, 파일 크롤링 설정, 레이블로 가져옵니다.
+- ``gsa*.xml``: Google Search Appliance 의 설정 파일입니다. 웹 크롤링 설정, 파일 크롤링 설정, 라벨로 가져옵니다.
 
 ``*.ndjson`` (검색 로그 등의 로그)은 업로드하여 복원할 수 없습니다.
 

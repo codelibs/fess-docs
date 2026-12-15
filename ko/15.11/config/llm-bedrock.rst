@@ -45,8 +45,8 @@ AI 검색 모드는 사용하는 리전에서 Converse API를 지원하는 모�
 .. note::
    각 리전에서 사용 가능한 모델은 `Supported foundation models in Amazon Bedrock <https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html>`__ 를 참조하십시오.
 
-전제조건
-========
+전제 조건
+=========
 
 1. **AWS 계정**: 사용하는 리전에서 Amazon Bedrock을 사용할 수 있어야 합니다
 2. **모델 액세스**: 설정하는 모델을 해당 리전에서 계정으로 사용할 수 있어야 합니다
@@ -56,7 +56,7 @@ AI 검색 모드는 사용하는 리전에서 Converse API를 지원하는 모�
 =============
 
 Bedrock 연계 기능은 ``fess-llm-bedrock`` 플러그인으로 제공됩니다.
-관리 화면의 「시스템」>「플러그인」에서 설치하거나, JAR 파일을 수동으로 배치한 후 |Fess| 를 재시작합니다.
+관리 화면의 「시스템 > 플러그인」에서 설치하거나, JAR 파일을 수동으로 배치한 후 |Fess| 를 재시작합니다.
 
 ::
 
@@ -68,10 +68,10 @@ Bedrock 연계 기능은 ``fess-llm-bedrock`` 플러그인으로 제공됩니다
 기본 설정
 =========
 
-LLM 프로바이더 선택( ``rag.llm.name`` )은 관리 화면(관리 화면 > 시스템 > 전반) 또는 ``system.properties`` 에서 수행합니다.
+LLM 프로바이더 선택( ``rag.llm.name`` )은 관리 화면(관리 화면 > 시스템 > 일반) 또는 ``system.properties`` 에서 수행합니다.
 AI 검색 모드 활성화와 ``rag.llm.bedrock.*`` 설정은 ``fess_config.properties`` 에 기술합니다.
 
-``system.properties`` (관리 화면 > 시스템 > 전반 에서도 설정 가능):
+``system.properties`` (관리 화면 > 시스템 > 일반에서도 설정 가능):
 
 ::
 

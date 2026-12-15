@@ -20,7 +20,7 @@
    * - fess_log
      - 액세스 로그
    * - fess.suggest.yyyyMMddHHmmssSSS
-     - 제안 키워드
+     - 추천 단어
    * - fess_config
      - |Fess| 의 설정
    * - fess_user
@@ -28,13 +28,13 @@
    * - configsync
      - 사전 설정
    * - fess_suggest
-     - 제안 메타데이터
+     - 추천 메타데이터
    * - fess_suggest_array
-     - 제안 메타데이터
+     - 추천 메타데이터
    * - fess_suggest_badword
-     - 제안 금지어 목록
+     - 추천 제외 단어 목록
    * - fess_suggest_analyzer
-     - 제안 메타데이터
+     - 추천 메타데이터
    * - fess_crawler
      - 크롤 정보
 

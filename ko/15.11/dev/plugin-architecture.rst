@@ -25,7 +25,7 @@
      - 설명
    * - 데이터스토어
      - ``fess-ds-*``
-     - 새로운 데이터 소스로부터의 콘텐츠 취득(Box, Slack, Git 등)
+     - 새로운 데이터 소스로부터의 콘텐츠 수집(Box, Slack, Git 등)
    * - 웹앱
      - ``fess-webapp-*``
      - 웹 인터페이스나 검색 기능의 확장
@@ -131,9 +131,9 @@ pom.xml 예제
 DI 컨테이너 등록
 ------------------
 
-플러그인은 ``fess_ds++.xml`` 처럼 끝이 ``++`` 로 끝나는 DI 설정 파일로
+플러그인은 ``fess_ds++.xml`` 처럼 이름 끝에 ``++`` 가 붙은 DI 설정 파일로
 컴포넌트를 등록합니다. Lasta Di 는 클래스패스 상에서 발견한 ``++`` 가 붙은
-파일을, |Fess| 본체의 대응하는 설정 파일(이 예에서는 ``fess_ds.xml``)에
+파일을, |Fess| 본체의 해당 설정 파일(이 예에서는 ``fess_ds.xml``)에
 자동으로 병합합니다. 이 구조를 통해 플러그인은 |Fess| 본체의 파일을
 수정하지 않고도 자신의 컴포넌트를 추가할 수 있습니다.
 
@@ -170,7 +170,7 @@ DI 컨테이너 등록
 .. note::
 
    이것은 Java 의 ``@PostConstruct`` 애너테이션이 아니라, DI 설정 파일의
-   ``<postConstruct>`` 요소에 의한 초기화입니다. 등록되는 이름은 ``getName()`` 의
+   ``<postConstruct>`` 요소를 통한 초기화입니다. 등록되는 이름은 ``getName()`` 의
    반환값이며, 관리 화면에서 플러그인을 선택할 때의 이름이 됩니다.
 
 플러그인 라이프사이클
@@ -182,7 +182,7 @@ DI 컨테이너 등록
 1. 플러그인 JAR 가 클래스패스에 추가된다
 2. DI 컨테이너가 ``fess_*++.xml`` 을 병합하여 컴포넌트를 생성한다
 3. ``<postConstruct>`` 에서 지정한 메서드(예: ``register``)가 호출된다
-4. 플러그인이 대응하는 팩토리/매니저에 등록된다
+4. 플러그인이 해당 팩토리/매니저에 등록된다
 
 종료
 ----
@@ -228,16 +228,16 @@ Fess 본체 의존성
 
 이들은 |Fess| 본체에는 포함되지 않으므로, 플러그인과 함께 배포해야 합니다.
 
-설정 취득
-==========
+설정 가져오기
+=============
 
-파라미터와 FessConfig 취득
+파라미터와 FessConfig 가져오기
 ------------------------------
 
 데이터스토어의 ``storeData()`` 에서는 관리 화면에서 설정한 파라미터를
-``DataStoreParams`` 에서 취득합니다. 값을 가져올 때는 ``getAsString()`` 을 사용합니다
+``DataStoreParams`` 에서 가져옵니다. 값을 가져올 때는 ``getAsString()`` 을 사용합니다
 (``DataStoreParams`` 는 ``Map`` 을 구현하지 않으므로 ``get()`` 은 문자열을 반환하지 않습니다).
-또한 |Fess| 의 설정값은 ``ComponentUtil.getFessConfig()`` 에서 취득할 수 있습니다:
+또한 |Fess| 의 설정값은 ``ComponentUtil.getFessConfig()`` 에서 가져올 수 있습니다:
 
 .. code-block:: java
 
@@ -254,16 +254,16 @@ Fess 본체 의존성
                 final DataStoreParams paramMap, final Map<String, String> scriptMap,
                 final Map<String, Object> defaultDataMap) {
 
-            // 파라미터 취득
+            // 파라미터 가져오기
             final String apiKey = paramMap.getAsString("api.key");
             final String baseUrl = paramMap.getAsString("base.url");
 
-            // FessConfig 취득
+            // FessConfig 가져오기
             final FessConfig fessConfig = ComponentUtil.getFessConfig();
         }
     }
 
-``storeData()`` 의 자세한 구현 방법(데이터 취득·스크립트 평가·인덱스 등록의
+``storeData()`` 의 자세한 구현 방법(데이터 가져오기·스크립트 평가·인덱스 등록의
 흐름)은 :doc:`datastore-plugin` 을 참조하십시오.
 
 빌드와 설치
@@ -301,7 +301,7 @@ Fess 본체 의존성
 로그 출력
 ---------
 
-|Fess| 는 Log4j2 를 사용합니다. 로거는 ``LogManager.getLogger()`` 로 취득합니다:
+|Fess| 는 Log4j2 를 사용합니다. 로거는 ``LogManager.getLogger()`` 로 가져옵니다:
 
 .. code-block:: java
 

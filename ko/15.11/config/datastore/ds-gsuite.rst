@@ -67,7 +67,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
   (``users``), 또는 둘 다(``both``)입니다. `크롤링 대상`_\ 을 참조하십시오.
 - 공유 드라이브 항목에 올바른 ACL이 부여됩니다. `권한과 액세스 제어`_\ 를 참조하십시오.
 - Drive 변경 피드를 이용한 증분 크롤링을 지원합니다. `증분 크롤링`_\ 을 참조하십시오.
-- ``Retry-After``\ 를 존중하는 지수 백오프 기반의 속도 제한 대응과, 하나의 공유 드라이브나
+- ``Retry-After``\ 를 따르는 지수 백오프 기반의 속도 제한 대응과, 하나의 공유 드라이브나
   사용자의 실패가 전체 크롤링을 중단시키지 않는 구조를 추가했습니다.
   `속도 제한과 재시도`_\ 를 참조하십시오.
 - 인증이 필요한 프록시를 위해 ``proxy_username``\ 과 ``proxy_password``\ 를 추가했습니다.
@@ -84,7 +84,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
 
 1. 플러그인 설치가 필요합니다
 2. Google Cloud Platform 프로젝트 생성이 필요합니다
-3. 서비스 계정 생성과 인증 정보 취득이 필요합니다
+3. 서비스 계정 생성과 인증 정보 발급이 필요합니다
 4. Google Workspace 도메인 전체 위임 설정이 필요합니다
 5. ``crawl_target=legacy`` 이외를 사용하는 경우, 대신 액세스할 Google Workspace 관리자 계정이
    필요합니다
@@ -96,7 +96,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
 
 ::
 
-    # CodeLibs 저장소에서 다운로드 (15.8.0 이후는 Maven Central 에 없음)
+    # CodeLibs 저장소에서 다운로드 (15.8.0 이후는 Maven Central에 없음)
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-gsuite/X.X.X/fess-ds-gsuite-X.X.X.jar
 
     # 배치
@@ -113,7 +113,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
 설정 방법
 =========
 
-관리 화면에서 "크롤러" → "데이터 스토어" → "새로 만들기"에서 설정합니다.
+관리 화면에서 "크롤러" → "데이터 저장소" → "새로 만들기"에서 설정합니다.
 
 기본 설정
 ---------
@@ -314,7 +314,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
 .. warning::
 
    증분 크롤링 실행에서는 ``delete_old_docs``\ 가 강제로 ``false``\ 가 되며, 명시적으로
-   ``delete_old_docs=true``\ 를 지정해도 존중되지 않고 덮어써집니다(경고가 로그에 출력됩니다).
+   ``delete_old_docs=true``\ 를 지정해도 무시되고 덮어써집니다(경고가 로그에 출력됩니다).
    오래된 문서 삭제 처리는 이번 크롤링에서 등록되지 않은 이 데이터 설정의 모든 문서를 삭제하는
    것으로, 전체 크롤링을 전제로 합니다. 증분 크롤링은 변경된 문서만 처리하므로, 이 삭제 처리는
    인덱스의 나머지 전부를 삭제하게 됩니다.
@@ -327,7 +327,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
 
 스코프가 반환하는 대상을 결정하는 설정, 즉 ``crawl_target``, ``impersonate_user``,
 ``user_query``, ``query``, ``corpora``, ``spaces`` 중 하나가 변경된 경우에도 저장된 시작
-위치는 폐기되고 모든 스코프가 전체 크롤링이 됩니다. 저장된 시작 위치는 그것을 취득한 시점의
+위치는 폐기되고 모든 스코프가 전체 크롤링이 됩니다. 저장된 시작 위치는 그 위치를 가져온 시점의
 대상 범위만 나타내므로, 설정 변경 후에 거기서 재개하면 인덱스에 영구적인 누락이 생기기
 때문입니다.
 
@@ -345,7 +345,7 @@ Drive API의 속도 제한이나 일시적인 실패는 ``max_retries``, ``retry
 기록됩니다.
 
 파일 목록 조회에 실패해도 더 이상 전체 크롤링이 중단되지 않습니다. 남은 공유 드라이브와
-사용자의 크롤링은 계속되며, 실패는 크롤러 로그와 관리 화면의 실패 URL 목록에 기록됩니다.
+사용자의 크롤링은 계속되며, 실패는 크롤러 로그와 관리 화면의 장애 URL 목록에 기록됩니다.
 
 스크립트 설정
 -------------
@@ -397,12 +397,35 @@ Drive API의 속도 제한이나 일시적인 실패는 ``max_retries``, ``retry
      - 파일 크기(바이트)
    * - ``file.roles``
      - 액세스 권한
+   * - ``file.web_content_link``
+     - 다운로드 링크
+   * - ``file.id``
+     - Google Drive 파일 ID
+   * - ``file.file_extension``
+     - 파일 확장자
+   * - ``file.original_filename``
+     - 업로드 시의 파일명
+   * - ``file.md5_checksum``
+     - MD5 체크섬
+   * - ``file.owners``
+     - 파일 소유자
+   * - ``file.parents``
+     - 상위 폴더 ID
+   * - ``file.shared``
+     - 공유 여부
+   * - ``file.version``
+     - 파일 버전 번호
+   * - ``file.icon_link``
+     - 파일 타입 아이콘 URL
+   * - ``file.kind``
+     - 리소스 종류(``drive#file``)
 
 .. note::
 
    값이 채워지는 것은 ``fields`` 파라미터에 지정한 필드뿐입니다. 요청하지 않은 필드는
    스크립트에서 null이 됩니다. 기존처럼 모든 필드를 가져오려면 ``fields=*``\ 를 설정하십시오.
 
+위에 나열한 것 외에도 많은 필드를 사용할 수 있습니다.
 자세한 내용은 `Google Drive Files API <https://developers.google.com/drive/api/v3/reference/files>`_\ 를 참조하십시오.
 
 Google 형식 파일의 텍스트 추출
@@ -526,8 +549,8 @@ https://admin.google.com/ 에 접속:
 인증 정보 설정
 ==============
 
-JSON 파일에서 정보 취득
------------------------
+JSON 파일에서 정보 가져오기
+---------------------------
 
 다운로드한 JSON 파일:
 
@@ -660,18 +683,30 @@ JSON 파일에서 정보 취득
 특정 파일 타입만 크롤링
 -----------------------
 
-Google 문서만:
+Google 문서만 크롤링하려면 ``supported_mimetypes`` 파라미터를 사용합니다.
+
+파라미터:
 
 ::
 
-    if (file.mimetype == "application/vnd.google-apps.document") {
-        title=file.name
-        content=file.description + "\n" + file.contents
-        mimetype=file.mimetype
-        created=file.created_time
-        last_modified=file.modified_time
-        url=file.web_view_link
-    }
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+    private_key_id=46812a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p8q9r
+    client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
+    crawl_target=shared_drives
+    impersonate_user=admin@example.com
+    supported_mimetypes=application/vnd\.google-apps\.document
+
+스크립트:
+
+::
+
+    title=file.name
+    content=file.description + "\n" + file.contents
+    mimetype=file.mimetype
+    created=file.created_time
+    last_modified=file.modified_time
+    url=file.web_view_link
+    filename=file.name
 
 문제 해결
 =========
@@ -754,7 +789,7 @@ Google 문서만:
 
 문서의 Drive ACL에서 검색 역할이 하나도 해결되지 않아 인덱싱되지 않고 건너뛰었습니다. 역할
 없이 인덱싱하면 해당 문서에서 |Fess| 의 권한 필터가 비활성화되어 모든 사용자에게 보이므로
-건너뜁니다. 건너뛰기는 크롤링 실패가 아니므로 크롤러 로그에만 출력되고 실패 URL 목록에는
+건너뜁니다. 건너뛰기는 크롤링 실패가 아니므로 크롤러 로그에만 출력되고 장애 URL 목록에는
 표시되지 않습니다.
 
 1. 대체 권한을 부여해 인덱싱하려면 ``default_permissions``\ 를 설정합니다

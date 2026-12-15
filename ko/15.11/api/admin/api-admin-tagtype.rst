@@ -74,19 +74,19 @@ HTTP 상태 코드 등)에 대해서는 :doc:`api-admin-overview` 를 참조하�
      - 설명
    * - ``size``
      - Integer
-     - 아니요
+     - 아니오
      - 페이지당 건수. 기본값은 ``paging.page.size`` 설정값(기본 ``25`` )입니다.
    * - ``page``
      - Integer
-     - 아니요
+     - 아니오
      - 페이지 번호(1부터 시작). 기본값은 ``1`` 입니다.
    * - ``name``
      - String
-     - 아니요
+     - 아니오
      - 태그 이름으로 필터링(와일드카드 검색. 입력한 문자열을 포함하는 이름과 일치).
    * - ``owner``
      - String
-     - 아니요
+     - 아니오
      - 소유자로 필터링(와일드카드 검색. 입력한 문자열을 포함하는 소유자와 일치).
 
 태그는 표시 순서, 이름, 소유자 순으로 정렬됩니다.
@@ -118,7 +118,7 @@ HTTP 상태 코드 등)에 대해서는 :doc:`api-admin-overview` 를 참조하�
 
 .. note::
 
-   목록에서는 길어질 수 있는 태그의 경로를 가져오지 않으므로, 각 요소에는 ``paths`` 가 없습니다. PUT 은 태그 전체를 교체하므로, 태그를 편집할 때는 ``paths`` 가 유지되도록 먼저 ``GET /setting/{id}`` 로 가져오십시오.
+   목록에서는 길어질 수 있는 태그의 경로를 가져오지 않으므로, 각 요소에는 ``paths`` 가 없습니다. PUT은 태그 전체를 교체하므로, 태그를 편집할 때는 ``paths`` 가 유지되도록 먼저 ``GET /setting/{id}`` 로 가져오십시오.
 
 태그 조회
 =========
@@ -192,29 +192,29 @@ HTTP 상태 코드 등)에 대해서는 :doc:`api-admin-overview` 를 참조하�
    * - ``name``
      - String
      - 예
-     - 태그 이름. NFKC 로 정규화되고, 연속된 공백은 하나로 합쳐지며, 앞뒤 공백은 제거됩니다. 정규화 후의 길이는 1 ~ ``user.tag.name.max.length`` (기본값: ``50`` )자이며, 제어 문자나 서식 문자는 사용할 수 없습니다.
+     - 태그 이름. NFKC로 정규화되고, 연속된 공백은 하나로 합쳐지며, 앞뒤 공백은 제거됩니다. 정규화 후의 길이는 1 ~ ``user.tag.name.max.length`` (기본값: ``50`` )자이며, 제어 문자나 서식 문자는 사용할 수 없습니다.
    * - ``owner``
      - String
      - 예
      - 태그를 소유하는 사용자의 로그인 사용자 ID(최대 1000자).
    * - ``paths``
      - String
-     - 아니요
+     - 아니오
      - 태그를 붙일 문서의 URL. 여러 개를 지정하려면 줄바꿈( ``\n`` )으로 구분합니다. 각각 문서의 ``url`` 필드와 완전히 일치해야 합니다. 최대 ``user.tag.max.paths`` (기본값: ``10000`` )개.
    * - ``permissions``
      - String
-     - 아니요
+     - 아니오
      - 태그를 볼 수 있는 사용자·그룹·역할(예: ``{role}guest`` ). 여러 개를 지정하려면 줄바꿈( ``\n`` )으로 구분합니다. 비어 있으면 소유자만 볼 수 있습니다. ``{role}guest`` ( ``role.search.guest.permissions`` 의 값)를 포함하면 로그인한 모든 사용자와 공유됩니다.
    * - ``virtual_host``
      - String
-     - 아니요
+     - 아니오
      - 가상 호스트(최대 1000자).
    * - ``sort_order``
      - Integer
-     - 아니요
+     - 아니오
      - 표시 순서(0 이상의 정수). 생략하면 ``0`` 입니다.
 
-태그 ID 는 이름과 소유자로 만들어지는 태그 값의 SHA-256 이며, 서버가 결정합니다. 소유자와 이름의 조합으로 태그가 식별되므로, 소유자가 같은 이름의 태그를 이미 가지고 있으면 유효성 검사 오류( ``status: 1`` , "A tag with the same name and owner already exists.")가 됩니다.
+태그 ID는 이름과 소유자로 만들어지는 태그 값의 SHA-256이며, 서버가 결정합니다. 소유자와 이름의 조합으로 태그가 식별되므로, 소유자가 같은 이름의 태그를 이미 가지고 있으면 유효성 검사 오류( ``status: 1`` , "같은 이름과 소유자의 태그가 이미 존재합니다.")가 됩니다.
 
 응답
 ----
@@ -282,8 +282,8 @@ HTTP 상태 코드 등)에 대해서는 :doc:`api-admin-overview` 를 참조하�
      - 예
      - ``GET /setting/{id}`` 가 반환한 태그의 ``primary_term`` .
 
-- 읽어 온 뒤 태그가 변경되어 ``seq_no`` 와 ``primary_term`` 이 일치하지 않으면 유효성 검사 오류( ``status: 1`` , "The tag was changed by someone else. Reload it and try again.")가 됩니다. 태그를 다시 가져온 뒤 재시도하십시오.
-- ``name`` 이나 ``owner`` 를 변경하면 태그 ID 가 바뀌며, 응답의 ``id`` 는 새 ID 입니다. 소유자가 변경 후 이름의 태그를 이미 가지고 있으면 "A tag with the same name and owner already exists." 가 됩니다.
+- 읽어 온 뒤 태그가 변경되어 ``seq_no`` 와 ``primary_term`` 이 일치하지 않으면 유효성 검사 오류( ``status: 1`` , "다른 사용자가 태그를 변경했습니다. 다시 불러온 후 다시 시도하십시오.")가 됩니다. 태그를 다시 가져온 뒤 재시도하십시오.
+- ``name`` 이나 ``owner`` 를 변경하면 태그 ID가 바뀌며, 응답의 ``id`` 는 새 ID입니다. 소유자가 변경 후 이름의 태그를 이미 가지고 있으면 "같은 이름과 소유자의 태그가 이미 존재합니다."가 됩니다.
 - 소유자를 변경하면 ``permissions`` 에 포함된 이전 소유자의 사용자 권한이 새 소유자의 것으로 바뀝니다.
 
 응답
@@ -322,14 +322,14 @@ HTTP 상태 코드 등)에 대해서는 :doc:`api-admin-overview` 를 참조하�
       }
     }
 
-삭제 도중 태그가 변경된 경우 "The tag was changed by someone else. Reload it and try again." 가 됩니다.
+삭제 도중 태그가 변경된 경우 "다른 사용자가 태그를 변경했습니다. 다시 불러온 후 다시 시도하십시오."가 됩니다.
 
 문서에 대한 반영
 ================
 
 이 API에 의한 태그의 생성·업데이트·삭제는 즉시 태그 정보에 저장됩니다. ``user.tag.enabled`` 가 ``true`` 인 동안에는 문서에 대한 변경(추가·삭제한 경로, 이름 변경, 삭제)이 큐에 들어가 1분마다 실행되는 「Log Aggregator」( ``log_aggregator`` ) 작업으로 반영됩니다. ``false`` 인 동안에는 큐에 들어가지 않으므로, 태그 기능을 활성화한 뒤 「Tag Updater」( ``tag_updater`` ) 작업을 실행하십시오. :doc:`../../admin/tagtype-guide` 를 참조하십시오.
 
-사용 예시
+사용 예
 =========
 
 로그인한 모든 사용자와 태그 공유
@@ -337,11 +337,11 @@ HTTP 상태 코드 등)에 대해서는 :doc:`api-admin-overview` 를 참조하�
 
 .. code-block:: bash
 
-    # paths, seq_no, primary_term 을 포함해 태그를 가져오기
+    # paths, seq_no, primary_term을 포함해 태그를 가져오기
     curl "http://localhost:8080/api/admin/tagtype/setting/0698e7f9c98a9b64ef11a2bbc71d8d2668c6907b397fa86c23ba19b7fec02d6c" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-    # 권한에 {role}guest 를 추가해 다시 보내기
+    # 권한에 {role}guest를 추가해 다시 보내기
     curl -X PUT "http://localhost:8080/api/admin/tagtype/setting" \
          -H "Authorization: Bearer YOUR_TOKEN" \
          -H "Content-Type: application/json" \

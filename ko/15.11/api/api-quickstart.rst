@@ -4,8 +4,8 @@ API 빠른 시작
 
 이 페이지에서는 |Fess| API (v2) 를 바로 시험해 볼 수 있는 실용 가이드를 제공합니다.
 
-5분으로 시작하기
-================
+5분 만에 시작하기
+=================
 
 전제 조건
 ---------
@@ -24,13 +24,13 @@ v2 의 검색 엔드포인트는 ``GET /api/v2/search`` 입니다.
     # 기본 검색
     curl "http://localhost:8080/api/v2/search?q=fess"
 
-    # 검색 결과를 20건 취득 (num 은 페이지 크기; 기본값은 10)
+    # 검색 결과를 20건 조회 (num 은 페이지 크기; 기본값은 10)
     curl "http://localhost:8080/api/v2/search?q=fess&num=20"
 
     # 처음 20건을 건너뜀 (start 는 0부터 시작하는 시작 위치)
     curl "http://localhost:8080/api/v2/search?q=fess&start=20"
 
-    # 레이블을 지정하여 검색
+    # 라벨을 지정하여 검색
     curl "http://localhost:8080/api/v2/search?q=fess&fields.label=docs"
 
     # 패싯 (집계) 을 포함하여 검색
@@ -75,7 +75,7 @@ v2 의 응답은 ``response`` 엔벨로프로 반환됩니다.
 
 .. code-block:: bash
 
-    # 자동완성 취득
+    # 자동완성 조회
     curl "http://localhost:8080/api/v2/suggest-words?q=fes"
 
 **응답 예 (정형화):**
@@ -92,12 +92,12 @@ v2 의 응답은 ``response`` 엔벨로프로 반환됩니다.
       }
     }
 
-레이블 API 시험하기
--------------------
+라벨 API 시험하기
+-----------------
 
 .. code-block:: bash
 
-    # 사용 가능한 레이블 목록 취득
+    # 사용 가능한 라벨 목록 조회
     curl "http://localhost:8080/api/v2/labels"
 
 헬스 체크 API 시험하기
@@ -141,7 +141,7 @@ Postman 에서 사용하기
 - URL: ``http://localhost:8080/api/v2/search``
 - Query Parameters:
   - ``q``: 검색 키워드
-  - ``num``: 취득 건수 (옵션)
+  - ``num``: 가져올 건수 (옵션)
   - ``start``: 시작 위치 (옵션)
 
 **자동완성 API:**
@@ -151,7 +151,7 @@ Postman 에서 사용하기
 - Query Parameters:
   - ``q``: 입력 문자열
 
-**레이블 API:**
+**라벨 API:**
 
 - Method: ``GET``
 - URL: ``http://localhost:8080/api/v2/labels``
@@ -212,7 +212,7 @@ JavaScript (Node.js)
       return response.json();
     }
 
-    // 使用例
+    // 사용 예
     search('Fess 검색').then(results => {
       console.log(`히트 건수: ${results.response.record_count}`);
       results.response.data.forEach(doc => {
@@ -307,6 +307,6 @@ API 가 동작하지 않는 경우
 - :doc:`api-overview` - 공통 API 사양 (응답 엔벨로프, 오류 모델, 인증/CSRF)
 - :doc:`api-search` - 검색 API 상세
 - :doc:`api-suggest` - 자동완성 API 상세
-- :doc:`api-label` - 레이블 API 상세
+- :doc:`api-label` - 라벨 API 상세
 - :doc:`api-health` - 헬스 체크 API 상세
 - :doc:`admin/index` - 관리 API 사용법

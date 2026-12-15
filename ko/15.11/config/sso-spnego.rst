@@ -23,9 +23,9 @@ Windows 통합 인증에서는 |Fess| 가 SPNEGO(Simple and Protected GSSAPI Neg
 1. 사용자가 Windows 도메인에 로그인
 2. 사용자가 |Fess| 에 접근
 3. |Fess| 가 SPNEGO 챌린지를 송신
-4. 브라우저가 Kerberos 티켓을 취득하여 서버에 송신
-5. |Fess| 가 티켓을 검증하고 사용자명을 취득
-6. LDAP를 사용하여 사용자의 그룹 정보를 취득
+4. 브라우저가 Kerberos 티켓을 획득하여 서버에 송신
+5. |Fess| 가 티켓을 검증하고 사용자명을 가져옴
+6. LDAP를 사용하여 사용자의 그룹 정보를 가져옴
 7. 사용자가 로그인 상태가 되고 그룹 정보가 역할 기반 검색에 적용됨
 
 역할 기반 검색과의 연계에 대해서는 :doc:`security-role` 을 참조하십시오.
@@ -33,16 +33,16 @@ Windows 통합 인증에서는 |Fess| 가 SPNEGO(Simple and Protected GSSAPI Neg
 .. note::
    Kerberos 티켓은 로그인에만 사용됩니다. |Fess| 의 로그인 세션은 티켓이 만료되어도 종료되지 않으며, 사용자가 로그아웃하거나 세션 타임아웃에 도달할 때까지 유지됩니다. SAML은 다르며, IdP 세션과 함께 종료됩니다(:doc:`sso-saml` 참조).
 
-전제조건
-========
+전제 조건
+=========
 
-Windows 통합 인증을 설정하기 전에 다음 전제조건을 확인하십시오:
+Windows 통합 인증을 설정하기 전에 다음 전제 조건을 확인하십시오:
 
 - |Fess| 15.11 이상이 설치되어 있을 것
 - Active Directory(AD) 서버가 사용 가능할 것
 - |Fess| 서버가 AD 도메인에서 접근 가능할 것
 - AD에서 서비스 프린시펄 이름(SPN)을 설정할 권한이 있을 것
-- LDAP로 사용자 정보를 취득하기 위한 계정이 있을 것
+- LDAP로 사용자 정보를 가져오기 위한 계정이 있을 것
 
 Active Directory 측 설정
 =========================
@@ -288,7 +288,7 @@ Basic 인증으로의 폴백은 로그인하지 않아도 누구나 접근할 �
 제한과 잠금은 로그인 폼 및 ``/api/v2/auth/login`` 과 같은 것이며(:doc:`rate-limiting` 참조), 클라이언트 IP 주소별 카운터는 이들과 공유되므로 엔드포인트를 번갈아 사용해도 같은 주소에서의 시도 횟수는 늘어나지 않습니다.
 설정은 ``fess_config.properties`` 에 있습니다(괄호 안은 기본값).
 
-- ``theme.api.login.rate.limit.per.ip.per.minute`` (``10``): 클라이언트 IP 주소당 분당 Basic 인증 요청 수. Basic ``Authorization`` 헤더가 있는 요청은 한 번마다 한 칸을 사용하며, 로그인에 성공하면 그 칸은 되돌아갑니다.
+- ``theme.api.login.rate.limit.per.ip.per.minute`` (``10``): 클라이언트 IP 주소당 분당 Basic 인증 요청 수. Basic ``Authorization`` 헤더가 있는 요청은 한 건마다 허용 횟수를 1회 소비하며, 로그인에 성공하면 그 횟수는 반환됩니다.
 - ``theme.api.login.rate.limit.per.user.per.minute`` (``5``): 클라이언트 IP 주소와 계정의 조합당 분당 비밀번호 거부 횟수. 이 횟수만큼 거부되면 그 IP 주소에서 그 계정으로 오는 Basic 인증 요청은 거부됩니다. 로그인에 성공하면 횟수가 지워집니다.
 - ``theme.api.login.lockout.seconds`` (``900``): 어느 한 제한을 넘었을 때 해당 클라이언트 IP 주소 또는 IP 주소와 계정의 조합을 거부하는 시간(초).
 
@@ -306,8 +306,8 @@ Basic 헤더가 없는 요청(Negotiate 교환 등)은 집계되지 않습니다
 LDAP 설정
 =========
 
-Windows 통합 인증으로 로그인한 사용자의 그룹 정보를 취득하기 위해 LDAP 설정이 필요합니다.
-|Fess| 관리 화면의 「시스템」→「일반」에서 LDAP 설정을 수행합니다.
+Windows 통합 인증으로 로그인한 사용자의 그룹 정보를 가져오기 위해 LDAP 설정이 필요합니다.
+|Fess| 관리 화면의 「시스템」→「일반」에서 LDAP를 설정합니다.
 
 .. list-table::
    :header-rows: 1
@@ -317,13 +317,13 @@ Windows 통합 인증으로 로그인한 사용자의 그룹 정보를 취득하
      - 설정 예
    * - LDAP URL
      - ``ldap://AD-SERVER.example.local:389``
-   * - Base DN
+   * - 베이스 DN
      - ``dc=example,dc=local``
-   * - Bind DN
+   * - 바인드 DN
      - ``svc_fess@example.local``
    * - 비밀번호
      - AD 접속용 사용자의 비밀번호
-   * - User DN
+   * - 사용자 DN
      - ``%s@example.local``
    * - 계정 필터
      - ``(&(objectClass=user)(sAMAccountName=%s))``
@@ -466,11 +466,11 @@ Mozilla Firefox
 - ``spnego.preauth.username`` 과 ``spnego.preauth.password`` 가 올바른지 확인
 - AD 서버로의 네트워크 연결 확인
 
-그룹 정보를 취득할 수 없는 경우
+그룹 정보를 가져올 수 없는 경우
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - LDAP 설정이 올바른지 확인
-- Bind DN과 비밀번호가 올바른지 확인
+- 바인드 DN과 비밀번호가 올바른지 확인
 - 사용자가 AD에서 그룹에 속해 있는지 확인
 
 로그인이 HTTP 400을 반환한다
@@ -488,7 +488,7 @@ Mozilla Firefox
 서비스 계정 비밀번호 변경 후 인증되지 않는다
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-서버 자격 증명은 첫 로그인 시 취득되며, ``spnego.*`` 설정이 바뀌지 않는 한 프로세스가 종료될 때까지 캐시됩니다.
+서버 자격 증명은 첫 로그인 시 획득되며, ``spnego.*`` 설정이 바뀌지 않는 한 프로세스가 종료될 때까지 캐시됩니다.
 AD에서 서비스 계정의 비밀번호를 변경했거나 keytab을 교체한 경우에는 |Fess| 를 재시작하십시오.
 반면 ``spnego.*`` 설정은 관리 화면에서 저장하든 ``system.properties`` 를 직접 편집하든 재시작 없이 반영됩니다.
 |Fess| 는 로그인할 때마다 설정을 비교하고, 변경이 있으면 다음 로그인에서 새 값으로 SPNEGO를 다시 구성합니다.

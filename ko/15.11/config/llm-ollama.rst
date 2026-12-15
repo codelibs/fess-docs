@@ -25,17 +25,17 @@ Ollama를 사용하면 데이터를 외부로 전송하지 않고 AI 검색 모�
 
 Ollama에서 이용 가능한 주요 모델:
 
-- ``llama3.3:70b`` - Meta사의 Llama 3.3(70B 파라미터)
-- ``gemma4:e4b`` - Google사의 Gemma 4(E4B 파라미터, 기본값)
-- ``mistral:7b`` - Mistral AI사의 Mistral(7B 파라미터)
-- ``codellama:13b`` - Meta사의 Code Llama(13B 파라미터)
-- ``phi3:3.8b`` - Microsoft사의 Phi-3(3.8B 파라미터)
+- ``llama3.3:70b`` - Meta의 Llama 3.3(70B 파라미터)
+- ``gemma4:e4b`` - Google의 Gemma 4(E4B 파라미터, 기본값)
+- ``mistral:7b`` - Mistral AI의 Mistral(7B 파라미터)
+- ``codellama:13b`` - Meta의 Code Llama(13B 파라미터)
+- ``phi3:3.8b`` - Microsoft의 Phi-3(3.8B 파라미터)
 
 .. note::
    이용 가능한 모델의 최신 목록은 `Ollama Library <https://ollama.com/library>`__ 에서 확인할 수 있습니다.
 
-전제조건
-========
+전제 조건
+=========
 
 Ollama를 사용하기 전에 다음을 확인하십시오.
 
@@ -105,7 +105,7 @@ LLM 관련 설정은 여러 설정 파일로 나뉩니다.
 최소 구성
 ---------
 
-``system.properties`` (관리 화면 > 시스템 > 전반 에서도 설정 가능):
+``system.properties`` (관리 화면 > 시스템 > 일반에서도 설정 가능):
 
 ::
 
@@ -126,12 +126,12 @@ LLM 관련 설정은 여러 설정 파일로 나뉩니다.
     rag.llm.ollama.model=gemma4:e4b
 
 .. note::
-   LLM 프로바이더 설정은 관리 화면(관리 화면 > 시스템 > 전반)에서 ``rag.llm.name`` 을 설정할 수도 있습니다.
+   LLM 프로바이더 설정은 관리 화면(관리 화면 > 시스템 > 일반)에서 ``rag.llm.name`` 을 설정할 수도 있습니다.
 
 권장 구성(프로덕션 환경)
 ------------------------
 
-``system.properties`` (관리 화면 > 시스템 > 전반 에서도 설정 가능):
+``system.properties`` (관리 화면 > 시스템 > 일반에서도 설정 가능):
 
 ::
 
@@ -188,7 +188,7 @@ Ollama 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
      - 평가 최대 관련 문서 수
      - ``3``
    * - ``rag.llm.ollama.concurrency.wait.timeout``
-     - 동시 실행 제어의 퍼밋 취득 대기 타임아웃(밀리초)
+     - 동시 실행 제어의 퍼밋 획득 대기 타임아웃(밀리초)
      - ``30000``
    * - ``rag.llm.ollama.connect.timeout``
      - TCP 연결 타임아웃(밀리초). ``rag.llm.ollama.timeout`` 과는 별도로 지정 가능
@@ -535,7 +535,7 @@ Docker 구성
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` 으로 시작 스크립트가 플러그인 JAR을 자동으로 가져와 ``app/WEB-INF/plugin/`` 에 배치합니다(버전은 사용 중인 |Fess| 에 맞게 조정하십시오)
 - ``-Dfess.config.rag.chat.enabled=true`` 로 AI 검색 모드를 활성화
 - ``-Dfess.config.rag.llm.ollama.api.url=...`` 로 Ollama 서버의 URL을 지정(Docker Compose 네트워크 내에서는 ``ollama01`` 등의 서비스 이름으로 해결)
-- LLM 프로바이더( ``rag.llm.name`` )의 기본값은 ``ollama`` 이므로, Ollama만 사용하는 경우 명시적인 지정은 불필요합니다. 다른 프로바이더에서 전환하는 경우 등에는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.system.rag.llm.name=ollama`` 를 추가하거나, 시작 후 관리 화면 「시스템 > 전반」의 RAG 섹션에서 설정하십시오
+- LLM 프로바이더( ``rag.llm.name`` )의 기본값은 ``ollama`` 이므로, Ollama만 사용하는 경우 명시적인 지정은 불필요합니다. 다른 프로바이더에서 전환하는 경우 등에는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.system.rag.llm.name=ollama`` 를 추가하거나, 시작 후 관리 화면 「시스템 > 일반」의 RAG 섹션에서 설정하십시오
 - ``deploy.resources.reservations.devices`` 블록은 GPU를 사용하기 위한 설정입니다. GPU를 사용하지 않는 경우(CPU만으로 실행하는 경우)는 이 블록을 삭제하십시오
 
 .. note::

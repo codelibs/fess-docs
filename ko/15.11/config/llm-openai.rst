@@ -13,7 +13,7 @@ OpenAI는 GPT-4를 비롯한 고성능 대규모 언어 모델(LLM)을 제공하
 OpenAI를 사용하면 최첨단 AI 모델을 통한 고품질 응답 생성이 가능합니다.
 
 주요 특징
---------
+---------
 
 - **고품질 응답**: 최첨단 GPT 모델을 통한 고정밀 응답 생성
 - **확장성**: 클라우드 서비스이므로 쉽게 확장 가능
@@ -36,10 +36,10 @@ OpenAI에서 이용 가능한 주요 모델:
    이용 가능한 모델의 최신 정보는 `OpenAI Models <https://platform.openai.com/docs/models>`__\ 에서 확인할 수 있습니다.
 
 .. note::
-   o1/o3/o4계열 또는 gpt-5계열 모델을 사용하는 경우, |Fess|\ 는 OpenAI API의 ``max_completion_tokens`` 파라미터를 자동으로 사용합니다. 설정 변경은 필요 없습니다.
+   o1/o3/o4 계열 또는 gpt-5 계열 모델을 사용하는 경우, |Fess|\ 는 OpenAI API의 ``max_completion_tokens`` 파라미터를 자동으로 사용합니다. 설정 변경은 필요 없습니다.
 
-전제조건
-========
+전제 조건
+=========
 
 OpenAI를 사용하기 전에 다음을 준비하십시오.
 
@@ -79,15 +79,15 @@ OpenAI 연계 기능은 플러그인으로 제공됩니다. 사용하려면 ``fe
    플러그인 버전은 |Fess| 본체 버전과 맞춰 주십시오.
 
 기본 설정
-========
+=========
 
 설정 항목은 용도에 따라 다음 두 파일로 나뉩니다.
 
 - ``app/WEB-INF/conf/fess_config.properties`` - |Fess| 본체 설정 및 LLM 프로바이더 고유 설정
-- ``system.properties`` - 관리 화면(관리 화면 > 시스템 > 전반) 또는 파일에서 설정하는 LLM 프로바이더 선택
+- ``system.properties`` - 관리 화면(관리 화면 > 시스템 > 일반) 또는 파일에서 설정하는 LLM 프로바이더 선택
 
 최소 구성
---------
+---------
 
 ``app/WEB-INF/conf/fess_config.properties``:
 
@@ -102,7 +102,7 @@ OpenAI 연계 기능은 플러그인으로 제공됩니다. 사용하려면 ``fe
     # 사용할 모델
     rag.llm.openai.model=gpt-5-mini
 
-``system.properties``\ (관리 화면 > 시스템 > 전반 에서도 설정 가능):
+``system.properties``\ (관리 화면 > 시스템 > 일반에서도 설정 가능):
 
 ::
 
@@ -110,7 +110,7 @@ OpenAI 연계 기능은 플러그인으로 제공됩니다. 사용하려면 ``fe
     rag.llm.name=openai
 
 권장 구성(프로덕션 환경)
---------------------
+------------------------
 
 ``app/WEB-INF/conf/fess_config.properties``:
 
@@ -134,7 +134,7 @@ OpenAI 연계 기능은 플러그인으로 제공됩니다. 사용하려면 ``fe
     # 동시 요청 수 제한
     rag.llm.openai.max.concurrent.requests=5
 
-``system.properties``\ (관리 화면 > 시스템 > 전반 에서도 설정 가능):
+``system.properties``\ (관리 화면 > 시스템 > 일반에서도 설정 가능):
 
 ::
 
@@ -142,7 +142,7 @@ OpenAI 연계 기능은 플러그인으로 제공됩니다. 사용하려면 ``fe
     rag.llm.name=openai
 
 설정 항목
-========
+=========
 
 OpenAI 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``rag.llm.name`` 만 ``system.properties`` 또는 관리 화면에서 설정하고, 그 외의 항목은 ``fess_config.properties`` 에서 설정합니다.
 
@@ -245,7 +245,7 @@ OpenAI 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
 
 프롬프트 타입별 설정은 다음 패턴으로 지정합니다:
 
-- ``rag.llm.openai.{promptType}.temperature`` - 생성의 무작위성(0.0~2.0). 추론 모델(o1/o3/o4/gpt-5계열)에서는 무시됩니다
+- ``rag.llm.openai.{promptType}.temperature`` - 생성의 무작위성(0.0~2.0). 추론 모델(o1/o3/o4/gpt-5 계열)에서는 무시됩니다
 - ``rag.llm.openai.{promptType}.max.tokens`` - 최대 토큰 수
 - ``rag.llm.openai.{promptType}.context.max.chars`` - 컨텍스트의 최대 문자 수(기본값: answer/summary는 ``16000``, 기타는 ``10000``)
 
@@ -284,7 +284,7 @@ OpenAI 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
 기본값
 ------
 
-각 프롬프트 타입의 기본값입니다. 추론 모델(o1/o3/o4/gpt-5계열)에서는 temperature 설정이 무시됩니다.
+각 프롬프트 타입의 기본값입니다. 추론 모델(o1/o3/o4/gpt-5 계열)에서는 temperature 설정이 무시됩니다.
 
 .. list-table::
    :header-rows: 1
@@ -336,7 +336,7 @@ OpenAI 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
      - 쿼리 재생성
 
 설정 예
-------
+-------
 
 ::
 
@@ -403,10 +403,10 @@ OpenAI 공식 엔드포인트( ``https://api.openai.com`` )는 ``Authorization: 
 추론 모델 지원
 ==============
 
-o1/o3/o4계열 또는 gpt-5계열 추론 모델을 사용하는 경우, |Fess|\ 는 자동으로 OpenAI API의 ``max_completion_tokens`` 파라미터를 ``max_tokens`` 대신 사용합니다. 추가 설정 변경은 필요 없습니다.
+o1/o3/o4 계열 또는 gpt-5 계열 추론 모델을 사용하는 경우, |Fess|\ 는 자동으로 OpenAI API의 ``max_completion_tokens`` 파라미터를 ``max_tokens`` 대신 사용합니다. 추가 설정 변경은 필요 없습니다.
 
 .. note::
-   추론 모델(o1/o3/o4/gpt-5계열)에서는 ``temperature`` 설정이 무시되고 고정값(1)이 사용됩니다. 또한 추론 모델 사용 시 기본 ``max_tokens``\ 가 ``reasoning.token.multiplier``\ (기본값: 4)배로 증가합니다.
+   추론 모델(o1/o3/o4/gpt-5 계열)에서는 ``temperature`` 설정이 무시되고 고정값(1)이 사용됩니다. 또한 추론 모델 사용 시 기본 ``max_tokens``\ 가 ``reasoning.token.multiplier``\ (기본값: 4)배로 증가합니다.
 
 추론 모델용 추가 파라미터
 ----------------------------
@@ -421,7 +421,7 @@ o1/o3/o4계열 또는 gpt-5계열 추론 모델을 사용하는 경우, |Fess|\ 
      - 설명
      - 기본값
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
-     - o계열 모델의 추론 effort 설정(``low``, ``medium``, ``high``)
+     - o 계열 모델의 추론 effort 설정(``low``, ``medium``, ``high``)
      - ``low``\ (intent/evaluation/docnotfound/unclear/noresults/queryregeneration), 미설정(기타)
    * - ``rag.llm.openai.{promptType}.top.p``
      - 토큰 선택의 확률 임계값(0.0~1.0)
@@ -436,7 +436,7 @@ o1/o3/o4계열 또는 gpt-5계열 추론 모델을 사용하는 경우, |Fess|\ 
 ``{promptType}``\ 에는 ``intent``, ``evaluation``, ``answer``, ``summary`` 등의 프롬프트 타입이 들어갑니다.
 
 설정 예
-------
+-------
 
 ::
 
@@ -481,7 +481,7 @@ API 키를 환경 변수로 전달하도록 고쳐 쓴 ``compose-openai.yaml`` (
 - ``FESS_PLUGINS=fess-llm-openai:15.11.0`` 으로 컨테이너의 ``run.sh`` 가 플러그인 JAR을 자동 다운로드하여 ``app/WEB-INF/plugin/`` 에 배치합니다
 - ``-Dfess.config.rag.chat.enabled=true`` 로 AI 검색 모드를 활성화
 - 환경 변수 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 로 API 키, ``-Dfess.config.rag.llm.openai.model=...`` 로 모델 지정
-- ``-Dfess.system.rag.llm.name=openai`` 는 OpenSearch에 값이 아직 기록되지 않은 첫 시작 시에만 기본값으로 적용됩니다. 시작 후에는 관리 화면 "시스템 > 전체 설정" 의 RAG 섹션에서도 변경할 수 있습니다
+- ``-Dfess.system.rag.llm.name=openai`` 는 OpenSearch에 값이 아직 기록되지 않은 첫 시작 시에만 기본값으로 적용됩니다. 시작 후에는 관리 화면 "시스템 > 일반"의 RAG 섹션에서도 변경할 수 있습니다
 
 프록시 경유로 인터넷에 접속하는 경우, |Fess| 의 ``http.proxy.*`` 설정을 ``FESS_JAVA_OPTS`` 를 통해 지정하십시오(후술하는 "HTTP 프록시 경유 사용" 참조).
 
@@ -604,7 +604,7 @@ OpenAI API는 사용량에 따라 요금이 부과됩니다.
 이 설정을 통해 OpenAI API로의 과도한 요청을 방지하고 레이트 제한 오류를 회피할 수 있습니다.
 
 OpenAI의 Tier별 제한
-------------------
+--------------------
 
 OpenAI 계정의 Tier에 따라 API 측 제한이 다릅니다:
 
@@ -687,7 +687,7 @@ OpenAI API를 사용할 때는 다음 보안 사항에 주의하십시오.
 4. **이용 약관**: OpenAI 이용 약관 준수
 
 참고 정보
-========
+=========
 
 - `OpenAI Platform <https://platform.openai.com/>`__
 - `OpenAI API Reference <https://platform.openai.com/docs/api-reference>`__

@@ -29,20 +29,20 @@ SAML 인증에서는 |Fess| 가 SP(Service Provider)로 동작하여 외부 IdP�
 
 .. note::
    지원되는 것은 위와 같이 |Fess| 측(``/sso/``)에서 시작하는 SP-Initiated 로그인뿐입니다.
-   |Fess| 는 전송한 AuthnRequest의 ID와 SAML 응답을 대응시켜 검증하므로,
+   |Fess| 는 전송한 AuthnRequest의 ID와 SAML 응답을 대조하여 검증하므로,
    IdP 포털(Okta 대시보드나 Microsoft Entra ID의 「내 앱」 등)에 배치한 타일에서 시작하는
-   IdP-Initiated(미요청·unsolicited) SSO는 대응시킬 AuthnRequest가 없어 거부됩니다.
+   IdP-Initiated(미요청·unsolicited) SSO는 대조할 AuthnRequest가 없어 거부됩니다.
    IdP 측에 타일을 배치하는 경우에는 링크 대상을 |Fess| 의 ``/sso/`` 로 지정하십시오.
 
    참고로 15.7에서는 ``tomcat.sameSiteCookies=none`` 을 설정하면 IdP-Initiated 로그인이 결과적으로
-   동작했습니다. |Fess| 가 대응시키지 못한 응답을 IdP로 되돌려 보내고, IdP가 즉시 SP-Initiated
+   동작했습니다. |Fess| 가 대조하지 못한 응답을 IdP로 되돌려 보내고, IdP가 즉시 SP-Initiated
    어서션을 반환했기 때문입니다. 15.8에서는 이 되돌려 보내기를 하지 않으므로 IdP-Initiated 로그인은
    동작하지 않습니다.
 
 역할 기반 검색과의 연동에 대해서는 :doc:`security-role` 을 참조하십시오.
 
 .. note::
-   여러 노드를 실행하는 경우에는 노드 간에 HTTP 세션을 공유하는 환경 변수 ``FESS_SESSION_STORE=opensearch`` 를 설정하면, 한 노드에서 시작한 로그인을 다른 노드에서 완료할 수 있습니다. 활성화하기 전에 모든 노드의 플러그인을 15.11으로 업데이트하십시오. 15.9.0 플러그인은 로그인 상태를 공유하지 않으며, 다른 노드로 돌아온 사용자는 로그인하지 않은 상태로 남습니다. 세션을 공유하지 않는 경우에는 로드 밸런서가 세션마다 하나의 노드에 고정되도록 하십시오. 공유되는 내용과 세션 저장소에 연결할 수 없을 때의 동작은 :doc:`session-store` 를 참조하십시오.
+   여러 노드를 실행하는 경우에는 노드 간에 HTTP 세션을 공유하는 환경 변수 ``FESS_SESSION_STORE=opensearch`` 를 설정하면, 한 노드에서 시작한 로그인을 다른 노드에서 완료할 수 있습니다. 활성화하기 전에 모든 노드의 플러그인을 15.11로 업데이트하십시오. 15.9.0 플러그인은 로그인 상태를 공유하지 않으며, 다른 노드로 돌아온 사용자는 로그인하지 않은 상태로 남습니다. 세션을 공유하지 않는 경우에는 로드 밸런서가 세션마다 하나의 노드에 고정되도록 하십시오. 공유되는 내용과 세션 저장소에 연결할 수 없을 때의 동작은 :doc:`session-store` 를 참조하십시오.
 
    ``FESS_SESSION_STORE=opensearch`` 를 설정한 경우 SSO 플러그인(``fess-sso-saml``, ``fess-sso-oidc``, ``fess-sso-entraid``)을 추가하거나 제거하면 저장된 세션의 형식 버전이 바뀝니다. 그러면 저장된 모든 세션이 무효가 되어 모든 사용자가 다시 로그인해야 합니다. 이 플러그인은 모든 노드에서 설치하거나 제거하십시오. 이 플러그인의 구성이 다른 노드와 다른 노드는 다른 노드가 저장한 세션을 읽을 수 없고, 다른 노드도 그 노드의 세션을 읽을 수 없습니다. 스토리지, 스크립트, SPNEGO 등 다른 플러그인은 형식을 바꾸지 않습니다.
 
@@ -52,7 +52,7 @@ SAML 인증에서는 |Fess| 가 SP(Service Provider)로 동작하여 외부 IdP�
 SAML 인증을 설정하기 전에 다음 전제 조건을 확인하십시오.
 
 - |Fess| 15.11 이상이 설치되어 있을 것
-- SAML 2.0 대응 IdP(Identity Provider)를 사용할 수 있을 것
+- SAML 2.0을 지원하는 IdP(Identity Provider)를 사용할 수 있을 것
 - |Fess| 가 HTTPS로 접근 가능할 것(운영 환경에서는 필수)
 - IdP 측에서 |Fess| 를 SP로 등록할 수 있는 권한이 있을 것
 
@@ -63,7 +63,7 @@ SAML 인증을 설정하기 전에 다음 전제 조건을 확인하십시오.
 - Google Workspace
 - Keycloak
 - OneLogin
-- 기타 SAML 2.0 대응 IdP
+- 기타 SAML 2.0 지원 IdP
 
 기본 설정
 =========
@@ -78,7 +78,7 @@ SAML 인증을 활성화하려면 ``app/WEB-INF/conf/system.properties`` 에 다
     sso.type=saml
 
 .. note::
-   ``sso.type`` 및 기본적인 SAML 설정(IdP 정보, SP 정보, 사용자 속성 매핑)은 관리 화면의 「시스템 > 전체」 페이지에서도 설정·변경할 수 있습니다.
+   ``sso.type`` 및 기본적인 SAML 설정(IdP 정보, SP 정보, 사용자 속성 매핑)은 관리 화면의 「시스템 > 일반」 페이지에서도 설정·변경할 수 있습니다.
    관리 화면에서 변경한 설정은 ``system.properties`` 에 저장되며, 재시작 후에도 유지됩니다.
    단, 서명·암호화 등의 보안 설정이나 SP 인증서·비밀 키는 관리 화면에서 설정할 수 없으므로 ``system.properties`` 에 직접 기술하거나 아래에 설명하는 방법으로 지정하십시오.
 
@@ -99,7 +99,7 @@ SAML 인증을 활성화하려면 ``app/WEB-INF/conf/system.properties`` 에 다
 세션 쿠키 설정
 --------------
 
-IdP는 어설션을 |Fess| 로 **크로스 사이트 POST** 로 반환합니다. ``SameSite=Lax`` 쿠키는 이러한 요청에 전송되지 않으므로, |Fess| 에 포함된 기본값 그대로는 SAML 로그인이 완료되지 않습니다.
+IdP는 어서션을 |Fess| 로 **크로스 사이트 POST** 로 반환합니다. ``SameSite=Lax`` 쿠키는 이러한 요청에 전송되지 않으므로, |Fess| 에 포함된 기본값 그대로는 SAML 로그인이 완료되지 않습니다.
 
 ``tomcat_config.properties`` 의 ``tomcat.sameSiteCookies`` 를 ``none`` 으로 변경하십시오. 이 파일은 ZIP 패키지에서는 ``lib/classes/`` , DEB/RPM 패키지에서는 ``/etc/fess/`` 에 있습니다.
 
@@ -169,7 +169,7 @@ SP(Service Provider) 설정
 IdP(Identity Provider) 설정
 ----------------------------
 
-IdP에서 취득한 정보를 설정합니다.
+IdP에서 얻은 정보를 설정합니다.
 
 .. list-table::
    :header-rows: 1
@@ -203,10 +203,10 @@ IdP에서 취득한 정보를 설정합니다.
    ``saml.idp.x509cert`` 에는 인증서의 Base64 인코딩된 내용을 줄 바꿈 없이 1행으로 지정합니다.
    ``-----BEGIN CERTIFICATE-----`` 와 ``-----END CERTIFICATE-----`` 행은 포함하지 마십시오.
 
-SP 메타데이터 취득
-------------------
+SP 메타데이터 가져오기
+----------------------
 
-|Fess| 를 시작하면 ``/sso/metadata`` 엔드포인트에서 SP 메타데이터를 XML 형식으로 취득할 수 있습니다.
+|Fess| 를 시작하면 ``/sso/metadata`` 엔드포인트에서 SP 메타데이터를 XML 형식으로 가져올 수 있습니다.
 
 ::
 
@@ -215,7 +215,7 @@ SP 메타데이터 취득
 이 메타데이터를 IdP에 임포트하거나, 메타데이터의 내용을 참고하여 IdP 측에서 SP를 수동으로 등록하십시오.
 
 .. note::
-   메타데이터를 취득하려면 먼저 기본적인 SAML 설정(``sso.type=saml`` 과 ``saml.sp.base.url``)을 완료하고 |Fess| 를 시작해 두어야 합니다.
+   메타데이터를 가져오려면 먼저 기본적인 SAML 설정(``sso.type=saml`` 과 ``saml.sp.base.url``)을 완료하고 |Fess| 를 시작해 두어야 합니다.
 
 IdP 측 설정
 ===========
@@ -235,10 +235,10 @@ IdP 측에서 |Fess| 를 SP로 등록할 때 다음 정보를 설정합니다.
    * - Name ID Format
      - ``urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress`` (권장)
 
-IdP에서 취득하는 정보
----------------------
+IdP에서 얻는 정보
+-----------------
 
-IdP의 설정 화면 또는 메타데이터에서 다음 정보를 취득하여 |Fess| 의 설정에 사용합니다.
+IdP의 설정 화면 또는 메타데이터에서 다음 정보를 확인하여 |Fess| 의 설정에 사용합니다.
 
 - **IdP Entity ID**: IdP를 식별하기 위한 URI
 - **SSO URL(HTTP-Redirect)**: 싱글 사인온의 엔드포인트 URL
@@ -253,7 +253,7 @@ IdP의 설정 화면 또는 메타데이터에서 다음 정보를 취득하여 
 사용자 속성 매핑
 ================
 
-SAML 어서션에서 취득한 사용자 속성을 |Fess| 의 그룹이나 역할에 매핑할 수 있습니다.
+SAML 어서션에서 가져온 사용자 속성을 |Fess| 의 그룹이나 역할에 매핑할 수 있습니다.
 
 그룹 속성 설정
 --------------
@@ -278,7 +278,7 @@ SAML 어서션에서 취득한 사용자 속성을 |Fess| 의 그룹이나 역�
     saml.default.groups=user
 
 .. note::
-   |Fess| 는 어서션의 그룹 값을 그대로 사용하며, 디렉토리 조회나 중첩 그룹(상위 그룹)의 확장은
+   |Fess| 는 어서션의 그룹 값을 그대로 사용하며, 디렉터리 조회나 중첩 그룹(상위 그룹)의 확장은
    수행하지 않습니다. 상위 그룹이 포함되는지 여부는 IdP 측의 클레임 설정에 따라서만 결정됩니다.
    Microsoft Graph API로 상위 그룹을 해결하는 :doc:`sso-entraid` 의 동작과는 다릅니다.
 
@@ -305,7 +305,7 @@ SAML 어서션에서 취득한 사용자 속성을 |Fess| 의 그룹이나 역�
     saml.default.roles=viewer
 
 .. note::
-   IdP에서 속성을 취득할 수 없는 경우 기본값이 사용됩니다.
+   IdP에서 속성을 가져올 수 없는 경우 기본값이 사용됩니다.
    역할 기반 검색을 사용하는 경우 적절한 그룹 또는 역할을 설정하십시오.
 
 .. warning::
@@ -492,7 +492,7 @@ SP의 비밀 키(PKCS#8)와 X.509 인증서를 설정해야 합니다.
      - Audience가 없는 어서션은 항상 거부됩니다
    * - ``saml.idp.certfingerprint``, ``saml.idp.certfingerprint_algorithm``
      - ``saml.idp.x509cert`` 를 설정하십시오. 핑거프린트는 신뢰 기점이 아닙니다
-   * - ``saml.security.sign_metadata``, ``saml.security.want_nameid_encrypted``, ``saml.security.want_xml_validation``, ``saml.security.logoutrequest_signed``, ``saml.security.logoutresponse_signed``, ``saml.security.digest_algorithm``, ``saml.keystore.*``, ``saml.contacts.*``, ``saml.organization.*``, ``saml.compress.*``, ``saml.parsing.*``, ``saml.unique_id_prefix``, the ``*.binding`` and ``*.response.url`` properties
+   * - ``saml.security.sign_metadata``, ``saml.security.want_nameid_encrypted``, ``saml.security.want_xml_validation``, ``saml.security.logoutrequest_signed``, ``saml.security.logoutresponse_signed``, ``saml.security.digest_algorithm``, ``saml.keystore.*``, ``saml.contacts.*``, ``saml.organization.*``, ``saml.compress.*``, ``saml.parsing.*``, ``saml.unique_id_prefix``, ``*.binding`` 및 ``*.response.url`` 프로퍼티
      - 더 이상 사용되지 않습니다
 
 라이브러리가 알지 못하는 그 밖의 ``saml.`` 프로퍼티가 있으면 해당 프로퍼티명을 명시하는 메시지와 함께
@@ -502,7 +502,7 @@ AuthnRequest 유효 기간
 ======================
 
 |Fess| 는 ``/sso/`` 에 접근할 때마다 AuthnRequest를 1건 IdP로 전송하고, 그 ID를 세션에 기록합니다.
-IdP에서 반환된 SAML 응답은 기록된 ID와 대응시켜 검증됩니다.
+IdP에서 반환된 SAML 응답은 기록된 ID와 대조하여 검증됩니다.
 
 .. list-table::
    :header-rows: 1
@@ -516,7 +516,7 @@ IdP에서 반환된 SAML 응답은 기록된 ID와 대응시켜 검증됩니다.
      - ``3600``
 
 기록된 ID는 이 기간이 지나면 폐기됩니다.
-IdP 로그인 화면을 열어둔 채로 방치하는 등의 이유로 유효 기간이 지나면 반환된 어서션을 대응시킬 수 없어 그 자리에서 한 번만 로그인에 실패합니다.
+IdP 로그인 화면을 열어둔 채로 방치하는 등의 이유로 유효 기간이 지나면 반환된 어서션을 대조할 수 없어 그 자리에서 한 번만 로그인에 실패합니다.
 
 설정 예
 =======
@@ -534,10 +534,10 @@ IdP 로그인 화면을 열어둔 채로 방치하는 등의 이유로 유효 �
     # SP 설정
     saml.sp.base.url=https://fess.example.com
 
-    # IdP 설정(IdP의 관리 화면에서 취득한 값을 설정)
+    # IdP 설정(IdP의 관리 화면에서 얻은 값을 설정)
     saml.idp.entityid=https://idp.example.com/saml/metadata
     saml.idp.single_sign_on_service.url=https://idp.example.com/saml/sso
-    saml.idp.x509cert=MIIDpDCCAoygAwIBAgI...（Base64 인코딩된 인증서）
+    saml.idp.x509cert=MIIDpDCCAoygAwIBAgI...(Base64 인코딩된 인증서)
 
     # 기본 그룹
     saml.default.groups=user
@@ -559,7 +559,7 @@ IdP 로그인 화면을 열어둔 채로 방치하는 등의 이유로 유효 �
     saml.idp.entityid=https://idp.example.com/saml/metadata
     saml.idp.single_sign_on_service.url=https://idp.example.com/saml/sso
     saml.idp.single_logout_service.url=https://idp.example.com/saml/logout
-    saml.idp.x509cert=MIIDpDCCAoygAwIBAgI...（Base64 인코딩된 인증서）
+    saml.idp.x509cert=MIIDpDCCAoygAwIBAgI...(Base64 인코딩된 인증서)
 
     # 사용자 속성 매핑
     saml.attribute.group.name=groups
@@ -582,11 +582,11 @@ IdP 로그인 화면을 열어둔 채로 방치하는 등의 이유로 유효 �
 
 - IdP 측의 ACS URL이 올바르게 설정되어 있는지 확인하십시오
 - ``saml.sp.base.url`` 의 값이 IdP 측의 설정과 일치하는지 확인하십시오
-- SAML 어설션은 IdP에서 교차 사이트 POST로 전송됩니다. ``tomcat_config.properties`` 의
+- SAML 어서션은 IdP에서 크로스 사이트 POST로 전송됩니다. ``tomcat_config.properties`` 의
   ``tomcat.sameSiteCookies`` 가 ``lax`` (기본값)인 경우 브라우저가 세션 쿠키를 함께 보내지 않으므로
   그 자리에서 한 번만 로그인에 실패합니다. 이 경우
-  ``tomcat.sameSiteCookies = none`` 을 설정하십시오 (``SameSite=None`` 은 HTTPS가 필요합니다)
-- IdP에서 로그인에 시간이 오래 걸리면 어설션이 돌아온 시점에 AuthnRequest의 ID가 남아 있지 않으므로
+  ``tomcat.sameSiteCookies = none`` 을 설정하십시오(``SameSite=None`` 은 HTTPS가 필요합니다)
+- IdP에서 로그인에 시간이 오래 걸리면 어서션이 돌아온 시점에 AuthnRequest의 ID가 남아 있지 않으므로
   그 자리에서 한 번만 로그인에 실패합니다. 이 경우에는 로그인을 다시 시작하십시오
 - |Fess| 는 ``app/WEB-INF/web.xml`` 에 ``session-timeout`` 을 지정하지 않으므로 서블릿 컨테이너의
   기본값인 30분이 적용됩니다. 이는 ``saml.request.id.ttl`` 의 3600초보다 짧아 세션이 먼저 폐기됩니다.

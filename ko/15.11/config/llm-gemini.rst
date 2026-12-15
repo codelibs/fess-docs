@@ -7,7 +7,7 @@ Google Gemini 설정 (AI 검색 / RAG)
 
 이 페이지에서는 |Fess|\ 가 Google Gemini를 **AI 검색 모드(RAG: Retrieval-Augmented Generation)** — 검색 인덱스를 기반으로 자연어 질문에 출처를 인용하여 답변하는 기능 — 에 사용할 수 있도록 ``fess-llm-gemini`` 플러그인을 설정하는 방법을 설명합니다. |Fess|\ 는 Google AI API(Generative Language API)를 호출하여 Gemini 모델로 크롤링한 문서에 대해 RAG를 수행합니다.
 
-Google Gemini는 Google사가 제공하는 최첨단 대규모 언어 모델(LLM)입니다.
+Google Gemini는 Google이 제공하는 최첨단 대규모 언어 모델(LLM)입니다.
 |Fess|\ 에서는 Google AI API(Generative Language API)를 사용하여 Gemini 모델을 통한 AI 검색 모드 기능을 구현할 수 있습니다.
 
 Gemini를 사용하면 Google의 최신 AI 기술을 활용한 고품질 응답 생성이 가능합니다.
@@ -34,8 +34,8 @@ Gemini에서 이용 가능한 주요 모델:
 .. note::
    이용 가능한 모델의 최신 정보는 `Google AI for Developers <https://ai.google.dev/models/gemini>`__\ 에서 확인할 수 있습니다.
 
-전제조건
-========
+전제 조건
+=========
 
 Gemini를 사용하기 전에 다음을 준비하십시오.
 
@@ -95,12 +95,12 @@ fess_config.properties 설정
 LLM 프로바이더 설정
 -------------------
 
-LLM 프로바이더 이름(``rag.llm.name``)은 관리 화면(관리 화면 > 시스템 > 전반)에서 설정하거나 ``system.properties``\ 에 설정합니다. Gemini 고유의 설정은 ``fess_config.properties``\ 에 기술합니다.
+LLM 프로바이더 이름(``rag.llm.name``)은 관리 화면(관리 화면 > 시스템 > 일반)에서 설정하거나 ``system.properties``\ 에 설정합니다. Gemini 고유의 설정은 ``fess_config.properties``\ 에 기술합니다.
 
 최소 구성
 ~~~~~~~~~
 
-``system.properties``\ (관리 화면 > 시스템 > 전반 에서도 설정 가능):
+``system.properties``\ (관리 화면 > 시스템 > 일반에서도 설정 가능):
 
 ::
 
@@ -123,7 +123,7 @@ LLM 프로바이더 이름(``rag.llm.name``)은 관리 화면(관리 화면 > �
 권장 구성(프로덕션 환경)
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-``system.properties``\ (관리 화면 > 시스템 > 전반 에서도 설정 가능):
+``system.properties``\ (관리 화면 > 시스템 > 일반에서도 설정 가능):
 
 ::
 
@@ -431,10 +431,10 @@ API 키를 환경 변수로 전달하도록 고쳐 쓴 ``compose-gemini.yaml``\ 
 
 요점:
 
-- ``FESS_PLUGINS=fess-llm-gemini:15.11.0``\ 으로 ``run.sh``\ 가 플러그인 JAR을 자동 취득하여 ``app/WEB-INF/plugin/``\ 에 배치합니다
+- ``FESS_PLUGINS=fess-llm-gemini:15.11.0``\ 으로 ``run.sh``\ 가 플러그인 JAR을 자동으로 가져와 ``app/WEB-INF/plugin/``\ 에 배치합니다
 - ``-Dfess.config.rag.chat.enabled=true``\ 로 AI 검색 모드를 활성화
 - 환경 변수 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY``\ 로 API 키, ``-Dfess.config.rag.llm.gemini.model=...``\ 로 모델 지정
-- ``-Dfess.system.rag.llm.name=gemini``\ 는 OpenSearch에 값이 아직 기록되지 않은 첫 시작 시에만 기본값으로 적용됩니다. 시작 후에는 관리 화면 "시스템 > 전반"의 RAG 섹션에서도 변경할 수 있습니다
+- ``-Dfess.system.rag.llm.name=gemini``\ 는 OpenSearch에 값이 아직 기록되지 않은 첫 시작 시에만 기본값으로 적용됩니다. 시작 후에는 관리 화면 "시스템 > 일반"의 RAG 섹션에서도 변경할 수 있습니다
 
 프록시 경유로 인터넷에 접속하는 경우, |Fess|\ 의 ``http.proxy.*`` 설정을 ``FESS_JAVA_OPTS`` 경유로 지정하십시오(후술하는 "HTTP 프록시 경유 사용" 참조).
 

@@ -28,7 +28,7 @@ https://search.n2sm.co.jp/ 의 URL은 구축한 |Fess| 서버의 URL로 변경�
 
 
 제안 기능
---------
+---------
 
 배치한 검색 폼에 제안 기능을 설정할 수도 있습니다.
 설정하는 경우 다음 코드를 </body> 앞에 추가하십시오.
@@ -93,7 +93,7 @@ https://search.n2sm.co.jp/ 의 URL은 구축한 |Fess| 서버의 URL로 변경�
    * - ``listDeselectedCssInfo``
      - 비선택 후보에 적용하는 CSS(생략 가능).
 
-"z-index"로 지정하는 값은 다른 요소와 겹치지 않는 값을 지정하십시오.
+"z-index"에는 다른 요소와 겹치지 않는 값을 지정하십시오.
 
 .. note::
     검색 폼을 |Fess| 서버와 다른 도메인의 페이지에 배치하는 경우, 제안 API에 대한 요청은 교차 출처(cross-origin) 통신이 됩니다.

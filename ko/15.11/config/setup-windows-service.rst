@@ -7,7 +7,7 @@ Windows 서비스로 등록
 
 |Fess| 를 Windows 서비스로 등록할 수 있습니다. 서비스로 등록하면 시스템 시작 시 |Fess| 를 자동으로 시작할 수 있습니다.
 |Fess| 를 실행하려면 OpenSearch를 미리 시작해 두어야 합니다.
-여기서는 |Fess| 를 ``c:\opt\fess`` 에, OpenSearch를 ``c:\opt\opensearch`` 에 설치했다고 가정합니다(경로는 환경에 맞게 읽어 주십시오).
+여기서는 |Fess| 를 ``c:\opt\fess`` 에, OpenSearch를 ``c:\opt\opensearch`` 에 설치했다고 가정합니다(경로는 환경에 맞게 바꿔 읽으십시오).
 
 .. note::
    |Fess| 및 OpenSearch는 64비트 버전만 지원합니다.
@@ -95,7 +95,7 @@ OpenSearch에 연결하기 위한 설정을 ``c:\opt\fess\bin\fess.in.bat`` 에 
 서비스를 수동으로 시작하는 경우 OpenSearch 서비스를 먼저 시작하고, 그 후 |Fess| 서비스를 시작합니다.
 시스템 시작 시 자동으로 시작하는 경우 시작 유형과 의존 관계를 설정합니다.
 
-1. 서비스의 일반 설정에서 시작 유형을 "자동(지연된 시작)"으로 설정합니다.
+1. 서비스의 일반 설정에서 시작 유형을 「자동(지연된 시작)」으로 설정합니다.
 2. 서비스의 의존 관계는 레지스트리에서 설정합니다.
 
 레지스트리 편집기(regedit)에서 다음 키와 값을 추가합니다.
@@ -110,7 +110,7 @@ OpenSearch에 연결하기 위한 설정을 ``c:\opt\fess\bin\fess.in.bat`` 에 
 추가하면 |Fess| 서비스의 속성 의존 관계에 opensearch-service-x64가 표시됩니다.
 
 .. note::
-   ``service.bat install`` 전에 환경 변수 ``FESS_START_TYPE=auto`` 를 설정해 두면 시작 유형을 "자동"으로 등록할 수 있습니다. 다만 "자동(지연된 시작)"이나 의존 관계 설정은 ``service.bat`` 에서는 수행할 수 없으므로 위의 절차로 설정하십시오.
+   ``service.bat install`` 전에 환경 변수 ``FESS_START_TYPE=auto`` 를 설정해 두면 시작 유형을 「자동」으로 등록할 수 있습니다. 다만 「자동(지연된 시작)」이나 의존 관계 설정은 ``service.bat`` 에서는 수행할 수 없으므로 위의 절차로 설정하십시오.
 
 서비스 관리
 -----------

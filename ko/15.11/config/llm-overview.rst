@@ -14,7 +14,7 @@ AI 검색(RAG) 및 LLM 통합 개요
 
 LLM 연계 기능은 ``fess-llm-*`` 플러그인으로 제공됩니다. 사용할 LLM 프로바이더에 해당하는 플러그인을 도입하십시오.
 
-AI 검색 모드는 전용 벡터 인덱스가 아닌 |Fess|\ 의 표준 검색 파이프라인(Rank Fusion)을 통해 문서를 취득하며,
+AI 검색 모드는 전용 벡터 인덱스가 아닌 |Fess|\ 의 표준 검색 파이프라인(Rank Fusion)을 통해 문서를 가져오며,
 기본값으로 키워드(BM25) 검색이 사용됩니다. 이 표준 파이프라인을 재사용하기 때문에 코어에 통합된 시맨틱
 검색(콘텐츠 청킹 + 벡터 검색)을 활성화하면 해당 시맨틱 서처가 AI 검색 모드의 검색 단계를 포함한 모든
 검색에서 Rank Fusion에 참여합니다. 시맨틱 서처를 참여시키기 위한 AI 검색 모드 전용 설정은 필요하지
@@ -41,11 +41,11 @@ AI 검색 모드는 전용 벡터 인덱스가 아닌 |Fess|\ 의 표준 검색 
    * - OpenAI
      - ``openai``
      - ``fess-llm-openai``
-     - OpenAI사의 클라우드 API. GPT-5 등의 모델 이용 가능.
+     - OpenAI의 클라우드 API. GPT-5 등의 모델 이용 가능.
    * - Google Gemini
      - ``gemini``
      - ``fess-llm-gemini``
-     - Google사의 클라우드 API. Gemini 모델 이용 가능.
+     - Google의 클라우드 API. Gemini 모델 이용 가능.
    * - Amazon Bedrock
      - ``bedrock``
      - ``fess-llm-bedrock``
@@ -71,17 +71,17 @@ AI 검색 모드는 전용 벡터 인덱스가 아닌 |Fess|\ 의 표준 검색 
      - ``gpt-5-mini``
      - ``https://api.openai.com/v1``
      - ``Authorization: Bearer`` ( ``rag.llm.openai.api.key`` )
-     - 클라우드 — 질문과 취득된 문서가 OpenAI로 전송됩니다
+     - 클라우드 — 질문과 가져온 문서가 OpenAI로 전송됩니다
    * - Google Gemini( ``gemini`` )
      - ``gemini-3.1-flash-lite-preview``
      - ``https://generativelanguage.googleapis.com/v1beta``
      - ``x-goog-api-key`` ( ``rag.llm.gemini.api.key`` )
-     - 클라우드 — 질문과 취득된 문서가 Google로 전송됩니다
+     - 클라우드 — 질문과 가져온 문서가 Google로 전송됩니다
    * - Amazon Bedrock( ``bedrock`` )
      - ``us.amazon.nova-2-lite-v1:0``
      - ``https://bedrock-runtime.<region>.amazonaws.com``
      - ``Authorization: Bearer`` ( ``rag.llm.bedrock.api.key`` ) 또는 AWS SigV4(AWS 인증 정보)
-     - 클라우드 — 질문과 취득된 문서가 설정된 AWS 리전의 Amazon Bedrock으로 전송됩니다
+     - 클라우드 — 질문과 가져온 문서가 설정된 AWS 리전의 Amazon Bedrock으로 전송됩니다
 
 .. note::
 
@@ -115,8 +115,8 @@ AI 검색 모드 기능은 다음 흐름으로 동작합니다.
 3. **검색 실행(search)**: |Fess| 의 검색 엔진으로 관련 문서를 검색
 4. **결과 평가(evaluate)**: LLM이 검색 결과의 관련성을 평가하고 최적의 문서를 선택
 5. **쿼리 재생성(필요에 따라)**: 검색 결과가 없거나, 평가에서 관련 문서가 발견되지 않은 경우 LLM이 쿼리를 재생성하여 재검색
-6. **콘텐츠 취득(fetch)**: 선택된 문서의 본문을 취득
-7. **응답 생성(answer)**: 취득한 문서를 기반으로 LLM이 응답을 생성(Markdown 렌더링 지원)
+6. **콘텐츠 가져오기(fetch)**: 선택된 문서의 본문을 가져옴
+7. **응답 생성(answer)**: 가져온 문서를 기반으로 LLM이 응답을 생성(Markdown 렌더링 지원)
 8. **출처 인용**: 응답에는 참조 문서로의 링크가 포함됨
 
 .. note::
@@ -135,10 +135,10 @@ AI 검색 모드 기능은 다음 흐름으로 동작합니다.
 
 LLM 기능의 설정은 다음 두 곳에서 수행합니다.
 
-관리 화면의 전반 설정 / system.properties
+관리 화면의 일반 설정 / system.properties
 ------------------------------------------
 
-관리 화면의 전반 설정 또는 ``system.properties`` 에서 설정합니다. LLM 프로바이더 선택에 사용합니다.
+관리 화면의 일반 설정 또는 ``system.properties`` 에서 설정합니다. LLM 프로바이더 선택에 사용합니다.
 
 ::
 

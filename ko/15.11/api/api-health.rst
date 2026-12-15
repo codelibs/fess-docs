@@ -7,8 +7,8 @@ Health API
 
 베이스 URL은 ``http://<Server Name>/api/v2/`` 입니다 (로컬 환경 예: ``http://localhost:8080/api/v2`` ).
 
-상태 취득
-=========
+상태 가져오기
+=============
 
 요청
 ----
@@ -115,6 +115,6 @@ curl 명령으로 요청 예:
    * - 405 Method Not Allowed
      - HTTP 메서드가 허용되지 않는 경우.
    * - 503 Service Unavailable
-     - 클러스터가 ``RED`` 이거나 검색 엔진에 접속할 수 없는 경우. 오류 엔벨로프 ( ``error.code: service_unavailable`` ) 로 ``error.details.engine`` 에 엔진 스냅샷이 포함됩니다. ``Retry-After: 5`` 헤더로 클라이언트가 재시도하기 전에 기다려야 하는 초 수를 알려줍니다.
+     - 클러스터가 ``RED`` 이거나 검색 엔진에 접속할 수 없는 경우. 오류 엔벨로프 ( ``error.code: service_unavailable`` ) 로 ``error.details.engine`` 에 엔진 스냅샷이 포함됩니다. ``Retry-After: 5`` 헤더로 클라이언트가 재시도하기 전에 기다려야 하는 초 수를 알려 줍니다.
 
 표: 응답 목록
