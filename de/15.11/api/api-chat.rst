@@ -129,7 +129,7 @@ Anfrage-Beispiel:
 .. code-block:: json
 
     {
-      "message": "Fessとは何ですか？",
+      "message": "Was ist Fess?",
       "session_id": "abc123def456",
       "fields": {
         "label": "news"
@@ -200,14 +200,14 @@ Antwort-Beispiel:
       "response": {
         "status": 0,
         "session_id": "abc123def456",
-        "content": "Fessは全文検索サーバーです。主な特徴として...",
+        "content": "Fess ist ein Volltextsuchserver. Zu den wichtigsten Merkmalen gehören...",
         "sources": [
           {
             "rank": 1,
-            "title": "Fessの概要",
+            "title": "Überblick über Fess",
             "url": "https://fess.codelibs.org/ja/overview.html",
             "doc_id": "abcdef0123456789",
-            "snippet": "Fessは...",
+            "snippet": "Fess ist...",
             "url_link": "https://fess.codelibs.org/ja/overview.html",
             "go_url": "/go/?docId=abcdef0123456789"
           }
@@ -257,7 +257,7 @@ cURL-Beispiel
          -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
-         -d '{"message":"Fessとは何ですか？","session_id":"abc123def456"}'
+         -d '{"message":"Was ist Fess?","session_id":"abc123def456"}'
 
 POST /chat/stream
 =================
@@ -311,13 +311,13 @@ SSE-Stream-Beispiel:
 ::
 
     event: phase
-    data: {"phase":"search","status":"start","message":"Searching documents...","keywords":"Fess インストール"}
+    data: {"phase":"search","status":"start","message":"Searching documents...","keywords":"Fess Installation"}
 
     event: chunk
-    data: {"content":"Fessは"}
+    data: {"content":"Fess ist"}
 
     event: sources
-    data: {"sources":[{"rank":1,"title":"インストールガイド","url":"https://fess.codelibs.org/ja/install.html"}]}
+    data: {"sources":[{"rank":1,"title":"Installationsanleitung","url":"https://fess.codelibs.org/ja/install.html"}]}
 
     event: done
     data: {"session_id":"abc123def456"}
@@ -364,7 +364,7 @@ cURL-Beispiel
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
          --no-buffer \
-         -d '{"message":"Fessの特徴を教えてください"}'
+         -d '{"message":"Erzählen Sie mir etwas über die Funktionen von Fess"}'
 
 DELETE /chat/sessions/{session_id}
 ===================================
