@@ -165,7 +165,8 @@ After the change, rebuild the image and start the containers::
     $ docker compose up -d --build
 
 .. note::
-   If you use a non-Alpine base image, such as ``-noble`` or ``-al2023``, add Tesseract with that distribution's package manager instead of ``apk``.
+   If you use a non-Alpine base image, such as ``-noble``, add Tesseract with that distribution's package manager instead of ``apk``.
+   The standard repositories of Amazon Linux 2023 have no ``tesseract`` package, so use the Alpine or the ``-noble`` image for OCR.
 
 See :doc:`../install/install-docker` for details.
 

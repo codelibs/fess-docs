@@ -165,7 +165,8 @@ Après la modification, reconstruisez l'image et démarrez les conteneurs ::
     $ docker compose up -d --build
 
 .. note::
-   Si vous utilisez une image de base qui n'est pas Alpine, comme ``-noble`` ou ``-al2023``, ajoutez Tesseract avec le gestionnaire de paquets de cette distribution à la place de ``apk``.
+   Si vous utilisez une image de base qui n'est pas Alpine, comme ``-noble``, ajoutez Tesseract avec le gestionnaire de paquets de cette distribution à la place de ``apk``.
+   Les dépôts standard d'Amazon Linux 2023 ne contiennent pas de paquet ``tesseract`` ; pour l'OCR, utilisez donc l'image Alpine ou l'image ``-noble``.
 
 Consultez :doc:`../install/install-docker` pour plus de détails.
 

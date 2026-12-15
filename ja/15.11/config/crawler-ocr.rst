@@ -165,7 +165,8 @@ Docker 環境で OCR を使うには、|Fess| のイメージに Tesseract を�
     $ docker compose up -d --build
 
 .. note::
-   ``-noble`` や ``-al2023`` など、Alpine 以外のベースイメージを使う場合は、``apk`` の代わりにそのディストリビューションのパッケージマネージャーで Tesseract を追加してください。
+   ``-noble`` など、Alpine 以外のベースイメージを使う場合は、``apk`` の代わりにそのディストリビューションのパッケージマネージャーで Tesseract を追加してください。
+   Amazon Linux 2023 の標準リポジトリには ``tesseract`` パッケージがないため、OCR を使う場合は Alpine か ``-noble`` のイメージを使ってください。
 
 詳細は :doc:`../install/install-docker` を参照してください。
 

@@ -165,7 +165,8 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
     $ docker compose up -d --build
 
 .. note::
-   如果使用 ``-noble`` 或 ``-al2023`` 等非 Alpine 的基础镜像，请使用该发行版的包管理器代替 ``apk`` 来添加 Tesseract。
+   如果使用 ``-noble`` 等非 Alpine 的基础镜像，请使用该发行版的包管理器代替 ``apk`` 来添加 Tesseract。
+   Amazon Linux 2023 的标准软件仓库中没有 ``tesseract`` 软件包，因此如需使用 OCR，请使用 Alpine 或 ``-noble`` 镜像。
 
 详情请参阅 :doc:`../install/install-docker`。
 
