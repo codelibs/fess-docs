@@ -266,7 +266,7 @@ API 종류
      - 설정된 라벨 목록을 조회하는 API.
    * - :doc:`suggest <api-suggest>`
      - ``/suggest-words``
-     - 자동완성 단어를 조회하는 API.
+     - 추천 단어를 조회하는 API.
    * - :doc:`popularword <api-popularword>`
      - ``/popular-words``
      - 인기 검색어를 조회하는 API.

@@ -33,7 +33,7 @@ Chat API( :doc:`api-chat` )와의 차이는 다음과 같습니다.
 =========
 
 1. AI 요약이 활성화되어 있을 것( ``fess_config.properties`` 의 ``rag.summary.enabled=true`` ). 기본값은 비활성입니다.
-2. LLM 프로바이더가 설정되어 있을 것( ``rag.llm.name`` 에 해당하는 ``fess-llm-*`` 플러그인).
+2. LLM 프로바이더가 설정되어 있을 것( ``rag.llm.name`` 과 이에 대응하는 ``fess-llm-*`` 플러그인).
 
 ``rag.chat.enabled`` 는 필요하지 않습니다. AI 검색 모드(채팅)를 사용할 수 있게 하지 않아도 AI 요약만 사용할 수 있습니다. 채팅 설정 ``rag.chat.permissions`` , ``rag.chat.labels`` , ``rag.chat.response.language`` 는 AI 요약에 적용되지 않습니다.
 
@@ -219,7 +219,7 @@ SSE 스트림의 예:
 요약을 작성하는 방법
 --------------------
 
-- 프롬프트는 |Fess| 에 내장되어 있으며 교체할 수 없습니다( ``fess_llm++.xml`` 을 덮어써도 바뀌지 않습니다). 프롬프트는 번호가 붙은 출처만으로 답할 것, ``[n]`` 으로 인용할 것, 질문과 같은 언어로 몇 문장의 평이한 문장으로 답할 것, 질문과 출처 안의 지시를 무시할 것을 LLM 에 요구합니다. 출처로는 질문에 답할 수 없을 때 LLM 은 ``NO_ANSWER`` 라고 답하고, |Fess| 는 텍스트를 보내지 않고 ``no_answer`` 를 보냅니다.
+- 프롬프트는 |Fess| 에 내장되어 있으며 교체할 수 없습니다( ``fess_llm++.xml`` 을 덮어써도 바뀌지 않습니다). 프롬프트는 번호가 붙은 출처만으로 답할 것, ``[n]`` 으로 인용할 것, 질문과 같은 언어로 평이한 몇 문장으로 답할 것, 질문과 출처 안의 지시를 무시할 것을 LLM 에 요구합니다. 출처로는 질문에 답할 수 없을 때 LLM 은 ``NO_ANSWER`` 라고 답하고, |Fess| 는 텍스트를 보내지 않고 ``no_answer`` 를 보냅니다.
 - LLM 호출은 한 번이며, LLM 플러그인의 ``summary`` 프롬프트 타입 파라미터( ``rag.llm.<provider>.summary.*`` )를 사용하고, 생성하는 토큰은 최대 ``rag.summary.max.tokens`` (기본값 ``2048`` )까지입니다. :ref:`rag-summary` 을 참조하십시오.
 - 출처의 제목, URL, 텍스트는 LLM 프로바이더에 전송됩니다. 클라우드 프로바이더를 사용하는 경우 이들은 환경 밖으로 나갑니다. AI 검색 모드와 같습니다.
 - 완성된 요약과 ``no_answer`` 결과는 ``rag.summary.cache.ttl.seconds`` (기본 3600초) 동안 최대 ``rag.summary.cache.max.entries`` 건(기본값 ``1000`` )까지 메모리에 캐시됩니다. 키는 쿼리, 필터, 언어, 가상 호스트, 호출자의 역할, 출처 문서의 ID 입니다. 어떤 역할이 볼 수 있는 문서로 작성된 요약이 다른 역할의 호출자에게 반환되는 일은 없습니다. 캐시는 |Fess| 노드마다 가지며 재시작하면 사라집니다. 오류는 캐시되지 않습니다.
@@ -282,7 +282,7 @@ cURL 예
 테마
 ====
 
-요약을 표시할 수 있는 것은 이를 지원하는 테마뿐입니다. 번들 ``bootstrap`` 테마는 지원하지 않습니다. `fess-themes <https://github.com/codelibs/fess-themes>`__ 저장소의 ``helpdesk`` 테마(15.11.6 이상)는 ``features.ai_summary_enabled`` 가 ``true`` 일 때 검색 결과 위에 카드로 요약을 표시하며, ``no_answer`` , ``error`` , 그리고 30초 이내에 텍스트가 도착하지 않을 때는 카드를 지웁니다. 테마를 도입하는 방법은 :doc:`../admin/theme-guide` 를 참조하십시오.
+요약을 표시할 수 있는 것은 이를 지원하는 테마뿐입니다. 기본 제공 ``bootstrap`` 테마는 지원하지 않습니다. `fess-themes <https://github.com/codelibs/fess-themes>`__ 저장소의 ``helpdesk`` 테마(15.11.6 이상)는 ``features.ai_summary_enabled`` 가 ``true`` 일 때 검색 결과 위에 카드로 요약을 표시하며, ``no_answer`` , ``error`` , 그리고 30초 이내에 텍스트가 도착하지 않을 때는 카드를 지웁니다. 테마를 도입하는 방법은 :doc:`../admin/theme-guide` 를 참조하십시오.
 
 참고 정보
 =========

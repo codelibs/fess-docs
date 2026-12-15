@@ -39,7 +39,7 @@ v2 의 검색 엔드포인트는 ``GET /api/v2/search`` 입니다.
     # 일본어 검색 (URL 인코딩)
     curl "http://localhost:8080/api/v2/search?q=%E6%A4%9C%E7%B4%A2"
 
-**응답 예 (정형화):**
+**응답 예 (보기 좋게 정리):**
 
 v2 의 응답은 ``response`` 엔벨로프로 반환됩니다.
 
@@ -68,17 +68,17 @@ v2 의 응답은 ``response`` 엔벨로프로 반환됩니다.
 
    위의 예는 대표적인 예시입니다. ``data`` 에 포함되는 문서 필드는 서버 설정 (응답 필드 허용 목록) 에 따라 다릅니다. 사용 가능한 요청 파라미터 및 응답 필드의 전체 목록은 :doc:`api-search` 를 참조하십시오. 공통 응답 엔벨로프, 오류 모델, CSRF 에 대해서는 :doc:`api-overview` 를 참조하십시오.
 
-자동완성 API 시험하기
----------------------
+추천 API 시험하기
+-----------------
 
-자동완성 엔드포인트는 ``GET /api/v2/suggest-words`` 입니다.
+추천 엔드포인트는 ``GET /api/v2/suggest-words`` 입니다.
 
 .. code-block:: bash
 
-    # 자동완성 조회
+    # 추천 단어 조회
     curl "http://localhost:8080/api/v2/suggest-words?q=fes"
 
-**응답 예 (정형화):**
+**응답 예 (보기 좋게 정리):**
 
 .. code-block:: json
 
@@ -110,7 +110,7 @@ v2 의 응답은 ``response`` 엔벨로프로 반환됩니다.
     # 서버 (검색 엔진 클러스터) 의 상태 확인
     curl "http://localhost:8080/api/v2/health"
 
-**응답 예 (정형화):**
+**응답 예 (보기 좋게 정리):**
 
 .. code-block:: json
 
@@ -144,7 +144,7 @@ Postman 에서 사용하기
   - ``num``: 가져올 건수 (옵션)
   - ``start``: 시작 위치 (옵션)
 
-**자동완성 API:**
+**추천 API:**
 
 - Method: ``GET``
 - URL: ``http://localhost:8080/api/v2/suggest-words``
@@ -285,8 +285,8 @@ API 버전 대응표
    ``/api/v1`` 을 사용하던 클라이언트는 ``/api/v2`` 로 마이그레이션하십시오.
    버전 간 자세한 차이에 대해서는 `릴리스 노트 <https://github.com/codelibs/fess/releases>`__ 를 참조하십시오.
 
-트러블슈팅
-==========
+문제 해결
+=========
 
 API 가 동작하지 않는 경우
 -------------------------
@@ -309,7 +309,7 @@ API 가 동작하지 않는 경우
 
 - :doc:`api-overview` - 공통 API 사양 (응답 엔벨로프, 오류 모델, 인증/CSRF)
 - :doc:`api-search` - 검색 API 상세
-- :doc:`api-suggest` - 자동완성 API 상세
+- :doc:`api-suggest` - 추천 API 상세
 - :doc:`api-label` - 라벨 API 상세
 - :doc:`api-health` - 헬스 체크 API 상세
 - :doc:`admin/index` - 관리 API 사용법

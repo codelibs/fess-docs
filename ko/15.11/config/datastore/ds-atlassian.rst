@@ -28,7 +28,7 @@ Atlassian 커넥터는 Atlassian 제품(Jira, Confluence)에서 데이터를 가
 
 관리 화면의 "시스템" → "플러그인"에서 설치합니다:
 
-1. Maven Central에서 ``fess-ds-atlassian-X.X.X.jar`` 다운로드
+1. `CodeLibs 저장소 <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-atlassian/>`__ 에서 ``fess-ds-atlassian-X.X.X.jar`` 다운로드 (15.8.0 이후는 Maven Central에 없습니다)
 2. 플러그인 관리 화면에서 업로드하여 설치
 3. |Fess| 재시작
 
@@ -50,7 +50,7 @@ Atlassian 커넥터는 Atlassian 제품(Jira, Confluence)에서 데이터를 가
      - Company Jira/Confluence
    * - 핸들러 이름
      - JiraDataStore 또는 ConfluenceDataStore
-   * - 사용
+   * - 유효
      - 켜기
 
 파라미터 설정
@@ -153,13 +153,13 @@ Server 버전(OAuth 1.0a) 예:
      - 개인 액세스 토큰 (``auth_type=pat``, Data Center만)
    * - ``jira.jql``
      - 아니오
-     - JQL (Jira만, 고급 검색 조건). 지정하지 않으면 모든 이슈(``created is not empty``)가 대상이 됩니다.
+     - JQL (Jira만, 고급 검색 조건). 지정하지 않으면 모든 이슈(``created is not empty``)가 대상이 됩니다
    * - ``jira.max_results``
      - 아니오
-     - Jira API 요청당 최대 결과 수 (기본값: ``50``, Jira만)
+     - Jira API 요청당 최대 가져오기 건수 (기본값: ``50``, Jira만)
    * - ``confluence.limit``
      - 아니오
-     - Confluence API 요청당 최대 콘텐츠 수 (기본값: ``25``, Confluence만)
+     - Confluence API 요청당 최대 가져오기 건수 (기본값: ``25``, Confluence만)
    * - ``issue.jql``
      - 아니오
      - 더 이상 사용되지 않음(``jira.jql`` 을 사용하십시오). 현재도 동작하며 로그에 경고가 출력되지만, 둘 다 지정하면 새 이름이 우선합니다. 16.0에서 제거될 예정입니다
@@ -216,7 +216,7 @@ Jira의 경우
 - ``issue.summary`` - 이슈 요약
 - ``issue.description`` - 이슈 설명
 - ``issue.comments`` - 이슈 코멘트
-- ``issue.last_modified`` - 최종 업데이트 일시
+- ``issue.last_modified`` - 최종 갱신 일시
 
 Confluence의 경우
 ~~~~~~~~~~~~~~~~~
@@ -234,7 +234,7 @@ Confluence의 경우
 - ``content.title`` - 페이지 제목
 - ``content.body`` - 페이지 본문
 - ``content.comments`` - 페이지 코멘트
-- ``content.last_modified`` - 최종 업데이트 일시
+- ``content.last_modified`` - 최종 갱신 일시
 
 .. note::
    Confluence 커넥터는 일반 페이지(page)와 블로그 게시물(blogpost) 모두를 가져옵니다.
@@ -413,7 +413,7 @@ OAuth 2.0의 액세스 토큰은 유효 기간이 있습니다. 리프레시 토
 
     oauth2.refresh_token=your_refresh_token
 
-토큰이 갱신되면 새로운 액세스 토큰과 리프레시 토큰이 자동으로 데이터 스토어 설정의 파라미터에 저장되므로, 이후 크롤링에서는 갱신된 토큰이 사용됩니다 (수동 업데이트 불필요).
+토큰이 갱신되면 새로운 액세스 토큰과 리프레시 토큰이 자동으로 데이터 스토어 설정의 파라미터에 저장되므로, 이후 크롤링에서는 갱신된 토큰이 사용됩니다 (수동 갱신 불필요).
 
 참고 정보
 =========

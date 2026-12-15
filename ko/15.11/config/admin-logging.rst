@@ -25,7 +25,7 @@
    * - ``fess.log``
      - 관리 화면이나 검색 화면에서의 작업 로그, 애플리케이션 오류, 시스템 이벤트
    * - ``fess-crawler.log``
-     - 크롤 실행 시의 로그, 크롤 대상 URL, 가져온 문서 정보, 오류
+     - 크롤링 실행 시의 로그, 크롤링 대상 URL, 가져온 문서 정보, 오류
    * - ``fess-suggest.log``
      - 추천(검색 후보) 생성 시의 로그, 인덱스 업데이트 정보
    * - ``fess-thumbnail.log``
@@ -35,7 +35,7 @@
    * - ``searchlog.log``
      - 검색 로그
    * - ``fess-urls.log``
-     - 크롤러 URL 통계 로그(크롤 프로세스에서 출력)
+     - 크롤러 URL 통계 로그(크롤링 프로세스에서 출력)
    * - ``server_?.log``
      - Tomcat 등 애플리케이션 서버의 시스템 로그
    * - ``audit.log``
@@ -64,7 +64,7 @@
 1. **오류 유형 식별**
 
    - 애플리케이션 오류 → ``fess.log``
-   - 크롤 오류 → ``fess-crawler.log``
+   - 크롤링 오류 → ``fess-crawler.log``
    - 인증 오류 → ``audit.log``
    - 서버 오류 → ``server_?.log``
 
@@ -226,7 +226,7 @@ Linux 환경에서는 시스템 시작 시 ``fess.in.sh`` 의 ``FESS_LOG_LEVEL``
 ------------------
 
 1. 관리 화면의 "시스템" 메뉴에서 "스케줄러"를 선택합니다.
-2. 대상 크롤 작업(예: Default Crawler)을 엽니다.
+2. 대상 크롤링 작업(예: Default Crawler)을 엽니다.
 3. 스크립트 내의 ``.logLevel("info")`` 을 원하는 레벨로 변경합니다.
 
 ::
@@ -304,7 +304,7 @@ Log4j2를 통한 자동 로테이션
 일일 로테이션 설정
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-크기가 아닌 일일 로테이션하는 경우:
+크기가 아니라 하루 단위로 로테이션하는 경우:
 
 ::
 
@@ -649,7 +649,7 @@ JSON 형식으로 로그 출력
 
    ::
 
-       grep "org.codelibs" /usr/share/fess/app/WEB-INF/classes/log4j2.xml
+       grep "org.codelibs.fess" /usr/share/fess/app/WEB-INF/classes/log4j2.xml
 
 2. **로그 파일 경로 확인**
 
@@ -698,7 +698,7 @@ JSON 형식으로 로그 출력
 참고 정보
 =========
 
-- :doc:`admin-log-notification` - 로그 알림 설정
+- :doc:`admin-log-notification` - 로그 통지 설정
 - :doc:`setup-memory` - 메모리 설정
 - :doc:`crawler-advanced` - 크롤러 고급 설정
 - :doc:`admin-index-backup` - 인덱스 백업

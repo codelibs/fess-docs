@@ -113,7 +113,7 @@ HTML 콘텐츠
 
 .. note::
 
-   ImageMagick 6(``convert`` 명령)와 ImageMagick 7(``magick`` 명령)을 모두 지원합니다.
+   ImageMagick 6(``convert`` 명령)과 ImageMagick 7(``magick`` 명령)을 모두 지원합니다.
 
 SVG 지원
 --------

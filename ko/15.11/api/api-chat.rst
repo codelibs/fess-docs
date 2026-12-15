@@ -79,7 +79,7 @@ POST /chat
 동기식 채팅 컴플리션을 수행합니다.
 세션은 ``session_id`` 로 식별합니다. ``session_id`` 를 생략한 경우 서버가 세션을 생성하고 응답의 ``session_id`` 로 반환합니다.
 
-``fields.label`` 이나 ``extra_queries`` 에 전달된 잘못된 값은 해결된 요청에서 자동으로 제거되며, 응답 엔벨로프에는 노출되지 않습니다.
+``fields.label`` 이나 ``extra_queries`` 에 전달된 잘못된 값은 해결된 요청에서 조용히 제거되며, 응답 엔벨로프에는 노출되지 않습니다.
 
 엔드포인트
 ----------
@@ -114,7 +114,7 @@ POST /chat
    * - ``fields``
      - object
      - 아니오
-     - 검색 단계용 임의 필터 필드.
+     - 검색 단계용 선택적 필터 필드.
    * - ``fields.label``
      - string / string 배열
      - 아니오
@@ -122,7 +122,7 @@ POST /chat
    * - ``extra_queries``
      - string / string 배열
      - 아니오
-     - 허용 목록화된 패싯 쿼리 식.
+     - 허용 목록에 있는 패싯 쿼리 식.
 
 요청 예:
 
@@ -269,7 +269,7 @@ POST /chat/stream
 각 이벤트는 ``event: <이름>`` 과 ``data: <JSON>`` 으로 구성됩니다.
 
 스트림 전 유효성 검사 실패는 여전히 JSON 엔벨로프를 반환합니다 ( ``POST /chat`` 과 동일한 오류 코드).
-``fields.label`` 이나 ``extra_queries`` 에 전달된 잘못된 값은 자동으로 제거되며, 응답 엔벨로프나 SSE 이벤트에도 노출되지 않습니다.
+``fields.label`` 이나 ``extra_queries`` 에 전달된 잘못된 값은 조용히 제거되며, 응답 엔벨로프나 SSE 이벤트에도 노출되지 않습니다.
 
 엔드포인트
 ----------
@@ -288,7 +288,7 @@ SSE 이벤트
    * - 이벤트
      - 설명 (페이로드)
    * - ``phase``
-     - 파이프라인 페이즈 전환 ( ``{ phase, status, message?, keywords?, hit_count?, ... }`` ). ``message`` 와 ``keywords`` 는 onPhaseStart 에서 출력됩니다. 추가 임의 필드 (예: ``hit_count`` ) 는 onPhaseComplete 의 페이로드에서 흘러옵니다.
+     - 파이프라인 페이즈 전환 ( ``{ phase, status, message?, keywords?, hit_count?, ... }`` ). ``message`` 와 ``keywords`` 는 onPhaseStart 에서 출력됩니다. 추가 임의 필드 (예: ``hit_count`` ) 는 onPhaseComplete 의 페이로드에서 전달됩니다.
    * - ``chunk``
      - 생성 텍스트 단편 ( ``{ content }`` ).
    * - ``sources``
@@ -304,7 +304,7 @@ SSE 이벤트
    * - ``done``
      - 스트림 종료 ( ``{ session_id, html_content? }`` ).
    * - ``error``
-     - 종단 스트림 중도 실패 ( ``{ phase?, message, error_code }`` ). ``message`` 필드는 ``error_code`` 와 동일한 문자열을 가집니다. 클라이언트는 ``error_code`` 를 기반으로 현지화해야 합니다.
+     - 스트림 도중 발생하는 최종 실패 ( ``{ phase?, message, error_code }`` ). ``message`` 필드는 ``error_code`` 와 동일한 문자열을 가집니다. 클라이언트는 ``error_code`` 를 기반으로 현지화해야 합니다.
 
 SSE 스트림 예:
 
