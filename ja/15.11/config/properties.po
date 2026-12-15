@@ -45,7 +45,7 @@ msgstr "暗号化用の秘密鍵（本番環境ではこの値を変更してく
 msgid "Algorithm for digest calculation."
 msgstr "ダイジェスト計算のアルゴリズム。"
 
-msgid "Password hashing (new mechanism, Spring Security v5.8 compatible) Supported: bcrypt (built in), or the id of a PasswordEncoder component named {id}PasswordEncoder that a plugin supplies"
+msgid "Password hashing (new mechanism, Spring Security v5.8 compatible). Supported: bcrypt (built in), or the id of a PasswordEncoder component named {id}PasswordEncoder that a plugin supplies"
 msgstr "パスワードのハッシュ化（新しい仕組み、Spring Security v5.8互換）。サポート: bcrypt（組み込み）。ほかのアルゴリズムは、プラグインが<id>PasswordEncoderコンポーネントとして提供します。"
 
 msgid "BCrypt cost (log rounds). 10 matches Spring Security v5.8 default. Range: 4-31."
@@ -273,8 +273,8 @@ msgstr "チャレンジを免除するUser-Agentの部分文字列（大文字�
 msgid "HTTP"
 msgstr "HTTP"
 
-msgid "Virtual Host: Host:fess.codelibs.org=fess"
-msgstr "仮想ホスト: Host:fess.codelibs.org=fess"
+msgid "Virtual hosts, one per line, as NAME:VALUE=KEY (header name, header value, virtual host key), e.g. Host:fess.codelibs.org=fess. A request whose header has that value is served as that virtual host. Only letters, digits and underscores of the key are kept; admin, common, error, login and profile are not accepted."
+msgstr "仮想ホスト。1行に1件、NAME:VALUE=KEY（ヘッダー名、ヘッダー値、仮想ホストキー）の形式で指定します（例: Host:fess.codelibs.org=fess）。このヘッダー値を持つリクエストは、その仮想ホストとして処理されます。キーのうち英数字とアンダースコアだけが使われます。admin、common、error、login、profile は指定できません。"
 
 msgid "Hostname for the HTTP proxy server."
 msgstr "HTTPプロキシサーバーのホスト名。"
@@ -1302,8 +1302,8 @@ msgstr "Cookieのデフォルトのパス（コンテキストパスがない場
 msgid "The default expire of cookie in seconds e.g. 31556926: one year, 86400: one day"
 msgstr "Cookieのデフォルトの有効期限（秒）。例: 31556926: 1年、86400: 1日。"
 
-msgid "Session tracking modes"
-msgstr "セッション追跡モード"
+msgid "Session tracking modes of the servlet container, comma-separated (cookie, url, ssl)."
+msgstr "サーブレットコンテナのセッション追跡モード。カンマ区切りで指定します（cookie、url、ssl）。"
 
 msgid "Whether to add the Secure attribute to the session cookie (JSESSIONID) at startup. When blank (default), Tomcat's automatic behavior is used (Secure is added only for HTTPS requests). Set to true for production HTTPS deployments, especially when TLS is terminated at a reverse proxy. When true, the cookie is not sent over HTTP, so sessions will not be established for plain HTTP; keep it blank for localhost development. The Secure attribute is also required when SameSite=none is used. Changing this value requires a restart."
 msgstr "起動時にセッションCookie（JSESSIONID）にSecure属性を追加するかどうか。空欄（デフォルト）の場合はTomcatの自動動作が使用されます（SecureはHTTPSリクエストにのみ追加されます）。本番のHTTPSデプロイでは、特にTLSをリバースプロキシで終端している場合は、trueに設定してください。trueの場合、CookieはHTTPでは送信されないため、平文のHTTPではセッションが確立されません。localhostでの開発では空欄のままにしてください。SameSite=noneを使用する場合も、Secure属性が必要です。この値を変更するには再起動が必要です。"
@@ -1473,8 +1473,8 @@ msgstr "v2 APIの繰り返し指定可能なクエリパラメーターの値の
 msgid "Maximum click-log timestamp (rt, epoch ms) accepted by the v2 click API. OWASP API4:2023."
 msgstr "v2クリックAPIが受け付けるクリックログのタイムスタンプ（rt、エポックミリ秒）の最大値。OWASP API4:2023。"
 
-msgid "searchlog"
-msgstr "検索ログ"
+msgid "Shard size of the terms aggregations of the search log, chat log and related query analytics. -1 leaves the size to OpenSearch."
+msgstr "検索ログ、チャットログ、関連クエリの分析で使う terms 集計のシャードサイズ。-1 の場合は OpenSearch に任せます。"
 
 msgid "Request headers to include in search log."
 msgstr "検索ログに含めるリクエストヘッダー。"
@@ -1512,8 +1512,8 @@ msgstr "生成される語または関連クエリーの最小の長さ（文字
 msgid "Maximum length (in characters) of a generated term or related query."
 msgstr "生成される語または関連クエリーの最大の長さ（文字数）。"
 
-msgid "docreport Maximum number of duplicate groups the document report screen shows, largest first."
-msgstr "docreport ドキュメントレポート画面に表示する重複グループの最大数（大きい順）。"
+msgid "Maximum number of duplicate groups the document report screen shows, largest first."
+msgstr "ドキュメントレポート画面に表示する重複グループの最大数（大きい順）。"
 
 msgid "Maximum number of documents the document report screen lists for each duplicate group."
 msgstr "ドキュメントレポート画面で重複グループごとに一覧表示するドキュメントの最大数。"
@@ -1566,8 +1566,8 @@ msgstr "サムネイル処理におけるシステム監視の間隔。"
 msgid "User"
 msgstr "ユーザー"
 
-msgid "User code settings"
-msgstr "ユーザーコードの設定"
+msgid "Name of the request parameter that carries the user code."
+msgstr "ユーザーコードを受け取るリクエストパラメーターの名前。"
 
 msgid "User code minimum length."
 msgstr "ユーザーコードの最小長。"
@@ -2124,8 +2124,8 @@ msgstr "1件のAI要約でLLMが生成してよいトークン数の上限（0�
 msgid "Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit."
 msgstr "ユーザーごと（ゲストの場合はクライアントIPごと）の、1分あたりのAI要約リクエストの最大数。0以下の場合は制限を無効にします。"
 
-msgid "Index Export"
-msgstr "インデックスエクスポート"
+msgid "Directory the index export job writes its files to."
+msgstr "インデックスエクスポートジョブがファイルを書き出すディレクトリ。"
 
 msgid "Comma-separated document fields omitted from files written by the index export job."
 msgstr "インデックスエクスポートジョブが書き出すファイルから除外する、ドキュメントフィールドのカンマ区切りリスト。"
@@ -2157,8 +2157,8 @@ msgstr "メモリ上にバッファするイベントの最大数。"
 msgid "Interval (seconds) for the notification job cycle, used in notification messages."
 msgstr "通知ジョブのサイクルの間隔（秒）。通知メッセージで使用されます。"
 
-msgid "Theme system (see docs/superpowers/specs/2026-05-21-fess-static-theme-design.md)"
-msgstr "テーマシステム（docs/superpowers/specs/2026-05-21-fess-static-theme-design.mdを参照）"
+msgid "Directory that holds the installed themes. A relative path is resolved against the web application root."
+msgstr "インストールされたテーマを置くディレクトリ。相対パスは、Webアプリケーションのルートからの相対パスとして解決されます。"
 
 msgid "Maximum size (bytes) of an uploaded theme archive."
 msgstr "アップロードされたテーマアーカイブの最大サイズ（バイト）。"

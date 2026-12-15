@@ -438,7 +438,7 @@ HTTP
     - Description
     - Default
   * - virtual.host.headers
-    - 仮想ホスト: Host:fess.codelibs.org=fess
+    - 仮想ホスト。1行に1件、NAME:VALUE=KEY（ヘッダー名、ヘッダー値、仮想ホストキー）の形式で指定します（例: Host:fess.codelibs.org=fess）。このヘッダー値を持つリクエストは、その仮想ホストとして処理されます。キーのうち英数字とアンダースコアだけが使われます。admin、common、error、login、profile は指定できません。
     - (empty)
   * - http.proxy.host
     - HTTPプロキシサーバーのホスト名。
@@ -1660,7 +1660,7 @@ Web
     - Cookieのデフォルトの有効期限（秒）。例: 31556926: 1年、86400: 1日。
     - ``3600``
   * - session.tracking.modes
-    - セッション追跡モード
+    - サーブレットコンテナのセッション追跡モード。カンマ区切りで指定します（cookie、url、ssl）。
     - ``cookie``
   * - session.cookie.secure
     - 起動時にセッションCookie（JSESSIONID）にSecure属性を追加するかどうか。空欄（デフォルト）の場合はTomcatの自動動作が使用されます（SecureはHTTPSリクエストにのみ追加されます）。本番のHTTPSデプロイでは、特にTLSをリバースプロキシで終端している場合は、trueに設定してください。trueの場合、CookieはHTTPでは送信されないため、平文のHTTPではセッションが確立されません。localhostでの開発では空欄のままにしてください。SameSite=noneを使用する場合も、Secure属性が必要です。この値を変更するには再起動が必要です。
@@ -1839,7 +1839,7 @@ Web
     - v2クリックAPIが受け付けるクリックログのタイムスタンプ（rt、エポックミリ秒）の最大値。OWASP API4:2023。
     - ``9999999999999``
   * - searchlog.agg.shard.size
-    - 検索ログ
+    - 検索ログ、チャットログ、関連クエリの分析で使う terms 集計のシャードサイズ。-1 の場合は OpenSearch に任せます。
     - ``-1``
   * - searchlog.request.headers
     - 検索ログに含めるリクエストヘッダー。
@@ -1878,7 +1878,7 @@ Web
     - 生成される語または関連クエリーの最大の長さ（文字数）。
     - ``50``
   * - docreport.duplicate.group.size
-    - docreport ドキュメントレポート画面に表示する重複グループの最大数（大きい順）。
+    - ドキュメントレポート画面に表示する重複グループの最大数（大きい順）。
     - ``100``
   * - docreport.duplicate.docs.size
     - ドキュメントレポート画面で重複グループごとに一覧表示するドキュメントの最大数。
@@ -1936,7 +1936,7 @@ Web
     - Description
     - Default
   * - user.code.request.parameter
-    - ユーザーコードの設定
+    - ユーザーコードを受け取るリクエストパラメーターの名前。
     - ``userCode``
   * - user.code.min.length
     - ユーザーコードの最小長。
@@ -2494,7 +2494,7 @@ Web
     - ユーザーごと（ゲストの場合はクライアントIPごと）の、1分あたりのAI要約リクエストの最大数。0以下の場合は制限を無効にします。
     - ``30``
   * - index.export.path
-    - インデックスエクスポート
+    - インデックスエクスポートジョブがファイルを書き出すディレクトリ。
     - ``/var/lib/fess/export``
   * - index.export.exclude.fields
     - インデックスエクスポートジョブが書き出すファイルから除外する、ドキュメントフィールドのカンマ区切りリスト。
@@ -2527,7 +2527,7 @@ Web
     - 通知ジョブのサイクルの間隔（秒）。通知メッセージで使用されます。
     - ``300``
   * - theme.directory.path
-    - テーマシステム（docs/superpowers/specs/2026-05-21-fess-static-theme-design.mdを参照）
+    - インストールされたテーマを置くディレクトリ。相対パスは、Webアプリケーションのルートからの相対パスとして解決されます。
     - ``themes``
   * - theme.upload.max.size
     - アップロードされたテーマアーカイブの最大サイズ（バイト）。

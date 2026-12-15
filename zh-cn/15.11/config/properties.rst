@@ -438,7 +438,7 @@ HTTP
     - Description
     - Default
   * - virtual.host.headers
-    - 虚拟主机：Host:fess.codelibs.org=fess
+    - 虚拟主机，每行一个，格式为 NAME:VALUE=KEY（请求头名称、请求头值、虚拟主机键），例如 Host:fess.codelibs.org=fess。请求头为该值的请求会作为该虚拟主机处理。键中只保留字母、数字和下划线；不接受 admin、common、error、login 和 profile。
     - (empty)
   * - http.proxy.host
     - HTTP 代理服务器的主机名。
@@ -1660,7 +1660,7 @@ Web
     - Cookie 的默认过期时间（秒），例如 31556926：一年，86400：一天
     - ``3600``
   * - session.tracking.modes
-    - 会话跟踪模式
+    - Servlet 容器的会话跟踪模式，以逗号分隔（cookie、url、ssl）。
     - ``cookie``
   * - session.cookie.secure
     - 是否在启动时为会话 Cookie（JSESSIONID）添加 Secure 属性。留空（默认）时使用 Tomcat 的自动行为（仅对 HTTPS 请求添加 Secure）。生产环境的 HTTPS 部署请设置为 true，尤其是在反向代理处终止 TLS 时。为 true 时，Cookie 不会通过 HTTP 发送，因此纯 HTTP 下无法建立会话；本地主机开发时请保持留空。使用 SameSite=none 时也需要 Secure 属性。更改此值需要重启。
@@ -1839,7 +1839,7 @@ Web
     - v2 点击 API 接受的点击日志时间戳（rt，epoch 毫秒）的最大值。OWASP API4:2023。
     - ``9999999999999``
   * - searchlog.agg.shard.size
-    - 搜索日志
+    - 搜索日志、聊天日志和相关查询分析中 terms 聚合所用的分片大小。-1 表示由 OpenSearch 决定。
     - ``-1``
   * - searchlog.request.headers
     - 要包含在搜索日志中的请求头。
@@ -1878,7 +1878,7 @@ Web
     - 生成的单词或相关查询的最大长度（字符数）。
     - ``50``
   * - docreport.duplicate.group.size
-    - docreport 文档报告页面显示的重复组的最大数量，按从大到小排列。
+    - 文档报告页面显示的重复组的最大数量（从大到小）。
     - ``100``
   * - docreport.duplicate.docs.size
     - 文档报告页面为每个重复组列出的文档的最大数量。
@@ -1936,7 +1936,7 @@ Web
     - Description
     - Default
   * - user.code.request.parameter
-    - 用户代码设置
+    - 携带用户代码的请求参数的名称。
     - ``userCode``
   * - user.code.min.length
     - 用户代码的最小长度。
@@ -2494,7 +2494,7 @@ Web
     - 每个用户（访客为每个客户端 IP）每分钟的 AI 摘要请求数上限。0 以下表示禁用该限制。
     - ``30``
   * - index.export.path
-    - 索引导出
+    - 索引导出作业写入文件的目录。
     - ``/var/lib/fess/export``
   * - index.export.exclude.fields
     - 索引导出作业写入的文件中省略的文档字段（逗号分隔）。
@@ -2527,7 +2527,7 @@ Web
     - 通知作业周期的间隔（秒），用于通知消息中。
     - ``300``
   * - theme.directory.path
-    - 主题系统（参见 docs/superpowers/specs/2026-05-21-fess-static-theme-design.md）
+    - 存放已安装主题的目录。相对路径相对于 Web 应用程序根目录解析。
     - ``themes``
   * - theme.upload.max.size
     - 上传的主题归档文件的最大大小（字节）。

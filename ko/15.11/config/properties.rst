@@ -438,7 +438,7 @@ HTTP
     - Description
     - Default
   * - virtual.host.headers
-    - 가상 호스트: Host:fess.codelibs.org=fess
+    - 가상 호스트입니다. 한 줄에 하나씩 NAME:VALUE=KEY 형식(헤더 이름, 헤더 값, 가상 호스트 키)으로 지정합니다(예: Host:fess.codelibs.org=fess). 헤더가 이 값인 요청은 해당 가상 호스트로 처리됩니다. 키는 영문자, 숫자, 밑줄만 사용되며 admin, common, error, login, profile은 사용할 수 없습니다.
     - (empty)
   * - http.proxy.host
     - HTTP 프록시 서버의 호스트명.
@@ -1660,7 +1660,7 @@ HTTP
     - 쿠키의 기본 만료 시간(초) 예: 31556926: 1년, 86400: 1일
     - ``3600``
   * - session.tracking.modes
-    - 세션 추적 모드
+    - 서블릿 컨테이너의 세션 추적 모드입니다. 쉼표로 구분합니다(cookie, url, ssl).
     - ``cookie``
   * - session.cookie.secure
     - 시작 시 세션 쿠키(JSESSIONID)에 Secure 속성을 추가할지 여부입니다. 비어 있으면(기본값) Tomcat의 자동 동작이 사용됩니다(Secure는 HTTPS 요청에만 추가됩니다). 운영 환경의 HTTPS 배포, 특히 리버스 프록시에서 TLS를 종료하는 경우에는 true로 설정하십시오. true이면 쿠키가 HTTP로 전송되지 않으므로 일반 HTTP에서는 세션이 수립되지 않습니다. localhost 개발 환경에서는 비워 두십시오. SameSite=none을 사용하는 경우에도 Secure 속성이 필요합니다. 이 값을 변경하려면 재시작이 필요합니다.
@@ -1839,7 +1839,7 @@ HTTP
     - v2 클릭 API가 받아들이는 클릭 로그 타임스탬프(rt, epoch ms)의 최대값. OWASP API4:2023.
     - ``9999999999999``
   * - searchlog.agg.shard.size
-    - 검색 로그
+    - 검색 로그, 채팅 로그, 관련 쿼리 분석의 terms 집계에 사용하는 샤드 크기입니다. -1이면 크기를 OpenSearch에 맡깁니다.
     - ``-1``
   * - searchlog.request.headers
     - 검색 로그에 포함할 요청 헤더.
@@ -1878,7 +1878,7 @@ HTTP
     - 생성되는 단어 또는 관련 쿼리의 최대 길이(문자 수).
     - ``50``
   * - docreport.duplicate.group.size
-    - docreport 문서 리포트 화면에 표시하는 중복 그룹의 최대 수(큰 그룹부터).
+    - 문서 리포트 화면에 표시하는 중복 그룹의 최대 개수(큰 순).
     - ``100``
   * - docreport.duplicate.docs.size
     - 문서 리포트 화면이 중복 그룹마다 나열하는 문서의 최대 수.
@@ -1936,7 +1936,7 @@ HTTP
     - Description
     - Default
   * - user.code.request.parameter
-    - 사용자 코드 설정
+    - 사용자 코드를 전달하는 요청 파라미터의 이름입니다.
     - ``userCode``
   * - user.code.min.length
     - 사용자 코드의 최소 길이.
@@ -2494,7 +2494,7 @@ HTTP
     - 사용자별(게스트는 클라이언트 IP 별) 1분당 AI 요약 요청의 최대 수. 0 이하이면 제한을 비활성화합니다.
     - ``30``
   * - index.export.path
-    - 인덱스 내보내기
+    - 인덱스 내보내기 작업이 파일을 기록하는 디렉터리입니다.
     - ``/var/lib/fess/export``
   * - index.export.exclude.fields
     - 인덱스 내보내기 작업이 쓰는 파일에서 제외하는 문서 필드(쉼표 구분).
@@ -2527,7 +2527,7 @@ HTTP
     - 통지 작업 주기의 간격(초)이며, 통지 메시지에 사용됩니다.
     - ``300``
   * - theme.directory.path
-    - 테마 시스템(docs/superpowers/specs/2026-05-21-fess-static-theme-design.md 참조)
+    - 설치된 테마가 저장되는 디렉터리입니다. 상대 경로는 웹 애플리케이션 루트를 기준으로 해석됩니다.
     - ``themes``
   * - theme.upload.max.size
     - 업로드한 테마 아카이브의 최대 크기(바이트).
