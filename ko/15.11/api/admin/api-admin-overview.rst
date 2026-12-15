@@ -471,7 +471,7 @@ Admin API는 대부분의 경우 HTTP 상태 ``200`` 을 반환하며, 처리 �
    * - :doc:`api-admin-relatedquery`
      - 관련 쿼리
    * - :doc:`api-admin-suggest`
-     - 서제스트 관리
+     - 추천 관리
 
 시스템
 --------------------

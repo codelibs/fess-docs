@@ -5,8 +5,8 @@ BadWord API
 개요
 ====
 
-BadWord API는 |Fess| 의 NG 워드(부적절한 서제스트 워드의 제외)를 관리하기 위한 API입니다.
-서제스트 기능에서 표시하고 싶지 않은 키워드를 설정할 수 있습니다.
+BadWord API는 |Fess| 의 NG 워드(부적절한 추천 단어의 제외)를 관리하기 위한 API입니다.
+추천 기능에서 표시하고 싶지 않은 키워드를 설정할 수 있습니다.
 
 기본 URL
 =========
@@ -344,6 +344,6 @@ CSV 파일 다운로드
 =========
 
 - :doc:`api-admin-overview` - Admin API 개요
-- :doc:`api-admin-suggest` - 서제스트 관리 API
+- :doc:`api-admin-suggest` - 추천 관리 API
 - :doc:`api-admin-elevateword` - 엘리베이트 워드 API
 - :doc:`../../admin/badword-guide` - NG 워드 관리 가이드

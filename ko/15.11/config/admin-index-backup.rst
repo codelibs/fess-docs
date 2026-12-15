@@ -34,7 +34,7 @@
    * - ``fess_crawler.*``
      - 크롤링 처리 중 사용되는 임시 인덱스( ``fess_crawler.queue`` , ``fess_crawler.data`` , ``fess_crawler.filter`` ). 크롤링 완료 후에는 불필요하므로 일반적으로 백업 대상에 포함할 필요가 없습니다.
    * - ``configsync``
-     - 사전 파일(동의어, 불용어, 매핑 등)의 내용. OpenSearch의 configsync 플러그인이 관리하며, OpenSearch의 ``config/dictionary`` 아래에 파일로 기록합니다. 검색 대상 문서의 인덱스와 서제스트용 인덱스는 이 파일들을 참조하므로 반드시 백업 대상에 포함하십시오.
+     - 사전 파일(동의어, 불용어, 매핑 등)의 내용. OpenSearch의 configsync 플러그인이 관리하며, OpenSearch의 ``config/dictionary`` 아래에 파일로 기록합니다. 검색 대상 문서의 인덱스와 추천용 인덱스는 이 파일들을 참조하므로 반드시 백업 대상에 포함하십시오.
 
 .. warning::
    스냅샷에는 인덱스만 포함되며, OpenSearch의 ``config/dictionary`` 아래에 있는 사전 파일 자체는 포함되지 않습니다.

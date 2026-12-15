@@ -155,10 +155,10 @@ DatabaseDataStore
     INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('타이틀 4', '콘텐츠 4 입니다.', '51.500152', '-0.113736', 1);
     INSERT INTO doc (title, content, latitude, longitude, versionNo) VALUES ('타이틀 5', '콘텐츠 5 입니다.', '35.681137', '139.766084', 1);
 
-매개변수
+파라미터
 ::::::::::::
 
-매개변수 설정 예는 다음과 같습니다.
+파라미터 설정 예는 다음과 같습니다.
 
 ::
 
@@ -168,7 +168,7 @@ DatabaseDataStore
     password=fuga
     sql=select * from doc
 
-매개변수는 "키=값" 형식입니다. 키에 대한 설명은 다음과 같습니다.
+파라미터는 "키=값" 형식입니다. 키에 대한 설명은 다음과 같습니다.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -184,7 +184,7 @@ DatabaseDataStore
    * - sql
      - 크롤링 대상을 얻기 위한 SQL 문
 
-표: DB용 설정 매개변수 예
+표: DB용 설정 파라미터 예
 
 
 스크립트
@@ -208,7 +208,7 @@ DatabaseDataStore
     latitude=latitude
     longitude=longitude
 
-매개변수는 "키=값" 형식입니다. 키에 대한 설명은 다음과 같습니다.
+파라미터는 "키=값" 형식입니다. 키에 대한 설명은 다음과 같습니다.
 
 값 측은 ``script_type`` 파라미터로 지정한 스크립트 엔진의 구문으로 작성합니다.
 문자열은 큰따옴표로 묶으십시오. 데이터베이스의 열 이름으로 액세스하면 그 값이 됩니다.
@@ -266,17 +266,17 @@ CSV 파일을 대상으로 한 크롤링에 대해 설명합니다.
     9,타이틀 9,테스트9입니다.
 
 
-매개변수
+파라미터
 :::::::::
 
-매개변수 설정 예는 다음과 같습니다.
+파라미터 설정 예는 다음과 같습니다.
 
 ::
 
     directories=/home/taro/csv
     fileEncoding=Shift_JIS
 
-매개변수는 "키=값" 형식입니다. 키에 대한 설명은 다음과 같습니다.
+파라미터는 "키=값" 형식입니다. 키에 대한 설명은 다음과 같습니다.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -291,7 +291,7 @@ CSV 파일을 대상으로 한 크롤링에 대해 설명합니다.
      - 구분 문자
 
 
-표: CSV 파일용 설정 매개변수 예
+표: CSV 파일용 설정 파라미터 예
 
 
 스크립트
@@ -312,7 +312,7 @@ CSV 파일을 대상으로 한 크롤링에 대해 설명합니다.
     content_length=cell3.length()
     last_modified=new java.util.Date()
 
-매개변수는 "키=값" 형식입니다.
+파라미터는 "키=값" 형식입니다.
 키는 데이터베이스 크롤링의 경우와 동일합니다.
 CSV 파일 내의 데이터는 cell[숫자]로 보유하고 있습니다(숫자는 1부터 시작).
 CSV 파일의 셀에 데이터가 존재하지 않는 경우 null이 될 수 있습니다.
@@ -355,17 +355,17 @@ CsvListDataStore
     modify,smb://servername/data/testfile10.txt
 
 
-매개변수
+파라미터
 :::::::::
 
-매개변수 설정 예는 다음과 같습니다.
+파라미터 설정 예는 다음과 같습니다.
 
 ::
 
     directories=/home/taro/csv
     fileEncoding=Shift_JIS
 
-매개변수는 "키=값" 형식입니다. 키에 대한 설명은 다음과 같습니다.
+파라미터는 "키=값" 형식입니다. 키에 대한 설명은 다음과 같습니다.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -378,7 +378,7 @@ CsvListDataStore
      - 구분 문자
 
 
-표: CSV 파일용 설정 매개변수 예
+표: CSV 파일용 설정 파라미터 예
 
 
 스크립트
@@ -391,7 +391,7 @@ CsvListDataStore
     event_type=cell1
     url=cell2
 
-매개변수는 "키=값" 형식입니다.
+파라미터는 "키=값" 형식입니다.
 키는 데이터베이스 크롤링의 경우와 동일합니다.
 
 크롤링 대상에 인증이 필요한 경우 다음도 설정해야 합니다.

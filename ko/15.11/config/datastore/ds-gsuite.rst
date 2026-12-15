@@ -180,7 +180,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
      - 검색 대상 코퍼스. 기본값: ``allDrives``. ``crawl_target=legacy``\ 에서만 사용되므로 기본 크롤링 대상에서는 효과가 없습니다. ``shared_drives``\ 는 각 드라이브를 ``drive``\ 로, ``users``\ 는 각 마이 드라이브를 ``user``\ 로 열거하며 둘 다 고정입니다
    * - ``spaces``
      - 아니오
-     - 검색 대상 공간(Google Drive API의 ``spaces`` 매개변수, 예: ``drive``, ``appDataFolder``). 기본값: 지정 안 함(API 기본값). ``crawl_target=legacy``\ 와 ``users``\ 에서 사용되며 ``shared_drives``\ 에서는 무시됩니다
+     - 검색 대상 공간(Google Drive API의 ``spaces`` 파라미터, 예: ``drive``, ``appDataFolder``). 기본값: 지정 안 함(API 기본값). ``crawl_target=legacy``\ 와 ``users``\ 에서 사용되며 ``shared_drives``\ 에서는 무시됩니다
    * - ``fields``
      - 아니오
      - Google Drive API에서 가져올 파일 필드 지정. 기본값은 ``*``\ 가 **아니라** 명시적인 필드 목록입니다. 스크립트 컨텍스트, ACL 해결, 인덱스 URL, 증분 크롤링에 필요한 필드를 모두 포함하지만, 목록에 없는 필드는 크롤링 스크립트에서 null이 됩니다. 기존처럼 모든 필드를 가져오려면 ``fields=*``\ 를 설정합니다

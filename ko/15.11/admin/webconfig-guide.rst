@@ -205,7 +205,7 @@ Redmine
      - https://<server>/my/page
    * - 크롤링할 URL
      - https://<server>/.\*
-   * - 설정 매개변수
+   * - 설정 파라미터
      - client.robotsTxtEnabled=false (선택 사항)
 
 그 후 아래와 같은 설정 값으로 웹 인증 설정을 생성합니다.
@@ -222,7 +222,7 @@ Redmine
      - (크롤링용 계정)
    * - 비밀번호
      - (계정의 비밀번호)
-   * - 매개변수
+   * - 파라미터
      - | encoding=UTF-8
        | token_method=GET
        | token_url=https://<server>/login
@@ -252,7 +252,7 @@ XWiki(예. https://<server>/xwiki/)의 페이지를 크롤링하는 웹 크롤�
      - https://<server>/xwiki/bin/view/Main/
    * - 크롤링할 URL
      - https://<server>/.\*
-   * - 설정 매개변수
+   * - 설정 파라미터
      - client.robotsTxtEnabled=false (선택 사항)
 
 그 후 아래와 같은 설정 값으로 웹 인증 설정을 생성합니다.
@@ -269,7 +269,7 @@ XWiki(예. https://<server>/xwiki/)의 페이지를 크롤링하는 웹 크롤�
      - (크롤링용 계정)
    * - 비밀번호
      - (계정의 비밀번호)
-   * - 매개변수
+   * - 파라미터
      - | encoding=UTF-8
        | token_method=GET
        | token_url=http://<server>/xwiki/bin/login/XWiki/XWikiLogin

@@ -316,7 +316,7 @@ URL 생성
 
     const results = [];
 
-    // 서제스트 업데이트
+    // 추천 업데이트
     results.push(container.getComponent("suggestJob").logLevel("info").sessionId("SUGGEST").execute(executor));
 
     // 크롤 실행

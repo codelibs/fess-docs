@@ -42,7 +42,7 @@ Linux 환경에서는 다음 설치 방법 중에서 선택할 수 있습니다:
 OpenSearch 실행을 위한 시스템 설정
 ==================================
 
-OpenSearch를 Linux에서 안정적으로 동작시키려면 다음 커널 매개변수 및 리소스 제한을 설정합니다.
+OpenSearch를 Linux에서 안정적으로 동작시키려면 다음 커널 파라미터 및 리소스 제한을 설정합니다.
 이는 주로 TAR.GZ 버전(OpenSearch를 수동으로 설치하는 경우)에서 필요합니다.
 RPM / DEB 버전에서는 OpenSearch 및 |Fess| 패키지가 systemd를 통해 파일 디스크립터 수 등을 설정하지만, ``vm.max_map_count`` 는 호스트 측 커널 설정이므로 어느 방식이든 확인하십시오.
 
@@ -525,7 +525,7 @@ DEB 버전은 Debian, Ubuntu 등 DEB 기반 Linux 배포판에서 사용합니�
 
        $ sudo ls -ld /etc/opensearch/dictionary/
 
-3. **커널 매개변수 확인**
+3. **커널 파라미터 확인**
 
    ::
 
