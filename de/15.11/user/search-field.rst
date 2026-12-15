@@ -103,7 +103,7 @@ Wenn HTML-Dateien als Suchziel verwendet werden, wird das title-Tag im title-Fel
 Verwendung
 -----------
 
-Um eine feldspezifische Suche durchzuführen, geben Sie "Feldname:Suchbegriff" in das Suchformular ein, wobei Feldname und Suchbegriff durch einen Doppelpunkt (:) getrennt sind.
+Um eine feldspezifische Suche durchzuführen, geben Sie „Feldname:Suchbegriff“ in das Suchformular ein, wobei Feldname und Suchbegriff durch einen Doppelpunkt (:) getrennt sind.
 
 Um nach fess im title-Feld zu suchen, geben Sie Folgendes ein:
 

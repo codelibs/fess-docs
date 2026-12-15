@@ -1,9 +1,9 @@
 |Fess| Benutzerhandbuch
 ========================
 
-Wie Suchanfragen in |Fess| geschrieben werden: UND, ODER und NICHT,
-Feld- und Labelsuche, Sortierung, Platzhalter, Bereiche, Boosting,
-unscharfe Suche, Näherungssuche und Geo-Suche.
+Wie Suchanfragen in |Fess| geschrieben werden: AND, OR und NOT,
+Feld- und Labelsuche, Sortierung, Wildcards, Bereiche, Boosting,
+unscharfe Suche, Näherungssuche und standortbasierte Suche.
 
 .. toctree::
    :maxdepth: 2

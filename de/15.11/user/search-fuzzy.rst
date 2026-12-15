@@ -10,25 +10,25 @@ Wenn Sie auch nach Wörtern suchen möchten, die nicht exakt mit dem Suchbegriff
 Verwendung
 -----------
 
-Fügen Sie "~" nach dem Suchbegriff an, auf den Sie die unscharfe Suche anwenden möchten.
+Fügen Sie „~“ nach dem Suchbegriff an, auf den Sie die unscharfe Suche anwenden möchten.
 
-Wenn Sie beispielsweise das Wort "fess" unscharf suchen möchten, können Sie durch Eingabe des Folgenden in das Suchformular Dokumente finden, die Wörter enthalten, die "fess" ähnlich sind (z. B. "fes").
+Wenn Sie beispielsweise das Wort „fess“ unscharf suchen möchten, können Sie durch Eingabe des Folgenden in das Suchformular Dokumente finden, die Wörter enthalten, die „fess“ ähnlich sind (z. B. „fes“).
 
 ::
 
     fess~
 
-Wenn Sie nach "~" eine Zahl anfügen, können Sie die zulässige Editierdistanz (bis zu wie vielen Zeichen Unterschied toleriert wird) angeben. Zulässige Werte sind die ganzen Zahlen 0, 1 oder 2.
+Wenn Sie nach „~“ eine Zahl anfügen, können Sie die zulässige Editierdistanz (bis zu wie vielen Zeichen Unterschied toleriert wird) angeben. Zulässige Werte sind die ganzen Zahlen 0, 1 oder 2.
 
 ::
 
     fess~1
 
-Im obigen Beispiel werden Wörter gesucht, deren Editierdistanz zu "fess" höchstens 1 beträgt.
+Im obigen Beispiel werden Wörter gesucht, deren Editierdistanz zu „fess“ höchstens 1 beträgt.
 
-Wenn Sie die Zahl weglassen und nur "~" angeben, wird eine Editierdistanz von 2 verwendet. Der Höchstwert der Editierdistanz ist 2; auch wenn ein Wert von 3 oder mehr angegeben wird, wird er als 2 behandelt.
+Wenn Sie die Zahl weglassen und nur „~“ angeben, wird eine Editierdistanz von 2 verwendet. Der Höchstwert der Editierdistanz ist 2; auch wenn ein Wert von 3 oder mehr angegeben wird, wird er als 2 behandelt.
 
-Sie können die unscharfe Suche auch auf ein bestimmtes Feld anwenden. Im folgenden Beispiel werden im Feld title Dokumente gesucht, die Wörter enthalten, die "fess" ähnlich sind.
+Sie können die unscharfe Suche auch auf ein bestimmtes Feld anwenden. Im folgenden Beispiel werden im Feld title Dokumente gesucht, die Wörter enthalten, die „fess“ ähnlich sind.
 
 ::
 
@@ -36,15 +36,15 @@ Sie können die unscharfe Suche auch auf ein bestimmtes Feld anwenden. Im folgen
 
 Wenn kein Feld angegeben wird, erfolgt die unscharfe Suche in den Feldern title und content.
 
-Nutzungsbedingungen
---------------------
+Hinweise zur Anwendung
+----------------------
 
 Beachten Sie bei der Verwendung der unscharfen Suche die folgenden Punkte:
 
 * Die unscharfe Suche wird auf einzelne Wörter angewendet. Sie kann nicht auf Phrasen angewendet werden, die in Anführungszeichen eingeschlossen sind. Eine Zahl, die einer Phrase angehängt wird (zum Beispiel ``"Fess Search"~2``), stellt dabei keine unscharfe Suche dar, sondern eine :doc:`Näherungssuche <search-proximity>` (proximity search), die den Abstand zwischen den Wörtern angibt.
 * Die unscharfe Suche erfolgt auf Basis der im Index registrierten Wörter, wobei der Suchbegriff nicht erneut analysiert wird. Daher funktioniert sie möglicherweise nicht wie erwartet bei Texten wie Japanisch, die per Bi-Gramm oder morphologischer Analyse in Token zerlegt werden. Die unscharfe Suche ist vor allem bei alphanumerischen Wörtern wirksam.
 * Der Suchbegriff der unscharfen Suche wird einschließlich Groß- und Kleinschreibung unverändert für die Editierdistanz herangezogen. Englische Wörter werden im Index normalerweise in Kleinbuchstaben umgewandelt gespeichert; verwenden Sie daher für den Suchbegriff Kleinbuchstaben. Zum Beispiel verbraucht ``Fess~1`` die Editierdistanz 1 bereits allein durch den Großbuchstaben ``F`` am Anfang und liefert daher nicht dasselbe Ergebnis wie ``fess~1``. Außerdem trifft ``Fess~0`` auf nichts zu, da im Index kein Wort ``Fess`` mit Großbuchstaben existiert (das kleingeschriebene ``fess~0`` ist eine exakte Übereinstimmung).
-* Wenn Sie an sehr kurze Wörter mit 1 bis 2 Zeichen "~" (Editierdistanz 2) anhängen, werden auch Wörter gefunden, bei denen nur ungefähr so viele Zeichen ersetzt wurden, wie das Wort lang ist. Zum Beispiel trifft ``ab~`` neben ``ab`` und ``ac`` auch auf ``xy`` zu, bei dem sich beide Zeichen unterscheiden. Da dadurch mehr unerwünschte Treffer entstehen, geben Sie bei kurzen Wörtern eine kleinere Editierdistanz an, etwa ``ab~1``.
+* Wenn Sie an sehr kurze Wörter mit 1 bis 2 Zeichen „~“ (Editierdistanz 2) anhängen, werden auch Wörter gefunden, bei denen nur ungefähr so viele Zeichen ersetzt wurden, wie das Wort lang ist. Zum Beispiel trifft ``ab~`` neben ``ab`` und ``ac`` auch auf ``xy`` zu, bei dem sich beide Zeichen unterscheiden. Da dadurch mehr unerwünschte Treffer entstehen, geben Sie bei kurzen Wörtern eine kleinere Editierdistanz an, etwa ``ab~1``.
 
 .. note::
 
@@ -56,7 +56,7 @@ Beachten Sie bei der Verwendung der unscharfen Suche die folgenden Punkte:
 
 .. note::
 
-    Auch bei einer normalen Suche ohne angehängtes "~" fügt |Fess| für Suchbegriffe ab einer bestimmten Länge (standardmäßig ab 4 Zeichen) automatisch eine leicht gewichtete unscharfe Übereinstimmung als unterstützende Funktion hinzu, um die Relevanz zu erhöhen (``query.boost.fuzzy.*``). Dies dient hauptsächlich der Anpassung der Rangfolge der Suchergebnisse und ist ein von der unscharfen Suche mittels "~" unabhängiger Mechanismus. Da diese unterstützende Übereinstimmung jedoch ebenfalls in die Suchergebnisse einfließt, können Dokumente zum Ergebnis hinzukommen, die den Suchbegriff selbst nicht enthalten, sondern nur ein Wort, das sich um ein Zeichen unterscheidet (Dokumente, die den Suchbegriff selbst enthalten, werden höher eingestuft). Ein Suchbegriff mit einer Ziffer erhält seit 15.10 dagegen standardmäßig keine solche unterstützende Übereinstimmung. Ein Bezeichner mit Ziffer, etwa eine Modellnummer, eine Bestellnummer oder eine Ticket-ID (zum Beispiel ``ZQFZ15``), trifft daher ohne Anführungszeichen nur sich selbst, und ein Dokument, das nur einen ähnlich geschriebenen Bezeichner (etwa ``ZQFZ14``) enthält, kommt nicht zu den Ergebnissen hinzu. Ein Bezeichner nur aus Buchstaben (zum Beispiel ``ABCE`` zu ``ABCD``) kann weiterhin ähnlich geschriebene Begriffe mitbringen. Um das zu vermeiden, setzen Sie den Begriff in doppelte Anführungszeichen (``"ABCD"``; ein einzelnes Wort in Anführungszeichen wird als Phrase behandelt und erhält keine unterstützende Übereinstimmung). Wenn Sie dieses Verhalten für alle Suchen abschalten möchten, setzen Sie ``query.boost.fuzzy.min.length`` auf einen negativen Wert (z. B. ``-1``). Soll die unterstützende Übereinstimmung auch für Begriffe mit Ziffer gelten, setzen Sie ``query.boost.fuzzy.digit.enabled`` auf ``true`` (Standardwert ``false``).
+    Auch bei einer normalen Suche ohne angehängtes „~“ fügt |Fess| für Suchbegriffe ab einer bestimmten Länge (standardmäßig ab 4 Zeichen) automatisch eine leicht gewichtete unscharfe Übereinstimmung als unterstützende Funktion hinzu, um die Relevanz zu erhöhen (``query.boost.fuzzy.*``). Dies dient hauptsächlich der Anpassung der Rangfolge der Suchergebnisse und ist ein von der unscharfen Suche mittels „~“ unabhängiger Mechanismus. Da diese unterstützende Übereinstimmung jedoch ebenfalls in die Suchergebnisse einfließt, können Dokumente zum Ergebnis hinzukommen, die den Suchbegriff selbst nicht enthalten, sondern nur ein Wort, das sich um ein Zeichen unterscheidet (Dokumente, die den Suchbegriff selbst enthalten, werden höher eingestuft). Ein Suchbegriff mit einer Ziffer erhält seit 15.10 dagegen standardmäßig keine solche unterstützende Übereinstimmung. Ein Bezeichner mit Ziffer, etwa eine Modellnummer, eine Bestellnummer oder eine Ticket-ID (zum Beispiel ``ZQFZ15``), trifft daher ohne Anführungszeichen nur sich selbst, und ein Dokument, das nur einen ähnlich geschriebenen Bezeichner (etwa ``ZQFZ14``) enthält, kommt nicht zu den Ergebnissen hinzu. Ein Bezeichner nur aus Buchstaben (zum Beispiel ``ABCE`` zu ``ABCD``) kann weiterhin ähnlich geschriebene Begriffe mitbringen. Um das zu vermeiden, setzen Sie den Begriff in doppelte Anführungszeichen (``"ABCD"``; ein einzelnes Wort in Anführungszeichen wird als Phrase behandelt und erhält keine unterstützende Übereinstimmung). Wenn Sie dieses Verhalten für alle Suchen abschalten möchten, setzen Sie ``query.boost.fuzzy.min.length`` auf einen negativen Wert (z. B. ``-1``). Soll die unterstützende Übereinstimmung auch für Begriffe mit Ziffer gelten, setzen Sie ``query.boost.fuzzy.digit.enabled`` auf ``true`` (Standardwert ``false``).
 
 Siehe auch
 ==========

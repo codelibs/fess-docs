@@ -15,15 +15,15 @@ Standardmäßig können die folgenden Felder zum Sortieren angegeben werden.
    * - Feldname
      - Beschreibung
    * - created
-     - Crawl-Datum und Uhrzeit
+     - Datum und Uhrzeit des Crawlings
    * - content_length
      - Größe des gecrawlten Dokuments
    * - last_modified
-     - Letztes Änderungsdatum und Uhrzeit des gecrawlten Dokuments
+     - Datum und Uhrzeit der letzten Änderung des gecrawlten Dokuments
    * - filename
      - Dateiname
    * - score
-     - Bewertung
+     - Punktzahl (Score)
    * - timestamp
      - Datum und Uhrzeit der Dokumentindizierung
    * - click_count
@@ -39,11 +39,11 @@ Sie können auch eigene Felder als Sortierziel hinzufügen. Geben Sie dazu in ``
 Verwendung
 -----------
 
-Bei der Suche können Sortierkriterien ausgewählt werden. Sortierkriterien können im Suchoptionen-Dialog ausgewählt werden, der durch Klicken auf die Optionsschaltfläche angezeigt wird.
+Bei der Suche können Sortierkriterien ausgewählt werden. Sortierkriterien können im Suchoptionen-Dialog ausgewählt werden, der durch Klicken auf die Schaltfläche „Optionen“ angezeigt wird.
 
 |image0|
 
-Um im Suchfeld zu sortieren, geben Sie "sort:Feldname" in das Suchformular ein, wobei sort und Feldname durch einen Doppelpunkt (:) getrennt sind.
+Um im Suchfeld zu sortieren, geben Sie „sort:Feldname“ in das Suchformular ein, wobei sort und Feldname durch einen Doppelpunkt (:) getrennt sind.
 
 Das Folgende sucht nach fess und sortiert nach Dokumentgröße in aufsteigender Reihenfolge.
 

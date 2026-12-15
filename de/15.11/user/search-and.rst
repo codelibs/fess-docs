@@ -11,7 +11,7 @@ Um eine AND-Suche zu verwenden, fügen Sie AND zwischen den Suchbegriffen ein. A
 muss in Großbuchstaben geschrieben werden und erfordert Leerzeichen davor und danach. AND
 kann auch weggelassen werden.
 
-Wenn Sie beispielsweise nach Dokumenten suchen möchten, die sowohl "Suchbegriff1" als auch "Suchbegriff2" enthalten, geben Sie Folgendes in das Suchformular ein:
+Wenn Sie beispielsweise nach Dokumenten suchen möchten, die sowohl „Suchbegriff1“ als auch „Suchbegriff2“ enthalten, geben Sie Folgendes in das Suchformular ein:
 
 ::
 
@@ -31,15 +31,15 @@ Sie können mit AND auch drei oder mehr Suchbegriffe miteinander verknüpfen.
 
 .. note::
 
-    AND muss in Großbuchstaben geschrieben werden. Wenn es wie ``and`` in Kleinbuchstaben geschrieben wird, wird es nicht als Operator behandelt, sondern als gewöhnliches Suchwort "and" gesucht. ``&&`` kann ebenfalls mit derselben Bedeutung wie AND verwendet werden.
+    AND muss in Großbuchstaben geschrieben werden. Wenn es wie ``and`` in Kleinbuchstaben geschrieben wird, wird es nicht als Operator behandelt, sondern als gewöhnliches Suchwort „and“ gesucht. ``&&`` kann ebenfalls mit derselben Bedeutung wie AND verwendet werden.
 
-Mit runden Klammern ``( )`` können Sie die AND-Suche mit anderen Suchbedingungen kombinieren. Wenn Sie beispielsweise nach Dokumenten suchen möchten, die "Suchbegriff1" sowie entweder "Suchbegriff2" oder "Suchbegriff3" enthalten, geben Sie Folgendes ein:
+Mit runden Klammern ``( )`` können Sie die AND-Suche mit anderen Suchbedingungen kombinieren. Wenn Sie beispielsweise nach Dokumenten suchen möchten, die „Suchbegriff1“ sowie entweder „Suchbegriff2“ oder „Suchbegriff3“ enthalten, geben Sie Folgendes ein:
 
 ::
 
     Suchbegriff1 AND (Suchbegriff2 OR Suchbegriff3)
 
-Sie können die AND-Suche auch für bestimmte Felder durchführen. Im folgenden Beispiel werden Dokumente gesucht, die im Feld title "Suchbegriff1" sowie im Feld content "Suchbegriff2" enthalten.
+Sie können die AND-Suche auch für bestimmte Felder durchführen. Im folgenden Beispiel werden Dokumente gesucht, die im Feld title „Suchbegriff1“ sowie im Feld content „Suchbegriff2“ enthalten.
 
 ::
 

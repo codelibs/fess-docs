@@ -349,7 +349,7 @@ F: Wird der Betrieb auf Windows Server empfohlen?
 --------------------------------------------------
 
 A: Ja, der Betrieb auf Windows Server ist möglich.
-Bei Betrieb auf Windows Server sollten Sie als Windows-Dienst registrieren und entsprechende Überwachung einrichten.
+Bei Betrieb auf Windows Server sollten Sie |Fess| als Windows-Dienst registrieren und entsprechende Überwachung einrichten.
 
 F: Was ist der Unterschied zwischen 64-Bit- und 32-Bit-Version?
 ----------------------------------------------------------------

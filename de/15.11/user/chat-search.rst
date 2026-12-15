@@ -27,9 +27,9 @@ Gespräch stellen.
 
 Beispiele:
 
-- "Wie installiere ich Fess?"
-- "Wie kann ich Dateien crawlen?"
-- "Was kann ich tun, wenn keine Suchergebnisse angezeigt werden?"
+- „Wie installiere ich Fess?“
+- „Wie kann ich Dateien crawlen?“
+- „Was kann ich tun, wenn keine Suchergebnisse angezeigt werden?“
 
 Kontextbezogene Antworten
 -------------------------
@@ -42,7 +42,7 @@ Angabe der Quellen
 -------------------
 
 Am unteren Rand der Antwort werden die Dokumente, auf denen die Antwort basiert, als
-"Quellen" aufgelistet. Jede Quelle ist ein nummerierter Link, über den Sie das
+„Quellen“ aufgelistet. Jede Quelle ist ein nummerierter Link, über den Sie das
 Originaldokument direkt aufrufen können. Außerdem kann der Antworttext Zitate mit
 Nummern wie ``[1]`` oder ``[2]`` enthalten, die den Nummern in der Quellenliste
 entsprechen.
@@ -61,11 +61,11 @@ Den KI-Suchmodus öffnen
 ------------------------
 
 1. Öffnen Sie die Suchseite von |Fess|
-2. Klicken Sie in der Navigationsleiste am oberen Bildschirmrand auf den Link "KI-Suche" (Roboter-Symbol)
+2. Klicken Sie in der Navigationsleiste am oberen Bildschirmrand auf den Link „KI-Suche“ (Roboter-Symbol)
 3. Der Bildschirm des KI-Suchmodus wird angezeigt
 
 .. note::
-   Der Link "KI-Suche" wird nur angezeigt, wenn der KI-Suchmodus aktiviert ist und ein
+   Der Link „KI-Suche“ wird nur angezeigt, wenn der KI-Suchmodus aktiviert ist und ein
    LLM-Anbieter zur Verfügung steht. Wenn der Link nicht angezeigt wird, lesen Sie den
    Abschnitt `Häufig gestellte Fragen`_.
 
@@ -73,7 +73,7 @@ Eine Frage eingeben
 --------------------
 
 1. Geben Sie Ihre Frage in das Textfeld am unteren Bildschirmrand ein (maximal 4000 Zeichen pro Frage)
-2. Klicken Sie auf die Schaltfläche "Nachricht senden" (Papierflieger-Symbol) oder drücken Sie die Eingabetaste (Enter)
+2. Klicken Sie auf die Schaltfläche „Nachricht senden“ (Papierflieger-Symbol) oder drücken Sie die Eingabetaste (Enter)
 3. Der KI-Assistent beginnt mit der Generierung der Antwort
 
 .. note::
@@ -81,12 +81,12 @@ Eine Frage eingeben
    die Tastenkombination Umschalt+Eingabetaste (Shift+Enter).
 
 .. note::
-   Die Generierung der Antwort kann einige Sekunden bis zu einer knappen Minute dauern.
+   Die Generierung der Antwort kann einige Sekunden bis über zehn Sekunden dauern.
    Während der Verarbeitung wird der aktuelle Verarbeitungsschritt in einer
    Fortschrittsanzeige (Analyse → Suche → Bewertung → Abruf → Antwort) dargestellt,
-   begleitet von Meldungen wie "Denkt nach...", "Suche läuft...",
-   "Suchergebnisse werden überprüft...", "Dokumente werden abgerufen..." und
-   "Antwort wird generiert...". Sobald die Suche abgeschlossen ist, wird zusätzlich die
+   begleitet von Meldungen wie „Denkt nach...“, „Suche nach ...“,
+   „Suchergebnisse werden überprüft...“, „Dokumente werden abgerufen...“ und
+   „Antwort wird generiert...“. Sobald die Suche abgeschlossen ist, wird zusätzlich die
    Anzahl der gefundenen Dokumente angezeigt.
 
 Antwort überprüfen
@@ -110,7 +110,7 @@ der Sie den Antwortinhalt in die Zwischenablage kopieren können.
 Suchbereich eingrenzen
 ------------------------
 
-Je nach Thema können Sie über die Schaltfläche "Filter" am oberen Bildschirmrand den
+Je nach Theme können Sie über die Schaltfläche „Filter“ am oberen Bildschirmrand den
 Suchbereich anhand von Kriterien wie Labels, Dateityp, Änderungsdatum oder Größe
 eingrenzen. Das ist praktisch, wenn Sie der KI nur zu einem bestimmten Dokumentenbereich
 Fragen stellen möchten.
@@ -120,9 +120,9 @@ Das Gespräch fortsetzen
 
 Wenn Sie weitere Fragen haben, können Sie direkt weiterfragen:
 
-- "Können Sie das genauer erklären?"
-- "Gibt es noch andere Möglichkeiten?"
-- "Mehr Details zu XXX"
+- „Können Sie das genauer erklären?“
+- „Gibt es noch andere Möglichkeiten?“
+- „Mehr Details zu XXX“
 
 Der KI-Assistent berücksichtigt bei der Antwort den Kontext des vorherigen Gesprächs.
 
@@ -130,7 +130,7 @@ Ein neues Gespräch beginnen
 -----------------------------
 
 Wenn Sie zu einem anderen Thema eine Frage stellen möchten, klicken Sie auf die
-Schaltfläche "Neuer Chat" (Plus-Symbol). Dadurch wird der bisherige Gesprächsverlauf
+Schaltfläche „Neuer Chat“ (Plus-Symbol). Dadurch wird der bisherige Gesprächsverlauf
 gelöscht und Sie können ein neues Gespräch beginnen.
 
 Tipps für effektive Fragen
@@ -150,7 +150,7 @@ Konkrete Fragen liefern passendere Antworten als vage Fragen.
    * - Wie konfiguriert man das?
      - Wie ändere ich die Speichereinstellungen von Fess?
    * - Es tritt ein Fehler auf
-     - Bei der Suche erscheint die Fehlermeldung "Index nicht gefunden"
+     - Bei der Suche erscheint die Fehlermeldung „Index nicht gefunden“
    * - Zum Crawling
      - Wie richte ich Ausschlussregeln beim Crawling einer Website ein?
 
@@ -161,17 +161,17 @@ Wenn Sie Ihre Situation oder Ihr Ziel angeben, erhalten Sie passendere Antworten
 
 Gute Beispiele:
 
-- "Ich betreibe Fess in einer Docker-Umgebung. Ich möchte den Speicherort der Protokolle ändern – wie mache ich das?"
-- "Ich benutze Fess zum ersten Mal. Was sollte ich zuerst tun?"
+- „Ich betreibe Fess in einer Docker-Umgebung. Ich möchte den Speicherort der Protokolle ändern – wie mache ich das?“
+- „Ich benutze Fess zum ersten Mal. Was sollte ich zuerst tun?“
 
 Schrittweise fragen
 --------------------
 
 Bei komplexen Problemen wird das Verständnis durch schrittweises Nachfragen erleichtert.
 
-1. "Kann Fess Dateifreigaben crawlen?"
-2. "Wie stelle ich eine Verbindung über das SMB-Protokoll her?"
-3. "Was mache ich, wenn der Freigabeordner eine Authentifizierung erfordert?"
+1. „Kann Fess Dateifreigaben crawlen?“
+2. „Wie stelle ich eine Verbindung über das SMB-Protokoll her?“
+3. „Was mache ich, wenn der Freigabeordner eine Authentifizierung erfordert?“
 
 Häufig gestellte Fragen
 ==========================
@@ -179,7 +179,7 @@ Häufig gestellte Fragen
 F: Der KI-Suchmodus wird nicht angezeigt
 ------------------------------------------
 
-A: Möglicherweise ist der KI-Suchmodus nicht aktiviert. Der Link "KI-Suche" wird nur
+A: Möglicherweise ist der KI-Suchmodus nicht aktiviert. Der Link „KI-Suche“ wird nur
 angezeigt, wenn die Funktion aktiviert ist (``rag.chat.enabled=true``) und ein
 LLM-Anbieter (z. B. OpenAI, Gemini, Ollama) konfiguriert und verfügbar ist. Fragen Sie
 Ihren Systemadministrator, ob der KI-Suchmodus aktiviert und der LLM-Anbieter korrekt
@@ -189,10 +189,10 @@ F: Es dauert lange, bis die Antwort angezeigt wird
 ------------------------------------------------------
 
 A: Da die KI die Frage analysiert, Dokumente durchsucht und bewertet, bevor sie die
-Antwort generiert, kann dies einige Sekunden bis zu einer knappen Minute dauern.
+Antwort generiert, kann dies einige Sekunden bis über zehn Sekunden dauern.
 Während der Verarbeitung wird der aktuelle Verarbeitungsschritt angezeigt
-("Denkt nach...", "Suche läuft...", "Suchergebnisse werden überprüft...",
-"Dokumente werden abgerufen...", "Antwort wird generiert...").
+(„Denkt nach...“, „Suche nach ...“, „Suchergebnisse werden überprüft...“,
+„Dokumente werden abgerufen...“, „Antwort wird generiert...“).
 
 F: Die Quellen scheinen falsch zu sein
 ------------------------------------------
@@ -212,7 +212,7 @@ des Servers gehalten wird, geht er auch bei einem Neustart des Servers verloren.
 Beginnen Sie in diesem Fall ein neues Gespräch.
 
 .. note::
-   Die hier genannte "Sitzung" bezieht sich auf die Gesprächssitzung des KI-Suchmodus
+   Die hier genannte „Sitzung“ bezieht sich auf die Gesprächssitzung des KI-Suchmodus
    und ist von der Anmeldesitzung bei |Fess| zu unterscheiden.
 
 F: Ich erhalte auf bestimmte Fragen keine Antwort
@@ -264,7 +264,7 @@ Zum Datenschutz
   Verarbeitung ausschließlich intern erfolgen soll, wenden Sie sich an Ihren
   Administrator bezüglich der Nutzung eines lokal betriebenen Anbieters (z. B. Ollama)
 - Der Gesprächsverlauf wird temporär im Arbeitsspeicher des Servers gespeichert und
-  gelöscht, wenn die Sitzung abläuft, "Neuer Chat" ausgeführt wird oder der Server neu
+  gelöscht, wenn die Sitzung abläuft, „Neuer Chat“ ausgeführt wird oder der Server neu
   gestartet wird
 - Wie bei der regulären Suche gilt auch hier die Zugriffskontrolle über Rollen
   (Berechtigungen) und Labels; Dokumente, auf die kein Zugriff besteht, werden nicht als
@@ -277,7 +277,7 @@ Referenzinformationen
 - :doc:`../config/rag-chat` - Konfiguration der Funktion KI-Suchmodus (für Administratoren)
 - :doc:`../config/llm-overview` - Konfiguration des LLM-Anbieters
 - :doc:`../api/api-chat` - Chat-API (Nutzung über Programme)
-- :doc:`search-and` - Verwendung der UND-Suche
-- :doc:`search-not` - Verwendung der NICHT-Suche
+- :doc:`search-and` - Verwendung der AND-Suche
+- :doc:`search-not` - Verwendung der NOT-Suche
 - :doc:`search-field` - Verwendung der Feldsuche
 - :doc:`advanced-search` - Erweiterte Suchfunktionen

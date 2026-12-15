@@ -48,7 +48,7 @@ Abmelden
 --------
 
 Wenn Sie angemeldet sind, können Sie sich abmelden, indem Sie auf den oben im Suchbildschirm angezeigten Benutzernamen klicken und im Menü „Abmelden“ auswählen.
-Benutzer mit Administratorrechten können über dasselbe Menü auch „Verwaltung“ auswählen, um zum Verwaltungsbildschirm zu wechseln.
+Benutzer mit Administratorrechten können über dasselbe Menü auch „Administration“ auswählen, um zur Verwaltungsoberfläche zu wechseln.
 
 
 

@@ -11,7 +11,7 @@ Diese Seite beschreibt die Verfahren zum Starten, Stoppen und zur Ersteinrichtun
 
 .. tip::
 
-   Führen Sie vor dem ersten Start ``bin/fess-setup init`` aus, um das Initialpasswort des Benutzers ``admin`` und den Chiffrierschlüssel (``app.cipher.key``) in ``fess_config.properties`` zu setzen. Mit dem mitgelieferten Chiffrierschlüssel schreibt |Fess| beim Start eine Warnung in ``fess.log``. Siehe :doc:`fess-setup` und :doc:`security`.
+   Führen Sie vor dem ersten Start ``bin/fess-setup init`` aus, um das Anfangspasswort des Benutzers ``admin`` und den Chiffrierschlüssel (``app.cipher.key``) in ``fess_config.properties`` zu setzen. Mit dem mitgelieferten Chiffrierschlüssel schreibt |Fess| beim Start eine Warnung in ``fess.log``. Siehe :doc:`fess-setup` und :doc:`security`.
 
 Startmethoden
 =============
@@ -155,8 +155,8 @@ Start mit Docker Compose::
 
 Überprüfen Sie, dass |Fess| erfolgreich gestartet wurde.
 
-Gesundheitsprüfung
-------------------
+Health-Check
+------------
 
 Greifen Sie über den Browser oder mit dem curl-Befehl auf folgende URL zu::
 
@@ -214,12 +214,12 @@ Suchseite
 Die Fess-Suchseite wird angezeigt. Im Ausgangszustand werden keine Suchergebnisse angezeigt, da noch keine Crawl-Konfiguration vorgenommen wurde.
 
 Die Suchseite ist ``bootstrap``, das mit |Fess| mitgelieferte Theme. Um ihr Aussehen zu
-ändern, installieren Sie ein anderes Theme über „System“ → „Theme“ in der Verwaltungsseite oder mit
+ändern, installieren Sie ein anderes Theme über „System“ → „Theme“ in der Verwaltungsoberfläche oder mit
 ``bin/fess-setup install theme <name>`` (siehe :doc:`fess-setup`), oder kopieren Sie das mitgelieferte
 Theme und ändern Sie die Kopie (siehe :ref:`theme-customize-bundled`).
 
-Verwaltungsseite
-----------------
+Verwaltungsoberfläche
+---------------------
 
 **URL**: http://localhost:8080/admin
 
@@ -238,19 +238,19 @@ Standard-Administratorkonto:
 Erstkonfiguration
 =================
 
-Nach Anmeldung in der Verwaltungsseite führen Sie folgende Erstkonfigurationen durch.
+Nach der Anmeldung in der Verwaltungsoberfläche führen Sie folgende Erstkonfigurationen durch.
 
 Schritt 1: Änderung des Administratorpassworts
 -----------------------------------------------
 
 Wenn Sie bei der ersten Anmeldung bereits ein neues Passwort festgelegt haben, können Sie diesen Schritt überspringen.
 
-1. Anmeldung in der Verwaltungsseite (http://localhost:8080/admin)
+1. Anmeldung in der Verwaltungsoberfläche (http://localhost:8080/admin)
 2. Klicken Sie im linken Menü auf „Benutzer“ → „Benutzer“
 3. Klicken Sie auf den Benutzer ``admin``
-4. Geben Sie ein neues Passwort in das Feld [Passwort] ein
-5. Geben Sie dasselbe Passwort erneut in das Feld [Passwort (bestätigen)] ein
-6. Klicken Sie auf die Schaltfläche [Aktualisieren]
+4. Geben Sie ein neues Passwort in das Feld „Passwort“ ein
+5. Geben Sie dasselbe Passwort erneut in das Feld „Passwort (bestätigen)“ ein
+6. Klicken Sie auf die Schaltfläche „Aktualisieren“
 
 .. important::
 
@@ -286,8 +286,8 @@ Erstellen Sie eine Konfiguration zum Crawling der zu durchsuchenden Websites ode
 Schritt 3: Ausführung des Crawls
 ---------------------------------
 
-1. Klicken Sie im linken Menü auf [System] → [Scheduler]
-2. Öffnen Sie den Job [Default Crawler] und klicken Sie auf die Schaltfläche „Jetzt starten“
+1. Klicken Sie im linken Menü auf „System“ → „Scheduler“
+2. Öffnen Sie den Job „Default Crawler“ und klicken Sie auf die Schaltfläche „Jetzt starten“
 3. Warten Sie, bis der Crawl abgeschlossen ist (Fortschritt kann im Dashboard überprüft werden)
 
 Schritt 4: Überprüfung der Suche
@@ -368,15 +368,15 @@ Konfiguration des Mail-Servers
 Um Fehlermeldungen und ähnliche Nachrichten per E-Mail zu erhalten, konfigurieren Sie den SMTP-Server und die Empfängeradresse für Benachrichtigungen.
 
 1. Geben Sie in ``fess_env_web.properties`` und ``fess_env_crawler.properties`` den SMTP-Serverhost und -port in ``mail.smtp.server.main.host.and.port`` an (Standard: ``localhost:25``). Die Dateien liegen beim ZIP-Paket in ``app/WEB-INF/classes/`` und bei den RPM/DEB-Paketen in ``/etc/fess/``. Der Web-Prozess von |Fess| liest die erste, der Crawler, der die E-Mail zum Abschluss des Crawlings sendet, die zweite; ``fess_env.properties`` wird nicht verwendet. Nach der Änderung ist ein Neustart von |Fess| erforderlich.
-2. Klicken Sie in der Administrator-Oberfläche im linken Menü auf [System] → [Allgemein].
-3. Geben Sie die Empfänger-E-Mail-Adresse in das Feld [Benachrichtigungs-E-Mail] ein.
-4. Klicken Sie auf die Schaltfläche [Aktualisieren].
-5. Mit der Schaltfläche [Test-E-Mail senden] können Sie überprüfen, ob E-Mails korrekt versendet werden.
+2. Klicken Sie in der Verwaltungsoberfläche im linken Menü auf „System“ → „Allgemein“.
+3. Geben Sie die Empfänger-E-Mail-Adresse in das Feld „Benachrichtigungs-E-Mail“ ein.
+4. Klicken Sie auf die Schaltfläche „Aktualisieren“.
+5. Mit der Schaltfläche „Test-E-Mail senden“ können Sie überprüfen, ob E-Mails korrekt versendet werden.
 
 Zeitzoneneinstellung
 --------------------
 
-|Fess| verwendet die Zeitzone des Servers (Betriebssystem / JVM). Es gibt keine Einstellung zur Änderung der Zeitzone in der Administrator-Oberfläche. Um sie zu ändern, passen Sie die Zeitzoneneinstellung des Betriebssystems an oder fügen Sie die JVM-Option ``-Duser.timezone=Asia/Tokyo`` zu ``FESS_JAVA_OPTS`` in ``bin/fess.in.sh`` hinzu (unter Windows: ``bin\fess.in.bat``).
+|Fess| verwendet die Zeitzone des Servers (Betriebssystem / JVM). Es gibt keine Einstellung zur Änderung der Zeitzone in der Verwaltungsoberfläche. Um sie zu ändern, passen Sie die Zeitzoneneinstellung des Betriebssystems an oder fügen Sie die JVM-Option ``-Duser.timezone=Asia/Tokyo`` zu ``FESS_JAVA_OPTS`` in ``bin/fess.in.sh`` hinzu (unter Windows: ``bin\fess.in.bat``).
 
 Anpassung der Protokollebene
 -------------------------------

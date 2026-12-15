@@ -5,9 +5,9 @@ Label-basierte Suche
 Label-basierte Suche (Kategoriesuche)
 =====================================
 
-Durch Hinzufügen von Label-Informationen zur Kategorisierung der zu durchsuchenden Dokumente ist es möglich, bei der Suche eine nach Labeln gefilterte Suche durchzuführen. Mithilfe von Labeln können Sie den Suchbereich beispielsweise auf Abteilungen, Websites oder Dokumenttypen eingrenzen.
+Durch Hinzufügen von Label-Informationen zur Kategorisierung der zu durchsuchenden Dokumente ist es möglich, bei der Suche eine nach Labels gefilterte Suche durchzuführen. Mithilfe von Labels können Sie den Suchbereich beispielsweise auf Abteilungen, Websites oder Dokumenttypen eingrenzen.
 
-Wenn Labels vorab in der Verwaltungsoberfläche registriert werden, kann die Filterung nach Labeln im Suchbildschirm verwendet werden. Die verfügbaren Labels können bei der Suche über ein Dropdown-Menü in Mehrfachauswahl ausgewählt werden. Werden mehrere Labels ausgewählt, umfasst die Suche Dokumente, denen mindestens eines der ausgewählten Labels zugewiesen ist. Wenn keine Labels registriert sind, wird das Label-Dropdown-Feld nicht angezeigt.
+Wenn Labels vorab in der Verwaltungsoberfläche registriert werden, kann die Filterung nach Labels im Suchbildschirm verwendet werden. Die verfügbaren Labels können bei der Suche über ein Dropdown-Menü in Mehrfachauswahl ausgewählt werden. Werden mehrere Labels ausgewählt, umfasst die Suche Dokumente, denen mindestens eines der ausgewählten Labels zugewiesen ist. Wenn keine Labels registriert sind, wird das Label-Dropdown-Feld nicht angezeigt.
 
 .. note::
     Da für Labels Berechtigungen festgelegt werden können, werden im Dropdown-Menü nur die Labels angezeigt, auf die der suchende Benutzer Zugriff hat. Außerdem können die angezeigten Labels je nach virtuellem Host oder Locale (Sprache) unterschiedlich sein. Daher werden registrierte Labels je nach Benutzer unter Umständen nicht im Dropdown-Menü angezeigt.

@@ -48,7 +48,7 @@ Um beispielsweise Suchergebnisse für Benutzer anzuzeigen, die zur Gruppe „dev
 Parametername
 :::::::::::::
 
-Geben Sie den Namen des Anforderungsparameters an, wenn Sie die Berechtigung als Suchabfrage angeben.
+Geben Sie den Namen des Anfrageparameters an, wenn Sie die Berechtigung als Suchabfrage angeben.
 
 .. warning::
 
