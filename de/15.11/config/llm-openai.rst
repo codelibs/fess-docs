@@ -107,7 +107,7 @@ Minimalkonfiguration
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Zu verwendendes Modell
-    rag.llm.openai.model=gpt-5-mini
+    rag.llm.openai.model=gpt-6-luna
 
 Empfohlene Konfiguration (Produktionsumgebung)
 ----------------------------------------------
@@ -164,7 +164,7 @@ Alle verfügbaren Einstellungselemente für den OpenAI-Client. Alle Einstellunge
      - fess_config.properties
    * - ``rag.llm.openai.model``
      - Name des zu verwendenden Modells
-     - ``gpt-5-mini``
+     - ``gpt-6-luna``
      - fess_config.properties
    * - ``rag.llm.openai.api.url``
      - Basis-URL der API

@@ -60,7 +60,7 @@ Enthält die Protokolle des LLM-/RAG-Chats.
 fess-urls.log
 :::::::::::::
 
-Enthält die Zeit, die für einen einzelnen Crawl benötigt wurde.
+Enthält die Crawl-Statistiken je URL, etwa die Zeit, die die einzelnen Verarbeitungsschritte benötigt haben.
 
 searchlog.log
 :::::::::::::

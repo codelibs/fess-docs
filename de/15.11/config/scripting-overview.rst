@@ -30,12 +30,12 @@ Unterstützte Skriptsprachen
    * - Groovy
      - ``groovy``
      - Wird als ``fess-script-groovy``-Plugin bereitgestellt, das **nicht Teil der
-       Distribution ist**. Installieren Sie es über die Administrationsoberfläche oder
+       Distribution ist**. Installieren Sie es über die Verwaltungsoberfläche oder
        mit ``bin/fess-setup install plugin fess-script-groovy``.
    * - OGNL
      - ``ognl``
      - Wird als ``fess-script-ognl``-Plugin bereitgestellt, das **nicht Teil der
-       Distribution ist**. Installieren Sie es über die Administrationsoberfläche oder mit
+       Distribution ist**. Installieren Sie es über die Verwaltungsoberfläche oder mit
        ``bin/fess-setup install plugin fess-script-ognl``. Es wertet einen einzelnen Ausdruck
        aus (keine Anweisungen). Siehe :doc:`scripting-ognl`.
 

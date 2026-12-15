@@ -84,6 +84,8 @@ Wenn eine Anfrage eintrifft, verarbeitet LoadControlFilter sie in folgender Reih
 - Pfade, die mit ``/error`` beginnen (Fehlerseiten)
 - Pfade, die mit ``/login`` beginnen (Login-Seiten)
 - ``/api/v1/health`` und ``/api/v2/health`` (Health-Check, damit die Lebendigkeitsprüfung eines Containers unter hoher Last nicht fehlschlägt und Fess neu startet)
+- ``/robots.txt`` (robots.txt)
+- Pfade, die mit ``/themes/`` beginnen (Theme-Assets)
 - Statische Ressourcen (``.css``, ``.js``, ``.png``, ``.jpg``, ``.gif``, ``.ico``, ``.svg``, ``.woff``, ``.woff2``, ``.ttf``, ``.eot``)
 
 **Für Web-Anfragen:**

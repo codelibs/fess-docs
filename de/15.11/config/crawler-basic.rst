@@ -555,7 +555,7 @@ Der Wert von ``opensearch.xcontent.string.length.max`` ist eine ganze Zahl bis 2
 .. warning::
    OpenSearch hält bei jedem Parsen eines solchen Dokuments eine Zeichenfolge in der Größe des Limits im Speicher, und der Crawler tut dasselbe. Erhöhen Sie daher auch den Heap von OpenSearch und des Crawlers.
    Beim Indexieren des Dokuments gilt dasselbe Limit, der indexierte extrahierte Text muss also ebenfalls hineinpassen.
-   Die Obergrenze der Größe der zu crawlenden Datei ist eine eigene Einstellung (siehe `Obergrenze für zu indizierende Dateigrößen`_).
+   Die Obergrenze der Größe der zu crawlenden Datei ist eine eigene Einstellung (siehe `Obergrenze für abzurufende Dateigrößen`_).
 
 Längenbeschränkung für Wörter
 =============================

@@ -34,7 +34,7 @@ Typen
 Ohne die Plugins nicht verfügbare Funktionen
 ============================================
 
-Mit ``vanilla`` und ``aws`` (einschließlich des veralteten ``cloud``) stehen die folgenden Funktionen nicht zur Verfügung. Die davon abhängigen Einträge der Administrationsoberfläche werden ausgeblendet.
+Mit ``vanilla`` und ``aws`` (einschließlich des veralteten ``cloud``) stehen die folgenden Funktionen nicht zur Verfügung. Die davon abhängigen Einträge der Verwaltungsoberfläche werden ausgeblendet.
 
 * **Wörterbuchverwaltung**: [System > Wörterbuch] wird ausgeblendet. Die Wörterbuchseiten und die Wörterbuch-Administrations-API (``/api/admin/dict/``) können nicht verwendet werden. Auch „Wörterbücher zurücksetzen“ und „Dokumentenindex neu laden“ auf der Seite Wartung werden ausgeblendet. Die Analyzer verwenden die in der Indexdefinition enthaltenen Regeln, keine Wörterbuchdateien.
 * **Zusammenfassen von Ergebnissen**: Bei „Doppelte Ergebnisse ausblenden“ unter Allgemein steht „Ähnlicher Inhalt“ nicht zur Auswahl, und ein gespeichertes ``minhash`` wird als ``none`` behandelt. „Gleicher Host“ benötigt kein Plugin und bleibt verfügbar.

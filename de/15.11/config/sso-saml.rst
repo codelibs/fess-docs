@@ -340,6 +340,20 @@ Für die folgenden Sicherheitseinstellungen hat die Verwaltungsseite kein Feld. 
    ``saml.security.allow_rsa_1_5=true``), wird beim Laden der SAML-Einstellungen eine
    Warnung ``Insecure SAML settings: ...`` in das Protokoll geschrieben.
 
+.. list-table::
+   :header-rows: 1
+   :widths: 35 45 20
+
+   * - Eigenschaft
+     - Beschreibung
+     - Standard
+   * - ``saml.session.end_with_idp``
+     - Die |Fess|-Anmeldung beenden, wenn die IdP-Sitzung endet, und zwar zum ``SessionNotOnOrAfter`` der Assertion plus ``saml.security.clock_drift``. ``false`` schaltet dies ab
+     - ``true``
+
+.. note::
+   Die Einstellung hat keine Wirkung, wenn der IdP kein ``SessionNotOnOrAfter`` sendet. Wenn der IdP seine Sitzung auf eine kurze Zeit begrenzt (der Standard in Keycloak ist 10 Stunden), können Benutzer früher als bisher abgemeldet werden. Eine Abmeldung am IdP beendet die |Fess|-Anmeldung nicht vor diesem Zeitpunkt. Endet die Anmeldung auf diese Weise, wird im Audit-Protokoll ein ``SESSION_END``-Eintrag mit dem Grund ``idp_session_ended`` geschrieben (siehe :doc:`../install/security`).
+
 Signatureinstellungen
 ---------------------
 
@@ -383,20 +397,6 @@ Signatureinstellungen
    Der Single-Logout-Dienst (``/sso/logout``) akzeptiert die Redirect-Bindung (GET) und die POST-Bindung.
    Registrieren Sie die URL ``/sso/logout`` auch für die POST-Bindung auf der IdP-Seite; eine LogoutResponse,
    die der IdP an den Assertion Consumer Service postet, wird nicht erkannt.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 35 45 20
-
-   * - Eigenschaft
-     - Beschreibung
-     - Standard
-   * - ``saml.session.end_with_idp``
-     - Die |Fess|-Anmeldung beenden, wenn die IdP-Sitzung endet, und zwar zum ``SessionNotOnOrAfter`` der Assertion plus ``saml.security.clock_drift``. ``false`` schaltet dies ab
-     - ``true``
-
-.. note::
-   Die Einstellung hat keine Wirkung, wenn der IdP kein ``SessionNotOnOrAfter`` sendet. Wenn der IdP seine Sitzung auf eine kurze Zeit begrenzt (der Standard in Keycloak ist 10 Stunden), können Benutzer früher als bisher abgemeldet werden. Eine Abmeldung am IdP beendet die |Fess|-Anmeldung nicht vor diesem Zeitpunkt. Endet die Anmeldung auf diese Weise, wird im Audit-Protokoll ein ``SESSION_END``-Eintrag mit dem Grund ``idp_session_ended`` geschrieben (siehe :doc:`../install/security`).
 
 Verschlüsselungseinstellungen
 -----------------------------

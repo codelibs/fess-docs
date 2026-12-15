@@ -19,7 +19,7 @@ Ein Bang leitet eine Suche an eine andere Website weiter, statt |Fess| zu durchs
    * - ``airplane !unknown``
      - |Fess|, als normale Suche (``!`` bedeutet NOT, siehe :doc:`search-not`)
 
-Bangs werden vom Plugin ``fess-webapp-bangs`` bereitgestellt, das |Fess| 15.9 oder neuer voraussetzt. Installieren Sie es über [System > Plugin] in der Administrationsoberfläche oder mit ``bin/fess-setup install plugin fess-webapp-bangs`` (siehe :doc:`../admin/plugin-guide`) und starten Sie |Fess| neu.
+Bangs werden vom Plugin ``fess-webapp-bangs`` bereitgestellt, das |Fess| 15.9 oder neuer voraussetzt. Installieren Sie es über [System > Plugin] in der Verwaltungsoberfläche oder mit ``bin/fess-setup install plugin fess-webapp-bangs`` (siehe :doc:`../admin/plugin-guide`) und starten Sie |Fess| neu.
 
 Wann ein Bang erkannt wird
 ==========================
@@ -32,7 +32,7 @@ Wann ein Bang erkannt wird
 
 Die Suchseite und ``/api/v2/search`` folgen der Weiterleitung: Die API liefert ``redirect_url`` (siehe :doc:`../api/api-search`), und das mit |Fess| gelieferte Theme ``bootstrap`` navigiert dorthin. Andere Themes benötigen die gleiche Behandlung.
 
-Aufrufer, die nicht weiterleiten können, etwa der Chat, MCP, die JSON-APIs v1 und Classic sowie die Suche in der Administrationsoberfläche, senden die Suche nicht an eine andere Website. Sie entfernen den Bang und durchsuchen den Rest der Anfrage.
+Aufrufer, die nicht weiterleiten können, etwa der Chat, MCP, die JSON-APIs v1 und Classic sowie die Suche in der Verwaltungsoberfläche, senden die Suche nicht an eine andere Website. Sie entfernen den Bang und durchsuchen den Rest der Anfrage.
 
 Bangs definieren
 ================
