@@ -29,7 +29,7 @@ Start von OpenSearch
     $ cd /path/to/opensearch-3.10.1
     $ ./bin/opensearch
 
-Für Hintergrundstart::
+Start im Hintergrund::
 
     $ ./bin/opensearch -d
 
@@ -56,7 +56,7 @@ Start von Fess
     $ cd /path/to/fess-15.11.0
     $ ./bin/fess
 
-Für Hintergrundstart::
+Start im Hintergrund::
 
     $ ./bin/fess -d
 
@@ -273,7 +273,7 @@ Erstellen Sie eine Konfiguration zum Crawlen der zu durchsuchenden Websites oder
 
    - **Name**: Name der Crawl-Konfiguration (z.B.: Firmen-Website)
    - **URL**: Ziel-URL für das Crawling (z.B.: https://www.example.com/). Um mehrere URLs anzugeben, geben Sie eine URL pro Zeile ein
-   - **Maximale Zugriffe**: Maximale Anzahl der zu crawlenden Dokumente (optional)
+   - **Maximale Zugriffsanzahl**: Maximale Anzahl der zu crawlenden Dokumente (optional)
    - **Intervall**: Wartezeit zwischen den Zugriffen (Millisekunden; Standard: ``10000``)
 
    .. note::
@@ -330,7 +330,7 @@ Einstellungen wie Portnummer, JVM-Heap-Größe und die OpenSearch-Verbindungs-UR
      - URL des OpenSearch, zu dem eine Verbindung hergestellt wird. Bei der ZIP-Version setzt ``bin/fess.in.sh`` diesen Wert standardmäßig. Exportieren Sie die Variable oder bearbeiten Sie ``bin/fess.in.sh``, wenn OpenSearch auf einem anderen Port oder Host läuft. Die RPM/DEB-Version setzt ihn in der Paketumgebungsdatei.
    * - ``FESS_LOG_LEVEL``
      - ``warn``
-     - Protokollniveau von |Fess|.
+     - Protokollebene von |Fess|.
    * - ``FESS_HEAP_NEWSIZE``
      - (nicht gesetzt)
      - Größe der Young Generation des JVM-Heaps (``-Xmn``), z. B. ``256m``. Wenn nicht gesetzt, entscheidet die JVM.
@@ -378,12 +378,12 @@ Zeitzoneneinstellung
 
 |Fess| verwendet die Zeitzone des Servers (Betriebssystem / JVM). Es gibt keine Einstellung zur Änderung der Zeitzone in der Administrator-Oberfläche. Um sie zu ändern, passen Sie die Zeitzoneneinstellung des Betriebssystems an oder fügen Sie die JVM-Option ``-Duser.timezone=Asia/Tokyo`` zu ``FESS_JAVA_OPTS`` in ``bin/fess.in.sh`` hinzu (unter Windows: ``bin\fess.in.bat``).
 
-Anpassung des Protokollniveaus
+Anpassung der Protokollebene
 -------------------------------
 
-In Produktionsumgebungen kann das Protokollniveau angepasst werden, um die Festplattennutzung zu reduzieren.
+In Produktionsumgebungen kann die Protokollebene angepasst werden, um die Festplattennutzung zu reduzieren.
 
-Das Gesamtprotokollniveau von |Fess| kann mit der Umgebungsvariable ``FESS_LOG_LEVEL`` geändert werden (Standard: ``warn``). Zur detaillierten Steuerung einzelner Logger bearbeiten Sie die Konfigurationsdatei ``app/WEB-INF/classes/log4j2.xml``. Crawling, Vorschläge und die Thumbnail-Generierung laufen als separate Prozesse; konfigurieren Sie deren Protokollniveaus daher separat in ``app/WEB-INF/env/{crawler,suggest,thumbnail}/resources/log4j2.xml``.
+Die Gesamtprotokollebene von |Fess| kann mit der Umgebungsvariable ``FESS_LOG_LEVEL`` geändert werden (Standard: ``warn``). Zur detaillierten Steuerung einzelner Logger bearbeiten Sie die Konfigurationsdatei ``app/WEB-INF/classes/log4j2.xml``. Crawling, Vorschläge und die Thumbnail-Generierung laufen als separate Prozesse; konfigurieren Sie deren Protokollebenen daher separat in ``app/WEB-INF/env/{crawler,suggest,thumbnail}/resources/log4j2.xml``.
 
 Weitere Informationen finden Sie unter :doc:`../admin/index`.
 

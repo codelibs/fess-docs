@@ -82,7 +82,7 @@ Hauptkonfigurationspunkte:
 Inhalt von ``compose-opensearch3.yaml``
 ----------------------------------------
 
-``compose-opensearch3.yaml`` enthält die Konfiguration der Suchmaschine (dem ``search01``-Dienst, OpenSearch).
+``compose-opensearch3.yaml`` enthält die Konfiguration der Suchmaschine (des ``search01``-Dienstes, OpenSearch).
 
 Hauptkonfigurationspunkte:
 
@@ -210,10 +210,10 @@ Standard-Administratorkonto:
    Bei der ersten Anmeldung mit diesem Passwort werden Sie aufgefordert, ein neues festzulegen; bis Sie es geändert haben, ist in dieser Sitzung nichts anderes möglich.
    Weitere Informationen finden Sie unter :doc:`security`.
 
-Aktivierung des AI-Suchmodus (LLM-Plugins)
+Aktivierung des KI-Suchmodus (LLM-Plugins)
 ============================================
 
-Seit |Fess| 15.6 wurde die Funktion des AI-Suchmodus (RAG Chat) als ``fess-llm-*``-Plugins ausgelagert.
+Seit |Fess| 15.6 wurde die Funktion des KI-Suchmodus (RAG Chat) als ``fess-llm-*``-Plugins ausgelagert.
 Das offizielle Repository `docker-fess <https://github.com/codelibs/docker-fess>`__ enthält Overlay-Dateien für die wichtigsten LLM-Anbieter.
 
 .. list-table::

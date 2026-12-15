@@ -3,7 +3,7 @@ Crawler-Konfiguration: Web-, Dateiserver- und Datenbank-Crawling
 ================================================================
 
 Übersicht
-====
+=========
 
 Der Crawler von |Fess| ist eine Funktion, die automatisch Inhalte von Websites, Dateisystemen usw. sammelt und im Suchindex registriert.
 Mit dem Web-Crawler für die Website-Suche, dem Datei-Crawler für die Dateiserver-Suche und dem Datenspeicher-Crawler für die Suche in Datenbanken und anderen Datenquellen lässt sich mit einem einzigen |Fess| eine seitenübergreifende Volltextsuche aufbauen.
@@ -12,10 +12,10 @@ Dieser Leitfaden erläutert die grundlegenden Konzepte und Konfigurationsmethode
 Informationen zum Crawlen von Datenbanken und anderen Datenquellen finden Sie unter :doc:`datastore/ds-database` und :doc:`datastore/ds-overview`. Um die Relevanz über alle gecrawlten Inhalte hinweg mit hybrider (Keyword- + semantischer) Suche zu verbessern, siehe :doc:`rank-fusion`.
 
 Grundlegende Crawler-Konzepte
-====================
+=============================
 
 Was ist ein Crawler?
---------------
+--------------------
 
 Ein Crawler ist ein Programm, das automatisch Inhalte sammelt, indem es von angegebenen URLs oder Dateipfaden ausgehend Links folgt.
 
@@ -50,10 +50,10 @@ Crawler-Typen
      - RDB, CSV, JSON und andere Datenquellen
 
 Erstellen von Crawl-Konfigurationen
-==================
+===================================
 
 Hinzufügen grundlegender Crawl-Konfigurationen
---------------------------
+----------------------------------------------
 
 1. **Zugriff auf Verwaltungsoberfläche**
 
@@ -80,7 +80,7 @@ Hinzufügen grundlegender Crawl-Konfigurationen
    Klicken Sie auf „Erstellen", um die Konfiguration zu speichern.
 
 Beispiele für Web-Crawler-Konfiguration
----------------------
+---------------------------------------
 
 Crawlen von Firmen-Intranet-Sites
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -95,7 +95,7 @@ Crawlen von Firmen-Intranet-Sites
     Maximale Zugriffszahl: 10000
 
 Crawlen öffentlicher Websites
-~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -107,7 +107,7 @@ Crawlen öffentlicher Websites
     Maximale Zugriffszahl: 1000
 
 Beispiele für Datei-Crawler-Konfiguration
---------------------------
+-----------------------------------------
 
 Lokales Dateisystem
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -121,7 +121,7 @@ Lokales Dateisystem
     Tiefe: leer (unbegrenzt)
 
 SMB/CIFS (Windows-Dateifreigabe)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -135,7 +135,7 @@ SMB/CIFS (Windows-Dateifreigabe)
    Für einen Server, der SMB3-Verschlüsselung verlangt, siehe :ref:`crawler-smb-encryption`.
 
 Konfiguration von Authentifizierungsinformationen
---------------
+-------------------------------------------------
 
 Für Sites oder Dateiserver, die Authentifizierung erfordern, konfigurieren Sie Authentifizierungsinformationen.
 
@@ -160,10 +160,10 @@ Für Sites oder Dateiserver, die Authentifizierung erfordern, konfigurieren Sie 
 4. Klicken Sie auf „Erstellen"
 
 Ausführung des Crawlings
-==============
+========================
 
 Manuelle Ausführung
---------
+-------------------
 
 Um einen konfigurierten Crawl sofort auszuführen, starten Sie den Crawler-Job über das Menü „Scheduler".
 
@@ -196,7 +196,7 @@ Um einen konfigurierten Crawl sofort auszuführen, starten Sie den Crawler-Job �
    (nach der Änderung ist ein Neustart von |Fess| erforderlich).
 
 Geplante Ausführung
-----------------
+-------------------
 
 Um Crawls regelmäßig auszuführen:
 
@@ -223,7 +223,7 @@ Um Crawls regelmäßig auszuführen:
    Der Wochentag wird als ``0`` (Sonntag) bis ``6`` (Samstag) angegeben.
 
 Überprüfung des Crawl-Status
-------------------
+----------------------------
 
 Überprüfung des Status laufender Crawls:
 
@@ -239,13 +239,13 @@ Um Crawls regelmäßig auszuführen:
       Der obige Pfad gilt für RPM/DEB-Paketinstallationen. Bei ZIP-Bereitstellungen befinden sich die Protokolle im Verzeichnis ``logs/``.
 
 Grundlegende Konfigurationselemente
-================
+===================================
 
 Beschränkung von Crawl-Zielen
-------------------
+-----------------------------
 
 Beschränkung nach URL-Muster
-~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Sie können bestimmte URL-Muster als Crawl-Ziele einschließen oder ausschließen.
 
@@ -268,7 +268,7 @@ Sie können bestimmte URL-Muster als Crawl-Ziele einschließen oder ausschließe
     .*\.(jpg|png|gif|css|js)$
 
 Tiefenbeschränkung
-~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~
 
 Beschränkung der Hierarchietiefe für das Folgen von Links:
 
@@ -281,7 +281,7 @@ Beschränkung der Hierarchietiefe für das Folgen von Links:
    Für unbegrenztes Crawling lassen Sie das Feld leer (intern als ``-1`` behandelt, was unbegrenzt bedeutet).
 
 Maximale Zugriffszahl
-~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
 
 Obergrenze für die Anzahl zu crawlender Seiten:
 
@@ -292,7 +292,7 @@ Obergrenze für die Anzahl zu crawlender Seiten:
 Stoppt nach dem Crawlen von 1000 Seiten. Wird das Feld leer gelassen, ist die Anzahl unbegrenzt (keine Obergrenze).
 
 Anzahl paralleler Crawls (Thread-Anzahl)
---------------------------
+----------------------------------------
 
 Gibt die Anzahl gleichzeitig zu crawlender URLs an.
 
@@ -331,7 +331,7 @@ Gibt die Anzahl gleichzeitig zu crawlender URLs an.
    verkürzen Sie das Intervall.
 
 Crawl-Intervall
-------------
+---------------
 
 Gibt die Häufigkeit der Crawl-Ausführung an.
 
@@ -415,12 +415,12 @@ Beachten Sie Folgendes:
 - Data-Store-Crawls sind nicht abgedeckt. Um die ``url`` eines Data-Store-Crawls umzuwandeln, verwenden Sie das Skript der Data-Store-Konfiguration.
 
 Konfiguration der Dateigröße
-====================
+============================
 
 Sie können die Obergrenze für zu crawlende Dateigrößen konfigurieren.
 
 Obergrenze für abzurufende Dateigrößen
-----------------------------
+--------------------------------------
 
 Fügen Sie Folgendes zu den „Konfigurationsparametern" der Crawler-Konfiguration hinzu:
 
@@ -435,7 +435,7 @@ Ruft Dateien bis zu 10 MB ab. Standardmäßig keine Beschränkung.
    Details siehe :doc:`setup-memory`.
 
 Obergrenze für zu indizierende Dateigrößen
-------------------------------------
+------------------------------------------
 
 Sie können Obergrenzen für zu indizierende Größen nach Dateityp festlegen.
 
@@ -560,10 +560,10 @@ Der Wert von ``opensearch.xcontent.string.length.max`` ist eine ganze Zahl bis 2
    Die Obergrenze der Größe der zu crawlenden Datei ist eine eigene Einstellung (siehe `Obergrenze für zu indizierende Dateigrößen`_).
 
 Längenbeschränkung für Wörter
-==============
+=============================
 
 Übersicht
-----
+---------
 
 Lange Zeichenfolgen nur aus alphanumerischen Zeichen oder aufeinanderfolgende Symbole verursachen Indexgrößen-Zunahme und Leistungsverschlechterung.
 Daher setzt |Fess| standardmäßig folgende Beschränkungen:
@@ -572,7 +572,7 @@ Daher setzt |Fess| standardmäßig folgende Beschränkungen:
 - **Aufeinanderfolgende Symbole**: Bis zu 10 Zeichen
 
 Konfigurationsmethode
---------
+---------------------
 
 Bearbeiten Sie ``fess_config.properties``.
 
@@ -597,16 +597,16 @@ Bearbeiten Sie ``fess_config.properties``.
    erhöhen Sie diesen Wert und führen Sie den Crawl erneut aus. Beachten Sie jedoch, dass die Indexgröße zunimmt.
 
 Proxy-Konfiguration
-==============
+===================
 
 Übersicht
-----
+---------
 
 Beim Crawlen externer Sites aus einem Intranet kann die Verbindung durch eine Firewall blockiert werden.
 In diesem Fall crawlen Sie über einen Proxy-Server.
 
 Konfigurationsmethode
---------
+---------------------
 
 Fügen Sie in der Verwaltungsoberfläche in der Crawl-Konfiguration unter „Konfigurationsparameter" Folgendes hinzu.
 
@@ -684,17 +684,17 @@ Diese werden in JVM-Systemeigenschaften (``-Dhttp.proxyHost`` usw.) umgewandelt:
    nicht ausgewertet und haben daher keine Wirkung.
 
 Konfiguration von robots.txt
-=================
+============================
 
 Übersicht
-----
+---------
 
 robots.txt ist eine Datei, die Crawlern anweist, ob das Crawlen erlaubt ist.
 |Fess| befolgt standardmäßig robots.txt.
 Neben den Regeln ``Allow:`` und ``Disallow:`` beachtet es die Zeile ``Crawl-delay`` und ab 15.10 auch die Zeilen ``Request-rate`` und ``Visit-time``; siehe :doc:`rate-limiting`.
 
 Konfigurationsmethode
---------
+---------------------
 
 Um robots.txt zu ignorieren, bearbeiten Sie ``fess_config.properties``.
 
@@ -737,7 +737,7 @@ Um das Robots-Meta-Tag und den Header ``X-Robots-Tag`` zu ignorieren, setzen Sie
 Um sie nur in einer Crawl-Konfiguration zu ignorieren, fügen Sie ihren „Konfigurationsparameter“ ``config.ignore.robots.tags=true`` hinzu. Dieser Wert hat Vorrang vor der Eigenschaft: Mit ``config.ignore.robots.tags=false`` befolgt diese Konfiguration die Direktiven, auch wenn die Eigenschaft ``true`` ist.
 
 Konfiguration des User-Agent
-=================
+============================
 
 Sie können den User-Agent des Crawlers ändern.
 
@@ -767,7 +767,7 @@ der Crawl-Konfiguration:
     client.userAgent=MyCompanyCrawler/1.0
 
 Codierungs-Konfiguration
-====================
+========================
 
 Codierung von Crawl-Daten
 --------------------------------
@@ -845,7 +845,7 @@ Crawling startet nicht
        tail -f /var/log/fess/fess-crawler.log
 
 Crawling stoppt mittendrin
-------------------------
+--------------------------
 
 **Mögliche Ursachen:**
 
@@ -872,7 +872,7 @@ Crawling stoppt mittendrin
    - Überprüfen Sie Fehlerdetails im Protokoll
 
 Bestimmte Seiten werden nicht gecrawlt
-------------------------------
+--------------------------------------
 
 **Überprüfungspunkte:**
 
@@ -897,7 +897,7 @@ Bestimmte Seiten werden nicht gecrawlt
    - Überprüfen Sie, ob maximale Zugriffszahl erreicht wurde
 
 Crawling ist langsam
---------------
+--------------------
 
 **Gegenmaßnahmen:**
 
@@ -921,7 +921,7 @@ Best Practices
 ==================
 
 Empfehlungen für Crawl-Konfiguration
-----------------------
+------------------------------------
 
 1. **Angemessene Thread-Anzahl konfigurieren**
 
@@ -948,7 +948,7 @@ Empfehlungen für Crawl-Konfiguration
    - Selten aktualisierte Sites: Täglich bis wöchentlich
 
 Empfehlungen für Zeitplankonfiguration
---------------------------
+--------------------------------------
 
 1. **Nächtliche Ausführung**
 
@@ -963,7 +963,7 @@ Empfehlungen für Zeitplankonfiguration
    Konfigurieren Sie E-Mail-Benachrichtigung bei Crawl-Fehlern.
 
 Referenzinformationen
-========
+=====================
 
 - :doc:`crawler-advanced` - Erweiterte Crawler-Konfiguration
 - :doc:`crawler-thumbnail` - Thumbnail-Konfiguration

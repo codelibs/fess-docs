@@ -1,15 +1,15 @@
-============
+======================
 Protokollkonfiguration
-============
+======================
 
 Übersicht
-====
+=========
 
 |Fess| gibt mehrere Protokolldateien aus, um Systembetriebsstatus und Fehlerinformationen aufzuzeichnen.
 Durch angemessene Protokollkonfiguration werden Fehlersuche und Systemüberwachung erleichtert.
 
 Arten von Protokolldateien
-==================
+==========================
 
 Hauptprotokoll
 
@@ -44,7 +44,7 @@ Hauptprotokolldateien, die |Fess| ausgibt:
      - Audit-Protokolle für Benutzerauthentifizierung, An-/Abmeldung, wichtige Operationen
 
 Speicherort der Protokolldateien
-------------------
+--------------------------------
 
 **Bei Zip-Installation:**
 
@@ -59,7 +59,7 @@ Speicherort der Protokolldateien
     /var/log/fess/
 
 Protokollüberprüfung bei Fehlersuche
-----------------------------------
+------------------------------------
 
 Bei Problemen überprüfen Sie Protokolle wie folgt:
 
@@ -84,10 +84,10 @@ Bei Problemen überprüfen Sie Protokolle wie folgt:
        grep -i "exception" /var/log/fess/fess.log
 
 Konfiguration der Protokollebenen
-================
+=================================
 
 Was sind Protokollebenen?
---------------
+-------------------------
 
 Protokollebenen steuern Detailgrad der auszugebenden Protokolle.
 
@@ -111,7 +111,7 @@ Protokollebenen steuern Detailgrad der auszugebenden Protokolle.
      - Trace-Informationen (am detailliertesten)
 
 Empfohlene Protokollebenen
---------------
+--------------------------
 
 .. list-table::
    :header-rows: 1
@@ -201,17 +201,17 @@ Protokollrotation
 ==================
 
 Übersicht
-----
+---------
 
 Protokolldateien wachsen mit der Zeit, daher ist regelmäßige Rotation (Generationsverwaltung) erforderlich.
 
 Automatische Rotation durch Log4j2
--------------------------------
+----------------------------------
 
 |Fess| verwendet RollingFileAppender von Log4j2 für automatische Protokollrotation.
 
 Standardkonfiguration
-~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
 
 - **Dateigröße**: Rotation bei über 100 MB
 - **Aufbewahrungsgenerationen**: Maximal 10 Dateien mit demselben Datum
@@ -274,7 +274,7 @@ Prüfen Sie daher mit einer externen Überwachung regelmäßig die folgenden zwe
 - Zeitpunkt des letzten abgeschlossenen Crawls: Prüfen Sie ``end_time`` im Job-Protokoll (``GET /api/admin/joblog/logs``, siehe :doc:`../api/admin/api-admin-joblog`) und lösen Sie eine Warnung aus, wenn der Wert länger als das erwartete Intervall nicht aktualisiert wurde.
 
 Referenzinformationen
-========
+=====================
 
 - :doc:`admin-log-notification` - Log-Benachrichtigungskonfiguration
 - :doc:`setup-memory` - Speicherkonfiguration

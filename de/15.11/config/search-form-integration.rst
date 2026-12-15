@@ -1,15 +1,15 @@
-==============
+==============================
 Platzierung von Suchformularen
-==============
+==============================
 
 Methode zur Platzierung von Suchformularen
-=================
+==========================================
 
 Durch Platzierung eines Suchformulars auf einer bestehenden Website können Sie zu |Fess|-Suchergebnissen leiten.
 Hier wird am Beispiel erklärt, wie |Fess| unter https://search.n2sm.co.jp/ aufgebaut wird und Suchformulare auf einzelnen Seiten einer bestehenden Website platziert werden.
 
 Suchformular
----------
+------------
 
 Platzieren Sie an der Stelle auf der Seite, wo Sie das Suchformular einfügen möchten, folgenden Code:
 
@@ -28,7 +28,7 @@ Setzen Sie ``maxlength`` auf einen Wert, der ``query.max.length`` (Standardwert 
 
 
 Vorschläge
---------
+----------
 
 Sie können auch Vorschlagsfunktion für platzierte Suchformulare konfigurieren.
 Zur Konfiguration fügen Sie folgenden Code vor </body> hinzu:

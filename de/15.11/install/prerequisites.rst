@@ -1,6 +1,6 @@
-==================
+===================
 Systemanforderungen
-==================
+===================
 
 Auf dieser Seite werden die Hardware- und Softwareanforderungen beschrieben, die für den Betrieb von |Fess| erforderlich sind.
 

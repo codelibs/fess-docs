@@ -1,14 +1,14 @@
 ======================================
-OpenAI-Konfiguration (AI-Suche / RAG)
+OpenAI-Konfiguration (KI-Suche / RAG)
 ======================================
 
 Übersicht
 =========
 
-Diese Seite erläutert, wie Sie das Plugin ``fess-llm-openai`` konfigurieren, damit |Fess| OpenAI für seinen **AI-Suchmodus (RAG: Retrieval-Augmented Generation)** nutzen kann — die Beantwortung natürlichsprachlicher Fragen aus Ihrem Unternehmens-Suchindex mit zitierten Quellen. |Fess| ruft die OpenAI-API auf, um RAG über Ihre gecrawlten Dokumente mit GPT-Modellen auszuführen.
+Diese Seite erläutert, wie Sie das Plugin ``fess-llm-openai`` konfigurieren, damit |Fess| OpenAI für seinen **KI-Suchmodus (RAG: Retrieval-Augmented Generation)** nutzen kann — die Beantwortung natürlichsprachlicher Fragen aus Ihrem Unternehmens-Suchindex mit zitierten Quellen. |Fess| ruft die OpenAI-API auf, um RAG über Ihre gecrawlten Dokumente mit GPT-Modellen auszuführen.
 
 OpenAI ist ein Cloud-Dienst, der leistungsstarke große Sprachmodelle (LLM) wie GPT-4 anbietet.
-|Fess| kann die OpenAI-API verwenden, um die AI-Suchmodus-Funktion zu realisieren.
+|Fess| kann die OpenAI-API verwenden, um die KI-Suchmodus-Funktion zu realisieren.
 
 Durch die Verwendung von OpenAI wird eine hochwertige Antwortgenerierung durch modernste KI-Modelle ermöglicht.
 
@@ -231,7 +231,7 @@ Alle verfügbaren Einstellungselemente für den OpenAI-Client.
      - ``500``
      - fess_config.properties
    * - ``rag.chat.enabled``
-     - AI-Suchmodus-Funktion aktivieren
+     - KI-Suchmodus-Funktion aktivieren
      - ``false``
      - fess_config.properties
 
@@ -479,7 +479,7 @@ liefert ein OpenAI-Overlay (``compose-openai.yaml``) mit. Die minimalen Schritte
 Hinweise:
 
 - ``FESS_PLUGINS=fess-llm-openai:15.11.0`` lässt das ``run.sh`` des Containers das Plugin automatisch herunterladen und in ``app/WEB-INF/plugin/`` installieren
-- ``-Dfess.config.rag.chat.enabled=true`` aktiviert den AI-Modus
+- ``-Dfess.config.rag.chat.enabled=true`` aktiviert den KI-Modus
 - Die Umgebungsvariable ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` setzt den API-Schlüssel, ``-Dfess.config.rag.llm.openai.model=...`` wählt das Modell
 - ``-Dfess.system.rag.llm.name=openai`` wirkt nur als initialer Default, bevor ein Wert in OpenSearch persistiert wurde. Nach dem Start kann der Wert auch unter Administration > System > Allgemein (RAG-Sektion) geändert werden
 
@@ -693,6 +693,6 @@ Weiterführende Informationen
 - `OpenAI API Reference <https://platform.openai.com/docs/api-reference>`__
 - `OpenAI Pricing <https://openai.com/pricing>`__
 - :doc:`llm-overview` - Übersicht LLM-Integration
-- :doc:`rag-chat` - Details zur AI-Suchmodus-Funktion
+- :doc:`rag-chat` - Details zur KI-Suchmodus-Funktion
 - :doc:`rank-fusion` - Hybride Suche: Kombination aus Keyword- und semantischer (Vektor-)Suche
-- :doc:`../user/chat-search` - Verwendung des AI-Suchmodus (Anwenderleitfaden)
+- :doc:`../user/chat-search` - Verwendung des KI-Suchmodus (Anwenderleitfaden)

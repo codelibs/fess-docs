@@ -1,14 +1,14 @@
 =============================================
-Google Gemini-Konfiguration (AI-Suche / RAG)
+Google Gemini-Konfiguration (KI-Suche / RAG)
 =============================================
 
 Übersicht
 =========
 
-Diese Seite erläutert, wie Sie das Plugin ``fess-llm-gemini`` konfigurieren, damit |Fess| Google Gemini für seinen **AI-Suchmodus (RAG: Retrieval-Augmented Generation)** nutzen kann — die Beantwortung natürlichsprachlicher Fragen aus Ihrem Unternehmens-Suchindex mit zitierten Quellen. |Fess| ruft die Google AI API (Generative Language API) auf, um RAG über Ihre gecrawlten Dokumente mit Gemini-Modellen auszuführen.
+Diese Seite erläutert, wie Sie das Plugin ``fess-llm-gemini`` konfigurieren, damit |Fess| Google Gemini für seinen **KI-Suchmodus (RAG: Retrieval-Augmented Generation)** nutzen kann — die Beantwortung natürlichsprachlicher Fragen aus Ihrem Unternehmens-Suchindex mit zitierten Quellen. |Fess| ruft die Google AI API (Generative Language API) auf, um RAG über Ihre gecrawlten Dokumente mit Gemini-Modellen auszuführen.
 
 Google Gemini ist ein hochmodernes großes Sprachmodell (LLM) von Google.
-|Fess| kann die Google AI API (Generative Language API) verwenden, um die AI-Suchmodus-Funktion mit Gemini-Modellen zu realisieren.
+|Fess| kann die Google AI API (Generative Language API) verwenden, um die KI-Suchmodus-Funktion mit Gemini-Modellen zu realisieren.
 
 Durch die Verwendung von Gemini wird eine hochwertige Antwortgenerierung mit Googles neuester KI-Technologie ermöglicht.
 
@@ -80,12 +80,12 @@ Zur Verwendung von Gemini ist die Installation des Plugins erforderlich.
 Grundeinstellungen
 ==================
 
-Die Auswahl des LLM-Anbieters (``rag.llm.name``) erfolgt über die Administrationsoberfläche oder in ``system.properties``; die Aktivierung der AI-Suchmodus-Funktion und Gemini-spezifische Einstellungen werden in ``fess_config.properties`` vorgenommen.
+Die Auswahl des LLM-Anbieters (``rag.llm.name``) erfolgt über die Administrationsoberfläche oder in ``system.properties``; die Aktivierung der KI-Suchmodus-Funktion und Gemini-spezifische Einstellungen werden in ``fess_config.properties`` vorgenommen.
 
 fess_config.properties konfigurieren
 -------------------------------------
 
-Fügen Sie die Aktivierungseinstellung für die AI-Suchmodus-Funktion in ``app/WEB-INF/conf/fess_config.properties`` hinzu.
+Fügen Sie die Aktivierungseinstellung für die KI-Suchmodus-Funktion in ``app/WEB-INF/conf/fess_config.properties`` hinzu.
 
 ::
 
@@ -432,7 +432,7 @@ Das offizielle |Fess|-Image `docker-fess <https://github.com/codelibs/docker-fes
 Hinweise:
 
 - ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` lässt das ``run.sh`` des Containers das Plugin automatisch herunterladen und in ``app/WEB-INF/plugin/`` installieren
-- ``-Dfess.config.rag.chat.enabled=true`` aktiviert den AI-Suchmodus
+- ``-Dfess.config.rag.chat.enabled=true`` aktiviert den KI-Suchmodus
 - Die Umgebungsvariable ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` setzt den API-Schlüssel, ``-Dfess.config.rag.llm.gemini.model=...`` wählt das Modell
 - ``-Dfess.system.rag.llm.name=gemini`` wirkt nur als initialer Default, bevor ein Wert in OpenSearch persistiert wurde. Nach dem Start kann der Wert auch unter Administration > System > Allgemein (RAG-Sektion) geändert werden
 
@@ -673,6 +673,6 @@ Weiterführende Informationen
 - `Gemini API Documentation <https://ai.google.dev/docs>`__
 - `Google AI Pricing <https://ai.google.dev/pricing>`__
 - :doc:`llm-overview` - Übersicht LLM-Integration
-- :doc:`rag-chat` - Details zur AI-Suchmodus-Funktion
+- :doc:`rag-chat` - Details zur KI-Suchmodus-Funktion
 - :doc:`rank-fusion` - Hybride Suche: Kombination aus Keyword- und semantischer (Vektor-)Suche
-- :doc:`../user/chat-search` - Verwendung des AI-Suchmodus (Anwenderleitfaden)
+- :doc:`../user/chat-search` - Verwendung des KI-Suchmodus (Anwenderleitfaden)

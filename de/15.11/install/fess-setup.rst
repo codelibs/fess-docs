@@ -5,7 +5,7 @@ Der Befehl fess-setup
 ``bin/fess-setup`` (unter Windows ``bin\fess-setup.bat``) liegt dem ZIP-Paket von |Fess| bei.
 Es installiert, was |Fess| benötigt, aber nicht mitliefert: OpenSearch mit den von |Fess|
 benötigten Plugins, Node.js für die Playwright-Plugins, |Fess|-Plugins und Themes. Außerdem prüft es eine
-Installation. Außerdem setzt es das Initialpasswort des Benutzers ``admin`` und den Chiffrierschlüssel (``init``).
+Installation. Zudem setzt es das Initialpasswort des Benutzers ``admin`` und den Chiffrierschlüssel (``init``).
 
 Führen Sie es im |Fess|-Verzeichnis aus. Ohne Argumente gibt es die Liste der Befehle aus.
 

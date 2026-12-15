@@ -1,22 +1,22 @@
 =============================================
-Amazon Bedrock-Konfiguration (AI-Suche / RAG)
+Amazon Bedrock-Konfiguration (KI-Suche / RAG)
 =============================================
 
 Übersicht
 =========
 
-Diese Seite erläutert, wie Sie das Plugin ``fess-llm-bedrock`` konfigurieren, damit |Fess| Amazon Bedrock für seinen **AI-Suchmodus (RAG: Retrieval-Augmented Generation)** und als Embedding-Anbieter für Inhalts-Chunks nutzen kann.
+Diese Seite erläutert, wie Sie das Plugin ``fess-llm-bedrock`` konfigurieren, damit |Fess| Amazon Bedrock für seinen **KI-Suchmodus (RAG: Retrieval-Augmented Generation)** und als Embedding-Anbieter für Inhalts-Chunks nutzen kann.
 
 Amazon Bedrock ist der AWS-Dienst, der Foundation-Modelle von Amazon und weiteren Modellanbietern über eine einheitliche API bereitstellt.
 Das Plugin ruft die Bedrock-Runtime-API in der von Ihnen gewählten AWS-Region auf:
 
-- **AI-Suchmodus**: die Converse API (``ConverseStream`` für gestreamte Antworten)
+- **KI-Suchmodus**: die Converse API (``ConverseStream`` für gestreamte Antworten)
 - **Embedding von Inhalts-Chunks**: die InvokeModel API mit Amazon Titan Text Embeddings V2 oder Cohere Embed
 
 Unterstützte Modelle
 --------------------
 
-Der AI-Suchmodus funktioniert mit jedem Modell, das die Converse API in Ihrer Region unterstützt.
+Der KI-Suchmodus funktioniert mit jedem Modell, das die Converse API in Ihrer Region unterstützt.
 Standard ist Amazon Nova 2 Lite über das regionsübergreifende Inferenzprofil für die USA, ``us.amazon.nova-2-lite-v1:0``.
 ``rag.llm.bedrock.model`` akzeptiert eine Modell-ID, eine Inferenzprofil-ID (zum Beispiel mit dem Präfix ``us.``, ``eu.`` oder ``global.``) oder einen ARN.
 
@@ -69,7 +69,7 @@ Grundeinstellungen
 ==================
 
 Der LLM-Anbieter (``rag.llm.name``) wird über die Administrationsoberfläche (Administration > System > Allgemein) oder in ``system.properties`` ausgewählt.
-Die Aktivierung des AI-Suchmodus und die Einstellungen ``rag.llm.bedrock.*`` werden in ``fess_config.properties`` vorgenommen.
+Die Aktivierung des KI-Suchmodus und die Einstellungen ``rag.llm.bedrock.*`` werden in ``fess_config.properties`` vorgenommen.
 
 ``system.properties`` (auch über Administration > System > Allgemein konfigurierbar):
 
@@ -96,7 +96,7 @@ Mit einem Bedrock-API-Schlüssel anstelle von AWS-Zugangsdaten:
 Einstellungselemente
 ====================
 
-Alle Einstellungselemente des Clients für den AI-Suchmodus. Sie werden in ``fess_config.properties`` (oder als JVM-Optionen ``-Dfess.config.<key>``) vorgenommen.
+Alle Einstellungselemente des Clients für den KI-Suchmodus. Sie werden in ``fess_config.properties`` (oder als JVM-Optionen ``-Dfess.config.<key>``) vorgenommen.
 
 .. list-table::
    :header-rows: 1
@@ -359,7 +359,7 @@ Um Bedrock über einen VPC-Schnittstellenendpunkt zu erreichen, setzen Sie ``rag
 Fehlerbehebung
 ==============
 
-AI-Suchmodus ist nicht verfügbar
+KI-Suchmodus ist nicht verfügbar
 --------------------------------
 
 Der Client meldet sich als verfügbar, wenn Modell und Region gesetzt sind, der Endpunkt eine gültige URL ist und entweder ein API-Schlüssel gesetzt ist oder AWS-Zugangsdaten aufgelöst werden können.
@@ -380,7 +380,7 @@ Ein ``400`` mit ``type=ValidationException`` bedeutet in der Regel, dass die Mod
 Debug-Einstellungen
 -------------------
 
-Aktivieren Sie DEBUG für ``org.codelibs.fess.llm.bedrock``, um die Anfrage- und Antwortkörper des AI-Suchmodus sowie den Grund zu protokollieren, warum AWS-Zugangsdaten nicht aufgelöst werden konnten.
+Aktivieren Sie DEBUG für ``org.codelibs.fess.llm.bedrock``, um die Anfrage- und Antwortkörper des KI-Suchmodus sowie den Grund zu protokollieren, warum AWS-Zugangsdaten nicht aufgelöst werden konnten.
 DEBUG für ``org.codelibs.fess.embedding.bedrock`` protokolliert, wie der Anfragetext normalisiert wurde, sowie denselben Grund für die Zugangsdaten; Embedding-Anfragen werden nicht protokolliert.
 API-Schlüssel, AWS-Zugangsdaten und Signaturen werden von diesen Loggern nie geschrieben.
 
@@ -392,6 +392,6 @@ Weiterführende Informationen
 ============================
 
 - :doc:`llm-overview` - Übersicht LLM-Integration
-- :doc:`rag-chat` - Details zur AI-Suchmodus-Funktion
+- :doc:`rag-chat` - Details zur KI-Suchmodus-Funktion
 - :doc:`search-semantic` - Semantische Suche und Embedding von Inhalts-Chunks
 - `Amazon Bedrock User Guide <https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html>`__

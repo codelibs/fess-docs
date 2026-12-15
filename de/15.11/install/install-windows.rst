@@ -166,7 +166,7 @@ Konfiguration von OpenSearch
 .. tip::
 
    Der Heap-Speicher von OpenSearch wird in ``config\jvm.options`` über ``-Xms`` und ``-Xmx`` konfiguriert.
-   Es wird empfohlen, beide Werte gleich zu setzen und dabei weniger als die Hälfte des verfügbaren physischen Speichers sowie weniger als 32 GB zu verwenden.
+   Es wird empfohlen, beide Werte gleich zu setzen und dabei höchstens die Hälfte des verfügbaren physischen Speichers und weniger als 32 GB zu verwenden.
 
 Schritt 2: Installation von Fess
 =================================

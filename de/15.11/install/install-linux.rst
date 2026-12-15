@@ -187,7 +187,7 @@ Schritt 1: Installation von OpenSearch
 
       ``plugins.security.disabled: true`` sollte nur in Entwicklungs- oder Testumgebungen verwendet werden.
       In Produktionsumgebungen aktivieren Sie bitte das Sicherheits-Plugin von OpenSearch und konfigurieren Sie entsprechende Authentifizierungs- und Autorisierungseinstellungen.
-      Wenn Sie das Sicherheits-Plugin unter OpenSearch 2.12 oder höher aktivieren, muss beim ersten Start ein Administratorkennwort (Umgebungsvariable ``OPENSEARCH_INITIAL_ADMIN_PASSWORD``) festgelegt werden.
+      Wenn Sie das Sicherheits-Plugin unter OpenSearch 2.12 oder höher aktivieren, muss beim ersten Start ein Administratorpasswort (Umgebungsvariable ``OPENSEARCH_INITIAL_ADMIN_PASSWORD``) festgelegt werden.
       Weitere Informationen finden Sie unter :doc:`security`.
 
    .. tip::
@@ -318,9 +318,9 @@ Schritt 1: Installation von OpenSearch
 
    .. note::
 
-      Ab OpenSearch 2.12 richtet die Installation des Pakets auch die Demo-Sicherheitskonfiguration ein. Dafür ist ein Administratorkennwort für OpenSearch erforderlich (nicht das Konto ``admin`` von |Fess|). Übergeben Sie es wie oben gezeigt in der Umgebungsvariablen ``OPENSEARCH_INITIAL_ADMIN_PASSWORD``. Ohne diese Variable schlägt die Einrichtung im Paket fehl: rpm meldet ``%post scriptlet failed``, beendet sich aber trotzdem mit 0 und lässt das Paket installiert. Entfernen Sie das Paket in diesem Fall mit ``sudo rpm -e opensearch`` und installieren Sie es mit der Variablen erneut.
+      Ab OpenSearch 2.12 richtet die Installation des Pakets auch die Demo-Sicherheitskonfiguration ein. Dafür ist ein Administratorpasswort für OpenSearch erforderlich (nicht das Konto ``admin`` von |Fess|). Übergeben Sie es wie oben gezeigt in der Umgebungsvariablen ``OPENSEARCH_INITIAL_ADMIN_PASSWORD``. Ohne diese Variable schlägt die Einrichtung im Paket fehl: rpm meldet ``%post scriptlet failed``, beendet sich aber trotzdem mit 0 und lässt das Paket installiert. Entfernen Sie das Paket in diesem Fall mit ``sudo rpm -e opensearch`` und installieren Sie es mit der Variablen erneut.
 
-      Ersetzen Sie ``<password>`` durch ein starkes Kennwort: 8 bis 100 Zeichen mit mindestens einem Großbuchstaben, einem Kleinbuchstaben, einer Ziffer und einem Sonderzeichen, das von der Stärkeprüfung ``zxcvbn`` von OpenSearch mindestens als ``strong`` bewertet wird. Enthält das Kennwort Zeichen, die die Shell interpretiert, setzen Sie es in einfache Anführungszeichen. Dasselbe gilt, wenn Sie das Paket aus einem Repository installieren.
+      Ersetzen Sie ``<password>`` durch ein starkes Passwort: 8 bis 100 Zeichen mit mindestens einem Großbuchstaben, einem Kleinbuchstaben, einer Ziffer und einem Sonderzeichen, das von der Stärkeprüfung ``zxcvbn`` von OpenSearch mindestens als ``strong`` bewertet wird. Enthält das Passwort Zeichen, die die Shell interpretiert, setzen Sie es in einfache Anführungszeichen. Dasselbe gilt, wenn Sie das Paket aus einem Repository installieren.
 
       Diese Angabe ist nur für die Installation des Pakets nötig. ``plugins.security.disabled: true`` in Punkt 3 weiter unten deaktiviert das Sicherheits-Plugin für die Entwicklung weiterhin. Die Sicherheitskonfiguration für Produktionsumgebungen finden Sie unter :doc:`security`.
 
@@ -440,9 +440,9 @@ Schritt 1: Installation von OpenSearch
 
    .. note::
 
-      Ab OpenSearch 2.12 richtet die Installation des Pakets auch die Demo-Sicherheitskonfiguration ein. Dafür ist ein Administratorkennwort für OpenSearch erforderlich (nicht das Konto ``admin`` von |Fess|). Übergeben Sie es wie oben gezeigt in der Umgebungsvariablen ``OPENSEARCH_INITIAL_ADMIN_PASSWORD``. Ohne diese Variable schlägt die Installation fehl (dpkg meldet ``error processing package opensearch``).
+      Ab OpenSearch 2.12 richtet die Installation des Pakets auch die Demo-Sicherheitskonfiguration ein. Dafür ist ein Administratorpasswort für OpenSearch erforderlich (nicht das Konto ``admin`` von |Fess|). Übergeben Sie es wie oben gezeigt in der Umgebungsvariablen ``OPENSEARCH_INITIAL_ADMIN_PASSWORD``. Ohne diese Variable schlägt die Installation fehl (dpkg meldet ``error processing package opensearch``).
 
-      Ersetzen Sie ``<password>`` durch ein starkes Kennwort: 8 bis 100 Zeichen mit mindestens einem Großbuchstaben, einem Kleinbuchstaben, einer Ziffer und einem Sonderzeichen, das von der Stärkeprüfung ``zxcvbn`` von OpenSearch mindestens als ``strong`` bewertet wird. Enthält das Kennwort Zeichen, die die Shell interpretiert, setzen Sie es in einfache Anführungszeichen. Dasselbe gilt, wenn Sie das Paket aus einem Repository installieren.
+      Ersetzen Sie ``<password>`` durch ein starkes Passwort: 8 bis 100 Zeichen mit mindestens einem Großbuchstaben, einem Kleinbuchstaben, einer Ziffer und einem Sonderzeichen, das von der Stärkeprüfung ``zxcvbn`` von OpenSearch mindestens als ``strong`` bewertet wird. Enthält das Passwort Zeichen, die die Shell interpretiert, setzen Sie es in einfache Anführungszeichen. Dasselbe gilt, wenn Sie das Paket aus einem Repository installieren.
 
       Diese Angabe ist nur für die Installation des Pakets nötig. ``plugins.security.disabled: true`` in Punkt 3 weiter unten deaktiviert das Sicherheits-Plugin für die Entwicklung weiterhin. Die Sicherheitskonfiguration für Produktionsumgebungen finden Sie unter :doc:`security`.
 

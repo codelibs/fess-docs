@@ -322,7 +322,7 @@ Admin-Oberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
      - Ob der Browser-Locale bei der Suche verwendet werden soll
    * - ``rag_llm_name``
      - Nein
-     - Name des LLM-Providers für RAG
+     - Name des LLM-Anbieters für RAG
    * - ``llm_log_level``
      - Nein
      - Log-Level für LLM-bezogene Pakete

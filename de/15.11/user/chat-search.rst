@@ -12,7 +12,7 @@ Basis ihres Inhalts eine leicht verständliche Antwort.
 
 .. note::
    Der KI-Suchmodus ist standardmäßig deaktiviert. Damit Sie ihn nutzen können, muss der
-   Systemadministrator die Funktion aktivieren und einen LLM-Provider (Large Language Model)
+   Systemadministrator die Funktion aktivieren und einen LLM-Anbieter (Large Language Model)
    konfigurieren. Informationen zur Konfiguration finden Sie unter :doc:`../config/rag-chat`
    und :doc:`../config/llm-overview`.
 
@@ -66,7 +66,7 @@ Den KI-Suchmodus öffnen
 
 .. note::
    Der Link "KI-Suche" wird nur angezeigt, wenn der KI-Suchmodus aktiviert ist und ein
-   LLM-Provider zur Verfügung steht. Wenn der Link nicht angezeigt wird, lesen Sie den
+   LLM-Anbieter zur Verfügung steht. Wenn der Link nicht angezeigt wird, lesen Sie den
    Abschnitt `Häufig gestellte Fragen`_.
 
 Eine Frage eingeben
@@ -181,8 +181,8 @@ F: Der KI-Suchmodus wird nicht angezeigt
 
 A: Möglicherweise ist der KI-Suchmodus nicht aktiviert. Der Link "KI-Suche" wird nur
 angezeigt, wenn die Funktion aktiviert ist (``rag.chat.enabled=true``) und ein
-LLM-Provider (z. B. OpenAI, Gemini, Ollama) konfiguriert und verfügbar ist. Fragen Sie
-Ihren Systemadministrator, ob der KI-Suchmodus aktiviert und der LLM-Provider korrekt
+LLM-Anbieter (z. B. OpenAI, Gemini, Ollama) konfiguriert und verfügbar ist. Fragen Sie
+Ihren Systemadministrator, ob der KI-Suchmodus aktiviert und der LLM-Anbieter korrekt
 konfiguriert ist (Details siehe :doc:`../config/rag-chat`).
 
 F: Es dauert lange, bis die Antwort angezeigt wird
@@ -258,11 +258,11 @@ Zum Datenschutz
 -----------------
 
 - Eingegebene Fragen werden für die Suche sowie für die KI-Verarbeitung durch den
-  konfigurierten LLM-Provider verwendet
+  konfigurierten LLM-Anbieter verwendet
 - Wenn ein externer LLM-Dienst (z. B. OpenAI oder Gemini) konfiguriert ist, werden der
   Inhalt der Frage sowie die Suchergebnisse an diesen Dienst übermittelt. Wenn die
   Verarbeitung ausschließlich intern erfolgen soll, wenden Sie sich an Ihren
-  Administrator bezüglich der Nutzung eines lokal betriebenen Providers (z. B. Ollama)
+  Administrator bezüglich der Nutzung eines lokal betriebenen Anbieters (z. B. Ollama)
 - Der Gesprächsverlauf wird temporär im Arbeitsspeicher des Servers gespeichert und
   gelöscht, wenn die Sitzung abläuft, "Neuer Chat" ausgeführt wird oder der Server neu
   gestartet wird
@@ -275,7 +275,7 @@ Referenzinformationen
 ======================
 
 - :doc:`../config/rag-chat` - Konfiguration der Funktion KI-Suchmodus (für Administratoren)
-- :doc:`../config/llm-overview` - Konfiguration des LLM-Providers
+- :doc:`../config/llm-overview` - Konfiguration des LLM-Anbieters
 - :doc:`../api/api-chat` - Chat-API (Nutzung über Programme)
 - :doc:`search-and` - Verwendung der UND-Suche
 - :doc:`search-not` - Verwendung der NICHT-Suche

@@ -232,8 +232,8 @@ Portnummer-Konflikt
 Verbindungsprobleme
 ===================
 
-Fess kann nicht mit OpenSearch verbinden
------------------------------------------
+Fess kann keine Verbindung zu OpenSearch herstellen
+---------------------------------------------------
 
 **Symptom:**
 
@@ -281,7 +281,7 @@ Kein Zugriff auf http://localhost:8080/ über den Browser möglich.
 
        $ ps aux | grep fess
 
-2. **Versuchen Sie Zugriff über Localhost**::
+2. **Versuchen Sie den Zugriff über localhost**::
 
        $ curl http://localhost:8080/
 
@@ -297,7 +297,7 @@ Kein Zugriff auf http://localhost:8080/ über den Browser möglich.
 
        $ ss -tuln | grep 8080
 
-   Falls ``127.0.0.1:8080``, ändern Sie die Konfiguration, um auf ``0.0.0.0:8080`` oder einer bestimmten IP-Adresse zu lauschen.
+   Wird ``127.0.0.1:8080`` angezeigt, ändern Sie die Konfiguration so, dass |Fess| auf ``0.0.0.0:8080`` oder einer bestimmten IP-Adresse lauscht.
 
 Leistungsprobleme
 =================
@@ -501,10 +501,10 @@ Details finden Sie unter :doc:`install-windows`.
 Sonstige Probleme
 =================
 
-Änderung des Protokollniveaus
+Änderung der Protokollebene
 ------------------------------
 
-Ändern Sie das Protokollniveau auf DEBUG, um detaillierte Protokolle zu überprüfen.
+Ändern Sie die Protokollebene auf DEBUG, um detaillierte Protokolle zu überprüfen.
 
 Bearbeiten Sie ``log4j2.xml``::
 

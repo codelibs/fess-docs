@@ -53,4 +53,4 @@ Mehrfachangabe
 
 .. note::
 
-   Die Standortsuche ist eine Einschränkung der Suchbegriffe. Ist der Suchbegriff leer, wird die Suche daher nicht ausgeführt und das Ergebnis enthält 0 Treffer. Geben Sie bei Anfragen für die Standortsuche einen Suchbegriff an.
+   Die Standortsuche ist ein Filter, der auf die Suche nach einem Suchbegriff angewendet wird. Ist der Suchbegriff leer, wird die Suche daher nicht ausgeführt und das Ergebnis enthält 0 Treffer. Geben Sie bei Anfragen für die Standortsuche einen Suchbegriff an.

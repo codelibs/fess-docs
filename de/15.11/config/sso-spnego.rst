@@ -122,7 +122,7 @@ Erstellen Sie ``app/WEB-INF/classes/krb5.conf`` mit der Kerberos-Konfiguration.
    ``aes256-cts-hmac-sha384-192`` und ``aes128-cts-hmac-sha256-128`` sind die von Windows Server 2025
    unterstützten AES-SHA2-Typen (RFC 8009).
    Ein Dienstkonto, das nur einen RC4-Schlüssel besitzt, kann nicht für die Kerberos-Authentifizierung
-   verwendet werden. Setzen Sie sein Kennwort zurück, damit AES-Schlüssel erzeugt werden.
+   verwendet werden. Setzen Sie sein Passwort zurück, damit AES-Schlüssel erzeugt werden.
 
 Login-Konfigurationsdatei
 -------------------------
@@ -173,7 +173,7 @@ Fügen Sie die folgenden Einstellungen zu ``app/WEB-INF/conf/system.properties``
 .. note::
    Bleiben ``spnego.preauth.username`` und ``spnego.preauth.password`` beide leer, verwendet das
    Server-Login-Modul eine Keytab-Datei.
-   Wenn Sie das Kennwort des AD-Dienstkontos nicht in einer |Fess|-Konfigurationsdatei speichern
+   Wenn Sie das Passwort des AD-Dienstkontos nicht in einer |Fess|-Konfigurationsdatei speichern
    möchten, erstellen Sie eine Keytab-Datei und konfigurieren Sie ``spnego-server`` in
    ``auth_login.conf`` wie folgt.
 
@@ -281,14 +281,14 @@ Die folgenden Einstellungen können bei Bedarf hinzugefügt werden.
 .. note::
    Ein ``spnego.*``-Schlüssel, den ``system.properties`` nicht enthält, wird auch aus der Option ``-Dfess.system.<key>``
    und aus der Umgebungsvariable ``FESS_SYSTEM_<KEY>`` gelesen (``spnego.preauth.password`` ist
-   ``FESS_SYSTEM_SPNEGO_PREAUTH_PASSWORD``). Geben Sie ein Kennwort über die Variable an: Eine Option ist in der
+   ``FESS_SYSTEM_SPNEGO_PREAUTH_PASSWORD``). Geben Sie ein Passwort über die Variable an: Eine Option ist in der
    Prozessliste sichtbar. Ein in ``system.properties`` gespeicherter Wert hat Vorrang.
 
 .. note::
    Eine Basic-Anmeldung wird mit einem Service-Ticket für den Principal des Servers bestätigt: In Active Directory
    benötigt das Konto dieses Principals einen Dienstprinzipalnamen, und ein Benutzer aus einer anderen Realm benötigt
    eine Vertrauensstellung, die zur Realm des Servers führt. Eine aus diesem Grund abgelehnte Anmeldung wird wie ein
-   falsches Kennwort mit 401 beantwortet, und der Grund wird in ``logs/server_0.log`` (ZIP-Distribution) als
+   falsches Passwort mit 401 beantwortet, und der Grund wird in ``logs/server_0.log`` (ZIP-Distribution) als
    ``Basic Auth refused: ...`` protokolliert.
 
 Begrenzung fehlgeschlagener Basic-Authentifizierung
@@ -497,12 +497,12 @@ Erhöhen Sie das Limit in ``tomcat_config.properties``.
 
     tomcat.maxHttpHeaderSize=65536
 
-Nach Änderung des Dienstkonto-Kennworts schlägt die Authentifizierung fehl
+Nach Änderung des Dienstkonto-Passworts schlägt die Authentifizierung fehl
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Die Server-Anmeldeinformationen werden bei der ersten Anmeldung ermittelt und, solange sich keine
 ``spnego.*``-Einstellung ändert, für die Laufzeit des Prozesses zwischengespeichert.
-Starten Sie |Fess| neu, nachdem Sie das Kennwort des Dienstkontos in AD geändert oder die
+Starten Sie |Fess| neu, nachdem Sie das Passwort des Dienstkontos in AD geändert oder die
 Keytab-Datei ersetzt haben. Eine Änderung einer ``spnego.*``-Einstellung erfordert dagegen keinen Neustart, egal ob sie auf der Administrationsseite gespeichert oder durch Bearbeiten von ``system.properties`` vorgenommen wird.
 |Fess| vergleicht die Einstellungen bei jeder Anmeldung und baut SPNEGO nach einer Änderung bei der nächsten Anmeldung mit den neuen Werten neu auf.
 Ein Handshake, der während des Neuaufbaus läuft, kann einmal fehlschlagen; der Browser versucht es dann erneut.

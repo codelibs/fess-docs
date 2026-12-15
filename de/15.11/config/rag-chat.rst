@@ -1,6 +1,6 @@
-==========================
-AI-Suchmodus-Funktion konfigurieren
-==========================
+===================================
+KI-Suchmodus-Funktion konfigurieren
+===================================
 
 .. note::
 
@@ -9,7 +9,7 @@ AI-Suchmodus-Funktion konfigurieren
 Übersicht
 =========
 
-AI-Suchmodus (RAG: Retrieval-Augmented Generation) ist eine Funktion, die die |Fess|-Suchergebnisse mit einem LLM (Large Language Model) erweitert und Informationen in dialogorientierter Form bereitstellt. Benutzer können Fragen in natürlicher Sprache stellen und detaillierte Antworten basierend auf den Suchergebnissen erhalten.
+KI-Suchmodus (RAG: Retrieval-Augmented Generation) ist eine Funktion, die die |Fess|-Suchergebnisse mit einem LLM (Large Language Model) erweitert und Informationen in dialogorientierter Form bereitstellt. Benutzer können Fragen in natürlicher Sprache stellen und detaillierte Antworten basierend auf den Suchergebnissen erhalten.
 
 In |Fess| 15.6 wurde die LLM-Funktion als ``fess-llm-*``-Plugin ausgelagert.
 Kerneinstellungen und LLM-anbieterspezifische Einstellungen werden in ``fess_config.properties`` vorgenommen,
@@ -18,7 +18,7 @@ während die LLM-Anbieterauswahl (``rag.llm.name``) in ``system.properties`` ode
 Suchpipeline
 ============
 
-Der AI-Suchmodus ruft seine Quelldokumente über die standardmäßige |Fess|-Suchpipeline (Rank Fusion) ab, wobei die üblichen rollen- und labelbasierten Zugriffskontrollen von |Fess| gelten. Standardmäßig handelt es sich dabei um eine Schlüsselwortsuche (BM25); das LLM sucht, rankt oder erzeugt selbst keine Dokumenten-Embeddings.
+Der KI-Suchmodus ruft seine Quelldokumente über die standardmäßige |Fess|-Suchpipeline (Rank Fusion) ab, wobei die üblichen rollen- und labelbasierten Zugriffskontrollen von |Fess| gelten. Standardmäßig handelt es sich dabei um eine Schlüsselwortsuche (BM25); das LLM sucht, rankt oder erzeugt selbst keine Dokumenten-Embeddings.
 
 Je nach Anfragetyp wird eine leicht unterschiedliche Pipeline ausgeführt:
 
@@ -27,10 +27,10 @@ Je nach Anfragetyp wird eine leicht unterschiedliche Pipeline ausgeführt:
 
 Im Streaming-Ablauf bewertet ein zusätzlicher LLM-Aufruf **die Suchergebnisse** und behält nur die als relevant eingestuften Dokumente, bevor die Antwort generiert wird.
 
-AI-Suchmodus-Funktionsweise
-========================
+KI-Suchmodus-Funktionsweise
+===========================
 
-AI-Suchmodus arbeitet mit dem folgenden mehrstufigen Ablauf.
+KI-Suchmodus arbeitet mit dem folgenden mehrstufigen Ablauf.
 
 1. **Absichtsanalysephase**: Analyse der Benutzerfrage und Extraktion optimaler Suchbegriffe
 2. **Suchphase**: Dokumentensuche mit der |Fess|-Suchmaschine anhand der extrahierten Begriffe
@@ -45,12 +45,12 @@ Die Query-Regenerierung verbessert die Antwortabdeckung, wenn die ursprüngliche
 Grundeinstellungen
 ==================
 
-Die Konfiguration der AI-Suchmodus-Funktion gliedert sich in Kern- und Anbietereinstellungen.
+Die Konfiguration der KI-Suchmodus-Funktion gliedert sich in Kern- und Anbietereinstellungen.
 
 Kerneinstellungen (fess_config.properties)
 -------------------------------------------
 
-Grundlegende Einstellungen zur Aktivierung der AI-Suchmodus-Funktion.
+Grundlegende Einstellungen zur Aktivierung der KI-Suchmodus-Funktion.
 Konfiguration in ``app/WEB-INF/conf/fess_config.properties``.
 
 ::
@@ -160,7 +160,7 @@ Liste der Kerneinstellungen, die in ``fess_config.properties`` konfiguriert werd
      - Beschreibung
      - Standard
    * - ``rag.chat.enabled``
-     - AI-Suchmodus-Funktion aktivieren
+     - KI-Suchmodus-Funktion aktivieren
      - ``false``
    * - ``rag.chat.context.max.documents``
      - Maximale Anzahl der Dokumente im Kontext
@@ -388,7 +388,7 @@ Query-Regenerierungsprompts werden in jedem ``fess-llm-*``-Plugin definiert.
 Markdown-Rendering
 ==================
 
-Antworten des AI-Suchmodus werden im Markdown-Format gerendert.
+Antworten des KI-Suchmodus werden im Markdown-Format gerendert.
 
 - LLM-Antworten werden als Markdown geparst und in HTML konvertiert
 - Das konvertierte HTML wird bereinigt, wobei nur sichere Tags und Attribute zugelassen werden
@@ -398,7 +398,7 @@ Antworten des AI-Suchmodus werden im Markdown-Format gerendert.
 API-Verwendung
 ==============
 
-Die AI-Suchmodus-Funktion ist über die REST-API (v2-API) verfügbar.
+Die KI-Suchmodus-Funktion ist über die REST-API (v2-API) verfügbar.
 Die Basis-URL lautet ``http://<Servername>/api/v2/``.
 
 Die Chat-API stellt die folgenden drei Endpunkte bereit.
@@ -552,7 +552,7 @@ Detaillierte API-Dokumentation (Authentifizierung, CSRF, Rate-Limits, HTTP-Statu
 Weboberfläche
 =============
 
-In der |Fess|-Weboberfläche ist die AI-Suchmodus-Funktion über die Suchseite verfügbar.
+In der |Fess|-Weboberfläche ist die KI-Suchmodus-Funktion über die Suchseite verfügbar.
 
 Chat starten
 ------------
@@ -661,10 +661,10 @@ Hinweise
 Fehlerbehebung
 ==============
 
-AI-Modus-Schaltfläche erscheint nicht im Suchbildschirm
+KI-Modus-Schaltfläche erscheint nicht im Suchbildschirm
 -------------------------------------------------------
 
-**Symptom**: Die AI-Modus-Schaltfläche wird nicht im Header der Suchergebnisse angezeigt
+**Symptom**: Die KI-Modus-Schaltfläche wird nicht im Header der Suchergebnisse angezeigt
 und der Aufruf von ``/chat`` leitet zur Startseite zurück.
 
 **Checkliste**: Überprüfen Sie die folgenden Punkte der Reihe nach.
@@ -694,7 +694,7 @@ und der Aufruf von ``/chat`` leitet zur Startseite zurück.
 
 5. Ist der anbieterspezifische API-Key konfiguriert?
 
-   - Wenn ``rag.llm.gemini.api.key`` / ``rag.llm.openai.api.key`` leer ist, liefert ``checkAvailabilityNow`` ``false`` und der AI-Modus ist deaktiviert
+   - Wenn ``rag.llm.gemini.api.key`` / ``rag.llm.openai.api.key`` leer ist, liefert ``checkAvailabilityNow`` ``false`` und der KI-Modus ist deaktiviert
    - Mit DEBUG auf ``org.codelibs.fess.llm.gemini`` in ``log4j2.xml`` erscheinen Meldungen wie ``[LLM:GEMINI] Gemini is not available. apiKey is blank``
    - Bei ``bedrock`` muss entweder ``rag.llm.bedrock.api.key`` gesetzt sein, oder es müssen AWS-Zugangsdaten verfügbar sein; mit DEBUG auf ``org.codelibs.fess.llm.bedrock`` sehen Sie, warum die Zugangsdaten nicht aufgelöst werden konnten
 
@@ -709,8 +709,8 @@ und der Aufruf von ``/chat`` leitet zur Startseite zurück.
    Diese FessConfig-Eigenschaft kann nur über ``fess_config.properties`` oder
    ``-Dfess.config.rag.chat.enabled=true`` gesetzt werden.
 
-AI-Suchmodus wird nicht aktiviert
-------------------------------
+KI-Suchmodus wird nicht aktiviert
+---------------------------------
 
 **Zu überprüfen**:
 
@@ -766,7 +766,7 @@ Auf INFO-Ebene werden Chat-Abschluss-Logs (Dauer, Quellenanzahl) ausgegeben. Auf
 Suchprotokoll und Zugriffstyp
 ------------------------------
 
-Suchen über den AI-Suchmodus werden mit dem LLM-Anbieternamen (z.B. ``ollama``, ``openai``, ``gemini``, ``bedrock``) als Zugriffstyp im Suchprotokoll aufgezeichnet. Dies ermöglicht die Unterscheidung von AI-Suchmodus-Suchen und regulären Web- oder API-Suchen in der Analyse.
+Suchen über den KI-Suchmodus werden mit dem LLM-Anbieternamen (z.B. ``ollama``, ``openai``, ``gemini``, ``bedrock``) als Zugriffstyp im Suchprotokoll aufgezeichnet. Dies ermöglicht die Unterscheidung von KI-Suchmodus-Suchen und regulären Web- oder API-Suchen in der Analyse.
 
 Weiterführende Informationen
 ============================

@@ -611,12 +611,12 @@ Mehrere Adressen können durch Kommas getrennt angegeben werden. Ein E-Mail-Serv
 Der ``Status`` in der Benachrichtigungs-E-Mail gibt an, ob die Verarbeitung des Crawls oder die Registrierung im Index durch eine Ausnahme fehlgeschlagen ist. Dass einzelne URLs nicht abgerufen werden konnten, spiegelt sich nicht im ``Status`` wider (auch wenn der Abruf aller URLs fehlschlägt, lautet er ``ok``); diese Fehler werden als Fehler-URLs aufgezeichnet. Prüfen Sie fehlgeschlagene Abrufe in der Verwaltungsoberfläche unter [Systeminformationen > Fehler-URL].
 
 Slack Webhook URLs
-:::::::::::::::::
+::::::::::::::::::
 
 Gibt die Webhook-URL für Slack-Benachrichtigungen an.
 
 Google Chat Webhook URLs
-:::::::::::::::::::::::
+::::::::::::::::::::::::
 
 Gibt die Webhook-URL für Google Chat-Benachrichtigungen an.
 
