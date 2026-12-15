@@ -603,7 +603,7 @@ Guía para la selección de modelos según el propósito de uso.
    * - ``gemma4:e4b``
      - Pequeño-Medio
      - 8GB+
-     - Uso general equilibrado, soporte de thinking (predeterminado)
+     - Uso general equilibrado, compatible con el modo de pensamiento (predeterminado)
    * - ``mistral:7b``
      - Medio
      - 8GB+

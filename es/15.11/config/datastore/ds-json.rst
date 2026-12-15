@@ -277,7 +277,7 @@ Campos disponibles
   objeto JSON
 - ``<padre>.<hijo>`` - Campo de un objeto anidado
 - ``<array>[<índice>]`` - Elemento de un array
-- ``<array>.<método>`` - Métodos de la ``java.util.List`` recibida, como ``size()`` .
+- ``<array>.<método>`` - Métodos de la ``java.util.List`` recibida, como ``size()``.
   Los métodos de array de JavaScript como ``join()`` y ``map()`` **no** están
   disponibles sobre ella (consulte "Unión de arrays")
 
@@ -416,13 +416,13 @@ Unión de arrays
 .. note::
 
    Un array JSON se pasa al script como ``java.util.List`` y un objeto JSON anidado como
-   ``java.util.Map`` , no como un array ni un objeto de JavaScript. Por tanto los métodos de
+   ``java.util.Map``, no como un array ni un objeto de JavaScript. Por tanto los métodos de
    array de JavaScript no existen sobre ellos: ``tags.join(", ")`` falla con
    ``TypeError: tags.join is not a function`` y el campo se descarta. Utilice
    ``java.lang.String.join()`` para unir una lista de cadenas, o convierta la lista en un array
    de JavaScript con ``Java.from()`` cuando necesite ``map()`` y los demás métodos de array.
-   El acceso por índice ( ``categories[0]`` ) y el acceso a propiedades de un objeto anidado
-   ( ``.name`` ) los proporciona la interoperabilidad con Java y funcionan tal cual.
+   El acceso por índice (``categories[0]``) y el acceso a propiedades de un objeto anidado
+   (``.name``) los proporciona la interoperabilidad con Java y funcionan tal cual.
 
 Configuración de valores predeterminados
 -----------------------------------------
@@ -430,8 +430,8 @@ Configuración de valores predeterminados
 ::
 
     url="https://example.com/item/" + id
-    title=title || "Sin titulo"
-    content=description || summary || "Sin descripcion"
+    title=title || "Sin título"
+    content=description || summary || "Sin descripción"
     price=price || 0
 
 Formato de fechas

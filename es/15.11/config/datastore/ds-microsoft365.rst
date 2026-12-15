@@ -652,7 +652,7 @@ Rastrear grandes volúmenes de datos
 **Solución**:
 
 1. Dividir en múltiples almacenes de datos (por sitio, por unidad, etc.)
-2. Distribuir la carga mediante la configuración de horarios
+2. Distribuir la carga mediante la configuración de programación
 3. Ajustar ``number_of_threads`` para procesamiento paralelo
 4. Rastrear únicamente carpetas o sitios específicos
 

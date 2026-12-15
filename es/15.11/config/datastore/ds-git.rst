@@ -242,7 +242,7 @@ Indique las credenciales con los parámetros ``username`` y ``password`` en luga
 Las credenciales se usan solo cuando tanto ``username`` como ``password`` están especificados.
 
 .. warning::
-   No incluya credenciales en ``uri`` (por ejemplo ``https://<token>@github.com/...``). ``uri`` no se cifra y se muestra tal cual en la configuración del almacén de datos de la consola de administración y en la API de administración. ``password`` se cifra al guardarse. Una configuración con credenciales incluidas en la URI sigue funcionando, pero sepárelas en ``username`` y ``password``.
+   No incluya credenciales en ``uri`` (por ejemplo ``https://<token>@github.com/...``). ``uri`` no se cifra y se muestra tal cual en la configuración del almacén de datos de la pantalla de administración y en la API de administración. ``password`` se cifra al guardarse. Una configuración con credenciales incluidas en la URI sigue funcionando, pero sepárelas en ``username`` y ``password``.
 
 .. note::
    El conector Git admite únicamente autenticación HTTP/HTTPS (nombre de usuario y contraseña, o un token de acceso). La autenticación con clave SSH (URI con formato ``git@...``) no está soportada. Utilice una URI con formato HTTPS.
@@ -368,7 +368,7 @@ Script:
     last_modified=timestamp
     mimetype=mimetype
 
-GitLab (self-hosted)
+GitLab (autoalojado)
 --------------------
 
 Parámetros:
@@ -403,32 +403,25 @@ Parámetros:
     uri=https://github.com/codelibs/fess.git
     base_url=https://github.com/codelibs/fess/blob/main/
     extractors=text/markdown:textExtractor,text/plain:textExtractor,
+    include_pattern=.*\.(md|txt)
 
 Script:
 
 ::
 
-    if (mimetype.startsWith("text/")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-    }
+    url=url
+    title=name
+    content=content
+    last_modified=timestamp
 
 Solo directorios específicos
 ----------------------------
 
-Filtrado con script:
+Filtre con ``include_pattern`` (expresión regular que debe coincidir con la ruta completa del archivo):
 
 ::
 
-    if (path.startsWith("docs/") || path.startsWith("README")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-        mimetype=mimetype
-    }
+    include_pattern=docs/.*|README.*
 
 Solución de problemas
 =====================

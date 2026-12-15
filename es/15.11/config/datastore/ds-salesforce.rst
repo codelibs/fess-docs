@@ -191,12 +191,12 @@ Lista de parámetros
    * - ``username``
      - Sí
      - Nombre de usuario de Salesforce
-   * - ``client_id``
-     - Sí
-     - Consumer Key de la aplicación conectada
    * - ``password``
      - Para oauth_password
      - Contraseña de Salesforce
+   * - ``client_id``
+     - Sí
+     - Consumer Key de la aplicación conectada
    * - ``private_key``
      - Para oauth_token
      - Clave privada (formato PEM, saltos de línea como ``\n``)
@@ -215,18 +215,6 @@ Lista de parámetros
    * - ``custom``
      - No
      - Nombres de objetos personalizados (separados por comas)
-   * - ``<objeto>.title``
-     - No
-     - Nombre del campo a usar para el título
-   * - ``<objeto>.contents``
-     - No
-     - Nombres de campos a usar para el contenido (separados por comas)
-   * - ``<objeto>.descriptions``
-     - No
-     - Nombres de campos para descripción (separados por comas)
-   * - ``<objeto>.thumbnail``
-     - No
-     - Nombre del campo para miniatura
    * - ``include_pattern``
      - No
      - Patrón de inclusión del filtro URL (regex)
@@ -248,6 +236,18 @@ Lista de parámetros
    * - ``read_timeout``
      - No
      - Tiempo de espera de lectura de cada solicitud a Salesforce en milisegundos (predeterminado: 0, sin límite). Una solicitud que agota el tiempo de espera omite ese objeto o aborta el rastreo. Los documentos que no se vuelven a rastrear en esa ejecución se eliminan como obsoletos, salvo que tengan fecha de caducidad
+   * - ``<objeto>.title``
+     - No
+     - Nombre del campo a usar para el título
+   * - ``<objeto>.contents``
+     - No
+     - Nombres de campos a usar para el contenido (separados por comas)
+   * - ``<objeto>.descriptions``
+     - No
+     - Nombres de campos para descripción (separados por comas)
+   * - ``<objeto>.thumbnail``
+     - No
+     - Nombre del campo para miniatura
 
 Configuración de scripts
 ------------------------

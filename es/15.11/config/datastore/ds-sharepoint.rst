@@ -6,7 +6,7 @@ Descripción general
 ===================
 
 El conector de SharePoint Server obtiene los archivos de bibliotecas de documentos y los elementos
-de lista de una implementación local (on-premises) de **SharePoint Server** (2013, 2016, 2019 o
+de lista de una implementación local (on-premises) de SharePoint Server (2013, 2016, 2019 o
 Subscription Edition) a través de su API REST/OData (y, para 2013, de su API XML/Atom), y los
 registra en el índice de |Fess|.
 
@@ -580,8 +580,8 @@ de modo que ``site.max_depth=1`` rastrea los hijos directos de la raíz y nada m
 debajo de ``1`` mientras ``site.crawl_subsites=true`` desactiva de nuevo la función (no se rastrea
 ningún subsitio en absoluto) y se registra como advertencia al iniciarse el rastreo.
 
-Activar el rastreo de subsitios **multiplica el tiempo total del rastreo** aproximadamente por el
-número de subsitios descubiertos (limitado por ``site.max_depth``): cada uno recibe su propio
+Activar el rastreo de subsitios **aumenta el tiempo total del rastreo** aproximadamente en
+proporción al número de subsitios descubiertos (limitado por ``site.max_depth``): cada uno recibe su propio
 listado completo de carpetas, su propio listado de listas y, si no ha alcanzado el límite de
 profundidad, su propia llamada a ``webinfos``, todo ello además de todo lo que ya hace el rastreo
 del sitio raíz.
@@ -605,7 +605,7 @@ registra nada, porque un campo vacío significa simplemente que el parámetro no
 
 El grupo de conexiones HTTP se dimensiona en consecuencia. Apache HttpClient permite de forma
 predeterminada solo 2 conexiones por ruta, y todo el rastreo constituye una única ruta: sin aumentar
-este límite, cada hilo a partir del segundo pasaría el rastreo esperando una conexión en lugar de
+este límite, cada hilo a partir del tercero pasaría más tiempo esperando una conexión en lugar de
 hacer solicitudes.
 
 ``readInterval`` **sigue marcando el ritmo de entrega de documentos, uno por intervalo, sea cual sea
@@ -630,8 +630,8 @@ Hay dos factores que ponen un techo a lo que más hilos realmente aportan:
   bloqueo impide que un hilo entregue a otro un grupo cuyos miembros aún se están leyendo, lo que
   indexaría los elementos que ese grupo protege sin ninguno de sus permisos. Una vez que un grupo
   está en la caché, cada referencia posterior a él es una consulta económica, por lo que se trata de
-  un **coste de caché fría**: el rastreo de un sitio con muchos grupos distintos pasa sus primeros
-  minutos más cerca de un único hilo que de ``n`` hilos, mientras que uno cuyos elementos comparten
+  un **coste de caché fría**: el rastreo de un sitio con muchos grupos distintos pasa su fase
+  inicial más cerca de un único hilo que de ``n`` hilos, mientras que uno cuyos elementos comparten
   un puñado de grupos apenas lo nota. ``role.skip=true``, que no lee ningún permiso, evita este
   coste por completo.
 - El descubrimiento es secuencial por sitio: el listado de carpetas y de listas de un sitio
@@ -653,8 +653,8 @@ sucesivamente, duplicándose por cada punto por encima de 9. **Esto se va acumul
 todo el rastreo, sin ningún límite agregado**: una granja que se mantiene en una puntuación de
 estado de 9 bajo carga sostenida añade aproximadamente 2 segundos a *cada solicitud* que hace este
 conector, incluida cada página de cada listado de carpetas y de listas, lo que puede convertir un
-rastreo que de otro modo tardaría horas en uno que tarda sustancialmente más. Si un rastreo se
-ralentiza inesperadamente en un orden de magnitud, compruebe la puntuación de estado de la granja
+rastreo que de otro modo tardaría horas en uno que tarda un orden de magnitud más. Si un rastreo se
+ralentiza inesperadamente de forma notable, compruebe la puntuación de estado de la granja
 durante esa ventana antes de suponer que el problema es otro.
 
 Ejemplos de configuración
@@ -791,8 +791,7 @@ Limitaciones
   y `File names - expanded support for special characters
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2016>`__.
 - **IIS Extended Protection con** ``tokenChecking=Require`` **no se puede admitir.** Ni Apache
-  HttpClient 4.5 ni 5.x implementan channel binding, del que depende Extended Protection en
-  ``Require``. IIS establece este ajuste en ``None`` de forma predeterminada, por lo que la mayoría
+  HttpClient 4.5 ni 5.x implementan channel binding. IIS establece este ajuste en ``None`` de forma predeterminada, por lo que la mayoría
   de las granjas no se ven afectadas, y no hay ninguna solución alternativa para una granja en la
   que esté configurado como ``Require``.
 - **Las contraseñas en los parámetros de configuración de datos se almacenan y se muestran en texto

@@ -236,7 +236,7 @@ Parámetros Avanzados
    * - ``proxy_port``
      - Número de puerto del servidor proxy. Consulte ``proxy_host``.
    * - ``proxy_username``
-     - Nombre de usuario para un proxy con autenticación. Si se define, se añade una cabecera ``Proxy-Authorization`` a cada petición. Consulte `Limitaciones`_ para saber qué autentica y qué no.
+     - Nombre de usuario para un proxy con autenticación. Si se define, se añade un encabezado ``Proxy-Authorization`` a cada solicitud. Consulte `Limitaciones`_ para saber qué autentica y qué no.
    * - ``proxy_password``
      - Contraseña para un proxy con autenticación
    * - ``ignore_folder``
@@ -347,8 +347,8 @@ Límite de Velocidad y Reintentos
 
 Una llamada a la API de Drive limitada o fallida de forma transitoria se reintenta con un
 retroceso exponencial, acotado por ``max_retries``, ``retry_initial_interval_ms`` y
-``max_backoff_ms``. Una cabecera ``Retry-After`` prevalece sobre la espera exponencial, pero
-queda limitada por ``max_backoff_ms`` para que una cabecera errónea no pueda detener el
+``max_backoff_ms``. Un encabezado ``Retry-After`` prevalece sobre la espera exponencial, pero
+queda limitada por ``max_backoff_ms`` para que un encabezado erróneo no pueda detener el
 rastreo durante horas. Solo se respeta la forma en segundos de ``Retry-After``; una fecha
 HTTP recae en la espera exponencial.
 
@@ -831,7 +831,7 @@ Error de Cuota de la API
 
 1. Un fallo de este tipo se reintenta automáticamente con un retroceso exponencial. Aumente
    ``max_retries`` o ``max_backoff_ms`` si el rastreo sigue fallando.
-2. Reduzca ``number_of_threads`` para disminuir la frecuencia de las peticiones
+2. Reduzca ``number_of_threads`` para disminuir la frecuencia de las solicitudes
 3. Verifique la cuota en Google Cloud Platform
 4. Aumente el intervalo de rastreo
 5. Solicite un aumento de cuota si es necesario
@@ -975,11 +975,11 @@ Limitaciones
   ``2 + (número de unidades compartidas) + (número de usuarios)`` secuencias de listado. La
   mitigación práctica consiste en repartir las unidades compartidas y los usuarios en
   configuraciones de almacén de datos distintas.
-- ``proxy_username`` y ``proxy_password`` se envían como cabecera de petición
-  ``Proxy-Authorization``, que solo autentica una petición HTTP en claro. Todo el tráfico de
+- ``proxy_username`` y ``proxy_password`` se envían como encabezado de solicitud
+  ``Proxy-Authorization``, que solo autentica una solicitud HTTP en claro. Todo el tráfico de
   las API de Google es HTTPS, y una conexión HTTPS a través de un proxy con autenticación se
   establece mediante un intercambio ``CONNECT`` que el JDK gestiona con
-  ``java.net.Authenticator`` y no mediante una cabecera de petición. Un entorno así necesita
+  ``java.net.Authenticator`` y no mediante un encabezado de solicitud. Un entorno así necesita
   en su lugar la opción de JVM ``-Djdk.http.auth.tunneling.disabledSchemes=`` y un
   ``Authenticator``.
 

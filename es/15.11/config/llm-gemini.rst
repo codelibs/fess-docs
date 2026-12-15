@@ -406,7 +406,7 @@ El mapeo de intervalos para Gemini 3.x es el siguiente:
 Configuración vía opciones JVM
 ==============================
 
-Por razones de seguridad, se recomienda configurar la clave de API mediante la variable de entorno ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` en lugar de archivos versionados. Si se pasa como la opción JVM ``-Dfess.config.rag.llm.gemini.api.key``, el valor aparece en la lista de procesos (``ps`` y ``docker top``) y se escribe una advertencia al iniciar. Consulte :ref:`config-env-override` para saber cómo se nombra la variable.
+Por razones de seguridad, se recomienda configurar la clave de API mediante la variable de entorno ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` en lugar de archivos. Si se pasa como la opción JVM ``-Dfess.config.rag.llm.gemini.api.key``, el valor aparece en la lista de procesos (``ps`` y ``docker top``) y se escribe una advertencia al iniciar. Consulte :ref:`config-env-override` para saber cómo se nombra la variable.
 
 Entorno Docker
 --------------
@@ -433,7 +433,7 @@ incluye un overlay Gemini (``compose-gemini.yaml``). Pasos mínimos:
 Notas:
 
 - ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` hace que el ``run.sh`` del contenedor descargue e instale automáticamente el plugin en ``app/WEB-INF/plugin/``
-- ``-Dfess.config.rag.chat.enabled=true`` habilita el modo IA
+- ``-Dfess.config.rag.chat.enabled=true`` habilita el modo de búsqueda IA
 - La variable de entorno ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` define la clave API, ``-Dfess.config.rag.llm.gemini.model=...`` selecciona el modelo
 - ``-Dfess.system.rag.llm.name=gemini`` solo actúa como valor inicial por defecto antes de que se persista un valor en OpenSearch. Después del inicio el ajuste también puede modificarse desde Administración > Sistema > General (sección "Búsqueda IA")
 

@@ -150,17 +150,17 @@ Elementos de configuración comunes a todos los conectores de almacén de datos:
      - Texto descriptivo de la configuración
    * - Nombre del manejador
      - Nombre del manejador del conector a utilizar (ej., ``CsvDataStore``)
-   * - Parámetros
+   * - Parámetro
      - Parámetros de configuración específicos del conector (formato key=value)
    * - Script
      - Script de mapeo de campos del índice
-   * - Boost
+   * - Valor de impulso
      - Prioridad en los resultados de búsqueda
    * - Permisos
      - Permisos de acceso para los documentos obtenidos de este almacén de datos
    * - Hosts virtuales
      - Host virtual al que se aplica esta configuración
-   * - Orden de visualización
+   * - Orden de clasificación
      - Orden de visualización en la lista de configuraciones
    * - Habilitado
      - Si esta configuración está activa o no

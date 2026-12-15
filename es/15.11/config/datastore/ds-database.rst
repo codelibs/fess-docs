@@ -48,7 +48,7 @@ Método 2: Colocar el archivo JAR directamente
     # Descargar desde el repositorio de CodeLibs
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-db/X.X.X/fess-ds-db-X.X.X.jar
 
-    # Colocar el archivo (el mismo directorio en el que instala la consola de administración)
+    # Colocar el archivo (el mismo directorio en el que instala el plugin la consola de administración)
     cp fess-ds-db-X.X.X.jar $FESS_HOME/app/WEB-INF/plugin/
     # o bien
     cp fess-ds-db-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
@@ -147,7 +147,7 @@ Lista de Parámetros
      - Contraseña de la base de datos
    * - ``fetch_size``
      - No
-     - Tamaño de recuperación JDBC. ``MIN_VALUE`` indica a MySQL que lea el conjunto de resultados fila a fila; otros controladores rechazan los valores negativos y el rastreo continúa con el valor predeterminado del controlador tras emitir una advertencia. Los valores negativos o no numéricos se notifican y se ignoran
+     - Tamaño de recuperación JDBC. ``MIN_VALUE`` indica a MySQL que lea el conjunto de resultados fila a fila; otros controladores rechazan los valores negativos y el rastreo continúa con el valor predeterminado del controlador tras emitir una advertencia. Los valores negativos o no numéricos se ignoran con una advertencia
    * - ``query_timeout``
      - No
      - Tiempo de espera de la consulta en segundos. ``0`` significa sin límite (el valor predeterminado de JDBC). Si el parámetro no se especifica, no se establece ningún tiempo de espera
@@ -212,7 +212,7 @@ Campos disponibles:
    Los scripts pueden referenciar **todo el mapa de parámetros del almacén de datos**, no solo
    las columnas de resultado de la consulta SQL. ``driver``, ``url``, ``username``, ``password``
    y ``sql`` son visibles como variables con el mismo nombre, por lo que una columna puede
-   quedar ocultada de forma involuntaria, o el valor de un parámetro puede aparecer donde se
+   quedar sobrescrita de forma involuntaria, o el valor de un parámetro puede aparecer donde se
    esperaba una columna inexistente. Cuando existen ambos, prevalece el valor de la columna.
 
 Carga de Datos BLOB o Binarios
@@ -408,7 +408,7 @@ Script:
 
     url="https://shop.example.com/product/" + id
     title=name
-    content=description + " Categoria: " + category + " Precio: " + price + " EUR"
+    content=description + " Categoría: " + category + " Precio: " + price + " EUR"
     last_modified=updated_at
 
 Artículos de Base de Conocimientos
@@ -487,7 +487,7 @@ Solo Fallan Algunas Filas
 
 Una fila que falla no detiene el rastreo; queda registrada en "Información del sistema" -> "URL de fallo".
 Se usa la URL del documento cuando los scripts la generaron, y
-``datastore://<id de la configuracion del almacen de datos>/<numero de fila>`` cuando no.
+``datastore://<id de la configuración del almacén de datos>/<número de fila>`` cuando no.
 
 Los Documentos No Aparecen en los Resultados de Búsqueda
 ---------------------------------------------------------

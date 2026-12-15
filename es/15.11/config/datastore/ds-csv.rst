@@ -128,7 +128,7 @@ Lista de parámetros
      - Codificación de caracteres (predeterminado: UTF-8)
    * - ``has_header_line``
      - No
-     - Si tiene fila de encabezado (predeterminado: false)
+     - Indica si el archivo tiene fila de encabezado (predeterminado: false)
    * - ``separator_character``
      - No
      - Carácter separador (predeterminado: coma ``,``). Se pueden especificar secuencias de escape como ``\t`` (separador de tabulador).
@@ -156,13 +156,13 @@ Los siguientes parámetros controlan de forma detallada el comportamiento del an
    * - Parámetro
      - Descripción
    * - ``quote_disabled``
-     - Si deshabilitar el procesamiento de comillas (predeterminado: false). Los campos entrecomillados compatibles con RFC 4180 se analizan correctamente por defecto. Especifique ``true`` para volver al comportamiento anterior (tratar las comillas como caracteres normales).
+     - Indica si se deshabilita el procesamiento de comillas (predeterminado: false). Los campos entrecomillados compatibles con RFC 4180 se analizan correctamente por defecto. Especifique ``true`` para volver al comportamiento anterior (tratar las comillas como caracteres normales).
    * - ``escape_disabled``
-     - Si deshabilitar el procesamiento de escape (predeterminado: igual al valor resuelto de ``quote_disabled``). Un valor especificado explícitamente tiene prioridad.
+     - Indica si se deshabilita el procesamiento de escape (predeterminado: igual al valor resuelto de ``quote_disabled``). Un valor especificado explícitamente tiene prioridad.
    * - ``delete_old_docs``
-     - Si eliminar del índice, al finalizar el rastreo, los documentos que pertenecen a esta configuración de almacén de datos y no fueron registrados de nuevo durante la sesión de rastreo actual (predeterminado: true). Si envía varios archivos CSV a la misma configuración de almacén de datos en momentos distintos, especifique ``false``; de lo contrario, se eliminarán los documentos registrados por los archivos anteriores (vea la sección de solución de problemas más adelante para más detalles).
+     - Indica si se eliminan del índice, al finalizar el rastreo, los documentos que pertenecen a esta configuración de almacén de datos y no fueron registrados de nuevo durante la sesión de rastreo actual (predeterminado: true). Si envía varios archivos CSV a la misma configuración de almacén de datos en momentos distintos, especifique ``false``; de lo contrario, se eliminarán los documentos registrados por los archivos anteriores (vea la sección de solución de problemas más adelante para más detalles).
    * - ``keep_expires_docs``
-     - Al eliminar documentos mediante ``delete_old_docs``, si excluir de la eliminación los documentos cuya fecha de expiración (el valor "expires" establecido, por ejemplo, mediante ``time_to_live``) aún no ha llegado (predeterminado: true). Con ``false``, los documentos no re-registrados se eliminan incluso dentro de su periodo de validez.
+     - Indica si, al eliminar documentos mediante ``delete_old_docs``, se excluyen de la eliminación los documentos cuya fecha de expiración (el valor "expires" establecido, por ejemplo, mediante ``time_to_live``) aún no ha llegado (predeterminado: true). Con ``false``, los documentos no re-registrados se eliminan incluso dentro de su periodo de validez.
    * - ``time_to_live``
      - Cuántos minutos después del registro se debe establecer la fecha de expiración de un documento (en minutos; predeterminado: sin definir, es decir, sin expiración).
    * - ``skip_lines``
@@ -170,11 +170,11 @@ Los siguientes parámetros controlan de forma detallada el comportamiento del an
    * - ``ignore_line_patterns``
      - Patrón de expresión regular para ignorar líneas. El patrón debe coincidir con la línea completa (no es una coincidencia parcial). Por ejemplo, ``^#.*`` ignora las líneas de comentario que empiezan por ``#``, mientras que ``#`` por sí solo no ignora una línea como ``#comment``.
    * - ``ignore_empty_lines``
-     - Si ignorar las líneas vacías (predeterminado: false)
+     - Indica si se ignoran las líneas vacías (predeterminado: false)
    * - ``ignore_trailing_whitespaces``
-     - Si ignorar los espacios en blanco al final (predeterminado: false)
+     - Indica si se ignoran los espacios en blanco al final (predeterminado: false)
    * - ``ignore_leading_whitespaces``
-     - Si ignorar los espacios en blanco al inicio (predeterminado: false)
+     - Indica si se ignoran los espacios en blanco al inicio (predeterminado: false)
    * - ``null_string``
      - Cadena que se trata como valor nulo
    * - ``break_string``
@@ -230,8 +230,8 @@ CSV estándar (compatible con RFC 4180)
 ::
 
     product_id,product_name,description,price,category
-    1,Laptop,Laptop de alto rendimiento,150000,Electronica
-    2,Mouse,Mouse inalambrico,3000,Electronica
+    1,Laptop,Laptop de alto rendimiento,150000,Electrónica
+    2,Mouse,Mouse inalámbrico,3000,Electrónica
     3,"Book, Programming","Aprende a programar",2800,Libros
 
 .. note::
@@ -341,8 +341,8 @@ Archivo CSV (products.csv):
 
     product_id,name,description,price,category,in_stock
     1001,Laptop,Laptop de alto rendimiento,120000,Computadoras,true
-    1002,Mouse,Mouse inalambrico,2500,Perifericos,true
-    1003,Teclado,Teclado mecanico,8500,Perifericos,false
+    1002,Mouse,Mouse inalámbrico,2500,Periféricos,true
+    1003,Teclado,Teclado mecánico,8500,Periféricos,false
 
 Parámetros:
 
@@ -359,7 +359,7 @@ Script:
 
     url="https://shop.example.com/product/" + product_id
     title=name
-    content=description + " Categoria: " + category + " Precio: " + price
+    content=description + " Categoría: " + category + " Precio: " + price
     digest=category
     price=price
 
@@ -380,9 +380,9 @@ Archivo CSV (employees.csv):
 ::
 
     emp_id,name,department,email,phone,position
-    E001,Juan Garcia,Ventas,juan@example.com,03-1234-5678,Director
-    E002,Maria Lopez,Desarrollo,maria@example.com,03-2345-6789,Gerente
-    E003,Pedro Rodriguez,Administracion,pedro@example.com,03-3456-7890,Encargado
+    E001,Juan García,Ventas,juan@example.com,03-1234-5678,Director
+    E002,María López,Desarrollo,maria@example.com,03-2345-6789,Gerente
+    E003,Pedro Rodríguez,Administración,pedro@example.com,03-3456-7890,Encargado
 
 Parámetros:
 
@@ -399,7 +399,7 @@ Script:
 
     url="https://intranet.example.com/employee/" + emp_id
     title=name + " (" + department + ")"
-    content="Departamento: " + department + "\nCargo: " + position + "\nEmail: " + email + "\nTelefono: " + phone
+    content="Departamento: " + department + "\nCargo: " + position + "\nEmail: " + email + "\nTeléfono: " + phone
     digest=department
 
 CSV sin encabezado
@@ -460,8 +460,8 @@ Archivo TSV (data.tsv):
 ::
 
     id	title	content	category
-    1	Articulo1	Este es el contenido del articulo 1	Noticias
-    2	Articulo2	Este es el contenido del articulo 2	Blog
+    1	Artículo1	Este es el contenido del artículo 1	Noticias
+    2	Artículo2	Este es el contenido del artículo 2	Blog
 
 Parámetros:
 
@@ -696,10 +696,10 @@ Parámetros adicionales
      - Número de hilos de procesamiento (predeterminado: 1)
    * - ``delete_processed_file``
      - No
-     - Si eliminar el archivo CSV una vez finalizado el procesamiento (predeterminado: true)
+     - Indica si se elimina el archivo CSV una vez finalizado el procesamiento (predeterminado: true)
    * - ``ignore_data_store_exception``
      - No
-     - Si continuar todo el rastreo aunque ocurra una excepción al procesar un archivo CSV (predeterminado: true)
+     - Indica si se continúa con todo el rastreo aunque ocurra una excepción al procesar un archivo CSV (predeterminado: true)
 
 .. warning::
 
@@ -778,8 +778,8 @@ Herencia de la configuración de autenticación y proxy
 -------------------------------------------------------
 
 ``CsvListDataStore`` rastrea realmente las URL escritas en el CSV, pero la configuración de
-autenticación y proxy definida en la configuración de almacén de datos del rastreo de archivos o del
-rastreo web no se hereda. Especifique los ajustes necesarios individualmente como parámetros de
+autenticación y proxy registrada en la configuración de rastreo de archivos o de rastreo web
+no se hereda. Especifique los ajustes necesarios individualmente como parámetros de
 esta configuración de almacén de datos.
 
 Ejemplo de autenticación SMB:
