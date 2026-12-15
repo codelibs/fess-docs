@@ -16,7 +16,7 @@ Pfadzuordnung. Für Skripte, die Anweisungen oder Schleifen benötigen, verwende
 
 .. important::
    Das Plugin ist **nicht Teil der Distribution**. Installieren Sie es über die Seite
-   System > Plugin in der Administrationsoberfläche oder mit
+   „System > Plugin“ in der Verwaltungsoberfläche oder mit
    ``bin/fess-setup install plugin fess-script-ognl``. Für eine manuelle Installation legen Sie
    die JAR-Datei (zum Beispiel ``fess-script-ognl-15.11.0.jar``) in ``app/WEB-INF/plugin/`` ab
    und starten |Fess| neu.

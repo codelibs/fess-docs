@@ -111,7 +111,7 @@ Empfohlene Speichergrößen
      - Hunderttausende bis Millionen Dokumente
    * - Große Produktionsumgebung
      - 4g–8g
-     - Mehrere Millionen Dokumente
+     - Mehrere Millionen Dokumente und mehr
 
 Speicherkonfiguration des Crawlers
 ==================================
@@ -197,7 +197,7 @@ Konfigurationsmethode
 Linux-Umgebungen
 ~~~~~~~~~~~~~~~~
 
-Der Heap-Speicher von OpenSearch wird über die OpenSearch-Konfigurationsdatei ``config/jvm.options`` angegeben.
+Es wird empfohlen, den Heap-Speicher von OpenSearch in ``config/jvm.options`` zu konfigurieren.
 
 Bearbeiten Sie ``config/jvm.options``:
 

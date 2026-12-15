@@ -203,7 +203,7 @@ HTTP-Kommunikationseinstellungen
 Beschränkung von Datei-Uploads
 ------------------------------
 
-Sie können die Größe von Datei-Uploads über die Verwaltungsoberfläche beschränken.
+Sie können die Größe von Datei-Uploads aus der Verwaltungsoberfläche beschränken.
 
 .. list-table::
    :header-rows: 1
@@ -240,7 +240,7 @@ Sie können die OpenSearch-Verbindungs-URL und das Intervall der Integritätspr�
    * - ``search_engine.http.url``
      - OpenSearch-URL (Standard: http://localhost:9200). Die Umgebungsvariable ``SEARCH_ENGINE_HTTP_URL`` hat Vorrang (siehe unten).
    * - ``search_engine.heartbeat_interval``
-     - Intervall für Gesundheitsprüfungen (Millisekunden, Standard: 10000)
+     - Intervall der Integritätsprüfung (Millisekunden, Standard: 10000)
 
 Ändern der OpenSearch-Verbindung
 --------------------------------

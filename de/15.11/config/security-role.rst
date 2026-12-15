@@ -11,19 +11,19 @@ Mit dieser Funktion können Sie in Portal- oder Single-Sign-On-Umgebungen eine a
 
 Bei rollenbasierter Suche in |Fess| können Rolleninformationen aus folgenden Quellen abgerufen werden:
 
--  Request-Parameter
+-  Anfrageparameter
 
--  Request-Header
+-  Anfrage-Header
 
 -  Cookie
 
 -  |Fess|-Authentifizierungsinformationen
 
-Bei Portal- oder Agent-basierten Single-Sign-On-Systemen können Rolleninformationen abgerufen werden, indem bei der Authentifizierung Authentifizierungsinformationen per Cookie für die Domain und den Pfad gespeichert werden, auf dem |Fess| läuft.
-Bei Reverse-Proxy-basierten Single-Sign-On-Systemen können Rolleninformationen abgerufen werden, indem beim Zugriff auf |Fess| Authentifizierungsinformationen zu Request-Parametern oder Request-Headern hinzugefügt werden.
+Bei Portal- oder Agent-basierten Single-Sign-On-Systemen können Rolleninformationen abgerufen werden, indem bei der Authentifizierung Authentifizierungsinformationen per Cookie für die Domain und den Pfad gespeichert werden, unter denen |Fess| läuft.
+Bei Reverse-Proxy-basierten Single-Sign-On-Systemen können Rolleninformationen abgerufen werden, indem beim Zugriff auf |Fess| Authentifizierungsinformationen zu Anfrageparametern oder Anfrage-Headern hinzugefügt werden.
 
 .. note::
-    Der Abruf von Rolleninformationen aus Request-Parametern, Request-Headern und Cookies ist standardmäßig deaktiviert.
+    Der Abruf von Rolleninformationen aus Anfrageparametern, Anfrage-Headern und Cookies ist standardmäßig deaktiviert.
     Wenn Sie diese verwenden möchten, müssen Sie in der Komponente ``roleQueryHelper`` in ``app/WEB-INF/classes/fess.xml`` den zu referenzierenden Schlüsselnamen (``parameterKey``, ``headerKey``, ``cookieKey``), die Verschlüsselung der Werte (``encryptedParameterValue`` usw.) sowie die Trennzeichen (``valueSeparator``, ``roleSeparator``) konfigurieren.
     Standardmäßig ist nur die rollenbasierte Suche unter Verwendung der |Fess|-Authentifizierungsinformationen aktiviert.
 
@@ -50,7 +50,7 @@ Angemeldeten Benutzern werden automatisch die Berechtigungen für ihre eigene Pe
 .. note::
     Wenn Sie den Zugriff von bestimmten Rollen, Benutzern oder Gruppen explizit verweigern möchten, fügen Sie ``(deny)`` vor dem Eintrag ein, z. B. ``(deny){role}Role1`` (mit ``(allow)`` wird der Zugriff erlaubt, was dem Standardverhalten ohne Angabe entspricht).
 
-    Ab 15.10 werden beim Speichern im Berechtigungsfeld (auf der Administrationsoberfläche und über die Admin-API) von Crawl-Konfigurationen (Web, Datei und Datenspeicher), Labels, Tags, Zugriffstoken und Elevate-Wörtern folgende Einträge mit einem Fehler abgelehnt: Leerzeichen (auch ein Leerzeichen in Vollbreite oder ein geschütztes Leerzeichen) direkt nach ``(allow)`` / ``(deny)`` oder am Zeilenanfang vor ``{user}``, ``{group}`` oder ``{role}`` (zum Beispiel ``(deny) {user}bob``); ``(deny)``, ``{role}`` und Ähnliches, das mit Zeichen in Vollbreite eingegeben wurde; sowie ein unsichtbares Zeichen (z. B. ein Zero-Width-Space oder eine Byte-Order-Mark) am Anfang eines Eintrags oder direkt nach ``(allow)`` / ``(deny)``. Dadurch wird verhindert, dass ein Deny-Eintrag stillschweigend ignoriert wird, während das Dokument für die Person sichtbar bleibt, vor der es verborgen werden sollte. Wenn ein mit einer früheren Version gespeicherter Wert eine dieser Formen enthält, geben Sie ihn erneut ein.
+    Ab 15.10 werden beim Speichern im Berechtigungsfeld (in der Verwaltungsoberfläche und über die Admin-API) von Crawl-Konfigurationen (Web, Datei und Datenspeicher), Labels, Tags, Zugriffstoken und Elevate-Wörtern folgende Einträge mit einem Fehler abgelehnt: Leerzeichen (auch ein Leerzeichen in Vollbreite oder ein geschütztes Leerzeichen) direkt nach ``(allow)`` / ``(deny)`` oder am Zeilenanfang vor ``{user}``, ``{group}`` oder ``{role}`` (zum Beispiel ``(deny) {user}bob``); ``(deny)``, ``{role}`` und Ähnliches, das mit Zeichen in Vollbreite eingegeben wurde; sowie ein unsichtbares Zeichen (z. B. ein Zero-Width-Space oder eine Byte-Order-Mark) am Anfang eines Eintrags oder direkt nach ``(allow)`` / ``(deny)``. Dadurch wird verhindert, dass ein Deny-Eintrag stillschweigend ignoriert wird, während das Dokument für die Person sichtbar bleibt, vor der es verborgen werden sollte. Wenn ein mit einer früheren Version gespeicherter Wert eine dieser Formen enthält, geben Sie ihn erneut ein.
 
 .. note::
     Bei der Anbindung an LDAP oder Single Sign-On werden die Rollen- und Gruppeninformationen des Benutzers vom Authentifizierungsanbieter abgerufen und ebenfalls als Berechtigungen behandelt.

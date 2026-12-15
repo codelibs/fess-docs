@@ -90,7 +90,7 @@ Plugin-Installation
 
 Die LLM-Funktion wird als Plugin bereitgestellt. Installieren Sie das ``fess-llm-{provider}``-Plugin, das dem gewünschten Anbieter entspricht.
 
-Die Installation ist über die Seite **System > Plugin** in der Administrationsoberfläche möglich. ``fess-llm-*``-Plugins werden in der Liste der installierbaren Plugins angezeigt.
+Die Installation ist über die Seite **System > Plugin** in der Verwaltungsoberfläche möglich. ``fess-llm-*``-Plugins werden in der Liste der installierbaren Plugins angezeigt.
 
 Für die manuelle Installation legen Sie die entsprechende JAR-Datei (Beispiel: ``fess-llm-openai-15.11.0.jar`` für den OpenAI-Anbieter) im folgenden Verzeichnis ab.
 
@@ -130,10 +130,10 @@ Grundeinstellungen
 
 Die LLM-Funktion wird an den folgenden zwei Stellen konfiguriert.
 
-Allgemeine Einstellungen in der Administrationsoberfläche / system.properties
-------------------------------------------------------------------------------
+Allgemeine Einstellungen in der Verwaltungsoberfläche / system.properties
+-------------------------------------------------------------------------
 
-Konfiguration über die allgemeinen Einstellungen der Administrationsoberfläche oder in ``system.properties``. Wird zur Auswahl des LLM-Anbieters verwendet.
+Konfiguration über die allgemeinen Einstellungen der Verwaltungsoberfläche oder in ``system.properties``. Wird zur Auswahl des LLM-Anbieters verwendet.
 
 ::
 
@@ -350,7 +350,7 @@ Prompttypen-Übersicht
    * - Bewertung
      - ``evaluation``
      - Bewertet die Relevanz der Suchergebnisse
-   * - Unklare Anfrage
+   * - Unklare Frage
      - ``unclear``
      - Generiert eine Antwort, wenn die Frage unklar ist
    * - Keine Ergebnisse
@@ -370,7 +370,7 @@ Prompttypen-Übersicht
      - Generiert eine Antwort im FAQ-Format
    * - Direkte Antwort
      - ``direct``
-     - Generiert eine Antwort ohne Suchumweg (wird in der aktuellen Version nicht aufgerufen)
+     - Generiert eine Antwort ohne den Umweg über die Suche (wird in der aktuellen Version nicht aufgerufen)
    * - Query-Regenerierung
      - ``queryregeneration``
      - Regeneriert die Abfrage, wenn keine Suchergebnisse gefunden werden
@@ -468,6 +468,6 @@ Nächste Schritte
 - :doc:`llm-gemini` - Detaillierte Google Gemini-Konfiguration
 - :doc:`llm-bedrock` - Detaillierte Amazon Bedrock-Konfiguration
 - :doc:`rag-chat` - Detaillierte Konfiguration der KI-Suchmodus-Funktion
-- :doc:`rank-fusion` - Rank Fusion Konfiguration (Zusammenführung hybrider Suchergebnisse)
+- :doc:`rank-fusion` - Rank-Fusion-Konfiguration (Zusammenführung hybrider Suchergebnisse)
 - :doc:`../user/chat-search` - Verwendung des KI-Suchmodus
 - :doc:`../api/api-chat` - Chat-API-Referenz

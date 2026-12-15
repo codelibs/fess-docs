@@ -12,7 +12,7 @@ bei hoher Kompatibilität mit Java Skripte mit einer prägnanteren Syntax zu sch
 .. important::
    Ab |Fess| 15.9 wird Groovy als ``fess-script-groovy``-Plugin bereitgestellt, und
    **das Plugin ist nicht Teil der Distribution**. Installieren Sie es über die Seite
-   **System > Plugin** in der Administrationsoberfläche oder mit
+   „System > Plugin“ in der Verwaltungsoberfläche oder mit
    ``bin/fess-setup install plugin fess-script-groovy``. Für eine manuelle Installation
    legen Sie die entsprechende JAR-Datei (Beispiel: ``fess-script-groovy-15.11.0.jar``)
    im Verzeichnis ``app/WEB-INF/plugin/`` ab und starten |Fess| nach der Installation neu.
@@ -36,7 +36,7 @@ Variablendeklaration
     def count = 100
 
     // Explizite Typangabe
-    String title = "Dokumenttitel"
+    String title = "Document Title"
     int pageNum = 1
 
 Zeichenkettenoperationen
@@ -50,12 +50,12 @@ Zeichenkettenoperationen
 
     // Mehrzeilige Zeichenketten
     def content = """
-    Dies ist eine
-    mehrzeilige Zeichenkette
+    This is a
+    multi-line string
     """
 
     // Ersetzung
-    title.replace("alt", "neu")
+    title.replace("old", "new")
     title.replaceAll(/\s+/, " ")  // Regulärer Ausdruck
 
     // Teilen und Verbinden
@@ -242,7 +242,7 @@ Bedingtes Crawling
     if (hour < 9 || hour >= 18) {
         return container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor)
     }
-    return "Waehrend der Geschaeftszeiten uebersprungen"
+    return "Skipped during business hours"
 
 Mehrere Aufgaben nacheinander ausführen
 ----------------------------------------
@@ -283,7 +283,7 @@ Dateioperationen
     import java.nio.file.Files
     import java.nio.file.Paths
 
-    def content = new String(Files.readAllBytes(Paths.get("/pfad/zur/datei.txt")))
+    def content = new String(Files.readAllBytes(Paths.get("/path/to/file.txt")))
 
 HTTP-Kommunikation
 ------------------

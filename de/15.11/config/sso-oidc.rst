@@ -12,10 +12,10 @@ Durch die Verwendung von OpenID Connect können Benutzerinformationen, die von e
 .. note::
    Die Unterstützung für die OpenID Connect Authentifizierung kommt aus dem Plugin
    ``fess-sso-oidc``, das nicht Teil der Distribution ist. Installieren Sie es über die Seite
-   **System > Plugin** in der Administrationsoberfläche oder mit
+   „System > Plugin“ in der Verwaltungsoberfläche oder mit
    ``bin/fess-setup install plugin fess-sso-oidc``. Das Plugin heißt ``fess-sso-oidc``, während
    der Wert von ``sso.type`` weiterhin ``oic`` lautet.
-   Bis dahin wird eine Anfrage an ``/sso/`` mit ``sso.type=oic`` nur zur Anmeldeseite
+   Bis zur Installation wird eine Anfrage an ``/sso/`` mit ``sso.type=oic`` nur zur Anmeldeseite
    zurückgeleitet.
 
 Funktionsweise der OpenID Connect Authentifizierung
@@ -31,9 +31,9 @@ Bei der OpenID Connect Authentifizierung fungiert |Fess| als Relying Party (RP) 
 6. |Fess| prüft die Claims des ID-Tokens (JWT), ruft daraus Benutzerinformationen ab und meldet den Benutzer an
 
 .. note::
-   |Fess| verwendet den Authorization Code Flow. Das ID-Token wird nicht über den Browser, sondern direkt vom Token-Endpunkt über einen Backkanal (Server-zu-Server-Kommunikation) zwischen |Fess| und dem OP abgerufen.
+   |Fess| verwendet den Authorization Code Flow. Das ID-Token wird nicht über den Browser, sondern direkt vom Token-Endpunkt über einen Back Channel (Server-zu-Server-Kommunikation) zwischen |Fess| und dem OP abgerufen.
    |Fess| dekodiert das ID-Token und entnimmt daraus Claims (z. B. ``email`` und ``groups``), um die Benutzerinformationen zusammenzustellen, führt jedoch keine kryptografische Überprüfung der JWT-Signatur durch. OpenID Connect Core erlaubt dies, weil das Token direkt vom Token-Endpunkt über TLS empfangen wird; daher muss die Token-Endpunkt-URL (``oic.token.server.url``) HTTPS verwenden. ``http`` wird nur für ``localhost``, ``127.x.x.x`` und ``::1`` akzeptiert.
-   |Fess| prüft aber die Claims: ``aud`` muss ``oic.client.id`` enthalten (und ``azp`` muss, sofern vorhanden, ihm entsprechen), ``exp`` muss vorhanden und darf nicht abgelaufen sein (eine Zeitabweichung von bis zu 300 Sekunden wird toleriert), und ``iss`` muss ``oic.issuer`` entsprechen, sofern dieser Schlüssel gesetzt ist. Ohne ``oic.issuer`` wird ``iss`` nicht geprüft, und bei der ersten Anmeldung nach jedem Start wird eine Warnung protokolliert. Mit jeder Autorisierungsanfrage wird ein ``nonce`` gesendet, und der ``nonce``-Claim des ID-Tokens muss ihm entsprechen; ein Token ohne diesen Claim oder mit einem anderen Wert wird abgelehnt. Ein OP, der den ``nonce`` nicht zurückgibt, kann nicht verwendet werden, und es gibt keine Einstellung, die diese Prüfung abschaltet. PKCE (S256) wird standardmäßig verwendet: Jede Autorisierungsanfrage enthält einen ``code_challenge``, und die Token-Anfrage sendet den ``code_verifier``. Setzen Sie ``oic.pkce=false`` in ``system.properties`` nur für einen OP, der PKCE ablehnt (die Administrationsseite hat dafür kein Feld; der Schlüssel wird bei jeder Anmeldung gelesen, ein Neustart ist daher nicht nötig). ``iat`` und ``nbf`` werden nicht geprüft.
+   |Fess| prüft aber die Claims: ``aud`` muss ``oic.client.id`` enthalten (und ``azp`` muss, sofern vorhanden, ihm entsprechen), ``exp`` muss vorhanden und darf nicht abgelaufen sein (eine Zeitabweichung von bis zu 300 Sekunden wird toleriert), und ``iss`` muss ``oic.issuer`` entsprechen, sofern dieser Schlüssel gesetzt ist. Ohne ``oic.issuer`` wird ``iss`` nicht geprüft, und bei der ersten Anmeldung nach jedem Start wird eine Warnung protokolliert. Mit jeder Autorisierungsanfrage wird ein ``nonce`` gesendet, und der ``nonce``-Claim des ID-Tokens muss ihm entsprechen; ein Token ohne diesen Claim oder mit einem anderen Wert wird abgelehnt. Ein OP, der den ``nonce`` nicht zurückgibt, kann nicht verwendet werden, und es gibt keine Einstellung, die diese Prüfung abschaltet. PKCE (S256) wird standardmäßig verwendet: Jede Autorisierungsanfrage enthält einen ``code_challenge``, und die Token-Anfrage sendet den ``code_verifier``. Setzen Sie ``oic.pkce=false`` in ``system.properties`` nur für einen OP, der PKCE ablehnt (die Verwaltungsseite hat dafür kein Feld; der Schlüssel wird bei jeder Anmeldung gelesen, ein Neustart ist daher nicht nötig). ``iat`` und ``nbf`` werden nicht geprüft.
 
 Für die Integration mit rollenbasierter Suche siehe :doc:`security-role`.
 
@@ -77,9 +77,9 @@ Um die OpenID Connect Authentifizierung zu aktivieren, fügen Sie die folgende E
     sso.type=oic
 
 .. note::
-   ``sso.type`` sowie die im Folgenden beschriebenen ``oic.*``-Einstellungen mit Ausnahme von ``oic.issuer`` und ``oic.jwks.uri`` können auch über die Administrationsseite „System > Allgemein“ konfiguriert und geändert werden.
-   Über die Administrationsseite vorgenommene Änderungen werden in ``system.properties`` gespeichert und bleiben auch nach einem Neustart erhalten.
-   Für ``oic.issuer`` und ``oic.jwks.uri`` hat die Administrationsseite kein Feld; tragen Sie sie in ``system.properties`` ein oder geben Sie sie wie unten beschrieben an.
+   ``sso.type`` sowie die im Folgenden beschriebenen ``oic.*``-Einstellungen mit Ausnahme von ``oic.issuer`` und ``oic.jwks.uri`` können auch über die Verwaltungsseite „System > Allgemein“ konfiguriert und geändert werden.
+   Über die Verwaltungsseite vorgenommene Änderungen werden in ``system.properties`` gespeichert und bleiben auch nach einem Neustart erhalten.
+   Für ``oic.issuer`` und ``oic.jwks.uri`` hat die Verwaltungsseite kein Feld; tragen Sie sie in ``system.properties`` ein oder geben Sie sie wie unten beschrieben an.
 
 .. note::
    Ein ``oic.*``-Schlüssel, den ``system.properties`` nicht enthält, wird auch aus der Option ``-Dfess.system.<key>``
@@ -116,7 +116,7 @@ Konfigurieren Sie die vom OP erhaltenen Informationen.
 .. note::
    Diese URLs und der Aussteller können vom Discovery-Endpunkt des OP (``/.well-known/openid-configuration``) abgerufen werden; der Aussteller ist dessen ``issuer``-Wert.
 
-   Die Token-Endpunkt-URL (``oic.token.server.url``) muss HTTPS verwenden. ``http`` wird nur akzeptiert, wenn der Host ``localhost`` (Groß-/Kleinschreibung egal), eine IPv4-Adresse der Form ``127.x.x.x`` oder ``::1`` ist. Der Host wird so verglichen, wie er geschrieben ist, und nie aufgelöst. Deshalb wird ein Docker-Compose-Servicename (z. B. ``http://keycloak:8080/...``) oder ein interner Hostname über ``http`` abgelehnt, auch wenn er auf denselben Rechner zeigt.
+   Die Token-Endpunkt-URL (``oic.token.server.url``) muss HTTPS verwenden. ``http`` wird nur akzeptiert, wenn der Host ``localhost`` (Groß-/Kleinschreibung wird nicht unterschieden), eine IPv4-Adresse der Form ``127.x.x.x`` oder ``::1`` ist. Der Host wird so verglichen, wie er geschrieben ist, und nie aufgelöst. Deshalb wird ein Docker-Compose-Servicename (z. B. ``http://keycloak:8080/...``) oder ein interner Hostname über ``http`` abgelehnt, auch wenn er auf denselben Rechner zeigt.
 
    Geprüft wird nur der Token-Endpunkt, nicht der Autorisierungsendpunkt (``oic.auth.server.url``). Die Prüfung erfolgt bei der Anmeldung, nicht beim Start. Das Setzen von ``oic.issuer`` lockert diese Regel nicht; es aktiviert nur die Prüfung des ``iss``-Claims.
 
@@ -170,7 +170,7 @@ Konfigurieren Sie die Callback-URL nach der Authentifizierung.
    Für Produktionsumgebungen setzen Sie ``oic.base.url`` auf eine HTTPS-URL.
 
 .. warning::
-   „Weggelassen“ bedeutet, dass der Schlüssel gar nicht existiert. Speichern Sie ``oic.redirect.url`` auf der Administrationsseite „System > Allgemein“ leer, wird der Schlüssel entfernt, und ``{oic.base.url}/sso/`` wird verwendet.
+   „Weggelassen“ bedeutet, dass der Schlüssel gar nicht existiert. Speichern Sie ``oic.redirect.url`` auf der Verwaltungsseite „System > Allgemein“ leer, wird der Schlüssel entfernt, und ``{oic.base.url}/sso/`` wird verwendet.
    Eine von Hand in ``system.properties`` geschriebene Zeile ``oic.redirect.url=`` (nur der Wert ist leer) ist dagegen keine weggelassene Einstellung, sondern ein leerer Wert: Die Autorisierungsanfrage enthält dann einen Parameter ``redirect_uri`` ohne Wert.
    Er stimmt nicht mit dem beim OP registrierten Redirect-URI überein, sodass der OP ihn ablehnt und die Anmeldung fehlschlägt.
    Geben Sie entweder einen Wert an oder entfernen Sie die Zeile.
@@ -262,7 +262,7 @@ Setzen Sie die ``jwks_uri`` des OP in ``app/WEB-INF/conf/system.properties``. Da
 
     oic.jwks.uri=https://op.example.com/jwks
 
-- Für ``oic.jwks.uri`` hat die Administrationsseite kein Feld.
+- Für ``oic.jwks.uri`` hat die Verwaltungsseite kein Feld.
 - ``oic.issuer`` und ``oic.client.id`` müssen ebenfalls gesetzt sein, weil das Logout-Token gegen sie geprüft wird. Ist einer der beiden Werte leer, wird jede Logout-Anfrage abgelehnt.
 - ``oic.jwks.uri`` muss HTTPS sein. Wie beim Token-Endpunkt ist ``http`` nur erlaubt, wenn der Host ``localhost``, ``127.x.x.x`` oder ``::1`` ist. Die Prüfung erfolgt, wenn die Schlüssel für eine Logout-Anfrage abgerufen werden; eine URL, die sie nicht besteht, führt zur Ablehnung der Anfrage.
 - ``jwks_uri`` und ``issuer`` können vom Discovery-Endpunkt des OP (``/.well-known/openid-configuration``) abgerufen werden; dort gibt ``backchannel_logout_supported`` an, ob der OP diese Funktion unterstützt.

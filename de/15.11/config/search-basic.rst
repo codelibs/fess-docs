@@ -119,7 +119,7 @@ Platzhaltersuche ist möglich.
 ::
 
     Such*
-    Such?ine
+    Suchmasch?ne
 
 Fuzzy-Suche
 -----------
@@ -137,7 +137,7 @@ Sortierung der Suchergebnisse
 ==============================
 
 Suchergebnisse werden standardmäßig nach Relevanz sortiert.
-In den Verwaltungseinstellungen oder API-Parametern können Sie folgende Sortierreihenfolgen angeben:
+In den Einstellungen der Verwaltungsoberfläche oder über API-Parameter können Sie folgende Sortierreihenfolgen angeben:
 
 - Nach Relevanz (``score``, Standard)
 - Nach Aktualisierungsdatum (``last_modified``)

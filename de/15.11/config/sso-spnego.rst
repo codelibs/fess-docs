@@ -11,9 +11,9 @@ Durch die Verwendung der Windows-integrierten Authentifizierung können Benutzer
 .. note::
    Die Unterstützung für die Windows-integrierte Authentifizierung kommt aus dem Plugin
    ``fess-sso-spnego``, das nicht Teil der Distribution ist. Installieren Sie es über die Seite
-   **System > Plugin** in der Administrationsoberfläche oder mit
+   „System > Plugin“ in der Verwaltungsoberfläche oder mit
    ``bin/fess-setup install plugin fess-sso-spnego``.
-   Bis dahin wird eine Anfrage an ``/sso/`` mit ``sso.type=spnego`` nur zur Anmeldeseite
+   Bis zur Installation wird eine Anfrage an ``/sso/`` mit ``sso.type=spnego`` nur zur Anmeldeseite
    zurückgeleitet.
 
 Wie die Windows-integrierte Authentifizierung funktioniert
@@ -317,7 +317,7 @@ LDAP-Konfiguration
 ==================
 
 Die LDAP-Konfiguration ist erforderlich, um Gruppeninformationen für Benutzer abzurufen, die über Windows-integrierte Authentifizierung authentifiziert werden.
-Konfigurieren Sie LDAP-Einstellungen im |Fess|-Administrationsbereich unter "System" -> "Allgemein".
+Konfigurieren Sie LDAP-Einstellungen in der |Fess|-Verwaltungsoberfläche unter „System“ → „Allgemein“.
 
 .. list-table::
    :header-rows: 1
@@ -344,7 +344,7 @@ Konfigurieren Sie LDAP-Einstellungen im |Fess|-Administrationsbereich unter "Sys
    |Fess| liest das Attribut ``memberOf`` des Benutzers nur eine Ebene tief, sodass verschachtelte
    Gruppen (eine Gruppe als Mitglied einer anderen Gruppe) standardmäßig nicht aufgelöst werden.
    Um verschachtelte AD-Gruppen abzubilden, setzen Sie unter „System“ → „Allgemein“ in der
-   Administrationsoberfläche den Gruppenfilter (``ldap.group.filter``) auf
+   Verwaltungsoberfläche den Gruppenfilter (``ldap.group.filter``) auf
    ``(member:1.2.840.113556.1.4.1941:=%s)``. Die Auflösung läuft nach der Anmeldung asynchron,
    daher enthält der Anmeldeeintrag im Audit-Protokoll nur die zuvor aufgelösten Gruppen.
 
@@ -357,12 +357,12 @@ Internet Explorer / Microsoft Edge
 ----------------------------------
 
 1. Internetoptionen öffnen
-2. Registerkarte "Sicherheit" auswählen
-3. Auf "Sites" für die Zone "Lokales Intranet" klicken
-4. Auf "Erweitert" klicken und die Fess-URL hinzufügen
-5. Auf "Stufe anpassen" für die Zone "Lokales Intranet" klicken
-6. Unter "Benutzerauthentifizierung" -> "Anmeldung" die Option "Automatische Anmeldung nur in der Intranetzone" auswählen
-7. Auf der Registerkarte "Erweitert" die Option "Integrierte Windows-Authentifizierung aktivieren" aktivieren
+2. Registerkarte „Sicherheit“ auswählen
+3. Auf „Sites“ für die Zone „Lokales Intranet“ klicken
+4. Auf „Erweitert“ klicken und die Fess-URL hinzufügen
+5. Auf „Stufe anpassen“ für die Zone „Lokales Intranet“ klicken
+6. Unter „Benutzerauthentifizierung“ → „Anmeldung“ die Option „Automatische Anmeldung nur in der Intranetzone“ auswählen
+7. Auf der Registerkarte „Erweitert“ die Option „Integrierte Windows-Authentifizierung aktivieren“ aktivieren
 
 Google Chrome
 -------------
@@ -467,8 +467,8 @@ Häufige Probleme und Lösungen
 Authentifizierungsdialog erscheint
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- Überprüfen Sie, ob der Fess-Server in den Browser-Einstellungen zur Zone "Lokales Intranet" hinzugefügt wurde
-- Überprüfen Sie, ob "Integrierte Windows-Authentifizierung aktivieren" aktiviert ist
+- Überprüfen Sie, ob der Fess-Server in den Browser-Einstellungen zur Zone „Lokales Intranet“ hinzugefügt wurde
+- Überprüfen Sie, ob „Integrierte Windows-Authentifizierung aktivieren“ aktiviert ist
 - Überprüfen Sie, ob der SPN korrekt registriert ist (``setspn -L <Benutzername>``)
 
 Authentifizierungsfehler treten auf
@@ -503,7 +503,7 @@ Nach Änderung des Dienstkonto-Passworts schlägt die Authentifizierung fehl
 Die Server-Anmeldeinformationen werden bei der ersten Anmeldung ermittelt und, solange sich keine
 ``spnego.*``-Einstellung ändert, für die Laufzeit des Prozesses zwischengespeichert.
 Starten Sie |Fess| neu, nachdem Sie das Passwort des Dienstkontos in AD geändert oder die
-Keytab-Datei ersetzt haben. Eine Änderung einer ``spnego.*``-Einstellung erfordert dagegen keinen Neustart, egal ob sie auf der Administrationsseite gespeichert oder durch Bearbeiten von ``system.properties`` vorgenommen wird.
+Keytab-Datei ersetzt haben. Eine Änderung einer ``spnego.*``-Einstellung erfordert dagegen keinen Neustart, egal ob sie auf der Verwaltungsseite gespeichert oder durch Bearbeiten von ``system.properties`` vorgenommen wird.
 |Fess| vergleicht die Einstellungen bei jeder Anmeldung und baut SPNEGO nach einer Änderung bei der nächsten Anmeldung mit den neuen Werten neu auf.
 Ein Handshake, der während des Neuaufbaus läuft, kann einmal fehlschlagen; der Browser versucht es dann erneut.
 Verglichen werden nur die Einstellungen. Wenn Sie eine Keytab-Datei ersetzen oder nur den Inhalt von ``krb5.conf`` oder der Anmeldekonfigurationsdatei bearbeiten, ohne eine Einstellung zu ändern, ist daher weiterhin ein Neustart erforderlich, wie oben beschrieben.

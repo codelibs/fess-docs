@@ -27,7 +27,7 @@ Tragen Sie einen virtuellen Host pro Zeile im folgenden Format ein:
 .. list-table::
 
    * - *Headername*
-     - Name des HTTP-Request-Headers, der für die Auswertung verwendet wird. Normalerweise wird ``Host`` angegeben. Bei Zugriffen über einen Reverse-Proxy kann auch ``X-Forwarded-Host`` angegeben werden.
+     - Name des HTTP-Anfrage-Headers, der für die Auswertung verwendet wird. Normalerweise wird ``Host`` angegeben. Bei Zugriffen über einen Reverse-Proxy kann auch ``X-Forwarded-Host`` angegeben werden.
    * - *Headerwert*
      - Der im obigen Header enthaltene Hostname (bei Bedarf im Format ``Hostname:Portnummer``). Wenn der vom Client beim Zugriff gesendete Headerwert vollständig übereinstimmt (Groß-/Kleinschreibung wird nicht berücksichtigt), wird dieser virtuelle Host angewendet.
    * - *VirtuellerHostname*
@@ -42,7 +42,7 @@ Tragen Sie einen virtuellen Host pro Zeile im folgenden Format ein:
 
 .. note::
 
-   Die Auswertung erfolgt nicht durch Namensauflösung (DNS), sondern durch Zeichenkettenvergleich mit dem Wert des Request-Headers.
+   Die Auswertung erfolgt nicht durch Namensauflösung (DNS), sondern durch Zeichenkettenvergleich mit dem Wert des Anfrage-Headers.
    Der vom Browser gesendete ``Host``-Header enthält bei Standardports (HTTP: 80, HTTPS: 443) keine Portnummer; bei anderen Ports wird die Portnummer im Format ``Hostname:Portnummer`` mitgesendet.
    Wenn der Dienst daher über einen Nicht-Standardport erreichbar ist, muss die Portnummer explizit angegeben werden, z. B. ``Host:abc.example.com:8080=host1``.
 
@@ -59,7 +59,7 @@ Seitendesign pro virtuellem Host
 
 Um einem virtuellen Host einen eigenen Suchbildschirm zu geben, installieren Sie ein Theme, dessen ``name`` in ``theme.yml`` der virtuelle Hostname in Kleinbuchstaben ist (zum Beispiel ``host1``).
 Eine Anfrage, die dem virtuellen Host entspricht, wird mit diesem Theme ausgeliefert; jede andere Anfrage mit dem Standardtheme.
-Das Theme muss nicht als Standard festgelegt werden. Wie Sie ein Theme aus dem mitgelieferten erstellen, lesen Sie unter :ref:`theme-customize-bundled`; wie Sie es installieren, unter :doc:`../admin/theme-guide`.
+Das Theme muss nicht als Standard festgelegt werden. Wie Sie aus einem mitgelieferten Theme ein eigenes Theme erstellen, lesen Sie unter :ref:`theme-customize-bundled`; wie Sie es installieren, unter :doc:`../admin/theme-guide`.
 
 .. note::
 
@@ -92,4 +92,4 @@ Bei Zugriffen, die keinem virtuellen Host entsprechen (normaler Zugriff ohne kon
 Benutzer-Tags
 -------------
 
-Auch die Tags, die angemeldete Benutzer an Suchergebnisse vergeben (Meine Tags), folgen dem virtuellen Host, wenn die Tag-Funktion aktiviert ist. Ein auf einem virtuellen Host erstelltes Tag wird nur auf diesem virtuellen Host aufgelistet und kann nur dort verwendet werden. Eine Anfrage, die zu keinem virtuellen Host passt, sieht alle Tags. Ein Tag mit virtuellem Host wird nur an die Dokumente der Crawl-Einstellungen vergeben, die diesen virtuellen Host haben. Weitere Informationen finden Sie unter :doc:`../admin/tagtype-guide` und :doc:`../api/api-tag`.
+Auch die Tags, die angemeldete Benutzer an Suchergebnisse vergeben („Meine Tags“), folgen dem virtuellen Host, wenn die Tag-Funktion aktiviert ist. Ein auf einem virtuellen Host erstelltes Tag wird nur auf diesem virtuellen Host aufgelistet und kann nur dort verwendet werden. Eine Anfrage, die zu keinem virtuellen Host passt, sieht alle Tags. Ein Tag mit virtuellem Host wird nur an die Dokumente der Crawl-Konfigurationen vergeben, die diesen virtuellen Host haben. Weitere Informationen finden Sie unter :doc:`../admin/tagtype-guide` und :doc:`../api/api-tag`.

@@ -13,12 +13,12 @@ KI-Suchmodus (RAG: Retrieval-Augmented Generation) ist eine Funktion, die die |F
 
 In |Fess| 15.6 wurde die LLM-Funktion als ``fess-llm-*``-Plugin ausgelagert.
 Kerneinstellungen und LLM-anbieterspezifische Einstellungen werden in ``fess_config.properties`` vorgenommen,
-während die LLM-Anbieterauswahl (``rag.llm.name``) in ``system.properties`` oder über die Administrationsoberfläche konfiguriert wird.
+während die LLM-Anbieterauswahl (``rag.llm.name``) in ``system.properties`` oder über die Verwaltungsoberfläche konfiguriert wird.
 
 Suchpipeline
 ============
 
-Der KI-Suchmodus ruft seine Quelldokumente über die standardmäßige |Fess|-Suchpipeline (Rank Fusion) ab, wobei die üblichen rollen- und labelbasierten Zugriffskontrollen von |Fess| gelten. Standardmäßig handelt es sich dabei um eine Schlüsselwortsuche (BM25); das LLM sucht, rankt oder erzeugt selbst keine Dokumenten-Embeddings.
+Der KI-Suchmodus ruft seine Quelldokumente nicht über einen eigenen Vektorindex, sondern über die standardmäßige |Fess|-Suchpipeline (Rank Fusion) ab, wobei die üblichen rollen- und labelbasierten Zugriffskontrollen von |Fess| gelten. Standardmäßig handelt es sich dabei um eine Schlüsselwortsuche (BM25); das LLM sucht, rankt oder erzeugt selbst keine Dokumenten-Embeddings.
 
 Je nach Anfragetyp wird eine leicht unterschiedliche Pipeline ausgeführt:
 
@@ -39,7 +39,7 @@ KI-Suchmodus arbeitet mit dem folgenden mehrstufigen Ablauf.
 5. **Generierungsphase**: LLM generiert eine Antwort basierend auf den ausgewählten Dokumenten
 6. **Ausgabephase**: Rückgabe von Antwort und Quellinformationen an den Benutzer (mit Markdown-Rendering)
 
-Durch diesen Ablauf sind qualitativ hochwertigere Antworten möglich, die den Kontext besser verstehen als eine einfache Stichwortsuche.
+Durch diesen Ablauf sind qualitativ hochwertigere Antworten möglich, die den Kontext besser verstehen als eine einfache Schlüsselwortsuche.
 Die Query-Regenerierung verbessert die Antwortabdeckung, wenn die ursprüngliche Suchabfrage nicht optimal ist.
 
 Grundeinstellungen
@@ -51,21 +51,21 @@ Kerneinstellungen (fess_config.properties)
 -------------------------------------------
 
 Grundlegende Einstellungen zur Aktivierung der KI-Suchmodus-Funktion.
-Konfiguration in ``app/WEB-INF/classes/fess_config.properties``.
+Die Konfiguration erfolgt in ``app/WEB-INF/classes/fess_config.properties``.
 
 ::
 
     # KI-Suchmodus-Funktion aktivieren
     rag.chat.enabled=true
 
-Anbieterauswahl (system.properties / Administrationsoberfläche)
-----------------------------------------------------------------------
+Anbietereinstellungen (system.properties / Verwaltungsoberfläche)
+-----------------------------------------------------------------
 
-Die Auswahl des LLM-Anbieters erfolgt über die Administrationsoberfläche oder in ``system.properties``.
+Die Auswahl des LLM-Anbieters erfolgt über die Verwaltungsoberfläche oder in ``system.properties``.
 
-**Konfiguration über die Administrationsoberfläche**:
+**Konfiguration über die Verwaltungsoberfläche**:
 
-Wählen Sie den gewünschten LLM-Anbieter in der Einstellungsmaske unter Administration > System > Allgemein.
+Wählen Sie den gewünschten LLM-Anbieter in der Einstellungsmaske unter Verwaltungsoberfläche > System > Allgemein.
 
 **Konfiguration in system.properties**:
 
@@ -95,7 +95,7 @@ in OpenSearch persistiert). Die Konfigurationspfade unterscheiden sich, daher ni
    * - Eigenschaft
      - Familie
      - Übergabe via Docker / JVM-Optionen
-     - Admin-UI
+     - Verwaltungsoberfläche
    * - ``rag.chat.enabled``
      - FessConfig
      - ``-Dfess.config.rag.chat.enabled=true``
@@ -357,7 +357,7 @@ Gesprächsverlaufsmodus
    * - Modus
      - Beschreibung
    * - ``smart_summary``
-     - (Standard) Der Antwortkörper wird aus dem Verlauf weggelassen; pro Turn werden nur die vergangene Suchabfrage und die referenzierten Dokumenttitel (maximal ``rag.chat.history.titles.max.count`` Einträge) gespeichert
+     - (Standard) Der Antworttext wird aus dem Verlauf weggelassen; pro Turn werden nur die vergangene Suchabfrage und die referenzierten Dokumenttitel (maximal ``rag.chat.history.titles.max.count`` Einträge) gespeichert
    * - ``full``
      - Behält die gesamte Antwort unverändert bei
    * - ``source_titles``
@@ -371,7 +371,7 @@ Gesprächsverlaufsmodus
 
 .. note::
 
-   Im ``smart_summary``-Modus wird der Antwortkörper durch die Suchabfrage und die referenzierten Titel ersetzt, um den Kontext effizient zu bewahren und den Tokenverbrauch zu reduzieren.
+   Im ``smart_summary``-Modus wird der Antworttext durch die Suchabfrage und die referenzierten Titel ersetzt, um den Kontext effizient zu bewahren und den Tokenverbrauch zu reduzieren.
    Benutzer- und Assistentennachrichtenpaare werden als Turns gruppiert und innerhalb eines Zeichenbudgets optimal gepackt.
    Die maximale Zeichenzahl für Verlauf und Zusammenfassung wird durch die ``LlmClient``-Implementierung jedes ``fess-llm-*``-Plugins gesteuert.
 
@@ -419,7 +419,7 @@ Die Chat-API stellt die folgenden drei Endpunkte bereit.
      - Konversationsverlauf einer Chat-Sitzung löschen
 
 Anfragen werden als JSON-Body mit ``Content-Type: application/json`` gesendet.
-Zustandsändernde Anfragen (``POST`` / ``DELETE``) erfordern den CSRF-Token (``X-Fess-CSRF-Token``-Header).
+Zustandsändernde Anfragen (``POST`` / ``DELETE``) erfordern das CSRF-Token (``X-Fess-CSRF-Token``-Header).
 Antworten sind im gemeinsamen ``response``-Envelope enthalten.
 
 .. note::
@@ -446,7 +446,7 @@ Anfrage-Body (JSON):
      - Benutzernachricht
    * - ``session_id``
      - Nein
-     - Sitzungs-ID (zur Fortsetzung eines Gesprächs). Wird weggelassen, erstellt der Server eine Sitzung und gibt sie in der Antwort zurück
+     - Sitzungs-ID (zur Fortsetzung eines Gesprächs). Bei Auslassung erstellt der Server eine Sitzung und gibt sie in der Antwort zurück
    * - ``fields``
      - Nein
      - Optionale Filterfelder für den Abrufschritt (object)
@@ -539,7 +539,7 @@ SSE-Ereignisse:
    * - ``done``
      - Verarbeitung abgeschlossen (``{ session_id, html_content? }``). ``html_content`` enthält den als Markdown gerenderten HTML-String
    * - ``error``
-     - Terminaler Stream-Fehler mitten im Stream (``{ phase?, message, error_code }``). Liefert spezifische Meldungen für Timeout, Kontextlängenüberschreitung, Modell nicht gefunden, ungültige Antwort und Verbindungsfehler
+     - Abschließender Fehler mitten im Stream (``{ phase?, message, error_code }``). Umfasst u. a. Timeout, Überschreitung der Kontextlänge, Modell nicht gefunden, ungültige Antwort und Verbindungsfehler
 
 Sitzung löschen
 ---------------
@@ -576,7 +576,7 @@ Gespräch fortsetzen
 
 - Sie können das Gespräch innerhalb derselben Chat-Sitzung fortsetzen
 - Antworten berücksichtigen den Kontext früherer Fragen
-- Klicken Sie auf "Neuer Chat", um die Sitzung zurückzusetzen
+- Klicken Sie auf „Neuer Chat“, um die Sitzung zurückzusetzen
 
 .. _rag-summary:
 
@@ -601,7 +601,7 @@ KI-Zusammenfassung aktivieren
 
 3. Verwenden Sie ein Theme, das sie unterstützt, und prüfen Sie, dass ``features.ai_summary_enabled`` von ``GET /api/v2/ui/config`` ``true`` ist.
 
-``rag.summary.enabled`` ist eine Eigenschaft der FessConfig-Familie und lässt sich nicht in der Administrationsoberfläche setzen. Solange sie aktiviert ist, schreibt |Fess| beim Start eine Warnung in ``fess.log`` (siehe :doc:`experimental-features`). Die Verfügbarkeitsprüfung des LLM wird auch dann ausgeführt, wenn ``rag.chat.enabled`` auf ``false`` steht.
+``rag.summary.enabled`` ist eine Eigenschaft der FessConfig-Familie und lässt sich nicht in der Verwaltungsoberfläche setzen. Solange sie aktiviert ist, schreibt |Fess| beim Start eine Warnung in ``fess.log`` (siehe :doc:`experimental-features`). Die Verfügbarkeitsprüfung des LLM wird auch dann ausgeführt, wenn ``rag.chat.enabled`` auf ``false`` steht.
 
 Einstellungen der KI-Zusammenfassung
 ------------------------------------
@@ -614,7 +614,7 @@ Die folgenden Einstellungen werden in ``fess_config.properties`` vorgenommen.
 
    * - Eigenschaft
      - Beschreibung
-     - Standardwert
+     - Standard
    * - ``rag.summary.enabled``
      - Aktiviert die KI-Zusammenfassung (``POST /api/v2/search/summary``). Ein LLM muss mit ``rag.llm.name`` konfiguriert sein; ``rag.chat.enabled`` ist nicht erforderlich.
      - ``false``
@@ -685,7 +685,7 @@ und der Aufruf von ``/chat`` leitet zur Startseite zurück.
 3. Stimmt ``rag.llm.name`` mit dem installierten Plugin überein?
 
    - Standardwert ist ``ollama``. Ist nur das Gemini-Plugin installiert, muss explizit ``gemini`` (bzw. ``openai``) gesetzt werden
-   - Methode (a): ``rag.llm.name`` unter Administration > System > Allgemein (Abschnitt „KI-Suche“) bearbeiten und speichern
+   - Methode (a): ``rag.llm.name`` unter Verwaltungsoberfläche > System > Allgemein (Abschnitt „KI-Suche“) bearbeiten und speichern
    - Methode (b): ``-Dfess.system.rag.llm.name=gemini`` in ``FESS_JAVA_OPTS`` beim Start. Wirkt nur als initialer Default, bevor ein Wert in OpenSearch persistiert wurde
 
 4. Erscheint im Startprotokoll wiederholt ein WARN wie ``[LLM] LlmClient not found. componentName=ollamaLlmClient``?
@@ -694,20 +694,20 @@ und der Aufruf von ``/chat`` leitet zur Startseite zurück.
    - Das Setzen von ``rag.llm.name`` auf den tatsächlich verwendeten Anbieter behebt es
    - Analog zeigt ``componentName=geminiLlmClient`` an, dass ``rag.llm.name=gemini`` gesetzt, ``fess-llm-gemini`` aber nicht installiert ist
 
-5. Ist der anbieterspezifische API-Key konfiguriert?
+5. Ist der anbieterspezifische API-Schlüssel konfiguriert?
 
    - Wenn ``rag.llm.gemini.api.key`` / ``rag.llm.openai.api.key`` leer ist, liefert ``checkAvailabilityNow`` ``false`` und der KI-Suchmodus ist deaktiviert
    - Mit DEBUG auf ``org.codelibs.fess.llm.gemini`` in ``log4j2.xml`` erscheinen Meldungen wie ``[LLM:GEMINI] Gemini is not available. apiKey is blank``
    - Bei ``bedrock`` muss entweder ``rag.llm.bedrock.api.key`` gesetzt sein, oder es müssen AWS-Zugangsdaten verfügbar sein; mit DEBUG auf ``org.codelibs.fess.llm.bedrock`` sehen Sie, warum die Zugangsdaten nicht aufgelöst werden konnten
 
-6. Kann der Fess-Host den LLM-Anbieter erreichen?
+6. Ist eine Netzwerkverbindung zum LLM-Anbieter möglich?
 
    - Bei Cloud-APIs (Gemini / OpenAI / Bedrock) muss der Container Internetzugriff haben
    - Bei Proxy-Nutzung konfigurieren Sie ``http.proxy.host`` / ``http.proxy.port`` (bei Bedarf ``http.proxy.username`` / ``http.proxy.password``) in ``fess_config.properties``. In Docker-Umgebungen fügen Sie ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` zu ``FESS_JAVA_OPTS`` hinzu (seit |Fess| 15.6.1 verwenden die LLM-Clients die gemeinsame Proxy-Konfiguration von |Fess|)
 
 .. note::
 
-   Die Seite "Allgemein" enthält keine Checkbox für ``rag.chat.enabled`` (per Design).
+   Die Seite „Allgemein“ in der Verwaltungsoberfläche enthält keine Checkbox für ``rag.chat.enabled`` (per Design).
    Diese FessConfig-Eigenschaft kann nur über ``fess_config.properties`` oder
    ``-Dfess.config.rag.chat.enabled=true`` gesetzt werden.
 

@@ -96,7 +96,7 @@ Variablendeklaration
     let count = 100;
 
     // const (nicht neu zuweisbare Konstante)
-    const title = "Dokumenttitel";
+    const title = "Document Title";
     const pageNum = 1;
 
 Zeichenkettenoperationen
@@ -110,12 +110,12 @@ Zeichenkettenoperationen
 
     // Mehrzeilige Zeichenketten (Template-Literal)
     const content = `
-    Dies ist eine
-    mehrzeilige Zeichenkette
+    This is a
+    multi-line string
     `;
 
     // Ersetzung (mit regulärem Ausdruck; ECMAScript 6 kennt kein String#replaceAll)
-    title.replace(/alt/g, "neu")
+    title.replace(/old/g, "new")
     title.replace(/\s+/g, " ")  // Aufeinanderfolgende Leerzeichen zusammenfassen
 
     // Teilen und Verbinden
@@ -357,7 +357,7 @@ Dateioperationen
 ::
 
     const content = new java.lang.String(
-        java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("/pfad/zur/datei.txt")));
+        java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("/path/to/file.txt")));
 
 HTTP-Kommunikation
 --------------------

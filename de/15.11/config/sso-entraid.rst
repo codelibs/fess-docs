@@ -11,7 +11,7 @@ Durch die Verwendung der Entra ID-Authentifizierung können Benutzerinformatione
 .. note::
    Die Unterstützung für die Entra ID-Authentifizierung kommt aus dem Plugin
    ``fess-sso-entraid``, das nicht Teil der Distribution ist. Installieren Sie es über die
-   Seite **System > Plugin** in der Administrationsoberfläche oder mit
+   Seite **System > Plugin** in der Verwaltungsoberfläche oder mit
    ``bin/fess-setup install plugin fess-sso-entraid``.
    Bis dahin wird eine Anfrage an ``/sso/`` mit ``sso.type=entraid`` (oder dem alten ``aad``)
    nur zur Anmeldeseite zurückgeleitet.
@@ -42,7 +42,7 @@ Informationen zur Integration mit der rollenbasierten Suche finden Sie unter :do
 .. note::
    Die |Fess|-Anmeldesitzung endet nicht, wenn die von Entra ID ausgestellten Token ablaufen. Die Anmeldung besteht, bis sich der Benutzer abmeldet, das Sitzungs-Timeout erreicht ist oder Entra ID die Erneuerung der Token verweigert. Bei SAML ist das anders: Die Sitzung endet mit der Sitzung des IdP (siehe :doc:`sso-saml`).
 
-   |Fess| erneuert die Token, wenn das Zugriffstoken kurz vor dem Ablauf steht. Verweigert Entra ID die Erneuerung – das Aktualisierungstoken wurde widerrufen, das Konto wurde deaktiviert, sein Passwort wurde zurückgesetzt, seine Anmeldung wurde blockiert, oder Entra ID verlangt aus einem Richtliniengrund wie bedingtem Zugriff oder einer Richtlinie zur Anmeldehäufigkeit eine erneute Anmeldung –, beendet |Fess| die Anmeldesitzung bei der nächsten Anfrage, auf der Suchseite, bei ``/api/v2`` und in der Administration gleichermaßen, und der Benutzer meldet sich erneut über Entra ID an. Schlägt die Erneuerung aus einem anderen Grund fehl, etwa wegen einer Zeitüberschreitung oder eines nicht erreichbaren Endpunkts, endet die Sitzung nicht.
+   |Fess| erneuert die Token, wenn das Zugriffstoken kurz vor dem Ablauf steht. Verweigert Entra ID die Erneuerung – das Aktualisierungstoken wurde widerrufen, das Konto wurde deaktiviert, sein Passwort wurde zurückgesetzt, seine Anmeldung wurde blockiert, oder Entra ID verlangt aus einem Richtliniengrund wie bedingtem Zugriff oder einer Richtlinie zur Anmeldehäufigkeit eine erneute Anmeldung –, beendet |Fess| die Anmeldesitzung bei der nächsten Anfrage, auf der Suchseite, bei ``/api/v2`` und in der Verwaltungsoberfläche gleichermaßen, und der Benutzer meldet sich erneut über Entra ID an. Schlägt die Erneuerung aus einem anderen Grund fehl, etwa wegen einer Zeitüberschreitung oder eines nicht erreichbaren Endpunkts, endet die Sitzung nicht.
 
 .. note::
    Wenn Sie mehrere Knoten betreiben, setzen Sie die Umgebungsvariable ``FESS_SESSION_STORE=opensearch``, um die HTTP-Sitzung zwischen ihnen zu teilen; eine auf einem Knoten begonnene Anmeldung kann dann auf einem anderen abgeschlossen werden. Aktualisieren Sie das Plugin auf jedem Knoten auf 15.11, bevor Sie dies aktivieren: Ein Plugin 15.9.0 teilt den Anmeldestatus nicht, und ein Benutzer, der zu einem anderen Knoten zurückkehrt, bleibt anonym. Ohne gemeinsame Sitzung binden Sie jede Sitzung am Load Balancer an einen Knoten. Eine Sitzung, die auf einem anderen Knoten als dem verwendet wird, der die Anmeldung verarbeitet hat, kann dort nicht erfahren, dass Entra ID die Erneuerung der Token verweigert hat, und wird auf diesem Knoten nicht beendet. Auch mit gemeinsamer Sitzung wird ein Benutzer erst dann darin gespeichert, wenn die Gruppen- und Rollenmitgliedschaften aufgelöst sind (oder die Abfrage fehlgeschlagen ist); bis dahin behandelt jeder andere Knoten die Sitzung als nicht angemeldet. Konfigurieren Sie deshalb weiterhin die Sitzungsaffinität (Sticky Sessions anhand des Cookies ``JSESSIONID``) am Load Balancer.
@@ -185,7 +185,7 @@ Die folgenden Einstellungen können bei Bedarf hinzugefügt werden.
    und wendet sie bei jeder späteren Auflösung erneut an, sodass Microsoft Graph sie nie wieder
    entzieht. Tragen Sie insbesondere niemals die |Fess|-Administratorrolle — bei ausgeliefertem
    ``authentication.admin.roles`` also ``admin`` — in ``entraid.default.roles`` ein: Das gewährt
-   jedem Benutzer im Mandanten dauerhaften Zugriff auf die Verwaltungsseiten.
+   jedem Benutzer im Mandanten dauerhaften Zugriff auf die Verwaltungsoberfläche.
 
 Konfiguration auf der Entra ID-Seite
 ====================================
@@ -210,7 +210,7 @@ App-Registrierung im Azure Portal
       * - Name
         - Beliebiger Name (z.B. Fess SSO)
       * - Unterstützte Kontotypen
-        - "Nur Konten in diesem Organisationsverzeichnis"
+        - „Nur Konten in diesem Organisationsverzeichnis“
       * - Plattform
         - Web
       * - Umleitungs-URI
@@ -244,7 +244,7 @@ Konfigurieren der API-Berechtigungen
 
 4. Wählen Sie **Delegierte Berechtigungen**
 
-5. Fügen Sie die folgende Berechtigung hinzu:
+5. Fügen Sie die folgenden Berechtigungen hinzu:
 
    - ``User.Read`` - Erforderlich zum Abrufen der Gruppenmitgliedschaften des angemeldeten Benutzers (``/me/memberOf``). Wird beim Erstellen der App-Registrierung standardmäßig erteilt
    - ``GroupMember.Read.All`` - Erforderlich zum Lesen von Gruppenattributen wie dem Gruppennamen und zum Auflösen verschachtelter Gruppen
@@ -265,7 +265,7 @@ Konfigurieren der API-Berechtigungen
 
 .. note::
    Die oben genannten Berechtigungen decken den ``displayName`` einer Verzeichnisrolle nicht ab:
-   Microsoft Graph gibt ihn als null zurück. ``displayName`` in ``entraid.permission.fields``
+   Microsoft Graph gibt ihn nicht zurück. ``displayName`` in ``entraid.permission.fields``
    bewirkt daher für eine Verzeichnisrolle nichts, und nur die ID (GUID) der Rolle wird zu einer
    Berechtigung. Um Rollennamen als Berechtigungswerte zu verwenden, erteilen Sie zusätzlich
    ``RoleManagement.Read.Directory`` (oder ``Directory.Read.All``).
@@ -281,8 +281,8 @@ Zu erhaltende Informationen
 
 Die folgenden Informationen werden für die Fess-Konfiguration verwendet:
 
-- **Anwendungs-(Client-)ID**: Auf der Übersichtsseite als "Anwendungs-(Client-)ID" aufgeführt
-- **Mandanten-ID**: Auf der Übersichtsseite als "Verzeichnis-(Mandanten-)ID" oder im Format ``xxx.onmicrosoft.com`` aufgeführt
+- **Anwendungs-(Client-)ID**: Auf der Übersichtsseite als „Anwendungs-(Client-)ID“ aufgeführt
+- **Mandanten-ID**: Auf der Übersichtsseite als „Verzeichnis-(Mandanten-)ID“ oder im Format ``xxx.onmicrosoft.com`` aufgeführt
 - **Clientgeheimniswert**: Der in Zertifikate & Geheimnisse erstellte Wert
 
 Gruppen- und Rollenzuordnung
@@ -383,7 +383,7 @@ Rückkehr zu |Fess| nach der Authentifizierung nicht möglich
   websiteübergreifenden POST des Callbacks; mit ``none`` über einfaches HTTP speichert der Browser
   dieses Cookie überhaupt nicht, da ``none`` das Attribut ``Secure`` voraussetzt. In beiden Fällen
   schlägt die Anmeldung genau einmal fehl: Der Browser kehrt zur Anmeldeseite zurück und zeigt
-  "SSO-Anmeldevorgang fehlgeschlagen.", und im Protokoll erscheint eine Warnung mit dem Wortlaut
+  „SSO-Anmeldevorgang fehlgeschlagen.“, und im Protokoll erscheint eine Warnung mit dem Wortlaut
   ``Failed to process SSO login: could not validate state``
 
 Authentifizierungsfehler treten auf

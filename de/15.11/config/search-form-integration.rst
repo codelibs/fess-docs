@@ -93,7 +93,7 @@ Die wichtigsten Optionen, die für ``suggestor`` angegeben werden können, sind 
    * - ``listDeselectedCssInfo``
      - Das auf nicht ausgewählte Kandidaten angewendete CSS (optional).
 
-Geben Sie für "z-index" einen Wert an, der sich nicht mit anderen Elementen überschneidet.
+Geben Sie für „z-index“ einen Wert an, der sich nicht mit anderen Elementen überschneidet.
 
 .. note::
     Wenn das Suchformular auf einer Seite platziert wird, deren Domain sich vom |Fess|-Server unterscheidet, wird die Anfrage an die Vorschlags-API zu einer Cross-Origin-Anfrage.

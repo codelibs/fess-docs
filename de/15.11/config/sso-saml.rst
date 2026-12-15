@@ -10,10 +10,10 @@ Durch die Verwendung von SAML-Authentifizierung können Benutzerinformationen, d
 
 .. note::
    Die Unterstützung für die SAML-Authentifizierung kommt aus dem Plugin ``fess-sso-saml``,
-   das nicht Teil der Distribution ist. Installieren Sie es über die Seite **System > Plugin**
-   in der Administrationsoberfläche oder mit ``bin/fess-setup install plugin fess-sso-saml``.
+   das nicht Teil der Distribution ist. Installieren Sie es über die Seite „System > Plugin“
+   in der Verwaltungsoberfläche oder mit ``bin/fess-setup install plugin fess-sso-saml``.
    Das Plugin verarbeitet SAML-Nachrichten mit der SAML-Bibliothek `saml4j <https://github.com/codelibs/saml4j>`__.
-   Bis dahin wird eine Anfrage an ``/sso/`` mit ``sso.type=saml`` nur zur Anmeldeseite
+   Bis zur Installation wird eine Anfrage an ``/sso/`` mit ``sso.type=saml`` nur zur Anmeldeseite
    zurückgeleitet.
 
 Funktionsweise der SAML-Authentifizierung
@@ -35,9 +35,9 @@ Bei der SAML-Authentifizierung fungiert |Fess| als SP (Service Provider) und arb
    keine zugehörige AuthnRequest und wird abgelehnt. Wenn Sie auf der IdP-Seite eine Kachel
    anlegen, lassen Sie diese auf den |Fess|-Endpunkt ``/sso/`` verweisen.
 
-   Beachten Sie: In 15.7 funktionierte eine IdP-initiierte Anmeldung zufällig, wenn
+   Beachten Sie: In 15.7 funktionierte eine IdP-initiierte Anmeldung faktisch, wenn
    ``tomcat.sameSiteCookies=none`` gesetzt war. |Fess| schickte die nicht zuordenbare Antwort an den
-   IdP zurück, und der IdP lieferte sofort eine angeforderte Assertion. In 15.8 erfolgt dieses
+   IdP zurück, und der IdP lieferte sofort die Assertion einer SP-initiierten Anmeldung. In 15.8 erfolgt dieses
    Zurückschicken nicht mehr, sodass die IdP-initiierte Anmeldung nicht funktioniert.
 
 Für die Integration mit rollenbasierter Suche siehe :doc:`security-role`.
@@ -57,7 +57,7 @@ Voraussetzungen
 - |Fess| ist über HTTPS erreichbar (erforderlich für Produktionsumgebungen)
 - Sie haben die Berechtigung, |Fess| als SP beim IdP zu registrieren
 
-Unterstützte IdP-Beispiele:
+Beispiele für unterstützte IdPs:
 
 - Microsoft Entra ID (Azure AD)
 - Okta
@@ -79,9 +79,9 @@ Um die SAML-Authentifizierung zu aktivieren, fügen Sie die folgende Einstellung
     sso.type=saml
 
 .. note::
-   ``sso.type`` und die grundlegenden SAML-Einstellungen (IdP-Informationen, SP-Informationen, Benutzerattribut-Zuordnung) können auch über die Administrationsseite „System > Allgemein“ konfiguriert werden.
-   Im Admin-Bereich vorgenommene Änderungen werden in ``system.properties`` gespeichert und bleiben nach einem Neustart erhalten.
-   Sicherheitseinstellungen wie Signierung/Verschlüsselung sowie das SP-Zertifikat und der private Schlüssel können jedoch nicht über die Administrationsseite konfiguriert werden und müssen direkt in ``system.properties`` eingetragen oder wie unten beschrieben angegeben werden.
+   ``sso.type`` und die grundlegenden SAML-Einstellungen (IdP-Informationen, SP-Informationen, Benutzerattribut-Zuordnung) können auch über die Verwaltungsseite „System > Allgemein“ konfiguriert werden.
+   In der Verwaltungsoberfläche vorgenommene Änderungen werden in ``system.properties`` gespeichert und bleiben nach einem Neustart erhalten.
+   Sicherheitseinstellungen wie Signierung/Verschlüsselung sowie das SP-Zertifikat und der private Schlüssel können jedoch nicht über die Verwaltungsseite konfiguriert werden und müssen direkt in ``system.properties`` eingetragen oder wie unten beschrieben angegeben werden.
 
 .. note::
    Ein ``saml.*``-Schlüssel, den ``system.properties`` nicht enthält, wird auch aus der Option ``-Dfess.system.<key>``
@@ -187,7 +187,7 @@ Konfigurieren Sie die von Ihrem IdP erhaltenen Informationen.
      - IdP SSO-Service-URL
      - (Erforderlich)
    * - ``saml.idp.x509cert``
-     - IdP-Signatur X.509-Zertifikat (Base64-codiert, ohne Zeilenumbrüche)
+     - X.509-Zertifikat des IdP für Signaturen (Base64-codiert, ohne Zeilenumbrüche)
      - (Erforderlich)
    * - ``saml.idp.single_logout_service.url``
      - IdP SLO-Service-URL
@@ -332,27 +332,13 @@ und jedes Keycloak-Konto besitzt mehrere Standard-Realm-Rollen. In |Fess| ist da
 Sicherheitskonfiguration
 ========================
 
-Für die folgenden Sicherheitseinstellungen hat die Administrationsseite kein Feld. Tragen Sie sie in ``system.properties`` ein oder geben Sie sie wie oben beschrieben über eine JVM-Option oder eine Umgebungsvariable an.
+Für die folgenden Sicherheitseinstellungen hat die Verwaltungsseite kein Feld. Tragen Sie sie in ``system.properties`` ein oder geben Sie sie wie oben beschrieben über eine JVM-Option oder eine Umgebungsvariable an.
 
 .. note::
    Wenn Einstellungen bestehen bleiben, die die Standardwerte abschwächen (``saml.security.want_logout_signed=false``
    bei konfiguriertem Single Logout, ``saml.security.allow_deprecated_alg=true`` oder
    ``saml.security.allow_rsa_1_5=true``), wird beim Laden der SAML-Einstellungen eine
    Warnung ``Insecure SAML settings: ...`` in das Protokoll geschrieben.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 35 45 20
-
-   * - Eigenschaft
-     - Beschreibung
-     - Standard
-   * - ``saml.session.end_with_idp``
-     - Die |Fess|-Anmeldung beenden, wenn die IdP-Sitzung endet, und zwar zum ``SessionNotOnOrAfter`` der Assertion plus ``saml.security.clock_drift``. ``false`` schaltet dies ab
-     - ``true``
-
-.. note::
-   Die Einstellung hat keine Wirkung, wenn der IdP kein ``SessionNotOnOrAfter`` sendet. Wenn der IdP seine Sitzung auf eine kurze Zeit begrenzt (der Standard in Keycloak ist 10 Stunden), können Benutzer früher als bisher abgemeldet werden. Eine Abmeldung am IdP beendet die |Fess|-Anmeldung nicht vor diesem Zeitpunkt. Endet die Anmeldung auf diese Weise, wird im Audit-Protokoll ein ``SESSION_END``-Eintrag mit dem Grund ``idp_session_ended`` geschrieben (siehe :doc:`../install/security`).
 
 Signatureinstellungen
 ---------------------
@@ -397,6 +383,20 @@ Signatureinstellungen
    Der Single-Logout-Dienst (``/sso/logout``) akzeptiert die Redirect-Bindung (GET) und die POST-Bindung.
    Registrieren Sie die URL ``/sso/logout`` auch für die POST-Bindung auf der IdP-Seite; eine LogoutResponse,
    die der IdP an den Assertion Consumer Service postet, wird nicht erkannt.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 45 20
+
+   * - Eigenschaft
+     - Beschreibung
+     - Standard
+   * - ``saml.session.end_with_idp``
+     - Die |Fess|-Anmeldung beenden, wenn die IdP-Sitzung endet, und zwar zum ``SessionNotOnOrAfter`` der Assertion plus ``saml.security.clock_drift``. ``false`` schaltet dies ab
+     - ``true``
+
+.. note::
+   Die Einstellung hat keine Wirkung, wenn der IdP kein ``SessionNotOnOrAfter`` sendet. Wenn der IdP seine Sitzung auf eine kurze Zeit begrenzt (der Standard in Keycloak ist 10 Stunden), können Benutzer früher als bisher abgemeldet werden. Eine Abmeldung am IdP beendet die |Fess|-Anmeldung nicht vor diesem Zeitpunkt. Endet die Anmeldung auf diese Weise, wird im Audit-Protokoll ein ``SESSION_END``-Eintrag mit dem Grund ``idp_session_ended`` geschrieben (siehe :doc:`../install/security`).
 
 Verschlüsselungseinstellungen
 -----------------------------
@@ -483,7 +483,7 @@ Die folgenden Eigenschaften werden ignoriert. Eine einzelne Warnung, die sie nen
    :widths: 45 55
 
    * - Eigenschaft
-     - Jetzt
+     - Aktuelle Behandlung
    * - ``saml.security.reject_deprecated_alg``
      - SHA-1-Signaturen werden standardmäßig abgelehnt; ``saml.security.allow_deprecated_alg=true`` akzeptiert sie
    * - ``saml.security.allowed_key_transport_algorithms``
@@ -536,7 +536,7 @@ Nachfolgend finden Sie ein minimales Konfigurationsbeispiel zur Überprüfung in
     # SP-Konfiguration
     saml.sp.base.url=https://fess.example.com
 
-    # IdP-Konfiguration (Werte aus der IdP-Administrationskonsole setzen)
+    # IdP-Konfiguration (Werte aus der Verwaltungsoberfläche des IdP setzen)
     saml.idp.entityid=https://idp.example.com/saml/metadata
     saml.idp.single_sign_on_service.url=https://idp.example.com/saml/sso
     saml.idp.x509cert=MIIDpDCCAoygAwIBAgI...(Base64-codiertes Zertifikat)

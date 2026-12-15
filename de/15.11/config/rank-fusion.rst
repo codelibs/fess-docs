@@ -168,7 +168,7 @@ Rank Fusion in der Suchmaschine
    Diese Funktion ist experimentell. Sie kann in einer zukünftigen Version inkompatibel geändert oder entfernt werden (siehe :doc:`experimental-features`). Wenn Ihnen etwas auffällt, lassen Sie es uns bitte im Forum oder auf anderem Weg wissen.
 
 Mit ``rank.fusion.engine.enabled=true`` führt OpenSearch statt |Fess| die Fusion durch. Die
-Anfragen der Sucher werden zu einer einzigen Suchanfrage (einer ``hybrid``-Abfrage)
+Abfragen der Sucher werden zu einer einzigen Suchanfrage (einer ``hybrid``-Abfrage)
 zusammengefasst, und eine OpenSearch-Such-Pipeline normalisiert und kombiniert die Scores. Da die
 Fusion in einer einzigen Anfrage erfolgt, beziehen sich auch die Gesamttrefferzahl und die
 Facettenzahlen auf die fusionierte Ergebnismenge.
@@ -239,15 +239,15 @@ die nächste Suche wird wieder von der Suchmaschine fusioniert.
 Beachten Sie Folgendes, wenn die Suchmaschine die Fusion durchführt.
 
 - ``rank.fusion.timeout`` gilt für die Zeit, die die anderen Sucher als der Hauptsucher zum
-  Aufbau ihrer Anfragen benötigen. Der semantische Sucher berechnet beim Aufbau seiner Anfrage das
-  Embedding der Anfrage; ein langsamer oder nicht antwortender Embedding-Anbieter hält die Suche
-  daher höchstens bis ``rank.fusion.timeout`` auf. Ein Sucher, der seine Anfrage bis dahin nicht
+  Aufbau ihrer Abfragen benötigen. Der semantische Sucher berechnet beim Aufbau seiner Abfrage das
+  Embedding der Abfrage; ein langsamer oder nicht antwortender Embedding-Anbieter hält die Suche
+  daher höchstens bis ``rank.fusion.timeout`` auf. Ein Sucher, der seine Abfrage bis dahin nicht
   aufgebaut hat oder bei deren Aufbau fehlgeschlagen ist, wird bei dieser Suche ausgelassen, und
   die Ergebnisse werden als unvollständig gekennzeichnet (bei Ablauf der Zeit zusätzlich als
   Zeitüberschreitung).
 - ``rank.fusion.window_size`` wird nur verwendet, wenn |Fess| die Fusion durchführt. Führt die
   Suchmaschine die Fusion durch, wird der Thread-Pool von ``rank.fusion.threads`` für den Aufbau
-  der Anfragen der anderen Sucher als des Hauptsuchers verwendet.
+  der Abfragen der anderen Sucher als des Hauptsuchers verwendet.
 - Eine fusionierte Suche kann höchstens ``rank.fusion.pagination_depth`` Ergebnisse durchblättern,
   weil die Suchmaschine nur die ersten ``rank.fusion.pagination_depth`` Ergebnisse jedes Suchers pro
   Shard fusioniert. Seitenanzahl, Link zur nächsten Seite und Seitennummern enden dort, und eine
@@ -427,7 +427,7 @@ Verarbeitungszeit
    unvollständig (Zeitüberschreitung) gekennzeichnet. Auf den Hauptsucher wird stets gewartet.
    Bei ``0`` oder kleiner wird ohne Begrenzung gewartet. Führt die Suchmaschine die Fusion durch,
    gilt diese Einstellung für die Zeit, die die anderen Sucher als der Hauptsucher zum Aufbau
-   ihrer Anfragen benötigen (siehe :ref:`rank-fusion-engine`).
+   ihrer Abfragen benötigen (siehe :ref:`rank-fusion-engine`).
 
 Verhalten bei Fehlern eines Suchers
 ===================================

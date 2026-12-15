@@ -13,11 +13,11 @@ Rate-Limiting wird in folgenden Szenarien angewendet:
 - Alle HTTP-Anfragen einschließlich Such-API und KI-Suchmodus-API (``RateLimitFilter``)
 - Crawler-Anfragen (Steuerung über Crawl-Konfiguration)
 
-HTTP-Anfrage-Ratenbegrenzung
-============================
+Rate-Limiting für HTTP-Anfragen
+===============================
 
 Sie können die Anzahl der HTTP-Anfragen an |Fess| pro IP-Adresse begrenzen.
-Diese Begrenzung gilt für alle HTTP-Anfragen einschließlich Such-API, KI-Suchmodus-API, Admin-Seiten usw.
+Diese Begrenzung gilt für alle HTTP-Anfragen einschließlich Such-API, KI-Suchmodus-API, Verwaltungsoberfläche usw.
 
 Konfiguration
 -------------
@@ -49,7 +49,7 @@ Rate-Limiting im KI-Suchmodus
 =============================
 
 Die KI-Suchmodus-Funktionalität verfügt über Rate-Limiting zur Kontrolle von LLM-API-Kosten und Ressourcenverbrauch.
-Für den KI-Suchmodus gilt zusätzlich zur oben beschriebenen HTTP-Anfrage-Ratenbegrenzung eine eigene, KI-Suchmodus-spezifische Ratenbegrenzung.
+Für den KI-Suchmodus gilt zusätzlich zum oben beschriebenen Rate-Limiting für HTTP-Anfragen ein eigenes, KI-Suchmodus-spezifisches Rate-Limiting.
 
 KI-Suchmodus-spezifische Rate-Limiting-Einstellungen finden Sie unter :doc:`rag-chat`.
 
@@ -65,7 +65,7 @@ Sie können Anfrage-Intervalle konfigurieren, um zu verhindern, dass der Crawler
 Web-Crawl-Konfiguration
 -----------------------
 
-Konfigurieren Sie Folgendes in der Verwaltungsoberfläche unter "Crawler" -> "Web":
+Konfigurieren Sie Folgendes in der Verwaltungsoberfläche unter „Crawler“ → „Web“:
 
 - **Intervall**: Wartezeit zwischen Anfragen (Millisekunden)
 - **Anzahl der Threads**: Anzahl paralleler Crawler-Threads

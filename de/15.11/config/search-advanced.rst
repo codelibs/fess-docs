@@ -82,7 +82,7 @@ Standardwert ist 100000.
 Schwellenwert für erneute Suche per ODER-Verknüpfung
 ======================================================
 
-Liegt die Trefferzahl einer normalen Suche unter dem hier angegebenen Wert, wird die Suche mit dem ODER-Operator wiederholt.
+Beträgt die Trefferzahl einer normalen Suche höchstens den hier angegebenen Wert, wird die Suche mit dem ODER-Operator wiederholt.
 Dadurch können Ergebnisse ergänzt werden, wenn die UND-Suche nur wenige Treffer liefert.
 Standardwert ist ``-1``; diese Funktion ist deaktiviert.
 ::
@@ -104,8 +104,8 @@ Informationen zur Verwendung der Standortsuche finden Sie unter :doc:`search-geo
 Sprachangabe über Anfrageparameter
 ==================================
 
-Gibt den Parameternamen für die Sprachangabe über Request-Parameter an.
-Wird beispielsweise ``browser_lang=en`` als Request-Parameter in der URL übergeben, wechselt die Anzeigesprache des Bildschirms zu Englisch.
+Gibt den Parameternamen für die Sprachangabe über Anfrageparameter an.
+Wird beispielsweise ``browser_lang=en`` als Anfrageparameter in der URL übergeben, wechselt die Anzeigesprache des Bildschirms zu Englisch.
 ::
 
     query.browser.lang.parameter.name=browser_lang
@@ -114,8 +114,8 @@ Standardsprache für die Suche
 ================================
 
 Gibt die Standardsprache für Suchanfragen als kommagetrennte Liste an.
-Ist ein Wert gesetzt, hat dieser Vorrang vor dem Request-Parameter und der Browsersprache.
-Standardwert ist leer (nicht angegeben); in diesem Fall wird der Request-Parameter oder die Browsersprache verwendet.
+Ist ein Wert gesetzt, hat dieser Vorrang vor dem Anfrageparameter und der Browsersprache.
+Standardwert ist leer (nicht angegeben); in diesem Fall wird der Anfrageparameter oder die Browsersprache verwendet.
 ::
 
     query.default.languages=
@@ -124,7 +124,7 @@ Zuordnung von Sprachcodes
 ===========================
 
 Gibt die Normalisierungszuordnung für Sprachcodes an, die bei der Suche verwendet werden.
-Sprachcodes vom Browser oder aus dem Request werden in die intern von |Fess| verwendeten Sprachcodes umgewandelt.
+Sprachcodes vom Browser oder aus der Anfrage werden in die intern von |Fess| verwendeten Sprachcodes umgewandelt.
 In der Regel muss diese Einstellung nicht geändert werden. Im Standardwert sind die Zuordnungen der wichtigsten Sprachen definiert.
 ::
 
@@ -214,7 +214,7 @@ Einstellungen zur Steuerung des detaillierten Hervorhebungsverhaltens.
 Zur Antwort hinzuzufügende Feldnamen
 ====================================
 
-Gibt Feldnamen an, die zur Response bei normaler Suche oder API-Suche hinzugefügt werden.
+Gibt Feldnamen an, die zur Antwort bei normaler Suche oder API-Suche hinzugefügt werden.
 Jeweils entsprechend für normale Suche, API-(JSON/GSA-)Suche, Scroll-Suche und Cache-Anzeige.
 ::
 
@@ -226,10 +226,10 @@ Jeweils entsprechend für normale Suche, API-(JSON/GSA-)Suche, Scroll-Suche und 
 .. note::
 
    ``query.additional.api.response.fields`` fügt Felder nur zur Liste der Felder hinzu, die in die
-   Response der Such-API (``/api/v2/search``) geschrieben werden dürfen. Allein damit erscheint ein Feld
-   nicht in der Response. Die Such-API ruft dieselben Felder aus der Suchmaschine ab wie eine normale
+   Antwort der Such-API (``/api/v2/search``) geschrieben werden dürfen. Allein damit erscheint ein Feld
+   nicht in der Antwort. Die Such-API ruft dieselben Felder aus der Suchmaschine ab wie eine normale
    Suche, einschließlich derer in ``query.additional.response.fields``, und gibt davon nur die Felder
-   zurück, die in dieser Liste stehen. Um ein eigenes Feld in die Response der Such-API aufzunehmen,
+   zurück, die in dieser Liste stehen. Um ein eigenes Feld in die Antwort der Such-API aufzunehmen,
    geben Sie denselben Feldnamen in beiden Einstellungen an.
 
    ::
@@ -237,7 +237,7 @@ Jeweils entsprechend für normale Suche, API-(JSON/GSA-)Suche, Scroll-Suche und 
        query.additional.response.fields=category
        query.additional.api.response.fields=category
 
-Weitere Details zu den Response-Feldern der Scroll-Suche finden Sie unter :doc:`search-scroll`.
+Weitere Details zu den Antwortfeldern der Scroll-Suche finden Sie unter :doc:`search-scroll`.
 
 Hinzufügen von Feldnamen
 ==========================
@@ -262,7 +262,7 @@ Die Bedeutung der einzelnen Einstellungen ist wie folgt:
    * - Einstellung
      - Beschreibung
    * - ``query.additional.default.fields``
-     - Fügt dem Standard-Suchfeld hinzu, das bei Abfragen ohne Feldangabe durchsucht wird.
+     - Fügt Felder zu den Standardfeldern hinzu, die bei Abfragen ohne Feldangabe durchsucht werden.
    * - ``query.additional.search.fields``
      - Fügt Felder hinzu, die bei feldspezifischer Suche angegeben werden können.
    * - ``query.additional.facet.fields``
@@ -282,8 +282,8 @@ Benutzerdefinierte Felder für Facetten, Sortierung und Bereichssuche verwenden
 ------------------------------------------------------------------------------
 
 Ein Feld, das ein Datenspeicher-Skript oder eine Crawl-Konfiguration hinzufügt, etwa ``category``
-oder ``price``, hat keine Definition im Index-Mapping. OpenSearch legt eine anhand des ersten Werts
-an, den es für dieses Feld indiziert:
+oder ``price``, hat keine Definition im Index-Mapping. OpenSearch legt anhand des ersten Werts, den
+es für dieses Feld indiziert, eine Definition an:
 
 - Eine Zeichenkette wird zu einem ``text``-Feld mit einem ``keyword``-Unterfeld namens
   ``<field>.keyword`` (Zeichenketten mit mehr als 256 Zeichen werden nicht im Unterfeld gespeichert).
@@ -492,7 +492,7 @@ URL-Schemata, auf die ein Suchergebnis verlinken darf
 =====================================================
 
 Der Titel eines Suchergebnisses verlinkt auf die URL des Dokuments. ``search.result.link.schemes`` listet die URL-Schemata (den Teil vor ``:``, etwa ``http``) auf, auf die ein Ergebnis verlinken darf.
-Der Standardwert ist die folgende Liste, die den Schemata entspricht, die der mitgelieferte Suchbildschirm (das Theme ``bootstrap``) bis 15.9 in einer festen Liste zuließ.
+Der Standardwert ist die folgende Liste, die den Schemata entspricht, die die mitgelieferte Suchoberfläche (das Theme ``bootstrap``) bis 15.9 in einer festen Liste zuließ.
 ::
 
     search.result.link.schemes=http,https,ftp,ftps,file,smb,smb1,storage,s3,gcs
@@ -504,7 +504,7 @@ Der Standardwert ist die folgende Liste, die den Schemata entspricht, die der mi
 
 Die Liste wird an diesen Stellen verwendet.
 
-- Der mitgelieferte Suchbildschirm (das Theme ``bootstrap``) erhält die Liste als ``result_link_schemes`` von ``/api/v2/ui/config`` (siehe :doc:`../api/api-uiconfig`). Ein Suchergebnis, dessen URL ein nicht zugelassenes Schema hat, wird nicht zum Link.
+- Die mitgelieferte Suchoberfläche (das Theme ``bootstrap``) erhält die Liste als ``result_link_schemes`` von ``/api/v2/ui/config`` (siehe :doc:`../api/api-uiconfig`). Ein Suchergebnis, dessen URL ein nicht zugelassenes Schema hat, wird nicht zum Link.
 - ``/go/`` prüft das Schema der URL, nachdem die Pfadzuordnungen für „Anzeige“ angewendet wurden. Bei einem nicht zugelassenen Schema antwortet es mit ``404`` und schreibt die Warnung ``The scheme of the redirect URL is not allowed by search.result.link.schemes`` in ``fess.log``.
 - Die Titellinks von „Suche“ („Suchliste“) in der Administrationsoberfläche verwenden dieselbe Liste.
 - Das Theme ``docsearch`` von fess-themes folgt ebenfalls ``result_link_schemes``. Einige andere Themes behalten ihre eigene feste Liste von Schemata. Bei einem solchen Theme ändert diese Einstellung nicht, ob ein Ergebnis zum Link wird; prüfen Sie es daher mit dem Theme, das Sie verwenden.
@@ -523,7 +523,7 @@ Konfiguration für GSA-kompatibles XML-Format bei Suchergebnissen
 
 Wird beim Abrufen von Suchergebnissen im GSA-kompatiblen XML-Format verwendet.
 
-Gibt Feldnamen an, die zur Response bei Verwendung des GSA-kompatiblen XML-Formats hinzugefügt werden.
+Gibt Feldnamen an, die zur Antwort bei Verwendung des GSA-kompatiblen XML-Formats hinzugefügt werden.
     ::
 
         query.gsa.response.fields=UE,U,T,RK,S,LANG

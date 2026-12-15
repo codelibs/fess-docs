@@ -51,8 +51,8 @@ API-Schlüssel abrufen
 ---------------------
 
 1. Melden Sie sich bei `OpenAI Platform <https://platform.openai.com/>`__ an
-2. Navigieren Sie zum Abschnitt "API keys"
-3. Klicken Sie auf "Create new secret key"
+2. Navigieren Sie zum Abschnitt „API keys“
+3. Klicken Sie auf „Create new secret key“
 4. Geben Sie einen Schlüsselnamen ein und erstellen Sie ihn
 5. Speichern Sie den angezeigten Schlüssel sicher (er wird nur einmal angezeigt)
 
@@ -84,10 +84,17 @@ Grundeinstellungen
 Die Einstellungen sind je nach Verwendungszweck auf folgende zwei Dateien aufgeteilt.
 
 - ``app/WEB-INF/classes/fess_config.properties`` - Einstellungen für |Fess| selbst und anbieterspezifische LLM-Einstellungen
-- ``system.properties`` - LLM-Anbieterauswahl (``rag.llm.name``), die über die Administrationsoberfläche (Administration > System > Allgemein) oder direkt in der Datei konfiguriert wird
+- ``system.properties`` - LLM-Anbieterauswahl (``rag.llm.name``), die über die Verwaltungsoberfläche (Administration > System > Allgemein) oder direkt in der Datei konfiguriert wird
 
 Minimalkonfiguration
 --------------------
+
+``system.properties`` (auch über Administration > System > Allgemein konfigurierbar):
+
+::
+
+    # LLM-Anbieter auf OpenAI setzen
+    rag.llm.name=openai
 
 ``app/WEB-INF/classes/fess_config.properties``:
 
@@ -102,15 +109,15 @@ Minimalkonfiguration
     # Zu verwendendes Modell
     rag.llm.openai.model=gpt-5-mini
 
+Empfohlene Konfiguration (Produktionsumgebung)
+----------------------------------------------
+
 ``system.properties`` (auch über Administration > System > Allgemein konfigurierbar):
 
 ::
 
-    # LLM-Anbieter auf OpenAI setzen
+    # LLM-Anbieter-Einstellungen
     rag.llm.name=openai
-
-Empfohlene Konfiguration (Produktionsumgebung)
-----------------------------------------------
 
 ``app/WEB-INF/classes/fess_config.properties``:
 
@@ -133,13 +140,6 @@ Empfohlene Konfiguration (Produktionsumgebung)
 
     # Begrenzung gleichzeitiger Anfragen
     rag.llm.openai.max.concurrent.requests=5
-
-``system.properties`` (auch über Administration > System > Allgemein konfigurierbar):
-
-::
-
-    # LLM-Anbieter-Einstellungen
-    rag.llm.name=openai
 
 Einstellungselemente
 ====================
@@ -187,7 +187,7 @@ Alle verfügbaren Einstellungselemente für den OpenAI-Client. Alle Einstellunge
      - ``3``
      - fess_config.properties
    * - ``rag.llm.openai.concurrency.wait.timeout``
-     - Timeout für gleichzeitige Anfragewartung (ms)
+     - Timeout beim Warten auf gleichzeitige Anfragen (Millisekunden)
      - ``30000``
      - fess_config.properties
    * - ``rag.llm.openai.reasoning.token.multiplier``
@@ -215,15 +215,15 @@ Alle verfügbaren Einstellungselemente für den OpenAI-Client. Alle Einstellunge
      - ``8``
      - fess_config.properties
    * - ``rag.llm.openai.intent.history.max.chars``
-     - Maximale Verlaufszeichen für Absichtserkennung
+     - Maximale Zeichenzahl des Verlaufs bei der Absichtserkennung
      - ``4000``
      - fess_config.properties
    * - ``rag.llm.openai.history.assistant.max.chars``
-     - Maximale Zeichenzahl für Assistenznachrichten
+     - Maximale Zeichenzahl für Assistentennachrichten
      - ``800``
      - fess_config.properties
    * - ``rag.llm.openai.history.assistant.summary.max.chars``
-     - Maximale Zeichenzahl für Assistenzzusammenfassung
+     - Maximale Zeichenzahl für Assistentenzusammenfassungen
      - ``800``
      - fess_config.properties
    * - ``rag.llm.openai.chat.evaluation.description.max.chars``
@@ -333,7 +333,7 @@ Standardwerte für jeden Prompttyp. Die Temperatureinstellung wird bei Reasoning
    * - ``queryregeneration``
      - 0.3
      - 256
-     - Suchanfrageneugenerierung
+     - Query-Regenerierung
 
 Konfigurationsbeispiel
 ----------------------
@@ -452,7 +452,7 @@ Konfigurationsbeispiel
 Konfiguration über JVM-Optionen
 ===============================
 
-Aus Sicherheitsgründen wird empfohlen, den API-Schlüssel über die Umgebungsvariable ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` statt in eingecheckten Dateien zu konfigurieren. Wird er als JVM-Option ``-Dfess.config.rag.llm.openai.api.key`` übergeben, ist der Wert in der Prozessliste (``ps`` und ``docker top``) sichtbar, und beim Start wird eine Warnung geschrieben. Wie die Variable benannt wird, steht unter :ref:`config-env-override`.
+Aus Sicherheitsgründen wird empfohlen, den API-Schlüssel über die Umgebungsvariable ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` statt in Dateien zu konfigurieren. Wird er als JVM-Option ``-Dfess.config.rag.llm.openai.api.key`` übergeben, ist der Wert in der Prozessliste (``ps`` und ``docker top``) sichtbar, und beim Start wird eine Warnung geschrieben. Wie die Variable benannt wird, steht unter :ref:`config-env-override`.
 
 Docker-Umgebung
 ---------------
@@ -483,7 +483,7 @@ Hinweise:
 - Die Umgebungsvariable ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` setzt den API-Schlüssel, ``-Dfess.config.rag.llm.openai.model=...`` wählt das Modell
 - ``-Dfess.system.rag.llm.name=openai`` wirkt nur als initialer Default, bevor ein Wert in OpenSearch persistiert wurde. Nach dem Start kann der Wert auch unter Administration > System > Allgemein (Abschnitt „KI-Suche“) geändert werden
 
-Bei Internetzugang über einen Proxy geben Sie die ``http.proxy.*``-Einstellungen von |Fess| über ``FESS_JAVA_OPTS`` an (siehe Abschnitt "HTTP-Proxy verwenden" weiter unten).
+Bei Internetzugang über einen Proxy geben Sie die ``http.proxy.*``-Einstellungen von |Fess| über ``FESS_JAVA_OPTS`` an (siehe Abschnitt „HTTP-Proxy verwenden“ weiter unten).
 
 systemd-Umgebung
 ----------------
@@ -621,7 +621,7 @@ Fehlerbehebung
 Authentifizierungsfehler
 ------------------------
 
-**Symptom**: "401 Unauthorized"-Fehler
+**Symptom**: „401 Unauthorized“-Fehler
 
 **Zu überprüfen**:
 
@@ -632,7 +632,7 @@ Authentifizierungsfehler
 Ratenbegrenzungsfehler
 ----------------------
 
-**Symptom**: "429 Too Many Requests"-Fehler
+**Symptom**: „429 Too Many Requests“-Fehler
 
 **Lösung**:
 
@@ -645,7 +645,7 @@ Ratenbegrenzungsfehler
 Kontingentüberschreitung
 ------------------------
 
-**Symptom**: "You exceeded your current quota"-Fehler
+**Symptom**: „You exceeded your current quota“-Fehler
 
 **Lösung**:
 

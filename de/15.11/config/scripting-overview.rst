@@ -100,7 +100,7 @@ Engine überein, wird der restliche Teil von dieser Engine als Skript ausgewerte
 JavaScript-Engine. Stimmt der Teil vor dem Doppelpunkt mit keiner registrierten
 Engine überein — etwa ``https://`` in einer gewöhnlichen Ersetzungszeichenkette —,
 wird die gesamte Zeichenkette nicht als Skript behandelt, sondern unverändert als
-regulärer Ersetzungsstring verwendet. Wird die Zeichenkette als Skript ausgewertet,
+Ersetzungszeichenkette des regulären Ausdrucks verwendet. Wird die Zeichenkette als Skript ausgewertet,
 stehen darin ``url`` (die zu transformierende URL-Zeichenkette) und ``matcher``
 (der ``java.util.regex.Matcher`` des regulären Ausdrucks) zur Verfügung.
 
@@ -135,7 +135,7 @@ Grundlegende Syntax
 
 Im Folgenden finden Sie grundlegende JavaScript-Syntaxbeispiele. Kommentare werden mit
 ``//`` (Zeilenkommentar) oder ``/* */`` (Blockkommentar) angegeben. Beachten Sie, dass
-Kommentare mit ``#`` auch in JavaScript nicht verwendet werden können.
+Kommentare mit ``#`` in JavaScript nicht verwendet werden können.
 
 Variablenzugriff
 ----------------

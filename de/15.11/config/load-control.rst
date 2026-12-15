@@ -12,7 +12,7 @@ Laststeuerung-Konfiguration
 - Echtzeitüberwachung der CPU-Auslastung des OpenSearch-Clusters
 - Unabhängige Schwellenwerte für Web-Anfragen und API-Anfragen konfigurierbar
 - Gibt HTTP 429 (Too Many Requests) zurück, wenn Schwellenwerte überschritten werden
-- Admin-Panel, Login, Health-Check und statische Ressourcen sind von der Steuerung ausgenommen
+- Verwaltungsoberfläche, Login, Health-Check und statische Ressourcen sind von der Steuerung ausgenommen
 - Standardmäßig deaktiviert (Schwellenwert=100)
 
 **Adaptive Laststeuerung** (``adaptive.load.control``):
@@ -64,7 +64,7 @@ Wenn die Laststeuerung aktiviert ist (ein Schwellenwert unter 100), überwacht L
 .. note::
    Wenn das Abrufen der Überwachungsinformationen fehlschlägt, wird die CPU-Auslastung auf 0 zurückgesetzt.
    Bei den ersten drei aufeinanderfolgenden Fehlern wird dies auf WARNING-Ebene protokolliert, ab dem vierten Fehler wird auf DEBUG-Ebene gewechselt
-   (um eine übermäßige Protokollvergrößerung durch anhaltende Fehler zu verhindern). Sobald die Überwachung einmal erfolgreich ist, wird der Fehlerzähler zurückgesetzt.
+   (um eine übermäßiges Anwachsen des Protokolls durch anhaltende Fehler zu verhindern). Sobald die Überwachung einmal erfolgreich ist, wird der Fehlerzähler zurückgesetzt.
 
 Anfragesteuerung
 ----------------
@@ -80,7 +80,7 @@ Wenn eine Anfrage eintrifft, verarbeitet LoadControlFilter sie in folgender Reih
 
 **Ausgenommene Anfragen:**
 
-- Pfade, die mit ``/admin`` beginnen (Admin-Panel)
+- Pfade, die mit ``/admin`` beginnen (Verwaltungsoberfläche)
 - Pfade, die mit ``/error`` beginnen (Fehlerseiten)
 - Pfade, die mit ``/login`` beginnen (Login-Seiten)
 - ``/api/v1/health`` und ``/api/v2/health`` (Health-Check, damit die Lebendigkeitsprüfung eines Containers unter hoher Last nicht fehlschlägt und Fess neu startet)
@@ -181,7 +181,7 @@ Diese schützen das System mit unterschiedlichen Ansätzen.
      - HTTP 429
    * - Anwendungsbereich
      - Alle HTTP-Anfragen
-     - Web-Anfragen / API-Anfragen (Admin-Panel usw. ausgenommen)
+     - Web-Anfragen / API-Anfragen (Verwaltungsoberfläche usw. ausgenommen)
 
 Die Kombination beider Funktionen ermöglicht einen robusteren Systemschutz.
 

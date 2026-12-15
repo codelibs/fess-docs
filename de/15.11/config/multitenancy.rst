@@ -57,7 +57,7 @@ Für mehrere virtuelle Hosts trennen Sie die Einträge durch Zeilenumbrüche.
 Matching-Verhalten
 ------------------
 
-Bei jeder eingehenden Anfrage vergleicht |Fess| den Wert des in der jeweiligen Zeile angegebenen Header-Namens mit dem konfigurierten Headerwert.
+Bei jeder eingehenden Anfrage vergleicht |Fess| den Wert des Anfrage-Headers, der dem Headernamen der jeweiligen Zeile entspricht, mit dem konfigurierten Headerwert.
 
 - Beim Vergleich von Headerwerten wird nicht zwischen Groß- und Kleinschreibung unterschieden.
 - Die konfigurierten Zeilen werden von oben nach unten ausgewertet; der virtuelle Host-Key der ersten übereinstimmenden Zeile wird angewendet.
@@ -121,7 +121,7 @@ Themes anwenden
 
 Wenden Sie verschiedene Themes für jeden virtuellen Host an:
 
-1. Erstellen Sie ein Theme, dessen Name der Schlüssel des virtuellen Hosts in Kleinbuchstaben
+1. Erstellen Sie ein Theme, dessen Name der virtuelle Host-Key in Kleinbuchstaben
    ist, zum Beispiel ``tenant1`` (siehe :ref:`theme-customize-bundled`)
 2. Installieren Sie es unter „System“ → „Theme“
 
