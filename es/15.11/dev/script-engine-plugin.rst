@@ -38,7 +38,7 @@ Extienda ``AbstractScriptEngine``, que implementa la interfaz ``ScriptEngine``:
 Registro
 ========
 
-``AbstractScriptEngine#register()`` agrega el motor a la factoría de motores de scripts
+``AbstractScriptEngine#register()`` agrega el motor a la fábrica de motores de scripts
 con el nombre que devuelve ``getName()``. Llámelo como ``postConstruct`` desde un archivo de definición de DI
 (``fess_se++.xml``) del plugin:
 

@@ -87,7 +87,7 @@ Los plugins se construyen como jar con ``fess-parent`` como POM padre.
 Las bibliotecas que se proporcionan en tiempo de ejecución desde el
 propio |Fess|, como ``fess`` u ``opensearch``, se declaran con el ámbito
 ``provided``. El número de versión y la configuración de compilación
-(formateador, cabeceras de licencia, etc.) se heredan del POM padre.
+(formateador, encabezados de licencia, etc.) se heredan del POM padre.
 
 .. code-block:: xml
 
@@ -184,7 +184,7 @@ mismo en ``DataStoreFactory``:
    inicialización mediante el elemento ``<postConstruct>`` del archivo
    de configuración DI. El nombre que se registra es el valor devuelto
    por ``getName()``, y es el nombre que se selecciona al elegir el
-   plugin en la consola de administración.
+   plugin en la pantalla de administración.
 
 Ciclo de Vida del Plugin
 ==========================
@@ -252,7 +252,7 @@ Obtención de Parámetros y de FessConfig
 ------------------------------------------
 
 En el método ``storeData()`` del almacén de datos, los parámetros
-configurados en la consola de administración se obtienen desde
+configurados en la pantalla de administración se obtienen desde
 ``DataStoreParams``. Para obtener los valores, utilice
 ``getAsString()`` (dado que ``DataStoreParams`` no implementa ``Map``,
 ``get()`` no devuelve una cadena). Además, los valores de configuración
@@ -302,7 +302,7 @@ En el directorio ``target/`` se generará un archivo JAR (por ejemplo,
 Instalación
 ------------
 
-1. **Desde la consola de administración**:
+1. **Desde la pantalla de administración**:
 
    - Abra «Sistema» → «Plugin» → «Instalar»
    - Seleccione de la lista del repositorio de plugins, o suba el

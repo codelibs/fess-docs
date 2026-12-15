@@ -231,11 +231,11 @@ Tenga en cuenta los siguientes puntos.
 
 - |Fess| inserta ``<base href>`` justo después de ``<head>``. Escriba las URL de la API y de las páginas como rutas relativas, como ``api/v2/...`` y ``search``, para que funcionen con cualquier ruta de contexto. Observe que un enlace ``href="#..."`` se resuelve respecto a ``<base href>``, no respecto a la página en pantalla.
 - Haga referencia a los archivos del tema desde ``index.html`` como ``{{themePath}}/...``.
-- ``index.html`` se sirve con una cabecera ``Content-Security-Policy``, por lo que los scripts en línea no se ejecutan. Coloque los scripts en archivos. Los scripts, las hojas de estilo y las fuentes de un CDN externo tampoco se cargan.
+- ``index.html`` se sirve con un encabezado ``Content-Security-Policy``, por lo que los scripts en línea no se ejecutan. Coloque los scripts en archivos. Los scripts, las hojas de estilo y las fuentes de un CDN externo tampoco se cargan.
 - Se devuelve el mismo ``index.html`` para cada ruta de la pantalla de búsqueda, como ``/`` y ``/search``. Este ejemplo envía el formulario a ``search`` con ``GET`` y busca el ``q`` de la URL.
 - El ejemplo tiene los textos escritos directamente en inglés y no tiene estilos. En un tema real, añada la localización y los estilos que necesite.
 
-Para probar el tema, comprima el contenido del directorio en un archivo ZIP, súbalo en [Sistema > Tema] de la consola de administración y establézcalo como tema predeterminado (consulte :doc:`../admin/theme-guide`).
+Para probar el tema, comprima el contenido del directorio en un archivo ZIP, súbalo en [Sistema > Tema] de la pantalla de administración y establézcalo como tema predeterminado (consulte :doc:`../admin/theme-guide`).
 
 ::
 
@@ -254,7 +254,7 @@ El JSON de la API v2 tiene la forma ``{"response": {"status": 0, ...}}``. Cuando
 Token CSRF
 ----------
 
-Las solicitudes ``POST``, ``PUT`` y ``DELETE`` necesitan la cabecera ``X-Fess-CSRF-Token`` (el inicio de sesión no). Utilice el ``csrf_token`` de ``GET /api/v2/ui/config`` o de la respuesta del inicio de sesión. Cambia en cada inicio de sesión, cierre de sesión y cambio de contraseña. Una solicitud que cambia el estado, posterior al fin de la sesión, se responde con ``403 forbidden``, no con ``401``, así que compruebe el estado de la sesión con ``GET /api/v2/auth/me``.
+Las solicitudes ``POST``, ``PUT`` y ``DELETE`` necesitan el encabezado ``X-Fess-CSRF-Token`` (el inicio de sesión no). Utilice el ``csrf_token`` de ``GET /api/v2/ui/config`` o de la respuesta del inicio de sesión. Cambia en cada inicio de sesión, cierre de sesión y cambio de contraseña. Una solicitud que cambia el estado, posterior al fin de la sesión, se responde con ``403 forbidden``, no con ``401``, así que compruebe el estado de la sesión con ``GET /api/v2/auth/me``.
 
 Inicio de sesión
 ----------------

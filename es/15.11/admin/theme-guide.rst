@@ -179,7 +179,7 @@ Si el directorio de temas se edita directamente en el servidor, haga clic en el 
 Detalles del tema
 ------------------
 
-Al hacer clic en el nombre de un tema en la página de lista se muestra la página de detalles. En ella puede consultar el contenido del manifiesto (nombre, nombre para mostrar, versión, disponibilidad como predeterminado y estado).
+Al hacer clic en el nombre de un tema en la página de lista se muestra la página de detalles. En ella puede consultar el contenido del manifiesto (nombre, nombre para mostrar, versión, si es el tema predeterminado y estado).
 
 
 .. _theme-settings:

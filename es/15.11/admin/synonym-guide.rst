@@ -37,7 +37,7 @@ Dado que la configuración estándar para la creación de índices es bi-gram, e
 Además, al registrar sinónimos, es necesario registrar de la siguiente manera:
 
 * Registrar hiragana en katakana
-* Registrar katakana minúscula en katakana mayúscula
+* Registrar los katakana pequeños en katakana de tamaño normal
 * Registrar caracteres alfanuméricos de ancho completo en caracteres alfanuméricos de ancho medio
 * No registrar sinónimos duplicados
 
@@ -66,20 +66,20 @@ Carga
 =====
 
 Puede cargar en el formato de diccionario de sinónimos proporcionado por Apache Lucene.
-Dado que los sinónimos son el reemplazo de un grupo de palabras por otro grupo de palabras, en la descripción del diccionario se utilizan comas (,) y conversión (=>).
-Por ejemplo, si desea reemplazar "TV" con "テレビ", use => y descríbalo de la siguiente manera:
+Dado que los sinónimos son el reemplazo de un grupo de palabras por otro grupo de palabras, en la notación del diccionario se utilizan comas (,) y conversión (=>).
+Por ejemplo, si desea reemplazar "TV" con "テレビ", use => y escríbalo de la siguiente manera:
 
 ::
 
     TV=>テレビ
 
-Si desea tratar "fess" y "フェス" como lo mismo, descríbalo de la siguiente manera:
+Si desea tratar "fess" y "フェス" como lo mismo, escríbalo de la siguiente manera:
 
 ::
 
     fess,フエス=>fess,フエス
 
-En casos como el anterior, también puede omitir => y describirlo de la siguiente manera:
+En casos como el anterior, también puede omitir => y escribirlo de la siguiente manera:
 
 ::
 

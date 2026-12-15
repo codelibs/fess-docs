@@ -36,7 +36,7 @@ Raíz del Diccionario
 Endpoints por Tipo de Diccionario
 ----------------------------------
 
-En ``{type}`` se especifica uno de ``synonym`` , ``kuromoji`` , ``mapping`` , ``protwords`` , ``stopwords`` , ``stemmeroverride`` .
+En ``{type}`` se especifica uno de ``synonym``, ``kuromoji``, ``mapping``, ``protwords``, ``stopwords`` o ``stemmeroverride``.
 Estos valores coinciden con el valor del campo ``type`` incluido en la respuesta de la lista de diccionarios.
 ``{dictId}`` es el ID del diccionario obtenido en la lista de diccionarios.
 
@@ -147,7 +147,7 @@ Parámetros
    :header-rows: 1
    :widths: 20 15 15 50
 
-   * - Parámetros
+   * - Parámetro
      - Tipo
      - Requerido
      - Descripción
@@ -208,7 +208,7 @@ Parámetros
    :header-rows: 1
    :widths: 20 15 15 50
 
-   * - Parámetros
+   * - Parámetro
      - Tipo
      - Requerido
      - Descripción
@@ -333,7 +333,7 @@ Parámetros
    :header-rows: 1
    :widths: 20 15 15 50
 
-   * - Parámetros
+   * - Parámetro
      - Tipo
      - Requerido
      - Descripción
@@ -399,7 +399,7 @@ Solicitud
 
     GET /api/admin/dict/{type}/download/{dictId}
 
-La respuesta es el binario del archivo de diccionario ( ``application/octet-stream`` ).
+La respuesta es el binario del archivo de diccionario (``application/octet-stream``).
 
 Campos de Elementos por Tipo de Diccionario
 ===========================================

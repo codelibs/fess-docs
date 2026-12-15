@@ -8,7 +8,7 @@ Visión General
 La API de Backup es una API para consultar y descargar los datos objetivo de copia de seguridad de |Fess|.
 Permite obtener la lista de objetivos de copia de seguridad y descargar archivos de copia de seguridad individuales (propiedades del sistema, datos masivos de cada índice, datos NDJSON de registros).
 
-Esta API es exclusivamente de consulta y descarga (solo lectura). La funcionalidad de restauración para subir archivos de copia de seguridad no está disponible a través de la API; si necesita restaurar, utilice Información del sistema → Copia de seguridad en la pantalla de administración.
+Esta API es exclusivamente de consulta y descarga (solo lectura). La funcionalidad de restauración para subir archivos de copia de seguridad no está disponible a través de la API; si necesita restaurar, utilice «Información del sistema» → «Copia de seguridad» en la pantalla de administración.
 
 URL Base
 ========
@@ -64,7 +64,7 @@ Respuesta
 En ``files`` se almacena un array de objetos que representan los objetivos de copia de seguridad, y en ``total`` el número de elementos.
 Cada objeto tiene ``id`` y ``name``, y en ambos se establece el nombre del objetivo (``fess_config.bulk``, ``system.properties``, ``search_log.ndjson``, etc.).
 
-A continuación se muestra un ejemplo con la configuración predeterminada (cuando ``index.backup.targets`` e ``index.backup.log.targets`` tienen sus valores por defecto).
+A continuación se muestra un ejemplo con la configuración predeterminada (cuando ``index.backup.targets`` e ``index.backup.log.targets`` tienen sus valores predeterminados).
 
 .. code-block:: json
 
@@ -93,7 +93,7 @@ A continuación se muestra un ejemplo con la configuración predeterminada (cuan
 
    En ``version`` se establece la versión del producto de |Fess| en ejecución. El contenido de ``files`` varía
    según la configuración de ``index.backup.targets`` / ``index.backup.log.targets``, por lo que
-   el ejemplo anterior corresponde a los valores por defecto.
+   el ejemplo anterior corresponde a los valores predeterminados.
 
 Descargar Archivo de Copia de Seguridad
 =======================================
@@ -119,7 +119,7 @@ Según el tipo de ``{id}``, el contenido de la respuesta cambia de la siguiente 
 .. note::
 
    Esta API solo permite descargar. Para restaurar (subir) archivos de copia de seguridad, incluidos
-   ``fess.json`` y ``doc.json``, utilice Información del sistema → Copia de seguridad en la pantalla
+   ``fess.json`` y ``doc.json``, utilice «Información del sistema» → «Copia de seguridad» en la pantalla
    de administración.
 
 Si se especifica un ``{id}`` que no existe entre los objetivos de copia de seguridad, se devuelve una respuesta de error con un valor distinto de 0 en ``status`` y el mensaje de error (``Could not find any backup index.``).

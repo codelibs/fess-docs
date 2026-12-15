@@ -32,7 +32,7 @@ El panel de control proporciona una herramienta de administración web para gest
    * - fess_suggest_array
      - Metadatos de sugerencias
    * - fess_suggest_badword
-     - Lista de palabras prohibidas en sugerencias
+     - Lista de palabras no deseadas en sugerencias
    * - fess_suggest_analyzer
      - Metadatos de sugerencias
    * - fess_crawler

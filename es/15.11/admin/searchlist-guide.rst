@@ -24,9 +24,7 @@ Lista de búsqueda
 
 Puede buscar con las condiciones especificadas.
 En la pantalla de búsqueda normal, las condiciones de roles y navegador se agregan implícitamente, pero en esta búsqueda administrativa no se agregan.
-También puede eliminar documentos específicos del índice de los resultados de búsqueda mostrados.
-
-Para editar un documento de los resultados, haga clic en el botón Actualizar del documento.
+Para editar un documento de los resultados de búsqueda mostrados, haga clic en el botón Actualizar del documento.
 Para eliminar un documento del índice, haga clic en el botón Eliminar del documento y, a continuación, haga clic en el botón Eliminar del cuadro de diálogo de confirmación.
 
 Eliminación masiva

@@ -39,7 +39,7 @@ Lista de Endpoints
      - Eliminar información de rastreo
    * - DELETE
      - /all
-     - Eliminar en lote sesiones de rastreo (excepto las activas)
+     - Eliminar sesiones de rastreo en lote (excepto las activas)
 
 Obtener Lista de Información de Rastreo
 =======================================
@@ -262,7 +262,7 @@ Respuesta
       }
     }
 
-Eliminar en Lote Sesiones de Rastreo
+Eliminar Sesiones de Rastreo en Lote
 =====================================
 
 Elimina todas las sesiones de rastreo (y sus datos de parámetros), excepto las que están en ejecución en ese momento. No existe umbral de antigüedad ni de tiempo; se eliminan todas las sesiones que no estén en ejecución.
@@ -324,7 +324,7 @@ Eliminar Información de Rastreo
     curl -X DELETE "http://localhost:8080/api/admin/crawlinginfo/log/crawling_info_id_1" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-Eliminar en Lote Sesiones
+Eliminar Sesiones en Lote
 -------------------------
 
 .. code-block:: bash

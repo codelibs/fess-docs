@@ -32,7 +32,7 @@ Parámetros de configuración
 Nombre de usuario
 :::::::::::::::::
 
-Nombre de usuario. No se puede cambiar después de crear el usuario.
+Especifique el nombre del usuario. No se puede cambiar después de crear el usuario.
 
 Contraseña, Contraseña (confirmar)
 ::::::::::::::::::::::::::::::::::

@@ -10,6 +10,10 @@ El rastreo del almacén de datos registra diversas fuentes de datos distintas de
 |Fess| puede rastrear fuentes de datos como bases de datos y CSV.
 Aquí se explica la configuración del almacén de datos necesaria para ello.
 
+.. note::
+
+   ``DatabaseDataStore`` es proporcionado por el plugin conector de base de datos (``fess-ds-db``), y ``CsvDataStore`` / ``CsvListDataStore`` son proporcionados por el plugin conector de CSV (``fess-ds-csv``). Para ver la lista completa de conectores disponibles, consulte :doc:`../config/datastore/ds-overview`.
+
 Método de gestión
 ==================
 
@@ -50,10 +54,6 @@ La lista desplegable del nombre del manejador solo muestra los manejadores propo
 Si no hay ningún plugin instalado, no hay ningún manejador que seleccionar.
 Para otros manejadores, consulte las páginas de conectores que se enumeran en :doc:`../config/datastore/ds-overview`.
 Tenga en cuenta que ``EsDataStore`` (el plugin ``fess-ds-elasticsearch``), descrito en la documentación de versiones anteriores, no se publica desde la versión 15.6.0 y no está disponible en la 15.11.
-
-.. note::
-
-   ``DatabaseDataStore`` es proporcionado por el plugin conector de base de datos ( ``fess-ds-db`` ), y ``CsvDataStore`` / ``CsvListDataStore`` son proporcionados por el plugin conector de CSV ( ``fess-ds-csv`` ). Para ver la lista completa de conectores disponibles, consulte :doc:`../config/datastore/ds-overview`.
 
 Parámetro
 :::::::::

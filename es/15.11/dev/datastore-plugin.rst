@@ -64,7 +64,7 @@ Implementación Mínima
    Tanto ``getName()`` como ``storeData()`` son métodos abstractos
    ``protected``. Tenga en cuenta que, en |Fess| 15.x, el paquete de
    ``DataConfig`` es ``org.codelibs.fess.opensearch.config.exentity`` (el
-   anterior ``org.codelibs.fess.es.config.exentity`` ha quedado obsoleto).
+   anterior ``org.codelibs.fess.es.config.exentity`` se ha eliminado).
 
 Registro del Componente
 -----------------------
@@ -132,8 +132,8 @@ Métodos Principales
      - Obtiene el parámetro ``readInterval`` (en milisegundos)
    * - ``sleep()``
      - Heredado (auxiliar)
-     - Duerme durante los milisegundos indicados (se utiliza para esperar
-       entre registros)
+     - Pausa la ejecución durante los milisegundos indicados (se utiliza
+       para esperar entre registros)
 
 Parámetros de storeData
 -----------------------

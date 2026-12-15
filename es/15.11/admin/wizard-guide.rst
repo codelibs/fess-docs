@@ -1,5 +1,5 @@
 ==========================
-Asistente de Configuración
+Asistente de configuración
 ==========================
 
 Descripción general

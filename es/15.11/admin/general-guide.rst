@@ -55,7 +55,7 @@ Configure si desea habilitar la visualización de miniaturas.
 Propiedad del sistema
 :::::::::::::::::::::::
 
-Configura las propiedades del sistema de |Fess|.
+Configure las propiedades del sistema de |Fess|.
 Especifique en formato ``key=value``, una por línea.
 
 ID de medición de Google Analytics 4
@@ -117,7 +117,7 @@ Especifique si desea usar la configuración regional del navegador para la búsq
 Tipo de SSO
 :::::::::::
 
-Especifica el tipo de inicio de sesión único (Single Sign-On).
+Especifique el tipo de inicio de sesión único (Single Sign-On).
 
 - **Ninguno**: No usar SSO
 - **OpenID Connect**: Usar OpenID Connect (requiere el plugin ``fess-sso-oidc``)
@@ -128,7 +128,7 @@ Especifica el tipo de inicio de sesión único (Single Sign-On).
 Configuración del tema
 ::::::::::::::::::::::
 
-Especifica la configuración que se pasa al tema, un ``key=value`` por línea. |Fess| no la interpreta: el tema define las claves y su significado (consulte :ref:`theme-settings`). La configuración llega al tema como ``theme_settings`` en la API de la interfaz de búsqueda (``GET /api/v2/ui/config``).
+Especifique la configuración que se pasa al tema, un ``key=value`` por línea. |Fess| no la interpreta: el tema define las claves y su significado (consulte :ref:`theme-settings`). La configuración llega al tema como ``theme_settings`` en la API de la interfaz de búsqueda (``GET /api/v2/ui/config``).
 
 - Una clave empieza por una letra o un dígito y se compone de letras, dígitos, guiones bajos, puntos y guiones (hasta 64 caracteres). No se pueden usar ``__proto__``, ``constructor`` ni ``prototype``.
 - Un valor tiene como máximo 1000 caracteres y no contiene caracteres de control.
@@ -169,7 +169,7 @@ Especifique el número de configuraciones de rastreo que se ejecutarán simultá
 Agente de usuario (User Agent)
 ::::::::::::::::::::::::::::::
 
-Especifica el nombre del agente de usuario utilizado por el rastreador.
+Especifique el nombre del agente de usuario utilizado por el rastreador.
 
 Eliminar documentos anteriores
 :::::::::::::::::::::::::::::::
@@ -304,12 +304,12 @@ Para otros servidores LDAP, puede ser isMemberOf.
 Autenticación de seguridad (Security Authentication)
 ::::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Especifica el método de autenticación de seguridad LDAP (ej.: simple).
+Especifique el método de autenticación de seguridad LDAP (ej.: simple).
 
 Fábrica de contexto inicial (Initial Context Factory)
 :::::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Especifica la clase de fábrica de contexto inicial LDAP (ej.: com.sun.jndi.ldap.LdapCtxFactory).
+Especifique la clase de fábrica de contexto inicial LDAP (ej.: com.sun.jndi.ldap.LdapCtxFactory).
 
 OpenID Connect
 --------------
@@ -319,47 +319,47 @@ OpenID Connect
 ID de cliente
 :::::::::::::
 
-Especifica el ID de cliente del proveedor de OpenID Connect.
+Especifique el ID de cliente del proveedor de OpenID Connect.
 
 Secreto de cliente
 ::::::::::::::::::
 
-Especifica el secreto de cliente del proveedor de OpenID Connect.
+Especifique el secreto de cliente del proveedor de OpenID Connect.
 
 URL del servidor de autorización
 :::::::::::::::::::::::::::::::::
 
-Especifica la URL del servidor de autorización para OpenID Connect.
+Especifique la URL del servidor de autorización para OpenID Connect.
 
 URL del servidor de tokens
 ::::::::::::::::::::::::::
 
-Especifica la URL del servidor de tokens para OpenID Connect.
+Especifique la URL del servidor de tokens para OpenID Connect.
 
 URL de redirección
 ::::::::::::::::::
 
-Especifica la URL de redirección para OpenID Connect.
+Especifique la URL de redirección para OpenID Connect.
 
 Ámbito (Scope)
 ::::::::::::::
 
-Especifica el ámbito (scope) para OpenID Connect.
+Especifique el ámbito (scope) para OpenID Connect.
 
 URL base
 ::::::::
 
-Especifica la URL base para OpenID Connect.
+Especifique la URL base para OpenID Connect.
 
 Grupos por defecto
 ::::::::::::::::::
 
-Especifica los grupos por defecto que se asignarán a los usuarios durante la autenticación OpenID Connect.
+Especifique los grupos por defecto que se asignarán a los usuarios durante la autenticación OpenID Connect.
 
 Roles por defecto
 :::::::::::::::::
 
-Especifica los roles por defecto que se asignarán a los usuarios durante la autenticación OpenID Connect.
+Especifique los roles por defecto que se asignarán a los usuarios durante la autenticación OpenID Connect.
 
 SAML
 ----
@@ -369,71 +369,71 @@ SAML
 ID de entidad del IdP (IdP Entity ID)
 :::::::::::::::::::::::::::::::::::::
 
-Especifica el ID de entidad del IdP (Identity Provider).
+Especifique el ID de entidad del IdP (Identity Provider).
 
 URL SSO del IdP (IdP SSO URL)
 :::::::::::::::::::::::::::::
 
-Especifica la URL del servicio de inicio de sesión único del IdP.
+Especifique la URL del servicio de inicio de sesión único del IdP.
 
 URL SLO del IdP (IdP SLO URL)
 :::::::::::::::::::::::::::::
 
-Especifica la URL del servicio de cierre de sesión único del IdP.
+Especifique la URL del servicio de cierre de sesión único del IdP.
 
 Certificado X.509 del IdP
 :::::::::::::::::::::::::
 
-Especifica el certificado de clave pública X.509 para la verificación de firma de aserción SAML del IdP.
+Especifique el certificado de clave pública X.509 para la verificación de firma de aserción SAML del IdP.
 Especifique solo el contenido codificado en Base64 sin las líneas ``-----BEGIN CERTIFICATE-----`` y ``-----END CERTIFICATE-----``.
 
 URL base del SP
 :::::::::::::::
 
-Especifica la URL base del proveedor de servicios SAML.
+Especifique la URL base del proveedor de servicios SAML.
 
 ID de entidad del SP (SP Entity ID)
 :::::::::::::::::::::::::::::::::::
 
-Especifica el ID de entidad del SP (Service Provider).
+Especifique el ID de entidad del SP (Service Provider).
 Se configura automáticamente cuando se establece la ``URL base del SP``.
 
 URL ACS del SP (SP ACS URL)
 :::::::::::::::::::::::::::
 
-Especifica la URL del Assertion Consumer Service (ACS) que recibe las aserciones SAML.
+Especifique la URL del Assertion Consumer Service (ACS) que recibe las aserciones SAML.
 Se configura automáticamente cuando se establece la ``URL base del SP``.
 
 URL SLO del SP (SP SLO URL)
 :::::::::::::::::::::::::::
 
-Especifica la URL del servicio de cierre de sesión único del SP.
+Especifique la URL del servicio de cierre de sesión único del SP.
 Se configura automáticamente cuando se establece la ``URL base del SP``.
 
 Formato NameID del SP
 :::::::::::::::::::::
 
-Especifica el formato NameID utilizado en las aserciones SAML.
+Especifique el formato NameID utilizado en las aserciones SAML.
 
 Nombre del atributo de grupo
 ::::::::::::::::::::::::::::
 
-Especifica el nombre del atributo para obtener grupos de la respuesta SAML.
+Especifique el nombre del atributo para obtener grupos de la respuesta SAML.
 
 Nombre del atributo de rol
 ::::::::::::::::::::::::::
 
-Especifica el nombre del atributo para obtener roles de la respuesta SAML.
+Especifique el nombre del atributo para obtener roles de la respuesta SAML.
 
 Grupos por defecto
 ::::::::::::::::::
 
-Especifica los grupos por defecto que se asignarán a los usuarios durante la autenticación SAML.
+Especifique los grupos por defecto que se asignarán a los usuarios durante la autenticación SAML.
 
 Roles por defecto
 :::::::::::::::::
 
-Especifica los roles por defecto que se asignarán a los usuarios durante la autenticación SAML.
+Especifique los roles por defecto que se asignarán a los usuarios durante la autenticación SAML.
 
 SPNEGO
 ------
@@ -446,33 +446,33 @@ SPNEGO
 Configuración Krb5
 :::::::::::::::::::
 
-Especifica la ruta al archivo de configuración de Kerberos 5.
+Especifique la ruta al archivo de configuración de Kerberos 5.
 
 Configuración de inicio de sesión
 ::::::::::::::::::::::::::::::::::
 
-Especifica la ruta al archivo de configuración de inicio de sesión JAAS (Java Authentication and Authorization Service).
+Especifique la ruta al archivo de configuración de inicio de sesión JAAS (Java Authentication and Authorization Service).
 
 Módulo de cliente de inicio de sesión
 ::::::::::::::::::::::::::::::::::::::
 
-Especifica el nombre del módulo de inicio de sesión del cliente JAAS.
+Especifique el nombre del módulo de inicio de sesión del cliente JAAS.
 
 Módulo de servidor de inicio de sesión
 :::::::::::::::::::::::::::::::::::::::
 
-Especifica el nombre del módulo de inicio de sesión del servidor JAAS.
+Especifique el nombre del módulo de inicio de sesión del servidor JAAS.
 
 Nombre de usuario de preautenticación
 ::::::::::::::::::::::::::::::::::::::
 
-Especifica el nombre de usuario para la preautenticación SPNEGO.
+Especifique el nombre de usuario para la preautenticación SPNEGO.
 Si el nombre de usuario y la contraseña se dejan vacíos, se habilita el inicio de sesión del servidor basado en keytab.
 
 Contraseña de preautenticación
 :::::::::::::::::::::::::::::::
 
-Especifica la contraseña para la preautenticación SPNEGO.
+Especifique la contraseña para la preautenticación SPNEGO.
 
 Permitir autenticación Basic
 ::::::::::::::::::::::::::::
@@ -504,13 +504,13 @@ Especifique si desea permitir la delegación Kerberos.
 Dominios de autenticación permitidos
 ::::::::::::::::::::::::::::::::::::
 
-Especifica los dominios (realms) Kerberos que se aceptan además del dominio del servidor, separados por comas.
+Especifique los dominios (realms) Kerberos que se aceptan además del dominio del servidor, separados por comas.
 Para más detalles, consulte :doc:`../config/sso-spnego`.
 
 Nivel de registro
 :::::::::::::::::
 
-Especifica el nivel de salida de registro para la autenticación SPNEGO como valor numérico de 0 a 7.
+Especifique el nivel de salida de registro para la autenticación SPNEGO como valor numérico de 0 a 7.
 Si se deja vacío o se establece un valor no numérico, el nivel de registro se detecta automáticamente.
 
 Entra ID
@@ -521,53 +521,53 @@ Entra ID
 Inquilino (ID o dominio)
 ::::::::::::::::::::::::
 
-Especifica el ID de inquilino o dominio para Microsoft Entra ID.
+Especifique el ID de inquilino o dominio para Microsoft Entra ID.
 
 Autoridad (Authority)
 :::::::::::::::::::::
 
-Especifica la URL de autoridad para Microsoft Entra ID.
+Especifique la URL de autoridad para Microsoft Entra ID.
 
 ID de cliente
 :::::::::::::
 
-Especifica el ID de aplicación (cliente) para Microsoft Entra ID.
+Especifique el ID de aplicación (cliente) para Microsoft Entra ID.
 
 Secreto de cliente
 ::::::::::::::::::
 
-Especifica el secreto de cliente para Microsoft Entra ID.
+Especifique el secreto de cliente para Microsoft Entra ID.
 
 URL de respuesta
 ::::::::::::::::
 
-Especifica la URL de respuesta (redirección) para Microsoft Entra ID.
+Especifique la URL de respuesta (redirección) para Microsoft Entra ID.
 
 Modo de respuesta
 :::::::::::::::::
 
-Especifica cómo se devuelve la respuesta de autorización: ``query`` o ``form_post``. El valor predeterminado es ``query``.
+Especifique cómo se devuelve la respuesta de autorización: ``query`` o ``form_post``. El valor predeterminado es ``query``.
 Para conocer las condiciones en las que funciona ``form_post``, consulte :doc:`../config/sso-entraid`.
 
 TTL de estado (State TTL)
 :::::::::::::::::::::::::
 
-Especifica el tiempo de vida (TTL) del estado de autenticación.
+Especifique el tiempo de vida (TTL) del estado de autenticación.
 
 Campos de permisos
 ::::::::::::::::::
 
-Especifica los campos para obtener información de permisos de Entra ID.
+Especifique los campos para obtener información de permisos de Entra ID.
 
 Grupos por defecto
 ::::::::::::::::::
 
-Especifica los grupos por defecto que se asignarán a los usuarios durante la autenticación Entra ID.
+Especifique los grupos por defecto que se asignarán a los usuarios durante la autenticación Entra ID.
 
 Roles por defecto
 :::::::::::::::::
 
-Especifica los roles por defecto que se asignarán a los usuarios durante la autenticación Entra ID.
+Especifique los roles por defecto que se asignarán a los usuarios durante la autenticación Entra ID.
 
 Usar servicios de dominio
 :::::::::::::::::::::::::
@@ -619,23 +619,23 @@ El ``Status`` del correo de notificación indica si el procesamiento del rastreo
 URL de webhook de Slack (Slack Webhook URLs)
 ::::::::::::::::::::::::::::::::::::::::::::
 
-Especifica la URL del webhook para las notificaciones de Slack.
+Especifique la URL del webhook para las notificaciones de Slack.
 
 URL de webhook de Google Chat (Google Chat Webhook URLs)
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
-Especifica la URL del webhook para las notificaciones de Google Chat.
+Especifique la URL del webhook para las notificaciones de Google Chat.
 
 Notificación de registro
 ::::::::::::::::::::::::
 
-Especifica si se habilita la función de notificación de registro que captura automáticamente eventos de registro de nivel ERROR y WARN y envía notificaciones.
+Especifique si se habilita la función de notificación de registro que captura automáticamente eventos de registro de nivel ERROR y WARN y envía notificaciones.
 Para más detalles, consulte :doc:`Configuración de notificaciones de registro <../config/admin-log-notification>`.
 
 Nivel de notificación de registro
 :::::::::::::::::::::::::::::::::
 
-Especifica el nivel de registro para las notificaciones de registro.
+Especifique el nivel de registro para las notificaciones de registro.
 Los eventos de registro en el nivel seleccionado y superiores serán notificados.
 
 - **ERROR**: Solo notificar errores (predeterminado)

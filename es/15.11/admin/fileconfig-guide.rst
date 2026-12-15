@@ -9,7 +9,7 @@ El rastreo de archivos (Rastreo de Sistema de Archivos) permite registrar en el 
 
 La página de configuración de rastreo de archivos le permite administrar la configuración para rastrear archivos en el sistema de archivos o en carpetas compartidas en la red.
 
-El objetivo del rastreo se determina según el protocolo especificado en la «Ruta»:
+El objetivo del rastreo se determina según el protocolo especificado en «Rutas»:
 
 - ``file:/`` … sistema de archivos local o unidad montada
 - ``smb://`` … servidor de archivos o carpeta compartida de Windows (SMB/CIFS)
@@ -241,8 +241,8 @@ El acceso a S3 requiere credenciales de autenticación. Agregue lo siguiente en 
 ::
 
     client.endpoint=https://s3.ap-northeast-1.amazonaws.com
-    client.accessKey=SU_CLAVE_DE_ACCESO
-    client.secretKey=SU_CLAVE_SECRETA
+    client.accessKey=YOUR_ACCESS_KEY
+    client.secretKey=YOUR_SECRET_KEY
     client.region=ap-northeast-1
 
 .. note::
@@ -271,8 +271,8 @@ El acceso a GCS requiere credenciales de autenticación. Agregue lo siguiente en
 
 ::
 
-    client.projectId=su-id-de-proyecto
-    client.credentialsFile=/ruta/a/service-account.json
+    client.projectId=your-project-id
+    client.credentialsFile=/path/to/service-account.json
 
 .. note::
    La compatibilidad con Google Cloud Storage proviene del plugin ``fess-storage-gcs``, que no

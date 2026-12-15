@@ -1,5 +1,5 @@
 ====================================
-Rastreo Web (Búsqueda en Sitios Web)
+Rastreo web (búsqueda en sitios web)
 ====================================
 
 Descripción general
@@ -217,7 +217,7 @@ Después de eso, cree la configuración de autenticación web con los siguientes
    * - Elemento de configuración
      - Valor de configuración
    * - Esquema
-     - Form
+     - Formulario
    * - Nombre de usuario
      - (Cuenta para rastreo)
    * - Contraseña
@@ -264,7 +264,7 @@ Después de eso, cree la configuración de autenticación web con los siguientes
    * - Elemento de configuración
      - Valor de configuración
    * - Esquema
-     - Form
+     - Formulario
    * - Nombre de usuario
      - (Cuenta para rastreo)
    * - Contraseña

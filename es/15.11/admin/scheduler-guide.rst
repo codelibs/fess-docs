@@ -44,9 +44,9 @@ Programación
 ::::::::::::
 
 Configure la programación.
-El trabajo descrito en el script se ejecutará según la programación configurada aquí.
+El trabajo escrito en el script se ejecutará según la programación configurada aquí.
 
-El formato de descripción es formato CRON con el formato "minuto hora día mes día_de_la_semana".
+Se escribe en formato CRON, con la forma "minuto hora día mes día_de_la_semana".
 Por ejemplo, "0 12 \* \* 3" ejecutará el trabajo todos los miércoles a las 12:00 PM.
 
 Tipo de ejecución
@@ -64,9 +64,9 @@ diferente.
 Script
 ::::::
 
-Describa el contenido de ejecución del trabajo en el lenguaje especificado en el método de ejecución.
+Escriba el contenido de ejecución del trabajo en el lenguaje especificado en "Tipo de ejecución".
 
-Por ejemplo, si desea ejecutar solo tres configuraciones de rastreo como trabajo de rastreo, descríbalo de la siguiente manera (asumiendo que los ID de configuración de rastreo web son 1 y 2, y el ID de configuración de rastreo del sistema de archivos es 1).
+Por ejemplo, si desea ejecutar solo tres configuraciones de rastreo como trabajo de rastreo, escríbalo de la siguiente manera (asumiendo que los ID de configuración de rastreo web son 1 y 2, y el ID de configuración de rastreo del sistema de archivos es 1).
 
 ::
 

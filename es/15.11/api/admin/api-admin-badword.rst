@@ -300,8 +300,8 @@ Solicitud
 Ejemplos de Uso
 ===============
 
-Obtener la lista de palabras prohibidas
----------------------------------------
+Obtener Lista de Palabras Prohibidas
+------------------------------------
 
 .. code-block:: bash
 

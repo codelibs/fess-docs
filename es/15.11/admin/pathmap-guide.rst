@@ -35,7 +35,7 @@ Expresión regular
 :::::::::::::::::
 
 Especifique la cadena que desea reemplazar.
-El método de descripción sigue las expresiones regulares de Java.
+La sintaxis sigue las expresiones regulares de Java.
 
 Reemplazo
 :::::::::
