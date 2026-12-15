@@ -85,7 +85,7 @@ AI搜索模式功能的启用及Gemini专属配置在 ``fess_config.properties``
 fess_config.properties配置
 ----------------------------
 
-在 ``app/WEB-INF/conf/fess_config.properties`` 中添加AI搜索模式功能的启用配置。
+在 ``app/WEB-INF/classes/fess_config.properties`` 中添加AI搜索模式功能的启用配置。
 
 ::
 
@@ -107,7 +107,7 @@ LLM提供商名称（ ``rag.llm.name`` ）可在管理界面（管理界面 > �
     # 将LLM提供商设置为Gemini
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``：
+``app/WEB-INF/classes/fess_config.properties``：
 
 ::
 
@@ -130,7 +130,7 @@ LLM提供商名称（ ``rag.llm.name`` ）可在管理界面（管理界面 > �
     # 将LLM提供商设置为Gemini
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``：
+``app/WEB-INF/classes/fess_config.properties``：
 
 ::
 
