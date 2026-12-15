@@ -48,7 +48,6 @@ Reportar Issues
 Actividades Comunitarias
 --------------
 
-- Discusiones en GitHub Discussions
 - Responder preguntas en foros
 - Escribir artículos de blog y tutoriales
 - Presentaciones en eventos
@@ -386,7 +385,6 @@ Comunicación
 
 **Dónde hacer preguntas:**
 
-- `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__: Preguntas y discusiones generales
 - `Rastreador de Issues <https://github.com/codelibs/fess/issues>`__: Reportes de errores y solicitudes de funciones
 - `Foro de Fess <https://discuss.codelibs.org/c/FessJA>`__: Foro en japonés
 
@@ -530,7 +528,6 @@ Recursos Comunitarios
 ==================
 
 - **GitHub**: `codelibs/fess <https://github.com/codelibs/fess>`__
-- **Discusiones**: `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__
 - **Foro**: `Foro de Fess <https://discuss.codelibs.org/c/FessJA>`__
 - **Twitter**: `@codelibs <https://twitter.com/codelibs>`__
 - **Sitio Web**: `fess.codelibs.org <https://fess.codelibs.org/ja/>`__

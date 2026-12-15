@@ -201,7 +201,6 @@ Official Documentation
 Community
 ~~~~~~~~~~
 
-- `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__: Questions and discussions
 - `Issue Tracker <https://github.com/codelibs/fess/issues>`__: Bug reports and feature requests
 - `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: Japanese community forum
 
@@ -416,7 +415,6 @@ Questions and Consultation
 
 For questions or consultation during development, use the following:
 
-- `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__: General questions and discussions
 - `GitHub Issues <https://github.com/codelibs/fess/issues>`__: Bug reports and feature requests
 - `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: Japanese forum
 

@@ -235,4 +235,4 @@ Recursos
 
 - `Repositorio de GitHub <https://github.com/codelibs/fess>`__
 - `Seguimiento de problemas <https://github.com/codelibs/fess/issues>`__
-- `Discusiones <https://github.com/codelibs/fess/discussions>`__
+- `Foro de Fess <https://discuss.codelibs.org/c/FessEN>`__

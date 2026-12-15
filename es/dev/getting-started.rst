@@ -201,7 +201,6 @@ Documentación Oficial
 Comunidad
 ~~~~~~~~~~
 
-- `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__: Preguntas y discusiones
 - `Rastreador de Issues <https://github.com/codelibs/fess/issues>`__: Reportes de errores y solicitudes de funciones
 - `Foro de Fess <https://discuss.codelibs.org/c/FessJA>`__: Foro de comunidad en japonés
 
@@ -417,7 +416,6 @@ Preguntas y Consultas
 
 Si tiene preguntas o consultas durante el desarrollo, use lo siguiente:
 
-- `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__: Preguntas y discusiones generales
 - `GitHub Issues <https://github.com/codelibs/fess/issues>`__: Reportes de errores y solicitudes de funciones
 - `Foro de Fess <https://discuss.codelibs.org/c/FessJA>`__: Foro en japonés
 

@@ -201,7 +201,6 @@ VS Code
 커뮤니티
 ~~~~~~~~~~
 
-- `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__: 질문 및 토론
 - `Issue Tracker <https://github.com/codelibs/fess/issues>`__: 버그 보고 및 기능 요청
 - `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: 일본어 커뮤니티 포럼
 
@@ -417,7 +416,6 @@ OpenSearch 조작
 
 개발 중 질문이나 상담이 있는 경우 다음을 이용하세요:
 
-- `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__: 일반적인 질문 및 토론
 - `GitHub Issues <https://github.com/codelibs/fess/issues>`__: 버그 보고 및 기능 요청
 - `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: 일본어 포럼
 
