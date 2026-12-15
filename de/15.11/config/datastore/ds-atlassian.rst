@@ -27,7 +27,7 @@ Plugin-Installation
 
 Installieren Sie über "System" -> "Plugins" in der Administrationsoberfläche:
 
-1. Laden Sie ``fess-ds-atlassian-X.X.X.jar`` vom `CodeLibs-Repository <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-atlassian/>`__ herunter (ab 15.8.0 nicht mehr auf Maven Central)
+1. Laden Sie ``fess-ds-atlassian-X.X.X.jar`` von Maven Central herunter
 2. Laden Sie es hoch und installieren Sie es über die Plugin-Verwaltung
 3. Starten Sie |Fess| neu
 

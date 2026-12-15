@@ -403,25 +403,32 @@ Parámetros:
     uri=https://github.com/codelibs/fess.git
     base_url=https://github.com/codelibs/fess/blob/main/
     extractors=text/markdown:textExtractor,text/plain:textExtractor,
-    include_pattern=.*\.(md|txt)
 
 Script:
 
 ::
 
-    url=url
-    title=name
-    content=content
-    last_modified=timestamp
+    if (mimetype.startsWith("text/")) {
+        url=url
+        title=name
+        content=content
+        last_modified=timestamp
+    }
 
 Solo directorios específicos
 ----------------------------
 
-Filtrado con ``include_pattern`` (expresión regular que debe coincidir con toda la ruta del archivo):
+Filtrado con script:
 
 ::
 
-    include_pattern=docs/.*|README.*
+    if (path.startsWith("docs/") || path.startsWith("README")) {
+        url=url
+        title=name
+        content=content
+        last_modified=timestamp
+        mimetype=mimetype
+    }
 
 Solución de problemas
 =====================

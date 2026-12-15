@@ -28,7 +28,7 @@ Dropbox 커넥터는 Dropbox 클라우드 스토리지에서 파일을 가져와
 
 관리 화면의 "시스템" → "플러그인"에서 설치합니다:
 
-1. `CodeLibs 저장소 <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-dropbox/>`__\ 에서 ``fess-ds-dropbox-X.X.X.jar`` 를 다운로드 (15.8.0 이후는 Maven Central에 없습니다)
+1. Maven Central에서 ``fess-ds-dropbox-X.X.X.jar`` 를 다운로드
 2. 플러그인 관리 화면에서 업로드하여 설치
 3. |Fess| 를 재시작
 

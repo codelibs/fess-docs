@@ -403,25 +403,32 @@ Paramètres :
     uri=https://github.com/codelibs/fess.git
     base_url=https://github.com/codelibs/fess/blob/main/
     extractors=text/markdown:textExtractor,text/plain:textExtractor,
-    include_pattern=.*\.(md|txt)
 
 Script :
 
 ::
 
-    url=url
-    title=name
-    content=content
-    last_modified=timestamp
+    if (mimetype.startsWith("text/")) {
+        url=url
+        title=name
+        content=content
+        last_modified=timestamp
+    }
 
 Crawler uniquement des répertoires spécifiques
 ------------------------------
 
-Filtrage avec ``include_pattern`` (expression régulière devant correspondre à l'intégralité du chemin du fichier) :
+Filtrage par script :
 
 ::
 
-    include_pattern=docs/.*|README.*
+    if (path.startsWith("docs/") || path.startsWith("README")) {
+        url=url
+        title=name
+        content=content
+        last_modified=timestamp
+        mimetype=mimetype
+    }
 
 Dépannage
 ======================

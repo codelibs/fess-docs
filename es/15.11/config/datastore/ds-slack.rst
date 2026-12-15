@@ -38,7 +38,7 @@ Instalación del Plugin
 
 Instale desde "Sistema" -> "Plugins" en la pantalla de administración:
 
-1. Descargue ``fess-ds-slack-X.X.X.jar`` del `repositorio de CodeLibs <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-slack/>`__ (desde la 15.8.0 ya no está en Maven Central)
+1. Descargue ``fess-ds-slack-X.X.X.jar`` desde Maven Central
 2. Cargue e instale desde la pantalla de gestión de plugins
 3. Reinicie |Fess|
 
