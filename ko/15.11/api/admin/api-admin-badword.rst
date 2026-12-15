@@ -345,5 +345,5 @@ CSV 파일 다운로드
 
 - :doc:`api-admin-overview` - Admin API 개요
 - :doc:`api-admin-suggest` - 추천 관리 API
-- :doc:`api-admin-elevateword` - 엘리베이트 워드 API
+- :doc:`api-admin-elevateword` - 추가 단어 API
 - :doc:`../../admin/badword-guide` - 제외 단어 관리 가이드

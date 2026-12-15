@@ -107,7 +107,7 @@ OpenAI 연계 기능은 플러그인으로 제공됩니다. 사용하려면 ``fe
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 사용할 모델
-    rag.llm.openai.model=gpt-5-mini
+    rag.llm.openai.model=gpt-6-luna
 
 권장 구성(프로덕션 환경)
 ------------------------
@@ -164,7 +164,7 @@ OpenAI 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
      - fess_config.properties
    * - ``rag.llm.openai.model``
      - 사용할 모델명
-     - ``gpt-5-mini``
+     - ``gpt-6-luna``
      - fess_config.properties
    * - ``rag.llm.openai.api.url``
      - API의 기본 URL

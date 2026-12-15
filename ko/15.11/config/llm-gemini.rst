@@ -25,7 +25,7 @@ Gemini를 사용하면 Google의 최신 AI 기술을 활용한 고품질 응답 
 
 Gemini에서 이용 가능한 주요 모델:
 
-- ``gemini-3.1-flash-lite-preview`` - 경량·저비용의 고속 모델(기본값)
+- ``gemini-3.5-flash-lite`` - 경량·저비용의 고속 모델(기본값)
 - ``gemini-3-flash-preview`` - 표준 Flash 모델
 - ``gemini-3.1-pro`` / ``gemini-3-pro`` - 고추론 모델
 - ``gemini-2.5-flash`` - 안정 버전의 고속 모델
@@ -118,7 +118,7 @@ LLM 프로바이더 이름(``rag.llm.name``)은 관리 화면(관리 화면 > �
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 사용할 모델
-    rag.llm.gemini.model=gemini-3.1-flash-lite-preview
+    rag.llm.gemini.model=gemini-3.5-flash-lite
 
 권장 구성(프로덕션 환경)
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -166,7 +166,7 @@ Gemini 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
      - ``""``
    * - ``rag.llm.gemini.model``
      - 사용할 모델명
-     - ``gemini-3.1-flash-lite-preview``
+     - ``gemini-3.5-flash-lite``
    * - ``rag.llm.gemini.api.url``
      - API의 기본 URL
      - ``https://generativelanguage.googleapis.com/v1beta``
@@ -505,7 +505,7 @@ Vertex AI를 사용하는 경우 API 엔드포인트와 인증 방법이 다릅�
      - 속도
      - 품질
      - 용도
-   * - ``gemini-3.1-flash-lite-preview``
+   * - ``gemini-3.5-flash-lite``
      - 고속
      - 높음
      - 경량·저비용(기본값, ``thinkingLevel=MINIMAL`` 지원)

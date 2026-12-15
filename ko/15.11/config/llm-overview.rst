@@ -68,12 +68,12 @@ AI 검색 모드는 전용 벡터 인덱스가 아닌 |Fess|\ 의 표준 검색 
      - 없음(로컬)
      - 로컬 / 자체 호스팅 — 질문과 문서가 호스트 내에 머무릅니다
    * - OpenAI( ``openai`` )
-     - ``gpt-5-mini``
+     - ``gpt-6-luna``
      - ``https://api.openai.com/v1``
      - ``Authorization: Bearer`` ( ``rag.llm.openai.api.key`` )
      - 클라우드 — 질문과 가져온 문서가 OpenAI로 전송됩니다
    * - Google Gemini( ``gemini`` )
-     - ``gemini-3.1-flash-lite-preview``
+     - ``gemini-3.5-flash-lite``
      - ``https://generativelanguage.googleapis.com/v1beta``
      - ``x-goog-api-key`` ( ``rag.llm.gemini.api.key`` )
      - 클라우드 — 질문과 가져온 문서가 Google로 전송됩니다

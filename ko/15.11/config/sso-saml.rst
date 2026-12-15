@@ -335,6 +335,20 @@ Keycloak은 기본적으로 이러한 형태의 어서션을 보냅니다. 역�
    ``saml.security.allow_deprecated_alg=true`` 또는 ``saml.security.allow_rsa_1_5=true``)이 남아 있으면
    SAML 설정을 읽어 들일 때 ``Insecure SAML settings: ...`` 경고가 로그에 출력됩니다.
 
+.. list-table::
+   :header-rows: 1
+   :widths: 35 45 20
+
+   * - 프로퍼티
+     - 설명
+     - 기본값
+   * - ``saml.session.end_with_idp``
+     - IdP의 세션이 끝나면 |Fess| 의 로그인도 종료한다. Assertion의 ``SessionNotOnOrAfter`` 에 ``saml.security.clock_drift`` 를 더한 시각에 종료됩니다. ``false`` 로 비활성화한다
+     - ``true``
+
+.. note::
+   IdP가 ``SessionNotOnOrAfter`` 를 보내지 않는 경우 이 설정은 동작하지 않습니다. IdP가 세션의 상한을 짧게 두는 경우(Keycloak의 기본값은 10시간), 이전보다 일찍 로그아웃될 수 있습니다. IdP에서 로그아웃해도 |Fess| 의 로그인은 이 시각까지 유지됩니다. 이렇게 로그인이 종료되면 감사 로그에 이유가 ``idp_session_ended`` 인 ``SESSION_END`` 레코드가 기록됩니다(:doc:`../install/security` 참조).
+
 서명 설정
 ---------
 
@@ -378,20 +392,6 @@ Keycloak은 기본적으로 이러한 형태의 어서션을 보냅니다. 역�
    싱글 로그아웃 서비스(``/sso/logout``)는 리다이렉트 바인딩(GET)과 POST 바인딩을 받아들입니다.
    IdP 측에도 ``/sso/logout`` URL을 POST 바인딩용으로 등록하십시오. IdP가 Assertion Consumer Service로
    POST하는 LogoutResponse는 인식되지 않습니다.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 35 45 20
-
-   * - 프로퍼티
-     - 설명
-     - 기본값
-   * - ``saml.session.end_with_idp``
-     - IdP의 세션이 끝나면 |Fess| 의 로그인도 종료한다. Assertion의 ``SessionNotOnOrAfter`` 에 ``saml.security.clock_drift`` 를 더한 시각에 종료됩니다. ``false`` 로 비활성화한다
-     - ``true``
-
-.. note::
-   IdP가 ``SessionNotOnOrAfter`` 를 보내지 않는 경우 이 설정은 동작하지 않습니다. IdP가 세션의 상한을 짧게 두는 경우(Keycloak의 기본값은 10시간), 이전보다 일찍 로그아웃될 수 있습니다. IdP에서 로그아웃해도 |Fess| 의 로그인은 이 시각까지 유지됩니다. 이렇게 로그인이 종료되면 감사 로그에 이유가 ``idp_session_ended`` 인 ``SESSION_END`` 레코드가 기록됩니다(:doc:`../install/security` 참조).
 
 암호화 설정
 -----------

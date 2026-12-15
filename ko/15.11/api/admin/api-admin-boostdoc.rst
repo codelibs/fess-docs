@@ -363,5 +363,5 @@ BoostDoc API는 |Fess| 의 문서 부스트 설정을 관리하기 위한 API입
 =========
 
 - :doc:`api-admin-overview` - Admin API 개요
-- :doc:`api-admin-elevateword` - 엘리베이트 워드 API
+- :doc:`api-admin-elevateword` - 추가 단어 API
 - :doc:`../../admin/boostdoc-guide` - 문서 부스트 관리 가이드

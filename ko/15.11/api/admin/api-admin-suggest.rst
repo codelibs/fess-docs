@@ -238,6 +238,6 @@ Suggest API는 |Fess| 의 추천 기능에서 사용되는 추천 단어를 관�
 =========
 
 - :doc:`api-admin-overview` - Admin API 개요
-- :doc:`api-admin-badword` - NG 워드 API
-- :doc:`api-admin-elevateword` - 엘리베이트 워드 API
+- :doc:`api-admin-badword` - 제외 단어 API
+- :doc:`api-admin-elevateword` - 추가 단어 API
 - :doc:`../../admin/suggest-guide` - 추천 관리 가이드

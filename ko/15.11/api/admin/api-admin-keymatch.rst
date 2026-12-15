@@ -338,5 +338,5 @@ KeyMatch API는 |Fess| 의 키 매치(검색 키워드와 결과의 연결)를 �
 =========
 
 - :doc:`api-admin-overview` - Admin API 개요
-- :doc:`api-admin-elevateword` - 엘리베이트 워드 API
+- :doc:`api-admin-elevateword` - 추가 단어 API
 - :doc:`../../admin/keymatch-guide` - 키 매치 관리 가이드
