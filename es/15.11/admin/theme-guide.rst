@@ -194,7 +194,7 @@ Los valores son visibles para todos los usuarios de la interfaz de búsqueda, po
 ``filesearch.roots`` del tema File Search
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-El tema File Search (``filesearch``, versión 15.11.6 o posterior) permite elegir con ``filesearch.roots`` las carpetas que se muestran en el nivel superior de su árbol de carpetas. Sin este ajuste, el árbol empieza en las fuentes (hosts). Requiere |Fess| 15.11 o posterior.
+El tema File Search (``filesearch``, versión 15.10.6 o posterior) permite elegir con ``filesearch.roots`` las carpetas que se muestran en el nivel superior de su árbol de carpetas. Sin este ajuste, el árbol empieza en las fuentes (hosts). Requiere |Fess| 15.10 o posterior.
 
 ::
 

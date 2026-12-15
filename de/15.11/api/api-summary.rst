@@ -268,7 +268,11 @@ cURL-Beispiel
 
 .. code-block:: bash
 
+    # CSRF-Token (response.csrf_token) und Sitzungs-Cookie abrufen und das Token für <token> einsetzen
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/search/summary" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \

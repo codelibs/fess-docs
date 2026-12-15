@@ -236,8 +236,8 @@ Default administrator account:
 
    **Important Security Notice**
 
-   You must change the default password.
-   Especially in production environments, it is strongly recommended to change the password immediately after the first login.
+   The first time you sign in with ``admin`` / ``admin``, you are asked to set a new password, and the session can do nothing else until you have changed it (see :doc:`security`).
+   If you set another initial password with ``bin/fess-setup init`` before the first start, sign in with that password instead.
 
 Initial Setup
 =============
@@ -246,6 +246,8 @@ After logging into the admin screen, perform the following initial configuration
 
 Step 1: Change Administrator Password
 --------------------------------------
+
+If you set a new password when you first signed in, you can skip this step.
 
 1. Log in to the admin screen (http://localhost:8080/admin)
 2. Click "User" → "User" from the left menu

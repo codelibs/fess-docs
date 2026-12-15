@@ -250,10 +250,8 @@ Datumsverarbeitung
    Der Feldname im Index lautet ``last_modified`` und nicht ``lastModified``. Mit ``lastModified=...`` wird das Datum der letzten Änderung nicht gesetzt.
 
 .. note::
-   In 15.9 und früher können mit dem in JavaScript integrierten ``new Date(...)`` erzeugte Werte nicht in Datumsfeldern wie ``last_modified`` registriert werden.
-   Die Registrierung, die dieses Dokument enthält, schlägt dann fehl, und das Dokument wird nicht in den Index aufgenommen.
-   Ab 15.11 funktioniert ``new Date(...)`` unverändert.
-   Das vollqualifizierte ``new java.util.Date(...)`` funktioniert in allen Versionen.
+   Ab 15.9 lassen sich mit dem in JavaScript integrierten ``new Date(...)`` erzeugte Werte unverändert in Datumsfeldern wie ``last_modified`` registrieren.
+   Auch das vollqualifizierte ``new java.util.Date(...)`` funktioniert.
 
 Verfügbare Objekte
 ===================

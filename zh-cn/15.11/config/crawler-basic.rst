@@ -601,7 +601,7 @@ base64 会将 n 字节变为 4 * ceil(n / 3) 个字符，因此请保持以下�
     client.proxyUsername=proxyuser
     client.proxyPassword=proxypass
 
-**SOCKS5 代理 (15.11 及以后):**
+**SOCKS5 代理 (15.10 及以后):**
 
 ::
 
@@ -663,7 +663,7 @@ robots.txt 配置
 ----
 
 robots.txt 是向爬虫指示是否允许爬取的文件。
-|Fess| 默认遵守 robots.txt。除 ``Allow:`` 和 ``Disallow:`` 规则外，它还会遵守 ``Crawl-delay`` 行，从 15.11 起还会遵守 ``Request-rate`` 行和 ``Visit-time`` 行（请参阅 :doc:`rate-limiting` ）。
+|Fess| 默认遵守 robots.txt。除 ``Allow:`` 和 ``Disallow:`` 规则外，它还会遵守 ``Crawl-delay`` 行，从 15.10 起还会遵守 ``Request-rate`` 行和 ``Visit-time`` 行（请参阅 :doc:`rate-limiting` ）。
 
 配置方法
 --------
@@ -690,7 +690,7 @@ robots 元标签与 X-Robots-Tag 头
 - ``nofollow``\ ：不跟踪页面中的链接。
 - ``none``\ ：等同于同时指定 ``noindex`` 和 ``nofollow``\ 。
 
-对于 HTML 页面，元标签和响应头都会读取。PDF、Office 文件等非 HTML 文档没有元标签，从 15.11 起，如果其 ``X-Robots-Tag`` 头中有 ``noindex`` 或 ``none``\ ，则不索引该文档。
+对于 HTML 页面，元标签和响应头都会读取。PDF、Office 文件等非 HTML 文档没有元标签，从 15.10 起，如果其 ``X-Robots-Tag`` 头中有 ``noindex`` 或 ``none``\ ，则不索引该文档。
 
 值按指令逐个读取：
 

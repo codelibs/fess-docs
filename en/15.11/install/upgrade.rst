@@ -76,7 +76,7 @@ Configuration Data Backup
      scheduler, labels, key matches, roles, web/file authentication, and so on)
    - ``fess_config.bulk`` - The same 19 indices plus runtime data such as crawling information,
      failure URLs, job logs, and the thumbnail queue (25 indices in total up to 15.8; 15.9 adds the
-     ``tag_type`` index that holds user tags, for 26; 15.11 adds the ``session`` index, for 27 in the
+     ``tag_type`` index that holds user tags, for 26; 15.10 adds the ``session`` index, for 27 in the
      ``fess_config`` alias, but the file holds no session record, see :ref:`The fess_config.session Index for Sessions <upgrade-1510-session-index>`)
    - ``fess_user.bulk`` - Users, roles, and groups
    - ``system.properties`` - System settings, including general configuration
@@ -248,7 +248,7 @@ Docker version::
 
    Make sure |Fess| has stopped before you start Step 3, and do not replace the package or the files
    of a |Fess| that is still running. After the DEB package of a running 15.8 |Fess| was replaced
-   by the 15.11 one, the search screen answered ``404`` until |Fess| was restarted. For the package
+   by the 15.9 one, the search screen answered ``404`` until |Fess| was restarted. For the package
    versions, check with ``systemctl status fess.service``.
 
 Step 3: Install New Version
@@ -430,8 +430,8 @@ upgrade it using the following procedure.
    OpenSearch 3.9.x does not start on a data directory that a 3.10.1 node has opened. Keep the
    snapshot you took before the upgrade in case you need to roll back (see "Rollback Procedure").
 
-   |Fess| 15.11 does not check which OpenSearch 3.x version it runs on: it was observed to start and
-   search on an unchanged OpenSearch 3.9.0, and ``bin/fess-setup check`` warns only when the nodes
+   |Fess| 15.11 does not check which OpenSearch 3.x version it runs on (15.10 was observed to start and
+   search on an unchanged OpenSearch 3.9.0), and ``bin/fess-setup check`` warns only when the nodes
    of a cluster run different versions. This combination is not supported. The |Fess| plugins of
    OpenSearch must be built for the version of OpenSearch they run in (3.10.1 for |Fess| 15.11).
 
@@ -721,6 +721,21 @@ The default of ``query.collapse.inner.hits.name``, the prefix of these response 
 
 When you change the collapse setting in 15.11, it is stored as a type name such as ``minhash``. 15.10 reads these names as off, so collapsing is disabled if you go back to 15.10.
 
+.. _upgrade-1511-carried-over-config:
+
+Configuration Carried Over from 15.10
+-------------------------------------
+
+A ``fess_config.properties`` carried over from 15.10 (copied in the ZIP procedure, or a modified ``/etc/fess/fess_config.properties`` that an RPM or DEB upgrade keeps) lacks the following keys that 15.11 adds.
+
+- ``api.summary.rate.limit.per.user.per.minute``
+- ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (see :doc:`../config/bot-challenge`)
+- ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.max.tokens`` (see :ref:`rag-summary`)
+
+15.11 uses the value it ships for each of them and writes a warning to ``fess.log`` the first time it reads the key, once per key. Nothing breaks; add the keys from the 15.11 file to stop the warnings.
+
+The shipped value of ``query.collapse.inner.hits.name`` also changed. A carried-over file keeps ``similar_docs``; change it to ``collapsed_docs`` (see :ref:`upgrade-1511-result-collapsing`).
+
 .. _upgrade-1511-ai-summary:
 
 AI summary (experimental)
@@ -816,14 +831,14 @@ The ZIP procedure in Step 3 copies ``fess_config.properties`` from the old insta
      - ``esreq``
      - The help icon of the "Request to OpenSearch" screen (``/admin/sereq/``) opens ``sereq-guide.html``, which does not exist. Use ``esreq``, the name of the guide of that screen.
 
-15.11 also adds the following keys to ``fess_config.properties``: ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.progress.interval``, ``crawler.metadata.content.image.includes``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled`` and ``search.result.link.schemes``. They are missing from a file carried over from 15.9, so 15.11 uses the value it ships for each of them and writes a warning to ``fess.log`` the first time it reads the key, once per key. A key that nothing reads in your setup (for example ``passkey.rp.id``, ``passkey.origins`` and ``passkey.rp.name`` while passkeys are off) gives no warning. Nothing breaks; add the keys from the 15.11 file to stop the warnings.
+The following keys of ``fess_config.properties`` were also added after 15.9. 15.10 added ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.document.ocr.pdf.max.size``, ``crawler.metadata.content.image.includes``, ``crawler.progress.interval``, ``job.stop.processes.on.shutdown``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled``, ``search.result.link.schemes`` and ``thumbnail.fetch.other.host.enabled``. 15.11 added the keys listed in :ref:`upgrade-1511-carried-over-config`. A file carried over from 15.9 has none of them, so 15.11 uses the value it ships for each of them and writes a warning to ``fess.log`` the first time it reads the key, once per key. A key that nothing reads in your setup (for example ``passkey.rp.id``, ``passkey.origins`` and ``passkey.rp.name`` while passkeys are off) gives no warning. Nothing breaks; add the keys from the 15.11 file to stop the warnings.
 
 .. _upgrade-1510-failure-url:
 
 Failure URLs: HTTP 5xx and Suspected Zip Bombs
 ----------------------------------------------
 
-Up to 15.9, a page that answered with HTTP 500 was not indexed and was not recorded as a failure URL, because the default of ``crawler.failure.url.status.codes`` was ``404,403,410,401``. 15.11 adds ``5xx``, which stands for every status from 500 to 599, so such a URL is listed under "System Info" → "Failure URL" (see :doc:`../admin/failureurl-guide` and :doc:`../config/crawler-advanced`). A 503 is recorded after the crawler has given up retrying it.
+Up to 15.9, a page that answered with HTTP 500 was not indexed and was not recorded as a failure URL, because the default of ``crawler.failure.url.status.codes`` was ``404,403,410,401``. 15.10 adds ``5xx``, which stands for every status from 500 to 599, so such a URL is listed under "System Info" → "Failure URL" (see :doc:`../admin/failureurl-guide` and :doc:`../config/crawler-advanced`). A 503 is recorded after the crawler has given up retrying it.
 
 A ``fess_config.properties`` carried over from 15.9 still holds the old list, and then a page that answers with HTTP 500 is still not recorded. Add ``5xx`` to the list, or compare the file with the one of 15.11, and restart |Fess|. A list that you set yourself is not changed by the upgrade, so add ``5xx`` to it, too, if you want these pages recorded. 15.9 and earlier read every entry of the list as a number and cannot read ``5xx``, so remove it before you roll back (see the warning in :ref:`Rollback Procedure <upgrade-1510-rollback-5xx>`).
 
@@ -879,7 +894,7 @@ A search result whose URL has a scheme that is not in the list does not become a
 The ``fess_config.session`` Index for Sessions
 ----------------------------------------------
 
-15.11 adds an opt-in store that keeps the HTTP sessions in the search engine, so that several |Fess| nodes can share them. It is on only when the environment variable ``FESS_SESSION_STORE`` is ``opensearch`` on the node; without it, every node keeps its sessions in memory as before (see :doc:`../config/session-store`).
+15.10 adds an opt-in store that keeps the HTTP sessions in the search engine, so that several |Fess| nodes can share them. It is on only when the environment variable ``FESS_SESSION_STORE`` is ``opensearch`` on the node; without it, every node keeps its sessions in memory as before (see :doc:`../config/session-store`).
 
 Even while the store is off, |Fess| creates the index ``fess_config.session`` at every startup. The index is a member of the ``fess_config`` alias, which is why the alias has 27 indices in 15.11 (26 in 15.9). The index is excluded from the backup export, so ``fess_config.bulk`` holds no session record even while sessions are stored.
 
@@ -888,7 +903,7 @@ Even while the store is off, |Fess| creates the index ``fess_config.session`` at
 The ``fess_user.passkey`` Index for Passkeys
 --------------------------------------------
 
-15.11 adds login of a local user with a passkey (WebAuthn). It is off by default; see :doc:`../config/security-passkey` for the settings.
+15.10 adds login of a local user with a passkey (WebAuthn). It is off by default; see :doc:`../config/security-passkey` for the settings.
 
 Even while the feature is off, |Fess| creates the new index ``fess_user.passkey`` at startup, because deleting, creating and renaming a user and the user details page of the administration screen use it. Where |Fess| is not allowed to create indices, create ``fess_user.passkey`` before the upgrade from ``fess_indices/fess_user.passkey.json`` and ``fess_indices/fess_user.passkey/passkey.json`` (the prefix is ``index.user.index``, ``fess_user`` by default). The index does not join the ``fess_user`` alias, so passkeys are not in the ``fess_user.bulk`` backup. After a restore, users register their passkeys again.
 
@@ -903,7 +918,7 @@ A search theme no longer gets Bootstrap, Popper or Font Awesome from the web app
 
 A theme that still links a removed file loses its styles, scripts or icons. That includes a theme you created or uploaded yourself on 15.9 and copy into 15.11 as the upgrade procedure describes (see :doc:`../dev/theme-development`):
 
-- For a theme published by the |Fess| project, install a build for 15.11 that carries Font Awesome 7 (``bin/fess-setup install theme <name>``, or "System" → "Theme" → "Install" with the newest version in the list). The version list also shows earlier 15.11 builds; they link the removed ``css/font-awesome.min.css`` and show no icons.
+- For a theme published by the |Fess| project, install a build for 15.11 that carries Font Awesome 7 (``bin/fess-setup install theme <name>``, or "System" → "Theme" → "Install" with the newest version in the list).
 - For a theme of your own, copy the libraries into the theme (for example under ``assets/vendor/``) and link them from ``index.html`` as ``{{themePath}}/assets/vendor/...``.
 
 .. _upgrade-1510-suggest-candidates:
@@ -911,7 +926,7 @@ A theme that still links a removed file loses its styles, scripts or icons. That
 Suggest Candidates from Documents
 ---------------------------------
 
-15.11 adds a run of adjacent nouns of a Japanese document (a compound word such as ``新型コロナ`` or ``健康診断``) to the suggest candidates, and no longer makes a candidate of a meaningless fragment: a word made only of the small tsu and the long vowel mark, a word without a letter or a digit, an inflected form of an adjective such as ``なかっ``, and, in a document whose language is ``ja`` or not set, a single ASCII letter or digit or a single hiragana or katakana. See :doc:`../admin/suggest-guide` for the details.
+15.10 adds a run of adjacent nouns of a Japanese document (a compound word such as ``新型コロナ`` or ``健康診断``) to the suggest candidates, and no longer makes a candidate of a meaningless fragment: a word made only of the small tsu and the long vowel mark, a word without a letter or a digit, an inflected form of an adjective such as ``なかっ``, and, in a document whose language is ``ja`` or not set, a single ASCII letter or digit or a single hiragana or katakana. See :doc:`../admin/suggest-guide` for the details.
 
 Nothing has to be done at the upgrade. The suggest index made by 15.9 is used as it is until the Suggest Indexer job runs next (every day at 12:00 by default; it can also be started now from [System > Scheduler]). The job builds a new index with the new candidates and switches to it. The bad words and the elevate words are registered into the new index from their settings, as before, so they carry over. The suggest data does not need to be purged.
 
@@ -983,16 +998,16 @@ Other Behavior Changes
 Experimental Features
 -----------------------
 
-From 15.11, some features are marked experimental (see :doc:`../config/experimental-features`): passkey (WebAuthn) login, the OpenSearch session store, the similar documents API, user tags, rank fusion in the search engine, semantic search, content chunking, and the AI search mode.
+From 15.10, some features are marked experimental (see :doc:`../config/experimental-features`): passkey (WebAuthn) login, the OpenSearch session store, the similar documents API, user tags, rank fusion in the search engine, semantic search, content chunking, and the AI search mode.
 
 User tags, rank fusion in the search engine, semantic search, content chunking and the AI search mode were released in earlier versions; the designation itself changes neither their behaviour nor their settings. |Fess| writes a warning to ``fess.log`` at startup for each experimental feature that is enabled.
 
 .. _upgrade-1510-new-api:
 
-API added in 15.11
+API added in 15.10
 ------------------
 
-15.11 adds the following APIs. The OpenAPI changes are additions only, so existing clients keep working unchanged.
+15.10 adds the following APIs. The OpenAPI changes are additions only, so existing clients keep working unchanged.
 
 - ``GET /api/v2/documents/{docId}/similar``: lists documents with the same content (:doc:`../api/api-similar`). Calls are limited by ``api.search.similar.rate.limit.per.minute`` (default ``30``). It is available when ``api.search.similar=true`` (disabled by default); ``features.similar_documents`` of ``GET /api/v2/ui/config`` tells whether it is.
 - ``theme_settings`` in ``GET /api/v2/ui/config``: the contents of "Theme Settings" under System > General in the admin screen (:doc:`../api/api-uiconfig`).
@@ -1024,7 +1039,7 @@ Text that contains Han, Hiragana, Katakana or Hangul characters gets no implicit
 Apache Tika 4 and ``tika.xml``
 ------------------------------
 
-15.9.0 used Apache Tika 3.3.2; 15.11 uses Apache Tika 4.2.0.
+15.9.0 used Apache Tika 3.3.2; 15.11 uses Apache Tika 4.3.0.
 Tika 4 has no XML configuration file, so |Fess| 15.11 builds the Tika parser in code and no longer reads ``tika.xml``.
 The ZIP package, the RPM/DEB packages and the Docker images of 15.11 do not contain the file.
 
@@ -1157,7 +1172,7 @@ A plugin or a customization that extends ``PasswordHashHelper`` must be changed.
 Plugins Built for 15.9
 ----------------------
 
-Plugins built for 15.9.0 were installed, started and used for crawling on the 15.11 war without being rebuilt. This is the result of a check, not a guarantee of compatibility, and a plugin that uses classes of ``fess-crawler`` still has to be rebuilt, as described in "Changes for Plugin Developers".
+Plugins built for 15.9.0 were installed, started and used for crawling on the 15.10 war without being rebuilt. This is the result of a check, not a guarantee of compatibility, and a plugin that uses classes of ``fess-crawler`` still has to be rebuilt, as described in "Changes for Plugin Developers".
 
 Replace the plugins with the 15.11 versions all the same (see :ref:`upgrade-plugin-versions`). ``bin/fess-setup check`` reports a plugin jar of 15.9.0 as FAIL ("built for another release") and points to ``upgrade plugins``.
 
@@ -1342,7 +1357,7 @@ Up to 15.8 the built-in script engine was Groovy and ``job.default.script`` defa
 no longer built in: it is provided by the ``fess-script-groovy`` plugin, which has to be installed
 before a ``scriptType`` of ``groovy`` can be resolved.
 
-An upgrade does not change the engine stored with a setting, and a setting saved before 15.11 that
+An upgrade does not change the engine stored with a setting, and a setting saved before 15.9 that
 records no engine counts as ``groovy``. Without the plugin, the following stop working:
 
 - Scheduled jobs saved as ``groovy``. **This includes the jobs that 15.8 created itself:**

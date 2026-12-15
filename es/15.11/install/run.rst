@@ -230,8 +230,8 @@ Cuenta de administrador predeterminada:
 
    **Nota Importante sobre Seguridad**
 
-   Asegúrese de cambiar la contraseña predeterminada.
-   Especialmente en entornos de producción, se recomienda encarecidamente cambiar la contraseña inmediatamente después del primer inicio de sesión.
+   La primera vez que inicie sesión con ``admin`` / ``admin``, se le pedirá que establezca una contraseña nueva, y la sesión no podrá hacer nada más hasta que la cambie (consulte :doc:`security`).
+   Si estableció otra contraseña inicial con ``bin/fess-setup init`` antes del primer arranque, inicie sesión con ella.
 
 Configuración Inicial
 =====================
@@ -240,6 +240,8 @@ Después de iniciar sesión en la pantalla de administración, realice la siguie
 
 Paso 1: Cambio de Contraseña de Administrador
 ----------------------------------------------
+
+Si ya estableció una contraseña nueva al iniciar sesión por primera vez, puede omitir este paso.
 
 1. Inicie sesión en la pantalla de administración (http://localhost:8080/admin)
 2. Haga clic en "Usuario" → "Usuario" en el menú izquierdo

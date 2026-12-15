@@ -626,7 +626,7 @@ Dans la configuration d'indexation de l'interface d'administration, ajoutez ce q
     client.proxyUsername=proxyuser
     client.proxyPassword=proxypass
 
-**Proxy SOCKS5 (à partir de la version 15.11) :**
+**Proxy SOCKS5 (à partir de la version 15.10) :**
 
 ::
 
@@ -691,7 +691,7 @@ Présentation
 
 robots.txt est un fichier qui indique aux robots d'indexation s'ils peuvent ou non indexer.
 |Fess| respecte robots.txt par défaut.
-Outre les règles ``Allow:`` et ``Disallow:``, il respecte la ligne ``Crawl-delay`` et, depuis la version 15.11, les lignes ``Request-rate`` et ``Visit-time`` ; voir :doc:`rate-limiting`.
+Outre les règles ``Allow:`` et ``Disallow:``, il respecte la ligne ``Crawl-delay`` et, depuis la version 15.10, les lignes ``Request-rate`` et ``Visit-time`` ; voir :doc:`rate-limiting`.
 
 Méthode de configuration
 --------
@@ -718,7 +718,7 @@ Balise meta robots et en-tête X-Robots-Tag
 - ``nofollow`` : les liens de la page ne sont pas suivis.
 - ``none`` : équivaut à ``noindex`` et ``nofollow``.
 
-Pour une page HTML, la balise meta et l'en-tête sont lus tous les deux. Un document qui n'est pas du HTML, comme un PDF ou un fichier Office, n'a pas de balise meta ; à partir de 15.11, il n'est pas indexé lorsque son en-tête ``X-Robots-Tag`` indique ``noindex`` ou ``none``.
+Pour une page HTML, la balise meta et l'en-tête sont lus tous les deux. Un document qui n'est pas du HTML, comme un PDF ou un fichier Office, n'a pas de balise meta ; à partir de 15.10, il n'est pas indexé lorsque son en-tête ``X-Robots-Tag`` indique ``noindex`` ou ``none``.
 
 La valeur est lue directive par directive :
 

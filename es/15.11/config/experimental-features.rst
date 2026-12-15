@@ -25,15 +25,15 @@ Funciones experimentales de esta versión
      - Se activa con
      - Documentación
    * - Inicio de sesión con passkey (WebAuthn)
-     - 15.11
+     - 15.10
      - ``passkey.enabled=true``
      - :doc:`security-passkey`
    * - Almacén de sesiones en OpenSearch
-     - 15.11
+     - 15.10
      - Variable de entorno ``FESS_SESSION_STORE=opensearch``
      - :doc:`session-store`
    * - API de documentos similares
-     - 15.11
+     - 15.10
      - ``api.search.similar=true``
      - :doc:`../api/api-similar`
    * - Resumen con IA

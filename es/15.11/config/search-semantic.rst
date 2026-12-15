@@ -771,7 +771,7 @@ cada arranque, así que si lo elimina desde la interfaz de administración se vu
 .. note::
 
    Aunque no utilice la búsqueda vectorial, cualquier **creación de un índice nuevo** (incluida
-   la reindexación) a partir de |Fess| 15.11 aplica el mapeo que contiene
+   la reindexación) a partir de |Fess| 15.8 aplica el mapeo que contiene
    ``content_chunk_vector`` (de tipo ``knn_vector``) y ``index.knn: true``. En una configuración
    en la que OpenSearch no tiene instalado el plugin k-NN, la creación del índice falla en ese
    momento. Consulte *Requisitos previos* en esta misma página para más detalles.

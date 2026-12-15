@@ -207,7 +207,7 @@ Standard-Administratorkonto:
 
    **Wichtiger Sicherheitshinweis**
 
-   In Produktionsumgebungen ändern Sie bitte unbedingt das Administratorpasswort.
+   Bei der ersten Anmeldung mit diesem Passwort werden Sie aufgefordert, ein neues festzulegen; bis Sie es geändert haben, ist in dieser Sitzung nichts anderes möglich.
    Weitere Informationen finden Sie unter :doc:`security`.
 
 Aktivierung des AI-Suchmodus (LLM-Plugins)

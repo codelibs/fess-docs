@@ -722,7 +722,7 @@ admin UI it is recreated — still disabled — the next time |Fess| starts.)
 
 .. note::
 
-   Even if you never use vector search, **creating a new index** under |Fess| 15.11 or later
+   Even if you never use vector search, **creating a new index** under |Fess| 15.8 or later
    (including re-indexing) applies a mapping containing ``content_chunk_vector`` (a ``knn_vector``
    type) together with ``index.knn: true``. On a deployment whose OpenSearch does not have the
    k-NN plugin installed, index creation fails at that point. See *Prerequisites* on this page for

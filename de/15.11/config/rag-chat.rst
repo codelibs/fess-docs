@@ -459,7 +459,11 @@ Anfrage-Beispiel:
 
 .. code-block:: bash
 
+    # CSRF-Token (response.csrf_token) und Sitzungs-Cookie abrufen und das Token für <token> einsetzen
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -d '{"message":"Wie installiere ich Fess?"}'
@@ -497,7 +501,11 @@ Anfrage-Beispiel:
 
 .. code-block:: bash
 
+    # CSRF-Token (response.csrf_token) und Sitzungs-Cookie abrufen und das Token für <token> einsetzen
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat/stream" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
@@ -693,7 +701,7 @@ und der Aufruf von ``/chat`` leitet zur Startseite zurück.
 6. Kann der Fess-Host den LLM-Anbieter erreichen?
 
    - Bei Cloud-APIs (Gemini / OpenAI / Bedrock) muss der Container Internetzugriff haben
-   - Bei Proxy-Nutzung konfigurieren Sie ``http.proxy.host`` / ``http.proxy.port`` (bei Bedarf ``http.proxy.username`` / ``http.proxy.password``) in ``fess_config.properties``. In Docker-Umgebungen fügen Sie ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` zu ``FESS_JAVA_OPTS`` hinzu (seit |Fess| 15.11 verwenden die LLM-Clients die gemeinsame Proxy-Konfiguration von |Fess|)
+   - Bei Proxy-Nutzung konfigurieren Sie ``http.proxy.host`` / ``http.proxy.port`` (bei Bedarf ``http.proxy.username`` / ``http.proxy.password``) in ``fess_config.properties``. In Docker-Umgebungen fügen Sie ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` zu ``FESS_JAVA_OPTS`` hinzu (seit |Fess| 15.6.1 verwenden die LLM-Clients die gemeinsame Proxy-Konfiguration von |Fess|)
 
 .. note::
 

@@ -608,7 +608,7 @@ base64ではnバイトが 4 * ceil(n / 3) 文字になるため、次の大小�
     client.proxyUsername=proxyuser
     client.proxyPassword=proxypass
 
-**SOCKS5 プロキシ (15.11 以降):**
+**SOCKS5 プロキシ (15.10 以降):**
 
 ::
 
@@ -672,7 +672,7 @@ robots.txt の設定
 ----
 
 robots.txt は、クローラーに対してクロール可否を指示するファイルです。
-|Fess| はデフォルトで robots.txt を遵守します。``Allow:`` と ``Disallow:`` の規則のほか、 ``Crawl-delay`` 行、および 15.11 からは ``Request-rate`` 行と ``Visit-time`` 行も尊重します（ :doc:`rate-limiting` を参照）。
+|Fess| はデフォルトで robots.txt を遵守します。``Allow:`` と ``Disallow:`` の規則のほか、 ``Crawl-delay`` 行、および 15.10 からは ``Request-rate`` 行と ``Visit-time`` 行も尊重します（ :doc:`rate-limiting` を参照）。
 
 設定方法
 --------
@@ -699,7 +699,7 @@ robots メタタグと X-Robots-Tag ヘッダー
 - ``nofollow`` : ページのリンクをたどりません。
 - ``none`` : ``noindex`` と ``nofollow`` の両方を指定したのと同じです。
 
-HTML のページでは、メタタグとヘッダーの両方を読み取ります。PDF や Office ファイルなど HTML 以外の文書にはメタタグがないため、15.11 からは ``X-Robots-Tag`` ヘッダーに ``noindex`` または ``none`` があれば索引しません。
+HTML のページでは、メタタグとヘッダーの両方を読み取ります。PDF や Office ファイルなど HTML 以外の文書にはメタタグがないため、15.10 からは ``X-Robots-Tag`` ヘッダーに ``noindex`` または ``none`` があれば索引しません。
 
 値はディレクティブごとに読み取ります。
 

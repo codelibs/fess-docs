@@ -268,7 +268,11 @@ cURLの例
 
 .. code-block:: bash
 
+    # CSRF トークン（response.csrf_token）とセッション Cookie を取得し、トークンを <token> に指定する
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/search/summary" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \

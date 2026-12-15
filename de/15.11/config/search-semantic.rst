@@ -769,7 +769,7 @@ Admin-Oberfläche, wird er beim nächsten Start im deaktivierten Zustand neu ang
 
 .. note::
 
-   Auch wenn Sie die Vektorsuche nicht nutzen: Sobald ab |Fess| 15.11 ein Index **neu erstellt**
+   Auch wenn Sie die Vektorsuche nicht nutzen: Sobald ab |Fess| 15.8 ein Index **neu erstellt**
    wird (einschließlich einer Neuindizierung), werden das Mapping mit ``content_chunk_vector``
    (Typ ``knn_vector``) und ``index.knn: true`` angewendet. In einer Konfiguration ohne das
    k-NN-Plugin in OpenSearch schlägt die Erstellung des Index dann genau an dieser Stelle fehl.

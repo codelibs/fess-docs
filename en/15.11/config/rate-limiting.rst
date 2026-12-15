@@ -113,7 +113,7 @@ disallows is logged at INFO in ``fess-crawler.log`` and is not recorded as a fai
 Request-rate
 ------------
 
-From 15.11, |Fess| also honors the ``Request-rate`` and ``Visit-time`` lines of robots.txt (up to 15.9 they were ignored). Neither is part of RFC 9309: both come from the `extended robots exclusion proposal <https://www.conman.org/people/spc/robots2.html>`__, and SeznamBot also uses Request-rate (`Seznam documentation <https://www.napoveda.seznam.cz/en/crawling-control>`__). Like Crawl-delay, they apply only while robots.txt handling is on: ``crawler.ignore.robots.txt=true`` turns off all three, and there is no setting for one of them alone. They are not ``Allow:`` or ``Disallow:`` rules: they never end a ``User-agent`` group and never change which URLs are disallowed.
+From 15.10, |Fess| also honors the ``Request-rate`` and ``Visit-time`` lines of robots.txt (up to 15.9 they were ignored). Neither is part of RFC 9309: both come from the `extended robots exclusion proposal <https://www.conman.org/people/spc/robots2.html>`__, and SeznamBot also uses Request-rate (`Seznam documentation <https://www.napoveda.seznam.cz/en/crawling-control>`__). Like Crawl-delay, they apply only while robots.txt handling is on: ``crawler.ignore.robots.txt=true`` turns off all three, and there is no setting for one of them alone. They are not ``Allow:`` or ``Disallow:`` rules: they never end a ``User-agent`` group and never change which URLs are disallowed.
 
 ``Request-rate: <documents>/<time>[ unit]`` asks a crawler to fetch no more than that many documents in that time. The unit of the time is ``s`` (seconds, the default), ``m``, ``h`` or ``d``. For example:
 
@@ -222,7 +222,7 @@ Login Rate Limit
 ================
 
 Login has its own rate limit, separate from the one above, configured with ``theme.api.login.*``.
-From 15.11, ``/api/v2/auth/login`` and the login form on the login screen (``/login/``) share the same limit and lockout.
+From 15.10, ``/api/v2/auth/login`` and the login form on the login screen (``/login/``) share the same limit and lockout.
 Each attempt consumes one slot of the per-minute quota of the client IP (default ``10``), and the slot is returned when the login succeeds.
 When attempts from the same IP address exceed the limit, that IP address is locked out for ``theme.api.login.lockout.seconds`` (default ``900``) seconds, and during that time even correct credentials cannot log in.
 As a result, if more attempts than the limit (for example, simultaneous logins) come from the same IP address before one succeeds, that address is locked out.
@@ -269,7 +269,7 @@ You can exclude specific IP addresses from rate limiting or block them.
    Client IPs are resolved from X-Forwarded-For and X-Real-IP headers only for requests
    coming from trusted proxies.
    When X-Forwarded-For is split over several header lines (for example when a proxy adds
-   a line of its own, as HAProxy's ``option forwardfor`` does), 15.11 and later join all the
+   a line of its own, as HAProxy's ``option forwardfor`` does), 15.10 and later join all the
    lines in the order received, read the chain from the right, and use the first address that
    is not a trusted proxy as the client IP. Up to 15.9 only the first line, which is the one
    the client sent, was read.

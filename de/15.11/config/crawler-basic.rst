@@ -626,7 +626,7 @@ Fügen Sie in der Verwaltungsoberfläche in der Crawl-Konfiguration unter „Kon
     client.proxyUsername=proxyuser
     client.proxyPassword=proxypass
 
-**SOCKS5-Proxy (ab 15.11):**
+**SOCKS5-Proxy (ab 15.10):**
 
 ::
 
@@ -691,7 +691,7 @@ Konfiguration von robots.txt
 
 robots.txt ist eine Datei, die Crawlern anweist, ob das Crawlen erlaubt ist.
 |Fess| befolgt standardmäßig robots.txt.
-Neben den Regeln ``Allow:`` und ``Disallow:`` beachtet es die Zeile ``Crawl-delay`` und ab 15.11 auch die Zeilen ``Request-rate`` und ``Visit-time``; siehe :doc:`rate-limiting`.
+Neben den Regeln ``Allow:`` und ``Disallow:`` beachtet es die Zeile ``Crawl-delay`` und ab 15.10 auch die Zeilen ``Request-rate`` und ``Visit-time``; siehe :doc:`rate-limiting`.
 
 Konfigurationsmethode
 --------
@@ -718,7 +718,7 @@ Robots-Meta-Tag und X-Robots-Tag-Header
 - ``nofollow``: Den Links der Seite wird nicht gefolgt.
 - ``none``: Entspricht ``noindex`` und ``nofollow``.
 
-Bei einer HTML-Seite werden das Meta-Tag und der Header gelesen. Ein Dokument, das kein HTML ist, etwa eine PDF- oder Office-Datei, hat kein Meta-Tag; ab 15.11 wird es nicht indexiert, wenn sein ``X-Robots-Tag``-Header ``noindex`` oder ``none`` angibt.
+Bei einer HTML-Seite werden das Meta-Tag und der Header gelesen. Ein Dokument, das kein HTML ist, etwa eine PDF- oder Office-Datei, hat kein Meta-Tag; ab 15.10 wird es nicht indexiert, wenn sein ``X-Robots-Tag``-Header ``noindex`` oder ``none`` angibt.
 
 Der Wert wird Direktive für Direktive gelesen:
 

@@ -209,7 +209,7 @@ Cuenta de administrador predeterminada:
 
    **Nota Importante sobre Seguridad**
 
-   Asegúrese de cambiar la contraseña de administrador en entornos de producción.
+   La primera vez que inicie sesión con esta contraseña, se le pedirá que establezca una nueva, y la sesión no podrá hacer nada más hasta que la cambie.
    Para más detalles, consulte :doc:`security`.
 
 Habilitación del Modo de Búsqueda con IA (Plugins LLM)

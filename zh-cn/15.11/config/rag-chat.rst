@@ -464,7 +464,11 @@ Chat API 提供以下3个端点。
 
 .. code-block:: bash
 
+    # 获取 CSRF 令牌（response.csrf_token）和会话 Cookie，并将令牌填入 <token>
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -d '{"message":"请告诉我Fess的安装方法"}'
@@ -502,7 +506,11 @@ Chat API 提供以下3个端点。
 
 .. code-block:: bash
 
+    # 获取 CSRF 令牌（response.csrf_token）和会话 Cookie，并将令牌填入 <token>
+    curl -c cookies.txt -b cookies.txt "http://localhost:8080/api/v2/ui/config"
+
     curl -X POST "http://localhost:8080/api/v2/chat/stream" \
+         -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
@@ -696,7 +704,7 @@ AI 摘要的提示词内置于 |Fess| 。它不会从插件的 ``fess_llm++.xml`
 6. 是否能连接到 LLM 提供商
 
    - 对于云端 API（Gemini / OpenAI / Bedrock），容器需要能访问外网
-   - 如需经代理，请在 ``fess_config.properties`` 中设置 ``http.proxy.host`` / ``http.proxy.port`` （必要时设置 ``http.proxy.username`` / ``http.proxy.password`` ）。在Docker环境中，于 ``FESS_JAVA_OPTS`` 中追加 ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` （自 |Fess| 15.11 起，LLM客户端会引用 |Fess| 通用的代理配置）
+   - 如需经代理，请在 ``fess_config.properties`` 中设置 ``http.proxy.host`` / ``http.proxy.port`` （必要时设置 ``http.proxy.username`` / ``http.proxy.password`` ）。在Docker环境中，于 ``FESS_JAVA_OPTS`` 中追加 ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` （自 |Fess| 15.6.1 起，LLM客户端会引用 |Fess| 通用的代理配置）
 
 .. note::
 

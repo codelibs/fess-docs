@@ -25,15 +25,15 @@ Experimental の機能は、今後、非互換な変更や削除を行う可能�
      - 有効にする設定
      - ドキュメント
    * - パスキー（WebAuthn）ログイン
-     - 15.11
+     - 15.10
      - ``passkey.enabled=true``
      - :doc:`security-passkey`
    * - OpenSearch セッションストア
-     - 15.11
+     - 15.10
      - 環境変数 ``FESS_SESSION_STORE=opensearch``
      - :doc:`session-store`
    * - 類似ドキュメント API
-     - 15.11
+     - 15.10
      - ``api.search.similar=true``
      - :doc:`../api/api-similar`
    * - AI要約

@@ -9,7 +9,7 @@ Passkey (WebAuthn) Login Configuration
 Overview
 ========
 
-|Fess| lets a local user (a user created under "User" in the administration screen) log in with a passkey (WebAuthn) instead of a password. The feature is new in 15.11 and is off by default.
+|Fess| lets a local user (a user created under "User" in the administration screen) log in with a passkey (WebAuthn) instead of a password. The feature is new in 15.10 and is off by default.
 
 - A user can log in with either the password or a passkey. It is not multi-factor authentication that asks for both.
 - Only a local user of the ``fess_user`` index is covered. An LDAP or SSO user cannot register a passkey, and a passkey login never asks LDAP.
