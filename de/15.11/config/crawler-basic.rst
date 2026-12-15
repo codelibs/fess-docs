@@ -396,7 +396,7 @@ URLs ohne Beachtung der Groß-/Kleinschreibung
 
 Manche Server liefern dieselbe Seite für URLs, die sich nur in der Groß-/Kleinschreibung unterscheiden, etwa ``/Docs/Index.html`` und ``/docs/index.html``. Standardmäßig behandelt |Fess| diese als verschiedene URLs und indexiert jede als eigenes Dokument.
 
-Ab 15.11 behandelt |Fess| sie als eine URL, wenn Sie in den "Konfigurationsparametern" einer Web- oder Datei-Crawl-Konfiguration Folgendes angeben:
+Ab 15.11 behandelt |Fess| sie als eine URL, wenn Sie in den „Konfigurationsparametern“ einer Web- oder Datei-Crawl-Konfiguration Folgendes angeben:
 
 ::
 

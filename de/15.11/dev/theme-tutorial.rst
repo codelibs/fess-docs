@@ -17,7 +17,7 @@ Prüfen Sie in beiden Fällen `Was ein Theme behandeln muss`_. Wenn Sie ein Them
 Ein minimales Theme
 ===================
 
-Die folgenden drei Dateien ergeben ein Theme, das Suche, Blättern, zusammengefasste Treffer, An- und Abmeldung, Kennwortänderung und die Bot-Challenge behandelt.
+Die folgenden drei Dateien ergeben ein Theme, das Suche, Blättern, zusammengefasste Treffer, An- und Abmeldung, Passwortänderung und die Bot-Challenge behandelt.
 
 ::
 
@@ -254,23 +254,23 @@ Das JSON der v2 API hat die Form ``{"response": {"status": 0, ...}}``. Ist ``sta
 CSRF-Token
 ----------
 
-``POST``-, ``PUT``- und ``DELETE``-Anfragen benötigen den Header ``X-Fess-CSRF-Token`` (die Anmeldung nicht). Verwenden Sie das ``csrf_token`` aus ``GET /api/v2/ui/config`` oder aus der Antwort der Anmeldung. Es ändert sich bei jeder Anmeldung, Abmeldung und Kennwortänderung. Eine zustandsändernde Anfrage nach Ende der Sitzung wird mit ``403 forbidden`` beantwortet, nicht mit ``401``; prüfen Sie deshalb den Anmeldestatus mit ``GET /api/v2/auth/me``.
+``POST``-, ``PUT``- und ``DELETE``-Anfragen benötigen den Header ``X-Fess-CSRF-Token`` (die Anmeldung nicht). Verwenden Sie das ``csrf_token`` aus ``GET /api/v2/ui/config`` oder aus der Antwort der Anmeldung. Es ändert sich bei jeder Anmeldung, Abmeldung und Passwortänderung. Eine zustandsändernde Anfrage nach Ende der Sitzung wird mit ``403 forbidden`` beantwortet, nicht mit ``401``; prüfen Sie deshalb den Anmeldestatus mit ``GET /api/v2/auth/me``.
 
 Anmeldung
 ---------
 
 - Ist ``login_required`` von ``GET /api/v2/ui/config`` ``true``, zeigen Sie einem nicht angemeldeten Benutzer ein Anmeldeformular.
-- Fordern Sie auch dann zur Anmeldung auf, wenn die Suche oder eine andere API mit ``401 auth_required`` antwortet. Ein falsches Kennwort ergibt ebenfalls ``auth_required``.
+- Fordern Sie auch dann zur Anmeldung auf, wenn die Suche oder eine andere API mit ``401 auth_required`` antwortet. Ein falsches Passwort ergibt ebenfalls ``auth_required``.
 - Bieten Sie eine Anmeldung an, sofern ``features.login_link`` nicht ``false`` ist. Ist SSO aktiviert, ist der Wert die Zeichenkette ``sso/``: Wechseln Sie dorthin, statt ein Anmeldeformular zu öffnen.
 - Ist ``features.sso_enabled`` ``true``, wechselt das mitgelieferte Theme auch dann zu ``sso/``, wenn eine Anmeldung nötig wird. Das obige Beispiel unterstützt SSO nicht.
 
-Kennwortänderung
+Passwortänderung
 ----------------
 
-Meldet sich ein lokaler Benutzer mit einem Kennwort an, das in ``password.invalid.admin.passwords`` aufgeführt ist (standardmäßig ``admin``), enthält die Antwort der Anmeldung ``password_change_required: true``, und die Suche und andere APIs antworten dieser Sitzung mit ``403 password_change_required``, bis das Kennwort geändert ist (siehe :ref:`api-password-change-required`). Ein Theme behandelt das so.
+Meldet sich ein lokaler Benutzer mit einem Passwort an, das in ``password.invalid.admin.passwords`` aufgeführt ist (standardmäßig ``admin``), enthält die Antwort der Anmeldung ``password_change_required: true``, und die Suche und andere APIs antworten dieser Sitzung mit ``403 password_change_required``, bis das Passwort geändert ist (siehe :ref:`api-password-change-required`). Ein Theme behandelt das so.
 
-- Zeigen Sie ein Formular für das aktuelle Kennwort, das neue Kennwort und dessen Bestätigung und rufen Sie ``POST /api/v2/auth/password`` auf (siehe :doc:`../api/api-auth`).
-- Eine erfolgreiche Änderung beendet die Sitzung; lassen Sie den Benutzer sich mit dem neuen Kennwort erneut anmelden.
+- Zeigen Sie ein Formular für das aktuelle Passwort, das neue Passwort und dessen Bestätigung und rufen Sie ``POST /api/v2/auth/password`` auf (siehe :doc:`../api/api-auth`).
+- Eine erfolgreiche Änderung beendet die Sitzung; lassen Sie den Benutzer sich mit dem neuen Passwort erneut anmelden.
 - Der Benutzer kann die Seite neu geladen haben: Zeigen Sie das Formular nicht nur nach der Antwort der Anmeldung, sondern auch beim Fehler ``password_change_required`` der API.
 
 Ein LDAP-Benutzer erhält nur ``password_change_required`` in der Antwort und wird nicht eingeschränkt.
@@ -316,8 +316,8 @@ In 15.11 hat sich die von Themes genutzte API wie folgt geändert. Prüfen Sie b
      - Erforderlich im Theme
    * - ``similar_docs_count`` und ``similar_docs_hash`` eines Treffers heißen jetzt ``collapsed_docs_count`` und ``collapsed_docs_group``, und der Suchparameter ``sdh`` heißt jetzt ``collapse_group``. Die alten Namen werden nicht mehr gelesen.
      - Ersetzen Sie die Namen. Sonst erscheint der Link zum Öffnen zusammengefasster Treffer nicht, oder die Suche wird nicht auf die Gruppe eingeschränkt.
-   * - Eine Sitzung, die mit einem zu ändernden Kennwort angemeldet wurde, ist erst nach der Änderung nutzbar.
-     - Ergänzen Sie die Behandlung der `Kennwortänderung`_. Ohne sie kann ein solcher Benutzer nicht suchen.
+   * - Eine Sitzung, die mit einem zu ändernden Passwort angemeldet wurde, ist erst nach der Änderung nutzbar.
+     - Ergänzen Sie die Behandlung der `Passwortänderung`_. Ohne sie kann ein solcher Benutzer nicht suchen.
    * - Die Bot-Challenge ist neu (standardmäßig aus).
      - Ergänzen Sie die Behandlung der `Bot-Challenge`_, wenn Sie sie aktivieren.
    * - ``POST /api/v2/chat`` kann einen Fehler des LLM mit ``503 service_unavailable`` statt ``500`` beantworten.
