@@ -488,7 +488,7 @@ Champs disponibles
    à chaque service. Ne comparez pas le ``content_length`` de ce connecteur à ces
    valeurs.
 
-**Clés dynamiques : ``val_*``**
+**Clés dynamiques :** ``val_*``
 
 Chaque clé du ``FieldValuesAsText`` d'un élément de liste (la map brute des valeurs de
 champs que SharePoint renvoie pour cet élément, y compris les clés de métadonnées OData
@@ -548,7 +548,7 @@ n'est pas pris en charge.
     auth.kerberos.krb5_conf={Chemin vers un krb5.conf. Appliqué uniquement si java.security.krb5.conf n'est pas déjà défini.}
     auth.kerberos.debug={true ou false. Sortie de débogage de Krb5LoginModule. Par défaut false.}
 
-- **``krb5.conf`` doit être placé dans ``jvm.crawler.options``**, sous la forme
+- ``krb5.conf`` **doit être placé dans** ``jvm.crawler.options``, sous la forme
   ``-Djava.security.krb5.conf=/path/to/krb5.conf``. Le crawl des data stores s'exécute
   dans le **processus enfant** du crawler, donc définir ce paramètre à un endroit qui
   n'affecte que le webapp n'a aucun effet, et un redémarrage du webapp ne prend pas en
@@ -558,31 +558,31 @@ n'est pas pris en charge.
   est globale à la JVM et une seule JVM crawler exécute toutes les configurations de
   données d'un job de crawl. Lorsqu'il renonce à écraser, il journalise un avertissement
   nommant les deux chemins.
-- **Placez ``udp_preference_limit = 1`` dans la section ``[libdefaults]`` de
-  ``krb5.conf``.** Sans cela, le JDK tente d'abord l'UDP, et lorsque le KDC ne répond
+- **Placez** ``udp_preference_limit = 1`` **dans la section** ``[libdefaults]`` **de**
+  ``krb5.conf``. Sans cela, le JDK tente d'abord l'UDP, et lorsque le KDC ne répond
   pas (injoignable, un pare-feu qui bloque l'UDP 88, ou une réponse plus grande que la
   taille du datagramme), il retente trois fois à trente secondes d'intervalle avant de
   basculer sur TCP. Un crawl qui semble bloqué pendant environ une minute et demie par
   authentification, sans rien dans le journal, en est généralement la cause.
-- **Écrivez toujours le principal sous la forme ``user@REALM``.** ``default_realm`` est
+- **Écrivez toujours le principal sous la forme** ``user@REALM``. ``default_realm`` est
   global à la JVM, et plusieurs fermes SharePoint dans des royaumes (realms) différents
   peuvent avoir à partager un seul ``krb5.conf``, donc un simple ``user`` se résout par
   rapport au royaume que ce fichier indique, quel qu'il soit.
-- **``auth.kerberos.use_canonical_hostname`` vaut ``false`` par défaut**, délibérément à
+- ``auth.kerberos.use_canonical_hostname`` **vaut** ``false`` **par défaut**, délibérément à
   l'inverse du défaut propre d'Apache HttpClient. Une fois activé, l'hôte cible passe
   par une résolution DNS inverse avant que le nom de principal de service ne soit
   construit, ce qui, sous des mappages d'accès alternatifs ou derrière un équilibreur de
   charge, peut produire un nom pour lequel aucun SPN n'est enregistré - et l'échec
   résultant ne dit rien sur le DNS. Ne l'activez que si le SPN est réellement enregistré
   sous le nom canonique.
-- **IIS Extended Protection réglé sur ``tokenChecking=Require`` ne peut pas
+- **IIS Extended Protection réglé sur** ``tokenChecking=Require`` **ne peut pas
   fonctionner.** Ni Apache HttpClient 4.5 ni 5.x ne prennent en charge la liaison de
   canal (channel binding). IIS règle ce paramètre par défaut sur ``None``, donc ce n'est
   généralement pas rencontré, et il n'existe aucun contournement lorsque c'est le cas.
 - **Le ticket est obtenu une seule fois, lors de la construction du client HTTP du
   crawl, et n'est jamais renouvelé.** Un crawl qui dure plus longtemps que la durée de
   vie du ticket commence à échouer à s'authentifier en cours de route.
-- **``auth.kerberos.password`` est stocké et affiché en texte clair**, exactement comme
+- ``auth.kerberos.password`` **est stocké et affiché en texte clair**, exactement comme
   ``auth.ntlm.password``. Fess n'a aucun mécanisme de masquage pour les paramètres des
   gestionnaires de data store ; l'écran d'édition de la configuration de données les
   affiche dans une zone de texte brut. Préférez ``auth.kerberos.keytab``, et donnez au
@@ -616,7 +616,7 @@ Seule la présence de ``auth.oauth.client_id`` est vérifiée avant l'activation
 rester vides en silence s'ils sont omis, ce qui casse l'acquisition du jeton sans
 message de validation dédié.
 
-**``sp.version=2013`` et OAuth n'ont jamais fonctionné ensemble.** Tous les appels d'API
+``sp.version=2013`` **et OAuth n'ont jamais fonctionné ensemble.** Tous les appels d'API
 SharePoint 2013 effectués par ce connecteur passent par le client XML/Atom, et aucun
 chemin de code de ce client n'attache de jeton OAuth à une requête - donc si les deux
 sont définis, chaque requête est envoyée sans authentification. Le crawl journalise un
@@ -727,7 +727,7 @@ par défaut que 2 connexions par route, et un crawl entier constitue une seule r
 sans l'augmenter, chaque thread au-delà du deuxième passerait le crawl à attendre une
 connexion plutôt qu'à émettre des requêtes.
 
-**``readInterval`` continue de cadencer la remise des documents, un document par
+``readInterval`` **continue de cadencer la remise des documents, un document par
 intervalle, quelle que soit sa valeur.** Les threads accélèrent la découverte et la
 récupération par le crawl ; ils n'accélèrent pas l'arrivée des documents à l'indexeur.
 C'est voulu : diviser l'intervalle configuré par l'opérateur par le nombre de threads
@@ -900,13 +900,13 @@ Limitations
   fichier qu'elle est configurée pour atteindre. ``delete_old_docs`` contrôle uniquement
   si les documents que le crawl complet en cours n'a pas revus sont supprimés après coup
   ; il s'agit d'un nettoyage a posteriori, pas d'une récupération incrémentale.
-- **``%`` et ``#`` dans les noms de fichiers/dossiers** sont pris en charge sur le
+- ``%`` **et** ``#`` **dans les noms de fichiers/dossiers** sont pris en charge sur le
   chemin de code par défaut (non ``2013``). Seuls SharePoint Server 2019 et la
   Subscription Edition acceptent ces deux caractères dans un nom ; 2016 les refuse
   toujours explicitement, et 2013 également. Le chemin par défaut atteint un tel
   fichier via les points de terminaison ``...ByServerRelativePath(decodedUrl=...)``,
   qui reçoivent le chemin décodé, et l'exploration échappe les deux caractères dans
-  le lien sous lequel elle indexe le fichier. **``sp.version=2013`` ne permet pas
+  le lien sous lequel elle indexe le fichier. ``sp.version=2013`` **ne permet pas
   d'atteindre un tel fichier**, car ce chemin utilise les points de terminaison plus
   anciens ``...ByServerRelativeUrl(...)``, qui lisent leur argument comme une URL
   déjà encodée. Il s'agit d'une limite délibérée et non d'une lacune : une ferme
@@ -917,7 +917,7 @@ Limitations
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2019>`__
   et `File names - expanded support for special characters
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2016>`__.
-- **IIS Extended Protection avec ``tokenChecking=Require`` ne peut pas être pris en
+- **IIS Extended Protection avec** ``tokenChecking=Require`` **ne peut pas être pris en
   charge.** Ni Apache HttpClient 4.5 ni 5.x n'implémentent la liaison de canal (channel
   binding), dont dépend Extended Protection en mode ``Require``. IIS règle ce paramètre
   par défaut sur ``None``, donc la plupart des fermes ne sont pas concernées, et il
@@ -929,12 +929,12 @@ Limitations
   les affiche dans une zone de texte brut. Préférez ``auth.kerberos.keytab`` à
   ``auth.kerberos.password`` là où Kerberos est disponible, et donnez au fichier keytab
   des permissions restrictives.
-- **``sp.version=2013`` et OAuth n'ont jamais fonctionné ensemble.** Tout appel d'API
+- ``sp.version=2013`` **et OAuth n'ont jamais fonctionné ensemble.** Tout appel d'API
   SharePoint 2013 passe par le client XML/Atom, et aucun chemin de code de ce client
   n'attache de jeton OAuth à une requête, donc si les deux sont définis, chaque requête
   est envoyée sans authentification. Utilisez ``auth.ntlm.*`` pour SharePoint 2013.
-- **Les chemins d'accès gérés autres que ``/sites/`` et celui défini via ``site.path``
-  ne sont toujours pas découverts automatiquement.** ``site.crawl_subsites`` ne parcourt
+- **Les chemins d'accès gérés autres que** ``/sites/`` **et celui défini via** ``site.path``
+  **ne sont toujours pas découverts automatiquement.** ``site.crawl_subsites`` ne parcourt
   récursivement qu'à partir du site racine que vous configurez, et ``site.path``
   n'atteint que le seul chemin d'accès géré que vous définissez, pas tous les chemins
   d'accès gérés de la ferme.

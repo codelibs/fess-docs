@@ -284,7 +284,7 @@ robots.txt-Konfiguration
      - ``true``
 
 Konfigurationsbeispiel
-~~~~~~~~~~~~~~~~~~~~~~
+----------------------
 
 ::
 
@@ -321,7 +321,7 @@ Fehlerbehandlungs-Konfiguration
 Eine Klasse wie ``5xx`` steht für alle Statuscodes von 500 bis 599.
 
 Konfigurationsbeispiel
-~~~~~~~~~~~~~~~~~~~~~~
+----------------------
 
 ::
 
@@ -409,7 +409,7 @@ Metadaten-Konfiguration
      - ``title=title:string...``
 
 Konfigurationsbeispiel
-~~~~~~~~~~~~~~~~~~~~~~
+----------------------
 
 ::
 
@@ -1471,7 +1471,7 @@ Playwright-Crawlers wie folgt geändert.
   Ist das Weiterleitungsziel eine URL außerhalb des Crawl-Bereichs, wird sie
   als außerhalb des Bereichs ausgeschlossen.
 
-- **Warten auf ``renderedState``**: Eine Zeitüberschreitung während des
+- **Warten auf** ``renderedState``: Eine Zeitüberschreitung während des
   Wartens gilt nicht mehr als Fehler; der zu diesem Zeitpunkt geladene Inhalt
   wird unverändert verwendet. Auch Seiten, die ``NETWORKIDLE`` nie erreichen,
   können indiziert werden.

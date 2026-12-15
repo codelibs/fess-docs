@@ -285,7 +285,7 @@ robots.txt Settings
      - ``true``
 
 Configuration Example
-~~~~~~~~~~~~~~~~~~~~~
+---------------------
 
 ::
 
@@ -323,7 +323,7 @@ Error Handling Settings
 A class such as ``5xx`` stands for all status codes from 500 to 599.
 
 Configuration Example
-~~~~~~~~~~~~~~~~~~~~~
+---------------------
 
 ::
 
@@ -411,7 +411,7 @@ Metadata Settings
      - ``title=title:string...``
 
 Configuration Example
-~~~~~~~~~~~~~~~~~~~~~
+---------------------
 
 ::
 
@@ -1460,7 +1460,7 @@ changed as follows.
   (the URL that actually returned the file). If the redirect target is a URL
   outside the crawling scope, it is excluded as out of scope.
 
-- **Waiting for ``renderedState``**: A timeout while waiting is no longer
+- **Waiting for** ``renderedState``: A timeout while waiting is no longer
   treated as a failure; the content that had been loaded at that point is used
   as it is. Pages that never reach ``NETWORKIDLE`` can also be indexed.
 

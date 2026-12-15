@@ -170,7 +170,7 @@ POST /search/summary
 
 最初の ``chunk`` までの時間には上限がなく、LLM によって決まります。クライアントは独自の上限を設け、超えたら要約を隠してください。 ``helpdesk`` テーマは 30 秒であきらめます。
 
-AiSummarySource
+**AiSummarySource**
 
 .. tabularcolumns:: |p{3cm}|p{2.5cm}|p{9cm}|
 .. list-table:: AiSummarySource の要素
