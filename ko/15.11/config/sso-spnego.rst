@@ -13,7 +13,7 @@ Windows 통합 인증을 사용하면 Active Directory 도메인에 가입한 Wi
    있지 않으므로 관리 화면의 "시스템 > 플러그인" 페이지 또는
    ``bin/fess-setup install plugin fess-sso-spnego`` 로 설치하십시오.
    설치하기 전에는 ``sso.type=spnego`` 설정만으로는 ``/sso/`` 요청이 로그인 페이지로
-   리디렉션될 뿐입니다.
+   리다이렉트될 뿐입니다.
 
 Windows 통합 인증의 동작 방식
 ------------------------------
@@ -113,12 +113,12 @@ Kerberos 설정 파일
 .. warning::
    ``permitted_enctypes`` 에 없는 암호화 방식으로 암호화된 서비스 티켓은 Kerberos 수신 측에서
    ``encryption type not in permitted_enctypes list`` 로 거부됩니다.
-   Active Directory 는 일반적으로 AES256 서비스 티켓을 발급하므로 AES256 을 반드시 포함해야 합니다.
+   Active Directory는 일반적으로 AES256 서비스 티켓을 발급하므로 AES256을 반드시 포함해야 합니다.
 
 .. note::
-   Java 17 이상에서는 RC4( ``rc4-hmac`` ), 3DES, DES 가 기본적으로 비활성화되어 있어 나열해도
-   사용되지 않습니다. 위 예에서는 AES 만 지정했습니다.
-   ``aes256-cts-hmac-sha384-192`` 와 ``aes128-cts-hmac-sha256-128`` 은 Windows Server 2025 가 지원하는
+   Java 17 이상에서는 RC4( ``rc4-hmac`` ), 3DES, DES가 기본적으로 비활성화되어 있어 나열해도
+   사용되지 않습니다. 위 예에서는 AES만 지정했습니다.
+   ``aes256-cts-hmac-sha384-192`` 와 ``aes128-cts-hmac-sha256-128`` 은 Windows Server 2025가 지원하는
    AES-SHA2(RFC 8009) 암호화 방식입니다.
    RC4 키만 가진 서비스 계정은 Kerberos 인증에 사용할 수 없으므로, 비밀번호를 재설정하여
    AES 키가 생성되도록 하십시오.
@@ -142,7 +142,7 @@ Kerberos 설정 파일
 
 .. note::
    ``krb5.conf`` 와 ``auth_login.conf`` 는 ``spnego.krb5.conf`` / ``spnego.login.conf`` 로 기본 파일명이 설정되어 있지만, 파일 자체는 반드시 생성해 두어야 합니다.
-   SPNEGO 는 첫 로그인 시 초기화되므로 이 파일들이 없어도 |Fess| 자체는 시작되지만 SSO 로그인이 실패합니다.
+   SPNEGO는 첫 로그인 시 초기화되므로 이 파일들이 없어도 |Fess| 자체는 시작되지만 SSO 로그인이 실패합니다.
 
 필수 설정
 ----------
@@ -171,8 +171,8 @@ Kerberos 설정 파일
 
 .. note::
    ``spnego.preauth.username`` 과 ``spnego.preauth.password`` 를 모두 비워 두면 서버 로그인 모듈이
-   keytab 을 사용합니다.
-   AD 서비스 계정의 비밀번호를 |Fess| 설정 파일에 저장하고 싶지 않은 경우, keytab 을 만들고
+   keytab을 사용합니다.
+   AD 서비스 계정의 비밀번호를 |Fess| 설정 파일에 저장하고 싶지 않은 경우, keytab을 만들고
    ``auth_login.conf`` 의 ``spnego-server`` 를 다음과 같이 설정하십시오.
 
    ::
@@ -234,20 +234,20 @@ Kerberos 설정 파일
    ``spnego.allow.unsecure.basic=false`` (기본값)인 경우 Basic 인증은
    ``HttpServletRequest#isSecure()`` 가 ``true`` 를 반환하는 요청에만 제공됩니다.
    리버스 프록시에서 TLS를 종료하고 |Fess| 로 HTTP로 전달하는 구성에서는 이 값이 ``false`` 이므로,
-   Kerberos 티켓을 받지 못해 NTLM으로 대체된 클라이언트는 로그인할 수 없습니다.
+   Kerberos 티켓을 받지 못해 NTLM으로 폴백한 클라이언트는 로그인할 수 없습니다.
    ``tomcat_config.properties`` 에서 ``tomcat.secure=true`` 를 설정하여 요청이 HTTPS로 도착했음을
    |Fess| 에 알려 주십시오. 이 파일은 ZIP 버전에서는 ``lib/classes/`` , DEB/RPM 버전에서는
    ``/etc/fess/`` 에 있으며, 변경 후에는 |Fess| 를 재시작해야 합니다.
 
 .. warning::
-   |Fess| 15.8에서는 클라이언트 주체의 영역이 서버의 영역과 다르면 로그인이 기본적으로 거부됩니다.
+   |Fess| 15.8에서는 클라이언트 프린시펄의 영역이 서버의 영역과 다르면 로그인이 기본적으로 거부됩니다.
    AD 도메인 트리의 하위 도메인이나 신뢰 관계를 맺은 포리스트의 사용자가 로그인하는 구성에서는
    ``spnego.allowed.realms`` 에 해당 영역을 쉼표로 구분하여 나열하십시오.
    나열하지 않으면 15.7까지 로그인할 수 있었던 사용자가 ``Kerberos realm is not allowed`` 로
    거부됩니다.
 
 .. warning::
-   |Fess| 는 주체의 ``@`` 앞부분을 사용자 이름으로 사용하므로 사용자 이름에 영역은 포함되지
+   |Fess| 는 프린시펄의 ``@`` 앞부분을 사용자 이름으로 사용하므로 사용자 이름에 영역은 포함되지
    않습니다. ``spnego.allowed.realms`` 에 영역을 추가하면, 여러 영역에 같은 계정 이름을 가진
    사용자(예: ``alice@CORP.EXAMPLE.COM`` 과 ``alice@PARTNER.EXAMPLE.COM`` )는 동일한 |Fess|
    사용자로 취급되어 해당 사용자의 그룹, 역할, 문서 권한을 공유합니다.
@@ -284,8 +284,8 @@ Kerberos 설정 파일
 Basic 인증 실패 횟수 제한
 -------------------------
 
-Basic 인증으로의 폴백은 로그인하지 않아도 누구나 접근할 수 있는 ``/sso/`` 에서 입력된 비밀번호를 디렉터리로 보내 확인합니다. 그래서 |Fess| 15.11 은 횟수를 제한합니다.
-제한과 잠금은 로그인 폼 및 ``/api/v2/auth/login`` 과 같은 것이며(:doc:`rate-limiting` 참조), 클라이언트 IP 주소별 카운터는 이들과 공유되므로 엔드포인트를 번갈아 사용해도 같은 주소에서의 시도 횟수는 늘어나지 않습니다.
+Basic 인증으로의 폴백은 로그인하지 않아도 누구나 접근할 수 있는 ``/sso/`` 에서 입력된 비밀번호를 디렉터리로 보내 확인합니다. 그래서 |Fess| 15.11은 횟수를 제한합니다.
+제한값과 잠금 시간은 로그인 폼 및 ``/api/v2/auth/login`` 과 같은 값이며(:doc:`rate-limiting` 참조), 클라이언트 IP 주소별 카운터는 이들과 공유되므로 엔드포인트를 번갈아 사용해도 같은 주소에서의 시도 횟수는 늘어나지 않습니다.
 설정은 ``fess_config.properties`` 에 있습니다(괄호 안은 기본값).
 
 - ``theme.api.login.rate.limit.per.ip.per.minute`` (``10``): 클라이언트 IP 주소당 분당 Basic 인증 요청 수. Basic ``Authorization`` 헤더가 있는 요청은 한 건마다 허용 횟수를 1회 소비하며, 로그인에 성공하면 그 횟수는 반환됩니다.

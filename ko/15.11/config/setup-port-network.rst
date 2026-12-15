@@ -180,7 +180,7 @@ SSO 인증을 포함한 Fess 애플리케이션 전체에 프록시를 적용하
 환경 변수를 통한 프록시 설정
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-SSO 인증과 같은 Java 라이브러리가 프록시를 사용해야 하는 경우 환경 변수를 통해 구성해야 합니다.
+SSO 인증과 같은 Java 라이브러리가 프록시를 사용하는 경우에는 환경 변수로 설정해야 합니다.
 이러한 환경 변수는 Java 시스템 속성(``http.proxyHost``, ``https.proxyHost`` 등)으로 변환됩니다.
 
 ::
@@ -189,7 +189,7 @@ SSO 인증과 같은 Java 라이브러리가 프록시를 사용해야 하는 �
     FESS_PROXY_PORT=8080
     FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
 
-RPM 패키지의 경우 ``/etc/sysconfig/fess`` 에서 구성합니다. DEB 패키지의 경우 ``/etc/default/fess`` 에서 구성합니다.
+RPM 패키지에서는 ``/etc/sysconfig/fess``, DEB 패키지에서는 ``/etc/default/fess`` 에 설정합니다.
 
 .. note::
    ``fess_config.properties`` 의 ``http.proxy.*`` 설정은 크롤러의 기본 프록시뿐만 아니라 LLM 연동과 플러그인 다운로드에도 사용됩니다.
@@ -227,7 +227,7 @@ HTTP 통신 설정
 OpenSearch 연결 설정
 ----------------------
 
-OpenSearch 연결 URL과 상태 확인(하트비트) 간격을 설정할 수 있습니다.
+OpenSearch 연결 대상 URL과 헬스 체크 간격을 설정할 수 있습니다.
 
 .. list-table::
    :header-rows: 1
@@ -238,12 +238,12 @@ OpenSearch 연결 URL과 상태 확인(하트비트) 간격을 설정할 수 있
    * - ``search_engine.http.url``
      - OpenSearch의 URL(기본값: http://localhost:9200). 환경 변수 ``SEARCH_ENGINE_HTTP_URL`` 이 우선합니다(아래 참조).
    * - ``search_engine.heartbeat_interval``
-     - 헬스체크 간격(밀리초, 기본값: 10000)
+     - 헬스 체크 간격(밀리초, 기본값: 10000)
 
 OpenSearch 연결 대상 변경
 -------------------------
 
-연결 대상 URL 은 환경 변수 ``SEARCH_ENGINE_HTTP_URL`` 로 지정합니다. 이 환경 변수는
+연결 대상 URL은 환경 변수 ``SEARCH_ENGINE_HTTP_URL`` 로 지정합니다. 이 환경 변수는
 ``fess_config.properties`` 의 ``search_engine.http.url`` 보다 우선합니다. ZIP 버전의
 ``bin/fess.in.sh`` 와 RPM/DEB 버전의 환경 설정 파일은 이 환경 변수를 기본적으로
 ``http://localhost:9200`` 으로 설정하므로, ``search_engine.http.url`` 을 변경해도 연결
@@ -258,7 +258,7 @@ OpenSearch 연결 대상 변경
   ``SEARCH_ENGINE_HTTP_URL``
 - Docker: 컨테이너의 환경 변수 ``SEARCH_ENGINE_HTTP_URL``
   (:doc:`../install/install-docker` 참조)
-- Windows 의 ZIP 버전: ``bin\fess.in.bat`` 의 ``-Dfess.search_engine.http_address`` 행
+- Windows의 ZIP 버전: ``bin\fess.in.bat`` 의 ``-Dfess.search_engine.http_address`` 행
   (:doc:`../install/install-windows` 참조)
 
 ::
@@ -268,7 +268,7 @@ OpenSearch 연결 대상 변경
 여러 노드에 연결
 ~~~~~~~~~~~~~~~~~~
 
-여러 OpenSearch 노드에 연결하는 경우 URL 을 쉼표로 구분하여 지정합니다. 일부 노드가
+여러 OpenSearch 노드에 연결하는 경우 URL을 쉼표로 구분하여 지정합니다. 일부 노드가
 중지되어 있어도 |Fess| 는 나머지 노드에 연결합니다.
 
 ::
@@ -278,7 +278,7 @@ OpenSearch 연결 대상 변경
 SSL/TLS 연결 설정
 -----------------
 
-OpenSearch 에 HTTPS 로 연결하는 경우, 위와 같은 방법으로 ``https://`` URL 을 지정합니다.
+OpenSearch에 HTTPS로 연결하는 경우 위와 같은 방법으로 ``https://`` URL을 지정합니다.
 
 ::
 

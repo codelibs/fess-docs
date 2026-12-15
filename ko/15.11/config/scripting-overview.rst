@@ -26,17 +26,17 @@
      - |Fess|\ 에 기본으로 내장된 스크립트 언어이자 기본 스크립트 언어
        ( ``Constants.DEFAULT_SCRIPT`` )입니다. |Fess|\ 가 DI XML 식 판정에도
        사용하고 있는 CodeLibs의 Nashorn 포크인 Sai 위에서 동작하며, 스크립트는
-       ECMAScript 6로 실행됩니다.
+       ECMAScript 6으로 실행됩니다.
    * - Groovy
      - ``groovy``
      - ``fess-script-groovy`` 플러그인으로 제공됩니다. **플러그인은 배포물에
        동봉되지 않으므로** 관리 화면 또는
-       ``bin/fess-setup install plugin fess-script-groovy`` 로 설치해야 합니다.
+       ``bin/fess-setup install plugin fess-script-groovy``\ 로 설치해야 합니다.
    * - OGNL
      - ``ognl``
      - ``fess-script-ognl`` 플러그인으로 제공됩니다. **플러그인은 배포물에
        동봉되지 않습니다**. 관리 화면 또는
-       ``bin/fess-setup install plugin fess-script-ognl`` 로 설치해야 합니다.
+       ``bin/fess-setup install plugin fess-script-ognl``\ 로 설치해야 합니다.
        하나의 식(문 없음)을 평가합니다. 자세한 내용은
        :doc:`scripting-ognl`\ 를 참조하십시오.
 
@@ -71,7 +71,7 @@
 
 데이터 스토어 스크립트에서 참조할 수 있는 변수명은 커넥터 종류에 따라 다릅니다.
 예를 들어 CSV 데이터 스토어나 JSON 데이터 스토어에서는 각 컬럼명·필드명을
-그대로 변수로 사용할 수 있습니다( ``data`` 와 같은 공통 접두사는 붙지 않습니다).
+그대로 변수로 사용할 수 있습니다( ``data``\ 와 같은 공통 접두사는 붙지 않습니다).
 파일 계열 커넥터(Box, Google Drive, OneDrive 등)에서는 ``file.*``,
 Slack에서는 ``message.*`` 등 커넥터마다 접두사가 다릅니다.
 사용 가능한 변수의 자세한 내용은 각 데이터 스토어 커넥터 문서를 참조하십시오.
@@ -168,7 +168,7 @@ JavaScript에서는 일반적으로 최상위 레벨의 ``return`` 문은 구문
     // 삼항 연산자
     status === "active" ? "유효" : "무효"
 
-    // 기본값(논리 OR 연산자. JavaScript에는 Elvis 연산자가 없습니다)
+    // null/빈 값인 경우의 기본값(논리 OR 연산자. JavaScript에는 Elvis 연산자가 없습니다)
     description || "설명 없음"
 
 날짜 조작
@@ -197,8 +197,8 @@ JavaScript에서는 일반적으로 최상위 레벨의 ``return`` 문은 구문
      - 설명
    * - 모든 컨텍스트
      - ``container``
-     - DI 컨테이너. ``container.getComponent("systemHelper")`` 나
-       ``container.getComponent("fessConfig")`` 로 각 컴포넌트에 접근 가능
+     - DI 컨테이너. ``container.getComponent("systemHelper")``\ 나
+       ``container.getComponent("fessConfig")``\ 로 각 컴포넌트에 접근 가능
    * - 데이터 스토어 스크립트
      - 커넥터 고유의 필드 변수
      - 데이터 스토어에서 가져온 각 필드가 변수로 사용 가능

@@ -21,7 +21,7 @@ LLM 프로바이더 선택(``rag.llm.name``)만 ``system.properties`` 또는 관
 ================
 
 AI 검색 모드는 전용 벡터 인덱스가 아닌 |Fess|\ 의 표준 검색 파이프라인(Rank Fusion)을 통해
-소스 문서를 가져옵니다. 역할·라벨에 따른 |Fess| 의 일반적인 접근 제어도 그대로 적용됩니다.
+소스 문서를 가져옵니다. 역할·라벨에 따른 |Fess|\ 의 일반적인 접근 제어도 그대로 적용됩니다.
 기본값으로 키워드(BM25) 검색이 사용되며, LLM 자체가 문서의 검색·순위 결정·임베딩
 (embedding)을 수행하지 않습니다.
 
@@ -35,7 +35,7 @@ AI 검색 모드는 전용 벡터 인덱스가 아닌 |Fess|\ 의 표준 검색 
 AI 검색 모드의 구조
 ===================
 
-AI 검색 모드는 다음과 같은 다단계 플로우로 동작합니다.
+AI 검색 모드는 다음과 같은 다단계 흐름으로 동작합니다.
 
 1. **의도 분석 단계**: 사용자의 질문을 분석하고 검색에 최적화된 키워드 추출
 2. **검색 단계**: 추출한 키워드로 |Fess| 검색 엔진을 사용하여 문서 검색
@@ -44,8 +44,8 @@ AI 검색 모드는 다음과 같은 다단계 플로우로 동작합니다.
 5. **생성 단계**: 선택한 문서를 기반으로 LLM이 응답 생성
 6. **출력 단계**: 응답과 출처 정보를 사용자에게 반환(Markdown 렌더링 지원)
 
-이 플로우를 통해 단순한 키워드 검색보다 문맥을 이해한 고품질 응답이 가능해집니다.
-쿼리 재생성을 통해 초기 검색 쿼리가 최적이 아닌 경우에도 응답 범위가 향상됩니다.
+이 흐름을 통해 단순한 키워드 검색보다 문맥을 이해한 고품질 응답이 가능해집니다.
+검색 쿼리가 적절하지 않은 경우에도 쿼리 재생성을 통해 응답의 포괄성이 향상됩니다.
 
 기본 설정
 =========
@@ -285,7 +285,7 @@ OpenSearch에 영속화). 두 계열의 설정 경로가 다르므로 혼동하�
 
 1. 사용 중인 플러그인의 JAR 파일에서 ``fess_llm++.xml`` 을 가져옴
 2. 필요한 변경을 가한 컴포넌트 정의 전체를 ``app/WEB-INF/classes/`` 에 ``fess_llm+<컴포넌트명>.xml`` (예: ``fess_llm+openaiLlmClient.xml``)로 생성
-3. ``fess_llm++.xml`` 자체의 복사본을 ``app/WEB-INF/classes/`` 에 두지 않음. 컴포넌트가 이중으로 등록되어 |Fess| 가 시작되지 않습니다
+3. ``fess_llm++.xml`` 자체의 복사본을 ``app/WEB-INF/classes/`` 에 두지 않음. 컴포넌트가 이중으로 등록되어 |Fess|\ 가 시작되지 않습니다
 
 자세한 내용은 :doc:`llm-overview` 를 참조하십시오.
 
@@ -347,7 +347,7 @@ LLM으로의 요청 동시 실행 수는 프로바이더별로 ``fess_config.pro
 동시 실행 제어 고려 사항
 ------------------------
 
-- LLM 프로바이더 측의 레이트 제한도 고려하여 설정하십시오
+- LLM 프로바이더 측의 속도 제한도 고려하여 설정하십시오
 - 고부하 환경에서는 더 작은 값을 설정하는 것을 권장합니다
 - 동시 실행 수의 상한에 도달한 경우 요청은 큐에 들어가 순차적으로 처리됩니다
 - 퍼밋 획득 대기가 ``concurrency.wait.timeout`` 을 초과한 경우 타임아웃 오류가 발생합니다
@@ -355,7 +355,7 @@ LLM으로의 요청 동시 실행 수는 프로바이더별로 ``fess_config.pro
 대화 이력 모드
 ==============
 
-``rag.chat.history.assistant.content`` 로 어시스턴트 응답의 대화 이력 저장 방식을 설정할 수 있습니다.
+``rag.chat.history.assistant.content`` 으로 어시스턴트 응답의 대화 이력 저장 방식을 설정할 수 있습니다.
 
 .. list-table::
    :header-rows: 1
@@ -364,7 +364,7 @@ LLM으로의 요청 동시 실행 수는 프로바이더별로 ``fess_config.pro
    * - 모드
      - 설명
    * - ``smart_summary``
-     - (기본값) 어시스턴트 응답 본문은 이력에서 생략하고, 턴별로 과거 검색 쿼리와 참조 문서 타이틀(최대 ``rag.chat.history.titles.max.count`` 건)만 유지
+     - (기본값) 어시스턴트 응답 본문은 이력에서 생략하고, 턴별로 과거 검색 쿼리와 참조 문서 타이틀(최대 ``rag.chat.history.titles.max.count`` 건)만 보존
    * - ``full``
      - 응답 전체를 그대로 보존
    * - ``source_titles``
@@ -378,7 +378,7 @@ LLM으로의 요청 동시 실행 수는 프로바이더별로 ``fess_config.pro
 
 .. note::
 
-   ``smart_summary`` 모드에서는 응답 본문을 검색 쿼리와 참조 타이틀로 대체함으로써 문맥을 효율적으로 보존하면서 토큰 사용량을 줄입니다.
+   ``smart_summary`` 모드에서는 긴 응답의 본문을 그대로 보존하지 않고 검색 쿼리와 참조 타이틀로 대체함으로써 문맥을 효율적으로 보존하면서 토큰 사용량을 줄입니다.
    사용자와 어시스턴트의 메시지 쌍이 턴 단위로 그룹화되어 문자 수 예산 내에서 최적으로 패킹됩니다.
    이력의 최대 문자 수와 요약의 최대 문자 수는 각 ``fess-llm-*`` 플러그인의 ``LlmClient`` 구현에서 제어됩니다.
 
@@ -391,7 +391,7 @@ LLM으로의 요청 동시 실행 수는 프로바이더별로 ``fess_config.pro
 - 관련 문서를 찾지 못한 경우: 이유 ``no_relevant_results`` 로 쿼리 재생성 실행
 - 재생성에 실패한 경우 원래 쿼리로 폴백
 
-이 기능은 기본적으로 활성화되어 있으며, 동기 및 스트리밍 RAG 플로우 모두에 통합되어 있습니다.
+이 기능은 기본적으로 활성화되어 있으며, 동기 및 스트리밍 RAG 흐름 모두에 통합되어 있습니다.
 쿼리 재생성 프롬프트는 각 ``fess-llm-*`` 플러그인에서 정의됩니다.
 
 Markdown 렌더링
@@ -503,7 +503,7 @@ Chat API는 다음 3개의 엔드포인트를 제공합니다.
 
 엔드포인트: ``POST /api/v2/chat/stream``
 
-요청 본문은 ``POST /api/v2/chat`` 와 동일(JSON)입니다.
+요청 본문은 ``POST /api/v2/chat`` 과 동일(JSON)입니다.
 응답은 Server-Sent Events(SSE) 형식으로 스트리밍됩니다.
 
 요청 예:
@@ -599,15 +599,15 @@ AI 요약 활성화
 --------------
 
 1. LLM 프로바이더의 ``fess-llm-*`` 플러그인을 설치하고 ``rag.llm.name`` 으로 선택합니다( :doc:`llm-overview` 참조).
-2. ``app/WEB-INF/classes/fess_config.properties`` 에 다음을 설정하고 |Fess| 를 재시작합니다(Docker에서는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.config.rag.summary.enabled=true`` 를 넣거나 환경 변수 ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true`` 를 설정합니다).
+2. ``app/WEB-INF/classes/fess_config.properties`` 에 다음을 설정하고 |Fess|\ 를 재시작합니다(Docker에서는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.config.rag.summary.enabled=true`` 를 넣거나 환경 변수 ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true`` 를 설정합니다).
 
    ::
 
        rag.summary.enabled=true
 
-3. 이를 지원하는 테마를 사용하고, ``GET /api/v2/ui/config`` 의 ``features.ai_summary_enabled`` 가 ``true`` 인지 확인합니다.
+3. 이를 지원하는 테마를 사용하고, ``GET /api/v2/ui/config`` 의 ``features.ai_summary_enabled`` 이 ``true`` 인지 확인합니다.
 
-``rag.summary.enabled`` 는 FessConfig 계열의 프로퍼티이며 관리 화면에서는 설정할 수 없습니다. 활성화되어 있는 동안 |Fess| 는 시작 시 ``fess.log`` 에 경고를 출력합니다( :doc:`experimental-features` 참조). LLM 가용성 체크도 ``rag.chat.enabled`` 가 ``false`` 여도 실행됩니다.
+``rag.summary.enabled`` 은 FessConfig 계열의 프로퍼티이며 관리 화면에서는 설정할 수 없습니다. 활성화되어 있는 동안 |Fess|\ 는 시작 시 ``fess.log`` 에 경고를 출력합니다( :doc:`experimental-features` 참조). LLM 가용성 체크도 ``rag.chat.enabled`` 이 ``false`` 여도 실행됩니다.
 
 AI 요약 설정
 ------------
@@ -622,7 +622,7 @@ AI 요약 설정
      - 설명
      - 기본값
    * - ``rag.summary.enabled``
-     - AI 요약( ``POST /api/v2/search/summary`` )을 활성화합니다. ``rag.llm.name`` 으로 LLM을 설정해 두어야 합니다. ``rag.chat.enabled`` 는 필요하지 않습니다.
+     - AI 요약( ``POST /api/v2/search/summary`` )을 활성화합니다. ``rag.llm.name`` 으로 LLM을 설정해 두어야 합니다. ``rag.chat.enabled`` 은 필요하지 않습니다.
      - ``false``
    * - ``rag.summary.context.max.documents``
      - 요약의 바탕이 되고 ``[1]`` , ``[2]`` ... 로 인용되는 검색 상위 히트의 건수.
@@ -649,7 +649,7 @@ AI 요약 설정
 프롬프트 타입 설정
 ------------------
 
-AI 요약의 프롬프트는 |Fess| 에 내장되어 있습니다. 플러그인의 ``fess_llm++.xml`` 에서는 읽지 않으므로 그 파일을 덮어써도 바뀌지 않습니다. LLM에 대한 요청에는 AI 검색 모드가 자신의 요청에 대해 하는 것과 같이 LLM 플러그인의 ``summary`` 프롬프트 타입 파라미터가 사용됩니다. 채팅의 ``summary`` 프롬프트 타입과 공유하는 다음 키가 AI 요약에도 적용됩니다.
+AI 요약의 프롬프트는 |Fess|\ 에 내장되어 있습니다. 플러그인의 ``fess_llm++.xml`` 에서는 읽지 않으므로 그 파일을 덮어써도 바뀌지 않습니다. LLM에 대한 요청에는 AI 검색 모드가 자신의 요청에 대해 하는 것과 같이 LLM 플러그인의 ``summary`` 프롬프트 타입 파라미터가 사용됩니다. 채팅의 ``summary`` 프롬프트 타입과 공유하는 다음 키가 AI 요약에도 적용됩니다.
 
 - ``rag.llm.{provider}.summary.temperature``
 - ``rag.llm.{provider}.summary.max.tokens``
@@ -663,14 +663,14 @@ AI 요약의 프롬프트는 |Fess| 에 내장되어 있습니다. 플러그인�
 
 - 사용자가 검색할 수 있는 상위 히트의 제목, URL, 텍스트가 LLM 프로바이더에 전송됩니다. 클라우드 프로바이더를 사용하는 경우 이들은 환경 밖으로 나갑니다.
 - 요약은 검색의 히트만으로, 검색과 같은 역할 필터로 작성됩니다. ``rag.chat.permissions`` , ``rag.chat.labels`` , ``rag.chat.response.language`` 등 채팅 설정은 적용되지 않으며, 요약은 질문과 같은 언어로 작성됩니다.
-- LLM 호출별 사용 상황은 ``rag.chat.log.enabled`` 가 ``true`` 인 동안 채팅 로그(채팅 타입 ``summary`` )에 기록됩니다. 질문과 요약은 기록되지 않습니다. 검색은 LLM 이름을 액세스 타입으로 하여 검색 로그에 기록됩니다.
+- LLM 호출별 사용 상황은 ``rag.chat.log.enabled`` 이 ``true`` 인 동안 채팅 로그(채팅 타입 ``summary`` )에 기록됩니다. 질문과 요약은 기록되지 않습니다. 검색은 LLM 이름을 액세스 타입으로 하여 검색 로그에 기록됩니다.
 - API, 이벤트, 캐시는 :doc:`../api/api-summary` 를 참조하십시오.
 
 문제 해결
 ======================
 
-검색 화면에 AI 모드 버튼이 표시되지 않음
-----------------------------------------
+검색 화면에 AI 검색 모드 버튼이 표시되지 않음
+---------------------------------------------
 
 **증상**: 검색 결과 화면 헤더에 AI 모드 버튼이 표시되지 않고, ``/chat`` 에 접근하면
 최상위 페이지로 리다이렉트됩니다.
@@ -686,7 +686,7 @@ AI 요약의 프롬프트는 |Fess| 에 내장되어 있습니다. 플러그인�
 
    - Docker: ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` (또는 ``fess-llm-openai`` / ``fess-llm-ollama`` / ``fess-llm-bedrock`` )가 지정되어 있는가
    - 패키지 설치: JAR 파일이 ``app/WEB-INF/plugin/`` 에 배치되어 있는가
-   - 시작 로그에 ``Installing fess-llm-XXX-15.11.0.jar`` 이 출력되고 있는가
+   - 시작 로그에 ``Installing fess-llm-XXX-15.11.0.jar`` 가 출력되고 있는가
 
 3. ``rag.llm.name`` 의 값이 설치된 플러그인과 일치하는가
 
@@ -694,7 +694,7 @@ AI 요약의 프롬프트는 |Fess| 에 내장되어 있습니다. 플러그인�
    - 설정 방법 (a): 관리 화면 > 시스템 > 일반의 AI 검색 섹션에서 ``rag.llm.name`` 을 편집하고 저장
    - 설정 방법 (b): 시작 시 ``FESS_JAVA_OPTS`` 에 ``-Dfess.system.rag.llm.name=gemini`` 를 포함 (OpenSearch에 값이 아직 저장되지 않은 첫 시작 시에만 기본값으로 적용됨)
 
-4. 시작 로그에 ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` 와 같은 WARN이 계속 출력되는가
+4. 시작 로그에 ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` 과 같은 WARN이 계속 출력되는가
 
    - ``rag.llm.name`` 이 그대로 ``ollama`` 인 채 Ollama 플러그인이 설치되지 않은 경우의 전형적 증상입니다
    - ``rag.llm.name`` 을 실제로 사용하는 프로바이더 이름으로 변경하면 해결됩니다
@@ -703,7 +703,7 @@ AI 요약의 프롬프트는 |Fess| 에 내장되어 있습니다. 플러그인�
 5. 프로바이더 고유 API 키가 올바르게 설정되어 있는가
 
    - ``rag.llm.gemini.api.key`` / ``rag.llm.openai.api.key`` 등이 비어 있으면 ``checkAvailabilityNow`` 가 ``false`` 를 반환하므로 AI 모드를 이용할 수 없습니다
-   - ``log4j2.xml`` 에서 ``org.codelibs.fess.llm.gemini`` 를 ``DEBUG`` 로 설정하면 ``[LLM:GEMINI] Gemini is not available. apiKey is blank`` 와 같은 로그로 확인할 수 있습니다
+   - ``log4j2.xml`` 에서 ``org.codelibs.fess.llm.gemini`` 를 ``DEBUG`` 로 설정하면 ``[LLM:GEMINI] Gemini is not available. apiKey is blank`` 과 같은 로그로 확인할 수 있습니다
    - ``bedrock`` 의 경우 ``rag.llm.bedrock.api.key`` 또는 AWS 인증 정보 중 하나를 사용할 수 있어야 합니다. ``org.codelibs.fess.llm.bedrock`` 을 ``DEBUG`` 로 설정하면 인증 정보를 확인하지 못한 이유가 출력됩니다
 
 6. LLM 프로바이더로의 네트워크 연결이 가능한가

@@ -67,7 +67,7 @@ JavaScript는 |Fess| 15.9 이후의 기본 스크립트 언어입니다.
    Groovy에서는 마지막으로 평가된 문의 값이 스크립트의 반환값이 되기 때문에 위 세 가지 모두
    값을 반환했습니다. JavaScript에는 이러한 규칙이 없습니다.
 
-   이는 이행 과정에서 오류도 로그도 남지 않고, 필드가 조용히 비는 것 외에는 아무런 증상도
+   이는 마이그레이션 과정에서 오류도 로그도 남지 않고, 필드가 조용히 비는 것 외에는 아무런 증상도
    나타나지 않는 유일한 차이입니다. 스크립트가 ``null`` 을 반환한 데이터 스토어 매핑은 해당
    필드를 단순히 설정하지 않습니다. 데이터 스토어의 ``필드명=식`` 각 행은 끝에 세미콜론을
    붙이지 않은 식으로 작성하고, 스케줄 작업 스크립트에는 반드시 명시적인 ``return`` 을
@@ -174,7 +174,7 @@ JavaScript는 |Fess| 15.9 이후의 기본 스크립트 언어입니다.
         // 각 요소에 대한 처리
     });
 
-    // 범위를 다룰 때는 배열을 생성하거나 for문을 사용합니다
+    // 범위를 다룰 때는 배열이나 for 문을 사용합니다
     // (JavaScript에는 Groovy의 범위 표현식이 없습니다)
     for (let i = 1; i <= 10; i++) {
         // ...
@@ -269,7 +269,7 @@ URL 생성
    * - 데이터 스토어
      - (커넥터별)
      - 각 데이터 스토어가 제공하는 데이터 레코드 변수. 변수명은 커넥터에 따라 다름
-   * - 패스 매핑
+   * - 경로 매핑
      - ``url`` , ``matcher``
      - 변환 대상 URL 문자열과 정규표현식 매치 결과( ``Matcher`` ). 치환 문자열에 등록된 엔진명이 접두사로 붙은 경우( ``javascript:`` , 별칭 ``js:`` , ``sai:`` )에 이용 가능
    * - 문서 부스트
@@ -319,7 +319,7 @@ URL 생성
     // 추천 업데이트
     results.push(container.getComponent("suggestJob").logLevel("info").sessionId("SUGGEST").execute(executor));
 
-    // 크롤 실행
+    // 크롤링 실행
     results.push(container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor));
 
     return results.join("\n");
@@ -482,7 +482,7 @@ Groovy 전용 구문 재작성
 Java 상호운용
 --------------
 
-Java 상호운용 표기법 자체는 Nashorn과 동일하며, Groovy와 거의 다르지 않습니다.
+Java 상호운용 표기법 자체는 Nashorn을 따르며, Groovy와 거의 다르지 않습니다.
 ``new java.io.File(...)``, ``java.lang.System.getProperty(...)``,
 ``new org.codelibs.fess.job.IndexExportJob()``\ 과 같은 정규화된 이름의 생성자
 호출은 그대로 해석됩니다.

@@ -25,7 +25,7 @@
 HTTP 요청 부하 제어 설정
 ========================
 
-``fess_config.properties``\ 에 다음 속성을 설정합니다:
+``fess_config.properties``\ 에 다음 프로퍼티를 설정합니다:
 
 ::
 

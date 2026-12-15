@@ -14,7 +14,7 @@ SAML 인증을 사용하면 IdP(Identity Provider)에서 인증된 사용자 정
    ``bin/fess-setup install plugin fess-sso-saml`` 로 설치하십시오.
    이 플러그인은 SAML 라이브러리 `saml4j <https://github.com/codelibs/saml4j>`__ 로 SAML 메시지를 처리합니다.
    설치하기 전에는 ``sso.type=saml`` 설정만으로는 ``/sso/`` 요청이 로그인 페이지로
-   리디렉션될 뿐입니다.
+   리다이렉트될 뿐입니다.
 
 SAML 인증의 구조
 ----------------
@@ -44,7 +44,7 @@ SAML 인증에서는 |Fess| 가 SP(Service Provider)로 동작하여 외부 IdP�
 .. note::
    여러 노드를 실행하는 경우에는 노드 간에 HTTP 세션을 공유하는 환경 변수 ``FESS_SESSION_STORE=opensearch`` 를 설정하면, 한 노드에서 시작한 로그인을 다른 노드에서 완료할 수 있습니다. 활성화하기 전에 모든 노드의 플러그인을 15.11로 업데이트하십시오. 15.9.0 플러그인은 로그인 상태를 공유하지 않으며, 다른 노드로 돌아온 사용자는 로그인하지 않은 상태로 남습니다. 세션을 공유하지 않는 경우에는 로드 밸런서가 세션마다 하나의 노드에 고정되도록 하십시오. 공유되는 내용과 세션 저장소에 연결할 수 없을 때의 동작은 :doc:`session-store` 를 참조하십시오.
 
-   ``FESS_SESSION_STORE=opensearch`` 를 설정한 경우 SSO 플러그인(``fess-sso-saml``, ``fess-sso-oidc``, ``fess-sso-entraid``)을 추가하거나 제거하면 저장된 세션의 형식 버전이 바뀝니다. 그러면 저장된 모든 세션이 무효가 되어 모든 사용자가 다시 로그인해야 합니다. 이 플러그인은 모든 노드에서 설치하거나 제거하십시오. 이 플러그인의 구성이 다른 노드와 다른 노드는 다른 노드가 저장한 세션을 읽을 수 없고, 다른 노드도 그 노드의 세션을 읽을 수 없습니다. 스토리지, 스크립트, SPNEGO 등 다른 플러그인은 형식을 바꾸지 않습니다.
+   ``FESS_SESSION_STORE=opensearch`` 를 설정한 경우 SSO 플러그인(``fess-sso-saml``, ``fess-sso-oidc``, ``fess-sso-entraid``)을 추가하거나 제거하면 저장된 세션의 형식 버전이 바뀝니다. 그러면 저장된 모든 세션이 무효가 되어 모든 사용자가 다시 로그인해야 합니다. 이 플러그인은 모든 노드에서 동일하게 추가하거나 제거하십시오. 이 플러그인의 조합이 다른 노드와 다른 노드는 다른 노드가 저장한 세션을 읽을 수 없고, 다른 노드도 그 노드의 세션을 읽을 수 없습니다. 스토리지, 스크립트, SPNEGO 등 다른 플러그인은 형식을 바꾸지 않습니다.
 
 전제 조건
 =========
@@ -111,7 +111,7 @@ IdP는 어서션을 |Fess| 로 **크로스 사이트 POST** 로 반환합니다.
    브라우저는 ``Secure`` 속성이 함께 있는 쿠키에 대해서만 ``none`` 을 허용하므로 |Fess| 를 HTTPS로 제공해야 합니다. 일반 HTTP에서는 이 설정으로 인해 |Fess| 에 로그인할 수 없게 됩니다.
 
 .. note::
-   기본값 ``lax`` 는 콜백이 리디렉션(GET)으로 돌아오는 SSO 방식을 위한 것입니다. SAML의 HTTP-POST 바인딩은 여기에 해당하지 않으므로 SAML을 사용할 때만 변경이 필요합니다. 설정 변경 후에는 |Fess| 를 재시작해야 합니다.
+   기본값 ``lax`` 는 콜백이 리다이렉트(GET)로 돌아오는 SSO 방식을 위한 것입니다. SAML의 HTTP-POST 바인딩은 여기에 해당하지 않으므로 SAML을 사용할 때만 변경이 필요합니다. 설정 변경 후에는 |Fess| 를 재시작해야 합니다.
 
 SP(Service Provider) 설정
 --------------------------
@@ -229,9 +229,9 @@ IdP 측에서 |Fess| 를 SP로 등록할 때 다음 정보를 설정합니다.
    * - 설정 항목
      - 설정값
    * - ACS URL / Reply URL
-     - ``https://<Fess의 호스트>/sso/``
+     - ``https://<Fess 호스트>/sso/``
    * - Entity ID / Audience URI
-     - ``https://<Fess의 호스트>/sso/metadata``
+     - ``https://<Fess 호스트>/sso/metadata``
    * - Name ID Format
      - ``urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress`` (권장)
 
@@ -335,20 +335,6 @@ Keycloak은 기본적으로 이러한 형태의 어서션을 보냅니다. 역�
    ``saml.security.allow_deprecated_alg=true`` 또는 ``saml.security.allow_rsa_1_5=true``)이 남아 있으면
    SAML 설정을 읽어 들일 때 ``Insecure SAML settings: ...`` 경고가 로그에 출력됩니다.
 
-.. list-table::
-   :header-rows: 1
-   :widths: 35 45 20
-
-   * - 프로퍼티
-     - 설명
-     - 기본값
-   * - ``saml.session.end_with_idp``
-     - IdP의 세션이 끝나면 |Fess| 의 로그인도 종료한다. Assertion의 ``SessionNotOnOrAfter`` 에 ``saml.security.clock_drift`` 를 더한 시각에 종료됩니다. ``false`` 로 비활성화한다
-     - ``true``
-
-.. note::
-   IdP가 ``SessionNotOnOrAfter`` 를 보내지 않는 경우 이 설정은 동작하지 않습니다. IdP가 세션의 상한을 짧게 두는 경우(Keycloak의 기본값은 10시간), 이전보다 일찍 로그아웃될 수 있습니다. IdP에서 로그아웃해도 |Fess| 의 로그인은 이 시각까지 유지됩니다. 이렇게 로그인이 종료되면 감사 로그에 이유가 ``idp_session_ended`` 인 ``SESSION_END`` 레코드가 기록됩니다(:doc:`../install/security` 참조).
-
 서명 설정
 ---------
 
@@ -389,9 +375,23 @@ Keycloak은 기본적으로 이러한 형태의 어서션을 보냅니다. 역�
    LogoutResponse는 ``saml.idp.x509cert`` 의 키로 서명되어 있어야 합니다
    (``saml.security.want_logout_signed=true`` 가 기본값입니다).
    서명할 수 없는 IdP에 대해서만 ``saml.security.want_logout_signed=false`` 를 설정하십시오.
-   싱글 로그아웃 서비스(``/sso/logout``)는 리디렉션 바인딩(GET)과 POST 바인딩을 받아들입니다.
+   싱글 로그아웃 서비스(``/sso/logout``)는 리다이렉트 바인딩(GET)과 POST 바인딩을 받아들입니다.
    IdP 측에도 ``/sso/logout`` URL을 POST 바인딩용으로 등록하십시오. IdP가 Assertion Consumer Service로
    POST하는 LogoutResponse는 인식되지 않습니다.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 45 20
+
+   * - 프로퍼티
+     - 설명
+     - 기본값
+   * - ``saml.session.end_with_idp``
+     - IdP의 세션이 끝나면 |Fess| 의 로그인도 종료한다. Assertion의 ``SessionNotOnOrAfter`` 에 ``saml.security.clock_drift`` 를 더한 시각에 종료됩니다. ``false`` 로 비활성화한다
+     - ``true``
+
+.. note::
+   IdP가 ``SessionNotOnOrAfter`` 를 보내지 않는 경우 이 설정은 동작하지 않습니다. IdP가 세션의 상한을 짧게 두는 경우(Keycloak의 기본값은 10시간), 이전보다 일찍 로그아웃될 수 있습니다. IdP에서 로그아웃해도 |Fess| 의 로그인은 이 시각까지 유지됩니다. 이렇게 로그인이 종료되면 감사 로그에 이유가 ``idp_session_ended`` 인 ``SESSION_END`` 레코드가 기록됩니다(:doc:`../install/security` 참조).
 
 암호화 설정
 -----------

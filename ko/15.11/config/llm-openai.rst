@@ -73,7 +73,7 @@ OpenAI 연계 기능은 플러그인으로 제공됩니다. 사용하려면 ``fe
 
     cp fess-llm-openai-15.11.0.jar /path/to/fess/app/WEB-INF/plugin/
 
-3. |Fess| 를 재시작합니다
+3. |Fess|\ 를 재시작합니다
 
 .. note::
    플러그인 버전은 |Fess| 본체 버전과 맞춰 주십시오.
@@ -89,6 +89,13 @@ OpenAI 연계 기능은 플러그인으로 제공됩니다. 사용하려면 ``fe
 최소 구성
 ---------
 
+``system.properties``\ (관리 화면 > 시스템 > 일반에서도 설정 가능):
+
+::
+
+    # LLM 프로바이더를 OpenAI로 설정
+    rag.llm.name=openai
+
 ``app/WEB-INF/classes/fess_config.properties``:
 
 ::
@@ -102,15 +109,15 @@ OpenAI 연계 기능은 플러그인으로 제공됩니다. 사용하려면 ``fe
     # 사용할 모델
     rag.llm.openai.model=gpt-5-mini
 
+권장 구성(프로덕션 환경)
+------------------------
+
 ``system.properties``\ (관리 화면 > 시스템 > 일반에서도 설정 가능):
 
 ::
 
-    # LLM 프로바이더를 OpenAI로 설정
+    # LLM 프로바이더 설정
     rag.llm.name=openai
-
-권장 구성(프로덕션 환경)
-------------------------
 
 ``app/WEB-INF/classes/fess_config.properties``:
 
@@ -133,13 +140,6 @@ OpenAI 연계 기능은 플러그인으로 제공됩니다. 사용하려면 ``fe
 
     # 동시 요청 수 제한
     rag.llm.openai.max.concurrent.requests=5
-
-``system.properties``\ (관리 화면 > 시스템 > 일반에서도 설정 가능):
-
-::
-
-    # LLM 프로바이더 설정
-    rag.llm.name=openai
 
 설정 항목
 =========
@@ -187,7 +187,7 @@ OpenAI 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
      - ``3``
      - fess_config.properties
    * - ``rag.llm.openai.concurrency.wait.timeout``
-     - 동시 요청 대기 타임아웃(ms)
+     - 동시 요청 대기 타임아웃(밀리초)
      - ``30000``
      - fess_config.properties
    * - ``rag.llm.openai.reasoning.token.multiplier``
@@ -370,7 +370,7 @@ OpenAI API로의 요청은 다음 HTTP 상태 코드에 대해 자동으로 재�
 스트리밍 요청에서는 초기 연결만 재시도 대상이며, 응답 본문 수신이 시작된 이후 발생한 오류는 즉시 전파됩니다.
 
 .. note::
-   기본 설정(최대 10회, 기준 2초)의 최악의 경우, 9회 분의 백오프 합계는 ``2 + 4 + 8 + ... + 512 ≈ 1022초(약 17분)`` 가 됩니다. ``Retry-After`` (최대 600초)가 매번 반환되는 상황에서는 최악의 경우 ``9 × 600초 = 90분`` 까지 늘어날 수 있습니다. 레이턴시를 더 엄격하게 제어하려면 ``rag.llm.openai.retry.max`` 를 작게 설정하십시오.
+   기본 설정(최대 10회, 기준 2초)의 최악의 경우, 9회분의 백오프 합계는 ``2 + 4 + 8 + ... + 512 ≈ 1022초(약 17분)`` 가 됩니다. ``Retry-After`` (최대 600초)가 매번 반환되는 상황에서는 최악의 경우 ``9 × 600초 = 90분`` 까지 늘어날 수 있습니다. 레이턴시를 더 엄격하게 제어하려면 ``rag.llm.openai.retry.max`` 를 작게 설정하십시오.
 
 스트리밍과 사용량 정보
 ======================
@@ -483,12 +483,12 @@ API 키를 환경 변수로 전달하도록 고쳐 쓴 ``compose-openai.yaml`` (
 - 환경 변수 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 로 API 키, ``-Dfess.config.rag.llm.openai.model=...`` 로 모델 지정
 - ``-Dfess.system.rag.llm.name=openai`` 는 OpenSearch에 값이 아직 기록되지 않은 첫 시작 시에만 기본값으로 적용됩니다. 시작 후에는 관리 화면 "시스템 > 일반"의 AI 검색 섹션에서도 변경할 수 있습니다
 
-프록시 경유로 인터넷에 접속하는 경우, |Fess| 의 ``http.proxy.*`` 설정을 ``FESS_JAVA_OPTS`` 를 통해 지정하십시오(후술하는 "HTTP 프록시 경유 사용" 참조).
+프록시 경유로 인터넷에 접속하는 경우, |Fess|\ 의 ``http.proxy.*`` 설정을 ``FESS_JAVA_OPTS`` 를 통해 지정하십시오(후술하는 "HTTP 프록시 경유 사용" 참조).
 
 systemd 환경
 ------------
 
-``/etc/sysconfig/fess`` (또는 ``/etc/default/fess`` )에 추가합니다. API 키 행은 ``export`` 없이 작성합니다(SysV init 스크립트와 기타 주의 사항은 :ref:`config-env-override` 참조):
+``/etc/sysconfig/fess`` (또는 ``/etc/default/fess`` )에 추가합니다. API 키 행은 ``export`` 없이 작성합니다(SysV init 스크립트로 시작하는 경우 등의 주의 사항은 :ref:`config-env-override` 를 참조하십시오):
 
 ::
 
@@ -514,7 +514,7 @@ OpenAI 클라이언트는 |Fess| 전체의 HTTP 프록시 설정을 공유합니
      - 프록시 포트 번호
      - ``8080``
    * - ``http.proxy.username``
-     - 프록시 인증의 사용자 이름(임의. 지정하면 Basic 인증이 활성화됨)
+     - 프록시 인증의 사용자 이름(선택 사항. 지정하면 Basic 인증이 활성화됨)
      - ``""``
    * - ``http.proxy.password``
      - 프록시 인증의 비밀번호

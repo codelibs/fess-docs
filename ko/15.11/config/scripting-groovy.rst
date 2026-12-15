@@ -203,7 +203,7 @@ URL 생성
    * - 데이터 스토어
      - (커넥터별)
      - 각 데이터 스토어가 제공하는 데이터 레코드 변수. 변수명은 커넥터에 따라 다름
-   * - 패스 매핑
+   * - 경로 매핑
      - ``url`` , ``matcher``
      - 변환 대상 URL 문자열과 정규표현식 매치 결과( ``Matcher`` ). ``groovy:`` 접두사가 붙은 치환 설정에서 이용 가능
    * - 문서 부스트
@@ -255,7 +255,7 @@ URL 생성
     // 추천 업데이트
     results << container.getComponent("suggestJob").logLevel("info").sessionId("SUGGEST").execute(executor)
 
-    // 크롤 실행
+    // 크롤링 실행
     results << container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor)
 
     return results.join("\n")
