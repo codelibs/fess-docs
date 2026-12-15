@@ -127,7 +127,7 @@ one, fill in ``properties.po`` beside this file.
       | ``-Dsun.java2d.cmm=sun.java2d.cmm.kcms.KcmsServiceProvider``
       | ``-Dorg.apache.pdfbox.rendering.UsePureJavaCMYKConversion=true``
   * - jvm.suggest.options
-    - 서제스트 생성기 자식 프로세스에 전달하는 JVM 옵션(줄바꿈 구분).
+    - 추천 생성기 자식 프로세스에 전달하는 JVM 옵션(줄바꿈 구분).
     - | ``-Djava.awt.headless=true``
       | ``-Dfile.encoding=UTF-8``
       | ``-Djna.nosys=true``
@@ -939,7 +939,7 @@ HTTP
     - 업데이트 문서의 인덱스 이름.
     - ``fess.update``
   * - index.document.suggest.index
-    - 서제스트 문서의 인덱스 이름.
+    - 추천 문서의 인덱스 이름.
     - ``fess``
   * - index.document.crawler.index
     - 크롤러 문서의 인덱스 이름.
@@ -2113,7 +2113,7 @@ HTTP
     - 액세스 토큰의 온라인 도움말 키.
     - ``accesstoken``
   * - online.help.name.suggest
-    - 서제스트의 온라인 도움말 키.
+    - 추천의 온라인 도움말 키.
     - ``suggest``
   * - online.help.name.searchlog
     - 검색 로그의 온라인 도움말 키.
@@ -2140,70 +2140,70 @@ HTTP
     - 포럼에서 지원하는 언어.
     - ``en,ja``
   * - suggest.popular.word.seed
-    - 인기 단어 서제스트의 시드 값.
+    - 인기 단어 추천의 시드 값.
     - ``0``
   * - suggest.popular.word.tags
-    - 인기 단어 서제스트의 태그.
+    - 인기 단어 추천의 태그.
     - (empty)
   * - suggest.popular.word.fields
-    - 인기 단어 서제스트의 필드.
+    - 인기 단어 추천의 필드.
     - (empty)
   * - suggest.popular.word.excludes
-    - 인기 단어 서제스트의 제외 단어.
+    - 인기 단어 추천의 제외 단어.
     - (empty)
   * - suggest.popular.word.size
-    - 서제스트할 인기 단어 수.
+    - 추천할 인기 단어 수.
     - ``10``
   * - suggest.popular.word.window.size
-    - 인기 단어 서제스트의 윈도우 크기.
+    - 인기 단어 추천의 윈도우 크기.
     - ``30``
   * - suggest.popular.word.query.freq
-    - 인기 단어 서제스트의 쿼리 빈도.
+    - 인기 단어 추천의 쿼리 빈도.
     - ``10``
   * - suggest.min.hit.count
-    - 서제스트의 최소 히트 건수.
+    - 추천의 최소 히트 건수.
     - ``1``
   * - suggest.field.contents
-    - 서제스트 콘텐츠용 필드.
+    - 추천 콘텐츠용 필드.
     - ``_default``
   * - suggest.field.tags
-    - 서제스트 태그용 필드.
+    - 추천 태그용 필드.
     - ``label``
   * - suggest.field.roles
-    - 서제스트 역할용 필드.
+    - 추천 역할용 필드.
     - ``role``
   * - suggest.field.index.contents
-    - 서제스트용 인덱스 콘텐츠.
+    - 추천용 인덱스 콘텐츠.
     - ``content,title``
   * - suggest.update.request.interval
-    - 서제스트 업데이트 요청 간격.
+    - 추천 업데이트 요청 간격.
     - ``0``
   * - suggest.update.doc.per.request
-    - 서제스트 업데이트 요청 1회당 문서 수.
+    - 추천 업데이트 요청 1회당 문서 수.
     - ``2``
   * - suggest.update.contents.limit.num.percentage
-    - 서제스트 업데이트 콘텐츠의 비율 제한(퍼센트).
+    - 추천 업데이트 콘텐츠의 비율 제한(퍼센트).
     - ``50%``
   * - suggest.update.contents.limit.num
-    - 서제스트 업데이트 콘텐츠의 최대 수.
+    - 추천 업데이트 콘텐츠의 최대 수.
     - ``10000``
   * - suggest.update.contents.limit.doc.size
-    - 서제스트 업데이트의 최대 문서 크기.
+    - 추천 업데이트의 최대 문서 크기.
     - ``50000``
   * - suggest.source.reader.scroll.size
-    - 서제스트 소스 리더의 스크롤 크기.
+    - 추천 소스 리더의 스크롤 크기.
     - ``1``
   * - suggest.popular.word.cache.size
-    - 인기 단어 서제스트의 캐시 크기.
+    - 인기 단어 추천의 캐시 크기.
     - ``1000``
   * - suggest.popular.word.cache.expire
-    - 인기 단어 서제스트의 캐시 만료 시간(초).
+    - 인기 단어 추천의 캐시 만료 시간(초).
     - ``60``
   * - suggest.search.log.permissions
-    - 서제스트 검색 로그의 권한.
+    - 추천 검색 로그의 권한.
     - ``{user}guest,{role}guest``
   * - suggest.system.monitor.interval
-    - 서제스트의 시스템 모니터링 간격.
+    - 추천의 시스템 모니터링 간격.
     - ``60``
   * - ldap.admin.enabled
     - LDAP 관리 활성화 여부.

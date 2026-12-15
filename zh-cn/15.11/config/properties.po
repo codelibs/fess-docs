@@ -2071,7 +2071,7 @@ msgid "Maximum messages kept in one chat session; older turns are trimmed on eac
 msgstr "一个聊天会话中保留的最大消息数；每收到新消息时，较早的轮次会被裁剪。"
 
 msgid "Enhanced RAG flow settings. Fields to retrieve for full document content."
-msgstr "增强 RAG 流程设置。用于检索完整文档内容的字段。"
+msgstr "增强 RAG 流程设置。用于搜索完整文档内容的字段。"
 
 msgid "Highlight settings for RAG search."
 msgstr "RAG 搜索的高亮设置。"

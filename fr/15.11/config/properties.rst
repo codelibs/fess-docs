@@ -1784,7 +1784,7 @@ Web
     - Nombre maximum d'enregistrements de mots ajoutés à récupérer par page.
     - ``1000``
   * - page.bad.word.max.fetch.size
-    - Nombre maximum d'enregistrements de mots exclus à récupérer par page.
+    - Nombre maximum d'enregistrements de mots interdits à récupérer par page.
     - ``1000``
   * - page.dictionary.max.fetch.size
     - Nombre maximum d'enregistrements de dictionnaires à récupérer par page.
@@ -2053,7 +2053,7 @@ Web
     - Clé de l'aide en ligne pour l'assistant.
     - ``wizard``
   * - online.help.name.badword
-    - Clé de l'aide en ligne pour le mot exclu.
+    - Clé de l'aide en ligne pour le mot interdit.
     - ``badword``
   * - online.help.name.pathmap
     - Clé de l'aide en ligne pour le mappage de chemin.
@@ -2149,7 +2149,7 @@ Web
     - Champs pour la suggestion de mots populaires.
     - (empty)
   * - suggest.popular.word.excludes
-    - Mots exclus pour la suggestion de mots populaires.
+    - Mots interdits pour la suggestion de mots populaires.
     - (empty)
   * - suggest.popular.word.size
     - Nombre de mots populaires à suggérer.

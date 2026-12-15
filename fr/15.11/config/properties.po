@@ -1423,7 +1423,7 @@ msgid "Maximum number of elevate word records to fetch per page."
 msgstr "Nombre maximum d'enregistrements de mots ajoutés à récupérer par page."
 
 msgid "Maximum number of bad word records to fetch per page."
-msgstr "Nombre maximum d'enregistrements de mots exclus à récupérer par page."
+msgstr "Nombre maximum d'enregistrements de mots interdits à récupérer par page."
 
 msgid "Maximum number of dictionary records to fetch per page."
 msgstr "Nombre maximum d'enregistrements de dictionnaires à récupérer par page."
@@ -1684,7 +1684,7 @@ msgid "Online help key for wizard."
 msgstr "Clé de l'aide en ligne pour l'assistant."
 
 msgid "Online help key for bad word."
-msgstr "Clé de l'aide en ligne pour le mot exclu."
+msgstr "Clé de l'aide en ligne pour le mot interdit."
 
 msgid "Online help key for path mapping."
 msgstr "Clé de l'aide en ligne pour le mappage de chemin."
@@ -1780,7 +1780,7 @@ msgid "Fields for popular word suggestion."
 msgstr "Champs pour la suggestion de mots populaires."
 
 msgid "Excluded words for popular word suggestion."
-msgstr "Mots exclus pour la suggestion de mots populaires."
+msgstr "Mots interdits pour la suggestion de mots populaires."
 
 msgid "Number of popular words to suggest."
 msgstr "Nombre de mots populaires à suggérer."

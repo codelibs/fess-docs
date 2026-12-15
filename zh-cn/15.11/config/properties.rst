@@ -2440,7 +2440,7 @@ Web
     - 一个聊天会话中保留的最大消息数；每收到新消息时，较早的轮次会被裁剪。
     - ``30``
   * - rag.chat.content.fields
-    - 增强 RAG 流程设置。用于检索完整文档内容的字段。
+    - 增强 RAG 流程设置。用于搜索完整文档内容的字段。
     - ``title,url,content,doc_id,content_title,content_description``
   * - rag.chat.highlight.fragment.size
     - RAG 搜索的高亮设置。

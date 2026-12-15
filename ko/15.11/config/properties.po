@@ -76,7 +76,7 @@ msgid "JVM options for the crawler process."
 msgstr "크롤러 프로세스용 JVM 옵션."
 
 msgid "JVM options (newline-separated) passed to the suggest creator child process."
-msgstr "서제스트 생성기 자식 프로세스에 전달하는 JVM 옵션(줄바꿈 구분)."
+msgstr "추천 생성기 자식 프로세스에 전달하는 JVM 옵션(줄바꿈 구분)."
 
 msgid "JVM options for the chunk vector indexer process. Heap budget. This child JVM is only started while the \"Content Chunk Vector Indexer\" job runs, so a generous -Xmx costs nothing when content chunking is off. The live set is dominated by the in-flight batches, each of which retains, per document, the full _source, the document's chunk strings, and the document's embedding vectors: content_chunker.job.bulk_size          (default   20) x content_chunker.max_chunks_per_document (default 1000) x content_chunker.embedding.dimension  (default  768) x 4 bytes per float x content_chunker.job.concurrency      (default    2) = ~117 MB of vectors alone, before chunk strings and document sources. With the shipped defaults the worst case is roughly 190-250 MB live (and ~235 MB of vectors alone at dimension=1536), which does not fit a 256 MB heap with any GC headroom. Raise -Xmx further if you raise bulk_size, max_chunks_per_document, concurrency, or the embedding dimension."
 msgstr "청크 벡터 인덱서 프로세스용 JVM 옵션입니다. 힙 예산. 이 자식 JVM은 \"Content Chunk Vector Indexer\" 작업이 실행되는 동안에만 시작되므로, 콘텐츠 청킹이 꺼져 있으면 넉넉한 -Xmx를 지정해도 비용이 들지 않습니다. 라이브 세트는 처리 중인 배치가 대부분을 차지하며, 각 배치는 문서마다 전체 _source, 문서의 청크 문자열, 문서의 임베딩 벡터를 유지합니다: content_chunker.job.bulk_size (기본값 20) x content_chunker.max_chunks_per_document (기본값 1000) x content_chunker.embedding.dimension (기본값 768) x float당 4바이트 x content_chunker.job.concurrency (기본값 2) = 청크 문자열과 문서 소스를 제외하고 벡터만으로 약 117 MB입니다. 제공되는 기본값에서 최악의 경우 라이브 세트는 약 190-250 MB이며(dimension=1536에서는 벡터만으로 약 235 MB), 이는 GC 여유를 두면 256 MB 힙에 들어가지 않습니다. bulk_size, max_chunks_per_document, concurrency 또는 임베딩 차원을 올리는 경우에는 -Xmx를 더 올리십시오."
@@ -739,7 +739,7 @@ msgid "Index name for update documents."
 msgstr "업데이트 문서의 인덱스 이름."
 
 msgid "Index name for suggest documents."
-msgstr "서제스트 문서의 인덱스 이름."
+msgstr "추천 문서의 인덱스 이름."
 
 msgid "Index name for crawler documents."
 msgstr "크롤러 문서의 인덱스 이름."
@@ -1744,7 +1744,7 @@ msgid "Online help key for access token."
 msgstr "액세스 토큰의 온라인 도움말 키."
 
 msgid "Online help key for suggest."
-msgstr "서제스트의 온라인 도움말 키."
+msgstr "추천의 온라인 도움말 키."
 
 msgid "Online help key for search log."
 msgstr "검색 로그의 온라인 도움말 키."
@@ -1771,70 +1771,70 @@ msgid "Supported languages for the forum."
 msgstr "포럼에서 지원하는 언어."
 
 msgid "Seed value for popular word suggestion."
-msgstr "인기 단어 서제스트의 시드 값."
+msgstr "인기 단어 추천의 시드 값."
 
 msgid "Tags for popular word suggestion."
-msgstr "인기 단어 서제스트의 태그."
+msgstr "인기 단어 추천의 태그."
 
 msgid "Fields for popular word suggestion."
-msgstr "인기 단어 서제스트의 필드."
+msgstr "인기 단어 추천의 필드."
 
 msgid "Excluded words for popular word suggestion."
-msgstr "인기 단어 서제스트의 제외 단어."
+msgstr "인기 단어 추천의 제외 단어."
 
 msgid "Number of popular words to suggest."
-msgstr "서제스트할 인기 단어 수."
+msgstr "추천할 인기 단어 수."
 
 msgid "Window size for popular word suggestion."
-msgstr "인기 단어 서제스트의 윈도우 크기."
+msgstr "인기 단어 추천의 윈도우 크기."
 
 msgid "Query frequency for popular word suggestion."
-msgstr "인기 단어 서제스트의 쿼리 빈도."
+msgstr "인기 단어 추천의 쿼리 빈도."
 
 msgid "Minimum hit count for suggestion."
-msgstr "서제스트의 최소 히트 건수."
+msgstr "추천의 최소 히트 건수."
 
 msgid "Field for suggestion contents."
-msgstr "서제스트 콘텐츠용 필드."
+msgstr "추천 콘텐츠용 필드."
 
 msgid "Field for suggestion tags."
-msgstr "서제스트 태그용 필드."
+msgstr "추천 태그용 필드."
 
 msgid "Field for suggestion roles."
-msgstr "서제스트 역할용 필드."
+msgstr "추천 역할용 필드."
 
 msgid "Index contents for suggestion."
-msgstr "서제스트용 인덱스 콘텐츠."
+msgstr "추천용 인덱스 콘텐츠."
 
 msgid "Interval for suggestion update requests."
-msgstr "서제스트 업데이트 요청 간격."
+msgstr "추천 업데이트 요청 간격."
 
 msgid "Number of documents per suggestion update request."
-msgstr "서제스트 업데이트 요청 1회당 문서 수."
+msgstr "추천 업데이트 요청 1회당 문서 수."
 
 msgid "Percentage limit for suggestion update contents."
-msgstr "서제스트 업데이트 콘텐츠의 비율 제한(퍼센트)."
+msgstr "추천 업데이트 콘텐츠의 비율 제한(퍼센트)."
 
 msgid "Maximum number of suggestion update contents."
-msgstr "서제스트 업데이트 콘텐츠의 최대 수."
+msgstr "추천 업데이트 콘텐츠의 최대 수."
 
 msgid "Maximum document size for suggestion update."
-msgstr "서제스트 업데이트의 최대 문서 크기."
+msgstr "추천 업데이트의 최대 문서 크기."
 
 msgid "Scroll size for suggestion source reader."
-msgstr "서제스트 소스 리더의 스크롤 크기."
+msgstr "추천 소스 리더의 스크롤 크기."
 
 msgid "Cache size for popular word suggestion."
-msgstr "인기 단어 서제스트의 캐시 크기."
+msgstr "인기 단어 추천의 캐시 크기."
 
 msgid "Cache expiration (seconds) for popular word suggestion."
-msgstr "인기 단어 서제스트의 캐시 만료 시간(초)."
+msgstr "인기 단어 추천의 캐시 만료 시간(초)."
 
 msgid "Permissions for suggestion search log."
-msgstr "서제스트 검색 로그의 권한."
+msgstr "추천 검색 로그의 권한."
 
 msgid "Interval for system monitor in suggestion."
-msgstr "서제스트의 시스템 모니터링 간격."
+msgstr "추천의 시스템 모니터링 간격."
 
 msgid "Whether LDAP admin is enabled."
 msgstr "LDAP 관리 활성화 여부."
