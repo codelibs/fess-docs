@@ -592,8 +592,8 @@ Entra ID
 
 描述在搜索首页界面显示的消息。
 
-高级搜索页面（Advanced Search Page）
-::::::::::::::::::::::::::::::::::::
+高级搜索页面
+::::::::::::
 
 描述在高级搜索界面显示的消息。
 
@@ -621,14 +621,14 @@ Google Chat Webhook 地址（Google Chat Webhook URLs）
 
 指定用于 Google Chat 通知的 Webhook URL。
 
-日志通知（Log Notification）
-::::::::::::::::::::::::::::
+日志通知
+::::::::
 
 指定是否启用日志通知功能，该功能会自动捕获 ERROR 和 WARN 级别的日志事件并发送通知。
 详情请参阅 :doc:`日志通知配置 <../config/admin-log-notification>` 。
 
-日志通知级别（Log Notification Level）
-::::::::::::::::::::::::::::::::::::::
+日志通知级别
+::::::::::::
 
 指定日志通知的日志级别。
 所选级别及以上的日志事件将被通知。
