@@ -28,7 +28,7 @@ Atlassian连接器提供从Atlassian产品（Jira、Confluence）获取数据并
 
 从管理界面的"系统"→"插件"安装：
 
-1. 从Maven Central下载 ``fess-ds-atlassian-X.X.X.jar``
+1. 从 `CodeLibs 仓库 <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-atlassian/>`__ 下载 ``fess-ds-atlassian-X.X.X.jar``\ （15.8.0 及以后的版本不在 Maven Central 上）
 2. 从插件管理界面上传并安装
 3. 重启 |Fess|
 

@@ -403,32 +403,25 @@ GitLab(셀프 호스팅)
     uri=https://github.com/codelibs/fess.git
     base_url=https://github.com/codelibs/fess/blob/main/
     extractors=text/markdown:textExtractor,text/plain:textExtractor,
+    include_pattern=.*\.(md|txt)
 
 스크립트:
 
 ::
 
-    if (mimetype.startsWith("text/")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-    }
+    url=url
+    title=name
+    content=content
+    last_modified=timestamp
 
 특정 디렉토리만 크롤링
 ------------------------------
 
-스크립트로 필터링:
+``include_pattern``\ 으로 필터링합니다(파일 경로 전체와 일치해야 하는 정규 표현식):
 
 ::
 
-    if (path.startsWith("docs/") || path.startsWith("README")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-        mimetype=mimetype
-    }
+    include_pattern=docs/.*|README.*
 
 문제 해결
 ======================

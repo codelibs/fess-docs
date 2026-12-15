@@ -28,7 +28,7 @@ Atlassianコネクタは、Atlassian製品（Jira、Confluence）からデータ
 
 管理画面の「システム」→「プラグイン」からインストールします:
 
-1. Maven Centralから ``fess-ds-atlassian-X.X.X.jar`` をダウンロード
+1. `CodeLibsリポジトリ <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-atlassian/>`__ から ``fess-ds-atlassian-X.X.X.jar`` をダウンロード（15.8.0以降はMaven Centralにありません）
 2. プラグイン管理画面からアップロードしてインストール
 3. |Fess| を再起動
 

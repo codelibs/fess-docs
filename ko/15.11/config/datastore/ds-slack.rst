@@ -37,7 +37,7 @@ Slack 커넥터는 Slack 워크스페이스의 채널 메시지를 가져와서
 
 관리 화면의 "시스템" → "플러그인"에서 설치합니다:
 
-1. Maven Central에서 ``fess-ds-slack-X.X.X.jar``\ 를 다운로드
+1. `CodeLibs 저장소 <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-slack/>`__\ 에서 ``fess-ds-slack-X.X.X.jar`` 를 다운로드 (15.8.0 이후는 Maven Central에 없습니다)
 2. 플러그인 관리 화면에서 업로드하여 설치
 3. |Fess| 재시작
 

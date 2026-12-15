@@ -37,7 +37,7 @@ Slack连接器提供从Slack工作区获取频道消息并注册到
 
 从管理界面的「系统」→「插件」进行安装:
 
-1. 从Maven Central下载 ``fess-ds-slack-X.X.X.jar``
+1. 从 `CodeLibs 仓库 <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-slack/>`__ 下载 ``fess-ds-slack-X.X.X.jar``\ （15.8.0 及以后的版本不在 Maven Central 上）
 2. 从插件管理界面上传并安装
 3. 重启 |Fess|
 
