@@ -63,7 +63,7 @@ Paramètres
    * - ``page``
      - Integer
      - Non
-     - Numéro de page (base 1, défaut : 1)
+     - Numéro de page (commence à 1, par défaut : 1)
    * - ``id``
      - String
      - Non

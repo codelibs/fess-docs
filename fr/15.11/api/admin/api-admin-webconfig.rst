@@ -6,7 +6,7 @@ Vue d'ensemble
 ==============
 
 L'API WebConfig permet de gérer les configurations d'exploration Web de |Fess|.
-Vous pouvez manipuler les configurations d'exploration pour les URLs cibles, la profondeur d'exploration, les patterns d'exclusion, etc.
+Vous pouvez configurer les URLs à explorer, la profondeur d'exploration, les patterns d'exclusion, etc.
 
 URL de base
 ===========

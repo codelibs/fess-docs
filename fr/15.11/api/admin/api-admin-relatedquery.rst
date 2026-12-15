@@ -99,7 +99,7 @@ Réponse
 
 .. note::
 
-   Chaque paramètre contient ``version_no`` (numéro de version utilisé pour le verrouillage
+   Chaque configuration contient ``version_no`` (numéro de version utilisé pour le verrouillage
    optimiste). ``virtual_host`` et les champs d'audit (``created_by``, ``created_time``,
    ``updated_by``, ``updated_time``) ne sont inclus que lorsqu'une valeur est définie.
    Un ``virtual_host`` vide n'est pas inclus dans la réponse.
@@ -241,7 +241,7 @@ Description des champs
      - Hôte virtuel (1 000 caractères maximum)
    * - ``version_no``
      - Oui
-     - Numéro de version utilisé pour le verrouillage optimiste. Spécifiez la valeur incluse dans la réponse lors de l'obtention du paramètre
+     - Numéro de version utilisé pour le verrouillage optimiste. Spécifiez la valeur incluse dans la réponse lors de l'obtention de la configuration
 
 Réponse
 -------

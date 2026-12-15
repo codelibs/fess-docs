@@ -6,7 +6,7 @@ Vue d'ensemble
 ==============
 
 L'API FileConfig permet de gérer les configurations d'exploration de fichiers de |Fess|.
-Vous pouvez manipuler les configurations d'exploration pour les systèmes de fichiers locaux, les dossiers partagés SMB/CIFS, FTP et divers stockages objets.
+Vous pouvez manipuler les configurations d'exploration pour les systèmes de fichiers locaux, les dossiers partagés SMB/CIFS, FTP et divers stockages objet.
 
 URL de base
 ===========
@@ -395,7 +395,7 @@ Le champ ``paths`` accepte les protocoles suivants (la liste des protocoles pris
      - ``smb1://server/share/path``
    * - FTP
      - ``ftp://server/path``
-   * - Amazon S3 / Stockage objet compatible S3 (MinIO, etc.)
+   * - Amazon S3 / stockage objet compatible S3 (MinIO, etc.)
      - ``s3://bucket/path``
    * - Google Cloud Storage
      - ``gcs://bucket/path``

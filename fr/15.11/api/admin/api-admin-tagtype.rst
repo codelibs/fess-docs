@@ -94,7 +94,7 @@ Paramètres
      - Non
      - Filtre sur le propriétaire (recherche avec caractères génériques : correspond aux propriétaires qui contiennent le texte).
 
-Les tags sont triés par ordre de tri, nom et propriétaire.
+Les tags sont triés par ordre d'affichage, nom et propriétaire.
 
 Réponse
 -------
@@ -200,8 +200,8 @@ Description des champs
    * - ``name``
      - String
      - Oui
-     - Nom du tag. Il est normalisé en NFKC, les suites d'espaces sont réduites et les extrémités
-       rognées ; le résultat doit compter de 1 à ``user.tag.name.max.length`` (par défaut : ``50``)
+     - Nom du tag. Il est normalisé en NFKC, les suites d'espaces sont réduites à une seule et les espaces de début
+       et de fin sont supprimés ; le résultat doit compter de 1 à ``user.tag.name.max.length`` (par défaut : ``50``)
        caractères, sans caractère de contrôle ni de format.
    * - ``owner``
      - String
@@ -211,13 +211,13 @@ Description des champs
      - String
      - Non
      - URL des documents sur lesquels poser le tag, séparées par un saut de ligne (``\n``). Chacune
-       doit être égale au champ ``url`` d'un document. Au plus ``user.tag.max.paths`` (par défaut :
+       doit correspondre exactement au champ ``url`` d'un document. Au plus ``user.tag.max.paths`` (par défaut :
        ``10000``).
    * - ``permissions``
      - String
      - Non
      - Utilisateurs/groupes/rôles qui peuvent voir le tag (ex. ``{role}guest``), séparés par un saut
-       de ligne (``\n``). Vide, seul le propriétaire voit le tag. ``{role}guest`` (la valeur de
+       de ligne (``\n``). S'il est vide, seul le propriétaire peut voir le tag. ``{role}guest`` (la valeur de
        ``role.search.guest.permissions``) partage le tag avec tous les utilisateurs connectés.
    * - ``virtual_host``
      - String

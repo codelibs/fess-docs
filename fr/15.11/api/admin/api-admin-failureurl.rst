@@ -1,5 +1,5 @@
 ==========================
-API FailureUrl
+FailureUrl API
 ==========================
 
 Vue d'ensemble
@@ -66,7 +66,7 @@ Paramètres
    * - ``page``
      - Integer
      - Non
-     - Numéro de page (commence à 1, défaut : 1)
+     - Numéro de page (commence à 1, par défaut : 1)
    * - ``url``
      - String
      - Non
@@ -161,7 +161,7 @@ Champs de la réponse
 
 .. note::
 
-   ``content_length``, ``mime_type`` et ``http_status_code`` ne figurent que si le robot d'exploration les connaissait ; sinon le champ est omis. Voir :doc:`../../admin/failureurl-guide` pour les échecs concernés.
+   ``content_length``, ``mime_type`` et ``http_status_code`` ne figurent dans la réponse que si le robot d'exploration a pu les déterminer ; sinon, le champ est omis. Pour les échecs enregistrés, voir :doc:`../../admin/failureurl-guide`.
 
 Obtention d'une URL en échec
 ============================
@@ -241,7 +241,7 @@ Réponse
 Types d'erreurs
 ===============
 
-``error_name`` contient le nom de classe complet de l'exception survenue pendant l'exploration, tel qu'il a été capturé. Il ne s'agit pas d'une énumération fixe ; tout nom de classe peut apparaître selon l'exception levée. Voici quelques exemples représentatifs.
+``error_name`` contient le nom de classe complet de l'exception survenue pendant l'exploration, stocké tel quel. Il ne s'agit pas d'une énumération fixe ; tout nom de classe peut apparaître selon l'exception levée. Voici quelques exemples représentatifs.
 
 .. list-table::
    :header-rows: 1

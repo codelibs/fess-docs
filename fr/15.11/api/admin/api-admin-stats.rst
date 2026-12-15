@@ -271,7 +271,7 @@ Informations sur l'état de santé du cluster du moteur de recherche (OpenSearch
    * - ``unassigned_shards``
      - Nombre de shards non assignés.
    * - ``delayed_unassigned_shards``
-     - Nombre de shards non assignés avec délai.
+     - Nombre de shards non assignés dont l'assignation est différée.
    * - ``number_of_pending_tasks``
      - Nombre de tâches en attente.
    * - ``number_of_in_flight_fetch``

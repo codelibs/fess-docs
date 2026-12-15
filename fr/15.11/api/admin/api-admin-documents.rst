@@ -6,7 +6,7 @@ Vue d'ensemble
 ==============
 
 L'API Documents est une API d'administration de |Fess| permettant d'enregistrer en masse des documents dans l'index.
-Elle permet aux systèmes externes d'ajouter directement des documents à l'index sans passer par le moteur d'exploration.
+Elle permet aux systèmes externes d'ajouter directement des documents à l'index sans passer par le robot d'exploration.
 Plusieurs documents peuvent être enregistrés en une seule requête.
 
 URL de base

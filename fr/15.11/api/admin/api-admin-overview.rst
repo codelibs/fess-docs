@@ -356,9 +356,9 @@ Les codes de statut HTTP réellement retournés sont les suivants.
        la réponse est ``3``. Ce code est également retourné lorsqu'une exception liée à
        l'authentification de connexion se produit.
    * - 404
-     - L'API ne fonctionne qu'avec les plugins CodeLibs du moteur de recherche (les APIs
-       de dictionnaire et le rechargement (Reload) de :doc:`api-admin-maintenance`) et le
-       moteur de recherche fonctionne sans eux. Le ``status`` du corps de la réponse est ``9``.
+     - Lorsqu'une API qui suppose les plugins CodeLibs du moteur de recherche (les API
+       de dictionnaire et le rechargement de :doc:`api-admin-maintenance`) est appelée
+       avec un moteur de recherche sans ces plugins. Le ``status`` du corps de la réponse est ``9``.
 
 .. note::
 
@@ -430,8 +430,8 @@ Planificateur
    * - :doc:`api-admin-joblog`
      - Obtention des journaux de tâches
 
-Gestion des utilisateurs et des droits
------------------------------------------
+Gestion des utilisateurs et des permissions
+-------------------------------------------
 
 .. list-table::
    :header-rows: 1

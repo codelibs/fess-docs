@@ -16,7 +16,7 @@ L'accès à cette API nécessite une authentification par jeton d'accès. Veuill
 
     Authorization: Bearer <jeton d'accès>
 
-Le jeton d'accès doit disposer des droits de l'API Admin (par défaut ``Radmin-api``). Pour plus d'informations sur l'obtention d'un jeton d'accès et les détails des droits, consultez :doc:`api-admin-overview`.
+Le jeton d'accès doit disposer de la permission de l'API Admin (par défaut ``Radmin-api``). Pour plus d'informations sur l'obtention d'un jeton d'accès et les détails des permissions, consultez :doc:`api-admin-overview`.
 
 URL de base
 ===========
@@ -257,7 +257,7 @@ Mettez à ``true`` au moins l'un des champs ``rebuild_config_index``, ``rebuild_
 Télécharger les informations de diagnostic
 ==========================================
 
-Renvoie le même fichier zip de diagnostic que le téléchargement des journaux de la page de maintenance. Pour connaître les fichiers qu'il contient, consultez :doc:`../../admin/maintenance-guide`.
+Renvoie le même fichier zip de diagnostic que le bouton « Télécharger les journaux » de la page de maintenance. Pour connaître les fichiers qu'il contient, consultez :doc:`../../admin/maintenance-guide`.
 
 Requête
 -------
@@ -299,7 +299,7 @@ Réponses d'erreur
      - La valeur d'un champ n'est pas valide, par exemple une chaîne de plus de 10 caractères
    * - 401
      - 3
-     - Le jeton d'accès est absent, non valide ou ne dispose pas du droit requis
+     - Le jeton d'accès est absent, non valide ou ne dispose pas de la permission requise
    * - 404
      - 9
      - Rechargement avec un moteur de recherche sans les plugins CodeLibs
