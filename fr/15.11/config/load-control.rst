@@ -12,7 +12,7 @@ Aperçu
 - Surveillance en temps réel de l'utilisation CPU du cluster OpenSearch
 - Seuils indépendants configurables pour les requêtes web et les requêtes API
 - Retourne HTTP 429 (Too Many Requests) lorsque les seuils sont dépassés
-- Le panneau d'administration, la connexion, le contrôle de santé et les ressources statiques sont exclus du contrôle
+- L'écran d'administration, la connexion, le contrôle de santé et les ressources statiques sont exclus du contrôle
 - Désactivé par défaut (seuil=100)
 
 **Contrôle de charge adaptatif** (``adaptive.load.control``) :
@@ -81,7 +81,7 @@ Lorsqu'une requête arrive, LoadControlFilter la traite dans l'ordre suivant :
 
 **Requêtes exclues :**
 
-- Chemins commençant par ``/admin`` (panneau d'administration)
+- Chemins commençant par ``/admin`` (écran d'administration)
 - Chemins commençant par ``/error`` (pages d'erreur)
 - Chemins commençant par ``/login`` (pages de connexion)
 - ``/api/v1/health`` et ``/api/v2/health`` (contrôle de santé, afin que la sonde de vivacité d'un conteneur n'échoue pas sous forte charge et ne redémarre pas Fess)
@@ -182,7 +182,7 @@ Ces deux mécanismes protègent le système avec des approches différentes.
      - HTTP 429
    * - Portée
      - Toutes les requêtes HTTP
-     - Requêtes web / Requêtes API (panneau d'administration etc. exclu)
+     - Requêtes web / Requêtes API (écran d'administration, etc., exclu)
 
 La combinaison des deux fonctionnalités permet une protection système plus robuste.
 

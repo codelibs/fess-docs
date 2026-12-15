@@ -91,15 +91,13 @@ Configuration du chemin de contexte
 
 Si vous publiez |Fess| dans un sous-répertoire, vous pouvez configurer le chemin de contexte.
 
-**Sous Linux :**
+Sous Linux :
 
 ::
 
     export FESS_CONTEXT_PATH=/search
 
-**Sous Windows :**
-
-Modifiez directement ``-Dfess.context.path`` dans ``bin\fess.in.bat``.
+Sous Windows, modifiez directement ``-Dfess.context.path`` dans ``bin\fess.in.bat``.
 
 ::
 
@@ -129,7 +127,7 @@ Configuration du proxy pour le robot d'exploration
 Configuration de base
 ~~~~~~~~~~~~~~~~~~~~~
 
-Dans l'interface d'administration, spécifiez dans les paramètres de configuration de l'exploration comme suit.
+Dans l'interface d'administration, indiquez ce qui suit dans les « Paramètres de configuration » de la configuration d'exploration.
 
 ::
 
@@ -228,7 +226,7 @@ Exemple de configuration dans ``fess_config.properties`` :
 Paramètres de connexion OpenSearch
 -----------------------------------
 
-Vous pouvez configurer l'URL de connexion à OpenSearch et l'intervalle de vérification d'état (heartbeat).
+Vous pouvez configurer l'URL de connexion à OpenSearch et l'intervalle de vérification de santé (heartbeat).
 
 .. list-table::
    :header-rows: 1
@@ -313,7 +311,7 @@ Consultez :doc:`security-virtual-host` pour plus de détails.
 Configuration de base
 ---------------------
 
-Configurez les hôtes virtuels depuis l'interface d'administration « Système > Général » (``virtual.host.headers``). Spécifiez un hôte virtuel par ligne au format ``Host:nomdhote[:port]=nomdhotevirtuel``. La valeur par défaut est vide (non définie) et la fonction d'hôte virtuel est désactivée.
+Configurez les hôtes virtuels depuis l'interface d'administration « Système > Général » (``virtual.host.headers``). Spécifiez un hôte virtuel par ligne au format ``Host:nomHote[:port]=nomHoteVirtuel``. La valeur par défaut est vide (non définie) et la fonction d'hôte virtuel est désactivée.
 
 ::
 
@@ -321,7 +319,7 @@ Configurez les hôtes virtuels depuis l'interface d'administration « Système >
     Host:search2.example.com=site2
 
 .. note::
-   La valeur de ``virtual.host.headers`` n'est PAS une liste de noms d'en-tête tels que ``X-Forwarded-Host,Host``. Chaque ligne décrit une correspondance au format ``NomDEnTête:ValeurDEnTête=nomdhotevirtuel``. Pour le format détaillé et les contraintes, voir :doc:`security-virtual-host`.
+   La valeur de ``virtual.host.headers`` n'est PAS une liste de noms d'en-tête tels que ``X-Forwarded-Host,Host``. Chaque ligne décrit une correspondance au format ``NomEnTete:ValeurEnTete=nomHoteVirtuel``. Pour le format détaillé et les contraintes, voir :doc:`security-virtual-host`.
 
 Intégration avec un reverse proxy
 =================================

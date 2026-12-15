@@ -10,8 +10,8 @@ En utilisant l'authentification SAML, les informations utilisateur authentifiée
 
 .. note::
    La prise en charge de l'authentification SAML provient du plugin ``fess-sso-saml``, qui ne
-   fait pas partie de la distribution. Installez-le depuis la page **Système > Plugin** de
-   l'écran d'administration ou avec ``bin/fess-setup install plugin fess-sso-saml``.
+   fait pas partie de la distribution. Installez-le depuis la page « Système > Plugin » de
+   l'interface d'administration ou avec ``bin/fess-setup install plugin fess-sso-saml``.
    Le plugin traite les messages SAML avec la bibliothèque SAML `saml4j <https://github.com/codelibs/saml4j>`__.
    Jusque-là, avec ``sso.type=saml``, toute requête vers ``/sso/`` est simplement redirigée
    vers la page de connexion.
@@ -79,7 +79,7 @@ Pour activer l'authentification SAML, ajoutez le paramètre suivant dans ``app/W
     sso.type=saml
 
 .. note::
-   ``sso.type`` ainsi que les paramètres SAML de base (informations IdP, informations SP, mappage des attributs utilisateur) peuvent également être configurés depuis la page « Système > Général » de l'interface d'administration.
+   ``sso.type`` ainsi que les paramètres SAML de base (informations IdP, informations SP, mappage des attributs utilisateur) peuvent également être configurés et modifiés depuis la page « Système > Général » de l'interface d'administration.
    Les paramètres modifiés dans l'interface d'administration sont enregistrés dans ``system.properties`` et persistent après redémarrage.
    Cependant, les paramètres de sécurité tels que la signature/le chiffrement ainsi que le certificat SP et la clé privée ne peuvent pas être configurés dans l'interface d'administration ; écrivez-les directement dans ``system.properties`` ou indiquez-les comme décrit ci-dessous.
 
@@ -348,20 +348,6 @@ L'interface d'administration n'a pas de champ pour les paramètres de sécurité
    ``saml.security.allow_rsa_1_5=true``), un avertissement ``Insecure SAML settings: ...`` est écrit dans le
    journal lors du chargement des paramètres SAML.
 
-.. list-table::
-   :header-rows: 1
-   :widths: 35 45 20
-
-   * - Propriété
-     - Description
-     - Par défaut
-   * - ``saml.session.end_with_idp``
-     - Mettre fin à la connexion à |Fess| lorsque la session de l'IdP se termine, au ``SessionNotOnOrAfter`` de l'assertion plus ``saml.security.clock_drift``. ``false`` le désactive
-     - ``true``
-
-.. note::
-   Ce paramètre n'a aucun effet lorsque l'IdP n'envoie pas de ``SessionNotOnOrAfter``. Lorsque l'IdP limite sa session à une durée courte (la valeur par défaut dans Keycloak est de 10 heures), les utilisateurs peuvent être déconnectés plus tôt qu'auparavant. Se déconnecter de l'IdP ne met pas fin à la connexion à |Fess| avant cet instant. Lorsque la connexion prend fin ainsi, un enregistrement ``SESSION_END`` avec la raison ``idp_session_ended`` est écrit dans le journal d'audit (voir :doc:`../install/security`).
-
 Paramètres de signature
 -----------------------
 
@@ -406,6 +392,20 @@ Paramètres de signature
    Enregistrez aussi l'URL ``/sso/logout`` pour la liaison POST côté IdP ; une LogoutResponse que l'IdP
    envoie par POST au service Assertion Consumer n'est pas reconnue.
 
+.. list-table::
+   :header-rows: 1
+   :widths: 35 45 20
+
+   * - Propriété
+     - Description
+     - Par défaut
+   * - ``saml.session.end_with_idp``
+     - Mettre fin à la connexion à |Fess| lorsque la session de l'IdP se termine, au ``SessionNotOnOrAfter`` de l'assertion plus ``saml.security.clock_drift``. ``false`` le désactive
+     - ``true``
+
+.. note::
+   Ce paramètre n'a aucun effet lorsque l'IdP n'envoie pas de ``SessionNotOnOrAfter``. Lorsque l'IdP limite sa session à une durée courte (la valeur par défaut dans Keycloak est de 10 heures), les utilisateurs peuvent être déconnectés plus tôt qu'auparavant. Se déconnecter de l'IdP ne met pas fin à la connexion à |Fess| avant cet instant. Lorsque la connexion prend fin ainsi, un enregistrement ``SESSION_END`` avec la raison ``idp_session_ended`` est écrit dans le journal d'audit (voir :doc:`../install/security`).
+
 Paramètres de chiffrement
 -------------------------
 
@@ -440,10 +440,10 @@ Lorsque le SP signe les demandes d'authentification ou les messages de déconnex
      - Par défaut
    * - ``saml.sp.x509cert``
      - Certificat X.509 du SP (encodé en Base64, sans sauts de ligne)
-     -
+     - (vide)
    * - ``saml.sp.privatekey``
      - Clé privée du SP (encodée en Base64, sans sauts de ligne)
-     -
+     - (vide)
 
 .. note::
    Pour ``saml.sp.x509cert`` et ``saml.sp.privatekey``, comme pour ``saml.idp.x509cert``, spécifiez le contenu encodé en Base64 sur une seule ligne sans sauts de ligne (n'incluez pas les lignes ``-----BEGIN ...-----`` et ``-----END ...-----``).
@@ -476,7 +476,7 @@ Autres paramètres de sécurité
      - ``urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress``
 
 .. note::
-   L'audience, le destinataire, la destination, l'émetteur et la période de validité d'une assertion sont toujours vérifiés,
+   L'Audience, le Recipient, la Destination, l'Issuer et la période de validité d'une assertion sont toujours vérifiés,
    et une réponse doit correspondre à une connexion démarrée par |Fess|.
    Une assertion sans Audience, ou dont l'Audience ne désigne pas l'entity ID du SP, est rejetée.
    La validation est toujours stricte : ``saml.strict=false`` est refusé.
@@ -499,7 +499,7 @@ Les propriétés suivantes sont ignorées. Un seul avertissement qui les nomme e
    * - ``saml.security.allow_duplicated_attribute_name``
      - Les attributs répétés sont toujours fusionnés
    * - ``saml.security.reject_missing_audience``
-     - Une assertion sans audience est toujours rejetée
+     - Une assertion sans Audience est toujours rejetée
    * - ``saml.idp.certfingerprint``, ``saml.idp.certfingerprint_algorithm``
      - Définissez ``saml.idp.x509cert`` ; une empreinte n'est pas une ancre de confiance
    * - ``saml.security.sign_metadata``, ``saml.security.want_nameid_encrypted``, ``saml.security.want_xml_validation``, ``saml.security.logoutrequest_signed``, ``saml.security.logoutresponse_signed``, ``saml.security.digest_algorithm``, ``saml.keystore.*``, ``saml.contacts.*``, ``saml.organization.*``, ``saml.compress.*``, ``saml.parsing.*``, ``saml.unique_id_prefix``, les propriétés ``*.binding`` et ``*.response.url``
@@ -587,8 +587,8 @@ Dépannage
 Problèmes courants et solutions
 -------------------------------
 
-Impossible de retourner à Fess après l'authentification
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Impossible de retourner à |Fess| après l'authentification
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Vérifiez que l'URL ACS est correctement configurée côté IdP
 - Assurez-vous que la valeur de ``saml.sp.base.url`` correspond à la configuration de l'IdP

@@ -192,10 +192,10 @@ Spécifie les valeurs transmises au surligneur d'OpenSearch.
     query.highlight.boundary.scanner=chars
     query.highlight.encoder=default
 
-Paramètres avancés de surlignage
-==================================
+Paramètres avancés de mise en surbrillance
+==========================================
 
-Paramètres pour contrôler le comportement détaillé du surlignage.
+Paramètres pour contrôler le comportement détaillé de la mise en surbrillance.
 ::
 
     query.highlight.force.source=false
@@ -272,7 +272,7 @@ La signification de chaque paramètre est la suivante :
    * - ``query.additional.highlighted.fields``
      - Ajoute aux champs ciblés par la mise en surbrillance.
    * - ``query.additional.analyzed.fields``
-     - Ajoute aux champs traités comme sujets à l'analyse par l'Analyzer.
+     - Ajoute aux champs traités comme cibles de l'analyse par l'Analyzer.
    * - ``query.additional.not.analyzed.fields``
      - Ajoute aux champs non soumis à l'analyse par l'Analyzer.
 
@@ -287,8 +287,8 @@ une à partir de la première valeur qu'il indexe pour ce champ :
 
 - Une chaîne devient un champ ``text``, avec un sous-champ ``keyword`` nommé ``<field>.keyword``
   (les chaînes de plus de 256 caractères ne sont pas stockées dans le sous-champ).
-- Un nombre devient un champ numérique : ``long`` pour un nombre entier, ``float`` pour un nombre à
-  virgule. Le moteur JavaScript transmet tous les nombres sous forme de valeurs à virgule flottante :
+- Un nombre devient un champ numérique : ``long`` pour un nombre entier, ``float`` pour un nombre
+  décimal. Le moteur JavaScript transmet tous les nombres sous forme de valeurs à virgule flottante :
   une valeur convertie avec ``parseInt`` devient donc elle aussi ``float``.
 
 Chaque usage nécessite le bon champ :
@@ -311,8 +311,8 @@ Chaque usage nécessite le bon champ :
    * - Recherche par plage
      - Un champ numérique (ou date). Sur un champ de type chaîne, les bornes sont comparées comme du
        texte : ``price:[1000 TO 5000]`` correspond aussi à ``120000``, sans erreur.
-     - ``query.additional.search.fields``. Un champ qui n'y figure pas n'est pas du tout recherché
-       par plage.
+     - ``query.additional.search.fields``. Un champ qui n'y figure pas ne peut pas être utilisé
+       pour une recherche par plage.
 
 Une valeur lue depuis un CSV, du JSON ou une base de données est une chaîne, sauf si le script la
 convertit : convertissez donc les valeurs que vous souhaitez trier ou rechercher par plage. Avec le

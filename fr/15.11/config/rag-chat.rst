@@ -20,7 +20,7 @@ et la sélection du fournisseur LLM (``rag.llm.name``) s'effectue dans ``system.
 Pipeline de recherche
 ======================
 
-Le mode de recherche IA récupère ses documents source via le pipeline de recherche standard de |Fess| (rank fusion), avec le contrôle d'accès habituel de |Fess| par rôle et par étiquette. Par défaut, il s'agit d'une recherche par mots-clés (BM25) ; le LLM ne recherche, ne classe ni n'effectue lui-même d'embedding des documents.
+Le mode de recherche IA récupère ses documents source via le pipeline de recherche standard de |Fess| (rank fusion), et non via un index vectoriel dédié, avec le contrôle d'accès habituel de |Fess| par rôle et par étiquette. Par défaut, il s'agit d'une recherche par mots-clés (BM25) ; le LLM ne recherche, ne classe ni n'effectue lui-même d'embedding des documents.
 
 Deux types de requêtes exécutent des pipelines légèrement différents :
 
@@ -97,7 +97,7 @@ persistée dans OpenSearch). Les chemins de configuration diffèrent ; ne pas le
    * - Propriété
      - Famille
      - Passage via Docker / options JVM
-     - UI Admin
+     - Administration
    * - ``rag.chat.enabled``
      - FessConfig
      - ``-Dfess.config.rag.chat.enabled=true``
@@ -338,7 +338,7 @@ Le nombre de requêtes simultanées vers le LLM est contrôlé par fournisseur d
     rag.llm.openai.max.concurrent.requests=5
     rag.llm.gemini.max.concurrent.requests=5
 
-    # Timeout d'attente pour l'obtention d'un permis de concurrence (millisecondes, défaut : 30000)
+    # Délai d'attente pour l'obtention d'un permis de concurrence (millisecondes, défaut : 30000)
     rag.llm.ollama.concurrency.wait.timeout=30000
 
 Considérations sur le contrôle de la concurrence
@@ -399,7 +399,7 @@ Les réponses du mode de recherche IA sont rendues au format Markdown.
 - Les réponses du LLM sont analysées en Markdown et converties en HTML
 - Le HTML converti est assaini, n'autorisant que les balises et attributs sûrs
 - Prend en charge les titres, listes, blocs de code, tableaux, liens et autres syntaxes Markdown
-- Côté client, ``marked.js`` et ``DOMPurify`` sont utilisés ; côté serveur, le sanitizer OWASP
+- Côté client, ``marked.js`` et ``DOMPurify`` sont utilisés ; côté serveur, l'assainisseur OWASP
 
 Utilisation de l'API
 ====================

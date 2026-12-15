@@ -12,7 +12,7 @@ En utilisant l'authentification OpenID Connect, les informations utilisateur aut
 .. note::
    La prise en charge de l'authentification OpenID Connect provient du plugin
    ``fess-sso-oidc``, qui ne fait pas partie de la distribution. Installez-le depuis la page
-   **Système > Plugin** de l'écran d'administration ou avec
+   « Système > Plugin » de l'interface d'administration ou avec
    ``bin/fess-setup install plugin fess-sso-oidc``. Le plugin s'appelle ``fess-sso-oidc`` alors
    que la valeur de ``sso.type`` reste ``oic``.
    Jusque-là, avec ``sso.type=oic``, toute requête vers ``/sso/`` est simplement redirigée vers
@@ -38,7 +38,7 @@ Dans l'authentification OpenID Connect, |Fess| fonctionne comme une Relying Part
 Pour l'intégration avec la recherche basée sur les rôles, voir :doc:`security-role`.
 
 .. note::
-   La session de connexion de |Fess| ne prend pas fin lorsque les jetons émis par l'OP expirent. |Fess| ne vérifie ``exp`` du jeton d'ID que lorsque l'utilisateur se connecte, et la durée de vie du jeton n'est pas utilisée pour la session. Lorsque ``oic.jwks.uri`` n'est pas défini, la connexion dure jusqu'à ce que l'utilisateur se déconnecte ou que le délai d'expiration de la session soit atteint. Pour mettre fin à la session |Fess| lorsque l'utilisateur se déconnecte auprès de l'OP, configurez la `Déconnexion par canal arrière (back-channel logout)`_. SAML est différent : sa session prend fin avec celle de l'IdP (voir :doc:`sso-saml`).
+   La session de connexion de |Fess| ne prend pas fin lorsque les jetons émis par l'OP expirent. |Fess| ne vérifie ``exp`` de l'ID Token que lorsque l'utilisateur se connecte, et la durée de vie du jeton n'est pas utilisée pour la session. Lorsque ``oic.jwks.uri`` n'est pas défini, la connexion dure jusqu'à ce que l'utilisateur se déconnecte ou que le délai d'expiration de la session soit atteint. Pour mettre fin à la session |Fess| lorsque l'utilisateur se déconnecte auprès de l'OP, configurez la `Déconnexion par canal arrière (back-channel logout)`_. SAML est différent : sa session prend fin avec celle de l'IdP (voir :doc:`sso-saml`).
 
 .. note::
    Lorsque vous exécutez plusieurs nœuds, définissez la variable d'environnement ``FESS_SESSION_STORE=opensearch`` pour partager la session HTTP entre eux ; une connexion commencée sur un nœud peut alors être terminée sur un autre. Mettez à jour le plugin sur chaque nœud en 15.11 avant de l'activer : un plugin 15.9.0 ne partage pas l'état de la connexion, et un utilisateur qui revient sur un autre nœud reste anonyme. Sans session partagée, configurez le répartiteur de charge pour qu'il rattache chaque session à un seul nœud.
@@ -114,7 +114,7 @@ Configurez les informations obtenues de votre OP.
      - (vide : pas de back-channel logout)
 
 .. note::
-   Ces URLs et l'émetteur peuvent être obtenus depuis le point de terminaison Discovery de l'OP (``/.well-known/openid-configuration``) ; l'émetteur correspond à sa valeur ``issuer``.
+   Ces URL et l'émetteur peuvent être obtenus depuis le point de terminaison Discovery de l'OP (``/.well-known/openid-configuration``) ; l'émetteur correspond à sa valeur ``issuer``.
 
    L'URL du point de terminaison de jeton (``oic.token.server.url``) doit être en HTTPS. ``http`` n'est accepté que si l'hôte est ``localhost`` (sans distinction de casse), une adresse IPv4 de la forme ``127.x.x.x`` ou ``::1``. L'hôte est comparé tel qu'il est écrit et n'est jamais résolu ; un nom de service Docker Compose (par exemple ``http://keycloak:8080/...``) ou un nom d'hôte interne est donc refusé en ``http``, même s'il désigne la même machine.
 
@@ -239,12 +239,12 @@ Obtenez les informations suivantes depuis l'écran de configuration ou le point 
 
 - **Point de terminaison d'autorisation (Authorization Endpoint)** : URL pour initier l'authentification utilisateur
 - **Point de terminaison de jeton (Token Endpoint)** : URL pour obtenir les jetons
-- **Issuer** (optionnel) : valeur ``issuer`` du document Discovery, utilisée pour ``oic.issuer``
+- **Émetteur (Issuer)** (optionnel) : valeur ``issuer`` du document Discovery, utilisée pour ``oic.issuer``
 - **ID client** : Identifiant client émis par l'OP
 - **Secret client** : Clé secrète utilisée pour l'authentification du client
 
 .. note::
-   La plupart des OP vous permettent de vérifier les URLs des points de terminaison d'autorisation et de jeton depuis le
+   La plupart des OP vous permettent de vérifier les URL des points de terminaison d'autorisation et de jeton depuis le
    point de terminaison Discovery (``https://<OP>/.well-known/openid-configuration``).
 
 Déconnexion par canal arrière (back-channel logout)
@@ -270,7 +270,7 @@ Définissez le ``jwks_uri`` de l'OP dans ``app/WEB-INF/conf/system.properties``.
 Enregistrement auprès de l'OP
 -----------------------------
 
-- Dans les paramètres du client de l'OP, enregistrez ``https://<hôte de Fess>/sso/logout`` comme URL de back-channel logout.
+- Dans les paramètres du client de l'OP, enregistrez ``https://<Hôte Fess>/sso/logout`` comme URL de back-channel logout.
 - Si l'OP propose l'option (``backchannel_logout_session_required``), faites-lui inclure l'identifiant de session (``sid``) dans le jeton de déconnexion. Avec ``sid``, seule la session correspondante prend fin, et non toutes les sessions de l'utilisateur. L'ID Token émis à la connexion doit contenir le même ``sid``.
 
 Comportement
@@ -324,7 +324,7 @@ Voici un exemple de configuration recommandée pour les environnements de produc
     oic.auth.server.url=https://op.example.com/authorize
     oic.token.server.url=https://op.example.com/token
 
-    # Issuer (la valeur « issuer » du document Discovery)
+    # Émetteur (la valeur « issuer » du document Discovery)
     oic.issuer=https://op.example.com
 
     # Configuration du client

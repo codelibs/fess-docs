@@ -14,7 +14,7 @@ La fonctionnalité d'hôte virtuel est désactivée par défaut (non configurée
 Configuration système
 ---------------------
 
-Configurez la correspondance entre le nom d'hôte de l'accédant et le nom d'hôte virtuel dans « Hôte virtuel » de :doc:`Guide administrateur > Configuration générale <../admin/general-guide>`. Spécifiez le nom d'hôte virtuel configuré ici dans la configuration de l'exploration.
+Configurez la correspondance entre le nom d'hôte utilisé pour accéder à |Fess| et le nom d'hôte virtuel dans « Hôte virtuel » de :doc:`Guide administrateur > Configuration générale <../admin/general-guide>`. Spécifiez le nom d'hôte virtuel configuré ici dans la configuration de l'exploration.
 
 **Format**
 

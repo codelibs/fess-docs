@@ -140,7 +140,7 @@ Accès aux variables
 
 ::
 
-    // Champ d'un Data Store (CSV/JSON : accès par nom de colonne ou de champ)
+    // Champ du magasin de données (CSV/JSON : accès par nom de colonne ou de champ)
     title
 
     // Récupérer un composant depuis le conteneur DI

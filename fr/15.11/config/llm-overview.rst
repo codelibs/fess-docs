@@ -391,9 +391,9 @@ Exemple de configuration (cas du fournisseur OpenAI) :
 
     # Configurer une température basse pour la génération de réponse
     rag.llm.openai.answer.temperature=0.5
-    # Nombre maximum de tokens pour la génération de réponse
+    # Nombre maximum de jetons pour la génération de réponse
     rag.llm.openai.answer.max.tokens=4096
-    # Configurer bas car une réponse courte suffit pour l'analyse d'intention
+    # Valeur basse, car une réponse courte suffit pour l'analyse d'intention
     rag.llm.openai.intent.max.tokens=256
     # Nombre maximum de caractères du contexte pour le résumé
     rag.llm.openai.summary.context.max.chars=8000

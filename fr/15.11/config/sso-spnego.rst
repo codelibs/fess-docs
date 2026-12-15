@@ -11,7 +11,7 @@ En utilisant l'authentification intégrée Windows, les utilisateurs connectés 
 .. note::
    La prise en charge de l'authentification intégrée Windows provient du plugin
    ``fess-sso-spnego``, qui ne fait pas partie de la distribution. Installez-le depuis la page
-   **Système > Plugin** de l'écran d'administration ou avec
+   « Système > Plugin » de l'interface d'administration ou avec
    ``bin/fess-setup install plugin fess-sso-spnego``.
    Jusque-là, avec ``sso.type=spnego``, toute requête vers ``/sso/`` est simplement redirigée
    vers la page de connexion.
@@ -298,14 +298,14 @@ Ce sont les limites et le blocage du formulaire de connexion et de ``/api/v2/aut
 Les paramètres se trouvent dans ``fess_config.properties`` (valeurs par défaut entre parenthèses) :
 
 - ``theme.api.login.rate.limit.per.ip.per.minute`` (``10``) : requêtes Basic par minute depuis une adresse IP cliente. Chaque requête portant un en-tête ``Authorization`` Basic utilise une place, qu'une connexion réussie rend.
-- ``theme.api.login.rate.limit.per.user.per.minute`` (``5``) : mots de passe refusés par minute pour une combinaison d'adresse IP cliente et de compte. Lorsque ce nombre est atteint, les requêtes Basic suivantes pour ce compte depuis cette adresse IP sont refusées. Une connexion réussie remet le compte à zéro.
+- ``theme.api.login.rate.limit.per.user.per.minute`` (``5``) : mots de passe refusés par minute pour une combinaison d'adresse IP cliente et de compte. Lorsque ce nombre est atteint, les requêtes Basic suivantes pour ce compte depuis cette adresse IP sont refusées. Une connexion réussie remet ce compteur à zéro.
 - ``theme.api.login.lockout.seconds`` (``900``) : durée pendant laquelle l'adresse IP cliente, ou la combinaison d'adresse IP et de compte, reste bloquée une fois une limite dépassée.
 
 Pendant le blocage, une requête Basic est refusée avant la vérification du mot de passe : même le bon mot de passe ne permet pas de se connecter.
 Le navigateur est dirigé vers la page de connexion avec l'erreur de connexion SSO, et un avertissement est écrit dans ``fess.log`` au début du blocage.
 
-Le compte est compté d'après son seul nom, sans tenir compte de la casse, d'un suffixe ``@REALM`` ni d'un préfixe ``DOMAIN\`` : ``alice``, ``ALICE``, ``alice@EXAMPLE.COM`` et ``EXAMPLE\alice`` comptent pour un seul compte ; écrire le nom autrement ne donne donc pas de nouvelles tentatives.
-Comme le compte est aussi tenu par adresse IP, personne ne peut bloquer un utilisateur depuis une autre adresse.
+Pour le décompte, le compte est identifié par son seul nom, sans tenir compte de la casse, d'un suffixe ``@REALM`` ni d'un préfixe ``DOMAIN\`` : ``alice``, ``ALICE``, ``alice@EXAMPLE.COM`` et ``EXAMPLE\alice`` comptent pour un seul compte ; écrire le nom autrement ne donne donc pas de nouvelles tentatives.
+Comme le décompte est aussi tenu par adresse IP, personne ne peut bloquer un utilisateur depuis une autre adresse.
 Un nom d'utilisateur de plus de 100 caractères est refusé.
 Une connexion qui échoue parce que le KDC est injoignable compte comme un mot de passe refusé.
 Les requêtes sans en-tête Basic, comme l'échange Negotiate, ne sont pas comptées.
@@ -316,7 +316,7 @@ Configuration LDAP
 ==================
 
 La configuration LDAP est requise pour récupérer les informations de groupe des utilisateurs authentifiés via l'authentification intégrée Windows.
-Configurez les paramètres LDAP dans le panneau d'administration de |Fess| sous « Système » → « Général ».
+Configurez les paramètres LDAP dans l'interface d'administration de |Fess| sous « Système » → « Général ».
 
 .. list-table::
    :header-rows: 1
@@ -342,7 +342,7 @@ Configurez les paramètres LDAP dans le panneau d'administration de |Fess| sous 
 .. note::
    |Fess| ne lit l'attribut ``memberOf`` de l'utilisateur que sur un seul niveau : les groupes
    imbriqués (un groupe membre d'un autre groupe) ne sont donc pas développés par défaut. Pour
-   prendre en compte les groupes imbriqués d'AD, définissez le filtre de groupe
+   prendre en compte les groupes imbriqués d'AD, définissez « Filtre de groupe »
    (``ldap.group.filter``) sur ``(member:1.2.840.113556.1.4.1941:=%s)`` dans « Système » →
    « Général » de l'interface d'administration. Ce développement s'exécute de façon asynchrone
    après la connexion : l'entrée de connexion du journal d'audit ne contient donc que les groupes
@@ -361,7 +361,7 @@ Internet Explorer / Microsoft Edge
 3. Cliquer sur « Sites » pour la zone « Intranet local »
 4. Cliquer sur « Avancé » et ajouter l'URL de Fess
 5. Cliquer sur « Personnaliser le niveau » pour la zone « Intranet local »
-6. Sous « Authentification utilisateur » → « Connexion », sélectionner « Connexion automatique uniquement dans la zone Intranet »
+6. Sous « Authentification utilisateur » → « Ouverture de session », sélectionner « Ouverture de session automatique uniquement dans la zone Intranet »
 7. Dans l'onglet « Avancé », cocher « Activer l'authentification Windows intégrée »
 
 Google Chrome

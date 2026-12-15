@@ -41,6 +41,7 @@ Les paramètres des clés d'accès se placent dans ``fess_config.properties`` (`
      - Les origines (séparées par des virgules) dont une cérémonie de clé d'accès est acceptée (par exemple ``https://fess.example.com``). Chaque entrée doit être une origine ``http`` ou ``https`` avec un nom d'hôte.
 
 Exemple d'activation de la fonctionnalité :
+
 ::
 
     passkey.enabled=true
@@ -49,7 +50,7 @@ Exemple d'activation de la fonctionnalité :
     passkey.origins=https://fess.example.com
 
 - ``passkey.rp.id`` est le domaine auquel toutes les clés d'accès sont liées. Le modifier alors que des utilisateurs ont enregistré des clés d'accès les rend toutes inutilisables, et les utilisateurs doivent se réenregistrer sous le nouvel ID ; choisissez-le donc une fois pour toutes. L'hôte de chaque origine de ``passkey.origins`` doit être ``passkey.rp.id`` ou l'un de ses sous-domaines.
-- ``passkey.origins`` énumère telles quelles les origines (schéma, hôte et port) auxquelles les utilisateurs ouvrent |Fess| dans le navigateur, et non les adresses situées derrière un reverse proxy. Une cérémonie provenant de toute autre origine est rejetée.
+- ``passkey.origins`` énumère telles quelles les origines (schéma, hôte et port) auxquelles les utilisateurs ouvrent |Fess| dans le navigateur, et non les adresses situées derrière un proxy inverse. Une cérémonie provenant de toute autre origine est rejetée.
 
 Cas où la fonctionnalité reste désactivée
 -----------------------------------------

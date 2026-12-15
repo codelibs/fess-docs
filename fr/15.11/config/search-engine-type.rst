@@ -38,7 +38,7 @@ Avec ``vanilla`` et ``aws`` (y compris l'ancien ``cloud``), les fonctionnalités
 
 * **Gestion des dictionnaires** : [Système > Dictionnaire] est masqué. Les pages de dictionnaire et l'API d'administration des dictionnaires (``/api/admin/dict/``) ne peuvent pas être utilisées. « Réinitialiser les dictionnaires » et « Recharger l'index des documents » de la page Maintenance sont également masqués. Les analyseurs utilisent les règles contenues dans la définition de l'index, et non des fichiers de dictionnaire.
 * **Regroupement des résultats** : « Réduire les résultats en double » dans Général ne propose pas « Contenu similaire », et une valeur ``minhash`` enregistrée est traitée comme ``none``. « Même hôte » ne nécessite aucun plugin et reste disponible.
-* **Détection des doublons** : la signature de contenu qui sert à trouver les documents au contenu identique n'est pas calculée. L'onglet « Doublons » du Rapport de documents est masqué (le rapport des documents inactifs reste disponible), et le paramètre de recherche ``collapse_group`` (qui liste les documents d'un groupe) est ignoré, sauf si les résultats sont regroupés par hôte.
+* **Détection des doublons** : la signature de contenu qui sert à trouver les documents au contenu identique n'est pas calculée. L'onglet « Doublons » du Rapport de documents est masqué (« Documents inactifs » reste disponible), et le paramètre de recherche ``collapse_group`` (qui liste les documents d'un groupe) est ignoré, sauf si les résultats sont regroupés par hôte.
 * **Analyseurs** : le japonais, le coréen et le chinois simplifié sont segmentés par les analyseurs Kuromoji, Nori et SmartCN d'OpenSearch au lieu des tokenizers CodeLibs ; les jetons diffèrent donc de ceux de ``default``. Le vietnamien (champs ``*_vi``) et le chinois traditionnel (champs ``*_zh-tw``) utilisent un analyseur vide qui n'enregistre aucun terme. Les documents dans ces langues sont tout de même indexés dans les champs ``content`` et ``title``, indépendants de la langue.
 
 Plugins OpenSearch requis
@@ -147,7 +147,7 @@ Vérifications au démarrage
 --------------------------
 
 * La vérification des plugins décrite dans « Plugins OpenSearch requis » s'exécute aussi avec ``aws``. Si vous avez oublié d'associer Nori, un avertissement apparaît dans ``fess.log``.
-* Si le domaine rejette une requête avec HTTP 401 ou 403, |Fess| consigne un avertissement. Lorsque cela fait échouer le démarrage, le message d'erreur renvoie au nom d'utilisateur, au mot de passe et à la politique d'accès du domaine.
+* Si le domaine rejette une requête avec HTTP 401 ou 403, |Fess| consigne un avertissement. Lorsque cela fait échouer le démarrage, le message d'erreur invite à vérifier le nom d'utilisateur, le mot de passe et la politique d'accès du domaine.
 
 TTL du cache DNS
 ----------------

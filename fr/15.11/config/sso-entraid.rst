@@ -40,12 +40,12 @@ Dans l'authentification Entra ID, |Fess| opère en tant que client OAuth 2.0/Ope
 Pour l'intégration avec la recherche basée sur les rôles, consultez :doc:`security-role`.
 
 .. note::
-   La session de connexion de |Fess| ne prend pas fin lorsque les jetons émis par Entra ID expirent. La connexion dure jusqu'à ce que l'utilisateur se déconnecte, que le délai d'expiration de la session soit atteint ou qu'Entra ID refuse de renouveler les jetons. SAML est différent : sa session prend fin avec celle de l'IdP (voir :doc:`sso-saml`).
+   La session de connexion de |Fess| ne prend pas fin lorsque les jetons émis par Entra ID expirent. La connexion dure jusqu'à ce que l'utilisateur se déconnecte, que le délai d'attente de la session soit atteint ou qu'Entra ID refuse de renouveler les jetons. SAML est différent : sa session prend fin avec celle de l'IdP (voir :doc:`sso-saml`).
 
-   |Fess| renouvelle les jetons lorsque le jeton d'accès est sur le point d'expirer. Si Entra ID refuse le renouvellement (le jeton d'actualisation a été révoqué, le compte a été désactivé, son mot de passe a été réinitialisé, sa connexion a été bloquée, ou Entra ID exige une nouvelle connexion pour une raison de stratégie, comme l'accès conditionnel ou une stratégie de fréquence de connexion), |Fess| met fin à la session de connexion à la requête suivante, sur l'écran de recherche, ``/api/v2`` et les écrans d'administration de la même manière, et l'utilisateur se reconnecte via Entra ID. Un renouvellement qui échoue pour une autre raison, comme un délai dépassé ou un point de terminaison injoignable, ne met pas fin à la session.
+   |Fess| renouvelle les jetons lorsque le jeton d'accès est sur le point d'expirer. Si Entra ID refuse le renouvellement (le jeton d'actualisation a été révoqué, le compte a été désactivé, son mot de passe a été réinitialisé, sa connexion a été bloquée, ou Entra ID exige une nouvelle connexion pour une raison de stratégie, comme l'accès conditionnel ou une stratégie de fréquence de connexion), |Fess| met fin à la session de connexion à la requête suivante, sur l'écran de recherche, ``/api/v2`` et les écrans d'administration de la même manière, et l'utilisateur se reconnecte via Entra ID. Un renouvellement qui échoue pour une autre raison, comme un délai d'attente dépassé ou un point de terminaison injoignable, ne met pas fin à la session.
 
 .. note::
-   Lorsque vous exécutez plusieurs nœuds, définissez la variable d'environnement ``FESS_SESSION_STORE=opensearch`` pour partager la session HTTP entre eux ; une connexion commencée sur un nœud peut alors être terminée sur un autre. Mettez à jour le plugin sur chaque nœud en 15.11 avant de l'activer : un plugin 15.9.0 ne partage pas l'état de la connexion, et un utilisateur qui revient sur un autre nœud reste anonyme. Sans session partagée, configurez le répartiteur de charge pour qu'il rattache chaque session à un seul nœud. Une session utilisée sur un autre nœud que celui qui a traité la connexion ne peut pas y apprendre qu'Entra ID a refusé de renouveler les jetons, et n'est pas terminée sur ce nœud. Même avec une session partagée, un utilisateur n'y est enregistré qu'une fois ses appartenances aux groupes et aux rôles résolues (ou leur recherche en échec) ; jusque-là, tous les autres nœuds considèrent la session comme non connectée. Continuez donc à configurer l'affinité de session (sticky sessions sur le cookie ``JSESSIONID``) sur le répartiteur de charge.
+   Lorsque vous exécutez plusieurs nœuds, définissez la variable d'environnement ``FESS_SESSION_STORE=opensearch`` pour partager la session HTTP entre eux ; une connexion commencée sur un nœud peut alors être terminée sur un autre. Mettez à jour le plugin sur chaque nœud en 15.11 avant de l'activer : un plugin 15.9.0 ne partage pas l'état de la connexion, et un utilisateur qui revient sur un autre nœud reste anonyme. Sans session partagée, configurez le répartiteur de charge pour qu'il rattache chaque session à un seul nœud. Une session utilisée sur un autre nœud que celui qui a traité la connexion ne peut pas y apprendre qu'Entra ID a refusé de renouveler les jetons, et n'est pas terminée sur ce nœud. Même avec une session partagée, tous les autres nœuds considèrent la session comme non connectée tant que les appartenances aux groupes et aux rôles ne sont pas résolues (ou que leur récupération n'a pas échoué). Continuez donc à configurer l'affinité de session (sticky sessions sur le cookie ``JSESSIONID``) sur le répartiteur de charge.
 
    Avec ``FESS_SESSION_STORE=opensearch``, ajouter ou retirer un plugin SSO (``fess-sso-saml``, ``fess-sso-oidc`` ou ``fess-sso-entraid``) change la version de format des sessions stockées. Toutes les sessions stockées deviennent alors invalides et tous les utilisateurs doivent se reconnecter. Installez ou retirez ces plugins sur tous les nœuds : un nœud dont l'ensemble de ces plugins diffère de celui des autres nœuds ne peut pas lire les sessions que ceux-ci ont stockées, et ils ne peuvent pas lire les siennes. Les autres plugins, tels que les plugins de stockage, de scripts et SPNEGO, ne changent pas le format.
 
@@ -84,7 +84,7 @@ Configurez les informations obtenues d'Entra ID.
      - Description
      - Valeur par défaut
    * - ``entraid.tenant``
-     - ID du locataire (ex: ``xxx.onmicrosoft.com``)
+     - ID du locataire (ex : ``xxx.onmicrosoft.com``)
      - (Requis)
    * - ``entraid.client.id``
      - ID d'application (Client)
@@ -208,7 +208,7 @@ Enregistrement de l'application dans le portail Azure
       * - Paramètre
         - Valeur
       * - Nom
-        - Tout nom (ex: Fess SSO)
+        - Tout nom (ex : Fess SSO)
       * - Types de comptes pris en charge
         - « Comptes de cet annuaire d'organisation uniquement »
       * - Plateforme
@@ -264,7 +264,7 @@ Configuration des autorisations d'API
 
 .. note::
    Les autorisations ci-dessus ne couvrent pas le ``displayName`` d'un rôle d'annuaire :
-   Microsoft Graph le renvoie à null. Indiquer ``displayName`` dans
+   Microsoft Graph renvoie null pour ce champ. Indiquer ``displayName`` dans
    ``entraid.permission.fields`` n'apporte donc rien pour un rôle d'annuaire, et seul
    l'identifiant (GUID) du rôle devient une permission. Pour utiliser les noms de rôle comme
    valeurs de permission, accordez également ``RoleManagement.Read.Directory`` (ou

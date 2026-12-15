@@ -10,7 +10,7 @@ Cette fonctionnalité protège le système contre les requêtes excessives et pe
 
 La limitation de débit s'applique dans les situations suivantes :
 
-- Toutes les requêtes HTTP, y compris l'API de recherche, l'API de mode de recherche IA et les pages d'administration (``RateLimitFilter``)
+- Toutes les requêtes HTTP, y compris l'API de recherche, l'API de mode de recherche IA (``RateLimitFilter``)
 - Requêtes du robot d'exploration (contrôlées par la configuration de l'exploration)
 
 Limitation de débit des requêtes HTTP
@@ -29,10 +29,10 @@ Configuration
     # Activer la limitation de débit (défaut : false)
     rate.limit.enabled=true
 
-    # Nombre maximum de requêtes par fenêtre par adresse IP (défaut : 100)
+    # Nombre maximum de requêtes par fenêtre (défaut : 100)
     rate.limit.requests.per.window=100
 
-    # Taille de la fenêtre de limitation de débit (millisecondes) (défaut : 60000)
+    # Taille de la fenêtre (millisecondes) (défaut : 60000)
     rate.limit.window.ms=60000
 
 Comportement
@@ -161,7 +161,7 @@ l'en-tête ``Retry-After`` s'il est présent, sinon une attente exponentielle qu
 Quand robots.txt ne peut pas être récupéré
 ------------------------------------------
 
-Quand la récupération de robots.txt échoue avec un 5xx, un 429 ou un délai dépassé, les URL de cette
+Quand la récupération de robots.txt échoue avec un 5xx, un 429 ou un délai d'attente dépassé, les URL de cette
 origine sont remises dans la file jusqu'à la fin de l'attente. Si trois nouvelles tentatives
 échouent après le premier échec, aucune URL de cette origine n'est explorée jusqu'à la fin de l'exploration,
 et un seul WARN est écrit dans ``fess-crawler.log``. Jusqu'à la version 15.8, un robots.txt

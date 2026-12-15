@@ -72,7 +72,7 @@ pouvez librement utiliser des instructions multi-lignes, des déclarations de va
    y est la valeur de retour du script. JavaScript n'a pas cette règle.
 
    C'est la seule différence de la migration qui ne produit ni erreur, ni ligne de journal, ni
-   symptôme autre qu'un champ qui se vide silencieusement : un mapping de magasin de données dont le
+   symptôme autre qu'un champ qui se vide silencieusement : un mappage de magasin de données dont le
    script renvoie ``null`` ne définit tout simplement pas ce champ. Écrivez chaque ligne
    ``champ=expression`` d'un magasin de données comme une expression pure sans point-virgule final, et
    donnez à chaque script de tâche planifiée un ``return`` explicite.
@@ -80,7 +80,7 @@ pouvez librement utiliser des instructions multi-lignes, des déclarations de va
 Syntaxe de base
 ===============
 
-Une ligne sans point-virgule final est ci-dessous une **expression** et peut être utilisée
+Dans les exemples ci-dessous, une ligne sans point-virgule final est une **expression** et peut être utilisée
 partout, y compris dans une ligne ``champ=expression`` d'un magasin de données. Les déclarations
 ( ``let`` / ``const`` ), les blocs ``if`` et les boucles sont des **instructions** : elles ne
 peuvent être utilisées que là où l'ensemble du script est évalué, comme dans une tâche
@@ -194,12 +194,12 @@ Exemples de scripts pour la configuration de magasin de données.
 .. note::
    Dans les scripts de magasin de données, chaque ligne ``champ=expression`` est évaluée indépendamment en tant qu'expression unique.
    Par conséquent, les déclarations de variables telles que ``let`` / ``const`` et les structures de contrôle multi-lignes qui définissent plusieurs champs à la fois (comme les blocs ``if``) ne peuvent pas être utilisées.
-   Lorsque vous utilisez des classes Java, écrivez-les en tant qu'expression unique avec le nom de classe complet (FQCN), et utilisez un opérateur ternaire par champ pour les valeurs conditionnelles (par exemple, ``url=data.published ? data.url : null`` ).
+   Lorsque vous utilisez des classes Java, écrivez-les en tant qu'expression unique avec le nom de classe complet (FQCN), et utilisez un opérateur ternaire par champ pour les valeurs conditionnelles (par exemple, ``url=data.published ? data.url : null``).
    Par ailleurs, le nom de variable ``data`` utilisé ici n'est qu'un exemple ; le nom de variable réel dépend du connecteur de magasin de données utilisé. Consultez :doc:`../admin/dataconfig-guide` pour plus de détails.
    Écrivez l'expression sans point-virgule final : une ligne qui ne peut être analysée qu'en tant que bloc d'instructions est évaluée à ``null`` et le champ reste non défini — voir :ref:`javascript-statement-null`.
 
-Mapping de base
-----------------
+Mappage de base
+---------------
 
 ::
 
@@ -309,7 +309,7 @@ Exploration conditionnelle
     const cal = java.util.Calendar.getInstance();
     const hour = cal.get(java.util.Calendar.HOUR_OF_DAY);
 
-    // Crawl uniquement en dehors des heures de bureau
+    // Explorer uniquement en dehors des heures de bureau
     if (hour < 9 || hour >= 18) {
         return container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor);
     }
@@ -325,7 +325,7 @@ Exécution séquentielle de plusieurs tâches
     // Mise à jour des suggestions
     results.push(container.getComponent("suggestJob").logLevel("info").sessionId("SUGGEST").execute(executor));
 
-    // Exécution du crawl
+    // Exécution de l'exploration
     results.push(container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor));
 
     return results.join("\n");

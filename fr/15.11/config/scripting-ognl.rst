@@ -16,7 +16,7 @@ instructions ou des boucles, utilisez :doc:`scripting-javascript` ou :doc:`scrip
 
 .. important::
    Le plugin **ne fait pas partie de la distribution**. Installez-le depuis la page
-   Système > Plugin de l'interface d'administration, ou avec
+   « Système > Plugin » de l'interface d'administration, ou avec
    ``bin/fess-setup install plugin fess-script-ognl``. Pour une installation manuelle, placez le
    fichier JAR (par exemple ``fess-script-ognl-15.11.0.jar``) dans ``app/WEB-INF/plugin/`` et
    redémarrez |Fess|.

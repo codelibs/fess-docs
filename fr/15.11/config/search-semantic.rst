@@ -72,7 +72,7 @@ Prérequis
 
 - **Version d'OpenSearch pour un cluster externe** : les réglages d'index ``fess.search``
   fournis envoient toujours ``index.knn`` et ``knn.derived_source.enabled`` (dans
-  ``fess_indices/fess.json`` et dans ``fess_indices/_vanilla/fess.json``, utilisé par ``vanilla``, ``aws`` et l'ancien ``cloud``). Ce dernier est un réglage relativement
+  ``fess_indices/fess.json`` et dans ``fess_indices/_vanilla/fess.json``, utilisé par ``vanilla``, ``aws`` et le ``cloud`` déprécié). Ce dernier est un réglage relativement
   récent du plugin k-NN : un OpenSearch plus ancien qui ne le reconnaît pas fait échouer la
   création de l'index, que le plugin k-NN lui-même soit installé ou non. Pour connaître les
   versions d'OpenSearch prises en charge par |Fess| 15.11, consultez
@@ -995,8 +995,8 @@ La JVM enfant de la tâche d'indexation est démarrée avec ``jvm.chunk.options`
 ``content_chunker.job.max_documents_per_run`` est illimité par défaut, une seule exécution
 conserve tous les ID de documents en attente en mémoire. Un ID de document est un condensat
 SHA-512 (128 caractères) et occupe environ 200 octets dans le tas ; le traitement des chunks
-lui-même consomme en outre de 200 à 250 Mo. Le seuil réel se situe donc **au-delà de 1 à
-2 millions de documents** : augmentez alors la valeur de ``-Xmx`` dans ``jvm.chunk.options``, ou
+lui-même consomme en outre de 200 à 250 Mo. Pour un corpus de **plus de 1 à
+2 millions de documents**, augmentez donc la valeur de ``-Xmx`` dans ``jvm.chunk.options``, ou
 donnez une valeur finie à ``content_chunker.job.max_documents_per_run`` pour découper le
 traitement en plusieurs exécutions. ``jvm.chunk.options`` se redéfinit dans
 ``app/WEB-INF/classes/fess_config.properties`` (``/etc/fess/fess_config.properties`` pour les

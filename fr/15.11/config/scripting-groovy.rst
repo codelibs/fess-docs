@@ -12,7 +12,7 @@ permet d'écrire des scripts avec une syntaxe plus concise.
 .. important::
    À partir de |Fess| 15.9, Groovy est fourni sous forme de plugin ``fess-script-groovy``
    et **ce plugin ne fait pas partie de la distribution**. Installez-le depuis la page
-   **Système > Plugin** de l'écran d'administration ou avec
+   « Système > Plugin » de l'écran d'administration ou avec
    ``bin/fess-setup install plugin fess-script-groovy``. Pour une installation manuelle,
    placez le fichier JAR correspondant (exemple : ``fess-script-groovy-15.11.0.jar``)
    dans ``app/WEB-INF/plugin/`` puis redémarrez |Fess| après l'installation.
@@ -131,11 +131,11 @@ Exemples de scripts pour la configuration de magasin de données.
 .. note::
    Dans les scripts de magasin de données, chaque ligne ``champ=expression`` est évaluée indépendamment en tant qu'expression unique.
    Par conséquent, les instructions ``import``, les déclarations ``def`` multi-lignes et les structures de contrôle multi-lignes qui définissent plusieurs champs à la fois (comme les blocs ``if``) ne peuvent pas être utilisées.
-   Lorsque vous utilisez des classes Java, écrivez-les en tant qu'expression unique avec le nom de classe complet (FQCN), et utilisez un opérateur ternaire par champ pour les valeurs conditionnelles (par exemple, ``url=data.published ? data.url : null`` ).
+   Lorsque vous utilisez des classes Java, écrivez-les en tant qu'expression unique avec le nom de classe complet (FQCN), et utilisez un opérateur ternaire par champ pour les valeurs conditionnelles (par exemple, ``url=data.published ? data.url : null``).
    Par ailleurs, le nom de variable ``data`` utilisé ici n'est qu'un exemple ; le nom de variable réel dépend du connecteur de magasin de données utilisé. Consultez :doc:`../admin/dataconfig-guide` pour plus de détails.
 
-Mapping de base
-------------------
+Mappage de base
+---------------
 
 ::
 
@@ -240,7 +240,7 @@ Exploration conditionnelle
     def cal = Calendar.getInstance()
     def hour = cal.get(Calendar.HOUR_OF_DAY)
 
-    // Crawl uniquement en dehors des heures de bureau
+    // Explorer uniquement en dehors des heures de bureau
     if (hour < 9 || hour >= 18) {
         return container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor)
     }
@@ -256,7 +256,7 @@ Exécution séquentielle de plusieurs tâches
     // Mise à jour des suggestions
     results << container.getComponent("suggestJob").logLevel("info").sessionId("SUGGEST").execute(executor)
 
-    // Exécution du crawl
+    // Exécution de l'exploration
     results << container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor)
 
     return results.join("\n")

@@ -135,7 +135,7 @@ Configuration recommandée (environnement de production)
     # Point de terminaison API (généralement pas besoin de modifier)
     rag.llm.openai.api.url=https://api.openai.com/v1
 
-    # Configuration du timeout
+    # Configuration du délai d'attente
     rag.llm.openai.timeout=120000
 
     # Limite du nombre de requêtes simultanées
@@ -227,7 +227,7 @@ Tous les éléments de configuration disponibles pour le client OpenAI. Sauf ``r
      - ``800``
      - fess_config.properties
    * - ``rag.llm.openai.chat.evaluation.description.max.chars``
-     - Nombre maximum de caractères pour la description de document en évaluation
+     - Nombre maximum de caractères pour la description de document lors de l'évaluation
      - ``500``
      - fess_config.properties
    * - ``rag.chat.enabled``
@@ -343,13 +343,13 @@ Exemple de configuration
     # Configuration de la température pour le prompt answer
     rag.llm.openai.answer.temperature=0.7
 
-    # Nombre maximum de tokens pour le prompt answer
+    # Nombre maximum de jetons pour le prompt answer
     rag.llm.openai.answer.max.tokens=2048
 
-    # Configuration de la température pour le prompt summary (configurer bas pour le résumé)
+    # Configuration de la température pour le prompt summary (valeur basse pour le résumé)
     rag.llm.openai.summary.temperature=0.3
 
-    # Configuration de la température pour le prompt intent (configurer bas pour la détermination d'intention)
+    # Configuration de la température pour le prompt intent (valeur basse pour la détermination d'intention)
     rag.llm.openai.intent.temperature=0.1
 
 Comportement de réessai
@@ -366,18 +366,18 @@ Les requêtes vers l'API OpenAI sont automatiquement réessayées pour les codes
 Lors d'un réessai, |Fess| attend selon un backoff exponentiel (valeur de base ``rag.llm.openai.retry.base.delay.ms`` millisecondes, jusqu'à ``rag.llm.openai.retry.max`` tentatives, avec une gigue de ±20%).
 Si le serveur renvoie un en-tête ``Retry-After`` (en secondes entières, plafonné à ``600`` secondes), cette valeur prend le pas sur le backoff exponentiel. Cela suit les recommandations officielles d'OpenAI.
 
-À noter, les ``IOException`` (dépassements de délai d'attente de connexion, réinitialisations de socket, échecs DNS) ne sont pas réessayées. Si la requête a pu atteindre le serveur, un réessai pourrait entraîner une double facturation.
+Notez que les ``IOException`` (dépassements de délai d'attente de connexion, réinitialisations de socket, échecs DNS) ne sont pas réessayées. Si la requête a pu atteindre le serveur, un réessai pourrait entraîner une double facturation.
 Pour les requêtes en streaming, seule la connexion initiale est sujette aux réessais ; les erreurs survenant après le début de la réception du corps de la réponse sont propagées immédiatement.
 
 .. note::
-   Avec les valeurs par défaut (10 tentatives maximum, base de 2 secondes), le pire cas pour la somme des 9 backoffs est ``2 + 4 + 8 + ... + 512 ~= 1022 secondes (environ 17 minutes)``. Lorsque ``Retry-After`` (jusqu'à 600 secondes) est renvoyé à chaque tentative, le pire cas atteint ``9 x 600 secondes = 90 minutes``. Pour un contrôle plus strict de la latence, réduisez ``rag.llm.openai.retry.max``.
+   Avec les valeurs par défaut (10 tentatives maximum, base de 2 secondes), le pire cas pour la somme des 9 backoffs est ``2 + 4 + 8 + ... + 512 ≈ 1022 secondes (environ 17 minutes)``. Lorsque ``Retry-After`` (jusqu'à 600 secondes) est renvoyé à chaque tentative, le pire cas atteint ``9 × 600 secondes = 90 minutes``. Pour un contrôle plus strict de la latence, réduisez ``rag.llm.openai.retry.max``.
 
 Streaming et informations d'utilisation
 ==========================================
 
 Par défaut, ``stream_options.include_usage=true`` est ajouté aux requêtes, ce qui permet de recevoir l'objet ``usage`` (incluant ``completion_tokens_details.reasoning_tokens`` pour les modèles de raisonnement et ``prompt_tokens_details.cached_tokens`` lorsque la mise en cache du prompt est utilisée) dans le dernier chunk SSE de la réponse en streaming.
 
-Pour les backends qui n'acceptent pas le champ ``stream_options.include_usage`` (par exemple vLLM ou certaines passerelles compatibles Azure OpenAI), désactivez cette option ainsi::
+Pour les backends qui n'acceptent pas le champ ``stream_options.include_usage`` (par exemple vLLM ou les passerelles compatibles Azure OpenAI), désactivez cette option ainsi::
 
     rag.llm.openai.stream.include.usage=false
 
@@ -452,7 +452,7 @@ Exemple de configuration
 Configuration via options JVM
 =================================
 
-Pour des raisons de sécurité, il est recommandé de configurer la clé API par la variable d'environnement ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` plutôt que dans des fichiers versionnés. Si elle est transmise par l'option JVM ``-Dfess.config.rag.llm.openai.api.key``, la valeur apparaît dans la liste des processus (``ps`` et ``docker top``) et un avertissement est écrit au démarrage. Voir :ref:`config-env-override` pour le nommage de la variable.
+Pour des raisons de sécurité, il est recommandé de configurer la clé API par la variable d'environnement ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` plutôt que dans un fichier. Si elle est transmise par l'option JVM ``-Dfess.config.rag.llm.openai.api.key``, la valeur apparaît dans la liste des processus (``ps`` et ``docker top``) et un avertissement est écrit au démarrage. Voir :ref:`config-env-override` pour le nommage de la variable.
 
 Environnement Docker
 ------------------------
@@ -567,7 +567,7 @@ Guide pour la sélection du modèle selon l'usage.
      - Élevée
      - Usage équilibré (recommandé)
    * - ``gpt-4o-mini``
-     - Bas-Moyen
+     - Faible à moyen
      - Élevée
      - Usage prioritaire au coût
    * - ``gpt-5``
@@ -575,7 +575,7 @@ Guide pour la sélection du modèle selon l'usage.
      - Maximale
      - Raisonnement complexe, haute qualité requise
    * - ``gpt-4o``
-     - Moyen-Élevé
+     - Moyen à élevé
      - Maximale
      - Lorsque la prise en charge multimodale est requise
    * - ``o3-mini`` / ``o4-mini``
@@ -640,7 +640,7 @@ Erreur de limitation de débit
 
     rag.llm.openai.max.concurrent.requests=3
 
-2. Mettre à niveau le niveau de votre compte OpenAI
+2. Passer à un niveau (Tier) supérieur de votre compte OpenAI
 
 Dépassement de quota
 ------------------------
@@ -668,7 +668,7 @@ Délai d'attente
 Configuration de débogage
 ------------------------------
 
-Pour investiguer les problèmes, ajustez le niveau de journalisation de |Fess| pour afficher des journaux détaillés liés à OpenAI.
+Pour diagnostiquer les problèmes, ajustez le niveau de journalisation de |Fess| pour afficher des journaux détaillés liés à OpenAI.
 
 ``app/WEB-INF/classes/log4j2.xml`` :
 
