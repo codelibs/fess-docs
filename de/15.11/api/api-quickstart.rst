@@ -294,7 +294,7 @@ Fehlerbehebung
 API funktioniert nicht
 ----------------------
 
-1. **Überprüfen, ob |Fess| läuft**
+1. **Überprüfen, ob** |Fess| **läuft**
 
    Stellen Sie sicher, dass http://localhost:8080/ erreichbar ist.
 
