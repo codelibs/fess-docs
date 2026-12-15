@@ -92,7 +92,7 @@ Exploration d'un site intranet d'entreprise
     Intervalle d'indexation : 1 fois par jour
     Nombre de threads : 10
     Profondeur : vide (illimitée)
-    Nombre maximum d'accès : 10000
+    Nombre d'accès maximum : 10000
 
 Exploration d'un site Web public
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -104,7 +104,7 @@ Exploration d'un site Web public
     Intervalle d'indexation : 1 fois par semaine
     Nombre de threads : 5
     Profondeur : 5
-    Nombre maximum d'accès : 1000
+    Nombre d'accès maximum : 1000
 
 Exemples de configuration du robot de fichiers
 ----------------------------------------------
@@ -283,14 +283,14 @@ Limiter la profondeur des niveaux de liens à suivre :
    égaux à 0. Pour une profondeur illimitée, laissez le champ vide
    (traité en interne comme ``-1``, ce qui signifie illimité).
 
-Nombre maximum d'accès
+Nombre d'accès maximum
 ~~~~~~~~~~~~~~~~~~~~~~
 
 Limite supérieure du nombre de pages à explorer :
 
 ::
 
-    Nombre maximum d'accès : 1000
+    Nombre d'accès maximum : 1000
 
 L'exploration s'arrête après 1000 pages. Laisser le champ vide signifie illimité (aucune limite supérieure).
 
@@ -893,7 +893,7 @@ Une page spécifique n'est pas indexée
 
    - Vérifier si la hiérarchie des liens dépasse la limite de profondeur
 
-5. **Nombre maximum d'accès**
+5. **Nombre d'accès maximum**
 
    - Vérifier si le nombre maximum d'accès a été atteint
 

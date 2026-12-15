@@ -47,13 +47,13 @@ Onglet Inclusions et exclusions
 
 |image2|
 
-URL incluses pour l'exploration
-:::::::::::::::::::::::::::::::
+URL incluses
+::::::::::::
 
 Les URL correspondant à l'expression régulière (format Java) spécifiée dans cet élément seront ciblées par le robot d'exploration |Fess|.
 
-URL exclues pour l'exploration
-::::::::::::::::::::::::::::::
+URL exclues
+:::::::::::
 
 Les URL correspondant à l'expression régulière (format Java) spécifiée dans cet élément ne seront pas ciblées par le robot d'exploration |Fess|.
 
@@ -64,13 +64,13 @@ Les URL correspondant à l'expression régulière (format Java) spécifiée dans
    Pour explorer une telle URL, retirez le terme correspondant de la valeur par défaut.
    Lorsqu'une URL de départ correspond à un motif de ce champ, le nom de la configuration d'exploration, l'URL de départ et le motif correspondant sont journalisés en WARN dans ``fess-crawler.log``.
 
-URL incluses pour la recherche
-::::::::::::::::::::::::::::::
+URL de documents incluses
+:::::::::::::::::::::::::
 
 Les URL correspondant à l'expression régulière (format Java) spécifiée dans cet élément seront ciblées pour la recherche.
 
-URL exclues pour la recherche
-:::::::::::::::::::::::::::::
+URL de documents exclues
+::::::::::::::::::::::::
 
 Les URL correspondant à l'expression régulière (format Java) spécifiée dans cet élément ne seront pas ciblées pour la recherche.
 
@@ -92,7 +92,7 @@ Profondeur
 
 Vous pouvez spécifier la profondeur lors du suivi des liens contenus dans les documents explorés.
 
-Nombre maximum d'accès
+Nombre d'accès maximum
 ::::::::::::::::::::::
 
 Nombre d'URL à indexer.
@@ -177,7 +177,7 @@ Pour créer une configuration d'exploration Web qui explore les pages sous https
      - Fess
    * - URL
      - https://fess.codelibs.org/
-   * - URL incluses pour l'exploration
+   * - URL incluses
      - ``https://fess.codelibs.org/.*``
 
 Les autres valeurs de configuration utilisent les valeurs par défaut.
@@ -203,7 +203,7 @@ Pour créer une configuration d'exploration Web qui explore les pages de Redmine
      - Redmine
    * - URL
      - https://<serveur>/my/page
-   * - URL incluses pour l'exploration
+   * - URL incluses
      - https://<serveur>/.\*
    * - Paramètres de configuration
      - client.robotsTxtEnabled=false (Optionnel)
@@ -250,7 +250,7 @@ Pour créer une configuration d'exploration Web qui explore les pages de XWiki (
      - XWiki
    * - URL
      - https://<serveur>/xwiki/bin/view/Main/
-   * - URL incluses pour l'exploration
+   * - URL incluses
      - https://<serveur>/.\*
    * - Paramètres de configuration
      - client.robotsTxtEnabled=false (Optionnel)

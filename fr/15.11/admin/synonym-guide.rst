@@ -43,16 +43,16 @@ De plus, lors de l'enregistrement de synonymes, il est nécessaire d'enregistrer
 * Enregistrer les caractères alphanumériques pleine largeur en demi-largeur
 * Ne pas enregistrer les synonymes en double
 
-Source de conversion
-:::::::::::::::::::::
+Source
+::::::
 
 Entrez le mot à traiter comme synonyme.
 
-Après conversion
-::::::::::::::::
+Cible
+:::::
 
-Développe le mot entré dans la source de conversion avec le mot après conversion.
-Par exemple, si vous souhaitez traiter « TV » comme « TV » et « テレビ », entrez « TV » dans la source de conversion et entrez « TV » et « テレビ » dans l'après conversion.
+Développe le mot entré dans le champ Source avec le mot du champ Cible.
+Par exemple, si vous souhaitez traiter « TV » comme « TV » et « テレビ », entrez « TV » dans le champ Source et entrez « TV » et « テレビ » dans le champ Cible.
 
 .. note::
 

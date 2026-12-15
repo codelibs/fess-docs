@@ -105,7 +105,7 @@ Tailles de mémoire recommandées
      - Index de petite taille
    * - Environnement de production à petite échelle
      - 1g à 2g
-     - Dizaines à centaines de milliers de documents
+     - Dizaines de milliers à centaines de milliers de documents
    * - Environnement de production à moyenne échelle
      - 2g à 4g
      - Centaines de milliers à millions de documents

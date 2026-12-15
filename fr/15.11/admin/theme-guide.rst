@@ -160,7 +160,7 @@ Manifeste theme.yml
      - Fichier servant de point d'entrée (par défaut : ``index.html``).
    * - ``spaFallback``
      - Optionnel
-     - Obsolète et n'est plus lu. Depuis la version 15.9, le fichier d'entrée est toujours servi pour les chemins de l'écran de recherche.
+     - Obsolète : ce champ n'est plus lu. Depuis la version 15.9, le fichier d'entrée est toujours servi pour les chemins de l'écran de recherche.
 
 Tableau : Champs du fichier theme.yml
 

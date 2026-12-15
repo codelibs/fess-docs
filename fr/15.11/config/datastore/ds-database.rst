@@ -487,7 +487,7 @@ Seules certaines lignes échouent
 --------------------------------
 
 Une ligne en échec n'interrompt pas l'exploration : elle est enregistrée sous « Informations système » → « URL d'échec ». L'URL du document est utilisée lorsque les scripts en ont produit une, et
-``datastore://<id de la configuration DataStore>/<numéro de ligne>`` dans le cas contraire.
+``datastore://<id de la configuration du magasin de données>/<numéro de ligne>`` dans le cas contraire.
 
 Les documents n'apparaissent pas dans les résultats de recherche
 ----------------------------------------------------------------

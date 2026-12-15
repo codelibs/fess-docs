@@ -211,7 +211,7 @@ Paramètres avancés
    * - Paramètre
      - Description
    * - ``domain_permission_format``
-     - Format de rôle appliqué à une permission Drive de type ``domain``. ``{domain}`` est remplacé par le nom de domaine. Par défaut : ``{group}{domain}``
+     - Format de rôle appliqué à une permission Drive ``type=domain``. ``{domain}`` est remplacé par le nom de domaine. Par défaut : ``{group}{domain}``
    * - ``thread_pool_timeout_seconds``
      - Durée d'attente de la fin des threads de traitement à l'issue d'une exploration (secondes). Par défaut : ``60``
    * - ``page_size``

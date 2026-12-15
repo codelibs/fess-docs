@@ -170,16 +170,16 @@ Exemples de configuration de base
 
 **Niveau de journalisation par défaut :**
 
+Dans le fichier ``log4j2.xml`` par défaut, le niveau de journalisation est spécifié par la variable ``${log.level}``.
+Cette variable est résolue au démarrage à partir de la valeur de ``-Dfess.log.level`` (``FESS_LOG_LEVEL``, valeur par défaut : ``warn``).
+
 ::
 
     <Logger name="org.codelibs" level="${log.level}"/>
 
-Dans le fichier ``log4j2.xml`` par défaut, le niveau de journalisation est spécifié par la variable ``${log.level}``.
-Cette variable est résolue au démarrage à partir de la valeur de ``-Dfess.log.level`` (``FESS_LOG_LEVEL``, valeur par défaut : ``warn``).
+**Exemple : Changement au niveau DEBUG**
 
 Vous pouvez également spécifier un niveau directement au lieu d'utiliser la variable.
-
-**Exemple : Changement au niveau DEBUG**
 
 ::
 

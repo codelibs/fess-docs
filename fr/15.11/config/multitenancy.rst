@@ -87,11 +87,11 @@ Vous pouvez isoler le contenu en spécifiant l'hôte virtuel dans la configurati
 
 1. Connectez-vous à l'écran d'administration
 2. Créez une configuration d'exploration dans « Robot d'exploration » → « Web »
-3. Sélectionnez la clé d'hôte virtuel configurée dans le champ « Hôte virtuel » (sélection multiple possible)
+3. Sélectionnez la clé d'hôte virtuel configurée dans le champ « Hôtes virtuels » (sélection multiple possible)
 4. Le contenu exploré avec cette configuration ne sera recherchable que sur l'hôte virtuel spécifié
 
 .. note::
-   Le champ « Hôte virtuel » est disponible dans les configurations d'exploration Web, système de fichiers
+   Le champ « Hôtes virtuels » est disponible dans les configurations d'exploration Web, système de fichiers
    et magasin de données. La clé d'hôte virtuel sélectionnée ici est associée à chaque document exploré
    et est utilisée pour filtrer les résultats lors de la recherche selon l'hôte virtuel courant.
 
@@ -108,10 +108,10 @@ Configurez l'hôte virtuel et les permissions ensemble dans la configuration de 
 
 ::
 
-    # Hôte virtuel dans la configuration du crawl
+    # Hôte virtuel dans la configuration de l'exploration
     tenant1
 
-    # Permissions dans la configuration du crawl
+    # Permissions dans la configuration de l'exploration
     {role}tenant1_user
 
 Recherche basée sur les rôles

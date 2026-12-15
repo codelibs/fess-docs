@@ -309,7 +309,7 @@ Pour une exploitation en environnement de production, veuillez également envisa
 Principaux paramètres via les variables d'environnement
 --------------------------------------------------------
 
-Les paramètres tels que le numéro de port, la taille du tas JVM et l'URL de connexion à OpenSearch peuvent être modifiés via des variables d'environnement. Modifiez ``bin/fess.in.sh`` pour l'édition ZIP, ``/etc/sysconfig/fess`` pour l'édition RPM, et ``/etc/default/fess`` pour l'édition DEB. Un redémarrage de |Fess| est requis après toute modification.
+Les paramètres tels que le numéro de port, la taille du tas JVM et l'URL de connexion à OpenSearch peuvent être modifiés via des variables d'environnement. Modifiez ``bin/fess.in.sh`` pour la version ZIP, ``/etc/sysconfig/fess`` pour la version RPM, et ``/etc/default/fess`` pour la version DEB. Un redémarrage de |Fess| est requis après toute modification.
 
 .. list-table::
    :header-rows: 1
@@ -323,10 +323,10 @@ Les paramètres tels que le numéro de port, la taille du tas JVM et l'URL de co
      - Port HTTP sur lequel |Fess| écoute.
    * - ``FESS_HEAP_SIZE``
      - (non défini)
-     - Taille du tas JVM. Définit la même valeur pour le minimum et le maximum. Lorsqu'elle n'est pas définie, un minimum de ``256m`` et un maximum de ``2g`` sont utilisés (l'édition ZIP Windows utilise un maximum de ``1g``) ; l'édition RPM/DEB utilise ``512m``.
+     - Taille du tas JVM. Définit la même valeur pour le minimum et le maximum. Lorsqu'elle n'est pas définie, un minimum de ``256m`` et un maximum de ``2g`` sont utilisés (la version ZIP Windows utilise un maximum de ``1g``) ; l'édition RPM/DEB utilise ``512m``.
    * - ``SEARCH_ENGINE_HTTP_URL``
      - ``http://localhost:9200``
-     - URL de l'OpenSearch auquel se connecter. Pour la version ZIP, ``bin/fess.in.sh`` définit cette valeur par défaut. Exportez la variable, ou modifiez ``bin/fess.in.sh``, lorsqu'OpenSearch s'exécute sur un port ou un hôte différent. L'édition RPM/DEB la définit dans le fichier d'environnement du paquet.
+     - URL de l'OpenSearch auquel se connecter. Pour la version ZIP, ``bin/fess.in.sh`` définit cette valeur par défaut. Exportez la variable, ou modifiez ``bin/fess.in.sh``, lorsqu'OpenSearch s'exécute sur un port ou un hôte différent. La version RPM/DEB la définit dans le fichier d'environnement du paquet.
    * - ``FESS_LOG_LEVEL``
      - ``warn``
      - Niveau de journalisation de |Fess|.
@@ -334,11 +334,11 @@ Les paramètres tels que le numéro de port, la taille du tas JVM et l'URL de co
      - (non défini)
      - Taille de la jeune génération du tas JVM (``-Xmn``), par exemple ``256m``. Lorsqu'elle n'est pas définie, la JVM décide.
    * - ``FESS_TEMP_PATH``
-     - ``temp`` dans le répertoire de |Fess| (édition RPM/DEB : ``/var/tmp/fess``)
+     - ``temp`` dans le répertoire de |Fess| (version RPM/DEB : ``/var/tmp/fess``)
      - Répertoire des fichiers temporaires, y compris le répertoire de travail du Tomcat intégré. L'utilisateur qui exécute |Fess| doit pouvoir y écrire.
    * - ``FESS_CONF_PATH``
-     - (non défini) (édition RPM/DEB : ``/etc/fess``)
-     - Répertoire contenant les fichiers de configuration. ``bin/fess`` le place au début du classpath et le transmet à |Fess| sous la forme ``-Dfess.conf.path``. Pour les fichiers tels que ``tomcat_config.properties`` de ``lib/classes``, celui de ce répertoire est prioritaire. Toutefois, dans l'édition ZIP, l'application Web lit d'abord les fichiers de ``app/WEB-INF/classes`` ; un ``fess_config.properties`` placé dans ce répertoire ne remplace donc pas les valeurs du ``fess_config.properties`` de ``app/WEB-INF/classes`` (les processus enfants, comme le robot d'exploration, lisent ce répertoire avant ``WEB-INF/classes``). Dans l'édition ZIP, modifiez le fichier de ``app/WEB-INF/classes`` pour changer ``fess_config.properties``. L'édition RPM/DEB ne place pas de ``fess_config.properties`` dans ``app/WEB-INF/classes`` et utilise uniquement celui de ``/etc/fess``.
+     - (non défini) (version RPM/DEB : ``/etc/fess``)
+     - Répertoire contenant les fichiers de configuration. ``bin/fess`` le place au début du classpath et le transmet à |Fess| sous la forme ``-Dfess.conf.path``. Pour les fichiers tels que ``tomcat_config.properties`` de ``lib/classes``, celui de ce répertoire est prioritaire. Toutefois, dans la version ZIP, l'application Web lit d'abord les fichiers de ``app/WEB-INF/classes`` ; un ``fess_config.properties`` placé dans ce répertoire ne remplace donc pas les valeurs du ``fess_config.properties`` de ``app/WEB-INF/classes`` (les processus enfants, comme le robot d'exploration, lisent ce répertoire avant ``WEB-INF/classes``). Dans la version ZIP, modifiez le fichier de ``app/WEB-INF/classes`` pour changer ``fess_config.properties``. La version RPM/DEB ne place pas de ``fess_config.properties`` dans ``app/WEB-INF/classes`` et utilise uniquement celui de ``/etc/fess``.
    * - ``FESS_USE_IPV4``
      - (non défini)
      - Avec n'importe quelle valeur non vide, la JVM n'utilise que la pile IPv4 (``-Djava.net.preferIPv4Stack=true``).
@@ -348,7 +348,7 @@ Les paramètres tels que le numéro de port, la taille du tas JVM et l'URL de co
 
 .. note::
 
-   Parmi ces variables d'environnement, l'édition ZIP Windows (``bin\fess.in.bat``) lit ``FESS_HEAP_SIZE``, ``FESS_HEAP_NEWSIZE``, ``FESS_USE_IPV4`` et ``FESS_USE_GC_LOGGING``,
+   Parmi ces variables d'environnement, la version ZIP Windows (``bin\fess.in.bat``) lit ``FESS_HEAP_SIZE``, ``FESS_HEAP_NEWSIZE``, ``FESS_USE_IPV4`` et ``FESS_USE_GC_LOGGING``,
    ainsi que les variables d'environnement suivantes, absentes du tableau :
 
    - ``FESS_MIN_MEM``, ``FESS_MAX_MEM`` : définissent séparément la taille minimale et maximale du tas (ignorées si ``FESS_HEAP_SIZE`` est défini).
@@ -367,7 +367,7 @@ Configuration du serveur de messagerie
 
 Pour recevoir des notifications d'échec et autres messages par e-mail, configurez le serveur SMTP et l'adresse du destinataire des notifications.
 
-1. Dans ``fess_env_web.properties`` et ``fess_env_crawler.properties``, spécifiez l'hôte et le port du serveur SMTP dans ``mail.smtp.server.main.host.and.port`` (valeur par défaut : ``localhost:25``). Les fichiers se trouvent dans ``app/WEB-INF/classes/`` pour le paquet ZIP et dans ``/etc/fess/`` pour les paquets RPM/DEB. Le processus web de |Fess| lit le premier, et le robot d'exploration, qui envoie l'e-mail de fin d'exploration, lit le second ; ``fess_env.properties`` n'est pas utilisé. Un redémarrage de |Fess| est requis après la modification.
+1. Dans ``fess_env_web.properties`` et ``fess_env_crawler.properties``, spécifiez l'hôte et le port du serveur SMTP dans ``mail.smtp.server.main.host.and.port`` (valeur par défaut : ``localhost:25``). Les fichiers se trouvent dans ``app/WEB-INF/classes/`` pour la version ZIP et dans ``/etc/fess/`` pour la version RPM/DEB. Le processus web de |Fess| lit le premier, et le robot d'exploration, qui envoie l'e-mail de fin d'exploration, lit le second ; ``fess_env.properties`` n'est pas utilisé. Un redémarrage de |Fess| est requis après la modification.
 2. Dans l'interface d'administration, cliquez sur [Système] → [Général] dans le menu de gauche.
 3. Saisissez l'adresse e-mail du destinataire dans le champ [E-mail de notification].
 4. Cliquez sur le bouton [Mettre à jour].
@@ -496,10 +496,10 @@ En cas de non-démarrage
 
    Si le port 8080 est déjà utilisé, modifiez le numéro de port.
 
-   - Édition ZIP : modifiez ``FESS_PORT`` dans ``bin/fess.in.sh``
-   - Édition ZIP (Windows) : modifiez ``-Dfess.port=8080`` directement dans ``bin\fess.in.bat``
-   - Édition RPM : modifiez ``FESS_PORT`` dans ``/etc/sysconfig/fess``
-   - Édition DEB : modifiez ``FESS_PORT`` dans ``/etc/default/fess``
+   - Version ZIP : modifiez ``FESS_PORT`` dans ``bin/fess.in.sh``
+   - Version ZIP (Windows) : modifiez ``-Dfess.port=8080`` directement dans ``bin\fess.in.bat``
+   - Version RPM : modifiez ``FESS_PORT`` dans ``/etc/sysconfig/fess``
+   - Version DEB : modifiez ``FESS_PORT`` dans ``/etc/default/fess``
 
 3. **Vérifiez les journaux**
 

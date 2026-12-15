@@ -575,8 +575,8 @@ Limitation de débit API
 3. Vérifier l'utilisation de l'API Salesforce
 4. Acheter des limites API supplémentaires si nécessaire
 
-Cas de nombreuses données
--------------------------
+Grand volume de données
+-----------------------
 
 **Symptôme** : L'exploration prend du temps ou dépasse le délai d'attente
 

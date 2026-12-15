@@ -81,7 +81,7 @@ comme suit.
 - ``facet.field=tag`` renvoie dans ``facet_field`` une facette des tags que l'appelant peut voir.
   Outre ``value`` et ``count``, chaque compartiment a ``label`` (le nom du tag), ``owner``, ``mine``
   et ``shared``.
-- ``fields.tag=<valeur>`` restreint les résultats aux documents portant un tag. Passez tel quel le
+- ``fields.tag=<value>`` restreint les résultats aux documents portant un tag. Passez tel quel le
   ``value`` des ``tags`` d'un résultat ou d'un compartiment de la facette.
 
 Une condition sur les tags (``fields.tag``, ``tag:``, ``ex_q``, ``facet.query``) ne correspond qu'à

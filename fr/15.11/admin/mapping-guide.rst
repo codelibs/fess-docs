@@ -31,13 +31,13 @@ Cliquez sur le bouton Créer nouveau pour ouvrir la page de configuration de map
 Paramètres de configuration
 ---------------------------
 
-Source de conversion
-:::::::::::::::::::::
+Source
+::::::
 
 Entrez les caractères (symboles, codes de caractères, pleine/demi-largeur) à mapper.
 
-Après conversion
-::::::::::::::::
+Cible
+:::::
 
 Développe les caractères entrés dans la source de conversion avec les caractères après conversion.
 

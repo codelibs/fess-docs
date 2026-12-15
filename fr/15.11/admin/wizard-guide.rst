@@ -34,7 +34,7 @@ Chemin d'exploration
 
 Spécifiez l'URL ou le chemin du fichier du point de départ de l'exploration (par exemple : https://fess.codelibs.org/).
 
-Nombre maximum d'accès
+Nombre d'accès maximum
 ::::::::::::::::::::::
 
 Définit la limite supérieure du nombre de pages à explorer.

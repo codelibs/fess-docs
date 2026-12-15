@@ -56,26 +56,26 @@ Onglet Inclusions et exclusions
 
 |image2|
 
-Chemins inclus pour l'exploration
-:::::::::::::::::::::::::::::::::
+Chemins inclus
+::::::::::::::
 
 Les chemins correspondant à l'expression régulière (format Java) spécifiée dans cet élément seront ciblés par le robot d'exploration |Fess|.
 
 .. note::
-   Le motif est appliqué au chemin complet de chaque chemin visité par le robot d'exploration, y compris le chemin de départ et les sous-répertoires. Si vous ne spécifiez que des extensions de fichier comme ``.*\.(md|rst|adoc)$``, le chemin de départ et les sous-répertoires ne correspondent pas au motif, le robot d'exploration n'atteint pas les fichiers et rien n'est exploré. Pour limiter les documents par extension, spécifiez le même motif dans « Chemins à indexer » (les répertoires sont toujours parcourus et seuls les fichiers correspondants sont ciblés pour la recherche). N'utilisez « Chemins à explorer » qu'avec des motifs qui correspondent aussi au chemin de départ et aux sous-répertoires.
+   Le motif est appliqué au chemin complet de chaque chemin visité par le robot d'exploration, y compris le chemin de départ et les sous-répertoires. Si vous ne spécifiez que des extensions de fichier comme ``.*\.(md|rst|adoc)$``, le chemin de départ et les sous-répertoires ne correspondent pas au motif, le robot d'exploration n'atteint pas les fichiers et rien n'est exploré. Pour limiter les documents par extension, spécifiez le même motif dans « Chemins de documents inclus » (les répertoires sont toujours parcourus et seuls les fichiers correspondants sont ciblés pour la recherche). N'utilisez « Chemins inclus » qu'avec des motifs qui correspondent aussi au chemin de départ et aux sous-répertoires.
 
-Chemins exclus pour l'exploration
-:::::::::::::::::::::::::::::::::
+Chemins exclus
+::::::::::::::
 
 Les chemins correspondant à l'expression régulière (format Java) spécifiée dans cet élément ne seront pas ciblés par le robot d'exploration |Fess|.
 
-Chemins inclus pour la recherche
-::::::::::::::::::::::::::::::::
+Chemins de documents inclus
+:::::::::::::::::::::::::::
 
 Les chemins correspondant à l'expression régulière (format Java) spécifiée dans cet élément seront ciblés pour la recherche.
 
-Chemins exclus pour la recherche
-::::::::::::::::::::::::::::::::
+Chemins de documents exclus
+:::::::::::::::::::::::::::
 
 Les chemins correspondant à l'expression régulière (format Java) spécifiée dans cet élément ne seront pas ciblés pour la recherche.
 
@@ -103,7 +103,7 @@ Profondeur
 
 Spécifie la profondeur de la structure du système de fichiers à explorer.
 
-Nombre maximum d'accès
+Nombre d'accès maximum
 ::::::::::::::::::::::
 
 Spécifie le nombre de chemins à indexer.
@@ -142,8 +142,8 @@ Hôtes virtuels
 Spécifie les noms d'hôte des hôtes virtuels, un par ligne.
 Pour plus de détails, consultez :doc:`Configuration de l'hôte virtuel dans le guide de configuration <../config/security-virtual-host>`.
 
-État
-::::
+Statut
+::::::
 
 Lorsque cette configuration est active, la tâche du robot d'exploration par défaut effectue l'exploration en incluant cette configuration.
 
@@ -241,8 +241,8 @@ L'accès à S3 nécessite des identifiants d'authentification. Ajoutez ce qui su
 ::
 
     client.endpoint=https://s3.ap-northeast-1.amazonaws.com
-    client.accessKey=VOTRE_CLE_ACCES
-    client.secretKey=VOTRE_CLE_SECRETE
+    client.accessKey=YOUR_ACCESS_KEY
+    client.secretKey=YOUR_SECRET_KEY
     client.region=ap-northeast-1
 
 .. note::
@@ -271,8 +271,8 @@ L'accès à GCS nécessite des identifiants d'authentification. Ajoutez ce qui s
 
 ::
 
-    client.projectId=votre-id-projet
-    client.credentialsFile=/chemin/vers/service-account.json
+    client.projectId=your-project-id
+    client.credentialsFile=/path/to/service-account.json
 
 .. note::
    La prise en charge de Google Cloud Storage provient du plugin ``fess-storage-gcs``, qui ne

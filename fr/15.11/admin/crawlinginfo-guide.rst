@@ -14,13 +14,12 @@ Liste
 =====
 
 Chaque fois qu'une exploration est exécutée, elle est enregistrée comme informations d'exploration.
-Dans la liste, vous pouvez vérifier le nom de session de l'exploration exécutée et l'heure d'exécution.
+La liste affiche l'ID de session et l'heure de création de chaque information d'exploration.
 Si vous souhaitez vérifier les détails des informations d'exploration, cliquez sur les informations d'exploration cibles.
+Pour restreindre la liste, saisissez un ID de session dans le formulaire de recherche et cliquez sur le bouton Rechercher (le bouton Réinitialiser l'efface).
+Cliquez sur le bouton Tout supprimer sous la liste pour supprimer toutes les informations d'exploration. Une boîte de dialogue de confirmation s'affiche.
 
 |image0|
-
-La liste affiche l'ID de session et l'heure de création de chaque information d'exploration. Pour restreindre la liste, saisissez un ID de session dans le formulaire de recherche et cliquez sur le bouton Rechercher (le bouton Réinitialiser l'efface).
-Cliquez sur le bouton Tout supprimer sous la liste pour supprimer toutes les informations d'exploration. Une boîte de dialogue de confirmation s'affiche.
 
 Explorations en cours
 =====================
@@ -41,7 +40,7 @@ Remarques :
 Détails
 =======
 
-En cliquant sur l'ID de session des informations d'exploration dans la liste, les détails des informations d'exploration cibles s'affichent.
+En cliquant sur la ligne des informations d'exploration dans la liste, les détails des informations d'exploration cibles s'affichent.
 
 |image1|
 

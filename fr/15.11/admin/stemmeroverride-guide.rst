@@ -37,13 +37,13 @@ Cliquez sur le bouton Créer nouveau pour ouvrir la page de configuration de rem
 Paramètres de configuration
 ---------------------------
 
-Source de conversion
-:::::::::::::::::::::
+Source
+::::::
 
 Entrez le mot dont vous voulez remplacer la racine. L'analyse convertit le mot en minuscules avant de le comparer à ce dictionnaire ; saisissez-le donc en minuscules.
 
-Après conversion
-::::::::::::::::
+Cible
+:::::
 
 Entrez le mot à utiliser comme racine du mot saisi dans la source de conversion.
 Le mot cible est indexé tel quel, sans stemming. Les termes de recherche passant par le stemming, pour obtenir les mêmes résultats que le mot d'origine, saisissez le résultat du passage du mot ordinaire dans le stemmer (``mous`` pour ``mouse``).
