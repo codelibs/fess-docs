@@ -10,7 +10,7 @@ Groovy是 |Fess| 中可用的脚本语言之一。
 同时可以使用更简洁的语法编写脚本。
 
 .. important::
-   自 |Fess| 15.9 起，Groovy 以 ``fess-script-groovy`` 插件形式提供，且 **该插件不随发行包分发**。请从管理界面的「系统 > 插件」页面安装该插件，或执行
+   自 |Fess| 15.9 起，Groovy 以 ``fess-script-groovy`` 插件形式提供，且 **该插件不随发行包分发**。请从管理界面的“系统 > 插件”页面安装该插件，或执行
    ``bin/fess-setup install plugin fess-script-groovy``。如需手动安装，请将对应的
    JAR 文件（例如 ``fess-script-groovy-15.11.0.jar``）放置到 ``app/WEB-INF/plugin/``
    目录下，安装后重启 |Fess|。
@@ -215,7 +215,7 @@ URL生成
 .. note::
    计划作业脚本作为一个完整的Groovy脚本整体求值。
    因此，与数据存储脚本不同，可以使用 ``import`` 语句、多行的 ``def`` 声明及多行控制结构。
-   以下「使用Java类」「访问Fess组件」「错误处理」「调试与日志输出」的示例均基于此完整脚本的上下文。
+   以下“使用Java类”“访问Fess组件”“错误处理”“调试与日志输出”的示例均基于此完整脚本的上下文。
 
 执行爬取作业
 --------------------

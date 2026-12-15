@@ -24,7 +24,7 @@ Salesforce连接器提供从Salesforce对象（标准对象、自定义对象）
 标准对象列表
 --------------------
 
-以下为爬取对象的标准对象。「对象名称」是字段映射中使用的标识符（例如 ``<对象名称>.title``）；``object.type`` 是可在脚本中引用的对象类型值。
+以下为爬取对象的标准对象。“对象名称”是字段映射中使用的标识符（例如 ``<对象名称>.title``）；``object.type`` 是可在脚本中引用的对象类型值。
 
 .. list-table::
    :header-rows: 1
@@ -114,14 +114,14 @@ Salesforce连接器提供从Salesforce对象（标准对象、自定义对象）
 插件安装
 ------------------------
 
-从管理界面的「系统」→「插件」进行安装。
+从管理界面的“系统”→“插件”进行安装。
 
 或者，详情请参阅 :doc:`../../admin/plugin-guide`。
 
 配置方法
 ========
 
-从管理界面的「爬虫」→「数据存储」→「新建」进行配置。
+从管理界面的“爬虫”→“数据存储”→“新建”进行配置。
 
 基本设置
 --------
@@ -300,29 +300,29 @@ Salesforce Connected App设置
 
 在Salesforce Setup中：
 
-1. 打开「应用程序管理器」
-2. 点击「新建Connected App」
+1. 打开“应用程序管理器”
+2. 点击“新建Connected App”
 3. 输入基本信息：
 
    - Connected App名称：Fess Crawler
    - API名称：Fess_Crawler
    - 联系邮箱：your-email@example.com
 
-4. 勾选「启用API（启用OAuth设置）」
+4. 勾选“启用API（启用OAuth设置）”
 
 2. OAuth Token认证设置（推荐）
 --------------------------------
 
 在OAuth设置中：
 
-1. 勾选「使用数字签名」
+1. 勾选“使用数字签名”
 2. 上传证书（按照下面的步骤创建）
 3. 选择的OAuth范围：
 
    - Full access (full)
    - Perform requests on your behalf at any time (refresh_token, offline_access)
 
-4. 点击「保存」
+4. 点击“保存”
 5. 复制Consumer Key
 
 创建证书：
@@ -351,23 +351,23 @@ Salesforce Connected App设置
    - Full access (full)
    - Perform requests on your behalf at any time (refresh_token, offline_access)
 
-3. 点击「保存」
+3. 点击“保存”
 4. 复制Consumer Key和Consumer Secret
 
 获取安全令牌：
 
 1. 在Salesforce中打开个人设置
-2. 点击「重置我的安全令牌」
+2. 点击“重置我的安全令牌”
 3. 复制通过邮件发送的令牌
 
 4. 授权Connected App
 -----------------------------
 
-在「管理」→「管理Connected App」中：
+在“管理”→“管理Connected App”中：
 
 1. 选择创建的Connected App
-2. 点击「编辑」
-3. 将「允许的用户」更改为「管理员批准的用户已预先授权」
+2. 点击“编辑”
+3. 将“允许的用户”更改为“管理员批准的用户已预先授权”
 4. 分配配置文件或权限集
 
 自定义对象设置
@@ -405,7 +405,7 @@ Salesforce Connected App设置
 
 .. note::
 
-   标准对象的字段映射中，对象名称使用大写下划线命名（UPPER_SNAKE_CASE）（即 `标准对象列表`_ 中「对象名称」列的值）（例如：``ACCOUNT.title=Name``、``DAND_B_COMPANY.title=Name``）。
+   标准对象的字段映射中，对象名称使用大写下划线命名（UPPER_SNAKE_CASE）（即 `标准对象列表`_ 中“对象名称”列的值）（例如：``ACCOUNT.title=Name``、``DAND_B_COMPANY.title=Name``）。
    自定义对象则直接使用API名称（例如：``Product__c.title=Name``）。
 
 使用示例
@@ -538,9 +538,9 @@ Salesforce Connected App设置
 
 确认自定义对象的API名称：
 
-1. 在Salesforce Setup中打开「对象管理器」
+1. 在Salesforce Setup中打开“对象管理器”
 2. 选择自定义对象
-3. 复制「API名称」（通常以 ``__c`` 结尾）
+3. 复制“API名称”（通常以 ``__c`` 结尾）
 
 示例：
 
@@ -552,9 +552,9 @@ Salesforce Connected App设置
 
 确认自定义字段的API名称：
 
-1. 打开对象的「字段和关系」
+1. 打开对象的“字段和关系”
 2. 选择自定义字段
-3. 复制「字段名称」（通常以 ``__c`` 结尾）
+3. 复制“字段名称”（通常以 ``__c`` 结尾）
 
 示例：
 

@@ -246,7 +246,7 @@
     client.region=ap-northeast-1
 
 .. note::
-   Amazon S3 与 S3 兼容存储的支持由 ``fess-storage-s3`` 插件提供，该插件不随发行包分发。请从管理界面的「系统 > 插件」页面安装，或执行 ``bin/fess-setup install plugin fess-storage-s3`` 。
+   Amazon S3 与 S3 兼容存储的支持由 ``fess-storage-s3`` 插件提供，该插件不随发行包分发。请从管理界面的“系统 > 插件”页面安装，或执行 ``bin/fess-setup install plugin fess-storage-s3`` 。
 
 爬取 Google Cloud Storage 存储桶
 ---------------------------------
@@ -272,7 +272,7 @@
     client.credentialsFile=/path/to/service-account.json
 
 .. note::
-   Google Cloud Storage 支持由 ``fess-storage-gcs`` 插件提供，该插件不随发行包分发。请从管理界面的「系统 > 插件」页面安装，或执行 ``bin/fess-setup install plugin fess-storage-gcs`` 。
+   Google Cloud Storage 支持由 ``fess-storage-gcs`` 插件提供，该插件不随发行包分发。请从管理界面的“系统 > 插件”页面安装，或执行 ``bin/fess-setup install plugin fess-storage-gcs`` 。
 
 相关页面
 ========

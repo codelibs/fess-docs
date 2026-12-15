@@ -140,7 +140,7 @@
 
 .. note::
 
-   如果「显示」转换将 URL 的协议改成了您自己的协议，请将该协议添加到 ``fess_config.properties`` 的 ``search.result.link.schemes`` 中。协议不在列表中的搜索结果不会成为链接，并且 ``/go/`` 返回 ``404`` （参见 :doc:`../config/search-advanced` ）。
+   如果“显示”转换将 URL 的协议改成了您自己的协议，请将该协议添加到 ``fess_config.properties`` 的 ``search.result.link.schemes`` 中。协议不在列表中的搜索结果不会成为链接，并且 ``/go/`` 返回 ``404`` （参见 :doc:`../config/search-advanced` ）。
 
 服务器迁移时的链接转换
 ----------------------

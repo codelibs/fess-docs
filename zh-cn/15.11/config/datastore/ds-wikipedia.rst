@@ -43,13 +43,13 @@ Wikipedia连接器提供读取Wikipedia转储文件并将其页面注册到
 插件安装
 --------
 
-从管理界面的「系统」→「插件」进行安装，或执行 ``bin/fess-setup install plugin fess-ds-wikipedia`` 后重启 |Fess|。
+从管理界面的“系统”→“插件”进行安装，或执行 ``bin/fess-setup install plugin fess-ds-wikipedia`` 后重启 |Fess|。
 详情请参阅 :doc:`../../admin/plugin-guide`。
 
 配置方法
 ========
 
-从管理界面的「爬虫」→「数据存储」→「新建」进行配置。
+从管理界面的“爬虫”→“数据存储”→“新建”进行配置。
 
 基本设置
 --------

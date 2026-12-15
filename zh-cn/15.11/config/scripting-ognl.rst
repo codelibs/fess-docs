@@ -12,7 +12,7 @@ OGNL脚本是单个取值表达式，例如 ``title + " - " + siteName`` 或 ``c
 它没有语句、控制结构和 ``return``。适用于字段映射、文档提升和路径映射等只需简短表达式的场景。需要语句或循环的脚本，请使用 :doc:`scripting-javascript` 或 :doc:`scripting-groovy`。
 
 .. important::
-   该插件 **不随发行包分发**。请从管理界面的「系统 > 插件」页面安装，
+   该插件 **不随发行包分发**。请从管理界面的“系统 > 插件”页面安装，
    或执行 ``bin/fess-setup install plugin fess-script-ognl``。如需手动安装，请将
    JAR 文件（例如 ``fess-script-ognl-15.11.0.jar``）放置到 ``app/WEB-INF/plugin/``
    目录下，并重启 |Fess|。

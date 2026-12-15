@@ -43,7 +43,7 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
    * - ``default_permissions`` 现在是回退值，而不是追加值
      - 能够解析出ACL的文档只会获得该ACL，不再与 ``default_permissions`` 取并集。权限比以往更严格。
    * - 仅通过链接共享不再授予搜索角色
-     - ``allowFileDiscovery=false`` 的 ``domain`` 和 ``anyone`` 权限表示「知道链接的任何人」，Drive自身同样不会让这类文件可被搜索发现。
+     - ``allowFileDiscovery=false`` 的 ``domain`` 和 ``anyone`` 权限表示“知道链接的任何人”，Drive自身同样不会让这类文件可被搜索发现。
    * - ACL解析结果为空的文档会被跳过，而不再以无角色的方式索引
      - 如需继续索引，请设置 ``default_permissions``\ 。此前角色列表为空会导致权限过滤失效，这类文档对所有用户可见。
    * - ``fields`` 的默认值不再是 ``*``\ ，而是一份明确的字段列表
@@ -58,7 +58,7 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
 新功能
 ------
 
-- ``crawl_target`` 用于选择爬取对象：服务账号自身的视角（``legacy``\ ）、域内的所有共享云端硬盘（``shared_drives``\ ）、目录中所有用户的「我的云端硬盘」（``users``\ ），或两者（``both``\ ）。请参阅 `爬取目标`_\ 。
+- ``crawl_target`` 用于选择爬取对象：服务账号自身的视角（``legacy``\ ）、域内的所有共享云端硬盘（``shared_drives``\ ）、目录中所有用户的“我的云端硬盘”（``users``\ ），或两者（``both``\ ）。请参阅 `爬取目标`_\ 。
 - 共享云端硬盘中的项目现在会获得正确的ACL。请参阅 `权限和访问控制`_\ 。
 - 支持基于Drive变更源的增量爬取。请参阅 `增量爬取`_\ 。
 - 支持 ``Retry-After`` 的指数退避速率限制处理，且单个共享云端硬盘或用户的失败不再中断整个爬取。请参阅 `速率限制与重试`_\ 。
@@ -97,14 +97,14 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
 
 方法2：从管理界面安装
 
-1. 打开「系统」→「插件」
+1. 打开“系统”→“插件”
 2. 上传JAR文件
 3. 重启 |Fess|
 
 配置方法
 ========
 
-从管理界面的「爬虫」→「数据存储」→「新建」进行配置。
+从管理界面的“爬虫”→“数据存储”→“新建”进行配置。
 
 基本设置
 --------
@@ -168,7 +168,7 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
      - Google Drive API搜索查询字符串。不会应用于增量爬取所使用的变更源
    * - ``corpora``
      - 否
-     - 搜索对象的语料库。默认值：``allDrives``\ 。仅在 ``crawl_target=legacy`` 时生效，因此在默认爬取对象下没有作用：``shared_drives`` 以 ``drive`` 枚举每个云端硬盘，``users`` 以 ``user`` 枚举每个「我的云端硬盘」，两者均为固定值
+     - 搜索对象的语料库。默认值：``allDrives``\ 。仅在 ``crawl_target=legacy`` 时生效，因此在默认爬取对象下没有作用：``shared_drives`` 以 ``drive`` 枚举每个云端硬盘，``users`` 以 ``user`` 枚举每个“我的云端硬盘”，两者均为固定值
    * - ``spaces``
      - 否
      - 要搜索的空间（Google Drive API 的 ``spaces`` 参数，例如 ``drive``\ 、``appDataFolder``\ ）。默认值：未指定（API 默认值）。在 ``crawl_target=legacy`` 和 ``users`` 时使用，``shared_drives`` 时被忽略
@@ -263,7 +263,7 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
    * - ``shared_drives``
      - 默认值。枚举域内的所有共享云端硬盘，并逐个遍历
    * - ``users``
-     - 通过Admin SDK枚举目录中的所有用户，并逐个模拟其身份遍历「我的云端硬盘」
+     - 通过Admin SDK枚举目录中的所有用户，并逐个模拟其身份遍历“我的云端硬盘”
    * - ``both``
      - 先执行 ``shared_drives``\ ，再执行 ``users``\ 。出现在多个范围中的文件只会被索引一次
 
@@ -443,22 +443,22 @@ Google Cloud Platform设置
 2. 启用Google Drive API
 -----------------------
 
-在「API和服务」→「库」中：
+在“API和服务”→“库”中：
 
-1. 搜索「Google Drive API」
-2. 点击「启用」
-3. 当 ``crawl_target`` 为 ``users`` 或 ``both`` 时，同时启用「Admin SDK API」
+1. 搜索“Google Drive API”
+2. 点击“启用”
+3. 当 ``crawl_target`` 为 ``users`` 或 ``both`` 时，同时启用“Admin SDK API”
 
 3. 创建服务账号
 ---------------
 
-在「API和服务」→「凭据」中：
+在“API和服务”→“凭据”中：
 
-1. 选择「创建凭据」→「服务账号」
+1. 选择“创建凭据”→“服务账号”
 2. 输入服务账号名称（例：fess-crawler）
-3. 点击「创建并继续」
+3. 点击“创建并继续”
 4. 角色无需设置（跳过）
-5. 点击「完成」
+5. 点击“完成”
 
 4. 创建服务账号密钥
 -------------------
@@ -466,8 +466,8 @@ Google Cloud Platform设置
 在创建的服务账号中：
 
 1. 点击服务账号
-2. 打开「密钥」选项卡
-3. 「添加密钥」→「创建新密钥」
+2. 打开“密钥”选项卡
+3. “添加密钥”→“创建新密钥”
 4. 选择JSON格式
 5. 保存下载的JSON文件
 
@@ -476,18 +476,18 @@ Google Cloud Platform设置
 
 在服务账号设置中：
 
-1. 勾选「启用G Suite域全域委派」
-2. 点击「保存」
-3. 复制「OAuth 2客户端ID」
+1. 勾选“启用G Suite域全域委派”
+2. 点击“保存”
+3. 复制“OAuth 2客户端ID”
 
 6. 在Google Workspace管理控制台授权
 -----------------------------------
 
 访问 https://admin.google.com/:
 
-1. 打开「安全」→「访问和数据控制」→「API控制」
-2. 选择「域全域委派」
-3. 点击「新增」
+1. 打开“安全”→“访问和数据控制”→“API控制”
+2. 选择“域全域委派”
+3. 点击“新增”
 4. 输入客户端ID
 5. 输入OAuth范围：
 
@@ -501,7 +501,7 @@ Google Cloud Platform设置
 
        https://www.googleapis.com/auth/drive.readonly,https://www.googleapis.com/auth/admin.directory.user.readonly
 
-6. 点击「授权」
+6. 点击“授权”
 
 .. warning::
 
@@ -580,7 +580,7 @@ Google Cloud Platform设置
     role=file.roles
     filename=file.name
 
-爬取所有用户的「我的云端硬盘」
+爬取所有用户的“我的云端硬盘”
 ------------------------------
 
 参数：
@@ -796,9 +796,9 @@ API配额错误
 使用 ``crawl_target=legacy`` 时，需要将服务账号添加到每个共享云端硬盘：
 
 1. 在Google Drive中打开共享云端硬盘
-2. 点击「管理成员」
+2. 点击“管理成员”
 3. 添加服务账号的邮箱地址
-4. 将权限级别设置为「查看者」
+4. 将权限级别设置为“查看者”
 
 有大量文件的情况
 ----------------
@@ -880,7 +880,7 @@ Drive权限到Fess角色的转换
 限制事项
 ========
 
-- Drive表示「已移除」的变更通知不仅包含删除，也包含访问权限的丧失。当 ``crawl_target=users``
+- Drive表示“已移除”的变更通知不仅包含删除，也包含访问权限的丧失。当 ``crawl_target=users``
   或 ``both`` 时，撤销某个用户的访问权限会使该文档从索引中删除，即使另一个用户仍然可以读取它。
   该文档会在下一次变更时，或下一次全量爬取时恢复。
 - 增量爬取过程中某个范围回退为全量爬取时，删除旧文档的处理仍然处于关闭状态，因此在该范围未记录起始位置期间从Drive删除的文档会残留在索引中。要删除它们，需要另行准备一个

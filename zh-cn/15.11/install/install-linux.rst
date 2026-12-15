@@ -91,7 +91,7 @@
        $ cd /path/to/fess-15.11.0
        $ bin/fess-setup install opensearch
 
-   ``bin/fess.in.sh`` 会找到以这种方式安装的 OpenSearch 并自动设置 ``FESS_DICTIONARY_PATH``\ ，因此只要 OpenSearch 在同一主机上运行，步骤 2 的「配置 Fess」就无需修改。命令会显示它添加的配置，以及 ``bin/fess.in.sh`` 能否找到该安装。在让 OpenSearch 监听 ``localhost`` 以外的地址之前，请阅读第 3 步中的警告。
+   ``bin/fess.in.sh`` 会找到以这种方式安装的 OpenSearch 并自动设置 ``FESS_DICTIONARY_PATH``\ ，因此只要 OpenSearch 在同一主机上运行，步骤 2 的“配置 Fess”就无需修改。命令会显示它添加的配置，以及 ``bin/fess.in.sh`` 能否找到该安装。在让 OpenSearch 监听 ``localhost`` 以外的地址之前，请阅读第 3 步中的警告。
 
    如果想逐步确认，或者要使用已有的 OpenSearch，请按照下面的步骤操作。
    若只需向已有的 OpenSearch 安装插件，请使用
@@ -105,7 +105,7 @@
        $ brew install opensearch
        $ bin/fess-setup install opensearch-plugins --opensearch-home $(brew --prefix opensearch)
 
-   然后按照第 3 步配置该 OpenSearch，并按照步骤 2 的「配置 Fess」设置 ``FESS_DICTIONARY_PATH``\ 。
+   然后按照第 3 步配置该 OpenSearch，并按照步骤 2 的“配置 Fess”设置 ``FESS_DICTIONARY_PATH``\ 。
 
 1. 下载 OpenSearch
 

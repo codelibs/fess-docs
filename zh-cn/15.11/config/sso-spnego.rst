@@ -9,7 +9,7 @@ Windows集成认证SSO配置
 通过使用Windows集成认证，登录到Windows域计算机的用户可以无需额外的登录操作即可访问 |Fess|\ 。
 
 .. note::
-   Windows集成认证的支持由 ``fess-sso-spnego`` 插件提供，该插件不随发行包分发。请从管理界面的「系统 > 插件」页面安装，或执行 ``bin/fess-setup install plugin fess-sso-spnego``。
+   Windows集成认证的支持由 ``fess-sso-spnego`` 插件提供，该插件不随发行包分发。请从管理界面的“系统 > 插件”页面安装，或执行 ``bin/fess-setup install plugin fess-sso-spnego``。
    在安装之前，即使设置 ``sso.type=spnego``\ ，对 ``/sso/`` 的请求也只会重定向回登录页面。
 
 Windows集成认证的工作原理
@@ -291,7 +291,7 @@ LDAP配置
 ========
 
 需要LDAP配置来获取通过Windows集成认证进行身份验证的用户的组信息。
-在 |Fess| 管理界面的「系统」→「通用」中配置LDAP设置。
+在 |Fess| 管理界面的“系统”→“通用”中配置LDAP设置。
 
 .. list-table::
    :header-rows: 1
@@ -316,7 +316,7 @@ LDAP配置
 
 .. note::
    |Fess| 只读取用户 ``memberOf`` 属性的一层，因此默认不会展开嵌套组（作为其他组成员的组）。
-   若要反映 AD 的嵌套组，请在管理界面「系统」→「通用」的「组过滤器」（``ldap.group.filter``）
+   若要反映 AD 的嵌套组，请在管理界面“系统”→“通用”的“组过滤器”（``ldap.group.filter``）
    中设置 ``(member:1.2.840.113556.1.4.1941:=%s)``。该展开在登录后异步执行，
    因此审计日志的登录记录中只包含展开前的组。
 

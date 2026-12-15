@@ -62,7 +62,7 @@
 
 1. **从管理界面备份**
 
-   登录管理界面，点击「系统信息」→「备份」。
+   登录管理界面，点击“系统信息”→“备份”。
 
    备份页面按条目列出以下配置数据。点击各行下载（不是单个 ZIP 文件，而是按条目分别下载的独立文件。由于没有批量下载功能，需要将所需项目逐一下载）。
 
@@ -82,7 +82,7 @@
    .. note::
 
       搜索日志、点击日志等日志数据（``search_log.ndjson``、``click_log.ndjson``、
-      ``favorite_log.ndjson``、``user_info.ndjson``；15.9 中还会显示 ``chat_log.ndjson``）也可从同一页面下载。如果仅备份配置，则不需要下载这些文件。另外，这些 ``*.ndjson`` 文件无法通过备份页面的上传功能重新导入恢复（请参阅「回滚步骤」）。
+      ``favorite_log.ndjson``、``user_info.ndjson``；15.9 中还会显示 ``chat_log.ndjson``）也可从同一页面下载。如果仅备份配置，则不需要下载这些文件。另外，这些 ``*.ndjson`` 文件无法通过备份页面的上传功能重新导入恢复（请参阅“回滚步骤”）。
 
 2. **备份配置文件**
 
@@ -340,7 +340,7 @@ Docker 版
 .. note::
 
    本步骤适用于 ZIP 版及 RPM/DEB 版中手动运维 OpenSearch 的情况。对于 Docker 版，在步骤 3 中获取新镜像时，OpenSearch 和插件也会一并更新，因此无需执行本步骤，前提是 Compose 文件来自 15.11 标签（与步骤 3 相同，为 ``v15.11.0``）。如果 Compose 文件仍停留在 15.9 标签，镜像会保持为 |Fess| 15.9.0 和 OpenSearch 3.9.0；请同时更改两者的镜像标签（或使用 15.11 的文件），因为不同版本的 |Fess| 和 OpenSearch
-   不是受支持的组合。卷名不会改变，因此 OpenSearch 3.9.0 的卷无需任何迁移步骤即可在 3.10.1 下启动。此变更是单向的：回退请参阅「回滚步骤」。
+   不是受支持的组合。卷名不会改变，因此 OpenSearch 3.9.0 的卷无需任何迁移步骤即可在 3.10.1 下启动。此变更是单向的：回退请参阅“回滚步骤”。
 
 .. important::
 
@@ -351,14 +351,14 @@ Docker 版
    - **minimal 发行版不包含该插件，会导致索引新建失败，\ |Fess| 无法启动。**
    - 索引设置中还会始终发送 ``knn.derived_source.enabled``。无法识别该配置的旧版本 OpenSearch，无论是否安装 k-NN 插件，索引创建都会失败。
 
-   详情请参阅 :doc:`../config/search-semantic` 中的「前提条件」。
+   详情请参阅 :doc:`../config/search-semantic` 中的“前提条件”。
 
 .. warning::
 
    OpenSearch 的主版本升级需要谨慎进行。可能会出现索引兼容性问题。
    |Fess| 14.x 对应 OpenSearch 2.x 系列，因此从 14.x 升级时必然属于这种情况。
 
-   在 OpenSearch 3.10.1 上创建的快照无法恢复到 OpenSearch 3.9.x 及更早版本，并且 OpenSearch 3.9.x 无法在已被 3.10.1 节点打开过的数据目录上启动。请保留升级前创建的快照，以备回滚（请参阅「回滚步骤」）。
+   在 OpenSearch 3.10.1 上创建的快照无法恢复到 OpenSearch 3.9.x 及更早版本，并且 OpenSearch 3.9.x 无法在已被 3.10.1 节点打开过的数据目录上启动。请保留升级前创建的快照，以备回滚（请参阅“回滚步骤”）。
 
    |Fess| 15.11 不会检查所运行的 OpenSearch 3.x 版本：据观察，15.10 可以在未升级的 OpenSearch 3.9.0
    上启动并搜索，而 ``bin/fess-setup check`` 只在集群中的节点运行不同版本时才发出警告。该组合不受支持。OpenSearch 的 |Fess| 插件必须针对其所运行的 OpenSearch 版本构建（|Fess| 15.11 对应 3.10.1）。
@@ -437,12 +437,12 @@ Docker 版
 
    3. 在移动后的主目录的 ``config/opensearch.yml`` 中，将 ``configsync.config_path`` 改回旧的绝对路径（``$OLD/config/dictionary`` 的完整路径，而不是变量）。|Fess| 的 ``FESS_DICTIONARY_PATH``
       请不要使用旧的绝对路径，而是设置为以 OpenSearch 配置目录为基准的相对路径 ``FESS_DICTIONARY_PATH=dictionary/``
-      （带末尾的斜杠）。如果保持旧的绝对路径，步骤 7 的「重新索引」重新创建的每个索引都会再次记录绝对路径的 ``*_path`` 设置；使用 ``dictionary/`` 时，新索引记录的是相对路径，与旧索引并存时为绿色且可以搜索。用 15.11 的 ``bin/fess-setup install opensearch`` 全新安装时也会设置 ``dictionary/``。请显式设置它（环境变量或 ``bin/fess.in.sh``），因为 ``bin/fess.in.sh``
+      （带末尾的斜杠）。如果保持旧的绝对路径，步骤 7 的“重新索引”重新创建的每个索引都会再次记录绝对路径的 ``*_path`` 设置；使用 ``dictionary/`` 时，新索引记录的是相对路径，与旧索引并存时为绿色且可以搜索。用 15.11 的 ``bin/fess-setup install opensearch`` 全新安装时也会设置 ``dictionary/``。请显式设置它（环境变量或 ``bin/fess.in.sh``），因为 ``bin/fess.in.sh``
       只会对位于 |Fess| 目录下 ``opensearch/`` 中的 OpenSearch 自行设置它：如果在步骤 3（ZIP 版的第 2 步）中复制了 15.9.0 的
-      ``bin/fess.in.sh`` 且没有进行任何设置，在这种布局下 ``FESS_DICTIONARY_PATH`` 不会被设置，步骤 7 的「重新索引」会记录 ``Failed to create index`` 且不创建任何索引。
+      ``bin/fess.in.sh`` 且没有进行任何设置，在这种布局下 ``FESS_DICTIONARY_PATH`` 不会被设置，步骤 7 的“重新索引”会记录 ``Failed to create index`` 且不创建任何索引。
 
-      步骤 7 的「重新索引」不会重新创建 ``fess_suggest_analyzer``，因此它会保留 15.9.0 的绝对路径 ``*_path`` 设置。要以相对路径重新创建它，请停止 |Fess|，删除 ``fess_suggest_analyzer``，然后以 ``FESS_DICTIONARY_PATH=dictionary/`` 启动 |Fess|：
-      |Fess| 会在启动时以相对路径重新创建它，在下一次运行「Suggest Indexer」作业之后，建议词功能即可正常工作。
+      步骤 7 的“重新索引”不会重新创建 ``fess_suggest_analyzer``，因此它会保留 15.9.0 的绝对路径 ``*_path`` 设置。要以相对路径重新创建它，请停止 |Fess|，删除 ``fess_suggest_analyzer``，然后以 ``FESS_DICTIONARY_PATH=dictionary/`` 启动 |Fess|：
+      |Fess| 会在启动时以相对路径重新创建它，在下一次运行“Suggest Indexer”作业之后，建议词功能即可正常工作。
 
    4. 从 ``$OLD`` 启动 OpenSearch，让它重试分配失败的分片（当集群因 OpenSearch 之前在其他路径下启动而为红色时需要这样做），然后确认健康状态::
 
@@ -505,7 +505,7 @@ Docker 版::
 
 4. **确认版本**
 
-   在管理界面点击「系统信息」→「配置信息」，确认「系统属性」中显示的
+   在管理界面点击“系统信息”→“配置信息”，确认“系统属性”中显示的
    ``fess.version`` 已更新为新版本。
 
 5. **确认搜索运行**
@@ -519,18 +519,18 @@ Docker 版::
 
 .. note::
 
-   以下步骤只是重新执行爬取，并不会更新索引映射（字段定义）。如果需要进行会更新映射的重新索引——例如要新启用分块向量搜索（语义搜索）时——请在管理界面的「系统信息」→「维护」中单独运行「重新索引」。详情请参阅 :ref:`semantic-search-migration`\ （:doc:`../config/search-semantic`）。
+   以下步骤只是重新执行爬取，并不会更新索引映射（字段定义）。如果需要进行会更新映射的重新索引——例如要新启用分块向量搜索（语义搜索）时——请在管理界面的“系统信息”→“维护”中单独运行“重新索引”。详情请参阅 :ref:`semantic-search-migration`\ （:doc:`../config/search-semantic`）。
 
    如果继续使用由 15.8 或更早版本创建的文档索引，另请参阅 :ref:`upgrade-reindex-new-fields`。
 
 .. warning::
 
-   OpenSearch 3.9.0 及更高版本（包括 15.11 使用的 3.10.1）会拒绝 15.8 曾接受的字典条目，例如重复保存的同一条 ``mapping`` 条目，或含有空格的 ``kuromoji`` 词元。存在此类条目时，「重新索引」不会创建新的文档索引：``fess.log``
-   中只会输出 ``Failed to create index``，旧索引继续提供搜索。请在「系统」→「字典」下载字典，删除重复或无效的行后重新上传，然后再次运行「重新索引」。15.11 不再保存的条目请参阅
+   OpenSearch 3.9.0 及更高版本（包括 15.11 使用的 3.10.1）会拒绝 15.8 曾接受的字典条目，例如重复保存的同一条 ``mapping`` 条目，或含有空格的 ``kuromoji`` 词元。存在此类条目时，“重新索引”不会创建新的文档索引：``fess.log``
+   中只会输出 ``Failed to create index``，旧索引继续提供搜索。请在“系统”→“字典”下载字典，删除重复或无效的行后重新上传，然后再次运行“重新索引”。15.11 不再保存的条目请参阅
    :ref:`upgrade-159-api-requests`。
 
 1. 确认现有爬取计划
-2. 从「系统」→「调度器」执行「Default Crawler」
+2. 从“系统”→“调度器”执行“Default Crawler”
 3. 等待爬取完成
 4. 确认搜索结果
 
@@ -655,7 +655,7 @@ AI 摘要是 15.11 新增的 Experimental 功能，默认禁用。``POST /api/v2
 
 在不包含于 ``rate.limit.trusted.proxies`` 的反向代理之后，所有请求都会以代理的地址记录。要记录原始客户端的地址，请将代理的地址添加到 ``rate.limit.trusted.proxies`` 中。
 
-如果来自不包含在 ``rate.limit.trusted.proxies`` 中的地址的请求带有 ``X-Forwarded-For`` 或 ``X-Real-IP``，15.11 会向 ``fess.log`` 输出一条警告，其中包含来源的地址和 ``rate.limit.trusted.proxies``。该警告在启动后只输出一次，而不是每个请求都输出，因此只会显示第一个这样的地址，并且不包含该请求头的值。该请求头仍会被忽略，所以除日志外没有任何变化。由于登录表单使用相同的限制（参见下文的「登录表单的次数限制」），这类代理之后的所有客户端都会被算作同一个地址，一旦登录失败次数达到限制，这些客户端的登录都会被拒绝。如果看到该警告，请将代理的地址添加到 ``rate.limit.trusted.proxies`` 中。
+如果来自不包含在 ``rate.limit.trusted.proxies`` 中的地址的请求带有 ``X-Forwarded-For`` 或 ``X-Real-IP``，15.11 会向 ``fess.log`` 输出一条警告，其中包含来源的地址和 ``rate.limit.trusted.proxies``。该警告在启动后只输出一次，而不是每个请求都输出，因此只会显示第一个这样的地址，并且不包含该请求头的值。该请求头仍会被忽略，所以除日志外没有任何变化。由于登录表单使用相同的限制（参见下文的“登录表单的次数限制”），这类代理之后的所有客户端都会被算作同一个地址，一旦登录失败次数达到限制，这些客户端的登录都会被拒绝。如果看到该警告，请将代理的地址添加到 ``rate.limit.trusted.proxies`` 中。
 
 .. _upgrade-1510-cipher-key:
 
@@ -761,7 +761,7 @@ robots.txt 中的 Request-rate 和 Visit-time
 
     search.result.link.schemes=http,https,ftp,ftps,file,smb,smb1,storage,s3,gcs
 
-URL 的协议不在列表中的搜索结果不会成为链接。对于经过「显示」路径映射之后 URL 的协议不在列表中的文档，``/go/`` 返回 ``404`` （并向 ``fess.log`` 输出警告）。直到 15.9，``/go/`` 会重定向到「显示」路径映射生成的您自己的协议（例如 ``hammerspoon://``）。如果您使用这样的协议，请将其不带冒号添加到 ``search.result.link.schemes`` 中。请不要添加 ``javascript``、``data`` 或 ``vbscript``。值为空表示不允许任何协议。格式和行为请参见 :ref:`search-result-link-schemes`。
+URL 的协议不在列表中的搜索结果不会成为链接。对于经过“显示”路径映射之后 URL 的协议不在列表中的文档，``/go/`` 返回 ``404`` （并向 ``fess.log`` 输出警告）。直到 15.9，``/go/`` 会重定向到“显示”路径映射生成的您自己的协议（例如 ``hammerspoon://``）。如果您使用这样的协议，请将其不带冒号添加到 ``search.result.link.schemes`` 中。请不要添加 ``javascript``、``data`` 或 ``vbscript``。值为空表示不允许任何协议。格式和行为请参见 :ref:`search-result-link-schemes`。
 
 .. _upgrade-1510-session-index:
 
@@ -786,13 +786,13 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 管理界面和主题的库
 ------------------
 
-15.11 的管理界面不再内置 Bootstrap、AdminLTE、jQuery、Popper、moment.js、日期和时间选择器以及表单验证库。它使用自己的 ``css/admin/admin.css`` 和 ``js/admin/admin.js`` （原生 JavaScript）以及 Font Awesome 7 Free，并遵循操作系统的深色或浅色设置。数据和设置不受影响。如果您添加了依赖已移除库的管理界面、主题调整或脚本，请修改它们：在管理界面中，``$``、``jQuery``、``moment``、``.modal()``、``.tooltip()``、``.daterangepicker()`` 和 ``.timepicker()`` 均未定义。Bootstrap 的 ``data-toggle`` （``modal``、``collapse``、``tab``）、``data-target`` 和 ``data-dismiss="modal"`` 属性仍然可用，工具提示是浏览器的 ``title`` 文本，``admin.css`` 未定义的 Bootstrap 类没有任何效果。「搜索日志」页面的期间由浏览器的两个日期时间输入框指定；发送给服务器的值不变。
+15.11 的管理界面不再内置 Bootstrap、AdminLTE、jQuery、Popper、moment.js、日期和时间选择器以及表单验证库。它使用自己的 ``css/admin/admin.css`` 和 ``js/admin/admin.js`` （原生 JavaScript）以及 Font Awesome 7 Free，并遵循操作系统的深色或浅色设置。数据和设置不受影响。如果您添加了依赖已移除库的管理界面、主题调整或脚本，请修改它们：在管理界面中，``$``、``jQuery``、``moment``、``.modal()``、``.tooltip()``、``.daterangepicker()`` 和 ``.timepicker()`` 均未定义。Bootstrap 的 ``data-toggle`` （``modal``、``collapse``、``tab``）、``data-target`` 和 ``data-dismiss="modal"`` 属性仍然可用，工具提示是浏览器的 ``title`` 文本，``admin.css`` 未定义的 Bootstrap 类没有任何效果。“搜索日志”页面的期间由浏览器的两个日期时间输入框指定；发送给服务器的值不变。
 
 搜索主题不再从 Web 应用程序的根目录获取 Bootstrap、Popper 和 Font Awesome。``css/bootstrap.min.css``、``css/font-awesome.min.css``、``css/fonts/``、``js/bootstrap.min.js`` 和 ``js/popper.min.js`` 已被删除，访问时返回 ``404``。内置主题 ``bootstrap`` 在 ``themes/bootstrap/assets/vendor/`` 下带有自己的副本（Bootstrap 5.3.9、Popper 2.11.8、Font Awesome Free 7.3.1），``fess-themes`` 仓库中显示图标的主题也是如此。Font Awesome 7 沿用版本 5 和 6 的图标名称，并在加载 ``v4-shims.min.css`` 后也显示旧的 ``-o`` 名称（``fa fa-star-o``），只附带 ``woff2`` 字体。
 
 仍链接已删除文件的主题会丢失样式、脚本或图标。在 15.9 中自行创建或上传的主题，按升级步骤复制到 15.11 时也是如此（参见 :doc:`../dev/theme-development`）：
 
-- 对于 |Fess| 项目发布的主题，请安装包含 Font Awesome 7 的 15.11 版构建（``bin/fess-setup install theme <name>``，或在「系统」→「主题」→「安装」中选择列表里最新的版本）。
+- 对于 |Fess| 项目发布的主题，请安装包含 Font Awesome 7 的 15.11 版构建（``bin/fess-setup install theme <name>``，或在“系统”→“主题”→“安装”中选择列表里最新的版本）。
 - 对于自己的主题，请将这些库复制到主题内（例如 ``assets/vendor/`` 下），并在 ``index.html`` 中以 ``{{themePath}}/assets/vendor/...`` 的形式链接。
 
 .. _upgrade-1510-suggest-candidates:
@@ -802,20 +802,20 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 
 15.10 会将日语文档中相邻名词的连续序列（复合词，例如 ``新型コロナ`` 或 ``健康診断``）添加到建议候选词中，并且不再将无意义的片段作为候选词：仅由促音和长音符号组成的词、不含字母或数字的词、``なかっ`` 这样的形容词活用形，以及在语言为 ``ja`` 或未设置的文档中的单个 ASCII 字母或数字、单个平假名或片假名。详情请参见 :doc:`../admin/suggest-guide`。
 
-升级时无需任何操作。15.9 创建的建议索引会原样使用，直到下一次运行「Suggest Indexer」作业（默认每天 12:00 运行；也可以从 [系统 > 调度器] 立即启动）。该作业会使用新的候选词构建新索引并切换到新索引。排除词汇和追加词汇会像以前一样根据各自的配置注册到新索引中，因此会被保留。无需清除建议数据。
+升级时无需任何操作。15.9 创建的建议索引会原样使用，直到下一次运行“Suggest Indexer”作业（默认每天 12:00 运行；也可以从 [系统 > 调度器] 立即启动）。该作业会使用新的候选词构建新索引并切换到新索引。排除词汇和追加词汇会像以前一样根据各自的配置注册到新索引中，因此会被保留。无需清除建议数据。
 
-要恢复 15.9 的候选词，请将以下三个选项添加到 ``FESS_JAVA_OPTS``，重启 |Fess|，然后运行「Suggest Indexer」作业。
+要恢复 15.9 的候选词，请将以下三个选项添加到 ``FESS_JAVA_OPTS``，重启 |Fess|，然后运行“Suggest Indexer”作业。
 
 ::
 
     -Dfess.suggest.compound.enabled=false -Dfess.suggest.fragment.filter.enabled=false -Dfess.suggest.fragment.inflection.enabled=false
 
-``fess.suggest.fragment.inflection.enabled`` 不依赖于 ``fess.suggest.fragment.filter.enabled``，因此如果不同时设置它，形容词活用形仍会被排除。这些选项由添加搜索日志候选词的 Web 应用程序和「Suggest Indexer」作业的进程使用；|Fess| 会将 Web 应用程序的 ``-Dfess.suggest.*`` 选项传递给该进程。
+``fess.suggest.fragment.inflection.enabled`` 不依赖于 ``fess.suggest.fragment.filter.enabled``，因此如果不同时设置它，形容词活用形仍会被排除。这些选项由添加搜索日志候选词的 Web 应用程序和“Suggest Indexer”作业的进程使用；|Fess| 会将 Web 应用程序的 ``-Dfess.suggest.*`` 选项传递给该进程。
 
 其他行为变更
 ------------
 
-- 管理界面「搜索」和「爬网信息」中的「删除全部」需要编辑角色（``admin-searchlist``、``admin-crawlinginfo``）。直到 15.9，只是页面上不显示按钮，仅拥有查看角色（带有 ``-view`` 的角色）的用户发出的请求也会被接受。
+- 管理界面“搜索”和“爬网信息”中的“删除全部”需要编辑角色（``admin-searchlist``、``admin-crawlinginfo``）。直到 15.9，只是页面上不显示按钮，仅拥有查看角色（带有 ``-view`` 的角色）的用户发出的请求也会被接受。
 - 映射字典的条目必须填写转换后的值（``output``）。直到 15.9，省略它时管理界面和管理 API 也会接受，并且不保存任何内容。
 - 在搜索中，用双引号括起来的单个词（如 ``"less"``）只匹配该词。直到 15.9，长度不少于 ``query.boost.fuzzy.min.length`` （默认值为 ``4``）的词还会附加模糊匹配条件，因此包含 ``fess`` 的文档也会匹配 ``"less"``。不带引号的词和指定了字段的词（如 ``content:"less"``）不变。
 - 搜索时，``fields.<name>`` 参数的值（例如 ``fields.label=a"b``）作为一个值放入查询，其中的 ``\`` 和 ``"`` 由 |Fess| 转义。自行转义了引号的客户端（``fields.label=a\"b``）在 15.9 之前会得到引号，因为查询解析器会去掉反斜杠；15.11 中反斜杠作为值的字符保留，因此请直接发送未转义的值。``x" OR label:"other`` 这样的值是一个值，不能添加条件。搜索查询 ``q`` 中没有配对的 ``"`` （例如 ``5" pipe``）不再以错误页面结束：会对引号转义后重试搜索。``ex_q`` 是查询语法，不会被转义。
@@ -901,7 +901,7 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过「�
 
 对于仅由字母构成的标识符，如需避免这种情况，请执行以下任一操作。
 
-- 用双引号括起该词（``"ABCD"``）。用双引号括起来的单个词会被当作短语，只匹配该词（参见上文「其他行为变更」）。
+- 用双引号括起该词（``"ABCD"``）。用双引号括起来的单个词会被当作短语，只匹配该词（参见上文“其他行为变更”）。
 - 若要在所有搜索中取消隐式模糊匹配条件，请在 ``fess_config.properties`` 中设置 ``query.boost.fuzzy.min.length=-1`` 并重启 |Fess|。
 
 如果希望含有数字的搜索词也附加隐式模糊匹配条件（标识符将再次匹配拼写相近的标识符），请将 ``query.boost.fuzzy.digit.enabled`` 设置为 ``true``\ （默认值 ``false``）。此时上述避免方法也同样适用于这类标识符。
@@ -1044,8 +1044,8 @@ LDAP 的角色 OU 与嵌套组
 从 15.8 升级到 15.11
 ====================
 
-若从 15.8 升级，以下为不向后兼容的变更。若从 15.7 及更早版本升级，这些变更同样适用：请阅读从「内置 OpenSearch 的移除」到「将新字段和假名规范化应用到现有文档索引」的所有小节（内置
-OpenSearch、脚本引擎、S3 与 SSO 插件、Index Exporter 作业等），以及本页末尾的「按功能划分的迁移工作」。
+若从 15.8 升级，以下为不向后兼容的变更。若从 15.7 及更早版本升级，这些变更同样适用：请阅读从“内置 OpenSearch 的移除”到“将新字段和假名规范化应用到现有文档索引”的所有小节（内置
+OpenSearch、脚本引擎、S3 与 SSO 插件、Index Exporter 作业等），以及本页末尾的“按功能划分的迁移工作”。
 
 内置 OpenSearch 的移除
 ----------------------
@@ -1069,7 +1069,7 @@ Docker）。
 
 .. warning::
 
-   使用内置 OpenSearch 运行时的索引数据无法继承。请新建外部 OpenSearch 服务器，通过管理界面的「备份」迁移配置后重新爬取。备份包含爬取配置、用户和日志，**不包含已爬取的文档**。
+   使用内置 OpenSearch 运行时的索引数据无法继承。请新建外部 OpenSearch 服务器，通过管理界面的“备份”迁移配置后重新爬取。备份包含爬取配置、用户和日志，**不包含已爬取的文档**。
 
 .. note::
 
@@ -1086,7 +1086,7 @@ Playwright 爬虫移至插件
 Playwright 爬虫及其使用的 Node.js 可执行文件不再包含在发行包中。在 ``fess-15.8.0.zip``\ （457.1 MiB）中，包含 Node.js 可执行文件的 Playwright 驱动包占用了 204.3 MiB。
 
 如果爬取配置的设置参数中指定了 Playwright 客户端（例如
-``client.crawlerClients=playwright:http://.*``），请同时安装插件与 Node.js。插件也可以从管理界面的「系统 > 插件」页面安装。``bin/fess.in.sh`` 会检测 Node.js
+``client.crawlerClients=playwright:http://.*``），请同时安装插件与 Node.js。插件也可以从管理界面的“系统 > 插件”页面安装。``bin/fess.in.sh`` 会检测 Node.js
 的安装位置并设置 ``PLAYWRIGHT_NODEJS_PATH``。
 
 ::
@@ -1105,7 +1105,7 @@ Google Cloud Storage 移至插件
 -----------------------------
 
 Google Cloud Storage 的 SDK 不再包含在发行包中，``gcs://`` 爬取与 ``gcs`` 存储类型改由
-``fess-storage-gcs`` 插件提供。请从管理界面的「系统 > 插件」页面安装，或执行以下命令。
+``fess-storage-gcs`` 插件提供。请从管理界面的“系统 > 插件”页面安装，或执行以下命令。
 
 ::
 
@@ -1122,7 +1122,7 @@ Amazon S3 移至插件
 ------------------
 
 AWS SDK 不再包含在发行包中，``s3://`` 爬取与 ``s3``、``s3_compat`` 存储类型改由
-``fess-storage-s3`` 插件提供。请从管理界面的「系统 > 插件」页面安装，或执行以下命令。
+``fess-storage-s3`` 插件提供。请从管理界面的“系统 > 插件”页面安装，或执行以下命令。
 
 ::
 
@@ -1141,14 +1141,14 @@ SSO 认证移至插件
 四种 SSO 认证均不再包含在发行包中，每个 ``sso.type`` 取值改由各自的插件提供，插件中同时附带所需的认证库：``saml`` 对应 ``fess-sso-saml``，``spnego`` 对应
 ``fess-sso-spnego``，``entraid``\ （旧名 ``aad`` 亦同）对应 ``fess-sso-entraid``，
 ``oic`` 对应 ``fess-sso-oidc``。请注意最后一组：插件名为 ``fess-sso-oidc``，而
-``sso.type`` 的取值仍为 ``oic``，两者不一致的地方仅此一处。请从管理界面的「系统 > 插件」页面安装所需的插件，或执行以下命令。
+``sso.type`` 的取值仍为 ``oic``，两者不一致的地方仅此一处。请从管理界面的“系统 > 插件”页面安装所需的插件，或执行以下命令。
 
 ::
 
     $ bin/fess-setup install plugin fess-sso-saml
 
 ``sso.type`` 与 ``saml.*``、``spnego.*``、``entraid.*``、``aad.*``、``oic.*``
-各项位于 ``WEB-INF/conf/system.properties``，因此设置值会保留下来。管理界面「系统」→「通用」也仍将四种类型全部列为选项，设置项也保留。这是因为插件无法提供 JSP，因此该页面不会提示插件尚未安装。
+各项位于 ``WEB-INF/conf/system.properties``，因此设置值会保留下来。管理界面“系统”→“通用”也仍将四种类型全部列为选项，设置项也保留。这是因为插件无法提供 JSP，因此该页面不会提示插件尚未安装。
 
 安装插件之前，对 ``/sso/`` 的请求会被重定向回登录页面，页面上会提示 SSO 登录失败，无法通过 SSO 登录。15.11 会将包含所查找的组件名与提供方插件名的警告记录到 ``fess.log``；
 15.8 之前在任何日志级别下都不会输出任何内容。
@@ -1178,19 +1178,19 @@ SSO 认证移至插件
 
 - 以 ``groovy`` 保存的计划作业。
   **15.8 自动注册的作业也属于这种情况。**\ Default Crawler、Suggest Indexer、Config Reloader、
-  Log Aggregator、Doc Purger 等内置作业都以 ``groovy`` 保存，而 15.11 启动时只会添加尚不存在的内置作业，因此不会改动它们。这些作业每次按计划触发都会失败，Default Crawler 也不再进行爬取。大多数内置作业的「日志记录」处于关闭状态，因此失败不会出现在作业日志中，只会在 ``fess.log``
+  Log Aggregator、Doc Purger 等内置作业都以 ``groovy`` 保存，而 15.11 启动时只会添加尚不存在的内置作业，因此不会改动它们。这些作业每次按计划触发都会失败，Default Crawler 也不再进行爬取。大多数内置作业的“日志记录”处于关闭状态，因此失败不会出现在作业日志中，只会在 ``fess.log``
   中留下 ``Failed to execute job`` 警告。
-- 在「配置参数」中编写了字段脚本（``field.script.<字段名>``）的 Web 爬取配置和文件爬取配置。该配置的所有文档都会因 ``ScriptEngineException`` 失败并记录为失败 URL，而爬取作业本身仍会正常结束。
-- 设置了「脚本」的数据存储配置。除参数名本身以外的值无法求值。请参阅
+- 在“配置参数”中编写了字段脚本（``field.script.<字段名>``）的 Web 爬取配置和文件爬取配置。该配置的所有文档都会因 ``ScriptEngineException`` 失败并记录为失败 URL，而爬取作业本身仍会正常结束。
+- 设置了“脚本”的数据存储配置。除参数名本身以外的值无法求值。请参阅
   :doc:`../config/datastore/ds-overview`。
 - 文档提升规则。该规则不会提升任何文档。
-- 「替换」以 ``groovy:`` 开头的路径映射。该映射不会被应用，URL 保持不变。
+- “替换”以 ``groovy:`` 开头的路径映射。该映射不会被应用，URL 保持不变。
 
 首次启动后，请在 ``fess.log`` 中查找以
 ``Settings use the script engine groovy, which is not registered`` 开头的警告。\ |Fess| 会在启动时检查一次上述设置，并按类型输出使用了没有任何插件提供的引擎的设置数量。如果从 15.8 沿用的
 ``fess_config.properties`` 中仍为 ``job.default.script=groovy``，警告中也会列出该项，此时升级后新建的作业同样会使用 Groovy（参阅 :ref:`upgrade-159-carried-over-config`）。请采用以下任一方式处理：
 
-- 安装该插件并重启 |Fess|。已保存的 Groovy 脚本可原样运行，警告也不再输出。也可以在管理界面「系统」→「插件」中安装该插件。
+- 安装该插件并重启 |Fess|。已保存的 Groovy 脚本可原样运行，警告也不再输出。也可以在管理界面“系统”→“插件”中安装该插件。
 
   ::
 
@@ -1198,7 +1198,7 @@ SSO 认证移至插件
 
 - 将各设置改用 JavaScript。先改写只有 Groovy 才接受的语法，再选择 JavaScript：
 
-  - 计划作业：在管理界面「系统」→「调度器」中将「执行方法」改为 ``javascript``。内置作业的脚本除以下两项外，原样即是有效的 JavaScript：Thumbnail Purger 使用了 Groovy 的 ``long``
+  - 计划作业：在管理界面“系统”→“调度器”中将“执行方法”改为 ``javascript``。内置作业的脚本除以下两项外，原样即是有效的 JavaScript：Thumbnail Purger 使用了 Groovy 的 ``long``
     字面量 ``1000L``，在 JavaScript 中会成为语法错误（请写成 ``1000``）；Index Exporter
     需要进行 :ref:`upgrade-159-index-exporter` 中所述的修改。JavaScript 的数组字面量会自动转换为
     Java 的 ``String[]``，因此不再需要 Groovy 写法中的 ``as String[]``。
@@ -1207,10 +1207,10 @@ SSO 认证移至插件
 
         return container.getComponent("crawlJob").logLevel("info").webConfigIds(["1", "2"]).fileConfigIds(["1"]).dataConfigIds([]).execute(executor);
 
-  - Web 爬取配置和文件爬取配置：在「配置参数」中添加 ``config.script.type=javascript``。
-  - 数据存储配置：在「参数」中添加 ``script_type=javascript``。
-  - 文档提升规则：将「脚本类型」改为 ``javascript``。
-  - 路径映射：将「替换」的开头由 ``groovy:`` 改为 ``javascript:``。
+  - Web 爬取配置和文件爬取配置：在“配置参数”中添加 ``config.script.type=javascript``。
+  - 数据存储配置：在“参数”中添加 ``script_type=javascript``。
+  - 文档提升规则：将“脚本类型”改为 ``javascript``。
+  - 路径映射：将“替换”的开头由 ``groovy:`` 改为 ``javascript:``。
   - ``job.default.script``：在从 15.8 沿用的 ``fess_config.properties`` 中将其设置为
     ``javascript``。
 
@@ -1233,7 +1233,7 @@ Index Exporter 作业引用了已删除的包
 15.11 不再包含 ``org.opensearch`` 的类，作业脚本使用的查询构建器已移至
 ``org.codelibs.fesen.opensearch`` 下。15.8 为 Index Exporter 作业保存的脚本引用了
 ``org.opensearch.index.query.QueryBuilders``，而升级不会替换该脚本，因此即使安装了
-``fess-script-groovy``，该作业仍会失败。该作业内置时处于禁用状态且没有计划，因此只有在运行它时才会受到影响。请在管理界面「系统」→「调度器」中打开该作业，将脚本中的包改为 15.11 所用的包：
+``fess-script-groovy``，该作业仍会失败。该作业内置时处于禁用状态且没有计划，因此只有在运行它时才会受到影响。请在管理界面“系统”→“调度器”中打开该作业，将脚本中的包改为 15.11 所用的包：
 
 ::
 
@@ -1260,7 +1260,7 @@ Index Exporter 作业引用了已删除的包
    * - ``job.default.script``
      - ``groovy``
      - ``javascript``
-     - 在管理界面「系统」→「调度器」中新建的作业默认使用 ``groovy``，没有
+     - 在管理界面“系统”→“调度器”中新建的作业默认使用 ``groovy``，没有
        ``fess-script-groovy`` 插件时会失败。
    * - ``job.template.script``
      - 含 ``as String[]`` 的 Groovy 写法
@@ -1293,7 +1293,7 @@ Index Exporter 作业引用了已删除的包
    * - ``index.backup.log.targets``
      - ``click_log.ndjson,favorite_log.ndjson,search_log.ndjson,user_info.ndjson``
      - ``chat_log.ndjson,click_log.ndjson,favorite_log.ndjson,search_log.ndjson,user_info.ndjson``
-     - 「系统信息」→「备份」页面不会显示 ``chat_log.ndjson``。
+     - “系统信息”→“备份”页面不会显示 ``chat_log.ndjson``。
    * - ``index.export.exclude.fields``
      - ``cache``
      - ``cache,tag``
@@ -1396,16 +1396,16 @@ SMB 爬取一直以 jcifs 的默认值运行。15.11 传递新名称：
 升级时同样会进行切换。从未设置过默认主题的 15.8 环境，``system.properties`` 中没有
 ``theme.default``，因此升级后会显示主题；不会向配置写入任何内容，也不会输出任何日志。没有可以恢复 JSP 搜索界面的设置。如果在 15.8 中设置了默认主题，该设置会被保留；请安装该主题面向 15.11 的构建（``bin/fess-setup install theme <name>``），因为若默认主题指定的是未安装的主题，将回退到 ``bootstrap``，并在 ``fess.log`` 中输出警告。
 
-如果通过管理界面的「页面设计」或 JAR 主题插件修改过搜索界面的 JSP、CSS 或图片，这些修改将不再显示。请在主题中进行修改：按照 :ref:`theme-customize-bundled` 的说明复制内置主题并修改副本，或者从管理界面的「系统」→「主题」或使用 ``bin/fess-setup install theme <name>``
+如果通过管理界面的“页面设计”或 JAR 主题插件修改过搜索界面的 JSP、CSS 或图片，这些修改将不再显示。请在主题中进行修改：按照 :ref:`theme-customize-bundled` 的说明复制内置主题并修改副本，或者从管理界面的“系统”→“主题”或使用 ``bin/fess-setup install theme <name>``
 安装已发布的主题。按虚拟主机区分的外观现在是以虚拟主机命名的主题；参阅
 :doc:`../config/security-virtual-host`。
 
 以下两项也已不再提供。
 
-- 按虚拟主机区分的登录界面。在 15.8 之前，保存「系统」→「通用」时，包括登录界面在内的 JSP
+- 按虚拟主机区分的登录界面。在 15.8 之前，保存“系统”→“通用”时，包括登录界面在内的 JSP
   会被复制到 ``WEB-INF/view/<虚拟主机名>/``，可以按虚拟主机分别编辑。15.11 不再创建这些副本。登录界面（``/login/``）仍然是 JSP，但所有虚拟主机都显示共用的 ``WEB-INF/view/admin/login/``
   中的界面。以前复制的 JSP 不会被使用。
-- JAR 主题插件（``fess-theme-*``）。即使安装，它也只会作为种类为 ``jar`` 的通用 JAR 放置，界面不会改变。遗留的 JAR 可以在「系统」→「插件」页面或使用
+- JAR 主题插件（``fess-theme-*``）。即使安装，它也只会作为种类为 ``jar`` 的通用 JAR 放置，界面不会改变。遗留的 JAR 可以在“系统”→“插件”页面或使用
   ``bin/fess-setup remove plugin <name>`` 删除（参见 :doc:`../dev/theme-development`）。
 
 如果在 15.8 中曾在 JSP 的搜索结果中显示自定义字段，除了 ``query.additional.response.fields``
@@ -1455,7 +1455,7 @@ SMB 爬取一直以 jcifs 的默认值运行。15.11 传递新名称：
 
 搜索界面的 HTML 带有 ``X-Frame-Options: DENY``，以及包含 ``frame-ancestors 'none'`` 的 ``Content-Security-Policy``，因此其他页面无法将它放入框架中显示。15.8 的 JSP 搜索界面按 ``response.headers`` 的默认值发送 ``X-Frame-Options: SAMEORIGIN``，可以显示在同源页面的 ``iframe`` 中。如果已将搜索界面嵌入同源的 ``iframe``，请在 ``fess_config.properties`` 中把 ``theme.index.frame.ancestors`` （默认值 ``'none'``）设置为 ``'self'``。如需从其他源嵌入，请指定该源（参见 :doc:`../dev/theme-development`）。
 
-删除了管理界面的「页面设计」
+删除了管理界面的“页面设计”
 ----------------------------
 
 删除了管理界面中的 [系统 > 页面设计]。无法再从管理界面编辑搜索界面的 JSP、CSS 和图片。如需更改搜索界面的外观，请使用主题（参见 :ref:`theme-customize-bundled`）。
@@ -1533,7 +1533,7 @@ API 现在会拒绝的请求
 
 - 管理 API ``webauth`` 和 ``fileauth`` 的获取请求（``/api/admin/webauth/settings``、``/api/admin/webauth/setting/{id}`` 以及 ``fileauth`` 下相同的端点）不再返回已保存的密码。``PUT`` 时省略密码或发送空密码，将保留已保存的密码；发送非空密码则会替换。
 - 已登录的用户由会话识别，而不是由请求携带的 ``userCode`` 参数或 Cookie 识别（例如收藏 API）。匿名请求仍使用其携带的 ``userCode`` 参数或 Cookie，但属于已登录用户的代码会被忽略，客户端会获得自己的 ID。
-- 管理界面中「搜索」和「爬网信息」的「删除全部」需要编辑角色（``admin-searchlist``、``admin-crawlinginfo``）。仅拥有查看角色（带有 ``-view`` 后缀的角色）的用户的请求会被拒绝。
+- 管理界面中“搜索”和“爬网信息”的“删除全部”需要编辑角色（``admin-searchlist``、``admin-crawlinginfo``）。仅拥有查看角色（带有 ``-view`` 后缀的角色）的用户的请求会被拒绝。
 - 如果在 ``fess.xml`` 的 ``roleQueryHelper`` 中启用了 ``parameterKey``、``headerKey`` 或 ``cookieKey``，却没有设置 ``cipher``，并且值加密标志（``encryptedParameterValue``、``encryptedHeaderValue`` 或 ``encryptedCookieValue``）仍为默认值 ``true``，则 15.8 会把该值当作未加密的角色信息读取。15.11 会忽略该值，并在日志中输出一次警告。如果值已加密，请设置 ``cipher``；如果本意是接收未加密的值，请将该标志设为 ``false``。
 - ``Content-Type`` 中指定了 JVM 不认识的字符集（例如 ``charset=nope``）的请求，将按未指定字符集处理。此前 ``/api/v2/search`` 会返回 ``500`` （``internal_error``）。
 - 通过管理 API 上传或下载 ``kuromoji``、``mapping``、``stemmeroverride``、``synonym`` 字典失败时，消息现在会指明该字典。在 15.8 中，所有这些字典都显示“Protwords文件”。
@@ -1551,7 +1551,7 @@ CSV 数据存储会解析带引号的字段
 ------------------------------
 
 15.11 的 ``fess-ds-csv`` 插件默认会解释引号。``"山田, 太郎"`` 这样的字段会成为一列，而 15.8.0 的插件会在逗号处将其拆分。执行 ``bin/fess-setup upgrade plugins`` 之后，请检查读取含有带引号字段的
-CSV 文件的数据存储配置。要保持 15.8 的行为，请在「参数」中添加 ``quote_disabled=true``；请参阅 :doc:`../config/datastore/ds-csv`，其中也说明了引号不匹配时的行为。
+CSV 文件的数据存储配置。要保持 15.8 的行为，请在“参数”中添加 ``quote_disabled=true``；请参阅 :doc:`../config/datastore/ds-csv`，其中也说明了引号不匹配时的行为。
 
 .. _upgrade-reindex-new-fields:
 
@@ -1568,15 +1568,15 @@ CSV 文件的数据存储配置。要保持 15.8 的行为，请在「参数」�
   类型，而不是内置的不索引的 ``keyword``。使用该映射时条件请求仍可正常工作。
 - **假名异体和代替长音符号书写的破折号的规范化**\ （例如将 ``サ―バ－`` 视为与 ``サーバー`` 相同的词）：规则位于文档索引的分析设置和词典 ``mapping.txt`` 中，因此不会应用到现有索引。
 
-要同时应用两者，请在管理界面的「系统信息」→「维护」中启用「更新别名」和「重置字典」，然后运行「重新索引」。重新索引会将现有文档复制到新索引，因此无需重新爬取。
+要同时应用两者，请在管理界面的“系统信息”→“维护”中启用“更新别名”和“重置字典”，然后运行“重新索引”。重新索引会将现有文档复制到新索引，因此无需重新爬取。
 
 .. warning::
 
-   「重置字典」会用内置的词典文件覆盖 OpenSearch 端的词典。如果在管理界面的「字典」中编辑过同义词等，请事先下载，并在重新索引后重新应用：从下载的文件中删除重复或无效的条目（参阅步骤 7），上传后，在「系统信息」→「维护」的“重新加载文档索引”中单击 [重新加载]。在此之前，文档索引的分析器会继续使用内置的词典，恢复的同义词无论等待多久都不会匹配。在索引时生效的词典，还需要重新爬取文档；请参阅 :ref:`dict-apply-changes`。
+   “重置字典”会用内置的词典文件覆盖 OpenSearch 端的词典。如果在管理界面的“字典”中编辑过同义词等，请事先下载，并在重新索引后重新应用：从下载的文件中删除重复或无效的条目（参阅步骤 7），上传后，在“系统信息”→“维护”的“重新加载文档索引”中单击 [重新加载]。在此之前，文档索引的分析器会继续使用内置的词典，恢复的同义词无论等待多久都不会匹配。在索引时生效的词典，还需要重新爬取文档；请参阅 :ref:`dict-apply-changes`。
 
 .. note::
 
-   由 15.8 或更早版本索引的文件没有所有者和最后修改者的值。增量爬取不会重新获取未更改的文件，因此要添加这些值，请暂时禁用「系统」→「通用」中的「检查上次修改时间」后再进行爬取。
+   由 15.8 或更早版本索引的文件没有所有者和最后修改者的值。增量爬取不会重新获取未更改的文件，因此要添加这些值，请暂时禁用“系统”→“通用”中的“检查上次修改时间”后再进行爬取。
 
 
 按功能划分的迁移工作
@@ -1595,13 +1595,13 @@ CSV 文件的数据存储配置。要保持 15.8 的行为，请在「参数」�
 ---------------------------------------------
 
 自 15.6 起，AI 搜索模式（RAG Chat）功能已拆分为 ``fess-llm-ollama``、\ ``fess-llm-openai``、
-``fess-llm-gemini`` 等插件。请在管理界面「系统」→「插件」中安装与所使用的提供商对应的插件。15.9 还新增了面向 Amazon Bedrock 的
+``fess-llm-gemini`` 等插件。请在管理界面“系统”→“插件”中安装与所使用的提供商对应的插件。15.9 还新增了面向 Amazon Bedrock 的
 ``fess-llm-bedrock``。
 
 若此前使用过 SPNEGO（Windows 集成认证）
 ---------------------------------------
 
-自 15.8 起，如果客户端主体的 Kerberos 领域与服务器的领域不同，SPNEGO 登录将被拒绝。如果用户来自 AD 域树的子域或建立了信任关系的林，请在管理界面「系统」→「通用」或
+自 15.8 起，如果客户端主体的 Kerberos 领域与服务器的领域不同，SPNEGO 登录将被拒绝。如果用户来自 AD 域树的子域或建立了信任关系的林，请在管理界面“系统”→“通用”或
 ``app/WEB-INF/conf/system.properties`` 的 ``spnego.allowed.realms`` 中以逗号分隔列出这些领域。否则，在 15.7 之前能够登录的用户将因 ``Kerberos realm is not allowed`` 而被拒绝。详细内容请参阅 :doc:`../config/sso-spnego`。
 
 此外，15.8 中 ``spnego.allow.unsecure.basic`` 与 ``spnego.allow.localhost`` 的代码默认值也从
@@ -1610,9 +1610,9 @@ CSV 文件的数据存储配置。要保持 15.8 的行为，请在「参数」�
 
 .. warning::
 
-   代码默认值仅在该键不存在时才生效，而管理界面「系统」→「通用」每次保存都会写入所有
+   代码默认值仅在该键不存在时才生效，而管理界面“系统”→“通用”每次保存都会写入所有
    ``spnego.*`` 键。因此，在 15.7 中曾经在该页面上执行过更新的环境，仍然保存着
-   ``spnego.allow.unsecure.basic=true`` 与 ``spnego.allow.localhost=true``，升级到 15.11 并不会使其变得更严格：宽松的行为会被静默沿用，15.11 只会在 SPNEGO 初始化时向 ``fess.log`` 输出一条警告。请在管理界面「系统」→「通用」或 ``system.properties`` 中有意识地关闭这两项。其中 ``spnego.allow.localhost=true`` 更为危险：SPNEGO 库会把来自同一主机的请求以服务器的 OS 用户身份进行认证，完全不做 Kerberos 验证，在同一主机上部署反向代理时并不安全。
+   ``spnego.allow.unsecure.basic=true`` 与 ``spnego.allow.localhost=true``，升级到 15.11 并不会使其变得更严格：宽松的行为会被静默沿用，15.11 只会在 SPNEGO 初始化时向 ``fess.log`` 输出一条警告。请在管理界面“系统”→“通用”或 ``system.properties`` 中有意识地关闭这两项。其中 ``spnego.allow.localhost=true`` 更为危险：SPNEGO 库会把来自同一主机的请求以服务器的 OS 用户身份进行认证，完全不做 Kerberos 验证，在同一主机上部署反向代理时并不安全。
 
 .. _upgrade-159-saml:
 
@@ -1620,7 +1620,7 @@ CSV 文件的数据存储配置。要保持 15.8 的行为，请在「参数」�
 -----------------------------
 
 自 15.8 起，|Fess| 会将每个 SAML 响应与自身发出的 AuthnRequest 的 ID 进行绑定校验，因此 IdP 发起（未经请求的 unsolicited）的 SSO 无法再使用。从 IdP 门户（如 Okta 仪表板或
-Microsoft Entra ID 的「我的应用」）中的 |Fess| 磁贴发起的登录没有可匹配的 AuthnRequest，会被拒绝。在 15.7 之前它之所以可用，是因为 |Fess| 会将无法匹配的响应退回给 IdP，而 IdP 会立即返回一个经过请求的断言。如果要在 IdP 侧放置磁贴，请将其链接指向 |Fess| 的
+Microsoft Entra ID 的“我的应用”）中的 |Fess| 磁贴发起的登录没有可匹配的 AuthnRequest，会被拒绝。在 15.7 之前它之所以可用，是因为 |Fess| 会将无法匹配的响应退回给 IdP，而 IdP 会立即返回一个经过请求的断言。如果要在 IdP 侧放置磁贴，请将其链接指向 |Fess| 的
 ``/sso/`` 端点，使登录由 SP 发起。
 
 此外，IdP 通过跨站 POST 返回断言，因此必须将 ``tomcat_config.properties`` 中的
@@ -1668,7 +1668,7 @@ Graph。在解析完成之前——或解析未能完全成功时——用户拥
 在 15.7 之前，逗号之前部分相同的多个组会合并为同一个权限名称，因此 ``Sales, EMEA`` 与
 ``Sales, APAC`` 的成员可以读取对方的文档以及 ``Sales`` 组的文档。在 15.11 中，各自获得独立的权限名称，这种跨组访问不会再发生。
 
-作为代价，\ **以旧权限名称索引的文档将不再对该组的用户可见**。如果爬取设置的「权限」中配置了旧的权限名称，请更新为新的权限名称并重新爬取（或重新索引）。如果没有使用 CN 中包含逗号等转义字符的组，权限名称不会发生变化。
+作为代价，\ **以旧权限名称索引的文档将不再对该组的用户可见**。如果爬取设置的“权限”中配置了旧的权限名称，请更新为新的权限名称并重新爬取（或重新索引）。如果没有使用 CN 中包含逗号等转义字符的组，权限名称不会发生变化。
 
 ``ldap.role.search.user.enabled`` 的行为变更
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1792,7 +1792,7 @@ RPM/DEB 版的情况::
    2. 安装 OpenSearch 3.9.x（即旧 |Fess| 所使用的版本，15.9.0 对应 3.9.0）及针对同一版本构建的
       4 个插件（使用 :ref:`步骤 4：升级 OpenSearch <upgrade-opensearch>` 中的 URL，将
       ``3.10.1`` 替换为 ``3.9.0``；请先删除其他版本的插件），并使用 **空的数据目录**。请勿复制 3.10.1 的数据。词典目录和 ``configsync.config_path`` 请保持原样，位于相同的绝对路径。
-   3. 启动 OpenSearch 3.9.x，并按下文所述恢复升级前创建的快照（请参阅「步骤 1：数据备份」），包括删除插件在启动时创建的索引（``configsync``）。
+   3. 启动 OpenSearch 3.9.x，并按下文所述恢复升级前创建的快照（请参阅“步骤 1：数据备份”），包括删除插件在启动时创建的索引（``configsync``）。
 
    据观察，让 |Fess| 15.9.0 连接保留不动的 OpenSearch 3.10.1，在其上恢复快照之后可以启动并搜索，但这不是受支持的组合。
 
@@ -1841,7 +1841,7 @@ Docker 版中，请先切换回旧版本的 Compose 文件，再恢复卷中的�
 
 .. note::
 
-   从管理界面下载的配置数据，可在 |Fess| 启动后，通过「系统信息」→「备份」页面的上传功能重新导入并恢复。可以上传的文件仅限于
+   从管理界面下载的配置数据，可在 |Fess| 启动后，通过“系统信息”→“备份”页面的上传功能重新导入并恢复。可以上传的文件仅限于
    ``*.bulk``、以 ``system``\ 开头的 ``*.properties``、以 ``gsa``\ 开头的 ``*.xml``、以 ``fess``\ 开头的 ``*.json``、以 ``doc``\ 开头的 ``*.json``，且每次操作只能上传 1 个文件。搜索日志等 ``*.ndjson`` 文件不被接受，会导致错误。
 
 .. warning::

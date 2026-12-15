@@ -29,14 +29,14 @@ Git连接器提供从Git仓库获取文件并注册到
 插件安装
 ------------------------
 
-从管理界面的「系统」→「插件」进行安装。
+从管理界面的“系统”→“插件”进行安装。
 
 或者，详情请参阅 :doc:`../../admin/plugin-guide`。
 
 配置方法
 ========
 
-从管理界面的「爬虫」→「数据存储」→「新建」进行配置。
+从管理界面的“爬虫”→“数据存储”→“新建”进行配置。
 
 基本设置
 --------
@@ -191,10 +191,10 @@ GitHub Personal Access Token
 
 访问 https://github.com/settings/tokens:
 
-1. 点击「Generate new token」→「Generate new token (classic)」
+1. 点击“Generate new token”→“Generate new token (classic)”
 2. 输入令牌名称（例：Fess Crawler）
-3. 在范围中勾选「repo」
-4. 点击「Generate token」
+3. 在范围中勾选“repo”
+4. 点击“Generate token”
 5. 复制生成的令牌
 
 2. 将令牌设置为密码
@@ -215,8 +215,8 @@ GitLab Private Token
 GitLab的User Settings → Access Tokens：
 
 1. 输入令牌名称
-2. 在范围中勾选「read_repository」
-3. 点击「Create personal access token」
+2. 在范围中勾选“read_repository”
+3. 点击“Create personal access token”
 4. 复制生成的令牌
 
 2. 将令牌设置为密码
