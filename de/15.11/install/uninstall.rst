@@ -23,7 +23,7 @@ Erstellen Sie Backups der benötigten Daten:
 1. **Konfigurationsdaten**
 
    Download über die Verwaltungsseite unter „Systeminformationen“ → „Sicherung“.
-   Mit diesem Vorgang können Sie verschiedene Einstellungen (einschließlich der Crawl-Einstellungen) sowie Suchprotokolle gesammelt exportieren.
+   Mit diesem Vorgang können Sie verschiedene Einstellungen (einschließlich der Crawl-Einstellungen) sowie Suchprotokolle auf einmal exportieren.
 
 2. **Angepasste Konfigurationsdateien**
 
