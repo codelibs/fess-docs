@@ -749,7 +749,7 @@ Session Not Maintained
 
 **Check the following**:
 
-1. Is sessionId being sent correctly from the client?
+1. Is session_id being sent correctly from the client?
 2. Check the ``rag.chat.session.timeout.minutes`` setting
 3. Check session storage capacity
 

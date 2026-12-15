@@ -82,7 +82,7 @@
 
 
 関連項目
-========
+--------
 
 - :doc:`search-field`
 - :doc:`search-wildcard`

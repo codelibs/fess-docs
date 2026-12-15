@@ -60,7 +60,7 @@
 
 
 関連項目
-========
+--------
 
 - :doc:`search-wildcard`
 - :doc:`search-proximity`
