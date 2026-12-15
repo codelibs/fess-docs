@@ -148,7 +148,7 @@ Robot d'exploration
 Vérifier la dernière modification
 ::::::::::::::::::::::::::::::::::
 
-Active l'exploration différentielle.
+Active l'exploration incrémentale.
 
 Pour les URL HTTP/HTTPS, quand le ``Last-Modified`` de la réponse HEAD ne permet pas de décider
 (aucune date de modification dans l'index, pas de ``Last-Modified`` dans la réponse HEAD, ou un statut

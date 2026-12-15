@@ -107,7 +107,7 @@ Liste des paramètres
      - Extracteur de repli quand aucun motif MIME ne correspond (par défaut : ``tikaExtractor``)
    * - ``prev_commit_id``
      - Non
-     - ID du commit précédent (pour l'exploration différentielle). Mis à jour automatiquement après une exploration réussie
+     - ID du commit précédent (pour l'exploration incrémentale). Mis à jour automatiquement après une exploration réussie
    * - ``commit_id``
      - Non
      - ID de commit cible (par défaut : HEAD). Une branche ou un tag peut être spécifié (pour un tag, voir aussi « Spécification de branche » ci-dessous)
@@ -289,7 +289,7 @@ Types de fichiers spécifiques uniquement
     # Uniquement Markdown, YAML, JSON
     extractors=text/markdown:textExtractor,text/yaml:textExtractor,application/json:textExtractor,
 
-Exploration différentielle
+Exploration incrémentale
 ==========================
 
 Explorer uniquement les modifications depuis le dernier commit
@@ -506,7 +506,7 @@ Dépôts volumineux
 
 1. Limiter les fichiers cibles avec ``extractors``
 2. Filtrer des répertoires spécifiques avec le script
-3. Utiliser l'exploration différentielle (paramètre ``prev_commit_id``)
+3. Utiliser l'exploration incrémentale (paramètre ``prev_commit_id``)
 4. Ajuster l'intervalle d'exploration
 
 Spécification de branche

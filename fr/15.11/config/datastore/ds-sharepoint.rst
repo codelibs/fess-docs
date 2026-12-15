@@ -893,7 +893,7 @@ Script :
 Limitations
 ===========
 
-- **Aucune exploration incrémentale ou différentielle d'aucune sorte.** Il n'existe dans ce
+- **Aucune exploration incrémentale d'aucune sorte.** Il n'existe dans ce
   connecteur aucun jeton de changement, aucune delta-query, ni aucun filtrage « modifié
   depuis » - chaque exécution effectue un listing complet de chaque liste, dossier et
   fichier qu'elle est configurée pour atteindre. ``delete_old_docs`` contrôle uniquement

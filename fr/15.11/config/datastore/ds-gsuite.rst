@@ -70,7 +70,7 @@ Nouvelles fonctionnalités
   `Cible de l'exploration`_.
 - Les éléments des Drive partagés reçoivent désormais l'ACL correcte. Voir
   `Permissions et contrôle d'accès`_.
-- Exploration incrémentielle via le flux de modifications de Drive. Voir `Exploration incrémentielle`_.
+- Exploration incrémentale via le flux de modifications de Drive. Voir `Exploration incrémentale`_.
 - Limitation de débit avec un back-off exponentiel qui honore ``Retry-After``, et un Drive
   partagé ou un utilisateur en échec qui n'interrompt plus l'ensemble de l'exploration. Voir
   `Limitation de débit et nouvelles tentatives`_.
@@ -178,7 +178,7 @@ Liste des paramètres
      - ``query`` de l'Admin SDK utilisée pour restreindre les utilisateurs énumérés par ``crawl_target=users`` et ``crawl_target=both``. Par défaut : non défini (tous les utilisateurs du client).
    * - ``query``
      - Non
-     - Chaîne de requête de recherche de l'API Google Drive. N'est pas appliquée au flux de modifications utilisé par l'exploration incrémentielle.
+     - Chaîne de requête de recherche de l'API Google Drive. N'est pas appliquée au flux de modifications utilisé par l'exploration incrémentale.
    * - ``corpora``
      - Non
      - Corpus à rechercher. Par défaut : ``allDrives``. Utilisé uniquement par ``crawl_target=legacy``, il n'a donc aucun effet avec la cible par défaut : ``shared_drives`` liste chaque Drive avec ``drive`` et ``users`` liste chaque Mon Drive avec ``user``, les deux étant fixés.
@@ -187,7 +187,7 @@ Liste des paramètres
      - Espaces à rechercher (paramètre ``spaces`` de l'API Google Drive, par ex. ``drive``, ``appDataFolder``). Par défaut : non défini (valeur par défaut de l'API). Utilisé par ``crawl_target=legacy`` et ``users`` ; ignoré pour ``shared_drives``.
    * - ``fields``
      - Non
-     - Champs de fichier à demander à l'API Google Drive. La valeur par défaut n'est **pas** ``*``, mais une liste de champs explicite. Elle couvre tous les champs nécessaires au contexte de script, à la résolution des ACL, à l'URL d'index et à l'exploration incrémentielle ; un champ absent de cette liste vaut null dans le script d'exploration. Définissez ``fields=*`` pour demander tous les champs, comme dans les versions précédentes.
+     - Champs de fichier à demander à l'API Google Drive. La valeur par défaut n'est **pas** ``*``, mais une liste de champs explicite. Elle couvre tous les champs nécessaires au contexte de script, à la résolution des ACL, à l'URL d'index et à l'exploration incrémentale ; un champ absent de cette liste vaut null dans le script d'exploration. Définissez ``fields=*`` pour demander tous les champs, comme dans les versions précédentes.
    * - ``default_permissions``
      - Non
      - Permissions utilisées lorsque l'ACL Drive d'un document ne donne rien (séparées par des virgules, ex : ``{role}drive-users``). C'est une valeur de repli, et non un ajout : un document dont l'ACL peut être résolue reçoit uniquement cette ACL.
@@ -199,7 +199,7 @@ Liste des paramètres
      - Nombre de threads de traitement parallèle. Par défaut : ``1``
    * - ``incremental``
      - Non
-     - Indique s'il faut explorer via le flux de modifications de Drive au lieu de tout lister. Par défaut : ``false``. La valeur est lue directement dans le champ de paramètres de la configuration du magasin de données, avant le démarrage de l'exploration. Voir `Exploration incrémentielle`_.
+     - Indique s'il faut explorer via le flux de modifications de Drive au lieu de tout lister. Par défaut : ``false``. La valeur est lue directement dans le champ de paramètres de la configuration du magasin de données, avant le démarrage de l'exploration. Voir `Exploration incrémentale`_.
 
 Paramètres avancés
 ~~~~~~~~~~~~~~~~~~
@@ -259,7 +259,7 @@ Paramètres avancés
 
 .. note::
 
-   Lorsque l'exploration incrémentielle est activée, le connecteur réécrit ``start_page_tokens`` et
+   Lorsque l'exploration incrémentale est activée, le connecteur réécrit ``start_page_tokens`` et
    ``crawl_signature`` dans le champ de paramètres de la configuration du magasin de données. Ces
    valeurs sont gérées par le connecteur et apparaissent à côté des paramètres que vous
    définissez ; ne les modifiez pas. Les modifier ou les supprimer amène l'exécution
@@ -305,7 +305,7 @@ Les points suivants sont vérifiés au démarrage de l'exploration ; une combina
    n'a énuméré aucun Drive n'a pas réussi partiellement et ne doit pas pouvoir se déclarer
    réussi alors qu'il n'indexe rien.
 
-Exploration incrémentielle
+Exploration incrémentale
 --------------------------
 
 Définir ``incremental=true`` amène chaque portée — un Drive partagé, ou la vue d'un
@@ -321,11 +321,11 @@ de modifications est ancré pour l'exécution suivante.
 
 .. warning::
 
-   ``delete_old_docs`` est forcé à ``false`` pour toute exécution incrémentielle, et un
+   ``delete_old_docs`` est forcé à ``false`` pour toute exécution incrémentale, et un
    ``delete_old_docs=true`` explicite est écrasé plutôt qu'honoré (un avertissement est
    journalisé). La suppression des documents obsolètes efface tous les documents de la
    configuration que l'exploration courante n'a pas touchés, ce qui suppose une exploration complète ; une
-   exécution incrémentielle ne touche que les documents modifiés, si bien que cette
+   exécution incrémentale ne touche que les documents modifiés, si bien que cette
    suppression effacerait le reste de l'index.
 
    Pour supprimer les documents disparus de Drive, planifiez une configuration de magasin de données
@@ -959,7 +959,7 @@ Limitations
   Avec ``crawl_target=users`` ou ``both``, révoquer l'accès d'un utilisateur retire le
   document de l'index alors même qu'un autre utilisateur peut encore le lire. Il revient à
   la modification suivante de ce fichier, ou à la prochaine exploration complète.
-- Lorsqu'une portée retombe sur une exploration complète pendant une exécution incrémentielle, la
+- Lorsqu'une portée retombe sur une exploration complète pendant une exécution incrémentale, la
   suppression des documents obsolètes reste désactivée : les documents supprimés de Drive
   pendant qu'une portée n'était pas ancrée restent donc dans l'index. Le remède est une
   configuration distincte avec ``incremental=false``, dont l'exploration complète les élimine.
