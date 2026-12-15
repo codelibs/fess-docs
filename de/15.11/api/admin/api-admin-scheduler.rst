@@ -204,7 +204,7 @@ Feldbeschreibungen
      - Ausführungsskript. Die maximale Größe richtet sich nach ``form.admin.max.input.size`` in ``fess_config.properties``
    * - ``job_logging``
      - Nein
-     - Job-Protokollierung aktivieren (Zeichenkette)
+     - Jobprotokollierung aktivieren (Zeichenkette)
    * - ``crawler``
      - Nein
      - Ob es ein Crawler-Job ist (Zeichenkette)
@@ -360,14 +360,14 @@ Response-Felder
    * - Feld
      - Beschreibung
    * - ``job_log_id``
-     - Job-Protokoll-ID des gestarteten Jobs. Wird ausgegeben, wenn die Job-Protokollierung aktiviert ist. Ist die Job-Protokollierung deaktiviert, fehlt das Feld in der Antwort.
+     - Jobprotokoll-ID des gestarteten Jobs. Wird ausgegeben, wenn die Jobprotokollierung aktiviert ist. Ist die Jobprotokollierung deaktiviert, fehlt das Feld in der Antwort.
 
 Hinweise
 --------
 
 - Wenn der Job bereits läuft, schlägt der Start fehl und es wird ein Fehler zurückgegeben (``status`` ungleich ``0``).
 - Wenn der Job deaktiviert ist (``available`` ist nicht aktiviert), schlägt der Start ebenfalls fehl und es wird ein Fehler zurückgegeben.
-- ``job_log_id`` wird nur ausgegeben, wenn die Job-Protokollierung aktiviert ist (``job_logging`` ist aktiviert).
+- ``job_log_id`` wird nur ausgegeben, wenn die Jobprotokollierung aktiviert ist (``job_logging`` ist aktiviert).
 
 Job stoppen
 ===========
@@ -435,5 +435,5 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-joblog` - Job-Protokoll-API
+- :doc:`api-admin-joblog` - Jobprotokoll-API
 - :doc:`../../admin/scheduler-guide` - Scheduler-Verwaltungsanleitung

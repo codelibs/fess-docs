@@ -255,7 +255,7 @@ Besuchen Sie https://www.dropbox.com/developers/apps:
 
 Wählen Sie im Tab "Permissions" die erforderlichen Berechtigungen aus:
 
-**Erforderliche Berechtigungen für das Crawlen von Dateien und Paper**:
+**Erforderliche Berechtigungen für das Crawling von Dateien und Paper**:
 
 - ``files.metadata.read`` - Lesen von Datei-Metadaten
 - ``files.content.read`` - Lesen von Datei- und Paper-Dokumentinhalten
@@ -354,8 +354,8 @@ Skript:
     mimetype=paper.mimetype
     filetype=paper.filetype
 
-Crawlen mit Berechtigungen
---------------------------
+Crawling mit Berechtigungen
+---------------------------
 
 Parameter:
 

@@ -448,7 +448,7 @@ werden darf**. Werden mehr als eines von ``auth.kerberos.principal``, ``auth.ntl
 Validierungsfehler fehl, bevor überhaupt eine Anfrage gestellt wird. Das ist beabsichtigt: Beim
 HTTP-Client wird nur ein einziges Credential registriert, und der Scope, unter dem es registriert
 wird, passt ebenso gut auf eine ``Negotiate``-Challenge wie auf eine ``NTLM``-Challenge. Würde
-man mehr als eines konfigurieren, kämen andernfalls 401-Fehler zustande, die im Log durch nichts
+man mehr als eines konfigurieren, kämen andernfalls 401-Fehler zustande, die im Protokoll durch nichts
 erklärt werden.
 
 NTLM
@@ -498,7 +498,7 @@ ausschließend zu NTLM und OAuth. Alles außerhalb dieses Rahmens wird nicht unt
   erreichbar, eine Firewall verwirft UDP 88, oder die Antwort ist größer als die
   Datagrammgröße), wiederholt es dreimal je dreißig Sekunden, bevor es auf TCP zurückfällt. Ein
   Crawl, der pro Authentifizierung etwa anderthalb Minuten lang hängen zu bleiben scheint, ohne
-  dass etwas im Log steht, hat meist diese Ursache.
+  dass etwas im Protokoll steht, hat meist diese Ursache.
 - **Schreiben Sie den Principal immer als** ``user@REALM``. ``default_realm`` ist JVM-global,
   und mehrere SharePoint-Farmen in unterschiedlichen Realms müssen sich unter Umständen eine
   ``krb5.conf`` teilen, sodass ein bloßes ``user`` gegen den Realm aufgelöst wird, den diese
@@ -523,7 +523,7 @@ ausschließend zu NTLM und OAuth. Alles außerhalb dieses Rahmens wird nicht unt
   als einfaches Textfeld im Klartext dar. Bevorzugen Sie ``auth.kerberos.keytab`` und vergeben
   Sie für die Keytab-Datei restriktive Zugriffsrechte.
 - ``auth.kerberos.debug=true`` bewirkt, dass ``Krb5LoginModule`` in die Standardausgabe des
-  Crawler-Prozesses schreibt, nicht in das Fess-Log.
+  Crawler-Prozesses schreibt, nicht in das Fess-Protokoll.
 
 OAuth (ACS)
 -----------
@@ -537,7 +537,7 @@ OAuth (ACS)
 
 Durch das Setzen von ``auth.oauth.client_id`` wird ein Client-Credentials-Flow
 (anwendungsspezifisch) gegen den Windows Azure Access Control Service aktiviert,
-``https://accounts.accesscontrol.windows.net/{realm}/tokens/OAuth/2``. Das Access Token wird
+``https://accounts.accesscontrol.windows.net/{realm}/tokens/OAuth/2``. Das Zugriffstoken wird
 einmal beim Erstellen des HTTP-Clients für den Crawl abgerufen, bei jeder Anfrage als
 ``Bearer``-``Authorization``-Header angewendet und bei einem 401 einmal erneuert und erneut
 versucht. **Microsoft hat ACS als veraltet eingestuft und dessen Abschaltung angekündigt**;
@@ -642,7 +642,7 @@ Paralleles Crawling und Last
 
 ``number_of_threads`` (Standard ``1``) gibt an, wie viele Crawl-Ziele gleichzeitig bearbeitet
 werden. Beim Standardwert läuft der Crawl exakt wie bisher: Jedes Ziel wird auf dem
-Crawling-Thread gecrawlt, und **es wird überhaupt kein Thread-Pool erstellt**.
+Crawler-Thread gecrawlt, und **es wird überhaupt kein Thread-Pool erstellt**.
 
 Der Wert wird auf **das Doppelte der Prozessoranzahl** der Maschine gedeckelt, auf der Fess
 läuft, damit eine Datenspeicher-Konfiguration nicht mehr Parallelität anfordern kann, als der
@@ -764,8 +764,8 @@ Skript:
     content_length=content.length()
     last_modified=last_modified
 
-Crawlen einer ``/teams/``-Site
-------------------------------
+Crawling einer ``/teams/``-Site
+-------------------------------
 
 Mit ``site.path`` können Sie direkt auf eine Dokumentbibliothek einer Site unter einem anderen
 verwalteten Pfad als ``/sites/`` verweisen.
@@ -870,7 +870,7 @@ Fehlerbehebung
 Authentifizierung schlägt lautlos fehl
 --------------------------------------
 
-**Symptom**: Anfragen liefern 401 (oder Ähnliches) zurück, ohne dass das Log einen klaren Grund
+**Symptom**: Anfragen liefern 401 (oder Ähnliches) zurück, ohne dass das Protokoll einen klaren Grund
 dafür nennt
 
 **Zu überprüfen**:
@@ -885,7 +885,7 @@ dafür nennt
 3. Stellen Sie bei Kerberos sicher, dass ``udp_preference_limit = 1`` im Abschnitt
    ``[libdefaults]`` von ``krb5.conf`` gesetzt ist. Ohne diese Einstellung kann ein nicht
    antwortender KDC dazu führen, dass jede Authentifizierung etwa 90 Sekunden lang hängen
-   bleibt (drei UDP-Wiederholungen zu je 30 Sekunden), ohne dass etwas im Log steht
+   bleibt (drei UDP-Wiederholungen zu je 30 Sekunden), ohne dass etwas im Protokoll steht
 4. Stellen Sie sicher, dass der Principal als ``user@REALM`` geschrieben ist – ein bloßes
    ``user`` wird gegen den ``default_realm`` aufgelöst, den die gemeinsam genutzte
    ``krb5.conf`` zufällig nennt
@@ -927,7 +927,7 @@ Es wird nichts indexiert
 
 **Zu überprüfen**:
 
-1. Prüfen Sie das Crawler-Log auf Fehler oder Warnungen (setzen Sie ``org.codelibs.fess.ds`` in
+1. Prüfen Sie das Crawler-Protokoll auf Fehler oder Warnungen (setzen Sie ``org.codelibs.fess.ds`` in
    ``app/WEB-INF/env/crawler/resources/log4j2.xml`` auf ``DEBUG``)
 2. Prüfen Sie ``url``, ``site.name`` (bzw. ``site.path``) und ``site.list_name`` auf Tippfehler –
    denken Sie daran, dass ``site.name`` nicht mehr benötigt wird, sobald ``site.path`` gesetzt

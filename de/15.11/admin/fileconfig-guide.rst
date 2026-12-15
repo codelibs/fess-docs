@@ -16,7 +16,7 @@ Welche Pfade gecrawlt werden, richtet sich nach dem unter „Pfade" angegebenen 
 - ``s3://`` … Amazon-S3-Bucket (erfordert das Plugin ``fess-storage-s3``)
 - ``gcs://`` … Google-Cloud-Storage-Bucket (erfordert das Plugin ``fess-storage-gcs``)
 
-Auf der Datei-Crawl-Konfigurationsseite können Sie Konfigurationen zum Crawlen von Dateien im Dateisystem oder in freigegebenen Netzwerkordnern verwalten.
+Auf der Datei-Crawl-Konfigurationsseite können Sie Konfigurationen zum Crawling von Dateien im Dateisystem oder in freigegebenen Netzwerkordnern verwalten.
 
 Verwaltung
 ==========
@@ -49,7 +49,7 @@ Der Name der Konfiguration.
 Pfade
 :::::
 
-Diese Pfade geben an, wo das Crawlen beginnen soll (z. B. file:/, smb://, s3://, gcs://). Geben Sie einen Pfad pro Zeile an.
+Diese Pfade geben an, wo das Crawling beginnen soll (z. B. file:/, smb://, s3://, gcs://). Geben Sie einen Pfad pro Zeile an.
 
 Registerkarte „Ein- und Ausschlüsse"
 ------------------------------------
@@ -92,7 +92,7 @@ Konfigurationsparameter
 
 Sie können Crawl-Konfigurationsinformationen angeben.
 
-Beim Crawlen von Pfaden, die mit ``file:`` beginnen (lokales oder eingehängtes Dateisystem), legen Sie mit ``client.followSymlink`` fest, ob symbolischen Links gefolgt wird. Der Standardwert ist ``true`` (Links werden verfolgt). Bei ``false`` werden symbolische Links übersprungen, und die Dateien, auf die sie verweisen, werden nicht über den Link gecrawlt (jeder übersprungene Link wird in ``fess-crawler.log`` auf INFO-Ebene protokolliert). Wird einem Link gefolgt, wird die Zieldatei ein zweites Mal mit den Berechtigungen der Konfiguration registriert, die den Link enthält. Erwägen Sie daher ``false``, wenn Sie eine Freigabe crawlen, die für mehr Benutzer lesbar ist als die Verzeichnisstruktur, auf die ihre Links verweisen.
+Beim Crawling von Pfaden, die mit ``file:`` beginnen (lokales oder eingehängtes Dateisystem), legen Sie mit ``client.followSymlink`` fest, ob symbolischen Links gefolgt wird. Der Standardwert ist ``true`` (Links werden verfolgt). Bei ``false`` werden symbolische Links übersprungen, und die Dateien, auf die sie verweisen, werden nicht über den Link gecrawlt (jeder übersprungene Link wird in ``fess-crawler.log`` auf INFO-Ebene protokolliert). Wird einem Link gefolgt, wird die Zieldatei ein zweites Mal mit den Berechtigungen der Konfiguration registriert, die den Link enthält. Erwägen Sie daher ``false``, wenn Sie eine Freigabe crawlen, die für mehr Benutzer lesbar ist als die Verzeichnisstruktur, auf die ihre Links verweisen.
 
 ::
 
@@ -116,7 +116,7 @@ Geben Sie die Anzahl der für diese Konfiguration zu verwendenden Threads an.
 Intervall
 :::::::::
 
-Geben Sie die Wartezeit an, die jeder Thread nach dem Crawlen eines Pfads wartet, in Millisekunden.
+Geben Sie die Wartezeit an, die jeder Thread nach dem Crawling eines Pfads wartet, in Millisekunden.
 
 Boost
 :::::
@@ -145,7 +145,7 @@ Weitere Details finden Sie unter :doc:`Virtueller Host im Konfigurationshandbuch
 Status
 ::::::
 
-Wenn diese Konfiguration aktiviert ist, enthält der Standard-Crawler-Job diese Konfiguration beim Crawlen.
+Wenn diese Konfiguration aktiviert ist, enthält der Standard-Crawler-Job diese Konfiguration beim Crawling.
 
 Beschreibung
 ::::::::::::

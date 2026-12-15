@@ -5,7 +5,7 @@ FailureUrl API
 Übersicht
 =========
 
-Die FailureUrl API dient zur Verwaltung von fehlgeschlagenen Crawl-URLs in |Fess|.
+Die FailureUrl API dient zur Verwaltung von Fehler-URLs in |Fess|.
 Sie können URLs, bei denen während des Crawlings ein Fehler aufgetreten ist, auflisten, einzeln abrufen und löschen.
 
 Basis-URL
@@ -27,19 +27,19 @@ Endpunktliste
      - Beschreibung
    * - GET
      - /logs
-     - Fehlgeschlagene URLs auflisten
+     - Fehler-URLs auflisten
    * - GET
      - /log/{id}
-     - Fehlgeschlagene URL abrufen
+     - Fehler-URL abrufen
    * - DELETE
      - /log/{id}
-     - Fehlgeschlagene URL löschen
+     - Fehler-URL löschen
    * - DELETE
      - /all
-     - Alle fehlgeschlagenen URLs löschen
+     - Alle Fehler-URLs löschen
 
-Fehlgeschlagene URLs auflisten
-==============================
+Fehler-URLs auflisten
+=====================
 
 Request
 -------
@@ -133,9 +133,9 @@ Response-Felder
    * - Feld
      - Beschreibung
    * - ``id``
-     - Fehlgeschlagene-URL-ID
+     - Fehler-URL-ID
    * - ``url``
-     - Die fehlgeschlagene URL
+     - Die Fehler-URL
    * - ``thread_name``
      - Thread-Name
    * - ``error_name``
@@ -163,8 +163,8 @@ Response-Felder
 
    ``content_length``, ``mime_type`` und ``http_status_code`` sind nur enthalten, wenn der Crawler sie kannte; andernfalls entfällt das Feld. Welche Fehler diese Angaben haben, steht unter :doc:`../../admin/failureurl-guide`.
 
-Fehlgeschlagene URL abrufen
-===========================
+Fehler-URL abrufen
+==================
 
 Request
 -------
@@ -194,8 +194,8 @@ Response
       }
     }
 
-Fehlgeschlagene URL löschen
-===========================
+Fehler-URL löschen
+==================
 
 Request
 -------
@@ -215,10 +215,10 @@ Response
       }
     }
 
-Alle fehlgeschlagenen URLs löschen
-==================================
+Alle Fehler-URLs löschen
+========================
 
-Löscht alle fehlgeschlagenen URLs. Es gibt keine Parameter.
+Löscht alle Fehler-URLs. Es gibt keine Parameter.
 
 Request
 -------
@@ -267,8 +267,8 @@ Fehlertypen
 Verwendungsbeispiele
 ====================
 
-Fehlgeschlagene URLs auflisten
-------------------------------
+Fehler-URLs auflisten
+---------------------
 
 .. code-block:: bash
 
@@ -299,24 +299,24 @@ Nach Fehlername filtern
          -H "Content-Type: application/json" \
          -d '{"error_name": "*ConnectException"}'
 
-Fehlgeschlagene URL abrufen
----------------------------
+Fehler-URL abrufen
+------------------
 
 .. code-block:: bash
 
     curl -X GET "http://localhost:8080/api/admin/failureurl/log/failure_id_1" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-Fehlgeschlagene URL löschen
----------------------------
+Fehler-URL löschen
+------------------
 
 .. code-block:: bash
 
     curl -X DELETE "http://localhost:8080/api/admin/failureurl/log/failure_id_1" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-Alle fehlgeschlagenen URLs löschen
-----------------------------------
+Alle Fehler-URLs löschen
+------------------------
 
 .. code-block:: bash
 
@@ -339,6 +339,6 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-crawlinginfo` - Crawl-Informationen-API
-- :doc:`api-admin-joblog` - Job-Protokoll-API
-- :doc:`../../admin/failureurl-guide` - Verwaltungsanleitung für fehlgeschlagene URLs
+- :doc:`api-admin-crawlinginfo` - Crawling-Informationen-API
+- :doc:`api-admin-joblog` - Jobprotokoll-API
+- :doc:`../../admin/failureurl-guide` - Verwaltungsanleitung für Fehler-URLs

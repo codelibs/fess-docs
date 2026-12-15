@@ -106,8 +106,8 @@ Konfiguration löschen
 Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen". Es wird ein Bestätigungsdialog angezeigt.
 Klicken Sie im Dialog auf die Schaltfläche „Löschen", um die Konfiguration zu löschen.
 
-Manuelles Crawlen
-=================
+Manuelles Crawling
+==================
 
 Klicken Sie unter „Scheduler" auf „Default Crawler" und dann auf die Schaltfläche „Jetzt starten".
 Um den Crawler zu stoppen, klicken Sie auf „Default Crawler" und dann auf die Schaltfläche „Stopp".

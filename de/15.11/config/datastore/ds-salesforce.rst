@@ -531,7 +531,7 @@ Objekte werden nicht abgerufen
 1. Überprüfen Sie, ob der Benutzer Leseberechtigung für die Objekte hat
 2. Bei benutzerdefinierten Objekten überprüfen Sie, ob der Objektname korrekt ist (API-Name)
 3. Überprüfen Sie das Feldmapping
-4. Überprüfen Sie die Logs auf Fehlermeldungen
+4. Überprüfen Sie die Protokolle auf Fehlermeldungen
 
 Name des benutzerdefinierten Objekts
 ------------------------------------

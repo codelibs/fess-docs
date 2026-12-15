@@ -174,8 +174,8 @@ Gleichzeitige Crawler-Konfiguration
 
 Geben Sie die Anzahl der gleichzeitig auszuführenden Crawl-Konfigurationen an.
 
-User Agent
-::::::::::
+Benutzer-Agent (User Agent)
+:::::::::::::::::::::::::::
 
 Geben Sie den Benutzer-Agent-Namen an, der vom Crawler verwendet wird.
 
@@ -189,7 +189,7 @@ Der Standardwert ist ``3``; zulässig sind Werte von ``-1`` bis ``1000``. Bei ``
 Fehlertypen ignorieren
 ::::::::::::::::::::::
 
-Fehler-URLs, die den Schwellenwert überschreiten, werden vom Crawlen ausgeschlossen, aber hier angegebene Ausnahmenamen werden auch dann gecrawlt, wenn sie den Schwellenwert überschreiten.
+Fehler-URLs, die den Schwellenwert überschreiten, werden vom Crawling ausgeschlossen, aber hier angegebene Ausnahmenamen werden auch dann gecrawlt, wenn sie den Schwellenwert überschreiten.
 
 Fehleranzahlschwelle
 ::::::::::::::::::::
@@ -309,13 +309,13 @@ Geben Sie den memberOf-Attributnamen an, der auf dem LDAP-Server verfügbar ist.
 Für Active Directory ist es memberOf.
 Für andere LDAP-Server kann es isMemberOf sein.
 
-Security Authentication
-:::::::::::::::::::::::
+Sicherheitsauthentifizierung (Security Authentication)
+::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Gibt die LDAP-Sicherheitsauthentifizierungsmethode an (z.B. simple).
 
-Initial Context Factory
-:::::::::::::::::::::::
+Initiale Kontextfabrik (Initial Context Factory)
+::::::::::::::::::::::::::::::::::::::::::::::::
 
 Gibt die LDAP-Klasse der initialen Kontextfabrik an (z.B. com.sun.jndi.ldap.LdapCtxFactory).
 
@@ -349,8 +349,8 @@ Weiterleitungs-URL
 
 Gibt die Weiterleitungs-URL für OpenID Connect an.
 
-Scope
-:::::
+Geltungsbereich (Scope)
+:::::::::::::::::::::::
 
 Gibt den Geltungsbereich für OpenID Connect an.
 
@@ -374,18 +374,18 @@ SAML
 
 |image6|
 
-IdP Entity ID
-:::::::::::::
+IdP-Entitäts-ID (IdP Entity ID)
+:::::::::::::::::::::::::::::::
 
 Gibt die Entitäts-ID des IdP (Identity Provider) an.
 
-IdP SSO URL
-:::::::::::
+SSO-URL des IdP (IdP SSO URL)
+:::::::::::::::::::::::::::::
 
 Gibt die Single Sign-On-Dienst-URL des IdP an.
 
-IdP SLO URL
-:::::::::::
+SLO-URL des IdP (IdP SLO URL)
+:::::::::::::::::::::::::::::
 
 Gibt die Single Logout-Dienst-URL des IdP an.
 
@@ -400,20 +400,20 @@ SP-Basis-URL
 
 Gibt die Basis-URL des SAML Service Providers an.
 
-SP Entity ID
-::::::::::::
+SP-Entitäts-ID (SP Entity ID)
+:::::::::::::::::::::::::::::
 
 Gibt die Entitäts-ID des SP (Service Provider) an.
 Wird automatisch konfiguriert, wenn ``SP-Basis-URL`` gesetzt ist.
 
-SP ACS URL
-::::::::::
+ACS-URL des SP (SP ACS URL)
+:::::::::::::::::::::::::::
 
 Gibt die Assertion Consumer Service (ACS) URL an, die SAML-Assertions empfängt.
 Wird automatisch konfiguriert, wenn ``SP-Basis-URL`` gesetzt ist.
 
-SP SLO URL
-::::::::::
+SLO-URL des SP (SP SLO URL)
+:::::::::::::::::::::::::::
 
 Gibt die Single Logout-Dienst-URL des SP an.
 Wird automatisch konfiguriert, wenn ``SP-Basis-URL`` gesetzt ist.
@@ -493,8 +493,8 @@ Unsichere Basic-Authentifizierung zulassen
 Gibt an, ob Basic-Authentifizierung über unsichere (HTTP) Verbindungen erlaubt werden soll.
 Dies ist standardmäßig deaktiviert, damit Anmeldedaten nicht im Klartext übertragen werden (über HTTPS-Verbindungen wird Basic-Authentifizierung weiterhin angeboten).
 
-Prompt NTLM
-:::::::::::
+NTLM-Aufforderung (Prompt NTLM)
+:::::::::::::::::::::::::::::::
 
 Gibt an, ob die NTLM-Aufforderung aktiviert werden soll.
 
@@ -531,8 +531,8 @@ Mandant (ID oder Domäne)
 
 Gibt die Mandanten-ID oder Domäne für Microsoft Entra ID an.
 
-Authority
-:::::::::
+Autorität (Authority)
+:::::::::::::::::::::
 
 Gibt die Autoritäts-URL für Microsoft Entra ID an.
 
@@ -557,8 +557,8 @@ Antwortmodus
 Gibt an, wie die Autorisierungsantwort zurückgegeben wird: ``query`` oder ``form_post``. Der Standardwert ist ``query``.
 Zu den Bedingungen, unter denen ``form_post`` funktioniert, siehe :doc:`../config/sso-entraid`.
 
-State TTL
-:::::::::
+Status-TTL (State TTL)
+::::::::::::::::::::::
 
 Gibt die Gültigkeitsdauer (TTL) des Authentifizierungsstatus an.
 
@@ -605,8 +605,8 @@ Such-Startseite
 
 Beschreiben Sie die Nachricht, die auf dem Such-Startbildschirm angezeigt werden soll.
 
-Advanced Search Page
-::::::::::::::::::::
+Erweiterte Suchseite (Advanced Search Page)
+:::::::::::::::::::::::::::::::::::::::::::
 
 Beschreiben Sie die Nachricht, die auf dem erweiterten Suchbildschirm angezeigt werden soll.
 
@@ -624,24 +624,24 @@ Klicken Sie auf die Schaltfläche „Test-E-Mail senden" neben dem Feld, um eine
 
 Der ``Status`` in der Benachrichtigungs-E-Mail gibt an, ob die Verarbeitung des Crawls oder die Registrierung im Index durch eine Ausnahme fehlgeschlagen ist. Dass einzelne URLs nicht abgerufen werden konnten, spiegelt sich nicht im ``Status`` wider (auch wenn der Abruf aller URLs fehlschlägt, lautet er ``ok``); diese Fehler werden als Fehler-URLs aufgezeichnet. Prüfen Sie fehlgeschlagene Abrufe in der Verwaltungsoberfläche unter [Systeminformationen > Fehler-URL].
 
-Slack Webhook URLs
-::::::::::::::::::
+Slack-Webhook-URLs (Slack Webhook URLs)
+:::::::::::::::::::::::::::::::::::::::
 
 Gibt die Webhook-URL für Slack-Benachrichtigungen an.
 
-Google Chat Webhook URLs
-::::::::::::::::::::::::
+Google-Chat-Webhook-URLs (Google Chat Webhook URLs)
+:::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Gibt die Webhook-URL für Google Chat-Benachrichtigungen an.
 
-Log Notification
-::::::::::::::::
+Protokollbenachrichtigung (Log Notification)
+::::::::::::::::::::::::::::::::::::::::::::
 
 Gibt an, ob die Protokollbenachrichtigungsfunktion aktiviert werden soll, die automatisch ERROR- und WARN-Protokollereignisse erfasst und Benachrichtigungen sendet.
 Weitere Informationen finden Sie unter :doc:`Protokollbenachrichtigungskonfiguration <../config/admin-log-notification>`.
 
-Log Notification Level
-::::::::::::::::::::::
+Protokollbenachrichtigungsebene (Log Notification Level)
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Gibt die Protokollebene für Protokollbenachrichtigungen an.
 Protokollereignisse auf der ausgewählten Ebene und darüber werden benachrichtigt.

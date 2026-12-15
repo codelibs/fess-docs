@@ -436,7 +436,7 @@ Die folgenden Einstellungen in ``fess_config.properties`` passen die Tags an.
      - ``10000``
    * - ``user.tag.queue.max.size``
      - Maximale Anzahl Änderungen, die im Speicher gehalten werden, bis sie die Dokumente erreichen.
-       Eine Änderung darüber hinaus wird mit einem WARN-Log verworfen.
+       Eine Änderung darüber hinaus wird mit einem WARN-Protokolleintrag verworfen.
      - ``10000``
    * - ``user.tag.process.batch.size``
      - Anzahl der URLs pro Bulk-Anfrage, wenn Änderungen auf die Dokumente angewendet werden.

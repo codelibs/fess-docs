@@ -86,7 +86,7 @@ Datenspeicher-Konnektors.
 Pfad-Mapping
 ------------
 
-Pfad-Mapping dient zur Normalisierung und Transformation von Crawling-URLs.
+Pfad-Mapping dient zur Normalisierung und Transformation von Crawl-URLs.
 Standardmäßig wird es als Paar aus „Regulärem Ausdruck" und „Ersetzungszeichenkette"
 konfiguriert — dies ist kein Skript.
 Beispielsweise ersetzt der reguläre Ausdruck ``http://`` mit der Ersetzungszeichenkette

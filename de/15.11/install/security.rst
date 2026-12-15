@@ -227,7 +227,7 @@ Audit-Protokollierung
 
 Der Systembetriebsverlauf, wie Authentifizierung und administrative Operationen, wird standardmäßig als Audit-Protokoll aufgezeichnet. Das Audit-Protokoll wird vom Logger ``fess.log.audit`` ausgegeben, der in ``log4j2.xml`` definiert ist, und sein Standard-Ausgabeziel ist ``audit.log``.
 
-Da dies standardmäßig aktiviert ist, ist keine zusätzliche Konfiguration erforderlich. Um das Ausgabeziel oder die Protokollstufe anzupassen, bearbeiten Sie die folgende Definition in ``log4j2.xml``::
+Da dies standardmäßig aktiviert ist, ist keine zusätzliche Konfiguration erforderlich. Um das Ausgabeziel oder die Protokollebene anzupassen, bearbeiten Sie die folgende Definition in ``log4j2.xml``::
 
     <Logger name="fess.log.audit" additivity="false" level="info">
         <AppenderRef ref="AuditFile"/>
@@ -379,7 +379,7 @@ Zugriffskontrolle
 
 - [ ] Bestätigt, dass die Audit-Protokollierung aktiviert ist
 - [ ] Aufbewahrungsdauer für Protokolle konfiguriert
-- [ ] Log-Überwachungsmechanismus eingerichtet (falls möglich)
+- [ ] Protokollüberwachungsmechanismus eingerichtet (falls möglich)
 
 Backup und Recovery
 -------------------

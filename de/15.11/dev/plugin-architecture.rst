@@ -319,8 +319,8 @@ Details zum Installationsvorgang finden Sie unter
 Debugging
 =========
 
-Log-Ausgabe
-------------
+Protokollausgabe
+----------------
 
 |Fess| verwendet Log4j2. Der Logger wird über ``LogManager.getLogger()``
 abgerufen:
@@ -337,7 +337,7 @@ abgerufen:
 .. note::
 
    Geben Sie keine sensiblen Informationen wie Passwörter oder Token in
-   Logs aus.
+   Protokollen aus.
 
 Entwicklungsmodus
 ------------------
@@ -374,7 +374,7 @@ finden Sie repräsentative Beispiele (diese Liste ist nicht vollständig):
    * - ``fess-llm-openai``
      - OpenAI-LLM-Anbieter
 
-Darüber hinaus sind DataStore-Konnektoren wie ``fess-ds-csv`` /
+Darüber hinaus sind Datenspeicher-Konnektoren wie ``fess-ds-csv`` /
 ``fess-ds-db`` / ``fess-ds-json`` / ``fess-ds-microsoft365`` /
 ``fess-ds-sharepoint`` sowie LLM-Anbieter wie ``fess-llm-ollama`` /
 ``fess-llm-gemini`` / ``fess-llm-bedrock`` veröffentlicht. Diese Plugins sind als Referenz für die

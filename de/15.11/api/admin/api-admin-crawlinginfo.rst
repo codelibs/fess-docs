@@ -5,7 +5,7 @@ CrawlingInfo API
 Übersicht
 =========
 
-Die CrawlingInfo API dient zum Anzeigen und Verwalten von Crawl-Informationen (Crawl-Sitzungen) in |Fess|.
+Die CrawlingInfo API dient zum Anzeigen und Verwalten von Crawling-Informationen (Crawl-Sitzungen) in |Fess|.
 Sie können Crawl-Sitzungen auflisten, einzeln abrufen und löschen.
 
 Basis-URL
@@ -27,22 +27,22 @@ Endpunktliste
      - Beschreibung
    * - GET
      - /logs
-     - Crawl-Informationen auflisten
+     - Crawling-Informationen auflisten
    * - GET
      - /progress
      - Fortschritt laufender Crawls abrufen
    * - GET
      - /log/{id}
-     - Crawl-Information abrufen
+     - Crawling-Information abrufen
    * - DELETE
      - /log/{id}
-     - Crawl-Information löschen
+     - Crawling-Information löschen
    * - DELETE
      - /all
      - Crawl-Sitzungen gesammelt löschen (laufende ausgenommen)
 
-Crawl-Informationen auflisten
-=============================
+Crawling-Informationen auflisten
+================================
 
 Request
 -------
@@ -115,7 +115,7 @@ Response-Felder
    * - Feld
      - Beschreibung
    * - ``id``
-     - Crawl-Informations-ID
+     - Crawling-Informations-ID
    * - ``session_id``
      - Sitzungs-ID
    * - ``name``
@@ -127,7 +127,7 @@ Response-Felder
 
 .. note::
 
-   Jedes Log-Objekt in der Antwort enthält außerdem ein internes ``crud_mode``-Feld
+   Jedes Protokollobjekt in der Antwort enthält außerdem ein internes ``crud_mode``-Feld
    (eine Ganzzahl, die den CRUD-Operationsmodus angibt; bei Leseoperationen immer ``0``).
    Clients können dieses Feld gefahrlos ignorieren.
 
@@ -213,8 +213,8 @@ Jedes Element von ``progress`` hat die folgenden Felder.
 
    Ein abgeschlossener oder gestoppter Crawl ist nicht enthalten. Hört der Crawler auf, ohne das zu vermerken (etwa weil der Prozess beendet wird), ist der Crawl nicht mehr enthalten, wenn seit seiner letzten Aktualisierung etwa 30 Sekunden (Standard) vergangen sind. ``count`` eines Web- oder Dateisystem-Crawls ist die Anzahl der Zugriffsergebnisse; ``count`` eines Datenspeicher-Crawls ist die Anzahl der für die Crawl-Konfiguration indexierten Dokumente.
 
-Crawl-Information abrufen
-=========================
+Crawling-Information abrufen
+============================
 
 Request
 -------
@@ -241,8 +241,8 @@ Response
       }
     }
 
-Crawl-Information löschen
-=========================
+Crawling-Information löschen
+============================
 
 Request
 -------
@@ -290,8 +290,8 @@ Response
 Verwendungsbeispiele
 ====================
 
-Crawl-Informationen auflisten
------------------------------
+Crawling-Informationen auflisten
+--------------------------------
 
 .. code-block:: bash
 
@@ -310,16 +310,16 @@ Nach einer bestimmten Sitzung filtern
          -H "Content-Type: application/json" \
          -d '{"session_id": "20250129100000"}'
 
-Crawl-Information abrufen
--------------------------
+Crawling-Information abrufen
+----------------------------
 
 .. code-block:: bash
 
     curl -X GET "http://localhost:8080/api/admin/crawlinginfo/log/crawling_info_id_1" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-Crawl-Information löschen
--------------------------
+Crawling-Information löschen
+----------------------------
 
 .. code-block:: bash
 
@@ -338,6 +338,6 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-failureurl` - API für fehlgeschlagene URLs
-- :doc:`api-admin-joblog` - Job-Protokoll-API
-- :doc:`../../admin/crawlinginfo-guide` - Crawl-Informationen-Anleitung
+- :doc:`api-admin-failureurl` - API für Fehler-URLs
+- :doc:`api-admin-joblog` - Jobprotokoll-API
+- :doc:`../../admin/crawlinginfo-guide` - Crawling-Informationen-Anleitung

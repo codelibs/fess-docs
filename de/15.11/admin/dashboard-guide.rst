@@ -36,7 +36,7 @@ Das Dashboard bietet ein Web-Verwaltungstool zur Verwaltung der OpenSearch-Clust
    * - fess_suggest_analyzer
      - Vorschlags-Metadaten
    * - fess_crawler
-     - Crawl-Informationen
+     - Crawling-Informationen
 
 Der Teil nach ``fess.`` und ``fess.suggest.`` ist der Zeitpunkt, zu dem der Index erstellt wurde (17 Ziffern, ``yyyyMMddHHmmssSSS``).
 

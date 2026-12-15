@@ -79,7 +79,7 @@ Ist ``search_engine.type`` auf ``vanilla`` oder ``aws`` gesetzt, wird diese Funk
 Crawler-Index
 -------------
 
-Sie können den fess_crawler-Index (Crawl-Informationen) löschen.
+Sie können den fess_crawler-Index (Crawling-Informationen) löschen.
 Führen Sie dies nicht während der Crawler-Ausführung aus.
 
 

@@ -242,7 +242,7 @@ Konnektor wird nicht angezeigt
 
 1. Überprüfen Sie, ob das Plugin korrekt installiert ist
 2. Starten Sie |Fess| neu
-3. Prüfen Sie die Logs auf Fehler
+3. Prüfen Sie die Protokolle auf Fehler
 
 Authentifizierungsfehler
 ------------------------
@@ -258,13 +258,13 @@ Keine Daten abrufbar
 1. Überprüfen Sie das Format der Parameter
 2. Überprüfen Sie die Zugriffsrechte auf die Ziel-Ordner/Dateien
 3. Überprüfen Sie die Filtereinstellungen
-4. Prüfen Sie detaillierte Fehlermeldungen in den Logs
+4. Prüfen Sie detaillierte Fehlermeldungen in den Protokollen
 
 Debug-Einstellungen
 -------------------
 
-Bei der Untersuchung von Problemen passen Sie das Log-Level an.
-Das Crawlen von Datenspeichern läuft im Crawler-Prozess, daher muss die Log-Konfigurationsdatei des Crawlers bearbeitet werden:
+Bei der Untersuchung von Problemen passen Sie die Protokollebene an.
+Das Crawling von Datenspeichern läuft im Crawler-Prozess, daher muss die Protokollkonfigurationsdatei des Crawlers bearbeitet werden:
 
 ``app/WEB-INF/env/crawler/resources/log4j2.xml``:
 

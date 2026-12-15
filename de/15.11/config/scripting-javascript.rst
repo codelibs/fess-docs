@@ -70,7 +70,7 @@ und Kontrollstrukturen verwenden.
    Anweisung der Rückgabewert des Skripts ist. In JavaScript gibt es diese Regel nicht.
 
    Dies ist der einzige Unterschied bei der Migration, der weder einen Fehler noch eine
-   Logzeile erzeugt und dessen einziges Symptom ein still leer bleibendes Feld ist: Ein
+   Protokollzeile erzeugt und dessen einziges Symptom ein still leer bleibendes Feld ist: Ein
    Datenspeicher-Mapping, dessen Skript ``null`` zurückgibt, setzt dieses Feld schlicht nicht.
    Schreiben Sie jede ``Feldname=Ausdruck``-Zeile eines Datenspeichers als reinen Ausdruck ohne
    abschließendes Semikolon, und geben Sie jedem Skript einer geplanten Aufgabe ein explizites

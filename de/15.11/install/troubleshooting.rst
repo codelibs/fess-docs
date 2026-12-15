@@ -381,9 +381,9 @@ Keine Suchergebnisse angezeigt
 
    Überprüfen Sie, ob |Fess|-Indizes vorhanden sind.
 
-2. **Crawl-Protokoll überprüfen**
+2. **Crawler-Protokoll überprüfen**
 
-   Laden Sie in der Verwaltungsseite unter „Systeminformationen" → „Protokolldatei" das Crawl-Protokoll (``fess-crawler.log``) herunter und prüfen Sie es auf Fehler.
+   Laden Sie in der Verwaltungsseite unter „Systeminformationen" → „Protokolldatei" das Crawler-Protokoll (``fess-crawler.log``) herunter und prüfen Sie es auf Fehler.
 
 3. **Crawl erneut ausführen**
 

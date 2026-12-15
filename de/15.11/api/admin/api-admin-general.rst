@@ -271,7 +271,7 @@ Admin-Oberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
      - Anzahl der Tage, die das Suchprotokoll aufbewahrt wird (-1 = deaktiviert; Bereich: -1 bis 100000)
    * - ``purge_job_log_day``
      - Nein
-     - Anzahl der Tage, die das Job-Protokoll aufbewahrt wird (-1 = deaktiviert; Bereich: -1 bis 100000)
+     - Anzahl der Tage, die das Jobprotokoll aufbewahrt wird (-1 = deaktiviert; Bereich: -1 bis 100000)
    * - ``purge_user_info_day``
      - Nein
      - Anzahl der Tage, die Benutzerinformationen aufbewahrt werden (-1 = deaktiviert; Bereich: -1 bis 100000)

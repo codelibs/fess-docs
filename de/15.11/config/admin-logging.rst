@@ -44,7 +44,7 @@ Hauptprotokolldateien, die |Fess| ausgibt:
 Speicherort der Protokolldateien
 --------------------------------
 
-**Bei Zip-Installation:**
+**Bei ZIP-Installation:**
 
 ::
 
@@ -59,7 +59,7 @@ Speicherort der Protokolldateien
 Protokollüberprüfung bei Fehlersuche
 ------------------------------------
 
-Bei Problemen überprüfen Sie Protokolle wie folgt:
+Bei Problemen überprüfen Sie die Protokolle wie folgt:
 
 1. **Fehlertyp identifizieren**
 
@@ -95,7 +95,7 @@ Konfiguration der Protokollebenen
 Was sind Protokollebenen?
 -------------------------
 
-Protokollebenen steuern Detailgrad der auszugebenden Protokolle.
+Protokollebenen steuern den Detailgrad der auszugebenden Protokolle.
 
 .. list-table::
    :header-rows: 1
@@ -135,7 +135,7 @@ Empfohlene Protokollebenen
    * - Entwicklungsumgebung
      - ``DEBUG``
      - Detaillierte Debug-Informationen erforderlich
-   * - Bei Problemuntersuchung
+   * - Bei der Problemanalyse
      - ``DEBUG`` oder ``TRACE``
      - Temporär detaillierte Protokolle aktivieren
 
@@ -154,8 +154,8 @@ Am einfachsten ändern Sie die Protokollebene über die Administrationsoberfläc
    Nach einem Neustart gilt wieder der Wert von ``FESS_LOG_LEVEL`` in ``fess.in.sh``.
    Für eine dauerhafte Änderung bearbeiten Sie ``FESS_LOG_LEVEL`` in ``fess.in.sh``.
 
-Änderung über Konfigurationsdatei
-----------------------------------
+Änderung über die Konfigurationsdatei
+-------------------------------------
 
 Für eine detailliertere Protokollkonfiguration bearbeiten Sie die Log4j2-Konfigurationsdatei.
 
@@ -185,7 +185,7 @@ Sie können anstelle der Variable auch direkt eine Ebene angeben.
 
     <Logger name="org.codelibs" level="debug"/>
 
-**Beispiel: Protokollebene für bestimmtes Paket ändern**
+**Beispiel: Protokollebene für ein bestimmtes Paket ändern**
 
 ::
 
@@ -254,12 +254,12 @@ Protokolldateien wachsen mit der Zeit, daher ist regelmäßige Rotation (Generat
 Automatische Rotation durch Log4j2
 ----------------------------------
 
-|Fess| verwendet RollingFileAppender von Log4j2 für automatische Protokollrotation.
+|Fess| verwendet den RollingFileAppender von Log4j2 für automatische Protokollrotation.
 
 Standardkonfiguration
 ~~~~~~~~~~~~~~~~~~~~~
 
-- **Dateigröße**: Rotation bei über 100 MB
+- **Dateigröße**: Rotation bei Überschreiten von 100 MB
 - **Aufbewahrungsgenerationen**: Maximal 10 Dateien mit demselben Datum
 - **Aufbewahrungsdauer**: Komprimierte Dateien (``*.log.gz``) werden bei der Rotation gelöscht, sobald
   seit ihrer letzten Änderung die angegebene Anzahl von Tagen vergangen ist
@@ -283,7 +283,7 @@ Die Standardwerte der Aufbewahrungsdauer sind wie folgt. Sie können sie mit den
      - 360 Tage
      - ``backup.audit.max.age``
 
-Beispiel für Konfigurationsdatei (``log4j2.xml``):
+Beispiel für die Konfigurationsdatei (``log4j2.xml``):
 
 ::
 
@@ -390,8 +390,8 @@ Wichtige Fehlermuster
 - ``circuit_breaker_exception``
 - ``Too many open files``
 
-Muster, vor denen zu warnen ist
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Muster, die eine Warnung auslösen sollten
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Häufige Protokolle der Ebene ``WARN``
 - ``Retrying``
@@ -401,14 +401,14 @@ Muster, vor denen zu warnen ist
 Dokumentanzahl im Index und Aktualität des Crawls
 -------------------------------------------------
 
-Allein anhand der Protokolle und der Job-Ergebnisse bemerken Sie nicht immer, dass Dokumente aus dem Index verschwinden, etwa wenn alle Anfragen an eine Site mit Fehlern beantwortet werden oder wenn die Ablaufzeit von Dokumenten erreicht ist.
+Allein anhand der Protokolle und der Job-Ergebnisse bemerken Sie nicht immer, dass Dokumente aus dem Index verschwinden, etwa wenn alle Anfragen an eine Website mit Fehlern beantwortet werden oder wenn die Ablaufzeit von Dokumenten erreicht ist.
 Ein Crawl-Job kann mit ``ok`` enden, und die :doc:`Health API <../api/api-health>` gibt den Zustand des Suchmaschinen-Clusters an (zum Beispiel ``GREEN``), nicht den Inhalt des Index.
 Auch der ``Status`` in der Benachrichtigungs-E-Mail zum Crawl-Abschluss spiegelt fehlgeschlagene Abrufe einzelner URLs nicht wider (siehe „Benachrichtigungs-E-Mail" in :doc:`../admin/general-guide`).
 
 Prüfen Sie daher mit einer externen Überwachung regelmäßig die folgenden zwei Punkte:
 
 - Dokumentanzahl im Index: Prüfen Sie ``record_count`` der Such-API (:doc:`../api/api-search`) und achten Sie darauf, dass der Wert gegenüber dem letzten Wert nicht plötzlich stark sinkt. Wenn Sie die genaue Anzahl benötigen, geben Sie ``track_total_hits=true`` an und prüfen Sie, dass ``record_count_relation`` ``EQUAL_TO`` ist.
-- Zeitpunkt des letzten abgeschlossenen Crawls: Prüfen Sie ``end_time`` im Job-Protokoll (``GET /api/admin/joblog/logs``, siehe :doc:`../api/admin/api-admin-joblog`) und lösen Sie eine Warnung aus, wenn der Wert länger als das erwartete Intervall nicht aktualisiert wurde.
+- Zeitpunkt des letzten abgeschlossenen Crawls: Prüfen Sie ``end_time`` im Jobprotokoll (``GET /api/admin/joblog/logs``, siehe :doc:`../api/admin/api-admin-joblog`) und lösen Sie eine Warnung aus, wenn der Wert länger als das erwartete Intervall nicht aktualisiert wurde.
 
 Echtzeitüberwachung
 -------------------
@@ -701,8 +701,8 @@ Protokolle weisen Probleme mit der Zeichencodierung auf
 Referenzinformationen
 =====================
 
-- :doc:`admin-log-notification` - Log-Benachrichtigungskonfiguration
+- :doc:`admin-log-notification` - Konfiguration der Protokollbenachrichtigung
 - :doc:`setup-memory` - Speicherkonfiguration
 - :doc:`crawler-advanced` - Erweiterte Crawler-Konfiguration
-- :doc:`admin-index-backup` - Index-Backup
+- :doc:`admin-index-backup` - Sicherung des Index
 - `Log4j2 Documentation <https://logging.apache.org/log4j/2.x/>`_

@@ -5,7 +5,7 @@ BadWord API
 Übersicht
 =========
 
-Die BadWord API dient zur Verwaltung von Ausschlusswörtern (Bad Words) in |Fess|.
+Die BadWord API dient zur Verwaltung von Ausschlusswörtern in |Fess|.
 Diese Wörter werden aus Suchvorschlägen ausgeschlossen.
 
 Basis-URL

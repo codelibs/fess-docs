@@ -12,7 +12,7 @@ Für diese Funktion ist das Plugin ``fess-ds-microsoft365`` erforderlich.
 .. note::
 
    Der SharePoint, den dieser Konnektor anspricht, ist SharePoint Online (Microsoft 365).
-   Zum Crawlen einer On-Premises-Installation von SharePoint Server (2013, 2016, 2019,
+   Zum Crawling einer On-Premises-Installation von SharePoint Server (2013, 2016, 2019,
    Subscription Edition) verwenden Sie :doc:`ds-sharepoint`.
 
 Unterstützte Dienste
@@ -626,7 +626,7 @@ Keine Daten abrufbar
 1. Überprüfen Sie, ob die Zieldaten existieren
 2. Überprüfen Sie, ob die API-Berechtigungen korrekt konfiguriert sind
 3. Überprüfen Sie die Einstellungen der Benutzer-/Gruppen-Drive-Crawler
-4. Überprüfen Sie die Logs auf Fehlermeldungen
+4. Überprüfen Sie die Protokolle auf Fehlermeldungen
 
 SharePoint-Site-ID ermitteln
 ----------------------------

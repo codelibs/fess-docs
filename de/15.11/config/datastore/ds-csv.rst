@@ -159,7 +159,7 @@ Die folgenden Parameter steuern das CSV-Parsing-Verhalten sowie das Indexierungs
    * - ``escape_disabled``
      - Gibt an, ob die Escape-Verarbeitung deaktiviert ist (Standard: identisch mit dem aufgelösten Wert von ``quote_disabled``). Ein explizit angegebener Wert hat Vorrang.
    * - ``delete_old_docs``
-     - Gibt an, ob nach Abschluss des Crawlings Dokumente gelöscht werden, die zu dieser Datenspeicher-Konfiguration gehören und in der aktuellen Crawling-Sitzung nicht erneut registriert wurden (Standard: true). Wenn Sie mehrere CSV-Dateien zu unterschiedlichen Zeitpunkten in dieselbe Datenspeicher-Konfiguration einspeisen, geben Sie ``false`` an -- sonst werden die zuvor eingespeisten Dokumente gelöscht (Details siehe Abschnitt zur Fehlerbehebung weiter unten).
+     - Gibt an, ob nach Abschluss des Crawlings Dokumente gelöscht werden, die zu dieser Datenspeicher-Konfiguration gehören und in der aktuellen Crawl-Sitzung nicht erneut registriert wurden (Standard: true). Wenn Sie mehrere CSV-Dateien zu unterschiedlichen Zeitpunkten in dieselbe Datenspeicher-Konfiguration einspeisen, geben Sie ``false`` an -- sonst werden die zuvor eingespeisten Dokumente gelöscht (Details siehe Abschnitt zur Fehlerbehebung weiter unten).
    * - ``keep_expires_docs``
      - Gibt an, ob beim Löschen über ``delete_old_docs`` Dokumente ausgenommen werden, deren Ablaufzeitpunkt ("expires", z. B. über ``time_to_live`` gesetzt) noch nicht erreicht ist (Standard: true). Bei ``false`` werden nicht erneut registrierte Dokumente auch innerhalb ihrer Ablaufzeit gelöscht.
    * - ``time_to_live``
@@ -485,7 +485,7 @@ Fehlerbehebung
 Datei nicht gefunden
 --------------------
 
-**Symptom**: Das Crawling wird ausgeführt, aber die Datei wird nicht verarbeitet; im Log erscheint ``is not found``
+**Symptom**: Das Crawling wird ausgeführt, aber die Datei wird nicht verarbeitet; im Protokoll erscheint ``is not found``
 
 **Zu überprüfen**:
 
@@ -581,7 +581,7 @@ Keine Daten abrufbar
 1. Überprüfen Sie, ob die CSV-Datei nicht leer ist
 2. Überprüfen Sie die Skript-Einstellungen (ob Spaltenname- oder ``cell<N>``-Referenzen ohne ``data.``-Präfix angegeben sind)
 3. Überprüfen Sie die Spaltennamen (bei has_header_line=true)
-4. Überprüfen Sie die Logs auf Fehlermeldungen
+4. Überprüfen Sie die Protokolle auf Fehlermeldungen
 5. Prüfen Sie, ob ein Parametername falsch geschrieben ist (ein nicht erkannter
    Parametername wird ohne Warnung ignoriert; ``has_headerline=true`` belässt
    ``has_header_line`` beispielsweise beim Standardwert ``false``)
@@ -759,7 +759,7 @@ Beispiel-Skript (ohne Kopfzeile):
 -------------------------------------------
 
 Wird der Name eines im Skript zusammengestellten Indexfelds mit ``.overwrite`` versehen, wird der
-Wert dieses Feldes nicht aus dem tatsächlichen Crawling-Ergebnis der Datei, sondern aus dem in der
+Wert dieses Feldes nicht aus dem tatsächlichen Crawl-Ergebnis der Datei, sondern aus dem in der
 CSV gesetzten Wert überschrieben.
 
 ::
@@ -839,7 +839,7 @@ Bedingte Indizierung
    Wie oben gezeigt, wird eine Zeile, in der ``url`` den Wert ``null`` liefert, nicht als Fehler
    behandelt, sondern stillschweigend übersprungen. Die Anzahl der übersprungenen Zeilen wird pro
    CSV-Datei gezählt und jeweils nach Abschluss der Leseschleife dieser Datei als eine einzelne
-   zusammenfassende WARN-Logzeile ausgegeben (es wird nicht jede fehlgeschlagene URL einzeln
+   zusammenfassende WARN-Protokollzeile ausgegeben (es wird nicht jede Fehler-URL einzeln
    protokolliert; werden mehrere CSV-Dateien verarbeitet, erscheint pro Datei eine WARN-Zeile).
 
 Mehrere Spalten kombinieren

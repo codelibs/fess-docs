@@ -23,7 +23,7 @@ Bei der Suche können Sie Label-Informationen auswählen. Die Label-Informatione
 
 Indem Sie Labels festlegen und einen Index erstellen, können Sie nach Dokumenten suchen, denen jeweils ein Label zugewiesen wurde. Eine Suche ohne Angabe eines Labels entspricht wie gewohnt einer Suche über alle Dokumente.
 
-Die Zuweisung von Labels zu Dokumenten erfolgt beim Crawlen und Erstellen des Index, indem die URL des Dokuments mit den für das Label konfigurierten Pfaden abgeglichen wird. Wenn Sie daher die Label-Definition (Zielpfade oder ausgeschlossene Pfade) hinzufügen oder ändern, wirkt sich dies nicht automatisch auf bereits indexierte Dokumente aus. Um die Änderungen zu übernehmen, crawlen Sie die betreffenden Dokumente erneut, oder aktualisieren Sie den Index, indem Sie den im Scheduler registrierten Job „Label Updater" ausführen.
+Die Zuweisung von Labels zu Dokumenten erfolgt beim Crawling und Erstellen des Index, indem die URL des Dokuments mit den für das Label konfigurierten Pfaden abgeglichen wird. Wenn Sie daher die Label-Definition (Zielpfade oder ausgeschlossene Pfade) hinzufügen oder ändern, wirkt sich dies nicht automatisch auf bereits indexierte Dokumente aus. Um die Änderungen zu übernehmen, crawlen Sie die betreffenden Dokumente erneut, oder aktualisieren Sie den Index, indem Sie den im Scheduler registrierten Job „Label Updater" ausführen.
 
 .. |image0| image:: ../../../resources/images/en/15.11/user/search-label-1.png
 .. pdf   :width: 300 px

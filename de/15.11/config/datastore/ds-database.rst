@@ -370,7 +370,7 @@ Empfohlene Methoden:
 .. note::
    Das Anheben von ``org.codelibs.fess.ds`` auf DEBUG legt keine Anmeldedaten offen: Die Werte
    von Parametern, die auf ``app.encrypt.property.pattern`` passen, sowie in der JDBC-URL
-   eingebettete Anmeldedaten werden im Log maskiert.
+   eingebettete Anmeldedaten werden im Protokoll maskiert.
 
 Prinzip der minimalen Rechte
 -----------------------------
@@ -436,7 +436,7 @@ Skript:
 Fehlerbehebung
 ==============
 
-Schlägt ein Crawling fehl, gibt die Meldung im Log an, welcher Schritt fehlgeschlagen ist.
+Schlägt ein Crawling fehl, gibt die Meldung im Protokoll an, welcher Schritt fehlgeschlagen ist.
 
 JDBC-Treiber nicht gefunden
 ----------------------------

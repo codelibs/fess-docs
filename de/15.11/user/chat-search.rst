@@ -152,7 +152,7 @@ Konkrete Fragen liefern passendere Antworten als vage Fragen.
    * - Es tritt ein Fehler auf
      - Bei der Suche erscheint die Fehlermeldung "Index nicht gefunden"
    * - Zum Crawling
-     - Wie richte ich Ausschlussregeln beim Crawlen einer Website ein?
+     - Wie richte ich Ausschlussregeln beim Crawling einer Website ein?
 
 Hintergrundinformationen angeben
 -----------------------------------
@@ -161,7 +161,7 @@ Wenn Sie Ihre Situation oder Ihr Ziel angeben, erhalten Sie passendere Antworten
 
 Gute Beispiele:
 
-- "Ich betreibe Fess in einer Docker-Umgebung. Ich möchte den Speicherort der Logs ändern – wie mache ich das?"
+- "Ich betreibe Fess in einer Docker-Umgebung. Ich möchte den Speicherort der Protokolle ändern – wie mache ich das?"
 - "Ich benutze Fess zum ersten Mal. Was sollte ich zuerst tun?"
 
 Schrittweise fragen

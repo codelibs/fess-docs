@@ -9,7 +9,7 @@ Der Crawler von |Fess| ist eine Funktion, die automatisch Inhalte von Websites, 
 Mit dem Web-Crawler für die Website-Suche, dem Datei-Crawler für die Dateiserver-Suche und dem Datenspeicher-Crawler für die Suche in Datenbanken und anderen Datenquellen lässt sich mit einem einzigen |Fess| eine seitenübergreifende Volltextsuche aufbauen.
 Dieser Leitfaden erläutert die grundlegenden Konzepte und Konfigurationsmethoden des Crawlers.
 
-Informationen zum Crawlen von Datenbanken und anderen Datenquellen finden Sie unter :doc:`datastore/ds-database` und :doc:`datastore/ds-overview`. Um die Relevanz über alle gecrawlten Inhalte hinweg mit hybrider (Keyword- + semantischer) Suche zu verbessern, siehe :doc:`rank-fusion`.
+Informationen zum Crawling von Datenbanken und anderen Datenquellen finden Sie unter :doc:`datastore/ds-database` und :doc:`datastore/ds-overview`. Um die Relevanz über alle gecrawlten Inhalte hinweg mit hybrider (Keyword- + semantischer) Suche zu verbessern, siehe :doc:`rank-fusion`.
 
 Grundlegende Crawler-Konzepte
 =============================
@@ -22,9 +22,9 @@ Ein Crawler ist ein Programm, das automatisch Inhalte sammelt, indem es von ange
 Der Crawler von |Fess| hat folgende Merkmale:
 
 - **Multi-Protokoll-Unterstützung**: HTTP/HTTPS, Dateisystem, SMB, FTP usw.
-- **Geplante Ausführung**: Regelmäßiges automatisches Crawlen
-- **Inkrementelles Crawlen**: Aktualisierung nur geänderter Inhalte
-- **Parallele Verarbeitung**: Gleichzeitiges Crawlen mehrerer URLs
+- **Geplante Ausführung**: Regelmäßiges automatisches Crawling
+- **Inkrementelles Crawling**: Aktualisierung nur geänderter Inhalte
+- **Parallele Verarbeitung**: Gleichzeitiges Crawling mehrerer URLs
 - **Beachtung von Robots-Regeln**: Einhaltung von robots.txt
 
 Crawler-Typen
@@ -82,7 +82,7 @@ Hinzufügen grundlegender Crawl-Konfigurationen
 Beispiele für Web-Crawler-Konfiguration
 ---------------------------------------
 
-Crawlen von Firmen-Intranet-Sites
+Crawling von Firmen-Intranet-Sites
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
@@ -94,8 +94,8 @@ Crawlen von Firmen-Intranet-Sites
     Tiefe: leer (unbegrenzt)
     Maximale Zugriffszahl: 10000
 
-Crawlen öffentlicher Websites
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Crawling öffentlicher Websites
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -289,7 +289,7 @@ Obergrenze für die Anzahl zu crawlender Seiten:
 
     Maximale Zugriffszahl: 1000
 
-Stoppt nach dem Crawlen von 1000 Seiten. Wird das Feld leer gelassen, ist die Anzahl unbegrenzt (keine Obergrenze).
+Stoppt nach dem Crawling von 1000 Seiten. Wird das Feld leer gelassen, ist die Anzahl unbegrenzt (keine Obergrenze).
 
 Anzahl paralleler Crawls (Thread-Anzahl)
 ----------------------------------------
@@ -431,7 +431,7 @@ Fügen Sie Folgendes zu den „Konfigurationsparametern" der Crawler-Konfigurati
 Ruft Dateien bis zu 10 MB ab. Standardmäßig keine Beschränkung.
 
 .. note::
-   Beim Crawlen großer Dateien passen Sie auch die Speichereinstellungen an.
+   Beim Crawling großer Dateien passen Sie auch die Speichereinstellungen an.
    Details siehe :doc:`setup-memory`.
 
 Obergrenze für zu indizierende Dateigrößen
@@ -602,7 +602,7 @@ Proxy-Konfiguration
 Übersicht
 ---------
 
-Beim Crawlen externer Sites aus einem Intranet kann die Verbindung durch eine Firewall blockiert werden.
+Beim Crawling externer Sites aus einem Intranet kann die Verbindung durch eine Firewall blockiert werden.
 In diesem Fall crawlen Sie über einen Proxy-Server.
 
 Konfigurationsmethode
@@ -689,7 +689,7 @@ Konfiguration von robots.txt
 Übersicht
 ---------
 
-robots.txt ist eine Datei, die Crawlern anweist, ob das Crawlen erlaubt ist.
+robots.txt ist eine Datei, die Crawlern anweist, ob das Crawling erlaubt ist.
 |Fess| befolgt standardmäßig robots.txt.
 Neben den Regeln ``Allow:`` und ``Disallow:`` beachtet es die Zeile ``Crawl-delay`` und ab 15.10 auch die Zeilen ``Request-rate`` und ``Visit-time``; siehe :doc:`rate-limiting`.
 
@@ -706,7 +706,7 @@ Der Standardwert dieses Eintrags ist ``false``: |Fess| hält sich an robots.txt.
 Mit ``true`` wird robots.txt ignoriert.
 
 .. warning::
-   Beim Crawlen externer Sites befolgen Sie robots.txt.
+   Beim Crawling externer Sites befolgen Sie robots.txt.
    Das Ignorieren kann übermäßige Last auf Server ausüben oder gegen Nutzungsbedingungen verstoßen.
 
 Robots-Meta-Tag und X-Robots-Tag-Header
@@ -935,11 +935,11 @@ Empfehlungen für Crawl-Konfiguration
 3. **Tiefenbeschränkung konfigurieren**
 
    Konfigurieren Sie eine angemessene Tiefe entsprechend der Site-Struktur.
-   Verwenden Sie das leere Feld (unbegrenzt) nur zum Crawlen der gesamten Site.
+   Verwenden Sie das leere Feld (unbegrenzt) nur zum Crawling der gesamten Site.
 
 4. **Maximale Zugriffszahl konfigurieren**
 
-   Legen Sie eine Obergrenze fest, um unerwartetes Crawlen großer Seitenmengen zu vermeiden.
+   Legen Sie eine Obergrenze fest, um unerwartetes Crawling großer Seitenmengen zu vermeiden.
 
 5. **Crawl-Intervall anpassen**
 

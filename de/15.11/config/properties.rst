@@ -511,7 +511,7 @@ Index
     - Unicode-Punktzeichen für das Parsen von Dokumenten.
     - ``u002eu06d4u2e3cu3002``
   * - crawler.crawling.data.encoding
-    - Kodierung für Crawling-Daten.
+    - Kodierung für Crawl-Daten.
     - ``UTF-8``
   * - crawler.web.protocols
     - Unterstützte Web-Protokolle für das Crawling.
@@ -520,7 +520,7 @@ Index
     - Unterstützte Dateiprotokolle für das Crawling.
     - ``file,smb,smb1,ftp``
   * - crawler.data.env.param.key.pattern
-    - Muster für Schlüssel von Umgebungsvariablen in Crawling-Daten.
+    - Muster für Schlüssel von Umgebungsvariablen in Crawl-Daten.
     - ``^FESS_ENV_.*``
   * - crawler.ignore.robots.txt
     - Gibt an, ob robots.txt beim Crawling ignoriert werden soll.
@@ -1742,19 +1742,19 @@ Web
     - Maximale Anzahl von Gruppen-Datensätzen, die pro Seite abgerufen werden.
     - ``1000``
   * - page.crawling.info.param.max.fetch.size
-    - Maximale Anzahl von Crawl-Info-Parametern, die pro Seite abgerufen werden.
+    - Maximale Anzahl von Crawling-Info-Parametern, die pro Seite abgerufen werden.
     - ``100``
   * - page.crawling.info.max.fetch.size
-    - Maximale Anzahl von Crawl-Info-Datensätzen, die pro Seite abgerufen werden.
+    - Maximale Anzahl von Crawling-Info-Datensätzen, die pro Seite abgerufen werden.
     - ``1000``
   * - page.data.config.max.fetch.size
-    - Maximale Gesamtzahl der für das Crawlen geladenen Datenkonfigurationen (nicht pro Seite). Darüber hinausgehende Konfigurationen werden ignoriert und nicht gecrawlt.
+    - Maximale Gesamtzahl der für das Crawling geladenen Datenkonfigurationen (nicht pro Seite). Darüber hinausgehende Konfigurationen werden ignoriert und nicht gecrawlt.
     - ``100``
   * - page.web.config.max.fetch.size
-    - Maximale Gesamtzahl der für das Crawlen geladenen Web-Konfigurationen (nicht pro Seite). Darüber hinausgehende Konfigurationen werden ignoriert und nicht gecrawlt.
+    - Maximale Gesamtzahl der für das Crawling geladenen Web-Konfigurationen (nicht pro Seite). Darüber hinausgehende Konfigurationen werden ignoriert und nicht gecrawlt.
     - ``100``
   * - page.file.config.max.fetch.size
-    - Maximale Gesamtzahl der für das Crawlen geladenen Dateikonfigurationen (nicht pro Seite). Darüber hinausgehende Konfigurationen werden ignoriert und nicht gecrawlt.
+    - Maximale Gesamtzahl der für das Crawling geladenen Dateikonfigurationen (nicht pro Seite). Darüber hinausgehende Konfigurationen werden ignoriert und nicht gecrawlt.
     - ``100``
   * - page.duplicate.host.max.fetch.size
     - Maximale Anzahl von Duplikat-Host-Datensätzen, die pro Seite abgerufen werden.
@@ -2098,7 +2098,7 @@ Web
     - Online-Hilfe-Schlüssel für Scheduler.
     - ``scheduler``
   * - online.help.name.crawlinginfo
-    - Online-Hilfe-Schlüssel für Crawl-Informationen.
+    - Online-Hilfe-Schlüssel für Crawling-Informationen.
     - ``crawlinginfo``
   * - online.help.name.backup
     - Online-Hilfe-Schlüssel für Sicherung.

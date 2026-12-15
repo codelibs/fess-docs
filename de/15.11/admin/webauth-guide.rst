@@ -5,8 +5,8 @@ Web-Authentifizierung
 Übersicht
 =========
 
-Hier wird die Konfigurationsmethode erläutert, wenn Web-Authentifizierung für das Crawlen von Webs erforderlich ist.
-|Fess| unterstützt das Crawlen mit BASIC-, DIGEST-, NTLM- und FORM-Authentifizierung.
+Hier wird die Konfigurationsmethode erläutert, wenn Web-Authentifizierung für das Crawling von Webs erforderlich ist.
+|Fess| unterstützt das Crawling mit BASIC-, DIGEST-, NTLM- und FORM-Authentifizierung.
 
 Verwaltung
 ==========

@@ -5,7 +5,7 @@ Dateiauthentifizierung
 Übersicht
 =========
 
-Hier wird die Konfigurationsmethode erläutert, wenn Dateiauthentifizierung für das Crawlen von Dateien erforderlich ist.
+Hier wird die Konfigurationsmethode erläutert, wenn Dateiauthentifizierung für das Crawling von Dateien erforderlich ist.
 |Fess| unterstützt die Authentifizierung für FTP oder Windows-Freigabeordner.
 
 Verwaltung

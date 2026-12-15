@@ -41,7 +41,7 @@ Weitere Details finden Sie unter :doc:`../../admin/plugin-guide`.
 Einrichtung in Backlog
 ----------------------
 
-1. Erstellen Sie einen dedizierten Backlog-Benutzer für das Crawlen und stellen Sie dafür einen API-Schlüssel aus („Persönliche Einstellungen“ -> „API“).
+1. Erstellen Sie einen dedizierten Backlog-Benutzer für das Crawling und stellen Sie dafür einen API-Schlüssel aus („Persönliche Einstellungen“ -> „API“).
    Der Crawl sieht genau das, was dieser Benutzer sieht.
 2. Fügen Sie den Benutzer zu jedem zu crawlenden Projekt hinzu. Der Konnektor fragt keine Projekte ab, denen der Benutzer nicht beigetreten ist,
    auch wenn der Benutzer Space-Administrator ist.
@@ -54,12 +54,12 @@ Einrichtung in Backlog
    (RequiredMFAError) und der Crawl wird abgebrochen.
 
 Der API-Schlüssel wird nur im Request-Header ``Backlog-API-Key`` gesendet. Er wird nicht an das Skript übergeben,
-von diesem Konnektor nicht ins Log geschrieben, und HTTP-Weiterleitungen werden nicht verfolgt, sodass der Schlüssel den Space-Host nie verlässt.
+von diesem Konnektor nicht ins Protokoll geschrieben, und HTTP-Weiterleitungen werden nicht verfolgt, sodass der Schlüssel den Space-Host nie verlässt.
 
 .. warning::
 
    Aktivieren Sie kein ``FINE``-Logging für den Logger ``org.codelibs.curl``. Der HTTP-Client protokolliert auf dieser Stufe Request-Header
-   und maskiert nur Header im Stil von ``Authorization`` und ``Cookie``, sodass der Header ``Backlog-API-Key`` ins Log geschrieben würde.
+   und maskiert nur Header im Stil von ``Authorization`` und ``Cookie``, sodass der Header ``Backlog-API-Key`` ins Protokoll geschrieben würde.
 
 Konfiguration
 =============
@@ -377,7 +377,7 @@ Fehlerbehandlung
   Bei HTTP ``5xx`` und Verbindungsfehlern wird die Anfrage mit exponentiellem Backoff wiederholt (1 Sekunde, 2 Sekunden, 4 Sekunden, bis zu 60 Sekunden).
   Sind ``max_retry_count`` Wiederholungen aufgebraucht, schlägt dieses Element fehl.
 - Jeder andere Fehler (``403``, ``404``, aufgebrauchte Wiederholungen) wird für dieses eine Element aufgezeichnet und der Crawl läuft weiter.
-- Ein fehlgeschlagenes Element lässt den Crawl-Job nicht fehlschlagen. Prüfen Sie nach einem Crawl "Systeminformationen" -> "Fehler-URL" und das Crawler-Log.
+- Ein fehlgeschlagenes Element lässt den Crawl-Job nicht fehlschlagen. Prüfen Sie nach einem Crawl "Systeminformationen" -> "Fehler-URL" und das Crawler-Protokoll.
 - Mit ``keep_expires_docs=false`` werden Inhalte unter einem Fehler nicht erneut indexiert und deshalb am Ende dieses Crawls gelöscht:
   alles unter einer fehlgeschlagenen Auflistung, einem übersprungenen Projekt oder einer bei einem 403 übersprungenen Funktion verschwindet aus dem Index, bis ein späterer Crawl ohne diesen Fehler abgeschlossen wird.
   Dasselbe gilt für einen abgebrochenen Crawl. Standardmäßig bleiben solche Inhalte bis zu ihrem Ablauf durchsuchbar.
@@ -402,7 +402,7 @@ Ein Projekt wird nicht indexiert
 Anhänge oder freigegebene Dateien fehlen
 ----------------------------------------
 
-Weisen Sie dem API-Benutzer eine Rolle ohne Einschränkungen zu. Das Log enthält pro Projekt und Funktion, die bei HTTP 403 übersprungen wurde, eine Warnung.
+Weisen Sie dem API-Benutzer eine Rolle ohne Einschränkungen zu. Das Protokoll enthält pro Projekt und Funktion, die bei HTTP 403 übersprungen wurde, eine Warnung.
 
 Weiterführende Informationen
 ============================

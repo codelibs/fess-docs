@@ -68,7 +68,7 @@ Web-Crawl-Konfiguration
 Konfigurieren Sie Folgendes in der Verwaltungsoberfläche unter "Crawler" -> "Web":
 
 - **Intervall**: Wartezeit zwischen Anfragen (Millisekunden)
-- **Anzahl der Threads**: Anzahl paralleler Crawling-Threads
+- **Anzahl der Threads**: Anzahl paralleler Crawler-Threads
 
 Empfohlene Einstellungen:
 
@@ -143,7 +143,7 @@ Visit-time
     User-agent: *
     Visit-time: 02:00-06:00
 
-|Fess| wartet nicht, bis das Zeitfenster beginnt, denn das würde einen Crawl-Thread stundenlang blockieren. Eine URL dieses Origin, die außerhalb des Fensters aus der Warteschlange genommen wird, wird übersprungen wie eine mit ``Disallow:`` verbotene URL: Sie wird je Origin einmal auf INFO protokolliert, nicht wieder in die Warteschlange gestellt (im selben Crawl also nicht später erneut versucht) und nicht als Fehler gezählt. Der Crawl muss daher innerhalb des Fensters beginnen. Eine Start-URL, die vor Beginn des Fensters aus der Warteschlange genommen wird, geht für diesen Crawl verloren, auch wenn der Crawl noch läuft, wenn das Fenster beginnt. Eine fehlerhafte Visit-time-Zeile wird ignoriert, es gibt dann keine Einschränkung.
+|Fess| wartet nicht, bis das Zeitfenster beginnt, denn das würde einen Crawler-Thread stundenlang blockieren. Eine URL dieses Origin, die außerhalb des Fensters aus der Warteschlange genommen wird, wird übersprungen wie eine mit ``Disallow:`` verbotene URL: Sie wird je Origin einmal auf INFO protokolliert, nicht wieder in die Warteschlange gestellt (im selben Crawl also nicht später erneut versucht) und nicht als Fehler gezählt. Der Crawl muss daher innerhalb des Fensters beginnen. Eine Start-URL, die vor Beginn des Fensters aus der Warteschlange genommen wird, geht für diesen Crawl verloren, auch wenn der Crawl noch läuft, wenn das Fenster beginnt. Eine fehlerhafte Visit-time-Zeile wird ignoriert, es gibt dann keine Einschränkung.
 
 Läuft der Crawl-Job einer Website, die Visit-time angibt, nie innerhalb des Fensters, wird die Website nicht gecrawlt und ihre indexierten Dokumente werden nicht aktualisiert. Mit der Standardeinstellung „Alte Dokumente löschen“ (``day.for.cleanup``, 3 Tage) laufen sie etwa 3 Tage nach dem letzten Crawl ab, der sie erreicht hat, genau wie bei einer nicht erreichbaren Website. Planen Sie den Crawl-Job innerhalb des Fensters.
 

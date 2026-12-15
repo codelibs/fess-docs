@@ -462,8 +462,8 @@ Dimension und ANN-Methodeneinstellungen — wird **in dem Moment angewendet, in 
    keine Erfolgsmeldung an. ``_cat/indices`` zeigt nur, dass der neue Index existiert (Status,
    Dokumentanzahl usw.) — nicht, worauf die Aliase zeigen. Bevor Sie mit dem unten beschriebenen
    Indexer-Job fortfahren, prüfen Sie stattdessen ``_cat/aliases`` und vergewissern Sie sich, dass
-   sowohl ``fess.search`` als auch ``fess.update`` auf den neuen Index zeigen; das |Fess|-Log
-   protokolliert nur bei einem Fehler eine Warnung, sodass ein stilles Log kein Erfolgsnachweis
+   sowohl ``fess.search`` als auch ``fess.update`` auf den neuen Index zeigen; das |Fess|-Protokoll
+   protokolliert nur bei einem Fehler eine Warnung, sodass ein stilles Protokoll kein Erfolgsnachweis
    ist, sondern nur das Fehlen eines bekannten Fehlers anzeigt. Der alte Index (der physische
    Index, auf den der Alias ``fess.search`` zuvor verwies, benannt ``fess.<timestamp>``) wird
    nicht automatisch gelöscht; entfernen Sie ihn manuell, sobald Sie ihn nicht mehr benötigen.
@@ -514,7 +514,7 @@ möchten, legen Sie den Zeitplan auf einen Zeitpunkt nach dem erwarteten Ende de
    Führen Sie **Jetzt starten** nach der Bindung ebenfalls **über die Admin-Oberfläche des
    Knotens aus, für den Sie in Schritt 1 die Kennung gesetzt haben**. Drücken Sie **Jetzt
    starten** auf einem anderen Knoten, meldet der Bildschirm zwar „Job … gestartet.", der Job
-   läuft aber wegen der Abweichung im Feld **Ziel** nicht (im Log dieses Knotens erscheint
+   läuft aber wegen der Abweichung im Feld **Ziel** nicht (im Protokoll dieses Knotens erscheint
    lediglich eine INFO-Zeile ``Ignoring job``).
 
 5. Verarbeitungsstatus prüfen
@@ -789,12 +789,12 @@ Schritte erforderlich.
    **Neuindizierung** mit aktivierter Option **Aliase ersetzen** aus. Dies läuft im Hintergrund
    ohne Erfolgsmeldung ab. ``_cat/indices`` zeigt nur, dass der neue Index existiert, nicht ob die
    Aliase umgeschaltet wurden — prüfen Sie stattdessen ``_cat/aliases`` und vergewissern Sie sich,
-   dass ``fess.search``/``fess.update`` auf den neuen Index zeigen (das |Fess|-Log warnt nur bei
+   dass ``fess.search``/``fess.update`` auf den neuen Index zeigen (das |Fess|-Protokoll warnt nur bei
    einem Fehler, Stille ist also kein Erfolgsnachweis). Der alte Index wird nicht automatisch
    gelöscht (entfernen Sie ihn manuell, sobald Sie ihn nicht mehr benötigen); bis dahin verdoppelt
    sich in etwa die Index-Festplattennutzung.
 4. Erst nachdem Sie den oben genannten Alias-Wechsel bestätigt haben, aktivieren und starten Sie
-   den Job Content Chunk Vector Indexer unter **System > Scheduler** (ein erneutes Crawlen ist
+   den Job Content Chunk Vector Indexer unter **System > Scheduler** (ein erneutes Crawling ist
    nicht erforderlich: Der Job liest ``content`` aus der ``_source`` des bestehenden Index, um es
    zu chunken und zu embedden).
 

@@ -265,7 +265,7 @@ Wenn Sie bei der ersten Anmeldung bereits ein neues Passwort festgelegt haben, k
 Schritt 2: Erstellung der Crawl-Konfiguration
 ----------------------------------------------
 
-Erstellen Sie eine Konfiguration zum Crawlen der zu durchsuchenden Websites oder Dateisysteme.
+Erstellen Sie eine Konfiguration zum Crawling der zu durchsuchenden Websites oder Dateisysteme.
 
 1. Klicken Sie im linken Menü auf „Crawler" → „Web"
 2. Klicken Sie auf die Schaltfläche „Neu erstellen"
@@ -299,7 +299,7 @@ Schritt 4: Überprüfung der Suche
 
 .. note::
 
-   Das Crawlen kann Zeit in Anspruch nehmen.
+   Das Crawling kann Zeit in Anspruch nehmen.
    Bei großen Websites kann es mehrere Stunden bis Tage dauern.
 
 Weitere empfohlene Einstellungen

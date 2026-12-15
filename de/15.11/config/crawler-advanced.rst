@@ -214,7 +214,7 @@ Unterstützte Protokolle
      - Protokolle für Datei-Crawling
      - ``file,smb,smb1,ftp``
    * - ``crawler.crawling.data.encoding``
-     - Kodierung der Crawling-Daten
+     - Kodierung der Crawl-Daten
      - ``UTF-8``
 
 Konfigurationsbeispiel
@@ -302,7 +302,7 @@ Konfigurationsbeispiel
    Andere Extraktionsfehler werden mit dem Standardwert weiterhin ignoriert.
 
 .. warning::
-   Die Einstellung ``crawler.ignore.robots.txt=true`` kann gegen Nutzungsbedingungen von Websites verstoßen. Seien Sie vorsichtig beim Crawlen externer Sites.
+   Die Einstellung ``crawler.ignore.robots.txt=true`` kann gegen Nutzungsbedingungen von Websites verstoßen. Seien Sie vorsichtig beim Crawling externer Sites.
 
 Fehlerbehandlungs-Konfiguration
 ===============================
@@ -486,7 +486,7 @@ Dies sind systemweite Einstellungen, die für alle Web-Crawl-Konfigurationen gel
    Eine Änderung wirkt sich auf Dokumente aus, sobald sie das nächste Mal gecrawlt und indexiert werden.
    Ist in den allgemeinen Einstellungen „Letzte Änderung prüfen" (inkrementelles Crawling) aktiviert, wird
    ein Dokument, das sich seit dem letzten Crawl nicht geändert hat (sein ``Last-Modified`` ist nicht neuer
-   als der Zeitpunkt der letzten Änderung im Index), beim erneuten Crawlen nicht wieder abgerufen und behält
+   als der Zeitpunkt der letzten Änderung im Index), beim erneuten Crawling nicht wieder abgerufen und behält
    den mit dem alten XPath extrahierten Inhalt. Um die Änderung auf bereits gecrawlte Dokumente anzuwenden,
    bauen Sie den Index neu auf, zum Beispiel indem Sie diese Dokumente aus dem Index löschen und erneut crawlen.
 
@@ -840,7 +840,7 @@ Beispiele für benutzerdefinierte Konfiguration
 
 Die folgenden Beispiele zeigen nur die Zeilen des Standardwerts, die Sie ändern. Lassen Sie alle anderen Zeilen unverändert.
 
-**Beim Crawlen großer Dateien:**
+**Beim Crawling großer Dateien:**
 
 ::
 
@@ -1129,7 +1129,7 @@ S3-Crawler
    Seite **System > Plugin** in der Administrationsoberfläche oder mit
    ``bin/fess-setup install plugin fess-storage-s3``.
 
-Konfiguration für das Crawlen von S3 und S3-kompatiblem Speicher (wie MinIO).
+Konfiguration für das Crawling von S3 und S3-kompatiblem Speicher (wie MinIO).
 Fügen Sie Folgendes zu „Konfigurationsparameter" in den Datei-Crawl-Einstellungen hinzu.
 
 .. list-table::
@@ -1179,7 +1179,7 @@ GCS-Crawler
    nicht Teil der Distribution ist. Installieren Sie es über die Seite **System > Plugin** in
    der Administrationsoberfläche oder mit ``bin/fess-setup install plugin fess-storage-gcs``.
 
-Konfiguration für das Crawlen von Google Cloud Storage.
+Konfiguration für das Crawling von Google Cloud Storage.
 Fügen Sie Folgendes zu „Konfigurationsparameter" in den Datei-Crawl-Einstellungen hinzu.
 
 .. list-table::
@@ -1219,8 +1219,8 @@ Konfigurationsbeispiel
 .. note::
    Wenn ``credentialsFile`` weggelassen wird, wird die Umgebungsvariable ``GOOGLE_APPLICATION_CREDENTIALS`` verwendet.
 
-Crawlen dynamischer Inhalte (Playwright)
-========================================
+Crawling dynamischer Inhalte (Playwright)
+=========================================
 
 Bei Seiten, die per JavaScript gerendert werden (etwa SPAs), erhält der
 gewöhnliche HTTP-Crawler nur das HTML vor dem Rendern, sodass ihr Fließtext

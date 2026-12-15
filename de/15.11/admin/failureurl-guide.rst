@@ -6,7 +6,7 @@ Fehler-URLs
 =========
 
 Hier werden Fehler-URLs erläutert.
-URLs, die beim Crawlen nicht abgerufen werden konnten, werden aufgezeichnet und können als Fehler-URLs überprüft werden.
+URLs, die beim Crawling nicht abgerufen werden konnten, werden aufgezeichnet und können als Fehler-URLs überprüft werden.
 
 Fehler-URLs sind ein Verlauf. Wird die Ursache behoben und die URL anschließend erfolgreich gecrawlt, wird der Eintrag nicht automatisch gelöscht.
 Nicht mehr benötigte Einträge löschen Sie in der Verwaltungsoberfläche (mit der Schaltfläche „Löschen" auf der Detailseite oder der Schaltfläche „Alle löschen" unter der Liste) oder über die Admin-API.
@@ -52,7 +52,7 @@ Mit der Schaltfläche [CSV herunterladen] in der Liste laden Sie die Fehler-URLs
 Fehler-URL-Details
 ==================
 
-In den Fehler-URL-Details werden beim Crawlen aufgetretene Ausnahmen aufgezeichnet.
+In den Fehler-URL-Details werden beim Crawling aufgetretene Ausnahmen aufgezeichnet.
 
 |image1|
 

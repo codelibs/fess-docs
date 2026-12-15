@@ -343,7 +343,7 @@ msgid "Unicode full stop characters for document parsing."
 msgstr "Unicode-Punktzeichen für das Parsen von Dokumenten."
 
 msgid "Encoding for crawling data."
-msgstr "Kodierung für Crawling-Daten."
+msgstr "Kodierung für Crawl-Daten."
 
 msgid "Supported web protocols for crawling."
 msgstr "Unterstützte Web-Protokolle für das Crawling."
@@ -352,7 +352,7 @@ msgid "Supported file protocols for crawling."
 msgstr "Unterstützte Dateiprotokolle für das Crawling."
 
 msgid "Pattern for environment variable keys in crawling data."
-msgstr "Muster für Schlüssel von Umgebungsvariablen in Crawling-Daten."
+msgstr "Muster für Schlüssel von Umgebungsvariablen in Crawl-Daten."
 
 msgid "Whether to ignore robots.txt during crawling."
 msgstr "Gibt an, ob robots.txt beim Crawling ignoriert werden soll."
@@ -1381,19 +1381,19 @@ msgid "Maximum number of group records to fetch per page."
 msgstr "Maximale Anzahl von Gruppen-Datensätzen, die pro Seite abgerufen werden."
 
 msgid "Maximum number of crawling info parameters to fetch per page."
-msgstr "Maximale Anzahl von Crawl-Info-Parametern, die pro Seite abgerufen werden."
+msgstr "Maximale Anzahl von Crawling-Info-Parametern, die pro Seite abgerufen werden."
 
 msgid "Maximum number of crawling info records to fetch per page."
-msgstr "Maximale Anzahl von Crawl-Info-Datensätzen, die pro Seite abgerufen werden."
+msgstr "Maximale Anzahl von Crawling-Info-Datensätzen, die pro Seite abgerufen werden."
 
 msgid "Maximum number of data configs loaded in total for crawling (not per page). Configs beyond this number are ignored and not crawled."
-msgstr "Maximale Gesamtzahl der für das Crawlen geladenen Datenkonfigurationen (nicht pro Seite). Darüber hinausgehende Konfigurationen werden ignoriert und nicht gecrawlt."
+msgstr "Maximale Gesamtzahl der für das Crawling geladenen Datenkonfigurationen (nicht pro Seite). Darüber hinausgehende Konfigurationen werden ignoriert und nicht gecrawlt."
 
 msgid "Maximum number of web configs loaded in total for crawling (not per page). Configs beyond this number are ignored and not crawled."
-msgstr "Maximale Gesamtzahl der für das Crawlen geladenen Web-Konfigurationen (nicht pro Seite). Darüber hinausgehende Konfigurationen werden ignoriert und nicht gecrawlt."
+msgstr "Maximale Gesamtzahl der für das Crawling geladenen Web-Konfigurationen (nicht pro Seite). Darüber hinausgehende Konfigurationen werden ignoriert und nicht gecrawlt."
 
 msgid "Maximum number of file configs loaded in total for crawling (not per page). Configs beyond this number are ignored and not crawled."
-msgstr "Maximale Gesamtzahl der für das Crawlen geladenen Dateikonfigurationen (nicht pro Seite). Darüber hinausgehende Konfigurationen werden ignoriert und nicht gecrawlt."
+msgstr "Maximale Gesamtzahl der für das Crawling geladenen Dateikonfigurationen (nicht pro Seite). Darüber hinausgehende Konfigurationen werden ignoriert und nicht gecrawlt."
 
 msgid "Maximum number of duplicate host records to fetch per page."
 msgstr "Maximale Anzahl von Duplikat-Host-Datensätzen, die pro Seite abgerufen werden."
@@ -1729,7 +1729,7 @@ msgid "Online help key for scheduler."
 msgstr "Online-Hilfe-Schlüssel für Scheduler."
 
 msgid "Online help key for crawling info."
-msgstr "Online-Hilfe-Schlüssel für Crawl-Informationen."
+msgstr "Online-Hilfe-Schlüssel für Crawling-Informationen."
 
 msgid "Online help key for backup."
 msgstr "Online-Hilfe-Schlüssel für Sicherung."

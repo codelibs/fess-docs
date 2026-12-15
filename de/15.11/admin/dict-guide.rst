@@ -43,19 +43,19 @@ nicht ändern, prüfen Sie zuerst diese Tabelle.
    * - Kuromoji
      - ``ja/kuromoji.txt``
      - Nur ``_ja``-Felder wie ``content_ja``
-     - Beim Indexieren (erneutes Crawlen erforderlich)
+     - Beim Indexieren (erneutes Crawling erforderlich)
    * - Synonym
      - ``synonym.txt``
      - ``content`` und ``title``
-     - Bei der Suche (kein erneutes Crawlen nötig)
+     - Bei der Suche (kein erneutes Crawling nötig)
    * - Mapping (alle Sprachen)
      - ``mapping.txt``
      - ``content`` und ``title``
-     - Beim Indexieren (erneutes Crawlen erforderlich)
+     - Beim Indexieren (erneutes Crawling erforderlich)
    * - Mapping (je Sprache)
      - ``ja/mapping.txt``
      - Nur ``_ja``-Felder wie ``content_ja``
-     - Beim Indexieren (erneutes Crawlen erforderlich)
+     - Beim Indexieren (erneutes Crawling erforderlich)
    * - Protwords
      - ``en/protwords.txt``
      - ``content`` und ``title``

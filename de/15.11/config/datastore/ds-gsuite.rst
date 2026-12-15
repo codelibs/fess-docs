@@ -360,7 +360,7 @@ sofort gemeldet.
 
 Eine Dateiauflistung, die nicht abgeschlossen werden konnte, bricht nicht mehr den gesamten
 Crawl ab: Die übrigen freigegebenen Ablagen und Benutzer werden weiterhin gecrawlt, und der
-Fehler wird im Crawler-Log und in der Fehler-URL-Liste der
+Fehler wird im Crawler-Protokoll und in der Fehler-URL-Liste der
 Administrationsoberfläche festgehalten.
 
 Skript-Einstellungen
@@ -673,8 +673,8 @@ Parameter:
     client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
     crawl_target=legacy
 
-Crawlen mit Berechtigungen
---------------------------
+Crawling mit Berechtigungen
+---------------------------
 
 Parameter:
 
@@ -806,7 +806,7 @@ Keine Dateien abrufbar
 Dokumente werden übersprungen
 -----------------------------
 
-**Symptom**: ``Skipped ... because no permission could be resolved`` im Crawler-Log
+**Symptom**: ``Skipped ... because no permission could be resolved`` im Crawler-Protokoll
 
 **Lösung**:
 
@@ -814,7 +814,7 @@ Die Drive-ACL des Dokuments ergab überhaupt keine Suchrolle, sodass es überspr
 indiziert wurde. Ein Dokument ohne Rolle zu indizieren, deaktiviert den
 |Fess|-Berechtigungsfilter für dieses Dokument und macht es für jeden Benutzer sichtbar --
 deshalb wird es stattdessen übersprungen. Ein übersprungenes Dokument ist kein Crawl-Fehler
-und erscheint daher nur im Crawler-Log, nicht in der Fehler-URL-Liste.
+und erscheint daher nur im Crawler-Protokoll, nicht in der Fehler-URL-Liste.
 
 1. Setzen Sie ``default_permissions``, um solche Dokumente mit einer Rückfallberechtigung
    zu indizieren

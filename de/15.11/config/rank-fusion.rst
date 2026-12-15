@@ -519,6 +519,6 @@ Referenz
 ========
 
 - :doc:`search-semantic` - Konfiguration der semantischen Suche (Content-Chunking)
-- :doc:`scripting-overview` - Scripting-Übersicht
+- :doc:`scripting-overview` - Skripting-Übersicht
 - :doc:`search-advanced` - Erweiterte Sucheinstellungen
 - :doc:`llm-overview` - LLM-Integrations-Leitfaden (Semantische Suche)

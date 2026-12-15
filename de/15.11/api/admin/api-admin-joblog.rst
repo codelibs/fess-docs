@@ -27,16 +27,16 @@ Endpunktliste
      - Beschreibung
    * - GET
      - /logs
-     - Job-Protokolle auflisten
+     - Jobprotokolle auflisten
    * - GET
      - /log/{id}
-     - Job-Protokoll abrufen
+     - Jobprotokoll abrufen
    * - DELETE
      - /log/{id}
-     - Job-Protokoll löschen
+     - Jobprotokoll löschen
 
-Job-Protokolle auflisten
-========================
+Jobprotokolle auflisten
+=======================
 
 Request
 -------
@@ -67,7 +67,7 @@ Parameter
    * - ``id``
      - String
      - Nein
-     - Filter nach Job-Protokoll-ID (vollständige Übereinstimmung)
+     - Filter nach Jobprotokoll-ID (vollständige Übereinstimmung)
 
 Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
 
@@ -117,7 +117,7 @@ Response-Felder
    * - Feld
      - Beschreibung
    * - ``id``
-     - Job-Protokoll-ID
+     - Jobprotokoll-ID
    * - ``job_name``
      - Job-Name
    * - ``job_status``
@@ -137,12 +137,12 @@ Response-Felder
 
 .. note::
 
-   Jedes Log-Objekt in der Antwort enthält außerdem ein internes ``crud_mode``-Feld
+   Jedes Protokollobjekt in der Antwort enthält außerdem ein internes ``crud_mode``-Feld
    (eine Ganzzahl, die den CRUD-Operationsmodus angibt; bei Leseoperationen immer ``0``).
    Clients können dieses Feld gefahrlos ignorieren.
 
-Job-Protokoll abrufen
-=====================
+Jobprotokoll abrufen
+====================
 
 Request
 -------
@@ -173,11 +173,11 @@ Response
       }
     }
 
-Wenn das Job-Protokoll mit der angegebenen ID nicht vorhanden ist, wird eine Fehler-Response
+Wenn das Jobprotokoll mit der angegebenen ID nicht vorhanden ist, wird eine Fehler-Response
 zurückgegeben, bei der ``status`` einen von 0 verschiedenen Wert enthält.
 
-Job-Protokoll löschen
-=====================
+Jobprotokoll löschen
+====================
 
 Request
 -------
@@ -197,14 +197,14 @@ Response
       }
     }
 
-Wenn das Job-Protokoll mit der angegebenen ID nicht vorhanden ist, wird eine Fehler-Response
+Wenn das Jobprotokoll mit der angegebenen ID nicht vorhanden ist, wird eine Fehler-Response
 zurückgegeben, bei der ``status`` einen von 0 verschiedenen Wert enthält.
 
 Verwendungsbeispiele
 ====================
 
-Job-Protokolle auflisten
-------------------------
+Jobprotokolle auflisten
+-----------------------
 
 .. code-block:: bash
 
@@ -225,16 +225,16 @@ Nur fehlgeschlagene Jobs filtern
          -d '{"size": 1000}' | \
          jq '.response.logs[] | select(.job_status=="fail")'
 
-Job-Protokoll abrufen
----------------------
+Jobprotokoll abrufen
+--------------------
 
 .. code-block:: bash
 
     curl -X GET "http://localhost:8080/api/admin/joblog/log/joblog_id_1" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-Job-Protokoll löschen
----------------------
+Jobprotokoll löschen
+--------------------
 
 .. code-block:: bash
 
@@ -257,5 +257,5 @@ Referenzinformationen
 
 - :doc:`api-admin-overview` - Admin API Übersicht
 - :doc:`api-admin-scheduler` - Scheduler API
-- :doc:`api-admin-crawlinginfo` - Crawl-Informationen-API
-- :doc:`../../admin/joblog-guide` - Job-Protokoll-Verwaltungsanleitung
+- :doc:`api-admin-crawlinginfo` - Crawling-Informationen-API
+- :doc:`../../admin/joblog-guide` - Jobprotokoll-Verwaltungsanleitung

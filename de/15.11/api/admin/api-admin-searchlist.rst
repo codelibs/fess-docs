@@ -589,5 +589,5 @@ Referenzinformationen
 
 - :doc:`api-admin-overview` - Admin API Übersicht
 - :doc:`api-admin-documents` - API zur Massenregistrierung von Dokumenten
-- :doc:`api-admin-crawlinginfo` - Crawl-Informationen-API
+- :doc:`api-admin-crawlinginfo` - Crawling-Informationen-API
 - :doc:`../../admin/searchlist-guide` - Anleitung zur Verwaltung der Suchliste

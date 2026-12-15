@@ -9,7 +9,7 @@ Die BoostDoc API dient zur Verwaltung der Dokument-Boost-Konfiguration in |Fess|
 Durch die Konfiguration von Dokument-Boosts können Sie den Score von Dokumenten, die bestimmten Bedingungen entsprechen, anheben
 und dadurch erreichen, dass diese Dokumente in den Suchergebnissen weiter oben erscheinen.
 
-Boosts werden zum Zeitpunkt der Indexierung (beim Crawlen) auf die einzelnen Dokumente angewendet.
+Boosts werden zum Zeitpunkt der Indexierung (beim Crawling) auf die einzelnen Dokumente angewendet.
 Sowohl die Bedingung (``url_expr``) als auch der Boost-Wert (``boost_expr``) werden mit der im Feld ``script_type``
 angegebenen Skript-Engine ausgewertet. Für ``script_type`` können Sie ``javascript`` oder ``groovy`` (erfordert
 das Plugin ``fess-script-groovy``) angeben. Der Erstellungsbildschirm der Administrationsoberfläche füllt

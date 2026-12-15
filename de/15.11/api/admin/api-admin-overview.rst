@@ -405,9 +405,9 @@ Index-Verwaltung
    * - :doc:`api-admin-documents`
      - Dokument-Massenoperationen
    * - :doc:`api-admin-crawlinginfo`
-     - Crawl-Informationen
+     - Crawling-Informationen
    * - :doc:`api-admin-failureurl`
-     - Verwaltung fehlgeschlagener URLs
+     - Verwaltung von Fehler-URLs
    * - :doc:`api-admin-backup`
      - Backup (nur Abfrage und Download)
    * - :doc:`api-admin-maintenance`
@@ -425,7 +425,7 @@ Scheduler
    * - :doc:`api-admin-scheduler`
      - Job-Scheduling
    * - :doc:`api-admin-joblog`
-     - Job-Protokoll abrufen
+     - Jobprotokoll abrufen
 
 Benutzer- und Rechteverwaltung
 ------------------------------

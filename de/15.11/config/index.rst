@@ -30,7 +30,7 @@ Ein umfassender Leitfaden zur Konfiguration von |Fess|. Jeder Abschnitt ist nach
 
 .. toctree::
    :maxdepth: 2
-   :caption: Data Store-Konnektoren
+   :caption: Datenspeicher-Konnektoren
 
    datastore/index
 
@@ -79,7 +79,7 @@ Ein umfassender Leitfaden zur Konfiguration von |Fess|. Jeder Abschnitt ist nach
 
 .. toctree::
    :maxdepth: 2
-   :caption: Scripting
+   :caption: Skripting
 
    scripting-overview
    scripting-javascript

@@ -55,7 +55,7 @@ Aktivierung über die Verwaltungsoberfläche
    Bei Auswahl von ``WARN`` werden sowohl ``WARN`` als auch ``ERROR`` benachrichtigt.
 
 .. important::
-   Ein geplanter Job, der fehlschlägt (im Job-Protokoll mit dem Status ``fail`` erfasst), wird auf
+   Ein geplanter Job, der fehlschlägt (im Jobprotokoll mit dem Status ``fail`` erfasst), wird auf
    der Ebene ``WARN`` (``Failed to execute job: ...``) protokolliert, nicht auf ``ERROR``. Ist die
    Ebene auf ``ERROR`` gesetzt, werden fehlgeschlagene geplante Jobs daher **nicht benachrichtigt**.
    Um darüber benachrichtigt zu werden, setzen Sie die Ebene auf ``WARN``; dann wird auch jedes

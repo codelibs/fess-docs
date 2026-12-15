@@ -174,10 +174,10 @@ Verarbeitungsreihenfolge der Dateien
 
 Die Einschränkung durch ``file_suffixes`` gilt auch für die direkt über ``files``
 angegebenen Dateien. Dateien, deren Endung nicht übereinstimmt, werden übersprungen,
-wobei der Grund im Log ausgegeben wird.
+wobei der Grund im Protokoll ausgegeben wird.
 
 Ein nicht vorhandener Pfad, ein bei ``files`` angegebenes Verzeichnis oder eine bei
-``directories`` angegebene Datei werden jeweils als Warnung im Log protokolliert;
+``directories`` angegebene Datei werden jeweils als Warnung im Protokoll aufgezeichnet;
 das Crawling selbst wird fortgesetzt.
 
 ``format``
@@ -229,7 +229,7 @@ dessen Elemente als Datensätze registriert.
 
 ``root_path`` hat Vorrang vor ``format``. Ein über einen JSON Pointer erreichtes
 Dokument wird nicht zeilenweise eingelesen; wird ``root_path`` zusammen mit
-``format=jsonl`` angegeben, wird dazu eine entsprechende Warnung im Log ausgegeben.
+``format=jsonl`` angegeben, wird dazu eine entsprechende Warnung im Protokoll ausgegeben.
 
 .. warning::
 
@@ -239,7 +239,7 @@ Dokument wird nicht zeilenweise eingelesen; wird ``root_path`` zusammen mit
    wird in diesem Fall nicht unter dem Parameternamen, sondern unter der
    Datenspeicher-Konfiguration selbst erfasst; welcher Parameter die Ursache ist,
    lässt sich daher nur anhand von
-   ``JSON Pointer expression must start with '/'`` im Log erkennen.
+   ``JSON Pointer expression must start with '/'`` im Protokoll erkennen.
 
 .. note::
 
@@ -331,7 +331,7 @@ ungültiger Wert angegeben, endet das Crawling bereits vor dem Einlesen der Date
 und es wird eine Fehler-URL erfasst, die den Parameternamen enthält (Beispiel:
 ``JsonDataStore:format``).
 
-Wird für ``max_depth`` ein nicht-numerischer Wert angegeben, wird dies im Log
+Wird für ``max_depth`` ein nicht-numerischer Wert angegeben, wird dies im Protokoll
 vermerkt, und es wird der Standardwert verwendet.
 
 .. note::
@@ -479,7 +479,7 @@ Fehlerbehebung
 Datei nicht gefunden
 ------------------------
 
-**Symptom**: Im Log wird ``... does not exist.``, ``... is not a file.`` oder
+**Symptom**: Im Protokoll wird ``... does not exist.``, ``... is not a file.`` oder
 ``... is skipped because its suffix is not one of ...`` ausgegeben
 
 **Zu überprüfen**:
@@ -493,7 +493,7 @@ Datei nicht gefunden
 JSON-Analysefehler
 ----------------------
 
-**Symptom**: Im Log wird ``Failed to parse ...`` oder ``Failed to read ...``
+**Symptom**: Im Protokoll wird ``Failed to parse ...`` oder ``Failed to read ...``
 ausgegeben, oder es wird eine Fehler-URL erfasst
 
 **Zu überprüfen**:
@@ -525,7 +525,7 @@ Keine Daten abrufbar
    Fehler, sondern es werden 0 Datensätze erzeugt)
 2. Überprüfen Sie, ob durch ``include_pattern``, ``exclude_pattern`` oder
    ``file_suffixes`` sämtliche Dateien ausgeschlossen wurden. In diesem Fall wird im
-   Log ``No sources to process`` ausgegeben
+   Protokoll ``No sources to process`` ausgegeben
 3. Überprüfen Sie die Skript-Einstellungen (ob Feldverweise ohne ``data.``-Präfix
    angegeben sind)
 4. Überprüfen Sie die Feldnamen (einschließlich Groß-/Kleinschreibung)

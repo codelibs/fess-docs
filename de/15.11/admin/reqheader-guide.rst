@@ -6,7 +6,7 @@ Anforderungsheader
 =========
 
 Hier wird die Konfiguration von Anforderungsheadern erläutert.
-Die Anforderungsheader-Funktion fügt Anforderungsheaderinformationen zu Anforderungen hinzu, die beim Crawlen von Dokumenten gestellt werden.
+Die Anforderungsheader-Funktion fügt Anforderungsheaderinformationen zu Anforderungen hinzu, die beim Crawling von Dokumenten gestellt werden.
 Dies kann beispielsweise verwendet werden, wenn ein Authentifizierungssystem Headerinformationen überprüft und bei bestimmten Werten eine automatische Anmeldung durchführt.
 
 Verwaltung

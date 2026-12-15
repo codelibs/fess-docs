@@ -78,7 +78,7 @@ geschrieben (standardmäßig JavaScript).
    Eine Zeile, die sich nur als Block von Anweisungen parsen lässt — alles mit abschließendem
    Semikolon oder eine ``let`` / ``const``-Deklaration — wird zu ``null`` ausgewertet, sofern
    sie kein explizites ``return`` enthält, und ein Mapping, das zu ``null`` ausgewertet wird,
-   setzt dieses Feld schlicht nicht. Es gibt weder einen Fehler noch eine Logzeile; das einzige
+   setzt dieses Feld schlicht nicht. Es gibt weder einen Fehler noch eine Protokollzeile; das einzige
    Symptom ist ein still leer bleibendes Feld. Siehe :ref:`javascript-statement-null`
    (in :doc:`../config/scripting-javascript`).
 
@@ -320,8 +320,8 @@ Wenn keine Daten in einer CSV-Zelle vorhanden sind, kann der Wert null sein.
 CsvListDataStore
 ----------------
 
-Wird zum Crawlen großer Dateimengen verwendet.
-Durch Platzieren einer CSV-Datei mit Pfaden zu aktualisierten Dateien und Crawlen nur der angegebenen Pfade kann die Crawl-Ausführungszeit verkürzt werden.
+Wird zum Crawling großer Dateimengen verwendet.
+Durch Platzieren einer CSV-Datei mit Pfaden zu aktualisierten Dateien und Crawling nur der angegebenen Pfade kann die Crawl-Ausführungszeit verkürzt werden.
 
 Das Format zum Beschreiben von Pfaden ist wie folgt:
 

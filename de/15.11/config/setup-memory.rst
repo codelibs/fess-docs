@@ -122,7 +122,7 @@ Situationen, in denen Konfiguration erforderlich ist
 In folgenden Fällen muss die Speichergröße des Crawlers erhöht werden:
 
 - Bei Erhöhung der Anzahl paralleler Crawls
-- Beim Crawlen großer Dateien
+- Beim Crawling großer Dateien
 - Bei Auftreten von OutOfMemory-Fehlern während der Crawler-Ausführung
 
 Konfigurationsmethode
@@ -148,7 +148,7 @@ Empfohlene Einstellungen
 
 - **Normales Web-Crawling**: 512m–1g
 - **Massiv paralleles Crawling**: 1g–2g
-- **Crawlen großer Dateien**: 2g–4g
+- **Crawling großer Dateien**: 2g–4g
 
 Detaillierte JVM-Optionen
 -------------------------
@@ -358,7 +358,7 @@ Bei folgenden Symptomen besteht möglicherweise Speichermangel.
 
 - Crawling stoppt mittendrin
 - ``OutOfMemoryError`` in ``fess-crawler.log`` aufgezeichnet
-- Crawlen großer Dateien schlägt fehl
+- Crawling großer Dateien schlägt fehl
 
 **OpenSearch:**
 

@@ -64,7 +64,7 @@ Prozesstyp
 Geben Sie den Zeitpunkt der Ersetzung an. Wählen Sie den geeigneten Typ entsprechend Ihrem Zweck.
 
 Crawling
-  Ersetzt die URL nach dem Abrufen des Dokuments beim Crawlen und vor der Indizierung.
+  Ersetzt die URL nach dem Abrufen des Dokuments beim Crawling und vor der Indizierung.
   Die konvertierte URL wird im Index gespeichert.
   Verwenden Sie dies, wenn Sie Dateipfade in Web-Server-URLs konvertieren und im Index speichern möchten.
 
@@ -74,7 +74,7 @@ Anzeige
   Verwenden Sie dies, wenn Sie die Original-URL im Index behalten, aber beim Anzeigen der Suchergebnisse in eine andere URL konvertieren möchten.
 
 Crawling/Anzeige
-  Ersetzt die URL sowohl beim Crawlen als auch bei der Anzeige.
+  Ersetzt die URL sowohl beim Crawling als auch bei der Anzeige.
   Verwenden Sie dies, wenn Sie die gleiche Konvertierung zu beiden Zeitpunkten anwenden möchten.
 
 Extrahierte URL-Konvertierung
@@ -108,7 +108,7 @@ Beispiele
 Dateiserver über Webserver zugreifen
 ------------------------------------
 
-Dies ist eine Beispielkonfiguration zum Crawlen von Dokumenten von einem Dateiserver und zum Zugriff über einen Webserver aus den Suchergebnissen.
+Dies ist eine Beispielkonfiguration zum Crawling von Dokumenten von einem Dateiserver und zum Zugriff über einen Webserver aus den Suchergebnissen.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -152,7 +152,7 @@ Mit dieser Konfiguration werden URLs als ``file:/srv/documents/...`` im Index ge
 Link-Konvertierung bei Server-Migration
 ---------------------------------------
 
-Dies ist eine Beispielkonfiguration zum Konvertieren von Links in HTML von einem alten Server zu einem neuen Server beim Crawlen einer Website.
+Dies ist eine Beispielkonfiguration zum Konvertieren von Links in HTML von einem alten Server zu einem neuen Server beim Crawling einer Website.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -176,7 +176,7 @@ Hinweise
 ----------------------------------
 
 Die extrahierte URL-Konvertierung ist nur mit dem Web-Crawler wirksam.
-Sie wird beim Crawlen von Dateisystemen nicht angewendet.
+Sie wird beim Crawling von Dateisystemen nicht angewendet.
 Außerdem werden im Index gespeicherte URLs nicht geändert; es werden nur URLs konvertiert, die zur Crawl-Warteschlange hinzugefügt werden.
 
 Über reguläre Ausdrücke

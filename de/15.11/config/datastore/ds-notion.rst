@@ -57,7 +57,7 @@ Einrichtung der Notion-Integration
         - Lesen von Seiten, Blöcken, Datenbanken und Datenbankzeilen. Ohne sie schlägt jede Anfrage mit ``401 unauthorized`` fehl und der Crawl wird sofort abgebrochen
       * - Read comments
         - Nur bei ``include_comments=true`` (Standard)
-        - Abrufen der Seitenkommentare. Fehlt die Fähigkeit, wird einmal eine Warnung protokolliert und das Crawlen von Kommentaren für den Rest dieses Crawls deaktiviert; der Crawl selbst schlägt nicht fehl
+        - Abrufen der Seitenkommentare. Fehlt die Fähigkeit, wird einmal eine Warnung protokolliert und das Crawling von Kommentaren für den Rest dieses Crawls deaktiviert; der Crawl selbst schlägt nicht fehl
       * - Read user information
         - Optional
         - Auflösen von Benutzer-IDs (``created_by``, ``last_edited_by`` und ``people``-Eigenschaften) in Anzeigenamen. Ohne sie wird statt des Namens die Benutzer-ID indexiert
@@ -145,7 +145,7 @@ Parameterliste
 
 .. note::
 
-   Bei einem numerischen Parameter fällt ein leerer oder nicht numerischer Wert mit einer Warnung im Log auf den Standardwert zurück.
+   Bei einem numerischen Parameter fällt ein leerer oder nicht numerischer Wert mit einer Warnung im Protokoll auf den Standardwert zurück.
    Dasselbe gilt für ein negatives ``request_interval`` oder ``max_retry_count`` (``0`` ist für beide gültig) und für einen
    ``true``/``false``-Parameter, der auf einen anderen Wert gesetzt wurde.
 

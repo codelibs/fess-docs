@@ -5,7 +5,7 @@ Web-Crawl (Website-Suche)
 Übersicht
 =========
 
-Web-Crawl ist eine Funktion, mit der ein Web-Crawler öffentliche Websites oder Websites im Intranet durchsucht und die gesammelten Seiten in den Index von |Fess| aufnimmt, sodass sie per Volltextsuche (Website-Suche) auffindbar sind. Auch das Crawlen von Sites, die durch BASIC-, DIGEST-, NTLM- oder Formular-Authentifizierung geschützt sind, wird unterstützt.
+Web-Crawl ist eine Funktion, mit der ein Web-Crawler öffentliche Websites oder Websites im Intranet durchsucht und die gesammelten Seiten in den Index von |Fess| aufnimmt, sodass sie per Volltextsuche (Website-Suche) auffindbar sind. Auch das Crawling von Sites, die durch BASIC-, DIGEST-, NTLM- oder Formular-Authentifizierung geschützt sind, wird unterstützt.
 
 Die Web-Crawl-Konfigurationsseite konfiguriert Web-Crawling.
 
@@ -105,12 +105,12 @@ Der Name des |Fess| Crawlers.
 Anzahl der Threads
 ::::::::::::::::::
 
-Die Anzahl der Crawl-Threads für diese Konfiguration.
+Die Anzahl der Crawler-Threads für diese Konfiguration.
 
 Intervall
 :::::::::
 
-Das Zeitintervall für jeden Thread beim Crawlen von URLs, in Millisekunden.
+Das Zeitintervall für jeden Thread beim Crawling von URLs, in Millisekunden.
 
 Boost
 :::::
@@ -185,7 +185,7 @@ Andere Konfigurationswerte verwenden Standardwerte.
 Web-Authentifizierungs-Site crawlen
 ------------------------------------
 
-Fess unterstützt das Crawlen mit BASIC-, DIGEST- und NTLM-Authentifizierung.
+Fess unterstützt das Crawling mit BASIC-, DIGEST- und NTLM-Authentifizierung.
 Weitere Details zur Web-Authentifizierung finden Sie auf der Web-Authentifizierungsseite.
 
 Redmine

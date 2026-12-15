@@ -29,7 +29,7 @@ fess_config.bulk enthält die Konfigurationsinformationen von |Fess|.
 fess_basic_config.bulk
 ::::::::::::::::::::::
 
-fess_basic_config.bulk enthält die Konfigurationsinformationen von |Fess| ohne Crawl-Informationen, Fehler-URLs, Job-Protokolle, Thumbnail-Warteschlange, Benutzer-Tags und Ähnliches.
+fess_basic_config.bulk enthält die Konfigurationsinformationen von |Fess| ohne Crawling-Informationen, Fehler-URLs, Jobprotokolle, Thumbnail-Warteschlange, Benutzer-Tags und Ähnliches.
 
 fess_user.bulk
 ::::::::::::::
@@ -59,17 +59,17 @@ chat_log.ndjson enthält die Nutzungsprotokolle des KI-Chats.
 click_log.ndjson
 ::::::::::::::::
 
-click_log.ndjson enthält Klick-Protokollinformationen.
+click_log.ndjson enthält Klickprotokollinformationen.
 
 favorite_log.ndjson
 :::::::::::::::::::
 
-favorite_log.ndjson enthält Favoriten-Protokollinformationen.
+favorite_log.ndjson enthält Favoritenprotokollinformationen.
 
 search_log.ndjson
 :::::::::::::::::
 
-search_log.ndjson enthält Such-Protokollinformationen.
+search_log.ndjson enthält Suchprotokollinformationen.
 
 user_info.ndjson
 ::::::::::::::::

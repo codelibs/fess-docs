@@ -119,7 +119,7 @@ Proxy-Konfiguration
 Übersicht
 ---------
 
-Beim Crawlen externer Websites aus einem Intranet oder beim Zugriff auf externe APIs kann die Kommunikation durch eine Firewall blockiert werden.
+Beim Crawling externer Websites aus einem Intranet oder beim Zugriff auf externe APIs kann die Kommunikation durch eine Firewall blockiert werden.
 In solchen Umgebungen ist eine Konfiguration für die Kommunikation über einen Proxy-Server erforderlich.
 
 Proxy-Konfiguration für den Crawler
@@ -441,8 +441,8 @@ Kein Zugriff nach Portänderung möglich
 2. Überprüfen Sie, ob der entsprechende Port in der Firewall geöffnet ist.
 3. Überprüfen Sie Fehler in der Protokolldatei (``fess.log``).
 
-Crawlen über Proxy nicht möglich
---------------------------------
+Crawling über Proxy nicht möglich
+---------------------------------
 
 1. Überprüfen Sie, ob Hostname und Port des Proxy-Servers korrekt sind.
 2. Wenn der Proxy-Server eine Authentifizierung erfordert, konfigurieren Sie Benutzername und Passwort.

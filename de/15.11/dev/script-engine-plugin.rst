@@ -39,7 +39,7 @@ Registrierung
 =============
 
 ``AbstractScriptEngine#register()`` fügt die Engine unter dem von ``getName()`` zurückgegebenen
-Namen zur Script-Engine-Factory hinzu. Rufen Sie die Methode als ``postConstruct`` aus einer
+Namen zur Skript-Engine-Factory hinzu. Rufen Sie die Methode als ``postConstruct`` aus einer
 DI-Definitionsdatei (``fess_se++.xml``) im Plugin auf:
 
 .. code-block:: xml
@@ -65,4 +65,4 @@ Referenzinformationen
 =====================
 
 - :doc:`plugin-architecture` - Plugin-Architektur
-- :doc:`../config/scripting-overview` - Scripting-Übersicht
+- :doc:`../config/scripting-overview` - Skripting-Übersicht

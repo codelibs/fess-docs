@@ -367,7 +367,7 @@ Der Dump kann nicht gelesen werden
 
 1. Prüfen Sie, ob URL oder Pfad korrekt sind (das Datum eines CirrusSearch-Dumps kann vom Server entfernt worden sein)
 2. Prüfen Sie bei einer Verzeichnis-URL, ob sie auf ``/`` endet und die Dateien darin auf ``.json.bz2`` oder ``.json`` enden
-3. Den genauen Fehler finden Sie im Log
+3. Den genauen Fehler finden Sie im Protokoll
 
 Weiterführende Informationen
 ============================

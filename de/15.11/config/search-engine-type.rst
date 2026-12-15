@@ -25,7 +25,7 @@ Typen
    * - ``aws``
      - Wie ``vanilla``, vorgesehen für Amazon OpenSearch Service. Siehe :ref:`search-engine-type-aws`.
    * - ``cloud``
-     - Ein veralteter Alias für ``vanilla``. |Fess| schreibt beim Start eine Warnung ins Log. Ändern Sie den Wert auf ``vanilla``.
+     - Ein veralteter Alias für ``vanilla``. |Fess| schreibt beim Start eine Warnung ins Protokoll. Ändern Sie den Wert auf ``vanilla``.
    * - Jeder andere Wert
      - Wird wie ``default`` behandelt, mit dem Unterschied, dass Definitionsdateien unter ``fess_indices/_<Typ>/`` Vorrang vor den gleichnamigen Dateien unter ``fess_indices/`` haben.
 
@@ -53,7 +53,7 @@ Die Indexdefinitionen für ``vanilla`` und ``aws`` verwenden Analyzer und einen 
 
 Die CodeLibs-Plugins sind nicht erforderlich. Bei einem OpenSearch, das Sie selbst betreiben, installieren Sie ein Plugin mit ``opensearch-plugin install``, zum Beispiel ``bin/opensearch-plugin install analysis-nori``. Zu Amazon OpenSearch Service siehe :ref:`search-engine-type-aws`.
 
-Ist der Typ ``vanilla`` oder ``aws``, listet |Fess| beim Start die installierten Plugins auf (``GET /_cat/plugins``). Fehlt eines der oben genannten Plugins, schreibt es eine Warnung ins Log, die die fehlenden Plugins nennt, und startet weiter. Schlägt die Anfrage fehl, zum Beispiel weil der Dienst sie nicht zulässt, wird die Prüfung übersprungen.
+Ist der Typ ``vanilla`` oder ``aws``, listet |Fess| beim Start die installierten Plugins auf (``GET /_cat/plugins``). Fehlt eines der oben genannten Plugins, schreibt es eine Warnung ins Protokoll, die die fehlenden Plugins nennt, und startet weiter. Schlägt die Anfrage fehl, zum Beispiel weil der Dienst sie nicht zulässt, wird die Prüfung übersprungen.
 
 Typ festlegen
 =============
@@ -145,7 +145,7 @@ Prüfungen beim Start
 --------------------
 
 * Die unter „Erforderliche OpenSearch-Plugins“ beschriebene Plugin-Prüfung läuft auch bei ``aws``. Haben Sie vergessen, Nori zuzuordnen, erscheint in ``fess.log`` eine Warnung.
-* Weist die Domain eine Anfrage mit HTTP 401 oder 403 ab, schreibt |Fess| eine Warnung ins Log. Führt dies zu einem fehlgeschlagenen Start, verweist die Fehlermeldung auf Benutzername, Passwort und Zugriffsrichtlinie der Domain.
+* Weist die Domain eine Anfrage mit HTTP 401 oder 403 ab, schreibt |Fess| eine Warnung ins Protokoll. Führt dies zu einem fehlgeschlagenen Start, verweist die Fehlermeldung auf Benutzername, Passwort und Zugriffsrichtlinie der Domain.
 
 DNS-Cache-TTL
 -------------

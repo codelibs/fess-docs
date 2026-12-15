@@ -8,7 +8,7 @@ Kuromoji-Wörterbuch
 Personennamen, Eigennamen, Fachbegriffe usw. können für die morphologische Analyse registriert werden.
 
 Dieses Wörterbuch gilt für Japanisch (``ja/kuromoji.txt``) und wird nur bei der Analyse der ``_ja``-Felder wie ``content_ja`` verwendet.
-Das Speichern allein wirkt sich noch nicht auf die Suche aus. Wie Sie eine Änderung übernehmen, steht unter :ref:`dict-apply-changes`. Da dieses Wörterbuch beim Indizieren wirkt, sind bereits indizierte Dokumente erst nach erneutem Crawlen betroffen.
+Das Speichern allein wirkt sich noch nicht auf die Suche aus. Wie Sie eine Änderung übernehmen, steht unter :ref:`dict-apply-changes`. Da dieses Wörterbuch beim Indizieren wirkt, sind bereits indizierte Dokumente erst nach erneutem Crawling betroffen.
 
 Verwaltung
 ==========

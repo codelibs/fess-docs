@@ -352,7 +352,7 @@ Bei fatalen Fehlern, die die Verarbeitung abbrechen sollen, wird
    Bei tatsächlichen Konnektoren wie ``fess-ds-example`` wird
    ``CrawlingAccessException`` pro Datensatz abgefangen, damit ein Fehler bei
    einem einzelnen Datensatz nicht den gesamten Crawl-Vorgang stoppt; die
-   fehlerhafte URL wird dabei bei ``FailureUrlService`` protokolliert. Außerdem
+   Fehler-URL wird dabei bei ``FailureUrlService`` protokolliert. Außerdem
    wird über das Abbruch-Flag von ``DataStoreCrawlingException`` gesteuert, ob
    der gesamte Crawl-Vorgang abgebrochen werden soll. Wenn Sie einen robusten
    Konnektor implementieren möchten, orientieren Sie sich an der

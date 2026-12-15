@@ -30,7 +30,7 @@ Voraussetzungen
 
 1. Die Installation des Plugins ist erforderlich
 2. Eine Slack-App muss erstellt und Berechtigungen konfiguriert werden
-3. Ein OAuth Access Token muss abgerufen werden
+3. Ein OAuth-Zugriffstoken muss abgerufen werden
 
 Plugin-Installation
 -------------------
@@ -86,7 +86,7 @@ Parameterliste
      - Beschreibung
    * - ``token``
      - Ja
-     - OAuth Access Token der Slack-App
+     - OAuth-Zugriffstoken der Slack-App
    * - ``channels``
      - Nein
      - Zu crawlende Kanäle (kommagetrennt oder ``*all``). Wenn nicht angegeben, werden alle Kanäle abgerufen (gleiches Verhalten wie ``*all``)
@@ -149,7 +149,7 @@ Erweiterte Parameter
 ~~~~~~~~~~~~~~~~~~~~
 
 Die folgenden Parameter steuern das Verbindungs- und Wiederholungsverhalten, die feingranulare
-Steuerung des Crawling-Umfangs sowie die Berechtigungssynchronisierung:
+Steuerung des Crawl-Umfangs sowie die Berechtigungssynchronisierung:
 
 .. list-table::
    :header-rows: 1
@@ -262,7 +262,7 @@ Bei zusätzlicher Einbeziehung privater Kanäle (``include_private=true``):
 - ``groups:history`` - Lesen von Nachrichten in privaten Kanälen
 - ``groups:read`` - Lesen von Informationen zu privaten Kanälen
 
-Beim zusätzlichen Crawlen von Dateien (``file_crawl=true``):
+Beim zusätzlichen Crawling von Dateien (``file_crawl=true``):
 
 - ``files:read`` - Lesen von Dateiinhalten
 
@@ -630,7 +630,7 @@ Dateien werden nicht gecrawlt
 2. Überprüfen Sie, ob tatsächlich Dateien im Kanal gepostet wurden
 3. Überprüfen Sie die Zugriffsberechtigungen für die Dateien
 4. Eine Datei, die größer als ``max_filesize`` ist, wird nicht heruntergeladen (prüfen Sie
-   das Log auf eine Warnung)
+   das Protokoll auf eine Warnung)
 
 API-Ratenbegrenzung
 -------------------

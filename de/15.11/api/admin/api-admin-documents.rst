@@ -246,5 +246,5 @@ Referenzinformationen
 
 - :doc:`api-admin-overview` - Admin API Übersicht
 - :doc:`api-admin-searchlist` - Dokumentsuche- und -verwaltungs-API
-- :doc:`api-admin-crawlinginfo` - Crawl-Informationen-API
+- :doc:`api-admin-crawlinginfo` - Crawling-Informationen-API
 - :doc:`../../admin/searchlist-guide` - Suchlistenverwaltungsanleitung

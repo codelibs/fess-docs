@@ -222,12 +222,12 @@ Tests
 - Integrationstests (``*Tests.java``): werden mit ``mvn test -P integrationTests`` ausgeführt.
   Für die Ausführung der Integrationstests sind ein laufender |Fess|-Server und OpenSearch erforderlich
 
-Logging
--------
+Protokollierung
+---------------
 
 - Log4j2 verwenden
 - ``logger.debug()`` / ``logger.info()`` / ``logger.warn()`` / ``logger.error()``
-- Keine sensiblen Informationen in Logs ausgeben
+- Keine sensiblen Informationen in Protokollen ausgeben
 
 Ressourcen
 ===========

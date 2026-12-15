@@ -44,7 +44,7 @@ Tragen Sie anschließend in der Crawl-Konfiguration im Berechtigungsfeld ``{role
 Für benutzerspezifische Angaben verwenden Sie ``{user}username``, für gruppenspezifische Angaben ``{group}groupname``.
 Wenn mehrere Berechtigungen angegeben werden sollen, trennen Sie diese durch Zeilenumbrüche.
 
-Durch das Crawlen mit dieser Crawl-Konfiguration wird ein Index erstellt, der nur für Benutzer durchsuchbar ist, die der angegebenen Rolle, dem Benutzer oder der Gruppe angehören.
+Durch das Crawling mit dieser Crawl-Konfiguration wird ein Index erstellt, der nur für Benutzer durchsuchbar ist, die der angegebenen Rolle, dem Benutzer oder der Gruppe angehören.
 Angemeldeten Benutzern werden automatisch die Berechtigungen für ihre eigene Person (``{user}username``), ihre zugehörigen Rollen (``{role}``) und ihre zugehörigen Gruppen (``{group}``) zugewiesen und mit den am Dokument gesetzten Berechtigungen abgeglichen.
 
 .. note::
