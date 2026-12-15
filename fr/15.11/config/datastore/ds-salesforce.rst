@@ -247,7 +247,7 @@ Liste des paramètres
      - Délai de connexion de chaque requête vers Salesforce en millisecondes (par défaut : 20000, 0 : aucun délai)
    * - ``read_timeout``
      - Non
-     - Délai de lecture de chaque requête vers Salesforce en millisecondes (par défaut : 0, aucun délai). Une requête expirée ignore l'objet ou interrompt l'exploration. Les documents non réexplorés pendant cette exécution sont supprimés comme obsolètes, sauf s'ils ont une date d'expiration
+     - Délai de lecture de chaque requête vers Salesforce en millisecondes (par défaut : 0, aucun délai). Lorsqu'une requête expire, l'objet est ignoré ou l'exploration est interrompue. Les documents non réexplorés pendant cette exécution sont supprimés comme obsolètes, sauf s'ils ont une date d'expiration
 
 Configuration du script
 -----------------------
@@ -307,7 +307,7 @@ Dans Salesforce Setup :
    - Nom de l'API : Fess_Crawler
    - Email de contact : your-email@example.com
 
-4. Cochez « Activer les paramètres OAuth (Activer OAuth) »
+4. Cochez « Activer l'API (Activer les paramètres OAuth) »
 
 2. Configuration de l'authentification OAuth Token (recommandée)
 ----------------------------------------------------------------
@@ -352,7 +352,7 @@ Dans les paramètres OAuth :
    - Perform requests on your behalf at any time (refresh_token, offline_access)
 
 3. Cliquez sur « Enregistrer »
-4. Copiez la Consumer Key et le Consumer Secret
+4. Copiez la Consumer Key et la Consumer Secret
 
 Obtention du jeton de sécurité :
 
@@ -514,7 +514,7 @@ Erreur d'authentification
 
 2. Pour l'authentification OAuth Password :
 
-   - Vérifier si la Consumer Key et le Consumer Secret sont corrects
+   - Vérifier si la Consumer Key et la Consumer Secret sont correctes
    - Vérifier si le jeton de sécurité est correct
    - Vérifier que le mot de passe et le jeton de sécurité ne sont pas concaténés (configurer séparément)
 

@@ -24,7 +24,7 @@ Fonctionnalités expérimentales de cette version
      - Ajoutée dans
      - Activée par
      - Documentation
-   * - Connexion par passkey (WebAuthn)
+   * - Connexion par clé d'accès (WebAuthn)
      - 15.10
      - ``passkey.enabled=true``
      - :doc:`security-passkey`
@@ -70,7 +70,9 @@ Un plugin qui utilise la recherche sémantique, comme ``fess-webapp-multimodal``
 Journal au démarrage
 ======================
 
-Lorsqu'une fonctionnalité expérimentale est activée, |Fess| écrit au démarrage un avertissement par fonctionnalité dans ``fess.log``::
+Lorsqu'une fonctionnalité expérimentale est activée, |Fess| écrit au démarrage un avertissement par fonctionnalité dans ``fess.log`` :
+
+::
 
     Experimental feature is enabled: feature=passkey, key=passkey.enabled. It may change or be removed in a future release. If you notice any issue, please let us know: https://discuss.codelibs.org/c/FessEN/
 

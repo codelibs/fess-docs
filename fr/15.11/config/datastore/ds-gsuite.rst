@@ -303,7 +303,7 @@ Les points suivants sont vérifiés au démarrage de l'exploration ; une combina
    domaine Google Workspace. Cette énumération détermine toute la portée de l'exploration, si bien
    qu'un échec permanent interrompt l'exploration au lieu d'être signalé et ignoré : une exploration qui
    n'a énuméré aucun Drive n'a pas réussi partiellement et ne doit pas pouvoir se déclarer
-   réussi alors qu'il n'indexe rien.
+   réussie alors qu'elle n'indexe rien.
 
 Exploration incrémentale
 --------------------------

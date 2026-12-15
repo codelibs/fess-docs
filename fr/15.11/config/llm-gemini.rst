@@ -1,6 +1,6 @@
-==================================================
-Configuration Google Gemini (Recherche IA / RAG)
-==================================================
+====================================================
+Configuration de Google Gemini (Recherche IA / RAG)
+====================================================
 
 Aperçu
 ======
@@ -17,7 +17,7 @@ Caractéristiques principales
 
 - **Prise en charge multimodale** : Peut traiter les images en plus du texte
 - **Long contexte** : Fenêtre de contexte longue permettant de traiter de grandes quantités de documents à la fois
-- **Efficacité des coûts** : Le modèle Flash est rapide et peu coûteux
+- **Maîtrise des coûts** : Le modèle Flash est rapide et peu coûteux
 - **Intégration Google** : Intégration facile avec les services Google Cloud
 
 Modèles pris en charge
@@ -146,7 +146,7 @@ Configuration recommandée (environnement de production)
     # Point de terminaison API (généralement pas besoin de modifier)
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta
 
-    # Configuration du timeout
+    # Configuration du délai d'attente
     rag.llm.gemini.timeout=60000
 
 Éléments de configuration
@@ -226,7 +226,7 @@ Les requêtes vers l'API Gemini sont automatiquement réessayées pour les codes
 - ``503`` Service Unavailable
 - ``504`` Gateway Timeout
 
-Lors d'un réessai, |Fess| attend selon un backoff exponentiel (valeur de base ``rag.llm.gemini.retry.base.delay.ms`` millisecondes, jusqu'à ``rag.llm.gemini.retry.max`` tentatives, avec une gigue de +/-20%).
+Lors d'un réessai, |Fess| attend selon un backoff exponentiel (valeur de base ``rag.llm.gemini.retry.base.delay.ms`` millisecondes, jusqu'à ``rag.llm.gemini.retry.max`` tentatives, avec une gigue de ±20 %).
 Pour les requêtes en streaming, seule la connexion initiale est sujette aux réessais ; les erreurs survenant après le début de la réception du corps de la réponse sont propagées immédiatement.
 
 Configuration par type de prompt
@@ -337,7 +337,7 @@ Exemple de configuration
     # Configuration de la température pour la génération de réponse
     rag.llm.gemini.answer.temperature=0.7
 
-    # Nombre maximum de tokens pour la génération de résumé
+    # Nombre maximum de jetons pour la génération de résumé
     rag.llm.gemini.summary.max.tokens=2048
 
     # Nombre maximum de caractères du contexte pour la génération de réponse
@@ -419,7 +419,7 @@ inclut un overlay Gemini (``compose-gemini.yaml``). Étapes minimales :
     export GEMINI_API_KEY="AIzaSy..."
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-gemini.yaml up -d
 
-``compose-gemini.yaml`` réécrit pour transmettre la clé API par une variable d'environnement (référence pour une configuration équivalente) :
+Exemple basé sur ``compose-gemini.yaml``, réécrit pour transmettre la clé API par une variable d'environnement (à titre de référence si vous écrivez vous-même une configuration équivalente) :
 
 .. code-block:: yaml
 
@@ -474,7 +474,9 @@ Le client Gemini partage la configuration de proxy HTTP commune à |Fess|. Spéc
      - Mot de passe pour l'authentification du proxy
      - ``""``
 
-Dans un environnement Docker, spécifiez ce qui suit dans ``FESS_JAVA_OPTS``::
+Dans un environnement Docker, spécifiez ce qui suit dans ``FESS_JAVA_OPTS`` :
+
+::
 
     -Dfess.config.http.proxy.host=proxy.example.com
     -Dfess.config.http.proxy.port=8080
@@ -490,7 +492,7 @@ Si vous utilisez Google Cloud Platform, vous pouvez également utiliser Gemini v
 Pour Vertex AI, le point de terminaison API et la méthode d'authentification diffèrent.
 
 .. note::
-   |Fess| actuel utilise l'API Google AI (generativelanguage.googleapis.com).
+   La version actuelle de |Fess| utilise l'API Google AI (generativelanguage.googleapis.com).
    Si l'utilisation via Vertex AI est nécessaire, une implémentation personnalisée peut être requise.
 
 Guide de sélection des modèles
@@ -616,7 +618,9 @@ Erreur de limitation de débit
 
 **Solution** :
 
-1. Réduire le nombre de requêtes simultanées dans ``fess_config.properties``::
+1. Réduire le nombre de requêtes simultanées dans ``fess_config.properties`` :
+
+   ::
 
     rag.llm.gemini.max.concurrent.requests=3
 

@@ -133,7 +133,7 @@ Toutes les options du client du mode de recherche IA. Elles se configurent dans 
      - Nombre maximum de requêtes simultanées
      - ``5``
    * - ``rag.llm.bedrock.concurrency.wait.timeout``
-     - Délai d'attente des requêtes simultanées (millisecondes)
+     - Délai d'attente des requêtes simultanées (en millisecondes)
      - ``30000``
    * - ``rag.llm.bedrock.answer.context.max.chars``
      - Nombre maximum de caractères du contexte récupéré pour la génération de réponse

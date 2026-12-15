@@ -132,7 +132,7 @@ Liste des paramètres
      - Millisecondes d'attente avant chaque requête à l'API Notion, pour rester sous la limite de débit de Notion (environ 3 requêtes par seconde) (par défaut : ``350``)
    * - ``max_retry_count``
      - Non
-     - Nombre maximal de nouvelles tentatives pour une requête qui se termine par ``429``, ``5xx`` ou ``529``, ou par un échec de transport tel qu'un délai dépassé (par défaut : ``5``)
+     - Nombre maximal de nouvelles tentatives pour une requête qui se termine par ``429``, ``5xx`` ou ``529``, ou par un échec de transport tel qu'un dépassement du délai d'attente (par défaut : ``5``)
    * - ``connection_timeout``
      - Non
      - Délai de connexion de chaque requête à l'API, en millisecondes (par défaut : ``10000``)

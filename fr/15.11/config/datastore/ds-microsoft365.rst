@@ -659,6 +659,7 @@ Informations de référence
 ===========================
 
 - :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
+- :doc:`ds-sharepoint` - Connecteur SharePoint Server (version sur site)
 - :doc:`ds-gsuite` - Connecteur Google Workspace
 - :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - `Microsoft Graph API <https://docs.microsoft.com/en-us/graph/>`_

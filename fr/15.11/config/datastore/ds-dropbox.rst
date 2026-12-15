@@ -161,7 +161,7 @@ Champs disponibles :
    * - ``file.server_modified``
      - Date de dernière modification côté serveur
    * - ``file.roles``
-     - Autorisations d'accès au fichier
+     - Permissions d'accès au fichier
    * - ``file.id``
      - Identifiant du fichier Dropbox
    * - ``file.path_lower``
@@ -206,7 +206,7 @@ Champs disponibles :
    * - ``paper.owner``
      - Propriétaire du document Paper
    * - ``paper.roles``
-     - Autorisations d'accès au document
+     - Permissions d'accès au document
    * - ``paper.revision``
      - Révision du document Paper
 
@@ -231,7 +231,7 @@ Le type d'application et de jeton d'accès à créer diffère selon le mode ; v�
      - Pour les comptes Dropbox Business (équipe). Un jeton d'accès disposant des droits d'administrateur d'équipe est requis ; il explore les fichiers des membres de l'équipe et les dossiers d'équipe de manière transversale.
    * - Compte individuel
      - ``true``
-     - Pour les comptes personnels (hors équipe). Utilise un jeton d'accès étendu standard et explore directement les fichiers du compte.
+     - Pour les comptes individuels (hors équipe). Utilise un jeton d'accès standard avec portées (scopes) et explore directement les fichiers du compte.
 
 .. note::
    Par défaut (``basic_plan=false``), le connecteur utilise les API de gestion d'équipe (liste des membres, accès aux fichiers par membre, dossiers d'équipe) ;

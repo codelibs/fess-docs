@@ -274,7 +274,7 @@ un simple changement de graphie. ``authentication.admin.users.ignore.case`` déc
      - Manière de comparer les noms réservés. ``auto`` ignore la casse uniquement lorsque ``ldap.provider.url`` est défini, et compare exactement sinon. ``true`` et ``false`` le décident explicitement.
 
 .. note::
-   Lorsque ``ldap.provider.url`` est défini, ``auto`` ignore la casse. Un compte de l'annuaire dont le nom ne diffère d'un nom réservé que par la casse ne peut alors plus se connecter et n'est plus synchronisé vers l'annuaire depuis l'interface d'administration. Définissez ``authentication.admin.users.ignore.case=false`` pour continuer à comparer exactement.
+   Lorsque ``ldap.provider.url`` est défini, ``auto`` ignore la casse. Un compte de l'annuaire dont le nom ne diffère d'un nom réservé que par la casse ne peut alors plus se connecter et n'est plus synchronisé vers l'annuaire depuis la console d'administration. Définissez ``authentication.admin.users.ignore.case=false`` pour continuer à comparer exactement.
 
 .. _local-username-policy:
 

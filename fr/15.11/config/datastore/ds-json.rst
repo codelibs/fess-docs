@@ -175,13 +175,13 @@ indiquée dans le journal.
 
 Un chemin inexistant, un répertoire spécifié dans ``files``, ou un fichier spécifié dans
 ``directories`` sont, dans tous les cas, consignés dans le journal comme avertissement, et l'exploration
-lui-même se poursuit.
+elle-même se poursuit.
 
 ``format``
 ----------
 
-``auto`` lit le début du document et détermine le format à partir de sa syntaxe. Quel que soit
-le format parmi les trois, cette méthode permet de le déterminer correctement dès lors que le
+``auto`` lit le début du document et détermine le format à partir de sa syntaxe. Pour chacun
+des trois formats, cette méthode permet de le déterminer correctement dès lors que le
 fichier est correctement écrit.
 
 Il convient de spécifier explicitement ``format=jsonl`` lorsqu'il s'agit d'un fichier au format
@@ -329,7 +329,7 @@ la valeur par défaut est utilisée.
 
 .. note::
 
-   L'exploration d'une configuration de magasin de données se termine comme une tâche normale même si aucun élément
+   L'exploration d'un magasin de données se termine normalement en tant que tâche, même si aucun élément
    n'a pu être récupéré. Si le nombre d'éléments récupérés diffère de ce qui était attendu,
    vérifiez le nombre de documents dans l'index, les URL en échec, ainsi que le fichier
    ``fess-crawler.log``.
@@ -358,8 +358,8 @@ Script :
     host="shop.example.com"
     site="shop.example.com"
 
-Fichier de réponse d'API enregistrée
-------------------------------------
+Fichier contenant une réponse d'API enregistrée
+-----------------------------------------------
 
 Paramètres :
 

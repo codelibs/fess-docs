@@ -56,7 +56,7 @@ Méthode 2 : Déposer le fichier JAR directement
 Installation du pilote JDBC
 ----------------------------
 
-Le pilote JDBC n'est pas fourni avec le plugin. Procurez-vous séparément le pilote adapté à votre base de données et déposez-le vous-même.
+Le pilote JDBC n'est pas fourni avec le plugin. Procurez-vous séparément le pilote adapté à votre base de données et déposez-le.
 
 L'exploration de magasin de données s'exécute dans le processus du robot d'exploration ; le pilote doit donc se trouver dans le **classpath du processus du robot d'exploration**. L'un ou l'autre de ces répertoires convient :
 
@@ -226,7 +226,7 @@ Les CLOB, NCLOB et flux de caractères ne passent **pas** par un extracteur. Ils
 quels sous forme de texte, et les indications de type MIME décrites ci-dessous ne s'appliquent
 pas à eux.
 
-Les colonnes de type tableau deviennent leurs éléments joints par des espaces. Les valeurs NULL
+Les colonnes de type tableau sont converties en une chaîne dont les éléments sont séparés par des espaces. Les valeurs NULL
 deviennent des chaînes vides.
 
 .. note::

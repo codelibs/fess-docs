@@ -17,7 +17,7 @@ Cette fonctionnalité nécessite le plugin ``fess-ds-sharepoint``.
    Si vous devez explorer SharePoint Online (Microsoft 365), utilisez
    :doc:`ds-microsoft365` et non ce connecteur. La prise en charge OAuth de ce
    connecteur ne cible que l'authentification application uniquement (application-only)
-   d'Azure ACS, et il n'intègre aucune intégration avec l'API Microsoft Graph.
+   d'Azure ACS, et il ne propose aucune intégration avec l'API Microsoft Graph.
 
 Versions prises en charge : SharePoint Server 2013 / 2016 / 2019 / Subscription Edition
 (SE)
@@ -596,7 +596,7 @@ OAuth (ACS)
 
     auth.oauth.client_id={ID client OAuth}
     auth.oauth.client_secret={Secret client OAuth}
-    auth.oauth.tenant={Nom du tenant, sans .sharepoint.com}
+    auth.oauth.tenant={Nom du locataire, sans .sharepoint.com}
     auth.oauth.realm={ID de royaume/répertoire Azure AD}
 
 Définir ``auth.oauth.client_id`` active un flux client-credentials (application
@@ -696,8 +696,8 @@ directs de la racine et rien de plus. Le définir en dessous de ``1`` alors que
 ``site.crawl_subsites=true`` désactive de fait la fonctionnalité - aucun sous-site n'est
 exploré - et un avertissement est journalisé au démarrage de l'exploration.
 
-Activer l'exploration des sous-sites **multiplie le temps total de l'exploration** par environ le
-nombre de sous-sites découverts (limité par ``site.max_depth``) : chacun reçoit son
+Activer l'exploration des sous-sites **allonge le temps total de l'exploration**, à peu près
+proportionnellement au nombre de sous-sites découverts (limité par ``site.max_depth``) : chacun reçoit son
 propre listing complet de dossiers, son propre listing de listes et, s'il n'est pas à la
 limite de profondeur, son propre appel ``webinfos``, en plus de tout ce que l'exploration du
 site racine effectue déjà.
@@ -973,7 +973,7 @@ journal pour expliquer pourquoi
    n'est jamais renouvelé, donc une exploration qui dépasse la durée de vie du ticket commence
    à échouer en cours de route
 
-L'exploration est lente (503 et le Health Score)
+L'exploration est lente (503 et score de santé)
 ------------------------------------------------
 
 **Symptôme** : l'exploration prend beaucoup plus de temps que prévu, ou expire

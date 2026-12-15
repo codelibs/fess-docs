@@ -42,7 +42,7 @@ Stockage cloud
      - Exploration de Google Drive
    * - :doc:`ds-microsoft365`
      - fess-ds-microsoft365
-     - Exploration de OneDrive, SharePoint, etc.
+     - Exploration d'OneDrive, de SharePoint, etc.
 
 Outils de collaboration
 -----------------------
@@ -153,14 +153,14 @@ La configuration des connecteurs de magasin de données s'effectue dans l'interf
    * - Paramètres
      - Paramètres de configuration spécifiques au connecteur (format key=value)
    * - Script
-     - Script de mapping des champs d'index
+     - Script de mappage des champs d'index
    * - Boost
      - Priorité dans les résultats de recherche
    * - Autorisations
      - Autorisations d'accès aux documents récupérés par ce connecteur
    * - Hôtes virtuels
      - Hôte virtuel auquel cette configuration s'applique
-   * - Ordre d'affichage
+   * - Ordre de tri
      - Ordre d'affichage dans la liste des configurations
    * - Activé
      - Activer ou non cette configuration
@@ -224,7 +224,7 @@ Paramètres communs à tous les connecteurs de magasin de données :
      - Description
    * - ``readInterval``
      - ``0``
-     - Délai d'attente entre le traitement de chaque enregistrement (en millisecondes). Utilisez ce paramètre pour réduire la charge du serveur lors du traitement de grandes quantités de données.
+     - Temps d'attente entre le traitement de chaque enregistrement (en millisecondes). Utilisez ce paramètre pour réduire la charge du serveur lors du traitement de grandes quantités de données.
    * - ``script_type``
      - ``javascript``
      - Type de moteur de script utilisé pour le mappage des champs d'index. JavaScript est le

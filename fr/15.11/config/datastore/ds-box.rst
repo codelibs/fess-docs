@@ -10,7 +10,7 @@ le stockage cloud Box.com et les enregistrer dans l'index de |Fess|.
 
 Ce connecteur s'authentifie auprès de l'entreprise via JWT (Server Authentication)
 et explore récursivement les fichiers accessibles à chaque utilisateur de l'entreprise
-en les empruntant (impersonation). Les utilisateurs à explorer peuvent être restreints
+en usurpant son identité (impersonation). Les utilisateurs à explorer peuvent être restreints
 avec le paramètre ``filter_term``.
 
 Cette fonctionnalité nécessite le plugin ``fess-ds-box``.

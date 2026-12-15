@@ -17,8 +17,8 @@ Caractéristiques principales
 
 - **Exécution locale** : Les données ne sont pas envoyées à l'extérieur, garantissant la confidentialité
 - **Modèles variés** : Prise en charge de nombreux modèles dont Llama, Mistral, Gemma, CodeLlama
-- **Efficacité des coûts** : Pas de coût API (seulement les coûts matériels)
-- **Personnalisation** : Possibilité d'utiliser des modèles affinés indépendamment
+- **Maîtrise des coûts** : Pas de coût API (seulement les coûts matériels)
+- **Personnalisation** : Possibilité d'utiliser vos propres modèles affinés (fine-tuning)
 
 Modèles pris en charge
 -----------------------
@@ -151,7 +151,7 @@ Configuration recommandée (environnement de production)
     # Configuration du modèle (utiliser un grand modèle)
     rag.llm.ollama.model=llama3.3:70b
 
-    # Configuration du timeout (augmenté pour les grands modèles)
+    # Configuration du délai d'attente (augmenté pour les grands modèles)
     rag.llm.ollama.timeout=120000
 
     # Contrôle du nombre de requêtes simultanées
@@ -377,12 +377,14 @@ Chaque type de prompt dispose de valeurs par défaut codées en dur, appliquées
      - ``0``
      - ``6000``
 
-Exemple de configuration::
+Exemple de configuration :
+
+::
 
     # Définir la température lors de la génération de réponse
     rag.llm.ollama.answer.temperature=0.7
 
-    # Définir le nombre maximal de tokens lors de la génération de résumé
+    # Définir le nombre maximal de jetons lors de la génération de résumé
     rag.llm.ollama.summary.max.tokens=2048
 
     # Définir le nombre maximal de caractères du contexte lors de la détermination de l'intention
@@ -427,7 +429,9 @@ Le repli via ``default`` s'applique non seulement à ``top.p`` / ``top.k`` / ``n
      - Options globales transmises directement à l'API Ollama. Le suffixe est utilisé comme nom d'option (exemple : ``rag.llm.ollama.options.repeat_penalty=1.1``). Les valeurs sont automatiquement converties en Integer, Double, Boolean ou String
      - (non défini)
 
-Exemple de configuration::
+Exemple de configuration :
+
+::
 
     # Échantillonnage Top-P par défaut (commun à tous les types de prompt)
     rag.llm.ollama.default.top.p=0.9
@@ -535,7 +539,7 @@ Points importants :
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` permet au script de démarrage de récupérer automatiquement le JAR du plugin et de le placer dans ``app/WEB-INF/plugin/`` (adaptez la version à votre installation de |Fess|)
 - ``-Dfess.config.rag.chat.enabled=true`` active le mode de recherche IA
 - ``-Dfess.config.rag.llm.ollama.api.url=...`` spécifie l'URL du serveur Ollama (dans le réseau Docker Compose, elle est résolue via le nom de service, par exemple ``ollama01``)
-- Le fournisseur LLM (``rag.llm.name``) ayant ``ollama`` comme valeur par défaut, aucune spécification explicite n'est nécessaire si Ollama est le seul fournisseur utilisé. Pour basculer depuis un autre fournisseur, ajoutez ``-Dfess.system.rag.llm.name=ollama`` dans ``FESS_JAVA_OPTS``, ou configurez-le après le démarrage dans la section « Recherche IA » de la page « Système > Général » de la console d'administration
+- Le fournisseur LLM (``rag.llm.name``) ayant ``ollama`` comme valeur par défaut, aucune spécification explicite n'est nécessaire si Ollama est le seul fournisseur utilisé. Pour basculer depuis un autre fournisseur, ajoutez ``-Dfess.system.rag.llm.name=ollama`` dans ``FESS_JAVA_OPTS``, ou configurez-le après le démarrage sous Administration > Système > Général (section « Recherche IA »)
 - Le bloc ``deploy.resources.reservations.devices`` sert à l'utilisation du GPU. Si vous n'utilisez pas de GPU (exécution en CPU uniquement), supprimez ce bloc
 
 .. note::
@@ -634,11 +638,15 @@ Erreur de connexion
 
 **Points à vérifier** :
 
-1. Vérifier qu'Ollama fonctionne::
+1. Vérifier qu'Ollama fonctionne :
+
+   ::
 
     curl http://localhost:11434/api/tags
 
-2. Vérifier que le modèle est téléchargé::
+2. Vérifier que le modèle est téléchargé :
+
+   ::
 
     ollama list
 
@@ -653,12 +661,16 @@ Modèle introuvable
 
 **Solution** :
 
-1. Vérifier que le nom du modèle est exact (le tag ``:latest`` peut être requis)::
+1. Vérifier que le nom du modèle est exact (le tag ``:latest`` peut être requis) :
+
+   ::
 
     # Vérifier la liste des modèles
     ollama list
 
-2. Télécharger le modèle nécessaire::
+2. Télécharger le modèle nécessaire :
+
+   ::
 
     ollama pull gemma4:e4b
 
@@ -669,7 +681,9 @@ Délai d'attente
 
 **Solution** :
 
-1. Augmenter le délai d'attente::
+1. Augmenter le délai d'attente :
+
+   ::
 
     rag.llm.ollama.timeout=120000
 

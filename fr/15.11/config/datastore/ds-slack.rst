@@ -332,7 +332,7 @@ Script :
 
     role=message.roles
 
-Comportement Fail-Closed
+Comportement fail-closed
 ------------------------
 
 Un canal privé n'est pas indexé du tout lors d'une exploration donnée si l'un des cas suivants se
