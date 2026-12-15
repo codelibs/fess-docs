@@ -90,7 +90,7 @@ It maps roles, not feature parity.
      - The synonym dictionary under [System] > [Dictionary]. The data has to be entered again in Fess's format
      - `Synonym Dictionary <https://fess.codelibs.org/stable/admin/synonym-guide.html>`__
    * - Access control by user and group
-     - Roles, groups and users on crawl configurations, labels and documents; LDAP and single sign-on
+     - Roles, groups and users on crawl configurations and documents; LDAP and single sign-on
      - :doc:`guide-05`, :doc:`guide-15`
    * - Generated answers over search results
      - AI search mode (Experimental, disabled by default). See "AI Search Features" below
@@ -124,12 +124,13 @@ Access Control
 ==============
 
 Fess can filter search results by role.
-A crawl configuration, a label, or a registered document carries permissions in the form ``{role}name``, ``{group}name`` or ``{user}name``, and a search shows only the documents whose permissions match the logged-in user.
-The roles, groups and users can come from Fess itself, from LDAP (including Active Directory), or from single sign-on with OpenID Connect, SAML, SPNEGO (Kerberos) or Microsoft Entra ID.
-For file and SMB crawling, the permissions of the files can be imported as roles (see :doc:`file-server-search`).
+Documents get permissions such as ``{role}name``, ``{group}name`` or ``{user}name`` from the Permissions field of a crawl configuration or from the data that registers them, and a search returns only the documents whose permissions match the searching user (a visitor who is not logged in is treated as a guest).
+Roles, groups and users can come from Fess itself, from LDAP (including Active Directory), or from single sign-on with OpenID Connect, SAML, SPNEGO (Kerberos) or Microsoft Entra ID.
+When crawling SMB or local files, file permissions can also be imported as roles (see :doc:`file-server-search`); what is taken differs by file system.
 
-Role-based filtering is supported in general, and how permissions are taken from each data source depends on the data store plugin.
-Check the documentation of each plugin you use, and test with a logged-in user who must not see a document, before you rely on it.
+How permissions are taken from a data source depends on the data store plugin, and some plugins import none.
+In the admin screens, the Permissions field of a new configuration is pre-filled with ``{role}guest``, and in many connectors and in file crawling the imported permissions are added to it rather than replacing it, so review this field first.
+Check the documentation of each plugin you use, and before you rely on it, test both as a logged-in user who must not see a document and without logging in.
 
 Search Pages and Clients
 ========================
