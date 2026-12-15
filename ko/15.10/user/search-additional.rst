@@ -27,4 +27,4 @@
 .. note::
 
     * ``ex_q`` 의 각 값의 길이가 ``query.max.length`` (기본값: 1000자)를 초과하면 해당 값은 오류 없이 무시됩니다.
-    * ``ex_q`` 는 웹 화면 검색뿐만 아니라 검색 API(``/api/v2``)에서도 사용할 수 있습니다. API 에서는 요청당 ``ex_q`` 요소 수의 상한(``api.v2.param.max.array.size``, 기본값: 100)과 각 요소 길이의 상한(``api.v2.param.max.length``, 기본값: 1000자)이 적용됩니다.
+    * ``ex_q`` 는 웹 화면 검색뿐만 아니라 검색 API(``/api/v2``)에서도 사용할 수 있습니다. API 에서는 요청당 ``ex_q`` 요소 수의 상한(``api.param.max.array.size``, 기본값: 100)과 각 요소 길이의 상한(``api.param.max.length``, 기본값: 1000자)이 적용됩니다.

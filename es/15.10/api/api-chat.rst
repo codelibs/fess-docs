@@ -63,7 +63,7 @@ Límite de velocidad
 ``POST /chat`` , ``POST /chat/stream`` y ``DELETE /chat/sessions/{session_id}`` tienen un límite de velocidad por usuario.
 
 - Valor predeterminado: 30 solicitudes por minuto (por usuario)
-- Clave de configuración: ``api.v2.chat.rate.limit.per.user.per.minute``
+- Clave de configuración: ``api.chat.rate.limit.per.user.per.minute``
 - Establecer el valor en ``0`` o menos desactiva el límite de velocidad.
 
 Cuando se supera el límite de velocidad, se devuelve el error ``rate_limited`` (HTTP 429). La cabecera ``Retry-After`` se establece con un valor fijo de ``60`` (segundos).
@@ -467,7 +467,7 @@ Notas de seguridad al usar la Chat API:
 
 1. **Autenticación**: La API v2 utiliza autenticación basada en sesión. Consulte :doc:`api-overview` para más detalles.
 2. **CSRF**: Las solicitudes que modifican el estado requieren la cabecera ``X-Fess-CSRF-Token``.
-3. **Límite de velocidad**: Para prevenir ataques DoS, se aplica un límite de velocidad por usuario (predeterminado 30/min). La clave de configuración es ``api.v2.chat.rate.limit.per.user.per.minute``.
+3. **Límite de velocidad**: Para prevenir ataques DoS, se aplica un límite de velocidad por usuario (predeterminado 30/min). La clave de configuración es ``api.chat.rate.limit.per.user.per.minute``.
 
 Información de referencia
 =========================

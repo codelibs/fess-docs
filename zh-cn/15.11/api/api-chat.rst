@@ -63,7 +63,7 @@ Chat API 的所有端点均为修改状态的请求（\ ``POST`` / ``DELETE``\ �
 ``POST /chat`` 、 ``POST /chat/stream`` 和 ``DELETE /chat/sessions/{session_id}`` 适用每用户速率限制。
 
 - 默认值：每分钟 30 个请求（每用户）
-- 配置键：\ ``api.v2.chat.rate.limit.per.user.per.minute``
+- 配置键：\ ``api.chat.rate.limit.per.user.per.minute``
 - 将值设置为 ``0`` 以下时，速率限制将被禁用。
 
 超过速率限制时，返回 ``rate_limited`` 错误（HTTP 429）。\ ``Retry-After`` 头将设为固定值 ``60``\ （秒）。
@@ -471,7 +471,7 @@ cURL 示例
 
 1. **认证**：v2 API 采用基于会话的认证方式。详情请参阅 :doc:`api-overview`。
 2. **CSRF**：修改状态的请求需要携带 ``X-Fess-CSRF-Token`` 头。
-3. **速率限制**：为防止 DoS 攻击，适用每用户速率限制（默认 30 次/分钟）。配置键为 ``api.v2.chat.rate.limit.per.user.per.minute``\ 。
+3. **速率限制**：为防止 DoS 攻击，适用每用户速率限制（默认 30 次/分钟）。配置键为 ``api.chat.rate.limit.per.user.per.minute``\ 。
 
 参考信息
 ========

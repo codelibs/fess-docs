@@ -63,7 +63,7 @@ CSRF トークンの取得方法および認証・セッションの詳細は :d
 ``POST /chat`` 、 ``POST /chat/stream`` および ``DELETE /chat/sessions/{session_id}`` には、ユーザーごとのレート制限が適用されます。
 
 - 既定値: 1分あたり30リクエスト（ユーザーごと）
-- 設定キー: ``api.v2.chat.rate.limit.per.user.per.minute``
+- 設定キー: ``api.chat.rate.limit.per.user.per.minute``
 - 値を ``0`` 以下に設定するとレート制限は無効になります。
 
 レート制限を超えた場合、 ``rate_limited`` エラー（HTTP 429）が返されます。 ``Retry-After`` ヘッダーには固定値 ``60`` （秒）が設定されます。
@@ -471,7 +471,7 @@ Chat API を使用する際のセキュリティ上の注意点:
 
 1. **認証**: v2 API はセッションベースの認証を採用しています。詳細は :doc:`api-overview` を参照してください。
 2. **CSRF**: 状態変更リクエストには ``X-Fess-CSRF-Token`` ヘッダーが必要です。
-3. **レート制限**: DoS 攻撃を防ぐため、ユーザーごとのレート制限（既定 30/分）が適用されます。設定キーは ``api.v2.chat.rate.limit.per.user.per.minute`` です。
+3. **レート制限**: DoS 攻撃を防ぐため、ユーザーごとのレート制限（既定 30/分）が適用されます。設定キーは ``api.chat.rate.limit.per.user.per.minute`` です。
 
 参考情報
 ========

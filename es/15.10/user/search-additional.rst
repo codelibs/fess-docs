@@ -27,4 +27,4 @@ Por otro lado, si introduce una palabra clave en el campo de entrada de búsqued
 .. note::
 
     * Si la longitud de un valor individual de ``ex_q`` supera ``query.max.length`` (valor predeterminado: 1000 caracteres), ese valor se ignora sin generar un error.
-    * ``ex_q`` puede utilizarse no solo en las búsquedas desde la pantalla web, sino también con la API de búsqueda (``/api/v2``). En la API se aplican el límite máximo de elementos ``ex_q`` por solicitud (``api.v2.param.max.array.size``, valor predeterminado: 100) y el límite máximo de longitud de cada elemento (``api.v2.param.max.length``, valor predeterminado: 1000 caracteres).
+    * ``ex_q`` puede utilizarse no solo en las búsquedas desde la pantalla web, sino también con la API de búsqueda (``/api/v2``). En la API se aplican el límite máximo de elementos ``ex_q`` por solicitud (``api.param.max.array.size``, valor predeterminado: 100) y el límite máximo de longitud de cada elemento (``api.param.max.length``, valor predeterminado: 1000 caracteres).
