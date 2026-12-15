@@ -22,7 +22,7 @@ Haga un respaldo de los datos necesarios:
 
 1. **Datos de configuración**
 
-   Descargue desde la pantalla de administración en "Sistema" → "Copia de seguridad".
+   Descargue desde la pantalla de administración en "Información del sistema" → "Copia de seguridad".
    Con esta operación puede exportar de forma conjunta las distintas configuraciones (incluida la configuración de rastreo) y los registros de búsqueda, entre otros.
 
 2. **Archivos de configuración personalizados**

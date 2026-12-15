@@ -494,7 +494,7 @@ No se Puede Registrar como Servicio
 
 **Solución:**
 
-Use herramientas de terceros como NSSM para registrar como servicio de Windows.
+Use el ``bin\service.bat`` incluido para registrar |Fess| como servicio de Windows. No se necesitan herramientas de terceros como NSSM.
 
 Para más detalles, consulte :doc:`install-windows`.
 

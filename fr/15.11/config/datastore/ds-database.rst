@@ -486,8 +486,8 @@ Un paramètre obligatoire n'est pas défini. Vérifiez le champ des paramètres.
 Seules certaines lignes échouent
 --------------------------------
 
-Une ligne en échec n'interrompt pas le crawl : elle est enregistrée sous « Système » →
-« URL en échec ». L'URL du document est utilisée lorsque les scripts en ont produit une, et
+Une ligne en échec n'interrompt pas le crawl : elle est enregistrée sous « Informations système » →
+« URL d'échec ». L'URL du document est utilisée lorsque les scripts en ont produit une, et
 ``datastore://<id de la configuration DataStore>/<numéro de ligne>`` dans le cas contraire.
 
 Les documents n'apparaissent pas dans les résultats de recherche

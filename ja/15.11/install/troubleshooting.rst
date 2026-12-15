@@ -491,7 +491,7 @@ Windows 固有の問題
 
 **解決方法:**
 
-NSSM などのサードパーティツールを使用して、Windows サービスとして登録します。
+同梱の ``bin\service.bat`` を使用して、Windows サービスとして登録します。NSSM などのサードパーティツールは必要ありません。
 
 詳細は :doc:`install-windows` を参照してください。
 

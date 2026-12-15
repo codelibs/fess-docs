@@ -294,7 +294,7 @@ Con ``permission_sync=true`` (predeterminado), cada documento de un proyecto rec
 - el valor del campo «Permisos» de la configuración del almacén de datos
 
 Si no se pueden obtener los miembros del proyecto, o ninguno de ellos tiene un ``mailAddress`` o ``userId`` utilizable,
-se omite todo el proyecto y se registra en "Rastreador" -> "URL de fallo". Nunca se indexa sin los roles de sus miembros.
+se omite todo el proyecto y se registra en "Información del sistema" -> "URL de fallo". Nunca se indexa sin los roles de sus miembros.
 
 Con ``permission_sync=false``, solo se aplican ``default_permissions`` y el campo «Permisos».
 
@@ -377,7 +377,7 @@ Manejo de Errores
   Ante HTTP ``5xx`` y fallos de conexión, la solicitud se reintenta con retroceso exponencial (1 segundo, 2 segundos, 4 segundos, hasta 60 segundos).
   Cuando se agotan los ``max_retry_count`` reintentos, ese elemento falla.
 - Cualquier otro fallo (``403``, ``404``, reintentos agotados) se registra para ese único elemento y el rastreo continúa.
-- Un elemento fallido no hace fallar el trabajo de rastreo. Tras un rastreo, revise "Rastreador" -> "URL de fallo" y el log del rastreador.
+- Un elemento fallido no hace fallar el trabajo de rastreo. Tras un rastreo, revise "Información del sistema" -> "URL de fallo" y el log del rastreador.
 - Con ``keep_expires_docs=false``, el contenido bajo un fallo no se reindexa y por tanto se elimina al final de ese rastreo:
   todo lo que cuelga de un listado fallido, de un proyecto omitido o de una función omitida por un 403 desaparece del índice hasta que un rastreo posterior se complete sin ese fallo.
   Lo mismo ocurre con un rastreo que se aborta. De forma predeterminada, ese contenido sigue siendo buscable hasta que vence.
@@ -396,7 +396,7 @@ Un proyecto no se indexa
 ------------------------
 
 1. Compruebe que el usuario de la API es miembro del proyecto
-2. Con ``permission_sync=true``, se omite un proyecto cuyos miembros no se pueden obtener, o ninguno de los cuales tiene una dirección de correo o un ID de usuario utilizable. Consulte "Rastreador" -> "URL de fallo"
+2. Con ``permission_sync=true``, se omite un proyecto cuyos miembros no se pueden obtener, o ninguno de los cuales tiene una dirección de correo o un ID de usuario utilizable. Consulte "Información del sistema" -> "URL de fallo"
 3. Revise ``project_keys`` y ``include_archived``
 
 Faltan adjuntos o archivos compartidos

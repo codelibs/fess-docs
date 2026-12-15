@@ -491,7 +491,7 @@ Windows 고유 문제
 
 **해결 방법:**
 
-NSSM 등의 타사 도구를 사용하여 Windows 서비스로 등록합니다.
+함께 제공되는 ``bin\service.bat`` 를 사용하여 |Fess| 를 Windows 서비스로 등록합니다. NSSM 등의 타사 도구는 필요하지 않습니다.
 
 자세한 내용은 :doc:`install-windows` 를 참조하십시오.
 

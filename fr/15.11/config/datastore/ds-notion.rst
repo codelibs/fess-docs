@@ -234,7 +234,7 @@ Gestion des erreurs
 - Le crawl n'est interrompu que sur un HTTP ``401`` (le jeton ne peut pas s'authentifier) ou sur une réponse ``429`` qui mentionne ``public_api_request_blocked`` (le limiteur de débit de Notion bloque l'intégration).
   Le crawl est aussi interrompu si la recherche de Notion échoue alors que ni ``root_page_ids`` ni ``database_ids`` n'est défini, faute de point de départ.
 - Toute autre erreur est traitée par document : un ``404`` ou ``403`` sur une page, une base de données, un fil de commentaires ou un bloc, ou l'épuisement de ``max_retry_count`` sur une requête, est consigné et ignoré, et le crawl continue.
-- Chaque échec par document est enregistré sous "Crawler" -> "URL en échec" avec l'URL de ce document (l'URL Notion d'une page, ``<URL de la page>#<ID du bloc>`` pour une pièce jointe).
+- Chaque échec par document est enregistré sous "Informations système" -> "URL d'échec" avec l'URL de ce document (l'URL Notion d'une page, ``<URL de la page>#<ID du bloc>`` pour une pièce jointe).
   L'URL de téléchargement signée d'une pièce jointe n'est jamais enregistrée ni consignée dans les journaux.
 - Avec ``keep_expires_docs=false`` dans les paramètres, les documents du Data Store qui n'ont pas été réindexés lors d'un crawl sont supprimés à la fin de celui-ci, y compris lorsque le crawl est interrompu.
   Par défaut, les documents portent une date d'expiration et restent dans l'index jusqu'à celle-ci.
@@ -308,7 +308,7 @@ Des pages manquent dans l'index
 1. Vérifiez que l'intégration a été partagée avec la page ou la base de données
 2. Si vous vous appuyez sur la découverte automatique, définissez explicitement ``root_page_ids`` ou ``database_ids``, car la recherche de Notion n'est pas garantie exhaustive
 3. Vérifiez ``include_pattern`` et ``exclude_pattern``
-4. Consultez "Crawler" -> "URL en échec" pour repérer les documents ayant échoué individuellement
+4. Consultez "Informations système" -> "URL d'échec" pour repérer les documents ayant échoué individuellement
 
 Les commentaires ne sont pas indexés
 ------------------------------------

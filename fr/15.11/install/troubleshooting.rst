@@ -494,7 +494,7 @@ Impossible d'enregistrer en tant que service
 
 **Solution :**
 
-Utilisez un outil tiers (tel que NSSM) pour l'enregistrer en tant que service Windows.
+Utilisez le script ``bin\service.bat`` fourni pour enregistrer |Fess| en tant que service Windows. Aucun outil tiers tel que NSSM n'est nécessaire.
 
 Pour les procédures détaillées, consultez :doc:`install-windows`.
 

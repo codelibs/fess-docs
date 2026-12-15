@@ -294,7 +294,7 @@ With ``permission_sync=true`` (the default), every document of a project gets th
 - the value of the "Permissions" field of the data store configuration
 
 If the project members cannot be retrieved, or none of them has a usable ``mailAddress`` or ``userId``,
-the whole project is skipped and recorded under "Crawler" -> "Failure URL". It is never indexed without its member roles.
+the whole project is skipped and recorded under "System Info" -> "Failure URL". It is never indexed without its member roles.
 
 With ``permission_sync=false``, only ``default_permissions`` and the "Permissions" field apply.
 
@@ -377,7 +377,7 @@ Error Handling
   On HTTP ``5xx`` and connection failures, the request is retried with exponential backoff (1 second, 2 seconds, 4 seconds, up to 60 seconds).
   When ``max_retry_count`` retries are used up, that item fails.
 - Any other failure (``403``, ``404``, exhausted retries) is recorded for that one item and the crawl continues.
-- A failed item does not fail the crawl job. Check "Crawler" -> "Failure URL" and the crawler log after a crawl.
+- A failed item does not fail the crawl job. Check "System Info" -> "Failure URL" and the crawler log after a crawl.
 - With ``keep_expires_docs=false``, content under a failure is not re-indexed and is therefore deleted at the end of that crawl:
   everything under a failed listing, a skipped project or a feature skipped on a 403 disappears from the index until a later crawl completes without that failure.
   The same applies to a crawl that aborts. By default, such content stays searchable until it expires.
@@ -396,7 +396,7 @@ A Project Is Not Indexed
 ------------------------
 
 1. Check that the API user is a member of the project
-2. With ``permission_sync=true``, a project whose members cannot be retrieved, or none of whom has a usable mail address or user ID, is skipped. See "Crawler" -> "Failure URL"
+2. With ``permission_sync=true``, a project whose members cannot be retrieved, or none of whom has a usable mail address or user ID, is skipped. See "System Info" -> "Failure URL"
 3. Check ``project_keys`` and ``include_archived``
 
 Attachments or Shared Files Are Missing

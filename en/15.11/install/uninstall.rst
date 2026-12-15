@@ -22,7 +22,7 @@ Back up the necessary data:
 
 1. **Configuration Data**
 
-   Download it from "System" → "Backup" in the admin screen.
+   Download it from "System Info" → "Backup" in the admin screen.
    This operation lets you export various settings (including crawl settings), search logs, and more all at once.
 
 2. **Customized Configuration Files**

@@ -482,7 +482,7 @@ Ein erforderlicher Parameter ist nicht gesetzt. Überprüfen Sie das Parameterfe
 Nur einzelne Zeilen schlagen fehl
 ---------------------------------
 
-Eine fehlgeschlagene Zeile bricht das Crawling nicht ab; sie wird unter "System" -> "Fehlerhafte URL"
+Eine fehlgeschlagene Zeile bricht das Crawling nicht ab; sie wird unter "Systeminformationen" -> "Fehler-URL"
 protokolliert. Verwendet wird die Dokument-URL, sofern die Skripte eine erzeugt haben, und
 ``datastore://<ID der Datenspeicher-Konfiguration>/<Zeilennummer>``, wenn nicht.
 

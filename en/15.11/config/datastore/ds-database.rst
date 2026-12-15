@@ -477,7 +477,7 @@ A required parameter is not set. Check the parameter field.
 Only Some Rows Fail
 -------------------
 
-A row that fails does not stop the crawl; it is recorded under "System" -> "Failure URL".
+A row that fails does not stop the crawl; it is recorded under "System Info" -> "Failure URL".
 The document URL is used when the scripts produced one, and
 ``datastore://<data store configuration id>/<row number>`` when they did not.
 
