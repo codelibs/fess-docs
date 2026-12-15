@@ -71,7 +71,7 @@ one, fill in ``properties.po`` beside this file.
     - 登录成功时对旧版哈希进行延迟重新哈希。
     - ``true``
   * - app.encrypt.property.pattern
-    - 注意：app.digest.algorithm 仅为 旧版密码校验而保留（针对没有 {id} 前缀的升级前哈希）。请勿用于新密码。要加密的属性的正则表达式。
+    - 注意：app.digest.algorithm 仅为旧版密码校验而保留（针对没有 {id} 前缀的升级前哈希）。请勿用于新密码。要加密的属性的正则表达式。
     - ``.*password|.*passphrase|.*key|.*token|.*secret``
   * - app.log.sensitive.property.pattern
     - 调试日志中要遮蔽的敏感值的正则表达式（对属性/环境变量键进行不区分大小写的匹配）。
@@ -496,7 +496,7 @@ HTTP
     - 是否向文档追加文件名。
     - ``false``
   * - crawler.document.max.alphanum.term.size
-    - 文档中英数字单词的最大大小。
+    - 文档中字母和数字单词的最大大小。
     - ``20``
   * - crawler.document.max.symbol.term.size
     - 文档中符号单词的最大大小。
@@ -1923,7 +1923,7 @@ Web
     - 是否启用缩略图爬虫。
     - ``true``
   * - thumbnail.fetch.other.host.enabled
-    - 是否获取与其文档位于不同主机上的缩略图图片。为 true 时，通过 http 或 https 获取，且不带爬取配置中的请求头、认证和 Cookie。这使 Fess 可以请求被抓取页面指定的任意 http 或 https 地址，包括只有服务器才能访问的地址。
+    - 是否获取与其文档位于不同主机上的缩略图图片。为 true 时，通过 http 或 https 获取，且不带爬取配置中的请求头、认证和 Cookie。这使 Fess 可以请求被爬取页面指定的任意 http 或 https 地址，包括只有服务器才能访问的地址。
     - ``false``
   * - thumbnail.system.monitor.interval
     - 缩略图处理中系统监控的间隔。
@@ -2032,7 +2032,7 @@ Web
     - 日志的在线帮助键。
     - ``log``
   * - online.help.name.general
-    - 常规设置的在线帮助键。
+    - 通用设置的在线帮助键。
     - ``general``
   * - online.help.name.role
     - 角色的在线帮助键。

@@ -5,8 +5,7 @@ Dropbox连接器
 概述
 ====
 
-Dropbox连接器提供从Dropbox云存储获取文件并
-注册到 |Fess| 索引的功能。
+Dropbox连接器提供从Dropbox云存储获取文件并注册到 |Fess| 索引的功能。
 
 此功能需要 ``fess-ds-dropbox`` 插件。
 
@@ -50,10 +49,10 @@ Dropbox连接器提供从Dropbox云存储获取文件并
      - 设置示例
    * - 名称
      - Company Dropbox
-   * - 处理器名
+   * - 处理程序名称
      - DropboxDataStore 或 DropboxPaperDataStore
-   * - 启用
-     - 开
+   * - 状态
+     - 启用
 
 参数设置
 --------
@@ -90,7 +89,7 @@ Dropbox连接器提供从Dropbox云存储获取文件并
      - 索引对象的最大文件大小（字节）（默认：``10000000``）
    * - ``number_of_threads``
      - 否
-     - 抓取使用的线程数（默认：``1``）
+     - 爬取使用的线程数（默认：``1``）
    * - ``ignore_folder``
      - 否
      - 是否跳过文件夹元数据（默认：``true``）
@@ -102,10 +101,10 @@ Dropbox连接器提供从Dropbox云存储获取文件并
      - 允许的MIME类型正则表达式模式（逗号分隔）（默认：``.*``）
    * - ``include_pattern``
      - 否
-     - 抓取中包含的URL模式
+     - 爬取中包含的URL模式
    * - ``exclude_pattern``
      - 否
-     - 抓取中排除的URL模式
+     - 爬取中排除的URL模式
    * - ``default_permissions``
      - 否
      - 索引文档的默认权限（逗号分隔）
@@ -228,14 +227,13 @@ Dropbox认证设置
      - 说明
    * - 团队账户（默认）
      - ``false``
-     - 适用于Dropbox Business（团队）账户。需要具有团队管理员权限的访问令牌，可跨团队成员文件和团队文件夹进行抓取。
+     - 适用于Dropbox Business（团队）账户。需要具有团队管理员权限的访问令牌，可跨团队成员文件和团队文件夹进行爬取。
    * - 个人账户
      - ``true``
-     - 适用于个人（非团队）账户。使用普通的带范围访问令牌，直接抓取该账户内的文件。
+     - 适用于个人（非团队）账户。使用普通的带范围访问令牌，直接爬取该账户内的文件。
 
 .. note::
-   默认模式（``basic_plan=false``）使用团队管理API（团队成员列表、按成员访问文件、团队文件夹），
-   因此必须使用Dropbox Business账户和具有团队管理员权限的令牌。如果使用个人账户，请务必设置 ``basic_plan=true``\ 。
+   默认模式（``basic_plan=false``）使用团队管理API（团队成员列表、按成员访问文件、团队文件夹），因此必须使用Dropbox Business账户和具有团队管理员权限的令牌。如果使用个人账户，请务必设置 ``basic_plan=true``\ 。
 
 访问令牌获取步骤
 ----------------
@@ -247,7 +245,7 @@ Dropbox认证设置
 
 1. 点击"Create app"
 2. 在API类型中选择"Scoped access"
-3. 选择访问类型（跨团队账户抓取时推荐选择"Full Dropbox"）
+3. 选择访问类型（跨团队账户爬取时推荐选择"Full Dropbox"）
 4. 输入应用名称并创建
 
 2. 权限设置
@@ -255,7 +253,7 @@ Dropbox认证设置
 
 在"Permissions"标签页选择所需权限：
 
-**抓取文件和Paper所需的权限**：
+**爬取文件和Paper所需的权限**：
 
 - ``files.metadata.read`` - 读取文件元数据
 - ``files.content.read`` - 读取文件及Paper文档的内容
@@ -264,7 +262,7 @@ Dropbox认证设置
 **团队账户（**\ ``basic_plan=false``\ **）额外所需的权限**：
 
 - ``members.read`` - 读取团队成员列表
-- 团队数据/团队空间的访问权限（按成员抓取文件和团队文件夹所需）
+- 团队数据/团队空间的访问权限（按成员爬取文件和团队文件夹所需）
 
 .. note::
    在团队账户模式下，将以团队管理员身份访问各成员和团队文件夹。
@@ -298,21 +296,20 @@ Dropbox认证设置
 个人账户的使用
 --------------
 
-对于个人账户（非团队账户），
-请将 ``basic_plan`` 参数设置为 ``true``：
+对于个人账户（非团队账户），请将 ``basic_plan`` 参数设置为 ``true``：
 
 ::
 
     access_token=sl.your-dropbox-token-here
     basic_plan=true
 
-``false``\ （默认）时作为团队账户运行，抓取团队成员和团队文件夹的文件。
-``true`` 时作为个人账户运行，直接抓取账户中的文件。
+``false``\ （默认）时作为团队账户运行，爬取团队成员和团队文件夹的文件。
+``true`` 时作为个人账户运行，直接爬取账户中的文件。
 
 使用示例
 ========
 
-抓取整个Dropbox文件
+爬取整个Dropbox文件
 -------------------
 
 参数：
@@ -335,7 +332,7 @@ Dropbox认证设置
     content_length=file.size
     last_modified=file.client_modified
 
-抓取Dropbox Paper文档
+爬取Dropbox Paper文档
 ---------------------
 
 参数：
@@ -355,7 +352,7 @@ Dropbox认证设置
     mimetype=paper.mimetype
     filetype=paper.filetype
 
-带权限抓取
+带权限爬取
 ----------
 
 参数：
@@ -390,11 +387,10 @@ Dropbox认证设置
     filetype=paper.filetype
     role=paper.roles
 
-仅抓取特定文件类型
+仅爬取特定文件类型
 ------------------
 
-若要仅对特定MIME类型建立索引，请在 ``supported_mimetypes`` 参数中
-以逗号分隔指定允许的MIME类型正则表达式。
+若要仅对特定MIME类型建立索引，请在 ``supported_mimetypes`` 参数中以逗号分隔指定允许的MIME类型正则表达式。
 
 .. note::
    数据存储脚本中每一行均作为 ``字段名=表达式`` 的独立表达式进行求值。
@@ -438,7 +434,7 @@ Dropbox认证设置
 无法获取文件
 ------------
 
-**症状**：抓取成功但文件数为0
+**症状**：爬取成功但文件数为0
 
 **检查项**：
 
@@ -467,24 +463,23 @@ API速率限制错误
 3. 将数据存储按文件夹等单位拆分为多个，并错开调度时间执行
 
 .. note::
-   ``basic_plan`` 是切换账户类型（团队/个人）的参数，
-   不影响速率限制的调整。请根据账户类型正确设置。
+   ``basic_plan`` 是切换账户类型（团队/个人）的参数，不影响速率限制的调整。请根据账户类型正确设置。
 
 无法获取Paper文档
 -----------------
 
-**症状**：Paper文档未被抓取
+**症状**：Paper文档未被爬取
 
 **检查项**：
 
-1. 确认处理器名为 ``DropboxPaperDataStore``
+1. 确认处理程序名称为 ``DropboxPaperDataStore``
 2. 确认权限中包含 ``files.content.read``
 3. 确认Paper文档确实存在
 
 文件数量较多时
 --------------
 
-**症状**：抓取耗时很长或超时
+**症状**：爬取耗时很长或超时
 
 **解决方法**：
 

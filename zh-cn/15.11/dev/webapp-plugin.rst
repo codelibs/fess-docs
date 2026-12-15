@@ -6,8 +6,7 @@ Web应用插件
 ====
 
 Web应用插件（``fess-webapp-*``）是用于扩展 |Fess| 的Web应用程序的插件。
-与其他类型的插件不同，它并非直接添加 Action 类或 JSP，而是通过对 DI 容器
-（Lasta Di）\ **添加或替换组件** 来扩展功能。典型的用途如下：
+与其他类型的插件不同，它并非直接添加 Action 类或 JSP，而是通过对 DI 容器（Lasta Di）\ **添加或替换组件** 来扩展功能。典型的用途如下：
 
 - 添加新组件（辅助类、服务等）
 - 替换（子类化）\ |Fess| 本体的组件
@@ -41,21 +40,17 @@ Web应用插件（``fess-webapp-*``）是用于扩展 |Fess| 的Web应用程序�
 
 .. note::
 
-   实现类的包名使用 ``org.codelibs.fess.webapp.<插件名>``\ 。DI 配置文件
-   存放在 ``src/main/resources/`` 中。与数据存储插件不同，这里不包含
+   实现类的包名使用 ``org.codelibs.fess.webapp.<插件名>``\ 。DI 配置文件存放在 ``src/main/resources/`` 中。与数据存储插件不同，这里不包含
    ``src/main/webapp/`` 或 JSP。
 
 pom.xml与清单文件
 =================
 
-Web应用插件以 ``fess-parent`` 作为父 POM，构建为 jar。由 |Fess| 本体在
-运行时提供的 ``fess``、``opensearch`` 需以 ``provided`` 作用域声明；
-``lastaflute``、``dbflute-runtime``、``corelib`` 等运行时所需的库，则以
-通常的作用域声明。
+Web应用插件以 ``fess-parent`` 作为父 POM，构建为 jar。由 |Fess| 本体在运行时提供的 ``fess``、``opensearch`` 需以 ``provided`` 作用域声明；
+``lastaflute``、``dbflute-runtime``、``corelib`` 等运行时所需的库，则以通常的作用域声明。
 
 Web应用插件中最重要的一点，是在 JAR 清单文件中添加
-``Fess-WebAppJar: true``\ 。通过这一声明，|Fess| 会将插件的类和 DI 配置
-文件挂载到Web应用程序的类加载器中。该设置通过 ``maven-jar-plugin``
+``Fess-WebAppJar: true``\ 。通过这一声明，|Fess| 会将插件的类和 DI 配置文件挂载到Web应用程序的类加载器中。该设置通过 ``maven-jar-plugin``
 完成：
 
 .. code-block:: xml
@@ -77,8 +72,7 @@ Web应用插件中最重要的一点，是在 JAR 清单文件中添加
 
 .. warning::
 
-   如果不添加 ``Fess-WebAppJar: true``，插件的类和 DI 配置文件将不会被
-   加载到Web应用程序的类路径中，组件的添加与替换也将不会生效。
+   如果不添加 ``Fess-WebAppJar: true``，插件的类和 DI 配置文件将不会被加载到Web应用程序的类路径中，组件的添加与替换也将不会生效。
 
 关于 pom.xml 的完整构成（父 POM、依赖关系的声明方法等），请参考
 :doc:`plugin-architecture`。
@@ -90,9 +84,7 @@ Web应用插件中最重要的一点，是在 JAR 清单文件中添加
 -----------------------
 
 最基本的扩展方式是添加自己的组件。Lasta Di 会将类路径上的 ``app++.xml``
-**合并** 到由 |Fess| 本体的 ``app.xml`` 构建而成的 ``app`` 命名空间中
-（末尾的 ``++`` 是追加合并的约定）。由于添加的组件使用了 |Fess| 本体中
-不存在的名称，因此不会覆盖任何内容。
+**合并** 到由 |Fess| 本体的 ``app.xml`` 构建而成的 ``app`` 命名空间中（末尾的 ``++`` 是追加合并的约定）。由于添加的组件使用了 |Fess| 本体中不存在的名称，因此不会覆盖任何内容。
 
 .. code-block:: xml
 
@@ -136,15 +128,13 @@ Web应用插件中最重要的一点，是在 JAR 清单文件中添加
 
 .. tip::
 
-   请首先考虑这种"组件的添加"方式。只要不需要修改核心功能，它就比替换
-   更安全，也更易于维护。
+   请首先考虑这种"组件的添加"方式。只要不需要修改核心功能，它就比替换更安全，也更易于维护。
 
 核心组件的替换（fess+componentName.xml）
 -----------------------------------------
 
 如果想要改变 |Fess| 本体组件的行为，需要将目标类子类化，并在名为
-``<baseDicon>+<componentName>.xml`` 的 DI 配置文件中 **以相同的组件名
-重新注册**。例如，由于 ``systemHelper`` 是在 |Fess| 本体的 ``fess.xml``
+``<baseDicon>+<componentName>.xml`` 的 DI 配置文件中 **以相同的组件名重新注册**。例如，由于 ``systemHelper`` 是在 |Fess| 本体的 ``fess.xml``
 中声明的，因此替换文件应为 ``fess+systemHelper.xml``\ （而不是
 ``app+systemHelper.xml``）。
 
@@ -171,13 +161,10 @@ Web应用插件中最重要的一点，是在 JAR 清单文件中添加
 
 .. warning::
 
-   替换（单个 ``+``）会 **整体** 替换组件定义。因此，替换文件中必须写出
-   核心定义所进行的所有 ``<postConstruct>``\ （例如 ``app.xml`` 中的
-   ``queryHelper``）。这些内容需要随 |Fess| 的每次发布进行同步。如果继续
-   调用已从核心中删除的方法，该组件定义将因 ``BeanMethodNotFoundException``
+   替换（单个 ``+``）会 **整体** 替换组件定义。因此，替换文件中必须写出核心定义所进行的所有 ``<postConstruct>``\ （例如 ``app.xml`` 中的
+   ``queryHelper``）。这些内容需要随 |Fess| 的每次发布进行同步。如果继续调用已从核心中删除的方法，该组件定义将因 ``BeanMethodNotFoundException``
    而初始化失败。例如，15.9 删除了 ``systemHelper`` 的
-   ``addDesignJspFileName``\ ，因此调用它的替换文件会失败。这一维护成本，
-   正是相比替换更推荐使用添加方式的原因。
+   ``addDesignJspFileName``\ ，因此调用它的替换文件会失败。这一维护成本，正是相比替换更推荐使用添加方式的原因。
 
 REST API的添加（fess_api++.xml）
 ---------------------------------
@@ -244,8 +231,7 @@ REST API的添加（fess_api++.xml）
     }
 
 作为实现示例，可以参考提供 ``/api/v1`` 的
-`fess-webapp-v1-api <https://github.com/codelibs/fess-webapp-v1-api>`__，
-以及提供 ``/json`` / ``/suggest`` 的
+`fess-webapp-v1-api <https://github.com/codelibs/fess-webapp-v1-api>`__，以及提供 ``/json`` / ``/suggest`` 的
 `fess-webapp-classic-api <https://github.com/codelibs/fess-webapp-classic-api>`__\ 。
 
 .. _webapp-plugin-password-encoder:
@@ -283,7 +269,7 @@ REST API的添加（fess_api++.xml）
    * - ``int getMaxPasswordBytes()``
      - 可选（默认 ``0`` ，表示无限制）。 ``encode`` 接受的密码的最大长度（UTF-8 字节数）。BCrypt 返回 ``72`` 。
    * - ``boolean isVerificationCostly()`` 和 ``void applyTimingPadding()``
-     - 可选（默认 ``false`` 和不执行任何操作）。刻意设计得很慢的算法返回 ``true`` ，并在 ``applyTimingPadding()`` 中花费大约一次 ``matches`` 的时间。当登录在未验证任何哈希的情况下失败时（例如用户不存在）， |Fess| 会调用它，使响应时间无法暴露用户是否存在。
+     - 可选（默认 ``false`` 和不执行任何操作）。刻意设计得很慢的算法返回 ``true`` ，并在 ``applyTimingPadding()`` 中花费大约一次 ``matches`` 的时间。当登录在未验证任何哈希的情况下失败时（例如用户不存在），|Fess| 会调用它，使响应时间无法暴露用户是否存在。
 
 使用编码器的步骤如下：
 
@@ -293,17 +279,15 @@ REST API的添加（fess_api++.xml）
 请注意以下几点：
 
 - 编码器是由所有线程共享的单例，因此必须是线程安全的。
-- 长度限制属于编码器。设置密码时（用户管理页面、强制修改密码、 ``/api/v2/auth/password`` 和 Admin API）， |Fess| 会以“密码长度不能超过 N 个字节。”拒绝长于 ``app.password.algorithm`` 所指算法的 ``getMaxPasswordBytes()`` 的密码；为 ``0`` 或更小时，只检查 ``password.max.length`` 。验证已保存的哈希时， |Fess| 不应用任何长度限制；较长的密码是否可以匹配由 ``matches`` 决定。
+- 长度限制属于编码器。设置密码时（用户管理页面、强制修改密码、 ``/api/v2/auth/password`` 和 Admin API），|Fess| 会以“密码长度不能超过 N 个字节。”拒绝长于 ``app.password.algorithm`` 所指算法的 ``getMaxPasswordBytes()`` 的密码；为 ``0`` 或更小时，只检查 ``password.max.length`` 。验证已保存的哈希时，|Fess| 不应用任何长度限制；较长的密码是否可以匹配由 ``matches`` 决定。
 - 只要仍保存着带有该 ID 的密码，就请保持插件处于安装状态。没有该组件，带有该 ID 的哈希永远无法匹配：这些用户无法登录，其哈希也不会被重新生成。
-- 如果 ``app.password.algorithm`` 指定了没有组件的 ID（例如删除插件 jar 之后）， |Fess| 仍会启动，哈希带有其他 ID 的用户仍可登录，但设置密码会失败，并给出指明 ``app.password.algorithm`` 的错误。
+- 如果 ``app.password.algorithm`` 指定了没有组件的 ID（例如删除插件 jar 之后），|Fess| 仍会启动，哈希带有其他 ID 的用户仍可登录，但设置密码会失败，并给出指明 ``app.password.algorithm`` 的错误。
 
 搜索界面的自定义
 ================
 
 Web应用插件无法添加 JSP 视图。这是因为 JSP 视图存放在 |Fess| 本体 WAR 的
-``WEB-INF/view/`` 中，而插件 JAR 是挂载到类路径（``WEB-INF/classes``）
-上的。如果需要修改搜索界面的设计，请使用主题。主题用于自定义
-搜索界面的设计（HTML/CSS/JavaScript）。请参考 :doc:`theme-development`。
+``WEB-INF/view/`` 中，而插件 JAR 是挂载到类路径（``WEB-INF/classes``）上的。如果需要修改搜索界面的设计，请使用主题。主题用于自定义搜索界面的设计（HTML/CSS/JavaScript）。请参考 :doc:`theme-development`。
 
 构建与安装
 ==========
@@ -313,9 +297,7 @@ Web应用插件无法添加 JSP 视图。这是因为 JSP 视图存放在 |Fess|
     mvn clean package
 
 会在 ``target/`` 目录下生成 JAR 文件（例如
-``fess-webapp-example-15.11.0.jar``）。生成的 JAR 可以从管理界面安装，
-也可以放置到 ``app/WEB-INF/plugin/`` 目录后重启 |Fess|\ 。安装步骤的详细
-信息请参考 :doc:`../admin/plugin-guide`。
+``fess-webapp-example-15.11.0.jar``）。生成的 JAR 可以从管理界面安装，也可以放置到 ``app/WEB-INF/plugin/`` 目录后重启 |Fess|\ 。安装步骤的详细信息请参考 :doc:`../admin/plugin-guide`。
 
 公开插件示例
 ============

@@ -229,7 +229,7 @@
 
 制作时的要点如下。
 
-- |Fess| 会在 ``<head>`` 之后插入 ``<base href>`` 。API 和页面的 URL 请使用 ``api/v2/...`` 、 ``search`` 这样的相对路径，这样在任何上下文路径下都能工作。请注意， ``href="#..."`` 链接以 ``<base href>`` 为基准解析，而不是以当前页面为基准。
+- |Fess| 会在 ``<head>`` 之后插入 ``<base href>`` 。API 和页面的 URL 请使用 ``api/v2/...`` 、 ``search`` 这样的相对路径，这样在任何上下文路径下都能工作。请注意，``href="#..."`` 链接以 ``<base href>`` 为基准解析，而不是以当前页面为基准。
 - 在 ``index.html`` 中引用主题文件时，写作 ``{{themePath}}/...`` 。
 - ``index.html`` 带有 ``Content-Security-Policy`` 头，因此内联脚本不会执行。请将脚本写在文件中。外部 CDN 上的脚本、样式表和字体也不会加载。
 - ``/`` 、 ``/search`` 等搜索界面的各个路径返回同一个 ``index.html`` 。本示例将表单以 ``GET`` 提交到 ``search`` ，并读取 URL 中的 ``q`` 进行搜索。
@@ -325,4 +325,4 @@ LDAP 用户只是在响应中带有 ``password_change_required`` ，不会受到
    * - 过长的 ``collapse_group`` 和 ``track_total_hits`` 返回 ``400 invalid_request`` 。
      - 原样发送响应中所得值的主题无需处理。
 
-AI 摘要（参见 :doc:`../api/api-summary` ）是 15.11 新增的可选功能，不支持它主题也能正常工作。升级的完整步骤和变更请参见 :doc:`../install/upgrade` 。
+AI 摘要（参见 :doc:`../api/api-summary` ）是 15.11 新增的可选功能，不支持它，主题也能正常工作。升级的完整步骤和变更请参见 :doc:`../install/upgrade` 。

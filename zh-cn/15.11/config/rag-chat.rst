@@ -9,19 +9,15 @@ AI搜索模式功能配置
 概述
 ====
 
-AI搜索模式（RAG：检索增强生成）是通过LLM（大型语言模型）扩展 |Fess| 搜索结果，
-以对话形式提供信息的功能。用户可以用自然语言提问，
-获得基于搜索结果的详细回答。
+AI搜索模式（RAG：检索增强生成）是通过LLM（大型语言模型）扩展 |Fess| 搜索结果，以对话形式提供信息的功能。用户可以用自然语言提问，获得基于搜索结果的详细回答。
 
 |Fess| 15.6 中，LLM功能已作为 ``fess-llm-*`` 插件分离提供。
-核心配置及LLM提供商专属配置在 ``fess_config.properties`` 中进行，LLM提供商名称（ ``rag.llm.name`` ）
-在 ``system.properties`` 或管理界面中进行。
+核心配置及LLM提供商专属配置在 ``fess_config.properties`` 中进行，LLM提供商名称（ ``rag.llm.name`` ）在 ``system.properties`` 或管理界面中进行。
 
 检索流水线
 ==========
 
-AI搜索模式并非通过专用的向量索引，而是通过标准的 |Fess| 搜索流水线（Rank Fusion）获取源文档，
-同时适用 |Fess| 常规的基于角色和标签的访问控制。
+AI搜索模式并非通过专用的向量索引，而是通过标准的 |Fess| 搜索流水线（Rank Fusion）获取源文档，同时适用 |Fess| 常规的基于角色和标签的访问控制。
 默认使用关键词（BM25）检索，LLM本身不会执行文档的检索、排名或嵌入（embedding）。
 
 不同的请求类型所执行的流水线略有差异：
@@ -32,16 +28,16 @@ AI搜索模式并非通过专用的向量索引，而是通过标准的 |Fess| �
 在流式流程中，会额外调用一次LLM来\ **评估搜索结果**\ ，仅保留其判断为相关的文档，然后再生成回答。
 
 AI搜索模式的工作原理
-================
+====================
 
 AI搜索模式通过以下多阶段流程运行。
 
-1. **意图分析阶段**: 分析用户的问题，提取最适合搜索的关键词
-2. **搜索阶段**: 使用提取的关键词通过 |Fess| 搜索引擎搜索文档
-3. **查询再生成回退**: 当没有搜索结果时，LLM重新生成查询并重试搜索
-4. **评估阶段**: 评估搜索结果的相关性，选择最合适的文档
-5. **生成阶段**: LLM基于选择的文档生成回答
-6. **输出阶段**: 向用户返回回答和来源信息（支持Markdown渲染）
+1. **意图分析阶段**：分析用户的问题，提取最适合搜索的关键词
+2. **搜索阶段**：使用提取的关键词通过 |Fess| 搜索引擎搜索文档
+3. **查询再生成回退**：当没有搜索结果时，LLM重新生成查询并重试搜索
+4. **评估阶段**：评估搜索结果的相关性，选择最合适的文档
+5. **生成阶段**：LLM基于选择的文档生成回答
+6. **输出阶段**：向用户返回回答和来源信息（支持Markdown渲染）
 
 通过此流程，可以提供比简单关键词搜索更理解上下文的高质量回答。
 查询再生成可以在初始搜索查询不够理想时提高回答的覆盖范围。
@@ -51,7 +47,7 @@ AI搜索模式通过以下多阶段流程运行。
 
 AI搜索模式功能的配置分为核心配置和提供商配置两部分。
 
-核心配置 (fess_config.properties)
+核心配置（fess_config.properties）
 ----------------------------------
 
 启用AI搜索模式功能的基本配置。
@@ -62,23 +58,23 @@ AI搜索模式功能的配置分为核心配置和提供商配置两部分。
     # 启用AI搜索模式功能
     rag.chat.enabled=true
 
-提供商配置 (system.properties / 管理界面)
+提供商配置（system.properties / 管理界面）
 -------------------------------------------------
 
 LLM提供商的选择在管理界面或系统属性中进行。
 
-**从管理界面配置时**:
+**从管理界面配置时**：
 
-在管理界面 > 系统 > 通用的设置画面中，选择要使用的LLM提供商。
+在管理界面 > 系统 > 通用的设置页面中，选择要使用的LLM提供商。
 
-**在system.properties中配置时**:
+**在system.properties中配置时**：
 
 ::
 
     # 选择LLM提供商（ollama, openai, gemini, bedrock）
     rag.llm.name=ollama
 
-有关LLM提供商的详细配置，请参阅以下内容:
+有关LLM提供商的详细配置，请参阅以下内容：
 
 - :doc:`llm-ollama` - Ollama配置
 - :doc:`llm-openai` - OpenAI配置
@@ -89,8 +85,7 @@ LLM提供商的选择在管理界面或系统属性中进行。
 ================
 
 |Fess| 15.11 中，配置项分为两个系列：FessConfig 系列（ ``fess_config.properties`` ）和
-SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）。两者的配置路径不同，
-请勿混淆。
+SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）。两者的配置路径不同，请勿混淆。
 
 .. list-table::
    :header-rows: 1
@@ -111,7 +106,7 @@ SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）
    * - ``rag.llm.name``
      - SystemProperty
      - ``-Dfess.system.rag.llm.name=gemini`` （仅作为初始默认值）
-     - 有（全局设置）
+     - 有（通用设置）
    * - ``rag.llm.gemini.api.key``
      - FessConfig
      - ``-Dfess.config.rag.llm.gemini.api.key=...``
@@ -147,13 +142,12 @@ SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）
 
 .. note::
 
-   ``rag.llm.type`` 是 |Fess| 15.5 及以前的旧属性名。15.6 及以后已改为 ``rag.llm.name``，
-   写入 ``rag.llm.type`` 的值不会被读取。
+   ``rag.llm.type`` 是 |Fess| 15.5 及以前的旧属性名。15.6 及以后已改为 ``rag.llm.name``，写入 ``rag.llm.type`` 的值不会被读取。
 
-核心配置一览
+核心配置列表
 ============
 
-可在 ``fess_config.properties`` 中设置的核心配置一览。
+可在 ``fess_config.properties`` 中设置的核心配置列表。
 
 .. list-table::
    :header-rows: 1
@@ -208,11 +202,10 @@ SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）
 生成参数
 ================
 
-|Fess| 15.11 中，生成参数（最大token数、temperature等）按提供商
-和提示词类型分别进行设置。这些配置不是核心配置，而是作为各 ``fess-llm-*``
+|Fess| 15.11 中，生成参数（最大token数、temperature等）按提供商和提示词类型分别进行设置。这些配置不是核心配置，而是作为各 ``fess-llm-*``
 插件的配置进行管理。
 
-详情请参阅各提供商的文档:
+详情请参阅各提供商的文档：
 
 - :doc:`llm-ollama` - Ollama生成参数配置
 - :doc:`llm-openai` - OpenAI生成参数配置
@@ -261,7 +254,7 @@ SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）
 内容字段
 --------------------
 
-``rag.chat.content.fields`` 可指定的字段:
+``rag.chat.content.fields`` 可指定的字段：
 
 - ``title`` - 文档标题
 - ``url`` - 文档URL
@@ -285,10 +278,9 @@ SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）
 2. 进行必要的修改
 3. 放置到 ``app/WEB-INF/`` 以下适当位置以进行覆盖
 
-每种提示词类型（意图分析、评估、生成）都定义了不同的系统提示词，
-并针对各自用途进行了优化。
+每种提示词类型（意图分析、评估、生成）都定义了不同的系统提示词，并针对各自用途进行了优化。
 
-详情请参阅各提供商的文档:
+详情请参阅各提供商的文档：
 
 - :doc:`llm-ollama` - Ollama提示词配置
 - :doc:`llm-openai` - OpenAI提示词配置
@@ -332,12 +324,12 @@ SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）
 
 ::
 
-    # 各提供商的最大并发请求数（默认: 5）
+    # 各提供商的最大并发请求数（默认：5）
     rag.llm.ollama.max.concurrent.requests=5
     rag.llm.openai.max.concurrent.requests=5
     rag.llm.gemini.max.concurrent.requests=5
 
-    # 获取并发许可的等待超时（毫秒，默认: 30000）
+    # 获取并发许可的等待超时（毫秒，默认：30000）
     rag.llm.ollama.concurrency.wait.timeout=30000
 
 并发控制的注意事项
@@ -433,9 +425,9 @@ Chat API 提供以下3个端点。
 非流式API
 ---------
 
-端点: ``POST /api/v2/chat``
+端点： ``POST /api/v2/chat``
 
-请求体（JSON）:
+请求体（JSON）：
 
 .. list-table::
    :header-rows: 1
@@ -497,7 +489,7 @@ Chat API 提供以下3个端点。
 流式API
 -------
 
-端点: ``POST /api/v2/chat/stream``
+端点： ``POST /api/v2/chat/stream``
 
 请求体与 ``POST /api/v2/chat`` 相同（JSON）。
 响应以 Server-Sent Events（SSE）格式流式返回。
@@ -517,7 +509,7 @@ Chat API 提供以下3个端点。
          --no-buffer \
          -d '{"message":"请告诉我Fess的特点"}'
 
-SSE事件:
+SSE事件：
 
 .. list-table::
    :header-rows: 1
@@ -547,7 +539,7 @@ SSE事件:
 清除会话
 --------
 
-端点: ``DELETE /api/v2/chat/sessions/{session_id}``
+端点： ``DELETE /api/v2/chat/sessions/{session_id}``
 
 清除指定会话的对话历史。成功时返回 ``cleared: true``\ 。
 
@@ -556,12 +548,12 @@ SSE事件:
 Web界面
 ===================
 
-在 |Fess| 的Web界面中，可以从搜索画面使用AI搜索模式功能。
+在 |Fess| 的Web界面中，可以从搜索页面使用AI搜索模式功能。
 
 开始聊天
 --------------
 
-1. 访问 |Fess| 搜索画面
+1. 访问 |Fess| 搜索页面
 2. 点击聊天图标
 3. 显示聊天面板
 
@@ -578,7 +570,7 @@ Web界面
 
 - 可以在同一聊天会话内继续对话
 - 可以获得考虑前一个问题上下文的回答
-- 点击「新聊天」可重置会话
+- 点击“新对话”可重置会话
 
 .. _rag-summary:
 
@@ -668,26 +660,26 @@ AI 摘要的提示词内置于 |Fess| 。它不会从插件的 ``fess_llm++.xml`
 搜索界面未显示AI模式按钮
 ------------------------
 
-**症状**: 搜索结果页面的标题栏未显示 AI 模式按钮，访问 ``/chat`` 会被重定向到首页。
+**症状**：搜索结果页面的标题栏未显示 AI 模式按钮，访问 ``/chat`` 会被重定向到首页。
 
-**检查清单**: 按以下顺序逐项确认。
+**检查清单**：按以下顺序逐项确认。
 
 1. 是否设置了 ``rag.chat.enabled=true``
 
-   - Docker: ``FESS_JAVA_OPTS`` 中是否包含 ``-Dfess.config.rag.chat.enabled=true``
-   - 软件包安装: ``app/WEB-INF/conf/fess_config.properties`` 中是否填写
+   - Docker：``FESS_JAVA_OPTS`` 中是否包含 ``-Dfess.config.rag.chat.enabled=true``
+   - 软件包安装： ``app/WEB-INF/conf/fess_config.properties`` 中是否填写
 
 2. 对应的 ``fess-llm-*`` 插件是否已安装
 
-   - Docker: 是否指定了 ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` （或 ``fess-llm-openai`` / ``fess-llm-ollama`` / ``fess-llm-bedrock`` ）
-   - 软件包安装: 对应的 JAR 文件是否放置在 ``app/WEB-INF/plugin/``
+   - Docker：是否指定了 ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` （或 ``fess-llm-openai`` / ``fess-llm-ollama`` / ``fess-llm-bedrock`` ）
+   - 软件包安装：对应的 JAR 文件是否放置在 ``app/WEB-INF/plugin/``
    - 启动日志中是否输出 ``Installing fess-llm-XXX-15.11.0.jar``
 
 3. ``rag.llm.name`` 的值是否与已安装的插件一致
 
    - 默认值是 ``ollama``\ 。如仅安装 Gemini 插件等情况下，需要显式改为 ``gemini`` （或 ``openai``）
-   - 设置方法 (a)：在管理界面 > 系统 > 全局 的 RAG 区段中编辑 ``rag.llm.name`` 并保存
-   - 设置方法 (b)：在启动时的 ``FESS_JAVA_OPTS`` 中包含 ``-Dfess.system.rag.llm.name=gemini`` （仅在 OpenSearch 尚未保存值的首次启动时作为默认值生效）
+   - 设置方法（a）：在管理界面 > 系统 > 通用 的 RAG 区段中编辑 ``rag.llm.name`` 并保存
+   - 设置方法（b）：在启动时的 ``FESS_JAVA_OPTS`` 中包含 ``-Dfess.system.rag.llm.name=gemini`` （仅在 OpenSearch 尚未保存值的首次启动时作为默认值生效）
 
 4. 启动日志中是否持续出现 ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` 类似的 WARN
 
@@ -708,14 +700,14 @@ AI 摘要的提示词内置于 |Fess| 。它不会从插件的 ``fess_llm++.xml`
 
 .. note::
 
-   管理界面"全局设置"中没有 ``rag.chat.enabled`` 的复选框（设计如此）。
+   管理界面“通用设置”中没有 ``rag.chat.enabled`` 的复选框（设计如此）。
    该值属于 FessConfig 系列属性，只能通过 ``fess_config.properties`` 或
    ``-Dfess.config.rag.chat.enabled=true`` 进行设置。
 
 AI搜索模式无法启用
 ------------------------
 
-**确认事项**:
+**确认事项**：
 
 1. 是否设置了 ``rag.chat.enabled=true``
 2. 是否通过 ``rag.llm.name`` 正确配置了LLM提供商
@@ -725,7 +717,7 @@ AI搜索模式无法启用
 回答质量低
 ----------------
 
-**改进方法**:
+**改进方法**：
 
 1. 使用更高性能的LLM模型
 2. 增加 ``rag.chat.context.max.documents``
@@ -735,16 +727,16 @@ AI搜索模式无法启用
 响应慢
 ----------------
 
-**改进方法**:
+**改进方法**：
 
-1. 使用更快的LLM模型（例: Gemini Flash）
+1. 使用更快的LLM模型（例：Gemini Flash）
 2. 减少提供商专属的max.tokens设置（请参阅各 ``fess-llm-*`` 插件的文档）
 3. 减少 ``rag.chat.context.max.documents``
 
 会话无法保持
 ------------------------
 
-**确认事项**:
+**确认事项**：
 
 1. 客户端是否正确发送 ``session_id``
 2. ``rag.chat.session.timeout.minutes`` 的设置
@@ -755,7 +747,7 @@ AI搜索模式无法启用
 
 调查问题时，可调整日志级别输出详细日志。
 
-``app/WEB-INF/classes/log4j2.xml``:
+``app/WEB-INF/classes/log4j2.xml``：
 
 ::
 
@@ -763,10 +755,8 @@ AI搜索模式无法启用
     <Logger name="org.codelibs.fess.api.v2.handlers" level="DEBUG"/>
     <Logger name="org.codelibs.fess.chat" level="DEBUG"/>
 
-主要日志消息带有 ``[RAG]`` 前缀，
-各阶段使用 ``[RAG:INTENT]``、``[RAG:EVAL]``、``[RAG:ANSWER]`` 等子前缀。
-INFO级别输出聊天完成日志（耗时、来源数），DEBUG级别输出token使用量、
-并发控制、历史打包的详细信息。
+主要日志消息带有 ``[RAG]`` 前缀，各阶段使用 ``[RAG:INTENT]``、``[RAG:EVAL]``、``[RAG:ANSWER]`` 等子前缀。
+INFO级别输出聊天完成日志（耗时、来源数），DEBUG级别输出token使用量、并发控制、历史打包的详细信息。
 
 搜索日志与访问类型
 ------------------

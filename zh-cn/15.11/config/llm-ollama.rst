@@ -15,15 +15,15 @@ Ollama是用于在本地环境运行大型语言模型（LLM）的开源平台�
 主要特点
 --------
 
-- **本地执行**: 数据不发送到外部，确保隐私
-- **多种模型**: 支持Llama、Mistral、Gemma、CodeLlama等多种模型
-- **成本效益**: 无API成本（仅硬件成本）
-- **可定制**: 可使用自行微调的模型
+- **本地执行**：数据不发送到外部，确保隐私
+- **多种模型**：支持Llama、Mistral、Gemma、CodeLlama等多种模型
+- **成本效益**：无API成本（仅硬件成本）
+- **可定制**：可使用自行微调的模型
 
 支持的模型
 ----------
 
-Ollama可用的主要模型:
+Ollama可用的主要模型：
 
 - ``llama3.3:70b`` - Meta公司的Llama 3.3（700亿参数）
 - ``gemma4:e4b`` - Google公司的Gemma 4（E4B参数，默认）
@@ -39,9 +39,9 @@ Ollama可用的主要模型:
 
 使用Ollama前，请确认以下内容。
 
-1. **安装Ollama**: 从 `https://ollama.com/ <https://ollama.com/>`__ 下载安装
-2. **下载模型**: 将要使用的模型下载到Ollama
-3. **启动Ollama服务器**: 确认Ollama正在运行
+1. **安装Ollama**：从 `https://ollama.com/ <https://ollama.com/>`__ 下载安装
+2. **下载模型**：将要使用的模型下载到Ollama
+3. **启动Ollama服务器**：确认Ollama正在运行
 
 安装Ollama
 ----------
@@ -105,14 +105,14 @@ LLM相关配置分布在多个配置文件中。
 最小配置
 --------
 
-``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）:
+``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）：
 
 ::
 
     # 将LLM提供商设置为Ollama
     rag.llm.name=ollama
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/conf/fess_config.properties``：
 
 ::
 
@@ -131,14 +131,14 @@ LLM相关配置分布在多个配置文件中。
 推荐配置（生产环境）
 --------------------
 
-``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）:
+``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）：
 
 ::
 
     # LLM提供商设置
     rag.llm.name=ollama
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/conf/fess_config.properties``：
 
 ::
 
@@ -176,7 +176,7 @@ Ollama客户端可用的所有配置项。 ``rag.llm.name`` 以外的所有配�
      - 使用的模型名称（已下载到Ollama的模型）
      - ``gemma4:e4b``
    * - ``rag.llm.ollama.timeout``
-     - 响应（读取）超时时间（毫秒）。达到该超时的请求不会重试（详见"重试"）
+     - 响应（读取）超时时间（毫秒）。达到该超时的请求不会重试（详见“重试”）
      - ``60000``
    * - ``rag.llm.ollama.availability.check.interval``
      - 可用性检查间隔（秒）。指定 ``0`` 或以下时禁用定期可用性检查
@@ -194,7 +194,7 @@ Ollama客户端可用的所有配置项。 ``rag.llm.name`` 以外的所有配�
      - TCP连接超时（毫秒）。可独立于 ``rag.llm.ollama.timeout`` 单独指定
      - ``5000``
    * - ``rag.llm.ollama.retry.max``
-     - 对Ollama的每个请求的最大尝试次数（含首次。详见"重试"）
+     - 对Ollama的每个请求的最大尝试次数（含首次。详见“重试”）
      - ``3``
    * - ``rag.llm.ollama.retry.base.delay.ms``
      - 指数退避的基准延迟时间（毫秒）
@@ -263,7 +263,7 @@ Ollama客户端可用的所有配置项。 ``rag.llm.name`` 以外的所有配�
 
 这些限制适用于对Ollama的每个请求。AI搜索模式下的一次提问会发送多个请求（例如用于意图判定和回答生成），每个请求都有各自的尝试次数和超时。
 
-如果模型响应较慢（例如首次请求时模型仍在加载），请参照"推荐配置（生产环境）"增大 ``rag.llm.ollama.timeout`` 。由于响应超时不会重试，增大 ``rag.llm.ollama.retry.max`` 并无帮助。
+如果模型响应较慢（例如首次请求时模型仍在加载），请参照“推荐配置（生产环境）”增大 ``rag.llm.ollama.timeout`` 。由于响应超时不会重试，增大 ``rag.llm.ollama.retry.max`` 并无帮助。
 
 语义搜索使用的Ollama嵌入客户端（ ``content_chunker.embedding.name=ollama`` ）也以相同方式重试。其设置为 ``system.properties`` 中的 ``content_chunker.embedding.ollama.timeout`` 、 ``content_chunker.embedding.ollama.retry.max`` 和 ``content_chunker.embedding.ollama.retry.base.delay.ms`` ，默认值与上述相同（参见 :doc:`search-semantic` ）。
 
@@ -271,22 +271,22 @@ Ollama客户端可用的所有配置项。 ``rag.llm.name`` 以外的所有配�
 ================
 
 |Fess| 中可以按提示词类型自定义LLM参数。
-配置在 ``fess_config.properties`` 中记述。
+这些配置在 ``fess_config.properties`` 中进行。
 
-按提示词类型可设置以下参数:
+按提示词类型可设置以下参数：
 
 - ``rag.llm.ollama.{promptType}.temperature`` - 生成时的temperature
 - ``rag.llm.ollama.{promptType}.max.tokens`` - 最大token数（映射到Ollama API的 ``num_predict``）
 - ``rag.llm.ollama.{promptType}.context.max.chars`` - 上下文最大字符数
-- ``rag.llm.ollama.{promptType}.thinking.budget`` - 思考预算（布尔形式的思考控制。详见"思考模型支持"）
-- ``rag.llm.ollama.{promptType}.thinking.level`` - 思考级别（ ``high`` / ``medium`` / ``low`` 字符串形式。详见"思考模型支持"）
+- ``rag.llm.ollama.{promptType}.thinking.budget`` - 思考预算（布尔形式的思考控制。详见“思考模型支持”）
+- ``rag.llm.ollama.{promptType}.thinking.level`` - 思考级别（ ``high`` / ``medium`` / ``low`` 字符串形式。详见“思考模型支持”）
 - ``rag.llm.ollama.{promptType}.top.p`` - Top-P采样的值
 - ``rag.llm.ollama.{promptType}.top.k`` - Top-K采样的值
 - ``rag.llm.ollama.{promptType}.num.ctx`` - 上下文窗口大小
 
-各参数按以下顺序解析: ``rag.llm.ollama.{promptType}.<param>`` （按提示词类型的配置）→ ``rag.llm.ollama.default.<param>`` （所有提示词类型通用的回退值）→ 各提示词类型硬编码的默认值。在请求中显式指定的值始终优先。
+各参数按以下顺序解析： ``rag.llm.ollama.{promptType}.<param>`` （按提示词类型的配置）→ ``rag.llm.ollama.default.<param>`` （所有提示词类型通用的回退值）→ 各提示词类型硬编码的默认值。在请求中显式指定的值始终优先。
 
-可用的提示词类型:
+可用的提示词类型：
 
 .. list-table::
    :header-rows: 1
@@ -354,22 +354,22 @@ Ollama客户端可用的所有配置项。 ``rag.llm.name`` 以外的所有配�
    * - ``answer``
      - ``0.5``
      - ``8192``
-     - (未设置)
+     - （未设置）
      - ``10000``
    * - ``summary``
      - ``0.3``
      - ``8192``
-     - (未设置)
+     - （未设置）
      - ``10000``
    * - ``faq``
      - ``0.7``
      - ``4096``
-     - (未设置)
+     - （未设置）
      - ``6000``
    * - ``direct``
      - ``0.7``
      - ``4096``
-     - (未设置)
+     - （未设置）
      - ``6000``
    * - ``queryregeneration``
      - ``0.3``
@@ -403,29 +403,29 @@ Ollama模型选项
      - 说明
      - 默认值
    * - ``rag.llm.ollama.default.top.p``
-     - Top-P采样的值（0.0〜1.0）。可通过 ``rag.llm.ollama.{promptType}.top.p`` 按提示词类型覆盖
-     - (未设置)
+     - Top-P采样的值（0.0～1.0）。可通过 ``rag.llm.ollama.{promptType}.top.p`` 按提示词类型覆盖
+     - （未设置）
    * - ``rag.llm.ollama.default.top.k``
      - Top-K采样的值。可通过 ``rag.llm.ollama.{promptType}.top.k`` 按提示词类型覆盖
-     - (未设置)
+     - （未设置）
    * - ``rag.llm.ollama.default.num.ctx``
      - 上下文窗口大小。可通过 ``rag.llm.ollama.{promptType}.num.ctx`` 按提示词类型覆盖
-     - (未设置)
+     - （未设置）
    * - ``rag.llm.ollama.default.temperature``
      - 生成时temperature的回退值。可通过 ``rag.llm.ollama.{promptType}.temperature`` 按提示词类型覆盖
-     - (未设置)
+     - （未设置）
    * - ``rag.llm.ollama.default.max.tokens``
      - 最大token数的回退值。可通过 ``rag.llm.ollama.{promptType}.max.tokens`` 按提示词类型覆盖
-     - (未设置)
+     - （未设置）
    * - ``rag.llm.ollama.default.thinking.budget``
      - 思考预算的回退值。可通过 ``rag.llm.ollama.{promptType}.thinking.budget`` 按提示词类型覆盖
-     - (未设置)
+     - （未设置）
    * - ``rag.llm.ollama.default.thinking.level``
      - 思考级别（ ``high`` / ``medium`` / ``low`` ）的回退值。可通过 ``rag.llm.ollama.{promptType}.thinking.level`` 按提示词类型覆盖
-     - (未设置)
+     - （未设置）
    * - ``rag.llm.ollama.options.*``
-     - 直接传递给Ollama API的全局选项。后缀作为选项名使用（例: ``rag.llm.ollama.options.repeat_penalty=1.1``）。值会自动转换为Integer、Double、Boolean、String类型
-     - (未设置)
+     - 直接传递给Ollama API的全局选项。后缀作为选项名使用（例： ``rag.llm.ollama.options.repeat_penalty=1.1``）。值会自动转换为Integer、Double、Boolean、String类型
+     - （未设置）
 
 配置示例::
 
@@ -449,7 +449,7 @@ Ollama模型选项
 
 使用gemma4或qwen3等思考模型（thinking model）时， |Fess| 支持设置思考预算（thinking budget）。
 
-思考预算按提示词类型在 ``fess_config.properties`` 中设置:
+思考预算按提示词类型在 ``fess_config.properties`` 中设置：
 
 ::
 
@@ -459,7 +459,7 @@ Ollama模型选项
     # 设置生成摘要时的思考预算
     rag.llm.ollama.summary.thinking.budget=1024
 
-通过设置思考预算，可以控制模型在生成回答前用于"思考"步骤的token数。
+通过设置思考预算，可以控制模型在生成回答前用于“思考”步骤的token数。
 
 .. note::
    在Ollama中，思考预算会被转换为布尔标志（值大于0时为 ``think: true``，等于0时为 ``think: false``）。由于Ollama API的限制，无法按token数进行精细控制。
@@ -481,7 +481,7 @@ gpt-oss等部分模型会忽略布尔形式的 ``think`` 标志，需要使用 `
 ``thinking.level`` 可设置的值为 ``high`` / ``medium`` / ``low`` 之一（不区分大小写）。指定无效值时将被忽略并输出警告日志。
 
 .. note::
-   同时设置了 ``thinking.level`` （字符串形式）和 ``thinking.budget`` （布尔形式）时， ``thinking.level`` 优先。GPT-OSS系模型请使用 ``thinking.level``，其他思考模型请使用 ``thinking.budget``\ 。
+   同时设置了 ``thinking.level`` （字符串形式）和 ``thinking.budget`` （布尔形式）时， ``thinking.level`` 优先。GPT-OSS 系列模型请使用 ``thinking.level``，其他思考模型请使用 ``thinking.budget``\ 。
 
 网络配置
 ========
@@ -530,12 +530,12 @@ Docker配置
       ollama-data:
         driver: local
 
-要点:
+要点：
 
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` 使启动脚本自动获取插件JAR并放置到 ``app/WEB-INF/plugin/``\ （版本请与您使用的 |Fess| 保持一致）
 - ``-Dfess.config.rag.chat.enabled=true`` 启用AI搜索模式
 - ``-Dfess.config.rag.llm.ollama.api.url=...`` 指定Ollama服务器的URL（在Docker Compose网络内可使用 ``ollama01`` 等服务名进行解析）
-- LLM提供商（ ``rag.llm.name`` ）的默认值为 ``ollama``，因此仅使用Ollama时无需显式指定。从其他提供商切换时，可在 ``FESS_JAVA_OPTS`` 中添加 ``-Dfess.system.rag.llm.name=ollama``，或在启动后通过管理界面"系统 > 通用"的RAG区段进行设置
+- LLM提供商（ ``rag.llm.name`` ）的默认值为 ``ollama``，因此仅使用Ollama时无需显式指定。从其他提供商切换时，可在 ``FESS_JAVA_OPTS`` 中添加 ``-Dfess.system.rag.llm.name=ollama``，或在启动后通过管理界面“系统 > 通用”的RAG区段进行设置
 - ``deploy.resources.reservations.devices`` 块是使用GPU的配置。不使用GPU（仅CPU运行）时，请删除此块
 
 .. note::
@@ -544,15 +544,14 @@ Docker配置
 远程Ollama服务器
 ----------------
 
-在与Fess不同的服务器上运行Ollama时:
+在与Fess不同的服务器上运行Ollama时：
 
 ::
 
     rag.llm.ollama.api.url=http://ollama-server.example.com:11434
 
 .. warning::
-   Ollama默认没有认证功能，如果要从外部访问，
-   请考虑网络级别的安全措施（防火墙、VPN等）。
+   Ollama默认没有认证功能，如果要从外部访问，请考虑网络级别的安全措施（防火墙、VPN等）。
 
 通过HTTP代理使用
 ================
@@ -629,9 +628,9 @@ Ollama支持GPU加速。使用NVIDIA GPU可显著提高推理速度。
 连接错误
 --------
 
-**症状**: 聊天功能出错、显示LLM不可用
+**症状**：聊天功能出错、显示LLM不可用
 
-**检查事项**:
+**检查事项**：
 
 1. 确认Ollama正在运行::
 
@@ -648,9 +647,9 @@ Ollama支持GPU加速。使用NVIDIA GPU可显著提高推理速度。
 模型未找到
 ----------
 
-**症状**: 日志输出"Configured model not found"
+**症状**：日志输出“Configured model not found”
 
-**解决方法**:
+**解决方法**：
 
 1. 确认模型名称正确（可能需要包含 ``:latest`` 标签）::
 
@@ -664,9 +663,9 @@ Ollama支持GPU加速。使用NVIDIA GPU可显著提高推理速度。
 超时
 ----
 
-**症状**: 请求超时
+**症状**：请求超时
 
-**解决方法**:
+**解决方法**：
 
 1. 延长超时时间::
 
@@ -679,7 +678,7 @@ Ollama支持GPU加速。使用NVIDIA GPU可显著提高推理速度。
 
 调查问题时，可调整 |Fess| 日志级别输出Ollama相关的详细日志。
 
-``app/WEB-INF/classes/log4j2.xml``:
+``app/WEB-INF/classes/log4j2.xml``：
 
 ::
 

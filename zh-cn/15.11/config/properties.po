@@ -55,7 +55,7 @@ msgid "Lazy re-hashing on successful login for legacy hashes."
 msgstr "登录成功时对旧版哈希进行延迟重新哈希。"
 
 msgid "NOTE: app.digest.algorithm is kept for LEGACY password verification only (pre-upgrade hashes that have no {id} prefix). Do not use for new passwords. Regex pattern for properties to encrypt."
-msgstr "注意：app.digest.algorithm 仅为 旧版密码校验而保留（针对没有 {id} 前缀的升级前哈希）。请勿用于新密码。要加密的属性的正则表达式。"
+msgstr "注意：app.digest.algorithm 仅为旧版密码校验而保留（针对没有 {id} 前缀的升级前哈希）。请勿用于新密码。要加密的属性的正则表达式。"
 
 msgid "Regex pattern for sensitive values to mask in debug logs (case-insensitive match against property/env keys)."
 msgstr "调试日志中要遮蔽的敏感值的正则表达式（对属性/环境变量键进行不区分大小写的匹配）。"
@@ -328,7 +328,7 @@ msgid "Whether to append filename to documents."
 msgstr "是否向文档追加文件名。"
 
 msgid "Maximum size of alphanumeric terms in documents."
-msgstr "文档中英数字单词的最大大小。"
+msgstr "文档中字母和数字单词的最大大小。"
 
 msgid "Maximum size of symbol terms in documents."
 msgstr "文档中符号单词的最大大小。"
@@ -1558,7 +1558,7 @@ msgid "Whether the thumbnail crawler is enabled."
 msgstr "是否启用缩略图爬虫。"
 
 msgid "Whether a thumbnail image on a host other than the one of its document is fetched. When true, it is fetched over http or https without the request headers, authentication and cookies of the crawl configuration. This lets Fess request any http or https address that a crawled page names, including ones that only the server can reach."
-msgstr "是否获取与其文档位于不同主机上的缩略图图片。为 true 时，通过 http 或 https 获取，且不带爬取配置中的请求头、认证和 Cookie。这使 Fess 可以请求被抓取页面指定的任意 http 或 https 地址，包括只有服务器才能访问的地址。"
+msgstr "是否获取与其文档位于不同主机上的缩略图图片。为 true 时，通过 http 或 https 获取，且不带爬取配置中的请求头、认证和 Cookie。这使 Fess 可以请求被爬取页面指定的任意 http 或 https 地址，包括只有服务器才能访问的地址。"
 
 msgid "Interval for system monitor in thumbnail processing."
 msgstr "缩略图处理中系统监控的间隔。"
@@ -1663,7 +1663,7 @@ msgid "Online help key for log."
 msgstr "日志的在线帮助键。"
 
 msgid "Online help key for general settings."
-msgstr "常规设置的在线帮助键。"
+msgstr "通用设置的在线帮助键。"
 
 msgid "Online help key for role."
 msgstr "角色的在线帮助键。"

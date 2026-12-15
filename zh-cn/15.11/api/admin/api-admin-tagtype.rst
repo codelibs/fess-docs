@@ -214,7 +214,7 @@ HTTP状态码等），请参阅 :doc:`api-admin-overview`。
      - 否
      - 显示顺序（非负整数）。省略时为 ``0`` 。
 
-用户标签的 ID 是由名称和所有者生成的用户标签值的 SHA-256，由服务器决定。所有者和名称的组合用于识别用户标签，因此所有者已有同名用户标签时，会返回验证错误（ ``status: 1`` ，“A tag with the same name and owner already exists.”）。
+用户标签的 ID 是由名称和所有者生成的用户标签值的 SHA-256，由服务器决定。所有者和名称的组合用于识别用户标签，因此所有者已有同名用户标签时，会返回验证错误（ ``status: 1`` ，“已存在名称和所有者相同的用户标签。”）。
 
 响应
 ----
@@ -282,8 +282,8 @@ HTTP状态码等），请参阅 :doc:`api-admin-overview`。
      - 是
      - ``GET /setting/{id}`` 返回的用户标签的 ``primary_term`` 。
 
-- 如果读取后用户标签已被更改，即 ``seq_no`` 和 ``primary_term`` 不再一致，更新会返回验证错误（ ``status: 1`` ，“The tag was changed by someone else. Reload it and try again.”）。请重新获取用户标签后再试。
-- 更改 ``name`` 或 ``owner`` 后，用户标签会获得新的 ID，响应中的 ``id`` 为新 ID。所有者已有新名称的用户标签时，更新会返回“A tag with the same name and owner already exists.”。
+- 如果读取后用户标签已被更改，即 ``seq_no`` 和 ``primary_term`` 不再一致，更新会返回验证错误（ ``status: 1`` ，“用户标签已被其他人更改。请重新加载后再试。”）。请重新获取用户标签后再试。
+- 更改 ``name`` 或 ``owner`` 后，用户标签会获得新的 ID，响应中的 ``id`` 为新 ID。所有者已有新名称的用户标签时，更新会返回“已存在名称和所有者相同的用户标签。”。
 - 更改所有者后， ``permissions`` 中原所有者的用户权限会替换为新所有者的用户权限。
 
 响应
@@ -322,7 +322,7 @@ HTTP状态码等），请参阅 :doc:`api-admin-overview`。
       }
     }
 
-如果在删除过程中用户标签被更改，删除会返回“The tag was changed by someone else. Reload it and try again.”。
+如果在删除过程中用户标签被更改，删除会返回“用户标签已被其他人更改。请重新加载后再试。”。
 
 反映到文档
 ==========

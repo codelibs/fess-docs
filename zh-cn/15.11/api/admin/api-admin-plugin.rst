@@ -64,8 +64,7 @@ Plugin API是用于管理 |Fess| 插件（构件）的API。
    * - ``version``
      - 插件版本。
    * - ``url``
-     - 下载来源的URL。仅包含于 ``/available`` 的响应中。\ ``/installed`` 中
-       由于值不存在，该字段本身会被省略。
+     - 下载来源的URL。仅包含于 ``/available`` 的响应中。\ ``/installed`` 中由于值不存在，该字段本身会被省略。
 
 .. note::
 

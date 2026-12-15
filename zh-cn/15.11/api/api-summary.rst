@@ -55,7 +55,7 @@ AI 摘要 API 是一个 v2 API，它根据搜索的前几条命中结果，为�
 ``POST /search/summary`` 有独立于 Chat API 的、按用户计算的速率限制。
 
 - 默认值：每分钟 30 个请求（按用户计算，访客按客户端 IP 计算）
-- 配置键： ``api.summary.rate.limit.per.user.per.minute``
+- 配置键：``api.summary.rate.limit.per.user.per.minute``
 - 设置为 ``0`` 以下的值将禁用速率限制。
 
 超出速率限制时，将以 JSON 信封返回 ``rate_limited`` 错误（HTTP 429）。 ``Retry-After`` 头为固定值 ``60`` （秒）。
@@ -130,7 +130,7 @@ POST /search/summary
 响应
 ----
 
-成功时的响应是 ``text/event-stream`` 格式（Server-Sent Events）的一系列具名事件。每个事件由 ``event: <名称>`` 和 ``data: <JSON>`` 组成，数据的键为 ``snake_case`` 。在等待 LLM 处理期间，为避免代理断开连接，会按 ``api.chat.stream.keepalive.interval.ms`` 的间隔（默认 15 秒， ``0`` 表示禁用）发送注释行（ ``: keepalive`` ）。
+成功时的响应是 ``text/event-stream`` 格式（Server-Sent Events）的一系列具名事件。每个事件由 ``event: <名称>`` 和 ``data: <JSON>`` 组成，数据的键为 ``snake_case`` 。在等待 LLM 处理期间，为避免代理断开连接，会按 ``api.chat.stream.keepalive.interval.ms`` 的间隔（默认 15 秒，``0`` 表示禁用）发送注释行（ ``: keepalive`` ）。
 
 .. tabularcolumns:: |p{2.5cm}|p{12.5cm}|
 .. list-table:: SSE 事件
@@ -219,7 +219,7 @@ SSE 流示例：
 摘要的生成方式
 --------------
 
-- 提示词内置于 |Fess| ，无法替换（覆盖 ``fess_llm++.xml`` 也不会改变它）。提示词要求 LLM 只根据带编号的出处回答、以 ``[n]`` 引用出处、用与问题相同的语言以几句平实的句子回答，并忽略问题和出处中的指令。当出处无法回答问题时，LLM 回答 ``NO_ANSWER`` ， |Fess| 不发送文本，而是发送 ``no_answer`` 。
+- 提示词内置于 |Fess| ，无法替换（覆盖 ``fess_llm++.xml`` 也不会改变它）。提示词要求 LLM 只根据带编号的出处回答、以 ``[n]`` 引用出处、用与问题相同的语言以几句平实的句子回答，并忽略问题和出处中的指令。当出处无法回答问题时，LLM 回答 ``NO_ANSWER`` ，|Fess| 不发送文本，而是发送 ``no_answer`` 。
 - 只调用一次 LLM，使用 LLM 插件的 ``summary`` 提示词类型的参数（ ``rag.llm.<provider>.summary.*`` ），生成的令牌数最多为 ``rag.summary.max.tokens`` （默认值 ``2048`` ）。请参阅 :ref:`rag-summary` 。
 - 出处的标题、URL 和文本会发送给 LLM 提供商。使用云端提供商时，这些内容会离开您的环境，这与 AI 搜索模式相同。
 - 已完成的摘要和 ``no_answer`` 结果会在内存中缓存 ``rag.summary.cache.ttl.seconds`` （默认 3600 秒），最多 ``rag.summary.cache.max.entries`` 条（默认值 ``1000`` ）。缓存键由查询、过滤条件、语言、虚拟主机、调用方的角色和出处文档的 ID 组成，因此根据某个角色可见的文档生成的摘要，绝不会返回给具有其他角色的调用方。缓存由每个 |Fess| 节点各自持有，重启后会丢失。错误不会被缓存。

@@ -242,5 +242,5 @@ Documents API是用于将文档批量注册到 |Fess| 索引的Admin API。
 
 - :doc:`api-admin-overview` - Admin API概述
 - :doc:`api-admin-searchlist` - 文档搜索与管理API
-- :doc:`api-admin-crawlinginfo` - 爬虫信息API
+- :doc:`api-admin-crawlinginfo` - 爬网信息API
 - :doc:`../../admin/searchlist-guide` - 搜索列表管理指南

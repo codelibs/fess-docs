@@ -5,7 +5,7 @@ General API
 概述
 ====
 
-General API是用于管理 |Fess| 常规设置（系统整体配置）的API。
+General API是用于管理 |Fess| 通用设置（系统整体配置）的API。
 可以获取和更新与爬取、日志、搜索结果显示、建议、日志保留期限、通知、
 认证（LDAP / SSO）以及云存储集成相关的设置。这些设置对应管理界面中的
 "通用"设置（:doc:`../../admin/general-guide`）。
@@ -32,12 +32,12 @@ General API是用于管理 |Fess| 常规设置（系统整体配置）的API。
      - 说明
    * - GET
      - /
-     - 获取常规设置
+     - 获取通用设置
    * - PUT
      - /
-     - 更新常规设置
+     - 更新通用设置
 
-获取常规设置
+获取通用设置
 ============
 
 请求
@@ -52,7 +52,7 @@ General API是用于管理 |Fess| 常规设置（系统整体配置）的API。
 响应
 ----
 
-``response.setting`` 中包含当前的常规设置。响应中包含所有可更新的设置字段；
+``response.setting`` 中包含当前的通用设置。响应中包含所有可更新的设置字段；
 以下示例仅展示具有代表性的字段。
 开/关设置以 ``"true"`` / ``"false"`` 字符串表示，
 而保留天数和线程数等值则以数字表示。
@@ -100,8 +100,7 @@ General API是用于管理 |Fess| 常规设置（系统整体配置）的API。
 
 .. note::
 
-   上述仅为代表性字段示例。实际响应的 ``setting`` 对象中包含所有常规设置字段
-   （爬取、搜索、通知、LDAP、SSO、存储等）。全部字段请参阅管理界面的"通用"设置页面。
+   上述仅为代表性字段示例。实际响应的 ``setting`` 对象中包含所有通用设置字段（爬取、搜索、通知、LDAP、SSO、存储等）。全部字段请参阅管理界面的"通用"设置页面。
 
 .. note::
 
@@ -110,10 +109,9 @@ General API是用于管理 |Fess| 常规设置（系统整体配置）的API。
    - LDAP管理员密码 ``ldap_admin_security_credentials`` 始终不包含在响应中。
    - 其他机密字段（``storage_access_key`` / ``storage_secret_key`` /
      ``oic_client_id`` / ``oic_client_secret`` / ``spnego_preauth_password`` /
-     ``entraid_client_id`` / ``entraid_client_secret``）在已设置的情况下
-     以掩码值 ``"**********"`` 返回，未设置时以空字符串（``""``）返回。
+     ``entraid_client_id`` / ``entraid_client_secret``）在已设置的情况下以掩码值 ``"**********"`` 返回，未设置时以空字符串（``""``）返回。
 
-更新常规设置
+更新通用设置
 ============
 
 请求
@@ -127,8 +125,7 @@ General API是用于管理 |Fess| 常规设置（系统整体配置）的API。
 请求体
 ~~~~~~
 
-更新作为部分更新（merge）处理。服务器读取当前设置值后，仅覆盖请求中包含的
-非 ``null`` 字段。请求中未包含的字段以及设置为 ``null`` 的字段将保留其现有值。
+更新作为部分更新（merge）处理。服务器读取当前设置值后，仅覆盖请求中包含的非 ``null`` 字段。请求中未包含的字段以及设置为 ``null`` 的字段将保留其现有值。
 
 .. warning::
 
@@ -147,8 +144,7 @@ General API是用于管理 |Fess| 常规设置（系统整体配置）的API。
 
 .. note::
 
-   数值字段具有类型和范围验证。发送无法解析为整数的值或超出允许范围的值
-   将导致验证错误（HTTP 400，并附带 ``status: 1``）。
+   数值字段具有类型和范围验证。发送无法解析为整数的值或超出允许范围的值将导致验证错误（HTTP 400，并附带 ``status: 1``）。
    各数值字段的有效取值范围请参阅下方的字段表。
 
 .. note::
@@ -172,8 +168,7 @@ General API是用于管理 |Fess| 常规设置（系统整体配置）的API。
 主要字段
 ~~~~~~~~
 
-设置项种类繁多。以下列出代表性字段
-（所有字段均对应管理界面的"通用"设置）。开/关设置以
+设置项种类繁多。以下列出代表性字段（所有字段均对应管理界面的"通用"设置）。开/关设置以
 ``"true"`` / ``"false"`` 字符串指定。
 
 .. list-table::
@@ -375,8 +370,7 @@ LDAP以及SSO（OpenID Connect、SAML、SPNEGO、Entra ID）相关的设置也�
    ``spnego_preauth_password`` 等机密字段，如果将掩码值 ``"**********"`` 原样发送，
    该值不会被更新，已保存的值将继续保留。只有在需要更改时，才发送实际值。
 
-   由于此判断基于去除星号后的字符串是否为空，发送空字符串（``""``）或仅由星号
-   组成的值同样不会更新。因此，这些机密字段无法通过API清空为空值。
+   由于此判断基于去除星号后的字符串是否为空，发送空字符串（``""``）或仅由星号组成的值同样不会更新。因此，这些机密字段无法通过API清空为空值。
 
 响应
 ----
@@ -392,8 +386,7 @@ LDAP以及SSO（OpenID Connect、SAML、SPNEGO、Entra ID）相关的设置也�
       }
     }
 
-如果更新失败（例如由于验证错误），API将返回 HTTP 400，响应的 ``status`` 将设置为
-非零值（验证错误为 ``1``），``message`` 中包含错误详情。
+如果更新失败（例如由于验证错误），API将返回 HTTP 400，响应的 ``status`` 将设置为非零值（验证错误为 ``1``），``message`` 中包含错误详情。
 有关 ``status`` 值的列表，请参阅 :doc:`api-admin-overview`。
 
 使用示例
@@ -402,9 +395,7 @@ LDAP以及SSO（OpenID Connect、SAML、SPNEGO、Entra ID）相关的设置也�
 .. note::
 
    以下示例包含必需字段（``day_for_cleanup``、``crawling_thread_count``、
-   ``failure_count_threshold``、``csv_file_encoding``）。由于这些字段无论修改内容如何
-   都必须始终发送，实际操作中请通过 ``GET`` 获取当前值后再包含这些字段
-   （以下示例使用默认值）。
+   ``failure_count_threshold``、``csv_file_encoding``）。由于这些字段无论修改内容如何都必须始终发送，实际操作中请通过 ``GET`` 获取当前值后再包含这些字段（以下示例使用默认值）。
 
 更新爬取设置
 ------------
@@ -462,4 +453,4 @@ LDAP以及SSO（OpenID Connect、SAML、SPNEGO、Entra ID）相关的设置也�
 
 - :doc:`api-admin-overview` - Admin API概述
 - :doc:`api-admin-systeminfo` - 系统信息API
-- :doc:`../../admin/general-guide` - 常规设置指南
+- :doc:`../../admin/general-guide` - 通用设置指南

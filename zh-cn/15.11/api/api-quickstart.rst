@@ -142,16 +142,16 @@ v2 的响应以 ``response`` 信封返回。
 - Method: ``GET``
 - URL: ``http://localhost:8080/api/v2/search``
 - Query Parameters:
-  - ``q``: 搜索关键词
-  - ``num``: 结果数量（可选）
-  - ``start``: 起始位置（可选）
+  - ``q``：搜索关键词
+  - ``num``：结果数量（可选）
+  - ``start``：起始位置（可选）
 
 **建议词 API：**
 
 - Method: ``GET``
 - URL: ``http://localhost:8080/api/v2/suggest-words``
 - Query Parameters:
-  - ``q``: 输入字符串
+  - ``q``：输入字符串
 
 **标签 API：**
 
@@ -192,7 +192,7 @@ Python
         response = requests.get(f"{FESS_URL}/api/v2/search", params=params)
         return response.json()
 
-    # 使用例
+    # 使用示例
     results = search("Fess 搜索")
     print(f"命中数量: {results['response']['record_count']}")
     for doc in results["response"]["data"]:
@@ -214,7 +214,7 @@ JavaScript (Node.js)
       return response.json();
     }
 
-    // 使用例
+    // 使用示例
     search('Fess 搜索').then(results => {
       console.log(`命中数量: ${results.response.record_count}`);
       results.response.data.forEach(doc => {

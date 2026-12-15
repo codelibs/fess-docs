@@ -10,14 +10,13 @@ AI 搜索（RAG）与 LLM 集成概述
 ====
 
 |Fess| 支持利用大型语言模型（LLM）的 AI 搜索模式（RAG：Retrieval-Augmented Generation）功能。
-通过此功能，用户可以以与 AI 助手对话的形式，基于搜索结果获取信息，直接从您的企业搜索索引中回答自然语言问题，并引用信息来源。
+通过此功能，用户可以以与 AI 助手对话的形式，基于搜索结果获取信息；针对自然语言提问，会直接从企业搜索索引中给出带有引用来源的回答。
 
 LLM 集成功能以 ``fess-llm-*`` 插件的形式提供。请安装与所用 LLM 提供商对应的插件。
 
 AI 搜索模式并非通过专用的向量索引，而是通过标准的 |Fess| 搜索流水线（Rank Fusion）获取文档，默认使用关键词（BM25）检索。
 由于该功能重用了这一标准流水线，启用核心集成的语义搜索（内容分块 + 向量搜索）后，其语义搜索器会参与所有搜索（包括 AI 搜索模式的检索步骤）中的
-Rank Fusion，无需为了让语义搜索器参与其中而进行 AI 搜索模式专属的配置。不过，传递给回答生成的分块数量
-可以通过 ``content_chunker.chat.top_k`` 进行调整。详情请参阅 :doc:`rank-fusion` 和 :doc:`search-semantic`。
+Rank Fusion，无需为了让语义搜索器参与其中而进行 AI 搜索模式专属的配置。不过，传递给回答生成的分块数量可以通过 ``content_chunker.chat.top_k`` 进行调整。详情请参阅 :doc:`rank-fusion` 和 :doc:`search-semantic`。
 
 支持的提供商
 ============
@@ -90,7 +89,7 @@ Rank Fusion，无需为了让语义搜索器参与其中而进行 AI 搜索模�
 
 LLM 功能以插件形式提供。请安装与所用提供商对应的 ``fess-llm-{provider}`` 插件。
 
-可从管理界面「系统 > 插件」页面进行安装。 ``fess-llm-*`` 插件会显示在可安装插件列表中。
+可从管理界面“系统 > 插件”页面进行安装。 ``fess-llm-*`` 插件会显示在可安装插件列表中。
 
 如需手动安装，请将对应的 JAR 文件（例如 OpenAI 提供商对应的 ``fess-llm-openai-15.11.0.jar`` ）放置到以下目录。
 
@@ -105,14 +104,14 @@ LLM 功能以插件形式提供。请安装与所用提供商对应的 ``fess-ll
 
 AI 搜索模式功能按以下流程运作。
 
-1. **用户输入**: 用户在聊天界面输入问题
-2. **意图解析（intent）**: LLM 分析用户问题，提取搜索关键词
-3. **执行搜索（search）**: |Fess| 搜索引擎搜索相关文档
-4. **结果评估（evaluate）**: LLM 评估搜索结果的相关性，选择最优文档
-5. **查询再生成（根据需要）**: 当没有搜索结果，或评估未找到相关文档时，LLM 重新生成查询并重新搜索
-6. **内容获取（fetch）**: 获取所选文档的正文内容
-7. **回答生成（answer）**: LLM 基于获取的文档生成回答（支持 Markdown 渲染）
-8. **来源引用**: 回答中包含参考文档的链接
+1. **用户输入**：用户在聊天界面输入问题
+2. **意图解析（intent）**：LLM 分析用户问题，提取搜索关键词
+3. **执行搜索（search）**：|Fess| 搜索引擎搜索相关文档
+4. **结果评估（evaluate）**：LLM 评估搜索结果的相关性，选择最优文档
+5. **查询再生成（根据需要）**：当没有搜索结果，或评估未找到相关文档时，LLM 重新生成查询并重新搜索
+6. **内容获取（fetch）**：获取所选文档的正文内容
+7. **回答生成（answer）**：LLM 基于获取的文档生成回答（支持 Markdown 渲染）
+8. **来源引用**：回答中包含参考文档的链接
 
 .. note::
 
@@ -120,7 +119,7 @@ AI 搜索模式功能按以下流程运作。
 
 .. note::
 
-   上述流程是在流式 API 中意图被判定为"搜索"时的情况，实际路径会因意图判定结果而变化。当问题被判定为不明确时，将不经过搜索直接生成响应；当被要求对 URL 进行摘要时，将执行 URL 搜索但不执行评估阶段。此外，非流式的 ``POST /api/v2/chat`` 不执行评估阶段，也不进行按阶段的进度通知。
+   上述流程是在流式 API 中意图被判定为“搜索”时的情况，实际路径会因意图判定结果而变化。当问题被判定为不明确时，将不经过搜索直接生成响应；当被要求对 URL 进行摘要时，将执行 URL 搜索但不执行评估阶段。此外，非流式的 ``POST /api/v2/chat`` 不执行评估阶段，也不进行按阶段的进度通知。
 
 基本配置
 ========
@@ -182,14 +181,14 @@ fess_config.properties
 
 .. note::
 
-   上下文最大字符数（ ``context.max.chars`` ）已更改为按提供商和提示类型分别配置。请在 ``fess_config.properties`` 中以 ``rag.llm.{provider}.{promptType}.context.max.chars`` 的形式进行设置。
+   上下文最大字符数（ ``context.max.chars`` ）已更改为按提供商和提示词类型分别配置。请在 ``fess_config.properties`` 中以 ``rag.llm.{provider}.{promptType}.context.max.chars`` 的形式进行设置。
 
-系统提示
---------
+系统提示词
+----------
 
-系统提示在各插件的 DI XML 文件中进行管理，而非属性文件。
+系统提示词在各插件的 DI XML 文件中进行管理，而非属性文件。
 
-各 ``fess-llm-*`` 插件的 JAR 文件内包含的 ``fess_llm++.xml`` 文件中定义了系统提示。
+各 ``fess-llm-*`` 插件的 JAR 文件内包含的 ``fess_llm++.xml`` 文件中定义了系统提示词。
 无需解压 JAR 文件重新编辑即可自定义提示词。借助 LastaDi 的组件重定义机制，在
 ``app/WEB-INF/classes/`` 下放置名为 ``fess_llm+{组件名}.xml`` 的文件，即可替换插件侧的组件定义。
 
@@ -223,20 +222,19 @@ fess_config.properties
             <postConstruct name="init"/>
             <preDestroy name="destroy"/>
             <property name="answerGenerationSystemPrompt">"自定义回答生成提示词"</property>
-            <!-- 未修改的提示属性也需要全部写出 -->
+            <!-- 未修改的提示词属性也需要全部写出 -->
         </component>
     </components>
 
 .. warning::
 
-   重定义文件会替换组件定义。因此，请务必包含原始 ``fess_llm++.xml`` 中记述的全部内容（类名、 ``postConstruct`` 、
-   ``preDestroy`` ，以及未修改的提示属性）。未记述的属性将恢复为未设置状态。
+   重定义文件会替换组件定义。因此，请务必包含原始 ``fess_llm++.xml`` 中的全部内容（类名、 ``postConstruct`` 、
+   ``preDestroy`` ，以及未修改的提示词属性）。未写明的属性将恢复为未设置状态。
 
 .. warning::
 
    请勿直接复制 ``fess_llm++.xml`` 本身并放置到 ``app/WEB-INF/classes/`` 下。
-   文件名以 ``++`` 结尾的 DI XML 会将类路径上所有同名文件都作为"追加"加载，因此同名组件会被重复注册，
-   导致抛出 ``TooManyRegistrationComponentException`` ，使 |Fess| 无法启动。
+   文件名以 ``++`` 结尾的 DI XML 会将类路径上所有同名文件都作为“追加”加载，因此同名组件会被重复注册，导致抛出 ``TooManyRegistrationComponentException`` ，使 |Fess| 无法启动。
 
 可用性检查
 ----------
@@ -321,19 +319,19 @@ fess_config.properties
      - 评估阶段选择的最大相关文档数
      - ``3``
 
-按提示类型配置
-==============
+按提示词类型配置
+================
 
-可以按提示类型分别设置生成参数。这样可以根据用途进行精细调整。配置在 ``fess_config.properties`` 中进行。
+可以按提示词类型分别设置生成参数。这样可以根据用途进行精细调整。配置在 ``fess_config.properties`` 中进行。
 
-提示类型一览
-------------
+提示词类型列表
+--------------
 
 .. list-table::
    :header-rows: 1
    :widths: 20 20 60
 
-   * - 提示类型
+   * - 提示词类型
      - 配置值
      - 说明
    * - 意图解析
@@ -370,7 +368,7 @@ fess_config.properties
 配置模式
 --------
 
-按提示类型的配置以如下模式指定。
+按提示词类型的配置以如下模式指定。
 
 ::
 
@@ -378,7 +376,7 @@ fess_config.properties
     rag.llm.{provider}.{promptType}.max.tokens
     rag.llm.{provider}.{promptType}.context.max.chars
 
-配置示例（以 OpenAI 提供商为例）:
+配置示例（以 OpenAI 提供商为例）：
 
 ::
 
@@ -393,7 +391,7 @@ fess_config.properties
 
 .. note::
 
-   ``temperature`` 、 ``max.tokens`` 、 ``context.max.chars`` 可在所有提供商中通用。不过，这些参数的默认值因提供商和提示类型而异。
+   ``temperature`` 、 ``max.tokens`` 、 ``context.max.chars`` 可在所有提供商中通用。不过，这些参数的默认值因提供商和提示词类型而异。
 
 此外，各提供商还支持各自专属的参数。支持情况如下。
 
@@ -444,13 +442,11 @@ fess_config.properties
 
 .. note::
 
-   即使指定了"不支持"的参数，也不会报错，只是会被忽略。有关各参数的含义及可设置的值，详情请参阅各提供商的文档。
+   即使指定了“不支持”的参数，也不会报错，只是会被忽略。有关各参数的含义及可设置的值，详情请参阅各提供商的文档。
 
 .. note::
 
-   仅 Ollama 提供商在不存在按提示类型分别设置的情况下，具有回退到 ``rag.llm.ollama.default.{参数}`` 的机制
-   （ ``context.max.chars`` 除外）。OpenAI 提供商、Gemini 提供商和 Bedrock 提供商没有此回退机制，
-   若不存在按提示类型的设置，则使用插件内置的默认值。
+   仅 Ollama 提供商在不存在按提示词类型分别设置的情况下，具有回退到 ``rag.llm.ollama.default.{参数}`` 的机制（ ``context.max.chars`` 除外）。OpenAI 提供商、Gemini 提供商和 Bedrock 提供商没有此回退机制，若不存在按提示词类型的设置，则使用插件内置的默认值。
 
 后续步骤
 ========

@@ -3,7 +3,7 @@ API 简介
 ========
 
 目标读者
-======
+========
 
 本文档面向使用 |Fess| API功能的开发人员。
 阅读本文档需要具备以下知识：
@@ -18,7 +18,7 @@ API 简介
 本文档介绍了 |Fess| 15.11 中API的使用方法。
 
 API使用前提条件
-==============
+===============
 
 使用 |Fess| API之前，需要满足以下条件：
 
@@ -31,14 +31,14 @@ API使用前提条件
 
 有关下载、专业服务、支持和其他开发者信息，请访问：
 
--  项目网站: https://fess.codelibs.org/
+-  项目网站：https://fess.codelibs.org/
 
 技术支持联系方式
 ==================
 
 如果您在使用本产品时遇到技术问题，且无法在文档中找到解决方案，请访问：
 
--  问题反馈:
+-  问题反馈：
    `https://github.com/codelibs/fess/issues <https://github.com/codelibs/fess/issues>`__
 
 商业支持
@@ -62,5 +62,5 @@ Inc. <https://www.n2sm.net/>`__\ 。
 |Fess|
 项目致力于改进本文档，欢迎读者提供意见和建议。
 
--  问题反馈:
+-  问题反馈：
    `https://github.com/codelibs/fess-docs/issues <https://github.com/codelibs/fess-docs/issues>`__

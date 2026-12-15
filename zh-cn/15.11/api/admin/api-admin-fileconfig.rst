@@ -5,8 +5,8 @@ FileConfig API
 概述
 ====
 
-FileConfig API是用于管理 |Fess| 文件爬虫设置的API。
-可以操作本地文件系统、SMB/CIFS共享文件夹、FTP、各类对象存储等的爬虫设置。
+FileConfig API是用于管理 |Fess| 文件爬取设置的API。
+可以操作本地文件系统、SMB/CIFS共享文件夹、FTP、各类对象存储等的爬取设置。
 
 基础URL
 =======
@@ -32,21 +32,21 @@ FileConfig API是用于管理 |Fess| 文件爬虫设置的API。
      - 说明
    * - GET
      - /settings
-     - 获取文件爬虫设置列表
+     - 获取文件爬取设置列表
    * - GET
      - /setting/{id}
-     - 获取文件爬虫设置
+     - 获取文件爬取设置
    * - POST
      - /setting
-     - 创建文件爬虫设置
+     - 创建文件爬取设置
    * - PUT
      - /setting
-     - 更新文件爬虫设置
+     - 更新文件爬取设置
    * - DELETE
      - /setting/{id}
-     - 删除文件爬虫设置
+     - 删除文件爬取设置
 
-获取文件爬虫设置列表
+获取文件爬取设置列表
 ====================
 
 请求
@@ -86,7 +86,7 @@ FileConfig API是用于管理 |Fess| 文件爬虫设置的API。
    * - ``paths``
      - String
      - 否
-     - 按爬虫路径筛选
+     - 按爬取路径筛选
    * - ``description``
      - String
      - 否
@@ -128,7 +128,7 @@ FileConfig API是用于管理 |Fess| 文件爬虫设置的API。
 
 ``total`` 表示符合条件的设置总数。
 
-获取文件爬虫设置
+获取文件爬取设置
 ================
 
 请求
@@ -178,9 +178,9 @@ FileConfig API是用于管理 |Fess| 文件爬虫设置的API。
 
    响应中包含在注册和更新时由服务器自动设置的 ``created_by`` 、 ``created_time`` 、
    ``updated_by`` 、 ``updated_time`` 、 ``version_no`` 字段。
-   ``version_no`` 在更新时为必填项（请参阅后述的"更新文件爬虫设置"）。
+   ``version_no`` 在更新时为必填项（请参阅后述的"更新文件爬取设置"）。
 
-创建文件爬虫设置
+创建文件爬取设置
 ================
 
 请求
@@ -227,13 +227,13 @@ FileConfig API是用于管理 |Fess| 文件爬虫设置的API。
      - 设置说明（最多1000个字符）
    * - ``paths``
      - 是
-     - 爬虫起始路径（多个路径用换行符分隔）。使用 ``file:`` 、 ``smb:`` 、 ``smb1:`` 、 ``ftp:`` 、 ``s3:`` 、 ``gcs:`` 中的一种协议指定
+     - 爬取起始路径（多个路径用换行符分隔）。使用 ``file:`` 、 ``smb:`` 、 ``smb1:`` 、 ``ftp:`` 、 ``s3:`` 、 ``gcs:`` 中的一种协议指定
    * - ``included_paths``
      - 否
-     - 爬虫目标路径的正则表达式模式
+     - 爬取目标路径的正则表达式模式
    * - ``excluded_paths``
      - 否
-     - 排除爬虫路径的正则表达式模式
+     - 排除爬取路径的正则表达式模式
    * - ``included_doc_paths``
      - 否
      - 索引目标路径的正则表达式模式
@@ -245,7 +245,7 @@ FileConfig API是用于管理 |Fess| 文件爬虫设置的API。
      - 附加配置参数（ ``key=value`` 格式，每行一项）
    * - ``depth``
      - 否
-     - 爬虫深度（0以上）
+     - 爬取深度（0以上）
    * - ``max_access_count``
      - 否
      - 最大访问数（0以上）
@@ -273,8 +273,7 @@ FileConfig API是用于管理 |Fess| 文件爬虫设置的API。
 
 .. note::
 
-   ``created_by`` 、 ``created_time`` 、 ``updated_by`` 、 ``updated_time`` 等审计字段
-   由服务器自动设置，无需在请求体中指定。
+   ``created_by`` 、 ``created_time`` 、 ``updated_by`` 、 ``updated_time`` 等审计字段由服务器自动设置，无需在请求体中指定。
 
 响应
 ----
@@ -289,7 +288,7 @@ FileConfig API是用于管理 |Fess| 文件爬虫设置的API。
       }
     }
 
-更新文件爬虫设置
+更新文件爬取设置
 ================
 
 请求
@@ -354,7 +353,7 @@ FileConfig API是用于管理 |Fess| 文件爬虫设置的API。
       }
     }
 
-删除文件爬虫设置
+删除文件爬取设置
 ================
 
 请求
@@ -407,7 +406,7 @@ FileConfig API是用于管理 |Fess| 文件爬虫设置的API。
 使用示例
 ========
 
-本地文件爬虫设置
+本地文件爬取设置
 ----------------
 
 .. code-block:: bash
@@ -428,7 +427,7 @@ FileConfig API是用于管理 |Fess| 文件爬虫设置的API。
            "permissions": "{role}guest"
          }'
 
-SMB共享爬虫设置
+SMB共享爬取设置
 ---------------
 
 .. code-block:: bash
@@ -458,7 +457,7 @@ SMB共享爬虫设置
 ========
 
 - :doc:`api-admin-overview` - Admin API概述
-- :doc:`api-admin-webconfig` - Web爬虫设置API
+- :doc:`api-admin-webconfig` - Web爬取设置API
 - :doc:`api-admin-dataconfig` - 数据存储设置API
-- :doc:`../../admin/fileconfig-guide` - 文件爬虫设置指南
+- :doc:`../../admin/fileconfig-guide` - 文件爬取设置指南
 - :doc:`../../admin/fileauth-guide` - 文件认证设置指南

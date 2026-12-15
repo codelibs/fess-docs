@@ -118,8 +118,7 @@ HTTP状态码等），请参阅 :doc:`api-admin-overview`。
 .. note::
 
    每个设置对象中还包含用于审计的 ``created_by`` / ``created_time`` / ``updated_by`` /
-   ``updated_time``，以及用于乐观锁的 ``version_no``\ （值为 ``null`` 的
-   字段将被省略）。\ ``response`` 对象中始终包含表示产品版本的
+   ``updated_time``，以及用于乐观锁的 ``version_no``\ （值为 ``null`` 的字段将被省略）。\ ``response`` 对象中始终包含表示产品版本的
    ``version``，但为简洁起见，后续示例中可能省略该字段。
 
 获取标签类型
@@ -201,7 +200,7 @@ HTTP状态码等），请参阅 :doc:`api-admin-overview`。
    * - ``value``
      - String
      - 是
-     - 标签值（搜索时通过 ``label`` 参数使用）。只能使用半角英数字和下划线（``_``），且须符合正则表达式 ``^[a-zA-Z0-9_]+$``\ （最多100个字符）。
+     - 标签值（搜索时通过 ``label`` 参数使用）。只能使用半角字母、数字和下划线（``_``），且须符合正则表达式 ``^[a-zA-Z0-9_]+$``\ （最多100个字符）。
    * - ``included_paths``
      - String
      - 否

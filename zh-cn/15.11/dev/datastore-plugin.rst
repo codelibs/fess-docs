@@ -6,13 +6,10 @@
 ====
 
 通过开发数据存储插件，可以为 |Fess| 添加从新数据源获取内容的功能。数据存储会从数据库、
-API、文件等外部系统中获取记录，并按照在管理界面中设置的映射脚本，将其转换为索引字段后，
-注册到 |Fess| 的索引中。
+API、文件等外部系统中获取记录，并按照在管理界面中设置的映射脚本，将其转换为索引字段后，注册到 |Fess| 的索引中。
 
-CSV、JSON、数据库、Git、各类云服务等公开的连接器（``fess-ds-*``）都是基于这一机制实现
-的。作为实现模板，官方公开了
-`fess-ds-example <https://github.com/codelibs/fess-ds-example>`__ ，创建新连接器时，
-复制该模板作为起点会比较简单。
+CSV、JSON、数据库、Git、各类云服务等公开的连接器（``fess-ds-*``）都是基于这一机制实现的。作为实现模板，官方公开了
+`fess-ds-example <https://github.com/codelibs/fess-ds-example>`__ ，创建新连接器时，复制该模板作为起点会比较简单。
 
 基本结构
 ========
@@ -63,8 +60,7 @@ CSV、JSON、数据库、Git、各类云服务等公开的连接器（``fess-ds-
 组件注册
 --------------------
 
-为了让 |Fess| 识别所创建的数据存储，需要在 ``src/main/resources/fess_ds++.xml`` 中
-注册组件。
+为了让 |Fess| 识别所创建的数据存储，需要在 ``src/main/resources/fess_ds++.xml`` 中注册组件。
 
 .. code-block:: xml
 
@@ -79,8 +75,7 @@ CSV、JSON、数据库、Git、各类云服务等公开的连接器（``fess-ds-
 
 通过 ``<postConstruct name="register">``，组件生成后会自动调用 ``AbstractDataStore``
 所具有的 ``register()`` 方法，将自身注册到 ``DataStoreFactory`` 中。此时注册的名称即为
-``getName()`` 的返回值（上例中为 ``ExampleDataStore``），也就是在管理界面的数据存储设置
-中选择的"处理器名"。
+``getName()`` 的返回值（上例中为 ``ExampleDataStore``），也就是在管理界面的数据存储设置中选择的"处理程序名称"。
 
 AbstractDataStore
 =================
@@ -162,9 +157,7 @@ storeData 的参数
 #. 从外部系统获取源记录。
 #. 将源记录的字段合并到 ``paramMap.asMap()`` 中，构建 ``resultMap``
    （脚本将针对该 ``resultMap`` 进行求值）。
-#. 使用 ``convertValue(scriptType, template, resultMap)`` 对 ``scriptMap`` 中的每个
-   条目求值，并将结果存入 ``dataMap``\ 。需要注意的是，映射关系并非硬编码在代码中，而是由
-   管理员在"脚本"栏中定义。
+#. 使用 ``convertValue(scriptType, template, resultMap)`` 对 ``scriptMap`` 中的每个条目求值，并将结果存入 ``dataMap``\ 。需要注意的是，映射关系并非硬编码在代码中，而是由管理员在"脚本"栏中定义。
 #. 调用 ``callback.store(paramMap, dataMap)``，将其作为文档注册到索引中。
 
 实现示例
@@ -224,16 +217,13 @@ storeData 的参数
         }
     }
 
-``fetchRecords()`` 是从外部系统获取记录列表的自定义方法。获取到的每条记录
-（``Map<String, Object>``）的字段名，即为可在 ``scriptMap`` 的脚本中引用的名称。
+``fetchRecords()`` 是从外部系统获取记录列表的自定义方法。获取到的每条记录（``Map<String, Object>``）的字段名，即为可在 ``scriptMap`` 的脚本中引用的名称。
 ``DataStoreException`` 是 ``org.codelibs.fess.exception`` 包中的类。
 
 分页支持
 --------------------
 
-在处理大量数据时，需要按页获取并处理数据。将每条记录的处理逻辑（构建 ``resultMap``、
-对 ``scriptMap`` 求值、调用 ``callback.store()``）拆分到类似 ``processRecord()`` 的
-方法中，可以将其与获取逻辑分离。
+在处理大量数据时，需要按页获取并处理数据。将每条记录的处理逻辑（构建 ``resultMap``、对 ``scriptMap`` 求值、调用 ``callback.store()``）拆分到类似 ``processRecord()`` 的方法中，可以将其与获取逻辑分离。
 
 .. code-block:: java
 
@@ -327,10 +317,8 @@ API密钥认证
 
 .. note::
 
-   在以 ``fess-ds-example`` 为代表的实际连接器中，为了避免单条记录的错误导致整个爬取
-   中断，会以记录为单位捕获 ``CrawlingAccessException``，并将出错的 URL 记录到
-   ``FailureUrlService`` 中。此外，还会利用 ``DataStoreCrawlingException`` 的中断
-   标志，来控制是否中断整个爬取过程。如需实现健壮的连接器，请参考 ``ExampleDataStore``
+   在以 ``fess-ds-example`` 为代表的实际连接器中，为了避免单条记录的错误导致整个爬取中断，会以记录为单位捕获 ``CrawlingAccessException``，并将出错的 URL 记录到
+   ``FailureUrlService`` 中。此外，还会利用 ``DataStoreCrawlingException`` 的中断标志，来控制是否中断整个爬取过程。如需实现健壮的连接器，请参考 ``ExampleDataStore``
    的实现。
 
 测试
@@ -340,8 +328,7 @@ API密钥认证
 --------------
 
 |Fess| 的插件使用 UTFlute 的 ``LastaDiTestCase`` 进行测试。测试使用 JUnit 5
-（Jupiter）编写。通过将 ``IndexUpdateCallback`` 替换为收集已注册 ``dataMap`` 的实现，
-无需使用模拟（mock）库即可验证映射结果。
+（Jupiter）编写。通过将 ``IndexUpdateCallback`` 替换为收集已注册 ``dataMap`` 的实现，无需使用模拟（mock）库即可验证映射结果。
 
 .. code-block:: java
 
@@ -410,8 +397,7 @@ API密钥认证
 
 .. note::
 
-   由于基类中的 ``setUp`` 已附加了 ``@BeforeEach``，因此重写时无需在其上重新附加生命
-   周期注解。请为每个测试方法附加 ``@Test``\ （``org.junit.jupiter.api.Test``）。
+   由于基类中的 ``setUp`` 已附加了 ``@BeforeEach``，因此重写时无需在其上重新附加生命周期注解。请为每个测试方法附加 ``@Test``\ （``org.junit.jupiter.api.Test``）。
 
 构建与安装
 ====================
@@ -419,8 +405,7 @@ API密钥认证
 pom.xml
 -------
 
-插件以 ``fess-parent`` 作为父 POM，构建为 jar。对 ``fess`` 和 ``opensearch`` 的依赖，
-由于在运行时由 |Fess| 本体提供，因此设置为 ``provided``\ 。
+插件以 ``fess-parent`` 作为父 POM，构建为 jar。对 ``fess`` 和 ``opensearch`` 的依赖，由于在运行时由 |Fess| 本体提供，因此设置为 ``provided``\ 。
 
 .. code-block:: xml
 
@@ -468,7 +453,7 @@ pom.xml
 
 将生成的 JAR 安装到 |Fess| 中，并重启 |Fess|\ 。安装步骤的详细信息请参考
 :doc:`../admin/plugin-guide`。安装后，从管理界面的"爬虫 > 数据存储"创建新设置，并在
-"处理器名"中指定 ``getName()`` 返回的名称（本例中为 ``ExampleDataStore``）。
+"处理程序名称"中指定 ``getName()`` 返回的名称（本例中为 ``ExampleDataStore``）。
 
 配置示例
 ========
@@ -488,8 +473,7 @@ pom.xml
 脚本
 ----------
 
-"脚本"栏中以 ``左边=右边`` 的形式描述映射关系。左边为索引字段名，右边为引用源记录字段
-的脚本（新建的配置为 JavaScript；未记录脚本类型的配置将被视为 Groovy）。
+"脚本"栏中以 ``左边=右边`` 的形式描述映射关系。左边为索引字段名，右边为引用源记录字段的脚本（新建的配置为 JavaScript；未记录脚本类型的配置将被视为 Groovy）。
 以下是源记录具有 ``url`` / ``title`` / ``content`` /
 ``updated_at`` / ``content_type`` 字段时的示例。
 
@@ -503,9 +487,7 @@ pom.xml
 
 .. note::
 
-   右边可引用的字段名，取决于连接器存入 ``resultMap`` 中的值（``paramMap`` 的值以及
-   源记录的字段）。在 CSV、JSON 等现有连接器中，可能会带有类似 ``data.*`` 的专属前缀，
-   请参考各连接器的文档。
+   右边可引用的字段名，取决于连接器存入 ``resultMap`` 中的值（``paramMap`` 的值以及源记录的字段）。在 CSV、JSON 等现有连接器中，可能会带有类似 ``data.*`` 的专属前缀，请参考各连接器的文档。
 
 参考信息
 ========

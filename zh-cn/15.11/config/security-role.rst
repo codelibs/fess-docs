@@ -1,6 +1,6 @@
-=================
+==================
 基于角色的搜索配置
-=================
+==================
 
 关于基于角色的搜索
 ==================
@@ -24,11 +24,11 @@
 
 .. note::
     从请求参数、请求头、Cookie 获取角色信息的功能在初始状态下是禁用的。
-    如需使用这些功能，必须在 ``app/WEB-INF/classes/fess.xml`` 的 ``roleQueryHelper`` 组件中配置所引用的键名（ ``parameterKey`` 、 ``headerKey`` 、 ``cookieKey`` ）、值的加密方式（ ``encryptedParameterValue`` 等）以及分隔符（ ``valueSeparator`` 、 ``roleSeparator`` ）。
+    如需使用这些功能，必须在 ``app/WEB-INF/classes/fess.xml`` 的 ``roleQueryHelper`` 组件中配置所引用的键名（``parameterKey``、``headerKey``、``cookieKey``）、值的加密方式（``encryptedParameterValue`` 等）以及分隔符（``valueSeparator``、``roleSeparator``）。
     初始状态下仅启用基于 |Fess| 认证信息的角色搜索。
 
 基于角色的搜索配置
-=================
+==================
 
 本文介绍使用 |Fess| 认证信息的基于角色的搜索配置方法。
 
@@ -41,11 +41,11 @@
 如需按组分配，可在组管理页面创建组并分配给用户。
 
 接下来，在爬取配置的权限栏中输入 ``{role}Role1`` 并保存。
-按用户指定时可以用 ``{user}username`` ，按组指定时可以用 ``{group}groupname`` 来描述。
+按用户指定时可以用 ``{user}username``，按组指定时可以用 ``{group}groupname`` 来描述。
 指定多个权限时，请用换行符分隔。
 
 之后使用此爬取配置进行爬取，即可创建仅属于指定角色、用户、组的用户可搜索的索引。
-登录用户会自动获得表示自身的 ``{user}username`` 、所属角色的 ``{role}`` 以及所属组的 ``{group}`` 权限，并与文档设置的权限进行匹配。
+登录用户会自动获得表示自身的 ``{user}username``、所属角色的 ``{role}`` 以及所属组的 ``{group}`` 权限，并与文档设置的权限进行匹配。
 
 .. note::
     如需明确拒绝特定角色、用户、组的访问，可在权限中加上 ``(deny)`` 前缀，例如 ``(deny){role}Role1`` （加上 ``(allow)`` 表示允许，与未指定时的处理方式相同）。
@@ -54,7 +54,7 @@
 
 .. note::
     与 LDAP 或单点登录集成时，用户的角色和组信息将从认证源获取，并以同样方式作为权限处理。
-    LDAP 集成时的行为可通过 ``fess_config.properties`` 中的 ``ldap.role.search.user.enabled`` 、 ``ldap.role.search.group.enabled`` 、 ``ldap.role.search.role.enabled`` （初始值均为 ``true`` ）来控制。
+    LDAP 集成时的行为可通过 ``fess_config.properties`` 中的 ``ldap.role.search.user.enabled``、``ldap.role.search.group.enabled``、``ldap.role.search.role.enabled`` （初始值均为 ``true``）来控制。
 
 登录
 ------

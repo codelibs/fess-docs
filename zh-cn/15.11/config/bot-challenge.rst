@@ -29,7 +29,7 @@
 
 ::
 
-    # 启用机器人挑战（默认: false）
+    # 启用机器人挑战（默认：false）
     bot.challenge.enabled=true
 
     # 用于签名的密钥。多个节点时，所有节点设置相同的值

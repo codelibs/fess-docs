@@ -5,13 +5,12 @@ Atlassian连接器
 概述
 ====
 
-Atlassian连接器提供从Atlassian产品（Jira、Confluence）获取数据并
-注册到 |Fess| 索引的功能。
+Atlassian连接器提供从Atlassian产品（Jira、Confluence）获取数据并注册到 |Fess| 索引的功能。
 
 此功能需要 ``fess-ds-atlassian`` 插件。
 
 支持的产品
-========
+==========
 
 - Jira（Cloud / Server / Data Center）
 - Confluence（Cloud / Server / Data Center）
@@ -48,10 +47,10 @@ Atlassian连接器提供从Atlassian产品（Jira、Confluence）获取数据并
      - 设置示例
    * - 名称
      - Company Jira/Confluence
-   * - 处理器名
+   * - 处理程序名称
      - JiraDataStore 或 ConfluenceDataStore
-   * - 启用
-     - 开
+   * - 状态
+     - 启用
 
 参数设置
 ----------------
@@ -138,7 +137,7 @@ Server版（OAuth 1.0a）示例：
      - 刷新令牌（OAuth 2.0）
    * - ``oauth2.token_url``
      - 否
-     - 令牌URL（OAuth 2.0，默认值: ``https://auth.atlassian.com/oauth/token``）
+     - 令牌URL（OAuth 2.0，默认值：``https://auth.atlassian.com/oauth/token``）
    * - ``oauth2.grant_type``
      - 否
      - OAuth 2.0的授权类型：``authorization_code``\ （默认）或 ``client_credentials``。使用 ``client_credentials`` 时仅需 ``oauth2.client_id`` 和 ``oauth2.client_secret``，获取的令牌不会写回数据存储配置
@@ -156,10 +155,10 @@ Server版（OAuth 1.0a）示例：
      - JQL（仅Jira，高级搜索条件）。未指定时，以所有问题（``created is not empty``）为处理对象。
    * - ``jira.max_results``
      - 否
-     - Jira API每次请求的最大结果数（默认值: ``50``，仅Jira）
+     - Jira API每次请求的最大结果数（默认值：``50``，仅Jira）
    * - ``confluence.limit``
      - 否
-     - Confluence API每次请求的最大内容数（默认值: ``25``，仅Confluence）
+     - Confluence API每次请求的最大内容数（默认值：``25``，仅Confluence）
    * - ``issue.jql``
      - 否
      - 已弃用（请使用 ``jira.jql``）。目前仍然有效，日志中会输出警告，但同时指定两者时以新名称为准。计划在16.0中删除
@@ -171,7 +170,7 @@ Server版（OAuth 1.0a）示例：
      - 已弃用（请使用 ``confluence.limit``）。处理方式同上
    * - ``ignore_error``
      - 否
-     - 出错时是否继续处理（默认值: ``true``）
+     - 出错时是否继续处理（默认值：``true``）
    * - ``include_pattern``
      - 否
      - URL包含模式（正则表达式）
@@ -180,7 +179,7 @@ Server版（OAuth 1.0a）示例：
      - URL排除模式（正则表达式）
    * - ``number_of_threads``
      - 否
-     - 并行处理的线程数（默认值: ``1``）
+     - 并行处理的线程数（默认值：``1``）
    * - ``proxy_host``
      - 否
      - HTTP代理主机名
@@ -292,7 +291,7 @@ JQL高级搜索
 用JQL筛选Jira问题
 --------------------------
 
-仅抓取符合特定条件的问题：
+仅爬取符合特定条件的问题：
 
 ::
 
@@ -311,9 +310,9 @@ JQL高级搜索
 有关JQL的详细信息，请参阅 `Atlassian JQL文档 <https://confluence.atlassian.com/jirasoftwarecloud/advanced-searching-764478330.html>`_\ 。
 
 使用示例
-======
+========
 
-Jira Cloud抓取
+Jira Cloud爬取
 --------------------
 
 参数：
@@ -338,7 +337,7 @@ Jira Cloud抓取
     content=issue.description + "\n\n评论：\n" + issue.comments
     last_modified=issue.last_modified
 
-Confluence Server抓取
+Confluence Server爬取
 ---------------------------
 
 参数：
@@ -391,7 +390,7 @@ Confluence Server抓取
 无法获取数据
 --------------------
 
-**症状**：抓取成功但文档数为0
+**症状**：爬取成功但文档数为0
 
 **检查项**：
 
@@ -413,7 +412,7 @@ OAuth 2.0访问令牌有有效期。通过设置刷新令牌可以自动更新�
 
     oauth2.refresh_token=your_refresh_token
 
-令牌更新后，新的访问令牌和刷新令牌将自动保存回数据存储配置中，后续抓取将使用更新后的令牌，无需手动更新。
+令牌更新后，新的访问令牌和刷新令牌将自动保存回数据存储配置中，后续爬取将使用更新后的令牌，无需手动更新。
 
 参考信息
 ========

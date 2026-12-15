@@ -589,5 +589,5 @@ SearchList API是用于在 |Fess| 索引中搜索和管理文档的Admin API。
 
 - :doc:`api-admin-overview` - Admin API概述
 - :doc:`api-admin-documents` - 文档批量注册API
-- :doc:`api-admin-crawlinginfo` - 爬虫信息API
+- :doc:`api-admin-crawlinginfo` - 爬网信息API
 - :doc:`../../admin/searchlist-guide` - 搜索列表管理指南

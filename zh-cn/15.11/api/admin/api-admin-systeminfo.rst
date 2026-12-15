@@ -47,9 +47,7 @@ SystemInfo API是用于获取 |Fess| 系统信息的API。
 响应
 ----
 
-响应包含表示产品版本的 ``version``、表示处理结果的 ``status``，以及
-以下4组属性。每组属性是包含 ``label`` 和 ``value`` 的
-对象数组。
+响应包含表示产品版本的 ``version``、表示处理结果的 ``status``，以及以下4组属性。每组属性是包含 ``label`` 和 ``value`` 的对象数组。
 
 .. code-block:: json
 
@@ -112,8 +110,7 @@ SystemInfo API是用于获取 |Fess| 系统信息的API。
    名为 ``fess.system.<键>`` 或 ``fess.config.<键>`` 的系统属性（以 ``-D`` 选项传递设置值的形式）
    按与 ``<键>`` 相同的规则屏蔽。
    名称以 ``FESS_CONFIG_`` 或 ``FESS_SYSTEM_`` 开头的环境变量（传递设置值的形式，参见 :ref:`config-env-override`）的值，无论键是什么，都会被屏蔽。
-   在 ``env_props`` 和 ``system_props`` 中，``FESS_JAVA_OPTS`` 或 ``JAVA_TOOL_OPTIONS`` 等较长字符串内的
-   敏感 ``-D键=值`` 选项的值也会被屏蔽，字符串的其余部分保持可读。
+   在 ``env_props`` 和 ``system_props`` 中，``FESS_JAVA_OPTS`` 或 ``JAVA_TOOL_OPTIONS`` 等较长字符串内的敏感 ``-D键=值`` 选项的值也会被屏蔽，字符串的其余部分保持可读。
 
 .. warning::
 
@@ -156,5 +153,5 @@ SystemInfo API是用于获取 |Fess| 系统信息的API。
 
 - :doc:`api-admin-overview` - Admin API概述
 - :doc:`api-admin-stats` - 统计API
-- :doc:`api-admin-general` - 一般设置API
+- :doc:`api-admin-general` - 通用设置API
 - :doc:`../../admin/systeminfo-guide` - 系统信息指南

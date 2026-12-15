@@ -5,10 +5,10 @@ Backup API
 概述
 ====
 
-Backup API是用于参照和下载 |Fess| 备份对象数据的API。
+Backup API是用于查看和下载 |Fess| 备份对象数据的API。
 可以获取备份对象的列表，以及下载单个备份文件（系统属性、各索引的批量数据、日志的NDJSON数据）。
 
-此API仅供参照和下载（只读）使用。上传备份文件并进行恢复的还原功能不通过API提供，如需还原，请通过管理界面的系统信息 → 备份进行操作。
+此API仅供查看和下载（只读）使用。上传备份文件并进行恢复的还原功能不通过API提供，如需还原，请通过管理界面的系统信息 → 备份进行操作。
 
 基础URL
 =======
@@ -134,8 +134,7 @@ Backup API是用于参照和下载 |Fess| 备份对象数据的API。
 
    如果 ``{id}`` 中包含点（ ``.`` ），例如 ``fess_config.bulk`` 、 ``system.properties`` 、 ``fess.json`` 、
    ``search_log.ndjson`` ，请在 URL 末尾加上 ``/`` （例如
-   ``/api/admin/backup/file/fess_config.bulk/`` ）。不以 ``/`` 结尾且最后一段包含点的路径会被视为
-   对带扩展名文件的请求，不会到达 API，并返回 404 Not Found。
+   ``/api/admin/backup/file/fess_config.bulk/`` ）。不以 ``/`` 结尾且最后一段包含点的路径会被视为对带扩展名文件的请求，不会到达 API，并返回 404 Not Found。
 
 响应
 ----

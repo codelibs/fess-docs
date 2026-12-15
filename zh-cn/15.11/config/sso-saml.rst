@@ -10,7 +10,7 @@ SAML认证SSO配置
 
 .. note::
    SAML认证的支持由 ``fess-sso-saml`` 插件提供，该插件不随发行包分发。请从管理界面的
-   「系统 > 插件」页面安装，或执行 ``bin/fess-setup install plugin fess-sso-saml`` 。
+   「系统 > 插件」页面安装，或执行 ``bin/fess-setup install plugin fess-sso-saml``。
    该插件使用SAML库 `saml4j <https://github.com/codelibs/saml4j>`__ 处理SAML消息。
    在安装之前，即使设置 ``sso.type=saml``\ ，对 ``/sso/`` 的请求也只会重定向回登录页面。
 
@@ -28,7 +28,7 @@ SAML认证的工作原理
 .. note::
    仅支持如上所述从\ |Fess|\ 的SSO端点（``/sso/``）发起的SP发起（SP-Initiated）登录。
    |Fess|\ 会将每个SAML响应与自身发出的AuthnRequest的ID进行绑定校验，
-   因此从IdP门户（如Okta仪表板或Microsoft Entra ID的"我的应用"）上的磁贴发起的
+   因此从IdP门户（如Okta仪表板或Microsoft Entra ID的“我的应用”）上的磁贴发起的
    IdP发起（IdP-Initiated，即未经请求的unsolicited）SSO没有可匹配的AuthnRequest，会被拒绝。
    如果要在IdP侧放置磁贴，请将其链接指向\ |Fess|\ 的\ ``/sso/``\ 端点。
 
@@ -36,12 +36,12 @@ SAML认证的工作原理
    |Fess|\ 会将无法匹配的响应退回给IdP，而IdP会立即返回一个经过请求的断言。
    15.8不再执行这种退回，因此IdP发起的登录无法使用。
 
-有关基于角色的搜索集成，请参阅:doc:`security-role`。
+有关基于角色的搜索集成，请参阅 :doc:`security-role`。
 
 .. note::
    运行多个节点时，请设置环境变量 ``FESS_SESSION_STORE=opensearch`` 以在节点之间共享HTTP会话；这样在一个节点上发起的登录就可以在另一个节点上完成。启用之前，请将每个节点上的插件更新到15.11：15.9.0的插件不会共享登录状态，返回到另一个节点的用户会保持匿名。未共享会话时，请在负载均衡器上将每个会话固定到一个节点。关于共享的内容以及无法连接会话存储时的行为，请参阅 :doc:`session-store`。
 
-   设置了 ``FESS_SESSION_STORE=opensearch`` 时，添加或删除 SSO 插件（ ``fess-sso-saml`` 、 ``fess-sso-oidc`` 、 ``fess-sso-entraid`` ）会改变已存储会话的格式版本。这样一来，所有已存储的会话都会失效，所有用户都必须重新登录。请在所有节点上安装或删除这些插件：这些插件的组合与其他节点不同的节点，无法读取其他节点存储的会话，其他节点也无法读取它的会话。存储、脚本、SPNEGO 等其他插件不会改变该格式。
+   设置了 ``FESS_SESSION_STORE=opensearch`` 时，添加或删除 SSO 插件（``fess-sso-saml``、``fess-sso-oidc``、``fess-sso-entraid``）会改变已存储会话的格式版本。这样一来，所有已存储的会话都会失效，所有用户都必须重新登录。请在所有节点上安装或删除这些插件：这些插件的组合与其他节点不同的节点，无法读取其他节点存储的会话，其他节点也无法读取它的会话。存储、脚本、SPNEGO 等其他插件不会改变该格式。
 
 前提条件
 ========
@@ -75,39 +75,39 @@ SAML认证的工作原理
     sso.type=saml
 
 .. note::
-   ``sso.type`` 及基本SAML设置（IdP信息、SP信息、用户属性映射）也可以从管理界面的"系统 > 全局"页面进行配置和更改。
+   ``sso.type`` 及基本SAML设置（IdP信息、SP信息、用户属性映射）也可以从管理界面的“系统 > 通用”页面进行配置和更改。
    在管理界面中更改的设置将保存到 ``system.properties`` 中，重启后也会保留。
    但是，签名/加密等安全设置以及SP证书/私钥无法在管理界面中配置，因此请直接写入 ``system.properties``\ ，或按下文所述的方式指定。
 
 .. note::
    ``system.properties`` 中没有的 ``saml.*`` 键，也会从 ``-Dfess.system.<key>`` 选项和环境变量
-   ``FESS_SYSTEM_<KEY>`` 中读取（ ``saml.idp.x509cert`` 对应 ``FESS_SYSTEM_SAML_IDP_X509CERT`` ）。
+   ``FESS_SYSTEM_<KEY>`` 中读取（``saml.idp.x509cert`` 对应 ``FESS_SYSTEM_SAML_IDP_X509CERT``）。
    ``system.properties`` 中保存的值优先，其次是有值的选项，再次是环境变量。
    ``-Dsaml.security....`` 等其他JVM系统属性不会被读取。不对应任何 ``saml.*`` 键的选项，与在文件中写入这样的键一样，
    会使所有SAML登录失败；不对应任何键的 ``FESS_SYSTEM_SAML_*`` 环境变量会被忽略并记录警告。
-   ``saml.sp.privatekey`` 请通过环境变量指定：选项会显示在进程列表中。详情请参阅 :ref:`config-env-override` 。
+   ``saml.sp.privatekey`` 请通过环境变量指定：选项会显示在进程列表中。详情请参阅 :ref:`config-env-override`。
 
 .. note::
-   空值无法通过环境变量指定： ``saml.security.requested_authncontext=`` 或 ``saml.sp.nameidformat=`` 请写入文件，
+   空值无法通过环境变量指定：``saml.security.requested_authncontext=`` 或 ``saml.sp.nameidformat=`` 请写入文件，
    或在不设置环境变量的情况下指定值为空的选项。通过环境变量指定附加证书 ``saml.idp.x509certMulti.<suffix>`` 时，
    后缀请使用数字或大写字母。
 
 会话Cookie配置
 --------------
 
-IdP 通过 **跨站 POST** 将断言返回给 |Fess| 。``SameSite=Lax`` 的 Cookie 不会随此类请求发送，因此使用 |Fess| 附带的默认值时，SAML 登录无法完成。
+IdP 通过 **跨站 POST** 将断言返回给 |Fess|。``SameSite=Lax`` 的 Cookie 不会随此类请求发送，因此使用 |Fess| 附带的默认值时，SAML 登录无法完成。
 
-请将 ``tomcat_config.properties`` 中的 ``tomcat.sameSiteCookies`` 改为 ``none`` 。该文件在 ZIP 软件包中位于 ``lib/classes/`` ，在 DEB/RPM 软件包中位于 ``/etc/fess/`` 。
+请将 ``tomcat_config.properties`` 中的 ``tomcat.sameSiteCookies`` 改为 ``none``。该文件在 ZIP 软件包中位于 ``lib/classes/``，在 DEB/RPM 软件包中位于 ``/etc/fess/``。
 
 ::
 
     tomcat.sameSiteCookies = none
 
 .. warning::
-   浏览器仅对同时带有 ``Secure`` 属性的 Cookie 接受 ``none`` ，因此 |Fess| 必须通过 HTTPS 提供服务。在普通 HTTP 下，此设置会导致无法登录 |Fess| 。
+   浏览器仅对同时带有 ``Secure`` 属性的 Cookie 接受 ``none``，因此 |Fess| 必须通过 HTTPS 提供服务。在普通 HTTP 下，此设置会导致无法登录 |Fess|。
 
 .. note::
-   默认值 ``lax`` 是为回调以重定向（GET）返回的 SSO 方式设定的。SAML 的 HTTP-POST 绑定不属于此类，因此仅在使用 SAML 时才需要修改。修改设置后需要重启 |Fess| 。
+   默认值 ``lax`` 是为回调以重定向（GET）返回的 SSO 方式设定的。SAML 的 HTTP-POST 绑定不属于此类，因此仅在使用 SAML 时才需要修改。修改设置后需要重启 |Fess|。
 
 SP（服务提供者）配置
 --------------------
@@ -190,7 +190,7 @@ IdP（身份提供者）配置
      - （可选）
 
 .. note::
-   IdP证书是签名验证唯一的信任锚点；消息内携带的证书一律不予信任。
+   IdP证书是签名验证的唯一信任锚点；消息内携带的证书一律不予信任。
    IdP和SP的证书必须是至少2048位的RSA密钥。
    设置了 ``saml.idp.x509certMulti.N`` 时，可以省略 ``saml.idp.x509cert``\ 。
 
@@ -314,13 +314,12 @@ IdP侧配置
 
 如果 IdP 将同一个属性名拆分到多个 ``<Attribute>`` 元素中发送，|Fess|\ 会合并它们的值。
 
-Keycloak 默认发送这种形式的断言：除非启用其角色映射器和组映射器的 ``single`` 选项，否则每个值
-都会输出为独立的 ``<Attribute>`` 元素，而每个 Keycloak 账户默认都带有多个领域角色。|Fess|\ 侧无需任何设置。
+Keycloak 默认发送这种形式的断言：除非启用其角色映射器和组映射器的 ``single`` 选项，否则每个值都会输出为独立的 ``<Attribute>`` 元素，而每个 Keycloak 账户默认都带有多个领域角色。|Fess|\ 侧无需任何设置。
 
 安全配置
 ========
 
-管理界面中没有以下安全设置的项目。请写入 ``system.properties``\ ，或按上文所述通过JVM选项或环境变量指定。
+管理界面中没有以下安全设置的设置项。请写入 ``system.properties``\ ，或按上文所述通过JVM选项或环境变量指定。
 
 .. note::
    如果保留了会削弱默认值的设置（配置了单点登出时的\ ``saml.security.want_logout_signed=false``\ 、
@@ -339,7 +338,7 @@ Keycloak 默认发送这种形式的断言：除非启用其角色映射器和�
      - ``true``
 
 .. note::
-   IdP不发送 ``SessionNotOnOrAfter`` 时，此设置不起作用。当IdP将其会话上限设为较短时间时（Keycloak的默认值为10小时），用户可能比以前更早被登出。在IdP处登出并不会在该时间之前结束 |Fess| 的登录。登录以这种方式结束时，审计日志中会写入原因为 ``idp_session_ended`` 的 ``SESSION_END`` 记录（参见 :doc:`../install/security` ）。
+   IdP不发送 ``SessionNotOnOrAfter`` 时，此设置不起作用。当IdP将其会话上限设为较短时间时（Keycloak的默认值为10小时），用户可能比以前更早被登出。在IdP处登出并不会在该时间之前结束 |Fess| 的登录。登录以这种方式结束时，审计日志中会写入原因为 ``idp_session_ended`` 的 ``SESSION_END`` 记录（参见 :doc:`../install/security`）。
 
 签名设置
 --------
@@ -582,10 +581,8 @@ IdP返回的SAML响应会根据记录的ID进行校验。
 Destination或Recipient验证失败
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-已签名Response的\ ``Destination``\ 和SubjectConfirmation的\ ``Recipient``\ 必须是\ |Fess|\ 的
-断言消费者服务URL。该URL来自\ ``saml.sp.base.url``\ （或
-``saml.sp.assertion_consumer_service.url``\ ），而不是到达\ |Fess|\ 的请求，因此
-终结TLS的反向代理不会影响该比较。
+已签名Response的\ ``Destination``\ 和SubjectConfirmation的\ ``Recipient``\ 必须是\ |Fess|\ 的断言消费者服务URL。该URL来自\ ``saml.sp.base.url``\ （或
+``saml.sp.assertion_consumer_service.url``\ ），而不是到达\ |Fess|\ 的请求，因此终结TLS的反向代理不会影响该比较。
 
 - 将\ ``saml.sp.base.url``\ 设置为对外可见的URL，包括协议和端口
 - 在IdP侧注册相同的ACS URL（``{saml.sp.base.url}/sso/``）

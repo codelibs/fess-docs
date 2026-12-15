@@ -5,8 +5,8 @@ Scheduler API
 概述
 ====
 
-Scheduler API是用于管理 |Fess| 计划任务的API。
-您可以启动/停止爬虫任务、创建/更新/删除调度设置等。
+Scheduler API是用于管理 |Fess| 计划作业的API。
+您可以启动/停止爬虫作业、创建/更新/删除调度设置等。
 
 基础URL
 =======
@@ -27,27 +27,27 @@ Scheduler API是用于管理 |Fess| 计划任务的API。
      - 说明
    * - GET
      - /settings
-     - 获取计划任务列表
+     - 获取计划作业列表
    * - GET
      - /setting/{id}
-     - 获取计划任务
+     - 获取计划作业
    * - POST
      - /setting
-     - 创建计划任务
+     - 创建计划作业
    * - PUT
      - /setting
-     - 更新计划任务
+     - 更新计划作业
    * - DELETE
      - /setting/{id}
-     - 删除计划任务
+     - 删除计划作业
    * - PUT
      - /{id}/start
-     - 启动任务
+     - 启动作业
    * - PUT
      - /{id}/stop
-     - 停止任务
+     - 停止作业
 
-获取计划任务列表
+获取计划作业列表
 ================
 
 请求
@@ -112,9 +112,9 @@ Scheduler API是用于管理 |Fess| 计划任务的API。
 
 .. note::
 
-   响应中的 ``job_logging`` / ``crawler`` / ``available`` 以字符串（``"true"`` / ``"false"``）形式返回。\ ``running`` 为布尔值，是仅响应中包含的字段，表示任务当前是否正在运行（不可在请求中指定）。\ ``total`` 为符合查询条件的任务总数。
+   响应中的 ``job_logging`` / ``crawler`` / ``available`` 以字符串（``"true"`` / ``"false"``）形式返回。\ ``running`` 为布尔值，是仅响应中包含的字段，表示作业当前是否正在运行（不可在请求中指定）。\ ``total`` 为符合查询条件的作业总数。
 
-获取计划任务
+获取计划作业
 ============
 
 请求
@@ -149,7 +149,7 @@ Scheduler API是用于管理 |Fess| 计划任务的API。
       }
     }
 
-创建计划任务
+创建计划作业
 ============
 
 请求
@@ -189,7 +189,7 @@ Scheduler API是用于管理 |Fess| 计划任务的API。
      - 说明
    * - ``name``
      - 是
-     - 任务名称（最大100字符）
+     - 作业名称（最大100字符）
    * - ``target``
      - 是
      - 执行目标（最大100字符）。指定 ``all`` 或特定目标名称
@@ -204,10 +204,10 @@ Scheduler API是用于管理 |Fess| 计划任务的API。
      - 执行脚本。最大大小遵循 ``fess_config.properties`` 中的 ``form.admin.max.input.size``
    * - ``job_logging``
      - 否
-     - 启用任务日志记录（字符串）
+     - 启用作业日志记录（字符串）
    * - ``crawler``
      - 否
-     - 是否为爬虫任务（字符串）
+     - 是否为爬虫作业（字符串）
    * - ``available``
      - 否
      - 启用/禁用（字符串）
@@ -248,13 +248,13 @@ Cron表达式示例
    * - ``0 2 * * *``
      - 每天凌晨2点执行
    * - ``0 */6 * * *``
-     - 每6小时执行一次
+     - 每6小时（0点、6点、12点、18点）执行一次
    * - ``0 2 * * 1``
      - 每周一凌晨2点执行（星期用 ``0`` （星期日）到 ``6`` （星期六）表示）
    * - ``0 2 1 * *``
      - 每月1日凌晨2点执行
 
-更新计划任务
+更新计划作业
 ============
 
 请求
@@ -301,7 +301,7 @@ Cron表达式示例
       }
     }
 
-删除计划任务
+删除计划作业
 ============
 
 正在运行的作业会先停止再删除。|Fess| 最多等待 30 秒让作业结束，因此响应可能需要这么长时间。如果作业无法停止，或 30 秒后仍未结束，则不会删除该作业，并返回错误（HTTP 状态码 ``400``\ ，\ ``status`` 为 ``1``\ ）。
@@ -326,10 +326,10 @@ Cron表达式示例
       }
     }
 
-启动任务
+启动作业
 ========
 
-立即执行计划任务。
+立即执行计划作业。
 
 请求
 ----
@@ -360,19 +360,19 @@ Cron表达式示例
    * - 字段
      - 说明
    * - ``job_log_id``
-     - 已启动任务的任务日志ID。在任务日志启用时发行。任务日志禁用时不包含在响应中。
+     - 已启动作业的作业日志ID。在作业日志启用时生成。作业日志禁用时不包含在响应中。
 
 注意事项
 --------
 
-- 如果任务已在运行中，启动将失败并返回错误（``status`` 非 ``0``）。
-- 如果任务已禁用（``available`` 未启用），同样将启动失败并返回错误。
-- ``job_log_id`` 仅在任务日志已启用（``job_logging`` 已启用）时才会发行。
+- 如果作业已在运行中，启动将失败并返回错误（``status`` 非 ``0``）。
+- 如果作业已禁用（``available`` 未启用），同样将启动失败并返回错误。
+- ``job_log_id`` 仅在作业日志已启用（``job_logging`` 已启用）时才会生成。
 
-停止任务
+停止作业
 ========
 
-停止正在运行的任务。
+停止正在运行的作业。
 
 请求
 ----
@@ -395,12 +395,12 @@ Cron表达式示例
 使用示例
 ========
 
-创建并执行爬虫任务
+创建并执行爬虫作业
 ------------------
 
 .. code-block:: bash
 
-    # 创建任务
+    # 创建作业
     curl -X POST "http://localhost:8080/api/admin/scheduler/setting" \
          -H "Authorization: Bearer YOUR_TOKEN" \
          -H "Content-Type: application/json" \
@@ -416,16 +416,16 @@ Cron表达式示例
            "sort_order": 1
          }'
 
-    # 立即执行任务
+    # 立即执行作业
     curl -X PUT "http://localhost:8080/api/admin/scheduler/{job_id}/start" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-检查任务状态
+检查作业状态
 ------------
 
 .. code-block:: bash
 
-    # 检查所有任务状态
+    # 检查所有作业状态
     curl "http://localhost:8080/api/admin/scheduler/settings" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
@@ -435,6 +435,6 @@ Cron表达式示例
 ========
 
 - :doc:`api-admin-overview` - Admin API概述
-- :doc:`api-admin-joblog` - 任务日志API
+- :doc:`api-admin-joblog` - 作业日志API
 - :doc:`../../admin/scheduler-guide` - 调度器管理指南
 

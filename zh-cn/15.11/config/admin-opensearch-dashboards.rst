@@ -8,20 +8,20 @@
 |Fess| 获取用户的搜索日志和点击日志。
 可以使用 `OpenSearch Dashboards <https://opensearch.org/docs/latest/dashboards/index/>`__ 对获取的搜索日志进行数据分析和可视化。
 
-|Fess| 内附了用于可视化搜索日志的仪表板定义文件 ``extension/kibana/fess_log.ndjson``\ 。
+|Fess| 内置了用于可视化搜索日志的仪表板定义文件 ``extension/kibana/fess_log.ndjson``\ 。
 将该文件导入 OpenSearch Dashboards 后，即可立即使用预先准备好的仪表板。
 
 可以可视化的信息
 ----------------
 
-导入内附的仪表板定义 (``fess_log.ndjson``) 后，将注册 ``fess_log`` 仪表板以及以下6个可视化图表。
+导入内置的仪表板定义（``fess_log.ndjson``）后，将注册 ``fess_log`` 仪表板以及以下6个可视化图表。
 
--  搜索结果显示的平均响应时间 (``average-response-time``)
--  单位时间内的搜索请求数 (``search-query-counts-per-sec``)
--  访问用户的 User Agent 排名 (``rank-of-UserAgent``)
--  搜索关键词排名 (``search-term-rank``)
--  搜索结果为0条的搜索关键词排名 (``search-term-rank-of-no-results``)
--  搜索结果的平均命中数 (``hit-counts``)
+-  搜索结果显示的平均响应时间（``average-response-time``）
+-  单位时间内的搜索请求数（``search-query-counts-per-sec``）
+-  访问用户的 User Agent 排名（``rank-of-UserAgent``）
+-  搜索关键词排名（``search-term-rank``）
+-  搜索结果为0条的搜索关键词排名（``search-term-rank-of-no-results``）
+-  搜索结果的平均命中数（``hit-counts``）
 
 除此之外，还可以使用 Visualize 功能创建新图表并添加到仪表板，从而构建独特的监控仪表板。
 
@@ -77,13 +77,13 @@ OpenSearch Dashboards 也自带安全插件，如果保持启用，则会要求�
 
 创建用于可视化搜索日志的索引模式。
 
-1. 从左侧菜单选择「Management」（根据 OpenSearch Dashboards 版本，可能显示为「Dashboards Management」）。
-2. 选择「Index Patterns」。
-3. 点击「Create index pattern」按钮。
+1. 从左侧菜单选择“Management”（根据 OpenSearch Dashboards 版本，可能显示为“Dashboards Management”）。
+2. 选择“Index Patterns”。
+3. 点击“Create index pattern”按钮。
 4. 在 Index pattern name 中输入 ``fess_log*``\ 。
-5. 点击「Next step」按钮。
+5. 点击“Next step”按钮。
 6. 在 Time field 中选择 ``requestedAt``\ 。
-7. 点击「Create index pattern」按钮。
+7. 点击“Create index pattern”按钮。
 
 .. note::
    |Fess| 的搜索日志记录在以 ``fess_log`` 开头的多个索引中，例如 ``fess_log.search_log``、``fess_log.click_log`` 等。
@@ -92,24 +92,24 @@ OpenSearch Dashboards 也自带安全插件，如果保持启用，则会要求�
 导入仪表板定义
 ------------------------------
 
-通过导入 |Fess| 内附的仪表板定义，即可使用预先准备好的可视化图表和仪表板。
+通过导入 |Fess| 内置的仪表板定义，即可使用预先准备好的可视化图表和仪表板。
 
-1. 从左侧菜单选择「Management」（根据 OpenSearch Dashboards 版本，可能显示为「Dashboards Management」）。
-2. 选择「Saved Objects」。
-3. 点击「Import」。
+1. 从左侧菜单选择“Management”（根据 OpenSearch Dashboards 版本，可能显示为“Dashboards Management”）。
+2. 选择“Saved Objects”。
+3. 点击“Import”。
 4. 选择 |Fess| 安装目录中的 ``extension/kibana/fess_log.ndjson``\ 。
-5. 点击「Import」执行导入。
+5. 点击“Import”执行导入。
 
 导入完成后，将注册6个可视化图表和 ``fess_log`` 仪表板。
 
 .. note::
    ``fess_log.ndjson`` 中还包含索引模式 ``fess_log*``\ （时间字段为 ``requestedAt``）。
-   因此，执行此导入时，无需按照前面"配置索引模式"的步骤手动创建。手动创建后再导入，会注册两个同名的索引模式。
+   因此，执行此导入时，无需按照前面“配置索引模式”的步骤手动创建。手动创建后再导入，会注册两个同名的索引模式。
 
 显示仪表板
 --------------------
 
-1. 从左侧菜单选择「Dashboard」。
+1. 从左侧菜单选择“Dashboard”。
 2. 选择 ``fess_log`` 仪表板。
 3. 将显示搜索日志的可视化结果。
 4. 可在右上角的时间范围选择中指定显示期间。
@@ -117,41 +117,41 @@ OpenSearch Dashboards 也自带安全插件，如果保持启用，则会要求�
 创建自定义可视化
 ------------------
 
-除内附的仪表板外，还可以创建自定义可视化图表和仪表板。
+除内置的仪表板外，还可以创建自定义可视化图表和仪表板。
 
 创建可视化图表
 ~~~~~~~~~~~~~~~~~~~~
 
-1. 从左侧菜单选择「Visualize」。
-2. 点击「Create visualization」按钮。
+1. 从左侧菜单选择“Visualize”。
+2. 点击“Create visualization”按钮。
 3. 选择可视化类型（折线图、饼图、柱状图等）。
 4. 选择创建的索引模式 ``fess_log*``\ 。
 5. 设置所需的指标和存储桶（聚合单位）。
-6. 点击「Save」按钮保存可视化图表。
+6. 点击“Save”按钮保存可视化图表。
 
 创建仪表板
 ~~~~~~~~~~~~~~~~~~~~
 
-1. 从左侧菜单选择「Dashboard」。
-2. 点击「Create dashboard」按钮。
-3. 点击「Add」按钮，添加创建的可视化图表。
-4. 调整布局，点击「Save」按钮保存。
+1. 从左侧菜单选择“Dashboard”。
+2. 点击“Create dashboard”按钮。
+3. 点击“Add”按钮，添加创建的可视化图表。
+4. 调整布局，点击“Save”按钮保存。
 
 时区配置
 ------------------
 
 如时间显示不正确，请配置时区。
 
-1. 从左侧菜单选择「Management」（根据 OpenSearch Dashboards 版本，可能显示为「Dashboards Management」）。
-2. 选择「Advanced Settings」。
+1. 从左侧菜单选择“Management”（根据 OpenSearch Dashboards 版本，可能显示为“Dashboards Management”）。
+2. 选择“Advanced Settings”。
 3. 搜索 ``dateFormat:tz``\ 。
 4. 将时区设置为适当的值（例：``Asia/Tokyo`` 或 ``UTC``）。
-5. 点击「Save」按钮。
+5. 点击“Save”按钮。
 
 确认日志数据
 ----------------
 
-1. 从左侧菜单选择「Discover」。
+1. 从左侧菜单选择“Discover”。
 2. 选择索引模式 ``fess_log*``\ 。
 3. 将显示搜索日志数据。
 4. 可在右上角的时间范围选择中指定显示期间。
@@ -159,7 +159,7 @@ OpenSearch Dashboards 也自带安全插件，如果保持启用，则会要求�
 主要搜索日志字段
 ----------------------
 
-|Fess| 的搜索日志 (``fess_log.search_log``) 包含以下信息。
+|Fess| 的搜索日志（``fess_log.search_log``）包含以下信息。
 
 .. list-table::
    :header-rows: 1
@@ -184,7 +184,7 @@ OpenSearch Dashboards 也自带安全插件，如果保持启用，则会要求�
    * - ``queryOffset``
      - 搜索结果的获取起始位置
    * - ``queryPageSize``
-     - 每页显示件数
+     - 每页显示条数
    * - ``userAgent``
      - 用户的浏览器信息
    * - ``referer``

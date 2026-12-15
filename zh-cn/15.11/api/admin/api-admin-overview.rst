@@ -6,7 +6,7 @@ Admin API 概述
 ==========
 
 |Fess| Admin API是用于通过程序访问管理功能的RESTful API。
-您可以通过API执行几乎所有可在管理界面中进行的操作，包括爬虫设置、用户管理、调度器控制等。
+您可以通过API执行几乎所有可在管理界面中进行的操作，包括爬取设置、用户管理、调度器控制等。
 
 通过使用此API，您可以自动化 |Fess| 的配置，或与外部系统集成。
 
@@ -55,8 +55,7 @@ Admin API的基础URL格式如下：
     Authorization: <访问令牌>
 
 也可以通过查询参数指定，但默认情况下该方式被禁用。在 ``fess_config.properties`` 的
-``api.access.token.request.parameter`` 中设置参数名后，即可使用该名称传递
-令牌（默认值为空，因此仅请求头指定方式有效）。
+``api.access.token.request.parameter`` 中设置参数名后，即可使用该名称传递令牌（默认值为空，因此仅请求头指定方式有效）。
 例如，设置 ``api.access.token.request.parameter=token`` 时：
 
 ::
@@ -74,19 +73,16 @@ cURL示例
 所需权限
 --------------------
 
-Admin API的访问不是按功能控制的，而是由单一的权限集控制。要使用Admin API的
-任意端点，访问令牌必须被授予 ``fess_config.properties`` 的
+Admin API的访问不是按功能控制的，而是由单一的权限集控制。要使用Admin API的任意端点，访问令牌必须被授予 ``fess_config.properties`` 的
 ``api.admin.access.permissions`` 中所设置的权限之一。
 
-默认值为 ``Radmin-api``，这是角色 ``admin-api`` 的编码形式
-（开头的 ``R`` 是 ``role.search.role.prefix`` 的值）。在创建访问令牌时，
+默认值为 ``Radmin-api``，这是角色 ``admin-api`` 的编码形式（开头的 ``R`` 是 ``role.search.role.prefix`` 的值）。在创建访问令牌时，
 若在权限栏中输入 ``{role}admin-api``，则内部会保存为 ``Radmin-api``\ 。
 
 .. note::
 
    不存在按各个资源区分的不同权限（如 ``admin-scheduler`` 或 ``admin-user`` 等），
-   也不存在通配符（``admin-*``）。具有所设置权限的令牌可以访问
-   所有Admin API端点。如需更改允许访问的权限，
+   也不存在通配符（``admin-*``）。具有所设置权限的令牌可以访问所有Admin API端点。如需更改允许访问的权限，
    请修改 ``api.admin.access.permissions`` 的值。
 
 通用模式
@@ -345,8 +341,7 @@ Admin API在大多数情况下返回 HTTP 状态 ``200``，处理结果通过响
    * - 状态码
      - 说明
    * - 200
-     - 通常的响应。除成功时（``status: 0``）外，大多数错误也以此状态码
-       返回。例如，访问令牌未指定或无效，或权限不足时，会以
+     - 通常的响应。除成功时（``status: 0``）外，大多数错误也以此状态码返回。例如，访问令牌未指定或无效，或权限不足时，会以
        ``status: 3``，系统错误会以 ``status: 2``，均以 HTTP ``200`` 返回。
    * - 400
      - 请求参数的验证错误。响应正文的 ``status`` 为 ``1``\ 。
@@ -367,7 +362,7 @@ Admin API在大多数情况下返回 HTTP 状态 ``200``，处理结果通过响
 
 |Fess| 提供以下Admin API。
 
-爬虫设置
+爬取设置
 --------------------
 
 .. list-table::
@@ -377,16 +372,15 @@ Admin API在大多数情况下返回 HTTP 状态 ``200``，处理结果通过响
    * - 端点
      - 说明
    * - :doc:`api-admin-webconfig`
-     - Web爬虫设置
+     - Web爬取设置
    * - :doc:`api-admin-fileconfig`
-     - 文件爬虫设置
+     - 文件爬取设置
    * - :doc:`api-admin-dataconfig`
      - 数据存储设置
 
 .. note::
 
-   此外，以下与认证信息和爬取控制相关的资源也作为API提供
-   （目前尚未提供独立页面）： ``webauth``\ （Web认证）、 ``fileauth``\ （文件认证）、
+   此外，以下与认证信息和爬取控制相关的资源也作为API提供（目前尚未提供独立页面）： ``webauth``\ （Web认证）、 ``fileauth``\ （文件认证）、
    ``reqheader``\ （请求头）、 ``pathmap``\ （路径映射）、
    ``duplicatehost``\ （重复主机）、 ``searchlist``\ （搜索/文档列表操作）。
 
@@ -402,7 +396,7 @@ Admin API在大多数情况下返回 HTTP 状态 ``200``，处理结果通过响
    * - :doc:`api-admin-documents`
      - 文档批量操作
    * - :doc:`api-admin-crawlinginfo`
-     - 爬虫信息
+     - 爬网信息
    * - :doc:`api-admin-failureurl`
      - 失败URL管理
    * - :doc:`api-admin-backup`
@@ -420,9 +414,9 @@ Admin API在大多数情况下返回 HTTP 状态 ``200``，处理结果通过响
    * - 端点
      - 说明
    * - :doc:`api-admin-scheduler`
-     - 任务调度
+     - 作业调度
    * - :doc:`api-admin-joblog`
-     - 任务日志获取
+     - 作业日志获取
 
 用户和权限管理
 --------------------
@@ -480,7 +474,7 @@ Admin API在大多数情况下返回 HTTP 状态 ``200``，处理结果通过响
    * - 端点
      - 说明
    * - :doc:`api-admin-general`
-     - 常规设置
+     - 通用设置
    * - :doc:`api-admin-systeminfo`
      - 系统信息
    * - :doc:`api-admin-stats`
@@ -509,7 +503,7 @@ Admin API在大多数情况下返回 HTTP 状态 ``200``，处理结果通过响
 使用示例
 ==========
 
-创建Web爬虫设置
+创建Web爬取设置
 --------------------
 
 .. code-block:: bash
@@ -534,12 +528,11 @@ Admin API在大多数情况下返回 HTTP 状态 ``200``，处理结果通过响
 
 .. note::
 
-   创建Web爬虫设置时，``name``、``urls``、``user_agent``、``num_of_thread``、
-   ``interval_time``、``boost``、``available``、``sort_order`` 为必填项。如果省略
-   这些字段，将产生验证错误（``status: 1``）。\ ``available`` 以字符串指定，
+   创建Web爬取设置时，``name``、``urls``、``user_agent``、``num_of_thread``、
+   ``interval_time``、``boost``、``available``、``sort_order`` 为必填项。如果省略这些字段，将产生验证错误（``status: 1``）。\ ``available`` 以字符串指定，
    设置为 ``"true"`` 或 ``"false"``\ 。
 
-启动计划任务
+启动计划作业
 --------------------
 
 .. code-block:: bash

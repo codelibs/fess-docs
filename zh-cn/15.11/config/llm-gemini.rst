@@ -15,15 +15,15 @@ Google Gemini是Google公司提供的最先进的大型语言模型（LLM）。
 主要特点
 --------
 
-- **多模态支持**: 不仅可处理文本，还可处理图像
-- **长上下文**: 可一次处理大量文档的长上下文窗口
-- **成本效益**: Flash模型快速且低成本
-- **Google集成**: 易于与Google Cloud服务集成
+- **多模态支持**：不仅可处理文本，还可处理图像
+- **长上下文**：可一次处理大量文档的长上下文窗口
+- **成本效益**：Flash模型快速且低成本
+- **Google集成**：易于与Google Cloud服务集成
 
 支持的模型
 ----------
 
-Gemini可用的主要模型:
+Gemini可用的主要模型：
 
 - ``gemini-3.1-flash-lite-preview`` - 轻量、低成本的高速模型（默认）
 - ``gemini-3-flash-preview`` - 标准的Flash模型
@@ -39,21 +39,21 @@ Gemini可用的主要模型:
 
 使用Gemini前，请准备以下内容。
 
-1. **Google账户**: 需要Google账户
-2. **Google AI Studio访问**: 访问 `https://aistudio.google.com/ <https://aistudio.google.com/>`__
-3. **API密钥**: 在Google AI Studio生成API密钥
+1. **Google账户**：需要Google账户
+2. **Google AI Studio访问**：访问 `https://aistudio.google.com/ <https://aistudio.google.com/>`__
+3. **API密钥**：在Google AI Studio生成API密钥
 
 获取API密钥
 -----------
 
 1. 访问 `Google AI Studio <https://aistudio.google.com/>`__
-2. 点击"Get API key"
-3. 选择"Create API key"
+2. 点击“Get API key”
+3. 选择“Create API key”
 4. 选择或新建项目
 5. 安全保存生成的API密钥
 
 .. warning::
-   API密钥是机密信息。请注意以下几点:
+   API密钥是机密信息。请注意以下几点：
 
    - 不要提交到版本管理系统
    - 不要在日志中输出
@@ -100,14 +100,14 @@ LLM提供商名称（ ``rag.llm.name`` ）可在管理界面（管理界面 > �
 最小配置
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）:
+``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）：
 
 ::
 
     # 将LLM提供商设置为Gemini
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/conf/fess_config.properties``：
 
 ::
 
@@ -123,14 +123,14 @@ LLM提供商名称（ ``rag.llm.name`` ）可在管理界面（管理界面 > �
 推荐配置（生产环境）
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）:
+``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）：
 
 ::
 
     # 将LLM提供商设置为Gemini
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/conf/fess_config.properties``：
 
 ::
 
@@ -204,7 +204,7 @@ Gemini客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
      - 助手摘要历史的最大字符数
      - ``1000``
    * - ``rag.llm.gemini.retry.max``
-     - HTTP重试的最大尝试次数（``429`` 及 ``5xx`` 系错误时）
+     - HTTP重试的最大尝试次数（``429`` 及 ``5xx`` 类错误时）
      - ``10``
    * - ``rag.llm.gemini.retry.base.delay.ms``
      - 指数退避的基准延迟时间（毫秒）
@@ -219,7 +219,7 @@ API密钥通过 ``x-goog-api-key`` HTTP请求头发送（Google推荐方式）�
 重试行为
 ========
 
-对Gemini API的请求会针对以下HTTP状态码自动重试:
+对Gemini API的请求会针对以下HTTP状态码自动重试：
 
 - ``429`` Resource Exhausted（配额超限、速率限制）
 - ``500`` Internal Server Error
@@ -227,13 +227,13 @@ API密钥通过 ``x-goog-api-key`` HTTP请求头发送（Google推荐方式）�
 - ``504`` Gateway Timeout
 
 重试时采用指数退避（基准值 ``rag.llm.gemini.retry.base.delay.ms`` 毫秒、最多 ``rag.llm.gemini.retry.max`` 次、带±20%抖动）进行等待。
-对于流式请求，仅初次连接是重试对象，响应主体接收开始后发生的错误会立即向上传播。
+对于流式请求，仅初次连接会被重试，响应主体接收开始后发生的错误会立即向上传播。
 
-提示词类型别配置
+按提示词类型配置
 ======================
 
 |Fess| 中可以按提示词类型精细设置LLM参数。
-按提示词类型的配置在 ``fess_config.properties`` 中记述。
+按提示词类型的配置在 ``fess_config.properties`` 中进行。
 
 配置格式
 ----------------
@@ -275,7 +275,7 @@ API密钥通过 ``x-goog-api-key`` HTTP请求头发送（Google推荐方式）�
    * - ``queryregeneration``
      - 查询再生成的提示词
 
-提示词类型别默认值
+各提示词类型的默认值
 ------------------------------
 
 各提示词类型的默认值如下。未设置时将使用这些值。
@@ -359,7 +359,7 @@ API密钥通过 ``x-goog-api-key`` HTTP请求头发送（Google推荐方式）�
 Gemini支持思考模型（Thinking Model）。
 使用思考模型时，模型在生成回答前会执行内部推理过程，从而生成精度更高的回答。
 
-可按提示词类型在 ``fess_config.properties`` 中设置思考预算。 |Fess| 在请求时会将 ``rag.llm.gemini.{promptType}.thinking.budget`` 的整数值（token数）根据解析出的模型世代自动转换为相应的API字段。
+可按提示词类型在 ``fess_config.properties`` 中设置思考预算。 |Fess| 在请求时会将 ``rag.llm.gemini.{promptType}.thinking.budget`` 的整数值（token数）根据解析出的模型代际自动转换为相应的API字段。
 
 ::
 
@@ -369,13 +369,13 @@ Gemini支持思考模型（Thinking Model）。
     # 摘要生成时的思考预算设置
     rag.llm.gemini.summary.thinking.budget=1024
 
-按模型世代的映射
+按模型代际的映射
 ----------------
 
-- **Gemini 2.x** （例如 ``gemini-2.5-flash`` ）: 将设置的整数值原样作为 ``thinkingConfig.thinkingBudget`` 发送。指定 ``0`` 时完全禁用思考。
-- **Gemini 3.x** （例如 ``gemini-3.1-flash-lite-preview`` ）: 将整数值分桶为 ``thinkingConfig.thinkingLevel`` 的枚举值（ ``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH`` ）后发送。
+- **Gemini 2.x** （例如 ``gemini-2.5-flash`` ）：将设置的整数值原样作为 ``thinkingConfig.thinkingBudget`` 发送。指定 ``0`` 时完全禁用思考。
+- **Gemini 3.x** （例如 ``gemini-3.1-flash-lite-preview`` ）：将整数值分桶为 ``thinkingConfig.thinkingLevel`` 的枚举值（ ``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH`` ）后发送。
 
-Gemini 3.x 的分桶映射如下:
+Gemini 3.x 的分桶映射如下：
 
 .. list-table::
    :header-rows: 1
@@ -386,7 +386,7 @@ Gemini 3.x 的分桶映射如下:
      - 备注
    * - ``<=0``
      - ``MINIMAL`` 或 ``LOW``
-     - 在Flash / Flash-Lite模型上为 ``MINIMAL``，在不支持 ``MINIMAL`` 的Pro系模型（ ``gemini-3-pro`` / ``gemini-3.1-pro`` ）上为 ``LOW``
+     - 在Flash / Flash-Lite模型上为 ``MINIMAL``，在不支持 ``MINIMAL`` 的Pro 系列模型（ ``gemini-3-pro`` / ``gemini-3.1-pro`` ）上为 ``LOW``
    * - ``<=4096``
      - ``MEDIUM``
      -
@@ -435,9 +435,9 @@ overlay 文件 ``compose-gemini.yaml``\ 。最小步骤：
 - ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` 让容器的 ``run.sh`` 自动下载并安装插件到 ``app/WEB-INF/plugin/``
 - ``-Dfess.config.rag.chat.enabled=true`` 启用 AI 搜索模式
 - 环境变量 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` 设置 API 密钥，``-Dfess.config.rag.llm.gemini.model=...`` 选择模型
-- ``-Dfess.system.rag.llm.name=gemini`` 仅在 OpenSearch 尚未保存值的首次启动时作为默认值生效。启动后也可在管理界面"系统 > 全局设置"的 RAG 区段进行修改
+- ``-Dfess.system.rag.llm.name=gemini`` 仅在 OpenSearch 尚未保存值的首次启动时作为默认值生效。启动后也可在管理界面“系统 > 通用”的 RAG 区段进行修改
 
-如果通过代理访问互联网，请通过 ``FESS_JAVA_OPTS`` 指定 |Fess| 的 ``http.proxy.*`` 配置（参见后述"通过 HTTP 代理使用"一节）。
+如果通过代理访问互联网，请通过 ``FESS_JAVA_OPTS`` 指定 |Fess| 的 ``http.proxy.*`` 配置（参见后述“通过 HTTP 代理使用”一节）。
 
 systemd环境
 -----------
@@ -530,10 +530,10 @@ Gemini客户端会共享 |Fess| 整体的HTTP代理配置。请在 ``fess_config
 上下文窗口
 ----------
 
-Gemini模型支持非常长的上下文窗口:
+Gemini模型支持非常长的上下文窗口：
 
-- **Gemini 3 Flash / 2.5 Flash**: 最大100万令牌
-- **Gemini 3.1 Pro / 2.5 Pro**: 最大100万令牌（3.1 Pro）/ 200万令牌（2.5 Pro）
+- **Gemini 3 Flash / 2.5 Flash**：最大100万令牌
+- **Gemini 3.1 Pro / 2.5 Pro**：最大100万令牌（3.1 Pro）/ 200万令牌（2.5 Pro）
 
 利用此特性，可以在上下文中包含更多搜索结果。
 
@@ -578,7 +578,7 @@ Google AI API按使用量计费（有免费额度）。
 
 ::
 
-    # 最大并发请求数（默认: 5）
+    # 最大并发请求数（默认：5）
     rag.llm.gemini.max.concurrent.requests=5
 
 通过此设置，可防止向Google AI API发送过多请求，避免速率限制错误。
@@ -586,11 +586,11 @@ Google AI API按使用量计费（有免费额度）。
 免费额度限制（参考）
 --------------------
 
-Google AI API有免费额度，但有以下限制:
+Google AI API有免费额度，但有以下限制：
 
-- 请求/分钟: 15 RPM
-- 令牌/分钟: 100万 TPM
-- 请求/日: 1,500 RPD
+- 请求/分钟：15 RPM
+- 令牌/分钟：100万 TPM
+- 请求/日：1,500 RPD
 
 使用免费额度时，建议将 ``rag.llm.gemini.max.concurrent.requests`` 设置得低一些。
 
@@ -600,9 +600,9 @@ Google AI API有免费额度，但有以下限制:
 认证错误
 ----------
 
-**症状**: 发生API密钥相关错误
+**症状**：发生API密钥相关错误
 
-**检查事项**:
+**检查事项**：
 
 1. 确认API密钥配置正确
 2. 确认API密钥在Google AI Studio上有效
@@ -612,9 +612,9 @@ Google AI API有免费额度，但有以下限制:
 速率限制错误
 ------------
 
-**症状**: 发生"429 Resource has been exhausted"错误
+**症状**：发生“429 Resource has been exhausted”错误
 
-**解决方法**:
+**解决方法**：
 
 1. 在 ``fess_config.properties`` 中减少并发请求数::
 
@@ -626,18 +626,18 @@ Google AI API有免费额度，但有以下限制:
 区域限制
 --------------
 
-**症状**: 服务不可用错误
+**症状**：服务不可用错误
 
-**检查事项**:
+**检查事项**：
 
 Google AI API仅在部分地区可用。请查阅Google文档确认支持的地区。
 
 超时
 ------------
 
-**症状**: 请求超时
+**症状**：请求超时
 
-**解决方法**:
+**解决方法**：
 
 1. 延长超时时间::
 
@@ -650,7 +650,7 @@ Google AI API仅在部分地区可用。请查阅Google文档确认支持的地�
 
 调查问题时，可调整 |Fess| 日志级别输出Gemini相关的详细日志。
 
-``app/WEB-INF/classes/log4j2.xml``:
+``app/WEB-INF/classes/log4j2.xml``：
 
 ::
 
@@ -661,10 +661,10 @@ Google AI API仅在部分地区可用。请查阅Google文档确认支持的地�
 
 使用Google AI API时，请注意以下安全事项。
 
-1. **数据隐私**: 搜索结果内容会发送到Google服务器
-2. **API密钥管理**: 密钥泄露会导致未授权使用
-3. **合规性**: 包含机密数据时，请确认组织政策
-4. **使用条款**: 遵守Google使用条款和可接受使用政策
+1. **数据隐私**：搜索结果内容会发送到Google服务器
+2. **API密钥管理**：密钥泄露会导致未授权使用
+3. **合规性**：包含机密数据时，请确认组织政策
+4. **使用条款**：遵守Google使用条款和可接受使用政策
 
 参考信息
 ========

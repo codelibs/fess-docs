@@ -15,7 +15,7 @@
 --------
 
 ``query.track.total.hits`` 的默认值为 ``10000``\ 。
-因此，当搜索结果超过 10,000 条时，搜索结果页面会显示"大约 10,000 条以上"。
+因此，当搜索结果超过 10,000 条时，搜索结果页面会显示“大约 10,000 条以上”。
 这是 OpenSearch 将统计精确总命中数的上限限制为 ``query.track.total.hits`` 的值，以降低大规模搜索对性能影响的默认配置。
 
 搜索示例
@@ -34,7 +34,7 @@
     query.track.total.hits=100000
 
 上述示例可获取最多 100,000 条的准确命中数量。
-显示"约 N 条以上"的阈值也会随此配置值联动变化。
+显示“大约 N 条以上”的阈值也会随此配置值联动变化。
 但设置较大的值可能会影响性能。
 
 .. warning::
@@ -54,7 +54,7 @@
 
     搜索 引擎
 
-上述示例将搜索同时包含"搜索"和"引擎"的文档。
+上述示例将搜索同时包含“搜索”和“引擎”的文档。
 
 OR 搜索
 -------
@@ -68,7 +68,7 @@ OR 搜索
 NOT 搜索
 --------
 
-要排除特定关键词，请在关键词前添加 ``-`` (减号)。
+要排除特定关键词，请在关键词前添加 ``-`` （减号）。
 
 ::
 
@@ -95,16 +95,16 @@ NOT 搜索
 
 主要字段：
 
-- ``title``: 文档标题
-- ``content``: 文档正文
-- ``url``: 文档 URL
-- ``filetype``: 文件类型（例：pdf, html, doc）
-- ``label``: 标签（分类）
+- ``title``：文档标题
+- ``content``：文档正文
+- ``url``：文档 URL
+- ``filetype``：文件类型（例：pdf, html, doc）
+- ``label``：标签（分类）
 - ``mimetype``: MIME 类型（例：text/html, application/pdf）
-- ``filename``: 文件名
-- ``host``: 主机名
-- ``site``: 站点（主机名与路径的组合）
-- ``lang``: 语言
+- ``filename``：文件名
+- ``host``：主机名
+- ``site``：站点（主机名与路径的组合）
+- ``lang``：语言
 
 可搜索的字段可在 ``fess_config.properties`` 的 ``query.additional.search.fields`` 中追加。
 
@@ -114,7 +114,7 @@ NOT 搜索
 可以使用通配符进行搜索。
 
 - ``*``: 0个或多个任意字符
-- ``?``: 任意单个字符
+- ``?``：任意单个字符
 
 ::
 
@@ -124,7 +124,7 @@ NOT 搜索
 模糊搜索
 --------
 
-可以使用模糊搜索处理拼写错误或表记差异。
+可以使用模糊搜索处理拼写错误或写法差异。
 默认情况下，对4个字符以上的关键词，在正常搜索的基础上会额外执行模糊搜索查询。
 
 ::
@@ -170,9 +170,9 @@ NOT 搜索
     query.highlight.fragment.size=60
     query.highlight.number.of.fragments=2
 
-- ``query.highlight.tag.pre`` / ``query.highlight.tag.post``: 包裹高亮部分的标签（默认：``<strong>`` / ``</strong>``）
-- ``query.highlight.fragment.size``: 高亮片段（Fragment）的字符数（默认：``60``）
-- ``query.highlight.number.of.fragments``: 显示的最大片段数（默认：``2``）
+- ``query.highlight.tag.pre`` / ``query.highlight.tag.post``：包裹高亮部分的标签（默认：``<strong>`` / ``</strong>``）
+- ``query.highlight.fragment.size``：高亮片段（Fragment）的字符数（默认：``60``）
+- ``query.highlight.number.of.fragments``：显示的最大片段数（默认：``2``）
 
 作为摘要（Snippet）高亮的目标字段，可通过 ``query.highlight.content.description.fields``\ （默认：``hl_content,digest``）指定。
 
@@ -182,7 +182,7 @@ NOT 搜索
 在搜索框中输入字符时会显示建议（输入补全）。
 建议基于过去的搜索关键词和热门搜索关键词生成。
 
-可在管理页面的"通用"设置中启用/禁用建议功能。
+可在管理页面的“通用”设置中启用/禁用建议功能。
 
 搜索日志
 ========

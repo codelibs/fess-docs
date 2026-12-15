@@ -10,7 +10,7 @@
 |image0|
 
 操作方法
-======
+========
 
 重新索引
 ------------
@@ -25,13 +25,13 @@
 更新别名
 ::::::::::::
 
-启用后,可以在重新索引完成后,将分配给现有索引的 fess.search 和 fess.update 别名重新指向新索引。
+启用后，可以在重新索引完成后，将分配给现有索引的 fess.search 和 fess.update 别名重新指向新索引。
 
 
 重置字典
 :::::::::
 
-启用后,可以重置字典配置。
+启用后，可以重置字典配置。
 
 当 ``search_engine.type`` 为 ``vanilla`` 或 ``aws`` 时，不显示此项。
 
@@ -39,13 +39,13 @@
 分片数
 ::::::::
 
-可以指定 OpenSearch 的分片数(index.number_of_shards)。
+可以指定 OpenSearch 的分片数（index.number_of_shards）。
 
 
 最大副本数
 :::::::::::
 
-可以指定 OpenSearch 的最大副本数(index.auto_expand_replicas)。
+可以指定 OpenSearch 的最大副本数（index.auto_expand_replicas）。
 
 
 重建配置索引
@@ -70,7 +70,7 @@
 重新加载文档索引
 --------------------------
 
-为了反映索引配置,可以重新加载文档索引。
+为了反映索引配置，可以重新加载文档索引。
 使词典的更改在搜索中生效时也使用此功能：先将已保存的词典写入 OpenSearch 中的文件，然后关闭并重新打开
 ``fess.update`` 别名所指向的索引。索引关闭期间无法搜索该索引。详情请参见
 :ref:`dict-apply-changes`\ 。
@@ -81,7 +81,7 @@
 爬虫索引
 ----------------
 
-可以删除 fess_crawler 索引(爬网信息)。
+可以删除 fess_crawler 索引（爬网信息）。
 请勿在爬虫运行期间执行。
 
 

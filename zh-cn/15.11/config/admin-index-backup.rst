@@ -50,9 +50,9 @@
 
 首先，配置用于保存备份数据的仓库。
 
-**文件系统仓库:**
+**文件系统仓库：**
 
-1. 在 OpenSearch 配置文件 (``opensearch.yml``) 中添加仓库路径。
+1. 在 OpenSearch 配置文件（``opensearch.yml``）中添加仓库路径。
 
 ::
 
@@ -76,7 +76,7 @@
 .. note::
    |Fess| 默认连接 9200 端口的 OpenSearch（ZIP 版为 ``bin/fess.in.sh`` 中的 ``SEARCH_ENGINE_HTTP_URL`` ，软件包版为环境配置文件 ``/etc/sysconfig/fess`` （RPM）或 ``/etc/default/fess`` （DEB））。如果 OpenSearch 监听其他端口，请相应替换端口号。
 
-**AWS S3仓库:**
+**AWS S3 仓库：**
 
 将 S3 作为备份目标时，请安装并配置 ``repository-s3`` 插件。
 
@@ -305,7 +305,7 @@
      - 缩略图（按需备份）
 
 .. note::
-   RPM/DEB 软件包版中，``/etc/fess/`` 目录除 ``fess_config.properties`` 外，还存放有 ``fess_env_crawler.properties`` 等 ``fess_env_*.properties`` 配置文件。建议备份整个 ``/etc/fess/`` 目录。\ ``system.properties`` 在管理界面的"系统 > 通用"中保存设置时，将以 ``/etc/fess/system.properties`` 的形式创建或更新。
+   RPM/DEB 软件包版中，``/etc/fess/`` 目录除 ``fess_config.properties`` 外，还存放有 ``fess_env_crawler.properties`` 等 ``fess_env_*.properties`` 配置文件。建议备份整个 ``/etc/fess/`` 目录。\ ``system.properties`` 在管理界面的“系统 > 通用”中保存设置时，将以 ``/etc/fess/system.properties`` 的形式创建或更新。
 
 配置文件备份示例
 ----------------------------
@@ -334,7 +334,7 @@
 ==========
 
 迁移到其他环境的步骤
-------------------
+--------------------
 
 1. **在迁移源创建备份**
 
@@ -442,4 +442,4 @@
 
 - `快照功能 <https://opensearch.org/docs/latest/tuning-your-cluster/availability-and-recovery/snapshots/index/>`_
 - `仓库配置 <https://opensearch.org/docs/latest/tuning-your-cluster/availability-and-recovery/snapshots/snapshot-restore/>`_
-- `S3仓库 <https://opensearch.org/docs/latest/install-and-configure/install-opensearch/plugins/#s3-repository>`_
+- `S3 仓库 <https://opensearch.org/docs/latest/install-and-configure/install-opensearch/plugins/#s3-repository>`_

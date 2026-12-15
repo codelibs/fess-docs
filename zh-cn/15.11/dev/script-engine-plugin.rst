@@ -10,7 +10,7 @@
 基本实现
 ========
 
-实现 ``ScriptEngine`` 接口:
+实现 ``ScriptEngine`` 接口：
 
 .. code-block:: java
 
@@ -28,7 +28,7 @@
 
         @Override
         public Object evaluate(String script, Map<String, Object> params) {
-            // 脚本评估逻辑
+            // 脚本求值逻辑
             return executeScript(script, params);
         }
     }
@@ -46,7 +46,7 @@
 使用示例
 ========
 
-在管理界面中选择脚本类型:
+在管理界面中选择脚本类型：
 
 ::
 

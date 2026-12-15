@@ -69,7 +69,7 @@ HTTP 方法            GET
    * - ``value``
      - 标签的值。将此值指定为 :doc:`api-search` 的 ``fields.label`` 参数，可按该标签筛选搜索结果。
 
-表: 响应字段
+表：响应字段
 
 使用示例
 ========
@@ -99,4 +99,4 @@ HTTP 方法            GET
    * - 500 Internal Server Error
      - 发生服务器内部错误时。\ ``error.code`` 为 ``internal_error``\ 。
 
-表: 错误响应
+表：错误响应

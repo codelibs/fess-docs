@@ -110,11 +110,8 @@ RelatedContent API是用于管理 |Fess| 相关内容的API。
 
    ``settings`` 的各元素以及单个获取端点返回的 ``setting`` 对象中，包含所存储实体的字段原始值。除
    ``term``、``content``、``sort_order``、``virtual_host`` 之外，审计字段
-   ``created_by``、``created_time``、``updated_by``、``updated_time`` 以及
-   乐观锁字段 ``version_no`` 也会一并返回。\ ``created_time`` 和
-   ``updated_time`` 以自纪元以来的毫秒数（数值）表示。未设置（null）的字段
-   将从响应中省略。此外，所有响应的 ``response`` 对象中始终包含表示
-   产品版本的 ``version``\ （详情请参阅 :doc:`api-admin-overview`）。
+   ``created_by``、``created_time``、``updated_by``、``updated_time`` 以及乐观锁字段 ``version_no`` 也会一并返回。\ ``created_time`` 和
+   ``updated_time`` 以自纪元以来的毫秒数（数值）表示。未设置（null）的字段将从响应中省略。此外，所有响应的 ``response`` 对象中始终包含表示产品版本的 ``version``\ （详情请参阅 :doc:`api-admin-overview`）。
 
 获取相关内容
 ============
@@ -285,8 +282,7 @@ RelatedContent API是用于管理 |Fess| 相关内容的API。
 .. note::
 
    即使在请求体中包含 ``created_by``、``created_time``、``updated_by``、
-   ``updated_time`` 等审计字段以及 ``crud_mode``，由于这些字段在服务器端
-   自动设置，因此会被忽略。创建或更新时无需指定这些字段。
+   ``updated_time`` 等审计字段以及 ``crud_mode``，由于这些字段在服务器端自动设置，因此会被忽略。创建或更新时无需指定这些字段。
 
 删除相关内容
 ============

@@ -15,22 +15,22 @@ OpenAI是提供GPT-4等高性能大型语言模型（LLM）的云服务。
 主要特点
 --------
 
-- **高质量回答**: 最先进的GPT模型提供高精度回答生成
-- **可扩展性**: 云服务易于扩展
-- **持续改进**: 模型定期更新提升性能
-- **丰富功能**: 支持文本生成、摘要、翻译等多种任务
+- **高质量回答**：最先进的GPT模型提供高精度回答生成
+- **可扩展性**：云服务易于扩展
+- **持续改进**：模型定期更新提升性能
+- **丰富功能**：支持文本生成、摘要、翻译等多种任务
 
 支持的模型
 ----------
 
-OpenAI可用的主要模型:
+OpenAI可用的主要模型：
 
 - ``gpt-5`` - 最新高性能模型
 - ``gpt-5-mini`` - GPT-5的轻量版（成本效益高）
 - ``gpt-4o`` - 高性能多模态模型
 - ``gpt-4o-mini`` - GPT-4o的轻量版
-- ``o3-mini`` - 推理特化的轻量模型
-- ``o4-mini`` - 下一代推理特化轻量模型
+- ``o3-mini`` - 专为推理优化的轻量模型
+- ``o4-mini`` - 下一代专为推理优化的轻量模型
 
 .. note::
    可用模型的最新信息请查阅 `OpenAI Models <https://platform.openai.com/docs/models>`__
@@ -43,21 +43,21 @@ OpenAI可用的主要模型:
 
 使用OpenAI前，请准备以下内容。
 
-1. **OpenAI账户**: 在 `https://platform.openai.com/ <https://platform.openai.com/>`__ 创建账户
-2. **API密钥**: 在OpenAI仪表板生成API密钥
-3. **计费设置**: API使用会产生费用，需设置计费信息
+1. **OpenAI账户**：在 `https://platform.openai.com/ <https://platform.openai.com/>`__ 创建账户
+2. **API密钥**：在OpenAI仪表板生成API密钥
+3. **计费设置**：API使用会产生费用，需设置计费信息
 
 获取API密钥
 -----------
 
 1. 登录 `OpenAI Platform <https://platform.openai.com/>`__
-2. 转到"API keys"部分
-3. 点击"Create new secret key"
+2. 转到“API keys”部分
+3. 点击“Create new secret key”
 4. 输入密钥名称并创建
 5. 安全保存显示的密钥（只显示一次）
 
 .. warning::
-   API密钥是机密信息。请注意以下几点:
+   API密钥是机密信息。请注意以下几点：
 
    - 不要提交到版本管理系统
    - 不要在日志中输出
@@ -89,7 +89,7 @@ OpenAI集成功能以插件形式提供。使用前需要安装 ``fess-llm-opena
 最小配置
 --------
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/conf/fess_config.properties``：
 
 ::
 
@@ -102,7 +102,7 @@ OpenAI集成功能以插件形式提供。使用前需要安装 ``fess-llm-opena
     # 使用的模型
     rag.llm.openai.model=gpt-5-mini
 
-``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）:
+``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）：
 
 ::
 
@@ -112,7 +112,7 @@ OpenAI集成功能以插件形式提供。使用前需要安装 ``fess-llm-opena
 推荐配置（生产环境）
 --------------------
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/conf/fess_config.properties``：
 
 ::
 
@@ -134,7 +134,7 @@ OpenAI集成功能以插件形式提供。使用前需要安装 ``fess-llm-opena
     # 并发请求数限制
     rag.llm.openai.max.concurrent.requests=5
 
-``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）:
+``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）：
 
 ::
 
@@ -195,7 +195,7 @@ OpenAI客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
      - ``4``
      - fess_config.properties
    * - ``rag.llm.openai.retry.max``
-     - HTTP重试的最大尝试次数（``429`` 及 ``5xx`` 系错误时）
+     - HTTP重试的最大尝试次数（``429`` 及 ``5xx`` 类错误时）
      - ``10``
      - fess_config.properties
    * - ``rag.llm.openai.retry.base.delay.ms``
@@ -235,7 +235,7 @@ OpenAI客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
      - ``false``
      - fess_config.properties
 
-提示词类型别配置
+按提示词类型配置
 ======================
 
 |Fess| 中可以按提示词类型分别设置参数。配置在 ``fess_config.properties`` 中进行。
@@ -243,16 +243,16 @@ OpenAI客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
 配置模式
 ------------
 
-按提示词类型的配置以如下模式指定:
+按提示词类型的配置以如下模式指定：
 
-- ``rag.llm.openai.{promptType}.temperature`` - 生成随机性（0.0〜2.0）。推理模型（o1/o3/o4/gpt-5系列）会忽略此设置
+- ``rag.llm.openai.{promptType}.temperature`` - 生成随机性（0.0～2.0）。推理模型（o1/o3/o4/gpt-5系列）会忽略此设置
 - ``rag.llm.openai.{promptType}.max.tokens`` - 最大token数
-- ``rag.llm.openai.{promptType}.context.max.chars`` - 上下文最大字符数（默认值: answer/summary为 ``16000``，其他为 ``10000``）
+- ``rag.llm.openai.{promptType}.context.max.chars`` - 上下文最大字符数（默认值：answer/summary为 ``16000``，其他为 ``10000``）
 
 提示词类型
 ----------------
 
-可用的提示词类型:
+可用的提示词类型：
 
 .. list-table::
    :header-rows: 1
@@ -336,7 +336,7 @@ OpenAI客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
      - 查询再生成
 
 配置示例
-------
+--------
 
 ::
 
@@ -355,7 +355,7 @@ OpenAI客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
 重试行为
 ========
 
-对OpenAI API的请求会针对以下HTTP状态码自动重试:
+对OpenAI API的请求会针对以下HTTP状态码自动重试：
 
 - ``429`` Too Many Requests（速率限制）
 - ``500`` Internal Server Error
@@ -367,7 +367,7 @@ OpenAI客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
 当服务器返回 ``Retry-After`` 头（整数秒，最大限制为 ``600`` 秒）时，该值优先于指数退避使用。这遵循OpenAI官方指南。
 
 需要注意， ``IOException`` （连接超时、套接字重置、DNS失败）不会被重试。因为请求可能已到达服务器，重试可能导致重复计费。
-对于流式请求，仅初次连接是重试对象，响应主体接收开始后发生的错误会立即向上传播。
+对于流式请求，仅初次连接会被重试，响应主体接收开始后发生的错误会立即向上传播。
 
 .. note::
    在默认配置（最多10次、基准2秒）的最坏情况下，9次重试的退避总和为 ``2 + 4 + 8 + ... + 512 ≈ 1022秒（约17分钟）``\ 。在每次都返回 ``Retry-After`` （最大600秒）的场景下，最坏情况会膨胀到 ``9 × 600秒 = 90分钟``\ 。如需更严格地控制延迟，请将 ``rag.llm.openai.retry.max`` 设置得小一些。
@@ -406,12 +406,12 @@ OpenAI官方端点（ ``https://api.openai.com`` ）通过 ``Authorization: Bear
 使用o1/o3/o4系列或gpt-5系列推理模型时，|Fess| 会自动使用OpenAI API的 ``max_completion_tokens`` 参数代替 ``max_tokens``\ 。无需额外更改配置。
 
 .. note::
-   推理模型（o1/o3/o4/gpt-5系列）会忽略 ``temperature`` 设置，使用固定值（1）。此外，使用推理模型时，默认的 ``max_tokens`` 会乘以 ``reasoning.token.multiplier``\ （默认值: 4）。
+   推理模型（o1/o3/o4/gpt-5系列）会忽略 ``temperature`` 设置，使用固定值（1）。此外，使用推理模型时，默认的 ``max_tokens`` 会乘以 ``reasoning.token.multiplier``\ （默认值：4）。
 
 推理模型的附加参数
 ----------------------------
 
-使用推理模型时，可在 ``fess_config.properties`` 中设置以下附加参数:
+使用推理模型时，可在 ``fess_config.properties`` 中设置以下附加参数：
 
 .. list-table::
    :header-rows: 1
@@ -424,19 +424,19 @@ OpenAI官方端点（ ``https://api.openai.com`` ）通过 ``Authorization: Bear
      - o系列模型的推理effort设置（``low``、``medium``、``high``）
      - ``low``\ （intent/evaluation/docnotfound/unclear/noresults/queryregeneration），未设置（其他）
    * - ``rag.llm.openai.{promptType}.top.p``
-     - token选择的概率阈值（0.0〜1.0）
+     - token选择的概率阈值（0.0～1.0）
      - （未设置）
    * - ``rag.llm.openai.{promptType}.frequency.penalty``
-     - 频率惩罚（-2.0〜2.0）
+     - 频率惩罚（-2.0～2.0）
      - （未设置）
    * - ``rag.llm.openai.{promptType}.presence.penalty``
-     - 存在惩罚（-2.0〜2.0）
+     - 存在惩罚（-2.0～2.0）
      - （未设置）
 
 ``{promptType}`` 可以是 ``intent``、``evaluation``、``answer``、``summary`` 等提示词类型。
 
 配置示例
-------
+--------
 
 ::
 
@@ -481,9 +481,9 @@ overlay 文件 ``compose-openai.yaml``\ 。最小步骤：
 - ``FESS_PLUGINS=fess-llm-openai:15.11.0`` 让容器的 ``run.sh`` 自动下载并安装插件到 ``app/WEB-INF/plugin/``
 - ``-Dfess.config.rag.chat.enabled=true`` 启用 AI 搜索模式
 - 环境变量 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 设置 API 密钥，``-Dfess.config.rag.llm.openai.model=...`` 选择模型
-- ``-Dfess.system.rag.llm.name=openai`` 仅在 OpenSearch 尚未保存值的首次启动时作为默认值生效。启动后也可在管理界面"系统 > 全局设置"的 RAG 区段进行修改
+- ``-Dfess.system.rag.llm.name=openai`` 仅在 OpenSearch 尚未保存值的首次启动时作为默认值生效。启动后也可在管理界面“系统 > 通用”的 RAG 区段进行修改
 
-如果通过代理访问互联网，请通过 ``FESS_JAVA_OPTS`` 指定 |Fess| 的 ``http.proxy.*`` 配置（参见后述"通过 HTTP 代理使用"一节）。
+如果通过代理访问互联网，请通过 ``FESS_JAVA_OPTS`` 指定 |Fess| 的 ``http.proxy.*`` 配置（参见后述“通过 HTTP 代理使用”一节）。
 
 systemd环境
 -----------
@@ -567,7 +567,7 @@ OpenAI客户端会共享 |Fess| 整体的HTTP代理配置。请在 ``fess_config
      - 高
      - 均衡用途（推荐）
    * - ``gpt-4o-mini``
-     - 低〜中
+     - 低～中
      - 高
      - 成本优先的用途
    * - ``gpt-5``
@@ -575,7 +575,7 @@ OpenAI客户端会共享 |Fess| 整体的HTTP代理配置。请在 ``fess_config
      - 最高
      - 复杂推理、需要高质量
    * - ``gpt-4o``
-     - 中〜高
+     - 中～高
      - 最高
      - 需要多模态支持
    * - ``o3-mini`` / ``o4-mini``
@@ -606,12 +606,12 @@ OpenAI API按使用量计费。
 OpenAI Tier限制
 ------------------
 
-OpenAI API端的限制因账户Tier而异:
+OpenAI API端的限制因账户Tier而异：
 
-- **Free**: 3 RPM（请求/分钟）
-- **Tier 1**: 500 RPM
-- **Tier 2**: 5,000 RPM
-- **Tier 3+**: 更高限制
+- **Free**：3 RPM（请求/分钟）
+- **Tier 1**：500 RPM
+- **Tier 2**：5,000 RPM
+- **Tier 3+**：更高限制
 
 请根据OpenAI账户Tier适当调整 ``rag.llm.openai.max.concurrent.requests``\ 。
 
@@ -621,9 +621,9 @@ OpenAI API端的限制因账户Tier而异:
 认证错误
 ----------
 
-**症状**: 发生"401 Unauthorized"错误
+**症状**：发生“401 Unauthorized”错误
 
-**检查事项**:
+**检查事项**：
 
 1. 确认API密钥配置正确
 2. 确认API密钥有效（在OpenAI仪表板确认）
@@ -632,9 +632,9 @@ OpenAI API端的限制因账户Tier而异:
 速率限制错误
 ------------
 
-**症状**: 发生"429 Too Many Requests"错误
+**症状**：发生“429 Too Many Requests”错误
 
-**解决方法**:
+**解决方法**：
 
 1. 减小 ``rag.llm.openai.max.concurrent.requests`` 的值::
 
@@ -645,9 +645,9 @@ OpenAI API端的限制因账户Tier而异:
 配额超限
 --------
 
-**症状**: "You exceeded your current quota"错误
+**症状**：“You exceeded your current quota”错误
 
-**解决方法**:
+**解决方法**：
 
 1. 在OpenAI仪表板确认使用量
 2. 检查计费设置，必要时提高上限
@@ -655,9 +655,9 @@ OpenAI API端的限制因账户Tier而异:
 超时
 ----
 
-**症状**: 请求超时
+**症状**：请求超时
 
-**解决方法**:
+**解决方法**：
 
 1. 延长超时时间::
 
@@ -670,7 +670,7 @@ OpenAI API端的限制因账户Tier而异:
 
 调查问题时，可调整 |Fess| 日志级别输出OpenAI相关的详细日志。
 
-``app/WEB-INF/classes/log4j2.xml``:
+``app/WEB-INF/classes/log4j2.xml``：
 
 ::
 
@@ -681,10 +681,10 @@ OpenAI API端的限制因账户Tier而异:
 
 使用OpenAI API时，请注意以下安全事项。
 
-1. **数据隐私**: 搜索结果内容会发送到OpenAI服务器
-2. **API密钥管理**: 密钥泄露会导致未授权使用
-3. **合规性**: 包含机密数据时，请确认组织政策
-4. **使用政策**: 遵守OpenAI使用条款
+1. **数据隐私**：搜索结果内容会发送到OpenAI服务器
+2. **API密钥管理**：密钥泄露会导致未授权使用
+3. **合规性**：包含机密数据时，请确认组织政策
+4. **使用政策**：遵守OpenAI使用条款
 
 参考信息
 ========

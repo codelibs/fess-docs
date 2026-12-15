@@ -6,8 +6,7 @@
 ====
 
 通过 |Fess| 的插件系统，可以扩展核心功能。
-插件以 JAR 文件的形式分发，添加到类路径后，会由 DI 容器（Lasta Di）
-加载其中的组件，并注册到相应的工厂或管理器中。
+插件以 JAR 文件的形式分发，添加到类路径后，会由 DI 容器（Lasta Di）加载其中的组件，并注册到相应的工厂或管理器中。
 
 插件类型
 ========
@@ -62,8 +61,7 @@
 --------
 
 以数据存储插件的实现模板
-`fess-ds-example <https://github.com/codelibs/fess-ds-example>`__ 为例，
-插件由"实现类"和"DI 注册文件"构成：
+`fess-ds-example <https://github.com/codelibs/fess-ds-example>`__ 为例，插件由"实现类"和"DI 注册文件"构成：
 
 ::
 
@@ -79,8 +77,7 @@ pom.xml示例
 -----------
 
 插件以 ``fess-parent`` 作为父 POM，构建为 jar。\ ``fess``、``opensearch``
-等在运行时由 |Fess| 本体提供的库，需以 ``provided`` 作用域声明。版本号
-及构建配置（格式化工具、许可证头等）均从父 POM 继承。
+等在运行时由 |Fess| 本体提供的库，需以 ``provided`` 作用域声明。版本号及构建配置（格式化工具、许可证头等）均从父 POM 继承。
 
 .. code-block:: xml
 
@@ -129,8 +126,7 @@ pom.xml示例
 DI容器注册
 ----------
 
-插件通过文件名以 ``++`` 结尾的 DI 配置文件（如 ``fess_ds++.xml``）来
-注册组件。Lasta Di 会将在类路径中找到的带 ``++`` 的文件，自动合并到
+插件通过文件名以 ``++`` 结尾的 DI 配置文件（如 ``fess_ds++.xml``）来注册组件。Lasta Di 会将在类路径中找到的带 ``++`` 的文件，自动合并到
 |Fess| 本体对应的配置文件中（本例中为 ``fess_ds.xml``）。借助这一机
 制，插件无需修改 |Fess| 本体的文件，即可添加自身的组件。
 
@@ -152,8 +148,7 @@ DI容器注册
 组件初始化
 ----------
 
-``<postConstruct name="register">`` 是 Lasta Di 的生命周期设置，用于
-指定组件生成后要调用的方法。对于数据存储而言，会调用
+``<postConstruct name="register">`` 是 Lasta Di 的生命周期设置，用于指定组件生成后要调用的方法。对于数据存储而言，会调用
 ``AbstractDataStore`` 所具有的 ``register()`` 方法，将自身注册到
 ``DataStoreFactory`` 中：
 
@@ -230,10 +225,8 @@ DI容器注册
 获取参数和FessConfig
 --------------------
 
-在数据存储的 ``storeData()`` 中，可从 ``DataStoreParams`` 获取在管理
-界面中设置的参数。获取值时请使用 ``getAsString()``\ （由于
-``DataStoreParams`` 并未实现 ``Map`` 接口，``get()`` 不会返回字符
-串）。此外，|Fess| 的配置值可通过 ``ComponentUtil.getFessConfig()``
+在数据存储的 ``storeData()`` 中，可从 ``DataStoreParams`` 获取在管理界面中设置的参数。获取值时请使用 ``getAsString()``\ （由于
+``DataStoreParams`` 并未实现 ``Map`` 接口，``get()`` 不会返回字符串）。此外，|Fess| 的配置值可通过 ``ComponentUtil.getFessConfig()``
 获取：
 
 .. code-block:: java
@@ -260,8 +253,7 @@ DI容器注册
         }
     }
 
-关于 ``storeData()`` 的详细实现方法（数据获取、脚本求值、索引注册的
-流程），请参考 :doc:`datastore-plugin`。
+关于 ``storeData()`` 的详细实现方法（数据获取、脚本求值、索引注册的流程），请参考 :doc:`datastore-plugin`。
 
 构建与安装
 ==========

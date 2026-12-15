@@ -54,11 +54,11 @@
      - :ref:`rank-fusion-engine`
    * - 语义搜索
      - 15.8
-     - ``content_chunker.search.enabled=true`` (``system.properties``)
+     - ``content_chunker.search.enabled=true`` （``system.properties``）
      - :doc:`search-semantic`
    * - 内容分块
      - 15.8
-     - ``content_chunker.enabled=true`` (``system.properties``)
+     - ``content_chunker.enabled=true`` （``system.properties``）
      - :doc:`search-semantic`
    * - AI 搜索模式（RAG）
      - 15.5
@@ -77,5 +77,5 @@
 联系方式
 ==========
 
-- 论坛： https://discuss.codelibs.org/c/FessEN/
-- GitHub Issues： https://github.com/codelibs/fess/issues
+- 论坛：https://discuss.codelibs.org/c/FessEN/
+- GitHub Issues：https://github.com/codelibs/fess/issues

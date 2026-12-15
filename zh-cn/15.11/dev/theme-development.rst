@@ -6,21 +6,17 @@
 ====
 
 在 |Fess| 15.9 中，搜索界面始终是主题。主题是使用
-``/api/v2/*`` API 的独立 SPA（单页应用程序）。主题以 ZIP 文件的形式
-分发，从管理界面上传后在管理界面中启用。未选择任何主题时， |Fess|
+``/api/v2/*`` API 的独立 SPA（单页应用程序）。主题以 ZIP 文件的形式分发，从管理界面上传后在管理界面中启用。未选择任何主题时，|Fess|
 使用其内置的主题 ``bootstrap`` 。
 
-要更改搜索界面的外观，可以安装其他主题（参见 :doc:`../admin/theme-guide` ），
-也可以自行制作：最快捷的方法是复制内置主题并修改副本，具体步骤参见
+要更改搜索界面的外观，可以安装其他主题（参见 :doc:`../admin/theme-guide` ），也可以自行制作：最快捷的方法是复制内置主题并修改副本，具体步骤参见
 `自定义内置主题`_ 。
 
 从零编写主题的方法，以及主题需要处理的 API 响应，请参见 :doc:`theme-tutorial` 。
 
 .. note::
 
-   以 ZIP 形式分发的主题可在 |Fess| 15.7 及以上版本中使用，并在 15.9 中成为默认的
-   搜索界面。替换搜索界面 JSP 的 JAR 主题插件已在 15.9 中删除；
-   参见 `JAR 主题插件（已在 15.9 中删除）`_ 。
+   以 ZIP 形式分发的主题可在 |Fess| 15.7 及以上版本中使用，并在 15.9 中成为默认的搜索界面。替换搜索界面 JSP 的 JAR 主题插件已在 15.9 中删除；参见 `JAR 主题插件（已在 15.9 中删除）`_ 。
 
 什么是主题
 ==========
@@ -49,8 +45,7 @@
 清单文件（theme.yml）
 ---------------------
 
-``theme.yml`` 是必须放置在 ZIP 根目录下的清单文件。以下是最小配置的
-示例。
+``theme.yml`` 是必须放置在 ZIP 根目录下的清单文件。以下是最小配置的示例。
 
 .. code-block:: yaml
 
@@ -89,8 +84,7 @@
    * - ``version``
      - 必需
      - 语义化版本格式（例如：``15.11.0``、``15.11.1-beta.1``）。按惯例
-       ``major.minor`` 与主题面向的 |Fess| 系列一致，这样仅凭版本就能知道
-       该主题是为哪个 |Fess| 准备的。
+       ``major.minor`` 与主题面向的 |Fess| 系列一致，这样仅凭版本就能知道该主题是为哪个 |Fess| 准备的。
    * - ``author``
      - 可选
      - 作者姓名。
@@ -115,8 +109,7 @@
      - SPA 的入口 HTML。默认值为 ``index.html``\ 。
    * - ``spaFallback``
      - 可选
-     - 已弃用。为保持兼容仍可指定，但不再读取：自 15.9 起，搜索界面的
-       路径始终返回入口 HTML。
+     - 已弃用。为保持兼容仍可指定，但不再读取：自 15.9 起，搜索界面的路径始终返回入口 HTML。
 
 .. note::
 
@@ -126,10 +119,7 @@
 
 .. note::
 
-   用于预览的缩略图，需以 ``thumbnail.png`` 这一固定文件名放置在主题的
-   根目录下（会显示在管理界面的主题列表中）。该图片并非通过清单文件的
-   字段来识别，而是通过文件名来识别。建议大小控制在 512KB 以内、
-   尺寸控制在 512×512 像素以内。
+   用于预览的缩略图，需以 ``thumbnail.png`` 这一固定文件名放置在主题的根目录下（会显示在管理界面的主题列表中）。该图片并非通过清单文件的字段来识别，而是通过文件名来识别。建议大小控制在 512KB 以内、尺寸控制在 512×512 像素以内。
 
 分发与 API
 ----------
@@ -140,23 +130,19 @@
   ``/profile``、``/cache``、``/chat`` 各个路径下都会返回入口 HTML
   （默认是 ``index.html``），此后的路由由 SPA 处理。自 15.9 起，无论
   ``spaFallback`` 如何设置都会这样处理；该字段不再被读取。
-- 错误也由主题渲染：请求失败时，浏览器会在所请求的 URL 上收到主题的
-  入口 HTML，并附带真实的 HTTP 状态码。
-- 管理界面（``/admin/*``）、``/api/*``、登录界面等不属于主题的处理
-  范围，而是由 |Fess| 本体处理。
+- 错误也由主题渲染：请求失败时，浏览器会在所请求的 URL 上收到主题的入口 HTML，并附带真实的 HTTP 状态码。
+- 管理界面（``/admin/*``）、``/api/*``、登录界面等不属于主题的处理范围，而是由 |Fess| 本体处理。
 - 入口 HTML 中的 ``{{themePath}}`` 在返回时会被替换为 ``themes/<name>`` 。
   在 ``index.html`` 中引用主题自身的文件时，请写成 ``{{themePath}}/assets/styles.css``
   这样的形式。由于页面中不直接写主题名，无论以什么名称安装，主题都会加载自身的文件。
 - 入口 HTML 在返回时附带 ``Content-Security-Policy`` 头，仅允许来自
   |Fess| 自身的脚本、样式、图片和连接（允许内联样式，不允许内联脚本）。
   因此，来自外部 CDN 的字体或脚本不会被加载；请将它们包含在主题中。
-- 入口 HTML 的 ``Content-Security-Policy`` 中包含 ``frame-ancestors 'none'``\ ，
-  并且还带有 ``X-Frame-Options: DENY`` 头，因此页面不会显示在其他页面的框架中。
+- 入口 HTML 的 ``Content-Security-Policy`` 中包含 ``frame-ancestors 'none'``\ ，并且还带有 ``X-Frame-Options: DENY`` 头，因此页面不会显示在其他页面的框架中。
   ``frame-ancestors`` 的值可以通过 ``fess_config.properties`` 中的
-  ``theme.index.frame.ancestors`` （默认值： ``'none'`` ）更改。设为空值时不再附加
+  ``theme.index.frame.ancestors`` （默认值：``'none'`` ）更改。设为空值时不再附加
   ``frame-ancestors`` （ ``X-Frame-Options: DENY`` 仍会附加）。在 ``frame-ancestors 'none'``
-  下，基于 WebKit 的浏览器（如 Safari）会将主题通过 ``blob:`` URL 显示的框架
-  （PDF 预览或缓存显示）显示为空白。要显示这些内容，请将该值设为空。
+  下，基于 WebKit 的浏览器（如 Safari）会将主题通过 ``blob:`` URL 显示的框架（PDF 预览或缓存显示）显示为空白。要显示这些内容，请将该值设为空。
 - 主题的 SPA 会通过 ``/api/v2/*`` API 获取搜索结果、聊天等数据。
 
 读取主题设置
@@ -185,8 +171,7 @@
 
 .. note::
 
-   ``theme.yml`` 必须放置在 ZIP 的根目录下。如果放在子目录中，
-   上传时将无法被识别。
+   ``theme.yml`` 必须放置在 ZIP 的根目录下。如果放在子目录中，上传时将无法被识别。
 
 发布
 ----
@@ -207,17 +192,15 @@
 1. 在管理界面打开"系统"→"主题"（``/admin/theme/``）。
 2. 上传创建好的 ZIP 文件。已公开的主题也可以在命令行用
    ``bin/fess-setup install theme <name>`` 安装，参见
-   :doc:`../install/fess-setup`\\ 。
+   :doc:`../install/fess-setup`\ 。
 3. 在列表页面的"默认主题"下拉菜单中选择目标主题，点击"设置"按钮启用。
 
 启用机制如下所述。
 
 - 点击"设置"按钮后，所选的主题名称会保存到系统属性 ``theme.default``
   中，成为系统整体的默认主题。
-- 如果使主题名称与虚拟主机的键一致，则仅在访问该虚拟主机时才会应用该
-  主题。由此可以按虚拟主机切换主题。
-- 如果直接更新了磁盘上的 ``themes/`` 目录，可以通过"重新加载"来重新
-  扫描。
+- 如果使主题名称与虚拟主机的键一致，则仅在访问该虚拟主机时才会应用该主题。由此可以按虚拟主机切换主题。
+- 如果直接更新了磁盘上的 ``themes/`` 目录，可以通过"重新加载"来重新扫描。
 
 .. note::
 
@@ -232,9 +215,7 @@
 --------------
 
 内置主题 ``bootstrap`` 位于 |Fess| 安装目录的 ``app/themes/bootstrap/``
-（RPM/DEB 软件包为 ``/usr/share/fess/app/themes/bootstrap/`` ）。请不要
-直接编辑它：升级时它会被替换，而且 ``bootstrap`` 这一名称为其保留，
-既无法删除，也无法通过上传替换。请以新名称复制后再修改。
+（RPM/DEB 软件包为 ``/usr/share/fess/app/themes/bootstrap/`` ）。请不要直接编辑它：升级时它会被替换，而且 ``bootstrap`` 这一名称为其保留，既无法删除，也无法通过上传替换。请以新名称复制后再修改。
 
 1. 复制该目录，例如复制为 ``mytheme`` ::
 
@@ -245,18 +226,17 @@
 
 3. 无需修改 ``index.html`` 。内置的 ``index.html`` 以 ``{{themePath}}/assets/...``
    引用样式表、徽标和脚本等自身的文件，|Fess| 在返回页面时会将 ``{{themePath}}``
-   替换为 ``themes/<name>`` （ ``theme.yml`` 中的 ``name`` ）。因此只需改名，副本就会
-   加载自身的文件。添加由 ``index.html`` 引用的文件时，也请将其 URL 写成
+   替换为 ``themes/<name>`` （ ``theme.yml`` 中的 ``name`` ）。因此只需改名，副本就会加载自身的文件。添加由 ``index.html`` 引用的文件时，也请将其 URL 写成
    ``{{themePath}}/assets/...`` 的形式。
 
 4. 进行修改：
 
-   - 配色和布局： ``assets/styles.css`` 。
-   - 徽标： ``assets/logo-head.png`` （页眉）和 ``assets/logo.png``
+   - 配色和布局：``assets/styles.css`` 。
+   - 徽标：``assets/logo-head.png`` （页眉）和 ``assets/logo.png``
      （搜索首页）。
    - 页脚（ ``footer.copyright_org`` ）等文本：每种语言一个的
      ``i18n/messages.<locale>.json`` 文件。
-   - 页面结构： ``index.html`` 。
+   - 页面结构：``index.html`` 。
 
 5. 将该目录打包为根目录下包含 ``theme.yml`` 的 ZIP，并在管理界面的
    "系统"→"主题"中上传::
@@ -286,15 +266,13 @@ JAR 主题插件种类，已在 |Fess| 15.9 中删除。15.9 不会展开 JAR �
 请将在 JAR 主题中所做的修改迁移到主题。
 
 - 搜索界面的配色、布局和徽标，可以复制内置主题后进行修改（参见 `自定义内置主题`_ ）。
-- 如果曾按虚拟主机更改外观，请安装与虚拟主机名同名的主题
-  （参见 :doc:`../config/security-virtual-host` ）。
+- 如果曾按虚拟主机更改外观，请安装与虚拟主机名同名的主题（参见 :doc:`../config/security-virtual-host` ）。
 - 登录界面（``/login/``）是所有虚拟主机共用的界面，无法通过主题更改。
 
 现有主题示例
 ============
 
-- `fess-themes <https://github.com/codelibs/fess-themes>`__ - 主题集
-  （收录了 ``codesearch``、``docsearch`` 等多个主题）
+- `fess-themes <https://github.com/codelibs/fess-themes>`__ - 主题集（收录了 ``codesearch``、``docsearch`` 等多个主题）
 
 参考信息
 ========

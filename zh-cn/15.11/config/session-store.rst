@@ -4,7 +4,7 @@
 
 .. note::
 
-   此功能为实验性（Experimental）功能，今后可能进行不兼容的变更或被删除（请参阅 :doc:`experimental-features` ）。如发现任何问题，请通过论坛等方式告知我们。
+   此功能为实验性（Experimental）功能，今后可能进行不兼容的变更或被删除（请参阅 :doc:`experimental-features`）。如发现任何问题，请通过论坛等方式告知我们。
 
 概述
 ====

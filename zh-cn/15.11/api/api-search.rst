@@ -56,7 +56,7 @@ HTTP 方法            GET
    * - ``facet.query``
      - 分面查询。可重复指定（数组）。
    * - ``facet.size``
-     - 返回的分面词最大数量（integer， ``>=1`` ）。与 ``facet.field`` 或 ``facet.query`` 一起指定时，小于等于 ``0`` 的值和不是整数的值会返回 ``invalid_request`` （HTTP 400）。超过 ``query.facet.fields.size.max`` （默认值 ``1000`` ）的值会被静默截断。
+     - 返回的分面词最大数量（integer，``>=1`` ）。与 ``facet.field`` 或 ``facet.query`` 一起指定时，小于等于 ``0`` 的值和不是整数的值会返回 ``invalid_request`` （HTTP 400）。超过 ``query.facet.fields.size.max`` （默认值 ``1000`` ）的值会被静默截断。
    * - ``facet.minDocCount``
      - 分面词所包含的最小文档数（integer）。与 ``facet.field`` 或 ``facet.query`` 一起指定时，不是整数的值会返回 ``invalid_request`` 。
    * - ``facet.sort``
@@ -68,7 +68,7 @@ HTTP 方法            GET
    * - ``geo.location.distance``
      - 距中心点的距离（例：\ ``10km``\ ）。
 
-表: 请求参数
+表：请求参数
 
 响应
 ----
@@ -187,7 +187,7 @@ HTTP 方法            GET
    * - ``permission_state``
      - 执行搜索的用户的组和角色权限是否已解析完毕（ ``RESOLVED`` 、 ``PENDING`` 、 ``FAILED`` ）。 ``PENDING`` （解析中）和 ``FAILED`` （失败，或仅部分解析）表示该用户拥有的权限少于应有的权限，搜索结果中可能缺少本应可见的文档。访客为 ``RESOLVED`` 。
 
-表: 响应字段
+表：响应字段
 
 .. note::
 
@@ -195,7 +195,7 @@ HTTP 方法            GET
 
 .. note::
 
-   ``partial`` 为 ``true``、 ``record_count`` 为 ``0`` 且 ``data`` 为空的结果，并不表示没有匹配的文档。当搜索引擎无法执行搜索时（例如已停止或无法连接），|Fess| 会以HTTP状态码200返回这种形式的响应；自带主题的搜索页面会将其显示为不完整的搜索，而不是错误。客户端在将0条命中视为“无搜索结果”之前，请先检查 ``partial``，并通过 :doc:`api-health` 确认搜索引擎是否可用：不可用期间， ``/api/v2/health`` 返回503。当搜索引擎因容量不足拒绝搜索，或索引已关闭时，返回的是下表中说明的503，而不是这种响应。
+   ``partial`` 为 ``true``、 ``record_count`` 为 ``0`` 且 ``data`` 为空的结果，并不表示没有匹配的文档。当搜索引擎无法执行搜索时（例如已停止或无法连接），|Fess| 会以HTTP状态码200返回这种形式的响应；自带主题的搜索页面会将其显示为不完整的搜索，而不是错误。客户端在将0条命中视为“无搜索结果”之前，请先检查 ``partial``，并通过 :doc:`api-health` 确认搜索引擎是否可用：不可用期间，``/api/v2/health`` 返回503。当搜索引擎因容量不足拒绝搜索，或索引已关闭时，返回的是下表中说明的503，而不是这种响应。
 
 错误响应
 --------
@@ -218,9 +218,9 @@ HTTP 方法            GET
    * - 503 Service Unavailable
      - 搜索引擎因处理能力不足而拒绝了此次搜索时（搜索引擎返回了 429 或 503）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 头。查询本身没有问题，请稍等片刻后重试。
 
-表: 错误响应
+表：错误响应
 
-全量文档获取（滚动搜索·NDJSON）
+全量文档获取（滚动搜索、NDJSON）
 ================================
 
 请求
@@ -242,7 +242,7 @@ HTTP 方法            GET
 
 因此，客户端必须检查最后一行的第一个键，以区分正常完成（\ ``data``\ ）还是服务器异常（\ ``error``\ ）。
 
-查询由 ``q`` 、 ``sort`` 、 ``lang`` 、 ``ex_q`` 、 ``fields.*`` 、 ``as.*`` 构建。 ``num`` 是每批从搜索引擎读取的条数，并不是整个流的上限。结果不会折叠， ``collapse_group`` 、 ``start`` 、 ``offset`` 、 ``track_total_hits`` 、 ``facet.*`` 、 ``geo.*`` 会被忽略。
+查询由 ``q`` 、 ``sort`` 、 ``lang`` 、 ``ex_q`` 、 ``fields.*`` 、 ``as.*`` 构建。 ``num`` 是每批从搜索引擎读取的条数，并不是整个流的上限。结果不会折叠，``collapse_group`` 、 ``start`` 、 ``offset`` 、 ``track_total_hits`` 、 ``facet.*`` 、 ``geo.*`` 会被忽略。
 滚动搜索默认是禁用的（``api.search.scroll=false``\ ）。禁用时返回 ``invalid_request``\ （400）。要启用它，请在 ``fess_config.properties`` 中设置 ``api.search.scroll=true``\ （参见 :doc:`../config/search-scroll`\ ）。
 
 请求参数
@@ -266,7 +266,7 @@ HTTP 方法            GET
    * - ``fields.label``
      - 按标签名过滤。可重复指定（数组）。属于通用 ``fields.<name>`` 系列参数（参见 ``GET /search``\ ）。
 
-表: 请求参数
+表：请求参数
 
 响应
 ----
@@ -299,7 +299,7 @@ HTTP 方法            GET
    * - 503 Service Unavailable
      - 搜索引擎无法处理该请求时（无法连接，或因处理能力不足而拒绝了请求）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 头。请求本身没有问题，请稍等片刻后重试。
 
-表: 错误响应
+表：错误响应
 
 相关主题
 ========
