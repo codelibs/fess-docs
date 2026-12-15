@@ -597,8 +597,8 @@ Página superior de búsqueda
 
 Describa el mensaje que se mostrará en la pantalla principal de búsqueda.
 
-Página de búsqueda avanzada (Advanced Search Page)
-::::::::::::::::::::::::::::::::::::::::::::::::::
+Página de búsqueda avanzada
+:::::::::::::::::::::::::::
 
 Describa el mensaje que se mostrará en la pantalla de búsqueda avanzada.
 
@@ -626,14 +626,14 @@ URL de webhook de Google Chat (Google Chat Webhook URLs)
 
 Especifica la URL del webhook para las notificaciones de Google Chat.
 
-Notificación de registro (Log Notification)
-:::::::::::::::::::::::::::::::::::::::::::
+Notificación de registro
+::::::::::::::::::::::::
 
 Especifica si se habilita la función de notificación de registro que captura automáticamente eventos de registro de nivel ERROR y WARN y envía notificaciones.
 Para más detalles, consulte :doc:`Configuración de notificaciones de registro <../config/admin-log-notification>`.
 
-Nivel de notificación de registro (Log Notification Level)
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Nivel de notificación de registro
+:::::::::::::::::::::::::::::::::
 
 Especifica el nivel de registro para las notificaciones de registro.
 Los eventos de registro en el nivel seleccionado y superiores serán notificados.
