@@ -438,7 +438,7 @@ Chaque élément possède ``value`` et ``label_key``.
      - Clé de libellé.
 
 Réponse d'erreur
-~~~~~~~~~~~~~~~~
+----------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Réponses d'erreur

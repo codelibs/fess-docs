@@ -136,7 +136,7 @@ Les détails de chaque élément de ``response`` sont les suivants.
      - :ref:`UserPayload <api-auth-userpayload>`. Présent uniquement si ``authenticated`` vaut ``true``.
 
 Réponse d'erreur
-~~~~~~~~~~~~~~~~
+----------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Réponses d'erreur
@@ -280,7 +280,7 @@ Les détails de chaque élément de ``response`` sont les suivants.
      - Renvoyé à ``true`` uniquement lorsque le mot de passe utilisé pour la connexion figure dans ``password.invalid.admin.passwords``. La session d'un utilisateur local ne peut rien faire d'autre tant que le mot de passe n'a pas été changé (voir :ref:`api-password-change-required`).
 
 Réponse d'erreur
-~~~~~~~~~~~~~~~~
+----------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Réponses d'erreur
@@ -348,7 +348,7 @@ Les détails de chaque élément de ``response`` sont les suivants.
      - Toujours ``true``. (Obligatoire)
 
 Réponse d'erreur
-~~~~~~~~~~~~~~~~
+----------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Réponses d'erreur
@@ -448,7 +448,7 @@ Les détails de chaque élément de ``response`` sont les suivants.
      - Toujours ``true``. La session courante a été invalidée côté serveur. La SPA doit rediriger vers la page de connexion pour obtenir une nouvelle session et un nouveau jeton CSRF. (Obligatoire)
 
 Réponse d'erreur
-~~~~~~~~~~~~~~~~
+----------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Réponses d'erreur

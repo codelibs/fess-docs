@@ -77,7 +77,7 @@ Les détails de chaque champ sont les suivants.
 Tableau : Champs de réponse
 
 Réponse d'erreur
-~~~~~~~~~~~~~~~~
+----------------
 
 Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP retournés par ce point de terminaison sont les suivants.
 
