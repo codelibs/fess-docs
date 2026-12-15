@@ -46,8 +46,8 @@ Activation depuis l'interface d'administration
 
 1. Connectez-vous à l'interface d'administration.
 2. Sélectionnez « Général » dans le menu « Système ».
-3. Activez la case à cocher « Log Notification ».
-4. Sélectionnez le niveau cible de notification dans « Log Notification Level » (``ERROR``, ``WARN``, ``INFO``, ``DEBUG``, ``TRACE``).
+3. Activez la case à cocher « Notification des journaux ».
+4. Sélectionnez le niveau cible de notification dans « Niveau de notification des journaux » (``ERROR``, ``WARN``, ``INFO``, ``DEBUG``, ``TRACE``).
 5. Cliquez sur le bouton « Mettre à jour ».
 
 .. note::
@@ -261,7 +261,7 @@ Les notifications ne sont pas envoyées
 
 1. **Vérifier l'activation**
 
-   Vérifiez que « Log Notification » est activée dans les paramètres « Général » de l'interface d'administration.
+   Vérifiez que « Notification des journaux » est activée dans les paramètres « Général » de l'interface d'administration.
 
 2. **Vérifier les destinataires**
 

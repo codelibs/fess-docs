@@ -597,8 +597,8 @@ Page d'accueil de la recherche
 
 Décrit le message à afficher sur l'écran d'accueil de recherche.
 
-Page de recherche avancée (Advanced Search Page)
-::::::::::::::::::::::::::::::::::::::::::::::::
+Page de recherche avancée
+:::::::::::::::::::::::::
 
 Décrit le message à afficher sur l'écran de recherche avancée.
 
@@ -626,14 +626,14 @@ URL de webhook Google Chat (Google Chat Webhook URLs)
 
 Spécifie l'URL du webhook pour les notifications Google Chat.
 
-Notification des journaux (Log Notification)
-::::::::::::::::::::::::::::::::::::::::::::
+Notification des journaux
+:::::::::::::::::::::::::
 
 Spécifie s'il faut activer la fonction de notification des journaux qui capture automatiquement les événements de niveau ERROR et WARN et envoie des notifications.
 Pour plus de détails, consultez :doc:`Configuration des notifications de journaux <../config/admin-log-notification>`.
 
-Niveau de notification des journaux (Log Notification Level)
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+Niveau de notification des journaux
+:::::::::::::::::::::::::::::::::::
 
 Spécifie le niveau de journalisation pour les notifications.
 Les événements de journalisation au niveau sélectionné et au-dessus seront notifiés.
