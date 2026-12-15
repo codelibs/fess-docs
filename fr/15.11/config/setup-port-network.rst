@@ -421,6 +421,7 @@ Dans les environnements cloud comme AWS, GCP ou Azure, ouvrez les ports appropri
 avec les groupes de sécurité ou les ACL réseau.
 
 Configuration recommandée :
+
 - Entrant : ports 80/443 (via reverse proxy HTTP)
 - Restreindre l'accès au port 8080 uniquement depuis le réseau interne
 - Restreindre l'accès aux ports 9200/9300 d'OpenSearch uniquement depuis le réseau interne

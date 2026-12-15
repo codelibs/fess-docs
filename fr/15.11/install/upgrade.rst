@@ -771,7 +771,7 @@ Le résumé IA est une nouvelle fonctionnalité expérimentale de la 15.11, dés
 Statut des erreurs du LLM dans l'API de chat
 --------------------------------------------
 
-``POST /api/v2/chat`` répond à un échec du LLM avec un statut propre. Jusqu'à la 15.10, tous ces échecs donnaient ``500`` ``internal_error``. La 15.11 répond ``503`` ``service_unavailable`` lorsque le LLM limite le débit, est injoignable ou trop lent, refuse les identifiants, n'a pas le modèle ou n'est pas disponible, et ``error.details.error_code`` contient le code d'erreur du LLM. Un client qui ne traitait que l'échec ``500`` doit aussi traiter ``503``. Voir :doc:`../api/api-chat`.
+``POST /api/v2/chat`` répond à un échec du LLM avec un statut dédié. Jusqu'à la 15.10, tous ces échecs donnaient ``500`` ``internal_error``. La 15.11 répond ``503`` ``service_unavailable`` lorsque le LLM limite le débit, est injoignable ou trop lent, refuse les identifiants, n'a pas le modèle ou n'est pas disponible, et ``error.details.error_code`` contient le code d'erreur du LLM. Un client qui ne traitait que l'échec ``500`` doit aussi traiter ``503``. Voir :doc:`../api/api-chat`.
 
 .. _upgrade-1511-too-long-search-parameters:
 

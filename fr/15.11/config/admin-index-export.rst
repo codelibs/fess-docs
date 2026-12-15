@@ -205,8 +205,10 @@ Conseils de performance
 -----------------------
 
 - Ajustez ``index.export.scroll.size`` en fonction de la taille des documents :
+
   - Documents de petite taille : taille de lot plus grande (200-500)
   - Documents de grande taille : taille de lot plus petite (50-100)
+
 - Planifiez les exportations pendant les périodes de faible utilisation
 - Surveillez les E/S disque pendant les opérations d'exportation
 

@@ -5,8 +5,9 @@ ElevateWord API
 Vue d'ensemble
 ==============
 
-L'API ElevateWord permet de gérer les mots à élever (manipulation du classement de recherche pour des mots-clés spécifiques) dans |Fess|.
-Vous pouvez placer des documents spécifiques en haut ou en bas des résultats pour certaines requêtes de recherche.
+L'API ElevateWord permet de gérer les mots à élever (mots ajoutés aux candidats de suggestion) dans |Fess|.
+Les mots suggérés par mot-clé sont générés automatiquement à partir des requêtes de recherche et des contenus indexés, et vous pouvez leur ajouter des mots.
+Un mot à élever ne modifie pas le classement des résultats de recherche ; pour cela, consultez les APIs KeyMatch et BoostDoc.
 
 URL de base
 ===========

@@ -53,7 +53,7 @@ Configuration principale (fess_config.properties)
 -------------------------------------------------
 
 Configuration de base pour activer la fonctionnalité de mode de recherche IA.
-À configurer dans ``app/WEB-INF/conf/fess_config.properties``.
+À configurer dans ``app/WEB-INF/classes/fess_config.properties``.
 
 ::
 
@@ -278,11 +278,13 @@ et non dans les fichiers de propriétés.
 Personnalisation des prompts
 ----------------------------
 
-Pour personnaliser les prompts système, surchargez le fichier ``fess_llm++.xml`` dans le JAR du plugin.
+Pour personnaliser les prompts système, redéfinissez le composant du plugin.
 
 1. Récupérez ``fess_llm++.xml`` dans le fichier JAR du plugin utilisé
-2. Apportez les modifications nécessaires
-3. Placez-le dans l'emplacement approprié sous ``app/WEB-INF/`` pour le surcharger
+2. Créez ``fess_llm+<nom du composant>.xml`` (par exemple ``fess_llm+openaiLlmClient.xml``) dans ``app/WEB-INF/classes/``, contenant la définition complète du composant avec les modifications nécessaires
+3. Ne placez pas de copie de ``fess_llm++.xml`` lui-même dans ``app/WEB-INF/classes/``. Il enregistre le composant deux fois et |Fess| ne démarre pas
+
+Pour les détails, consultez :doc:`llm-overview`.
 
 Des prompts système différents sont définis pour chaque type de prompt (analyse d'intention, évaluation, génération),
 avec une optimisation adaptée à chaque usage.
@@ -594,7 +596,7 @@ Activer le résumé IA
 --------------------
 
 1. Installez le plugin ``fess-llm-*`` du fournisseur de LLM et sélectionnez-le avec ``rag.llm.name`` (voir :doc:`llm-overview`).
-2. Définissez ce qui suit dans ``app/WEB-INF/conf/fess_config.properties`` (avec Docker, ``-Dfess.config.rag.summary.enabled=true`` dans ``FESS_JAVA_OPTS`` ou la variable d'environnement ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true``), puis redémarrez |Fess|.
+2. Définissez ce qui suit dans ``app/WEB-INF/classes/fess_config.properties`` (avec Docker, ``-Dfess.config.rag.summary.enabled=true`` dans ``FESS_JAVA_OPTS`` ou la variable d'environnement ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true``), puis redémarrez |Fess|.
 
    ::
 
@@ -675,7 +677,7 @@ de recherche, et accéder à ``/chat`` redirige vers la page d'accueil.
 1. ``rag.chat.enabled=true`` est-il défini ?
 
    - Docker : ``-Dfess.config.rag.chat.enabled=true`` est-il inclus dans ``FESS_JAVA_OPTS`` ?
-   - Installation par paquet : est-il écrit dans ``app/WEB-INF/conf/fess_config.properties`` ?
+   - Installation par paquet : est-il écrit dans ``app/WEB-INF/classes/fess_config.properties`` ?
 
 2. Le plugin ``fess-llm-*`` correspondant est-il installé ?
 
@@ -686,7 +688,7 @@ de recherche, et accéder à ``/chat`` redirige vers la page d'accueil.
 3. ``rag.llm.name`` correspond-il à un plugin installé ?
 
    - La valeur par défaut est ``ollama``. Si seul le plugin Gemini est installé, vous devez explicitement le définir à ``gemini`` (de même ``openai`` pour le plugin OpenAI)
-   - Méthode (a) : modifier ``rag.llm.name`` depuis Administration > Système > Général (section RAG) et enregistrer
+   - Méthode (a) : modifier ``rag.llm.name`` depuis Administration > Système > Général (section « Recherche IA ») et enregistrer
    - Méthode (b) : inclure ``-Dfess.system.rag.llm.name=gemini`` dans ``FESS_JAVA_OPTS`` au démarrage. N'agit que comme valeur par défaut initiale avant qu'une valeur ne soit persistée dans OpenSearch
 
 4. Un WARN comme ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` se répète-t-il dans le journal ?

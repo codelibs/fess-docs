@@ -777,7 +777,7 @@ Configurez dans ``fess_config.properties`` :
 
 ::
 
-    crawler.crawling.data.encoding=
+    crawler.crawling.data.encoding=UTF-8
 
 Encodage des noms de fichiers
 -----------------------------
@@ -786,7 +786,7 @@ Encodage des noms de fichiers du système de fichiers :
 
 ::
 
-    crawler.document.file.name.encoding=UTF-8
+    crawler.document.file.name.encoding=
 
 Détection du jeu de caractères des documents
 --------------------------------------------
@@ -945,6 +945,7 @@ Recommandations pour la configuration d'indexation
 5. **Ajustement de l'intervalle d'indexation**
 
    Définissez un intervalle approprié en fonction de la fréquence de mise à jour.
+
    - Sites fréquemment mis à jour : d'une heure à quelques heures d'intervalle
    - Sites rarement mis à jour : d'un jour à une semaine d'intervalle
 

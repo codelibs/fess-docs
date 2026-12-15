@@ -285,7 +285,7 @@ Configuration de robots.txt
      - ``true``
 
 Exemple de configuration
-~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------
 
 ::
 
@@ -323,7 +323,7 @@ Configuration de la gestion des erreurs
 Une classe telle que ``5xx`` représente tous les codes d'état de 500 à 599.
 
 Exemple de configuration
-~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------
 
 ::
 
@@ -411,7 +411,7 @@ Configuration des métadonnées
      - ``title=title:string...``
 
 Exemple de configuration
-~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------
 
 ::
 
@@ -996,7 +996,7 @@ Mémoire insuffisante
 
 **Symptômes :**
 
-- ``OutOfMemoryError`` est enregistré dans ``fess_crawler.log``
+- ``OutOfMemoryError`` est enregistré dans ``fess-crawler.log``
 - L'indexation s'arrête en cours de route
 
 **Solutions :**
@@ -1086,7 +1086,7 @@ Des caractères corrompus apparaissent
 
    ::
 
-       grep -i "encoding" /var/log/fess/fess_crawler.log
+       grep -i "encoding" /var/log/fess/fess-crawler.log
 
 Bonnes pratiques
 ==================
@@ -1105,7 +1105,7 @@ Bonnes pratiques
 
    ::
 
-       tail -f /var/log/fess/fess_crawler.log
+       tail -f /var/log/fess/fess-crawler.log
 
 4. **Sauvegarde**
 
@@ -1427,7 +1427,7 @@ la page ne relit.
     client.blockedResourceTypes=image,media,font,ping,beacon,cspreport
 
 Ne spécifiez que les types qu'une indexation ne lit pas. Récupérer moins de
-ressources nécessaires à l'affichage d'une page réduit à la fois la durée de
+ressources qu'une page ne requiert que pour son affichage (telles que les images et les polices) réduit à la fois la durée de
 l'indexation et le volume de données transféré.
 
 .. warning::
@@ -1473,7 +1473,7 @@ comportement du robot d'indexation Playwright a changé comme suit.
   la cible de la redirection est une URL hors du périmètre de l'indexation,
   elle est exclue comme hors périmètre.
 
-- **Attente de ``renderedState``** : un dépassement du délai d'attente n'est
+- **Attente de** ``renderedState`` : un dépassement du délai d'attente n'est
   plus considéré comme un échec ; le contenu chargé à cet instant est utilisé
   tel quel. Les pages qui n'atteignent jamais ``NETWORKIDLE`` peuvent elles
   aussi être indexées.

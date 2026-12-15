@@ -161,7 +161,7 @@ Ceci est un exemple de configuration pour convertir les liens dans le HTML d'un 
    * - Élément de configuration
      - Valeur
    * - Expression régulière
-     - ``http://old-server\\.example\\.com/``
+     - ``http://old-server\.example\.com/``
    * - Remplacement
      - ``http://new-server.example.com/``
    * - Type de processus
@@ -185,7 +185,7 @@ De plus, les URL enregistrées dans l'index ne sont pas modifiées ; seules les 
 Les expressions régulières sont écrites au format d'expressions régulières Java.
 
 * Les références arrière (``$1``, ``$2``, etc.) peuvent être utilisées
-* Les caractères spéciaux doivent être échappés (par exemple, ``.`` → ``\\.``)
+* Les caractères spéciaux doivent être échappés (par exemple, ``.`` → ``\.``)
 
 À propos de l'ordre de tri
 --------------------------

@@ -58,6 +58,19 @@ Propriétés système
 Configure les propriétés système de |Fess|.
 Spécifiez au format ``clé=valeur``, une par ligne.
 
+ID de mesure Google Analytics 4
+:::::::::::::::::::::::::::::::
+
+Spécifie l'ID de mesure Google Analytics 4 (``G-XXXXXXXXXX``).
+Tant qu'un ID est défini, les pages de recherche chargent la balise Google et envoient à Google les termes recherchés et les ID des documents cliqués.
+Laissez ce champ et l'ID de conteneur Google Tag Manager vides pour ne rien envoyer.
+
+ID de conteneur Google Tag Manager
+::::::::::::::::::::::::::::::::::
+
+Spécifie l'ID du conteneur Google Tag Manager (``GTM-XXXXXXX``).
+Les mêmes règles que pour l'ID de mesure Google Analytics 4 s'appliquent : tant qu'un ID est défini, les pages de recherche chargent la balise Google.
+
 Valeur d'étiquette par défaut
 ::::::::::::::::::::::::::::::
 
@@ -599,6 +612,7 @@ E-mail de notification
 
 Spécifie l'adresse e-mail pour la notification à la fin du crawl.
 Plusieurs adresses peuvent être spécifiées séparées par des virgules. Un serveur de messagerie est requis pour l'utilisation.
+Cliquez sur le bouton « Envoyer un e-mail de test » à côté du champ pour envoyer un e-mail de test aux adresses spécifiées. Les adresses sont également enregistrées lors de l'envoi de l'e-mail de test.
 
 Le ``Status`` de l'e-mail de notification indique si le traitement du crawl ou l'enregistrement dans l'index a échoué à cause d'une exception. L'impossibilité d'obtenir une URL donnée n'est pas reflétée dans ``Status`` (même si l'obtention de toutes les URL échoue, il vaut ``ok``) ; elle est enregistrée dans les URL en échec. Vérifiez les échecs d'obtention dans [Informations système > URL d'échec] de l'interface d'administration.
 
@@ -687,6 +701,34 @@ Chemin des identifiants
 
 Spécifie le chemin vers le fichier JSON d'identifiants du compte de service pour GCS.
 
+Recherche IA
+------------
+
+Cette section n'est affichée que lorsque ``rag.chat.enabled`` vaut ``true`` et qu'un plugin LLM est installé.
+Pour les détails du mode IA, consultez :doc:`Configuration du mode de recherche IA <../config/rag-chat>`.
+
+Fournisseur LLM
+:::::::::::::::
+
+Sélectionne le fournisseur LLM à utiliser (``rag.llm.name``).
+
+Autorisations du chat
+:::::::::::::::::::::
+
+Spécifie, séparées par des virgules, les autorisations autorisées à utiliser le chat, avec la même notation que les autorisations d'une configuration de crawl.
+Ajoutez le rôle invité pour autoriser les utilisateurs anonymes. Si ce champ est vide, tous les utilisateurs peuvent utiliser le chat.
+
+Libellés du chat
+::::::::::::::::
+
+Spécifie, séparées par des virgules, les valeurs de libellé à partir desquelles le chat peut récupérer des documents.
+Si ce champ est vide, tous les documents que l'utilisateur peut voir sont utilisés.
+
+Niveau de journalisation
+::::::::::::::::::::::::
+
+Sélectionne le niveau de journalisation des packages liés au LLM (OFF, ERROR, WARN, INFO, DEBUG, TRACE).
+
 Exemples
 ========
 
@@ -704,10 +746,10 @@ Exemples de configuration LDAP
      - ldap://SERVERNAME:389
      - ldap://SERVERNAME:389
    * - DN de base
-     - cn=Directory Manager
+     - dc=fess,dc=codelibs,dc=org
      - dc=fess,dc=codelibs,dc=org
    * - DN de liaison
-     - uid=%s,ou=People,dc=fess,dc=codelibs,dc=org
+     - cn=Directory Manager
      - manager@fess.codelibs.org
    * - DN de l'utilisateur
      - uid=%s,ou=People,dc=fess,dc=codelibs,dc=org

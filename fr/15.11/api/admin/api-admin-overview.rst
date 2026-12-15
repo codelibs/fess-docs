@@ -343,26 +343,28 @@ Les codes de statut HTTP réellement retournés sont les suivants.
    * - Code
      - Description
    * - 200
-     - Réponse normale. Outre les cas de succès (``status: 0``), la plupart des erreurs
-       sont également retournées avec ce code. Par exemple, si le jeton d'accès est absent
-       ou invalide, ou si les permissions sont insuffisantes, ``status: 3`` est retourné ;
-       une erreur système renvoie ``status: 2`` ; dans tous ces cas avec le statut HTTP ``200``.
+     - Réponse normale. Outre les cas de succès (``status: 0``), certaines erreurs
+       sont également retournées avec ce code. Par exemple, une erreur système renvoie
+       ``status: 2`` avec le statut HTTP ``200``.
    * - 400
      - Erreur de validation des paramètres de requête. Le ``status`` du corps de la réponse
        est ``1``. Ce code est également retourné lorsque l'on tente d'obtenir une ressource
        inexistante.
    * - 401
-     - Lorsqu'une exception liée à l'authentification de connexion se produit. Le ``status``
-       du corps de la réponse est ``3``. À noter que si le jeton d'accès est absent ou
-       invalide, ce n'est pas ce code qui est retourné, mais le statut HTTP ``200`` avec
-       ``status: 3``.
+     - Lorsque le jeton d'accès est absent ou invalide, ou que le jeton ne possède pas la
+       permission définie par ``api.admin.access.permissions``. Le ``status`` du corps de
+       la réponse est ``3``. Ce code est également retourné lorsqu'une exception liée à
+       l'authentification de connexion se produit.
+   * - 404
+     - L'API ne fonctionne qu'avec les plugins CodeLibs du moteur de recherche (les APIs
+       de dictionnaire et le rechargement (Reload) de :doc:`api-admin-maintenance`) et le
+       moteur de recherche fonctionne sans eux. Le ``status`` du corps de la réponse est ``9``.
 
 .. note::
 
-   L'API d'administration ne retourne pas de codes de statut HTTP tels que ``403``,
-   ``404`` ou ``500``. L'insuffisance de permissions et l'inexistence d'une ressource
-   sont également indiquées par le ``status`` contenu dans le corps de la réponse HTTP
-   ``200`` ou ``400``.
+   L'API d'administration ne retourne pas de codes de statut HTTP tels que ``403`` ou
+   ``500``. L'insuffisance de permissions est retournée sous la forme ``401``, et
+   l'inexistence d'une ressource sous la forme ``400``.
 
 APIs disponibles
 ==================
@@ -392,8 +394,7 @@ Configuration du crawl
    qu'API (pour l'instant, aucune page dédiée n'est disponible) : ``webauth``
    (authentification Web), ``fileauth`` (authentification de fichiers),
    ``reqheader`` (en-têtes de requête), ``pathmap`` (mappage de chemins),
-   ``duplicatehost`` (hôtes en double), ``searchlist`` (opérations de
-   recherche/liste de documents).
+   ``duplicatehost`` (hôtes en double).
 
 Gestion de l'index
 --------------------
@@ -411,7 +412,7 @@ Gestion de l'index
    * - :doc:`api-admin-failureurl`
      - Gestion des URLs en échec
    * - :doc:`api-admin-backup`
-     - Sauvegarde/Restauration
+     - Sauvegarde (consultation et téléchargement uniquement)
    * - :doc:`api-admin-maintenance`
      - Opérations de maintenance
 

@@ -18,7 +18,7 @@ Pour les méthodes d'authentification et les spécifications communes des répon
 (code ``status``, champ ``version``, format des erreurs, codes de statut HTTP, etc.),
 consultez :doc:`api-admin-overview`.
 Pour accéder à cette API, un jeton d'accès disposant de la permission d'API d'administration
-(``admin-api``) doit être indiqué dans l'en-tête ``Authorization: Bearer <jeton d'accès>``.
+(``{role}admin-api``, stockée sous la forme ``Radmin-api``) doit être indiqué dans l'en-tête ``Authorization: Bearer <jeton d'accès>``.
 
 Les noms des champs JSON de cette API sont en snake_case (``sort_order``, ``virtual_host``,
 ``seq_no``, ``primary_term``, etc.).

@@ -393,9 +393,9 @@ En cas de suspicion de fuite mémoire :
 
 1. **Obtenir un dump heap**
 
-::
+   ::
 
-    jmap -dump:format=b,file=heap.bin <PID>
+       jmap -dump:format=b,file=heap.bin <PID>
 
 2. **Analyser le dump heap**
 

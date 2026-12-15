@@ -189,7 +189,7 @@ Les autres paramètres peuvent utiliser la configuration par défaut.
 Crawler les dossiers partagés Windows
 -------------------------------------
 
-Pour crawler les fichiers sous \\SERVER\SharedFolder, la configuration serait la suivante.
+Pour crawler les fichiers sous ``\\SERVER\SharedFolder``, la configuration serait la suivante.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::

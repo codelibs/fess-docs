@@ -269,9 +269,12 @@ Tableau de compatibilité des versions d'API
    * - Version de Fess
      - Version d'API
      - Notes
-   * - 15.x
+   * - 15.7 et ultérieures
      - v2
      - Dernière version. Support de toutes les fonctionnalités
+   * - 15.0 - 15.6
+     - v1
+     - Remplacée par la v2 dans la version 15.7
    * - 14.x
      - v1
      - Ancienne API uniquement

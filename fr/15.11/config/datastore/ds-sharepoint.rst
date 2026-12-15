@@ -281,8 +281,11 @@ Liste des paramètres
    * - ``include_pattern``
      - Non
      - Regex que la valeur d'un élément doit satisfaire pour
-       être crawlé. Voir la note sous ce tableau pour savoir
-       de quelle valeur il s'agit
+       être crawlé. Notez que la valeur comparée est le chemin
+       relatif au serveur du fichier ou de la pièce jointe d'un
+       élément de liste (le ``FileRef`` pour un élément de
+       liste), et non l'URL affichée dans les résultats de
+       recherche
    * - ``exclude_pattern``
      - Non
      - Regex qui exclut du crawl un élément correspondant
@@ -765,13 +768,14 @@ Deux facteurs plafonnent ce que des threads supplémentaires apportent réelleme
 2 secondes, puis 4, puis 8, en doublant jusqu'à un plafond de 30 secondes, chacune
 randomisée entre 70 et 129 % de cette valeur. Une cible de crawl qui continue de
 renvoyer 503 paie cette attente avant chaque nouvelle tentative qu'elle obtient
-réellement, mais pas après la dernière.
+réellement, mais pas après la dernière - elle ne retarde donc pas inutilement une cible
+qui sera de toute façon abandonnée une fois ``retry_limit`` atteint.
 
 **Chaque réponse** - qu'elle réussisse ou non, y compris une page d'un listing que le
 crawl s'apprête à écarter - est inspectée pour l'en-tête de réponse
 ``X-SharePointHealthScore`` (0 = inactif à 10 = très occupé). Un score de 9 ou plus fait
-attendre le crawl avant toute autre action : un score de 9 attend environ 2 secondes, un
-score de 10 environ 4 secondes, et ainsi de suite, en doublant pour chaque point au-delà
+attendre le crawl avant toute autre action : un score de 9 attend environ 2 secondes, comme la première
+nouvelle tentative après un 503 ci-dessus, un score de 10 environ 4 secondes, et ainsi de suite, en doublant pour chaque point au-delà
 de 9. **Cela s'accumule sur l'ensemble du crawl, sans plafond global** : une ferme se
 maintenant à un score de santé de 9 sous charge soutenue ajoute environ 2 secondes à
 *chaque requête* effectuée par ce connecteur - y compris chaque page de chaque listing

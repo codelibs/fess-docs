@@ -85,7 +85,7 @@ La sélection du fournisseur LLM ( ``rag.llm.name`` ) s'effectue via l'administr
 Configuration de fess_config.properties
 -----------------------------------------
 
-Ajoutez la configuration d'activation de la fonctionnalité de mode de recherche IA dans ``app/WEB-INF/conf/fess_config.properties``.
+Ajoutez la configuration d'activation de la fonctionnalité de mode de recherche IA dans ``app/WEB-INF/classes/fess_config.properties``.
 
 ::
 
@@ -107,7 +107,7 @@ Configuration minimale
     # Définir le fournisseur LLM sur Gemini
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties`` :
+``app/WEB-INF/classes/fess_config.properties`` :
 
 ::
 
@@ -130,7 +130,7 @@ Configuration recommandée (environnement de production)
     # Définir le fournisseur LLM sur Gemini
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties`` :
+``app/WEB-INF/classes/fess_config.properties`` :
 
 ::
 
@@ -435,7 +435,7 @@ Points clés :
 - ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` fait que ``run.sh`` télécharge automatiquement le plugin JAR et le place dans ``app/WEB-INF/plugin/``
 - ``-Dfess.config.rag.chat.enabled=true`` active le mode de recherche IA
 - La variable d'environnement ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` définit la clé API, ``-Dfess.config.rag.llm.gemini.model=...`` choisit le modèle
-- ``-Dfess.system.rag.llm.name=gemini`` n'agit que comme valeur par défaut initiale avant qu'une valeur ne soit persistée dans OpenSearch. Après démarrage, le paramètre peut aussi être modifié sous Administration > Système > Général (section RAG)
+- ``-Dfess.system.rag.llm.name=gemini`` n'agit que comme valeur par défaut initiale avant qu'une valeur ne soit persistée dans OpenSearch. Après démarrage, le paramètre peut aussi être modifié sous Administration > Système > Général (section « Recherche IA »)
 
 Si l'accès Internet passe par un proxy, spécifiez la configuration ``http.proxy.*`` de |Fess| via ``FESS_JAVA_OPTS`` (voir la section « Utilisation via un proxy HTTP » ci-dessous).
 

@@ -62,8 +62,8 @@ Les mots exclus sont listés à partir de la deuxième ligne.
 
 ::
 
-"BadWord"
-"moteur de recherche"
+    "BadWord"
+    "exemple"
 
 Téléversement
 =============
@@ -81,8 +81,8 @@ Décrivez les mots exclus à partir de la deuxième ligne.
 
 ::
 
-"BadWord"
-"moteur de recherche"
+    "BadWord"
+    "exemple"
 
 Le fichier est lu comme un CSV conforme à la RFC 4180, au même format qu'un fichier téléchargé. Entourez de guillemets doubles une valeur qui contient une virgule (``,``) ou un guillemet double (``"``), et doublez un guillemet double à l'intérieur d'une valeur (``"a""b"`` donne ``a"b``). Par exemple, ``"search,engine"`` est enregistré comme un seul mot exclu contenant une virgule.
 

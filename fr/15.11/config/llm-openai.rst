@@ -83,7 +83,7 @@ Configuration de base
 
 Les éléments de configuration sont répartis dans les deux fichiers suivants selon leur usage.
 
-- ``app/WEB-INF/conf/fess_config.properties`` - Configuration principale de |Fess| et configuration spécifique au fournisseur LLM
+- ``app/WEB-INF/classes/fess_config.properties`` - Configuration principale de |Fess| et configuration spécifique au fournisseur LLM
 - ``system.properties`` - Sélection du fournisseur LLM (``rag.llm.name``), à configurer via l'administration (Administration > Système > Général) ou directement dans le fichier
 
 Configuration minimale
@@ -96,7 +96,7 @@ Configuration minimale
     # Définir le fournisseur LLM sur OpenAI
     rag.llm.name=openai
 
-``app/WEB-INF/conf/fess_config.properties`` :
+``app/WEB-INF/classes/fess_config.properties`` :
 
 ::
 
@@ -119,7 +119,7 @@ Configuration recommandée (environnement de production)
     # Configuration du fournisseur LLM
     rag.llm.name=openai
 
-``app/WEB-INF/conf/fess_config.properties`` :
+``app/WEB-INF/classes/fess_config.properties`` :
 
 ::
 
@@ -481,7 +481,7 @@ Notes :
 - ``FESS_PLUGINS=fess-llm-openai:15.11.0`` fait que ``run.sh`` du conteneur télécharge et installe automatiquement le plugin dans ``app/WEB-INF/plugin/``
 - ``-Dfess.config.rag.chat.enabled=true`` active le mode de recherche IA
 - La variable d'environnement ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` définit la clé API, ``-Dfess.config.rag.llm.openai.model=...`` choisit le modèle
-- ``-Dfess.system.rag.llm.name=openai`` n'agit que comme valeur par défaut initiale avant qu'une valeur ne soit persistée dans OpenSearch. Après démarrage, le paramètre peut aussi être modifié sous Administration > Système > Général (section RAG)
+- ``-Dfess.system.rag.llm.name=openai`` n'agit que comme valeur par défaut initiale avant qu'une valeur ne soit persistée dans OpenSearch. Après démarrage, le paramètre peut aussi être modifié sous Administration > Système > Général (section « Recherche IA »)
 
 Si l'accès Internet passe par un proxy, spécifiez la configuration ``http.proxy.*`` de |Fess| via ``FESS_JAVA_OPTS`` (voir la section « Utilisation via un proxy HTTP » ci-dessous).
 
