@@ -5,7 +5,7 @@
 # =============================================================================
 # This script creates a new version of the Fess documentation by:
 # 1. Copying the previous version's documentation directories
-# 2. Copying the previous version's image directories (for en and ja)
+# 2. Copying the previous version's image directories
 # 3. Replacing version numbers in all RST files
 #
 # Usage: ./create_version.sh <new_version>
@@ -18,7 +18,7 @@ set -e
 LANGUAGES=("ja" "en" "de" "fr" "es" "zh-cn" "ko")
 
 # Languages that have image directories
-LANGUAGES_WITH_IMAGES=("ja" "en")
+LANGUAGES_WITH_IMAGES=("ja" "en" "de" "fr" "es" "zh-cn" "ko")
 
 # Script directory (where the script is located)
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
