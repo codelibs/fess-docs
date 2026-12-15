@@ -300,7 +300,7 @@ Todos los campos son obligatorios.
      - Si el resumen con IA (``POST /api/v2/search/summary``) está disponible: ``true`` cuando ``rag.summary.enabled`` es ``true`` y hay un LLM disponible. No depende de ``rag.chat.enabled`` (consulte :doc:`api-summary`).
    * - ``passkey_enabled``
      - boolean
-     - Si el inicio de sesión con llave de acceso (WebAuthn) está disponible: ``true`` cuando ``passkey.enabled`` es ``true`` y ``passkey.rp.id`` y ``passkey.origins`` contienen valores utilizables. Mientras es ``false``, todos los endpoints bajo ``/api/v2/auth/passkey`` responden ``404`` (consulte :doc:`../config/security-passkey`).
+     - Si el inicio de sesión con passkey (WebAuthn) está disponible: ``true`` cuando ``passkey.enabled`` es ``true`` y ``passkey.rp.id`` y ``passkey.origins`` contienen valores utilizables. Mientras es ``false``, todos los endpoints bajo ``/api/v2/auth/passkey`` responden ``404`` (consulte :doc:`../config/security-passkey`).
 
 sort_options
 ~~~~~~~~~~~~

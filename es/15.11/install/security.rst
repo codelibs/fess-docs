@@ -268,10 +268,10 @@ Cada registro de auditoría es una línea de campos ``key:value`` separados por 
      - se actualizan los permisos de un usuario LDAP.
    * - ``REGISTER_PASSKEY``
      - ``user``, ``target``, ``credentialId``
-     - se registra una llave de acceso.
+     - se registra una passkey.
    * - ``DELETE_PASSKEY``
      - ``user``, ``target``, ``credentialId``
-     - se elimina una llave de acceso: por el usuario, o por un administrador en la pantalla de administración de usuarios. Cuando un administrador establece una nueva contraseña para un usuario, se eliminan todas las llaves de acceso de ese usuario y se escribe un registro por cada llave.
+     - se elimina una passkey: por el usuario, o por un administrador en la pantalla de administración de usuarios. Cuando un administrador establece una nueva contraseña para un usuario, se eliminan todas las passkeys de ese usuario y se escribe un registro por cada llave.
    * - ``SCRIPT_EXECUTION``
      - ``scriptType``, ``source``, ``user``, ``result``, ``script``
      - se ejecuta un script. Consulte :doc:`../config/scripting-overview`.
@@ -279,7 +279,7 @@ Cada registro de auditoría es una línea de campos ``key:value`` separados por 
 - ``LOGIN_FAILURE``: ``user`` es el nombre de usuario escrito y ``class`` es el tipo de credencial. Cuando un autenticador SSO rechaza un inicio de sesión con una excepción, no se ha resuelto ninguna credencial, por lo que el registro no contiene ``user`` ni ``class`` y no se escribe nada de la excepción.
 - ``ACCESS``: ``user`` es el usuario que ha iniciado sesión cuando la solicitud lleva una sesión. Cuando se llama a la API REST de administración solo con un token de acceso y sin sesión, es el nombre del token de acceso (el token en sí nunca se escribe; ``-`` cuando no se puede obtener el nombre). ``user`` de ``ACCESS_DENIED`` sigue la misma regla. ``method`` es el método HTTP. ``id`` es el valor del parámetro de solicitud ``id`` y solo se escribe cuando la solicitud lo incluye (no se lee en una solicitud de carga de archivos). No se escribe ningún otro parámetro de la solicitud, porque los formularios de administración contienen contraseñas y claves.
 - ``ACCESS_DENIED``: en una solicitud rechazada a la API REST de administración, solo se escribe la ruta de la solicitud. No se registra ni el token de acceso ni el parámetro que lo transportaba.
-- ``REGISTER_PASSKEY`` y ``DELETE_PASSKEY``: ``user`` es el usuario que realizó la operación y ``target`` es el nombre del usuario propietario de la llave de acceso. ``credentialId`` son los primeros 8 caracteres del ID de la credencial, seguidos de ``...`` cuando es más largo. La clave de la llave de acceso nunca se escribe.
+- ``REGISTER_PASSKEY`` y ``DELETE_PASSKEY``: ``user`` es el usuario que realizó la operación y ``target`` es el nombre del usuario propietario de la passkey. ``credentialId`` son los primeros 8 caracteres del ID de la credencial, seguidos de ``...`` cuando es más largo. La clave de la passkey nunca se escribe.
 - ``UPDATE_PASSWORD``: ``user`` es el usuario que cambió la contraseña y ``target`` es el nombre del usuario cuya contraseña se cambió. La contraseña y su hash nunca se escriben, y un cambio rechazado no escribe nada.
 - ``SESSION_END``: ``user`` es el usuario cuya sesión terminó y ``reason`` es el motivo. ``password_changed``: la contraseña del usuario se cambió después de abrirse la sesión. ``permissions_changed``: los roles o los grupos del usuario local se cambiaron después de abrirse la sesión (al editar el usuario, o al eliminar un rol o un grupo que el usuario tenía). ``user_not_found``: el documento del usuario local ya no existe, por ejemplo porque el usuario se eliminó o se renombró. ``idp_session_ended``: el proveedor de identidad (IdP) finalizó su sesión (el ``SessionNotOnOrAfter`` de SAML, consulte :doc:`../config/sso-saml`, o el back-channel logout de OpenID Connect, consulte :doc:`../config/sso-oidc`).
 
