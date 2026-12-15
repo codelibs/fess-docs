@@ -269,7 +269,7 @@ Ejemplo de uso de Ollama::
 
 .. tip::
 
-   Después del inicio, en la pantalla de configuración "Sistema > General" del panel de administración,
+   Después del inicio, en la pantalla de configuración "Sistema > General" de la pantalla de administración,
    puede cambiar el proveedor de LLM a utilizar (``rag.llm.name``) y la configuración específica de cada
    proveedor. Sin embargo, estos cambios se guardan en el archivo de configuración dentro del contenedor,
    por lo que se perderán si se recrea el contenedor (``docker compose down`` seguido de ``up``).
