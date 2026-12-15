@@ -176,7 +176,7 @@ Alle verfügbaren Einstellungselemente für den Ollama-Client. Alle Einstellunge
      - Zu verwendendes Modell (muss in Ollama heruntergeladen sein)
      - ``gemma4:e4b``
    * - ``rag.llm.ollama.timeout``
-     - Antwort-Timeout (Lese-Timeout, Millisekunden). Eine Anfrage, die in dieses Timeout läuft, wird nicht wiederholt (siehe „Wiederholungsversuche")
+     - Antwort-Timeout (Lese-Timeout, Millisekunden). Eine Anfrage, die in dieses Timeout läuft, wird nicht wiederholt (siehe „Wiederholungsversuche“)
      - ``60000``
    * - ``rag.llm.ollama.availability.check.interval``
      - Intervall der Verfügbarkeitsprüfung (Sekunden). Ein Wert von ``0`` oder kleiner wird ignoriert und der Standardwert verwendet (die Prüfung lässt sich mit dieser Eigenschaft nicht deaktivieren)
@@ -194,7 +194,7 @@ Alle verfügbaren Einstellungselemente für den Ollama-Client. Alle Einstellunge
      - TCP-Verbindungs-Timeout (Millisekunden). Kann unabhängig von ``rag.llm.ollama.timeout`` angegeben werden
      - ``5000``
    * - ``rag.llm.ollama.retry.max``
-     - Maximale Anzahl der Versuche pro Anfrage an Ollama, einschließlich des ersten (siehe „Wiederholungsversuche")
+     - Maximale Anzahl der Versuche pro Anfrage an Ollama, einschließlich des ersten (siehe „Wiederholungsversuche“)
      - ``3``
    * - ``rag.llm.ollama.retry.base.delay.ms``
      - Basisverzögerung des exponentiellen Backoffs (Millisekunden)
@@ -263,7 +263,7 @@ Mit den Standardwerten (``retry.max`` ``3``, ``retry.base.delay.ms`` ``2000``, `
 
 Diese Grenzen gelten für jede einzelne Anfrage an Ollama. Eine Frage im KI-Suchmodus sendet mehrere Anfragen, etwa zur Absichtserkennung und zur Antwortgenerierung, und jede hat eigene Versuche und ein eigenes Timeout.
 
-Antwortet ein Modell langsam, etwa weil es für die erste Anfrage noch geladen wird, erhöhen Sie ``rag.llm.ollama.timeout`` wie in „Empfohlene Konfiguration (Produktionsumgebung)". Ein höheres ``rag.llm.ollama.retry.max`` hilft nicht, da ein Antwort-Timeout nicht wiederholt wird.
+Antwortet ein Modell langsam, etwa weil es für die erste Anfrage noch geladen wird, erhöhen Sie ``rag.llm.ollama.timeout`` wie in „Empfohlene Konfiguration (Produktionsumgebung)“. Ein höheres ``rag.llm.ollama.retry.max`` hilft nicht, da ein Antwort-Timeout nicht wiederholt wird.
 
 Der Ollama-Embedding-Client der semantischen Suche (``content_chunker.embedding.name=ollama``) wiederholt Anfragen auf dieselbe Weise. Seine Einstellungen sind ``content_chunker.embedding.ollama.timeout``, ``content_chunker.embedding.ollama.retry.max`` und ``content_chunker.embedding.ollama.retry.base.delay.ms`` in ``system.properties``, mit denselben Standardwerten (siehe :doc:`search-semantic`).
 
@@ -278,8 +278,8 @@ Für jeden Prompttyp können folgende Parameter konfiguriert werden:
 - ``rag.llm.ollama.{promptType}.temperature`` - Temperature bei der Generierung
 - ``rag.llm.ollama.{promptType}.max.tokens`` - Maximale Token-Anzahl (wird auf ``num_predict`` der Ollama-API abgebildet)
 - ``rag.llm.ollama.{promptType}.context.max.chars`` - Maximale Zeichenzahl des Kontexts
-- ``rag.llm.ollama.{promptType}.thinking.budget`` - Thinking-Budget (boolesche Steuerung des Denkens; Details siehe „Unterstützung für Thinking-Modelle")
-- ``rag.llm.ollama.{promptType}.thinking.level`` - Thinking-Level (Zeichenfolgenformat ``high`` / ``medium`` / ``low``; Details siehe „Unterstützung für Thinking-Modelle")
+- ``rag.llm.ollama.{promptType}.thinking.budget`` - Thinking-Budget (boolesche Steuerung des Denkens; Details siehe „Unterstützung für Thinking-Modelle“)
+- ``rag.llm.ollama.{promptType}.thinking.level`` - Thinking-Level (Zeichenfolgenformat ``high`` / ``medium`` / ``low``; Details siehe „Unterstützung für Thinking-Modelle“)
 - ``rag.llm.ollama.{promptType}.top.p`` - Wert für Top-P-Sampling
 - ``rag.llm.ollama.{promptType}.top.k`` - Wert für Top-K-Sampling
 - ``rag.llm.ollama.{promptType}.num.ctx`` - Kontextfenstergröße
@@ -459,7 +459,7 @@ Das Thinking-Budget wird je Prompttyp in ``fess_config.properties`` konfiguriert
     # Thinking-Budget bei der Zusammenfassungsgenerierung konfigurieren
     rag.llm.ollama.summary.thinking.budget=1024
 
-Durch Konfiguration des Thinking-Budgets kann die Anzahl der Token gesteuert werden, die dem Modell für den „Denkschritt" vor der Antwortgenerierung zur Verfügung stehen.
+Durch Konfiguration des Thinking-Budgets kann die Anzahl der Token gesteuert werden, die dem Modell für den „Denkschritt“ vor der Antwortgenerierung zur Verfügung stehen.
 
 .. note::
    Bei Ollama wird das Thinking-Budget in ein boolesches Flag umgewandelt (bei einem Wert größer als 0: ``think: true``, bei 0: ``think: false``). Eine feingranulare Steuerung über die Token-Anzahl ist aufgrund von Einschränkungen der Ollama-API nicht verfügbar.
@@ -535,7 +535,7 @@ Hinweise:
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` bewirkt, dass das Startskript die Plugin-JAR automatisch herunterlädt und in ``app/WEB-INF/plugin/`` ablegt (passen Sie die Version an Ihre |Fess|-Version an)
 - ``-Dfess.config.rag.chat.enabled=true`` aktiviert den KI-Suchmodus
 - ``-Dfess.config.rag.llm.ollama.api.url=...`` legt die URL des Ollama-Servers fest (innerhalb des Docker-Compose-Netzwerks wird der Servicename wie ``ollama01`` aufgelöst)
-- Da der Standard-LLM-Anbieter (``rag.llm.name``) bereits ``ollama`` ist, ist bei ausschließlicher Verwendung von Ollama keine explizite Angabe erforderlich. Beim Wechsel von einem anderen Anbieter fügen Sie ``-Dfess.system.rag.llm.name=ollama`` zu ``FESS_JAVA_OPTS`` hinzu oder konfigurieren Sie den Wert nach dem Start unter Administration > System > Allgemein im Abschnitt „KI-Suche"
+- Da der Standard-LLM-Anbieter (``rag.llm.name``) bereits ``ollama`` ist, ist bei ausschließlicher Verwendung von Ollama keine explizite Angabe erforderlich. Beim Wechsel von einem anderen Anbieter fügen Sie ``-Dfess.system.rag.llm.name=ollama`` zu ``FESS_JAVA_OPTS`` hinzu oder konfigurieren Sie den Wert nach dem Start unter Administration > System > Allgemein im Abschnitt „KI-Suche“
 - Der Block ``deploy.resources.reservations.devices`` dient der GPU-Nutzung. Wenn Sie keine GPU verwenden (nur CPU), entfernen Sie diesen Block
 
 .. note::
@@ -647,7 +647,7 @@ Verbindungsfehler
 Modell nicht gefunden
 ---------------------
 
-**Symptom**: Das Protokoll enthält „Configured model not found"
+**Symptom**: Das Protokoll enthält „Configured model not found“
 
 **Lösung**:
 

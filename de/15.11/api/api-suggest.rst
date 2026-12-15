@@ -17,11 +17,11 @@ Durch Senden einer Anfrage wie ``http://<Server Name>/api/v2/suggest-words?q=fes
 
 Vorschlagswörter stammen aus drei Quellen:
 
-- **Dokumente** — Werden aus gecrawlten Dokumenten generiert. Um sie zu erhalten, aktivieren Sie „Vorschläge aus Dokumenten" in der Administrationsoberfläche unter System > Allgemein.
-- **Suchbegriffe (Suchprotokoll)** — Werden aus den Suchprotokollen der Benutzer generiert. Um sie zu erhalten, aktivieren Sie „Vorschläge aus Suchbegriffen" in der Administrationsoberfläche unter System > Allgemein.
+- **Dokumente** — Werden aus gecrawlten Dokumenten generiert. Um sie zu erhalten, aktivieren Sie „Vorschläge aus Dokumenten“ in der Administrationsoberfläche unter System > Allgemein.
+- **Suchbegriffe (Suchprotokoll)** — Werden aus den Suchprotokollen der Benutzer generiert. Um sie zu erhalten, aktivieren Sie „Vorschläge aus Suchbegriffen“ in der Administrationsoberfläche unter System > Allgemein.
 - **Benutzerwörterbuch** — Von Administratoren eingetragene Vorschlagswörter. Diese werden unabhängig von den obigen Einstellungen stets zurückgegeben.
 
-Auch wenn „Vorschläge aus Dokumenten" und „Vorschläge aus Suchbegriffen" deaktiviert sind, gibt die API keinen Fehler zurück; die entsprechenden Vorschlagswörter werden lediglich aus den Ergebnissen ausgelassen.
+Auch wenn „Vorschläge aus Dokumenten“ und „Vorschläge aus Suchbegriffen“ deaktiviert sind, gibt die API keinen Fehler zurück; die entsprechenden Vorschlagswörter werden lediglich aus den Ergebnissen ausgelassen.
 Vorschlagswörter werden außerdem automatisch anhand der Rollen des anfragenden Benutzers gefiltert.
 
 Informationen zum gemeinsamen Antwort-Envelope und zum Fehlermodell finden Sie unter :doc:`api-overview`.

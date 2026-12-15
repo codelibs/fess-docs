@@ -66,7 +66,7 @@ searchlog.log
 :::::::::::::
 
 Protokolliert werden die Suchprotokolle.
-Wenn „Suchprotokoll" auf der Registerkarte [Protokollierung] unter [System > Allgemein] aktiviert ist, wird in der Standardkonfiguration für jede Suche eine Zeile (JSON) angehängt.
+Wenn „Suchprotokoll“ auf der Registerkarte [Protokollierung] unter [System > Allgemein] aktiviert ist, wird in der Standardkonfiguration für jede Suche eine Zeile (JSON) angehängt.
 Eine Zeile enthält die Felder der von dieser Suche zurückgegebenen Dokumente (``logging.search.docs.fields``); ihre Größe wächst daher mit der Zahl der zurückgegebenen Treffer (bei ``num=100`` kann eine Zeile etwa 70 KB groß werden).
 Zu Rotation und Aufbewahrung siehe :doc:`../config/admin-logging`.
 Um die Felder der zurückgegebenen Dokumente nicht ins Suchprotokoll aufzunehmen, setzen Sie in ``fess_config.properties`` ``logging.search.docs.enabled=false``; um nicht mehr in diese Datei zu schreiben, setzen Sie ``logging.search.use.logfile=false``.
@@ -74,7 +74,7 @@ Um die Felder der zurückgegebenen Dokumente nicht ins Suchprotokoll aufzunehmen
 gc-crawler.log
 ::::::::::::::
 
-Protokolliert werden die GC-Protokolle des Crawler-Prozesses (vom Standard-Job „Default Crawler" geschrieben).
+Protokolliert werden die GC-Protokolle des Crawler-Prozesses (vom Standard-Job „Default Crawler“ geschrieben).
 
 gc-fess.log
 :::::::::::

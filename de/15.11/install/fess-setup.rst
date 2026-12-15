@@ -290,7 +290,7 @@ Bringen Sie in einer solchen Umgebung die JARs der Plugins selbst mit:
    ``https://maven.codelibs.org/release/org/codelibs/fess/<name>/<version>/<name>-<version>.jar``.
    Wählen Sie die Version für dieses |Fess| (15.11.x für |Fess| 15.11).
 2. Entpacken Sie in der Zielumgebung das ZIP und legen Sie die JARs in ``app/WEB-INF/plugin/`` ab.
-   Nach dem Start von |Fess| können Sie sie auch auf der Registerkarte „Lokal" der
+   Nach dem Start von |Fess| können Sie sie auch auf der Registerkarte „Lokal“ der
    Plugin-Installationsseite in der Administrationsoberfläche hochladen; siehe :doc:`../admin/plugin-guide`.
 3. Starten Sie |Fess|. Wenn Sie die JARs während des Betriebs abgelegt haben, starten Sie es neu.
 

@@ -484,14 +484,14 @@ Dies sind systemweite Einstellungen, die für alle Web-Crawl-Konfigurationen gel
 .. note::
 
    Eine Änderung wirkt sich auf Dokumente aus, sobald sie das nächste Mal gecrawlt und indexiert werden.
-   Ist in den allgemeinen Einstellungen „Letzte Änderung prüfen" (inkrementelles Crawling) aktiviert, wird
+   Ist in den allgemeinen Einstellungen „Letzte Änderung prüfen“ (inkrementelles Crawling) aktiviert, wird
    ein Dokument, das sich seit dem letzten Crawl nicht geändert hat (sein ``Last-Modified`` ist nicht neuer
    als der Zeitpunkt der letzten Änderung im Index), beim erneuten Crawling nicht wieder abgerufen und behält
    den mit dem alten XPath extrahierten Inhalt. Um die Änderung auf bereits gecrawlte Dokumente anzuwenden,
    bauen Sie den Index neu auf, zum Beispiel indem Sie diese Dokumente aus dem Index löschen und erneut crawlen.
 
 Um für eine einzelne Crawl-Konfiguration einen anderen XPath zu verwenden, geben Sie ihn in den
-„Konfigurationsparametern" der Web-Crawl-Konfiguration wie folgt an. Für diese Crawl-Konfiguration hat er
+„Konfigurationsparametern“ der Web-Crawl-Konfiguration wie folgt an. Für diese Crawl-Konfiguration hat er
 Vorrang vor ``crawler.document.html.*.xpath``. Sprache und Digest lassen sich ebenso mit
 ``field.xpath.default.lang`` und ``field.xpath.default.digest`` festlegen.
 
@@ -915,7 +915,7 @@ Bei langsamen Sites passen Sie Timeouts an.
 
 ::
 
-    # Zu „Konfigurationsparametern" der Crawl-Konfiguration hinzufügen
+    # Zu „Konfigurationsparametern“ der Crawl-Konfiguration hinzufügen
     client.connectionTimeout=10000
     client.soTimeout=30000
 
@@ -930,7 +930,7 @@ Durch Ausschluss von Bildern, CSS, JavaScript-Dateien usw. wird die Crawl-Geschw
 
 **4. Retry-Einstellungen**
 
-Die Anzahl der HTTP-Crawl-Wiederholungsversuche (Standard: 5) und das Wiederholungsintervall (Standard: 500 ms) sind fest eingebaut und können nicht über das Feld „Konfigurationsparameter" einer Crawl-Konfiguration geändert werden. Um die Wartezeit bei nicht reagierenden URLs zu verkürzen, passen Sie die oben beschriebenen Timeouts an oder schließen Sie nicht benötigte URLs aus.
+Die Anzahl der HTTP-Crawl-Wiederholungsversuche (Standard: 5) und das Wiederholungsintervall (Standard: 500 ms) sind fest eingebaut und können nicht über das Feld „Konfigurationsparameter“ einer Crawl-Konfiguration geändert werden. Um die Wartezeit bei nicht reagierenden URLs zu verkürzen, passen Sie die oben beschriebenen Timeouts an oder schließen Sie nicht benötigte URLs aus.
 
 Optimierung der Speichernutzung
 -------------------------------
@@ -954,7 +954,7 @@ Optimierung der Speichernutzung
 
 ::
 
-    # Zu „Konfigurationsparametern" der Crawl-Konfiguration hinzufügen
+    # Zu „Konfigurationsparametern“ der Crawl-Konfiguration hinzufügen
     client.maxContentLength=10485760  # 10 MB
 
 Details siehe :doc:`setup-memory`.
@@ -1130,7 +1130,7 @@ S3-Crawler
    ``bin/fess-setup install plugin fess-storage-s3``.
 
 Konfiguration für das Crawling von S3 und S3-kompatiblem Speicher (wie MinIO).
-Fügen Sie Folgendes zu „Konfigurationsparameter" in den Datei-Crawl-Einstellungen hinzu.
+Fügen Sie Folgendes zu „Konfigurationsparameter“ in den Datei-Crawl-Einstellungen hinzu.
 
 .. list-table::
    :header-rows: 1
@@ -1180,7 +1180,7 @@ GCS-Crawler
    der Administrationsoberfläche oder mit ``bin/fess-setup install plugin fess-storage-gcs``.
 
 Konfiguration für das Crawling von Google Cloud Storage.
-Fügen Sie Folgendes zu „Konfigurationsparameter" in den Datei-Crawl-Einstellungen hinzu.
+Fügen Sie Folgendes zu „Konfigurationsparameter“ in den Datei-Crawl-Einstellungen hinzu.
 
 .. list-table::
    :header-rows: 1
@@ -1230,7 +1230,7 @@ einem Headless-Browser und ruft anschließend den Inhalt ab.
 Aktivierung
 -----------
 
-Fügen Sie Folgendes zu „Konfigurationsparameter" in einer
+Fügen Sie Folgendes zu „Konfigurationsparameter“ in einer
 Web-Crawl-Konfiguration hinzu.
 
 ::
@@ -1274,7 +1274,7 @@ Konfigurationsparameter
 -----------------------
 
 Die folgenden Parameter werden mit dem Präfix ``client.`` in
-„Konfigurationsparameter" einer Crawl-Konfiguration eingetragen.
+„Konfigurationsparameter“ einer Crawl-Konfiguration eingetragen.
 
 .. list-table::
    :header-rows: 1
@@ -1338,7 +1338,7 @@ Konfigurationsbeispiel
 Nur in der DI-Definition konfigurierbare Einträge
 -------------------------------------------------
 
-Die folgenden Einträge können nicht über „Konfigurationsparameter" geändert
+Die folgenden Einträge können nicht über „Konfigurationsparameter“ geändert
 werden. Um sie zu ändern, erstellen Sie
 ``app/WEB-INF/classes/crawler/client+playwrightClient.xml`` und definieren
 die Komponente ``playwrightClient`` neu.

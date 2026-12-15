@@ -87,7 +87,7 @@ Pfad-Mapping
 ------------
 
 Pfad-Mapping dient zur Normalisierung und Transformation von Crawl-URLs.
-Standardmäßig wird es als Paar aus „Regulärem Ausdruck" und „Ersetzungszeichenkette"
+Standardmäßig wird es als Paar aus „Regulärem Ausdruck“ und „Ersetzungszeichenkette“
 konfiguriert — dies ist kein Skript.
 Beispielsweise ersetzt der reguläre Ausdruck ``http://`` mit der Ersetzungszeichenkette
 ``https://`` das URL-Schema.
@@ -128,7 +128,7 @@ Anweisungsblock ausgeführt. Details siehe :doc:`scripting-javascript`.
 
 Methoden wie ``logLevel("info")`` gehören zur Job-Klasse (``ExecJob`` und deren
 Unterklassen) und können per Method-Chaining aufgerufen werden. Informationen zur
-``executor``-Variablen finden Sie im Abschnitt „Ausführungskontext und verfügbare Objekte".
+``executor``-Variablen finden Sie im Abschnitt „Ausführungskontext und verfügbare Objekte“.
 
 Grundlegende Syntax
 ===================

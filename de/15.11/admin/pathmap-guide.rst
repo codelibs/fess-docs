@@ -24,7 +24,7 @@ Klicken Sie auf den Konfigurationsnamen, um ihn zu bearbeiten.
 Konfiguration erstellen
 -----------------------
 
-Um die Pfad-Mapping-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen".
+Um die Pfad-Mapping-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 
@@ -99,8 +99,8 @@ Wenn nicht gesetzt, gilt es für alle Anfragen.
 Konfiguration löschen
 ---------------------
 
-Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen". Es wird ein Bestätigungsdialog angezeigt.
-Klicken Sie auf die Schaltfläche „Löschen", um die Konfiguration zu löschen.
+Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen“. Es wird ein Bestätigungsdialog angezeigt.
+Klicken Sie auf die Schaltfläche „Löschen“, um die Konfiguration zu löschen.
 
 Beispiele
 =========
@@ -147,7 +147,7 @@ Mit dieser Konfiguration werden URLs als ``file:/srv/documents/...`` im Index ge
 
 .. note::
 
-   Ändert eine Konvertierung für „Anzeige" das Schema einer URL in ein eigenes Schema, ergänzen Sie dieses Schema in ``search.result.link.schemes`` in ``fess_config.properties``. Ein Suchergebnis, dessen Schema nicht in der Liste steht, wird nicht zum Link, und ``/go/`` antwortet mit ``404`` (siehe :doc:`../config/search-advanced`).
+   Ändert eine Konvertierung für „Anzeige“ das Schema einer URL in ein eigenes Schema, ergänzen Sie dieses Schema in ``search.result.link.schemes`` in ``fess_config.properties``. Ein Suchergebnis, dessen Schema nicht in der Liste steht, wird nicht zum Link, und ``/go/`` antwortet mit ``404`` (siehe :doc:`../config/search-advanced`).
 
 Link-Konvertierung bei Server-Migration
 ---------------------------------------

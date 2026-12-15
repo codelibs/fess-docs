@@ -10,7 +10,7 @@ Konfiguration) von |Fess|. Sie können Einstellungen für Crawling, Protokollier
 Anzeige von Suchergebnissen, Suggest, Protokoll-Aufbewahrungszeiträume,
 Benachrichtigungen, Authentifizierung (LDAP / SSO) und Cloud-Speicher-Anbindung
 abrufen und aktualisieren. Diese Einstellungen entsprechen den
-„Allgemein"-Einstellungen in der Admin-Oberfläche
+„Allgemein“-Einstellungen in der Admin-Oberfläche
 (:doc:`../../admin/general-guide`).
 
 Basis-URL
@@ -108,7 +108,7 @@ Zahlen ausgedrückt werden.
    Das obige Beispiel zeigt nur repräsentative Felder. Das ``setting``-Objekt in der
    tatsächlichen Antwort enthält alle Felder der allgemeinen Einstellungen (Crawling,
    Suche, Benachrichtigungen, LDAP, SSO, Speicher usw.). Die vollständige Feldliste
-   finden Sie auf der Admin-Seite „Allgemein".
+   finden Sie auf der Admin-Seite „Allgemein“.
 
 .. note::
 
@@ -192,7 +192,7 @@ Wichtigste Felder
 ~~~~~~~~~~~~~~~~~
 
 Es gibt zahlreiche Konfigurationselemente. Im Folgenden sind die wichtigsten
-Felder aufgeführt (alle Felder entsprechen den „Allgemein"-Einstellungen in der
+Felder aufgeführt (alle Felder entsprechen den „Allgemein“-Einstellungen in der
 Admin-Oberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
 ``"false"`` angegeben.
 
@@ -295,7 +295,7 @@ Admin-Oberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
      - Benachrichtigungstext, der auf der erweiterten Suchseite angezeigt wird
    * - ``theme_settings``
      - Nein
-     - An das Theme übergebene Einstellungen (eine Zeichenfolge mit ``key=value``-Zeilen, getrennt durch Zeilenumbrüche). Es gelten dieselben Regeln wie für „Theme-Einstellungen" in der Verwaltungsoberfläche; eine Zeile, die sie verletzt, führt zu HTTP 400. Eine leere Zeichenfolge entfernt die Einstellungen; wird das Feld weggelassen, bleibt der gespeicherte Wert erhalten. GET liefert nur die gültigen Zeilen
+     - An das Theme übergebene Einstellungen (eine Zeichenfolge mit ``key=value``-Zeilen, getrennt durch Zeilenumbrüche). Es gelten dieselben Regeln wie für „Theme-Einstellungen“ in der Verwaltungsoberfläche; eine Zeile, die sie verletzt, führt zu HTTP 400. Eine leere Zeichenfolge entfernt die Einstellungen; wird das Feld weggelassen, bleibt der gespeicherte Wert erhalten. GET liefert nur die gültigen Zeilen
    * - ``suggest_search_log``
      - Nein
      - Suggest aus dem Suchprotokoll aktivieren/deaktivieren
@@ -332,7 +332,7 @@ Authentifizierungsbezogene Felder
 
 Auch die Einstellungen zu LDAP und SSO (OpenID Connect, SAML, SPNEGO, Entra ID)
 werden über diese API verwaltet. Im Folgenden sind die wichtigsten Felder
-aufgeführt (alle Felder entsprechen den „Allgemein"-Einstellungen in der
+aufgeführt (alle Felder entsprechen den „Allgemein“-Einstellungen in der
 Admin-Oberfläche).
 
 .. list-table::

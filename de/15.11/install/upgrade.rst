@@ -66,7 +66,7 @@ Backup der Konfigurationsdaten
 
 1. **Backup über die Verwaltungsseite**
 
-   Melden Sie sich in der Verwaltungsseite an und klicken Sie auf „Systeminformationen" → „Sicherung".
+   Melden Sie sich in der Verwaltungsseite an und klicken Sie auf „Systeminformationen“ → „Sicherung“.
 
    Auf der Sicherungsseite werden die folgenden Konfigurationsdaten als einzelne Einträge aufgelistet.
    Klicken Sie auf die jeweilige Zeile, um sie herunterzuladen (keine einzelne ZIP-Datei, sondern eine
@@ -98,7 +98,7 @@ Backup der Konfigurationsdaten
       können ebenfalls von derselben Seite heruntergeladen werden.
       Falls nur die Konfiguration gesichert wird, ist dies nicht erforderlich. Diese ``*.ndjson``-Dateien
       können außerdem nicht über die Sicherungsseite hochgeladen und wiederhergestellt werden
-      (siehe „Rollback-Verfahren").
+      (siehe „Rollback-Verfahren“).
 
 2. **Backup der Konfigurationsdateien**
 
@@ -324,7 +324,7 @@ ZIP-Version
 
    .. warning::
 
-      Kopieren Sie keine JSPs (``app/WEB-INF/view/``), die Sie über „Seitengestaltung" in der
+      Kopieren Sie keine JSPs (``app/WEB-INF/view/``), die Sie über „Seitengestaltung“ in der
       Verwaltungsseite bearbeitet haben. Die Suchoberfläche von 15.11 ist ein Theme und
       verwendet diese JSPs nicht mehr; wohin solche Änderungen jetzt gehören, beschreibt
       :ref:`upgrade-159-static-theme`.
@@ -412,7 +412,7 @@ Sie es anhand der folgenden Schritte.
    verwenden Sie die Dateien von 15.11), denn |Fess| und OpenSearch verschiedener Versionen sind kein
    unterstütztes Paar. Die Volume-Namen ändern sich nicht, daher starten die Volumes von OpenSearch 3.9.0 ohne
    Migrationsschritt unter 3.10.1. Der Wechsel ist nur in eine Richtung möglich: Zur Rückkehr siehe
-   „Rollback-Verfahren".
+   „Rollback-Verfahren“.
 
 .. important::
 
@@ -428,7 +428,7 @@ Sie es anhand der folgenden Schritte.
      älteren OpenSearch-Versionen, die diese Option nicht kennen, schlägt die Indexerstellung
      unabhängig vom k-NN-Plugin fehl.
 
-   Details finden Sie im Abschnitt „Voraussetzungen" von :doc:`../config/search-semantic`.
+   Details finden Sie im Abschnitt „Voraussetzungen“ von :doc:`../config/search-semantic`.
 
 .. warning::
 
@@ -440,7 +440,7 @@ Sie es anhand der folgenden Schritte.
    Ein mit OpenSearch 3.10.1 erstellter Snapshot lässt sich nicht in OpenSearch 3.9.x oder älter
    wiederherstellen, und OpenSearch 3.9.x startet nicht auf einem Datenverzeichnis, das ein Knoten
    3.10.1 geöffnet hat. Bewahren Sie den vor dem Upgrade erstellten Snapshot für ein mögliches Rollback
-   auf (siehe „Rollback-Verfahren").
+   auf (siehe „Rollback-Verfahren“).
 
    |Fess| 15.11 prüft nicht, auf welcher OpenSearch-3.x-Version es läuft: 15.10 startete und suchte
    nachweislich auch auf einem unveränderten OpenSearch 3.9.0, und ``bin/fess-setup check`` warnt nur,
@@ -557,21 +557,21 @@ Sie es anhand der folgenden Schritte.
       absoluten Pfad zurück (der vollständige Pfad von ``$OLD/config/dictionary``, nicht die Variable).
       Setzen Sie für |Fess| ``FESS_DICTIONARY_PATH=dictionary/`` (mit dem abschließenden Schrägstrich),
       relativ zum Konfigurationsverzeichnis von OpenSearch, statt des alten absoluten Pfads. Mit dem
-      alten absoluten Wert speichert jeder Index, den die „Neuindizierung" in Schritt 7 anlegt, wieder
+      alten absoluten Wert speichert jeder Index, den die „Neuindizierung“ in Schritt 7 anlegt, wieder
       absolute ``*_path``-Einstellungen; mit ``dictionary/`` speichern die neuen Indizes relative Pfade
       und sind neben den alten Indizes grün und durchsuchbar. Eine frische Installation mit
       ``bin/fess-setup install opensearch`` von 15.11 setzt ebenfalls ``dictionary/``. Setzen Sie die Variable ausdrücklich
       (Umgebungsvariable oder ``bin/fess.in.sh``), denn ``bin/fess.in.sh`` setzt sie nur für ein
       OpenSearch unter ``opensearch/`` im |Fess|-Verzeichnis selbst: Mit der in Schritt 3 (ZIP-Version,
       Schritt 2) kopierten ``bin/fess.in.sh`` von 15.9.0 und ohne eigene Einstellung ist ``FESS_DICTIONARY_PATH``
-      in dieser Anordnung nicht gesetzt, und die „Neuindizierung" in Schritt 7 protokolliert
+      in dieser Anordnung nicht gesetzt, und die „Neuindizierung“ in Schritt 7 protokolliert
       ``Failed to create index`` und legt nichts an.
 
-      Die „Neuindizierung" in Schritt 7 legt ``fess_suggest_analyzer`` nicht neu an, sodass er die
+      Die „Neuindizierung“ in Schritt 7 legt ``fess_suggest_analyzer`` nicht neu an, sodass er die
       absoluten ``*_path``-Einstellungen von 15.9.0 behält. Um ihn mit relativen Pfaden neu anzulegen,
       stoppen Sie |Fess|, löschen ``fess_suggest_analyzer`` und starten |Fess| mit
       ``FESS_DICTIONARY_PATH=dictionary/``: |Fess| legt ihn beim Start mit relativen Pfaden neu an, und
-      Vorschläge funktionieren nach dem nächsten Lauf des Jobs „Suggest Indexer".
+      Vorschläge funktionieren nach dem nächsten Lauf des Jobs „Suggest Indexer“.
 
    4. Starten Sie OpenSearch aus ``$OLD``, veranlassen Sie einen erneuten Zuweisungsversuch für
       fehlgeschlagene Shards (nötig, wenn der Cluster rot ist, weil OpenSearch zuvor unter einem anderen
@@ -637,8 +637,8 @@ Schritt 6: Funktionsprüfung
 
 4. **Versionsüberprüfung**
 
-   Klicken Sie in der Verwaltungsseite auf „Systeminformationen" → „Konfigurationsinformationen" und überprüfen Sie,
-   dass ``fess.version`` unter „Systemeigenschaften" die neue Version anzeigt.
+   Klicken Sie in der Verwaltungsseite auf „Systeminformationen“ → „Konfigurationsinformationen“ und überprüfen Sie,
+   dass ``fess.version`` unter „Systemeigenschaften“ die neue Version anzeigt.
 
 5. **Funktionsprüfung der Suche**
 
@@ -654,7 +654,7 @@ Bei Major-Version-Upgrades wird die Neuerstellung des Index empfohlen.
    Die folgenden Schritte führen den Crawl erneut aus; sie aktualisieren nicht das Index-Mapping
    (Felddefinitionen). Wenn Sie eine Neuindizierung benötigen, die das Mapping aktualisiert — zum
    Beispiel, um die Chunk-Vektor-Suche (semantische Suche) erstmals zu aktivieren —, führen Sie separat
-   die „Neuindizierung" unter „Systeminformationen" → „Wartung" in der Admin-Oberfläche aus. Siehe
+   die „Neuindizierung“ unter „Systeminformationen“ → „Wartung“ in der Admin-Oberfläche aus. Siehe
    :ref:`semantic-search-migration` (:doc:`../config/search-semantic`) für Details.
 
    Wenn Sie einen mit 15.8 oder älter erstellten Dokumentindex weiterverwenden, lesen Sie auch
@@ -665,15 +665,15 @@ Bei Major-Version-Upgrades wird die Neuerstellung des Index empfohlen.
    OpenSearch 3.9.0 und neuer, einschließlich des von 15.11 verwendeten 3.10.1, lehnt
    Wörterbucheinträge ab, die 15.8 noch akzeptiert hat, etwa denselben
    ``mapping``-Eintrag, der zweimal gespeichert wurde, oder ein ``kuromoji``-Token, das ein
-   Leerzeichen enthält. Bei einem solchen Eintrag legt die „Neuindizierung" den neuen Dokumentindex
+   Leerzeichen enthält. Bei einem solchen Eintrag legt die „Neuindizierung“ den neuen Dokumentindex
    nicht an: ``fess.log`` meldet nur ``Failed to create index``, und der alte Index beantwortet
-   weiterhin die Suchen. Laden Sie das Wörterbuch unter „System" → „Wörterbuch" herunter, entfernen
+   weiterhin die Suchen. Laden Sie das Wörterbuch unter „System“ → „Wörterbuch“ herunter, entfernen
    Sie die doppelten oder ungültigen Zeilen, laden Sie es erneut hoch und führen Sie die
-   „Neuindizierung" erneut aus. Welche Einträge 15.11 nicht mehr speichert, steht unter
+   „Neuindizierung“ erneut aus. Welche Einträge 15.11 nicht mehr speichert, steht unter
    :ref:`upgrade-159-api-requests`.
 
 1. Überprüfen Sie bestehende Crawl-Zeitpläne
-2. Führen Sie „Default Crawler" unter „System" → „Scheduler" aus
+2. Führen Sie „Default Crawler“ unter „System“ → „Scheduler“ aus
 3. Warten Sie, bis der Crawl abgeschlossen ist
 4. Überprüfen Sie die Suchergebnisse
 
@@ -833,11 +833,11 @@ Das ZIP-Verfahren in Schritt 3 kopiert die ``fess_config.properties`` aus der al
    * - ``crawler.failure.url.status.codes``
      - ``404,403,410,401``
      - ``404,403,410,401,5xx``
-     - Eine Seite, die mit einem HTTP-Status 5xx antwortet, etwa 500, wird nicht als Fehler-URL aufgezeichnet (siehe „Fehler-URLs: HTTP 5xx und vermutete Zip-Bomben" weiter unten). Ergänzen Sie ``5xx``. Eine Datei aus 15.8.0 enthält ``404,403,410``.
+     - Eine Seite, die mit einem HTTP-Status 5xx antwortet, etwa 500, wird nicht als Fehler-URL aufgezeichnet (siehe „Fehler-URLs: HTTP 5xx und vermutete Zip-Bomben“ weiter unten). Ergänzen Sie ``5xx``. Eine Datei aus 15.8.0 enthält ``404,403,410``.
    * - ``crawler.metadata.content.excludes``
      - ``resourceName,X-Parsed-By,Content-Encoding.*,Content-Type.*,X-TIKA.*,X-FESS.*``
      - ``resourceName,X-Parsed-By,Content-Encoding.*,Content-Type.*,X-TIKA.*,tk:.*,X-FESS.*,Content-Length``
-     - Keine. 15.11 entfernt die Namen, die mit ``tk:``, ``X-TIKA:`` oder ``zip:`` beginnen, und fügt ``Content-Length`` dem Inhalt nicht hinzu, unabhängig davon, ob die Liste sie nennt (siehe „Metadatennamen" und „``Content-Length`` wird dem Inhalt nicht mehr hinzugefügt" weiter unten).
+     - Keine. 15.11 entfernt die Namen, die mit ``tk:``, ``X-TIKA:`` oder ``zip:`` beginnen, und fügt ``Content-Length`` dem Inhalt nicht hinzu, unabhängig davon, ob die Liste sie nennt (siehe „Metadatennamen“ und „``Content-Length`` wird dem Inhalt nicht mehr hinzugefügt“ weiter unten).
    * - ``crawler.document.html.pruned.tags``
      - ``noscript,script,style,header,footer,aside,nav,a[rel=nofollow]``
      - ``noscript,script,style,template,header,footer,aside,nav,a[rel=nofollow]``
@@ -849,7 +849,7 @@ Das ZIP-Verfahren in Schritt 3 kopiert die ``fess_config.properties`` aus der al
    * - ``online.help.name.sereq``
      - ``sereq``
      - ``esreq``
-     - Das Hilfesymbol des Bildschirms „Anfrage an OpenSearch" (``/admin/sereq/``) öffnet ``sereq-guide.html``, das nicht existiert. Verwenden Sie ``esreq``, den Namen der Anleitung dieses Bildschirms.
+     - Das Hilfesymbol des Bildschirms „Anfrage an OpenSearch“ (``/admin/sereq/``) öffnet ``sereq-guide.html``, das nicht existiert. Verwenden Sie ``esreq``, den Namen der Anleitung dieses Bildschirms.
 
 Nach 15.9 kamen in ``fess_config.properties`` außerdem die folgenden Schlüssel hinzu. 15.10 fügte ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.document.ocr.pdf.max.size``, ``crawler.metadata.content.image.includes``, ``crawler.progress.interval``, ``job.stop.processes.on.shutdown``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled``, ``search.result.link.schemes`` und ``thumbnail.fetch.other.host.enabled`` hinzu. Die von 15.11 hinzugefügten Schlüssel sind unter :ref:`upgrade-1511-carried-over-config` aufgeführt. In einer aus 15.9 übernommenen Datei fehlen sie alle, daher verwendet 15.11 für jeden von ihnen den mitgelieferten Wert und schreibt beim ersten Lesen des Schlüssels einmal pro Schlüssel eine Warnung in ``fess.log``. Ein Schlüssel, den Ihre Konfiguration nicht verwendet (zum Beispiel ``passkey.rp.id``, ``passkey.origins`` und ``passkey.rp.name``, solange Passkeys deaktiviert sind), erzeugt keine Warnung. Es geht nichts kaputt; übernehmen Sie die Schlüssel aus der Datei von 15.11, um die Warnungen zu beenden.
 
@@ -858,7 +858,7 @@ Nach 15.9 kamen in ``fess_config.properties`` außerdem die folgenden Schlüssel
 Fehler-URLs: HTTP 5xx und vermutete Zip-Bomben
 ----------------------------------------------
 
-Bis 15.9 wurde eine Seite, die mit HTTP 500 antwortete, weder indiziert noch als Fehler-URL aufgezeichnet, weil der Standardwert von ``crawler.failure.url.status.codes`` ``404,403,410,401`` lautete. 15.10 ergänzt ``5xx``, das für alle Status von 500 bis 599 steht, sodass eine solche URL unter „Systeminformationen" → „Fehler-URL" angezeigt wird (siehe :doc:`../admin/failureurl-guide` und :doc:`../config/crawler-advanced`). Ein 503 wird aufgezeichnet, nachdem der Crawler die Wiederholungsversuche aufgegeben hat.
+Bis 15.9 wurde eine Seite, die mit HTTP 500 antwortete, weder indiziert noch als Fehler-URL aufgezeichnet, weil der Standardwert von ``crawler.failure.url.status.codes`` ``404,403,410,401`` lautete. 15.10 ergänzt ``5xx``, das für alle Status von 500 bis 599 steht, sodass eine solche URL unter „Systeminformationen“ → „Fehler-URL“ angezeigt wird (siehe :doc:`../admin/failureurl-guide` und :doc:`../config/crawler-advanced`). Ein 503 wird aufgezeichnet, nachdem der Crawler die Wiederholungsversuche aufgegeben hat.
 
 Eine aus 15.9 übernommene ``fess_config.properties`` enthält noch die alte Liste, und dann wird eine Seite, die mit HTTP 500 antwortet, weiterhin nicht aufgezeichnet. Ergänzen Sie ``5xx`` in der Liste oder vergleichen Sie die Datei mit der von 15.11, und starten Sie |Fess| neu. Eine Liste, die Sie selbst festgelegt haben, ändert das Upgrade nicht; ergänzen Sie ``5xx`` auch dort, wenn diese Seiten aufgezeichnet werden sollen. 15.9 und früher lesen jeden Eintrag der Liste als Zahl und können ``5xx`` nicht lesen; entfernen Sie den Eintrag daher, bevor Sie zurückrollen (siehe die Warnung unter :ref:`Rollback-Verfahren <upgrade-1510-rollback-5xx>`).
 
@@ -882,19 +882,19 @@ Entfernte Seiten und Robots-Direktiven
 
 Diese drei Änderungen gelten für HTTP/HTTPS-URLs, solange „Letzte Änderung prüfen“ aktiviert ist (Standard; siehe :doc:`../admin/general-guide`).
 
-- Ein Dokument, das kein HTML ist, etwa eine PDF- oder Office-Datei, wird nicht indexiert, wenn sein Antwort-Header ``X-Robots-Tag`` ``noindex`` oder ``none`` angibt. Bis 15.9 wurden nur HTML-Seiten geprüft. Eine früher indexierte Kopie wird beim Crawl nicht gelöscht; löschen Sie sie in der Verwaltungsoberfläche unter „Systeminformationen" → „Suche".
+- Ein Dokument, das kein HTML ist, etwa eine PDF- oder Office-Datei, wird nicht indexiert, wenn sein Antwort-Header ``X-Robots-Tag`` ``noindex`` oder ``none`` angibt. Bis 15.9 wurden nur HTML-Seiten geprüft. Eine früher indexierte Kopie wird beim Crawl nicht gelöscht; löschen Sie sie in der Verwaltungsoberfläche unter „Systeminformationen“ → „Suche“.
 - Das Robots-Meta-Tag und der Header ``X-Robots-Tag`` werden Direktive für Direktive gelesen. Bis 15.9 wurde der Wert als Text nach ``none``, ``noindex`` und ``nofollow`` durchsucht: Eine Seite mit ``max-image-preview:none`` wurde nicht indexiert und ihren Links wurde nicht gefolgt, und eine Regel für einen anderen Crawler wie ``googlebot: noindex`` galt auch für |Fess|. Beides wird jetzt ignoriert.
 
 ``crawler.ignore.robots.tags=true`` oder ``config.ignore.robots.tags=true`` im „Konfigurationsparameter“ einer Crawl-Konfiguration schaltet beide Robots-Änderungen ab, wie bei HTML. Wie der Wert gelesen wird, beschreibt :doc:`../config/crawler-basic`.
 
 .. _upgrade-1510-user-agent:
 
-Vom Bildschirm „Allgemein" gespeicherter User-Agent
+Vom Bildschirm „Allgemein“ gespeicherter User-Agent
 ---------------------------------------------------
 
-Der Standard-User-Agent des Crawlers enthält die Version von |Fess| (``Mozilla/5.0 (compatible; Fess/<version>; +http://fess.codelibs.org/bot.html)``). Wenn Sie in 15.8 oder 15.9 in der Administrationsoberfläche „System" → „Allgemein" gespeichert haben, wurde die im Feld „User Agent" angezeigte Zeichenfolge als ``crawling.user.agent`` in ``system.properties`` gespeichert, und ein gespeicherter Wert hat Vorrang vor dem Standardwert. Nach dem Upgrade meldet sich der Crawler deshalb weiterhin mit der Version, mit der die Einstellung gespeichert wurde, nicht mit 15.11.
+Der Standard-User-Agent des Crawlers enthält die Version von |Fess| (``Mozilla/5.0 (compatible; Fess/<version>; +http://fess.codelibs.org/bot.html)``). Wenn Sie in 15.8 oder 15.9 in der Administrationsoberfläche „System“ → „Allgemein“ gespeichert haben, wurde die im Feld „User Agent“ angezeigte Zeichenfolge als ``crawling.user.agent`` in ``system.properties`` gespeichert, und ein gespeicherter Wert hat Vorrang vor dem Standardwert. Nach dem Upgrade meldet sich der Crawler deshalb weiterhin mit der Version, mit der die Einstellung gespeichert wurde, nicht mit 15.11.
 
-Um den neuen Standardwert zu verwenden, löschen Sie die Zeile ``crawling.user.agent`` aus ``system.properties`` (``app/WEB-INF/conf/`` beim ZIP-Paket, ``/etc/fess/`` beim RPM/DEB-Paket), oder leeren Sie das Feld „User Agent" des Bildschirms „Allgemein" und speichern Sie ihn (ein leeres Feld entfernt den Schlüssel). Speichern Sie den Bildschirm, ohne das Feld zu leeren, wird der alte Wert erneut geschrieben. Das gilt überall dort, wo ``system.properties`` nach 15.11 übernommen wird, etwa bei den Verfahren für ZIP, RPM/DEB und Docker, wenn Sie die Datei behalten.
+Um den neuen Standardwert zu verwenden, löschen Sie die Zeile ``crawling.user.agent`` aus ``system.properties`` (``app/WEB-INF/conf/`` beim ZIP-Paket, ``/etc/fess/`` beim RPM/DEB-Paket), oder leeren Sie das Feld „User Agent“ des Bildschirms „Allgemein“ und speichern Sie ihn (ein leeres Feld entfernt den Schlüssel). Speichern Sie den Bildschirm, ohne das Feld zu leeren, wird der alte Wert erneut geschrieben. Das gilt überall dort, wo ``system.properties`` nach 15.11 übernommen wird, etwa bei den Verfahren für ZIP, RPM/DEB und Docker, wenn Sie die Datei behalten.
 
 .. _upgrade-1510-link-schemes:
 
@@ -907,7 +907,7 @@ Schemata von Suchergebnis-Links
 
     search.result.link.schemes=http,https,ftp,ftps,file,smb,smb1,storage,s3,gcs
 
-Ein Suchergebnis, dessen URL ein Schema hat, das nicht in der Liste steht, wird nicht zum Link. ``/go/`` antwortet für ein Dokument, dessen URL nach den Pfadzuordnungen für „Anzeige" ein Schema hat, das nicht in der Liste steht, mit ``404`` (eine Warnung wird in ``fess.log`` geschrieben). Bis 15.9 leitete ``/go/`` auf ein eigenes Schema (etwa ``hammerspoon://``) weiter, das eine Pfadzuordnung für „Anzeige" erzeugt hatte. Wenn Sie ein solches Schema verwenden, ergänzen Sie es ohne Doppelpunkt in ``search.result.link.schemes``. Führen Sie ``javascript``, ``data`` und ``vbscript`` nicht auf. Ein leerer Wert lässt kein Schema zu. Zum Format und zum Verhalten siehe :ref:`search-result-link-schemes`.
+Ein Suchergebnis, dessen URL ein Schema hat, das nicht in der Liste steht, wird nicht zum Link. ``/go/`` antwortet für ein Dokument, dessen URL nach den Pfadzuordnungen für „Anzeige“ ein Schema hat, das nicht in der Liste steht, mit ``404`` (eine Warnung wird in ``fess.log`` geschrieben). Bis 15.9 leitete ``/go/`` auf ein eigenes Schema (etwa ``hammerspoon://``) weiter, das eine Pfadzuordnung für „Anzeige“ erzeugt hatte. Wenn Sie ein solches Schema verwenden, ergänzen Sie es ohne Doppelpunkt in ``search.result.link.schemes``. Führen Sie ``javascript``, ``data`` und ``vbscript`` nicht auf. Ein leerer Wert lässt kein Schema zu. Zum Format und zum Verhalten siehe :ref:`search-result-link-schemes`.
 
 .. _upgrade-1510-session-index:
 
@@ -932,13 +932,13 @@ Auch bei deaktivierter Funktion legt |Fess| beim Start den neuen Index ``fess_us
 Bibliotheken der Verwaltungsoberfläche und der Themes
 -----------------------------------------------------
 
-Die Verwaltungsoberfläche von 15.11 liefert Bootstrap, AdminLTE, jQuery, Popper, moment.js, die Datums- und Uhrzeitauswahl und die Formularvalidierung nicht mehr mit. Sie verwendet ein eigenes ``css/admin/admin.css`` und ``js/admin/admin.js`` (reines JavaScript) sowie Font Awesome 7 Free und folgt der Dunkel- oder Hell-Einstellung des Betriebssystems. An den Daten und Einstellungen ändert sich nichts. Haben Sie eine Admin-Seite, eine Theme-Anpassung oder ein Skript hinzugefügt, die sich auf eine entfernte Bibliothek stützen, ändern Sie diese: ``$``, ``jQuery``, ``moment``, ``.modal()``, ``.tooltip()``, ``.daterangepicker()`` und ``.timepicker()`` sind auf Admin-Seiten nicht definiert. Die Bootstrap-Attribute ``data-toggle`` (``modal``, ``collapse``, ``tab``), ``data-target`` und ``data-dismiss="modal"`` funktionieren weiterhin, ein Tooltip ist der ``title``-Text des Browsers, und eine Bootstrap-Klasse, die ``admin.css`` nicht definiert, hat keine Wirkung. Die Seite „Suchprotokoll" übernimmt ihren Zeitraum aus zwei Datum-Uhrzeit-Feldern des Browsers; der an den Server gesendete Wert ist unverändert.
+Die Verwaltungsoberfläche von 15.11 liefert Bootstrap, AdminLTE, jQuery, Popper, moment.js, die Datums- und Uhrzeitauswahl und die Formularvalidierung nicht mehr mit. Sie verwendet ein eigenes ``css/admin/admin.css`` und ``js/admin/admin.js`` (reines JavaScript) sowie Font Awesome 7 Free und folgt der Dunkel- oder Hell-Einstellung des Betriebssystems. An den Daten und Einstellungen ändert sich nichts. Haben Sie eine Admin-Seite, eine Theme-Anpassung oder ein Skript hinzugefügt, die sich auf eine entfernte Bibliothek stützen, ändern Sie diese: ``$``, ``jQuery``, ``moment``, ``.modal()``, ``.tooltip()``, ``.daterangepicker()`` und ``.timepicker()`` sind auf Admin-Seiten nicht definiert. Die Bootstrap-Attribute ``data-toggle`` (``modal``, ``collapse``, ``tab``), ``data-target`` und ``data-dismiss="modal"`` funktionieren weiterhin, ein Tooltip ist der ``title``-Text des Browsers, und eine Bootstrap-Klasse, die ``admin.css`` nicht definiert, hat keine Wirkung. Die Seite „Suchprotokoll“ übernimmt ihren Zeitraum aus zwei Datum-Uhrzeit-Feldern des Browsers; der an den Server gesendete Wert ist unverändert.
 
 Ein Such-Theme erhält Bootstrap, Popper und Font Awesome nicht mehr aus dem Stammverzeichnis der Webanwendung. ``css/bootstrap.min.css``, ``css/font-awesome.min.css``, ``css/fonts/``, ``js/bootstrap.min.js`` und ``js/popper.min.js`` sind entfernt und liefern ``404``. Das mitgelieferte Theme ``bootstrap`` bringt eigene Kopien unter ``themes/bootstrap/assets/vendor/`` mit (Bootstrap 5.3.9, Popper 2.11.8, Font Awesome Free 7.3.1), ebenso die Themes des Repositorys ``fess-themes``, die Icons anzeigen. Font Awesome 7 behält die Icon-Namen der Versionen 5 und 6 und mit ``v4-shims.min.css`` auch die alten ``-o``-Namen (``fa fa-star-o``); ausgeliefert werden nur ``woff2``-Schriften.
 
 Ein Theme, das weiterhin eine entfernte Datei verlinkt, verliert seine Stile, Skripte oder Icons. Das gilt auch für ein Theme, das Sie unter 15.9 selbst erstellt oder hochgeladen haben und wie im Upgrade-Verfahren beschrieben nach 15.11 kopieren (siehe :doc:`../dev/theme-development`):
 
-- Für ein vom |Fess|-Projekt veröffentlichtes Theme installieren Sie einen Build für 15.11, der Font Awesome 7 enthält (``bin/fess-setup install theme <name>`` oder „System" → „Theme" → „Installieren" mit der neuesten Version in der Liste).
+- Für ein vom |Fess|-Projekt veröffentlichtes Theme installieren Sie einen Build für 15.11, der Font Awesome 7 enthält (``bin/fess-setup install theme <name>`` oder „System“ → „Theme“ → „Installieren“ mit der neuesten Version in der Liste).
 - Für ein eigenes Theme kopieren Sie die Bibliotheken in das Theme (zum Beispiel unter ``assets/vendor/``) und verlinken sie in ``index.html`` als ``{{themePath}}/assets/vendor/...``.
 
 .. _upgrade-1510-suggest-candidates:
@@ -948,15 +948,15 @@ Vorschlagskandidaten aus Dokumenten
 
 15.10 fügt den Vorschlagskandidaten eine Folge benachbarter Substantive eines japanischen Dokuments hinzu (ein Kompositum wie ``新型コロナ`` oder ``健康診断``) und macht ein bedeutungsloses Fragment nicht mehr zum Kandidaten: ein Wort, das nur aus dem kleinen tsu und dem Langvokalzeichen besteht, ein Wort ohne Buchstaben oder Ziffer, eine flektierte Form eines Adjektivs wie ``なかっ`` sowie, in einem Dokument, dessen Sprache ``ja`` oder nicht festgelegt ist, einen einzelnen ASCII-Buchstaben, eine einzelne Ziffer oder ein einzelnes Hiragana- oder Katakana-Zeichen. Einzelheiten finden Sie unter :doc:`../admin/suggest-guide`.
 
-Beim Upgrade ist nichts zu tun. Der von 15.9 erstellte Vorschlagsindex wird unverändert verwendet, bis der Job „Suggest Indexer" das nächste Mal läuft (standardmäßig täglich um 12:00 Uhr; er kann auch unter [System > Scheduler] sofort gestartet werden). Der Job baut einen neuen Index mit den neuen Kandidaten auf und schaltet auf ihn um. Die Ausschlusswörter und die Elevate-Wörter werden wie bisher aus ihren Konfigurationen in den neuen Index registriert und bleiben so erhalten. Die Vorschlagsdaten müssen nicht gelöscht werden.
+Beim Upgrade ist nichts zu tun. Der von 15.9 erstellte Vorschlagsindex wird unverändert verwendet, bis der Job „Suggest Indexer“ das nächste Mal läuft (standardmäßig täglich um 12:00 Uhr; er kann auch unter [System > Scheduler] sofort gestartet werden). Der Job baut einen neuen Index mit den neuen Kandidaten auf und schaltet auf ihn um. Die Ausschlusswörter und die Elevate-Wörter werden wie bisher aus ihren Konfigurationen in den neuen Index registriert und bleiben so erhalten. Die Vorschlagsdaten müssen nicht gelöscht werden.
 
-Um die Kandidaten von 15.9 zurückzuerhalten, fügen Sie die folgenden drei Optionen zu ``FESS_JAVA_OPTS`` hinzu, starten Sie |Fess| neu und führen Sie den Job „Suggest Indexer" aus.
+Um die Kandidaten von 15.9 zurückzuerhalten, fügen Sie die folgenden drei Optionen zu ``FESS_JAVA_OPTS`` hinzu, starten Sie |Fess| neu und führen Sie den Job „Suggest Indexer“ aus.
 
 ::
 
     -Dfess.suggest.compound.enabled=false -Dfess.suggest.fragment.filter.enabled=false -Dfess.suggest.fragment.inflection.enabled=false
 
-``fess.suggest.fragment.inflection.enabled`` hängt nicht von ``fess.suggest.fragment.filter.enabled`` ab, daher bleiben die flektierten Formen ausgeschlossen, solange sie nicht ebenfalls gesetzt ist. Die Optionen werden von der Webanwendung, die die Kandidaten aus den Suchprotokollen hinzufügt, und vom Prozess des Jobs „Suggest Indexer" verwendet; |Fess| gibt die Optionen ``-Dfess.suggest.*`` der Webanwendung an diesen Prozess weiter.
+``fess.suggest.fragment.inflection.enabled`` hängt nicht von ``fess.suggest.fragment.filter.enabled`` ab, daher bleiben die flektierten Formen ausgeschlossen, solange sie nicht ebenfalls gesetzt ist. Die Optionen werden von der Webanwendung, die die Kandidaten aus den Suchprotokollen hinzufügt, und vom Prozess des Jobs „Suggest Indexer“ verwendet; |Fess| gibt die Optionen ``-Dfess.suggest.*`` der Webanwendung an diesen Prozess weiter.
 
 Weitere Verhaltensänderungen
 ----------------------------
@@ -975,16 +975,16 @@ Weitere Verhaltensänderungen
 - Das Löschen eines Plugins betrifft nur Dateien direkt im Plugin-Verzeichnis. Ein Name oder eine Version mit ``../`` löscht keine Datei außerhalb des Verzeichnisses mehr; stattdessen wird eine Warnung in ``fess.log`` geschrieben. Bis 15.9 konnte ein solcher Name Dateien außerhalb des Verzeichnisses löschen. Das Löschen läuft im Hintergrund, daher liefert ``DELETE /api/admin/plugin`` ``status`` ``0``, unabhängig davon, ob das Löschen gelingt. Prüfen Sie das Ergebnis in ``fess.log``.
 - Wird das Passwort eines lokalen Benutzers geändert, werden die Rollen oder die Gruppen des Benutzers geändert oder wird der Benutzer gelöscht, enden die übrigen Anmeldesitzungen dieses Benutzers bei ihrer nächsten Prüfung (siehe unten). Bis 15.9 blieben die übrigen Sitzungen geöffnet; nur die Sitzung, die die Änderung vorgenommen hatte, wurde beendet (und nur bei einer Passwortänderung über ``/api/v2``); eine Änderung von Rollen oder Gruppen und ein Löschen beendeten keine Sitzung. Das gilt für eine Änderung durch den Benutzer und für eine Änderung durch einen Administrator (Benutzerverwaltungsseite und Admin-API). Jede Sitzung liest die Änderung höchstens einmal je ``password.changed.check.interval`` Sekunden aus dem Benutzerindex (Standard ``60``; siehe :doc:`security`), sodass die übrigen Sitzungen innerhalb dieser Zeit enden. Benutzer von LDAP und SSO werden nicht geprüft. Eine vor dem Upgrade begonnene Sitzung (nur bei persistierten oder replizierten Sitzungen; die Standardkonfiguration behält Sitzungen über einen Neustart nicht) endet, wenn das Passwort nach der Erstellung ihrer HTTP-Sitzung geändert wird; für ein vor dem Upgrade geändertes Passwort ist keine Änderungszeit gespeichert, daher bleibt eine solche Sitzung geöffnet. Das Feld ``password_changed_at`` wird beim Start zum Benutzerindex hinzugefügt, eine Neuindizierung ist daher nicht nötig.
 - Bei der LDAP-Anmeldung werden Leerzeichen vor und nach dem eingegebenen Benutzernamen entfernt, bevor der Name verwendet wird. Bis 15.9 wurde der Name unverändert (zum Beispiel mit einem Leerzeichen davor) für die Benutzer-ID der Sitzung, das Audit-Protokoll und die Begrenzung der Anmeldeversuche verwendet und zählte dadurch als zweite Schreibweise desselben Kontos. Ebenso wurde das Kürzen durch ``ldap.max.username.length`` bis 15.9 nur auf den Bind angewendet, während der Benutzername, die Rollensuche, die Berechtigungsnamen und die Sitzung den ungekürzten Namen behielten. 15.11 verwendet für alle diese den gekürzten Namen (siehe :doc:`../config/ldap-integration`).
-- Ein Passwort, das in UTF-8 länger als 72 Byte ist, wird beim Festlegen oder Ändern abgelehnt (Benutzerverwaltung, erzwungene Passwortänderung im Anmeldeformular, ``/api/v2/auth/password`` und Admin-API), unabhängig davon, was ``password.max.length`` (Standard ``100``) erlaubt. BCrypt liest nur die ersten 72 Byte; bis 15.9 wurde ein längeres Passwort daher akzeptiert und nur anhand seiner ersten 72 Byte geprüft: Jedes beliebige Ende führte zur Anmeldung. Zeichen außerhalb von ASCII belegen mehr als ein Byte (3 Byte bei den meisten japanischen, chinesischen und koreanischen Zeichen). Die Ablehnung lautet „Das Passwort darf höchstens 72 Bytes lang sein." (``errors.password_too_long``), und ``/api/v2/auth/password`` gibt diesen Schlüssel zusammen mit ``max_bytes`` als ``reason`` zurück. Bestehende Konten sind nicht betroffen: Die Anmeldung prüft die Länge nicht, daher funktioniert ein vor dem Upgrade festgelegtes Passwort mit mehr als 72 Byte weiterhin. Es wird aber nur anhand seiner ersten 72 Byte geprüft; ändern Sie es daher.
+- Ein Passwort, das in UTF-8 länger als 72 Byte ist, wird beim Festlegen oder Ändern abgelehnt (Benutzerverwaltung, erzwungene Passwortänderung im Anmeldeformular, ``/api/v2/auth/password`` und Admin-API), unabhängig davon, was ``password.max.length`` (Standard ``100``) erlaubt. BCrypt liest nur die ersten 72 Byte; bis 15.9 wurde ein längeres Passwort daher akzeptiert und nur anhand seiner ersten 72 Byte geprüft: Jedes beliebige Ende führte zur Anmeldung. Zeichen außerhalb von ASCII belegen mehr als ein Byte (3 Byte bei den meisten japanischen, chinesischen und koreanischen Zeichen). Die Ablehnung lautet „Das Passwort darf höchstens 72 Bytes lang sein.“ (``errors.password_too_long``), und ``/api/v2/auth/password`` gibt diesen Schlüssel zusammen mit ``max_bytes`` als ``reason`` zurück. Bestehende Konten sind nicht betroffen: Die Anmeldung prüft die Länge nicht, daher funktioniert ein vor dem Upgrade festgelegtes Passwort mit mehr als 72 Byte weiterhin. Es wird aber nur anhand seiner ersten 72 Byte geprüft; ändern Sie es daher.
 - Die Einträge in ``audit.log`` unterscheiden sich in 15.11 auf drei Arten von 15.9 (siehe :doc:`security`). ``ACCESS``-Einträge haben die neuen Felder ``method`` (HTTP-Methode) und ``id`` (der Anfrageparameter ``id``, falls vorhanden). Eine neue Aktion ``UPDATE_PASSWORD`` zeichnet eine Passwortänderung mit dem handelnden Benutzer (``user``) und dem Benutzer, dessen Passwort geändert wurde (``target``), auf. Anfragen an die Admin-REST-API, die die Prüfung des Zugriffstokens ablehnt, werden jetzt als ``ACCESS_DENIED`` aufgezeichnet. Prüfen Sie ein Programm, das ``audit.log`` auswertet, auf diese Änderungen.
 - Ein Link auf einer anderen Website auf ``/logout/`` beendet die Sitzung nicht mehr. Ein Browser, der einem solchen Link folgt, meldet das im Header ``Sec-Fetch-Site`` (``cross-site``, oder ``same-site`` bei einem anderen Hostnamen derselben Site), und |Fess| beantwortet die Anfrage mit der Weiterleitung zur Anmeldeseite, ohne die Sitzung zu beenden und ohne einen Abmeldeeintrag zu schreiben. Eine eingetippte Adresse, ein Lesezeichen, ein Link innerhalb von |Fess| sowie die Abmeldung auf der Suchseite und in der Verwaltungsoberfläche bleiben unverändert. Ein Abmelde-Link, den ein eigenes Portal für |Fess| anbietet, funktioniert daher nicht mehr; Benutzer melden sich in |Fess| selbst ab. Browser senden den Header nur an HTTPS-Adressen und ``localhost``, daher bleibt ein über einfaches HTTP von einem anderen Host ausgeliefertes |Fess| unverändert.
-- Eine veraltete Bearbeitung eines Benutzers wird abgelehnt. Das Bearbeitungsformular der Benutzerverwaltung trägt die Version des gespeicherten Benutzers, ebenso ``version_no`` im Body von ``PUT /api/admin/user/setting``. Wurde der Benutzer nach dem Lesen geändert (durch einen anderen Administrator, durch den Benutzer selbst oder durch das Löschen einer Rolle oder Gruppe des Benutzers), wird nichts geschrieben: Die Seite zeigt „Der Benutzer wurde von einer anderen Person geändert. Laden Sie ihn neu und versuchen Sie es erneut.", und die Admin-API antwortet mit HTTP 400, ``status`` ``1`` und derselben Meldung. Bis 15.9 wurden das Formular und jede beliebige ``version_no`` der API über die Änderung hinweg gespeichert. Die Benutzerliste liefert die tatsächliche ``version_no`` jedes Benutzers, sodass ein mit ``GET /api/admin/user/settings`` oder ``GET /api/admin/user/setting/{id}`` gelesener Wert zurückgesendet werden kann. Lesen Sie den Benutzer nach einer Ablehnung erneut. Die Version ändert sich auch, wenn |Fess| selbst den Benutzer schreibt (eine Anmeldung, die das Passwort neu hasht, das Beenden der anderen Sitzungen des Benutzers beim Entfernen eines Passkeys, eine Passwortänderung); ein Client, der einen Benutzer liest und über einen solchen Schreibvorgang hinweg wartet, wird daher ebenfalls abgelehnt (:doc:`../api/admin/api-admin-user`).
+- Eine veraltete Bearbeitung eines Benutzers wird abgelehnt. Das Bearbeitungsformular der Benutzerverwaltung trägt die Version des gespeicherten Benutzers, ebenso ``version_no`` im Body von ``PUT /api/admin/user/setting``. Wurde der Benutzer nach dem Lesen geändert (durch einen anderen Administrator, durch den Benutzer selbst oder durch das Löschen einer Rolle oder Gruppe des Benutzers), wird nichts geschrieben: Die Seite zeigt „Der Benutzer wurde von einer anderen Person geändert. Laden Sie ihn neu und versuchen Sie es erneut.“, und die Admin-API antwortet mit HTTP 400, ``status`` ``1`` und derselben Meldung. Bis 15.9 wurden das Formular und jede beliebige ``version_no`` der API über die Änderung hinweg gespeichert. Die Benutzerliste liefert die tatsächliche ``version_no`` jedes Benutzers, sodass ein mit ``GET /api/admin/user/settings`` oder ``GET /api/admin/user/setting/{id}`` gelesener Wert zurückgesendet werden kann. Lesen Sie den Benutzer nach einer Ablehnung erneut. Die Version ändert sich auch, wenn |Fess| selbst den Benutzer schreibt (eine Anmeldung, die das Passwort neu hasht, das Beenden der anderen Sitzungen des Benutzers beim Entfernen eines Passkeys, eine Passwortänderung); ein Client, der einen Benutzer liest und über einen solchen Schreibvorgang hinweg wartet, wird daher ebenfalls abgelehnt (:doc:`../api/admin/api-admin-user`).
 - Zwei ``POST /api/v2/auth/password``-Anfragen desselben lokalen Benutzers mit demselben ``current_password``, die gleichzeitig eintreffen, sind nicht mehr beide erfolgreich. Das Passwort wird nur geschrieben, solange das gespeicherte noch das geprüfte ``current_password`` ist; die spätere Anfrage antwortet daher mit ``409`` (``conflict``) und ändert nichts. Der Client muss das aktuelle Passwort bestätigen und es erneut versuchen. Bis 15.9 antworteten beide mit ``200``, und der letzte Schreibvorgang gewann (:doc:`../api/api-auth`). Das gilt nur für lokale Benutzer: Das Passwort eines Benutzers, der sich über das Verzeichnis (LDAP) anmeldet, wird im Verzeichnis geändert, das aktuelle Passwort wird nicht mit einem lokalen Hash verglichen, und gleichzeitige Anfragen können weiterhin beide erfolgreich sein.
 - Der Passwort-Hash-Algorithmus ist jetzt eine Komponente. Die ID in einem gespeicherten Wert ``{id}hash`` und in ``app.password.algorithm`` wird als DI-Komponente ``<id>PasswordEncoder`` aufgelöst (|Fess| registriert ``bcryptPasswordEncoder``), sodass ein Plugin einen anderen Algorithmus mit eigener Längenbegrenzung bereitstellen kann (siehe :ref:`webapp-plugin-password-encoder`). Solange ``app.password.algorithm`` den Wert ``bcrypt`` hat, ändert sich nichts. Nennt die Einstellung eine ID ohne Komponente (zum Beispiel nach dem Entfernen der Plugin-JAR), startet |Fess| trotzdem, und Benutzer, deren Hash eine andere ID hat, können sich weiterhin anmelden; Benutzer, deren Hash diese ID hat, können sich nicht anmelden, und das Festlegen eines Passworts schlägt mit einem Fehler fehl, der ``app.password.algorithm`` nennt. Eine Neuinstallation, deren ``index.user.initial_password`` länger ist, als der Algorithmus akzeptiert (72 Bytes bei BCrypt), startet nicht: Sie bricht vor dem Anlegen des Benutzerindex mit einer Meldung ab, die die Eigenschaft nennt. Eine Installation, in der der Benutzer ``admin`` bereits existiert, protokolliert nur eine Warnung.
 - Neue Einstellung ``authentication.local.username.policy`` (Standard ``preserved``). |Fess| vergleicht die Namen lokaler Benutzer weiterhin genau wie eingegeben, wie in 15.9; ``Alice`` und ``alice`` sind also zwei Benutzer. Mit ``mapped`` wird das Anlegen oder Umbenennen eines lokalen Benutzers in der Benutzerverwaltung oder mit der Admin-API abgelehnt, wenn der Name bei Nichtbeachtung von Zeichenbreite, Groß-/Kleinschreibung und Unicode-Zusammensetzung mit dem Namen eines anderen Benutzers übereinstimmt oder eine andere Schreibweise eines Eintrags von ``authentication.admin.users`` ist. Anmeldung, Benutzer-IDs, gespeicherte Namen, Berechtigungen und indexierte Dokumente ändern sich nicht. Einzelheiten und Grenzen finden Sie unter :ref:`local-username-policy`.
 - Skripte, Stylesheets und SVG-Dateien ab 1 KB werden standardmäßig mit gzip komprimiert gesendet; 15.9 komprimierte nichts. Seiten und JSON werden nicht komprimiert. ``tomcat.compression`` (``on`` oder ``off``) und ``tomcat.compression.mime`` (der Liste hinzugefügte Typen, durch Komma getrennt) in ``tomcat_config.properties`` steuern dies. Eine aus 15.9 übernommene ``tomcat_config.properties`` hat keinen der beiden Schlüssel, daher ist die Komprimierung aktiv. Setzen Sie ``tomcat.compression=off``, wenn ein Reverse-Proxy vor |Fess| die Antworten selbst komprimiert.
 - Die Dateien des mitgelieferten Themes ``bootstrap`` werden mit ``Cache-Control: no-cache`` und einem ``ETag`` gesendet, und ein Browser fragt mit ``If-None-Match`` erneut an und erhält ``304``, solange die Datei unverändert ist. Bis 15.9 trugen sie ``max-age=86400``, sodass ein Browser eine aktualisierte Datei bis zu 24 Stunden lang behielt.
-- Eine Einstellung kann statt als ``-D``-Option als Umgebungsvariable angegeben werden: ``FESS_CONFIG_<KEY>`` für einen Schlüssel der ``fess_config.properties`` und ``FESS_SYSTEM_<KEY>`` für einen Schlüssel der ``system.properties`` (der Schlüssel in Großbuchstaben, jedes Zeichen außer Buchstaben und Ziffern durch ``_`` ersetzt; ``search_engine.password`` ist ``FESS_CONFIG_SEARCH_ENGINE_PASSWORD``). Eine ``-D``-Option mit einem Wert hat Vorrang vor der Variablen, und die Variable hat Vorrang vor der ``fess_config.properties``; ein Schlüssel, den die ``system.properties`` bereits enthält, wird nicht überschrieben. Eine Variable wird im Gegensatz zu einer ``-D``-Option nicht von ``ps`` oder ``docker top`` angezeigt, und die Systeminformationen maskieren ihren Wert. In 15.9.0 schrieb das Speichern des Bildschirms „Allgemein" die Einstellungen von „Allgemein" in ``system.properties``, auch Werte, die auf dem Standardwert standen, und ein dort gespeicherter Schlüssel hat Vorrang vor ``FESS_SYSTEM_<KEY>``. Nach dem Upgrade wirkt eine ``FESS_SYSTEM_*``-Variable deshalb für keinen Schlüssel, den ein Speichern des Bildschirms „Allgemein" in 15.9.0 gespeichert hat, bis diese Zeile aus ``system.properties`` entfernt wird. Beim Speichern des Bildschirms „Allgemein" schreibt 15.11 ein Feld nicht, das auf dem Wert aus ``-Dfess.system.<key>`` oder ``FESS_SYSTEM_<KEY>`` belassen wurde, sofern ``system.properties`` den Schlüssel noch nicht enthält; ein auf dem Bildschirm geänderter Wert wird gespeichert und hat von da an Vorrang.
+- Eine Einstellung kann statt als ``-D``-Option als Umgebungsvariable angegeben werden: ``FESS_CONFIG_<KEY>`` für einen Schlüssel der ``fess_config.properties`` und ``FESS_SYSTEM_<KEY>`` für einen Schlüssel der ``system.properties`` (der Schlüssel in Großbuchstaben, jedes Zeichen außer Buchstaben und Ziffern durch ``_`` ersetzt; ``search_engine.password`` ist ``FESS_CONFIG_SEARCH_ENGINE_PASSWORD``). Eine ``-D``-Option mit einem Wert hat Vorrang vor der Variablen, und die Variable hat Vorrang vor der ``fess_config.properties``; ein Schlüssel, den die ``system.properties`` bereits enthält, wird nicht überschrieben. Eine Variable wird im Gegensatz zu einer ``-D``-Option nicht von ``ps`` oder ``docker top`` angezeigt, und die Systeminformationen maskieren ihren Wert. In 15.9.0 schrieb das Speichern des Bildschirms „Allgemein“ die Einstellungen von „Allgemein“ in ``system.properties``, auch Werte, die auf dem Standardwert standen, und ein dort gespeicherter Schlüssel hat Vorrang vor ``FESS_SYSTEM_<KEY>``. Nach dem Upgrade wirkt eine ``FESS_SYSTEM_*``-Variable deshalb für keinen Schlüssel, den ein Speichern des Bildschirms „Allgemein“ in 15.9.0 gespeichert hat, bis diese Zeile aus ``system.properties`` entfernt wird. Beim Speichern des Bildschirms „Allgemein“ schreibt 15.11 ein Feld nicht, das auf dem Wert aus ``-Dfess.system.<key>`` oder ``FESS_SYSTEM_<KEY>`` belassen wurde, sofern ``system.properties`` den Schlüssel noch nicht enthält; ein auf dem Bildschirm geänderter Wert wird gespeichert und hat von da an Vorrang.
 - Wird ein Geheimnis (ein Passwort, ein API-Schlüssel oder ein geheimer Schlüssel) als Option ``-Dfess.config.<key>`` oder ``-Dfess.system.<key>`` angegeben, schreibt 15.11 beim Start eine Warnung in ``fess.log``, die den Schlüssel und die stattdessen zu verwendende Variable nennt, niemals den Wert.
 - Die Umgebungsvariable ``FESS_SESSION_STORE=opensearch`` legt die HTTP-Sitzungen in der Suchmaschine ab, sodass mehrere Knoten sie gemeinsam nutzen. Sie ist standardmäßig aus (siehe :ref:`Der Index fess_config.session für Sitzungen <upgrade-1510-session-index>` und :doc:`../config/session-store`).
 - ``PUT /api/admin/<name>/setting`` von 19 weiteren Admin-APIs (zum Beispiel ``webconfig``, ``fileconfig``, ``dataconfig``, ``role``, ``group``, ``labeltype``, ``pathmap`` und ``scheduler``; nicht ``tagtype``, ``general``, ``theme`` oder ``dict``) lehnt ein veraltetes ``version_no`` wie die oben genannte Benutzer-API mit HTTP 400 und ``status`` ``1`` ab. Bis 15.9 wurde der Wert nie verglichen, und die Listen lieferten ``-1``, sodass ein Skript, das ein konstantes ``version_no`` sendet, jetzt fehlschlägt: Senden Sie den Wert aus ``GET /api/admin/<name>/setting/{id}`` und lesen Sie die Einstellung nach einer Ablehnung erneut. Gleichzeitige Aktualisierungen derselben Einstellung werden ebenfalls abgelehnt: Von 5 gleichzeitig gesendeten ``PUT``-Anfragen mit demselben ``version_no`` wird 1 angewendet, und die anderen 4 erhalten HTTP 400 mit ``status`` ``1``. Senden Sie die Aktualisierung mit dem aktuellen ``version_no`` erneut.
@@ -1089,7 +1089,7 @@ Bis 15.9 wurden alle Metadaten einer Bilddatei (PNG, JPEG, TIFF, GIF, BMP usw.) 
 In 15.11 werden dem Inhalt eines Dokuments mit dem MIME-Typ ``image/*`` nur die Metadaten hinzugefügt, deren Name zu ``crawler.metadata.content.image.includes`` passt. Standardmäßig sind das Titel, Beschreibung, Urheber, Schlüsselwörter, Kommentare, Copyright und Ortsnamen aus EXIF, XMP und IPTC, die Eigenschaften des Windows-Explorers und die Textblöcke einer PNG-Datei.
 Die übrigen Metadaten werden weiterhin extrahiert und können daher in ``crawler.metadata.name.mapping`` und in Skripten verwendet werden. ``crawler.metadata.content.excludes`` gilt auch für die Namen, auf die die Liste passt.
 
-Der Inhalt eines Bildes, das vor dem Upgrade indexiert wurde, ändert sich erst, wenn das Bild erneut gecrawlt wird. Bei aktiviertem „Letzte Änderung prüfen" (inkrementelles Crawling, :doc:`../admin/general-guide`; Standard) überspringt ein erneutes Crawlen ein unverändertes Bild, sodass der Inhalt bleibt, wie er war. Um ihn zu aktualisieren, deaktivieren Sie „Letzte Änderung prüfen" für einen Crawl, oder löschen Sie die Dokumente aus dem Index und crawlen Sie erneut.
+Der Inhalt eines Bildes, das vor dem Upgrade indexiert wurde, ändert sich erst, wenn das Bild erneut gecrawlt wird. Bei aktiviertem „Letzte Änderung prüfen“ (inkrementelles Crawling, :doc:`../admin/general-guide`; Standard) überspringt ein erneutes Crawlen ein unverändertes Bild, sodass der Inhalt bleibt, wie er war. Um ihn zu aktualisieren, deaktivieren Sie „Letzte Änderung prüfen“ für einen Crawl, oder löschen Sie die Dokumente aus dem Index und crawlen Sie erneut.
 
 Tesseract- und PDF-Properties-Dateien einer Crawl-Konfiguration
 ---------------------------------------------------------------
@@ -1111,7 +1111,7 @@ Die Namen der Zeichenkodierung, die Tika 4 für Textdateien meldet, können von 
 
 15.8.0 und 15.9.0 haben den Wert des Metadatums ``Content-Length`` dem Inhalt eines Dokuments hinzugefügt. Bei einer Nur-Text-Datei war der Wert ``0``, sodass der indizierte Inhalt mit einem Leerzeichen und ``0`` endete.
 15.11 fügt ``Content-Length`` dem Inhalt nicht hinzu, unabhängig davon, ob ``crawler.metadata.content.excludes`` es aufführt. Der Wert wird weiterhin extrahiert und kann daher in ``crawler.metadata.name.mapping`` und in Skripten verwendet werden.
-Der Inhalt eines Dokuments, das vor dem Upgrade indiziert wurde, ändert sich erst, wenn das Dokument erneut gecrawlt wird. Wie bei Bildern (siehe „Metadaten von Bildern im Inhalt" weiter oben) überspringt ein erneutes Crawlen ein unverändertes Dokument; deaktivieren Sie daher „Letzte Änderung prüfen" für einen Crawl, oder löschen Sie die Dokumente und crawlen Sie erneut.
+Der Inhalt eines Dokuments, das vor dem Upgrade indiziert wurde, ändert sich erst, wenn das Dokument erneut gecrawlt wird. Wie bei Bildern (siehe „Metadaten von Bildern im Inhalt“ weiter oben) überspringt ein erneutes Crawlen ein unverändertes Dokument; deaktivieren Sie daher „Letzte Änderung prüfen“ für einen Crawl, oder löschen Sie die Dokumente und crawlen Sie erneut.
 
 Ratenbegrenzung des Anmeldeformulars
 ------------------------------------
@@ -1150,7 +1150,7 @@ Beim Crawling eines lokalen Dateisystems (``file:``-URLs), dessen Dateien ACLs h
 
 Die aus POSIX-Berechtigungen (Eigentümer und Gruppe) gelesenen Rollen bleiben unverändert.
 
-Ein Dokument behält die Rollen, mit denen es indexiert wurde, bis es erneut gecrawlt wird. Um die neuen Regeln auf vorhandene Dokumente anzuwenden, führen Sie den Dateicrawl erneut aus. Bei aktiviertem „Letzte Änderung prüfen" (Standard) überspringt ein erneutes Crawlen eine unveränderte Datei; deaktivieren Sie die Einstellung daher für einen Crawl, oder löschen Sie die Dokumente und crawlen Sie erneut.
+Ein Dokument behält die Rollen, mit denen es indexiert wurde, bis es erneut gecrawlt wird. Um die neuen Regeln auf vorhandene Dokumente anzuwenden, führen Sie den Dateicrawl erneut aus. Bei aktiviertem „Letzte Änderung prüfen“ (Standard) überspringt ein erneutes Crawlen eine unveränderte Datei; deaktivieren Sie die Einstellung daher für einen Crawl, oder löschen Sie die Dokumente und crawlen Sie erneut.
 
 LDAP: Organisationseinheiten für Rollen und verschachtelte Gruppen
 ------------------------------------------------------------------
@@ -1192,9 +1192,9 @@ Ein Plugin oder eine Anpassung, die ``PasswordHashHelper`` erweitert, muss angep
 Für 15.9 gebaute Plugins
 ------------------------
 
-Für 15.9.0 gebaute Plugins ließen sich mit der 15.10-WAR-Datei ohne Neubau installieren, starten und für das Crawling verwenden. Das ist das Ergebnis einer Prüfung, keine Kompatibilitätsgarantie, und ein Plugin, das Klassen von ``fess-crawler`` verwendet, muss weiterhin neu gebaut werden, wie unter „Änderungen für Plugin-Entwickler" beschrieben.
+Für 15.9.0 gebaute Plugins ließen sich mit der 15.10-WAR-Datei ohne Neubau installieren, starten und für das Crawling verwenden. Das ist das Ergebnis einer Prüfung, keine Kompatibilitätsgarantie, und ein Plugin, das Klassen von ``fess-crawler`` verwendet, muss weiterhin neu gebaut werden, wie unter „Änderungen für Plugin-Entwickler“ beschrieben.
 
-Ersetzen Sie die Plugins trotzdem durch die Versionen von 15.11 (siehe :ref:`upgrade-plugin-versions`). ``bin/fess-setup check`` meldet eine Plugin-JAR von 15.9.0 als FAIL („für ein anderes Release gebaut") und verweist auf ``upgrade plugins``.
+Ersetzen Sie die Plugins trotzdem durch die Versionen von 15.11 (siehe :ref:`upgrade-plugin-versions`). ``bin/fess-setup check`` meldet eine Plugin-JAR von 15.9.0 als FAIL („für ein anderes Release gebaut“) und verweist auf ``upgrade plugins``.
 
 Behalten Sie insbesondere nicht die 15.9.0-JARs von ``fess-storage-s3`` und ``fess-storage-gcs``. Diese Plugins von 15.9.0 geben keinen Fehler zurück, wenn das Auflisten des Speichers fehlschlägt. Ist der Speicher nicht erreichbar, sind die Zugangsdaten falsch oder existiert der Bucket nicht, antwortet ``/api/admin/storage/list`` der Admin-API daher weiterhin mit einer erfolgreichen, leeren Liste, ``{"items":[],"status":0}``. Die Plugins von 15.11 lösen den Fehler als Ausnahme aus, und 15.11 macht daraus eine Fehlerantwort. Bleiben die alten JARs installiert, greift diese Verbesserung von 15.11 nicht.
 
@@ -1203,9 +1203,9 @@ Upgrade von 15.8 auf 15.11
 
 Wenn Sie von 15.8 aktualisieren, sind die folgenden Änderungen nicht abwärtskompatibel. Wenn Sie von
 15.7 oder früher aktualisieren, gelten sie ebenfalls für Sie: Lesen Sie alle Abschnitte von
-„Entfernung des eingebetteten OpenSearch" bis „Neue Felder und Kana-Normalisierung auf einen
+„Entfernung des eingebetteten OpenSearch“ bis „Neue Felder und Kana-Normalisierung auf einen
 vorhandenen Dokumentindex anwenden" (das eingebettete OpenSearch, die Skript-Engine, die S3- und
-SSO-Plugins, der Job Index Exporter und so weiter) und danach „Migrationsaufgaben je nach Funktion"
+SSO-Plugins, der Job Index Exporter und so weiter) und danach „Migrationsaufgaben je nach Funktion“
 am Ende dieser Seite.
 
 Entfernung des eingebetteten OpenSearch
@@ -1359,7 +1359,7 @@ sich beide unterscheiden. Installieren Sie das benötigte Plugin über die Seite
 
 Ihre Einstellungen bleiben erhalten, weil ``sso.type`` und die Schlüssel ``saml.*``,
 ``spnego.*``, ``entraid.*``, ``aad.*`` und ``oic.*`` in ``WEB-INF/conf/system.properties``
-liegen. Auch „System" → „Allgemein" auf der Verwaltungsseite bietet weiterhin alle vier Typen
+liegen. Auch „System“ → „Allgemein“ auf der Verwaltungsseite bietet weiterhin alle vier Typen
 an und zeigt weiterhin deren Einstellungen, weil ein Plugin keine JSP bereitstellen kann; auf
 dieser Seite weist also nichts auf ein fehlendes Plugin hin.
 
@@ -1402,16 +1402,16 @@ nicht mehr:
   übrigen mitgelieferten Jobs sind alle als ``groovy`` gespeichert, und 15.11 legt beim Start nur
   die mitgelieferten Jobs an, die noch nicht existieren, lässt diese also unverändert. Jeder dieser
   Jobs schlägt bei jeder planmäßigen Ausführung fehl, sodass Default Crawler nicht mehr crawlt. Bei
-  den meisten mitgelieferten Jobs ist „Protokollierung" ausgeschaltet; ihre Fehler erscheinen dann
+  den meisten mitgelieferten Jobs ist „Protokollierung“ ausgeschaltet; ihre Fehler erscheinen dann
   nicht im Jobprotokoll, sondern nur als Warnungen ``Failed to execute job`` in ``fess.log``.
 - Web- und Datei-Crawl-Konfigurationen mit Feldskripten (``field.script.<Feldname>``) in
-  „Konfigurationsparameter". Jedes Dokument einer solchen Konfiguration schlägt mit einer
+  „Konfigurationsparameter“. Jedes Dokument einer solchen Konfiguration schlägt mit einer
   ``ScriptEngineException`` fehl und wird als Fehler-URL erfasst, während der Crawl-Job
   selbst erfolgreich endet.
-- Datenspeicher-Konfigurationen mit einem „Skript". Werte, die nicht nur aus einem Parameternamen
+- Datenspeicher-Konfigurationen mit einem „Skript“. Werte, die nicht nur aus einem Parameternamen
   bestehen, können nicht ausgewertet werden; siehe :doc:`../config/datastore/ds-overview`.
 - Dokument-Boost-Regeln. Eine solche Regel boostet nichts.
-- Pfadzuordnungen, deren „Ersetzung" mit ``groovy:`` beginnt. Ein solches Mapping wird nicht
+- Pfadzuordnungen, deren „Ersetzung“ mit ``groovy:`` beginnt. Ein solches Mapping wird nicht
   angewendet, und URLs bleiben unverändert.
 
 Suchen Sie nach dem ersten Start in ``fess.log`` nach einer Warnung, die mit
@@ -1424,7 +1424,7 @@ Wege:
 
 - Installieren Sie das Plugin und starten Sie |Fess| neu. Die gespeicherten Groovy-Skripte laufen
   dann unverändert, und die Warnung wird nicht mehr protokolliert. Das Plugin lässt sich auch über
-  die Verwaltungsseite unter „System" → „Plugin" installieren.
+  die Verwaltungsseite unter „System“ → „Plugin“ installieren.
 
   ::
 
@@ -1433,7 +1433,7 @@ Wege:
 - Stellen Sie jede Einstellung auf JavaScript um. Schreiben Sie zuerst jede Syntax um, die nur
   Groovy akzeptiert, und wählen Sie dann JavaScript:
 
-  - Geplante Jobs: Stellen Sie unter „System" → „Scheduler" die „Ausführungsmethode" auf
+  - Geplante Jobs: Stellen Sie unter „System“ → „Scheduler“ die „Ausführungsmethode“ auf
     ``javascript``. Die Skripte der mitgelieferten Jobs sind unverändert gültiges JavaScript, mit
     zwei Ausnahmen: Thumbnail Purger verwendet das Groovy-``long``-Literal ``1000L``, das
     JavaScript ablehnt (schreiben Sie ``1000``), und Index Exporter benötigt die in
@@ -1446,10 +1446,10 @@ Wege:
         return container.getComponent("crawlJob").logLevel("info").webConfigIds(["1", "2"]).fileConfigIds(["1"]).dataConfigIds([]).execute(executor);
 
   - Web- und Datei-Crawl-Konfigurationen: Ergänzen Sie ``config.script.type=javascript`` in
-    „Konfigurationsparameter".
-  - Datenspeicher-Konfigurationen: Ergänzen Sie ``script_type=javascript`` in „Parameter".
-  - Dokument-Boost-Regeln: Stellen Sie „Skripttyp" auf ``javascript``.
-  - Pfadzuordnungen: Beginnen Sie die „Ersetzung" mit ``javascript:`` statt mit ``groovy:``.
+    „Konfigurationsparameter“.
+  - Datenspeicher-Konfigurationen: Ergänzen Sie ``script_type=javascript`` in „Parameter“.
+  - Dokument-Boost-Regeln: Stellen Sie „Skripttyp“ auf ``javascript``.
+  - Pfadzuordnungen: Beginnen Sie die „Ersetzung“ mit ``javascript:`` statt mit ``groovy:``.
   - ``job.default.script``: Setzen Sie den Wert in einer aus 15.8 übernommenen
     ``fess_config.properties`` auf ``javascript``.
 
@@ -1477,7 +1477,7 @@ verwenden, liegen jetzt unter ``org.codelibs.fesen.opensearch``. Das Skript, das
 Index Exporter gespeichert hat, verweist auf ``org.opensearch.index.query.QueryBuilders``, und das
 Upgrade ersetzt es nicht. Der Job schlägt daher auch mit installiertem ``fess-script-groovy`` fehl.
 Er wird deaktiviert und ohne Zeitplan ausgeliefert und betrifft Sie also nur, wenn Sie ihn
-ausführen. Öffnen Sie ihn unter „System" → „Scheduler" und ändern Sie das Paket in seinem Skript
+ausführen. Öffnen Sie ihn unter „System“ → „Scheduler“ und ändern Sie das Paket in seinem Skript
 auf das von 15.11:
 
 ::
@@ -1511,7 +1511,7 @@ mindestens die folgenden Schlüssel.
    * - ``job.default.script``
      - ``groovy``
      - ``javascript``
-     - Unter „System" → „Scheduler" angelegte Jobs verwenden standardmäßig ``groovy`` und schlagen
+     - Unter „System“ → „Scheduler“ angelegte Jobs verwenden standardmäßig ``groovy`` und schlagen
        ohne das Plugin ``fess-script-groovy`` fehl.
    * - ``job.template.script``
      - Groovy-Schreibweise mit ``as String[]``
@@ -1550,7 +1550,7 @@ mindestens die folgenden Schlüssel.
    * - ``index.backup.log.targets``
      - ``click_log.ndjson,favorite_log.ndjson,search_log.ndjson,user_info.ndjson``
      - ``chat_log.ndjson,click_log.ndjson,favorite_log.ndjson,search_log.ndjson,user_info.ndjson``
-     - Die Seite „Systeminformationen" → „Sicherung" bietet ``chat_log.ndjson`` nicht an.
+     - Die Seite „Systeminformationen“ → „Sicherung“ bietet ``chat_log.ndjson`` nicht an.
    * - ``index.export.exclude.fields``
      - ``cache``
      - ``cache,tag``
@@ -1621,12 +1621,12 @@ Um ``app.cipher.key`` absichtlich zu ändern, geben Sie die gespeicherten Geheim
 erneut ein. Öffnen Sie jede Web- oder Datei-Crawl-Konfiguration, Web- oder Datei-Authentifizierung und
 Datenspeicher-Konfiguration, die verschlüsselte Werte enthält, über ihren Bearbeitungsbildschirm, und
 ersetzen Sie jeden Parameterwert, der mit ``{cipher}`` beginnt, durch seinen Klartextwert. Solange einer
-übrig ist, schlägt das Speichern mit „Fehler beim Aktualisieren der Daten." und
+übrig ist, schlägt das Speichern mit „Fehler beim Aktualisieren der Daten.“ und
 ``Failed to decrypt a parameter: key=...`` fehl, das den Schlüssel nennt. Geben Sie bei einer Web- oder
 Datei-Authentifizierung auch das Passwort erneut ein: Der Bildschirm zeigt das Feld leer mit „Das
 gespeicherte Passwort konnte mit dem aktuellen app.cipher.key nicht entschlüsselt werden. Geben Sie das
 Passwort erneut ein." Geben Sie auch das Passwort des LDAP-Administrators (das Bind-DN-Passwort) auf dem
-Bildschirm „Allgemein" erneut ein: Es ist als ``{cipher}``-Wert verschlüsselt in ``system.properties``
+Bildschirm „Allgemein“ erneut ein: Es ist als ``{cipher}``-Wert verschlüsselt in ``system.properties``
 gespeichert. Öffnen Sie nach einem fehlgeschlagenen Speichern den Bearbeitungsbildschirm erneut,
 statt die Fehlerseite erneut abzusenden. |Fess| verschlüsselt die Werte beim Speichern mit dem neuen
 Schlüssel, und der nächste Crawl entschlüsselt sie. Der Benutzercode eines angemeldeten Benutzers ist die mit
@@ -1709,25 +1709,25 @@ festgelegt hatten, bleibt diese Einstellung erhalten; installieren Sie die 15.11
 (``bin/fess-setup install theme <name>``), denn ein Standard, der ein nicht installiertes Theme nennt,
 fällt mit einer Warnung in ``fess.log`` auf ``bootstrap`` zurück.
 
-Wenn Sie die JSPs, CSS oder Bilder der Suchoberfläche geändert haben, über „Seitengestaltung" in der
+Wenn Sie die JSPs, CSS oder Bilder der Suchoberfläche geändert haben, über „Seitengestaltung“ in der
 Verwaltungsoberfläche oder in einem JAR-Theme-Plugin, sind diese Änderungen nicht mehr sichtbar.
 Nehmen Sie sie in einem Theme vor: Kopieren Sie das mitgelieferte Theme und ändern Sie
 die Kopie, wie unter :ref:`theme-customize-bundled` beschrieben, oder installieren Sie ein
-veröffentlichtes Theme über „System" → „Theme" in der Verwaltungsoberfläche oder mit
+veröffentlichtes Theme über „System“ → „Theme“ in der Verwaltungsoberfläche oder mit
 ``bin/fess-setup install theme <name>``. Ein eigenes Aussehen pro virtuellem Host ist jetzt ein
 Theme, das nach dem virtuellen Host benannt ist; siehe
 :doc:`../config/security-virtual-host`.
 
 Zwei weitere Dinge entfallen:
 
-- Die Anmeldeseite pro virtuellem Host. Bis 15.8 kopierte das Speichern von „System" → „Allgemein"
+- Die Anmeldeseite pro virtuellem Host. Bis 15.8 kopierte das Speichern von „System“ → „Allgemein“
   JSPs einschließlich der Anmeldeseite nach ``WEB-INF/view/<Name des virtuellen Hosts>/``, wo jeder
   virtuelle Host seine eigene Kopie bearbeiten konnte. 15.11 erstellt diese Kopien nicht mehr. Die
   Anmeldeseite (``/login/``) ist weiterhin eine JSP, aber alle virtuellen Hosts erhalten dieselbe aus
   ``WEB-INF/view/admin/login/``. Früher kopierte JSPs werden nicht verwendet.
 - JAR-Theme-Plugins (``fess-theme-*``). Bei der Installation wird ein solches nur als allgemeines JAR
   vom Typ ``jar`` abgelegt; kein Bildschirm ändert sich. Ein verbliebenes JAR löschen Sie auf der
-  Seite „System" → „Plugin" oder mit ``bin/fess-setup remove plugin <name>`` (siehe
+  Seite „System“ → „Plugin“ oder mit ``bin/fess-setup remove plugin <name>`` (siehe
   :doc:`../dev/theme-development`).
 
 Wenn die JSP-Suchergebnisse in 15.8 ein eigenes Feld anzeigten, fügen Sie dieses Feld zusätzlich zu
@@ -1912,7 +1912,7 @@ Das Plugin ``fess-ds-csv`` von 15.11 wertet Anführungszeichen standardmäßig a
 ``"Yamada, Taro"`` ist eine einzige Spalte, während das Plugin von 15.8.0 es am Komma trennte.
 Prüfen Sie nach ``bin/fess-setup upgrade plugins`` die Datenspeicher-Konfigurationen, die
 CSV-Dateien mit Feldern in Anführungszeichen lesen. Um das Verhalten von 15.8 beizubehalten,
-ergänzen Sie ``quote_disabled=true`` in „Parameter"; siehe :doc:`../config/datastore/ds-csv`, wo auch
+ergänzen Sie ``quote_disabled=true`` in „Parameter“; siehe :doc:`../config/datastore/ds-csv`, wo auch
 beschrieben ist, was ein nicht geschlossenes Anführungszeichen bewirkt.
 
 .. _upgrade-reindex-new-fields:
@@ -1939,19 +1939,19 @@ Dokumentindex ergänzt es nur das Feld ``tag`` (``keyword``), das die Benutzer-T
   Analyseeinstellungen des Dokumentindex und im Wörterbuch ``mapping.txt``, ein vorhandener Index
   erhält sie daher nicht.
 
-Um beides anzuwenden, aktivieren Sie unter „Systeminformationen" → „Wartung" in der
-Admin-Oberfläche „Aliase ersetzen" und „Wörterbücher zurücksetzen" und führen die „Neuindizierung"
+Um beides anzuwenden, aktivieren Sie unter „Systeminformationen“ → „Wartung“ in der
+Admin-Oberfläche „Aliase ersetzen“ und „Wörterbücher zurücksetzen“ und führen die „Neuindizierung“
 aus. Die Neuindizierung kopiert die vorhandenen Dokumente in einen neuen Index; ein erneuter Crawl
 ist nicht nötig.
 
 .. warning::
 
-   „Wörterbücher zurücksetzen" überschreibt die Wörterbücher auf der OpenSearch-Seite mit den
-   mitgelieferten Wörterbuchdateien. Wenn Sie Synonyme oder andere Wörterbücher unter „Wörterbuch"
+   „Wörterbücher zurücksetzen“ überschreibt die Wörterbücher auf der OpenSearch-Seite mit den
+   mitgelieferten Wörterbuchdateien. Wenn Sie Synonyme oder andere Wörterbücher unter „Wörterbuch“
    in der Admin-Oberfläche bearbeitet haben, laden Sie sie vorher herunter und übernehmen Sie sie
    nach der Neuindizierung erneut: Entfernen Sie doppelte oder ungültige Einträge aus den
    heruntergeladenen Dateien (siehe Schritt 7), laden Sie sie hoch und klicken Sie dann unter
-   „Dokumentenindex neu laden" in „Systeminformationen" → „Wartung" auf „Neu laden". Bis dahin
+   „Dokumentenindex neu laden“ in „Systeminformationen“ → „Wartung“ auf „Neu laden“. Bis dahin
    verwenden die Analyzer des Dokumentindex weiterhin die mitgelieferten Wörterbücher, und ein
    wiederhergestelltes Synonym greift nicht, wie lange Sie auch warten. Ein Wörterbuch, das beim
    Indexieren wirkt, erfordert zusätzlich, dass die Dokumente erneut gecrawlt werden; siehe
@@ -1961,7 +1961,7 @@ ist nicht nötig.
 
    Dateien, die mit 15.8 oder älter indiziert wurden, haben keine Werte für Eigentümer und letzten
    Bearbeiter. Beim inkrementellen Crawlen werden unveränderte Dateien nicht erneut abgerufen.
-   Deaktivieren Sie daher vorübergehend „Letzte Änderung prüfen" unter „System" → „Allgemein" und
+   Deaktivieren Sie daher vorübergehend „Letzte Änderung prüfen“ unter „System“ → „Allgemein“ und
    crawlen Sie, um die Werte zu ergänzen.
 
 
@@ -1985,7 +1985,7 @@ Falls Sie den KI-Suchmodus (RAG-Chat) genutzt haben
 
 Ab 15.6 wurde die Funktion des KI-Suchmodus (RAG-Chat) in separate Plugins wie ``fess-llm-ollama``,
 ``fess-llm-openai`` und ``fess-llm-gemini`` ausgelagert. Installieren Sie das zu Ihrem verwendeten
-Anbieter passende Plugin über die Verwaltungsseite unter „System" → „Plugin". 15.9 fügt außerdem
+Anbieter passende Plugin über die Verwaltungsseite unter „System“ → „Plugin“. 15.9 fügt außerdem
 ``fess-llm-bedrock`` für Amazon Bedrock hinzu.
 
 Falls Sie SPNEGO (Windows-integrierte Authentifizierung) genutzt haben
@@ -1995,7 +1995,7 @@ Ab 15.8 wird eine SPNEGO-Anmeldung abgelehnt, wenn sich die Kerberos-Realm des C
 von der Realm des Servers unterscheidet. Melden sich Ihre Benutzer aus einer untergeordneten
 Domäne einer AD-Domänenstruktur oder aus einer vertrauten Gesamtstruktur an, tragen Sie diese
 Realms kommagetrennt in ``spnego.allowed.realms`` ein, entweder über die Verwaltungsseite unter
-„System" → „Allgemein" oder in ``app/WEB-INF/conf/system.properties``. Andernfalls werden
+„System“ → „Allgemein“ oder in ``app/WEB-INF/conf/system.properties``. Andernfalls werden
 Benutzer, die sich bis 15.7 anmelden konnten, mit ``Kerberos realm is not allowed`` abgewiesen.
 Einzelheiten finden Sie unter :doc:`../config/sso-spnego`.
 
@@ -2013,13 +2013,13 @@ unter :doc:`../config/sso-spnego`.
 .. warning::
 
    Ein im Code hinterlegter Standardwert greift nur, solange der Schlüssel fehlt, und
-   „System" → „Allgemein" auf der Verwaltungsseite schreibt bei jedem Speichern sämtliche
+   „System“ → „Allgemein“ auf der Verwaltungsseite schreibt bei jedem Speichern sämtliche
    ``spnego.*``-Schlüssel. In einer Installation, in der unter 15.7 auf dieser Seite jemals
-   „Aktualisieren" gedrückt wurde, sind daher weiterhin
+   „Aktualisieren“ gedrückt wurde, sind daher weiterhin
    ``spnego.allow.unsecure.basic=true`` und ``spnego.allow.localhost=true`` gespeichert. Das
    Upgrade auf 15.11 härtet eine solche Installation nicht: Sie behält das freizügige Verhalten
    stillschweigend bei, und 15.11 protokolliert beim Initialisieren von SPNEGO lediglich eine
-   Warnung in ``fess.log``. Öffnen Sie „System" → „Allgemein" (oder bearbeiten Sie
+   Warnung in ``fess.log``. Öffnen Sie „System“ → „Allgemein“ (oder bearbeiten Sie
    ``system.properties``) und schalten Sie beide Einstellungen bewusst ab.
    ``spnego.allow.localhost=true`` ist dabei die gefährlichere der beiden Optionen: Die
    SPNEGO-Bibliothek authentifiziert Anfragen vom selben Host dann als Betriebssystembenutzer des
@@ -2033,7 +2033,7 @@ Falls Sie SAML-Authentifizierung (SSO) genutzt haben
 
 Ab 15.8 bindet |Fess| jede SAML-Antwort an die ID der von ihm gesendeten AuthnRequest, sodass
 IdP-initiiertes (unaufgefordertes) SSO nicht mehr funktioniert. Eine Anmeldung, die von einer
-|Fess|-Kachel in einem IdP-Portal wie dem Okta-Dashboard oder dem Portal „Meine Apps" von
+|Fess|-Kachel in einem IdP-Portal wie dem Okta-Dashboard oder dem Portal „Meine Apps“ von
 Microsoft Entra ID aus gestartet wird, hat keine zugehörige AuthnRequest und wird abgelehnt. Bis
 15.7 funktionierte dies, weil |Fess| die nicht zuordenbare Antwort an den IdP zurückschickte und
 der IdP sofort eine angeforderte Assertion lieferte. Wenn Sie auf der IdP-Seite eine Kachel
@@ -2283,7 +2283,7 @@ Schritt 3: Datenwiederherstellung
       Datenverzeichnis**. Kopieren Sie die Daten von 3.10.1 nicht. Belassen Sie das Wörterbuchverzeichnis und
       ``configsync.config_path`` wie sie waren, unter demselben absoluten Pfad.
    3. Starten Sie OpenSearch 3.9.x und stellen Sie den vor dem Upgrade erstellten Snapshot wieder her
-      (siehe „Schritt 1: Daten-Backup") wie unten beschrieben, einschließlich des Löschens der Indizes, die
+      (siehe „Schritt 1: Daten-Backup“) wie unten beschrieben, einschließlich des Löschens der Indizes, die
       das Plugin beim Start angelegt hat (``configsync``).
 
    |Fess| 15.9.0 startete und suchte nachweislich auch gegen ein zurückgelassenes OpenSearch 3.10.1,
@@ -2346,7 +2346,7 @@ stellen Sie dann den Inhalt der Volumes wieder her::
 .. note::
 
    Die über die Verwaltungsseite heruntergeladenen Konfigurationsdaten können nach dem Start von
-   |Fess| über die Upload-Funktion auf der Seite „Systeminformationen" → „Sicherung" erneut
+   |Fess| über die Upload-Funktion auf der Seite „Systeminformationen“ → „Sicherung“ erneut
    importiert und wiederhergestellt werden. Hochgeladen werden können ausschließlich ``*.bulk``,
    ``*.properties``-Dateien, die mit ``system`` beginnen, ``*.xml``-Dateien, die mit ``gsa``
    beginnen, sowie ``*.json``-Dateien, die mit ``fess`` oder ``doc`` beginnen — jeweils eine Datei

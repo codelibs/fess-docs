@@ -77,7 +77,7 @@ Um die OpenID Connect Authentifizierung zu aktivieren, fügen Sie die folgende E
     sso.type=oic
 
 .. note::
-   ``sso.type`` sowie die im Folgenden beschriebenen ``oic.*``-Einstellungen mit Ausnahme von ``oic.issuer`` und ``oic.jwks.uri`` können auch über die Administrationsseite „System > Allgemein" konfiguriert und geändert werden.
+   ``sso.type`` sowie die im Folgenden beschriebenen ``oic.*``-Einstellungen mit Ausnahme von ``oic.issuer`` und ``oic.jwks.uri`` können auch über die Administrationsseite „System > Allgemein“ konfiguriert und geändert werden.
    Über die Administrationsseite vorgenommene Änderungen werden in ``system.properties`` gespeichert und bleiben auch nach einem Neustart erhalten.
    Für ``oic.issuer`` und ``oic.jwks.uri`` hat die Administrationsseite kein Feld; tragen Sie sie in ``system.properties`` ein oder geben Sie sie wie unten beschrieben an.
 
@@ -170,7 +170,7 @@ Konfigurieren Sie die Callback-URL nach der Authentifizierung.
    Für Produktionsumgebungen setzen Sie ``oic.base.url`` auf eine HTTPS-URL.
 
 .. warning::
-   „Weggelassen" bedeutet, dass der Schlüssel gar nicht existiert. Speichern Sie ``oic.redirect.url`` auf der Administrationsseite „System > Allgemein" leer, wird der Schlüssel entfernt, und ``{oic.base.url}/sso/`` wird verwendet.
+   „Weggelassen“ bedeutet, dass der Schlüssel gar nicht existiert. Speichern Sie ``oic.redirect.url`` auf der Administrationsseite „System > Allgemein“ leer, wird der Schlüssel entfernt, und ``{oic.base.url}/sso/`` wird verwendet.
    Eine von Hand in ``system.properties`` geschriebene Zeile ``oic.redirect.url=`` (nur der Wert ist leer) ist dagegen keine weggelassene Einstellung, sondern ein leerer Wert: Die Autorisierungsanfrage enthält dann einen Parameter ``redirect_uri`` ohne Wert.
    Er stimmt nicht mit dem beim OP registrierten Redirect-URI überein, sodass der OP ihn ablehnt und die Anmeldung fehlschlägt.
    Geben Sie entweder einen Wert an oder entfernen Sie die Zeile.

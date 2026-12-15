@@ -145,9 +145,9 @@ Empfohlene Protokollebenen
 Am einfachsten ändern Sie die Protokollebene über die Administrationsoberfläche.
 
 1. Melden Sie sich an der Administrationsoberfläche an.
-2. Wählen Sie im Menü „System" den Punkt „Allgemein".
-3. Wählen Sie unter „Protokollebene" die gewünschte Ebene.
-4. Klicken Sie auf die Schaltfläche „Aktualisieren".
+2. Wählen Sie im Menü „System“ den Punkt „Allgemein“.
+3. Wählen Sie unter „Protokollebene“ die gewünschte Ebene.
+4. Klicken Sie auf die Schaltfläche „Aktualisieren“.
 
 .. note::
    Änderungen der Protokollebene in der Administrationsoberfläche wirken sich nur auf die laufende Instanz aus.
@@ -226,8 +226,8 @@ Crawler-Protokolle werden standardmäßig auf der Ebene ``INFO`` ausgegeben.
 Konfiguration über den Scheduler
 --------------------------------
 
-1. Wählen Sie in der Administrationsoberfläche im Menü „System" den Punkt „Scheduler".
-2. Öffnen Sie den gewünschten Crawl-Job (z. B. „Default Crawler").
+1. Wählen Sie in der Administrationsoberfläche im Menü „System“ den Punkt „Scheduler“.
+2. Öffnen Sie den gewünschten Crawl-Job (z. B. „Default Crawler“).
 3. Ändern Sie ``.logLevel("info")`` im Skript auf die gewünschte Ebene.
 
 ::
@@ -403,7 +403,7 @@ Dokumentanzahl im Index und Aktualität des Crawls
 
 Allein anhand der Protokolle und der Job-Ergebnisse bemerken Sie nicht immer, dass Dokumente aus dem Index verschwinden, etwa wenn alle Anfragen an eine Website mit Fehlern beantwortet werden oder wenn die Ablaufzeit von Dokumenten erreicht ist.
 Ein Crawl-Job kann mit ``ok`` enden, und die :doc:`Health API <../api/api-health>` gibt den Zustand des Suchmaschinen-Clusters an (zum Beispiel ``GREEN``), nicht den Inhalt des Index.
-Auch der ``Status`` in der Benachrichtigungs-E-Mail zum Crawl-Abschluss spiegelt fehlgeschlagene Abrufe einzelner URLs nicht wider (siehe „Benachrichtigungs-E-Mail" in :doc:`../admin/general-guide`).
+Auch der ``Status`` in der Benachrichtigungs-E-Mail zum Crawl-Abschluss spiegelt fehlgeschlagene Abrufe einzelner URLs nicht wider (siehe „Benachrichtigungs-E-Mail“ in :doc:`../admin/general-guide`).
 
 Prüfen Sie daher mit einer externen Überwachung regelmäßig die folgenden zwei Punkte:
 

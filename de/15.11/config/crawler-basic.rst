@@ -61,11 +61,11 @@ Hinzufügen grundlegender Crawl-Konfigurationen
 
 2. **Crawler-Konfigurationsbildschirm öffnen**
 
-   Wählen Sie im linken Menü „Crawler" → „Web" oder „Dateisystem".
+   Wählen Sie im linken Menü „Crawler“ → „Web“ oder „Dateisystem“.
 
 3. **Neue Konfiguration erstellen**
 
-   Klicken Sie auf die Schaltfläche „Neu erstellen".
+   Klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 4. **Grundinformationen eingeben**
 
@@ -77,7 +77,7 @@ Hinzufügen grundlegender Crawl-Konfigurationen
 
 5. **Speichern**
 
-   Klicken Sie auf „Erstellen", um die Konfiguration zu speichern.
+   Klicken Sie auf „Erstellen“, um die Konfiguration zu speichern.
 
 Beispiele für Web-Crawler-Konfiguration
 ---------------------------------------
@@ -139,8 +139,8 @@ Konfiguration von Authentifizierungsinformationen
 
 Für Sites oder Dateiserver, die Authentifizierung erfordern, konfigurieren Sie Authentifizierungsinformationen.
 
-1. Wählen Sie in der Verwaltungsoberfläche „Crawler" → „Web-Authentifizierung" (für Dateiserver: „Datei-Authentifizierung")
-2. Klicken Sie auf „Neu erstellen"
+1. Wählen Sie in der Verwaltungsoberfläche „Crawler“ → „Web-Authentifizierung“ (für Dateiserver: „Datei-Authentifizierung“)
+2. Klicken Sie auf „Neu erstellen“
 3. Geben Sie Authentifizierungsinformationen ein:
 
    ::
@@ -152,12 +152,12 @@ Für Sites oder Dateiserver, die Authentifizierung erfordern, konfigurieren Sie 
        Passwort: ********
 
    .. note::
-      „Schema" wird aus Basic / Digest / NTLM / Formular ausgewählt.
-      Wählen Sie außerdem im Feld „Web-Konfiguration" (bei Datei-Authentifizierung: „Datei-Crawl-Konfiguration")
+      „Schema“ wird aus Basic / Digest / NTLM / Formular ausgewählt.
+      Wählen Sie außerdem im Feld „Web-Konfiguration“ (bei Datei-Authentifizierung: „Datei-Crawl-Konfiguration“)
       die zugehörige Crawl-Konfiguration aus. Die Authentifizierungsdaten sind
       an eine Crawl-Konfiguration gebunden.
 
-4. Klicken Sie auf „Erstellen"
+4. Klicken Sie auf „Erstellen“
 
 Ausführung des Crawlings
 ========================
@@ -165,23 +165,23 @@ Ausführung des Crawlings
 Manuelle Ausführung
 -------------------
 
-Um einen konfigurierten Crawl sofort auszuführen, starten Sie den Crawler-Job über das Menü „Scheduler".
+Um einen konfigurierten Crawl sofort auszuführen, starten Sie den Crawler-Job über das Menü „Scheduler“.
 
-1. Öffnen Sie das Menü „Scheduler"
-2. Wählen Sie den Job „Default Crawler"
-3. Klicken Sie auf die Schaltfläche „Jetzt starten"
+1. Öffnen Sie das Menü „Scheduler“
+2. Wählen Sie den Job „Default Crawler“
+3. Klicken Sie auf die Schaltfläche „Jetzt starten“
 4. Überprüfen Sie den Job-Ausführungsstatus
 
 .. note::
    Die Listenansicht der Crawl-Konfigurationen (Web / Dateisystem) enthält keinen individuellen
-   „Starten"-Button. Crawls werden als Scheduler-Job ausgeführt.
-   Der Job „Default Crawler" verarbeitet alle aktivierten Crawl-Konfigurationen.
+   „Starten“-Button. Crawls werden als Scheduler-Job ausgeführt.
+   Der Job „Default Crawler“ verarbeitet alle aktivierten Crawl-Konfigurationen.
 
 .. note::
    Innerhalb eines Job-Laufs werden die Crawl-Konfigurationen für Web und Dateisystem nacheinander im
    Abstand von 5 Sekunden gestartet. Die Datenspeicher-Konfigurationen werden unabhängig davon auf
    dieselbe Weise gestartet. Wie viele Konfigurationen gleichzeitig laufen dürfen, legen Sie unter
-   [System > Allgemein] mit „Gleichzeitige Crawler-Konfiguration" fest (Standard: 5); der Wert gilt für
+   [System > Allgemein] mit „Gleichzeitige Crawler-Konfiguration“ fest (Standard: 5); der Wert gilt für
    Web und Dateisystem zusammen sowie getrennt für Datenspeicher. Ist diese Zahl erreicht, wird die
    nächste Konfiguration erst gestartet, wenn eine laufende beendet ist. Bei vielen Konfigurationen
    dauert es daher eine Weile, bis alle laufen.
@@ -200,8 +200,8 @@ Geplante Ausführung
 
 Um Crawls regelmäßig auszuführen:
 
-1. Öffnen Sie das Menü „Scheduler"
-2. Wählen Sie den Job „Default Crawler"
+1. Öffnen Sie das Menü „Scheduler“
+2. Wählen Sie den Job „Default Crawler“
 3. Konfigurieren Sie den Zeitplanausdruck (Cron-Format)
 
    ::
@@ -215,7 +215,7 @@ Um Crawls regelmäßig auszuführen:
        # Montag bis Freitag um 18 Uhr ausführen
        0 18 * * 1-5
 
-4. Klicken Sie auf „Aktualisieren"
+4. Klicken Sie auf „Aktualisieren“
 
 .. note::
    Der |Fess|-Scheduler verwendet cron4j-Ausdrücke mit 5 Feldern (Minute Stunde Tag Monat Wochentag).
@@ -227,7 +227,7 @@ Um Crawls regelmäßig auszuführen:
 
 Überprüfung des Status laufender Crawls:
 
-1. Öffnen Sie das Menü „Scheduler"
+1. Öffnen Sie das Menü „Scheduler“
 2. Überprüfen Sie laufende Jobs
 3. Überprüfen Sie Details im Protokoll:
 
@@ -422,7 +422,7 @@ Sie können die Obergrenze für zu crawlende Dateigrößen konfigurieren.
 Obergrenze für abzurufende Dateigrößen
 --------------------------------------
 
-Fügen Sie Folgendes zu den „Konfigurationsparametern" der Crawler-Konfiguration hinzu:
+Fügen Sie Folgendes zu den „Konfigurationsparametern“ der Crawler-Konfiguration hinzu:
 
 ::
 
@@ -608,7 +608,7 @@ In diesem Fall crawlen Sie über einen Proxy-Server.
 Konfigurationsmethode
 ---------------------
 
-Fügen Sie in der Verwaltungsoberfläche in der Crawl-Konfiguration unter „Konfigurationsparameter" Folgendes hinzu.
+Fügen Sie in der Verwaltungsoberfläche in der Crawl-Konfiguration unter „Konfigurationsparameter“ Folgendes hinzu.
 
 **Grundlegende Proxy-Konfiguration:**
 
@@ -744,7 +744,7 @@ Sie können den User-Agent des Crawlers ändern.
 Für den Web-Crawler
 -------------------
 
-Der Web-Crawler verfügt über ein dediziertes Feld „User Agent" in der Bearbeitungsmaske der Crawl-Konfiguration.
+Der Web-Crawler verfügt über ein dediziertes Feld „User Agent“ in der Bearbeitungsmaske der Crawl-Konfiguration.
 Tragen Sie dort den gewünschten User-Agent-String ein:
 
 ::
@@ -753,13 +753,13 @@ Tragen Sie dort den gewünschten User-Agent-String ein:
 
 .. note::
    Bei Web-Crawl-Konfigurationen wird der Wert von ``client.userAgent`` in den Konfigurationsparametern
-   durch das dedizierte Feld „User Agent" überschrieben.
+   durch das dedizierte Feld „User Agent“ überschrieben.
    Verwenden Sie für den Web-Crawler stets das dedizierte Feld.
 
 Für den Datei-Crawler und andere
 ---------------------------------
 
-Crawler ohne dediziertes User-Agent-Feld konfigurieren Sie über die „Konfigurationsparameter"
+Crawler ohne dediziertes User-Agent-Feld konfigurieren Sie über die „Konfigurationsparameter“
 der Crawl-Konfiguration:
 
 ::
@@ -831,7 +831,7 @@ Crawling startet nicht
 
 1. Überprüfen Sie, ob der Scheduler aktiviert ist
 
-   - Überprüfen Sie im Menü „Scheduler", ob der Job „Default Crawler" aktiviert ist
+   - Überprüfen Sie im Menü „Scheduler“, ob der Job „Default Crawler“ aktiviert ist
 
 2. Überprüfen Sie, ob die Crawl-Konfiguration aktiviert ist
 

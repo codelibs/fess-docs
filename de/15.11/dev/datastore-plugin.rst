@@ -88,7 +88,7 @@ Komponente automatisch die von ``AbstractDataStore`` bereitgestellte Methode
 ``register()`` aufgerufen, wodurch sich die Komponente selbst bei
 ``DataStoreFactory`` registriert. Der dabei registrierte Name ist der
 Rückgabewert von ``getName()`` (im obigen Beispiel ``ExampleDataStore``) und
-entspricht dem „Handler-Name", der in der Datenspeicher-Konfiguration der
+entspricht dem „Handler-Name“, der in der Datenspeicher-Konfiguration der
 Administrationsoberfläche ausgewählt wird.
 
 AbstractDataStore
@@ -149,10 +149,10 @@ An die Methode ``storeData()`` übergebene Parameter:
      - Callback zur Registrierung des erzeugten Dokuments im Index
    * - ``paramMap``
      - ``DataStoreParams``
-     - Konfigurationswerte aus dem Feld „Parameter" der Administrationsoberfläche. Zugriff über ``getAsString(key)`` / ``getAsString(key, default)`` / ``get(key)`` / ``asMap()`` / ``containsKey(key)``
+     - Konfigurationswerte aus dem Feld „Parameter“ der Administrationsoberfläche. Zugriff über ``getAsString(key)`` / ``getAsString(key, default)`` / ``get(key)`` / ``asMap()`` / ``containsKey(key)``
    * - ``scriptMap``
      - ``Map<String, String>``
-     - Konfiguration aus dem Feld „Skript" der Administrationsoberfläche. Der Schlüssel ist der Indexfeldname, der Wert das auszuwertende Skript-Template
+     - Konfiguration aus dem Feld „Skript“ der Administrationsoberfläche. Der Schlüssel ist der Indexfeldname, der Wert das auszuwertende Skript-Template
    * - ``defaultDataMap``
      - ``Map<String, Object>``
      - Standardfeldwerte jedes Dokuments (Konfigurations-ID, Boost, Rolle, MIME-Type, virtueller Host usw.), die vom Framework bereitgestellt werden
@@ -176,7 +176,7 @@ Die Implementierung von ``storeData()`` verarbeitet Daten in folgendem Ablauf.
 #. Auswerten jedes Eintrags von ``scriptMap`` mit
    ``convertValue(scriptType, template, resultMap)`` und Speichern des
    Ergebnisses in ``dataMap``. Wichtig ist, dass das Mapping nicht im Code fest
-   verdrahtet ist, sondern vom Administrator im Feld „Skript" definiert wird.
+   verdrahtet ist, sondern vom Administrator im Feld „Skript“ definiert wird.
 #. Aufrufen von ``callback.store(paramMap, dataMap)``, um das Dokument im Index
    zu registrieren.
 
@@ -499,8 +499,8 @@ Installation
 Installieren Sie das erzeugte JAR in |Fess| und starten Sie |Fess| neu.
 Details zum Installationsvorgang finden Sie unter
 :doc:`../admin/plugin-guide`. Erstellen Sie nach der Installation über
-„Crawler > Datenspeicher" in der Administrationsoberfläche eine neue
-Konfiguration und geben Sie als „Handler-Name" den von ``getName()``
+„Crawler > Datenspeicher“ in der Administrationsoberfläche eine neue
+Konfiguration und geben Sie als „Handler-Name“ den von ``getName()``
 zurückgegebenen Namen an (in diesem Beispiel ``ExampleDataStore``).
 
 Konfigurationsbeispiel
@@ -511,7 +511,7 @@ Konfigurationsbeispiel in der Administrationsoberfläche:
 Parameter
 ---------
 
-Im Feld „Parameter" werden die Schlüssel und Werte angegeben, die der
+Im Feld „Parameter“ werden die Schlüssel und Werte angegeben, die der
 Konnektor aus ``paramMap`` ausliest.
 
 ::
@@ -522,7 +522,7 @@ Konnektor aus ``paramMap`` ausliest.
 Skript
 ------
 
-Im Feld „Skript" wird das Mapping im Format ``linke Seite=rechte Seite``
+Im Feld „Skript“ wird das Mapping im Format ``linke Seite=rechte Seite``
 angegeben. Die linke Seite ist der Indexfeldname, die rechte Seite ein Skript
 (JavaScript bei einer neu erstellten Konfiguration; eine Konfiguration ohne
 hinterlegten Skripttyp wird als Groovy behandelt), das auf ein Feld des

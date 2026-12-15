@@ -77,7 +77,7 @@ Standardmäßig können die folgenden Felder für die Suche angegeben werden.
 
 Tabelle: Liste der verfügbaren Felder
 
-Der „Datentyp" gibt an, wie sich die Suchmethode je nach Feld unterscheidet.
+Der „Datentyp“ gibt an, wie sich die Suchmethode je nach Feld unterscheidet.
 
 * Keyword: Es wird eine exakte Übereinstimmung über den gesamten Wert durchgeführt. Kann auch mit Wildcard-Suche oder Präfix-Suche kombiniert werden.
 * Text: Es wird eine Volltextsuche über die durch morphologische Analyse usw. zerlegten Wörter durchgeführt. Dies betrifft z. B. title und content.
@@ -120,12 +120,12 @@ Um im url-Feld zu suchen, geben Sie Folgendes ein:
    url:https\:\/\/fess.codelibs.org\/ja\/15.11\/*
    url:"https://fess.codelibs.org/ja/15.11/*"
 
-Da bei der ersten Variante Wildcard-Suche verwendet werden kann, ist auch eine Schreibweise wie ``url:*\/\/fess.codelibs.org\/*`` möglich. Da „:" und „/" in der URL Sonderzeichen der Suchabfrage sind, müssen sie mit ``\`` maskiert werden (siehe :doc:`special-char`). Bei der zweiten Variante kann keine Wildcard-Suche verwendet werden, aber ein Wort, das mit ``*`` endet, wird als Präfix-Suche (Anfangsübereinstimmung) behandelt.
+Da bei der ersten Variante Wildcard-Suche verwendet werden kann, ist auch eine Schreibweise wie ``url:*\/\/fess.codelibs.org\/*`` möglich. Da „:“ und „/“ in der URL Sonderzeichen der Suchabfrage sind, müssen sie mit ``\`` maskiert werden (siehe :doc:`special-char`). Bei der zweiten Variante kann keine Wildcard-Suche verwendet werden, aber ein Wort, das mit ``*`` endet, wird als Präfix-Suche (Anfangsübereinstimmung) behandelt.
 
 .. tip::
     Wenn Sie nach einem Teil der URL suchen möchten, können Sie mit ``inurl:`` eine Teilübereinstimmungssuche für die URL durchführen. Beispielsweise sucht ``inurl:15.11`` nach Dokumenten, deren URL ``15.11`` enthält.
 
-Wenn Sie Felder wie mimetype, filetype oder site angeben, deren Werte ein „/" enthalten, schließen Sie den Wert in Anführungszeichen ein, wie in ``mimetype:"text/html"``, oder maskieren Sie ihn wie in ``mimetype:text\/html``.
+Wenn Sie Felder wie mimetype, filetype oder site angeben, deren Werte ein „/“ enthalten, schließen Sie den Wert in Anführungszeichen ein, wie in ``mimetype:"text/html"``, oder maskieren Sie ihn wie in ``mimetype:text\/html``.
 
 Zu verwandten Suchsyntaxen siehe auch die :doc:`Wildcard-Suche <search-wildcard>`, die :doc:`Bereichssuche <search-range>`, die :doc:`Sortierte Suche <search-sort>` und :doc:`Sonderzeichen <special-char>`.
 

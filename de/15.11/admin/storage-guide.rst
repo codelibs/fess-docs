@@ -37,7 +37,7 @@ S3-Einstellungen
    ``fess-storage-s3``, das nicht Teil der Distribution ist. Installieren Sie es über die
    Seite **System > Plugin** in der Administrationsoberfläche oder mit
    ``bin/fess-setup install plugin fess-storage-s3``.
-   Bei Auswahl von „Auto" wird bei leerem Endpunkt ebenfalls S3 verwendet.
+   Bei Auswahl von „Auto“ wird bei leerem Endpunkt ebenfalls S3 verwendet.
 
 GCS-Einstellungen
 ~~~~~~~~~~~~~~~~~
@@ -87,19 +87,19 @@ Das letzte Änderungsdatum des Objekts
 Download
 --------
 
-Durch Klicken auf die Schaltfläche „Herunterladen" können Sie das Objekt herunterladen.
+Durch Klicken auf die Schaltfläche „Herunterladen“ können Sie das Objekt herunterladen.
 
 
 Löschen
 -------
 
-Durch Klicken auf die Schaltfläche „Löschen" können Sie das Objekt löschen.
+Durch Klicken auf die Schaltfläche „Löschen“ können Sie das Objekt löschen.
 
 
 Upload
 ------
 
-Klicken Sie oben rechts auf die Schaltfläche „Hochladen", um das Datei-Upload-Fenster zu öffnen.
+Klicken Sie oben rechts auf die Schaltfläche „Hochladen“, um das Datei-Upload-Fenster zu öffnen.
 
 
 Ordner erstellen

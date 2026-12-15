@@ -270,7 +270,7 @@ Benachrichtigungen werden nicht gesendet
 3. **Mailserver-Einstellungen überprüfen**
 
    Überprüfen Sie bei Verwendung der E-Mail-Benachrichtigung in ``fess_env_web.properties``, ob der Mailserver korrekt
-   konfiguriert ist (siehe „E-Mail-Benachrichtigung" unter „Einrichtung"). Die Schaltfläche [Test-E-Mail senden] in den
+   konfiguriert ist (siehe „E-Mail-Benachrichtigung“ unter „Einrichtung“). Die Schaltfläche [Test-E-Mail senden] in den
    **Allgemein**-Einstellungen sendet eine E-Mail über dieselbe Konfiguration.
 
 4. **Geplanten Job überprüfen**

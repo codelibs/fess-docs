@@ -164,7 +164,7 @@ Umgebungsvariablen
 
 Es wird empfohlen, Postman-Umgebungsvariablen zur Verwaltung der Server-URL zu verwenden.
 
-1. Erstellen Sie eine neue Umgebung unter „Environments".
+1. Erstellen Sie eine neue Umgebung unter „Environments“.
 2. Variable hinzufügen: ``fess_url`` = ``http://localhost:8080``
 3. Request-URL ändern zu ``{{fess_url}}/api/v2/search``
 

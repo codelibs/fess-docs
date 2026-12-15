@@ -513,7 +513,7 @@ möchten, legen Sie den Zeitplan auf einen Zeitpunkt nach dem erwarteten Ende de
 
    Führen Sie **Jetzt starten** nach der Bindung ebenfalls **über die Admin-Oberfläche des
    Knotens aus, für den Sie in Schritt 1 die Kennung gesetzt haben**. Drücken Sie **Jetzt
-   starten** auf einem anderen Knoten, meldet der Bildschirm zwar „Job … gestartet.", der Job
+   starten** auf einem anderen Knoten, meldet der Bildschirm zwar „Job … gestartet.“, der Job
    läuft aber wegen der Abweichung im Feld **Ziel** nicht (im Protokoll dieses Knotens erscheint
    lediglich eine INFO-Zeile ``Ignoring job``).
 
@@ -678,7 +678,7 @@ Einschränkungen
     unscharfe Suche (``~``) mit mindestens einem Buchstaben oder einer Ziffer wird nicht
     übersprungen: Die Zeichen werden so eingebettet, wie sie eingegeben wurden. Daher läuft die
     semantische Suche auch bei einem natürlichsprachlichen Satz, der mit einem ASCII-Fragezeichen
-    endet (etwa „Was ist ...?"), weiter.
+    endet (etwa „Was ist ...?“), weiter.
   - Das Ausschließen eines Wortes (``-wort``, ``NOT wort``, einschließlich der Ausschlusswörter
     der erweiterten Suche) oder dessen Gewichtung (``wort^2``)
   - Eine Anfrage, deren Bedingungen sich nicht als Filter abtrennen lassen, etwa ein Wort und eine

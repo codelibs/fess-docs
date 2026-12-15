@@ -347,7 +347,7 @@ Crawling ist langsam
 
 1. **Crawl-Intervall anpassen**
 
-   Verkürzen Sie das „Intervall" in der Crawl-Konfiguration der Verwaltungsseite (in Millisekunden).
+   Verkürzen Sie das „Intervall“ in der Crawl-Konfiguration der Verwaltungsseite (in Millisekunden).
 
    .. warning::
 
@@ -355,7 +355,7 @@ Crawling ist langsam
 
 2. **Thread-Anzahl erhöhen**
 
-   Erhöhen Sie in der Verwaltungsseite die „Anzahl der Threads" der Crawl-Konfiguration. Der Standardwert beträgt 1 für Web-Crawls und 5 für Dateisystem-Crawls.
+   Erhöhen Sie in der Verwaltungsseite die „Anzahl der Threads“ der Crawl-Konfiguration. Der Standardwert beträgt 1 für Web-Crawls und 5 für Dateisystem-Crawls.
 
 3. **Timeout-Wert anpassen**
 
@@ -383,11 +383,11 @@ Keine Suchergebnisse angezeigt
 
 2. **Crawler-Protokoll überprüfen**
 
-   Laden Sie in der Verwaltungsseite unter „Systeminformationen" → „Protokolldatei" das Crawler-Protokoll (``fess-crawler.log``) herunter und prüfen Sie es auf Fehler.
+   Laden Sie in der Verwaltungsseite unter „Systeminformationen“ → „Protokolldatei“ das Crawler-Protokoll (``fess-crawler.log``) herunter und prüfen Sie es auf Fehler.
 
 3. **Crawl erneut ausführen**
 
-   Führen Sie in der Verwaltungsseite unter „System" → „Scheduler" den „Default Crawler" aus.
+   Führen Sie in der Verwaltungsseite unter „System“ → „Scheduler“ den „Default Crawler“ aus.
 
 4. **Such-Query vereinfachen**
 
@@ -418,7 +418,7 @@ Bei der Suche treten Fehler auf oder es werden unerwartete Ergebnisse zurückgeg
 
 3. **Crawl erneut ausführen**
 
-   Führen Sie über die Verwaltungsseite „Default Crawler" aus, um die zu durchsuchenden Dokumente erneut zu registrieren.
+   Führen Sie über die Verwaltungsseite „Default Crawler“ aus, um die zu durchsuchenden Dokumente erneut zu registrieren.
 
 Docker-spezifische Probleme
 ===========================

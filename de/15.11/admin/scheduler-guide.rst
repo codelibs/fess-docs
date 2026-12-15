@@ -17,12 +17,12 @@ Um die Job-Scheduler-Konfigurationsübersichtsseite zu öffnen, klicken Sie im l
 
 |image0|
 
-Klicken Sie auf den Konfigurationsnamen, um die Detailseite zu öffnen, und klicken Sie dann auf die Schaltfläche „Bearbeiten", um die Konfiguration zu bearbeiten.
+Klicken Sie auf den Konfigurationsnamen, um die Detailseite zu öffnen, und klicken Sie dann auf die Schaltfläche „Bearbeiten“, um die Konfiguration zu bearbeiten.
 
 Konfiguration erstellen
 -----------------------
 
-Um die Scheduler-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen".
+Um die Scheduler-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 
@@ -38,7 +38,7 @@ Ziel
 ::::
 
 Das Ziel kann als Kennung verwendet werden, um zu bestimmen, ob ein Job ausgeführt werden soll, wenn er direkt über einen Batch-Befehl ausgeführt wird.
-Wenn Sie das Crawling nicht per Befehl ausführen, geben Sie „all" an.
+Wenn Sie das Crawling nicht per Befehl ausführen, geben Sie „all“ an.
 
 Zeitplan
 ::::::::
@@ -46,8 +46,8 @@ Zeitplan
 Konfigurieren Sie den Zeitplan.
 Der hier konfigurierte Zeitplan führt den im Skript beschriebenen Job aus.
 
-Das Beschreibungsformat ist das CRON-Format in der Form „Minute Stunde Tag Monat Wochentag".
-Zum Beispiel führt „0 12 \* \* 3" den Job jeden Mittwoch um 12:00 Uhr aus.
+Das Beschreibungsformat ist das CRON-Format in der Form „Minute Stunde Tag Monat Wochentag“.
+Zum Beispiel führt „0 12 \* \* 3“ den Job jeden Mittwoch um 12:00 Uhr aus.
 
 Ausführungsmethode
 ::::::::::::::::::
@@ -63,7 +63,7 @@ verwendet, sodass jeder Job in einer anderen Skriptsprache laufen kann.
 Skript
 ::::::
 
-Beschreiben Sie den Ausführungsinhalt des Jobs in der unter „Ausführungsmethode" angegebenen Sprache.
+Beschreiben Sie den Ausführungsinhalt des Jobs in der unter „Ausführungsmethode“ angegebenen Sprache.
 
 Um beispielsweise nur drei Crawl-Konfigurationen als Crawl-Job auszuführen, schreiben Sie Folgendes (vorausgesetzt, die Web-Crawl-Konfigurations-IDs sind 1 und 2 und die Dateisystem-Crawl-Konfigurations-ID ist 1):
 
@@ -103,14 +103,14 @@ Geben Sie die Anzeigereihenfolge in der Job-Übersicht an.
 Konfiguration löschen
 ---------------------
 
-Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen". Es wird ein Bestätigungsdialog angezeigt.
-Klicken Sie im Dialog auf die Schaltfläche „Löschen", um die Konfiguration zu löschen.
+Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen“. Es wird ein Bestätigungsdialog angezeigt.
+Klicken Sie im Dialog auf die Schaltfläche „Löschen“, um die Konfiguration zu löschen.
 
 Manuelles Crawling
 ==================
 
-Klicken Sie unter „Scheduler" auf „Default Crawler" und dann auf die Schaltfläche „Jetzt starten".
-Um den Crawler zu stoppen, klicken Sie auf „Default Crawler" und dann auf die Schaltfläche „Stopp".
+Klicken Sie unter „Scheduler“ auf „Default Crawler“ und dann auf die Schaltfläche „Jetzt starten“.
+Um den Crawler zu stoppen, klicken Sie auf „Default Crawler“ und dann auf die Schaltfläche „Stopp“.
 
 .. |image0| image:: ../../../resources/images/de/15.11/admin/scheduler-1.png
 .. |image1| image:: ../../../resources/images/de/15.11/admin/scheduler-2.png

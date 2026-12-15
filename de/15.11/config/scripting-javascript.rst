@@ -15,9 +15,9 @@ verwendet), und Skripte werden als ECMAScript 6 ausgeführt. Der Bezeichner laut
 Wie Skripte ausgewertet werden
 ================================
 
-Die Skript-Engine von |Fess| versucht zunächst, den Skripttext als einzelnen „Ausdruck"
+Die Skript-Engine von |Fess| versucht zunächst, den Skripttext als einzelnen „Ausdruck“
 zu kompilieren. Nur wenn dies syntaktisch fehlschlägt, wird der Text erneut als Block von
-„Anweisungen" kompiliert.
+„Anweisungen“ kompiliert.
 
 Deshalb funktioniert sowohl ein einfacher Ausdruck, der lediglich einen Wert zurückgibt:
 
@@ -84,7 +84,7 @@ verwendet werden, auch in einer ``Feldname=Ausdruck``-Zeile eines Datenspeichers
 Deklarationen ( ``let`` / ``const`` ), ``if``-Blöcke und Schleifen sind **Anweisungen**: Sie
 können nur dort verwendet werden, wo das gesamte Skript ausgewertet wird, etwa in einer
 geplanten Aufgabe, und das Skript muss ein explizites ``return`` enthalten, um einen Wert zu
-liefern. Siehe „Wie Skripte ausgewertet werden" oben.
+liefern. Siehe „Wie Skripte ausgewertet werden“ oben.
 
 Variablendeklaration
 --------------------
@@ -290,8 +290,8 @@ Durch Übergabe von ``executor`` an die ``execute()``-Methode des Jobs wird die 
 
 .. note::
    Ein geplantes Aufgaben-Skript wird als vollständiges Skript in einem einzigen Durchlauf ausgewertet.
-   Die Skript-Engine versucht zunächst, es als Ausdruck zu kompilieren, und interpretiert es nur bei einem Fehlschlag als Block von Anweisungen neu. Daher können mehrzeilige Anweisungen, ``let`` / ``const``-Deklarationen, Kontrollstrukturen und eine ``return``-Anweisung auf oberster Ebene verwendet werden (Details siehe „Wie Skripte ausgewertet werden" oben).
-   Die nachfolgenden Beispiele unter „Java-Klassen verwenden", „Zugriff auf Fess-Komponenten", „Fehlerbehandlung" und „Debugging und Protokollausgabe" setzen ebenfalls diesen vollständigen Skript-Kontext voraus.
+   Die Skript-Engine versucht zunächst, es als Ausdruck zu kompilieren, und interpretiert es nur bei einem Fehlschlag als Block von Anweisungen neu. Daher können mehrzeilige Anweisungen, ``let`` / ``const``-Deklarationen, Kontrollstrukturen und eine ``return``-Anweisung auf oberster Ebene verwendet werden (Details siehe „Wie Skripte ausgewertet werden“ oben).
+   Die nachfolgenden Beispiele unter „Java-Klassen verwenden“, „Zugriff auf Fess-Komponenten“, „Fehlerbehandlung“ und „Debugging und Protokollausgabe“ setzen ebenfalls diesen vollständigen Skript-Kontext voraus.
 
 Crawl-Aufgabe ausführen
 -------------------------

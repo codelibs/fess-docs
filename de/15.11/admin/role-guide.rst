@@ -23,7 +23,7 @@ Klicken Sie auf den Konfigurationsnamen, um ihn zu bearbeiten.
 Konfiguration erstellen
 -----------------------
 
-Um die Rollen-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen".
+Um die Rollen-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 
@@ -38,8 +38,8 @@ Rollenname.
 Konfiguration löschen
 ---------------------
 
-Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen". Es wird ein Bestätigungsdialog angezeigt.
-Klicken Sie im Dialog auf die Schaltfläche „Löschen", um die Konfiguration zu löschen.
+Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen“. Es wird ein Bestätigungsdialog angezeigt.
+Klicken Sie im Dialog auf die Schaltfläche „Löschen“, um die Konfiguration zu löschen.
 
 
 .. |image0| image:: ../../../resources/images/de/15.11/admin/role-1.png

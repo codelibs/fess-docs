@@ -75,13 +75,13 @@ Standard-Labelwert
 :::::::::::::::::::
 
 Beschreiben Sie den Label-Wert, der standardmäßig zur Suchbedingung hinzugefügt werden soll.
-Um ihn für Rollen oder Gruppen anzugeben, fügen Sie „role:" oder „group:" hinzu, wie z. B. „role:admin=label1".
+Um ihn für Rollen oder Gruppen anzugeben, fügen Sie „role:“ oder „group:“ hinzu, wie z. B. „role:admin=label1“.
 
 Standard-Sortierwert
 ::::::::::::::::::::
 
 Beschreiben Sie den Sortierwert, der standardmäßig zur Suchbedingung hinzugefügt werden soll.
-Um ihn für Rollen oder Gruppen anzugeben, fügen Sie „role:" oder „group:" hinzu, wie z. B. „role:admin=content_length.desc".
+Um ihn für Rollen oder Gruppen anzugeben, fügen Sie „role:“ oder „group:“ hinzu, wie z. B. „role:admin=content_length.desc“.
 
 Virtueller Host
 :::::::::::::::
@@ -138,7 +138,7 @@ Legt die Einstellungen fest, die an das Theme übergeben werden, eine ``key=valu
 
 .. warning::
 
-   Die Werte sind für alle Benutzer der Suchoberfläche sichtbar. Geben Sie keine geheimen Daten wie Passwörter ein. Ist „Anmeldung erforderlich" aktiviert, wird an nicht angemeldete Benutzer nichts übergeben.
+   Die Werte sind für alle Benutzer der Suchoberfläche sichtbar. Geben Sie keine geheimen Daten wie Passwörter ein. Ist „Anmeldung erforderlich“ aktiviert, wird an nicht angemeldete Benutzer nichts übergeben.
 
 Crawler
 -------
@@ -165,7 +165,7 @@ Seiten, deren ``Last-Modified``-Wert der HEAD-Antwort nicht neuer ist als das im
 Zeitpunkt der Antwort), wird dieser Wert im Index gespeichert; spätere Änderungen, bei denen
 ``Last-Modified`` nicht über diesen Wert hinausgeht, werden dann nicht erkannt. Die Ablaufzeit von
 Dokumenten, die als unverändert gelten, wird bei jedem Crawl verlängert. Solange der Crawl weiterläuft,
-werden sie daher auch dann nicht erneut abgerufen, wenn die unter „Alte Dokumente löschen" festgelegte
+werden sie daher auch dann nicht erneut abgerufen, wenn die unter „Alte Dokumente löschen“ festgelegte
 Frist erreicht ist. Um die Änderungen zu übernehmen, löschen Sie die betroffenen Dokumente aus dem Index
 und crawlen anschließend erneut, oder deaktivieren Sie diese Einstellung für einen Crawl.
 
@@ -620,7 +620,7 @@ Benachrichtigungs-E-Mail
 
 Geben Sie die E-Mail-Adresse an, die bei Abschluss des Crawls benachrichtigt werden soll.
 Mehrere Adressen können durch Kommas getrennt angegeben werden. Ein E-Mail-Server ist erforderlich.
-Klicken Sie auf die Schaltfläche „Test-E-Mail senden" neben dem Feld, um eine Test-E-Mail an die angegebenen Adressen zu senden. Die Adressen werden beim Senden der Test-E-Mail ebenfalls gespeichert.
+Klicken Sie auf die Schaltfläche „Test-E-Mail senden“ neben dem Feld, um eine Test-E-Mail an die angegebenen Adressen zu senden. Die Adressen werden beim Senden der Test-E-Mail ebenfalls gespeichert.
 
 Der ``Status`` in der Benachrichtigungs-E-Mail gibt an, ob die Verarbeitung des Crawls oder die Registrierung im Index durch eine Ausnahme fehlgeschlagen ist. Dass einzelne URLs nicht abgerufen werden konnten, spiegelt sich nicht im ``Status`` wider (auch wenn der Abruf aller URLs fehlschlägt, lautet er ``ok``); diese Fehler werden als Fehler-URLs aufgezeichnet. Prüfen Sie fehlgeschlagene Abrufe in der Verwaltungsoberfläche unter [Systeminformationen > Fehler-URL].
 
@@ -664,7 +664,7 @@ Typ
 :::
 
 Geben Sie den Speichertyp an.
-Bei Auswahl von „Auto" wird der Speichertyp automatisch anhand des Endpunkts bestimmt.
+Bei Auswahl von „Auto“ wird der Speichertyp automatisch anhand des Endpunkts bestimmt.
 
 - **Auto**: Automatische Erkennung vom Endpunkt
 - **S3**: Amazon S3 (erfordert das Plugin ``fess-storage-s3``)

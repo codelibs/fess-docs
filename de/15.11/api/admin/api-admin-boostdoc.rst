@@ -20,8 +20,8 @@ Mehrere Regeln werden in aufsteigender Reihenfolge von ``sort_order`` ausgewerte
 
 .. note::
 
-   In der Administrationsoberfläche wird ``url_expr`` als „Bedingung", ``boost_expr`` als „Boost-Ausdruck" und
-   ``script_type`` als „Skripttyp" angezeigt. ``script_type`` erscheint nur in den Request-Bodies und Responses
+   In der Administrationsoberfläche wird ``url_expr`` als „Bedingung“, ``boost_expr`` als „Boost-Ausdruck“ und
+   ``script_type`` als „Skripttyp“ angezeigt. ``script_type`` erscheint nur in den Request-Bodies und Responses
    von Erstellung/Aktualisierung/Abruf (Liste und Einzelabruf), nicht bei den Filterparametern der Listenabfrage
    (``url_expr``, ``boost_expr``).
    Einzelheiten zu den Konfigurationsfeldern finden Sie unter :doc:`../../admin/boostdoc-guide`.
@@ -194,13 +194,13 @@ Feldbeschreibungen
      - Beschreibung
    * - ``url_expr``
      - Ja
-     - Bedingungsausdruck. Ein Skript-Ausdruck, der bestimmt, ob ein Dokument geboostet werden soll; muss einen ``Boolean``-Wert zurückgeben. Entspricht dem Feld „Bedingung" in der Administrationsoberfläche (maximal 10000 Zeichen).
+     - Bedingungsausdruck. Ein Skript-Ausdruck, der bestimmt, ob ein Dokument geboostet werden soll; muss einen ``Boolean``-Wert zurückgeben. Entspricht dem Feld „Bedingung“ in der Administrationsoberfläche (maximal 10000 Zeichen).
    * - ``boost_expr``
      - Ja
-     - Boost-Ausdruck. Ein Skript-Ausdruck, der den Boost-Wert (Zahl) zurückgibt. Es kann auch ein fester Wert wie ``3.0`` angegeben werden. Entspricht dem Feld „Boost-Ausdruck" in der Administrationsoberfläche (maximal 10000 Zeichen).
+     - Boost-Ausdruck. Ein Skript-Ausdruck, der den Boost-Wert (Zahl) zurückgibt. Es kann auch ein fester Wert wie ``3.0`` angegeben werden. Entspricht dem Feld „Boost-Ausdruck“ in der Administrationsoberfläche (maximal 10000 Zeichen).
    * - ``script_type``
      - Nein
-     - Die Skript-Engine zur Auswertung von ``url_expr`` und ``boost_expr``. Entweder ``javascript`` oder ``groovy`` (erfordert das Plugin ``fess-script-groovy``). Entspricht dem Feld „Skripttyp" in der Administrationsoberfläche (maximal 100 Zeichen). Wird das Feld weggelassen, werden die Ausdrücke als Groovy ausgewertet.
+     - Die Skript-Engine zur Auswertung von ``url_expr`` und ``boost_expr``. Entweder ``javascript`` oder ``groovy`` (erfordert das Plugin ``fess-script-groovy``). Entspricht dem Feld „Skripttyp“ in der Administrationsoberfläche (maximal 100 Zeichen). Wird das Feld weggelassen, werden die Ausdrücke als Groovy ausgewertet.
    * - ``sort_order``
      - Ja
      - Anwendungsreihenfolge. Regeln werden in aufsteigender Reihenfolge ausgewertet; der Boost-Wert der ersten zutreffenden Regel wird angewendet (Formular-Standardwert: 0; ganze Zahl ≥ 0).

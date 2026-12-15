@@ -174,7 +174,7 @@ Response-Felder
    * - ``version``
      - Die Version des laufenden |Fess| (der Beispielwert ist illustrativ).
    * - ``status``
-     - Statuscode (``0`` für Erfolg; siehe „Statuscodes").
+     - Statuscode (``0`` für Erfolg; siehe „Statuscodes“).
    * - ``query_id``
      - Such-Query-ID.
    * - ``docs``
@@ -490,7 +490,7 @@ Parameter
      - Ja
      - Suchanfrage für die zu löschenden Dokumente.
 
-Das Löschziel wird mit derselben Abfrage wie bei „Dokumente suchen" erstellt, sodass Einschränkungsparameter wie ``fields.<name>`` und ``ex_q`` gemeinsam verwendet werden können. Wenn ``q`` nicht angegeben ist, wird ein Fehler (``status`` = ``1``) zurückgegeben.
+Das Löschziel wird mit derselben Abfrage wie bei „Dokumente suchen“ erstellt, sodass Einschränkungsparameter wie ``fields.<name>`` und ``ex_q`` gemeinsam verwendet werden können. Wenn ``q`` nicht angegeben ist, wird ein Fehler (``status`` = ``1``) zurückgegeben.
 
 Response
 --------

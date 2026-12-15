@@ -134,7 +134,7 @@ Response-Felder
 Fortschritt laufender Crawls abrufen
 ====================================
 
-Gibt den Fortschritt der aktuell laufenden Crawls zurück, ein Eintrag je Crawl-Konfiguration (Web, Dateisystem oder Datenspeicher). Es sind dieselben Informationen wie unter „Laufende Crawls" auf der Seite „Crawling-Informationen" der Verwaltungsoberfläche (siehe :doc:`../../admin/crawlinginfo-guide`).
+Gibt den Fortschritt der aktuell laufenden Crawls zurück, ein Eintrag je Crawl-Konfiguration (Web, Dateisystem oder Datenspeicher). Es sind dieselben Informationen wie unter „Laufende Crawls“ auf der Seite „Crawling-Informationen“ der Verwaltungsoberfläche (siehe :doc:`../../admin/crawlinginfo-guide`).
 
 Request
 -------

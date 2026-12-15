@@ -52,10 +52,10 @@ Konfiguration der Umgebungsvariablen
 
    So konfigurieren Sie Umgebungsvariablen:
 
-   1. Öffnen Sie „Einstellungen" über das „Start"-Menü
-   2. Klicken Sie auf „System" → „Info" → „Erweiterte Systemeinstellungen"
-   3. Klicken Sie auf die Schaltfläche „Umgebungsvariablen"
-   4. Konfigurieren Sie in „Systemvariablen" oder „Benutzervariablen"
+   1. Öffnen Sie „Einstellungen“ über das „Start“-Menü
+   2. Klicken Sie auf „System“ → „Info“ → „Erweiterte Systemeinstellungen“
+   3. Klicken Sie auf die Schaltfläche „Umgebungsvariablen“
+   4. Konfigurieren Sie in „Systemvariablen“ oder „Benutzervariablen“
 
 Schritt 1: Installation von OpenSearch
 =======================================
@@ -74,10 +74,10 @@ Schritt 1: Installation von OpenSearch
        > bin\fess-setup install opensearch
 
    ``bin\fess.in.bat`` findet ein so installiertes OpenSearch und übergibt ``dictionary/``, das
-   dessen Verzeichnis ``config\dictionary`` bezeichnet, an |Fess|, sodass „Konfiguration von Fess"
+   dessen Verzeichnis ``config\dictionary`` bezeichnet, an |Fess|, sodass „Konfiguration von Fess“
    in Schritt 2 keine Änderung erfordert, solange OpenSearch auf demselben Host läuft. Der Befehl
    gibt die hinzugefügten Einstellungen aus und ob ``bin\fess.in.bat`` die Installation findet.
-   Lesen Sie die Warnung unter „Konfiguration von OpenSearch", bevor OpenSearch auf einer anderen
+   Lesen Sie die Warnung unter „Konfiguration von OpenSearch“, bevor OpenSearch auf einer anderen
    Adresse als ``localhost`` lauscht.
 
    Folgen Sie den Schritten unten, um sie einzeln durchzugehen oder ein vorhandenes OpenSearch
@@ -279,8 +279,8 @@ Registrierung des |Fess|-Dienstes
 
 .. note::
 
-   - Da ``service.bat`` intern ``bin\fess.in.bat`` lädt, werden die im Abschnitt „Konfiguration von Fess" vorgenommenen Verbindungseinstellungen für den externen OpenSearch-Cluster auch für den Dienst übernommen.
-   - Der Standardstarttyp ist „Manuell". Um den Dienst beim Systemstart automatisch zu starten, setzen Sie die Umgebungsvariable ``FESS_START_TYPE`` vor der Registrierung auf ``auto``, oder ändern Sie den Starttyp nach der Registrierung im Dienstverwaltungs-Tool (``services.msc``) auf „Automatisch".
+   - Da ``service.bat`` intern ``bin\fess.in.bat`` lädt, werden die im Abschnitt „Konfiguration von Fess“ vorgenommenen Verbindungseinstellungen für den externen OpenSearch-Cluster auch für den Dienst übernommen.
+   - Der Standardstarttyp ist „Manuell“. Um den Dienst beim Systemstart automatisch zu starten, setzen Sie die Umgebungsvariable ``FESS_START_TYPE`` vor der Registrierung auf ``auto``, oder ändern Sie den Starttyp nach der Registrierung im Dienstverwaltungs-Tool (``services.msc``) auf „Automatisch“.
    - Mit ``service.bat`` kann nur der |Fess|-Dienst registriert werden. Informationen zur Registrierung von OpenSearch als Dienst finden Sie in der OpenSearch-Dokumentation.
 
 Firewall-Konfiguration
@@ -288,9 +288,9 @@ Firewall-Konfiguration
 
 Öffnen Sie die erforderlichen Ports in der Windows Defender Firewall.
 
-1. Öffnen Sie „Systemsteuerung" → „Windows Defender Firewall" → „Erweiterte Einstellungen"
+1. Öffnen Sie „Systemsteuerung“ → „Windows Defender Firewall“ → „Erweiterte Einstellungen“
 
-2. Erstellen Sie eine neue Regel unter „Eingehende Regeln"
+2. Erstellen Sie eine neue Regel unter „Eingehende Regeln“
 
    - Regeltyp: Port
    - Protokoll und Ports: TCP, 8080

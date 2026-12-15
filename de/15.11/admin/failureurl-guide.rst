@@ -9,7 +9,7 @@ Hier werden Fehler-URLs erläutert.
 URLs, die beim Crawling nicht abgerufen werden konnten, werden aufgezeichnet und können als Fehler-URLs überprüft werden.
 
 Fehler-URLs sind ein Verlauf. Wird die Ursache behoben und die URL anschließend erfolgreich gecrawlt, wird der Eintrag nicht automatisch gelöscht.
-Nicht mehr benötigte Einträge löschen Sie in der Verwaltungsoberfläche (mit der Schaltfläche „Löschen" auf der Detailseite oder der Schaltfläche „Alle löschen" unter der Liste) oder über die Admin-API.
+Nicht mehr benötigte Einträge löschen Sie in der Verwaltungsoberfläche (mit der Schaltfläche „Löschen“ auf der Detailseite oder der Schaltfläche „Alle löschen“ unter der Liste) oder über die Admin-API.
 
 Verwaltung
 ==========
@@ -21,9 +21,9 @@ Um die Übersichtsseite zur Überprüfung von Fehler-URLs zu öffnen, klicken Si
 
 |image0|
 
-Grenzen Sie die Liste mit dem Suchformular (URL, Fehleranzahl und Typ) und der Schaltfläche „Suchen" ein; die Schaltfläche „Zurücksetzen" löscht die Bedingungen.
+Grenzen Sie die Liste mit dem Suchformular (URL, Fehleranzahl und Typ) und der Schaltfläche „Suchen“ ein; die Schaltfläche „Zurücksetzen“ löscht die Bedingungen.
 Klicken Sie auf eine Zeile der Liste, um die Details anzuzeigen.
-Klicken Sie unter der Liste auf die Schaltfläche „Alle löschen", um alle Fehler-URLs zu löschen. Es wird ein Bestätigungsdialog angezeigt.
+Klicken Sie unter der Liste auf die Schaltfläche „Alle löschen“, um alle Fehler-URLs zu löschen. Es wird ein Bestätigungsdialog angezeigt.
 
 Angezeigte Spalten
 ------------------
@@ -46,7 +46,7 @@ Mit der Schaltfläche [CSV herunterladen] in der Liste laden Sie die Fehler-URLs
 - Die erste Zeile enthält die Spaltennamen in dieser Reihenfolge: ``url``, ``errorName``, ``errorCount``, ``lastAccessTime``, ``httpStatusCode``, ``mimeType`` und ``contentLength``. Das Protokoll (Stacktrace) ist nicht enthalten.
 - Alle passenden Zeilen werden geschrieben, die mit der neuesten letzten Zugriffszeit zuerst. Die Seitenaufteilung gilt nicht, und die Zeilenzahl ist nicht begrenzt.
 - ``lastAccessTime`` steht im ISO-8601-Format in UTC (z. B. ``2026-01-01T00:00:00.000Z``).
-- Die Zeichenkodierung folgt „CSV-Dateikodierung" unter [System > Allgemein]; eine UTF-8-Datei beginnt mit einer Byte-Order-Mark.
+- Die Zeichenkodierung folgt „CSV-Dateikodierung“ unter [System > Allgemein]; eine UTF-8-Datei beginnt mit einer Byte-Order-Mark.
 - Damit eine Tabellenkalkulation einen Wert nicht als Formel ausführt, wird einem Wert, der mit ``=``, ``+``, ``-``, ``@``, einem Tabulator oder einem Wagenrücklauf beginnt, ein ``'`` vorangestellt.
 
 Fehler-URL-Details
@@ -110,7 +110,7 @@ Letzte Zugriffszeit
 
 Die Uhrzeit, zu der diese Ausnahme aufgetreten ist.
 
-Klicken Sie auf der Detailseite auf die Schaltfläche „Löschen", um die Fehler-URL zu löschen. Es wird ein Bestätigungsdialog angezeigt.
+Klicken Sie auf der Detailseite auf die Schaltfläche „Löschen“, um die Fehler-URL zu löschen. Es wird ein Bestätigungsdialog angezeigt.
 
 
 .. |image0| image:: ../../../resources/images/de/15.11/admin/failureurl-1.png

@@ -18,7 +18,7 @@ Um die Jobprotokoll-Überprüfungsseite zu öffnen, klicken Sie im linken Menü 
 |image0|
 
 Die Übersicht zeigt Jobname, Ausführungsstatus sowie Start- und Endzeit.
-Klicken Sie unter der Liste auf die Schaltfläche „Alle löschen", um alle Jobprotokolle zu löschen. Es wird ein Bestätigungsdialog angezeigt.
+Klicken Sie unter der Liste auf die Schaltfläche „Alle löschen“, um alle Jobprotokolle zu löschen. Es wird ein Bestätigungsdialog angezeigt.
 
 Jobprotokoll-Details
 --------------------
@@ -70,7 +70,7 @@ Ergebnis
 
 Das Ausführungsergebnis des Jobs.
 
-Klicken Sie auf der Detailseite auf die Schaltfläche „Löschen", um das Jobprotokoll zu löschen. Es wird ein Bestätigungsdialog angezeigt.
+Klicken Sie auf der Detailseite auf die Schaltfläche „Löschen“, um das Jobprotokoll zu löschen. Es wird ein Bestätigungsdialog angezeigt.
 
 .. |image0| image:: ../../../resources/images/de/15.11/admin/joblog-1.png
 .. |image1| image:: ../../../resources/images/de/15.11/admin/joblog-2.png

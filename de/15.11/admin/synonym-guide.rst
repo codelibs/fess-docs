@@ -6,7 +6,7 @@ Synonym-Wörterbuch
 =========
 
 Synonyme sind Wörter, die unterschiedlich geschrieben werden, aber dieselbe (oder eine sehr ähnliche) Bedeutung haben.
-Beispiele hierfür sind „GB" und „Gigabyte", „PC" und „Computer" oder „Fernseher" und „TV".
+Beispiele hierfür sind „GB“ und „Gigabyte“, „PC“ und „Computer“ oder „Fernseher“ und „TV“.
 Wenn Sie solche Wörter im Synonym-Wörterbuch von |Fess| registrieren, werden bei der Suche nach einem dieser Wörter auch Dokumente gefunden, die eines der anderen registrierten Synonyme enthalten.
 Dadurch werden Suchlücken durch unterschiedliche Schreibweisen vermieden und die Trefferquote der Suche erhöht.
 
@@ -24,12 +24,12 @@ Um die Synonym-Konfigurationsübersichtsseite zu öffnen, wählen Sie im linken 
 
 Klicken Sie auf den Konfigurationsnamen, um ihn zu bearbeiten.
 
-Die Schaltflächen oben rechts auf der Seite sind „Wörterbuch" (zurück zur Wörterbuchübersicht), „Liste", „Neu erstellen", „Herunterladen" und „Hochladen" (öffnen die Download-Seite bzw. die Upload-Seite).
+Die Schaltflächen oben rechts auf der Seite sind „Wörterbuch“ (zurück zur Wörterbuchübersicht), „Liste“, „Neu erstellen“, „Herunterladen“ und „Hochladen“ (öffnen die Download-Seite bzw. die Upload-Seite).
 
 Konfigurationsmethode
 ---------------------
 
-Um die Synonym-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen".
+Um die Synonym-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 
@@ -53,7 +53,7 @@ Ziel
 ::::
 
 Erweitern Sie das in der Quelle eingegebene Wort mit dem Zielwort.
-Wenn Sie beispielsweise „TV" sowohl als „TV" als auch als „テレビ" behandeln möchten, geben Sie „TV" in der Quelle ein und „TV" und „テレビ" im Ziel.
+Wenn Sie beispielsweise „TV“ sowohl als „TV“ als auch als „テレビ“ behandeln möchten, geben Sie „TV“ in der Quelle ein und „TV“ und „テレビ“ im Ziel.
 
 .. note::
 
@@ -70,13 +70,13 @@ Upload
 
 Sie können im Synonym-Wörterbuchformat hochladen, das von Apache Lucene bereitgestellt wird.
 Da Synonyme eine Ersetzung einer Wortgruppe durch eine andere Wortgruppe darstellen, werden in der Wörterbuchbeschreibung Kommas (,) und Konvertierung (=>) verwendet.
-Um beispielsweise „TV" durch „テレビ" zu ersetzen, verwenden Sie => und schreiben wie folgt:
+Um beispielsweise „TV“ durch „テレビ“ zu ersetzen, verwenden Sie => und schreiben wie folgt:
 
 ::
 
     TV=>テレビ
 
-Um „fess" und „フェス" gleich zu behandeln, schreiben Sie wie folgt:
+Um „fess“ und „フェス“ gleich zu behandeln, schreiben Sie wie folgt:
 
 ::
 

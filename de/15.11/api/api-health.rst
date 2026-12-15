@@ -23,7 +23,7 @@ Der HTTP-Statuscode ist 200, wenn der Clusterstatus ``GREEN`` oder ``YELLOW`` is
 
 ``YELLOW`` wird zurückgegeben, wenn der Clusterstatus ``YELLOW`` ist, und auch dann, wenn der Clusterstatus ``GREEN`` ist, aber einer der Indizes von |Fess| oder der gesamte Cluster eine Sperre trägt, die Schreibzugriffe verweigert. OpenSearch setzt Indizes beispielsweise auf schreibgeschützt, wenn die Festplattenbelegung den Flood-Stage-Watermark überschreitet. Suchen funktionieren in diesem Zustand weiterhin, aber Crawling, Änderungen an den Einstellungen und Aktualisierungen des Index schlagen fehl. Indizes anderer Anwendungen, die sich den Cluster teilen, werden nicht berücksichtigt. Wenn die Sperren nicht gelesen werden können, bleibt der Status ``GREEN``. Da dieser Endpunkt ohne Authentifizierung aufgerufen werden kann, nennt die Antwort nicht den Grund für ``YELLOW``; ein Administrator sollte die Ursache auf der OpenSearch-Seite prüfen.
 
-Dieser Endpunkt hält die Envelope-Invariante ein: „``status >= 1`` ⇔ HTTP-Status ``>= 400``".
+Dieser Endpunkt hält die Envelope-Invariante ein: „``status >= 1`` ⇔ HTTP-Status ``>= 400``“.
 
 - Bei ``GREEN`` / ``YELLOW``: Gibt einen Erfolgs-Envelope (``status: 0``) mit ``engine`` zurück.
 - Bei ``RED``: Gibt einen Fehler-Envelope (``status: 9``, ``error.code: service_unavailable``) zurück und bettet den Engine-Schnappschuss unter ``error.details.engine`` ein (damit Überwachungswerkzeuge die Cluster-Metadaten auswerten können).

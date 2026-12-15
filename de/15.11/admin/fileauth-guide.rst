@@ -23,7 +23,7 @@ Klicken Sie auf den Konfigurationsnamen, um ihn zu bearbeiten.
 Konfiguration erstellen
 -----------------------
 
-Um die Dateiauthentifizierungskonfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen".
+Um die Dateiauthentifizierungskonfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 
@@ -40,7 +40,7 @@ Port
 ::::
 
 Geben Sie den Port der Site an, die Authentifizierung erfordert.
-Bleibt das Feld leer, zeigt die Liste „Beliebig" an. Die Bedeutung eines leeren Ports hängt vom Schema ab.
+Bleibt das Feld leer, zeigt die Liste „Beliebig“ an. Die Bedeutung eines leeren Ports hängt vom Schema ab.
 
 * FTP: Wird für URLs mit beliebigem Port verwendet (eine URL ohne Port gilt als Port 21).
 * Samba: Wird nur für URLs verwendet, die keinen Port enthalten (``smb://Server/Freigabe/``). Für eine URL mit Port, etwa ``smb://Server:445/Freigabe/``, wird sie nicht verwendet. Wenn Sie eine URL mit Port crawlen, geben Sie hier denselben Port an.
@@ -78,8 +78,8 @@ Geben Sie die Crawl-Konfiguration an, die diese Authentifizierungskonfiguration 
 Konfiguration löschen
 ---------------------
 
-Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen". Es wird ein Bestätigungsdialog angezeigt.
-Klicken Sie auf die Schaltfläche „Löschen", um die Konfiguration zu löschen.
+Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen“. Es wird ein Bestätigungsdialog angezeigt.
+Klicken Sie auf die Schaltfläche „Löschen“, um die Konfiguration zu löschen.
 
 .. |image0| image:: ../../../resources/images/de/15.11/admin/fileauth-1.png
 .. |image1| image:: ../../../resources/images/de/15.11/admin/fileauth-2.png

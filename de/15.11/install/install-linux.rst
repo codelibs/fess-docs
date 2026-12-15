@@ -100,7 +100,7 @@ Schritt 1: Installation von OpenSearch
        $ bin/fess-setup install opensearch
 
    ``bin/fess.in.sh`` findet ein so installiertes OpenSearch und setzt ``FESS_DICTIONARY_PATH``
-   selbst, sodass „Konfiguration von Fess" in Schritt 2 keine Änderung erfordert, solange OpenSearch
+   selbst, sodass „Konfiguration von Fess“ in Schritt 2 keine Änderung erfordert, solange OpenSearch
    auf demselben Host läuft. Der Befehl gibt die hinzugefügten Einstellungen aus und ob
    ``bin/fess.in.sh`` die Installation findet. Lesen Sie die Warnung in Schritt 3, bevor OpenSearch
    auf einer anderen Adresse als ``localhost`` lauscht.
@@ -121,7 +121,7 @@ Schritt 1: Installation von OpenSearch
        $ bin/fess-setup install opensearch-plugins --opensearch-home $(brew --prefix opensearch)
 
    Konfigurieren Sie dieses OpenSearch anschließend wie in Schritt 3, und setzen Sie
-   ``FESS_DICTIONARY_PATH`` wie unter „Konfiguration von Fess" in Schritt 2 beschrieben.
+   ``FESS_DICTIONARY_PATH`` wie unter „Konfiguration von Fess“ in Schritt 2 beschrieben.
 
 1. Download von OpenSearch
 

@@ -129,7 +129,7 @@ Diese Eigenschaft verhält sich wie folgt:
   vorangestelltem ``-Dfess.config.`` oder ``-Dfess.system.`` (etwa
   ``-Dfess.config.rank.fusion.searchers``) werden nicht erkannt.
 - Anstelle einer JVM-Option können Sie den Wert auch in der Verwaltungsoberfläche unter
-  „System > Allgemein" im Feld „Systemeigenschaft" als einzelne Zeile eintragen, etwa
+  „System > Allgemein“ im Feld „Systemeigenschaft“ als einzelne Zeile eintragen, etwa
   ``rank.fusion.searchers=default,semantic_chunk``. Beachten Sie jedoch, dass ein Wert in diesem
   Feld nur angewendet wird, wenn noch keine gleichnamige Systemeigenschaft gesetzt ist. Eine
   Angabe per ``-D`` hat also Vorrang, und um einen bereits angewendeten Wert zu ändern, ist ein
@@ -155,7 +155,7 @@ Diese Eigenschaft verhält sich wie folgt:
    Schlüsselwortsuchergebnisse (beim Start wird zwar eine Warnung protokolliert, aber der
    Ausschluss pro Anfrage selbst wird nur auf DEBUG-Ebene protokolliert). Wenn Ihre Konfiguration
    ``default,semantic`` angibt, entfernen Sie diese Einstellung entweder oder fügen Sie
-   ``semantic_chunk`` hinzu. Siehe „Migration von 15.7 oder früheren Versionen" in
+   ``semantic_chunk`` hinzu. Siehe „Migration von 15.7 oder früheren Versionen“ in
    :doc:`search-semantic` für Details.
 
 .. _rank-fusion-engine:
@@ -464,7 +464,7 @@ Suchergebnisse weichen von Erwartungen ab
 
 **Prüfpunkte**:
 
-1. Prüfen Sie das Feld ``searcher`` (siehe „Fusionsergebnisse überprüfen"). Enthält es bei allen
+1. Prüfen Sie das Feld ``searcher`` (siehe „Fusionsergebnisse überprüfen“). Enthält es bei allen
    Dokumenten nur ``["default"]``, liefert der semantische Sucher keine Ergebnisse.
 2. Prüfen Sie, ob die semantische Suche übersprungen wird. Neben Anfragen, die Suchsyntax wie
    Phrasen enthalten, liefert der semantische Sucher auch bei sortierten Suchen,
@@ -512,7 +512,7 @@ Speichermangel
 
 **Lösungen**:
 
-1. ``rank.fusion.window_size`` wie unter „Suche ist langsam" beschrieben reduzieren
+1. ``rank.fusion.window_size`` wie unter „Suche ist langsam“ beschrieben reduzieren
 2. JVM-Heap-Größe erhöhen
 
 Referenz

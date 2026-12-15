@@ -10,7 +10,7 @@ Die folgenden Zeichen haben in der Syntax der Suchanfrage eine besondere Bedeutu
 
 Diese Zeichen werden verwendet, um Suchfunktionen wie erforderliche/ausgeschlossene Begriffe (``+`` ``-``), boolesche Operatoren (``&&`` ``||`` ``!``), Gruppierung (``( )``), Bereichssuche (``[ ]`` ``{ }``), Boost-Suche (``^``), Phrasensuche (``"``), unscharfe Suche und Näherungssuche (``~``), Platzhaltersuche (``*`` ``?``) und Feldsuche (``:``) aufzurufen.
 
-Wird beispielsweise ein in einer URL oder einem Dateipfad enthaltenes „/" oder „:" oder ein in Programmcode enthaltenes „+" oder „-" unmaskiert als Suchbegriff verwendet, kann dies zu einem unerwarteten Suchergebnis führen.
+Wird beispielsweise ein in einer URL oder einem Dateipfad enthaltenes „/“ oder „:“ oder ein in Programmcode enthaltenes „+“ oder „-“ unmaskiert als Suchbegriff verwendet, kann dies zu einem unerwarteten Suchergebnis führen.
 
 Liste der Sonderzeichen und ihre Bedeutung
 --------------------------------------------
@@ -71,7 +71,7 @@ Um ein Sonderzeichen als literales Suchzeichen zu behandeln, verwenden Sie eine 
     aaa\/bbb
     "aaa/bbb"
 
-Möchten Sie beispielsweise „C++" als Suchbegriff verwenden, maskieren Sie es wie folgt:
+Möchten Sie beispielsweise „C++“ als Suchbegriff verwenden, maskieren Sie es wie folgt:
 
 ::
 

@@ -28,7 +28,7 @@ Klicken Sie auf den Konfigurationsnamen, um ihn zu bearbeiten.
 Konfiguration erstellen
 -----------------------
 
-Um die Label-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen".
+Um die Label-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 
@@ -63,7 +63,7 @@ Berechtigungen
 ::::::::::::::
 
 Geben Sie die Berechtigung für diese Konfiguration an.
-Um beispielsweise Suchergebnisse für Benutzer anzuzeigen, die zur Gruppe „developer" gehören, geben Sie {group}developer an.
+Um beispielsweise Suchergebnisse für Benutzer anzuzeigen, die zur Gruppe „developer“ gehören, geben Sie {group}developer an.
 Für Benutzerebene geben Sie {user}Benutzername an, für Rollenebene {role}Rollenname und für Gruppenebene {group}Gruppenname.
 
 Virtueller Host
@@ -77,7 +77,7 @@ Ein Label mit leerem Feld wird nicht angezeigt, wenn der Suchbildschirm über ei
 Bei einem Zugriff, der keinem virtuellen Host entspricht, werden unabhängig von diesem Feld alle Labels angezeigt.
 
 Pro Label kann nur ein virtueller Host angegeben werden.
-Um dasselbe Label auf mehreren virtuellen Hosts anzuzeigen, erstellen Sie für jeden virtuellen Host ein Label mit demselben Namen und Wert und tragen im Feld „Virtueller Host" jeweils dessen Namen ein.
+Um dasselbe Label auf mehreren virtuellen Hosts anzuzeigen, erstellen Sie für jeden virtuellen Host ein Label mit demselben Namen und Wert und tragen im Feld „Virtueller Host“ jeweils dessen Namen ein.
 Da der Wert gleich ist, grenzt jedes dieser Labels auf dieselben Dokumente ein.
 
 Sortierreihenfolge
@@ -88,8 +88,8 @@ Geben Sie die Anzeigereihenfolge der Labels an.
 Konfiguration löschen
 ---------------------
 
-Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen". Es wird ein Bestätigungsdialog angezeigt.
-Klicken Sie auf die Schaltfläche „Löschen", um die Konfiguration zu löschen.
+Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen“. Es wird ein Bestätigungsdialog angezeigt.
+Klicken Sie auf die Schaltfläche „Löschen“, um die Konfiguration zu löschen.
 
 .. |image0| image:: ../../../resources/images/de/15.11/admin/labeltype-1.png
 .. |image1| image:: ../../../resources/images/de/15.11/admin/labeltype-2.png

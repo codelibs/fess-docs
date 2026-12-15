@@ -685,7 +685,7 @@ und der Aufruf von ``/chat`` leitet zur Startseite zurück.
 3. Stimmt ``rag.llm.name`` mit dem installierten Plugin überein?
 
    - Standardwert ist ``ollama``. Ist nur das Gemini-Plugin installiert, muss explizit ``gemini`` (bzw. ``openai``) gesetzt werden
-   - Methode (a): ``rag.llm.name`` unter Administration > System > Allgemein (Abschnitt „KI-Suche") bearbeiten und speichern
+   - Methode (a): ``rag.llm.name`` unter Administration > System > Allgemein (Abschnitt „KI-Suche“) bearbeiten und speichern
    - Methode (b): ``-Dfess.system.rag.llm.name=gemini`` in ``FESS_JAVA_OPTS`` beim Start. Wirkt nur als initialer Default, bevor ein Wert in OpenSearch persistiert wurde
 
 4. Erscheint im Startprotokoll wiederholt ein WARN wie ``[LLM] LlmClient not found. componentName=ollamaLlmClient``?

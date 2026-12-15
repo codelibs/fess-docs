@@ -326,7 +326,7 @@ Speicherüberwachung und -Tuning
 Speichernutzung von Fess
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-Kann in der Verwaltungsoberfläche unter „Systeminformationen" überprüft werden.
+Kann in der Verwaltungsoberfläche unter „Systeminformationen“ überprüft werden.
 
 Oder verwenden Sie JVM-Überwachungstools:
 

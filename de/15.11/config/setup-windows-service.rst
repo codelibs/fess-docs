@@ -95,7 +95,7 @@ Dienstkonfiguration
 Beim manuellen Start des Dienstes starten Sie zuerst den OpenSearch-Dienst und dann den |Fess|-Dienst.
 Für den automatischen Start beim Systemstart werden Starttyp und Abhängigkeiten konfiguriert.
 
-1. Setzen Sie in den allgemeinen Diensteinstellungen den Starttyp auf „Automatisch (Verzögerter Start)".
+1. Setzen Sie in den allgemeinen Diensteinstellungen den Starttyp auf „Automatisch (Verzögerter Start)“.
 2. Dienstabhängigkeiten werden in der Registrierung konfiguriert.
 
 Fügen Sie im Registrierungs-Editor (regedit) den folgenden Schlüssel und Wert hinzu.
@@ -110,7 +110,7 @@ Fügen Sie im Registrierungs-Editor (regedit) den folgenden Schlüssel und Wert 
 Nach dem Hinzufügen wird opensearch-service-x64 in den Abhängigkeiten der |Fess|-Diensteigenschaften angezeigt.
 
 .. note::
-   Wenn Sie die Umgebungsvariable ``FESS_START_TYPE=auto`` vor ``service.bat install`` setzen, wird der Starttyp als „Automatisch" registriert. Da „Automatisch (Verzögerter Start)" und die Konfiguration von Abhängigkeiten über ``service.bat`` nicht möglich sind, führen Sie diese Einstellungen wie oben beschrieben durch.
+   Wenn Sie die Umgebungsvariable ``FESS_START_TYPE=auto`` vor ``service.bat install`` setzen, wird der Starttyp als „Automatisch“ registriert. Da „Automatisch (Verzögerter Start)“ und die Konfiguration von Abhängigkeiten über ``service.bat`` nicht möglich sind, führen Sie diese Einstellungen wie oben beschrieben durch.
 
 Dienstverwaltung
 ----------------

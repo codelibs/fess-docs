@@ -180,7 +180,7 @@ Response
 
    Die Response enthält die vom Server automatisch gesetzten Felder ``created_by``, ``created_time``,
    ``updated_by``, ``updated_time`` und ``version_no``.
-   ``version_no`` wird bei der Aktualisierung benötigt (siehe „Web-Crawl-Konfiguration aktualisieren" weiter unten).
+   ``version_no`` wird bei der Aktualisierung benötigt (siehe „Web-Crawl-Konfiguration aktualisieren“ weiter unten).
 
 Web-Crawl-Konfiguration erstellen
 ===================================

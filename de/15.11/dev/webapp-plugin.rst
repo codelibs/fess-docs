@@ -29,7 +29,7 @@ Grundstruktur
 Am Beispiel von
 `fess-webapp-example <https://github.com/codelibs/fess-webapp-example>`__,
 der Implementierungsvorlage für Webanwendungs-Plugins, besteht ein Plugin
-aus einer „Implementierungsklasse" und einer „DI-Registrierungsdatei":
+aus einer „Implementierungsklasse“ und einer „DI-Registrierungsdatei“:
 
 ::
 
@@ -151,7 +151,7 @@ Bei der Implementierung der Komponente wird für die Initialisierung
 
 .. tip::
 
-   Ziehen Sie zunächst dieses „Hinzufügen von Komponenten" in Betracht.
+   Ziehen Sie zunächst dieses „Hinzufügen von Komponenten“ in Betracht.
    Solange keine Kernfunktionen geändert werden müssen, ist dies sicherer
    und besser wartbar als ein Ersetzen.
 
@@ -312,13 +312,13 @@ Das Interface hat die folgenden Methoden:
 
 So verwenden Sie den Encoder:
 
-#. Legen Sie die JAR-Datei im Verzeichnis ``WEB-INF/plugin`` ab. Wie bei jedem Webanwendungs-Plugin benötigt das Manifest ``Fess-WebAppJar: true`` (siehe „pom.xml und Manifest"); ohne diesen Eintrag wird die Komponente nicht gefunden.
+#. Legen Sie die JAR-Datei im Verzeichnis ``WEB-INF/plugin`` ab. Wie bei jedem Webanwendungs-Plugin benötigt das Manifest ``Fess-WebAppJar: true`` (siehe „pom.xml und Manifest“); ohne diesen Eintrag wird die Komponente nicht gefunden.
 #. Setzen Sie ``app.password.algorithm`` in ``fess_config.properties`` auf die ID (``argon2`` für ``argon2PasswordEncoder``). Die ID muss in Kleinbuchstaben geschrieben sein und darf kein ``}`` enthalten. Neue und geänderte Passwörter werden danach mit diesem Encoder gehasht. Passwörter, die mit einer anderen ID oder als alter Hash ohne ID gespeichert sind, werden bei der nächsten erfolgreichen Anmeldung ihres Benutzers neu gehasht, solange ``app.password.upgrade.enabled`` den Wert ``true`` hat (Standard).
 
 Beachten Sie Folgendes:
 
 - Der Encoder ist ein Singleton, das von allen Threads gemeinsam genutzt wird, und muss daher threadsicher sein.
-- Die Längenbegrenzung gehört zum Encoder. Wenn ein Passwort festgelegt wird (Benutzerverwaltung, erzwungene Passwortänderung, ``/api/v2/auth/password`` und Admin-API), lehnt |Fess| ein Passwort ab, das länger ist als ``getMaxPasswordBytes()`` des Algorithmus aus ``app.password.algorithm``, mit „Das Passwort darf höchstens N Bytes lang sein."; bei ``0`` oder weniger wird nur ``password.max.length`` geprüft. Beim Prüfen eines gespeicherten Hashes wendet |Fess| keine Längenbegrenzung an; ob ein längeres Passwort passen darf, entscheidet ``matches``.
+- Die Längenbegrenzung gehört zum Encoder. Wenn ein Passwort festgelegt wird (Benutzerverwaltung, erzwungene Passwortänderung, ``/api/v2/auth/password`` und Admin-API), lehnt |Fess| ein Passwort ab, das länger ist als ``getMaxPasswordBytes()`` des Algorithmus aus ``app.password.algorithm``, mit „Das Passwort darf höchstens N Bytes lang sein.“; bei ``0`` oder weniger wird nur ``password.max.length`` geprüft. Beim Prüfen eines gespeicherten Hashes wendet |Fess| keine Längenbegrenzung an; ob ein längeres Passwort passen darf, entscheidet ``matches``.
 - Lassen Sie das Plugin installiert, solange Passwörter mit seiner ID gespeichert sind. Ohne die Komponente passt ein Hash mit dieser ID nie: Diese Benutzer können sich nicht anmelden, und ihre Hashes werden nicht neu berechnet.
 - Nennt ``app.password.algorithm`` eine ID ohne Komponente (zum Beispiel nach dem Entfernen der Plugin-JAR), startet |Fess| trotzdem, und Benutzer, deren Hash eine andere ID hat, können sich weiterhin anmelden, aber das Festlegen eines Passworts schlägt mit einem Fehler fehl, der ``app.password.algorithm`` nennt.
 

@@ -65,7 +65,7 @@ Grundstruktur
 
 Am Beispiel von `fess-ds-example <https://github.com/codelibs/fess-ds-example>`__,
 der Implementierungsvorlage für DataStore-Plugins, besteht ein Plugin aus
-einer „Implementierungsklasse" und einer „DI-Registrierungsdatei":
+einer „Implementierungsklasse“ und einer „DI-Registrierungsdatei“:
 
 ::
 
@@ -303,7 +303,7 @@ Installation
 
 1. **Über die Administrationsoberfläche**:
 
-   - Öffnen Sie „System" → „Plugin" → „Installieren".
+   - Öffnen Sie „System“ → „Plugin“ → „Installieren“.
    - Wählen Sie aus der Liste des Plugin-Repositorys aus, oder laden Sie die
      erstellte JAR-Datei hoch, um sie zu installieren.
 

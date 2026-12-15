@@ -31,7 +31,7 @@ Bei der SAML-Authentifizierung fungiert |Fess| als SP (Service Provider) und arb
    Unterstützt wird ausschließlich die SP-initiierte Anmeldung, die wie oben beschrieben am
    |Fess|-SSO-Endpunkt (``/sso/``) beginnt. |Fess| bindet jede SAML-Antwort an die ID der von ihm
    gesendeten AuthnRequest. Eine IdP-initiierte (unaufgeforderte) Antwort, etwa von einer
-   |Fess|-Kachel im Okta-Dashboard oder im Portal „Meine Apps" von Microsoft Entra ID, hat daher
+   |Fess|-Kachel im Okta-Dashboard oder im Portal „Meine Apps“ von Microsoft Entra ID, hat daher
    keine zugehörige AuthnRequest und wird abgelehnt. Wenn Sie auf der IdP-Seite eine Kachel
    anlegen, lassen Sie diese auf den |Fess|-Endpunkt ``/sso/`` verweisen.
 
@@ -79,7 +79,7 @@ Um die SAML-Authentifizierung zu aktivieren, fügen Sie die folgende Einstellung
     sso.type=saml
 
 .. note::
-   ``sso.type`` und die grundlegenden SAML-Einstellungen (IdP-Informationen, SP-Informationen, Benutzerattribut-Zuordnung) können auch über die Administrationsseite „System > Allgemein" konfiguriert werden.
+   ``sso.type`` und die grundlegenden SAML-Einstellungen (IdP-Informationen, SP-Informationen, Benutzerattribut-Zuordnung) können auch über die Administrationsseite „System > Allgemein“ konfiguriert werden.
    Im Admin-Bereich vorgenommene Änderungen werden in ``system.properties`` gespeichert und bleiben nach einem Neustart erhalten.
    Sicherheitseinstellungen wie Signierung/Verschlüsselung sowie das SP-Zertifikat und der private Schlüssel können jedoch nicht über die Administrationsseite konfiguriert werden und müssen direkt in ``system.properties`` eingetragen oder wie unten beschrieben angegeben werden.
 

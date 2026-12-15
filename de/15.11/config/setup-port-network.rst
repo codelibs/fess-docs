@@ -179,7 +179,7 @@ Um einen Proxy für die gesamte Fess-Anwendung (einschließlich SSO-Authentifizi
 .. note::
    Die Einstellungen ``http.proxy.*`` gelten nicht für die SSO-Authentifizierung usw.
    Um einen Proxy für die gesamte Fess-Anwendung einschließlich SSO-Authentifizierung (JVM-weite HTTP-Kommunikation) zu verwenden, setzen Sie die Umgebungsvariablen ``FESS_PROXY_HOST`` und ``FESS_PROXY_PORT``.
-   Einzelheiten siehe „Proxy-Konfiguration über Umgebungsvariablen" weiter unten.
+   Einzelheiten siehe „Proxy-Konfiguration über Umgebungsvariablen“ weiter unten.
 
 Proxy-Konfiguration über Umgebungsvariablen
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -315,7 +315,7 @@ Weitere Informationen finden Sie unter :doc:`security-virtual-host`.
 Grundkonfiguration
 ------------------
 
-Konfigurieren Sie virtuelle Hosts über die Verwaltungsoberfläche „System > Allgemein" (``virtual.host.headers``).
+Konfigurieren Sie virtuelle Hosts über die Verwaltungsoberfläche „System > Allgemein“ (``virtual.host.headers``).
 Geben Sie pro Zeile einen virtuellen Host im Format ``Host:Hostname[:Port]=VirtualHostName`` an.
 Der Standardwert ist leer (nicht gesetzt), und die Funktion für virtuelle Hosts ist deaktiviert.
 

@@ -214,7 +214,7 @@ Suchseite
 Die Fess-Suchseite wird angezeigt. Im Ausgangszustand werden keine Suchergebnisse angezeigt, da noch keine Crawl-Konfiguration vorgenommen wurde.
 
 Die Suchseite ist ``bootstrap``, das mit |Fess| mitgelieferte Theme. Um ihr Aussehen zu
-ändern, installieren Sie ein anderes Theme über „System" → „Theme" in der Verwaltungsseite oder mit
+ändern, installieren Sie ein anderes Theme über „System“ → „Theme“ in der Verwaltungsseite oder mit
 ``bin/fess-setup install theme <name>`` (siehe :doc:`fess-setup`), oder kopieren Sie das mitgelieferte
 Theme und ändern Sie die Kopie (siehe :ref:`theme-customize-bundled`).
 
@@ -246,7 +246,7 @@ Schritt 1: Änderung des Administratorpassworts
 Wenn Sie bei der ersten Anmeldung bereits ein neues Passwort festgelegt haben, können Sie diesen Schritt überspringen.
 
 1. Anmeldung in der Verwaltungsseite (http://localhost:8080/admin)
-2. Klicken Sie im linken Menü auf „Benutzer" → „Benutzer"
+2. Klicken Sie im linken Menü auf „Benutzer“ → „Benutzer“
 3. Klicken Sie auf den Benutzer ``admin``
 4. Geben Sie ein neues Passwort in das Feld [Passwort] ein
 5. Geben Sie dasselbe Passwort erneut in das Feld [Passwort (bestätigen)] ein
@@ -267,8 +267,8 @@ Schritt 2: Erstellung der Crawl-Konfiguration
 
 Erstellen Sie eine Konfiguration zum Crawling der zu durchsuchenden Websites oder Dateisysteme.
 
-1. Klicken Sie im linken Menü auf „Crawler" → „Web"
-2. Klicken Sie auf die Schaltfläche „Neu erstellen"
+1. Klicken Sie im linken Menü auf „Crawler“ → „Web“
+2. Klicken Sie auf die Schaltfläche „Neu erstellen“
 3. Geben Sie die erforderlichen Informationen ein:
 
    - **Name**: Name der Crawl-Konfiguration (z.B.: Firmen-Website)
@@ -281,13 +281,13 @@ Erstellen Sie eine Konfiguration zum Crawling der zu durchsuchenden Websites ode
       Andere Felder (wie Benutzeragent, Anzahl der Threads und Tiefe) verwenden
       ihre Standardwerte, wenn sie leer gelassen werden.
 
-4. Klicken Sie auf die Schaltfläche „Erstellen"
+4. Klicken Sie auf die Schaltfläche „Erstellen“
 
 Schritt 3: Ausführung des Crawls
 ---------------------------------
 
 1. Klicken Sie im linken Menü auf [System] → [Scheduler]
-2. Öffnen Sie den Job [Default Crawler] und klicken Sie auf die Schaltfläche „Jetzt starten"
+2. Öffnen Sie den Job [Default Crawler] und klicken Sie auf die Schaltfläche „Jetzt starten“
 3. Warten Sie, bis der Crawl abgeschlossen ist (Fortschritt kann im Dashboard überprüft werden)
 
 Schritt 4: Überprüfung der Suche

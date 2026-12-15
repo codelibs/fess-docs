@@ -17,20 +17,20 @@ Um die Übersichtsseite der installierten Plugins zu öffnen, klicken Sie im lin
 
 |image0|
 
-Klicken Sie zum Deinstallieren auf die Schaltfläche „Löschen".
+Klicken Sie zum Deinstallieren auf die Schaltfläche „Löschen“.
 
 Installation
 ------------
 
-Um ein neues Plugin zu installieren, klicken Sie auf die Schaltfläche „Installieren".
+Um ein neues Plugin zu installieren, klicken Sie auf die Schaltfläche „Installieren“.
 
 |image1|
 
-Wählen Sie im Dropdown-Menü auf der Registerkarte „Remote" das zu installierende Plugin aus und klicken Sie auf die Schaltfläche „Installieren", um die Installation zu starten.
-Das Dropdown-Menü listet die Plugins aus den Plugin-Repositorys (``plugin.repositories``) auf. Sind diese nicht erreichbar, wird „Keine verfügbaren Plugins gefunden." angezeigt.
+Wählen Sie im Dropdown-Menü auf der Registerkarte „Remote“ das zu installierende Plugin aus und klicken Sie auf die Schaltfläche „Installieren“, um die Installation zu starten.
+Das Dropdown-Menü listet die Plugins aus den Plugin-Repositorys (``plugin.repositories``) auf. Sind diese nicht erreichbar, wird „Keine verfügbaren Plugins gefunden.“ angezeigt.
 
-Um eine vorhandene JAR-Datei zu installieren, wählen Sie sie auf der Registerkarte „Lokal" unter „Jar-Datei" aus und klicken Sie auf die Schaltfläche „Installieren". Es werden nur Dateien mit der Endung ``.jar`` akzeptiert.
-Lassen Sie dabei das Dropdown-Menü auf der Registerkarte „Remote" auf dem ersten Eintrag (``-``); ist dort ein anderes Plugin ausgewählt, wird stattdessen dieses installiert.
+Um eine vorhandene JAR-Datei zu installieren, wählen Sie sie auf der Registerkarte „Lokal“ unter „Jar-Datei“ aus und klicken Sie auf die Schaltfläche „Installieren“. Es werden nur Dateien mit der Endung ``.jar`` akzeptiert.
+Lassen Sie dabei das Dropdown-Menü auf der Registerkarte „Remote“ auf dem ersten Eintrag (``-``); ist dort ein anderes Plugin ausgewählt, wird stattdessen dieses installiert.
 Wie Sie Plugins ohne Internetzugang installieren, lesen Sie unter :ref:`fess-setup-offline`.
 
 Starten Sie |Fess| nach der Installation eines Plugins neu.

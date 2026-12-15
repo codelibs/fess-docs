@@ -65,7 +65,7 @@ Wenn virtuelle Hosts konfiguriert sind, folgen Tags wie die Tag-Facette dem virt
 - Ein Tag speichert den virtuellen Host der Anfrage, die es erstellt hat.
 - Bei einer Anfrage, die zu einem virtuellen Host passt, listen ``GET /api/v2/tags`` und das Feld ``addable`` der Dokument-Tag-Endpunkte nur die Tags des Aufrufers dieses virtuellen Hosts auf. Ein Tag eines anderen virtuellen Hosts oder ein Tag ohne virtuellen Host wird nicht aufgelistet. Es umzubenennen, zu löschen oder per ``id`` auf ein Dokument zu setzen, ergibt ``not_found`` (404). Es per ``name`` auf ein Dokument zu setzen, ergibt ``conflict`` (409), weil ein Aufrufer über alle virtuellen Hosts hinweg nur ein Tag je Name hat. Eine Anfrage, die zu keinem virtuellen Host passt, sieht alle Tags.
 - Ein Tag eines virtuellen Hosts wird nur dann auf ein Dokument gesetzt, wenn die Crawl-Einstellungen des Dokuments diesen virtuellen Host enthalten. Das gilt, wenn das Dokument erneut indiziert wird, wenn der Job ``tag_updater`` läuft und wenn das Tag auf das Dokument gesetzt wird. Ein Tag ohne virtuellen Host und ein Dokument ohne virtuellen Host sind nicht eingeschränkt.
-- Ein Administrator kann den virtuellen Host eines Tags ändern oder das Tag auf dem Bildschirm „Tag" löschen (siehe :doc:`../admin/tagtype-guide`).
+- Ein Administrator kann den virtuellen Host eines Tags ändern oder das Tag auf dem Bildschirm „Tag“ löschen (siehe :doc:`../admin/tagtype-guide`).
 
 Tags in der Suche
 =================

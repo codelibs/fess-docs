@@ -9,7 +9,7 @@ Sie können Wörter verwalten, die von der Stemming-Verarbeitung ausgeschlossen 
 Da die Stemming-Verarbeitung grundsätzlich regelbasiert ist, kann eine unbeabsichtigte Normalisierung auftreten.
 Beispielsweise wird das Wort Maine (Name eines US-Bundesstaates) zu main normalisiert.
 
-Damit dieses Wort unverändert durchsuchbar bleibt, registrieren Sie ``maine`` (Wörter werden in Kleinbuchstaben geschrieben; Einzelheiten siehe „Konfigurationsparameter").
+Damit dieses Wort unverändert durchsuchbar bleibt, registrieren Sie ``maine`` (Wörter werden in Kleinbuchstaben geschrieben; Einzelheiten siehe „Konfigurationsparameter“).
 
 Die Liste zeigt je Sprache ein Wörterbuch (``en/protwords.txt``, ``de/protwords.txt`` usw.). Wählen Sie das Wörterbuch aus, das zur Sprache des Wortes passt, und bearbeiten Sie es. Welches Wörterbuch auf welche Felder wirkt, steht unter :doc:`dict-guide`.
 Das Speichern allein wirkt sich noch nicht auf die Suche aus. Wie Sie eine Änderung übernehmen, steht unter :ref:`dict-apply-changes`.
@@ -26,12 +26,12 @@ Um die Protwords-Konfigurationsübersichtsseite zu öffnen, wählen Sie im linke
 
 Klicken Sie auf den Konfigurationsnamen, um ihn zu bearbeiten.
 
-Die Schaltflächen oben rechts auf der Seite sind „Wörterbuch" (zurück zur Wörterbuchübersicht), „Liste", „Neu erstellen", „Herunterladen" und „Hochladen" (öffnen die Download-Seite bzw. die Upload-Seite).
+Die Schaltflächen oben rechts auf der Seite sind „Wörterbuch“ (zurück zur Wörterbuchübersicht), „Liste“, „Neu erstellen“, „Herunterladen“ und „Hochladen“ (öffnen die Download-Seite bzw. die Upload-Seite).
 
 Konfigurationsmethode
 ---------------------
 
-Um die Protwords-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen".
+Um die Protwords-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 

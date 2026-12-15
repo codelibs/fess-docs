@@ -39,7 +39,7 @@ Die LDAP-Konfiguration von |Fess| wird je nach Verwendungszweck an zwei Stellen 
 
 Verbindungs- und Authentifizierungseinstellungen (Verwaltungsoberfläche / ``system.properties``)
    Dies sind Einstellungen für die Verbindung zum LDAP-Server und die Anmeldeauthentifizierung.
-   Sie können im Abschnitt „LDAP" auf der Seite **„System > Allgemein"** der Verwaltungsoberfläche
+   Sie können im Abschnitt „LDAP“ auf der Seite **„System > Allgemein“** der Verwaltungsoberfläche
    konfiguriert werden und werden in ``app/WEB-INF/conf/system.properties`` gespeichert.
 
 LDAP-Verwaltungsfunktionen und Verhaltenseinstellungen (``fess_config.properties``)
@@ -51,14 +51,14 @@ LDAP-Verwaltungsfunktionen und Verhaltenseinstellungen (``fess_config.properties
 .. note::
 
    Wenn Sie ausschließlich die Anmeldeauthentifizierung verwenden möchten, genügen die
-   „Verbindungs- und Authentifizierungseinstellungen". Die „LDAP-Verwaltungsfunktion"
+   „Verbindungs- und Authentifizierungseinstellungen“. Die „LDAP-Verwaltungsfunktion“
    (``ldap.admin.enabled``) ist nur erforderlich, wenn Sie LDAP-Benutzer, -Rollen oder
    -Gruppen über die Verwaltungsoberfläche erstellen, aktualisieren oder löschen möchten.
 
 Verbindungs- und Authentifizierungseinstellungen
 ================================================
 
-Diese Einstellungen können im Abschnitt „LDAP" unter „System > Allgemein" der
+Diese Einstellungen können im Abschnitt „LDAP“ unter „System > Allgemein“ der
 Verwaltungsoberfläche konfiguriert werden und werden in
 ``app/WEB-INF/conf/system.properties`` gespeichert. Sie können die Datei auch direkt
 bearbeiten.

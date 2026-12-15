@@ -25,7 +25,7 @@ Klicken Sie auf den Konfigurationsnamen, um ihn zu bearbeiten.
 Konfiguration erstellen
 -----------------------
 
-Um die Datenspeicherkonfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen".
+Um die Datenspeicherkonfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 
@@ -91,7 +91,7 @@ Berechtigungen
 ::::::::::::::
 
 Geben Sie die Berechtigung für diese Konfiguration an.
-Um beispielsweise Suchergebnisse für Benutzer anzuzeigen, die zur Gruppe „developer" gehören, geben Sie {group}developer an.
+Um beispielsweise Suchergebnisse für Benutzer anzuzeigen, die zur Gruppe „developer“ gehören, geben Sie {group}developer an.
 Für Benutzerebene geben Sie {user}Benutzername an, für Rollenebene {role}Rollenname und für Gruppenebene {group}Gruppenname.
 Stellen Sie einem Eintrag ``(deny)`` voran, z. B. ``(deny){role}Rollenname``, um den Zugriff zu verweigern. Ab 15.10 werden beim Speichern folgende Einträge mit einem Fehler abgelehnt: Leerzeichen (auch ein Leerzeichen in Vollbreite oder ein geschütztes Leerzeichen) direkt nach ``(allow)`` / ``(deny)`` oder am Zeilenanfang vor ``{user}``, ``{group}`` oder ``{role}``; ``(deny)``, ``{role}`` und Ähnliches, das mit Zeichen in Vollbreite eingegeben wurde; sowie ein unsichtbares Zeichen (z. B. ein Zero-Width-Space oder eine Byte-Order-Mark) am Anfang eines Eintrags oder direkt nach ``(allow)`` / ``(deny)``. Wenn ein mit einer früheren Version gespeicherter Wert eine dieser Formen enthält, geben Sie ihn erneut ein. Einzelheiten finden Sie unter :doc:`../config/security-role`.
 
@@ -114,8 +114,8 @@ Sie können eine Beschreibung eingeben.
 Konfiguration löschen
 ---------------------
 
-Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen". Es wird ein Bestätigungsdialog angezeigt.
-Klicken Sie auf die Schaltfläche „Löschen", um die Konfiguration zu löschen.
+Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen“. Es wird ein Bestätigungsdialog angezeigt.
+Klicken Sie auf die Schaltfläche „Löschen“, um die Konfiguration zu löschen.
 
 .. note::
 
@@ -168,7 +168,7 @@ Ein Beispiel für die Parameterkonfiguration ist wie folgt:
     password=fuga
     sql=select * from doc
 
-Parameter haben das Format „Schlüssel=Wert". Die Schlüsselerklärungen sind wie folgt:
+Parameter haben das Format „Schlüssel=Wert“. Die Schlüsselerklärungen sind wie folgt:
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -208,7 +208,7 @@ Ein Beispiel für die Skriptkonfiguration ist wie folgt:
     latitude=latitude
     longitude=longitude
 
-Parameter haben das Format „Schlüssel=Wert". Die Schlüsselerklärungen sind wie folgt:
+Parameter haben das Format „Schlüssel=Wert“. Die Schlüsselerklärungen sind wie folgt:
 
 Die Werte werden in der Syntax der mit ``script_type`` ausgewählten Skript-Engine geschrieben.
 Schließen Sie Zeichenketten in doppelte Anführungszeichen ein. Durch Zugriff auf den Datenbank-Spaltennamen wird der entsprechende Wert abgerufen.
@@ -276,7 +276,7 @@ Ein Beispiel für die Parameterkonfiguration ist wie folgt:
     directories=/home/taro/csv
     fileEncoding=Shift_JIS
 
-Parameter haben das Format „Schlüssel=Wert". Die Schlüsselerklärungen sind wie folgt:
+Parameter haben das Format „Schlüssel=Wert“. Die Schlüsselerklärungen sind wie folgt:
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -312,7 +312,7 @@ Ein Beispiel für die Skriptkonfiguration ist wie folgt:
     content_length=cell3.length()
     last_modified=new java.util.Date()
 
-Parameter haben das Format „Schlüssel=Wert".
+Parameter haben das Format „Schlüssel=Wert“.
 Die Schlüssel sind dieselben wie beim Datenbank-Crawling.
 Daten in CSV-Dateien werden in cell[Nummer] gespeichert (Nummern beginnen bei 1).
 Wenn keine Daten in einer CSV-Zelle vorhanden sind, kann der Wert null sein.
@@ -339,7 +339,7 @@ Erstellen Sie beispielsweise eine test.csv-Datei im Verzeichnis /home/taro/csv m
 Die Dateikodierung sollte Shift_JIS sein.
 
 Pfade werden in derselben Notation wie bei der Angabe von Crawl-Zielpfaden beim Datei-Crawling beschrieben.
-Geben Sie wie folgt „file:/[Pfad]" oder „smb://[Pfad]" an:
+Geben Sie wie folgt „file:/[Pfad]“ oder „smb://[Pfad]“ an:
 
 ::
 
@@ -365,7 +365,7 @@ Ein Beispiel für die Parameterkonfiguration ist wie folgt:
     directories=/home/taro/csv
     fileEncoding=Shift_JIS
 
-Parameter haben das Format „Schlüssel=Wert". Die Schlüsselerklärungen sind wie folgt:
+Parameter haben das Format „Schlüssel=Wert“. Die Schlüsselerklärungen sind wie folgt:
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -391,7 +391,7 @@ Ein Beispiel für die Skriptkonfiguration ist wie folgt:
     event_type=cell1
     url=cell2
 
-Parameter haben das Format „Schlüssel=Wert".
+Parameter haben das Format „Schlüssel=Wert“.
 Die Schlüssel sind dieselben wie beim Datenbank-Crawling.
 
 Wenn für das Crawl-Ziel eine Authentifizierung erforderlich ist, müssen auch folgende Einstellungen konfiguriert werden:

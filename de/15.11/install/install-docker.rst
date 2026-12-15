@@ -264,7 +264,7 @@ Beispiel für die Verwendung von Ollama::
 
 .. tip::
 
-   Nach dem Start können Sie im Verwaltungsbildschirm unter „System > Allgemein" den verwendeten LLM-Anbieter (``rag.llm.name``)
+   Nach dem Start können Sie im Verwaltungsbildschirm unter „System > Allgemein“ den verwendeten LLM-Anbieter (``rag.llm.name``)
    und anbieterspezifische Einstellungen ändern. Diese Änderungen werden jedoch in einer Konfigurationsdatei innerhalb des Containers gespeichert
    und gehen daher verloren, wenn der Container neu erstellt wird (``docker compose down`` gefolgt von ``up``).
    Um die Einstellungen dauerhaft zu speichern, geben Sie sie wie in den obigen Beispielen über ``FESS_JAVA_OPTS`` in der Compose-Datei an.
@@ -405,7 +405,7 @@ Verwenden Sie stattdessen das Override-Verzeichnis ``/opt/fess``, das an den Anf
    Property-Dateien werden dateiweise geladen und nicht Eintrag für Eintrag zusammengeführt.
    Ein Eintrag, der in Ihrer Datei fehlt, führt nicht zu einem Fehler: |Fess| verwendet den mit seiner Version ausgelieferten Standardwert und schreibt pro Eintrag eine Warnung ins Protokoll.
    Eine Datei, die nur die zu ändernden Einträge enthält, funktioniert daher. Um die Warnungen zu vermeiden, gehen Sie wie in Schritt 2 von der vollständigen Datei aus.
-   Wenn Sie nur einzelne Einträge ändern möchten, verwenden Sie die im Folgenden beschriebene „Methode 2".
+   Wenn Sie nur einzelne Einträge ändern möchten, verwenden Sie die im Folgenden beschriebene „Methode 2“.
    Ist ein Eintrag sowohl in dieser Datei als auch mit ``-Dfess.config.`` (Methode 2) gesetzt, gilt der mit ``-D`` gesetzte Wert.
 
 Methode 2: Konfiguration über Systemeigenschaften

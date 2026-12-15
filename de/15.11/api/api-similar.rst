@@ -12,7 +12,7 @@ Die Basis-URL lautet ``http://<Server Name>/api/v2/`` (Beispiel für eine lokale
 
 .. note::
 
-   Diese API findet Kopien und nahezu identische Dokumente. Dokumente, die lediglich dasselbe Thema behandeln, findet sie nicht (siehe „Welche Dokumente zurückgegeben werden" weiter unten).
+   Diese API findet Kopien und nahezu identische Dokumente. Dokumente, die lediglich dasselbe Thema behandeln, findet sie nicht (siehe „Welche Dokumente zurückgegeben werden“ weiter unten).
 
 Ähnliche Dokumente abrufen
 ==========================
@@ -25,7 +25,7 @@ HTTP-Methode        GET
 Endpunkt            ``/api/v2/documents/{docId}/similar``
 ==================  ====================================================
 
-Gibt die Dokumente zurück, die dieselbe Inhaltssignatur wie das Dokument ``docId`` haben. So kann ein Client neben einem Treffer einen Link „Ähnliche Dokumente" anbieten.
+Gibt die Dokumente zurück, die dieselbe Inhaltssignatur wie das Dokument ``docId`` haben. So kann ein Client neben einem Treffer einen Link „Ähnliche Dokumente“ anbieten.
 
 - Die API ist standardmäßig deaktiviert. Um sie zu verwenden, setzen Sie ``api.search.similar=true`` in ``fess_config.properties`` und starten |Fess| neu. Solange sie deaktiviert ist, antwortet sie mit ``invalid_request`` (400). ``features.similar_documents`` von ``/api/v2/ui/config`` gibt an, ob sie aktiviert ist.
 - Für das angegebene Dokument und für die zurückgegebenen Dokumente gelten derselbe Rollenfilter, Filter für virtuelle Hosts und dieselbe zusätzliche Abfrage wie bei ``/api/v2/search``. Ein nicht vorhandenes Dokument und ein für den Aufrufer nicht sichtbares Dokument liefern beide ``not_found`` (404). Das angegebene Dokument selbst und jedes andere Dokument mit derselben URL werden nie zurückgegeben.
@@ -135,7 +135,7 @@ Fehlerantwort
    * - 400 Bad Request
      - ``docId`` entspricht nicht dem Muster, oder ``num`` ist ``0`` oder kleiner.
    * - 401 Unauthorized
-     - Eine Authentifizierung ist erforderlich (die Einstellung „Anmeldung erforderlich" ist aktiviert und der Aufrufer anonym, oder die Anfrage enthält ein nicht registriertes oder abgelaufenes Zugriffstoken).
+     - Eine Authentifizierung ist erforderlich (die Einstellung „Anmeldung erforderlich“ ist aktiviert und der Aufrufer anonym, oder die Anfrage enthält ein nicht registriertes oder abgelaufenes Zugriffstoken).
    * - 404 Not Found
      - Das angegebene Dokument existiert nicht oder ist für den Aufrufer nicht sichtbar (``not_found``).
    * - 405 Method Not Allowed

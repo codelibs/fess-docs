@@ -178,7 +178,7 @@ Response
 
    Die Response enthält die vom Server automatisch gesetzten Felder ``created_by``, ``created_time``,
    ``updated_by``, ``updated_time`` und ``version_no``.
-   ``version_no`` wird bei der Aktualisierung benötigt (siehe „Datei-Crawl-Konfiguration aktualisieren" weiter unten).
+   ``version_no`` wird bei der Aktualisierung benötigt (siehe „Datei-Crawl-Konfiguration aktualisieren“ weiter unten).
 
 Datei-Crawl-Konfiguration erstellen
 =====================================
@@ -402,7 +402,7 @@ Für ``paths`` können folgende Protokolle verwendet werden (die unterstützten 
 .. note::
 
    Anmeldeinformationen (Benutzername und Passwort) für SMB/CIFS oder FTP sollten nicht in den Pfad eingebettet werden.
-   Konfigurieren Sie diese stattdessen in der „Datei-Authentifizierung"-Einstellung. Details finden Sie unter :doc:`../../admin/fileauth-guide`.
+   Konfigurieren Sie diese stattdessen in der „Datei-Authentifizierung“-Einstellung. Details finden Sie unter :doc:`../../admin/fileauth-guide`.
 
 Verwendungsbeispiele
 ====================
@@ -453,7 +453,7 @@ Crawl-Konfiguration für SMB-Freigaben
 .. note::
 
    Falls für den Zugriff auf die SMB-Freigabe eine Authentifizierung erforderlich ist, registrieren Sie
-   vorab die Anmeldeinformationen für den Ziel-Host in der „Datei-Authentifizierung"-Einstellung.
+   vorab die Anmeldeinformationen für den Ziel-Host in der „Datei-Authentifizierung“-Einstellung.
 
 Referenzinformationen
 =====================

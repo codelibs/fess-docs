@@ -15,7 +15,7 @@ Standardverhalten
 -----------------
 
 Der Standardwert von ``query.track.total.hits`` ist ``10000``.
-Wenn Suchergebnisse 10.000 Treffer überschreiten, wird auf dem Suchergebnisbildschirm als Trefferzahl „über 10.000" angezeigt.
+Wenn Suchergebnisse 10.000 Treffer überschreiten, wird auf dem Suchergebnisbildschirm als Trefferzahl „über 10.000“ angezeigt.
 Dies ist die Standardeinstellung, bei der OpenSearch die Obergrenze für die genaue Gesamttrefferanzahl auf den Wert von ``query.track.total.hits`` begrenzt, um die Leistungsauswirkungen bei umfangreichen Suchen zu reduzieren.
 
 Suchbeispiel
@@ -34,7 +34,7 @@ Um die genaue Trefferzahl bis zu einer größeren Anzahl anzuzeigen, ändern Sie
     query.track.total.hits=100000
 
 Mit obiger Einstellung können Sie die genaue Trefferzahl bis zu maximal 100.000 Treffern abrufen.
-Der Schwellenwert, ab dem die Anzeige „über N" erscheint, ändert sich ebenfalls in Abhängigkeit von diesem Konfigurationswert.
+Der Schwellenwert, ab dem die Anzeige „über N“ erscheint, ändert sich ebenfalls in Abhängigkeit von diesem Konfigurationswert.
 Beachten Sie jedoch, dass große Werte die Leistung beeinträchtigen können.
 
 .. warning::
@@ -54,7 +54,7 @@ Bei Eingabe mehrerer Schlüsselwörter wird eine UND-Suche ausgeführt.
 
     Suche Engine
 
-Im obigen Beispiel werden Dokumente gesucht, die sowohl „Suche" als auch „Engine" enthalten.
+Im obigen Beispiel werden Dokumente gesucht, die sowohl „Suche“ als auch „Engine“ enthalten.
 
 ODER-Suche
 ----------

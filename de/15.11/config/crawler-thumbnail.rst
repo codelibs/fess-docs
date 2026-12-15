@@ -256,7 +256,7 @@ Die folgenden Optionen können in ``app/WEB-INF/classes/fess_config.properties``
     thumbnail.system.monitor.interval=60
 
 .. note::
-   Die folgenden Eigenschaften werden in der Verwaltungsoberfläche unter „Allgemein" oder in ``system.properties`` konfiguriert, nicht in ``fess_config.properties``.
+   Die folgenden Eigenschaften werden in der Verwaltungsoberfläche unter „Allgemein“ oder in ``system.properties`` konfiguriert, nicht in ``fess_config.properties``.
 
 ::
 

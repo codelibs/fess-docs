@@ -10,7 +10,7 @@ Die Assistentenseite bietet ein einfaches Setup-Tool zum Registrieren von Crawl-
 Einfache Einrichtung
 --------------------
 
-Diese Seite ist die Startseite zum Registrieren von Crawl-Konfigurationen. Klicken Sie auf die Schaltfläche „Einrichtung starten", um die Seite für die Crawl-Konfiguration zu öffnen.
+Diese Seite ist die Startseite zum Registrieren von Crawl-Konfigurationen. Klicken Sie auf die Schaltfläche „Einrichtung starten“, um die Seite für die Crawl-Konfiguration zu öffnen.
 
 |image0|
 
@@ -47,14 +47,14 @@ Legen Sie die Tiefe beim Verfolgen von Links fest, die in gecrawlten Dokumenten 
 Schaltflächen
 :::::::::::::
 
-- **Erstellen**: Registriert die Crawl-Konfiguration und wechselt zur Seite „Crawling starten".
+- **Erstellen**: Registriert die Crawl-Konfiguration und wechselt zur Seite „Crawling starten“.
 - **Kontinuierlich erstellen**: Registriert die Crawl-Konfiguration und kehrt zu diesem Formular zurück, sodass Sie eine weitere registrieren können.
-- **Abbrechen**: Kehrt ohne Registrierung zur Seite „Einfache Einrichtung" zurück.
+- **Abbrechen**: Kehrt ohne Registrierung zur Seite „Einfache Einrichtung“ zurück.
 
 Crawler
 -------
 
-Um den |Fess| Crawler zu starten, klicken Sie auf die Schaltfläche „Crawling starten". Wenn Sie noch nicht crawlen möchten, klicken Sie auf die Schaltfläche „Überspringen".
+Um den |Fess| Crawler zu starten, klicken Sie auf die Schaltfläche „Crawling starten“. Wenn Sie noch nicht crawlen möchten, klicken Sie auf die Schaltfläche „Überspringen“.
 
 |image2|
 

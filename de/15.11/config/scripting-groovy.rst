@@ -219,7 +219,7 @@ Durch Übergabe von ``executor`` an die ``execute()``-Methode des Jobs wird die 
 .. note::
    Ein geplantes Aufgaben-Skript wird als vollständiges Groovy-Skript in einem einzigen Durchlauf ausgewertet.
    Daher können Sie im Gegensatz zu Datenspeicher-Skripten ``import``-Anweisungen, mehrzeilige ``def``-Deklarationen und mehrzeilige Kontrollstrukturen verwenden.
-   Die nachfolgenden Beispiele unter „Java-Klassen verwenden", „Zugriff auf Fess-Komponenten", „Fehlerbehandlung" und „Debugging und Protokollausgabe" setzen ebenfalls diesen vollständigen Skript-Kontext voraus.
+   Die nachfolgenden Beispiele unter „Java-Klassen verwenden“, „Zugriff auf Fess-Komponenten“, „Fehlerbehandlung“ und „Debugging und Protokollausgabe“ setzen ebenfalls diesen vollständigen Skript-Kontext voraus.
 
 Crawl-Aufgabe ausführen
 ------------------------

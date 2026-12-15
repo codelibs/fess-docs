@@ -56,7 +56,7 @@ Plugin-Installation
 ===================
 
 Die Bedrock-Integration wird als Plugin ``fess-llm-bedrock`` bereitgestellt.
-Installieren Sie es in der Administrationsoberfläche unter „System" > „Plugin" oder legen Sie die JAR-Datei manuell ab und starten Sie |Fess| neu.
+Installieren Sie es in der Administrationsoberfläche unter „System“ > „Plugin“ oder legen Sie die JAR-Datei manuell ab und starten Sie |Fess| neu.
 
 ::
 
