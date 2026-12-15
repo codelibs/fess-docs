@@ -42,7 +42,7 @@ HTTP 상태 코드)에 대해서는 :doc:`api-admin-overview` 를 참조하십�
      - 액세스 토큰 조회
    * - POST
      - /setting
-     - 액세스 토큰 만들기
+     - 액세스 토큰 생성
    * - PUT
      - /setting
      - 액세스 토큰 업데이트
@@ -154,7 +154,7 @@ HTTP 상태 코드)에 대해서는 :doc:`api-admin-overview` 를 참조하십�
       }
     }
 
-액세스 토큰 만들기
+액세스 토큰 생성
 ====================
 
 요청
@@ -303,7 +303,7 @@ HTTP 상태 코드)에 대해서는 :doc:`api-admin-overview` 를 참조하십�
 사용 예
 ========
 
-API 토큰 만들기
+API 토큰 생성
 ---------------
 
 .. code-block:: bash

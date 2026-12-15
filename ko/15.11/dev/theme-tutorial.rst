@@ -261,7 +261,7 @@ CSRF 토큰
 
 - ``GET /api/v2/ui/config`` 의 ``login_required`` 가 ``true`` 이면 로그인하지 않은 사용자에게 로그인 폼을 표시합니다.
 - 검색 등의 API 가 ``401 auth_required`` 를 반환했을 때도 로그인을 요청합니다. 입력한 비밀번호가 틀린 경우에도 ``auth_required`` 가 됩니다.
-- ``features.login_link`` 가 ``false`` 가 아니면 로그인 조작을 표시합니다. SSO 가 활성화된 환경에서는 값이 문자열 ``sso/`` 이므로, 로그인 폼을 여는 대신 그곳으로 이동합니다.
+- ``features.login_link`` 가 ``false`` 가 아니면 로그인 링크를 표시합니다. SSO 가 활성화된 환경에서는 값이 문자열 ``sso/`` 이므로, 로그인 폼을 여는 대신 그곳으로 이동합니다.
 - ``features.sso_enabled`` 가 ``true`` 인 환경에서 로그인이 필요해지면 번들 테마도 ``sso/`` 로 이동합니다. 위의 예제는 SSO 를 지원하지 않습니다.
 
 비밀번호 변경
@@ -278,7 +278,7 @@ LDAP 사용자는 응답에 ``password_change_required`` 가 붙을 뿐 제한�
 봇 챌린지
 ---------
 
-봇 챌린지(Experimental, 기본값은 비활성화. :doc:`../config/bot-challenge` 참조)를 활성화하면, 통행증이 없는 브라우저에는 검색 페이지 대신 챌린지 페이지가 표시됩니다. 테마에서 필요한 것은 API 응답에 대한 처리입니다. 대상 API(기본값은 검색, 채팅, 관련 검색어, 관련 콘텐츠, ``/api/v2/documents`` 이하)는 통행증이 없거나 만료되면 HTTP 403 으로 다음 본문을 반환합니다. ``response`` 는 없습니다.
+봇 챌린지(Experimental, 기본값은 비활성화. :doc:`../config/bot-challenge` 참조)를 활성화하면, 통행증이 없는 브라우저에는 검색 페이지 대신 챌린지 페이지가 표시됩니다. 테마에서 필요한 것은 API 응답에 대한 처리입니다. 대상 API(기본값은 검색, 채팅, 관련 쿼리, 관련 콘텐츠, ``/api/v2/documents`` 이하)는 통행증이 없거나 만료되면 HTTP 403 으로 다음 본문을 반환합니다. ``response`` 는 없습니다.
 
 .. code-block:: json
 

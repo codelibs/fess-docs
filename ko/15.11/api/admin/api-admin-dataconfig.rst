@@ -319,7 +319,7 @@ DataConfig API는 |Fess| 의 데이터 스토어 설정을 관리하기 위한 A
    * - ``CsvListDataStore``
      - CSV 파일을 읽어 들이고 처리된 파일을 자동 삭제 (타임스탬프 기반 필터링을 지원하는 ``CsvDataStore`` 의 확장)
    * - ``JsonDataStore``
-     - JSON 파일 또는 JSON API에서 데이터 읽기
+     - JSON 파일 또는 JSON API에서 데이터를 읽어 들임
 
 .. note::
 

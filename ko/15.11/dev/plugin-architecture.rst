@@ -72,7 +72,7 @@
     ├── pom.xml
     └── src/main/
         ├── java/org/codelibs/fess/ds/example/
-        │   └── ExampleDataStore.java     # 데이터스토어 구현
+        │   └── ExampleDataStore.java     # 데이터 스토어 구현
         └── resources/
             └── fess_ds++.xml             # DI 컴포넌트 등록
 

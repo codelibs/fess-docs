@@ -37,7 +37,7 @@ Dict API는 |Fess| 의 사전을 관리하기 위한 API입니다.
 사전 종류별 엔드포인트
 ----------------------
 
-``{type}`` 에는 ``synonym`` , ``kuromoji`` , ``mapping`` , ``protwords`` , ``stopwords`` , ``stemmeroverride`` 중 하나를 지정합니다.
+``{type}`` 에는 ``synonym``, ``kuromoji``, ``mapping``, ``protwords``, ``stopwords``, ``stemmeroverride`` 중 하나를 지정합니다.
 이 값은 사전 목록 응답에 포함된 ``type`` 필드의 값과 일치합니다.
 ``{dictId}`` 는 사전 목록 조회에서 얻은 사전의 ID입니다.
 
@@ -168,7 +168,7 @@ Dict API는 |Fess| 의 사전을 관리하기 위한 API입니다.
 응답
 ----------
 
-응답의 ``settings`` 배열의 각 항목의 필드는 사전 종류에 따라 다릅니다(후술하는 "사전 종류별 항목 필드" 참조).
+응답의 ``settings`` 배열에 있는 각 항목의 필드는 사전 종류에 따라 다릅니다(후술하는 "사전 종류별 항목 필드" 참조).
 
 .. code-block:: json
 
@@ -400,7 +400,7 @@ Dict API는 |Fess| 의 사전을 관리하기 위한 API입니다.
 
     GET /api/admin/dict/{type}/download/{dictId}
 
-응답은 사전 파일의 바이너리( ``application/octet-stream`` )입니다.
+응답은 사전 파일의 바이너리(``application/octet-stream``)입니다.
 
 사전 종류별 항목 필드
 ============================
@@ -436,8 +436,8 @@ Dict API는 |Fess| 의 사전을 관리하기 위한 API입니다.
 
 .. note::
 
-   ``synonym`` 의 ``inputs`` 와 ``outputs`` , 그리고 ``mapping`` 의 ``inputs`` 는 한 줄에 한 단어씩 줄바꿈 (JSON 문자열에서는 ``\n`` )으로 구분하여 지정합니다.
-   ``synonym`` 에서는 쉼표 ( ``,`` ) 또는 ``=>`` 를 포함하는 값이 거부됩니다 (사전 파일 형식에서 이 둘이 구분자로 사용되기 때문입니다).
+   ``synonym`` 의 ``inputs`` 와 ``outputs``, 그리고 ``mapping`` 의 ``inputs`` 는 한 줄에 한 단어씩 줄바꿈(JSON 문자열에서는 ``\n``)으로 구분하여 지정합니다.
+   ``synonym`` 에서는 쉼표(``,``) 또는 ``=>`` 를 포함하는 값이 거부됩니다(사전 파일 형식에서 이 둘이 구분자로 사용되기 때문입니다).
    예를 들어 ``"inputs": "検索,サーチ"`` 는 거부되고, ``"inputs": "検索\nサーチ"`` 는 받아들여집니다.
 
 사용 예

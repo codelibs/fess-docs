@@ -263,7 +263,7 @@ REST API 추가(fess_api++.xml)
 비밀번호 해시 알고리즘 추가(fess++.xml)
 ---------------------------------------
 
-로컬 사용자의 비밀번호 해시는 컴포넌트가 만듭니다. 저장된 비밀번호는 ``{id}hash`` 형식입니다. |Fess| 는 저장된 값의 ``id`` 와, 새 비밀번호의 경우 ``app.password.algorithm`` 의 값(기본값은 ``bcrypt`` )으로 DI 컴포넌트 ``<id>PasswordEncoder`` 를 찾습니다. ``<sso.type>Authenticator`` 와 ``<storage.type>StorageClient`` 를 해석하는 방식과 같습니다. |Fess| 는 ``bcryptPasswordEncoder`` 를 직접 등록합니다. 알고리즘을 추가하려면 ``org.codelibs.fess.crypto.password.PasswordEncoder`` 를 구현하고 그 클래스를 ``fess++.xml`` 에 등록합니다. ``fess++.xml`` 은 Lasta Di가 |Fess| 코어의 ``fess.xml`` 에 병합합니다.
+로컬 사용자의 비밀번호 해시는 컴포넌트가 만듭니다. 저장된 비밀번호는 ``{id}hash`` 형식입니다. |Fess| 는 저장된 값의 ``id`` 와, 새 비밀번호의 경우 ``app.password.algorithm`` 의 값(기본값은 ``bcrypt`` )으로 DI 컴포넌트 ``<id>PasswordEncoder`` 를 찾습니다. ``<sso.type>Authenticator`` 와 ``<storage.type>StorageClient`` 를 해석하는 방식과 같습니다. |Fess| 는 ``bcryptPasswordEncoder`` 를 직접 등록합니다. 알고리즘을 추가하려면 ``org.codelibs.fess.crypto.password.PasswordEncoder`` 를 구현하고 그 클래스를 ``fess++.xml`` 에 등록합니다. ``fess++.xml`` 은 Lasta Di 가 |Fess| 본체의 ``fess.xml`` 에 병합합니다.
 
 .. code-block:: xml
 
@@ -327,7 +327,7 @@ REST API 추가(fess_api++.xml)
 ``target/`` 디렉터리에 JAR 파일(예: ``fess-webapp-example-15.11.0.jar``)이
 생성됩니다. 생성한 JAR 는 관리 화면에서 설치하거나, ``app/WEB-INF/plugin/``
 디렉터리에 배치하고 |Fess| 를 재시작합니다. 설치 절차의 자세한 내용은
-:doc:`../admin/plugin-guide` 을 참조하십시오.
+:doc:`../admin/plugin-guide` 를 참조하십시오.
 
 공개 플러그인 예
 ================

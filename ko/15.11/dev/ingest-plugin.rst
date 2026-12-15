@@ -104,8 +104,8 @@ Ingest 기능은 ``org.codelibs.fess.ingest.Ingester`` 추상 클래스를 상�
 등록
 ====
 
-Ingester는 DI 컨테이너를 통해 등록합니다. 플러그인에는 ``fess_ingest++.xml``
-을 포함합니다. 파일명 끝의 ``++``\ 는 |Fess| 본체의 ``fess_ingest.xml``
+Ingester는 DI 컨테이너를 통해 등록합니다. 플러그인에는
+``fess_ingest++.xml``\ 을 포함합니다. 파일명 끝의 ``++``\ 는 |Fess| 본체의 ``fess_ingest.xml``
 (Ingester를 관리하는 ``ingestFactory``\ 를 정의)에 설정을 추가하는 병합 규칙입니다.
 
 .. code-block:: xml
