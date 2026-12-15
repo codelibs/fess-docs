@@ -6,7 +6,7 @@ Vue d'ensemble
 ==============
 
 L'API Documents est une API d'administration de |Fess| permettant d'enregistrer en masse des documents dans l'index.
-Elle permet aux systèmes externes d'ajouter directement des documents à l'index sans passer par le moteur de crawl.
+Elle permet aux systèmes externes d'ajouter directement des documents à l'index sans passer par le moteur d'exploration.
 Plusieurs documents peuvent être enregistrés en une seule requête.
 
 URL de base
@@ -135,7 +135,7 @@ Remarques
 ~~~~~~~~~
 
 - Si le champ ``lang`` contient ``"auto"``, la langue est détectée automatiquement à partir du contenu.
-- Si ``config_id`` est spécifié, le pipeline d'ingestion (ingest pipeline) de la configuration de crawl correspondante est appliqué.
+- Si ``config_id`` est spécifié, le pipeline d'ingestion (ingest pipeline) de la configuration d'exploration correspondante est appliqué.
 - Si la génération de miniatures est activée (``thumbnail.crawler.enabled``), une tentative de génération de miniature est effectuée lors de l'enregistrement.
 - La valeur de chaque champ est validée en fonction du type de champ configuré (``index.admin.array.fields``,
   ``index.admin.date.fields``, ``index.admin.long.fields``, etc.).
@@ -243,5 +243,5 @@ Informations complémentaires
 
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
 - :doc:`api-admin-searchlist` - API de recherche et de gestion des documents
-- :doc:`api-admin-crawlinginfo` - API des informations de crawl
+- :doc:`api-admin-crawlinginfo` - API des informations d'exploration
 - :doc:`../../admin/searchlist-guide` - Guide de gestion de la liste de recherche

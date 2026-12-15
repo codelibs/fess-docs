@@ -17,7 +17,7 @@ Les fichiers exportés conservent la structure de chemin URL d'origine des docum
 Fonctionnement
 ==============
 
-Lorsque le travail d'exportation d'index s'exécute, il effectue les opérations suivantes :
+Lorsque la tâche d'exportation d'index s'exécute, elle effectue les opérations suivantes :
 
 1. **Récupération des documents** : Récupère les documents depuis OpenSearch par lots efficaces grâce à l'API scroll
 2. **Traitement du contenu** : Extrait les champs du document (titre, contenu, URL, etc.) et supprime les champs exclus
@@ -67,17 +67,17 @@ Exemple de configuration :
 .. note::
    La valeur par défaut ``/var/lib/fess/export`` est le répertoire des paquets RPM/DEB. Il n'est pas accessible en écriture si la version ZIP est exécutée par un utilisateur ordinaire : remplacez ``index.export.path`` par un répertoire dans lequel l'utilisateur qui exécute |Fess| peut écrire. Si le répertoire ne peut pas être créé ou n'est pas accessible en écriture, la tâche échoue avec l'erreur ``Cannot write to the index export directory: index.export.path=...``.
 
-Activation du travail
-=====================
+Activation de la tâche
+======================
 
-Le travail d'exportation d'index est enregistré comme travail planifié mais est désactivé par défaut.
+La tâche d'exportation d'index est enregistrée comme tâche planifiée mais est désactivée par défaut.
 
-Pour activer le travail :
+Pour activer la tâche :
 
 1. Connectez-vous à la console d'administration |Fess|
 2. Naviguez vers **Système** > **Planificateur**
-3. Trouvez **Index Exporter** dans la liste des travaux
-4. Cliquez pour modifier les paramètres du travail
+3. Trouvez **Index Exporter** dans la liste des tâches
+4. Cliquez pour modifier les paramètres de la tâche
 5. Définissez le calendrier à l'aide d'une expression cron
 6. Enregistrez les paramètres
 
@@ -92,9 +92,9 @@ Exemples d'expressions cron :
 Filtrage de requête personnalisé
 =================================
 
-Vous pouvez personnaliser le travail d'exportation pour n'exporter que des documents spécifiques en modifiant le script du travail.
+Vous pouvez personnaliser la tâche d'exportation pour n'exporter que des documents spécifiques en modifiant le script de la tâche.
 
-Le script par défaut du travail **Index Exporter** exporte tous les documents :
+Le script par défaut de la tâche **Index Exporter** exporte tous les documents :
 
 ::
 
@@ -106,7 +106,7 @@ Pour ajouter un filtre de requête personnalisé :
 
 1. Naviguez vers **Système** > **Planificateur**
 2. Modifiez le **Index Exporter**
-3. Modifiez le script du travail pour inclure un filtre de requête
+3. Modifiez le script de la tâche pour inclure un filtre de requête
 
 Exemple avec filtre de date (exporter uniquement les documents des 7 derniers jours) :
 
@@ -223,10 +223,10 @@ Recommandations de sécurité
 Dépannage
 =========
 
-Le travail d'exportation ne s'exécute pas
+La tâche d'exportation ne s'exécute pas
 -----------------------------------------
 
-1. Vérifiez que le travail est activé dans le Planificateur
+1. Vérifiez que la tâche est activée dans le Planificateur
 2. Vérifiez la syntaxe de l'expression cron
 3. Consultez les journaux |Fess| pour les messages d'erreur :
 

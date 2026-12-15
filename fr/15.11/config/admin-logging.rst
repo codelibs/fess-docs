@@ -35,7 +35,7 @@ Les principaux fichiers journaux générés par |Fess| sont les suivants.
    * - ``searchlog.log``
      - Journaux de recherche
    * - ``fess-urls.log``
-     - Journal de statistiques d'URL du crawler (généré par le processus d'exploration)
+     - Journal de statistiques d'URL du robot d'exploration (généré par le processus d'exploration)
    * - ``server_?.log``
      - Journaux système du serveur d'applications comme Tomcat
    * - ``audit.log``
@@ -227,7 +227,7 @@ Configuration depuis le planificateur
 --------------------------------------
 
 1. Sélectionnez « Planificateur » dans le menu « Système » de l'interface d'administration.
-2. Ouvrez le travail d'exploration cible (par exemple, Default Crawler).
+2. Ouvrez la tâche d'exploration cible (par exemple, Default Crawler).
 3. Modifiez ``.logLevel("info")`` dans le script au niveau souhaité.
 
 ::
@@ -398,17 +398,17 @@ Modèles d'alerte
 - ``Slow query``
 - ``Queue full``
 
-Nombre de documents de l'index et fraîcheur du crawl
-----------------------------------------------------
+Nombre de documents de l'index et fraîcheur de l'exploration
+------------------------------------------------------------
 
 Les journaux et les résultats des tâches ne permettent pas toujours de remarquer que des documents de l'index disparaissent, par exemple lorsqu'un site renvoie systématiquement des erreurs ou lorsque les documents arrivent à expiration.
-En effet, la tâche de crawl peut se terminer avec ``ok``, et l':doc:`API Health <../api/api-health>` indique l'état du cluster du moteur de recherche (par exemple ``GREEN``), pas le contenu de l'index.
-Le ``Status`` de l'e-mail de notification de fin de crawl ne reflète pas non plus l'échec d'obtention d'une URL donnée (voir « E-mail de notification » dans :doc:`../admin/general-guide`).
+En effet, la tâche d'exploration peut se terminer avec ``ok``, et l':doc:`API Health <../api/api-health>` indique l'état du cluster du moteur de recherche (par exemple ``GREEN``), pas le contenu de l'index.
+Le ``Status`` de l'e-mail de notification de fin d'exploration ne reflète pas non plus l'échec d'obtention d'une URL donnée (voir « E-mail de notification » dans :doc:`../admin/general-guide`).
 
 Vérifiez périodiquement les deux points suivants avec une surveillance externe.
 
 - Nombre de documents de l'index : vérifiez-le avec ``record_count`` de l'API de recherche (:doc:`../api/api-search`) et contrôlez qu'il n'a pas brusquement diminué par rapport à la dernière valeur. Si vous avez besoin du nombre exact, spécifiez ``track_total_hits=true`` et vérifiez que ``record_count_relation`` vaut ``EQUAL_TO``.
-- Heure de la dernière fin de crawl : vérifiez-la avec le journal des tâches (``end_time`` de ``GET /api/admin/joblog/logs`` ; voir :doc:`../api/admin/api-admin-joblog`) et déclenchez une alerte si elle n'a pas été mise à jour dans l'intervalle prévu.
+- Heure de la dernière fin d'exploration : vérifiez-la avec le journal des tâches (``end_time`` de ``GET /api/admin/joblog/logs`` ; voir :doc:`../api/admin/api-admin-joblog`) et déclenchez une alerte si elle n'a pas été mise à jour dans l'intervalle prévu.
 
 Surveillance en temps réel
 --------------------------
@@ -703,6 +703,6 @@ Informations de référence
 
 - :doc:`admin-log-notification` - Configuration de la notification des journaux
 - :doc:`setup-memory` - Configuration de la mémoire
-- :doc:`crawler-advanced` - Configuration avancée du crawler
+- :doc:`crawler-advanced` - Configuration avancée du robot d'exploration
 - :doc:`admin-index-backup` - Sauvegarde de l'index
 - `Documentation Log4j2 <https://logging.apache.org/log4j/2.x/>`_

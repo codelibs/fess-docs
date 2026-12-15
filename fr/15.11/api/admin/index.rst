@@ -12,7 +12,7 @@ L'API d'administration |Fess| est une API RESTful permettant d'accéder aux fonc
 
 .. toctree::
    :maxdepth: 2
-   :caption: Configuration du crawl
+   :caption: Configuration de l'exploration
 
    api-admin-webconfig
    api-admin-fileconfig

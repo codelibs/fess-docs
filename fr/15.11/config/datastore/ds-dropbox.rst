@@ -396,7 +396,7 @@ Pour n'indexer que certains types MIME, spécifiez dans le paramètre ``supporte
 les expressions régulières des types MIME autorisés, séparées par des virgules.
 
 .. note::
-   Les scripts de DataStore évaluent chaque ligne comme une expression indépendante sous la forme ``champ=expression``.
+   Les scripts de magasin de données évaluent chaque ligne comme une expression indépendante sous la forme ``champ=expression``.
    Il n'est donc pas possible d'affecter plusieurs champs à l'intérieur d'un bloc ``if`` multiligne.
    Le filtrage par type MIME doit être réalisé via le paramètre ``supported_mimetypes``, et non dans le script.
 
@@ -463,7 +463,7 @@ Erreur de limitation de débit API
 
 1. Configurez ``readInterval`` pour espacer le traitement de chaque fichier
 2. Réduisez ``number_of_threads`` pour diminuer le nombre de requêtes simultanées
-3. Divisez le DataStore en plusieurs parties (par dossier, etc.) et décalez les horaires d'exécution
+3. Divisez le magasin de données en plusieurs parties (par dossier, etc.) et décalez les horaires d'exécution
 
 .. note::
    ``basic_plan`` est un paramètre qui bascule entre le type de compte (équipe/individuel) et n'a pas d'effet sur la gestion des limites de débit. Configurez-le correctement selon votre compte.
@@ -486,7 +486,7 @@ En cas de grand nombre de fichiers
 
 **Solution** :
 
-1. Divisez les DataStores en plusieurs parties (par dossier, etc.)
+1. Divisez les magasins de données en plusieurs parties (par dossier, etc.)
 2. Répartissez la charge avec les paramètres de planification
 3. Pour le plan Basic, faites attention aux limites de débit API
 
@@ -522,9 +522,9 @@ Script :
 Informations de référence
 ==========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs DataStore
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
 - :doc:`ds-box` - Connecteur Box
 - :doc:`ds-gsuite` - Connecteur Google Workspace
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - `Dropbox Developers <https://www.dropbox.com/developers>`_
 - `Dropbox API Documentation <https://www.dropbox.com/developers/documentation>`_

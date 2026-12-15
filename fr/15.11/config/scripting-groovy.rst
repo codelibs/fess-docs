@@ -123,16 +123,16 @@ Boucles
     // Plage
     (1..10).each { println it }
 
-Scripts de Data Store
-======================
+Scripts de magasin de données
+=============================
 
-Exemples de scripts pour la configuration Data Store.
+Exemples de scripts pour la configuration de magasin de données.
 
 .. note::
-   Dans les scripts de data store, chaque ligne ``champ=expression`` est évaluée indépendamment en tant qu'expression unique.
+   Dans les scripts de magasin de données, chaque ligne ``champ=expression`` est évaluée indépendamment en tant qu'expression unique.
    Par conséquent, les instructions ``import``, les déclarations ``def`` multi-lignes et les structures de contrôle multi-lignes qui définissent plusieurs champs à la fois (comme les blocs ``if``) ne peuvent pas être utilisées.
    Lorsque vous utilisez des classes Java, écrivez-les en tant qu'expression unique avec le nom de classe complet (FQCN), et utilisez un opérateur ternaire par champ pour les valeurs conditionnelles (par exemple, ``url=data.published ? data.url : null`` ).
-   Par ailleurs, le nom de variable ``data`` utilisé ici n'est qu'un exemple ; le nom de variable réel dépend du connecteur de data store utilisé. Consultez :doc:`../admin/dataconfig-guide` pour plus de détails.
+   Par ailleurs, le nom de variable ``data`` utilisé ici n'est qu'un exemple ; le nom de variable réel dépend du connecteur de magasin de données utilisé. Consultez :doc:`../admin/dataconfig-guide` pour plus de détails.
 
 Mapping de base
 ------------------
@@ -200,10 +200,10 @@ Les objets disponibles dans les scripts varient en fonction du contexte d'exécu
      - Conteneur DI. Utilisé pour accéder aux composants via ``container.getComponent("...")``
    * - Tâches planifiées
      - ``executor``
-     - Contrôle d'exécution des jobs ( ``JobExecutor`` ). Nécessaire pour le support de l'arrêt des jobs
-   * - Data Store
+     - Contrôle d'exécution des tâches ( ``JobExecutor`` ). Nécessaire pour le support de l'arrêt des tâches
+   * - Magasin de données
      - (spécifique au connecteur)
-     - Variables d'enregistrement de données fournies par chaque data store. Le nom de la variable dépend du connecteur
+     - Variables d'enregistrement de données fournies par chaque magasin de données. Le nom de la variable dépend du connecteur
    * - Mappage de chemin
      - ``url`` , ``matcher``
      - La chaîne URL à convertir et le résultat de la correspondance par expression régulière ( ``Matcher`` ). Disponible dans les paramètres de remplacement avec le préfixe ``groovy:``
@@ -216,22 +216,22 @@ Scripts de tâches planifiées
 
 Exemples de scripts Groovy pour les tâches planifiées.
 Dans les tâches planifiées, ``container`` et ``executor`` sont disponibles.
-Passer ``executor`` à la méthode ``execute()`` du job active le contrôle d'arrêt du job.
+Passer ``executor`` à la méthode ``execute()`` de la tâche active le contrôle d'arrêt de la tâche.
 
 .. note::
    Un script de tâche planifiée est évalué en tant que script Groovy unique et complet.
-   Par conséquent, contrairement aux scripts de data store, vous pouvez utiliser des instructions ``import``, des déclarations ``def`` multi-lignes et des structures de contrôle multi-lignes.
+   Par conséquent, contrairement aux scripts de magasin de données, vous pouvez utiliser des instructions ``import``, des déclarations ``def`` multi-lignes et des structures de contrôle multi-lignes.
    Les exemples ci-dessous « Utilisation des classes Java », « Accès aux composants Fess », « Gestion des erreurs » et « Débogage et journalisation » supposent également ce contexte de script complet.
 
-Exécution d'un job de crawl
----------------------------
+Exécution d'une tâche d'exploration
+-----------------------------------
 
 ::
 
     return container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor);
 
-Crawl conditionnel
-------------------
+Exploration conditionnelle
+--------------------------
 
 ::
 
@@ -246,8 +246,8 @@ Crawl conditionnel
     }
     return "Skipped during business hours"
 
-Exécution séquentielle de plusieurs jobs
-----------------------------------------
+Exécution séquentielle de plusieurs tâches
+------------------------------------------
 
 ::
 
@@ -334,7 +334,7 @@ Gestion des erreurs
 ===================
 
 Les instructions ``import`` doivent être placées en haut du script (elles ne peuvent pas être placées dans des blocs tels que ``try-catch`` ).
-Vous pouvez intercepter les exceptions avec ``try-catch`` pour contrôler les erreurs de job.
+Vous pouvez intercepter les exceptions avec ``try-catch`` pour contrôler les erreurs de tâche.
 
 ::
 
@@ -352,8 +352,8 @@ Vous pouvez intercepter les exceptions avec ``try-catch`` pour contrôler les er
 Débogage et journalisation
 ==========================
 
-Sortie de logs
---------------
+Sortie des journaux
+-------------------
 
 ::
 
@@ -381,7 +381,7 @@ Bonnes pratiques
 1. **Garder la simplicité** : Éviter les logiques complexes, privilégier un code lisible
 2. **Vérification de null** : Utiliser les opérateurs ``?.`` et ``?:``
 3. **Gestion des exceptions** : Gérer les erreurs inattendues avec try-catch approprié
-4. **Sortie de logs** : Afficher des logs pour faciliter le débogage
+4. **Sortie des journaux** : Afficher des journaux pour faciliter le débogage
 5. **Performance** : Minimiser les accès aux ressources externes
 
 Informations de référence
@@ -390,5 +390,5 @@ Informations de référence
 - `Documentation officielle Groovy <https://groovy-lang.org/documentation.html>`__
 - :doc:`scripting-overview` - Aperçu du scripting
 - :doc:`scripting-javascript` - Guide du scripting JavaScript (le langage de script par défaut)
-- :doc:`../admin/dataconfig-guide` - Guide de configuration Data Store
+- :doc:`../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - :doc:`../admin/scheduler-guide` - Guide de configuration du planificateur

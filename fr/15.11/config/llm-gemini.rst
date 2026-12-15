@@ -171,7 +171,7 @@ Tous les éléments de configuration disponibles pour le client Gemini. Tous sau
      - URL de base de l'API
      - ``https://generativelanguage.googleapis.com/v1beta``
    * - ``rag.llm.gemini.timeout``
-     - Timeout de la requête (millisecondes)
+     - Délai d'attente de la requête (millisecondes)
      - ``60000``
    * - ``rag.llm.gemini.availability.check.interval``
      - Intervalle de vérification de disponibilité (secondes)
@@ -359,7 +359,7 @@ Prise en charge des modèles de réflexion
 Gemini prend en charge les modèles de réflexion (Thinking Model).
 L'utilisation de modèles de réflexion permet au modèle d'exécuter un processus de raisonnement interne avant de générer une réponse, produisant ainsi des réponses plus précises.
 
-Le budget de réflexion se configure par type de prompt dans ``fess_config.properties``. |Fess| convertit automatiquement la valeur entière (nombre de tokens) de ``rag.llm.gemini.{promptType}.thinking.budget`` vers le champ d'API approprié en fonction de la génération du modèle résolue lors de la requête.
+Le budget de réflexion se configure par type de prompt dans ``fess_config.properties``. |Fess| convertit automatiquement la valeur entière (nombre de jetons) de ``rag.llm.gemini.{promptType}.thinking.budget`` vers le champ d'API approprié en fonction de la génération du modèle résolue lors de la requête.
 
 ::
 
@@ -395,8 +395,8 @@ Le mappage des compartiments pour Gemini 3.x est le suivant :
      -
 
 .. note::
-   Gemini 3.x consomme toujours un certain nombre de tokens de réflexion, quel que soit le compartiment (même avec ``thinkingLevel=MINIMAL``, plusieurs centaines de tokens peuvent être consommés).
-   Pour cette raison, lors de l'utilisation d'un modèle Gemini 3.x, |Fess| ajoute automatiquement une marge supplémentaire (1024 tokens) à la valeur ``maxOutputTokens`` par défaut, afin d'éviter une troncature de la réponse due à ``finishReason=MAX_TOKENS``.
+   Gemini 3.x consomme toujours un certain nombre de jetons de réflexion, quel que soit le compartiment (même avec ``thinkingLevel=MINIMAL``, plusieurs centaines de jetons peuvent être consommés).
+   Pour cette raison, lors de l'utilisation d'un modèle Gemini 3.x, |Fess| ajoute automatiquement une marge supplémentaire (1024 jetons) à la valeur ``maxOutputTokens`` par défaut, afin d'éviter une troncature de la réponse due à ``finishReason=MAX_TOKENS``.
    Avec Gemini 2.x, ``thinkingBudget=0`` désactive la réflexion elle-même, donc aucune marge supplémentaire n'est ajoutée.
 
 .. note::
@@ -480,7 +480,7 @@ Dans un environnement Docker, spécifiez ce qui suit dans ``FESS_JAVA_OPTS``::
     -Dfess.config.http.proxy.port=8080
 
 .. note::
-   Cette configuration s'applique également à tous les accès HTTP de |Fess|, notamment ceux du crawler.
+   Cette configuration s'applique également à tous les accès HTTP de |Fess|, notamment ceux du robot d'exploration.
    Les propriétés système Java traditionnelles (``-Dhttps.proxyHost``, etc.) ne sont pas prises en compte par le client Gemini.
 
 Utilisation via Vertex AI
@@ -532,8 +532,8 @@ Fenêtre de contexte
 
 Les modèles Gemini prennent en charge des fenêtres de contexte très longues :
 
-- **Gemini 3 Flash / 2.5 Flash** : Maximum 1 million de tokens
-- **Gemini 3.1 Pro / 2.5 Pro** : Maximum 1 million de tokens (3.1 Pro) / 2 millions de tokens (2.5 Pro)
+- **Gemini 3 Flash / 2.5 Flash** : Maximum 1 million de jetons
+- **Gemini 3.1 Pro / 2.5 Pro** : Maximum 1 million de jetons (3.1 Pro) / 2 millions de jetons (2.5 Pro)
 
 Cette caractéristique permet d'inclure davantage de résultats de recherche dans le contexte.
 
@@ -589,7 +589,7 @@ Limites de l'offre gratuite (à titre indicatif)
 L'API Google AI dispose d'une offre gratuite avec les limites suivantes :
 
 - Requêtes/minute : 15 RPM
-- Tokens/minute : 1 million TPM
+- Jetons/minute : 1 million TPM
 - Requêtes/jour : 1 500 RPD
 
 Lors de l'utilisation de l'offre gratuite, il est recommandé de configurer ``rag.llm.gemini.max.concurrent.requests`` à une valeur basse.
@@ -633,14 +633,14 @@ Restriction de région
 L'API Google AI n'est disponible que dans certaines régions. Consultez la documentation Google
 pour les régions prises en charge.
 
-Timeout
---------
+Délai d'attente
+---------------
 
 **Symptôme** : La requête expire
 
 **Solution** :
 
-1. Augmenter le temps de timeout ::
+1. Augmenter le délai d'attente ::
 
     rag.llm.gemini.timeout=120000
 

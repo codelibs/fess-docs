@@ -118,7 +118,7 @@ Toutes les options du client du mode de recherche IA. Elles se configurent dans 
      - ID de modèle, ID de profil d'inférence ou ARN
      - ``us.amazon.nova-2-lite-v1:0``
    * - ``rag.llm.bedrock.timeout``
-     - Timeout de la requête (en millisecondes)
+     - Délai d'attente de la requête (en millisecondes)
      - ``120000``
    * - ``rag.llm.bedrock.availability.check.interval``
      - Intervalle de vérification de disponibilité (en secondes)
@@ -326,10 +326,10 @@ Contrairement à ``rag.llm.bedrock.*``, ces clés ne sont pas lues depuis ``fess
      - Cohere uniquement : ``truncate`` (``NONE``/``START``/``END`` pour v3, ``NONE``/``LEFT``/``RIGHT`` pour v4). Non envoyé s'il est vide
      - ``""``
    * - ``content_chunker.embedding.bedrock.timeout``
-     - Timeout de la requête (en millisecondes)
+     - Délai d'attente de la requête (en millisecondes)
      - ``120000``
    * - ``content_chunker.embedding.bedrock.connect.timeout``
-     - Timeout de connexion (en millisecondes)
+     - Délai d'attente de connexion (en millisecondes)
      - ``5000``
    * - ``content_chunker.embedding.bedrock.availability.check.interval``
      - Intervalle de vérification de disponibilité (en secondes)
@@ -347,7 +347,7 @@ Contrairement à ``rag.llm.bedrock.*``, ces clés ne sont pas lues depuis ``fess
 ``content_chunker.embedding.dimension`` doit être une taille que le modèle produit (voir `Modèles pris en charge`_) ; sinon le fournisseur d'embedding est signalé comme indisponible par un journal ERROR.
 Les documents sont vectorisés avec ``input_type=search_document`` de Cohere et les requêtes avec ``search_query``.
 Cohere Embed v3 accepte au plus 2048 caractères par texte. Bedrock rejette un texte plus long avec ``400 ValidationException`` quelle que soit la valeur de ``truncate``, et le plugin ne raccourcit ni ne découpe les textes.
-``truncate`` (``END`` lorsqu'il n'est pas défini) ne s'applique qu'à un texte de 2048 caractères au plus qui dépasse 512 tokens.
+``truncate`` (``END`` lorsqu'il n'est pas défini) ne s'applique qu'à un texte de 2048 caractères au plus qui dépasse 512 jetons.
 
 Utilisation via un proxy HTTP
 =============================

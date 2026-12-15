@@ -203,10 +203,10 @@ Ces journaux peuvent être visualisés et analysés dans OpenSearch Dashboards.
 Optimisation des performances
 ==============================
 
-Configuration du délai d'expiration de recherche
+Configuration du délai d'attente de recherche
 -------------------------------------------------
 
-Vous pouvez configurer le délai d'expiration de recherche. La valeur par défaut est de 10 secondes.
+Vous pouvez configurer le délai d'attente de recherche. La valeur par défaut est de 10 secondes.
 
 ::
 

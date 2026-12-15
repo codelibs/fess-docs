@@ -16,10 +16,10 @@ Pour désactiver ce paramètre, spécifiez ``-1``.
 
 La valeur initiale est ``4``. Pour les paramètres détaillés de la recherche floue, consultez la section « Paramètres de pertinence (boost) » ci-dessous.
 
-Valeur du délai d'expiration lors de la recherche
+Valeur du délai d'attente lors de la recherche
 ==================================================
 
-Vous pouvez spécifier la valeur du délai d'expiration lors de la recherche en millisecondes.
+Vous pouvez spécifier la valeur du délai d'attente lors de la recherche en millisecondes.
 La valeur initiale est de 10 secondes (10000 millisecondes).
 ::
 
@@ -35,13 +35,13 @@ La valeur initiale est de 1000 caractères.
 
     query.max.length=1000
 
-Journalisation du délai d'expiration lors de la recherche
+Journalisation du délai d'attente lors de la recherche
 ==========================================================
 
-Indique si les recherches dont les résultats sont incomplets, parce que le délai d'expiration de la requête a été dépassé ou qu'un shard a échoué, sont journalisées.
+Indique si les recherches dont les résultats sont incomplets, parce que le délai d'attente de la requête a été dépassé ou qu'un shard a échoué, sont journalisées.
 Lorsque ce paramètre est activé, une ligne de journal de niveau WARN est écrite dans les cas suivants :
 
-- ``[SEARCH TIMEOUT]`` : le délai d'expiration de la requête (``query.timeout``) a été dépassé et le moteur de recherche a cessé de collecter les résultats.
+- ``[SEARCH TIMEOUT]`` : le délai d'attente de la requête (``query.timeout``) a été dépassé et le moteur de recherche a cessé de collecter les résultats.
 - ``[SEARCH SHARD FAILURE]`` : un ou plusieurs shards ont échoué.
 
 Si les deux se produisent, les deux lignes sont écrites.

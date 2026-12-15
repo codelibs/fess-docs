@@ -5,7 +5,7 @@ Rapport de documents
 Présentation
 ============
 
-La page Rapport de documents aide à faire le ménage dans les serveurs de fichiers crawlés et autres.
+La page Rapport de documents aide à faire le ménage dans les serveurs de fichiers explorés et autres.
 Elle liste les documents au contenu identique et ceux qui n'ont pas été modifiés depuis longtemps ;
 chaque liste peut être téléchargée en CSV.
 

@@ -8,7 +8,7 @@ Présentation
 Vous pouvez enregistrer des noms de personnes, des noms propres, des termes spécialisés, etc. pour l'analyse morphologique.
 
 Ce dictionnaire concerne le japonais (``ja/kuromoji.txt``) et n'est utilisé que pour l'analyse des champs ``_ja`` tels que ``content_ja``.
-Enregistrer une modification ne suffit pas pour qu'elle soit prise en compte dans les recherches. Voir :ref:`dict-apply-changes` pour savoir comment l'appliquer. Ce dictionnaire agissant au moment de l'indexation, les documents déjà présents dans l'index ne sont pas concernés tant qu'ils ne sont pas crawlés à nouveau.
+Enregistrer une modification ne suffit pas pour qu'elle soit prise en compte dans les recherches. Voir :ref:`dict-apply-changes` pour savoir comment l'appliquer. Ce dictionnaire agissant au moment de l'indexation, les documents déjà présents dans l'index ne sont pas concernés tant qu'ils ne sont pas explorés à nouveau.
 
 Gestion
 =======

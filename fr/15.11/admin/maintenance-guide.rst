@@ -79,8 +79,8 @@ Si ``search_engine.type`` vaut ``vanilla`` ou ``aws``, cette fonction n'est pas 
 Index du robot d'exploration
 ----------------------------
 
-Vous pouvez supprimer l'index fess_crawler (informations de crawl).
-Ne l'exécutez pas pendant l'exécution du crawler.
+Vous pouvez supprimer l'index fess_crawler (informations d'exploration).
+Ne l'exécutez pas pendant l'exécution du robot d'exploration.
 
 
 Diagnostics
@@ -90,7 +90,7 @@ Vous pouvez télécharger un fichier zip de diagnostic. Le zip contient les fich
 
 - Les fichiers ``*.log`` et ``*.log.gz`` du répertoire des journaux (``fess.log``, ``fess-crawler.log``, ``audit.log``, ``searchlog.log``, etc.)
 - ``system.properties`` (paramètres système) et ``fess_config.properties`` (paramètres de l'application)
-- ``fess_basic_config.bulk`` (contenu des index de configuration, tels que les paramètres de crawl, d'authentification et les étiquettes ; les jetons d'accès de l'API d'administration n'y figurent pas)
+- ``fess_basic_config.bulk`` (contenu des index de configuration, tels que les paramètres d'exploration, d'authentification et les étiquettes ; les jetons d'accès de l'API d'administration n'y figurent pas)
 - ``es_cat_*.txt`` et ``es_*.json`` (sortie des API ``_cat`` d'OpenSearch et état du cluster, des nœuds et des tâches)
 
 Dans ``system.properties`` et ``fess_config.properties``, les valeurs secrètes sont remplacées par ``XXXXXXXX`` selon la même règle que l'écran Informations système. Cela concerne par exemple la clé secrète de stockage, les URL de webhook (Slack et Google Chat), les secrets client SSO, les clés d'API des LLM et d'embedding, ainsi que la clé de chiffrement de l'application (``app.cipher.key``). Les clés sont conservées : on voit donc toujours quels paramètres existent.

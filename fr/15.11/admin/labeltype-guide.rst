@@ -11,7 +11,7 @@ Les étiquettes permettent de classifier les documents affichés dans les résul
 La configuration des étiquettes spécifie les chemins auxquels ajouter des étiquettes par expression régulière.
 Si des étiquettes sont enregistrées, une liste déroulante d'étiquettes s'affiche dans les options de recherche.
 
-Cette configuration d'étiquette est appliquée aux configurations de crawl Web ou de système de fichiers.
+Cette configuration d'étiquette est appliquée aux configurations d'exploration Web ou de système de fichiers.
 
 Gestion
 =======
@@ -56,7 +56,7 @@ L'étiquette sera définie pour les documents correspondant aux chemins spécifi
 Chemins exclus
 ::::::::::::::
 
-Configure par expression régulière ce que vous souhaitez exclure des chemins cibles de crawl.
+Configure par expression régulière ce que vous souhaitez exclure des chemins cibles d'exploration.
 Vous pouvez en spécifier plusieurs en écrivant sur plusieurs lignes.
 
 Autorisations

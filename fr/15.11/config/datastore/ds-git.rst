@@ -107,7 +107,7 @@ Liste des paramètres
      - Extracteur de repli quand aucun motif MIME ne correspond (par défaut : ``tikaExtractor``)
    * - ``prev_commit_id``
      - Non
-     - ID du commit précédent (pour le crawl différentiel). Mis à jour automatiquement après un crawl réussi
+     - ID du commit précédent (pour l'exploration différentielle). Mis à jour automatiquement après une exploration réussie
    * - ``commit_id``
      - Non
      - ID de commit cible (par défaut : HEAD). Une branche ou un tag peut être spécifié (pour un tag, voir aussi « Spécification de branche » ci-dessous)
@@ -116,7 +116,7 @@ Liste des paramètres
      - Git ref specs (par défaut : ``+refs/heads/*:refs/heads/*``). Pour récupérer les tags, spécifiez ``+refs/tags/*:refs/tags/*`` (voir « Spécification de branche » ci-dessous)
    * - ``repository_path``
      - Non
-     - Chemin du dépôt local. Si non défini, un répertoire temporaire est créé et supprimé après le crawl
+     - Chemin du dépôt local. Si non défini, un répertoire temporaire est créé et supprimé après l'exploration
    * - ``include_pattern``
      - Non
      - Filtre d'inclusion des chemins de fichier (regex)
@@ -267,14 +267,14 @@ Extracteurs par défaut
 - ``textExtractor`` - Pour les fichiers texte
 - ``tikaExtractor`` - Pour les fichiers binaires (PDF, Word, etc.)
 
-Crawler uniquement les fichiers texte
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Explorer uniquement les fichiers texte
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
     extractors=text/.*:textExtractor,
 
-Crawler tous les fichiers
+Explorer tous les fichiers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
@@ -289,13 +289,13 @@ Types de fichiers spécifiques uniquement
     # Uniquement Markdown, YAML, JSON
     extractors=text/markdown:textExtractor,text/yaml:textExtractor,application/json:textExtractor,
 
-Crawl différentiel
-==================
+Exploration différentielle
+==========================
 
-Crawler uniquement les modifications depuis le dernier commit
--------------------------------------------------------------
+Explorer uniquement les modifications depuis le dernier commit
+--------------------------------------------------------------
 
-Après le premier crawl, définissez l'ID du commit précédent dans ``prev_commit_id`` :
+Après la première exploration, définissez l'ID du commit précédent dans ``prev_commit_id`` :
 
 ::
 
@@ -304,8 +304,8 @@ Après le premier crawl, définissez l'ID du commit précédent dans ``prev_comm
     prev_commit_id=a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
 
 .. note::
-   ``prev_commit_id`` est automatiquement mis à jour avec le dernier ID de commit après un crawl réussi.
-   Laissez-le vide pour le premier crawl afin de traiter tous les fichiers ; les crawls suivants ne traiteront que les modifications.
+   ``prev_commit_id`` est automatiquement mis à jour avec le dernier ID de commit après une exploration réussie.
+   Laissez-le vide pour la première exploration afin de traiter tous les fichiers ; les explorations suivantes ne traiteront que les modifications.
 
 Traitement des fichiers supprimés
 ---------------------------------
@@ -393,8 +393,8 @@ Script :
     content=content
     last_modified=timestamp
 
-Crawler uniquement la documentation (fichiers Markdown)
--------------------------------------------------------
+Explorer uniquement la documentation (fichiers Markdown)
+--------------------------------------------------------
 
 Paramètres :
 
@@ -415,8 +415,8 @@ Script :
         last_modified=timestamp
     }
 
-Crawler uniquement des répertoires spécifiques
-----------------------------------------------
+Explorer uniquement des répertoires spécifiques
+-----------------------------------------------
 
 Filtrage par script :
 
@@ -471,7 +471,7 @@ Dépôt introuvable
 Impossible de récupérer les fichiers
 ------------------------------------
 
-**Symptôme** : Le crawl réussit mais aucun fichier n'est récupéré
+**Symptôme** : L'exploration réussit mais aucun fichier n'est récupéré
 
 **Points à vérifier** :
 
@@ -483,7 +483,7 @@ Impossible de récupérer les fichiers
 Erreur de type MIME
 -------------------
 
-**Symptôme** : Certains fichiers ne sont pas crawlés
+**Symptôme** : Certains fichiers ne sont pas explorés
 
 **Solution** :
 
@@ -500,19 +500,19 @@ Ajuster la configuration des extracteurs :
 Dépôts volumineux
 -----------------
 
-**Symptôme** : Le crawl prend du temps ou la mémoire est insuffisante
+**Symptôme** : L'exploration prend du temps ou la mémoire est insuffisante
 
 **Solution** :
 
 1. Limiter les fichiers cibles avec ``extractors``
 2. Filtrer des répertoires spécifiques avec le script
-3. Utiliser le crawl différentiel (paramètre ``prev_commit_id``)
-4. Ajuster l'intervalle de crawl
+3. Utiliser l'exploration différentielle (paramètre ``prev_commit_id``)
+4. Ajuster l'intervalle d'exploration
 
 Spécification de branche
 ------------------------
 
-Pour crawler une branche autre que celle par défaut, spécifiez le nom de la branche ou du tag avec le paramètre ``commit_id`` :
+Pour explorer une branche autre que celle par défaut, spécifiez le nom de la branche ou du tag avec le paramètre ``commit_id`` :
 
 ::
 
@@ -520,7 +520,7 @@ Pour crawler une branche autre que celle par défaut, spécifiez le nom de la br
     base_url=https://github.com/company/repo/blob/develop/
     commit_id=develop
 
-Pour crawler un tag, celui-ci doit avoir été récupéré. Si la valeur par défaut de ``ref_specs`` ne récupère pas les tags, spécifiez ``ref_specs=+refs/tags/*:refs/tags/*`` (seuls les tags sont récupérés, pas les branches) :
+Pour explorer un tag, celui-ci doit avoir été récupéré. Si la valeur par défaut de ``ref_specs`` ne récupère pas les tags, spécifiez ``ref_specs=+refs/tags/*:refs/tags/*`` (seuls les tags sont récupérés, pas les branches) :
 
 ::
 
@@ -577,8 +577,8 @@ Ou URL personnalisée :
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs DataStore
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
 - :doc:`ds-database` - Connecteur de base de données
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - `GitHub Personal Access Tokens <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token>`_
 - `GitLab Personal Access Tokens <https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html>`_

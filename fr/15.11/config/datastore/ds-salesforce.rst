@@ -13,17 +13,17 @@ Cette fonctionnalité nécessite le plugin ``fess-ds-salesforce``.
 Objets pris en charge
 =====================
 
-- **Objets standard** : objets standard prédéfinis (Account, Contact, Lead, Opportunity, Case, Solution, etc.). L'ensemble des objets standard est fixe et la totalité d'entre eux est récupérée à chaque crawl.
+- **Objets standard** : objets standard prédéfinis (Account, Contact, Lead, Opportunity, Case, Solution, etc.). L'ensemble des objets standard est fixe et la totalité d'entre eux est récupérée à chaque exploration.
 - **Objets personnalisés** : objets définis par l'utilisateur, spécifiés via le paramètre ``custom`` (objets dont le nom API se termine par ``__c``).
 
 .. note::
 
-   Les objets standard sont toujours crawlés intégralement (il n'est pas possible de sélectionner individuellement les objets standard à crawler). Pour exclure des objets indésirables, utilisez le filtrage par URL via ``include_pattern`` / ``exclude_pattern``.
+   Les objets standard sont toujours explorés intégralement (il n'est pas possible de sélectionner individuellement les objets standard à explorer). Pour exclure des objets indésirables, utilisez le filtrage par URL via ``include_pattern`` / ``exclude_pattern``.
 
 Liste des objets standard
 -------------------------
 
-Les objets standard suivants sont crawlés. La colonne « Nom de l'objet » est l'identifiant utilisé dans le mapping des champs (par exemple ``<NomObjet>.title``) ; ``object.type`` est la valeur du type d'objet que vous pouvez référencer dans les scripts.
+Les objets standard suivants sont explorés. La colonne « Nom de l'objet » est l'identifiant utilisé dans le mapping des champs (par exemple ``<NomObjet>.title``) ; ``object.type`` est la valeur du type d'objet que vous pouvez référencer dans les scripts.
 
 .. list-table::
    :header-rows: 1
@@ -247,7 +247,7 @@ Liste des paramètres
      - Délai de connexion de chaque requête vers Salesforce en millisecondes (par défaut : 20000, 0 : aucun délai)
    * - ``read_timeout``
      - Non
-     - Délai de lecture de chaque requête vers Salesforce en millisecondes (par défaut : 0, aucun délai). Une requête expirée ignore l'objet ou interrompt le crawl. Les documents non réexplorés pendant cette exécution sont supprimés comme obsolètes, sauf s'ils ont une date d'expiration
+     - Délai de lecture de chaque requête vers Salesforce en millisecondes (par défaut : 0, aucun délai). Une requête expirée ignore l'objet ou interrompt l'exploration. Les documents non réexplorés pendant cette exécution sont supprimés comme obsolètes, sauf s'ils ont une date d'expiration
 
 Configuration du script
 -----------------------
@@ -373,8 +373,8 @@ Dans « Administration » → « Gérer les applications connectées » :
 Configuration des objets personnalisés
 ======================================
 
-Crawl des objets personnalisés
-------------------------------
+Exploration des objets personnalisés
+------------------------------------
 
 Spécifiez les noms des objets personnalisés avec le paramètre ``custom`` :
 
@@ -413,8 +413,8 @@ Règles de mapping des champs
 Exemples d'utilisation
 ======================
 
-Crawl des objets standard
---------------------------
+Exploration des objets standard
+-------------------------------
 
 Paramètres :
 
@@ -439,8 +439,8 @@ Script :
     timestamp=object.last_modified
     url=object.url
 
-Crawl des objets personnalisés
-------------------------------
+Exploration des objets personnalisés
+------------------------------------
 
 Paramètres :
 
@@ -469,8 +469,8 @@ Script :
     timestamp=object.last_modified
     url=object.url
 
-Crawl d'un environnement Sandbox
---------------------------------
+Exploration d'un environnement Sandbox
+--------------------------------------
 
 Paramètres :
 
@@ -526,14 +526,14 @@ Erreur d'authentification
 Impossible de récupérer les objets
 ----------------------------------
 
-**Symptôme** : Le crawl réussit mais aucun objet n'est récupéré
+**Symptôme** : L'exploration réussit mais aucun objet n'est récupéré
 
 **Points à vérifier** :
 
 1. Vérifier si l'utilisateur a les droits de lecture sur l'objet
 2. Pour les objets personnalisés, vérifier si le nom de l'objet est correct (nom de référence API)
 3. Vérifier si le mapping des champs est correct
-4. Vérifier les messages d'erreur dans les logs
+4. Vérifier les messages d'erreur dans les journaux
 
 Nom des objets personnalisés
 ----------------------------
@@ -571,20 +571,20 @@ Limitation de débit API
 **Solution** :
 
 1. Réduire ``number_of_threads`` (définir à 1)
-2. Augmenter l'intervalle de crawl
+2. Augmenter l'intervalle d'exploration
 3. Vérifier l'utilisation de l'API Salesforce
 4. Acheter des limites API supplémentaires si nécessaire
 
 Cas de nombreuses données
 -------------------------
 
-**Symptôme** : Le crawl prend du temps ou dépasse le délai d'attente
+**Symptôme** : L'exploration prend du temps ou dépasse le délai d'attente
 
 **Solution** :
 
-1. Diviser les objets en plusieurs DataStores
+1. Diviser les objets en plusieurs magasins de données
 2. Ajuster ``number_of_threads`` (environ 2-4)
-3. Répartir la planification des crawls
+3. Répartir la planification des explorations
 4. Mapper uniquement les champs nécessaires
 
 Erreur de format de clé privée
@@ -609,9 +609,9 @@ Vérifier si les sauts de ligne de la clé privée sont correctement en ``\n`` :
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs DataStore
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
 - :doc:`ds-database` - Connecteur de base de données
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - `Salesforce REST API <https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/>`_
 - `Salesforce OAuth 2.0 JWT Bearer Flow <https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_jwt_flow.htm>`_
 - `Salesforce Connected Apps <https://help.salesforce.com/s/articleView?id=sf.connected_app_overview.htm>`_

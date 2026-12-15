@@ -385,10 +385,10 @@ La profondeur de l'arborescence dépend donc de la longueur de l'identifiant du 
         └── _7/
             └── <identifiant du document>.png
 
-Désactivation du travail de vignettes
-=====================================
+Désactivation de la tâche de vignettes
+======================================
 
-Pour désactiver le travail de vignettes, configurez ce qui suit :
+Pour désactiver la tâche de vignettes, configurez ce qui suit :
 
 1. Dans l'interface d'administration, allez dans Système > Général, décochez « Afficher la miniature », et cliquez sur le bouton « Mettre à jour ».
 2. Définissez ``thumbnail.crawler.enabled`` sur ``false`` dans ``app/WEB-INF/classes/fess_config.properties`` ou ``/etc/fess/fess_config.properties`` (la valeur par défaut est ``true``).

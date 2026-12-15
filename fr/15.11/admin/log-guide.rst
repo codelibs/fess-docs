@@ -35,7 +35,7 @@ Les journaux de |Fess| en tant qu'application sont enregistrés.
 fess-crawler.log
 ::::::::::::::::
 
-Les journaux du crawler sont enregistrés.
+Les journaux du robot d'exploration sont enregistrés.
 
 audit.log
 :::::::::
@@ -60,7 +60,7 @@ Fichier journal du chat LLM/RAG.
 fess-urls.log
 :::::::::::::
 
-Le temps nécessaire pour un crawl est enregistré.
+Le temps nécessaire pour une exploration est enregistré.
 
 searchlog.log
 :::::::::::::
@@ -74,7 +74,7 @@ Pour ne pas inclure les champs des documents retournés dans le journal de reche
 gc-crawler.log
 ::::::::::::::
 
-Les journaux GC du processus de crawl sont enregistrés (écrits par la tâche par défaut « Default Crawler »).
+Les journaux GC du processus d'exploration sont enregistrés (écrits par la tâche par défaut « Default Crawler »).
 
 gc-fess.log
 :::::::::::

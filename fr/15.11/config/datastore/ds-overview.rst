@@ -1,14 +1,14 @@
-==================================
-Aperçu des connecteurs DataStore
-==================================
+============================================
+Aperçu des connecteurs de magasin de données
+============================================
 
 Aperçu
 ======
 
-Les connecteurs DataStore de |Fess| fournissent une fonctionnalité permettant de récupérer
+Les connecteurs de magasin de données de |Fess| fournissent une fonctionnalité permettant de récupérer
 et d'indexer du contenu depuis des sources de données autres que les sites web ou les systèmes de fichiers.
 
-En utilisant les connecteurs DataStore, vous pouvez rendre recherchables les données provenant des sources suivantes :
+En utilisant les connecteurs de magasin de données, vous pouvez rendre recherchables les données provenant des sources suivantes :
 
 - Stockage cloud (Box, Dropbox, Google Drive, OneDrive)
 - Outils de collaboration (Confluence, Jira, Slack, Notion, Backlog)
@@ -116,7 +116,7 @@ Installation des connecteurs
 Installation des plugins
 ------------------------
 
-Les plugins de connecteurs DataStore peuvent être installés depuis l'interface d'administration.
+Les plugins de connecteurs de magasin de données peuvent être installés depuis l'interface d'administration.
 
 Depuis l'interface d'administration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -128,15 +128,15 @@ Depuis l'interface d'administration
 5. Cliquez sur « Installer »
 6. Redémarrez |Fess|
 
-Configuration de base des DataStores
-====================================
+Configuration de base des magasins de données
+=============================================
 
-La configuration des connecteurs DataStore s'effectue dans l'interface d'administration sous « Robot d'exploration » → « Magasin de données ».
+La configuration des connecteurs de magasin de données s'effectue dans l'interface d'administration sous « Robot d'exploration » → « Magasin de données ».
 
 Éléments de configuration communs
 ---------------------------------
 
-Éléments de configuration communs à tous les connecteurs DataStore :
+Éléments de configuration communs à tous les connecteurs de magasin de données :
 
 .. list-table::
    :header-rows: 1
@@ -205,7 +205,7 @@ Voici un exemple pour le connecteur CSV avec les colonnes d'en-tête ``link``, `
 Configuration de l'authentification
 ===================================
 
-La plupart des connecteurs DataStore nécessitent une authentification (OAuth 2.0, clé API, compte de service, etc.).
+La plupart des connecteurs de magasin de données nécessitent une authentification (OAuth 2.0, clé API, compte de service, etc.).
 
 Les paramètres d'authentification varient selon le connecteur.
 Consultez la documentation de chaque connecteur pour les détails de configuration de l'authentification.
@@ -213,7 +213,7 @@ Consultez la documentation de chaque connecteur pour les détails de configurati
 Paramètres communs
 ==================
 
-Paramètres communs à tous les connecteurs DataStore :
+Paramètres communs à tous les connecteurs de magasin de données :
 
 .. list-table::
    :header-rows: 1
@@ -229,7 +229,7 @@ Paramètres communs à tous les connecteurs DataStore :
      - ``javascript``
      - Type de moteur de script utilisé pour le mappage des champs d'index. JavaScript est le
        moteur de script intégré à |Fess|, et l'écran de création d'une nouvelle configuration de
-       DataStore est prérempli avec ``script_type=javascript``. ``groovy`` reste disponible via
+       magasin de données est prérempli avec ``script_type=javascript``. ``groovy`` reste disponible via
        le plugin ``fess-script-groovy``. Une configuration sans ``script_type`` enregistré est
        traitée comme du Groovy, si bien qu'une configuration créée avant la 15.9 continue de
        fonctionner sans changement. Voir :doc:`../scripting-overview` pour plus de détails.
@@ -242,7 +242,7 @@ Le connecteur n'apparaît pas
 
 1. Vérifiez que le plugin est correctement installé
 2. Redémarrez |Fess|
-3. Vérifiez les erreurs dans les logs
+3. Vérifiez les erreurs dans les journaux
 
 Erreur d'authentification
 -------------------------
@@ -258,12 +258,12 @@ Impossible de récupérer les données
 1. Vérifiez le format des paramètres
 2. Vérifiez les droits d'accès aux dossiers/fichiers cibles
 3. Vérifiez les paramètres de filtre
-4. Vérifiez les messages d'erreur détaillés dans les logs
+4. Vérifiez les messages d'erreur détaillés dans les journaux
 
 Configuration de débogage
 -------------------------
 
-Pour diagnostiquer les problèmes, ajustez le niveau de log. Le crawling des DataStores s'exécute dans le processus crawler ; c'est donc le fichier de configuration des logs du crawler qu'il faut modifier :
+Pour diagnostiquer les problèmes, ajustez le niveau de journalisation. L'exploration des magasins de données s'exécute dans le processus du robot d'exploration ; c'est donc le fichier de configuration des journaux du robot d'exploration qu'il faut modifier :
 
 ``app/WEB-INF/env/crawler/resources/log4j2.xml`` :
 
@@ -274,6 +274,6 @@ Pour diagnostiquer les problèmes, ajustez le niveau de log. Le crawling des Dat
 Informations de référence
 =========================
 
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - :doc:`../../admin/plugin-guide` - Guide de gestion des plugins
-- :doc:`../../api/admin/api-admin-dataconfig` - API de configuration DataStore
+- :doc:`../../api/admin/api-admin-dataconfig` - API de configuration de magasin de données

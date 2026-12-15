@@ -52,7 +52,7 @@ Cette valeur ne peut pas être modifiée via ``fess_config.properties``.
 .. note::
    Le paramètre ``index.scroll.search.timeout`` existe, mais il est utilisé pour les traitements
    internes impliquant la mise à jour ou la suppression d'index (update by query / delete by query).
-   Il n'a aucun effet sur le délai d'expiration de la présente fonctionnalité (défilement de recherche).
+   Il n'a aucun effet sur le délai d'attente de la présente fonctionnalité (défilement de recherche).
 
 Configuration des champs de réponse
 -------------------------------------
@@ -430,7 +430,7 @@ La recherche par défilement n'est pas disponible
 2. Vérifiez que vous avez redémarré |Fess|.
 3. Consultez les journaux d'erreurs.
 
-Une erreur de délai d'expiration se produit
+Une erreur de délai d'attente se produit
 ---------------------------------------------
 
 1. Réduisez le paramètre ``num`` pour répartir le traitement.

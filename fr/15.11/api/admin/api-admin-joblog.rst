@@ -6,7 +6,7 @@ Vue d'ensemble
 ==============
 
 L'API JobLog permet de consulter et de gérer les journaux d'exécution des tâches de |Fess|.
-Vous pouvez obtenir l'historique d'exécution des tâches planifiées et des tâches de crawl, les résultats d'exécution, les informations d'erreur, et les supprimer.
+Vous pouvez obtenir l'historique d'exécution des tâches planifiées et des tâches d'exploration, les résultats d'exécution, les informations d'erreur, et les supprimer.
 
 URL de base
 ===========
@@ -257,5 +257,5 @@ Informations complémentaires
 
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
 - :doc:`api-admin-scheduler` - API du planificateur
-- :doc:`api-admin-crawlinginfo` - API des informations de crawl
+- :doc:`api-admin-crawlinginfo` - API des informations d'exploration
 - :doc:`../../admin/joblog-guide` - Guide de gestion des journaux de tâches

@@ -1,13 +1,13 @@
-=================================
-Crawl Web (recherche de site Web)
-=================================
+=======================================
+Exploration Web (recherche de site Web)
+=======================================
 
 Présentation
 ============
 
-Le crawl Web permet de parcourir les sites Web publics ou les sites Web de l'intranet à l'aide du crawler Web, puis d'enregistrer les pages collectées dans l'index de |Fess| afin de les rendre disponibles pour une recherche en texte intégral (recherche de site Web). Le crawl de sites protégés par une authentification BASIC, DIGEST, NTLM ou par formulaire est également pris en charge.
+L'exploration Web permet de parcourir les sites Web publics ou les sites Web de l'intranet à l'aide du robot d'exploration Web, puis d'enregistrer les pages collectées dans l'index de |Fess| afin de les rendre disponibles pour une recherche en texte intégral (recherche de site Web). L'exploration de sites protégés par une authentification BASIC, DIGEST, NTLM ou par formulaire est également pris en charge.
 
-La page de configuration de crawl Web configure le crawl Web.
+La page de configuration d'exploration Web configure l'exploration Web.
 
 Gestion
 =======
@@ -15,7 +15,7 @@ Gestion
 Affichage
 ---------
 
-Pour ouvrir la page de liste de configuration de crawl Web illustrée ci-dessous, cliquez sur [Robot d'exploration > Web] dans le menu de gauche.
+Pour ouvrir la page de liste de configuration d'exploration Web illustrée ci-dessous, cliquez sur [Robot d'exploration > Web] dans le menu de gauche.
 
 |image0|
 
@@ -24,7 +24,7 @@ Cliquez sur le nom de la configuration pour la modifier.
 Création de configuration
 -------------------------
 
-Cliquez sur le bouton Créer nouveau pour ouvrir la page de configuration de crawl Web.
+Cliquez sur le bouton Créer nouveau pour ouvrir la page de configuration d'exploration Web.
 La page est divisée en quatre onglets : « Général », « Inclusions et exclusions », « Paramètres d’exploration » et « Accès et état ». Cliquez sur le nom d'un onglet pour changer d'onglet. Si une saisie comporte une erreur, l'onglet qui la contient s'ouvre automatiquement. Les champs de chaque onglet sont décrits ci-dessous.
 
 Onglet Général
@@ -40,29 +40,29 @@ Nom de la configuration.
 URL
 ::::
 
-URL de départ du crawl. Spécifiez une URL par ligne.
+URL de départ de l'exploration. Spécifiez une URL par ligne.
 
 Onglet Inclusions et exclusions
 -------------------------------
 
 |image2|
 
-URL à crawler
-:::::::::::::
+URL à explorer
+::::::::::::::
 
-Les URL correspondant à l'expression régulière (format Java) spécifiée dans cet élément seront ciblées par le crawler |Fess|.
+Les URL correspondant à l'expression régulière (format Java) spécifiée dans cet élément seront ciblées par le robot d'exploration |Fess|.
 
-URL exclues du crawl
-::::::::::::::::::::
+URL exclues de l'exploration
+::::::::::::::::::::::::::::
 
-Les URL correspondant à l'expression régulière (format Java) spécifiée dans cet élément ne seront pas ciblées par le crawler |Fess|.
+Les URL correspondant à l'expression régulière (format Java) spécifiée dans cet élément ne seront pas ciblées par le robot d'exploration |Fess|.
 
 .. note::
    Dans le formulaire de création de la console d'administration, ce champ est prérempli avec ``(?i).*(css|js|jpeg|jpg|gif|png|bmp|wmv|xml|ico|exe)``.
-   Le motif est comparé à l'URL entière et s'applique aussi aux URL de départ d'un crawl.
-   La valeur par défaut correspond à toute URL qui se termine par un terme tel que ``css``, ``js`` ou ``xml`` (sans distinction de casse) ; une URL de départ comme ``sitemap.xml`` n'est donc pas récupérée et rien n'est crawlé à partir d'elle.
-   Pour crawler une telle URL, retirez le terme correspondant de la valeur par défaut.
-   Lorsqu'une URL de départ correspond à un motif de ce champ, le nom de la configuration de crawl, l'URL de départ et le motif correspondant sont journalisés en WARN dans ``fess-crawler.log``.
+   Le motif est comparé à l'URL entière et s'applique aussi aux URL de départ d'une exploration.
+   La valeur par défaut correspond à toute URL qui se termine par un terme tel que ``css``, ``js`` ou ``xml`` (sans distinction de casse) ; une URL de départ comme ``sitemap.xml`` n'est donc pas récupérée et rien n'est exploré à partir d'elle.
+   Pour explorer une telle URL, retirez le terme correspondant de la valeur par défaut.
+   Lorsqu'une URL de départ correspond à un motif de ce champ, le nom de la configuration d'exploration, l'URL de départ et le motif correspondant sont journalisés en WARN dans ``fess-crawler.log``.
 
 URL à indexer
 :::::::::::::
@@ -75,7 +75,7 @@ URL exclues de l'indexation
 Les URL correspondant à l'expression régulière (format Java) spécifiée dans cet élément ne seront pas ciblées pour la recherche.
 
 .. note::
-   Cette spécification ne s'applique qu'aux documents indexés lors des crawls suivants (les documents correspondants ne sont pas indexés). Les documents déjà indexés ne sont pas supprimés lorsque vous ajoutez cette spécification et restent dans les résultats de recherche. Lorsque « Vérifier la dernière modification » est activé dans les paramètres généraux (valeur par défaut), la date d'expiration d'un document non modifié est prolongée à chaque crawl (voir « Vérifier la dernière modification » dans :doc:`general-guide`) ; un tel document ne disparaît donc pas forcément à l'échéance définie par « Supprimer les anciens documents ». Pour retirer à coup sûr un document des résultats de recherche, supprimez-le dans la liste de recherche (interface d'administration). Un document supprimé n'est plus indexé lors des crawls suivants tant qu'il correspond à cette spécification.
+   Cette spécification ne s'applique qu'aux documents indexés lors des explorations suivantes (les documents correspondants ne sont pas indexés). Les documents déjà indexés ne sont pas supprimés lorsque vous ajoutez cette spécification et restent dans les résultats de recherche. Lorsque « Vérifier la dernière modification » est activé dans les paramètres généraux (valeur par défaut), la date d'expiration d'un document non modifié est prolongée à chaque exploration (voir « Vérifier la dernière modification » dans :doc:`general-guide`) ; un tel document ne disparaît donc pas forcément à l'échéance définie par « Supprimer les anciens documents ». Pour retirer à coup sûr un document des résultats de recherche, supprimez-le dans la liste de recherche (interface d'administration). Un document supprimé n'est plus indexé lors des explorations suivantes tant qu'il correspond à cette spécification.
 
 Onglet Paramètres d’exploration
 -------------------------------
@@ -85,12 +85,12 @@ Onglet Paramètres d’exploration
 Paramètres de configuration
 :::::::::::::::::::::::::::
 
-Vous pouvez spécifier les informations de configuration du crawl.
+Vous pouvez spécifier les informations de configuration de l'exploration.
 
 Profondeur
 ::::::::::
 
-Vous pouvez spécifier la profondeur lors du suivi des liens contenus dans les documents crawlés.
+Vous pouvez spécifier la profondeur lors du suivi des liens contenus dans les documents explorés.
 
 Nombre maximum d'accès
 ::::::::::::::::::::::
@@ -100,17 +100,17 @@ Nombre d'URL à indexer.
 Agent utilisateur
 :::::::::::::::::
 
-Nom du crawler |Fess|.
+Nom du robot d'exploration |Fess|.
 
 Nombre de threads
 :::::::::::::::::
 
-Nombre de threads pour crawler dans cette configuration.
+Nombre de threads pour explorer dans cette configuration.
 
 Intervalle
 ::::::::::
 
-Intervalle de temps pour chaque thread lors du crawl d'URL, en millisecondes.
+Intervalle de temps pour chaque thread lors de l'exploration d'URL, en millisecondes.
 
 Boost
 :::::
@@ -139,7 +139,7 @@ Pour plus de détails, consultez :doc:`../config/security-virtual-host`.
 État
 ::::
 
-Si activé, la tâche planifiée du crawler par défaut inclura cette configuration.
+Si activé, la tâche planifiée du robot d'exploration par défaut inclura cette configuration.
 
 Description
 :::::::::::
@@ -153,19 +153,19 @@ Cliquez sur le nom de la configuration dans la page de liste, puis cliquez sur l
 
 .. note::
 
-   La suppression d'une configuration ne supprime pas les documents qu'elle a déjà enregistrés dans l'index. Ils restent consultables jusqu'à leur expiration. Un document expire après le nombre de jours indiqué par « Supprimer les anciens documents » dans :doc:`general-guide` (``day.for.cleanup``, ``3`` par défaut), compté à partir du début du dernier crawl qui l'a enregistré ou mis à jour ; la tâche Doc Purger le supprime alors de l'index. Avec ``-1``, les documents enregistrés sans expiration ne sont jamais supprimés de cette façon.
+   La suppression d'une configuration ne supprime pas les documents qu'elle a déjà enregistrés dans l'index. Ils restent consultables jusqu'à leur expiration. Un document expire après le nombre de jours indiqué par « Supprimer les anciens documents » dans :doc:`general-guide` (``day.for.cleanup``, ``3`` par défaut), compté à partir du début de la dernière exploration qui l'a enregistré ou mis à jour ; la tâche Doc Purger le supprime alors de l'index. Avec ``-1``, les documents enregistrés sans expiration ne sont jamais supprimés de cette façon.
 
    Pour supprimer les documents immédiatement, supprimez-les vous-même de l'index. Dans l'écran Recherche (:doc:`searchlist-guide`), recherchez les documents de la configuration (par exemple avec ``url:`` ou ``host:``), vérifiez les résultats, puis cliquez sur le bouton « Tout supprimer par cette requête ». Vous pouvez faire de même avec ``DELETE /api/admin/searchlist/query`` (voir :doc:`../api/admin/api-admin-searchlist`).
 
-   Il en va autrement lorsque vous modifiez les autorisations d'une configuration et relancez le crawl : l'ID du document dépend des autorisations, et lorsque le crawler enregistre un document, il supprime les documents de même URL et d'ID différent que la même configuration avait enregistrés auparavant.
+   Il en va autrement lorsque vous modifiez les autorisations d'une configuration et relancez l'exploration : l'ID du document dépend des autorisations, et lorsque le robot d'exploration enregistre un document, il supprime les documents de même URL et d'ID différent que la même configuration avait enregistrés auparavant.
 
 Exemples
 ========
 
-Crawler fess.codelibs.org
--------------------------
+Explorer fess.codelibs.org
+--------------------------
 
-Pour créer une configuration de crawl Web qui crawle les pages sous https://fess.codelibs.org/, les valeurs de configuration seraient les suivantes.
+Pour créer une configuration d'exploration Web qui explore les pages sous https://fess.codelibs.org/, les valeurs de configuration seraient les suivantes.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -177,21 +177,21 @@ Pour créer une configuration de crawl Web qui crawle les pages sous https://fes
      - Fess
    * - URL
      - https://fess.codelibs.org/
-   * - URL à crawler
+   * - URL à explorer
      - ``https://fess.codelibs.org/.*``
 
 Les autres valeurs de configuration utilisent les valeurs par défaut.
 
-Crawl Web de site avec authentification Web
--------------------------------------------
+Exploration Web de site avec authentification Web
+-------------------------------------------------
 
-Fess prend en charge le crawl pour l'authentification BASIC, DIGEST et NTLM.
+Fess prend en charge l'exploration pour l'authentification BASIC, DIGEST et NTLM.
 Pour plus de détails sur l'authentification Web, consultez la page d'authentification Web.
 
 Redmine
 :::::::
 
-Pour créer une configuration de crawl Web qui crawle les pages de Redmine protégées par mot de passe (ex. https://<serveur>/), les valeurs de configuration seraient les suivantes.
+Pour créer une configuration d'exploration Web qui explore les pages de Redmine protégées par mot de passe (ex. https://<serveur>/), les valeurs de configuration seraient les suivantes.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -203,7 +203,7 @@ Pour créer une configuration de crawl Web qui crawle les pages de Redmine prot�
      - Redmine
    * - URL
      - https://<serveur>/my/page
-   * - URL à crawler
+   * - URL à explorer
      - https://<serveur>/.\*
    * - Paramètres de configuration
      - client.robotsTxtEnabled=false (Optionnel)
@@ -219,7 +219,7 @@ Ensuite, créez la configuration d'authentification Web avec les valeurs suivant
    * - Schéma
      - Form
    * - Nom d'utilisateur
-     - (Compte pour le crawl)
+     - (Compte pour l'exploration)
    * - Mot de passe
      - (Mot de passe du compte)
    * - Paramètres
@@ -238,7 +238,7 @@ Ensuite, créez la configuration d'authentification Web avec les valeurs suivant
 XWiki
 :::::
 
-Pour créer une configuration de crawl Web qui crawle les pages de XWiki (ex. https://<serveur>/xwiki/), les valeurs de configuration seraient les suivantes.
+Pour créer une configuration d'exploration Web qui explore les pages de XWiki (ex. https://<serveur>/xwiki/), les valeurs de configuration seraient les suivantes.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -250,7 +250,7 @@ Pour créer une configuration de crawl Web qui crawle les pages de XWiki (ex. ht
      - XWiki
    * - URL
      - https://<serveur>/xwiki/bin/view/Main/
-   * - URL à crawler
+   * - URL à explorer
      - https://<serveur>/.\*
    * - Paramètres de configuration
      - client.robotsTxtEnabled=false (Optionnel)
@@ -266,7 +266,7 @@ Ensuite, créez la configuration d'authentification Web avec les valeurs suivant
    * - Schéma
      - Form
    * - Nom d'utilisateur
-     - (Compte pour le crawl)
+     - (Compte pour l'exploration)
    * - Mot de passe
      - (Mot de passe du compte)
    * - Paramètres

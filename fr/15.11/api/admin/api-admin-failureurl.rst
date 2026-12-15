@@ -5,8 +5,8 @@ API FailureUrl
 Vue d'ensemble
 ==============
 
-L'API FailureUrl permet de gérer les URLs en échec lors du crawl de |Fess|.
-Vous pouvez obtenir la liste des URLs ayant provoqué une erreur pendant le crawl, les consulter individuellement, les supprimer, etc.
+L'API FailureUrl permet de gérer les URLs en échec lors de l'exploration de |Fess|.
+Vous pouvez obtenir la liste des URLs ayant provoqué une erreur pendant l'exploration, les consulter individuellement, les supprimer, etc.
 
 URL de base
 ===========
@@ -153,7 +153,7 @@ Champs de la réponse
    * - ``http_status_code``
      - Statut HTTP (valeur numérique sous forme de chaîne ; URL ``http`` / ``https`` uniquement)
    * - ``config_id``
-     - ID de la configuration de crawl
+     - ID de la configuration d'exploration
 
 .. note::
 
@@ -161,7 +161,7 @@ Champs de la réponse
 
 .. note::
 
-   ``content_length``, ``mime_type`` et ``http_status_code`` ne figurent que si le crawler les connaissait ; sinon le champ est omis. Voir :doc:`../../admin/failureurl-guide` pour les échecs concernés.
+   ``content_length``, ``mime_type`` et ``http_status_code`` ne figurent que si le robot d'exploration les connaissait ; sinon le champ est omis. Voir :doc:`../../admin/failureurl-guide` pour les échecs concernés.
 
 Obtention d'une URL en échec
 ============================
@@ -241,7 +241,7 @@ Réponse
 Types d'erreurs
 ===============
 
-``error_name`` contient le nom de classe complet de l'exception survenue pendant le crawl, tel qu'il a été capturé. Il ne s'agit pas d'une énumération fixe ; tout nom de classe peut apparaître selon l'exception levée. Voici quelques exemples représentatifs.
+``error_name`` contient le nom de classe complet de l'exception survenue pendant l'exploration, tel qu'il a été capturé. Il ne s'agit pas d'une énumération fixe ; tout nom de classe peut apparaître selon l'exception levée. Voici quelques exemples représentatifs.
 
 .. list-table::
    :header-rows: 1
@@ -339,6 +339,6 @@ Informations complémentaires
 ============================
 
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
-- :doc:`api-admin-crawlinginfo` - API des informations de crawl
+- :doc:`api-admin-crawlinginfo` - API des informations d'exploration
 - :doc:`api-admin-joblog` - API des journaux de tâches
 - :doc:`../../admin/failureurl-guide` - Guide de gestion des URLs en échec

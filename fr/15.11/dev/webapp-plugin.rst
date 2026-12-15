@@ -52,7 +52,7 @@ DI » :
    Le package des classes d'implémentation utilise
    ``org.codelibs.fess.webapp.<nom-du-plugin>``. Les fichiers de
    configuration DI sont placés dans ``src/main/resources/``. Contrairement
-   aux plugins DataStore, ils n'incluent pas de ``src/main/webapp/`` ni de
+   aux plugins de magasin de données, ils n'incluent pas de ``src/main/webapp/`` ni de
    JSP.
 
 pom.xml et manifeste

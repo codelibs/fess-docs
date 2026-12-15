@@ -589,5 +589,5 @@ Informations complémentaires
 
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
 - :doc:`api-admin-documents` - API d'enregistrement en masse de documents
-- :doc:`api-admin-crawlinginfo` - API des informations de crawl
+- :doc:`api-admin-crawlinginfo` - API des informations d'exploration
 - :doc:`../../admin/searchlist-guide` - Guide de gestion de la liste de recherche

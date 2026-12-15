@@ -357,9 +357,9 @@ L'exploration est lente
 
    Augmentez le « Nombre de threads » de la configuration d'exploration dans l'écran d'administration. La valeur par défaut est 1 pour l'exploration Web et 5 pour l'exploration du système de fichiers.
 
-3. **Ajustez la valeur de timeout**
+3. **Ajustez la valeur de délai d'attente**
 
-   Pour les sites à réponse lente, augmentez la valeur de timeout.
+   Pour les sites à réponse lente, augmentez la valeur de délai d'attente.
 
 Problèmes de données
 =====================
@@ -414,7 +414,7 @@ Des erreurs se produisent lors de la recherche, ou des résultats inattendus son
 
 2. **Redémarrez Fess**
 
-   Les index sont créés au démarrage de |Fess|. Juste après la suppression, l'index des informations utilisateur a également disparu : vous ne pouvez donc pas vous connecter à l'écran d'administration (``/api/v2/health`` continue de renvoyer ``200``). Au redémarrage de |Fess|, les index, les travaux par défaut et l'utilisateur initial (``admin``) sont recréés.
+   Les index sont créés au démarrage de |Fess|. Juste après la suppression, l'index des informations utilisateur a également disparu : vous ne pouvez donc pas vous connecter à l'écran d'administration (``/api/v2/health`` continue de renvoyer ``200``). Au redémarrage de |Fess|, les index, les tâches par défaut et l'utilisateur initial (``admin``) sont recréés.
 
 3. **Réexécutez l'exploration**
 

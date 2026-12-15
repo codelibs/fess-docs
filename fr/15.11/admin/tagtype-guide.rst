@@ -142,8 +142,8 @@ Un document conserve ses tags dans le champ ``tag`` de l'index, sous la forme
   modification au bout d'une minute environ au plus.
 - Modifier les chemins dans cet écran met à jour les documents des URL ajoutées et retirées. Modifier
   le nom ou le propriétaire remplace l'ancienne valeur des documents par la nouvelle.
-- Lorsque des documents sont indexés par un crawl ou un magasin de données, leur champ ``tag`` est
-  défini à partir des chemins des tags ; les tags survivent donc à un nouveau crawl.
+- Lorsque des documents sont indexés par une exploration ou un magasin de données, leur champ ``tag`` est
+  défini à partir des chemins des tags ; les tags survivent donc à une nouvelle exploration.
 - La tâche « Tag Updater » (``tag_updater``) reconstruit le champ ``tag`` de tous les documents à
   partir des tags. Elle n'a pas de planification ; exécutez-la depuis le planificateur au besoin.
 
@@ -156,8 +156,7 @@ Remarques pour l'exploitation
   nœuds n'atteignent jamais les documents.
 - **Exécutez Tag Updater dans les cas suivants.** La file d'attente est en mémoire : les
   modifications pas encore appliquées sont perdues au redémarrage de |Fess|. Tant que
-  ``user.tag.enabled=false``, les modifications de tags n'atteignent pas les documents et un nouveau
-  crawl efface leur champ ``tag``. Après une restauration depuis une sauvegarde, les tags des
+  ``user.tag.enabled=false``, les modifications de tags n'atteignent pas les documents et une nouvelle exploration efface leur champ ``tag``. Après une restauration depuis une sauvegarde, les tags des
   documents doivent aussi être reconstruits. Enfin, lorsque la file dépasse
   ``user.tag.queue.max.size`` (par défaut : 10000), les modifications en trop sont abandonnées avec
   un journal WARN. Dans chacun de ces cas, exécuter ``tag_updater`` reconstruit les tags des

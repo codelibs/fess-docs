@@ -8,7 +8,7 @@ Vue d'ensemble
 L'API Suggest est une API permettant de gérer les mots de suggestion utilisés par la fonctionnalité de suggestion de |Fess|.
 Elle permet d'obtenir des informations statistiques sur le nombre de mots de suggestion et de supprimer des mots de suggestion.
 
-Les mots de suggestion se divisent en deux catégories : ceux générés à partir des documents crawlés (issus des documents)
+Les mots de suggestion se divisent en deux catégories : ceux générés à partir des documents explorés (issus des documents)
 et ceux générés à partir des requêtes de recherche des utilisateurs (issus des requêtes de recherche). Cette API permet
 de les supprimer par catégorie ou de les supprimer tous ensemble.
 

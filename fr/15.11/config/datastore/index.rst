@@ -1,8 +1,8 @@
-===================================
-Guide des connecteurs DataStore
-===================================
+===========================================
+Guide des connecteurs de magasin de données
+===========================================
 
-Les connecteurs DataStore de |Fess| permettent de récupérer du contenu depuis diverses sources de données pour le rendre recherchable.
+Les connecteurs de magasin de données de |Fess| permettent de récupérer du contenu depuis diverses sources de données pour le rendre recherchable.
 
 .. toctree::
    :maxdepth: 2

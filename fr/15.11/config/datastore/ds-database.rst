@@ -58,7 +58,7 @@ Installation du pilote JDBC
 
 Le pilote JDBC n'est pas fourni avec le plugin. Procurez-vous séparément le pilote adapté à votre base de données et déposez-le vous-même.
 
-Le crawl de DataStore s'exécute dans le processus du crawler ; le pilote doit donc se trouver dans le **classpath du processus du crawler**. L'un ou l'autre de ces répertoires convient :
+L'exploration de magasin de données s'exécute dans le processus du robot d'exploration ; le pilote doit donc se trouver dans le **classpath du processus du robot d'exploration**. L'un ou l'autre de ces répertoires convient :
 
 - ``app/WEB-INF/lib/``
 - ``app/WEB-INF/env/crawler/lib/``
@@ -73,7 +73,7 @@ Le crawl de DataStore s'exécute dans le processus du crawler ; le pilote doit d
 Une fois le pilote JDBC déposé, redémarrez |Fess| pour le charger.
 
 .. note::
-   Lorsque le pilote est absent, le crawl échoue avec le message
+   Lorsque le pilote est absent, l'exploration échoue avec le message
    ``The JDBC driver ... is not on the crawler classpath.``
 
 Méthode de configuration
@@ -147,10 +147,10 @@ Liste des paramètres
      - Mot de passe de la base de données
    * - ``fetch_size``
      - Non
-     - Taille de récupération (fetch size) JDBC. ``MIN_VALUE`` demande à MySQL de lire le jeu de résultats ligne par ligne ; les autres pilotes rejettent une valeur négative, et le crawl se poursuit avec la valeur par défaut du pilote après un avertissement. Une valeur négative ou non numérique est signalée puis ignorée
+     - Taille de récupération (fetch size) JDBC. ``MIN_VALUE`` demande à MySQL de lire le jeu de résultats ligne par ligne ; les autres pilotes rejettent une valeur négative, et l'exploration se poursuit avec la valeur par défaut du pilote après un avertissement. Une valeur négative ou non numérique est signalée puis ignorée
    * - ``query_timeout``
      - Non
-     - Délai d'expiration de la requête, en secondes. ``0`` signifie aucune limite (valeur par défaut de JDBC). Si le paramètre est absent, aucun délai n'est défini
+     - Délai d'attente de la requête, en secondes. ``0`` signifie aucune limite (valeur par défaut de JDBC). Si le paramètre est absent, aucun délai n'est défini
    * - ``default_mimetype``
      - Non
      - Type MIME par défaut utilisé lors de l'extraction du contenu des colonnes BLOB/binaires
@@ -173,7 +173,7 @@ Liste des paramètres
        :doc:`ds-overview` pour plus de détails.
 
 .. note::
-   Si une requête reste bloquée, arrêter le job ne libère pas le thread du crawler.
+   Si une requête reste bloquée, arrêter la tâche ne libère pas le thread du robot d'exploration.
    La demande d'arrêt n'est vérifiée qu'entre deux lignes : elle ne peut donc pas interrompre
    un appel bloqué à l'intérieur du pilote. Définissez ``query_timeout`` pour les requêtes
    susceptibles d'être longues.
@@ -193,8 +193,8 @@ Mappez les noms de colonnes SQL vers les champs d'index :
 Champs disponibles :
 
 - ``<column_name>`` - Colonnes du résultat de la requête SQL (accès direct par le nom de colonne. Aucun préfixe tel que ``data.`` n'est ajouté)
-- ``crawlingConfig`` - la configuration du DataStore
-- ``crawlingContext`` - le contexte du crawl ; ``crawlingContext.doc`` contient le document en cours de construction
+- ``crawlingConfig`` - la configuration du magasin de données
+- ``crawlingContext`` - le contexte de l'exploration ; ``crawlingContext.doc`` contient le document en cours de construction
 
 .. note::
    Le nom de colonne doit correspondre au libellé de colonne (alias) de la clause ``SELECT``.
@@ -209,7 +209,7 @@ Champs disponibles :
    alias avec ``AS`` lorsque la portabilité est importante.
 
 .. warning::
-   Les scripts peuvent référencer **l'ensemble des paramètres du DataStore**, et pas seulement
+   Les scripts peuvent référencer **l'ensemble des paramètres du magasin de données**, et pas seulement
    les colonnes du résultat SQL. ``driver``, ``url``, ``username``, ``password`` et ``sql``
    sont tous visibles sous forme de variables portant le même nom : une colonne peut donc être
    masquée involontairement, ou la valeur d'un paramètre peut apparaître là où une colonne
@@ -219,7 +219,7 @@ Chargement de données BLOB/binaires
 =====================================
 
 Les colonnes binaires (BLOB, ``BYTEA``, tableau d'octets, flux binaire) sont soumises au
-traitement d'extraction de contenu - le même extracteur que pour le crawl de fichiers - et
+traitement d'extraction de contenu - le même extracteur que pour l'exploration de fichiers - et
 intégrées sous forme de texte.
 
 Les CLOB, NCLOB et flux de caractères ne passent **pas** par un extracteur. Ils sont lus tels
@@ -237,7 +237,7 @@ deviennent des chaînes vides.
 .. note::
    Les CLOB et NCLOB sont lus intégralement en mémoire, sans limite de taille. Pour des colonnes
    de texte très volumineuses, envisagez de les tronquer en SQL avec ``SUBSTRING`` ou équivalent.
-   Le chemin passant par l'extracteur respecte, lui, la taille maximale de contenu du crawler.
+   Le chemin passant par l'extracteur respecte, lui, la taille maximale de contenu du robot d'exploration.
 
 Pour extraire correctement du texte depuis des BLOB ou des flux binaires, il est nécessaire de
 déterminer le type de données (type MIME). La priorité de détermination est la suivante :
@@ -283,16 +283,16 @@ Méthode pour récupérer uniquement les enregistrements mis à jour :
     sql=SELECT * FROM articles WHERE id > 10000
 
 .. warning::
-   Restreindre la requête de cette manière ne transforme pas le crawl en crawl
-   incrémental. À la fin d'un crawl, |Fess| supprime les documents de cette
-   configuration du DataStore qui ne faisaient pas partie du crawl qui vient de
+   Restreindre la requête de cette manière ne transforme pas l'exploration en exploration
+   incrémentale. À la fin d'une exploration, |Fess| supprime les documents de cette
+   configuration du magasin de données qui ne faisaient pas partie de l'exploration qui vient de
    s'exécuter : une requête filtrée ne laisse donc dans l'index que les lignes
    correspondantes.
 
-   Ajoutez ``delete_old_docs=false`` aux paramètres du DataStore pour conserver les
-   documents indexés par les crawls précédents. Les lignes supprimées de la base de
+   Ajoutez ``delete_old_docs=false`` aux paramètres du magasin de données pour conserver les
+   documents indexés par les explorations précédentes. Les lignes supprimées de la base de
    données ne sont alors plus retirées de l'index non plus : exécutez donc
-   périodiquement un crawl complet.
+   périodiquement une exploration complète.
 
 Génération d'URL
 ----------------
@@ -313,7 +313,7 @@ L'URL du document est générée par le script :
 .. warning::
    ``url=url`` ne fait ce à quoi on s'attend que si le résultat du ``SELECT`` comporte une
    colonne portant le libellé ``url``. En l'absence d'une telle colonne, c'est le paramètre du
-   DataStore de même nom - autrement dit l'**URL de connexion JDBC** - qui devient l'URL du
+   magasin de données de même nom - autrement dit l'**URL de connexion JDBC** - qui devient l'URL du
    document. Définissez un alias pour la colonne, comme dans ``SELECT page_url AS url``, ou
    indiquez-la dans le script, comme dans ``url=page_url``.
 
@@ -360,7 +360,7 @@ Méthodes recommandées :
 2. Utiliser des variables d'environnement
 
    Une variable d'environnement dont le nom commence par ``FESS_ENV_`` est développée à
-   l'intérieur d'un paramètre du DataStore sous la forme ``${nom de la variable}`` :
+   l'intérieur d'un paramètre du magasin de données sous la forme ``${nom de la variable}`` :
 
    ::
 
@@ -440,7 +440,7 @@ Script :
 Dépannage
 =========
 
-Lorsqu'un crawl échoue, le message du journal indique quelle étape a échoué.
+Lorsqu'une exploration échoue, le message du journal indique quelle étape a échoué.
 
 Pilote JDBC introuvable
 -----------------------
@@ -486,7 +486,7 @@ Un paramètre obligatoire n'est pas défini. Vérifiez le champ des paramètres.
 Seules certaines lignes échouent
 --------------------------------
 
-Une ligne en échec n'interrompt pas le crawl : elle est enregistrée sous « Informations système » → « URL d'échec ». L'URL du document est utilisée lorsque les scripts en ont produit une, et
+Une ligne en échec n'interrompt pas l'exploration : elle est enregistrée sous « Informations système » → « URL d'échec ». L'URL du document est utilisée lorsque les scripts en ont produit une, et
 ``datastore://<id de la configuration DataStore>/<numéro de ligne>`` dans le cas contraire.
 
 Les documents n'apparaissent pas dans les résultats de recherche
@@ -494,14 +494,14 @@ Les documents n'apparaissent pas dans les résultats de recherche
 
 1. Vérifiez que les scripts définissent ``url``, ``title`` et ``content``
 2. Vérifiez que la casse des libellés de colonne correspond à celle utilisée par les scripts (voir « Configuration du script »)
-3. Vérifiez le nombre de documents dans le journal du job de crawl
+3. Vérifiez le nombre de documents dans le journal de la tâche d'exploration
 
 Informations de référence
 ==========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs DataStore
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
 - :doc:`ds-csv` - Connecteur CSV
 - :doc:`ds-json` - Connecteur JSON
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
-- :doc:`../crawler-basic` - Configuration de base du robot d'indexation
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
+- :doc:`../crawler-basic` - Configuration de base du robot d'exploration
 - :doc:`../search-basic` - Fonction de recherche

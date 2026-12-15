@@ -27,7 +27,7 @@ conversation ordinaire.
 Exemples :
 
 - « Comment installer Fess ? »
-- « Comment crawler des fichiers ? »
+- « Comment explorer des fichiers ? »
 - « Que faire si les résultats de recherche ne s'affichent pas ? »
 
 Réponses tenant compte du contexte
@@ -149,8 +149,8 @@ Une question précise permet d'obtenir une réponse plus appropriée qu'une ques
      - Comment modifier les paramètres de mémoire de Fess ?
    * - J'ai une erreur
      - J'obtiens l'erreur « index introuvable » lors d'une recherche
-   * - À propos du crawl
-     - Comment configurer les exclusions lors du crawl d'un site web ?
+   * - À propos de l'exploration
+     - Comment configurer les exclusions lors de l'exploration d'un site web ?
 
 Fournir du contexte
 ------------------------
@@ -160,7 +160,7 @@ Indiquer la situation ou l'objectif permet d'obtenir des réponses plus adaptée
 Bons exemples :
 
 - « J'utilise Fess dans un environnement Docker. Comment changer l'emplacement de stockage des
-  logs ? »
+  journaux ? »
 - « C'est la première fois que j'utilise Fess. Que dois-je faire en premier ? »
 
 Poser des questions par étapes
@@ -168,7 +168,7 @@ Poser des questions par étapes
 
 Les problèmes complexes deviennent plus faciles à traiter lorsqu'on les aborde par étapes.
 
-1. « Fess peut-il crawler des partages de fichiers ? »
+1. « Fess peut-il explorer des partages de fichiers ? »
 2. « Comment se connecter via le protocole SMB ? »
 3. « Que faire pour un dossier partagé nécessitant une authentification ? »
 

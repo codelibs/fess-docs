@@ -1,12 +1,12 @@
-==================================
-Développement de plugins DataStore
-==================================
+==============================================
+Développement de plugins de magasin de données
+==============================================
 
 Aperçu
 ======
 
-En développant un plugin DataStore, vous pouvez ajouter à |Fess| la capacité
-de récupérer du contenu depuis de nouvelles sources de données. Un DataStore
+En développant un plugin de magasin de données, vous pouvez ajouter à |Fess| la capacité
+de récupérer du contenu depuis de nouvelles sources de données. Un magasin de données
 récupère des enregistrements depuis un système externe (base de données, API,
 fichiers, etc.), les convertit en champs d'index selon le script de mapping
 défini dans l'écran d'administration, puis les enregistre dans l'index de
@@ -21,7 +21,7 @@ plus simple de partir en copiant ce projet.
 Structure de base
 =================
 
-Un plugin DataStore se compose des trois éléments suivants.
+Un plugin de magasin de données se compose des trois éléments suivants.
 
 - créer une classe héritant de ``AbstractDataStore``
 - implémenter les deux méthodes ``getName()`` et ``storeData()``
@@ -68,7 +68,7 @@ Implémentation minimale
 Enregistrement du composant
 ----------------------------
 
-Pour que |Fess| reconnaisse le DataStore créé, enregistrez le composant dans
+Pour que |Fess| reconnaisse le magasin de données créé, enregistrez le composant dans
 ``src/main/resources/fess_ds++.xml``.
 
 .. code-block:: xml
@@ -87,7 +87,7 @@ par ``AbstractDataStore`` est appelée automatiquement après la création du
 composant, ce qui enregistre celui-ci auprès de ``DataStoreFactory``. Le nom
 enregistré à ce moment est la valeur de retour de ``getName()`` (``ExampleDataStore``
 dans l'exemple ci-dessus), qui devient le « nom du gestionnaire » sélectionnable dans
-la configuration du DataStore de l'écran d'administration.
+la configuration du magasin de données de l'écran d'administration.
 
 AbstractDataStore
 =================
@@ -104,7 +104,7 @@ Méthodes principales
      - Description
    * - ``getName()``
      - Implémentation (obligatoire)
-     - Méthode abstraite retournant le nom du gestionnaire du DataStore. Il est d'usage de retourner ``getClass().getSimpleName()``
+     - Méthode abstraite retournant le nom du gestionnaire du magasin de données. Il est d'usage de retourner ``getClass().getSimpleName()``
    * - ``storeData()``
      - Implémentation (obligatoire)
      - Méthode abstraite effectuant la récupération, la conversion et l'enregistrement des données dans l'index
@@ -141,7 +141,7 @@ Paramètres passés à la méthode ``storeData()`` :
      - Description
    * - ``dataConfig``
      - ``DataConfig``
-     - Configuration du DataStore (ID, nom du gestionnaire, paramètres, scripts, etc.)
+     - Configuration du magasin de données (ID, nom du gestionnaire, paramètres, scripts, etc.)
    * - ``callback``
      - ``IndexUpdateCallback``
      - Callback permettant d'enregistrer le document généré dans l'index
@@ -179,8 +179,8 @@ L'implémentation de ``storeData()`` traite les données selon le flux suivant.
 Exemple d'implémentation
 ========================
 
-DataStore simple
------------------
+Magasin de données simple
+-------------------------
 
 Exemple récupérant des enregistrements depuis une API externe et les
 enregistrant dans l'index.
@@ -544,6 +544,6 @@ Informations complémentaires
 
 - :doc:`plugin-architecture` - Architecture des plugins
 - :doc:`../admin/plugin-guide` - Installation des plugins
-- :doc:`../config/datastore/ds-overview` - Vue d'ensemble des connecteurs DataStore
-- `fess-ds-example <https://github.com/codelibs/fess-ds-example>`__ - Modèle d'implémentation de plugin DataStore
+- :doc:`../config/datastore/ds-overview` - Vue d'ensemble des connecteurs de magasin de données
+- `fess-ds-example <https://github.com/codelibs/fess-ds-example>`__ - Modèle d'implémentation de plugin de magasin de données
 - `GitHub: fess-ds-* <https://github.com/codelibs?q=fess-ds>`__ - Exemples de connecteurs publiés

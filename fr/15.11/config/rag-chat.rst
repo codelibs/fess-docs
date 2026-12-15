@@ -207,7 +207,7 @@ Liste des configurations principales disponibles dans ``fess_config.properties``
 Paramètres de génération
 ========================
 
-Dans |Fess| 15.11, les paramètres de génération (nombre maximum de tokens, température, etc.) se configurent par fournisseur
+Dans |Fess| 15.11, les paramètres de génération (nombre maximum de jetons, température, etc.) se configurent par fournisseur
 et par type de prompt. Ces configurations sont gérées comme paramètres de chaque plugin ``fess-llm-*``
 et non comme configurations principales.
 
@@ -347,7 +347,7 @@ Considérations sur le contrôle de la concurrence
 - Tenez compte également des limitations de débit côté fournisseur LLM
 - Dans les environnements à forte charge, il est recommandé de configurer des valeurs plus petites
 - Lorsque la limite de concurrence est atteinte, les requêtes entrent dans une file d'attente et sont traitées séquentiellement
-- Si l'attente d'un permis dépasse ``concurrency.wait.timeout``, la requête échoue avec une erreur de timeout
+- Si l'attente d'un permis dépasse ``concurrency.wait.timeout``, la requête échoue avec une erreur de délai d'attente
 
 Mode d'historique de conversation
 =================================
@@ -375,7 +375,7 @@ Mode d'historique de conversation
 
 .. note::
 
-   En mode ``smart_summary``, le corps de la réponse est remplacé par la requête de recherche et les titres référencés, ce qui préserve le contexte efficacement tout en réduisant l'utilisation des tokens.
+   En mode ``smart_summary``, le corps de la réponse est remplacé par la requête de recherche et les titres référencés, ce qui préserve le contexte efficacement tout en réduisant l'utilisation des jetons.
    Les paires de messages utilisateur et assistant sont groupées en tours et empaquetées de manière optimale dans un budget de caractères.
    Les limites maximales de caractères pour l'historique et le résumé sont contrôlées par l'implémentation ``LlmClient`` de chaque plugin ``fess-llm-*``.
 
@@ -537,13 +537,13 @@ Exemple de requête :
    * - ``fallback``
      - Notifie lorsque la requête est régénérée suite à l'absence de résultats ou de résultats pertinents (``{ phase, reason, original_query?, new_query? }``, raison : ``no_results`` ou ``no_relevant_results``)
    * - ``warning``
-     - Notifie lors d'un avertissement récupérable (``{ phase, code, detail? }``, ex. épuisement des tokens d'un modèle de raisonnement)
+     - Notifie lors d'un avertissement récupérable (``{ phase, code, detail? }``, ex. épuisement des jetons d'un modèle de raisonnement)
    * - ``sources``
      - Informations sur les documents sources (``{ sources: [...] }``)
    * - ``done``
      - Traitement terminé (``{ session_id, html_content? }``). ``html_content`` contient la chaîne HTML rendue depuis Markdown
    * - ``error``
-     - Échec terminal en cours de stream (``{ phase?, message, error_code }``). Timeout, dépassement de la longueur de contexte, modèle introuvable, réponse invalide, erreur de connexion, etc.
+     - Échec terminal en cours de stream (``{ phase?, message, error_code }``). Délai d'attente, dépassement de la longueur de contexte, modèle introuvable, réponse invalide, erreur de connexion, etc.
 
 Effacer une session
 --------------------
@@ -766,7 +766,7 @@ Pour investiguer les problèmes, ajustez le niveau de journalisation pour affich
     <Logger name="org.codelibs.fess.chat" level="DEBUG"/>
 
 Les messages de journal utilisent le préfixe ``[RAG]``, avec des sous-préfixes tels que ``[RAG:INTENT]``, ``[RAG:EVAL]`` et ``[RAG:ANSWER]`` pour chaque phase.
-Au niveau INFO, les journaux de fin de chat (durée, nombre de sources) sont émis. Au niveau DEBUG, les détails d'utilisation des tokens, de contrôle de concurrence et d'empaquetage de l'historique sont émis.
+Au niveau INFO, les journaux de fin de chat (durée, nombre de sources) sont émis. Au niveau DEBUG, les détails d'utilisation des jetons, de contrôle de concurrence et d'empaquetage de l'historique sont émis.
 
 Journal de recherche et type d'accès
 -------------------------------------

@@ -21,7 +21,7 @@ Ce guide complet couvre la configuration de |Fess|. Chaque section est organisé
 
 .. toctree::
    :maxdepth: 2
-   :caption: Configuration du crawler
+   :caption: Configuration du robot d'exploration
 
    crawler-basic
    crawler-advanced
@@ -30,7 +30,7 @@ Ce guide complet couvre la configuration de |Fess|. Chaque section est organisé
 
 .. toctree::
    :maxdepth: 2
-   :caption: Connecteurs Data Store
+   :caption: Connecteurs de magasin de données
 
    datastore/index
 

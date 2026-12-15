@@ -119,17 +119,17 @@ Configuration du proxy
 Vue d'ensemble
 --------------
 
-Lors du crawl de sites externes depuis un intranet ou de l'accès à des API externes,
+Lors de l'exploration de sites externes depuis un intranet ou de l'accès à des API externes,
 les communications peuvent être bloquées par un pare-feu.
 Dans de tels environnements, il est nécessaire de configurer la communication via un serveur proxy.
 
-Configuration du proxy pour le crawler
---------------------------------------
+Configuration du proxy pour le robot d'exploration
+--------------------------------------------------
 
 Configuration de base
 ~~~~~~~~~~~~~~~~~~~~~
 
-Dans l'interface d'administration, spécifiez dans les paramètres de configuration du crawl comme suit.
+Dans l'interface d'administration, spécifiez dans les paramètres de configuration de l'exploration comme suit.
 
 ::
 
@@ -151,7 +151,7 @@ Si le serveur proxy nécessite une authentification, ajoutez ce qui suit.
 Exclusion d'hôtes spécifiques du proxy
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Les paramètres de proxy du crawler ne prennent pas en charge nonProxyHosts.
+Les paramètres de proxy du robot d'exploration ne prennent pas en charge nonProxyHosts.
 Pour exclure des hôtes spécifiques du proxy, utilisez la variable d'environnement ``FESS_NON_PROXY_HOSTS``.
 Ce paramètre est converti en propriété système Java ``http.nonProxyHosts`` et s'applique à toutes les communications HTTP de Fess.
 
@@ -159,11 +159,11 @@ Ce paramètre est converti en propriété système Java ``http.nonProxyHosts`` e
 
     FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
 
-Configuration du proxy par défaut du crawler
---------------------------------------------
+Configuration du proxy par défaut du robot d'exploration
+--------------------------------------------------------
 
-Pour définir un proxy par défaut lorsque ``client.proxyHost`` n'est pas spécifié dans les configurations de crawl individuelles, configurez dans ``fess_config.properties``.
-Ce paramètre s'applique au proxy par défaut du crawler, ainsi qu'à la communication HTTP de l'intégration LLM et aux téléchargements de plugins. En revanche, il ne s'applique pas à la communication de certaines bibliothèques Java telles que l'authentification SSO. Pour appliquer un proxy à l'ensemble de l'application Fess (y compris l'authentification SSO), utilisez les variables d'environnement décrites ci-dessous (``FESS_PROXY_HOST``, etc.).
+Pour définir un proxy par défaut lorsque ``client.proxyHost`` n'est pas spécifié dans les configurations d'exploration individuelles, configurez dans ``fess_config.properties``.
+Ce paramètre s'applique au proxy par défaut du robot d'exploration, ainsi qu'à la communication HTTP de l'intégration LLM et aux téléchargements de plugins. En revanche, il ne s'applique pas à la communication de certaines bibliothèques Java telles que l'authentification SSO. Pour appliquer un proxy à l'ensemble de l'application Fess (y compris l'authentification SSO), utilisez les variables d'environnement décrites ci-dessous (``FESS_PROXY_HOST``, etc.).
 
 ::
 
@@ -193,7 +193,7 @@ Ces variables d'environnement sont converties en propriétés système Java (``h
 Pour les paquets RPM, configurez dans ``/etc/sysconfig/fess``. Pour les paquets DEB, configurez dans ``/etc/default/fess``.
 
 .. note::
-   Les paramètres ``http.proxy.*`` de ``fess_config.properties`` sont utilisés pour le proxy par défaut du crawler, ainsi que pour l'intégration LLM et les téléchargements de plugins.
+   Les paramètres ``http.proxy.*`` de ``fess_config.properties`` sont utilisés pour le proxy par défaut du robot d'exploration, ainsi que pour l'intégration LLM et les téléchargements de plugins.
    Pour utiliser un proxy pour l'ensemble de l'application Fess, y compris l'authentification SSO (communication HTTP à l'échelle de la JVM), définissez les variables d'environnement ci-dessus.
 
 Configuration de la communication HTTP
@@ -436,8 +436,8 @@ Impossible d'accéder après modification du port
 2. Vérifiez si le port correspondant est ouvert dans le pare-feu.
 3. Vérifiez les erreurs dans le fichier journal (``fess.log``).
 
-Impossible de crawler via le proxy
-----------------------------------
+Impossible d'explorer via le proxy
+-----------------------------------
 
 1. Vérifiez si le nom d'hôte et le port du serveur proxy sont corrects.
 2. Si le serveur proxy nécessite une authentification, configurez le nom d'utilisateur et le mot de passe.
@@ -466,5 +466,5 @@ Informations de référence
 - :doc:`setup-memory` - Configuration de la mémoire
 - :doc:`setup-windows-service` - Configuration du service Windows
 - :doc:`security-virtual-host` - Configuration de l'hôte virtuel
-- :doc:`crawler-advanced` - Configuration avancée du crawler
+- :doc:`crawler-advanced` - Configuration avancée du robot d'exploration
 - `OpenSearch Configuration <https://opensearch.org/docs/latest/install-and-configure/configuration/>`_

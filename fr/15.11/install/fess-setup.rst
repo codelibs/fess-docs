@@ -150,7 +150,7 @@ Définit dans ``fess_config.properties`` deux valeurs livrées avec des valeurs 
 
 Le mot de passe initial est lu lorsque |Fess| crée l'index des utilisateurs, à son premier démarrage. Ensuite, le compte ``admin`` est stocké dans l'index : exécuter ``init`` plus tard ne modifie donc pas le mot de passe de l'utilisateur ``admin``.
 
-La clé de chiffrement chiffre les mots de passe que |Fess| enregistre dans les configurations de crawl et de magasins de données, et une valeur enregistrée avec une clé ne peut pas être lue avec une autre. ``init`` ne remplace donc la clé de chiffrement que tant qu'elle a encore la valeur livrée (ou qu'elle est vide). Pour cette raison, une deuxième exécution échoue sans modifier aucune des deux valeurs, sauf si vous indiquez ``--force``.
+La clé de chiffrement chiffre les mots de passe que |Fess| enregistre dans les configurations d'exploration et de magasins de données, et une valeur enregistrée avec une clé ne peut pas être lue avec une autre. ``init`` ne remplace donc la clé de chiffrement que tant qu'elle a encore la valeur livrée (ou qu'elle est vide). Pour cette raison, une deuxième exécution échoue sans modifier aucune des deux valeurs, sauf si vous indiquez ``--force``.
 
 .. list-table::
    :header-rows: 1

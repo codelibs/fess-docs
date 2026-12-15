@@ -21,8 +21,8 @@ Contenu pris en charge
 - Pièces jointes des tickets, pages Wiki et documents
 - Fichiers partagés d'un projet
 
-Chaque crawl est un crawl complet. Par défaut, les documents qui ont disparu de Backlog ne sont pas supprimés
-à la fin du crawl ; ils sont supprimés lorsqu'ils expirent (voir « Contenu supprimé et accès révoqué »).
+Chaque exploration est une exploration complète. Par défaut, les documents qui ont disparu de Backlog ne sont pas supprimés
+à la fin de l'exploration ; ils sont supprimés lorsqu'ils expirent (voir « Contenu supprimé et accès révoqué »).
 
 Prérequis
 =========
@@ -42,7 +42,7 @@ Configuration côté Backlog
 --------------------------
 
 1. Créez un utilisateur Backlog dédié à l'exploration et émettez-lui une clé d'API (« Paramètres personnels » → « API »).
-   Le crawl voit exactement ce que voit cet utilisateur.
+   L'exploration voit exactement ce que voit cet utilisateur.
 2. Ajoutez l'utilisateur à chaque projet à explorer. Le connecteur ne demande pas les projets que l'utilisateur n'a pas rejoints,
    même si l'utilisateur est administrateur de l'espace.
 3. Attribuez à l'utilisateur un rôle sans restriction (Administrateur ou Utilisateur normal). Avec un rôle restreint,
@@ -51,7 +51,7 @@ Configuration côté Backlog
    Sur un tel 403, le connecteur consigne un avertissement par projet et par fonctionnalité, ignore cette fonctionnalité pour ce projet
    (pièces jointes des tickets, pièces jointes du Wiki, pièces jointes des documents ou fichiers partagés) et poursuit le reste.
 4. Si l'espace exige l'authentification à deux facteurs pour l'accès à l'API, Backlog répond avec le code d'erreur 12
-   (RequiredMFAError) et le crawl est interrompu.
+   (RequiredMFAError) et l'exploration est interrompue.
 
 La clé d'API n'est envoyée que dans l'en-tête de requête ``Backlog-API-Key``. Elle n'est pas transmise au script,
 ce connecteur ne l'écrit pas dans les journaux, et les redirections HTTP ne sont pas suivies, de sorte que la clé ne quitte jamais l'hôte de l'espace.
@@ -107,7 +107,7 @@ Liste des paramètres
      - La clé d'API Backlog. Elle n'est pas transmise au script et n'est pas consignée dans les journaux
    * - ``space_url``
      - Oui
-     - L'URL de l'espace, par exemple ``https://example.backlog.com``. Seul ``https`` est accepté, et seuls le schéma et l'hôte peuvent être indiqués (une barre oblique finale est ignorée). Une valeur absente, mal formée ou en ``http`` interrompt le crawl
+     - L'URL de l'espace, par exemple ``https://example.backlog.com``. Seul ``https`` est accepté, et seuls le schéma et l'hôte peuvent être indiqués (une barre oblique finale est ignorée). Une valeur absente, mal formée ou en ``http`` interrompt l'exploration
    * - ``project_keys``
      - Non
      - Clés de projet à explorer, séparées par des virgules (insensible à la casse). Si vide, tous les projets visibles par l'utilisateur sont explorés. Une clé non visible par l'utilisateur est consignée comme avertissement
@@ -188,7 +188,7 @@ Configuration du script
 .. important::
 
    ``role=backlog.roles`` est nécessaire pour que la restriction aux membres du projet prenne effet.
-   Sans cette ligne, seul le champ « Autorisations » de la configuration du DataStore parvient à l'index.
+   Sans cette ligne, seul le champ « Autorisations » de la configuration du magasin de données parvient à l'index.
 
 Champs disponibles
 ~~~~~~~~~~~~~~~~~~
@@ -291,7 +291,7 @@ Avec ``permission_sync=true`` (par défaut), chaque document d'un projet reçoit
 - un rôle ``{user}`` pour le ``mailAddress`` et un pour le ``userId`` de chaque membre du projet
   (les valeurs vides sont ignorées), de sorte qu'un membre peut se connecter à |Fess| avec l'un ou l'autre
 - la valeur de ``default_permissions``
-- la valeur du champ « Autorisations » de la configuration du DataStore
+- la valeur du champ « Autorisations » de la configuration du magasin de données
 
 Si les membres du projet ne peuvent pas être récupérés, ou si aucun d'eux n'a de ``mailAddress`` ou de ``userId`` utilisable,
 le projet entier est ignoré et enregistré sous « Informations système » → « URL d'échec ». Il n'est jamais indexé sans les rôles de ses membres.
@@ -300,7 +300,7 @@ Avec ``permission_sync=false``, seuls ``default_permissions`` et le champ « Aut
 
 .. warning::
 
-   Videz le champ « Autorisations » de la configuration du DataStore. L'interface d'administration le préremplit avec ``{role}guest``,
+   Videz le champ « Autorisations » de la configuration du magasin de données. L'interface d'administration le préremplit avec ``{role}guest``,
    que détiennent tous les utilisateurs, y compris les chercheurs anonymes. S'il est conservé, il est fusionné dans les rôles de chaque document
    et tout le contenu de Backlog devient consultable par tous.
    Avec ``permission_sync=true``, le connecteur consigne un avertissement par projet lorsqu'un rôle invité se retrouve parmi ses rôles.
@@ -319,15 +319,15 @@ Contenu supprimé et accès révoqué
 =================================
 
 Par défaut, |Fess| attribue à chaque document une date d'expiration (le paramètre « Supprimer les anciens documents » de Général, trois jours par défaut)
-et ne supprime pas à la fin d'un crawl les documents qui en ont une. Les documents expirés sont supprimés par le Doc Purger. Par conséquent, par défaut :
+et ne supprime pas à la fin d'une exploration les documents qui en ont une. Les documents expirés sont supprimés par le Doc Purger. Par conséquent, par défaut :
 
 - le contenu supprimé dans Backlog reste consultable pendant trois jours environ au maximum
 - lorsqu'un membre quitte un projet, il conserve l'accès aux documents déjà indexés du projet pendant trois jours environ au maximum.
-  Le crawl suivant les indexe à nouveau sous de nouveaux ID de document (l'ID inclut la liste des rôles), et les anciennes copies, avec les anciens rôles,
+  L'exploration suivante les indexe à nouveau sous de nouveaux ID de document (l'ID inclut la liste des rôles), et les anciennes copies, avec les anciens rôles,
   restent jusqu'à leur expiration. Pendant ce temps, les autres membres voient des résultats en double
 
-Pour supprimer ces documents à la fin du crawl, ajoutez ``keep_expires_docs=false`` aux paramètres de la configuration du DataStore.
-|Fess| supprime alors tous les documents de cette configuration que le crawl n'a pas réindexés, ce qui s'applique aussi à tout ce que le crawl n'a pas atteint (voir « Gestion des erreurs »).
+Pour supprimer ces documents à la fin de l'exploration, ajoutez ``keep_expires_docs=false`` aux paramètres de la configuration du magasin de données.
+|Fess| supprime alors tous les documents de cette configuration que l'exploration n'a pas réindexés, ce qui s'applique aussi à tout ce que l'exploration n'a pas atteint (voir « Gestion des erreurs »).
 
 Exemples d'utilisation
 ======================
@@ -357,8 +357,8 @@ Paramètres :
     include_attachments=false
     include_shared_files=false
 
-Supprimer à la fin du crawl les documents supprimés dans Backlog
-----------------------------------------------------------------
+Supprimer à la fin de l'exploration les documents supprimés dans Backlog
+------------------------------------------------------------------------
 
 Paramètres :
 
@@ -371,26 +371,26 @@ Paramètres :
 Gestion des erreurs
 ===================
 
-- Le crawl n'est interrompu que sur un HTTP ``401``, le code d'erreur Backlog 11 (AuthenticationError) ou 12 (RequiredMFAError),
+- L'exploration n'est interrompue que sur un HTTP ``401``, le code d'erreur Backlog 11 (AuthenticationError) ou 12 (RequiredMFAError),
   un ``api_key`` ou ``space_url`` absent ou mal formé, ou un échec de la liste des projets.
 - Sur HTTP ``429``, la requête attend jusqu'à l'heure indiquée par l'en-tête ``X-RateLimit-Reset`` (120 secondes au maximum ; 60 secondes si l'en-tête est absent) puis est relancée.
   Sur HTTP ``5xx`` et les échecs de connexion, la requête est relancée avec un délai exponentiel (1 seconde, 2 secondes, 4 secondes, jusqu'à 60 secondes).
   Une fois les ``max_retry_count`` nouvelles tentatives épuisées, cet élément échoue.
-- Toute autre erreur (``403``, ``404``, tentatives épuisées) est enregistrée pour cet élément seulement et le crawl continue.
-- Un élément en échec ne fait pas échouer la tâche de crawl. Après un crawl, consultez « Informations système » → « URL d'échec » et le journal du crawler.
-- Avec ``keep_expires_docs=false``, le contenu situé sous un échec n'est pas réindexé et est donc supprimé à la fin de ce crawl :
-  tout ce qui se trouve sous un listage en échec, un projet ignoré ou une fonctionnalité ignorée sur un 403 disparaît de l'index jusqu'à ce qu'un crawl ultérieur se termine sans cet échec.
-  Il en va de même pour un crawl interrompu. Par défaut, ce contenu reste consultable jusqu'à son expiration.
+- Toute autre erreur (``403``, ``404``, tentatives épuisées) est enregistrée pour cet élément seulement et l'exploration continue.
+- Un élément en échec ne fait pas échouer la tâche d'exploration. Après une exploration, consultez « Informations système » → « URL d'échec » et le journal du robot d'exploration.
+- Avec ``keep_expires_docs=false``, le contenu situé sous un échec n'est pas réindexé et est donc supprimé à la fin de cette exploration :
+  tout ce qui se trouve sous un listage en échec, un projet ignoré ou une fonctionnalité ignorée sur un 403 disparaît de l'index jusqu'à ce qu'une exploration ultérieure se termine sans cet échec.
+  Il en va de même pour une exploration interrompue. Par défaut, ce contenu reste consultable jusqu'à son expiration.
 
 Dépannage
 =========
 
-Le crawl est interrompu au démarrage
-------------------------------------
+L'exploration est interrompue au démarrage
+------------------------------------------
 
 1. Vérifiez que ``api_key`` est correcte et a été émise pour un utilisateur de cet espace
 2. Vérifiez que ``space_url`` est une URL ``https`` avec uniquement l'hôte, comme ``https://example.backlog.com``
-3. Si l'espace exige l'authentification à deux facteurs pour l'accès à l'API, le crawl est interrompu avec RequiredMFAError
+3. Si l'espace exige l'authentification à deux facteurs pour l'accès à l'API, l'exploration est interrompue avec RequiredMFAError
 
 Un projet n'est pas indexé
 --------------------------
@@ -407,9 +407,9 @@ Attribuez à l'utilisateur de l'API un rôle sans restriction. Le journal contie
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs DataStore
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
 - :doc:`ds-atlassian` - Connecteur Atlassian
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - :doc:`../../admin/failureurl-guide` - URL en échec
 - :doc:`../../admin/plugin-guide` - Guide de gestion des plugins
 - `Backlog API Documentation <https://developer.nulab.com/docs/backlog/>`_

@@ -7,7 +7,7 @@ Vue d'ensemble
 
 L'API General est une API permettant de gérer les paramètres généraux de |Fess|
 (configuration à l'échelle du système). Vous pouvez obtenir et mettre à jour les
-paramètres relatifs au crawl, aux journaux, à l'affichage des résultats de
+paramètres relatifs à l'exploration, aux journaux, à l'affichage des résultats de
 recherche, aux suggestions, aux périodes de conservation des journaux, aux
 notifications, à l'authentification (LDAP / SSO) et à l'intégration du stockage
 cloud. Ces paramètres correspondent aux réglages « Général » de l'interface
@@ -107,7 +107,7 @@ nombres.
 
    Ce qui précède ne montre que les champs représentatifs à titre d'exemple. L'objet
    ``setting`` réel dans la réponse contient tous les champs des paramètres généraux
-   (crawl, recherche, notification, LDAP, SSO, stockage, etc.). Consultez la page des
+   (exploration, recherche, notification, LDAP, SSO, stockage, etc.). Consultez la page des
    réglages « Général » de l'interface d'administration pour la liste complète des champs.
 
 .. note::
@@ -203,16 +203,16 @@ spécifiés sous forme de chaînes ``"true"`` / ``"false"``.
      - Description
    * - ``incremental_crawling``
      - Non
-     - Activer/désactiver le crawl incrémental
+     - Activer/désactiver l'exploration incrémentale
    * - ``day_for_cleanup``
      - Oui
-     - Nombre de jours de conservation des documents crawlés (-1 = nettoyage désactivé ; plage : -1 à 1000)
+     - Nombre de jours de conservation des documents explorés (-1 = nettoyage désactivé ; plage : -1 à 1000)
    * - ``crawling_thread_count``
      - Oui
-     - Nombre de threads utilisés pour le crawl (plage : 0 à 100)
+     - Nombre de threads utilisés pour l'exploration (plage : 0 à 100)
    * - ``failure_count_threshold``
      - Oui
-     - Seuil du nombre d'échecs pour arrêter le crawl d'une URL (-1 = désactivé ; plage : -1 à 10000)
+     - Seuil du nombre d'échecs pour arrêter l'exploration d'une URL (-1 = désactivé ; plage : -1 à 10000)
    * - ``csv_file_encoding``
      - Oui
      - Encodage de l'export CSV
@@ -260,10 +260,10 @@ spécifiés sous forme de chaînes ``"true"`` / ``"false"``.
      - Selon quel critère les résultats de recherche sont réduits : ``none``, ``minhash`` ou ``host``. ``true`` et ``on`` sont lues comme ``minhash`` et ``false`` comme ``none``. Lorsque ``search_engine.type`` vaut ``vanilla`` ou ``aws``, indiquer ``minhash`` (y compris ``true`` et ``on``) ne provoque pas d'erreur, mais la valeur n'est pas enregistrée et le réglage actuel est conservé. Dans ce cas, une valeur ``minhash`` enregistrée est renvoyée comme ``none``
    * - ``ignore_failure_type``
      - Non
-     - Types d'échec de crawl à ignorer
+     - Types d'échec d'exploration à ignorer
    * - ``crawling_user_agent``
      - Non
-     - Chaîne User-Agent envoyée lors du crawl
+     - Chaîne User-Agent envoyée lors de l'exploration
    * - ``purge_search_log_day``
      - Non
      - Nombre de jours de conservation des journaux de recherche (-1 = désactivé ; plage : -1 à 100000)
@@ -433,8 +433,8 @@ Exemples d'utilisation
    effectuée, récupérez les valeurs actuelles avec ``GET`` et incluez-les en
    situation réelle (les exemples ci-dessous utilisent les valeurs par défaut).
 
-Mise à jour des paramètres de crawl
--------------------------------------
+Mise à jour des paramètres d'exploration
+----------------------------------------
 
 .. code-block:: bash
 

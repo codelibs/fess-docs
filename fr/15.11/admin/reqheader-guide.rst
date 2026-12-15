@@ -6,7 +6,7 @@ Présentation
 ============
 
 Cette section explique la configuration des en-têtes de requête.
-La fonctionnalité d'en-tête de requête constitue les informations d'en-tête de requête ajoutées à la requête lors de l'obtention de documents par crawl.
+La fonctionnalité d'en-tête de requête constitue les informations d'en-tête de requête ajoutées à la requête lors de l'obtention de documents par exploration.
 Par exemple, elle peut être utilisée lorsqu'un système d'authentification examine les informations d'en-tête et se connecte automatiquement si une valeur spécifique est présente.
 
 Gestion
@@ -44,8 +44,8 @@ Spécifie la valeur de l'en-tête de requête lors de l'ajout à la requête.
 Configuration Web
 :::::::::::::::::
 
-Sélectionnez le nom de configuration de crawl Web auquel ajouter l'en-tête de requête.
-L'en-tête de requête sera ajouté uniquement pour la configuration de crawl sélectionnée.
+Sélectionnez le nom de configuration d'exploration Web auquel ajouter l'en-tête de requête.
+L'en-tête de requête sera ajouté uniquement pour la configuration d'exploration sélectionnée.
 
 Suppression de configuration
 ----------------------------

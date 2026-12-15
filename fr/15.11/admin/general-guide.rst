@@ -148,45 +148,45 @@ Robot d'exploration
 Vérifier la dernière modification
 ::::::::::::::::::::::::::::::::::
 
-Active le crawl différentiel.
+Active l'exploration différentielle.
 
 Pour les URL HTTP/HTTPS, quand le ``Last-Modified`` de la réponse HEAD ne permet pas de décider
 (aucune date de modification dans l'index, pas de ``Last-Modified`` dans la réponse HEAD, ou un statut
 HEAD autre que 200/404/410), le GET est envoyé comme GET conditionnel avec ``If-None-Match`` (l'``ETag``
 indexé) et/ou ``If-Modified-Since``. Une page qui répond ``304 Not Modified`` est traitée comme une
 page inchangée et n'est pas récupérée à nouveau. Pour tout récupérer à nouveau, par exemple après
-avoir modifié les paramètres de crawl, désactivez ce réglage le temps d'un crawl.
+avoir modifié les paramètres d'exploration, désactivez ce réglage le temps d'une exploration.
 
 Lorsqu'une page HTTP/HTTPS dont le document est dans l'index répond ``404`` ou ``410`` à la requête HEAD ou au GET, le document est supprimé de l'index et l'URL n'est pas enregistrée comme URL en échec. Un ``404`` ou ``410`` pour une URL qui n'a pas de document dans l'index est toujours enregistré comme URL en échec. Lorsque ce réglage est désactivé, un ``404`` ou ``410`` ne supprime pas le document.
 
-Une page dont le ``Last-Modified`` de la réponse HEAD est inférieur ou égal à la date de dernière modification enregistrée dans l'index est considérée comme non modifiée et n'est pas récupérée à nouveau. Si le serveur a déjà renvoyé un ``Last-Modified`` plus récent que la date de modification réelle (par exemple l'heure de la réponse), cette valeur est enregistrée dans l'index ; par la suite, les modifications dont le ``Last-Modified`` reste inférieur ou égal à cette valeur ne sont plus détectées. La date d'expiration d'un document considéré comme non modifié est prolongée à chaque crawl. Tant que le crawl se poursuit, le document n'est donc pas récupéré à nouveau, même lorsque l'échéance définie par « Supprimer les anciens documents » est atteinte. Pour que la modification soit prise en compte, supprimez le document concerné de l'index avant de relancer le crawl, ou désactivez ce réglage le temps d'un crawl.
+Une page dont le ``Last-Modified`` de la réponse HEAD est inférieur ou égal à la date de dernière modification enregistrée dans l'index est considérée comme non modifiée et n'est pas récupérée à nouveau. Si le serveur a déjà renvoyé un ``Last-Modified`` plus récent que la date de modification réelle (par exemple l'heure de la réponse), cette valeur est enregistrée dans l'index ; par la suite, les modifications dont le ``Last-Modified`` reste inférieur ou égal à cette valeur ne sont plus détectées. La date d'expiration d'un document considéré comme non modifié est prolongée à chaque exploration. Tant que l'exploration se poursuit, le document n'est donc pas récupéré à nouveau, même lorsque l'échéance définie par « Supprimer les anciens documents » est atteinte. Pour que la modification soit prise en compte, supprimez le document concerné de l'index avant de relancer l'exploration, ou désactivez ce réglage le temps d'une exploration.
 
 Configuration du robot d'exploration simultané
-:::::::::::::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::
 
-Spécifie le nombre de configurations de crawl à exécuter simultanément.
+Spécifie le nombre de configurations d'exploration à exécuter simultanément.
 
-Agent utilisateur
-:::::::::::::::::
+Agent utilisateur (User Agent)
+::::::::::::::::::::::::::::::
 
 Spécifie le nom de l'agent utilisateur utilisé par le robot d'exploration.
 
 Supprimer les anciens documents
 ::::::::::::::::::::::::::::::::
 
-Spécifie la durée de validité des documents, en jours. Un document enregistré ou mis à jour par un crawl expire ce nombre de jours après le début du crawl, et un document retrouvé lors du crawl suivant voit sa validité prolongée. La tâche Doc Purger du planificateur de tâches (exécutée chaque minute par défaut) supprime de l'index les documents expirés.
+Spécifie la durée de validité des documents, en jours. Un document enregistré ou mis à jour par une exploration expire ce nombre de jours après le début de l'exploration, et un document retrouvé lors de l'exploration suivante voit sa validité prolongée. La tâche Doc Purger du planificateur de tâches (exécutée chaque minute par défaut) supprime de l'index les documents expirés.
 
-La valeur par défaut est ``3`` et les valeurs autorisées vont de ``-1`` à ``1000``. Avec ``-1``, aucune expiration n'est définie pour les documents enregistrés ou mis à jour par les crawls suivants (une expiration déjà définie n'est pas prolongée).
+La valeur par défaut est ``3`` et les valeurs autorisées vont de ``-1`` à ``1000``. Avec ``-1``, aucune expiration n'est définie pour les documents enregistrés ou mis à jour par les explorations suivantes (une expiration déjà définie n'est pas prolongée).
 
 Ignorer les types d'échec
 :::::::::::::::::::::::::
 
-Les URL en échec qui dépassent le seuil sont exclues des cibles de crawl, mais les noms d'exception spécifiés ici seront des cibles de crawl même si elles dépassent le seuil.
+Les URL en échec qui dépassent le seuil sont exclues des cibles d'exploration, mais les noms d'exception spécifiés ici seront des cibles d'exploration même si elles dépassent le seuil.
 
 Seuil de nombre d'échecs
 ::::::::::::::::::::::::
 
-Si le document cible de crawl est enregistré dans les URL en échec au moins le nombre de fois spécifié ici, il sera exclu du prochain crawl.
+Si le document cible d'exploration est enregistré dans les URL en échec au moins le nombre de fois spécifié ici, il sera exclu de la prochaine exploration.
 
 Journalisation
 --------------
@@ -301,13 +301,13 @@ Spécifie le nom de l'attribut memberOf disponible sur le serveur LDAP.
 Pour Active Directory, c'est memberOf.
 Pour d'autres serveurs LDAP, cela peut être isMemberOf.
 
-Authentification de sécurité
-::::::::::::::::::::::::::::
+Authentification de sécurité (Security Authentication)
+::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Spécifie la méthode d'authentification de sécurité LDAP (ex. : simple).
 
-Fabrique de contexte initial
-:::::::::::::::::::::::::::::
+Fabrique de contexte initial (Initial Context Factory)
+::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Spécifie la classe de fabrique de contexte initial LDAP (ex. : com.sun.jndi.ldap.LdapCtxFactory).
 
@@ -341,8 +341,8 @@ URL de redirection
 
 Spécifie l'URL de redirection pour OpenID Connect.
 
-Portée
-::::::
+Portée (Scope)
+::::::::::::::
 
 Spécifie la portée pour OpenID Connect.
 
@@ -366,18 +366,18 @@ SAML
 
 |image6|
 
-ID d'entité IdP
-:::::::::::::::
+ID d'entité IdP (IdP Entity ID)
+:::::::::::::::::::::::::::::::
 
 Spécifie l'ID d'entité de l'IdP (Identity Provider).
 
-URL SSO IdP
-:::::::::::
+URL SSO IdP (IdP SSO URL)
+:::::::::::::::::::::::::
 
 Spécifie l'URL du service d'authentification unique de l'IdP.
 
-URL SLO IdP
-:::::::::::
+URL SLO IdP (IdP SLO URL)
+:::::::::::::::::::::::::
 
 Spécifie l'URL du service de déconnexion unique de l'IdP.
 
@@ -392,20 +392,20 @@ URL de base du SP
 
 Spécifie l'URL de base du fournisseur de services SAML.
 
-ID d'entité SP
-::::::::::::::
+ID d'entité SP (SP Entity ID)
+:::::::::::::::::::::::::::::
 
 Spécifie l'ID d'entité du SP (Service Provider).
 Configuré automatiquement lorsque l'``URL de base du SP`` est définie.
 
-URL ACS du SP
-:::::::::::::
+URL ACS du SP (SP ACS URL)
+::::::::::::::::::::::::::
 
 Spécifie l'URL du service consommateur d'assertions (ACS) qui reçoit les assertions SAML.
 Configuré automatiquement lorsque l'``URL de base du SP`` est définie.
 
-URL SLO du SP
-:::::::::::::
+URL SLO du SP (SP SLO URL)
+::::::::::::::::::::::::::
 
 Spécifie l'URL du service de déconnexion unique du SP.
 Configuré automatiquement lorsque l'``URL de base du SP`` est définie.
@@ -485,8 +485,8 @@ Autoriser l'authentification Basic non sécurisée
 Spécifie s'il faut autoriser l'authentification Basic sur les connexions non sécurisées (HTTP).
 Ceci est désactivé par défaut afin d'éviter que les identifiants ne soient transmis en clair (l'authentification Basic reste proposée sur les connexions HTTPS).
 
-Invite NTLM
-::::::::::::
+Invite NTLM (Prompt NTLM)
+:::::::::::::::::::::::::
 
 Spécifie s'il faut activer l'invite NTLM.
 
@@ -523,8 +523,8 @@ Locataire (ID ou domaine)
 
 Spécifie l'ID ou le domaine du locataire pour Microsoft Entra ID.
 
-Autorité
-::::::::
+Autorité (Authority)
+::::::::::::::::::::
 
 Spécifie l'URL de l'autorité pour Microsoft Entra ID.
 
@@ -549,8 +549,8 @@ Mode de réponse
 Spécifie comment la réponse d'autorisation est renvoyée : ``query`` ou ``form_post``. La valeur par défaut est ``query``.
 Pour connaître les conditions dans lesquelles ``form_post`` fonctionne, consultez :doc:`../config/sso-entraid`.
 
-TTL de l'état
-:::::::::::::
+TTL de l'état (State TTL)
+:::::::::::::::::::::::::
 
 Spécifie la durée de vie (TTL) de l'état d'authentification.
 
@@ -597,8 +597,8 @@ Page d'accueil de la recherche
 
 Décrit le message à afficher sur l'écran d'accueil de recherche.
 
-Page de recherche avancée
-:::::::::::::::::::::::::
+Page de recherche avancée (Advanced Search Page)
+::::::::::::::::::::::::::::::::::::::::::::::::
 
 Décrit le message à afficher sur l'écran de recherche avancée.
 
@@ -610,30 +610,30 @@ Notification
 E-mail de notification
 ::::::::::::::::::::::
 
-Spécifie l'adresse e-mail pour la notification à la fin du crawl.
+Spécifie l'adresse e-mail pour la notification à la fin de l'exploration.
 Plusieurs adresses peuvent être spécifiées séparées par des virgules. Un serveur de messagerie est requis pour l'utilisation.
 Cliquez sur le bouton « Envoyer un e-mail de test » à côté du champ pour envoyer un e-mail de test aux adresses spécifiées. Les adresses sont également enregistrées lors de l'envoi de l'e-mail de test.
 
-Le ``Status`` de l'e-mail de notification indique si le traitement du crawl ou l'enregistrement dans l'index a échoué à cause d'une exception. L'impossibilité d'obtenir une URL donnée n'est pas reflétée dans ``Status`` (même si l'obtention de toutes les URL échoue, il vaut ``ok``) ; elle est enregistrée dans les URL en échec. Vérifiez les échecs d'obtention dans [Informations système > URL d'échec] de l'interface d'administration.
+Le ``Status`` de l'e-mail de notification indique si le traitement de l'exploration ou l'enregistrement dans l'index a échoué à cause d'une exception. L'impossibilité d'obtenir une URL donnée n'est pas reflétée dans ``Status`` (même si l'obtention de toutes les URL échoue, il vaut ``ok``) ; elle est enregistrée dans les URL en échec. Vérifiez les échecs d'obtention dans [Informations système > URL d'échec] de l'interface d'administration.
 
-Slack Webhook URLs
-::::::::::::::::::
+URL de webhook Slack (Slack Webhook URLs)
+:::::::::::::::::::::::::::::::::::::::::
 
 Spécifie l'URL du webhook pour les notifications Slack.
 
-Google Chat Webhook URLs
-::::::::::::::::::::::::
+URL de webhook Google Chat (Google Chat Webhook URLs)
+:::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Spécifie l'URL du webhook pour les notifications Google Chat.
 
-Notification des journaux
-:::::::::::::::::::::::::
+Notification des journaux (Log Notification)
+::::::::::::::::::::::::::::::::::::::::::::
 
 Spécifie s'il faut activer la fonction de notification des journaux qui capture automatiquement les événements de niveau ERROR et WARN et envoie des notifications.
 Pour plus de détails, consultez :doc:`Configuration des notifications de journaux <../config/admin-log-notification>`.
 
-Niveau de notification des journaux
-::::::::::::::::::::::::::::::::::::
+Niveau de notification des journaux (Log Notification Level)
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 Spécifie le niveau de journalisation pour les notifications.
 Les événements de journalisation au niveau sélectionné et au-dessus seront notifiés.
@@ -715,7 +715,7 @@ Sélectionne le fournisseur LLM à utiliser (``rag.llm.name``).
 Autorisations du chat
 :::::::::::::::::::::
 
-Spécifie, séparées par des virgules, les autorisations autorisées à utiliser le chat, avec la même notation que les autorisations d'une configuration de crawl.
+Spécifie, séparées par des virgules, les autorisations autorisées à utiliser le chat, avec la même notation que les autorisations d'une configuration d'exploration.
 Ajoutez le rôle invité pour autoriser les utilisateurs anonymes. Si ce champ est vide, tous les utilisateurs peuvent utiliser le chat.
 
 Libellés du chat

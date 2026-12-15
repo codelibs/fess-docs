@@ -14,7 +14,7 @@ Modifications dans la version 15.9
 ==================================
 
 Le connecteur a été profondément remanié dans |Fess| 15.9. Lisez cette section avant de
-mettre à niveau une configuration de DataStore existante.
+mettre à niveau une configuration de magasin de données existante.
 
 .. warning::
 
@@ -24,7 +24,7 @@ mettre à niveau une configuration de DataStore existante.
    s'exécuter.
 
    C'est délibéré : le comportement précédent n'atteignait que les fichiers explicitement
-   partagés avec le compte de service, si bien que l'alternative serait un crawl qui
+   partagés avec le compte de service, si bien que l'alternative serait une exploration qui
    n'indexe silencieusement rien. Définissez ``impersonate_user`` sur un compte
    d'administrateur de domaine, ou définissez ``crawl_target=legacy`` pour conserver le
    comportement précédent.
@@ -39,13 +39,13 @@ Changements de comportement
    * - Changement
      - Action requise
    * - ``crawl_target`` vaut ``shared_drives`` par défaut et exige ``impersonate_user``
-     - Définissez ``impersonate_user``, ou définissez ``crawl_target=legacy``. Sinon, le crawl échoue au démarrage.
+     - Définissez ``impersonate_user``, ou définissez ``crawl_target=legacy``. Sinon, l'exploration échoue au démarrage.
    * - Le scope OAuth par défaut est passé de ``https://www.googleapis.com/auth/drive`` à ``https://www.googleapis.com/auth/drive.readonly``
      - Mettez à jour l'entrée de délégation à l'échelle du domaine dans la console d'administration Google Workspace, qui énumère explicitement les scopes.
    * - ``crawl_target=users`` et ``crawl_target=both`` exigent en plus ``https://www.googleapis.com/auth/admin.directory.user.readonly``
      - Ajoutez le scope à la fois au paramètre ``scopes`` et à l'entrée de délégation. Ceci est vérifié au démarrage.
    * - L'URL indexée est désormais ``webViewLink`` (le lien ouvrable dans le navigateur) au lieu du lien de téléchargement
-     - Effectuez un crawl complet pour prendre en compte les nouvelles URL.
+     - Effectuez une exploration complète pour prendre en compte les nouvelles URL.
    * - ``default_permissions`` est désormais une valeur de repli, et non un ajout
      - Un document dont l'ACL peut être résolue reçoit uniquement cette ACL, et non plus l'union avec ``default_permissions``. Le résultat est strictement plus restrictif.
    * - Le partage par lien seul n'accorde plus de rôle de recherche
@@ -53,26 +53,26 @@ Changements de comportement
    * - Un document dont l'ACL ne donne rien est ignoré au lieu d'être indexé sans rôle
      - Définissez ``default_permissions`` pour continuer à indexer ces documents. Auparavant, ils étaient visibles par tous les utilisateurs, car une liste de rôles vide désactive le filtre de permissions.
    * - ``fields`` ne vaut plus ``*`` par défaut, mais une liste de champs explicite
-     - Un script de crawl qui référence un champ inhabituel lit désormais null. Définissez ``fields=*`` pour rétablir la projection précédente.
+     - Un script d'exploration qui référence un champ inhabituel lit désormais null. Définissez ``fields=*`` pour rétablir la projection précédente.
    * - Les Google Docs sont exportés en Markdown au lieu de texte brut, et les Google Sheets en TSV au lieu de CSV
-     - Le texte indexé de chaque Google Doc contient désormais des caractères de syntaxe Markdown. Effectuez un crawl complet.
+     - Le texte indexé de chaque Google Doc contient désormais des caractères de syntaxe Markdown. Effectuez une exploration complète.
    * - ``refresh_token_interval`` est ignoré
      - Le renouvellement des jetons est assuré par la bibliothèque d'authentification. Une configuration existante continue de fonctionner, et un avertissement est journalisé.
    * - Google Forms et Google Sites ne sont indexés que par leurs métadonnées
-     - Ils n'ont pas de format d'export dans l'API Drive. Auparavant, chacun d'eux produisait une erreur de crawl.
+     - Ils n'ont pas de format d'export dans l'API Drive. Auparavant, chacun d'eux produisait une erreur d'exploration.
 
 Nouvelles fonctionnalités
 -------------------------
 
-- ``crawl_target`` sélectionne ce qui est crawlé : la vue propre du compte de service
+- ``crawl_target`` sélectionne ce qui est exploré : la vue propre du compte de service
   (``legacy``), tous les Drive partagés du domaine (``shared_drives``), le Mon Drive de
   chaque utilisateur de l'annuaire (``users``), ou les deux (``both``). Voir
-  `Cible du crawl`_.
+  `Cible de l'exploration`_.
 - Les éléments des Drive partagés reçoivent désormais l'ACL correcte. Voir
   `Permissions et contrôle d'accès`_.
-- Crawl incrémentiel via le flux de modifications de Drive. Voir `Crawl incrémentiel`_.
+- Exploration incrémentielle via le flux de modifications de Drive. Voir `Exploration incrémentielle`_.
 - Limitation de débit avec un back-off exponentiel qui honore ``Retry-After``, et un Drive
-  partagé ou un utilisateur en échec qui n'interrompt plus l'ensemble du crawl. Voir
+  partagé ou un utilisateur en échec qui n'interrompt plus l'ensemble de l'exploration. Voir
   `Limitation de débit et nouvelles tentatives`_.
 - ``proxy_username`` et ``proxy_password`` pour un proxy avec authentification.
 
@@ -166,10 +166,10 @@ Liste des paramètres
      - Adresse email du compte de service
    * - ``impersonate_user``
      - Conditionnel
-     - Le compte Google Workspace emprunté via la délégation à l'échelle du domaine. Requis sauf si ``crawl_target=legacy`` ; sans lui, le crawl échoue au démarrage. ``shared_drives`` et ``both`` énumèrent les Drive partagés avec un accès d'administrateur de domaine, ce compte doit donc être administrateur du domaine.
+     - Le compte Google Workspace emprunté via la délégation à l'échelle du domaine. Requis sauf si ``crawl_target=legacy`` ; sans lui, l'exploration échoue au démarrage. ``shared_drives`` et ``both`` énumèrent les Drive partagés avec un accès d'administrateur de domaine, ce compte doit donc être administrateur du domaine.
    * - ``crawl_target``
      - Non
-     - Ce qui est crawlé : ``legacy``, ``shared_drives``, ``users`` ou ``both``. Par défaut : ``shared_drives``. Voir `Cible du crawl`_.
+     - Ce qui est exploré : ``legacy``, ``shared_drives``, ``users`` ou ``both``. Par défaut : ``shared_drives``. Voir `Cible de l'exploration`_.
    * - ``scopes``
      - Non
      - Scopes OAuth, séparés par des virgules. Par défaut : ``https://www.googleapis.com/auth/drive.readonly``. ``crawl_target=users`` et ``crawl_target=both`` exigent en plus ``https://www.googleapis.com/auth/admin.directory.user.readonly``.
@@ -178,7 +178,7 @@ Liste des paramètres
      - ``query`` de l'Admin SDK utilisée pour restreindre les utilisateurs énumérés par ``crawl_target=users`` et ``crawl_target=both``. Par défaut : non défini (tous les utilisateurs du client).
    * - ``query``
      - Non
-     - Chaîne de requête de recherche de l'API Google Drive. N'est pas appliquée au flux de modifications utilisé par le crawl incrémentiel.
+     - Chaîne de requête de recherche de l'API Google Drive. N'est pas appliquée au flux de modifications utilisé par l'exploration incrémentielle.
    * - ``corpora``
      - Non
      - Corpus à rechercher. Par défaut : ``allDrives``. Utilisé uniquement par ``crawl_target=legacy``, il n'a donc aucun effet avec la cible par défaut : ``shared_drives`` liste chaque Drive avec ``drive`` et ``users`` liste chaque Mon Drive avec ``user``, les deux étant fixés.
@@ -187,7 +187,7 @@ Liste des paramètres
      - Espaces à rechercher (paramètre ``spaces`` de l'API Google Drive, par ex. ``drive``, ``appDataFolder``). Par défaut : non défini (valeur par défaut de l'API). Utilisé par ``crawl_target=legacy`` et ``users`` ; ignoré pour ``shared_drives``.
    * - ``fields``
      - Non
-     - Champs de fichier à demander à l'API Google Drive. La valeur par défaut n'est **pas** ``*``, mais une liste de champs explicite. Elle couvre tous les champs nécessaires au contexte de script, à la résolution des ACL, à l'URL d'index et au crawl incrémentiel ; un champ absent de cette liste vaut null dans le script de crawl. Définissez ``fields=*`` pour demander tous les champs, comme dans les versions précédentes.
+     - Champs de fichier à demander à l'API Google Drive. La valeur par défaut n'est **pas** ``*``, mais une liste de champs explicite. Elle couvre tous les champs nécessaires au contexte de script, à la résolution des ACL, à l'URL d'index et à l'exploration incrémentielle ; un champ absent de cette liste vaut null dans le script d'exploration. Définissez ``fields=*`` pour demander tous les champs, comme dans les versions précédentes.
    * - ``default_permissions``
      - Non
      - Permissions utilisées lorsque l'ACL Drive d'un document ne donne rien (séparées par des virgules, ex : ``{role}drive-users``). C'est une valeur de repli, et non un ajout : un document dont l'ACL peut être résolue reçoit uniquement cette ACL.
@@ -199,7 +199,7 @@ Liste des paramètres
      - Nombre de threads de traitement parallèle. Par défaut : ``1``
    * - ``incremental``
      - Non
-     - Indique s'il faut crawler via le flux de modifications de Drive au lieu de tout lister. Par défaut : ``false``. La valeur est lue directement dans le champ de paramètres de la configuration du DataStore, avant le démarrage du crawl. Voir `Crawl incrémentiel`_.
+     - Indique s'il faut explorer via le flux de modifications de Drive au lieu de tout lister. Par défaut : ``false``. La valeur est lue directement dans le champ de paramètres de la configuration du magasin de données, avant le démarrage de l'exploration. Voir `Exploration incrémentielle`_.
 
 Paramètres avancés
 ~~~~~~~~~~~~~~~~~~
@@ -213,7 +213,7 @@ Paramètres avancés
    * - ``domain_permission_format``
      - Format de rôle appliqué à une permission Drive de type ``domain``. ``{domain}`` est remplacé par le nom de domaine. Par défaut : ``{group}{domain}``
    * - ``thread_pool_timeout_seconds``
-     - Durée d'attente de la fin des threads de traitement à l'issue d'un crawl (secondes). Par défaut : ``60``
+     - Durée d'attente de la fin des threads de traitement à l'issue d'une exploration (secondes). Par défaut : ``60``
    * - ``page_size``
      - Taille de page pour ``files.list`` et ``changes.list``. Par défaut : ``1000`` ; les valeurs supérieures à ``1000`` sont ramenées à cette limite.
    * - ``permission_page_size``
@@ -254,24 +254,24 @@ Paramètres avancés
 .. note::
 
    ``private_key``, ``private_key_id``, ``client_email``, ``proxy_username`` et
-   ``proxy_password`` sont retirés du contexte d'évaluation du script : un script de crawl
+   ``proxy_password`` sont retirés du contexte d'évaluation du script : un script d'exploration
    ne peut donc pas les indexer et aucun résultat de recherche ne peut les divulguer.
 
 .. note::
 
-   Lorsque le crawl incrémentiel est activé, le connecteur réécrit ``start_page_tokens`` et
-   ``crawl_signature`` dans le champ de paramètres de la configuration du DataStore. Ces
+   Lorsque l'exploration incrémentielle est activée, le connecteur réécrit ``start_page_tokens`` et
+   ``crawl_signature`` dans le champ de paramètres de la configuration du magasin de données. Ces
    valeurs sont gérées par le connecteur et apparaissent à côté des paramètres que vous
    définissez ; ne les modifiez pas. Les modifier ou les supprimer amène l'exécution
-   suivante à crawler intégralement chaque portée.
+   suivante à explorer intégralement chaque portée.
 
-Cible du crawl
---------------
+Cible de l'exploration
+----------------------
 
 Un compte de service ne possède pas de Drive propre et n'appartient à aucun groupe Google :
-un crawl qui s'authentifie en tant que compte de service n'atteint donc que les fichiers
+une exploration qui s'authentifie en tant que compte de service n'atteint donc que les fichiers
 explicitement partagés avec l'adresse du compte de service. ``crawl_target`` sélectionne
-par conséquent la vue de Drive qui est crawlée.
+par conséquent la vue de Drive qui est explorée.
 
 .. list-table::
    :header-rows: 1
@@ -288,7 +288,7 @@ par conséquent la vue de Drive qui est crawlée.
    * - ``both``
      - ``shared_drives`` puis ``users``. Un fichier présent dans plusieurs portées n'est indexé qu'une seule fois.
 
-Les points suivants sont vérifiés au démarrage du crawl ; une combinaison invalide lève une
+Les points suivants sont vérifiés au démarrage de l'exploration ; une combinaison invalide lève une
 ``DataStoreException`` au lieu de s'exécuter :
 
 1. ``crawl_target`` doit valoir ``legacy``, ``shared_drives``, ``users`` ou ``both``.
@@ -300,13 +300,13 @@ Les points suivants sont vérifiés au démarrage du crawl ; une combinaison inv
 
    ``shared_drives`` et ``both`` énumèrent les Drive partagés avec un accès d'administrateur
    de domaine : le compte désigné par ``impersonate_user`` doit donc être administrateur du
-   domaine Google Workspace. Cette énumération détermine toute la portée du crawl, si bien
-   qu'un échec permanent interrompt le crawl au lieu d'être signalé et ignoré : un crawl qui
+   domaine Google Workspace. Cette énumération détermine toute la portée de l'exploration, si bien
+   qu'un échec permanent interrompt l'exploration au lieu d'être signalé et ignoré : une exploration qui
    n'a énuméré aucun Drive n'a pas réussi partiellement et ne doit pas pouvoir se déclarer
    réussi alors qu'il n'indexe rien.
 
-Crawl incrémentiel
-------------------
+Exploration incrémentielle
+--------------------------
 
 Définir ``incremental=true`` amène chaque portée — un Drive partagé, ou la vue d'un
 utilisateur dont l'identité est empruntée — à lire le flux de modifications de Drive au
@@ -324,18 +324,18 @@ de modifications est ancré pour l'exécution suivante.
    ``delete_old_docs`` est forcé à ``false`` pour toute exécution incrémentielle, et un
    ``delete_old_docs=true`` explicite est écrasé plutôt qu'honoré (un avertissement est
    journalisé). La suppression des documents obsolètes efface tous les documents de la
-   configuration que le crawl courant n'a pas touchés, ce qui suppose un crawl complet ; une
+   configuration que l'exploration courante n'a pas touchés, ce qui suppose une exploration complète ; une
    exécution incrémentielle ne touche que les documents modifiés, si bien que cette
    suppression effacerait le reste de l'index.
 
-   Pour supprimer les documents disparus de Drive, planifiez une configuration de DataStore
+   Pour supprimer les documents disparus de Drive, planifiez une configuration de magasin de données
    distincte avec ``incremental=false``.
 
-Les jetons ne sont enregistrés que si le crawl s'est terminé et que les threads de
-traitement se sont achevés. Un crawl interrompu laisse les jetons intacts, et l'exécution
+Les jetons ne sont enregistrés que si l'exploration s'est terminée et que les threads de
+traitement se sont achevés. Une exploration interrompue laisse les jetons intacts, et l'exécution
 suivante relit les mêmes modifications.
 
-Les jetons sont également abandonnés, et chaque portée crawlée intégralement, lorsque la
+Les jetons sont également abandonnés, et chaque portée explorée intégralement, lorsque la
 configuration qui détermine ce que produit une portée a changé, c'est-à-dire l'un de
 ``crawl_target``, ``impersonate_user``, ``user_query``, ``query``, ``corpora`` ou
 ``spaces``. Un jeton enregistré ne décrit que la population sur laquelle il a été pris ;
@@ -347,7 +347,7 @@ Limitation de débit et nouvelles tentatives
 Un appel de l'API Drive limité ou temporairement en échec est retenté avec un back-off
 exponentiel, borné par ``max_retries``, ``retry_initial_interval_ms`` et ``max_backoff_ms``.
 Un en-tête ``Retry-After`` prime sur l'attente exponentielle, mais il est plafonné par
-``max_backoff_ms`` afin qu'un en-tête erroné ne puisse pas bloquer le crawl pendant des
+``max_backoff_ms`` afin qu'un en-tête erroné ne puisse pas bloquer l'exploration pendant des
 heures. Seule la forme en secondes de ``Retry-After`` est honorée ; une date HTTP retombe
 sur l'attente exponentielle.
 
@@ -356,9 +356,9 @@ retenté que s'il s'agit d'une erreur de limitation de débit ; tout autre ``403
 échec d'autorisation qu'une nouvelle tentative ne peut pas résoudre, et il est signalé
 immédiatement.
 
-Un listage de fichiers qui n'a pas pu aboutir n'interrompt plus l'ensemble du crawl : les
-Drive partagés et les utilisateurs restants sont toujours crawlés, et l'échec est inscrit
-dans le journal du crawler ainsi que dans la liste des URL en échec de l'interface
+Un listage de fichiers qui n'a pas pu aboutir n'interrompt plus l'ensemble de l'exploration : les
+Drive partagés et les utilisateurs restants sont toujours explorés, et l'échec est inscrit
+dans le journal du robot d'exploration ainsi que dans la liste des URL en échec de l'interface
 d'administration.
 
 Configuration du script
@@ -471,12 +471,12 @@ figée, et un export est limité à 10 Mo.
 .. note::
 
    Comme les Google Docs sont désormais exportés en Markdown, le texte indexé de chaque
-   Google Doc contient des caractères de syntaxe Markdown. Un crawl complet est nécessaire
+   Google Doc contient des caractères de syntaxe Markdown. Une exploration complète est nécessaire
    pour que le changement atteigne les documents déjà indexés.
 
 .. note::
 
-   Les cibles d'export sont lues une fois par crawl depuis l'API Drive. Si cet appel échoue,
+   Les cibles d'export sont lues une fois par exploration depuis l'API Drive. Si cet appel échoue,
    le connecteur retombe sur les conversions que Drive a toujours prises en charge — texte
    brut pour les Google Docs et CSV pour les Google Sheets — et journalise un avertissement.
 
@@ -561,7 +561,7 @@ Accédez à https://admin.google.com/ :
    version antérieure impose donc de la mettre à jour. Le scope par défaut est passé de
    ``https://www.googleapis.com/auth/drive`` à
    ``https://www.googleapis.com/auth/drive.readonly`` en 15.9, et les scopes accordés ici
-   doivent correspondre au paramètre ``scopes`` de la configuration du DataStore.
+   doivent correspondre au paramètre ``scopes`` de la configuration du magasin de données.
 
 Configuration des identifiants
 ==============================
@@ -604,8 +604,8 @@ Format de la clé privée
 Exemples d'utilisation
 ======================
 
-Crawl de tous les Drive partagés
---------------------------------
+Exploration de tous les Drive partagés
+--------------------------------------
 
 Paramètres :
 
@@ -633,8 +633,8 @@ Script :
     role=file.roles
     filename=file.name
 
-Crawl du Mon Drive de chaque utilisateur
-----------------------------------------
+Exploration du Mon Drive de chaque utilisateur
+----------------------------------------------
 
 Paramètres :
 
@@ -669,8 +669,8 @@ Paramètres :
     client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
     crawl_target=legacy
 
-Crawl avec permissions
-----------------------
+Exploration avec permissions
+----------------------------
 
 Paramètres :
 
@@ -698,10 +698,10 @@ Script :
 
 ``default_permissions`` n'est utilisé que pour un document dont l'ACL Drive ne donne rien.
 
-Crawler uniquement certains types de fichiers
----------------------------------------------
+Explorer uniquement certains types de fichiers
+----------------------------------------------
 
-Pour ne crawler que les Google Docs, utilisez le paramètre ``supported_mimetypes``.
+Pour n'explorer que les Google Docs, utilisez le paramètre ``supported_mimetypes``.
 
 Paramètres :
 
@@ -729,10 +729,10 @@ Script :
 Dépannage
 =========
 
-Le crawl ne démarre pas
------------------------
+L'exploration ne démarre pas
+----------------------------
 
-**Symptôme** : Le crawl se termine immédiatement avec une ``DataStoreException``
+**Symptôme** : L'exploration se termine immédiatement avec une ``DataStoreException``
 
 **Solution** :
 
@@ -787,7 +787,7 @@ Erreur de délégation à l'échelle du domaine
 Impossible de récupérer les fichiers
 ------------------------------------
 
-**Symptôme** : Le crawl réussit mais aucun fichier n'est récupéré
+**Symptôme** : L'exploration réussit mais aucun fichier n'est récupéré
 
 **Points à vérifier** :
 
@@ -802,15 +802,15 @@ Impossible de récupérer les fichiers
 Des documents sont ignorés
 --------------------------
 
-**Symptôme** : ``Skipped ... because no permission could be resolved`` dans le journal du crawler
+**Symptôme** : ``Skipped ... because no permission could be resolved`` dans le journal du robot d'exploration
 
 **Solution** :
 
 L'ACL Drive du document n'a donné aucun rôle de recherche, le document a donc été ignoré au
 lieu d'être indexé. Indexer un document sans rôle désactive le filtre de permissions de
 |Fess| pour ce document et le rend visible par tous les utilisateurs : c'est pourquoi il est
-ignoré. Un document ignoré n'est pas un échec de crawl ; il n'apparaît donc que dans le
-journal du crawler, et non dans la liste des URL en échec.
+ignoré. Un document ignoré n'est pas un échec d'exploration ; il n'apparaît donc que dans le
+journal du robot d'exploration, et non dans la liste des URL en échec.
 
 1. Définissez ``default_permissions`` pour indexer ces documents avec une permission de repli
 2. Vérifiez que le compte désigné par ``impersonate_user`` est administrateur du domaine,
@@ -827,10 +827,10 @@ Erreur de quota API
 **Solution** :
 
 1. Ce type d'échec est retenté automatiquement avec un back-off exponentiel. Augmentez
-   ``max_retries`` ou ``max_backoff_ms`` si le crawl échoue toujours.
+   ``max_retries`` ou ``max_backoff_ms`` si l'exploration échoue toujours.
 2. Diminuez ``number_of_threads`` pour réduire le débit de requêtes
 3. Vérifiez le quota dans Google Cloud Platform
-4. Augmentez l'intervalle de crawl
+4. Augmentez l'intervalle d'exploration
 5. Demandez une augmentation de quota si nécessaire
 
 Erreur de format de clé privée
@@ -852,8 +852,8 @@ Vérifier si les sauts de ligne sont correctement en ``\n`` :
     MIIEvgIBADANBgkqhkiG9w0BAQE...
     -----END PRIVATE KEY-----
 
-Crawl des Drive partagés
-------------------------
+Exploration des Drive partagés
+------------------------------
 
 .. note::
    Avec ``crawl_target=shared_drives`` (la valeur par défaut), les Drive partagés sont
@@ -871,17 +871,17 @@ Avec ``crawl_target=legacy``, le compte de service doit être ajouté à chaque 
 Cas de nombreux fichiers
 ------------------------
 
-**Symptôme** : Le crawl prend du temps ou dépasse le délai d'attente
+**Symptôme** : L'exploration prend du temps ou dépasse le délai d'attente
 
 **Solution** :
 
 1. Activez ``incremental=true`` afin que seules les modifications depuis l'exécution
-   précédente soient crawlées
-2. Répartissez les Drive partagés et les utilisateurs dans des configurations de DataStore
+   précédente soient explorées
+2. Répartissez les Drive partagés et les utilisateurs dans des configurations de magasin de données
    distinctes plutôt que d'utiliser ``crawl_target=both``
 3. Restreignez la portée avec ``query``, ``user_query`` ou ``supported_mimetypes``
 4. Répartissez la charge avec les paramètres de planification
-5. Ajustez l'intervalle de crawl
+5. Ajustez l'intervalle d'exploration
 
 Permissions et contrôle d'accès
 ===============================
@@ -958,13 +958,13 @@ Limitations
 - Le signal « supprimé » de Drive couvre aussi bien la perte d'accès que la suppression.
   Avec ``crawl_target=users`` ou ``both``, révoquer l'accès d'un utilisateur retire le
   document de l'index alors même qu'un autre utilisateur peut encore le lire. Il revient à
-  la modification suivante de ce fichier, ou au prochain crawl complet.
-- Lorsqu'une portée retombe sur un crawl complet pendant une exécution incrémentielle, la
+  la modification suivante de ce fichier, ou à la prochaine exploration complète.
+- Lorsqu'une portée retombe sur une exploration complète pendant une exécution incrémentielle, la
   suppression des documents obsolètes reste désactivée : les documents supprimés de Drive
   pendant qu'une portée n'était pas ancrée restent donc dans l'index. Le remède est une
-  configuration distincte avec ``incremental=false``, dont le crawl complet les élimine.
+  configuration distincte avec ``incremental=false``, dont l'exploration complète les élimine.
 - La propagation d'une suppression suppose que l'URL indexée contient l'ID du fichier Drive,
-  ce qui est le cas de ``webViewLink`` et de l'URL de repli. Un script de crawl qui réécrit
+  ce qui est le cas de ``webViewLink`` et de l'URL de repli. Un script d'exploration qui réécrit
   ``url`` en une valeur ne contenant pas l'ID du fichier empêche la propagation des
   suppressions.
 - Le flux de modifications n'est pas filtré par ``query``. Avec ``query`` défini et
@@ -973,7 +973,7 @@ Limitations
 - ``crawl_target=both`` sur un grand domaine déclenche environ
   ``2 + (nombre de Drive partagés) + (nombre d'utilisateurs)`` séquences de listage. La
   parade pratique consiste à répartir les Drive partagés et les utilisateurs dans des
-  configurations de DataStore distinctes.
+  configurations de magasin de données distinctes.
 - ``proxy_username`` et ``proxy_password`` sont envoyés dans un en-tête de requête
   ``Proxy-Authorization``, qui n'authentifie qu'une requête HTTP en clair. Tout le trafic
   des API Google est en HTTPS, et une connexion HTTPS via un proxy avec authentification est
@@ -984,10 +984,10 @@ Limitations
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs DataStore
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
 - :doc:`ds-microsoft365` - Connecteur Microsoft 365
 - :doc:`ds-box` - Connecteur Box
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - `Google Drive API <https://developers.google.com/drive/api>`_
 - `Google Cloud Platform <https://console.cloud.google.com/>`_
 - `Google Workspace Admin <https://admin.google.com/>`_

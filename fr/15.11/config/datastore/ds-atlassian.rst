@@ -140,7 +140,7 @@ Liste des paramètres
      - URL du jeton (OAuth 2.0, défaut : ``https://auth.atlassian.com/oauth/token``)
    * - ``oauth2.grant_type``
      - Non
-     - Type d'autorisation (OAuth 2.0) : ``authorization_code`` (défaut) ou ``client_credentials``. Avec ``client_credentials``, seuls ``oauth2.client_id`` et ``oauth2.client_secret`` sont requis, et les jetons obtenus ne sont pas réécrits dans la configuration du DataStore.
+     - Type d'autorisation (OAuth 2.0) : ``authorization_code`` (défaut) ou ``client_credentials``. Avec ``client_credentials``, seuls ``oauth2.client_id`` et ``oauth2.client_secret`` sont requis, et les jetons obtenus ne sont pas réécrits dans la configuration du magasin de données.
    * - ``basic.username``
      - Pour auth basique
      - Nom d'utilisateur
@@ -378,7 +378,7 @@ Erreur d'authentification
 Erreur de connexion
 -------------------
 
-**Symptôme** : ``Connection refused`` ou timeout de connexion
+**Symptôme** : ``Connection refused`` ou délai d'attente de connexion
 
 **Points à vérifier** :
 
@@ -397,7 +397,7 @@ Impossible de récupérer les données
 1. Vérifiez que le JQL n'est pas trop restrictif
 2. Vérifiez que l'utilisateur a des droits de lecture sur les projets/espaces
 3. Vérifiez la configuration du script
-4. Vérifiez les erreurs dans les logs
+4. Vérifiez les erreurs dans les journaux
 
 Actualisation du jeton OAuth 2.0
 -----------------------------------
@@ -412,12 +412,12 @@ Les jetons d'accès OAuth 2.0 ont une date d'expiration. Configurez le jeton d'a
 
     oauth2.refresh_token=your_refresh_token
 
-Lors du renouvellement des jetons, le nouveau jeton d'accès et le nouveau jeton d'actualisation sont automatiquement enregistrés dans la configuration du DataStore, de sorte que les explorations suivantes utilisent les jetons mis à jour (aucune mise à jour manuelle n'est nécessaire).
+Lors du renouvellement des jetons, le nouveau jeton d'accès et le nouveau jeton d'actualisation sont automatiquement enregistrés dans la configuration du magasin de données, de sorte que les explorations suivantes utilisent les jetons mis à jour (aucune mise à jour manuelle n'est nécessaire).
 
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs DataStore
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
 - :doc:`ds-database` - Connecteur base de données
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - `Atlassian Developer <https://developer.atlassian.com/>`_

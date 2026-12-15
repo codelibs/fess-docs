@@ -52,7 +52,7 @@ Chaque élément du tableau ``plugins`` renvoyé par les points de terminaison d
      - Description
    * - ``type``
      - Identifiant de catégorie de l'artefact. L'une des valeurs suivantes :
-       ``fess-ds`` (data store),
+       ``fess-ds`` (magasin de données),
        ``fess-ingest`` (Ingest), ``fess-script`` (script), ``fess-webapp`` (application web),
        ``fess-thumbnail`` (miniature), ``fess-crawler`` (crawler), ``fess-llm`` (LLM),
        ``fess-storage`` (stockage), ``fess-sso`` (SSO),

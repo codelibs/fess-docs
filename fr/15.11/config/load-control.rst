@@ -18,7 +18,7 @@ Aperçu
 **Contrôle de charge adaptatif** (``adaptive.load.control``) :
 
 - Surveille l'utilisation CPU système du serveur Fess lui-même
-- Ralentit automatiquement les tâches en arrière-plan telles que le crawling, l'indexation, les mises à jour de suggestions et la génération de vignettes
+- Ralentit automatiquement les tâches en arrière-plan telles que l'exploration, l'indexation, les mises à jour de suggestions et la génération de vignettes
 - Lorsque l'utilisation CPU atteint ou dépasse le seuil, les threads de traitement sont mis en pause et reprennent lorsqu'elle descend en dessous du seuil
 - Activé par défaut (seuil=50)
 
@@ -213,7 +213,7 @@ Comportement
 
 **Tâches en arrière-plan concernées :**
 
-- Crawling (Web / Système de fichiers)
+- Exploration (Web / Système de fichiers)
 - Indexation (enregistrement de documents)
 - Traitement du magasin de données
 - Mises à jour des suggestions
@@ -273,8 +273,8 @@ Les requêtes légitimes sont rejetées
    Définir des seuils trop bas peut entraîner le rejet de requêtes même sous charge normale.
    Vérifiez l'utilisation CPU normale de votre cluster OpenSearch avant de définir des seuils appropriés.
 
-Le crawling est lent
---------------------
+L'exploration est lente
+-----------------------
 
 **Cause** : Les threads sont en état d'attente en raison du contrôle de charge adaptatif
 

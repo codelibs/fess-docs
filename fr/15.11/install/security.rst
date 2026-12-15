@@ -67,7 +67,7 @@ Lorsque les rôles ou les groupes d'un utilisateur local sont modifiés après l
 Modifier la clé de chiffrement
 ------------------------------
 
-``app.cipher.key`` dans ``fess_config.properties`` est la clé qui chiffre les mots de passe enregistrés dans les configurations de crawl et de magasin de données. La valeur fournie (``___change__me___``) est publique. Si la clé conserve la valeur fournie, |Fess| écrit un avertissement dans ``fess.log`` au démarrage. Si la clé est vide, |Fess| interrompt le démarrage (voir :ref:`upgrade-1510-cipher-key`). |Fess| ne modifie pas la clé automatiquement.
+``app.cipher.key`` dans ``fess_config.properties`` est la clé qui chiffre les mots de passe enregistrés dans les configurations d'exploration et de magasin de données. La valeur fournie (``___change__me___``) est publique. Si la clé conserve la valeur fournie, |Fess| écrit un avertissement dans ``fess.log`` au démarrage. Si la clé est vide, |Fess| interrompt le démarrage (voir :ref:`upgrade-1510-cipher-key`). |Fess| ne modifie pas la clé automatiquement.
 
 Définissez-la avant le premier démarrage, avec le mot de passe initial de l'utilisateur ``admin`` ::
 
@@ -77,7 +77,7 @@ Pour les packages RPM et DEB, exécutez ``/usr/share/fess/bin/fess-setup init``.
 
 .. warning::
 
-   Modifier la clé après l'enregistrement de mots de passe dans des configurations de crawl ou de magasin de données rend ces valeurs impossibles à déchiffrer. Conservez la clé avec vos sauvegardes de ``fess_config.properties`` et utilisez la même clé lorsque vous passez à une autre installation.
+   Modifier la clé après l'enregistrement de mots de passe dans des configurations d'exploration ou de magasin de données rend ces valeurs impossibles à déchiffrer. Conservez la clé avec vos sauvegardes de ``fess_config.properties`` et utilisez la même clé lorsque vous passez à une autre installation.
 
 Activation du plugin de sécurité OpenSearch
 --------------------------------------------

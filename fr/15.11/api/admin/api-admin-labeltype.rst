@@ -7,7 +7,7 @@ Vue d'ensemble
 
 L'API LabelType permet de gérer les types d'étiquettes de |Fess|.
 Les types d'étiquettes permettent de classer les résultats de recherche en fonction des chemins
-cibles du crawl et des hôtes virtuels, et peuvent être utilisés pour le filtrage
+cibles de l'exploration et des hôtes virtuels, et peuvent être utilisés pour le filtrage
 (restriction) par étiquette dans l'interface de recherche.
 
 Pour les méthodes d'authentification et les spécifications communes des réponses

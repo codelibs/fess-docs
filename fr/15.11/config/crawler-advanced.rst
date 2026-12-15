@@ -1,12 +1,12 @@
-===========================================
-Configuration avancée du robot d'indexation
-===========================================
+============================================
+Configuration avancée du robot d'exploration
+============================================
 
 Présentation
 ============
 
-Ce guide explique les paramètres avancés du robot d'indexation de |Fess|.
-Pour la configuration de base du robot d'indexation, consultez :doc:`crawler-basic`.
+Ce guide explique les paramètres avancés du robot d'exploration de |Fess|.
+Pour la configuration de base du robot d'exploration, consultez :doc:`crawler-basic`.
 
 .. warning::
    Les paramètres de cette page peuvent affecter l'ensemble du système.
@@ -18,7 +18,7 @@ Configuration générale
 Emplacement des fichiers de configuration
 -----------------------------------------
 
-La configuration détaillée du robot d'indexation s'effectue dans les fichiers suivants.
+La configuration détaillée du robot d'exploration s'effectue dans les fichiers suivants.
 
 - **Configuration principale** : ``/etc/fess/fess_config.properties`` (ou ``app/WEB-INF/classes/fess_config.properties``)
 - **Configuration de la longueur du contenu** : ``app/WEB-INF/classes/crawler/contentlength.xml``
@@ -50,10 +50,10 @@ Le nom de la variable est le préfixe (``FESS_CONFIG_`` ou ``FESS_SYSTEM_``) sui
 - Une clé de ``fess_config.properties`` est lue dans l'option ``-D``, puis dans la variable d'environnement, puis dans ``fess_config.properties``, puis dans la valeur par défaut fournie avec |Fess|.
 - Pour une clé de ``system.properties``, une valeur présente dans ``system.properties`` (y compris celle définie sous Administration > Système > Général) est utilisée lorsqu'il y en a une. L'option ``-D`` et la variable d'environnement ne s'appliquent que lorsque ``system.properties`` n'a pas de valeur, et l'option ``-D`` est prioritaire.
 - Une variable d'environnement vide est considérée comme non définie. Une option ``-D`` à valeur vide ne masque pas une variable d'environnement définie.
-- Les variables sont héritées par les processus que |Fess| démarre, tels que le crawler.
+- Les variables sont héritées par les processus que |Fess| démarre, tels que le robot d'exploration.
 - Un paramètre pour lequel l'option ``-D`` n'est pas prise en compte ne prend pas non plus en compte la variable d'environnement.
 
-Transmettez un secret tel qu'un mot de passe ou une clé API par une variable d'environnement. Une option ``-D`` fait partie de la ligne de commande que montrent ``ps`` et ``docker top``, et elle est répétée sur la ligne de commande des processus crawler, suggest, thumbnail et chunk que |Fess| démarre. Lorsqu'un secret est transmis par une option ``-Dfess.config.*`` ou ``-Dfess.system.*``, |Fess| écrit un avertissement dans ``fess.log`` au démarrage. L'avertissement nomme la clé et la variable, jamais la valeur. Il concerne les clés dont les valeurs sont masquées comme secrets sous Administration > Informations système > Informations de configuration (par exemple ``search_engine.password``, ``app.cipher.key`` et ``rag.llm.*.api.key``), et non une option à valeur vide. Un identifiant client SSO (``*.client.id``) est envoyé dans l'URL de la redirection de connexion et n'est pas un secret ; il ne donne donc pas lieu à un avertissement. Les valeurs des variables ``FESS_CONFIG_*`` et ``FESS_SYSTEM_*`` sont masquées sous Administration > Informations système > Informations de configuration.
+Transmettez un secret tel qu'un mot de passe ou une clé API par une variable d'environnement. Une option ``-D`` fait partie de la ligne de commande que montrent ``ps`` et ``docker top``, et elle est répétée sur la ligne de commande des processus du robot d'exploration, suggest, thumbnail et chunk que |Fess| démarre. Lorsqu'un secret est transmis par une option ``-Dfess.config.*`` ou ``-Dfess.system.*``, |Fess| écrit un avertissement dans ``fess.log`` au démarrage. L'avertissement nomme la clé et la variable, jamais la valeur. Il concerne les clés dont les valeurs sont masquées comme secrets sous Administration > Informations système > Informations de configuration (par exemple ``search_engine.password``, ``app.cipher.key`` et ``rag.llm.*.api.key``), et non une option à valeur vide. Un identifiant client SSO (``*.client.id``) est envoyé dans l'URL de la redirection de connexion et n'est pas un secret ; il ne donne donc pas lieu à un avertissement. Les valeurs des variables ``FESS_CONFIG_*`` et ``FESS_SYSTEM_*`` sont masquées sous Administration > Informations système > Informations de configuration.
 
 L'endroit où définir la variable dépend de la manière dont |Fess| est démarré :
 
@@ -68,7 +68,7 @@ La propriété ``crawler.default.script`` a été supprimée dans |Fess| 15.9, e
 Pool de threads HTTP
 --------------------
 
-Configuration du pool de threads du robot d'indexation HTTP.
+Configuration du pool de threads du robot d'exploration HTTP.
 
 .. list-table::
    :header-rows: 1
@@ -165,7 +165,7 @@ Exemple de configuration
     crawler.document.duplicate.term.removed=true
 
 .. note::
-   L'augmentation de ``max.alphanum.term.size`` permet d'indexer complètement les longs ID, tokens, URLs, etc.,
+   L'augmentation de ``max.alphanum.term.size`` permet d'indexer complètement les longs ID, jetons, URLs, etc.,
    mais la taille de l'index augmentera.
 
 Configuration du traitement des caractères
@@ -209,13 +209,13 @@ Protocoles supportés
      - Description
      - Par défaut
    * - ``crawler.web.protocols``
-     - Protocoles d'indexation Web
+     - Protocoles d'exploration Web
      - ``http,https``
    * - ``crawler.file.protocols``
-     - Protocoles d'indexation de fichiers
+     - Protocoles d'exploration de fichiers
      - ``file,smb,smb1,ftp``
    * - ``crawler.crawling.data.encoding``
-     - Encodage des données de crawl
+     - Encodage des données d'exploration
      - ``UTF-8``
 
 Exemple de configuration
@@ -257,7 +257,7 @@ Sérialiseur de données
      - Description
      - Par défaut
    * - ``crawler.data.serializer``
-     - Méthode de sérialisation des données d'indexation
+     - Méthode de sérialisation des données d'exploration
      - ``kryo``
 
 ::
@@ -304,7 +304,7 @@ Exemple de configuration
 
 .. warning::
    Définir ``crawler.ignore.robots.txt=true`` peut violer
-   les conditions d'utilisation du site. Soyez prudent lors de l'indexation de sites externes.
+   les conditions d'utilisation du site. Soyez prudent lors de l'exploration de sites externes.
 
 Configuration de la gestion des erreurs
 =======================================
@@ -372,7 +372,7 @@ Configuration des threads actifs
      - Nombre de threads surveillés
      - ``3``
    * - ``crawler.hotthread.timeout``
-     - Timeout
+     - Délai d'attente
      - ``30s``
    * - ``crawler.hotthread.type``
      - Type de surveillance
@@ -431,8 +431,8 @@ Les noms de métadonnées qui commencent par ``tk:``, ``X-TIKA:`` ou ``zip:`` so
 
 Les métadonnées d'un document dont le type MIME est ``image/*`` ne sont ajoutées au contenu que si leur nom correspond à ``crawler.metadata.content.image.includes``, car les autres métadonnées d'une image (sa taille, son profil colorimétrique et les réglages de l'appareil photo) ne servent à rien pour une recherche. Par défaut, ce sont le titre, la description, le créateur, les mots-clés, les commentaires, le copyright et les noms de lieux d'EXIF, XMP et IPTC, les propriétés de l'Explorateur Windows et les segments de texte d'un PNG. Les autres métadonnées sont toujours extraites ; elles peuvent donc être utilisées dans ``crawler.metadata.name.mapping`` et dans les scripts. ``crawler.metadata.content.excludes`` s'applique aussi aux noms que la liste retient.
 
-Configuration du robot d'indexation HTML
-========================================
+Configuration du robot d'exploration HTML
+=========================================
 
 Configuration XPath
 -------------------
@@ -481,20 +481,20 @@ Exemples de XPath personnalisés
     # Inclure également les mots-clés meta dans le résumé
     crawler.document.html.digest.xpath=//META[@name='description']/@content|//META[@name='keywords']/@content
 
-Ces paramètres valent pour tout le système et s'appliquent à toutes les configurations de crawl web.
+Ces paramètres valent pour tout le système et s'appliquent à toutes les configurations d'exploration web.
 
 .. note::
 
-   Les modifications s'appliquent aux documents au fur et à mesure qu'ils sont de nouveau crawlés et indexés.
-   Si « Vérifier la dernière modification » (crawl incrémental) est activé dans les paramètres généraux,
-   les documents qui n'ont pas changé depuis le crawl précédent (dont le ``Last-Modified`` n'est pas plus
+   Les modifications s'appliquent aux documents au fur et à mesure qu'ils sont de nouveau explorés et indexés.
+   Si « Vérifier la dernière modification » (exploration incrémentale) est activé dans les paramètres généraux,
+   les documents qui n'ont pas changé depuis l'exploration précédente (dont le ``Last-Modified`` n'est pas plus
    récent que la date de dernière modification de l'index) ne sont pas récupérés à nouveau et conservent le
-   contenu extrait avec l'ancien XPath. Pour appliquer la modification aux documents déjà crawlés,
-   reconstruisez l'index, par exemple en supprimant ces documents de l'index puis en relançant le crawl.
+   contenu extrait avec l'ancien XPath. Pour appliquer la modification aux documents déjà explorés,
+   reconstruisez l'index, par exemple en supprimant ces documents de l'index puis en relançant l'exploration.
 
-Pour utiliser un XPath différent dans une configuration de crawl, indiquez-le dans les « Paramètres de
-configuration » de la configuration de crawl web comme ci-dessous.
-Pour cette configuration de crawl, il est prioritaire sur la valeur de ``crawler.document.html.*.xpath``.
+Pour utiliser un XPath différent dans une configuration d'exploration, indiquez-le dans les « Paramètres de
+configuration » de la configuration d'exploration web comme ci-dessous.
+Pour cette configuration d'exploration, il est prioritaire sur la valeur de ``crawler.document.html.*.xpath``.
 La langue et le résumé peuvent aussi être indiqués avec ``field.xpath.default.lang`` et ``field.xpath.default.digest``.
 
 ::
@@ -569,8 +569,8 @@ Exemple de configuration
     # Indexer uniquement des chemins spécifiques
     crawler.document.html.default.include.index.patterns=https://example\\.com/docs/.*
 
-Configuration du robot d'indexation de fichiers
-===============================================
+Configuration du robot d'exploration de fichiers
+================================================
 
 Configuration de base
 ---------------------
@@ -768,12 +768,12 @@ Exemple de configuration
 
 .. note::
    L'activation du cache affiche un lien de cache dans les résultats de recherche,
-   permettant aux utilisateurs de consulter le contenu au moment de l'indexation.
+   permettant aux utilisateurs de consulter le contenu au moment de l'exploration.
 
 Options JVM
 ==============
 
-Vous pouvez configurer les options JVM du processus du robot d'indexation.
+Vous pouvez configurer les options JVM du processus du robot d'exploration.
 
 .. list-table::
    :header-rows: 1
@@ -783,7 +783,7 @@ Vous pouvez configurer les options JVM du processus du robot d'indexation.
      - Description
      - Par défaut
    * - ``jvm.crawler.options``
-     - Options JVM du robot d'indexation
+     - Options JVM du robot d'exploration
      - ``-Xms128m``, ``-Xmx512m``, ...
 
 Configuration par défaut
@@ -812,7 +812,7 @@ Configuration par défaut
 
 .. note::
    Écrivez une option par ligne et terminez chaque ligne par ``\n\``. ``\n`` est le séparateur et le ``\`` final poursuit la valeur sur la ligne suivante. ``...`` représente les lignes omises.
-   |Fess| découpe la valeur au niveau de ``\n`` et transmet chaque élément à la JVM comme un seul argument. Si vous séparez les options par des espaces, comme dans ``-Xms128m -Xmx512m``, tout le texte devient un seul argument, la JVM ne démarre pas et l'indexation n'est pas exécutée.
+   |Fess| découpe la valeur au niveau de ``\n`` et transmet chaque élément à la JVM comme un seul argument. Si vous séparez les options par des espaces, comme dans ``-Xms128m -Xmx512m``, tout le texte devient un seul argument, la JVM ne démarre pas et l'exploration n'est pas exécutée.
    Définir cette propriété remplace toutes les options par défaut ; conservez donc les valeurs par défaut de ``fess_config.properties`` et ne modifiez que les lignes voulues.
 
 Description des principales options
@@ -870,7 +870,7 @@ Le client SMB du robot (``smb://``) lit ses paramètres ``jcifs.*`` uniquement d
 
 **Pour un serveur qui exige le chiffrement SMB3 :**
 
-Avec les réglages par défaut, le client ne propose pas le chiffrement : un partage qui l'exige, parce que tout le serveur exige le chiffrement (par exemple Samba avec ``server smb encrypt = required``) ou parce que le partage lui-même l'exige, ne peut donc pas être exploré : le crawl échoue avec ``SmbAuthException: Access is denied.`` et rien de ce partage n'est indexé. Ajoutez la ligne suivante à la valeur de ``jvm.crawler.options`` en conservant les autres lignes :
+Avec les réglages par défaut, le client ne propose pas le chiffrement : un partage qui l'exige, parce que tout le serveur exige le chiffrement (par exemple Samba avec ``server smb encrypt = required``) ou parce que le partage lui-même l'exige, ne peut donc pas être exploré : l'exploration échoue avec ``SmbAuthException: Access is denied.`` et rien de ce partage n'est indexé. Ajoutez la ligne suivante à la valeur de ``jvm.crawler.options`` en conservant les autres lignes :
 
 ::
 
@@ -897,12 +897,12 @@ Un fichier téléchargé depuis les résultats de recherche est lu par le proces
 Optimisation des performances
 =============================
 
-Optimisation de la vitesse d'indexation
----------------------------------------
+Optimisation de la vitesse d'exploration
+----------------------------------------
 
 **1. Ajustement du nombre de threads**
 
-Vous pouvez améliorer la vitesse d'indexation en augmentant le nombre d'indexations parallèles.
+Vous pouvez améliorer la vitesse d'exploration en augmentant le nombre d'explorations parallèles.
 
 ::
 
@@ -911,9 +911,9 @@ Vous pouvez améliorer la vitesse d'indexation en augmentant le nombre d'indexat
 
 Cependant, faites attention à la charge sur le serveur cible.
 
-**2. Ajustement des timeouts**
+**2. Ajustement des délais d'attente**
 
-Pour les sites à réponse lente, ajustez les timeouts.
+Pour les sites à réponse lente, ajustez les délais d'attente.
 
 ::
 
@@ -923,7 +923,7 @@ Pour les sites à réponse lente, ajustez les timeouts.
 
 **3. Exclusion du contenu inutile**
 
-La vitesse d'indexation s'améliore en excluant les images, CSS, fichiers JavaScript, etc.
+La vitesse d'exploration s'améliore en excluant les images, CSS, fichiers JavaScript, etc.
 
 ::
 
@@ -932,7 +932,7 @@ La vitesse d'indexation s'améliore en excluant les images, CSS, fichiers JavaSc
 
 **4. Configuration de nouvelle tentative**
 
-Le nombre de nouvelles tentatives de crawl HTTP (par défaut 5) et l'intervalle entre les tentatives (par défaut 500 ms) sont des valeurs fixes intégrées et ne peuvent pas être modifiés via le champ « Paramètres de configuration » d'une configuration de crawl. Pour réduire le temps d'attente sur les URLs qui ne répondent pas, ajustez les délais d'expiration décrits ci-dessus ou excluez les URLs inutiles.
+Le nombre de nouvelles tentatives d'exploration HTTP (par défaut 5) et l'intervalle entre les tentatives (par défaut 500 ms) sont des valeurs fixes intégrées et ne peuvent pas être modifiés via le champ « Paramètres de configuration » d'une configuration d'exploration. Pour réduire le temps d'attente sur les URLs qui ne répondent pas, ajustez les délais d'attente décrits ci-dessus ou excluez les URLs inutiles.
 
 Optimisation de l'utilisation de la mémoire
 -------------------------------------------
@@ -997,11 +997,11 @@ Mémoire insuffisante
 **Symptômes :**
 
 - ``OutOfMemoryError`` est enregistré dans ``fess-crawler.log``
-- L'indexation s'arrête en cours de route
+- L'exploration s'arrête en cours de route
 
 **Solutions :**
 
-1. Augmenter la taille du tas du robot d'indexation (modifiez pour cela les lignes ``-Xms`` et ``-Xmx`` de la valeur par défaut de ``jvm.crawler.options``)
+1. Augmenter la taille du tas du robot d'exploration (modifiez pour cela les lignes ``-Xms`` et ``-Xmx`` de la valeur par défaut de ``jvm.crawler.options``)
 
    ::
 
@@ -1014,19 +1014,19 @@ Mémoire insuffisante
 
 Consultez :doc:`setup-memory` pour plus de détails.
 
-L'indexation est lente
-----------------------
+L'exploration est lente
+-----------------------
 
 **Symptômes :**
 
-- L'indexation prend trop de temps
-- Les timeouts se produisent fréquemment
+- L'exploration prend trop de temps
+- Les délais d'attente se produisent fréquemment
 
 **Solutions :**
 
 1. Augmenter le nombre de threads (attention à la charge sur le serveur cible)
 
-2. Ajuster les timeouts
+2. Ajuster les délais d'attente
 
    ::
 
@@ -1057,7 +1057,7 @@ Impossible d'extraire un contenu spécifique
 
        crawler.document.html.pruned.tags=script,style
 
-3. Pour le contenu généré dynamiquement par JavaScript, envisagez une autre méthode (indexation API, etc.)
+3. Pour le contenu généré dynamiquement par JavaScript, envisagez une autre méthode (exploration API, etc.)
 
 Des caractères corrompus apparaissent
 -------------------------------------
@@ -1119,11 +1119,11 @@ Bonnes pratiques
 
    Documentez les paramètres modifiés et leur raison.
 
-Configuration du crawler S3/GCS
-===============================
+Configuration du robot d'exploration S3/GCS
+===========================================
 
-Crawler S3
-----------
+Robot d'exploration S3
+----------------------
 
 .. note::
    La prise en charge d'Amazon S3 et des stockages compatibles S3 provient du plugin
@@ -1131,8 +1131,8 @@ Crawler S3
    **Système > Plugin** de l'écran d'administration ou avec
    ``bin/fess-setup install plugin fess-storage-s3``.
 
-Configuration pour crawler S3 et le stockage compatible S3 (comme MinIO).
-Ajoutez ce qui suit aux « Paramètres de configuration » dans les paramètres de crawl de fichiers.
+Configuration pour explorer S3 et le stockage compatible S3 (comme MinIO).
+Ajoutez ce qui suit aux « Paramètres de configuration » dans les paramètres d'exploration de fichiers.
 
 .. list-table::
    :header-rows: 1
@@ -1173,16 +1173,16 @@ Exemple de configuration
     client.secretKey=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
     client.region=ap-northeast-1
 
-Crawler GCS
------------
+Robot d'exploration GCS
+-----------------------
 
 .. note::
    La prise en charge de Google Cloud Storage provient du plugin ``fess-storage-gcs``, qui ne
    fait pas partie de la distribution. Installez-le depuis la page **Système > Plugin** de
    l'écran d'administration ou avec ``bin/fess-setup install plugin fess-storage-gcs``.
 
-Configuration pour crawler Google Cloud Storage.
-Ajoutez ce qui suit aux « Paramètres de configuration » dans les paramètres de crawl de fichiers.
+Configuration pour explorer Google Cloud Storage.
+Ajoutez ce qui suit aux « Paramètres de configuration » dans les paramètres d'exploration de fichiers.
 
 .. list-table::
    :header-rows: 1
@@ -1221,19 +1221,19 @@ Exemple de configuration
 .. note::
    Si ``credentialsFile`` est omis, la variable d'environnement ``GOOGLE_APPLICATION_CREDENTIALS`` est utilisée.
 
-Indexation du contenu dynamique (Playwright)
-============================================
+Exploration du contenu dynamique (Playwright)
+=============================================
 
 Les pages rendues par JavaScript (comme les SPA) ne fournissent au robot
-d'indexation HTTP classique que le HTML avant rendu, si bien que leur texte
-n'est pas indexé. Le robot d'indexation Playwright affiche d'abord la page
+d'exploration HTTP classique que le HTML avant rendu, si bien que leur texte
+n'est pas indexé. Le robot d'exploration Playwright affiche d'abord la page
 dans un navigateur sans interface graphique, puis récupère le contenu.
 
 Activation
 ----------
 
 Ajoutez ce qui suit aux « Paramètres de configuration » d'une configuration
-de crawl web.
+d'exploration web.
 
 ::
 
@@ -1250,9 +1250,9 @@ pour certains sites, indiquez-les comme suit.
 
 .. note::
    Les binaires du navigateur Playwright ne sont pas inclus dans le paquet
-   |Fess|. Ils sont téléchargés lors de la première indexation ; dans un
+   |Fess|. Ils sont téléchargés lors de la première exploration ; dans un
    environnement sans accès au réseau externe, installez-les au préalable
-   avec l'utilisateur OS qui exécute le robot d'indexation.
+   avec l'utilisateur OS qui exécute le robot d'exploration.
 
    ::
 
@@ -1262,7 +1262,7 @@ pour certains sites, indiquez-les comme suit.
    Depuis la 15.9, l'exécutable Node.js qu'utilise Playwright ne fait plus partie
    du paquet |Fess| non plus. Installez-le avec la commande ci-dessous ;
    ``bin/fess.in.sh`` le détecte et transmet ``PLAYWRIGHT_NODEJS_PATH`` au
-   processus du robot d'indexation.
+   processus du robot d'exploration.
 
    ::
 
@@ -1276,7 +1276,7 @@ Paramètres de configuration
 ---------------------------
 
 Les paramètres suivants s'écrivent dans les « Paramètres de configuration »
-d'une configuration de crawl, avec le préfixe ``client.``.
+d'une configuration d'exploration, avec le préfixe ``client.``.
 
 .. list-table::
    :header-rows: 1
@@ -1327,14 +1327,14 @@ Exemple de configuration
 
 .. note::
    L'agent utilisateur et les en-têtes de requête définis dans la
-   configuration de crawl sont utilisés tels quels. Les paramètres communs
+   configuration d'exploration sont utilisés tels quels. Les paramètres communs
    tels que ``client.proxyHost``, ``client.proxyPort`` et
    ``client.maxContentLength`` s'appliquent également au navigateur.
 
 .. note::
    Un client Playwright utilise une seule page de navigateur et les requêtes
    y sont traitées en série. Augmenter le nombre de threads de la
-   configuration de crawl n'accélère pas d'autant la récupération avec
+   configuration d'exploration n'accélère pas d'autant la récupération avec
    Playwright.
 
 Éléments configurables uniquement dans la définition DI
@@ -1426,13 +1426,13 @@ la page ne relit.
 
     client.blockedResourceTypes=image,media,font,ping,beacon,cspreport
 
-Ne spécifiez que les types qu'une indexation ne lit pas. Récupérer moins de
+Ne spécifiez que les types qu'une exploration ne lit pas. Récupérer moins de
 ressources qu'une page ne requiert que pour son affichage (telles que les images et les polices) réduit à la fois la durée de
-l'indexation et le volume de données transféré.
+l'exploration et le volume de données transféré.
 
 .. warning::
    N'indiquez pas ``document``. La récupération de la page elle-même serait
-   bloquée et l'indexation ne pourrait pas aboutir : cette valeur est donc
+   bloquée et l'exploration ne pourrait pas aboutir : cette valeur est donc
    ignorée avec un avertissement.
 
 .. note::
@@ -1446,7 +1446,7 @@ l'indexation et le volume de données transféré.
 
 .. note::
    Bloquer ``script`` ou ``xhr`` empêche le rendu par JavaScript, ce qui
-   annule l'intérêt d'utiliser Playwright. C'est utile pour une indexation
+   annule l'intérêt d'utiliser Playwright. C'est utile pour une exploration
    qui ne vise que des pages rendues côté serveur, mais en règle générale,
    choisissez parmi les types que l'on peut spécifier sans risque indiqués
    ci-dessus.
@@ -1455,22 +1455,21 @@ Changements dans 15.8
 ---------------------
 
 Lors d'une mise à niveau depuis la version 15.7 ou antérieure, le
-comportement du robot d'indexation Playwright a changé comme suit.
+comportement du robot d'exploration Playwright a changé comme suit.
 
-- **Agent utilisateur** : l'agent utilisateur de la configuration de crawl
+- **Agent utilisateur** : l'agent utilisateur de la configuration d'exploration
   est désormais réellement envoyé par le navigateur. Dans les versions 15.7
   et antérieures, c'est la valeur par défaut du navigateur
   ``HeadlessChrome/...`` qui était envoyée. Sur les sites qui adaptent leur
   réponse à l'agent utilisateur, le contenu récupéré peut changer.
 
-- **En-têtes de requête** : les en-têtes de requête de la configuration de
-  crawl sont désormais appliqués au navigateur. Lorsqu'un même nom d'en-tête
+- **En-têtes de requête** : les en-têtes de requête de la configuration d'exploration sont désormais appliqués au navigateur. Lorsqu'un même nom d'en-tête
   apparaît plusieurs fois, les valeurs sont regroupées en une seule valeur
   séparée par des virgules.
 
 - **Téléchargements via une redirection** : l'URL enregistrée est désormais
   la cible de la redirection (l'URL qui a réellement renvoyé le fichier). Si
-  la cible de la redirection est une URL hors du périmètre de l'indexation,
+  la cible de la redirection est une URL hors du périmètre de l'exploration,
   elle est exclue comme hors périmètre.
 
 - **Attente de** ``renderedState`` : un dépassement du délai d'attente n'est
@@ -1478,7 +1477,7 @@ comportement du robot d'indexation Playwright a changé comme suit.
   tel quel. Les pages qui n'atteignent jamais ``NETWORKIDLE`` peuvent elles
   aussi être indexées.
 
-- **Spécification des délais d'expiration** : ``client.navigationTimeout`` et
+- **Spécification des délais d'attente** : ``client.navigationTimeout`` et
   ``client.renderedStateTimeout``, qui limitent le temps de chargement de la
   page entière, ont été ajoutés. ``client.connectionTimeout`` et
   ``client.soTimeout`` sont des délais au niveau du socket et ne s'appliquent
@@ -1487,7 +1486,7 @@ comportement du robot d'indexation Playwright a changé comme suit.
 Informations de référence
 =========================
 
-- :doc:`crawler-basic` - Configuration de base du robot d'indexation
+- :doc:`crawler-basic` - Configuration de base du robot d'exploration
 - :doc:`crawler-thumbnail` - Configuration des vignettes
 - :doc:`setup-memory` - Configuration de la mémoire
 - :doc:`admin-logging` - Configuration des journaux

@@ -164,11 +164,11 @@ Démarrez Fess et OpenSearch avec la commande suivante :
    - L'option ``-f`` permet de spécifier plusieurs fichiers Compose
    - L'option ``-d`` permet d'exécuter en arrière-plan
 
-Vérification des logs de démarrage ::
+Vérification des journaux de démarrage ::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml logs -f
 
-Vous pouvez terminer l'affichage des logs avec ``Ctrl+C``.
+Vous pouvez terminer l'affichage des journaux avec ``Ctrl+C``.
 
 Vérification du démarrage
 ---------------------------
@@ -404,7 +404,7 @@ Utilisez à la place le répertoire de substitution ``/opt/fess``, qui est ajout
    ``/opt/fess`` étant ajouté en tête du classpath, le fichier ``fess_config.properties`` placé ici est prioritaire
    par rapport à celui fourni avec l'image, ``/etc/fess/fess_config.properties``.
    Les fichiers de propriétés sont chargés fichier par fichier et ne sont pas fusionnés élément par élément.
-   Un élément absent de votre fichier n'empêche pas |Fess| de démarrer : la valeur par défaut fournie avec sa version est utilisée et un avertissement par élément est consigné dans les logs.
+   Un élément absent de votre fichier n'empêche pas |Fess| de démarrer : la valeur par défaut fournie avec sa version est utilisée et un avertissement par élément est consigné dans les journaux.
    Un fichier ne contenant que les éléments à modifier fonctionne donc aussi. Pour éviter ces avertissements, partez du fichier complet, comme à l'étape 2.
    Si vous souhaitez ne modifier que certains éléments, utilisez la « Méthode 2 » ci-dessous.
    Si un élément est défini à la fois dans ce fichier et avec ``-Dfess.config.`` (Méthode 2), la valeur définie avec ``-D`` est utilisée.
@@ -431,7 +431,7 @@ Ajoutez ``FESS_JAVA_OPTS`` aux variables d'environnement du service ``fess01`` d
 
 .. warning::
 
-   Transmettez un secret tel qu'un mot de passe ou une clé API par une variable d'environnement, et non par une option JVM ``-Dfess.config.``. La valeur d'une option ``-D`` apparaît dans ``ps`` et ``docker top`` et est répétée sur la ligne de commande du crawler et des autres processus que |Fess| démarre. Un élément de ``fess_config.properties`` peut aussi être donné par la variable d'environnement formée de ``FESS_CONFIG_`` suivi de la clé en majuscules, où chaque caractère autre qu'une lettre ou un chiffre est remplacé par ``_`` (par exemple, ``http.proxy.password`` devient ``FESS_CONFIG_HTTP_PROXY_PASSWORD``).
+   Transmettez un secret tel qu'un mot de passe ou une clé API par une variable d'environnement, et non par une option JVM ``-Dfess.config.``. La valeur d'une option ``-D`` apparaît dans ``ps`` et ``docker top`` et est répétée sur la ligne de commande du robot d'exploration et des autres processus que |Fess| démarre. Un élément de ``fess_config.properties`` peut aussi être donné par la variable d'environnement formée de ``FESS_CONFIG_`` suivi de la clé en majuscules, où chaque caractère autre qu'une lettre ou un chiffre est remplacé par ``_`` (par exemple, ``http.proxy.password`` devient ``FESS_CONFIG_HTTP_PROXY_PASSWORD``).
 
    ::
 
@@ -518,7 +518,7 @@ Configuration recommandée pour l'utilisation de Docker Compose en environnement
 
        restart: unless-stopped
 
-3. **Configuration des logs** ::
+3. **Configuration des journaux** ::
 
        logging:
          driver: "json-file"
@@ -537,7 +537,7 @@ Dépannage
 Le conteneur ne démarre pas
 ----------------------------
 
-1. Vérification des logs ::
+1. Vérification des journaux ::
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml logs
 

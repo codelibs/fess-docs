@@ -171,7 +171,7 @@ Tous les éléments de configuration disponibles pour le client OpenAI. Sauf ``r
      - ``https://api.openai.com/v1``
      - fess_config.properties
    * - ``rag.llm.openai.timeout``
-     - Timeout de la requête (millisecondes)
+     - Délai d'attente de la requête (millisecondes)
      - ``120000``
      - fess_config.properties
    * - ``rag.llm.openai.availability.check.interval``
@@ -187,11 +187,11 @@ Tous les éléments de configuration disponibles pour le client OpenAI. Sauf ``r
      - ``3``
      - fess_config.properties
    * - ``rag.llm.openai.concurrency.wait.timeout``
-     - Timeout d'attente des requêtes simultanées (ms)
+     - Délai d'attente des requêtes simultanées (ms)
      - ``30000``
      - fess_config.properties
    * - ``rag.llm.openai.reasoning.token.multiplier``
-     - Multiplicateur de max tokens pour les modèles de raisonnement
+     - Multiplicateur du nombre maximal de jetons pour les modèles de raisonnement
      - ``4``
      - fess_config.properties
    * - ``rag.llm.openai.retry.max``
@@ -203,7 +203,7 @@ Tous les éléments de configuration disponibles pour le client OpenAI. Sauf ``r
      - ``2000``
      - fess_config.properties
    * - ``rag.llm.openai.stream.include.usage``
-     - Envoyer ``stream_options.include_usage=true`` en streaming et recevoir les informations d'utilisation des tokens dans le dernier chunk
+     - Envoyer ``stream_options.include_usage=true`` en streaming et recevoir les informations d'utilisation des jetons dans le dernier chunk
      - ``true``
      - fess_config.properties
    * - ``rag.llm.openai.history.max.chars``
@@ -246,7 +246,7 @@ Formats de configuration
 La configuration par type de prompt se spécifie selon les formats suivants :
 
 - ``rag.llm.openai.{promptType}.temperature`` - Caractère aléatoire de la génération (0.0 à 2.0). Ignoré pour les modèles de raisonnement (série o1/o3/o4/gpt-5)
-- ``rag.llm.openai.{promptType}.max.tokens`` - Nombre maximum de tokens
+- ``rag.llm.openai.{promptType}.max.tokens`` - Nombre maximum de jetons
 - ``rag.llm.openai.{promptType}.context.max.chars`` - Nombre maximum de caractères du contexte (défaut : ``16000`` pour answer/summary, ``10000`` pour les autres)
 
 Types de prompt
@@ -366,7 +366,7 @@ Les requêtes vers l'API OpenAI sont automatiquement réessayées pour les codes
 Lors d'un réessai, |Fess| attend selon un backoff exponentiel (valeur de base ``rag.llm.openai.retry.base.delay.ms`` millisecondes, jusqu'à ``rag.llm.openai.retry.max`` tentatives, avec une gigue de ±20%).
 Si le serveur renvoie un en-tête ``Retry-After`` (en secondes entières, plafonné à ``600`` secondes), cette valeur prend le pas sur le backoff exponentiel. Cela suit les recommandations officielles d'OpenAI.
 
-À noter, les ``IOException`` (timeouts de connexion, réinitialisations de socket, échecs DNS) ne sont pas réessayées. Si la requête a pu atteindre le serveur, un réessai pourrait entraîner une double facturation.
+À noter, les ``IOException`` (délais d'attente de connexion, réinitialisations de socket, échecs DNS) ne sont pas réessayées. Si la requête a pu atteindre le serveur, un réessai pourrait entraîner une double facturation.
 Pour les requêtes en streaming, seule la connexion initiale est sujette aux réessais ; les erreurs survenant après le début de la réception du corps de la réponse sont propagées immédiatement.
 
 .. note::
@@ -384,9 +384,9 @@ Pour les backends qui n'acceptent pas le champ ``stream_options.include_usage`` 
 Journaux et détection d'anomalies
 =================================
 
-Le client OpenAI émet les journaux structurés suivants. Cela permet de surveiller l'utilisation des tokens et les anomalies de réponse sans activer le niveau ``DEBUG``.
+Le client OpenAI émet les journaux structurés suivants. Cela permet de surveiller l'utilisation des jetons et les anomalies de réponse sans activer le niveau ``DEBUG``.
 
-- ``[LLM:OPENAI] Stream completed.`` (INFO) - émis à la fin d'une réponse en streaming, avec le nombre de chunks, le délai jusqu'au premier chunk et les informations d'utilisation des tokens
+- ``[LLM:OPENAI] Stream completed.`` (INFO) - émis à la fin d'une réponse en streaming, avec le nombre de chunks, le délai jusqu'au premier chunk et les informations d'utilisation des jetons
 - ``[LLM:OPENAI] Chat response received.`` (INFO) - émis à la fin d'une réponse non-streaming, avec des informations équivalentes
 - ``[LLM:OPENAI] Chat finished abnormally`` / ``Stream finished abnormally`` (WARN) - émis lorsque ``finish_reason`` est autre que ``stop`` (``length`` : troncature par max_tokens ; ``content_filter`` : modération ; ``tool_calls`` / ``function_call`` : configuration d'appel d'outil non intentionnelle, etc.)
 - ``[LLM:OPENAI] Stream refusal.`` (WARN) - émis lorsque ``delta.refusal`` est renvoyé par une sortie structurée
@@ -424,7 +424,7 @@ Lors de l'utilisation de modèles de raisonnement, les paramètres supplémentai
      - Paramètre d'effort de raisonnement pour les modèles de série o (``low``, ``medium``, ``high``)
      - ``low`` (intent/evaluation/docnotfound/unclear/noresults/queryregeneration), non défini (autres)
    * - ``rag.llm.openai.{promptType}.top.p``
-     - Seuil de probabilité pour la sélection de tokens (0.0 à 1.0)
+     - Seuil de probabilité pour la sélection de jetons (0.0 à 1.0)
      - (Non défini)
    * - ``rag.llm.openai.{promptType}.frequency.penalty``
      - Pénalité de fréquence (-2.0 à 2.0)
@@ -526,7 +526,7 @@ Dans un environnement Docker, spécifiez ce qui suit dans ``FESS_JAVA_OPTS``::
     -Dfess.config.http.proxy.port=8080
 
 .. note::
-   Cette configuration s'applique également à tous les accès HTTP de |Fess|, notamment ceux du crawler.
+   Cette configuration s'applique également à tous les accès HTTP de |Fess|, notamment ceux du robot d'exploration.
    Les propriétés système Java traditionnelles (``-Dhttps.proxyHost``, etc.) ne sont pas prises en compte par le client OpenAI.
 
 Utilisation d'Azure OpenAI
@@ -652,14 +652,14 @@ Dépassement de quota
 1. Vérifier l'usage dans le tableau de bord OpenAI
 2. Vérifier les paramètres de facturation et augmenter la limite si nécessaire
 
-Timeout
-------------
+Délai d'attente
+---------------
 
 **Symptôme** : La requête expire
 
 **Solution** :
 
-1. Augmenter le temps de timeout::
+1. Augmenter le délai d'attente::
 
     rag.llm.openai.timeout=180000
 

@@ -5,8 +5,8 @@ Authentification Web
 Présentation
 ============
 
-Cette section explique la méthode de configuration lorsqu'une authentification Web est requise pour le crawl ciblant le Web.
-|Fess| prend en charge le crawl pour l'authentification BASIC, DIGEST, NTLM et FORM.
+Cette section explique la méthode de configuration lorsqu'une authentification Web est requise pour l'exploration ciblant le Web.
+|Fess| prend en charge l'exploration pour l'authentification BASIC, DIGEST, NTLM et FORM.
 
 Gestion
 =======
@@ -34,11 +34,11 @@ Nom d'hôte
 ::::::::::
 
 Spécifie le nom d'hôte du site nécessitant une authentification.
-Si omis, il sera appliqué à tout nom d'hôte dans la configuration de crawl Web spécifiée.
+Si omis, il sera appliqué à tout nom d'hôte dans la configuration d'exploration Web spécifiée.
 
 .. warning::
 
-   Si le nom d'hôte est omis, le nom d'utilisateur et le mot de passe sont aussi envoyés aux autres hôtes que le crawl atteint par des liens ou des redirections.
+   Si le nom d'hôte est omis, le nom d'utilisateur et le mot de passe sont aussi envoyés aux autres hôtes que l'exploration atteint par des liens ou des redirections.
    Spécifiez le nom d'hôte afin que les identifiants ne soient pas envoyés à des hôtes non souhaités.
 
 Port
@@ -46,13 +46,13 @@ Port
 
 Spécifie le port du site nécessitant une authentification.
 Pour l'appliquer à tous les ports, laissez le champ vide. ``-1`` ne peut pas être spécifié ; seules les valeurs supérieures ou égales à 0 sont acceptées.
-Dans ce cas, il sera appliqué à tout port dans la configuration de crawl Web spécifiée.
+Dans ce cas, il sera appliqué à tout port dans la configuration d'exploration Web spécifiée.
 
 Domaine
 :::::::
 
 Spécifie le nom de domaine du site nécessitant une authentification.
-Si omis, il sera appliqué à tout nom de domaine dans la configuration de crawl Web spécifiée.
+Si omis, il sera appliqué à tout nom de domaine dans la configuration d'exploration Web spécifiée.
 Ce champ correspond au realm. Pour l'authentification BASIC et DIGEST, le realm est comparé à celui que renvoie le serveur, en distinguant majuscules et minuscules. S'ils ne correspondent pas, les identifiants ne sont pas envoyés.
 Le défi NTLM ne contient pas de realm ; ce champ n'est donc pas utilisé pour l'authentification NTLM (l'authentification réussit même avec un realm incorrect).
 
@@ -109,7 +109,7 @@ Configuration Web
 :::::::::::::::::
 
 Sélectionnez le nom de configuration Web auquel appliquer les paramètres d'authentification ci-dessus.
-Vous devez enregistrer la configuration de crawl Web au préalable.
+Vous devez enregistrer la configuration d'exploration Web au préalable.
 
 En cas d'échec de l'authentification
 ------------------------------------

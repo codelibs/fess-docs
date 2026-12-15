@@ -1,38 +1,38 @@
 ==================================================================================================
-Configuration du robot d'indexation : exploration Web, serveur de fichiers et bases de données
+Configuration du robot d'exploration : exploration Web, serveur de fichiers et bases de données
 ==================================================================================================
 
 Présentation
 ============
 
-Le robot d'indexation (crawler) de |Fess| est une fonctionnalité qui collecte automatiquement du contenu à partir de sites Web et de systèmes de fichiers, et l'enregistre dans l'index de recherche.
+Le robot d'exploration (crawler) de |Fess| est une fonctionnalité qui collecte automatiquement du contenu à partir de sites Web et de systèmes de fichiers, et l'enregistre dans l'index de recherche.
 Du robot Web pour la recherche de site Web, en passant par le robot de fichiers pour la recherche sur serveur de fichiers, jusqu'au robot de magasin de données pour la recherche de bases de données et d'autres sources de données, un seul |Fess| permet de mettre en place une recherche en texte intégral transversale.
-Ce guide explique les concepts de base et les méthodes de configuration du robot d'indexation.
+Ce guide explique les concepts de base et les méthodes de configuration du robot d'exploration.
 
 Pour l'exploration de bases de données et d'autres sources de données, consultez :doc:`datastore/ds-database` et :doc:`datastore/ds-overview`. Pour améliorer la pertinence sur l'ensemble du contenu exploré grâce à la recherche hybride (mots-clés + sémantique), consultez :doc:`rank-fusion`.
 
-Concepts de base du robot d'indexation
-======================================
+Concepts de base du robot d'exploration
+=======================================
 
-Qu'est-ce qu'un robot d'indexation
-----------------------------------
+Qu'est-ce qu'un robot d'exploration
+-----------------------------------
 
-Un robot d'indexation (Crawler) est un programme qui collecte automatiquement du contenu en suivant des liens à partir d'une URL ou d'un chemin de fichier spécifié.
+Un robot d'exploration (Crawler) est un programme qui collecte automatiquement du contenu en suivant des liens à partir d'une URL ou d'un chemin de fichier spécifié.
 
-Le robot d'indexation de |Fess| présente les caractéristiques suivantes :
+Le robot d'exploration de |Fess| présente les caractéristiques suivantes :
 
 - **Support multi-protocole** : HTTP/HTTPS, système de fichiers, SMB, FTP, etc.
-- **Exécution planifiée** : Indexation périodique automatique
-- **Indexation incrémentale** : Mise à jour uniquement du contenu modifié
-- **Traitement parallèle** : Indexation simultanée de plusieurs URLs
+- **Exécution planifiée** : Exploration périodique automatique
+- **Exploration incrémentale** : Mise à jour uniquement du contenu modifié
+- **Traitement parallèle** : Exploration simultanée de plusieurs URLs
 - **Conformité aux règles des robots** : Respect du fichier robots.txt
 
-Types de robots d'indexation
-----------------------------
+Types de robots d'exploration
+-----------------------------
 
-|Fess| propose les types de robots d'indexation suivants selon la cible.
+|Fess| propose les types de robots d'exploration suivants selon la cible.
 
-.. list-table:: Types de robots d'indexation
+.. list-table:: Types de robots d'exploration
    :header-rows: 1
    :widths: 20 40 40
 
@@ -49,17 +49,17 @@ Types de robots d'indexation
      - Bases de données
      - Sources de données RDB, CSV, JSON, etc.
 
-Création de la configuration d'indexation
-=========================================
+Création de la configuration d'exploration
+==========================================
 
-Ajout d'une configuration d'indexation de base
-----------------------------------------------
+Ajout d'une configuration d'exploration de base
+-----------------------------------------------
 
 1. **Accéder à l'interface d'administration**
 
    Accédez à ``http://localhost:8080/admin`` dans votre navigateur et connectez-vous en tant qu'administrateur.
 
-2. **Ouvrir l'écran de configuration du robot d'indexation**
+2. **Ouvrir l'écran de configuration du robot d'exploration**
 
    Dans le menu de gauche, sélectionnez « Robot d'exploration » → « Web » ou « Système de fichiers ».
 
@@ -69,10 +69,10 @@ Ajout d'une configuration d'indexation de base
 
 4. **Saisir les informations de base**
 
-   - **Nom** : Nom d'identification de la configuration d'indexation (ex : Wiki d'entreprise)
-   - **URL** : URL de départ de l'indexation (ex : ``https://wiki.example.com/``)
+   - **Nom** : Nom d'identification de la configuration d'exploration (ex : Wiki d'entreprise)
+   - **URL** : URL de départ de l'exploration (ex : ``https://wiki.example.com/``)
    - **Intervalle** : Intervalle d'accès par URL en millisecondes (ex : 10000)
-   - **Nombre de threads** : Nombre d'indexations parallèles (ex : 5)
+   - **Nombre de threads** : Nombre d'explorations parallèles (ex : 5)
    - **Profondeur** : Profondeur des niveaux de liens à suivre (ex : 3)
 
 5. **Enregistrer**
@@ -82,8 +82,8 @@ Ajout d'une configuration d'indexation de base
 Exemples de configuration du robot Web
 --------------------------------------
 
-Indexation d'un site intranet d'entreprise
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Exploration d'un site intranet d'entreprise
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -94,8 +94,8 @@ Indexation d'un site intranet d'entreprise
     Profondeur : vide (illimitée)
     Nombre maximum d'accès : 10000
 
-Indexation d'un site Web public
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Exploration d'un site Web public
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -153,32 +153,32 @@ Pour accéder à des sites ou des serveurs de fichiers nécessitant une authenti
 
    .. note::
       Le champ « Schéma » permet de choisir parmi De base / Digest / NTLM / Formulaire.
-      Vous devez également sélectionner la configuration d'indexation cible dans le champ « Configuration Web »
+      Vous devez également sélectionner la configuration d'exploration cible dans le champ « Configuration Web »
       (ou la configuration de système de fichiers pour l'authentification de fichier).
-      Les informations d'authentification sont associées à une configuration d'indexation.
+      Les informations d'authentification sont associées à une configuration d'exploration.
 
 4. Cliquez sur « Créer »
 
-Exécution de l'indexation
-=========================
+Exécution de l'exploration
+==========================
 
 Exécution manuelle
 ------------------
 
-Pour exécuter immédiatement une indexation configurée, démarrez le travail d'indexation depuis le menu « Planificateur » :
+Pour exécuter immédiatement une exploration configurée, démarrez la tâche d'exploration depuis le menu « Planificateur » :
 
 1. Ouvrez le menu « Planificateur »
-2. Sélectionnez le travail « Default Crawler »
+2. Sélectionnez la tâche « Default Crawler »
 3. Cliquez sur le bouton « Démarrer maintenant »
-4. Vérifiez l'état d'exécution du travail
+4. Vérifiez l'état d'exécution de la tâche
 
 .. note::
-   Les pages de liste des configurations d'indexation (Web / Système de fichiers) ne comportent pas
-   de bouton « Démarrer » individuel. Les indexations s'exécutent au niveau du travail planificateur.
-   Le travail « Default Crawler » s'exécute sur toutes les configurations d'indexation activées.
+   Les pages de liste des configurations d'exploration (Web / Système de fichiers) ne comportent pas
+   de bouton « Démarrer » individuel. Les explorations s'exécutent au niveau de la tâche planifiée.
+   La tâche « Default Crawler » s'exécute sur toutes les configurations d'exploration activées.
 
 .. note::
-   Au cours d'une exécution du travail, les configurations d'indexation Web et Système de fichiers sont
+   Au cours d'une exécution de la tâche, les configurations d'exploration Web et Système de fichiers sont
    démarrées une par une, à 5 secondes d'intervalle. Les configurations Magasin de données sont démarrées
    de la même façon, séparément. Le nombre de configurations pouvant s'exécuter simultanément se définit
    dans « Configuration du robot d'exploration simultané » de [Système > Général] (par défaut : 5) ; il
@@ -188,22 +188,22 @@ Pour exécuter immédiatement une indexation configurée, démarrez le travail d
    en cours d'exécution.
 
 .. note::
-   Une exécution du travail charge au plus 100 configurations d'indexation pour chacun des
+   Une exécution de la tâche charge au plus 100 configurations d'exploration pour chacun des
    types Web, Système de fichiers et Magasin de données, en partant du début de l'ordre de tri
    (normalement par nom) (valeur par défaut de ``page.web.config.max.fetch.size``,
    ``page.file.config.max.fetch.size`` et ``page.data.config.max.fetch.size``). Ces valeurs ne
    correspondent pas à un nombre d'éléments par page : elles plafonnent le nombre total de
-   configurations chargées. Lorsque le nombre de configurations atteint la limite, les configurations au-delà ne sont pas indexées et une ligne WARN est écrite dans le journal du crawler, ``fess-crawler.log`` (une fois par clé et par processus de crawl). Comme elle est écrite dès que le nombre de configurations chargées est égal à la limite, elle apparaît aussi lorsqu'il y a exactement 100 configurations. Exemple : ``page.web.config.max.fetch.size=100 limits how many crawling configs are loaded, and that many were found. Any further configs are ignored and are not crawled. Increase page.web.config.max.fetch.size to load more.`` Si vous créez plus de 100 configurations, augmentez ces
+   configurations chargées. Lorsque le nombre de configurations atteint la limite, les configurations au-delà ne sont pas indexées et une ligne WARN est écrite dans le journal du robot d'exploration, ``fess-crawler.log`` (une fois par clé et par processus d'exploration). Comme elle est écrite dès que le nombre de configurations chargées est égal à la limite, elle apparaît aussi lorsqu'il y a exactement 100 configurations. Exemple : ``page.web.config.max.fetch.size=100 limits how many crawling configs are loaded, and that many were found. Any further configs are ignored and are not crawled. Increase page.web.config.max.fetch.size to load more.`` Si vous créez plus de 100 configurations, augmentez ces
    valeurs dans ``fess_config.properties`` (un redémarrage de |Fess| est nécessaire après la
    modification).
 
 Exécution planifiée
 -------------------
 
-Pour exécuter l'indexation périodiquement :
+Pour exécuter l'exploration périodiquement :
 
 1. Ouvrez le menu « Planificateur »
-2. Sélectionnez le travail « Default Crawler »
+2. Sélectionnez la tâche « Default Crawler »
 3. Configurez l'expression de planification (format Cron)
 
    ::
@@ -224,13 +224,13 @@ Pour exécuter l'indexation périodiquement :
    Il n'y a pas de champ « secondes » et le caractère ``?`` n'est pas supporté (contrairement à Quartz).
    Le jour de la semaine est exprimé de ``0`` (dimanche) à ``6`` (samedi).
 
-Vérification de l'état de l'indexation
---------------------------------------
+Vérification de l'état de l'exploration
+---------------------------------------
 
-Pour vérifier l'état de l'indexation en cours :
+Pour vérifier l'état de l'exploration en cours :
 
 1. Ouvrez le menu « Planificateur »
-2. Vérifiez les travaux en cours d'exécution
+2. Vérifiez les tâches en cours d'exécution
 3. Consultez les détails dans les journaux :
 
    ::
@@ -243,13 +243,13 @@ Pour vérifier l'état de l'indexation en cours :
 Paramètres de configuration de base
 ===================================
 
-Limitation des cibles d'indexation
-----------------------------------
+Limitation des cibles d'exploration
+-----------------------------------
 
 Limitation par motif d'URL
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Vous pouvez cibler ou exclure des motifs d'URL spécifiques pour l'indexation.
+Vous pouvez cibler ou exclure des motifs d'URL spécifiques pour l'exploration.
 
 **Motifs d'URL à inclure (expression régulière) :**
 
@@ -292,10 +292,10 @@ Limite supérieure du nombre de pages à indexer :
 
     Nombre maximum d'accès : 1000
 
-L'indexation s'arrête après 1000 pages. Laisser le champ vide signifie illimité (aucune limite supérieure).
+L'exploration s'arrête après 1000 pages. Laisser le champ vide signifie illimité (aucune limite supérieure).
 
-Nombre d'indexations parallèles (nombre de threads)
----------------------------------------------------
+Nombre d'explorations parallèles (nombre de threads)
+----------------------------------------------------
 
 Spécifie le nombre d'URLs à indexer simultanément.
 
@@ -314,7 +314,7 @@ Spécifie le nombre d'URLs à indexer simultanément.
      - Configuration équilibrée
    * - Grands sites (plus de 100 000 pages)
      - 10 à 20
-     - Indexation rapide nécessaire
+     - Exploration rapide nécessaire
    * - Serveurs de fichiers
      - 3 à 5
      - Tenir compte de la charge d'E/S des fichiers
@@ -334,10 +334,10 @@ Spécifie le nombre d'URLs à indexer simultanément.
    le nombre de threads ou réduisez l'intervalle, en tenant compte de la charge sur le serveur
    cible.
 
-Intervalle d'indexation
------------------------
+Intervalle d'exploration
+------------------------
 
-Spécifie la fréquence d'exécution de l'indexation.
+Spécifie la fréquence d'exécution de l'exploration.
 
 ::
 
@@ -347,11 +347,11 @@ Spécifie la fréquence d'exécution de l'indexation.
     # Ou configuré dans le planificateur
     0 2 * * *  # Tous les jours à 2h du matin
 
-Ordre d'indexation
-------------------
+Ordre d'exploration
+-------------------
 
 Définir ``config.crawl.order`` dans les paramètres de configuration d'une configuration
-d'indexation modifie l'ordre dans lequel les URL sont extraites de la file d'attente. La
+d'exploration modifie l'ordre dans lequel les URL sont extraites de la file d'attente. La
 valeur est l'un des noms de composant suivants.
 
 .. list-table::
@@ -382,9 +382,9 @@ un grand arriéré pondéré où seul le poids doit décider de la suite.
 
     config.crawl.order=depthFirstUrlQueueOrder
 
-``depthFirstUrlQueueOrder`` n'est pas un parcours en profondeur strict. Le crawler récupère
+``depthFirstUrlQueueOrder`` n'est pas un parcours en profondeur strict. Le robot d'exploration récupère
 un lot d'URL et le traite entièrement avant d'en récupérer un autre ; les URL plus profondes
-découvertes pendant le traitement attendent donc le lot suivant. Un crawl dont toute la file
+découvertes pendant le traitement attendent donc le lot suivant. Une exploration dont toute la file
 tient dans un seul lot progresse donc niveau par niveau, quel que soit l'ordre choisi.
 
 Un nom de composant introuvable est journalisé comme avertissement et l'ordre par défaut est
@@ -424,7 +424,7 @@ Vous pouvez définir la limite supérieure de la taille des fichiers à indexer.
 Limite supérieure de la taille des fichiers à récupérer
 -------------------------------------------------------
 
-Ajoutez ce qui suit aux « Paramètres de configuration » de la configuration du robot d'indexation :
+Ajoutez ce qui suit aux « Paramètres de configuration » de la configuration du robot d'exploration :
 
 ::
 
@@ -433,7 +433,7 @@ Ajoutez ce qui suit aux « Paramètres de configuration » de la configuration d
 Récupère les fichiers jusqu'à 10 Mo. Par défaut, il n'y a pas de limite.
 
 .. note::
-   Lors de l'indexation de fichiers volumineux, ajustez également les paramètres de mémoire.
+   Lors de l'exploration de fichiers volumineux, ajustez également les paramètres de mémoire.
    Consultez :doc:`setup-memory` pour plus de détails.
 
 Limite supérieure de la taille des fichiers à indexer
@@ -478,7 +478,7 @@ Vous pouvez définir la limite supérieure de la taille à indexer pour chaque t
                     </postConstruct>
 
 .. warning::
-   Lors de l'augmentation de la taille des fichiers traités, augmentez également les paramètres de mémoire du robot d'indexation.
+   Lors de l'augmentation de la taille des fichiers traités, augmentez également les paramètres de mémoire du robot d'exploration.
 
 .. note::
    Si le texte extrait d'un document dépasse environ 37 Mo (fichiers Excel très volumineux, par exemple), les limites par défaut tronquent le texte ou ignorent le document.
@@ -593,8 +593,8 @@ Modifiez ``fess_config.properties``.
 .. note::
    Dans une suite de caractères alphanumériques ASCII plus longue que la limite, seuls les premiers caractères, jusqu'à la limite, sont indexés.
    Avec la valeur par défaut ``20``, la recherche d'un mot complet de 34 caractères, par exemple, peut donc ne renvoyer aucun résultat.
-   Si vous devez rechercher de longues chaînes alphanumériques dans leur ensemble (ex : numéros de série, tokens, longs mots composés, longs noms de classe),
-   augmentez cette valeur et relancez le crawl. Cependant, la taille de l'index augmentera.
+   Si vous devez rechercher de longues chaînes alphanumériques dans leur ensemble (ex : numéros de série, jetons, longs mots composés, longs noms de classe),
+   augmentez cette valeur et relancez l'exploration. Cependant, la taille de l'index augmentera.
 
 Configuration du proxy
 ======================
@@ -602,13 +602,13 @@ Configuration du proxy
 Présentation
 ------------
 
-Lors de l'indexation de sites externes depuis un intranet, ils peuvent être bloqués par un pare-feu.
-Dans ce cas, effectuez l'indexation via un serveur proxy.
+Lors de l'exploration de sites externes depuis un intranet, ils peuvent être bloqués par un pare-feu.
+Dans ce cas, effectuez l'exploration via un serveur proxy.
 
 Méthode de configuration
 ------------------------
 
-Dans la configuration d'indexation de l'interface d'administration, ajoutez ce qui suit aux « Paramètres de configuration ».
+Dans la configuration d'exploration de l'interface d'administration, ajoutez ce qui suit aux « Paramètres de configuration ».
 
 **Configuration proxy de base :**
 
@@ -640,17 +640,17 @@ Dans la configuration d'indexation de l'interface d'administration, ajoutez ce q
 
 **Exclure des hôtes spécifiques du proxy :**
 
-Les hôtes à exclure du proxy ne sont pas configurés dans les paramètres de configuration de l'indexation, mais via les propriétés système JVM.
+Les hôtes à exclure du proxy ne sont pas configurés dans les paramètres de configuration de l'exploration, mais via les propriétés système JVM.
 Définissez la variable d'environnement ``FESS_NON_PROXY_HOSTS`` dans ``fess.in.sh`` (Linux/Mac) ou ``fess.in.bat`` (Windows).
 
 ::
 
     export FESS_NON_PROXY_HOSTS="localhost|127.0.0.1|*.example.com"
 
-Proxy commun à toutes les configurations d'indexation
+Proxy commun à toutes les configurations d'exploration
 ------------------------------------------------------
 
-Si vous souhaitez appliquer un proxy à toutes les configurations d'indexation qui ne définissent pas
+Si vous souhaitez appliquer un proxy à toutes les configurations d'exploration qui ne définissent pas
 leur propre ``client.proxyHost`` / ``client.proxyPort``, configurez-le dans ``fess_config.properties`` :
 
 ::
@@ -660,14 +660,14 @@ leur propre ``client.proxyHost`` / ``client.proxyPort``, configurez-le dans ``fe
     http.proxy.username=proxyuser
     http.proxy.password=proxypass
 
-Cette configuration s'applique à toutes les configurations d'indexation. Si une configuration
-d'indexation définit ``client.proxyHost`` / ``client.proxyPort``, c'est cette valeur qui est
+Cette configuration s'applique à toutes les configurations d'exploration. Si une configuration
+d'exploration définit ``client.proxyHost`` / ``client.proxyPort``, c'est cette valeur qui est
 prioritaire.
 
 Proxy système global (JVM)
 ---------------------------
 
-Pour que l'ensemble du trafic HTTP de |Fess| (robot d'indexation, SSO, LLM, etc.) passe par un
+Pour que l'ensemble du trafic HTTP de |Fess| (robot d'exploration, SSO, LLM, etc.) passe par un
 proxy, définissez les variables d'environnement dans ``fess.in.sh`` (Linux/Mac) ou
 ``fess.in.bat`` (Windows). Ces variables sont converties en propriétés système JVM
 (``-Dhttp.proxyHost``, etc.).
@@ -689,7 +689,7 @@ Configuration de robots.txt
 Présentation
 ------------
 
-robots.txt est un fichier qui indique aux robots d'indexation s'ils peuvent ou non indexer.
+robots.txt est un fichier qui indique aux robots d'exploration s'ils peuvent ou non indexer.
 |Fess| respecte robots.txt par défaut.
 Outre les règles ``Allow:`` et ``Disallow:``, il respecte la ligne ``Crawl-delay`` et, depuis la version 15.10, les lignes ``Request-rate`` et ``Visit-time`` ; voir :doc:`rate-limiting`.
 
@@ -706,7 +706,7 @@ La valeur par défaut de cette propriété est ``false`` : |Fess| respecte robot
 Définissez-la à ``true`` pour l'ignorer.
 
 .. warning::
-   Lors de l'indexation de sites externes, respectez robots.txt.
+   Lors de l'exploration de sites externes, respectez robots.txt.
    L'ignorer peut imposer une charge excessive sur le serveur ou violer les conditions d'utilisation.
 
 Balise meta robots et en-tête X-Robots-Tag
@@ -726,7 +726,7 @@ La valeur est lue directive par directive :
 - Une valeur qui commence par un nom suivi de deux-points, comme ``googlebot: noindex``, est une règle pour un robot particulier, et toute la valeur est ignorée. Une règle adressée à |Fess| par son nom n'est pas lue non plus ; écrivez les directives sans nom.
 - Dans une page HTML, les directives séparées seulement par des espaces (``noindex nofollow``) sont lues aussi.
 
-Le crawl ne supprime pas un document indexé avant que la page ne demande à ne pas être indexée. Pour le retirer des résultats de recherche, supprimez-le dans la liste de recherche (interface d'administration).
+L'exploration ne supprime pas un document indexé avant que la page ne demande à ne pas être indexée. Pour le retirer des résultats de recherche, supprimez-le dans la liste de recherche (interface d'administration).
 
 Pour ignorer la balise meta robots et l'en-tête ``X-Robots-Tag``, définissez la propriété suivante dans ``fess_config.properties`` (valeur par défaut : ``false``) :
 
@@ -734,25 +734,25 @@ Pour ignorer la balise meta robots et l'en-tête ``X-Robots-Tag``, définissez l
 
     crawler.ignore.robots.tags=true
 
-Pour les ignorer dans une seule configuration de crawl, ajoutez ``config.ignore.robots.tags=true`` à ses « Paramètres de configuration ». Cette valeur prime sur la propriété : avec ``config.ignore.robots.tags=false``, cette configuration respecte les directives même si la propriété vaut ``true``.
+Pour les ignorer dans une seule configuration d'exploration, ajoutez ``config.ignore.robots.tags=true`` à ses « Paramètres de configuration ». Cette valeur prime sur la propriété : avec ``config.ignore.robots.tags=false``, cette configuration respecte les directives même si la propriété vaut ``true``.
 
 Configuration du User-Agent
 ===========================
 
-Vous pouvez modifier le User-Agent du robot d'indexation.
+Vous pouvez modifier le User-Agent du robot d'exploration.
 
 Pour le robot Web
 -----------------
 
 Le robot Web dispose d'un champ dédié « User Agent » dans l'écran de modification de la configuration
-d'indexation. Saisissez la valeur souhaitée dans ce champ.
+d'exploration. Saisissez la valeur souhaitée dans ce champ.
 
 ::
 
     User Agent : MyCompanyCrawler/1.0
 
 .. note::
-   Pour les configurations d'indexation Web, spécifier ``client.userAgent`` dans les
+   Pour les configurations d'exploration Web, spécifier ``client.userAgent`` dans les
    « Paramètres de configuration » sera écrasé par la valeur du champ dédié « User Agent ».
    Utilisez toujours le champ dédié pour le robot Web.
 
@@ -760,7 +760,7 @@ Pour le robot de fichiers et autres
 -------------------------------------
 
 Pour les robots qui ne disposent pas d'un champ User Agent dédié, ajoutez le paramètre suivant
-aux « Paramètres de configuration » de la configuration d'indexation :
+aux « Paramètres de configuration » de la configuration d'exploration :
 
 ::
 
@@ -770,8 +770,8 @@ aux « Paramètres de configuration » de la configuration d'indexation :
 Configuration de l'encodage
 ===========================
 
-Encodage des données d'indexation
----------------------------------
+Encodage des données d'exploration
+----------------------------------
 
 Configurez dans ``fess_config.properties`` :
 
@@ -791,7 +791,7 @@ Encodage des noms de fichiers du système de fichiers :
 Détection du jeu de caractères des documents
 --------------------------------------------
 
-**HTML (crawl web) :**
+**HTML (exploration web) :**
 
 Si le ``<meta>`` de la page indique un jeu de caractères (``charset``), il est utilisé. Le ``<meta>`` est recherché dans les 2048 premiers octets de la page (valeur par défaut).
 En l'absence de ``<meta>``, le jeu de caractères est déterminé à partir de la séquence d'octets initiale, en s'aidant du ``charset`` de l'en-tête HTTP ``Content-Type``.
@@ -822,21 +822,21 @@ sont donc corrompus tant que ``encoding`` n'est pas défini (un fichier ``.txt``
 
 La même valeur d'``encoding`` est utilisée pour tous les fichiers Markdown. Si vous avez des fichiers Markdown dans des jeux de caractères différents, convertissez-les tous en UTF-8.
 
-Dépannage de l'indexation
+Dépannage de l'exploration
 ================================
 
-L'indexation ne démarre pas
----------------------------
+L'exploration ne démarre pas
+----------------------------
 
 **Points à vérifier :**
 
 1. Vérifier si le planificateur est activé
 
-   - Dans le menu « Planificateur », vérifiez si le travail « Default Crawler » est activé
+   - Dans le menu « Planificateur », vérifiez si la tâche « Default Crawler » est activée
 
-2. Vérifier si la configuration d'indexation est activée
+2. Vérifier si la configuration d'exploration est activée
 
-   - Dans la liste des configurations d'indexation, vérifiez si la configuration cible est activée
+   - Dans la liste des configurations d'exploration, vérifiez si la configuration cible est activée
 
 3. Vérifier les journaux
 
@@ -845,19 +845,19 @@ L'indexation ne démarre pas
        tail -f /var/log/fess/fess.log
        tail -f /var/log/fess/fess-crawler.log
 
-L'indexation s'arrête en cours de route
----------------------------------------
+L'exploration s'arrête en cours de route
+----------------------------------------
 
 **Causes possibles :**
 
 1. **Mémoire insuffisante**
 
    - Vérifiez s'il y a des ``OutOfMemoryError`` dans ``fess-crawler.log``
-   - Augmenter la mémoire du robot d'indexation (voir :doc:`setup-memory`)
+   - Augmenter la mémoire du robot d'exploration (voir :doc:`setup-memory`)
 
 2. **Erreur réseau**
 
-   - Ajustez les délais d'attente via les « Paramètres de configuration » de la configuration d'indexation :
+   - Ajustez les délais d'attente via les « Paramètres de configuration » de la configuration d'exploration :
 
      ::
 
@@ -867,7 +867,7 @@ L'indexation s'arrête en cours de route
      ``client.connectionTimeout`` est le délai d'établissement de la connexion et
      ``client.soTimeout`` est le délai de réception des données, tous deux en millisecondes.
 
-3. **Erreur de la cible d'indexation**
+3. **Erreur de la cible d'exploration**
 
    - Vérifier s'il y a de nombreuses erreurs 404
    - Vérifier les détails des erreurs dans les journaux
@@ -897,32 +897,32 @@ Une page spécifique n'est pas indexée
 
    - Vérifier si le nombre maximum d'accès a été atteint
 
-L'indexation est lente
-----------------------
+L'exploration est lente
+-----------------------
 
 **Solutions :**
 
 1. **Augmenter le nombre de threads**
 
-   - Augmenter le nombre d'indexations parallèles (mais attention à la charge sur le serveur cible)
+   - Augmenter le nombre d'explorations parallèles (mais attention à la charge sur le serveur cible)
 
 2. **Exclure les URLs inutiles**
 
    - Ajouter les images et les fichiers CSS aux motifs d'URL exclus
 
-3. **Ajuster les paramètres de timeout**
+3. **Ajuster les paramètres de délai d'attente**
 
-   - Pour les sites à réponse lente, réduire le timeout
+   - Pour les sites à réponse lente, réduire le délai d'attente
 
-4. **Augmenter la mémoire du robot d'indexation**
+4. **Augmenter la mémoire du robot d'exploration**
 
    - Voir :doc:`setup-memory`
 
 Bonnes pratiques
 ==================
 
-Recommandations pour la configuration d'indexation
---------------------------------------------------
+Recommandations pour la configuration d'exploration
+---------------------------------------------------
 
 1. **Définir un nombre de threads approprié**
 
@@ -931,7 +931,7 @@ Recommandations pour la configuration d'indexation
 2. **Optimisation des motifs d'URL**
 
    En excluant les fichiers inutiles (images, CSS, JavaScript, etc.),
-   vous réduisez le temps d'indexation et améliorez la qualité de l'index.
+   vous réduisez le temps d'exploration et améliorez la qualité de l'index.
 
 3. **Configuration de la limitation de profondeur**
 
@@ -942,7 +942,7 @@ Recommandations pour la configuration d'indexation
 
    Définissez une limite supérieure pour éviter d'indexer un nombre inattendu de pages.
 
-5. **Ajustement de l'intervalle d'indexation**
+5. **Ajustement de l'intervalle d'exploration**
 
    Définissez un intervalle approprié en fonction de la fréquence de mise à jour.
 
@@ -958,24 +958,24 @@ Recommandations pour la configuration de la planification
 
 2. **Éviter les exécutions en double**
 
-   Configurez pour démarrer l'indexation suivante après la fin de l'indexation précédente.
+   Configurez pour démarrer l'exploration suivante après la fin de l'exploration précédente.
 
 3. **Notification en cas d'erreur**
 
-   Configurez une notification par e-mail en cas d'échec de l'indexation.
+   Configurez une notification par e-mail en cas d'échec de l'exploration.
 
 Informations de référence
 =========================
 
-- :doc:`crawler-advanced` - Configuration avancée du robot d'indexation
+- :doc:`crawler-advanced` - Configuration avancée du robot d'exploration
 - :doc:`crawler-thumbnail` - Configuration des vignettes
 - :doc:`setup-memory` - Configuration de la mémoire
 - :doc:`admin-logging` - Configuration des journaux
-- :doc:`datastore/ds-overview` - Aperçu de l'exploration Data Store (bases de données et autres sources de données)
+- :doc:`datastore/ds-overview` - Aperçu de l'exploration de magasin de données (bases de données et autres sources de données)
 - :doc:`datastore/ds-database` - Configuration de l'exploration de bases de données
 - :doc:`rank-fusion` - Recherche hybride et Rank Fusion
-- :doc:`../admin/webconfig-guide` - Crawl Web (recherche de site Web)
-- :doc:`../admin/fileconfig-guide` - Crawl de système de fichiers (recherche sur serveur de fichiers)
-- :doc:`../admin/dataconfig-guide` - Crawl de magasin de données (recherche de base de données)
-- :doc:`datastore/index` - Guide des connecteurs DataStore
+- :doc:`../admin/webconfig-guide` - Exploration Web (recherche de site Web)
+- :doc:`../admin/fileconfig-guide` - Exploration de système de fichiers (recherche sur serveur de fichiers)
+- :doc:`../admin/dataconfig-guide` - Exploration de magasin de données (recherche de base de données)
+- :doc:`datastore/index` - Guide des connecteurs de magasin de données
 - :doc:`search-basic` - Fonction de recherche

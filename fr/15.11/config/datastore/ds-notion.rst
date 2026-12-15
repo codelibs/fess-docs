@@ -54,10 +54,10 @@ Configuration de l'intégration Notion
         - Utilisation
       * - Read content
         - Toujours
-        - Lecture des pages, blocs, bases de données et lignes de bases de données. Sans elle, toutes les requêtes échouent avec ``401 unauthorized`` et le crawl est immédiatement interrompu
+        - Lecture des pages, blocs, bases de données et lignes de bases de données. Sans elle, toutes les requêtes échouent avec ``401 unauthorized`` et l'exploration est immédiatement interrompue
       * - Read comments
         - Seulement si ``include_comments=true`` (par défaut)
-        - Récupération des commentaires de page. Si la capacité est absente, un avertissement est consigné une seule fois et l'exploration des commentaires est désactivée pour le reste de ce crawl ; le crawl lui-même n'échoue pas
+        - Récupération des commentaires de page. Si la capacité est absente, un avertissement est consigné une seule fois et l'exploration des commentaires est désactivée pour le reste de cette exploration ; l'exploration elle-même n'échoue pas
       * - Read user information
         - Facultative
         - Résolution des ID d'utilisateur (``created_by``, ``last_edited_by`` et propriétés ``people``) en noms affichés. Sans elle, l'ID d'utilisateur est indexé à la place du nom
@@ -221,7 +221,7 @@ Autorisations
 =============
 
 L'API Notion n'expose pas les paramètres de partage d'une page ; ce connecteur ne peut donc pas synchroniser le contrôle d'accès par page.
-Chaque document est indexé uniquement avec les autorisations définies dans le champ « Autorisations » de la configuration du DataStore.
+Chaque document est indexé uniquement avec les autorisations définies dans le champ « Autorisations » de la configuration du magasin de données.
 
 .. warning::
 
@@ -231,12 +231,12 @@ Chaque document est indexé uniquement avec les autorisations définies dans le 
 Gestion des erreurs
 ===================
 
-- Le crawl n'est interrompu que sur un HTTP ``401`` (le jeton ne peut pas s'authentifier) ou sur une réponse ``429`` qui mentionne ``public_api_request_blocked`` (le limiteur de débit de Notion bloque l'intégration).
-  Le crawl est aussi interrompu si la recherche de Notion échoue alors que ni ``root_page_ids`` ni ``database_ids`` n'est défini, faute de point de départ.
-- Toute autre erreur est traitée par document : un ``404`` ou ``403`` sur une page, une base de données, un fil de commentaires ou un bloc, ou l'épuisement de ``max_retry_count`` sur une requête, est consigné et ignoré, et le crawl continue.
+- L'exploration n'est interrompue que sur un HTTP ``401`` (le jeton ne peut pas s'authentifier) ou sur une réponse ``429`` qui mentionne ``public_api_request_blocked`` (le limiteur de débit de Notion bloque l'intégration).
+  L'exploration est aussi interrompue si la recherche de Notion échoue alors que ni ``root_page_ids`` ni ``database_ids`` n'est défini, faute de point de départ.
+- Toute autre erreur est traitée par document : un ``404`` ou ``403`` sur une page, une base de données, un fil de commentaires ou un bloc, ou l'épuisement de ``max_retry_count`` sur une requête, est consigné et ignoré, et l'exploration continue.
 - Chaque échec par document est enregistré sous « Informations système » → « URL d'échec » avec l'URL de ce document (l'URL Notion d'une page, ``<URL de la page>#<ID du bloc>`` pour une pièce jointe).
   L'URL de téléchargement signée d'une pièce jointe n'est jamais enregistrée ni consignée dans les journaux.
-- Avec ``keep_expires_docs=false`` dans les paramètres, les documents du DataStore qui n'ont pas été réindexés lors d'un crawl sont supprimés à la fin de celui-ci, y compris lorsque le crawl est interrompu.
+- Avec ``keep_expires_docs=false`` dans les paramètres, les documents du magasin de données qui n'ont pas été réindexés lors d'une exploration sont supprimés à la fin de celle-ci, y compris lorsque l'exploration est interrompue.
   Par défaut, les documents portent une date d'expiration et restent dans l'index jusqu'à celle-ci.
 
 Exemples d'utilisation
@@ -297,8 +297,8 @@ Paramètres :
 Dépannage
 =========
 
-Le crawl est interrompu immédiatement avec ``401``
---------------------------------------------------
+L'exploration est interrompue immédiatement avec ``401``
+--------------------------------------------------------
 
 Vérifiez que le jeton est bien l'« Internal Integration Secret » de l'intégration et que la capacité « Read content » est activée.
 
@@ -313,15 +313,15 @@ Des pages manquent dans l'index
 Les commentaires ne sont pas indexés
 ------------------------------------
 
-Activez la capacité « Read comments » de l'intégration. Sans elle, un avertissement est consigné une seule fois et les commentaires sont ignorés pour ce crawl.
+Activez la capacité « Read comments » de l'intégration. Sans elle, un avertissement est consigné une seule fois et les commentaires sont ignorés pour cette exploration.
 Seuls les commentaires non résolus sont indexés.
 
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs DataStore
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
 - :doc:`ds-slack` - Connecteur Slack
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - :doc:`../../admin/failureurl-guide` - URL en échec
 - :doc:`../../admin/plugin-guide` - Guide de gestion des plugins
 - `Notion API Documentation <https://developers.notion.com/>`_

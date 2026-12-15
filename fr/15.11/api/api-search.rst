@@ -167,7 +167,7 @@ Les détails de chaque champ sont les suivants.
    * - ``partial``
      - Indique si les résultats peuvent être partiels (bool). Vaut toujours ``true`` lorsque ``timed_out`` ou ``shard_failed`` vaut ``true`` ; peut aussi valoir ``true`` sans que ce soit le cas de l'un ou l'autre, par exemple lorsque la recherche n'a pas pu être exécutée ou lorsque la recherche sémantique d'une recherche hybride n'a pas pu être exécutée (par exemple parce que le fournisseur d'embedding est injoignable ; seuls les résultats de la recherche par mots-clés sont alors retournés).
    * - ``timed_out``
-     - Indique si le délai d'expiration de la requête (``query.timeout``) a été dépassé et si le moteur de recherche a cessé de collecter les résultats, ou si la recherche sémantique d'une recherche hybride n'a pas répondu dans le délai ``rank.fusion.timeout`` et a été écartée (bool).
+     - Indique si le délai d'attente de la requête (``query.timeout``) a été dépassé et si le moteur de recherche a cessé de collecter les résultats, ou si la recherche sémantique d'une recherche hybride n'a pas répondu dans le délai ``rank.fusion.timeout`` et a été écartée (bool).
    * - ``shard_failed``
      - Indique si un ou plusieurs shards ont échoué (bool).
    * - ``search_query``

@@ -64,7 +64,7 @@ Type de processus
 Spécifie le moment du remplacement. Sélectionnez le type approprié selon votre objectif.
 
 Exploration
-  Remplace l'URL après l'obtention du document lors du crawl et avant l'indexation.
+  Remplace l'URL après l'obtention du document lors de l'exploration et avant l'indexation.
   L'URL convertie est enregistrée dans l'index.
   Utilisez ceci lorsque vous souhaitez convertir les chemins du serveur de fichiers en URL de serveur web et les enregistrer dans l'index.
 
@@ -74,14 +74,14 @@ Affichage
   Utilisez ceci lorsque vous souhaitez conserver l'URL originale dans l'index mais la convertir en une URL différente uniquement lors de l'affichage des résultats de recherche.
 
 Exploration/Affichage
-  Remplace l'URL lors du crawl et de l'affichage.
+  Remplace l'URL lors de l'exploration et de l'affichage.
   Utilisez ceci lorsque vous souhaitez appliquer la même conversion aux deux moments.
 
 Conversion d'URL extraite
   Remplace les URL de liens lors de l'extraction de liens à partir de documents HTML.
-  Efficace uniquement avec le crawler web (non efficace avec le crawler de fichiers).
+  Efficace uniquement avec le robot d'exploration web (non efficace avec le robot d'exploration de fichiers).
   Les URL enregistrées dans l'index ne sont pas modifiées.
-  Utilisez ceci lorsque vous souhaitez convertir les URL de liens extraites du HTML et les ajouter à la file d'attente de crawl.
+  Utilisez ceci lorsque vous souhaitez convertir les URL de liens extraites du HTML et les ajouter à la file d'attente d'exploration.
 
 Ordre de tri
 ::::::::::::
@@ -167,7 +167,7 @@ Ceci est un exemple de configuration pour convertir les liens dans le HTML d'un 
    * - Type de processus
      - Conversion d'URL extraite
 
-Avec cette configuration, les liens extraits du HTML sont convertis et ajoutés à la file d'attente de crawl.
+Avec cette configuration, les liens extraits du HTML sont convertis et ajoutés à la file d'attente d'exploration.
 
 Notes
 =====
@@ -175,9 +175,9 @@ Notes
 À propos de la conversion d'URL extraite
 ----------------------------------------
 
-La conversion d'URL extraite est efficace uniquement avec le crawler web.
+La conversion d'URL extraite est efficace uniquement avec le robot d'exploration web.
 Elle n'est pas appliquée lors de l'exploration des systèmes de fichiers.
-De plus, les URL enregistrées dans l'index ne sont pas modifiées ; seules les URL ajoutées à la file d'attente de crawl sont converties.
+De plus, les URL enregistrées dans l'index ne sont pas modifiées ; seules les URL ajoutées à la file d'attente d'exploration sont converties.
 
 À propos des expressions régulières
 -----------------------------------

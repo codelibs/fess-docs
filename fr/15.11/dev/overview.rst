@@ -118,7 +118,7 @@ Structure des composants
      - Logique métier
    * - Couche d'accès aux données
      - Accès type-safe à OpenSearch via DBFlute (ESFlute/FreeGen)
-   * - Crawler
+   * - Robot d'exploration
      - Collecte de contenu via la bibliothèque fess-crawler
    * - Moteur de recherche
      - Recherche plein texte avec OpenSearch
@@ -172,7 +172,7 @@ Plugins
 
 Vous pouvez ajouter des fonctionnalités à l'aide de plugins.
 
-- **Plugin DataStore** : exploration depuis de nouvelles sources de données (hérite de ``AbstractDataStore``)
+- **Plugin de magasin de données** : exploration depuis de nouvelles sources de données (hérite de ``AbstractDataStore``)
 - **Plugin de moteur de script** : prise en charge de nouveaux langages de script (implémente ``ScriptEngine``)
 - **Plugin d'application Web** : extension de l'interface web (surcharge de composants Lasta Di et fusion de ressources)
 - **Plugin Ingest** : traitement des données lors de l'indexation (hérite de ``Ingester``)
@@ -207,7 +207,7 @@ Développement de plugins
 Pour plus de détails sur le développement de plugins, consultez :
 
 - :doc:`plugin-architecture` - Architecture des plugins
-- :doc:`datastore-plugin` - Développement de plugins DataStore
+- :doc:`datastore-plugin` - Développement de plugins de magasin de données
 - :doc:`script-engine-plugin` - Plugin de moteur de script
 - :doc:`webapp-plugin` - Plugin d'application Web
 - :doc:`ingest-plugin` - Plugin Ingest

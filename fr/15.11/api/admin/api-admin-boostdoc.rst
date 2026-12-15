@@ -9,7 +9,7 @@ L'API BoostDoc est une API permettant de gérer les configurations de boost de d
 En configurant le boost de documents, vous pouvez augmenter le score des documents correspondant à certaines conditions
 et les faire apparaître plus haut dans les résultats de recherche.
 
-Le boost est appliqué à chaque document lors de l'indexation (au moment du crawl).
+Le boost est appliqué à chaque document lors de l'indexation (au moment de l'exploration).
 La condition (``url_expr``) et la valeur de boost (``boost_expr``) sont toutes deux évaluées avec le moteur de
 script indiqué dans le champ ``script_type``. ``script_type`` peut valoir ``javascript`` ou ``groovy`` (qui
 nécessite le plugin ``fess-script-groovy``). L'écran de création de l'interface d'administration préremplit

@@ -42,19 +42,19 @@ recherche ne changent pas, commencez par consulter ce tableau.
    * - Kuromoji
      - ``ja/kuromoji.txt``
      - Uniquement les champs ``_ja``, comme ``content_ja``
-     - À l'indexation (un nouveau crawl est nécessaire)
+     - À l'indexation (une nouvelle exploration est nécessaire)
    * - Synonymes
      - ``synonym.txt``
      - ``content`` et ``title``
-     - À la recherche (aucun nouveau crawl nécessaire)
+     - À la recherche (aucune nouvelle exploration nécessaire)
    * - Mappage (commun à toutes les langues)
      - ``mapping.txt``
      - ``content`` et ``title``
-     - À l'indexation (un nouveau crawl est nécessaire)
+     - À l'indexation (une nouvelle exploration est nécessaire)
    * - Mappage (par langue)
      - ``ja/mapping.txt``
      - Uniquement les champs ``_ja``, comme ``content_ja``
-     - À l'indexation (un nouveau crawl est nécessaire)
+     - À l'indexation (une nouvelle exploration est nécessaire)
    * - Protwords
      - ``en/protwords.txt``
      - ``content`` et ``title``
@@ -74,7 +74,7 @@ recherche ne changent pas, commencez par consulter ce tableau.
    fichier de dictionnaire ne prend donc effet **qu'après la fermeture puis la
    réouverture de l'index**. De plus, un dictionnaire qui s'applique à
    l'indexation n'est pas appliqué rétroactivement aux documents déjà indexés ;
-   ceux-ci doivent être crawlés de nouveau.
+   ceux-ci doivent être explorés de nouveau.
    Pour appliquer une modification, voir :ref:`dict-apply-changes`.
 
 .. warning::
@@ -102,7 +102,7 @@ Le bouton écrit d'abord les dictionnaires enregistrés dans leurs fichiers, pui
 l'index vers lequel pointe l'alias ``fess.update`` ; il n'est donc pas nécessaire d'attendre
 l'écriture périodique. Un dictionnaire qui s'applique à la recherche, comme un synonyme, prend
 effet dès que l'index est de nouveau ouvert. Pour un dictionnaire qui s'applique à l'indexation,
-crawlez également de nouveau les documents concernés.
+explorez également de nouveau les documents concernés.
 
 .. warning::
 
@@ -127,8 +127,7 @@ Le dictionnaire utilisateur Kuromoji et les résultats de recherche
 
 Le champ ``content`` est analysé avec le tokenizer standard et ``cjk_bigram`` ;
 il ne dépend donc pas de la façon dont Kuromoji découpe un mot. Enregistrer un
-mot composé japonais dans le dictionnaire utilisateur Kuromoji puis relancer un
-crawl ne change donc rien à ce que renvoie une recherche sur ``content``.
+mot composé japonais dans le dictionnaire utilisateur Kuromoji puis relancer une exploration ne change donc rien à ce que renvoie une recherche sur ``content``.
 L'enregistrement se manifeste dans ``content_ja``, qui est ajouté à la requête
 selon la langue de la demande.
 

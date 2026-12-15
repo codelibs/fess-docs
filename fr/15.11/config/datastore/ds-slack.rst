@@ -24,7 +24,7 @@ Les éléments suivants ne sont pas pris en charge :
   etc.) sont exclus de l'indexation par défaut (``ignore_system_events``)
 - Les messages directs (DM) et les DM de groupe
 - Les transcriptions Huddle et les Clips (Slack ne propose pas d'API publique pour ceux-ci,
-  ils ne peuvent donc pas être crawlés)
+  ils ne peuvent donc pas être explorés)
 
 Prérequis
 =========
@@ -90,10 +90,10 @@ Liste des paramètres
      - OAuth Access Token de l'application Slack
    * - ``channels``
      - Non
-     - Canaux cibles du crawl (séparés par des virgules, ou ``*all``). Si non spécifié, tous les canaux sont récupérés (même comportement que ``*all``)
+     - Canaux cibles de l'exploration (séparés par des virgules, ou ``*all``). Si non spécifié, tous les canaux sont récupérés (même comportement que ``*all``)
    * - ``file_crawl``
      - Non
-     - Crawler également les fichiers (par défaut : ``false``)
+     - Explorer également les fichiers (par défaut : ``false``)
    * - ``include_private``
      - Non
      - Inclure les canaux privés (par défaut : ``false``)
@@ -150,7 +150,7 @@ Paramètres avancés
 ~~~~~~~~~~~~~~~~~~
 
 Les paramètres suivants contrôlent le comportement de connexion et de nouvelle tentative, le
-périmètre fin du crawl, ainsi que la synchronisation des permissions :
+périmètre fin de l'exploration, ainsi que la synchronisation des permissions :
 
 .. list-table::
    :header-rows: 1
@@ -167,13 +167,13 @@ périmètre fin du crawl, ainsi que la synchronisation des permissions :
    * - ``retry_interval``
      - Temps d'attente en millisecondes avant la première nouvelle tentative lorsque la réponse ne comporte pas d'en-tête ``Retry-After`` (par défaut : ``3000``). Double à chaque nouvelle tentative, plafonné à ``60000`` millisecondes. Si la réponse comporte un en-tête ``Retry-After``, cette valeur (en secondes) est utilisée à la place
    * - ``executor_timeout``
-     - Secondes d'attente, à la fin d'un crawl, pour que les tâches restant en file d'attente se terminent avant de forcer l'arrêt (par défaut : ``60``)
+     - Secondes d'attente, à la fin d'une exploration, pour que les tâches restant en file d'attente se terminent avant de forcer l'arrêt (par défaut : ``60``)
    * - ``exclude_archived``
      - Détermine si les canaux archivés doivent être exclus des résultats de ``conversations.list`` (par défaut : ``false``). Avec ``true``, un canal archivé spécifié par son nom dans ``channels`` ne peut plus être résolu (voir Dépannage pour plus de détails)
    * - ``ignore_system_events``
      - Détermine si les messages d'administration de canal générés automatiquement par Slack (``channel_join``, ``channel_topic``, ``pinned_item``, etc.) doivent être exclus de l'indexation (par défaut : ``true``)
    * - ``read_interval``
-     - Temps d'attente en millisecondes après le traitement de chaque message ou fichier (par défaut : ``0`` = pas d'attente). À utiliser pour ralentir le crawl face à un espace de travail fortement limité en débit
+     - Temps d'attente en millisecondes après le traitement de chaque message ou fichier (par défaut : ``0`` = pas d'attente). À utiliser pour ralentir l'exploration face à un espace de travail fortement limité en débit
    * - ``max_content_length``
      - Nombre maximal de caractères que l'extracteur de contenu (Tika) peut extraire d'un fichier (par défaut : non défini, la limite par type MIME propre à |Fess| s'applique alors). ``max_filesize`` est la limite côté transfert qui rejette les fichiers selon leur taille avant le téléchargement, tandis que ``max_content_length`` est la limite côté extraction sur la quantité de texte extraite après le téléchargement ; les deux agissent indépendamment. Réduire ``max_filesize`` ne remplace pas ``max_content_length`` (par exemple, une archive de 1 Mo peut se développer en un texte bien plus volumineux une fois extraite)
    * - ``permission_sync``
@@ -183,7 +183,7 @@ périmètre fin du crawl, ainsi que la synchronisation des permissions :
 
 .. note::
 
-   ``ignore_system_events`` vaut ``true`` par défaut. Même une configuration de crawl existante
+   ``ignore_system_events`` vaut ``true`` par défaut. Même une configuration d'exploration existante
    qui ne définit pas ce paramètre cessera, après une mise à niveau de |Fess|, d'indexer les
    messages d'événements système tels que ``channel_join`` — le nombre de documents indexés
    diminuera sans aucune erreur ni avertissement. Spécifiez explicitement
@@ -254,7 +254,7 @@ Scopes de base (toujours requis) :
 - ``channels:read`` - Lecture des informations des canaux publics
 - ``users:read`` - Lecture des informations utilisateur (requis pour la résolution des noms d'affichage)
 - ``team:read`` - Lecture des informations de l'espace de travail. ``team.info`` est appelé à
-  chaque crawl, ce scope est donc requis ; sans lui, ce connecteur se rabat sur un appel
+  chaque exploration, ce scope est donc requis ; sans lui, ce connecteur se rabat sur un appel
   supplémentaire à ``chat.getPermalink`` pour chaque message, ce qui augmente fortement le
   nombre d'appels à l'API
 
@@ -263,7 +263,7 @@ Pour inclure également les canaux privés (``include_private=true``) :
 - ``groups:history`` - Lecture des messages des canaux privés
 - ``groups:read`` - Lecture des informations des canaux privés
 
-Pour crawler également les fichiers (``file_crawl=true``) :
+Pour explorer également les fichiers (``file_crawl=true``) :
 
 - ``files:read`` - Lecture du contenu des fichiers
 
@@ -288,7 +288,7 @@ Dans le menu « Install App » :
 4. Ajout aux canaux
 -------------------
 
-Ajoutez l'application aux canaux à crawler :
+Ajoutez l'application aux canaux à explorer :
 
 1. Ouvrez le canal dans Slack
 2. Cliquez sur le nom du canal
@@ -335,13 +335,12 @@ Script :
 Comportement Fail-Closed
 ------------------------
 
-Un canal privé n'est pas indexé du tout lors d'un crawl donné si l'un des cas suivants se
+Un canal privé n'est pas indexé du tout lors d'une exploration donnée si l'un des cas suivants se
 présente (il s'agit d'un comportement « fail-closed » : le risque est une sous-indexation,
 jamais une exposition accidentelle du contenu à tout le monde) :
 
 - La récupération de la liste des membres du canal a échoué
-- La liste des membres est revenue vide (cela se produit lorsque l'utilisateur bot du jeton de
-  crawl n'est lui-même pas membre de ce canal privé)
+- La liste des membres est revenue vide (cela se produit lorsque l'utilisateur bot du jeton d'exploration n'est lui-même pas membre de ce canal privé)
 - Le canal a des membres, mais aucune de leurs adresses e-mail n'a pu être résolue (le plus
   souvent parce que le scope ``users:read.email`` est manquant)
 
@@ -369,19 +368,19 @@ Autres remarques
   ``permission_sync=true``)
 - Laisser ``permission_sync=false`` tout en définissant ``include_private=true`` indexe le
   contenu des canaux privés en utilisant uniquement les permissions configurées dans le champ
-  « Autorisations » du DataStore ; si ce champ est laissé vide, le contenu devient de fait
+  « Autorisations » du magasin de données ; si ce champ est laissé vide, le contenu devient de fait
   public pour tous
 - Activer ``permission_sync`` ultérieurement ne sécurise pas rétroactivement le contenu déjà
-  indexé par un crawl antérieur sans restriction. Pour appliquer des rôles à ce contenu,
-  définissez ``permission_sync=true`` et ``role=message.roles``, puis relancez un crawl. De
+  indexé par une exploration antérieure sans restriction. Pour appliquer des rôles à ce contenu,
+  définissez ``permission_sync=true`` et ``role=message.roles``, puis relancez une exploration. De
   même, désactiver ``permission_sync`` par la suite ne supprime pas les rôles déjà appliqués
   aux documents indexés précédemment
 
 Exemples d'utilisation
 ======================
 
-Crawler des canaux spécifiques
-------------------------------
+Explorer des canaux spécifiques
+-------------------------------
 
 Paramètres :
 
@@ -403,8 +402,8 @@ Script :
     timestamp=message.timestamp
     url=message.permalink
 
-Crawler tous les canaux
------------------------
+Explorer tous les canaux
+------------------------
 
 Paramètres :
 
@@ -424,8 +423,8 @@ Script :
     created=message.timestamp
     url=message.permalink
 
-Crawler en incluant les canaux privés
--------------------------------------
+Explorer en incluant les canaux privés
+--------------------------------------
 
 Paramètres :
 
@@ -446,8 +445,8 @@ Script :
     created=message.timestamp
     url=message.permalink
 
-Crawler en incluant les fichiers
---------------------------------
+Explorer en incluant les fichiers
+---------------------------------
 
 Paramètres :
 
@@ -481,8 +480,8 @@ Script :
     timestamp=message.timestamp
     url=message.permalink
 
-Crawler avec synchronisation des permissions
---------------------------------------------
+Explorer avec synchronisation des permissions
+---------------------------------------------
 
 Restreint le contenu des canaux privés de sorte que seuls les membres de ce canal puissent le
 rechercher. Ajoutez au préalable le scope ``users:read.email`` à l'application Slack.
@@ -521,18 +520,17 @@ Le connecteur Slack classe les erreurs de l'API Slack en trois catégories :
 
 - **Erreurs fatales** (``invalid_auth``, ``token_revoked``, ``account_inactive``,
   ``missing_scope``, ``not_authed``, ``token_expired``) : le jeton lui-même est inutilisable,
-  ce qui fait échouer l'ensemble du job de crawl
+  ce qui fait échouer l'ensemble de la tâche d'exploration
 - **Erreurs transitoires** (``ratelimited``, ``internal_error``, ``fatal_error``,
   ``service_unavailable``, ``request_timeout``) : si les nouvelles tentatives ne résolvent pas
-  l'erreur, l'ensemble du job de crawl échoue (voir « Limitation de débit API » ci-dessous pour
+  l'erreur, l'ensemble de la tâche d'exploration échoue (voir « Limitation de débit API » ci-dessous pour
   le comportement de nouvelle tentative)
 - **Erreurs propres à un canal** (``channel_not_found``, ``not_in_channel``, etc.) : seul ce
-  canal est ignoré avec un avertissement, et le crawl se poursuit avec le canal suivant
+  canal est ignoré avec un avertissement, et l'exploration se poursuit avec le canal suivant
 
-Dans les versions précédentes, une erreur fatale pouvait tout de même être rapportée comme un
-crawl « réussi » qui indexait silencieusement zéro document, ou seulement une partie d'entre
+Dans les versions précédentes, une erreur fatale pouvait tout de même être rapportée comme une exploration « réussie » qui indexait silencieusement zéro document, ou seulement une partie d'entre
 eux. Cette répartition en trois catégories garantit désormais que les erreurs fatales et
-transitoires sont toujours rapportées comme un échec du job.
+transitoires sont toujours rapportées comme un échec de la tâche.
 
 Erreur d'authentification
 -------------------------
@@ -561,13 +559,13 @@ Canal introuvable
 2. Vérifier si l'application a été ajoutée au canal
 3. Pour les canaux privés, définir ``include_private=true``
 4. Vérifiez si ``exclude_archived=true`` est défini. Par défaut (``exclude_archived=false``),
-   les canaux archivés sont toujours listés et crawlés ; ce n'est que lorsqu'il est défini sur
+   les canaux archivés sont toujours listés et explorés ; ce n'est que lorsqu'il est défini sur
    ``true`` qu'un canal archivé spécifié par son nom dans ``channels`` ne peut plus être résolu
 
 Impossible de récupérer les messages
 ------------------------------------
 
-**Symptôme** : Le crawl réussit, mais peu ou aucun document n'est indexé
+**Symptôme** : L'exploration réussit, mais peu ou aucun document n'est indexé
 
 **Points à vérifier** :
 
@@ -577,20 +575,20 @@ Impossible de récupérer les messages
 2. Vérifier si des messages existent réellement dans le canal
 3. Vérifier si l'application a été ajoutée au canal
 4. Avec ``permission_sync=true``, un canal privé dont l'appartenance ne peut pas être résolue
-   n'est pas indexé lors de ce crawl (fail-closed ; voir « Synchronisation des permissions
+   n'est pas indexé lors de cette exploration (fail-closed ; voir « Synchronisation des permissions
    (ACL) »)
 
 .. note::
 
    Dans les versions précédentes, un scope manquant (``missing_scope``) pouvait encore laisser
-   le crawl « réussir » avec zéro message. Les erreurs fatales, y compris ``missing_scope``,
-   font désormais échouer l'ensemble du job de crawl. Si votre job échoue, consultez plutôt
+   l'exploration « réussir » avec zéro message. Les erreurs fatales, y compris ``missing_scope``,
+   font désormais échouer l'ensemble de la tâche d'exploration. Si votre tâche échoue, consultez plutôt
    « Erreur de permission insuffisante » ci-dessous.
 
 Erreur de permission insuffisante
 ---------------------------------
 
-**Symptôme** : ``missing_scope`` (fait échouer l'ensemble du job de crawl)
+**Symptôme** : ``missing_scope`` (fait échouer l'ensemble de la tâche d'exploration)
 
 **Solution** :
 
@@ -619,7 +617,7 @@ Erreur de permission insuffisante
 2. Réinstaller l'application
 3. Redémarrer |Fess|
 
-Impossible de crawler les fichiers
+Impossible d'explorer les fichiers
 ----------------------------------
 
 **Symptôme** : Les fichiers ne sont pas récupérés même avec ``file_crawl=true``
@@ -629,38 +627,38 @@ Impossible de crawler les fichiers
 1. Vérifier si le scope ``files:read`` est accordé
 2. Vérifier si des fichiers sont effectivement postés dans le canal
 3. Vérifier les permissions d'accès aux fichiers
-4. Un fichier dépassant ``max_filesize`` n'est pas téléchargé (vérifiez le log pour un
+4. Un fichier dépassant ``max_filesize`` n'est pas téléchargé (vérifiez le journal pour un
    avertissement)
 
 Limitation de débit API
 -----------------------
 
-**Symptôme** : ``ratelimited`` (fait échouer l'ensemble du job de crawl)
+**Symptôme** : ``ratelimited`` (fait échouer l'ensemble de la tâche d'exploration)
 
 **Solution** :
 
 1. Si les valeurs par défaut de ``max_retry_count`` et ``retry_interval`` ne résolvent pas le
    problème, augmentez-les
-2. Définissez ``read_interval`` pour ralentir le crawl
-3. Réduisez le nombre de canaux, ou répartissez en plusieurs DataStore avec des
+2. Définissez ``read_interval`` pour ralentir l'exploration
+3. Réduisez le nombre de canaux, ou répartissez en plusieurs magasins de données avec des
    planifications différentes
 
 Une erreur ``ratelimited`` de l'API Slack est automatiquement réessayée : en utilisant la
 valeur de l'en-tête ``Retry-After``, en secondes, lorsqu'elle est présente, ou sinon selon un
 recul exponentiel à partir de ``retry_interval`` (jusqu'à ``max_retry_count`` tentatives,
 plafonné à 60 secondes). Si la limitation de débit persiste après épuisement de toutes les
-tentatives, l'ensemble du job de crawl échoue.
+tentatives, l'ensemble de la tâche d'exploration échoue.
 
 Niveaux (tiers) de l'API Slack (limites de fréquence d'appel) :
 
 - Niveau 1 : 1+ requêtes/minute
 - Niveau 2 : 20+ requêtes/minute — ``conversations.list``, ``users.list`` (récupérées
-  intégralement et inconditionnellement au début de chaque crawl, ce qui rend ce niveau le
+  intégralement et inconditionnellement au début de chaque exploration, ce qui rend ce niveau le
   plus susceptible d'être épuisé)
 - Niveau 3 : 50+ requêtes/minute — ``conversations.history``, ``conversations.replies``,
   ``files.list``
 - Niveau 4 : 100+ requêtes/minute — ``conversations.members`` (uniquement lorsque
-  ``permission_sync=true``), ``files.info`` (non appelé actuellement par le crawl de ce
+  ``permission_sync=true``), ``files.info`` (non appelé actuellement par l'exploration de ce
   connecteur)
 
 .. note::
@@ -674,12 +672,12 @@ Niveaux (tiers) de l'API Slack (limites de fréquence d'appel) :
 Cas de nombreux messages
 ------------------------
 
-**Symptôme** : Le crawl prend du temps ou dépasse le délai d'attente
+**Symptôme** : L'exploration prend du temps ou dépasse le délai d'attente
 
 **Solution** :
 
-1. Diviser les canaux et configurer plusieurs DataStore
-2. Répartir la planification des crawls
+1. Diviser les canaux et configurer plusieurs magasins de données
+2. Répartir la planification des explorations
 
 Exemples d'utilisation avancée des scripts
 ==========================================
@@ -709,9 +707,9 @@ Formatage du nom du canal :
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs DataStore
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
 - :doc:`ds-atlassian` - Connecteur Atlassian
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - :doc:`../security-role` - Guide de configuration de la recherche basée sur les rôles
 - `Slack API Documentation <https://api.slack.com/>`_
 - `Slack Bot Token Scopes <https://api.slack.com/scopes>`_

@@ -112,9 +112,9 @@ Chaque champ est décrit ci-dessous.
    * - ``record_count_relation``
      - Avec ``EQUAL_TO``, le nombre est exact ; avec ``GREATER_THAN_OR_EQUAL_TO``, seule la borne inférieure est connue.
    * - ``partial``
-     - Indique si le résultat peut être incomplet (bool). Le délai d'expiration de requête (``query.timeout``) s'applique, comme pour une recherche.
+     - Indique si le résultat peut être incomplet (bool). Le délai d'attente de requête (``query.timeout``) s'applique, comme pour une recherche.
    * - ``timed_out``
-     - Indique si le délai d'expiration de requête est écoulé (bool).
+     - Indique si le délai d'attente de requête est écoulé (bool).
    * - ``shard_failed``
      - Indique si un ou plusieurs shards ont échoué (bool).
    * - ``data``

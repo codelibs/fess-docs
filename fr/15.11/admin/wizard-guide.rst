@@ -5,19 +5,19 @@ Assistant de configuration
 Présentation
 ============
 
-La page Assistant fournit un outil de configuration simplifié pour enregistrer les configurations de crawl.
+La page Assistant fournit un outil de configuration simplifié pour enregistrer les configurations d'exploration.
 
 Configuration facile
 --------------------
 
-Cette page est une page de démarrage pour enregistrer la configuration de crawl. Cliquez sur le bouton Démarrer la configuration pour ouvrir la page de configuration du crawl.
+Cette page est une page de démarrage pour enregistrer la configuration d'exploration. Cliquez sur le bouton Démarrer la configuration pour ouvrir la page de configuration de l'exploration.
 
 |image0|
 
 Configuration de l'exploration
 ------------------------------
 
-Cette page vous permet de créer une configuration de crawl.
+Cette page vous permet de créer une configuration d'exploration.
 
 |image1|
 
@@ -32,29 +32,29 @@ Spécifiez le nom de la configuration (par exemple : Site Fess).
 Chemin d'exploration
 ::::::::::::::::::::
 
-Spécifiez l'URL ou le chemin du fichier du point de départ du crawl (par exemple : https://fess.codelibs.org/).
+Spécifiez l'URL ou le chemin du fichier du point de départ de l'exploration (par exemple : https://fess.codelibs.org/).
 
 Nombre maximum d'accès
 ::::::::::::::::::::::
 
-Définit la limite supérieure du nombre de pages à crawler.
+Définit la limite supérieure du nombre de pages à explorer.
 
 Profondeur
 ::::::::::
 
-Définit la profondeur lors du suivi des liens contenus dans les documents crawlés.
+Définit la profondeur lors du suivi des liens contenus dans les documents explorés.
 
 Boutons
 :::::::
 
-- **Créer** : enregistre la configuration de crawl et passe à la page Démarrer l'exploration.
-- **Créer en continu** : enregistre la configuration de crawl et revient à ce formulaire pour que vous puissiez en enregistrer une autre.
+- **Créer** : enregistre la configuration d'exploration et passe à la page Démarrer l'exploration.
+- **Créer en continu** : enregistre la configuration d'exploration et revient à ce formulaire pour que vous puissiez en enregistrer une autre.
 - **Annuler** : revient à la page Configuration facile sans enregistrer.
 
 Robot d'exploration
 -------------------
 
-Pour démarrer le crawler |Fess|, cliquez sur le bouton Démarrer l'exploration. Si vous ne souhaitez pas encore crawler, cliquez sur le bouton Ignorer.
+Pour démarrer le robot d'exploration |Fess|, cliquez sur le bouton Démarrer l'exploration. Si vous ne souhaitez pas encore explorer, cliquez sur le bouton Ignorer.
 
 |image2|
 

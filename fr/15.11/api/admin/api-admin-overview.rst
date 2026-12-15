@@ -6,7 +6,7 @@ Vue d'ensemble
 ==============
 
 L'API d'administration |Fess| est une API RESTful permettant d'accéder aux fonctions d'administration par programmation.
-Les configurations de crawl, la gestion des utilisateurs, le contrôle du planificateur et la plupart des opérations disponibles dans l'interface d'administration peuvent être exécutées via l'API.
+Les configurations d'exploration, la gestion des utilisateurs, le contrôle du planificateur et la plupart des opérations disponibles dans l'interface d'administration peuvent être exécutées via l'API.
 
 En utilisant cette API, vous pouvez automatiser la configuration de |Fess| ou l'intégrer à des systèmes externes.
 
@@ -371,8 +371,8 @@ APIs disponibles
 
 |Fess| fournit les APIs d'administration suivantes.
 
-Configuration du crawl
-------------------------
+Configuration de l'exploration
+------------------------------
 
 .. list-table::
    :header-rows: 1
@@ -381,16 +381,16 @@ Configuration du crawl
    * - Point de terminaison
      - Description
    * - :doc:`api-admin-webconfig`
-     - Configuration du crawl Web
+     - Configuration de l'exploration Web
    * - :doc:`api-admin-fileconfig`
-     - Configuration du crawl de fichiers
+     - Configuration de l'exploration de fichiers
    * - :doc:`api-admin-dataconfig`
-     - Configuration du datastore
+     - Configuration du magasin de données
 
 .. note::
 
    Outre celles-ci, les ressources suivantes relatives aux informations
-   d'authentification et au contrôle du crawl sont également fournies en tant
+   d'authentification et au contrôle de l'exploration sont également fournies en tant
    qu'API (pour l'instant, aucune page dédiée n'est disponible) : ``webauth``
    (authentification Web), ``fileauth`` (authentification de fichiers),
    ``reqheader`` (en-têtes de requête), ``pathmap`` (mappage de chemins),
@@ -408,7 +408,7 @@ Gestion de l'index
    * - :doc:`api-admin-documents`
      - Opérations groupées sur les documents
    * - :doc:`api-admin-crawlinginfo`
-     - Informations de crawl
+     - Informations d'exploration
    * - :doc:`api-admin-failureurl`
      - Gestion des URLs en échec
    * - :doc:`api-admin-backup`
@@ -515,8 +515,8 @@ Dictionnaire
 Exemples d'utilisation
 ========================
 
-Création d'une configuration de crawl Web
----------------------------------------------
+Création d'une configuration d'exploration Web
+----------------------------------------------
 
 .. code-block:: bash
 
@@ -540,7 +540,7 @@ Création d'une configuration de crawl Web
 
 .. note::
 
-   Pour la création d'une configuration de crawl Web, les champs ``name``, ``urls``,
+   Pour la création d'une configuration d'exploration Web, les champs ``name``, ``urls``,
    ``user_agent``, ``num_of_thread``, ``interval_time``, ``boost``, ``available`` et
    ``sort_order`` sont obligatoires. Les omettre provoque une erreur de validation
    (``status: 1``). ``available`` se spécifie sous forme de chaîne de caractères,

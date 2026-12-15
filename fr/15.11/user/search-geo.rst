@@ -9,7 +9,7 @@ Aperçu
 
 La recherche géolocalisée n'inclut dans les résultats de recherche que les documents situés dans un rayon autour d'un point spécifié (latitude et longitude). Ce filtrage est appliqué sous forme de filtre utilisant la requête geo_distance d'OpenSearch, et n'a donc aucun impact sur le score (pertinence). Par ailleurs, le tri par distance n'est pas pris en charge.
 
-Le champ dans lequel sont stockées les informations de géolocalisation doit être défini comme étant de type ``geo_point`` dans le mapping d'OpenSearch. Par défaut, le champ ``location`` est fourni en tant que type ``geo_point``. Cependant, comme aucun traitement n'est fourni par défaut pour stocker une valeur dans le champ ``location``, l'utilisateur doit lui-même y stocker les informations de géolocalisation, par exemple via le mapping de champs du crawl de source de données, un script, ou une API d'enregistrement de documents dans le moteur de recherche.
+Le champ dans lequel sont stockées les informations de géolocalisation doit être défini comme étant de type ``geo_point`` dans le mapping d'OpenSearch. Par défaut, le champ ``location`` est fourni en tant que type ``geo_point``. Cependant, comme aucun traitement n'est fourni par défaut pour stocker une valeur dans le champ ``location``, l'utilisateur doit lui-même y stocker les informations de géolocalisation, par exemple via le mapping de champs de l'exploration de source de données, un script, ou une API d'enregistrement de documents dans le moteur de recherche.
 
 Utilisation
 --------------

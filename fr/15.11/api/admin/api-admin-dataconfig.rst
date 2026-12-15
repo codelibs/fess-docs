@@ -5,8 +5,8 @@ API DataConfig
 Vue d'ensemble
 ==============
 
-L'API DataConfig permet de gérer les configurations de datastore de |Fess|.
-Vous pouvez manipuler les configurations de crawl pour les bases de données, les fichiers CSV, JSON et autres sources de données.
+L'API DataConfig permet de gérer les configurations de magasin de données de |Fess|.
+Vous pouvez manipuler les configurations d'exploration pour les bases de données, les fichiers CSV, JSON et autres sources de données.
 
 URL de base
 ===========
@@ -27,22 +27,22 @@ Liste des points de terminaison
      - Description
    * - GET
      - /settings
-     - Obtention de la liste des configurations datastore
+     - Obtention de la liste des configurations de magasin de données
    * - GET
      - /setting/{id}
-     - Obtention d'une configuration datastore
+     - Obtention d'une configuration de magasin de données
    * - POST
      - /setting
-     - Création d'une configuration datastore
+     - Création d'une configuration de magasin de données
    * - PUT
      - /setting
-     - Mise à jour d'une configuration datastore
+     - Mise à jour d'une configuration de magasin de données
    * - DELETE
      - /setting/{id}
-     - Suppression d'une configuration datastore
+     - Suppression d'une configuration de magasin de données
 
-Obtention de la liste des configurations datastore
-==================================================
+Obtention de la liste des configurations de magasin de données
+==============================================================
 
 Requête
 -------
@@ -110,8 +110,8 @@ Réponse
       }
     }
 
-Obtention d'une configuration datastore
-=======================================
+Obtention d'une configuration de magasin de données
+===================================================
 
 Requête
 -------
@@ -144,8 +144,8 @@ Réponse
       }
     }
 
-Création d'une configuration datastore
-======================================
+Création d'une configuration de magasin de données
+==================================================
 
 Requête
 -------
@@ -189,7 +189,7 @@ Description des champs
      - Description de la configuration
    * - ``handler_name``
      - Oui
-     - Nom du gestionnaire de datastore
+     - Nom du gestionnaire de magasin de données
    * - ``handler_parameter``
      - Non
      - Paramètres du gestionnaire (informations de connexion, etc.)
@@ -225,8 +225,8 @@ Réponse
       }
     }
 
-Mise à jour d'une configuration datastore
-=========================================
+Mise à jour d'une configuration de magasin de données
+=====================================================
 
 Requête
 -------
@@ -282,8 +282,8 @@ Réponse
       }
     }
 
-Suppression d'une configuration datastore
-=========================================
+Suppression d'une configuration de magasin de données
+=====================================================
 
 Requête
 -------
@@ -323,15 +323,15 @@ Types de gestionnaires
 
 .. note::
 
-   Les types de gestionnaires disponibles dépendent des plugins de datastore installés.
-   Les gestionnaires ci-dessus sont inclus par défaut. L'installation de plugins de datastore
+   Les types de gestionnaires disponibles dépendent des plugins de magasin de données installés.
+   Les gestionnaires ci-dessus sont inclus par défaut. L'installation de plugins de magasin de données
    tels que SharePoint, Slack ou Salesforce rend disponibles leurs noms de gestionnaire respectifs.
 
 Exemples d'utilisation
 ======================
 
-Configuration de crawl de base de données
------------------------------------------
+Configuration d'exploration de base de données
+----------------------------------------------
 
 .. code-block:: bash
 
@@ -352,6 +352,6 @@ Informations complémentaires
 ============================
 
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
-- :doc:`api-admin-webconfig` - API de configuration de crawl Web
-- :doc:`api-admin-fileconfig` - API de configuration de crawl de fichiers
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration datastore
+- :doc:`api-admin-webconfig` - API de configuration d'exploration Web
+- :doc:`api-admin-fileconfig` - API de configuration d'exploration de fichiers
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données

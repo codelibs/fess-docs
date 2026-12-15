@@ -63,11 +63,11 @@ Onglets
 
   |image4|
 
-- **Chat IA** : les requêtes, les utilisateurs, le total de tokens, le temps de réponse moyen et le
+- **Chat IA** : les requêtes, les utilisateurs, le total de jetons, le temps de réponse moyen et le
   taux d'erreur du mode de recherche IA (chat RAG), avec les principaux utilisateurs et les requêtes
   par intention et par modèle. L'utilisation du chat est enregistrée tant que
   ``rag.chat.log.enabled`` (par défaut : ``true``) est activé. Les questions et les réponses ne sont
-  pas enregistrées. Le nombre de tokens n'est enregistré que si le plugin LLM le communique.
+  pas enregistrées. Le nombre de jetons n'est enregistré que si le plugin LLM le communique.
 
   |image5|
 

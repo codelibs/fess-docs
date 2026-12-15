@@ -6,9 +6,9 @@ Présentation
 ============
 
 Cette section explique les URL en échec.
-Les URL qui n'ont pas pu être obtenues lors du crawl sont enregistrées et peuvent être vérifiées comme URL en échec.
+Les URL qui n'ont pas pu être obtenues lors de l'exploration sont enregistrées et peuvent être vérifiées comme URL en échec.
 
-Les URL en échec constituent un historique. Même si vous corrigez la cause et que le crawl de cette URL réussit, l'enregistrement n'est pas supprimé automatiquement.
+Les URL en échec constituent un historique. Même si vous corrigez la cause et que l'exploration de cette URL réussit, l'enregistrement n'est pas supprimé automatiquement.
 Supprimez les enregistrements devenus inutiles depuis l'interface d'administration (bouton Supprimer de la page de détails, ou bouton Tout supprimer de la liste) ou avec l'API Admin.
 
 Gestion
@@ -30,7 +30,7 @@ Cliquez sur le bouton Tout supprimer sous la liste pour supprimer toutes les URL
 
 La liste affiche l'URL, le type, le type MIME, le statut HTTP, la taille (octets) et l'heure du dernier accès.
 
-Le type MIME, le statut HTTP et la taille ne sont enregistrés que si le crawler les connaissait ; sinon ils restent vides.
+Le type MIME, le statut HTTP et la taille ne sont enregistrés que si le robot d'exploration les connaissait ; sinon ils restent vides.
 
 - Enregistrés lorsque : le traitement a échoué après la récupération du document (par exemple dépassement d'une limite de taille), ou le serveur a renvoyé un statut HTTP figurant dans ``crawler.failure.url.status.codes``. Lorsqu'un document est refusé parce qu'il dépasse une limite de taille avant d'être récupéré, seule la taille est enregistrée.
 - Non enregistrés lorsque : aucune réponse n'a été obtenue (délai dépassé, erreur de connexion, etc.), et pour les échecs des explorations de magasins de données. Un échec de l'extraction du texte (par exemple un PDF illisible) n'est pas non plus enregistré avec la valeur par défaut ``crawler.ignore.content.exception=true`` : le document est indexé sans corps. Il n'est enregistré que lorsque cette clé vaut ``false``. Toutefois, un document rejeté comme bombe zip suspectée est enregistré comme URL en échec et n'est pas indexé, même lorsque cette clé vaut ``true``.
@@ -52,7 +52,7 @@ Le bouton [Télécharger le CSV] de la liste télécharge au format CSV les URL 
 Détails de l'URL en échec
 =========================
 
-Les détails de l'URL en échec enregistrent les exceptions survenues lors du crawl.
+Les détails de l'URL en échec enregistrent les exceptions survenues lors de l'exploration.
 
 |image1|
 
@@ -72,7 +72,7 @@ URL où l'exception s'est produite.
 Nom du thread
 :::::::::::::
 
-Nom du thread qui exécutait le crawl.
+Nom du thread qui exécutait l'exploration.
 Peut être utilisé lors de la vérification des fichiers journaux.
 
 Type
@@ -83,17 +83,17 @@ Type d'exception.
 Statut HTTP
 :::::::::::
 
-Statut HTTP de la réponse pour le document. Enregistré uniquement pour les URL ``http`` / ``https``, et seulement si le crawler le connaissait.
+Statut HTTP de la réponse pour le document. Enregistré uniquement pour les URL ``http`` / ``https``, et seulement si le robot d'exploration le connaissait.
 
 Type MIME
 :::::::::
 
-Type MIME du document. Enregistré uniquement si le crawler le connaissait.
+Type MIME du document. Enregistré uniquement si le robot d'exploration le connaissait.
 
 Taille (octets)
 :::::::::::::::
 
-Taille du document. Enregistrée uniquement si le crawler la connaissait.
+Taille du document. Enregistrée uniquement si le robot d'exploration la connaissait.
 
 Journal
 :::::::

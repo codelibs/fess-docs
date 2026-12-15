@@ -1,15 +1,15 @@
-================================================================
-Crawl de système de fichiers (recherche sur serveur de fichiers)
-================================================================
+======================================================================
+Exploration de système de fichiers (recherche sur serveur de fichiers)
+======================================================================
 
 Présentation
 ============
 
-Le crawl de fichiers permet d'enregistrer dans l'index de |Fess| les documents présents sur les serveurs de fichiers internes, les dossiers partagés Windows ou le stockage cloud, afin de les rendre disponibles pour une recherche en texte intégral (recherche sur serveur de fichiers). De nombreux formats de fichiers sont pris en charge, tels que Word, Excel, PowerPoint et PDF.
+L'exploration de fichiers permet d'enregistrer dans l'index de |Fess| les documents présents sur les serveurs de fichiers internes, les dossiers partagés Windows ou le stockage cloud, afin de les rendre disponibles pour une recherche en texte intégral (recherche sur serveur de fichiers). De nombreux formats de fichiers sont pris en charge, tels que Word, Excel, PowerPoint et PDF.
 
-La page de configuration de crawl de fichiers permet de gérer la configuration pour crawler les fichiers sur le système de fichiers ou les dossiers partagés sur le réseau.
+La page de configuration d'exploration de fichiers permet de gérer la configuration pour explorer les fichiers sur le système de fichiers ou les dossiers partagés sur le réseau.
 
-Le crawl cible est déterminé par le protocole spécifié dans le « chemin » :
+L'exploration cible est déterminée par le protocole spécifié dans le « chemin » :
 
 - ``file:/`` … système de fichiers local ou monté
 - ``smb://`` … serveur de fichiers/dossier partagé Windows (SMB/CIFS)
@@ -24,7 +24,7 @@ Gestion
 Affichage
 ---------
 
-Pour ouvrir la page de liste pour configurer le crawl de fichiers illustrée ci-dessous, cliquez sur [Robot d'exploration > Système de fichiers] dans le menu de gauche.
+Pour ouvrir la page de liste pour configurer l'exploration de fichiers illustrée ci-dessous, cliquez sur [Robot d'exploration > Système de fichiers] dans le menu de gauche.
 
 |image0|
 
@@ -33,7 +33,7 @@ Cliquez sur le nom de la configuration pour la modifier.
 Création de configuration
 -------------------------
 
-Cliquez sur le bouton Créer nouveau pour ouvrir la page de configuration de crawl de fichiers.
+Cliquez sur le bouton Créer nouveau pour ouvrir la page de configuration d'exploration de fichiers.
 La page est divisée en quatre onglets : « Général », « Inclusions et exclusions », « Paramètres d’exploration » et « Accès et état ». Cliquez sur le nom d'un onglet pour changer d'onglet. Si une saisie comporte une erreur, l'onglet qui la contient s'ouvre automatiquement. Les champs de chaque onglet sont décrits ci-dessous.
 
 Onglet Général
@@ -49,25 +49,25 @@ Nom de la configuration.
 Chemins
 :::::::
 
-Ces chemins spécifient les emplacements de départ du crawl (ex. : file:/, smb://, s3://, gcs://). Spécifiez un chemin par ligne.
+Ces chemins spécifient les emplacements de départ de l'exploration (ex. : file:/, smb://, s3://, gcs://). Spécifiez un chemin par ligne.
 
 Onglet Inclusions et exclusions
 -------------------------------
 
 |image2|
 
-Chemins à crawler
-:::::::::::::::::
+Chemins à explorer
+::::::::::::::::::
 
-Les chemins correspondant à l'expression régulière (format Java) spécifiée dans cet élément seront ciblés par le crawler |Fess|.
+Les chemins correspondant à l'expression régulière (format Java) spécifiée dans cet élément seront ciblés par le robot d'exploration |Fess|.
 
 .. note::
-   Le motif est appliqué au chemin complet de chaque chemin visité par le crawler, y compris le chemin de départ et les sous-répertoires. Si vous ne spécifiez que des extensions de fichier comme ``.*\.(md|rst|adoc)$``, le chemin de départ et les sous-répertoires ne correspondent pas au motif, le crawler n'atteint pas les fichiers et rien n'est crawlé. Pour limiter les documents par extension, spécifiez le même motif dans « Chemins à indexer » (les répertoires sont toujours parcourus et seuls les fichiers correspondants sont ciblés pour la recherche). N'utilisez « Chemins à crawler » qu'avec des motifs qui correspondent aussi au chemin de départ et aux sous-répertoires.
+   Le motif est appliqué au chemin complet de chaque chemin visité par le robot d'exploration, y compris le chemin de départ et les sous-répertoires. Si vous ne spécifiez que des extensions de fichier comme ``.*\.(md|rst|adoc)$``, le chemin de départ et les sous-répertoires ne correspondent pas au motif, le robot d'exploration n'atteint pas les fichiers et rien n'est exploré. Pour limiter les documents par extension, spécifiez le même motif dans « Chemins à indexer » (les répertoires sont toujours parcourus et seuls les fichiers correspondants sont ciblés pour la recherche). N'utilisez « Chemins à explorer » qu'avec des motifs qui correspondent aussi au chemin de départ et aux sous-répertoires.
 
-Chemins exclus du crawl
-:::::::::::::::::::::::
+Chemins exclus de l'exploration
+:::::::::::::::::::::::::::::::
 
-Les chemins correspondant à l'expression régulière (format Java) spécifiée dans cet élément ne seront pas ciblés par le crawler |Fess|.
+Les chemins correspondant à l'expression régulière (format Java) spécifiée dans cet élément ne seront pas ciblés par le robot d'exploration |Fess|.
 
 Chemins à indexer
 :::::::::::::::::
@@ -80,7 +80,7 @@ Chemins exclus de l'indexation
 Les chemins correspondant à l'expression régulière (format Java) spécifiée dans cet élément ne seront pas ciblés pour la recherche.
 
 .. note::
-   Cette spécification ne s'applique qu'aux documents indexés lors des crawls suivants (les documents correspondants ne sont pas indexés). Les documents déjà indexés ne sont pas supprimés lorsque vous ajoutez cette spécification et restent dans les résultats de recherche. Lorsque « Vérifier la dernière modification » est activé dans les paramètres généraux (valeur par défaut), la date d'expiration d'un document non modifié est prolongée à chaque crawl (voir « Vérifier la dernière modification » dans :doc:`general-guide`) ; un tel document ne disparaît donc pas forcément à l'échéance définie par « Supprimer les anciens documents ». Pour retirer à coup sûr un document des résultats de recherche, supprimez-le dans la liste de recherche (interface d'administration). Un document supprimé n'est plus indexé lors des crawls suivants tant qu'il correspond à cette spécification.
+   Cette spécification ne s'applique qu'aux documents indexés lors des explorations suivantes (les documents correspondants ne sont pas indexés). Les documents déjà indexés ne sont pas supprimés lorsque vous ajoutez cette spécification et restent dans les résultats de recherche. Lorsque « Vérifier la dernière modification » est activé dans les paramètres généraux (valeur par défaut), la date d'expiration d'un document non modifié est prolongée à chaque exploration (voir « Vérifier la dernière modification » dans :doc:`general-guide`) ; un tel document ne disparaît donc pas forcément à l'échéance définie par « Supprimer les anciens documents ». Pour retirer à coup sûr un document des résultats de recherche, supprimez-le dans la liste de recherche (interface d'administration). Un document supprimé n'est plus indexé lors des explorations suivantes tant qu'il correspond à cette spécification.
 
 Onglet Paramètres d’exploration
 -------------------------------
@@ -90,9 +90,9 @@ Onglet Paramètres d’exploration
 Paramètres de configuration
 :::::::::::::::::::::::::::
 
-Vous pouvez spécifier les informations de configuration du crawl.
+Vous pouvez spécifier les informations de configuration de l'exploration.
 
-Lors du crawl de chemins commençant par ``file:`` (système de fichiers local ou monté), ``client.followSymlink`` indique si les liens symboliques sont suivis. La valeur par défaut est ``true`` (les liens sont suivis). Avec ``false``, les liens symboliques sont ignorés et les fichiers vers lesquels ils pointent ne sont pas crawlés via le lien (chaque lien ignoré est consigné au niveau INFO dans ``fess-crawler.log``). Suivre un lien enregistre le fichier cible une seconde fois avec les permissions de la configuration qui contient le lien ; envisagez donc ``false`` si vous crawlez un partage lisible par plus d'utilisateurs que l'arborescence vers laquelle pointent ses liens.
+Lors de l'exploration de chemins commençant par ``file:`` (système de fichiers local ou monté), ``client.followSymlink`` indique si les liens symboliques sont suivis. La valeur par défaut est ``true`` (les liens sont suivis). Avec ``false``, les liens symboliques sont ignorés et les fichiers vers lesquels ils pointent ne sont pas explorés via le lien (chaque lien ignoré est consigné au niveau INFO dans ``fess-crawler.log``). Suivre un lien enregistre le fichier cible une seconde fois avec les permissions de la configuration qui contient le lien ; envisagez donc ``false`` si vous explorez un partage lisible par plus d'utilisateurs que l'arborescence vers laquelle pointent ses liens.
 
 ::
 
@@ -101,7 +101,7 @@ Lors du crawl de chemins commençant par ``file:`` (système de fichiers local o
 Profondeur
 ::::::::::
 
-Spécifie la profondeur de la structure du système de fichiers à crawler.
+Spécifie la profondeur de la structure du système de fichiers à explorer.
 
 Nombre maximum d'accès
 ::::::::::::::::::::::
@@ -116,7 +116,7 @@ Spécifie le nombre de threads à utiliser pour cette configuration.
 Intervalle
 ::::::::::
 
-Spécifie le temps d'attente pour chaque thread lors du crawl des chemins, en millisecondes.
+Spécifie le temps d'attente pour chaque thread lors de l'exploration des chemins, en millisecondes.
 
 Boost
 :::::
@@ -145,7 +145,7 @@ Pour plus de détails, consultez :doc:`Configuration de l'hôte virtuel dans le 
 État
 ::::
 
-Lorsque cette configuration est active, la tâche du crawler par défaut effectue le crawl en incluant cette configuration.
+Lorsque cette configuration est active, la tâche du robot d'exploration par défaut effectue l'exploration en incluant cette configuration.
 
 Description
 :::::::::::
@@ -159,19 +159,19 @@ Cliquez sur le nom de la configuration dans la page de liste, puis cliquez sur l
 
 .. note::
 
-   La suppression d'une configuration ne supprime pas les documents qu'elle a déjà enregistrés dans l'index. Ils restent consultables jusqu'à leur expiration. Un document expire après le nombre de jours indiqué par « Supprimer les anciens documents » dans :doc:`general-guide` (``day.for.cleanup``, ``3`` par défaut), compté à partir du début du dernier crawl qui l'a enregistré ou mis à jour ; la tâche Doc Purger le supprime alors de l'index. Avec ``-1``, les documents enregistrés sans expiration ne sont jamais supprimés de cette façon.
+   La suppression d'une configuration ne supprime pas les documents qu'elle a déjà enregistrés dans l'index. Ils restent consultables jusqu'à leur expiration. Un document expire après le nombre de jours indiqué par « Supprimer les anciens documents » dans :doc:`general-guide` (``day.for.cleanup``, ``3`` par défaut), compté à partir du début de la dernière exploration qui l'a enregistré ou mis à jour ; la tâche Doc Purger le supprime alors de l'index. Avec ``-1``, les documents enregistrés sans expiration ne sont jamais supprimés de cette façon.
 
    Pour supprimer les documents immédiatement, supprimez-les vous-même de l'index. Dans l'écran Recherche (:doc:`searchlist-guide`), recherchez les documents de la configuration (par exemple avec ``url:`` ou ``host:``), vérifiez les résultats, puis cliquez sur le bouton « Tout supprimer par cette requête ». Vous pouvez faire de même avec ``DELETE /api/admin/searchlist/query`` (voir :doc:`../api/admin/api-admin-searchlist`).
 
-   Il en va autrement lorsque vous modifiez les autorisations d'une configuration et relancez le crawl : l'ID du document dépend des autorisations, et lorsque le crawler enregistre un document, il supprime les documents de même URL et d'ID différent que la même configuration avait enregistrés auparavant.
+   Il en va autrement lorsque vous modifiez les autorisations d'une configuration et relancez l'exploration : l'ID du document dépend des autorisations, et lorsque le robot d'exploration enregistre un document, il supprime les documents de même URL et d'ID différent que la même configuration avait enregistrés auparavant.
 
 Exemples
 ========
 
-Crawler les fichiers locaux
----------------------------
+Explorer les fichiers locaux
+----------------------------
 
-Pour crawler les fichiers sous /home/share, la configuration serait la suivante.
+Pour explorer les fichiers sous /home/share, la configuration serait la suivante.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -186,10 +186,10 @@ Pour crawler les fichiers sous /home/share, la configuration serait la suivante.
 
 Les autres paramètres peuvent utiliser la configuration par défaut.
 
-Crawler les dossiers partagés Windows
--------------------------------------
+Explorer les dossiers partagés Windows
+--------------------------------------
 
-Pour crawler les fichiers sous ``\\SERVER\SharedFolder``, la configuration serait la suivante.
+Pour explorer les fichiers sous ``\\SERVER\SharedFolder``, la configuration serait la suivante.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -220,10 +220,10 @@ La configuration serait alors la suivante.
    * - Mot de passe
      - (Veuillez saisir)
 
-Crawler les buckets Amazon S3
------------------------------
+Explorer les buckets Amazon S3
+------------------------------
 
-Pour crawler les fichiers dans le bucket my-bucket, la configuration serait la suivante.
+Pour explorer les fichiers dans le bucket my-bucket, la configuration serait la suivante.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -251,10 +251,10 @@ L'accès à S3 nécessite des identifiants d'authentification. Ajoutez ce qui su
    **Système > Plugin** de l'écran d'administration ou avec
    ``bin/fess-setup install plugin fess-storage-s3``.
 
-Crawler les buckets Google Cloud Storage
+Explorer les buckets Google Cloud Storage
 -----------------------------------------
 
-Pour crawler les fichiers dans le bucket my-gcs-bucket, la configuration serait la suivante.
+Pour explorer les fichiers dans le bucket my-gcs-bucket, la configuration serait la suivante.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::

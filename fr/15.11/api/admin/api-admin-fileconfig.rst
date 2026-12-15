@@ -5,8 +5,8 @@ FileConfig API
 Vue d'ensemble
 ==============
 
-L'API FileConfig permet de gérer les configurations de crawl de fichiers de |Fess|.
-Vous pouvez manipuler les configurations de crawl pour les systèmes de fichiers locaux, les dossiers partagés SMB/CIFS, FTP et divers stockages objets.
+L'API FileConfig permet de gérer les configurations d'exploration de fichiers de |Fess|.
+Vous pouvez manipuler les configurations d'exploration pour les systèmes de fichiers locaux, les dossiers partagés SMB/CIFS, FTP et divers stockages objets.
 
 URL de base
 ===========
@@ -32,22 +32,22 @@ Liste des points de terminaison
      - Description
    * - GET
      - /settings
-     - Obtention de la liste des configurations de crawl de fichiers
+     - Obtention de la liste des configurations d'exploration de fichiers
    * - GET
      - /setting/{id}
-     - Obtention d'une configuration de crawl de fichiers
+     - Obtention d'une configuration d'exploration de fichiers
    * - POST
      - /setting
-     - Création d'une configuration de crawl de fichiers
+     - Création d'une configuration d'exploration de fichiers
    * - PUT
      - /setting
-     - Mise à jour d'une configuration de crawl de fichiers
+     - Mise à jour d'une configuration d'exploration de fichiers
    * - DELETE
      - /setting/{id}
-     - Suppression d'une configuration de crawl de fichiers
+     - Suppression d'une configuration d'exploration de fichiers
 
-Obtention de la liste des configurations de crawl de fichiers
-=============================================================
+Obtention de la liste des configurations d'exploration de fichiers
+==================================================================
 
 Requête
 -------
@@ -86,7 +86,7 @@ Paramètres
    * - ``paths``
      - String
      - Non
-     - Filtrage par chemin de crawl
+     - Filtrage par chemin d'exploration
    * - ``description``
      - String
      - Non
@@ -128,8 +128,8 @@ Réponse
 
 ``total`` représente le nombre total de configurations correspondant aux critères de recherche.
 
-Obtention d'une configuration de crawl de fichiers
-==================================================
+Obtention d'une configuration d'exploration de fichiers
+=======================================================
 
 Requête
 -------
@@ -179,10 +179,10 @@ Réponse
    La réponse inclut les champs d'audit ``created_by``, ``created_time``,
    ``updated_by``, ``updated_time`` et ``version_no``, qui sont définis automatiquement
    lors de la création ou de la mise à jour.
-   ``version_no`` est requis lors de la mise à jour (voir la section « Mise à jour d'une configuration de crawl de fichiers » ci-dessous).
+   ``version_no`` est requis lors de la mise à jour (voir la section « Mise à jour d'une configuration d'exploration de fichiers » ci-dessous).
 
-Création d'une configuration de crawl de fichiers
-=================================================
+Création d'une configuration d'exploration de fichiers
+======================================================
 
 Requête
 -------
@@ -228,13 +228,13 @@ Description des champs
      - Description de la configuration (1 000 caractères maximum)
    * - ``paths``
      - Oui
-     - Chemins de départ du crawl (séparés par des sauts de ligne si multiples). Indiquez l'un des protocoles suivants : ``file:``, ``smb:``, ``smb1:``, ``ftp:``, ``s3:``, ``gcs:``
+     - Chemins de départ de l'exploration (séparés par des sauts de ligne si multiples). Indiquez l'un des protocoles suivants : ``file:``, ``smb:``, ``smb1:``, ``ftp:``, ``s3:``, ``gcs:``
    * - ``included_paths``
      - Non
-     - Expression régulière des chemins à crawler
+     - Expression régulière des chemins à explorer
    * - ``excluded_paths``
      - Non
-     - Expression régulière des chemins à exclure du crawl
+     - Expression régulière des chemins à exclure de l'exploration
    * - ``included_doc_paths``
      - Non
      - Expression régulière des chemins à indexer
@@ -246,7 +246,7 @@ Description des champs
      - Paramètres de configuration supplémentaires (format ``key=value``, un par ligne)
    * - ``depth``
      - Non
-     - Profondeur du crawl (0 ou plus)
+     - Profondeur de l'exploration (0 ou plus)
    * - ``max_access_count``
      - Non
      - Nombre maximum d'accès (0 ou plus)
@@ -290,8 +290,8 @@ Réponse
       }
     }
 
-Mise à jour d'une configuration de crawl de fichiers
-====================================================
+Mise à jour d'une configuration d'exploration de fichiers
+=========================================================
 
 Requête
 -------
@@ -355,8 +355,8 @@ Réponse
       }
     }
 
-Suppression d'une configuration de crawl de fichiers
-====================================================
+Suppression d'une configuration d'exploration de fichiers
+=========================================================
 
 Requête
 -------
@@ -409,8 +409,8 @@ Le champ ``paths`` accepte les protocoles suivants (la liste des protocoles pris
 Exemples d'utilisation
 ======================
 
-Configuration de crawl pour des fichiers locaux
-------------------------------------------------
+Configuration d'exploration pour des fichiers locaux
+----------------------------------------------------
 
 .. code-block:: bash
 
@@ -430,8 +430,8 @@ Configuration de crawl pour des fichiers locaux
            "permissions": "{role}guest"
          }'
 
-Configuration de crawl pour un partage SMB
-------------------------------------------
+Configuration d'exploration pour un partage SMB
+-----------------------------------------------
 
 .. code-block:: bash
 
@@ -461,7 +461,7 @@ Informations complémentaires
 ============================
 
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
-- :doc:`api-admin-webconfig` - API de configuration de crawl Web
-- :doc:`api-admin-dataconfig` - API de configuration datastore
-- :doc:`../../admin/fileconfig-guide` - Guide de configuration du crawl de fichiers
+- :doc:`api-admin-webconfig` - API de configuration d'exploration Web
+- :doc:`api-admin-dataconfig` - API de configuration de magasin de données
+- :doc:`../../admin/fileconfig-guide` - Guide de configuration de l'exploration de fichiers
 - :doc:`../../admin/fileauth-guide` - Guide de configuration de l'authentification de fichier

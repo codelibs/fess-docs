@@ -11,7 +11,7 @@ Cette fonctionnalité protège le système contre les requêtes excessives et pe
 La limitation de débit s'applique dans les situations suivantes :
 
 - Toutes les requêtes HTTP, y compris l'API de recherche, l'API de mode de recherche IA et les pages d'administration (``RateLimitFilter``)
-- Requêtes du crawler (contrôlées par la configuration du crawl)
+- Requêtes du robot d'exploration (contrôlées par la configuration de l'exploration)
 
 Limitation de débit des requêtes HTTP
 ======================================
@@ -57,18 +57,18 @@ Pour la configuration spécifique de la limitation de débit du mode de recherch
    La limitation de débit du mode de recherche IA s'applique séparément de la limitation de débit côté fournisseur LLM.
    Configurez en tenant compte des deux limites.
 
-Limitation de débit du crawler
-==============================
+Limitation de débit du robot d'exploration
+==========================================
 
-Vous pouvez configurer l'intervalle entre les requêtes pour éviter que le crawler ne surcharge les sites cibles.
+Vous pouvez configurer l'intervalle entre les requêtes pour éviter que le robot d'exploration ne surcharge les sites cibles.
 
-Configuration du crawl Web
---------------------------
+Configuration de l'exploration Web
+----------------------------------
 
 Configurez les éléments suivants dans l'écran d'administration, sous « Robot d'exploration » → « Web » :
 
 - **Intervalle de requêtes** : Temps d'attente entre les requêtes (millisecondes)
-- **Nombre de threads** : Nombre de threads de crawl parallèles
+- **Nombre de threads** : Nombre de threads d'exploration parallèles
 
 Configuration recommandée :
 
@@ -103,8 +103,8 @@ En le définissant sur ``true``, le traitement de robots.txt, y compris Crawl-de
     crawler.ignore.robots.txt=false
 
 Crawl-delay s'applique par origine et est plafonné à 60 secondes. Il espace les URL, pas les
-requêtes : lors d'un crawl incrémental, le HEAD et le GET d'une même URL partent donc l'un après
-l'autre. L'intervalle d'une configuration de crawl agit toujours séparément, comme attente avant
+requêtes : lors d'une exploration incrémentale, le HEAD et le GET d'une même URL partent donc l'un après
+l'autre. L'intervalle d'une configuration d'exploration agit toujours séparément, comme attente avant
 l'URL suivante.
 
 robots.txt est interprété selon la RFC 9309. Entre ``Allow:`` et ``Disallow:``, la règle
@@ -124,7 +124,7 @@ Depuis la version 15.10, |Fess| respecte aussi les lignes ``Request-rate`` et ``
 - ``20/1h`` : vingt pages par heure
 - ``100/15 m`` : cent pages toutes les 15 minutes
 
-|Fess| convertit le débit en intervalle entre deux URL (``1/10`` vaut 10 secondes, ``5/1m`` vaut 12 secondes) et, pour chaque origine, attend avant l'URL suivante le plus long des intervalles de Crawl-delay et de Request-rate. La limite de 60 secondes s'applique aussi à cette attente : un débit plus lent, comme ``1/1h``, est ramené à 60 secondes. Request-rate espace les URL ; ce n'est pas un budget de rafale. Comme pour Crawl-delay, la première URL d'une origine n'est pas espacée, car robots.txt est lu pendant qu'elle est récupérée, et lors d'un crawl incrémental le HEAD et le GET d'une même URL partent l'un après l'autre.
+|Fess| convertit le débit en intervalle entre deux URL (``1/10`` vaut 10 secondes, ``5/1m`` vaut 12 secondes) et, pour chaque origine, attend avant l'URL suivante le plus long des intervalles de Crawl-delay et de Request-rate. La limite de 60 secondes s'applique aussi à cette attente : un débit plus lent, comme ``1/1h``, est ramené à 60 secondes. Request-rate espace les URL ; ce n'est pas un budget de rafale. Comme pour Crawl-delay, la première URL d'une origine n'est pas espacée, car robots.txt est lu pendant qu'elle est récupérée, et lors d'une exploration incrémentale le HEAD et le GET d'une même URL partent l'un après l'autre.
 
 Une plage horaire peut suivre le débit. Le débit ne s'applique alors que pendant cette plage ; en dehors, Request-rate n'impose aucune limite (Crawl-delay continue de s'appliquer) :
 
@@ -145,9 +145,9 @@ Visit-time
     User-agent: *
     Visit-time: 02:00-06:00
 
-|Fess| n'attend pas l'ouverture de la plage, car cela immobiliserait un thread de crawl pendant des heures. Une URL de cette origine retirée de la file en dehors de la plage est ignorée, comme une URL interdite par ``Disallow:`` : elle est journalisée au niveau INFO une fois par origine, elle n'est pas remise dans la file (elle n'est pas réessayée plus tard dans le même crawl) et elle n'est pas comptée comme un échec. Le crawl doit donc démarrer dans la plage. Une URL de départ retirée de la file avant l'ouverture de la plage est perdue pour ce crawl, même si le crawl tourne encore quand la plage s'ouvre. Une ligne Visit-time mal formée est ignorée, ce qui équivaut à aucune restriction.
+|Fess| n'attend pas l'ouverture de la plage, car cela immobiliserait un thread d'exploration pendant des heures. Une URL de cette origine retirée de la file en dehors de la plage est ignorée, comme une URL interdite par ``Disallow:`` : elle est journalisée au niveau INFO une fois par origine, elle n'est pas remise dans la file (elle n'est pas réessayée plus tard dans la même exploration) et elle n'est pas comptée comme un échec. L'exploration doit donc démarrer dans la plage. Une URL de départ retirée de la file avant l'ouverture de la plage est perdue pour cette exploration, même si l'exploration tourne encore quand la plage s'ouvre. Une ligne Visit-time mal formée est ignorée, ce qui équivaut à aucune restriction.
 
-Si la tâche de crawl d'un site qui déclare Visit-time ne s'exécute jamais dans la plage, le site n'est pas crawlé et ses documents déjà indexés ne sont pas actualisés. Avec le réglage par défaut « Supprimer les anciens documents » (``day.for.cleanup``, 3 jours), ils expirent environ 3 jours après le dernier crawl qui les a atteints, comme lorsqu'un site est indisponible. Planifiez la tâche de crawl dans la plage.
+Si la tâche d'exploration d'un site qui déclare Visit-time ne s'exécute jamais dans la plage, le site n'est pas exploré et ses documents déjà indexés ne sont pas actualisés. Avec le réglage par défaut « Supprimer les anciens documents » (``day.for.cleanup``, 3 jours), ils expirent environ 3 jours après la dernière exploration qui les a atteints, comme lorsqu'un site est indisponible. Planifiez la tâche d'exploration dans la plage.
 
 Attente après les réponses 429/503
 ----------------------------------
@@ -163,17 +163,17 @@ Quand robots.txt ne peut pas être récupéré
 
 Quand la récupération de robots.txt échoue avec un 5xx, un 429 ou un délai dépassé, les URL de cette
 origine sont remises dans la file jusqu'à la fin de l'attente. Si trois nouvelles tentatives
-échouent après le premier échec, aucune URL de cette origine n'est crawlée jusqu'à la fin du crawl,
+échouent après le premier échec, aucune URL de cette origine n'est explorée jusqu'à la fin de l'exploration,
 et un seul WARN est écrit dans ``fess-crawler.log``. Jusqu'à la version 15.8, un robots.txt
 impossible à récupérer valait « tout autoriser ». Pour retrouver ce comportement, indiquez ceci dans
-les « Paramètres de configuration » de la configuration de crawl web :
+les « Paramètres de configuration » de la configuration d'exploration web :
 
 ::
 
     client.robotsTxtAllowOnUnavailable=true
 
 Pour désactiver entièrement le traitement de robots.txt, utilisez ``client.robotsTxtEnabled=false``
-(par configuration de crawl) ou ``crawler.ignore.robots.txt=true``.
+(par configuration d'exploration) ou ``crawler.ignore.robots.txt=true``.
 
 Liste complète des propriétés de limitation de débit
 ====================================================
@@ -283,16 +283,16 @@ Surveillance et alertes
 
 Configuration pour surveiller l'état de la limitation de débit :
 
-Sortie de logs
---------------
+Sortie des journaux
+-------------------
 
-Lorsque la limitation de débit est appliquée, elle est enregistrée dans les logs :
+Lorsque la limitation de débit est appliquée, elle est enregistrée dans les journaux :
 
 ::
 
     <Logger name="org.codelibs.fess.helper.RateLimitHelper" level="INFO"/>
 
-Le message est enregistré au niveau INFO ; il n'est donc pas écrit avec le niveau de log par défaut (``warn``). Ajoutez le ``Logger`` ci-dessus à ``log4j2.xml`` (emplacement : voir :doc:`admin-logging`) ou définissez ``FESS_LOG_LEVEL`` à ``info``.
+Le message est enregistré au niveau INFO ; il n'est donc pas écrit avec le niveau de journalisation par défaut (``warn``). Ajoutez le ``Logger`` ci-dessus à ``log4j2.xml`` (emplacement : voir :doc:`admin-logging`) ou définissez ``FESS_LOG_LEVEL`` à ``info``.
 
 Dépannage
 ======================
@@ -331,5 +331,5 @@ Informations de référence
 =========================
 
 - :doc:`rag-chat` - Configuration de la fonctionnalité de mode de recherche IA
-- :doc:`../admin/webconfig-guide` - Guide de configuration du crawl Web
+- :doc:`../admin/webconfig-guide` - Guide de configuration de l'exploration Web
 - :doc:`../api/api-overview` - Aperçu des API

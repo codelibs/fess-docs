@@ -6,7 +6,7 @@ Vue d'ensemble
 ==============
 
 L'API Scheduler permet de gérer les tâches planifiées de |Fess|.
-Vous pouvez démarrer/arrêter les tâches de crawl, créer/modifier/supprimer des configurations de planification, etc.
+Vous pouvez démarrer/arrêter les tâches d'exploration, créer/modifier/supprimer des configurations de planification, etc.
 
 URL de base
 ===========
@@ -207,7 +207,7 @@ Description des champs
      - Activer la journalisation des tâches (chaîne)
    * - ``crawler``
      - Non
-     - S'il s'agit d'une tâche de crawl (chaîne)
+     - S'il s'agit d'une tâche d'exploration (chaîne)
    * - ``available``
      - Non
      - Activé/Désactivé (chaîne)
@@ -395,8 +395,8 @@ Réponse
 Exemples d'utilisation
 ======================
 
-Création et exécution d'une tâche de crawl
-------------------------------------------
+Création et exécution d'une tâche d'exploration
+-----------------------------------------------
 
 .. code-block:: bash
 

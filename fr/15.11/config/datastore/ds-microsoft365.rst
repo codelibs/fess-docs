@@ -169,8 +169,8 @@ Dans « Autorisations des API » :
 4. Ajoutez les permissions nécessaires (voir ci-dessous)
 5. Cliquez sur « Accorder un consentement d'administrateur »
 
-Permissions requises par DataStore
-=====================================
+Permissions requises par magasin de données
+===========================================
 
 OneDriveDataStore
 -----------------
@@ -424,8 +424,8 @@ Champs disponibles :
 - ``page.promotion_state`` - État de promotion
 - ``page.roles`` - Permissions d'accès
 
-Paramètres supplémentaires par DataStore
-==========================================
+Paramètres supplémentaires par magasin de données
+=================================================
 
 OneDrive
 --------
@@ -515,8 +515,8 @@ SharePoint Pages
 Exemples d'utilisation
 =======================
 
-Crawl de tous les drives OneDrive
-----------------------------------
+Exploration de tous les drives OneDrive
+---------------------------------------
 
 Paramètres :
 
@@ -541,8 +541,8 @@ Script :
     url=file.web_url
     role=file.roles
 
-Crawl des messages Teams d'une équipe spécifique
--------------------------------------------------
+Exploration des messages Teams d'une équipe spécifique
+------------------------------------------------------
 
 Paramètres :
 
@@ -566,8 +566,8 @@ Script :
     url=message.web_url
     role=message.roles
 
-Crawl des listes SharePoint
-----------------------------
+Exploration des listes SharePoint
+---------------------------------
 
 Paramètres :
 
@@ -614,20 +614,20 @@ Erreur de limitation de débit API
 **Solution** :
 
 1. Réduire ``number_of_threads`` (définir à 1 ou 2)
-2. Augmenter l'intervalle de crawl
+2. Augmenter l'intervalle d'exploration
 3. Définir ``ignore_error=true`` pour continuer le traitement
 
 Impossible de récupérer les données
 -------------------------------------
 
-**Symptôme** : Le crawl réussit mais aucun document n'est récupéré
+**Symptôme** : L'exploration réussit mais aucun document n'est récupéré
 
 **Points à vérifier** :
 
 1. Vérifier si les données cibles existent
 2. Vérifier si les permissions API sont correctement configurées
-3. Vérifier les paramètres du crawler de drive utilisateur/groupe
-4. Vérifier les messages d'erreur dans les logs
+3. Vérifier les paramètres du robot d'exploration de drive utilisateur/groupe
+4. Vérifier les messages d'erreur dans les journaux
 
 Comment vérifier l'ID de site SharePoint
 ------------------------------------------
@@ -645,21 +645,21 @@ Ou avec l'API Microsoft Graph :
 
     GET https://graph.microsoft.com/v1.0/sites/contoso.sharepoint.com:/sites/yoursite
 
-Crawl de données volumineuses
--------------------------------
+Exploration de données volumineuses
+-----------------------------------
 
 **Solution** :
 
-1. Diviser en plusieurs DataStores (par site, par drive, etc.)
+1. Diviser en plusieurs magasins de données (par site, par drive, etc.)
 2. Répartir la charge avec les paramètres de planification
 3. Ajuster ``number_of_threads`` pour le traitement parallèle
-4. Crawler uniquement des dossiers/sites spécifiques
+4. Explorer uniquement des dossiers/sites spécifiques
 
 Informations de référence
 ===========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs DataStore
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
 - :doc:`ds-gsuite` - Connecteur Google Workspace
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - `Microsoft Graph API <https://docs.microsoft.com/en-us/graph/>`_
 - `Azure AD App Registration <https://docs.microsoft.com/en-us/azure/active-directory/develop/>`_

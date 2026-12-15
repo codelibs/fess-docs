@@ -225,7 +225,7 @@ Les paramètres suivants peuvent être ajoutés si nécessaire.
      - Domaines Kerberos acceptés en plus du domaine du serveur (séparés par des virgules)
      - (Aucun)
    * - ``spnego.logger.level``
-     - Niveau de log interne de la bibliothèque SPNEGO (``1`` =FINEST, ``2`` =FINER, ``3`` =FINE, ``4`` =CONFIG, ``6`` =WARNING, ``7`` =SEVERE ; toute autre valeur, y compris ``0`` et ``5``, est traitée comme INFO)
+     - Niveau de journalisation interne de la bibliothèque SPNEGO (``1`` =FINEST, ``2`` =FINER, ``3`` =FINE, ``4`` =CONFIG, ``6`` =WARNING, ``7`` =SEVERE ; toute autre valeur, y compris ``0`` et ``5``, est traitée comme INFO)
      - (Automatique)
 
 .. warning::
@@ -274,8 +274,8 @@ Les paramètres suivants peuvent être ajoutés si nécessaire.
    Si cette condition n'est pas respectée, une erreur se produit lors de l'initialisation de SPNEGO.
 
 .. note::
-   ``spnego.logger.level`` contrôle le niveau de log du logger interne de la bibliothèque SPNEGO (le logger ``java.util.logging`` nommé ``Spnego``).
-   Si ce paramètre n'est pas défini, le niveau est déterminé automatiquement en fonction du niveau de log de |Fess|.
+   ``spnego.logger.level`` contrôle le niveau de journalisation du logger interne de la bibliothèque SPNEGO (le logger ``java.util.logging`` nommé ``Spnego``).
+   Si ce paramètre n'est pas défini, le niveau est déterminé automatiquement en fonction du niveau de journalisation de |Fess|.
 
 .. note::
    Une clé ``spnego.*`` absente de ``system.properties`` est également lue dans l'option ``-Dfess.system.<key>`` et dans
@@ -511,24 +511,24 @@ Seuls les paramètres sont comparés : remplacer un keytab, ou modifier uniqueme
 Paramètres de débogage
 ----------------------
 
-Pour examiner les problèmes, vous pouvez afficher des logs détaillés liés à SPNEGO.
+Pour examiner les problèmes, vous pouvez afficher des journaux détaillés liés à SPNEGO.
 
-Pour afficher les logs détaillés internes de la bibliothèque SPNEGO, ajoutez ce qui suit à ``app/WEB-INF/conf/system.properties``.
-``spnego.logger.level=1`` produit les logs les plus détaillés (FINEST).
+Pour afficher les journaux détaillés internes de la bibliothèque SPNEGO, ajoutez ce qui suit à ``app/WEB-INF/conf/system.properties``.
+``spnego.logger.level=1`` produit les journaux les plus détaillés (FINEST).
 
 ::
 
     spnego.logger.level=1
 
-Pour afficher les logs détaillés du traitement SPNEGO côté |Fess| (package ``org.codelibs.fess.sso.spnego``), ajoutez le logger suivant à ``app/WEB-INF/classes/log4j2.xml`` :
+Pour afficher les journaux détaillés du traitement SPNEGO côté |Fess| (package ``org.codelibs.fess.sso.spnego``), ajoutez le logger suivant à ``app/WEB-INF/classes/log4j2.xml`` :
 
 ::
 
     <Logger name="org.codelibs.fess.sso.spnego" level="DEBUG"/>
 
 .. note::
-   Les logs de la bibliothèque SPNEGO elle-même sont émis via ``java.util.logging`` et se contrôlent avec ``spnego.logger.level``, non via ``log4j2.xml``.
-   Les logs du traitement d'intégration côté |Fess| se contrôlent via le logger ``log4j2.xml``.
+   Les journaux de la bibliothèque SPNEGO elle-même sont émis via ``java.util.logging`` et se contrôlent avec ``spnego.logger.level``, non via ``log4j2.xml``.
+   Les journaux du traitement d'intégration côté |Fess| se contrôlent via le logger ``log4j2.xml``.
 
 Référence
 =========

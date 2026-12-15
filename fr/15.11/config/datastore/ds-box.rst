@@ -508,10 +508,10 @@ Nombre de fichiers important
 
 **Solution** :
 
-Répartissez le traitement dans la configuration du DataStore :
+Répartissez le traitement dans la configuration du magasin de données :
 
 1. Ajustez l'intervalle d'exploration
-2. Répartissez sur plusieurs DataStores (par dossier, par exemple)
+2. Répartissez sur plusieurs magasins de données (par dossier, par exemple)
 3. Augmentez le nombre de threads avec le paramètre ``number_of_threads``
 4. Répartissez la charge avec la configuration des planifications
 
@@ -559,9 +559,9 @@ Pour attribuer un rôle fixe à tous les fichiers, spécifiez-le comme suit :
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs DataStore
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
 - :doc:`ds-dropbox` - Connecteur Dropbox
 - :doc:`ds-gsuite` - Connecteur Google Workspace
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - `Box Developer Documentation <https://developer.box.com/>`_
 - `Box Platform Authentication <https://developer.box.com/guides/authentication/>`_
