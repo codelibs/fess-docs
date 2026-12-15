@@ -39,7 +39,7 @@ También puede agregar sus propios campos como objetivos de ordenación. Para ha
 Cómo utilizar
 -------------
 
-Puede seleccionar condiciones de ordenación en el momento de la búsqueda. Las condiciones de ordenación se pueden seleccionar en el diálogo de opciones de búsqueda que se muestra al presionar el botón de opciones.
+Puede seleccionar condiciones de ordenación en el momento de la búsqueda. Las condiciones de ordenación se pueden seleccionar en el diálogo de opciones de búsqueda que se muestra al presionar el botón «Opciones».
 
 |image0|
 

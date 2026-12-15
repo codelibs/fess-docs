@@ -62,7 +62,7 @@ Paso 1: Instalación de OpenSearch
 
 .. tip::
 
-   ``bin\fess-setup``, incluido con |Fess|, realiza los pasos siguientes en una sola orden.
+   ``bin\fess-setup``, incluido con |Fess|, realiza los pasos siguientes con un solo comando.
    Descarga y extrae OpenSearch en ``opensearch\`` dentro del directorio de |Fess|, instala los
    plugins necesarios y añade ``configsync.config_path`` y ``plugins.security.disabled: true`` a
    su ``config\opensearch.yml``. Extraiga primero el ZIP de |Fess|, tal como se describe en el
@@ -166,7 +166,7 @@ Abra ``config\opensearch.yml`` con un editor de texto y agregue la siguiente con
 .. tip::
 
    El tamaño del heap de OpenSearch se configura con ``-Xms`` / ``-Xmx`` en ``config\jvm.options``.
-   Se recomienda establecer el mismo valor para ``-Xms`` y ``-Xmx``, usando como referencia la mitad o menos de la memoria física disponible, sin superar 32 GB.
+   Se recomienda establecer el mismo valor para ``-Xms`` y ``-Xmx``, usando como referencia la mitad o menos de la memoria física disponible y menos de 32 GB.
 
 Paso 2: Instalación de Fess
 =============================

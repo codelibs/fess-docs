@@ -406,7 +406,7 @@ Ocurren errores durante la búsqueda, o se devuelven resultados inesperados.
 
    .. warning::
 
-      Si elimina el índice, se perderán todos los datos de búsqueda. Asegúrese de hacer un respaldo.
+      Si elimina el índice, se perderán todos los datos de búsqueda. Asegúrese de hacer una copia de seguridad.
 
    ::
 

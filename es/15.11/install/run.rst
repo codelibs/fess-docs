@@ -11,7 +11,7 @@ Esta página describe los procedimientos de inicio, detención y configuración 
 
 .. tip::
 
-   Antes del primer inicio, ejecute ``bin/fess-setup init`` para establecer en ``fess_config.properties`` la contraseña inicial del usuario ``admin`` y la clave de cifrado (``app.cipher.key``). Con la clave de cifrado incluida, |Fess| escribe una advertencia en ``fess.log`` al iniciarse. Consulte :doc:`fess-setup` y :doc:`security`.
+   Antes del primer inicio, ejecute ``bin/fess-setup init`` para establecer en ``fess_config.properties`` la contraseña inicial del usuario ``admin`` y la clave de cifrado (``app.cipher.key``). Si la clave de cifrado sigue siendo la incluida, |Fess| escribe una advertencia en ``fess.log`` al iniciarse. Consulte :doc:`fess-setup` y :doc:`security`.
 
 Métodos de Inicio
 ==================
@@ -155,8 +155,8 @@ Verificación del Inicio
 
 Verifique que |Fess| se haya iniciado normalmente.
 
-Verificación de Salud
----------------------
+Comprobación de Estado
+----------------------
 
 Acceda a la siguiente URL desde un navegador o usando el comando curl::
 
@@ -231,7 +231,7 @@ Cuenta de administrador predeterminada:
    **Nota Importante sobre Seguridad**
 
    La primera vez que inicie sesión con ``admin`` / ``admin``, se le pedirá que establezca una contraseña nueva, y la sesión no podrá hacer nada más hasta que la cambie (consulte :doc:`security`).
-   Si estableció otra contraseña inicial con ``bin/fess-setup init`` antes del primer arranque, inicie sesión con ella.
+   Si estableció otra contraseña inicial con ``bin/fess-setup init`` antes del primer inicio, inicie sesión con ella.
 
 Configuración Inicial
 =====================

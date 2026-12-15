@@ -7,11 +7,11 @@ La pantalla de búsqueda avanzada permite realizar búsquedas más avanzadas com
 Cómo utilizar
 -------------
 
-Se puede acceder a la pantalla de búsqueda avanzada desde el enlace «Búsqueda avanzada» en las opciones de búsqueda de la pantalla de búsqueda.
+Se puede acceder a la pantalla de búsqueda avanzada desde el enlace «Búsqueda avanzada» en las opciones de búsqueda de la pantalla de búsqueda. Cuando se abre desde la pantalla de resultados de búsqueda, las palabras clave de búsqueda ya ingresadas se trasladan al campo «Todas estas palabras».
 
 |image0|
 
-Cuando se abre desde la pantalla de resultados de búsqueda, las palabras clave de búsqueda ya ingresadas se trasladan al campo «Todas estas palabras». Ingrese las condiciones en cada campo y presione el botón de búsqueda en la parte inferior de la página. Los múltiples campos ingresados se combinan en una única condición de búsqueda.
+Ingrese las condiciones en cada campo y presione el botón «Buscar» en la parte inferior de la página. Los múltiples campos ingresados se combinan en una única condición de búsqueda.
 
 Lista de elementos
 ------------------

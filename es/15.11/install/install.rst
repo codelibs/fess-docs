@@ -150,7 +150,7 @@ Para ejecutar |Fess|, se requieren los siguientes componentes.
 Fess Principal
 --------------
 
-El cuerpo del sistema de búsqueda de texto completo. Proporciona funciones como interfaz Web, rastreador e indexador.
+El núcleo del sistema de búsqueda de texto completo. Proporciona funciones como interfaz Web, rastreador e indexador.
 
 OpenSearch
 ----------

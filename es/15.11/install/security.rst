@@ -33,7 +33,7 @@ Asegúrese de cambiar la contraseña de administrador predeterminada (``admin`` 
 
 .. note::
 
-   Cuando un usuario local inicia sesión con una contraseña incluida en ``password.invalid.admin.passwords`` (``admin`` de forma predeterminada), la sesión solo puede cambiar la contraseña hasta que se cambie. La pantalla de administración y las demás páginas se redirigen a la pantalla de cambio de contraseña, y ``/api/v2`` responde ``403 password_change_required`` (consulte :ref:`api-password-change-required`). Las API web que proporcionan los plugins (como ``/api/v1``, ``/json``, ``/suggest`` y ``/mcp``) también responden a una sesión así con ``403 password_change_required``. Las solicitudes sin sesión, como las llamadas a la API de administración y otras que solo usan un token de acceso, no se ven afectadas. Los usuarios de LDAP y SSO no se ven afectados. Un ``password.invalid.admin.passwords`` vacío desactiva la comprobación. Si un script usa una sesión iniciada con la contraseña inicial, cambie antes la contraseña. En una instalación nueva, también puede definir otra contraseña inicial con ``bin/fess-setup init`` o ``index.user.initial_password`` antes del primer inicio.
+   Cuando un usuario local inicia sesión con una contraseña incluida en ``password.invalid.admin.passwords`` (``admin`` de forma predeterminada), la sesión solo puede cambiar la contraseña hasta que se cambie. La pantalla de administración y las demás páginas se redirigen a la pantalla de cambio de contraseña, y ``/api/v2`` responde ``403 password_change_required`` (consulte :ref:`api-password-change-required`). Las API web que proporcionan los plugins (como ``/api/v1``, ``/json``, ``/suggest`` y ``/mcp``) también responden a una sesión así con ``403 password_change_required``. Las solicitudes sin sesión, como las llamadas a la API REST de administración y otras que solo usan un token de acceso, no se ven afectadas. Los usuarios de LDAP y SSO no se ven afectados. Un ``password.invalid.admin.passwords`` vacío desactiva la comprobación. Si un script usa una sesión iniciada con la contraseña inicial, cambie antes la contraseña. En una instalación nueva, también puede definir otra contraseña inicial con ``bin/fess-setup init`` o ``index.user.initial_password`` antes del primer inicio.
 
 **Política de contraseñas recomendada:**
 
@@ -212,7 +212,7 @@ Cualquier otro rol se puede crear libremente desde la pantalla de administració
 
 .. warning::
 
-   Los roles ``admin-*`` permiten repartir las pantallas de administración de uso diario entre varios operadores, pero no constituyen un límite de privilegios. Un usuario con ``admin-user`` puede asignar cualquier rol existente, incluido el rol de administrador, a cualquier usuario; ``admin-accesstoken`` puede emitir un token de acceso con el permiso ``Radmin-api``, que concede acceso a toda la Admin API; ``admin-scheduler`` puede ejecutar trabajos de script en el servidor, y ``admin-plugin`` puede instalar plugins. Trate cada rol ``admin-*`` como equivalente al rol de administrador (``authentication.admin.roles``, valor predeterminado ``admin``) y concédalo únicamente a operadores de confianza.
+   Los roles ``admin-*`` permiten repartir las pantallas de administración de uso diario entre varios operadores, pero no constituyen un límite de privilegios. Un usuario con ``admin-user`` puede asignar cualquier rol existente, incluido el rol de administrador, a cualquier usuario; ``admin-accesstoken`` puede emitir un token de acceso con el permiso ``Radmin-api``, que concede acceso a toda la API REST de administración; ``admin-scheduler`` puede ejecutar trabajos de script en el servidor, y ``admin-plugin`` puede instalar plugins. Trate cada rol ``admin-*`` como equivalente al rol de administrador (``authentication.admin.roles``, valor predeterminado ``admin``) y concédalo únicamente a operadores de confianza.
 
 Siguiendo el principio de mínimo privilegio, otorgue el rol de administrador (``admin``) únicamente a los usuarios que realizan tareas administrativas y no lo otorgue a los usuarios de búsqueda en general.
 
@@ -271,7 +271,7 @@ Cada registro de auditoría es una línea de campos ``key:value`` separados por 
      - se registra una passkey.
    * - ``DELETE_PASSKEY``
      - ``user``, ``target``, ``credentialId``
-     - se elimina una passkey: por el usuario, o por un administrador en la pantalla de administración de usuarios. Cuando un administrador establece una nueva contraseña para un usuario, se eliminan todas las passkeys de ese usuario y se escribe un registro por cada llave.
+     - se elimina una passkey: por el usuario, o por un administrador en la pantalla de administración de usuarios. Cuando un administrador establece una nueva contraseña para un usuario, se eliminan todas las passkeys de ese usuario y se escribe un registro por cada passkey.
    * - ``SCRIPT_EXECUTION``
      - ``scriptType``, ``source``, ``user``, ``result``, ``script``
      - se ejecuta un script. Consulte :doc:`../config/scripting-overview`.
@@ -301,17 +301,17 @@ Aplique periódicamente actualizaciones de seguridad de |Fess| y OpenSearch.
 Protección de Datos
 ====================
 
-Cifrado de Respaldos
----------------------
+Cifrado de Copias de Seguridad
+------------------------------
 
-Los datos de respaldo pueden contener información confidencial. Cifre y almacene los archivos de respaldo.
+Los datos de copia de seguridad pueden contener información confidencial. Cifre y almacene los archivos de copia de seguridad.
 
-Ejemplo de respaldo cifrado::
+Ejemplo de copia de seguridad cifrada::
 
     $ tar czf fess-backup.tar.gz /etc/fess
     $ gpg --symmetric --cipher-algo AES256 fess-backup.tar.gz
 
-El directorio de datos de un OpenSearch en ejecución (``/var/lib/opensearch``) no se puede respaldar de forma consistente copiando archivos. Para los datos de los índices, utilice la `función de instantáneas de OpenSearch <https://docs.opensearch.org/latest/tuning-your-cluster/availability-and-recovery/snapshots/index/>`__. Los datos de configuración de |Fess| se pueden descargar desde la página de copia de seguridad de la pantalla de administración (consulte :doc:`../admin/backup-guide`).
+El directorio de datos de un OpenSearch en ejecución (``/var/lib/opensearch``) no admite una copia de seguridad consistente mediante la copia de archivos. Para los datos de los índices, utilice la `función de instantáneas de OpenSearch <https://docs.opensearch.org/latest/tuning-your-cluster/availability-and-recovery/snapshots/index/>`__. Los datos de configuración de |Fess| se pueden descargar desde la página de copia de seguridad de la pantalla de administración (consulte :doc:`../admin/backup-guide`).
 
 Mejores Prácticas de Seguridad
 ===============================
@@ -381,11 +381,11 @@ Monitoreo y Registros
 - [ ] Período de retención de registros configurado
 - [ ] Sistema de monitoreo de registros implementado (si es posible)
 
-Respaldo y Recuperación
-------------------------
+Copia de Seguridad y Recuperación
+---------------------------------
 
-- [ ] Programación periódica de respaldos configurada
-- [ ] Datos de respaldo cifrados
+- [ ] Programación periódica de copias de seguridad configurada
+- [ ] Datos de copia de seguridad cifrados
 - [ ] Procedimientos de restauración validados
 
 Gestión de Actualizaciones y Parches

@@ -79,7 +79,7 @@ Introducir una pregunta
 
 .. note::
    Si desea insertar un salto de línea, pulse Shift+Enter en lugar de Enter, como indica la sugerencia
-   situada bajo el cuadro de texto: «Enter para enviar, Shift+Enter para nueva línea».
+   situada bajo el cuadro de texto: "Enter para enviar, Shift+Enter para nueva línea".
 
 .. note::
    La generación de la respuesta puede tardar entre varios segundos y algo más de diez

@@ -252,7 +252,7 @@ Versión Docker::
    Asegúrese de que |Fess| se haya detenido antes de empezar el Paso 3, y no sustituya el paquete ni
    los archivos de un |Fess| que siga en ejecución. Después de sustituir el paquete DEB de un |Fess|
    15.8 en ejecución por el de 15.9, la pantalla de búsqueda respondió ``404`` hasta que se reinició
-   |Fess|. Para las versiones de los paquetes, compruébelo con ``systemctl status fess.service``.
+   |Fess|. En las versiones por paquete, puede comprobarlo con ``systemctl status fess.service``.
 
 Paso 3: Instalación de la Nueva Versión
 =========================================
@@ -293,7 +293,7 @@ Versión ZIP
        $ cp /path/to/old-fess/lib/classes/tomcat_config.properties /path/to/fess-15.11.0/lib/classes/
        # Plugins instalados
        $ cp -r /path/to/old-fess/app/WEB-INF/plugin/. /path/to/fess-15.11.0/app/WEB-INF/plugin/
-       # Temas que haya subido usted (un directorio por tema; nunca bootstrap)
+       # Temas que haya subido usted (un directorio por tema; excepto bootstrap)
        $ cp -r /path/to/old-fess/app/themes/<your-theme> /path/to/fess-15.11.0/app/themes/
 
    .. warning::
@@ -1004,9 +1004,9 @@ Otros cambios de comportamiento
 - Una solicitud cuyo ``Accept-Language`` es ``zh-Hans`` obtiene chino simplificado, y una cuyo ``Accept-Language`` es ``zh-Hant``, ``zh-HK`` o ``zh-MO`` obtiene chino tradicional. Hasta 15.9 recurrían al inglés.
 - Una página HTML que declara ISO-8859-1 se decodifica como ``windows-1252``, de modo que los caracteres del rango 0x80-0x9F, como las comillas tipográficas y el símbolo del euro, se indexan en lugar de descartarse. Un documento rastreado antes de la actualización conserva su texto antiguo hasta que se vuelve a rastrear.
 - Las pantallas de autenticación web y de autenticación de archivos nunca muestran la contraseña guardada: el campo está vacío, y guardarlo vacío conserva la contraseña guardada. Un ``PUT`` de la API de administración ``webauth`` o ``fileauth`` sin contraseña se rechaza con HTTP 400 cuando la contraseña guardada no se puede descifrar.
-- Las opciones de rol del formulario de usuario en la pantalla de gestión de usuarios muestran todos los roles. Hasta 15.9 solo se ofrecían los primeros 1.000 roles.
+- Las opciones de rol del formulario de usuario en la pantalla de gestión de usuarios muestran todos los roles. Hasta 15.9 solo se ofrecían los primeros 1000 roles.
 - Las pantallas de administración de un token de acceso muestran el token como una máscara de longitud fija en lugar de su valor. Copie el valor desde la página en lugar de leerlo.
-- Al detener |Fess| ahora también se detienen los procesos de los trabajos en ejecución (el rastreador, Suggest Indexer, el generador de miniaturas, el indexador de vectores de chunks y los trabajos de Python). Hasta 15.9 no se detenían: por ejemplo, tras enviar ``SIGTERM`` al proceso de |Fess|, un rastreador en ejecución seguía rastreando. Un trabajo interrumpido de este modo no se completa, así que vuelva a ejecutarlo. Para que los procesos sigan ejecutándose, defina ``job.stop.processes.on.shutdown=false`` en ``fess_config.properties``. Este ajuste no puede mantenerlos en ejecución cuando lo que detiene |Fess| también los termina, como la unidad de systemd de los paquetes DEB/RPM o la detención de un contenedor.
+- Al detener |Fess| ahora también se detienen los procesos de los trabajos en ejecución (el rastreador, Suggest Indexer, el generador de miniaturas, la generación de vectores de chunks y los trabajos de Python). Hasta 15.9 no se detenían: por ejemplo, tras enviar ``SIGTERM`` al proceso de |Fess|, un rastreador en ejecución seguía rastreando. Un trabajo interrumpido de este modo no se completa, así que vuelva a ejecutarlo. Para que los procesos sigan ejecutándose, defina ``job.stop.processes.on.shutdown=false`` en ``fess_config.properties``. Este ajuste no puede mantenerlos en ejecución cuando lo que detiene |Fess| también los termina, como la unidad de systemd de los paquetes DEB/RPM o la detención de un contenedor.
 
 .. _upgrade-1510-experimental:
 
@@ -1084,7 +1084,7 @@ Hasta 15.9, todos los metadatos de un archivo de imagen (PNG, JPEG, TIFF, GIF, B
 En 15.11, al contenido de un documento cuyo tipo MIME es ``image/*`` solo se añaden los metadatos cuyo nombre coincide con ``crawler.metadata.content.image.includes``. De forma predeterminada son el título, la descripción, el autor, las palabras clave, los comentarios, los derechos de autor y los nombres de lugar de EXIF, XMP e IPTC, las propiedades del Explorador de Windows y los fragmentos de texto de un PNG.
 El resto de los metadatos se sigue extrayendo, por lo que se puede usar en ``crawler.metadata.name.mapping`` y en scripts. ``crawler.metadata.content.excludes`` también se aplica a los nombres que coinciden con la lista.
 
-El contenido de una imagen indexada antes de la actualización no cambia hasta que se vuelve a rastrear la imagen. Con "Comprobar fecha de última modificación" (rastreo incremental, :doc:`../admin/general-guide`) activado, que es el valor por defecto, un nuevo rastreo omite una imagen que no ha cambiado, por lo que el contenido sigue como estaba. Para actualizarlo, desactive "Comprobar fecha de última modificación" durante un rastreo, o elimine los documentos del índice y vuelva a rastrear.
+El contenido de una imagen indexada antes de la actualización no cambia hasta que se vuelve a rastrear la imagen. Con "Comprobar fecha de última modificación" (:doc:`../admin/general-guide`) activado, que es el valor por defecto, un nuevo rastreo omite una imagen que no ha cambiado, por lo que el contenido sigue como estaba. Para actualizarlo, desactive "Comprobar fecha de última modificación" durante un rastreo, o elimine los documentos del índice y vuelva a rastrear.
 
 Archivos de propiedades de Tesseract y PDF de una configuración de rastreo
 --------------------------------------------------------------------------
@@ -1590,7 +1590,7 @@ En una actualización RPM, compare de la misma manera ``/etc/fess/fess_config.pr
 sustituye por el archivo de 15.11 en una actualización DEB (consulte el Paso 3), así que se parte de
 los valores de 15.11.
 
-``app.cipher.key`` es el único valor que debe trasladar aunque 15.11 no lo haya cambiado. Es la
+``app.cipher.key`` es un valor que siempre debe trasladar, aunque 15.11 no lo haya cambiado. Es la
 clave que cifra las contraseñas y los secretos almacenados en los parámetros de la autenticación
 web, de las configuraciones de rastreo y de las configuraciones de almacenes de datos. La instalación
 que actualiza o en la que restaura debe usar la misma ``app.cipher.key`` que la instalación que guardó
@@ -1614,7 +1614,7 @@ guardado falla con "No se pudieron actualizar los datos." y ``Failed to decrypt 
 que indica la clave. En una autenticación web o de archivos, introduzca también de nuevo la contraseña:
 la pantalla muestra el campo vacío con "La contraseña guardada no se pudo descifrar con el
 app.cipher.key actual. Introduzca la contraseña de nuevo." Introduzca también de nuevo la contraseña del administrador LDAP
-(la contraseña del DN de enlace) de la pantalla General: se guarda cifrada, como un valor ``{cipher}``,
+(la contraseña del DN de enlace) de la pantalla "General": se guarda cifrada, como un valor ``{cipher}``,
 en ``system.properties``. Tras un guardado fallido, vuelva a abrir la
 pantalla de edición en lugar de reenviar la página de error. |Fess| cifra los valores con la nueva clave
 al guardar el ajuste, y el siguiente rastreo los descifra. El código de usuario de un usuario que ha iniciado sesión es su ID
@@ -1725,7 +1725,7 @@ Modifique también el tema para que muestre esos campos.
 Lo que ven los clientes
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-Ahora los errores se muestran en el mismo lugar, en la URL solicitada y con el código de estado HTTP
+Ahora los errores se devuelven en la propia URL solicitada y con el código de estado HTTP
 real. Un navegador (una solicitud cuyo encabezado ``Accept`` incluye ``text/html``) recibe la página
 de error del tema; cualquier otro cliente recibe un cuerpo ``text/plain`` de una línea (por ejemplo
 ``Not Found.`` para ``404``). Hasta 15.8, la mayoría de los errores respondían con una redirección
@@ -2086,8 +2086,8 @@ administración se abren con normalidad, sin volver a iniciar sesión.
    iniciar sesión y vuelve a aplicar en cada resolución posterior, por lo que concedería a todos
    los usuarios del inquilino permisos permanentes de administrador de |Fess|.
 
-Si Utiliza LDAP / Active Directory
-----------------------------------
+Si Utilizaba LDAP / Active Directory
+------------------------------------
 
 A partir de 15.8, el nombre de permiso de un grupo o rol es el valor del RDN de la entrada y no un
 fragmento del texto del DN. Por tanto, un grupo cuyo CN contiene un carácter que el DN escapa --la
@@ -2267,8 +2267,8 @@ Paso 3: Restauración de Datos
       vacío**. No copie los datos de 3.10.1. Conserve el directorio de diccionarios y
       ``configsync.config_path`` como estaban, en la misma ruta absoluta.
    3. Inicie OpenSearch 3.9.x y restaure la instantánea que tomó antes de la actualización (consulte
-      "Paso 1: Respaldo de Datos") como se describe a continuación, incluida la eliminación de los
-      índices que el plugin creó al arrancar (``configsync``).
+      "Paso 1: Respaldo de Datos") como se describe a continuación, incluida la eliminación del
+      índice que el plugin creó al arrancar (``configsync``).
 
    Se observó que |Fess| 15.9.0 ejecutado contra un OpenSearch 3.10.1 que se deja en su sitio arranca y
    busca después de restaurar la instantánea en él, pero no es una combinación compatible.
