@@ -79,6 +79,12 @@ ZIP/RPM/DEB Version
   - Unterstützte Version: OpenSearch 3.10.1
   - Bei anderen Versionen ist auf Plugin-Kompatibilität zu achten
 
+.. note::
+
+   Das RPM-Repository von Adoptium enthält keine Pakete für Amazon Linux 2023. Installieren Sie unter Amazon Linux 2023 stattdessen Amazon Corretto 21 aus den Standard-Repositorys::
+
+       $ sudo dnf install java-21-amazon-corretto-headless
+
 Docker Version
 ~~~~~~~~~~~~~~
 

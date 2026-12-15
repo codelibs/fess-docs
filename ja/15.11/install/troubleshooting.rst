@@ -37,6 +37,9 @@ Java がインストールされていない、またはPATH環境変数が正�
        $ sudo apt-get update
        $ sudo apt-get install openjdk-21-jdk
 
+       # Amazon Linux 2023
+       $ sudo dnf install java-21-amazon-corretto-headless
+
        # RHEL/CentOS
        $ sudo yum install java-21-openjdk
 
