@@ -8,10 +8,10 @@ Amazon Bedrock配置（AI 搜索 / RAG）
 本页说明如何配置 ``fess-llm-bedrock`` 插件，以便 |Fess| 使用 Amazon Bedrock 实现其 **AI搜索模式（RAG：Retrieval-Augmented Generation）** ，并将其用作内容分块的嵌入提供商。
 
 Amazon Bedrock 是 AWS 提供的服务，通过一个 API 提供 Amazon 及其他模型提供商的基础模型。
-插件会调用您所选 AWS 区域中的 Bedrock Runtime API:
+插件会调用您所选 AWS 区域中的 Bedrock Runtime API：
 
-- **AI搜索模式**: Converse API（流式回答使用 ``ConverseStream`` ）
-- **内容分块嵌入**: InvokeModel API，使用 Amazon Titan Text Embeddings V2 或 Cohere Embed
+- **AI搜索模式**：Converse API（流式回答使用 ``ConverseStream`` ）
+- **内容分块嵌入**：InvokeModel API，使用 Amazon Titan Text Embeddings V2 或 Cohere Embed
 
 支持的模型
 ----------
@@ -39,7 +39,7 @@ AI搜索模式可使用在您所用区域中支持 Converse API 的任意模型�
      - ``256`` 、 ``512`` 、 ``1024`` 或 ``1536``
      - 最多96个
 
-嵌入模型根据所配置ID中包含的基础模型名称进行识别: 基础模型ID、跨区域推理配置文件ID（ ``us.`` 、 ``eu.`` 、 ``global.`` 等）或包含上述ID之一的ARN。
+嵌入模型根据所配置ID中包含的基础模型名称进行识别：基础模型ID、跨区域推理配置文件ID（ ``us.`` 、 ``eu.`` 、 ``global.`` 等）或包含上述ID之一的ARN。
 应用程序推理配置文件的ID是不透明的，因此无法识别。
 
 .. note::
@@ -48,15 +48,15 @@ AI搜索模式可使用在您所用区域中支持 Converse API 的任意模型�
 前提条件
 ========
 
-1. **AWS账户**: 在您使用的区域中可使用 Amazon Bedrock
-2. **模型访问权限**: 所配置的模型必须能在该区域中通过您的账户使用
-3. **凭据**: Bedrock API密钥，或被允许调用这些模型的 AWS 凭据（参见 :ref:`bedrock-authentication` ）
+1. **AWS账户**：在您使用的区域中可使用 Amazon Bedrock
+2. **模型访问权限**：所配置的模型必须能在该区域中通过您的账户使用
+3. **凭据**：Bedrock API密钥，或被允许调用这些模型的 AWS 凭据（参见 :ref:`bedrock-authentication` ）
 
 插件安装
 ========
 
 Bedrock集成功能以 ``fess-llm-bedrock`` 插件的形式提供。
-请在管理界面的"系统" > "插件"中安装，或手动放置JAR文件并重启 |Fess| 。
+请在管理界面的“系统” > “插件”中安装，或手动放置JAR文件并重启 |Fess| 。
 
 ::
 
@@ -71,13 +71,13 @@ Bedrock集成功能以 ``fess-llm-bedrock`` 插件的形式提供。
 LLM提供商（ ``rag.llm.name`` ）可在管理界面（管理界面 > 系统 > 通用）中选择，或在 ``system.properties`` 中设置。
 AI搜索模式的启用及 ``rag.llm.bedrock.*`` 配置在 ``fess_config.properties`` 中进行。
 
-``system.properties`` （也可在管理界面 > 系统 > 通用中配置）:
+``system.properties`` （也可在管理界面 > 系统 > 通用中配置）：
 
 ::
 
     rag.llm.name=bedrock
 
-``app/WEB-INF/classes/fess_config.properties`` （软件包安装时为 ``/etc/fess/fess_config.properties`` ），使用AWS凭据:
+``app/WEB-INF/classes/fess_config.properties`` （软件包安装时为 ``/etc/fess/fess_config.properties`` ），使用AWS凭据：
 
 ::
 
@@ -85,7 +85,7 @@ AI搜索模式的启用及 ``rag.llm.bedrock.*`` 配置在 ``fess_config.propert
     rag.llm.bedrock.region=us-east-1
     rag.llm.bedrock.model=us.amazon.nova-2-lite-v1:0
 
-使用Bedrock API密钥代替AWS凭据:
+使用Bedrock API密钥代替AWS凭据：
 
 ::
 
@@ -136,13 +136,13 @@ AI搜索模式客户端的所有配置项。它们在 ``fess_config.properties``
      - 并发请求等待超时（毫秒）
      - ``30000``
    * - ``rag.llm.bedrock.answer.context.max.chars``
-     - 生成回答时检索上下文的最大字符数
+     - 生成回答时获取的上下文的最大字符数
      - ``16000``
    * - ``rag.llm.bedrock.summary.context.max.chars``
      - 生成摘要时文档的最大字符数
      - ``16000``
    * - ``rag.llm.bedrock.faq.context.max.chars``
-     - 生成FAQ时检索上下文的最大字符数
+     - 生成FAQ时获取的上下文的最大字符数
      - ``10000``
    * - ``rag.llm.bedrock.chat.evaluation.max.relevant.docs``
      - 评估时的最大相关文档数
@@ -182,14 +182,14 @@ API密钥
 
 设置 ``rag.llm.bedrock.api.key`` 后，它会以 ``Authorization: Bearer <key>`` 的形式发送。
 短期 Bedrock API 密钥会过期，且仅在其创建所在的区域有效；长期密钥则与 IAM 用户绑定。
-当该值设置在 ``fess_config.properties`` 中（对于 ``content_chunker.embedding.bedrock.api.key`` 则是设置在 ``system.properties`` 中）时，会在管理界面 > 系统 > 系统信息中被掩码显示。
+当该值设置在 ``fess_config.properties`` 中（对于 ``content_chunker.embedding.bedrock.api.key`` 则是设置在 ``system.properties`` 中）时，会在管理界面“系统信息”中被掩码显示。
 如果将其作为 JVM 选项 ``-Dfess.config.rag.llm.bedrock.api.key`` 传递，该值会显示在进程列表（``ps`` 和 ``docker top``）中，并且启动时会写入警告。请改用环境变量 ``FESS_CONFIG_RAG_LLM_BEDROCK_API_KEY`` 传递（参见 :ref:`config-env-override`）。
 
 AWS凭据（SigV4）
 ----------------
 
 未设置API密钥时，每个请求都使用 AWS Signature Version 4 进行签名。
-凭据按以下顺序，取自第一个能提供凭据的来源:
+凭据按以下顺序，取自第一个能提供凭据的来源：
 
 1. ``aws.accessKeyId`` / ``aws.secretAccessKey`` / ``aws.sessionToken`` JVM系统属性
 2. ``AWS_ACCESS_KEY_ID`` / ``AWS_SECRET_ACCESS_KEY`` / ``AWS_SESSION_TOKEN`` 环境变量
@@ -206,7 +206,7 @@ JVM系统属性（第1项）只会传递给 |Fess| 的Web进程。
 
 .. warning::
    建议使用IAM角色（EC2实例配置文件、ECS任务角色、EKS Web身份），或运行 |Fess| 的用户的共享凭据文件。
-   环境变量和JVM系统属性会不加掩码地列在管理界面 > 系统 > 系统信息下，因此请勿在其中放置长期有效的密钥。
+   环境变量和JVM系统属性会不加掩码地列在管理界面“系统信息”下，因此请勿在其中放置长期有效的密钥。
 
 IAM主体需要对其所用模型拥有 ``bedrock:InvokeModel`` （Converse 和 InvokeModel）以及 ``bedrock:InvokeModelWithResponseStream`` （ConverseStream）权限。
 当模型是推理配置文件时，需同时允许该推理配置文件及其路由到的基础模型。
@@ -215,13 +215,13 @@ IAM主体需要对其所用模型拥有 ``bedrock:InvokeModel`` （Converse 和 
 ========
 
 遇到 ``429`` 、 ``500`` 、 ``502`` 、 ``503`` 和 ``504`` ，以及无法建立到 Bedrock 的连接时，请求会被重试。
-重试时采用指数退避进行等待（基准值 ``rag.llm.bedrock.retry.base.delay.ms`` 、±20%抖动、最多 ``rag.llm.bedrock.retry.max`` 次尝试）； ``Retry-After`` 头优先。
+重试时采用指数退避进行等待（基准值 ``rag.llm.bedrock.retry.base.delay.ms`` 、±20%抖动、最多 ``rag.llm.bedrock.retry.max`` 次尝试）； ``Retry-After`` 响应头优先。
 对于流式请求，仅初次请求会被重试；回答开始流式传输之后发生的错误（包括流内的异常事件）会终止该请求。
 
-提示词类型别配置
+按提示词类型配置
 ================
 
-与其他提供商一样， ``temperature`` 和 ``max.tokens`` 可按提示词类型设置:
+与其他提供商一样， ``temperature`` 和 ``max.tokens`` 可按提示词类型设置：
 
 ::
 
@@ -233,7 +233,7 @@ IAM主体需要对其所用模型拥有 ``bedrock:InvokeModel`` （Converse 和 
 ``{promptType}`` 为 ``intent`` 、 ``evaluation`` 、 ``unclear`` 、 ``noresults`` 、 ``docnotfound`` 、 ``direct`` 、 ``faq`` 、 ``answer`` 、 ``summary`` 和 ``queryregeneration`` 之一。
 按提示词类型设置的 ``additional.model.request.fields`` 会替换该提示词类型的全局值。
 
-未配置时使用的默认值:
+未配置时使用的默认值：
 
 .. list-table::
    :header-rows: 1
@@ -265,7 +265,7 @@ IAM主体需要对其所用模型拥有 ``bedrock:InvokeModel`` （Converse 和 
      - ``256``
 
 .. note::
-   不支持 ``rag.llm.bedrock.{promptType}.thinking.budget`` : 在 Bedrock 上，推理设置因模型而异。
+   不支持 ``rag.llm.bedrock.{promptType}.thinking.budget`` ：在 Bedrock 上，推理设置因模型而异。
    已配置的值不会被发送，并会记录一条 WARN 日志。请改用 ``additional.model.request.fields`` 。
 
 模型专属参数
@@ -274,7 +274,7 @@ IAM主体需要对其所用模型拥有 ``bedrock:InvokeModel`` （Converse 和 
 ``additional.model.request.fields`` 会将一个JSON对象原样传递给模型。
 不是JSON对象的值不会被发送，并会记录一条指明该属性的 WARN 日志。
 
-例如，仅在生成回答时使用 Anthropic Claude 模型的扩展思考:
+例如，仅在生成回答时使用 Anthropic Claude 模型的扩展思考：
 
 ::
 
@@ -320,10 +320,10 @@ IAM主体需要对其所用模型拥有 ``bedrock:InvokeModel`` （Converse 和 
      - 嵌入模型（参见 `支持的模型`_ ）
      - ``amazon.titan-embed-text-v2:0``
    * - ``content_chunker.embedding.bedrock.normalize``
-     - 仅限 Titan: 是否对向量进行归一化
+     - 仅限 Titan：是否对向量进行归一化
      - ``true``
    * - ``content_chunker.embedding.bedrock.truncate``
-     - 仅限 Cohere: ``truncate`` （v3 为 ``NONE`` / ``START`` / ``END`` ，v4 为 ``NONE`` / ``LEFT`` / ``RIGHT`` ）。为空时不发送
+     - 仅限 Cohere：``truncate`` （v3 为 ``NONE`` / ``START`` / ``END`` ，v4 为 ``NONE`` / ``LEFT`` / ``RIGHT`` ）。为空时不发送
      - ``""``
    * - ``content_chunker.embedding.bedrock.timeout``
      - 请求超时时间（毫秒）
@@ -385,7 +385,7 @@ WARN 日志中出现带有 ``type=AccessDeniedException`` 的 ``403`` ，表示�
 这些日志记录器绝不会写入API密钥、AWS凭据和签名。
 
 .. warning::
-   另有两个日志记录器在 DEBUG 级别会写入凭据: Apache HttpClient 的 wire 日志会写入 ``Authorization`` 头，而 AWS SDK 的签名器（ ``software.amazon.awssdk.http.auth.aws.internal.signer`` ）会写入规范请求，其中包含临时凭据的 ``x-amz-security-token`` 。
+   另有两个日志记录器在 DEBUG 级别会写入凭据：Apache HttpClient 的 wire 日志会写入 ``Authorization`` 请求头，而 AWS SDK 的签名器（ ``software.amazon.awssdk.http.auth.aws.internal.signer`` ）会写入规范请求，其中包含临时凭据的 ``x-amz-security-token`` 。
    以根日志级别 DEBUG 启动 |Fess| 会同时启用这两者；请将 ``org.apache.hc`` 和 ``software.amazon.awssdk`` 保持在 INFO 或更高级别。
 
 参考信息

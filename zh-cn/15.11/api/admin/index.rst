@@ -12,7 +12,7 @@ Admin API 参考手册
 
 .. toctree::
    :maxdepth: 2
-   :caption: 爬虫设置
+   :caption: 爬取设置
 
    api-admin-webconfig
    api-admin-fileconfig
@@ -66,6 +66,7 @@ Admin API 参考手册
    api-admin-systeminfo
    api-admin-stats
    api-admin-log
+   api-admin-searchlist
    api-admin-storage
    api-admin-plugin
 
@@ -74,10 +75,3 @@ Admin API 参考手册
    :caption: 词典
 
    api-admin-dict
-
-.. toctree::
-   :maxdepth: 2
-   :caption: 搜索日志
-
-   api-admin-searchlist
-

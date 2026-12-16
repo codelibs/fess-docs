@@ -5,8 +5,8 @@ CrawlingInfo API
 概述
 ====
 
-CrawlingInfo API是用于查看和管理 |Fess| 爬虫信息（爬虫会话）的API。
-可以执行爬虫会话的列表获取、单个获取、删除等操作。
+CrawlingInfo API是用于查看和管理 |Fess| 爬网信息（爬网会话）的API。
+可以执行爬网会话的列表获取、单个获取、删除等操作。
 
 基础URL
 =======
@@ -27,21 +27,21 @@ CrawlingInfo API是用于查看和管理 |Fess| 爬虫信息（爬虫会话）�
      - 说明
    * - GET
      - /logs
-     - 获取爬虫信息列表
+     - 获取爬网信息列表
    * - GET
      - /progress
      - 获取正在运行的爬网的进度
    * - GET
      - /log/{id}
-     - 获取爬虫信息
+     - 获取爬网信息
    * - DELETE
      - /log/{id}
-     - 删除爬虫信息
+     - 删除爬网信息
    * - DELETE
      - /all
-     - 批量删除爬虫会话（不含运行中）
+     - 批量删除爬网会话（不含运行中）
 
-获取爬虫信息列表
+获取爬网信息列表
 ================
 
 请求
@@ -69,7 +69,7 @@ CrawlingInfo API是用于查看和管理 |Fess| 爬虫信息（爬虫会话）�
    * - ``page``
      - Integer
      - 否
-     - 页码（从1开始，默认: 1）
+     - 页码（从1开始，默认：1）
    * - ``session_id``
      - String
      - 否
@@ -115,7 +115,7 @@ CrawlingInfo API是用于查看和管理 |Fess| 爬虫信息（爬虫会话）�
    * - 字段
      - 说明
    * - ``id``
-     - 爬虫信息ID
+     - 爬网信息ID
    * - ``session_id``
      - 会话ID
    * - ``name``
@@ -123,7 +123,7 @@ CrawlingInfo API是用于查看和管理 |Fess| 爬虫信息（爬虫会话）�
    * - ``expired_time``
      - 有效期限（epoch毫秒；以字符串形式返回）
    * - ``created_time``
-     - 创建时刻（epoch毫秒；以数值形式返回）
+     - 创建时间（epoch毫秒；以数值形式返回）
 
 .. note::
 
@@ -205,15 +205,15 @@ CrawlingInfo API是用于查看和管理 |Fess| 爬虫信息（爬虫会话）�
    * - ``last_count``
      - 上一次完成的爬网的文档数（未知时为 ``0`` ）
    * - ``updated_time``
-     - 写入 ``count`` 的时间（纪元毫秒，数值）
+     - 写入 ``count`` 的时间（epoch毫秒，数值）
    * - ``percent``
      - ``count`` 占 ``last_count`` 的百分比（%， ``0`` 到 ``99`` ）。没有上一次完成的爬网时省略
 
 .. note::
 
-   已完成或已停止的爬网不包含在内。如果爬虫在未记录的情况下中断（例如进程被强制终止），则该爬网在最后一次更新约 30 秒（默认）后不再包含在内。网站和文件系统爬网的 ``count`` 是访问结果的数量，数据存储爬网的 ``count`` 是该爬网配置已建立索引的文档数。
+   已完成或已停止的爬网不包含在内。如果爬虫未能记录完成状态就已停止（例如进程被强制终止），则该爬网在最后一次更新约 30 秒（默认）后不再包含在内。网站和文件系统爬网的 ``count`` 是访问结果的数量，数据存储爬网的 ``count`` 是该爬网配置已建立索引的文档数。
 
-获取爬虫信息
+获取爬网信息
 ============
 
 请求
@@ -241,7 +241,7 @@ CrawlingInfo API是用于查看和管理 |Fess| 爬虫信息（爬虫会话）�
       }
     }
 
-删除爬虫信息
+删除爬网信息
 ============
 
 请求
@@ -262,10 +262,10 @@ CrawlingInfo API是用于查看和管理 |Fess| 爬虫信息（爬虫会话）�
       }
     }
 
-批量删除爬虫会话
+批量删除爬网会话
 ==================
 
-删除所有爬虫会话（及其参数数据），正在运行的会话除外。不设置任何时间阈值，所有当前未在运行的会话均会被删除。
+删除所有爬网会话（及其参数数据），正在运行的会话除外。不设置任何时间阈值，所有当前未在运行的会话均会被删除。
 
 请求
 ----
@@ -288,7 +288,7 @@ CrawlingInfo API是用于查看和管理 |Fess| 爬虫信息（爬虫会话）�
 使用示例
 ========
 
-获取爬虫信息列表
+获取爬网信息列表
 ----------------
 
 .. code-block:: bash
@@ -308,7 +308,7 @@ CrawlingInfo API是用于查看和管理 |Fess| 爬虫信息（爬虫会话）�
          -H "Content-Type: application/json" \
          -d '{"session_id": "20250129100000"}'
 
-获取爬虫信息
+获取爬网信息
 ------------
 
 .. code-block:: bash
@@ -316,7 +316,7 @@ CrawlingInfo API是用于查看和管理 |Fess| 爬虫信息（爬虫会话）�
     curl -X GET "http://localhost:8080/api/admin/crawlinginfo/log/crawling_info_id_1" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-删除爬虫信息
+删除爬网信息
 ------------
 
 .. code-block:: bash
@@ -338,4 +338,4 @@ CrawlingInfo API是用于查看和管理 |Fess| 爬虫信息（爬虫会话）�
 - :doc:`api-admin-overview` - Admin API概述
 - :doc:`api-admin-failureurl` - 失败URL API
 - :doc:`api-admin-joblog` - 作业日志API
-- :doc:`../../admin/crawlinginfo-guide` - 爬虫信息指南
+- :doc:`../../admin/crawlinginfo-guide` - 爬网信息指南

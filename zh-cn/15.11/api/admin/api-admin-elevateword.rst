@@ -5,8 +5,9 @@ ElevateWord API
 概述
 ====
 
-ElevateWord API是用于管理 |Fess| 提升词（特定关键词的搜索排名操作）的API。
-您可以针对特定搜索查询，将特定文档置于搜索结果的顶部或底部。
+ElevateWord API是用于管理 |Fess| 提升词（添加到建议候选项中的词汇）的API。
+关键词的建议候选项会根据搜索查询和已索引的内容自动生成，您可以向其中添加词汇。
+提升词不会改变搜索结果的排名；调整排名请参阅 :doc:`api-admin-keymatch` 和 :doc:`api-admin-boostdoc`。
 
 基础URL
 =======

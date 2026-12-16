@@ -13,18 +13,20 @@ Salesforce连接器提供从Salesforce对象（标准对象、自定义对象）
 支持的对象
 ================
 
-- **标准对象**: 预定义的标准对象（Account、Contact、Lead、Opportunity、Case、Solution等）。标准对象的集合是固定的，每次爬取时会全部获取。
-- **自定义对象**: 通过 ``custom`` 参数指定的用户自定义对象（API 名称以 ``__c`` 结尾的对象）。
+- **标准对象**：预定义的标准对象（Account、Contact、Lead、Opportunity、Case、Solution等）。标准对象的集合是固定的，每次爬取时会全部获取。
+- **自定义对象**：通过 ``custom`` 参数指定的用户自定义对象（API 名称以 ``__c`` 结尾的对象）。
 
 .. note::
 
-   标准对象始终进行全量爬取（无法单独选择要爬取的标准对象）。
+   标准对象始终全部爬取（无法单独选择要爬取的标准对象）。
    若要排除不需要的对象，请使用 ``include_pattern`` / ``exclude_pattern`` 进行URL过滤。
 
 标准对象列表
 --------------------
 
-以下为爬取对象的标准对象。「对象名称」是字段映射中使用的标识符（例如 ``<对象名称>.title``）；``object.type`` 是可在脚本中引用的对象类型值。
+爬取对象的标准对象如下。
+“对象名称”是字段映射（例如 ``<对象名称>.title``）中使用的标识符，
+``object.type`` 是可在脚本中引用的对象类型值。
 
 .. list-table::
    :header-rows: 1
@@ -114,14 +116,14 @@ Salesforce连接器提供从Salesforce对象（标准对象、自定义对象）
 插件安装
 ------------------------
 
-从管理界面的「系统」→「插件」进行安装。
+从管理界面的“系统”→“插件”进行安装。
 
 或者，详情请参阅 :doc:`../../admin/plugin-guide`。
 
-配置方法
+设置方法
 ========
 
-从管理界面的「爬虫」→「数据存储」→「新建」进行配置。
+从管理界面的“爬虫”→“数据存储”→“新建”进行设置。
 
 基本设置
 --------
@@ -134,15 +136,15 @@ Salesforce连接器提供从Salesforce对象（标准对象、自定义对象）
      - 设置示例
    * - 名称
      - Salesforce CRM
-   * - 处理器名称
+   * - 处理程序名称
      - SalesforceDataStore
-   * - 启用
-     - 开
+   * - 状态
+     - 启用
 
 参数设置
 ----------------
 
-OAuth Token认证（推荐）:
+OAuth Token认证（推荐）：
 
 ::
 
@@ -159,7 +161,7 @@ OAuth Token认证（推荐）:
     CustomProduct.title=Product_Name__c
     CustomProduct.contents=Product_Name__c,Product_Description__c
 
-OAuth Password认证:
+OAuth Password认证：
 
 ::
 
@@ -185,13 +187,16 @@ OAuth Password认证:
      - 说明
    * - ``base_url``
      - 否
-     - Salesforce的URL（默认: ``https://login.salesforce.com``，沙盒: ``https://test.salesforce.com``）
+     - Salesforce的URL（默认：``https://login.salesforce.com``，沙盒：``https://test.salesforce.com``）
    * - ``auth_type``
      - 是
      - 认证类型（``oauth_token`` 或 ``oauth_password``）
    * - ``username``
      - 是
      - Salesforce用户名
+   * - ``password``
+     - oauth_password时
+     - Salesforce密码
    * - ``client_id``
      - 是
      - Connected App的Consumer Key
@@ -201,21 +206,39 @@ OAuth Password认证:
    * - ``client_secret``
      - oauth_password时
      - Connected App的Consumer Secret
-   * - ``password``
-     - oauth_password时
-     - Salesforce密码
    * - ``security_token``
      - oauth_password时
      - 用户的安全令牌
    * - ``number_of_threads``
      - 否
-     - 并行处理线程数（默认: 1）
+     - 并行处理线程数（默认：1）
    * - ``ignore_error``
      - 否
-     - 出错时继续处理（默认: true）
+     - 出错时继续处理（默认：true）
    * - ``custom``
      - 否
      - 自定义对象名（逗号分隔）
+   * - ``include_pattern``
+     - 否
+     - URL过滤器包含模式（正则表达式）
+   * - ``exclude_pattern``
+     - 否
+     - URL过滤器排除模式（正则表达式）
+   * - ``refresh_token_interval``
+     - 否
+     - 令牌刷新间隔（秒，默认：3540）
+   * - ``proxy_host``
+     - 否
+     - HTTP代理主机名
+   * - ``proxy_port``
+     - 设置了proxy_host时
+     - HTTP代理端口号
+   * - ``connection_timeout``
+     - 否
+     - 向Salesforce发送的每个请求的连接超时时间（毫秒，默认：20000，0表示不超时）
+   * - ``read_timeout``
+     - 否
+     - 向Salesforce发送的每个请求的读取超时时间（毫秒，默认：0，表示不超时）。请求超时会跳过该对象或中止爬取。本次运行中未重新爬取的文档，如果没有过期时间，将作为旧文档删除
    * - ``<对象>.title``
      - 否
      - 用于标题的字段名
@@ -228,27 +251,6 @@ OAuth Password认证:
    * - ``<对象>.thumbnail``
      - 否
      - 用于缩略图的字段名
-   * - ``include_pattern``
-     - 否
-     - URL过滤器包含模式（正则表达式）
-   * - ``exclude_pattern``
-     - 否
-     - URL过滤器排除模式（正则表达式）
-   * - ``refresh_token_interval``
-     - 否
-     - 令牌刷新间隔（秒，默认值：3540）
-   * - ``proxy_host``
-     - 否
-     - HTTP代理主机名
-   * - ``proxy_port``
-     - 设置了proxy_host时
-     - HTTP代理端口号
-   * - ``connection_timeout``
-     - 否
-     - 向Salesforce发送的每个请求的连接超时时间（毫秒，默认: 20000，0表示不超时）
-   * - ``read_timeout``
-     - 否
-     - 向Salesforce发送的每个请求的读取超时时间（毫秒，默认: 0，表示不超时）。请求超时会跳过该对象或中止爬取。本次运行中未重新爬取的文档，如果没有过期时间，将作为旧文档删除
 
 脚本设置
 --------------
@@ -272,7 +274,7 @@ OAuth Password认证:
    * - 字段
      - 说明
    * - ``object.type``
-     - 对象类型（例: Case、User、Solution）
+     - 对象类型（例：Case、User、Solution）
    * - ``object.title``
      - 对象名称
    * - ``object.description``
@@ -298,34 +300,34 @@ Salesforce Connected App设置
 1. 创建Connected App
 -----------------------------
 
-在Salesforce Setup中:
+在Salesforce Setup中：
 
-1. 打开「应用程序管理器」
-2. 点击「新建Connected App」
-3. 输入基本信息:
+1. 打开“应用程序管理器”
+2. 点击“新建Connected App”
+3. 输入基本信息：
 
-   - Connected App名称: Fess Crawler
-   - API名称: Fess_Crawler
-   - 联系邮箱: your-email@example.com
+   - Connected App名称：Fess Crawler
+   - API名称：Fess_Crawler
+   - 联系邮箱：your-email@example.com
 
-4. 勾选「启用API（启用OAuth设置）」
+4. 勾选“启用API（启用OAuth设置）”
 
 2. OAuth Token认证设置（推荐）
 --------------------------------
 
-在OAuth设置中:
+在OAuth设置中：
 
-1. 勾选「使用数字签名」
+1. 勾选“使用数字签名”
 2. 上传证书（按照下面的步骤创建）
-3. 选择的OAuth范围:
+3. 选择的OAuth范围：
 
    - Full access (full)
    - Perform requests on your behalf at any time (refresh_token, offline_access)
 
-4. 点击「保存」
+4. 点击“保存”
 5. 复制Consumer Key
 
-创建证书:
+创建证书：
 
 ::
 
@@ -338,37 +340,36 @@ Salesforce Connected App设置
     # 确认私钥
     cat private_key.pem
 
-将证书（certificate.crt）上传到Salesforce，
-将私钥（private_key.pem）的内容设置到参数。
+将证书（certificate.crt）上传到Salesforce，将私钥（private_key.pem）的内容设置到参数。
 
 3. OAuth Password认证设置
 ---------------------------
 
-在OAuth设置中:
+在OAuth设置中：
 
-1. 回调URL: ``https://localhost`` （不会使用但必需）
-2. 选择的OAuth范围:
+1. 回调URL：``https://localhost`` （不会使用但必需）
+2. 选择的OAuth范围：
 
    - Full access (full)
    - Perform requests on your behalf at any time (refresh_token, offline_access)
 
-3. 点击「保存」
+3. 点击“保存”
 4. 复制Consumer Key和Consumer Secret
 
-获取安全令牌:
+获取安全令牌：
 
 1. 在Salesforce中打开个人设置
-2. 点击「重置我的安全令牌」
+2. 点击“重置我的安全令牌”
 3. 复制通过邮件发送的令牌
 
 4. 授权Connected App
 -----------------------------
 
-在「管理」→「管理Connected App」中:
+在“管理”→“管理Connected App”中：
 
 1. 选择创建的Connected App
-2. 点击「编辑」
-3. 将「允许的用户」更改为「管理员批准的用户已预先授权」
+2. 点击“编辑”
+3. 将“允许的用户”更改为“管理员批准的用户已预先授权”
 4. 分配配置文件或权限集
 
 自定义对象设置
@@ -377,13 +378,13 @@ Salesforce Connected App设置
 爬取自定义对象
 ------------------------------
 
-在参数中使用 ``custom`` 指定自定义对象名:
+在参数中使用 ``custom`` 指定自定义对象名：
 
 ::
 
     custom=FessObj,CustomProduct,ProjectTask
 
-各对象的字段映射:
+各对象的字段映射：
 
 ::
 
@@ -402,22 +403,22 @@ Salesforce Connected App设置
 - ``<对象名>.title`` - 用于标题的字段（单个字段）
 - ``<对象名>.contents`` - 用于内容的字段（可用逗号分隔指定多个）
 - ``<对象名>.descriptions`` - 用于描述的字段（可用逗号分隔指定多个）
-- ``<对象名>.thumbnail`` - 用于缩略图的字段（单个字段）
+- ``<对象名>.thumbnail`` - 用于缩略图的字段
 
 .. note::
 
-   标准对象的字段映射中，对象名称使用大写下划线命名（UPPER_SNAKE_CASE）
-   （即 `标准对象列表`_ 中「对象名称」列的值）
-   （例如: ``ACCOUNT.title=Name``、``DAND_B_COMPANY.title=Name``）。
-   自定义对象则直接使用API名称（例如: ``Product__c.title=Name``）。
+   标准对象的字段映射中，对象名称使用大写蛇形命名
+   （`标准对象列表`_ 中“对象名称”列的值）
+   （例如：``ACCOUNT.title=Name``、``DAND_B_COMPANY.title=Name``）。
+   自定义对象则直接使用API名称（例如：``Product__c.title=Name``）。
 
 使用示例
-======
+========
 
 爬取标准对象
 --------------------------
 
-参数:
+参数：
 
 ::
 
@@ -429,7 +430,7 @@ Salesforce Connected App设置
     number_of_threads=1
     ignore_error=true
 
-脚本:
+脚本：
 
 ::
 
@@ -443,7 +444,7 @@ Salesforce Connected App设置
 爬取自定义对象
 ------------------------------
 
-参数:
+参数：
 
 ::
 
@@ -460,7 +461,7 @@ Salesforce Connected App设置
     Contract__c.title=Contract_Name__c
     Contract__c.contents=Contract_Name__c,Terms__c,Notes__c
 
-脚本:
+脚本：
 
 ::
 
@@ -473,7 +474,7 @@ Salesforce Connected App设置
 爬取沙盒环境
 ---------------------
 
-参数:
+参数：
 
 ::
 
@@ -487,7 +488,7 @@ Salesforce Connected App设置
     number_of_threads=1
     ignore_error=true
 
-脚本:
+脚本：
 
 ::
 
@@ -502,24 +503,24 @@ Salesforce Connected App设置
 认证错误
 ----------
 
-**症状**: ``Authentication failed`` 或 ``invalid_grant``
+**症状**：``Authentication failed`` 或 ``invalid_grant``
 
-**确认事项**:
+**确认事项**：
 
-1. OAuth Token认证时:
+1. OAuth Token认证时：
 
    - 确认Consumer Key是否正确
    - 确认私钥是否正确复制（换行是否为 ``\n``）
    - 确认证书是否已上传到Salesforce
    - 确认用户名是否正确
 
-2. OAuth Password认证时:
+2. OAuth Password认证时：
 
    - 确认Consumer Key和Consumer Secret是否正确
    - 确认安全令牌是否正确
-   - 确认是否没有将密码和安全令牌连接（需分别设置）
+   - 确认是否没有将密码和安全令牌拼接在一起（需分别设置）
 
-3. 通用:
+3. 通用：
 
    - 确认base_url是否正确（生产环境还是沙盒环境）
    - 确认Connected App是否已授权
@@ -527,9 +528,9 @@ Salesforce Connected App设置
 无法获取对象
 --------------------------
 
-**症状**: 爬取成功但对象数为0
+**症状**：爬取成功但对象数为0
 
-**确认事项**:
+**确认事项**：
 
 1. 确认用户是否有对象的读取权限
 2. 自定义对象时，确认对象名是否正确（API名称）
@@ -539,37 +540,37 @@ Salesforce Connected App设置
 自定义对象名称
 --------------------------
 
-确认自定义对象的API名称:
+确认自定义对象的API名称：
 
-1. 在Salesforce Setup中打开「对象管理器」
+1. 在Salesforce Setup中打开“对象管理器”
 2. 选择自定义对象
-3. 复制「API名称」（通常以 ``__c`` 结尾）
+3. 复制“API名称”（通常以 ``__c`` 结尾）
 
-示例:
+示例：
 
-- 显示标签: Product
-- API名称: Product__c （使用这个）
+- 显示标签：Product
+- API名称：Product__c （使用这个）
 
 确认字段名
 ------------------
 
-确认自定义字段的API名称:
+确认自定义字段的API名称：
 
-1. 打开对象的「字段和关系」
+1. 打开对象的“字段和关系”
 2. 选择自定义字段
-3. 复制「字段名称」（通常以 ``__c`` 结尾）
+3. 复制“字段名称”（通常以 ``__c`` 结尾）
 
-示例:
+示例：
 
-- 字段显示标签: Product Description
-- 字段名称: Product_Description__c （使用这个）
+- 字段显示标签：Product Description
+- 字段名称：Product_Description__c （使用这个）
 
 API速率限制
 -------------
 
-**症状**: ``REQUEST_LIMIT_EXCEEDED``
+**症状**：``REQUEST_LIMIT_EXCEEDED``
 
-**解决方法**:
+**解决方法**：
 
 1. 减少 ``number_of_threads``\ （设置为1）
 2. 增加爬取间隔
@@ -579,9 +580,9 @@ API速率限制
 有大量数据的情况
 ----------------------
 
-**症状**: 爬取耗时长或超时
+**症状**：爬取耗时长或超时
 
-**解决方法**:
+**解决方法**：
 
 1. 将对象分割到多个数据存储
 2. 调整 ``number_of_threads``\ （2~4左右）
@@ -591,11 +592,11 @@ API速率限制
 私钥格式错误
 --------------------------
 
-**症状**: ``Invalid private key format``
+**症状**：``Invalid private key format``
 
-**解决方法**:
+**解决方法**：
 
-确认私钥的换行是否正确为 ``\n``:
+确认私钥的换行是否正确为 ``\n``：
 
 ::
 
@@ -612,7 +613,7 @@ API速率限制
 
 - :doc:`ds-overview` - 数据存储连接器概述
 - :doc:`ds-database` - 数据库连接器
-- :doc:`../../admin/dataconfig-guide` - 数据存储配置指南
+- :doc:`../../admin/dataconfig-guide` - 数据存储设置指南
 - `Salesforce REST API <https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/>`_
 - `Salesforce OAuth 2.0 JWT Bearer Flow <https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_jwt_flow.htm>`_
 - `Salesforce Connected Apps <https://help.salesforce.com/s/articleView?id=sf.connected_app_overview.htm>`_

@@ -5,10 +5,9 @@ LDAP集成指南
 概述
 ====
 
-|Fess| 支持与LDAP（轻量级目录访问协议）服务器集成，
-可以实现企业环境中的认证和用户管理。
+|Fess| 支持与LDAP（轻量级目录访问协议）服务器集成，可以实现企业环境中的认证和用户管理。
 
-通过LDAP集成可以实现:
+通过LDAP集成可以实现：
 
 - 使用Active Directory或OpenLDAP进行用户认证（登录）
 - 基于组和角色的访问控制
@@ -17,7 +16,7 @@ LDAP集成指南
 支持的LDAP服务器
 ================
 
-|Fess| 支持与以下LDAP服务器集成:
+|Fess| 支持与以下LDAP服务器集成：
 
 - Microsoft Active Directory
 - OpenLDAP
@@ -39,26 +38,20 @@ LDAP集成指南
 
 连接与认证设置（管理界面 / ``system.properties``）
    与LDAP服务器的连接及登录认证相关的设置。
-   可通过管理界面 **"系统 > 通用"** 页面中的"LDAP"部分进行设置，
-   保存至 ``app/WEB-INF/conf/system.properties``\ 。
+   可通过管理界面 **“系统 > 通用”** 页面中的“LDAP”部分进行设置，保存至 ``app/WEB-INF/conf/system.properties``\ 。
 
 LDAP管理功能与行为设置（``fess_config.properties``）
-   通过管理界面管理LDAP用户/角色/组的功能，
-   以及角色解析等行为相关的设置。这些设置在
-   ``app/WEB-INF/classes/fess_config.properties`` 中定义，
-   如需更改值请编辑此文件。
+   通过管理界面管理LDAP用户/角色/组的功能，以及角色解析等行为相关的设置。这些设置在 ``app/WEB-INF/classes/fess_config.properties`` 中定义，如需更改值请编辑此文件。
 
 .. note::
 
-   仅使用登录认证时，只需"连接与认证设置"即可运行。
-   "LDAP管理功能"（``ldap.admin.enabled``）仅在需要通过管理界面
-   对LDAP端的用户/角色/组进行创建、更新、删除时才需要启用。
+   仅使用登录认证时，只需“连接与认证设置”即可运行。
+   “LDAP管理功能”（``ldap.admin.enabled``）仅在需要通过管理界面对LDAP端的用户/角色/组进行创建、更新、删除时才需要启用。
 
 连接与认证设置
 ==============
 
-这些设置可通过管理界面"系统 > 通用"的LDAP部分进行配置，
-保存至 ``app/WEB-INF/conf/system.properties``\ 。也可以直接编辑该文件。
+这些设置可通过管理界面“系统 > 通用”的LDAP部分进行配置，保存至 ``app/WEB-INF/conf/system.properties``\ 。也可以直接编辑该文件。
 
 .. list-table:: 连接与认证属性
    :header-rows: 1
@@ -69,13 +62,13 @@ LDAP管理功能与行为设置（``fess_config.properties``）
      - 说明
    * - ``ldap.provider.url``
      - （无）
-     - LDAP服务器的URL。例: ``ldap://ldap.example.com:389``\ 。使用LDAPS时为 ``ldaps://ldap.example.com:636``\ 。用空格分隔指定多个URL时可实现故障转移。
+     - LDAP服务器的URL。例： ``ldap://ldap.example.com:389``\ 。使用LDAPS时为 ``ldaps://ldap.example.com:636``\ 。用空格分隔指定多个URL时可实现故障转移。
    * - ``ldap.base.dn``
      - （无）
-     - LDAP搜索的基础DN。例: ``dc=example,dc=com``
+     - LDAP搜索的基础DN。例： ``dc=example,dc=com``
    * - ``ldap.security.principal``
      - （无）
-     - 用户认证（绑定）所使用的DN模板。\ ``%s`` 将被替换为用户名。例: ``uid=%s,ou=People,dc=example,dc=com``
+     - 用户认证（绑定）所使用的DN模板。\ ``%s`` 将被替换为用户名。例： ``uid=%s,ou=People,dc=example,dc=com``
    * - ``ldap.security.authentication``
      - ``simple``
      - LDAP认证方式（JNDI的 ``java.naming.security.authentication``）。通常使用 ``simple``\ 。
@@ -84,21 +77,21 @@ LDAP管理功能与行为设置（``fess_config.properties``）
      - JNDI初始上下文工厂类。通常无需更改。
    * - ``ldap.admin.security.principal``
      - （无）
-     - 用于LDAP搜索的服务账号绑定DN。例: ``cn=fess,ou=services,dc=example,dc=com``
+     - 用于LDAP搜索的服务账号绑定DN。例： ``cn=fess,ou=services,dc=example,dc=com``
    * - ``ldap.admin.security.credentials``
      - （无）
      - 上述服务账号的密码。
    * - ``ldap.account.filter``
      - （无）
-     - 解析用户角色时，用于搜索用户条目的过滤器。\ ``%s`` 将被替换为用户名。例: ``uid=%s``
+     - 解析用户角色时，用于搜索用户条目的过滤器。\ ``%s`` 将被替换为用户名。例： ``uid=%s``
    * - ``ldap.group.filter``
      - （空）
-     - 解析组时使用的搜索过滤器。\ ``%s`` 将被替换为用户的DN等。例: ``(member=%s)``
+     - 解析组时使用的搜索过滤器。\ ``%s`` 将被替换为用户的DN等。例： ``(member=%s)``
    * - ``ldap.memberof.attribute``
      - ``memberOf``
      - 表示组成员关系的属性名。用于在Active Directory或具有该属性的服务器上解析角色。
 
-设置示例（直接编辑 ``system.properties`` 时）:
+设置示例（直接编辑 ``system.properties`` 时）：
 
 ::
 
@@ -122,8 +115,7 @@ LDAP管理功能与行为设置（``fess_config.properties``）
 .. note::
 
    ``%s`` 占位符由Java的 ``String.format()`` 处理。
-   ``ldap.security.principal``、``ldap.account.filter``、``ldap.group.filter`` 以及
-   各管理用过滤器均使用 ``%s`` 格式（而非 ``{0}`` 格式）。
+   ``ldap.security.principal``、``ldap.account.filter``、``ldap.group.filter`` 以及各管理用过滤器均使用 ``%s`` 格式（而非 ``{0}`` 格式）。
    另外，传递给过滤器的用户名会由 |Fess| 内部自动转义，以防止LDAP注入攻击。
 
 LDAP管理功能与行为设置
@@ -250,8 +242,7 @@ LDAP 的角色 OU 与嵌套组
 ``authentication.admin.users`` 中列出的名称由 |Fess| 为自身保留。在SSO中它们作为阻止列表：
 ``SpnegoAuthenticator`` 不会为匹配的名称解析凭据，表单登录也不会将该名称交给LDAP。
 
-目录不区分账户名称的大小写——Active Directory 对任何写法都会签发票据——因此按完全一致比较时，
-同一账户只要改变大小写就能登录。``authentication.admin.users.ignore.case`` 决定比较方式。
+目录不区分账号名称的大小写——Active Directory 对任何写法都会签发票据——因此按完全一致比较时，同一账号只要改变大小写就能登录。``authentication.admin.users.ignore.case`` 决定比较方式。
 
 .. list-table:: 保留名称的比较
    :header-rows: 1
@@ -268,14 +259,14 @@ LDAP 的角色 OU 与嵌套组
      - 保留名称的比较方式。``auto`` 仅在设置了 ``ldap.provider.url`` 时忽略大小写，未设置时按完全一致比较。``true`` 与 ``false`` 直接指定。
 
 .. note::
-   在设置了 ``ldap.provider.url`` 的配置中，``auto`` 会忽略大小写。此时，目录中仅大小写与保留名称不同的账户将无法登录，也不再从管理界面同步到目录。若需按完全一致比较，请设置 ``authentication.admin.users.ignore.case=false``。
+   在设置了 ``ldap.provider.url`` 的配置中，``auto`` 会忽略大小写。此时，目录中仅大小写与保留名称不同的账号将无法登录，也不再从管理界面同步到目录。若需按完全一致比较，请设置 ``authentication.admin.users.ignore.case=false``。
 
 .. _local-username-policy:
 
 本地用户名策略
 --------------
 
-|Fess| 对本地用户（用户管理页面中的用户，不包括 LDAP 或 SSO 用户）的名称按输入原样进行比较。 ``Alice`` 、 ``alice`` 和 ``ＡＬＩＣＥ`` （全角字母）是三个用户，各有自己的登录。 ``authentication.local.username.policy`` 决定创建或重命名本地用户时，是否也拒绝与其他用户的名称仅在大小写、字符宽度或 Unicode 组合方式上不同的名称。
+|Fess| 对本地用户（用户管理界面中的用户，不包括 LDAP 或 SSO 用户）的名称按输入原样进行比较。 ``Alice`` 、 ``alice`` 和 ``ＡＬＩＣＥ`` （全角字母）是三个用户，各有自己的登录。 ``authentication.local.username.policy`` 决定创建或重命名本地用户时，是否也拒绝与其他用户的名称仅在大小写、字符宽度或 Unicode 组合方式上不同的名称。
 
 .. list-table:: 本地用户名策略
    :header-rows: 1
@@ -288,7 +279,7 @@ LDAP 的角色 OU 与嵌套组
      - ``preserved``
      - ``preserved`` 与 15.9 相同，按输入原样比较名称。 ``mapped`` 会拒绝经过映射（见下文）后与其他用户的名称相同的新名称或重命名后的名称。该值的比较不区分大小写。未知的值按 ``preserved`` 处理，并记录一次警告。
 
-使用 ``mapped`` 时，在用户管理页面或通过 Admin API（ ``/api/admin/user/setting`` 的 ``POST`` 和 ``PUT`` ）创建或重命名用户，在以下两种情况下会被拒绝：
+使用 ``mapped`` 时，在用户管理界面或通过 Admin API（ ``/api/admin/user/setting`` 的 ``POST`` 和 ``PUT`` ）创建或重命名用户，在以下两种情况下会被拒绝：
 
 - 映射后的名称与其他用户映射后的名称相同。映射与 RFC 8265 的 ``UsernameCaseMapped`` 相同：全角形式和半角形式（如半角片假名）以及表意文字空格被替换为其分解映射，使用根区域设置转换为小写，结果转换为 Unicode 规范化形式 C（不是 NFKC）。 ``Alice`` 、 ``alice`` 和 ``ＡＬＩＣＥ`` 映射后是同一个名称。
 - 名称是 ``authentication.admin.users`` 中某个条目的另一种写法（见上文）。 ``admin`` 因为就是条目本身的写法，所以仍可重新创建，而 ``Admin`` 、 ``ADMIN`` 和全角写法会被拒绝。
@@ -305,7 +296,7 @@ LDAP 的角色 OU 与嵌套组
 --------
 
 LDAP属性与 |Fess| 用户属性的对应关系通过 ``ldap.attr.*`` 属性定义。
-通常无需更改，但在模式不同时可进行调整。典型示例:
+通常无需更改，但在模式不同时可进行调整。典型示例：
 
 ::
 
@@ -317,8 +308,7 @@ LDAP属性与 |Fess| 用户属性的对应关系通过 ``ldap.attr.*`` 属性定
 
 .. note::
 
-   ``ldap.attr.state`` 映射到 ``st``，``ldap.attr.city`` 映射到 ``l`` 等，
-   存在属性名与LDAP属性名不一致的情况。
+   ``ldap.attr.state`` 映射到 ``st``，``ldap.attr.city`` 映射到 ``l`` 等，存在属性名与LDAP属性名不一致的情况。
    完整列表请参考 ``fess_config.properties`` 中以 ``ldap.attr.`` 开头的行。
 
 Active Directory设置
@@ -347,7 +337,7 @@ Active Directory设置
     # 组过滤器
     ldap.group.filter=(member=%s)
 
-如需解析嵌套组（嵌套组），可使用Active Directory特有的
+如需解析嵌套组，可使用Active Directory特有的
 ``LDAP_MATCHING_RULE_IN_CHAIN``\ 。
 
 ::
@@ -379,8 +369,7 @@ OpenLDAP设置
 
 .. note::
 
-   标准OpenLDAP不具有 ``memberOf`` 属性，
-   因此使用 ``ldap.group.filter`` 解析组。
+   标准OpenLDAP不具有 ``memberOf`` 属性，因此使用 ``ldap.group.filter`` 解析组。
    若已启用 ``memberof`` overlay，也可使用 ``ldap.memberof.attribute``\ 。
 
 安全设置
@@ -389,14 +378,14 @@ OpenLDAP设置
 LDAPS（SSL/TLS）
 ----------------
 
-使用加密连接:
+使用加密连接：
 
 ::
 
     # 使用LDAPS
     ldap.provider.url=ldaps://ldap.example.com:636
 
-使用自签名证书时，将证书导入Java truststore:
+使用自签名证书时，将证书导入Java truststore：
 
 ::
 
@@ -413,8 +402,7 @@ LDAPS（SSL/TLS）
 故障转移
 ========
 
-如需对多个LDAP服务器进行故障转移，在 ``ldap.provider.url`` 中
-用空格分隔指定多个URL。
+如需对多个LDAP服务器进行故障转移，在 ``ldap.provider.url`` 中用空格分隔指定多个URL。
 
 ::
 
@@ -426,9 +414,9 @@ LDAPS（SSL/TLS）
 连接错误
 --------
 
-**症状**: LDAP连接失败
+**症状**：LDAP连接失败
 
-**确认事项**:
+**确认事项**：
 
 1. LDAP服务器是否已启动
 2. 防火墙是否开放端口（389或636）
@@ -438,9 +426,9 @@ LDAPS（SSL/TLS）
 认证错误
 --------
 
-**症状**: 用户认证失败
+**症状**：用户认证失败
 
-**确认事项**:
+**确认事项**：
 
 1. ``ldap.security.principal`` 的模板是否正确（是否包含 ``%s``）
 2. 用户是否存在于指定基础DN内
@@ -449,9 +437,9 @@ LDAPS（SSL/TLS）
 无法获取组/角色
 ---------------
 
-**症状**: 无法获取用户的组或角色
+**症状**：无法获取用户的组或角色
 
-**确认事项**:
+**确认事项**：
 
 1. ``ldap.group.filter`` 是否正确
 2. ``ldap.memberof.attribute`` 是否正确（Active Directory时）
@@ -461,9 +449,9 @@ LDAPS（SSL/TLS）
 无法通过管理界面管理用户
 ------------------------
 
-**症状**: 无法通过管理界面创建、编辑、删除LDAP用户
+**症状**：无法通过管理界面创建、编辑、删除LDAP用户
 
-**确认事项**:
+**确认事项**：
 
 1. ``ldap.admin.enabled`` 是否设置为 ``true``
 2. ``ldap.admin.user.base.dn`` 等管理用基础DN是否正确

@@ -11,7 +11,7 @@
 
 .. tip::
 
-   首次启动之前，请运行 ``bin/fess-setup init``，在 ``fess_config.properties`` 中设置 ``admin`` 用户的初始密码和加密密钥（``app.cipher.key``）。如果加密密钥仍是随附的值，|Fess| 会在启动时向 ``fess.log`` 输出警告。参见 :doc:`fess-setup` 和 :doc:`security`。
+   首次启动之前，请运行 ``bin/fess-setup init``，在 ``fess_config.properties`` 中设置 ``admin`` 用户的初始密码和加密密钥（``app.cipher.key``）。如果加密密钥仍是内置的值，|Fess| 会在启动时向 ``fess.log`` 输出警告。参见 :doc:`fess-setup` 和 :doc:`security`。
 
 启动方法
 ========
@@ -59,14 +59,14 @@ ZIP 版的情况
 
    启动可能需要几分钟。
    可以在 ``logs/`` 目录的日志文件中确认启动状态。``fess.log`` 记录 |Fess| 本身的消息，
-   ``server_0.log`` 记录内嵌 Tomcat 的消息（包括启动完成消息）。
+   ``server_0.log`` 记录内置 Tomcat 的消息（包括启动完成消息）。
 
 .. important::
 
    ZIP 版会在解压后的目录中写入内容（除 ``logs/`` 、 ``temp/`` 外，还有 ``app/WEB-INF/conf/system.properties`` 等）。请解压到运行 |Fess| 的用户所拥有的位置。解压到只读位置或其他用户所拥有的位置不在支持范围内。即使通过 ``FESS_LOG_PATH`` 和 ``FESS_TEMP_PATH`` 转移日志和临时文件的位置， ``system.properties`` 仍会写入解压目录，因此 |Fess| 会启动失败。无法写入的路径会显示在启动时的错误消息中。
 
 ZIP 版的情况（Windows）
----------------------
+-----------------------
 
 启动 OpenSearch
 ~~~~~~~~~~~~~~~~
@@ -91,7 +91,7 @@ ZIP 版的情况（Windows）
     C:\fess-15.11.0> bin\fess.bat
 
 RPM/DEB 版的情况 (chkconfig)
---------------------------
+----------------------------
 
 启动 OpenSearch::
 
@@ -106,7 +106,7 @@ RPM/DEB 版的情况 (chkconfig)
     $ sudo service fess status
 
 RPM/DEB 版的情况 (systemd)
-------------------------
+--------------------------
 
 启动 OpenSearch::
 
@@ -126,7 +126,7 @@ RPM/DEB 版的情况 (systemd)
     $ sudo systemctl enable fess.service
 
 Docker 版的情况
--------------
+---------------
 
 .. note::
 
@@ -158,7 +158,7 @@ Docker 版的情况
 
     http://localhost:8080/
 
-如果正常启动，会显示 Fess 的搜索页面。
+如果正常启动，会显示 Fess 的搜索界面。
 
 在命令行确认::
 
@@ -201,27 +201,25 @@ Docker 版::
 
 访问以下 URL 确认 Web 界面。
 
-搜索页面
+搜索界面
 --------
 
-**URL**: http://localhost:8080/
+**URL**：http://localhost:8080/
 
-显示 Fess 的搜索页面。初始状态下，由于未进行爬取配置，不会显示搜索结果。
+显示 Fess 的搜索界面。初始状态下，由于未进行爬取配置，不会显示搜索结果。
 
-搜索页面使用 |Fess| 内置的主题 ``bootstrap`` 。要更改其外观，
-可以在管理页面的「系统」→「主题」中或使用
-``bin/fess-setup install theme <name>`` （参见 :doc:`fess-setup` ）安装其他主题，
-也可以复制内置主题并修改副本（参见 :ref:`theme-customize-bundled` ）。
+搜索界面使用 |Fess| 内置的主题 ``bootstrap`` 。要更改其外观，可以在管理界面的“系统”→“主题”中或使用
+``bin/fess-setup install theme <name>`` （参见 :doc:`fess-setup` ）安装其他主题，也可以复制内置主题并修改副本（参见 :ref:`theme-customize-bundled` ）。
 
-管理页面
+管理界面
 --------
 
-**URL**: http://localhost:8080/admin
+**URL**：http://localhost:8080/admin
 
 默认管理员账号：
 
-- **用户名**: ``admin``
-- **密码**: ``admin``
+- **用户名**：``admin``
+- **密码**：``admin``
 
 .. warning::
 
@@ -233,19 +231,19 @@ Docker 版::
 初始设置
 ==============
 
-登录管理页面后，进行以下初始配置。
+登录管理界面后，进行以下初始配置。
 
 步骤 1: 更改管理员密码
 -------------------------------
 
 如果首次登录时已设置了新密码，可以跳过此步骤。
 
-1. 登录管理页面（http://localhost:8080/admin）
-2. 点击左侧菜单的「用户」→「用户」
+1. 登录管理界面（http://localhost:8080/admin）
+2. 点击左侧菜单的“用户”→“用户”
 3. 点击 ``admin`` 用户
-4. 在 [密码] 字段输入新密码
-5. 在 [密码 (确认)] 字段再次输入相同密码
-6. 点击 [更新] 按钮
+4. 在“密码”字段输入新密码
+5. 在“密码 (确认)”字段再次输入相同密码
+6. 点击“更新”按钮
 
 .. important::
 
@@ -263,32 +261,32 @@ Docker 版::
 
 创建要爬取的网站或文件系统的配置。
 
-1. 点击左侧菜单的「爬虫」→「网页」
-2. 点击「新建」按钮
+1. 点击左侧菜单的“爬虫”→“Web”
+2. 点击“新建”按钮
 3. 输入必要信息：
 
-   - **名称**: 爬取配置的名称（例：公司网站）
-   - **URL**: 要爬取的目标 URL（例：https://www.example.com/）。如需指定多个 URL，请每行输入一个 URL
-   - **最大访问数**: 爬取文档数的上限（可选）
-   - **间隔**: 各次访问之间的等待时间（毫秒；默认值：``10000``）
+   - **名称**：爬取配置的名称（例：公司网站）
+   - **URL**：要爬取的目标 URL（例：https://www.example.com/）。如需指定多个 URL，请每行输入一个 URL
+   - **最大访问数**：爬取文档数的上限（可选）
+   - **间隔**：各次访问之间的等待时间（毫秒；默认值：``10000``）
 
    .. note::
 
       其他项目（如用户代理、线程数、深度等）留空时将使用默认值。
 
-4. 点击「创建」按钮
+4. 点击“创建”按钮
 
 步骤 3: 执行爬取
 -----------------------
 
-1. 点击左侧菜单的 [系统] → [调度器]
-2. 打开 [Default Crawler] 作业，点击「立即开始」按钮
+1. 点击左侧菜单的“系统”→“调度器”
+2. 打开“Default Crawler”作业，点击“立即开始”按钮
 3. 等待爬取完成（可在仪表板查看进度）
 
 步骤 4: 确认搜索
 -------------------
 
-1. 访问搜索页面（http://localhost:8080/）
+1. 访问搜索界面（http://localhost:8080/）
 2. 输入搜索关键词
 3. 确认显示搜索结果
 
@@ -333,7 +331,7 @@ ZIP 版请编辑 ``bin/fess.in.sh``，RPM 版请编辑 ``/etc/sysconfig/fess``�
      - JVM 堆新生代的大小（``-Xmn``），例如 ``256m``。未设置时由 JVM 决定。
    * - ``FESS_TEMP_PATH``
      - |Fess| 目录下的 ``temp``\ （RPM/DEB 版为 ``/var/tmp/fess``）
-     - 存放临时文件的目录，包括内嵌 Tomcat 的工作目录。运行 |Fess| 的用户必须对其有写入权限。
+     - 存放临时文件的目录，包括内置 Tomcat 的工作目录。运行 |Fess| 的用户必须对其有写入权限。
    * - ``FESS_CONF_PATH``
      - （未设置）\ （RPM/DEB 版为 ``/etc/fess``）
      - 存放配置文件的目录。 ``bin/fess`` 会将该目录添加到类路径开头，并以 ``-Dfess.conf.path`` 传递给 |Fess|\ 。对于 ``lib/classes`` 中的 ``tomcat_config.properties`` 等文件，优先使用该目录中的文件。但在 ZIP 版中，Web 应用程序会先读取 ``app/WEB-INF/classes`` 中的文件，因此放在该目录中的 ``fess_config.properties`` 无法覆盖 ``app/WEB-INF/classes`` 中 ``fess_config.properties`` 的值（爬虫等子进程会先于 ``WEB-INF/classes`` 读取该目录）。在 ZIP 版中要修改 ``fess_config.properties`` 时，请编辑 ``app/WEB-INF/classes`` 中的文件。RPM/DEB 版不会在 ``app/WEB-INF/classes`` 中放置 ``fess_config.properties``\ ，只使用 ``/etc/fess`` 中的文件。
@@ -346,13 +344,13 @@ ZIP 版请编辑 ``bin/fess.in.sh``，RPM 版请编辑 ``/etc/sysconfig/fess``�
 
 .. note::
 
-   Windows ZIP 版的 ``bin\fess.in.bat`` 读取的环境变量，除了这些环境变量中的
-   ``FESS_HEAP_SIZE``、``FESS_HEAP_NEWSIZE``、``FESS_USE_IPV4`` 和 ``FESS_USE_GC_LOGGING`` 之外，
-   还有表中没有列出的以下环境变量。
+   ZIP 版（Windows）的 ``bin\fess.in.bat`` 读取的环境变量，是上表中的
+   ``FESS_HEAP_SIZE``、``FESS_HEAP_NEWSIZE``、``FESS_USE_IPV4`` 和 ``FESS_USE_GC_LOGGING``，
+   以及表中没有列出的以下环境变量。
 
    - ``FESS_MIN_MEM``、``FESS_MAX_MEM``：分别指定最小和最大堆大小（设置了 ``FESS_HEAP_SIZE`` 时将被忽略）。
    - ``FESS_DIRECT_SIZE``：直接内存的上限（``-XX:MaxDirectMemorySize``）。
-   - ``FESS_DICTIONARY_PATH``：OpenSearch 的词典目录，须与其 ``configsync.config_path`` 一致。``dictionary/`` 指向该 OpenSearch 的 ``config\dictionary`` 目录，在此变量未设置且 ``opensearch\`` 中恰好有一个通过 ``bin\fess-setup`` 安装的 OpenSearch 时，``bin\fess.in.bat`` 会设置该值。
+   - ``FESS_DICTIONARY_PATH``：OpenSearch 的词典目录，对应其 ``configsync.config_path``。``dictionary/`` 指向该 OpenSearch 的 ``config\dictionary`` 目录，在此变量未设置且 ``opensearch\`` 中恰好有一个通过 ``bin\fess-setup`` 安装的 OpenSearch 时，``bin\fess.in.bat`` 会设置该值。
    - ``FESS_PROXY_HOST``、``FESS_PROXY_PORT``、``FESS_NON_PROXY_HOSTS``：代理设置。
    - ``FESS_JAVA_OPTS``：``fess.in.bat`` 会将 JVM 选项追加到已设置的值之后。
    - ``PLAYWRIGHT_NODEJS_PATH``：Playwright 插件使用的 Node.js 可执行文件。
@@ -366,11 +364,11 @@ ZIP 版请编辑 ``bin/fess.in.sh``，RPM 版请编辑 ``/etc/sysconfig/fess``�
 
 为了通过邮件接收故障通知等消息，请配置 SMTP 服务器和通知收件人地址。
 
-1. 在 ``fess_env_web.properties`` 和 ``fess_env_crawler.properties`` 中，通过 ``mail.smtp.server.main.host.and.port``\ （默认值：``localhost:25``）指定 SMTP 服务器的主机名和端口。ZIP 包的这些文件位于 ``app/WEB-INF/classes/`` 中，RPM/DEB 包则位于 ``/etc/fess/`` 中。|Fess| Web 进程读取前者，发送爬取完成邮件的爬虫读取后者；不使用 ``fess_env.properties``\ 。更改后需要重启 |Fess|\ 。
-2. 在管理界面中，点击左侧菜单的 [系统] → [通用]。
-3. 在 [通知邮件] 字段输入收件人邮件地址。
-4. 点击 [更新] 按钮。
-5. 可使用 [发送测试邮件] 按钮验证邮件是否正常发送。
+1. 在 ``fess_env_web.properties`` 和 ``fess_env_crawler.properties`` 中，通过 ``mail.smtp.server.main.host.and.port``\ （默认值：``localhost:25``）指定 SMTP 服务器的主机名和端口。ZIP 版的这些文件位于 ``app/WEB-INF/classes/`` 中，RPM/DEB 版则位于 ``/etc/fess/`` 中。|Fess| Web 进程读取前者，发送爬取完成邮件的爬虫读取后者；不使用 ``fess_env.properties``\ 。更改后需要重启 |Fess|\ 。
+2. 在管理界面中，点击左侧菜单的“系统”→“通用”。
+3. 在“通知邮件”字段输入收件人邮件地址。
+4. 点击“更新”按钮。
+5. 可使用“发送测试邮件”按钮验证邮件是否正常发送。
 
 时区设置
 ----------------
@@ -385,7 +383,7 @@ ZIP 版请编辑 ``bin/fess.in.sh``，RPM 版请编辑 ``/etc/sysconfig/fess``�
 
 |Fess| 的整体日志级别可通过 ``FESS_LOG_LEVEL`` 环境变量更改（默认值：``warn``）。
 如需对各个日志记录器进行精细控制，请编辑配置文件 ``app/WEB-INF/classes/log4j2.xml``\ 。
-爬取、suggest 和缩略图生成作为独立进程运行，因此请分别在 ``app/WEB-INF/env/{crawler,suggest,thumbnail}/resources/log4j2.xml`` 中配置各自的日志级别。
+爬取、建议和缩略图生成作为独立进程运行，因此请分别在 ``app/WEB-INF/env/{crawler,suggest,thumbnail}/resources/log4j2.xml`` 中配置各自的日志级别。
 
 详情请参阅 :doc:`../admin/index`。
 
@@ -411,7 +409,7 @@ ZIP 版的情况
     $ kill <PID>
 
 RPM/DEB 版的情况 (chkconfig)
---------------------------
+----------------------------
 
 停止 Fess::
 
@@ -422,7 +420,7 @@ RPM/DEB 版的情况 (chkconfig)
     $ sudo service opensearch stop
 
 RPM/DEB 版的情况 (systemd)
-------------------------
+--------------------------
 
 停止 Fess::
 
@@ -433,7 +431,7 @@ RPM/DEB 版的情况 (systemd)
     $ sudo systemctl stop opensearch.service
 
 Docker 版的情况
--------------
+---------------
 
 停止容器::
 
@@ -457,7 +455,7 @@ ZIP 版的情况
 先停止后启动。
 
 RPM/DEB 版的情况
---------------
+----------------
 
 chkconfig::
 
@@ -468,7 +466,7 @@ systemd::
     $ sudo systemctl restart fess.service
 
 Docker 版的情况
--------------
+---------------
 
 ::
 
@@ -478,7 +476,7 @@ Docker 版的情况
 ====================
 
 无法启动的情况
-------------
+--------------
 
 1. **确认 OpenSearch 是否启动**
 

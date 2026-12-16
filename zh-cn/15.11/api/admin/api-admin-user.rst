@@ -8,13 +8,13 @@ User API
 User API是用于管理 |Fess| 用户账户的REST API。
 您可以创建、获取、更新、删除用户，以及分配角色和组。
 
-这是一个管理用API，使用时需要通过管理员访问令牌进行认证。
-有关认证方式和公共规格，请参阅 :doc:`api-admin-overview`。
+本API是管理用API，使用时需要通过管理用访问令牌进行认证。
+有关认证方式和通用规范，请参阅 :doc:`api-admin-overview`。
 
 所有响应均包装在 ``response`` 对象中，并包含以下公共字段：
 
 - ``version`` ：|Fess| 产品版本字符串。
-- ``status`` ：处理结果状态码（``0`` =成功，``1`` =请求错误，``2`` =系统错误，``3`` =未授权，``9`` =失败）。
+- ``status`` ：处理结果状态码（``0`` =成功，``1`` =请求错误，``2`` =系统错误，``3`` =认证错误，``9`` =失败）。
 
 基础URL
 =======
@@ -220,13 +220,13 @@ User API是用于管理 |Fess| 用户账户的REST API。
 
 .. note::
 
-   ``roles`` 和 ``groups`` 中请指定 ID，而不是名称。不存在的 ID（包括角色名、组名）会被以 ``400`` 拒绝。ID 可通过 ``GET /api/admin/role/settings`` 和 ``GET /api/admin/group/settings`` 返回的 ``id`` 确认。在管理界面或通过 API 创建的角色、组的 ID，是将名称进行 Base64 URL 编码后的值（例如默认存在的角色 ``admin`` 为 ``YWRtaW4=`` ， ``guest`` 为 ``Z3Vlc3Q=`` ）。
+   ``roles`` 和 ``groups`` 中请指定 ID，而不是名称。不存在的 ID（包括角色名、组名）会返回 ``400`` 。ID 可通过 ``GET /api/admin/role/settings`` 和 ``GET /api/admin/group/settings`` 返回的 ``id`` 确认。在管理界面或通过 API 创建的角色、组的 ID，是将名称进行 Base64 URL 编码后的值（例如默认存在的角色 ``admin`` 为 ``YWRtaW4=`` ， ``guest`` 为 ``Z3Vlc3Q=`` ）。
 
 .. note::
 
-   密码会进行与管理界面相同的验证。创建时省略 ``password``、指定了与 ``password`` 不一致的 ``confirm_password`` （ ``confirm_password`` 可以省略），或密码违反密码策略（ ``fess_config.properties`` 中的 ``password.min.length`` （默认值 ``8`` ）、 ``password.max.length`` 、 ``password.require.*`` 、 ``password.invalid.admin.passwords`` ）时，都会被以 ``400`` 拒绝。
+   密码会进行与管理界面相同的验证。创建时省略 ``password``、指定了与 ``password`` 不一致的 ``confirm_password`` （ ``confirm_password`` 可以省略），或密码违反密码策略（ ``fess_config.properties`` 中的 ``password.min.length`` （默认值 ``8`` ）、 ``password.max.length`` 、 ``password.require.*`` 、 ``password.invalid.admin.passwords`` ）时，都会返回 ``400`` 。
 
-``attributes`` 的键为用户实体的属性名（源自LDAP的模式项目名）。
+``attributes`` 的键为用户实体的属性名（源自LDAP模式的字段名）。
 常用的键如下：
 
 - ``surname``、``givenName``、``displayName``、``mail``
@@ -239,8 +239,7 @@ User API是用于管理 |Fess| 用户账户的REST API。
 
 .. note::
 
-   创建时，用户ID（文档ID）会自动生成为用户名的Base64 URL编码值
-   （例如，用户名 ``admin`` 对应 ``YWRtaW4=``）。
+   创建时，用户ID（文档ID）会自动生成为用户名的Base64 URL编码值（例如，用户名 ``admin`` 对应 ``YWRtaW4=``）。
 
 响应
 ----
@@ -317,7 +316,7 @@ User API是用于管理 |Fess| 用户账户的REST API。
      - 确认密码
    * - ``attributes``
      - 否
-     - 属性映射（参见"创建用户"）
+     - 属性映射（参见“创建用户”）
    * - ``roles``
      - 否
      - 角色ID数组

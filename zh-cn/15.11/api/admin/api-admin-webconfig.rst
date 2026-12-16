@@ -5,8 +5,8 @@ WebConfig API
 概述
 ====
 
-WebConfig API是用于管理 |Fess| Web爬虫设置的API。
-可以操作爬虫目标URL、爬虫深度、排除模式等设置。
+WebConfig API是用于管理 |Fess| Web爬取设置的API。
+可以操作爬取目标URL、爬取深度、排除模式等设置。
 
 基础URL
 =======
@@ -32,21 +32,21 @@ WebConfig API是用于管理 |Fess| Web爬虫设置的API。
      - 说明
    * - GET
      - /settings
-     - 获取Web爬虫设置列表
+     - 获取Web爬取设置列表
    * - GET
      - /setting/{id}
-     - 获取Web爬虫设置
+     - 获取Web爬取设置
    * - POST
      - /setting
-     - 创建Web爬虫设置
+     - 创建Web爬取设置
    * - PUT
      - /setting
-     - 更新Web爬虫设置
+     - 更新Web爬取设置
    * - DELETE
      - /setting/{id}
-     - 删除Web爬虫设置
+     - 删除Web爬取设置
 
-获取Web爬虫设置列表
+获取Web爬取设置列表
 ====================
 
 请求
@@ -86,7 +86,7 @@ WebConfig API是用于管理 |Fess| Web爬虫设置的API。
    * - ``urls``
      - String
      - 否
-     - 按爬虫URL筛选
+     - 按爬取URL筛选
    * - ``description``
      - String
      - 否
@@ -129,7 +129,7 @@ WebConfig API是用于管理 |Fess| Web爬虫设置的API。
 
 ``total`` 表示符合条件的设置总数。
 
-获取Web爬虫设置
+获取Web爬取设置
 ===============
 
 请求
@@ -180,9 +180,9 @@ WebConfig API是用于管理 |Fess| Web爬虫设置的API。
 
    响应中包含在注册和更新时由服务器自动设置的 ``created_by`` 、 ``created_time`` 、
    ``updated_by`` 、 ``updated_time`` 、 ``version_no`` 字段。
-   ``version_no`` 在更新时为必填项（请参阅后述的"更新Web爬虫设置"）。
+   ``version_no`` 在更新时为必填项（请参阅后述的“更新Web爬取设置”）。
 
-创建Web爬虫设置
+创建Web爬取设置
 ===============
 
 请求
@@ -230,13 +230,13 @@ WebConfig API是用于管理 |Fess| Web爬虫设置的API。
      - 设置说明（最多1000个字符）
    * - ``urls``
      - 是
-     - 爬虫起始URL（多个URL用换行符分隔）。使用 ``http:`` 或 ``https:`` 协议指定
+     - 爬取起始URL（多个URL用换行符分隔）。使用 ``http:`` 或 ``https:`` 协议指定
    * - ``included_urls``
      - 否
-     - 爬虫目标URL的正则表达式模式
+     - 爬取目标URL的正则表达式模式
    * - ``excluded_urls``
      - 否
-     - 排除爬虫URL的正则表达式模式
+     - 排除爬取URL的正则表达式模式
    * - ``included_doc_urls``
      - 否
      - 索引目标URL的正则表达式模式
@@ -248,7 +248,7 @@ WebConfig API是用于管理 |Fess| Web爬虫设置的API。
      - 附加配置参数（ ``key=value`` 格式，每行一项）
    * - ``depth``
      - 否
-     - 爬虫深度（0以上）
+     - 爬取深度（0以上）
    * - ``max_access_count``
      - 否
      - 最大访问数（0以上）
@@ -279,8 +279,7 @@ WebConfig API是用于管理 |Fess| Web爬虫设置的API。
 
 .. note::
 
-   ``created_by`` 、 ``created_time`` 、 ``updated_by`` 、 ``updated_time`` 等审计字段
-   由服务器自动设置，无需在请求体中指定。
+   ``created_by`` 、 ``created_time`` 、 ``updated_by`` 、 ``updated_time`` 等审计字段由服务器自动设置，无需在请求体中指定。
 
 响应
 ----
@@ -295,7 +294,7 @@ WebConfig API是用于管理 |Fess| Web爬虫设置的API。
       }
     }
 
-更新Web爬虫设置
+更新Web爬取设置
 ===============
 
 请求
@@ -361,7 +360,7 @@ WebConfig API是用于管理 |Fess| Web爬虫设置的API。
       }
     }
 
-删除Web爬虫设置
+删除Web爬取设置
 ===============
 
 请求
@@ -407,7 +406,7 @@ URL模式示例
 使用示例
 ========
 
-企业网站爬虫设置
+企业网站爬取设置
 ----------------
 
 .. code-block:: bash
@@ -431,7 +430,7 @@ URL模式示例
            "permissions": "{role}guest"
          }'
 
-文档网站爬虫设置
+文档网站爬取设置
 ----------------
 
 .. code-block:: bash
@@ -457,6 +456,6 @@ URL模式示例
 ========
 
 - :doc:`api-admin-overview` - Admin API概述
-- :doc:`api-admin-fileconfig` - 文件爬虫设置API
+- :doc:`api-admin-fileconfig` - 文件爬取设置API
 - :doc:`api-admin-dataconfig` - 数据存储设置API
-- :doc:`../../admin/webconfig-guide` - Web爬虫设置指南
+- :doc:`../../admin/webconfig-guide` - Web爬取设置指南

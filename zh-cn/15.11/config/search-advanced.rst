@@ -1,6 +1,6 @@
-===========
+============
 搜索相关配置
-===========
+============
 
 以下说明的配置在 fess_config.properties 中指定。
 变更后需要重启 |Fess|\ 。
@@ -14,7 +14,7 @@
 
     query.boost.fuzzy.min.length=-1
 
-初始值为 ``4``\ 。模糊搜索的详细配置请参阅后文"关联度（提升值）的配置"。
+初始值为 ``4``\ 。模糊搜索的详细配置请参阅后文“关联度（提升值）的配置”。
 
 搜索超时值
 ==========
@@ -58,7 +58,7 @@
 指定精确统计命中数量的上限。
 初始值下，命中10,000条以上时会显示如下内容。
 
-``xxxxx 的搜索结果 约 10,000 条以上 1 - 10 条 (4.94 秒)``
+``xxxxx 的搜索结果 大约 10,000 条以上 1 - 10 条 (4.94 秒)``
 
 如需显示超过10,000条的精确命中数量，请指定更大的值。
 ::
@@ -133,10 +133,10 @@ OR搜索再搜索阈值
     bg=bg\n\
     ...
 
-前方一致搜索指定
+前缀匹配搜索设置
 ================
 
-当搜索词末尾带有 ``*`` 时（例如：``搜索*``），将该词作为前方一致查询进行搜索。
+当搜索词末尾带有 ``*`` 时（例如：``搜索*``），将该词作为前缀匹配查询进行搜索。
 初始值为 ``true``\ （启用）。指定 ``false`` 时，末尾带有 ``*`` 的词语将直接作为原文搜索。
 ::
 
@@ -146,7 +146,7 @@ OR搜索再搜索阈值
 ==========
 
 用此处指定的字符串分隔句子，实现自然的高亮显示。
-指定的字符串以u为起始分隔符，转换为Unicode字符。
+指定的字符串以u作为起始分隔符，用Unicode字符表示。
 ::
 
     query.highlight.terminal.chars=u0021u002Cu002Eu003Fu0589u061Fu06D4u0700u0701u0702u0964u104Au104Bu1362u1367u1368u166Eu1803u1809u203Cu203Du2047u2048u2049u3002uFE52uFE57uFF01uFF0EuFF1FuFF61
@@ -225,7 +225,7 @@ OR搜索再搜索阈值
 
 .. note::
 
-   ``query.additional.api.response.fields`` 只是将字段添加到允许输出到搜索 API（ ``/api/v2/search`` ）
+   ``query.additional.api.response.fields`` 只是将字段添加到允许输出到搜索 API（``/api/v2/search``）
    响应中的字段列表，仅靠它字段并不会出现在响应中。
    搜索 API 从搜索引擎获取与普通搜索相同的字段（包括 ``query.additional.response.fields`` 中的字段），
    然后只返回其中位于该列表中的字段。
@@ -280,13 +280,12 @@ OR搜索再搜索阈值
 将自定义字段用于分面、排序和范围搜索
 ------------------------------------
 
-由数据存储脚本或爬取配置添加的字段（例如 ``category`` 或 ``price`` ）在索引映射中没有定义。
+由数据存储脚本或爬取配置添加的字段（例如 ``category`` 或 ``price``）在索引映射中没有定义。
 OpenSearch 会根据该字段首次被索引的值来创建定义：
 
 - 字符串会成为 ``text`` 字段，并带有名为 ``<字段名>.keyword`` 的 ``keyword`` 子字段
   （超过 256 个字符的字符串不会存储在子字段中）。
-- 数值会成为数值字段：整数为 ``long`` 类型，小数为 ``float`` 类型。JavaScript 引擎会将所有数值
-  作为浮点数传递，因此用 ``parseInt`` 转换的值也会成为 ``float`` 类型。
+- 数值会成为数值字段：整数为 ``long`` 类型，小数为 ``float`` 类型。JavaScript 引擎会将所有数值作为浮点数传递，因此用 ``parseInt`` 转换的值也会成为 ``float`` 类型。
 
 不同用途需要使用对应的字段：
 
@@ -298,20 +297,19 @@ OpenSearch 会根据该字段首次被索引的值来创建定义：
      - 要使用的字段
      - 设置
    * - 分面
-     - ``<字段名>.keyword`` 。直接对 ``text`` 字段本身进行分面会返回 ``400`` 。
+     - ``<字段名>.keyword``。直接对 ``text`` 字段本身进行分面会返回 ``400``。
      - ``query.additional.facet.fields``
    * - 排序
-     - 数值（或日期）字段。排序值为 ``<字段名>.asc`` 或 ``<字段名>.desc`` ，因此无法对
-       ``<字段名>.keyword`` 这类包含点号的字段名进行排序；对 ``text`` 字段排序会返回 ``400`` 。
+     - 数值（或日期）字段。排序值为 ``<字段名>.asc`` 或 ``<字段名>.desc``，因此无法对
+       ``<字段名>.keyword`` 这类包含点号的字段名进行排序；对 ``text`` 字段排序会返回 ``400``。
      - ``query.additional.sort.fields``
    * - 范围搜索
      - 数值（或日期）字段。对字符串字段，边界值会按文本进行比较：
-       ``price:[1000 TO 5000]`` 也会匹配 ``120000`` ，且不会报错。
-     - ``query.additional.search.fields`` 。未列在其中的字段根本不会作为范围进行搜索。
+       ``price:[1000 TO 5000]`` 也会匹配 ``120000``，且不会报错。
+     - ``query.additional.search.fields``。未列在其中的字段根本不会作为范围进行搜索。
 
-从 CSV、JSON 或数据库读取的值，除非在脚本中进行转换，否则都是字符串，因此请转换要用于排序或
-范围搜索的值。使用 JavaScript 引擎（在 15.9 中创建的数据存储配置的默认引擎，
-``script_type=javascript`` ）时::
+从 CSV、JSON 或数据库读取的值，除非在脚本中进行转换，否则都是字符串，因此请转换要用于排序或范围搜索的值。使用 JavaScript 引擎（在 15.9 中创建的数据存储配置的默认引擎，
+``script_type=javascript``）时::
 
     url="https://example.com/product/" + id
     title=name
@@ -319,9 +317,7 @@ OpenSearch 会根据该字段首次被索引的值来创建定义：
     category=category
     price=parseInt(price, 10)
 
-请在索引第一个包含数值字段的文档之前，在索引映射中定义该字段。否则自动创建的 ``float`` 类型只有
-约 7 位有效数字，大于 16,777,216 的整数可能会被舍入为相近的值。例如 ``price`` 为 ``20000001`` 的文档会
-匹配 ``price:[20000000 TO 20000000]``\ ，排序时也无法区分二者。整数请使用 ``long`` 类型，小数请使用
+请在索引第一个包含数值字段的文档之前，在索引映射中定义该字段。否则自动创建的 ``float`` 类型只有约 7 位有效数字，大于 16,777,216 的整数可能会被舍入为相近的值。例如 ``price`` 为 ``20000001`` 的文档会匹配 ``price:[20000000 TO 20000000]``\ ，排序时也无法区分二者。整数请使用 ``long`` 类型，小数请使用
 ``double`` 类型。
 
 1. 通过 ``fess.update`` 别名，将字段添加到当前的文档索引。
@@ -333,8 +329,7 @@ OpenSearch 会根据该字段首次被索引的值来创建定义：
 
 2. 将相同的定义也添加到安装目录中 ``app/WEB-INF/classes/fess_indices/fess/doc.json`` 的
    ``properties`` 下。这样 |Fess| 之后创建的文档索引（在空集群上首次启动时，以及在
-   :doc:`../admin/maintenance-guide` 中重新索引时）也会包含该定义。升级时 ``doc.json`` 会被替换为
-   新版本的文件，因此升级后请再次添加。
+   :doc:`../admin/maintenance-guide` 中重新索引时）也会包含该定义。升级时 ``doc.json`` 会被替换为新版本的文件，因此升级后请再次添加。
 
    ::
 
@@ -360,14 +355,13 @@ OpenSearch 会根据该字段首次被索引的值来创建定义：
 
 .. note::
 
-   字段的类型在首个包含该字段的文档被索引时即已确定，之后无法通过映射 API 更改。要更改已作为
-   字符串或 ``float`` 类型索引的字段的类型，请按上述第 2 步将定义添加到 ``doc.json``\ ，然后在
+   字段的类型在首个包含该字段的文档被索引时即已确定，之后无法通过映射 API 更改。要更改已作为字符串或 ``float`` 类型索引的字段的类型，请按上述第 2 步将定义添加到 ``doc.json``\ ，然后在
    :doc:`../admin/maintenance-guide` 中启用“更新别名”并执行重新索引。文档会被复制到根据
    ``doc.json`` 创建的新索引中。
 
 .. note::
 
-   |Fess| 内置的搜索界面（主题 ``bootstrap`` ）只显示 ``label`` 分面（以及
+   |Fess| 内置的搜索界面（主题 ``bootstrap``）只显示 ``label`` 分面（以及
    ``query.facet.queries`` 的分面查询），其排序菜单也只提供标准字段。其他字段的分面可通过 API
    或自己的主题使用。范围搜索以及在搜索框中写成 ``sort:price.desc`` 的排序，在搜索界面上同样可用。
 
@@ -375,9 +369,9 @@ OpenSearch 会根据该字段首次被索引的值来创建定义：
 ========================
 
 这是将每个分组的文档折叠为一条结果显示的collapse功能配置。
-按什么折叠，在管理界面的 [系统] > [常规] 中通过“折叠重复结果”选择（请参阅 :doc:`../admin/general-guide` ）。
-``minhash`` 使用 ``content_minhash_bits`` 字段折叠相似（近似重复）文档， ``host`` 折叠同一主机的文档， ``site`` 折叠同一站点的文档。
-``query.collapse.inner.hits.name`` 是折叠后的结果的响应键前缀（默认值为 ``collapsed_docs`` ），代表多个文档的结果带有 ``collapsed_docs_count`` 和 ``collapsed_docs_group`` ，
+按什么折叠，在管理界面的 [系统] > [通用] 中通过“折叠重复结果”选择（请参阅 :doc:`../admin/general-guide`）。
+``minhash`` 使用 ``content_minhash_bits`` 字段折叠相似（近似重复）文档，``host`` 折叠同一主机的文档。
+``query.collapse.inner.hits.name`` 是折叠后的结果的响应键前缀（默认值为 ``collapsed_docs``），代表多个文档的结果带有 ``collapsed_docs_count`` 和 ``collapsed_docs_group``，
 ``query.collapse.inner.hits.size`` 是每组获取的文档数量（``0`` 表示不获取），
 ``query.collapse.inner.hits.sorts`` 是获取这些文档时的排序条件，
 ``query.collapse.max.concurrent.group.results`` 是组获取时的最大并发请求数。
@@ -478,32 +472,32 @@ OpenSearch 会根据该字段首次被索引的值来创建定义：
 搜索结果可链接的 URL 协议
 =========================
 
-搜索结果的标题会链接到文档的 URL。 ``search.result.link.schemes`` 列出了搜索结果可以链接的 URL 协议（ ``:`` 之前的部分，例如 ``http`` ）。
-默认值为下面的列表，与 15.9 及更早版本中内置搜索界面（ ``bootstrap`` 主题）以固定列表允许的协议相同。
+搜索结果的标题会链接到文档的 URL。``search.result.link.schemes`` 列出了搜索结果可以链接的 URL 协议（``:`` 之前的部分，例如 ``http``）。
+默认值为下面的列表，与 15.9 及更早版本中内置搜索界面（``bootstrap`` 主题）以固定列表允许的协议相同。
 ::
 
     search.result.link.schemes=http,https,ftp,ftps,file,smb,smb1,storage,s3,gcs
 
-- 协议以逗号分隔，不带 ``:`` （如果写了 ``:`` 会被去掉）。每一项前后的空格会被去掉，并且不区分大小写（ ``HTTP`` 与 ``http`` 相同）。重复写的协议只算一次。
-- 值为空表示不允许任何协议。没有任何搜索结果会成为链接，并且对于 URL 带有协议的文档， ``/go/`` 返回 ``404`` 。
+- 协议以逗号分隔，不带 ``:`` （如果写了 ``:`` 会被去掉）。每一项前后的空格会被去掉，并且不区分大小写（``HTTP`` 与 ``http`` 相同）。重复写的协议只算一次。
+- 值为空表示不允许任何协议。没有任何搜索结果会成为链接，并且对于 URL 带有协议的文档，``/go/`` 返回 ``404``。
 - 不带协议的 URL（相对 URL）始终被 ``/go/`` 允许。
-- 该设置不在管理界面的「系统」→「常规」中，而是 ``fess_config.properties`` 的一个键。
+- 该设置不在管理界面的“系统”→“通用”中，而是 ``fess_config.properties`` 的一个键。
 
 该列表用于以下位置。
 
-- 内置搜索界面（ ``bootstrap`` 主题）通过 ``/api/v2/ui/config`` 的 ``result_link_schemes`` 获取该列表（参见 :doc:`../api/api-uiconfig` ）。URL 的协议不被允许的搜索结果不会成为链接。
-- ``/go/`` 会在应用「显示」路径映射之后检查 URL 的协议。对于不被允许的协议，它返回 ``404`` ，并向 ``fess.log`` 输出警告 ``The scheme of the redirect URL is not allowed by search.result.link.schemes`` 。
-- 管理界面「搜索」（「搜索列表」）中的标题链接使用同一个列表。
-- fess-themes 的 ``docsearch`` 主题也遵循 ``result_link_schemes`` 。其他一些主题保留自己固定的协议列表。对于这样的主题，更改此设置不会改变结果是否成为链接，请使用您所用的主题确认。
+- 内置搜索界面（``bootstrap`` 主题）通过 ``/api/v2/ui/config`` 的 ``result_link_schemes`` 获取该列表（参见 :doc:`../api/api-uiconfig`）。URL 的协议不被允许的搜索结果不会成为链接。
+- ``/go/`` 会在应用“显示”路径映射之后检查 URL 的协议。对于不被允许的协议，它返回 ``404``，并向 ``fess.log`` 输出警告 ``The scheme of the redirect URL is not allowed by search.result.link.schemes``。
+- 管理界面“搜索”（“搜索列表”）中的标题链接使用同一个列表。
+- fess-themes 的 ``docsearch`` 主题也遵循 ``result_link_schemes``。其他一些主题保留自己固定的协议列表。对于这样的主题，更改此设置不会改变结果是否成为链接，请使用您所用的主题确认。
 
-如果「显示」路径映射（ :doc:`../admin/pathmap-guide` ）将 URL 改写为您自己的协议（例如 ``hammerspoon://...`` ），请添加该协议。
+如果“显示”路径映射（:doc:`../admin/pathmap-guide`）将 URL 改写为您自己的协议（例如 ``hammerspoon://...``），请添加该协议。
 ::
 
     search.result.link.schemes=http,https,ftp,ftps,file,smb,smb1,storage,s3,gcs,hammerspoon
 
 .. warning::
 
-   请不要列出 ``javascript`` 、 ``data`` 或 ``vbscript`` 。对于 URL 以其中之一开头的文档， ``/go/`` 返回 ``404`` ，因此点击不会执行它。但是，管理界面的「搜索」会将协议被允许的文档的 URL 原样用作链接目标，因此如果列出其中之一，URL 带有该协议的文档会在那里显示为链接。
+   请不要列出 ``javascript``、``data`` 或 ``vbscript``。对于 URL 以其中之一开头的文档，``/go/`` 返回 ``404``，因此点击不会执行它。但是，管理界面的“搜索”会将协议被允许的文档的 URL 原样用作链接目标，因此如果列出其中之一，URL 带有该协议的文档会在那里显示为链接。
 
 以GSA兼容XML格式获取搜索结果的配置
 ===================================

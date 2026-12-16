@@ -24,9 +24,9 @@ HTTP 方法           GET
 将与搜索匹配的文档作为文件下载（ ``Content-Disposition: attachment``\ ，文件名为 ``search_results.csv`` 或 ``search_results.json`` ）返回。
 
 - 应用与 ``/api/v2/search`` 相同的角色筛选。即使在 ``login.required=true`` 时，也可以像 ``/api/v2/search`` 一样使用访问令牌。
-- 最多导出 ``api.search.export.max.size`` （默认值： ``1000`` ）个文档。不使用分页参数（ ``start``\ 、\ ``num`` ）。
-- 导出的字段为 ``api.search.export.fields`` （默认值： ``title,url_link,last_modified,content_length,filetype`` ）中可以包含在 API 响应中的字段。
-- 请求被限制为每分钟 ``api.search.export.rate.limit.per.minute`` （默认值： ``10``\ ，\ ``0`` 表示不限制）次。已登录用户按用户计数，访客按客户端 IP 地址计数。超出时返回 ``429`` 和 ``Retry-After`` 头。
+- 最多导出 ``api.search.export.max.size`` （默认值：``1000`` ）个文档。不使用分页参数（ ``start``\ 、\ ``num`` ）。
+- 导出的字段为 ``api.search.export.fields`` （默认值：``title,url_link,last_modified,content_length,filetype`` ）中可以包含在 API 响应中的字段。
+- 请求被限制为每分钟 ``api.search.export.rate.limit.per.minute`` （默认值：``10``\ ，\ ``0`` 表示不限制）次。已登录用户按用户计数，访客按客户端 IP 地址计数。超出时返回 ``429`` 和 ``Retry-After`` 响应头。
 - 导出不会记录到搜索日志中。
 
 请求参数
@@ -40,12 +40,12 @@ HTTP 方法           GET
    * - ``format``
      - 文件格式。 ``csv`` （默认）或 ``json``\ 。其他值返回 ``invalid_request`` （400）。
 
-表: 请求参数
+表：请求参数
 
 响应
 ----
 
-CSV 的第 1 行为字段名标题行，以 ``csv.file.encoding`` 的字符编码输出（UTF-8 时附加 BOM）。以 ``=``\ 、\ ``+``\ 、\ ``-``\ 、\ ``@``\ 、制表符或回车开头的值会在开头加上 ``'``\ ，以免在电子表格中被当作公式执行。具有多个值的字段以空格连接。
+CSV 的第 1 行为字段名标题行，以 ``csv.file.encoding`` 的字符编码输出（UTF-8 时附加 BOM）。以 ``=``\ 、\ ``+``\ 、\ ``-``\ 、\ ``@``\ 、制表符或回车符（CR）开头的值会在开头加上 ``'``\ ，以免在电子表格中被当作公式执行。具有多个值的字段以空格连接。
 
 ::
 
@@ -75,6 +75,6 @@ JSON 为 ``{"data":[{...},...]}`` 格式，具有多个值的字段保持为数�
    * - 500 Internal Server Error
      - 发生服务器内部错误时。
    * - 503 Service Unavailable
-     - 搜索引擎无法处理该请求时（无法连接，或因处理能力不足而拒绝了请求）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 头。请求本身没有问题，请稍等片刻后重试。
+     - 搜索引擎无法处理该请求时（无法连接，或因处理能力不足而拒绝了请求）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 响应头。请求本身没有问题，请稍等片刻后重试。
 
-表: 错误响应
+表：错误响应

@@ -8,10 +8,10 @@
 本节介绍如何配置建议词汇的附加候选项。建议会根据搜索词显示，您可以添加更多词汇。
 
 管理方法
-======
+========
 
 显示方法
-------
+--------
 
 要打开下图所示的追加词汇配置列表页面，请点击左侧菜单中的 [建议 > 提升词]。
 
@@ -27,9 +27,9 @@
 |image1|
 
 配置项目
-------
+--------
 
-单词
+词
 ::::
 
 指定要显示为建议候选项的词汇。
@@ -61,7 +61,7 @@
 为词汇设置提升值。
 
 .. note::
-   注册、编辑或删除的追加词汇（包括通过上传 CSV）不会立即反映到建议中。当重建建议索引的“Suggest Indexer”作业运行时（默认每天 12:00 运行）才会生效。要立即生效，请在 [系统 > 调度器] 中单击“Suggest Indexer”，然后单击“立即开始”按钮。
+   注册、编辑或删除的追加词汇（包括通过上传 CSV）不会立即反映到建议中。当重建建议索引的“Suggest Indexer”作业运行时（默认每天 12:00 运行）才会生效。要立即生效，请在 [系统 > 调度器] 中点击“Suggest Indexer”，然后点击“立即开始”按钮。
 
 删除配置
 --------
@@ -86,8 +86,8 @@ CSV内容
 
 ::
 
-"SuggestWord","Reading","Permissions","Labels","Boost"
-"fess","ふぇす","{role}role1","label1","100"
+    "SuggestWord","Reading","Permissions","Labels","Boost"
+    "fess","ふぇす","{role}role1","label1","100"
 
 上传
 =========
@@ -105,11 +105,11 @@ CSV内容
 
 ::
 
-"SuggestWord","Reading","Permissions","Labels","Boost"
-"fess","ふぇす","{role}role1","label1","100"
+    "SuggestWord","Reading","Permissions","Labels","Boost"
+    "fess","ふぇす","{role}role1","label1","100"
 
 .. note::
-   在 Permissions 列中，请使用 ``{role}``、``{user}``、``{group}`` 之一作为前缀，例如 ``{role}role1``（多个值以逗号分隔）。像 ``role1`` 这样没有前缀的值不会被视为角色，该词汇也不会建议给拥有该角色的用户。包含 ``(deny)`` 的行不会被注册（参见上文的“权限”）。
+   在权限列中，请使用 ``{role}`` 、 ``{user}`` 、 ``{group}`` 之一作为前缀，例如 ``{role}role1``\ （多个值以逗号分隔）。像 ``role1`` 这样没有前缀的值不会被视为角色，该词汇也不会建议给拥有该角色的用户。包含 ``(deny)`` 的行不会被注册（参见上文的“权限”）。
 
 
 .. |image0| image:: ../../../resources/images/zh-cn/15.11/admin/elevateword-1.png

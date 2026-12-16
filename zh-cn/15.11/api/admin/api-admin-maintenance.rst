@@ -91,7 +91,7 @@ Maintenance API用于通过访问令牌执行管理界面 :doc:`../../admin/main
    * - 字段
      - 说明
    * - ``operations[].name``
-     - 操作名称：``reindex``\ （``/reindex``）、``reload_doc_index``\ （``/reload``）、``clear_crawler_index``\ （``/crawler``）或 ``reindex_config``\ （``/rebuild``）
+     - 操作名称：``reindex``\ （重新索引，``/reindex``）、``reload_doc_index``\ （重新加载，``/reload``）、``clear_crawler_index``\ （删除爬虫索引，``/crawler``）、``reindex_config``\ （重建配置索引，``/rebuild``）
    * - ``operations[].running``
      - 正在执行时为 ``true``
    * - ``operations[].hostname``
@@ -171,7 +171,7 @@ Maintenance API用于通过访问令牌执行管理界面 :doc:`../../admin/main
 重新加载文档索引
 ================
 
-将已保存的词典写入搜索引擎的文件，然后对 ``fess.update`` 别名指向的索引执行 close 和 open。索引处于 close 状态期间无法检索。请求没有请求体。
+将已保存的词典写入搜索引擎的文件，然后对 ``fess.update`` 别名指向的索引执行 close 和 open。索引处于 close 状态期间无法搜索。请求没有请求体。
 
 请求
 ----
@@ -257,7 +257,7 @@ Maintenance API用于通过访问令牌执行管理界面 :doc:`../../admin/main
 下载诊断信息
 ============
 
-获取与维护页面中日志下载相同的诊断用zip文件。有关其中包含的文件，请参阅 :doc:`../../admin/maintenance-guide`。
+获取与管理界面“下载日志”相同的诊断用zip文件。有关其中包含的文件，请参阅 :doc:`../../admin/maintenance-guide`。
 
 请求
 ----

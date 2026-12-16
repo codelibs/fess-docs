@@ -9,8 +9,7 @@ Windows集成认证SSO配置
 通过使用Windows集成认证，登录到Windows域计算机的用户可以无需额外的登录操作即可访问 |Fess|\ 。
 
 .. note::
-   Windows集成认证的支持由 ``fess-sso-spnego`` 插件提供，该插件不随发行包分发。请从管理
-   界面的「系统 > 插件」页面安装，或执行 ``bin/fess-setup install plugin fess-sso-spnego`` 。
+   Windows集成认证的支持由 ``fess-sso-spnego`` 插件提供，该插件不随发行包分发。请从管理界面的“系统 > 插件”页面安装，或执行 ``bin/fess-setup install plugin fess-sso-spnego``。
    在安装之前，即使设置 ``sso.type=spnego``\ ，对 ``/sso/`` 的请求也只会重定向回登录页面。
 
 Windows集成认证的工作原理
@@ -29,7 +28,7 @@ Windows集成认证的工作原理
 有关基于角色的搜索集成，请参阅 :doc:`security-role`。
 
 .. note::
-   Kerberos 票据只用于登录。即使票据过期，|Fess| 的登录会话也不会结束，而是一直持续到用户退出登录或达到会话超时为止。SAML 则不同：其会话随 IdP 会话一起结束（参见 :doc:`sso-saml` ）。
+   Kerberos 票据只用于登录。即使票据过期，|Fess| 的登录会话也不会结束，而是一直持续到用户退出登录或达到会话超时为止。SAML 则不同：其会话随 IdP 会话一起结束（参见 :doc:`sso-saml`）。
 
 前提条件
 ========
@@ -114,7 +113,7 @@ Kerberos配置文件
    Active Directory 通常签发 AES256 服务票据，因此必须包含 AES256。
 
 .. note::
-   Java 17 及以后版本默认禁用 RC4（ ``rc4-hmac`` ）、3DES 和 DES，即使列出也不会使用，
+   Java 17 及以后版本默认禁用 RC4（``rc4-hmac``）、3DES 和 DES，即使列出也不会使用，
    因此上例仅指定 AES。
    ``aes256-cts-hmac-sha384-192`` 和 ``aes128-cts-hmac-sha256-128`` 是 Windows Server 2025 支持的
    AES-SHA2（RFC 8009）加密方式。
@@ -169,7 +168,7 @@ Kerberos配置文件
 .. note::
    如果 ``spnego.preauth.username`` 和 ``spnego.preauth.password`` 都留空，服务器端登录模块将使用 keytab。
    如果不希望将 AD 服务账户的密码保存在 |Fess| 的配置文件中，请创建 keytab 并按如下方式配置
-   ``auth_login.conf`` 中的 ``spnego-server`` 。
+   ``auth_login.conf`` 中的 ``spnego-server``。
 
    ::
 
@@ -229,21 +228,21 @@ Kerberos配置文件
 .. note::
    当 ``spnego.allow.unsecure.basic=false`` （默认值）时，仅对 ``HttpServletRequest#isSecure()``
    返回 ``true`` 的请求提供 Basic 认证。
-   如果在反向代理上终止 TLS 并以 HTTP 转发到 |Fess| ，该值为 ``false`` ，
+   如果在反向代理上终止 TLS 并以 HTTP 转发到 |Fess|，该值为 ``false``，
    因此无法获取 Kerberos 票据而回退到 NTLM 的客户端将无法登录。
-   请在 ``tomcat_config.properties`` 中设置 ``tomcat.secure=true`` ，以告知 |Fess| 该请求来自 HTTPS。
-   该文件在 ZIP 版中位于 ``lib/classes/`` ，在 DEB/RPM 版中位于 ``/etc/fess/`` ，修改后需要重启 |Fess| 。
+   请在 ``tomcat_config.properties`` 中设置 ``tomcat.secure=true``，以告知 |Fess| 该请求来自 HTTPS。
+   该文件在 ZIP 版中位于 ``lib/classes/``，在 DEB/RPM 版中位于 ``/etc/fess/``，修改后需要重启 |Fess|。
 
 .. warning::
    在 |Fess| 15.8 中，如果客户端主体的领域与服务器的领域不同，登录将默认被拒绝。
    如果用户来自 AD 域树的子域或建立了信任关系的林，
    请在 ``spnego.allowed.realms`` 中以逗号分隔列出这些领域。
-   否则，在 15.7 之前能够登录的用户将因 ``Kerberos realm is not allowed`` 而被拒绝。
+   否则，直到 15.7 都能够登录的用户将因 ``Kerberos realm is not allowed`` 而被拒绝。
 
 .. warning::
    |Fess| 以主体中 ``@`` 之前的部分作为用户名，因此用户名中不包含领域。
    在 ``spnego.allowed.realms`` 中添加领域后，在多个领域中拥有相同账户名的用户
-   （例如 ``alice@CORP.EXAMPLE.COM`` 与 ``alice@PARTNER.EXAMPLE.COM`` ）将被视为同一个
+   （例如 ``alice@CORP.EXAMPLE.COM`` 与 ``alice@PARTNER.EXAMPLE.COM``）将被视为同一个
    |Fess| 用户，并共享该用户的组、角色和文档权限。
    仅当账户名在所列出的所有领域中都能唯一标识一个人时，才添加该领域。
 
@@ -256,7 +255,7 @@ Kerberos配置文件
 
 .. note::
    ``spnego.prompt.ntlm=true``\ （默认值）时，``spnego.allow.basic`` 也必须为 ``true``\ 。
-   若要将 ``spnego.allow.basic`` 设为 ``false``，则必须同时将 ``spnego.prompt.ntlm`` 设为 ``false``\ 。
+   若要设置 ``spnego.allow.basic=false``，则必须同时设置 ``spnego.prompt.ntlm=false``\ 。
    不满足此条件时，SPNEGO初始化时将发生错误。
 
 .. note::
@@ -265,8 +264,8 @@ Kerberos配置文件
 
 .. note::
    ``system.properties`` 中没有的 ``spnego.*`` 键，也会从 ``-Dfess.system.<key>`` 选项和环境变量
-   ``FESS_SYSTEM_<KEY>`` 中读取（ ``spnego.preauth.password`` 对应 ``FESS_SYSTEM_SPNEGO_PREAUTH_PASSWORD`` ）。
-   密码请通过环境变量指定：选项会显示在进程列表中。 ``system.properties`` 中保存的值优先。
+   ``FESS_SYSTEM_<KEY>`` 中读取（``spnego.preauth.password`` 对应 ``FESS_SYSTEM_SPNEGO_PREAUTH_PASSWORD``）。
+   密码请通过环境变量指定：选项会显示在进程列表中。``system.properties`` 中保存的值优先。
 
 .. note::
    Basic认证登录会使用服务器主体的服务票据进行确认：在 Active Directory 中，该主体的帐户需要具有服务主体名称，
@@ -278,7 +277,7 @@ Basic认证失败次数的限制
 
 Basic认证回退会从任何人无需登录即可访问的 ``/sso/`` 把输入的密码发送给目录服务进行确认，因此 |Fess| 15.11 会限制其次数。限制和锁定与登录表单及 ``/api/v2/auth/login`` 相同（参见 :doc:`rate-limiting`），按客户端IP地址计算的计数器也与它们共用，所以在这些端点之间交替使用并不会增加同一地址的尝试次数。设置位于 ``fess_config.properties``\ （括号内为默认值）。
 
-- ``theme.api.login.rate.limit.per.ip.per.minute``\ （``10``）：每个客户端IP地址每分钟的Basic认证请求数。带有Basic ``Authorization`` 头的请求每次占用一个名额，登录成功后该名额会被退还。
+- ``theme.api.login.rate.limit.per.ip.per.minute``\ （``10``）：每个客户端IP地址每分钟的Basic认证请求数。带有Basic ``Authorization`` 请求头的请求每次占用一个名额，登录成功后该名额会被退还。
 - ``theme.api.login.rate.limit.per.user.per.minute``\ （``5``）：每个客户端IP地址与账户的组合每分钟被拒绝的密码次数。达到该次数后，来自该IP地址、针对该账户的Basic认证请求将被拒绝。登录成功后计数会被清除。
 - ``theme.api.login.lockout.seconds``\ （``900``）：超过任一限制后，该客户端IP地址或IP地址与账户的组合被拒绝的秒数。
 
@@ -292,33 +291,33 @@ LDAP配置
 ========
 
 需要LDAP配置来获取通过Windows集成认证进行身份验证的用户的组信息。
-在 |Fess| 管理面板的"系统"→"常规"中配置LDAP设置。
+在 |Fess| 管理界面的“系统”→“通用”中配置LDAP设置。
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
-   * - 项目
+   * - 设置项
      - 示例
    * - LDAP URL
      - ``ldap://AD-SERVER.example.local:389``
-   * - Base DN
+   * - 基本DN
      - ``dc=example,dc=local``
-   * - Bind DN
+   * - 绑定DN
      - ``svc_fess@example.local``
    * - 密码
      - AD访问用户的密码
-   * - User DN
+   * - 用户DN
      - ``%s@example.local``
-   * - 账户过滤器
+   * - 帐户过滤器
      - ``(&(objectClass=user)(sAMAccountName=%s))``
    * - memberOf属性
      - ``memberOf``
 
 .. note::
    |Fess| 只读取用户 ``memberOf`` 属性的一层，因此默认不会展开嵌套组（作为其他组成员的组）。
-   若要反映 AD 的嵌套组，请在管理界面「系统」→「常规」的「组过滤器」( ``ldap.group.filter`` )
-   中设置 ``(member:1.2.840.113556.1.4.1941:=%s)`` 。该展开在登录后异步执行，
+   若要反映 AD 的嵌套组，请在管理界面“系统”→“通用”的“组过滤器”（``ldap.group.filter``）
+   中设置 ``(member:1.2.840.113556.1.4.1941:=%s)``。该展开在登录后异步执行，
    因此审计日志的登录记录中只包含展开前的组。
 
 浏览器设置
@@ -330,12 +329,12 @@ Internet Explorer / Microsoft Edge
 ----------------------------------
 
 1. 打开Internet选项
-2. 选择"安全"选项卡
-3. 点击"本地Intranet"区域的"站点"
-4. 点击"高级"并添加Fess的URL
-5. 点击"本地Intranet"区域的"自定义级别"
-6. 在"用户身份验证"→"登录"下，选择"仅在Intranet区域自动登录"
-7. 在"高级"选项卡中，勾选"启用集成Windows身份验证"
+2. 选择“安全”选项卡
+3. 点击“本地Intranet”区域的“站点”
+4. 点击“高级”并添加Fess的URL
+5. 点击“本地Intranet”区域的“自定义级别”
+6. 在“用户身份验证”→“登录”下，选择“仅在Intranet区域自动登录”
+7. 在“高级”选项卡中，勾选“启用集成Windows身份验证”
 
 Google Chrome
 -------------
@@ -441,8 +440,8 @@ Mozilla Firefox
 ~~~~~~~~~~~~~~
 
 - 验证Fess服务器是否已添加到浏览器设置中的本地Intranet区域
-- 检查"启用集成Windows身份验证"是否已启用
-- 验证SPN是否正确注册（ ``setspn -L <用户名>`` ）
+- 检查“启用集成Windows身份验证”是否已启用
+- 验证SPN是否正确注册（``setspn -L <用户名>``）
 
 发生认证错误
 ~~~~~~~~~~~~
@@ -455,15 +454,14 @@ Mozilla Firefox
 ~~~~~~~~~~~~~~
 
 - 验证LDAP设置是否正确
-- 检查Bind DN和密码是否正确
+- 检查绑定DN和密码是否正确
 - 验证用户是否在AD中属于组
 
 登录返回 HTTP 400
 ~~~~~~~~~~~~~~~~~
 
-对于所属组较多的用户，Kerberos 票据（PAC）会变大， ``Authorization`` 请求头可能超过 Tomcat 的
-默认上限（8KB），从而返回 400。
-此时请求不会到达 |Fess| ，日志中也不会有任何记录。
+对于所属组较多的用户，Kerberos 票据（PAC）会变大，``Authorization`` 请求头可能超过 Tomcat 的默认上限（8KB），从而返回 400。
+此时请求不会到达 |Fess|，日志中也不会有任何记录。
 请在 ``tomcat_config.properties`` 中提高上限。
 
 ::
@@ -474,8 +472,8 @@ Mozilla Firefox
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 服务器凭据在首次登录时获取，只要 ``spnego.*`` 设置没有变化，之后就会缓存到进程结束为止。
-在 AD 中更改服务账户密码或替换 keytab 后，请重启 |Fess| 。
-更改 ``spnego.*`` 设置则无需重启，无论是在管理画面中保存，还是直接编辑 ``system.properties``。 |Fess| 会在每次登录时比较设置，发生变化后，在下一次登录时用新的值重新构建 SPNEGO。重新构建期间正在进行的握手可能会失败一次，浏览器会随即重试。比较的只有设置本身，因此在不更改任何设置的情况下替换 keytab，或仅修改 ``krb5.conf`` 或登录配置文件的内容，仍然需要重启，如上所述。
+在 AD 中更改服务账户密码或替换 keytab 后，请重启 |Fess|。
+更改 ``spnego.*`` 设置则无需重启，无论是在管理界面中保存，还是直接编辑 ``system.properties``。|Fess| 会在每次登录时比较设置，发生变化后，在下一次登录时用新的值重新构建 SPNEGO。重新构建期间正在进行的握手可能会失败一次，浏览器会随即重试。比较的只有设置本身，因此在不更改任何设置的情况下替换 keytab，或仅修改 ``krb5.conf`` 或登录配置文件的内容，仍然需要重启，如上所述。
 
 调试设置
 --------

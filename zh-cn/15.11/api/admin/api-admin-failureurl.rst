@@ -5,8 +5,8 @@ FailureUrl API
 概述
 ====
 
-FailureUrl API是用于管理 |Fess| 爬虫失败URL的API。
-可以执行爬虫过程中发生错误的URL的列表获取、单个获取、删除等操作。
+FailureUrl API是用于管理 |Fess| 爬取失败URL的API。
+可以执行爬取过程中发生错误的URL的列表获取、单个获取、删除等操作。
 
 基础URL
 =======
@@ -145,7 +145,7 @@ FailureUrl API是用于管理 |Fess| 爬虫失败URL的API。
    * - ``error_count``
      - 错误发生次数（以字符串形式返回的数值）
    * - ``last_access_time``
-     - 最后访问时刻（以字符串形式返回的epoch毫秒值）
+     - 最后访问时间（以字符串形式返回的epoch毫秒值）
    * - ``content_length``
      - 文档的大小（字节，以字符串表示的数值）
    * - ``mime_type``
@@ -153,7 +153,7 @@ FailureUrl API是用于管理 |Fess| 爬虫失败URL的API。
    * - ``http_status_code``
      - HTTP 状态（以字符串表示的数值，仅限 ``http`` / ``https`` 的 URL）
    * - ``config_id``
-     - 爬虫配置ID
+     - 爬取配置ID
 
 .. note::
 
@@ -241,7 +241,7 @@ FailureUrl API是用于管理 |Fess| 爬虫失败URL的API。
 错误类型
 ========
 
-``error_name`` 存储爬虫过程中发生的异常的完全限定类名，与捕获时的内容完全一致。它不是固定的枚举值；根据实际抛出的异常，可能出现任意类名。以下是一些典型示例。
+``error_name`` 存储爬取过程中发生的异常的完全限定类名，与捕获时的内容完全一致。它不是固定的枚举值；根据实际抛出的异常，可能出现任意类名。以下是一些典型示例。
 
 .. list-table::
    :header-rows: 1
@@ -260,7 +260,7 @@ FailureUrl API是用于管理 |Fess| 爬虫失败URL的API。
    * - ``java.io.IOException``
      - I/O错误
    * - ``org.codelibs.fess.exception.ContentNotFoundException``
-     - URL返回的HTTP状态码在 ``crawler.failure.url.status.codes`` 中配置（默认：404、403、410、401、5xx。``5xx`` 表示 500～599）
+     - 返回了 ``crawler.failure.url.status.codes`` 中配置的HTTP状态码（默认：404、403、410、401、5xx。``5xx`` 表示 500～599）的URL
    * - ``org.codelibs.fess.crawler.exception.MaxLengthExceededException``
      - 内容超过最大长度限制
 
@@ -339,6 +339,6 @@ FailureUrl API是用于管理 |Fess| 爬虫失败URL的API。
 ========
 
 - :doc:`api-admin-overview` - Admin API概述
-- :doc:`api-admin-crawlinginfo` - 爬虫信息API
+- :doc:`api-admin-crawlinginfo` - 爬网信息API
 - :doc:`api-admin-joblog` - 作业日志API
 - :doc:`../../admin/failureurl-guide` - 失败URL管理指南

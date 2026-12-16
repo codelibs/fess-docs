@@ -3,42 +3,42 @@ API 简介
 ========
 
 目标读者
-======
+========
 
-本文档面向使用 |Fess| API功能的开发人员。
+本文档面向使用 |Fess| API 功能的开发人员。
 阅读本文档需要具备以下知识：
 
-- REST API基本概念
-- JSON格式数据
-- HTTP协议基础知识
+- REST API 基本概念
+- JSON 格式数据
+- HTTP 协议基础知识
 
 阅读本文档前
 ============
 
-本文档介绍了 |Fess| 15.11 中API的使用方法。
+本文档介绍了 |Fess| 15.11 中 API 的使用方法。
 
-API使用前提条件
-==============
+API 使用前提条件
+================
 
-使用 |Fess| API之前，需要满足以下条件：
+使用 |Fess| API 之前，需要满足以下条件：
 
-- 已安装 |Fess| 15.11或更高版本，并正常启动
-- 在管理界面中启用各API所需的设置（请参阅各API文档）
-- 可通过网络访问API端点
+- 已安装 |Fess| 15.11 或更高版本，并正常启动
+- 在管理界面中启用各 API 所需的设置（请参阅各 API 文档）
+- 可通过网络访问 API 端点
 
 在线访问
 =================
 
 有关下载、专业服务、支持和其他开发者信息，请访问：
 
--  项目网站: https://fess.codelibs.org/
+-  项目网站：https://fess.codelibs.org/
 
 技术支持联系方式
 ==================
 
 如果您在使用本产品时遇到技术问题，且无法在文档中找到解决方案，请访问：
 
--  问题反馈:
+-  问题反馈：
    `https://github.com/codelibs/fess/issues <https://github.com/codelibs/fess/issues>`__
 
 商业支持
@@ -62,5 +62,5 @@ Inc. <https://www.n2sm.net/>`__\ 。
 |Fess|
 项目致力于改进本文档，欢迎读者提供意见和建议。
 
--  问题反馈:
+-  问题反馈：
    `https://github.com/codelibs/fess-docs/issues <https://github.com/codelibs/fess-docs/issues>`__

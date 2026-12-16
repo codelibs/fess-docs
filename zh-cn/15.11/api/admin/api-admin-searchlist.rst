@@ -56,7 +56,7 @@ SearchList API是用于在 |Fess| 索引中搜索和管理文档的Admin API。
 搜索文档
 ========
 
-搜索符合检索条件的文档。
+搜索符合搜索条件的文档。
 
 请求
 ----
@@ -174,7 +174,7 @@ SearchList API是用于在 |Fess| 索引中搜索和管理文档的Admin API。
    * - ``version``
      - 运行中的 |Fess| 版本（示例值仅供参考）。
    * - ``status``
-     - 状态码（``0`` 表示成功，详见"状态码"）。
+     - 状态码（``0`` 表示成功，详见“状态码”）。
    * - ``query_id``
      - 搜索查询ID。
    * - ``docs``
@@ -490,7 +490,7 @@ SearchList API是用于在 |Fess| 索引中搜索和管理文档的Admin API。
      - 是
      - 用于指定删除对象的搜索查询。
 
-删除对象使用与"搜索文档"相同的方式构建查询，因此可同时使用 ``fields.<name>`` 和 ``ex_q`` 等过滤参数。若未指定 ``q``，将返回错误（``status`` = ``1``）。
+删除对象使用与“搜索文档”相同的方式构建查询，因此可同时使用 ``fields.<name>`` 和 ``ex_q`` 等过滤参数。若未指定 ``q``，将返回错误（``status`` = ``1``）。
 
 响应
 ----
@@ -589,5 +589,5 @@ SearchList API是用于在 |Fess| 索引中搜索和管理文档的Admin API。
 
 - :doc:`api-admin-overview` - Admin API概述
 - :doc:`api-admin-documents` - 文档批量注册API
-- :doc:`api-admin-crawlinginfo` - 爬虫信息API
+- :doc:`api-admin-crawlinginfo` - 爬网信息API
 - :doc:`../../admin/searchlist-guide` - 搜索列表管理指南

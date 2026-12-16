@@ -10,7 +10,7 @@ Storage API是用于管理 |Fess| 对象存储的API。
 
 .. note::
 
-   使用此API需要安装提供存储客户端的插件：Amazon S3 及 S3 兼容存储使用 ``fess-storage-s3`` ，Google Cloud Storage 使用 ``fess-storage-gcs`` 。插件未随发行包提供。未安装时，没有与所配置的 ``storage.type`` 对应的客户端，请求会失败。例如 ``GET /api/admin/storage/list`` 不会返回空列表，而是返回 HTTP ``400``\ （ ``status`` 为 ``1``\ ）的错误，其 ``message`` 包含 ``No storage client is registered as ...`` （位于“Storage Access Error”前缀之后），并指出需要安装的插件。请在管理界面的「系统 > 插件」页面，或使用 ``bin/fess-setup install plugin fess-storage-s3`` （GCS 为 ``fess-storage-gcs`` ）进行安装。
+   使用此API需要安装提供存储客户端的插件：Amazon S3 及 S3 兼容存储使用 ``fess-storage-s3`` ，Google Cloud Storage 使用 ``fess-storage-gcs`` 。插件未随发行包提供。未安装时，没有与所配置的 ``storage.type`` 对应的客户端，请求会失败。例如 ``GET /api/admin/storage/list`` 不会返回空列表，而是返回 HTTP ``400``\ （ ``status`` 为 ``1``\ ）的错误，其 ``message`` 包含 ``No storage client is registered as ...`` （位于“Storage Access Error”前缀之后），并指出需要安装的插件。请在管理界面的“系统 > 插件”页面，或使用 ``bin/fess-setup install plugin fess-storage-s3`` （GCS 为 ``fess-storage-gcs`` ）进行安装。
 
 基础URL
 ==========
@@ -23,7 +23,7 @@ Storage API是用于管理 |Fess| 对象存储的API。
 ==========
 
 Storage API所属的Admin API全部端点均需要通过访问令牌进行认证。
-请在请求的 ``Authorization`` 头中指定访问令牌。
+请在请求的 ``Authorization`` 请求头中指定访问令牌。
 
 ::
 
@@ -143,7 +143,7 @@ Storage API所属的Admin API全部端点均需要通过访问令牌进行认证
 
 .. note::
 
-   此API的响应不附带 ``Content-Disposition`` 头。
+   此API的响应不附带 ``Content-Disposition`` 响应头。
    请由客户端侧指定保存时的文件名（使用cURL时请使用 ``-o`` 选项）。
 
 删除文件
@@ -196,7 +196,7 @@ Storage API所属的Admin API全部端点均需要通过访问令牌进行认证
      - 说明
    * - ``path``
      - 否
-     - 上传目标的目录路径（首尾无需加斜杠）。未指定时保存至根目录（存储桶直下）。
+     - 上传目标的目录路径（首尾无需加斜杠）。未指定时保存至根目录（直接位于存储桶下）。
    * - ``file``
      - 是
      - 要上传的文件

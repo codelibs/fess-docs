@@ -38,7 +38,7 @@ fess_user.bulk 包含用户、角色和组的信息。
 system.properties
 :::::::::::::::::
 
-system.properties包含常规配置信息。
+system.properties包含通用设置的信息。
 
 fess.json
 :::::::::
@@ -89,19 +89,16 @@ user_info.ndjson包含搜索用户的信息。
 ``*.ndjson`` （搜索日志等日志）无法通过上传来恢复。
 
 \*.bulk 中带有 ``updatedTime`` 的文档，仅在已存储的文档不存在、没有 ``updatedTime`` 或更旧时才会写入。
-不比已存储文档更新的文档会被跳过，并以 INFO 级别记录在 ``fess.log`` 中。因此恢复不会撤销备份之后所做的更改，
-已安装版本自带的计划作业（``updatedTime`` 为 0）也会原样保留。没有 ``updatedTime`` 的文档总是会被写入。
+不比已存储文档更新的文档会被跳过，并以 INFO 级别记录在 ``fess.log`` 中。因此恢复不会撤销备份之后所做的更改，已安装版本内置的计划作业（ ``updatedTime`` 为 0）也会原样保留。没有 ``updatedTime`` 的文档总是会被写入。
 
 .. note::
 
-   跳过的记录以 INFO 级别输出，因此在默认的日志级别（ ``warn`` ）下不会写入 ``fess.log`` 。要查看这些记录，请在恢复之前将日志级别改为 ``info`` 。可以在管理页面的 [系统 > 常规] 的 [日志记录] 选项卡的“日志级别”中更改（重启 |Fess| 后会恢复原值），在 Linux 上也可以通过 ``FESS_LOG_LEVEL=info`` 指定。详情请参阅 :doc:`../config/admin-logging` 。
+   跳过的记录以 INFO 级别输出，因此在默认的日志级别（ ``warn`` ）下不会写入 ``fess.log`` 。要查看这些记录，请在恢复之前将日志级别改为 ``info`` 。可以在管理界面的 [系统 > 通用] 的 [日志记录] 选项卡的“日志级别”中更改（重启 |Fess| 后会恢复原值），在 Linux 上也可以通过 ``FESS_LOG_LEVEL=info`` 指定。详情请参阅 :doc:`../config/admin-logging` 。
 
 .. note::
 
    |Fess| 15.9 会使用应用程序加密密钥（ ``fess_config.properties`` 中的 ``app.cipher.key`` ）加密保存 Web 认证和文件认证的
-   ``password`` ，因此 ``fess_basic_config.bulk`` 和 ``fess_config.bulk`` 中也包含加密后的值。将备份恢复到其他安装环境时，
-   请沿用相同的 ``app.cipher.key`` 。密钥不同时，使用这些认证信息的爬取会因错误而失败。15.9 之前创建的备份以明文包含这些值，
-   可以继续正常使用。
+   ``password`` ，因此 ``fess_basic_config.bulk`` 和 ``fess_config.bulk`` 中也包含加密后的值。将备份恢复到其他安装环境时，请沿用相同的 ``app.cipher.key`` 。密钥不同时，使用这些认证信息的爬取会因错误而失败。15.9 之前创建的备份以明文包含这些值，可以继续正常使用。
 
    另外， ``*.bulk`` 中包含的其他值并未加密，请将这些文件作为机密文件妥善保管。
 

@@ -29,14 +29,14 @@ Git连接器提供从Git仓库获取文件并注册到
 插件安装
 ------------------------
 
-从管理界面的「系统」→「插件」进行安装。
+从管理界面的“系统”→“插件”进行安装。
 
 或者，详情请参阅 :doc:`../../admin/plugin-guide`。
 
 配置方法
 ========
 
-从管理界面的「爬虫」→「数据存储」→「新建」进行配置。
+从管理界面的“爬虫”→“数据存储”→“新建”进行配置。
 
 基本设置
 --------
@@ -49,15 +49,15 @@ Git连接器提供从Git仓库获取文件并注册到
      - 设置示例
    * - 名称
      - Project Git Repository
-   * - 处理器名称
+   * - 处理程序名称
      - GitDataStore
-   * - 启用
-     - 开
+   * - 状态
+     - 启用
 
 参数设置
 ----------------
 
-公共仓库示例:
+公共仓库示例：
 
 ::
 
@@ -66,7 +66,7 @@ Git连接器提供从Git仓库获取文件并注册到
     extractors=text/.*:textExtractor,application/xml:textExtractor,application/javascript:textExtractor,
     prev_commit_id=
 
-私有仓库示例（带认证）:
+私有仓库示例（带认证）：
 
 ::
 
@@ -174,9 +174,9 @@ Git连接器提供从Git仓库获取文件并注册到
    * - ``mimetype``
      - 文件的MIME类型
    * - ``author``
-     - 最后提交作者信息 (PersonIdent)
+     - 最后提交作者信息（PersonIdent）
    * - ``committer``
-     - 提交者信息 (PersonIdent)。可能与author不同
+     - 提交者信息（PersonIdent）。可能与author不同
    * - ``uri``
      - Git仓库URI
 
@@ -191,14 +191,14 @@ GitHub Personal Access Token
 
 访问 https://github.com/settings/tokens:
 
-1. 点击「Generate new token」→「Generate new token (classic)」
-2. 输入令牌名称（例: Fess Crawler）
-3. 在范围中勾选「repo」
-4. 点击「Generate token」
+1. 点击“Generate new token”→“Generate new token (classic)”
+2. 输入令牌名称（例：Fess Crawler）
+3. 在范围中勾选“repo”
+4. 点击“Generate token”
 5. 复制生成的令牌
 
-2. 将令牌设置为密码
-~~~~~~~~~~~~~~~~~~~
+2. 将令牌设置为用户名和密码
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -212,15 +212,15 @@ GitLab Private Token
 1. 在GitLab生成Access Token
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-GitLab的User Settings → Access Tokens:
+GitLab的User Settings → Access Tokens：
 
 1. 输入令牌名称
-2. 在范围中勾选「read_repository」
-3. 点击「Create personal access token」
+2. 在范围中勾选“read_repository”
+3. 点击“Create personal access token”
 4. 复制生成的令牌
 
-2. 将令牌设置为密码
-~~~~~~~~~~~~~~~~~~~
+2. 将令牌设置为用户名和密码
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -242,7 +242,7 @@ GitLab的User Settings → Access Tokens:
 仅当同时指定 ``username`` 和 ``password`` 时，凭据才会生效。
 
 .. warning::
-   请勿在 ``uri`` 中包含凭据（如 ``https://<令牌>@github.com/...`` 的形式）。 ``uri`` 不会被加密，会原样显示在管理控制台的数据存储设置和管理API中。 ``password`` 在保存时会被加密。在URI中嵌入凭据的配置仍可使用，但请将其拆分为 ``username`` 和 ``password`` 。
+   请勿在 ``uri`` 中包含凭据（如 ``https://<令牌>@github.com/...`` 的形式）。 ``uri`` 不会被加密，会原样显示在管理界面的数据存储设置和管理API中。 ``password`` 在保存时会被加密。在URI中嵌入凭据的配置仍可使用，但请将其拆分为 ``username`` 和 ``password`` 。
 
 .. note::
    Git连接器仅支持HTTP/HTTPS认证（用户名和密码，或访问令牌）。不支持SSH密钥认证（``git@...`` 形式的URI）。请使用HTTPS形式的URI。
@@ -253,13 +253,13 @@ GitLab的User Settings → Access Tokens:
 按MIME类型的提取器
 --------------------
 
-使用 ``extractors`` 参数指定按文件类型的提取器:
+使用 ``extractors`` 参数指定按文件类型的提取器：
 
 ::
 
     extractors=text/.*:textExtractor,application/xml:textExtractor,application/javascript:textExtractor,application/json:textExtractor,
 
-格式: ``<MIME类型正则表达式>:<提取器名>,``
+格式：``<MIME类型正则表达式>:<提取器名>,``
 
 默认提取器
 ~~~~~~~~~~~~~~~~~~
@@ -318,12 +318,12 @@ GitLab的User Settings → Access Tokens:
    已删除文件的自动删除仅在设置了 ``base_url`` 时有效。如果未设置 ``base_url``，文档URL为空，因此不会执行删除操作。
 
 使用示例
-======
+========
 
 GitHub公共仓库
 --------------------------
 
-参数:
+参数：
 
 ::
 
@@ -331,7 +331,7 @@ GitHub公共仓库
     base_url=https://github.com/codelibs/fess/blob/main/
     extractors=text/.*:textExtractor,application/xml:textExtractor,
 
-脚本:
+脚本：
 
 ::
 
@@ -346,7 +346,7 @@ GitHub公共仓库
 GitHub私有仓库
 ----------------------------
 
-参数:
+参数：
 
 ::
 
@@ -356,7 +356,7 @@ GitHub私有仓库
     base_url=https://github.com/company/repo/blob/main/
     extractors=text/.*:textExtractor,application/xml:textExtractor,application/javascript:textExtractor,
 
-脚本:
+脚本：
 
 ::
 
@@ -371,7 +371,7 @@ GitHub私有仓库
 GitLab（自托管）
 ----------------------
 
-参数:
+参数：
 
 ::
 
@@ -382,7 +382,7 @@ GitLab（自托管）
     extractors=text/.*:textExtractor,
     prev_commit_id=
 
-脚本:
+脚本：
 
 ::
 
@@ -396,39 +396,32 @@ GitLab（自托管）
 只爬取文档（Markdown文件）
 --------------------------------------------
 
-参数:
+参数：
 
 ::
 
     uri=https://github.com/codelibs/fess.git
     base_url=https://github.com/codelibs/fess/blob/main/
     extractors=text/markdown:textExtractor,text/plain:textExtractor,
+    include_pattern=.*\.(md|txt)
 
-脚本:
+脚本：
 
 ::
 
-    if (mimetype.startsWith("text/")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-    }
+    url=url
+    title=name
+    content=content
+    last_modified=timestamp
 
 只爬取特定目录
 ------------------------------
 
-使用脚本过滤:
+使用 ``include_pattern`` 过滤（必须匹配整个文件路径的正则表达式）：
 
 ::
 
-    if (path.startsWith("docs/") || path.startsWith("README")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-        mimetype=mimetype
-    }
+    include_pattern=docs/.*|README.*
 
 故障排除
 ======================
@@ -436,13 +429,13 @@ GitLab（自托管）
 认证错误
 ----------
 
-**症状**: ``Authentication failed`` 或 ``Not authorized``
+**症状**：``Authentication failed`` 或 ``Not authorized``
 
-**确认事项**:
+**确认事项**：
 
 1. 确认Personal Access Token是否正确
 2. 确认令牌是否有适当的权限（``repo`` 范围）
-3. 确认URI格式是否正确:
+3. 确认URI格式是否正确：
 
    ::
 
@@ -459,9 +452,9 @@ GitLab（自托管）
 找不到仓库
 ------------------------
 
-**症状**: ``Repository not found``
+**症状**：``Repository not found``
 
-**确认事项**:
+**确认事项**：
 
 1. 确认仓库URL是否正确
 2. 确认仓库是否存在且未被删除
@@ -471,9 +464,9 @@ GitLab（自托管）
 无法获取文件
 ----------------------
 
-**症状**: 爬取成功但文件数为0
+**症状**：爬取成功但文件数为0
 
-**确认事项**:
+**确认事项**：
 
 1. 确认 ``extractors`` 设置是否适当
 2. 确认仓库中是否存在文件
@@ -483,11 +476,11 @@ GitLab（自托管）
 MIME类型错误
 ----------------
 
-**症状**: 特定文件未被爬取
+**症状**：特定文件未被爬取
 
-**解决方法**:
+**解决方法**：
 
-调整提取器设置:
+调整提取器设置：
 
 ::
 
@@ -500,9 +493,9 @@ MIME类型错误
 大型仓库
 ----------------
 
-**症状**: 爬取耗时长或内存不足
+**症状**：爬取耗时长或内存不足
 
-**解决方法**:
+**解决方法**：
 
 1. 使用 ``extractors`` 限制目标文件
 2. 使用脚本只过滤特定目录
@@ -535,19 +528,19 @@ URL生成
 base_url设置模式
 ----------------------
 
-**GitHub**:
+**GitHub**：
 
 ::
 
     base_url=https://github.com/user/repo/blob/master/
 
-**GitLab**:
+**GitLab**：
 
 ::
 
     base_url=https://gitlab.com/user/repo/-/blob/main/
 
-**Bitbucket**:
+**Bitbucket**：
 
 ::
 
@@ -566,7 +559,7 @@ URL通过直接拼接 ``base_url`` 和文件路径生成（不插入分隔符）
     title=name
     content=content
 
-或者，自定义URL:
+或者，自定义URL：
 
 ::
 

@@ -5,8 +5,7 @@
 概述
 ====
 
-|Fess| 的数据存储连接器提供从网站和文件系统以外的数据源
-获取内容并建立索引的功能。
+|Fess| 的数据存储连接器提供从网站和文件系统以外的数据源获取内容并建立索引的功能。
 
 使用数据存储连接器，可以使以下来源的数据变得可搜索：
 
@@ -33,16 +32,16 @@
      - 说明
    * - :doc:`ds-box`
      - fess-ds-box
-     - 抓取Box.com的文件和文件夹
+     - 爬取Box.com的文件和文件夹
    * - :doc:`ds-dropbox`
      - fess-ds-dropbox
-     - 抓取Dropbox的文件和文件夹
+     - 爬取Dropbox的文件和文件夹
    * - :doc:`ds-gsuite`
      - fess-ds-gsuite
      - 爬取 Google Drive
    * - :doc:`ds-microsoft365`
      - fess-ds-microsoft365
-     - 抓取OneDrive、SharePoint等
+     - 爬取OneDrive、SharePoint等
 
 协作工具
 ----------------------
@@ -56,19 +55,19 @@
      - 说明
    * - :doc:`ds-atlassian`
      - fess-ds-atlassian
-     - 抓取Confluence、Jira
+     - 爬取Confluence、Jira
    * - :doc:`ds-slack`
      - fess-ds-slack
-     - 抓取Slack的消息和文件
+     - 爬取Slack的消息和文件
    * - :doc:`ds-sharepoint`
      - fess-ds-sharepoint
-     - 抓取本地部署（on-premises）SharePoint Server
+     - 爬取本地部署（on-premises）SharePoint Server
    * - :doc:`ds-notion`
      - fess-ds-notion
-     - 抓取Notion的页面和数据库
+     - 爬取Notion的页面和数据库
    * - :doc:`ds-backlog`
      - fess-ds-backlog
-     - 抓取Backlog的问题、Wiki页面、文档和文件
+     - 爬取Backlog的问题、Wiki页面、文档和文件
 
 开发运维工具
 ----------------
@@ -82,10 +81,10 @@
      - 说明
    * - :doc:`ds-git`
      - fess-ds-git
-     - 抓取Git仓库的源代码
+     - 爬取Git仓库的源代码
    * - :doc:`ds-salesforce`
      - fess-ds-salesforce
-     - 抓取Salesforce对象
+     - 爬取Salesforce对象
 
 数据库和文件
 ----------------------
@@ -108,7 +107,7 @@
      - 从JSON文件获取数据
    * - :doc:`ds-wikipedia`
      - fess-ds-wikipedia
-     - 抓取Wikipedia（MediaWiki）转储文件中的页面
+     - 爬取Wikipedia（MediaWiki）转储文件中的页面
 
 连接器安装
 ======================
@@ -119,19 +118,19 @@
 数据存储连接器插件可以通过管理界面安装。
 
 从管理界面安装
-~~~~~~~~~~~~
+~~~~~~~~~~~~~~
 
 1. 登录管理界面
-2. 进入"系统"→"插件"
-3. 点击"安装"按钮
-4. 在"远程"选项卡中选择要安装的插件（或在"本地"选项卡上传 JAR 文件）
-5. 点击"安装"
+2. 进入“系统”→“插件”
+3. 点击“安装”按钮
+4. 在“远程”选项卡中选择要安装的插件（或在“本地”选项卡上传 JAR 文件）
+5. 点击“安装”
 6. 重启 |Fess|
 
 数据存储设置基础
 ======================
 
-数据存储连接器的配置在管理界面的"爬虫"→"数据存储"中进行。
+数据存储连接器的设置在管理界面的“爬虫”→“数据存储”中进行。
 
 通用设置项
 ------------
@@ -148,21 +147,21 @@
      - 设置的标识名
    * - 描述
      - 设置的说明文本
-   * - 处理器名
-     - 使用的连接器处理器名（例如：``CsvDataStore``）
+   * - 处理程序名称
+     - 使用的连接器处理程序名称（例如：``CsvDataStore``）
    * - 参数
      - 连接器特定的设置参数（key=value格式）
    * - 脚本
      - 索引字段映射脚本
-   * - 权重
+   * - 提升值
      - 搜索结果的优先级
    * - 权限
      - 从此数据存储获取的文档的访问权限
    * - 虚拟主机
      - 应用此设置的虚拟主机
-   * - 显示顺序
+   * - 排序顺序
      - 在设置列表中的显示顺序
-   * - 启用
+   * - 状态
      - 是否启用此设置
 
 参数设置
@@ -180,9 +179,9 @@
 --------------
 
 脚本将获取的数据映射到 |Fess| 的索引字段。
-左侧为 |Fess| 的索引字段，右侧为从连接器获取的字段。
+每行的左侧为 |Fess| 的索引字段，右侧为从连接器获取的字段。
 
-以下是 CSV 连接器（头部列名为 ``link`` 、 ``subject`` 、 ``body`` ）的示例：
+以下是 CSV 连接器（标题行中有 ``link`` 、 ``subject`` 、 ``body`` 列时）的示例：
 
 ::
 
@@ -196,7 +195,7 @@
    Box/Dropbox/Google Drive/OneDrive 使用 ``file.*`` 前缀引用获取的对象；Slack 使用 ``message.*`` ；Jira 使用 ``issue.*`` 。
    而 CSV、JSON 和数据库连接器不使用前缀，直接引用字段名：
 
-   - CSV：头部行的列名（ ``has_header_line=true`` 时），或 ``cell1`` 、 ``cell2`` ...（从 1 开始的列索引）；此外还可使用 ``csvfile`` 和 ``csvfilename`` 。
+   - CSV：标题行的列名（ ``has_header_line=true`` 时），或 ``cell1`` 、 ``cell2`` ...（从 1 开始的列索引）；此外还可使用 ``csvfile`` 和 ``csvfilename`` 。
    - JSON：JSON 对象的字段名。
    - 数据库：SELECT 结果的列名（别名）。
 
@@ -205,7 +204,7 @@
 认证设置
 ========
 
-许多数据存储连接器需要OAuth 2.0、API密钥、服务账户等方式进行认证。
+许多数据存储连接器需要通过OAuth 2.0、API密钥、服务账户等方式进行认证。
 
 认证参数因连接器而异。
 各连接器的认证设置详情请参阅各自的文档。
@@ -227,10 +226,8 @@
      - 各记录处理间的等待时间（毫秒）。在处理大量数据时，用于减轻服务器负载。
    * - ``script_type``
      - ``javascript``
-     - 用于索引字段映射的脚本引擎类型。JavaScript 是 |Fess| 内置的脚本引擎，
-       数据存储配置的新建画面会预填 ``script_type=javascript`` 。 ``groovy`` 可通过
-       ``fess-script-groovy`` 插件继续使用。未记录 ``script_type`` 的配置将被视为 Groovy，
-       因此 15.9 之前创建的配置仍能保持原样运行。详情请参阅 :doc:`../scripting-overview` 。
+     - 用于索引字段映射的脚本引擎类型。JavaScript 是 |Fess| 内置的脚本引擎，数据存储设置的新建页面会预填 ``script_type=javascript`` 。 ``groovy`` 可通过
+       ``fess-script-groovy`` 插件继续使用。未记录 ``script_type`` 的设置将被视为 Groovy，因此 15.9 之前创建的设置仍能保持原样运行。详情请参阅 :doc:`../scripting-overview` 。
 
 故障排除
 ======================
@@ -261,7 +258,7 @@
 调试设置
 ------------
 
-调查问题时，调整日志级别。数据存储的抓取在爬虫进程中执行，因此需要编辑爬虫用的日志配置文件：
+排查问题时，请调整日志级别。数据存储的爬取在爬虫进程中执行，因此需要编辑爬虫用的日志配置文件：
 
 ``app/WEB-INF/env/crawler/resources/log4j2.xml``：
 

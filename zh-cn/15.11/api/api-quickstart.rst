@@ -54,9 +54,9 @@ v2 的响应以 ``response`` 信封返回。
         "page_number": 1,
         "data": [
           {
-            "title": "Fess - オープンソース全文検索サーバー",
+            "title": "Fess - 开源企业搜索服务器",
             "url": "https://fess.codelibs.org/ja/",
-            "content_description": "<strong>Fess</strong>は簡単に構築できる...",
+            "content_description": "<strong>Fess</strong>易于部署...",
             "host": "fess.codelibs.org",
             "mimetype": "text/html"
           }
@@ -142,16 +142,16 @@ v2 的响应以 ``response`` 信封返回。
 - Method: ``GET``
 - URL: ``http://localhost:8080/api/v2/search``
 - Query Parameters:
-  - ``q``: 搜索关键词
-  - ``num``: 结果数量（可选）
-  - ``start``: 起始位置（可选）
+  - ``q``：搜索关键词
+  - ``num``：结果数量（可选）
+  - ``start``：起始位置（可选）
 
 **建议词 API：**
 
 - Method: ``GET``
 - URL: ``http://localhost:8080/api/v2/suggest-words``
 - Query Parameters:
-  - ``q``: 输入字符串
+  - ``q``：输入字符串
 
 **标签 API：**
 
@@ -163,7 +163,7 @@ v2 的响应以 ``response`` 信封返回。
 
 建议使用 Postman 的环境变量来管理服务器 URL。
 
-1. 在"Environments"中创建新环境
+1. 在“Environments”中创建新环境
 2. 添加变量：\ ``fess_url`` = ``http://localhost:8080``
 3. 将请求 URL 改为 ``{{fess_url}}/api/v2/search``
 
@@ -183,7 +183,7 @@ Python
     FESS_URL = "http://localhost:8080"
 
     def search(query, num=20, start=0):
-        """Fess検索APIを呼び出す"""
+        """调用Fess搜索API"""
         params = {
             "q": query,
             "num": num,
@@ -192,9 +192,9 @@ Python
         response = requests.get(f"{FESS_URL}/api/v2/search", params=params)
         return response.json()
 
-    # 使用例
-    results = search("Fess 検索")
-    print(f"ヒット件数: {results['response']['record_count']}")
+    # 使用示例
+    results = search("Fess 搜索")
+    print(f"命中数量: {results['response']['record_count']}")
     for doc in results["response"]["data"]:
         print(f"- {doc['title']}")
         print(f"  URL: {doc['url']}")
@@ -214,9 +214,9 @@ JavaScript (Node.js)
       return response.json();
     }
 
-    // 使用例
-    search('Fess 検索').then(results => {
-      console.log(`ヒット件数: ${results.response.record_count}`);
+    // 使用示例
+    search('Fess 搜索').then(results => {
+      console.log(`命中数量: ${results.response.record_count}`);
       results.response.data.forEach(doc => {
         console.log(`- ${doc.title}`);
         console.log(`  URL: ${doc.url}`);
@@ -253,7 +253,7 @@ Java
 
         public static void main(String[] args) throws Exception {
             FessApiClient client = new FessApiClient();
-            String result = client.search("Fess 検索");
+            String result = client.search("Fess 搜索");
             System.out.println(result);
         }
     }
@@ -268,9 +268,12 @@ API 版本对应表
    * - Fess 版本
      - API 版本
      - 备注
-   * - 15.x
+   * - 15.7 及以后
      - v2
      - 最新版本。支持所有功能
+   * - 15.0 - 15.6
+     - v1
+     - 15.7 中已被 v2 取代
    * - 14.x
      - v1
      - 仅支持旧 API
@@ -290,7 +293,7 @@ API 版本对应表
 API 无法正常工作
 ----------------
 
-1. **确认 |Fess| 是否正在运行**
+1. **确认**\ |Fess|\ **是否正在运行**
 
    请确认可以访问 http://localhost:8080/。
 

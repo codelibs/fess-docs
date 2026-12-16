@@ -119,13 +119,13 @@ HTTP 方法            GET
      - 可用的语言区域数组。
    * - ``ui_locale``
      - string
-     - 以 BCP 47 标签（例如 ``ja`` 、 ``pt-BR`` ）表示的搜索界面显示语言。按请求参数 ``browser_lang`` （指定后会记在会话中）、会话、 ``Accept-Language`` 头的顺序确定。无法确定时为空字符串。它与列出搜索语言的 ``locales`` 不同。没有请求参数、会话和 ``Accept-Language`` 头时，为服务器的默认区域设置。
+     - 以 BCP 47 标签（例如 ``ja`` 、 ``pt-BR`` ）表示的搜索界面显示语言。按请求参数 ``browser_lang`` （指定后会记在会话中）、会话、 ``Accept-Language`` 请求头的顺序确定。无法确定时为空字符串。它与列出搜索语言的 ``locales`` 不同。没有请求参数、会话和 ``Accept-Language`` 请求头时，为服务器的默认区域设置。
    * - ``default_label_values``
      - string[]
-     - 搜索界面预先选中的标签值。针对当前用户，取自管理界面「常规」页面中的「默认标签值」（包含按角色或组指定的值）。 ``label_options`` 为空时为空数组。 ``/api/v2/search`` 不会应用这些值。
+     - 搜索界面预先选中的标签值。针对当前用户，取自管理界面“系统”→“通用”中的“默认标签值”（包含按角色或组指定的值）。 ``label_options`` 为空时为空数组。 ``/api/v2/search`` 不会应用这些值。
    * - ``default_sort``
      - string
-     - 搜索界面预先选中的排序值。针对当前用户，取自同一页面中的「默认排序值」。没有适用的值时为空字符串。 ``/api/v2/search`` 不会应用该值。
+     - 搜索界面预先选中的排序值。针对当前用户，取自管理界面“系统”→“通用”中的“默认排序值”。没有适用的值时为空字符串。 ``/api/v2/search`` 不会应用该值。
    * - ``theme``
      - object
      - 当前活动主题描述符。详见下方表格。
@@ -243,7 +243,7 @@ features
      - 相似文档 API（ ``GET /api/v2/documents/{docId}/similar`` ）是否启用（ ``api.search.similar`` ）。
    * - ``collapse_type``
      - string
-     - 按什么折叠搜索结果（ ``result.collapsed`` ）： ``none`` 、 ``minhash`` （相似内容）或 ``host`` 。
+     - 按什么折叠搜索结果（ ``result.collapsed`` ）：``none`` 、 ``minhash`` （相似内容）或 ``host`` 。
    * - ``user_tag``
      - boolean
      - 是否启用了按用户管理的用户标签（ ``user.tag.enabled`` ）。启用时，用户标签端点（ ``/api/v2/tags`` 、 ``/api/v2/documents/{docId}/tags`` ）可用，搜索命中中包含 ``tags`` 。
@@ -285,7 +285,7 @@ features
      - 已解析的安装指南 URL。无法解析时为空字符串。
    * - ``login_link``
      - boolean 或 string
-     - 是否应显示登录链接（管理界面「常规」页面中的「显示登录链接」）。该链接有效且通过 SSO 登录时（下面的 ``sso_enabled`` 为 ``true`` ），返回的不是布尔值，而是字符串 ``"sso/"`` （相对于页面基准 URL 的相对 URL）。
+     - 是否应显示登录链接（管理界面“系统”→“通用”中的“显示登录链接”）。该链接有效且通过 SSO 登录时（下面的 ``sso_enabled`` 为 ``true`` ），返回的不是布尔值，而是字符串 ``"sso/"`` （相对于页面基准 URL 的相对 URL）。
    * - ``sso_enabled``
      - boolean
      - 设置了 ``sso.type`` 且已安装处理它的 ``fess-sso-*`` 插件时为 ``true`` 。
@@ -297,10 +297,10 @@ features
      - RAG 聊天功能是否可用。
    * - ``ai_summary_enabled``
      - boolean
-     - AI 摘要（ ``POST /api/v2/search/summary`` ）是否可用: 当 ``rag.summary.enabled`` 为 ``true`` 且 LLM 可用时为 ``true`` 。它不依赖于 ``rag.chat.enabled`` （请参阅 :doc:`api-summary` ）。
+     - AI 摘要（ ``POST /api/v2/search/summary`` ）是否可用：当 ``rag.summary.enabled`` 为 ``true`` 且 LLM 可用时为 ``true`` 。它不依赖于 ``rag.chat.enabled`` （请参阅 :doc:`api-summary` ）。
    * - ``passkey_enabled``
      - boolean
-     - 是否可以使用通行密钥（WebAuthn）登录： ``passkey.enabled`` 为 ``true`` ，且 ``passkey.rp.id`` 和 ``passkey.origins`` 有可用的值时为 ``true`` 。为 ``false`` 时， ``/api/v2/auth/passkey`` 下的所有端点都返回 ``404`` （参见 :doc:`../config/security-passkey` ）。
+     - 是否可以使用通行密钥（WebAuthn）登录：``passkey.enabled`` 为 ``true`` ，且 ``passkey.rp.id`` 和 ``passkey.origins`` 有可用的值时为 ``true`` 。为 ``false`` 时，``/api/v2/auth/passkey`` 下的所有端点都返回 ``404`` （参见 :doc:`../config/security-passkey` ）。
 
 sort_options
 ~~~~~~~~~~~~
@@ -393,7 +393,7 @@ notifications
      - 在高级搜索中显示的通知。
    * - ``login``
      - string
-     - 在登录页面显示的通知。
+     - 在登录界面显示的通知。
 
 facet_views
 ~~~~~~~~~~~

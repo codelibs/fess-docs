@@ -6,8 +6,7 @@
 ====
 
 本节介绍 |Fess| 的扩展开发。
-提供插件开发、自定义连接器创建、主题定制等
-扩展 |Fess| 所需的信息。
+提供插件开发、自定义连接器创建、主题定制等扩展 |Fess| 所需的信息。
 
 目标读者
 ========
@@ -41,17 +40,17 @@
 
 |Fess| 作为Maven项目进行构建。开发时最简单的方式是从IDE启动。
 
-1. 获取源代码:
+1. 获取源代码：
 
    ::
 
        git clone https://github.com/codelibs/fess.git
 
-2. 导入到IDE:
+2. 导入到IDE：
 
    将获取到的目录作为Maven项目导入到IDE中。
 
-3. 下载OpenSearch所需的模块和插件:
+3. 下载OpenSearch所需的模块和插件：
 
    仅首次需要执行以下命令，将搜索引擎的模块和插件获取到 ``plugins`` 目录中。
 
@@ -59,13 +58,12 @@
 
        mvn antrun:run
 
-4. 启动开发服务器（从IDE）:
+4. 启动开发服务器（从IDE）：
 
-   在IDE中运行或以调试方式运行 ``org.codelibs.fess.FessBoot``，
-   然后在浏览器中打开 http://localhost:8080/。
-   管理界面为 http://localhost:8080/admin/ （初始账号: ``admin`` / ``admin``）。
+   在IDE中运行或以调试方式运行 ``org.codelibs.fess.FessBoot``，然后在浏览器中打开 http://localhost:8080/。
+   管理界面为 http://localhost:8080/admin/ （初始账号：``admin`` / ``admin``）。
 
-5. 构建软件包（生成分发包）:
+5. 构建软件包（生成分发包）：
 
    如果需要分发包，请执行 ``package`` 目标。
    生成的成果物会输出到 ``target/releases`` 中（如需跳过单元测试，请添加 ``-DskipTests``）。
@@ -85,15 +83,14 @@
 
     ``bin/fess`` 启动脚本包含在分发包（zip/rpm/deb）中。
     仅在源代码目录中执行 ``mvn package``，并不会在仓库根目录下生成 ``bin/fess``\ 。
-    在基于源代码进行开发时，请按照上文所述在IDE中运行 ``FessBoot``，
-    或使用展开后的分发包中的 ``bin/fess``\ 。
+    在基于源代码进行开发时，请按照上文所述在IDE中运行 ``FessBoot``，或使用展开后的分发包中的 ``bin/fess``\ 。
 
 架构概述
 ========
 
-|Fess| 由以下主要组件构成:
+|Fess| 由以下主要组件构成：
 
-组件构成
+组件结构
 --------
 
 .. list-table::
@@ -117,9 +114,7 @@
 --------
 
 - **LastaFlute**: Web框架（Action、Form、Validation）
-- **DBFlute**: 数据访问框架。面向OpenSearch的类型安全访问类（``Bhv`` / ``ConditionBean``）
-  由DBFlute的FreeGen功能与ESFlute模板生成
-  （重新生成命令为 ``mvn dbflute:freegen``）
+- **DBFlute**: 数据访问框架。面向OpenSearch的类型安全访问类（``Bhv`` / ``ConditionBean``）由DBFlute的FreeGen功能与ESFlute模板生成（重新生成命令为 ``mvn dbflute:freegen``）
 - **Lasta Di**: 依赖注入容器
 
 目录结构
@@ -154,7 +149,7 @@
 扩展点
 ======
 
-|Fess| 提供以下扩展点:
+|Fess| 提供以下扩展点：
 
 插件
 ----
@@ -166,32 +161,31 @@
 - **Web应用插件**: 扩展Web界面（通过Lasta Di的组件覆盖与资源合并）
 - **Ingest插件**: 索引时的数据加工（继承 ``Ingester``）
 
-详情: :doc:`plugin-architecture`
+详情：:doc:`plugin-architecture`
 
 .. note::
 
     |Fess| 本体以 ``war`` 形式打包。在本地构建插件时，
-    如果无法将 |Fess| 解析为依赖项，请将 ``pom.xml`` 中的 ``<packaging>`` 临时改为 ``jar``，
-    执行 ``mvn clean install -DskipTests``，然后再改回 ``war``\ 。
+    如果无法将 |Fess| 解析为依赖项，请将 ``pom.xml`` 中的 ``<packaging>`` 临时改为 ``jar``，执行 ``mvn clean install -DskipTests``，然后再改回 ``war``\ 。
 
 主题
 ----
 
 可以自定义搜索界面的设计。
 
-详情: :doc:`theme-development`
+详情：:doc:`theme-development`
 
 配置
 ----
 
 可以通过 ``fess_config.properties`` 自定义许多行为。
 
-详情: :doc:`../config/intro`
+详情：:doc:`../config/intro`
 
 插件开发
 ========
 
-有关插件开发的详细信息，请参阅以下内容:
+有关插件开发的详细信息，请参阅以下内容：
 
 - :doc:`plugin-architecture` - 插件架构
 - :doc:`datastore-plugin` - 数据存储插件开发
@@ -217,8 +211,8 @@
 测试
 ----
 
-- 单元测试（``*Test.java``）: 在默认的 ``build`` 配置文件下作为 ``mvn test`` 执行
-- 集成测试（``*Tests.java``）: 通过 ``mvn test -P integrationTests`` 执行。
+- 单元测试（``*Test.java``）：在默认的 ``build`` 配置文件下作为 ``mvn test`` 执行
+- 集成测试（``*Tests.java``）：通过 ``mvn test -P integrationTests`` 执行。
   执行集成测试需要运行中的 |Fess| 服务器与OpenSearch
 
 日志

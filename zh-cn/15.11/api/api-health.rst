@@ -31,7 +31,7 @@ HTTP 方法            GET
 
 .. note::
 
-   无法连接搜索引擎时， ``/api/v2/search`` 不会返回503，而是返回200，并带有 ``partial: true`` 且没有命中（请参阅 :doc:`api-search`）。需要区分“无搜索结果”和“搜索引擎已停止”的客户端，应检查搜索响应中的 ``partial``，并可用此端点确认搜索引擎的状态。
+   无法连接搜索引擎时，``/api/v2/search`` 不会返回503，而是返回200，并带有 ``partial: true`` 且没有命中（请参阅 :doc:`api-search`）。需要区分“无搜索结果”和“搜索引擎已停止”的客户端，应检查搜索响应中的 ``partial``，并可用此端点确认搜索引擎的状态。
 
 ``engine`` 各字段说明如下。
 
@@ -39,11 +39,11 @@ HTTP 方法            GET
 .. list-table:: engine 字段
 
    * - ``status``
-     - 集群状态。为大写的 ``GREEN`` / ``YELLOW`` / ``RED`` 之一。即使集群为 ``GREEN``，只要 |Fess| 的某个索引带有写入阻止，也为 ``YELLOW``（见上文）。无法连接搜索引擎时为 ``UNAVAILABLE``\ 。
+     - 集群状态。为大写的 ``GREEN`` / ``YELLOW`` / ``RED`` 之一。即使集群为 ``GREEN``，只要 |Fess| 的某个索引带有写入阻止，也为 ``YELLOW``\ （见上文）。无法连接搜索引擎时为 ``UNAVAILABLE``\ 。
    * - ``ping_status``
      - ping 的状态码（int）。集群为 ``RED`` 或无法连接搜索引擎时值为 ``1``\ ，其他情况（\ ``GREEN`` / ``YELLOW``\ ）值为 ``0``\ 。
 
-表: engine 字段
+表：engine 字段
 
 由于该端点无需认证即可调用，因此不会返回集群名称（\ ``cluster_name``\ ）。
 
@@ -104,7 +104,7 @@ HTTP 方法            GET
 错误模型详情请参阅 :doc:`api-overview`。该端点返回的 HTTP 状态码如下。
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
-.. list-table:: 响应一览
+.. list-table:: 响应列表
 
    * - 状态码
      - 说明
@@ -117,4 +117,4 @@ HTTP 方法            GET
    * - 503 Service Unavailable
      - 集群为 ``RED`` 或无法连接搜索引擎时。错误信封（\ ``error.code: service_unavailable``\ ）中，\ ``error.details.engine`` 包含引擎快照。响应头 ``Retry-After: 5`` 告知客户端重试前需等待的秒数。
 
-表: 响应一览
+表：响应列表

@@ -63,7 +63,7 @@ JobLog API是用于查看和管理 |Fess| 作业执行日志的API。
    * - ``page``
      - Integer
      - 否
-     - 页码（从1开始，默认: 1）
+     - 页码（从1开始，默认：1）
    * - ``id``
      - String
      - 否
@@ -121,19 +121,19 @@ JobLog API是用于查看和管理 |Fess| 作业执行日志的API。
    * - ``job_name``
      - 作业名称
    * - ``job_status``
-     - 作业状态（``ok``: 成功、``fail``: 失败、``running``: 执行中）
+     - 作业状态（``ok``：成功、``fail``：失败、``running``：执行中）
    * - ``target``
      - 执行目标（调度器的目标名称，默认值为 ``all``）
    * - ``script_type``
-     - 脚本类型（例: ``javascript``）
+     - 脚本类型（例：``javascript``）
    * - ``script_data``
      - 执行脚本
    * - ``script_result``
      - 执行结果
    * - ``start_time``
-     - 开始时刻（epoch毫秒；以字符串形式返回）
+     - 开始时间（epoch毫秒；以字符串形式返回）
    * - ``end_time``
-     - 结束时刻（epoch毫秒；以字符串形式返回）。执行中的作业不返回此字段。
+     - 结束时间（epoch毫秒；以字符串形式返回）。执行中的作业不返回此字段。
 
 .. note::
 
@@ -255,5 +255,5 @@ JobLog API是用于查看和管理 |Fess| 作业执行日志的API。
 
 - :doc:`api-admin-overview` - Admin API概述
 - :doc:`api-admin-scheduler` - 调度器API
-- :doc:`api-admin-crawlinginfo` - 爬虫信息API
+- :doc:`api-admin-crawlinginfo` - 爬网信息API
 - :doc:`../../admin/joblog-guide` - 作业日志管理指南

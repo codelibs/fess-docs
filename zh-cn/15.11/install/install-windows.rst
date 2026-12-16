@@ -7,8 +7,7 @@
 
 .. note::
 
-   |Fess| 不包含搜索引擎。需要单独准备 OpenSearch 服务器，
-   下面的步骤将进行构建。
+   |Fess| 不包含搜索引擎。需要单独准备 OpenSearch 服务器，下面的步骤也包含其搭建方法。
 
 前提条件
 ========
@@ -52,24 +51,24 @@ PowerShell 的情况::
 
    设置环境变量的方法：
 
-   1. 从「开始」菜单打开「设置」
-   2. 点击「系统」→「关于」→「系统高级设置」
-   3. 点击「环境变量」按钮
-   4. 在「系统环境变量」或「用户环境变量」中设置
+   1. 从“开始”菜单打开“设置”
+   2. 点击“系统”→“关于”→“系统高级设置”
+   3. 点击“环境变量”按钮
+   4. 在“系统环境变量”或“用户环境变量”中设置
 
 步骤 1: 安装 OpenSearch
 =======================
 
 .. tip::
 
-   |Fess| 附带的 ``bin\fess-setup`` 可以一条命令完成下面的步骤：将 OpenSearch 下载并解压到 |Fess| 目录下的 ``opensearch\`` 中，安装所需插件，并向其 ``config\opensearch.yml`` 添加 ``configsync.config_path`` 和 ``plugins.security.disabled: true``\ 。请先按照步骤 2 的说明解压 |Fess| 的 ZIP。
+   |Fess| 内置的 ``bin\fess-setup`` 可以一条命令完成下面的步骤：将 OpenSearch 下载并解压到 |Fess| 目录下的 ``opensearch\`` 中，安装所需插件，并向其 ``config\opensearch.yml`` 添加 ``configsync.config_path`` 和 ``plugins.security.disabled: true``\ 。请先按照步骤 2 的说明解压 |Fess| 的 ZIP。
 
    ::
 
        > cd C:\fess-15.11.0
        > bin\fess-setup install opensearch
 
-   ``bin\fess.in.bat`` 会找到以这种方式安装的 OpenSearch，并将指向其 ``config\dictionary`` 目录的 ``dictionary/`` 传递给 |Fess|\ ，因此只要 OpenSearch 在同一主机上运行，步骤 2 的「配置 Fess」就无需修改。命令会显示它添加的配置，以及 ``bin\fess.in.bat`` 能否找到该安装。在让 OpenSearch 监听 ``localhost`` 以外的地址之前，请阅读「配置 OpenSearch」中的警告。
+   ``bin\fess.in.bat`` 会找到以这种方式安装的 OpenSearch，并将指向其 ``config\dictionary`` 目录的 ``dictionary/`` 传递给 |Fess|\ ，因此只要 OpenSearch 在同一主机上运行，步骤 2 的“配置 Fess”就无需修改。命令会显示它添加的配置，以及 ``bin\fess.in.bat`` 能否找到该安装。在让 OpenSearch 监听 ``localhost`` 以外的地址之前，请阅读“配置 OpenSearch”中的警告。
 
    如果想逐步确认，或者要使用已有的 OpenSearch，请按照下面的步骤操作。
    若只需向已有的 OpenSearch 安装插件，请使用
@@ -264,8 +263,8 @@ PowerShell 的情况::
 
 .. note::
 
-   - ``service.bat`` 内部会读取 ``bin\fess.in.bat``，因此在「配置 Fess」中设置的外部 OpenSearch 连接配置也会反映到服务中。
-   - 默认启动类型为「手动」。要在系统启动时自动启动，请在注册服务前将环境变量 ``FESS_START_TYPE`` 设置为 ``auto``，或在注册后通过服务管理工具（``services.msc``）将启动类型更改为「自动」。
+   - ``service.bat`` 内部会读取 ``bin\fess.in.bat``，因此在“配置 Fess”中设置的外部 OpenSearch 连接配置也会反映到服务中。
+   - 默认启动类型为“手动”。要在系统启动时自动启动，请在注册服务前将环境变量 ``FESS_START_TYPE`` 设置为 ``auto``，或在注册后通过服务管理工具（``services.msc``）将启动类型更改为“自动”。
    - ``service.bat`` 仅能注册 |Fess| 服务。如需将 OpenSearch 注册为服务，请参阅 OpenSearch 提供的相关说明。
 
 防火墙设置
@@ -273,14 +272,14 @@ PowerShell 的情况::
 
 在 Windows Defender 防火墙中开放必要的端口。
 
-1. 打开「控制面板」→「Windows Defender 防火墙」→「高级设置」
+1. 打开“控制面板”→“Windows Defender 防火墙”→“高级设置”
 
-2. 在「入站规则」中创建新规则
+2. 在“入站规则”中创建新规则
 
-   - 规则类型: 端口
-   - 协议和端口: TCP、8080
-   - 操作: 允许连接
-   - 名称: Fess Web Interface
+   - 规则类型：端口
+   - 协议和端口：TCP、8080
+   - 操作：允许连接
+   - 名称：Fess Web Interface
 
 或者，在 PowerShell 中执行::
 

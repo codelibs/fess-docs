@@ -6,11 +6,11 @@
 ====
 
 本指南介绍 |Fess| 爬虫的高级配置。
-有关基本爬虫配置,请参阅 :doc:`crawler-basic`。
+有关基本爬虫配置，请参阅 :doc:`crawler-basic`。
 
 .. warning::
    本页的配置可能会影响整个系统。
-   变更配置时,请在测试环境中充分测试后再应用到生产环境。
+   变更配置时，请充分测试后再应用到生产环境。
 
 全局配置
 ========
@@ -20,9 +20,9 @@
 
 爬虫的详细配置在以下文件中进行。
 
-- **主配置**: ``/etc/fess/fess_config.properties`` (或 ``app/WEB-INF/classes/fess_config.properties``)
-- **内容长度配置**: ``app/WEB-INF/classes/crawler/contentlength.xml``
-- **组件配置**: ``app/WEB-INF/classes/crawler/container.xml``
+- **主配置**：``/etc/fess/fess_config.properties`` （或 ``app/WEB-INF/classes/fess_config.properties``）
+- **内容长度配置**：``app/WEB-INF/classes/crawler/contentlength.xml``
+- **组件配置**：``app/WEB-INF/classes/crawler/container.xml``
 
 .. _config-env-override:
 
@@ -35,7 +35,7 @@
    :header-rows: 1
    :widths: 25 35 40
 
-   * - 对象
+   * - 适用对象
      - JVM 选项
      - 环境变量
    * - ``fess_config.properties`` 的键
@@ -47,18 +47,18 @@
 
 变量名由前缀（``FESS_CONFIG_`` 或 ``FESS_SYSTEM_``）加上大写的键构成，其中字母和数字以外的每个字符都替换为 ``_``。例如，``http.proxy.password`` 对应 ``FESS_CONFIG_HTTP_PROXY_PASSWORD``，``rag.llm.gemini.api.key`` 对应 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY``，``rag.llm.name`` 对应 ``FESS_SYSTEM_RAG_LLM_NAME``。
 
-- ``fess_config.properties`` 的键按以下顺序读取：``-D`` 选项、环境变量、``fess_config.properties``、|Fess| 自带的默认值。
-- 对于 ``system.properties`` 的键，如果 ``system.properties`` 中有值（包括在管理界面 > 系统 > 常规中设置的值），则使用该值。仅当 ``system.properties`` 中没有值时，``-D`` 选项和环境变量才生效，且 ``-D`` 选项优先。
+- ``fess_config.properties`` 的键按以下顺序读取：``-D`` 选项、环境变量、``fess_config.properties``、|Fess| 内置的默认值。
+- 对于 ``system.properties`` 的键，如果 ``system.properties`` 中有值（包括在管理界面“系统 > 通用”中设置的值），则使用该值。仅当 ``system.properties`` 中没有值时，``-D`` 选项和环境变量才生效，且 ``-D`` 选项优先。
 - 空的环境变量视为未设置。值为空的 ``-D`` 选项不会遮盖已设置的环境变量。
-- 这些变量会被 |Fess| 启动的进程（例如爬虫）继承。
+- 环境变量会被 |Fess| 启动的子进程（例如爬虫）继承。
 - 对于不支持 ``-D`` 选项的设置，环境变量同样不生效。
 
-密码、API 密钥等机密信息请通过环境变量传递。``-D`` 选项会成为 ``ps`` 和 ``docker top`` 所显示命令行的一部分，并且会在 |Fess| 启动的爬虫、suggest、缩略图和 chunk 进程的命令行中重复出现。当机密信息以 ``-Dfess.config.*`` 或 ``-Dfess.system.*`` 选项传递时，|Fess| 会在启动时向 ``fess.log`` 写入警告。警告中会写明键和变量名，但绝不会写入值。警告的对象是在管理界面 > 系统 > 系统信息中作为机密被掩码显示值的键（例如 ``search_engine.password``、``app.cipher.key`` 和 ``rag.llm.*.api.key``），值为空的选项不在其列。SSO 的客户端 ID（``*.client.id``）会出现在登录重定向的 URL 中，不属于机密，因此不会发出警告。``FESS_CONFIG_*`` 和 ``FESS_SYSTEM_*`` 变量的值会在管理界面 > 系统 > 系统信息中被掩码显示。
+密码、API 密钥等机密信息请通过环境变量传递。``-D`` 选项会成为 ``ps`` 和 ``docker top`` 所显示命令行的一部分，并且会在 |Fess| 启动的爬虫、搜索建议、缩略图和分块各进程的命令行中重复出现。当机密信息以 ``-Dfess.config.*`` 或 ``-Dfess.system.*`` 选项传递时，|Fess| 会在启动时向 ``fess.log`` 写入警告。警告中会写明键和变量名，但绝不会写入值。警告的对象是在管理界面“系统信息”中作为机密被掩码显示值的键（例如 ``search_engine.password``、``app.cipher.key`` 和 ``rag.llm.*.api.key``），值为空的选项不在其列。SSO 的客户端 ID（``*.client.id``）会出现在登录重定向的 URL 中，不属于机密，因此不会发出警告。``FESS_CONFIG_*`` 和 ``FESS_SYSTEM_*`` 变量的值会在管理界面“系统信息”中被掩码显示。
 
 变量的设置位置取决于 |Fess| 的启动方式：
 
 - Docker：通过 ``compose.yaml`` 中的 ``environment:`` 或 ``docker run -e`` 传递。能够使用 Docker 套接字的人可以通过 ``docker inspect`` 看到该值。
-- RPM / DEB 软件包（systemd）：``/etc/sysconfig/fess``（DEB 为 ``/etc/default/fess``）会作为 systemd 的 ``EnvironmentFile`` 读取，因此请添加不带 ``export`` 的 ``FESS_CONFIG_<KEY>=value`` 行。SysV init 脚本只会向 |Fess| 传递固定列表中的变量，因此请在其中写成 ``export FESS_CONFIG_<KEY>=value``。请将该文件设置为仅 ``root`` 可读。
+- RPM / DEB 软件包（systemd）：``/etc/sysconfig/fess``\ （DEB 为 ``/etc/default/fess``）会作为 systemd 的 ``EnvironmentFile`` 读取，因此请添加不带 ``export`` 的 ``FESS_CONFIG_<KEY>=value`` 行。SysV init 脚本只会向 |Fess| 传递固定列表中的变量，因此请在其中写成 ``export FESS_CONFIG_<KEY>=value``。请将该文件设置为仅 ``root`` 可读。
 
 默认脚本
 --------------------
@@ -119,7 +119,7 @@ HTTP 爬虫的线程池配置。
      - ``false``
 
 配置示例
-~~~~~~
+~~~~~~~~
 
 ::
 
@@ -141,7 +141,7 @@ HTTP 爬虫的线程池配置。
      - 说明
      - 默认值
    * - ``crawler.document.max.alphanum.term.size``
-     - 英数字单词最大长度
+     - 字母和数字单词最大长度
      - ``20``
    * - ``crawler.document.max.symbol.term.size``
      - 符号单词最大长度
@@ -151,11 +151,11 @@ HTTP 爬虫的线程池配置。
      - ``false``
 
 配置示例
-~~~~~~
+~~~~~~~~
 
 ::
 
-    # 将英数字最大长度改为50个字符
+    # 将字母和数字单词的最大长度改为50个字符
     crawler.document.max.alphanum.term.size=50
 
     # 将符号最大长度改为20个字符
@@ -165,8 +165,7 @@ HTTP 爬虫的线程池配置。
     crawler.document.duplicate.term.removed=true
 
 .. note::
-   增大 ``max.alphanum.term.size`` 可以完整索引长ID、令牌、URL等,
-   但会增加索引大小。
+   增大 ``max.alphanum.term.size`` 可以完整索引长ID、令牌、URL等，但会增加索引大小。
 
 字符处理配置
 ------------
@@ -186,11 +185,11 @@ HTTP 爬虫的线程池配置。
      - ``u002eu06d4...``
 
 配置示例
-~~~~~~
+~~~~~~~~
 
 ::
 
-    # 默认值(包含Unicode字符)
+    # 默认值（包含Unicode字符）
     crawler.document.space.chars=u0009u000Au000Bu000Cu000Du001Cu001Du001Eu001Fu0020u00A0u1680u180Eu2000u2001u2002u2003u2004u2005u2006u2007u2008u2009u200Au200Bu200Cu202Fu205Fu3000uFEFFuFFFDu00B6
 
     crawler.document.fullstop.chars=u002eu06d4u2e3cu3002
@@ -219,7 +218,7 @@ HTTP 爬虫的线程池配置。
      - ``UTF-8``
 
 配置示例
-~~~~~~
+~~~~~~~~
 
 ::
 
@@ -285,11 +284,11 @@ robots.txt 配置
      - ``true``
 
 配置示例
-~~~~~~
+--------
 
 ::
 
-    # 忽略 robots.txt(不推荐)
+    # 忽略 robots.txt（不推荐）
     crawler.ignore.robots.txt=false
 
     # 忽略 robots 元标签（包括 X-Robots-Tag）
@@ -323,7 +322,7 @@ robots.txt 配置
 像 ``5xx`` 这样按类别指定时，表示 500～599 的所有状态码。
 
 配置示例
-~~~~~~
+--------
 
 ::
 
@@ -341,7 +340,7 @@ robots.txt 配置
      - 说明
      - 默认值
    * - ``crawler.system.monitor.interval``
-     - 系统监控间隔(秒)
+     - 系统监控间隔（秒）
      - ``60``
 
 ::
@@ -379,7 +378,7 @@ robots.txt 配置
      - ``cpu``
 
 配置示例
-~~~~~~
+~~~~~~~~
 
 ::
 
@@ -411,7 +410,7 @@ robots.txt 配置
      - ``title=title:string...``
 
 配置示例
-~~~~~~
+--------
 
 ::
 
@@ -460,7 +459,7 @@ XPath 配置
      - ``//LINK[@rel='canonical'][1]/@href``
 
 配置示例
-~~~~~~
+~~~~~~~~
 
 ::
 
@@ -486,12 +485,9 @@ XPath 配置
 .. note::
 
    更改会从下次被爬取并注册到索引的文档开始生效。
-   当系统设置的「检查上次修改时间」（差分爬取）启用时，自上次爬取以来未更新
-   （ ``Last-Modified`` 不比索引中的最后修改时间新）的文档即使重新爬取也不会被重新获取，
-   因此仍保留用以前的 XPath 提取的内容。要使更改应用于已爬取的文档，
-   请从索引中删除目标文档后重新爬取等，重建索引。
+   当系统设置的“检查上次修改时间”（差分爬取）启用时，自上次爬取以来未更新（ ``Last-Modified`` 不比索引中的最后修改时间新）的文档即使重新爬取也不会被重新获取，因此仍保留用以前的 XPath 提取的内容。要使更改应用于已爬取的文档，请从索引中删除目标文档后重新爬取等，重建索引。
 
-要按爬取配置更改 XPath，请在 Web 爬取配置的「配置参数」中按如下方式指定。
+要按爬取配置更改 XPath，请在 Web 爬取配置的“配置参数”中按如下方式指定。
 在指定的爬取配置中，其优先于 ``crawler.document.html.*.xpath`` 的值。
 语言和摘要也可以分别通过 ``field.xpath.default.lang`` 、 ``field.xpath.default.digest`` 指定。
 
@@ -517,10 +513,10 @@ HTML 标签处理
      - ``120``
    * - ``crawler.document.html.default.lang``
      - 默认语言
-     - (空)
+     - （空）
 
 配置示例
-~~~~~~
+~~~~~~~~
 
 ::
 
@@ -545,19 +541,19 @@ URL 模式过滤器
      - 默认值
    * - ``crawler.document.html.default.include.index.patterns``
      - 包含在索引中的 URL 模式
-     - (空)
+     - （空）
    * - ``crawler.document.html.default.exclude.index.patterns``
      - 从索引中排除的 URL 模式
      - ``(?i).*(css|js|jpeg...)``
    * - ``crawler.document.html.default.include.search.patterns``
      - 包含在搜索结果中的 URL 模式
-     - (空)
+     - （空）
    * - ``crawler.document.html.default.exclude.search.patterns``
      - 从搜索结果中排除的 URL 模式
-     - (空)
+     - （空）
 
 配置示例
-~~~~~~
+~~~~~~~~
 
 ::
 
@@ -582,7 +578,7 @@ URL 模式过滤器
      - 默认值
    * - ``crawler.document.file.name.encoding``
      - 文件名编码
-     - (空)
+     - （空）
    * - ``crawler.document.file.no.title.label``
      - 无标题文件的标签
      - ``No title.``
@@ -597,7 +593,7 @@ URL 模式过滤器
      - ``200``
 
 配置示例
-~~~~~~
+~~~~~~~~
 
 ::
 
@@ -632,10 +628,10 @@ URL 模式过滤器
      - ``true``
    * - ``crawler.document.file.default.lang``
      - 默认语言
-     - (空)
+     - （空）
 
 配置示例
-~~~~~~
+~~~~~~~~
 
 ::
 
@@ -655,19 +651,19 @@ URL 模式过滤器
      - 默认值
    * - ``crawler.document.file.default.include.index.patterns``
      - 包含在索引中的模式
-     - (空)
+     - （空）
    * - ``crawler.document.file.default.exclude.index.patterns``
      - 从索引中排除的模式
-     - (空)
+     - （空）
    * - ``crawler.document.file.default.include.search.patterns``
      - 包含在搜索结果中的模式
-     - (空)
+     - （空）
    * - ``crawler.document.file.default.exclude.search.patterns``
      - 从搜索结果中排除的模式
-     - (空)
+     - （空）
 
 配置示例
-~~~~~~
+~~~~~~~~
 
 ::
 
@@ -682,12 +678,9 @@ MIME 类型检测覆盖
 
 默认情况下，|Fess| 使用 Apache Tika 进行基于内容的 MIME 类型检测。
 在某些情况下，基于内容的检测可能会产生错误的结果。
-例如，以 ``REM`` 注释开头的 Oracle SQL 文件可能会被错误地检测为
-批处理文件（``application/x-bat``），因为 ``REM`` 关键字
-与批处理文件的魔术模式匹配。
+例如，以 ``REM`` 注释开头的 Oracle SQL 文件可能会被错误地检测为批处理文件（``application/x-bat``），因为 ``REM`` 关键字与批处理文件的魔术模式匹配。
 
-``crawler.document.mimetype.extension.overrides`` 属性允许您
-基于文件扩展名覆盖 MIME 类型检测，从而绕过特定文件类型的基于内容的检测。
+``crawler.document.mimetype.extension.overrides`` 属性允许您基于文件扩展名覆盖 MIME 类型检测，从而绕过特定文件类型的基于内容的检测。
 
 .. list-table::
    :header-rows: 1
@@ -698,7 +691,7 @@ MIME 类型检测覆盖
      - 默认值
    * - ``crawler.document.mimetype.extension.overrides``
      - 扩展名到 MIME 类型的覆盖映射（每行一个，格式：``.ext=mime/type``）
-     - (空)
+     - （空）
 
 配置示例
 ~~~~~~~~~
@@ -716,8 +709,7 @@ MIME 类型检测覆盖
 扩展名匹配不区分大小写（``.SQL`` 和 ``.sql`` 被视为相同）。
 
 .. note::
-   当文件扩展名与此映射中的条目匹配时，将立即返回配置的 MIME 类型，
-   而不执行基于内容的检测。
+   当文件扩展名与此映射中的条目匹配时，将立即返回配置的 MIME 类型，而不执行基于内容的检测。
    扩展名不在映射中的文件将继续使用正常的 Tika 检测。
 
 缓存配置
@@ -737,8 +729,8 @@ MIME 类型检测覆盖
      - 启用文档缓存
      - ``true``
    * - ``crawler.document.cache.max.size``
-     - 缓存最大大小(字节)
-     - ``2621440`` (2.5MB)
+     - 缓存最大大小（字节）
+     - ``2621440`` （2.5MB）
    * - ``crawler.document.cache.supported.mimetypes``
      - 缓存目标 MIME 类型
      - ``text/html``
@@ -747,7 +739,7 @@ MIME 类型检测覆盖
      - ``text/html``
 
 配置示例
-~~~~~~
+~~~~~~~~
 
 ::
 
@@ -764,8 +756,7 @@ MIME 类型检测覆盖
     crawler.document.cache.html.mimetypes=text/html,application/xhtml+xml
 
 .. note::
-   启用缓存后,搜索结果中会显示缓存链接,
-   用户可以查看爬取时的内容。
+   启用缓存后，搜索结果中会显示缓存链接，用户可以查看爬取时的内容。
 
 JVM 选项
 ==============
@@ -822,15 +813,15 @@ JVM 选项
    * - 选项
      - 说明
    * - ``-Xms128m``
-     - 初始堆大小(128MB)
+     - 初始堆大小（128MB）
    * - ``-Xmx512m``
-     - 最大堆大小(512MB)
+     - 最大堆大小（512MB）
    * - ``-XX:MaxMetaspaceSize=128m``
-     - Metaspace 最大大小(128MB)
+     - Metaspace 最大大小（128MB）
    * - ``-XX:+UseG1GC``
      - 使用 G1 垃圾收集器
    * - ``-XX:MaxGCPauseMillis=60000``
-     - GC 停止时间目标值(60秒)
+     - GC 停止时间目标值（60秒）
    * - ``-XX:-HeapDumpOnOutOfMemoryError``
      - 禁用 OutOfMemory 时的堆转储
 
@@ -839,7 +830,7 @@ JVM 选项
 
 以下示例只列出默认值中需要改写的行，其余行请保持不变。
 
-**爬取大型文件时:**
+**爬取大型文件时：**
 
 ::
 
@@ -847,7 +838,7 @@ JVM 选项
     -Xmx2g\n\
     -XX:MaxMetaspaceSize=256m\n\
 
-**调试时:**
+**调试时：**
 
 ::
 
@@ -885,7 +876,7 @@ SMB 客户端设置
 
 此时无法加密的连接会直接失败，而不会改用明文：不支持 SMB3 加密的服务器或协议版本，以及匿名会话。
 
-缩略图任务在以 ``jvm.thumbnail.options`` 启动的独立进程中读取文件。如果要为这类共享上的文件生成缩略图，请在该选项中也添加您在 ``jvm.crawler.options`` 中添加的那一行。
+缩略图作业在以 ``jvm.thumbnail.options`` 启动的独立进程中读取文件。如果要为这类共享上的文件生成缩略图，请在该选项中也添加您在 ``jvm.crawler.options`` 中添加的那一行。
 
 从搜索结果下载的文件由 |Fess| 服务器自身的进程读取。对于要求加密的共享上的文件，还需将所选的选项（不带 ``\n\`` ）添加到 ``FESS_JAVA_OPTS``\ ：在 ``bin/fess.in.sh`` （Windows 上为 ``bin\fess.in.bat`` ）中指定；使用 Docker 时，在容器的环境变量 ``FESS_JAVA_OPTS`` 中指定。
 
@@ -903,18 +894,18 @@ SMB 客户端设置
 
 ::
 
-    # 在管理页面的爬取配置中调整线程数
+    # 在管理界面的爬取配置中调整线程数
     线程数: 10
 
 但需注意目标服务器的负载。
 
 **2. 调整超时**
 
-对于响应慢的网站,可调整超时时间。
+对于响应慢的网站，可调整超时时间。
 
 ::
 
-    # 在爬取配置的"配置参数"中添加
+    # 在爬取配置的“配置参数”中添加
     client.connectionTimeout=10000
     client.soTimeout=30000
 
@@ -929,7 +920,7 @@ SMB 客户端设置
 
 **4. 重试配置**
 
-HTTP 爬取的重试次数（默认5次）和重试间隔（默认500毫秒）是内置固定值，无法通过爬取配置的"配置参数"进行更改。若要减少在无响应URL上的等待时间，请调整上述超时设置或排除不必要的URL。
+HTTP 爬取的重试次数（默认5次）和重试间隔（默认500毫秒）是内置固定值，无法通过爬取配置的“配置参数”进行更改。若要减少在无响应URL上的等待时间，请调整上述超时设置或排除不必要的URL。
 
 内存使用量优化
 --------------------
@@ -953,7 +944,7 @@ HTTP 爬取的重试次数（默认5次）和重试间隔（默认500毫秒）�
 
 ::
 
-    # 在爬取配置的"配置参数"中添加
+    # 在爬取配置的“配置参数”中添加
     client.maxContentLength=10485760  # 10MB
 
 详情请参阅 :doc:`setup-memory`。
@@ -963,7 +954,7 @@ HTTP 爬取的重试次数（默认5次）和重试间隔（默认500毫秒）�
 
 **1. 优化 XPath**
 
-排除不需要的元素(导航、广告等)。
+排除不需要的元素（导航、广告等）。
 
 ::
 
@@ -991,12 +982,12 @@ HTTP 爬取的重试次数（默认5次）和重试间隔（默认500毫秒）�
 内存不足
 ----------
 
-**症状:**
+**症状：**
 
-- ``fess_crawler.log`` 中记录了 ``OutOfMemoryError``
+- ``fess-crawler.log`` 中记录了 ``OutOfMemoryError``
 - 爬取中途停止
 
-**对策:**
+**对策：**
 
 1. 增加爬虫堆大小（改写 ``jvm.crawler.options`` 默认值中的 ``-Xms`` 和 ``-Xmx`` 行）
 
@@ -1014,14 +1005,14 @@ HTTP 爬取的重试次数（默认5次）和重试间隔（默认500毫秒）�
 爬取缓慢
 --------------
 
-**症状:**
+**症状：**
 
 - 爬取耗时过长
 - 频繁发生超时
 
-**对策:**
+**对策：**
 
-1. 增加线程数(注意目标服务器负载)
+1. 增加线程数（注意目标服务器负载）
 
 2. 调整超时
 
@@ -1035,12 +1026,12 @@ HTTP 爬取的重试次数（默认5次）和重试间隔（默认500毫秒）�
 无法提取特定内容
 ------------------------------
 
-**症状:**
+**症状：**
 
 - 页面文本未正确提取
 - 重要信息未包含在搜索结果中
 
-**对策:**
+**对策：**
 
 1. 确认并调整 XPath
 
@@ -1054,17 +1045,17 @@ HTTP 爬取的重试次数（默认5次）和重试间隔（默认500毫秒）�
 
        crawler.document.html.pruned.tags=script,style
 
-3. 对于由 JavaScript 动态生成的内容,请考虑其他方法(如 API 爬取)
+3. 对于由 JavaScript 动态生成的内容，请考虑其他方法（如 API 爬取）
 
 发生乱码
 ------------------
 
-**症状:**
+**症状：**
 
 - 搜索结果中出现乱码
 - 特定语言未正确显示
 
-**对策:**
+**对策：**
 
 1. 确认编码配置
 
@@ -1083,30 +1074,30 @@ HTTP 爬取的重试次数（默认5次）和重试间隔（默认500毫秒）�
 
    ::
 
-       grep -i "encoding" /var/log/fess/fess_crawler.log
+       grep -i "encoding" /var/log/fess/fess-crawler.log
 
 最佳实践
 ==================
 
 1. **在测试环境中验证**
 
-   应用到生产环境前,请在测试环境中充分验证。
+   应用到生产环境前，请在测试环境中充分验证。
 
 2. **逐步调整**
 
-   不要一次大幅变更配置,应逐步调整并确认效果。
+   不要一次大幅变更配置，应逐步调整并确认效果。
 
 3. **监控日志**
 
-   变更配置后,请监控日志以确认没有错误或性能问题。
+   变更配置后，请监控日志以确认没有错误或性能问题。
 
    ::
 
-       tail -f /var/log/fess/fess_crawler.log
+       tail -f /var/log/fess/fess-crawler.log
 
 4. **备份**
 
-   变更配置文件前,请务必进行备份。
+   变更配置文件前，请务必进行备份。
 
    ::
 
@@ -1123,10 +1114,10 @@ S3 爬虫
 -------
 
 .. note::
-   Amazon S3 与 S3 兼容存储的支持由 ``fess-storage-s3`` 插件提供，该插件不随发行包分发。请从
-   管理界面的「系统 > 插件」页面安装，或执行 ``bin/fess-setup install plugin fess-storage-s3`` 。
+   Amazon S3 与 S3 兼容存储的支持由 ``fess-storage-s3`` 插件提供，该插件不随发行包分发。请从管理界面的“系统 > 插件”页面安装，或执行 ``bin/fess-setup install plugin fess-storage-s3`` 。
 
 用于爬取 Amazon S3 和 S3 兼容存储（MinIO 等）的配置。
+在文件爬取配置的“配置参数”中添加以下内容。
 
 .. list-table::
    :header-rows: 1
@@ -1137,30 +1128,28 @@ S3 爬虫
      - 默认值
    * - ``client.endpoint``
      - S3 端点 URL
-     - (必须)
+     - （必须）
    * - ``client.accessKey``
      - 访问密钥
-     - (必须)
+     - （必须）
    * - ``client.secretKey``
      - 私密密钥
-     - (必须)
+     - （必须）
    * - ``client.region``
      - AWS 区域
      - ``us-east-1``
    * - ``client.maxContentLength``
-     - 取得对象的最大大小（字节）；超过此大小的对象将被跳过
-     - (无限制)
+     - 获取对象的最大大小（字节）；超过此大小的对象将被跳过
+     - （无限制）
    * - ``client.maxCachedContentSize``
      - 在内存中缓存的最大大小（字节）；超过此大小的内容将使用临时文件
-     - ``1048576`` (1MB)
+     - ``1048576`` （1MB）
    * - ``client.accessTimeout``
      - 访问超时（秒）。未设置时禁用
-     - (无限制)
+     - （无限制）
 
 配置示例
-~~~~~~
-
-在文件抓取配置的"配置参数"中添加以下内容。
+~~~~~~~~
 
 ::
 
@@ -1173,10 +1162,10 @@ GCS 爬虫
 --------
 
 .. note::
-   Google Cloud Storage 支持由 ``fess-storage-gcs`` 插件提供，该插件不随发行包分发。请从管理
-   界面的「系统 > 插件」页面安装，或执行 ``bin/fess-setup install plugin fess-storage-gcs`` 。
+   Google Cloud Storage 支持由 ``fess-storage-gcs`` 插件提供，该插件不随发行包分发。请从管理界面的“系统 > 插件”页面安装，或执行 ``bin/fess-setup install plugin fess-storage-gcs`` 。
 
 用于爬取 Google Cloud Storage 的配置。
+在文件爬取配置的“配置参数”中添加以下内容。
 
 .. list-table::
    :header-rows: 1
@@ -1187,27 +1176,25 @@ GCS 爬虫
      - 默认值
    * - ``client.projectId``
      - Google Cloud 项目 ID
-     - (必须)
+     - （必须）
    * - ``client.credentialsFile``
      - 服务账户 JSON 文件路径
-     - (可选)
+     - （可选）
    * - ``client.endpoint``
      - 自定义端点
-     - (可选)
+     - （可选）
    * - ``client.maxContentLength``
-     - 取得对象的最大大小（字节）；超过此大小的对象将被跳过
-     - (无限制)
+     - 获取对象的最大大小（字节）；超过此大小的对象将被跳过
+     - （无限制）
    * - ``client.maxCachedContentSize``
      - 在内存中缓存的最大大小（字节）；超过此大小的内容将使用临时文件
-     - ``1048576`` (1MB)
+     - ``1048576`` （1MB）
    * - ``client.accessTimeout``
      - 访问超时（秒）。未设置时禁用
-     - (无限制)
+     - （无限制）
 
 配置示例
-~~~~~~
-
-在文件抓取配置的"配置参数"中添加以下内容。
+~~~~~~~~
 
 ::
 
@@ -1217,17 +1204,16 @@ GCS 爬虫
 .. note::
    省略 ``credentialsFile`` 时，将使用环境变量 ``GOOGLE_APPLICATION_CREDENTIALS``\ 。
 
-动态内容爬取 (Playwright)
-=========================
+动态内容爬取（Playwright）
+==========================
 
 由 JavaScript 渲染的页面（例如 SPA）在通常的 HTTP 爬虫中只能获取渲染前的
-HTML，因此正文不会被索引。使用 Playwright 爬虫可以先用无头浏览器渲染页面，
-然后再获取内容。
+HTML，因此正文不会被索引。使用 Playwright 爬虫可以先用无头浏览器渲染页面，然后再获取内容。
 
 启用
 ----
 
-在网页爬取配置的"配置参数"中添加以下内容。
+在 Web 爬取配置的“配置参数”中添加以下内容。
 
 ::
 
@@ -1243,8 +1229,7 @@ HTML，因此正文不会被索引。使用 Playwright 爬虫可以先用无头�
 
 .. note::
    Playwright 的浏览器本体不包含在 |Fess| 的软件包中。
-   由于会在首次爬取时下载，在无法连接外部网络的环境中，
-   请预先以运行爬虫的操作系统用户身份进行安装。
+   由于会在首次爬取时下载，在无法连接外部网络的环境中，请预先以运行爬虫的操作系统用户身份进行安装。
 
    ::
 
@@ -1266,7 +1251,7 @@ HTML，因此正文不会被索引。使用 Playwright 爬虫可以先用无头�
 配置参数
 --------
 
-以下参数需要加上 ``client.`` 前缀，写入爬取配置的"配置参数"中。
+以下参数需要加上 ``client.`` 前缀，写入爬取配置的“配置参数”中。
 
 .. list-table::
    :header-rows: 1
@@ -1279,11 +1264,11 @@ HTML，因此正文不会被索引。使用 Playwright 爬虫可以先用无头�
      - 获取内容前等待的加载状态。以大写指定 ``LOAD``\ 、``DOMCONTENTLOADED``\ 、``NETWORKIDLE`` 中的一个
      - ``NETWORKIDLE``
    * - ``client.renderedStateTimeout``
-     - 等待 ``renderedState`` 的上限（毫秒）。为 0 以下时使用 Playwright 的默认值 (30000)
+     - 等待 ``renderedState`` 的上限（毫秒）。为 0 以下时使用 Playwright 的默认值（30000）
      - ``0``
    * - ``client.navigationTimeout``
-     - 页面跳转的上限（毫秒）。为 0 以下时使用 Playwright 的默认值 (30000)
-     - (未设置)
+     - 页面跳转的上限（毫秒）。为 0 以下时使用 Playwright 的默认值（30000）
+     - （未设置）
    * - ``client.contentWaitDuration``
      - 到达 ``renderedState`` 后至获取内容之前的额外等待时间（毫秒）
      - ``0``
@@ -1292,13 +1277,13 @@ HTML，因此正文不会被索引。使用 Playwright 爬虫可以先用无头�
      - ``false``
    * - ``client.blockedResourceTypes``
      - 浏览器不获取的资源类型（逗号分隔）
-     - (空)
+     - （空）
    * - ``client.ignoreHttpsErrors``
      - 忽略 HTTPS 证书的验证错误
      - ``false``
    * - ``client.proxyBypass``
      - 不经过代理的主机（逗号分隔）
-     - (空)
+     - （空）
 
 .. note::
    通过 ``location.replace(...)`` 或 ``<meta http-equiv="refresh" content="0;url=...">`` 自行跳转到其他页面的页面，按重定向处理：跳转目标按爬取配置的 URL 过滤器判断，并以目标自身的 URL 建立索引；爬取范围之外的目标会被跳过，且不会成为失败 URL。在到达 ``client.renderedState`` 之后才触发的重定向（例如 ``NETWORKIDLE`` 下数秒后的计时器）会以重定向之前的内容建立索引，此时可以用 ``client.contentWaitDuration`` 补足等待时间。
@@ -1316,7 +1301,7 @@ HTML，因此正文不会被索引。使用 Playwright 爬虫可以先用无头�
     client.blockedResourceTypes=image,media,font,ping,beacon,cspreport
 
 .. note::
-   用户代理和请求头将直接使用爬取配置中的"用户代理"以及请求头的设置。
+   用户代理和请求头将直接使用爬取配置中的“用户代理”以及请求头的设置。
    ``client.proxyHost``\ 、``client.proxyPort``\ 、``client.maxContentLength``
    等通用参数也会应用到浏览器。
 
@@ -1327,9 +1312,8 @@ HTML，因此正文不会被索引。使用 Playwright 爬虫可以先用无头�
 仅可在 DI 定义中配置的项目
 --------------------------
 
-以下项目无法在"配置参数"中更改。若要更改，请创建
-``app/WEB-INF/classes/crawler/client+playwrightClient.xml``\ ，
-重新定义 ``playwrightClient`` 组件。
+以下项目无法在“配置参数”中更改。若要更改，请创建
+``app/WEB-INF/classes/crawler/client+playwrightClient.xml``\ ，重新定义 ``playwrightClient`` 组件。
 
 .. list-table::
    :header-rows: 1
@@ -1342,11 +1326,11 @@ HTML，因此正文不会被索引。使用 Playwright 爬虫可以先用无头�
      - 使用的浏览器。``chromium``\ 、``firefox``\ 、``webkit``
      - ``chromium``
    * - ``launchOptions``
-     - 浏览器的启动选项 (``BrowserType.LaunchOptions``)
+     - 浏览器的启动选项（``BrowserType.LaunchOptions``）
      - ``headless=true``
    * - ``newContextOptions``
-     - 浏览器上下文的选项 (``Browser.NewContextOptions``)
-     - (无)
+     - 浏览器上下文的选项（``Browser.NewContextOptions``）
+     - （无）
    * - ``downloadTimeout``
      - 等待文件下载的上限（秒）
      - ``15``
@@ -1382,9 +1366,7 @@ HTML，因此正文不会被索引。使用 Playwright 爬虫可以先用无头�
 .. note::
    重新定义 ``playwrightClient`` 后，插件所持有的
    ``crawler/client++.xml`` 的组件定义将被完全替换。
-   未写明的属性会恢复为默认值，因此请像上面的示例那样，将需要的
-   属性全部写明。另外，如果将 ``crawler/client++.xml`` 原样复制放置，
-   同一个组件将被重复注册，从而导致启动失败。
+   未写明的属性会恢复为默认值，因此请像上面的示例那样，将需要的属性全部写明。另外，如果将 ``crawler/client++.xml`` 原样复制放置，同一个组件将被重复注册，从而导致启动失败。
 
 .. warning::
    ``downloadTimeout`` 和 ``closeTimeout`` 的单位是秒。
@@ -1407,50 +1389,39 @@ HTML，因此正文不会被索引。使用 Playwright 爬虫可以先用无头�
 
     client.blockedResourceTypes=image,media,font,ping,beacon,cspreport
 
-请仅指定爬取不会读取的类型。通过减少获取页面显示所需的资源，
-可以缩短爬取所需的时间并减少传输量。
+请仅指定爬取不会读取的类型。通过减少获取仅用于页面显示的资源（如图片和字体），可以缩短爬取所需的时间并减少传输量。
 
 .. warning::
-   请不要指定 ``document``\ 。页面本体的获取会被屏蔽，导致爬取无法成立，
-   因此会输出警告并忽略该指定。
+   请不要指定 ``document``\ 。页面本体的获取会被屏蔽，导致爬取无法成立，因此会输出警告并忽略该指定。
 
 .. note::
-   指定了不在上述一览中的类型时同样会输出警告。像 ``images`` 这样的复数形式
-   拼写错误不会与任何请求匹配，因此不会屏蔽任何内容。
-   另外，上述一览是 3 个浏览器引擎所报告的类型的并集，因此根据所使用的浏览器，
-   有些类型不会被报告。``texttrack`` 仅由 Chromium 报告，
+   指定了不在上述列表中的类型时同样会输出警告。像 ``images`` 这样的复数形式拼写错误不会与任何请求匹配，因此不会屏蔽任何内容。
+   另外，上述列表是 3 个浏览器引擎所报告的类型的并集，因此根据所使用的浏览器，有些类型不会被报告。``texttrack`` 仅由 Chromium 报告，
    WebKit 不报告 ``media`` 和 ``manifest``\ 。
    即使指定了不会被报告的类型，也只是不屏蔽任何内容而已。
 
 .. note::
-   如果屏蔽 ``script`` 或 ``xhr``\ ，JavaScript 将不再进行渲染，
-   使用 Playwright 也就失去了意义。对于仅以服务器端渲染为对象的爬取虽然有效，
-   但通常请从上述可以安全指定的类型中选择。
+   如果屏蔽 ``script`` 或 ``xhr``\ ，JavaScript 将不再进行渲染，使用 Playwright 也就失去了意义。如果爬取的仅是服务器端渲染的页面，这样做虽然有效，但通常请从上述可以安全指定的类型中选择。
 
 15.8 中的变更
 -------------
 
 从 15.7 及更早版本升级时，Playwright 爬虫的行为发生了以下变化。
 
-- **用户代理**: 爬取配置的"用户代理"现在会实际由浏览器发送。
+- **用户代理**：爬取配置的“用户代理”现在会实际由浏览器发送。
   15.7 及更早版本发送的是浏览器默认的 ``HeadlessChrome/...``\ 。
   对于根据用户代理返回不同响应的网站，获取的内容可能会发生变化。
 
-- **请求头**: 爬取配置的请求头现在会应用到浏览器。
+- **请求头**：爬取配置的请求头现在会应用到浏览器。
   存在多个同名的请求头时，会合并为一个以逗号分隔的值。
 
-- **经由重定向的下载**: 记录的 URL 现在是重定向目标
-  （实际返回文件的 URL）。如果重定向目标是爬取对象之外的 URL，
-  则会作为对象外被排除。
+- **经由重定向的下载**：记录的 URL 现在是重定向目标（实际返回文件的 URL）。如果重定向目标是爬取范围之外的 URL，则会被排除。
 
-- **``renderedState`` 的等待**: 等待超时也不再被视为失败，
-  此时已加载的内容将被直接使用。未到达 ``NETWORKIDLE`` 的页面
-  也可以被索引。
+- ``renderedState`` **的等待**：等待超时也不再被视为失败，此时已加载的内容将被直接使用。未到达 ``NETWORKIDLE`` 的页面也可以被索引。
 
-- **超时的指定**: 新增了用于限制整个页面加载时间的
+- **超时设置**：新增了用于限制整个页面加载时间的
   ``client.navigationTimeout`` 和 ``client.renderedStateTimeout``\ 。
-  ``client.connectionTimeout`` 和 ``client.soTimeout`` 是套接字级别的超时，
-  不会应用到浏览器。
+  ``client.connectionTimeout`` 和 ``client.soTimeout`` 是套接字级别的超时，不会应用到浏览器。
 
 参考信息
 ========

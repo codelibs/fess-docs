@@ -71,7 +71,7 @@ one, fill in ``properties.po`` beside this file.
     - 登录成功时对旧版哈希进行延迟重新哈希。
     - ``true``
   * - app.encrypt.property.pattern
-    - 注意：app.digest.algorithm 仅为 旧版密码校验而保留（针对没有 {id} 前缀的升级前哈希）。请勿用于新密码。要加密的属性的正则表达式。
+    - 注意：app.digest.algorithm 仅为旧版密码校验而保留（针对没有 {id} 前缀的升级前哈希）。请勿用于新密码。要加密的属性的正则表达式。
     - ``.*password|.*passphrase|.*key|.*token|.*secret``
   * - app.log.sensitive.property.pattern
     - 调试日志中要遮蔽的敏感值的正则表达式（对属性/环境变量键进行不区分大小写的匹配）。
@@ -231,7 +231,7 @@ one, fill in ``properties.po`` beside this file.
     - Description
     - Default
   * - job.system.job.ids
-    - 计划任务的系统作业 ID。
+    - 计划作业的系统作业 ID。
     - ``default_crawler``
   * - job.template.title.web
     - Web 爬虫作业标题的模板。
@@ -324,19 +324,19 @@ one, fill in ``properties.po`` beside this file.
     - 每个用户每分钟的相似文档请求（/api/v2/documents/{docId}/similar）最大次数（访客按每个客户端 IP 计算）。0 或更小的值表示禁用该限制。
     - ``30``
   * - api.json.response.headers
-    - API JSON 响应的头信息。Access-Control-\* 和 Timing-Allow-Origin 在此处会被忽略（CORS 由 api.cors.\* / CorsFilter 控制）。请勿设置 Vary。
+    - API JSON 响应头。Access-Control-\* 和 Timing-Allow-Origin 在此处会被忽略（CORS 由 api.cors.\* / CorsFilter 控制）。请勿设置 Vary。
     - ``Referrer-Policy:strict-origin-when-cross-origin``
   * - api.json.response.exception.included
     - API JSON 响应中是否包含异常。
     - ``false``
   * - api.gsa.response.headers
-    - API GSA 响应的头信息。Access-Control-\* 和 Timing-Allow-Origin 在此处会被忽略（CORS 由 api.cors.\* / CorsFilter 控制）。请勿设置 Vary。
+    - API GSA 响应头。Access-Control-\* 和 Timing-Allow-Origin 在此处会被忽略（CORS 由 api.cors.\* / CorsFilter 控制）。请勿设置 Vary。
     - ``Referrer-Policy:strict-origin-when-cross-origin``
   * - api.gsa.response.exception.included
     - API GSA 响应中是否包含异常。
     - ``false``
   * - api.dashboard.response.headers
-    - API 仪表板响应的头信息。Access-Control-\* 和 Timing-Allow-Origin 在此处会被忽略（CORS 由 api.cors.\* / CorsFilter 控制）。请勿设置 Vary。
+    - API 仪表板响应头。Access-Control-\* 和 Timing-Allow-Origin 在此处会被忽略（CORS 由 api.cors.\* / CorsFilter 控制）。请勿设置 Vary。
     - ``Referrer-Policy:strict-origin-when-cross-origin``
   * - api.cors.allow.origin
     - CORS 允许的来源。"\*" 会返回字面量 "\*"（请求的 Origin 不会被回显），并禁用凭据。设置明确的来源（以换行或逗号分隔）可允许带凭据的跨域访问。
@@ -382,7 +382,7 @@ one, fill in ``properties.po`` beside this file.
     - 超过限制时阻止 IP 的持续时间（毫秒）。
     - ``300000``
   * - rate.limit.retry.after.seconds
-    - Retry-After 头的值（秒）。
+    - Retry-After 响应头的值（秒）。
     - ``60``
   * - rate.limit.whitelist.ips
     - 白名单 IP 的逗号分隔列表（例如 127.0.0.1,::1）。
@@ -419,7 +419,7 @@ one, fill in ``properties.po`` beside this file.
     - proof-of-work哈希必须具有的前导零比特数。每增加一个比特，平均计算量翻倍。设为 0 时不进行proof-of-work，只检查浏览器报告的内容。
     - ``16``
   * - bot.challenge.paths
-    - 需要通行证 Cookie 的路径前缀（不含上下文路径），以逗号分隔。健康检查（/api/v1/health、/api/v2/health）不会成为对象。
+    - 需要通行证 Cookie 的路径前缀（不含上下文路径），以逗号分隔。健康检查（/api/v1/health、/api/v2/health）不需要通行证。
     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1,/json,/suggest``
   * - bot.challenge.exempt.ips
     - 跳过挑战的客户端 IP 列表（例如监控），以逗号分隔。默认为空：在不发送 X-Forwarded-For 的反向代理之后，所有客户端都显示为代理的地址。
@@ -496,7 +496,7 @@ HTTP
     - 是否向文档追加文件名。
     - ``false``
   * - crawler.document.max.alphanum.term.size
-    - 文档中英数字单词的最大大小。
+    - 文档中字母和数字单词的最大大小。
     - ``20``
   * - crawler.document.max.symbol.term.size
     - 文档中符号单词的最大大小。
@@ -922,7 +922,7 @@ HTTP
     - 响应的内联 MIME 类型。
     - ``application/pdf,text/plain``
   * - response.headers
-    - 响应的 HTTP 头信息。Access-Control-\* 和 Timing-Allow-Origin 会被忽略（CORS 由 api.cors.\* / CorsFilter 控制）。请勿在此处设置 Vary。
+    - HTTP 响应头。Access-Control-\* 和 Timing-Allow-Origin 会被忽略（CORS 由 api.cors.\* / CorsFilter 控制）。请勿在此处设置 Vary。
     - | ``text/html=X-XSS-Protection: 1; mode=block``
       | ``text/html=X-Frame-Options: SAMEORIGIN``
 
@@ -1678,7 +1678,7 @@ Web
     - 已存储的搜索参数解压后允许的最大字节数。上面的限制适用于经 gzip 压缩的 Cookie，而这并不能限制其展开后的大小，且 Cookie 来自客户端。
     - ``65536``
   * - cookie.search.parameter.max.restored.length
-    - 登录后恢复已存储的搜索参数时所构建的查询字符串的最大长度。恢复它们只是一种便利，而登录则不是，因此过长的查询字符串会被丢弃，而不是写入容器会拒绝的 Location 头。百分号编码会使 CJK 查询膨胀到九倍，因此该值远小于查询本身可能达到的长度。请与 tomcat_config.properties 中的 tomcat.maxHttpHeaderSize 一起调高，后者限制响应头的大小。
+    - 登录后恢复已存储的搜索参数时所构建的查询字符串的最大长度。恢复它们只是一种便利，而登录则不是，因此过长的查询字符串会被丢弃，而不是写入容器会拒绝的 Location 响应头。百分号编码会使 CJK 查询膨胀到九倍，因此该值远小于查询本身可能达到的长度。请与 tomcat_config.properties 中的 tomcat.maxHttpHeaderSize 一起调高，后者限制响应头的大小。
     - ``4096``
   * - cookie.search.parameter.name
     - SSO 登录前用于存储已编码搜索参数的 Cookie 名称。
@@ -1778,7 +1778,7 @@ Web
     - 每页获取的请求头记录的最大数量。
     - ``1000``
   * - page.scheduled.job.max.fetch.size
-    - 每页获取的计划任务记录的最大数量。
+    - 每页获取的计划作业记录的最大数量。
     - ``100``
   * - page.elevate.word.max.fetch.size
     - 每页获取的提升词记录的最大数量。
@@ -1923,7 +1923,7 @@ Web
     - 是否启用缩略图爬虫。
     - ``true``
   * - thumbnail.fetch.other.host.enabled
-    - 是否获取与其文档位于不同主机上的缩略图图片。为 true 时，通过 http 或 https 获取，且不带抓取配置中的请求头、认证和 Cookie。这使 Fess 可以请求被抓取页面指定的任意 http 或 https 地址，包括只有服务器才能访问的地址。
+    - 是否获取与其文档位于不同主机上的缩略图图片。为 true 时，通过 http 或 https 获取，且不带爬取配置中的请求头、认证和 Cookie。这使 Fess 可以请求被爬取页面指定的任意 http 或 https 地址，包括只有服务器才能访问的地址。
     - ``false``
   * - thumbnail.system.monitor.interval
     - 缩略图处理中系统监控的间隔。
@@ -2032,7 +2032,7 @@ Web
     - 日志的在线帮助键。
     - ``log``
   * - online.help.name.general
-    - 常规设置的在线帮助键。
+    - 通用设置的在线帮助键。
     - ``general``
   * - online.help.name.role
     - 角色的在线帮助键。
@@ -2557,7 +2557,7 @@ Web
     - 主题的 HTML 页面的 Content-Security-Policy 中 frame-ancestors 指令的值：允许将这些页面嵌入框架的来源。默认值 'none' 表示任何页面都不能嵌入它们。WebKit（Safari）会将 frame-ancestors 应用于主题的文件预览和缓存视图所使用的 blob: 框架，因此当该值为 'none' 时，它会将这些框架显示为空白。将该值留空可去掉该指令；无论哪种情况都会发送 X-Frame-Options: DENY，并使这些页面在所有浏览器中都无法出现在框架内（遵循 frame-ancestors 的浏览器会忽略该头）。
     - ``'none'``
   * - theme.api.csrf.server.origins
-    - 可选：此 Fess 实例的规范外部来源（逗号/换行分隔），例如 https://fess.example.com。设置后，这些来源在 v2 CSRF Origin 检查中被视为同源，且不会信任转发头。建议用于未列在 rate.limit.trusted.proxies 中的反向代理之后。为空时，目标来源将先根据受信任代理的 X-Forwarded-\* 头重建，然后再根据 Servlet 请求重建。
+    - 可选：此 Fess 实例的规范外部来源（逗号/换行分隔），例如 https://fess.example.com。设置后，这些来源在 v2 CSRF Origin 检查中被视为同源，且不会信任转发请求头。建议用于未列在 rate.limit.trusted.proxies 中的反向代理之后。为空时，目标来源将先根据受信任代理的 X-Forwarded-\* 头重建，然后再根据 Servlet 请求重建。
     - (empty)
   * - theme.api.login.rate.limit.per.ip.per.minute
     - 每个客户端 IP 每分钟允许的登录尝试次数；0 或更小的值表示禁用该限制。

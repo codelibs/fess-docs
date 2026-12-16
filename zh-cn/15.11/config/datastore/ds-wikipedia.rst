@@ -24,8 +24,7 @@ Wikipedia连接器提供读取Wikipedia转储文件并将其页面注册到
      - 说明
    * - ``cirrus``
      - CirrusSearch索引转储。Wikimedia在
-       ``https://dumps.wikimedia.org/other/cirrus_search_index/`` 为各个wiki发布。它包含MediaWiki自身展开模板后渲染的文本，
-       因此wikitext标记不会混入索引。对于Wikipedia和其他Wikimedia的wiki，推荐使用此格式
+       ``https://dumps.wikimedia.org/other/cirrus_search_index/`` 为各个wiki发布。它包含MediaWiki自身展开模板后渲染的文本，因此wikitext标记不会混入索引。对于Wikipedia和其他Wikimedia的wiki，推荐使用此格式
    * - ``xml``
      - MediaWiki XML导出（``*-pages-articles.xml.bz2``，或任意MediaWiki的 ``Special:Export`` 或 ``dumpBackup.php`` 的输出）。
        包含wikitext，由连接器转换为纯文本（参见“XML转储的纯文本转换”）
@@ -44,14 +43,13 @@ Wikipedia连接器提供读取Wikipedia转储文件并将其页面注册到
 插件安装
 --------
 
-从管理界面的「系统」→「插件」进行安装，或执行 ``bin/fess-setup install plugin fess-ds-wikipedia`` 后
-重启 |Fess|。
+从管理界面的“系统”→“插件”进行安装，或执行 ``bin/fess-setup install plugin fess-ds-wikipedia`` 后重启 |Fess|。
 详情请参阅 :doc:`../../admin/plugin-guide`。
 
 配置方法
 ========
 
-从管理界面的「爬虫」→「数据存储」→「新建」进行配置。
+从管理界面的“爬虫”→“数据存储”→“新建”进行配置。
 
 基本设置
 --------
@@ -64,10 +62,10 @@ Wikipedia连接器提供读取Wikipedia转储文件并将其页面注册到
      - 设置示例
    * - 名称
      - Japanese Wikipedia
-   * - 处理器名称
+   * - 处理程序名称
      - WikipediaDataStore
-   * - 启用
-     - 开
+   * - 状态
+     - 启用
 
 参数设置
 --------
@@ -89,24 +87,23 @@ Wikipedia连接器提供读取Wikipedia转储文件并将其页面注册到
      - 说明
    * - ``url``
      - 否
-     - 转储的位置。HTTP(S)的URL、``file:`` 的URL或本地路径。默认值是英文版Wikipedia的转储
-       （``http://download.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles.xml.bz2``），因此请务必显式指定。
+     - 转储的位置。HTTP(S)的URL、``file:`` 的URL或本地路径。默认值是英文版Wikipedia的转储（``http://download.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles.xml.bz2``），因此请务必显式指定。
        ``source=cirrus`` 时可以指定的形式，参见“CirrusSearch转储”
    * - ``source``
      - 否
-     - ``auto``、``cirrus``、``xml`` 之一（默认: ``auto``）
+     - ``auto``、``cirrus``、``xml`` 之一（默认：``auto``）
    * - ``limit``
      - 否
-     - 处理到该页数后结束。``0`` 表示不限制（默认: ``0``）。用于以少量页面试用配置
+     - 处理到该页数后结束。``0`` 表示不限制（默认：``0``）。用于以少量页面试用配置
    * - ``user_agent``
      - 否
      - 下载转储时发送的User-Agent请求头。未指定时使用 |Fess| 爬虫的User-Agent名称
    * - ``max_digest_length``
      - 否
-     - ``digest`` 的最大字符数（默认: ``100``）
+     - ``digest`` 的最大字符数（默认：``100``）
    * - ``total_entity_size_limit``
      - 否
-     - XML解析器处理的实体总大小的上限（字节，默认: ``100000000``）。仅适用于 ``source=xml``
+     - XML解析器处理的实体总大小的上限（字节，默认：``100000000``）。仅适用于 ``source=xml``
    * - ``text_extractor``
      - 否
      - 将XML转储的wikitext转换为纯文本的方式。``sweble`` （默认）或 ``regex``。参见“XML转储的纯文本转换”
@@ -118,19 +115,19 @@ Wikipedia连接器提供读取Wikipedia转储文件并将其页面注册到
      - 即使匹配 ``drop_templates`` 也保留文本的模板名称，以逗号分隔
    * - ``drop_captions``
      - 否
-     - 从XML转储的 ``content`` 中去除图片和图库的说明文字（默认: ``false``）
+     - 从XML转储的 ``content`` 中去除图片和图库的说明文字（默认：``false``）
 
 CirrusSearch转储
 ~~~~~~~~~~~~~~~~
 
 CirrusSearch转储以带编号的分块形式发布，例如 ``jawiki_content-20261004-00000.json.bz2``。
-当 ``source=cirrus`` 时，``url`` 可以指定以逗号分隔的列表，每个元素可以是:
+当 ``source=cirrus`` 时，``url`` 可以指定以逗号分隔的列表，每个元素可以是：
 
 - 单个文件（HTTP(S)的URL或本地路径）
-- 本地目录: 按名称顺序读取目录中名称以 ``.json.bz2`` 或 ``.json`` 结尾的所有文件
-- 以 ``/`` 结尾的HTTP(S)的URL: 获取目录列表，并按名称顺序读取名称以 ``.json.bz2`` 或 ``.json`` 结尾的所有文件
+- 本地目录：按名称顺序读取目录中名称以 ``.json.bz2`` 或 ``.json`` 结尾的所有文件
+- 以 ``/`` 结尾的HTTP(S)的URL：获取目录列表，并按名称顺序读取名称以 ``.json.bz2`` 或 ``.json`` 结尾的所有文件
 
-例如，要读取日文版Wikipedia内容索引的所有分块，可以这样指定:
+例如，要读取日文版Wikipedia内容索引的所有分块，可以这样指定：
 
 ::
 
@@ -139,8 +136,7 @@ CirrusSearch转储以带编号的分块形式发布，例如 ``jawiki_content-20
 
 .. note::
 
-   Wikimedia的服务器会删除旧日期的转储。配置爬取之前，
-   请先在 ``https://dumps.wikimedia.org/other/cirrus_search_index/`` 的列表中确认存在的日期。
+   Wikimedia的服务器会删除旧日期的转储。配置爬取之前，请先在 ``https://dumps.wikimedia.org/other/cirrus_search_index/`` 的列表中确认存在的日期。
 
 脚本设置
 --------
@@ -161,10 +157,7 @@ CirrusSearch转储以带编号的分块形式发布，例如 ``jawiki_content-20
     last_modified=timestamp
     timestamp=timestamp
 
-默认情况下，转储中包含的所有页面都会被建立索引。命名空间（讨论页、用户页、模板等）和重定向页面也在其中，
-无法通过参数进行筛选。各页面的命名空间编号（ ``ns`` ）和是否为重定向（ ``redirect`` ）
-会作为可在脚本中引用的值传递（请参阅下一节“可用字段”）。此外，脚本未设置 ``url`` 的页面不会被跳过，
-而是作为无法添加到索引的页面记录到失败URL中。
+默认情况下，转储中包含的所有页面都会被建立索引。命名空间（讨论页、用户页、模板等）和重定向页面也在其中，无法通过参数进行筛选。各页面的命名空间编号（ ``ns`` ）和是否为重定向（ ``redirect`` ）会作为可在脚本中引用的值传递（请参阅下一节“可用字段”）。此外，脚本未设置 ``url`` 的页面不会被跳过，而是作为无法添加到索引的页面记录到失败URL中。
 
 可用字段
 ~~~~~~~~
@@ -206,7 +199,7 @@ CirrusSearch转储以带编号的分块形式发布，例如 ``jawiki_content-20
    * - ``lang``、``host``、``site``、``url``
      - 由转储的位置推导得出。参见“由转储位置推导的值”
 
-当 ``source=cirrus`` 时，还可以使用以下值:
+当 ``source=cirrus`` 时，还可以使用以下值：
 
 .. list-table::
    :header-rows: 1
@@ -250,20 +243,19 @@ Wikiquote（``jawikiquote-...``）等姐妹项目因为错误的主机会产生�
 
    转储名称不匹配时，不会设置 ``host``、``site`` 和 ``url``，``url`` 会保留 ``url`` 参数的值，即转储的位置。
    如果脚本直接使用 ``url``，所有页面都会得到相同的URL，整个爬取在索引中只会变成一个文档，而且没有任何错误提示。
-   对于改过名称的转储或其他Wikimedia项目，请像上面的示例那样在脚本中拼接URL。例如:
+   对于改过名称的转储或其他Wikimedia项目，请像上面的示例那样在脚本中拼接URL。例如：
    ``url="https://ja.wikiquote.org/wiki/" + encodedTitle``
 
 XML转储的纯文本转换
 -------------------
 
-当 ``source=xml`` 时，会使用Sweble wikitext解析器将wikitext转换为纯文本。命名空间名称从导出的 ``<siteinfo>`` 中读取，
-因此无论哪种语言（``[[ファイル:...]]``、``[[Kategorie:...]]``），以及具有自有命名空间名称的wiki，都能识别图片和分类的声明。
+当 ``source=xml`` 时，会使用Sweble wikitext解析器将wikitext转换为纯文本。命名空间名称从导出的 ``<siteinfo>`` 中读取，因此无论哪种语言（``[[ファイル:...]]``、``[[Kategorie:...]]``），以及具有自有命名空间名称的wiki，都能识别图片和分类的写法。
 Sweble无法转换的页面会用正则表达式转换。
 
 ``text_extractor=regex`` 对所有页面都使用正则表达式转换。速度快数倍，但嵌套的模板、表格和跨多行的标记会残留在文本中。
 
 默认情况下，所有模板参数的文本（不含参数名）以及所有图片和图库的说明文字都会保留在 ``content`` 中，因此这些文本也可以被搜索到。
-可以通过 ``drop_templates``、``keep_templates`` 和 ``drop_captions`` 进行过滤:
+可以通过 ``drop_templates``、``keep_templates`` 和 ``drop_captions`` 进行过滤：
 
 ::
 
@@ -275,7 +267,7 @@ Sweble无法转换的页面会用正则表达式转换。
     # 去除图片和图库的说明文字
     drop_captions=false
 
-模板名称按MediaWiki解析的方式进行匹配: 首字母不区分大小写，``_`` 等同于空格，``Template:`` 前缀可以省略。
+模板名称按MediaWiki解析的方式进行匹配：首字母不区分大小写，``_`` 等同于空格，``Template:`` 前缀可以省略。
 模板不会被展开，因此保留的模板提供的是其参数的文本，而不是MediaWiki渲染的内容。
 CirrusSearch转储已经包含MediaWiki渲染的文本，因此这些参数不适用于 ``source=cirrus``。
 
@@ -285,14 +277,14 @@ CirrusSearch转储已经包含MediaWiki渲染的文本，因此这些参数不�
 从CirrusSearch转储爬取日文版Wikipedia
 -------------------------------------
 
-参数:
+参数：
 
 ::
 
     url=https://dumps.wikimedia.org/other/cirrus_search_index/20261004/index_name=jawiki_content/
     source=cirrus
 
-脚本:
+脚本：
 
 ::
 
@@ -312,7 +304,7 @@ CirrusSearch转储已经包含MediaWiki渲染的文本，因此这些参数不�
 从XML转储爬取日文版Wikipedia（去除引用模板）
 --------------------------------------------
 
-参数:
+参数：
 
 ::
 
@@ -328,7 +320,7 @@ CirrusSearch转储已经包含MediaWiki渲染的文本，因此这些参数不�
 
 转储名称 ``jawikiquote-...`` 无法推导出 ``host`` 和 ``url``，因此请在脚本中拼接。
 
-脚本:
+脚本：
 
 ::
 

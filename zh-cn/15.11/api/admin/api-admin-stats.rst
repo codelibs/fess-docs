@@ -52,8 +52,7 @@ Stats API是用于获取 |Fess| 运行所在服务器的系统指标的API。
 响应
 ----
 
-响应包含表示产品版本的 ``version``、表示处理结果的 ``status``，以及
-存放系统指标的 ``stats`` 对象。
+响应包含表示产品版本的 ``version``、表示处理结果的 ``status``，以及存放系统指标的 ``stats`` 对象。
 ``stats`` 具有 ``jvm`` / ``os`` / ``process`` / ``engine`` / ``fs`` 这5个键。
 
 .. note::

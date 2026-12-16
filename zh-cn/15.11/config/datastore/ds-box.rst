@@ -5,11 +5,9 @@ Box连接器
 概述
 ====
 
-Box连接器提供从Box.com云存储获取文件并
-注册到 |Fess| 索引的功能。
+Box连接器提供从Box.com云存储获取文件并注册到 |Fess| 索引的功能。
 
-本连接器使用JWT（服务器认证）方式对企业进行认证，通过模拟（impersonation）企业中各用户的身份，
-递归爬取这些用户可访问的文件。可通过 ``filter_term`` 参数缩小爬取的用户范围。
+本连接器使用JWT（服务器认证）方式对企业进行认证，通过模拟（impersonation）企业中各用户的身份，递归爬取这些用户可访问的文件。可通过 ``filter_term`` 参数缩小爬取的用户范围。
 
 此功能需要 ``fess-ds-box`` 插件。
 
@@ -37,14 +35,14 @@ Box连接器提供从Box.com云存储获取文件并
 
 方法2：从管理界面安装
 
-1. 打开"系统"→"插件"
+1. 打开“系统”→“插件”
 2. 上传JAR文件
 3. 重启 |Fess|
 
 设置方法
 ========
 
-从管理界面的"爬虫"→"数据存储"→"新建"进行设置。
+从管理界面的“爬虫”→“数据存储”→“新建”进行设置。
 
 基本设置
 --------
@@ -57,10 +55,10 @@ Box连接器提供从Box.com云存储获取文件并
      - 设置示例
    * - 名称
      - Company Box Storage
-   * - 处理器名
+   * - 处理程序名称
      - BoxDataStore
-   * - 启用
-     - 开
+   * - 状态
+     - 启用
 
 参数设置
 ----------------
@@ -299,35 +297,35 @@ JWT认证设置步骤
 
 访问 https://app.box.com/developers/console：
 
-1. 点击"Create New App"
-2. 选择"Custom App"
-3. 在认证方法中选择"Server Authentication (with JWT)"
+1. 点击“Create New App”
+2. 选择“Custom App”
+3. 在认证方法中选择“Server Authentication (with JWT)”
 4. 输入应用名称并创建
 
 2. 应用程序设置
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-在"Configuration"标签页设置：
+在“Configuration”标签页设置：
 
 **Application Scopes**：
 
-- 勾选"Read all files and folders stored in Box"
+- 勾选“Read all files and folders stored in Box”
 
 **Advanced Features**：
 
-- 点击"Generate a Public/Private Keypair"
+- 点击“Generate a Public/Private Keypair”
 - 下载生成的JSON文件（重要！）
 
 **App Access Level**：
 
-- 选择"App + Enterprise Access"
+- 选择“App + Enterprise Access”
 
 3. 在企业中批准
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 在Box管理控制台：
 
-1. 打开"Apps"→"Custom Apps"
+1. 打开“Apps”→“Custom Apps”
 2. 批准创建的应用
 
 4. 获取认证信息
@@ -494,8 +492,8 @@ JWT认证设置步骤
 
 **检查项**：
 
-1. 确认Application Scopes中"Read all files and folders"是否启用
-2. 确认App Access Level是否为"App + Enterprise Access"
+1. 确认Application Scopes中“Read all files and folders”是否启用
+2. 确认App Access Level是否为“App + Enterprise Access”
 3. 确认Box存储中是否确实存在文件
 4. 确认服务账户是否有适当权限
 
@@ -536,8 +534,7 @@ JWT认证设置步骤
     last_modified=file.modified_at
 
 .. note::
-   ``file.api.collaborationRoles`` 会对每个文件获取协作信息，因此会增加Box API的调用次数，
-   可能导致爬取速度下降。
+   ``file.api.collaborationRoles`` 会对每个文件获取协作信息，因此会增加Box API的调用次数，可能导致爬取速度下降。
 
 若要对所有文件分配固定角色，请按如下方式指定：
 
@@ -546,9 +543,7 @@ JWT认证设置步骤
     role="Rbox-users"
 
 .. note::
-   脚本中 ``role`` 的值会原样建立索引。请指定搜索角色（角色为 ``R`` + 名称，组为 ``2`` + 名称，
-   用户为 ``1`` + 名称），而不是“权限”字段中使用的 ``{role}名称`` 写法。字符串会被视为单个角色，
-   不会按逗号或分号拆分。
+   脚本中 ``role`` 的值会原样建立索引。请指定搜索角色（角色为 ``R`` + 名称，组为 ``2`` + 名称，用户为 ``1`` + 名称），而不是“权限”字段中使用的 ``{role}名称`` 写法。字符串会被视为单个角色，不会按逗号或分号拆分。
 
 参考信息
 ========

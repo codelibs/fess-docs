@@ -21,9 +21,7 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
    ``impersonate_user``\ 。因此，将现有配置原样升级后，爬取会在启动时抛出
    ``DataStoreException`` 而 **无法启动** 。
 
-   这是有意为之的行为。原有行为只能访问到显式共享给服务账号的文件，若继续沿用，将出现一次
-   什么都没有索引却悄然成功的爬取。请将 ``impersonate_user`` 设置为域管理员账号；如需保留
-   原有行为，请设置 ``crawl_target=legacy``\ 。
+   这是有意为之的行为。原有行为只能访问到显式共享给服务账号的文件，若继续沿用，将出现一次什么都没有索引却悄然成功的爬取。请将 ``impersonate_user`` 设置为域管理员账号；如需保留原有行为，请设置 ``crawl_target=legacy``\ 。
 
 行为变更
 --------
@@ -43,9 +41,9 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
    * - 索引的URL改为可在浏览器中打开的链接（``webViewLink``\ ），而不再是下载链接
      - 需要执行一次全量重新爬取才能采用新的URL。
    * - ``default_permissions`` 现在是回退值，而不是追加值
-     - 能够解析出ACL的文档只会获得该ACL，不再与 ``default_permissions`` 取并集。结果严格更为严格。
+     - 能够解析出ACL的文档只会获得该ACL，不再与 ``default_permissions`` 取并集。权限比以往更严格。
    * - 仅通过链接共享不再授予搜索角色
-     - ``allowFileDiscovery=false`` 的 ``domain`` 和 ``anyone`` 权限表示「知道链接的任何人」，Drive自身同样不会让这类文件可被搜索发现。
+     - ``allowFileDiscovery=false`` 的 ``domain`` 和 ``anyone`` 权限表示“知道链接的任何人”，Drive自身同样不会让这类文件可被搜索发现。
    * - ACL解析结果为空的文档会被跳过，而不再以无角色的方式索引
      - 如需继续索引，请设置 ``default_permissions``\ 。此前角色列表为空会导致权限过滤失效，这类文档对所有用户可见。
    * - ``fields`` 的默认值不再是 ``*``\ ，而是一份明确的字段列表
@@ -60,13 +58,10 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
 新功能
 ------
 
-- ``crawl_target`` 用于选择爬取对象：服务账号自身的视角（``legacy``\ ）、域内的所有共享云端
-  硬盘（``shared_drives``\ ）、目录中所有用户的「我的云端硬盘」（``users``\ ），或两者
-  （``both``\ ）。请参阅 `爬取目标`_\ 。
+- ``crawl_target`` 用于选择爬取对象：服务账号自身的视角（``legacy``\ ）、域内的所有共享云端硬盘（``shared_drives``\ ）、目录中所有用户的“我的云端硬盘”（``users``\ ），或两者（``both``\ ）。请参阅 `爬取目标`_\ 。
 - 共享云端硬盘中的项目现在会获得正确的ACL。请参阅 `权限和访问控制`_\ 。
 - 支持基于Drive变更源的增量爬取。请参阅 `增量爬取`_\ 。
-- 支持 ``Retry-After`` 的指数退避速率限制处理，且单个共享云端硬盘或用户的失败不再中断整个
-  爬取。请参阅 `速率限制与重试`_\ 。
+- 支持 ``Retry-After`` 的指数退避速率限制处理，且单个共享云端硬盘或用户的失败不再中断整个爬取。请参阅 `速率限制与重试`_\ 。
 - 新增 ``proxy_username`` 和 ``proxy_password``\ ，用于需要认证的代理。
 
 支持的服务
@@ -88,7 +83,7 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
 插件安装
 --------
 
-方法1: 直接放置JAR文件
+方法1：直接放置JAR文件
 
 ::
 
@@ -100,16 +95,16 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
     # 或者
     cp fess-ds-gsuite-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
 
-方法2: 从管理界面安装
+方法2：从管理界面安装
 
-1. 打开「系统」→「插件」
+1. 打开“系统”→“插件”
 2. 上传JAR文件
 3. 重启 |Fess|
 
 配置方法
 ========
 
-从管理界面的「爬虫」→「数据存储」→「新建」进行配置。
+从管理界面的“爬虫”→“数据存储”→“新建”进行配置。
 
 基本设置
 --------
@@ -122,10 +117,10 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
      - 设置示例
    * - 名称
      - Company Google Drive
-   * - 处理器名称
+   * - 处理程序名称
      - GoogleDriveDataStore
-   * - 启用
-     - 开
+   * - 状态
+     - 启用
 
 参数设置
 --------
@@ -173,7 +168,7 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
      - Google Drive API搜索查询字符串。不会应用于增量爬取所使用的变更源
    * - ``corpora``
      - 否
-     - 搜索对象的语料库。默认值：``allDrives``\ 。仅在 ``crawl_target=legacy`` 时生效，因此在默认爬取对象下没有作用：``shared_drives`` 以 ``drive`` 枚举每个云端硬盘，``users`` 以 ``user`` 枚举每个「我的云端硬盘」，两者均为固定值
+     - 搜索对象的语料库。默认值：``allDrives``\ 。仅在 ``crawl_target=legacy`` 时生效，因此在默认爬取对象下没有作用：``shared_drives`` 以 ``drive`` 枚举每个云端硬盘，``users`` 以 ``user`` 枚举每个“我的云端硬盘”，两者均为固定值
    * - ``spaces``
      - 否
      - 要搜索的空间（Google Drive API 的 ``spaces`` 参数，例如 ``drive``\ 、``appDataFolder``\ ）。默认值：未指定（API 默认值）。在 ``crawl_target=legacy`` 和 ``users`` 时使用，``shared_drives`` 时被忽略
@@ -227,7 +222,7 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
    * - ``proxy_port``
      - 代理服务器的端口号。请参阅 ``proxy_host``
    * - ``proxy_username``
-     - 需要认证的代理的用户名。设置后，每个请求都会附加 ``Proxy-Authorization`` 头。关于它能认证什么、不能认证什么，请参阅 `限制事项`_
+     - 需要认证的代理的用户名。设置后，每个请求都会附加 ``Proxy-Authorization`` 请求头。关于它能认证什么、不能认证什么，请参阅 `限制事项`_
    * - ``proxy_password``
      - 需要认证的代理的密码
    * - ``ignore_folder``
@@ -246,20 +241,16 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
 .. note::
 
    ``private_key``\ 、``private_key_id``\ 、``client_email``\ 、``proxy_username`` 和
-   ``proxy_password`` 会从脚本的求值上下文中移除，因此爬取脚本无法将其写入索引，搜索结果中
-   也不会泄露这些值。
+   ``proxy_password`` 会从脚本的求值上下文中移除，因此爬取脚本无法将其写入索引，搜索结果中也不会泄露这些值。
 
 .. note::
 
-   启用增量爬取后，连接器会将 ``start_page_tokens`` 和 ``crawl_signature`` 写回数据存储配置
-   的参数栏。这些值由连接器管理，会与您设置的参数一同显示，但请不要修改。一旦修改或删除，
-   下次执行时所有范围都会变成全量爬取。
+   启用增量爬取后，连接器会将 ``start_page_tokens`` 和 ``crawl_signature`` 写回数据存储配置的参数栏。这些值由连接器管理，会与您设置的参数一同显示，但请不要修改。一旦修改或删除，下次执行时所有范围都会变成全量爬取。
 
 爬取目标
 --------
 
-服务账号没有自己的Drive，也不属于任何Google群组，因此以服务账号自身身份认证的爬取，只能访问到
-显式共享给服务账号地址的文件。``crawl_target`` 因此用于选择以谁的视角来爬取Drive。
+服务账号没有自己的Drive，也不属于任何Google群组，因此以服务账号自身身份认证的爬取，只能访问到显式共享给服务账号地址的文件。``crawl_target`` 因此用于选择以谁的视角来爬取Drive。
 
 .. list-table::
    :header-rows: 1
@@ -272,7 +263,7 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
    * - ``shared_drives``
      - 默认值。枚举域内的所有共享云端硬盘，并逐个遍历
    * - ``users``
-     - 通过Admin SDK枚举目录中的所有用户，并逐个模拟其身份遍历「我的云端硬盘」
+     - 通过Admin SDK枚举目录中的所有用户，并逐个模拟其身份遍历“我的云端硬盘”
    * - ``both``
      - 先执行 ``shared_drives``\ ，再执行 ``users``\ 。出现在多个范围中的文件只会被索引一次
 
@@ -286,16 +277,13 @@ Google Workspace连接器提供从Google Drive（原G Suite）获取文件并注
 .. note::
 
    ``shared_drives`` 和 ``both`` 以域管理员权限枚举共享云端硬盘，因此 ``impersonate_user``
-   指定的账号必须是Google Workspace的域管理员。该枚举决定了整个爬取的范围，因此永久性失败会
-   中断爬取，而不是记录后跳过：一次未能枚举出任何云端硬盘的爬取并非部分成功，不应在什么都没有
-   索引的情况下报告为成功。
+   指定的账号必须是Google Workspace的域管理员。该枚举决定了整个爬取的范围，因此永久性失败会中断爬取，而不是记录后跳过：一次未能枚举出任何云端硬盘的爬取并非部分成功，不应在什么都没有索引的情况下报告为成功。
 
 增量爬取
 --------
 
 设置 ``incremental=true`` 后，每个范围（一个共享云端硬盘，或一位被模拟用户的视角）都会读取
-Drive的变更源，而不是列出全部内容。没有保存令牌的范围会被完整爬取，并为下次执行记录变更源的
-起始位置。
+Drive的变更源，而不是列出全部内容。没有保存令牌的范围会被完整爬取，并为下次执行记录变更源的起始位置。
 
 ::
 
@@ -306,33 +294,25 @@ Drive的变更源，而不是列出全部内容。没有保存令牌的范围会
 .. warning::
 
    增量爬取执行时 ``delete_old_docs`` 会被强制设为 ``false``\ ，即使显式指定
-   ``delete_old_docs=true`` 也会被覆盖而不是被采纳（并会输出警告日志）。删除旧文档的处理会
-   删除本次爬取中未重新注册的、属于该数据配置的所有文档，其前提是全量爬取；而增量爬取只处理
-   发生变更的文档，因此该删除处理会把索引中其余全部内容删掉。
+   ``delete_old_docs=true`` 也会被覆盖而不是被采纳（并会输出警告日志）。删除旧文档的处理会删除本次爬取中未重新注册的、属于该数据配置的所有文档，其前提是全量爬取；而增量爬取只处理发生变更的文档，因此该删除处理会把索引中其余全部内容删掉。
 
    如需删除已从Drive中消失的文档，请另行调度一个 ``incremental=false`` 的数据存储配置。
 
-只有在爬取完成且工作线程全部结束时，变更源的起始位置才会被保存。中途停止的爬取不会保存，
-下次执行会重新读取相同的变更。
+只有在爬取完成且工作线程全部结束时，变更源的起始位置才会被保存。中途停止的爬取不会保存，下次执行会重新读取相同的变更。
 
 当决定某个范围返回内容的配置发生变化时——即 ``crawl_target``\ 、``impersonate_user``\ 、
-``user_query``\ 、``query``\ 、``corpora``\ 、``spaces`` 中的任意一项——已保存的起始位置也会
-被丢弃，所有范围都改为全量爬取。已保存的起始位置只描述取得它时的对象集合，配置变更后从该处
-续读会在索引中留下永久性的缺失。
+``user_query``\ 、``query``\ 、``corpora``\ 、``spaces`` 中的任意一项——已保存的起始位置也会被丢弃，所有范围都改为全量爬取。已保存的起始位置只描述获取它时的对象集合，配置变更后从该处续读会在索引中留下永久性的缺失。
 
 速率限制与重试
 --------------
 
 Drive API的速率限制或临时性失败会在 ``max_retries``\ 、``retry_initial_interval_ms``\ 、
-``max_backoff_ms`` 的范围内以指数退避方式重试。``Retry-After`` 头优先于指数退避，但会受
-``max_backoff_ms`` 的上限约束，以免错误的取值让爬取停滞数小时。``Retry-After`` 仅支持秒数
-形式；HTTP日期形式会回退为指数退避。
+``max_backoff_ms`` 的范围内以指数退避方式重试。``Retry-After`` 响应头优先于指数退避，但会受
+``max_backoff_ms`` 的上限约束，以免错误的取值让爬取停滞数小时。``Retry-After`` 仅支持秒数形式；HTTP日期形式会回退为指数退避。
 
-``429``\ 、``500``\ 、``502``\ 、``503``\ 、``504`` 总是会重试。``403`` 仅在属于速率限制错误
-时才会重试；其他 ``403`` 属于重试也无法解决的授权失败，会立即记录。
+``429``\ 、``500``\ 、``502``\ 、``503``\ 、``504`` 总是会重试。``403`` 仅在属于速率限制错误时才会重试；其他 ``403`` 属于重试也无法解决的授权失败，会立即记录。
 
-文件列表获取失败不再中断整个爬取：其余共享云端硬盘和用户仍会继续爬取，失败会记录到爬虫日志
-以及管理界面的失败URL列表中。
+文件列表获取失败不再中断整个爬取：其余共享云端硬盘和用户仍会继续爬取，失败会记录到爬虫日志以及管理界面的失败URL列表中。
 
 脚本设置
 --------
@@ -384,12 +364,34 @@ Drive API的速率限制或临时性失败会在 ``max_retries``\ 、``retry_ini
      - 文件大小（字节）
    * - ``file.roles``
      - 访问权限
+   * - ``file.web_content_link``
+     - 下载链接
+   * - ``file.id``
+     - Google Drive文件ID
+   * - ``file.file_extension``
+     - 文件扩展名
+   * - ``file.original_filename``
+     - 上传时的文件名
+   * - ``file.md5_checksum``
+     - MD5校验和
+   * - ``file.owners``
+     - 文件所有者
+   * - ``file.parents``
+     - 父文件夹ID
+   * - ``file.shared``
+     - 是否已共享
+   * - ``file.version``
+     - 文件版本号
+   * - ``file.icon_link``
+     - 文件类型图标URL
+   * - ``file.kind``
+     - 资源类型（``drive#file``\ ）
 
 .. note::
 
-   只有 ``fields`` 参数中列出的字段才会被填充。未请求的字段在脚本中为null。如需像旧版本那样
-   请求全部字段，请设置 ``fields=*``\ 。
+   只有 ``fields`` 参数中列出的字段才会被填充。未请求的字段在脚本中为null。如需像旧版本那样请求全部字段，请设置 ``fields=*``\ 。
 
+除上述字段外，还有许多其他字段可用。
 详情请参阅 `Google Drive Files API <https://developers.google.com/drive/api/v3/reference/files>`_\ 。
 
 Google原生格式的文本提取
@@ -424,8 +426,7 @@ Google原生格式的文件无法下载，必须导出。导出目标格式并�
 
 .. note::
 
-   导出格式每次爬取会从Drive API获取一次。若该调用失败，连接器会回退到Drive一直以来支持的
-   转换方式（Google文档为纯文本，Google电子表格为CSV），并输出一条警告日志。
+   导出格式每次爬取会从Drive API获取一次。若该调用失败，连接器会回退到Drive一直以来支持的转换方式（Google文档为纯文本，Google电子表格为CSV），并输出一条警告日志。
 
 Google Cloud Platform设置
 =========================
@@ -442,65 +443,65 @@ Google Cloud Platform设置
 2. 启用Google Drive API
 -----------------------
 
-在「API和服务」→「库」中:
+在“API和服务”→“库”中：
 
-1. 搜索「Google Drive API」
-2. 点击「启用」
-3. 当 ``crawl_target`` 为 ``users`` 或 ``both`` 时，同时启用「Admin SDK API」
+1. 搜索“Google Drive API”
+2. 点击“启用”
+3. 当 ``crawl_target`` 为 ``users`` 或 ``both`` 时，同时启用“Admin SDK API”
 
 3. 创建服务账号
 ---------------
 
-在「API和服务」→「凭据」中:
+在“API和服务”→“凭据”中：
 
-1. 选择「创建凭据」→「服务账号」
-2. 输入服务账号名称（例: fess-crawler）
-3. 点击「创建并继续」
+1. 选择“创建凭据”→“服务账号”
+2. 输入服务账号名称（例：fess-crawler）
+3. 点击“创建并继续”
 4. 角色无需设置（跳过）
-5. 点击「完成」
+5. 点击“完成”
 
 4. 创建服务账号密钥
 -------------------
 
-在创建的服务账号中:
+在创建的服务账号中：
 
 1. 点击服务账号
-2. 打开「密钥」选项卡
-3. 「添加密钥」→「创建新密钥」
+2. 打开“密钥”选项卡
+3. “添加密钥”→“创建新密钥”
 4. 选择JSON格式
 5. 保存下载的JSON文件
 
 5. 启用域全域委派
 -----------------
 
-在服务账号设置中:
+在服务账号设置中：
 
-1. 勾选「启用G Suite域全域委派」
-2. 点击「保存」
-3. 复制「OAuth 2客户端ID」
+1. 勾选“启用域全域委派”
+2. 点击“保存”
+3. 复制“OAuth 2客户端ID”
 
 6. 在Google Workspace管理控制台授权
 -----------------------------------
 
 访问 https://admin.google.com/:
 
-1. 打开「安全」→「访问和数据控制」→「API控制」
-2. 选择「域全域委派」
-3. 点击「新增」
+1. 打开“安全”→“访问和数据控制”→“API控制”
+2. 选择“域全域委派”
+3. 点击“新增”
 4. 输入客户端ID
-5. 输入OAuth范围:
+5. 输入OAuth范围：
 
    ::
 
        https://www.googleapis.com/auth/drive.readonly
 
-   当 ``crawl_target`` 为 ``users`` 或 ``both`` 时，请输入两个范围:
+   当 ``crawl_target`` 为 ``users`` 或 ``both`` 时，请输入两个范围：
 
    ::
 
        https://www.googleapis.com/auth/drive.readonly,https://www.googleapis.com/auth/admin.directory.user.readonly
 
-6. 点击「授权」
+6. 点击“授权”
 
 .. warning::
 
@@ -515,7 +516,7 @@ Google Cloud Platform设置
 从JSON文件获取信息
 ------------------
 
-下载的JSON文件:
+下载的JSON文件：
 
 ::
 
@@ -532,7 +533,7 @@ Google Cloud Platform设置
       "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/..."
     }
 
-将以下信息设置到参数:
+将以下信息设置到参数：
 
 - ``private_key_id`` → ``private_key_id``
 - ``private_key`` → ``private_key`` （换行保持为 ``\n``）
@@ -553,7 +554,7 @@ Google Cloud Platform设置
 爬取所有共享云端硬盘
 --------------------
 
-参数:
+参数：
 
 ::
 
@@ -563,7 +564,7 @@ Google Cloud Platform设置
     crawl_target=shared_drives
     impersonate_user=admin@example.com
 
-脚本:
+脚本：
 
 ::
 
@@ -579,10 +580,10 @@ Google Cloud Platform设置
     role=file.roles
     filename=file.name
 
-爬取所有用户的「我的云端硬盘」
+爬取所有用户的“我的云端硬盘”
 ------------------------------
 
-参数:
+参数：
 
 ::
 
@@ -593,7 +594,7 @@ Google Cloud Platform设置
     impersonate_user=admin@example.com
     scopes=https://www.googleapis.com/auth/drive.readonly,https://www.googleapis.com/auth/admin.directory.user.readonly
 
-如需缩小用户范围，可添加Admin SDK查询:
+如需缩小用户范围，可添加Admin SDK查询：
 
 ::
 
@@ -605,7 +606,7 @@ Google Cloud Platform设置
 ``crawl_target=legacy`` 保留15.9之前的遍历方式，只能找到显式共享给服务账号的文件。
 不需要 ``impersonate_user``\ 。
 
-参数:
+参数：
 
 ::
 
@@ -617,7 +618,7 @@ Google Cloud Platform设置
 带权限爬取
 ----------
 
-参数:
+参数：
 
 ::
 
@@ -628,7 +629,7 @@ Google Cloud Platform设置
     impersonate_user=admin@example.com
     default_permissions={role}drive-users
 
-脚本:
+脚本：
 
 ::
 
@@ -646,18 +647,30 @@ Google Cloud Platform设置
 只爬取特定文件类型
 ------------------
 
-只爬取Google文档:
+若只爬取Google文档，请使用 ``supported_mimetypes`` 参数。
+
+参数：
 
 ::
 
-    if (file.mimetype == "application/vnd.google-apps.document") {
-        title=file.name
-        content=file.description + "\n" + file.contents
-        mimetype=file.mimetype
-        created=file.created_time
-        last_modified=file.modified_time
-        url=file.web_view_link
-    }
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+    private_key_id=46812a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p8q9r
+    client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
+    crawl_target=shared_drives
+    impersonate_user=admin@example.com
+    supported_mimetypes=application/vnd\.google-apps\.document
+
+脚本：
+
+::
+
+    title=file.name
+    content=file.description + "\n" + file.contents
+    mimetype=file.mimetype
+    created=file.created_time
+    last_modified=file.modified_time
+    url=file.web_view_link
+    filename=file.name
 
 故障排除
 ========
@@ -665,9 +678,9 @@ Google Cloud Platform设置
 爬取无法启动
 ------------
 
-**症状**: 爬取立即以 ``DataStoreException`` 结束
+**症状**：爬取立即以 ``DataStoreException`` 结束
 
-**解决方法**:
+**解决方法**：
 
 1. ``parameter 'crawl_target' must be one of ...`` : ``crawl_target`` 的值不是 ``legacy``\ 、
    ``shared_drives``\ 、``users``\ 、``both`` 中的任何一个
@@ -681,11 +694,11 @@ Google Cloud Platform设置
 认证错误
 --------
 
-**症状**: ``401 Unauthorized`` 或 ``403 Forbidden``
+**症状**：``401 Unauthorized`` 或 ``403 Forbidden``
 
-**确认事项**:
+**确认事项**：
 
-1. 确认服务账号的认证信息是否正确:
+1. 确认服务账号的认证信息是否正确：
 
    - ``private_key`` 的换行是否为 ``\n``
    - ``private_key_id`` 是否正确
@@ -701,11 +714,11 @@ Google Cloud Platform设置
 域全域委派错误
 --------------
 
-**症状**: ``Not Authorized to access this resource/api``
+**症状**：``Not Authorized to access this resource/api``
 
-**解决方法**:
+**解决方法**：
 
-1. 在Google Workspace管理控制台确认授权:
+1. 在Google Workspace管理控制台确认授权：
 
    - 客户端ID是否正确注册
    - OAuth范围是否正确。委派配置会明确列出各个范围，因此需要配合15.9的范围变更进行更新
@@ -717,9 +730,9 @@ Google Cloud Platform设置
 无法获取文件
 ------------
 
-**症状**: 爬取成功但文件数为0
+**症状**：爬取成功但文件数为0
 
-**确认事项**:
+**确认事项**：
 
 1. 确认 ``crawl_target`` 是否为预期的值。使用 ``legacy`` 时，由于服务账号没有自己的Drive
    且不属于任何群组，只能找到显式共享的文件
@@ -731,13 +744,11 @@ Google Cloud Platform设置
 文档被跳过
 ----------
 
-**症状**: 爬虫日志中输出 ``Skipped ... because no permission could be resolved``
+**症状**：爬虫日志中输出 ``Skipped ... because no permission could be resolved``
 
-**解决方法**:
+**解决方法**：
 
-该文档的Drive ACL未能解析出任何搜索角色，因此被跳过而未被索引。以无角色的方式索引会使该文档
-的 |Fess| 权限过滤失效，从而对所有用户可见，因此选择跳过。跳过不属于爬取失败，只会输出到爬虫
-日志，不会出现在失败URL列表中。
+该文档的Drive ACL未能解析出任何搜索角色，因此被跳过而未被索引。以无角色的方式索引会使该文档的 |Fess| 权限过滤失效，从而对所有用户可见，因此选择跳过。跳过不属于爬取失败，只会输出到爬虫日志，不会出现在失败URL列表中。
 
 1. 如需以回退权限索引这类文档，请设置 ``default_permissions``
 2. 为了能够读取共享云端硬盘的ACL，请确认 ``impersonate_user`` 指定的账号是域管理员
@@ -747,9 +758,9 @@ Google Cloud Platform设置
 API配额错误
 -----------
 
-**症状**: ``403 Rate Limit Exceeded`` 或 ``429 Too Many Requests``
+**症状**：``403 Rate Limit Exceeded`` 或 ``429 Too Many Requests``
 
-**解决方法**:
+**解决方法**：
 
 1. 这类失败会以指数退避自动重试。若仍然失败，请调大 ``max_retries`` 或 ``max_backoff_ms``
 2. 调小 ``number_of_threads`` 以降低请求频率
@@ -760,9 +771,9 @@ API配额错误
 私钥格式错误
 ------------
 
-**症状**: ``Invalid private key format``
+**症状**：``Invalid private key format``
 
-**解决方法**:
+**解决方法**：
 
 确认换行是否正确为 ``\n``:
 
@@ -780,23 +791,21 @@ API配额错误
 ----------------
 
 .. note::
-   使用 ``crawl_target=shared_drives``\ （默认值）时，会以域管理员权限枚举共享云端硬盘，
-   因此不需要把服务账号逐一加入各个共享云端硬盘。取而代之的是，``impersonate_user`` 必须
-   指定一个域管理员。
+   使用 ``crawl_target=shared_drives``\ （默认值）时，会以域管理员权限枚举共享云端硬盘，因此不需要把服务账号逐一加入各个共享云端硬盘。取而代之的是，``impersonate_user`` 必须指定一个域管理员。
 
-使用 ``crawl_target=legacy`` 时，需要将服务账号添加到每个共享云端硬盘:
+使用 ``crawl_target=legacy`` 时，需要将服务账号添加到每个共享云端硬盘：
 
 1. 在Google Drive中打开共享云端硬盘
-2. 点击「管理成员」
+2. 点击“管理成员”
 3. 添加服务账号的邮箱地址
-4. 将权限级别设置为「查看者」
+4. 将权限级别设置为“查看者”
 
 有大量文件的情况
 ----------------
 
-**症状**: 爬取耗时长或超时
+**症状**：爬取耗时长或超时
 
-**解决方法**:
+**解决方法**：
 
 1. 启用 ``incremental=true``\ ，只爬取自上次执行以来的变更
 2. 不使用 ``crawl_target=both``\ ，而是将共享云端硬盘和用户拆分到不同的数据存储配置中
@@ -810,12 +819,10 @@ API配额错误
 Drive权限到Fess角色的转换
 -------------------------
 
-文档的ACL按以下三个阶段解析，使额外的API调用次数与共享云端硬盘的数量成正比，而不是与文件数量
-成正比：
+文档的ACL按以下三个阶段解析，使额外的API调用次数与共享云端硬盘的数量成正比，而不是与文件数量成正比：
 
 1. 文件列表中已包含的内联权限，不产生额外开销；
-2. 对于Drive API不返回内联权限的共享云端硬盘项目，使用共享云端硬盘自身的ACL。它以域管理员
-   权限按云端硬盘获取一次并被缓存；
+2. 对于Drive API不返回内联权限的共享云端硬盘项目，使用共享云端硬盘自身的ACL。它以域管理员权限按云端硬盘获取一次并被缓存；
 3. 对于自身带有额外权限的项目，使用该项目自身的权限。
 
 每条Drive权限按下表转换为 |Fess| 的搜索角色：
@@ -843,9 +850,9 @@ Drive权限到Fess角色的转换
 反映Google Drive的共享权限
 --------------------------
 
-将Google Drive的共享设置反映到Fess的权限:
+将Google Drive的共享设置反映到Fess的权限：
 
-参数:
+参数：
 
 ::
 
@@ -856,7 +863,7 @@ Drive权限到Fess角色的转换
     impersonate_user=admin@example.com
     default_permissions={role}drive-users
 
-脚本:
+脚本：
 
 ::
 
@@ -873,23 +880,17 @@ Drive权限到Fess角色的转换
 限制事项
 ========
 
-- Drive表示「已移除」的变更通知不仅包含删除，也包含访问权限的丧失。当 ``crawl_target=users``
+- Drive表示“已移除”的变更通知不仅包含删除，也包含访问权限的丧失。当 ``crawl_target=users``
   或 ``both`` 时，撤销某个用户的访问权限会使该文档从索引中删除，即使另一个用户仍然可以读取它。
   该文档会在下一次变更时，或下一次全量爬取时恢复。
-- 增量爬取过程中某个范围回退为全量爬取时，删除旧文档的处理仍然处于关闭状态，因此在该范围
-  未记录起始位置期间从Drive删除的文档会残留在索引中。要删除它们，需要另行准备一个
+- 增量爬取过程中某个范围回退为全量爬取时，删除旧文档的处理仍然处于关闭状态，因此在该范围未记录起始位置期间从Drive删除的文档会残留在索引中。要删除它们，需要另行准备一个
   ``incremental=false`` 的数据存储配置。
-- 删除的传播以索引URL中包含Drive文件ID为前提。``webViewLink`` 和回退URL满足该条件，但如果
-  爬取脚本将 ``url`` 改写为不包含文件ID的值，删除将无法传播。
-- 变更源不会按 ``query`` 过滤。设置了 ``query`` 且 ``incremental=true`` 时，即使发生变更的
-  文件不匹配该查询，也仍会被索引。
+- 删除的传播以索引URL中包含Drive文件ID为前提。``webViewLink`` 和回退URL满足该条件，但如果爬取脚本将 ``url`` 改写为不包含文件ID的值，删除将无法传播。
+- 变更源不会按 ``query`` 过滤。设置了 ``query`` 且 ``incremental=true`` 时，即使发生变更的文件不匹配该查询，也仍会被索引。
 - 在大型域中使用 ``crawl_target=both`` 时，大约会产生
-  ``2 + 共享云端硬盘数量 + 用户数量`` 次列表获取。将共享云端硬盘和用户拆分到不同的数据存储
-  配置中是切实可行的缓解方式。
-- ``proxy_username`` 和 ``proxy_password`` 以 ``Proxy-Authorization`` 请求头发送，因此只能
-  认证明文HTTP请求。Google API的通信全部为HTTPS，而经由需要认证的代理建立HTTPS连接是通过
-  ``CONNECT`` 完成的，该过程由JDK的 ``java.net.Authenticator`` 处理，而不是请求头。这类环境
-  需要改用JVM选项 ``-Djdk.http.auth.tunneling.disabledSchemes=`` 并配置 ``Authenticator``\ 。
+  ``2 + 共享云端硬盘数量 + 用户数量`` 次列表获取。将共享云端硬盘和用户拆分到不同的数据存储配置中是切实可行的缓解方式。
+- ``proxy_username`` 和 ``proxy_password`` 以 ``Proxy-Authorization`` 请求头发送，因此只能认证明文HTTP请求。Google API的通信全部为HTTPS，而经由需要认证的代理建立HTTPS连接是通过
+  ``CONNECT`` 完成的，该过程由JDK的 ``java.net.Authenticator`` 处理，而不是请求头。这类环境需要设置JVM选项 ``-Djdk.http.auth.tunneling.disabledSchemes=`` 并配置 ``Authenticator``\ 。
 
 参考信息
 ========

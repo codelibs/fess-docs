@@ -6,7 +6,7 @@ DataConfig API
 ====
 
 DataConfig API是用于管理 |Fess| 数据存储设置的API。
-您可以操作数据库、CSV、JSON等数据源的爬虫设置。
+您可以操作数据库、CSV、JSON等数据源的爬取设置。
 
 基础URL
 =======
@@ -69,7 +69,7 @@ DataConfig API是用于管理 |Fess| 数据存储设置的API。
    * - ``page``
      - Integer
      - 否
-     - 页码（从 1 开始，默认值：1）
+     - 页码（从1开始，默认：1）
    * - ``name``
      - String
      - 否
@@ -324,13 +324,12 @@ DataConfig API是用于管理 |Fess| 数据存储设置的API。
 .. note::
 
    可用的处理器类型取决于已安装的数据存储插件。
-   上述处理器为默认包含的类型。安装 SharePoint、Slack、Salesforce 等数据存储
-   插件后，相应的处理器名称将变为可用。
+   上述处理器为默认包含的类型。安装 SharePoint、Slack、Salesforce 等数据存储插件后，相应的处理器名称将变为可用。
 
 使用示例
 ========
 
-数据库爬虫设置
+数据库爬取设置
 --------------
 
 .. code-block:: bash
@@ -352,6 +351,6 @@ DataConfig API是用于管理 |Fess| 数据存储设置的API。
 ========
 
 - :doc:`api-admin-overview` - Admin API概述
-- :doc:`api-admin-webconfig` - Web爬虫设置API
-- :doc:`api-admin-fileconfig` - 文件爬虫设置API
+- :doc:`api-admin-webconfig` - Web爬取设置API
+- :doc:`api-admin-fileconfig` - 文件爬取设置API
 - :doc:`../../admin/dataconfig-guide` - 数据存储设置指南

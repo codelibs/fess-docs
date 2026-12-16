@@ -80,7 +80,7 @@ install opensearch-plugins
 
 向已有的 OpenSearch 安装 |Fess| 所需的 4 个插件，可代替执行 4 次该 OpenSearch 的 ``bin/opensearch-plugin install``\ 。\ ``--opensearch-home`` 为 OpenSearch 的安装目录，必须指定。\ ``--version`` 用于设置插件版本，该版本必须与 OpenSearch 版本一致。
 
-已按请求版本安装的插件会保持原样。如果某个插件安装的是其他版本（例如 OpenSearch 目录中仍留有上一版本的插件），该命令仍会尝试其余插件，然后列出每个这样的插件及其已安装的版本、请求的版本和 ``opensearch-plugin remove`` 命令，并以代码 ``1`` 退出。请删除这些插件后重新执行该命令（请参阅 :doc:`upgrade`\ ）。
+已按请求版本安装的插件会保持原样。如果某个插件安装的是其他版本（例如 OpenSearch 目录中仍留有上一版本的插件），该命令仍会尝试其余插件，然后列出每个这样的插件及其已安装的版本、请求的版本和 ``opensearch-plugin remove`` 命令，并以退出码 ``1`` 结束。请删除这些插件后重新执行该命令（请参阅 :doc:`upgrade`\ ）。
 
 此命令不会修改 ``opensearch.yml``\ 。请按照 :doc:`install-linux` 或 :doc:`install-windows` 的说明，自行添加 ``configsync.config_path`` 等配置。
 
@@ -103,11 +103,11 @@ init
 
     $ bin/fess-setup init [--admin-password <password>] [--cipher-key <key>] [--config <file>] [--force]
 
-设置 ``fess_config.properties`` 中两个默认值已公开的项目：``admin`` 用户的初始密码（ ``index.user.initial_password`` ，随附的值为 ``admin`` ）和加密密钥（ ``app.cipher.key`` ，随附的值为 ``___change__me___`` ）。请在 |Fess| 首次启动之前运行一次。文件中没有的键会追加到文件末尾，并附带说明由 ``fess-setup`` 添加的注释。
+设置 ``fess_config.properties`` 中两个默认值已公开的项目：``admin`` 用户的初始密码（ ``index.user.initial_password`` ，内置的值为 ``admin`` ）和加密密钥（ ``app.cipher.key`` ，内置的值为 ``___change__me___`` ）。请在 |Fess| 首次启动之前运行一次。文件中没有的键会追加到文件末尾，并附带说明由 ``fess-setup`` 添加的注释。
 
 初始密码在 |Fess| 首次启动创建用户索引时读取。此后 ``admin`` 账户已保存在索引中，因此之后再运行 ``init`` 也不会改变 ``admin`` 用户的密码。
 
-加密密钥用于加密 |Fess| 保存在爬取配置和数据存储配置中的密码，用某个密钥保存的值无法用其他密钥读取。因此，只有当加密密钥仍是随附的值（或为空）时， ``init`` 才会替换它。出于这个原因，第二次运行会失败，且不会更改任何一个值；指定 ``--force`` 则会替换。
+加密密钥用于加密 |Fess| 保存在爬取配置和数据存储配置中的密码，用某个密钥保存的值无法用其他密钥读取。因此，只有当加密密钥仍是内置的值（或为空）时， ``init`` 才会替换它。出于这个原因，第二次运行会失败，且不会更改任何一个值；指定 ``--force`` 则会替换。
 
 .. list-table::
    :header-rows: 1
@@ -118,18 +118,18 @@ init
    * - ``--admin-password <password>``
      - 初始密码。省略时， ``init`` 会随机生成由 16 个字母和数字组成的密码，并在 ``Password of the admin user:`` 之后仅显示一次。该密码也会以明文写入文件。在命令行中指定的密码，同一台机器上的其他用户可以看到。不能指定 ``admin``、空值、首尾带空白的值，或包含控制字符的值。当 ``app.password.algorithm`` 为 ``bcrypt``\ （默认值）或未设置时，密码按 UTF-8 计算也不能超过 72 字节。
    * - ``--cipher-key <key>``
-     - 加密密钥。省略时， ``init`` 会随机生成由 32 个字母和数字组成的密钥。指定的密钥必须是不含空格的 16、24 或 32 个可打印 ASCII 字符（AES 的密钥长度），且不能是随附的值。请妥善保管密钥：用某个密钥保存的值无法用其他密钥读取。
+     - 加密密钥。省略时， ``init`` 会随机生成由 32 个字母和数字组成的密钥。指定的密钥必须是不含空格的 16、24 或 32 个可打印 ASCII 字符（AES 的密钥长度），且不能是内置的值。请妥善保管密钥：用某个密钥保存的值无法用其他密钥读取。
    * - ``--config <file>``
      - 要修改的 ``fess_config.properties`` 。默认为 |Fess| 目录下的 ``app/WEB-INF/classes/fess_config.properties`` 。没有该文件时（如 RPM / DEB 包），为 ``/etc/fess/fess_config.properties`` 。
    * - ``--force``
-     - 替换已不是随附值的加密密钥。用旧密钥保存的值之后将无法读取。
+     - 替换已不是内置值的加密密钥。用旧密钥保存的值之后将无法读取。
 
 在值不被接受（参见上面的选项）、 ``--config`` 指定的文件不存在、加密密钥已被更改且未指定 ``--force``，或文件中的 ``app.cipher.algorithm`` 设置为 ``aes`` 以外的值（ ``init`` 只设置 ``aes`` 的密钥）时， ``init`` 不做任何更改，并以退出码 ``1`` 结束。未知的选项或没有值的选项以退出码 ``2`` 结束。
 
 管理插件
 ========
 
-以下命令操作 |Fess| 安装中的插件目录 ``app/WEB-INF/plugin``\ 。安装、升级或删除插件后，请重启 |Fess|\ 。也可以在管理界面的「系统 > 插件」页面管理插件；请参阅 :doc:`../admin/plugin-guide`\ 。
+以下命令操作 |Fess| 安装中的插件目录 ``app/WEB-INF/plugin``\ 。安装、升级或删除插件后，请重启 |Fess|\ 。也可以在管理界面的“系统 > 插件”页面管理插件；请参阅 :doc:`../admin/plugin-guide`\ 。
 
 ``install plugin``\ 、\ ``list plugins``\ 、\ ``list installed``\ 、\ ``upgrade plugins``\ 、\ ``remove plugin`` 和 ``check`` 可以指定 ``--dest <dir>``\ 。它指定用来代替 ``app/WEB-INF/plugin`` 的插件目录，即存放插件 jar 的目录本身，而不是它的上级目录。相对路径相对于执行命令时的当前目录，而不是 |Fess| 目录。 ``install opensearch`` 和 ``install nodejs`` 的 ``--dest`` 则是解压归档的目录。
 
@@ -152,7 +152,7 @@ install plugin
 
 安装一个或多个 |Fess| 插件，例如 ``fess-script-groovy`` 或 ``fess-ds-git``\ 。未指定版本的名称会安装为此 |Fess| 构建的最新版本。\ ``<name>:<version>`` 用于固定该插件的版本，\ ``--version`` 则作为所有未指定版本的名称的版本。新版本安装完成后，将删除同一插件之前安装的版本。
 
-jar 从插件的 GitHub 发布获取；发布中没有对应文件时，则从 Maven 仓库获取，并使用 Maven 仓库公布的 SHA-1 校验和进行校验。\ |Fess| 的开发版还会安装其同一版本系列的快照构建，并优先使用快照构建。
+jar 从插件的 GitHub 发布获取；发布中没有对应文件时，则从 Maven 仓库获取。两种来源都使用 Maven 仓库公布的 SHA-1 校验和进行校验。\ |Fess| 的开发版还会安装其同一版本系列的快照构建，并优先使用快照构建。
 
 使用示例请参阅 :doc:`../admin/plugin-guide`\ 。
 
@@ -201,12 +201,12 @@ remove plugin
 无法连接互联网的环境
 --------------------
 
-``install plugin`` 、 ``list plugins`` 、 ``upgrade plugins`` 从互联网上的仓库获取插件。管理界面「系统 > 插件」的安装页面也从仓库（ ``plugin.repositories`` ）获取可安装插件的列表，因此在无法连接外部的环境中无法显示该列表。
+``install plugin`` 、 ``list plugins`` 、 ``upgrade plugins`` 从互联网上的仓库获取插件。管理界面“系统 > 插件”的安装页面也从仓库（ ``plugin.repositories`` ）获取可安装插件的列表，因此在无法连接外部的环境中无法显示该列表。
 
 在这种环境中，请带入插件的 jar 进行安装。
 
 1. 在可以连接互联网的环境中，下载 |Fess| 的 ZIP 包和所需插件的 jar。jar 可以从 ``https://maven.codelibs.org/release/org/codelibs/fess/<name>/<version>/<name>-<version>.jar`` 获取。请选择与此 |Fess| 对应的版本（ |Fess| 15.11 则为 15.11.x）。
-2. 在目标环境中解压 ZIP，并将 jar 放入 ``app/WEB-INF/plugin/``\ 。也可以在 |Fess| 启动后，从管理界面插件安装页面的「本地」选项卡上传（参见 :doc:`../admin/plugin-guide` ）。
+2. 在目标环境中解压 ZIP，并将 jar 放入 ``app/WEB-INF/plugin/``\ 。也可以在 |Fess| 启动后，从管理界面插件安装页面的“本地”选项卡上传（参见 :doc:`../admin/plugin-guide` ）。
 3. 启动 |Fess|\ 。如果在运行中放入了 jar，请重启。
 
 也可以不逐个带入插件的 jar，而是复制 Maven 仓库中所需的部分（ ``org/codelibs/fess/<name>/`` 目录）带入服务器，然后指定 ``--repository file:///...`` 使用 ``install plugin`` 安装。这种情况下同样会验证校验和。
@@ -227,7 +227,7 @@ install theme
 
     $ bin/fess-setup install theme <name>[:<version>]... [--version <version>] [--repository <url>] [--dest <dir>]
 
-安装一个或多个主题，例如 ``docuforge`` 或 ``voicebox``\ 。不带版本的名称会安装为当前 |Fess| 构建的最新版本。 ``<name>:<version>`` 固定该主题的版本， ``--version`` 适用于所有没有自带版本的名称。
+安装一个或多个主题，例如 ``docuforge`` 或 ``voicebox``\ 。不带版本的名称会安装为当前 |Fess| 构建的最新版本。 ``<name>:<version>`` 固定该主题的版本， ``--version`` 适用于所有未单独指定版本的名称。
 
 归档会与 Maven 仓库公开的 SHA-1 校验和比对，并解压到 ``app/themes/<name>``\ 。同名主题若已安装，会作为备份保留，保留期与从管理界面替换时相同（默认 7 天， ``theme.upload.attic.retention.days``\ ）。
 

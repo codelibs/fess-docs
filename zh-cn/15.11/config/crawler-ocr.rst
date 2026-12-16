@@ -19,7 +19,7 @@ OCR 默认处于禁用状态。
 OCR 的对象
 ==========
 
-启用 OCR 后，以下内容将成为对象。
+启用 OCR 后，以下内容将成为 OCR 的处理对象。
 
 - 图像文件（PNG、JPEG、TIFF、GIF、BMP、WebP 等）
 - 由 Tika 处理的文档中嵌入的图像（Office 文件等）
@@ -61,21 +61,21 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
 
 在 ``fess_config.properties`` 中设置以下属性。
 
-- ZIP 版: ``app/WEB-INF/classes/fess_config.properties``
-- RPM/DEB 版: ``/etc/fess/fess_config.properties``
+- ZIP 版： ``app/WEB-INF/classes/fess_config.properties``
+- RPM/DEB 版： ``/etc/fess/fess_config.properties``
 
 ::
 
-    # 启用 OCR（默认值: false）
+    # 启用 OCR（默认值：false）
     crawler.document.ocr.enabled=true
 
-    # Tesseract 的语言（多个语言用 + 连接，默认值: eng）
+    # Tesseract 的语言（多个语言用 + 连接，默认值：eng）
     crawler.document.ocr.language=jpn+eng
 
-    # Tesseract 单次运行的超时时间（秒，默认值: 120）
+    # Tesseract 单次运行的超时时间（秒，默认值：120）
     crawler.document.ocr.timeout=120
 
-    # 执行 OCR 的 PDF 的最大大小（字节，0 表示不限制，默认值: 0）
+    # 执行 OCR 的 PDF 的最大大小（字节，0 表示不限制，默认值：0）
     crawler.document.ocr.pdf.max.size=0
 
 .. list-table::
@@ -122,7 +122,7 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
 超过大小的 PDF 仍会写入索引，可以按文件名等进行搜索。没有文本的扫描 PDF 的正文为空。
 含有文本的 PDF 的文本提取不受影响。跳过 OCR 的信息会输出到 ``fess-crawler.log``。
 
-超过 :doc:`可索引文件大小上限 <crawler-basic>`\ （默认为 10MB）的 PDF，无论该属性如何设置，都不会写入索引。
+超过 :doc:`索引文件大小上限 <crawler-basic>`\ （默认为 10MB）的 PDF，无论该属性如何设置，都不会写入索引。
 要索引超过 10MB 的 PDF，请在 ``crawler/contentlength.xml`` 中提高上限。例如，要将 PDF 的上限设为 50MB，请添加以下定义::
 
     <postConstruct name="addMaxLength">
@@ -131,7 +131,7 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
     </postConstruct>
 
 - 仅根据文件大小判断，不考虑页数。超过大小的多页扫描 PDF 同样不执行 OCR。未超过大小的 PDF，即使页面尺寸很大也会执行 OCR。
-- 当抓取配置指定了 ``config.tika.tesseract.config`` 时，该限制同样适用。
+- 当爬取配置指定了 ``config.tika.tesseract.config`` 时，该限制同样适用。
 - 该限制适用于电子邮件（EML）中附加的 PDF。不适用于 ZIP 文件中的 PDF、图像文件以及文档中嵌入的图像。
 
 在 Docker 中使用
@@ -182,8 +182,8 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
 ``tesseract.properties`` 是类路径上的资源名称，不是文件系统路径。
 请将文件放在 |Fess| 的配置目录中，该目录包含在爬虫的类路径中。
 
-- ZIP 版: ``app/WEB-INF/classes/``
-- RPM/DEB 版: ``/etc/fess/``
+- ZIP 版： ``app/WEB-INF/classes/``
+- RPM/DEB 版： ``/etc/fess/``
 
 在 ``tesseract.properties`` 中编写 Tika 的 ``TesseractOCRConfig`` 属性。
 能够可靠生效的只有 ``language`` 和 ``timeoutMillis`` 等简单的键。
@@ -212,7 +212,7 @@ Tika 3 的 ``timeoutSeconds`` 键会由 |Fess| 转换为 ``timeoutMillis``\ （�
 ============
 
 - OCR 会给 CPU 带来很高的负载，并使爬取的处理时间大幅增加。请考虑减少爬虫的线程数，或仅在需要 OCR 的爬取配置中启用等，以控制负载。
-- 在 Web 爬取配置中，新建时的默认设置会将图像 URL（jpg、png、gif 等）从爬取对象中排除。要爬取网站上的图像，请从“从爬取对象中排除的URL”中删除这些项。文件爬取会将图像也作为爬取对象。
+- 在 Web 爬取配置中，新建时的默认设置会将图像 URL（jpg、png、gif 等）从爬取对象中排除。要爬取网站上的图像，请从“要从爬网中排除的URL”中删除这些项。文件爬取会将图像也作为爬取对象。
 - 爬虫的大小限制同样适用。关于按文件类型设置的索引大小上限（默认值 10MB），请参阅 :doc:`crawler-basic`。
 - OCR 的精度取决于扫描图像的质量。手写文字通常难以被识别。
 - 文字较少的页面若上下颠倒，Tesseract 可能无法判断方向，请按正确方向扫描页面。
@@ -221,9 +221,9 @@ Tika 3 的 ``timeoutSeconds`` 键会由 |Fess| 转换为 ``timeoutMillis``\ （�
 升级注意事项
 ============
 
-15.8 及更早版本中自带的 ``tika.xml`` 排除了 ``org.apache.tika.parser.ocr.TesseractOCRParser``，因此即使指定了 ``crawler.document.ocr.enabled=true``，OCR 仍然保持禁用。
+15.8 及更早版本中内置的 ``tika.xml`` 排除了 ``org.apache.tika.parser.ocr.TesseractOCRParser``，因此即使指定了 ``crawler.document.ocr.enabled=true``，OCR 仍然保持禁用。
 15.9 的 ``tika.xml`` 不再排除该解析器。
-15.11 使用没有 XML 配置文件的 Apache Tika 4。|Fess| 不再自带 ``tika.xml``，也不会读取它。OCR 通过 ``crawler.document.ocr.enabled`` 启用。如果爬取配置的 Tesseract 属性文件中指定了 ``skipOcr=true``、不存在 ``tesseract`` 命令，或者 OCR 设置无效，OCR 也会保持禁用。
+15.11 使用没有 XML 配置文件的 Apache Tika 4。|Fess| 不再内置 ``tika.xml``，也不会读取它。OCR 通过 ``crawler.document.ocr.enabled`` 启用。如果爬取配置的 Tesseract 属性文件中指定了 ``skipOcr=true``、不存在 ``tesseract`` 命令，或者 OCR 设置无效，OCR 也会保持禁用。
 
 对于以前版本遗留的 ``tika.xml`` 以及爬取配置中的属性文件，请参阅 :ref:`upgrade-1510-tika`。
 

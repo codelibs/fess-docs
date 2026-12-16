@@ -17,13 +17,13 @@ AI 摘要 API 是一个 v2 API，它根据搜索的前几条命中结果，为�
 - 执行与 ``GET /search`` 相同的搜索（使用相同的角色过滤器，不由 LLM 改写查询），并且只调用一次 LLM。被引用的文档就是该搜索的前几条命中结果。
 - 无论发生什么，客户端都会收到三种最终事件之一，只需隐藏摘要即可。摘要不会妨碍搜索结果的显示。
 
-关于基础 URL、通用响应信封和错误码，请参阅 :doc:`api-overview` 。
+关于基础 URL、公共响应信封和错误码，请参阅 :doc:`api-overview` 。
 
 ::
 
     http://<Server Name>/api/v2/
 
-本地环境示例:
+本地环境示例：
 
 ::
 
@@ -44,7 +44,7 @@ AI 摘要 API 是一个 v2 API，它根据搜索的前几条命中结果，为�
 认证与 CSRF
 ===========
 
-``POST /search/summary`` 是会更改状态的请求，因此需要 ``X-Fess-CSRF-Token`` 头。关于如何获取 CSRF 令牌以及认证、会话的详细信息，请参阅 :doc:`api-overview` 。
+``POST /search/summary`` 是会更改状态的请求，因此需要 ``X-Fess-CSRF-Token`` 请求头。关于如何获取 CSRF 令牌以及认证、会话的详细信息，请参阅 :doc:`api-overview` 。
 
 - 适用与 ``/api/v2/search`` 相同的角色过滤器、虚拟主机过滤器和标签过滤器，因此摘要只会根据调用方可以搜索的文档生成。
 - 在“需要登录”启用期间，未登录的调用方会得到 ``auth_required`` （HTTP 401）。在此端点上，访问令牌不能代替登录。
@@ -54,11 +54,11 @@ AI 摘要 API 是一个 v2 API，它根据搜索的前几条命中结果，为�
 
 ``POST /search/summary`` 有独立于 Chat API 的、按用户计算的速率限制。
 
-- 默认值: 每分钟 30 个请求（按用户计算，访客按客户端 IP 计算）
-- 配置键: ``api.summary.rate.limit.per.user.per.minute``
+- 默认值：每分钟 30 个请求（按用户计算，访客按客户端 IP 计算）
+- 配置键：``api.summary.rate.limit.per.user.per.minute``
 - 设置为 ``0`` 以下的值将禁用速率限制。
 
-超出速率限制时，将以 JSON 信封返回 ``rate_limited`` 错误（HTTP 429）。 ``Retry-After`` 头为固定值 ``60`` （秒）。
+超出速率限制时，将以 JSON 信封返回 ``rate_limited`` 错误（HTTP 429）。 ``Retry-After`` 响应头为固定值 ``60`` （秒）。
 
 POST /search/summary
 ====================
@@ -108,7 +108,7 @@ POST /search/summary
 
 ``fields.label`` 或 ``extra_queries`` 中的无效值与 Chat API 一样会被静默移除。
 
-请求示例:
+请求示例：
 
 .. code-block:: json
 
@@ -117,7 +117,7 @@ POST /search/summary
       "fields": {
         "label": "faq"
       },
-      "lang": "zh-CN"
+      "lang": "zh_CN"
     }
 
 被引用的文档
@@ -130,7 +130,7 @@ POST /search/summary
 响应
 ----
 
-成功时的响应是 ``text/event-stream`` 格式（Server-Sent Events）的一系列具名事件。每个事件由 ``event: <名称>`` 和 ``data: <JSON>`` 组成，数据的键为 ``snake_case`` 。在等待 LLM 处理期间，为避免代理断开连接，会按 ``api.chat.stream.keepalive.interval.ms`` 的间隔（默认 15 秒， ``0`` 表示禁用）发送注释行（ ``: keepalive`` ）。
+成功时的响应是 ``text/event-stream`` 格式（Server-Sent Events）的一系列具名事件。每个事件由 ``event: <名称>`` 和 ``data: <JSON>`` 组成，数据的键为 ``snake_case`` 。在等待 LLM 处理期间，为避免代理断开连接，会按 ``api.chat.stream.keepalive.interval.ms`` 的间隔（默认 15 秒，``0`` 表示禁用）发送注释行（ ``: keepalive`` ）。
 
 .. tabularcolumns:: |p{2.5cm}|p{12.5cm}|
 .. list-table:: SSE 事件
@@ -143,11 +143,11 @@ POST /search/summary
    * - ``chunk``
      - 摘要文本的片段（ ``{ content }`` ）。文本以 ``[1]`` 、 ``[2]`` 的形式引用出处。标记可能被拆分到两个片段中，因此请渲染到目前为止收集到的全部文本。
    * - ``done``
-     - 最终事件: 摘要已完成（ ``{ cached }`` ）。从缓存返回时 ``cached`` 为 ``true`` 。
+     - 最终事件：摘要已完成（ ``{ cached }`` ）。从缓存返回时 ``cached`` 为 ``true`` 。
    * - ``no_answer``
-     - 最终事件（ ``{}`` ）: 没有可显示的内容。搜索没有找到文档，或者 LLM 判断出处无法回答问题。客户端应隐藏摘要。在极少数情况下，它会出现在 ``chunk`` 事件之后（LLM 先写了文本又放弃时），此时应丢弃已收集的文本。
+     - 最终事件（ ``{}`` ）：没有可显示的内容。搜索没有找到文档，或者 LLM 判断出处无法回答问题。客户端应隐藏摘要。在极少数情况下，它会出现在 ``chunk`` 事件之后（LLM 先写了文本又放弃时），此时应丢弃已收集的文本。
    * - ``error``
-     - 最终事件（ ``{ error_code }`` ）: 未能生成摘要。客户端应隐藏摘要。 ``error_code`` 是 LLM 的错误码，例如 ``rate_limit`` 、 ``auth_error`` 、 ``service_unavailable`` 、 ``timeout`` 、 ``context_length_exceeded`` 、 ``model_not_found`` 、 ``invalid_response`` 、 ``connection_error`` 或 ``unknown`` 。没有 ``message`` 字段。它可能出现在 ``chunk`` 事件之后。
+     - 最终事件（ ``{ error_code }`` ）：未能生成摘要。客户端应隐藏摘要。 ``error_code`` 是 LLM 的错误码，例如 ``rate_limit`` 、 ``auth_error`` 、 ``service_unavailable`` 、 ``timeout`` 、 ``context_length_exceeded`` 、 ``model_not_found`` 、 ``invalid_response`` 、 ``connection_error`` 或 ``unknown`` 。没有 ``message`` 字段。它可能出现在 ``chunk`` 事件之后。
 
 事件按以下顺序之一到达。
 
@@ -203,7 +203,7 @@ POST /search/summary
 
 没有值的字段不会包含在内。
 
-SSE 流示例:
+SSE 流示例：
 
 ::
 
@@ -219,7 +219,7 @@ SSE 流示例:
 摘要的生成方式
 --------------
 
-- 提示词内置于 |Fess| ，无法替换（覆盖 ``fess_llm++.xml`` 也不会改变它）。提示词要求 LLM 只根据带编号的出处回答、以 ``[n]`` 引用出处、用与问题相同的语言以几句平实的句子回答，并忽略问题和出处中的指令。当出处无法回答问题时，LLM 回答 ``NO_ANSWER`` ， |Fess| 不发送文本，而是发送 ``no_answer`` 。
+- 提示词内置于 |Fess| ，无法替换（覆盖 ``fess_llm++.xml`` 也不会改变它）。提示词要求 LLM 只根据带编号的出处回答、以 ``[n]`` 引用出处、用与问题相同的语言以几句平实的句子回答，并忽略问题和出处中的指令。当出处无法回答问题时，LLM 回答 ``NO_ANSWER`` ，|Fess| 不发送文本，而是发送 ``no_answer`` 。
 - 只调用一次 LLM，使用 LLM 插件的 ``summary`` 提示词类型的参数（ ``rag.llm.<provider>.summary.*`` ），生成的令牌数最多为 ``rag.summary.max.tokens`` （默认值 ``2048`` ）。请参阅 :ref:`rag-summary` 。
 - 出处的标题、URL 和文本会发送给 LLM 提供商。使用云端提供商时，这些内容会离开您的环境，这与 AI 搜索模式相同。
 - 已完成的摘要和 ``no_answer`` 结果会在内存中缓存 ``rag.summary.cache.ttl.seconds`` （默认 3600 秒），最多 ``rag.summary.cache.max.entries`` 条（默认值 ``1000`` ）。缓存键由查询、过滤条件、语言、虚拟主机、调用方的角色和出处文档的 ID 组成，因此根据某个角色可见的文档生成的摘要，绝不会返回给具有其他角色的调用方。缓存由每个 |Fess| 节点各自持有，重启后会丢失。错误不会被缓存。
@@ -261,7 +261,7 @@ HTTP 状态码
    * - 500
      - 服务器内部错误。
    * - 503
-     - 没有可用的 LLM（ ``service_unavailable`` ），或者搜索引擎无法接受搜索（ ``Retry-After`` 头中给出需要等待的秒数）。
+     - 没有可用的 LLM（ ``service_unavailable`` ），或者搜索引擎无法接受搜索（ ``Retry-After`` 响应头中给出需要等待的秒数）。
 
 cURL 示例
 ---------

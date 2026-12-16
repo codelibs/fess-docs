@@ -4,7 +4,7 @@
 
 .. note::
 
-   机器人验证是 :doc:`实验性功能 <experimental-features>`。默认禁用，今后可能进行不兼容的变更或被删除。
+   机器人挑战是 :doc:`实验性功能 <experimental-features>`。默认禁用，今后可能进行不兼容的变更或被删除。
 
 概述
 ====
@@ -29,7 +29,7 @@
 
 ::
 
-    # 启用机器人挑战（默认: false）
+    # 启用机器人挑战（默认：false）
     bot.challenge.enabled=true
 
     # 用于签名的密钥。多个节点时，所有节点设置相同的值
@@ -56,7 +56,7 @@
      - proof-of-work 的哈希值必须具有的前导零比特数。每增加 1，平均计算量翻倍。设为 0 时不进行 proof-of-work，仅确认浏览器的自我申报。
    * - ``bot.challenge.paths``
      - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1,/json,/suggest``
-     - 要求通行证的路径（不含上下文路径）。指定的路径及其下级（ ``/search`` 则为 ``/search/...`` ）为对象。健康检查（ ``/api/v1/health`` 、 ``/api/v2/health`` ）不会成为对象。
+     - 要求通行证的路径（不含上下文路径）。指定的路径及其下级（ ``/search`` 则包括 ``/search/...`` ）均在适用范围内。健康检查（ ``/api/v1/health`` 、 ``/api/v2/health`` ）不在适用范围内。
    * - ``bot.challenge.exempt.ips``
      - （空）
      - 免除挑战的客户端 IP。指定监控用 IP 等。在不发送 ``X-Forwarded-For`` 的反向代理之后，所有客户端都显示为代理的 IP，因此请不要指定 ``127.0.0.1``。
@@ -77,7 +77,7 @@
 
 如果监控使用 ``/json?type=ping`` ，请将监控端的 IP 地址指定到 ``bot.challenge.exempt.ips`` ，或附带访问令牌。健康检查（ ``/api/v1/health`` 、 ``/api/v2/health`` ）不需要通行证，因此无需设置免除。
 
-如果希望搜索引擎对公开实例建立索引，请保留默认的 ``Googlebot,bingbot`` 。由于 User-Agent 可以伪造，这一免除意味着整个检查可以通过一个标头绕过。
+如果希望搜索引擎对公开实例建立索引，请保留默认的 ``Googlebot,bingbot`` 。由于 User-Agent 可以伪造，这一免除意味着整个检查可以通过一个请求头绕过。
 
 在多个节点上使用时
 ==================
@@ -89,7 +89,7 @@
 主题
 ====
 
-随附的 ``bootstrap`` 主题在搜索 API 返回 ``challenge_required`` 时，会重新加载页面以通过挑战（最多每 10 秒 1 次）。
+内置的 ``bootstrap`` 主题在搜索 API 返回 ``challenge_required`` 时，会重新加载页面以通过挑战（最多每 10 秒 1 次）。
 
 使用自己的 SPA 主题时，需要同样的处理。当搜索 API（包括聊天 API）的响应为 HTTP 403 且正文为 ``{"error":"challenge_required","challenge_url":"..."}`` 时，请在保持打开搜索页面地址的状态下重新加载页面，或跳转到 ``challenge_url`` 。
 
@@ -101,9 +101,9 @@
 - 通行证在到期前可以重复使用，因此 proof-of-work 的计算是每个通行证 1 次，而不是每个请求 1 次。
 - 从其他源的浏览器调用 API 的客户端（使用 CORS 的小部件等），由于不会发送 ``SameSite=Lax`` 的 Cookie，因此始终会被拒绝。
 - 挑战页面没有翻译后的文案（仅有英文的 ``<noscript>`` 1 行）。
-- 以下路径默认不作为对象。
+- 以下路径默认不在适用范围内。
 
-  - ``/api/v2/suggest-words`` 和 ``/api/v2/popular-words`` ：附带的主题会从首页调用它们。首页不是对象，首次访问的用户在首页没有通行证，因此添加这些路径后，将不再显示搜索建议和热门词。
+  - ``/api/v2/suggest-words`` 和 ``/api/v2/popular-words`` ：内置的主题会从首页调用它们。首页不在适用范围内，首次访问的用户在首页没有通行证，因此添加这些路径后，将不再显示搜索建议和热门词。
   - ``/api/v2/labels`` ：部分主题会从首页调用。
   - ``/mcp`` （MCP 服务器插件）：MCP 客户端无法执行挑战。如需保护，请将 ``mcp.auth.mode`` 设置为 ``fess_token`` ，使访问令牌成为必需。不支持将 ``/mcp`` 添加到 ``bot.challenge.paths``：即使带有访问令牌也会返回 HTML 挑战页面。
   - ``/go/`` 和缩略图：如有需要，请添加到 ``bot.challenge.paths``。

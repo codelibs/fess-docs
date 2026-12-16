@@ -8,8 +8,7 @@
 |Fess| 的常规搜索通过分页功能仅显示一定数量的搜索结果。
 如需批量获取所有搜索结果，请使用滚动搜索（Scroll Search）功能。
 
-此功能适用于数据批量导出、备份、大量数据分析等
-需要处理所有搜索结果的情况。
+此功能适用于数据批量导出、备份、大量数据分析等需要处理所有搜索结果的情况。
 
 用例
 ====
@@ -23,8 +22,7 @@
 - 报告生成用数据收集
 
 .. warning::
-   滚动搜索会返回大量数据，与常规搜索相比
-   会消耗更多服务器资源。请仅在必要时启用。
+   滚动搜索会返回大量数据，与常规搜索相比会消耗更多服务器资源。请仅在必要时启用。
 
 配置方法
 ========
@@ -34,7 +32,7 @@
 
 默认情况下，出于安全和性能考虑，滚动搜索被禁用。
 要启用，请在 ``app/WEB-INF/classes/fess_config.properties`` （RPM/DEB 包的情况下为
-``/etc/fess/fess_config.properties`` ）中修改以下配置。
+``/etc/fess/fess_config.properties``）中修改以下配置。
 
 ::
 
@@ -50,9 +48,7 @@
 该值无法通过 ``fess_config.properties`` 修改。
 
 .. note::
-   ``index.scroll.search.timeout`` 配置项存在，但该项用于涉及索引更新、删除的
-   内部处理（update by query / delete by query），不会影响本功能（搜索
-   滚动）的超时时间。
+   ``index.scroll.search.timeout`` 配置项存在，但该项用于涉及索引更新、删除的内部处理（update by query / delete by query），不会影响本功能（搜索滚动）的超时时间。
 
 响应字段配置
 ------------
@@ -87,7 +83,7 @@
 搜索结果以 NDJSON（Newline Delimited JSON）格式返回。
 每行以 JSON 格式输出一个文档。
 
-**示例:**
+**示例：**
 
 ::
 
@@ -100,8 +96,8 @@
 
 .. note::
    滚动搜索仅支持 GET 方法。对于 ``POST`` 等会改变状态的方法，会先进行 CSRF 令牌的验证，
-   因此没有有效 ``X-Fess-CSRF-Token`` 头的请求将返回 ``403 Forbidden`` （ ``forbidden`` ）
-   （参见 :doc:`../api/api-overview` ）。附带有效令牌时，将返回
+   因此没有有效 ``X-Fess-CSRF-Token`` 请求头的请求将返回 ``403 Forbidden`` （``forbidden``）
+   （参见 :doc:`../api/api-overview`）。附带有效令牌时，将返回
    ``405 Method Not Allowed`` （ ``method_not_allowed`` ）。
 
 .. list-table::
@@ -180,8 +176,7 @@
 .. warning::
    滚动搜索端点默认不要求认证（任何人均可访问）。
    但返回的文档会经过上述基于角色的访问控制进行过滤。
-   如需限制端点本身的访问，请通过反向代理等设置 IP 地址限制或
-   认证。
+   如需限制端点本身的访问，请通过反向代理等设置 IP 地址限制或认证。
 
 响应格式
 ========
@@ -193,7 +188,7 @@ NDJSON 格式
 Content-Type 为 ``application/x-ndjson; charset=UTF-8``\ 。
 每行表示以 ``{"data": {...}}`` 形式包装的一个文档。
 
-**示例:**
+**示例：**
 
 ::
 
@@ -208,8 +203,7 @@ Content-Type 为 ``application/x-ndjson; charset=UTF-8``\ 。
 错误时的行为
 ------------
 
-流式传输开始后若服务器端发生错误，响应的最后一行将
-输出如下错误终止行。
+流式传输开始后若服务器端发生错误，响应的最后一行将输出如下错误终止行。
 
 ::
 
@@ -217,7 +211,7 @@ Content-Type 为 ``application/x-ndjson; charset=UTF-8``\ 。
 
 .. note::
    客户端可通过检查最后一行是否包含 ``error`` 键，来判断
-   "流是否正常完成"还是"服务器端中途发生了错误"。
+   “流是否正常完成”还是“服务器端中途发生了错误”。
    需要注意的是，若错误终止行本身的写入失败，则终止行不会输出，
    流将中途结束，因此请将意外断开也视为错误处理。
 
@@ -226,30 +220,30 @@ Content-Type 为 ``application/x-ndjson; charset=UTF-8``\ 。
 
 默认包含的字段：
 
-- ``score``: 搜索评分
-- ``_id``: 文档 ID（OpenSearch 的文档 ID）
-- ``doc_id``: 文档 ID（|Fess| 内部）
-- ``boost``: 提升值
-- ``content_length``: 内容长度
-- ``host``: 主机名
-- ``site``: 站点
-- ``last_modified``: 最后更新时间
-- ``timestamp``: 时间戳
-- ``mimetype``: MIME 类型
-- ``filetype``: 文件类型
-- ``filename``: 文件名
-- ``created``: 创建时间
-- ``title``: 标题
-- ``digest``: 正文摘要
-- ``url``: 文档 URL
-- ``thumbnail``: 缩略图
-- ``click_count``: 点击次数
-- ``favorite_count``: 收藏次数
-- ``has_cache``: 是否有缓存
-- ``content_title``: 显示用标题
-- ``content_description``: 显示用正文摘要
-- ``url_link``: 显示用链接 URL
-- ``site_path``: 站点路径
+- ``score``：搜索评分
+- ``_id``：文档 ID（OpenSearch 的文档 ID）
+- ``doc_id``：文档 ID（|Fess| 内部）
+- ``boost``：提升值
+- ``content_length``：内容长度
+- ``host``：主机名
+- ``site``：站点
+- ``last_modified``：最后更新时间
+- ``timestamp``：时间戳
+- ``mimetype``：MIME 类型
+- ``filetype``：文件类型
+- ``filename``：文件名
+- ``created``：创建时间
+- ``title``：标题
+- ``digest``：正文摘要
+- ``url``：文档 URL
+- ``thumbnail``：缩略图
+- ``click_count``：点击次数
+- ``favorite_count``：收藏次数
+- ``has_cache``：是否有缓存
+- ``content_title``：显示用标题
+- ``content_description``：显示用正文摘要
+- ``url_link``：显示用链接 URL
+- ``site_path``：站点路径
 
 .. note::
    实际输出的字段仅限于 API 响应中允许的字段。
@@ -364,7 +358,7 @@ Python 处理示例
 
 4. **批处理使用**
 
-   - 定期数据同步等作为批处理任务执行
+   - 定期数据同步等作为批处理作业执行
 
 内存使用量优化
 --------------

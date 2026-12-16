@@ -10,15 +10,21 @@ Microsoft 365连接器提供从Microsoft 365服务（OneDrive、OneNote、Teams�
 
 此功能需要 ``fess-ds-microsoft365`` 插件。
 
+.. note::
+
+   本连接器所针对的SharePoint是SharePoint Online（Microsoft 365）。如需爬取本地部署版的
+   SharePoint Server（2013、2016、2019、Subscription Edition），请使用
+   :doc:`ds-sharepoint`\ 。
+
 支持的服务
 ==========
 
-- **OneDrive**: 用户云端硬盘、组云端硬盘、共享文档
-- **OneNote**: 笔记本（站点、用户、组）
-- **Teams**: 频道、消息、聊天
-- **SharePoint Document Libraries**: 文档库元数据
-- **SharePoint Lists**: 列表和列表项
-- **SharePoint Pages**: 站点页面、新闻文章
+- **OneDrive**：用户云端硬盘、组云端硬盘、共享文档
+- **OneNote**：笔记本（站点、用户、组）
+- **Teams**：频道、消息、聊天
+- **SharePoint Document Libraries**：文档库元数据
+- **SharePoint Lists**：列表和列表项
+- **SharePoint Pages**：站点页面、新闻文章
 
 前提条件
 ========
@@ -31,7 +37,7 @@ Microsoft 365连接器提供从Microsoft 365服务（OneDrive、OneNote、Teams�
 插件安装
 --------
 
-方法1: 直接放置JAR文件
+方法1：直接放置JAR文件
 
 ::
 
@@ -43,7 +49,7 @@ Microsoft 365连接器提供从Microsoft 365服务（OneDrive、OneNote、Teams�
     # 或者
     sudo cp fess-ds-microsoft365-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
 
-方法2: 从源代码构建
+方法2：从源代码构建
 
 ::
 
@@ -57,7 +63,7 @@ Microsoft 365连接器提供从Microsoft 365服务（OneDrive、OneNote、Teams�
 配置方法
 ========
 
-从管理界面的「爬虫」→「数据存储」→「新建」进行配置。
+从管理界面的“爬虫”→“数据存储”→“新建”进行配置。
 
 基本设置
 --------
@@ -70,10 +76,10 @@ Microsoft 365连接器提供从Microsoft 365服务（OneDrive、OneNote、Teams�
      - 设置示例
    * - 名称
      - Microsoft 365 OneDrive
-   * - 处理器名称
+   * - 处理程序名称
      - OneDriveDataStore / OneNoteDataStore / TeamsDataStore / SharePointDocLibDataStore / SharePointListDataStore / SharePointPageDataStore
-   * - 启用
-     - 开
+   * - 状态
+     - 启用
 
 参数设置（通用）
 ----------------
@@ -107,16 +113,16 @@ Microsoft 365连接器提供从Microsoft 365服务（OneDrive、OneNote、Teams�
      - 应用注册的客户端密钥
    * - ``number_of_threads``
      - 否
-     - 并行处理线程数（默认: 1）
+     - 并行处理线程数（默认：1）
    * - ``ignore_error``
      - 否
-     - 出错时继续处理（默认: false）
+     - 出错时继续处理（默认：false）
    * - ``max_content_length``
      - 否
-     - 获取内容的最大大小（默认: -1，无限制）
+     - 获取内容的最大大小（默认：-1，无限制）
    * - ``cache_size``
      - 否
-     - 用户/组信息的缓存大小（默认: 10000）
+     - 用户/组信息的缓存大小（默认：10000）
    * - ``proxy_host``
      - 否
      - HTTP代理主机
@@ -136,32 +142,32 @@ Azure AD应用程序注册
 1. 在Azure Portal注册应用程序
 ------------------------------
 
-在 https://portal.azure.com 打开Azure Active Directory:
+在 https://portal.azure.com 打开Azure Active Directory：
 
-1. 点击「应用注册」→「新注册」
+1. 点击“应用注册”→“新注册”
 2. 输入应用程序名称
 3. 选择支持的账户类型
-4. 点击「注册」
+4. 点击“注册”
 
 2. 创建客户端密钥
 -----------------
 
-在「证书和密钥」中:
+在“证书和密钥”中：
 
-1. 点击「新建客户端密钥」
+1. 点击“新建客户端密钥”
 2. 设置描述和有效期
 3. 复制密钥值（之后无法再查看，请注意）
 
 3. 添加API权限
 --------------
 
-在「API权限」中:
+在“API权限”中：
 
-1. 点击「添加权限」
-2. 选择「Microsoft Graph」
-3. 选择「应用程序权限」
+1. 点击“添加权限”
+2. 选择“Microsoft Graph”
+3. 选择“应用程序权限”
 4. 添加所需权限（参见下文）
-5. 点击「授予管理员同意」
+5. 点击“授予管理员同意”
 
 各数据存储所需权限
 ==================
@@ -169,11 +175,11 @@ Azure AD应用程序注册
 OneDriveDataStore
 -----------------
 
-必需权限:
+必需权限：
 
 - ``Files.Read.All``
 
-条件权限:
+条件权限：
 
 - ``User.Read.All`` - user_drive_crawler=true 时
 - ``Group.Read.All`` - group_drive_crawler=true 时
@@ -182,11 +188,11 @@ OneDriveDataStore
 OneNoteDataStore
 ----------------
 
-必需权限:
+必需权限：
 
 - ``Notes.Read.All``
 
-条件权限:
+条件权限：
 
 - ``User.Read.All`` - user_note_crawler=true 时
 - ``Group.Read.All`` - group_note_crawler=true 时
@@ -195,7 +201,7 @@ OneNoteDataStore
 TeamsDataStore
 --------------
 
-必需权限:
+必需权限：
 
 - ``Team.ReadBasic.All``
 - ``Group.Read.All``
@@ -204,7 +210,7 @@ TeamsDataStore
 - ``ChannelMember.Read.All``
 - ``User.Read.All``
 
-条件权限:
+条件权限：
 
 - ``Chat.Read.All`` - 指定chat_id时
 - ``Files.Read.All`` - append_attachment=true 时
@@ -212,7 +218,7 @@ TeamsDataStore
 SharePointDocLibDataStore
 -------------------------
 
-必需权限:
+必需权限：
 
 - ``Files.Read.All``
 - ``Sites.Read.All``
@@ -222,7 +228,7 @@ SharePointDocLibDataStore
 SharePointListDataStore / SharePointPageDataStore
 -------------------------------------------------
 
-必需权限:
+必需权限：
 
 - ``Sites.Read.All``
 
@@ -244,7 +250,7 @@ OneDrive
     url=file.web_url
     role=file.roles
 
-可用字段:
+可用字段：
 
 - ``file.name`` - 文件名
 - ``file.description`` - 文件描述
@@ -283,7 +289,7 @@ OneNote
     role=notebook.roles
     size=notebook.size
 
-可用字段:
+可用字段：
 
 - ``notebook.name`` - 笔记本名称
 - ``notebook.contents`` - 节和页面的整合内容
@@ -305,7 +311,7 @@ Teams
     url=message.web_url
     role=message.roles
 
-可用字段:
+可用字段：
 
 - ``message.title`` - 消息标题
 - ``message.content`` - 消息内容
@@ -324,14 +330,14 @@ Teams
 - ``message.locale`` - 语言区域
 - ``message.chat_id`` - 聊天ID
 - ``message.reply_to_id`` - 被回复消息的ID
-- ``message.channel_identity`` - 频道标识信息（团队ID·频道ID）
+- ``message.channel_identity`` - 频道标识信息（团队ID、频道ID）
 - ``message.mentions`` - 提及信息
 - ``message.attachments`` - 附件信息
 - ``message.replies`` - 回复消息
 - ``message.hosted_contents`` - 内联内容（图像等）
 - ``message.roles`` - 访问权限
 
-顶层字段（仅在频道消息时设置）:
+顶层字段（仅在频道消息时设置）：
 
 - ``team`` - 团队（Microsoft Graph的 ``Group`` 对象）
 - ``channel`` - 频道（Microsoft Graph的 ``Channel`` 对象）
@@ -349,7 +355,7 @@ SharePoint Document Libraries
     url=doclib.url
     role=doclib.roles
 
-可用字段:
+可用字段：
 
 - ``doclib.name`` - 文档库名称
 - ``doclib.description`` - 库描述
@@ -376,7 +382,7 @@ SharePoint Lists
     url=item.url
     role=item.roles
 
-可用字段:
+可用字段：
 
 - ``item.title`` - 列表项标题
 - ``item.content`` - 文本内容
@@ -401,7 +407,7 @@ SharePoint Pages
     url=page.url
     role=page.roles
 
-可用字段:
+可用字段：
 
 - ``page.title`` - 页面标题
 - ``page.content`` - 页面内容
@@ -512,7 +518,7 @@ SharePoint Pages
 爬取OneDrive全部云端硬盘
 ------------------------
 
-参数:
+参数：
 
 ::
 
@@ -523,7 +529,7 @@ SharePoint Pages
     group_drive_crawler=true
     shared_documents_drive_crawler=true
 
-脚本:
+脚本：
 
 ::
 
@@ -538,7 +544,7 @@ SharePoint Pages
 爬取特定团队的Teams消息
 ------------------------
 
-参数:
+参数：
 
 ::
 
@@ -550,7 +556,7 @@ SharePoint Pages
     append_attachment=true
     title_timezone_offset=+09:00
 
-脚本:
+脚本：
 
 ::
 
@@ -563,7 +569,7 @@ SharePoint Pages
 爬取SharePoint列表
 ------------------
 
-参数:
+参数：
 
 ::
 
@@ -574,7 +580,7 @@ SharePoint Pages
     list_template_filter=100,101
     ignore_system_lists=true
 
-脚本:
+脚本：
 
 ::
 
@@ -591,9 +597,9 @@ SharePoint Pages
 认证错误
 --------
 
-**症状**: ``Authentication failed`` 或 ``Insufficient privileges``
+**症状**：``Authentication failed`` 或 ``Insufficient privileges``
 
-**确认事项**:
+**确认事项**：
 
 1. 确认租户ID、客户端ID、客户端密钥是否正确
 2. 确认在Azure Portal中是否授予了所需的API权限
@@ -603,9 +609,9 @@ SharePoint Pages
 API速率限制错误
 ---------------
 
-**症状**: ``429 Too Many Requests``
+**症状**：``429 Too Many Requests``
 
-**解决方法**:
+**解决方法**：
 
 1. 减少 ``number_of_threads``\ （设置为1或2）
 2. 增加爬取间隔
@@ -614,9 +620,9 @@ API速率限制错误
 无法获取数据
 ------------
 
-**症状**: 爬取成功但文档数为0
+**症状**：爬取成功但文档数为0
 
-**确认事项**:
+**确认事项**：
 
 1. 确认目标数据是否存在
 2. 确认API权限是否正确设置
@@ -626,14 +632,14 @@ API速率限制错误
 确认SharePoint站点ID的方法
 --------------------------
 
-使用PowerShell确认:
+使用PowerShell确认：
 
 ::
 
     Connect-PnPOnline -Url "https://contoso.sharepoint.com/sites/yoursite" -Interactive
     Get-PnPSite | Select Id
 
-或者，使用Microsoft Graph API:
+或者，使用Microsoft Graph API：
 
 ::
 
@@ -642,7 +648,7 @@ API速率限制错误
 大量数据爬取
 ------------
 
-**解决方法**:
+**解决方法**：
 
 1. 分割成多个数据存储（按站点、云端硬盘等）
 2. 通过计划设置分散负载
@@ -653,6 +659,7 @@ API速率限制错误
 ========
 
 - :doc:`ds-overview` - 数据存储连接器概述
+- :doc:`ds-sharepoint` - SharePoint Server连接器（本地部署版）
 - :doc:`ds-gsuite` - Google Workspace连接器
 - :doc:`../../admin/dataconfig-guide` - 数据存储配置指南
 - `Microsoft Graph API <https://docs.microsoft.com/en-us/graph/>`_

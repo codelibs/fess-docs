@@ -10,43 +10,49 @@
 基本实现
 ========
 
-实现 ``ScriptEngine`` 接口:
+继承实现了 ``ScriptEngine`` 接口的 ``AbstractScriptEngine``：
 
 .. code-block:: java
 
     package org.codelibs.fess.script.example;
 
-    import org.codelibs.fess.script.ScriptEngine;
     import java.util.Map;
 
-    public class ExampleScriptEngine implements ScriptEngine {
+    import org.codelibs.fess.script.AbstractScriptEngine;
+
+    public class ExampleEngine extends AbstractScriptEngine {
 
         @Override
-        public String getName() {
+        protected String getName() {
             return "example";
         }
 
         @Override
-        public Object evaluate(String script, Map<String, Object> params) {
-            // 脚本评估逻辑
-            return executeScript(script, params);
+        public Object evaluate(final String template, final Map<String, Object> paramMap) {
+            // 脚本求值逻辑（在此对模板求值并返回结果）
+            return template;
         }
     }
 
 注册
 ====
 
-.. code-block:: java
+``AbstractScriptEngine#register()`` 会以 ``getName()`` 返回的名称将引擎注册到脚本引擎工厂。
+请在插件内的 DI 定义文件（\ ``fess_se++.xml``\ ）中将其作为 ``postConstruct`` 调用：
 
-    @PostConstruct
-    public void register() {
-        ComponentUtil.getScriptEngineManager().add(this);
-    }
+.. code-block:: xml
+
+    <components>
+        <component name="exampleEngine"
+            class="org.codelibs.fess.script.example.ExampleEngine">
+            <postConstruct name="register"></postConstruct>
+        </component>
+    </components>
 
 使用示例
 ========
 
-在管理界面中选择脚本类型:
+在管理界面中选择脚本类型：
 
 ::
 

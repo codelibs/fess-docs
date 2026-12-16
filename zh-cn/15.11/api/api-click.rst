@@ -21,7 +21,7 @@ HTTP 方法            POST
 将搜索结果的点击记录到搜索日志。
 对于匿名调用方，以及搜索日志功能已禁用的安装环境，会返回成功响应并附带 ``logged: false``\ （不报错）。
 
-由于是修改状态的请求，需要携带 ``X-Fess-CSRF-Token`` 头（参见 :doc:`api-overview`）。
+由于是修改状态的请求，需要携带 ``X-Fess-CSRF-Token`` 请求头（参见 :doc:`api-overview`）。
 
 请求体
 ------
@@ -49,7 +49,7 @@ HTTP 方法            POST
    * - ``rt``
      - 原始搜索请求的 epoch 毫秒（int64，可选）。未指定时，以服务器当前时间为默认值。
 
-表: 请求体
+表：请求体
 
 响应
 ----
@@ -76,7 +76,7 @@ HTTP 方法            POST
    * - ``logged``
      - 当搜索日志持久化已禁用或调用方为匿名时为 ``false``\ （bool）。即使如此，也会返回 ``200`` 响应。
 
-表: 响应字段
+表：响应字段
 
 .. note::
 
@@ -95,13 +95,13 @@ HTTP 方法            POST
    * - 400 Bad Request
      - 请求体不是合法的 JSON，或 ``doc_id`` 缺失或不符合格式要求。
    * - 401 Unauthorized
-     - 需要认证时（登录必需设置有效且调用方为匿名）。
+     - 需要认证时（“需要登录”设置已启用且调用方为匿名）。
    * - 403 Forbidden
      - 因 CSRF 令牌缺失或过期等原因被拒绝时。
    * - 404 Not Found
      - 未找到与指定 ``doc_id`` 对应的文档。
    * - 405 Method Not Allowed
-     - 使用了 ``POST`` 以外的 HTTP 方法（将返回 ``Allow: POST`` 头）。
+     - 使用了 ``POST`` 以外的 HTTP 方法（将返回 ``Allow: POST`` 响应头）。
    * - 413 Payload Too Large
      - 请求体超过大小限制（2 KiB）。
    * - 415 Unsupported Media Type
@@ -109,6 +109,6 @@ HTTP 方法            POST
    * - 500 Internal Server Error
      - 发生服务器内部错误时。
    * - 503 Service Unavailable
-     - 搜索引擎无法处理该请求时（无法连接，或因处理能力不足而拒绝了请求）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 头。请求本身没有问题，请稍等片刻后重试。
+     - 搜索引擎无法处理该请求时（无法连接，或因处理能力不足而拒绝了请求）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 响应头。请求本身没有问题，请稍等片刻后重试。
 
-表: 错误响应
+表：错误响应

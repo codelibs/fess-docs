@@ -1,5 +1,5 @@
 ================================
-Google Search Appliance兼容API
+Google Search Appliance 兼容 API
 ================================
 
 .. warning::

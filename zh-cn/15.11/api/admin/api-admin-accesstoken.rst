@@ -202,7 +202,7 @@ HTTP状态码），请参阅 :doc:`api-admin-overview` 。
 .. note::
 
    令牌字符串（ ``token`` ）由服务器端自动生成。即使在请求体中指定 ``token``
-   也会被忽略。由于创建响应中不包含令牌字符串，请通过"获取访问令牌"
+   也会被忽略。由于创建响应中不包含令牌字符串，请通过“获取访问令牌”
    （ ``GET /setting/{id}`` ）来获取已生成的令牌字符串。
 
 响应
@@ -323,7 +323,7 @@ HTTP状态码），请参阅 :doc:`api-admin-overview` 。
 
 .. code-block:: bash
 
-    # 将令牌作为Authorization头使用
+    # 将令牌作为 Authorization 请求头使用
     curl "http://localhost:8080/api/v2/search?q=test" \
          -H "Authorization: Bearer your_token_here"
 

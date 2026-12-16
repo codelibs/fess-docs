@@ -8,13 +8,13 @@
 v2 API 采用基于会话的认证方式。
 登录通过 ``POST /auth/login`` 完成，成功后将建立会话并颁发 CSRF 令牌。
 
-修改状态的请求（\ ``POST``\ ）需要携带 ``X-Fess-CSRF-Token`` 头。
+修改状态的请求（\ ``POST``\ ）需要携带 ``X-Fess-CSRF-Token`` 请求头。
 有关 CSRF 令牌的获取方式、轮换机制，以及公共响应信封和错误模型，请参阅 :doc:`api-overview`。
 
 本页介绍以下 4 个端点。
 
 .. tabularcolumns:: |p{4cm}|p{4cm}|p{7cm}|
-.. list-table:: 端点一览
+.. list-table:: 端点列表
    :header-rows: 1
    :widths: 25 15 60
 
@@ -73,7 +73,7 @@ v2 API 采用基于会话的认证方式。
      - 用户信息是否可编辑。（必填）
    * - ``admin``
      - boolean
-     - 当用户拥有已配置的 ``authentication.admin.roles`` 中任意一个角色时为 ``true``\ 。控制 SPA 中"Administration"项目的显示。（必填）
+     - 当用户拥有已配置的 ``authentication.admin.roles`` 中任意一个角色时为 ``true``\ 。控制 SPA 中“Administration”项目的显示。（必填）
    * - ``permission_state``
      - string
      - 用户的组和角色权限是否已解析完毕（ ``RESOLVED`` 、 ``PENDING`` 、 ``FAILED`` ）。 ``PENDING`` （解析中）和 ``FAILED`` （失败，或仅部分解析）表示该用户拥有的权限少于应有的权限，搜索时可能缺少本应可见的文档。（必填）
@@ -164,9 +164,9 @@ HTTP 方法            POST
 ==================  ====================================================
 
 使用用户名和密码登录。
-登录成功时，Servlet 会话 ID 将轮换，颁发新的 CSRF 令牌。同时，同一调用方 IP 与用户名组合此前失败尝试的记录（用户单位的桶）会被清除。IP 单位的桶不会被清除，因为它也统计来自同一 IP 针对其他用户的尝试；仅归还本次尝试所占用的一次配额。
+登录成功时，Servlet 会话 ID 将轮换，颁发新的 CSRF 令牌。同时，同一调用方 IP 与用户名组合此前失败尝试的记录（按用户的桶）会被清除。按 IP 的桶不会被清除，因为它也统计来自同一 IP 针对其他用户的尝试；仅归还本次尝试所占用的一次配额。
 
-速率限制分为两个维度：调用方 IP 单位和用户单位。超过 IP 单位限制时，返回 ``429 Too Many Requests`` 并附带 ``Retry-After`` 头（单位秒）。超过用户单位限制时，为防止外部推测计数器状态，返回与凭据不正确相同的 ``401 Unauthorized``\ （不附带 ``Retry-After`` 头）。
+速率限制分为两个维度：按调用方 IP 和按用户。超过按 IP 的限制时，返回 ``429 Too Many Requests`` 并附带 ``Retry-After`` 响应头（单位秒）。超过按用户的限制时，为防止外部推测计数器状态，返回与凭据不正确相同的 ``401 Unauthorized``\ （不附带 ``Retry-After`` 响应头）。
 
 即使已有认证会话，也不会短路，传入的凭据始终会被验证。
 
@@ -185,9 +185,9 @@ HTTP 方法            POST
 
    登录和密码修改的速率限制可通过以下属性进行配置（括号内为默认值）：
 
-   - ``theme.api.login.rate.limit.per.ip.per.minute`` (``10``): 每个 IP 地址每分钟的最大尝试次数。同时适用于 ``/auth/login`` 和登录表单 ``POST /login/login``\ ，两者共用同一个桶。
-   - ``theme.api.login.rate.limit.per.user.per.minute`` (``5``): 每个用户每分钟的最大尝试次数。适用于 ``/auth/login`` 和 ``POST /login/login``\ （每个调用方 IP 与用户名的组合共用同一个桶）以及 ``/auth/password``\ 。登录时，用户名不区分大小写（ ``alice`` 和 ``Alice`` 共用同一个桶）。
-   - ``theme.api.login.lockout.seconds`` (``900``): 超过限制后的锁定时长（秒）。作为 ``Retry-After`` 头的值返回。
+   - ``theme.api.login.rate.limit.per.ip.per.minute`` （``10``）：每个 IP 地址每分钟的最大尝试次数。同时适用于 ``/auth/login`` 和登录表单 ``POST /login/login``\ ，两者共用同一个桶。
+   - ``theme.api.login.rate.limit.per.user.per.minute`` （``5``）：每个用户每分钟的最大尝试次数。适用于 ``/auth/login`` 和 ``POST /login/login``\ （每个调用方 IP 与用户名的组合共用同一个桶）以及 ``/auth/password``\ 。登录时，用户名不区分大小写（ ``alice`` 和 ``Alice`` 共用同一个桶）。
+   - ``theme.api.login.lockout.seconds`` （``900``）：超过限制后的锁定时长（秒）。作为 ``Retry-After`` 响应头的值返回。
 
    登录表单（ ``POST /login/login`` ）与 ``/auth/login`` 共用同一组桶和锁定，因此表单上的失败也会计入 ``/auth/login`` 的上限，反之亦然。在表单上超过上限时，不会返回 ``429``\ ，而是作为普通的登录错误处理。
 
@@ -294,15 +294,15 @@ Content-Type 为 ``application/json``\ （字符集 UTF-8）。请求体大小�
    * - 401 Unauthorized
      - 认证信息不正确时。
    * - 403 Forbidden
-     - 请求因跨站而被拦截时（ ``Origin`` 或 ``Referer`` 头指向不允许的来源）。这是所有会改变状态的请求都要通过的基本检查，与登录不需要的 CSRF 令牌无关。
+     - 请求因跨站而被拦截时（ ``Origin`` 或 ``Referer`` 请求头指向不允许的来源）。这是所有会改变状态的请求都要通过的基本检查，与登录不需要的 CSRF 令牌无关。
    * - 405 Method Not Allowed
      - 指定了不支持的 HTTP 方法时。
    * - 429 Too Many Requests
-     - 超过速率限制时。\ ``Retry-After`` 头中会指示需要等待的秒数。
+     - 超过速率限制时。\ ``Retry-After`` 响应头中会指示需要等待的秒数。
    * - 500 Internal Server Error
      - 发生服务器内部错误时。
    * - 503 Service Unavailable
-     - 搜索引擎无法处理该请求时（无法连接，或因处理能力不足而拒绝了请求）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 头。请求本身没有问题，请稍等片刻后重试。
+     - 搜索引擎无法处理该请求时（无法连接，或因处理能力不足而拒绝了请求）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 响应头。请求本身没有问题，请稍等片刻后重试。
 
 注销
 ====
@@ -317,7 +317,7 @@ HTTP 方法            POST
 
 注销。此操作是幂等的，即使没有活动会话也会返回 no-op 而不报错。始终返回 ``ok: true``\ 。
 
-需要携带 ``X-Fess-CSRF-Token`` 头。
+需要携带 ``X-Fess-CSRF-Token`` 请求头。
 
 响应
 ----
@@ -362,7 +362,7 @@ HTTP 方法            POST
    * - 403 Forbidden
      - CSRF 令牌缺失或过期时。
    * - 405 Method Not Allowed
-     - 指定了 POST 以外的方法时。响应中附带 ``Allow: POST`` 头。
+     - 指定了 POST 以外的方法时。响应中附带 ``Allow: POST`` 响应头。
    * - 500 Internal Server Error
      - 发生服务器内部错误时。
 
@@ -382,9 +382,9 @@ HTTP 方法            POST
 
 由于会话在服务端被销毁，因此不返回 ``csrf_token``\ 。SPA 须在重新认证后获取新的令牌。
 
-需要携带 ``X-Fess-CSRF-Token`` 头。
+需要携带 ``X-Fess-CSRF-Token`` 请求头。
 
-本端点应用用户单位速率限制；超过限制时，返回 ``429 Too Many Requests`` 并附带 ``Retry-After`` 头（设置与登录共用）。
+本端点应用按用户的速率限制；超过限制时，返回 ``429 Too Many Requests`` 并附带 ``Retry-After`` 响应头（设置与登录共用）。
 
 如果同一本地用户的两个携带相同 ``current_password`` 的请求同时到达，只有先处理的那个会更改密码。后处理的请求返回 ``409`` （ ``conflict`` ），且不会更改密码。这是与已保存的本地用户密码进行的比较。对于通过目录（LDAP）登录的用户，当前密码不会与本地哈希比较，密码在目录中修改，因此同时到达的两个请求可能都成功。
 
@@ -476,4 +476,4 @@ Content-Type 为 ``application/json``\ （字符集 UTF-8）。请求体大小�
    * - 500 Internal Server Error
      - 发生服务器内部错误时。
    * - 503 Service Unavailable
-     - 搜索引擎无法处理该请求时（无法连接，或因处理能力不足而拒绝了请求）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 头。请求本身没有问题，请稍等片刻后重试。
+     - 搜索引擎无法处理该请求时（无法连接，或因处理能力不足而拒绝了请求）。 ``error.code`` 为 ``service_unavailable`` ，并附带指示等待秒数（ ``5`` ）的 ``Retry-After`` 响应头。请求本身没有问题，请稍等片刻后重试。

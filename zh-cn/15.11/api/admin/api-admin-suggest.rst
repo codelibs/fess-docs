@@ -101,8 +101,7 @@ Suggest API是用于管理 |Fess| 建议功能所使用的建议词的API。
 .. note::
 
    ``document_words_num`` 与 ``query_words_num`` 并非互斥。若一个建议词同时来源于文档和搜索查询，
-   则会同时计入两者的数量。因此，``document_words_num`` 与 ``query_words_num`` 的合计值不一定
-   与 ``total_words_num`` 相等。
+   则会同时计入两者的数量。因此，``document_words_num`` 与 ``query_words_num`` 的合计值不一定与 ``total_words_num`` 相等。
 
 删除所有建议词
 ==============
