@@ -4,8 +4,8 @@ Inicio rápido de la API
 
 Esta página proporciona una guía práctica para comenzar a utilizar rápidamente la API (v2) de |Fess|.
 
-Comience la API en 5 minutos
-============================
+Empiece a usar la API en 5 minutos
+==================================
 
 Requisitos previos
 ------------------
@@ -269,9 +269,12 @@ Tabla de compatibilidad de versiones de la API
    * - Versión de Fess
      - Versión de API
      - Notas
-   * - 15.x
+   * - 15.7 y posteriores
      - v2
      - Última versión. Soporte completo de funciones
+   * - 15.0 - 15.6
+     - v1
+     - Sustituida por v2 en 15.7
    * - 14.x
      - v1
      - Solo soporte de la API antigua
@@ -291,7 +294,7 @@ Solución de problemas
 La API no funciona
 ------------------
 
-1. **Verifique que |Fess| esté en ejecución**
+1. **Verifique que** |Fess| **esté en ejecución**
 
    Compruebe que puede acceder a http://localhost:8080/.
 

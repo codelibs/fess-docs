@@ -5,7 +5,7 @@ API de Plugin
 Visión General
 ==============
 
-La API de Plugin es para gestionar los plugins (artefactos) de |Fess|.
+La API de Plugin es una API para gestionar los plugins (artefactos) de |Fess|.
 Permite obtener la lista de plugins instalados y de plugins instalables, así como instalar y eliminar plugins.
 
 URL Base
@@ -41,7 +41,7 @@ Lista de Endpoints
 Campos de Información del Plugin
 =================================
 
-Los endpoints de listado (``/installed`` y ``/available``) devuelven un arreglo ``plugins``
+Los endpoints de listado (``/installed`` y ``/available``) devuelven un array ``plugins``
 cuyos elementos son objetos con los siguientes campos.
 
 .. list-table::
@@ -53,7 +53,7 @@ cuyos elementos son objetos con los siguientes campos.
    * - ``type``
      - ID de tipo del artefacto. Puede ser uno de: ``fess-ds`` (almacén de datos),
        ``fess-ingest`` (Ingest), ``fess-script`` (script), ``fess-webapp`` (aplicación web),
-       ``fess-thumbnail`` (miniatura), ``fess-crawler`` (crawler), ``fess-llm`` (LLM),
+       ``fess-thumbnail`` (miniatura), ``fess-crawler`` (rastreador), ``fess-llm`` (LLM),
        ``fess-storage`` (almacenamiento), ``fess-sso`` (SSO),
        ``jar`` (JAR de propósito general no incluido en los anteriores). ``fess-theme`` se eliminó en
        15.9, y un JAR ``fess-theme-*`` se trata como ``jar``.
@@ -88,7 +88,7 @@ Solicitud
 Respuesta
 ---------
 
-En ``plugins`` se almacena un arreglo de objetos que representan la información de los plugins.
+En ``plugins`` se almacena un array de objetos que representan la información de los plugins.
 Consulte `Campos de Información del Plugin`_ para conocer los campos de cada objeto.
 En los plugins instalados, ``url`` no se incluye en la salida.
 
@@ -126,7 +126,7 @@ Solicitud
 Respuesta
 ---------
 
-En ``plugins`` se almacena un arreglo de objetos que representan la información de los plugins instalables.
+En ``plugins`` se almacena un array de objetos que representan la información de los plugins instalables.
 Consulte `Campos de Información del Plugin`_ para conocer los campos de cada objeto.
 Los plugins instalables incluyen el campo ``url`` con la URL de descarga.
 
@@ -226,7 +226,7 @@ Si no existe un artefacto que corresponda a ``name`` o ``version``, ``status`` s
    indica que la solicitud fue aceptada, pero no garantiza que la instalación haya finalizado.
    Una vez completada la instalación, si ya existían plugins con el mismo nombre pero distinta versión,
    estos se eliminan automáticamente. Si la descarga o la instalación fallan, el error se registra
-   en el log del servidor, pero no se refleja en la respuesta de la API.
+   en el registro del servidor, pero no se refleja en la respuesta de la API.
 
 Eliminar Plugin
 ===============
@@ -286,7 +286,7 @@ Cuando la solicitud es aceptada, se devuelve una respuesta con ``status`` igual 
 
    El proceso de eliminación se ejecuta de forma asíncrona en segundo plano. La respuesta con ``status: 0``
    indica que la solicitud fue aceptada, pero no determina si el plugin existe ni si la eliminación fue exitosa.
-   Si la eliminación falla (por ejemplo, si el archivo no existe), el error se registra en el log del servidor,
+   Si la eliminación falla (por ejemplo, si el archivo no existe), el error se registra en el registro del servidor,
    pero no se refleja en la respuesta de la API.
 
 Ejemplos de Uso

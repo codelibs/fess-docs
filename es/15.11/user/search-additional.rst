@@ -2,7 +2,7 @@
 Condiciones de búsqueda ocultas
 ===============================
 
-Puede utilizar el parámetro ``ex_q`` cuando desee transportar una condición de búsqueda específica sin mostrar su texto en la pantalla. Las condiciones especificadas en ``ex_q`` no se muestran en el campo de entrada de búsqueda y se conservan incluso cuando la pantalla se actualiza mediante la paginación o el filtrado por facetas.
+Puede utilizar el parámetro ``ex_q`` cuando desee trasladar una condición de búsqueda específica sin mostrar su texto en la pantalla. Las condiciones especificadas en ``ex_q`` no se muestran en el campo de entrada de búsqueda y se conservan incluso cuando la pantalla se actualiza mediante la paginación o el filtrado por facetas.
 
 En ``ex_q`` puede utilizar la misma sintaxis de consulta que en el término de búsqueda habitual (``q``): el formato ``field:value``, frases, especificaciones de rango, operadores como ``OR``, entre otros. La condición especificada se combina de forma predeterminada con la condición de ``q`` mediante AND al ejecutar la búsqueda. Es decir, los documentos que no coincidan con la condición de ``ex_q`` se excluyen de los resultados de búsqueda.
 

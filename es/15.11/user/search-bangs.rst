@@ -19,7 +19,7 @@ Un bang envía una búsqueda a otro sitio en lugar de buscar en |Fess|. Funciona
    * - ``airplane !unknown``
      - |Fess|, como una búsqueda normal (``!`` significa NOT, véase :doc:`search-not`)
 
-Los bangs los proporciona el plugin ``fess-webapp-bangs``, que requiere |Fess| 15.9 o posterior. Instálelo desde [Sistema > Plugin] en la consola de administración o con ``bin/fess-setup install plugin fess-webapp-bangs`` (véase :doc:`../admin/plugin-guide`) y reinicie |Fess|.
+Los bangs los proporciona el plugin ``fess-webapp-bangs``, que requiere |Fess| 15.9 o posterior. Instálelo desde [Sistema > Plugin] en la pantalla de administración o con ``bin/fess-setup install plugin fess-webapp-bangs`` (véase :doc:`../admin/plugin-guide`) y reinicie |Fess|.
 
 Cómo se reconoce un bang
 ========================
@@ -32,7 +32,7 @@ Cómo se reconoce un bang
 
 La página de búsqueda y ``/api/v2/search`` siguen la redirección: la API devuelve ``redirect_url`` (véase :doc:`../api/api-search`) y el tema ``bootstrap`` incluido con |Fess| navega a esa URL. Otros temas necesitan el mismo tratamiento.
 
-Los llamadores que no pueden redirigir, como el chat, MCP, las API JSON v1 y clásica y la búsqueda de la consola de administración, no envían la búsqueda a otro sitio. Eliminan el bang y buscan el resto de la consulta.
+Los clientes que no pueden redirigir, como el chat, MCP, las API JSON v1 y clásica y la búsqueda de la pantalla de administración, no envían la búsqueda a otro sitio. Eliminan el bang y buscan el resto de la consulta.
 
 Definir bangs
 =============

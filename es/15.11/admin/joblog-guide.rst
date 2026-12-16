@@ -1,6 +1,6 @@
-==================
+====================
 Registro de Trabajos
-==================
+====================
 
 Descripción general
 ===================
@@ -20,8 +20,8 @@ Para abrir la página de verificación de registro de trabajos que se muestra a 
 La lista muestra el nombre del trabajo, el estado de ejecución y la hora de inicio/finalización.
 Haga clic en el botón Eliminar todo situado debajo de la lista para eliminar todos los registros de trabajos. Aparecerá un cuadro de diálogo de confirmación.
 
-Detalles del registro de trabajos
-----------------------------------
+Detalles del registro de trabajo
+--------------------------------
 
 Puede verificar el contenido del registro del trabajo. Muestra el nombre del trabajo, estado, hora de inicio/finalización, resultados, etc.
 

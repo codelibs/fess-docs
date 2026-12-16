@@ -196,7 +196,7 @@ Descripción de los Campos
      - Descripción
    * - ``path``
      - No
-     - Ruta del directorio de destino (sin barras al inicio ni al final). Si se omite, el archivo se guarda en el raíz (directamente bajo el bucket).
+     - Ruta del directorio de destino (sin barras al inicio ni al final). Si se omite, el archivo se guarda en la raíz (directamente bajo el cubo).
    * - ``file``
      - Sí
      - Archivo a subir

@@ -1,6 +1,6 @@
-====================================================
-Configuración de SSO con Auth Integrada de Windows
-====================================================
+===========================================================
+Configuración de SSO con Autenticación Integrada de Windows
+===========================================================
 
 Descripción general
 ===================
@@ -13,7 +13,7 @@ Al utilizar la Autenticación Integrada de Windows, los usuarios que han iniciad
    ``fess-sso-spnego``, que no forma parte de la distribución. Instálelo desde la página
    **Sistema > Plugin** de la pantalla de administración o con
    ``bin/fess-setup install plugin fess-sso-spnego``.
-   Hasta entonces, con ``sso.type=spnego`` toda petición a ``/sso/`` solo se redirige de vuelta
+   Hasta entonces, con ``sso.type=spnego`` toda solicitud a ``/sso/`` solo se redirige de vuelta
    a la página de inicio de sesión.
 
 Cómo funciona la Autenticación Integrada de Windows
@@ -224,7 +224,7 @@ Las siguientes configuraciones pueden agregarse según sea necesario.
      - Reinos Kerberos aceptados además del reino del servidor (separados por comas)
      - (Ninguno)
    * - ``spnego.logger.level``
-     - Nivel de log interno de la biblioteca SPNEGO (``1`` =FINEST, ``2`` =FINER, ``3`` =FINE, ``4`` =CONFIG, ``6`` =WARNING, ``7`` =SEVERE; cualquier otro valor, incluidos ``0`` y ``5``, se trata como INFO)
+     - Nivel de registro interno de la biblioteca SPNEGO (``1`` =FINEST, ``2`` =FINER, ``3`` =FINE, ``4`` =CONFIG, ``6`` =WARNING, ``7`` =SEVERE; cualquier otro valor, incluidos ``0`` y ``5``, se trata como INFO)
      - (Automático)
 
 .. warning::
@@ -232,13 +232,13 @@ Las siguientes configuraciones pueden agregarse según sea necesario.
    Para entornos de producción, se recomienda encarecidamente establecer esto en ``false`` y usar HTTPS.
 
 .. note::
-   Con ``spnego.allow.unsecure.basic=false`` (valor predeterminado), la autenticación básica solo
-   se ofrece en las peticiones en las que ``HttpServletRequest#isSecure()`` devuelve ``true``.
-   Si TLS se termina en un proxy inverso y la petición se reenvía a |Fess| por HTTP, ese valor es
-   ``false``, por lo que un cliente que no puede obtener un tique de Kerberos y recurre a NTLM no
+   Con ``spnego.allow.unsecure.basic=false`` (valor predeterminado), la autenticación Basic solo
+   se ofrece en las solicitudes en las que ``HttpServletRequest#isSecure()`` devuelve ``true``.
+   Si TLS se termina en un proxy inverso y la solicitud se reenvía a |Fess| por HTTP, ese valor es
+   ``false``, por lo que un cliente que no puede obtener un ticket de Kerberos y recurre a NTLM no
    puede iniciar sesión. Establezca ``tomcat.secure=true`` en ``tomcat_config.properties`` para
-   indicar a |Fess| que la petición llegó por HTTPS. Ese archivo se encuentra en ``lib/classes/``
-   en la distribución ZIP y en ``/etc/fess/`` en los paquetes DEB/RPM, y hay que reiniciar |Fess|
+   indicar a |Fess| que la solicitud llegó por HTTPS. Ese archivo se encuentra en ``lib/classes/``
+   en la versión ZIP y en ``/etc/fess/`` en las versiones DEB/RPM, y hay que reiniciar |Fess|
    después de modificarlo.
 
 .. warning::
@@ -273,8 +273,8 @@ Las siguientes configuraciones pueden agregarse según sea necesario.
    Si no se cumple esta condición, se producirá un error durante la inicialización de SPNEGO.
 
 .. note::
-   ``spnego.logger.level`` controla el nivel de log del logger interno de la biblioteca SPNEGO (el logger llamado ``Spnego`` de ``java.util.logging``).
-   Si no se especifica, el nivel se determina automáticamente en función del nivel de log de |Fess|.
+   ``spnego.logger.level`` controla el nivel de registro del logger interno de la biblioteca SPNEGO (el logger llamado ``Spnego`` de ``java.util.logging``).
+   Si no se especifica, el nivel se determina automáticamente en función del nivel de registro de |Fess|.
 
 .. note::
    Una clave ``spnego.*`` que no está en ``system.properties`` también se lee de la opción ``-Dfess.system.<key>`` y de
@@ -286,7 +286,7 @@ Las siguientes configuraciones pueden agregarse según sea necesario.
    Un inicio de sesión Basic se confirma con un ticket de servicio para el principal del servidor: en Active Directory,
    la cuenta de ese principal necesita un nombre de principal de servicio, y un usuario de otro reino necesita una
    relación de confianza que lleve al reino del servidor. Un inicio de sesión rechazado por este motivo responde 401,
-   igual que una contraseña incorrecta, y el motivo se registra en ``logs/server_0.log`` (distribución ZIP) como
+   igual que una contraseña incorrecta, y el motivo se registra en ``logs/server_0.log`` (versión ZIP) como
    ``Basic Auth refused: ...``.
 
 Límite de intentos fallidos de autenticación Basic
@@ -301,7 +301,7 @@ Los ajustes están en ``fess_config.properties`` (valores predeterminados entre 
 - ``theme.api.login.lockout.seconds`` (``900``): durante cuánto tiempo queda bloqueada la dirección IP del cliente, o la combinación de dirección IP y cuenta, una vez superado un límite.
 
 Mientras está bloqueado, una solicitud Basic se rechaza antes de comprobar la contraseña, por lo que ni siquiera la contraseña correcta permite iniciar sesión.
-El navegador es enviado a la página de inicio de sesión con el error de inicio de sesión SSO, y se escribe una advertencia en ``fess.log`` cuando comienza el bloqueo.
+Se redirige el navegador a la página de inicio de sesión con el error de inicio de sesión SSO, y se escribe una advertencia en ``fess.log`` cuando comienza el bloqueo.
 
 La cuenta se cuenta solo por su nombre, sin distinguir mayúsculas de minúsculas y sin el sufijo ``@REALM`` ni el prefijo ``DOMAIN\``: ``alice``, ``ALICE``, ``alice@EXAMPLE.COM`` y ``EXAMPLE\alice`` cuentan como una sola cuenta, por lo que escribir el nombre de otra forma no da un nuevo cupo.
 Como el recuento también es por dirección IP, nadie puede bloquear a un usuario desde otra dirección.
@@ -315,7 +315,7 @@ Configuración LDAP
 ==================
 
 La configuración LDAP es requerida para recuperar información de grupo de usuarios autenticados vía Autenticación Integrada de Windows.
-Configure los ajustes LDAP en el panel de administración de |Fess| bajo "Sistema" -> "General".
+Configure los ajustes LDAP en la pantalla de administración de |Fess| en "Sistema" -> "General".
 
 .. list-table::
    :header-rows: 1
@@ -323,15 +323,15 @@ Configure los ajustes LDAP en el panel de administración de |Fess| bajo "Sistem
 
    * - Elemento
      - Ejemplo
-   * - URL LDAP
+   * - URL de LDAP
      - ``ldap://AD-SERVER.example.local:389``
-   * - Base DN
+   * - DN base
      - ``dc=example,dc=local``
-   * - Bind DN
+   * - DN de enlace
      - ``svc_fess@example.local``
    * - Contraseña
      - Contraseña del usuario de acceso AD
-   * - User DN
+   * - DN de usuario
      - ``%s@example.local``
    * - Filtro de cuenta
      - ``(&(objectClass=user)(sAMAccountName=%s))``
@@ -342,7 +342,7 @@ Configure los ajustes LDAP en el panel de administración de |Fess| bajo "Sistem
    |Fess| lee el atributo ``memberOf`` del usuario con un solo nivel de profundidad, por lo que los
    grupos anidados (un grupo que es miembro de otro grupo) no se expanden de forma predeterminada.
    Para reflejar los grupos anidados de AD, establezca ``(member:1.2.840.113556.1.4.1941:=%s)`` como
-   Filtro de grupo (``ldap.group.filter``) en «Sistema» → «General» de la interfaz de administración.
+   Filtro de grupo (``ldap.group.filter``) en "Sistema" -> "General" de la pantalla de administración.
    La expansión se ejecuta de forma asíncrona tras el inicio de sesión, por lo que la entrada de
    inicio de sesión del registro de auditoría solo contiene los grupos resueltos hasta ese momento.
 
@@ -366,7 +366,7 @@ Google Chrome
 -------------
 
 Chrome normalmente usa la configuración de Opciones de Internet de Windows.
-Si se necesita configuración adicional, configure ``AuthServerAllowlist`` vía Política de Grupo o registro.
+Si se necesita configuración adicional, configure ``AuthServerAllowlist`` vía Política de Grupo o el Registro de Windows.
 
 Mozilla Firefox
 ---------------
@@ -480,15 +480,15 @@ No se puede recuperar la información de grupo
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Verifique que la configuración LDAP es correcta
-- Verifique que el Bind DN y la contraseña son correctos
+- Verifique que el DN de enlace y la contraseña son correctos
 - Verifique que el usuario pertenece a grupos en AD
 
 El inicio de sesión devuelve HTTP 400
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Para un usuario que pertenece a muchos grupos, el ticket Kerberos (PAC) crece y la cabecera
-``Authorization`` puede superar el límite predeterminado de Tomcat de 8 KB, que se responde con 400.
-La petición nunca llega a |Fess|, por lo que no se registra nada en el log.
+Para un usuario que pertenece a muchos grupos, el ticket Kerberos (PAC) crece y el encabezado
+``Authorization`` puede superar el límite predeterminado de Tomcat de 8 KB, por lo que se devuelve un 400.
+La solicitud nunca llega a |Fess|, por lo que no se escribe nada en el registro.
 Aumente el límite en ``tomcat_config.properties``.
 
 ::
@@ -509,24 +509,24 @@ Solo se comparan los ajustes: si sustituye un keytab, o edita únicamente el con
 Configuración de depuración
 -----------------------------
 
-Para investigar problemas, puede mostrar logs detallados relacionados con SPNEGO.
+Para investigar problemas, puede mostrar registros detallados relacionados con SPNEGO.
 
-Para obtener el log detallado interno de la biblioteca SPNEGO, agregue lo siguiente a ``app/WEB-INF/conf/system.properties``.
-``spnego.logger.level=1`` produce el log más detallado (FINEST).
+Para obtener el registro detallado interno de la biblioteca SPNEGO, agregue lo siguiente a ``app/WEB-INF/conf/system.properties``.
+``spnego.logger.level=1`` produce el registro más detallado (FINEST).
 
 ::
 
     spnego.logger.level=1
 
-Para obtener el log detallado del procesamiento de integración SPNEGO del lado de |Fess| (paquete ``org.codelibs.fess.sso.spnego``), agregue el siguiente logger a ``app/WEB-INF/classes/log4j2.xml``:
+Para obtener el registro detallado del procesamiento de integración SPNEGO del lado de |Fess| (paquete ``org.codelibs.fess.sso.spnego``), agregue el siguiente logger a ``app/WEB-INF/classes/log4j2.xml``:
 
 ::
 
     <Logger name="org.codelibs.fess.sso.spnego" level="DEBUG"/>
 
 .. note::
-   Los logs de la propia biblioteca SPNEGO se emiten mediante ``java.util.logging`` y se controlan con ``spnego.logger.level``, no a través de ``log4j2.xml``.
-   Los logs del procesamiento de integración del lado de |Fess| se controlan con el logger de ``log4j2.xml``.
+   Los registros de la propia biblioteca SPNEGO se emiten mediante ``java.util.logging`` y se controlan con ``spnego.logger.level``, no a través de ``log4j2.xml``.
+   Los registros del procesamiento de integración del lado de |Fess| se controlan con el logger de ``log4j2.xml``.
 
 Referencia
 ==========

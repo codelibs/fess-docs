@@ -6,7 +6,7 @@ Visión General
 ==============
 
 La API de Stats es una API para obtener métricas del sistema del servidor donde se ejecuta |Fess|.
-Puede ver información estadística de la JVM, el sistema operativo, el proceso, el cluster del motor de búsqueda (OpenSearch) y el sistema de archivos.
+Puede ver información estadística de la JVM, el sistema operativo, el proceso, el clúster del motor de búsqueda (OpenSearch) y el sistema de archivos.
 
 .. note::
 
@@ -177,9 +177,9 @@ Campos de Respuesta (Nivel Superior)
    * - ``memory.non_heap.percent``
      - Porcentaje de uso de la memoria no-heap (%). En la implementación actual este valor no se establece y siempre devuelve ``0``.
    * - ``pools``
-     - Arreglo de grupos de buffers. Cada elemento incluye ``key`` (nombre del grupo), ``count`` (número de buffers), ``used`` (memoria utilizada, bytes) y ``capacity`` (capacidad total, bytes).
+     - Array de grupos de buffers. Cada elemento incluye ``key`` (nombre del grupo), ``count`` (número de buffers), ``used`` (memoria utilizada, bytes) y ``capacity`` (capacidad total, bytes).
    * - ``gc``
-     - Arreglo de recolectores de basura. Cada elemento incluye ``key`` (nombre del recolector), ``count`` (número de recolecciones) y ``time`` (tiempo acumulado de recolección, milisegundos).
+     - Array de recolectores de basura. Cada elemento incluye ``key`` (nombre del recolector), ``count`` (número de recolecciones) y ``time`` (tiempo acumulado de recolección, milisegundos).
    * - ``threads.count``
      - Número actual de hilos.
    * - ``threads.peak``
@@ -213,7 +213,7 @@ Campos de Respuesta (Nivel Superior)
    * - ``cpu.percent``
      - Porcentaje de uso de CPU a nivel del sistema (%).
    * - ``load_averages``
-     - Arreglo de promedios de carga (1, 5 y 15 minutos). Los valores que no se pueden obtener pueden ser ``-1``.
+     - Array de promedios de carga (1, 5 y 15 minutos). Los valores que no se pueden obtener pueden ser ``-1``.
 
 ``process``: Estadísticas del Proceso
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -241,10 +241,10 @@ Campos de Respuesta (Nivel Superior)
    ``fileFescriptor`` (que se origina de una falta de ortografía de ``fileDescriptor``). Coincide con
    la implementación y no es un error tipográfico en este documento.
 
-``engine``: Estadísticas del Cluster del Motor de Búsqueda
+``engine``: Estadísticas del Clúster del Motor de Búsqueda
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Información de salud del cluster del motor de búsqueda (OpenSearch).
+Información de salud del clúster del motor de búsqueda (OpenSearch).
 
 .. list-table::
    :header-rows: 1
@@ -253,9 +253,9 @@ Información de salud del cluster del motor de búsqueda (OpenSearch).
    * - Campo
      - Descripción
    * - ``cluster_name``
-     - Nombre del cluster.
+     - Nombre del clúster.
    * - ``number_of_nodes``
-     - Número total de nodos en el cluster.
+     - Número total de nodos en el clúster.
    * - ``number_of_data_nodes``
      - Número de nodos de datos.
    * - ``active_primary_shards``
@@ -277,14 +277,14 @@ Información de salud del cluster del motor de búsqueda (OpenSearch).
    * - ``number_of_in_flight_fetch``
      - Número de operaciones de recuperación en curso.
    * - ``status``
-     - Estado de salud del cluster (``green`` / ``yellow`` / ``red``).
+     - Estado de salud del clúster (``green`` / ``yellow`` / ``red``).
    * - ``exception``
-     - Mensaje de error que se incluye solo cuando ocurre un error, como cuando no se puede alcanzar el cluster. En este caso, ``status`` se vuelve ``red``.
+     - Mensaje de error que se incluye solo cuando ocurre un error, como cuando no se puede alcanzar el clúster. En este caso, ``status`` se vuelve ``red``.
 
 ``fs``: Estadísticas del Sistema de Archivos
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Arreglo de estadísticas para cada raíz (las raíces obtenidas de ``File.listRoots()``).
+Array de estadísticas para cada raíz (las raíces obtenidas de ``File.listRoots()``).
 
 .. list-table::
    :header-rows: 1
@@ -325,7 +325,7 @@ Verificar el Uso del Heap de la JVM
          -H "Authorization: Bearer YOUR_TOKEN" \
          | jq '.response.stats.jvm.memory.heap.percent'
 
-Verificar el Estado del Cluster del Motor de Búsqueda
+Verificar el Estado del Clúster del Motor de Búsqueda
 ------------------------------------------------------
 
 .. code-block:: bash

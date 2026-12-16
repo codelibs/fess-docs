@@ -1,6 +1,6 @@
-==================
+====================
 Diccionario de Mapeo
-==================
+====================
 
 Descripción general
 ===================
@@ -31,15 +31,15 @@ Para abrir la página de configuración de mapeo, haga clic en el botón "Crear 
 Parámetros de configuración
 ----------------------------
 
-Origen de la conversión
-:::::::::::::::::::::::
+Fuente
+::::::
 
 Ingrese los caracteres (símbolos, códigos de caracteres, ancho completo/medio) que serán objeto del mapeo.
 
-Después de la conversión
-:::::::::::::::::::::::::
+Destino
+:::::::
 
-Expanda los caracteres ingresados en el origen de la conversión con los caracteres después de la conversión.
+Expanda los caracteres ingresados en Fuente con los caracteres convertidos.
 
 Descarga
 ========

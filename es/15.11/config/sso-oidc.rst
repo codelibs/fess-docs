@@ -14,7 +14,7 @@ Al utilizar autenticación OpenID Connect, la información del usuario autentica
    que no forma parte de la distribución. Instálelo desde la página **Sistema > Plugin** de la
    pantalla de administración o con ``bin/fess-setup install plugin fess-sso-oidc``. El plugin
    se llama ``fess-sso-oidc`` mientras que el valor de ``sso.type`` sigue siendo ``oic``.
-   Hasta entonces, con ``sso.type=oic`` toda petición a ``/sso/`` solo se redirige de vuelta a
+   Hasta entonces, con ``sso.type=oic`` toda solicitud a ``/sso/`` solo se redirige de vuelta a
    la página de inicio de sesión.
 
 Cómo funciona la autenticación OpenID Connect
@@ -30,14 +30,14 @@ En la autenticación OpenID Connect, |Fess| opera como Relying Party (RP) y cola
 6. |Fess| comprueba los claims del ID Token (JWT), obtiene la información del usuario e inicia sesión del usuario
 
 .. note::
-   |Fess| utiliza el flujo de código de autorización (Authorization Code Flow). El ID Token se obtiene directamente desde el endpoint de token a través de un canal de retaguardia (comunicación servidor a servidor) entre |Fess| y el OP, sin pasar por el navegador.
+   |Fess| utiliza el flujo de código de autorización (Authorization Code Flow). El ID Token se obtiene directamente desde el endpoint de token a través de un canal secundario (back-channel; comunicación servidor a servidor) entre |Fess| y el OP, sin pasar por el navegador.
    |Fess| decodifica el ID Token y extrae los claims (como ``email`` y ``groups``) para construir la información del usuario, pero no realiza la verificación criptográfica de la firma JWT. OpenID Connect Core lo permite porque el token se recibe directamente del endpoint de token a través de TLS, por lo que la URL del endpoint de token (``oic.token.server.url``) debe ser HTTPS. ``http`` solo se acepta para ``localhost``, ``127.x.x.x`` y ``::1``.
    |Fess| sí comprueba los claims: ``aud`` debe contener ``oic.client.id`` (y ``azp``, si está presente, debe ser igual a este valor), ``exp`` debe estar presente y no haber expirado (se tolera un desfase horario de hasta 300 segundos), y el claim ``iss`` debe ser igual a ``oic.issuer`` cuando esa clave está definida. Sin ``oic.issuer``, ``iss`` no se comprueba y se registra una advertencia en el primer inicio de sesión tras cada arranque. Con cada solicitud de autorización se envía un ``nonce``, y el claim ``nonce`` del ID Token debe ser igual a él; un token sin ese claim, o con otro valor, se rechaza. No se puede usar un OP que no devuelva el ``nonce``, y no existe ningún ajuste para desactivar esta comprobación. PKCE (S256) se utiliza de forma predeterminada: cada solicitud de autorización incluye un ``code_challenge`` y la solicitud de token envía el ``code_verifier``. Defina ``oic.pkce=false`` en ``system.properties`` solo para un OP que rechace PKCE (la pantalla de administración no tiene ningún campo para ello; la clave se lee en cada inicio de sesión, por lo que no es necesario reiniciar). ``iat`` y ``nbf`` no se comprueban.
 
 Para la integración con búsqueda basada en roles, consulte :doc:`security-role`.
 
 .. note::
-   La sesión de inicio de sesión de |Fess| no termina cuando caducan los tokens emitidos por el OP. |Fess| comprueba ``exp`` del token de ID solo cuando el usuario inicia sesión, y la vigencia del token no se usa para la sesión. Si ``oic.jwks.uri`` no está definido, el inicio de sesión dura hasta que el usuario cierra sesión o se alcanza el tiempo de espera de la sesión. Para que la sesión de |Fess| termine cuando el usuario cierra sesión en el OP, configure el `Cierre de sesión por canal secundario (back-channel logout)`_. SAML es distinto: su sesión termina con la sesión del IdP (consulte :doc:`sso-saml`).
+   La sesión de inicio de sesión de |Fess| no termina cuando caducan los tokens emitidos por el OP. |Fess| comprueba ``exp`` del ID Token solo cuando el usuario inicia sesión, y la vigencia del token no se usa para la sesión. Si ``oic.jwks.uri`` no está definido, el inicio de sesión dura hasta que el usuario cierra sesión o se alcanza el tiempo de espera de la sesión. Para que la sesión de |Fess| termine cuando el usuario cierra sesión en el OP, configure el `Cierre de sesión por canal secundario (back-channel logout)`_. SAML es distinto: su sesión termina con la sesión del IdP (consulte :doc:`sso-saml`).
 
 .. note::
    Si ejecuta varios nodos, defina la variable de entorno ``FESS_SESSION_STORE=opensearch`` para compartir la sesión HTTP entre ellos; un inicio de sesión iniciado en un nodo podrá entonces completarse en otro. Actualice el plugin en cada nodo a 15.11 antes de activarlo: un plugin 15.9.0 no comparte el estado del inicio de sesión, y un usuario que vuelve a otro nodo permanece como anónimo. Sin una sesión compartida, haga que el balanceador de carga fije cada sesión a un nodo.
@@ -373,9 +373,9 @@ No se puede recuperar información del usuario
 Configuración de depuración
 -----------------------------
 
-Para investigar problemas, puede mostrar logs detallados relacionados con OpenID Connect ajustando el nivel de log de |Fess|.
+Para investigar problemas, puede mostrar registros detallados relacionados con OpenID Connect ajustando el nivel de registro de |Fess|.
 
-En ``app/WEB-INF/classes/log4j2.xml``, puede agregar el siguiente logger para cambiar el nivel de log:
+En ``app/WEB-INF/classes/log4j2.xml``, puede agregar el siguiente logger para cambiar el nivel de registro:
 
 ::
 
@@ -383,7 +383,7 @@ En ``app/WEB-INF/classes/log4j2.xml``, puede agregar el siguiente logger para ca
 
 .. warning::
    Con este logger en DEBUG, los claims del ID Token (como ``email`` y ``groups``) se escriben en el
-   archivo de log. Restaure el nivel de log cuando termine la investigación y trate la salida del log
+   archivo de registro. Restaure el nivel de registro cuando termine la investigación y trate la salida del registro
    en consecuencia.
 
 Referencia

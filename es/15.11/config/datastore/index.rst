@@ -1,6 +1,6 @@
-===================================
+======================================
 Guía de Conectores de Almacén de Datos
-===================================
+======================================
 
 Los conectores de almacén de datos de |Fess| permiten obtener contenido de diversas fuentes de datos y hacerlo buscable.
 

@@ -23,7 +23,7 @@ Requisitos previos para el uso de la API
 Antes de utilizar las API de |Fess|, es necesario realizar las siguientes configuraciones:
 
 - |Fess| 15.11 o posterior debe estar instalado y en funcionamiento normal
-- Habilitar la configuración necesaria para cada API desde la consola de administración (consulte la documentación de cada API)
+- Habilitar la configuración necesaria para cada API desde la pantalla de administración (consulte la documentación de cada API)
 - El acceso a los endpoints de la API debe ser posible a través de la red
 
 Acceso en línea
@@ -38,7 +38,7 @@ Contacto para soporte técnico
 
 Si tiene preguntas técnicas sobre este producto y no puede encontrar una solución en la documentación, visite:
 
--  Issues:
+-  Incidencias:
    `https://github.com/codelibs/fess/issues <https://github.com/codelibs/fess/issues>`__
 
 Soporte comercial
@@ -58,5 +58,5 @@ Cómo enviar comentarios y sugerencias
 
 El proyecto |Fess| se esfuerza por mejorar esta documentación y agradece los comentarios y sugerencias de los lectores.
 
--  Issues:
+-  Incidencias:
    `https://github.com/codelibs/fess-docs/issues <https://github.com/codelibs/fess-docs/issues>`__

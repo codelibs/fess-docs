@@ -9,7 +9,7 @@ Configuración del desafío para bots
 Descripción general
 ===================
 
-El desafío para bots exige un «pase (Cookie)» a las solicitudes que realizan una búsqueda. A los clientes sin pase se les devuelve una página que hace que el navegador resuelva un pequeño cálculo (proof-of-work), y solo se emite un pase a los clientes que lo resuelven. Se utiliza para reducir la carga que producen los scrapers que envían un gran número de solicitudes a la página de búsqueda y a la API de búsqueda.
+El desafío para bots exige un «pase (cookie)» a las solicitudes que realizan una búsqueda. A los clientes sin pase se les devuelve una página que hace que el navegador resuelva un pequeño cálculo (proof-of-work), y solo se emite un pase a los clientes que lo resuelven. Se utiliza para reducir la carga que producen los scrapers que envían un gran número de solicitudes a la página de búsqueda y a la API de búsqueda.
 
 Funcionamiento
 ==============
@@ -17,7 +17,7 @@ Funcionamiento
 1. Cuando un cliente sin pase accede a una ruta objetivo (de forma predeterminada, la página de búsqueda, la página de chat, la API de búsqueda y la API de chat), se devuelve HTTP 403. Para el acceso a páginas se devuelve la página de desafío, y para el acceso a la API se devuelve JSON (``{"error":"challenge_required",...}``).
 2. El script de la página de desafío resuelve un proof-of-work SHA-256 y envía la solución a |Fess| junto con el valor de ``navigator.webdriver`` del navegador.
 3. |Fess| verifica la solución y rechaza a los clientes cuyo ``webdriver`` es ``true`` y a los clientes cuyo User-Agent o ``Sec-CH-UA`` contiene ``HeadlessChrome``.
-4. A los clientes que lo superan se les emite una Cookie de pase firmada (``fess_bot_pass``, HttpOnly, SameSite=Lax). La página se vuelve a cargar automáticamente y se muestran los resultados de búsqueda.
+4. A los clientes que lo superan se les emite una cookie de pase firmada (``fess_bot_pass``, HttpOnly, SameSite=Lax). La página se vuelve a cargar automáticamente y se muestran los resultados de búsqueda.
 5. Mientras el pase sea válido, se puede buscar sin desafío.
 
 El pase y el desafío son cadenas firmadas con HMAC que incluyen una fecha de caducidad, y están asociadas al User-Agent (no a la dirección IP). |Fess| no las almacena.
@@ -77,7 +77,7 @@ No se exige pase a las siguientes solicitudes.
 
 Si su monitorización llama a ``/json?type=ping``, incluya su dirección IP en ``bot.challenge.exempt.ips`` o envíe un token de acceso. Las comprobaciones de estado (``/api/v1/health``, ``/api/v2/health``) no requieren pase, por lo que no necesitan ninguna exención.
 
-Si desea que los motores de búsqueda indexen una instancia pública, conserve el valor predeterminado ``Googlebot,bingbot``. Como el User-Agent se puede falsificar, esta exención significa que toda la comprobación se puede eludir con una sola cabecera.
+Si desea que los motores de búsqueda indexen una instancia pública, conserve el valor predeterminado ``Googlebot,bingbot``. Como el User-Agent se puede falsificar, esta exención significa que toda la comprobación se puede eludir con un solo encabezado.
 
 Uso con varios nodos
 ====================
@@ -96,12 +96,12 @@ Si utiliza un tema SPA propio, necesita el mismo tratamiento. Cuando la respuest
 Limitaciones
 ============
 
-- El desafío para bots sirve para detener a los clientes que no tienen previsto este mecanismo. Se detiene a los clientes HTTP que no ejecutan JS y a los clientes que automatizan un navegador con la configuración predeterminada.
+- El desafío para bots sirve para detener a los clientes que no contemplan este mecanismo. Se detiene a los clientes HTTP que no ejecutan JS y a los clientes que automatizan un navegador con la configuración predeterminada.
 - No se puede detener a los scrapers creados teniendo en cuenta este mecanismo. Un cliente que obtiene el desafío, resuelve por su cuenta el proof-of-work y envía ``webdriver=false`` y un User-Agent normal puede obtener un pase. Lo mismo ocurre con un navegador que oculta los indicios de automatización.
 - Como el pase se puede reutilizar hasta que caduca, el cálculo del proof-of-work se realiza una vez por pase, no una vez por solicitud.
-- Los clientes que llaman a la API desde un navegador de otro origen (como los widgets que usan CORS) siempre son rechazados, porque no se envía la Cookie ``SameSite=Lax``.
+- Los clientes que llaman a la API desde un navegador de otro origen (como los widgets que usan CORS) siempre son rechazados, porque no se envía la cookie ``SameSite=Lax``.
 - La página de desafío no tiene textos traducidos (solo una línea ``<noscript>`` en inglés).
-- Las siguientes rutas no se aplican de forma predeterminada.
+- De forma predeterminada no se incluyen las siguientes rutas.
 
   - ``/api/v2/suggest-words`` y ``/api/v2/popular-words``: el tema incluido las llama desde la página principal. La página principal no está afectada, por lo que en el primer acceso el visitante no tiene pase allí; si añade estas rutas, dejan de mostrarse las sugerencias y las palabras populares.
   - ``/api/v2/labels``: algunos temas la llaman desde la página principal.

@@ -6,19 +6,19 @@ API de TagType
 
    Esta función es experimental. En una versión futura puede cambiar de forma incompatible o eliminarse (consulte :doc:`../../config/experimental-features`). Si observa algún problema, háganoslo saber en el foro o por otra vía.
 
-Descripción general
-===================
+Visión General
+==============
 
 La API de TagType es una API para gestionar las etiquetas de usuario de |Fess|, es decir, las
 etiquetas propias de cada usuario que los usuarios que han iniciado sesión asignan a documentos
 (consulte :doc:`../../admin/tagtype-guide`). Gestiona las etiquetas de todos los usuarios, tanto si
 ``user.tag.enabled`` es ``true`` como si no.
 
-Para conocer el método de autenticación y las especificaciones comunes de la Respuesta
+Para conocer el método de autenticación y las especificaciones comunes de la respuesta
 (código ``status``, campo ``version``, formato de errores, códigos de estado HTTP, etc.),
 consulte :doc:`api-admin-overview`.
 Para acceder a esta API, es necesario especificar un token de acceso con el permiso de Admin API
-(``admin-api``) en el encabezado ``Authorization: Bearer <token de acceso>``.
+(``{role}admin-api``, almacenado como ``Radmin-api``) en el encabezado ``Authorization: Bearer <token de acceso>``.
 
 Los nombres de los campos JSON de esta API están en snake_case (``sort_order``, ``virtual_host``,
 ``seq_no``, ``primary_term``, etc.).
@@ -75,7 +75,7 @@ Parámetros
 
    * - Parámetro
      - Tipo
-     - Obligatorio
+     - Requerido
      - Descripción
    * - ``size``
      - Integer
@@ -94,7 +94,7 @@ Parámetros
      - No
      - Filtrar por propietario (búsqueda con comodines: coincide con los propietarios que contienen el texto).
 
-Las etiquetas se ordenan por orden de clasificación, nombre y propietario.
+Las etiquetas se ordenan por orden de visualización, nombre y propietario.
 
 Respuesta
 ---------
@@ -195,7 +195,7 @@ Descripción de campos
 
    * - Campo
      - Tipo
-     - Obligatorio
+     - Requerido
      - Descripción
    * - ``name``
      - String
@@ -232,7 +232,7 @@ Descripción de campos
 El ID de una etiqueta es el SHA-256 de su valor, formado a partir del nombre y el propietario, por
 lo que lo decide el servidor. El propietario y el nombre identifican juntos una etiqueta: si el
 propietario ya tiene una etiqueta con ese nombre, la creación falla con un error de validación
-(``status: 1``, "A tag with the same name and owner already exists.").
+(``status: 1``, "Ya existe una etiqueta de usuario con el mismo nombre y propietario.").
 
 Respuesta
 ---------
@@ -286,7 +286,7 @@ sustituye por completo, así que envíe también las ``paths`` que quiera conser
 
    * - Campo
      - Tipo
-     - Obligatorio
+     - Requerido
      - Descripción
    * - ``id``
      - String
@@ -302,12 +302,12 @@ sustituye por completo, así que envíe también las ``paths`` que quiera conser
      - El ``primary_term`` de la etiqueta devuelto por ``GET /setting/{id}``.
 
 - Si la etiqueta cambió después de leerla, es decir, ``seq_no`` y ``primary_term`` ya no
-  coinciden, la actualización falla con un error de validación (``status: 1``, "The tag was
-  changed by someone else. Reload it and try again."). Vuelva a obtener la etiqueta y repita la
+  coinciden, la actualización falla con un error de validación (``status: 1``, "Otra persona
+  ha modificado la etiqueta de usuario. Vuelva a cargarla e inténtelo de nuevo."). Vuelva a obtener la etiqueta y repita la
   operación.
 - Cambiar ``name`` u ``owner`` da a la etiqueta un ID nuevo; el ``id`` de la respuesta es el nuevo.
-  Si el propietario ya tiene una etiqueta con el nuevo nombre, la actualización falla con "A tag
-  with the same name and owner already exists.".
+  Si el propietario ya tiene una etiqueta con el nuevo nombre, la actualización falla con "Ya existe
+  una etiqueta de usuario con el mismo nombre y propietario.".
 - Al cambiar el propietario, el permiso de usuario del propietario anterior en ``permissions`` se
   sustituye por el del nuevo propietario.
 
@@ -347,8 +347,8 @@ Respuesta
       }
     }
 
-Si la etiqueta cambia mientras se elimina, la eliminación falla con "The tag was changed by someone
-else. Reload it and try again.".
+Si la etiqueta cambia mientras se elimina, la eliminación falla con "Otra persona ha modificado
+la etiqueta de usuario. Vuelva a cargarla e inténtelo de nuevo.".
 
 Cómo llegan los cambios a los documentos
 ========================================
@@ -397,9 +397,9 @@ Obtener las etiquetas de un usuario
          -H "Content-Type: application/json" \
          -d '{"owner": "alice", "size": 50, "page": 1}'
 
-Véase también
-=============
+Información de Referencia
+=========================
 
-- :doc:`api-admin-overview` - Descripción general de Admin API
+- :doc:`api-admin-overview` - Visión general de Admin API
 - :doc:`../api-tag` - API de etiquetas de usuario
 - :doc:`../../admin/tagtype-guide` - Guía de gestión de etiquetas de usuario

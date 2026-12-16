@@ -80,8 +80,8 @@ Instalaciones sin Docker
 
 ``bin/fess.in.sh`` no lee ``SEARCH_ENGINE_TYPE``. Utilice en su lugar una de las siguientes opciones.
 
-* Escriba ``search_engine.type`` en ``fess_config.properties`` (``app/WEB-INF/classes/fess_config.properties`` en la edición ZIP, ``/etc/fess/fess_config.properties`` en las ediciones RPM y DEB).
-* Añada una opción de JVM a ``FESS_JAVA_OPTS`` en ``bin/fess.in.sh`` de la edición ZIP (``bin\fess.in.bat`` en Windows).
+* Escriba ``search_engine.type`` en ``fess_config.properties`` (``app/WEB-INF/classes/fess_config.properties`` en la versión ZIP, ``/etc/fess/fess_config.properties`` en las versiones RPM y DEB).
+* Añada una opción de JVM a ``FESS_JAVA_OPTS`` en ``bin/fess.in.sh`` de la versión ZIP (``bin\fess.in.bat`` en Windows).
 
 ::
 
@@ -108,11 +108,11 @@ La conexión con OpenSearch se configura igual que con cualquier otro tipo.
    * - Parámetro
      - Descripción
    * - ``search_engine.http.url``
-     - El punto de conexión HTTP de OpenSearch. Si está definida la variable de entorno ``SEARCH_ENGINE_HTTP_URL``, tiene prioridad.
+     - El endpoint HTTP de OpenSearch. Si está definida la variable de entorno ``SEARCH_ENGINE_HTTP_URL``, tiene prioridad.
    * - ``search_engine.username`` / ``search_engine.password``
      - El nombre de usuario y la contraseña para la autenticación HTTP Basic. Solo se utilizan si se establecen ambos. En Docker, utilice las variables de entorno ``SEARCH_ENGINE_USERNAME`` y ``SEARCH_ENGINE_PASSWORD``.
    * - ``search_engine.http.ssl.certificate_authorities``
-     - La ruta de un archivo de certificado de CA (X.509) que se utiliza para verificar el certificado del servidor de un punto de conexión HTTPS. No hace falta si el certificado lo emitió una CA en la que Java ya confía.
+     - La ruta de un archivo de certificado de CA (X.509) que se utiliza para verificar el certificado del servidor de un endpoint HTTPS. No hace falta si el certificado lo emitió una CA en la que Java ya confía.
 
 Un elemento de ``fess_config.properties`` también se puede indicar como ``-Dfess.config.<nombre del elemento>`` en ``FESS_JAVA_OPTS`` (consulte :doc:`../install/install-docker`).
 
@@ -128,7 +128,7 @@ Requisitos
 
 * El dominio ejecuta OpenSearch 3.x. |Fess| comprueba el motor al iniciarse y no arranca con nada que no sea OpenSearch 3.
 * Los plugins indicados en «Plugins de OpenSearch necesarios» están disponibles en el dominio. En Amazon OpenSearch Service, Nori es un paquete opcional: asócielo al dominio antes de iniciar |Fess|.
-* El punto de conexión utiliza HTTPS.
+* El endpoint utiliza HTTPS.
 * El control de acceso detallado (fine-grained access control) está habilitado y dispone de un usuario interno con el que |Fess| inicia sesión (autenticación HTTP Basic). Todavía no se admite firmar las solicitudes con credenciales de AWS IAM (SigV4), por lo que no se puede usar un dominio que solo acepte solicitudes firmadas con IAM.
 
 Ejemplo de configuración
@@ -150,7 +150,7 @@ Comprobaciones al iniciar
 TTL de la caché DNS
 -------------------
 
-El punto de conexión de un servicio gestionado puede resolverse a direcciones IP distintas con el tiempo, y la JVM guarda en caché el resultado de una consulta DNS. Un tiempo de caché corto permite que |Fess| siga ese cambio. Establezca ``-Dsun.net.inetaddr.ttl=5`` (segundos) en los dos lugares siguientes.
+El endpoint de un servicio gestionado puede resolverse a direcciones IP distintas con el tiempo, y la JVM guarda en caché el resultado de una consulta DNS. Un tiempo de caché corto permite que |Fess| siga ese cambio. Establezca ``-Dsun.net.inetaddr.ttl=5`` (segundos) en los dos lugares siguientes.
 
 1. El proceso de |Fess|: añádalo a ``FESS_JAVA_OPTS``.
 

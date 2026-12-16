@@ -16,7 +16,7 @@ Autenticación
 =============
 
 El acceso a esta API requiere autenticación mediante un token de acceso. Especifique el token de acceso
-en la cabecera de la solicitud.
+en el encabezado de la solicitud.
 
 ::
 
@@ -102,7 +102,7 @@ Campos de Respuesta
 
 .. note::
 
-   ``document_words_num`` y ``query_words_num`` no son excluyentes entre si. Si una palabra de sugerencia tiene origen
+   ``document_words_num`` y ``query_words_num`` no son excluyentes entre sí. Si una palabra de sugerencia tiene origen
    tanto en documentos como en consultas de búsqueda, se incluye en el recuento de ambos. Por este motivo,
    la suma de ``document_words_num`` y ``query_words_num`` puede no coincidir con ``total_words_num``.
 

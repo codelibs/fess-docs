@@ -1,6 +1,6 @@
-=====================
+========================
 Configuración de Memoria
-=====================
+========================
 
 Descripción General
 ===================
@@ -24,7 +24,7 @@ Considere ajustar el tamaño de memoria en los siguientes casos:
 
 - Se registran errores OutOfMemory en ``fess.log``
 - Es necesario procesar un gran número de accesos simultáneos
-- Las operaciones de la pantalla de administración son lentas o se produce timeout
+- Las operaciones de la pantalla de administración son lentas o se agota el tiempo de espera
 
 El tamaño de memoria predeterminado es suficiente para uso general, pero se requiere incremento en entornos de alta carga.
 
@@ -101,16 +101,16 @@ Tamaños de Memoria Recomendados
      - Tamaño Heap Recomendado
      - Observaciones
    * - Entorno de Desarrollo/Prueba
-     - 512m〜1g
+     - 512m-1g
      - Índice de pequeña escala
    * - Entorno de Producción Pequeño
-     - 1g〜2g
+     - 1g-2g
      - Decenas a cientos de miles de documentos
    * - Entorno de Producción Mediano
-     - 2g〜4g
+     - 2g-4g
      - Cientos de miles a millones de documentos
    * - Entorno de Producción Grande
-     - 4g〜8g
+     - 4g-8g
      - Millones o más documentos
 
 Configuración de Memoria del Rastreador
@@ -146,9 +146,9 @@ Por ejemplo, para cambiar el heap máximo a 1GB, modifique la línea ``-Xmx512m`
 Configuración Recomendada
 --------------------------
 
-- **Rastreo Web normal**: 512m〜1g
-- **Rastreo paralelo masivo**: 1g〜2g
-- **Rastreo de archivos grandes**: 2g〜4g
+- **Rastreo Web normal**: 512m-1g
+- **Rastreo paralelo masivo**: 1g-2g
+- **Rastreo de archivos grandes**: 2g-4g
 
 Opciones Detalladas de JVM
 ---------------------------
@@ -196,7 +196,7 @@ Método de Configuración
 Entorno Linux
 ~~~~~~~~~~~~~
 
-La memoria heap de OpenSearch se configura editando el archivo ``config/jvm.options``:
+Se recomienda configurar la memoria heap de OpenSearch en ``config/jvm.options``. Edite el archivo ``config/jvm.options``:
 
 ::
 
@@ -207,8 +207,8 @@ La memoria heap de OpenSearch se configura editando el archivo ``config/jvm.opti
    Se recomienda configurar el tamaño heap mínimo (``-Xms``) y el tamaño heap máximo (``-Xmx``) al mismo valor.
 
 .. note::
-   La variable de entorno ``OPENSEARCH_HEAP_SIZE`` está obsoleta en OpenSearch 3.x y puede no tener efecto.
-   Si necesita configurar el heap mediante una variable de entorno, use ``OPENSEARCH_JAVA_OPTS``:
+   La variable de entorno ``OPENSEARCH_HEAP_SIZE`` está obsoleta en OpenSearch 3.x y versiones posteriores.
+   Use en su lugar ``config/jvm.options`` o la variable de entorno ``OPENSEARCH_JAVA_OPTS``:
 
    ::
 
@@ -234,17 +234,17 @@ Tamaños de Memoria Recomendados
    * - Tamaño del Índice
      - Tamaño Heap Recomendado
      - Memoria Total Recomendada
-   * - 〜10GB
+   * - Hasta 10GB
      - 2g
      - 4GB o más
-   * - 10GB〜50GB
+   * - 10GB-50GB
      - 4g
      - 8GB o más
-   * - 50GB〜100GB
+   * - 50GB-100GB
      - 8g
      - 16GB o más
    * - 100GB o más
-     - 16g〜31g
+     - 16g-31g
      - 32GB o más
 
 .. warning::
@@ -324,7 +324,7 @@ Verificación del Uso de Memoria
 Uso de Memoria de Fess
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-Puede verificar en "Información del Sistema" en la pantalla de administración.
+Puede verificar en "Información del sistema" en la pantalla de administración.
 
 O utilice herramientas de monitoreo de JVM:
 
@@ -349,7 +349,7 @@ Si aparecen los siguientes síntomas, es posible que haya falta de memoria.
 **Aplicación Web Fess:**
 
 - Respuesta lenta
-- ``OutOfMemoryError`` registrado en logs
+- ``OutOfMemoryError`` en los registros
 - El proceso termina inesperadamente
 
 **Rastreador:**
@@ -394,9 +394,9 @@ Si se sospecha una fuga de memoria:
 
 1. **Obtener heap dump**
 
-::
+   ::
 
-    jmap -dump:format=b,file=heap.bin <PID>
+       jmap -dump:format=b,file=heap.bin <PID>
 
 2. **Análisis del heap dump**
 
@@ -416,7 +416,7 @@ Ocurre OutOfMemoryError
 
 1. Aumente ``FESS_HEAP_SIZE``.
 2. Limite el número de accesos simultáneos.
-3. Reduzca el nivel de log para disminuir el uso de memoria por salida de logs.
+3. Reduzca el nivel de registro para disminuir el uso de memoria por la salida de registros.
 
 **Rastreador:**
 
@@ -449,6 +449,6 @@ Información de Referencia
 
 - :doc:`setup-port-network` - Configuración de Puerto y Red
 - :doc:`crawler-advanced` - Configuración Avanzada del Rastreador
-- :doc:`admin-logging` - Configuración de Logs
+- :doc:`admin-logging` - Configuración de Registro
 - `OpenSearch Memory Settings <https://opensearch.org/docs/latest/install-and-configure/install-opensearch/index/#important-settings>`_
 - `Java GC Tuning <https://docs.oracle.com/en/java/javase/21/gctuning/>`_

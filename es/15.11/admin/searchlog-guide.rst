@@ -97,7 +97,7 @@ Lista de registros
 ==================
 
 La pestaña "Registros" muestra los registros de búsqueda, de clics, de favoritos y de usuario. Puede
-filtrarlos por tipo de registro, ID de consulta, ID de usuario, tipo de acceso, palabra de búsqueda e
+filtrarlos por tipo de registro, ID de consulta, ID de usuario, tipo de acceso, consulta de búsqueda e
 intervalo de tiempo (una fecha y hora de inicio y de fin), y los registros de búsqueda también por número
 de resultados ("Todos", "Solo sin resultados", "Uno o más resultados"). Haga clic en [Buscar] para aplicar
 las condiciones y en [Restablecer] para borrarlas. Para ver los detalles de un registro, haga clic en él.

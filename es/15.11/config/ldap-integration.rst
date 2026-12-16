@@ -238,7 +238,7 @@ Controla el comportamiento de la resolución de roles y grupos tras el inicio de
 LDAP: unidades organizativas de roles y grupos anidados
 -------------------------------------------------------
 
-Si una entrada de grupo da un rol (prefijo de permiso ``role.search.role.prefix``, por defecto ``R``) o un grupo (``role.search.group.prefix``, por defecto ``2``) se decide por su DN. Para los cambios respecto a 15.9, consulte :doc:`../install/upgrade`.
+Que una entrada de grupo se convierta en un rol (prefijo de permiso ``role.search.role.prefix``, por defecto ``R``) o en un grupo (``role.search.group.prefix``, por defecto ``2``) se decide por su DN. Para los cambios respecto a 15.9, consulte :doc:`../install/upgrade`.
 
 15.11 analiza el DN y trata una entrada como rol solo cuando uno de sus componentes ``ou`` es exactamente ``Role`` o ``Roles`` (sin distinguir mayúsculas de minúsculas). Cualquier otra entrada es un grupo, igual que una entrada cuyo DN no se puede analizar.
 
@@ -475,7 +475,7 @@ No se puede gestionar usuarios desde la pantalla de administración
 Configuración de depuración
 ------------------------------
 
-Para obtener logs detallados, agregue un logger en ``app/WEB-INF/classes/log4j2.xml``.
+Para obtener registros detallados, agregue un logger en ``app/WEB-INF/classes/log4j2.xml``.
 
 ::
 

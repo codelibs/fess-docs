@@ -34,7 +34,7 @@ Requisitos Previos
 Instalación del Plugin
 ----------------------
 
-Instale desde "Sistema" -> "Plugins" en la pantalla de administración, o ejecute ``bin/fess-setup install plugin fess-ds-backlog``
+Instale desde "Sistema" -> "Plugin" en la pantalla de administración, o ejecute ``bin/fess-setup install plugin fess-ds-backlog``
 y reinicie |Fess|.
 Consulte :doc:`../../admin/plugin-guide` para más detalles.
 
@@ -54,17 +54,17 @@ Configuración en Backlog
    (RequiredMFAError) y el rastreo se aborta.
 
 La clave de API se envía únicamente en el encabezado de solicitud ``Backlog-API-Key``. No se pasa al script,
-este conector no la escribe en el log, y no se siguen las redirecciones HTTP, por lo que la clave nunca sale del host del espacio.
+este conector no la escribe en el registro, y no se siguen las redirecciones HTTP, por lo que la clave nunca sale del host del espacio.
 
 .. warning::
 
    No habilite el registro ``FINE`` del logger ``org.codelibs.curl``. El cliente HTTP registra los encabezados de las solicitudes en ese nivel
-   y solo enmascara los encabezados del estilo de ``Authorization`` y ``Cookie``, por lo que el encabezado ``Backlog-API-Key`` se escribiría en el log.
+   y solo enmascara los encabezados del estilo de ``Authorization`` y ``Cookie``, por lo que el encabezado ``Backlog-API-Key`` se escribiría en el registro.
 
 Método de Configuración
 =======================
 
-Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración Básica
 --------------------
@@ -104,7 +104,7 @@ Lista de Parámetros
      - Descripción
    * - ``api_key``
      - Sí
-     - La clave de API de Backlog. No se pasa al script y no se registra en el log
+     - La clave de API de Backlog. No se pasa al script y no se escribe en el registro
    * - ``space_url``
      - Sí
      - La URL del espacio, por ejemplo ``https://example.backlog.com``. Solo se acepta ``https`` y solo pueden indicarse el esquema y el host (se ignora una barra final). Un valor ausente, mal formado o ``http`` aborta el rastreo
@@ -294,7 +294,7 @@ Con ``permission_sync=true`` (predeterminado), cada documento de un proyecto rec
 - el valor del campo «Permisos» de la configuración del almacén de datos
 
 Si no se pueden obtener los miembros del proyecto, o ninguno de ellos tiene un ``mailAddress`` o ``userId`` utilizable,
-se omite todo el proyecto y se registra en "Rastreador" -> "URL de fallo". Nunca se indexa sin los roles de sus miembros.
+se omite todo el proyecto y se registra en "Información del sistema" -> "URL de fallo". Nunca se indexa sin los roles de sus miembros.
 
 Con ``permission_sync=false``, solo se aplican ``default_permissions`` y el campo «Permisos».
 
@@ -377,7 +377,7 @@ Manejo de Errores
   Ante HTTP ``5xx`` y fallos de conexión, la solicitud se reintenta con retroceso exponencial (1 segundo, 2 segundos, 4 segundos, hasta 60 segundos).
   Cuando se agotan los ``max_retry_count`` reintentos, ese elemento falla.
 - Cualquier otro fallo (``403``, ``404``, reintentos agotados) se registra para ese único elemento y el rastreo continúa.
-- Un elemento fallido no hace fallar el trabajo de rastreo. Tras un rastreo, revise "Rastreador" -> "URL de fallo" y el log del rastreador.
+- Un elemento fallido no hace fallar el trabajo de rastreo. Tras un rastreo, revise "Información del sistema" -> "URL de fallo" y el registro del rastreador.
 - Con ``keep_expires_docs=false``, el contenido bajo un fallo no se reindexa y por tanto se elimina al final de ese rastreo:
   todo lo que cuelga de un listado fallido, de un proyecto omitido o de una función omitida por un 403 desaparece del índice hasta que un rastreo posterior se complete sin ese fallo.
   Lo mismo ocurre con un rastreo que se aborta. De forma predeterminada, ese contenido sigue siendo buscable hasta que vence.
@@ -396,13 +396,13 @@ Un proyecto no se indexa
 ------------------------
 
 1. Compruebe que el usuario de la API es miembro del proyecto
-2. Con ``permission_sync=true``, se omite un proyecto cuyos miembros no se pueden obtener, o ninguno de los cuales tiene una dirección de correo o un ID de usuario utilizable. Consulte "Rastreador" -> "URL de fallo"
+2. Con ``permission_sync=true``, se omite un proyecto cuyos miembros no se pueden obtener, o ninguno de los cuales tiene una dirección de correo o un ID de usuario utilizable. Consulte "Información del sistema" -> "URL de fallo"
 3. Revise ``project_keys`` y ``include_archived``
 
 Faltan adjuntos o archivos compartidos
 --------------------------------------
 
-Asigne al usuario de la API un rol sin restricciones. El log contiene una advertencia por cada proyecto y función omitidos ante un HTTP 403.
+Asigne al usuario de la API un rol sin restricciones. El registro contiene una advertencia por cada proyecto y función omitidos ante un HTTP 403.
 
 Información de Referencia
 =========================
@@ -412,4 +412,4 @@ Información de Referencia
 - :doc:`../../admin/dataconfig-guide` - Guía de configuración de almacén de datos
 - :doc:`../../admin/failureurl-guide` - URL de fallo
 - :doc:`../../admin/plugin-guide` - Guía de gestión de plugins
-- `Backlog API Documentation <https://developer.nulab.com/docs/backlog/>`_
+- `Documentación de la API de Backlog <https://developer.nulab.com/docs/backlog/>`_

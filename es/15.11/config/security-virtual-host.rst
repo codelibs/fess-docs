@@ -14,7 +14,7 @@ La función de host virtual está deshabilitada (sin configurar) de forma predet
 Configuración del Sistema
 -------------------------
 
-Configure la "Configuración General" en :doc:`Guía del Administrador > Configuración General <../admin/general-guide>` para definir la correspondencia entre el nombre de host de origen del acceso y el nombre del host virtual. El nombre del host virtual configurado aquí se especifica en la configuración de rastreo.
+En :doc:`Guía del Administrador > Configuración General <../admin/general-guide>`, defina en "Host virtual" la correspondencia entre el nombre de host de origen del acceso y el nombre del host virtual. El nombre del host virtual configurado aquí se especifica en la configuración de rastreo.
 
 **Formato**
 
@@ -71,8 +71,8 @@ No es necesario establecer el tema como predeterminado. Consulte :ref:`theme-cus
 Configuración de Rastreo
 ------------------------
 
-Especifique el "Host Virtual" en la configuración de rastreo web, la configuración de rastreo de archivos o la configuración de rastreo de almacén de datos.
-Para "Host Virtual", especifique uno de los nombres de host virtual configurados en la configuración del sistema. También es posible especificar múltiples hosts virtuales en una sola configuración de rastreo (uno por línea).
+Especifique el "Host virtual" en la configuración de rastreo web, la configuración de rastreo de archivos o la configuración de rastreo de almacén de datos.
+Para "Host virtual", especifique uno de los nombres de host virtual configurados en la configuración del sistema. También es posible especificar múltiples hosts virtuales en una sola configuración de rastreo (uno por línea).
 
 En las búsquedas realizadas desde un host virtual, solo se muestran en los resultados los documentos de la configuración de rastreo que tiene asignado ese host virtual.
 En los accesos que no coinciden con ningún host virtual (acceso normal sin host virtual configurado), este filtrado no se aplica y se muestran todos los resultados de búsqueda de forma habitual.
@@ -85,7 +85,7 @@ En los accesos que no coinciden con ningún host virtual (acceso normal sin host
 
 .. list-table::
 
-   * - *Host Virtual*
+   * - *Host virtual*
      - ``host1``
 
 

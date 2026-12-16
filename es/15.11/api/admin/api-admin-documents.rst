@@ -63,13 +63,13 @@ Cuerpo de la Solicitud
       "documents": [
         {
           "url": "https://example.com/page1",
-          "title": "Pagina de ejemplo 1",
-          "content": "Este es el texto del cuerpo de la pagina 1."
+          "title": "Página de ejemplo 1",
+          "content": "Este es el texto del cuerpo de la página 1."
         },
         {
           "url": "https://example.com/page2",
-          "title": "Pagina de ejemplo 2",
-          "content": "Este es el texto del cuerpo de la pagina 2."
+          "title": "Página de ejemplo 2",
+          "content": "Este es el texto del cuerpo de la página 2."
         }
       ]
     }
@@ -86,7 +86,7 @@ Descripción de Campos
      - Descripción
    * - ``documents``
      - Sí
-     - Arreglo de documentos a registrar. Cada documento se especifica como un mapa de nombres de campo y valores. Si es ``null`` o un arreglo vacío, se devuelve un error (``status`` = ``1``).
+     - Array de documentos a registrar. Cada documento se especifica como un mapa de nombres de campo y valores. Si es ``null`` o un array vacío, se devuelve un error (``status`` = ``1``).
 
 Campos del Documento
 ~~~~~~~~~~~~~~~~~~~~
@@ -145,7 +145,7 @@ Notas Adicionales
 Respuesta
 ---------
 
-La respuesta devuelve el resultado de procesamiento de cada documento registrado en el arreglo ``items``.
+La respuesta devuelve el resultado de procesamiento de cada documento registrado en el array ``items``.
 Los elementos exitosos incluyen ``result`` e ``id``, y los elementos fallidos incluyen ``result`` y ``message``.
 
 .. code-block:: json
@@ -198,7 +198,7 @@ el nombre del estado de error, como ``CONFLICT`` o ``BAD_REQUEST``). Los element
    Si la solicitud en sí es inválida (``documents`` no especificado o vacío, campos requeridos ausentes,
    tipo de campo incorrecto, etc.), el proceso de registro de documentos no se ejecuta y
    se devuelve una respuesta de error con ``status`` = ``1`` (BAD_REQUEST) y ``message``.
-   En este caso, no se devuelve el arreglo ``items``.
+   En este caso, no se devuelve el array ``items``.
 
 Campos de Respuesta
 ~~~~~~~~~~~~~~~~~~~
@@ -210,7 +210,7 @@ Campos de Respuesta
    * - Campo
      - Descripción
    * - ``items``
-     - Arreglo de resultados de procesamiento de cada documento
+     - Array de resultados de procesamiento de cada documento
    * - ``items[].result``
      - Nombre del estado del resultado de procesamiento. ``CREATED`` para nuevos documentos, ``OK`` para actualizaciones, o nombre del estado de error como ``BAD_REQUEST`` en caso de fallo
    * - ``items[].id``
@@ -233,8 +233,8 @@ Registro Masivo de Documentos
            "documents": [
              {
                "url": "https://example.com/page1",
-               "title": "Pagina de ejemplo 1",
-               "content": "Este es el texto del cuerpo de la pagina 1."
+               "title": "Página de ejemplo 1",
+               "content": "Este es el texto del cuerpo de la página 1."
              }
            ]
          }'

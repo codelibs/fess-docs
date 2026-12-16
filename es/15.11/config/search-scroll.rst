@@ -97,8 +97,8 @@ En la búsqueda scroll, puede utilizar los siguientes parámetros.
 
 .. note::
    La búsqueda scroll solo admite el método GET. Con los métodos que modifican el estado, como ``POST``,
-   la validación del token CSRF se realiza primero, por lo que una solicitud sin una cabecera
-   ``X-Fess-CSRF-Token`` válida recibe ``403 Forbidden`` (``forbidden``) (consulte :doc:`../api/api-overview`).
+   la validación del token CSRF se realiza primero, por lo que una solicitud sin un encabezado
+   ``X-Fess-CSRF-Token`` válido recibe ``403 Forbidden`` (``forbidden``) (consulte :doc:`../api/api-overview`).
    Con un token válido se devuelve ``405 Method Not Allowed`` (``method_not_allowed``).
 
 .. list-table::
@@ -110,7 +110,7 @@ En la búsqueda scroll, puede utilizar los siguientes parámetros.
    * - ``q``
      - Consulta de búsqueda (obligatorio)
    * - ``num``
-     - Número de registros a obtener en cada scroll (predeterminado: 10, máximo: 100)
+     - Número de resultados a obtener en cada scroll (predeterminado: 10, máximo: 100)
    * - ``fields.label``
      - Filtrado por etiqueta
 
@@ -143,10 +143,10 @@ Puede especificar consultas de búsqueda de la misma manera que en las búsqueda
 
     curl "http://localhost:8080/api/v2/documents/all?q=*:*"
 
-Especificación del Número de Registros a Obtener
+Especificación del Número de Resultados a Obtener
 --------------------------------------------------
 
-Puede cambiar el número de registros a obtener en cada scroll.
+Puede cambiar el número de resultados a obtener en cada scroll.
 
 ::
 
@@ -256,7 +256,7 @@ Campos incluidos por defecto:
 .. note::
    ``content`` (texto completo) no está incluido por defecto.
    Se emite si se agrega tanto a ``query.additional.scroll.response.fields`` como a
-   ``query.additional.api.response.fields`` (consulte Configuración de Campos de Respuesta).
+   ``query.additional.api.response.fields`` (consulte "Configuración de Campos de Respuesta").
 
 Ejemplos de Procesamiento de Datos
 ====================================

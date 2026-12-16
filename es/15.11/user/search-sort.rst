@@ -1,10 +1,10 @@
-========================
-Búsqueda con ordenamiento
-========================
+=========================
+Búsqueda con ordenación
+=========================
 
 Puede ordenar los resultados de búsqueda especificando campos como la fecha de búsqueda.
 
-Campos de ordenamiento
+Campos de ordenación
 ----------------------
 
 Por defecto, puede ordenar especificando los siguientes campos:
@@ -31,15 +31,15 @@ Por defecto, puede ordenar especificando los siguientes campos:
    * - favorite_count
      - Número de veces que el documento se agregó a favoritos
 
-Tabla: Lista de campos de ordenamiento
+Tabla: Lista de campos de ordenación
 
 
-También puede agregar sus propios campos como objetivos de ordenamiento. Para hacerlo, especifique en ``query.additional.sort.fields`` de ``fess_config.properties`` los nombres de los campos que desea usar como objetivos de ordenamiento, separados por comas (el valor inicial está vacío). Los campos especificados aquí se agregan a los campos estándar mencionados anteriormente y quedan disponibles para el ordenamiento. Tenga en cuenta que el campo que se utilice como objetivo de ordenamiento debe estar registrado previamente en el índice.
+También puede agregar sus propios campos como objetivos de ordenación. Para hacerlo, especifique en ``query.additional.sort.fields`` de ``fess_config.properties`` los nombres de los campos que desea usar como objetivos de ordenación, separados por comas (el valor inicial está vacío). Los campos especificados aquí se agregan a los campos estándar mencionados anteriormente y quedan disponibles para la ordenación. Tenga en cuenta que el campo que se utilice como objetivo de ordenación debe estar registrado previamente en el índice.
 
 Cómo utilizar
 -------------
 
-Puede seleccionar condiciones de ordenamiento en el momento de la búsqueda. Las condiciones de ordenamiento se pueden seleccionar en el diálogo de opciones de búsqueda que se muestra al presionar el botón de opciones.
+Puede seleccionar condiciones de ordenación en el momento de la búsqueda. Las condiciones de ordenación se pueden seleccionar en el diálogo de opciones de búsqueda que se muestra al presionar el botón «Opciones».
 
 |image0|
 
@@ -66,8 +66,8 @@ Para ordenar por múltiples campos, especifíquelos separados por comas como se 
     fess sort:content_length.desc,last_modified
 
 .. note::
-   Especificar en ``sort:`` dentro de los términos de búsqueda un nombre de campo que no está en la lista de campos de ordenamiento, o un orden distinto de ``asc`` o ``desc``, no produce un error.
-   En su lugar, ``sort:`` no se trata como condición de ordenamiento, y la búsqueda se vuelve a ejecutar tratando los símbolos de todo el término de búsqueda (como ``:``) como caracteres normales.
+   Especificar en ``sort:`` dentro de los términos de búsqueda un nombre de campo que no está en la lista de campos de ordenación, o un orden distinto de ``asc`` o ``desc``, no produce un error.
+   En su lugar, ``sort:`` no se trata como condición de ordenación, y la búsqueda se vuelve a ejecutar tratando los símbolos de todo el término de búsqueda (como ``:``) como caracteres normales.
    Los resultados no se ordenan y, en la mayoría de los casos, no se encuentra ningún documento.
 
    Si se especifica el mismo valor en el parámetro ``sort`` de la API de búsqueda, se produce un error (400 Bad Request).

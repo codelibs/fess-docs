@@ -65,7 +65,7 @@ Funciones experimentales de esta versión
      - ``rag.chat.enabled=true``
      - :doc:`rag-chat`, :doc:`../api/api-chat`
 
-Un complemento que utilice la búsqueda semántica, como ``fess-webapp-multimodal``, utiliza una función experimental.
+Un plugin que utilice la búsqueda semántica, como ``fess-webapp-multimodal``, utiliza una función experimental.
 
 Registro al arrancar
 ======================

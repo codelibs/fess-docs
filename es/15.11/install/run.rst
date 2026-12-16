@@ -11,7 +11,7 @@ Esta página describe los procedimientos de inicio, detención y configuración 
 
 .. tip::
 
-   Antes del primer inicio, ejecute ``bin/fess-setup init`` para establecer en ``fess_config.properties`` la contraseña inicial del usuario ``admin`` y la clave de cifrado (``app.cipher.key``). Con la clave de cifrado incluida, |Fess| escribe una advertencia en ``fess.log`` al iniciarse. Consulte :doc:`fess-setup` y :doc:`security`.
+   Antes del primer inicio, ejecute ``bin/fess-setup init`` para establecer en ``fess_config.properties`` la contraseña inicial del usuario ``admin`` y la clave de cifrado (``app.cipher.key``). Si la clave de cifrado sigue siendo la incluida, |Fess| escribe una advertencia en ``fess.log`` al iniciarse. Consulte :doc:`fess-setup` y :doc:`security`.
 
 Métodos de Inicio
 ==================
@@ -155,8 +155,8 @@ Verificación del Inicio
 
 Verifique que |Fess| se haya iniciado normalmente.
 
-Verificación de Salud
----------------------
+Comprobación de Estado
+----------------------
 
 Acceda a la siguiente URL desde un navegador o usando el comando curl::
 
@@ -231,7 +231,7 @@ Cuenta de administrador predeterminada:
    **Nota Importante sobre Seguridad**
 
    La primera vez que inicie sesión con ``admin`` / ``admin``, se le pedirá que establezca una contraseña nueva, y la sesión no podrá hacer nada más hasta que la cambie (consulte :doc:`security`).
-   Si estableció otra contraseña inicial con ``bin/fess-setup init`` antes del primer arranque, inicie sesión con ella.
+   Si estableció otra contraseña inicial con ``bin/fess-setup init`` antes del primer inicio, inicie sesión con ella.
 
 Configuración Inicial
 =====================
@@ -307,7 +307,7 @@ Si va a operar en un entorno de producción, considere también las siguientes c
 Configuración Principal mediante Variables de Entorno
 ------------------------------------------------------
 
-La configuración del número de puerto, el tamaño del montón JVM y la URL de conexión a OpenSearch puede modificarse mediante variables de entorno. Edite ``bin/fess.in.sh`` para la edición ZIP, ``/etc/sysconfig/fess`` para la edición RPM y ``/etc/default/fess`` para la edición DEB. Es necesario reiniciar |Fess| tras realizar cambios.
+La configuración del número de puerto, el tamaño del heap de JVM y la URL de conexión a OpenSearch puede modificarse mediante variables de entorno. Edite ``bin/fess.in.sh`` para la versión ZIP, ``/etc/sysconfig/fess`` para la versión RPM y ``/etc/default/fess`` para la versión DEB. Es necesario reiniciar |Fess| tras realizar cambios.
 
 .. list-table::
    :header-rows: 1
@@ -321,22 +321,22 @@ La configuración del número de puerto, el tamaño del montón JVM y la URL de 
      - Puerto HTTP en el que |Fess| escucha.
    * - ``FESS_HEAP_SIZE``
      - (sin definir)
-     - Tamaño del montón JVM. Establece el mismo valor para el mínimo y el máximo. Cuando no está definido, se utiliza un mínimo de ``256m`` y un máximo de ``2g`` (la edición ZIP para Windows utiliza un máximo de ``1g``); la edición RPM/DEB utiliza ``512m``.
+     - Tamaño del heap de JVM. Establece el mismo valor para el mínimo y el máximo. Cuando no está definido, se utiliza un mínimo de ``256m`` y un máximo de ``2g`` (la versión ZIP para Windows utiliza un máximo de ``1g``); la versión RPM/DEB utiliza ``512m``.
    * - ``SEARCH_ENGINE_HTTP_URL``
      - ``http://localhost:9200``
-     - URL del OpenSearch al que conectarse. En la versión ZIP, ``bin/fess.in.sh`` establece este valor de forma predeterminada. Exporte la variable, o edite ``bin/fess.in.sh``, cuando OpenSearch se ejecute en un puerto o host diferente. La edición RPM/DEB lo establece en el archivo de entorno del paquete.
+     - URL del OpenSearch al que conectarse. En la versión ZIP, ``bin/fess.in.sh`` establece este valor de forma predeterminada. Exporte la variable, o edite ``bin/fess.in.sh``, cuando OpenSearch se ejecute en un puerto o host diferente. La versión RPM/DEB lo establece en el archivo de entorno del paquete.
    * - ``FESS_LOG_LEVEL``
      - ``warn``
      - Nivel de registro de |Fess|.
    * - ``FESS_HEAP_NEWSIZE``
      - (sin definir)
-     - Tamaño de la generación joven del montón JVM (``-Xmn``), por ejemplo ``256m``. Si no está definido, la JVM lo decide.
+     - Tamaño de la generación joven del heap de JVM (``-Xmn``), por ejemplo ``256m``. Si no está definido, la JVM lo decide.
    * - ``FESS_TEMP_PATH``
-     - ``temp`` en el directorio de |Fess| (edición RPM/DEB: ``/var/tmp/fess``)
+     - ``temp`` en el directorio de |Fess| (versión RPM/DEB: ``/var/tmp/fess``)
      - Directorio de archivos temporales, incluido el directorio de trabajo del Tomcat integrado. El usuario que ejecuta |Fess| debe poder escribir en él.
    * - ``FESS_CONF_PATH``
-     - (sin definir) (edición RPM/DEB: ``/etc/fess``)
-     - Directorio que contiene los archivos de configuración. ``bin/fess`` lo coloca al principio del classpath y se lo pasa a |Fess| como ``-Dfess.conf.path``. De los archivos como ``tomcat_config.properties`` de ``lib/classes``, tiene prioridad el de este directorio. Sin embargo, en la edición ZIP la aplicación web lee primero los archivos de ``app/WEB-INF/classes``, por lo que un ``fess_config.properties`` colocado en este directorio no sobrescribe los valores del ``fess_config.properties`` de ``app/WEB-INF/classes`` (los procesos hijos, como el rastreador, leen este directorio antes que ``WEB-INF/classes``). En la edición ZIP, edite el archivo de ``app/WEB-INF/classes`` para modificar ``fess_config.properties``. La edición RPM/DEB no incluye ``fess_config.properties`` en ``app/WEB-INF/classes`` y utiliza únicamente el de ``/etc/fess``.
+     - (sin definir) (versión RPM/DEB: ``/etc/fess``)
+     - Directorio que contiene los archivos de configuración. ``bin/fess`` lo coloca al principio del classpath y se lo pasa a |Fess| como ``-Dfess.conf.path``. De los archivos como ``tomcat_config.properties`` de ``lib/classes``, tiene prioridad el de este directorio. Sin embargo, en la versión ZIP la aplicación web lee primero los archivos de ``app/WEB-INF/classes``, por lo que un ``fess_config.properties`` colocado en este directorio no sobrescribe los valores del ``fess_config.properties`` de ``app/WEB-INF/classes`` (los procesos hijos, como el rastreador, leen este directorio antes que ``WEB-INF/classes``). En la versión ZIP, edite el archivo de ``app/WEB-INF/classes`` para modificar ``fess_config.properties``. La versión RPM/DEB no incluye ``fess_config.properties`` en ``app/WEB-INF/classes`` y utiliza únicamente el de ``/etc/fess``.
    * - ``FESS_USE_IPV4``
      - (sin definir)
      - Con cualquier valor no vacío, la JVM utiliza solo la pila IPv4 (``-Djava.net.preferIPv4Stack=true``).
@@ -346,11 +346,11 @@ La configuración del número de puerto, el tamaño del montón JVM y la URL de 
 
 .. note::
 
-   Las variables de entorno que lee el archivo ``bin\fess.in.bat`` de la edición ZIP para Windows son, de las de la tabla,
+   Las variables de entorno que lee el archivo ``bin\fess.in.bat`` de la versión ZIP para Windows son, de las de la tabla,
    ``FESS_HEAP_SIZE``, ``FESS_HEAP_NEWSIZE``, ``FESS_USE_IPV4`` y ``FESS_USE_GC_LOGGING``,
    además de las siguientes variables que no figuran en la tabla.
 
-   - ``FESS_MIN_MEM``, ``FESS_MAX_MEM``: especifican por separado el tamaño mínimo y máximo del montón (se ignoran si se define ``FESS_HEAP_SIZE``).
+   - ``FESS_MIN_MEM``, ``FESS_MAX_MEM``: especifican por separado el tamaño mínimo y máximo del heap (se ignoran si se define ``FESS_HEAP_SIZE``).
    - ``FESS_DIRECT_SIZE``: límite de la memoria directa (``-XX:MaxDirectMemorySize``).
    - ``FESS_DICTIONARY_PATH``: directorio de diccionarios de OpenSearch, que debe coincidir con su ``configsync.config_path``. ``dictionary/`` designa el directorio ``config\dictionary`` de ese OpenSearch y es el valor que ``bin\fess.in.bat`` establece cuando la variable no está definida y ``opensearch\`` contiene exactamente un OpenSearch instalado con ``bin\fess-setup``.
    - ``FESS_PROXY_HOST``, ``FESS_PROXY_PORT``, ``FESS_NON_PROXY_HOSTS``: configuración del proxy.
@@ -495,10 +495,10 @@ Si no Inicia
 
    Si el puerto 8080 ya está en uso, cambie el número de puerto:
 
-   - Edición ZIP: cambie ``FESS_PORT`` en ``bin/fess.in.sh``
-   - Edición ZIP (Windows): edite ``-Dfess.port=8080`` directamente en ``bin\fess.in.bat``
-   - Edición RPM: cambie ``FESS_PORT`` en ``/etc/sysconfig/fess``
-   - Edición DEB: cambie ``FESS_PORT`` en ``/etc/default/fess``
+   - Versión ZIP: cambie ``FESS_PORT`` en ``bin/fess.in.sh``
+   - Versión ZIP (Windows): edite ``-Dfess.port=8080`` directamente en ``bin\fess.in.bat``
+   - Versión RPM: cambie ``FESS_PORT`` en ``/etc/sysconfig/fess``
+   - Versión DEB: cambie ``FESS_PORT`` en ``/etc/default/fess``
 
 3. **Verificar registros**
 

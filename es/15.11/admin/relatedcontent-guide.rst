@@ -34,7 +34,7 @@ Parámetros de configuración
 Término de búsqueda
 :::::::::::::::::::
 
-Especifique el término de búsqueda que desea coincidir con la consulta de búsqueda.
+Especifique el término de búsqueda que desea hacer coincidir con la consulta de búsqueda.
 
 Contenido
 :::::::::

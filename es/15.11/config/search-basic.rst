@@ -15,7 +15,7 @@ Comportamiento predeterminado
 ------------------------------
 
 El valor predeterminado de ``query.track.total.hits`` es ``10000``.
-Por ello, cuando los resultados de búsqueda superan los 10,000 elementos, la pantalla de resultados muestra el número de resultados como "más de 10.000".
+Por ello, cuando los resultados de búsqueda superan los 10.000 elementos, la pantalla de resultados muestra el número de resultados como "más de 10.000".
 Esta es la configuración predeterminada que limita a ``query.track.total.hits`` el umbral hasta el que OpenSearch cuenta el total exacto de coincidencias, con el fin de reducir el impacto en el rendimiento en búsquedas de gran escala.
 
 Ejemplo de búsqueda
@@ -33,8 +33,8 @@ Para mostrar el número exacto de coincidencias hasta un valor superior, cambie 
 
     query.track.total.hits=100000
 
-Con el ejemplo anterior se pueden obtener hasta 100,000 coincidencias exactas.
-El umbral a partir del cual la visualización pasa a mostrar "Aproximadamente N o más" también cambia de forma acorde al valor configurado.
+Con el ejemplo anterior se pueden obtener hasta 100.000 coincidencias exactas.
+El umbral a partir del cual la visualización pasa a mostrar "más de N" también cambia de forma acorde al valor configurado.
 Sin embargo, configurar un valor demasiado grande puede afectar al rendimiento.
 
 .. warning::
@@ -133,11 +133,11 @@ De forma predeterminada, para palabras clave de 4 o más caracteres, se ejecuta 
 
 Puede especificar la distancia de edición agregando un número después de ``~``.
 
-Ordenamiento de resultados de búsqueda
+Ordenación de resultados de búsqueda
 =======================================
 
 Por defecto, los resultados de búsqueda se ordenan por relevancia.
-Puede especificar los siguientes criterios de ordenamiento en la configuración de la pantalla de administración o mediante parámetros de API.
+Puede especificar los siguientes criterios de ordenación en la configuración de la pantalla de administración o mediante parámetros de API.
 
 - Por relevancia (``score``, predeterminado)
 - Por fecha de actualización (``last_modified``)
@@ -147,7 +147,7 @@ Puede especificar los siguientes criterios de ordenamiento en la configuración 
 - Por número de clics (``click_count``)
 - Por número de favoritos (``favorite_count``)
 
-Los campos de ordenamiento adicionales se pueden añadir mediante ``query.additional.sort.fields`` en ``fess_config.properties``.
+Los campos de ordenación adicionales se pueden añadir mediante ``query.additional.sort.fields`` en ``fess_config.properties``.
 
 Búsqueda por facetas
 ====================
@@ -243,14 +243,14 @@ La búsqueda es lenta
 --------------------
 
 1. Verifique el tamaño de la memoria heap de OpenSearch.
-2. Optimice el número de fragmentos (shards) y réplicas del índice.
+2. Optimice el número de shards y réplicas del índice.
 3. Verifique la complejidad de la consulta de búsqueda.
 4. Verifique los recursos de hardware (CPU, memoria, E/S de disco).
 
 Se muestran resultados de baja relevancia
 ------------------------------------------
 
-1. Ajuste la configuración de impulso (boost) (``query.boost.title``, ``query.boost.content``, etc.).
+1. Ajuste la configuración de boost (``query.boost.title``, ``query.boost.content``, etc.).
 2. Revise la configuración de búsqueda difusa.
 3. Verifique la configuración del analizador (Analyzer).
 4. Si es necesario, consulte con el soporte comercial.

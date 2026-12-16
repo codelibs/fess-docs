@@ -63,7 +63,7 @@ consulte primero esta tabla.
      - ``en/stopwords.txt``
      - ``content`` y ``title``
      - Al indexar y al buscar
-   * - Sobrescritura de stemmer
+   * - Anulación de Stemmer
      - ``en/stemmer_override.txt``
      - ``content`` y ``title``
      - Al indexar y al buscar
@@ -128,7 +128,7 @@ por lo que no depende de cómo Kuromoji segmente una palabra. Registrar una
 palabra compuesta japonesa en el diccionario de usuario de Kuromoji y volver a
 rastrear no cambia, por tanto, lo que devuelve una búsqueda contra ``content``.
 El registro se refleja en ``content_ja``, que se añade a la consulta según el
-idioma de la petición.
+idioma de la solicitud.
 
 Kuromoji
 ========

@@ -33,7 +33,9 @@ Asegúrese de cambiar la contraseña de administrador predeterminada (``admin`` 
 
 .. note::
 
-   Cuando un usuario local inicia sesión con una contraseña incluida en ``password.invalid.admin.passwords`` (``admin`` de forma predeterminada), la sesión solo puede cambiar la contraseña hasta que se cambie. La pantalla de administración y las demás páginas se redirigen a la pantalla de cambio de contraseña, y ``/api/v2`` responde ``403 password_change_required`` (consulte :ref:`api-password-change-required`). Las API web que proporcionan los plugins (como ``/api/v1``, ``/json``, ``/suggest`` y ``/mcp``) también responden a una sesión así con ``403 password_change_required``. Las solicitudes sin sesión, como las llamadas a la API de administración y otras que solo usan un token de acceso, no se ven afectadas. Los usuarios de LDAP y SSO no se ven afectados. Un ``password.invalid.admin.passwords`` vacío desactiva la comprobación. Si un script usa una sesión iniciada con la contraseña inicial, cambie antes la contraseña. En una instalación nueva, también puede definir otra contraseña inicial con ``bin/fess-setup init`` o ``index.user.initial_password`` antes del primer inicio.
+   Cuando un usuario local inicia sesión con una contraseña incluida en ``password.invalid.admin.passwords`` (``admin`` de forma predeterminada), la sesión solo puede cambiar la contraseña hasta que se cambie. La pantalla de administración y las demás páginas se redirigen a la pantalla de cambio de contraseña, y ``/api/v2`` responde ``403 password_change_required`` (consulte :ref:`api-password-change-required`). Las API web que proporcionan los plugins (como ``/api/v1``, ``/json``, ``/suggest`` y ``/mcp``) también responden a una sesión así con ``403 password_change_required``. Las solicitudes sin sesión, como las llamadas a la API REST de administración y otras que solo usan un token de acceso, no se ven afectadas. Los usuarios de LDAP y SSO no se ven afectados. Un ``password.invalid.admin.passwords`` vacío desactiva la comprobación. Si un script usa una sesión iniciada con la contraseña inicial, cambie antes la contraseña. En una instalación nueva, también puede definir otra contraseña inicial con ``bin/fess-setup init`` o ``index.user.initial_password`` antes del primer inicio.
+
+**Política de contraseñas recomendada:**
 
 |Fess| ofrece una función integrada que aplica los requisitos de longitud mínima/máxima y de tipos de caracteres de la contraseña. Configure las siguientes propiedades en ``fess_config.properties`` (los valores predeterminados se indican entre paréntesis):
 
@@ -210,7 +212,7 @@ Cualquier otro rol se puede crear libremente desde la pantalla de administració
 
 .. warning::
 
-   Los roles ``admin-*`` permiten repartir las pantallas de administración de uso diario entre varios operadores, pero no constituyen un límite de privilegios. Un usuario con ``admin-user`` puede asignar cualquier rol existente, incluido el rol de administrador, a cualquier usuario; ``admin-accesstoken`` puede emitir un token de acceso con el permiso ``Radmin-api``, que concede acceso a toda la Admin API; ``admin-scheduler`` puede ejecutar trabajos de script en el servidor, y ``admin-plugin`` puede instalar plugins. Trate cada rol ``admin-*`` como equivalente al rol de administrador (``authentication.admin.roles``, valor predeterminado ``admin``) y concédalo únicamente a operadores de confianza.
+   Los roles ``admin-*`` permiten repartir las pantallas de administración de uso diario entre varios operadores, pero no constituyen un límite de privilegios. Un usuario con ``admin-user`` puede asignar cualquier rol existente, incluido el rol de administrador, a cualquier usuario; ``admin-accesstoken`` puede emitir un token de acceso con el permiso ``Radmin-api``, que concede acceso a toda la API REST de administración; ``admin-scheduler`` puede ejecutar trabajos de script en el servidor, y ``admin-plugin`` puede instalar plugins. Trate cada rol ``admin-*`` como equivalente al rol de administrador (``authentication.admin.roles``, valor predeterminado ``admin``) y concédalo únicamente a operadores de confianza.
 
 Siguiendo el principio de mínimo privilegio, otorgue el rol de administrador (``admin``) únicamente a los usuarios que realizan tareas administrativas y no lo otorgue a los usuarios de búsqueda en general.
 
@@ -266,10 +268,10 @@ Cada registro de auditoría es una línea de campos ``key:value`` separados por 
      - se actualizan los permisos de un usuario LDAP.
    * - ``REGISTER_PASSKEY``
      - ``user``, ``target``, ``credentialId``
-     - se registra una llave de acceso.
+     - se registra una passkey.
    * - ``DELETE_PASSKEY``
      - ``user``, ``target``, ``credentialId``
-     - se elimina una llave de acceso: por el usuario, o por un administrador en la pantalla de administración de usuarios. Cuando un administrador establece una nueva contraseña para un usuario, se eliminan todas las llaves de acceso de ese usuario y se escribe un registro por cada llave.
+     - se elimina una passkey: por el usuario, o por un administrador en la pantalla de administración de usuarios. Cuando un administrador establece una nueva contraseña para un usuario, se eliminan todas las passkeys de ese usuario y se escribe un registro por cada passkey.
    * - ``SCRIPT_EXECUTION``
      - ``scriptType``, ``source``, ``user``, ``result``, ``script``
      - se ejecuta un script. Consulte :doc:`../config/scripting-overview`.
@@ -277,7 +279,7 @@ Cada registro de auditoría es una línea de campos ``key:value`` separados por 
 - ``LOGIN_FAILURE``: ``user`` es el nombre de usuario escrito y ``class`` es el tipo de credencial. Cuando un autenticador SSO rechaza un inicio de sesión con una excepción, no se ha resuelto ninguna credencial, por lo que el registro no contiene ``user`` ni ``class`` y no se escribe nada de la excepción.
 - ``ACCESS``: ``user`` es el usuario que ha iniciado sesión cuando la solicitud lleva una sesión. Cuando se llama a la API REST de administración solo con un token de acceso y sin sesión, es el nombre del token de acceso (el token en sí nunca se escribe; ``-`` cuando no se puede obtener el nombre). ``user`` de ``ACCESS_DENIED`` sigue la misma regla. ``method`` es el método HTTP. ``id`` es el valor del parámetro de solicitud ``id`` y solo se escribe cuando la solicitud lo incluye (no se lee en una solicitud de carga de archivos). No se escribe ningún otro parámetro de la solicitud, porque los formularios de administración contienen contraseñas y claves.
 - ``ACCESS_DENIED``: en una solicitud rechazada a la API REST de administración, solo se escribe la ruta de la solicitud. No se registra ni el token de acceso ni el parámetro que lo transportaba.
-- ``REGISTER_PASSKEY`` y ``DELETE_PASSKEY``: ``user`` es el usuario que realizó la operación y ``target`` es el nombre del usuario propietario de la llave de acceso. ``credentialId`` son los primeros 8 caracteres del ID de la credencial, seguidos de ``...`` cuando es más largo. La clave de la llave de acceso nunca se escribe.
+- ``REGISTER_PASSKEY`` y ``DELETE_PASSKEY``: ``user`` es el usuario que realizó la operación y ``target`` es el nombre del usuario propietario de la passkey. ``credentialId`` son los primeros 8 caracteres del ID de la credencial, seguidos de ``...`` cuando es más largo. La clave de la passkey nunca se escribe.
 - ``UPDATE_PASSWORD``: ``user`` es el usuario que cambió la contraseña y ``target`` es el nombre del usuario cuya contraseña se cambió. La contraseña y su hash nunca se escriben, y un cambio rechazado no escribe nada.
 - ``SESSION_END``: ``user`` es el usuario cuya sesión terminó y ``reason`` es el motivo. ``password_changed``: la contraseña del usuario se cambió después de abrirse la sesión. ``permissions_changed``: los roles o los grupos del usuario local se cambiaron después de abrirse la sesión (al editar el usuario, o al eliminar un rol o un grupo que el usuario tenía). ``user_not_found``: el documento del usuario local ya no existe, por ejemplo porque el usuario se eliminó o se renombró. ``idp_session_ended``: el proveedor de identidad (IdP) finalizó su sesión (el ``SessionNotOnOrAfter`` de SAML, consulte :doc:`../config/sso-saml`, o el back-channel logout de OpenID Connect, consulte :doc:`../config/sso-oidc`).
 
@@ -299,17 +301,17 @@ Aplique periódicamente actualizaciones de seguridad de |Fess| y OpenSearch.
 Protección de Datos
 ====================
 
-Cifrado de Respaldos
----------------------
+Cifrado de Copias de Seguridad
+------------------------------
 
-Los datos de respaldo pueden contener información confidencial. Cifre y almacene los archivos de respaldo.
+Los datos de copia de seguridad pueden contener información confidencial. Cifre y almacene los archivos de copia de seguridad.
 
-Ejemplo de respaldo cifrado::
+Ejemplo de copia de seguridad cifrada::
 
     $ tar czf fess-backup.tar.gz /etc/fess
     $ gpg --symmetric --cipher-algo AES256 fess-backup.tar.gz
 
-El directorio de datos de un OpenSearch en ejecución (``/var/lib/opensearch``) no se puede respaldar de forma consistente copiando archivos. Para los datos de los índices, utilice la `función de instantáneas de OpenSearch <https://docs.opensearch.org/latest/tuning-your-cluster/availability-and-recovery/snapshots/index/>`__. Los datos de configuración de |Fess| se pueden descargar desde la página de copia de seguridad de la pantalla de administración (consulte :doc:`../admin/backup-guide`).
+El directorio de datos de un OpenSearch en ejecución (``/var/lib/opensearch``) no admite una copia de seguridad consistente mediante la copia de archivos. Para los datos de los índices, utilice la `función de instantáneas de OpenSearch <https://docs.opensearch.org/latest/tuning-your-cluster/availability-and-recovery/snapshots/index/>`__. Los datos de configuración de |Fess| se pueden descargar desde la página de copia de seguridad de la pantalla de administración (consulte :doc:`../admin/backup-guide`).
 
 Mejores Prácticas de Seguridad
 ===============================
@@ -379,11 +381,11 @@ Monitoreo y Registros
 - [ ] Período de retención de registros configurado
 - [ ] Sistema de monitoreo de registros implementado (si es posible)
 
-Respaldo y Recuperación
-------------------------
+Copia de Seguridad y Recuperación
+---------------------------------
 
-- [ ] Programación periódica de respaldos configurada
-- [ ] Datos de respaldo cifrados
+- [ ] Programación periódica de copias de seguridad configurada
+- [ ] Datos de copia de seguridad cifrados
 - [ ] Procedimientos de restauración validados
 
 Gestión de Actualizaciones y Parches

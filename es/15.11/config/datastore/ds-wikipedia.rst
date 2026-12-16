@@ -44,14 +44,14 @@ Requisitos Previos
 Instalación del Plugin
 ----------------------
 
-Instale desde "Sistema" -> "Plugins" en la pantalla de administración, o ejecute ``bin/fess-setup install plugin fess-ds-wikipedia``
+Instale desde "Sistema" -> "Plugin" en la pantalla de administración, o ejecute ``bin/fess-setup install plugin fess-ds-wikipedia``
 y reinicie |Fess|.
 Consulte :doc:`../../admin/plugin-guide` para más detalles.
 
 Método de Configuración
 =======================
 
-Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración Básica
 --------------------
@@ -367,7 +367,7 @@ No se puede leer el volcado
 
 1. Compruebe que la URL o la ruta son correctas (la fecha de un volcado de CirrusSearch puede haberse eliminado del servidor)
 2. En una URL de directorio, compruebe que termina en ``/`` y que los archivos que contiene terminan en ``.json.bz2`` o ``.json``
-3. Revise el log para ver el error exacto
+3. Revise el registro para ver el error exacto
 
 Información de Referencia
 =========================

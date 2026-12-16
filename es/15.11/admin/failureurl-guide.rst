@@ -49,8 +49,8 @@ El botón [Descargar CSV] de la lista descarga en un archivo CSV las URL de fall
 - La codificación de caracteres sigue "Codificación de archivo CSV" en [Sistema > General]; un archivo UTF-8 empieza con una marca de orden de bytes.
 - Para que una hoja de cálculo no ejecute un valor como fórmula, un valor que empiece por ``=``, ``+``, ``-``, ``@``, un tabulador o un retorno de carro lleva un ``'`` delante.
 
-Detalles de URL de fallo
-==========================
+Detalles de la URL de fallo
+===========================
 
 Los detalles de URL de fallo registran las excepciones que ocurrieron durante el rastreo.
 

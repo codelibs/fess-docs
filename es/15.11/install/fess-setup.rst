@@ -5,7 +5,7 @@ Comando fess-setup
 ``bin/fess-setup`` (``bin\fess-setup.bat`` en Windows) se incluye con el paquete ZIP de |Fess|.
 Instala lo que |Fess| necesita pero no incluye: OpenSearch con los plugins que requiere |Fess|,
 Node.js para los plugins de Playwright, los plugins de |Fess| y los temas. También informa sobre el estado
-de una instalación. También establece la contraseña inicial del usuario ``admin`` y la clave de cifrado (``init``).
+de una instalación y establece la contraseña inicial del usuario ``admin`` y la clave de cifrado (``init``).
 
 Ejecútelo desde el directorio de |Fess|. Sin argumentos, muestra la lista de comandos.
 

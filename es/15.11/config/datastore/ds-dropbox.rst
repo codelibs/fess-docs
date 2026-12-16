@@ -26,9 +26,9 @@ Requisitos Previos
 Instalación del Plugin
 ----------------------
 
-Instale desde la consola de administración en "Sistema" -> "Plugins":
+Instale desde la pantalla de administración en "Sistema" -> "Plugin":
 
-1. Descargue ``fess-ds-dropbox-X.X.X.jar`` de Maven Central
+1. Descargue ``fess-ds-dropbox-X.X.X.jar`` del `repositorio de CodeLibs <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-dropbox/>`__ (a partir de la versión 15.8.0 ya no está en Maven Central)
 2. Cargue e instale desde la pantalla de administración de plugins
 3. Reinicie |Fess|
 
@@ -37,7 +37,7 @@ O consulte :doc:`../../admin/plugin-guide` para más detalles.
 Método de Configuración
 =======================
 
-Configure desde la consola de administración en "Rastreador" -> "Almacén de Datos" -> "Crear Nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración Básica
 --------------------
@@ -50,7 +50,7 @@ Configuración Básica
      - Ejemplo de Configuración
    * - Nombre
      - Company Dropbox
-   * - Nombre del Manejador
+   * - Nombre del manejador
      - DropboxDataStore o DropboxPaperDataStore
    * - Habilitado
      - Activado
@@ -157,9 +157,9 @@ Campos disponibles:
    * - ``file.size``
      - Tamaño del archivo (bytes)
    * - ``file.client_modified``
-     - Fecha de ultima modificacion del lado del cliente
+     - Fecha de última modificación del lado del cliente
    * - ``file.server_modified``
-     - Fecha de ultima modificacion del lado del servidor
+     - Fecha de última modificación del lado del servidor
    * - ``file.roles``
      - Permisos de acceso del archivo
    * - ``file.id``
@@ -263,7 +263,7 @@ En la pestaña "Permissions", seleccione los permisos requeridos:
 - ``files.content.read`` - Lectura de contenido de archivos y documentos Paper
 - ``sharing.read`` - Lectura de información de uso compartido
 
-**Permisos adicionales requeridos para cuentas de equipo (``basic_plan=false``)**:
+**Permisos adicionales requeridos para cuentas de equipo (**\ ``basic_plan=false``\ **)**:
 
 - ``members.read`` - Lectura de la lista de miembros del equipo
 - Permisos de acceso a datos de equipo y espacios de equipo (necesarios para rastrear archivos por miembro y carpetas de equipo)
@@ -399,8 +399,8 @@ Para indexar únicamente tipos MIME específicos, especifique en el parámetro `
 las expresiones regulares de los tipos MIME permitidos, separadas por comas.
 
 .. note::
-   Los scripts del almacén de datos evalúan cada línea como una expresión independiente con el formato ``campo=expresion``.
-   Por ello, no es posible asignar múltiples campos en un bloque ``if`` de varias lineas.
+   Los scripts del almacén de datos evalúan cada línea como una expresión independiente con el formato ``campo=expresión``.
+   Por ello, no es posible asignar múltiples campos en un bloque ``if`` de varias líneas.
    El filtrado por tipo MIME debe realizarse mediante el parámetro ``supported_mimetypes``, no con scripts.
 
 Parámetros (solo PDF y archivos Word):
@@ -433,7 +433,7 @@ Errores de Autenticación
 **Verifique**:
 
 1. Verifique que el token de acceso se haya copiado correctamente
-2. Verifique que el token no haya expirado (use token de larga duración)
+2. Verifique que el token no haya expirado (utilice un token de larga duración)
 3. Verifique que los permisos requeridos estén otorgados en Dropbox App Console
 4. Verifique que la aplicación no esté desactivada
 
@@ -486,12 +486,12 @@ No Se Pueden Obtener Documentos Paper
 Cuando Hay un Gran Número de Archivos
 ---------------------------------------
 
-**Síntoma**: El rastreo toma mucho tiempo o se agota el tiempo
+**Síntoma**: El rastreo toma mucho tiempo o se agota el tiempo de espera
 
 **Solución**:
 
 1. Divida los almacenes de datos en múltiples (por unidad de carpeta, etc.)
-2. Distribuya la carga con configuración de programacion
+2. Distribuya la carga con configuración de programación
 3. En el plan Basic, tenga en cuenta los límites de tasa de API
 
 Permisos y Control de Acceso

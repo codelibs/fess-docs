@@ -23,7 +23,7 @@ Al importar la definición de dashboard incluida (``fess_log.ndjson``), se regis
 -  Clasificación de palabras clave de búsqueda con 0 resultados (``search-term-rank-of-no-results``)
 -  Número promedio de resultados de búsqueda (``hit-counts``)
 
-Además de estos, también puede construir su propio panel de monitoreo personalizado creando nuevos gráficos usando la función Visualize y añadiéndolos al dashboard.
+Además de estos, también puede construir su propio dashboard de monitoreo creando nuevos gráficos usando la función Visualize y añadiéndolos al dashboard.
 
 Configuración de Visualización de Datos mediante OpenSearch Dashboards
 =======================================================================
@@ -126,7 +126,7 @@ Creación de Visualizaciones
 2. Haga clic en el botón «Create visualization».
 3. Seleccione el tipo de visualización (gráfico de líneas, gráfico circular, gráfico de barras, etc.).
 4. Seleccione el patrón de índice creado ``fess_log*``.
-5. Configure las métricas y buckets (unidades de agregación) necesarios.
+5. Configure las métricas y cubos (unidades de agregación) necesarios.
 6. Haga clic en el botón «Save» para guardar la visualización.
 
 Creación de Dashboards
@@ -212,8 +212,8 @@ Si no se Muestran Datos
 
 - Verifique que OpenSearch se esté ejecutando correctamente.
 - Verifique que la configuración de ``opensearch.hosts`` en ``opensearch_dashboards.yml`` sea correcta.
-- Verifique que se estén ejecutando búsquedas en |Fess| y que se estén registrando los logs.
-- Verifique que el rango de tiempo en la parte superior derecha esté configurado para incluir el período en que se registraron los logs.
+- Verifique que se estén ejecutando búsquedas en |Fess| y que se estén generando registros.
+- Verifique que el rango de tiempo en la parte superior derecha esté configurado para incluir el período en que se generaron los registros.
 - Si la visualización de la hora está desfasada, verifique la configuración de ``dateFormat:tz``.
 
 Si se Producen Errores de Conexión

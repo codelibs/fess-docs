@@ -1,6 +1,6 @@
-====================
+======================
 Requisitos del Sistema
-====================
+======================
 
 Esta página describe los requisitos de hardware y software necesarios para ejecutar |Fess|.
 

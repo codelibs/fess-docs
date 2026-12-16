@@ -320,7 +320,7 @@ La Búsqueda es Lenta
 
        $ FESS_HEAP_SIZE=4g bin/fess
 
-   Si lo configura en ``bin/fess.in.sh``, escriba ``FESS_HEAP_SIZE=4g`` **antes** de la línea que establece el valor predeterminado de ``FESS_MIN_MEM`` (la línea que determina el tamaño del montón). Si lo añade al final del archivo, no tendrá efecto, porque el tamaño del montón ya se ha determinado en ese punto. En las ediciones RPM/DEB, configúrelo en ``/etc/sysconfig/fess`` (en la edición DEB, ``/etc/default/fess``).
+   Si lo configura en ``bin/fess.in.sh``, escriba ``FESS_HEAP_SIZE=4g`` **antes** de la línea que establece el valor predeterminado de ``FESS_MIN_MEM`` (la línea que determina el tamaño del heap). Si lo añade al final del archivo, no tendrá efecto, porque el tamaño del heap ya se ha determinado en ese punto. En las versiones RPM/DEB, configúrelo en ``/etc/sysconfig/fess`` (en la versión DEB, ``/etc/default/fess``).
 
    Ajuste también el tamaño del heap de OpenSearch::
 
@@ -406,7 +406,7 @@ Ocurren errores durante la búsqueda, o se devuelven resultados inesperados.
 
    .. warning::
 
-      Si elimina el índice, se perderán todos los datos de búsqueda. Asegúrese de hacer un respaldo.
+      Si elimina el índice, se perderán todos los datos de búsqueda. Asegúrese de hacer una copia de seguridad.
 
    ::
 
@@ -494,7 +494,7 @@ No se Puede Registrar como Servicio
 
 **Solución:**
 
-Use herramientas de terceros como NSSM para registrar como servicio de Windows.
+Use el ``bin\service.bat`` incluido para registrar |Fess| como servicio de Windows. No se necesita ninguna herramienta de terceros como NSSM.
 
 Para más detalles, consulte :doc:`install-windows`.
 

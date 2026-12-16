@@ -8,8 +8,8 @@ Descripción general
 El conector de Box proporciona la funcionalidad de obtener archivos del almacenamiento
 en la nube Box.com y registrarlos en el índice de |Fess|.
 
-Este conector se conecta a la empresa mediante JWT (Server Authentication) y rastreo
-recursivo de los archivos accesibles para cada usuario de la empresa suplantando su
+Este conector se conecta a la empresa mediante JWT (Server Authentication) y rastrea de
+forma recursiva los archivos accesibles para cada usuario de la empresa, suplantando su
 identidad (impersonation). Los usuarios a rastrear pueden acotarse mediante el
 parámetro ``filter_term``.
 
@@ -37,16 +37,16 @@ Método 1: Colocar el archivo JAR directamente
     # o
     cp fess-ds-box-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
 
-Método 2: Instalar desde la consola de administración
+Método 2: Instalar desde la pantalla de administración
 
-1. Abra "Sistema" -> "Plugins"
+1. Abra "Sistema" -> "Plugin"
 2. Cargue el archivo JAR
 3. Reinicie |Fess|
 
 Método de configuración
 =======================
 
-Configure desde la consola de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración básica
 --------------------
@@ -143,7 +143,7 @@ Parámetros de rastreo (opcionales)
      - Indica si se debe continuar el procesamiento cuando ocurre un error
    * - ``filter_term``
      - (ninguno)
-     - Condición de filtro para acotar los usuarios de la empresa a rastrear. Si no se específica, se incluyen todos los usuarios de la empresa.
+     - Condición de filtro para acotar los usuarios de la empresa a rastrear. Si no se especifica, se incluyen todos los usuarios de la empresa.
    * - ``fields``
      - (todos los campos)
      - Especificación de los campos a obtener desde la API de Box
@@ -172,7 +172,7 @@ Parámetros de conexión (opcionales)
      - Número de puerto del proxy HTTP
    * - ``refresh_token_interval``
      - ``3540``
-     - Intervalo de actualizacion del token (segundos). El valor predeterminado es 59 minutos.
+     - Intervalo de actualización del token (segundos). El valor predeterminado es 59 minutos.
 
 Configuración de script
 -----------------------
@@ -318,7 +318,7 @@ Configure en la pestaña "Configuration":
 **Advanced Features**:
 
 - Haga clic en "Generate a Public/Private Keypair"
-- Descargue el archivo JSON generado (importante!)
+- Descargue el archivo JSON generado (¡importante!)
 
 **App Access Level**:
 
@@ -484,7 +484,7 @@ Verifique que los saltos de línea de la clave privada estén correctamente conv
     # Formato correcto
     private_key=-----BEGIN ENCRYPTED PRIVATE KEY-----\nMIIFDj...\n-----END ENCRYPTED PRIVATE KEY-----\n
 
-    # Formato incorrecto (contiene saltos de linea reales)
+    # Formato incorrecto (contiene saltos de línea reales)
     private_key=-----BEGIN ENCRYPTED PRIVATE KEY-----
     MIIFDj...
     -----END ENCRYPTED PRIVATE KEY-----

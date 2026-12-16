@@ -119,19 +119,19 @@ Los elementos de ``response`` son los siguientes. Todos los campos son obligator
      - Array de configuraciones regionales disponibles.
    * - ``ui_locale``
      - string
-     - El idioma de visualización de la pantalla de búsqueda como etiqueta BCP 47 (por ejemplo, ``ja`` o ``pt-BR``). Se determina a partir del parámetro de solicitud ``browser_lang`` (una vez indicado, se recuerda en la sesión), después de la sesión y después del encabezado ``Accept-Language``. Vacío cuando no se puede determinar. No es lo mismo que ``locales``, que enumera los idiomas de búsqueda. Sin parámetro de solicitud, sin sesión y sin encabezado ``Accept-Language``, es la configuración regional predeterminada del servidor.
+     - El idioma de visualización de la pantalla de búsqueda como etiqueta BCP 47 (por ejemplo, ``ja`` o ``pt-BR``). Se determina en este orden: el parámetro de solicitud ``browser_lang`` (una vez indicado, se recuerda en la sesión), la sesión y el encabezado ``Accept-Language``. Vacío cuando no se puede determinar. No es lo mismo que ``locales``, que enumera los idiomas de búsqueda. Sin parámetro de solicitud, sin sesión y sin encabezado ``Accept-Language``, es la configuración regional predeterminada del servidor.
    * - ``default_label_values``
      - string[]
-     - Valores de etiqueta que la pantalla de búsqueda preselecciona. Para el usuario actual se toman de "Valor de etiqueta por defecto" en la página "General" de la pantalla de administración, incluidos los valores definidos por rol o grupo. Un array vacío cuando ``label_options`` está vacío. ``/api/v2/search`` no los aplica.
+     - Valores de etiqueta que la pantalla de búsqueda preselecciona. Para el usuario actual se toman de "Valor de etiqueta por defecto" en [Sistema > General] de la pantalla de administración, incluidos los valores definidos por rol o grupo. Un array vacío cuando ``label_options`` está vacío. ``/api/v2/search`` no los aplica.
    * - ``default_sort``
      - string
-     - Valor de ordenación que la pantalla de búsqueda preselecciona. Para el usuario actual se toma de "Valor de ordenación por defecto" en la misma página. Vacío cuando no se aplica ninguno. ``/api/v2/search`` no lo aplica.
+     - Valor de ordenación que la pantalla de búsqueda preselecciona. Para el usuario actual se toma de "Valor de ordenación por defecto" en [Sistema > General]. Vacío cuando no se aplica ninguno. ``/api/v2/search`` no lo aplica.
    * - ``theme``
      - object
      - Descriptor del tema activo. Consulte la tabla siguiente para más detalles.
    * - ``theme_settings``
      - object
-     - Contenido de "Configuración del tema" en Sistema > General de la interfaz de administración, como objeto plano de valores de texto por clave; ``{}`` si no hay nada configurado. Consulte ``theme_settings`` más abajo.
+     - Contenido de "Configuración del tema" en [Sistema > General] de la pantalla de administración, como objeto plano de valores de texto por clave; ``{}`` si no hay nada configurado. Consulte ``theme_settings`` más abajo.
    * - ``features``
      - object
      - Indicadores de características. Consulte la tabla siguiente para más detalles.
@@ -202,7 +202,7 @@ Las claves derivadas del manifiesto (``display_name`` / ``version`` / ``supporte
 theme_settings
 ~~~~~~~~~~~~~~
 
-Devuelve la configuración que un administrador introdujo en "Configuración del tema" de Sistema > General de la interfaz de administración (la propiedad del sistema ``theme.settings``), como objeto plano de valores de texto por clave. |Fess| no la interpreta: el tema activo define las claves y su significado. El objeto está vacío si no hay nada configurado.
+Devuelve la configuración que un administrador introdujo en "Configuración del tema" de [Sistema > General] de la pantalla de administración (la propiedad del sistema ``theme.settings``), como objeto plano de valores de texto por clave. |Fess| no la interpreta: el tema activo define las claves y su significado. El objeto está vacío si no hay nada configurado.
 
 .. code-block:: json
 
@@ -243,7 +243,7 @@ Todos los campos son obligatorios.
      - Si la API de documentos similares (``GET /api/v2/documents/{docId}/similar``) está activada (``api.search.similar``).
    * - ``collapse_type``
      - string
-     - Por qué se contraen los resultados de búsqueda (``result.collapsed``): ``none``, ``minhash`` (contenido similar) o ``host``.
+     - Criterio por el que se contraen los resultados de búsqueda (``result.collapsed``): ``none``, ``minhash`` (contenido similar) o ``host``.
    * - ``user_tag``
      - boolean
      - Si las etiquetas de usuario están habilitadas (``user.tag.enabled``): los endpoints de etiquetas (``/api/v2/tags``, ``/api/v2/documents/{docId}/tags``) responden y los resultados de búsqueda incluyen ``tags``.
@@ -285,7 +285,7 @@ Todos los campos son obligatorios.
      - URL resuelta de la guía de instalación. Cadena vacía si no se puede resolver.
    * - ``login_link``
      - boolean o string
-     - Indica si se debe mostrar el enlace de inicio de sesión ("Mostrar enlace de inicio de sesión" en la página "General" de la pantalla de administración). Si el enlace está habilitado y el inicio de sesión se hace mediante SSO (``sso_enabled`` más abajo es ``true``), en lugar de un booleano se devuelve la cadena ``"sso/"``, una URL relativa a la URL base de la página.
+     - Indica si se debe mostrar el enlace de inicio de sesión ("Mostrar enlace de inicio de sesión" en [Sistema > General] de la pantalla de administración). Si el enlace está habilitado y el inicio de sesión se hace mediante SSO (``sso_enabled`` más abajo es ``true``), en lugar de un booleano se devuelve la cadena ``"sso/"``, una URL relativa a la URL base de la página.
    * - ``sso_enabled``
      - boolean
      - ``true`` cuando ``sso.type`` está definido y el plugin ``fess-sso-*`` que lo atiende está instalado.
@@ -300,7 +300,7 @@ Todos los campos son obligatorios.
      - Si el resumen con IA (``POST /api/v2/search/summary``) está disponible: ``true`` cuando ``rag.summary.enabled`` es ``true`` y hay un LLM disponible. No depende de ``rag.chat.enabled`` (consulte :doc:`api-summary`).
    * - ``passkey_enabled``
      - boolean
-     - Si el inicio de sesión con llave de acceso (WebAuthn) está disponible: ``true`` cuando ``passkey.enabled`` es ``true`` y ``passkey.rp.id`` y ``passkey.origins`` contienen valores utilizables. Mientras es ``false``, todos los endpoints bajo ``/api/v2/auth/passkey`` responden ``404`` (consulte :doc:`../config/security-passkey`).
+     - Si el inicio de sesión con passkey (WebAuthn) está disponible: ``true`` cuando ``passkey.enabled`` es ``true`` y ``passkey.rp.id`` y ``passkey.origins`` contienen valores utilizables. Mientras es ``false``, todos los endpoints bajo ``/api/v2/auth/passkey`` responden ``404`` (consulte :doc:`../config/security-passkey`).
 
 sort_options
 ~~~~~~~~~~~~

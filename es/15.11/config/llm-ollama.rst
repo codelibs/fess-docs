@@ -151,7 +151,7 @@ Configuración recomendada (entorno de producción)
     # Configuración del modelo (usar modelo grande)
     rag.llm.ollama.model=llama3.3:70b
 
-    # Configuración de timeout (aumentar para modelos grandes)
+    # Configuración del tiempo de espera (aumentar para modelos grandes)
     rag.llm.ollama.timeout=120000
 
     # Control del número de solicitudes simultáneas
@@ -176,10 +176,10 @@ Todos los elementos de configuración disponibles para el cliente de Ollama. Tod
      - Nombre del modelo a usar (modelo descargado en Ollama)
      - ``gemma4:e4b``
    * - ``rag.llm.ollama.timeout``
-     - Timeout de respuesta (lectura) (milisegundos). Una solicitud que agota este timeout no se reintenta (consulte "Reintentos")
+     - Tiempo de espera de la respuesta (lectura) (milisegundos). Una solicitud que agota este tiempo de espera no se reintenta (consulte "Reintentos")
      - ``60000``
    * - ``rag.llm.ollama.availability.check.interval``
-     - Intervalo de verificación de disponibilidad (segundos). Si se especifica ``0`` o un valor menor, se deshabilita la verificación periódica de disponibilidad
+     - Intervalo de verificación de disponibilidad (segundos). Un valor de ``0`` o menor se ignora y se usa el valor predeterminado (la verificación no se puede deshabilitar con esta propiedad)
      - ``60``
    * - ``rag.llm.ollama.max.concurrent.requests``
      - Número máximo de solicitudes simultáneas
@@ -188,10 +188,10 @@ Todos los elementos de configuración disponibles para el cliente de Ollama. Tod
      - Número máximo de documentos relevantes en la evaluación
      - ``3``
    * - ``rag.llm.ollama.concurrency.wait.timeout``
-     - Timeout de espera para la obtención del permiso de control de concurrencia (milisegundos)
+     - Tiempo de espera para la obtención del permiso de control de concurrencia (milisegundos)
      - ``30000``
    * - ``rag.llm.ollama.connect.timeout``
-     - Timeout de conexión TCP (milisegundos). Se puede especificar de forma independiente a ``rag.llm.ollama.timeout``
+     - Tiempo de espera de conexión TCP (milisegundos). Se puede especificar de forma independiente a ``rag.llm.ollama.timeout``
      - ``5000``
    * - ``rag.llm.ollama.retry.max``
      - Número máximo de intentos por solicitud a Ollama, incluido el primero (consulte "Reintentos")
@@ -250,20 +250,20 @@ Antes del segundo intento, el cliente espera ``rag.llm.ollama.retry.base.delay.m
 
 Los siguientes fallos no se reintentan:
 
-- Un timeout de respuesta: Ollama aceptó la solicitud pero no respondió dentro de ``rag.llm.ollama.timeout``. Otro intento solo volvería a esperar el timeout completo
+- Un tiempo de espera de respuesta agotado: Ollama aceptó la solicitud pero no respondió dentro de ``rag.llm.ollama.timeout``. Otro intento solo volvería a esperar el tiempo de espera completo
 - Cualquier otro código de estado de error HTTP, como ``400`` o ``404``
 - Un error que Ollama notifica dentro de una respuesta en streaming
 
 Con los valores predeterminados (``retry.max`` ``3``, ``retry.base.delay.ms`` ``2000``, ``connect.timeout`` ``5000``, ``timeout`` ``60000``), las esperas entre intentos son de unos 2 y 4 segundos, por lo que una solicitud que sigue fallando se abandona tras:
 
 - Unos 6 segundos cuando se rechaza la conexión (3 intentos)
-- Unos 21 segundos cuando todos los intentos de conexión agotan el timeout (3 × 5 segundos más las esperas)
+- Unos 21 segundos cuando todos los intentos de conexión agotan el tiempo de espera de conexión (3 × 5 segundos más las esperas)
 - Unos 6 segundos más el tiempo que Ollama tarda en devolver cada error, con un código de estado HTTP reintentable (3 intentos)
-- 60 segundos con un timeout de respuesta (1 intento)
+- 60 segundos con un tiempo de espera de respuesta agotado (1 intento)
 
-Estos límites se aplican a cada solicitud a Ollama. Una pregunta en el modo de búsqueda IA envía varias solicitudes, por ejemplo para la determinación de intención y para la generación de la respuesta, y cada una tiene sus propios intentos y su propio timeout.
+Estos límites se aplican a cada solicitud a Ollama. Una pregunta en el modo de búsqueda IA envía varias solicitudes, por ejemplo para la determinación de intención y para la generación de la respuesta, y cada una tiene sus propios intentos y su propio tiempo de espera.
 
-Si un modelo responde lentamente, por ejemplo mientras todavía se está cargando para su primera solicitud, aumente ``rag.llm.ollama.timeout`` como en "Configuración recomendada (entorno de producción)". Aumentar ``rag.llm.ollama.retry.max`` no ayuda, porque un timeout de respuesta no se reintenta.
+Si un modelo responde lentamente, por ejemplo mientras todavía se está cargando para su primera solicitud, aumente ``rag.llm.ollama.timeout`` como en "Configuración recomendada (entorno de producción)". Aumentar ``rag.llm.ollama.retry.max`` no ayuda, porque un tiempo de espera de respuesta agotado no se reintenta.
 
 El cliente de embeddings de Ollama para la búsqueda semántica (``content_chunker.embedding.name=ollama``) reintenta de la misma manera. Su configuración es ``content_chunker.embedding.ollama.timeout``, ``content_chunker.embedding.ollama.retry.max`` y ``content_chunker.embedding.ollama.retry.base.delay.ms`` en ``system.properties``, con los mismos valores predeterminados (consulte :doc:`search-semantic`).
 
@@ -478,7 +478,7 @@ Para este tipo de modelos, use ``rag.llm.ollama.{promptType}.thinking.level``.
     # Configuración del nivel de pensamiento en la generación de resúmenes
     rag.llm.ollama.summary.thinking.level=medium
 
-Los valores que se pueden establecer en ``thinking.level`` son ``high`` / ``medium`` / ``low`` (sin distinción de mayúsculas y minúsculas). Si se especifica un valor no válido, se ignora y se emite un log de advertencia.
+Los valores que se pueden establecer en ``thinking.level`` son ``high`` / ``medium`` / ``low`` (sin distinción de mayúsculas y minúsculas). Si se especifica un valor no válido, se ignora y se registra una advertencia.
 
 .. note::
    Si tanto ``thinking.level`` (formato de cadena) como ``thinking.budget`` (formato booleano) están configurados, ``thinking.level`` tiene prioridad. Use ``thinking.level`` para modelos de la familia GPT-OSS y ``thinking.budget`` para otros modelos de pensamiento.
@@ -535,7 +535,7 @@ Puntos clave:
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` hace que el script de inicio obtenga automáticamente el JAR del plugin y lo coloque en ``app/WEB-INF/plugin/`` (ajuste la versión a la de su |Fess|)
 - ``-Dfess.config.rag.chat.enabled=true`` habilita el modo de búsqueda IA
 - ``-Dfess.config.rag.llm.ollama.api.url=...`` especifica la URL del servidor Ollama (dentro de la red de Docker Compose se resuelve por el nombre del servicio, como ``ollama01``)
-- El valor predeterminado del proveedor LLM (``rag.llm.name``) es ``ollama``, por lo que si solo se usa Ollama no es necesaria una especificación explícita. Si se cambia desde otro proveedor, agregue ``-Dfess.system.rag.llm.name=ollama`` a ``FESS_JAVA_OPTS`` o configúrelo después del inicio en la pantalla de administración "Sistema > General", sección RAG
+- El valor predeterminado del proveedor LLM (``rag.llm.name``) es ``ollama``, por lo que si solo se usa Ollama no es necesaria una especificación explícita. Si se cambia desde otro proveedor, agregue ``-Dfess.system.rag.llm.name=ollama`` a ``FESS_JAVA_OPTS`` o configúrelo después del inicio en la pantalla de administración "Sistema > General", sección "Búsqueda IA"
 - El bloque ``deploy.resources.reservations.devices`` es la configuración para usar GPU. Si no se usa GPU (ejecutando solo con CPU), elimine este bloque
 
 .. note::
@@ -581,7 +581,7 @@ El cliente de Ollama comparte la configuración de proxy HTTP común de |Fess|. 
 
 .. note::
    Como Ollama normalmente se ejecuta en local o dentro de la red interna, la configuración de proxy solo es necesaria en casos limitados (por ejemplo, cuando se usa un servidor Ollama remoto al que solo se puede llegar a través del proxy corporativo).
-   Esta configuración también afecta el acceso HTTP de todo |Fess|, incluido el crawler.
+   Esta configuración también afecta el acceso HTTP de todo |Fess|, incluido el rastreador.
 
 Guía de selección de modelos
 ============================
@@ -603,7 +603,7 @@ Guía para la selección de modelos según el propósito de uso.
    * - ``gemma4:e4b``
      - Pequeño-Medio
      - 8GB+
-     - Uso general equilibrado, soporte de thinking (predeterminado)
+     - Uso general equilibrado, compatible con el modo de pensamiento (predeterminado)
    * - ``mistral:7b``
      - Medio
      - 8GB+
@@ -649,7 +649,7 @@ Error de conexión
 Modelo no encontrado
 --------------------
 
-**Síntoma**: Se muestra en el log "Configured model not found"
+**Síntoma**: Se muestra en el registro "Configured model not found"
 
 **Solución**:
 
@@ -662,14 +662,14 @@ Modelo no encontrado
 
     ollama pull gemma4:e4b
 
-Timeout
--------
+Tiempo de espera agotado
+------------------------
 
-**Síntoma**: Las solicitudes tienen timeout
+**Síntoma**: Las solicitudes agotan el tiempo de espera
 
 **Solución**:
 
-1. Extender el tiempo de timeout::
+1. Aumentar el tiempo de espera::
 
     rag.llm.ollama.timeout=120000
 
@@ -678,7 +678,7 @@ Timeout
 Configuración de depuración
 ---------------------------
 
-Para investigar problemas, puede ajustar el nivel de log de |Fess| para obtener logs detallados relacionados con Ollama.
+Para investigar problemas, puede ajustar el nivel de registro de |Fess| para obtener registros detallados relacionados con Ollama.
 
 ``app/WEB-INF/classes/log4j2.xml``:
 

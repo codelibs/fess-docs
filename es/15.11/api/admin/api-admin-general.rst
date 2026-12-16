@@ -2,8 +2,8 @@
 API de General
 ==========================
 
-Descripción General
-===================
+Visión General
+==============
 
 La API de General es una API para gestionar la configuración general de |Fess|
 (configuración de todo el sistema). Puede obtener y actualizar configuraciones
@@ -139,7 +139,7 @@ Cuerpo de la Solicitud
 ~~~~~~~~~~~~~~~~~~~~~~
 
 Las actualizaciones se procesan como una actualización parcial (merge). El
-servidor carga la configuración actual y luego sobreescribe únicamente los
+servidor carga la configuración actual y luego sobrescribe únicamente los
 campos no nulos (no ``null``) incluidos en la solicitud. Los campos no
 incluidos en la solicitud, y los campos establecidos como ``null``, conservan
 sus valores existentes.
@@ -155,7 +155,7 @@ sus valores existentes.
    - ``csv_file_encoding``
 
    Si falta alguno de ellos, la solicitud falla la validación y la API devuelve HTTP 400
-   con ``status: 1`` y un ``message`` de error. Dado que el valor enviado sobreescribe la
+   con ``status: 1`` y un ``message`` de error. Dado que el valor enviado sobrescribe la
    configuración existente, para mantener un valor sin cambios primero recupérelo con
    ``GET`` y envíelo tal cual. Todos los demás campos son opcionales; los campos omitidos
    conservan sus valores existentes.
@@ -253,13 +253,13 @@ activación/desactivación se especifican como las cadenas ``"true"`` /
      - Si se requiere inicio de sesión para buscar
    * - ``login_link``
      - No
-     - Habilitar o deshabilitar la visualización del enlace de inicio de sesión en la pantalla de búsqueda
+     - Habilitar/deshabilitar la visualización del enlace de inicio de sesión en la pantalla de búsqueda
    * - ``thumbnail``
      - No
      - Habilitar/deshabilitar la generación de miniaturas
    * - ``result_collapsed``
      - No
-     - Por qué se contraen los resultados de búsqueda: ``none``, ``minhash`` o ``host``. ``true`` y ``on`` se leen como ``minhash`` y ``false`` como ``none``. Si ``search_engine.type`` es ``vanilla`` o ``aws``, indicar ``minhash`` (también ``true`` y ``on``) no produce un error, pero no se guarda y se mantiene la configuración actual. En esos casos, un ``minhash`` guardado se devuelve como ``none``
+     - Criterio por el que se contraen los resultados de búsqueda: ``none``, ``minhash`` o ``host``. ``true`` y ``on`` se leen como ``minhash`` y ``false`` como ``none``. Si ``search_engine.type`` es ``vanilla`` o ``aws``, indicar ``minhash`` (también ``true`` y ``on``) no produce un error, pero no se guarda y se mantiene la configuración actual. En esos casos, un ``minhash`` guardado se devuelve como ``none``
    * - ``ignore_failure_type``
      - No
      - Tipos de fallo de rastreo a ignorar
@@ -304,13 +304,13 @@ activación/desactivación se especifican como las cadenas ``"true"`` /
      - Habilitar/deshabilitar las sugerencias a partir de los documentos
    * - ``log_level``
      - No
-     - Nivel de registro del log del sistema
+     - Nivel de registro del sistema
    * - ``log_notification_enabled``
      - No
-     - Habilitar/deshabilitar la notificación de logs ERROR/WARN
+     - Habilitar/deshabilitar la notificación de registros ERROR/WARN
    * - ``log_notification_level``
      - No
-     - Nivel de notificación de logs
+     - Nivel de notificación de registros
    * - ``slack_webhook_urls``
      - No
      - URL de Slack Webhook para notificaciones
@@ -385,7 +385,7 @@ en la nube (S3 / GCS).
    * - ``storage_access_key`` / ``storage_secret_key``
      - Clave de acceso/clave secreta para la autenticación
    * - ``storage_bucket``
-     - Nombre del bucket
+     - Nombre del cubo
    * - ``storage_region``
      - Región de S3
    * - ``storage_project_id`` / ``storage_credentials_path``

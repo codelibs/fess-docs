@@ -1,12 +1,12 @@
-==================================
-Documentacion de Desarrollo de |Fess|
-==================================
+=====================================
+Documentación de Desarrollo de |Fess|
+=====================================
 
-Esta es la documentacion para el desarrollo de extensiones de |Fess|.
+Esta es la documentación para el desarrollo de extensiones de |Fess|.
 
 .. toctree::
    :maxdepth: 2
-   :caption: Vision General
+   :caption: Visión General
 
    overview
 
@@ -22,7 +22,7 @@ Esta es la documentacion para el desarrollo de extensiones de |Fess|.
 
 .. toctree::
    :maxdepth: 2
-   :caption: Personalizacion
+   :caption: Personalización
 
    theme-development
    theme-tutorial

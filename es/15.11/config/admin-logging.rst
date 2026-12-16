@@ -1,6 +1,6 @@
-========================
+=========================
 Configuración de Registro
-========================
+=========================
 
 Descripción General
 ===================
@@ -146,7 +146,7 @@ La forma más sencilla es cambiar desde la pantalla de administración.
 
 1. Inicie sesión en la pantalla de administración.
 2. Seleccione "General" del menú "Sistema".
-3. Seleccione el nivel deseado en "Nivel de Registro".
+3. Seleccione el nivel deseado en "Nivel de registro".
 4. Haga clic en el botón "Actualizar".
 
 .. note::
@@ -170,16 +170,16 @@ Ejemplos de Configuración Básica
 
 **Nivel de registro predeterminado:**
 
+En el ``log4j2.xml`` predeterminado, el nivel de registro se especifica mediante la variable ``${log.level}``.
+Esta variable se resuelve al inicio con el valor de ``-Dfess.log.level`` (``FESS_LOG_LEVEL``, por defecto ``warn``).
+
 ::
 
     <Logger name="org.codelibs" level="${log.level}"/>
 
-En el ``log4j2.xml`` predeterminado, el nivel de registro se especifica mediante la variable ``${log.level}``.
-Esta variable se resuelve al inicio con el valor de ``-Dfess.log.level`` (``FESS_LOG_LEVEL``, por defecto ``warn``).
+**Ejemplo: Cambiar al nivel DEBUG**
 
 También puede especificar un nivel directamente en lugar de usar la variable.
-
-**Ejemplo: Cambiar al nivel DEBUG**
 
 ::
 
@@ -223,10 +223,10 @@ Configuración de Registros del Rastreador
 
 Los registros del rastreador se generan de forma predeterminada en el nivel ``INFO``.
 
-Configuración desde el Planificador
+Configuración desde el Programador
 -------------------------------------
 
-1. Seleccione "Planificador" en el menú "Sistema" de la pantalla de administración.
+1. Seleccione "Programador" en el menú "Sistema" de la pantalla de administración.
 2. Abra el trabajo de rastreo objetivo (por ejemplo, Default Crawler).
 3. Cambie ``.logLevel("info")`` en el script al nivel deseado.
 
@@ -403,7 +403,7 @@ Número de documentos del índice y actualidad del rastreo
 
 Los registros y los resultados de los trabajos por sí solos pueden no revelar situaciones en las que se van perdiendo documentos del índice, como cuando un sitio devuelve errores en todas las solicitudes o cuando caducan los documentos.
 Esto se debe a que el trabajo de rastreo puede terminar con ``ok`` y a que la :doc:`Health API <../api/api-health>` indica el estado del clúster del motor de búsqueda (por ejemplo, ``GREEN``), no el contenido del índice.
-El ``Status`` del correo de notificación de fin de rastreo tampoco refleja los fallos de obtención de URL concretas (consulte «Correo de notificación» en :doc:`../admin/general-guide`).
+El ``Status`` del correo de notificación de fin de rastreo tampoco refleja los fallos de obtención de URL concretas (consulte "Correo de notificación" en :doc:`../admin/general-guide`).
 
 Verifique periódicamente con una supervisión externa los dos puntos siguientes.
 
@@ -493,11 +493,10 @@ Formato de registro predeterminado de |Fess|:
 
 Explicación de cada elemento:
 
-- ``%d{ISO8601}``: Marca de tiempo (formato ISO8601)
+- ``%d``: Marca de tiempo
 - ``[%t]``: Nombre del hilo
 - ``%-5p``: Nivel de registro (ancho de 5 caracteres, alineado a la izquierda)
-- ``%c``: Nombre del registrador (nombre del paquete)
-- ``%m``: Mensaje
+- ``%msg``: Mensaje
 - ``%n``: Salto de línea
 
 Ejemplos de Formato Personalizado
@@ -702,7 +701,7 @@ Aparecen Caracteres Corruptos en el Registro
 Información de Referencia
 ==========================
 
-- :doc:`admin-log-notification` - Configuración de notificaciones de log
+- :doc:`admin-log-notification` - Configuración de notificaciones de registros
 - :doc:`setup-memory` - Configuración de memoria
 - :doc:`crawler-advanced` - Configuración avanzada del rastreador
 - :doc:`admin-index-backup` - Copia de seguridad de índices

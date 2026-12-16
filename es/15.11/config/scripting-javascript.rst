@@ -38,7 +38,7 @@ compilar como expresión, se reinterpreta como un bloque de sentencias y se ejec
 un script válido.
 
 En los lugares donde cada línea se trata como una única expresión, como en los scripts
-de data store, no se puede usar un script formado por varias sentencias. En los lugares
+de almacén de datos, no se puede usar un script formado por varias sentencias. En los lugares
 donde se evalúa el script completo, como en los trabajos programados, puede usar
 libremente sentencias de varias líneas, declaraciones de variables ``let`` / ``const`` y
 estructuras de control.
@@ -72,16 +72,16 @@ estructuras de control.
 
    Esta es la única diferencia de la migración que no produce ningún error, ninguna línea de
    registro ni ningún síntoma más allá de un campo que se queda vacío en silencio: un mapeo de
-   data store cuyo script devuelve ``null`` simplemente no establece ese campo. Escriba cada
-   línea ``campo=expresion`` de un data store como una expresión pura sin punto y coma final, y
+   almacén de datos cuyo script devuelve ``null`` simplemente no establece ese campo. Escriba cada
+   línea ``campo=expresión`` de un almacén de datos como una expresión pura sin punto y coma final, y
    dé a todo script de trabajo programado un ``return`` explícito.
 
 Sintaxis básica
 ===============
 
-Una línea sin punto y coma final es a continuación una **expresión** y puede usarse en
-cualquier sitio, incluida una línea ``campo=expresion`` de un data store. Las declaraciones
-( ``let`` / ``const`` ), los bloques ``if`` y los bucles son **sentencias**: solo pueden
+En lo que sigue, una línea sin punto y coma final es una **expresión** y puede usarse en
+cualquier sitio, incluida una línea ``campo=expresión`` de un almacén de datos. Las declaraciones
+(``let`` / ``const``), los bloques ``if`` y los bucles son **sentencias**: solo pueden
 usarse allí donde se evalúa el script completo, como en un trabajo programado, y el script
 debe contener un ``return`` explícito para producir un valor. Consulte "Cómo se evalúan los
 scripts" más arriba.
@@ -108,21 +108,21 @@ Operaciones de cadenas
     const id = 123;
     const url = `https://example.com/doc/${id}`;
 
-    // Cadena multilinea (literal de plantilla)
+    // Cadena multilínea (literal de plantilla)
     const content = `
     This is a
     multi-line string
     `;
 
-    // Reemplazo (con expresion regular; ECMAScript 6 no tiene String#replaceAll)
+    // Reemplazo (con expresión regular; ECMAScript 6 no tiene String#replaceAll)
     title.replace(/old/g, "new")
     title.replace(/\s+/g, " ")  // Colapsar espacios consecutivos en uno
 
-    // Division y union
+    // División y unión
     const tags = "tag1,tag2,tag3".split(",");
     const joined = tags.join(", ");
 
-    // Conversion de mayusculas/minusculas
+    // Conversión de mayúsculas/minúsculas
     title.toUpperCase()
     title.toLowerCase()
 
@@ -157,11 +157,11 @@ Estructuras condicionales
     // Operador ternario
     data.count > 0 ? "Hay" : "No hay"
 
-    // Valor por defecto (operador OR logico; JavaScript no tiene operador Elvis)
-    data.title || "Sin titulo"
+    // Valor por defecto (operador OR lógico; JavaScript no tiene operador Elvis)
+    data.title || "Sin título"
 
-    // El encadenamiento opcional (?.) es sintaxis de ES2020 y no esta disponible en ES6.
-    // Compruebe null explicitamente en su lugar.
+    // El encadenamiento opcional (?.) es sintaxis de ES2020 y no está disponible en ES6.
+    // Compruebe null explícitamente en su lugar.
     (data.content != null) ? data.content.length() : 0
 
 Bucles
@@ -174,27 +174,27 @@ Bucles
         // procesar cada elemento
     }
 
-    // forEach (funcion flecha)
+    // forEach (función flecha)
     items.forEach(item => {
         // procesar cada elemento
     });
 
     // Para un rango, genere un array o use un bucle for
-    // (JavaScript no tiene una expresion de rango como la de Groovy)
+    // (JavaScript no tiene una expresión de rango como la de Groovy)
     for (let i = 1; i <= 10; i++) {
         // ...
     }
 
-Scripts de Data Store
-=====================
+Scripts de almacén de datos
+===========================
 
-Ejemplos de scripts en configuración de data store.
+Ejemplos de scripts en configuración de almacén de datos.
 
 .. note::
-   En los scripts de data store, cada línea ``campo=expresion`` se evalúa de forma independiente como una única expresión.
+   En los scripts de almacén de datos, cada línea ``campo=expresión`` se evalúa de forma independiente como una única expresión.
    Por lo tanto, no se pueden usar declaraciones de variables como ``let`` / ``const`` ni estructuras de control multilínea que establezcan varios campos a la vez (como bloques ``if``).
-   Al usar clases Java, escríbalas como una única expresión con el nombre de clase completamente calificado (FQCN), y use el operador ternario por campo para los valores condicionales (por ejemplo, ``url=data.published ? data.url : null`` ).
-   Además, el nombre de variable ``data`` usado aquí es solo un ejemplo; el nombre de variable real depende del conector de data store utilizado. Consulte :doc:`../admin/dataconfig-guide` para más detalles.
+   Al usar clases Java, escríbalas como una única expresión con el nombre de clase completamente calificado (FQCN), y use el operador ternario por campo para los valores condicionales (por ejemplo, ``url=data.published ? data.url : null``).
+   Además, el nombre de variable ``data`` usado aquí es solo un ejemplo; el nombre de variable real depende del conector de almacén de datos utilizado. Consulte :doc:`../admin/dataconfig-guide` para más detalles.
    Escriba la expresión sin punto y coma final: una línea que solo puede analizarse como bloque de sentencias se evalúa como ``null`` y el campo se queda sin establecer; consulte :ref:`javascript-statement-null`.
 
 Mapeo básico
@@ -212,10 +212,10 @@ Generación de URL
 
 ::
 
-    // Generacion de URL basada en ID
+    // Generación de URL basada en ID
     url="https://example.com/article/" + data.id
 
-    // Combinacion de multiples campos
+    // Combinación de múltiples campos
     url="https://example.com/" + data.category + "/" + data.slug + ".html"
 
     // URL condicional
@@ -226,13 +226,13 @@ Procesamiento de contenido
 
 ::
 
-    // Eliminacion de etiquetas HTML
+    // Eliminación de etiquetas HTML
     content=data.html_content.replace(/<[^>]+>/g, "")
 
-    // Concatenacion de multiples campos
+    // Concatenación de múltiples campos
     content=data.title + "\n" + data.description + "\n" + data.body
 
-    // Limitacion de longitud
+    // Limitación de longitud
     content=data.content.length() > 10000 ? data.content.substring(0, 10000) : data.content
 
 Procesamiento de fechas
@@ -270,14 +270,14 @@ Los objetos disponibles en los scripts varían según el contexto de ejecución.
      - Contenedor DI. Se usa para acceder a los componentes mediante ``container.getComponent("...")``
    * - Trabajos programados
      - ``executor``
-     - Control de ejecución de trabajos ( ``JobExecutor`` ). Necesario para el soporte de detención de trabajos
-   * - Data Store
+     - Control de ejecución de trabajos (``JobExecutor``). Necesario para el soporte de detención de trabajos
+   * - Almacén de datos
      - (específico del conector)
-     - Variables de registro de datos proporcionadas por cada data store. El nombre de la variable depende del conector
+     - Variables de registro de datos proporcionadas por cada almacén de datos. El nombre de la variable depende del conector
    * - Mapeo de rutas
-     - ``url`` , ``matcher``
-     - La cadena de URL a convertir y el resultado de coincidencia de expresión regular ( ``Matcher`` ). Disponible cuando el reemplazo lleva el prefijo del nombre de un motor registrado, por ejemplo ``javascript:`` (alias ``js:``, ``sai:``)
-   * - Boost de documento
+     - ``url``, ``matcher``
+     - La cadena de URL a convertir y el resultado de coincidencia de expresión regular (``Matcher``). Disponible cuando el reemplazo lleva el prefijo del nombre de un motor registrado, por ejemplo ``javascript:`` (alias ``js:``, ``sai:``)
+   * - Impulso de documento
      - (campos del documento)
      - Cada campo del documento objetivo está disponible como variable (se usa en expresiones de condición y de valor de boost)
 
@@ -291,24 +291,24 @@ Pasar ``executor`` al método ``execute()`` del trabajo habilita el control de d
 .. note::
    Un script de trabajo programado se evalúa como un único script completo.
    El motor de scripting primero intenta compilarlo como expresión y solo lo reinterpreta como un bloque de sentencias si eso falla, por lo que se pueden usar sentencias de varias líneas, declaraciones ``let`` / ``const``, estructuras de control y una sentencia ``return`` de nivel superior (consulte "Cómo se evalúan los scripts" más arriba).
-   Los ejemplos de "Uso de clases Java", "Acceso a componentes de Fess", "Manejo de errores" y "Depuración y salida de logs" que aparecen a continuación también asumen este contexto de script completo.
+   Los ejemplos de "Uso de clases Java", "Acceso a componentes de Fess", "Manejo de errores" y "Depuración y salida de registros" que aparecen a continuación también asumen este contexto de script completo.
 
-Ejecución de trabajo de crawl
------------------------------
+Ejecución de trabajo de rastreo
+-------------------------------
 
 ::
 
     return container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor);
 
-Crawl condicional
------------------
+Rastreo condicional
+-------------------
 
 ::
 
     const cal = java.util.Calendar.getInstance();
     const hour = cal.get(java.util.Calendar.HOUR_OF_DAY);
 
-    // Crawl solo fuera de horario laboral
+    // Rastreo solo fuera de horario laboral
     if (hour < 9 || hour >= 18) {
         return container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor);
     }
@@ -321,10 +321,10 @@ Ejecución secuencial de múltiples trabajos
 
     const results = [];
 
-    // Actualizacion de suggest
+    // Actualización de suggest
     results.push(container.getComponent("suggestJob").logLevel("info").sessionId("SUGGEST").execute(executor));
 
-    // Ejecucion de crawl
+    // Ejecución de rastreo
     results.push(container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor));
 
     return results.join("\n");
@@ -402,7 +402,7 @@ Ejecución de búsqueda
 ::
 
     const searchHelper = container.getComponent("searchHelper");
-    // Configurar parametros de busqueda y ejecutar
+    // Configurar parámetros de búsqueda y ejecutar
 
 Manejo de errores
 =================
@@ -422,11 +422,11 @@ errores del trabajo.
         return "Error: " + e.getMessage();
     }
 
-Depuración y salida de logs
-===========================
+Depuración y salida de registros
+================================
 
-Salida de logs
---------------
+Salida de registros
+-------------------
 
 ::
 
@@ -441,7 +441,7 @@ Salida de depuración
 --------------------
 
 Si desea inspeccionar rápidamente el contenido de una variable, conviértala en cadena
-con ``JSON.stringify`` y regístrela en el log.
+con ``JSON.stringify`` y escríbala en el registro.
 
 ::
 
@@ -510,7 +510,7 @@ Mejores prácticas
 1. **Mantenerlo simple**: Evitar lógica compleja, escribir código legible
 2. **Valores por defecto**: Use el operador OR lógico (``||``) en lugar del operador Elvis
 3. **Manejo de excepciones**: Manejar errores inesperados con try-catch apropiado
-4. **Salida de logs**: Registrar logs para facilitar la depuración
+4. **Salida de registros**: Escribir registros para facilitar la depuración
 5. **Rendimiento**: Minimizar acceso a recursos externos
 6. **Operaciones numéricas**: Donde se espera un entero, use directamente el resultado de una llamada a un método por interoperabilidad con Java, o conviértalo explícitamente si es necesario
 
@@ -520,5 +520,5 @@ Información de referencia
 - `Referencia de JavaScript de MDN <https://developer.mozilla.org/es/docs/Web/JavaScript>`__
 - :doc:`scripting-overview` - Descripción general de scripting
 - :doc:`scripting-groovy` - Guía de scripting Groovy (plugin)
-- :doc:`../admin/dataconfig-guide` - Guía de configuración de data store
+- :doc:`../admin/dataconfig-guide` - Guía de configuración de almacén de datos
 - :doc:`../admin/scheduler-guide` - Guía de configuración del programador

@@ -1,5 +1,5 @@
 ====================================
-Rastreo Web (Búsqueda en Sitios Web)
+Rastreo web (búsqueda en sitios web)
 ====================================
 
 Descripción general
@@ -47,30 +47,30 @@ Pestaña Inclusiones y exclusiones
 
 |image2|
 
-URL a rastrear
-::::::::::::::
+URLs a incluir en el rastreo
+::::::::::::::::::::::::::::
 
 Las URL que coincidan con la expresión regular (formato Java) especificada en este elemento serán objeto del rastreador de |Fess|.
 
-URL excluidas del rastreo
+URLs a excluir del rastreo
 ::::::::::::::::::::::::::
 
 Las URL que coincidan con la expresión regular (formato Java) especificada en este elemento no serán objeto del rastreador de |Fess|.
 
 .. note::
-   En el formulario de creación de la consola de administración, este campo viene rellenado con ``(?i).*(css|js|jpeg|jpg|gif|png|bmp|wmv|xml|ico|exe)``.
+   En el formulario de creación de la pantalla de administración, este campo viene rellenado con ``(?i).*(css|js|jpeg|jpg|gif|png|bmp|wmv|xml|ico|exe)``.
    El patrón se compara con la URL completa y también se aplica a las URL de inicio del rastreo.
    El valor predeterminado coincide con cualquier URL que termine en un término como ``css``, ``js`` o ``xml`` (sin distinguir mayúsculas de minúsculas), por lo que una URL de inicio como ``sitemap.xml`` no se obtiene y no se rastrea nada a partir de ella.
    Para rastrear una URL así, elimine del valor predeterminado el término que coincide.
    Cuando una URL de inicio coincide con un patrón de este campo, el nombre de la configuración de rastreo, la URL de inicio y el patrón coincidente se registran como WARN en ``fess-crawler.log``.
 
-URL a buscar
-::::::::::::
+URLs a incluir en la búsqueda
+:::::::::::::::::::::::::::::
 
 Las URL que coincidan con la expresión regular (formato Java) especificada en este elemento serán objeto de búsqueda.
 
-URL excluidas de la búsqueda
-:::::::::::::::::::::::::::::
+URLs a excluir de la búsqueda
+::::::::::::::::::::::::::::::
 
 Las URL que coincidan con la expresión regular (formato Java) especificada en este elemento no serán objeto de búsqueda.
 
@@ -177,7 +177,7 @@ Para crear una configuración de rastreo web que rastree páginas debajo de http
      - Fess
    * - URLs
      - https://fess.codelibs.org/
-   * - URL a rastrear
+   * - URLs a incluir en el rastreo
      - ``https://fess.codelibs.org/.*``
 
 Use los valores predeterminados para los otros valores de configuración.
@@ -203,7 +203,7 @@ Para crear una configuración de rastreo web que rastree páginas de Redmine pro
      - Redmine
    * - URLs
      - https://<server>/my/page
-   * - URL a rastrear
+   * - URLs a incluir en el rastreo
      - https://<server>/.\*
    * - Parámetro de configuración
      - client.robotsTxtEnabled=false (Opcional)
@@ -217,7 +217,7 @@ Después de eso, cree la configuración de autenticación web con los siguientes
    * - Elemento de configuración
      - Valor de configuración
    * - Esquema
-     - Form
+     - Formulario
    * - Nombre de usuario
      - (Cuenta para rastreo)
    * - Contraseña
@@ -250,7 +250,7 @@ Para crear una configuración de rastreo web que rastree páginas de XWiki (ej. 
      - XWiki
    * - URLs
      - https://<server>/xwiki/bin/view/Main/
-   * - URL a rastrear
+   * - URLs a incluir en el rastreo
      - https://<server>/.\*
    * - Parámetro de configuración
      - client.robotsTxtEnabled=false (Opcional)
@@ -264,7 +264,7 @@ Después de eso, cree la configuración de autenticación web con los siguientes
    * - Elemento de configuración
      - Valor de configuración
    * - Esquema
-     - Form
+     - Formulario
    * - Nombre de usuario
      - (Cuenta para rastreo)
    * - Contraseña

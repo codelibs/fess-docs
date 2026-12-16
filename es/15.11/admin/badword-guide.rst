@@ -5,7 +5,7 @@ Palabra no deseada
 Descripción general
 ===================
 
-Aquí se explica la configuración de palabras excluidas de sugerencias.
+Aquí se explica la configuración de palabras no deseadas de las sugerencias.
 Las sugerencias se muestran según el término de búsqueda, pero puede configurar para que esas palabras no se muestren en las sugerencias.
 
 
@@ -15,7 +15,7 @@ Método de gestión
 Método de visualización
 -----------------------
 
-Para abrir la página de lista de configuración de palabras excluidas de sugerencias que se muestra a continuación, haga clic en [Sugerir > Palabra no deseada] en el menú izquierdo.
+Para abrir la página de lista de configuración de palabras no deseadas de las sugerencias que se muestra a continuación, haga clic en [Sugerir > Palabra no deseada] en el menú izquierdo.
 
 |image0|
 
@@ -24,7 +24,7 @@ Para editar, haga clic en el nombre de la configuración.
 Crear configuración
 -------------------
 
-Para abrir la página de creación de palabra excluida de sugerencia, haga clic en el botón "Crear nuevo".
+Para abrir la página de creación de palabra no deseada de sugerencia, haga clic en el botón "Crear nuevo".
 
 |image1|
 
@@ -34,7 +34,7 @@ Parámetros de configuración
 Palabra no deseada
 :::::::::::::::::::
 
-Registre palabras prohibidas.
+Registre palabras no deseadas.
 Las palabras registradas aquí no se mostrarán en las sugerencias.
 
 .. note::
@@ -58,12 +58,12 @@ Contenido del CSV
 -----------------
 
 La primera línea es el encabezado.
-Desde la segunda línea en adelante se describen las palabras excluidas.
+Desde la segunda línea en adelante se describen las palabras no deseadas.
 
 ::
 
-"BadWord"
-"検索エンジン"
+    "BadWord"
+    "buscador"
 
 Carga
 =====
@@ -77,12 +77,12 @@ Contenido del CSV
 -----------------
 
 La primera línea es el encabezado.
-Desde la segunda línea en adelante se describen las palabras excluidas.
+Desde la segunda línea en adelante se describen las palabras no deseadas.
 
 ::
 
-"BadWord"
-"検索エンジン"
+    "BadWord"
+    "buscador"
 
 El archivo se lee como CSV según RFC 4180, con el mismo formato que un archivo descargado. Encierre entre comillas dobles un valor que contenga una coma (``,``) o una comilla doble (``"``), y escriba dos veces una comilla doble dentro de un valor (``"a""b"`` es ``a"b``). Por ejemplo, ``"search,engine"`` se registra como una palabra no deseada que contiene una coma.
 

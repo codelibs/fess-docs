@@ -1,11 +1,11 @@
-=================
-Programador de Tareas
-=================
+=======================
+Programador de Trabajos
+=======================
 
 Descripción general
 ===================
 
-Aquí se explica la configuración relacionada con el programador de tareas.
+Aquí se explica la configuración relacionada con el programador de trabajos.
 
 Método de gestión
 ==================
@@ -13,7 +13,7 @@ Método de gestión
 Método de visualización
 -----------------------
 
-Para abrir la página de lista de configuración del programador de tareas que se muestra a continuación, haga clic en [Sistema > Programador] en el menú izquierdo.
+Para abrir la página de lista de configuración del programador de trabajos que se muestra a continuación, haga clic en [Sistema > Programador] en el menú izquierdo.
 
 |image0|
 
@@ -44,9 +44,9 @@ Programación
 ::::::::::::
 
 Configure la programación.
-El trabajo descrito en el script se ejecutará según la programación configurada aquí.
+El trabajo escrito en el script se ejecutará según la programación configurada aquí.
 
-El formato de descripción es formato CRON con el formato "minuto hora día mes día_de_la_semana".
+Se escribe en formato CRON, con la forma "minuto hora día mes día_de_la_semana".
 Por ejemplo, "0 12 \* \* 3" ejecutará el trabajo todos los miércoles a las 12:00 PM.
 
 Tipo de ejecución
@@ -64,9 +64,9 @@ diferente.
 Script
 ::::::
 
-Describa el contenido de ejecución del trabajo en el lenguaje especificado en el método de ejecución.
+Escriba el contenido de ejecución del trabajo en el lenguaje especificado en "Tipo de ejecución".
 
-Por ejemplo, si desea ejecutar solo tres configuraciones de rastreo como trabajo de rastreo, descríbalo de la siguiente manera (asumiendo que los ID de configuración de rastreo web son 1 y 2, y el ID de configuración de rastreo del sistema de archivos es 1).
+Por ejemplo, si desea ejecutar solo tres configuraciones de rastreo como trabajo de rastreo, escríbalo de la siguiente manera (asumiendo que los ID de configuración de rastreo web son 1 y 2, y el ID de configuración de rastreo del sistema de archivos es 1).
 
 ::
 
@@ -83,8 +83,8 @@ Registro
 
 Al habilitarlo, se registrará en el registro de trabajos.
 
-Trabajo del rastreador
-::::::::::::::::::::::
+Trabajo de rastreador
+:::::::::::::::::::::
 
 Al habilitarlo, se tratará como un trabajo del rastreador.
 Al configurar job.max.crawler.processes en fess_config.properties, puede evitar que se inicien más rastreadores de lo necesario.

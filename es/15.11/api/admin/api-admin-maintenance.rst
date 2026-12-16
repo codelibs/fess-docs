@@ -10,7 +10,7 @@ La API de Maintenance ejecuta con un token de acceso las operaciones de la pági
 Autenticación
 =============
 
-El acceso a esta API requiere autenticación mediante un token de acceso. Especifique el token de acceso en la cabecera de la solicitud.
+El acceso a esta API requiere autenticación mediante un token de acceso. Especifique el token de acceso en el encabezado de la solicitud.
 
 ::
 
@@ -103,7 +103,7 @@ Respuesta
 
    Tenga en cuenta lo siguiente al consultar ``running``.
 
-   - ``false`` no significa éxito. También es ``false`` después de una operación fallida. Los errores se registran en el log del servidor.
+   - ``false`` no significa éxito. También es ``false`` después de una operación fallida. Los errores se anotan en el registro del servidor.
    - Una reindexación con ``replace_aliases`` en ``false`` libera el estado de ejecución en cuanto la copia se envía al motor de búsqueda, por lo que muestra ``false`` mientras todavía se están copiando documentos.
    - El estado de ejecución caduca según ``coordinator.operation.ttl`` (por defecto 7200000 milisegundos, es decir, 2 horas) y no se prolonga. Una operación que tarde más muestra ``false`` aunque siga en ejecución, y la misma operación vuelve a aceptarse.
    - También es ``false`` cuando el estado no se puede leer del motor de búsqueda.
@@ -257,7 +257,7 @@ Establezca en ``true`` al menos uno de los campos ``rebuild_config_index``, ``re
 Descargar información de diagnóstico
 ====================================
 
-Devuelve el mismo archivo zip de diagnóstico que la descarga de registros de la página de mantenimiento. Para saber qué archivos contiene, consulte :doc:`../../admin/maintenance-guide`.
+Devuelve el mismo archivo zip de diagnóstico que el botón «Descargar registros» de la página de mantenimiento. Para saber qué archivos contiene, consulte :doc:`../../admin/maintenance-guide`.
 
 Solicitud
 ---------
@@ -273,7 +273,7 @@ La respuesta es un archivo ``application/octet-stream`` llamado ``log<yyyyMMddHH
 
 .. warning::
 
-   Los archivos de log y ``fess_basic_config.bulk`` no se enmascaran. Revise el contenido antes de enviar el archivo zip a terceros.
+   Los archivos de registro y ``fess_basic_config.bulk`` no se enmascaran. Revise el contenido antes de enviar el archivo zip a terceros.
 
 Respuestas de error
 ===================
@@ -377,6 +377,6 @@ Descargar información de diagnóstico
 Referencias
 ===========
 
-- :doc:`api-admin-overview` - Descripción general de la Admin API
+- :doc:`api-admin-overview` - Visión general de Admin API
 - :doc:`api-admin-backup` - API de copia de seguridad
 - :doc:`../../admin/maintenance-guide` - Guía de administración de mantenimiento

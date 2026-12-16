@@ -6,7 +6,7 @@ Descripción General
 ===================
 
 |Fess| puede mostrar imágenes en miniatura en los resultados de búsqueda.
-Las imágenes en miniatura se generan en base al tipo MIME de los resultados de búsqueda.
+Las imágenes en miniatura se generan a partir del tipo MIME de los resultados de búsqueda.
 Si el tipo MIME es compatible, se generará una imagen en miniatura al mostrar los resultados de búsqueda.
 El proceso de generación de imágenes en miniatura se puede configurar y agregar para cada tipo MIME.
 
@@ -390,7 +390,7 @@ Desactivación del Trabajo de Miniaturas
 
 Para desactivar el trabajo de miniaturas, configure lo siguiente:
 
-1. En la pantalla de administración, vaya a Sistema > General, desmarque "Visualización de miniaturas" y haga clic en el botón "Actualizar".
+1. En la pantalla de administración, vaya a Sistema > General, desmarque "Mostrar miniatura" y haga clic en el botón "Actualizar".
 2. Establezca ``thumbnail.crawler.enabled`` en ``false`` en ``app/WEB-INF/classes/fess_config.properties`` o ``/etc/fess/fess_config.properties`` (el valor predeterminado es ``true``).
 
 ::
@@ -418,7 +418,7 @@ Las Miniaturas No Se Generan
     # Verificar pdftoppm (para PDF)
     which pdftoppm
 
-2. **Verificar logs**
+2. **Verificar registros**
 
 ::
 
@@ -490,7 +490,7 @@ Soporte de Plataformas
      - \-
    * - macOS
      - Totalmente soportado
-     - Instalar herramientas externas via Homebrew
+     - Instalar herramientas externas mediante Homebrew
    * - Windows
      - No soportado
      - Debido a la dependencia del script bash

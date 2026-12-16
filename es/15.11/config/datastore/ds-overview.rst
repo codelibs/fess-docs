@@ -1,6 +1,6 @@
-==================================
+=========================================================
 Descripción General de los Conectores de Almacén de Datos
-==================================
+=========================================================
 
 Descripción General
 ===================
@@ -116,12 +116,12 @@ Instalación de Conectores
 Instalación de Plugins
 ----------------------
 
-Los plugins de conectores de almacén de datos pueden instalarse desde la consola de administración.
+Los plugins de conectores de almacén de datos pueden instalarse desde la pantalla de administración.
 
 Desde la Consola de Administración
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. Inicie sesión en la consola de administración
+1. Inicie sesión en la pantalla de administración
 2. Vaya a "Sistema" -> "Plugin"
 3. Haga clic en el botón "Instalar"
 4. Seleccione el plugin en la pestaña "Remoto" (o suba un archivo JAR desde la pestaña "Local")
@@ -131,7 +131,7 @@ Desde la Consola de Administración
 Conceptos Básicos de Configuración del Almacén de Datos
 =======================================================
 
-La configuración de los conectores de almacén de datos se realiza en la consola de administración bajo "Rastreador" -> "Almacén de Datos".
+La configuración de los conectores de almacén de datos se realiza en la pantalla de administración bajo "Rastreador" -> "Almacén de datos".
 
 Elementos de Configuración Comunes
 ----------------------------------
@@ -148,19 +148,19 @@ Elementos de configuración comunes a todos los conectores de almacén de datos:
      - Nombre identificador de la configuración
    * - Descripción
      - Texto descriptivo de la configuración
-   * - Nombre del Manejador
+   * - Nombre del manejador
      - Nombre del manejador del conector a utilizar (ej., ``CsvDataStore``)
-   * - Parámetros
+   * - Parámetro
      - Parámetros de configuración específicos del conector (formato key=value)
    * - Script
      - Script de mapeo de campos del índice
-   * - Boost
+   * - Valor de impulso
      - Prioridad en los resultados de búsqueda
    * - Permisos
      - Permisos de acceso para los documentos obtenidos de este almacén de datos
    * - Hosts virtuales
      - Host virtual al que se aplica esta configuración
-   * - Orden de visualización
+   * - Orden de clasificación
      - Orden de visualización en la lista de configuraciones
    * - Habilitado
      - Si esta configuración está activa o no
@@ -168,7 +168,7 @@ Elementos de configuración comunes a todos los conectores de almacén de datos:
 Configuración de Parámetros
 ---------------------------
 
-Los parámetros se especifican en formato ``key=value`` separados por saltos de linea:
+Los parámetros se especifican en formato ``key=value`` separados por saltos de línea:
 
 ::
 
@@ -230,7 +230,7 @@ Parámetros comunes disponibles para todos los conectores de almacén de datos:
      - Tipo de motor de scripts usado para el mapeo de campos del índice. JavaScript es el motor
        de scripts integrado en |Fess|, y la pantalla de creación de una nueva configuración de
        almacén de datos viene rellenada con ``script_type=javascript``. ``groovy`` sigue estando
-       disponible a través del complemento ``fess-script-groovy``. Una configuración que no tiene
+       disponible a través del plugin ``fess-script-groovy``. Una configuración que no tiene
        registrado un ``script_type`` se trata como Groovy, por lo que una configuración creada
        antes de 15.9 sigue funcionando sin cambios. Consulte :doc:`../scripting-overview` para
        más detalles.
@@ -243,7 +243,7 @@ El Conector No Aparece
 
 1. Verifique que el plugin esté instalado correctamente
 2. Reinicie |Fess|
-3. Revise los logs en busca de errores
+3. Revise los registros en busca de errores
 
 Errores de Autenticación
 ------------------------
@@ -259,12 +259,12 @@ No Se Pueden Obtener Datos
 1. Verifique que el formato de los parámetros sea correcto
 2. Verifique los permisos de acceso a las carpetas/archivos de destino
 3. Revise la configuración de filtros
-4. Revise los logs para mensajes de error detallados
+4. Revise los registros para mensajes de error detallados
 
 Configuración de Depuración
 ---------------------------
 
-Al investigar problemas, ajuste el nivel de log. El rastreo de almacenes de datos se ejecuta en el proceso del rastreador, por lo que debe editar el archivo de configuración de log del rastreador:
+Al investigar problemas, ajuste el nivel de registro. El rastreo de almacenes de datos se ejecuta en el proceso del rastreador, por lo que debe editar el archivo de configuración de registro del rastreador:
 
 ``app/WEB-INF/env/crawler/resources/log4j2.xml``:
 

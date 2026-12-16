@@ -31,7 +31,7 @@ después. Consulte :doc:`../../install/fess-setup`.
 
 Método 2: Instalar desde la pantalla de administración
 
-1. Abrir "Sistema" -> "Plugins"
+1. Abrir "Sistema" -> "Plugin"
 2. Instalar ``fess-ds-csv``, o subir el archivo JAR
 3. Reiniciar |Fess|
 
@@ -56,7 +56,7 @@ Método 3: Colocar el archivo JAR directamente
 Configuración
 =============
 
-Configure desde la pantalla de administración en "Crawler" -> "Data Store" -> "Crear nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración básica
 --------------------
@@ -65,11 +65,11 @@ Configuración básica
    :header-rows: 1
    :widths: 25 75
 
-   * - Campo
+   * - Elemento
      - Ejemplo
    * - Nombre
      - Products CSV
-   * - Nombre del handler
+   * - Nombre del manejador
      - CsvDataStore
    * - Habilitado
      - Activado
@@ -128,7 +128,7 @@ Lista de parámetros
      - Codificación de caracteres (predeterminado: UTF-8)
    * - ``has_header_line``
      - No
-     - Si tiene fila de encabezado (predeterminado: false)
+     - Indica si el archivo tiene fila de encabezado (predeterminado: false)
    * - ``separator_character``
      - No
      - Carácter separador (predeterminado: coma ``,``). Se pueden especificar secuencias de escape como ``\t`` (separador de tabulador).
@@ -156,13 +156,13 @@ Los siguientes parámetros controlan de forma detallada el comportamiento del an
    * - Parámetro
      - Descripción
    * - ``quote_disabled``
-     - Si deshabilitar el procesamiento de comillas (predeterminado: false). Los campos entrecomillados compatibles con RFC 4180 se analizan correctamente por defecto. Especifique ``true`` para volver al comportamiento anterior (tratar las comillas como caracteres normales).
+     - Indica si se deshabilita el procesamiento de comillas (predeterminado: false). Los campos entrecomillados compatibles con RFC 4180 se analizan correctamente por defecto. Especifique ``true`` para volver al comportamiento anterior (tratar las comillas como caracteres normales).
    * - ``escape_disabled``
-     - Si deshabilitar el procesamiento de escape (predeterminado: igual al valor resuelto de ``quote_disabled``). Un valor especificado explícitamente tiene prioridad.
+     - Indica si se deshabilita el procesamiento de escape (predeterminado: igual al valor resuelto de ``quote_disabled``). Un valor especificado explícitamente tiene prioridad.
    * - ``delete_old_docs``
-     - Si eliminar del índice, al finalizar el crawl, los documentos que pertenecen a esta configuración de Data Store y no fueron re-registrados durante la sesión de crawl actual (predeterminado: true). Si envía varios archivos CSV a la misma configuración de Data Store en momentos distintos, especifique ``false``; de lo contrario, se eliminarán los documentos registrados por los archivos anteriores (vea la sección de solución de problemas más adelante para más detalles).
+     - Indica si se eliminan del índice, al finalizar el rastreo, los documentos que pertenecen a esta configuración de almacén de datos y no fueron registrados de nuevo durante la sesión de rastreo actual (predeterminado: true). Si envía varios archivos CSV a la misma configuración de almacén de datos en momentos distintos, especifique ``false``; de lo contrario, se eliminarán los documentos registrados por los archivos anteriores (vea la sección de solución de problemas más adelante para más detalles).
    * - ``keep_expires_docs``
-     - Al eliminar documentos mediante ``delete_old_docs``, si excluir de la eliminación los documentos cuya fecha de expiración (el valor "expires" establecido, por ejemplo, mediante ``time_to_live``) aún no ha llegado (predeterminado: true). Con ``false``, los documentos no re-registrados se eliminan incluso dentro de su periodo de validez.
+     - Indica si, al eliminar documentos mediante ``delete_old_docs``, se excluyen de la eliminación los documentos cuya fecha de expiración (el valor "expires" establecido, por ejemplo, mediante ``time_to_live``) aún no ha llegado (predeterminado: true). Con ``false``, los documentos no re-registrados se eliminan incluso dentro de su periodo de validez.
    * - ``time_to_live``
      - Cuántos minutos después del registro se debe establecer la fecha de expiración de un documento (en minutos; predeterminado: sin definir, es decir, sin expiración).
    * - ``skip_lines``
@@ -170,11 +170,11 @@ Los siguientes parámetros controlan de forma detallada el comportamiento del an
    * - ``ignore_line_patterns``
      - Patrón de expresión regular para ignorar líneas. El patrón debe coincidir con la línea completa (no es una coincidencia parcial). Por ejemplo, ``^#.*`` ignora las líneas de comentario que empiezan por ``#``, mientras que ``#`` por sí solo no ignora una línea como ``#comment``.
    * - ``ignore_empty_lines``
-     - Si ignorar las líneas vacías (predeterminado: false)
+     - Indica si se ignoran las líneas vacías (predeterminado: false)
    * - ``ignore_trailing_whitespaces``
-     - Si ignorar los espacios en blanco al final (predeterminado: false)
+     - Indica si se ignoran los espacios en blanco al final (predeterminado: false)
    * - ``ignore_leading_whitespaces``
-     - Si ignorar los espacios en blanco al inicio (predeterminado: false)
+     - Indica si se ignoran los espacios en blanco al inicio (predeterminado: false)
    * - ``null_string``
      - Cadena que se trata como valor nulo
    * - ``break_string``
@@ -230,8 +230,8 @@ CSV estándar (compatible con RFC 4180)
 ::
 
     product_id,product_name,description,price,category
-    1,Laptop,Laptop de alto rendimiento,150000,Electronica
-    2,Mouse,Mouse inalambrico,3000,Electronica
+    1,Laptop,Laptop de alto rendimiento,150000,Electrónica
+    2,Mouse,Mouse inalámbrico,3000,Electrónica
     3,"Book, Programming","Aprende a programar",2800,Libros
 
 .. note::
@@ -258,11 +258,11 @@ necesidad de ningún parámetro.
    comilla ``"`` sin su comilla de cierre correspondiente, todo el resto del archivo a partir de
    esa comilla (incluidas las líneas siguientes) se lee como un único valor de campo, y no se
    generan documentos a partir de las filas restantes. Como las versiones anteriores analizaban
-   cada línea de forma independiente, este comportamiento puede aparecer por primera vez recién
+   cada línea de forma independiente, este comportamiento puede aparecer por primera vez
    después de actualizar.
    Dado que ``delete_old_docs`` (descrito anteriormente) está habilitado por defecto, esto puede
    eliminar no solo los documentos que no llegaron a generarse, sino también documentos ya
-   registrados por un crawl anterior.
+   registrados por un rastreo anterior.
    Antes de actualizar, verifique que sus archivos CSV no contengan comillas sin cerrar, o
    considere especificar ``quote_disabled=true`` para volver al método de análisis anterior.
 
@@ -270,7 +270,7 @@ Deshabilitar el procesamiento de comillas (volver al comportamiento anterior):
 
 ::
 
-    # Parametros
+    # Parámetros
     quote_disabled=true
 
 Especificar ``quote_disabled=true`` también deshabilita el procesamiento de escape al mismo
@@ -280,7 +280,7 @@ Deshabilitar solo el procesamiento de escape:
 
 ::
 
-    # Parametros
+    # Parámetros
     escape_disabled=true
 
 Cambiar el separador
@@ -290,14 +290,14 @@ Delimitado por tabulador (TSV):
 
 ::
 
-    # Parametros
+    # Parámetros
     separator_character=\t
 
 Delimitado por punto y coma:
 
 ::
 
-    # Parametros
+    # Parámetros
     separator_character=;
 
 Comillas personalizadas
@@ -307,7 +307,7 @@ Comillas simples:
 
 ::
 
-    # Parametros
+    # Parámetros
     quote_character='
 
 Codificación
@@ -341,8 +341,8 @@ Archivo CSV (products.csv):
 
     product_id,name,description,price,category,in_stock
     1001,Laptop,Laptop de alto rendimiento,120000,Computadoras,true
-    1002,Mouse,Mouse inalambrico,2500,Perifericos,true
-    1003,Teclado,Teclado mecanico,8500,Perifericos,false
+    1002,Mouse,Mouse inalámbrico,2500,Periféricos,true
+    1003,Teclado,Teclado mecánico,8500,Periféricos,false
 
 Parámetros:
 
@@ -359,7 +359,7 @@ Script:
 
     url="https://shop.example.com/product/" + product_id
     title=name
-    content=description + " Categoria: " + category + " Precio: " + price
+    content=description + " Categoría: " + category + " Precio: " + price
     digest=category
     price=price
 
@@ -380,9 +380,9 @@ Archivo CSV (employees.csv):
 ::
 
     emp_id,name,department,email,phone,position
-    E001,Juan Garcia,Ventas,juan@example.com,03-1234-5678,Director
-    E002,Maria Lopez,Desarrollo,maria@example.com,03-2345-6789,Gerente
-    E003,Pedro Rodriguez,Administracion,pedro@example.com,03-3456-7890,Encargado
+    E001,Juan García,Ventas,juan@example.com,03-1234-5678,Director
+    E002,María López,Desarrollo,maria@example.com,03-2345-6789,Gerente
+    E003,Pedro Rodríguez,Administración,pedro@example.com,03-3456-7890,Encargado
 
 Parámetros:
 
@@ -399,7 +399,7 @@ Script:
 
     url="https://intranet.example.com/employee/" + emp_id
     title=name + " (" + department + ")"
-    content="Departamento: " + department + "\nCargo: " + position + "\nEmail: " + email + "\nTelefono: " + phone
+    content="Departamento: " + department + "\nCargo: " + position + "\nEmail: " + email + "\nTeléfono: " + phone
     digest=department
 
 CSV sin encabezado
@@ -460,8 +460,8 @@ Archivo TSV (data.tsv):
 ::
 
     id	title	content	category
-    1	Articulo1	Este es el contenido del articulo 1	Noticias
-    2	Articulo2	Este es el contenido del articulo 2	Blog
+    1	Artículo1	Este es el contenido del artículo 1	Noticias
+    2	Artículo2	Este es el contenido del artículo 2	Blog
 
 Parámetros:
 
@@ -487,7 +487,7 @@ Solución de problemas
 Archivo no encontrado
 ---------------------
 
-**Síntoma**: El crawl se ejecuta pero el archivo no se procesa; el log muestra ``is not found``
+**Síntoma**: El rastreo se ejecuta pero el archivo no se procesa; el registro muestra ``is not found``
 
 **Verificaciones**:
 
@@ -517,7 +517,7 @@ Especificar la codificación correcta:
     # EUC-JP
     file_encoding=EUC-JP
 
-    # Windows estandar (CP932)
+    # Windows estándar (CP932)
     file_encoding=Windows-31J
 
 Verificar la codificación del archivo:
@@ -576,37 +576,37 @@ Cuando no hay fila de encabezado:
 No se obtienen datos
 --------------------
 
-**Síntoma**: El crawl tiene éxito pero el conteo es 0
+**Síntoma**: El rastreo tiene éxito pero el conteo es 0
 
 **Verificaciones**:
 
 1. Verificar que el archivo CSV no esté vacío
 2. Verificar que la configuración del script sea correcta (comprobar que las referencias a nombres de columna o ``cell<N>`` no llevan el prefijo ``data.``)
 3. Verificar que los nombres de columna sean correctos (cuando has_header_line=true)
-4. Revisar los mensajes de error en el log
+4. Revisar los mensajes de error en el registro
 5. Comprobar que ningún nombre de parámetro esté mal escrito (un nombre de parámetro no
    reconocido se ignora sin ninguna advertencia; por ejemplo, ``has_headerline=true``
    deja ``has_header_line`` en su valor predeterminado ``false``)
 
-Los documentos de un crawl anterior desaparecen tras una segunda importación de CSV
------------------------------------------------------------------------------------
+Los documentos de un rastreo anterior desaparecen tras una segunda importación de CSV
+-------------------------------------------------------------------------------------
 
-**Síntoma**: Después de hacer crawl de un primer archivo CSV, al hacer crawl de un segundo
-archivo CSV con la misma configuración de Data Store en un día posterior, los documentos
+**Síntoma**: Después de rastrear un primer archivo CSV, al rastrear un segundo
+archivo CSV con la misma configuración de almacén de datos en un día posterior, los documentos
 registrados a partir del primer archivo CSV desaparecen de los resultados de búsqueda.
 
 **Causa**:
 
-Al finalizar un crawl, |Fess| elimina del índice los documentos que pertenecen a esa
-configuración de Data Store y que no fueron re-registrados durante la sesión actual
+Al finalizar un rastreo, |Fess| elimina del índice los documentos que pertenecen a esa
+configuración de almacén de datos y que no fueron registrados de nuevo durante la sesión actual
 (``delete_old_docs``, predeterminado: true). Si envía varios archivos CSV a la misma
-configuración de Data Store en momentos distintos, en el momento del crawl del archivo posterior
-el contenido registrado por el archivo anterior se considera "no re-registrado durante la sesión
+configuración de almacén de datos en momentos distintos, en el momento del rastreo del archivo posterior
+el contenido registrado por el archivo anterior se considera "no registrado de nuevo durante la sesión
 actual" y se elimina.
 
 **Solución**:
 
-Si envía varios archivos CSV a la misma configuración de Data Store en momentos distintos y desea
+Si envía varios archivos CSV a la misma configuración de almacén de datos en momentos distintos y desea
 que su contenido se acumule, especifique lo siguiente.
 
 ::
@@ -620,7 +620,7 @@ que su contenido se acumule, especifique lo siguiente.
 Archivo CSV grande
 ------------------
 
-**Síntoma**: Memoria insuficiente o timeout
+**Síntoma**: Memoria insuficiente o tiempo de espera agotado
 
 **Solución**:
 
@@ -656,7 +656,7 @@ Parámetros:
 CsvListDataStore
 =================
 
-El plugin ``fess-ds-csv`` incluye, además de ``CsvDataStore``, el handler ``CsvListDataStore``.
+El plugin ``fess-ds-csv`` incluye, además de ``CsvDataStore``, el manejador ``CsvListDataStore``.
 
 ``CsvListDataStore`` extiende ``CsvDataStore`` y proporciona las siguientes funciones adicionales:
 
@@ -673,9 +673,9 @@ Configuración básica
    :header-rows: 1
    :widths: 25 75
 
-   * - Campo
+   * - Elemento
      - Ejemplo
-   * - Nombre del handler
+   * - Nombre del manejador
      - CsvListDataStore
 
 Parámetros adicionales
@@ -696,10 +696,10 @@ Parámetros adicionales
      - Número de hilos de procesamiento (predeterminado: 1)
    * - ``delete_processed_file``
      - No
-     - Si eliminar el archivo CSV una vez finalizado el procesamiento (predeterminado: true)
+     - Indica si se elimina el archivo CSV una vez finalizado el procesamiento (predeterminado: true)
    * - ``ignore_data_store_exception``
      - No
-     - Si continuar todo el crawl aunque ocurra una excepción al procesar un archivo CSV (predeterminado: true)
+     - Indica si se continúa con todo el rastreo aunque ocurra una excepción al procesar un archivo CSV (predeterminado: true)
 
 .. warning::
 
@@ -722,7 +722,7 @@ El tipo de evento puede ser uno de los siguientes tres valores.
 - ``modify`` - se actualizó un archivo
 - ``delete`` - se eliminó un archivo
 
-``create`` y ``modify`` se tratan como la misma operación (crawl e indexación de la URL de
+``create`` y ``modify`` se tratan como la misma operación (rastreo e indexación de la URL de
 destino). No hay diferencia de comportamiento entre ambos.
 
 El nombre de columna (cuando hay encabezado) y el valor de cada tipo de evento pueden cambiarse
@@ -762,7 +762,7 @@ Sobrescritura de valores de campo (.overwrite)
 
 Al agregar ``.overwrite`` al final del nombre de un campo de índice construido en el script, el
 valor de ese campo se sobrescribe con el valor establecido desde el CSV, en lugar del valor
-obtenido del crawl real del archivo de destino.
+obtenido del rastreo real del archivo de destino.
 
 ::
 
@@ -777,10 +777,10 @@ obtenido del crawl real del archivo de destino.
 Herencia de la configuración de autenticación y proxy
 -------------------------------------------------------
 
-``CsvListDataStore`` hace crawl real de las URL escritas en el CSV, pero la configuración de
-autenticación y proxy definida en la configuración de Data Store del crawl de archivos o del
-crawl web no se hereda. Especifique los ajustes necesarios individualmente como parámetros de
-esta configuración de Data Store.
+``CsvListDataStore`` rastrea realmente las URL escritas en el CSV, pero la configuración de
+autenticación y proxy registrada en la configuración de rastreo de archivos o de rastreo web
+no se hereda. Especifique los ajustes necesarios individualmente como parámetros de
+esta configuración de almacén de datos.
 
 Ejemplo de autenticación SMB:
 
@@ -802,7 +802,7 @@ Ejemplos avanzados de scripts
 ==============================
 
 Los ejemplos siguientes utilizan el motor JavaScript (``script_type=javascript``), que es el que
-usa de forma predeterminada una configuración de Data Store creada en 15.9.
+usa de forma predeterminada una configuración de almacén de datos creada en 15.9.
 
 Procesamiento de datos
 -----------------------
@@ -840,9 +840,9 @@ Indexado condicional
 
    Como se muestra arriba, una fila en la que ``url`` devuelve ``null`` no se trata como un
    fallo, sino que se omite silenciosamente. La cantidad de filas omitidas se cuenta por archivo
-   CSV y se muestra como un único log WARN resumen cada vez que finaliza la lectura de ese
+   CSV y se muestra como un único mensaje de registro WARN de resumen cada vez que finaliza la lectura de ese
    archivo (no se registra cada URL fallida individualmente; al procesar varios archivos CSV, se
-   genera un log WARN por cada archivo).
+   genera un mensaje de registro WARN por cada archivo).
 
 Concatenación de múltiples columnas
 ------------------------------------
@@ -863,13 +863,13 @@ Formato de fecha
     title=title
     content=content
     created=created_date
-    // Si se necesita conversion de formato de fecha, agregar procesamiento adicional
+    // Si se necesita conversión de formato de fecha, agregar procesamiento adicional
 
 Información de referencia
 =========================
 
-- :doc:`ds-overview` - Descripción general de conectores de Data Store
+- :doc:`ds-overview` - Descripción general de conectores de almacén de datos
 - :doc:`ds-json` - Conector JSON
 - :doc:`ds-database` - Conector de base de datos
-- :doc:`../../admin/dataconfig-guide` - Guía de configuración de Data Store
+- :doc:`../../admin/dataconfig-guide` - Guía de configuración de almacén de datos
 - `RFC 4180 - Formato CSV <https://datatracker.ietf.org/doc/html/rfc4180>`_

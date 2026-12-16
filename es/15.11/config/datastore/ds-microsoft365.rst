@@ -10,6 +10,12 @@ El conector de Microsoft 365 proporciona la funcionalidad para obtener datos de 
 
 Esta funcionalidad requiere el plugin ``fess-ds-microsoft365``.
 
+.. note::
+
+   El SharePoint al que se dirige este conector es SharePoint Online (Microsoft 365). Para rastrear
+   una implementación local (on-premises) de SharePoint Server (2013, 2016, 2019 o Subscription
+   Edition), utilice :doc:`ds-sharepoint` en su lugar.
+
 Servicios compatibles
 =====================
 
@@ -38,9 +44,9 @@ Método 1: Colocar el archivo JAR directamente
     # Descargar desde el repositorio de CodeLibs (15.8.0 y posteriores no están en Maven Central)
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-microsoft365/X.X.X/fess-ds-microsoft365-X.X.X.jar
 
-    # 配置
+    # Colocar el archivo
     cp fess-ds-microsoft365-X.X.X.jar $FESS_HOME/app/WEB-INF/plugin/
-    # または
+    # O
     sudo cp fess-ds-microsoft365-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
 
 Método 2: Compilar desde el código fuente
@@ -57,7 +63,7 @@ Después de la instalación, reinicie |Fess|.
 Método de configuración
 =======================
 
-Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración básica
 --------------------
@@ -646,7 +652,7 @@ Rastrear grandes volúmenes de datos
 **Solución**:
 
 1. Dividir en múltiples almacenes de datos (por sitio, por unidad, etc.)
-2. Distribuir la carga mediante la configuración de horarios
+2. Distribuir la carga mediante la configuración de programación
 3. Ajustar ``number_of_threads`` para procesamiento paralelo
 4. Rastrear únicamente carpetas o sitios específicos
 
@@ -654,6 +660,7 @@ Información de referencia
 =========================
 
 - :doc:`ds-overview` - Descripción general de conectores de almacén de datos
+- :doc:`ds-sharepoint` - Conector de SharePoint Server (on-premises)
 - :doc:`ds-gsuite` - Conector de Google Workspace
 - :doc:`../../admin/dataconfig-guide` - Guía de configuración del almacén de datos
 - `Microsoft Graph API <https://docs.microsoft.com/en-us/graph/>`_

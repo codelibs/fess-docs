@@ -46,8 +46,8 @@ Valor
 Especifique el identificador al clasificar documentos.
 Especifíquelo en caracteres alfanuméricos.
 
-Rutas objetivo
-::::::::::::::
+Rutas incluidas
+:::::::::::::::
 
 Configure con expresiones regulares las rutas a las que se agregarán etiquetas.
 Puede especificar múltiples rutas describiéndolas en múltiples líneas.
@@ -56,7 +56,7 @@ Se configurará la etiqueta en los documentos que coincidan con las rutas especi
 Rutas excluidas
 :::::::::::::::
 
-Configure con expresiones regulares las rutas que desea excluir del objetivo entre las rutas objetivo de rastreo.
+Configure con expresiones regulares las rutas que desea excluir de entre las rutas objetivo de rastreo.
 Puede especificar múltiples rutas describiéndolas en múltiples líneas.
 
 Permisos

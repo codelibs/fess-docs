@@ -56,7 +56,7 @@ Instalación del plugin
 ======================
 
 La integración con Bedrock se proporciona como plugin ``fess-llm-bedrock``.
-Instálelo desde "Sistema" > "Plugins" en la pantalla de administración, o coloque el archivo JAR manualmente y reinicie |Fess|.
+Instálelo desde "Sistema" > "Plugin" en la pantalla de administración, o coloque el archivo JAR manualmente y reinicie |Fess|.
 
 ::
 
@@ -118,7 +118,7 @@ Todos los elementos de configuración del cliente del modo de búsqueda IA. Se c
      - ID de modelo, ID de perfil de inferencia o ARN
      - ``us.amazon.nova-2-lite-v1:0``
    * - ``rag.llm.bedrock.timeout``
-     - Timeout de solicitud (milisegundos)
+     - Tiempo de espera de la solicitud (milisegundos)
      - ``120000``
    * - ``rag.llm.bedrock.availability.check.interval``
      - Intervalo de verificación de disponibilidad (segundos)
@@ -182,7 +182,7 @@ Clave API
 
 Cuando se define ``rag.llm.bedrock.api.key``, se envía como ``Authorization: Bearer <key>``.
 Las claves API de Bedrock de corta duración caducan y solo son válidas en la región en la que se crearon; las de larga duración están asociadas a un usuario de IAM.
-El valor se enmascara en Administración > Sistema > Información del sistema cuando se define en ``fess_config.properties`` (o, en el caso de ``content_chunker.embedding.bedrock.api.key``, en ``system.properties``).
+El valor se enmascara en Administración > Información del sistema cuando se define en ``fess_config.properties`` (o, en el caso de ``content_chunker.embedding.bedrock.api.key``, en ``system.properties``).
 Si se pasa como la opción JVM ``-Dfess.config.rag.llm.bedrock.api.key``, el valor aparece en la lista de procesos (``ps`` y ``docker top``) y se escribe una advertencia al iniciar. Pásela en su lugar mediante la variable de entorno ``FESS_CONFIG_RAG_LLM_BEDROCK_API_KEY`` (consulte :ref:`config-env-override`).
 
 Credenciales de AWS (SigV4)
@@ -206,7 +206,7 @@ No se admiten los perfiles que usan IAM Identity Center (SSO).
 
 .. warning::
    Prefiera un rol de IAM (perfil de instancia de EC2, rol de tarea de ECS, identidad web de EKS) o el archivo de credenciales compartido del usuario que ejecuta |Fess|.
-   Las variables de entorno y las propiedades del sistema JVM se muestran sin enmascarar en Administración > Sistema > Información del sistema, por lo que no guarde en ellas claves de larga duración.
+   Las variables de entorno y las propiedades del sistema JVM se muestran sin enmascarar en Administración > Información del sistema, por lo que no guarde en ellas claves de larga duración.
 
 La entidad de IAM necesita ``bedrock:InvokeModel`` (Converse e InvokeModel) y ``bedrock:InvokeModelWithResponseStream`` (ConverseStream) sobre los modelos que utilice.
 Cuando el modelo es un perfil de inferencia, permita tanto el perfil de inferencia como los modelos fundacionales a los que enruta.
@@ -326,10 +326,10 @@ A diferencia de ``rag.llm.bedrock.*``, estas claves no se leen desde ``fess_conf
      - Solo Cohere: ``truncate`` (``NONE``/``START``/``END`` para v3, ``NONE``/``LEFT``/``RIGHT`` para v4). No se envía si está vacío
      - ``""``
    * - ``content_chunker.embedding.bedrock.timeout``
-     - Timeout de solicitud (milisegundos)
+     - Tiempo de espera de la solicitud (milisegundos)
      - ``120000``
    * - ``content_chunker.embedding.bedrock.connect.timeout``
-     - Timeout de conexión (milisegundos)
+     - Tiempo de espera de conexión (milisegundos)
      - ``5000``
    * - ``content_chunker.embedding.bedrock.availability.check.interval``
      - Intervalo de verificación de disponibilidad (segundos)
@@ -344,7 +344,7 @@ A diferencia de ``rag.llm.bedrock.*``, estas claves no se leen desde ``fess_conf
      - Límite superior de una espera de backoff, incluido ``Retry-After`` (milisegundos)
      - ``60000``
 
-``content_chunker.embedding.dimension`` debe ser un tamaño que el modelo produzca (consulte `Modelos compatibles`_); de lo contrario, el proveedor de embedding se reporta como no disponible con un log ERROR.
+``content_chunker.embedding.dimension`` debe ser un tamaño que el modelo produzca (consulte `Modelos compatibles`_); de lo contrario, el proveedor de embedding se reporta como no disponible con un registro de nivel ERROR.
 Los documentos se incrustan con ``input_type=search_document`` de Cohere y las consultas con ``search_query``.
 Cohere Embed v3 acepta como máximo 2048 caracteres por texto. Bedrock rechaza un texto más largo con ``400 ValidationException`` independientemente de lo que indique ``truncate``, y el plugin no acorta ni divide los textos.
 ``truncate`` (``END`` cuando no se define) se aplica únicamente a un texto de hasta 2048 caracteres que supere los 512 tokens.
@@ -369,7 +369,7 @@ Una consulta de credenciales fallida se recuerda durante 60 segundos, por lo que
 Acceso denegado
 ---------------
 
-Un ``403`` con ``type=AccessDeniedException`` en el log WARN significa que la clave API o la entidad de IAM no tiene permiso para invocar el modelo.
+Un ``403`` con ``type=AccessDeniedException`` en el registro de nivel WARN significa que la clave API o la entidad de IAM no tiene permiso para invocar el modelo.
 Compruebe los permisos de IAM indicados arriba y que el modelo se pueda usar desde su cuenta en la región configurada.
 
 Errores de validación
@@ -386,7 +386,7 @@ Estos loggers nunca escriben claves API, credenciales de AWS ni firmas.
 
 .. warning::
    Otros dos loggers escriben credenciales en DEBUG: el wire logging de Apache HttpClient escribe el encabezado ``Authorization``, y el firmante del SDK de AWS (``software.amazon.awssdk.http.auth.aws.internal.signer``) escribe la solicitud canónica, incluido el ``x-amz-security-token`` de las credenciales temporales.
-   Iniciar |Fess| con el nivel de log raíz en DEBUG habilita ambos; mantenga ``org.apache.hc`` y ``software.amazon.awssdk`` en INFO o superior.
+   Iniciar |Fess| con el nivel de registro raíz en DEBUG habilita ambos; mantenga ``org.apache.hc`` y ``software.amazon.awssdk`` en INFO o superior.
 
 Referencias
 ===========

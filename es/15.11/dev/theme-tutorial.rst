@@ -17,7 +17,7 @@ En ambos casos, revise `Lo que debe gestionar un tema`_. Si utiliza un tema crea
 Un tema mínimo
 ==============
 
-Los tres archivos siguientes forman un tema que gestiona la búsqueda, la paginación, los resultados agrupados, el inicio y cierre de sesión, el cambio de contraseña y el desafío para bots.
+Los tres archivos siguientes forman un tema que gestiona la búsqueda, la paginación, los resultados contraídos, el inicio y cierre de sesión, el cambio de contraseña y el desafío para bots.
 
 ::
 
@@ -231,11 +231,11 @@ Tenga en cuenta los siguientes puntos.
 
 - |Fess| inserta ``<base href>`` justo después de ``<head>``. Escriba las URL de la API y de las páginas como rutas relativas, como ``api/v2/...`` y ``search``, para que funcionen con cualquier ruta de contexto. Observe que un enlace ``href="#..."`` se resuelve respecto a ``<base href>``, no respecto a la página en pantalla.
 - Haga referencia a los archivos del tema desde ``index.html`` como ``{{themePath}}/...``.
-- ``index.html`` se sirve con una cabecera ``Content-Security-Policy``, por lo que los scripts en línea no se ejecutan. Coloque los scripts en archivos. Los scripts, las hojas de estilo y las fuentes de un CDN externo tampoco se cargan.
+- ``index.html`` se sirve con un encabezado ``Content-Security-Policy``, por lo que los scripts en línea no se ejecutan. Coloque los scripts en archivos. Los scripts, las hojas de estilo y las fuentes de un CDN externo tampoco se cargan.
 - Se devuelve el mismo ``index.html`` para cada ruta de la pantalla de búsqueda, como ``/`` y ``/search``. Este ejemplo envía el formulario a ``search`` con ``GET`` y busca el ``q`` de la URL.
 - El ejemplo tiene los textos escritos directamente en inglés y no tiene estilos. En un tema real, añada la localización y los estilos que necesite.
 
-Para probar el tema, comprima el contenido del directorio en un archivo ZIP, súbalo en [Sistema > Tema] de la consola de administración y establézcalo como tema predeterminado (consulte :doc:`../admin/theme-guide`).
+Para probar el tema, comprima el contenido del directorio en un archivo ZIP, súbalo en [Sistema > Tema] de la pantalla de administración y establézcalo como tema predeterminado (consulte :doc:`../admin/theme-guide`).
 
 ::
 
@@ -254,12 +254,12 @@ El JSON de la API v2 tiene la forma ``{"response": {"status": 0, ...}}``. Cuando
 Token CSRF
 ----------
 
-Las solicitudes ``POST``, ``PUT`` y ``DELETE`` necesitan la cabecera ``X-Fess-CSRF-Token`` (el inicio de sesión no). Utilice el ``csrf_token`` de ``GET /api/v2/ui/config`` o de la respuesta del inicio de sesión. Cambia en cada inicio de sesión, cierre de sesión y cambio de contraseña. Una solicitud que cambia el estado, posterior al fin de la sesión, se responde con ``403 forbidden``, no con ``401``, así que compruebe el estado de la sesión con ``GET /api/v2/auth/me``.
+Las solicitudes ``POST``, ``PUT`` y ``DELETE`` necesitan el encabezado ``X-Fess-CSRF-Token`` (el inicio de sesión no). Utilice el ``csrf_token`` de ``GET /api/v2/ui/config`` o de la respuesta del inicio de sesión. Cambia en cada inicio de sesión, cierre de sesión y cambio de contraseña. Una solicitud que cambia el estado, posterior al fin de la sesión, se responde con ``403 forbidden``, no con ``401``, así que compruebe el estado de la sesión con ``GET /api/v2/auth/me``.
 
 Inicio de sesión
 ----------------
 
-- Cuando ``login_required`` de ``GET /api/v2/ui/config`` es ``true``, muestre un formulario de inicio de sesión al usuario que no la haya iniciado.
+- Cuando ``login_required`` de ``GET /api/v2/ui/config`` es ``true``, muestre un formulario de inicio de sesión al usuario que no haya iniciado sesión.
 - Pida también que se inicie sesión cuando la búsqueda u otra API responda ``401 auth_required``. Una contraseña incorrecta también recibe ``auth_required``.
 - Ofrezca el inicio de sesión salvo que ``features.login_link`` sea ``false``. Si SSO está habilitado, el valor es la cadena ``sso/``: vaya allí en lugar de abrir un formulario.
 - Si ``features.sso_enabled`` es ``true``, el tema incluido también va a ``sso/`` cuando se necesita iniciar sesión. El ejemplo anterior no admite SSO.
@@ -293,10 +293,10 @@ Presentación de los resultados
 - Un enlace de resultado que pasa por ``go/`` registra el clic. Consulte los parámetros en ``addResult`` del ejemplo.
 - Cuando ``partial`` es ``true`` y no hay resultados, no significa que no haya coincidencias, sino que la búsqueda no se pudo ejecutar (consulte :doc:`../api/api-search`).
 
-Resultados agrupados
---------------------
+Resultados contraídos
+---------------------
 
-Cuando los resultados de búsqueda se agrupan, un resultado tiene ``collapsed_docs_count`` (el número de documentos que representa) y ``collapsed_docs_group`` (el valor que identifica el grupo). Una búsqueda con el valor de ``collapsed_docs_group`` en el parámetro ``collapse_group`` enumera los documentos del grupo. ``features.collapse_type`` indica por qué se agrupan (consulte :doc:`../api/api-uiconfig`).
+Cuando los resultados de búsqueda se contraen, un resultado tiene ``collapsed_docs_count`` (el número de documentos que representa) y ``collapsed_docs_group`` (el valor que identifica el grupo). Una búsqueda con el valor de ``collapsed_docs_group`` en el parámetro ``collapse_group`` enumera los documentos del grupo. ``features.collapse_type`` indica según qué criterio se contraen (consulte :doc:`../api/api-uiconfig`).
 
 Páginas de error
 ----------------
@@ -315,7 +315,7 @@ En 15.11, la API que utilizan los temas cambió como sigue. Para un tema creado 
    * - Cambio
      - Qué necesita el tema
    * - ``similar_docs_count`` y ``similar_docs_hash`` de un resultado son ahora ``collapsed_docs_count`` y ``collapsed_docs_group``, y el parámetro de búsqueda ``sdh`` es ahora ``collapse_group``. Los nombres antiguos no se leen.
-     - Sustituya los nombres. En caso contrario no aparece el enlace que abre los resultados agrupados, o la búsqueda no se limita al grupo.
+     - Sustituya los nombres. En caso contrario no aparece el enlace que abre los resultados contraídos, o la búsqueda no se limita al grupo.
    * - Una sesión iniciada con una contraseña que debe cambiarse no puede usarse hasta que se cambie.
      - Añada la gestión del `Cambio de contraseña`_. Sin ella, ese usuario no puede buscar.
    * - Se añadió el desafío para bots (desactivado de forma predeterminada).

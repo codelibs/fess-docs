@@ -2,8 +2,8 @@
 SearchList API
 ==========================
 
-Descripción General
-===================
+Visión General
+==============
 
 La SearchList API es una Admin API de |Fess| para buscar y gestionar documentos en el índice.
 Permite buscar, obtener, crear, actualizar y eliminar documentos.
@@ -80,7 +80,7 @@ Parámetros
    * - ``q``
      - String
      - No
-     - Consulta de búsqueda (máximo 1000 caracteres). Si no se especifica, se apunta a todos los documentos.
+     - Consulta de búsqueda (máximo 1000 caracteres). Si no se especifica, se consideran todos los documentos.
    * - ``sort``
      - String
      - No
@@ -587,7 +587,7 @@ Eliminar Documentos por Consulta
 Información de Referencia
 =========================
 
-- :doc:`api-admin-overview` - Descripción general de Admin API
+- :doc:`api-admin-overview` - Visión general de Admin API
 - :doc:`api-admin-documents` - API de registro masivo de documentos
 - :doc:`api-admin-crawlinginfo` - API de información de rastreo
 - :doc:`../../admin/searchlist-guide` - Guía de gestión de lista de búsqueda

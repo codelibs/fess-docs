@@ -10,7 +10,7 @@ Lo proporciona el plugin ``fess-script-ognl`` y su identificador es ``ognl``.
 
 Un script OGNL es una única expresión que produce un valor, como ``title + " - " + siteName`` o
 ``content.length() > 0``. No tiene sentencias, estructuras de control ni ``return``. Úselo para
-expresiones cortas, por ejemplo en el mapeo de campos, el refuerzo (boost) de documentos y el
+expresiones cortas, por ejemplo en el mapeo de campos, el impulso (boost) de documentos y el
 mapeo de rutas. Para un script que necesite sentencias o bucles, use
 :doc:`scripting-javascript` o :doc:`scripting-groovy`.
 
@@ -32,12 +32,12 @@ OGNL solo se usa donde su tipo de script se selecciona de forma explícita.
 
    * - Dónde
      - Cómo seleccionar OGNL
-   * - Data store
-     - Añada ``script_type=ognl`` a los parámetros de la configuración del data store
+   * - Almacén de datos
+     - Añada ``script_type=ognl`` a los parámetros de la configuración del almacén de datos
    * - Rastreo web y de archivos
      - Añada ``config.script.type=ognl`` a los parámetros de la configuración y escriba los
        scripts de campo como ``field.script.<campo>=<expresión>``
-   * - Regla de refuerzo de documentos
+   * - Regla de impulso de documentos
      - Establezca el tipo de script de la regla en ``ognl`` (cada regla tiene su propio tipo de
        script)
    * - Mapeo de rutas
@@ -51,7 +51,7 @@ OGNL solo se usa donde su tipo de script se selecciona de forma explícita.
 Cómo escribir expresiones
 =========================
 
-En los scripts de data store y de campo, escriba un ``campo=expresión`` por línea. Cada parámetro
+En los scripts de almacén de datos y de campo, escriba un ``campo=expresión`` por línea. Cada parámetro
 está disponible tanto como ``name`` como ``#name``.
 
 ::
@@ -74,8 +74,8 @@ Configuración
 
 El motor lee las siguientes claves de ``system.properties`` o de la propiedad de sistema de la
 JVM ``-Dfess.system.<clave>``. Si una clave está en ambos sitios, prevalece ``system.properties``.
-``system.properties`` es ``app/WEB-INF/conf/system.properties`` en el paquete ZIP y
-``/etc/fess/system.properties`` en los paquetes RPM y DEB.
+``system.properties`` es ``app/WEB-INF/conf/system.properties`` en la versión ZIP y
+``/etc/fess/system.properties`` en las versiones RPM y DEB.
 
 .. important::
    Las claves se leen solo una vez, cuando el motor se inicializa al arrancar. Tras cambiar
@@ -127,7 +127,7 @@ Los modos compat y strict
      - Disponible como ``container``
      - No disponible (``container`` se evalúa como ``null``)
    * - Clases
-     - ``@cualquier.Clase@metodo(...)`` alcanza cualquier clase
+     - ``@cualquier.Clase@método(...)`` alcanza cualquier clase
      - Solo se pueden alcanzar las clases de ``script.ognl.allowed.classes``
    * - Miembros
      - Sin restricción

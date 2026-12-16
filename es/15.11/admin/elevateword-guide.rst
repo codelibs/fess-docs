@@ -86,8 +86,8 @@ Desde la segunda línea en adelante se describen las palabras adicionales.
 
 ::
 
-"SuggestWord","Reading","Permissions","Labels","Boost"
-"fess","ふぇす","{role}role1","label1","100"
+    "SuggestWord","Reading","Permissions","Labels","Boost"
+    "fess","ふぇす","{role}role1","label1","100"
 
 Carga
 =====
@@ -105,8 +105,8 @@ Desde la segunda línea en adelante se describen las palabras adicionales.
 
 ::
 
-"SuggestWord","Reading","Permissions","Labels","Boost"
-"fess","ふぇす","{role}role1","label1","100"
+    "SuggestWord","Reading","Permissions","Labels","Boost"
+    "fess","ふぇす","{role}role1","label1","100"
 
 .. note::
    En la columna Permissions, especifique cada valor con ``{role}``, ``{user}`` o ``{group}``, como ``{role}role1`` (separe varios valores con comas). Un valor sin prefijo, como ``role1``, no se trata como un rol y la palabra no se sugiere a los usuarios que tienen ese rol. Las filas que contienen ``(deny)`` no se registran (consulte "Permisos" más arriba).

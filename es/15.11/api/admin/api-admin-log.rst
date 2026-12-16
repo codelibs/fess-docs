@@ -60,7 +60,7 @@ Solicitud
 Respuesta
 ---------
 
-En ``files`` se almacena un arreglo de objetos que representan la información de cada archivo de registro, y en ``total`` el número de elementos.
+En ``files`` se almacena un array de objetos que representan la información de cada archivo de registro, y en ``total`` el número de elementos.
 Cada objeto tiene los siguientes campos.
 
 .. list-table::

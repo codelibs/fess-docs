@@ -35,7 +35,7 @@ Parámetros de configuración
 Término de búsqueda
 :::::::::::::::::::
 
-Especifique el término de búsqueda que desea coincidir con la consulta de búsqueda.
+Especifique el término de búsqueda que desea hacer coincidir con la consulta de búsqueda.
 
 Consultas
 :::::::::
@@ -116,7 +116,7 @@ Los siguientes ajustes de ``fess_config.properties`` ajustan la generación.
      - Número máximo de sesiones leídas por término
      - ``200``
    * - ``related_query.generate.log.fetch.size``
-     - Número máximo de búsquedas posteriores leídas por término
+     - Número máximo de registros de búsqueda posteriores leídos por término
      - ``2000``
    * - ``related_query.generate.query.min.length``
      - Longitud mínima de un término y de una consulta relacionada (caracteres)

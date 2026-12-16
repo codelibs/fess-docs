@@ -6,7 +6,7 @@ Descripción general
 ===================
 
 El conector de SharePoint Server obtiene los archivos de bibliotecas de documentos y los elementos
-de lista de una implementación local (on-premises) de **SharePoint Server** (2013, 2016, 2019 o
+de lista de una implementación local (on-premises) de SharePoint Server (2013, 2016, 2019 o
 Subscription Edition) a través de su API REST/OData (y, para 2013, de su API XML/Atom), y los
 registra en el índice de |Fess|.
 
@@ -103,13 +103,13 @@ Lista de parámetros
      - Ruta administrada relativa al servidor del sitio (p. ej., ``/teams/eng``; use ``/`` para la colección de sitios raíz). Cuando se configura, se usa tal cual en lugar del prefijo fijo ``/sites/``, y ``site.name`` deja de ser necesario
    * - ``site.list_id``
      - No
-     - Rastrea una única lista mediante su GUID (modo Crawl de lista)
+     - Rastrea una única lista mediante su GUID (modo de rastreo de lista)
    * - ``site.list_name``
      - No
-     - Rastrea una única lista mediante su nombre visible (modo Crawl de lista)
+     - Rastrea una única lista mediante su nombre visible (modo de rastreo de lista)
    * - ``site.doclib_path``
      - No
-     - Ruta de la biblioteca de documentos dentro del sitio (modo Crawl de biblioteca de documentos), p. ej., ``/Shared Documents``
+     - Ruta de la biblioteca de documentos dentro del sitio (modo de rastreo de biblioteca de documentos), p. ej., ``/Shared Documents``
    * - ``site.exclude_list``
      - No
      - Patrones regex (separados por comas) de nombres de tipo de entidad de lista que se excluirán. Solo se aplica a un rastreo de todo el sitio
@@ -236,7 +236,7 @@ Lista de parámetros
      - Descripción
    * - ``include_pattern``
      - No
-     - Expresión regular que debe coincidir con el valor de un elemento para que se rastree. Consulte la nota bajo esta tabla para saber cuál es ese valor
+     - Expresión regular con la que debe coincidir el valor de un elemento para que se rastree. Se compara con la ruta relativa al servidor (para un archivo de biblioteca de documentos o un archivo adjunto de elemento de lista) o con ``FileRef`` (para un elemento de lista), no con la URL que se muestra en los resultados de búsqueda
    * - ``exclude_pattern``
      - No
      - Expresión regular que excluye del rastreo a un elemento que coincida
@@ -270,7 +270,7 @@ Lista de parámetros
      - Omite por completo la obtención de permisos por elemento (predeterminado: ``false``). Consulte `Permisos`_
    * - ``ignore_error``
      - No
-     - Registra en el log y omite un fallo de extracción de contenido de un archivo en lugar de hacer fallar el objetivo de rastreo (predeterminado: ``false``)
+     - Anota en el registro y omite un fallo de extracción de contenido de un archivo en lugar de hacer fallar el objetivo de rastreo (predeterminado: ``false``)
    * - ``default_permissions``
      - No
      - Cadenas de permisos separadas por comas que se combinan en la lista de roles de cada documento, además de lo que haya devuelto SharePoint
@@ -329,7 +329,7 @@ Campos disponibles
      - Nombre de archivo
    * - ``titleWithListName``
      - ``"[listName] title"``
-     - ``"[listName] filename"`` (el nombre de lista siempre está vacío en un crawl de biblioteca de documentos, por lo que en la práctica es solo el nombre de archivo)
+     - ``"[listName] filename"`` (el nombre de lista siempre está vacío en un rastreo de biblioteca de documentos, por lo que en la práctica es solo el nombre de archivo)
      - ``"[listName] filename"``
    * - ``listName``
      - Nombre visible de la lista, o ``""``
@@ -388,7 +388,7 @@ Campos disponibles
    obtenido de los propios metadatos de archivo de cada servicio. No compare el ``content_length``
    de este conector con esos valores.
 
-**Claves dinámicas: ``val_*``**
+**Claves dinámicas:** ``val_*``
 
 Cada clave del ``FieldValuesAsText`` de un elemento de lista (el mapa de valores de campo en bruto
 que SharePoint devuelve para ese elemento, incluidas las claves de metadatos OData como
@@ -396,7 +396,7 @@ que SharePoint devuelve para ese elemento, incluidas las claves de metadatos ODa
 con alguna de las claves fijas anteriores) y otro, incondicionalmente, con el prefijo ``val_`` - por
 ejemplo, un campo ``Status`` se convierte tanto en ``Status`` como en ``val_Status``.
 
-Las claves ``val_*`` solo existen en la **ruta de crawl de elementos de lista (ItemCrawl)**. Un
+Las claves ``val_*`` solo existen en la **ruta de rastreo de elementos de lista (ItemCrawl)**. Un
 archivo de biblioteca de documentos (FolderCrawl->FileCrawl) o un archivo adjunto de elemento de
 lista (ItemAttachmentsCrawl->FileCrawl) nunca produce ninguna clave ``val_*``.
 
@@ -408,7 +408,7 @@ más de uno de ``auth.kerberos.principal``, ``auth.ntlm.user`` y ``auth.oauth.cl
 de configuración de datos falla con un error de validación antes de que se realice ninguna
 solicitud. Esto es intencional: solo se registra una credencial en el cliente HTTP, y el ámbito bajo
 el que se registra coincide tanto con un desafío ``Negotiate`` como con uno ``NTLM``, por lo que
-configurar más de una produciría errores 401 que el log no explicaría en absoluto.
+configurar más de una produciría errores 401 que el registro no explicaría en absoluto.
 
 NTLM
 ----
@@ -443,44 +443,44 @@ Cualquier configuración fuera de esto no es compatible.
     auth.kerberos.krb5_conf={ruta a un krb5.conf. Solo se aplica cuando java.security.krb5.conf aún no está configurado.}
     auth.kerberos.debug={true o false. Salida de depuración de Krb5LoginModule. El valor predeterminado es false.}
 
-- **``krb5.conf`` se configura en ``jvm.crawler.options``**, como
-  ``-Djava.security.krb5.conf=/ruta/a/krb5.conf``. El rastreo de almacenes de datos se ejecuta en el
+- ``krb5.conf`` **se configura en** ``jvm.crawler.options``, como
+  ``-Djava.security.krb5.conf=/path/to/krb5.conf``. El rastreo de almacenes de datos se ejecuta en el
   **proceso hijo** del rastreador, por lo que configurar esto en cualquier lugar que solo afecte a
   la aplicación web no tiene ningún efecto, y reiniciar la aplicación web no recoge el cambio: hay
   que volver a ejecutar el trabajo de rastreo. ``auth.kerberos.krb5_conf`` es una comodidad para
   cuando aún nada ha configurado la propiedad: **nunca sobrescribe un valor ya configurado**, ya que
   la propiedad es global a la JVM y una única JVM de rastreo ejecuta todas las configuraciones de
   datos de un trabajo de rastreo. Cuando se abstiene de sobrescribir, registra una advertencia en el
-  log indicando ambas rutas.
-- **Ponga ``udp_preference_limit = 1`` en la sección ``[libdefaults]`` de ``krb5.conf``.** Sin esto,
+  registro indicando ambas rutas.
+- **Ponga** ``udp_preference_limit = 1`` **en la sección** ``[libdefaults]`` **de** ``krb5.conf``. Sin esto,
   el JDK intenta primero UDP, y cuando el KDC no responde (inalcanzable, un firewall que descarta
   UDP 88, o una respuesta mayor que el tamaño del datagrama), reintenta tres veces a treinta
   segundos cada una antes de recurrir a TCP. Un rastreo que parece bloqueado durante aproximadamente
-  un minuto y medio por cada autenticación, sin nada en el log, suele deberse a esto.
-- **Escriba siempre el principal como ``user@REALM``.** ``default_realm`` es global a la JVM, y
+  un minuto y medio por cada autenticación, sin nada en el registro, suele deberse a esto.
+- **Escriba siempre el principal como** ``user@REALM``. ``default_realm`` es global a la JVM, y
   varias granjas de SharePoint en distintos realms pueden tener que compartir un mismo
   ``krb5.conf``, de modo que un ``user`` sin realm se resuelve contra el realm que ese archivo
   indique en ese momento.
-- **``auth.kerberos.use_canonical_hostname`` es ``false`` de forma predeterminada**, deliberadamente
+- ``auth.kerberos.use_canonical_hostname`` **es** ``false`` **de forma predeterminada**, deliberadamente
   distinto del valor predeterminado propio de Apache HttpClient. Con esta opción activada, el host
   de destino pasa por una resolución DNS inversa antes de construir el nombre principal de servicio,
   lo que en mapeos de acceso alternativos o detrás de un balanceador de carga puede producir un
   nombre para el que no hay ningún SPN registrado, y el fallo resultante no dice nada sobre el DNS.
   Actívela solo si el SPN está realmente registrado con el nombre canónico.
-- **IIS Extended Protection configurado como ``tokenChecking=Require`` no puede funcionar.** Ni
+- **IIS Extended Protection configurado como** ``tokenChecking=Require`` **no puede funcionar.** Ni
   Apache HttpClient 4.5 ni 5.x admiten channel binding. IIS establece esto en ``None`` de forma
   predeterminada, por lo que normalmente no se da el caso, y no hay ninguna solución alternativa
   cuando sí se da.
 - **El ticket se obtiene una sola vez, al construirse el cliente HTTP del rastreo, y nunca se
   renueva.** Un rastreo que se ejecuta más tiempo que la vida útil del ticket empieza a fallar en la
   autenticación a mitad de camino.
-- **``auth.kerberos.password`` se almacena y se muestra en texto sin cifrar**, exactamente igual que
+- ``auth.kerberos.password`` **se almacena y se muestra en texto sin cifrar**, exactamente igual que
   ``auth.ntlm.password``. Fess no cuenta con ningún mecanismo de enmascaramiento para los parámetros
   de los manejadores de almacén de datos; la pantalla de edición de la configuración de datos los
   muestra como un área de texto plano. Dé preferencia a ``auth.kerberos.keytab`` y asigne al archivo
   keytab permisos restrictivos.
 - ``auth.kerberos.debug=true`` hace que ``Krb5LoginModule`` escriba en la salida estándar del
-  proceso del rastreador, no en el log de Fess.
+  proceso del rastreador, no en el registro de Fess.
 
 OAuth (ACS)
 -----------
@@ -507,7 +507,7 @@ Antes de activar OAuth solo se comprueba la presencia de ``auth.oauth.client_id`
 silencio si se omiten, lo que rompe la obtención del token sin ningún mensaje de validación
 dedicado.
 
-**``sp.version=2013`` y OAuth nunca han funcionado juntos.** Todas las llamadas a la API de
+``sp.version=2013`` **y OAuth nunca han funcionado juntos.** Todas las llamadas a la API de
 SharePoint 2013 que hace este conector pasan por el cliente XML/Atom, y ninguna ruta de código de
 ese cliente adjunta un token OAuth a una solicitud, de modo que, con ambos configurados, cada
 solicitud se envía sin autenticar. El rastreo registra una advertencia que indica exactamente esto y
@@ -519,7 +519,7 @@ Permisos
 
 ``role.skip=true`` (predeterminado ``false``) omite por completo la obtención de permisos por
 elemento: no se realiza ninguna llamada a ``GetListItemRole``, nunca se establece la clave ``role``
-para el elemento, y el documento termina llevando únicamente el ajuste estático de Permission de la
+para el elemento, y el documento termina llevando únicamente el ajuste estático de permisos de la
 configuración de datos y, si está configurado, ``default_permissions``; ningún permiso derivado de
 SharePoint llega a él en absoluto.
 
@@ -542,7 +542,7 @@ expanden y se asignan a roles de búsqueda de Fess:
 ``default_permissions`` (separado por comas) se combina **después** de todo lo anterior, y se aplica
 incluso cuando SharePoint no devolvió ningún rol para el elemento, el caso que producen tanto
 ``role.skip=true`` como «SharePoint no devolvió nada». La lista final de roles es la unión, sin
-duplicados, del ajuste estático de Permission de la configuración de datos, los roles derivados de
+duplicados, del ajuste estático de permisos de la configuración de datos, los roles derivados de
 SharePoint (salvo que se omitan) y ``default_permissions``.
 
 Subsitios y rutas administradas
@@ -580,8 +580,8 @@ de modo que ``site.max_depth=1`` rastrea los hijos directos de la raíz y nada m
 debajo de ``1`` mientras ``site.crawl_subsites=true`` desactiva de nuevo la función (no se rastrea
 ningún subsitio en absoluto) y se registra como advertencia al iniciarse el rastreo.
 
-Activar el rastreo de subsitios **multiplica el tiempo total del rastreo** aproximadamente por el
-número de subsitios descubiertos (limitado por ``site.max_depth``): cada uno recibe su propio
+Activar el rastreo de subsitios **aumenta el tiempo total del rastreo** aproximadamente en
+proporción al número de subsitios descubiertos (limitado por ``site.max_depth``): cada uno recibe su propio
 listado completo de carpetas, su propio listado de listas y, si no ha alcanzado el límite de
 profundidad, su propia llamada a ``webinfos``, todo ello además de todo lo que ya hace el rastreo
 del sitio raíz.
@@ -605,10 +605,10 @@ registra nada, porque un campo vacío significa simplemente que el parámetro no
 
 El grupo de conexiones HTTP se dimensiona en consecuencia. Apache HttpClient permite de forma
 predeterminada solo 2 conexiones por ruta, y todo el rastreo constituye una única ruta: sin aumentar
-este límite, cada hilo a partir del segundo pasaría el rastreo esperando una conexión en lugar de
+este límite, cada hilo a partir del tercero pasaría más tiempo esperando una conexión en lugar de
 hacer solicitudes.
 
-**``readInterval`` sigue marcando el ritmo de entrega de documentos, uno por intervalo, sea cual sea
+``readInterval`` **sigue marcando el ritmo de entrega de documentos, uno por intervalo, sea cual sea
 su valor.** Los hilos hacen que el rastreo descubra y obtenga contenido más rápido; no hacen que los
 documentos lleguen al indexador más rápido. Esto es intencional: dividir el intervalo configurado
 por el operador entre el número de hilos multiplicaría exactamente la carga que ese intervalo
@@ -630,8 +630,8 @@ Hay dos factores que ponen un techo a lo que más hilos realmente aportan:
   bloqueo impide que un hilo entregue a otro un grupo cuyos miembros aún se están leyendo, lo que
   indexaría los elementos que ese grupo protege sin ninguno de sus permisos. Una vez que un grupo
   está en la caché, cada referencia posterior a él es una consulta económica, por lo que se trata de
-  un **coste de caché fría**: el rastreo de un sitio con muchos grupos distintos pasa sus primeros
-  minutos más cerca de un único hilo que de ``n`` hilos, mientras que uno cuyos elementos comparten
+  un **coste de caché fría**: el rastreo de un sitio con muchos grupos distintos pasa su fase
+  inicial más cerca de un único hilo que de ``n`` hilos, mientras que uno cuyos elementos comparten
   un puñado de grupos apenas lo nota. ``role.skip=true``, que no lee ningún permiso, evita este
   coste por completo.
 - El descubrimiento es secuencial por sitio: el listado de carpetas y de listas de un sitio
@@ -642,18 +642,19 @@ Hay dos factores que ponen un techo a lo que más hilos realmente aportan:
 con una espera creciente antes de cada reintento: 2 segundos, luego 4, luego 8, duplicándose hasta
 un límite de 30 segundos, cada uno aleatorizado entre el 70 % y el 129 % de ese valor. Un objetivo
 de rastreo que sigue devolviendo 503 paga esta espera antes de cada reintento que realmente llega a
-hacer, pero no después del último.
+hacer, pero no después del último: no retrasa inútilmente a un objetivo que, al alcanzar
+``retry_limit``, acabará por rendirse.
 
 **Cada respuesta** (exitosa o no, incluida una página de un listado que el rastreo está a punto de
 descartar) se inspecciona en busca del encabezado de respuesta ``X-SharePointHealthScore`` (0
 inactivo a 10 muy ocupado). Una puntuación de 9 o superior hace que el rastreo espere antes de hacer
-cualquier otra cosa: la puntuación 9 espera unos 2 segundos, la 10 unos 4 segundos, y así
+cualquier otra cosa: la puntuación 9 espera unos 2 segundos, lo mismo que el primer reintento por 503 indicado antes, la 10 unos 4 segundos, y así
 sucesivamente, duplicándose por cada punto por encima de 9. **Esto se va acumulando a lo largo de
 todo el rastreo, sin ningún límite agregado**: una granja que se mantiene en una puntuación de
 estado de 9 bajo carga sostenida añade aproximadamente 2 segundos a *cada solicitud* que hace este
 conector, incluida cada página de cada listado de carpetas y de listas, lo que puede convertir un
-rastreo que de otro modo tardaría horas en uno que tarda sustancialmente más. Si un rastreo se
-ralentiza inesperadamente en un orden de magnitud, compruebe la puntuación de estado de la granja
+rastreo que de otro modo tardaría horas en uno que tarda un orden de magnitud más. Si un rastreo se
+ralentiza inesperadamente de forma notable, compruebe la puntuación de estado de la granja
 durante esa ventana antes de suponer que el problema es otro.
 
 Ejemplos de configuración
@@ -662,8 +663,8 @@ Ejemplos de configuración
 Todos estos ejemplos asumen NTLM. Para usar Kerberos u OAuth en su lugar, consulte `Autenticación`_
 y sustituya las líneas ``auth.ntlm.*``.
 
-Crawl de lista
---------------
+Rastreo de lista
+----------------
 
 Parámetros:
 
@@ -686,8 +687,8 @@ Script:
     content_length=content.length()
     last_modified=last_modified
 
-Crawl de biblioteca de documentos
----------------------------------
+Rastreo de biblioteca de documentos
+-----------------------------------
 
 Parámetros:
 
@@ -710,8 +711,8 @@ Script:
     content_length=content.length()
     last_modified=last_modified
 
-Crawl de un sitio ``/teams/``
------------------------------
+Rastreo de un sitio ``/teams/``
+-------------------------------
 
 ``site.path`` permite apuntar directamente a una biblioteca de documentos de un sitio bajo una ruta
 administrada distinta de ``/sites/``.
@@ -737,8 +738,8 @@ Script:
     content_length=content.length()
     last_modified=last_modified
 
-Crawl recursivo de subsitios
-----------------------------
+Rastreo recursivo de subsitios
+------------------------------
 
 Comienza en la colección de sitios raíz y sigue los subsitios hasta 3 niveles de profundidad.
 
@@ -768,19 +769,19 @@ Script:
 Limitaciones
 ============
 
-- **No hay ningún tipo de crawl incremental ni de delta.** En este conector no existe en ningún
+- **No hay ningún tipo de rastreo incremental ni de delta.** En este conector no existe en ningún
   sitio un token de cambio, una consulta de delta ni un filtrado de tipo «modificado desde la última
   vez»: cada ejecución hace un listado completo de todas las listas, carpetas y archivos que está
   configurada para alcanzar. ``delete_old_docs`` solo controla si los documentos que el rastreo
   completo actual no volvió a ver se eliminan después; eso es una limpieza posterior, no una
   obtención incremental.
-- **Los caracteres ``%`` y ``#`` en nombres de archivo/carpeta** se admiten en la ruta de código
+- **Los caracteres** ``%`` **y** ``#`` **en nombres de archivo/carpeta** se admiten en la ruta de código
   predeterminada (distinta de ``2013``). Solo SharePoint Server 2019 y Subscription Edition
   aceptan esos dos caracteres en un nombre; 2016 los sigue rechazando explícitamente, y 2013
-  también. La ruta predeterminada llega a esos archivos mediante los puntos finales
+  también. La ruta predeterminada llega a esos archivos mediante los endpoints
   ``...ByServerRelativePath(decodedUrl=...)``, que reciben la ruta ya decodificada, y el rastreo
-  escapa ambos caracteres en el enlace con el que indexa el archivo. **Con ``sp.version=2013`` no
-  es posible llegar a esos archivos**, porque usa los puntos finales más antiguos
+  escapa ambos caracteres en el enlace con el que indexa el archivo. **Con** ``sp.version=2013`` **no
+  es posible llegar a esos archivos**, porque usa los endpoints más antiguos
   ``...ByServerRelativeUrl(...)``, que interpretan su argumento como una URL ya codificada. Es una
   limitación deliberada y no una carencia: una granja de SharePoint 2013 no puede contener un
   nombre así. Solo importa si se apunta ``sp.version=2013`` a un servidor 2019 o Subscription
@@ -789,9 +790,8 @@ Limitaciones
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2019>`__
   y `File names - expanded support for special characters
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2016>`__.
-- **IIS Extended Protection con ``tokenChecking=Require`` no se puede admitir.** Ni Apache
-  HttpClient 4.5 ni 5.x implementan channel binding, del que depende Extended Protection en
-  ``Require``. IIS establece este ajuste en ``None`` de forma predeterminada, por lo que la mayoría
+- **IIS Extended Protection con** ``tokenChecking=Require`` **no se puede admitir.** Ni Apache
+  HttpClient 4.5 ni 5.x implementan channel binding. IIS establece este ajuste en ``None`` de forma predeterminada, por lo que la mayoría
   de las granjas no se ven afectadas, y no hay ninguna solución alternativa para una granja en la
   que esté configurado como ``Require``.
 - **Las contraseñas en los parámetros de configuración de datos se almacenan y se muestran en texto
@@ -800,12 +800,12 @@ Limitaciones
   almacén de datos, y la pantalla de edición de la configuración de datos los muestra en un área de
   texto plano. Dé preferencia a ``auth.kerberos.keytab`` frente a ``auth.kerberos.password`` cuando
   Kerberos esté disponible, y asigne al archivo keytab permisos restrictivos.
-- **``sp.version=2013`` y OAuth nunca han funcionado juntos.** Todas las llamadas a la API de
+- ``sp.version=2013`` **y OAuth nunca han funcionado juntos.** Todas las llamadas a la API de
   SharePoint 2013 pasan por el cliente XML/Atom, y ninguna ruta de código de ese cliente adjunta un
   token OAuth a una solicitud, de modo que, con ambos configurados, cada solicitud se envía sin
   autenticar. Use ``auth.ntlm.*`` para SharePoint 2013.
-- **Las rutas administradas distintas de ``/sites/`` y de la establecida mediante ``site.path``
-  siguen sin descubrirse por sí solas.** ``site.crawl_subsites`` recorre recursivamente solo desde
+- **Las rutas administradas distintas de** ``/sites/`` **y de la establecida mediante** ``site.path``
+  **siguen sin descubrirse por sí solas.** ``site.crawl_subsites`` recorre recursivamente solo desde
   el sitio raíz que configure, y ``site.path`` alcanza exactamente la única ruta administrada que
   establezca, no todas las rutas administradas de la granja.
 
@@ -815,7 +815,7 @@ Solución de problemas
 La autenticación falla en silencio
 ----------------------------------
 
-**Síntoma**: las solicitudes devuelven 401 (o algo similar) sin nada claro en el log que lo explique
+**Síntoma**: las solicitudes devuelven 401 (o algo similar) sin nada claro en el registro que lo explique
 
 **Puntos a verificar**:
 
@@ -829,7 +829,7 @@ La autenticación falla en silencio
 3. Para Kerberos, confirme que ``udp_preference_limit = 1`` está configurado en la sección
    ``[libdefaults]`` de ``krb5.conf``. Sin esto, un KDC que no responda puede hacer que cada
    autenticación se bloquee durante unos 90 segundos (tres reintentos UDP de 30 segundos) sin nada
-   en el log
+   en el registro
 4. Confirme que el principal está escrito como ``user@REALM``; un ``user`` sin realm se resuelve
    contra el ``default_realm`` que en ese momento indique el ``krb5.conf`` compartido
 5. Para OAuth, confirme que ``client_secret``, ``tenant`` y ``realm`` no están vacíos; solo se
@@ -866,7 +866,7 @@ No se indexa nada
 
 **Puntos a verificar**:
 
-1. Compruebe el log del rastreador en busca de errores o advertencias (establezca
+1. Compruebe el registro del rastreador en busca de errores o advertencias (establezca
    ``org.codelibs.fess.ds`` en ``DEBUG`` en ``app/WEB-INF/env/crawler/resources/log4j2.xml``)
 2. Compruebe si hay errores tipográficos en ``url``, ``site.name`` (o ``site.path``) y
    ``site.list_name``; recuerde que ``site.name`` no es necesario una vez que se configura

@@ -26,16 +26,16 @@ Requisitos Previos
 Instalación del Plugin
 ----------------------
 
-Instale desde la consola de administración en "Sistema" -> "Plugins":
+Instale desde la pantalla de administración en "Sistema" -> "Plugin":
 
-1. Descargue ``fess-ds-atlassian-X.X.X.jar`` de Maven Central
+1. Descargue ``fess-ds-atlassian-X.X.X.jar`` del `repositorio de CodeLibs <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-atlassian/>`__ (a partir de la versión 15.8.0 ya no está en Maven Central)
 2. Cargue e instale desde la pantalla de administración de plugins
 3. Reinicie |Fess|
 
 Método de Configuración
 =======================
 
-Configure desde la consola de administración en "Rastreador" -> "Almacén de Datos" -> "Crear Nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración Básica
 --------------------
@@ -48,7 +48,7 @@ Configuración Básica
      - Ejemplo de Configuración
    * - Nombre
      - Company Jira/Confluence
-   * - Nombre del Manejador
+   * - Nombre del manejador
      - JiraDataStore o ConfluenceDataStore
    * - Habilitado
      - Activado
@@ -108,7 +108,7 @@ Lista de Parámetros
      - ``cloud`` para Atlassian Cloud, ``datacenter`` para Data Center o Server (también se aceptan ``data_center`` y ``dc``). Si se omite, un nombre de host que termina en ``.atlassian.net`` se trata como Cloud y cualquier otro como Data Center.
    * - ``is_cloud``
      - No
-     - **Obsoleto** (use ``deployment``). ``true`` para Cloud, ``false`` para Data Center / Server. Sigue funcionando y registra una advertencia en el log; si se indican ambos, ``deployment`` tiene prioridad. Se eliminará en la versión 16.0.
+     - **Obsoleto** (use ``deployment``). ``true`` para Cloud, ``false`` para Data Center / Server. Sigue funcionando y registra una advertencia en el registro; si se indican ambos, ``deployment`` tiene prioridad. Se eliminará en la versión 16.0.
    * - ``auth_type``
      - Sí
      - Tipo de autenticación: ``oauth``, ``oauth2``, ``basic``, ``pat``
@@ -141,7 +141,7 @@ Lista de Parámetros
      - URL del token (OAuth 2.0, predeterminado: ``https://auth.atlassian.com/oauth/token``)
    * - ``oauth2.grant_type``
      - No
-     - Tipo de concesión (OAuth 2.0): ``authorization_code`` (predeterminado) o ``client_credentials``. Con ``client_credentials`` solo se requieren ``oauth2.client_id`` y ``oauth2.client_secret``, y los tokens obtenidos no se vuelven a guardar en la configuración del data store.
+     - Tipo de concesión (OAuth 2.0): ``authorization_code`` (predeterminado) o ``client_credentials``. Con ``client_credentials`` solo se requieren ``oauth2.client_id`` y ``oauth2.client_secret``, y los tokens obtenidos no se vuelven a guardar en la configuración del almacén de datos.
    * - ``basic.username``
      - Para autenticación básica
      - Nombre de usuario
@@ -162,7 +162,7 @@ Lista de Parámetros
      - Elementos máximos por solicitud de API de Confluence (predeterminado: ``25``, solo Confluence)
    * - ``issue.jql``
      - No
-     - **Obsoleto** (use ``jira.jql``). Sigue funcionando y registra una advertencia en el log; si se indican ambos, el nombre nuevo tiene prioridad. Se eliminará en la versión 16.0.
+     - **Obsoleto** (use ``jira.jql``). Sigue funcionando y registra una advertencia en el registro; si se indican ambos, el nombre nuevo tiene prioridad. Se eliminará en la versión 16.0.
    * - ``issue_max_results``
      - No
      - **Obsoleto** (use ``jira.max_results``). Mismo tratamiento que el anterior.
@@ -247,7 +247,7 @@ Para la Versión Cloud (Recomendado)
 
 1. Cree una aplicación en Atlassian Developer Console
 2. Obtenga credenciales de OAuth 2.0
-3. Configure los alcances requeridos:
+3. Configure los ámbitos requeridos:
 
    - Jira: ``read:jira-work``, ``read:jira-user``
    - Confluence: ``read:confluence-content.all``, ``read:confluence-user``
@@ -296,16 +296,16 @@ Rastree solo incidencias que coincidan con condiciones específicas:
 
 ::
 
-    # Solo un proyecto especifico
+    # Solo un proyecto específico
     jira.jql=project = "MYPROJECT"
 
-    # Excluir estados especificos
+    # Excluir estados específicos
     jira.jql=project = "MYPROJECT" AND status != "Closed"
 
     # Especificar periodo
     jira.jql=updated >= -30d
 
-    # Combinacion de multiples condiciones
+    # Combinación de múltiples condiciones
     jira.jql=project IN ("PROJ1", "PROJ2") AND updated >= -90d AND status != "Done"
 
 Para más detalles sobre JQL, consulte la `Documentación JQL de Atlassian <https://confluence.atlassian.com/jirasoftwarecloud/advanced-searching-764478330.html>`_.
@@ -372,7 +372,7 @@ Errores de Autenticación
 **Verifique**:
 
 1. Verifique que las credenciales de autenticación sean correctas
-2. Para la versión Cloud, verifique que los alcances apropiados estén configurados
+2. Para la versión Cloud, verifique que los ámbitos apropiados estén configurados
 3. Para la versión Server, verifique que el usuario tenga los permisos apropiados
 4. Para OAuth 2.0, verifique la expiración del token
 
@@ -398,7 +398,7 @@ No Se Pueden Obtener Datos
 1. Verifique que JQL no esté filtrando demasiado
 2. Verifique que el usuario tenga permisos de lectura en los proyectos/espacios
 3. Verifique la configuración del script
-4. Revise los logs en busca de errores
+4. Revise los registros en busca de errores
 
 Actualización de Token OAuth 2.0
 --------------------------------

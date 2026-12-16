@@ -9,14 +9,14 @@ El rastreo de archivos (Rastreo de Sistema de Archivos) permite registrar en el 
 
 La página de configuración de rastreo de archivos le permite administrar la configuración para rastrear archivos en el sistema de archivos o en carpetas compartidas en la red.
 
-El objetivo del rastreo se determina según el protocolo especificado en la «Ruta»:
+El objetivo del rastreo se determina según el protocolo especificado en «Rutas»:
 
 - ``file:/`` … sistema de archivos local o unidad montada
 - ``smb://`` … servidor de archivos o carpeta compartida de Windows (SMB/CIFS)
 - ``smb1://`` … servidor de archivos o carpeta compartida de Windows mediante el antiguo protocolo SMB1
 - ``ftp://`` … servidor FTP
-- ``s3://`` … bucket de Amazon S3 (requiere el plugin ``fess-storage-s3``)
-- ``gcs://`` … bucket de Google Cloud Storage (requiere el plugin ``fess-storage-gcs``)
+- ``s3://`` … cubo de Amazon S3 (requiere el plugin ``fess-storage-s3``)
+- ``gcs://`` … cubo de Google Cloud Storage (requiere el plugin ``fess-storage-gcs``)
 
 Método de gestión
 ==================
@@ -56,25 +56,25 @@ Pestaña Inclusiones y exclusiones
 
 |image2|
 
-Rutas a rastrear
-::::::::::::::::
+Rutas a incluir en el rastreo
+:::::::::::::::::::::::::::::
 
 Las rutas que coincidan con la expresión regular (formato Java) especificada en este elemento serán objeto del rastreador de |Fess|.
 
 .. note::
-   El patrón se aplica a la ruta completa de cada ruta que visita el rastreador, incluidas la ruta de inicio y los subdirectorios. Si especifica solo extensiones de archivo como ``.*\.(md|rst|adoc)$``, la ruta de inicio y los subdirectorios no coinciden con el patrón, el rastreador no llega a los archivos y no se rastrea nada. Para limitar los documentos por extensión, especifique el mismo patrón en "Rutas a buscar" (los directorios se siguen recorriendo y solo los archivos que coinciden son objeto de búsqueda). Use "Rutas a rastrear" únicamente con patrones que también coincidan con la ruta de inicio y los subdirectorios.
+   El patrón se aplica a la ruta completa de cada ruta que visita el rastreador, incluidas la ruta de inicio y los subdirectorios. Si especifica solo extensiones de archivo como ``.*\.(md|rst|adoc)$``, la ruta de inicio y los subdirectorios no coinciden con el patrón, el rastreador no llega a los archivos y no se rastrea nada. Para limitar los documentos por extensión, especifique el mismo patrón en "Rutas a incluir en la búsqueda" (los directorios se siguen recorriendo y solo los archivos que coinciden son objeto de búsqueda). Use "Rutas a incluir en el rastreo" únicamente con patrones que también coincidan con la ruta de inicio y los subdirectorios.
 
-Rutas excluidas del rastreo
-::::::::::::::::::::::::::::
+Rutas a excluir del rastreo
+:::::::::::::::::::::::::::
 
 Las rutas que coincidan con la expresión regular (formato Java) especificada en este elemento no serán objeto del rastreador de |Fess|.
 
-Rutas a buscar
-::::::::::::::
+Rutas a incluir en la búsqueda
+::::::::::::::::::::::::::::::
 
 Las rutas que coincidan con la expresión regular (formato Java) especificada en este elemento serán objeto de búsqueda.
 
-Rutas excluidas de la búsqueda
+Rutas a excluir de la búsqueda
 :::::::::::::::::::::::::::::::
 
 Las rutas que coincidan con la expresión regular (formato Java) especificada en este elemento no serán objeto de búsqueda.
@@ -189,7 +189,7 @@ Los otros parámetros pueden usar la configuración predeterminada.
 Rastrear carpeta compartida de Windows
 ---------------------------------------
 
-Para rastrear archivos bajo \\SERVER\SharedFolder, la configuración sería la siguiente.
+Para rastrear archivos bajo ``\\SERVER\SharedFolder``, la configuración sería la siguiente.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -220,10 +220,10 @@ En ese caso, la configuración sería la siguiente.
    * - Contraseña
      - (Ingrese)
 
-Rastrear buckets de Amazon S3
+Rastrear cubos de Amazon S3
 -----------------------------
 
-Para rastrear archivos en el bucket my-bucket, la configuración sería la siguiente.
+Para rastrear archivos en el cubo my-bucket, la configuración sería la siguiente.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -232,7 +232,7 @@ Para rastrear archivos en el bucket my-bucket, la configuración sería la sigui
    * - Nombre
      - Valor
    * - Nombre
-     - Bucket S3
+     - Cubo S3
    * - Rutas
      - s3://my-bucket/
 
@@ -241,8 +241,8 @@ El acceso a S3 requiere credenciales de autenticación. Agregue lo siguiente en 
 ::
 
     client.endpoint=https://s3.ap-northeast-1.amazonaws.com
-    client.accessKey=SU_CLAVE_DE_ACCESO
-    client.secretKey=SU_CLAVE_SECRETA
+    client.accessKey=YOUR_ACCESS_KEY
+    client.secretKey=YOUR_SECRET_KEY
     client.region=ap-northeast-1
 
 .. note::
@@ -251,10 +251,10 @@ El acceso a S3 requiere credenciales de autenticación. Agregue lo siguiente en 
    **Sistema > Plugin** de la pantalla de administración o con
    ``bin/fess-setup install plugin fess-storage-s3``.
 
-Rastrear buckets de Google Cloud Storage
+Rastrear cubos de Google Cloud Storage
 -----------------------------------------
 
-Para rastrear archivos en el bucket my-gcs-bucket, la configuración sería la siguiente.
+Para rastrear archivos en el cubo my-gcs-bucket, la configuración sería la siguiente.
 
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
@@ -263,7 +263,7 @@ Para rastrear archivos en el bucket my-gcs-bucket, la configuración sería la s
    * - Nombre
      - Valor
    * - Nombre
-     - Bucket GCS
+     - Cubo GCS
    * - Rutas
      - gcs://my-gcs-bucket/
 
@@ -271,8 +271,8 @@ El acceso a GCS requiere credenciales de autenticación. Agregue lo siguiente en
 
 ::
 
-    client.projectId=su-id-de-proyecto
-    client.credentialsFile=/ruta/a/service-account.json
+    client.projectId=your-project-id
+    client.credentialsFile=/path/to/service-account.json
 
 .. note::
    La compatibilidad con Google Cloud Storage proviene del plugin ``fess-storage-gcs``, que no

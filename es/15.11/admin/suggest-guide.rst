@@ -5,7 +5,7 @@ Palabra sugerida
 Descripción general
 ===================
 
-La página de palabras de sugerencia administra las palabras que se muestran en las sugerencias de palabras clave.
+La página de palabras sugeridas administra las palabras que se muestran en las sugerencias de palabras clave.
 
 Método de gestión
 ==================
@@ -13,7 +13,7 @@ Método de gestión
 Método de visualización
 -----------------------
 
-Para abrir la página de lista de palabras de sugerencia que se muestra a continuación, haga clic en [Sugerir > Palabra sugerida] en el menú izquierdo.
+Para abrir la página de lista de palabras sugeridas que se muestra a continuación, haga clic en [Sugerir > Palabra sugerida] en el menú izquierdo.
 
 |image0|
 
@@ -23,7 +23,7 @@ Si desea eliminar las palabras de un tipo de palabra, haga clic en el botón Eli
 Tipo de palabra
 :::::::::::::::
 
-- Todas: Todas las palabras registradas
+- Todo: Todas las palabras registradas
 - Documento: Palabras generadas a partir de documentos indexados
 - Término de búsqueda: Palabras generadas a partir de registros de búsqueda
 
@@ -33,7 +33,7 @@ Número de palabras
 Número de palabras registradas
 
 .. note::
-   Eliminar todas las palabras (tipo "Todas") no quita las palabras adicionales de las sugerencias: se vuelven a registrar a partir de la configuración de palabras adicionales justo después de la eliminación. Para que una palabra adicional deje de sugerirse, elimine su configuración en [Sugerir > Palabra elevada] (consulte :doc:`elevateword-guide`).
+   Eliminar todas las palabras (tipo "Todo") no quita las palabras adicionales de las sugerencias: se vuelven a registrar a partir de la configuración de palabras adicionales justo después de la eliminación. Para que una palabra adicional deje de sugerirse, elimine su configuración en [Sugerir > Palabra elevada] (consulte :doc:`elevateword-guide`).
 
 Candidatos de sugerencia a partir de documentos
 ===============================================
@@ -62,7 +62,7 @@ Las siguientes propiedades del sistema cambian este comportamiento.
      - ``20``
      - El número máximo de caracteres de una palabra compuesta. Un valor mayor que 30 se usa como 30. Un valor de 0 o menor, o un valor que no es un número, vuelve al valor predeterminado.
    * - ``fess.suggest.compound.break.chars``
-     - Los paréntesis, corchetes y llaves ``()[]{}<>`` y sus formas de ancho completo y japonesas (``（）［］｛｝＜＞〈〉《》「」『』【】〔〕``)
+     - Los paréntesis, corchetes, llaves y corchetes angulares ``()[]{}<>`` y sus formas de ancho completo y japonesas (``（）［］｛｝＜＞〈〉《》「」『』【】〔〕``)
      - Los caracteres que interrumpen una palabra compuesta; cada carácter del valor es uno de ellos. Un token que contiene uno de ellos no se incluye en una palabra compuesta, y la secuencia termina antes de él. El valor sustituye al valor predeterminado en lugar de añadirse a él. Un valor vacío significa que no hay ningún carácter de interrupción.
    * - ``fess.suggest.compound.break.tokens``
      - ``ら``

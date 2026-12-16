@@ -30,18 +30,18 @@ Devuelve los documentos que tienen la misma firma de contenido que el documento 
 - La API está desactivada de forma predeterminada. Para utilizarla, establezca ``api.search.similar=true`` en ``fess_config.properties`` y reinicie |Fess|. Mientras está desactivada, responde ``invalid_request`` (400). ``features.similar_documents`` de ``/api/v2/ui/config`` indica si está activada.
 - Al documento dado y a los documentos devueltos se les aplican el mismo filtro de roles, el mismo filtro de host virtual y la misma consulta adicional que en ``/api/v2/search``. Un documento que no existe y un documento que el llamante no puede ver devuelven ambos ``not_found`` (404). El propio documento dado y cualquier otro documento con la misma URL nunca se devuelven.
 - Con ``login.required=true``, un llamante anónimo recibe ``auth_required`` (401). Un token de acceso se puede usar igual que con ``/api/v2/search``.
-- Las solicitudes están limitadas a ``api.search.similar.rate.limit.per.minute`` (predeterminado: ``30``; ``0`` significa sin límite) por minuto, contadas por usuario con sesión iniciada o por IP de cliente en el caso de un invitado. Al superar el límite, el endpoint responde ``429`` con una cabecera ``Retry-After``.
-- Solo se devuelve una página, ordenada por URL y después por ID de documento. No hay parámetro ``start`` ni desplazamiento.
+- Las solicitudes están limitadas a ``api.search.similar.rate.limit.per.minute`` (predeterminado: ``30``; ``0`` significa sin límite) por minuto, contadas por usuario con sesión iniciada o por IP de cliente en el caso de un invitado. Al superar el límite, el endpoint responde ``429`` con un encabezado ``Retry-After``.
+- Solo se devuelve una página, ordenada por URL y después por ID de documento. No hay parámetros ``start`` ni de desplazamiento (offset).
 - A una solicitud para la que no se determina ningún host virtual (el host predeterminado) no se le añade el filtro de host virtual, por lo que también se incluyen los documentos que tienen un valor de host virtual (igual que ``/api/v2/search``). Restrinja por rol los documentos que los usuarios del host predeterminado no deben ver.
 - Cuando el contenido de un documento cambia y se vuelve a rastrear, su ``doc_id`` cambia. Un ``doc_id`` guardado puede pasar a ``not_found`` (404) después del nuevo rastreo.
 
 Qué documentos se devuelven
 ---------------------------
 
-|Fess| calcula una firma de contenido (``content_minhash_bits``) para cada documento al indexarlo. La API devuelve los documentos cuya firma es igual a la del documento dado. Es la misma agrupación que usan el informe de duplicados (:doc:`../admin/docreport-guide`), el parámetro de búsqueda ``collapse_group`` y los campos ``collapsed_docs_*`` (al contraer por contenido similar), pero funciona sin agrupar los resultados.
+|Fess| calcula una firma de contenido (``content_minhash_bits``) para cada documento al indexarlo. La API devuelve los documentos cuya firma es igual a la del documento dado. Es la misma agrupación que usan el informe de duplicados (:doc:`../admin/docreport-guide`), el parámetro de búsqueda ``collapse_group`` y los campos ``collapsed_docs_*`` (al contraer por contenido similar), pero funciona sin contraer los resultados.
 
 - Los documentos devueltos son copias o tienen casi el mismo contenido. Un documento cuyo contenido se editó lo suficiente como para cambiar la firma no se devuelve, por lo que no es una búsqueda de documentos sobre un tema parecido.
-- ``data`` es una matriz vacía (no un error) cuando el documento dado no tiene contenido o ninguna palabra, y cuando el motor de búsqueda funciona sin los plugins de CodeLibs (``search_engine.type`` con ``vanilla``, ``aws`` o el obsoleto ``cloud``; consulte :doc:`../config/search-engine-type`).
+- ``data`` es un array vacío (no un error) cuando el documento dado no tiene contenido o ninguna palabra, y cuando el motor de búsqueda funciona sin los plugins de CodeLibs (``search_engine.type`` con ``vanilla``, ``aws`` o el obsoleto ``cloud``; consulte :doc:`../config/search-engine-type`).
 
 Parámetros de solicitud
 -----------------------
@@ -108,7 +108,7 @@ Cada campo se describe a continuación.
    * - ``page_size``
      - Número de documentos solicitados, tras aplicar el límite descrito arriba.
    * - ``record_count``
-     - Número de documentos que tienen la misma firma, no solo los de ``data``. El recuento exacto solo se registra hasta ``query.track.total.hits`` (predeterminado: ``10000``).
+     - Número de documentos que tienen la misma firma, no solo los de ``data``. El recuento exacto solo se calcula hasta ``query.track.total.hits`` (predeterminado: ``10000``).
    * - ``record_count_relation``
      - Con ``EQUAL_TO``, el recuento es exacto; con ``GREATER_THAN_OR_EQUAL_TO``, solo se conoce el límite inferior.
    * - ``partial``
@@ -118,7 +118,7 @@ Cada campo se describe a continuación.
    * - ``shard_failed``
      - Indica si fallaron uno o más shards (bool).
    * - ``data``
-     - Matriz de documentos, ordenada por URL y después por ID de documento. Cada elemento tiene los mismos campos que un resultado de ``/api/v2/search`` (consulte :doc:`api-search`), incluido ``tags`` (las etiquetas visibles para el llamante, consulte :doc:`api-tag`). No hay consulta que resaltar, por lo que ``content_description`` es el resumen del contenido, y no hay ``score``.
+     - Array de documentos, ordenado por URL y después por ID de documento. Cada elemento tiene los mismos campos que un resultado de ``/api/v2/search`` (consulte :doc:`api-search`), incluido ``tags`` (las etiquetas visibles para el llamante, consulte :doc:`api-tag`). No hay consulta que resaltar, por lo que ``content_description`` es el resumen del contenido, y no hay ``score``.
 
 Tabla: Campos de la respuesta
 
@@ -141,10 +141,10 @@ Respuesta de error
    * - 405 Method Not Allowed
      - El método HTTP no está permitido.
    * - 429 Too Many Requests
-     - Se superó el límite de solicitudes por minuto. Una cabecera ``Retry-After`` indica los segundos que hay que esperar (``60``).
+     - Se superó el límite de solicitudes por minuto. Un encabezado ``Retry-After`` indica los segundos que hay que esperar (``60``).
    * - 500 Internal Server Error
      - Se produjo un error interno del servidor.
    * - 503 Service Unavailable
-     - El motor de búsqueda no pudo atender la solicitud: no está accesible o la rechazó por falta de capacidad. ``error.code`` es ``service_unavailable`` y una cabecera ``Retry-After`` indica los segundos que hay que esperar (``5``). La solicitud en sí es correcta, así que reintente tras una breve espera.
+     - El motor de búsqueda no pudo atender la solicitud: no está accesible o la rechazó por falta de capacidad. ``error.code`` es ``service_unavailable`` y un encabezado ``Retry-After`` indica los segundos que hay que esperar (``5``). La solicitud en sí es correcta, así que reintente tras una breve espera.
 
 Tabla: Respuesta de error

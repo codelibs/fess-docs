@@ -2,18 +2,18 @@
 API de LabelType
 ==========================
 
-Descripción general
-===================
+Visión General
+==============
 
 La API de LabelType es una API para gestionar los tipos de etiqueta de |Fess|.
 Los tipos de etiqueta permiten clasificar los resultados de búsqueda según las rutas rastreadas
 o el host virtual, y utilizarlos para filtrar (refinar) los resultados en la pantalla de búsqueda por etiqueta.
 
-Para conocer el método de autenticación y las especificaciones comunes de la Respuesta
+Para conocer el método de autenticación y las especificaciones comunes de la respuesta
 (código ``status``, campo ``version``, formato de errores, códigos de estado HTTP, etc.),
 consulte :doc:`api-admin-overview`.
 Para acceder a esta API, es necesario especificar un token de acceso con el permiso de Admin API
-(``admin-api``) en el encabezado ``Authorization: Bearer <token de acceso>``.
+(``{role}admin-api``, almacenado como ``Radmin-api``) en el encabezado ``Authorization: Bearer <token de acceso>``.
 
 URL base
 ========
@@ -67,7 +67,7 @@ Parámetros
 
    * - Parámetro
      - Tipo
-     - Obligatorio
+     - Requerido
      - Descripción
    * - ``size``
      - Integer
@@ -193,7 +193,7 @@ Descripción de campos
 
    * - Campo
      - Tipo
-     - Obligatorio
+     - Requerido
      - Descripción
    * - ``name``
      - String
@@ -279,7 +279,7 @@ En la actualización, además de los campos de creación, los siguientes campos 
 
    * - Campo
      - Tipo
-     - Obligatorio
+     - Requerido
      - Descripción
    * - ``id``
      - String
@@ -288,7 +288,7 @@ En la actualización, además de los campos de creación, los siguientes campos 
    * - ``version_no``
      - Integer
      - Sí
-     - Número de versión para bloqueo optimista. Especifique el valor de ``version_no`` incluido en la respuesta al obtener el registro. Si la versión especificada no coincide con la actual, la actualización fallará.
+     - Número de versión para bloqueo optimista. Especifique el valor de ``version_no`` incluido en la respuesta al obtener el tipo de etiqueta. Si la versión especificada no coincide con la actual, la actualización fallará.
 
 Respuesta
 ---------
@@ -366,6 +366,6 @@ Búsqueda usando etiqueta
 Véase también
 =============
 
-- :doc:`api-admin-overview` - Descripción general de Admin API
+- :doc:`api-admin-overview` - Visión general de Admin API
 - :doc:`../api-search` - API de búsqueda
 - :doc:`../../admin/labeltype-guide` - Guía de gestión de tipos de etiqueta

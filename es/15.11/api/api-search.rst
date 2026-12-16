@@ -24,7 +24,7 @@ Busca documentos que coincidan con la consulta y devuelve los resultados en el s
 Todos los nombres de campo del payload usan ``snake_case``.
 
 Parámetros de solicitud
-~~~~~~~~~~~~~~~~~~~~~~~
+-----------------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Parámetros de solicitud
@@ -34,7 +34,7 @@ Parámetros de solicitud
    * - ``start``
      - Posición de inicio desde 0 (integer, ``>=0``, valor predeterminado ``0``).
    * - ``offset``
-     - Devuelva el ``offset`` de la respuesta de la página anterior cuando solicite una página que empiece en ``rank.fusion.window_size`` (``200`` de forma predeterminada) o más allá (integer, ``>=0``, valor predeterminado ``0``). Con la fusión de rankings, las primeras páginas son resultados fusionados y las posteriores son resultados de palabras clave. ``offset`` es el número de los primeros resultados fusionados que no están en la ventana de los resultados de palabras clave; retrasa ``start`` en esa medida para que las páginas posteriores continúen las fusionadas sin huecos ni repeticiones. Si se omite, es ``0``.
+     - Devuelva el ``offset`` de la respuesta de la página anterior cuando solicite una página que empiece en ``rank.fusion.window_size`` (``200`` de forma predeterminada) o más allá (integer, ``>=0``, valor predeterminado ``0``). Con la fusión de rankings, las primeras páginas son resultados fusionados y las posteriores son resultados de palabras clave. ``offset`` es el número de los primeros resultados fusionados que no están en la ventana de los resultados de palabras clave; desplaza ``start`` hacia atrás en esa medida para que las páginas posteriores continúen las fusionadas sin huecos ni repeticiones. Si se omite, es ``0``.
    * - ``num``
      - Tamaño de página (integer, ``>=1``, valor predeterminado ``10``). ``<= 0`` resulta en ``invalid_request``. Los valores que superen el máximo configurado se ajustan silenciosamente. El ajuste puede detectarse comparando ``num`` en la solicitud con ``page_size`` en la respuesta.
    * - ``sort``
@@ -44,7 +44,7 @@ Parámetros de solicitud
    * - ``ex_q``
      - Expresión de consulta adicional. Se puede repetir.
    * - ``collapse_group``
-     - Lista los documentos de un grupo de colapso: indique el ``collapsed_docs_group`` de un resultado. La búsqueda ya no se colapsa. Mientras los resultados no se colapsan, filtra por la firma de contenido (requiere los plugins de CodeLibs; se ignora sin ellos).
+     - Lista los documentos de un grupo de resultados contraídos: indique el ``collapsed_docs_group`` de un resultado. En ese caso la búsqueda no se contrae. Mientras los resultados no se contraen, filtra por la firma de contenido (requiere los plugins de CodeLibs; se ignora sin ellos).
    * - ``fields.label``
      - Filtra por nombre de etiqueta. Se puede repetir. Este es el caso más común de la familia genérica ``fields.<name>``: cualquier parámetro de consulta ``fields.<name>`` limita los resultados a documentos donde el campo ``<name>`` coincide con el valor especificado.
    * - ``as.*``
@@ -56,7 +56,7 @@ Parámetros de solicitud
    * - ``facet.query``
      - Consulta de faceta. Se puede repetir (array).
    * - ``facet.size``
-     - Número máximo de términos de faceta a devolver (integer, ``>=1``). Cuando se indica junto con ``facet.field`` o ``facet.query``, un valor de ``0`` o menos y un valor que no es un entero producen ``invalid_request`` (HTTP 400). Un valor superior a ``query.facet.fields.size.max`` (por defecto ``1000``) se limita silenciosamente.
+     - Número máximo de términos de faceta a devolver (integer, ``>=1``). Cuando se indica junto con ``facet.field`` o ``facet.query``, un valor de ``0`` o menos y un valor que no es un entero producen ``invalid_request`` (HTTP 400). Un valor superior a ``query.facet.fields.size.max`` (valor predeterminado ``1000``) se limita silenciosamente.
    * - ``facet.minDocCount``
      - Número mínimo de documentos que debe contener un término de faceta (integer). Cuando se indica junto con ``facet.field`` o ``facet.query``, un valor que no es un entero produce ``invalid_request``.
    * - ``facet.sort``
@@ -246,7 +246,7 @@ La consulta se construye a partir de ``q``, ``sort``, ``lang``, ``ex_q``, ``fiel
 La búsqueda por scroll está deshabilitada de forma predeterminada (``api.search.scroll=false``). Mientras está deshabilitada, se devuelve ``invalid_request`` (400). Para habilitarla, establezca ``api.search.scroll=true`` en ``fess_config.properties`` (consulte :doc:`../config/search-scroll`).
 
 Parámetros de solicitud
-~~~~~~~~~~~~~~~~~~~~~~~
+-----------------------
 
 Los parámetros especificados explícitamente en la especificación son los siguientes:
 

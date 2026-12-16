@@ -9,7 +9,7 @@ API de resumen con IA
 Descripción general
 ===================
 
-La API de resumen con IA es una API v2 que redacta una respuesta breve a una consulta de búsqueda a partir de los primeros resultados de la búsqueda, con cada afirmación citada como ``[n]``. Un cliente la muestra encima de los resultados de búsqueda, como una tarjeta de «resumen de los resultados». El resumen se transmite mediante Server-Sent Events (SSE).
+La API de resumen con IA es una API v2 que redacta una respuesta breve a una consulta de búsqueda a partir de los primeros resultados de la búsqueda, con cada frase citada como ``[n]``. Un cliente la muestra encima de los resultados de búsqueda, como una tarjeta de «resumen de los resultados». El resumen se transmite mediante Server-Sent Events (SSE).
 
 La API se diferencia de la Chat API (:doc:`api-chat`) en lo siguiente.
 
@@ -44,10 +44,10 @@ Para los ajustes, consulte :ref:`rag-summary` en :doc:`../config/rag-chat`.
 Autenticación y CSRF
 ====================
 
-``POST /search/summary`` es una solicitud que modifica el estado, por lo que se requiere la cabecera ``X-Fess-CSRF-Token``. Para saber cómo obtener el token CSRF y para los detalles de autenticación y sesiones, consulte :doc:`api-overview`.
+``POST /search/summary`` es una solicitud que modifica el estado, por lo que se requiere el encabezado ``X-Fess-CSRF-Token``. Para saber cómo obtener el token CSRF y para los detalles de autenticación y sesiones, consulte :doc:`api-overview`.
 
 - Se aplican el mismo filtro de roles, filtro de host virtual y filtro de etiquetas que en ``/api/v2/search``, de modo que el resumen se redacta solo a partir de documentos que el llamante puede buscar.
-- Mientras «Inicio de sesión obligatorio» esté habilitado, un llamante anónimo recibe ``auth_required`` (HTTP 401). En este endpoint, un token de acceso no sustituye al inicio de sesión.
+- Mientras «Requiere inicio de sesión» esté habilitado, un llamante anónimo recibe ``auth_required`` (HTTP 401). En este endpoint, un token de acceso no sustituye al inicio de sesión.
 
 Límite de velocidad
 ===================
@@ -58,7 +58,7 @@ Límite de velocidad
 - Clave de configuración: ``api.summary.rate.limit.per.user.per.minute``
 - Si se establece un valor de ``0`` o inferior, el límite de velocidad se deshabilita.
 
-Cuando se supera el límite de velocidad, se devuelve un error ``rate_limited`` (HTTP 429) en un sobre JSON. La cabecera ``Retry-After`` tiene el valor fijo ``60`` (segundos).
+Cuando se supera el límite de velocidad, se devuelve un error ``rate_limited`` (HTTP 429) en un sobre JSON. El encabezado ``Retry-After`` tiene el valor fijo ``60`` (segundos).
 
 POST /search/summary
 ====================
@@ -94,15 +94,15 @@ El límite de tamaño del cuerpo de la solicitud es de 32 KiB. Si se supera, se 
      - No
      - Campos de filtro opcionales para la búsqueda.
    * - ``fields.label``
-     - string / matriz de string
+     - string / array de string
      - No
      - Restringe la búsqueda a etiquetas de la lista de permitidos.
    * - ``extra_queries``
-     - string / matriz de string
+     - string / array de string
      - No
      - Expresiones de consulta de facetas de la lista de permitidos.
    * - ``lang``
-     - string / matriz de string
+     - string / array de string
      - No
      - Idiomas a los que se limita la búsqueda.
 
@@ -125,7 +125,7 @@ Qué documentos se citan
 
 El servidor ejecuta la búsqueda de ``GET /api/v2/search`` para ``q``, ``fields``, ``extra_queries`` y ``lang``: la primera página, la ordenación predeterminada y el tamaño de página predeterminado, con el mismo filtro de roles y sin reescritura de la consulta. Los primeros ``rag.summary.context.max.documents`` resultados (valor predeterminado: ``5``) son las fuentes, y ``[n]`` en el resumen se refiere a la fuente cuyo ``rank`` es ``n``. De cada resultado se entregan al LLM como máximo ``rag.summary.context.max.chars`` caracteres (valor predeterminado: ``1500``).
 
-Por ello, un cliente que muestra el resumen encima de la lista de resultados de una búsqueda simple muestra los mismos documentos que la lista. Cuando la lista visible no es la primera página de esa búsqueda simple (otra página, una ordenación, un grupo de colapso, condiciones de búsqueda avanzada, etc.), las fuentes citadas pueden diferir de la lista, por lo que un cliente no debería solicitar un resumen en ese caso.
+Por ello, un cliente que muestra el resumen encima de la lista de resultados de una búsqueda simple muestra los mismos documentos que la lista. Cuando la lista visible no es la primera página de esa búsqueda simple (otra página, una ordenación, un grupo de resultados contraídos, condiciones de búsqueda avanzada, etc.), las fuentes citadas pueden diferir de la lista, por lo que un cliente no debería solicitar un resumen en ese caso.
 
 Respuesta
 ---------
@@ -141,7 +141,7 @@ Una respuesta correcta es una serie de eventos con nombre en formato ``text/even
    * - ``sources``
      - Los documentos a partir de los cuales se redacta el resumen (``{ sources: [AiSummarySource] }``). Se envía primero, antes de llamar al LLM, de modo que un cliente ya puede marcar en la lista de resultados los documentos citados.
    * - ``chunk``
-     - Fragmento del texto del resumen (``{ content }``). El texto cita las fuentes como ``[1]``, ``[2]``, etc. Un marcador puede quedar dividido entre dos fragmentos, así que represente el texto reunido hasta el momento.
+     - Fragmento del texto del resumen (``{ content }``). El texto cita las fuentes como ``[1]``, ``[2]``, etc. Un marcador puede quedar dividido entre dos fragmentos, así que renderice todo el texto reunido hasta el momento.
    * - ``done``
      - Evento final: el resumen está completo (``{ cached }``). ``cached`` es ``true`` cuando el resumen se sirvió desde la caché.
    * - ``no_answer``
@@ -247,7 +247,7 @@ Los fallos antes de que comience el flujo devuelven un sobre JSON. Una vez comen
    * - 400
      - Solicitud no válida (falta ``q``, un valor que supera la longitud máxima, ``rag.summary.enabled=false``, una consulta no válida, etc.).
    * - 401
-     - Se requiere autenticación («Inicio de sesión obligatorio» está habilitado y el llamante es anónimo).
+     - Se requiere autenticación («Requiere inicio de sesión» está habilitado y el llamante es anónimo).
    * - 403
      - Falta el token CSRF o ha caducado.
    * - 405
@@ -261,7 +261,7 @@ Los fallos antes de que comience el flujo devuelven un sobre JSON. Una vez comen
    * - 500
      - Error interno del servidor.
    * - 503
-     - No hay ningún LLM disponible (``service_unavailable``), o el motor de búsqueda no pudo aceptar la búsqueda (una cabecera ``Retry-After`` indica los segundos que hay que esperar).
+     - No hay ningún LLM disponible (``service_unavailable``), o el motor de búsqueda no pudo aceptar la búsqueda (un encabezado ``Retry-After`` indica los segundos que hay que esperar).
 
 Ejemplo de cURL
 ---------------

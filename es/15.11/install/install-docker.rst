@@ -258,7 +258,7 @@ Ejemplo de uso de OpenAI::
 Ejemplo de uso de Ollama::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-ollama.yaml up -d
-    $ docker exec -it ollama01 ollama pull gpt-oss:20b
+    $ docker exec -it ollama01 ollama pull gemma4:e4b
 
 .. warning::
 
@@ -269,7 +269,7 @@ Ejemplo de uso de Ollama::
 
 .. tip::
 
-   Después del inicio, en la pantalla de configuración "Sistema > General" del panel de administración,
+   Después del inicio, en la pantalla de configuración "Sistema > General" de la pantalla de administración,
    puede cambiar el proveedor de LLM a utilizar (``rag.llm.name``) y la configuración específica de cada
    proveedor. Sin embargo, estos cambios se guardan en el archivo de configuración dentro del contenedor,
    por lo que se perderán si se recrea el contenedor (``docker compose down`` seguido de ``up``).
@@ -349,7 +349,7 @@ Variables de entorno principales:
    * - ``FESS_PLUGINS``
      - Plugins que se instalan automáticamente al iniciar (formato ``name:version`` separado por espacios; ejemplo: ``fess-ds-wikipedia:15.11.0``)
    * - ``SEARCH_ENGINE_HTTP_URL``
-     - Punto de conexión HTTP de OpenSearch (valor predeterminado en ``compose.yaml``: ``http://search01:9200``)
+     - Endpoint HTTP de OpenSearch (valor predeterminado en ``compose.yaml``: ``http://search01:9200``)
    * - ``SEARCH_ENGINE_TYPE``
      - El tipo de motor de búsqueda (``default``, ``vanilla`` o ``aws``). ``vanilla`` requiere una imagen de Fess 15.9 o posterior; con imágenes anteriores utilice ``cloud`` (consulte :doc:`../config/search-engine-type`). En las imágenes 15.8, solo la variante ``-noble`` transmite el valor a Fess.
    * - ``SEARCH_ENGINE_USERNAME`` / ``SEARCH_ENGINE_PASSWORD``
@@ -478,7 +478,7 @@ Si desea utilizar un clúster de OpenSearch existente, inicie solo con ``compose
    ``SEARCH_ENGINE_USERNAME`` y ``SEARCH_ENGINE_PASSWORD``.
 
 Otros Overlays y Configuraciones
-=================================
+--------------------------------
 
 El repositorio ``docker-fess`` incluye, además de lo anterior, archivos Compose y directorios para otros usos.
 

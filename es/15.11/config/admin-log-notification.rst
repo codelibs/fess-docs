@@ -26,8 +26,8 @@ La notificación de registros funciona según el siguiente flujo.
 5. Después del envío de la notificación, los eventos procesados se eliminan del índice.
 
 .. note::
-   Cada nodo notifica únicamente los registros que el mismo ha generado (los eventos se filtran por ``hostname``).
-   En una configuración en cluster, se envía una notificación individual por cada nodo.
+   Cada nodo notifica únicamente los registros que él mismo ha generado (los eventos se filtran por ``hostname``).
+   En una configuración en clúster, se envía una notificación individual por cada nodo.
 
 .. note::
    Para evitar bucles infinitos, se excluyen de la notificación los registros de los loggers
@@ -47,8 +47,8 @@ Habilitación desde la Pantalla de Administración
 
 1. Inicie sesión en la pantalla de administración.
 2. Seleccione "General" del menú "Sistema".
-3. Active la casilla de verificación "Log Notification".
-4. Seleccione el nivel objetivo de notificación en "Log Notification Level" (``ERROR``, ``WARN``, ``INFO``, ``DEBUG``, ``TRACE``).
+3. Active la casilla de verificación "Notificación de registro".
+4. Seleccione el nivel objetivo de notificación en "Nivel de notificación de registro" (``ERROR``, ``WARN``, ``INFO``, ``DEBUG``, ``TRACE``).
 5. Haga clic en el botón "Actualizar".
 
 .. note::
@@ -259,7 +259,7 @@ Las Notificaciones no se Envían
 
 1. **Verificar la habilitación**
 
-   Verifique que "Log Notification" esté habilitada en la configuración "General" de la pantalla de administración.
+   Verifique que "Notificación de registro" esté habilitada en la configuración "General" de la pantalla de administración.
 
 2. **Verificar el destino de notificación**
 

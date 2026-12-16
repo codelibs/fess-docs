@@ -8,7 +8,7 @@ Los siguientes caracteres tienen un significado especial en la sintaxis de las c
 
     + - && || ! ( ) { } [ ] ^ " ~ * ? : \ /
 
-Estos caracteres se utilizan para invocar funciones de búsqueda como términos obligatorios/prohibidos (``+`` ``-``), operadores booleanos (``&&`` ``||`` ``!``), agrupación (``( )``), búsqueda por rango (``[ ]`` ``{ }``), búsqueda con impulso (boost) (``^``), búsqueda de frases (``"``), búsqueda difusa (fuzzy) y búsqueda de proximidad (``~``), búsqueda con comodines (``*`` ``?``) y búsqueda por campo (``:``).
+Estos caracteres se utilizan para invocar funciones de búsqueda como términos obligatorios/prohibidos (``+`` ``-``), operadores booleanos (``&&`` ``||`` ``!``), agrupación (``( )``), búsqueda por rango (``[ ]`` ``{ }``), búsqueda con boost (``^``), búsqueda de frases (``"``), búsqueda difusa (fuzzy) y búsqueda de proximidad (``~``), búsqueda con comodines (``*`` ``?``) y búsqueda por campo (``:``).
 
 Por ejemplo, si busca directamente símbolos como "/" o ":" incluidos en una URL o ruta de archivo, o "+" o "-" que aparecen en código de programación, puede obtener resultados de búsqueda no deseados. Consulte a continuación el método de escape.
 
@@ -38,7 +38,7 @@ Lista de caracteres especiales y su significado
      - Búsqueda por rango (``[ ]`` incluye los límites, ``{ }`` los excluye)
      - :doc:`search-range`
    * - ``^``
-     - Búsqueda con impulso (boost)
+     - Búsqueda con boost
      - :doc:`search-boost`
    * - ``"``
      - Búsqueda de frases (trata el texto entre comillas como una sola unidad; también puede usarse en lugar del escape)
@@ -84,7 +84,7 @@ Por ejemplo, si desea buscar el término "C++" tal como es, puede escaparlo de l
 Véase también
 -------------
 
-- :doc:`search-field` - Búsqueda con especificación de campos
+- :doc:`search-field` - Búsqueda por campo
 - :doc:`search-wildcard` - Búsqueda con comodines
 - :doc:`search-fuzzy` - Búsqueda difusa
 - :doc:`search-proximity` - Búsqueda de proximidad

@@ -1,6 +1,6 @@
-==========================
+========================================================
 Configuración de la funcionalidad de modo de búsqueda IA
-==========================
+========================================================
 
 .. note::
 
@@ -20,7 +20,7 @@ y la selección del proveedor LLM (``rag.llm.name``) se realiza desde ``system.p
 Pipeline de recuperación
 ========================
 
-El modo de búsqueda IA obtiene sus documentos de origen a través del pipeline estándar de búsqueda de |Fess| (rank fusión), con el control de acceso basado en roles y etiquetas habitual de |Fess|. Por defecto se usa búsqueda por palabras clave (BM25); el LLM no realiza por sí mismo la búsqueda, el ranking ni el embedding de los documentos.
+El modo de búsqueda IA obtiene sus documentos de origen a través del pipeline estándar de búsqueda de |Fess| (rank fusion), no de un índice vectorial dedicado, con el control de acceso basado en roles y etiquetas habitual de |Fess|. Por defecto se usa búsqueda por palabras clave (BM25); el LLM no realiza por sí mismo la búsqueda, el ranking ni el embedding de los documentos.
 
 Los dos tipos de solicitud ejecutan pipelines ligeramente distintos:
 
@@ -30,7 +30,7 @@ Los dos tipos de solicitud ejecutan pipelines ligeramente distintos:
 En el flujo de streaming, una llamada adicional al LLM **evalúa los resultados de búsqueda** y conserva únicamente los documentos que considera relevantes antes de generar la respuesta.
 
 Cómo funciona el modo de búsqueda IA
-========================
+====================================
 
 El modo de búsqueda IA opera con el siguiente flujo de múltiples etapas.
 
@@ -109,7 +109,7 @@ persistida en OpenSearch). Las rutas de configuración difieren; no las mezcle.
    * - ``rag.llm.name``
      - SystemProperty
      - ``-Dfess.system.rag.llm.name=gemini`` (solo como valor inicial por defecto)
-     - Si (Configuración general)
+     - Sí (Configuración general)
    * - ``rag.llm.gemini.api.key``
      - FessConfig
      - ``-Dfess.config.rag.llm.gemini.api.key=...``
@@ -168,7 +168,7 @@ Lista de configuraciones del núcleo que se pueden configurar en ``fess_config.p
      - Número máximo de documentos a incluir en el contexto
      - ``5``
    * - ``rag.chat.session.timeout.minutes``
-     - Tiempo de timeout de sesión (minutos)
+     - Tiempo de espera de la sesión (minutos)
      - ``30``
    * - ``rag.chat.session.max.size``
      - Número máximo de sesiones que se pueden mantener simultáneamente
@@ -277,11 +277,13 @@ no en archivos de propiedades.
 Personalización de prompts
 --------------------------
 
-Para personalizar los prompts del sistema, anule el ``fess_llm++.xml`` dentro del JAR del plugin.
+Para personalizar los prompts del sistema, vuelva a definir el componente del plugin.
 
 1. Obtenga ``fess_llm++.xml`` del archivo JAR del plugin en uso
-2. Realice los cambios necesarios
-3. Colóquelo en el lugar apropiado bajo ``app/WEB-INF/`` para anularlo
+2. Cree ``fess_llm+<nombre del componente>.xml`` (por ejemplo, ``fess_llm+openaiLlmClient.xml``) en ``app/WEB-INF/classes/``, con la definición completa del componente y los cambios necesarios
+3. No coloque una copia del propio ``fess_llm++.xml`` en ``app/WEB-INF/classes/``. El componente se registra dos veces y |Fess| no se inicia
+
+Para más detalles, consulte :doc:`llm-overview`.
 
 Para cada tipo de prompt (análisis de intención, evaluación, generación), están definidos diferentes
 prompts del sistema, optimizados según el uso.
@@ -306,7 +308,7 @@ Configuración relacionada con la gestión de sesiones de chat.
      - Descripción
      - Predeterminado
    * - ``rag.chat.session.timeout.minutes``
-     - Tiempo de timeout de sesión (minutos)
+     - Tiempo de espera de la sesión (minutos)
      - ``30``
    * - ``rag.chat.session.max.size``
      - Número máximo de sesiones que se pueden mantener simultáneamente
@@ -320,7 +322,7 @@ Comportamiento de sesiones
 
 - Cuando un usuario inicia un nuevo chat, se crea una nueva sesión
 - El historial de conversación se guarda en la sesión, permitiendo diálogo con contexto mantenido
-- Las sesiones se eliminan automáticamente después del tiempo de timeout
+- Las sesiones se eliminan automáticamente después del tiempo de espera
 - Cuando el historial de conversación excede el número máximo de mensajes, los mensajes antiguos se eliminan
 
 Control de concurrencia
@@ -330,12 +332,12 @@ El número de solicitudes simultáneas al LLM se controla por proveedor en ``fes
 
 ::
 
-    # Numero maximo de solicitudes simultaneas por proveedor (predeterminado: 5)
+    # Número máximo de solicitudes simultáneas por proveedor (predeterminado: 5)
     rag.llm.ollama.max.concurrent.requests=5
     rag.llm.openai.max.concurrent.requests=5
     rag.llm.gemini.max.concurrent.requests=5
 
-    # Timeout para adquirir un permiso de concurrencia (milisegundos, predeterminado: 30000)
+    # Tiempo de espera para adquirir un permiso de concurrencia (milisegundos, predeterminado: 30000)
     rag.llm.ollama.concurrency.wait.timeout=30000
 
 Consideraciones del control de concurrencia
@@ -344,12 +346,12 @@ Consideraciones del control de concurrencia
 - Configure también teniendo en cuenta los límites de tasa del lado del proveedor LLM
 - En entornos de alta carga, se recomienda configurar valores más pequeños
 - Cuando se alcanza el límite del número de solicitudes simultáneas, las solicitudes entran en cola y se procesan en orden
-- Si la espera para adquirir un permiso supera ``concurrency.wait.timeout``, la solicitud falla con un error de timeout
+- Si la espera para adquirir un permiso supera ``concurrency.wait.timeout``, la solicitud falla con un error de tiempo de espera agotado
 
 Modo de historial de conversación
 ==================================
 
-``rag.chat.history.assistant.content`` controla como se almacenan las respuestas del asistente en el historial de conversación.
+``rag.chat.history.assistant.content`` controla cómo se almacenan las respuestas del asistente en el historial de conversación.
 
 .. list-table::
    :header-rows: 1
@@ -358,7 +360,7 @@ Modo de historial de conversación
    * - Modo
      - Descripción
    * - ``smart_summary``
-     - (Predeterminado) Omite el cuerpo de la respuesta del asistente y conserva, por turno, únicamente la consulta de búsqueda pasada y los títulos de los documentos referenciados (hasta ``rag.chat.history.titles.max.count`` elementos)
+     - (Predeterminado) Omite el cuerpo de la respuesta del asistente y conserva, por turno, únicamente la consulta de búsqueda pasada y los títulos de los documentos referenciados (los primeros, hasta ``rag.chat.history.titles.max.count`` elementos)
    * - ``full``
      - Preserva la respuesta completa tal cual
    * - ``source_titles``
@@ -374,7 +376,7 @@ Modo de historial de conversación
 
    En el modo ``smart_summary``, el cuerpo de la respuesta se reemplaza por la consulta de búsqueda y los títulos referenciados, preservando el contexto de forma eficiente y reduciendo el uso de tokens.
    Los pares de mensajes de usuario y asistente se agrupan como turnos y se empaquetan óptimamente dentro de un presupuesto de caracteres.
-   Los límites máximos de caracteres para el historial y el resumen, así como el control por plugin, son gestionados por la implementación ``LlmClient`` de cada plugin ``fess-llm-*``.
+   Los límites máximos de caracteres para el historial y el resumen son gestionados por la implementación ``LlmClient`` de cada plugin ``fess-llm-*``.
 
 Regeneración de consulta
 ========================
@@ -413,14 +415,14 @@ La Chat API proporciona los siguientes tres endpoints:
    * - Endpoint
      - Descripción
    * - ``POST /api/v2/chat``
-     - Completado RAG por lotes (sin streaming)
+     - Completado de chat RAG por lotes (sin streaming)
    * - ``POST /api/v2/chat/stream``
-     - Streaming de completado RAG (Server-Sent Events)
+     - Completado de chat RAG en streaming (Server-Sent Events)
    * - ``DELETE /api/v2/chat/sessions/{session_id}``
      - Borrar el historial de conversación de una sesión
 
 Las solicitudes se envían con cuerpo JSON usando ``Content-Type: application/json``.
-Las solicitudes que modifican el estado (``POST`` / ``DELETE``) requieren el token CSRF (cabecera ``X-Fess-CSRF-Token``).
+Las solicitudes que modifican el estado (``POST`` / ``DELETE``) requieren el token CSRF (encabezado ``X-Fess-CSRF-Token``).
 Las respuestas se almacenan en el sobre común ``response``.
 
 .. note::
@@ -443,7 +445,7 @@ Cuerpo de la solicitud (JSON):
      - Requerido
      - Descripción
    * - ``message``
-     - Si
+     - Sí
      - Mensaje del usuario
    * - ``session_id``
      - No
@@ -469,7 +471,7 @@ Ejemplo de solicitud:
          -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
-         -d '{"message":"Por favor explicame como instalar Fess"}'
+         -d '{"message":"Por favor, explícame cómo instalar Fess"}'
 
 Ejemplo de respuesta:
 
@@ -513,7 +515,7 @@ Ejemplo de solicitud:
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
          --no-buffer \
-         -d '{"message":"Por favor explicame las características de Fess"}'
+         -d '{"message":"Por favor, explícame las características de Fess"}'
 
 Eventos SSE:
 
@@ -538,9 +540,9 @@ Eventos SSE:
    * - ``sources``
      - Información de documentos de referencia (``{ sources: [...] }``)
    * - ``done``
-     - Procesamiento completado (``{ session_id, html_content? }``). ``html_content`` contiene el string HTML renderizado desde Markdown
+     - Procesamiento completado (``{ session_id, html_content? }``). ``html_content`` contiene la cadena HTML renderizada desde Markdown
    * - ``error``
-     - Fallo terminal a mitad del stream (``{ phase?, message, error_code }``). Cubre timeout, longitud de contexto excedida, modelo no encontrado, respuesta inválida y errores de conexión
+     - Fallo terminal a mitad del stream (``{ phase?, message, error_code }``). Cubre tiempo de espera agotado, longitud de contexto excedida, modelo no encontrado, respuesta inválida y errores de conexión
 
 Borrar una sesión
 -----------------
@@ -576,7 +578,7 @@ Continuar conversación
 
 - Puede continuar la conversación dentro de la misma sesión de chat
 - Las respuestas consideran el contexto de las preguntas anteriores
-- Hacer clic en "Nuevo chat" reinicia la sesión
+- Hacer clic en "Nueva conversación" reinicia la sesión
 
 .. _rag-summary:
 
@@ -680,15 +682,15 @@ de búsqueda y al acceder a ``/chat`` se redirige a la página principal.
 
    - Docker: ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` (o ``fess-llm-openai`` / ``fess-llm-ollama`` / ``fess-llm-bedrock``) debe estar definido
    - Instalación por paquete: el JAR debe estar en ``app/WEB-INF/plugin/``
-   - El log de inicio debe incluir ``Installing fess-llm-XXX-15.11.0.jar``
+   - El registro de inicio debe incluir ``Installing fess-llm-XXX-15.11.0.jar``
 
 3. ¿Coincide ``rag.llm.name`` con un plugin instalado?
 
    - El valor por defecto es ``ollama``. Si solo el plugin Gemini está instalado, debe definir explícitamente ``gemini`` (igualmente ``openai`` para el plugin OpenAI)
-   - Método (a): editar ``rag.llm.name`` desde Administración > Sistema > General (sección RAG) y guardar
+   - Método (a): editar ``rag.llm.name`` desde Administración > Sistema > General (sección "Búsqueda IA") y guardar
    - Método (b): incluir ``-Dfess.system.rag.llm.name=gemini`` en ``FESS_JAVA_OPTS`` al inicio. Solo actúa como valor inicial por defecto antes de que se persista un valor en OpenSearch
 
-4. ¿Aparece repetidamente un WARN como ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` en el log?
+4. ¿Aparece repetidamente un WARN como ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` en el registro?
 
    - Síntoma típico cuando ``rag.llm.name`` sigue siendo ``ollama`` pero el plugin Ollama no está instalado
    - Definir ``rag.llm.name`` al proveedor realmente usado lo resuelve
@@ -700,7 +702,7 @@ de búsqueda y al acceder a ``/chat`` se redirige a la página principal.
    - Activar DEBUG en ``org.codelibs.fess.llm.gemini`` en ``log4j2.xml`` muestra mensajes como ``[LLM:GEMINI] Gemini is not available. apiKey is blank``
    - Para ``bedrock``, debe estar disponible ``rag.llm.bedrock.api.key`` o bien credenciales de AWS; activar DEBUG en ``org.codelibs.fess.llm.bedrock`` muestra por qué no se pudieron resolver las credenciales
 
-6. ¿Puede el host de Fess alcanzar al proveedor LLM?
+6. ¿Hay conectividad de red con el proveedor LLM?
 
    - Para APIs cloud (Gemini / OpenAI / Bedrock), el contenedor debe tener acceso saliente a Internet
    - Si se requiere un proxy, configure ``http.proxy.host`` / ``http.proxy.port`` (y opcionalmente ``http.proxy.username`` / ``http.proxy.password``) en ``fess_config.properties``. En entornos Docker, agregue ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` a ``FESS_JAVA_OPTS`` (desde |Fess| 15.6.1, los clientes LLM utilizan la configuración de proxy común de |Fess|)
@@ -712,7 +714,7 @@ de búsqueda y al acceder a ``/chat`` se redirige a la página principal.
    ``fess_config.properties`` o ``-Dfess.config.rag.chat.enabled=true``.
 
 El modo de búsqueda IA no se habilita
---------------------------
+-------------------------------------
 
 **Verificaciones**:
 
@@ -740,8 +742,8 @@ Respuestas lentas
 2. Reducir la configuración de max.tokens específica del proveedor (consulte la documentación de cada plugin ``fess-llm-*``)
 3. Reducir ``rag.chat.context.max.documents``
 
-Sesiones no se mantienen
-------------------------
+Las sesiones no se mantienen
+----------------------------
 
 **Verificaciones**:
 
@@ -752,7 +754,7 @@ Sesiones no se mantienen
 Configuración de depuración
 ---------------------------
 
-Para investigar problemas, puede ajustar el nivel de log para obtener logs detallados.
+Para investigar problemas, puede ajustar el nivel de registro para obtener registros detallados.
 
 ``app/WEB-INF/classes/log4j2.xml``:
 
@@ -762,8 +764,8 @@ Para investigar problemas, puede ajustar el nivel de log para obtener logs detal
     <Logger name="org.codelibs.fess.api.v2.handlers" level="DEBUG"/>
     <Logger name="org.codelibs.fess.chat" level="DEBUG"/>
 
-Los mensajes de log usan el prefijo ``[RAG]``, con subprefijos como ``[RAG:INTENT]``, ``[RAG:EVAL]`` y ``[RAG:ANSWER]`` para cada fase.
-A nivel INFO, se emiten logs de finalización de chat (tiempo transcurrido, cantidad de fuentes). A nivel DEBUG, se emiten detalles de uso de tokens, control de concurrencia y empaquetado del historial.
+Los mensajes de registro usan el prefijo ``[RAG]``, con subprefijos como ``[RAG:INTENT]``, ``[RAG:EVAL]`` y ``[RAG:ANSWER]`` para cada fase.
+A nivel INFO, se emiten registros de finalización del chat (tiempo transcurrido, cantidad de fuentes). A nivel DEBUG, se emiten detalles de uso de tokens, control de concurrencia y empaquetado del historial.
 
 Registro de búsqueda y tipo de acceso
 --------------------------------------

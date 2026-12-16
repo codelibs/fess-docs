@@ -65,9 +65,9 @@ Hosts virtuales
 Cuando hay hosts virtuales configurados, las etiquetas siguen el host virtual de la solicitud, igual que la faceta de etiquetas.
 
 - Una etiqueta guarda el host virtual de la solicitud que la creó.
-- En una solicitud que coincide con un host virtual, ``GET /api/v2/tags`` y el campo ``addable`` de los endpoints de etiquetas de documentos solo listan las etiquetas del llamador de ese host virtual. Una etiqueta de otro host virtual, o una que no tiene host virtual, no se lista. Renombrarla, eliminarla o ponerla en un documento por ``id`` responde ``not_found`` (404). Ponerla en un documento por ``name`` responde ``conflict`` (409), porque un llamador tiene una sola etiqueta de cada nombre entre todos los hosts virtuales. Una solicitud que no coincide con ningún host virtual ve todas las etiquetas.
+- En una solicitud que coincide con un host virtual, ``GET /api/v2/tags`` y el campo ``addable`` de los endpoints de etiquetas de documentos solo listan las etiquetas de quien llama de ese host virtual. Una etiqueta de otro host virtual, o una que no tiene host virtual, no se lista. Renombrarla, eliminarla o ponerla en un documento por ``id`` responde ``not_found`` (404). Ponerla en un documento por ``name`` responde ``conflict`` (409), porque quien llama tiene una sola etiqueta de cada nombre entre todos los hosts virtuales. Una solicitud que no coincide con ningún host virtual ve todas las etiquetas.
 - Una etiqueta de un host virtual se pone en un documento solo cuando la configuración de rastreo del documento tiene ese host virtual. Esto se aplica cuando el documento se indexa de nuevo, cuando se ejecuta el trabajo ``tag_updater`` y cuando la etiqueta se pone en el documento. Una etiqueta sin host virtual y un documento sin host virtual no tienen límite.
-- Un administrador puede cambiar el host virtual de una etiqueta, o eliminarla, en la pantalla Tipo de etiqueta (consulte :doc:`../admin/tagtype-guide`).
+- Un administrador puede cambiar el host virtual de una etiqueta, o eliminarla, en la pantalla Etiqueta de usuario (consulte :doc:`../admin/tagtype-guide`).
 
 Etiquetas de usuario en la búsqueda
 ===================================
@@ -82,7 +82,7 @@ etiquetas de usuario de la siguiente manera.
 - ``facet.field=tag`` devuelve en ``facet_field`` una faceta de las etiquetas que quien llama puede
   ver. Además de ``value`` y ``count``, cada grupo tiene ``label`` (el nombre de la etiqueta),
   ``owner``, ``mine`` y ``shared``.
-- ``fields.tag=<valor>`` acota los resultados a los documentos con una etiqueta. Indique tal cual el
+- ``fields.tag=<value>`` acota los resultados a los documentos con una etiqueta. Indique tal cual el
   ``value`` de ``tags`` de un resultado o de un grupo de la faceta.
 
 Una condición sobre etiquetas (``fields.tag``, ``tag:``, ``ex_q``, ``facet.query``) solo coincide
@@ -120,7 +120,7 @@ Método HTTP         GET
 Endpoint            ``/api/v2/tags``
 ==================  ====================================================
 
-Devuelve las etiquetas de quien llama, por orden de clasificación y nombre. No incluye las etiquetas
+Devuelve las etiquetas de quien llama, por orden de visualización y nombre. No incluye las etiquetas
 compartidas de otros usuarios.
 
 Respuesta
@@ -151,8 +151,8 @@ Si tiene éxito (200), se devuelven los siguientes campos directamente bajo ``re
 
    * - ``tags``
      - Las etiquetas de quien llama. Cada una tiene ``id``, ``value``, ``name``, ``shared``
-       (``true`` para una etiqueta compartida), ``sort_order`` y ``path_count`` (el número de URL
-       con la etiqueta).
+       (``true`` para una etiqueta compartida), ``sort_order`` (el orden de visualización) y
+       ``path_count`` (el número de URL con la etiqueta).
 
 Tabla: Campos de respuesta
 
@@ -167,7 +167,7 @@ Método HTTP         POST
 Endpoint            ``/api/v2/tags``
 ==================  ====================================================
 
-Crea una etiqueta de quien llama. Como solicitud que cambia el estado, requiere la cabecera
+Crea una etiqueta de quien llama. Como solicitud que cambia el estado, requiere el encabezado
 ``X-Fess-CSRF-Token`` (consulte :doc:`api-overview`).
 
 - Un usuario puede tener como máximo ``user.tag.max.tags`` (predeterminado: ``1000``) etiquetas. Si
@@ -212,7 +212,7 @@ Método HTTP         PUT
 Endpoint            ``/api/v2/tags/{tagId}``
 ==================  ====================================================
 
-Renombra una etiqueta de quien llama o cambia si está compartida. Se requiere la cabecera
+Renombra una etiqueta de quien llama o cambia si está compartida. Se requiere el encabezado
 ``X-Fess-CSRF-Token``.
 
 - El cuerpo contiene ``name``, ``shared`` o ambos.
@@ -248,7 +248,7 @@ Endpoint            ``/api/v2/tags/{tagId}``
 ==================  ====================================================
 
 Elimina una etiqueta de quien llama. Los documentos pierden su valor cuando se procesa la cola. Se
-requiere la cabecera ``X-Fess-CSRF-Token``. Una etiqueta compartida de otro usuario responde
+requiere el encabezado ``X-Fess-CSRF-Token``. Una etiqueta compartida de otro usuario responde
 ``forbidden`` (403), y una etiqueta que quien llama no puede ver, ``not_found`` (404).
 
 Si tiene éxito (200), ``response`` contiene ``id`` (el ID de la etiqueta eliminada) y ``deleted``
@@ -334,7 +334,7 @@ Método HTTP         POST
 Endpoint            ``/api/v2/documents/{docId}/tags``
 ==================  ====================================================
 
-Añade la URL del documento a una etiqueta de quien llama. Se requiere la cabecera
+Añade la URL del documento a una etiqueta de quien llama. Se requiere el encabezado
 ``X-Fess-CSRF-Token``.
 
 El cuerpo (``Content-Type: application/json``, como máximo 1 KiB) indica ``id``, una etiqueta
@@ -368,8 +368,8 @@ Método HTTP         DELETE
 Endpoint            ``/api/v2/documents/{docId}/tags/{tagId}``
 ==================  ====================================================
 
-Quita la URL del documento de la etiqueta de quien llama indicada por ``tagId``. Se requiere la
-cabecera ``X-Fess-CSRF-Token``. Una etiqueta de otro usuario responde ``forbidden`` (403) si quien
+Quita la URL del documento de la etiqueta de quien llama indicada por ``tagId``. Se requiere el
+encabezado ``X-Fess-CSRF-Token``. Una etiqueta de otro usuario responde ``forbidden`` (403) si quien
 llama puede verla y ``not_found`` (404) en caso contrario. Si tiene éxito, la respuesta contiene los
 campos de "Obtener las etiquetas de un documento" más ``removed``.
 

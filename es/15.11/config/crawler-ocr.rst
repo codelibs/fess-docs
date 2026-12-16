@@ -173,7 +173,7 @@ Consulte :doc:`../install/install-docker` para más detalles.
 Configuración por configuración de rastreo
 ==========================================
 
-Si especifica ``config.tika.tesseract.config`` en los "Parámetros de configuración" de una configuración de rastreo, puede sobrescribir los ajustes de OCR solo para esa configuración de rastreo.
+Si especifica ``config.tika.tesseract.config`` en el campo "Parámetro de configuración" de una configuración de rastreo, puede sobrescribir los ajustes de OCR solo para esa configuración de rastreo.
 
 ::
 
@@ -201,7 +201,7 @@ Una clave que ``TesseractOCRConfig`` no puede establecer se ignora, con una adve
 
 El archivo no se combina con los ajustes globales: una propiedad que el archivo no establece tiene el valor predeterminado de Tika, no el valor de ``crawler.document.ocr.*``. El valor predeterminado de ``language`` es ``eng``, el de ``timeoutMillis`` es ``120000`` y el de ``preserveInterwordSpacing`` es ``false``.
 Escriba siempre ``language`` cuando indique este archivo.
-Si reconoce japonés, chino o coreano, escriba también ``preserveInterwordSpacing=true``, que |Fess| establece para los ajustes globales. Sin él, Tesseract inserta un espacio entre los caracteres (por ejemplo, ``請 求 書``) y una búsqueda de ``請求書`` no encuentra el documento.
+Para reconocer japonés, chino o coreano, escriba también ``preserveInterwordSpacing=true``, que |Fess| establece para los ajustes globales. Sin él, Tesseract inserta un espacio entre los caracteres (por ejemplo, ``請 求 書``) y una búsqueda de ``請求書`` no encuentra el documento.
 
 Indicar ``config.tika.tesseract.config`` también activa o desactiva el OCR para esa configuración de rastreo:
 
@@ -212,7 +212,7 @@ Notas operativas
 ================
 
 - El OCR consume mucha CPU y ralentiza considerablemente el rastreo. Considere reducir el número de hilos del rastreador o activar el OCR solo en las configuraciones de rastreo que lo necesiten.
-- En las configuraciones de rastreo web nuevas, el patrón de URL excluidas predeterminado excluye las URL de imágenes (jpg, png, gif, etc.). Para rastrear imágenes de un sitio web, elimínelas de "URL excluidas del rastreo". El rastreo de archivos incluye las imágenes.
+- En las configuraciones de rastreo web nuevas, el patrón de URL excluidas predeterminado excluye las URL de imágenes (jpg, png, gif, etc.). Para rastrear imágenes de un sitio web, elimínelas de "URLs a excluir del rastreo". El rastreo de archivos incluye las imágenes.
 - También se aplican los límites de tamaño del rastreador. Para el límite de tamaño de indexación por tipo de archivo (predeterminado: 10 MB), consulte :doc:`crawler-basic`.
 - La precisión del OCR depende de la calidad del escaneo. En general, la escritura a mano no se reconoce bien.
 - Tesseract puede no detectar la orientación de una página al revés con poco texto, por lo que conviene escanear las páginas en posición vertical.
@@ -222,7 +222,7 @@ Notas de actualización
 ======================
 
 Hasta la versión 15.8, el ``tika.xml`` incluido excluía ``org.apache.tika.parser.ocr.TesseractOCRParser``, por lo que el OCR seguía desactivado incluso con ``crawler.document.ocr.enabled=true``.
-El ``tika.xml`` de la versión 15.9 ya no excluía este analizador.
+El ``tika.xml`` de la versión 15.9 no excluye este analizador.
 La versión 15.11 usa Apache Tika 4, que no tiene archivo de configuración XML. |Fess| ya no incluye ``tika.xml`` ni lo lee. El OCR se activa con ``crawler.document.ocr.enabled``. También permanece desactivado si el archivo de propiedades de Tesseract de la configuración de rastreo define ``skipOcr=true``, si no existe el comando ``tesseract`` o si los ajustes de OCR no son válidos.
 
 Para un ``tika.xml`` que quedó de una versión anterior y para el archivo de propiedades de una configuración de rastreo, consulte :ref:`upgrade-1510-tika`.

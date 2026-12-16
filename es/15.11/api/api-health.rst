@@ -21,7 +21,7 @@ Endpoint            ``/api/v2/health``
 Devuelve una instantánea del estado del clúster del motor de búsqueda (etiqueta ``monitor``).
 El estado HTTP es 200 cuando el estado del clúster es ``GREEN`` o ``YELLOW``, y 503 cuando es ``RED`` o cuando no se puede acceder al motor de búsqueda.
 
-Se devuelve ``YELLOW`` cuando el estado del clúster es ``YELLOW``, y también cuando el estado del clúster es ``GREEN`` pero uno de los índices de |Fess|, o todo el clúster, tiene un bloqueo que rechaza las escrituras. Por ejemplo, OpenSearch pone los índices en modo de solo lectura cuando el uso de disco supera el umbral de marca de agua flood-stage. Las búsquedas siguen funcionando en este estado, pero el rastreo, el cambio de la configuración y la actualización del índice fallan. No se cuentan los índices de otras aplicaciones que comparten el clúster. Cuando no se pueden leer los bloqueos, el estado permanece en ``GREEN``. Como este endpoint puede llamarse sin autenticación, la respuesta no indica por qué el estado es ``YELLOW``; un administrador debe comprobar el motivo en el lado de OpenSearch.
+Se devuelve ``YELLOW`` cuando el estado del clúster es ``YELLOW``, y también cuando el estado del clúster es ``GREEN`` pero uno de los índices de |Fess|, o todo el clúster, tiene un bloqueo que rechaza las escrituras. Por ejemplo, OpenSearch pone los índices en modo de solo lectura cuando el uso de disco supera el umbral de marca de agua flood-stage. Las búsquedas siguen funcionando en este estado, pero el rastreo, el cambio de la configuración y la actualización del índice fallan. No se tienen en cuenta los índices de otras aplicaciones que comparten el clúster. Cuando no se pueden leer los bloqueos, el estado permanece en ``GREEN``. Como este endpoint puede llamarse sin autenticación, la respuesta no indica por qué el estado es ``YELLOW``; un administrador debe comprobar el motivo en el lado de OpenSearch.
 
 Este endpoint respeta la invariante del sobre: "``status >= 1`` ⇔ estado HTTP ``>= 400``".
 
@@ -31,7 +31,7 @@ Este endpoint respeta la invariante del sobre: "``status >= 1`` ⇔ estado HTTP 
 
 .. note::
 
-   ``/api/v2/search`` no responde 503 cuando no se puede acceder al motor de búsqueda. Responde 200 con ``partial: true`` y sin resultados (consulte :doc:`api-search`). Un cliente que deba distinguir «sin resultados» de «el motor de búsqueda está caído» debe comprobar ``partial`` en la respuesta de búsqueda y puede confirmar el estado del motor de búsqueda con este endpoint.
+   ``/api/v2/search`` no responde 503 cuando no se puede acceder al motor de búsqueda. Responde 200 con ``partial: true`` y sin resultados (consulte :doc:`api-search`). Un cliente que deba distinguir «sin resultados» de «el motor de búsqueda está caído» debe comprobar ``partial`` en la respuesta de búsqueda y confirmar el estado del motor de búsqueda con este endpoint.
 
 Los campos de ``engine`` son los siguientes:
 

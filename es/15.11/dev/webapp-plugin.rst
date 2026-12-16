@@ -15,7 +15,7 @@ DI (Lasta Di). Los usos representativos son los siguientes:
 - Sustitución de componentes del núcleo de |Fess| (mediante subclases)
 - Adición de endpoints de API REST (``WebApiManager``)
 - Ampliación del comportamiento de búsqueda (comandos de consulta,
-  fusión de rangos, etc.)
+  Rank Fusion, etc.)
 
 .. note::
 
@@ -242,7 +242,7 @@ Registre el componente en ``fess_api++.xml``:
     public class ExampleApiManager extends BaseApiManager {
 
         public ExampleApiManager() {
-            // Prefijo de la ruta que gestiona este manejador
+            // Prefijo de la ruta que gestiona este gestor
             setPathPrefix("/api/example");
         }
 
@@ -253,7 +253,7 @@ Registre el componente en ``fess_api++.xml``:
 
         @Override
         public boolean matches(final HttpServletRequest request) {
-            // Determina si este manejador procesa la solicitud
+            // Determina si este gestor procesa la solicitud
             return request.getServletPath().startsWith(pathPrefix);
         }
 
@@ -265,7 +265,7 @@ Registre el componente en ``fess_api++.xml``:
 
         @Override
         protected void writeHeaders(final HttpServletResponse response) {
-            // Configuración de las cabeceras de la respuesta (según sea necesario)
+            // Configuración de los encabezados de la respuesta (según sea necesario)
         }
     }
 
@@ -314,13 +314,13 @@ La interfaz tiene los siguientes métodos:
 
 Para usar el codificador:
 
-#. Coloque el jar en el directorio ``WEB-INF/plugin``. Como en cualquier plugin de aplicación web, el manifiesto necesita ``Fess-WebAppJar: true`` (consulte "pom.xml y el Manifiesto"); sin él, el componente no se encuentra.
-#. Establezca ``app.password.algorithm`` en ``fess_config.properties`` con el id (``argon2`` para ``argon2PasswordEncoder``). El id debe estar en minúsculas y no debe contener ``}``. A partir de ese momento, las contraseñas nuevas y las modificadas se procesan con él. Las contraseñas almacenadas con otro id, o como un hash antiguo sin id, se calculan de nuevo en el siguiente inicio de sesión correcto de su usuario mientras ``app.password.upgrade.enabled`` sea ``true`` (valor por defecto).
+#. Coloque el jar en el directorio ``WEB-INF/plugin``. Como en cualquier plugin de aplicación web, el manifiesto necesita ``Fess-WebAppJar: true`` (consulte «pom.xml y el Manifiesto»); sin él, el componente no se encuentra.
+#. Establezca ``app.password.algorithm`` en ``fess_config.properties`` con el id (``argon2`` para ``argon2PasswordEncoder``). El id debe estar en minúsculas y no debe contener ``}``. A partir de ese momento, a las contraseñas nuevas y a las modificadas se les calcula el hash con él. Las contraseñas almacenadas con otro id, o como un hash antiguo sin id, se calculan de nuevo en el siguiente inicio de sesión correcto de su usuario mientras ``app.password.upgrade.enabled`` sea ``true`` (valor por defecto).
 
 Tenga en cuenta lo siguiente:
 
 - El codificador es un singleton compartido por todos los hilos, por lo que debe ser seguro para hilos.
-- El límite de longitud pertenece al codificador. Cuando se establece una contraseña (pantalla de gestión de usuarios, cambio de contraseña forzado, ``/api/v2/auth/password`` y la API de administración), |Fess| rechaza una contraseña más larga que ``getMaxPasswordBytes()`` del algoritmo de ``app.password.algorithm`` con "La contraseña no debe superar los N bytes."; con ``0`` o menos, solo comprueba ``password.max.length``. |Fess| no aplica ningún límite de longitud al verificar un hash almacenado; que una contraseña más larga pueda coincidir depende de ``matches``.
+- El límite de longitud pertenece al codificador. Cuando se establece una contraseña (pantalla de gestión de usuarios, cambio de contraseña forzado, ``/api/v2/auth/password`` y la API de administración), |Fess| rechaza una contraseña más larga que ``getMaxPasswordBytes()`` del algoritmo de ``app.password.algorithm`` con «La contraseña no debe superar los N bytes.»; con ``0`` o menos, solo comprueba ``password.max.length``. |Fess| no aplica ningún límite de longitud al verificar un hash almacenado; que una contraseña más larga pueda coincidir depende de ``matches``.
 - Mantenga el plugin instalado mientras haya contraseñas almacenadas con su id. Sin el componente, un hash con ese id nunca coincide: esos usuarios no pueden iniciar sesión y sus hashes no se calculan de nuevo.
 - Si ``app.password.algorithm`` nombra un id sin componente (por ejemplo, tras eliminar el jar del plugin), |Fess| arranca igualmente y los usuarios cuyo hash tiene otro id pueden seguir iniciando sesión, pero establecer una contraseña falla con un error que nombra ``app.password.algorithm``.
 
@@ -344,7 +344,7 @@ Construcción e Instalación
 
 En el directorio ``target/`` se generará un archivo JAR (por ejemplo,
 ``fess-webapp-example-15.11.0.jar``). El JAR generado se puede instalar
-desde la consola de administración, o bien colocarlo en el directorio
+desde la pantalla de administración, o bien colocarlo en el directorio
 ``app/WEB-INF/plugin/`` y reiniciar |Fess|. Para más detalles sobre el
 procedimiento de instalación, consulte :doc:`../admin/plugin-guide`.
 

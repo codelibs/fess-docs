@@ -5,7 +5,7 @@ API de JobLog
 Visión General
 ==============
 
-La API de JobLog es para consultar y gestionar los registros de ejecución de trabajos de |Fess|.
+La API de JobLog es una API para consultar y gestionar los registros de ejecución de trabajos de |Fess|.
 Permite obtener y eliminar el historial de ejecución, los resultados y la información de errores
 de trabajos programados y de rastreo.
 

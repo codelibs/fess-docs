@@ -139,22 +139,22 @@ Un documento guarda sus etiquetas de usuario en el campo ``tag`` del índice, co
 ``base64url(nombre):base64url(propietario)``.
 
 - Crear, editar y eliminar etiquetas, y que los usuarios las asignen a documentos o las quiten, se
-  guarda de inmediato en las etiquetas (el índice ``fess_config.tag_type``). Los documentos se
+  guarda de inmediato en la información de las etiquetas (el índice ``fess_config.tag_type``). Los documentos se
   actualizan mediante una cola en memoria que el trabajo "Log Aggregator" (``log_aggregator``) aplica
-  en bloque cada minuto, por lo que los resultados de búsqueda reflejan un cambio al cabo de hasta un
-  minuto aproximadamente.
+  en bloque cada minuto, por lo que los resultados de búsqueda reflejan un cambio con un retraso de hasta
+  un minuto aproximadamente.
 - Cambiar las rutas en esta pantalla actualiza los documentos de las URL añadidas y quitadas. Cambiar
   el nombre o el propietario sustituye el valor anterior en los documentos por el nuevo.
 - Cuando un rastreo o un almacén de datos indexa documentos, su campo ``tag`` se establece a partir
   de las rutas de las etiquetas, por lo que las etiquetas se conservan al volver a rastrear.
 - El trabajo "Tag Updater" (``tag_updater``) reconstruye el campo ``tag`` de todos los documentos a
-  partir de las etiquetas. No tiene programación; ejecútelo desde el programador cuando sea necesario.
+  partir de la información de las etiquetas. No tiene programación; ejecútelo desde el programador cuando sea necesario.
 
 Notas para la operación
 =======================
 
 - **Ejecute Log Aggregator en todos los nodos.** Cada JVM tiene su propia cola, que solo procesa el
-  Log Aggregator de ese nodo. Mantenga el destino del trabajo ``log_aggregator`` en el valor
+  Log Aggregator de ese nodo. Mantenga el destino (``target``) del trabajo ``log_aggregator`` en el valor
   predeterminado ``all``; si se limita a algunos nodos, los cambios recibidos por los demás nodos
   nunca llegan a los documentos.
 - **Ejecute Tag Updater en los siguientes casos.** La cola está en memoria, por lo que los cambios

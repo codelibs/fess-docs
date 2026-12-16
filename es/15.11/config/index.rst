@@ -30,7 +30,7 @@ Guía integral sobre la configuración de |Fess|. Cada sección está organizada
 
 .. toctree::
    :maxdepth: 2
-   :caption: Conectores de Data Store
+   :caption: Conectores de almacén de datos
 
    datastore/index
 

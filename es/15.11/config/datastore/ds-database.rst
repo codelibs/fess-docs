@@ -35,9 +35,9 @@ Requisitos Previos
 Instalación del Plugin
 ----------------------
 
-Método 1: Instalar desde la consola de administración
+Método 1: Instalar desde la pantalla de administración
 
-1. Abrir "Sistema" -> "Plugins"
+1. Abrir "Sistema" -> "Plugin"
 2. Subir el archivo JAR
 3. Reiniciar |Fess|
 
@@ -48,7 +48,7 @@ Método 2: Colocar el archivo JAR directamente
     # Descargar desde el repositorio de CodeLibs
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-db/X.X.X/fess-ds-db-X.X.X.jar
 
-    # Colocar el archivo (el mismo directorio en el que instala la consola de administracion)
+    # Colocar el archivo (el mismo directorio en el que instala el plugin la pantalla de administración)
     cp fess-ds-db-X.X.X.jar $FESS_HOME/app/WEB-INF/plugin/
     # o bien
     cp fess-ds-db-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
@@ -79,7 +79,7 @@ Después de colocar el controlador JDBC, reinicie |Fess| para cargarlo.
 Método de Configuración
 =======================
 
-Configure desde la consola de administración en "Rastreador" -> "Almacén de Datos" -> "Crear Nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración Básica
 --------------------
@@ -92,7 +92,7 @@ Configuración Básica
      - Ejemplo de Configuración
    * - Nombre
      - Products Database
-   * - Nombre del Manejador
+   * - Nombre del manejador
      - DatabaseDataStore
    * - Habilitado
      - Activado
@@ -131,13 +131,13 @@ Lista de Parámetros
      - Requerido
      - Descripción
    * - ``driver``
-     - Si
+     - Sí
      - Nombre de la clase del controlador JDBC (si no se especifica, se produce ``DataStoreException``)
    * - ``url``
-     - Si
+     - Sí
      - URL de conexión JDBC (obligatorio para la conexión)
    * - ``sql``
-     - Si
+     - Sí
      - Consulta SQL para obtener datos (si no se especifica, se produce ``DataStoreException``)
    * - ``username``
      - No
@@ -147,7 +147,7 @@ Lista de Parámetros
      - Contraseña de la base de datos
    * - ``fetch_size``
      - No
-     - Tamaño de recuperación JDBC. ``MIN_VALUE`` indica a MySQL que lea el conjunto de resultados fila a fila; otros controladores rechazan los valores negativos y el rastreo continúa con el valor predeterminado del controlador tras emitir una advertencia. Los valores negativos o no numéricos se notifican y se ignoran
+     - Tamaño de recuperación JDBC. ``MIN_VALUE`` indica a MySQL que lea el conjunto de resultados fila a fila; otros controladores rechazan los valores negativos y el rastreo continúa con el valor predeterminado del controlador tras emitir una advertencia. Los valores negativos o no numéricos se ignoran con una advertencia
    * - ``query_timeout``
      - No
      - Tiempo de espera de la consulta en segundos. ``0`` significa sin límite (el valor predeterminado de JDBC). Si el parámetro no se especifica, no se establece ningún tiempo de espera
@@ -192,7 +192,7 @@ Mapee los nombres de columnas SQL a campos del índice:
 
 Campos disponibles:
 
-- ``<nombre_columna>`` - Columnas de resultado de la consulta SQL (se accede directamente por el nombre de la etiqueta de columna; no se usa prefijo como ``data.``)
+- ``<column_name>`` - Columnas de resultado de la consulta SQL (se accede directamente por el nombre de la etiqueta de columna; no se usa prefijo como ``data.``)
 - ``crawlingConfig`` - la configuración del almacén de datos
 - ``crawlingContext`` - el contexto del rastreo; ``crawlingContext.doc`` contiene el documento que se está construyendo
 
@@ -212,7 +212,7 @@ Campos disponibles:
    Los scripts pueden referenciar **todo el mapa de parámetros del almacén de datos**, no solo
    las columnas de resultado de la consulta SQL. ``driver``, ``url``, ``username``, ``password``
    y ``sql`` son visibles como variables con el mismo nombre, por lo que una columna puede
-   quedar ocultada de forma involuntaria, o el valor de un parámetro puede aparecer donde se
+   quedar sobrescrita de forma involuntaria, o el valor de un parámetro puede aparecer donde se
    esperaba una columna inexistente. Cuando existen ambos, prevalece el valor de la columna.
 
 Carga de Datos BLOB o Binarios
@@ -236,7 +236,7 @@ NULL se convierten en cadenas vacías.
 .. note::
    CLOB y NCLOB se leen enteros en memoria, sin límite de tamaño. Para columnas de texto muy
    grandes, considere truncarlas en el SQL con ``SUBSTRING`` o similar. La ruta que pasa por
-   el extractor si respeta la longitud máxima de contenido del rastreador.
+   el extractor sí respeta la longitud máxima de contenido del rastreador.
 
 Para extraer correctamente el texto de datos BLOB o flujos binarios, es necesario
 determinar el tipo de dato (tipo MIME). La determinación sigue el siguiente orden de
@@ -276,7 +276,7 @@ Método para obtener solo registros actualizados:
 
 ::
 
-    # Filtrar por fecha de actualizacion
+    # Filtrar por fecha de actualización
     sql=SELECT * FROM articles WHERE updated_at >= '2024-01-01 00:00:00'
 
     # Especificar rango por ID
@@ -300,10 +300,10 @@ Las URLs de documentos se generan en el script:
 
 ::
 
-    # Patron fijo
+    # Patrón fijo
     url="https://example.com/article/" + id
 
-    # Combinacion de multiples campos
+    # Combinación de múltiples campos
     url="https://example.com/" + category + "/" + slug
 
     # Usar URL almacenada en la base de datos
@@ -352,9 +352,9 @@ Métodos recomendados:
 
    El valor de un parámetro cuyo nombre coincide con ``app.encrypt.property.pattern``
    (predeterminado ``.*password|.*key|.*token|.*secret``) se cifra al guardarlo desde la
-   consola de administración y se almacena con el prefijo ``{cipher}``. ``password`` coincide
+   pantalla de administración y se almacena con el prefijo ``{cipher}``. ``password`` coincide
    con ese patrón, por lo que no se almacena en texto plano cuando se establece desde la
-   consola de administración.
+   pantalla de administración.
 
 2. Usar variables de entorno
 
@@ -408,7 +408,7 @@ Script:
 
     url="https://shop.example.com/product/" + id
     title=name
-    content=description + " Categoria: " + category + " Precio: " + price + " EUR"
+    content=description + " Categoría: " + category + " Precio: " + price + " EUR"
     last_modified=updated_at
 
 Artículos de Base de Conocimientos
@@ -487,7 +487,7 @@ Solo Fallan Algunas Filas
 
 Una fila que falla no detiene el rastreo; queda registrada en "Información del sistema" -> "URL de fallo".
 Se usa la URL del documento cuando los scripts la generaron, y
-``datastore://<id de la configuracion del almacen de datos>/<numero de fila>`` cuando no.
+``datastore://<id de la configuración del almacén de datos>/<número de fila>`` cuando no.
 
 Los Documentos No Aparecen en los Resultados de Búsqueda
 ---------------------------------------------------------

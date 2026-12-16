@@ -189,16 +189,16 @@ Descripción de Campos
      - Descripción
    * - ``name``
      - Sí
-     - Nombre del trabajo (max. 100 caracteres)
+     - Nombre del trabajo (máx. 100 caracteres)
    * - ``target``
      - Sí
-     - Objetivo de ejecución (max. 100 caracteres). Especifique ``all`` o un nombre de objetivo específico
+     - Objetivo de ejecución (máx. 100 caracteres). Especifique ``all`` o un nombre de objetivo específico
    * - ``cron_expression``
      - No
-     - Expresión Cron (cinco campos: minuto hora día mes día-semana, en formato cron4j). Max. 100 caracteres, validada como expresión cron. No se puede usar un campo de segundos al estilo Quartz ni ``?`` (``0 0 * * * ?`` se rechaza). Si está vacía, el trabajo no se ejecuta de forma programada y solo puede iniciarse manualmente
+     - Expresión Cron (cinco campos: minuto hora día mes día-semana, en formato cron4j). Máx. 100 caracteres, validada como expresión cron. No se puede usar un campo de segundos al estilo Quartz ni ``?`` (``0 0 * * * ?`` se rechaza). Si está vacía, el trabajo no se ejecuta de forma programada y solo puede iniciarse manualmente
    * - ``script_type``
      - Sí
-     - Tipo de script (max. 100 caracteres). ``javascript`` (valor predeterminado para trabajos nuevos, determinado por la propiedad ``job.default.script``) o ``groovy`` (requiere el plugin ``fess-script-groovy``)
+     - Tipo de script (máx. 100 caracteres). ``javascript`` (valor predeterminado para trabajos nuevos, determinado por la propiedad ``job.default.script``) o ``groovy`` (requiere el plugin ``fess-script-groovy``)
    * - ``script_data``
      - No
      - Script de ejecución. El tamaño máximo sigue ``form.admin.max.input.size`` en ``fess_config.properties``
@@ -248,7 +248,7 @@ Ejemplos de Expresiones Cron
    * - ``0 2 * * *``
      - Ejecutar diariamente a las 2 AM
    * - ``0 */6 * * *``
-     - Ejecutar cada 6 horas
+     - Ejecutar cada 6 horas (a las 0:00, 6:00, 12:00 y 18:00)
    * - ``0 2 * * 1``
      - Ejecutar cada lunes a las 2 AM (los días de la semana van de ``0`` para domingo a ``6`` para sábado)
    * - ``0 2 1 * *``
@@ -286,7 +286,7 @@ Cuerpo de la Solicitud
 
 .. note::
 
-   Para las actualizaciones, ``id`` (max. 1000 caracteres) y ``version_no`` son obligatorios. ``version_no`` se utiliza para el bloqueo optimista; especifique el valor devuelto en la respuesta de obtención. Si el valor no coincide, la actualización falla. Los demás campos obligatorios (``name`` / ``target`` / ``script_type`` / ``sort_order``) son los mismos que para la creación.
+   Para las actualizaciones, ``id`` (máx. 1000 caracteres) y ``version_no`` son obligatorios. ``version_no`` se utiliza para el bloqueo optimista; especifique el valor devuelto en la respuesta de obtención. Si el valor no coincide, la actualización falla. Los demás campos obligatorios (``name`` / ``target`` / ``script_type`` / ``sort_order``) son los mismos que para la creación.
 
 Respuesta
 ---------
@@ -429,7 +429,7 @@ Verificar Estado del Trabajo
     curl "http://localhost:8080/api/admin/scheduler/settings" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-    # Puede verificar el estado de ejecucion con el campo running
+    # Puede verificar el estado de ejecución con el campo running
 
 Información de Referencia
 =========================

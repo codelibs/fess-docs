@@ -65,14 +65,14 @@ Agregar Configuración Básica de Rastreo
 
 3. **Crear Nueva Configuración**
 
-   Haga clic en el botón "Nuevo".
+   Haga clic en el botón "Crear nuevo".
 
 4. **Ingresar Información Básica**
 
    - **Nombre**: Nombre de identificación de la configuración de rastreo (ej: Wiki Corporativo)
    - **URL**: URL de inicio del rastreo (ej: ``https://wiki.example.com/``)
    - **Intervalo**: Intervalo de acceso por URL en milisegundos (ej: 10000)
-   - **Número de Hilos**: Número de rastreos paralelos (ej: 5)
+   - **Número de hilos**: Número de rastreos paralelos (ej: 5)
    - **Profundidad**: Profundidad de niveles de enlaces a seguir (ej: 3)
 
 5. **Guardar**
@@ -140,7 +140,7 @@ Configuración de Información de Autenticación
 Para acceder a sitios o servidores de archivos que requieren autenticación, configure la información de autenticación.
 
 1. Seleccione "Rastreador" → "Autenticación web" (o "Autenticación de archivos" para servidores de archivos) en la pantalla de administración
-2. Haga clic en "Nuevo"
+2. Haga clic en "Crear nuevo"
 3. Ingrese la información de autenticación:
 
    ::
@@ -153,7 +153,7 @@ Para acceder a sitios o servidores de archivos que requieren autenticación, con
 
    .. note::
       "Esquema" se selecciona entre Basic / Digest / NTLM / Form.
-      Asimismo, asegúrese de seleccionar la configuración de rastreo objetivo en el campo "Web Config"
+      Asimismo, asegúrese de seleccionar la configuración de rastreo objetivo en el campo "Configuración web"
       (o la configuración del sistema de archivos en caso de autenticación de archivos).
       Las credenciales están vinculadas a una configuración de rastreo.
 
@@ -229,7 +229,7 @@ Para verificar el estado del rastreo en ejecución:
 
 1. Abra el menú "Programador"
 2. Verifique los trabajos en ejecución
-3. Verifique los detalles en los logs:
+3. Verifique los detalles en los registros:
 
    ::
 
@@ -290,7 +290,7 @@ Límite superior del número de páginas a rastrear:
 
     Máximo Número de Accesos: 1000
 
-Detenerse después de rastrear hasta 1000 páginas. Dejar el campo en blanco significa ilimitado (sin tope).
+El rastreo se detiene al llegar a 1000 páginas. Si deja el campo en blanco, no hay límite (sin tope).
 
 Número de Rastreos Paralelos (Número de Hilos)
 -----------------------------------------------
@@ -304,17 +304,17 @@ Especifique el número de URLs a rastrear simultáneamente.
    * - Entorno
      - Valor Recomendado
      - Descripción
-   * - Sitio Pequeño (〜10,000 páginas)
-     - 3〜5
+   * - Sitio Pequeño (hasta 10.000 páginas)
+     - 3-5
      - Reducir la carga en el servidor objetivo
-   * - Sitio Mediano (10,000〜100,000 páginas)
-     - 5〜10
+   * - Sitio Mediano (10.000-100.000 páginas)
+     - 5-10
      - Configuración equilibrada
-   * - Sitio Grande (más de 100,000 páginas)
-     - 10〜20
+   * - Sitio Grande (más de 100.000 páginas)
+     - 10-20
      - Rastreo de alta velocidad requerido
    * - Servidor de Archivos
-     - 3〜5
+     - 3-5
      - Considerar la carga de I/O de archivos
 
 .. warning::
@@ -397,7 +397,7 @@ URL sin distinguir mayúsculas y minúsculas
 
 Algunos servidores devuelven la misma página para URL que solo difieren en mayúsculas y minúsculas, como ``/Docs/Index.html`` y ``/docs/index.html``. De forma predeterminada, |Fess| las trata como URL distintas e indexa cada una como un documento independiente.
 
-Desde 15.11, si añade lo siguiente a los "Parámetros de configuración" de una configuración de rastreo web o de archivos, |Fess| las trata como una sola URL:
+Desde 15.11, si añade lo siguiente al campo "Parámetro de configuración" de una configuración de rastreo web o de archivos, |Fess| las trata como una sola URL:
 
 ::
 
@@ -412,7 +412,7 @@ Tenga en cuenta lo siguiente:
 
 - Los filtros de URL (URL incluidas/excluidas), la asignación de rutas, las expresiones regulares de las etiquetas y el campo ``url`` reciben la URL convertida a minúsculas. Escriba los patrones en minúsculas.
 - Los caracteres no ASCII codificados con porcentaje no se convierten. Las URL ``s3:`` y ``gcs:`` no se modifican, porque las claves de objeto distinguen mayúsculas y minúsculas.
-- Los documentos ya indexados con URL en mayúsculas y minúsculas mezcladas no se convierten. Elimínelos en la página de búsqueda (Información del sistema > Búsqueda) de la consola de administración y vuelva a rastrear.
+- Los documentos ya indexados con URL en mayúsculas y minúsculas mezcladas no se convierten. Elimínelos en la página de búsqueda (Información del sistema > Búsqueda) de la pantalla de administración y vuelva a rastrear.
 - El rastreo de almacenes de datos no está cubierto. Para convertir la ``url`` de un rastreo de almacén de datos, use el script de la configuración del almacén de datos.
 
 Configuración de Tamaño de Archivo
@@ -423,13 +423,13 @@ Puede configurar el límite superior del tamaño de archivo a rastrear.
 Límite Superior del Tamaño de Archivo a Obtener
 ------------------------------------------------
 
-Agregue lo siguiente a "Parámetros de Configuración" en la configuración del rastreador:
+Agregue lo siguiente a "Parámetro de configuración" en la configuración del rastreador:
 
 ::
 
     client.maxContentLength=10485760
 
-Obtiene archivos de hasta 10MB. Por defecto no hay límite.
+Obtiene archivos de hasta 10 MB. Por defecto no hay límite.
 
 .. note::
    Si rastrea archivos grandes, también ajuste la configuración de memoria.
@@ -442,8 +442,8 @@ Puede configurar el límite superior del tamaño a indexar para cada tipo de arc
 
 **Valores predeterminados:**
 
-- Archivos HTML: 2.5MB
-- Otros archivos: 10MB
+- Archivos HTML: 2,5 MB
+- Otros archivos: 10 MB
 
 **Archivo de configuración:** ``app/WEB-INF/classes/crawler/contentlength.xml``
 
@@ -467,14 +467,14 @@ Puede configurar el límite superior del tamaño a indexar para cada tipo de arc
             </component>
     </components>
 
-**Ejemplo de personalización (agregar procesamiento de archivos PDF hasta 5MB):**
+**Ejemplo de personalización (agregar procesamiento de archivos PDF hasta 5 MB):**
 
 ::
 
-                    <postConstruct name="addMaxLength">
-                            <arg>"application/pdf"</arg>
-                            <arg>5242880</arg><!-- 5M -->
-                    </postConstruct>
+    <postConstruct name="addMaxLength">
+            <arg>"application/pdf"</arg>
+            <arg>5242880</arg><!-- 5M -->
+    </postConstruct>
 
 .. warning::
    Si aumenta el tamaño de archivo a manejar, también aumente la configuración de memoria del rastreador.
@@ -503,7 +503,7 @@ De forma predeterminada, |Fess| funciona dentro del límite:
 Aumentar el límite
 ------------------
 
-Para indexar textos más grandes, aumente juntos los cuatro ajustes siguientes. Los ejemplos fijan el límite en 100 MB (104857600).
+Para indexar textos más grandes, aumente a la vez los cuatro ajustes siguientes. Los ejemplos fijan el límite en 100 MB (104857600).
 
 1. **OpenSearch**: añada la siguiente línea a ``config/jvm.options`` de OpenSearch (o a la variable de entorno ``OPENSEARCH_JAVA_OPTS``, por ejemplo en el archivo compose del contenedor) y reinicie todos los nodos de OpenSearch. Es una propiedad del sistema de la JVM; si se escribe en ``opensearch.yml``, OpenSearch no arranca (``unknown setting``).
 
@@ -556,7 +556,7 @@ El valor de ``opensearch.xcontent.string.length.max`` es un entero de hasta 2.14
 .. warning::
    OpenSearch mantiene en memoria una cadena tan grande como el límite cada vez que analiza un documento así, y el rastreador hace lo mismo, así que aumente también el heap de OpenSearch y del rastreador.
    El mismo límite se aplica al indexar el documento, por lo que el texto extraído que se indexa también debe caber en él.
-   El límite superior del tamaño del archivo que se rastrea es un ajuste distinto (consulte `Límite Superior del Tamaño de Archivo a Indexar`_).
+   El límite superior del tamaño del archivo que se rastrea es un ajuste distinto (consulte `Límite Superior del Tamaño de Archivo a Obtener`_).
 
 Limitación de Longitud de Palabras
 ===================================
@@ -607,7 +607,7 @@ En ese caso, rastree a través de un servidor proxy.
 Método de Configuración
 ------------------------
 
-Agregue lo siguiente a "Parámetros de Configuración" en la configuración de rastreo de la pantalla de administración.
+Agregue lo siguiente a "Parámetro de configuración" en la configuración de rastreo de la pantalla de administración.
 
 **Configuración básica de proxy:**
 
@@ -731,7 +731,7 @@ Para ignorar la metaetiqueta robots y el encabezado ``X-Robots-Tag``, establezca
 
     crawler.ignore.robots.tags=true
 
-Para ignorarlos solo en una configuración de rastreo, añada ``config.ignore.robots.tags=true`` a su «Parámetro de configuración». Ese valor tiene prioridad sobre la propiedad, de modo que con ``config.ignore.robots.tags=false`` esa configuración obedece las directivas aunque la propiedad sea ``true``.
+Para ignorarlos solo en una configuración de rastreo, añada ``config.ignore.robots.tags=true`` a su "Parámetro de configuración". Ese valor tiene prioridad sobre la propiedad, de modo que con ``config.ignore.robots.tags=false`` esa configuración obedece las directivas aunque la propiedad sea ``true``.
 
 Configuración de User-Agent
 ============================
@@ -741,21 +741,21 @@ Puede cambiar el User-Agent del rastreador.
 Para el Rastreador Web
 -----------------------
 
-El rastreador Web dispone de un campo dedicado "User Agent" en la pantalla de edición de la configuración de rastreo.
+El rastreador Web dispone de un campo dedicado "User-Agent" en la pantalla de edición de la configuración de rastreo.
 Introduzca el valor directamente en ese campo:
 
 ::
 
-    User Agent: MyCompanyCrawler/1.0
+    User-Agent: MyCompanyCrawler/1.0
 
 .. note::
-   En las configuraciones de rastreo Web, si se especifica ``client.userAgent`` en "Parámetros de Configuración",
-   el valor del campo dedicado "User Agent" lo sobreescribirá. Para el rastreador Web, utilice siempre el campo dedicado.
+   En las configuraciones de rastreo Web, si se especifica ``client.userAgent`` en "Parámetro de configuración",
+   el valor del campo dedicado "User-Agent" lo sobrescribirá. Para el rastreador Web, utilice siempre el campo dedicado.
 
 Para el Rastreador de Archivos y Otros
 ---------------------------------------
 
-Los rastreadores sin campo de User Agent dedicado utilizan "Parámetros de Configuración" en la configuración de rastreo:
+Los rastreadores sin campo de User-Agent dedicado utilizan "Parámetro de configuración" en la configuración de rastreo:
 
 ::
 
@@ -832,7 +832,7 @@ El Rastreo No Inicia
 
    - Verificar si la configuración objetivo está habilitada en la lista de configuraciones de rastreo
 
-3. Verificar logs
+3. Verificar registros
 
    ::
 
@@ -851,7 +851,7 @@ El Rastreo se Detiene a Mitad
 
 2. **Error de red**
 
-   - Ajuste los tiempos de espera mediante los "Parámetros de Configuración" del rastreo:
+   - Ajuste los tiempos de espera mediante el "Parámetro de configuración" del rastreo:
 
      ::
 
@@ -864,7 +864,7 @@ El Rastreo se Detiene a Mitad
 3. **Error en objetivo de rastreo**
 
    - Verificar si hay muchos errores 404
-   - Verificar detalles de error en logs
+   - Verificar detalles de error en los registros
 
 Páginas Específicas No se Rastrean
 -----------------------------------
@@ -904,9 +904,9 @@ El Rastreo es Lento
 
    - Agregar imágenes y archivos CSS al patrón de URL excluido
 
-3. **Ajustar configuración de timeout**
+3. **Ajustar la configuración de tiempo de espera**
 
-   - Para sitios con respuesta lenta, acortar el timeout
+   - Para sitios con respuesta lenta, acortar el tiempo de espera
 
 4. **Aumentar memoria del rastreador**
 
@@ -939,8 +939,9 @@ Recomendaciones para Configuración de Rastreo
 5. **Ajuste del intervalo de rastreo**
 
    Configure un intervalo apropiado según la frecuencia de actualización.
-   - Sitios actualizados frecuentemente: cada 1 hora〜varias horas
-   - Sitios que no se actualizan mucho: cada 1 día〜1 semana
+
+   - Sitios actualizados frecuentemente: de cada hora a cada pocas horas
+   - Sitios que no se actualizan mucho: de una vez al día a una vez a la semana
 
 Recomendaciones para Configuración de Programación
 ---------------------------------------------------
@@ -963,7 +964,7 @@ Información de Referencia
 - :doc:`crawler-advanced` - Configuración Avanzada del Rastreador
 - :doc:`crawler-thumbnail` - Configuración de Miniaturas
 - :doc:`setup-memory` - Configuración de Memoria
-- :doc:`admin-logging` - Configuración de Logs
+- :doc:`admin-logging` - Configuración de Registro
 - :doc:`datastore/ds-overview` - Descripción General del Rastreo de Almacén de Datos (bases de datos y otras fuentes de datos)
 - :doc:`datastore/ds-database` - Configuración del Rastreo de Bases de Datos
 - :doc:`rank-fusion` - Búsqueda Híbrida y Rank Fusion

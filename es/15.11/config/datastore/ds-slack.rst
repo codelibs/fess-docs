@@ -36,9 +36,9 @@ Requisitos Previos
 Instalación del Plugin
 ----------------------
 
-Instale desde "Sistema" -> "Plugins" en la pantalla de administración:
+Instale desde "Sistema" -> "Plugin" en la pantalla de administración:
 
-1. Descargue ``fess-ds-slack-X.X.X.jar`` desde Maven Central
+1. Descargue ``fess-ds-slack-X.X.X.jar`` desde el `repositorio de CodeLibs <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-slack/>`__ (a partir de la versión 15.8.0 ya no está en Maven Central)
 2. Cargue e instale desde la pantalla de gestión de plugins
 3. Reinicie |Fess|
 
@@ -47,7 +47,7 @@ O consulte :doc:`../../admin/plugin-guide` para más detalles.
 Método de Configuración
 =======================
 
-Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración Básica
 --------------------
@@ -369,10 +369,10 @@ Otras Notas
   independientemente de la membresía del canal (se aplica solo cuando ``permission_sync=true``)
 - Dejar ``permission_sync=false`` mientras se establece ``include_private=true`` indexa el
   contenido de canales privados usando únicamente los permisos configurados en el campo
-  "Permiso" del almacén de datos; si ese campo se deja vacío, el contenido queda efectivamente
+  "Permisos" del almacén de datos; si ese campo se deja vacío, el contenido queda efectivamente
   público para todos
-- Habilitar ``permission_sync`` más tarde no asegura de forma retroactiva el contenido ya
-  indexado por un rastreo anterior sin restricciones. Para aplicar roles a ese contenido,
+- Habilitar ``permission_sync`` más tarde no aplica roles de forma retroactiva a los documentos
+  ya indexados. Para aplicar roles a ese contenido,
   establezca ``permission_sync=true`` y ``role=message.roles``, y vuelva a rastrear. Del mismo
   modo, deshabilitar ``permission_sync`` más adelante no elimina los roles ya aplicados a los
   documentos indexados previamente
@@ -519,14 +519,14 @@ Cómo Funciona el Manejo de Errores
 
 El conector de Slack clasifica los errores de la API de Slack en tres tipos:
 
-- **Errores fatales**\ (``invalid_auth``, ``token_revoked``, ``account_inactive``,
+- **Errores fatales** (``invalid_auth``, ``token_revoked``, ``account_inactive``,
   ``missing_scope``, ``not_authed``, ``token_expired``): el token en sí no se puede usar, por
   lo que falla todo el trabajo de rastreo
-- **Errores transitorios**\ (``ratelimited``, ``internal_error``, ``fatal_error``,
+- **Errores transitorios** (``ratelimited``, ``internal_error``, ``fatal_error``,
   ``service_unavailable``, ``request_timeout``): si los reintentos no resuelven el error, falla
   todo el trabajo de rastreo (véase "Límite de Tasa de API" más adelante para el comportamiento
   de reintento)
-- **Errores por canal**\ (``channel_not_found``, ``not_in_channel``, etc.): solo se omite ese
+- **Errores por canal** (``channel_not_found``, ``not_in_channel``, etc.): solo se omite ese
   canal con una advertencia, y el rastreo continúa con el siguiente canal
 
 En versiones anteriores, un error fatal aún podía reportarse como un rastreo "exitoso" que
@@ -595,7 +595,7 @@ Error de Permisos Insuficientes
 
 1. Agregar los ámbitos necesarios en la configuración de la Slack App:
 
-   **Básico**\ (siempre requerido):
+   **Básico** (siempre requerido):
 
    - ``channels:history``
    - ``channels:read``
@@ -611,7 +611,7 @@ Error de Permisos Insuficientes
 
    - ``files:read``
 
-   **Sincronización de Permisos**\ (``permission_sync=true``):
+   **Sincronización de Permisos** (``permission_sync=true``):
 
    - ``users:read.email``
 
@@ -686,7 +686,7 @@ Ejemplos Avanzados de Script
 Procesamiento de Mensajes
 -------------------------
 
-Digest de mensajes largos:
+Resumen de mensajes largos:
 
 ::
 

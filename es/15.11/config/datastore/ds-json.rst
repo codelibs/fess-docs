@@ -38,7 +38,7 @@ Instalación del plugin
 
 Método 1: Instalar desde la pantalla de administración
 
-1. Abrir "Sistema" -> "Plugins"
+1. Abrir "Sistema" -> "Plugin"
 2. Subir el archivo JAR
 3. Reiniciar |Fess|
 
@@ -64,7 +64,7 @@ Método 2: Colocar el archivo JAR directamente
 Configuración
 =============
 
-Configure desde la pantalla de administración en "Crawler" -> "Data Store" -> "Crear nuevo".
+Configure desde la pantalla de administración en "Rastreador" -> "Almacén de datos" -> "Crear nuevo".
 
 Configuración básica
 --------------------
@@ -73,11 +73,11 @@ Configuración básica
    :header-rows: 1
    :widths: 25 75
 
-   * - Campo
+   * - Elemento
      - Ejemplo
    * - Nombre
      - Products JSON
-   * - Nombre del handler
+   * - Nombre del manejador
      - JsonDataStore
    * - Habilitado
      - Activado
@@ -170,10 +170,10 @@ Orden de exploración de archivos
 
 El filtrado mediante ``file_suffixes`` también se aplica a los archivos especificados
 directamente en ``files``. Los archivos cuya extensión no coincide se omiten, y el motivo
-se registra en el log.
+se anota en el registro.
 
 Las rutas inexistentes, los directorios especificados en ``files`` y los archivos
-especificados en ``directories`` se registran como advertencias en el log, y el crawl
+especificados en ``directories`` se anotan como advertencias en el registro, y el rastreo
 continúa.
 
 ``format``
@@ -185,7 +185,7 @@ archivo esté escrito correctamente.
 
 Especifique explícitamente ``format=jsonl`` cuando el archivo esté en formato JSON Lines
 y exista la posibilidad de que las líneas cercanas al inicio estén dañadas (líneas de
-banner, logs de progreso, registros cortados a mitad de una transferencia, etc.), ya que
+banner, mensajes de progreso, registros cortados a mitad de una transferencia, etc.), ya que
 la detección automática necesitaría omitir esas líneas para poder determinar el formato.
 
 Esta configuración también determina el alcance del impacto de los registros no válidos.
@@ -222,16 +222,16 @@ registran como registros.
 
 ``root_path`` tiene prioridad sobre ``format``. Esto se debe a que el documento al que se
 llega mediante el JSON Pointer no se lee línea por línea; si se especifica junto con
-``format=jsonl``, se registra en el log una advertencia al respecto.
+``format=jsonl``, se anota en el registro una advertencia al respecto.
 
 .. warning::
 
    ``root_path`` debe comenzar con ``/``. Si se olvida el ``/`` inicial, como en
-   ``data/items``, no puede interpretarse como un JSON Pointer y toda la configuración de
-   Data Store termina en error. En este caso, la URL fallida se registra con el nombre de
-   la configuración de Data Store, no con el nombre del parámetro, por lo que debe
+   ``data/items``, no puede interpretarse como un JSON Pointer y toda la configuración del
+   almacén de datos termina en error. En este caso, la URL fallida se registra con el nombre de
+   la configuración del almacén de datos, no con el nombre del parámetro, por lo que debe
    identificar el parámetro causante a partir del mensaje
-   ``JSON Pointer expression must start with '/'`` en el log.
+   ``JSON Pointer expression must start with '/'`` en el registro.
 
 .. note::
 
@@ -277,7 +277,7 @@ Campos disponibles
   objeto JSON
 - ``<padre>.<hijo>`` - Campo de un objeto anidado
 - ``<array>[<índice>]`` - Elemento de un array
-- ``<array>.<método>`` - Métodos de la ``java.util.List`` recibida, como ``size()`` .
+- ``<array>.<método>`` - Métodos de la ``java.util.List`` recibida, como ``size()``.
   Los métodos de array de JavaScript como ``join()`` y ``map()`` **no** están
   disponibles sobre ella (consulte "Unión de arrays")
 
@@ -289,7 +289,7 @@ Campos disponibles
 
    En |Fess| 15.9, el motor de scripts integrado pasó a ser JavaScript. Groovy se ofrece
    como el plugin ``fess-script-groovy``. El motor a utilizar se especifica mediante el
-   parámetro de Data Store ``script_type`` (por ejemplo, ``script_type=javascript``). Si
+   parámetro del almacén de datos ``script_type`` (por ejemplo, ``script_type=javascript``). Si
    se omite, se utiliza ``groovy``. Las referencias simples y la concatenación de cadenas
    como en los ejemplos anteriores funcionan igual en ambos motores, pero el resto de la
    sintaxis difiere según el motor.
@@ -299,8 +299,8 @@ Consideraciones
 
 Los parámetros cuyo nombre coincide con ``app.encrypt.property.pattern`` (por defecto,
 los que terminan en ``password``, ``key``, ``token`` o ``secret``) se referencian desde
-el script como ``null``. Esto evita que las credenciales escritas en los parámetros de
-Data Store se copien a los campos del índice.
+el script como ``null``. Esto evita que las credenciales escritas en los parámetros del
+almacén de datos se copien a los campos del índice.
 
 Si existe un campo con el mismo nombre en el registro, al igual que con los demás
 parámetros, tiene prioridad el valor del registro.
@@ -316,16 +316,16 @@ Errores en los parámetros
 =========================
 
 Si se especifica un valor no válido para ``format``, ``include_pattern``,
-``exclude_pattern`` o ``urls``, el crawl finaliza antes de leer ningún archivo, y se
+``exclude_pattern`` o ``urls``, el rastreo finaliza antes de leer ningún archivo, y se
 registra una URL fallida que incluye el nombre del parámetro (por ejemplo,
 ``JsonDataStore:format``).
 
-Si se especifica un valor no numérico para ``max_depth``, esto se registra en el log y se
+Si se especifica un valor no numérico para ``max_depth``, esto se anota en el registro y se
 utiliza el valor predeterminado.
 
 .. note::
 
-   El crawl de Data Store finaliza como un trabajo exitoso incluso si no se obtiene
+   El rastreo del almacén de datos finaliza como un trabajo exitoso incluso si no se obtiene
    ningún objetivo. Si el número de elementos obtenidos difiere de lo esperado, verifique
    el número de documentos en el índice, las URL fallidas y el archivo
    ``fess-crawler.log``.
@@ -416,13 +416,13 @@ Unión de arrays
 .. note::
 
    Un array JSON se pasa al script como ``java.util.List`` y un objeto JSON anidado como
-   ``java.util.Map`` , no como un array ni un objeto de JavaScript. Por tanto los métodos de
+   ``java.util.Map``, no como un array ni un objeto de JavaScript. Por tanto los métodos de
    array de JavaScript no existen sobre ellos: ``tags.join(", ")`` falla con
    ``TypeError: tags.join is not a function`` y el campo se descarta. Utilice
    ``java.lang.String.join()`` para unir una lista de cadenas, o convierta la lista en un array
    de JavaScript con ``Java.from()`` cuando necesite ``map()`` y los demás métodos de array.
-   El acceso por índice ( ``categories[0]`` ) y el acceso a propiedades de un objeto anidado
-   ( ``.name`` ) los proporciona la interoperabilidad con Java y funcionan tal cual.
+   El acceso por índice (``categories[0]``) y el acceso a propiedades de un objeto anidado
+   (``.name``) los proporciona la interoperabilidad con Java y funcionan tal cual.
 
 Configuración de valores predeterminados
 -----------------------------------------
@@ -430,8 +430,8 @@ Configuración de valores predeterminados
 ::
 
     url="https://example.com/item/" + id
-    title=title || "Sin titulo"
-    content=description || summary || "Sin descripcion"
+    title=title || "Sin título"
+    content=description || summary || "Sin descripción"
     price=price || 0
 
 Formato de fechas
@@ -466,7 +466,7 @@ Solución de problemas
 Archivo no encontrado
 ---------------------
 
-**Síntoma**: en el log aparece ``... does not exist.``, ``... is not a file.`` o
+**Síntoma**: en el registro aparece ``... does not exist.``, ``... is not a file.`` o
 ``... is skipped because its suffix is not one of ...``
 
 **Verificaciones**:
@@ -480,7 +480,7 @@ Archivo no encontrado
 Error de análisis de JSON
 -------------------------
 
-**Síntoma**: en el log aparece ``Failed to parse ...`` o ``Failed to read ...``, o se
+**Síntoma**: en el registro aparece ``Failed to parse ...`` o ``Failed to read ...``, o se
 registra una URL fallida
 
 **Verificaciones**:
@@ -502,7 +502,7 @@ registra una URL fallida
 No se obtienen datos
 --------------------
 
-**Síntoma**: el crawl tiene éxito pero el conteo es 0
+**Síntoma**: el rastreo tiene éxito pero el conteo es 0
 
 **Verificaciones**:
 
@@ -510,7 +510,7 @@ No se obtienen datos
    estructura del documento (si no coincide, no se produce un error, sino que el
    resultado es 0 registros)
 2. Verificar que ``include_pattern``, ``exclude_pattern`` o ``file_suffixes`` no estén
-   excluyendo todos los objetivos. En ese caso, en el log aparece
+   excluyendo todos los objetivos. En ese caso, en el registro aparece
    ``No sources to process``
 3. Verificar que la configuración del script sea correcta (comprobar que las referencias
    a campos no llevan el prefijo ``data.``)
@@ -532,7 +532,7 @@ existe, se registra una URL fallida por cada archivo.
 Archivo JSON grande
 -------------------
 
-**Síntoma**: memoria insuficiente o timeout
+**Síntoma**: memoria insuficiente o tiempo de espera agotado
 
 Los registros se leen uno por uno, por lo que el tamaño total del archivo no afecta
 directamente al uso de memoria. Sin embargo, pueden surgir problemas cuando un registro
@@ -546,10 +546,10 @@ individual es extremadamente grande o cuando la carga del registro en el índice
 Información de referencia
 =========================
 
-- :doc:`ds-overview` - Descripción general de conectores de Data Store
+- :doc:`ds-overview` - Descripción general de conectores de almacén de datos
 - :doc:`ds-csv` - Conector CSV
 - :doc:`ds-database` - Conector de base de datos
-- :doc:`../../admin/dataconfig-guide` - Guía de configuración de Data Store
+- :doc:`../../admin/dataconfig-guide` - Guía de configuración de almacén de datos
 - `JSON (JavaScript Object Notation) <https://www.json.org/>`_
 - `JSON Lines <https://jsonlines.org/>`_
 - `JSON Pointer (RFC 6901) <https://datatracker.ietf.org/doc/html/rfc6901>`_

@@ -16,10 +16,10 @@ Se requieren conocimientos básicos de operación de computadoras.
 Requisitos Previos
 ==================
 
-Para instalar y configurar |Fess|, se requiere el siguiente software:
+Para utilizar |Fess| 15.11, se requiere el siguiente software:
 
-- **Java 21** o superior
-- **OpenSearch 3.x**
+- Java 21 o superior
+- OpenSearch 3.x
 
 Acceso en Línea
 ===============

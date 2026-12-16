@@ -243,7 +243,7 @@ Descripción de Campos
      - Host virtual (máximo 1000 caracteres)
    * - ``version_no``
      - Sí
-     - Número de versión para el bloqueo optimista. Debe especificarse el valor incluido en la respuesta de la consulta de obtención
+     - Número de versión para el bloqueo optimista. Especifique el valor incluido en la respuesta cuando se obtuvo la configuración
 
 Respuesta
 ---------

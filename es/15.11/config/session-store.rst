@@ -9,7 +9,7 @@ Compartir sesiones HTTP entre nodos
 Descripción general
 ===================
 
-De forma predeterminada, cada nodo de |Fess| guarda sus sesiones HTTP en su propia memoria. Si ejecuta varios nodos de |Fess| detrás de un balanceador de carga, defina la variable de entorno ``FESS_SESSION_STORE=opensearch`` en todos los nodos. Las sesiones se guardan entonces en el índice ``fess_config.session`` del motor de búsqueda, y un nodo puede leer una sesión creada por otro. Esto incluye el estado de inicio de sesión y lo que una operación con llave de acceso o un inicio de sesión SSO conserva en la sesión entre dos solicitudes (consulte :doc:`security-passkey` y :doc:`sso-saml`). Sin valor, con un valor vacío o con ``memory``, las sesiones permanecen en la memoria de cada nodo. Un valor desconocido se notifica en la salida de error estándar y se trata como ``memory``.
+De forma predeterminada, cada nodo de |Fess| guarda sus sesiones HTTP en su propia memoria. Si ejecuta varios nodos de |Fess| detrás de un balanceador de carga, defina la variable de entorno ``FESS_SESSION_STORE=opensearch`` en todos los nodos. Las sesiones se guardan entonces en el índice ``fess_config.session`` del motor de búsqueda, y un nodo puede leer una sesión creada por otro. Esto incluye el estado de inicio de sesión y lo que una operación con passkey o un inicio de sesión SSO conserva en la sesión entre dos solicitudes (consulte :doc:`security-passkey` y :doc:`sso-saml`). Sin valor, con un valor vacío o con ``memory``, las sesiones permanecen en la memoria de cada nodo. Un valor desconocido se notifica en la salida de error estándar y se trata como ``memory``.
 
 Para añadir o quitar un plugin SSO, lo que invalida todas las sesiones guardadas, consulte la nota de :doc:`sso-saml`.
 

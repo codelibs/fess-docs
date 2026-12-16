@@ -9,10 +9,10 @@ Descripción general
 
 **Control de carga de solicitudes HTTP** (``web.load.control`` / ``api.load.control``):
 
-- Monitoreo en tiempo real del uso de CPU del cluster de OpenSearch
+- Monitoreo en tiempo real del uso de CPU del clúster de OpenSearch
 - Umbrales independientes para solicitudes web y solicitudes API
 - Devuelve HTTP 429 (Too Many Requests) cuando se superan los umbrales
-- El panel de administración, el inicio de sesión, la comprobación de estado y los recursos estáticos están excluidos del control
+- La pantalla de administración, el inicio de sesión, la comprobación de estado y los recursos estáticos están excluidos del control
 - Deshabilitado por defecto (umbral=100)
 
 **Control de carga adaptativo** (``adaptive.load.control``):
@@ -40,7 +40,7 @@ Configure las siguientes propiedades en ``fess_config.properties``:
     api.load.control=100
 
     # Intervalo de monitoreo de uso de CPU (segundos)
-    # Intervalo para obtener el uso de CPU del cluster de OpenSearch
+    # Intervalo para obtener el uso de CPU del clúster de OpenSearch
     # Predeterminado: 1
     load.control.monitor.interval=1
 
@@ -54,17 +54,17 @@ Cómo funciona
 Mecanismo de monitoreo
 ----------------------
 
-Cuando el control de carga está habilitado (algún umbral es inferior a 100), LoadControlMonitorTarget monitorea periódicamente el uso de CPU del cluster de OpenSearch.
+Cuando el control de carga está habilitado (algún umbral es inferior a 100), LoadControlMonitorTarget monitorea periódicamente el uso de CPU del clúster de OpenSearch.
 
-- Obtiene estadísticas del SO de todos los nodos del cluster de OpenSearch
+- Obtiene estadísticas del SO de todos los nodos del clúster de OpenSearch
 - Registra el uso de CPU más alto entre todos los nodos
 - Monitorea en el intervalo especificado por ``load.control.monitor.interval`` (predeterminado: 1 segundo)
 - El monitoreo se inicia de forma diferida en la primera solicitud
 
 .. note::
    Si falla la obtención de información de monitoreo, el uso de CPU se restablece a 0.
-   Hasta el tercer fallo consecutivo, el nivel de log es WARNING; a partir del cuarto fallo, cambia a DEBUG
-   (para evitar que los fallos continuos hinchen los logs). El contador de fallos se reinicia cuando el monitoreo tiene éxito al menos una vez.
+   Hasta el tercer fallo consecutivo, el nivel de registro es WARNING; a partir del cuarto fallo, cambia a DEBUG
+   (para evitar que los fallos continuos inflen los registros). El contador de fallos se reinicia cuando el monitoreo tiene éxito al menos una vez.
 
 Control de solicitudes
 ----------------------
@@ -80,10 +80,12 @@ Cuando llega una solicitud, LoadControlFilter la procesa en el siguiente orden:
 
 **Solicitudes excluidas:**
 
-- Rutas que comienzan con ``/admin`` (panel de administración)
+- Rutas que comienzan con ``/admin`` (pantalla de administración)
 - Rutas que comienzan con ``/error`` (páginas de error)
 - Rutas que comienzan con ``/login`` (páginas de inicio de sesión)
 - ``/api/v1/health`` y ``/api/v2/health`` (comprobación de estado, para que la sonda de actividad de un contenedor no falle con carga alta y reinicie Fess)
+- ``/robots.txt`` (robots.txt)
+- Rutas que comienzan con ``/themes/`` (recursos del tema)
 - Recursos estáticos (``.css``, ``.js``, ``.png``, ``.jpg``, ``.gif``, ``.ico``, ``.svg``, ``.woff``, ``.woff2``, ``.ttf``, ``.eot``)
 
 **Para solicitudes web:**
@@ -112,7 +114,7 @@ Cuando llega una solicitud, LoadControlFilter la procesa en el siguiente orden:
    ``Rejecting request due to high CPU load: path=..., cpu=...%, threshold=...%``.
    Esto permite verificar qué rutas fueron rechazadas y con qué umbral.
 
-   Este mensaje se registra a nivel INFO, por lo que el nivel de log predeterminado (``warn``) no lo escribe. Para verlo, establezca ``FESS_LOG_LEVEL`` en ``info`` y reinicie |Fess| (consulte :doc:`admin-logging`).
+   Este mensaje se registra a nivel INFO, por lo que el nivel de registro predeterminado (``warn``) no lo escribe. Para verlo, establezca ``FESS_LOG_LEVEL`` en ``info`` y reinicie |Fess| (consulte :doc:`admin-logging`).
 
 Ejemplos de configuración
 =========================
@@ -127,7 +129,7 @@ Configuración que limita solo las solicitudes de búsqueda web sin restringir l
     # Web: Rechazar solicitudes cuando el uso de CPU es 80% o superior
     web.load.control=80
 
-    # API: Sin restriccion
+    # API: Sin restricción
     api.load.control=100
 
     # Intervalo de monitoreo: 1 segundo
@@ -151,7 +153,7 @@ Ejemplo con diferentes umbrales para web y API:
 
 .. note::
    Al establecer el umbral de API más alto que el de web, puede lograr un control escalonado
-   donde las solicitudes web se restringen primero durante alta carga, y las solicitudes API tambien
+   donde las solicitudes web se restringen primero durante alta carga, y las solicitudes API también
    se restringen cuando la carga aumenta aún más.
 
 Diferencia con el límite de tasa
@@ -181,7 +183,7 @@ Estas protegen el sistema usando enfoques diferentes.
      - HTTP 429
    * - Alcance
      - Todas las solicitudes HTTP
-     - Solicitudes web / Solicitudes API (panel de administración etc. excluido)
+     - Solicitudes web / Solicitudes API (pantalla de administración, etc., excluida)
 
 Combinar ambas funciones permite una protección del sistema más robusta.
 
@@ -266,11 +268,11 @@ Solicitudes legítimas son rechazadas
 
 1. Aumentar los valores de ``web.load.control`` o ``api.load.control``
 2. Ajustar ``load.control.monitor.interval`` para cambiar la frecuencia de monitoreo
-3. Aumentar los recursos del cluster de OpenSearch
+3. Aumentar los recursos del clúster de OpenSearch
 
 .. warning::
    Establecer umbrales demasiado bajos puede causar que las solicitudes sean rechazadas incluso bajo carga normal.
-   Verifique el uso normal de CPU de su cluster de OpenSearch antes de establecer umbrales apropiados.
+   Verifique el uso normal de CPU de su clúster de OpenSearch antes de establecer umbrales apropiados.
 
 El rastreo es lento
 -------------------
@@ -279,7 +281,7 @@ El rastreo es lento
 
 **Verificaciones**:
 
-1. Si ``Cpu Load XX% is greater than YY%`` aparece en los logs
+1. Si ``Cpu Load XX% is greater than YY%`` aparece en los registros
 2. Si el umbral de ``adaptive.load.control`` es demasiado bajo
 
 **Solución**:

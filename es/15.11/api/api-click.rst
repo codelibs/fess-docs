@@ -21,7 +21,7 @@ Endpoint            ``/api/v2/click``
 Registra el clic en un resultado de búsqueda en el registro de búsqueda.
 Para llamadas anónimas y en instalaciones donde la función de registro de búsqueda está deshabilitada, se devuelve una respuesta de éxito con ``logged: false`` (sin error).
 
-Al ser una solicitud que modifica el estado, se requiere la cabecera ``X-Fess-CSRF-Token`` (consulte :doc:`api-overview`).
+Al ser una solicitud que modifica el estado, se requiere el encabezado ``X-Fess-CSRF-Token`` (consulte :doc:`api-overview`).
 
 Cuerpo de la solicitud
 ----------------------
@@ -101,7 +101,7 @@ Consulte :doc:`api-overview` para detalles del modelo de errores. Los estados HT
    * - 404 Not Found
      - No se encontró ningún documento correspondiente al ``doc_id`` especificado.
    * - 405 Method Not Allowed
-     - Se utilizó un método HTTP distinto de ``POST`` (se devuelve una cabecera ``Allow: POST``).
+     - Se utilizó un método HTTP distinto de ``POST`` (se devuelve un encabezado ``Allow: POST``).
    * - 413 Payload Too Large
      - El cuerpo de la solicitud supera el límite de tamaño (2 KiB).
    * - 415 Unsupported Media Type

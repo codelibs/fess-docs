@@ -9,16 +9,16 @@ Esta página describe los procedimientos para desinstalar completamente |Fess|.
    **Notas Importantes Antes de la Desinstalación**
 
    - La desinstalación eliminará todos los datos
-   - Si tiene datos importantes, asegúrese de hacer un respaldo
-   - Para los procedimientos de respaldo, consulte :doc:`upgrade`
+   - Si tiene datos importantes, asegúrese de hacer una copia de seguridad
+   - Para los procedimientos de copia de seguridad, consulte :doc:`upgrade`
 
 Preparación Antes de la Desinstalación
 ======================================
 
-Obtención de Respaldo
----------------------
+Obtención de la Copia de Seguridad
+----------------------------------
 
-Haga un respaldo de los datos necesarios:
+Haga una copia de seguridad de los datos necesarios:
 
 1. **Datos de configuración**
 
@@ -39,7 +39,7 @@ Haga un respaldo de los datos necesarios:
 .. note::
 
    La mayor parte del índice y de la configuración de |Fess| se almacena en OpenSearch.
-   Para hacer un respaldo de los datos del índice, utilice la función de instantáneas (snapshot) de OpenSearch.
+   Para hacer una copia de seguridad de los datos del índice, utilice la función de instantáneas (snapshot) de OpenSearch.
    Para conocer el procedimiento detallado, consulte :doc:`upgrade`.
 
 Detención del Servicio

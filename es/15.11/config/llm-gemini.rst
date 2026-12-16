@@ -25,7 +25,7 @@ Modelos compatibles
 
 Principales modelos disponibles en Gemini:
 
-- ``gemini-3.1-flash-lite-preview`` - Modelo rápido ligero y de bajo costo (predeterminado)
+- ``gemini-3.5-flash-lite`` - Modelo rápido ligero y de bajo costo (predeterminado)
 - ``gemini-3-flash-preview`` - Modelo Flash estándar
 - ``gemini-3.1-pro`` / ``gemini-3-pro`` - Modelos de alto razonamiento
 - ``gemini-2.5-flash`` - Modelo rápido versión estable
@@ -55,9 +55,9 @@ Obtención de clave API
 .. warning::
    La clave API es información confidencial. Tenga en cuenta lo siguiente:
 
-   - No la commita en sistemas de control de versiones
-   - No la imprima en logs
-   - Adminístrela con variables de entorno o archivos de configuración seguros
+   - No la incluya en commits de sistemas de control de versiones
+   - No la escriba en los registros
+   - Gestiónela con variables de entorno o archivos de configuración seguros
 
 Instalación del plugin
 ======================
@@ -71,7 +71,7 @@ Para usar Gemini es necesario instalar el plugin.
 
 ::
 
-    # Ejemplo de colocacion del plugin
+    # Ejemplo de colocación del plugin
     cp fess-llm-gemini-15.11.0.jar /path/to/fess/app/WEB-INF/plugin/
 
 .. note::
@@ -118,7 +118,7 @@ Configuración mínima
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Modelo a usar
-    rag.llm.gemini.model=gemini-3.1-flash-lite-preview
+    rag.llm.gemini.model=gemini-3.5-flash-lite
 
 Configuración recomendada (entorno de producción)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -140,19 +140,19 @@ Configuración recomendada (entorno de producción)
     # Clave API de Gemini
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
-    # Configuracion del modelo (usar modelo rapido)
+    # Configuración del modelo (usar modelo rápido)
     rag.llm.gemini.model=gemini-3-flash-preview
 
     # Endpoint de API (normalmente no necesita cambios)
     rag.llm.gemini.api.url=https://generativelanguage.googleapis.com/v1beta
 
-    # Configuracion de timeout
+    # Configuración del tiempo de espera
     rag.llm.gemini.timeout=60000
 
 Elementos de configuración
 ==========================
 
-Todos los elementos de configuración disponibles para el cliente de Gemini. Todos se configuran en ``fess_config.properties``.
+Todos los elementos de configuración disponibles para el cliente de Gemini. Excepto ``rag.llm.name``, todos se configuran en ``fess_config.properties``.
 
 .. list-table::
    :header-rows: 1
@@ -166,12 +166,12 @@ Todos los elementos de configuración disponibles para el cliente de Gemini. Tod
      - ``""``
    * - ``rag.llm.gemini.model``
      - Nombre del modelo a usar
-     - ``gemini-3.1-flash-lite-preview``
+     - ``gemini-3.5-flash-lite``
    * - ``rag.llm.gemini.api.url``
      - URL base de la API
      - ``https://generativelanguage.googleapis.com/v1beta``
    * - ``rag.llm.gemini.timeout``
-     - Timeout de solicitud (milisegundos)
+     - Tiempo de espera de la solicitud (milisegundos)
      - ``60000``
    * - ``rag.llm.gemini.availability.check.interval``
      - Intervalo de verificación de disponibilidad (segundos)
@@ -214,7 +214,7 @@ Método de autenticación
 =======================
 
 La clave API se envía mediante el encabezado HTTP ``x-goog-api-key`` (método recomendado por Google).
-Ya no se añade a la URL como parámetro de consulta ``?key=...`` como anteriormente, por lo que la clave API no queda registrada en los logs de acceso.
+Ya no se añade a la URL como parámetro de consulta ``?key=...`` como anteriormente, por lo que la clave API no queda registrada en los registros de acceso.
 
 Comportamiento de reintentos
 ============================
@@ -334,19 +334,19 @@ Ejemplo de configuración
 
 ::
 
-    # Configuracion de temperatura de generacion de respuestas
+    # Configuración de temperatura de generación de respuestas
     rag.llm.gemini.answer.temperature=0.7
 
-    # Numero maximo de tokens de generacion de resumenes
+    # Número máximo de tokens de generación de resúmenes
     rag.llm.gemini.summary.max.tokens=2048
 
-    # Numero maximo de caracteres de contexto de generacion de respuestas
+    # Número máximo de caracteres de contexto de generación de respuestas
     rag.llm.gemini.answer.context.max.chars=16000
 
-    # Numero maximo de caracteres de contexto de generacion de resumenes
+    # Número máximo de caracteres de contexto de generación de resúmenes
     rag.llm.gemini.summary.context.max.chars=16000
 
-    # Numero maximo de caracteres de contexto de generacion de FAQ
+    # Número máximo de caracteres de contexto de generación de FAQ
     rag.llm.gemini.faq.context.max.chars=10000
 
 .. note::
@@ -363,10 +363,10 @@ El presupuesto de pensamiento se configura por tipo de prompt en ``fess_config.p
 
 ::
 
-    # Configuracion del presupuesto de pensamiento para generacion de respuestas
+    # Configuración del presupuesto de pensamiento para generación de respuestas
     rag.llm.gemini.answer.thinking.budget=1024
 
-    # Configuracion del presupuesto de pensamiento para generacion de resumenes
+    # Configuración del presupuesto de pensamiento para generación de resúmenes
     rag.llm.gemini.summary.thinking.budget=1024
 
 Mapeo según la generación del modelo
@@ -375,7 +375,7 @@ Mapeo según la generación del modelo
 - **Gemini 2.x** (por ejemplo, ``gemini-2.5-flash``): el valor entero configurado se envía tal cual como ``thinkingConfig.thinkingBudget``. Si se especifica ``0``, el pensamiento se desactiva por completo.
 - **Gemini 3.x** (por ejemplo, ``gemini-3.1-flash-lite-preview``): el valor entero se agrupa en los valores enumerados de ``thinkingConfig.thinkingLevel`` (``MINIMAL`` / ``LOW`` / ``MEDIUM`` / ``HIGH``) antes de enviarse.
 
-El mapeo de buckets para Gemini 3.x es el siguiente:
+El mapeo de intervalos para Gemini 3.x es el siguiente:
 
 .. list-table::
    :header-rows: 1
@@ -395,7 +395,7 @@ El mapeo de buckets para Gemini 3.x es el siguiente:
      -
 
 .. note::
-   Gemini 3.x siempre consume una cantidad fija de tokens de pensamiento en cualquier bucket (incluso con ``thinkingLevel=MINIMAL`` puede consumir varios cientos de tokens).
+   Gemini 3.x siempre consume una cantidad fija de tokens de pensamiento en cualquier intervalo (incluso con ``thinkingLevel=MINIMAL`` puede consumir varios cientos de tokens).
    Por este motivo, |Fess| añade automáticamente un margen adicional (1024 tokens) al ``maxOutputTokens`` predeterminado cuando se utiliza un modelo Gemini 3.x, evitando el truncado de la respuesta por ``finishReason=MAX_TOKENS``.
    En Gemini 2.x, ``thinkingBudget=0`` desactiva el pensamiento en sí, por lo que no se añade margen adicional.
 
@@ -406,7 +406,7 @@ El mapeo de buckets para Gemini 3.x es el siguiente:
 Configuración vía opciones JVM
 ==============================
 
-Por razones de seguridad, se recomienda configurar la clave de API mediante la variable de entorno ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` en lugar de archivos versionados. Si se pasa como la opción JVM ``-Dfess.config.rag.llm.gemini.api.key``, el valor aparece en la lista de procesos (``ps`` y ``docker top``) y se escribe una advertencia al iniciar. Consulte :ref:`config-env-override` para saber cómo se nombra la variable.
+Por razones de seguridad, se recomienda configurar la clave de API mediante la variable de entorno ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` en lugar de archivos. Si se pasa como la opción JVM ``-Dfess.config.rag.llm.gemini.api.key``, el valor aparece en la lista de procesos (``ps`` y ``docker top``) y se escribe una advertencia al iniciar. Consulte :ref:`config-env-override` para saber cómo se nombra la variable.
 
 Entorno Docker
 --------------
@@ -433,9 +433,9 @@ incluye un overlay Gemini (``compose-gemini.yaml``). Pasos mínimos:
 Notas:
 
 - ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` hace que el ``run.sh`` del contenedor descargue e instale automáticamente el plugin en ``app/WEB-INF/plugin/``
-- ``-Dfess.config.rag.chat.enabled=true`` habilita el modo IA
+- ``-Dfess.config.rag.chat.enabled=true`` habilita el modo de búsqueda IA
 - La variable de entorno ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` define la clave API, ``-Dfess.config.rag.llm.gemini.model=...`` selecciona el modelo
-- ``-Dfess.system.rag.llm.name=gemini`` solo actúa como valor inicial por defecto antes de que se persista un valor en OpenSearch. Después del inicio el ajuste también puede modificarse desde Administración > Sistema > General (sección RAG)
+- ``-Dfess.system.rag.llm.name=gemini`` solo actúa como valor inicial por defecto antes de que se persista un valor en OpenSearch. Después del inicio el ajuste también puede modificarse desde Administración > Sistema > General (sección "Búsqueda IA")
 
 Si el acceso a Internet pasa por un proxy, especifique la configuración ``http.proxy.*`` de |Fess| a través de ``FESS_JAVA_OPTS`` (consulte la sección "Uso a través de proxy HTTP" más adelante).
 
@@ -480,7 +480,7 @@ En entornos Docker, especifique en ``FESS_JAVA_OPTS`` de la siguiente forma::
     -Dfess.config.http.proxy.port=8080
 
 .. note::
-   Esta configuración también afecta el acceso HTTP de todo |Fess|, incluido el crawler.
+   Esta configuración también afecta el acceso HTTP de todo |Fess|, incluido el rastreador.
    Las propiedades de sistema Java tradicionales (como ``-Dhttps.proxyHost``) no son consultadas por el cliente de Gemini.
 
 Uso a través de Vertex AI
@@ -506,7 +506,7 @@ Guía para la selección de modelos según el propósito de uso.
      - Velocidad
      - Calidad
      - Uso
-   * - ``gemini-3.1-flash-lite-preview``
+   * - ``gemini-3.5-flash-lite``
      - Rápido
      - Alta
      - Ligero y de bajo costo (predeterminado, admite ``thinkingLevel=MINIMAL``)
@@ -539,7 +539,7 @@ Aprovechando esta característica, puede incluir más resultados de búsqueda en
 
 ::
 
-    # Incluir mas documentos en el contexto (configurar en fess_config.properties)
+    # Incluir más documentos en el contexto (configurar en fess_config.properties)
     rag.llm.gemini.answer.context.max.chars=20000
 
 Estimación de costos
@@ -578,7 +578,7 @@ Configure la siguiente propiedad en ``fess_config.properties``.
 
 ::
 
-    # Numero maximo de solicitudes simultaneas (predeterminado: 5)
+    # Número máximo de solicitudes simultáneas (predeterminado: 5)
     rag.llm.gemini.max.concurrent.requests=5
 
 Esta configuración permite prevenir solicitudes excesivas a la API de Google AI y evitar errores de límite de tasa.
@@ -633,14 +633,14 @@ Restricción de región
 La API de Google AI solo está disponible en ciertas regiones.
 Consulte la documentación de Google para las regiones soportadas.
 
-Timeout
--------
+Tiempo de espera agotado
+------------------------
 
-**Síntoma**: Las solicitudes tienen timeout
+**Síntoma**: Las solicitudes agotan el tiempo de espera
 
 **Solución**:
 
-1. Extender el tiempo de timeout::
+1. Aumentar el tiempo de espera::
 
     rag.llm.gemini.timeout=120000
 
@@ -649,7 +649,7 @@ Timeout
 Configuración de depuración
 ---------------------------
 
-Para investigar problemas, puede ajustar el nivel de log de |Fess| para obtener logs detallados relacionados con Gemini.
+Para investigar problemas, puede ajustar el nivel de registro de |Fess| para obtener registros detallados relacionados con Gemini.
 
 ``app/WEB-INF/classes/log4j2.xml``:
 

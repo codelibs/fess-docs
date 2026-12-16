@@ -365,7 +365,7 @@ Los proveedores ``openai`` y
 ``content_chunker.embedding.openai.`` y ``content_chunker.embedding.gemini.`` respectivamente.
 Consulte la documentación de cada plugin para obtener la lista completa de configuraciones.
 El proveedor ``bedrock`` utiliza el prefijo ``content_chunker.embedding.bedrock.``, y
-``content_chunker.embedding.dimension`` debe ser un tamaño que produzca el modelo configurado;
+``content_chunker.embedding.dimension`` debe ser una dimensión que el modelo configurado pueda producir;
 consulte :doc:`llm-bedrock`.
 
 Procedimiento de configuración (ejemplo con el proveedor opensearch)
@@ -486,8 +486,8 @@ hora prevista de finalización del rastreo.
 
    En una implementación multinodo, recomendamos anclar este trabajo para que se ejecute
    exactamente en un nodo. Ejecutarlo en todos los nodos a la vez no rompe la corrección, pero
-   cada nodo procesa y embebe los mismos documentos de forma redundante, multiplicando la carga
-   y el coste en su proveedor de embedding por el número de nodos.
+   cada nodo procesa y genera los embeddings de los mismos documentos de forma redundante, multiplicando la carga
+   y el costo en su proveedor de embedding por el número de nodos.
 
    Anclarlo requiere **ambas** de las siguientes configuraciones — una sola de ellas no ancla el
    trabajo.
@@ -504,8 +504,8 @@ hora prevista de finalización del rastreo.
       estableció en el paso 1, y luego guarde.
 
    Consulte :doc:`../admin/scheduler-guide` para saber qué significa el campo **Objetivo**.
-   Establecer ``scheduler.target.name`` por sí solo no ancla el trabajo si el campo
-   **Objetivo** se deja en ``all``: **no quedará anclado**. ``all`` se trata como un valor
+   Aunque establezca ``scheduler.target.name``, si el campo **Objetivo** se deja en ``all``,
+   el trabajo **no quedará anclado**. ``all`` se trata como un valor
    especial que siempre coincide, por lo que solo el paso 1 o solo el paso 2 no son suficientes —
    debe realizar ambos.
 
@@ -513,8 +513,8 @@ hora prevista de finalización del rastreo.
 
    Una vez anclado el trabajo, pulse **Iniciar ahora** también **desde la interfaz de
    administración del nodo en el que estableció el identificador en el paso 1**. Si lo pulsa en
-   un nodo que no es el destino, la pantalla muestra igualmente el mensaje de éxito ("Se ha
-   iniciado el trabajo …"), pero el trabajo **no se ejecuta**, porque el campo **Objetivo** no
+   un nodo que no es el destino, la pantalla muestra igualmente el mensaje de éxito ("Trabajo …
+   iniciado."), pero el trabajo **no se ejecuta**, porque el campo **Objetivo** no
    coincide (en el registro de ese nodo solo aparece una línea ``Ignoring job`` de nivel INFO).
 
 5. Verificar el estado de procesamiento
@@ -556,7 +556,7 @@ Puede verificar la distribución de estados consultando directamente el motor de
     {"size": 0, "aggs": {"status": {"terms": {"field": "content_chunk_status", "missing": "pending"}}}}'
 
 Gracias a la opción ``missing``, los documentos que no tienen ``content_chunk_status`` (es decir,
-los que aún no se han procesado) se agrupan en un bucket con la clave ``pending``.
+los que aún no se han procesado) se agrupan en un cubo con la clave ``pending``.
 
 Evalúe el estado del trabajo de chunking según esta distribución de ``content_chunk_status``. Si
 ``pending`` disminuye y ``done`` (``chunked`` en el modo solo chunking) aumenta con cada
@@ -816,7 +816,7 @@ El plugin ``fess-webapp-semantic-search``, que proporcionaba la búsqueda semán
 habilitar la búsqueda vectorial* anteriores, también debe hacer lo siguiente.
 
 1. **Eliminar el plugin**: elimine ``fess-webapp-semantic-search-*.jar`` de
-   ``app/WEB-INF/plugin/`` (en Docker, excúyalo de ``FESS_PLUGINS``).
+   ``app/WEB-INF/plugin/`` (en Docker, exclúyalo de ``FESS_PLUGINS``).
 
 2. **Eliminar la configuración antigua**: elimine todas las opciones de inicio
    ``-Dfess.semantic_search.*``. Además, si había especificado

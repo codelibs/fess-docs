@@ -97,16 +97,16 @@ En Linux:
 
     export FESS_CONTEXT_PATH=/search
 
-En Windows:
+En Windows, edite ``-Dfess.context.path`` directamente en ``bin\fess.in.bat``.
 
 ::
 
     set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.context.path=/search
 
-.. warning::
-   La variable de entorno ``FESS_CONTEXT_PATH`` solo está disponible en Linux. En Windows, use ``-Dfess.context.path`` directamente en ``FESS_JAVA_OPTS``.
-
 Con esta configuración, podrá acceder mediante ``http://localhost:8080/search/``.
+
+.. warning::
+   La variable de entorno ``FESS_CONTEXT_PATH`` solo está disponible en Linux. En Windows, edite ``bin\fess.in.bat`` directamente.
 
 .. warning::
    Si cambia la ruta de contexto, también debe configurar apropiadamente las rutas de los archivos estáticos.
@@ -161,7 +161,7 @@ Configuración de Proxy Predeterminado del Rastreador
 -----------------------------------------------------
 
 Para establecer un proxy predeterminado cuando ``client.proxyHost`` no se especifica en las configuraciones individuales de rastreo, configure en ``fess_config.properties``.
-Esta configuración se aplica al proxy predeterminado del rastreador, así como a la comunicación HTTP de la integración con LLM y a las descargas de complementos. Sin embargo, no se aplica a la comunicación de algunas bibliotecas de Java, como la autenticación SSO. Para aplicar un proxy a toda la aplicación Fess (incluida la autenticación SSO), utilice las variables de entorno descritas más adelante (``FESS_PROXY_HOST``, etc.).
+Esta configuración se aplica al proxy predeterminado del rastreador, así como a la comunicación HTTP de la integración con LLM y a las descargas de plugins. Sin embargo, no se aplica a la comunicación de algunas bibliotecas de Java, como la autenticación SSO. Para aplicar un proxy a toda la aplicación Fess (incluida la autenticación SSO), utilice las variables de entorno descritas más adelante (``FESS_PROXY_HOST``, etc.).
 
 ::
 
@@ -174,7 +174,7 @@ Esta configuración se aplica al proxy predeterminado del rastreador, así como 
    Las contraseñas se almacenan sin cifrar. Configure los permisos de archivo apropiados.
 
 .. note::
-   Las configuraciones ``http.proxy.*`` no se aplican a la autenticación SSO, etc. Para usar un proxy en toda la aplicación Fess, incluida la autenticación SSO (comunicación HTTP a nivel de toda la JVM), defina las variables de entorno ``FESS_PROXY_HOST`` y ``FESS_PROXY_PORT``. Para más detalles, consulte «Configuración del proxy mediante variables de entorno» más adelante.
+   Las configuraciones ``http.proxy.*`` no se aplican a la autenticación SSO, etc. Para usar un proxy en toda la aplicación Fess, incluida la autenticación SSO (comunicación HTTP a nivel de toda la JVM), defina las variables de entorno ``FESS_PROXY_HOST`` y ``FESS_PROXY_PORT``. Para más detalles, consulte «Configuración de Proxy mediante Variables de Entorno» más adelante.
 
 Configuración de Proxy mediante Variables de Entorno
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -191,7 +191,7 @@ Estas variables de entorno se convierten en propiedades del sistema Java (``http
 Para paquetes RPM, configure en ``/etc/sysconfig/fess``. Para paquetes DEB, configure en ``/etc/default/fess``.
 
 .. note::
-   Las configuraciones ``http.proxy.*`` en ``fess_config.properties`` se utilizan para el proxy predeterminado del rastreador, así como para la integración con LLM y las descargas de complementos. Para usar un proxy en toda la aplicación Fess, incluida la autenticación SSO (comunicación HTTP a nivel de toda la JVM), defina las variables de entorno anteriores.
+   Las configuraciones ``http.proxy.*`` en ``fess_config.properties`` se utilizan para el proxy predeterminado del rastreador, así como para la integración con LLM y las descargas de plugins. Para usar un proxy en toda la aplicación Fess, incluida la autenticación SSO (comunicación HTTP a nivel de toda la JVM), defina las variables de entorno anteriores.
 
 Configuración de Comunicación HTTP
 ===================================
@@ -243,21 +243,21 @@ Cambio de Destino de Conexión de OpenSearch
 
 La URL a la que se conecta |Fess| se especifica con la variable de entorno
 ``SEARCH_ENGINE_HTTP_URL``. Tiene prioridad sobre ``search_engine.http.url`` de
-``fess_config.properties``. El ``bin/fess.in.sh`` del paquete ZIP y el archivo
-de entorno de los paquetes RPM/DEB asignan a esta variable
+``fess_config.properties``. El ``bin/fess.in.sh`` de la versión ZIP y el archivo
+de entorno de las versiones RPM/DEB asignan a esta variable
 ``http://localhost:9200`` de forma predeterminada, por lo que cambiar
 ``search_engine.http.url`` no cambia el destino de la conexión.
 
 Dónde se establece depende del tipo de instalación:
 
-- Paquete ZIP: edite la línea ``SEARCH_ENGINE_HTTP_URL`` de
+- Versión ZIP: edite la línea ``SEARCH_ENGINE_HTTP_URL`` de
   ``bin/fess.in.sh`` o exporte ``SEARCH_ENGINE_HTTP_URL`` en el entorno que
   inicia |Fess| (consulte :doc:`../install/install-linux`).
-- Paquete RPM/DEB: ``SEARCH_ENGINE_HTTP_URL`` en ``/etc/sysconfig/fess`` (RPM)
+- Versiones RPM/DEB: ``SEARCH_ENGINE_HTTP_URL`` en ``/etc/sysconfig/fess`` (RPM)
   o ``/etc/default/fess`` (DEB).
 - Docker: la variable de entorno del contenedor ``SEARCH_ENGINE_HTTP_URL``
   (consulte :doc:`../install/install-docker`).
-- Paquete ZIP en Windows: la línea ``-Dfess.search_engine.http_address`` de
+- Versión ZIP en Windows: la línea ``-Dfess.search_engine.http_address`` de
   ``bin\fess.in.bat`` (consulte :doc:`../install/install-windows`).
 
 ::
@@ -416,6 +416,7 @@ En entornos de nube como AWS, GCP, Azure, abra los puertos apropiados
 con grupos de seguridad o ACLs de red.
 
 Configuración recomendada:
+
 - Entrada: Puertos 80/443 (vía proxy inverso HTTP)
 - Puerto 8080 restringido solo para acceso interno
 - Puertos 9200/9300 de OpenSearch restringidos solo para acceso interno
@@ -428,14 +429,14 @@ No se Puede Acceder Después de Cambiar el Puerto
 
 1. Verifique que haya reiniciado |Fess|.
 2. Verifique que el puerto correspondiente esté abierto en el firewall.
-3. Verifique errores en el archivo de log (``fess.log``).
+3. Verifique errores en el archivo de registro (``fess.log``).
 
 No se Puede Rastrear a Través del Proxy
 ----------------------------------------
 
 1. Verifique que el nombre de host y puerto del servidor proxy sean correctos.
 2. Si el servidor proxy requiere autenticación, configure el nombre de usuario y contraseña.
-3. Verifique que los intentos de conexión se registren en los logs del servidor proxy.
+3. Verifique que los intentos de conexión queden registrados en los registros del servidor proxy.
 4. Verifique que la configuración de ``nonProxyHosts`` sea apropiada.
 
 No se Puede Conectar a OpenSearch
@@ -444,7 +445,7 @@ No se Puede Conectar a OpenSearch
 1. Verifique que OpenSearch esté en ejecución.
 2. Verifique que la configuración de ``search_engine.http.url`` sea correcta.
 3. Verifique la conexión de red: ``curl http://localhost:9200``
-4. Verifique errores en los logs de OpenSearch.
+4. Verifique errores en los registros de OpenSearch.
 
 No Funciona Correctamente al Acceder Vía Proxy Inverso
 -------------------------------------------------------
@@ -452,7 +453,7 @@ No Funciona Correctamente al Acceder Vía Proxy Inverso
 1. Verifique que el encabezado ``X-Forwarded-Host`` esté configurado correctamente.
 2. Verifique que el encabezado ``X-Forwarded-Proto`` esté configurado correctamente. Este encabezado por sí solo no cambia el esquema de las URL absolutas que construye |Fess|; también se necesitan ``tomcat.secure``, ``tomcat.scheme`` y ``tomcat.proxyPort`` (consulte la nota de la sección de terminación SSL/TLS anterior).
 3. Verifique que la ruta de contexto esté configurada correctamente.
-4. Verifique errores en los logs del proxy inverso.
+4. Verifique errores en los registros del proxy inverso.
 
 Información de Referencia
 ==========================

@@ -318,7 +318,7 @@ Núcleo
     - Número máximo de exportaciones de resultados de búsqueda por minuto para cada usuario (cada IP de cliente en el caso de un invitado). 0 o menos deshabilita el límite.
     - ``10``
   * - api.search.similar
-    - [Experimental] Si se activa la API de documentos similares (/api/v2/documents/{docId}/similar).
+    - [Experimental] Indica si se activa la API de documentos similares (/api/v2/documents/{docId}/similar).
     - ``false``
   * - api.search.similar.rate.limit.per.minute
     - Número máximo de solicitudes de documentos similares (/api/v2/documents/{docId}/similar) por minuto para cada usuario (cada IP de cliente en el caso de un invitado). 0 o menos deshabilita el límite.
@@ -407,19 +407,19 @@ Desafío para bots
     - Description
     - Default
   * - bot.challenge.enabled
-    - Si el desafío para bots (una comprobación de proof-of-work antes de las solicitudes de búsqueda) está habilitado. Experimental.
+    - Indica si el desafío para bots (una comprobación de proof-of-work antes de las solicitudes de búsqueda) está habilitado. Experimental.
     - ``false``
   * - bot.challenge.secret
-    - Secreto usado para firmar la Cookie de pase y el desafío. Si está vacío, se genera uno aleatorio por proceso, así que establezca el mismo valor en todos los nodos de un clúster.
+    - Secreto usado para firmar la cookie de pase y el desafío. Si está vacío, se genera uno aleatorio por proceso, así que establezca el mismo valor en todos los nodos de un clúster.
     - (empty)
   * - bot.challenge.ttl.seconds
-    - Período de validez (segundos) de la Cookie de pase que se emite tras resolver un desafío.
+    - Período de validez (segundos) de la cookie de pase que se emite tras resolver un desafío.
     - ``1800``
   * - bot.challenge.pow.difficulty.bits
     - Número de bits cero iniciales que debe tener el hash de la proof-of-work. Cada bit adicional duplica el trabajo medio. 0 deshabilita la proof-of-work y comprueba solo lo que informa el navegador.
     - ``16``
   * - bot.challenge.paths
-    - Prefijos de ruta separados por comas (sin la ruta de contexto) que requieren la Cookie de pase. Las comprobaciones de estado (/api/v1/health, /api/v2/health) nunca se ven afectadas.
+    - Prefijos de ruta separados por comas (sin la ruta de contexto) que requieren la cookie de pase. Las comprobaciones de estado (/api/v1/health, /api/v2/health) nunca se ven afectadas.
     - ``/search,/chat,/api/v2/search,/api/v2/chat,/api/v2/documents,/api/v2/related-content,/api/v2/related-queries,/api/v1,/json,/suggest``
   * - bot.challenge.exempt.ips
     - Lista separada por comas de IP de cliente que omiten el desafío (p. ej., monitorización). Vacía de forma predeterminada: detrás de un proxy inverso que no envíe X-Forwarded-For, todos los clientes aparecen con la dirección del proxy.
@@ -1373,7 +1373,7 @@ HTTP
     - Longitud mínima para el impulso fuzzy en las consultas.
     - ``4``
   * - query.boost.fuzzy.cjk.enabled
-    - Indica si se añade la cláusula difusa para texto que contiene caracteres han, hiragana, katakana o hangul. El standard_analyzer incluido divide ese texto en bigramas de dos caracteres, para los que la difusión AUTO no permite ninguna edición, por lo que la cláusula se omite de forma predeterminada. Establézcalo en true si title/content usan un analizador que no genera bigramas.
+    - Indica si se añade la cláusula difusa para texto que contiene caracteres han, hiragana, katakana o hangul. El standard_analyzer incluido divide ese texto en bigramas de dos caracteres, para los que la fuzziness AUTO no permite ninguna edición, por lo que la cláusula se omite de forma predeterminada. Establézcalo en true si title/content usan un analizador que no genera bigramas.
     - ``false``
   * - query.boost.fuzzy.digit.enabled
     - Indica si se añade la cláusula difusa para texto que contiene un dígito. El texto con un dígito suele ser un identificador (un número de pieza, un número de ticket, un código de error), y una coincidencia difusa alcanzaría también a sus valores vecinos (AB-1234 coincidiría con AB-1235), por lo que la cláusula se omite de forma predeterminada. Una frase entre comillas dobles nunca recibe la cláusula difusa.
@@ -1923,7 +1923,7 @@ Web
     - Indica si el rastreador de miniaturas está habilitado.
     - ``true``
   * - thumbnail.fetch.other.host.enabled
-    - Si se obtiene una imagen en miniatura alojada en un host distinto del de su documento. Si es true, se obtiene por http o https sin las cabeceras de solicitud, la autenticación ni las cookies de la configuración de rastreo. Esto permite que Fess solicite cualquier dirección http o https que nombre una página rastreada, incluidas las que solo el servidor puede alcanzar.
+    - Indica si se obtiene una imagen en miniatura alojada en un host distinto del de su documento. Si es true, se obtiene por http o https sin los encabezados de solicitud, la autenticación ni las cookies de la configuración de rastreo. Esto permite que Fess solicite cualquier dirección http o https que nombre una página rastreada, incluidas las que solo el servidor puede alcanzar.
     - ``false``
   * - thumbnail.system.monitor.interval
     - Intervalo del monitor del sistema en el procesamiento de miniaturas.
@@ -2470,7 +2470,7 @@ Web
     - Idioma en el que se pide al LLM que responda. browser - el idioma del navegador del usuario o de la configuración regional de la UI; sin instrucción para el inglés (predeterminado) none - sin instrucción de idioma; el LLM suele responder en el idioma de la pregunta en, ja.. - responder siempre en este idioma
     - ``browser``
   * - rag.summary.enabled
-    - [Experimental] Si el resumen con IA encima de los resultados de búsqueda (POST /api/v2/search/summary) está habilitado. Necesita un LLM configurado (rag.llm.name), pero no rag.chat.enabled, por lo que el chat no queda expuesto.
+    - [Experimental] Indica si el resumen con IA encima de los resultados de búsqueda (POST /api/v2/search/summary) está habilitado. Necesita un LLM configurado (rag.llm.name), pero no rag.chat.enabled, por lo que el chat no queda expuesto.
     - ``false``
   * - rag.summary.context.max.documents
     - Número de primeros resultados de búsqueda a partir de los cuales se redacta el resumen con IA (y que cita como [1], [2], ...).
@@ -2506,7 +2506,7 @@ Web
     - Formato de salida de los documentos exportados; solo se aceptan html y json, cualquier otro hace fallar el trabajo.
     - ``html``
   * - log.notification.flush.interval
-    - Notificación de registros Intervalo (segundos) para vaciar el búfer de notificaciones de registros al motor de búsqueda.
+    - Notificación de registros: intervalo (segundos) para vaciar el búfer de notificaciones de registros al motor de búsqueda.
     - ``30``
   * - log.notification.max.details.length
     - Longitud máxima del texto de detalles de la notificación.

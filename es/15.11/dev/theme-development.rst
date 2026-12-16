@@ -9,7 +9,7 @@ En |Fess| 15.9, la pantalla de búsqueda es siempre un tema.
 Un tema es una SPA (Single Page Application, aplicación de
 página única) independiente que utiliza la API ``/api/v2/*``. El tema
 se distribuye como un archivo ZIP, que se sube y se activa desde la
-consola de administración. Cuando no hay ningún tema seleccionado,
+pantalla de administración. Cuando no hay ningún tema seleccionado,
 |Fess| utiliza ``bootstrap``, el tema incluido con él.
 
 Para cambiar el aspecto de la pantalla de búsqueda, instale otro tema
@@ -94,13 +94,13 @@ Los campos que se pueden especificar son los siguientes.
        ``name``) y como URL de distribución (``/themes/<name>/``).
    * - ``displayName``
      - Obligatorio
-     - Nombre que se muestra en la consola de administración.
+     - Nombre que se muestra en la pantalla de administración.
    * - ``version``
      - Obligatorio
      - Formato de versionado semántico (ejemplo: ``15.11.0``,
        ``15.11.1-beta.1``). Por convención, ``major.minor`` es la línea de |Fess| a la
-       que está destinado el tema, de modo que la versión por sí sola responde para
-       qué |Fess| es un tema.
+       que está destinado el tema, de modo que la versión por sí sola indica para
+       qué |Fess| está pensado el tema.
    * - ``author``
      - Opcional
      - Nombre del autor.
@@ -145,7 +145,7 @@ Los campos que se pueden especificar son los siguientes.
 
    La miniatura de vista previa se coloca en la raíz del tema con el
    nombre fijo ``thumbnail.png`` (se muestra en la lista de temas de la
-   consola de administración). Esta imagen no se reconoce mediante un
+   pantalla de administración). Esta imagen no se reconoce mediante un
    campo del manifiesto, sino por el nombre del archivo. Se recomienda
    que el tamaño no supere 512 KB y que las dimensiones no superen
    512×512 píxeles.
@@ -163,7 +163,7 @@ Distribución y API
 - Los errores también los muestra el tema: cuando una solicitud falla,
   el navegador recibe el HTML de entrada del tema en la URL solicitada,
   con el código de estado HTTP real.
-- La consola de administración (``/admin/*``), ``/api/*``, la pantalla
+- La pantalla de administración (``/admin/*``), ``/api/*``, la pantalla
   de inicio de sesión, etc., quedan fuera del alcance de los temas y son gestionados por el propio |Fess|.
 - ``{{themePath}}`` en el HTML de entrada se sustituye por
   ``themes/<name>`` al servir la página. Haga referencia a los archivos
@@ -194,7 +194,7 @@ Distribución y API
 Lectura de la configuración del tema
 ------------------------------------
 
-Los pares ``key=value`` que un administrador introduce en "Configuración del tema" de [Sistema > General] en la interfaz de administración llegan al tema como ``theme_settings`` (un objeto plano de cadenas) en ``GET /api/v2/ui/config`` (consulte :doc:`../api/api-uiconfig`). |Fess| no los interpreta, por lo que el tema define los nombres de las claves, el formato de los valores y cómo se divide un valor con varios elementos. El tema File Search usa claves con el nombre del tema como prefijo, como ``filesearch.roots`` (consulte :ref:`theme-settings`).
+Los pares ``key=value`` que un administrador introduce en "Configuración del tema" de [Sistema > General] en la pantalla de administración llegan al tema como ``theme_settings`` (un objeto plano de cadenas) en ``GET /api/v2/ui/config`` (consulte :doc:`../api/api-uiconfig`). |Fess| no los interpreta, por lo que el tema define los nombres de las claves, el formato de los valores y cómo se divide un valor con varios elementos. El tema File Search usa claves con el nombre del tema como prefijo, como ``filesearch.roots`` (consulte :ref:`theme-settings`).
 
 - ``theme_settings`` siempre está presente y es ``{}`` si no hay nada configurado. Haga que el tema funcione sin ningún ajuste.
 - Cuando "Requiere inicio de sesión" está habilitado, los usuarios que no han iniciado sesión reciben ``{}``.
@@ -235,10 +235,10 @@ Versione un tema según la línea de |Fess| a la que está destinado y suba la v
 cambie lo que entrega el archivo. Una versión publicada no se sobrescribe nunca, así que un cambio
 que conserve su versión sencillamente no se distribuye.
 
-Por lo mismo no hay en el manifiesto ningún campo de límite superior. Como un archivo publicado no
+Por la misma razón, el manifiesto no tiene ningún campo de límite superior. Como un archivo publicado no
 cambia nunca, no podría añadirse más tarde un límite para un tema que deja de funcionar en un
-|Fess| más nuevo. No publicar ese tema para la línea nueva dice lo mismo, en el momento en que se
-sabe.
+|Fess| más nuevo. No publicar ese tema para la línea nueva expresa lo mismo, en cuanto se
+detecta el problema.
 
 .. note::
 
@@ -249,7 +249,7 @@ sabe.
 Instalación y Activación
 ------------------------
 
-1. Abra «Sistema» → «Tema» (``/admin/theme/``) en la consola de
+1. Abra «Sistema» → «Tema» (``/admin/theme/``) en la pantalla de
    administración.
 2. Suba el archivo ZIP creado. Un tema publicado también puede instalarse desde la
    línea de comandos con ``bin/fess-setup install theme <name>``; consulte
@@ -319,7 +319,7 @@ lugar, cópielo con otro nombre.
    - Estructura de la página: ``index.html``.
 
 5. Empaquete el directorio como un ZIP con ``theme.yml`` en su raíz y
-   súbalo en «Sistema» → «Tema» de la consola de administración::
+   súbalo en «Sistema» → «Tema» de la pantalla de administración::
 
        $ cd /tmp/mytheme && zip -r ../mytheme.zip .
 
@@ -342,7 +342,7 @@ JAR ``fess-theme-*`` y los aplicaba como el tema con el mismo nombre que
 la clave del host virtual, se eliminó en |Fess| 15.9. 15.9 no expande
 los temas JAR ni los utiliza en ninguna pantalla.
 
-- Si lo instala desde «Sistema» → «Plugin» en la consola de
+- Si lo instala desde «Sistema» → «Plugin» en la pantalla de
   administración, solo se coloca en ``app/WEB-INF/plugin/`` como un JAR
   de propósito general del tipo ``jar`` y no cambia ninguna pantalla.
   Un ``fess-theme-*.jar`` que haya quedado de una versión anterior se

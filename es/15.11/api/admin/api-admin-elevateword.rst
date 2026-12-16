@@ -5,8 +5,9 @@ API de ElevateWord
 Visión General
 ==============
 
-La API de ElevateWord es para gestionar las palabras elevadas (manipulación del orden de búsqueda para palabras clave específicas) de |Fess|.
-Puede colocar documentos específicos en posiciones superiores o inferiores para ciertas consultas de búsqueda.
+La API de ElevateWord es para gestionar las palabras elevadas (palabras que se añaden a los candidatos de sugerencia) de |Fess|.
+Las palabras de sugerencia de palabras clave se generan automáticamente a partir de las consultas de búsqueda y del contenido indexado, y usted puede añadirles palabras.
+Una palabra elevada no cambia el orden de los resultados de búsqueda; para ello, consulte las API de coincidencia de claves y de impulso de documentos.
 
 URL Base
 ========
@@ -182,7 +183,7 @@ Descripción de Campos
      - Valor de impulso (valor inicial del formulario: 100.0)
    * - ``label_type_ids``
      - No
-     - IDs de etiqueta objetivo (arreglo de cadenas)
+     - IDs de etiqueta objetivo (array de cadenas)
 
 Respuesta
 ---------

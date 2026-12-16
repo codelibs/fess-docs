@@ -22,8 +22,8 @@ las reglas siguientes no se evalúan).
 
 .. note::
 
-   En el panel de administración, ``url_expr`` se muestra como "Condición", ``boost_expr`` como "Expresión de valor
-   de impulso" y ``script_type`` como "Tipo de Script". ``script_type`` solo aparece en los cuerpos de solicitud y
+   En el panel de administración, ``url_expr`` se muestra como "Condición", ``boost_expr`` como "Expresión de
+   impulso" y ``script_type`` como "Tipo de Script". ``script_type`` solo aparece en los cuerpos de solicitud y
    respuestas de creación/actualización/obtención (lista y detalle), no en los parámetros de filtro de la lista
    (``url_expr``, ``boost_expr``).
    Para más detalles sobre los elementos de configuración, consulte :doc:`../../admin/boostdoc-guide`.
@@ -199,7 +199,7 @@ Descripción de Campos
      - Expresión de condición. Expresión de script que determina los documentos objetivo del impulso y devuelve ``Boolean``. Corresponde a "Condición" en el panel de administración (máximo 10000 caracteres).
    * - ``boost_expr``
      - Sí
-     - Expresión de valor de impulso. Expresión de script que devuelve el valor de impulso (numérico). También se puede especificar un valor fijo como ``3.0``. Corresponde a "Expresión de valor de impulso" en el panel de administración (máximo 10000 caracteres).
+     - Expresión de valor de impulso. Expresión de script que devuelve el valor de impulso (numérico). También se puede especificar un valor fijo como ``3.0``. Corresponde a "Expresión de impulso" en el panel de administración (máximo 10000 caracteres).
    * - ``script_type``
      - No
      - Motor de scripting utilizado para evaluar ``url_expr`` y ``boost_expr``. Puede ser ``javascript`` o ``groovy`` (requiere el plugin ``fess-script-groovy``). Corresponde a "Tipo de Script" en el panel de administración (máximo 100 caracteres). Si se omite, las expresiones se evalúan como Groovy.
@@ -312,7 +312,7 @@ Ejemplos de Expresión de Condición (``url_expr``)
      - Aplica a documentos cuya URL comienza con la URL especificada
    * - ``url.matches("https://www\\.example\\.com/.*")``
      - Evalúa la URL mediante expresión regular (``String#matches``)
-   * - ``title.contains("Notas de la version")``
+   * - ``title.contains("Notas de la versión")``
      - Aplica a documentos que contienen una palabra específica en el título
 
 Ejemplos de Expresión de Valor de Impulso (``boost_expr``)
