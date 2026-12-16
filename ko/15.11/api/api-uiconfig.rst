@@ -90,6 +90,7 @@ SPA 가 필요로 하는 초기 설정을 반환합니다.
           "login": ""
         },
         "facet_views": [],
+        "facet_fields": ["label"],
         "filetype_options": [
           {"value": "html", "label_key": "labels.facet_filetype_html"}
         ],
@@ -162,6 +163,9 @@ SPA 가 필요로 하는 초기 설정을 반환합니다.
    * - ``facet_views``
      - object[]
      - 설정된 패싯 쿼리 뷰 그룹. 자세한 내용은 아래 표를 참조하십시오.
+   * - ``facet_fields``
+     - string[]
+     - ``query.facet.fields`` 에 지정한 필드 중 검색에서 패싯에 사용할 수 있는 필드의 배열입니다. 기본 제공되지 않는 필드는 ``query.additional.facet.fields`` 에도 지정해야 합니다. 최대 ``api.param.max.array.size`` 개(기본값 100)입니다. 해당 필드가 없으면 빈 배열입니다.
    * - ``filetype_options``
      - object[]
      - 고급 검색 폼용 파일 타입 패싯 옵션. 자세한 내용은 아래 표를 참조하십시오.

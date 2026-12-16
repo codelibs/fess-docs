@@ -90,6 +90,7 @@ SPA が必要とする初期設定を返します。
           "login": ""
         },
         "facet_views": [],
+        "facet_fields": ["label"],
         "filetype_options": [
           {"value": "html", "label_key": "labels.facet_filetype_html"}
         ],
@@ -162,6 +163,9 @@ SPA が必要とする初期設定を返します。
    * - ``facet_views``
      - object[]
      - 設定済みのファセットクエリビューグループ。詳細は後述の表を参照してください。
+   * - ``facet_fields``
+     - string[]
+     - ``query.facet.fields`` に指定したフィールドのうち、検索でファセットに利用できるものの配列。組み込みでないフィールドは ``query.additional.facet.fields`` にも指定する必要があります。最大 ``api.param.max.array.size`` 件（デフォルト 100）。該当がなければ空の配列。
    * - ``filetype_options``
      - object[]
      - 高度な検索フォーム用のファイルタイプファセットオプション。詳細は後述の表を参照してください。

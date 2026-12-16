@@ -90,6 +90,7 @@ On success (HTTP 200, UiConfigResponse), the following response is returned in t
           "login": ""
         },
         "facet_views": [],
+        "facet_fields": ["label"],
         "filetype_options": [
           {"value": "html", "label_key": "labels.facet_filetype_html"}
         ],
@@ -162,6 +163,9 @@ Each element of ``response`` is as follows. All fields are required.
    * - ``facet_views``
      - object[]
      - Configured facet query view groups. See the table below for details.
+   * - ``facet_fields``
+     - string[]
+     - Fields listed in ``query.facet.fields`` that a search can facet on. Fields that are not built in must also be listed in ``query.additional.facet.fields``. At most ``api.param.max.array.size`` entries (100 by default). Empty if there are none.
    * - ``filetype_options``
      - object[]
      - File type facet options for the advanced search form. See the table below for details.
