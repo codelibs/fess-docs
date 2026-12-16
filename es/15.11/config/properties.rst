@@ -438,7 +438,7 @@ HTTP
     - Description
     - Default
   * - virtual.host.headers
-    - Host virtual: Host:fess.codelibs.org=fess
+    - Hosts virtuales, uno por línea, con el formato NAME:VALUE=KEY (nombre del encabezado, valor del encabezado, clave del host virtual), p. ej. Host:fess.codelibs.org=fess. Una solicitud cuyo encabezado tenga ese valor se atiende como ese host virtual. De la clave solo se conservan letras, dígitos y guiones bajos; no se aceptan admin, common, error, login ni profile.
     - (empty)
   * - http.proxy.host
     - Nombre de host del servidor proxy HTTP.
@@ -1660,7 +1660,7 @@ Web
     - La caducidad predeterminada de la cookie en segundos, p. ej. 31556926: un año, 86400: un día
     - ``3600``
   * - session.tracking.modes
-    - Modos de seguimiento de sesión
+    - Modos de seguimiento de sesión del contenedor de servlets, separados por comas (cookie, url, ssl).
     - ``cookie``
   * - session.cookie.secure
     - Indica si se añade el atributo Secure a la cookie de sesión (JSESSIONID) al iniciar. Cuando está en blanco (valor predeterminado), se usa el comportamiento automático de Tomcat (Secure solo se añade en las solicitudes HTTPS). Establézcalo en true para los despliegues de producción con HTTPS, especialmente cuando TLS termina en un proxy inverso. Cuando es true, la cookie no se envía por HTTP, por lo que no se establecerán sesiones con HTTP plano; manténgalo en blanco para el desarrollo en localhost. El atributo Secure también es obligatorio cuando se usa SameSite=none. Cambiar este valor requiere un reinicio.
@@ -1839,7 +1839,7 @@ Web
     - Marca de tiempo máxima del registro de clics (rt, epoch ms) que acepta la API de clics v2. OWASP API4:2023.
     - ``9999999999999``
   * - searchlog.agg.shard.size
-    - Registro de búsqueda
+    - Tamaño de shard de las agregaciones de términos del análisis del registro de búsqueda, del registro de chat y de las consultas relacionadas. -1 deja el tamaño a OpenSearch.
     - ``-1``
   * - searchlog.request.headers
     - Encabezados de solicitud que se incluyen en el registro de búsqueda.
@@ -1878,7 +1878,7 @@ Web
     - Longitud máxima (en caracteres) de un término generado o de una consulta relacionada.
     - ``50``
   * - docreport.duplicate.group.size
-    - docreport Número máximo de grupos duplicados que muestra la pantalla del informe de documentos, empezando por los más grandes.
+    - Número máximo de grupos duplicados que muestra la pantalla del informe de documentos, empezando por los mayores.
     - ``100``
   * - docreport.duplicate.docs.size
     - Número máximo de documentos que la pantalla del informe de documentos lista para cada grupo duplicado.
@@ -1936,7 +1936,7 @@ Web
     - Description
     - Default
   * - user.code.request.parameter
-    - Configuración del código de usuario
+    - Nombre del parámetro de la solicitud que contiene el código de usuario.
     - ``userCode``
   * - user.code.min.length
     - Longitud mínima del código de usuario.
@@ -2458,7 +2458,7 @@ Web
     - Número de fragmentos de resaltado que se toman de cada documento sobredimensionado para el contexto de la respuesta.
     - ``5``
   * - rag.chat.history.assistant.content
-    - Modo de contenido del historial para los mensajes del asistente. smart_summary - descarta el cuerpo del asistente y conserva solo la consulta de búsqueda pasada y los títulos referenciados por turno (predeterminado, recomendado) full - envía la respuesta completa del asistente source_titles - cuerpo + sufijo de títulos referenciados source_titles_and_urls - solo "[References: title (url), ...]" truncated - trunca la respuesta del asistente en history.assistant.max.chars none - descarta los turnos del asistente del historial
+    - Modo de contenido del historial para los mensajes del asistente. smart_summary: descarta el cuerpo del asistente y conserva solo la consulta de búsqueda pasada y los títulos referenciados por turno (predeterminado, recomendado); full: envía la respuesta completa del asistente; source_titles: cuerpo + sufijo de títulos referenciados; source_titles_and_urls: solo "[References: title (url), ...]"; truncated: trunca la respuesta del asistente en history.assistant.max.chars; none: descarta los turnos del asistente del historial.
     - ``smart_summary``
   * - rag.chat.history.titles.max.count
     - Número máximo de títulos de documentos referenciados que se incluyen por turno en el modo de historial smart_summary.
@@ -2467,7 +2467,7 @@ Web
     - Número máximo de partes en que se divide un documento cuando se chatea sobre un único documento más largo que el presupuesto de contexto del LLM. Cada parte se resume por separado y los resúmenes se combinan en la respuesta; las partes que superan este número no se usan. Una solicitud sobre un documento así realiza hasta este número de llamadas al LLM más una para la respuesta, en cada turno.
     - ``10``
   * - rag.chat.response.language
-    - Idioma en el que se pide al LLM que responda. browser - el idioma del navegador del usuario o de la configuración regional de la UI; sin instrucción para el inglés (predeterminado) none - sin instrucción de idioma; el LLM suele responder en el idioma de la pregunta en, ja.. - responder siempre en este idioma
+    - Idioma en el que se pide al LLM que responda. browser: el idioma del navegador del usuario o de la configuración regional de la UI; sin instrucción para el inglés (predeterminado); none: sin instrucción de idioma; el LLM suele responder en el idioma de la pregunta; en, ja..: responder siempre en este idioma.
     - ``browser``
   * - rag.summary.enabled
     - [Experimental] Indica si el resumen con IA encima de los resultados de búsqueda (POST /api/v2/search/summary) está habilitado. Necesita un LLM configurado (rag.llm.name), pero no rag.chat.enabled, por lo que el chat no queda expuesto.
@@ -2494,7 +2494,7 @@ Web
     - Número máximo de solicitudes de resumen con IA por minuto para cada usuario (para cada IP de cliente en el caso de un invitado). 0 o menos deshabilita el límite.
     - ``30``
   * - index.export.path
-    - Exportación de índice
+    - Directorio en el que el trabajo de exportación del índice escribe sus archivos.
     - ``/var/lib/fess/export``
   * - index.export.exclude.fields
     - Campos de documento, separados por comas, que se omiten en los archivos que escribe el trabajo de exportación del índice.
@@ -2527,7 +2527,7 @@ Web
     - Intervalo (segundos) del ciclo del trabajo de notificación, que se usa en los mensajes de notificación.
     - ``300``
   * - theme.directory.path
-    - Sistema de temas (consulte docs/superpowers/specs/2026-05-21-fess-static-theme-design.md)
+    - Directorio que contiene los temas instalados. Una ruta relativa se resuelve a partir de la raíz de la aplicación web.
     - ``themes``
   * - theme.upload.max.size
     - Tamaño máximo (bytes) de un archivo comprimido de tema cargado.
@@ -2575,15 +2575,15 @@ Web
     - Intervalo entre los pings de keep-alive de SSE que emite /api/v2/chat/stream. El ping es una línea de solo comentario (": keepalive\\n\\n") que no afecta al flujo de eventos pero neutraliza a los intermediarios (el proxy_read_timeout predeterminado de nginx es 60s) que descartan las conexiones inactivas durante las fases largas del LLM. Establezca <=0 para deshabilitarlo. Unidad: milisegundos.
     - ``15000``
   * - passkey.enabled
-    - [Experimental] Inicio de sesión con llave de acceso (WebAuthn) para usuarios locales. La función está desactivada de forma predeterminada. También permanece desactivada cuando está habilitada pero passkey.rp.id o passkey.origins está vacío (se registra una advertencia una sola vez), por lo que la parte confiante debe indicarse de forma explícita.
+    - [Experimental] Inicio de sesión con passkey (WebAuthn) para usuarios locales. La función está desactivada de forma predeterminada. También permanece desactivada cuando está habilitada pero passkey.rp.id o passkey.origins está vacío (se registra una advertencia una sola vez), por lo que la parte confiante debe indicarse de forma explícita.
     - ``false``
   * - passkey.rp.id
-    - ID de la parte confiante: el dominio registrable al que quedan vinculadas las llaves de acceso, p. ej. example.com. Una llave de acceso funciona solo en este host y en sus subdominios, y no se puede trasladar después a otro ID.
+    - ID de la parte confiante: el dominio registrable al que quedan vinculadas las passkeys, p. ej. example.com. Una passkey funciona solo en este host y en sus subdominios, y no se puede trasladar después a otro ID.
     - (empty)
   * - passkey.rp.name
-    - Nombre de la parte confiante que muestra el navegador al crear una llave de acceso.
+    - Nombre de la parte confiante que muestra el navegador al crear una passkey.
     - ``Fess``
   * - passkey.origins
-    - Orígenes (separados por comas) desde los que se acepta una ceremonia de llave de acceso, p. ej. https://fess.example.com. Cada uno es un origen http o https con un nombre de host; si no hay ninguno, o si alguna entrada no lo es, la función permanece desactivada.
+    - Orígenes (separados por comas) desde los que se acepta una ceremonia de passkey, p. ej. https://fess.example.com. Cada uno es un origen http o https con un nombre de host; si no hay ninguno, o si alguna entrada no lo es, la función permanece desactivada.
     - (empty)
 .. GENERATED-END: properties

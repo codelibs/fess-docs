@@ -62,7 +62,7 @@ Core
     - Algorithm for digest calculation.
     - ``sha256``
   * - app.password.algorithm
-    - Password hashing (new mechanism, Spring Security v5.8 compatible) Supported: bcrypt (built in), or the id of a PasswordEncoder component named {id}PasswordEncoder that a plugin supplies
+    - Password hashing (new mechanism, Spring Security v5.8 compatible). Supported: bcrypt (built in), or the id of a PasswordEncoder component named {id}PasswordEncoder that a plugin supplies
     - ``bcrypt``
   * - app.password.bcrypt.cost
     - BCrypt cost (log rounds). 10 matches Spring Security v5.8 default. Range: 4-31.
@@ -438,7 +438,7 @@ HTTP
     - Description
     - Default
   * - virtual.host.headers
-    - Virtual Host: Host:fess.codelibs.org=fess
+    - Virtual hosts, one per line, as NAME:VALUE=KEY (header name, header value, virtual host key), e.g. Host:fess.codelibs.org=fess. A request whose header has that value is served as that virtual host. Only letters, digits and underscores of the key are kept; admin, common, error, login and profile are not accepted.
     - (empty)
   * - http.proxy.host
     - Hostname for the HTTP proxy server.
@@ -1660,7 +1660,7 @@ Web
     - The default expire of cookie in seconds e.g. 31556926: one year, 86400: one day
     - ``3600``
   * - session.tracking.modes
-    - Session tracking modes
+    - Session tracking modes of the servlet container, comma-separated (cookie, url, ssl).
     - ``cookie``
   * - session.cookie.secure
     - Whether to add the Secure attribute to the session cookie (JSESSIONID) at startup. When blank (default), Tomcat's automatic behavior is used (Secure is added only for HTTPS requests). Set to true for production HTTPS deployments, especially when TLS is terminated at a reverse proxy. When true, the cookie is not sent over HTTP, so sessions will not be established for plain HTTP; keep it blank for localhost development. The Secure attribute is also required when SameSite=none is used. Changing this value requires a restart.
@@ -1839,7 +1839,7 @@ Web
     - Maximum click-log timestamp (rt, epoch ms) accepted by the v2 click API. OWASP API4:2023.
     - ``9999999999999``
   * - searchlog.agg.shard.size
-    - searchlog
+    - Shard size of the terms aggregations of the search log, chat log and related query analytics. -1 leaves the size to OpenSearch.
     - ``-1``
   * - searchlog.request.headers
     - Request headers to include in search log.
@@ -1878,7 +1878,7 @@ Web
     - Maximum length (in characters) of a generated term or related query.
     - ``50``
   * - docreport.duplicate.group.size
-    - docreport Maximum number of duplicate groups the document report screen shows, largest first.
+    - Maximum number of duplicate groups the document report screen shows, largest first.
     - ``100``
   * - docreport.duplicate.docs.size
     - Maximum number of documents the document report screen lists for each duplicate group.
@@ -1936,7 +1936,7 @@ Web
     - Description
     - Default
   * - user.code.request.parameter
-    - User code settings
+    - Name of the request parameter that carries the user code.
     - ``userCode``
   * - user.code.min.length
     - User code minimum length.
@@ -2458,7 +2458,7 @@ Web
     - Number of highlight fragments taken from each oversized document for the answer context.
     - ``5``
   * - rag.chat.history.assistant.content
-    - History content mode for assistant messages. smart_summary           - drop assistant body, keep only past search query + referenced titles per turn (default, recommended) full                    - send the whole assistant response source_titles           - body + referenced titles suffix source_titles_and_urls  - "[References: title (url), ...]" only truncated               - truncate assistant response at history.assistant.max.chars none                    - drop assistant turns from history
+    - History content mode for assistant messages. smart_summary: drop assistant body, keep only past search query + referenced titles per turn (default, recommended); full: send the whole assistant response; source_titles: body + referenced titles suffix; source_titles_and_urls: "[References: title (url), ...]" only; truncated: truncate assistant response at history.assistant.max.chars; none: drop assistant turns from history.
     - ``smart_summary``
   * - rag.chat.history.titles.max.count
     - Maximum number of referenced document titles included per turn in smart_summary history mode.
@@ -2467,7 +2467,7 @@ Web
     - Maximum number of parts a document is split into when chatting about a single document longer than the LLM context budget. Each part is summarized separately and the summaries are combined into the answer; parts beyond this number are not used. A request about such a document makes up to this many LLM calls plus one for the answer, on every turn.
     - ``10``
   * - rag.chat.response.language
-    - Language the LLM is asked to answer in. browser  - the language of the user's browser or UI locale; no instruction for English (default) none     - no language instruction; the LLM usually answers in the language of the question en, ja.. - always answer in this language
+    - Language the LLM is asked to answer in. browser: the language of the user's browser or UI locale; no instruction for English (default); none: no language instruction; the LLM usually answers in the language of the question; en, ja..: always answer in this language.
     - ``browser``
   * - rag.summary.enabled
     - [Experimental] Whether the AI summary above the search results (POST /api/v2/search/summary) is enabled. It needs a configured LLM (rag.llm.name) but not rag.chat.enabled, so the chat is not exposed by it.
@@ -2494,7 +2494,7 @@ Web
     - Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit.
     - ``30``
   * - index.export.path
-    - Index Export
+    - Directory the index export job writes its files to.
     - ``/var/lib/fess/export``
   * - index.export.exclude.fields
     - Comma-separated document fields omitted from files written by the index export job.
@@ -2527,7 +2527,7 @@ Web
     - Interval (seconds) for the notification job cycle, used in notification messages.
     - ``300``
   * - theme.directory.path
-    - Theme system (see docs/superpowers/specs/2026-05-21-fess-static-theme-design.md)
+    - Directory that holds the installed themes. A relative path is resolved against the web application root.
     - ``themes``
   * - theme.upload.max.size
     - Maximum size (bytes) of an uploaded theme archive.

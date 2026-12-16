@@ -438,7 +438,7 @@ HTTP
     - Description
     - Default
   * - virtual.host.headers
-    - Hôte virtuel : Host:fess.codelibs.org=fess
+    - Hôtes virtuels, un par ligne, au format NAME:VALUE=KEY (nom de l'en-tête, valeur de l'en-tête, clé de l'hôte virtuel), par exemple Host:fess.codelibs.org=fess. Une requête dont l'en-tête a cette valeur est traitée comme cet hôte virtuel. Seuls les lettres, chiffres et traits de soulignement de la clé sont conservés ; admin, common, error, login et profile ne sont pas acceptés.
     - (empty)
   * - http.proxy.host
     - Nom d'hôte du serveur proxy HTTP.
@@ -1660,7 +1660,7 @@ Web
     - Expiration par défaut du cookie en secondes, par exemple 31556926 : un an, 86400 : un jour
     - ``3600``
   * - session.tracking.modes
-    - Modes de suivi de session
+    - Modes de suivi de session du conteneur de servlets, séparés par des virgules (cookie, url, ssl).
     - ``cookie``
   * - session.cookie.secure
     - Indique s'il faut ajouter l'attribut Secure au cookie de session (JSESSIONID) au démarrage. Lorsqu'il est vide (par défaut), le comportement automatique de Tomcat est utilisé (Secure n'est ajouté que pour les requêtes HTTPS). Définissez-le à true pour les déploiements HTTPS en production, en particulier lorsque TLS est terminé au niveau d'un reverse proxy. Lorsqu'il vaut true, le cookie n'est pas envoyé via HTTP, de sorte que les sessions ne seront pas établies en HTTP simple ; laissez-le vide pour le développement en localhost. L'attribut Secure est aussi requis lorsque SameSite=none est utilisé. La modification de cette valeur nécessite un redémarrage.
@@ -1784,7 +1784,7 @@ Web
     - Nombre maximum d'enregistrements de mots ajoutés à récupérer par page.
     - ``1000``
   * - page.bad.word.max.fetch.size
-    - Nombre maximum d'enregistrements de mots exclus à récupérer par page.
+    - Nombre maximum d'enregistrements de mots interdits à récupérer par page.
     - ``1000``
   * - page.dictionary.max.fetch.size
     - Nombre maximum d'enregistrements de dictionnaires à récupérer par page.
@@ -1839,7 +1839,7 @@ Web
     - Horodatage maximal du journal de clics (rt, epoch ms) accepté par l'API de clics v2. OWASP API4:2023.
     - ``9999999999999``
   * - searchlog.agg.shard.size
-    - searchlog
+    - Taille de shard des agrégations de termes dans l'analyse du journal de recherche, du journal de chat et des requêtes associées. -1 laisse la taille à OpenSearch.
     - ``-1``
   * - searchlog.request.headers
     - En-têtes de requête à inclure dans le journal de recherche.
@@ -1878,7 +1878,7 @@ Web
     - Longueur maximale (en caractères) d'un terme ou d'une requête associée générés.
     - ``50``
   * - docreport.duplicate.group.size
-    - docreport Nombre maximum de groupes de doublons affichés par l'écran de rapport de documents, les plus grands en premier.
+    - Nombre maximal de groupes de doublons affichés par l'écran du rapport de documents, les plus grands en premier.
     - ``100``
   * - docreport.duplicate.docs.size
     - Nombre maximum de documents que l'écran de rapport de documents liste pour chaque groupe de doublons.
@@ -1936,7 +1936,7 @@ Web
     - Description
     - Default
   * - user.code.request.parameter
-    - Paramètres du code utilisateur
+    - Nom du paramètre de requête qui contient le code utilisateur.
     - ``userCode``
   * - user.code.min.length
     - Longueur minimale du code utilisateur.
@@ -2053,7 +2053,7 @@ Web
     - Clé de l'aide en ligne pour l'assistant.
     - ``wizard``
   * - online.help.name.badword
-    - Clé de l'aide en ligne pour le mot exclu.
+    - Clé de l'aide en ligne pour le mot interdit.
     - ``badword``
   * - online.help.name.pathmap
     - Clé de l'aide en ligne pour le mappage de chemin.
@@ -2149,7 +2149,7 @@ Web
     - Champs pour la suggestion de mots populaires.
     - (empty)
   * - suggest.popular.word.excludes
-    - Mots exclus pour la suggestion de mots populaires.
+    - Mots interdits pour la suggestion de mots populaires.
     - (empty)
   * - suggest.popular.word.size
     - Nombre de mots populaires à suggérer.
@@ -2458,7 +2458,7 @@ Web
     - Nombre de fragments de surlignage extraits de chaque document surdimensionné pour le contexte de réponse.
     - ``5``
   * - rag.chat.history.assistant.content
-    - Mode de contenu de l'historique pour les messages de l'assistant. smart_summary - supprime le corps de la réponse de l'assistant, ne conserve que la requête de recherche passée + les titres référencés par tour (par défaut, recommandé) full - envoie la réponse complète de l'assistant source_titles - corps + suffixe des titres référencés source_titles_and_urls - uniquement "[References: title (url), ...]" truncated - tronque la réponse de l'assistant à history.assistant.max.chars none - supprime les tours de l'assistant de l'historique
+    - Mode de contenu de l'historique pour les messages de l'assistant. smart_summary: supprime le corps de la réponse de l'assistant, ne conserve que la requête de recherche passée + les titres référencés par tour (par défaut, recommandé) ; full: envoie la réponse complète de l'assistant ; source_titles: corps + suffixe des titres référencés ; source_titles_and_urls: uniquement "[References: title (url), ...]" ; truncated: tronque la réponse de l'assistant à history.assistant.max.chars ; none: supprime les tours de l'assistant de l'historique.
     - ``smart_summary``
   * - rag.chat.history.titles.max.count
     - Nombre maximum de titres de documents référencés inclus par tour en mode d'historique smart_summary.
@@ -2467,7 +2467,7 @@ Web
     - Nombre maximum de parties en lesquelles un document est découpé lors d'un chat portant sur un seul document plus long que le budget de contexte du LLM. Chaque partie est résumée séparément et les résumés sont combinés dans la réponse ; les parties au-delà de ce nombre ne sont pas utilisées. Une requête portant sur un tel document effectue jusqu'à ce nombre d'appels au LLM, plus un pour la réponse, à chaque tour.
     - ``10``
   * - rag.chat.response.language
-    - Langue dans laquelle le LLM doit répondre. browser - la langue du navigateur de l'utilisateur ou de la locale de l'UI ; aucune instruction pour l'anglais (par défaut) none - aucune instruction de langue ; le LLM répond généralement dans la langue de la question en, ja.. - répondre toujours dans cette langue
+    - Langue dans laquelle le LLM doit répondre. browser: la langue du navigateur de l'utilisateur ou de la locale de l'UI ; aucune instruction pour l'anglais (par défaut) ; none: aucune instruction de langue ; le LLM répond généralement dans la langue de la question ; en, ja..: répondre toujours dans cette langue.
     - ``browser``
   * - rag.summary.enabled
     - [Experimental] Indique si le résumé IA au-dessus des résultats de recherche (POST /api/v2/search/summary) est activé. Il nécessite un LLM configuré (rag.llm.name) mais pas rag.chat.enabled ; le chat n'est donc pas exposé par ce biais.
@@ -2494,7 +2494,7 @@ Web
     - Nombre maximal de requêtes de résumé IA par minute pour chaque utilisateur (pour chaque IP client dans le cas d'un invité). 0 ou moins désactive la limite.
     - ``30``
   * - index.export.path
-    - Exportation d'index
+    - Répertoire dans lequel la tâche d'export de l'index écrit ses fichiers.
     - ``/var/lib/fess/export``
   * - index.export.exclude.fields
     - Champs de document séparés par des virgules omis des fichiers écrits par le job d'exportation d'index.
@@ -2527,7 +2527,7 @@ Web
     - Intervalle (secondes) du cycle du job de notification, utilisé dans les messages de notification.
     - ``300``
   * - theme.directory.path
-    - Système de thèmes (voir docs/superpowers/specs/2026-05-21-fess-static-theme-design.md)
+    - Répertoire qui contient les thèmes installés. Un chemin relatif est résolu à partir de la racine de l'application web.
     - ``themes``
   * - theme.upload.max.size
     - Taille maximale (octets) d'une archive de thème téléversée.

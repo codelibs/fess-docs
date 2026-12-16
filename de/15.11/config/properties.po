@@ -45,7 +45,7 @@ msgstr "Geheimer Schlüssel für die Verschlüsselung (ändern Sie diesen Wert f
 msgid "Algorithm for digest calculation."
 msgstr "Algorithmus für die Digest-Berechnung."
 
-msgid "Password hashing (new mechanism, Spring Security v5.8 compatible) Supported: bcrypt (built in), or the id of a PasswordEncoder component named {id}PasswordEncoder that a plugin supplies"
+msgid "Password hashing (new mechanism, Spring Security v5.8 compatible). Supported: bcrypt (built in), or the id of a PasswordEncoder component named {id}PasswordEncoder that a plugin supplies"
 msgstr "Passwort-Hashing (neuer Mechanismus, kompatibel mit Spring Security v5.8) Unterstützt: bcrypt (eingebaut); weitere Algorithmen liefert ein Plugin als Komponente <id>PasswordEncoder"
 
 msgid "BCrypt cost (log rounds). 10 matches Spring Security v5.8 default. Range: 4-31."
@@ -273,8 +273,8 @@ msgstr "Durch Kommas getrennte Liste von User-Agent-Teilzeichenfolgen (Groß-/Kl
 msgid "HTTP"
 msgstr "HTTP"
 
-msgid "Virtual Host: Host:fess.codelibs.org=fess"
-msgstr "Virtueller Host: Host:fess.codelibs.org=fess"
+msgid "Virtual hosts, one per line, as NAME:VALUE=KEY (header name, header value, virtual host key), e.g. Host:fess.codelibs.org=fess. A request whose header has that value is served as that virtual host. Only letters, digits and underscores of the key are kept; admin, common, error, login and profile are not accepted."
+msgstr "Virtuelle Hosts, einer pro Zeile, im Format NAME:VALUE=KEY (Headername, Headerwert, Schlüssel des virtuellen Hosts), z. B. Host:fess.codelibs.org=fess. Eine Anfrage, deren Header diesen Wert hat, wird als dieser virtuelle Host bearbeitet. Vom Schlüssel werden nur Buchstaben, Ziffern und Unterstriche übernommen; admin, common, error, login und profile sind nicht zulässig."
 
 msgid "Hostname for the HTTP proxy server."
 msgstr "Hostname des HTTP-Proxy-Servers."
@@ -1302,8 +1302,8 @@ msgstr "Der Standardpfad des Cookies (grundsätzlich '/', wenn kein Kontextpfad 
 msgid "The default expire of cookie in seconds e.g. 31556926: one year, 86400: one day"
 msgstr "Die Standard-Ablaufzeit des Cookies in Sekunden z. B. 31556926: ein Jahr, 86400: ein Tag"
 
-msgid "Session tracking modes"
-msgstr "Sitzungsverfolgungsmodi"
+msgid "Session tracking modes of the servlet container, comma-separated (cookie, url, ssl)."
+msgstr "Session-Tracking-Modi des Servlet-Containers, durch Kommas getrennt (cookie, url, ssl)."
 
 msgid "Whether to add the Secure attribute to the session cookie (JSESSIONID) at startup. When blank (default), Tomcat's automatic behavior is used (Secure is added only for HTTPS requests). Set to true for production HTTPS deployments, especially when TLS is terminated at a reverse proxy. When true, the cookie is not sent over HTTP, so sessions will not be established for plain HTTP; keep it blank for localhost development. The Secure attribute is also required when SameSite=none is used. Changing this value requires a restart."
 msgstr "Gibt an, ob dem Sitzungs-Cookie (JSESSIONID) beim Start das Attribut Secure hinzugefügt wird. Bei leerem Wert (Standard) wird das automatische Verhalten von Tomcat verwendet (Secure wird nur bei HTTPS-Anfragen hinzugefügt). Setzen Sie ihn für HTTPS-Produktivumgebungen auf true, insbesondere wenn TLS an einem Reverse Proxy terminiert wird. Bei true wird das Cookie nicht über HTTP gesendet, sodass für reines HTTP keine Sitzungen aufgebaut werden; lassen Sie ihn für die Localhost-Entwicklung leer. Das Attribut Secure ist auch erforderlich, wenn SameSite=none verwendet wird. Eine Änderung dieses Werts erfordert einen Neustart."
@@ -1473,8 +1473,8 @@ msgstr "Maximale Anzahl von Werten für einen wiederholbaren Abfrageparameter de
 msgid "Maximum click-log timestamp (rt, epoch ms) accepted by the v2 click API. OWASP API4:2023."
 msgstr "Maximaler Klickprotokoll-Zeitstempel (rt, Epoch ms), der von der v2-Klick-API akzeptiert wird. OWASP API4:2023."
 
-msgid "searchlog"
-msgstr "searchlog"
+msgid "Shard size of the terms aggregations of the search log, chat log and related query analytics. -1 leaves the size to OpenSearch."
+msgstr "Shard-Größe der Terms-Aggregationen in den Analysen von Suchprotokoll, Chat-Protokoll und verwandten Suchanfragen. -1 überlässt die Größe OpenSearch."
 
 msgid "Request headers to include in search log."
 msgstr "Anfrage-Header, die in das Suchprotokoll aufgenommen werden."
@@ -1512,8 +1512,8 @@ msgstr "Mindestlänge (in Zeichen) eines generierten Begriffs oder einer verwand
 msgid "Maximum length (in characters) of a generated term or related query."
 msgstr "Maximale Länge (in Zeichen) eines generierten Begriffs oder einer verwandten Abfrage."
 
-msgid "docreport Maximum number of duplicate groups the document report screen shows, largest first."
-msgstr "docreport Maximale Anzahl von Duplikatgruppen, die die Dokumentbericht-Seite anzeigt, die größten zuerst."
+msgid "Maximum number of duplicate groups the document report screen shows, largest first."
+msgstr "Maximale Anzahl der Duplikatgruppen, die der Dokumentbericht anzeigt, die größten zuerst."
 
 msgid "Maximum number of documents the document report screen lists for each duplicate group."
 msgstr "Maximale Anzahl von Dokumenten, die die Dokumentbericht-Seite für jede Duplikatgruppe auflistet."
@@ -1566,8 +1566,8 @@ msgstr "Intervall für die Systemüberwachung bei der Thumbnail-Verarbeitung."
 msgid "User"
 msgstr "Benutzer"
 
-msgid "User code settings"
-msgstr "Benutzercode-Einstellungen"
+msgid "Name of the request parameter that carries the user code."
+msgstr "Name des Anfrageparameters, der den Benutzercode enthält."
 
 msgid "User code minimum length."
 msgstr "Mindestlänge des Benutzercodes."
@@ -2088,8 +2088,8 @@ msgstr "Hervorhebungseinstellungen, die beim Extrahieren von Passagen aus große
 msgid "Number of highlight fragments taken from each oversized document for the answer context."
 msgstr "Anzahl der Hervorhebungsfragmente, die aus jedem übergroßen Dokument für den Antwortkontext entnommen werden."
 
-msgid "History content mode for assistant messages. smart_summary           - drop assistant body, keep only past search query + referenced titles per turn (default, recommended) full                    - send the whole assistant response source_titles           - body + referenced titles suffix source_titles_and_urls  - \"[References: title (url), ...]\" only truncated               - truncate assistant response at history.assistant.max.chars none                    - drop assistant turns from history"
-msgstr "Verlaufsinhaltsmodus für Assistenten-Nachrichten. smart_summary           - Assistenten-Text verwerfen, pro Gesprächsrunde nur vergangene Suchabfrage + referenzierte Titel behalten (Standard, empfohlen) full                    - gesamte Assistenten-Antwort senden source_titles           - Text + Suffix aus referenzierten Titeln source_titles_and_urls  - nur \"[References: title (url), ...]\" truncated               - Assistenten-Antwort bei history.assistant.max.chars abschneiden none                    - Assistenten-Gesprächsrunden aus dem Verlauf verwerfen"
+msgid "History content mode for assistant messages. smart_summary: drop assistant body, keep only past search query + referenced titles per turn (default, recommended); full: send the whole assistant response; source_titles: body + referenced titles suffix; source_titles_and_urls: \"[References: title (url), ...]\" only; truncated: truncate assistant response at history.assistant.max.chars; none: drop assistant turns from history."
+msgstr "Verlaufsinhaltsmodus für Assistenten-Nachrichten. smart_summary: Assistenten-Text verwerfen, pro Gesprächsrunde nur vergangene Suchabfrage + referenzierte Titel behalten (Standard, empfohlen); full: gesamte Assistenten-Antwort senden; source_titles: Text + Suffix aus referenzierten Titeln; source_titles_and_urls: nur \"[References: title (url), ...]\"; truncated: Assistenten-Antwort bei history.assistant.max.chars abschneiden; none: Assistenten-Gesprächsrunden aus dem Verlauf verwerfen."
 
 msgid "Maximum number of referenced document titles included per turn in smart_summary history mode."
 msgstr "Maximale Anzahl referenzierter Dokumenttitel, die pro Gesprächsrunde im Verlaufsmodus smart_summary enthalten sind."
@@ -2097,8 +2097,8 @@ msgstr "Maximale Anzahl referenzierter Dokumenttitel, die pro Gesprächsrunde im
 msgid "Maximum number of parts a document is split into when chatting about a single document longer than the LLM context budget. Each part is summarized separately and the summaries are combined into the answer; parts beyond this number are not used. A request about such a document makes up to this many LLM calls plus one for the answer, on every turn."
 msgstr "Maximale Anzahl von Teilen, in die ein Dokument aufgeteilt wird, wenn über ein einzelnes Dokument gechattet wird, das länger als das LLM-Kontextbudget ist. Jeder Teil wird separat zusammengefasst, und die Zusammenfassungen werden zur Antwort kombiniert; Teile über dieser Anzahl werden nicht verwendet. Eine Anfrage zu einem solchen Dokument führt in jeder Gesprächsrunde bis zu so viele LLM-Aufrufe plus einen für die Antwort aus."
 
-msgid "Language the LLM is asked to answer in. browser  - the language of the user's browser or UI locale; no instruction for English (default) none     - no language instruction; the LLM usually answers in the language of the question en, ja.. - always answer in this language"
-msgstr "Sprache, in der das LLM antworten soll. browser  - die Sprache des Browsers oder der UI-Locale des Benutzers; keine Anweisung für Englisch (Standard) none     - keine Sprachanweisung; das LLM antwortet normalerweise in der Sprache der Frage en, ja.. - immer in dieser Sprache antworten"
+msgid "Language the LLM is asked to answer in. browser: the language of the user's browser or UI locale; no instruction for English (default); none: no language instruction; the LLM usually answers in the language of the question; en, ja..: always answer in this language."
+msgstr "Sprache, in der das LLM antworten soll. browser: die Sprache des Browsers oder der UI-Locale des Benutzers; keine Anweisung für Englisch (Standard); none: keine Sprachanweisung; das LLM antwortet normalerweise in der Sprache der Frage; en, ja..: immer in dieser Sprache antworten."
 
 msgid "[Experimental] Whether the AI summary above the search results (POST /api/v2/search/summary) is enabled. It needs a configured LLM (rag.llm.name) but not rag.chat.enabled, so the chat is not exposed by it."
 msgstr "[Experimental] Ob die KI-Zusammenfassung oberhalb der Suchergebnisse (POST /api/v2/search/summary) aktiviert ist. Sie benötigt ein konfiguriertes LLM (rag.llm.name), aber nicht rag.chat.enabled; der Chat wird dadurch also nicht freigegeben."
@@ -2124,8 +2124,8 @@ msgstr "Obergrenze der Tokens, die das LLM für eine KI-Zusammenfassung erzeugen
 msgid "Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit."
 msgstr "Maximale Anzahl von Anfragen für die KI-Zusammenfassung pro Minute für jeden Benutzer (bei Gästen für jede Client-IP). 0 oder kleiner deaktiviert das Limit."
 
-msgid "Index Export"
-msgstr "Index-Export"
+msgid "Directory the index export job writes its files to."
+msgstr "Verzeichnis, in das der Index-Export-Job seine Dateien schreibt."
 
 msgid "Comma-separated document fields omitted from files written by the index export job."
 msgstr "Kommagetrennte Dokumentfelder, die in den vom Index-Export-Job geschriebenen Dateien weggelassen werden."
@@ -2157,8 +2157,8 @@ msgstr "Maximale Anzahl von Ereignissen, die im Speicher gepuffert werden."
 msgid "Interval (seconds) for the notification job cycle, used in notification messages."
 msgstr "Intervall (Sekunden) für den Zyklus des Benachrichtigungs-Jobs, das in Benachrichtigungsmeldungen verwendet wird."
 
-msgid "Theme system (see docs/superpowers/specs/2026-05-21-fess-static-theme-design.md)"
-msgstr "Theme-System (siehe docs/superpowers/specs/2026-05-21-fess-static-theme-design.md)"
+msgid "Directory that holds the installed themes. A relative path is resolved against the web application root."
+msgstr "Verzeichnis, in dem die installierten Themes liegen. Ein relativer Pfad wird ab dem Stammverzeichnis der Webanwendung aufgelöst."
 
 msgid "Maximum size (bytes) of an uploaded theme archive."
 msgstr "Maximale Größe (Bytes) eines hochgeladenen Theme-Archivs."

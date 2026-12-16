@@ -45,7 +45,7 @@ msgstr "暗号化用の秘密鍵（本番環境ではこの値を変更してく
 msgid "Algorithm for digest calculation."
 msgstr "ダイジェスト計算のアルゴリズム。"
 
-msgid "Password hashing (new mechanism, Spring Security v5.8 compatible) Supported: bcrypt (built in), or the id of a PasswordEncoder component named {id}PasswordEncoder that a plugin supplies"
+msgid "Password hashing (new mechanism, Spring Security v5.8 compatible). Supported: bcrypt (built in), or the id of a PasswordEncoder component named {id}PasswordEncoder that a plugin supplies"
 msgstr "パスワードのハッシュ化（新しい仕組み、Spring Security v5.8互換）。サポート: bcrypt（組み込み）。ほかのアルゴリズムは、プラグインが<id>PasswordEncoderコンポーネントとして提供します。"
 
 msgid "BCrypt cost (log rounds). 10 matches Spring Security v5.8 default. Range: 4-31."
@@ -273,8 +273,8 @@ msgstr "チャレンジを免除するUser-Agentの部分文字列（大文字�
 msgid "HTTP"
 msgstr "HTTP"
 
-msgid "Virtual Host: Host:fess.codelibs.org=fess"
-msgstr "仮想ホスト: Host:fess.codelibs.org=fess"
+msgid "Virtual hosts, one per line, as NAME:VALUE=KEY (header name, header value, virtual host key), e.g. Host:fess.codelibs.org=fess. A request whose header has that value is served as that virtual host. Only letters, digits and underscores of the key are kept; admin, common, error, login and profile are not accepted."
+msgstr "仮想ホスト。1行に1件、NAME:VALUE=KEY（ヘッダー名、ヘッダー値、仮想ホストキー）の形式で指定します（例: Host:fess.codelibs.org=fess）。このヘッダー値を持つリクエストは、その仮想ホストとして処理されます。キーのうち英数字とアンダースコアだけが使われます。admin、common、error、login、profile は指定できません。"
 
 msgid "Hostname for the HTTP proxy server."
 msgstr "HTTPプロキシサーバーのホスト名。"
@@ -1302,8 +1302,8 @@ msgstr "Cookieのデフォルトのパス（コンテキストパスがない場
 msgid "The default expire of cookie in seconds e.g. 31556926: one year, 86400: one day"
 msgstr "Cookieのデフォルトの有効期限（秒）。例: 31556926: 1年、86400: 1日。"
 
-msgid "Session tracking modes"
-msgstr "セッション追跡モード"
+msgid "Session tracking modes of the servlet container, comma-separated (cookie, url, ssl)."
+msgstr "サーブレットコンテナのセッション追跡モード。カンマ区切りで指定します（cookie、url、ssl）。"
 
 msgid "Whether to add the Secure attribute to the session cookie (JSESSIONID) at startup. When blank (default), Tomcat's automatic behavior is used (Secure is added only for HTTPS requests). Set to true for production HTTPS deployments, especially when TLS is terminated at a reverse proxy. When true, the cookie is not sent over HTTP, so sessions will not be established for plain HTTP; keep it blank for localhost development. The Secure attribute is also required when SameSite=none is used. Changing this value requires a restart."
 msgstr "起動時にセッションCookie（JSESSIONID）にSecure属性を追加するかどうか。空欄（デフォルト）の場合はTomcatの自動動作が使用されます（SecureはHTTPSリクエストにのみ追加されます）。本番のHTTPSデプロイでは、特にTLSをリバースプロキシで終端している場合は、trueに設定してください。trueの場合、CookieはHTTPでは送信されないため、平文のHTTPではセッションが確立されません。localhostでの開発では空欄のままにしてください。SameSite=noneを使用する場合も、Secure属性が必要です。この値を変更するには再起動が必要です。"
@@ -1473,8 +1473,8 @@ msgstr "v2 APIの繰り返し指定可能なクエリパラメーターの値の
 msgid "Maximum click-log timestamp (rt, epoch ms) accepted by the v2 click API. OWASP API4:2023."
 msgstr "v2クリックAPIが受け付けるクリックログのタイムスタンプ（rt、エポックミリ秒）の最大値。OWASP API4:2023。"
 
-msgid "searchlog"
-msgstr "検索ログ"
+msgid "Shard size of the terms aggregations of the search log, chat log and related query analytics. -1 leaves the size to OpenSearch."
+msgstr "検索ログ、チャットログ、関連クエリの分析で使う terms 集計のシャードサイズ。-1 の場合は OpenSearch に任せます。"
 
 msgid "Request headers to include in search log."
 msgstr "検索ログに含めるリクエストヘッダー。"
@@ -1512,8 +1512,8 @@ msgstr "生成される語または関連クエリーの最小の長さ（文字
 msgid "Maximum length (in characters) of a generated term or related query."
 msgstr "生成される語または関連クエリーの最大の長さ（文字数）。"
 
-msgid "docreport Maximum number of duplicate groups the document report screen shows, largest first."
-msgstr "docreport ドキュメントレポート画面に表示する重複グループの最大数（大きい順）。"
+msgid "Maximum number of duplicate groups the document report screen shows, largest first."
+msgstr "ドキュメントレポート画面に表示する重複グループの最大数（大きい順）。"
 
 msgid "Maximum number of documents the document report screen lists for each duplicate group."
 msgstr "ドキュメントレポート画面で重複グループごとに一覧表示するドキュメントの最大数。"
@@ -1566,8 +1566,8 @@ msgstr "サムネイル処理におけるシステム監視の間隔。"
 msgid "User"
 msgstr "ユーザー"
 
-msgid "User code settings"
-msgstr "ユーザーコードの設定"
+msgid "Name of the request parameter that carries the user code."
+msgstr "ユーザーコードを受け取るリクエストパラメーターの名前。"
 
 msgid "User code minimum length."
 msgstr "ユーザーコードの最小長。"
@@ -2088,8 +2088,8 @@ msgstr "回答コンテキスト用に大きなドキュメントから抜粋を
 msgid "Number of highlight fragments taken from each oversized document for the answer context."
 msgstr "回答コンテキスト用に、サイズの大きい各ドキュメントから取り出すハイライトフラグメント数。"
 
-msgid "History content mode for assistant messages. smart_summary           - drop assistant body, keep only past search query + referenced titles per turn (default, recommended) full                    - send the whole assistant response source_titles           - body + referenced titles suffix source_titles_and_urls  - \"[References: title (url), ...]\" only truncated               - truncate assistant response at history.assistant.max.chars none                    - drop assistant turns from history"
-msgstr "アシスタントメッセージの履歴コンテンツモード。smart_summary - アシスタントの本文を破棄し、ターンごとに過去の検索クエリ + 参照したタイトルのみを保持（デフォルト、推奨） full - アシスタントの応答全体を送信 source_titles - 本文 + 参照したタイトルを末尾に付加 source_titles_and_urls - \"[References: title (url), ...]\" のみ truncated - history.assistant.max.charsでアシスタントの応答を切り詰める none - 履歴からアシスタントのターンを破棄"
+msgid "History content mode for assistant messages. smart_summary: drop assistant body, keep only past search query + referenced titles per turn (default, recommended); full: send the whole assistant response; source_titles: body + referenced titles suffix; source_titles_and_urls: \"[References: title (url), ...]\" only; truncated: truncate assistant response at history.assistant.max.chars; none: drop assistant turns from history."
+msgstr "アシスタントメッセージの履歴コンテンツモード。smart_summary: アシスタントの本文を破棄し、ターンごとに過去の検索クエリ + 参照したタイトルのみを保持（デフォルト、推奨）；full: アシスタントの応答全体を送信；source_titles: 本文 + 参照したタイトルを末尾に付加；source_titles_and_urls: \"[References: title (url), ...]\" のみ；truncated: history.assistant.max.charsでアシスタントの応答を切り詰める；none: 履歴からアシスタントのターンを破棄。"
 
 msgid "Maximum number of referenced document titles included per turn in smart_summary history mode."
 msgstr "smart_summary履歴モードで、ターンごとに含める参照ドキュメントタイトルの最大数。"
@@ -2097,8 +2097,8 @@ msgstr "smart_summary履歴モードで、ターンごとに含める参照ド�
 msgid "Maximum number of parts a document is split into when chatting about a single document longer than the LLM context budget. Each part is summarized separately and the summaries are combined into the answer; parts beyond this number are not used. A request about such a document makes up to this many LLM calls plus one for the answer, on every turn."
 msgstr "LLMのコンテキスト予算より長い単一のドキュメントについてチャットするときに、ドキュメントを分割するパーツの最大数。各パーツは個別に要約され、要約は回答にまとめられます。この数を超えるパーツは使用されません。そのようなドキュメントに関するリクエストは、毎ターン、最大でこの数のLLM呼び出しに加えて回答用の1回のLLM呼び出しを行います。"
 
-msgid "Language the LLM is asked to answer in. browser  - the language of the user's browser or UI locale; no instruction for English (default) none     - no language instruction; the LLM usually answers in the language of the question en, ja.. - always answer in this language"
-msgstr "LLMに回答を求める言語。browser - ユーザーのブラウザーまたはUIロケールの言語。英語の場合は指示なし（デフォルト） none - 言語の指示なし。LLMは通常、質問と同じ言語で回答する en, ja.. - 常にこの言語で回答する"
+msgid "Language the LLM is asked to answer in. browser: the language of the user's browser or UI locale; no instruction for English (default); none: no language instruction; the LLM usually answers in the language of the question; en, ja..: always answer in this language."
+msgstr "LLMに回答を求める言語。browser: ユーザーのブラウザーまたはUIロケールの言語。英語の場合は指示なし（デフォルト）；none: 言語の指示なし。LLMは通常、質問と同じ言語で回答する；en, ja..: 常にこの言語で回答する。"
 
 msgid "[Experimental] Whether the AI summary above the search results (POST /api/v2/search/summary) is enabled. It needs a configured LLM (rag.llm.name) but not rag.chat.enabled, so the chat is not exposed by it."
 msgstr "[Experimental] 検索結果の上のAI要約（POST /api/v2/search/summary）を有効にするかどうか。LLM（rag.llm.name）の設定が必要ですが rag.chat.enabled は不要なので、これによってチャットが公開されることはありません。"
@@ -2124,8 +2124,8 @@ msgstr "1件のAI要約でLLMが生成してよいトークン数の上限（0�
 msgid "Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit."
 msgstr "ユーザーごと（ゲストの場合はクライアントIPごと）の、1分あたりのAI要約リクエストの最大数。0以下の場合は制限を無効にします。"
 
-msgid "Index Export"
-msgstr "インデックスエクスポート"
+msgid "Directory the index export job writes its files to."
+msgstr "インデックスエクスポートジョブがファイルを書き出すディレクトリ。"
 
 msgid "Comma-separated document fields omitted from files written by the index export job."
 msgstr "インデックスエクスポートジョブが書き出すファイルから除外する、ドキュメントフィールドのカンマ区切りリスト。"
@@ -2157,8 +2157,8 @@ msgstr "メモリ上にバッファするイベントの最大数。"
 msgid "Interval (seconds) for the notification job cycle, used in notification messages."
 msgstr "通知ジョブのサイクルの間隔（秒）。通知メッセージで使用されます。"
 
-msgid "Theme system (see docs/superpowers/specs/2026-05-21-fess-static-theme-design.md)"
-msgstr "テーマシステム（docs/superpowers/specs/2026-05-21-fess-static-theme-design.mdを参照）"
+msgid "Directory that holds the installed themes. A relative path is resolved against the web application root."
+msgstr "インストールされたテーマを置くディレクトリ。相対パスは、Webアプリケーションのルートからの相対パスとして解決されます。"
 
 msgid "Maximum size (bytes) of an uploaded theme archive."
 msgstr "アップロードされたテーマアーカイブの最大サイズ（バイト）。"

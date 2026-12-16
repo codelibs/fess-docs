@@ -45,7 +45,7 @@ msgstr "Clave secreta para el cifrado (cambie este valor en producción)."
 msgid "Algorithm for digest calculation."
 msgstr "Algoritmo para el cálculo del digest."
 
-msgid "Password hashing (new mechanism, Spring Security v5.8 compatible) Supported: bcrypt (built in), or the id of a PasswordEncoder component named {id}PasswordEncoder that a plugin supplies"
+msgid "Password hashing (new mechanism, Spring Security v5.8 compatible). Supported: bcrypt (built in), or the id of a PasswordEncoder component named {id}PasswordEncoder that a plugin supplies"
 msgstr "Hash de contraseñas (nuevo mecanismo, compatible con Spring Security v5.8) Admitido: bcrypt (integrado); otros algoritmos los proporciona un plugin como componente <id>PasswordEncoder"
 
 msgid "BCrypt cost (log rounds). 10 matches Spring Security v5.8 default. Range: 4-31."
@@ -273,8 +273,8 @@ msgstr "Lista separada por comas de subcadenas de User-Agent (sin distinguir may
 msgid "HTTP"
 msgstr "HTTP"
 
-msgid "Virtual Host: Host:fess.codelibs.org=fess"
-msgstr "Host virtual: Host:fess.codelibs.org=fess"
+msgid "Virtual hosts, one per line, as NAME:VALUE=KEY (header name, header value, virtual host key), e.g. Host:fess.codelibs.org=fess. A request whose header has that value is served as that virtual host. Only letters, digits and underscores of the key are kept; admin, common, error, login and profile are not accepted."
+msgstr "Hosts virtuales, uno por línea, con el formato NAME:VALUE=KEY (nombre del encabezado, valor del encabezado, clave del host virtual), p. ej. Host:fess.codelibs.org=fess. Una solicitud cuyo encabezado tenga ese valor se atiende como ese host virtual. De la clave solo se conservan letras, dígitos y guiones bajos; no se aceptan admin, common, error, login ni profile."
 
 msgid "Hostname for the HTTP proxy server."
 msgstr "Nombre de host del servidor proxy HTTP."
@@ -1302,8 +1302,8 @@ msgstr "La ruta predeterminada de la cookie (básicamente '/' si no hay ruta de 
 msgid "The default expire of cookie in seconds e.g. 31556926: one year, 86400: one day"
 msgstr "La caducidad predeterminada de la cookie en segundos, p. ej. 31556926: un año, 86400: un día"
 
-msgid "Session tracking modes"
-msgstr "Modos de seguimiento de sesión"
+msgid "Session tracking modes of the servlet container, comma-separated (cookie, url, ssl)."
+msgstr "Modos de seguimiento de sesión del contenedor de servlets, separados por comas (cookie, url, ssl)."
 
 msgid "Whether to add the Secure attribute to the session cookie (JSESSIONID) at startup. When blank (default), Tomcat's automatic behavior is used (Secure is added only for HTTPS requests). Set to true for production HTTPS deployments, especially when TLS is terminated at a reverse proxy. When true, the cookie is not sent over HTTP, so sessions will not be established for plain HTTP; keep it blank for localhost development. The Secure attribute is also required when SameSite=none is used. Changing this value requires a restart."
 msgstr "Indica si se añade el atributo Secure a la cookie de sesión (JSESSIONID) al iniciar. Cuando está en blanco (valor predeterminado), se usa el comportamiento automático de Tomcat (Secure solo se añade en las solicitudes HTTPS). Establézcalo en true para los despliegues de producción con HTTPS, especialmente cuando TLS termina en un proxy inverso. Cuando es true, la cookie no se envía por HTTP, por lo que no se establecerán sesiones con HTTP plano; manténgalo en blanco para el desarrollo en localhost. El atributo Secure también es obligatorio cuando se usa SameSite=none. Cambiar este valor requiere un reinicio."
@@ -1473,8 +1473,8 @@ msgstr "Número máximo de valores de un parámetro de consulta repetible de la 
 msgid "Maximum click-log timestamp (rt, epoch ms) accepted by the v2 click API. OWASP API4:2023."
 msgstr "Marca de tiempo máxima del registro de clics (rt, epoch ms) que acepta la API de clics v2. OWASP API4:2023."
 
-msgid "searchlog"
-msgstr "Registro de búsqueda"
+msgid "Shard size of the terms aggregations of the search log, chat log and related query analytics. -1 leaves the size to OpenSearch."
+msgstr "Tamaño de shard de las agregaciones de términos del análisis del registro de búsqueda, del registro de chat y de las consultas relacionadas. -1 deja el tamaño a OpenSearch."
 
 msgid "Request headers to include in search log."
 msgstr "Encabezados de solicitud que se incluyen en el registro de búsqueda."
@@ -1512,8 +1512,8 @@ msgstr "Longitud mínima (en caracteres) de un término generado o de una consul
 msgid "Maximum length (in characters) of a generated term or related query."
 msgstr "Longitud máxima (en caracteres) de un término generado o de una consulta relacionada."
 
-msgid "docreport Maximum number of duplicate groups the document report screen shows, largest first."
-msgstr "docreport Número máximo de grupos duplicados que muestra la pantalla del informe de documentos, empezando por los más grandes."
+msgid "Maximum number of duplicate groups the document report screen shows, largest first."
+msgstr "Número máximo de grupos duplicados que muestra la pantalla del informe de documentos, empezando por los mayores."
 
 msgid "Maximum number of documents the document report screen lists for each duplicate group."
 msgstr "Número máximo de documentos que la pantalla del informe de documentos lista para cada grupo duplicado."
@@ -1566,8 +1566,8 @@ msgstr "Intervalo del monitor del sistema en el procesamiento de miniaturas."
 msgid "User"
 msgstr "Usuario"
 
-msgid "User code settings"
-msgstr "Configuración del código de usuario"
+msgid "Name of the request parameter that carries the user code."
+msgstr "Nombre del parámetro de la solicitud que contiene el código de usuario."
 
 msgid "User code minimum length."
 msgstr "Longitud mínima del código de usuario."
@@ -2088,8 +2088,8 @@ msgstr "Configuración de resaltado que se usa al extraer pasajes de documentos 
 msgid "Number of highlight fragments taken from each oversized document for the answer context."
 msgstr "Número de fragmentos de resaltado que se toman de cada documento sobredimensionado para el contexto de la respuesta."
 
-msgid "History content mode for assistant messages. smart_summary           - drop assistant body, keep only past search query + referenced titles per turn (default, recommended) full                    - send the whole assistant response source_titles           - body + referenced titles suffix source_titles_and_urls  - \"[References: title (url), ...]\" only truncated               - truncate assistant response at history.assistant.max.chars none                    - drop assistant turns from history"
-msgstr "Modo de contenido del historial para los mensajes del asistente. smart_summary - descarta el cuerpo del asistente y conserva solo la consulta de búsqueda pasada y los títulos referenciados por turno (predeterminado, recomendado) full - envía la respuesta completa del asistente source_titles - cuerpo + sufijo de títulos referenciados source_titles_and_urls - solo \"[References: title (url), ...]\" truncated - trunca la respuesta del asistente en history.assistant.max.chars none - descarta los turnos del asistente del historial"
+msgid "History content mode for assistant messages. smart_summary: drop assistant body, keep only past search query + referenced titles per turn (default, recommended); full: send the whole assistant response; source_titles: body + referenced titles suffix; source_titles_and_urls: \"[References: title (url), ...]\" only; truncated: truncate assistant response at history.assistant.max.chars; none: drop assistant turns from history."
+msgstr "Modo de contenido del historial para los mensajes del asistente. smart_summary: descarta el cuerpo del asistente y conserva solo la consulta de búsqueda pasada y los títulos referenciados por turno (predeterminado, recomendado); full: envía la respuesta completa del asistente; source_titles: cuerpo + sufijo de títulos referenciados; source_titles_and_urls: solo \"[References: title (url), ...]\"; truncated: trunca la respuesta del asistente en history.assistant.max.chars; none: descarta los turnos del asistente del historial."
 
 msgid "Maximum number of referenced document titles included per turn in smart_summary history mode."
 msgstr "Número máximo de títulos de documentos referenciados que se incluyen por turno en el modo de historial smart_summary."
@@ -2097,8 +2097,8 @@ msgstr "Número máximo de títulos de documentos referenciados que se incluyen 
 msgid "Maximum number of parts a document is split into when chatting about a single document longer than the LLM context budget. Each part is summarized separately and the summaries are combined into the answer; parts beyond this number are not used. A request about such a document makes up to this many LLM calls plus one for the answer, on every turn."
 msgstr "Número máximo de partes en que se divide un documento cuando se chatea sobre un único documento más largo que el presupuesto de contexto del LLM. Cada parte se resume por separado y los resúmenes se combinan en la respuesta; las partes que superan este número no se usan. Una solicitud sobre un documento así realiza hasta este número de llamadas al LLM más una para la respuesta, en cada turno."
 
-msgid "Language the LLM is asked to answer in. browser  - the language of the user's browser or UI locale; no instruction for English (default) none     - no language instruction; the LLM usually answers in the language of the question en, ja.. - always answer in this language"
-msgstr "Idioma en el que se pide al LLM que responda. browser - el idioma del navegador del usuario o de la configuración regional de la UI; sin instrucción para el inglés (predeterminado) none - sin instrucción de idioma; el LLM suele responder en el idioma de la pregunta en, ja.. - responder siempre en este idioma"
+msgid "Language the LLM is asked to answer in. browser: the language of the user's browser or UI locale; no instruction for English (default); none: no language instruction; the LLM usually answers in the language of the question; en, ja..: always answer in this language."
+msgstr "Idioma en el que se pide al LLM que responda. browser: el idioma del navegador del usuario o de la configuración regional de la UI; sin instrucción para el inglés (predeterminado); none: sin instrucción de idioma; el LLM suele responder en el idioma de la pregunta; en, ja..: responder siempre en este idioma."
 
 msgid "[Experimental] Whether the AI summary above the search results (POST /api/v2/search/summary) is enabled. It needs a configured LLM (rag.llm.name) but not rag.chat.enabled, so the chat is not exposed by it."
 msgstr "[Experimental] Indica si el resumen con IA encima de los resultados de búsqueda (POST /api/v2/search/summary) está habilitado. Necesita un LLM configurado (rag.llm.name), pero no rag.chat.enabled, por lo que el chat no queda expuesto."
@@ -2124,8 +2124,8 @@ msgstr "Límite superior de tokens que el LLM puede generar para un resumen con 
 msgid "Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit."
 msgstr "Número máximo de solicitudes de resumen con IA por minuto para cada usuario (para cada IP de cliente en el caso de un invitado). 0 o menos deshabilita el límite."
 
-msgid "Index Export"
-msgstr "Exportación de índice"
+msgid "Directory the index export job writes its files to."
+msgstr "Directorio en el que el trabajo de exportación del índice escribe sus archivos."
 
 msgid "Comma-separated document fields omitted from files written by the index export job."
 msgstr "Campos de documento, separados por comas, que se omiten en los archivos que escribe el trabajo de exportación del índice."
@@ -2157,8 +2157,8 @@ msgstr "Número máximo de eventos que se almacenan en búfer en memoria."
 msgid "Interval (seconds) for the notification job cycle, used in notification messages."
 msgstr "Intervalo (segundos) del ciclo del trabajo de notificación, que se usa en los mensajes de notificación."
 
-msgid "Theme system (see docs/superpowers/specs/2026-05-21-fess-static-theme-design.md)"
-msgstr "Sistema de temas (consulte docs/superpowers/specs/2026-05-21-fess-static-theme-design.md)"
+msgid "Directory that holds the installed themes. A relative path is resolved against the web application root."
+msgstr "Directorio que contiene los temas instalados. Una ruta relativa se resuelve a partir de la raíz de la aplicación web."
 
 msgid "Maximum size (bytes) of an uploaded theme archive."
 msgstr "Tamaño máximo (bytes) de un archivo comprimido de tema cargado."
@@ -2206,13 +2206,13 @@ msgid "Interval between SSE keep-alive pings emitted by /api/v2/chat/stream. The
 msgstr "Intervalo entre los pings de keep-alive de SSE que emite /api/v2/chat/stream. El ping es una línea de solo comentario (\": keepalive\\n\\n\") que no afecta al flujo de eventos pero neutraliza a los intermediarios (el proxy_read_timeout predeterminado de nginx es 60s) que descartan las conexiones inactivas durante las fases largas del LLM. Establezca <=0 para deshabilitarlo. Unidad: milisegundos."
 
 msgid "[Experimental] Passkey (WebAuthn) login for local users. The feature is off by default. It also stays off when it is enabled but passkey.rp.id or passkey.origins is empty (a warning is logged once), so the relying party has to be named explicitly."
-msgstr "[Experimental] Inicio de sesión con llave de acceso (WebAuthn) para usuarios locales. La función está desactivada de forma predeterminada. También permanece desactivada cuando está habilitada pero passkey.rp.id o passkey.origins está vacío (se registra una advertencia una sola vez), por lo que la parte confiante debe indicarse de forma explícita."
+msgstr "[Experimental] Inicio de sesión con passkey (WebAuthn) para usuarios locales. La función está desactivada de forma predeterminada. También permanece desactivada cuando está habilitada pero passkey.rp.id o passkey.origins está vacío (se registra una advertencia una sola vez), por lo que la parte confiante debe indicarse de forma explícita."
 
 msgid "Relying party ID: the registrable domain the passkeys are bound to, e.g. example.com. A passkey works on this host and its subdomains only, and cannot be moved to another ID later."
-msgstr "ID de la parte confiante: el dominio registrable al que quedan vinculadas las llaves de acceso, p. ej. example.com. Una llave de acceso funciona solo en este host y en sus subdominios, y no se puede trasladar después a otro ID."
+msgstr "ID de la parte confiante: el dominio registrable al que quedan vinculadas las passkeys, p. ej. example.com. Una passkey funciona solo en este host y en sus subdominios, y no se puede trasladar después a otro ID."
 
 msgid "Relying party name shown by the browser when a passkey is created."
-msgstr "Nombre de la parte confiante que muestra el navegador al crear una llave de acceso."
+msgstr "Nombre de la parte confiante que muestra el navegador al crear una passkey."
 
 msgid "Origins (comma separated) a passkey ceremony is accepted from, e.g. https://fess.example.com. Each is an http or https origin with a host name; with none, or an entry that is not, the feature stays off."
-msgstr "Orígenes (separados por comas) desde los que se acepta una ceremonia de llave de acceso, p. ej. https://fess.example.com. Cada uno es un origen http o https con un nombre de host; si no hay ninguno, o si alguna entrada no lo es, la función permanece desactivada."
+msgstr "Orígenes (separados por comas) desde los que se acepta una ceremonia de passkey, p. ej. https://fess.example.com. Cada uno es un origen http o https con un nombre de host; si no hay ninguno, o si alguna entrada no lo es, la función permanece desactivada."

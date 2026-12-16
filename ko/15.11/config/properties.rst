@@ -127,7 +127,7 @@ one, fill in ``properties.po`` beside this file.
       | ``-Dsun.java2d.cmm=sun.java2d.cmm.kcms.KcmsServiceProvider``
       | ``-Dorg.apache.pdfbox.rendering.UsePureJavaCMYKConversion=true``
   * - jvm.suggest.options
-    - 서제스트 생성기 자식 프로세스에 전달하는 JVM 옵션(줄바꿈 구분).
+    - 추천 생성기 자식 프로세스에 전달하는 JVM 옵션(줄바꿈 구분).
     - | ``-Djava.awt.headless=true``
       | ``-Dfile.encoding=UTF-8``
       | ``-Djna.nosys=true``
@@ -438,7 +438,7 @@ HTTP
     - Description
     - Default
   * - virtual.host.headers
-    - 가상 호스트: Host:fess.codelibs.org=fess
+    - 가상 호스트입니다. 한 줄에 하나씩 NAME:VALUE=KEY 형식(헤더 이름, 헤더 값, 가상 호스트 키)으로 지정합니다(예: Host:fess.codelibs.org=fess). 헤더가 이 값인 요청은 해당 가상 호스트로 처리됩니다. 키는 영문자, 숫자, 밑줄만 사용되며 admin, common, error, login, profile은 사용할 수 없습니다.
     - (empty)
   * - http.proxy.host
     - HTTP 프록시 서버의 호스트명.
@@ -939,7 +939,7 @@ HTTP
     - 업데이트 문서의 인덱스 이름.
     - ``fess.update``
   * - index.document.suggest.index
-    - 서제스트 문서의 인덱스 이름.
+    - 추천 문서의 인덱스 이름.
     - ``fess``
   * - index.document.crawler.index
     - 크롤러 문서의 인덱스 이름.
@@ -1660,7 +1660,7 @@ HTTP
     - 쿠키의 기본 만료 시간(초) 예: 31556926: 1년, 86400: 1일
     - ``3600``
   * - session.tracking.modes
-    - 세션 추적 모드
+    - 서블릿 컨테이너의 세션 추적 모드입니다. 쉼표로 구분합니다(cookie, url, ssl).
     - ``cookie``
   * - session.cookie.secure
     - 시작 시 세션 쿠키(JSESSIONID)에 Secure 속성을 추가할지 여부입니다. 비어 있으면(기본값) Tomcat의 자동 동작이 사용됩니다(Secure는 HTTPS 요청에만 추가됩니다). 운영 환경의 HTTPS 배포, 특히 리버스 프록시에서 TLS를 종료하는 경우에는 true로 설정하십시오. true이면 쿠키가 HTTP로 전송되지 않으므로 일반 HTTP에서는 세션이 수립되지 않습니다. localhost 개발 환경에서는 비워 두십시오. SameSite=none을 사용하는 경우에도 Secure 속성이 필요합니다. 이 값을 변경하려면 재시작이 필요합니다.
@@ -1839,7 +1839,7 @@ HTTP
     - v2 클릭 API가 받아들이는 클릭 로그 타임스탬프(rt, epoch ms)의 최대값. OWASP API4:2023.
     - ``9999999999999``
   * - searchlog.agg.shard.size
-    - 검색 로그
+    - 검색 로그, 채팅 로그, 관련 쿼리 분석의 terms 집계에 사용하는 샤드 크기입니다. -1이면 크기를 OpenSearch에 맡깁니다.
     - ``-1``
   * - searchlog.request.headers
     - 검색 로그에 포함할 요청 헤더.
@@ -1878,7 +1878,7 @@ HTTP
     - 생성되는 단어 또는 관련 쿼리의 최대 길이(문자 수).
     - ``50``
   * - docreport.duplicate.group.size
-    - docreport 문서 리포트 화면에 표시하는 중복 그룹의 최대 수(큰 그룹부터).
+    - 문서 리포트 화면에 표시하는 중복 그룹의 최대 개수(큰 순).
     - ``100``
   * - docreport.duplicate.docs.size
     - 문서 리포트 화면이 중복 그룹마다 나열하는 문서의 최대 수.
@@ -1936,7 +1936,7 @@ HTTP
     - Description
     - Default
   * - user.code.request.parameter
-    - 사용자 코드 설정
+    - 사용자 코드를 전달하는 요청 파라미터의 이름입니다.
     - ``userCode``
   * - user.code.min.length
     - 사용자 코드의 최소 길이.
@@ -2113,7 +2113,7 @@ HTTP
     - 액세스 토큰의 온라인 도움말 키.
     - ``accesstoken``
   * - online.help.name.suggest
-    - 서제스트의 온라인 도움말 키.
+    - 추천의 온라인 도움말 키.
     - ``suggest``
   * - online.help.name.searchlog
     - 검색 로그의 온라인 도움말 키.
@@ -2140,70 +2140,70 @@ HTTP
     - 포럼에서 지원하는 언어.
     - ``en,ja``
   * - suggest.popular.word.seed
-    - 인기 단어 서제스트의 시드 값.
+    - 인기 단어 추천의 시드 값.
     - ``0``
   * - suggest.popular.word.tags
-    - 인기 단어 서제스트의 태그.
+    - 인기 단어 추천의 태그.
     - (empty)
   * - suggest.popular.word.fields
-    - 인기 단어 서제스트의 필드.
+    - 인기 단어 추천의 필드.
     - (empty)
   * - suggest.popular.word.excludes
-    - 인기 단어 서제스트의 제외 단어.
+    - 인기 단어 추천의 제외 단어.
     - (empty)
   * - suggest.popular.word.size
-    - 서제스트할 인기 단어 수.
+    - 추천할 인기 단어 수.
     - ``10``
   * - suggest.popular.word.window.size
-    - 인기 단어 서제스트의 윈도우 크기.
+    - 인기 단어 추천의 윈도우 크기.
     - ``30``
   * - suggest.popular.word.query.freq
-    - 인기 단어 서제스트의 쿼리 빈도.
+    - 인기 단어 추천의 쿼리 빈도.
     - ``10``
   * - suggest.min.hit.count
-    - 서제스트의 최소 히트 건수.
+    - 추천의 최소 히트 건수.
     - ``1``
   * - suggest.field.contents
-    - 서제스트 콘텐츠용 필드.
+    - 추천 콘텐츠용 필드.
     - ``_default``
   * - suggest.field.tags
-    - 서제스트 태그용 필드.
+    - 추천 태그용 필드.
     - ``label``
   * - suggest.field.roles
-    - 서제스트 역할용 필드.
+    - 추천 역할용 필드.
     - ``role``
   * - suggest.field.index.contents
-    - 서제스트용 인덱스 콘텐츠.
+    - 추천용 인덱스 콘텐츠.
     - ``content,title``
   * - suggest.update.request.interval
-    - 서제스트 업데이트 요청 간격.
+    - 추천 업데이트 요청 간격.
     - ``0``
   * - suggest.update.doc.per.request
-    - 서제스트 업데이트 요청 1회당 문서 수.
+    - 추천 업데이트 요청 1회당 문서 수.
     - ``2``
   * - suggest.update.contents.limit.num.percentage
-    - 서제스트 업데이트 콘텐츠의 비율 제한(퍼센트).
+    - 추천 업데이트 콘텐츠의 비율 제한(퍼센트).
     - ``50%``
   * - suggest.update.contents.limit.num
-    - 서제스트 업데이트 콘텐츠의 최대 수.
+    - 추천 업데이트 콘텐츠의 최대 수.
     - ``10000``
   * - suggest.update.contents.limit.doc.size
-    - 서제스트 업데이트의 최대 문서 크기.
+    - 추천 업데이트의 최대 문서 크기.
     - ``50000``
   * - suggest.source.reader.scroll.size
-    - 서제스트 소스 리더의 스크롤 크기.
+    - 추천 소스 리더의 스크롤 크기.
     - ``1``
   * - suggest.popular.word.cache.size
-    - 인기 단어 서제스트의 캐시 크기.
+    - 인기 단어 추천의 캐시 크기.
     - ``1000``
   * - suggest.popular.word.cache.expire
-    - 인기 단어 서제스트의 캐시 만료 시간(초).
+    - 인기 단어 추천의 캐시 만료 시간(초).
     - ``60``
   * - suggest.search.log.permissions
-    - 서제스트 검색 로그의 권한.
+    - 추천 검색 로그의 권한.
     - ``{user}guest,{role}guest``
   * - suggest.system.monitor.interval
-    - 서제스트의 시스템 모니터링 간격.
+    - 추천의 시스템 모니터링 간격.
     - ``60``
   * - ldap.admin.enabled
     - LDAP 관리 활성화 여부.
@@ -2458,7 +2458,7 @@ HTTP
     - 답변 컨텍스트를 위해 크기가 큰 문서마다 가져오는 하이라이트 프래그먼트 수.
     - ``5``
   * - rag.chat.history.assistant.content
-    - 어시스턴트 메시지의 이력 콘텐츠 모드입니다. smart_summary - 어시스턴트 본문은 제외하고 턴마다 과거 검색 쿼리와 참조한 제목만 유지(기본값, 권장) full - 어시스턴트 응답 전체를 전송 source_titles - 본문 + 참조한 제목 접미 source_titles_and_urls - "[References: title (url), ...]" 만 truncated - history.assistant.max.chars 에서 어시스턴트 응답을 잘라냄 none - 이력에서 어시스턴트 턴을 제외
+    - 어시스턴트 메시지의 이력 콘텐츠 모드입니다. smart_summary: 어시스턴트 본문은 제외하고 턴마다 과거 검색 쿼리와 참조한 제목만 유지(기본값, 권장); full: 어시스턴트 응답 전체를 전송; source_titles: 본문 + 참조한 제목 접미; source_titles_and_urls: "[References: title (url), ...]" 만; truncated: history.assistant.max.chars 에서 어시스턴트 응답을 잘라냄; none: 이력에서 어시스턴트 턴을 제외.
     - ``smart_summary``
   * - rag.chat.history.titles.max.count
     - smart_summary 이력 모드에서 턴마다 포함하는 참조 문서 제목의 최대 수.
@@ -2467,7 +2467,7 @@ HTTP
     - LLM 컨텍스트 예산보다 긴 단일 문서에 대해 채팅할 때 문서를 분할하는 파트의 최대 수입니다. 각 파트는 개별적으로 요약되고 요약들이 답변으로 결합되며, 이 수를 넘는 파트는 사용되지 않습니다. 이러한 문서에 대한 요청은 매 턴마다 최대 이 수만큼의 LLM 호출에 답변용 호출 1회를 더해 수행합니다.
     - ``10``
   * - rag.chat.response.language
-    - LLM에게 답변을 요청하는 언어입니다. browser - 사용자 브라우저 또는 UI 로캘의 언어. 영어에 대한 지시는 없음(기본값) none - 언어 지시 없음. LLM은 보통 질문의 언어로 답변함 en, ja.. - 항상 이 언어로 답변
+    - LLM에게 답변을 요청하는 언어입니다. browser: 사용자 브라우저 또는 UI 로캘의 언어. 영어에 대한 지시는 없음(기본값); none: 언어 지시 없음. LLM은 보통 질문의 언어로 답변함; en, ja..: 항상 이 언어로 답변.
     - ``browser``
   * - rag.summary.enabled
     - [Experimental] 검색 결과 위의 AI 요약(POST /api/v2/search/summary)을 활성화할지 여부. LLM(rag.llm.name) 설정이 필요하지만 rag.chat.enabled 는 필요하지 않으므로, 이로 인해 채팅이 공개되지는 않습니다.
@@ -2494,7 +2494,7 @@ HTTP
     - 사용자별(게스트는 클라이언트 IP 별) 1분당 AI 요약 요청의 최대 수. 0 이하이면 제한을 비활성화합니다.
     - ``30``
   * - index.export.path
-    - 인덱스 내보내기
+    - 인덱스 내보내기 작업이 파일을 기록하는 디렉터리입니다.
     - ``/var/lib/fess/export``
   * - index.export.exclude.fields
     - 인덱스 내보내기 작업이 쓰는 파일에서 제외하는 문서 필드(쉼표 구분).
@@ -2527,7 +2527,7 @@ HTTP
     - 통지 작업 주기의 간격(초)이며, 통지 메시지에 사용됩니다.
     - ``300``
   * - theme.directory.path
-    - 테마 시스템(docs/superpowers/specs/2026-05-21-fess-static-theme-design.md 참조)
+    - 설치된 테마가 저장되는 디렉터리입니다. 상대 경로는 웹 애플리케이션 루트를 기준으로 해석됩니다.
     - ``themes``
   * - theme.upload.max.size
     - 업로드한 테마 아카이브의 최대 크기(바이트).

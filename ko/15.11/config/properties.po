@@ -45,7 +45,7 @@ msgstr "암호화용 비밀 키(운영 환경에서는 이 값을 변경하십�
 msgid "Algorithm for digest calculation."
 msgstr "다이제스트 계산용 알고리즘."
 
-msgid "Password hashing (new mechanism, Spring Security v5.8 compatible) Supported: bcrypt (built in), or the id of a PasswordEncoder component named {id}PasswordEncoder that a plugin supplies"
+msgid "Password hashing (new mechanism, Spring Security v5.8 compatible). Supported: bcrypt (built in), or the id of a PasswordEncoder component named {id}PasswordEncoder that a plugin supplies"
 msgstr "비밀번호 해싱(새로운 방식, Spring Security v5.8 호환) 지원: bcrypt(내장). 다른 알고리즘은 플러그인이 <id>PasswordEncoder 컴포넌트로 제공"
 
 msgid "BCrypt cost (log rounds). 10 matches Spring Security v5.8 default. Range: 4-31."
@@ -76,7 +76,7 @@ msgid "JVM options for the crawler process."
 msgstr "크롤러 프로세스용 JVM 옵션."
 
 msgid "JVM options (newline-separated) passed to the suggest creator child process."
-msgstr "서제스트 생성기 자식 프로세스에 전달하는 JVM 옵션(줄바꿈 구분)."
+msgstr "추천 생성기 자식 프로세스에 전달하는 JVM 옵션(줄바꿈 구분)."
 
 msgid "JVM options for the chunk vector indexer process. Heap budget. This child JVM is only started while the \"Content Chunk Vector Indexer\" job runs, so a generous -Xmx costs nothing when content chunking is off. The live set is dominated by the in-flight batches, each of which retains, per document, the full _source, the document's chunk strings, and the document's embedding vectors: content_chunker.job.bulk_size          (default   20) x content_chunker.max_chunks_per_document (default 1000) x content_chunker.embedding.dimension  (default  768) x 4 bytes per float x content_chunker.job.concurrency      (default    2) = ~117 MB of vectors alone, before chunk strings and document sources. With the shipped defaults the worst case is roughly 190-250 MB live (and ~235 MB of vectors alone at dimension=1536), which does not fit a 256 MB heap with any GC headroom. Raise -Xmx further if you raise bulk_size, max_chunks_per_document, concurrency, or the embedding dimension."
 msgstr "청크 벡터 인덱서 프로세스용 JVM 옵션입니다. 힙 예산. 이 자식 JVM은 \"Content Chunk Vector Indexer\" 작업이 실행되는 동안에만 시작되므로, 콘텐츠 청킹이 꺼져 있으면 넉넉한 -Xmx를 지정해도 비용이 들지 않습니다. 라이브 세트는 처리 중인 배치가 대부분을 차지하며, 각 배치는 문서마다 전체 _source, 문서의 청크 문자열, 문서의 임베딩 벡터를 유지합니다: content_chunker.job.bulk_size (기본값 20) x content_chunker.max_chunks_per_document (기본값 1000) x content_chunker.embedding.dimension (기본값 768) x float당 4바이트 x content_chunker.job.concurrency (기본값 2) = 청크 문자열과 문서 소스를 제외하고 벡터만으로 약 117 MB입니다. 제공되는 기본값에서 최악의 경우 라이브 세트는 약 190-250 MB이며(dimension=1536에서는 벡터만으로 약 235 MB), 이는 GC 여유를 두면 256 MB 힙에 들어가지 않습니다. bulk_size, max_chunks_per_document, concurrency 또는 임베딩 차원을 올리는 경우에는 -Xmx를 더 올리십시오."
@@ -273,8 +273,8 @@ msgstr "챌린지를 건너뛰는 User-Agent 부분 문자열(대소문자 구�
 msgid "HTTP"
 msgstr "HTTP"
 
-msgid "Virtual Host: Host:fess.codelibs.org=fess"
-msgstr "가상 호스트: Host:fess.codelibs.org=fess"
+msgid "Virtual hosts, one per line, as NAME:VALUE=KEY (header name, header value, virtual host key), e.g. Host:fess.codelibs.org=fess. A request whose header has that value is served as that virtual host. Only letters, digits and underscores of the key are kept; admin, common, error, login and profile are not accepted."
+msgstr "가상 호스트입니다. 한 줄에 하나씩 NAME:VALUE=KEY 형식(헤더 이름, 헤더 값, 가상 호스트 키)으로 지정합니다(예: Host:fess.codelibs.org=fess). 헤더가 이 값인 요청은 해당 가상 호스트로 처리됩니다. 키는 영문자, 숫자, 밑줄만 사용되며 admin, common, error, login, profile은 사용할 수 없습니다."
 
 msgid "Hostname for the HTTP proxy server."
 msgstr "HTTP 프록시 서버의 호스트명."
@@ -739,7 +739,7 @@ msgid "Index name for update documents."
 msgstr "업데이트 문서의 인덱스 이름."
 
 msgid "Index name for suggest documents."
-msgstr "서제스트 문서의 인덱스 이름."
+msgstr "추천 문서의 인덱스 이름."
 
 msgid "Index name for crawler documents."
 msgstr "크롤러 문서의 인덱스 이름."
@@ -1302,8 +1302,8 @@ msgstr "쿠키의 기본 경로(컨텍스트 경로가 없으면 기본적으로
 msgid "The default expire of cookie in seconds e.g. 31556926: one year, 86400: one day"
 msgstr "쿠키의 기본 만료 시간(초) 예: 31556926: 1년, 86400: 1일"
 
-msgid "Session tracking modes"
-msgstr "세션 추적 모드"
+msgid "Session tracking modes of the servlet container, comma-separated (cookie, url, ssl)."
+msgstr "서블릿 컨테이너의 세션 추적 모드입니다. 쉼표로 구분합니다(cookie, url, ssl)."
 
 msgid "Whether to add the Secure attribute to the session cookie (JSESSIONID) at startup. When blank (default), Tomcat's automatic behavior is used (Secure is added only for HTTPS requests). Set to true for production HTTPS deployments, especially when TLS is terminated at a reverse proxy. When true, the cookie is not sent over HTTP, so sessions will not be established for plain HTTP; keep it blank for localhost development. The Secure attribute is also required when SameSite=none is used. Changing this value requires a restart."
 msgstr "시작 시 세션 쿠키(JSESSIONID)에 Secure 속성을 추가할지 여부입니다. 비어 있으면(기본값) Tomcat의 자동 동작이 사용됩니다(Secure는 HTTPS 요청에만 추가됩니다). 운영 환경의 HTTPS 배포, 특히 리버스 프록시에서 TLS를 종료하는 경우에는 true로 설정하십시오. true이면 쿠키가 HTTP로 전송되지 않으므로 일반 HTTP에서는 세션이 수립되지 않습니다. localhost 개발 환경에서는 비워 두십시오. SameSite=none을 사용하는 경우에도 Secure 속성이 필요합니다. 이 값을 변경하려면 재시작이 필요합니다."
@@ -1473,8 +1473,8 @@ msgstr "v2 API 반복 가능 쿼리 파라미터의 최대 값 수."
 msgid "Maximum click-log timestamp (rt, epoch ms) accepted by the v2 click API. OWASP API4:2023."
 msgstr "v2 클릭 API가 받아들이는 클릭 로그 타임스탬프(rt, epoch ms)의 최대값. OWASP API4:2023."
 
-msgid "searchlog"
-msgstr "검색 로그"
+msgid "Shard size of the terms aggregations of the search log, chat log and related query analytics. -1 leaves the size to OpenSearch."
+msgstr "검색 로그, 채팅 로그, 관련 쿼리 분석의 terms 집계에 사용하는 샤드 크기입니다. -1이면 크기를 OpenSearch에 맡깁니다."
 
 msgid "Request headers to include in search log."
 msgstr "검색 로그에 포함할 요청 헤더."
@@ -1512,8 +1512,8 @@ msgstr "생성되는 단어 또는 관련 쿼리의 최소 길이(문자 수)."
 msgid "Maximum length (in characters) of a generated term or related query."
 msgstr "생성되는 단어 또는 관련 쿼리의 최대 길이(문자 수)."
 
-msgid "docreport Maximum number of duplicate groups the document report screen shows, largest first."
-msgstr "docreport 문서 리포트 화면에 표시하는 중복 그룹의 최대 수(큰 그룹부터)."
+msgid "Maximum number of duplicate groups the document report screen shows, largest first."
+msgstr "문서 리포트 화면에 표시하는 중복 그룹의 최대 개수(큰 순)."
 
 msgid "Maximum number of documents the document report screen lists for each duplicate group."
 msgstr "문서 리포트 화면이 중복 그룹마다 나열하는 문서의 최대 수."
@@ -1566,8 +1566,8 @@ msgstr "썸네일 처리의 시스템 모니터링 간격."
 msgid "User"
 msgstr "사용자"
 
-msgid "User code settings"
-msgstr "사용자 코드 설정"
+msgid "Name of the request parameter that carries the user code."
+msgstr "사용자 코드를 전달하는 요청 파라미터의 이름입니다."
 
 msgid "User code minimum length."
 msgstr "사용자 코드의 최소 길이."
@@ -1744,7 +1744,7 @@ msgid "Online help key for access token."
 msgstr "액세스 토큰의 온라인 도움말 키."
 
 msgid "Online help key for suggest."
-msgstr "서제스트의 온라인 도움말 키."
+msgstr "추천의 온라인 도움말 키."
 
 msgid "Online help key for search log."
 msgstr "검색 로그의 온라인 도움말 키."
@@ -1771,70 +1771,70 @@ msgid "Supported languages for the forum."
 msgstr "포럼에서 지원하는 언어."
 
 msgid "Seed value for popular word suggestion."
-msgstr "인기 단어 서제스트의 시드 값."
+msgstr "인기 단어 추천의 시드 값."
 
 msgid "Tags for popular word suggestion."
-msgstr "인기 단어 서제스트의 태그."
+msgstr "인기 단어 추천의 태그."
 
 msgid "Fields for popular word suggestion."
-msgstr "인기 단어 서제스트의 필드."
+msgstr "인기 단어 추천의 필드."
 
 msgid "Excluded words for popular word suggestion."
-msgstr "인기 단어 서제스트의 제외 단어."
+msgstr "인기 단어 추천의 제외 단어."
 
 msgid "Number of popular words to suggest."
-msgstr "서제스트할 인기 단어 수."
+msgstr "추천할 인기 단어 수."
 
 msgid "Window size for popular word suggestion."
-msgstr "인기 단어 서제스트의 윈도우 크기."
+msgstr "인기 단어 추천의 윈도우 크기."
 
 msgid "Query frequency for popular word suggestion."
-msgstr "인기 단어 서제스트의 쿼리 빈도."
+msgstr "인기 단어 추천의 쿼리 빈도."
 
 msgid "Minimum hit count for suggestion."
-msgstr "서제스트의 최소 히트 건수."
+msgstr "추천의 최소 히트 건수."
 
 msgid "Field for suggestion contents."
-msgstr "서제스트 콘텐츠용 필드."
+msgstr "추천 콘텐츠용 필드."
 
 msgid "Field for suggestion tags."
-msgstr "서제스트 태그용 필드."
+msgstr "추천 태그용 필드."
 
 msgid "Field for suggestion roles."
-msgstr "서제스트 역할용 필드."
+msgstr "추천 역할용 필드."
 
 msgid "Index contents for suggestion."
-msgstr "서제스트용 인덱스 콘텐츠."
+msgstr "추천용 인덱스 콘텐츠."
 
 msgid "Interval for suggestion update requests."
-msgstr "서제스트 업데이트 요청 간격."
+msgstr "추천 업데이트 요청 간격."
 
 msgid "Number of documents per suggestion update request."
-msgstr "서제스트 업데이트 요청 1회당 문서 수."
+msgstr "추천 업데이트 요청 1회당 문서 수."
 
 msgid "Percentage limit for suggestion update contents."
-msgstr "서제스트 업데이트 콘텐츠의 비율 제한(퍼센트)."
+msgstr "추천 업데이트 콘텐츠의 비율 제한(퍼센트)."
 
 msgid "Maximum number of suggestion update contents."
-msgstr "서제스트 업데이트 콘텐츠의 최대 수."
+msgstr "추천 업데이트 콘텐츠의 최대 수."
 
 msgid "Maximum document size for suggestion update."
-msgstr "서제스트 업데이트의 최대 문서 크기."
+msgstr "추천 업데이트의 최대 문서 크기."
 
 msgid "Scroll size for suggestion source reader."
-msgstr "서제스트 소스 리더의 스크롤 크기."
+msgstr "추천 소스 리더의 스크롤 크기."
 
 msgid "Cache size for popular word suggestion."
-msgstr "인기 단어 서제스트의 캐시 크기."
+msgstr "인기 단어 추천의 캐시 크기."
 
 msgid "Cache expiration (seconds) for popular word suggestion."
-msgstr "인기 단어 서제스트의 캐시 만료 시간(초)."
+msgstr "인기 단어 추천의 캐시 만료 시간(초)."
 
 msgid "Permissions for suggestion search log."
-msgstr "서제스트 검색 로그의 권한."
+msgstr "추천 검색 로그의 권한."
 
 msgid "Interval for system monitor in suggestion."
-msgstr "서제스트의 시스템 모니터링 간격."
+msgstr "추천의 시스템 모니터링 간격."
 
 msgid "Whether LDAP admin is enabled."
 msgstr "LDAP 관리 활성화 여부."
@@ -2088,8 +2088,8 @@ msgstr "답변 컨텍스트를 위해 대용량 문서에서 구절을 추출할
 msgid "Number of highlight fragments taken from each oversized document for the answer context."
 msgstr "답변 컨텍스트를 위해 크기가 큰 문서마다 가져오는 하이라이트 프래그먼트 수."
 
-msgid "History content mode for assistant messages. smart_summary           - drop assistant body, keep only past search query + referenced titles per turn (default, recommended) full                    - send the whole assistant response source_titles           - body + referenced titles suffix source_titles_and_urls  - \"[References: title (url), ...]\" only truncated               - truncate assistant response at history.assistant.max.chars none                    - drop assistant turns from history"
-msgstr "어시스턴트 메시지의 이력 콘텐츠 모드입니다. smart_summary - 어시스턴트 본문은 제외하고 턴마다 과거 검색 쿼리와 참조한 제목만 유지(기본값, 권장) full - 어시스턴트 응답 전체를 전송 source_titles - 본문 + 참조한 제목 접미 source_titles_and_urls - \"[References: title (url), ...]\" 만 truncated - history.assistant.max.chars 에서 어시스턴트 응답을 잘라냄 none - 이력에서 어시스턴트 턴을 제외"
+msgid "History content mode for assistant messages. smart_summary: drop assistant body, keep only past search query + referenced titles per turn (default, recommended); full: send the whole assistant response; source_titles: body + referenced titles suffix; source_titles_and_urls: \"[References: title (url), ...]\" only; truncated: truncate assistant response at history.assistant.max.chars; none: drop assistant turns from history."
+msgstr "어시스턴트 메시지의 이력 콘텐츠 모드입니다. smart_summary: 어시스턴트 본문은 제외하고 턴마다 과거 검색 쿼리와 참조한 제목만 유지(기본값, 권장); full: 어시스턴트 응답 전체를 전송; source_titles: 본문 + 참조한 제목 접미; source_titles_and_urls: \"[References: title (url), ...]\" 만; truncated: history.assistant.max.chars 에서 어시스턴트 응답을 잘라냄; none: 이력에서 어시스턴트 턴을 제외."
 
 msgid "Maximum number of referenced document titles included per turn in smart_summary history mode."
 msgstr "smart_summary 이력 모드에서 턴마다 포함하는 참조 문서 제목의 최대 수."
@@ -2097,8 +2097,8 @@ msgstr "smart_summary 이력 모드에서 턴마다 포함하는 참조 문서 �
 msgid "Maximum number of parts a document is split into when chatting about a single document longer than the LLM context budget. Each part is summarized separately and the summaries are combined into the answer; parts beyond this number are not used. A request about such a document makes up to this many LLM calls plus one for the answer, on every turn."
 msgstr "LLM 컨텍스트 예산보다 긴 단일 문서에 대해 채팅할 때 문서를 분할하는 파트의 최대 수입니다. 각 파트는 개별적으로 요약되고 요약들이 답변으로 결합되며, 이 수를 넘는 파트는 사용되지 않습니다. 이러한 문서에 대한 요청은 매 턴마다 최대 이 수만큼의 LLM 호출에 답변용 호출 1회를 더해 수행합니다."
 
-msgid "Language the LLM is asked to answer in. browser  - the language of the user's browser or UI locale; no instruction for English (default) none     - no language instruction; the LLM usually answers in the language of the question en, ja.. - always answer in this language"
-msgstr "LLM에게 답변을 요청하는 언어입니다. browser - 사용자 브라우저 또는 UI 로캘의 언어. 영어에 대한 지시는 없음(기본값) none - 언어 지시 없음. LLM은 보통 질문의 언어로 답변함 en, ja.. - 항상 이 언어로 답변"
+msgid "Language the LLM is asked to answer in. browser: the language of the user's browser or UI locale; no instruction for English (default); none: no language instruction; the LLM usually answers in the language of the question; en, ja..: always answer in this language."
+msgstr "LLM에게 답변을 요청하는 언어입니다. browser: 사용자 브라우저 또는 UI 로캘의 언어. 영어에 대한 지시는 없음(기본값); none: 언어 지시 없음. LLM은 보통 질문의 언어로 답변함; en, ja..: 항상 이 언어로 답변."
 
 msgid "[Experimental] Whether the AI summary above the search results (POST /api/v2/search/summary) is enabled. It needs a configured LLM (rag.llm.name) but not rag.chat.enabled, so the chat is not exposed by it."
 msgstr "[Experimental] 검색 결과 위의 AI 요약(POST /api/v2/search/summary)을 활성화할지 여부. LLM(rag.llm.name) 설정이 필요하지만 rag.chat.enabled 는 필요하지 않으므로, 이로 인해 채팅이 공개되지는 않습니다."
@@ -2124,8 +2124,8 @@ msgstr "AI 요약 1건에서 LLM 이 생성해도 되는 토큰 수의 상한(0 
 msgid "Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit."
 msgstr "사용자별(게스트는 클라이언트 IP 별) 1분당 AI 요약 요청의 최대 수. 0 이하이면 제한을 비활성화합니다."
 
-msgid "Index Export"
-msgstr "인덱스 내보내기"
+msgid "Directory the index export job writes its files to."
+msgstr "인덱스 내보내기 작업이 파일을 기록하는 디렉터리입니다."
 
 msgid "Comma-separated document fields omitted from files written by the index export job."
 msgstr "인덱스 내보내기 작업이 쓰는 파일에서 제외하는 문서 필드(쉼표 구분)."
@@ -2157,8 +2157,8 @@ msgstr "메모리에 버퍼링하는 이벤트의 최대 수."
 msgid "Interval (seconds) for the notification job cycle, used in notification messages."
 msgstr "통지 작업 주기의 간격(초)이며, 통지 메시지에 사용됩니다."
 
-msgid "Theme system (see docs/superpowers/specs/2026-05-21-fess-static-theme-design.md)"
-msgstr "테마 시스템(docs/superpowers/specs/2026-05-21-fess-static-theme-design.md 참조)"
+msgid "Directory that holds the installed themes. A relative path is resolved against the web application root."
+msgstr "설치된 테마가 저장되는 디렉터리입니다. 상대 경로는 웹 애플리케이션 루트를 기준으로 해석됩니다."
 
 msgid "Maximum size (bytes) of an uploaded theme archive."
 msgstr "업로드한 테마 아카이브의 최대 크기(바이트)."

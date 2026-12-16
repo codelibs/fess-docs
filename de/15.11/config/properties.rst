@@ -438,7 +438,7 @@ HTTP
     - Description
     - Default
   * - virtual.host.headers
-    - Virtueller Host: Host:fess.codelibs.org=fess
+    - Virtuelle Hosts, einer pro Zeile, im Format NAME:VALUE=KEY (Headername, Headerwert, Schlüssel des virtuellen Hosts), z. B. Host:fess.codelibs.org=fess. Eine Anfrage, deren Header diesen Wert hat, wird als dieser virtuelle Host bearbeitet. Vom Schlüssel werden nur Buchstaben, Ziffern und Unterstriche übernommen; admin, common, error, login und profile sind nicht zulässig.
     - (empty)
   * - http.proxy.host
     - Hostname des HTTP-Proxy-Servers.
@@ -1660,7 +1660,7 @@ Web
     - Die Standard-Ablaufzeit des Cookies in Sekunden z. B. 31556926: ein Jahr, 86400: ein Tag
     - ``3600``
   * - session.tracking.modes
-    - Sitzungsverfolgungsmodi
+    - Session-Tracking-Modi des Servlet-Containers, durch Kommas getrennt (cookie, url, ssl).
     - ``cookie``
   * - session.cookie.secure
     - Gibt an, ob dem Sitzungs-Cookie (JSESSIONID) beim Start das Attribut Secure hinzugefügt wird. Bei leerem Wert (Standard) wird das automatische Verhalten von Tomcat verwendet (Secure wird nur bei HTTPS-Anfragen hinzugefügt). Setzen Sie ihn für HTTPS-Produktivumgebungen auf true, insbesondere wenn TLS an einem Reverse Proxy terminiert wird. Bei true wird das Cookie nicht über HTTP gesendet, sodass für reines HTTP keine Sitzungen aufgebaut werden; lassen Sie ihn für die Localhost-Entwicklung leer. Das Attribut Secure ist auch erforderlich, wenn SameSite=none verwendet wird. Eine Änderung dieses Werts erfordert einen Neustart.
@@ -1839,7 +1839,7 @@ Web
     - Maximaler Klickprotokoll-Zeitstempel (rt, Epoch ms), der von der v2-Klick-API akzeptiert wird. OWASP API4:2023.
     - ``9999999999999``
   * - searchlog.agg.shard.size
-    - searchlog
+    - Shard-Größe der Terms-Aggregationen in den Analysen von Suchprotokoll, Chat-Protokoll und verwandten Suchanfragen. -1 überlässt die Größe OpenSearch.
     - ``-1``
   * - searchlog.request.headers
     - Anfrage-Header, die in das Suchprotokoll aufgenommen werden.
@@ -1878,7 +1878,7 @@ Web
     - Maximale Länge (in Zeichen) eines generierten Begriffs oder einer verwandten Abfrage.
     - ``50``
   * - docreport.duplicate.group.size
-    - docreport Maximale Anzahl von Duplikatgruppen, die die Dokumentbericht-Seite anzeigt, die größten zuerst.
+    - Maximale Anzahl der Duplikatgruppen, die der Dokumentbericht anzeigt, die größten zuerst.
     - ``100``
   * - docreport.duplicate.docs.size
     - Maximale Anzahl von Dokumenten, die die Dokumentbericht-Seite für jede Duplikatgruppe auflistet.
@@ -1936,7 +1936,7 @@ Web
     - Description
     - Default
   * - user.code.request.parameter
-    - Benutzercode-Einstellungen
+    - Name des Anfrageparameters, der den Benutzercode enthält.
     - ``userCode``
   * - user.code.min.length
     - Mindestlänge des Benutzercodes.
@@ -2458,7 +2458,7 @@ Web
     - Anzahl der Hervorhebungsfragmente, die aus jedem übergroßen Dokument für den Antwortkontext entnommen werden.
     - ``5``
   * - rag.chat.history.assistant.content
-    - Verlaufsinhaltsmodus für Assistenten-Nachrichten. smart_summary           - Assistenten-Text verwerfen, pro Gesprächsrunde nur vergangene Suchabfrage + referenzierte Titel behalten (Standard, empfohlen) full                    - gesamte Assistenten-Antwort senden source_titles           - Text + Suffix aus referenzierten Titeln source_titles_and_urls  - nur "[References: title (url), ...]" truncated               - Assistenten-Antwort bei history.assistant.max.chars abschneiden none                    - Assistenten-Gesprächsrunden aus dem Verlauf verwerfen
+    - Verlaufsinhaltsmodus für Assistenten-Nachrichten. smart_summary: Assistenten-Text verwerfen, pro Gesprächsrunde nur vergangene Suchabfrage + referenzierte Titel behalten (Standard, empfohlen); full: gesamte Assistenten-Antwort senden; source_titles: Text + Suffix aus referenzierten Titeln; source_titles_and_urls: nur "[References: title (url), ...]"; truncated: Assistenten-Antwort bei history.assistant.max.chars abschneiden; none: Assistenten-Gesprächsrunden aus dem Verlauf verwerfen.
     - ``smart_summary``
   * - rag.chat.history.titles.max.count
     - Maximale Anzahl referenzierter Dokumenttitel, die pro Gesprächsrunde im Verlaufsmodus smart_summary enthalten sind.
@@ -2467,7 +2467,7 @@ Web
     - Maximale Anzahl von Teilen, in die ein Dokument aufgeteilt wird, wenn über ein einzelnes Dokument gechattet wird, das länger als das LLM-Kontextbudget ist. Jeder Teil wird separat zusammengefasst, und die Zusammenfassungen werden zur Antwort kombiniert; Teile über dieser Anzahl werden nicht verwendet. Eine Anfrage zu einem solchen Dokument führt in jeder Gesprächsrunde bis zu so viele LLM-Aufrufe plus einen für die Antwort aus.
     - ``10``
   * - rag.chat.response.language
-    - Sprache, in der das LLM antworten soll. browser  - die Sprache des Browsers oder der UI-Locale des Benutzers; keine Anweisung für Englisch (Standard) none     - keine Sprachanweisung; das LLM antwortet normalerweise in der Sprache der Frage en, ja.. - immer in dieser Sprache antworten
+    - Sprache, in der das LLM antworten soll. browser: die Sprache des Browsers oder der UI-Locale des Benutzers; keine Anweisung für Englisch (Standard); none: keine Sprachanweisung; das LLM antwortet normalerweise in der Sprache der Frage; en, ja..: immer in dieser Sprache antworten.
     - ``browser``
   * - rag.summary.enabled
     - [Experimental] Ob die KI-Zusammenfassung oberhalb der Suchergebnisse (POST /api/v2/search/summary) aktiviert ist. Sie benötigt ein konfiguriertes LLM (rag.llm.name), aber nicht rag.chat.enabled; der Chat wird dadurch also nicht freigegeben.
@@ -2494,7 +2494,7 @@ Web
     - Maximale Anzahl von Anfragen für die KI-Zusammenfassung pro Minute für jeden Benutzer (bei Gästen für jede Client-IP). 0 oder kleiner deaktiviert das Limit.
     - ``30``
   * - index.export.path
-    - Index-Export
+    - Verzeichnis, in das der Index-Export-Job seine Dateien schreibt.
     - ``/var/lib/fess/export``
   * - index.export.exclude.fields
     - Kommagetrennte Dokumentfelder, die in den vom Index-Export-Job geschriebenen Dateien weggelassen werden.
@@ -2527,7 +2527,7 @@ Web
     - Intervall (Sekunden) für den Zyklus des Benachrichtigungs-Jobs, das in Benachrichtigungsmeldungen verwendet wird.
     - ``300``
   * - theme.directory.path
-    - Theme-System (siehe docs/superpowers/specs/2026-05-21-fess-static-theme-design.md)
+    - Verzeichnis, in dem die installierten Themes liegen. Ein relativer Pfad wird ab dem Stammverzeichnis der Webanwendung aufgelöst.
     - ``themes``
   * - theme.upload.max.size
     - Maximale Größe (Bytes) eines hochgeladenen Theme-Archivs.
