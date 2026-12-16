@@ -213,7 +213,7 @@ Ollama 会直接使用 ``rag.llm.name`` 的默认值 (``ollama``)，因此无需
 使用 Ollama 的示例::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-ollama.yaml up -d
-    $ docker exec -it ollama01 ollama pull gpt-oss:20b
+    $ docker exec -it ollama01 ollama pull gemma4:e4b
 
 .. warning::
 
