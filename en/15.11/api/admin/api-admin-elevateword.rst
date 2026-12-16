@@ -5,8 +5,9 @@ ElevateWord API
 Overview
 ========
 
-ElevateWord API is an API for managing |Fess| elevate words (search ranking manipulation for specific keywords).
-You can place specific documents higher or lower for specific search queries.
+ElevateWord API is an API for managing |Fess| elevate words (words added to the suggest candidates).
+The keyword suggest words are generated from search queries and indexed contents automatically, and you can add words to them.
+An elevate word does not change the ranking of search results; for that, see the Key Match and Document Boost APIs.
 
 Base URL
 ========

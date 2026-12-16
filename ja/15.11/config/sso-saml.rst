@@ -334,6 +334,20 @@ Keycloakのアカウントは既定で複数のレルムロールを持つため
    ``saml.security.allow_deprecated_alg=true`` 、``saml.security.allow_rsa_1_5=true``）、
    SAMLの設定を読み込んだ時点で ``Insecure SAML settings: ...`` という警告がログに出力されます。
 
+.. list-table::
+   :header-rows: 1
+   :widths: 35 45 20
+
+   * - プロパティ
+     - 説明
+     - デフォルト
+   * - ``saml.session.end_with_idp``
+     - IdPのセッションが終了したら |Fess| のログインも終了する。Assertionの ``SessionNotOnOrAfter`` に ``saml.security.clock_drift`` を加えた時刻に終了します。``false`` で無効
+     - ``true``
+
+.. note::
+   IdPが ``SessionNotOnOrAfter`` を指定しない場合、この設定は働きません。IdPのセッションの上限が短い場合（Keycloakの既定は10時間）、以前より早くログアウトされることがあります。IdP側でログアウトしても、 |Fess| のログインはこの時刻まで続きます。この理由でログインが終了すると、監査ログに理由 ``idp_session_ended`` の ``SESSION_END`` が記録されます（ :doc:`../install/security` を参照）。
+
 署名の設定
 ----------
 
@@ -366,7 +380,7 @@ Keycloakのアカウントは既定で複数のレルムロールを持つため
 .. note::
    これらの設定にかかわらず、ResponseまたはAssertionのいずれかは署名されている必要があります。
    IdPが署名する要素に対して署名を要求するには、``saml.security.want_messages_signed`` または ``saml.security.want_assertions_signed`` を使用してください。
-   署名は、署名対象の要素をその要素自身のIDで参照し、``rsa-sha256`` 、``rsa-sha384`` または ``rsa-sha512``（あるいはそのECDSA版）を使用している必要があります。
+   署名は、署名対象の要素をその要素自身のIDで参照し、``rsa-sha256`` 、``rsa-sha384`` または ``rsa-sha512``\ （あるいはそのECDSA版）を使用している必要があります。
    SHA-1の署名は ``saml.security.allow_deprecated_alg=true`` を設定しない限り拒否されるため、IdPがSHA-256以上で署名していることを確認してください。
 
 .. note::
@@ -377,20 +391,6 @@ Keycloakのアカウントは既定で複数のレルムロールを持つため
    シングルログアウトサービス（``/sso/logout``）は、リダイレクトバインディング（GET）とPOSTバインディングを受け付けます。
    IdP側にも、POSTバインディング用として ``/sso/logout`` のURLを登録してください。
    IdPがAssertion Consumer ServiceにPOSTしてくるLogoutResponseは認識されません。
-
-.. list-table::
-   :header-rows: 1
-   :widths: 35 45 20
-
-   * - プロパティ
-     - 説明
-     - デフォルト
-   * - ``saml.session.end_with_idp``
-     - IdPのセッションが終了したら |Fess| のログインも終了する。Assertionの ``SessionNotOnOrAfter`` に ``saml.security.clock_drift`` を加えた時刻に終了します。``false`` で無効
-     - ``true``
-
-.. note::
-   IdPが ``SessionNotOnOrAfter`` を指定しない場合、この設定は働きません。IdPのセッションの上限が短い場合（Keycloakの既定は10時間）、以前より早くログアウトされることがあります。IdP側でログアウトしても、 |Fess| のログインはこの時刻まで続きます。この理由でログインが終了すると、監査ログに理由 ``idp_session_ended`` の ``SESSION_END`` が記録されます（ :doc:`../install/security` を参照）。
 
 暗号化の設定
 ------------
@@ -566,7 +566,6 @@ IdPから返されたSAMLレスポンスは、記録されたIDと対応付け�
     saml.default.groups=user
 
     # セキュリティ設定（本番環境では有効化を推奨）
-    saml.security.want_assertions_signed=true
     # IdPが署名する要素に対して署名を要求する
     # （Responseの場合は saml.security.want_messages_signed=true）
     saml.security.want_assertions_signed=true
@@ -583,7 +582,7 @@ IdPから返されたSAMLレスポンスは、記録されたIDと対応付け�
 - IdP側のACS URLが正しく設定されているか確認してください
 - ``saml.sp.base.url`` の値がIdP側の設定と一致しているか確認してください
 - IdPからのSAMLアサーションはクロスサイトのPOSTで送信されます。``tomcat_config.properties`` の
-  ``tomcat.sameSiteCookies`` が ``lax``（既定値）の場合、ブラウザはセッションCookieを送信しないため、
+  ``tomcat.sameSiteCookies`` が ``lax``\ （既定値）の場合、ブラウザはセッションCookieを送信しないため、
   その場で1回だけログインに失敗します。この場合は ``tomcat.sameSiteCookies = none`` を設定してください
   （``SameSite=None`` はHTTPSが必須です）
 - IdPでのログインに時間がかかった場合、アサーションが戻ってきた時点でAuthnRequestのIDは残っていないため、
@@ -598,7 +597,7 @@ DestinationまたはRecipientの検証に失敗する
 
 署名されたResponseの ``Destination`` と、SubjectConfirmationの ``Recipient`` は、
 |Fess| のAssertion Consumer ServiceのURLである必要があります。このURLは |Fess| に届いたリクエストではなく
-``saml.sp.base.url``（または ``saml.sp.assertion_consumer_service.url``）から導出されるため、
+``saml.sp.base.url``\ （または ``saml.sp.assertion_consumer_service.url``）から導出されるため、
 TLSを終端するリバースプロキシがあっても比較には影響しません。
 
 - ``saml.sp.base.url`` に、スキームとポートを含む外部から見えるURLを設定してください

@@ -58,7 +58,7 @@ Hit Count Display
 Specifies the upper limit for the exact hit count to be counted.
 By default, when there are more than 10,000 hits, the result is displayed as follows:
 
-``Search results for xxxxx: approximately 10,000 or more, 1 - 10 of (4.94 seconds)``
+``Results 1 - 10 of over 10,000 for xxxxx (4.94 seconds)``
 
 Specify a larger value when you need to display exact hit counts exceeding 10,000.
 ::
@@ -371,7 +371,7 @@ The fields can then be used through the search API::
    The type of a field is fixed when the first document that has it is indexed, and the mapping
    API cannot change it afterwards. To change the type of a field that is already indexed, as a
    string or as ``float``, add the definition to ``doc.json`` as in step 2 above, then run Reindex
-   on the :doc:`../admin/maintenance-guide` page with Update Aliases enabled. The documents are
+   on the :doc:`../admin/maintenance-guide` page with Replace Aliases enabled. The documents are
    copied into a new index created from ``doc.json``.
 
 .. note::
@@ -387,7 +387,7 @@ Similar Document Collapsing (collapse)
 
 Settings for the collapse feature that folds the documents of a group into one hit.
 What the results are collapsed by is chosen under "Collapse Duplicate Results" in [System > General] of the admin console (see :doc:`../admin/general-guide`):
-``minhash`` folds similar (near-duplicate) documents using the ``content_minhash_bits`` field, ``host`` folds the documents of one host, and ``site`` folds the documents of one site.
+``minhash`` folds similar (near-duplicate) documents using the ``content_minhash_bits`` field and ``host`` folds the documents of one host.
 ``query.collapse.inner.hits.name`` is the prefix of the response keys of a collapsed hit (default ``collapsed_docs``): a hit that stands for more than one document carries ``collapsed_docs_count`` and ``collapsed_docs_group``,
 ``query.collapse.inner.hits.size`` is the number of documents to retrieve per group (``0`` means none are retrieved),
 ``query.collapse.inner.hits.sorts`` is the sort condition for retrieving those documents, and

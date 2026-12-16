@@ -59,7 +59,7 @@ Filters search results by label. You can also select multiple labels. This optio
 Last Modified
 :::::::::::::
 
-Filters search results by the document's modification date and time. You can choose from Anytime, Past 24 hours, Past week, Past month, and Past year.
+Filters search results by the document's modification date and time. You can choose from Anytime, Within 24 hours, Within a week, Within a month, and Within a year.
 
 File Type
 :::::::::

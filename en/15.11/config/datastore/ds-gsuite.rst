@@ -401,6 +401,28 @@ Available Fields
      - File size (bytes)
    * - ``file.roles``
      - Access permissions
+   * - ``file.web_content_link``
+     - Download link
+   * - ``file.id``
+     - Google Drive file ID
+   * - ``file.file_extension``
+     - File extension
+   * - ``file.original_filename``
+     - File name at upload time
+   * - ``file.md5_checksum``
+     - MD5 checksum
+   * - ``file.owners``
+     - File owners
+   * - ``file.parents``
+     - Parent folder IDs
+   * - ``file.shared``
+     - Whether the file is shared
+   * - ``file.version``
+     - File version number
+   * - ``file.icon_link``
+     - File type icon URL
+   * - ``file.kind``
+     - Resource kind (``drive#file``)
 
 .. note::
 
@@ -408,6 +430,7 @@ Available Fields
    requested reads null in the script. Set ``fields=*`` to request every field, as in
    previous versions.
 
+Many more fields are available besides the above.
 For details, see the `Google Drive Files API <https://developers.google.com/drive/api/v3/reference/files>`_.
 
 Text Extraction of Native Google Types
@@ -668,18 +691,30 @@ Script:
 Crawl Only Specific File Types
 ------------------------------
 
-Google Docs only:
+To crawl only Google Docs, use the ``supported_mimetypes`` parameter.
+
+Parameters:
 
 ::
 
-    if (file.mimetype == "application/vnd.google-apps.document") {
-        title=file.name
-        content=file.description + "\n" + file.contents
-        mimetype=file.mimetype
-        created=file.created_time
-        last_modified=file.modified_time
-        url=file.web_view_link
-    }
+    private_key=-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQE...\n-----END PRIVATE KEY-----\n
+    private_key_id=46812a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p8q9r
+    client_email=fess-crawler@your-project-123456.iam.gserviceaccount.com
+    crawl_target=shared_drives
+    impersonate_user=admin@example.com
+    supported_mimetypes=application/vnd\.google-apps\.document
+
+Script:
+
+::
+
+    title=file.name
+    content=file.description + "\n" + file.contents
+    mimetype=file.mimetype
+    created=file.created_time
+    last_modified=file.modified_time
+    url=file.web_view_link
+    filename=file.name
 
 Troubleshooting
 ===============

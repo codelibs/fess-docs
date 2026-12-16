@@ -22,7 +22,7 @@ Veuillez sauvegarder les données nécessaires :
 
 1. **Données de configuration**
 
-   Téléchargez depuis « Système » → « Sauvegarde » dans l'écran d'administration.
+   Téléchargez depuis « Informations système » → « Sauvegarde » dans l'écran d'administration.
    Cette opération permet d'exporter en bloc les différents paramètres (y compris la configuration d'exploration), les journaux de recherche, etc.
 
 2. **Fichiers de configuration personnalisés**

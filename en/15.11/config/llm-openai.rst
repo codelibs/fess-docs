@@ -83,13 +83,13 @@ Basic Configuration
 
 Configuration items are divided into the following two files based on their purpose.
 
-- ``app/WEB-INF/conf/fess_config.properties`` - |Fess| core settings and LLM provider-specific settings
+- ``app/WEB-INF/classes/fess_config.properties`` - |Fess| core settings and LLM provider-specific settings
 - ``system.properties`` (Administration > System > General) - LLM provider selection (``rag.llm.name`` only)
 
 Minimal Configuration
 ---------------------
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -100,7 +100,7 @@ Minimal Configuration
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Model to use
-    rag.llm.openai.model=gpt-5-mini
+    rag.llm.openai.model=gpt-6-luna
 
 ``system.properties`` (also configurable from Administration > System > General):
 
@@ -112,7 +112,7 @@ Minimal Configuration
 Recommended Configuration (Production)
 ---------------------------------------
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -164,7 +164,7 @@ All configuration options available for the OpenAI client. All settings except `
      - fess_config.properties
    * - ``rag.llm.openai.model``
      - Model name to use
-     - ``gpt-5-mini``
+     - ``gpt-6-luna``
      - fess_config.properties
    * - ``rag.llm.openai.api.url``
      - API base URL
@@ -481,7 +481,7 @@ Notes:
 - ``FESS_PLUGINS=fess-llm-openai:15.11.0`` makes the container's ``run.sh`` download and install the plugin into ``app/WEB-INF/plugin/`` automatically
 - ``-Dfess.config.rag.chat.enabled=true`` enables AI mode
 - The ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` environment variable sets the API key, ``-Dfess.config.rag.llm.openai.model=...`` selects the model
-- ``-Dfess.system.rag.llm.name=openai`` only acts as the initial default before a value is persisted in OpenSearch. After startup you can also change it from Administration > System > General (RAG section)
+- ``-Dfess.system.rag.llm.name=openai`` only acts as the initial default before a value is persisted in OpenSearch. After startup you can also change it from Administration > System > General (AI Search section)
 
 If outbound Internet access goes through a proxy, configure |Fess|'s ``http.proxy.*`` settings via ``FESS_JAVA_OPTS`` (see "Using HTTP Proxy" below).
 

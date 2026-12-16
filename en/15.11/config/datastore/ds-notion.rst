@@ -234,7 +234,7 @@ Error Handling
 - The crawl aborts only on HTTP ``401`` (the token cannot authenticate) or on a ``429`` response that names ``public_api_request_blocked`` (Notion's rate limiter is blocking the integration).
   The crawl also aborts if Notion's search fails while neither ``root_page_ids`` nor ``database_ids`` is set, because there is nothing to start from.
 - Any other failure is handled per document: a ``404`` or ``403`` for one page, database, comment thread or block, or running out of ``max_retry_count`` on one request, is logged and skipped, and the crawl continues.
-- Every per-document failure is recorded under "Crawler" -> "Failure URL" with the URL of that document (the Notion URL of a page, ``<page URL>#<block ID>`` for an attachment).
+- Every per-document failure is recorded under "System Info" -> "Failure URL" with the URL of that document (the Notion URL of a page, ``<page URL>#<block ID>`` for an attachment).
   The signed download URL of an attachment is never recorded or logged.
 - With ``keep_expires_docs=false`` in the parameters, documents of the data store that were not re-indexed in a crawl are deleted at the end of it, and that includes a crawl that aborts.
   By default the documents carry an expiration and stay in the index until it passes.
@@ -308,7 +308,7 @@ Pages are missing from the index
 1. Verify that the integration has been shared with the page or database
 2. If you rely on discovery, set ``root_page_ids`` or ``database_ids`` explicitly, because Notion's search is not guaranteed to be exhaustive
 3. Check ``include_pattern`` and ``exclude_pattern``
-4. Check "Crawler" -> "Failure URL" for documents that failed individually
+4. Check "System Info" -> "Failure URL" for documents that failed individually
 
 Comments are not indexed
 ------------------------

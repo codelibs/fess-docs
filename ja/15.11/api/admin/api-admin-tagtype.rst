@@ -13,7 +13,7 @@ TagType APIは、|Fess| のユーザーのタグ（ログインしたユーザ�
 
 認証方法やレスポンスの共通仕様（``status`` コード、``version`` フィールド、エラー形式、
 HTTPステータスコードなど）については :doc:`api-admin-overview` を参照してください。
-本APIにアクセスするには、管理API権限（``admin-api``）を持つアクセストークンを
+本APIにアクセスするには、管理API権限（``{role}admin-api`` 、内部的には ``Radmin-api`` として保存されます）を持つアクセストークンを
 ``Authorization: Bearer <アクセストークン>`` ヘッダーで指定する必要があります。
 
 本APIの JSON のフィールド名はスネークケース（ ``sort_order`` 、 ``virtual_host`` 、 ``seq_no`` 、 ``primary_term`` など）です。

@@ -347,23 +347,25 @@ The HTTP status codes that are actually returned are as follows.
    * - Code
      - Description
    * - 200
-     - Normal response. In addition to success (``status: 0``), most errors are also returned
-       with this code. For example, when the access token is missing or invalid, or when
-       permissions are insufficient, ``status: 3`` is returned, and a system error returns
-       ``status: 2``; both are returned with HTTP ``200``.
+     - Normal response. In addition to success (``status: 0``), some errors are also returned
+       with this code. For example, a system error returns ``status: 2`` with HTTP ``200``.
    * - 400
      - A request parameter validation error. The ``status`` in the response body is ``1``.
        Attempting to retrieve a non-existent resource is also returned with this code.
    * - 401
-     - When an exception related to login authentication occurs. The ``status`` in the response
-       body is ``3``. Note that when the access token is missing or invalid, ``status: 3`` is
-       returned with HTTP ``200``, not this code.
+     - When the access token is missing or invalid, or the token does not have the permission
+       of ``api.admin.access.permissions``. The ``status`` in the response body is ``3``.
+       It is also returned when an exception related to login authentication occurs.
+   * - 404
+     - The API works only with the CodeLibs plugins of the search engine (the dictionary APIs,
+       and Reload of :doc:`api-admin-maintenance`) and the search engine runs without them.
+       The ``status`` in the response body is ``9``.
 
 .. note::
 
-   The Admin API does not return HTTP status codes such as ``403``, ``404``, or ``500``.
-   Insufficient permissions and the non-existence of a resource are also indicated by the
-   ``status`` contained in the response body of an HTTP ``200`` or ``400`` response.
+   The Admin API does not return HTTP status codes such as ``403`` or ``500``.
+   Insufficient permissions are returned as ``401``, and the non-existence of a resource is
+   returned as ``400``.
 
 Available APIs
 ==============
@@ -391,7 +393,7 @@ Crawl Configuration
    In addition, the following resources related to authentication information and crawl control are also
    provided as APIs (individual pages are not yet available): ``webauth`` (Web authentication),
    ``fileauth`` (File authentication), ``reqheader`` (Request headers), ``pathmap`` (Path mapping),
-   ``duplicatehost`` (Duplicate host), ``searchlist`` (search/document list operations).
+   ``duplicatehost`` (Duplicate host).
 
 Index Management
 ----------------
@@ -409,7 +411,7 @@ Index Management
    * - :doc:`api-admin-failureurl`
      - Failure URL management
    * - :doc:`api-admin-backup`
-     - Backup/Restore
+     - Backup (reference and download only)
    * - :doc:`api-admin-maintenance`
      - Maintenance operations
 

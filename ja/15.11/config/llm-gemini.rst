@@ -25,7 +25,7 @@ Geminiを使用することで、Googleの最新AI技術を活用した高品質
 
 Geminiで利用可能な主なモデル:
 
-- ``gemini-3.1-flash-lite-preview`` - 軽量・低コストの高速モデル（デフォルト）
+- ``gemini-3.5-flash-lite`` - 軽量・低コストの高速モデル（デフォルト）
 - ``gemini-3-flash-preview`` - 標準のFlashモデル
 - ``gemini-3.1-pro`` / ``gemini-3-pro`` - 高推論モデル
 - ``gemini-2.5-flash`` - 安定版の高速モデル
@@ -85,7 +85,7 @@ LLMプロバイダーの選択（ ``rag.llm.name`` ）は管理画面または `
 fess_config.propertiesの設定
 ----------------------------
 
-``app/WEB-INF/conf/fess_config.properties`` にAI検索モード機能の有効化設定を追加します。
+``app/WEB-INF/classes/fess_config.properties`` にAI検索モード機能の有効化設定を追加します。
 
 ::
 
@@ -107,7 +107,7 @@ LLMプロバイダー名（ ``rag.llm.name`` ）は管理画面（管理画面 >
     # LLMプロバイダーをGeminiに設定
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -118,7 +118,7 @@ LLMプロバイダー名（ ``rag.llm.name`` ）は管理画面（管理画面 >
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 使用するモデル
-    rag.llm.gemini.model=gemini-3.1-flash-lite-preview
+    rag.llm.gemini.model=gemini-3.5-flash-lite
 
 推奨構成（本番環境）
 ~~~~~~~~~~~~~~~~~~~~
@@ -130,7 +130,7 @@ LLMプロバイダー名（ ``rag.llm.name`` ）は管理画面（管理画面 >
     # LLMプロバイダーをGeminiに設定
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -166,7 +166,7 @@ Geminiクライアントで使用可能なすべての設定項目です。 ``ra
      - ``""``
    * - ``rag.llm.gemini.model``
      - 使用するモデル名
-     - ``gemini-3.1-flash-lite-preview``
+     - ``gemini-3.5-flash-lite``
    * - ``rag.llm.gemini.api.url``
      - APIのベースURL
      - ``https://generativelanguage.googleapis.com/v1beta``
@@ -434,7 +434,7 @@ Docker環境
 - ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` で ``run.sh`` がプラグイン JAR を自動取得して ``app/WEB-INF/plugin/`` に配置します
 - ``-Dfess.config.rag.chat.enabled=true`` で AI検索モードを有効化
 - ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` 環境変数で API キー、 ``-Dfess.config.rag.llm.gemini.model=...`` でモデルを指定
-- ``-Dfess.system.rag.llm.name=gemini`` は OpenSearch にまだ値が書き込まれていない初回起動時にデフォルトとして効きます。起動後は管理画面「システム > 全般」の RAG セクションでも変更できます
+- ``-Dfess.system.rag.llm.name=gemini`` は OpenSearch にまだ値が書き込まれていない初回起動時にデフォルトとして効きます。起動後は管理画面「システム > 全般」のAI検索セクションでも変更できます
 
 Proxy 経由でインターネットに接続する場合は、 |Fess| の ``http.proxy.*`` 設定を ``FESS_JAVA_OPTS`` 経由で指定してください（後述の「HTTPプロキシ経由の利用」を参照）。
 
@@ -505,7 +505,7 @@ Vertex AIを使用する場合は、APIエンドポイントと認証方法が�
      - 速度
      - 品質
      - 用途
-   * - ``gemini-3.1-flash-lite-preview``
+   * - ``gemini-3.5-flash-lite``
      - 高速
      - 高
      - 軽量・低コスト（デフォルト、 ``thinkingLevel=MINIMAL`` 対応）

@@ -83,7 +83,7 @@ OpenAI連携機能はプラグインとして提供されています。使用�
 
 設定項目は用途に応じて以下の2つのファイルに分かれています。
 
-- ``app/WEB-INF/conf/fess_config.properties`` - |Fess| 本体の設定およびLLMプロバイダー固有の設定
+- ``app/WEB-INF/classes/fess_config.properties`` - |Fess| 本体の設定およびLLMプロバイダー固有の設定
 - ``system.properties`` / 管理画面（管理画面 > システム > 全般） - ``rag.llm.name`` の設定のみ
 
 最小構成
@@ -96,7 +96,7 @@ OpenAI連携機能はプラグインとして提供されています。使用�
     # LLMプロバイダーをOpenAIに設定
     rag.llm.name=openai
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -107,7 +107,7 @@ OpenAI連携機能はプラグインとして提供されています。使用�
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # 使用するモデル
-    rag.llm.openai.model=gpt-5-mini
+    rag.llm.openai.model=gpt-6-luna
 
 推奨構成（本番環境）
 --------------------
@@ -119,7 +119,7 @@ OpenAI連携機能はプラグインとして提供されています。使用�
     # LLMプロバイダー設定
     rag.llm.name=openai
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -164,7 +164,7 @@ OpenAIクライアントで使用可能なすべての設定項目です。 ``ra
      - fess_config.properties
    * - ``rag.llm.openai.model``
      - 使用するモデル名
-     - ``gpt-5-mini``
+     - ``gpt-6-luna``
      - fess_config.properties
    * - ``rag.llm.openai.api.url``
      - APIのベースURL
@@ -480,7 +480,7 @@ Docker環境
 - ``FESS_PLUGINS=fess-llm-openai:15.11.0`` で ``run.sh`` がプラグイン JAR を自動取得して ``app/WEB-INF/plugin/`` に配置します
 - ``-Dfess.config.rag.chat.enabled=true`` で AI検索モードを有効化
 - ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 環境変数で API キー、 ``-Dfess.config.rag.llm.openai.model=...`` でモデルを指定
-- ``-Dfess.system.rag.llm.name=openai`` は OpenSearch にまだ値が書き込まれていない初回起動時にデフォルトとして効きます。起動後は管理画面「システム > 全般」の RAG セクションでも変更できます
+- ``-Dfess.system.rag.llm.name=openai`` は OpenSearch にまだ値が書き込まれていない初回起動時にデフォルトとして効きます。起動後は管理画面「システム > 全般」のAI検索セクションでも変更できます
 
 Proxy 経由でインターネットに接続する場合は、 |Fess| の ``http.proxy.*`` 設定を ``FESS_JAVA_OPTS`` 経由で指定してください（後述の「HTTPプロキシ経由の利用」を参照）。
 

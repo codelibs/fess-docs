@@ -1,6 +1,6 @@
-========================
+=========================
 Port and Network Settings
-========================
+=========================
 
 Overview
 ========
@@ -422,6 +422,7 @@ In cloud environments such as AWS, GCP, and Azure, open the appropriate ports
 using security groups or network ACLs.
 
 Recommended settings:
+
 - Inbound: Ports 80/443 (via HTTP reverse proxy)
 - Restrict port 8080 to internal access only
 - Restrict OpenSearch ports 9200/9300 to internal access only

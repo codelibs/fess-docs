@@ -67,19 +67,19 @@ To open the object list page shown below, click [System > Storage] in the left m
 
 
 Name
-::::
+~~~~
 
 The file name of the object.
 
 
 Size
-::::
+~~~~
 
 The size of the object.
 
 
 Last Modified
-:::::::::::::
+~~~~~~~~~~~~~
 
 The last modified date and time of the object.
 

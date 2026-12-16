@@ -85,7 +85,7 @@ La habilitación de la funcionalidad de modo de búsqueda IA y la configuración
 Configuración de fess_config.properties
 ----------------------------------------
 
-Agregue la configuración de habilitación de la funcionalidad de modo de búsqueda IA en ``app/WEB-INF/conf/fess_config.properties``.
+Agregue la configuración de habilitación de la funcionalidad de modo de búsqueda IA en ``app/WEB-INF/classes/fess_config.properties``.
 
 ::
 
@@ -107,7 +107,7 @@ Configuración mínima
     # Configurar el proveedor LLM como Gemini
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -130,7 +130,7 @@ Configuración recomendada (entorno de producción)
     # Configurar el proveedor LLM como Gemini
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 

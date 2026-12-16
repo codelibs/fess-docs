@@ -11,7 +11,7 @@ and can be used for label-based filtering on the search screen.
 
 For common specifications regarding authentication, responses (``status`` codes, ``version`` field,
 error format, HTTP status codes, etc.), refer to :doc:`api-admin-overview`.
-To access this API, you must provide an access token with admin API permission (``admin-api``)
+To access this API, you must provide an access token with the admin API permission (``{role}admin-api``, stored as ``Radmin-api``)
 in the ``Authorization: Bearer <access_token>`` header.
 
 Base URL

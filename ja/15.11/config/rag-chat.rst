@@ -33,7 +33,7 @@ AI検索モードは、専用のベクトルインデックスではなく |Fess
 ストリーミングフローでは、追加のLLM呼び出しにより **検索結果を評価** し、関連性があると判断されたドキュメントのみを回答生成前に残します。
 
 AI検索モードの仕組み
-================
+====================
 
 AI検索モードは以下の多段階フローで動作します。
 
@@ -56,7 +56,7 @@ AI検索モード機能の設定は、コア設定とプロバイダー設定の
 ----------------------------------
 
 AI検索モード機能を有効にするための基本設定です。
-``app/WEB-INF/conf/fess_config.properties`` に設定します。
+``app/WEB-INF/classes/fess_config.properties`` に設定します。
 
 ::
 
@@ -279,12 +279,13 @@ LLMプロバイダーの詳細設定については、以下を参照してく�
 プロンプトのカスタマイズ
 -------------------------
 
-システムプロンプトをカスタマイズするには、プラグインJAR内の ``fess_llm++.xml`` を
-オーバーライドします。
+システムプロンプトをカスタマイズするには、プラグインのコンポーネントを再定義します。
 
 1. 使用しているプラグインのJARファイルから ``fess_llm++.xml`` を取得
-2. 必要な変更を加える
-3. ``app/WEB-INF/`` 以下の適切な場所に配置してオーバーライド
+2. 必要な変更を加えたコンポーネント定義全体を、 ``app/WEB-INF/classes/`` に ``fess_llm+<コンポーネント名>.xml`` （例: ``fess_llm+openaiLlmClient.xml`` ）として作成
+3. ``fess_llm++.xml`` 自体のコピーを ``app/WEB-INF/classes/`` に置かない。コンポーネントが二重に登録され、 |Fess| が起動しなくなります
+
+詳細は :doc:`llm-overview` を参照してください。
 
 各プロンプトタイプ（意図解析、評価、生成）ごとに異なるシステムプロンプトが
 定義されており、用途に応じた最適化が行われています。
@@ -597,7 +598,7 @@ AI要約を有効にする
 ------------------
 
 1. LLM プロバイダーの ``fess-llm-*`` プラグインをインストールし、 ``rag.llm.name`` で選択します（ :doc:`llm-overview` を参照）。
-2. ``app/WEB-INF/conf/fess_config.properties`` に次を設定して、 |Fess| を再起動します（Docker では、 ``FESS_JAVA_OPTS`` に ``-Dfess.config.rag.summary.enabled=true`` を入れるか、環境変数 ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true`` を設定します）。
+2. ``app/WEB-INF/classes/fess_config.properties`` に次を設定して、 |Fess| を再起動します（Docker では、 ``FESS_JAVA_OPTS`` に ``-Dfess.config.rag.summary.enabled=true`` を入れるか、環境変数 ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true`` を設定します）。
 
    ::
 
@@ -677,7 +678,7 @@ AI検索モードボタンが検索画面に表示されない
 1. ``rag.chat.enabled=true`` が設定されているか
 
    - Docker の場合: ``FESS_JAVA_OPTS`` に ``-Dfess.config.rag.chat.enabled=true`` が含まれているか
-   - パッケージインストールの場合: ``app/WEB-INF/conf/fess_config.properties`` に記述されているか
+   - パッケージインストールの場合: ``app/WEB-INF/classes/fess_config.properties`` に記述されているか
 
 2. 対応する ``fess-llm-*`` プラグインがインストールされているか
 
@@ -688,7 +689,7 @@ AI検索モードボタンが検索画面に表示されない
 3. ``rag.llm.name`` の値がインストール済みプラグインと一致しているか
 
    - 既定値は ``ollama`` です。Geminiプラグインだけを入れている場合などは、明示的に ``gemini`` （または ``openai``）に変更する必要があります
-   - 設定方法 (a): 管理画面 > システム > 全般 の RAG セクションで ``rag.llm.name`` を編集して保存
+   - 設定方法 (a): 管理画面 > システム > 全般 のAI検索セクションで ``rag.llm.name`` を編集して保存
    - 設定方法 (b): 起動時の ``FESS_JAVA_OPTS`` に ``-Dfess.system.rag.llm.name=gemini`` を含める（OpenSearch にまだ値が保存されていない初回のみデフォルトとして効きます）
 
 4. 起動ログに ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` のような WARN が継続して出ていないか
@@ -747,7 +748,7 @@ AI検索モードが有効にならない
 
 **確認事項**:
 
-1. クライアント側でsessionIdが正しく送信されているか
+1. クライアント側でsession_idが正しく送信されているか
 2. ``rag.chat.session.timeout.minutes`` の設定
 3. セッションストレージの容量
 

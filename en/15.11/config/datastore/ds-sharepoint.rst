@@ -242,8 +242,9 @@ may be set. See `Authentication`_ below.
      - Description
    * - ``include_pattern``
      - No
-     - Regex an item's value must match to be crawled. See the note under this table for what
-       value that is
+     - Regex an item's value must match to be crawled. Note that the value compared is the
+       server-relative path of the file or list-item attachment (the ``FileRef`` for a list
+       item), not the URL shown in search results
    * - ``exclude_pattern``
      - No
      - Regex that excludes a matching item from being crawled
@@ -403,7 +404,7 @@ Available Fields
    the Box, Google Drive, and Dropbox connectors, which is the actual byte size from each
    service's own file metadata. Do not compare this connector's ``content_length`` against those.
 
-**Dynamic keys: ``val_*``**
+**Dynamic keys:** ``val_*``
 
 Every key of a list item's ``FieldValuesAsText`` (the raw field-value map SharePoint returns for
 that item, including OData metadata keys such as ``odata.metadata``) is exposed under two names:
@@ -457,32 +458,32 @@ outside that is not supported.
     auth.kerberos.krb5_conf={Path to a krb5.conf. Applied only when java.security.krb5.conf is not already set.}
     auth.kerberos.debug={true or false. Krb5LoginModule debug output. Default is false.}
 
-- **``krb5.conf`` belongs in ``jvm.crawler.options``**, as
+- ``krb5.conf`` **belongs in** ``jvm.crawler.options``, as
   ``-Djava.security.krb5.conf=/path/to/krb5.conf``. Data-store crawling runs in the crawler
   **child process**, so setting this anywhere that only affects the webapp has no effect, and a
   webapp restart does not pick up a change - the crawl job has to run again. ``auth.kerberos.krb5_conf``
   is a convenience for when nothing has set the property yet: it **never overwrites an
   already-set value**, since the property is JVM-global and one crawler JVM runs every data
   config in a crawl job. When it declines to overwrite, it logs a warning naming both paths.
-- **Put ``udp_preference_limit = 1`` in ``krb5.conf``'s ``[libdefaults]``.** Without it, the JDK
+- **Put** ``udp_preference_limit = 1`` **in** ``krb5.conf``\ **'s** ``[libdefaults]``. Without it, the JDK
   tries UDP first, and when the KDC does not answer (unreachable, a firewall dropping UDP 88, or a
   reply larger than the datagram size), it retries three times at thirty seconds each before
   falling back to TCP. A crawl that looks hung for about a minute and a half per authentication,
   with nothing in the log, is usually this.
-- **Always write the principal as ``user@REALM``.** ``default_realm`` is JVM-global, and several
+- **Always write the principal as** ``user@REALM``. ``default_realm`` is JVM-global, and several
   SharePoint farms in different realms may have to share one ``krb5.conf``, so a bare ``user``
   resolves against whichever realm that file happens to name.
-- **``auth.kerberos.use_canonical_hostname`` defaults to ``false``**, deliberately unlike Apache
+- ``auth.kerberos.use_canonical_hostname`` **defaults to** ``false``, deliberately unlike Apache
   HttpClient's own default. With it on, the target host is put through reverse DNS before the
   service principal name is built, which under alternate access mappings or behind a load
   balancer can produce a name no SPN is registered for - and the resulting failure says nothing
   about DNS. Turn it on only if the SPN really is registered against the canonical name.
-- **IIS Extended Protection set to ``tokenChecking=Require`` cannot work.** Neither Apache
+- **IIS Extended Protection set to** ``tokenChecking=Require`` **cannot work.** Neither Apache
   HttpClient 4.5 nor 5.x supports channel binding. IIS defaults this to ``None``, so it is usually
   not hit, and there is no workaround when it is.
 - **The ticket is obtained once, when the crawl's HTTP client is built, and is never renewed.** A
   crawl that runs longer than the ticket lifetime starts failing to authenticate partway through.
-- **``auth.kerberos.password`` is stored and displayed in clear text**, exactly like
+- ``auth.kerberos.password`` **is stored and displayed in clear text**, exactly like
   ``auth.ntlm.password``. Fess has no masking mechanism for data-store handler parameters; the
   data config edit screen renders them as a plain text area. Prefer ``auth.kerberos.keytab``, and
   give the keytab file restrictive permissions.
@@ -511,7 +512,7 @@ Only ``auth.oauth.client_id``'s presence is checked before OAuth is wired up; ``
 ``tenant``, and ``realm`` are read unconditionally and can silently be blank if omitted, which
 breaks token acquisition with no dedicated validation message.
 
-**``sp.version=2013`` and OAuth have never worked together.** Every SharePoint 2013 API call this
+``sp.version=2013`` **and OAuth have never worked together.** Every SharePoint 2013 API call this
 connector makes goes through the XML/Atom client, and no code path in that client attaches an
 OAuth token to a request - so with both set, every request is sent unauthenticated. The crawl logs
 a warning saying exactly this and naming ``auth.ntlm.*`` as the alternative; it does not fail the
@@ -605,7 +606,7 @@ The HTTP connection pool is sized to match. Apache HttpClient allows only 2 conn
 by default, and a whole crawl is a single route: without raising it, every thread past the second
 would spend the crawl waiting for a connection rather than making requests.
 
-**``readInterval`` still paces document hand-off, one document per interval, whatever it is set
+``readInterval`` **still paces document hand-off, one document per interval, whatever it is set
 to.** Threads make the crawl discover and fetch faster; they do not make documents reach the
 indexer faster. That is deliberate: dividing an operator's configured interval by the thread count
 would multiply exactly the load they configured that interval to limit. A worker that finishes a
@@ -634,12 +635,13 @@ Two things put a ceiling on what more threads actually buy:
 **A 503 response** is retried the same as any other error, up to ``retry_limit``, but with an
 increasing wait before each retry: 2 seconds, then 4, then 8, doubling up to a 30-second cap, each
 randomized to 70-129% of that value. A crawl target that keeps returning 503 pays this wait before
-every retry it actually gets, but not after its last one.
+every retry it actually gets, but not after its last one - it does not needlessly delay a target
+that is going to be given up on anyway once ``retry_limit`` is reached.
 
 **Every response** - successful or not, including a page of a listing the crawl is about to
 discard - is inspected for the ``X-SharePointHealthScore`` response header (0 idle to 10 very
 busy). A score of 9 or above makes the crawl wait before doing anything else: score 9 waits about
-2 seconds, score 10 about 4 seconds, and so on, doubling for each point past 9. **This adds up
+2 seconds, the same as the first 503 retry above, score 10 about 4 seconds, and so on, doubling for each point past 9. **This adds up
 across the whole crawl, with no aggregate cap**: a farm sitting at health score 9 under sustained
 load adds roughly 2 seconds to *every single request* this connector makes - including every page
 of every folder and list listing - which can turn a crawl that would otherwise take hours into one
@@ -763,12 +765,12 @@ Limitations
   every list, folder, and file it is configured to reach. ``delete_old_docs`` only controls
   whether documents the current full crawl did not see again are deleted afterwards; that is
   post-hoc cleanup, not incremental fetching.
-- **``%`` and ``#`` in file/folder names** are supported on the default (non-``2013``) code path.
+- ``%`` **and** ``#`` **in file/folder names** are supported on the default (non-``2013``) code path.
   Only SharePoint Server 2019 and Subscription Edition accept those two characters in a name at
   all; 2016 explicitly still rejects them, and so does 2013. The default code path reaches such a
   file through the ``...ByServerRelativePath(decodedUrl=...)`` endpoints, which take the decoded
   path, and the crawl escapes both characters in the link it indexes the file under.
-  **``sp.version=2013`` cannot reach such a file**, because it uses the older
+  ``sp.version=2013`` **cannot reach such a file**, because it uses the older
   ``...ByServerRelativeUrl(...)`` endpoints, which read their argument as an already-encoded URL.
   That is a deliberate limit rather than a gap - a SharePoint 2013 farm cannot hold such a name in
   the first place - so it only matters if ``sp.version=2013`` is pointed at a 2019 or Subscription
@@ -777,7 +779,7 @@ Limitations
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2019>`__
   and `File names - expanded support for special characters
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2016>`__.
-- **IIS Extended Protection ``tokenChecking=Require`` cannot be supported.** Neither Apache
+- **IIS Extended Protection** ``tokenChecking=Require`` **cannot be supported.** Neither Apache
   HttpClient 4.5 nor 5.x implements channel binding, which Extended Protection at ``Require``
   depends on. IIS defaults this setting to ``None``, so most farms are unaffected, and there is no
   workaround for a farm where it is set to ``Require``.
@@ -786,11 +788,11 @@ Limitations
   data-store handler parameters, and the data config edit screen renders them in a plain text
   area. Prefer ``auth.kerberos.keytab`` over ``auth.kerberos.password`` where Kerberos is
   available, and give the keytab file restrictive permissions.
-- **``sp.version=2013`` and OAuth have never worked together.** Every SharePoint 2013 API call
+- ``sp.version=2013`` **and OAuth have never worked together.** Every SharePoint 2013 API call
   goes through the XML/Atom client, and no code path in that client attaches an OAuth token to a
   request, so with both set every request is sent unauthenticated. Use ``auth.ntlm.*`` for
   SharePoint 2013.
-- **Managed paths other than ``/sites/`` and the one set via ``site.path`` are still not
+- **Managed paths other than** ``/sites/`` **and the one set via** ``site.path`` **are still not
   discovered on their own.** ``site.crawl_subsites`` recurses only from the root site you
   configure, and ``site.path`` reaches exactly the one managed path you set, not every managed
   path on the farm.

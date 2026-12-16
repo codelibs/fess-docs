@@ -53,7 +53,7 @@ Configuración del núcleo (fess_config.properties)
 --------------------------------------------------
 
 Configuración básica para habilitar la funcionalidad de modo de búsqueda IA.
-Se configura en ``app/WEB-INF/conf/fess_config.properties``.
+Se configura en ``app/WEB-INF/classes/fess_config.properties``.
 
 ::
 
@@ -593,7 +593,7 @@ Habilitar el resumen con IA
 ---------------------------
 
 1. Instale el plugin ``fess-llm-*`` del proveedor de LLM y selecciónelo con ``rag.llm.name`` (consulte :doc:`llm-overview`).
-2. Establezca lo siguiente en ``app/WEB-INF/conf/fess_config.properties`` (en Docker, ``-Dfess.config.rag.summary.enabled=true`` en ``FESS_JAVA_OPTS`` o la variable de entorno ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true``) y reinicie |Fess|.
+2. Establezca lo siguiente en ``app/WEB-INF/classes/fess_config.properties`` (en Docker, ``-Dfess.config.rag.summary.enabled=true`` en ``FESS_JAVA_OPTS`` o la variable de entorno ``FESS_CONFIG_RAG_SUMMARY_ENABLED=true``) y reinicie |Fess|.
 
    ::
 
@@ -674,7 +674,7 @@ de búsqueda y al acceder a ``/chat`` se redirige a la página principal.
 1. ¿Está ``rag.chat.enabled=true`` configurado?
 
    - Docker: ¿``-Dfess.config.rag.chat.enabled=true`` está incluido en ``FESS_JAVA_OPTS``?
-   - Instalación por paquete: ¿está escrito en ``app/WEB-INF/conf/fess_config.properties``?
+   - Instalación por paquete: ¿está escrito en ``app/WEB-INF/classes/fess_config.properties``?
 
 2. ¿Está instalado el plugin ``fess-llm-*`` correspondiente?
 

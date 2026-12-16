@@ -91,7 +91,7 @@ Maintenance APIは、管理画面の :doc:`../../admin/maintenance-guide` にあ
    * - フィールド
      - 説明
    * - ``operations[].name``
-     - 操作の名前。``reindex``\ （再インデクシング）、``reload_doc_index``\ （リロード）、``clear_crawler_index``\ （クローラーインデックスの削除）、``reindex_config``\ （設定インデックスの再構築）
+     - 操作の名前。``reindex``\ （再インデクシング、``/reindex``）、``reload_doc_index``\ （リロード、``/reload``）、``clear_crawler_index``\ （クローラーインデックスの削除、``/crawler``）、``reindex_config``\ （設定インデックスの再構築、``/rebuild``）
    * - ``operations[].running``
      - 実行中の場合は ``true``
    * - ``operations[].hostname``

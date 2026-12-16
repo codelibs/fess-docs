@@ -312,7 +312,7 @@ Log4j2による自動ローテーション
     <RollingFile name="AppFile"
                  fileName="${log.file.basedir}/fess.log"
                  filePattern="${log.file.basedir}/fess.log.%d{yyyy-MM-dd}">
-        <PatternLayout pattern="%d{ISO8601} [%t] %-5p %c - %m%n"/>
+        <PatternLayout pattern="%d [%t] %-5p %msg%n"/>
         <Policies>
             <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
         </Policies>
@@ -329,7 +329,7 @@ Log4j2による自動ローテーション
     <RollingFile name="AppFile"
                  fileName="${log.file.basedir}/fess.log"
                  filePattern="${log.file.basedir}/fess.log.%d{yyyy-MM-dd}.gz">
-        <PatternLayout pattern="%d{ISO8601} [%t] %-5p %c - %m%n"/>
+        <PatternLayout pattern="%d [%t] %-5p %msg%n"/>
         <Policies>
             <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
         </Policies>
@@ -687,7 +687,7 @@ JSON形式でログ出力
 
    ::
 
-       <PatternLayout pattern="%d{ISO8601} [%t] %-5p %c - %m%n" charset="UTF-8"/>
+       <PatternLayout pattern="%d [%t] %-5p %msg%n" charset="UTF-8"/>
 
 2. **環境変数の設定**
 

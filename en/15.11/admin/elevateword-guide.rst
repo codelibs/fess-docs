@@ -41,7 +41,7 @@ Reading
 Reading for suggest word.
 
 Permissions
-::::
+:::::::::::
 
 Roles to restrict suggesting.
 If roles are specified, suggest word is displayed in users which has roles.
@@ -91,7 +91,7 @@ Click Upload at the top right of the page to open the upload page, select the CS
 CSV File
 ---------------
 
-The content of downloaded/uploaded CSV file is 5 column.
+The content of downloaded/uploaded CSV file is 5 column. The first line is a header, and the words are written from the second line.
 
 ::
 

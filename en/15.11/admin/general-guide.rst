@@ -58,6 +58,19 @@ System Property
 Configures the system properties of |Fess|.
 Specify in ``key=value`` format, one per line.
 
+Google Analytics 4 Measurement ID
+:::::::::::::::::::::::::::::::::
+
+Specifies the Google Analytics 4 measurement ID (``G-XXXXXXXXXX``).
+While an ID is set, the search pages load Google's tag and send search terms and the IDs of clicked documents to Google.
+Leave both this field and the Google Tag Manager Container ID empty to send nothing.
+
+Google Tag Manager Container ID
+:::::::::::::::::::::::::::::::
+
+Specifies the Google Tag Manager container ID (``GTM-XXXXXXX``).
+The same applies as for the Google Analytics 4 Measurement ID: while an ID is set, the search pages load Google's tag.
+
 Default Label Value
 :::::::::::::::::::
 
@@ -173,7 +186,7 @@ Failure URLs that exceed the threshold are excluded from crawl targets, but exce
 Failure Count Threshold
 :::::::::::::::::::::::
 
-If a crawl target document is recorded in failure URLs more times than specified here, it will be excluded from the next crawl.
+If a crawl target document is recorded in failure URLs at least as many times as specified here, it will be excluded from the next crawl.
 
 Logging
 -------
@@ -599,6 +612,7 @@ Notification Mail
 
 Specify the email address to notify when crawling is complete.
 Multiple addresses can be specified separated by commas. A mail server is required to use this feature.
+Click the Send Test Mail button next to the field to send a test mail to the specified addresses. The addresses are also saved when the test mail is sent.
 
 The ``Status`` in the notification mail indicates whether the crawl processing or the registration to the index failed with an exception. A failure to fetch an individual URL is not reflected in ``Status`` (it is ``ok`` even if all URLs fail to be fetched) and is recorded as a failure URL. Check fetch failures in System Info > Failure URL of the admin console.
 
@@ -687,6 +701,34 @@ Credentials Path
 
 Specifies the path to the service account credentials JSON file for GCS.
 
+AI Search
+---------
+
+This section is displayed only when ``rag.chat.enabled`` is ``true`` and an LLM plugin is installed.
+For details of the AI mode, see :doc:`AI Mode Configuration <../config/rag-chat>`.
+
+LLM Provider
+::::::::::::
+
+Selects the LLM provider to use (``rag.llm.name``).
+
+Chat Permissions
+::::::::::::::::
+
+Specifies, separated by commas, the permissions allowed to use the chat, in the same notation as the permissions of a crawl configuration.
+Include the guest role to allow anonymous users. If left empty, all users can use the chat.
+
+Chat Labels
+:::::::::::
+
+Specifies, separated by commas, the label values the chat may retrieve documents from.
+If left empty, every document the user may see is used.
+
+Log Level
+:::::::::
+
+Selects the log level of the LLM-related packages (OFF, ERROR, WARN, INFO, DEBUG, TRACE).
+
 Examples
 ========
 
@@ -704,10 +746,10 @@ LDAP Configuration Example
      - ldap://SERVERNAME:389
      - ldap://SERVERNAME:389
    * - Base DN
-     - cn=Directory Manager
+     - dc=fess,dc=codelibs,dc=org
      - dc=fess,dc=codelibs,dc=org
    * - Bind DN
-     - uid=%s,ou=People,dc=fess,dc=codelibs,dc=org
+     - cn=Directory Manager
      - manager@fess.codelibs.org
    * - User DN
      - uid=%s,ou=People,dc=fess,dc=codelibs,dc=org

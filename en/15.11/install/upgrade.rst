@@ -748,7 +748,7 @@ The AI summary is a new experimental feature of 15.11 and is disabled by default
 Status of LLM errors in the chat API
 ------------------------------------
 
-``POST /api/v2/chat`` answers a failure of the LLM with its own status. Up to 15.10 every such failure was ``500`` ``internal_error``. 15.11 answers ``503`` ``service_unavailable`` when the LLM is rate limited, unreachable, too slow, refuses the credentials, does not have the model or is not available, and ``error.details.error_code`` carries the error code of the LLM. A client that treated ``500`` as the only failure must also handle ``503``. See :doc:`../api/api-chat`.
+``POST /api/v2/chat`` answers a failure of the LLM with a dedicated status. Up to 15.10 every such failure was ``500`` ``internal_error``. 15.11 answers ``503`` ``service_unavailable`` when the LLM is rate limited, unreachable, too slow, refuses the credentials, does not have the model or is not available, and ``error.details.error_code`` carries the error code of the LLM. A client that treated ``500`` as the only failure must also handle ``503``. See :doc:`../api/api-chat`.
 
 .. _upgrade-1511-too-long-search-parameters:
 

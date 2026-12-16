@@ -112,7 +112,7 @@ Minimal Configuration
     # Set LLM provider to Ollama
     rag.llm.name=ollama
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -138,7 +138,7 @@ Recommended Configuration (Production)
     # LLM provider setting
     rag.llm.name=ollama
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -179,7 +179,7 @@ All configuration options available for the Ollama client. All settings except `
      - Response (read) timeout (in milliseconds). A request that runs into it is not retried (see "Retries")
      - ``60000``
    * - ``rag.llm.ollama.availability.check.interval``
-     - Availability check interval (in seconds). Setting a value of ``0`` or lower disables periodic availability checks
+     - Availability check interval (in seconds). A value of ``0`` or lower is ignored and the default is used (the check cannot be disabled with this property)
      - ``60``
    * - ``rag.llm.ollama.max.concurrent.requests``
      - Maximum number of concurrent requests
@@ -535,7 +535,7 @@ Notes:
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` causes the startup script to automatically download the plugin JAR and place it in ``app/WEB-INF/plugin/`` (adjust the version to match your |Fess| version)
 - ``-Dfess.config.rag.chat.enabled=true`` enables AI search mode
 - ``-Dfess.config.rag.llm.ollama.api.url=...`` sets the Ollama server URL (within the Docker Compose network, resolve it by the service name such as ``ollama01``)
-- The default LLM provider (``rag.llm.name``) is ``ollama``, so no explicit setting is needed when using only Ollama. When switching from another provider, add ``-Dfess.system.rag.llm.name=ollama`` to ``FESS_JAVA_OPTS``, or configure it after startup from Administration > System > General in the RAG section
+- The default LLM provider (``rag.llm.name``) is ``ollama``, so no explicit setting is needed when using only Ollama. When switching from another provider, add ``-Dfess.system.rag.llm.name=ollama`` to ``FESS_JAVA_OPTS``, or configure it after startup from Administration > System > General in the AI Search section
 - The ``deploy.resources.reservations.devices`` block enables GPU usage. Remove this block if you do not use a GPU (CPU-only execution)
 
 .. note::

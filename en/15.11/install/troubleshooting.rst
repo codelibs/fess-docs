@@ -226,7 +226,7 @@ Port Conflict
 
 2. Stop the process using the port, or change Fess port number
 
-    For port number changes, see :doc:Port and Network Settings <../config/setup-port-network>.
+    For port number changes, see :doc:`Port and Network Settings <../config/setup-port-network>`.
 
 Connection Issues
 =================
@@ -493,7 +493,7 @@ Cannot Register as Service
 
 **Solution:**
 
-Use third-party tools such as NSSM to register as a Windows service.
+Use the bundled ``bin\service.bat`` to register |Fess| as a Windows service. No third-party tool such as NSSM is required.
 
 For details, refer to :doc:`install-windows`.
 

@@ -161,7 +161,7 @@ This is an example configuration for converting links in HTML from an old server
    * - Configuration Item
      - Value
    * - Regex
-     - ``http://old-server\\.example\\.com/``
+     - ``http://old-server\.example\.com/``
    * - Replacement
      - ``http://new-server.example.com/``
    * - Process Type
@@ -185,7 +185,7 @@ About Regular Expressions
 Regular expressions are written in Java regular expression format.
 
 * Back references (``$1``, ``$2``, etc.) can be used
-* Special characters need to be escaped (e.g., ``.`` → ``\\.``)
+* Special characters need to be escaped (e.g., ``.`` → ``\.``)
 
 About Sort Order
 ----------------

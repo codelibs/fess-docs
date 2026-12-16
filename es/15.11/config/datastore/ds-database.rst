@@ -485,7 +485,7 @@ Falta un parámetro obligatorio. Revise el campo de parámetros.
 Solo Fallan Algunas Filas
 --------------------------
 
-Una fila que falla no detiene el rastreo; queda registrada en "Sistema" -> "URL con Errores".
+Una fila que falla no detiene el rastreo; queda registrada en "Información del sistema" -> "URL de fallo".
 Se usa la URL del documento cuando los scripts la generaron, y
 ``datastore://<id de la configuracion del almacen de datos>/<numero de fila>`` cuando no.
 

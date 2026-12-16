@@ -25,7 +25,7 @@ Supported Models
 
 Main models available with Gemini:
 
-- ``gemini-3.1-flash-lite-preview`` - Lightweight, low-cost fast model (default)
+- ``gemini-3.5-flash-lite`` - Lightweight, low-cost fast model (default)
 - ``gemini-3-flash-preview`` - Standard Flash model
 - ``gemini-3.1-pro`` / ``gemini-3-pro`` - High reasoning models
 - ``gemini-2.5-flash`` - Stable fast model
@@ -85,7 +85,7 @@ The LLM provider (``rag.llm.name``) is selected from the administration screen o
 fess_config.properties Settings
 --------------------------------
 
-Add the AI search mode enable setting to ``app/WEB-INF/conf/fess_config.properties``.
+Add the AI search mode enable setting to ``app/WEB-INF/classes/fess_config.properties``.
 
 ::
 
@@ -107,7 +107,7 @@ Minimal Configuration
     # Set LLM provider to Gemini
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -118,7 +118,7 @@ Minimal Configuration
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Model to use
-    rag.llm.gemini.model=gemini-3.1-flash-lite-preview
+    rag.llm.gemini.model=gemini-3.5-flash-lite
 
 Recommended Configuration (Production)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -130,7 +130,7 @@ Recommended Configuration (Production)
     # Set LLM provider to Gemini
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -166,7 +166,7 @@ All configuration options available for the Gemini client. All settings except `
      - ``""``
    * - ``rag.llm.gemini.model``
      - Model name to use
-     - ``gemini-3.1-flash-lite-preview``
+     - ``gemini-3.5-flash-lite``
    * - ``rag.llm.gemini.api.url``
      - API base URL
      - ``https://generativelanguage.googleapis.com/v1beta``
@@ -433,7 +433,7 @@ Key points:
 - ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` makes ``run.sh`` automatically download and install the plugin JAR into ``app/WEB-INF/plugin/``
 - ``-Dfess.config.rag.chat.enabled=true`` enables AI search mode
 - The ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` environment variable sets the API key; ``-Dfess.config.rag.llm.gemini.model=...`` selects the model
-- ``-Dfess.system.rag.llm.name=gemini`` acts as the initial default when no value has yet been persisted in OpenSearch on first startup. After startup, you can also change it from Administration > System > General (RAG section)
+- ``-Dfess.system.rag.llm.name=gemini`` acts as the initial default when no value has yet been persisted in OpenSearch on first startup. After startup, you can also change it from Administration > System > General (AI Search section)
 
 If outbound Internet access goes through a proxy, configure |Fess|'s ``http.proxy.*`` settings via ``FESS_JAVA_OPTS`` (see "Using HTTP Proxy" below).
 
@@ -504,7 +504,7 @@ Guidelines for selecting models based on intended use.
      - Speed
      - Quality
      - Use Case
-   * - ``gemini-3.1-flash-lite-preview``
+   * - ``gemini-3.5-flash-lite``
      - Fast
      - High
      - Lightweight, low cost (default; supports ``thinkingLevel=MINIMAL``)

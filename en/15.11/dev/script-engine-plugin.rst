@@ -11,38 +11,45 @@ languages to |Fess|.
 Basic Implementation
 ====================
 
-Implement the ``ScriptEngine`` interface:
+Extend ``AbstractScriptEngine``, which implements the ``ScriptEngine`` interface:
 
 .. code-block:: java
 
     package org.codelibs.fess.script.example;
 
-    import org.codelibs.fess.script.ScriptEngine;
     import java.util.Map;
 
-    public class ExampleScriptEngine implements ScriptEngine {
+    import org.codelibs.fess.script.AbstractScriptEngine;
+
+    public class ExampleEngine extends AbstractScriptEngine {
 
         @Override
-        public String getName() {
+        protected String getName() {
             return "example";
         }
 
         @Override
-        public Object evaluate(String script, Map<String, Object> params) {
-            // Script evaluation logic
-            return executeScript(script, params);
+        public Object evaluate(final String template, final Map<String, Object> paramMap) {
+            // Script evaluation logic (replace this with the evaluation of the template)
+            return template;
         }
     }
 
 Registration
 ============
 
-.. code-block:: java
+``AbstractScriptEngine#register()`` adds the engine to the script engine factory under
+the name returned by ``getName()``. Call it as a ``postConstruct`` from a DI definition file
+(``fess_se++.xml``) in the plugin:
 
-    @PostConstruct
-    public void register() {
-        ComponentUtil.getScriptEngineManager().add(this);
-    }
+.. code-block:: xml
+
+    <components>
+        <component name="exampleEngine"
+            class="org.codelibs.fess.script.example.ExampleEngine">
+            <postConstruct name="register"></postConstruct>
+        </component>
+    </components>
 
 Usage Example
 =============

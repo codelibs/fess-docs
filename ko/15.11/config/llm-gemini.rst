@@ -85,7 +85,7 @@ LLM 프로바이더 선택(``rag.llm.name``)은 관리 화면 또는 ``system.pr
 fess_config.properties 설정
 ----------------------------
 
-``app/WEB-INF/conf/fess_config.properties``\ 에 AI 검색 모드 기능 활성화 설정을 추가합니다.
+``app/WEB-INF/classes/fess_config.properties``\ 에 AI 검색 모드 기능 활성화 설정을 추가합니다.
 
 ::
 
@@ -107,7 +107,7 @@ LLM 프로바이더 이름(``rag.llm.name``)은 관리 화면(관리 화면 > �
     # LLM 프로바이더를 Gemini로 설정
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
@@ -130,7 +130,7 @@ LLM 프로바이더 이름(``rag.llm.name``)은 관리 화면(관리 화면 > �
     # LLM 프로바이더를 Gemini로 설정
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 

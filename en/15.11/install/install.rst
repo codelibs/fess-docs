@@ -1,6 +1,6 @@
-============================
+===============================
 Choosing an Installation Method
-============================
+===============================
 
 This page provides an overview of |Fess| installation methods.
 Select the appropriate installation method based on your environment.

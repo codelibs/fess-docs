@@ -235,7 +235,7 @@ Slack および Google Chat の通知も同様の内容がメッセージとし�
      - ログファイルを直接確認
 
 OpenSearch インデックス
-----------------------
+-----------------------
 
 ログ通知機能は、イベントの一時保存に ``fess_log.notification_queue`` インデックスを使用します
 （インデックス名は ``index.log`` の値（デフォルト ``fess_log``）に ``.notification_queue`` を

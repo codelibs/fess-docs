@@ -106,7 +106,7 @@ content to the clipboard.
 Narrowing Down Search Targets
 -------------------------------
 
-Depending on the topic, you can use the "Filter" button at the top of the screen to narrow
+Depending on the theme, you can use the "Filter" button at the top of the screen to narrow
 down the search target by criteria such as label, file type, last modified date, and size.
 This is useful when you want to ask the AI about a specific set of documents only.
 

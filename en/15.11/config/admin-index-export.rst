@@ -205,8 +205,10 @@ Performance Tips
 ----------------
 
 - Adjust ``index.export.scroll.size`` based on document size:
+
   - Smaller documents: larger batch size (200-500)
   - Larger documents: smaller batch size (50-100)
+
 - Schedule exports during low-usage periods
 - Monitor disk I/O during export operations
 

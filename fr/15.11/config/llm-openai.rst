@@ -83,7 +83,7 @@ Configuration de base
 
 Les éléments de configuration sont répartis dans les deux fichiers suivants selon leur usage.
 
-- ``app/WEB-INF/conf/fess_config.properties`` - Configuration principale de |Fess| et configuration spécifique au fournisseur LLM
+- ``app/WEB-INF/classes/fess_config.properties`` - Configuration principale de |Fess| et configuration spécifique au fournisseur LLM
 - ``system.properties`` - Sélection du fournisseur LLM (``rag.llm.name``), à configurer via l'administration (Administration > Système > Général) ou directement dans le fichier
 
 Configuration minimale
@@ -96,7 +96,7 @@ Configuration minimale
     # Définir le fournisseur LLM sur OpenAI
     rag.llm.name=openai
 
-``app/WEB-INF/conf/fess_config.properties`` :
+``app/WEB-INF/classes/fess_config.properties`` :
 
 ::
 
@@ -119,7 +119,7 @@ Configuration recommandée (environnement de production)
     # Configuration du fournisseur LLM
     rag.llm.name=openai
 
-``app/WEB-INF/conf/fess_config.properties`` :
+``app/WEB-INF/classes/fess_config.properties`` :
 
 ::
 

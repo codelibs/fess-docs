@@ -68,19 +68,19 @@ Um die Objektübersichtsseite zu öffnen, klicken Sie im linken Menü auf [Syste
 
 
 Name
-::::
+~~~~
 
 Der Dateiname des Objekts
 
 
 Größe
-:::::
+~~~~~
 
 Die Größe des Objekts
 
 
 Letzte Änderung
-:::::::::::::::
+~~~~~~~~~~~~~~~
 
 Das letzte Änderungsdatum des Objekts
 

@@ -261,7 +261,7 @@ In the "Permissions" tab, select the required permissions:
 - ``files.content.read`` - Read content of files and Paper documents
 - ``sharing.read`` - Read sharing information
 
-**Additional permissions required for team accounts (``basic_plan=false``)**:
+**Additional permissions required for team accounts (**\ ``basic_plan=false``):
 
 - ``members.read`` - Read team member listing
 - Access permissions for team data / team spaces (required for crawling per-member files and team folders)
