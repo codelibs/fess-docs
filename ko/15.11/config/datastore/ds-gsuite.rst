@@ -237,7 +237,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
    * - ``ignore_folder``
      - 폴더를 건너뛸지 여부. 기본값: ``true``
    * - ``ignore_error``
-     - 오류 발생 시 처리를 계속할지 여부. 기본값: ``true``
+     - 오류 발생 시 처리를 계속할지 여부. 기본값: ``true``. Google 네이티브 형식이 아닌 파일은 이 값과 ``fess_config.properties`` 의 ``crawler.ignore.content.exception`` (기본값: ``true``)이 모두 ``false`` 인 경우에만 다운로드 또는 추출 실패가 장애 URL로 기록됩니다. 그 밖의 경우에는 경고가 로그에 출력되고 빈 내용으로 인덱스됩니다.
    * - ``supported_mimetypes``
      - 인덱스 대상 MIME 타입(정규식, 쉼표 구분). 기본값: ``.*`` (전체 타입)
    * - ``include_pattern``

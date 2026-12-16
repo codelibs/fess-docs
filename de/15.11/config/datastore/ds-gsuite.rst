@@ -241,7 +241,7 @@ Erweiterte Parameter
    * - ``ignore_folder``
      - Ob Ordner übersprungen werden sollen. Standard: ``true``
    * - ``ignore_error``
-     - Ob die Verarbeitung bei Fehlern fortgesetzt werden soll. Standard: ``true``
+     - Ob die Verarbeitung bei Fehlern fortgesetzt werden soll. Standard: ``true``. Bei Dateien, die nicht in einem nativen Google-Format vorliegen, wird ein Fehler beim Herunterladen oder Extrahieren nur dann als Fehler-URL aufgezeichnet, wenn sowohl dieser Wert als auch ``crawler.ignore.content.exception`` in ``fess_config.properties`` (Standard: ``true``) auf ``false`` stehen; andernfalls wird die Datei mit leerem Inhalt indiziert und eine Warnung protokolliert.
    * - ``supported_mimetypes``
      - Zu indizierende MIME-Typen (regulärer Ausdruck, kommagetrennt). Standard: ``.*`` (alle Typen)
    * - ``include_pattern``

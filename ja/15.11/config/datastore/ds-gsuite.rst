@@ -235,7 +235,7 @@ Google Workspaceコネクタは、Google Drive（旧G Suite）からファイル
    * - ``ignore_folder``
      - フォルダをスキップするかどうか。デフォルト: ``true``
    * - ``ignore_error``
-     - エラー発生時に処理を継続するかどうか。デフォルト: ``true``
+     - エラー発生時に処理を継続するかどうか。デフォルト: ``true``。Google ネイティブ形式以外のファイルでは、この値と ``fess_config.properties`` の ``crawler.ignore.content.exception`` （デフォルト: ``true`` ）の両方が ``false`` の場合にのみ、ダウンロードや抽出の失敗が障害 URL として記録されます。それ以外の場合は警告がログに出力され、本文が空のままインデックスされます。
    * - ``supported_mimetypes``
      - インデックス対象のMIMEタイプ（正規表現、カンマ区切り）。デフォルト: ``.*`` （全タイプ）
    * - ``include_pattern``

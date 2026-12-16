@@ -238,7 +238,7 @@ Advanced Parameters
    * - ``ignore_folder``
      - Whether to skip folders. Default: ``true``
    * - ``ignore_error``
-     - Whether to continue processing on errors. Default: ``true``
+     - Whether to continue processing on errors. Default: ``true``. For files other than Google native formats, a download or extraction failure is recorded as a failure URL only if both this and ``crawler.ignore.content.exception`` in ``fess_config.properties`` (default: ``true``) are ``false``; otherwise the file is indexed with empty content and a warning is logged.
    * - ``supported_mimetypes``
      - MIME types to index (regex, comma-separated). Default: ``.*`` (all types)
    * - ``include_pattern``
