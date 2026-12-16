@@ -742,6 +742,13 @@ The default of ``query.collapse.inner.hits.name``, the prefix of these response 
 
 When you change the collapse setting in 15.11, it is stored as a type name such as ``minhash``. 15.10 reads these names as off, so collapsing is disabled if you go back to 15.10.
 
+.. _upgrade-1511-long-address:
+
+A search address that is too long is answered with 414
+------------------------------------------------------
+
+With the Tomcat that 15.11 ships, a request line longer than ``tomcat.maxHttpHeaderSize`` (8 KB by default) gets ``414 URI Too Long``; 15.10 answered ``400 Bad Request``. Update a monitor or client that expects ``400``. An over-long request header is still answered with ``400``.
+
 .. _upgrade-1511-carried-over-config:
 
 Configuration Carried Over from 15.10

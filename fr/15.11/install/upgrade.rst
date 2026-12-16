@@ -827,6 +827,13 @@ La valeur par défaut de ``query.collapse.inner.hits.name``, le préfixe de ces 
 
 Lorsque vous modifiez ce réglage en 15.11, il est enregistré sous un nom de type tel que ``minhash``. La 15.10 lit ces noms comme désactivé ; la réduction est donc désactivée si vous revenez à la 15.10.
 
+.. _upgrade-1511-long-address:
+
+Une adresse de recherche trop longue reçoit un 414
+--------------------------------------------------
+
+Avec le Tomcat fourni par la 15.11, une ligne de requête plus longue que ``tomcat.maxHttpHeaderSize`` (8 Ko par défaut) reçoit ``414 URI Too Long`` ; la 15.10 répondait ``400 Bad Request``. Adaptez une supervision ou un client qui attend ``400``. Un en-tête de requête trop long reçoit toujours ``400``.
+
 .. _upgrade-1511-carried-over-config:
 
 Configuration reprise de la 15.10

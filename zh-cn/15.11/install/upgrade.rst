@@ -617,6 +617,13 @@ classic API 插件遵循 login.required
 
 在 15.11 中修改折叠设置后，值会以 ``minhash`` 等类型名称保存。15.10 将这些名称视为关闭，因此退回 15.10 后折叠会被禁用。
 
+.. _upgrade-1511-long-address:
+
+过长的搜索地址返回 414
+----------------------
+
+使用 15.11 附带的 Tomcat 时，长度超过 ``tomcat.maxHttpHeaderSize`` （默认 8 KB）的请求行会收到 ``414 URI Too Long`` ；15.10 返回的是 ``400 Bad Request`` 。请修改预期返回 ``400`` 的监控或客户端。过长的请求头仍然返回 ``400`` 。
+
 .. _upgrade-1511-carried-over-config:
 
 沿用自 15.10 的配置
