@@ -1564,7 +1564,7 @@ Fess はオープンソースとして無償で使えます。
 表の「提供: N2 Search（商用）」「提供: N2SM 社（商用）」と書いた機能も、N2SM 社が提供しています。
 
 - `N2SM 社のサイト <https://www.n2sm.net/>`__
-- `N2 Search <https://www.n2sm.net/products/n2search.html>`__
+- `N2 Search <https://www.n2sm.net/campaign/n2search/?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ja-article-comparison>`__
 
 情報源と確認日
 ==============
