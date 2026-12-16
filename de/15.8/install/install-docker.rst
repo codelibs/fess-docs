@@ -213,7 +213,7 @@ Beispiel für die Verwendung von OpenAI::
 Beispiel für die Verwendung von Ollama::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-ollama.yaml up -d
-    $ docker exec -it ollama01 ollama pull gpt-oss:20b
+    $ docker exec -it ollama01 ollama pull gemma4:e4b
 
 .. warning::
 
