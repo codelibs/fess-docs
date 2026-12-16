@@ -6,7 +6,7 @@ WebConfig API
 ====
 
 WebConfig API는 |Fess| 의 웹 크롤링 설정을 관리하기 위한 API입니다.
-크롤링 대상 URL, 크롤링 깊이, 제외 패턴 등의 설정을 조작할 수 있습니다.
+크롤링 대상 URL, 크롤링 깊이, 제외 패턴 등의 설정을 관리할 수 있습니다.
 
 기본 URL
 =========
@@ -180,7 +180,7 @@ WebConfig API는 |Fess| 의 웹 크롤링 설정을 관리하기 위한 API입�
 
    응답에는 등록 및 업데이트 시 자동으로 설정되는 ``created_by``, ``created_time``,
    ``updated_by``, ``updated_time``, ``version_no`` 가 포함됩니다.
-   ``version_no`` 는 업데이트 시 필요합니다 (아래의 「웹 크롤링 설정 업데이트」를 참조).
+   ``version_no`` 는 업데이트 시 필요합니다 (아래의 "웹 크롤링 설정 업데이트"를 참조).
 
 웹 크롤링 설정 생성
 ====================
@@ -272,7 +272,7 @@ WebConfig API는 |Fess| 의 웹 크롤링 설정을 관리하기 위한 API입�
      - 표시 순서 (0 이상)
    * - ``permissions``
      - 아니오
-     - 접근 허용 역할 (여러 개인 경우 줄바꿈으로 구분). 생성(POST) 시 생략하거나 비어 있으면 ``role.search.default.display.permissions`` 의 값(기본값: ``{role}guest``)이 설정됩니다. 갱신(PUT) 시 생략하면 저장된 값이 유지되고, 빈 문자열은 빈 값으로 저장됩니다. ``(deny)`` 뒤에 공백이 있거나 전각 문자 또는 보이지 않는 문자가 포함되는 등 형식이 잘못된 항목은 검증 오류가 됩니다(:doc:`../../config/security-role` 참조)
+     - 접근 허용 역할 (여러 개인 경우 줄바꿈으로 구분). 생성(POST) 시 생략하거나 비어 있으면 ``role.search.default.display.permissions`` 의 값(기본값: ``{role}guest``)이 설정됩니다. 업데이트(PUT) 시 생략하면 저장된 값이 유지되고, 빈 문자열은 빈 값으로 저장됩니다. ``(deny)`` 뒤에 공백이 있거나 전각 문자 또는 보이지 않는 문자가 포함되는 등 형식이 잘못된 항목은 검증 오류가 됩니다(:doc:`../../config/security-role` 참조)
    * - ``virtual_hosts``
      - 아니오
      - 가상 호스트 (여러 개인 경우 줄바꿈으로 구분)
@@ -458,5 +458,5 @@ URL 패턴 예시
 
 - :doc:`api-admin-overview` - Admin API 개요
 - :doc:`api-admin-fileconfig` - 파일 크롤링 설정 API
-- :doc:`api-admin-dataconfig` - 데이터스토어 설정 API
+- :doc:`api-admin-dataconfig` - 데이터 스토어 설정 API
 - :doc:`../../admin/webconfig-guide` - 웹 크롤링 설정 가이드

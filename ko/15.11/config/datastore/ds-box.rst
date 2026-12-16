@@ -8,8 +8,8 @@ Box 커넥터
 Box 커넥터는 Box.com의 클라우드 스토리지에서 파일을 가져와
 |Fess| 의 인덱스에 등록하는 기능을 제공합니다.
 
-이 커넥터는 JWT（서버 인증）를 사용하여 엔터프라이즈에 연결하고,
-엔터프라이즈에 소속된 각 사용자를 가장（impersonation）하여
+이 커넥터는 JWT(Server Authentication)를 사용하여 엔터프라이즈에 연결하고,
+엔터프라이즈에 소속된 각 사용자를 가장(impersonation)하여
 각 사용자가 접근할 수 있는 파일을 재귀적으로 크롤링합니다.
 크롤링 대상 사용자는 ``filter_term`` 파라미터로 좁힐 수 있습니다.
 
@@ -20,7 +20,7 @@ Box 커넥터는 Box.com의 클라우드 스토리지에서 파일을 가져와
 
 1. 플러그인 설치가 필요합니다
 2. Box 개발자 계정 및 애플리케이션 생성이 필요합니다
-3. JWT（JSON Web Token）인증 설정이 필요합니다
+3. JWT(JSON Web Token) 인증 설정이 필요합니다
 
 플러그인 설치
 ------------------------
@@ -29,7 +29,7 @@ Box 커넥터는 Box.com의 클라우드 스토리지에서 파일을 가져와
 
 ::
 
-    # CodeLibs 저장소에서 다운로드 (15.8.0 이후는 Maven Central 에 없음)
+    # CodeLibs 저장소에서 다운로드 (15.8.0 이후는 Maven Central에 없음)
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-box/X.X.X/fess-ds-box-X.X.X.jar
 
     # 배치
@@ -39,14 +39,14 @@ Box 커넥터는 Box.com의 클라우드 스토리지에서 파일을 가져와
 
 방법2: 관리 화면에서 설치
 
-1. 「시스템」→「플러그인」 열기
+1. "시스템"→"플러그인" 열기
 2. JAR 파일 업로드
 3. |Fess| 재시작
 
 설정 방법
 =========
 
-관리 화면에서 「크롤러」→「데이터스토어」→「신규 작성」으로 설정합니다.
+관리 화면에서 "크롤러"→"데이터 저장소"→"새로 만들기"에서 설정합니다.
 
 기본 설정
 ---------
@@ -61,7 +61,7 @@ Box 커넥터는 Box.com의 클라우드 스토리지에서 파일을 가져와
      - Company Box Storage
    * - 핸들러 이름
      - BoxDataStore
-   * - 사용
+   * - 유효
      - 켜기
 
 파라미터 설정
@@ -81,7 +81,7 @@ JWT 인증 예:
 파라미터 목록
 ~~~~~~~~~~~~~
 
-인증 파라미터（필수）
+인증 파라미터(필수)
 ^^^^^^^^^^^^^^^^^^^^^
 
 .. list-table::
@@ -102,7 +102,7 @@ JWT 인증 예:
      - 공개 키 ID
    * - ``private_key``
      - 예
-     - 비밀 키（PEM 형식, 개행은 ``\n`` 으로 표현）
+     - 비밀 키(PEM 형식, 개행은 ``\n`` 으로 표현)
    * - ``passphrase``
      - 예
      - 비밀 키의 패스프레이즈
@@ -110,7 +110,7 @@ JWT 인증 예:
      - 예
      - Box 엔터프라이즈 ID
 
-크롤링 파라미터（임의）
+크롤링 파라미터(선택)
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. list-table::
@@ -122,33 +122,33 @@ JWT 인증 예:
      - 설명
    * - ``max_size``
      - ``10000000``
-     - 크롤링 대상 최대 파일 크기（바이트）. 기본값은 10MB.
+     - 크롤링 대상 최대 파일 크기(바이트). 기본값은 10MB.
    * - ``supported_mimetypes``
      - ``.*``
-     - 크롤링 대상 MIME 타입（정규 표현식）. 쉼표로 구분하여 복수 지정 가능.
+     - 크롤링 대상 MIME 타입(정규 표현식). 쉼표로 구분하여 복수 지정 가능.
    * - ``include_pattern``
-     - （없음）
+     - (없음)
      - 크롤링 대상에 포함할 URL 패턴
    * - ``exclude_pattern``
-     - （없음）
+     - (없음)
      - 크롤링 대상에서 제외할 URL 패턴
    * - ``number_of_threads``
      - ``1``
      - 크롤링 처리 스레드 수
    * - ``ignore_folder``
      - ``true``
-     - 폴더를 인덱싱 대상에서 제외할지 여부. 현재 구현에서는 폴더 자체는 인덱싱되지 않으므로（파일만 대상），이 파라미터는 효과가 없습니다.
+     - 폴더를 인덱싱 대상에서 제외할지 여부. 현재 구현에서는 폴더 자체는 인덱싱되지 않으므로(파일만 대상), 이 파라미터는 효과가 없습니다.
    * - ``ignore_error``
      - ``true``
      - 오류 발생 시 처리를 계속할지 여부
    * - ``filter_term``
-     - （없음）
+     - (없음)
      - 크롤링 대상 엔터프라이즈 사용자를 좁히는 필터 조건. 지정하지 않으면 모든 엔터프라이즈 사용자가 대상이 됩니다.
    * - ``fields``
-     - （전체 필드）
+     - (전체 필드)
      - Box API에서 가져올 필드 지정
 
-접속 파라미터（임의）
+접속 파라미터(선택)
 ^^^^^^^^^^^^^^^^^^^^^
 
 .. list-table::
@@ -160,19 +160,19 @@ JWT 인증 예:
      - 설명
    * - ``base_url``
      - ``https://app.box.com``
-     - 브라우저에서 파일을 열 URL（``file.url``）을 구성하기 위한 기본 URL. Box SDK가 사용하는 API 엔드포인트에는 영향을 주지 않습니다.
+     - 브라우저에서 파일을 열 URL(``file.url``)을 구성하기 위한 기본 URL. Box SDK가 사용하는 API 엔드포인트에는 영향을 주지 않습니다.
    * - ``max_retry_count``
      - ``10``
      - API 호출 최대 재시도 횟수
    * - ``proxy_host``
-     - （없음）
+     - (없음)
      - HTTP 프록시 호스트명
    * - ``proxy_port``
-     - （없음）
+     - (없음)
      - HTTP 프록시 포트 번호
    * - ``refresh_token_interval``
      - ``3540``
-     - 토큰 갱신 간격（초）. 기본값은 59분.
+     - 토큰 갱신 간격(초). 기본값은 59분.
 
 스크립트 설정
 -------------
@@ -212,7 +212,7 @@ JWT 인증 예:
    * - ``file.name``
      - 파일명
    * - ``file.size``
-     - 파일 크기（바이트）
+     - 파일 크기(바이트)
    * - ``file.created_at``
      - 생성 일시
    * - ``file.modified_at``
@@ -240,7 +240,7 @@ JWT 인증 예:
    * - 필드
      - 설명
    * - ``file.type``
-     - 아이템 타입（"file" 또는 "folder"）
+     - 아이템 타입("file" 또는 "folder")
    * - ``file.file_version``
      - 파일 버전 정보
    * - ``file.sequence_id``
@@ -286,9 +286,9 @@ JWT 인증 예:
    * - ``file.representations``
      - 표현 형식 정보
    * - ``file.api``
-     - Box 파일 API 객체（협업 및 권한 정보 취득용）
+     - Box 파일 API 객체(협업 및 권한 정보 가져오기용)
 
-자세한 내용은 `Box File Object <https://developer.box.com/reference#file-object>`_ 를 참조하세요.
+자세한 내용은 `Box File Object <https://developer.box.com/reference#file-object>`_ 를 참조하십시오.
 
 Box 인증 설정
 =============
@@ -301,41 +301,41 @@ JWT 인증 설정 절차
 
 https://app.box.com/developers/console 에 접속:
 
-1. 「Create New App」 클릭
-2. 「Custom App」 선택
-3. 인증 방법에서 「Server Authentication (with JWT)」 선택
+1. "Create New App" 클릭
+2. "Custom App" 선택
+3. 인증 방법에서 "Server Authentication (with JWT)" 선택
 4. 앱 이름 입력 후 생성
 
 2. 애플리케이션 설정
 ~~~~~~~~~~~~~~~~~~~~~
 
-「Configuration」 탭에서 설정:
+"Configuration" 탭에서 설정:
 
 **Application Scopes**:
 
-- 「Read all files and folders stored in Box」 체크
+- "Read all files and folders stored in Box" 체크
 
 **Advanced Features**:
 
-- 「Generate a Public/Private Keypair」 클릭
-- 생성된 JSON 파일 다운로드（중요！）
+- "Generate a Public/Private Keypair" 클릭
+- 생성된 JSON 파일 다운로드(중요!)
 
 **App Access Level**:
 
-- 「App + Enterprise Access」 선택
+- "App + Enterprise Access" 선택
 
 3. 엔터프라이즈에서 승인
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Box 관리 콘솔에서:
 
-1. 「Apps」→「Custom Apps」 열기
+1. "Apps"→"Custom Apps" 열기
 2. 생성한 앱 승인
 
-4. 인증 정보 취득
-~~~~~~~~~~~~~~~~~
+4. 인증 정보 가져오기
+~~~~~~~~~~~~~~~~~~~~~
 
-다운로드한 JSON 파일에서 다음 정보를 취득:
+다운로드한 JSON 파일에서 다음 정보를 가져옵니다:
 
 ::
 
@@ -465,7 +465,7 @@ PDF 파일만 크롤링
 **확인 사항**:
 
 1. ``client_id`` 와 ``client_secret`` 이 올바른지 확인
-2. 비밀 키가 올바르게 복사되었는지 확인（개행이 ``\n`` 으로 되어 있는지）
+2. 비밀 키가 올바르게 복사되었는지 확인(개행이 ``\n`` 으로 되어 있는지)
 3. 패스프레이즈가 올바른지 확인
 4. Box 관리 콘솔에서 앱이 승인되었는지 확인
 5. ``enterprise_id`` 가 올바른지 확인
@@ -484,7 +484,7 @@ PDF 파일만 크롤링
     # 올바른 형식
     private_key=-----BEGIN ENCRYPTED PRIVATE KEY-----\nMIIFDj...\n-----END ENCRYPTED PRIVATE KEY-----\n
 
-    # 잘못된 형식（실제 개행이 포함된 경우）
+    # 잘못된 형식(실제 개행이 포함된 경우)
     private_key=-----BEGIN ENCRYPTED PRIVATE KEY-----
     MIIFDj...
     -----END ENCRYPTED PRIVATE KEY-----
@@ -496,8 +496,8 @@ PDF 파일만 크롤링
 
 **확인 사항**:
 
-1. Application Scopes에서 「Read all files and folders」가 활성화되어 있는지 확인
-2. App Access Level이 「App + Enterprise Access」로 되어 있는지 확인
+1. Application Scopes에서 "Read all files and folders"가 활성화되어 있는지 확인
+2. App Access Level이 "App + Enterprise Access"로 되어 있는지 확인
 3. Box 스토리지에 실제로 파일이 존재하는지 확인
 4. 서비스 계정에 적절한 권한이 있는지 확인
 
@@ -508,10 +508,10 @@ PDF 파일만 크롤링
 
 **해결 방법**:
 
-데이터스토어 설정에서 처리를 분할:
+데이터 스토어 설정에서 처리를 분할:
 
 1. 크롤링 간격 조정
-2. 복수의 데이터스토어로 나누어 설정（폴더 단위 등）
+2. 복수의 데이터 스토어로 나누어 설정(폴더 단위 등)
 3. ``number_of_threads`` 파라미터로 스레드 수 증가
 4. 스케줄 설정으로 부하 분산
 
@@ -522,9 +522,9 @@ Box 협업 권한 반영
 ------------------
 
 ``file.api`` 필드가 제공하는 ``BoxFileAPI`` 객체를 통해,
-Box의 협업 정보를 |Fess| 의 검색 롤에 매핑할 수 있습니다.
+Box의 협업 정보를 |Fess| 의 검색 역할에 매핑할 수 있습니다.
 ``file.api.collaborationRoles`` 는 파일에 접근할 수 있는 사용자 및
-그룹에 해당하는 검색 롤 목록을 반환합니다.
+그룹에 해당하는 검색 역할 목록을 반환합니다.
 
 스크립트에서 권한을 설정:
 
@@ -543,7 +543,7 @@ Box의 협업 정보를 |Fess| 의 검색 롤에 매핑할 수 있습니다.
    ``file.api.collaborationRoles`` 는 파일마다 협업 정보를
    가져오기 때문에, Box API 호출 횟수가 증가하여 크롤링에 시간이 걸릴 수 있습니다.
 
-모든 파일에 고정 롤을 할당하는 경우에는 다음과 같이 지정합니다:
+모든 파일에 고정 역할을 할당하는 경우에는 다음과 같이 지정합니다:
 
 ::
 
@@ -551,15 +551,15 @@ Box의 협업 정보를 |Fess| 의 검색 롤에 매핑할 수 있습니다.
 
 .. note::
    스크립트의 ``role`` 값은 그대로 인덱싱됩니다. "권한" 필드에서 사용하는 ``{role}이름``
-   표기가 아니라 검색 롤(롤은 ``R`` + 이름, 그룹은 ``2`` + 이름, 사용자는 ``1`` + 이름)을
-   지정하십시오. 문자열은 하나의 롤로 취급되며 쉼표나 세미콜론으로 분할되지 않습니다.
+   표기가 아니라 검색 역할(역할은 ``R`` + 이름, 그룹은 ``2`` + 이름, 사용자는 ``1`` + 이름)을
+   지정하십시오. 문자열은 하나의 역할로 취급되며 쉼표나 세미콜론으로 분할되지 않습니다.
 
 참고 정보
 =========
 
-- :doc:`ds-overview` - 데이터스토어 커넥터 개요
+- :doc:`ds-overview` - 데이터 스토어 커넥터 개요
 - :doc:`ds-dropbox` - Dropbox 커넥터
 - :doc:`ds-gsuite` - Google Workspace 커넥터
-- :doc:`../../admin/dataconfig-guide` - 데이터스토어 설정 가이드
+- :doc:`../../admin/dataconfig-guide` - 데이터 스토어 설정 가이드
 - `Box Developer Documentation <https://developer.box.com/>`_
 - `Box Platform Authentication <https://developer.box.com/guides/authentication/>`_

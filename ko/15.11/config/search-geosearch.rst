@@ -87,7 +87,7 @@ Google Maps 등의 지도 서비스와 연계한 검색 시스템을 구축할 �
 ::
 
     // 위도와 경도를 location 필드에 설정
-    location="37.566536,126.977966"
+    location="35.681236,139.767125"
 
 스크립트의 자세한 내용은 :doc:`scripting-overview` 를 참조하십시오.
 
@@ -110,13 +110,13 @@ Google Maps 등의 지도 서비스와 연계한 검색 시스템을 구축할 �
    * - 파라미터 이름
      - 설명
    * - ``geo.location.point``
-     - 검색 중심이 되는 지점의 위도·경도(쉼표 구분. 예: ``37.566536,126.977966`` )
+     - 검색 중심이 되는 지점의 위도·경도(쉼표 구분. 예: ``35.681236,139.767125`` )
    * - ``geo.location.distance``
      - 중심점에서의 검색 반경(단위 포함. 예: ``10km`` )
 
 .. note::
    ``point`` 와 ``distance`` 는 쌍으로 지정합니다. ``distance`` 를 지정하지 않은 ``point`` 는 무시됩니다.
-   또한 ``point`` 의 값은 "위도,경도" 의 두 숫자로 구성되어야 하며, 형식이 올바르지 않은 경우
+   또한 ``point`` 의 값은 "위도,경도"의 두 숫자로 구성되어야 하며, 형식이 올바르지 않은 경우
    오류가 발생합니다.
 
 .. note::
@@ -158,11 +158,11 @@ Google Maps 등의 지도 서비스와 연계한 검색 시스템을 구축할 �
 기본 검색
 ---------
 
-서울역(37.566536, 126.977966)에서 반경 10km 이내의 문서를 검색하는 경우:
+도쿄역(35.681236, 139.767125)에서 반경 10km 이내의 문서를 검색하는 경우:
 
 ::
 
-    http://localhost:8080/search?q=검색키워드&geo.location.point=37.566536,126.977966&geo.location.distance=10km
+    http://localhost:8080/search?q=검색키워드&geo.location.point=35.681236,139.767125&geo.location.distance=10km
 
 현재 위치 주변 검색
 --------------------
@@ -171,7 +171,7 @@ Google Maps 등의 지도 서비스와 연계한 검색 시스템을 구축할 �
 
 ::
 
-    http://localhost:8080/search?q=카페&geo.location.point=37.566536,126.977966&geo.location.distance=1km
+    http://localhost:8080/search?q=카페&geo.location.point=35.681236,139.767125&geo.location.distance=1km
 
 API 사용
 --------
@@ -181,7 +181,7 @@ v2 JSON 검색 API( ``/api/v2/search`` )에서도 위치 정보 검색을 사용
 
 ::
 
-    curl "http://localhost:8080/api/v2/search?q=호텔&geo.location.point=37.566536,126.977966&geo.location.distance=5km"
+    curl "http://localhost:8080/api/v2/search?q=호텔&geo.location.point=35.681236,139.767125&geo.location.distance=5km"
 
 검색 결과는 공통 엔벨로프의 ``response.data`` 배열로 반환됩니다. API의 자세한 내용은 :doc:`../api/api-search`
 및 :doc:`../api/api-overview` 를 참조하십시오.
@@ -261,12 +261,12 @@ Google Maps와의 연계
 
     // 지도 초기화
     const map = new google.maps.Map(document.getElementById('map'), {
-        center: {lat: 37.566536, lng: 126.977966},
+        center: {lat: 35.681236, lng: 139.767125},
         zoom: 13
     });
 
     // Fess v2 검색 API로 위치 정보 검색 실행
-    fetch('/api/v2/search?q=매장&geo.location.point=37.566536,126.977966&geo.location.distance=5km')
+    fetch('/api/v2/search?q=매장&geo.location.point=35.681236,139.767125&geo.location.distance=5km')
         .then(response => response.json())
         .then(json => {
             // 검색 결과(response.data 배열)를 마커로 표시
@@ -340,7 +340,7 @@ API 응답에 위치 정보가 포함되지 않음
 ------------------------------------
 
 1. 크롤 시 ``location`` 필드가 올바르게 설정되어 있는지 확인하십시오.
-2. 데이터 소스의 위도·경도가 올바르게 가져와지고 있는지 확인하십시오.
+2. 데이터 소스의 위도·경도를 올바르게 가져오고 있는지 확인하십시오.
 3. 스크립트로 위치 정보를 설정하는 경우, ``위도,경도`` 의 문자열 형식인지 확인하십시오.
 
 참고 정보

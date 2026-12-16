@@ -8,7 +8,7 @@
 
    **보안은 매우 중요합니다**
 
-   운영 환경에서는 이 페이지에 기재된 모든 보안 설정을 실시할 것을 강력히 권장합니다.
+   운영 환경에서는 이 페이지에서 설명하는 모든 보안 설정을 적용할 것을 강력히 권장합니다.
    보안 설정을 소홀히 하면 무단 액세스, 데이터 유출, 시스템 침해 등의 위험이 높아집니다.
 
 필수 보안 설정
@@ -25,22 +25,22 @@
 2. "사용자"→"사용자" 클릭
 3. ``admin`` 사용자 선택
 4. 강력한 비밀번호 설정
-5. "업데이트" 버튼 클릭
+5. "갱신" 버튼 클릭
 
 .. note::
 
-   한 번 ``admin`` 에서 변경한 비밀번호는 ``admin`` 과 같은 단순한 문자열로는 다시 설정할 수 없습니다(``password.invalid.admin.passwords`` 에 의해 관리자 비밀번호의 블랙리스트가 설정되어 있습니다). 또한 최초 시작 전이라면 ``fess_config.properties`` 의 ``index.user.initial_password`` 로 ``admin`` 사용자의 초기 비밀번호를 변경할 수 있습니다. ``bin/fess-setup init`` 로 설정할 수도 있습니다( :doc:`fess-setup` 참조).
+   한 번 ``admin`` 에서 변경한 비밀번호는 ``admin`` 과 같은 단순한 문자열로는 다시 설정할 수 없습니다(``password.invalid.admin.passwords`` 에 관리자 비밀번호의 블랙리스트가 설정되어 있습니다). 또한 최초 시작 전이라면 ``fess_config.properties`` 의 ``index.user.initial_password`` 로 ``admin`` 사용자의 초기 비밀번호를 변경할 수 있습니다. ``bin/fess-setup init`` 으로 설정할 수도 있습니다( :doc:`fess-setup` 참조).
 
 .. note::
 
-   로컬 사용자가 ``password.invalid.admin.passwords`` 에 포함된 비밀번호(기본값은 ``admin`` )로 로그인하면, 비밀번호를 변경할 때까지 해당 세션에서는 비밀번호 변경만 할 수 있습니다. 관리 화면 등의 화면은 비밀번호 변경 화면으로 이동하고, ``/api/v2`` 는 ``403 password_change_required`` 를 반환합니다( :ref:`api-password-change-required` 를 참조). 플러그인이 제공하는 Web API( ``/api/v1`` , ``/json`` , ``/suggest`` , ``/mcp`` 등)도 이러한 세션에는 ``403 password_change_required`` 를 반환합니다. Admin API 호출처럼 액세스 토큰만 사용하는 세션 없는 요청은 영향을 받지 않습니다. LDAP 및 SSO 사용자는 대상이 아닙니다. ``password.invalid.admin.passwords`` 를 비우면 이 확인은 비활성화됩니다. 초기 비밀번호로 로그인한 세션을 사용하는 스크립트가 있으면 먼저 비밀번호를 변경하십시오. 새로 구축하는 경우에는 최초 시작 전에 ``bin/fess-setup init`` 또는 ``index.user.initial_password`` 로 다른 초기 비밀번호를 설정할 수도 있습니다.
+   로컬 사용자가 ``password.invalid.admin.passwords`` 에 포함된 비밀번호(기본값은 ``admin`` )로 로그인하면, 비밀번호를 변경할 때까지 해당 세션에서는 비밀번호 변경만 할 수 있습니다. 관리 화면 등의 화면은 비밀번호 변경 화면으로 이동하고, ``/api/v2`` 는 ``403 password_change_required`` 를 반환합니다( :ref:`api-password-change-required` 을 참조). 플러그인이 제공하는 Web API( ``/api/v1`` , ``/json`` , ``/suggest`` , ``/mcp`` 등)도 이러한 세션에는 ``403 password_change_required`` 를 반환합니다. Admin API 호출처럼 액세스 토큰만 사용하는 세션 없는 요청은 영향을 받지 않습니다. LDAP 및 SSO 사용자는 대상이 아닙니다. ``password.invalid.admin.passwords`` 를 비우면 이 확인은 비활성화됩니다. 초기 비밀번호로 로그인한 세션을 사용하는 스크립트가 있으면 먼저 비밀번호를 변경하십시오. 새로 구축하는 경우에는 최초 시작 전에 ``bin/fess-setup init`` 또는 ``index.user.initial_password`` 로 다른 초기 비밀번호를 설정할 수도 있습니다.
 
 **권장 비밀번호 정책:**
 
 |Fess| 는 비밀번호의 최소·최대 문자 수와 문자 종류 요건을 강제하는 기능을 제공합니다. ``fess_config.properties`` 에서 다음 속성을 설정하십시오(괄호 안은 기본값입니다).
 
 - ``password.min.length`` (기본값: ``8``): 최소 문자 수. 12자 이상을 권장합니다.
-- ``password.max.length`` (기본값: ``100``): 최대 문자 수. 이 값과 관계없이 비밀번호는 비밀번호 해시 알고리즘에 의해 UTF-8 바이트 수로도 제한됩니다(아래 참조).
+- ``password.max.length`` (기본값: ``100``): 최대 문자 수. 이 값과 관계없이 비밀번호는 비밀번호 해시 알고리즘 때문에 UTF-8 바이트 수로도 제한됩니다(아래 참조).
 - ``password.require.uppercase`` (기본값: ``false``): 영문 대문자를 필수로 설정합니다.
 - ``password.require.lowercase`` (기본값: ``false``): 영문 소문자를 필수로 설정합니다.
 - ``password.require.digit`` (기본값: ``false``): 숫자를 필수로 설정합니다.
@@ -48,7 +48,7 @@
 
 .. note::
 
-   기본값에서는 최소 문자 수가 ``8`` 이며 문자 종류 요건은 모두 비활성화되어 있습니다. 비밀번호 강도를 높이려면 위의 속성을 명시적으로 설정하십시오. 또한 |Fess| 에는 비밀번호 유효기간(정기 변경 강제) 기능이 없습니다. 정기적인 비밀번호 변경을 운영 규칙으로 정하고자 하는 경우에는 수동으로 대응하십시오.
+   기본값에서는 최소 문자 수가 ``8`` 이며 문자 종류 요건은 모두 비활성화되어 있습니다. 비밀번호 강도를 높이려면 위의 속성을 명시적으로 설정하십시오. 또한 |Fess| 에는 비밀번호 유효기간(정기 변경 강제) 기능이 없습니다. 정기적인 비밀번호 변경을 운영 규칙으로 정하려는 경우에는 수동으로 처리하십시오.
 
 **비밀번호 해시와 바이트 수 제한:**
 
@@ -73,7 +73,7 @@
 
     $ bin/fess-setup init
 
-RPM / DEB 패키지에서는 ``/usr/share/fess/bin/fess-setup init`` 를 실행합니다. 명령은 임의의 키를 생성하며, ``--cipher-key`` 로 지정할 수도 있습니다( :doc:`fess-setup` 참조). 직접 설정하려면 ``fess_config.properties`` 의 ``app.cipher.key`` 를 편집합니다(ZIP 패키지는 ``app/WEB-INF/classes/fess_config.properties`` , RPM / DEB 패키지는 ``/etc/fess/fess_config.properties`` ). 기본 ``app.cipher.algorithm`` (``aes``)에서는 키가 16, 24 또는 32자여야 합니다.
+RPM / DEB 패키지에서는 ``/usr/share/fess/bin/fess-setup init`` 을 실행합니다. 명령은 임의의 키를 생성하며, ``--cipher-key`` 로 지정할 수도 있습니다( :doc:`fess-setup` 참조). 직접 설정하려면 ``fess_config.properties`` 의 ``app.cipher.key`` 를 편집합니다(ZIP 패키지는 ``app/WEB-INF/classes/fess_config.properties`` , RPM / DEB 패키지는 ``/etc/fess/fess_config.properties`` ). 기본 ``app.cipher.algorithm`` (``aes``)에서는 키가 16, 24 또는 32자여야 합니다.
 
 .. warning::
 
@@ -141,7 +141,7 @@ Nginx 설정 예::
         }
     }
 
-TLS를 리버스 프록시에서 종료하는 경우, 세션 쿠키에 ``Secure`` 속성이 붙도록 ``fess_config.properties`` 에 다음 설정도 추가하세요. 변경 후에는 |Fess| 를 재시작합니다. 설정하면 HTTP로는 세션을 만들 수 없으므로, HTTP로도 접속하는 경우에는 설정하지 마세요::
+TLS를 리버스 프록시에서 종료하는 경우, 세션 쿠키에 ``Secure`` 속성이 붙도록 ``fess_config.properties`` 에 다음 설정도 추가하십시오. 변경 후에는 |Fess| 를 재시작합니다. 설정하면 HTTP로는 세션을 만들 수 없으므로, HTTP로도 접속하는 경우에는 설정하지 마십시오::
 
     session.cookie.secure=true
 
@@ -225,9 +225,9 @@ Nginx에서 액세스 제한 예::
 감사 로그
 ------------
 
-인증이나 관리 작업 등 시스템의 작업 이력은 기본적으로 감사 로그로 기록됩니다. 감사 로그는 ``log4j2.xml`` 에 정의된 ``fess.log.audit`` 로거에 의해 출력되며, 기본 출력 대상은 ``audit.log`` 입니다.
+인증이나 관리 작업 등 시스템의 작업 이력은 기본적으로 감사 로그로 기록됩니다. 감사 로그는 ``log4j2.xml`` 에 정의된 ``fess.log.audit`` 로거로 출력되며, 기본 출력 대상은 ``audit.log`` 입니다.
 
-기본적으로 활성화되어 있으므로 추가 설정은 필요하지 않습니다. 출력 대상이나 로그 레벨을 커스터마이즈하려면 ``log4j2.xml`` 의 다음 정의를 편집하십시오::
+기본적으로 활성화되어 있으므로 추가 설정은 필요하지 않습니다. 출력 대상이나 로그 레벨을 커스터마이징하려면 ``log4j2.xml`` 의 다음 정의를 편집하십시오::
 
     <Logger name="fess.log.audit" additivity="false" level="info">
         <AppenderRef ref="AuditFile"/>
@@ -311,7 +311,7 @@ Nginx에서 액세스 제한 예::
     $ tar czf fess-backup.tar.gz /etc/fess
     $ gpg --symmetric --cipher-algo AES256 fess-backup.tar.gz
 
-실행 중인 OpenSearch의 데이터 디렉터리(``/var/lib/opensearch``)는 파일을 복사하는 방식으로는 일관된 백업을 만들 수 없습니다. 인덱스 데이터에는 `OpenSearch 스냅샷 기능 <https://docs.opensearch.org/latest/tuning-your-cluster/availability-and-recovery/snapshots/index/>`__ 을 사용하세요. |Fess| 의 설정 데이터는 관리 화면의 백업 페이지에서 다운로드할 수 있습니다(:doc:`../admin/backup-guide` 참조).
+실행 중인 OpenSearch의 데이터 디렉터리(``/var/lib/opensearch``)는 파일을 복사하는 방식으로는 일관된 백업을 만들 수 없습니다. 인덱스 데이터에는 `OpenSearch 스냅샷 기능 <https://docs.opensearch.org/latest/tuning-your-cluster/availability-and-recovery/snapshots/index/>`__ 을 사용하십시오. |Fess| 의 설정 데이터는 관리 화면의 백업 페이지에서 다운로드할 수 있습니다(:doc:`../admin/backup-guide` 참조).
 
 보안 모범 사례
 ============================
@@ -335,7 +335,7 @@ Nginx에서 액세스 제한 예::
 
 - 액세스 로그를 정기적으로 확인
 - 비정상적인 액세스 패턴 검출
-- 정기적으로 취약점 스캔 실시
+- 정기적으로 취약점 스캔 수행
 
 보안 헤더 설정
 ------------------------
@@ -427,7 +427,7 @@ Nginx에서 액세스 제한 예::
 5. **사후 대응**
 
    - 사고 보고서 작성
-   - 재발 방지 대책 실시
+   - 재발 방지 대책 시행
    - 관계자에게 보고
 
 참고 정보

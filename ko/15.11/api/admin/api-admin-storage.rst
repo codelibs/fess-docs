@@ -10,7 +10,7 @@ Storage API는 |Fess| 의 오브젝트 스토리지를 관리하기 위한 API�
 
 .. note::
 
-   이 API 는 스토리지 클라이언트를 제공하는 플러그인이 설치되어 있어야 사용할 수 있습니다. Amazon S3 와 S3 호환 스토리지는 ``fess-storage-s3`` , Google Cloud Storage 는 ``fess-storage-gcs`` 입니다. 플러그인은 배포본에 포함되어 있지 않습니다. 설치되어 있지 않으면 설정된 ``storage.type`` 에 대응하는 클라이언트가 없어 요청이 실패합니다. 예를 들어 ``GET /api/admin/storage/list`` 는 빈 목록이 아니라 HTTP ``400`` (``status`` 는 ``1``)의 오류를 반환하며, ``message`` 에는 ("Storage Access Error" 접두어 뒤에) ``No storage client is registered as ...`` 가 포함되며, 설치해야 할 플러그인을 알려 줍니다. 관리 화면의 「시스템 > 플러그인」 페이지 또는 ``bin/fess-setup install plugin fess-storage-s3`` (GCS 의 경우 ``fess-storage-gcs`` )로 설치하십시오.
+   이 API는 스토리지 클라이언트를 제공하는 플러그인이 설치되어 있어야 사용할 수 있습니다. Amazon S3와 S3 호환 스토리지는 ``fess-storage-s3`` , Google Cloud Storage는 ``fess-storage-gcs`` 입니다. 플러그인은 배포본에 포함되어 있지 않습니다. 설치되어 있지 않으면 설정된 ``storage.type`` 에 해당하는 클라이언트가 없어 요청이 실패합니다. 예를 들어 ``GET /api/admin/storage/list`` 는 빈 목록이 아니라 HTTP ``400`` (``status`` 는 ``1``)의 오류를 반환하며, ``message`` 에는 ("Storage Access Error" 접두어 뒤에) ``No storage client is registered as ...`` 가 포함되며, 설치해야 할 플러그인을 알려 줍니다. 관리 화면의 "시스템 > 플러그인" 페이지 또는 ``bin/fess-setup install plugin fess-storage-s3`` (GCS의 경우 ``fess-storage-gcs`` )로 설치하십시오.
 
 기본 URL
 ============
@@ -29,7 +29,7 @@ Storage API를 포함한 Admin API의 모든 엔드포인트에는 액세스 토
 
     Authorization: Bearer <액세스 토큰>
 
-액세스 토큰 취득 방법 및 필요한 권한(기본값은 ``admin-api`` 역할)에 대한 자세한 내용은
+액세스 토큰 발급 방법 및 필요한 권한(기본값은 ``admin-api`` 역할)에 대한 자세한 내용은
 :doc:`api-admin-overview` 를 참조하십시오.
 
 엔드포인트 목록

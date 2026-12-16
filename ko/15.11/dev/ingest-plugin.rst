@@ -60,7 +60,7 @@ Ingest 기능은 ``org.codelibs.fess.ingest.Ingester`` 추상 클래스를 상�
     public void setPriority(final int priority)
 
 구현 예시
-======
+=========
 
 ``process(Map<String, Object>)``\ 를 오버라이드하여 콘텐츠를 정규화하고
 커스텀 필드를 추가하는 예시입니다:
@@ -104,8 +104,8 @@ Ingest 기능은 ``org.codelibs.fess.ingest.Ingester`` 추상 클래스를 상�
 등록
 ====
 
-Ingester는 DI 컨테이너를 통해 등록합니다. 플러그인에는 ``fess_ingest++.xml``
-을 포함합니다. 파일명 끝의 ``++``\ 는 |Fess| 본체의 ``fess_ingest.xml``
+Ingester는 DI 컨테이너를 통해 등록합니다. 플러그인에는
+``fess_ingest++.xml``\ 을 포함합니다. 파일명 끝의 ``++``\ 는 |Fess| 본체의 ``fess_ingest.xml``
 (Ingester를 관리하는 ``ingestFactory``\ 를 정의)에 설정을 추가하는 병합 규칙입니다.
 
 .. code-block:: xml
@@ -120,7 +120,7 @@ Ingester는 DI 컨테이너를 통해 등록합니다. 플러그인에는 ``fess
         </component>
     </components>
 
-``<postConstruct name="register"/>``\ 에 의해 컴포넌트 생성 후
+``<postConstruct name="register"/>``\ 에 따라 컴포넌트 생성 후
 ``Ingester#register()``\ 가 호출되어 ``ingestFactory``\ 에 자신이 등록됩니다.
 
 Ingest 기능과 관련된 ``fess_config.properties`` 설정 항목은 없습니다.
@@ -148,7 +148,7 @@ Ingester는 가공된 문서가 인덱스로 전송되기 직전에,
     크롤링 처리의 일부로 동작합니다.
 
 참고 구현
-========
+=========
 
 구현 참고 자료로 다음 플러그인이 GitHub의
 `CodeLibs <https://github.com/codelibs>`__ 에 공개되어 있습니다:
@@ -157,6 +157,6 @@ Ingester는 가공된 문서가 인덱스로 전송되기 직전에,
 - ``fess-webapp-multimodal`` - 벡터 임베딩을 디코딩하는 ``EmbeddingIngester``\ 를 포함하는 플러그인
 
 참고 정보
-========
+=========
 
 - :doc:`plugin-architecture` - 플러그인 아키텍처

@@ -10,7 +10,7 @@
 지원하는 MIME Type이면 검색 결과 표시 시 썸네일 이미지를 생성합니다.
 썸네일 이미지를 생성하는 처리는 MIME Type별로 설정하여 추가할 수 있습니다.
 
-썸네일 이미지를 표시하려면 관리자로 로그인하여 전반 설정에서 썸네일 표시를 활성화하고 저장하십시오.
+썸네일 이미지를 표시하려면 관리자로 로그인하여 일반 설정에서 썸네일 표시를 활성화하고 저장하십시오.
 
 지원하는 파일 형식
 ==================
@@ -95,7 +95,7 @@ HTML 콘텐츠
 
 썸네일 생성에는 다음 외부 도구가 필요합니다. 사용하는 파일 형식에 따라 설치하십시오.
 
-기본 도구（필수）
+기본 도구(필수)
 ----------------
 
 .. list-table::
@@ -113,7 +113,7 @@ HTML 콘텐츠
 
 .. note::
 
-   ImageMagick 6（``convert`` 명령）와 ImageMagick 7（``magick`` 명령）을 모두 지원합니다.
+   ImageMagick 6(``convert`` 명령)과 ImageMagick 7(``magick`` 명령)을 모두 지원합니다.
 
 SVG 지원
 --------
@@ -215,20 +215,20 @@ HTML의 썸네일 이미지는 HTML 내에서 지정된 이미지 또는 포함�
 
     app/WEB-INF/classes/fess_thumbnail.xml
 
-주요 설정 항목（fess_config.properties）
+주요 설정 항목(fess_config.properties)
 -----------------------------------------
 
 ``app/WEB-INF/classes/fess_config.properties`` 또는 ``/etc/fess/fess_config.properties`` 에서 다음 항목을 설정할 수 있습니다.
 
 ::
 
-    # 썸네일 이미지의 최소 너비（픽셀）
+    # 썸네일 이미지의 최소 너비(픽셀)
     thumbnail.html.image.min.width=100
 
-    # 썸네일 이미지의 최소 높이（픽셀）
+    # 썸네일 이미지의 최소 높이(픽셀)
     thumbnail.html.image.min.height=100
 
-    # 최대 종횡비（너비:높이 또는 높이:너비）
+    # 최대 종횡비(너비:높이 또는 높이:너비)
     thumbnail.html.image.max.aspect.ratio=3.0
 
     # 생성되는 썸네일의 너비
@@ -246,24 +246,24 @@ HTML의 썸네일 이미지는 HTML 내에서 지정된 이미지 또는 포함�
     # 제외할 확장자
     thumbnail.html.image.exclude.extensions=svg,html,css,js
 
-    # 썸네일 생성 간격（밀리초）
+    # 썸네일 생성 간격(밀리초)
     thumbnail.generator.interval=0
 
     # 썸네일 생성 대상
     thumbnail.generator.targets=all
 
-    # 썸네일 시스템 모니터링 간격（초）
+    # 썸네일 시스템 모니터링 간격(초)
     thumbnail.system.monitor.interval=60
 
 .. note::
-   다음 속성은 ``fess_config.properties`` 가 아니라 관리 화면의 「전반 설정」 또는 ``system.properties`` 에서 설정합니다.
+   다음 속성은 ``fess_config.properties`` 가 아니라 관리 화면의 "일반 설정" 또는 ``system.properties`` 에서 설정합니다.
 
 ::
 
-    # 명령 실행 타임아웃（밀리초）
+    # 명령 실행 타임아웃(밀리초)
     thumbnail.command.timeout=30000
 
-    # 프로세스 종료 타임아웃（밀리초）
+    # 프로세스 종료 타임아웃(밀리초)
     thumbnail.command.destroy.timeout=5000
 
 generate-thumbnail 스크립트
@@ -302,14 +302,14 @@ RPM/Deb 패키지로 설치하면 ``/usr/share/fess/bin/generate-thumbnail`` 에
      - 출력 파일 경로
      - ``/var/lib/fess/thumbnails/_0/_1/abc.png``
    * - ``mimetype``
-     - MIME 타입（선택）
+     - MIME 타입(선택)
      - ``image/gif``
 
 .. note::
 
    ``mimetype`` 인수는 ``image`` 타입에서만 사용되며, ImageMagick에 전달하는 형식 힌트를 결정합니다.
    힌트가 적용되는 MIME 타입은 ``image/gif`` , ``image/tiff`` , ``image/png`` , ``image/jpeg`` ,
-   ``image/bmp`` （및 해당 별칭）, Photoshop（PSD）계열 MIME 타입입니다.
+   ``image/bmp`` (및 해당 별칭), Photoshop(PSD) 계열 MIME 타입입니다.
    ``pdf`` , ``msoffice`` , ``ps`` 타입에서는 ``mimetype`` 인수가 무시됩니다.
 
 지원하는 타입
@@ -352,7 +352,7 @@ RPM/Deb 패키지로 설치하면 ``/usr/share/fess/bin/generate-thumbnail`` 에
     # PDF 파일의 썸네일 생성
     ./generate-thumbnail pdf file:/path/to/document.pdf /tmp/thumbnail.png
 
-    # GIF 파일（MIME 타입을 지정하여 형식 힌트 활성화）
+    # GIF 파일(MIME 타입을 지정하여 형식 힌트 활성화)
     ./generate-thumbnail image file:/path/to/image.gif /tmp/thumbnail.png image/gif
 
 썸네일 저장 위치
@@ -375,7 +375,7 @@ RPM/Deb 패키지로 설치하면 ``/usr/share/fess/bin/generate-thumbnail`` 에
 -------------
 
 썸네일은 해시 기반의 디렉터리 구조로 저장됩니다.
-문서 ID를 10자마다 분할하고, 분할마다 ``_<0-9>`` 형식（해시값）의 하위 디렉터리를 생성합니다.
+문서 ID를 10자마다 분할하고, 분할마다 ``_<0-9>`` 형식(해시값)의 하위 디렉터리를 생성합니다.
 따라서 디렉터리의 계층 수는 문서 ID의 길이에 따라 달라집니다. 최하위 파일명은 ``<문서 ID>.png`` 입니다.
 
 ::
@@ -390,8 +390,8 @@ RPM/Deb 패키지로 설치하면 ``/usr/share/fess/bin/generate-thumbnail`` 에
 
 썸네일 작업을 비활성화하는 경우 다음과 같이 설정합니다.
 
-1. 관리 화면의 시스템 > 전반에서 「썸네일 표시」 체크를 해제하고 「업데이트」 버튼을 클릭합니다.
-2. ``app/WEB-INF/classes/fess_config.properties`` 또는 ``/etc/fess/fess_config.properties`` 의 ``thumbnail.crawler.enabled`` 에 ``false`` 를 설정합니다（기본값은 ``true``）.
+1. 관리 화면의 시스템 > 일반에서 "썸네일 표시" 체크를 해제하고 "갱신" 버튼을 클릭합니다.
+2. ``app/WEB-INF/classes/fess_config.properties`` 또는 ``/etc/fess/fess_config.properties`` 의 ``thumbnail.crawler.enabled`` 에 ``false`` 를 설정합니다(기본값은 ``true``).
 
 ::
 
@@ -399,7 +399,7 @@ RPM/Deb 패키지로 설치하면 ``/usr/share/fess/bin/generate-thumbnail`` 에
 
 3. Fess 서비스를 재시작합니다.
 
-트러블슈팅
+문제 해결
 ==========
 
 썸네일이 생성되지 않는 경우
@@ -412,10 +412,10 @@ RPM/Deb 패키지로 설치하면 ``/usr/share/fess/bin/generate-thumbnail`` 에
     # ImageMagick 확인
     which convert || which magick
 
-    # rsvg-convert 확인（SVG용）
+    # rsvg-convert 확인(SVG용)
     which rsvg-convert
 
-    # pdftoppm 확인（PDF용）
+    # pdftoppm 확인(PDF용)
     which pdftoppm
 
 2. **로그 확인**

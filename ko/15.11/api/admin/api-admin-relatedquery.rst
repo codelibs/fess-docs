@@ -329,5 +329,5 @@ RelatedQuery API는 |Fess| 의 관련 쿼리를 관리하기 위한 API입니다
 
 - :doc:`api-admin-overview` - Admin API 개요
 - :doc:`api-admin-relatedcontent` - 관련 콘텐츠 API
-- :doc:`api-admin-suggest` - 서제스트 관리 API
+- :doc:`api-admin-suggest` - 추천 관리 API
 - :doc:`../../admin/relatedquery-guide` - 관련 쿼리 관리 가이드

@@ -3,7 +3,7 @@ Linux 설치 (상세 절차)
 ======================
 
 이 페이지에서는 Linux 환경에 |Fess| 를 설치하는 절차를 설명합니다.
-ZIP, RPM, DEB 각 패키지 형식에 대응합니다.
+ZIP, RPM, DEB 각 패키지 형식을 다룹니다.
 
 .. note::
 
@@ -13,9 +13,9 @@ ZIP, RPM, DEB 각 패키지 형식에 대응합니다.
 전제 조건
 =========
 
-- :doc:`prerequisites` 에 기재된 시스템 요구사항을 충족할 것
+- :doc:`prerequisites` 에 설명된 시스템 요구사항을 충족할 것
 - Java 21이 설치되어 있을 것
-- OpenSearch 3.10.1을 사용 가능한 상태로 할 것(또는 신규 설치)
+- OpenSearch 3.10.1을 사용할 수 있는 상태로 준비할 것(또는 신규 설치)
 
 설치 방법 선택
 ==============
@@ -42,9 +42,9 @@ Linux 환경에서는 다음 설치 방법 중에서 선택할 수 있습니다:
 OpenSearch 실행을 위한 시스템 설정
 ==================================
 
-OpenSearch를 Linux에서 안정적으로 동작시키려면 다음 커널 매개변수 및 리소스 제한을 설정합니다.
+OpenSearch를 Linux에서 안정적으로 동작시키려면 다음 커널 파라미터 및 리소스 제한을 설정합니다.
 이는 주로 TAR.GZ 버전(OpenSearch를 수동으로 설치하는 경우)에서 필요합니다.
-RPM / DEB 버전에서는 OpenSearch 및 |Fess| 패키지가 systemd를 통해 파일 디스크립터 수 등을 설정하지만, ``vm.max_map_count`` 는 호스트 측 커널 설정이므로 어느 방식이든 확인하시기 바랍니다.
+RPM / DEB 버전에서는 OpenSearch 및 |Fess| 패키지가 systemd를 통해 파일 디스크립터 수 등을 설정하지만, ``vm.max_map_count`` 는 호스트 측 커널 설정이므로 어느 방식이든 확인하십시오.
 
 가상 메모리 최대 맵 수
 ----------------------
@@ -65,7 +65,7 @@ OpenSearch는 다수의 메모리 맵을 사용하므로 ``vm.max_map_count`` �
 
 OpenSearch를 수동으로 실행하는 경우(TAR.GZ 버전)에는 OpenSearch를 실행하는 사용자의 파일 디스크립터 수 상한을 ``65535`` 이상으로 설정합니다.
 
-``/etc/security/limits.conf`` 에 다음을 추가합니다(``opensearch`` 는 OpenSearch를 실행하는 사용자 이름으로 바꿔주세요)::
+``/etc/security/limits.conf`` 에 다음을 추가합니다(``opensearch`` 는 OpenSearch를 실행하는 사용자 이름으로 바꿔 주십시오)::
 
     opensearch  -  nofile  65535
 
@@ -81,7 +81,7 @@ ZIP 버전 설치
 
 .. important::
 
-   OpenSearch 는 ``root`` 로는 시작되지 않으므로 일반 사용자로 설치하고 실행하십시오. 아래의 ``bin/fess-setup`` 도 같은 사용자로 실행하여, 압축 해제되는 파일의 소유자가 그 사용자가 되도록 하십시오. ``root`` 로 시작하려다 이미 거부된 경우에는 :doc:`run` 을 참조하십시오.
+   OpenSearch 는 ``root`` 로는 시작할 수 없으므로 일반 사용자로 설치하고 실행하십시오. 아래의 ``bin/fess-setup`` 도 같은 사용자로 실행하여, 압축 해제되는 파일의 소유자가 그 사용자가 되도록 하십시오. ``root`` 로 시작하려다 이미 거부된 경우에는 :doc:`run` 을 참조하십시오.
 
 .. tip::
 
@@ -92,7 +92,7 @@ ZIP 버전 설치
        $ cd /path/to/fess-15.11.0
        $ bin/fess-setup install opensearch
 
-   이 방법으로 설치한 OpenSearch 는 ``bin/fess.in.sh`` 가 찾아서 ``FESS_DICTIONARY_PATH`` 를 자동으로 설정하므로, OpenSearch 를 같은 호스트에서 실행하는 한 단계 2 의 「Fess 설정」은 변경할 필요가 없습니다. 명령은 추가한 설정과, ``bin/fess.in.sh`` 가 이 설치를 찾을 수 있는지를 표시합니다. OpenSearch 가 ``localhost`` 이외의 주소에서 수신 대기하기 전에 절차 3의 경고를 확인하십시오.
+   이 방법으로 설치한 OpenSearch 는 ``bin/fess.in.sh`` 가 찾아서 ``FESS_DICTIONARY_PATH`` 를 자동으로 설정하므로, OpenSearch 를 같은 호스트에서 실행하는 한 단계 2 의 "Fess 설정"은 변경할 필요가 없습니다. 명령은 추가한 설정과, ``bin/fess.in.sh`` 가 이 설치를 찾을 수 있는지를 표시합니다. OpenSearch 가 ``localhost`` 이외의 주소에서 수신 대기하기 전에 절차 3의 경고를 확인하십시오.
 
    절차를 하나씩 확인하려는 경우나 기존 OpenSearch 를 사용하는 경우에는 아래를 따르십시오.
    기존 OpenSearch 에 플러그인만 설치하려면
@@ -106,7 +106,7 @@ ZIP 버전 설치
        $ brew install opensearch
        $ bin/fess-setup install opensearch-plugins --opensearch-home $(brew --prefix opensearch)
 
-   그런 다음 절차 3과 같이 OpenSearch 를 설정하고, 단계 2 의 「Fess 설정」에 따라 ``FESS_DICTIONARY_PATH`` 를 설정하십시오.
+   그런 다음 절차 3과 같이 OpenSearch 를 설정하고, 단계 2 의 "Fess 설정"에 따라 ``FESS_DICTIONARY_PATH`` 를 설정하십시오.
 
 1. OpenSearch 다운로드
 
@@ -123,7 +123,7 @@ ZIP 버전 설치
    .. note::
 
       이 예제에서는 OpenSearch 3.10.1을 사용하고 있습니다.
-      |Fess| 15.11은 OpenSearch 3.10.1에 대응합니다.
+      |Fess| 15.11은 OpenSearch 3.10.1을 지원합니다.
 
 2. OpenSearch 플러그인 설치
 
@@ -171,7 +171,7 @@ ZIP 버전 설치
       ``plugins.security.disabled: true`` 는 개발 환경이나 테스트 환경에서만 사용하십시오.
       운영 환경에서는 OpenSearch의 보안 플러그인을 활성화하고 적절한 인증·인가 설정을 수행하십시오.
       OpenSearch 2.12 이후 버전에서 보안 플러그인을 활성화하는 경우, 최초 시작 시 관리자 비밀번호(환경 변수 ``OPENSEARCH_INITIAL_ADMIN_PASSWORD``)를 설정해야 합니다.
-      자세한 내용은 :doc:`security` 를 참조하십시오.
+      자세한 내용은 :doc:`security` 을 참조하십시오.
 
    .. tip::
 
@@ -207,7 +207,7 @@ ZIP 버전 설치
 
 2. Fess 설정
 
-   OpenSearch 연결 정보는 ``bin/fess.in.sh`` 에 있습니다. ``bin/fess-setup install opensearch`` 로 |Fess| 디렉터리의 ``opensearch/`` 에 설치하고 같은 호스트에서 실행하는 OpenSearch 라면 이 파일을 변경할 필요가 없습니다. ``SEARCH_ENGINE_HTTP_URL`` 의 기본값은 ``http://localhost:9200`` 이며, ``FESS_DICTIONARY_PATH`` 에는 ``dictionary/`` 가 설정됩니다. OpenSearch 는 이 상대 경로를 자신의 설정 디렉터리를 기준으로 해석하므로, 이는 해당 OpenSearch 의 ``config/dictionary`` 디렉터리를 가리킵니다. |Fess| 는 생성하는 각 인덱스의 Analyzer 설정에 이 값을 기록하므로, 상대 경로이면 OpenSearch 디렉터리가 이동하더라도(예: 인접한 디렉터리로 업그레이드) 인덱스를 계속 사용할 수 있습니다. 아래에 설명하는 대로 절대 경로를 설정할 수도 있습니다.
+   OpenSearch 연결 정보는 ``bin/fess.in.sh`` 에 있습니다. ``bin/fess-setup install opensearch`` 로 |Fess| 디렉터리의 ``opensearch/`` 에 설치하고 같은 호스트에서 실행하는 OpenSearch 라면 이 파일을 변경할 필요가 없습니다. ``SEARCH_ENGINE_HTTP_URL`` 의 기본값은 ``http://localhost:9200`` 이며, ``FESS_DICTIONARY_PATH`` 에는 ``dictionary/`` 가 설정됩니다. OpenSearch 는 이 상대 경로를 자신의 설정 디렉터리를 기준으로 해석하므로, 이는 해당 OpenSearch 의 ``config/dictionary`` 디렉터리를 가리킵니다. |Fess| 는 생성하는 각 인덱스의 애널라이저 설정에 이 값을 기록하므로, 상대 경로이면 OpenSearch 디렉터리가 이동하더라도(예: 인접한 디렉터리로 업그레이드) 인덱스를 계속 사용할 수 있습니다. 아래에 설명하는 대로 절대 경로를 설정할 수도 있습니다.
 
    .. note::
 
@@ -239,7 +239,7 @@ ZIP 버전 설치
 
       - ``FESS_DICTIONARY_PATH`` 에는 OpenSearch의 ``opensearch.yml`` 에서 지정한 ``configsync.config_path`` 와 동일한 경로를 설정하십시오. 설정하지 않으면 |Fess| 는 인덱스를 생성할 수 없어 시작되지 않습니다.
       - ``configsync.config_path`` 가 해당 OpenSearch 의 ``config/dictionary`` 디렉터리( ``bin/fess-setup`` 이 설정하는 값)라면, 절대 경로 대신 ``FESS_DICTIONARY_PATH=dictionary/`` 를 지정할 수 있습니다.
-      - OpenSearch를 다른 호스트에서 실행하는 경우 ``SEARCH_ENGINE_HTTP_URL`` 줄의 URL 을 그 호스트로 변경하십시오. 예: ``SEARCH_ENGINE_HTTP_URL=${SEARCH_ENGINE_HTTP_URL:-http://192.168.1.100:9200}`` . 이때 ``FESS_DICTIONARY_PATH`` 에는 그 서버의 ``configsync.config_path`` 를 설정합니다.
+      - OpenSearch를 다른 호스트에서 실행하는 경우 ``SEARCH_ENGINE_HTTP_URL`` 줄의 URL 을 그 호스트로 변경하십시오. 예: ``SEARCH_ENGINE_HTTP_URL=${SEARCH_ENGINE_HTTP_URL:-http://192.168.1.100:9200}``. 이때 ``FESS_DICTIONARY_PATH`` 에는 그 서버의 ``configsync.config_path`` 를 설정합니다.
       - 파일을 편집하는 대신 |Fess| 를 시작하는 환경에서 두 변수를 export 할 수도 있습니다. export 한 ``SEARCH_ENGINE_HTTP_URL`` 은 파일의 URL 보다 우선하며, export 한 ``FESS_DICTIONARY_PATH`` 는 파일의 해당 줄이 주석 상태로 남아 있으면 사용됩니다.
       - 새로 ``SEARCH_ENGINE_HTTP_URL=...`` 줄을 추가하지 말고 기존 줄을 편집하십시오.
 
@@ -286,9 +286,9 @@ RPM 버전은 Red Hat Enterprise Linux, CentOS, Fedora 등 RPM 기반 Linux 배�
 
       ``<password>`` 는 강력한 비밀번호로 바꾸십시오. 8~100자이며 대문자, 소문자, 숫자, 특수 문자를 각각 1자 이상 포함해야 하고, OpenSearch 의 강도 검사(``zxcvbn``)에서 ``strong`` 이상으로 평가되어야 합니다. 셸이 해석하는 문자가 포함된 경우에는 작은따옴표로 감싸십시오. 저장소에서 설치하는 경우에도 마찬가지입니다.
 
-      이 지정은 패키지 설치에만 필요합니다. 아래 항목 3 의 ``plugins.security.disabled: true`` 는 개발 환경용으로 보안 플러그인을 비활성화하는 설정 그대로입니다. 운영 환경의 보안 설정은 :doc:`security` 를 참조하십시오.
+      이 지정은 패키지 설치에만 필요합니다. 아래 항목 3 의 ``plugins.security.disabled: true`` 는 개발 환경용으로 보안 플러그인을 비활성화하는 설정 그대로입니다. 운영 환경의 보안 설정은 :doc:`security` 을 참조하십시오.
 
-   또는 리포지토리를 추가하여 설치할 수도 있습니다.
+   또는 저장소를 추가하여 설치할 수도 있습니다.
    자세한 내용은 `Installing OpenSearch <https://opensearch.org/docs/latest/install-and-configure/install-opensearch/rpm/>`__ 를 참조하십시오.
 
 2. OpenSearch 플러그인 설치
@@ -328,7 +328,7 @@ RPM 버전은 Red Hat Enterprise Linux, CentOS, Fedora 등 RPM 기반 Linux 배�
    .. warning::
 
       운영 환경에서는 ``plugins.security.disabled: true`` 를 사용하지 마십시오.
-      :doc:`security` 를 참조하여 적절한 보안 설정을 수행하십시오.
+      :doc:`security` 을 참조하여 적절한 보안 설정을 수행하십시오.
 
 단계 2: Fess 설치
 -----------------
@@ -351,7 +351,7 @@ RPM 버전은 Red Hat Enterprise Linux, CentOS, Fedora 등 RPM 기반 Linux 배�
 
        $ sudo vi /etc/sysconfig/fess
 
-   OpenSearch 연결 정보를 설정합니다. ``FESS_DICTIONARY_PATH`` 의 기본값 ``/var/lib/opensearch/config/`` 는 단계 3의 ``configsync.config_path`` 와 다르므로 다음과 같이 변경합니다. ``SEARCH_ENGINE_HTTP_URL`` 은 필요에 따라 변경하십시오::
+   OpenSearch 연결 정보를 설정합니다. ``FESS_DICTIONARY_PATH`` 의 기본값 ``/var/lib/opensearch/config/`` 는 절차 3의 ``configsync.config_path`` 와 다르므로 다음과 같이 변경합니다. ``SEARCH_ENGINE_HTTP_URL`` 은 필요에 따라 변경하십시오::
 
        SEARCH_ENGINE_HTTP_URL=http://localhost:9200
        FESS_DICTIONARY_PATH=/etc/opensearch/dictionary/
@@ -408,9 +408,9 @@ DEB 버전은 Debian, Ubuntu 등 DEB 기반 Linux 배포판에서 사용합니�
 
       ``<password>`` 는 강력한 비밀번호로 바꾸십시오. 8~100자이며 대문자, 소문자, 숫자, 특수 문자를 각각 1자 이상 포함해야 하고, OpenSearch 의 강도 검사(``zxcvbn``)에서 ``strong`` 이상으로 평가되어야 합니다. 셸이 해석하는 문자가 포함된 경우에는 작은따옴표로 감싸십시오. 저장소에서 설치하는 경우에도 마찬가지입니다.
 
-      이 지정은 패키지 설치에만 필요합니다. 아래 항목 3 의 ``plugins.security.disabled: true`` 는 개발 환경용으로 보안 플러그인을 비활성화하는 설정 그대로입니다. 운영 환경의 보안 설정은 :doc:`security` 를 참조하십시오.
+      이 지정은 패키지 설치에만 필요합니다. 아래 항목 3 의 ``plugins.security.disabled: true`` 는 개발 환경용으로 보안 플러그인을 비활성화하는 설정 그대로입니다. 운영 환경의 보안 설정은 :doc:`security` 을 참조하십시오.
 
-   또는 리포지토리를 추가하여 설치할 수도 있습니다.
+   또는 저장소를 추가하여 설치할 수도 있습니다.
    자세한 내용은 `Installing OpenSearch <https://opensearch.org/docs/latest/install-and-configure/install-opensearch/debian/>`__ 를 참조하십시오.
 
 2. OpenSearch 플러그인 설치
@@ -450,7 +450,7 @@ DEB 버전은 Debian, Ubuntu 등 DEB 기반 Linux 배포판에서 사용합니�
    .. warning::
 
       운영 환경에서는 ``plugins.security.disabled: true`` 를 사용하지 마십시오.
-      :doc:`security` 를 참조하여 적절한 보안 설정을 수행하십시오.
+      :doc:`security` 을 참조하여 적절한 보안 설정을 수행하십시오.
 
 단계 2: Fess 설치
 -----------------
@@ -473,7 +473,7 @@ DEB 버전은 Debian, Ubuntu 등 DEB 기반 Linux 배포판에서 사용합니�
 
        $ sudo vi /etc/default/fess
 
-   OpenSearch 연결 정보를 설정합니다. ``FESS_DICTIONARY_PATH`` 의 기본값 ``/var/lib/opensearch/config/`` 는 단계 3의 ``configsync.config_path`` 와 다르므로 다음과 같이 변경합니다. ``SEARCH_ENGINE_HTTP_URL`` 은 필요에 따라 변경하십시오::
+   OpenSearch 연결 정보를 설정합니다. ``FESS_DICTIONARY_PATH`` 의 기본값 ``/var/lib/opensearch/config/`` 는 절차 3의 ``configsync.config_path`` 와 다르므로 다음과 같이 변경합니다. ``SEARCH_ENGINE_HTTP_URL`` 은 필요에 따라 변경하십시오::
 
        SEARCH_ENGINE_HTTP_URL=http://localhost:9200
        FESS_DICTIONARY_PATH=/etc/opensearch/dictionary/
@@ -525,7 +525,7 @@ DEB 버전은 Debian, Ubuntu 등 DEB 기반 Linux 배포판에서 사용합니�
 
        $ sudo ls -ld /etc/opensearch/dictionary/
 
-3. **커널 매개변수 확인**
+3. **커널 파라미터 확인**
 
    ::
 

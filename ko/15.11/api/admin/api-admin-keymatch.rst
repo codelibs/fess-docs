@@ -65,7 +65,7 @@ KeyMatch API는 |Fess| 의 키 매치(검색 키워드와 결과의 연결)를 �
    * - ``size``
      - Integer
      - 아니오
-     - 페이지당 건수 (기본값: 25。\ ``paging.page.size`` 의 설정값)
+     - 페이지당 건수 (기본값: 25. ``paging.page.size`` 의 설정값)
    * - ``page``
      - Integer
      - 아니오
@@ -104,8 +104,8 @@ KeyMatch API는 |Fess| 의 키 매치(검색 키워드와 결과의 연결)를 �
 .. note::
 
    ``total`` 에는 필터링 조건에 일치하는 총 건수가 설정됩니다 (현재 페이지의 건수가 아닙니다).
-   각 설정 객체에는 위의 필드 외에도, 값이 설정되어 있는 경우 ``virtual_host`` 、
-   ``created_by`` 、 ``created_time`` 、 ``updated_by`` 、 ``updated_time`` 이 포함됩니다.
+   각 설정 객체에는 위의 필드 외에도, 값이 설정되어 있는 경우 ``virtual_host`` ,
+   ``created_by`` , ``created_time`` , ``updated_by`` , ``updated_time`` 이 포함됩니다.
 
 키 매치 조회
 ==============
@@ -143,7 +143,7 @@ KeyMatch API는 |Fess| 의 키 매치(검색 키워드와 결과의 연결)를 �
 .. note::
 
    ``version_no`` 는 낙관적 잠금(Optimistic Lock)을 위한 버전 번호입니다. 키 매치를 업데이트할 때는
-   조회 시 얻은 ``version_no`` 를 요청 본문에 지정해 주세요. 지정한 ID가 존재하지 않는 경우 오류가 반환됩니다.
+   조회 시 얻은 ``version_no`` 를 요청 본문에 지정해 주십시오. 지정한 ID가 존재하지 않는 경우 오류가 반환됩니다.
 
 키 매치 만들기
 ==============
@@ -247,7 +247,7 @@ KeyMatch API는 |Fess| 의 키 매치(검색 키워드와 결과의 연결)를 �
 필드 설명
 ~~~~~~~~~~~~~~
 
-만들기 시의 필드 ( ``term`` 、 ``query`` 、 ``max_size`` 、 ``boost`` 、 ``virtual_host`` ) 에 더해,
+생성 시의 필드( ``term`` , ``query`` , ``max_size`` , ``boost`` , ``virtual_host`` )에 더해,
 아래 필드를 지정합니다.
 
 .. list-table::
@@ -338,5 +338,5 @@ KeyMatch API는 |Fess| 의 키 매치(검색 키워드와 결과의 연결)를 �
 =========
 
 - :doc:`api-admin-overview` - Admin API 개요
-- :doc:`api-admin-elevateword` - 엘리베이트 워드 API
+- :doc:`api-admin-elevateword` - 추가 단어 API
 - :doc:`../../admin/keymatch-guide` - 키 매치 관리 가이드

@@ -8,7 +8,7 @@
 웹앱 플러그인(``fess-webapp-*``)은 |Fess| 의 웹 애플리케이션을 확장하는
 플러그인입니다. 다른 종류의 플러그인과 달리 Action 클래스나 JSP 를 직접
 추가하는 것이 아니라, DI 컨테이너(Lasta Di)에 대해 **컴포넌트를 추가하거나
-교체** 함으로써 기능을 확장합니다. 대표적인 용도는 다음과 같습니다:
+교체**\ 함으로써 기능을 확장합니다. 대표적인 용도는 다음과 같습니다:
 
 - 새로운 컴포넌트(헬퍼·서비스 등)의 추가
 - |Fess| 본체 컴포넌트의 교체(서브클래스화)
@@ -27,7 +27,7 @@
 
 웹앱 플러그인의 구현 템플릿인
 `fess-webapp-example <https://github.com/codelibs/fess-webapp-example>`__ 를
-예로 들면, 플러그인은 「구현 클래스」와 「DI 등록 파일」로 구성됩니다:
+예로 들면, 플러그인은 "구현 클래스"와 "DI 등록 파일"로 구성됩니다:
 
 ::
 
@@ -45,7 +45,7 @@
 
    구현 클래스의 패키지는 ``org.codelibs.fess.webapp.<플러그인 이름>`` 을
    사용합니다. DI 설정 파일은 ``src/main/resources/`` 에 배치합니다.
-   데이터스토어 플러그인과 달리 ``src/main/webapp/`` 나 JSP 는 포함하지
+   데이터 스토어 플러그인과 달리 ``src/main/webapp/`` 나 JSP 는 포함하지
    않습니다.
 
 pom.xml과 매니페스트
@@ -57,7 +57,7 @@ pom.xml과 매니페스트
 시 필요한 라이브러리는 일반 스코프로 선언합니다.
 
 웹앱 플러그인에서 가장 중요한 것은 JAR 매니페스트에 ``Fess-WebAppJar: true``
-를 부여하는 것입니다. 이 선언에 의해 |Fess| 는 플러그인의 클래스와 DI 설정
+를 부여하는 것입니다. 이 선언으로 |Fess| 는 플러그인의 클래스와 DI 설정
 파일을 웹 애플리케이션의 클래스로더에 마운트합니다. 이 설정은
 ``maven-jar-plugin`` 으로 수행합니다:
 
@@ -95,7 +95,7 @@ pom.xml 전체 구성(부모 POM·의존 관계 선언 방법 등)은
 
 가장 기본적인 확장 방법은 자체 컴포넌트를 추가하는 것입니다. Lasta Di 는
 클래스패스 상의 ``app++.xml`` 을 |Fess| 본체의 ``app.xml`` 로부터 구축되는
-``app`` 네임스페이스에 **병합** 합니다(끝의 ``++`` 는 추가 병합 규약입니다).
+``app`` 네임스페이스에 **병합**\ 합니다(끝의 ``++`` 는 추가 병합 규약입니다).
 추가하는 컴포넌트는 |Fess| 본체에 존재하지 않는 이름을 사용하므로, 아무것도
 덮어쓰지 않습니다.
 
@@ -129,11 +129,11 @@ pom.xml 전체 구성(부모 POM·의존 관계 선언 방법 등)은
 
         @PostConstruct
         public void init() {
-            // DI 에 의한 생성 후 한 번만 호출되는 초기화 처리
+            // DI 로 생성된 후 한 번만 호출되는 초기화 처리
         }
 
         public String getPluginLabel() {
-            // 코어의 SystemHelper 를 재사용하여 실행 중인 Fess 버전을 취득
+            // 코어의 SystemHelper 를 재사용하여 실행 중인 Fess 버전을 가져오기
             final SystemHelper systemHelper = ComponentUtil.getSystemHelper();
             final String version = systemHelper != null ? systemHelper.getProductVersion() : "unknown";
             return pluginName + " (Fess " + version + ")";
@@ -142,7 +142,7 @@ pom.xml 전체 구성(부모 POM·의존 관계 선언 방법 등)은
 
 .. tip::
 
-   먼저 이 「컴포넌트 추가」를 검토하십시오. 코어 기능을 변경할 필요가
+   먼저 이 "컴포넌트 추가"를 검토하십시오. 코어 기능을 변경할 필요가
    없는 한, 교체보다 안전하고 유지보수성이 뛰어납니다.
 
 코어 컴포넌트 교체(fess+componentName.xml)
@@ -150,7 +150,7 @@ pom.xml 전체 구성(부모 POM·의존 관계 선언 방법 등)은
 
 |Fess| 본체 컴포넌트의 동작을 변경하고 싶은 경우, 대상 클래스를
 서브클래스화하고 ``<baseDicon>+<componentName>.xml`` 이라는 이름의 DI
-설정 파일로 **동일한 컴포넌트 이름으로 재등록** 합니다. 예를 들어
+설정 파일로 **동일한 컴포넌트 이름으로 재등록**\ 합니다. 예를 들어
 ``systemHelper`` 는 |Fess| 본체의 ``fess.xml`` 에서 선언되어 있으므로,
 교체 파일은 ``fess+systemHelper.xml`` 이 됩니다(``app+systemHelper.xml``
 이 아닙니다).
@@ -263,7 +263,7 @@ REST API 추가(fess_api++.xml)
 비밀번호 해시 알고리즘 추가(fess++.xml)
 ---------------------------------------
 
-로컬 사용자의 비밀번호 해시는 컴포넌트가 만듭니다. 저장된 비밀번호는 ``{id}hash`` 형식입니다. |Fess| 는 저장된 값의 ``id`` 와, 새 비밀번호의 경우 ``app.password.algorithm`` 의 값(기본값은 ``bcrypt`` )으로 DI 컴포넌트 ``<id>PasswordEncoder`` 를 찾습니다. ``<sso.type>Authenticator`` 와 ``<storage.type>StorageClient`` 를 해석하는 방식과 같습니다. |Fess| 는 ``bcryptPasswordEncoder`` 를 직접 등록합니다. 알고리즘을 추가하려면 ``org.codelibs.fess.crypto.password.PasswordEncoder`` 를 구현하고 그 클래스를 ``fess++.xml`` 에 등록합니다. ``fess++.xml`` 은 Lasta Di가 |Fess| 코어의 ``fess.xml`` 에 병합합니다.
+로컬 사용자의 비밀번호 해시는 컴포넌트가 만듭니다. 저장된 비밀번호는 ``{id}hash`` 형식입니다. |Fess| 는 저장된 값의 ``id`` 와, 새 비밀번호의 경우 ``app.password.algorithm`` 의 값(기본값은 ``bcrypt`` )으로 DI 컴포넌트 ``<id>PasswordEncoder`` 를 찾습니다. ``<sso.type>Authenticator`` 와 ``<storage.type>StorageClient`` 를 해석하는 방식과 같습니다. |Fess| 는 ``bcryptPasswordEncoder`` 를 직접 등록합니다. 알고리즘을 추가하려면 ``org.codelibs.fess.crypto.password.PasswordEncoder`` 를 구현하고 그 클래스를 ``fess++.xml`` 에 등록합니다. ``fess++.xml`` 은 Lasta Di 가 |Fess| 본체의 ``fess.xml`` 에 병합합니다.
 
 .. code-block:: xml
 

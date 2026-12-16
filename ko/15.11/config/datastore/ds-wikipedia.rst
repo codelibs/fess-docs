@@ -39,19 +39,19 @@ Wikipedia, 다른 Wikimedia 프로젝트, 모든 MediaWiki 사이트의 덤프�
 
 1. 플러그인 설치가 필요합니다
 2. HTTP(S) URL 또는 |Fess| 서버상의 경로로 덤프 파일에 접근할 수 있어야 합니다
-3. 크롤링 시간이 필요합니다. 큰 Wikipedia의 덤프는 수 기가바이트입니다. 먼저 ``limit`` 를 지정하여 설정을 시험해 보세요
+3. 크롤링 시간이 필요합니다. 큰 Wikipedia의 덤프는 수 기가바이트입니다. 먼저 ``limit`` 을 지정하여 설정을 시험해 보십시오
 
 플러그인 설치
 -------------
 
 관리 화면의 "시스템" → "플러그인"에서 설치하거나, ``bin/fess-setup install plugin fess-ds-wikipedia`` 를 실행한 후
 |Fess| 를 재시작합니다.
-자세한 내용은 :doc:`../../admin/plugin-guide` 를 참조하세요.
+자세한 내용은 :doc:`../../admin/plugin-guide` 을 참조하십시오.
 
 설정 방법
 =========
 
-관리 화면에서 "크롤러" → "데이터 스토어" → "새로 만들기"에서 설정합니다.
+관리 화면에서 "크롤러" → "데이터 저장소" → "새로 만들기"에서 설정합니다.
 
 기본 설정
 ---------
@@ -90,8 +90,8 @@ Wikipedia, 다른 Wikimedia 프로젝트, 모든 MediaWiki 사이트의 덤프�
    * - ``url``
      - 아니오
      - 덤프의 위치. HTTP(S) URL, ``file:`` URL 또는 로컬 경로. 기본값은 영어판 Wikipedia 덤프
-       (``http://download.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles.xml.bz2``)이므로 반드시 명시적으로 지정하세요.
-       ``source=cirrus`` 에서 지정할 수 있는 형식은 "CirrusSearch 덤프"를 참조하세요
+       (``http://download.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles.xml.bz2``)이므로 반드시 명시적으로 지정하십시오.
+       ``source=cirrus`` 에서 지정할 수 있는 형식은 "CirrusSearch 덤프"를 참조하십시오
    * - ``source``
      - 아니오
      - ``auto``, ``cirrus``, ``xml`` 중 하나(기본값: ``auto``)
@@ -109,7 +109,7 @@ Wikipedia, 다른 Wikimedia 프로젝트, 모든 MediaWiki 사이트의 덤프�
      - XML 파서가 처리하는 엔터티의 총 크기 상한(바이트, 기본값: ``100000000``). ``source=xml`` 에만 적용됩니다
    * - ``text_extractor``
      - 아니오
-     - XML 덤프의 위키텍스트를 일반 텍스트로 변환하는 방법. ``sweble`` (기본값) 또는 ``regex``. "XML 덤프의 일반 텍스트 변환"을 참조하세요
+     - XML 덤프의 위키텍스트를 일반 텍스트로 변환하는 방법. ``sweble`` (기본값) 또는 ``regex``. "XML 덤프의 일반 텍스트 변환"을 참조하십시오
    * - ``drop_templates``
      - 아니오
      - XML 덤프의 ``content`` 에서 텍스트를 제외할 템플릿 이름의 쉼표 구분 목록. ``*`` 은 모든 템플릿을 제외합니다
@@ -140,7 +140,7 @@ CirrusSearch 덤프는 ``jawiki_content-20261004-00000.json.bz2`` 와 같은 번
 .. note::
 
    Wikimedia 서버에서는 오래된 날짜의 덤프가 삭제됩니다. 크롤링을 설정하기 전에
-   ``https://dumps.wikimedia.org/other/cirrus_search_index/`` 의 목록에서 존재하는 날짜를 확인하세요.
+   ``https://dumps.wikimedia.org/other/cirrus_search_index/`` 의 목록에서 존재하는 날짜를 확인하십시오.
 
 스크립트 설정
 -------------
@@ -196,7 +196,7 @@ CirrusSearch 덤프는 ``jawiki_content-20261004-00000.json.bz2`` 와 같은 번
    * - ``timestamp``
      - 페이지의 타임스탬프
    * - ``ns``
-     - 이름공간 번호
+     - 네임스페이스 번호
    * - ``categories``, ``links``
      - 페이지의 분류와 링크 대상 페이지
    * - ``redirect``, ``redirectTitle``
@@ -204,7 +204,7 @@ CirrusSearch 덤프는 ``jawiki_content-20261004-00000.json.bz2`` 와 같은 번
    * - ``stub``, ``disambiguation``
      - 페이지가 토막글인지 여부와 동음이의 문서인지 여부
    * - ``lang``, ``host``, ``site``, ``url``
-     - 덤프의 위치에서 도출됩니다. "덤프의 위치에서 도출되는 값"을 참조하세요
+     - 덤프의 위치에서 도출됩니다. "덤프의 위치에서 도출되는 값"을 참조하십시오
 
 ``source=cirrus`` 에서는 다음 값도 사용할 수 있습니다:
 
@@ -250,14 +250,14 @@ Wikiquote(``jawikiquote-...``) 같은 자매 프로젝트는 잘못된 호스트
 
    덤프 이름이 일치하지 않으면 ``host``, ``site``, ``url`` 은 설정되지 않고, ``url`` 에는 ``url`` 파라미터의 값, 즉 덤프의 위치가 남습니다.
    스크립트에서 ``url`` 을 그대로 사용하면 모든 페이지가 같은 URL이 되어 크롤링 전체가 인덱스에서 한 건의 문서가 됩니다. 오류도 출력되지 않습니다.
-   이름을 바꾼 덤프나 다른 Wikimedia 프로젝트에서는 위 예제처럼 스크립트에서 URL을 조립하세요. 예:
+   이름을 바꾼 덤프나 다른 Wikimedia 프로젝트에서는 위 예제처럼 스크립트에서 URL을 조립하십시오. 예:
    ``url="https://ja.wikiquote.org/wiki/" + encodedTitle``
 
 XML 덤프의 일반 텍스트 변환
 ---------------------------
 
-``source=xml`` 에서는 위키텍스트를 Sweble 위키텍스트 파서로 일반 텍스트로 변환합니다. 이름공간 이름은 내보내기의 ``<siteinfo>`` 에서 읽으므로,
-이미지와 분류 구문은 어떤 언어(``[[ファイル:...]]``, ``[[Kategorie:...]]``)에서도, 고유한 이름공간 이름을 가진 위키에서도 인식됩니다.
+``source=xml`` 에서는 위키텍스트를 Sweble 위키텍스트 파서로 일반 텍스트로 변환합니다. 네임스페이스 이름은 내보내기의 ``<siteinfo>`` 에서 읽으므로,
+이미지와 분류 구문은 어떤 언어(``[[ファイル:...]]``, ``[[Kategorie:...]]``)에서도, 고유한 네임스페이스 이름을 가진 위키에서도 인식됩니다.
 Sweble이 변환하지 못하는 페이지는 정규식으로 변환됩니다.
 
 ``text_extractor=regex`` 는 모든 페이지를 정규식으로 변환합니다. 몇 배 빠르지만 중첩된 템플릿, 표, 여러 줄에 걸친 마크업이 텍스트에 남습니다.
@@ -348,19 +348,19 @@ XML 덤프로 일본어판 Wikipedia를 크롤링(출처 템플릿 제외)
 색인되는 문서가 한 건뿐임
 -------------------------
 
-"덤프의 위치에서 도출되는 값"을 참조하세요. 스크립트가 모든 페이지에 대해 ``url`` 을 설정하고 있는지 확인합니다.
+"덤프의 위치에서 도출되는 값"을 참조하십시오. 스크립트가 모든 페이지에 대해 ``url`` 을 설정하고 있는지 확인합니다.
 
 크롤링에 시간이 너무 오래 걸림
 ------------------------------
 
-1. 먼저 ``limit`` 를 지정하여 설정을 확인합니다
+1. 먼저 ``limit`` 을 지정하여 설정을 확인합니다
 2. ``source=cirrus`` 를 사용합니다. XML 덤프에서는 ``text_extractor=regex`` 를 사용합니다
 3. 덤프를 |Fess| 서버에 배치하고 로컬 경로를 지정합니다
 
 콘텐츠에 위키텍스트 마크업이 남음
 ---------------------------------
 
-CirrusSearch 덤프(``source=cirrus``)를 사용하세요. ``source=xml`` 에서 ``text_extractor=regex`` 는 중첩된 템플릿, 표, 여러 줄 마크업을 텍스트에 남기므로 ``sweble`` (기본값)을 사용하세요.
+CirrusSearch 덤프(``source=cirrus``)를 사용하십시오. ``source=xml`` 에서 ``text_extractor=regex`` 는 중첩된 템플릿, 표, 여러 줄 마크업을 텍스트에 남기므로 ``sweble`` (기본값)을 사용하십시오.
 
 덤프를 읽을 수 없음
 -------------------

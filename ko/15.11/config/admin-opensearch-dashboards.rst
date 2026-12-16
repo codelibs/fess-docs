@@ -14,7 +14,7 @@
 시각화 가능한 정보
 ------------------
 
-동봉된 대시보드 정의 (``fess_log.ndjson``) 를 임포트하면, ``fess_log`` 대시보드와 다음 6가지 시각화가 등록됩니다.
+동봉된 대시보드 정의(``fess_log.ndjson``)를 임포트하면, ``fess_log`` 대시보드와 다음 6가지 시각화가 등록됩니다.
 
 -  검색 결과 표시에 걸리는 평균 응답 시간 (``average-response-time``)
 -  일정 시간당 검색 요청 수 (``search-query-counts-per-sec``)
@@ -23,7 +23,7 @@
 -  검색 결과가 0건인 검색 키워드 순위 (``search-term-rank-of-no-results``)
 -  검색 결과 평균 히트 건수 (``hit-counts``)
 
-이들에 더하여 Visualize 기능을 사용하여 새 그래프를 생성하고 대시보드에 추가하는 것으로, 독자적인 모니터링 대시보드를 구축할 수도 있습니다.
+이들에 더하여 Visualize 기능을 사용하여 새 그래프를 생성하여 대시보드에 추가하면 독자적인 모니터링 대시보드를 구축할 수도 있습니다.
 
 OpenSearch Dashboards를 통한 데이터 시각화 설정
 ================================================
@@ -77,13 +77,13 @@ OpenSearch Dashboards 시작
 
 검색 로그를 시각화하기 위한 인덱스 패턴을 작성합니다.
 
-1. 왼쪽 메뉴에서 「Management」(OpenSearch Dashboards 버전에 따라 「Dashboards Management」)를 선택합니다.
-2. 「Index Patterns」를 선택합니다.
-3. 「Create index pattern」 버튼을 클릭합니다.
+1. 왼쪽 메뉴에서 "Management"(OpenSearch Dashboards 버전에 따라 "Dashboards Management")를 선택합니다.
+2. "Index Patterns"를 선택합니다.
+3. "Create index pattern" 버튼을 클릭합니다.
 4. Index pattern name에 ``fess_log*`` 를 입력합니다.
-5. 「Next step」 버튼을 클릭합니다.
+5. "Next step" 버튼을 클릭합니다.
 6. Time field에서 ``requestedAt`` 을 선택합니다.
-7. 「Create index pattern」 버튼을 클릭합니다.
+7. "Create index pattern" 버튼을 클릭합니다.
 
 .. note::
    |Fess| 의 검색 로그는 ``fess_log.search_log``, 클릭 로그는 ``fess_log.click_log`` 와 같이 ``fess_log`` 로 시작하는 여러 인덱스에 기록됩니다.
@@ -94,22 +94,22 @@ OpenSearch Dashboards 시작
 
 |Fess| 에 동봉된 대시보드 정의를 임포트하면, 미리 준비된 시각화와 대시보드를 사용할 수 있습니다.
 
-1. 왼쪽 메뉴에서 「Management」(OpenSearch Dashboards 버전에 따라 「Dashboards Management」)를 선택합니다.
-2. 「Saved Objects」를 선택합니다.
-3. 「Import」를 클릭합니다.
+1. 왼쪽 메뉴에서 "Management"(OpenSearch Dashboards 버전에 따라 "Dashboards Management")를 선택합니다.
+2. "Saved Objects"를 선택합니다.
+3. "Import"를 클릭합니다.
 4. |Fess| 의 설치 디렉터리에 있는 ``extension/kibana/fess_log.ndjson`` 을 선택합니다.
-5. 「Import」를 클릭하여 임포트를 실행합니다.
+5. "Import"를 클릭하여 임포트를 실행합니다.
 
 임포트가 완료되면 6가지 시각화와 ``fess_log`` 대시보드가 등록됩니다.
 
 .. note::
    ``fess_log.ndjson`` 에는 인덱스 패턴 ``fess_log*`` (시간 필드는 ``requestedAt``)도 포함되어 있습니다.
-   따라서 이 임포트를 수행하는 경우에는 앞의 「인덱스 패턴 설정」 절차에서 수동으로 작성할 필요가 없습니다. 수동으로 작성한 후에 임포트하면 같은 이름의 인덱스 패턴이 2개 등록됩니다.
+   따라서 이 임포트를 수행하는 경우에는 앞의 "인덱스 패턴 설정" 절차에서 수동으로 작성할 필요가 없습니다. 수동으로 작성한 후에 임포트하면 같은 이름의 인덱스 패턴이 2개 등록됩니다.
 
 대시보드 표시
 -------------
 
-1. 왼쪽 메뉴에서 「Dashboard」를 선택합니다.
+1. 왼쪽 메뉴에서 "Dashboard"를 선택합니다.
 2. ``fess_log`` 대시보드를 선택합니다.
 3. 검색 로그의 시각화 결과가 표시됩니다.
 4. 오른쪽 상단의 시간 범위 선택에서 표시할 기간을 지정할 수 있습니다.
@@ -122,36 +122,36 @@ OpenSearch Dashboards 시작
 시각화 작성
 ~~~~~~~~~~~
 
-1. 왼쪽 메뉴에서 「Visualize」를 선택합니다.
-2. 「Create visualization」 버튼을 클릭합니다.
+1. 왼쪽 메뉴에서 "Visualize"를 선택합니다.
+2. "Create visualization" 버튼을 클릭합니다.
 3. 시각화 유형(꺾은선 그래프, 원 그래프, 막대 그래프 등)을 선택합니다.
 4. 작성한 인덱스 패턴 ``fess_log*`` 를 선택합니다.
 5. 필요한 메트릭이나 버킷(집계 단위)을 설정합니다.
-6. 「Save」 버튼을 클릭하여 시각화를 저장합니다.
+6. "Save" 버튼을 클릭하여 시각화를 저장합니다.
 
 대시보드 작성
 ~~~~~~~~~~~~~
 
-1. 왼쪽 메뉴에서 「Dashboard」를 선택합니다.
-2. 「Create dashboard」 버튼을 클릭합니다.
-3. 「Add」 버튼을 클릭하여 작성한 시각화를 추가합니다.
-4. 레이아웃을 조정하고 「Save」 버튼을 클릭하여 저장합니다.
+1. 왼쪽 메뉴에서 "Dashboard"를 선택합니다.
+2. "Create dashboard" 버튼을 클릭합니다.
+3. "Add" 버튼을 클릭하여 작성한 시각화를 추가합니다.
+4. 레이아웃을 조정하고 "Save" 버튼을 클릭하여 저장합니다.
 
 타임존 설정
 -----------
 
 시간 표시가 올바르지 않은 경우 타임존을 설정합니다.
 
-1. 왼쪽 메뉴에서 「Management」(OpenSearch Dashboards 버전에 따라 「Dashboards Management」)를 선택합니다.
-2. 「Advanced Settings」를 선택합니다.
+1. 왼쪽 메뉴에서 "Management"(OpenSearch Dashboards 버전에 따라 "Dashboards Management")를 선택합니다.
+2. "Advanced Settings"를 선택합니다.
 3. ``dateFormat:tz`` 를 검색합니다.
 4. 타임존을 적절한 값(예: ``Asia/Tokyo`` 또는 ``UTC``)으로 설정합니다.
-5. 「Save」 버튼을 클릭합니다.
+5. "Save" 버튼을 클릭합니다.
 
 로그 데이터 확인
 ----------------
 
-1. 왼쪽 메뉴에서 「Discover」를 선택합니다.
+1. 왼쪽 메뉴에서 "Discover"를 선택합니다.
 2. 인덱스 패턴 ``fess_log*`` 를 선택합니다.
 3. 검색 로그 데이터가 표시됩니다.
 4. 오른쪽 상단의 시간 범위 선택에서 표시할 기간을 지정할 수 있습니다.
@@ -159,7 +159,7 @@ OpenSearch Dashboards 시작
 주요 검색 로그 필드
 -------------------
 
-|Fess| 의 검색 로그 (``fess_log.search_log``) 에는 다음과 같은 정보가 포함됩니다.
+|Fess| 의 검색 로그(``fess_log.search_log``)에는 다음과 같은 정보가 포함됩니다.
 
 .. list-table::
    :header-rows: 1
@@ -182,13 +182,13 @@ OpenSearch Dashboards 시작
    * - ``hitCountRelation``
      - 히트 건수가 정확한 값인지 하한값인지를 나타내는 관계(``eq``: 정확한 건수, ``gte``: 지정값 이상)
    * - ``queryOffset``
-     - 검색 결과 취득 시작 위치
+     - 검색 결과 가져오기 시작 위치
    * - ``queryPageSize``
      - 1페이지당 표시 건수
    * - ``userAgent``
      - 사용자의 브라우저 정보
    * - ``referer``
-     - 검색을 실행한 페이지의 참조 원 URL
+     - 검색을 실행한 페이지의 리퍼러 URL
    * - ``clientIp``
      - 클라이언트 IP 주소
    * - ``languages``

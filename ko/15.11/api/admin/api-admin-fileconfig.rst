@@ -6,7 +6,7 @@ FileConfig API
 ====
 
 FileConfig API는 |Fess| 의 파일 크롤링 설정을 관리하기 위한 API입니다.
-로컬 파일 시스템, SMB/CIFS 공유 폴더, FTP, 각종 오브젝트 스토리지 등의 크롤링 설정을 조작할 수 있습니다.
+로컬 파일 시스템, SMB/CIFS 공유 폴더, FTP, 각종 오브젝트 스토리지 등의 크롤링 설정을 관리할 수 있습니다.
 
 기본 URL
 =========
@@ -178,7 +178,7 @@ FileConfig API는 |Fess| 의 파일 크롤링 설정을 관리하기 위한 API�
 
    응답에는 등록 및 업데이트 시 자동으로 설정되는 ``created_by``, ``created_time``,
    ``updated_by``, ``updated_time``, ``version_no`` 가 포함됩니다.
-   ``version_no`` 는 업데이트 시 필요합니다 (아래의 「파일 크롤링 설정 업데이트」를 참조).
+   ``version_no`` 는 업데이트 시 필요합니다 (아래의 "파일 크롤링 설정 업데이트"를 참조).
 
 파일 크롤링 설정 생성
 ========================
@@ -266,7 +266,7 @@ FileConfig API는 |Fess| 의 파일 크롤링 설정을 관리하기 위한 API�
      - 표시 순서 (0 이상)
    * - ``permissions``
      - 아니오
-     - 접근 허용 역할 (여러 개인 경우 줄바꿈으로 구분). 생성(POST) 시 생략하거나 비어 있으면 ``role.search.default.display.permissions`` 의 값(기본값: ``{role}guest``)이 설정됩니다. 갱신(PUT) 시 생략하면 저장된 값이 유지되고, 빈 문자열은 빈 값으로 저장됩니다. ``(deny)`` 뒤에 공백이 있거나 전각 문자 또는 보이지 않는 문자가 포함되는 등 형식이 잘못된 항목은 검증 오류가 됩니다(:doc:`../../config/security-role` 참조)
+     - 접근 허용 역할 (여러 개인 경우 줄바꿈으로 구분). 생성(POST) 시 생략하거나 비어 있으면 ``role.search.default.display.permissions`` 의 값(기본값: ``{role}guest``)이 설정됩니다. 업데이트(PUT) 시 생략하면 저장된 값이 유지되고, 빈 문자열은 빈 값으로 저장됩니다. ``(deny)`` 뒤에 공백이 있거나 전각 문자 또는 보이지 않는 문자가 포함되는 등 형식이 잘못된 항목은 검증 오류가 됩니다(:doc:`../../config/security-role` 참조)
    * - ``virtual_hosts``
      - 아니오
      - 가상 호스트 (여러 개인 경우 줄바꿈으로 구분)
@@ -402,7 +402,7 @@ FileConfig API는 |Fess| 의 파일 크롤링 설정을 관리하기 위한 API�
 .. note::
 
    SMB/CIFS 및 FTP의 인증 정보 (사용자 이름, 비밀번호)는 경로에 포함하지 않고
-   「파일 인증」 설정에서 구성합니다. 자세한 내용은 :doc:`../../admin/fileauth-guide` 를 참조하십시오.
+   "파일 인증" 설정에서 구성합니다. 자세한 내용은 :doc:`../../admin/fileauth-guide` 을 참조하십시오.
 
 사용 예
 ==========
@@ -452,7 +452,7 @@ SMB 공유 크롤링 설정
 
 .. note::
 
-   SMB 공유 접근에 인증이 필요한 경우, 사전에 「파일 인증」 설정에서
+   SMB 공유 접근에 인증이 필요한 경우, 사전에 "파일 인증" 설정에서
    대상 호스트의 인증 정보를 등록해 주십시오.
 
 참고 정보
@@ -460,6 +460,6 @@ SMB 공유 크롤링 설정
 
 - :doc:`api-admin-overview` - Admin API 개요
 - :doc:`api-admin-webconfig` - 웹 크롤링 설정 API
-- :doc:`api-admin-dataconfig` - 데이터스토어 설정 API
+- :doc:`api-admin-dataconfig` - 데이터 스토어 설정 API
 - :doc:`../../admin/fileconfig-guide` - 파일 크롤링 설정 가이드
 - :doc:`../../admin/fileauth-guide` - 파일 인증 설정 가이드

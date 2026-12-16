@@ -27,10 +27,10 @@ https://search.n2sm.co.jp/ 의 URL은 구축한 |Fess| 서버의 URL로 변경�
 ``maxlength`` 에는 |Fess| 측의 키워드 길이 상한인 ``query.max.length`` (초기값은 ``1000``)에 맞춘 값을 지정하십시오.
 
 
-제안 기능
---------
+추천 기능
+---------
 
-배치한 검색 폼에 제안 기능을 설정할 수도 있습니다.
+배치한 검색 폼에 추천 기능을 설정할 수도 있습니다.
 설정하는 경우 다음 코드를 </body> 앞에 추가하십시오.
 
 ::
@@ -61,7 +61,7 @@ https://search.n2sm.co.jp/ 의 URL은 구축한 |Fess| 서버의 URL로 변경�
 
 이미 사이트에서 jQuery를 사용하고 있는 경우 jQuery의 script 요소는 추가할 필요가 없습니다.
 
-제안 기능은 |Fess| 의 제안 API(``/api/v2/suggest-words``)를 사용합니다.
+추천 기능은 |Fess| 의 추천 API(``/api/v2/suggest-words``)를 사용합니다.
 ``url`` 은 구축한 |Fess| 서버의 URL에 맞춰 변경하십시오.
 
 ``suggestor`` 에 지정할 수 있는 주요 옵션은 다음과 같습니다.
@@ -73,30 +73,30 @@ https://search.n2sm.co.jp/ 의 URL은 구축한 |Fess| 서버의 URL로 변경�
    * - 옵션
      - 설명
    * - ``ajaxinfo.url``
-     - 제안 API의 URL. |Fess| 서버의 ``/api/v2/suggest-words`` 를 지정합니다.
+     - 추천 API의 URL. |Fess| 서버의 ``/api/v2/suggest-words`` 를 지정합니다.
    * - ``ajaxinfo.fn``
-     - 제안 대상으로 하는 필드 이름의 배열. 초기값인 ``["_default", "content", "title"]`` 을 그대로 사용할 수 있습니다.
+     - 추천 대상으로 하는 필드 이름의 배열. 초기값인 ``["_default", "content", "title"]`` 을 그대로 사용할 수 있습니다.
    * - ``ajaxinfo.num``
      - 표시할 후보의 최대 개수.
    * - ``ajaxinfo.lang``
-     - 제안 후보를 좁히는 언어(생략 가능).
+     - 추천 후보를 좁히는 언어(생략 가능).
    * - ``minterm``
-     - 제안을 시작하는 최소 입력 문자 수.
+     - 추천을 시작하는 최소 입력 문자 수.
    * - ``adjustWidthVal``
-     - 제안 표시 영역의 폭을 입력란의 폭에 더하여 조정하는 값(픽셀).
+     - 추천 표시 영역의 폭을 입력란의 폭에 더하여 조정하는 값(픽셀).
    * - ``searchForm``
      - 후보를 선택했을 때 전송하는 검색 폼 요소.
    * - ``boxCssInfo``
-     - 제안 표시 영역에 적용하는 CSS.
+     - 추천 표시 영역에 적용하는 CSS.
    * - ``listSelectedCssInfo``
      - 선택 중인 후보에 적용하는 CSS(생략 가능).
    * - ``listDeselectedCssInfo``
      - 비선택 후보에 적용하는 CSS(생략 가능).
 
-"z-index"로 지정하는 값은 다른 요소와 겹치지 않는 값을 지정하십시오.
+"z-index"에는 다른 요소와 겹치지 않는 값을 지정하십시오.
 
 .. note::
-    검색 폼을 |Fess| 서버와 다른 도메인의 페이지에 배치하는 경우, 제안 API에 대한 요청은 교차 출처(cross-origin) 통신이 됩니다.
+    검색 폼을 |Fess| 서버와 다른 도메인의 페이지에 배치하는 경우, 추천 API에 대한 요청은 교차 출처(cross-origin) 통신이 됩니다.
     |Fess| 는 초기 설정에서 모든 출처를 허용(``api.cors.allow.origin=*``)하므로 그대로 사용할 수 있습니다.
     액세스를 제한하려면 ``fess_config.properties`` 의 ``api.cors.allow.origin`` 을 변경하십시오.
 

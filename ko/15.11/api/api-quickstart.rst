@@ -4,8 +4,8 @@ API 빠른 시작
 
 이 페이지에서는 |Fess| API (v2) 를 바로 시험해 볼 수 있는 실용 가이드를 제공합니다.
 
-5분으로 시작하기
-================
+5분 만에 시작하기
+=================
 
 전제 조건
 ---------
@@ -24,13 +24,13 @@ v2 의 검색 엔드포인트는 ``GET /api/v2/search`` 입니다.
     # 기본 검색
     curl "http://localhost:8080/api/v2/search?q=fess"
 
-    # 검색 결과를 20건 취득 (num 은 페이지 크기; 기본값은 10)
+    # 검색 결과를 20건 조회 (num 은 페이지 크기; 기본값은 10)
     curl "http://localhost:8080/api/v2/search?q=fess&num=20"
 
     # 처음 20건을 건너뜀 (start 는 0부터 시작하는 시작 위치)
     curl "http://localhost:8080/api/v2/search?q=fess&start=20"
 
-    # 레이블을 지정하여 검색
+    # 라벨을 지정하여 검색
     curl "http://localhost:8080/api/v2/search?q=fess&fields.label=docs"
 
     # 패싯 (집계) 을 포함하여 검색
@@ -39,7 +39,7 @@ v2 의 검색 엔드포인트는 ``GET /api/v2/search`` 입니다.
     # 일본어 검색 (URL 인코딩)
     curl "http://localhost:8080/api/v2/search?q=%E6%A4%9C%E7%B4%A2"
 
-**응답 예 (정형화):**
+**응답 예 (보기 좋게 정리):**
 
 v2 의 응답은 ``response`` 엔벨로프로 반환됩니다.
 
@@ -54,9 +54,9 @@ v2 의 응답은 ``response`` 엔벨로프로 반환됩니다.
         "page_number": 1,
         "data": [
           {
-            "title": "Fess - オープンソース全文検索サーバー",
+            "title": "Fess - 오픈소스 엔터프라이즈 검색 서버",
             "url": "https://fess.codelibs.org/ja/",
-            "content_description": "<strong>Fess</strong>は簡単に構築できる...",
+            "content_description": "<strong>Fess</strong>는 간단하게 구축할 수 있는...",
             "host": "fess.codelibs.org",
             "mimetype": "text/html"
           }
@@ -68,17 +68,17 @@ v2 의 응답은 ``response`` 엔벨로프로 반환됩니다.
 
    위의 예는 대표적인 예시입니다. ``data`` 에 포함되는 문서 필드는 서버 설정 (응답 필드 허용 목록) 에 따라 다릅니다. 사용 가능한 요청 파라미터 및 응답 필드의 전체 목록은 :doc:`api-search` 를 참조하십시오. 공통 응답 엔벨로프, 오류 모델, CSRF 에 대해서는 :doc:`api-overview` 를 참조하십시오.
 
-자동완성 API 시험하기
----------------------
+추천 API 시험하기
+-----------------
 
-자동완성 엔드포인트는 ``GET /api/v2/suggest-words`` 입니다.
+추천 엔드포인트는 ``GET /api/v2/suggest-words`` 입니다.
 
 .. code-block:: bash
 
-    # 자동완성 취득
+    # 추천 단어 조회
     curl "http://localhost:8080/api/v2/suggest-words?q=fes"
 
-**응답 예 (정형화):**
+**응답 예 (보기 좋게 정리):**
 
 .. code-block:: json
 
@@ -92,12 +92,12 @@ v2 의 응답은 ``response`` 엔벨로프로 반환됩니다.
       }
     }
 
-레이블 API 시험하기
--------------------
+라벨 API 시험하기
+-----------------
 
 .. code-block:: bash
 
-    # 사용 가능한 레이블 목록 취득
+    # 사용 가능한 라벨 목록 조회
     curl "http://localhost:8080/api/v2/labels"
 
 헬스 체크 API 시험하기
@@ -110,7 +110,7 @@ v2 의 응답은 ``response`` 엔벨로프로 반환됩니다.
     # 서버 (검색 엔진 클러스터) 의 상태 확인
     curl "http://localhost:8080/api/v2/health"
 
-**응답 예 (정형화):**
+**응답 예 (보기 좋게 정리):**
 
 .. code-block:: json
 
@@ -141,17 +141,17 @@ Postman 에서 사용하기
 - URL: ``http://localhost:8080/api/v2/search``
 - Query Parameters:
   - ``q``: 검색 키워드
-  - ``num``: 취득 건수 (옵션)
+  - ``num``: 가져올 건수 (옵션)
   - ``start``: 시작 위치 (옵션)
 
-**자동완성 API:**
+**추천 API:**
 
 - Method: ``GET``
 - URL: ``http://localhost:8080/api/v2/suggest-words``
 - Query Parameters:
   - ``q``: 입력 문자열
 
-**레이블 API:**
+**라벨 API:**
 
 - Method: ``GET``
 - URL: ``http://localhost:8080/api/v2/labels``
@@ -191,8 +191,8 @@ Python
         return response.json()
 
     # 사용 예
-    results = search("Fess 検索")
-    print(f"ヒット件数: {results['response']['record_count']}")
+    results = search("Fess 검색")
+    print(f"히트 건수: {results['response']['record_count']}")
     for doc in results["response"]["data"]:
         print(f"- {doc['title']}")
         print(f"  URL: {doc['url']}")
@@ -212,9 +212,9 @@ JavaScript (Node.js)
       return response.json();
     }
 
-    // 使用例
-    search('Fess 検索').then(results => {
-      console.log(`ヒット件数: ${results.response.record_count}`);
+    // 사용 예
+    search('Fess 검색').then(results => {
+      console.log(`히트 건수: ${results.response.record_count}`);
       results.response.data.forEach(doc => {
         console.log(`- ${doc.title}`);
         console.log(`  URL: ${doc.url}`);
@@ -251,7 +251,7 @@ Java
 
         public static void main(String[] args) throws Exception {
             FessApiClient client = new FessApiClient();
-            String result = client.search("Fess 検索");
+            String result = client.search("Fess 검색");
             System.out.println(result);
         }
     }
@@ -266,9 +266,12 @@ API 버전 대응표
    * - Fess 버전
      - API 버전
      - 비고
-   * - 15.x
+   * - 15.7 이후
      - v2
      - 최신판. 모든 기능 지원
+   * - 15.0 - 15.6
+     - v1
+     - 15.7 에서 v2 로 대체되었습니다
    * - 14.x
      - v1
      - 구 API 만 지원
@@ -282,13 +285,13 @@ API 버전 대응표
    ``/api/v1`` 을 사용하던 클라이언트는 ``/api/v2`` 로 마이그레이션하십시오.
    버전 간 자세한 차이에 대해서는 `릴리스 노트 <https://github.com/codelibs/fess/releases>`__ 를 참조하십시오.
 
-트러블슈팅
-==========
+문제 해결
+=========
 
 API 가 동작하지 않는 경우
 -------------------------
 
-1. **\ |Fess| 가 실행 중인지 확인**
+1. |Fess|\ **가 실행 중인지 확인**
 
    http://localhost:8080/ 에 접근할 수 있는지 확인하십시오.
 
@@ -306,7 +309,7 @@ API 가 동작하지 않는 경우
 
 - :doc:`api-overview` - 공통 API 사양 (응답 엔벨로프, 오류 모델, 인증/CSRF)
 - :doc:`api-search` - 검색 API 상세
-- :doc:`api-suggest` - 자동완성 API 상세
-- :doc:`api-label` - 레이블 API 상세
+- :doc:`api-suggest` - 추천 API 상세
+- :doc:`api-label` - 라벨 API 상세
 - :doc:`api-health` - 헬스 체크 API 상세
 - :doc:`admin/index` - 관리 API 사용법

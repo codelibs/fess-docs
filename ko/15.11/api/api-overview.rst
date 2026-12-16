@@ -11,7 +11,7 @@ API를 활용하면 기존 웹 시스템이나 싱글 페이지 애플리케이�
 
 .. note::
 
-   |Fess| 15.7 에서 API 가 **v2** 로 전면 개편되었습니다. 기존의 ``/api/v1``
+   |Fess| 15.7 에서 API 가 **v2**\ 로 전면 개편되었습니다. 기존의 ``/api/v1``
    JSON 검색 API 및 채팅 API 는 폐지되어 ``/api/v2`` 로 통합되었습니다.
    ``/api/v1`` 을 사용하던 클라이언트는 ``/api/v2`` 로 마이그레이션하십시오.
 
@@ -116,13 +116,13 @@ v2 의 모든 JSON 응답은 공통 엔벨로프 구조로 반환됩니다.
      - 허가되지 않았습니다 (CSRF 토큰 누락·만료 등).
    * - ``password_change_required``
      - 403
-     - 비밀번호를 먼저 변경해야 하는 로그인 세션입니다( :ref:`api-password-change-required` 를 참조).
+     - 비밀번호를 먼저 변경해야 하는 로그인 세션입니다( :ref:`api-password-change-required` 을 참조).
    * - ``not_found``
      - 404
      - 리소스를 찾을 수 없습니다.
    * - ``method_not_allowed``
      - 405
-     - HTTP 메서드가 허용되지 않습니다. ``Allow`` 헤더에 대응 메서드가 나열됩니다.
+     - HTTP 메서드가 허용되지 않습니다. ``Allow`` 헤더에 허용되는 메서드가 나열됩니다.
    * - ``not_acceptable``
      - 406
      - 허용할 수 없는 요청입니다. 예약된 코드로, 현재는 어떤 엔드포인트도 반환하지 않습니다( ``Accept`` 헤더 값으로 요청을 거부하는 일은 없습니다).
@@ -149,7 +149,7 @@ v2 의 모든 JSON 응답은 공통 엔벨로프 구조로 반환됩니다.
 
 .. note::
 
-   ``method_not_allowed`` 응답에는 대응하는 HTTP 메서드를 나열한
+   ``method_not_allowed`` 응답에는 허용되는 HTTP 메서드를 나열한
    ``Allow`` 헤더가 부여됩니다.
 
 .. note::
@@ -178,7 +178,7 @@ v2 API 는 세션 기반 인증을 채택하고 있습니다.
 로그인은 ``POST /auth/login`` 으로 수행하며, 성공하면 세션이 확립되고 CSRF 토큰이 발급됩니다.
 현재 인증 상태는 ``GET /auth/me`` 로 확인할 수 있습니다. 자세한 내용은 :doc:`api-auth` 를 참조하십시오.
 
-로그인이 불필요한 검색 등의 엔드포인트는 익명으로도 사용할 수 있습니다 (시스템 설정의 "로그인 필수" 옵션에 따라 다릅니다).
+로그인이 불필요한 검색 등의 엔드포인트는 익명으로도 사용할 수 있습니다 (시스템 설정의 "로그인 필요" 옵션에 따라 다릅니다).
 
 .. _api-password-change-required:
 
@@ -202,15 +202,15 @@ v2 API 는 세션 기반 인증을 채택하고 있습니다.
 v2 API의 OpenAPI 정의( ``openapi-user.yaml`` )는 각 작업이 받아들이는 인증 정보를 ``security`` 에 나열합니다. 인증 정보는 다음 두 가지입니다.
 
 - ``sessionCookie``: ``POST /auth/login`` (또는 패스키 로그인)의 응답이 설정하는 세션 쿠키 ``JSESSIONID`` 입니다. 로그인 후의 모든 요청에서 보내십시오. 로그인으로 세션 ID가 갱신되므로 로그인 응답의 쿠키를 계속 사용하십시오. 이 쿠키는 ``HttpOnly`` 이며, ``session.cookie.secure`` 가 활성화되어 있으면 ``Secure`` 속성이 붙고, ``SameSite`` 는 기본적으로 ``Lax`` 입니다( ``tomcat.sameSiteCookies`` ). 세션을 검색 엔진에 저장해도( ``FESS_SESSION_STORE`` ) 이름은 바뀌지 않습니다.
-- ``accessToken``: 관리자가 만든 액세스 토큰으로, ``Authorization: Bearer <토큰>`` 으로 보냅니다( ``Authorization: <토큰>`` 만 보내는 형식도 받아들입니다). 검색 계열 작업만 이것을 나열합니다. ``/search`` , ``/documents/all`` , ``/documents/export`` , ``/documents/{docId}/similar`` , ``/suggest-words`` , ``/labels`` , ``/popular-words`` 입니다. 토큰은 이들이 반환하는 문서를 결정하며, "로그인 필수"가 활성화되어 있는 동안에는 로그인을 대신합니다. 다른 엔드포인트(즐겨찾기, 태그, 검색 기록, 비밀번호 변경, 패스키, 채팅, AI 요약, 클릭, 캐시)에서는 로그인을 대신하지 않습니다. 형식이 올바르지 않거나, 등록되지 않았거나, 만료된 토큰에는 ``401 auth_required`` 가 반환됩니다.
+- ``accessToken``: 관리자가 만든 액세스 토큰으로, ``Authorization: Bearer <토큰>`` 으로 보냅니다( ``Authorization: <토큰>`` 만 보내는 형식도 받아들입니다). 검색 계열 작업만 이것을 나열합니다. ``/search`` , ``/documents/all`` , ``/documents/export`` , ``/documents/{docId}/similar`` , ``/suggest-words`` , ``/labels`` , ``/popular-words`` 입니다. 토큰은 이들이 반환하는 문서를 결정하며, "로그인 필요"가 활성화되어 있는 동안에는 로그인을 대신합니다. 다른 엔드포인트(즐겨찾기, 태그, 검색 기록, 비밀번호 변경, 패스키, 채팅, AI 요약, 클릭, 캐시)에서는 로그인을 대신하지 않습니다. 형식이 올바르지 않거나, 등록되지 않았거나, 만료된 토큰에는 ``401 auth_required`` 가 반환됩니다.
 
-``security`` 에 빈 항목이 있는 작업은 인증 정보 없이도 사용할 수 있습니다. 이것은 "로그인 필수"가 비활성화되어 있는 동안에만 성립합니다. ``X-Fess-CSRF-Token`` 헤더는 인증 정보가 아니라 별도의 요건입니다(아래 참조).
+``security`` 에 빈 항목이 있는 작업은 인증 정보 없이도 사용할 수 있습니다. 이것은 "로그인 필요"가 비활성화되어 있는 동안에만 성립합니다. ``X-Fess-CSRF-Token`` 헤더는 인증 정보가 아니라 별도의 요건입니다(아래 참조).
 
 CSRF 토큰
 ---------
 
 상태를 변경하는 요청 ( ``POST`` / ``PUT`` / ``DELETE`` ) 에는 ``X-Fess-CSRF-Token`` 헤더가 필요합니다.
-CSRF 토큰은 다음 방법으로 취득할 수 있습니다.
+CSRF 토큰은 다음 방법으로 가져올 수 있습니다.
 
 - ``POST /auth/login`` 응답의 ``csrf_token`` 필드
 - ``GET /ui/config`` 응답 ( ``csrf_required=true`` 인 경우의 ``csrf_token`` 필드)
@@ -237,10 +237,10 @@ CSRF 토큰은 다음 방법으로 취득할 수 있습니다.
      - 설명
    * - ``/chat/stream``
      - ``text/event-stream``
-     - Server-Sent Events (SSE). 자세한 내용은 :doc:`api-chat` 을 참조하십시오.
+     - Server-Sent Events (SSE). 자세한 내용은 :doc:`api-chat` 를 참조하십시오.
    * - ``/search/summary``
      - ``text/event-stream``
-     - Server-Sent Events (SSE). 자세한 내용은 :doc:`api-summary` 을 참조하십시오.
+     - Server-Sent Events (SSE). 자세한 내용은 :doc:`api-summary` 를 참조하십시오.
    * - ``/documents/all``
      - ``application/x-ndjson``
      - NDJSON (각 행이 ``{"data":{...}}`` 형식의 1개 문서. 스트림 도중에 실패한 경우에만 마지막 행이 ``{"error":{...}}`` 가 됩니다). 자세한 내용은 :doc:`api-search` 를 참조하십시오.
@@ -260,28 +260,28 @@ API 종류
      - 설명
    * - :doc:`search <api-search>`
      - ``/search`` , ``/documents/all``
-     - 문서 검색 및 전체 문서 취득 (스크롤) 을 수행하는 API.
+     - 문서 검색 및 전체 문서 가져오기 (스크롤) 를 수행하는 API.
    * - :doc:`label <api-label>`
      - ``/labels``
-     - 설정된 레이블 목록을 취득하는 API.
+     - 설정된 라벨 목록을 조회하는 API.
    * - :doc:`suggest <api-suggest>`
      - ``/suggest-words``
-     - 자동완성 단어를 취득하는 API.
+     - 추천 단어를 조회하는 API.
    * - :doc:`popularword <api-popularword>`
      - ``/popular-words``
-     - 인기 검색어를 취득하는 API.
+     - 인기 검색어를 조회하는 API.
    * - :doc:`related <api-related>`
      - ``/related-queries`` , ``/related-content``
-     - 관련 쿼리 및 관련 콘텐츠를 취득하는 API.
+     - 관련 쿼리 및 관련 콘텐츠를 조회하는 API.
    * - :doc:`health <api-health>`
      - ``/health``
-     - 검색 엔진 클러스터의 상태를 취득하는 API.
+     - 검색 엔진 클러스터의 상태를 조회하는 API.
    * - :doc:`auth <api-auth>`
      - ``/auth/login`` , ``/auth/logout`` , ``/auth/me`` , ``/auth/password``
-     - 인증·세션 조작 (로그인, 로그아웃, 인증 상태 취득, 비밀번호 변경) 을 수행하는 API.
+     - 인증·세션 조작 (로그인, 로그아웃, 인증 상태 조회, 비밀번호 변경) 을 수행하는 API.
    * - :doc:`ui <api-uiconfig>`
      - ``/ui/config``
-     - SPA 용 초기 설정 (UI 설정) 을 취득하는 API.
+     - SPA 용 초기 설정 (UI 설정) 을 조회하는 API.
    * - :doc:`favorite <api-favorite>`
      - ``/favorites`` , ``/documents/{docId}/favorite``
      - 즐겨찾기 문서를 조작하는 API.
@@ -290,7 +290,7 @@ API 종류
      - 검색 결과 클릭을 기록하는 API.
    * - :doc:`cache <api-cache>`
      - ``/cache/{docId}``
-     - 캐시된 문서 본문을 취득하는 API.
+     - 캐시된 문서 본문을 조회하는 API.
    * - :doc:`similar <api-similar>`
      - ``/documents/{docId}/similar``
      - 문서와 내용이 같은 문서를 가져오는 API.

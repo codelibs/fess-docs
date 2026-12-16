@@ -11,7 +11,7 @@
 
 .. tip::
 
-   처음 시작하기 전에 ``bin/fess-setup init`` 를 실행하여 ``fess_config.properties`` 에 ``admin`` 사용자의 초기 비밀번호와 암호화 키(``app.cipher.key``)를 설정하십시오. 암호화 키가 기본 제공 값 그대로이면 |Fess| 는 시작할 때 ``fess.log`` 에 경고를 출력합니다. :doc:`fess-setup` 와 :doc:`security` 를 참조하십시오.
+   처음 시작하기 전에 ``bin/fess-setup init`` 를 실행하여 ``fess_config.properties`` 에 ``admin`` 사용자의 초기 비밀번호와 암호화 키(``app.cipher.key``)를 설정하십시오. 암호화 키가 기본 제공 값 그대로이면 |Fess| 는 시작할 때 ``fess.log`` 에 경고를 출력합니다. :doc:`fess-setup` 과 :doc:`security` 을 참조하십시오.
 
 시작 방법
 =========
@@ -35,11 +35,11 @@ OpenSearch 시작
 
 .. note::
 
-   ``bin/fess-setup install opensearch`` 로 설치한 OpenSearch 는 |Fess| 디렉터리의 ``opensearch/opensearch-3.10.1`` 에 있습니다.
+   ``bin/fess-setup install opensearch`` 로 설치한 OpenSearch는 |Fess| 디렉터리의 ``opensearch/opensearch-3.10.1`` 에 있습니다.
 
 .. important::
 
-   OpenSearch 는 일반 사용자로 시작하십시오. ``root`` 로 시작하면 ``can not run opensearch as root`` 를 표시하고 종료합니다. 거부된 시작에서도 ``config/opensearch.keystore`` 등의 파일이 ``root`` 소유로 남으며, 다음에 일반 사용자로 시작하면 ``AccessDeniedException`` 으로 실패합니다. 다시 시작하기 전에 OpenSearch 디렉터리의 소유자를 그 사용자로 되돌리십시오. 예::
+   OpenSearch는 일반 사용자로 시작하십시오. ``root`` 로 시작하면 ``can not run opensearch as root`` 를 표시하고 종료합니다. 거부된 시작에서도 ``config/opensearch.keystore`` 등의 파일이 ``root`` 소유로 남으며, 다음에 일반 사용자로 시작하면 ``AccessDeniedException`` 으로 실패합니다. 다시 시작하기 전에 OpenSearch 디렉터리의 소유자를 그 사용자로 되돌리십시오. 예::
 
        $ sudo chown -R <user> /path/to/opensearch-3.10.1
 
@@ -132,7 +132,7 @@ Docker 버전의 경우
 
    ``compose.yaml`` 및 ``compose-opensearch3.yaml`` 은 |Fess| 자체에 포함되어 있지 않습니다.
    이 파일들은 docker-fess 프로젝트(https://github.com/codelibs/docker-fess)에서 제공됩니다.
-   해당 리포지터리를 취득하여 ``compose`` 디렉터리 안에서 다음 명령을 실행하십시오.
+   해당 저장소를 가져와 ``compose`` 디렉터리 안에서 다음 명령을 실행하십시오.
 
 Docker Compose를 사용하여 시작::
 
@@ -207,7 +207,7 @@ Docker 버전::
 
 **URL**: http://localhost:8080/
 
-Fess의 검색 화면이 표시됩니다. 초기 상태에서는 크롤 설정이 수행되지 않았기 때문에 검색 결과가 표시되지 않습니다.
+Fess의 검색 화면이 표시됩니다. 초기 상태에서는 크롤링 설정이 수행되지 않았기 때문에 검색 결과가 표시되지 않습니다.
 
 검색 화면은 |Fess| 에 번들된 테마 ``bootstrap`` 입니다. 외관을 변경하려면
 관리 화면의 "시스템" > "테마"에서 또는 ``bin/fess-setup install theme <name>`` 으로
@@ -244,9 +244,9 @@ Fess의 검색 화면이 표시됩니다. 초기 상태에서는 크롤 설정�
 1. 관리 화면에 로그인(http://localhost:8080/admin)
 2. 왼쪽 메뉴에서 "사용자"→"사용자" 클릭
 3. ``admin`` 사용자 클릭
-4. 「비밀번호」 필드에 새 비밀번호를 입력합니다
-5. 「비밀번호(확인)」 필드에 같은 비밀번호를 다시 입력합니다
-6. 「갱신」 버튼을 클릭합니다
+4. "비밀번호" 필드에 새 비밀번호 입력
+5. "비밀번호(확인)" 필드에 같은 비밀번호를 다시 입력
+6. "갱신" 버튼 클릭
 
 .. important::
 
@@ -259,7 +259,7 @@ Fess의 검색 화면이 표시됩니다. 초기 상태에서는 크롤 설정�
    기본적으로 최소 길이(8자) 조건만 적용되며, 문자 종류의 조합은 강제되지 않습니다.
    ``password.require.uppercase`` 등의 설정을 사용하여 문자 종류 조건을 활성화할 수 있습니다.
 
-단계 2: 크롤 설정 생성
+단계 2: 크롤링 설정 생성
 ---------------------------
 
 검색 대상 사이트나 파일 시스템을 크롤링하는 설정을 생성합니다.
@@ -268,9 +268,9 @@ Fess의 검색 화면이 표시됩니다. 초기 상태에서는 크롤 설정�
 2. "새로 만들기" 버튼 클릭
 3. 필요한 정보 입력:
 
-   - **이름**: 크롤 설정 이름(예: 회사 웹사이트)
-   - **URL**: 크롤 대상 URL(예: https://www.example.com/). 여러 URL을 지정하려면 한 줄에 하나씩 입력하십시오
-   - **최대 액세스 수**: 크롤할 문서 수의 상한(선택 사항)
+   - **이름**: 크롤링 설정 이름(예: 회사 웹사이트)
+   - **URL**: 크롤링 대상 URL(예: https://www.example.com/). 여러 URL을 지정하려면 한 줄에 하나씩 입력하십시오
+   - **최대 접근 횟수**: 크롤링할 문서 수의 상한(선택 사항)
    - **간격**: 각 액세스 간의 대기 시간(밀리초. 기본값: ``10000``)
 
    .. note::
@@ -278,14 +278,14 @@ Fess의 검색 화면이 표시됩니다. 초기 상태에서는 크롤 설정�
       위 항목 이외의 설정(사용자 에이전트, 스레드 수, 깊이 등)은
       미입력 시 기본값이 사용됩니다.
 
-4. "생성" 버튼 클릭
+4. "작성" 버튼 클릭
 
-단계 3: 크롤 실행
+단계 3: 크롤링 실행
 -----------------------
 
-1. 왼쪽 메뉴에서 [시스템] → [스케줄러] 클릭
-2. [Default Crawler] 작업을 열고 "지금 시작" 버튼을 클릭합니다
-3. 크롤이 완료될 때까지 기다립니다(진행 상황은 대시보드에서 확인 가능)
+1. 왼쪽 메뉴에서 "시스템"→"스케줄러" 클릭
+2. "Default Crawler" 작업을 열고 "지금 시작" 버튼 클릭
+3. 크롤링이 완료될 때까지 기다립니다(진행 상황은 대시보드에서 확인 가능)
 
 단계 4: 검색 확인
 -------------------
@@ -296,7 +296,7 @@ Fess의 검색 화면이 표시됩니다. 초기 상태에서는 크롤 설정�
 
 .. note::
 
-   크롤에는 시간이 소요될 수 있습니다.
+   크롤링에는 시간이 소요될 수 있습니다.
    대규모 사이트의 경우 수 시간에서 수일이 걸릴 수도 있습니다.
 
 기타 권장 설정
@@ -354,7 +354,7 @@ ZIP 버전은 ``bin/fess.in.sh``, RPM 버전은 ``/etc/sysconfig/fess``, DEB 버
 
    - ``FESS_MIN_MEM``, ``FESS_MAX_MEM``: 최소·최대 힙 크기를 개별적으로 지정합니다(``FESS_HEAP_SIZE`` 를 설정한 경우 무시됩니다).
    - ``FESS_DIRECT_SIZE``: 다이렉트 메모리의 상한(``-XX:MaxDirectMemorySize``)입니다.
-   - ``FESS_DICTIONARY_PATH``: OpenSearch의 사전 디렉터리로, ``configsync.config_path`` 와 일치해야 합니다. ``dictionary/`` 는 해당 OpenSearch의 ``config\dictionary`` 디렉터리를 가리키며, 이 변수가 설정되어 있지 않고 ``opensearch\`` 에 ``bin\fess-setup`` 으로 설치한 OpenSearch가 정확히 하나 있을 때 ``bin\fess.in.bat`` 이 설정하는 값입니다.
+   - ``FESS_DICTIONARY_PATH``: OpenSearch의 사전 디렉터리로, ``configsync.config_path`` 에 대응합니다. ``dictionary/`` 는 해당 OpenSearch의 ``config\dictionary`` 디렉터리를 가리키며, 이 변수가 설정되어 있지 않고 ``opensearch\`` 에 ``bin\fess-setup`` 으로 설치한 OpenSearch가 정확히 하나 있을 때 ``bin\fess.in.bat`` 이 설정하는 값입니다.
    - ``FESS_PROXY_HOST``, ``FESS_PROXY_PORT``, ``FESS_NON_PROXY_HOSTS``: 프록시 설정입니다.
    - ``FESS_JAVA_OPTS``: 설정된 값 뒤에 ``fess.in.bat`` 이 JVM 옵션을 추가합니다.
    - ``PLAYWRIGHT_NODEJS_PATH``: Playwright 플러그인이 사용하는 Node.js 실행 파일입니다.
@@ -368,16 +368,16 @@ ZIP 버전은 ``bin/fess.in.sh``, RPM 버전은 ``/etc/sysconfig/fess``, DEB 버
 
 장애 알림 등을 메일로 수신하려면 SMTP 서버와 알림 수신 주소를 설정합니다.
 
-1. ``fess_env_web.properties`` 와 ``fess_env_crawler.properties`` 의 ``mail.smtp.server.main.host.and.port`` (기본값: ``localhost:25``) 에 SMTP 서버 호스트와 포트를 지정합니다. 파일은 ZIP 패키지의 경우 ``app/WEB-INF/classes/`` 에, RPM/DEB 패키지의 경우 ``/etc/fess/`` 에 있습니다. 앞의 파일은 |Fess| 웹 프로세스가 읽고, 뒤의 파일은 크롤 완료 메일을 전송하는 크롤러가 읽습니다. ``fess_env.properties`` 는 사용되지 않습니다. 변경 후 |Fess| 를 재시작할 필요가 있습니다.
-2. 관리 UI에서 왼쪽 메뉴의 [시스템] → [일반] 을 클릭합니다.
-3. [알림 메일] 필드에 수신자 메일 주소를 입력합니다.
-4. [갱신] 버튼을 클릭합니다.
-5. [테스트 메일 보내기] 버튼으로 메일이 올바르게 발송되는지 확인할 수 있습니다.
+1. ``fess_env_web.properties`` 와 ``fess_env_crawler.properties`` 의 ``mail.smtp.server.main.host.and.port`` (기본값: ``localhost:25``) 에 SMTP 서버 호스트와 포트를 지정합니다. 파일은 ZIP 패키지의 경우 ``app/WEB-INF/classes/`` 에, RPM/DEB 패키지의 경우 ``/etc/fess/`` 에 있습니다. 앞의 파일은 |Fess| 웹 프로세스가 읽고, 뒤의 파일은 크롤링 완료 메일을 전송하는 크롤러가 읽습니다. ``fess_env.properties`` 는 사용되지 않습니다. 변경 후 |Fess| 를 재시작할 필요가 있습니다.
+2. 관리 화면의 왼쪽 메뉴에서 "시스템"→"일반"을 클릭합니다.
+3. "알림 메일" 필드에 수신자 메일 주소를 입력합니다.
+4. "갱신" 버튼을 클릭합니다.
+5. "테스트 메일 보내기" 버튼으로 메일이 올바르게 발송되는지 확인할 수 있습니다.
 
 시간대 설정
 ----------------
 
-|Fess| 는 서버(OS / JVM)의 시간대를 사용합니다. 관리 UI에서 시간대를 변경하는 설정은 없습니다.
+|Fess| 는 서버(OS / JVM)의 시간대를 사용합니다. 관리 화면에서 시간대를 변경하는 설정은 없습니다.
 변경하려면 OS의 시간대 설정을 변경하거나, ``bin/fess.in.sh`` (Windows의 경우 ``bin\fess.in.bat``) 의 ``FESS_JAVA_OPTS`` 에 JVM 옵션 ``-Duser.timezone=Asia/Tokyo`` 를 추가하십시오.
 
 로그 레벨 조정
@@ -387,7 +387,7 @@ ZIP 버전은 ``bin/fess.in.sh``, RPM 버전은 ``/etc/sysconfig/fess``, DEB 버
 
 |Fess| 전체의 로그 레벨은 ``FESS_LOG_LEVEL`` 환경 변수(기본값: ``warn``)로 변경할 수 있습니다.
 개별 로거를 세밀하게 제어하려면 설정 파일 ``app/WEB-INF/classes/log4j2.xml`` 을 편집하십시오.
-크롤링, 서제스트, 썸네일 생성은 별도 프로세스로 실행되므로, 각각의 로그 레벨을 ``app/WEB-INF/env/{crawler,suggest,thumbnail}/resources/log4j2.xml`` 에서 개별적으로 설정하십시오.
+크롤링, 추천 생성, 썸네일 생성은 별도 프로세스로 실행되므로, 각각의 로그 레벨을 ``app/WEB-INF/env/{crawler,suggest,thumbnail}/resources/log4j2.xml`` 에서 개별적으로 설정하십시오.
 
 자세한 내용은 :doc:`../admin/index` 를 참조하십시오.
 
@@ -496,7 +496,7 @@ Docker 버전의 경우
 
        $ sudo ss -tuln | grep 8080
 
-   net-tools 가 설치되어 있는 환경에서는 ``sudo netstat -tuln | grep 8080`` 으로도 같은 내용을 확인할 수 있습니다.
+   net-tools가 설치되어 있는 환경에서는 ``sudo netstat -tuln | grep 8080`` 으로도 같은 내용을 확인할 수 있습니다.
 
    포트 8080이 이미 사용되고 있는 경우 포트 번호를 변경하십시오.
 
@@ -524,7 +524,7 @@ Docker 버전의 경우
 
 |Fess| 가 정상적으로 시작되면 다음 문서를 참조하여 운용을 시작하십시오:
 
-- :doc:`../admin/index` - 크롤 설정, 검색 설정, 시스템 설정의 상세
+- :doc:`../admin/index` - 크롤링 설정, 검색 설정, 시스템 설정의 상세
 - :doc:`security` - 운영 환경의 보안 설정
 - :doc:`troubleshooting` - 일반적인 문제 및 해결 방법
 - :doc:`upgrade` - 버전 업그레이드 절차

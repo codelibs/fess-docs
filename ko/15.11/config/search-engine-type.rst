@@ -7,7 +7,7 @@
 
 |Fess| 는 데이터를 OpenSearch 에 저장합니다. ``search_engine.type`` 은 접속 대상 OpenSearch 가 어떤 종류인지를 |Fess| 에 알려 주는 설정입니다. 이 설정에 따라 |Fess| 가 생성하는 인덱스 정의와 사용할 수 있는 기능이 결정됩니다.
 
-기본값인 ``default`` 는 CodeLibs 의 플러그인 4개(``opensearch-analysis-fess``, ``opensearch-analysis-extension``, ``opensearch-minhash``, ``opensearch-configsync``)가 설치된 OpenSearch 를 전제로 합니다( :doc:`../install/install` 참조). 자체 플러그인을 설치할 수 없는 매니지드 서비스 등, 이러한 플러그인이 없는 순정 OpenSearch 에 접속하는 경우에는 ``vanilla`` 를 지정합니다.
+기본값인 ``default`` 는 CodeLibs 의 플러그인 4개(``opensearch-analysis-fess``, ``opensearch-analysis-extension``, ``opensearch-minhash``, ``opensearch-configsync``)가 설치된 OpenSearch 를 전제로 합니다( :doc:`../install/install` 참조). 플러그인을 설치할 수 없는 매니지드 서비스 등, 이러한 플러그인이 없는 순정 OpenSearch 에 접속하는 경우에는 ``vanilla`` 를 지정합니다.
 
 종류
 ====
@@ -36,9 +36,9 @@
 
 ``vanilla`` 와 ``aws`` (사용 중단 예정인 ``cloud`` 포함)에서는 다음 기능을 사용할 수 없습니다. 이러한 기능에 의존하는 관리 화면의 항목은 표시되지 않습니다.
 
-* **사전 관리**: [시스템 > 사전] 이 표시되지 않습니다. 사전 관리 화면과 사전 관리용 API(``/api/admin/dict/``)도 사용할 수 없습니다. 유지보수의 「사전 초기화」와 「문서 인덱스 다시 로드」도 표시되지 않습니다. 애널라이저는 사전 파일이 아니라 인덱스 정의에 포함된 규칙을 사용합니다.
-* **검색 결과의 중복 접기**: 「일반」의 「중복 결과 접기」에서 「유사한 콘텐츠」를 선택할 수 없으며, 저장되어 있는 ``minhash`` 는 ``none`` 으로 처리됩니다. 「동일한 호스트」는 플러그인이 필요 없으므로 계속 선택할 수 있습니다.
-* **중복 문서 검출**: 내용이 같은 문서를 찾기 위한 내용 서명이 계산되지 않습니다. 문서 리포트의 「중복 문서」 탭은 표시되지 않습니다(「휴면 문서」는 사용할 수 있습니다). 문서 그룹을 나열하는 검색 파라미터 ``collapse_group`` 은 호스트로 접는 경우를 제외하고 무시됩니다.
+* **사전 관리**: [시스템 > 사전] 이 표시되지 않습니다. 사전 관리 화면과 사전 관리용 API(``/api/admin/dict/``)도 사용할 수 없습니다. 유지보수의 "사전 초기화"와 "문서 인덱스 다시 로드"도 표시되지 않습니다. 애널라이저는 사전 파일이 아니라 인덱스 정의에 포함된 규칙을 사용합니다.
+* **검색 결과의 중복 접기**: "일반"의 "중복 결과 접기"에서 "유사한 콘텐츠"를 선택할 수 없으며, 저장되어 있는 ``minhash`` 는 ``none`` 으로 처리됩니다. "동일한 호스트"는 플러그인이 필요 없으므로 계속 선택할 수 있습니다.
+* **중복 문서 검출**: 내용이 같은 문서를 찾기 위한 내용 서명이 계산되지 않습니다. 문서 리포트의 "중복 문서" 탭은 표시되지 않습니다("휴면 문서"는 사용할 수 있습니다). 문서 그룹을 나열하는 검색 파라미터 ``collapse_group`` 은 호스트로 접는 경우를 제외하고 무시됩니다.
 * **애널라이저**: 일본어, 한국어, 중국어 간체는 CodeLibs 의 토크나이저가 아니라 OpenSearch 표준의 Kuromoji, Nori, SmartCN 애널라이저로 분할됩니다. 따라서 ``default`` 와는 분할 결과가 다릅니다. 베트남어(``*_vi`` 필드)와 중국어 번체(``*_zh-tw`` 필드)는 어떤 단어도 등록하지 않는 빈 애널라이저가 사용됩니다. 이러한 언어의 문서도 언어에 의존하지 않는 ``content`` 필드와 ``title`` 필드에는 등록됩니다.
 
 필요한 OpenSearch 플러그인
@@ -129,7 +129,7 @@ Amazon OpenSearch Service 도메인을 사용하는 경우에는 ``search_engine
 ---------
 
 * 도메인의 OpenSearch 가 3.x 일 것. |Fess| 는 시작할 때 엔진을 확인하며, OpenSearch 3 이외의 엔진이면 시작하지 않습니다.
-* 「필요한 OpenSearch 플러그인」에 나열한 플러그인을 도메인에서 사용할 수 있을 것. Amazon OpenSearch Service 에서 Nori 는 선택 패키지입니다. |Fess| 를 시작하기 전에 도메인에 연결(associate)하십시오.
+* "필요한 OpenSearch 플러그인"에 나열한 플러그인을 도메인에서 사용할 수 있을 것. Amazon OpenSearch Service 에서 Nori 는 선택 패키지입니다. |Fess| 를 시작하기 전에 도메인에 연결(associate)하십시오.
 * 엔드포인트가 HTTPS 일 것.
 * 세분화된 액세스 제어(fine-grained access control)를 활성화하고, |Fess| 가 로그인할 내부 사용자를 만들 것(HTTP Basic 인증). AWS IAM 자격 증명에 의한 요청 서명(SigV4)은 아직 지원하지 않으므로, IAM 으로 서명한 요청만 받는 도메인은 사용할 수 없습니다.
 
@@ -146,7 +146,7 @@ Amazon OpenSearch Service 도메인을 사용하는 경우에는 ``search_engine
 시작할 때의 확인
 ----------------
 
-* 종류가 ``aws`` 인 경우에도 「필요한 OpenSearch 플러그인」에서 설명한 플러그인 확인이 수행됩니다. Nori 의 연결을 잊었다면 ``fess.log`` 에 경고가 출력됩니다.
+* 종류가 ``aws`` 인 경우에도 "필요한 OpenSearch 플러그인"에서 설명한 플러그인 확인이 수행됩니다. Nori 의 연결을 잊었다면 ``fess.log`` 에 경고가 출력됩니다.
 * 도메인이 HTTP 401 또는 403 으로 요청을 거부하면 |Fess| 는 경고를 로그에 출력합니다. 이로 인해 시작에 실패했을 때의 오류 메시지에는 사용자 이름, 비밀번호, 도메인의 액세스 정책을 확인하도록 안내하는 내용이 포함됩니다.
 
 DNS 캐시 TTL
@@ -160,7 +160,7 @@ DNS 캐시 TTL
 
        FESS_JAVA_OPTS="$FESS_JAVA_OPTS -Dsun.net.inetaddr.ttl=5"
 
-2. 작업 프로세스: 크롤러, Suggest, 청크, 썸네일 프로세스는 |Fess| 가 별도의 JVM 으로 시작하므로 ``FESS_JAVA_OPTS`` 를 이어받지 않습니다. ``fess_config.properties`` 의 ``jvm.crawler.options``, ``jvm.suggest.options``, ``jvm.chunk.options``, ``jvm.thumbnail.options`` 끝에 같은 옵션을 추가합니다. 이 값들은 한 줄에 옵션 하나씩 기술하며, 각 줄의 끝은 ``\n\`` 입니다.
+2. 작업 프로세스: 크롤러, 추천, 청크, 썸네일 프로세스는 |Fess| 가 별도의 JVM 으로 시작하므로 ``FESS_JAVA_OPTS`` 를 이어받지 않습니다. ``fess_config.properties`` 의 ``jvm.crawler.options``, ``jvm.suggest.options``, ``jvm.chunk.options``, ``jvm.thumbnail.options`` 끝에 같은 옵션을 추가합니다. 이 값들은 한 줄에 옵션 하나씩 기술하며, 각 줄의 끝은 ``\n\`` 입니다.
 
    ::
 

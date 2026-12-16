@@ -6,7 +6,7 @@ User API
 ====
 
 User API는 |Fess| 의 사용자 계정을 관리하기 위한 REST API입니다.
-사용자의 생성, 조회, 업데이트, 삭제, 역할 및 그룹 할당을 조작할 수 있습니다.
+사용자의 생성, 조회, 업데이트, 삭제, 역할 및 그룹 할당 작업을 수행할 수 있습니다.
 
 이 API는 관리용 API이며, 이용하려면 관리용 액세스 토큰으로 인증해야 합니다.
 인증 방법 및 공통 사양에 대해서는 :doc:`api-admin-overview` 를 참조하십시오.
@@ -220,13 +220,13 @@ User API는 |Fess| 의 사용자 계정을 관리하기 위한 REST API입니다
 
 .. note::
 
-   ``roles`` 와 ``groups`` 에는 이름이 아니라 ID 를 지정합니다. 존재하지 않는 ID (롤 이름・그룹 이름 포함)는 ``400`` 이 됩니다.
-   ID 는 ``GET /api/admin/role/settings`` 와 ``GET /api/admin/group/settings`` 가 반환하는 ``id`` 로 확인할 수 있습니다.
-   관리 UI 또는 API 로 만든 롤・그룹의 ID 는 이름을 Base64 URL 로 인코딩한 값입니다 (예: 기본으로 존재하는 롤 ``admin`` 은 ``YWRtaW4=`` , ``guest`` 는 ``Z3Vlc3Q=`` ).
+   ``roles`` 와 ``groups`` 에는 이름이 아니라 ID를 지정합니다. 존재하지 않는 ID(역할 이름, 그룹 이름 포함)는 ``400`` 이 됩니다.
+   ID는 ``GET /api/admin/role/settings`` 와 ``GET /api/admin/group/settings`` 가 반환하는 ``id`` 로 확인할 수 있습니다.
+   관리 화면 또는 API로 만든 역할·그룹의 ID는 이름을 Base64 URL로 인코딩한 값입니다 (예: 기본으로 존재하는 역할 ``admin`` 은 ``YWRtaW4=`` , ``guest`` 는 ``Z3Vlc3Q=`` ).
 
 .. note::
 
-   비밀번호에는 관리 UI 와 같은 검증이 적용됩니다. 생성 시 ``password`` 를 생략한 경우, ``password`` 와 일치하지 않는 ``confirm_password`` 를 지정한 경우 (``confirm_password`` 는 생략할 수 있습니다), 비밀번호 정책 (``fess_config.properties`` 의 ``password.min.length`` (기본값 ``8`` ), ``password.max.length`` , ``password.require.*`` , ``password.invalid.admin.passwords`` )에 어긋나는 경우는 모두 ``400`` 이 됩니다.
+   비밀번호에는 관리 화면과 같은 검증이 적용됩니다. 생성 시 ``password`` 를 생략한 경우, ``password`` 와 일치하지 않는 ``confirm_password`` 를 지정한 경우 (``confirm_password`` 는 생략할 수 있습니다), 비밀번호 정책 (``fess_config.properties`` 의 ``password.min.length`` (기본값 ``8`` ), ``password.max.length`` , ``password.require.*`` , ``password.invalid.admin.passwords`` )에 어긋나는 경우는 모두 ``400`` 이 됩니다.
 
 ``attributes`` 의 키에는 사용자 엔티티의 속성명 (LDAP 스키마에서 유래한 항목명)을 지정합니다.
 대표적인 키는 다음과 같습니다.
@@ -241,7 +241,7 @@ User API는 |Fess| 의 사용자 계정을 관리하기 위한 REST API입니다
 
 .. note::
 
-   사용자 만들기 시, 사용자의 ID(문서 ID)는 사용자명을 Base64 URL 인코딩한 값으로 자동 생성됩니다
+   생성 시 사용자의 ID(문서 ID)는 사용자명을 Base64 URL 인코딩한 값으로 자동 생성됩니다
    (예: 사용자명 ``admin`` 의 경우 ``YWRtaW4=`` ).
 
 응답
@@ -330,7 +330,7 @@ User API는 |Fess| 의 사용자 계정을 관리하기 위한 REST API입니다
 .. note::
 
    업데이트 시 ``id``, ``name``, ``version_no`` 는 필수입니다.
-   ``version_no`` 는 대상 사용자 조회(GET) 시 반환되는 값이며, OpenSearch 문서의 버전에 대응합니다.
+   ``version_no`` 는 대상 사용자 조회(GET) 시 반환되는 값이며, OpenSearch 문서의 버전에 해당합니다.
    현재 버전과 일치하지 않으면, 즉 사용자를 읽은 뒤에 변경되었다면(다른 사람, 사용자 본인, 또는 |Fess| 자신에 의한 변경. 예를 들어 로그인에서 비밀번호 해시를 다시 만든 경우), 아무것도 쓰기 전에 업데이트가 거부됩니다. 응답은 HTTP 400이며 ``status`` 는 ``1`` , 메시지는 "다른 사용자가 사용자 정보를 변경했습니다. 다시 불러온 후 다시 시도하십시오."입니다. 사용자 목록( ``GET /api/admin/user/settings`` )도 각 사용자의 실제 ``version_no`` 를 반환하므로, 목록에서 읽은 값을 그대로 보낼 수 있습니다. 거부된 뒤에는 사용자를 다시 읽고, 읽은 내용에 변경을 적용하십시오. 15.9까지는 어떤 ``version_no`` 든 받아들여졌습니다.
 
 응답

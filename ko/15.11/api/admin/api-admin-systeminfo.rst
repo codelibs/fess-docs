@@ -93,13 +93,13 @@ SystemInfo API는 |Fess| 의 시스템 정보를 조회하기 위한 API입니�
    * - ``status``
      - 처리 결과를 나타내는 코드. ``0`` 은 정상 종료를 의미합니다.
    * - ``env_props``
-     - 환경 변수 목록 (``label`` / ``value`` 의 배열). ``System.getenv()`` 로 취득한 값이 반환되며, 민감한 항목은 마스킹됩니다(아래 주석 참조).
+     - 환경 변수 목록 (``label`` / ``value`` 의 배열). ``System.getenv()`` 로 가져온 값이 반환되며, 민감한 항목은 마스킹됩니다(아래 주석 참조).
    * - ``system_props``
-     - Java의 시스템 프로퍼티 목록 (``label`` / ``value`` 의 배열). ``System.getProperties()`` 로 취득한 값이 반환되며, 민감한 항목은 마스킹됩니다(아래 주석 참조).
+     - Java의 시스템 프로퍼티 목록 (``label`` / ``value`` 의 배열). ``System.getProperties()`` 로 가져온 값이 반환되며, 민감한 항목은 마스킹됩니다(아래 주석 참조).
    * - ``fess_props``
-     - |Fess| 의 설정 프로퍼티 목록 (``label`` / ``value`` 의 배열). ``fess_config.properties`` 의 설정값과 관리 화면에서 설정된 시스템 프로퍼티가 포함됩니다. 민감한 항목은 마스킹됩니다 (아래 주의 사항 참조).
+     - |Fess| 의 설정 프로퍼티 목록 (``label`` / ``value`` 의 배열). ``fess_config.properties`` 의 설정값과 관리 화면에서 설정된 시스템 프로퍼티가 포함됩니다. 민감한 항목은 마스킹됩니다 (아래 주석 참조).
    * - ``bug_report_props``
-     - 버그 리포트용으로 수집되는 정보 목록 (``label`` / ``value`` 의 배열). OS 및 Java 실행 환경에 관한 주요 시스템 프로퍼티 (``os.name``, ``os.version``, ``java.vm.version`` 등) 와 |Fess| 의 시스템 프로퍼티 설정값이 포함됩니다.
+     - 버그 리포트용으로 수집되는 정보 목록 (``label`` / ``value`` 의 배열). OS 및 Java 실행 환경에 관한 주요 시스템 프로퍼티 (``os.name``, ``os.version``, ``java.vm.version`` 등)와 |Fess| 의 시스템 프로퍼티 설정값이 포함됩니다.
 
 .. note::
 

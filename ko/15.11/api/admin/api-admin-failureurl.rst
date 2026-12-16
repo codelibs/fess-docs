@@ -5,8 +5,8 @@ FailureUrl API
 개요
 ====
 
-FailureUrl API는 |Fess| 의 크롤링 실패 URL을 관리하기 위한 API입니다.
-크롤링 중 오류가 발생한 URL의 목록 조회, 개별 조회, 삭제 등을 조작할 수 있습니다.
+FailureUrl API는 |Fess| 의 크롤링 장애 URL을 관리하기 위한 API입니다.
+크롤링 중 오류가 발생한 URL의 목록 조회, 개별 조회, 삭제 등의 작업을 수행할 수 있습니다.
 
 기본 URL
 =========
@@ -27,18 +27,18 @@ FailureUrl API는 |Fess| 의 크롤링 실패 URL을 관리하기 위한 API입�
      - 설명
    * - GET
      - /logs
-     - 실패 URL 목록 조회
+     - 장애 URL 목록 조회
    * - GET
      - /log/{id}
-     - 실패 URL 조회
+     - 장애 URL 조회
    * - DELETE
      - /log/{id}
-     - 실패 URL 삭제
+     - 장애 URL 삭제
    * - DELETE
      - /all
-     - 모든 실패 URL 삭제
+     - 모든 장애 URL 삭제
 
-실패 URL 목록 조회
+장애 URL 목록 조회
 ==================
 
 요청
@@ -82,7 +82,7 @@ FailureUrl API는 |Fess| 의 크롤링 실패 URL을 관리하기 위한 API입�
    * - ``error_name``
      - String
      - 아니오
-     - 오류 이름 필터 (저장된 완전한정 클래스명에 대한 와일드카드 매칭; ``*`` ``?`` 지원)
+     - 오류 이름 필터 (저장되어 있는 정규화된 클래스 이름에 대한 와일드카드 매칭; ``*`` ``?`` 지원)
 
 이 파라미터들은 JSON 요청 본문(예: ``{"size": 50, "page": 1}`` )으로 지정합니다. URL 쿼리 문자열(예: ``?size=50`` )로 지정한 값은 무시되므로, 본문에 지정하지 않으면 항상 처음 25건이 반환됩니다.
 
@@ -133,13 +133,13 @@ FailureUrl API는 |Fess| 의 크롤링 실패 URL을 관리하기 위한 API입�
    * - 필드
      - 설명
    * - ``id``
-     - 실패 URL ID
+     - 장애 URL ID
    * - ``url``
      - 실패한 URL
    * - ``thread_name``
      - 스레드 이름
    * - ``error_name``
-     - 오류 이름 (발생한 예외의 완전한정 클래스명; 예: ``java.net.ConnectException``)
+     - 오류 이름 (발생한 예외의 정규화된 클래스 이름; 예: ``java.net.ConnectException``)
    * - ``error_log``
      - 오류 로그 (예외 메시지 또는 스택 트레이스)
    * - ``error_count``
@@ -161,9 +161,9 @@ FailureUrl API는 |Fess| 의 크롤링 실패 URL을 관리하기 위한 API입�
 
 .. note::
 
-   ``content_length`` , ``mime_type`` , ``http_status_code`` 는 크롤러가 파악한 경우에만 포함되며, 파악하지 못한 경우에는 필드 자체가 생략됩니다. 기록되는 실패에 대해서는 :doc:`../../admin/failureurl-guide` 를 참조하십시오.
+   ``content_length`` , ``mime_type`` , ``http_status_code`` 는 크롤러가 파악한 경우에만 포함되며, 파악하지 못한 경우에는 필드 자체가 생략됩니다. 기록되는 실패에 대해서는 :doc:`../../admin/failureurl-guide` 을 참조하십시오.
 
-실패 URL 조회
+장애 URL 조회
 =============
 
 요청
@@ -194,7 +194,7 @@ FailureUrl API는 |Fess| 의 크롤링 실패 URL을 관리하기 위한 API입�
       }
     }
 
-실패 URL 삭제
+장애 URL 삭제
 =============
 
 요청
@@ -215,10 +215,10 @@ FailureUrl API는 |Fess| 의 크롤링 실패 URL을 관리하기 위한 API입�
       }
     }
 
-모든 실패 URL 삭제
+모든 장애 URL 삭제
 ==================
 
-모든 실패 URL을 삭제합니다. 파라미터는 없습니다.
+모든 장애 URL을 삭제합니다. 파라미터는 없습니다.
 
 요청
 ----------
@@ -241,7 +241,7 @@ FailureUrl API는 |Fess| 의 크롤링 실패 URL을 관리하기 위한 API입�
 오류 타입
 ============
 
-``error_name`` 에는 크롤링 중 발생한 예외의 완전한정 클래스명이 있는 그대로 저장됩니다. 고정된 열거형이 아니며, 발생한 예외에 따라 어떠한 클래스명도 나타날 수 있습니다. 다음은 대표적인 예시입니다.
+``error_name`` 에는 크롤링 중 발생한 예외의 정규화된 클래스 이름이 있는 그대로 저장됩니다. 고정된 열거값이 아니며, 발생한 예외에 따라 임의의 클래스 이름이 저장됩니다. 다음은 대표적인 예시입니다.
 
 .. list-table::
    :header-rows: 1
@@ -267,7 +267,7 @@ FailureUrl API는 |Fess| 의 크롤링 실패 URL을 관리하기 위한 API입�
 사용 예
 =======
 
-실패 URL 목록 조회
+장애 URL 목록 조회
 ------------------
 
 .. code-block:: bash
@@ -293,13 +293,13 @@ FailureUrl API는 |Fess| 의 크롤링 실패 URL을 관리하기 위한 API입�
 
 .. code-block:: bash
 
-    # error_name에는 완전한정 클래스명을 저장하므로 와일드카드를 사용하여 지정합니다
+    # error_name에는 정규화된 클래스 이름을 저장하므로 와일드카드를 사용하여 지정합니다
     curl -X GET "http://localhost:8080/api/admin/failureurl/logs" \
          -H "Authorization: Bearer YOUR_TOKEN" \
          -H "Content-Type: application/json" \
          -d '{"error_name": "*ConnectException"}'
 
-실패 URL 조회
+장애 URL 조회
 -------------
 
 .. code-block:: bash
@@ -307,7 +307,7 @@ FailureUrl API는 |Fess| 의 크롤링 실패 URL을 관리하기 위한 API입�
     curl -X GET "http://localhost:8080/api/admin/failureurl/log/failure_id_1" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-실패 URL 삭제
+장애 URL 삭제
 -------------
 
 .. code-block:: bash
@@ -315,7 +315,7 @@ FailureUrl API는 |Fess| 의 크롤링 실패 URL을 관리하기 위한 API입�
     curl -X DELETE "http://localhost:8080/api/admin/failureurl/log/failure_id_1" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-모든 실패 URL 삭제
+모든 장애 URL 삭제
 ------------------
 
 .. code-block:: bash
@@ -341,4 +341,4 @@ FailureUrl API는 |Fess| 의 크롤링 실패 URL을 관리하기 위한 API입�
 - :doc:`api-admin-overview` - Admin API 개요
 - :doc:`api-admin-crawlinginfo` - 크롤링 정보 API
 - :doc:`api-admin-joblog` - 작업 로그 API
-- :doc:`../../admin/failureurl-guide` - 실패 URL 관리 가이드
+- :doc:`../../admin/failureurl-guide` - 장애 URL 관리 가이드

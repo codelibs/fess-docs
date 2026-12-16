@@ -66,6 +66,7 @@ Admin API 레퍼런스
    api-admin-systeminfo
    api-admin-stats
    api-admin-log
+   api-admin-searchlist
    api-admin-storage
    api-admin-plugin
 
@@ -74,9 +75,3 @@ Admin API 레퍼런스
    :caption: 사전
 
    api-admin-dict
-
-.. toctree::
-   :maxdepth: 2
-   :caption: 검색 로그
-
-   api-admin-searchlist

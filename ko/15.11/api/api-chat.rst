@@ -4,13 +4,13 @@ Chat API
 
 .. note::
 
-   이 기능은 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다( :doc:`../config/experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주세요.
+   이 기능은 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다( :doc:`../config/experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주십시오.
 
 개요
 ====
 
 Chat API 는 |Fess| 의 AI 검색 모드 (RAG 채팅) 기능에 프로그램에서 접근하기 위한 v2 API 입니다.
-검색 결과를 기반으로 한 LLM 에 의한 답변 (보완) 을 취득할 수 있습니다.
+검색 결과를 기반으로 한 LLM 의 답변 (컴플리션) 을 가져올 수 있습니다.
 
 이 API 는 다음 3개의 엔드포인트를 제공합니다.
 
@@ -21,9 +21,9 @@ Chat API 는 |Fess| 의 AI 검색 모드 (RAG 채팅) 기능에 프로그램에�
    * - 엔드포인트
      - 설명
    * - ``POST /chat``
-     - 일괄 (비스트리밍) RAG 채팅 보완.
+     - 일괄 (비스트리밍) RAG 채팅 컴플리션.
    * - ``POST /chat/stream``
-     - 스트리밍 RAG 채팅 보완 (Server-Sent Events).
+     - 스트리밍 RAG 채팅 컴플리션 (Server-Sent Events).
    * - ``DELETE /chat/sessions/{session_id}``
      - 채팅 세션의 대화 기록 삭제.
 
@@ -55,7 +55,7 @@ Chat API 를 사용하려면 다음 설정이 필요합니다.
 ===========
 
 Chat API 의 모든 엔드포인트는 상태를 변경하는 요청 ( ``POST`` / ``DELETE`` ) 이므로 ``X-Fess-CSRF-Token`` 헤더가 필요합니다.
-CSRF 토큰 취득 방법 및 인증·세션의 자세한 내용은 :doc:`api-overview` 를 참조하십시오.
+CSRF 토큰을 가져오는 방법 및 인증·세션의 자세한 내용은 :doc:`api-overview` 를 참조하십시오.
 
 속도 제한
 =========
@@ -66,20 +66,20 @@ CSRF 토큰 취득 방법 및 인증·세션의 자세한 내용은 :doc:`api-ov
 - 설정 키: ``api.chat.rate.limit.per.user.per.minute``
 - 값을 ``0`` 이하로 설정하면 속도 제한이 비활성화됩니다.
 
-속도 제한을 초과한 경우 ``rate_limited`` 오류 (HTTP 429) 가 반환됩니다. ``Retry-After`` 헤더에는 고정값 ``60`` (초) 가 설정됩니다.
+속도 제한을 초과한 경우 ``rate_limited`` 오류 (HTTP 429) 가 반환됩니다. ``Retry-After`` 헤더에는 고정값 ``60`` (초) 로 설정됩니다.
 이 속도 제한은 ``POST /chat`` , ``POST /chat/stream`` , ``DELETE /chat/sessions/{session_id}`` 에서 공유됩니다.
 
 .. note::
 
-   속도 제한은 사용자를 식별할 수 있는 경우에만 적용됩니다. 세션이 확립되지 않아 사용자 ID를 확인할 수 없는 익명 호출에서는 속도 제한이 건너뜁니다.
+   속도 제한은 사용자를 식별할 수 있는 경우에만 적용됩니다. 세션이 확립되지 않아 사용자 ID를 확인할 수 없는 익명 호출에서는 속도 제한이 적용되지 않습니다.
 
 POST /chat
 ==========
 
-동기적인 채팅 보완을 수행합니다.
+동기식 채팅 컴플리션을 수행합니다.
 세션은 ``session_id`` 로 식별합니다. ``session_id`` 를 생략한 경우 서버가 세션을 생성하고 응답의 ``session_id`` 로 반환합니다.
 
-``fields.label`` 이나 ``extra_queries`` 에 전달된 잘못된 값은 해결된 요청에서 자동으로 제거되며, 응답 엔벨로프에는 표면화되지 않습니다.
+``fields.label`` 이나 ``extra_queries`` 에 전달된 잘못된 값은 해결된 요청에서 조용히 제거되며, 응답 엔벨로프에는 노출되지 않습니다.
 
 엔드포인트
 ----------
@@ -114,22 +114,22 @@ POST /chat
    * - ``fields``
      - object
      - 아니오
-     - 취득 단계용 임의 필터 필드.
+     - 검색 단계용 선택적 필터 필드.
    * - ``fields.label``
      - string / string 배열
      - 아니오
-     - 허용 목록화된 레이블로 취득을 제한합니다.
+     - 허용 목록에 있는 라벨로 검색을 제한합니다.
    * - ``extra_queries``
      - string / string 배열
      - 아니오
-     - 허용 목록화된 패싯 쿼리 식.
+     - 허용 목록에 있는 패싯 쿼리 식.
 
 요청 예:
 
 .. code-block:: json
 
     {
-      "message": "Fessとは何ですか？",
+      "message": "Fess란 무엇입니까?",
       "session_id": "abc123def456",
       "fields": {
         "label": "news"
@@ -172,7 +172,7 @@ POST /chat
      - 설명
    * - ``rank``
      - integer
-     - 취득 세트 내의 1 시작 위치.
+     - 검색 결과 내의 순위 (1부터 시작).
    * - ``title``
      - string (nullable)
      - 문서 제목.
@@ -200,14 +200,14 @@ POST /chat
       "response": {
         "status": 0,
         "session_id": "abc123def456",
-        "content": "Fessは全文検索サーバーです。主な特徴として...",
+        "content": "Fess는 전문 검색 서버입니다. 주요 특징으로는...",
         "sources": [
           {
             "rank": 1,
-            "title": "Fessの概要",
+            "title": "Fess 개요",
             "url": "https://fess.codelibs.org/ja/overview.html",
             "doc_id": "abcdef0123456789",
-            "snippet": "Fessは...",
+            "snippet": "Fess는...",
             "url_link": "https://fess.codelibs.org/ja/overview.html",
             "go_url": "/go/?docId=abcdef0123456789"
           }
@@ -257,19 +257,19 @@ cURL 예
          -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
-         -d '{"message":"Fessとは何ですか？","session_id":"abc123def456"}'
+         -d '{"message":"Fess란 무엇입니까?","session_id":"abc123def456"}'
 
 POST /chat/stream
 =================
 
-스트리밍 형식으로 채팅 보완을 수행합니다.
-요청 본문은 ``POST /chat`` 와 동일 (ChatRequest) 합니다.
+스트리밍 형식으로 채팅 컴플리션을 수행합니다.
+요청 본문은 ``POST /chat`` 과 동일합니다 (ChatRequest).
 
 성공 응답은 ``text/event-stream`` 형식 (Server-Sent Events) 의 이름 있는 이벤트입니다.
 각 이벤트는 ``event: <이름>`` 과 ``data: <JSON>`` 으로 구성됩니다.
 
-스트림 전 유효성 검사 실패는 여전히 JSON 엔벨로프를 반환합니다 ( ``POST /chat`` 와 동일한 오류 코드).
-``fields.label`` 이나 ``extra_queries`` 에 전달된 잘못된 값은 자동으로 제거되며, 응답 엔벨로프나 SSE 이벤트에도 표면화되지 않습니다.
+스트림 전 유효성 검사 실패는 여전히 JSON 엔벨로프를 반환합니다 ( ``POST /chat`` 과 동일한 오류 코드).
+``fields.label`` 이나 ``extra_queries`` 에 전달된 잘못된 값은 조용히 제거되며, 응답 엔벨로프나 SSE 이벤트에도 노출되지 않습니다.
 
 엔드포인트
 ----------
@@ -288,11 +288,11 @@ SSE 이벤트
    * - 이벤트
      - 설명 (페이로드)
    * - ``phase``
-     - 파이프라인 페이즈 전환 ( ``{ phase, status, message?, keywords?, hit_count?, ... }`` ). ``message`` 와 ``keywords`` 는 onPhaseStart 에서 출력됩니다. 추가 임의 필드 (예: ``hit_count`` ) 는 onPhaseComplete 의 페이로드에서 흘러옵니다.
+     - 파이프라인 페이즈 전환 ( ``{ phase, status, message?, keywords?, hit_count?, ... }`` ). ``message`` 와 ``keywords`` 는 onPhaseStart 에서 출력됩니다. 추가 임의 필드 (예: ``hit_count`` ) 는 onPhaseComplete 의 페이로드에서 전달됩니다.
    * - ``chunk``
      - 생성 텍스트 단편 ( ``{ content }`` ).
    * - ``sources``
-     - 취득된 소스 ( ``{ sources: [ChatSource] }`` ).
+     - 검색된 소스 ( ``{ sources: [ChatSource] }`` ).
    * - ``retry``
      - 일시적 실패의 백오프 ( ``{ phase, operation, attempt, max_attempts, sleep_ms, cause? }`` ).
    * - ``waiting``
@@ -304,20 +304,20 @@ SSE 이벤트
    * - ``done``
      - 스트림 종료 ( ``{ session_id, html_content? }`` ).
    * - ``error``
-     - 종단 스트림 중도 실패 ( ``{ phase?, message, error_code }`` ). ``message`` 필드는 ``error_code`` 와 동일한 문자열을 가집니다. 클라이언트는 ``error_code`` 를 기반으로 현지화해야 합니다.
+     - 스트림 도중 발생하는 최종 실패 ( ``{ phase?, message, error_code }`` ). ``message`` 필드는 ``error_code`` 와 동일한 문자열을 가집니다. 클라이언트는 ``error_code`` 를 기반으로 현지화해야 합니다.
 
 SSE 스트림 예:
 
 ::
 
     event: phase
-    data: {"phase":"search","status":"start","message":"Searching documents...","keywords":"Fess インストール"}
+    data: {"phase":"search","status":"start","message":"Searching documents...","keywords":"Fess 설치"}
 
     event: chunk
-    data: {"content":"Fessは"}
+    data: {"content":"Fess는"}
 
     event: sources
-    data: {"sources":[{"rank":1,"title":"インストールガイド","url":"https://fess.codelibs.org/ja/install.html"}]}
+    data: {"sources":[{"rank":1,"title":"설치 가이드","url":"https://fess.codelibs.org/ja/install.html"}]}
 
     event: done
     data: {"session_id":"abc123def456"}
@@ -364,7 +364,7 @@ cURL 예
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
          --no-buffer \
-         -d '{"message":"Fessの特徴を教えてください"}'
+         -d '{"message":"Fess의 특징을 알려 주세요"}'
 
 DELETE /chat/sessions/{session_id}
 ==================================
@@ -440,7 +440,7 @@ HTTP 상태 코드
    * - 200
      - 세션을 삭제했습니다.
    * - 400
-     - 요청이 잘못되었습니다 ( ``session_id`` 가 패턴 ``^[A-Za-z0-9._-]+$`` 또는 길이 제한 (1〜100문자) 에 일치하지 않거나, ``rag.chat.enabled=false`` 등).
+     - 요청이 잘못되었습니다 ( ``session_id`` 가 패턴 ``^[A-Za-z0-9._-]+$`` 또는 길이 제한 (1~100자) 에 일치하지 않거나, ``rag.chat.enabled=false`` 등).
    * - 403
      - CSRF 토큰 누락·만료 등.
    * - 404
@@ -467,7 +467,7 @@ cURL 예
 보안
 ====
 
-Chat API 를 사용할 때의 보안 상 주의사항:
+Chat API 를 사용할 때의 보안상 주의사항:
 
 1. **인증**: v2 API 는 세션 기반 인증을 채택하고 있습니다. 자세한 내용은 :doc:`api-overview` 를 참조하십시오.
 2. **CSRF**: 상태 변경 요청에는 ``X-Fess-CSRF-Token`` 헤더가 필요합니다.

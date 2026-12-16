@@ -11,7 +11,7 @@ Git 커넥터는 Git 리포지토리의 파일을 가져와서
 이 기능을 사용하려면 ``fess-ds-git`` 플러그인이 필요합니다.
 
 지원 리포지토리
-==============
+===============
 
 - GitHub(퍼블릭/프라이빗)
 - GitLab(퍼블릭/프라이빗)
@@ -31,15 +31,15 @@ Git 커넥터는 Git 리포지토리의 파일을 가져와서
 
 관리 화면의 "시스템" → "플러그인"에서 설치합니다.
 
-또는 자세한 내용은 :doc:`../../admin/plugin-guide` 를 참조하세요.
+자세한 내용은 :doc:`../../admin/plugin-guide` 을 참조하십시오.
 
 설정 방법
-========
+=========
 
-관리 화면에서 "크롤러" → "데이터 스토어" → "새로 만들기"에서 설정합니다.
+관리 화면에서 "크롤러" → "데이터 저장소" → "새로 만들기"에서 설정합니다.
 
 기본 설정
---------
+---------
 
 .. list-table::
    :header-rows: 1
@@ -51,7 +51,7 @@ Git 커넥터는 Git 리포지토리의 파일을 가져와서
      - Project Git Repository
    * - 핸들러 이름
      - GitDataStore
-   * - 활성화
+   * - 유효
      - 켬
 
 파라미터 설정
@@ -104,10 +104,10 @@ Git 커넥터는 Git 리포지토리의 파일을 가져와서
      - MIME 타입별 추출기 설정
    * - ``default_extractor``
      - 아니오
-     - MIME 패턴이 일치하지 않을 때의 폴백 추출기 (기본값: ``tikaExtractor``)
+     - ``extractors``\ 의 패턴과 일치하지 않을 때의 폴백 추출기 (기본값: ``tikaExtractor``)
    * - ``prev_commit_id``
      - 아니오
-     - 이전 커밋 ID(차등 크롤링용). 크롤링 성공 후 자동으로 업데이트됩니다
+     - 이전 커밋 ID(증분 크롤링용). 크롤링 성공 후 자동으로 업데이트됩니다
    * - ``commit_id``
      - 아니오
      - 대상 커밋 ID (기본값: HEAD). 브랜치 또는 태그 지정 가능(태그의 경우 아래 "브랜치 지정"도 참조)
@@ -116,7 +116,7 @@ Git 커넥터는 Git 리포지토리의 파일을 가져와서
      - Git ref 스펙 (기본값: ``+refs/heads/*:refs/heads/*``). 태그를 가져오려면 ``+refs/tags/*:refs/tags/*``\ 를 지정합니다(아래 "브랜치 지정" 참조)
    * - ``repository_path``
      - 아니오
-     - 로컬 리포지토리 경로. 설정하지 않으면 임시 디렉토리가 생성되고 크롤링 후 삭제됩니다
+     - 로컬 리포지토리 경로. 설정하지 않으면 임시 디렉터리가 생성되고 크롤링 후 삭제됩니다
    * - ``include_pattern``
      - 아니오
      - 파일 경로 포함 필터 (정규표현식)
@@ -187,7 +187,7 @@ GitHub Personal Access Token
 -----------------------------
 
 1. GitHub에서 Personal Access Token 생성
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 https://github.com/settings/tokens 에 접속:
 
@@ -197,8 +197,8 @@ https://github.com/settings/tokens 에 접속:
 4. "Generate token" 클릭
 5. 생성된 토큰 복사
 
-2. 토큰을 비밀번호로 지정
-~~~~~~~~~~~~~~~~~~~~~~~~~
+2. 사용자 이름과 비밀번호에 토큰 설정
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -210,7 +210,7 @@ GitLab Private Token
 --------------------
 
 1. GitLab에서 Access Token 생성
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 GitLab의 User Settings → Access Tokens:
 
@@ -219,8 +219,8 @@ GitLab의 User Settings → Access Tokens:
 3. "Create personal access token" 클릭
 4. 생성된 토큰 복사
 
-2. 토큰을 비밀번호로 지정
-~~~~~~~~~~~~~~~~~~~~~~~~~
+2. 사용자 이름과 비밀번호에 토큰 설정
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -242,10 +242,10 @@ GitLab의 User Settings → Access Tokens:
 ``username``\ 과 ``password`` 모두 지정된 경우에만 인증 정보가 사용됩니다.
 
 .. warning::
-   ``uri``\ 에 인증 정보(``https://<토큰>@github.com/...`` 형식 등)를 포함하지 마십시오. ``uri``\ 는 암호화되지 않으며 관리 콘솔의 데이터스토어 설정과 관리 API에 그대로 표시됩니다. ``password``\ 는 저장 시 암호화됩니다. URI에 인증 정보를 포함한 설정도 동작하지만, ``username``\ 과 ``password``\ 로 나누어 설정하십시오.
+   ``uri``\ 에 인증 정보(``https://<토큰>@github.com/...`` 형식 등)를 포함하지 마십시오. ``uri``\ 는 암호화되지 않으며 관리 화면의 데이터 스토어 설정과 관리 API에 그대로 표시됩니다. ``password``\ 는 저장 시 암호화됩니다. URI에 인증 정보를 포함한 설정도 동작하지만, ``username``\ 과 ``password``\ 로 나누어 설정하십시오.
 
 .. note::
-   Git 커넥터는 HTTP/HTTPS 인증(사용자 이름 및 비밀번호, 또는 액세스 토큰)만 지원합니다. SSH 키 인증(``git@...`` 형식의 URI)은 지원되지 않습니다. HTTPS 형식의 URI를 사용하세요.
+   Git 커넥터는 HTTP/HTTPS 인증(사용자 이름 및 비밀번호, 또는 액세스 토큰)만 지원합니다. SSH 키 인증(``git@...`` 형식의 URI)은 지원되지 않습니다. HTTPS 형식의 URI를 사용하십시오.
 
 추출기 설정
 ============
@@ -289,7 +289,7 @@ MIME 타입별 추출기
     # Markdown, YAML, JSON만
     extractors=text/markdown:textExtractor,text/yaml:textExtractor,application/json:textExtractor,
 
-차등 크롤링
+증분 크롤링
 ============
 
 이전 커밋 이후 변경 사항만 크롤링
@@ -305,7 +305,7 @@ MIME 타입별 추출기
 
 .. note::
    ``prev_commit_id``\ 는 크롤링 성공 후 자동으로 최신 커밋 ID로 업데이트됩니다.
-   초기 크롤링 시 비워두면 모든 파일이 처리되고, 이후 크롤링에서는 변경 사항만 처리됩니다.
+   초기 크롤링 시 비워 두면 모든 파일이 처리되고, 이후 크롤링에서는 변경 사항만 처리됩니다.
 
 삭제된 파일 처리
 ------------------------
@@ -318,7 +318,7 @@ MIME 타입별 추출기
    삭제된 파일의 자동 제거는 ``base_url``\ 이 설정된 경우에만 유효합니다. ``base_url``\ 이 설정되지 않은 경우 문서 URL이 비어 있으므로 삭제가 수행되지 않습니다.
 
 사용 예
-======
+=======
 
 GitHub 퍼블릭 리포지토리
 --------------------------
@@ -403,32 +403,25 @@ GitLab(셀프 호스팅)
     uri=https://github.com/codelibs/fess.git
     base_url=https://github.com/codelibs/fess/blob/main/
     extractors=text/markdown:textExtractor,text/plain:textExtractor,
+    include_pattern=.*\.(md|txt)
 
 스크립트:
 
 ::
 
-    if (mimetype.startsWith("text/")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-    }
+    url=url
+    title=name
+    content=content
+    last_modified=timestamp
 
-특정 디렉토리만 크롤링
+특정 디렉터리만 크롤링
 ------------------------------
 
-스크립트로 필터링:
+``include_pattern``\ 으로 필터링(파일 경로 전체에 일치하는 정규표현식):
 
 ::
 
-    if (path.startsWith("docs/") || path.startsWith("README")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-        mimetype=mimetype
-    }
+    include_pattern=docs/.*|README.*
 
 문제 해결
 ======================
@@ -457,7 +450,7 @@ GitLab(셀프 호스팅)
 4. 토큰 유효기간 확인
 
 리포지토리를 찾을 수 없음
-------------------------
+-------------------------
 
 **증상**: ``Repository not found``
 
@@ -505,8 +498,8 @@ MIME 타입 오류
 **해결 방법**:
 
 1. ``extractors``\ 로 대상 파일 제한
-2. 스크립트로 특정 디렉토리만 필터링
-3. 차등 크롤링 사용(``prev_commit_id`` 설정)
+2. 스크립트로 특정 디렉터리만 필터링
+3. 증분 크롤링 사용(``prev_commit_id`` 설정)
 4. 크롤링 간격 조정
 
 브랜치 지정
@@ -575,7 +568,7 @@ URL은 ``base_url``\ 과 파일 경로를 단순 연결하여 생성됩니다(�
     content=content
 
 참고 정보
-========
+=========
 
 - :doc:`ds-overview` - 데이터 스토어 커넥터 개요
 - :doc:`ds-database` - 데이터베이스 커넥터

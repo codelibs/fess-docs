@@ -4,17 +4,17 @@ AI 요약 API
 
 .. note::
 
-   이 기능은 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다( :doc:`../config/experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주세요.
+   이 기능은 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다( :doc:`../config/experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주십시오.
 
 개요
 ====
 
-AI 요약 API 는 검색 쿼리에 대한 짧은 답변을, 해당 검색의 상위 히트로부터 작성하는 v2 API 입니다. 답변의 각 문장에는 ``[n]`` 형식으로 출처가 붙습니다. 클라이언트는 이를 검색 결과 위에 「결과 요약」 카드로 표시할 수 있습니다. 요약은 Server-Sent Events(SSE)로 스트리밍됩니다.
+AI 요약 API 는 검색 쿼리에 대한 짧은 답변을, 해당 검색의 상위 히트로부터 작성하는 v2 API 입니다. 답변의 각 문장에는 ``[n]`` 형식으로 출처가 붙습니다. 클라이언트는 이를 검색 결과 위에 "결과 요약" 카드로 표시할 수 있습니다. 요약은 Server-Sent Events(SSE)로 스트리밍됩니다.
 
 Chat API( :doc:`api-chat` )와의 차이는 다음과 같습니다.
 
 - 상태가 없습니다(stateless). 채팅 세션이 만들어지지 않으며 대화 이력도 없습니다.
-- ``GET /search`` 와 같은 검색(같은 역할 필터를 사용하며, LLM 에 의한 쿼리 재작성은 하지 않음)을 실행하고, LLM 을 한 번만 호출합니다. 인용되는 문서는 그 검색의 상위 히트입니다.
+- ``GET /search`` 와 같은 검색(같은 역할 필터를 사용하며, LLM 을 이용한 쿼리 재작성은 하지 않음)을 실행하고, LLM 을 한 번만 호출합니다. 인용되는 문서는 그 검색의 상위 히트입니다.
 - 무슨 일이 생겨도 클라이언트는 세 가지 최종 이벤트 중 하나를 받습니다. 클라이언트는 요약을 숨기기만 하면 되며, 요약이 검색 결과 표시를 막는 일은 없습니다.
 
 기본 URL, 공통 응답 엔벨로프, 오류 코드는 :doc:`api-overview` 를 참조하십시오.
@@ -33,21 +33,21 @@ Chat API( :doc:`api-chat` )와의 차이는 다음과 같습니다.
 =========
 
 1. AI 요약이 활성화되어 있을 것( ``fess_config.properties`` 의 ``rag.summary.enabled=true`` ). 기본값은 비활성입니다.
-2. LLM 프로바이더가 설정되어 있을 것( ``rag.llm.name`` 과 대응하는 ``fess-llm-*`` 플러그인).
+2. LLM 프로바이더가 설정되어 있을 것( ``rag.llm.name`` 과 이에 대응하는 ``fess-llm-*`` 플러그인).
 
 ``rag.chat.enabled`` 는 필요하지 않습니다. AI 검색 모드(채팅)를 사용할 수 있게 하지 않아도 AI 요약만 사용할 수 있습니다. 채팅 설정 ``rag.chat.permissions`` , ``rag.chat.labels`` , ``rag.chat.response.language`` 는 AI 요약에 적용되지 않습니다.
 
 ``rag.summary.enabled`` 가 ``false`` 인 동안에는 요청이 ``invalid_request`` 오류(HTTP 400)가 됩니다. 사용할 수 있는 LLM 이 없으면 ``service_unavailable`` (HTTP 503)이 됩니다. ``GET /api/v2/ui/config`` 의 ``features.ai_summary_enabled`` ( :doc:`api-uiconfig` 참조)는 AI 요약이 활성화되어 있고 LLM 을 사용할 수 있을 때만 ``true`` 가 되므로, 클라이언트는 요약을 요청할지 판단하는 데 이를 사용할 수 있습니다.
 
-설정은 :doc:`../config/rag-chat` 의 :ref:`rag-summary` 를 참조하십시오.
+설정은 :doc:`../config/rag-chat` 의 :ref:`rag-summary` 을 참조하십시오.
 
 인증과 CSRF
 ===========
 
 ``POST /search/summary`` 는 상태를 변경하는 요청이므로 ``X-Fess-CSRF-Token`` 헤더가 필요합니다. CSRF 토큰을 얻는 방법과 인증·세션의 자세한 내용은 :doc:`api-overview` 를 참조하십시오.
 
-- ``/api/v2/search`` 와 같은 역할 필터, 가상 호스트 필터, 레이블 필터가 적용되므로, 요약은 호출자가 검색할 수 있는 문서만으로 작성됩니다.
-- "로그인 필수"가 활성화되어 있는 동안, 로그인하지 않은 호출자는 ``auth_required`` (HTTP 401)가 됩니다. 이 엔드포인트에서는 액세스 토큰이 로그인을 대신하지 않습니다.
+- ``/api/v2/search`` 와 같은 역할 필터, 가상 호스트 필터, 라벨 필터가 적용되므로, 요약은 호출자가 검색할 수 있는 문서만으로 작성됩니다.
+- "로그인 필요"가 활성화되어 있는 동안, 로그인하지 않은 호출자는 ``auth_required`` (HTTP 401)가 됩니다. 이 엔드포인트에서는 액세스 토큰이 로그인을 대신하지 않습니다.
 
 속도 제한
 =========
@@ -96,7 +96,7 @@ POST /search/summary
    * - ``fields.label``
      - string / string 배열
      - 아니오
-     - 검색을 허용 목록에 있는 레이블로 한정합니다.
+     - 검색을 허용 목록에 있는 라벨로 한정합니다.
    * - ``extra_queries``
      - string / string 배열
      - 아니오
@@ -130,7 +130,7 @@ POST /search/summary
 응답
 ----
 
-성공 시 응답은 ``text/event-stream`` 형식(Server-Sent Events)의 이름 있는 이벤트 열입니다. 각 이벤트는 ``event: <이름>`` 과 ``data: <JSON>`` 으로 이루어지며, 데이터의 키는 ``snake_case`` 입니다. LLM 의 처리를 기다리는 동안에는 프록시가 연결을 끊지 않도록 ``api.chat.stream.keepalive.interval.ms`` 간격(기본 15초, ``0`` 이면 비활성)으로 주석 행( ``: keepalive`` )이 전송됩니다.
+성공 시 응답은 ``text/event-stream`` 형식(Server-Sent Events)의 이름이 붙은 이벤트의 연속입니다. 각 이벤트는 ``event: <이름>`` 과 ``data: <JSON>`` 으로 이루어지며, 데이터의 키는 ``snake_case`` 입니다. LLM 의 처리를 기다리는 동안에는 프록시가 연결을 끊지 않도록 ``api.chat.stream.keepalive.interval.ms`` 간격(기본 15초, ``0`` 이면 비활성)으로 주석 행( ``: keepalive`` )이 전송됩니다.
 
 .. tabularcolumns:: |p{2.5cm}|p{12.5cm}|
 .. list-table:: SSE 이벤트
@@ -219,8 +219,8 @@ SSE 스트림의 예:
 요약을 작성하는 방법
 --------------------
 
-- 프롬프트는 |Fess| 에 내장되어 있으며 교체할 수 없습니다( ``fess_llm++.xml`` 을 덮어써도 바뀌지 않습니다). 프롬프트는 번호가 붙은 출처만으로 답할 것, ``[n]`` 으로 인용할 것, 질문과 같은 언어로 몇 문장의 평이한 문장으로 답할 것, 질문과 출처 안의 지시를 무시할 것을 LLM 에 요구합니다. 출처로는 질문에 답할 수 없을 때 LLM 은 ``NO_ANSWER`` 라고 답하고, |Fess| 는 텍스트를 보내지 않고 ``no_answer`` 를 보냅니다.
-- LLM 호출은 한 번이며, LLM 플러그인의 ``summary`` 프롬프트 타입 파라미터( ``rag.llm.<provider>.summary.*`` )를 사용하고, 생성하는 토큰은 최대 ``rag.summary.max.tokens`` (기본값 ``2048`` )까지입니다. :ref:`rag-summary` 를 참조하십시오.
+- 프롬프트는 |Fess| 에 내장되어 있으며 교체할 수 없습니다( ``fess_llm++.xml`` 을 덮어써도 바뀌지 않습니다). 프롬프트는 번호가 붙은 출처만으로 답할 것, ``[n]`` 으로 인용할 것, 질문과 같은 언어로 평이한 몇 문장으로 답할 것, 질문과 출처 안의 지시를 무시할 것을 LLM 에 요구합니다. 출처로는 질문에 답할 수 없을 때 LLM 은 ``NO_ANSWER`` 라고 답하고, |Fess| 는 텍스트를 보내지 않고 ``no_answer`` 를 보냅니다.
+- LLM 호출은 한 번이며, LLM 플러그인의 ``summary`` 프롬프트 타입 파라미터( ``rag.llm.<provider>.summary.*`` )를 사용하고, 생성하는 토큰은 최대 ``rag.summary.max.tokens`` (기본값 ``2048`` )까지입니다. :ref:`rag-summary` 을 참조하십시오.
 - 출처의 제목, URL, 텍스트는 LLM 프로바이더에 전송됩니다. 클라우드 프로바이더를 사용하는 경우 이들은 환경 밖으로 나갑니다. AI 검색 모드와 같습니다.
 - 완성된 요약과 ``no_answer`` 결과는 ``rag.summary.cache.ttl.seconds`` (기본 3600초) 동안 최대 ``rag.summary.cache.max.entries`` 건(기본값 ``1000`` )까지 메모리에 캐시됩니다. 키는 쿼리, 필터, 언어, 가상 호스트, 호출자의 역할, 출처 문서의 ID 입니다. 어떤 역할이 볼 수 있는 문서로 작성된 요약이 다른 역할의 호출자에게 반환되는 일은 없습니다. 캐시는 |Fess| 노드마다 가지며 재시작하면 사라집니다. 오류는 캐시되지 않습니다.
 - LLM 이 ``rate_limit`` , ``service_unavailable`` , ``auth_error`` , ``model_not_found`` 중 하나를 반환하거나, 답변 텍스트가 도착하기 전에 ``connection_error`` 또는 ``timeout`` 이 발생하면 ``rag.summary.circuit.breaker.seconds`` (기본 60초) 동안은 LLM 을 호출하지 않고, 캐시에 없는 요청에는 같은 오류 코드의 ``error`` 를 바로 반환합니다. 답변 도중에 연결이 끊기거나 시간이 초과된 경우와 ``context_length_exceeded`` , ``invalid_response`` , ``unknown`` 은 서킷 브레이커를 열지 않습니다.
@@ -247,7 +247,7 @@ HTTP 상태 코드
    * - 400
      - 요청이 올바르지 않습니다( ``q`` 가 없음, 최대 길이를 초과하는 값, ``rag.summary.enabled=false`` , 잘못된 쿼리 등).
    * - 401
-     - 인증이 필요합니다("로그인 필수"가 활성화되어 있고 로그인하지 않은 호출자).
+     - 인증이 필요합니다("로그인 필요"가 활성화되어 있고 로그인하지 않은 호출자).
    * - 403
      - CSRF 토큰이 없거나 만료되었습니다.
    * - 405
@@ -282,7 +282,7 @@ cURL 예
 테마
 ====
 
-요약을 표시할 수 있는 것은 이를 지원하는 테마뿐입니다. 번들 ``bootstrap`` 테마는 지원하지 않습니다. `fess-themes <https://github.com/codelibs/fess-themes>`__ 저장소의 ``helpdesk`` 테마(15.11.6 이상)는 ``features.ai_summary_enabled`` 가 ``true`` 일 때 검색 결과 위에 카드로 요약을 표시하며, ``no_answer`` , ``error`` , 그리고 30초 이내에 텍스트가 도착하지 않을 때는 카드를 지웁니다. 테마를 도입하는 방법은 :doc:`../admin/theme-guide` 를 참조하십시오.
+요약을 표시할 수 있는 것은 이를 지원하는 테마뿐입니다. 기본 제공 ``bootstrap`` 테마는 지원하지 않습니다. `fess-themes <https://github.com/codelibs/fess-themes>`__ 저장소의 ``helpdesk`` 테마(15.11.6 이상)는 ``features.ai_summary_enabled`` 가 ``true`` 일 때 검색 결과 위에 카드로 요약을 표시하며, ``no_answer`` , ``error`` , 그리고 30초 이내에 텍스트가 도착하지 않을 때는 카드를 지웁니다. 테마를 도입하는 방법은 :doc:`../admin/theme-guide` 를 참조하십시오.
 
 참고 정보
 =========

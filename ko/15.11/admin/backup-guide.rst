@@ -39,7 +39,7 @@ fess_user.bulk는 사용자, 역할 및 그룹 정보를 포함합니다.
 system.properties
 :::::::::::::::::
 
-system.properties는 전체 설정 정보를 포함합니다.
+system.properties는 일반 설정 정보를 포함합니다.
 
 fess.json
 :::::::::
@@ -85,7 +85,7 @@ user_info.ndjson은 검색 사용자 정보를 포함합니다.
 - ``*.bulk``
 - ``system.properties``
 - ``fess.json`` , ``doc.json``: |Fess| 가 사용하는 인덱스 정의 파일을 교체합니다. 기존 인덱스의 설정이나 매핑은 그 자리에서 변경되지 않습니다.
-- ``gsa*.xml``: Google Search Appliance 의 설정 파일입니다. 웹 크롤링 설정, 파일 크롤링 설정, 레이블로 가져옵니다.
+- ``gsa*.xml``: Google Search Appliance 의 설정 파일입니다. 웹 크롤링 설정, 파일 크롤링 설정, 라벨로 가져옵니다.
 
 ``*.ndjson`` (검색 로그 등의 로그)은 업로드하여 복원할 수 없습니다.
 
@@ -103,7 +103,7 @@ user_info.ndjson은 검색 사용자 정보를 포함합니다.
    |Fess| 15.9 는 웹 인증과 파일 인증의 ``password`` 를 애플리케이션 암호화 키(``fess_config.properties`` 의
    ``app.cipher.key``)로 암호화하여 저장하므로, ``fess_basic_config.bulk`` 와 ``fess_config.bulk`` 에도 암호화된 값이
    포함됩니다. 백업을 다른 설치에 복원할 때는 동일한 ``app.cipher.key`` 를 이어받으십시오. 키가 다르면 이 인증 정보를
-   사용하는 크롤이 오류로 실패합니다. 15.9 이전에 만든 백업에는 평문으로 들어 있으며 그대로 사용할 수 있습니다.
+   사용하는 크롤링이 오류로 실패합니다. 15.9 이전에 만든 백업에는 평문으로 들어 있으며 그대로 사용할 수 있습니다.
 
    또한 ``*.bulk`` 에는 이 외의 값이 암호화되지 않은 채 포함되므로, 이 파일들은 기밀 파일로 보관하십시오.
 

@@ -28,14 +28,14 @@ Atlassian 커넥터는 Atlassian 제품(Jira, Confluence)에서 데이터를 가
 
 관리 화면의 "시스템" → "플러그인"에서 설치합니다:
 
-1. Maven Central에서 ``fess-ds-atlassian-X.X.X.jar`` 다운로드
+1. `CodeLibs 저장소 <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-atlassian/>`__ 에서 ``fess-ds-atlassian-X.X.X.jar`` 다운로드 (15.8.0 이후는 Maven Central에 없습니다)
 2. 플러그인 관리 화면에서 업로드하여 설치
 3. |Fess| 재시작
 
 설정 방법
 =========
 
-관리 화면에서 "크롤러" → "데이터스토어" → "신규 작성"으로 설정합니다.
+관리 화면에서 "크롤러" → "데이터 저장소" → "새로 만들기"에서 설정합니다.
 
 기본 설정
 ---------
@@ -50,7 +50,7 @@ Atlassian 커넥터는 Atlassian 제품(Jira, Confluence)에서 데이터를 가
      - Company Jira/Confluence
    * - 핸들러 이름
      - JiraDataStore 또는 ConfluenceDataStore
-   * - 사용
+   * - 유효
      - 켜기
 
 파라미터 설정
@@ -104,11 +104,11 @@ Server 버전(OAuth 1.0a) 예:
      - 예
      - Atlassian 인스턴스의 URL
    * - ``deployment``
-     - 아니요
+     - 아니오
      - Atlassian Cloud는 ``cloud``, Data Center 또는 Server는 ``datacenter`` (``data_center``, ``dc`` 도 지정 가능). 생략하면 호스트명이 ``.atlassian.net`` 으로 끝나는 URL은 Cloud, 그 외는 Data Center로 간주합니다
    * - ``is_cloud``
-     - 아니요
-     - 더 이상 사용되지 않음(``deployment`` 를 사용하세요). Cloud는 ``true``, Data Center / Server는 ``false``. 현재도 동작하며 사용하면 로그에 경고가 출력되지만, 둘 다 지정하면 ``deployment`` 가 우선합니다. 16.0에서 제거될 예정입니다
+     - 아니오
+     - 더 이상 사용되지 않음(``deployment`` 를 사용하십시오). Cloud는 ``true``, Data Center / Server는 ``false``. 현재도 동작하며 사용하면 로그에 경고가 출력되지만, 둘 다 지정하면 ``deployment`` 가 우선합니다. 16.0에서 제거될 예정입니다
    * - ``auth_type``
      - 예
      - 인증 유형: ``oauth``, ``oauth2``, ``basic``, ``pat``
@@ -134,13 +134,13 @@ Server 버전(OAuth 1.0a) 예:
      - OAuth 2.0의 경우
      - 액세스 토큰
    * - ``oauth2.refresh_token``
-     - 아니요
+     - 아니오
      - 리프레시 토큰 (OAuth 2.0)
    * - ``oauth2.token_url``
-     - 아니요
+     - 아니오
      - 토큰 URL (OAuth 2.0, 기본값: ``https://auth.atlassian.com/oauth/token``)
    * - ``oauth2.grant_type``
-     - 아니요
+     - 아니오
      - OAuth 2.0 그랜트 유형: ``authorization_code`` (기본값) 또는 ``client_credentials``. ``client_credentials`` 에서는 ``oauth2.client_id`` 와 ``oauth2.client_secret`` 만 필수이며, 가져온 토큰은 데이터 스토어 설정에 다시 저장되지 않습니다
    * - ``basic.username``
      - Basic 인증의 경우
@@ -152,49 +152,49 @@ Server 버전(OAuth 1.0a) 예:
      - PAT 인증의 경우
      - 개인 액세스 토큰 (``auth_type=pat``, Data Center만)
    * - ``jira.jql``
-     - 아니요
-     - JQL (Jira만, 고급 검색 조건). 지정하지 않으면 모든 이슈 (``created is not empty``) 가 대상이 됩니다.
+     - 아니오
+     - JQL (Jira만, 고급 검색 조건). 지정하지 않으면 모든 이슈(``created is not empty``)가 대상이 됩니다
    * - ``jira.max_results``
-     - 아니요
-     - Jira API 요청당 최대 결과 수 (기본값: ``50``, Jira만)
+     - 아니오
+     - Jira API 요청당 최대 가져오기 건수 (기본값: ``50``, Jira만)
    * - ``confluence.limit``
-     - 아니요
-     - Confluence API 요청당 최대 콘텐츠 수 (기본값: ``25``, Confluence만)
+     - 아니오
+     - Confluence API 요청당 최대 가져오기 건수 (기본값: ``25``, Confluence만)
    * - ``issue.jql``
-     - 아니요
-     - 더 이상 사용되지 않음(``jira.jql`` 을 사용하세요). 현재도 동작하며 로그에 경고가 출력되지만, 둘 다 지정하면 새 이름이 우선합니다. 16.0에서 제거될 예정입니다
+     - 아니오
+     - 더 이상 사용되지 않음(``jira.jql`` 을 사용하십시오). 현재도 동작하며 로그에 경고가 출력되지만, 둘 다 지정하면 새 이름이 우선합니다. 16.0에서 제거될 예정입니다
    * - ``issue_max_results``
-     - 아니요
-     - 더 이상 사용되지 않음(``jira.max_results`` 를 사용하세요). 처리 방식은 위와 같습니다
+     - 아니오
+     - 더 이상 사용되지 않음(``jira.max_results`` 를 사용하십시오). 처리 방식은 위와 같습니다
    * - ``content_limit``
-     - 아니요
-     - 더 이상 사용되지 않음(``confluence.limit`` 을 사용하세요). 처리 방식은 위와 같습니다
+     - 아니오
+     - 더 이상 사용되지 않음(``confluence.limit`` 을 사용하십시오). 처리 방식은 위와 같습니다
    * - ``ignore_error``
-     - 아니요
+     - 아니오
      - 오류 시 처리를 계속할지 여부 (기본값: ``true``)
    * - ``include_pattern``
-     - 아니요
+     - 아니오
      - URL 포함 패턴 (정규식)
    * - ``exclude_pattern``
-     - 아니요
+     - 아니오
      - URL 제외 패턴 (정규식)
    * - ``number_of_threads``
-     - 아니요
+     - 아니오
      - 병렬 처리 스레드 수 (기본값: ``1``)
    * - ``proxy_host``
-     - 아니요
+     - 아니오
      - HTTP 프록시 호스트명
    * - ``proxy_port``
-     - 아니요
+     - 아니오
      - HTTP 프록시 포트 번호
    * - ``connection_timeout``
-     - 아니요
+     - 아니오
      - HTTP 연결 타임아웃 (밀리초, 기본값: ``20000``)
    * - ``read_timeout``
-     - 아니요
+     - 아니오
      - HTTP 읽기 타임아웃 (밀리초, 기본값: ``60000``)
    * - ``read_interval``
-     - 아니요
+     - 아니오
      - API 요청 사이의 최소 간격 (밀리초, 기본값: ``0``). 이 간격은 모든 스레드가 공유하므로 ``number_of_threads`` 가 ``1`` 보다 커도 유지됩니다
 
 스크립트 설정
@@ -216,7 +216,7 @@ Jira의 경우
 - ``issue.summary`` - 이슈 요약
 - ``issue.description`` - 이슈 설명
 - ``issue.comments`` - 이슈 코멘트
-- ``issue.last_modified`` - 최종 업데이트 일시
+- ``issue.last_modified`` - 최종 갱신 일시
 
 Confluence의 경우
 ~~~~~~~~~~~~~~~~~
@@ -234,7 +234,7 @@ Confluence의 경우
 - ``content.title`` - 페이지 제목
 - ``content.body`` - 페이지 본문
 - ``content.comments`` - 페이지 코멘트
-- ``content.last_modified`` - 최종 업데이트 일시
+- ``content.last_modified`` - 최종 갱신 일시
 
 .. note::
    Confluence 커넥터는 일반 페이지(page)와 블로그 게시물(blogpost) 모두를 가져옵니다.
@@ -246,13 +246,13 @@ Cloud 버전의 경우(권장)
 -----------------------
 
 1. Atlassian Developer Console에서 애플리케이션 생성
-2. OAuth 2.0 인증 정보 취득
+2. OAuth 2.0 인증 정보 발급
 3. 필요한 스코프 설정:
 
    - Jira: ``read:jira-work``, ``read:jira-user``
    - Confluence: ``read:confluence-content.all``, ``read:confluence-user``
 
-4. 액세스 토큰 및 리프레시 토큰 취득
+4. 액세스 토큰 및 리프레시 토큰 발급
 
 OAuth 1.0a 인증 설정
 ====================
@@ -278,7 +278,7 @@ Server 버전의 간단한 설정
 -------------------------
 
 .. warning::
-   Basic 인증은 보안상 권장되지 않습니다. 가능한 한 OAuth 인증을 사용하세요.
+   Basic 인증은 보안상 권장되지 않습니다. 가능한 한 OAuth 인증을 사용하십시오.
 
 Basic 인증을 사용할 경우:
 
@@ -308,7 +308,7 @@ Jira 이슈를 JQL로 필터링
     # 복수 조건 조합
     jira.jql=project IN ("PROJ1", "PROJ2") AND updated >= -90d AND status != "Done"
 
-JQL 자세한 내용은 `Atlassian JQL 문서 <https://confluence.atlassian.com/jirasoftwarecloud/advanced-searching-764478330.html>`_ 를 참조하세요.
+JQL에 대한 자세한 내용은 `Atlassian JQL 문서 <https://confluence.atlassian.com/jirasoftwarecloud/advanced-searching-764478330.html>`_ 를 참조하십시오.
 
 사용 예
 =======
@@ -413,12 +413,12 @@ OAuth 2.0의 액세스 토큰은 유효 기간이 있습니다. 리프레시 토
 
     oauth2.refresh_token=your_refresh_token
 
-토큰이 갱신되면 새로운 액세스 토큰과 리프레시 토큰이 자동으로 데이터스토어 설정에 저장되므로, 이후 크롤링에서는 갱신된 토큰이 사용됩니다 (수동 업데이트 불필요).
+토큰이 갱신되면 새로운 액세스 토큰과 리프레시 토큰이 자동으로 데이터 스토어 설정의 파라미터에 저장되므로, 이후 크롤링에서는 갱신된 토큰이 사용됩니다 (수동 갱신 불필요).
 
 참고 정보
 =========
 
-- :doc:`ds-overview` - 데이터스토어 커넥터 개요
+- :doc:`ds-overview` - 데이터 스토어 커넥터 개요
 - :doc:`ds-database` - 데이터베이스 커넥터
-- :doc:`../../admin/dataconfig-guide` - 데이터스토어 설정 가이드
+- :doc:`../../admin/dataconfig-guide` - 데이터 스토어 설정 가이드
 - `Atlassian Developer <https://developer.atlassian.com/>`_

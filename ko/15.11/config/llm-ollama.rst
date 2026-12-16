@@ -25,19 +25,19 @@ Ollama를 사용하면 데이터를 외부로 전송하지 않고 AI 검색 모�
 
 Ollama에서 이용 가능한 주요 모델:
 
-- ``llama3.3:70b`` - Meta사의 Llama 3.3(70B 파라미터)
-- ``gemma4:e4b`` - Google사의 Gemma 4(E4B 파라미터, 기본값)
-- ``mistral:7b`` - Mistral AI사의 Mistral(7B 파라미터)
-- ``codellama:13b`` - Meta사의 Code Llama(13B 파라미터)
-- ``phi3:3.8b`` - Microsoft사의 Phi-3(3.8B 파라미터)
+- ``llama3.3:70b`` - Meta의 Llama 3.3(70B 파라미터)
+- ``gemma4:e4b`` - Google의 Gemma 4(E4B 파라미터, 기본값)
+- ``mistral:7b`` - Mistral AI의 Mistral(7B 파라미터)
+- ``codellama:13b`` - Meta의 Code Llama(13B 파라미터)
+- ``phi3:3.8b`` - Microsoft의 Phi-3(3.8B 파라미터)
 
 .. note::
    이용 가능한 모델의 최신 목록은 `Ollama Library <https://ollama.com/library>`__ 에서 확인할 수 있습니다.
 
-전제조건
-========
+전제 조건
+=========
 
-Ollama를 사용하기 전에 다음을 확인하세요.
+Ollama를 사용하기 전에 다음을 확인하십시오.
 
 1. **Ollama 설치**: `https://ollama.com/ <https://ollama.com/>`__ 에서 다운로드하여 설치
 2. **모델 다운로드**: 사용할 모델을 Ollama에 다운로드
@@ -95,7 +95,7 @@ Ollama를 이용하려면 ``fess-llm-ollama`` 플러그인 설치가 필요합�
 3. |Fess| 를 재시작합니다.
 
 .. note::
-   플러그인 버전은 |Fess| 버전과 맞춰주세요.
+   플러그인 버전은 |Fess| 버전과 맞춰 주십시오.
 
 기본 설정
 =========
@@ -105,7 +105,7 @@ LLM 관련 설정은 여러 설정 파일로 나뉩니다.
 최소 구성
 ---------
 
-``system.properties`` (관리 화면 > 시스템 > 전반 에서도 설정 가능):
+``system.properties`` (관리 화면 > 시스템 > 일반에서도 설정 가능):
 
 ::
 
@@ -126,12 +126,12 @@ LLM 관련 설정은 여러 설정 파일로 나뉩니다.
     rag.llm.ollama.model=gemma4:e4b
 
 .. note::
-   LLM 프로바이더 설정은 관리 화면(관리 화면 > 시스템 > 전반)에서 ``rag.llm.name`` 을 설정할 수도 있습니다.
+   LLM 프로바이더 설정은 관리 화면(관리 화면 > 시스템 > 일반)에서 ``rag.llm.name`` 을 설정할 수도 있습니다.
 
 권장 구성(프로덕션 환경)
 ------------------------
 
-``system.properties`` (관리 화면 > 시스템 > 전반 에서도 설정 가능):
+``system.properties`` (관리 화면 > 시스템 > 일반에서도 설정 가능):
 
 ::
 
@@ -176,10 +176,10 @@ Ollama 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
      - 사용할 모델명(Ollama에 다운로드된 모델)
      - ``gemma4:e4b``
    * - ``rag.llm.ollama.timeout``
-     - 응답(읽기) 타임아웃 시간(밀리초). 이 타임아웃에 도달한 요청은 재시도하지 않습니다(「재시도」 참조)
+     - 응답(읽기) 타임아웃 시간(밀리초). 이 타임아웃에 도달한 요청은 재시도하지 않습니다("재시도" 참조)
      - ``60000``
    * - ``rag.llm.ollama.availability.check.interval``
-     - 가용성 체크 간격(초). ``0`` 이하를 지정하면 정기적인 가용성 체크를 비활성화합니다
+     - 가용성 체크 간격(초). ``0`` 이하의 값은 무시되고 기본값이 사용됩니다(이 설정으로는 가용성 체크를 비활성화할 수 없습니다)
      - ``60``
    * - ``rag.llm.ollama.max.concurrent.requests``
      - 최대 동시 요청 수
@@ -188,13 +188,13 @@ Ollama 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
      - 평가 최대 관련 문서 수
      - ``3``
    * - ``rag.llm.ollama.concurrency.wait.timeout``
-     - 동시 실행 제어의 퍼밋 취득 대기 타임아웃(밀리초)
+     - 동시 실행 제어의 퍼밋 획득 대기 타임아웃(밀리초)
      - ``30000``
    * - ``rag.llm.ollama.connect.timeout``
      - TCP 연결 타임아웃(밀리초). ``rag.llm.ollama.timeout`` 과는 별도로 지정 가능
      - ``5000``
    * - ``rag.llm.ollama.retry.max``
-     - Ollama로의 요청 1건당 최대 시도 횟수(첫 시도 포함. 「재시도」 참조)
+     - Ollama로의 요청 1건당 최대 시도 횟수(첫 시도 포함. "재시도" 참조)
      - ``3``
    * - ``rag.llm.ollama.retry.base.delay.ms``
      - 지수 백오프의 기준 지연 시간(밀리초)
@@ -203,7 +203,7 @@ Ollama 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
 상세 설정
 ---------
 
-히스토리 및 컨텍스트 크기에 관한 상세 설정 항목입니다.
+이력 및 컨텍스트 크기에 관한 상세 설정 항목입니다.
 
 .. list-table::
    :header-rows: 1
@@ -216,26 +216,26 @@ Ollama 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
      - 평가 시 설명의 최대 문자 수
      - ``500``
    * - ``rag.llm.ollama.history.max.chars``
-     - 대화 히스토리의 최대 문자 수
+     - 대화 이력의 최대 문자 수
      - ``4000``
    * - ``rag.llm.ollama.intent.history.max.messages``
-     - 의도 판정 시 히스토리 최대 메시지 수
+     - 의도 판정 시 이력 최대 메시지 수
      - ``6``
    * - ``rag.llm.ollama.intent.history.max.chars``
-     - 의도 판정 시 히스토리 최대 문자 수
+     - 의도 판정 시 이력 최대 문자 수
      - ``3000``
    * - ``rag.llm.ollama.history.assistant.max.chars``
-     - 어시스턴트 응답의 히스토리 최대 문자 수
+     - 어시스턴트 응답의 이력 최대 문자 수
      - ``500``
    * - ``rag.llm.ollama.history.assistant.summary.max.chars``
-     - 어시스턴트 요약의 히스토리 최대 문자 수
+     - 어시스턴트 요약의 이력 최대 문자 수
      - ``500``
 
 동시 실행 제어
 --------------
 
 ``rag.llm.ollama.max.concurrent.requests`` 를 사용하여 Ollama로의 동시 요청 수를 제어할 수 있습니다.
-기본값은 5입니다. Ollama 서버의 리소스에 따라 조정하세요.
+기본값은 5입니다. Ollama 서버의 리소스에 따라 조정하십시오.
 동시 요청 수가 너무 많으면 Ollama 서버에 부하가 걸려 응답 속도가 저하될 수 있습니다.
 
 재시도
@@ -263,7 +263,7 @@ Ollama로의 각 요청은 첫 시도를 포함하여 최대 ``rag.llm.ollama.re
 
 이 한도는 Ollama로의 요청마다 적용됩니다. AI 검색 모드에서 질문 한 번에 의도 판정이나 답변 생성 등을 위해 여러 요청이 전송되며, 각 요청에 시도 횟수와 타임아웃이 따로 적용됩니다.
 
-모델의 응답이 느린 경우(첫 요청에서 모델을 로드하는 중인 경우 등)에는 「권장 구성(프로덕션 환경)」과 같이 ``rag.llm.ollama.timeout`` 을 늘리세요. 응답 타임아웃은 재시도되지 않으므로 ``rag.llm.ollama.retry.max`` 를 늘려도 효과가 없습니다.
+모델의 응답이 느린 경우(첫 요청에서 모델을 로드하는 중인 경우 등)에는 "권장 구성(프로덕션 환경)"과 같이 ``rag.llm.ollama.timeout`` 을 늘리십시오. 응답 타임아웃은 재시도되지 않으므로 ``rag.llm.ollama.retry.max`` 를 늘려도 효과가 없습니다.
 
 시맨틱 검색에서 사용하는 Ollama 임베딩 클라이언트( ``content_chunker.embedding.name=ollama`` )도 같은 방식으로 재시도합니다. 설정은 ``system.properties`` 의 ``content_chunker.embedding.ollama.timeout``, ``content_chunker.embedding.ollama.retry.max``, ``content_chunker.embedding.ollama.retry.base.delay.ms`` 이며, 기본값은 위와 같습니다( :doc:`search-semantic` 참조).
 
@@ -278,13 +278,13 @@ Ollama로의 각 요청은 첫 시도를 포함하여 최대 ``rag.llm.ollama.re
 - ``rag.llm.ollama.{promptType}.temperature`` - 생성 시의 temperature
 - ``rag.llm.ollama.{promptType}.max.tokens`` - 최대 토큰 수(Ollama API의 ``num_predict`` 에 매핑됩니다)
 - ``rag.llm.ollama.{promptType}.context.max.chars`` - 컨텍스트의 최대 문자 수
-- ``rag.llm.ollama.{promptType}.thinking.budget`` - 사고 버짓(불리언 형식의 사고 제어. 자세한 내용은 「사고 모델 지원」 참조)
-- ``rag.llm.ollama.{promptType}.thinking.level`` - 사고 레벨( ``high`` / ``medium`` / ``low`` 의 문자열 형식. 자세한 내용은 「사고 모델 지원」 참조)
+- ``rag.llm.ollama.{promptType}.thinking.budget`` - 사고 버짓(불리언 형식의 사고 제어. 자세한 내용은 "사고 모델 지원" 참조)
+- ``rag.llm.ollama.{promptType}.thinking.level`` - 사고 레벨( ``high`` / ``medium`` / ``low`` 의 문자열 형식. 자세한 내용은 "사고 모델 지원" 참조)
 - ``rag.llm.ollama.{promptType}.top.p`` - Top-P 샘플링 값
 - ``rag.llm.ollama.{promptType}.top.k`` - Top-K 샘플링 값
 - ``rag.llm.ollama.{promptType}.num.ctx`` - 컨텍스트 윈도우 크기
 
-각 파라미터는 다음 순서로 해결됩니다: ``rag.llm.ollama.{promptType}.<param>`` (프롬프트 타입별 설정) → ``rag.llm.ollama.default.<param>`` (전체 프롬프트 타입 공통 폴백) → 프롬프트 타입별 하드코딩된 기본값. 요청에 명시적으로 지정된 값은 항상 우선됩니다.
+각 파라미터는 다음 순서로 결정됩니다: ``rag.llm.ollama.{promptType}.<param>`` (프롬프트 타입별 설정) → ``rag.llm.ollama.default.<param>`` (전체 프롬프트 타입 공통 폴백) → 프롬프트 타입별 하드코딩된 기본값. 요청에 명시적으로 지정된 값은 항상 우선됩니다.
 
 이용 가능한 프롬프트 타입:
 
@@ -481,7 +481,7 @@ gpt-oss 등 일부 모델은 불리언 형식의 ``think`` 플래그를 무시�
 ``thinking.level`` 에 설정할 수 있는 값은 ``high`` / ``medium`` / ``low`` 중 하나입니다(대소문자 구분 없음). 잘못된 값을 지정한 경우 무시되고 경고 로그가 출력됩니다.
 
 .. note::
-   ``thinking.level`` (문자열 형식)과 ``thinking.budget`` (불리언 형식) 모두 설정된 경우, ``thinking.level`` 이 우선됩니다. GPT-OSS 계열 모델에서는 ``thinking.level`` 을, 그 외의 사고 모델에서는 ``thinking.budget`` 을 사용하세요.
+   ``thinking.level`` (문자열 형식)과 ``thinking.budget`` (불리언 형식) 모두 설정된 경우, ``thinking.level`` 이 우선됩니다. GPT-OSS 계열 모델에서는 ``thinking.level`` 을, 그 외의 사고 모델에서는 ``thinking.budget`` 을 사용하십시오.
 
 네트워크 구성
 ================
@@ -532,14 +532,14 @@ Docker 구성
 
 요점:
 
-- ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` 으로 시작 스크립트가 플러그인 JAR을 자동으로 가져와 ``app/WEB-INF/plugin/`` 에 배치합니다(버전은 사용 중인 |Fess| 에 맞게 조정하세요)
+- ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` 으로 시작 스크립트가 플러그인 JAR을 자동으로 가져와 ``app/WEB-INF/plugin/`` 에 배치합니다(버전은 사용 중인 |Fess| 에 맞게 조정하십시오)
 - ``-Dfess.config.rag.chat.enabled=true`` 로 AI 검색 모드를 활성화
-- ``-Dfess.config.rag.llm.ollama.api.url=...`` 로 Ollama 서버의 URL을 지정(Docker Compose 네트워크 내에서는 ``ollama01`` 등의 서비스 이름으로 해결)
-- LLM 프로바이더( ``rag.llm.name`` )의 기본값은 ``ollama`` 이므로, Ollama만 사용하는 경우 명시적인 지정은 불필요합니다. 다른 프로바이더에서 전환하는 경우 등에는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.system.rag.llm.name=ollama`` 를 추가하거나, 시작 후 관리 화면 「시스템 > 전반」의 RAG 섹션에서 설정하세요
-- ``deploy.resources.reservations.devices`` 블록은 GPU를 사용하기 위한 설정입니다. GPU를 사용하지 않는 경우(CPU만으로 실행하는 경우)는 이 블록을 삭제하세요
+- ``-Dfess.config.rag.llm.ollama.api.url=...`` 로 Ollama 서버의 URL을 지정(Docker Compose 네트워크 내에서는 ``ollama01`` 등의 서비스 이름으로 이름 확인이 가능)
+- LLM 프로바이더( ``rag.llm.name`` )의 기본값은 ``ollama`` 이므로, Ollama만 사용하는 경우 명시적인 지정은 불필요합니다. 다른 프로바이더에서 전환하는 경우 등에는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.system.rag.llm.name=ollama`` 를 추가하거나, 시작 후 관리 화면 "시스템 > 일반"의 AI 검색 섹션에서 설정하십시오
+- ``deploy.resources.reservations.devices`` 블록은 GPU를 사용하기 위한 설정입니다. GPU를 사용하지 않는 경우(CPU만으로 실행하는 경우)는 이 블록을 삭제하십시오
 
 .. note::
-   ``RAG_CHAT_ENABLED`` 나 ``RAG_LLM_NAME`` 등의 대문자 스네이크 케이스 환경 변수는 |Fess| 에서 직접 인식되지 않습니다. 설정 값은 ``FESS_JAVA_OPTS`` 내에서 ``-Dfess.config.<key>`` ( ``fess_config.properties`` 계열) 또는 ``-Dfess.system.<key>`` ( ``system.properties`` 계열)로 전달하거나, ``FESS_CONFIG_<KEY>`` ( ``fess_config.properties`` 계열) 또는 ``FESS_SYSTEM_<KEY>`` ( ``system.properties`` 계열)라는 이름의 환경 변수로 전달하세요. 예를 들어 ``rag.chat.enabled`` 는 ``FESS_CONFIG_RAG_CHAT_ENABLED`` 입니다. 비밀번호나 API 키와 같은 비밀 정보는 환경 변수로 전달하세요(:ref:`config-env-override` 참조).
+   ``RAG_CHAT_ENABLED`` 나 ``RAG_LLM_NAME`` 등의 대문자 스네이크 케이스 환경 변수는 |Fess| 에서 직접 인식되지 않습니다. 설정 값은 ``FESS_JAVA_OPTS`` 내에서 ``-Dfess.config.<key>`` ( ``fess_config.properties`` 계열) 또는 ``-Dfess.system.<key>`` ( ``system.properties`` 계열)로 전달하거나, ``FESS_CONFIG_<KEY>`` ( ``fess_config.properties`` 계열) 또는 ``FESS_SYSTEM_<KEY>`` ( ``system.properties`` 계열)라는 이름의 환경 변수로 전달하십시오. 예를 들어 ``rag.chat.enabled`` 는 ``FESS_CONFIG_RAG_CHAT_ENABLED`` 입니다. 비밀번호나 API 키와 같은 비밀 정보는 환경 변수로 전달하십시오(:ref:`config-env-override` 참조).
 
 원격 Ollama 서버
 ----------------------
@@ -552,12 +552,12 @@ Ollama를 Fess와 다른 서버에서 실행하는 경우:
 
 .. warning::
    Ollama는 기본적으로 인증 기능이 없으므로 외부에서 접근 가능하게 하는 경우
-   네트워크 레벨에서의 보안 대책(방화벽, VPN 등)을 검토하세요.
+   네트워크 레벨에서의 보안 대책(방화벽, VPN 등)을 검토하십시오.
 
 HTTP 프록시 경유 사용
 ======================
 
-Ollama 클라이언트는 |Fess| 전체의 HTTP 프록시 설정을 공유합니다. Ollama 서버로의 연결에 프록시를 경유해야 하는 경우(원격 Ollama 서버 이용 시 등), ``fess_config.properties`` 에서 다음 프로퍼티를 지정하세요.
+Ollama 클라이언트는 |Fess| 전체의 HTTP 프록시 설정을 공유합니다. Ollama 서버로의 연결에 프록시를 경유해야 하는 경우(원격 Ollama 서버 이용 시 등), ``fess_config.properties`` 에서 다음 프로퍼티를 지정하십시오.
 
 .. list-table::
    :header-rows: 1
@@ -573,7 +573,7 @@ Ollama 클라이언트는 |Fess| 전체의 HTTP 프록시 설정을 공유합니
      - 프록시 포트 번호
      - ``8080``
    * - ``http.proxy.username``
-     - 프록시 인증의 사용자 이름(임의. 지정하면 Basic 인증이 활성화됨)
+     - 프록시 인증의 사용자 이름(선택 사항. 지정하면 Basic 인증이 활성화됨)
      - ``""``
    * - ``http.proxy.password``
      - 프록시 인증의 비밀번호
@@ -653,7 +653,7 @@ Ollama는 GPU 가속을 지원합니다. NVIDIA GPU를 사용하면
 
 **해결 방법**:
 
-1. 모델명이 정확한지 확인(``:latest`` 태그를 포함하는 경우 있음)::
+1. 모델명이 정확한지 확인(``:latest`` 태그를 포함해야 하는 경우가 있음)::
 
     # 모델 목록 확인
     ollama list

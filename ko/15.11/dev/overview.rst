@@ -32,16 +32,16 @@
 
 - **JDK**: OpenJDK 21 이상
 - **IDE**: IntelliJ IDEA / Eclipse / VS Code
-- **빌드 도구**: Maven(빌드에서 최소 버전이 강제되지는 않지만, Java 21에 대응하는 최신 3.x를 권장)
+- **빌드 도구**: Maven(빌드에서 최소 버전이 강제되지는 않지만, Java 21을 지원하는 최신 3.x를 권장)
 - **Git**: 버전 관리
 - **OpenSearch**: 검색 엔진의 백엔드(IDE에서 실행하는 경우, 필요한 모듈과 플러그인은 빌드 시 다운로드됩니다)
 
-설정
+환경 구성
 ------------
 
 |Fess| 는 Maven 프로젝트로 빌드합니다. 개발 시에는 IDE에서 실행하는 것이 가장 간단합니다.
 
-1. 소스 코드 취득:
+1. 소스 코드 가져오기:
 
    ::
 
@@ -49,11 +49,11 @@
 
 2. IDE로 임포트:
 
-   취득한 디렉토리를 Maven 프로젝트로 IDE에 임포트합니다.
+   내려받은 디렉터리를 Maven 프로젝트로 IDE에 임포트합니다.
 
 3. OpenSearch용 모듈·플러그인 다운로드:
 
-   최초 한 번만 다음 명령으로 검색 엔진의 모듈과 플러그인을 ``plugins`` 디렉토리에 취득합니다.
+   최초 한 번만 다음 명령으로 검색 엔진의 모듈과 플러그인을 ``plugins`` 디렉터리에 내려받습니다.
 
    ::
 
@@ -86,7 +86,7 @@
     ``bin/fess`` 실행 스크립트는 배포 패키지(zip/rpm/deb)에 포함되어 있는 것입니다.
     소스 트리에서 ``mvn package`` 를 실행하는 것만으로는 저장소 바로 아래에 ``bin/fess`` 가 생성되지 않습니다.
     소스에서 개발할 때는 위와 같이 IDE에서 ``FessBoot`` 를 실행하거나,
-    압축을 해제한 배포물의 ``bin/fess`` 를 사용하세요.
+    압축을 해제한 배포물의 ``bin/fess`` 를 사용하십시오.
 
 아키텍처 개요
 ==================
@@ -102,16 +102,16 @@
 
    * - 컴포넌트
      - 설명
-   * - Web층
-     - LastaFlute 프레임워크에 의한 MVC 구현
-   * - 서비스층
+   * - 웹 계층
+     - LastaFlute 프레임워크 기반 MVC 구현
+   * - 서비스 계층
      - 비즈니스 로직
-   * - 데이터 액세스층
-     - DBFlute(ESFlute/FreeGen)에 의한 타입 세이프 OpenSearch 액세스
+   * - 데이터 액세스 계층
+     - DBFlute(ESFlute/FreeGen) 기반의 타입 세이프 OpenSearch 액세스
    * - 크롤러
-     - fess-crawler 라이브러리에 의한 콘텐츠 수집
+     - fess-crawler 라이브러리를 이용한 콘텐츠 수집
    * - 검색 엔진
-     - OpenSearch에 의한 전문 검색
+     - OpenSearch를 이용한 전문 검색
 
 주요 프레임워크
 ------------------
@@ -122,7 +122,7 @@
   (재생성은 ``mvn dbflute:freegen``)
 - **Lasta Di**: 의존성 주입 컨테이너
 
-디렉토리 구조
+디렉터리 구조
 ================
 
 ::
@@ -140,7 +140,7 @@
     │   ├── indexer/         # 인덱스 처리
     │   ├── opensearch/      # OpenSearch 액세스(ESFlute/FreeGen 생성)
     │   ├── llm/             # LLM 통합
-    │   ├── ds/              # 데이터스토어 커넥터
+    │   ├── ds/              # 데이터 스토어 커넥터
     │   ├── ingest/          # Ingest(인덱싱 시 데이터 가공)
     │   ├── script/          # 스크립트 엔진
     │   ├── entity/          # 엔티티
@@ -161,40 +161,40 @@
 
 플러그인을 사용하여 기능을 추가할 수 있습니다.
 
-- **데이터스토어 플러그인**: 새로운 데이터 소스로부터의 크롤링(``AbstractDataStore`` 를 상속)
+- **데이터 스토어 플러그인**: 새로운 데이터 소스로부터의 크롤링(``AbstractDataStore`` 를 상속)
 - **스크립트 엔진 플러그인**: 새로운 스크립트 언어 지원(``ScriptEngine`` 을 구현)
 - **웹앱 플러그인**: 웹 인터페이스 확장(Lasta Di의 컴포넌트 오버라이드와 리소스 병합)
 - **Ingest 플러그인**: 인덱싱 시 데이터 가공(``Ingester`` 를 상속)
 
-상세: :doc:`plugin-architecture`
+자세한 내용: :doc:`plugin-architecture`
 
 .. note::
 
     |Fess| 본체는 ``war`` 로 패키징됩니다. 플러그인을 로컬에서 빌드할 때
     |Fess| 를 의존성으로 해결할 수 없는 경우에는, ``pom.xml`` 의 ``<packaging>`` 을 일시적으로 ``jar`` 로 변경하여
-    ``mvn clean install -DskipTests`` 를 실행한 후, ``war`` 로 되돌리세요.
+    ``mvn clean install -DskipTests`` 를 실행한 후, ``war`` 로 되돌리십시오.
 
 테마
 ------
 
 검색 화면의 디자인을 커스터마이즈할 수 있습니다.
 
-상세: :doc:`theme-development`
+자세한 내용: :doc:`theme-development`
 
 설정
 ----
 
 ``fess_config.properties`` 에서 다양한 동작을 커스터마이즈할 수 있습니다.
 
-상세: :doc:`../config/intro`
+자세한 내용: :doc:`../config/intro`
 
 플러그인 개발
 ==============
 
-플러그인 개발의 상세에 대해서는 다음을 참조하세요:
+플러그인 개발의 자세한 내용은 다음을 참조하십시오:
 
 - :doc:`plugin-architecture` - 플러그인 아키텍처
-- :doc:`datastore-plugin` - 데이터스토어 플러그인 개발
+- :doc:`datastore-plugin` - 데이터 스토어 플러그인 개발
 - :doc:`script-engine-plugin` - 스크립트 엔진 플러그인
 - :doc:`webapp-plugin` - 웹앱 플러그인
 - :doc:`ingest-plugin` - Ingest 플러그인
