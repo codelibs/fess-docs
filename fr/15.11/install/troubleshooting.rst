@@ -43,6 +43,9 @@ Java n'est pas installé, ou la variable d'environnement PATH n'est pas correcte
        $ sudo apt-get update
        $ sudo apt-get install openjdk-21-jdk
 
+       # Amazon Linux 2023
+       $ sudo dnf install java-21-amazon-corretto-headless
+
        # RHEL/CentOS
        $ sudo yum install java-21-openjdk
 
