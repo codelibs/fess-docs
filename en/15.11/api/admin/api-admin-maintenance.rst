@@ -273,7 +273,7 @@ The response is an ``application/octet-stream`` file named ``log<yyyyMMddHHmm>.z
 
 .. warning::
 
-   The log files and ``fess_basic_config.bulk`` are not masked. Check the contents before you send the zip file to others.
+   The log files are not masked. In ``fess_basic_config.bulk``, only the values of request headers and the passwords of web and file authentication are replaced with ``XXXXXXXX``, and access tokens are left out of the file; everything else is written as stored. Check the contents before you send the zip file to others.
 
 Error Responses
 ===============

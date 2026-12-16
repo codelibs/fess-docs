@@ -99,6 +99,6 @@ fess_crawlerインデックス(クロール情報)を削除することができ
 
 .. note::
 
-   ログファイルと ``fess_basic_config.bulk`` の内容はマスクされません。zip を外部へ送る前に、内容を確認してください。
+   ログファイルはマスクされません。 ``fess_basic_config.bulk`` で ``XXXXXXXX`` に置き換わるのは、リクエストヘッダーの値と、ウェブ認証・ファイル認証のパスワードだけです。アクセストークンは出力されません。それ以外は保存されている内容のまま出力されます。zip を外部へ送る前に、内容を確認してください。
 
 .. |image0| image:: ../../../resources/images/ja/15.11/admin/maintenance-1.png

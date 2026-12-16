@@ -273,7 +273,7 @@ La réponse est un fichier ``application/octet-stream`` nommé ``log<yyyyMMddHHm
 
 .. warning::
 
-   Les fichiers journaux et ``fess_basic_config.bulk`` ne sont pas masqués. Vérifiez le contenu avant de transmettre le fichier zip à des tiers.
+   Les fichiers journaux ne sont pas masqués. Dans ``fess_basic_config.bulk``, seules les valeurs des en-têtes de requête et les mots de passe des authentifications Web et fichier sont remplacés par ``XXXXXXXX``, et les jetons d'accès ne sont pas inclus ; tout le reste est écrit tel qu'il est enregistré. Vérifiez le contenu avant de transmettre le fichier zip à des tiers.
 
 Réponses d'erreur
 =================

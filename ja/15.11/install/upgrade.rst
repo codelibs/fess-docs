@@ -281,7 +281,7 @@ ZIP 版
       値も含めて、旧バージョンの値が引き継がれます。たとえば、アップグレード後に作成したジョブの
       既定は Groovy になります。後の 2 つのコマンドを実行する前に、各ファイルを ``fess-15.11.0``
       のファイルと比較し、自分で変更した値だけを移してください。確認すべき項目は
-      :ref:`upgrade-159-carried-over-config` （15.8 から）と :ref:`upgrade-1510-carried-over-config` （15.9 から） を参照してください。
+      :ref:`upgrade-159-carried-over-config` （15.8 から）、 :ref:`upgrade-1510-carried-over-config` （15.9 から）、 :ref:`upgrade-1511-carried-over-config` （15.10 から） を参照してください。
 
 3. カスタマイズしている場合は、以下もコピーします::
 
@@ -347,7 +347,7 @@ RPM/DEB 版
    アップグレード時も保持されます（新しい既定のファイルは ``.rpmnew`` として併置されます）。
    新しい設定オプションが追加されている場合は、手動で調整が必要です。変更を加えた
    ``/etc/fess/fess_config.properties`` は、ZIP 版の手順でコピーしたファイルと同様に、15.11 でも
-   旧バージョンの値のまま使われます。 :ref:`upgrade-159-carried-over-config` と :ref:`upgrade-1510-carried-over-config` を参照してください。
+   旧バージョンの値のまま使われます。 :ref:`upgrade-159-carried-over-config` 、 :ref:`upgrade-1510-carried-over-config` 、 :ref:`upgrade-1511-carried-over-config` を参照してください。
 
 .. warning::
 
@@ -639,6 +639,26 @@ ZIP、RPM、DEB の配布物にはプラグインの JAR が含まれないた�
 
 アップグレード後に ``bin/fess-setup upgrade plugins`` を実行してください（Docker では ``FESS_PLUGINS`` に指定したバージョンを変更します。 :ref:`upgrade-plugin-versions` を参照）。 ``SearchRequestParams`` を継承する独自のプラグインは、ビルドし直してください。 ``bin/fess-setup check`` は、別のリリース向けにビルドされた JAR を報告します。
 
+.. _upgrade-1511-themes:
+
+テーマをインストールし直す
+--------------------------
+
+`fess-themes <https://github.com/codelibs/fess-themes>`__ のテーマなど、インストールしたテーマは |Fess| をアップグレードしても更新されません（配布物に含まれるのは、同梱のテーマ ``bootstrap`` だけです）。インストールしたテーマは、それぞれ 15.11 向けのビルドをインストールし直してください（ ``bin/fess-setup install theme <名前>`` 、または「システム」→「テーマ」→「インストール」で一覧の最新のバージョン）。15.10 向けのテーマを残すと、次のようになります。
+
+- 検索結果の折り畳みを有効にしている場合、まとめられた残りのドキュメントへのリンクが表示されません。 ``query.collapse.inner.hits.name`` が ``similar_docs`` のままの場合はリンクが表示されますが、検索は絞り込まれません（ :ref:`upgrade-1511-result-collapsing` を参照）。
+- パスワードの変更が必要なセッションに対応していません。新しいパスワードの入力画面を閉じるかページを再読み込みすると、ログインしているように見えたまま検索が失敗します（ :ref:`upgrade-1511-password-change` を参照）。
+- ボットチャレンジを有効にしている場合、ホーム画面からの最初の検索がエラーになります（ :doc:`../config/bot-challenge` を参照）。
+
+.. _upgrade-1511-plugin-catalog:
+
+プラグインのカタログにローカルのファイルは指定できない
+------------------------------------------------------
+
+YAML 形式のプラグインカタログ（ ``plugin.repositories`` のうち ``.yaml`` で終わるもの）では、各アーティファクトの ``url`` が ``http://`` または ``https://`` で始まる必要があります。15.10 までは、それ以外の値は |Fess| サーバー上のファイルのパスとして読み込まれたため、ローカルのパスの JAR をインストールできました。15.11 はこのような URL を拒否しますが、プラグイン画面と ``POST /api/admin/plugin`` は成功として応答し、 ``fess.log`` に ``Failed to install`` の警告が出力されるだけです。 ``bin/fess-setup`` はこのカタログを使わないため、 ``--repository`` に ``file:`` の URL を指定する方法はこれまでどおり利用できます。
+
+JAR ファイルを HTTP または HTTPS で公開するか、プラグインのインストール画面の「ローカル」タブの「Jarファイル」で JAR ファイルをアップロードしてください。アップロードはこれまでどおり利用できます（古いバージョンのプラグインは、インストール済みプラグインの一覧から削除してください）。
+
 .. _upgrade-1511-password-change:
 
 初期パスワードのままのログインはパスワードの変更しかできない
@@ -684,6 +704,13 @@ classic API プラグインが login.required に従う
 
 15.11 で折り畳みの設定を変更すると、値は ``minhash`` などの種類の名前で保存されます。15.10 はこれらの名前をオフとして読むため、15.10 に戻すと折り畳みは無効になります。
 
+.. _upgrade-1511-long-address:
+
+長すぎる検索の URL には 414 で応答する
+--------------------------------------
+
+15.11 に同梱の Tomcat では、 ``tomcat.maxHttpHeaderSize`` （デフォルト 8 KB）より長いリクエスト行に ``414 URI Too Long`` で応答します。15.10 では ``400 Bad Request`` でした。 ``400`` を前提にした監視やクライアントは修正してください。長すぎるリクエストヘッダーには、これまでどおり ``400`` で応答します。
+
 .. _upgrade-1511-carried-over-config:
 
 15.10 から引き継いだ設定
@@ -692,8 +719,10 @@ classic API プラグインが login.required に従う
 15.10 から引き継いだ ``fess_config.properties`` （ZIP の手順でコピーしたファイル、または RPM/DEB のアップグレードで残る、変更済みの ``/etc/fess/fess_config.properties`` ）には、15.11 で追加された次のキーがありません。
 
 - ``api.summary.rate.limit.per.user.per.minute``
+- ``api.suggest.max.languages`` 、 ``api.suggest.max.terms``
 - ``bot.challenge.enabled`` 、 ``bot.challenge.exempt.ips`` 、 ``bot.challenge.exempt.user.agents`` 、 ``bot.challenge.paths`` 、 ``bot.challenge.pow.difficulty.bits`` 、 ``bot.challenge.secret`` 、 ``bot.challenge.ttl.seconds`` （ :doc:`../config/bot-challenge` を参照）
 - ``rag.summary.cache.max.entries`` 、 ``rag.summary.cache.ttl.seconds`` 、 ``rag.summary.circuit.breaker.seconds`` 、 ``rag.summary.context.max.chars`` 、 ``rag.summary.context.max.documents`` 、 ``rag.summary.enabled`` 、 ``rag.summary.max.tokens`` （ :ref:`rag-summary` を参照）
+- ``theme.api.login.rate.limit.idle.window.seconds`` 、 ``theme.api.login.rate.limit.sweep.interval.seconds``
 
 15.11 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、 ``fess.log`` へ警告を出力します。動作に問題はありません。警告を止めるには、15.11 のファイルからキーを追加してください。
 

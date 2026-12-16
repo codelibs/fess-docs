@@ -284,7 +284,8 @@ ZIP-Version
       auch solche, deren Standardwert sich in 15.9 geändert hat: Danach angelegte Jobs verwenden
       zum Beispiel standardmäßig Groovy. Vergleichen Sie jede Datei vor den letzten beiden Befehlen
       mit der Datei in ``fess-15.11.0`` und übernehmen Sie nur die Werte, die Sie selbst geändert
-      haben. Was zu prüfen ist, beschreibt :ref:`upgrade-159-carried-over-config` (ab 15.8) und :ref:`upgrade-1510-carried-over-config` (ab 15.9).
+      haben. Was zu prüfen ist, beschreibt :ref:`upgrade-159-carried-over-config` (ab 15.8), :ref:`upgrade-1510-carried-over-config` (ab 15.9) und
+      :ref:`upgrade-1511-carried-over-config` (ab 15.10).
 
 3. Falls Sie Anpassungen vorgenommen haben, kopieren Sie zusätzlich Folgendes::
 
@@ -356,7 +357,7 @@ Installieren Sie das Paket der neuen Version::
    Standarddateien werden zusätzlich als ``.rpmnew`` abgelegt). Bei neuen Konfigurationsoptionen ist
    dennoch eine manuelle Anpassung erforderlich. Eine von Ihnen geänderte
    ``/etc/fess/fess_config.properties`` behält in 15.11 ihre alten Werte, genau wie eine im
-   ZIP-Verfahren kopierte Datei; siehe :ref:`upgrade-159-carried-over-config` und :ref:`upgrade-1510-carried-over-config`.
+   ZIP-Verfahren kopierte Datei; siehe :ref:`upgrade-159-carried-over-config`, :ref:`upgrade-1510-carried-over-config` und :ref:`upgrade-1511-carried-over-config`.
 
 .. warning::
 
@@ -696,6 +697,26 @@ Die ZIP-, RPM- und DEB-Distributionen von |Fess| enthalten keine Plugin-JARs. Ei
 
 Führen Sie nach dem Upgrade ``bin/fess-setup upgrade plugins`` aus (bei Docker ändern Sie die in ``FESS_PLUGINS`` angegebenen Versionen; siehe :ref:`upgrade-plugin-versions`). Bauen Sie ein eigenes Plugin, das ``SearchRequestParams`` erweitert, neu. ``bin/fess-setup check`` meldet jedes JAR, das für ein anderes Release gebaut wurde.
 
+.. _upgrade-1511-themes:
+
+Die Themes neu installieren
+---------------------------
+
+Ein Upgrade von |Fess| aktualisiert kein von Ihnen installiertes Theme, zum Beispiel eines aus `fess-themes <https://github.com/codelibs/fess-themes>`__; mit der Distribution kommt nur das mitgelieferte Theme ``bootstrap``. Installieren Sie von jedem solchen Theme den Build für 15.11 (``bin/fess-setup install theme <name>`` oder „System“ → „Theme“ → „Installieren“ mit der neuesten Version in der Liste). Ein belassenes Theme von 15.10 verhält sich wie folgt.
+
+- Bei aktiviertem Zusammenfassen der Ergebnisse fehlt der Link zu den übrigen Dokumenten einer Gruppe. Solange ``query.collapse.inner.hits.name`` noch ``similar_docs`` ist, wird der Link angezeigt, schränkt die Suche aber nicht ein (:ref:`upgrade-1511-result-collapsing`).
+- Es behandelt keine Sitzung, deren Passwort geändert werden muss: Nachdem der Schritt für das neue Passwort geschlossen oder die Seite neu geladen wurde, schlagen Suchen fehl, obwohl die Seite noch angemeldet aussieht (:ref:`upgrade-1511-password-change`).
+- Bei aktivierter Bot-Challenge endet die erste Suche von der Startseite mit einem Fehler (:doc:`../config/bot-challenge`).
+
+.. _upgrade-1511-plugin-catalog:
+
+Ein Plugin-Katalog kann nicht auf lokale Dateien verweisen
+----------------------------------------------------------
+
+In einem YAML-Plugin-Katalog (ein Eintrag von ``plugin.repositories``, der auf ``.yaml`` endet) muss die ``url`` jedes Artefakts mit ``http://`` oder ``https://`` beginnen. Bis 15.10 wurde jeder andere Wert als Pfad einer Datei auf dem |Fess|-Server gelesen, sodass ein Katalog ein JAR von einem lokalen Pfad installieren konnte. 15.11 lehnt eine solche URL ab, die Plugin-Ansicht und ``POST /api/admin/plugin`` melden jedoch weiterhin Erfolg; zu erkennen ist es nur an einer Warnung ``Failed to install`` in ``fess.log``. ``bin/fess-setup`` verwendet diese Kataloge nicht; ``--repository`` mit einer ``file:``-URL funktioniert wie bisher.
+
+Stellen Sie die JAR-Dateien über HTTP oder HTTPS bereit, oder laden Sie eine JAR-Datei auf der Registerkarte „Lokal“ der Plugin-Installation unter „Jar-Datei“ hoch, was wie bisher funktioniert (löschen Sie eine ältere Version des Plugins in der Liste der installierten Plugins).
+
 .. _upgrade-1511-password-change:
 
 Eine Anmeldung mit dem Initialpasswort kann nur das Passwort ändern
@@ -741,6 +762,13 @@ Der Standardwert von ``query.collapse.inner.hits.name``, dem Präfix dieser Antw
 
 Wenn Sie die Einstellung in 15.11 ändern, wird sie als Typname wie ``minhash`` gespeichert. 15.10 liest diese Namen als ausgeschaltet, sodass das Zusammenfassen deaktiviert ist, wenn Sie zu 15.10 zurückkehren.
 
+.. _upgrade-1511-long-address:
+
+Eine zu lange Suchadresse wird mit 414 beantwortet
+--------------------------------------------------
+
+Mit dem in 15.11 enthaltenen Tomcat erhält eine Anfragezeile, die länger als ``tomcat.maxHttpHeaderSize`` (standardmäßig 8 KB) ist, ``414 URI Too Long``; 15.10 antwortete mit ``400 Bad Request``. Passen Sie eine Überwachung oder einen Client an, die ``400`` erwarten. Ein zu langer Anfrage-Header wird weiterhin mit ``400`` beantwortet.
+
 .. _upgrade-1511-carried-over-config:
 
 Aus 15.10 übernommene Konfiguration
@@ -749,8 +777,10 @@ Aus 15.10 übernommene Konfiguration
 Einer aus 15.10 übernommenen ``fess_config.properties`` (beim ZIP-Verfahren kopiert, oder eine geänderte ``/etc/fess/fess_config.properties``, die ein RPM- oder DEB-Upgrade beibehält) fehlen die folgenden Schlüssel, die 15.11 hinzufügt.
 
 - ``api.summary.rate.limit.per.user.per.minute``
+- ``api.suggest.max.languages``, ``api.suggest.max.terms``
 - ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (siehe :doc:`../config/bot-challenge`)
 - ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.max.tokens`` (siehe :ref:`rag-summary`)
+- ``theme.api.login.rate.limit.idle.window.seconds``, ``theme.api.login.rate.limit.sweep.interval.seconds``
 
 15.11 verwendet für jeden von ihnen den mitgelieferten Wert und schreibt beim ersten Lesen des Schlüssels einmal pro Schlüssel eine Warnung in ``fess.log``. Die Funktion wird dadurch nicht beeinträchtigt; um die Warnungen zu beenden, ergänzen Sie die Schlüssel aus der Datei von 15.11.
 

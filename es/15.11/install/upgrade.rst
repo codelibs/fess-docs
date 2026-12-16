@@ -284,7 +284,8 @@ Versión ZIP
       antiguos, incluidos aquellos cuyo valor predeterminado cambió en 15.9: por ejemplo, los
       trabajos creados después usan Groovy de forma predeterminada. Antes de ejecutar los dos
       últimos comandos, compare cada archivo con el de ``fess-15.11.0`` y traslade solo los valores
-      que haya cambiado usted. Consulte :ref:`upgrade-159-carried-over-config` (desde 15.8) y :ref:`upgrade-1510-carried-over-config` (desde 15.9) para saber qué
+      que haya cambiado usted. Consulte :ref:`upgrade-159-carried-over-config` (desde 15.8), :ref:`upgrade-1510-carried-over-config` (desde 15.9) y
+      :ref:`upgrade-1511-carried-over-config` (desde 15.10) para saber qué
       revisar.
 
 3. Si tiene personalizaciones, copie también lo siguiente::
@@ -355,7 +356,7 @@ Instale el paquete de la nueva versión::
    nuevas opciones de configuración, es necesario ajustarlas manualmente. Un
    ``/etc/fess/fess_config.properties`` que haya modificado conserva sus valores antiguos en 15.11,
    igual que un archivo copiado en el procedimiento ZIP; consulte
-   :ref:`upgrade-159-carried-over-config` y :ref:`upgrade-1510-carried-over-config`.
+   :ref:`upgrade-159-carried-over-config`, :ref:`upgrade-1510-carried-over-config` y :ref:`upgrade-1511-carried-over-config`.
 
 .. warning::
 
@@ -691,6 +692,26 @@ Las distribuciones ZIP, RPM y DEB de |Fess| no contienen ningún JAR de plugin, 
 
 Ejecute ``bin/fess-setup upgrade plugins`` después de la actualización (con Docker, cambie las versiones indicadas en ``FESS_PLUGINS``; consulte :ref:`upgrade-plugin-versions`). Vuelva a compilar los plugins propios que extiendan ``SearchRequestParams``. ``bin/fess-setup check`` informa de cada JAR compilado para otra versión.
 
+.. _upgrade-1511-themes:
+
+Vuelva a instalar los temas
+---------------------------
+
+Actualizar |Fess| no actualiza un tema que haya instalado, por ejemplo uno de `fess-themes <https://github.com/codelibs/fess-themes>`__; con la distribución solo viene el tema incluido ``bootstrap``. Instale la compilación para 15.11 de cada uno de esos temas (``bin/fess-setup install theme <name>``, o "Sistema" → "Tema" → "Instalar" con la versión más reciente de la lista). Un tema de 15.10 que se deje instalado se comporta como sigue.
+
+- Con la contracción de resultados activada, falta el enlace al resto de un grupo. Mientras ``query.collapse.inner.hits.name`` siga siendo ``similar_docs``, el enlace se muestra, pero no limita la búsqueda (:ref:`upgrade-1511-result-collapsing`).
+- No trata una sesión que debe cambiar su contraseña: después de cerrar el paso de la nueva contraseña o de recargar la página, las búsquedas fallan aunque la página siga pareciendo tener la sesión iniciada (:ref:`upgrade-1511-password-change`).
+- Con el desafío para bots activado, la primera búsqueda desde la página de inicio termina en un error (:doc:`../config/bot-challenge`).
+
+.. _upgrade-1511-plugin-catalog:
+
+Un catálogo de plugins no puede apuntar a archivos locales
+----------------------------------------------------------
+
+En un catálogo de plugins YAML (una entrada de ``plugin.repositories`` que termina en ``.yaml``), la ``url`` de cada artefacto debe empezar por ``http://`` o ``https://``. Hasta 15.10, cualquier otro valor se leía como la ruta de un archivo del servidor de |Fess|, por lo que un catálogo podía instalar un JAR desde una ruta local. 15.11 rechaza una URL así, pero la pantalla de plugins y ``POST /api/admin/plugin`` siguen indicando que ha ido bien; la única señal es una advertencia ``Failed to install`` en ``fess.log``. ``bin/fess-setup`` no usa estos catálogos, y ``--repository`` con una URL ``file:`` funciona como antes.
+
+Publique los archivos JAR por HTTP o HTTPS, o suba un archivo JAR en «Archivo Jar» de la pestaña «Local» de la página de instalación de plugins, que funciona como antes (elimine la versión anterior del plugin en la lista de plugins instalados).
+
 .. _upgrade-1511-password-change:
 
 Un inicio de sesión con la contraseña inicial solo permite cambiarla
@@ -736,6 +757,13 @@ El valor predeterminado de ``query.collapse.inner.hits.name``, el prefijo de est
 
 Cuando cambia el ajuste en 15.11, se guarda como un nombre de tipo, por ejemplo ``minhash``. 15.10 lee estos nombres como desactivado, por lo que la contracción queda desactivada si vuelve a 15.10.
 
+.. _upgrade-1511-long-address:
+
+Una dirección de búsqueda demasiado larga recibe un 414
+-------------------------------------------------------
+
+Con el Tomcat incluido en 15.11, una línea de solicitud más larga que ``tomcat.maxHttpHeaderSize`` (8 KB de forma predeterminada) recibe ``414 URI Too Long``; 15.10 respondía ``400 Bad Request``. Actualice la supervisión o el cliente que espere ``400``. Un encabezado de solicitud demasiado largo sigue recibiendo ``400``.
+
 .. _upgrade-1511-carried-over-config:
 
 Configuración heredada de 15.10
@@ -744,8 +772,10 @@ Configuración heredada de 15.10
 A un ``fess_config.properties`` heredado de 15.10 (copiado en el procedimiento ZIP, o un ``/etc/fess/fess_config.properties`` modificado que una actualización RPM o DEB conserva) le faltan las siguientes claves que añade 15.11.
 
 - ``api.summary.rate.limit.per.user.per.minute``
+- ``api.suggest.max.languages``, ``api.suggest.max.terms``
 - ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (consulte :doc:`../config/bot-challenge`)
 - ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.max.tokens`` (consulte :ref:`rag-summary`)
+- ``theme.api.login.rate.limit.idle.window.seconds``, ``theme.api.login.rate.limit.sweep.interval.seconds``
 
 15.11 usa el valor que incluye para cada una y escribe una advertencia en ``fess.log`` la primera vez que lee la clave, una vez por clave. No se rompe nada; para que dejen de aparecer las advertencias, añada las claves del archivo de 15.11.
 

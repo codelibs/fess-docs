@@ -97,6 +97,6 @@ Dans ``system.properties`` et ``fess_config.properties``, les valeurs secrètes 
 
 .. note::
 
-   Les fichiers journaux et le contenu de ``fess_basic_config.bulk`` ne sont pas masqués. Vérifiez le contenu avant d'envoyer le zip en dehors de votre organisation.
+   Les fichiers journaux ne sont pas masqués. Dans ``fess_basic_config.bulk``, seules les valeurs des en-têtes de requête et les mots de passe des authentifications Web et fichier sont remplacés par ``XXXXXXXX``, et les jetons d'accès ne sont pas inclus. Tout le reste est écrit tel qu'il est enregistré. Vérifiez le contenu avant d'envoyer le zip en dehors de votre organisation.
 
 .. |image0| image:: ../../../resources/images/fr/15.11/admin/maintenance-1.png

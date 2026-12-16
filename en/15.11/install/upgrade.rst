@@ -281,7 +281,8 @@ ZIP Version
       values whose default changed in 15.9: jobs created afterwards default to Groovy, for example.
       Before running the last two commands, compare each file with the one in ``fess-15.11.0`` and
       carry over only the values you changed yourself. See :ref:`upgrade-159-carried-over-config`
-      (from 15.8) and :ref:`upgrade-1510-carried-over-config` (from 15.9) for what to check.
+      (from 15.8), :ref:`upgrade-1510-carried-over-config` (from 15.9) and
+      :ref:`upgrade-1511-carried-over-config` (from 15.10) for what to check.
 
 3. If you have customizations, also copy the following::
 
@@ -348,7 +349,7 @@ Install the new version package::
    alongside them with a ``.rpmnew`` suffix). If new configuration options have been added,
    manual adjustment may be necessary. A ``/etc/fess/fess_config.properties`` that you modified
    keeps its old values in 15.11, just as a file copied in the ZIP procedure does; see
-   :ref:`upgrade-159-carried-over-config` and :ref:`upgrade-1510-carried-over-config`.
+   :ref:`upgrade-159-carried-over-config`, :ref:`upgrade-1510-carried-over-config` and :ref:`upgrade-1511-carried-over-config`.
 
 .. warning::
 
@@ -676,6 +677,26 @@ The ZIP, RPM and DEB distributions of |Fess| contain no plugin JAR, so upgrading
 
 Run ``bin/fess-setup upgrade plugins`` after the upgrade (with Docker, change the versions listed in ``FESS_PLUGINS``; see :ref:`upgrade-plugin-versions`). Rebuild a plugin of your own that extends ``SearchRequestParams``. ``bin/fess-setup check`` reports each JAR that was built for another release.
 
+.. _upgrade-1511-themes:
+
+Install the themes again
+------------------------
+
+Upgrading |Fess| does not update a theme that you installed, such as one of `fess-themes <https://github.com/codelibs/fess-themes>`__; only the bundled ``bootstrap`` theme comes with the distribution. Install the build for 15.11 of each such theme (``bin/fess-setup install theme <name>``, or "System" → "Theme" → "Install" with the newest version in the list). A 15.10 theme left in place behaves as follows.
+
+- With result collapsing enabled, the link to the rest of a group is missing. While ``query.collapse.inner.hits.name`` is still ``similar_docs``, the link is shown but does not narrow the search (:ref:`upgrade-1511-result-collapsing`).
+- It does not handle a session that has to change its password: after the new-password step is closed or the page is reloaded, searches fail although the page still looks signed in (:ref:`upgrade-1511-password-change`).
+- With the bot challenge enabled, the first search from the home page ends in an error (:doc:`../config/bot-challenge`).
+
+.. _upgrade-1511-plugin-catalog:
+
+A plugin catalog cannot point to local files
+--------------------------------------------
+
+In a YAML plugin catalog (an entry of ``plugin.repositories`` that ends in ``.yaml``), the ``url`` of each artifact must start with ``http://`` or ``https://``. Until 15.10 any other value was read as the path of a file on the |Fess| server, so a catalog could install a JAR from a local path. 15.11 refuses such a URL, but the plugin screen and ``POST /api/admin/plugin`` still report success; the only sign is a ``Failed to install`` warning in ``fess.log``. ``bin/fess-setup`` does not use these catalogs, and ``--repository`` with a ``file:`` URL works as before.
+
+Serve the JAR files over HTTP or HTTPS, or upload a JAR file in "Jar File" on the "Local" tab of the plugin installation page, which works as before (delete an older version of the plugin from the list of installed plugins).
+
 .. _upgrade-1511-password-change:
 
 A login with the initial password can only change the password
@@ -721,6 +742,13 @@ The default of ``query.collapse.inner.hits.name``, the prefix of these response 
 
 When you change the collapse setting in 15.11, it is stored as a type name such as ``minhash``. 15.10 reads these names as off, so collapsing is disabled if you go back to 15.10.
 
+.. _upgrade-1511-long-address:
+
+A search address that is too long is answered with 414
+------------------------------------------------------
+
+With the Tomcat that 15.11 ships, a request line longer than ``tomcat.maxHttpHeaderSize`` (8 KB by default) gets ``414 URI Too Long``; 15.10 answered ``400 Bad Request``. Update a monitor or client that expects ``400``. An over-long request header is still answered with ``400``.
+
 .. _upgrade-1511-carried-over-config:
 
 Configuration Carried Over from 15.10
@@ -729,8 +757,10 @@ Configuration Carried Over from 15.10
 A ``fess_config.properties`` carried over from 15.10 (copied in the ZIP procedure, or a modified ``/etc/fess/fess_config.properties`` that an RPM or DEB upgrade keeps) lacks the following keys that 15.11 adds.
 
 - ``api.summary.rate.limit.per.user.per.minute``
+- ``api.suggest.max.languages``, ``api.suggest.max.terms``
 - ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (see :doc:`../config/bot-challenge`)
 - ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.max.tokens`` (see :ref:`rag-summary`)
+- ``theme.api.login.rate.limit.idle.window.seconds``, ``theme.api.login.rate.limit.sweep.interval.seconds``
 
 15.11 uses the value it ships for each of them and writes a warning to ``fess.log`` the first time it reads the key, once per key. Nothing breaks; add the keys from the 15.11 file to stop the warnings.
 

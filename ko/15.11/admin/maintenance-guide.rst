@@ -99,6 +99,6 @@ fess_crawler 인덱스(크롤링 정보)를 삭제할 수 있습니다.
 
 .. note::
 
-   로그 파일과 ``fess_basic_config.bulk`` 의 내용은 마스킹되지 않습니다. zip을 외부로 보내기 전에 내용을 확인하십시오.
+   로그 파일은 마스킹되지 않습니다. ``fess_basic_config.bulk`` 에서 ``XXXXXXXX`` 로 바뀌는 것은 요청 헤더의 값과 웹 인증 및 파일 인증의 비밀번호뿐입니다. 액세스 토큰은 출력되지 않습니다. 그 밖의 내용은 저장된 그대로 출력됩니다. zip을 외부로 보내기 전에 내용을 확인하십시오.
 
 .. |image0| image:: ../../../resources/images/ko/15.11/admin/maintenance-1.png
