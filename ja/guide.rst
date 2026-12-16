@@ -83,6 +83,7 @@ AI で検索を強化する
 - :doc:`articles/comparison-enterprise-search` - Fess と国産のエンタープライズ検索製品（Neuron ES・QuickSolution・CBES）の機能を一覧で比較
 - :doc:`articles/file-server-search` - ファイルサーバーの全文検索を導入する前に確認すべき点
 - :doc:`articles/legacy-search-migration` - Namazu・Hyper Estraier などの全文検索から Fess へ移行する手順
+- :doc:`articles/migration-from-elastic-and-kendra` - Elastic Enterprise Search・Amazon Kendra から Fess へ移行するときの構成要素の対応と作業の順序
 
 .. toctree::
    :hidden:
@@ -116,3 +117,4 @@ AI で検索を強化する
    articles/comparison-enterprise-search
    articles/file-server-search
    articles/legacy-search-migration
+   articles/migration-from-elastic-and-kendra
