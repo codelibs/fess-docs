@@ -70,6 +70,7 @@
    :maxdepth: 2
    :caption: LLM/AI 검색 모드 설정
 
+   llm-quickstart
    llm-overview
    llm-ollama
    llm-openai

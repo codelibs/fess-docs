@@ -70,6 +70,7 @@ Ein umfassender Leitfaden zur Konfiguration von |Fess|. Jeder Abschnitt ist nach
    :maxdepth: 2
    :caption: LLM/KI-Suchmodus-Konfiguration
 
+   llm-quickstart
    llm-overview
    llm-ollama
    llm-openai
