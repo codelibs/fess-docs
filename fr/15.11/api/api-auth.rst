@@ -136,7 +136,7 @@ Les détails de chaque élément de ``response`` sont les suivants.
      - :ref:`UserPayload <api-auth-userpayload>`. Présent uniquement si ``authenticated`` vaut ``true``.
 
 Réponse d'erreur
-~~~~~~~~~~~~~~~~
+----------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Réponses d'erreur
@@ -164,7 +164,7 @@ Point de terminaison  ``/api/v2/auth/login``
 ====================  ====================================================
 
 Se connecte avec un nom d'utilisateur et un mot de passe.
-En cas de succès, l'identifiant de session du servlet est renouvelé, un nouveau jeton CSRF est émis. De plus, l'enregistrement des tentatives échouées antérieures pour la même combinaison d'IP appelante et de nom d'utilisateur (le bucket par utilisateur) est réinitialisé. Le bucket par IP n'est pas réinitialisé, car il compte aussi les tentatives visant d'autres utilisateurs depuis la même IP ; seul l'emplacement consommé par cette tentative est restitué.
+En cas de succès, l'identifiant de session du servlet est renouvelé et un nouveau jeton CSRF est émis. De plus, l'enregistrement des tentatives échouées antérieures pour la même combinaison d'IP appelante et de nom d'utilisateur (le bucket par utilisateur) est réinitialisé. Le bucket par IP n'est pas réinitialisé, car il compte aussi les tentatives visant d'autres utilisateurs depuis la même IP ; seul le décompte d'une tentative, consommé par celle-ci, est restitué.
 
 La limitation de débit est appliquée selon deux axes : par IP appelante et par utilisateur. Lorsque la limite par IP est dépassée, ``429 Too Many Requests`` est retourné accompagné d'un en-tête ``Retry-After`` (en secondes). Lorsque la limite par utilisateur est dépassée, le même ``401 Unauthorized`` que pour des informations d'identification invalides est retourné (sans en-tête ``Retry-After``), afin que l'état du compteur ne puisse pas être déduit de l'extérieur.
 
@@ -196,7 +196,7 @@ De plus, les chemins relatifs aux protocoles (commençant par ``//``) et les che
 Corps de la requête (LoginRequest)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Le Content-Type est ``application/json`` (charset UTF-8). La taille maximale du corps de la requête est de 4 KiB.
+Le Content-Type est ``application/json`` (charset UTF-8). La taille maximale du corps de la requête est de 4 Kio.
 
 .. tabularcolumns:: |p{3cm}|p{2cm}|p{2cm}|p{7cm}|
 .. list-table:: LoginRequest
@@ -280,7 +280,7 @@ Les détails de chaque élément de ``response`` sont les suivants.
      - Renvoyé à ``true`` uniquement lorsque le mot de passe utilisé pour la connexion figure dans ``password.invalid.admin.passwords``. La session d'un utilisateur local ne peut rien faire d'autre tant que le mot de passe n'a pas été changé (voir :ref:`api-password-change-required`).
 
 Réponse d'erreur
-~~~~~~~~~~~~~~~~
+----------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Réponses d'erreur
@@ -348,7 +348,7 @@ Les détails de chaque élément de ``response`` sont les suivants.
      - Toujours ``true``. (Obligatoire)
 
 Réponse d'erreur
-~~~~~~~~~~~~~~~~
+----------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Réponses d'erreur
@@ -391,7 +391,7 @@ Si deux requêtes d'un utilisateur local portant le même ``current_password`` a
 Corps de la requête (PasswordChangeRequest)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Le Content-Type est ``application/json`` (charset UTF-8). La taille maximale du corps de la requête est de 4 KiB.
+Le Content-Type est ``application/json`` (charset UTF-8). La taille maximale du corps de la requête est de 4 Kio.
 
 .. tabularcolumns:: |p{3.5cm}|p{2cm}|p{2cm}|p{6.5cm}|
 .. list-table:: PasswordChangeRequest
@@ -448,7 +448,7 @@ Les détails de chaque élément de ``response`` sont les suivants.
      - Toujours ``true``. La session courante a été invalidée côté serveur. La SPA doit rediriger vers la page de connexion pour obtenir une nouvelle session et un nouveau jeton CSRF. (Obligatoire)
 
 Réponse d'erreur
-~~~~~~~~~~~~~~~~
+----------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Réponses d'erreur

@@ -12,7 +12,7 @@ L'intégration LDAP permet :
 
 - L'authentification des utilisateurs via Active Directory ou OpenLDAP (connexion)
 - Le contrôle d'accès basé sur les groupes et les rôles
-- La gestion des utilisateurs/rôles/groupes LDAP depuis la console d'administration (optionnel)
+- La gestion des utilisateurs/rôles/groupes LDAP depuis l'interface d'administration (optionnel)
 
 Serveurs LDAP pris en charge
 =============================
@@ -37,14 +37,14 @@ Vue d'ensemble de la configuration
 
 La configuration LDAP de |Fess| est gérée à deux endroits distincts selon l'usage.
 
-Paramètres de connexion et d'authentification (console d'administration / ``system.properties``)
+Paramètres de connexion et d'authentification (interface d'administration / ``system.properties``)
    Ces paramètres concernent la connexion au serveur LDAP et l'authentification lors de la connexion.
    Ils peuvent être configurés depuis la section « LDAP » de la page **« Système > Général »** de la
-   console d'administration et sont enregistrés dans ``app/WEB-INF/conf/system.properties``.
+   interface d'administration et sont enregistrés dans ``app/WEB-INF/conf/system.properties``.
 
 Paramètres de gestion LDAP et de comportement (``fess_config.properties``)
    Ces paramètres concernent les fonctionnalités de gestion des utilisateurs/rôles/groupes LDAP
-   depuis la console d'administration, ainsi que les comportements tels que la résolution des rôles.
+   depuis l'interface d'administration, ainsi que les comportements tels que la résolution des rôles.
    Ils sont définis dans ``app/WEB-INF/classes/fess_config.properties`` ; pour les modifier,
    éditez ce fichier directement.
 
@@ -53,12 +53,12 @@ Paramètres de gestion LDAP et de comportement (``fess_config.properties``)
    Si vous utilisez uniquement l'authentification lors de la connexion, les « Paramètres de connexion
    et d'authentification » suffisent. La « Gestion LDAP » (``ldap.admin.enabled``) n'est nécessaire
    que si vous souhaitez créer, mettre à jour ou supprimer des utilisateurs/rôles/groupes LDAP
-   depuis la console d'administration.
+   depuis l'interface d'administration.
 
 Paramètres de connexion et d'authentification
 ==============================================
 
-Ces paramètres peuvent être configurés depuis la section LDAP de la console d'administration
+Ces paramètres peuvent être configurés depuis la section LDAP de l'interface d'administration
 « Système > Général » et sont enregistrés dans ``app/WEB-INF/conf/system.properties``.
 Vous pouvez également modifier ce fichier directement.
 
@@ -147,10 +147,10 @@ Activation des fonctionnalités d'administration
      - Description
    * - ``ldap.admin.enabled``
      - ``false``
-     - Active la fonctionnalité de création, mise à jour et suppression des utilisateurs/rôles/groupes LDAP depuis la console d'administration. **Non requis pour l'authentification lors de la connexion** ; la connexion via LDAP fonctionne même sans activer cette option.
+     - Active la fonctionnalité de création, mise à jour et suppression des utilisateurs/rôles/groupes LDAP depuis l'interface d'administration. **Non requis pour l'authentification lors de la connexion** ; la connexion via LDAP fonctionne même sans activer cette option.
    * - ``ldap.admin.sync.password``
      - ``true``
-     - Synchronise le mot de passe côté |Fess| avec LDAP lors de la mise à jour d'un utilisateur depuis la console d'administration.
+     - Synchronise le mot de passe côté |Fess| avec LDAP lors de la mise à jour d'un utilisateur depuis l'interface d'administration.
    * - ``ldap.auth.validation``
      - ``true``
      - Effectue la validation de l'authentification LDAP lors de la connexion.
@@ -158,7 +158,7 @@ Activation des fonctionnalités d'administration
 Filtres et Base DN pour la gestion des utilisateurs/rôles/groupes
 ------------------------------------------------------------------
 
-Utilisés pour manipuler les entrées LDAP depuis la console d'administration lorsque
+Utilisés pour manipuler les entrées LDAP depuis l'interface d'administration lorsque
 ``ldap.admin.enabled=true``.
 
 .. list-table:: Filtres et Base DN d'administration
@@ -296,7 +296,7 @@ Politique des noms d'utilisateurs locaux
 
 Avec ``mapped``, la création ou le renommage d'un utilisateur sur l'écran de gestion des utilisateurs ou avec l'API d'administration (``POST`` et ``PUT`` de ``/api/admin/user/setting``) est refusé dans deux cas :
 
-- Le nom transformé est le nom transformé d'un autre utilisateur. La transformation est celle de ``UsernameCaseMapped`` de la RFC 8265 : les formes pleine chasse et demi-chasse (comme les katakana demi-chasse) et l'espace idéographique sont remplacés par leur correspondance de décomposition, la casse est abaissée avec la locale racine, et le résultat est mis en forme de normalisation Unicode C (pas NFKC). ``Alice``, ``alice`` et ``ＡＬＩＣＥ`` forment le même nom une fois transformés.
+- Le nom transformé est le nom transformé d'un autre utilisateur. La transformation est celle de ``UsernameCaseMapped`` de la RFC 8265 : les formes pleine chasse et demi-chasse (comme les katakana demi-chasse) et l'espace idéographique sont remplacés par leur correspondance de décomposition, le texte est converti en minuscules avec la locale racine, et le résultat est normalisé en forme Unicode C (NFC, et non NFKC). ``Alice``, ``alice`` et ``ＡＬＩＣＥ`` forment le même nom une fois transformés.
 - Le nom est une autre graphie d'une entrée de ``authentication.admin.users`` (voir plus haut). ``admin`` peut toujours être recréé, car il s'agit de l'entrée telle qu'elle est écrite, alors que ``Admin``, ``ADMIN`` et la graphie pleine chasse sont refusés.
 
 Un utilisateur enregistré sous le nom qu'il porte déjà n'est jamais refusé ; les utilisateurs qui entrent déjà en collision peuvent donc toujours être modifiés. Lorsque |Fess| démarre avec ``mapped``, il écrit dans ``fess.log`` un avertissement qui énumère jusqu'à 20 groupes de noms stockés identiques une fois transformés et jusqu'à 20 noms stockés contenant des espaces ou des caractères de contrôle. Rien n'est modifié : ces utilisateurs peuvent toujours se connecter et être modifiés.
@@ -332,7 +332,7 @@ vous pouvez les ajuster si le schéma diffère. Exemples représentatifs :
 Configuration Active Directory
 ===============================
 
-Exemple de configuration pour Microsoft Active Directory (``system.properties`` ou console d'administration).
+Exemple de configuration pour Microsoft Active Directory (``system.properties`` ou interface d'administration).
 
 ::
 
@@ -415,7 +415,7 @@ Protection du mot de passe
 ---------------------------
 
 ``ldap.admin.security.credentials`` est enregistré dans ``system.properties``.
-Les informations d'identification configurées depuis la console d'administration
+Les informations d'identification configurées depuis l'interface d'administration
 sont stockées chiffrées en interne. Veillez à restreindre les droits d'accès
 au fichier de manière appropriée.
 
@@ -467,10 +467,10 @@ Impossibilité de récupérer les groupes/rôles
 3. Les groupes existent-ils dans le Base DN de recherche ?
 4. Les propriétés ``ldap.role.search.*.enabled`` sont-elles activées ?
 
-Impossibilité de gérer les utilisateurs depuis la console d'administration
+Impossibilité de gérer les utilisateurs depuis l'interface d'administration
 ---------------------------------------------------------------------------
 
-**Symptôme** : Impossible de créer, modifier ou supprimer des utilisateurs LDAP depuis la console d'administration
+**Symptôme** : Impossible de créer, modifier ou supprimer des utilisateurs LDAP depuis l'interface d'administration
 
 **Points à vérifier** :
 

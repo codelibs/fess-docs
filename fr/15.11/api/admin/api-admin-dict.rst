@@ -6,8 +6,8 @@ Vue d'ensemble
 ==============
 
 L'API Dict est une API permettant de gérer les dictionnaires de |Fess|.
-L'endpoint racine permet d'obtenir la liste des dictionnaires disponibles.
-La consultation, la création, la mise à jour et la suppression des entrées de dictionnaire individuelles, ainsi que le téléversement et le téléchargement des fichiers de dictionnaire, s'effectuent via les sous-endpoints propres à chaque type de dictionnaire (synonym, kuromoji, mapping, protwords, stopwords, stemmeroverride).
+Le point de terminaison racine permet d'obtenir la liste des dictionnaires disponibles.
+La consultation, la création, la mise à jour et la suppression des entrées de dictionnaire individuelles, ainsi que le téléversement et le téléchargement des fichiers de dictionnaire, s'effectuent via les points de terminaison propres à chaque type de dictionnaire (synonym, kuromoji, mapping, protwords, stopwords, stemmeroverride).
 
 URL de base
 ===========
@@ -16,8 +16,8 @@ URL de base
 
     /api/admin/dict
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 Racine des dictionnaires
 ------------------------
@@ -26,17 +26,17 @@ Racine des dictionnaires
    :header-rows: 1
    :widths: 15 35 50
 
-   * - Methode
+   * - Méthode
      - Chemin
      - Description
    * - GET
      - /
      - Obtention de la liste des dictionnaires
 
-Endpoints propres à chaque type de dictionnaire
------------------------------------------------
+Points de terminaison propres à chaque type de dictionnaire
+-----------------------------------------------------------
 
-``{type}`` doit être l'une des valeurs suivantes : ``synonym`` , ``kuromoji`` , ``mapping`` , ``protwords`` , ``stopwords`` , ``stemmeroverride`` .
+``{type}`` doit être l'une des valeurs suivantes : ``synonym``, ``kuromoji``, ``mapping``, ``protwords``, ``stopwords``, ``stemmeroverride``.
 Ces valeurs correspondent à la valeur du champ ``type`` inclus dans la réponse de la liste des dictionnaires.
 ``{dictId}`` est l'ID du dictionnaire obtenu via l'obtention de la liste des dictionnaires.
 
@@ -44,7 +44,7 @@ Ces valeurs correspondent à la valeur du champ ``type`` inclus dans la réponse
    :header-rows: 1
    :widths: 15 50 35
 
-   * - Methode
+   * - Méthode
      - Chemin
      - Description
    * - GET
@@ -399,7 +399,7 @@ Requête
 
     GET /api/admin/dict/{type}/download/{dictId}
 
-La réponse est le binaire du fichier de dictionnaire ( ``application/octet-stream`` ).
+La réponse est le binaire du fichier de dictionnaire (``application/octet-stream``).
 
 Champs des entrées par type de dictionnaire
 ===========================================

@@ -1,13 +1,13 @@
-===========================
-Crawl de magasin de données
-===========================
+=================================
+Exploration de magasin de données
+=================================
 
 Présentation
 ============
 
-Le crawl de magasin de données permet d'enregistrer dans l'index de |Fess| diverses sources de données autres que les sites Web ou les fichiers, telles que les bases de données relationnelles (MySQL, PostgreSQL, Oracle) et les fichiers CSV, pour la recherche en texte intégral. Les sources de données prises en charge peuvent être étendues à l'aide de plugins connecteurs de magasin de données.
+L'exploration de magasin de données permet d'enregistrer dans l'index de |Fess| diverses sources de données autres que les sites Web ou les fichiers, telles que les bases de données relationnelles (MySQL, PostgreSQL, Oracle, etc.) et les fichiers CSV, pour la recherche en texte intégral. Les sources de données prises en charge peuvent être étendues à l'aide de plugins connecteurs de magasin de données.
 
-Dans |Fess|, vous pouvez cibler des sources de données telles que des bases de données ou des fichiers CSV pour le crawl.
+Dans |Fess|, vous pouvez cibler des sources de données telles que des bases de données ou des fichiers CSV pour l'exploration.
 Cette section explique la configuration du magasin de données nécessaire à cet effet.
 
 .. note::
@@ -39,16 +39,16 @@ Paramètres de configuration
 Nom
 ::::
 
-Spécifie le nom de la configuration de crawl.
+Spécifie le nom de la configuration d'exploration.
 
 Nom du gestionnaire
 :::::::::::::::::::
 
 Nom du gestionnaire qui traite le magasin de données.
 
-* DatabaseDataStore : Crawler une base de données
-* CsvDataStore : Crawler des fichiers CSV/TSV cibles
-* CsvListDataStore : Crawler un fichier CSV décrivant les chemins de fichiers cibles d'indexation
+* DatabaseDataStore : Explorer une base de données
+* CsvDataStore : Explorer des fichiers CSV/TSV cibles
+* CsvListDataStore : Explorer un fichier CSV décrivant les chemins de fichiers cibles d'indexation
 
 La liste déroulante du nom du gestionnaire n'affiche que les gestionnaires fournis par les plugins connecteurs de magasin de données installés (``fess-ds-*``).
 Si aucun plugin n'est installé, aucun gestionnaire ne peut être sélectionné.
@@ -84,15 +84,15 @@ Les expressions sont écrites dans la syntaxe du moteur de script sélectionné 
 Boost
 :::::
 
-Spécifie la valeur de boost des documents lors du crawl avec cette configuration.
+Spécifie la valeur de boost des documents lors de l'exploration avec cette configuration.
 
-Permission
-::::::::::
+Autorisations
+:::::::::::::
 
 Spécifie la permission pour cette configuration.
 Pour la méthode de spécification de permission, par exemple, pour afficher les résultats de recherche aux utilisateurs appartenant au groupe developer, spécifiez {group}developer.
 La spécification par utilisateur est {user}nom_utilisateur, par rôle {role}nom_rôle, par groupe {group}nom_groupe.
-Faites précéder une entrée de ``(deny)``, par exemple ``(deny){role}nom_rôle``, pour refuser l'accès. Depuis la version 15.10, les entrées suivantes sont rejetées avec une erreur lors de l'enregistrement : un espace (y compris une espace pleine chasse ou une espace insécable) juste après ``(allow)`` / ``(deny)``, ou en début de ligne avant ``{user}``, ``{group}`` ou ``{role}`` ; ``(deny)``, ``{role}`` et similaires saisis en caractères pleine chasse ; et un caractère invisible (par exemple une espace de largeur nulle ou une marque d'ordre des octets) au début d'une entrée ou juste après ``(allow)`` / ``(deny)``. Si une valeur enregistrée par une version antérieure a l'une de ces formes, saisissez-la de nouveau. Voir :doc:`../config/security-role` pour plus de détails.
+Faites précéder une entrée de ``(deny)``, par exemple ``(deny){role}nom_rôle``, pour refuser l'accès. Depuis la version 15.10, les entrées suivantes sont rejetées avec une erreur lors de l'enregistrement : une espace (y compris une espace pleine chasse ou une espace insécable) juste après ``(allow)`` / ``(deny)``, ou en début de ligne avant ``{user}``, ``{group}`` ou ``{role}`` ; ``(deny)``, ``{role}`` et similaires saisis en caractères pleine chasse ; et un caractère invisible (par exemple une espace de largeur nulle ou une marque d'ordre des octets) au début d'une entrée ou juste après ``(allow)`` / ``(deny)``. Si une valeur enregistrée par une version antérieure a l'une de ces formes, saisissez-la de nouveau. Voir :doc:`../config/security-role` pour plus de détails.
 
 Hôtes virtuels
 ::::::::::::::
@@ -100,10 +100,10 @@ Hôtes virtuels
 Spécifie les noms d'hôte des hôtes virtuels, un par ligne.
 Pour plus de détails, consultez :doc:`Configuration de l'hôte virtuel dans le guide de configuration <../config/security-virtual-host>`.
 
-État
-::::
+Statut
+::::::
 
-Spécifie si cette configuration de crawl doit être utilisée.
+Spécifie si cette configuration d'exploration doit être utilisée.
 
 Description
 :::::::::::
@@ -118,7 +118,7 @@ Appuyer sur le bouton Supprimer supprimera la configuration.
 
 .. note::
 
-   La suppression d'une configuration ne supprime pas les documents qu'elle a déjà enregistrés dans l'index. Ils restent consultables jusqu'à leur expiration. Un document expire après le nombre de jours indiqué par « Supprimer les anciens documents » dans :doc:`general-guide` (``day.for.cleanup``, ``3`` par défaut), compté à partir du début du dernier crawl qui l'a enregistré ou mis à jour ; le travail Doc Purger le supprime alors de l'index. Avec ``-1``, les documents enregistrés sans expiration ne sont jamais supprimés de cette façon.
+   La suppression d'une configuration ne supprime pas les documents qu'elle a déjà enregistrés dans l'index. Ils restent consultables jusqu'à leur expiration. Un document expire après le nombre de jours indiqué par « Supprimer les anciens documents » dans :doc:`general-guide` (``day.for.cleanup``, ``3`` par défaut), compté à partir du début de la dernière exploration qui l'a enregistré ou mis à jour ; la tâche Doc Purger le supprime alors de l'index. Avec ``-1``, les documents enregistrés sans expiration ne sont jamais supprimés de cette façon.
 
    Pour supprimer les documents immédiatement, supprimez-les vous-même de l'index. Dans l'écran Recherche (:doc:`searchlist-guide`), recherchez les documents de la configuration (par exemple avec ``url:`` ou ``host:``), vérifiez les résultats, puis cliquez sur le bouton « Tout supprimer par cette requête ». Vous pouvez faire de même avec ``DELETE /api/admin/searchlist/query`` (voir :doc:`../api/admin/api-admin-searchlist`).
 
@@ -128,7 +128,7 @@ Exemples
 DatabaseDataStore
 -----------------
 
-Explication du crawl de base de données.
+Explication de l'exploration de base de données.
 
 À titre d'exemple, supposons qu'il y ait une table comme suit dans une base de données appelée testdb dans MySQL, et qu'elle puisse être connectée avec le nom d'utilisateur hoge et le mot de passe fuga.
 
@@ -181,7 +181,7 @@ Les paramètres sont au format « clé=valeur ». La description des clés est l
    * - password
      - Mot de passe pour se connecter à la DB
    * - sql
-     - Instruction SQL pour obtenir les cibles de crawl
+     - Instruction SQL pour obtenir les cibles d'exploration
 
 Tableau : Exemple de paramètres de configuration pour DB
 
@@ -247,22 +247,22 @@ Un pilote est nécessaire pour se connecter à la base de données. Placez le fi
 CsvDataStore
 ------------
 
-Explication du crawl ciblant les fichiers CSV.
+Explication de l'exploration ciblant les fichiers CSV.
 
 Par exemple, créez le fichier test.csv dans le répertoire /home/taro/csv avec le contenu suivant.
 L'encodage du fichier est Shift_JIS.
 
 ::
 
-    1,タイトル 1,テスト1です。
-    2,タイトル 2,テスト2です。
-    3,タイトル 3,テスト3です。
-    4,タイトル 4,テスト4です。
-    5,タイトル 5,テスト5です。
-    6,タイトル 6,テスト6です。
-    7,タイトル 7,テスト7です。
-    8,タイトル 8,テスト8です。
-    9,タイトル 9,テスト9です。
+    1,Titre 1,Ceci est le test 1.
+    2,Titre 2,Ceci est le test 2.
+    3,Titre 3,Ceci est le test 3.
+    4,Titre 4,Ceci est le test 4.
+    5,Titre 5,Ceci est le test 5.
+    6,Titre 6,Ceci est le test 6.
+    7,Titre 7,Ceci est le test 7.
+    8,Titre 8,Ceci est le test 8.
+    9,Titre 9,Ceci est le test 9.
 
 
 Paramètres
@@ -312,15 +312,15 @@ Un exemple de configuration du script est le suivant.
     last_modified=new java.util.Date()
 
 Les paramètres sont au format « clé=valeur ».
-Les clés sont les mêmes que pour le crawl de base de données.
+Les clés sont les mêmes que pour l'exploration de base de données.
 Les données dans le fichier CSV sont conservées dans cell[nombre] (le nombre commence à 1).
 Si aucune donnée n'existe dans la cellule du fichier CSV, elle peut être null.
 
 CsvListDataStore
 ----------------
 
-Utilisé pour crawler un grand nombre de fichiers.
-En plaçant un fichier CSV contenant les chemins des fichiers mis à jour et en ne crawlant que les chemins spécifiés, vous pouvez réduire le temps d'exécution du crawl.
+Utilisé pour explorer un grand nombre de fichiers.
+En plaçant un fichier CSV contenant les chemins des fichiers mis à jour et en n'explorant que les chemins spécifiés, vous pouvez réduire le temps d'exécution de l'exploration.
 
 Le format pour décrire les chemins est le suivant.
 
@@ -337,7 +337,7 @@ Pour l'action, spécifiez l'un des suivants :
 Par exemple, créez le fichier test.csv dans le répertoire /home/taro/csv avec le contenu suivant.
 L'encodage du fichier est Shift_JIS.
 
-Les chemins sont décrits dans la même notation que lors de la spécification du chemin cible de crawl dans le crawl de fichiers.
+Les chemins sont décrits dans la même notation que lors de la spécification du chemin cible d'exploration dans l'exploration de fichiers.
 Spécifiez comme suit : « file:/[chemin] » ou « smb://[chemin] ».
 
 ::
@@ -391,9 +391,9 @@ Un exemple de configuration du script est le suivant.
     url=cell2
 
 Les paramètres sont au format « clé=valeur ».
-Les clés sont les mêmes que pour le crawl de base de données.
+Les clés sont les mêmes que pour l'exploration de base de données.
 
-Si une authentification est requise à la destination du crawl, vous devez également configurer ce qui suit.
+Si une authentification est requise à la destination de l'exploration, vous devez également configurer ce qui suit.
 
 ::
 

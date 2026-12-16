@@ -6,7 +6,7 @@ Vue d'ensemble
 ==============
 
 L'API d'administration |Fess| est une API RESTful permettant d'accéder aux fonctions d'administration par programmation.
-Les configurations de crawl, la gestion des utilisateurs, le contrôle du planificateur et la plupart des opérations disponibles dans l'interface d'administration peuvent être exécutées via l'API.
+Les configurations d'exploration, la gestion des utilisateurs, le contrôle du planificateur et la plupart des opérations disponibles dans l'interface d'administration peuvent être exécutées via l'API.
 
 En utilisant cette API, vous pouvez automatiser la configuration de |Fess| ou l'intégrer à des systèmes externes.
 
@@ -34,10 +34,10 @@ Obtention d'un jeton d'accès
 -----------------------------
 
 1. Connectez-vous à l'interface d'administration
-2. Allez dans "Système" -> "Jetons d'accès"
-3. Cliquez sur "Nouveau"
-4. Entrez un nom de jeton et définissez, dans le champ "Permissions", les permissions à accorder au jeton (pour utiliser l'API d'administration, saisissez ``{role}admin-api``)
-5. Cliquez sur "Créer" pour obtenir le jeton
+2. Allez dans « Système » -> « Jeton d'accès »
+3. Cliquez sur « Créer nouveau »
+4. Entrez un nom de jeton et définissez, dans le champ « Autorisations », les permissions à accorder au jeton (pour utiliser l'API d'administration, saisissez ``{role}admin-api``)
+5. Cliquez sur « Créer » pour obtenir le jeton
 
 Utilisation du jeton
 ---------------------
@@ -71,13 +71,13 @@ Exemple cURL
 Permissions requises
 ---------------------
 
-L'accès à l'API d'administration n'est pas contrôlé par fonction, mais par un unique jeu de permissions. Pour utiliser l'un quelconque des endpoints de l'API d'administration, le jeton d'accès doit s'être vu accorder l'une des permissions définies dans ``api.admin.access.permissions`` du fichier ``fess_config.properties``.
+L'accès à l'API d'administration n'est pas contrôlé par fonction, mais par un unique jeu de permissions. Pour utiliser l'un quelconque des points de terminaison de l'API d'administration, le jeton d'accès doit s'être vu accorder l'une des permissions définies dans ``api.admin.access.permissions`` du fichier ``fess_config.properties``.
 
 La valeur par défaut est ``Radmin-api``, qui est la forme encodée du rôle ``admin-api`` (le ``R`` initial est la valeur de ``role.search.role.prefix``). Lors de la création du jeton d'accès, si vous saisissez ``{role}admin-api`` dans le champ des permissions, il est enregistré en interne sous la forme ``Radmin-api``.
 
 .. note::
 
-   Il n'existe pas de permissions distinctes par ressource (telles que ``admin-scheduler`` ou ``admin-user``), ni de caractère générique (``admin-*``). Un jeton disposant de la permission configurée peut accéder à tous les endpoints de l'API d'administration. Si vous souhaitez modifier les permissions qui autorisent l'accès, changez la valeur de ``api.admin.access.permissions``.
+   Il n'existe pas de permissions distinctes par ressource (telles que ``admin-scheduler`` ou ``admin-user``), ni de caractère générique (``admin-*``). Un jeton disposant de la permission configurée peut accéder à tous les points de terminaison de l'API d'administration. Si vous souhaitez modifier les permissions qui autorisent l'accès, changez la valeur de ``api.admin.access.permissions``.
 
 Patterns communs
 =================
@@ -85,7 +85,7 @@ Patterns communs
 Les ressources possédant des paramètres (webconfig, user, role, etc.) suivent le
 pattern CRUD commun ci-dessous. Toutefois, certaines ressources (systeminfo, stats,
 storage, plugin, log, backup, maintenance, documents, suggest, racine dict, etc.) disposent d'une
-structure d'endpoints propre, différente de ce pattern commun ; reportez-vous à la
+structure de points de terminaison propre, différente de ce pattern commun ; reportez-vous à la
 page de chaque ressource.
 
 Obtention de la liste (GET /settings)
@@ -343,57 +343,58 @@ Les codes de statut HTTP réellement retournés sont les suivants.
    * - Code
      - Description
    * - 200
-     - Réponse normale. Outre les cas de succès (``status: 0``), la plupart des erreurs
-       sont également retournées avec ce code. Par exemple, si le jeton d'accès est absent
-       ou invalide, ou si les permissions sont insuffisantes, ``status: 3`` est retourné ;
-       une erreur système renvoie ``status: 2`` ; dans tous ces cas avec le statut HTTP ``200``.
+     - Réponse normale. Outre les cas de succès (``status: 0``), certaines erreurs
+       sont également retournées avec ce code. Par exemple, une erreur système renvoie
+       ``status: 2`` avec le statut HTTP ``200``.
    * - 400
      - Erreur de validation des paramètres de requête. Le ``status`` du corps de la réponse
        est ``1``. Ce code est également retourné lorsque l'on tente d'obtenir une ressource
        inexistante.
    * - 401
-     - Lorsqu'une exception liée à l'authentification de connexion se produit. Le ``status``
-       du corps de la réponse est ``3``. À noter que si le jeton d'accès est absent ou
-       invalide, ce n'est pas ce code qui est retourné, mais le statut HTTP ``200`` avec
-       ``status: 3``.
+     - Lorsque le jeton d'accès est absent ou invalide, ou que le jeton ne possède pas la
+       permission définie par ``api.admin.access.permissions``. Le ``status`` du corps de
+       la réponse est ``3``. Ce code est également retourné lorsqu'une exception liée à
+       l'authentification de connexion se produit.
+   * - 404
+     - Lorsqu'une API qui suppose les plugins CodeLibs du moteur de recherche (les API
+       de dictionnaire et le rechargement de :doc:`api-admin-maintenance`) est appelée
+       avec un moteur de recherche sans ces plugins. Le ``status`` du corps de la réponse est ``9``.
 
 .. note::
 
-   L'API d'administration ne retourne pas de codes de statut HTTP tels que ``403``,
-   ``404`` ou ``500``. L'insuffisance de permissions et l'inexistence d'une ressource
-   sont également indiquées par le ``status`` contenu dans le corps de la réponse HTTP
-   ``200`` ou ``400``.
+   L'API d'administration ne retourne pas de codes de statut HTTP tels que ``403`` ou
+   ``500``. L'insuffisance de permissions est retournée sous la forme ``401``, et
+   l'inexistence d'une ressource sous la forme ``400``.
 
 APIs disponibles
 ==================
 
 |Fess| fournit les APIs d'administration suivantes.
 
-Configuration du crawl
-------------------------
+Configuration de l'exploration
+------------------------------
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
-   * - Endpoint
+   * - Point de terminaison
      - Description
    * - :doc:`api-admin-webconfig`
-     - Configuration du crawl Web
+     - Configuration de l'exploration Web
    * - :doc:`api-admin-fileconfig`
-     - Configuration du crawl de fichiers
+     - Configuration de l'exploration de fichiers
    * - :doc:`api-admin-dataconfig`
-     - Configuration du datastore
+     - Configuration du magasin de données
 
 .. note::
 
    Outre celles-ci, les ressources suivantes relatives aux informations
-   d'authentification et au contrôle du crawl sont également fournies en tant
+   d'authentification et au contrôle de l'exploration sont également fournies en tant
    qu'API (pour l'instant, aucune page dédiée n'est disponible) : ``webauth``
    (authentification Web), ``fileauth`` (authentification de fichiers),
    ``reqheader`` (en-têtes de requête), ``pathmap`` (mappage de chemins),
-   ``duplicatehost`` (hôtes en double), ``searchlist`` (opérations de
-   recherche/liste de documents).
+   ``duplicatehost`` (hôtes en double).
 
 Gestion de l'index
 --------------------
@@ -402,41 +403,41 @@ Gestion de l'index
    :header-rows: 1
    :widths: 30 70
 
-   * - Endpoint
+   * - Point de terminaison
      - Description
    * - :doc:`api-admin-documents`
      - Opérations groupées sur les documents
    * - :doc:`api-admin-crawlinginfo`
-     - Informations de crawl
+     - Informations d'exploration
    * - :doc:`api-admin-failureurl`
      - Gestion des URLs en échec
    * - :doc:`api-admin-backup`
-     - Sauvegarde/Restauration
+     - Sauvegarde (consultation et téléchargement uniquement)
    * - :doc:`api-admin-maintenance`
      - Opérations de maintenance
 
 Planificateur
-===============
+---------------
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
-   * - Endpoint
+   * - Point de terminaison
      - Description
    * - :doc:`api-admin-scheduler`
      - Planification des tâches
    * - :doc:`api-admin-joblog`
      - Obtention des journaux de tâches
 
-Gestion des utilisateurs et des droits
-=========================================
+Gestion des utilisateurs et des permissions
+-------------------------------------------
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
-   * - Endpoint
+   * - Point de terminaison
      - Description
    * - :doc:`api-admin-user`
      - Gestion des utilisateurs
@@ -448,24 +449,24 @@ Gestion des utilisateurs et des droits
      - Gestion des jetons API
 
 Optimisation de la recherche
-===============================
+-------------------------------
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
-   * - Endpoint
+   * - Point de terminaison
      - Description
    * - :doc:`api-admin-labeltype`
-     - Types de labels
+     - Types d'étiquettes
    * - :doc:`api-admin-tagtype`
      - Tags
    * - :doc:`api-admin-keymatch`
-     - Key Match
+     - Correspondance de clé
    * - :doc:`api-admin-boostdoc`
-     - Boost de documents
+     - Boost de document
    * - :doc:`api-admin-elevateword`
-     - Mots élevés
+     - Élever un mot
    * - :doc:`api-admin-badword`
      - Mots interdits
    * - :doc:`api-admin-relatedcontent`
@@ -476,13 +477,13 @@ Optimisation de la recherche
      - Gestion des suggestions
 
 Système
-=========
+---------
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
-   * - Endpoint
+   * - Point de terminaison
      - Description
    * - :doc:`api-admin-general`
      - Paramètres généraux
@@ -500,13 +501,13 @@ Système
      - Gestion des plugins
 
 Dictionnaire
-==============
+--------------
 
 .. list-table::
    :header-rows: 1
    :widths: 30 70
 
-   * - Endpoint
+   * - Point de terminaison
      - Description
    * - :doc:`api-admin-dict`
      - Gestion des dictionnaires (synonymes, mots vides, etc.)
@@ -514,8 +515,8 @@ Dictionnaire
 Exemples d'utilisation
 ========================
 
-Création d'une configuration de crawl Web
----------------------------------------------
+Création d'une configuration d'exploration Web
+----------------------------------------------
 
 .. code-block:: bash
 
@@ -539,7 +540,7 @@ Création d'une configuration de crawl Web
 
 .. note::
 
-   Pour la création d'une configuration de crawl Web, les champs ``name``, ``urls``,
+   Pour la création d'une configuration d'exploration Web, les champs ``name``, ``urls``,
    ``user_agent``, ``num_of_thread``, ``interval_time``, ``boost``, ``available`` et
    ``sort_order`` sont obligatoires. Les omettre provoque une erreur de validation
    (``status: 1``). ``available`` se spécifie sous forme de chaîne de caractères,

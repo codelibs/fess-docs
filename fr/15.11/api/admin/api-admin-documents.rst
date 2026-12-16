@@ -6,7 +6,7 @@ Vue d'ensemble
 ==============
 
 L'API Documents est une API d'administration de |Fess| permettant d'enregistrer en masse des documents dans l'index.
-Elle permet aux systèmes externes d'ajouter directement des documents à l'index sans passer par le moteur de crawl.
+Elle permet aux systèmes externes d'ajouter directement des documents à l'index sans passer par le robot d'exploration.
 Plusieurs documents peuvent être enregistrés en une seule requête.
 
 URL de base
@@ -23,8 +23,8 @@ Pour appeler cette API, une authentification par jeton d'accès est requise, com
 Le jeton doit disposer des permissions d'accès à l'API d'administration (par défaut ``Radmin-api``).
 Cette permission peut être modifiée via la clé de configuration ``api.admin.access.permissions``.
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -39,7 +39,7 @@ Liste des endpoints
 
 .. note::
 
-   Cet endpoint accepte uniquement la méthode ``PUT``.
+   Ce point de terminaison accepte uniquement la méthode ``PUT``.
 
 Enregistrement en masse de documents
 =====================================
@@ -93,7 +93,7 @@ Champs du document
 
 Chaque document peut spécifier librement les champs de l'index sous forme de correspondance entre nom et valeur.
 Au minimum, ``url`` et ``title`` doivent être spécifiés (conformément au paramètre
-``index.admin.required.fields``. La valeur par défaut est ``url,title,role,boost`` ;
+``index.admin.required.fields``, dont la valeur par défaut est ``url,title,role,boost`` ;
 ``role`` et ``boost`` étant complétés automatiquement comme indiqué ci-après, seuls ``url`` et ``title`` sont en pratique obligatoires).
 
 Les champs suivants sont complétés automatiquement lorsqu'ils sont omis :
@@ -135,7 +135,7 @@ Remarques
 ~~~~~~~~~
 
 - Si le champ ``lang`` contient ``"auto"``, la langue est détectée automatiquement à partir du contenu.
-- Si ``config_id`` est spécifié, le pipeline d'ingestion (ingest pipeline) de la configuration de crawl correspondante est appliqué.
+- Si ``config_id`` est spécifié, le pipeline d'ingestion (ingest pipeline) de la configuration d'exploration correspondante est appliqué.
 - Si la génération de miniatures est activée (``thumbnail.crawler.enabled``), une tentative de génération de miniature est effectuée lors de l'enregistrement.
 - La valeur de chaque champ est validée en fonction du type de champ configuré (``index.admin.array.fields``,
   ``index.admin.date.fields``, ``index.admin.long.fields``, etc.).
@@ -243,5 +243,5 @@ Informations complémentaires
 
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
 - :doc:`api-admin-searchlist` - API de recherche et de gestion des documents
-- :doc:`api-admin-crawlinginfo` - API des informations de crawl
+- :doc:`api-admin-crawlinginfo` - API des informations d'exploration
 - :doc:`../../admin/searchlist-guide` - Guide de gestion de la liste de recherche

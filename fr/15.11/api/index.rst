@@ -1,9 +1,9 @@
 Guide de l'API |Fess|
 =====================
 
-L'API de |Fess| : l'API de recherche, l'API d'administration pour la
+Ce guide décrit l'API de |Fess| : l'API de recherche, l'API d'administration pour la
 configuration, l'API de chat IA, les formats de requête et de réponse,
-et l'authentification.
+ainsi que l'authentification.
 
 .. toctree::
    :maxdepth: 2
@@ -51,7 +51,7 @@ et l'authentification.
 
 .. toctree::
    :maxdepth: 2
-   :caption: API Chat IA
+   :caption: API de chat IA
 
    api-chat
 

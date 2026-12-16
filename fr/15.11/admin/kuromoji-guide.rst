@@ -8,7 +8,7 @@ Présentation
 Vous pouvez enregistrer des noms de personnes, des noms propres, des termes spécialisés, etc. pour l'analyse morphologique.
 
 Ce dictionnaire concerne le japonais (``ja/kuromoji.txt``) et n'est utilisé que pour l'analyse des champs ``_ja`` tels que ``content_ja``.
-Enregistrer une modification ne suffit pas pour qu'elle soit prise en compte dans les recherches. Voir :ref:`dict-apply-changes` pour savoir comment l'appliquer. Ce dictionnaire agissant au moment de l'indexation, les documents déjà présents dans l'index ne sont pas concernés tant qu'ils ne sont pas crawlés à nouveau.
+Enregistrer une modification ne suffit pas pour qu'elle soit prise en compte dans les recherches. Voir :ref:`dict-apply-changes` pour savoir comment l'appliquer. Ce dictionnaire agissant au moment de l'indexation, les documents déjà présents dans l'index ne sont pas concernés tant qu'ils ne sont pas explorés à nouveau.
 
 Gestion
 =======
@@ -39,17 +39,17 @@ Jeton
 
 Entrez le mot à traiter lors de l'analyse morphologique.
 
-Division
-::::::::
+Segmentation
+::::::::::::
 
-Si le mot est composé d'un mot composé, vous pouvez le faire correspondre même lorsqu'il est recherché avec des mots divisés.
+Si le mot est un mot composé, vous pouvez le faire correspondre même lorsqu'il est recherché avec des mots divisés.
 Par exemple, en entrant « 全文 検索 エンジン » pour « 全文検索エンジン », vous pouvez également effectuer une recherche avec des mots divisés.
 
 Lecture
 :::::::
 
 Entrez la lecture du mot entré comme jeton en katakana.
-Si une division est effectuée, entrez-la de manière divisée.
+Si une segmentation est effectuée, entrez-la de manière divisée.
 Par exemple, entrez « ゼンブン ケンサク エンジン ».
 
 Partie du discours

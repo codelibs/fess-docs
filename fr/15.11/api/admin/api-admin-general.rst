@@ -7,10 +7,10 @@ Vue d'ensemble
 
 L'API General est une API permettant de gérer les paramètres généraux de |Fess|
 (configuration à l'échelle du système). Vous pouvez obtenir et mettre à jour les
-paramètres relatifs au crawl, aux journaux, à l'affichage des résultats de
+paramètres relatifs à l'exploration, aux journaux, à l'affichage des résultats de
 recherche, aux suggestions, aux périodes de conservation des journaux, aux
 notifications, à l'authentification (LDAP / SSO) et à l'intégration du stockage
-cloud. Ces paramètres correspondent aux réglages « General » de l'interface
+cloud. Ces paramètres correspondent aux réglages « Général » de l'interface
 d'administration (:doc:`../../admin/general-guide`).
 
 URL de base
@@ -23,8 +23,8 @@ URL de base
 L'accès à cette API requiert un jeton d'accès disposant de la permission ``Radmin-api``.
 Consultez :doc:`api-admin-overview` pour les détails d'authentification.
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -50,7 +50,7 @@ Requête
 
     GET /api/admin/general
 
-Cet endpoint n'accepte pas de paramètres de requête.
+Ce point de terminaison n'accepte pas de paramètres de requête.
 
 Réponse
 -------
@@ -107,8 +107,8 @@ nombres.
 
    Ce qui précède ne montre que les champs représentatifs à titre d'exemple. L'objet
    ``setting`` réel dans la réponse contient tous les champs des paramètres généraux
-   (crawl, recherche, notification, LDAP, SSO, stockage, etc.). Consultez la page des
-   réglages « General » de l'interface d'administration pour la liste complète des champs.
+   (exploration, recherche, notification, LDAP, SSO, stockage, etc.). Consultez la page des
+   réglages « Général » de l'interface d'administration pour la liste complète des champs.
 
 .. note::
 
@@ -190,7 +190,7 @@ Principaux champs
 ~~~~~~~~~~~~~~~~~
 
 Les options de configuration sont nombreuses. Les champs représentatifs sont
-indiqués ci-dessous (tous les champs correspondent aux réglages « General » de
+indiqués ci-dessous (tous les champs correspondent aux réglages « Général » de
 l'interface d'administration). Les paramètres d'activation/désactivation sont
 spécifiés sous forme de chaînes ``"true"`` / ``"false"``.
 
@@ -203,16 +203,16 @@ spécifiés sous forme de chaînes ``"true"`` / ``"false"``.
      - Description
    * - ``incremental_crawling``
      - Non
-     - Activer/désactiver le crawl incrémental
+     - Activer/désactiver l'exploration incrémentale
    * - ``day_for_cleanup``
      - Oui
-     - Nombre de jours de conservation des documents crawlés (-1 = nettoyage désactivé ; plage : -1 à 1000)
+     - Nombre de jours de conservation des documents explorés (-1 = nettoyage désactivé ; plage : -1 à 1000)
    * - ``crawling_thread_count``
      - Oui
-     - Nombre de threads utilisés pour le crawl (plage : 0 à 100)
+     - Nombre de threads utilisés pour l'exploration (plage : 0 à 100)
    * - ``failure_count_threshold``
      - Oui
-     - Seuil du nombre d'échecs pour arrêter le crawl d'une URL (-1 = désactivé ; plage : -1 à 10000)
+     - Seuil du nombre d'échecs pour arrêter l'exploration d'une URL (-1 = désactivé ; plage : -1 à 10000)
    * - ``csv_file_encoding``
      - Oui
      - Encodage de l'export CSV
@@ -239,7 +239,7 @@ spécifiés sous forme de chaînes ``"true"`` / ``"false"``.
      - Activer/désactiver l'agrégation et l'affichage des mots populaires
    * - ``default_label_value``
      - Non
-     - Valeur de label par défaut
+     - Valeur d'étiquette par défaut
    * - ``default_sort_value``
      - Non
      - Ordre de tri par défaut
@@ -260,10 +260,10 @@ spécifiés sous forme de chaînes ``"true"`` / ``"false"``.
      - Selon quel critère les résultats de recherche sont réduits : ``none``, ``minhash`` ou ``host``. ``true`` et ``on`` sont lues comme ``minhash`` et ``false`` comme ``none``. Lorsque ``search_engine.type`` vaut ``vanilla`` ou ``aws``, indiquer ``minhash`` (y compris ``true`` et ``on``) ne provoque pas d'erreur, mais la valeur n'est pas enregistrée et le réglage actuel est conservé. Dans ce cas, une valeur ``minhash`` enregistrée est renvoyée comme ``none``
    * - ``ignore_failure_type``
      - Non
-     - Types d'échec de crawl à ignorer
+     - Types d'échec d'exploration à ignorer
    * - ``crawling_user_agent``
      - Non
-     - Chaîne User-Agent envoyée lors du crawl
+     - Chaîne User-Agent envoyée lors de l'exploration
    * - ``purge_search_log_day``
      - Non
      - Nombre de jours de conservation des journaux de recherche (-1 = désactivé ; plage : -1 à 100000)
@@ -330,7 +330,7 @@ Champs relatifs à l'authentification
 
 Les paramètres relatifs à LDAP et au SSO (OpenID Connect, SAML, SPNEGO, Entra ID)
 sont également gérés par cette API. Les champs représentatifs sont indiqués
-ci-dessous (tous les champs correspondent aux réglages « General » de l'interface
+ci-dessous (tous les champs correspondent aux réglages « Général » de l'interface
 d'administration).
 
 .. list-table::
@@ -400,7 +400,7 @@ Les paramètres d'intégration du stockage cloud (S3 / GCS) peuvent également �
    Cette vérification étant basée sur le fait que la chaîne est vide après
    suppression des astérisques, l'envoi d'une chaîne vide (``""``) ou d'une valeur
    composée uniquement d'astérisques laisse également la valeur inchangée. Par
-   conséquent, ces champs secrets ne peuvent pas être vides via l'API.
+   conséquent, ces champs secrets ne peuvent pas être vidés via l'API.
 
 Réponse
 -------
@@ -433,8 +433,8 @@ Exemples d'utilisation
    effectuée, récupérez les valeurs actuelles avec ``GET`` et incluez-les en
    situation réelle (les exemples ci-dessous utilisent les valeurs par défaut).
 
-Mise à jour des paramètres de crawl
--------------------------------------
+Mise à jour des paramètres d'exploration
+----------------------------------------
 
 .. code-block:: bash
 

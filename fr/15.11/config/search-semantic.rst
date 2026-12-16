@@ -18,7 +18,7 @@ intégrée au cœur du produit. Les vecteurs générés sont utilisés à deux f
   requête peuvent correspondre même sans chevauchement exact de mots-clés.
 - **Mode de recherche IA (RAG)** : lors de la génération d'une réponse, seuls les chunks
   sémantiquement les plus proches de la question sont sélectionnés comme contexte du LLM, ce qui
-  améliore la qualité de la réponse et l'efficacité en tokens.
+  améliore la qualité de la réponse et l'efficacité en jetons.
 
 Tout ceci est désactivé par défaut. Tant que vous ne l'activez pas, |Fess| continue de fonctionner
 exactement comme avant, en utilisant uniquement la recherche par mots-clés. Si vous mettez à
@@ -28,7 +28,7 @@ niveau |Fess| depuis la version 15.7 ou antérieure, ou si vous utilisiez le plu
 Flux de traitement
 --------------------
 
-1. Le crawler indexe les documents comme d'habitude (aucun chunk n'existe à ce stade).
+1. Le robot d'exploration indexe les documents comme d'habitude (aucun chunk n'existe à ce stade).
 2. La tâche du planificateur **Content Chunk Vector Indexer** recherche les documents non
    traités, découpe leur contenu (le champ ``content``) en chunks, génère les vecteurs
    d'embedding et les stocke dans le champ ``content_chunk_vector``. À cette occasion, le champ
@@ -72,7 +72,7 @@ Prérequis
 
 - **Version d'OpenSearch pour un cluster externe** : les réglages d'index ``fess.search``
   fournis envoient toujours ``index.knn`` et ``knn.derived_source.enabled`` (dans
-  ``fess_indices/fess.json`` et dans ``fess_indices/_vanilla/fess.json``, utilisé par ``vanilla``, ``aws`` et l'ancien ``cloud``). Ce dernier est un réglage relativement
+  ``fess_indices/fess.json`` et dans ``fess_indices/_vanilla/fess.json``, utilisé par ``vanilla``, ``aws`` et le ``cloud`` déprécié). Ce dernier est un réglage relativement
   récent du plugin k-NN : un OpenSearch plus ancien qui ne le reconnaît pas fait échouer la
   création de l'index, que le plugin k-NN lui-même soit installé ou non. Pour connaître les
   versions d'OpenSearch prises en charge par |Fess| 15.11, consultez
@@ -152,7 +152,7 @@ Réglages dans system.properties
        (valeur par défaut), il s'agit d'une cible et non d'une limite stricte : un chunk peut être
        plus court de ``boundary.lookback_percent`` et plus long de ``max(lookahead, 32)``
        caractères, soit de 640 à 840 caractères avec les valeurs par défaut. Conservez cette marge
-       par rapport à la limite de tokens du modèle d'embedding
+       par rapport à la limite de jetons du modèle d'embedding
    * - ``content_chunker.length.overlap``
      - ``0``
      - Nombre de caractères de chevauchement entre les chunks. Le point de reprise est lui
@@ -277,15 +277,15 @@ Réglages dans system.properties
    ``content_chunker.length.boundary.enabled`` sur ``false``, ou les deux pourcentages sur ``0``,
    reproduit exactement le comportement précédent à longueur fixe. La modification de ces
    paramètres n'affecte que les documents découpés ensuite : un document déjà stocké sous forme
-   de tableau de chunks conserve ses frontières jusqu'à ce qu'il soit à nouveau crawlé.
+   de tableau de chunks conserve ses frontières jusqu'à ce qu'il soit à nouveau exploré.
 
 .. note::
 
    ``content_chunker.length.chunk_size`` s'exprime en caractères, mais un modèle d'embedding ne
-   peut prendre en compte qu'un texte allant jusqu'à sa limite de tokens. |Fess| ne tronque pas le
+   peut prendre en compte qu'un texte allant jusqu'à sa limite de jetons. |Fess| ne tronque pas le
    texte soumis à l'embedding ; la partie au-delà de cette limite peut donc ne pas être reflétée
    dans le vecteur. Choisissez ``chunk_size`` d'après la limite d'entrée du modèle utilisé. Par
-   exemple, mesurée avec ``paraphrase-multilingual-MiniLM-L12-v2`` (128 tokens au maximum), la
+   exemple, mesurée avec ``paraphrase-multilingual-MiniLM-L12-v2`` (128 jetons au maximum), la
    partie reflétée dans le vecteur était d'environ 440 caractères en anglais et d'environ 210
    caractères en japonais (cela varie selon le texte). Avec ce modèle, la fin d'un chunk avec la
    valeur par défaut ``chunk_size=800`` n'est pas reflétée dans le vecteur.
@@ -323,10 +323,10 @@ Ceux-ci sont définis dans le même fichier ``system.properties`` que ci-dessus.
        défini, ce repli ne s'applique plus.
    * - ``content_chunker.embedding.opensearch.timeout``
      - ``60000``
-     - Délai d'expiration de la requête (ms)
+     - Délai d'attente de la requête (ms)
    * - ``content_chunker.embedding.opensearch.connect.timeout``
      - ``5000``
-     - Délai d'expiration de connexion (ms)
+     - Délai d'attente de connexion (ms)
    * - ``content_chunker.embedding.opensearch.retry.max``
      - ``3``
      - Nombre maximal de tentatives, première incluse, pour les erreurs transitoires (429, 5xx,
@@ -424,14 +424,18 @@ dimensions) :
 -----------------------
 
 ``app/WEB-INF/conf/system.properties`` (``/etc/fess/system.properties`` pour les paquets RPM/DEB,
-``/opt/fess/system.properties`` sous Docker ; tout ce qui suit va dans le même fichier) ::
+``/opt/fess/system.properties`` sous Docker ; tout ce qui suit va dans le même fichier) :
+
+::
 
     content_chunker.enabled=true
     content_chunker.embedding.name=opensearch
     content_chunker.embedding.dimension=384
     content_chunker.embedding.opensearch.model.id=<model_id>
 
-Si vous souhaitez également utiliser la recherche sémantique, ajoutez aussi ce qui suit ::
+Si vous souhaitez également utiliser la recherche sémantique, ajoutez aussi ce qui suit :
+
+::
 
     content_chunker.search.enabled=true
 
@@ -483,15 +487,15 @@ planifiée à ``0 13 * * *``).
 
 Activez cette tâche dans **Système > Planificateur**, puis exécutez-la une fois avec **Démarrer
 maintenant**. Ensuite, les documents non traités sont pris en charge selon la planification
-configurée (par défaut tous les jours à 13:00), indépendamment de la fin du crawl. Cette tâche
-n'étant pas chaînée à la tâche de crawl, si vous souhaitez que le traitement suive immédiatement
-un crawl, planifiez-la après l'heure de fin prévue de la tâche de crawl.
+configurée (par défaut tous les jours à 13:00), indépendamment de la fin de l'exploration. Cette tâche
+n'étant pas chaînée à la tâche d'exploration, si vous souhaitez que le traitement suive immédiatement
+une exploration, planifiez-la après l'heure de fin prévue de la tâche d'exploration.
 
 .. note::
 
    Dans un déploiement multi-nœuds, nous recommandons d'épingler cette tâche pour qu'elle
    s'exécute sur exactement un nœud. L'exécuter sur chaque nœud simultanément ne compromet pas
-   l'exactitude, mais chaque nœud traite et embed les mêmes documents de manière redondante, ce
+   l'exactitude, mais chaque nœud traite et vectorise les mêmes documents de manière redondante, ce
    qui multiplie la charge et le coût chez votre fournisseur d'embedding par le nombre de nœuds.
 
    L'épinglage nécessite **les deux** réglages suivants — l'un sans l'autre n'épingle pas la
@@ -535,7 +539,7 @@ Vous pouvez vérifier le résultat pour chaque document dans son champ ``content
      - Signification
    * - (champ absent)
      - Pas encore traité (sera pris en charge lors de la prochaine exécution de la tâche). Les
-       documents reviennent également à cet état après un nouveau crawl
+       documents reviennent également à cet état après une nouvelle exploration
    * - ``done``
      - Chunking et génération de vecteurs terminés
    * - ``chunked``
@@ -555,7 +559,9 @@ Vous pouvez vérifier le résultat pour chaque document dans son champ ``content
        ``true`` pour le retraiter
 
 Vous pouvez vérifier la répartition des statuts en interrogeant directement le moteur de
-recherche ::
+recherche :
+
+::
 
     curl -XPOST "http://localhost:9200/fess.search/_search" \
          -H "Content-Type: application/json" -d '
@@ -575,13 +581,15 @@ mais si presque tous les documents sont ``skipped``, soupçonnez une valeur erro
 .. warning::
 
    Corriger la configuration n'annule pas à lui seul ``skipped`` ni ``fail``. Un document
-   ``skipped`` n'est pas pris en charge lorsque la tâche est relancée (un document crawlé à
+   ``skipped`` n'est pas pris en charge lorsque la tâche est relancée (un document exploré à
    nouveau revient à l'état non traité), et un document ``fail`` n'est retraité que si
    ``content_chunker.job.retry_failed`` vaut ``true``. Par exemple, si la tâche a été exécutée
    avec un ``content_chunker.chunker.name`` erroné et que tous les documents sont devenus
    ``skipped``, corrigez le nom, supprimez ``content_chunk_status`` comme indiqué ci-dessous,
    puis relancez la tâche (le champ ``content`` d'un document ``skipped`` n'a pas été réécrit ;
-   il peut donc être traité tel quel) ::
+   il peut donc être traité tel quel) :
+
+   ::
 
        curl -XPOST "http://localhost:9200/fess.search/_update_by_query" \
             -H "Content-Type: application/json" -d '
@@ -648,7 +656,9 @@ résultats de la recherche sémantique les documents dont même le chunk le plus
 n'atteint pas cette valeur (le score d'un document étant celui de son meilleur chunk, la coupure
 s'applique au niveau du document et non du chunk). Utilisez ce réglage pour maîtriser le nombre
 de résultats lorsque des requêtes sans chevauchement de vocabulaire correspondent de manière trop
-large ::
+large :
+
+::
 
     content_chunker.search.min_score=0.4
 
@@ -669,7 +679,7 @@ Limitations
   plages sur ``timestamp`` / ``last_modified``, etc.) sont séparées du texte à vectoriser et
   appliquées à la recherche vectorielle sous forme de filtres. La requête est examinée **après**
   son assemblage : les opérations qui ajoutent de telles conditions en interne — la sélection
-  d'un label, le filtrage par facette, ou le type de fichier, le site et la plage de dates de la
+  d'une étiquette, le filtrage par facette, ou le type de fichier, le site et la plage de dates de la
   recherche avancée, y compris les conditions transmises via les paramètres ``ex_q`` et
   ``fields.*`` — exécutent donc toujours la recherche sémantique, restreinte par les mêmes
   conditions que la recherche par mots-clés.
@@ -727,7 +737,7 @@ recherche n'est générée — par exemple lorsque l'utilisateur demande le rés
 aucune sélection de chunks n'a lieu.
 
 Ainsi, même pour les documents longs, seules les parties pertinentes sont transmises au LLM, ce
-qui peut améliorer la précision des réponses et réduire l'utilisation de tokens. Pour les
+qui peut améliorer la précision des réponses et réduire l'utilisation de jetons. Pour les
 documents dont le ``content_chunk_status`` est ``chunked`` (les chunks existent, mais pas les
 vecteurs), la sélection des chunks s'appuie sur la correspondance de mots-clés (surlignage) au
 lieu du calcul de similarité. Les documents en ``skipped`` / ``fail`` ainsi que les documents non
@@ -802,8 +812,8 @@ suivantes sont donc requises.
    et l'utilisation disque des index double environ jusqu'à ce que vous le fassiez.
 4. Une fois seulement que vous avez confirmé que le remplacement des alias ci-dessus est terminé,
    activez et exécutez la tâche Content Chunk Vector Indexer sous **Système > Planificateur**
-   (inutile de relancer un crawl : la tâche lit ``content`` depuis le ``_source`` de l'index
-   existant pour le découper en chunks et l'embedder).
+   (inutile de relancer une exploration : la tâche lit ``content`` depuis le ``_source`` de l'index
+   existant pour le découper en chunks et en générer les embeddings).
 
 .. note::
 
@@ -818,7 +828,7 @@ Si vous utilisiez le plugin fess-webapp-semantic-search
 
 Le plugin ``fess-webapp-semantic-search``, qui fournissait la recherche sémantique dans |Fess|
 15.7 et versions antérieures, a été intégré au cœur en 15.8 et est désormais **inutile
-(obsolète)**. En plus des étapes décrites dans *Utilisateurs existants souhaitant activer la
+(déprécié)**. En plus des étapes décrites dans *Utilisateurs existants souhaitant activer la
 recherche vectorielle* ci-dessus, vous devez également effectuer ce qui suit.
 
 1. **Supprimer le plugin** : supprimez ``fess-webapp-semantic-search-*.jar`` de
@@ -838,14 +848,18 @@ recherche vectorielle* ci-dessus, vous devez également effectuer ce qui suit.
    *Utilisateurs existants souhaitant activer la recherche vectorielle*. Le nouvel index issu de
    la réindexation ne porte pas ce réglage : l'exécuter après coup n'aurait aucun effet. Repérez
    avec ``_cat/aliases`` l'index ``fess.<timestamp>`` vers lequel pointe ``fess.search``, et
-   ciblez l'index physique plutôt que l'alias ::
+   ciblez l'index physique plutôt que l'alias :
+
+   ::
 
        curl -XPUT "http://localhost:9200/fess.<timestamp>/_settings" \
             -H "Content-Type: application/json" -d '
        {"index": {"default_pipeline": "_none"}}'
 
    Détacher le réglage de l'index ne supprime pas le pipeline d'ingestion lui-même, qui reste
-   présent côté moteur de recherche. Supprimez-le si vous ne comptez plus l'utiliser ::
+   présent côté moteur de recherche. Supprimez-le si vous ne comptez plus l'utiliser :
+
+   ::
 
        curl -XDELETE "http://localhost:9200/_ingest/pipeline/<nom_du_pipeline>"
 
@@ -862,7 +876,9 @@ recherche vectorielle* ci-dessus, vous devez également effectuer ce qui suit.
    réindexation recopiant ``_source`` tel quel, ces anciens vecteurs sont bel et bien dupliqués
    dans le nouvel index, où ils continuent de consommer de l'espace disque via le mapping
    dynamique. Nous recommandons de les supprimer **avant** la réindexation (adaptez le nom du
-   champ si vous l'aviez modifié) ::
+   champ si vous l'aviez modifié) :
+
+   ::
 
        curl -XPOST "http://localhost:9200/fess.search/_update_by_query" \
             -H "Content-Type: application/json" -d '
@@ -886,7 +902,9 @@ Pour passer à un modèle d'embedding avec une dimension différente, suivez cet
    au moment de la réindexation, le nouveau mapping ne peut pas les accepter et les documents
    concernés ne sont pas copiés dans le nouvel index, sans que le traitement s'interrompe pour
    autant. |Fess| ne vérifiant que le statut HTTP de la réindexation, aucune erreur n'apparaît
-   dans l'interface d'administration alors même que des documents ont disparu ::
+   dans l'interface d'administration alors même que des documents ont disparu :
+
+   ::
 
        curl -XPOST "http://localhost:9200/fess.search/_update_by_query" \
             -H "Content-Type: application/json" -d '
@@ -902,7 +920,7 @@ Pour passer à un modèle d'embedding avec une dimension différente, suivez cet
       ``content`` sous la forme d'un tableau de chunks. Celui-ci sera reconcaténé puis redécoupé
       lors de la prochaine exécution de la tâche : si ``content_chunker.length.overlap`` est
       différent de 0, les parties chevauchantes se retrouveront comptées deux fois dans le
-      nouveau découpage. Si cela vous pose problème, relancez un crawl sur les documents
+      nouveau découpage. Si cela vous pose problème, relancez une exploration sur les documents
       concernés.
 
 2. Modifiez ``content_chunker.embedding.dimension`` et le réglage du modèle pour votre
@@ -977,8 +995,8 @@ La JVM enfant de la tâche d'indexation est démarrée avec ``jvm.chunk.options`
 ``content_chunker.job.max_documents_per_run`` est illimité par défaut, une seule exécution
 conserve tous les ID de documents en attente en mémoire. Un ID de document est un condensat
 SHA-512 (128 caractères) et occupe environ 200 octets dans le tas ; le traitement des chunks
-lui-même consomme en outre de 200 à 250 Mo. Le seuil réel se situe donc **au-delà de 1 à
-2 millions de documents** : augmentez alors la valeur de ``-Xmx`` dans ``jvm.chunk.options``, ou
+lui-même consomme en outre de 200 à 250 Mo. Pour un corpus de **plus de 1 à
+2 millions de documents**, augmentez donc la valeur de ``-Xmx`` dans ``jvm.chunk.options``, ou
 donnez une valeur finie à ``content_chunker.job.max_documents_per_run`` pour découper le
 traitement en plusieurs exécutions. ``jvm.chunk.options`` se redéfinit dans
 ``app/WEB-INF/classes/fess_config.properties`` (``/etc/fess/fess_config.properties`` pour les

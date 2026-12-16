@@ -42,7 +42,7 @@ Par défaut, vous pouvez effectuer une recherche en spécifiant les champs suiva
      - Date de dernière modification du document
      - Date
    * - timestamp
-     - Date et heure d'indexation du document (heure d'exécution du crawl si la date de dernière modification n'est pas disponible)
+     - Date et heure d'indexation du document (heure d'exécution de l'exploration si la date de dernière modification n'est pas disponible)
      - Date
    * - mimetype
      - Type MIME du document (exemple : ``text/html``)
@@ -60,7 +60,7 @@ Par défaut, vous pouvez effectuer une recherche en spécifiant les champs suiva
      - Code de langue du document (exemple : ``ja``, ``en``)
      - Mot-clé
    * - anchor
-     - URL de destination des liens extraits d'une page HTML (crawl Web uniquement)
+     - URL de destination des liens extraits d'une page HTML (exploration Web uniquement)
      - Mot-clé
    * - click_count
      - Nombre de clics sur le document
@@ -86,13 +86,13 @@ Table : Liste des champs disponibles
 Si aucun champ n'est spécifié, la recherche porte sur les champs title et content. Selon la configuration, il est également possible d'ajouter des champs supplémentaires à cibler pour la recherche.
 
 .. note::
-    Selon la cible du crawl, certains champs peuvent ne pas être renseignés. Par exemple, anchor n'est enregistré que lors d'un crawl Web. lang provient de l'attribut de langue du document HTML ou de la langue détectée dans le texte du document ; il n'est pas enregistré si aucune langue ne peut être détectée ou si la langue détectée ne figure pas dans ``supported.languages``. Par ailleurs, des champs tels que segment (identifiant de session représentant une exécution de crawl) ou doc_id (identifiant interne attribué par le système) peuvent également être spécifiés, mais ils ne sont pas utilisés dans le cadre d'une recherche normale.
+    Selon la cible de l'exploration, certains champs peuvent ne pas être renseignés. Par exemple, anchor n'est enregistré que lors d'une exploration Web. lang provient de l'attribut de langue du document HTML ou de la langue détectée dans le texte du document ; il n'est pas enregistré si aucune langue ne peut être détectée ou si la langue détectée ne figure pas dans ``supported.languages``. Par ailleurs, des champs tels que segment (identifiant de session représentant une exécution d'exploration) ou doc_id (identifiant interne attribué par le système) peuvent également être spécifiés, mais ils ne sont pas utilisés dans le cadre d'une recherche normale.
 
-owner et last_modifier sont enregistrés lors du crawl de serveurs de fichiers et autres. owner
-contient le nom de compte du propriétaire du fichier obtenu par les crawls SMB, système de fichiers
+owner et last_modifier sont enregistrés lors de l'exploration de serveurs de fichiers et autres. owner
+contient le nom de compte du propriétaire du fichier obtenu par les explorations SMB, système de fichiers
 et FTP (une valeur comme ``DOMAIN\alice`` devient ``alice``). last_modifier contient le dernier
 auteur extrait d'un document Office ou similaire, à défaut le propriétaire. Aucun owner n'est
-enregistré pour le HTML issu d'un crawl Web. Recherchez par exemple avec ``owner:alice`` ou
+enregistré pour le HTML issu d'une exploration Web. Recherchez par exemple avec ``owner:alice`` ou
 ``last_modifier:"Taro Yamada"``. Dans le thème fourni, la recherche avancée permet d'indiquer le
 propriétaire et le dernier modificateur. Les administrateurs peuvent activer ou désactiver ces
 champs avec ``crawler.document.file.owner.enabled`` et
@@ -130,8 +130,8 @@ Pour les champs dont la valeur contient « / », comme mimetype, filetype ou sit
 Pour la syntaxe de recherche associée, consultez également :doc:`Recherche avec caractères génériques <search-wildcard>`, :doc:`Recherche par plage <search-range>`, :doc:`Recherche avec tri <search-sort>` et :doc:`Caractères spéciaux <special-char>`.
 
 Voir aussi
-==========
+----------
 
-- :doc:`search-range`
-- :doc:`search-wildcard`
-- :doc:`special-char`
+- :doc:`search-range` - Recherche par plage
+- :doc:`search-wildcard` - Recherche avec caractères génériques
+- :doc:`special-char` - Caractères spéciaux et échappement

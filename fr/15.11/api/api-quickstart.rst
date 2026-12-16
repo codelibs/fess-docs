@@ -143,6 +143,7 @@ Configuration de la collection
 - Method: ``GET``
 - URL: ``http://localhost:8080/api/v2/search``
 - Query Parameters:
+
   - ``q`` : Mot-clé de recherche
   - ``num`` : Nombre de résultats (optionnel)
   - ``start`` : Position de départ (optionnel)
@@ -152,6 +153,7 @@ Configuration de la collection
 - Method: ``GET``
 - URL: ``http://localhost:8080/api/v2/suggest-words``
 - Query Parameters:
+
   - ``q`` : Chaîne de caractères saisie
 
 **API des étiquettes :**
@@ -269,15 +271,18 @@ Tableau de compatibilité des versions d'API
    * - Version de Fess
      - Version d'API
      - Notes
-   * - 15.x
+   * - 15.7 et ultérieures
      - v2
-     - Dernière version. Support de toutes les fonctionnalités
+     - Dernière version. Prise en charge de toutes les fonctionnalités
+   * - 15.0 - 15.6
+     - v1
+     - Remplacée par la v2 dans la version 15.7
    * - 14.x
      - v1
      - Ancienne API uniquement
    * - 13.x
      - v1
-     - Support des fonctionnalités de base
+     - Prise en charge des API de base
 
 .. note::
 
@@ -291,7 +296,7 @@ Dépannage
 L'API ne fonctionne pas
 ------------------------
 
-1. **Vérifier que |Fess| est en cours d'exécution**
+1. **Vérifier que** |Fess| **est en cours d'exécution**
 
    Vérifiez que http://localhost:8080/ est accessible.
 

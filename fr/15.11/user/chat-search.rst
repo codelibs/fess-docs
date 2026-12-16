@@ -27,7 +27,7 @@ conversation ordinaire.
 Exemples :
 
 - « Comment installer Fess ? »
-- « Comment crawler des fichiers ? »
+- « Comment explorer des fichiers ? »
 - « Que faire si les résultats de recherche ne s'affichent pas ? »
 
 Réponses tenant compte du contexte
@@ -109,7 +109,7 @@ Restreindre le périmètre de recherche
 -----------------------------------------
 
 Selon le thème utilisé, le bouton « Filtre » situé en haut de l'écran permet de restreindre le
-périmètre de recherche selon des critères tels que le label, le type de fichier, la date de mise à
+périmètre de recherche selon des critères tels que l'étiquette, le type de fichier, la date de mise à
 jour ou la taille. Cela est utile lorsque vous souhaitez interroger l'IA sur un sous-ensemble précis
 de documents.
 
@@ -149,8 +149,8 @@ Une question précise permet d'obtenir une réponse plus appropriée qu'une ques
      - Comment modifier les paramètres de mémoire de Fess ?
    * - J'ai une erreur
      - J'obtiens l'erreur « index introuvable » lors d'une recherche
-   * - À propos du crawl
-     - Comment configurer les exclusions lors du crawl d'un site web ?
+   * - À propos de l'exploration
+     - Comment configurer les exclusions lors de l'exploration d'un site web ?
 
 Fournir du contexte
 ------------------------
@@ -160,7 +160,7 @@ Indiquer la situation ou l'objectif permet d'obtenir des réponses plus adaptée
 Bons exemples :
 
 - « J'utilise Fess dans un environnement Docker. Comment changer l'emplacement de stockage des
-  logs ? »
+  journaux ? »
 - « C'est la première fois que j'utilise Fess. Que dois-je faire en premier ? »
 
 Poser des questions par étapes
@@ -168,7 +168,7 @@ Poser des questions par étapes
 
 Les problèmes complexes deviennent plus faciles à traiter lorsqu'on les aborde par étapes.
 
-1. « Fess peut-il crawler des partages de fichiers ? »
+1. « Fess peut-il explorer des partages de fichiers ? »
 2. « Comment se connecter via le protocole SMB ? »
 3. « Que faire pour un dossier partagé nécessitant une authentification ? »
 
@@ -262,7 +262,7 @@ Remarques importantes
 - l'historique de conversation est conservé temporairement en mémoire sur le serveur ; il est
   supprimé lors de l'expiration de la session, de l'exécution de « Nouvelle conversation » ou d'un
   redémarrage du serveur
-- comme pour la recherche classique, le contrôle d'accès par rôle (permission) et par label
+- comme pour la recherche classique, le contrôle d'accès par rôle (permission) et par étiquette
   s'applique : les documents non consultables par l'utilisateur ne peuvent pas servir de base à la
   réponse
 - selon la configuration du système, des journaux peuvent être enregistrés

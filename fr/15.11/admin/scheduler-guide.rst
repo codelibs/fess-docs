@@ -38,7 +38,7 @@ Cible
 :::::
 
 La cible peut être utilisée comme identifiant pour déterminer si la tâche doit être exécutée lors de l'exécution directe de commandes par lots, etc.
-Si vous n'exécutez pas de crawl par commande, spécifiez « all ».
+Si vous n'exécutez pas d'exploration par commande, spécifiez « all ».
 
 Planification
 :::::::::::::
@@ -47,7 +47,7 @@ Configure la planification.
 La tâche décrite dans le script sera exécutée selon la planification configurée ici.
 
 Le format de description est le format CRON et s'écrit sous la forme « minute heure jour mois jour_de_la_semaine ».
-Par exemple, « 0 12 \* \* 3 » exécutera la tâche tous les mercredis à 12:00 pm.
+Par exemple, « 0 12 \* \* 3 » exécutera la tâche tous les mercredis à 12:00.
 
 Méthode d'exécution
 :::::::::::::::::::
@@ -66,7 +66,7 @@ Script
 
 Décrit le contenu d'exécution de la tâche dans le langage spécifié dans la méthode d'exécution.
 
-Par exemple, si vous souhaitez exécuter uniquement trois configurations de crawl comme tâche de crawl, décrivez comme suit (en supposant que les ID des configurations de crawl Web sont 1 et 2 et que l'ID de la configuration de crawl du système de fichiers est 1).
+Par exemple, si vous souhaitez exécuter uniquement trois configurations d'exploration comme tâche d'exploration, décrivez comme suit (en supposant que les ID des configurations d'exploration Web sont 1 et 2 et que l'ID de la configuration d'exploration du système de fichiers est 1).
 
 ::
 
@@ -81,17 +81,17 @@ Par exemple, si vous souhaitez exécuter uniquement trois configurations de craw
 Journalisation
 ::::::::::::::
 
-L'activation enregistre dans le journal des tâches.
+Si cette option est activée, l'exécution est enregistrée dans le journal des tâches.
 
 Tâche du robot d'exploration
 :::::::::::::::::::::::::::::
 
-L'activation traite comme une tâche de crawl.
-En configurant job.max.crawler.processes dans fess_config.properties, vous pouvez empêcher le démarrage excessif du crawler.
-Par défaut, il n'y a aucune limite au nombre de démarrages du crawler.
+Si cette option est activée, la tâche est traitée comme une tâche d'exploration.
+En configurant job.max.crawler.processes dans fess_config.properties, vous pouvez empêcher le démarrage excessif du robot d'exploration.
+Par défaut, il n'y a aucune limite au nombre de démarrages du robot d'exploration.
 
-État
-::::
+Statut
+::::::
 
 Spécifie l'état actif/inactif de la tâche.
 Si désactivé, la tâche ne sera pas exécutée.
@@ -107,11 +107,11 @@ Suppression de configuration
 Cliquez sur le nom de la configuration dans la page de liste, puis cliquez sur le bouton Supprimer pour afficher la boîte de dialogue de confirmation.
 Cliquez sur le bouton Supprimer dans la boîte de dialogue pour supprimer la configuration.
 
-Méthode de crawl manuel
-=======================
+Méthode d'exploration manuelle
+==============================
 
 Cliquez sur « Default Crawler » dans « Planificateur », puis cliquez sur le bouton « Démarrer maintenant ».
-Pour arrêter le crawler, cliquez sur « Default Crawler », puis cliquez sur le bouton « Arrêter ».
+Pour arrêter le robot d'exploration, cliquez sur « Default Crawler », puis cliquez sur le bouton « Arrêter ».
 
 .. |image0| image:: ../../../resources/images/fr/15.11/admin/scheduler-1.png
 .. |image1| image:: ../../../resources/images/fr/15.11/admin/scheduler-2.png

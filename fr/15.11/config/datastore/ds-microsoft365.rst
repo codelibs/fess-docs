@@ -10,6 +10,12 @@ depuis les services Microsoft 365 (OneDrive, OneNote, Teams, SharePoint) et de l
 
 Cette fonctionnalité nécessite le plugin ``fess-ds-microsoft365``.
 
+.. note::
+
+   Le SharePoint ciblé par ce connecteur est SharePoint Online (Microsoft 365). Pour explorer un
+   déploiement SharePoint Server sur site (2013, 2016, 2019 ou Subscription Edition), utilisez
+   plutôt :doc:`ds-sharepoint`.
+
 Services pris en charge
 =======================
 
@@ -26,7 +32,7 @@ Prérequis
 1. L'installation du plugin est requise
 2. L'enregistrement de l'application Azure AD est nécessaire
 3. La configuration des permissions de l'API Microsoft Graph et le consentement administrateur sont requis
-4. Java 21 ou supérieur, Fess 15.2.0 ou supérieur
+4. Java 21 ou supérieur, |Fess| 15.2.0 ou supérieur
 
 Installation du plugin
 ----------------------
@@ -57,7 +63,7 @@ Après l'installation, redémarrez |Fess|.
 Configuration
 =============
 
-Configurez depuis l'interface d'administration via « Crawler » → « Data Store » → « Nouveau ».
+Configurez depuis l'interface d'administration via « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -163,8 +169,8 @@ Dans « Autorisations des API » :
 4. Ajoutez les permissions nécessaires (voir ci-dessous)
 5. Cliquez sur « Accorder un consentement d'administrateur »
 
-Permissions requises par Data Store
-=====================================
+Permissions requises par magasin de données
+===========================================
 
 OneDriveDataStore
 -----------------
@@ -328,7 +334,7 @@ Champs disponibles :
 - ``message.mentions`` - Informations sur les mentions
 - ``message.attachments`` - Informations sur les pièces jointes
 - ``message.replies`` - Messages de réponse
-- ``message.hosted_contents`` - Contenu inline (images, etc.)
+- ``message.hosted_contents`` - Contenu en ligne (images, etc.)
 - ``message.roles`` - Permissions d'accès
 
 Champs de premier niveau (définis uniquement pour les messages de canal) :
@@ -418,8 +424,8 @@ Champs disponibles :
 - ``page.promotion_state`` - État de promotion
 - ``page.roles`` - Permissions d'accès
 
-Paramètres supplémentaires par Data Store
-==========================================
+Paramètres supplémentaires par magasin de données
+=================================================
 
 OneDrive
 --------
@@ -509,8 +515,8 @@ SharePoint Pages
 Exemples d'utilisation
 =======================
 
-Crawl de tous les drives OneDrive
-----------------------------------
+Exploration de tous les drives OneDrive
+---------------------------------------
 
 Paramètres :
 
@@ -535,8 +541,8 @@ Script :
     url=file.web_url
     role=file.roles
 
-Crawl des messages Teams d'une équipe spécifique
--------------------------------------------------
+Exploration des messages Teams d'une équipe spécifique
+------------------------------------------------------
 
 Paramètres :
 
@@ -560,8 +566,8 @@ Script :
     url=message.web_url
     role=message.roles
 
-Crawl des listes SharePoint
-----------------------------
+Exploration des listes SharePoint
+---------------------------------
 
 Paramètres :
 
@@ -608,20 +614,20 @@ Erreur de limitation de débit API
 **Solution** :
 
 1. Réduire ``number_of_threads`` (définir à 1 ou 2)
-2. Augmenter l'intervalle de crawl
+2. Augmenter l'intervalle d'exploration
 3. Définir ``ignore_error=true`` pour continuer le traitement
 
 Impossible de récupérer les données
 -------------------------------------
 
-**Symptôme** : Le crawl réussit mais 0 documents
+**Symptôme** : L'exploration réussit mais aucun document n'est récupéré
 
 **Points à vérifier** :
 
 1. Vérifier si les données cibles existent
 2. Vérifier si les permissions API sont correctement configurées
-3. Vérifier les paramètres du crawler de drive utilisateur/groupe
-4. Vérifier les messages d'erreur dans les logs
+3. Vérifier les paramètres du robot d'exploration de drive utilisateur/groupe
+4. Vérifier les messages d'erreur dans les journaux
 
 Comment vérifier l'ID de site SharePoint
 ------------------------------------------
@@ -639,21 +645,22 @@ Ou avec l'API Microsoft Graph :
 
     GET https://graph.microsoft.com/v1.0/sites/contoso.sharepoint.com:/sites/yoursite
 
-Crawl de données volumineuses
--------------------------------
+Exploration de données volumineuses
+-----------------------------------
 
 **Solution** :
 
-1. Diviser en plusieurs data stores (par site, par drive, etc.)
+1. Diviser en plusieurs magasins de données (par site, par drive, etc.)
 2. Répartir la charge avec les paramètres de planification
 3. Ajuster ``number_of_threads`` pour le traitement parallèle
-4. Crawler uniquement des dossiers/sites spécifiques
+4. Explorer uniquement des dossiers/sites spécifiques
 
 Informations de référence
 ===========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs Data Store
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
+- :doc:`ds-sharepoint` - Connecteur SharePoint Server (version sur site)
 - :doc:`ds-gsuite` - Connecteur Google Workspace
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration Data Store
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - `Microsoft Graph API <https://docs.microsoft.com/en-us/graph/>`_
 - `Azure AD App Registration <https://docs.microsoft.com/en-us/azure/active-directory/develop/>`_

@@ -1,17 +1,17 @@
-==================================
+=======================================
 Configuration de la limitation de débit
-==================================
+=======================================
 
 Aperçu
-====
+======
 
 |Fess| dispose d'une fonctionnalité de limitation de débit pour maintenir la stabilité et les performances du système.
 Cette fonctionnalité protège le système contre les requêtes excessives et permet une allocation équitable des ressources.
 
 La limitation de débit s'applique dans les situations suivantes :
 
-- Toutes les requêtes HTTP, y compris l'API de recherche, l'API de mode de recherche IA et les pages d'administration (``RateLimitFilter``)
-- Requêtes du crawler (contrôlées par la configuration du crawl)
+- Toutes les requêtes HTTP, y compris l'API de recherche, l'API de mode de recherche IA (``RateLimitFilter``)
+- Requêtes du robot d'exploration (contrôlées par la configuration de l'exploration)
 
 Limitation de débit des requêtes HTTP
 ======================================
@@ -20,33 +20,33 @@ Vous pouvez limiter le nombre de requêtes HTTP vers |Fess| par adresse IP.
 Cette limitation s'applique à toutes les requêtes HTTP, y compris l'API de recherche, l'API de mode de recherche IA, les pages d'administration, etc.
 
 Configuration
-----
+-------------
 
 ``app/WEB-INF/classes/fess_config.properties`` :
 
 ::
 
-    # Activer la limitation de debit (defaut: false)
+    # Activer la limitation de débit (défaut : false)
     rate.limit.enabled=true
 
-    # Nombre maximum de requetes par fenetre par adresse IP (defaut: 100)
+    # Nombre maximum de requêtes par fenêtre (défaut : 100)
     rate.limit.requests.per.window=100
 
-    # Taille de la fenetre de limitation de debit (millisecondes) (defaut: 60000)
+    # Taille de la fenêtre (millisecondes) (défaut : 60000)
     rate.limit.window.ms=60000
 
 Comportement
-----
+------------
 
 - Les requêtes dépassant la limite de débit retournent HTTP 429 (Too Many Requests)
 - Les requêtes provenant d'IP bloquées pour dépassement de la limite ou figurant dans la liste de blocage retournent HTTP 403 (Forbidden)
 - Le corps de la réponse est du JSON (429 : ``{"error":"rate_limit_exceeded",...,"retry_after":60}`` ; 403 : ``{"error":"ip_blocked",...}``). La réponse 429 comporte l'en-tête ``Retry-After``
 - Les limites sont appliquées par adresse IP
-- Pour chaque IP, la fenêtre commence au premier requête et le compteur est réinitialisé après l'expiration de la période de la fenêtre (méthode de fenêtre fixe)
+- Pour chaque IP, la fenêtre commence à la première requête et le compteur est réinitialisé après l'expiration de la période de la fenêtre (méthode de fenêtre fixe)
 - Le dépassement de la limite entraîne le blocage de l'IP pendant la durée ``rate.limit.block.duration.ms``
 
 Limitation de débit du mode de recherche IA
-====================
+===========================================
 
 La fonctionnalité de mode de recherche IA dispose d'une limitation de débit pour contrôler les coûts de l'API LLM et la consommation de ressources.
 Le mode de recherche IA est soumis à la limitation de débit des requêtes HTTP décrite ci-dessus, et dispose également de paramètres de limitation de débit spécifiques au mode de recherche IA.
@@ -57,33 +57,33 @@ Pour la configuration spécifique de la limitation de débit du mode de recherch
    La limitation de débit du mode de recherche IA s'applique séparément de la limitation de débit côté fournisseur LLM.
    Configurez en tenant compte des deux limites.
 
-Limitation de débit du crawler
-======================
+Limitation de débit du robot d'exploration
+==========================================
 
-Vous pouvez configurer l'intervalle entre les requêtes pour éviter que le crawler ne surcharge les sites cibles.
+Vous pouvez configurer l'intervalle entre les requêtes pour éviter que le robot d'exploration ne surcharge les sites cibles.
 
-Configuration du crawl Web
----------------
+Configuration de l'exploration Web
+----------------------------------
 
-Configurez les éléments suivants dans l'écran d'administration "Crawler" -> "Web" :
+Configurez les éléments suivants dans l'écran d'administration, sous « Robot d'exploration » → « Web » :
 
 - **Intervalle de requêtes** : Temps d'attente entre les requêtes (millisecondes)
-- **Nombre de threads** : Nombre de threads de crawl parallèles
+- **Nombre de threads** : Nombre de threads d'exploration parallèles
 
 Configuration recommandée :
 
 ::
 
-    # Sites generaux
+    # Sites généraux
     intervalTime=1000
     numOfThread=1
 
-    # Sites a grande echelle (avec autorisation)
+    # Sites à grande échelle (avec autorisation)
     intervalTime=500
     numOfThread=3
 
 Respect de robots.txt
-----------------
+---------------------
 
 |Fess| respecte par défaut la directive Crawl-delay de robots.txt.
 
@@ -99,12 +99,12 @@ En le définissant sur ``true``, le traitement de robots.txt, y compris Crawl-de
 
 ::
 
-    # Ignorer robots.txt (defaut : false)
+    # Ignorer robots.txt (défaut : false)
     crawler.ignore.robots.txt=false
 
 Crawl-delay s'applique par origine et est plafonné à 60 secondes. Il espace les URL, pas les
-requêtes : lors d'un crawl incrémental, le HEAD et le GET d'une même URL partent donc l'un après
-l'autre. L'intervalle d'une configuration de crawl agit toujours séparément, comme attente avant
+requêtes : lors d'une exploration incrémentale, le HEAD et le GET d'une même URL partent donc l'un après
+l'autre. L'intervalle d'une configuration d'exploration agit toujours séparément, comme attente avant
 l'URL suivante.
 
 robots.txt est interprété selon la RFC 9309. Entre ``Allow:`` et ``Disallow:``, la règle
@@ -124,7 +124,7 @@ Depuis la version 15.10, |Fess| respecte aussi les lignes ``Request-rate`` et ``
 - ``20/1h`` : vingt pages par heure
 - ``100/15 m`` : cent pages toutes les 15 minutes
 
-|Fess| convertit le débit en intervalle entre deux URL (``1/10`` vaut 10 secondes, ``5/1m`` vaut 12 secondes) et, pour chaque origine, attend avant l'URL suivante le plus long des intervalles de Crawl-delay et de Request-rate. La limite de 60 secondes s'applique aussi à cette attente : un débit plus lent, comme ``1/1h``, est ramené à 60 secondes. Request-rate espace les URL ; ce n'est pas un budget de rafale. Comme pour Crawl-delay, la première URL d'une origine n'est pas espacée, car robots.txt est lu pendant qu'elle est récupérée, et lors d'un crawl incrémental le HEAD et le GET d'une même URL partent l'un après l'autre.
+|Fess| convertit le débit en intervalle entre deux URL (``1/10`` vaut 10 secondes, ``5/1m`` vaut 12 secondes) et, pour chaque origine, attend avant l'URL suivante le plus long des intervalles de Crawl-delay et de Request-rate. La limite de 60 secondes s'applique aussi à cette attente : un débit plus lent, comme ``1/1h``, est ramené à 60 secondes. Request-rate espace les URL ; ce n'est pas un budget de rafale. Comme pour Crawl-delay, la première URL d'une origine n'est pas espacée, car robots.txt est lu pendant qu'elle est récupérée, et lors d'une exploration incrémentale le HEAD et le GET d'une même URL partent l'un après l'autre.
 
 Une plage horaire peut suivre le débit. Le débit ne s'applique alors que pendant cette plage ; en dehors, Request-rate n'impose aucune limite (Crawl-delay continue de s'appliquer) :
 
@@ -145,9 +145,9 @@ Visit-time
     User-agent: *
     Visit-time: 02:00-06:00
 
-|Fess| n'attend pas l'ouverture de la plage, car cela immobiliserait un thread de crawl pendant des heures. Une URL de cette origine retirée de la file en dehors de la plage est ignorée, comme une URL interdite par ``Disallow:`` : elle est journalisée au niveau INFO une fois par origine, elle n'est pas remise dans la file (elle n'est pas réessayée plus tard dans le même crawl) et elle n'est pas comptée comme un échec. Le crawl doit donc démarrer dans la plage. Une URL de départ retirée de la file avant l'ouverture de la plage est perdue pour ce crawl, même si le crawl tourne encore quand la plage s'ouvre. Une ligne Visit-time mal formée est ignorée, ce qui équivaut à aucune restriction.
+|Fess| n'attend pas l'ouverture de la plage, car cela immobiliserait un thread d'exploration pendant des heures. Une URL de cette origine retirée de la file en dehors de la plage est ignorée, comme une URL interdite par ``Disallow:`` : elle est journalisée au niveau INFO une fois par origine, elle n'est pas remise dans la file (elle n'est pas réessayée plus tard dans la même exploration) et elle n'est pas comptée comme un échec. L'exploration doit donc démarrer dans la plage. Une URL de départ retirée de la file avant l'ouverture de la plage est perdue pour cette exploration, même si l'exploration tourne encore quand la plage s'ouvre. Une ligne Visit-time mal formée est ignorée, ce qui équivaut à aucune restriction.
 
-Si la tâche de crawl d'un site qui déclare Visit-time ne s'exécute jamais dans la plage, le site n'est pas crawlé et ses documents déjà indexés ne sont pas actualisés. Avec le réglage par défaut « Supprimer les anciens documents » (``day.for.cleanup``, 3 jours), ils expirent environ 3 jours après le dernier crawl qui les a atteints, comme lorsqu'un site est indisponible. Planifiez la tâche de crawl dans la plage.
+Si la tâche d'exploration d'un site qui déclare Visit-time ne s'exécute jamais dans la plage, le site n'est pas exploré et ses documents déjà indexés ne sont pas actualisés. Avec le réglage par défaut « Supprimer les anciens documents » (``day.for.cleanup``, 3 jours), ils expirent environ 3 jours après la dernière exploration qui les a atteints, comme lorsqu'un site est indisponible. Planifiez la tâche d'exploration dans la plage.
 
 Attente après les réponses 429/503
 ----------------------------------
@@ -161,22 +161,22 @@ l'en-tête ``Retry-After`` s'il est présent, sinon une attente exponentielle qu
 Quand robots.txt ne peut pas être récupéré
 ------------------------------------------
 
-Quand la récupération de robots.txt échoue avec un 5xx, un 429 ou un délai dépassé, les URL de cette
+Quand la récupération de robots.txt échoue avec un 5xx, un 429 ou un délai d'attente dépassé, les URL de cette
 origine sont remises dans la file jusqu'à la fin de l'attente. Si trois nouvelles tentatives
-échouent après le premier échec, aucune URL de cette origine n'est crawlée jusqu'à la fin du crawl,
+échouent après le premier échec, aucune URL de cette origine n'est explorée jusqu'à la fin de l'exploration,
 et un seul WARN est écrit dans ``fess-crawler.log``. Jusqu'à la version 15.8, un robots.txt
 impossible à récupérer valait « tout autoriser ». Pour retrouver ce comportement, indiquez ceci dans
-les « Paramètres de configuration » de la configuration de crawl web :
+les « Paramètres de configuration » de la configuration d'exploration web :
 
 ::
 
     client.robotsTxtAllowOnUnavailable=true
 
 Pour désactiver entièrement le traitement de robots.txt, utilisez ``client.robotsTxtEnabled=false``
-(par configuration de crawl) ou ``crawler.ignore.robots.txt=true``.
+(par configuration d'exploration) ou ``crawler.ignore.robots.txt=true``.
 
 Liste complète des propriétés de limitation de débit
-======================
+====================================================
 
 Toutes les propriétés configurables dans ``app/WEB-INF/classes/fess_config.properties``.
 
@@ -234,10 +234,10 @@ La limite par utilisateur (``theme.api.login.rate.limit.per.user.per.minute``) e
 Voir :doc:`../api/api-auth` pour plus de détails.
 
 Configuration avancée de limitation de débit
-====================
+============================================
 
 Limitation de débit personnalisée
-------------------
+---------------------------------
 
 Pour appliquer des limites différentes selon des conditions spécifiques,
 une implémentation de composant personnalisé est nécessaire.
@@ -248,24 +248,24 @@ une implémentation de composant personnalisé est nécessaire.
     public class CustomRateLimitHelper extends RateLimitHelper {
         @Override
         public boolean allowRequest(String ip) {
-            // Logique personnalisee
+            // Logique personnalisée
         }
     }
 
 Configuration d'exclusion
-========
+=========================
 
 Vous pouvez exclure certaines adresses IP de la limitation de débit ou les bloquer.
 
 ::
 
-    # IP en liste blanche (exclues de la limitation de debit, separees par des virgules)
+    # IP en liste blanche (exclues de la limitation de débit, séparées par des virgules)
     rate.limit.whitelist.ips=127.0.0.1,::1,192.168.1.100
 
-    # IP bloquees (toujours bloquees, separees par des virgules)
+    # IP bloquées (toujours bloquées, séparées par des virgules)
     rate.limit.blocked.ips=203.0.113.50
 
-    # IP de proxies de confiance (separees par des virgules)
+    # IP de proxies de confiance (séparées par des virgules)
     rate.limit.trusted.proxies=127.0.0.1,::1
 
 .. note::
@@ -279,26 +279,26 @@ Vous pouvez exclure certaines adresses IP de la limitation de débit ou les bloq
    ligne, celle envoyée par le client, était lue.
 
 Surveillance et alertes
-==============
+=======================
 
 Configuration pour surveiller l'état de la limitation de débit :
 
-Sortie de logs
---------
+Sortie des journaux
+-------------------
 
-Lorsque la limitation de débit est appliquée, elle est enregistrée dans les logs :
+Lorsque la limitation de débit est appliquée, elle est enregistrée dans les journaux :
 
 ::
 
     <Logger name="org.codelibs.fess.helper.RateLimitHelper" level="INFO"/>
 
-Le message est enregistré au niveau INFO ; il n'est donc pas écrit avec le niveau de log par défaut (``warn``). Ajoutez le ``Logger`` ci-dessus à ``log4j2.xml`` (emplacement : voir :doc:`admin-logging`) ou définissez ``FESS_LOG_LEVEL`` à ``info``.
+Le message est enregistré au niveau INFO ; il n'est donc pas écrit avec le niveau de journalisation par défaut (``warn``). Ajoutez le ``Logger`` ci-dessus à ``log4j2.xml`` (emplacement : voir :doc:`admin-logging`) ou définissez ``FESS_LOG_LEVEL`` à ``info``.
 
 Dépannage
 ======================
 
 Les requêtes légitimes sont bloquées
---------------------------------
+------------------------------------
 
 **Cause** : Les valeurs limites sont trop strictes
 
@@ -309,7 +309,7 @@ Les requêtes légitimes sont bloquées
 3. Ajuster la taille de la fenêtre (``rate.limit.window.ms``)
 
 La limitation de débit ne fonctionne pas
---------------------
+----------------------------------------
 
 **Cause** : La configuration n'est pas correctement appliquée
 
@@ -320,7 +320,7 @@ La limitation de débit ne fonctionne pas
 3. Vérifier si |Fess| a été redémarré
 
 Impact sur les performances
-----------------------
+---------------------------
 
 Si la vérification de la limitation de débit affecte les performances :
 
@@ -328,8 +328,8 @@ Si la vérification de la limitation de débit affecte les performances :
 2. Désactiver la limitation de débit (``rate.limit.enabled=false``)
 
 Informations de référence
-========
+=========================
 
 - :doc:`rag-chat` - Configuration de la fonctionnalité de mode de recherche IA
-- :doc:`../admin/webconfig-guide` - Guide de configuration du crawl Web
+- :doc:`../admin/webconfig-guide` - Guide de configuration de l'exploration Web
 - :doc:`../api/api-overview` - Aperçu des API

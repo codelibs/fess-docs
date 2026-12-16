@@ -21,15 +21,15 @@ Prérequis
 
 1. L'installation du plugin est requise
 2. Un compte développeur Dropbox et la création d'une application sont nécessaires
-3. L'obtention d'un token d'accès est requise
+3. L'obtention d'un jeton d'accès est requise
 
 Installation du plugin
 ----------------------
 
-Installez depuis l'interface d'administration sous « Système » → « Plugins » :
+Installez depuis l'interface d'administration sous « Système » → « Plugin » :
 
-1. Téléchargez ``fess-ds-dropbox-X.X.X.jar`` depuis Maven Central
-2. Uploadez et installez depuis l'interface de gestion des plugins
+1. Téléchargez ``fess-ds-dropbox-X.X.X.jar`` depuis le `dépôt CodeLibs <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-dropbox/>`__ (à partir de la 15.8.0, il n'est plus sur Maven Central)
+2. Téléversez et installez depuis l'interface de gestion des plugins
 3. Redémarrez |Fess|
 
 Ou consultez :doc:`../../admin/plugin-guide` pour plus de détails.
@@ -37,7 +37,7 @@ Ou consultez :doc:`../../admin/plugin-guide` pour plus de détails.
 Méthode de configuration
 ========================
 
-Configurez depuis l'interface d'administration : « Crawler » → « DataStore » → « Nouveau ».
+Configurez depuis l'interface d'administration : « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -50,9 +50,9 @@ Configuration de base
      - Exemple de configuration
    * - Nom
      - Company Dropbox
-   * - Nom du handler
+   * - Nom du gestionnaire
      - DropboxDataStore ou DropboxPaperDataStore
-   * - Actif
+   * - Activé
      - Oui
 
 Configuration des paramètres
@@ -75,13 +75,13 @@ Liste des paramètres
      - Description
    * - ``access_token``
      - Oui
-     - Token d'accès Dropbox (généré dans App Console)
+     - Jeton d'accès Dropbox (généré dans App Console)
    * - ``basic_plan``
      - Non
      - ``true`` pour les comptes individuels, ``false`` pour les comptes d'équipe (défaut : ``false``)
    * - ``proxy_host``
      - Non
-     - Nom d'hôte du proxy HTTP par lequel passer pour se connecter à Dropbox. S'il n'est pas défini, Dropbox est accédé directement. Les paramètres de proxy de la JVM (comme ``-Dhttps.proxyHost``) ne sont pas utilisés car le SDK Dropbox les ignore ; définissez donc ce paramètre dans un environnement qui n'accède à l'extérieur que par un proxy. Il s'applique aux magasins de données Dropbox et Dropbox Paper. Il n'existe pas de paramètre pour l'authentification auprès du proxy
+     - Nom d'hôte du proxy HTTP par lequel passer pour se connecter à Dropbox. S'il n'est pas défini, Dropbox est contacté directement. Les paramètres de proxy de la JVM (comme ``-Dhttps.proxyHost``) ne sont pas utilisés car le SDK Dropbox les ignore ; définissez donc ce paramètre dans un environnement qui n'accède à l'extérieur que par un proxy. Il s'applique aux magasins de données Dropbox et Dropbox Paper. Il n'existe pas de paramètre pour l'authentification auprès du proxy
    * - ``proxy_port``
      - Si ``proxy_host`` est défini
      - Port du proxy HTTP. Si ``proxy_host`` est défini et que cette valeur est absente ou n'est pas un nombre, le magasin de données échoue avec une erreur
@@ -161,7 +161,7 @@ Champs disponibles :
    * - ``file.server_modified``
      - Date de dernière modification côté serveur
    * - ``file.roles``
-     - Autorisations d'accès au fichier
+     - Permissions d'accès au fichier
    * - ``file.id``
      - Identifiant du fichier Dropbox
    * - ``file.path_lower``
@@ -169,7 +169,7 @@ Champs disponibles :
    * - ``file.parent_shared_folder_id``
      - ID du dossier partagé parent
    * - ``file.content_hash``
-     - Hash du contenu
+     - Hachage du contenu
    * - ``file.rev``
      - Révision du fichier
 
@@ -206,18 +206,18 @@ Champs disponibles :
    * - ``paper.owner``
      - Propriétaire du document Paper
    * - ``paper.roles``
-     - Autorisations d'accès au document
+     - Permissions d'accès au document
    * - ``paper.revision``
      - Révision du document Paper
 
 Configuration de l'authentification Dropbox
 ============================================
 
-Type de compte et token d'accès
+Type de compte et jeton d'accès
 ---------------------------------
 
 Ce connecteur bascule entre deux modes de fonctionnement via le paramètre ``basic_plan``.
-Le type d'application et de token d'accès à créer diffère selon le mode ; vérifiez ce point en premier.
+Le type d'application et de jeton d'accès à créer diffère selon le mode ; vérifiez ce point en premier.
 
 .. list-table::
    :header-rows: 1
@@ -228,16 +228,16 @@ Le type d'application et de token d'accès à créer diffère selon le mode ; v�
      - Description
    * - Compte d'équipe (défaut)
      - ``false``
-     - Pour les comptes Dropbox Business (équipe). Un token d'accès disposant des droits d'administrateur d'équipe est requis ; il explore les fichiers des membres de l'équipe et les dossiers d'équipe de manière transversale.
+     - Pour les comptes Dropbox Business (équipe). Un jeton d'accès disposant des droits d'administrateur d'équipe est requis ; il explore les fichiers des membres de l'équipe et les dossiers d'équipe de manière transversale.
    * - Compte individuel
      - ``true``
-     - Pour les comptes personnels (hors équipe). Utilise un token d'accès étendu standard et explore directement les fichiers du compte.
+     - Pour les comptes individuels (hors équipe). Utilise un jeton d'accès standard avec portées (scopes) et explore directement les fichiers du compte.
 
 .. note::
    Par défaut (``basic_plan=false``), le connecteur utilise les API de gestion d'équipe (liste des membres, accès aux fichiers par membre, dossiers d'équipe) ;
-   un compte Dropbox Business et un token disposant des droits d'administrateur d'équipe sont donc obligatoires. Si vous utilisez un compte individuel, définissez impérativement ``basic_plan=true``.
+   un compte Dropbox Business et un jeton disposant des droits d'administrateur d'équipe sont donc obligatoires. Si vous utilisez un compte individuel, définissez impérativement ``basic_plan=true``.
 
-Procédure d'obtention du token d'accès
+Procédure d'obtention du jeton d'accès
 ---------------------------------------
 
 1. Créer une application dans Dropbox App Console
@@ -261,31 +261,31 @@ Dans l'onglet « Permissions », sélectionnez les permissions nécessaires :
 - ``files.content.read`` - Lecture du contenu des fichiers et des documents Paper
 - ``sharing.read`` - Lecture des informations de partage
 
-**Permissions supplémentaires requises pour les comptes d'équipe (``basic_plan=false``)** :
+**Permissions supplémentaires requises pour les comptes d'équipe** (``basic_plan=false``) :
 
 - ``members.read`` - Lecture de la liste des membres de l'équipe
 - Permissions d'accès aux données d'équipe / espaces d'équipe (nécessaires pour explorer les fichiers par membre et les dossiers d'équipe)
 
 .. note::
    En mode compte d'équipe, le connecteur accède à chaque membre et dossier d'équipe en tant qu'administrateur d'équipe.
-   Activez les permissions liées à l'équipe ci-dessus dans l'onglet Permissions, puis générez un token d'administrateur d'équipe.
+   Activez les permissions liées à l'équipe ci-dessus dans l'onglet Permissions, puis générez un jeton d'administrateur d'équipe.
 
-3. Génération du token d'accès
+3. Génération du jeton d'accès
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Dans l'onglet « Settings » :
 
 1. Faites défiler jusqu'à la section « Generated access token »
 2. Cliquez sur le bouton « Generate »
-3. Copiez le token généré (ce token ne s'affiche qu'une seule fois)
+3. Copiez le jeton généré (ce jeton ne s'affiche qu'une seule fois)
 
 .. warning::
-   Conservez le token d'accès en sécurité. Ce token permet d'accéder à votre compte Dropbox.
+   Conservez le jeton d'accès en lieu sûr. Ce jeton permet d'accéder à votre compte Dropbox.
 
-4. Configuration du token
+4. Configuration du jeton
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Configurez le token obtenu dans les paramètres :
+Configurez le jeton obtenu dans les paramètres :
 
 ::
 
@@ -396,7 +396,7 @@ Pour n'indexer que certains types MIME, spécifiez dans le paramètre ``supporte
 les expressions régulières des types MIME autorisés, séparées par des virgules.
 
 .. note::
-   Les scripts de datastore évaluent chaque ligne comme une expression indépendante sous la forme ``champ=expression``.
+   Les scripts de magasin de données évaluent chaque ligne comme une expression indépendante sous la forme ``champ=expression``.
    Il n'est donc pas possible d'affecter plusieurs champs à l'intérieur d'un bloc ``if`` multiligne.
    Le filtrage par type MIME doit être réalisé via le paramètre ``supported_mimetypes``, et non dans le script.
 
@@ -429,15 +429,15 @@ Erreur d'authentification
 
 **Points à vérifier** :
 
-1. Vérifiez que le token d'accès est correctement copié
-2. Vérifiez que le token n'a pas expiré (utilisez un token longue durée)
+1. Vérifiez que le jeton d'accès est correctement copié
+2. Vérifiez que le jeton n'a pas expiré (utilisez un jeton longue durée)
 3. Vérifiez que les permissions nécessaires sont accordées dans Dropbox App Console
 4. Vérifiez que l'application n'est pas désactivée
 
 Impossible de récupérer les fichiers
 --------------------------------------
 
-**Symptôme** : L'exploration réussit mais 0 fichier
+**Symptôme** : L'exploration réussit mais aucun fichier n'est récupéré
 
 **Points à vérifier** :
 
@@ -463,7 +463,7 @@ Erreur de limitation de débit API
 
 1. Configurez ``readInterval`` pour espacer le traitement de chaque fichier
 2. Réduisez ``number_of_threads`` pour diminuer le nombre de requêtes simultanées
-3. Divisez le datastore en plusieurs parties (par dossier, etc.) et décalez les horaires d'exécution
+3. Divisez le magasin de données en plusieurs parties (par dossier, etc.) et décalez les horaires d'exécution
 
 .. note::
    ``basic_plan`` est un paramètre qui bascule entre le type de compte (équipe/individuel) et n'a pas d'effet sur la gestion des limites de débit. Configurez-le correctement selon votre compte.
@@ -475,18 +475,18 @@ Impossible de récupérer les documents Paper
 
 **Points à vérifier** :
 
-1. Vérifiez que le nom du handler est ``DropboxPaperDataStore``
+1. Vérifiez que le nom du gestionnaire est ``DropboxPaperDataStore``
 2. Vérifiez que ``files.content.read`` est inclus dans les permissions
 3. Vérifiez que des documents Paper existent réellement
 
 En cas de grand nombre de fichiers
 ------------------------------------
 
-**Symptôme** : L'exploration prend du temps ou expire
+**Symptôme** : L'exploration prend du temps ou dépasse le délai d'attente
 
 **Solution** :
 
-1. Divisez les datastores en plusieurs parties (par dossier, etc.)
+1. Divisez les magasins de données en plusieurs parties (par dossier, etc.)
 2. Répartissez la charge avec les paramètres de planification
 3. Pour le plan Basic, faites attention aux limites de débit API
 
@@ -496,7 +496,7 @@ Permissions et contrôle d'accès
 Reflet des permissions de partage Dropbox
 ------------------------------------------
 
-Les paramètres de partage Dropbox peuvent être reflétés dans les permissions Fess :
+Les paramètres de partage Dropbox peuvent être reflétés dans les permissions de |Fess| :
 
 Paramètres :
 
@@ -522,9 +522,9 @@ Script :
 Informations de référence
 ==========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs DataStore
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
 - :doc:`ds-box` - Connecteur Box
 - :doc:`ds-gsuite` - Connecteur Google Workspace
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - `Dropbox Developers <https://www.dropbox.com/developers>`_
 - `Dropbox API Documentation <https://www.dropbox.com/developers/documentation>`_

@@ -1,12 +1,12 @@
 ==========================
-API FailureUrl
+FailureUrl API
 ==========================
 
 Vue d'ensemble
 ==============
 
-L'API FailureUrl permet de gérer les URLs en échec lors du crawl de |Fess|.
-Vous pouvez obtenir la liste des URLs ayant provoqué une erreur pendant le crawl, les consulter individuellement, les supprimer, etc.
+L'API FailureUrl permet de gérer les URLs en échec lors de l'exploration de |Fess|.
+Vous pouvez obtenir la liste des URLs ayant provoqué une erreur pendant l'exploration, les consulter individuellement, les supprimer, etc.
 
 URL de base
 ===========
@@ -15,8 +15,8 @@ URL de base
 
     /api/admin/failureurl
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -66,11 +66,11 @@ Paramètres
    * - ``page``
      - Integer
      - Non
-     - Numéro de page (commence à 1, défaut : 1)
+     - Numéro de page (commence à 1, par défaut : 1)
    * - ``url``
      - String
      - Non
-     - Filtre par URL (les caractères génériques ``*`` ``?`` sont supportés)
+     - Filtre par URL (les caractères génériques ``*`` ``?`` sont pris en charge)
    * - ``error_count_min``
      - Integer
      - Non
@@ -82,7 +82,7 @@ Paramètres
    * - ``error_name``
      - String
      - Non
-     - Filtre par nom d'erreur (correspondance avec caractères génériques sur le nom de classe complet stocké ; ``*`` ``?`` supportés)
+     - Filtre par nom d'erreur (correspondance avec caractères génériques sur le nom de classe complet stocké ; ``*`` ``?`` pris en charge)
 
 Ces paramètres sont indiqués dans le corps JSON de la requête (par exemple ``{"size": 50, "page": 1}``). Les valeurs indiquées dans la chaîne de requête de l'URL (par exemple ``?size=50``) sont ignorées ; si elles ne figurent pas dans le corps, les 25 premiers éléments sont donc toujours retournés.
 
@@ -153,7 +153,7 @@ Champs de la réponse
    * - ``http_status_code``
      - Statut HTTP (valeur numérique sous forme de chaîne ; URL ``http`` / ``https`` uniquement)
    * - ``config_id``
-     - ID de la configuration de crawl
+     - ID de la configuration d'exploration
 
 .. note::
 
@@ -161,7 +161,7 @@ Champs de la réponse
 
 .. note::
 
-   ``content_length``, ``mime_type`` et ``http_status_code`` ne figurent que si le crawler les connaissait ; sinon le champ est omis. Voir :doc:`../../admin/failureurl-guide` pour les échecs concernés.
+   ``content_length``, ``mime_type`` et ``http_status_code`` ne figurent dans la réponse que si le robot d'exploration a pu les déterminer ; sinon, le champ est omis. Pour les échecs enregistrés, voir :doc:`../../admin/failureurl-guide`.
 
 Obtention d'une URL en échec
 ============================
@@ -241,7 +241,7 @@ Réponse
 Types d'erreurs
 ===============
 
-``error_name`` contient le nom de classe complet de l'exception survenue pendant le crawl, tel qu'il a été capturé. Il ne s'agit pas d'une énumération fixe ; tout nom de classe peut apparaître selon l'exception levée. Voici quelques exemples représentatifs.
+``error_name`` contient le nom de classe complet de l'exception survenue pendant l'exploration, stocké tel quel. Il ne s'agit pas d'une énumération fixe ; tout nom de classe peut apparaître selon l'exception levée. Voici quelques exemples représentatifs.
 
 .. list-table::
    :header-rows: 1
@@ -282,7 +282,7 @@ Filtrage par nombre d'erreurs
 
 .. code-block:: bash
 
-    # Obtenir uniquement les URLs ayant echoue 3 fois ou plus
+    # Obtenir uniquement les URLs ayant échoué 3 fois ou plus
     curl -X GET "http://localhost:8080/api/admin/failureurl/logs" \
          -H "Authorization: Bearer YOUR_TOKEN" \
          -H "Content-Type: application/json" \
@@ -293,7 +293,7 @@ Filtrage par nom d'erreur
 
 .. code-block:: bash
 
-    # error_name contient le nom de classe complet ; specifier avec un caractere generique
+    # error_name contient le nom de classe complet ; spécifiez-le avec un caractère générique
     curl -X GET "http://localhost:8080/api/admin/failureurl/logs" \
          -H "Authorization: Bearer YOUR_TOKEN" \
          -H "Content-Type: application/json" \
@@ -339,6 +339,6 @@ Informations complémentaires
 ============================
 
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
-- :doc:`api-admin-crawlinginfo` - API des informations de crawl
+- :doc:`api-admin-crawlinginfo` - API des informations d'exploration
 - :doc:`api-admin-joblog` - API des journaux de tâches
 - :doc:`../../admin/failureurl-guide` - Guide de gestion des URLs en échec

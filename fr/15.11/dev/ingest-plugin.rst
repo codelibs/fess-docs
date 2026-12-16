@@ -7,7 +7,7 @@ Vue d'ensemble
 
 Les plugins Ingest fournissent une fonctionnalité de traitement et de
 transformation des données juste avant que les documents ne soient
-enregistrés dans l'index. Chaque document récupéré lors du crawl passe
+enregistrés dans l'index. Chaque document récupéré lors de l'exploration passe
 par les Ingester enregistrés avant d'être envoyé à l'index.
 
 Cas d'utilisation
@@ -25,7 +25,7 @@ Classe Ingester
 
 La fonctionnalité Ingest s'implémente en héritant de la classe abstraite
 ``org.codelibs.fess.ingest.Ingester``. ``Ingester`` fournit des méthodes
-``process`` appelées selon le type de crawl et l'étape de traitement.
+``process`` appelées selon le type d'exploration et l'étape de traitement.
 Les implémentations par défaut renvoient toutes le ``target`` reçu tel
 quel (elles ne font rien), il suffit donc de ne surcharger que les
 méthodes nécessaires.
@@ -33,24 +33,24 @@ méthodes nécessaires.
 - ``protected Map<String, Object> process(Map<String, Object> target)``
 
   Point de délégation commun aux deux méthodes basées sur ``Map``. En la
-  surchargeant, elle s'applique aux documents du crawl de datastore ainsi
-  qu'à ceux du crawl Web/fichier (lors de l'enregistrement dans l'index).
+  surchargeant, elle s'applique aux documents de l'exploration de magasin de données ainsi
+  qu'à ceux de l'exploration Web/fichier (lors de l'enregistrement dans l'index).
   Pour de nombreux cas d'usage, surcharger uniquement cette méthode
   suffit.
 
 - ``public Map<String, Object> process(Map<String, Object> target, DataStoreParams params)``
 
-  Appelée lors du crawl de datastore. Par défaut, elle délègue à
+  Appelée lors de l'exploration de magasin de données. Par défaut, elle délègue à
   ``process(target)``.
 
 - ``public Map<String, Object> process(Map<String, Object> target, AccessResult<String> accessResult)``
 
-  Appelée lors de l'enregistrement dans l'index pour le crawl Web/fichier.
+  Appelée lors de l'enregistrement dans l'index pour l'exploration Web/fichier.
   Par défaut, elle délègue à ``process(target)``.
 
 - ``public ResultData process(ResultData target, ResponseData responseData)``
 
-  Appelée lors du traitement de la réponse pour le crawl Web/fichier
+  Appelée lors du traitement de la réponse pour l'exploration Web/fichier
   (avant l'enregistrement du résultat d'accès). Par défaut, elle renvoie
   ``target`` tel quel.
 
@@ -147,12 +147,12 @@ Les Ingester sont appelés par ordre croissant de ``priority``, juste
 avant que le document traité ne soit envoyé à l'index, aux emplacements
 suivants :
 
-- **Crawl de datastore** : ``process(Map, DataStoreParams)`` est
+- **Exploration de magasin de données** : ``process(Map, DataStoreParams)`` est
   appelée juste avant l'envoi du document.
-- **Crawl Web/fichier (traitement de la réponse)** :
+- **Exploration Web/fichier (traitement de la réponse)** :
   ``process(ResultData, ResponseData)`` est appelée avant
-  l'enregistrement du résultat du crawl.
-- **Crawl Web/fichier (enregistrement dans l'index)** :
+  l'enregistrement du résultat de l'exploration.
+- **Exploration Web/fichier (enregistrement dans l'index)** :
   ``process(Map, AccessResult)`` est appelée juste avant l'envoi du
   document.
 
@@ -163,8 +163,8 @@ d'avertissement est journalisé et le traitement se poursuit
 .. note::
 
     Comme les Ingester sont enregistrés dans l'environnement
-    d'exécution du crawler (``ingestFactory``), ils fonctionnent dans
-    le cadre du traitement de crawl.
+    d'exécution du robot d'exploration (``ingestFactory``), ils fonctionnent dans
+    le cadre du traitement d'exploration.
 
 Implémentations de référence
 =============================

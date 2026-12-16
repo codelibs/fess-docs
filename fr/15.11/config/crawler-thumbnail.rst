@@ -256,14 +256,14 @@ Les options suivantes peuvent être configurées dans ``app/WEB-INF/classes/fess
     thumbnail.system.monitor.interval=60
 
 .. note::
-   Les propriétés suivantes sont configurées dans l'interface d'administration sous « Paramètres généraux » ou dans ``system.properties``, et non dans ``fess_config.properties``.
+   Les propriétés suivantes sont configurées dans l'interface d'administration sous « Configuration générale » ou dans ``system.properties``, et non dans ``fess_config.properties``.
 
 ::
 
-    # Délai d'expiration de l'exécution de commande (millisecondes)
+    # Délai d'attente de l'exécution de commande (millisecondes)
     thumbnail.command.timeout=30000
 
-    # Délai de destruction du processus (millisecondes)
+    # Délai d'attente de destruction du processus (millisecondes)
     thumbnail.command.destroy.timeout=5000
 
 Script generate-thumbnail
@@ -385,12 +385,12 @@ La profondeur de l'arborescence dépend donc de la longueur de l'identifiant du 
         └── _7/
             └── <identifiant du document>.png
 
-Désactivation du travail de vignettes
-=====================================
+Désactivation de la tâche de vignettes
+======================================
 
-Pour désactiver le travail de vignettes, configurez ce qui suit :
+Pour désactiver la tâche de vignettes, configurez ce qui suit :
 
-1. Dans l'interface d'administration, allez dans Système > Général, décochez « Affichage des vignettes », et cliquez sur le bouton « Mettre à jour ».
+1. Dans l'interface d'administration, allez dans Système > Général, décochez « Afficher la miniature », et cliquez sur le bouton « Mettre à jour ».
 2. Définissez ``thumbnail.crawler.enabled`` sur ``false`` dans ``app/WEB-INF/classes/fess_config.properties`` ou ``/etc/fess/fess_config.properties`` (la valeur par défaut est ``true``).
 
 ::
@@ -418,7 +418,7 @@ Les vignettes ne sont pas générées
     # Vérifier pdftoppm (pour PDF)
     which pdftoppm
 
-2. **Vérifier les logs**
+2. **Vérifier les journaux**
 
 ::
 

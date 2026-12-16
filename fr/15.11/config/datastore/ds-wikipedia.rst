@@ -39,19 +39,19 @@ Prérequis
 
 1. L'installation du plugin est requise
 2. Le fichier de dump doit être accessible, sous forme d'URL HTTP(S) ou de chemin sur le serveur |Fess|
-3. Du temps pour le crawl : le dump d'une grande Wikipedia représente plusieurs gigaoctets. Essayez d'abord une configuration avec ``limit``
+3. Du temps pour l'exploration : le dump d'une grande Wikipedia représente plusieurs gigaoctets. Essayez d'abord une configuration avec ``limit``
 
 Installation du plugin
 ----------------------
 
-Installez depuis l'interface d'administration via "Système" -> "Plugins", ou exécutez ``bin/fess-setup install plugin fess-ds-wikipedia``
+Installez depuis l'interface d'administration via « Système » → « Plugin », ou exécutez ``bin/fess-setup install plugin fess-ds-wikipedia``
 puis redémarrez |Fess|.
 Consultez :doc:`../../admin/plugin-guide` pour plus de détails.
 
 Configuration
 =============
 
-Configurez depuis l'interface d'administration via "Crawler" -> "Data Store" -> "Nouveau".
+Configurez depuis l'interface d'administration via « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -100,7 +100,7 @@ Liste des paramètres
      - S'arrêter après ce nombre de pages. ``0`` signifie aucune limite (par défaut : ``0``). Utile pour essayer une configuration sur un petit nombre de pages
    * - ``user_agent``
      - Non
-     - En-tête User-Agent envoyé lors du téléchargement du dump. S'il n'est pas indiqué, le nom de User-Agent du crawler |Fess| est utilisé
+     - En-tête User-Agent envoyé lors du téléchargement du dump. S'il n'est pas indiqué, le nom de User-Agent du robot d'exploration |Fess| est utilisé
    * - ``max_digest_length``
      - Non
      - Longueur maximale de ``digest``, en caractères (par défaut : ``100``)
@@ -140,7 +140,7 @@ Par exemple, pour lire tous les fragments de l'index de contenu de Wikipedia en 
 .. note::
 
    Wikimedia supprime les anciennes dates du serveur. Cherchez une date existante dans le listing de
-   ``https://dumps.wikimedia.org/other/cirrus_search_index/`` avant de configurer le crawl.
+   ``https://dumps.wikimedia.org/other/cirrus_search_index/`` avant de configurer l'exploration.
 
 Configuration du script
 -----------------------
@@ -248,7 +248,7 @@ Les projets frères comme Wikiquote (``jawikiquote-...``) ne sont volontairement
 .. warning::
 
    Lorsque le nom du dump ne correspond pas, ``host``, ``site`` et ``url`` ne sont pas définis, et ``url`` conserve la valeur du paramètre ``url``,
-   c'est-à-dire l'emplacement du dump. Si le script utilise ``url`` tel quel, toutes les pages obtiennent la même URL et l'ensemble du crawl se retrouve en un seul document dans l'index,
+   c'est-à-dire l'emplacement du dump. Si le script utilise ``url`` tel quel, toutes les pages obtiennent la même URL et l'ensemble de l'exploration se retrouve en un seul document dans l'index,
    sans aucune erreur.
    Pour un dump renommé ou un autre projet Wikimedia, construisez l'URL dans le script, comme le fait l'exemple ci-dessus, par exemple
    ``url="https://ja.wikiquote.org/wiki/" + encodedTitle``.
@@ -350,8 +350,8 @@ Un seul document est indexé
 
 Voir « Valeurs déduites de l'emplacement du dump ». Vérifiez que le script définit ``url`` pour chaque page.
 
-Le crawl est trop long
-----------------------
+L'exploration est trop longue
+-----------------------------
 
 1. Commencez avec ``limit`` pour confirmer la configuration
 2. Utilisez ``source=cirrus``, ou ``text_extractor=regex`` pour un dump XML
@@ -372,8 +372,8 @@ Le dump ne peut pas être lu
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs Data Store
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration Data Store
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - :doc:`../../admin/plugin-guide` - Guide de gestion des plugins
 - `Wikimedia Downloads <https://dumps.wikimedia.org/>`_
 - `CirrusSearch index dumps <https://dumps.wikimedia.org/other/cirrus_search_index/>`_

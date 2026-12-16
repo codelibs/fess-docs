@@ -2,8 +2,9 @@ Guide utilisateur |Fess|
 ========================
 
 Comment écrire des requêtes dans |Fess| : AND, OR et NOT, recherche
-par champ et par étiquette, tri, jokers, plages, boost, recherche
-floue, recherche de proximité et recherche géographique.
+par champ et par étiquette, tri, caractères génériques, plages, boost,
+recherche floue, recherche de proximité et recherche par
+géolocalisation.
 
 .. toctree::
    :maxdepth: 2

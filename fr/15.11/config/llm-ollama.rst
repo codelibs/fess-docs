@@ -17,8 +17,8 @@ Caractéristiques principales
 
 - **Exécution locale** : Les données ne sont pas envoyées à l'extérieur, garantissant la confidentialité
 - **Modèles variés** : Prise en charge de nombreux modèles dont Llama, Mistral, Gemma, CodeLlama
-- **Efficacité des coûts** : Pas de coût API (seulement les coûts matériels)
-- **Personnalisation** : Possibilité d'utiliser des modèles affinés indépendamment
+- **Maîtrise des coûts** : Pas de coût API (seulement les coûts matériels)
+- **Personnalisation** : Possibilité d'utiliser vos propres modèles affinés (fine-tuning)
 
 Modèles pris en charge
 -----------------------
@@ -105,7 +105,7 @@ Les configurations LLM sont réparties dans plusieurs fichiers de configuration.
 Configuration minimale
 ------------------------
 
-``system.properties``\ (configurable également via Administration > Système > Général) :
+``system.properties`` (configurable également via Administration > Système > Général) :
 
 ::
 
@@ -131,7 +131,7 @@ Configuration minimale
 Configuration recommandée (environnement de production)
 -----------------------------------------------------------
 
-``system.properties``\ (configurable également via Administration > Système > Général) :
+``system.properties`` (configurable également via Administration > Système > Général) :
 
 ::
 
@@ -151,7 +151,7 @@ Configuration recommandée (environnement de production)
     # Configuration du modèle (utiliser un grand modèle)
     rag.llm.ollama.model=llama3.3:70b
 
-    # Configuration du timeout (augmenté pour les grands modèles)
+    # Configuration du délai d'attente (augmenté pour les grands modèles)
     rag.llm.ollama.timeout=120000
 
     # Contrôle du nombre de requêtes simultanées
@@ -176,10 +176,10 @@ Tous les éléments de configuration disponibles pour le client Ollama. Tous, sa
      - Nom du modèle à utiliser (modèle déjà téléchargé dans Ollama)
      - ``gemma4:e4b``
    * - ``rag.llm.ollama.timeout``
-     - Délai d'expiration de la réponse (lecture, millisecondes). Une requête qui atteint ce délai n'est pas retentée (voir « Nouvelles tentatives »)
+     - Délai d'attente de la réponse (lecture, millisecondes). Une requête qui atteint ce délai n'est pas retentée (voir « Nouvelles tentatives »)
      - ``60000``
    * - ``rag.llm.ollama.availability.check.interval``
-     - Intervalle de vérification de disponibilité (secondes). Une valeur inférieure ou égale à ``0`` désactive la vérification périodique de disponibilité
+     - Intervalle de vérification de disponibilité (secondes). Une valeur inférieure ou égale à ``0`` est ignorée et la valeur par défaut est utilisée (la vérification ne peut pas être désactivée avec cette propriété)
      - ``60``
    * - ``rag.llm.ollama.max.concurrent.requests``
      - Nombre maximal de requêtes simultanées
@@ -191,7 +191,7 @@ Tous les éléments de configuration disponibles pour le client Ollama. Tous, sa
      - Délai d'attente pour l'acquisition d'un permis de contrôle de concurrence (millisecondes)
      - ``30000``
    * - ``rag.llm.ollama.connect.timeout``
-     - Délai d'expiration de la connexion TCP (millisecondes). Peut être spécifié séparément de ``rag.llm.ollama.timeout``
+     - Délai d'attente de la connexion TCP (millisecondes). Peut être spécifié séparément de ``rag.llm.ollama.timeout``
      - ``5000``
    * - ``rag.llm.ollama.retry.max``
      - Nombre maximal de tentatives par requête vers Ollama, première tentative comprise (voir « Nouvelles tentatives »)
@@ -250,7 +250,7 @@ Avant la deuxième tentative, le client attend ``rag.llm.ollama.retry.base.delay
 
 Les échecs suivants ne sont pas retentés :
 
-- Un délai d'expiration de la réponse : Ollama a accepté la requête mais n'a pas répondu dans le délai ``rag.llm.ollama.timeout``. Une nouvelle tentative ne ferait qu'attendre à nouveau tout le délai
+- Un dépassement du délai d'attente de la réponse : Ollama a accepté la requête mais n'a pas répondu dans le délai ``rag.llm.ollama.timeout``. Une nouvelle tentative ne ferait qu'attendre à nouveau tout le délai
 - Tout autre code d'erreur HTTP, par exemple ``400`` ou ``404``
 - Une erreur signalée par Ollama à l'intérieur d'une réponse en streaming
 
@@ -259,11 +259,11 @@ Avec les valeurs par défaut (``retry.max`` ``3``, ``retry.base.delay.ms`` ``200
 - Environ 6 secondes lorsque la connexion est refusée (3 tentatives)
 - Environ 21 secondes lorsque chaque tentative de connexion expire (3 × 5 secondes plus les attentes)
 - Environ 6 secondes plus le temps que met Ollama à renvoyer chaque erreur, pour un code HTTP retenté (3 tentatives)
-- 60 secondes pour un délai d'expiration de la réponse (1 tentative)
+- 60 secondes en cas de dépassement du délai d'attente de la réponse (1 tentative)
 
-Ces limites s'appliquent à chaque requête vers Ollama. Une question en mode de recherche IA envoie plusieurs requêtes, par exemple pour la détermination de l'intention et pour la génération de la réponse, chacune avec ses propres tentatives et son propre délai d'expiration.
+Ces limites s'appliquent à chaque requête vers Ollama. Une question en mode de recherche IA envoie plusieurs requêtes, par exemple pour la détermination de l'intention et pour la génération de la réponse, chacune avec ses propres tentatives et son propre délai d'attente.
 
-Si un modèle répond lentement, par exemple parce qu'il est encore en cours de chargement pour sa première requête, augmentez ``rag.llm.ollama.timeout`` comme dans « Configuration recommandée (environnement de production) ». Augmenter ``rag.llm.ollama.retry.max`` n'aide pas, car un délai d'expiration de la réponse n'est pas retenté.
+Si un modèle répond lentement, par exemple parce qu'il est encore en cours de chargement pour sa première requête, augmentez ``rag.llm.ollama.timeout`` comme dans « Configuration recommandée (environnement de production) ». Augmenter ``rag.llm.ollama.retry.max`` n'aide pas, car un dépassement du délai d'attente de la réponse n'est pas retenté.
 
 Le client d'embeddings Ollama de la recherche sémantique (``content_chunker.embedding.name=ollama``) procède de la même manière. Ses paramètres sont ``content_chunker.embedding.ollama.timeout``, ``content_chunker.embedding.ollama.retry.max`` et ``content_chunker.embedding.ollama.retry.base.delay.ms`` dans ``system.properties``, avec les mêmes valeurs par défaut (voir :doc:`search-semantic`).
 
@@ -276,7 +276,7 @@ La configuration s'effectue dans ``fess_config.properties``.
 Les paramètres suivants peuvent être définis par type de prompt :
 
 - ``rag.llm.ollama.{promptType}.temperature`` - Température lors de la génération
-- ``rag.llm.ollama.{promptType}.max.tokens`` - Nombre maximal de tokens (mappé sur ``num_predict`` de l'API Ollama)
+- ``rag.llm.ollama.{promptType}.max.tokens`` - Nombre maximal de jetons (mappé sur ``num_predict`` de l'API Ollama)
 - ``rag.llm.ollama.{promptType}.context.max.chars`` - Nombre maximal de caractères du contexte
 - ``rag.llm.ollama.{promptType}.thinking.budget`` - Budget de réflexion (contrôle de la réflexion sous forme booléenne ; voir « Prise en charge des modèles de réflexion »)
 - ``rag.llm.ollama.{promptType}.thinking.level`` - Niveau de réflexion (chaîne de caractères ``high`` / ``medium`` / ``low`` ; voir « Prise en charge des modèles de réflexion »)
@@ -377,12 +377,14 @@ Chaque type de prompt dispose de valeurs par défaut codées en dur, appliquées
      - ``0``
      - ``6000``
 
-Exemple de configuration::
+Exemple de configuration :
+
+::
 
     # Définir la température lors de la génération de réponse
     rag.llm.ollama.answer.temperature=0.7
 
-    # Définir le nombre maximal de tokens lors de la génération de résumé
+    # Définir le nombre maximal de jetons lors de la génération de résumé
     rag.llm.ollama.summary.max.tokens=2048
 
     # Définir le nombre maximal de caractères du contexte lors de la détermination de l'intention
@@ -415,7 +417,7 @@ Le repli via ``default`` s'applique non seulement à ``top.p`` / ``top.k`` / ``n
      - Valeur de repli de la température de génération. Peut être remplacée par type de prompt avec ``rag.llm.ollama.{promptType}.temperature``
      - (non défini)
    * - ``rag.llm.ollama.default.max.tokens``
-     - Valeur de repli du nombre maximal de tokens. Peut être remplacée par type de prompt avec ``rag.llm.ollama.{promptType}.max.tokens``
+     - Valeur de repli du nombre maximal de jetons. Peut être remplacée par type de prompt avec ``rag.llm.ollama.{promptType}.max.tokens``
      - (non défini)
    * - ``rag.llm.ollama.default.thinking.budget``
      - Valeur de repli du budget de réflexion. Peut être remplacée par type de prompt avec ``rag.llm.ollama.{promptType}.thinking.budget``
@@ -427,7 +429,9 @@ Le repli via ``default`` s'applique non seulement à ``top.p`` / ``top.k`` / ``n
      - Options globales transmises directement à l'API Ollama. Le suffixe est utilisé comme nom d'option (exemple : ``rag.llm.ollama.options.repeat_penalty=1.1``). Les valeurs sont automatiquement converties en Integer, Double, Boolean ou String
      - (non défini)
 
-Exemple de configuration::
+Exemple de configuration :
+
+::
 
     # Échantillonnage Top-P par défaut (commun à tous les types de prompt)
     rag.llm.ollama.default.top.p=0.9
@@ -459,10 +463,10 @@ Le budget de réflexion se configure par type de prompt dans ``fess_config.prope
     # Configuration du budget de réflexion lors de la génération de résumé
     rag.llm.ollama.summary.thinking.budget=1024
 
-La configuration du budget de réflexion permet de contrôler le nombre de tokens alloués à l'étape de « réflexion » du modèle avant la génération de la réponse.
+La configuration du budget de réflexion permet de contrôler le nombre de jetons alloués à l'étape de « réflexion » du modèle avant la génération de la réponse.
 
 .. note::
-   Avec Ollama, le budget de réflexion est converti en indicateur booléen (``think: true`` si la valeur est supérieure à 0, ``think: false`` si elle vaut 0). Le contrôle fin par nombre de tokens n'est pas disponible en raison des contraintes de l'API Ollama.
+   Avec Ollama, le budget de réflexion est converti en indicateur booléen (``think: true`` si la valeur est supérieure à 0, ``think: false`` si elle vaut 0). Le contrôle fin par nombre de jetons n'est pas disponible en raison des contraintes de l'API Ollama.
 
 Niveau de réflexion (thinking level)
 ----------------------------------------
@@ -535,7 +539,7 @@ Points importants :
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` permet au script de démarrage de récupérer automatiquement le JAR du plugin et de le placer dans ``app/WEB-INF/plugin/`` (adaptez la version à votre installation de |Fess|)
 - ``-Dfess.config.rag.chat.enabled=true`` active le mode de recherche IA
 - ``-Dfess.config.rag.llm.ollama.api.url=...`` spécifie l'URL du serveur Ollama (dans le réseau Docker Compose, elle est résolue via le nom de service, par exemple ``ollama01``)
-- Le fournisseur LLM (``rag.llm.name``) ayant ``ollama`` comme valeur par défaut, aucune spécification explicite n'est nécessaire si Ollama est le seul fournisseur utilisé. Pour basculer depuis un autre fournisseur, ajoutez ``-Dfess.system.rag.llm.name=ollama`` dans ``FESS_JAVA_OPTS``, ou configurez-le après le démarrage dans la section RAG de la page « Système > Général » de la console d'administration
+- Le fournisseur LLM (``rag.llm.name``) ayant ``ollama`` comme valeur par défaut, aucune spécification explicite n'est nécessaire si Ollama est le seul fournisseur utilisé. Pour basculer depuis un autre fournisseur, ajoutez ``-Dfess.system.rag.llm.name=ollama`` dans ``FESS_JAVA_OPTS``, ou configurez-le après le démarrage sous Administration > Système > Général (section « Recherche IA »)
 - Le bloc ``deploy.resources.reservations.devices`` sert à l'utilisation du GPU. Si vous n'utilisez pas de GPU (exécution en CPU uniquement), supprimez ce bloc
 
 .. note::
@@ -634,11 +638,15 @@ Erreur de connexion
 
 **Points à vérifier** :
 
-1. Vérifier qu'Ollama fonctionne::
+1. Vérifier qu'Ollama fonctionne :
+
+   ::
 
     curl http://localhost:11434/api/tags
 
-2. Vérifier que le modèle est téléchargé::
+2. Vérifier que le modèle est téléchargé :
+
+   ::
 
     ollama list
 
@@ -653,23 +661,29 @@ Modèle introuvable
 
 **Solution** :
 
-1. Vérifier que le nom du modèle est exact (le tag ``:latest`` peut être requis)::
+1. Vérifier que le nom du modèle est exact (le tag ``:latest`` peut être requis) :
+
+   ::
 
     # Vérifier la liste des modèles
     ollama list
 
-2. Télécharger le modèle nécessaire::
+2. Télécharger le modèle nécessaire :
+
+   ::
 
     ollama pull gemma4:e4b
 
-Délai d'expiration
+Délai d'attente
 ------------------------
 
-**Symptôme** : La requête expire (timeout)
+**Symptôme** : La requête expire (délai d'attente)
 
 **Solution** :
 
-1. Augmenter le délai d'expiration::
+1. Augmenter le délai d'attente :
+
+   ::
 
     rag.llm.ollama.timeout=120000
 
@@ -678,7 +692,7 @@ Délai d'expiration
 Configuration du débogage
 ------------------------------
 
-Pour investiguer un problème, ajustez le niveau de log de |Fess| afin d'afficher des journaux détaillés liés à Ollama.
+Pour investiguer un problème, ajustez le niveau de journalisation de |Fess| afin d'afficher des journaux détaillés liés à Ollama.
 
 ``app/WEB-INF/classes/log4j2.xml`` :
 

@@ -23,8 +23,8 @@ URL de base
 L'accès à cette API nécessite un jeton d'accès disposant de la permission ``Radmin-api``.
 Pour plus de détails sur l'authentification, consultez :doc:`api-admin-overview`.
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -47,7 +47,7 @@ Requête
 
     GET /api/admin/stats
 
-Cet endpoint n'accepte pas de paramètres de requête.
+Ce point de terminaison n'accepte pas de paramètres de requête.
 
 Réponse
 -------
@@ -271,7 +271,7 @@ Informations sur l'état de santé du cluster du moteur de recherche (OpenSearch
    * - ``unassigned_shards``
      - Nombre de shards non assignés.
    * - ``delayed_unassigned_shards``
-     - Nombre de shards non assignés avec délai.
+     - Nombre de shards non assignés dont l'assignation est différée.
    * - ``number_of_pending_tasks``
      - Nombre de tâches en attente.
    * - ``number_of_in_flight_fetch``

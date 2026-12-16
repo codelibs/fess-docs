@@ -23,11 +23,15 @@ Vérification de l'installation de Java
 
 Ouvrez l'invite de commandes ou PowerShell et vérifiez la version de Java avec la commande suivante.
 
-Invite de commandes ::
+Invite de commandes :
+
+::
 
     C:\> java -version
 
-PowerShell ::
+PowerShell :
+
+::
 
     PS C:\> java -version
 
@@ -40,7 +44,9 @@ Configuration des variables d'environnement
 
    Configurez le répertoire d'installation de Java comme ``JAVA_HOME``.
 
-   Exemple ::
+   Exemple :
+
+   ::
 
        JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21.0.1.12-hotspot
 
@@ -92,7 +98,9 @@ Téléchargement d'OpenSearch
 
 2. Décompressez le fichier ZIP téléchargé dans un répertoire arbitraire.
 
-   Exemple ::
+   Exemple :
+
+   ::
 
        C:\opensearch-3.10.1
 
@@ -156,7 +164,9 @@ Ouvrez ``config\opensearch.yml`` avec un éditeur de texte et ajoutez les param�
 
 .. tip::
 
-   Autres paramètres recommandés ::
+   Autres paramètres recommandés :
+
+   ::
 
        cluster.name: fess-cluster
        node.name: fess-node-1
@@ -178,7 +188,9 @@ Téléchargement de Fess
 
 2. Décompressez le fichier ZIP téléchargé dans un répertoire arbitraire.
 
-   Exemple ::
+   Exemple :
+
+   ::
 
        C:\fess-15.11.0
 
@@ -198,7 +210,9 @@ s'exécute sur un autre hôte, ou lorsque ``opensearch\`` contient plus d'un Ope
 Ouvrez ``bin\fess.in.bat`` avec un éditeur de texte.
 Vers la fin de ce fichier, les paramètres de connexion à un cluster OpenSearch externe sont préparés à l'avance sous forme de lignes commentées.
 
-Avant modification (état par défaut) ::
+Avant modification (état par défaut) :
+
+::
 
     REM External opensearch cluster
     REM set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.search_engine.http_address=http://localhost:9200
@@ -206,7 +220,9 @@ Avant modification (état par défaut) ::
 
 Supprimez le préfixe ``REM`` en début des 2 dernières lignes pour décommenter, puis modifiez la valeur de ``fess.dictionary.path`` avec le chemin de synchronisation de configuration d'OpenSearch.
 
-Après modification ::
+Après modification :
+
+::
 
     REM External opensearch cluster
     set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.search_engine.http_address=http://localhost:9200
@@ -218,7 +234,7 @@ Après modification ::
    - Si ``configsync.config_path`` est le répertoire ``config\dictionary`` de cet OpenSearch, comme l'écrit ``bin\fess-setup``, ``fess.dictionary.path`` peut être à la place le chemin relatif ``dictionary/``, qu'OpenSearch résout par rapport à son répertoire de configuration.
    - Si vous exécutez OpenSearch sur un autre hôte, modifiez le nom d'hôte ou l'adresse IP de ``fess.search_engine.http_address`` avec la valeur appropriée.
    - Utilisez ``/`` comme séparateur de chemin. |Fess| insère le chemin dans les paramètres de l'index, où un ``\`` est perdu : un chemin écrit avec ``\`` n'est donc pas trouvé.
-   - Ne pas ajouter de nouvelles lignes ``set FESS_JAVA_OPTS=...`` ; décommentez et éditez les lignes existantes. La spécification dupliquée d'une même option peut provoquer un comportement inattendu.
+   - N'ajoutez pas de nouvelles lignes ``set FESS_JAVA_OPTS=...`` ; décommentez et modifiez les lignes existantes. Spécifier la même option en double peut provoquer un comportement inattendu.
 
 .. tip::
 
@@ -229,7 +245,9 @@ Vérification de l'installation
 
 Vérifiez que les fichiers de configuration ont été correctement modifiés.
 
-Invite de commandes ::
+Invite de commandes :
+
+::
 
     C:\> findstr "fess.search_engine.http_address" C:\fess-15.11.0\bin\fess.in.bat
     C:\> findstr "fess.dictionary.path" C:\fess-15.11.0\bin\fess.in.bat
@@ -256,7 +274,9 @@ Enregistrement du service |Fess|
 
 Ouvrez l'invite de commandes **avec des privilèges d'administrateur** et exécutez les commandes suivantes.
 
-1. Enregistrement du service ::
+1. Enregistrement du service :
+
+   ::
 
        C:\> cd C:\fess-15.11.0
        C:\fess-15.11.0> bin\service.bat install
@@ -264,16 +284,22 @@ Ouvrez l'invite de commandes **avec des privilèges d'administrateur** et exécu
    Par défaut, le service est enregistré avec l'identifiant ``fess-service-x64`` pour les environnements 64 bits et ``fess-service-x86`` pour les environnements 32 bits.
    Pour spécifier explicitement l'identifiant du service, passez-le en argument : ``bin\service.bat install <identifiant-du-service>``.
 
-2. Démarrage et arrêt du service ::
+2. Démarrage et arrêt du service :
+
+   ::
 
        C:\fess-15.11.0> bin\service.bat start
        C:\fess-15.11.0> bin\service.bat stop
 
-3. Consultation et modification de la configuration du service (GUI) ::
+3. Consultation et modification de la configuration du service (GUI) :
+
+   ::
 
        C:\fess-15.11.0> bin\service.bat manager
 
-4. Suppression du service ::
+4. Suppression du service :
+
+   ::
 
        C:\fess-15.11.0> bin\service.bat remove
 
@@ -297,7 +323,9 @@ Ouvrez les ports nécessaires dans le Pare-feu Windows Defender.
    - Action : Autoriser la connexion
    - Nom : Fess Web Interface
 
-Ou exécutez dans PowerShell ::
+Ou exécutez dans PowerShell :
+
+::
 
     PS C:\> New-NetFirewallRule -DisplayName "Fess Web Interface" -Direction Inbound -Protocol TCP -LocalPort 8080 -Action Allow
 
@@ -307,7 +335,9 @@ Dépannage
 Conflit de numéros de port
 ---------------------------
 
-Si les ports 8080 ou 9200 sont déjà utilisés, vous pouvez le vérifier avec la commande suivante ::
+Si les ports 8080 ou 9200 sont déjà utilisés, vous pouvez le vérifier avec la commande suivante :
+
+::
 
     C:\> netstat -ano | findstr :8080
     C:\> netstat -ano | findstr :9200
@@ -319,7 +349,9 @@ Limitation de la longueur des chemins
 
 Sous Windows, il existe une limitation de la longueur des chemins. Nous recommandons d'installer dans un chemin aussi court que possible.
 
-Exemple ::
+Exemple :
+
+::
 
     C:\opensearch  (recommandé)
     C:\Program Files\opensearch-3.10.1  (non recommandé - chemin trop long)

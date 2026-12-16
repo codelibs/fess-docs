@@ -5,8 +5,8 @@ API CrawlingInfo
 Vue d'ensemble
 ==============
 
-L'API CrawlingInfo permet de consulter et de gérer les informations de crawl (sessions de crawl) de |Fess|.
-Vous pouvez obtenir la liste des sessions de crawl, les consulter individuellement, les supprimer, etc.
+L'API CrawlingInfo permet de consulter et de gérer les informations d'exploration (sessions d'exploration) de |Fess|.
+Vous pouvez obtenir la liste des sessions d'exploration, les consulter individuellement, les supprimer, etc.
 
 URL de base
 ===========
@@ -15,8 +15,8 @@ URL de base
 
     /api/admin/crawlinginfo
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -27,22 +27,22 @@ Liste des endpoints
      - Description
    * - GET
      - /logs
-     - Obtention de la liste des informations de crawl
+     - Obtention de la liste des informations d'exploration
    * - GET
      - /progress
-     - Obtenir la progression des explorations en cours
+     - Obtention de la progression des explorations en cours
    * - GET
      - /log/{id}
-     - Obtention d'une information de crawl
+     - Obtention d'une information d'exploration
    * - DELETE
      - /log/{id}
-     - Suppression d'une information de crawl
+     - Suppression d'une information d'exploration
    * - DELETE
      - /all
-     - Suppression groupée des sessions de crawl (hors sessions en cours)
+     - Suppression groupée des sessions d'exploration (hors sessions en cours)
 
-Obtention de la liste des informations de crawl
-===============================================
+Obtention de la liste des informations d'exploration
+====================================================
 
 Requête
 -------
@@ -115,7 +115,7 @@ Champs de la réponse
    * - Champ
      - Description
    * - ``id``
-     - ID de l'information de crawl
+     - ID de l'information d'exploration
    * - ``session_id``
      - ID de la session
    * - ``name``
@@ -131,8 +131,8 @@ Champs de la réponse
    (un entier indiquant le mode d'opération CRUD, toujours ``0`` pour les opérations de lecture).
    Les clients peuvent l'ignorer en toute sécurité.
 
-Obtenir la progression des explorations en cours
-================================================
+Obtention de la progression des explorations en cours
+=====================================================
 
 Renvoie la progression des explorations en cours, une entrée par configuration d'exploration (web, système de fichiers ou magasin de données). Ce sont les mêmes informations que « Explorations en cours » sur la page Informations sur l'exploration de l'interface d'administration (voir :doc:`../../admin/crawlinginfo-guide`).
 
@@ -143,7 +143,7 @@ Requête
 
     GET /api/admin/crawlinginfo/progress
 
-Ce point d'accès n'accepte aucun paramètre.
+Ce point de terminaison n'accepte aucun paramètre.
 
 Réponse
 -------
@@ -211,10 +211,10 @@ Chaque élément de ``progress`` comporte les champs suivants.
 
 .. note::
 
-   Une exploration terminée ou arrêtée n'est pas incluse. Si le crawler s'arrête sans l'enregistrer (par exemple lorsque le processus est tué), l'exploration n'est plus incluse environ 30 secondes (par défaut) après sa dernière mise à jour. Le ``count`` d'une exploration web ou de système de fichiers est le nombre de résultats d'accès ; celui d'une exploration de magasin de données est le nombre de documents indexés pour la configuration d'exploration.
+   Une exploration terminée ou arrêtée n'est pas incluse. Si le robot d'exploration s'arrête sans l'enregistrer (par exemple lorsque le processus est tué), l'exploration n'est plus incluse environ 30 secondes (par défaut) après sa dernière mise à jour. Le ``count`` d'une exploration web ou de système de fichiers est le nombre de résultats d'accès ; celui d'une exploration de magasin de données est le nombre de documents indexés pour la configuration d'exploration.
 
-Obtention d'une information de crawl
-====================================
+Obtention d'une information d'exploration
+=========================================
 
 Requête
 -------
@@ -241,8 +241,8 @@ Réponse
       }
     }
 
-Suppression d'une information de crawl
-======================================
+Suppression d'une information d'exploration
+===========================================
 
 Requête
 -------
@@ -262,10 +262,10 @@ Réponse
       }
     }
 
-Suppression groupée des sessions de crawl
-==========================================
+Suppression groupée des sessions d'exploration
+==============================================
 
-Supprime toutes les sessions de crawl (ainsi que leurs données de paramètres), à l'exception de celles qui sont actuellement en cours d'exécution. Il n'y a pas de seuil d'âge ou de durée ; toute session qui n'est pas en cours d'exécution est supprimée.
+Supprime toutes les sessions d'exploration (ainsi que leurs données de paramètres), à l'exception de celles qui sont actuellement en cours d'exécution. Il n'y a pas de seuil d'âge ou de durée ; toute session qui n'est pas en cours d'exécution est supprimée.
 
 Requête
 -------
@@ -288,8 +288,8 @@ Réponse
 Exemples d'utilisation
 ======================
 
-Obtention de la liste des informations de crawl
------------------------------------------------
+Obtention de la liste des informations d'exploration
+----------------------------------------------------
 
 .. code-block:: bash
 
@@ -308,16 +308,16 @@ Filtrage par session spécifique
          -H "Content-Type: application/json" \
          -d '{"session_id": "20250129100000"}'
 
-Obtention d'une information de crawl
-------------------------------------
+Obtention d'une information d'exploration
+-----------------------------------------
 
 .. code-block:: bash
 
     curl -X GET "http://localhost:8080/api/admin/crawlinginfo/log/crawling_info_id_1" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-Suppression d'une information de crawl
---------------------------------------
+Suppression d'une information d'exploration
+-------------------------------------------
 
 .. code-block:: bash
 
@@ -338,4 +338,4 @@ Informations complémentaires
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
 - :doc:`api-admin-failureurl` - API des URLs en échec
 - :doc:`api-admin-joblog` - API des journaux de tâches
-- :doc:`../../admin/crawlinginfo-guide` - Guide des informations de crawl
+- :doc:`../../admin/crawlinginfo-guide` - Guide des informations d'exploration

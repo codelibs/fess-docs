@@ -16,10 +16,10 @@ Pour désactiver ce paramètre, spécifiez ``-1``.
 
 La valeur initiale est ``4``. Pour les paramètres détaillés de la recherche floue, consultez la section « Paramètres de pertinence (boost) » ci-dessous.
 
-Valeur du délai d'expiration lors de la recherche
+Valeur du délai d'attente lors de la recherche
 ==================================================
 
-Vous pouvez spécifier la valeur du délai d'expiration lors de la recherche en millisecondes.
+Vous pouvez spécifier la valeur du délai d'attente lors de la recherche en millisecondes.
 La valeur initiale est de 10 secondes (10000 millisecondes).
 ::
 
@@ -35,13 +35,13 @@ La valeur initiale est de 1000 caractères.
 
     query.max.length=1000
 
-Journalisation du délai d'expiration lors de la recherche
+Journalisation du délai d'attente lors de la recherche
 ==========================================================
 
-Indique si les recherches dont les résultats sont incomplets, parce que le délai d'expiration de la requête a été dépassé ou qu'un shard a échoué, sont journalisées.
+Indique si les recherches dont les résultats sont incomplets, parce que le délai d'attente de la requête a été dépassé ou qu'un shard a échoué, sont journalisées.
 Lorsque ce paramètre est activé, une ligne de journal de niveau WARN est écrite dans les cas suivants :
 
-- ``[SEARCH TIMEOUT]`` : le délai d'expiration de la requête (``query.timeout``) a été dépassé et le moteur de recherche a cessé de collecter les résultats.
+- ``[SEARCH TIMEOUT]`` : le délai d'attente de la requête (``query.timeout``) a été dépassé et le moteur de recherche a cessé de collecter les résultats.
 - ``[SEARCH SHARD FAILURE]`` : un ou plusieurs shards ont échoué.
 
 Si les deux se produisent, les deux lignes sont écrites.
@@ -58,7 +58,7 @@ Affichage du nombre de correspondances
 Spécifie la limite supérieure du nombre de correspondances comptabilisé avec précision.
 Par défaut, lorsque plus de 10 000 résultats sont trouvés, l'affichage est le suivant :
 
-``Résultats de recherche pour xxxxx environ 10 000 ou plus 1 - 10 sur (4.94 secondes)``
+``Résultats 1 - 10 sur plus de 10 000 pour xxxxx (4.94 secondes)``
 
 Si l'affichage du nombre exact de correspondances supérieur à 10 000 est nécessaire, spécifiez une valeur plus grande.
 ::
@@ -192,10 +192,10 @@ Spécifie les valeurs transmises au surligneur d'OpenSearch.
     query.highlight.boundary.scanner=chars
     query.highlight.encoder=default
 
-Paramètres avancés de surlignage
-==================================
+Paramètres avancés de mise en surbrillance
+==========================================
 
-Paramètres pour contrôler le comportement détaillé du surlignage.
+Paramètres pour contrôler le comportement détaillé de la mise en surbrillance.
 ::
 
     query.highlight.force.source=false
@@ -272,7 +272,7 @@ La signification de chaque paramètre est la suivante :
    * - ``query.additional.highlighted.fields``
      - Ajoute aux champs ciblés par la mise en surbrillance.
    * - ``query.additional.analyzed.fields``
-     - Ajoute aux champs traités comme sujets à l'analyse par l'Analyzer.
+     - Ajoute aux champs traités comme cibles de l'analyse par l'Analyzer.
    * - ``query.additional.not.analyzed.fields``
      - Ajoute aux champs non soumis à l'analyse par l'Analyzer.
 
@@ -281,14 +281,14 @@ La signification de chaque paramètre est la suivante :
 Utiliser un champ personnalisé pour les facettes, le tri et la recherche par plage
 ----------------------------------------------------------------------------------
 
-Un champ ajouté par un script de banque de données ou par une configuration d'exploration, comme
+Un champ ajouté par un script de magasin de données ou par une configuration d'exploration, comme
 ``category`` ou ``price``, n'a pas de définition dans le mapping de l'index. OpenSearch en crée
 une à partir de la première valeur qu'il indexe pour ce champ :
 
 - Une chaîne devient un champ ``text``, avec un sous-champ ``keyword`` nommé ``<field>.keyword``
   (les chaînes de plus de 256 caractères ne sont pas stockées dans le sous-champ).
-- Un nombre devient un champ numérique : ``long`` pour un nombre entier, ``float`` pour un nombre à
-  virgule. Le moteur JavaScript transmet tous les nombres sous forme de valeurs à virgule flottante :
+- Un nombre devient un champ numérique : ``long`` pour un nombre entier, ``float`` pour un nombre
+  décimal. Le moteur JavaScript transmet tous les nombres sous forme de valeurs à virgule flottante :
   une valeur convertie avec ``parseInt`` devient donc elle aussi ``float``.
 
 Chaque usage nécessite le bon champ :
@@ -311,12 +311,12 @@ Chaque usage nécessite le bon champ :
    * - Recherche par plage
      - Un champ numérique (ou date). Sur un champ de type chaîne, les bornes sont comparées comme du
        texte : ``price:[1000 TO 5000]`` correspond aussi à ``120000``, sans erreur.
-     - ``query.additional.search.fields``. Un champ qui n'y figure pas n'est pas du tout recherché
-       par plage.
+     - ``query.additional.search.fields``. Un champ qui n'y figure pas ne peut pas être utilisé
+       pour une recherche par plage.
 
 Une valeur lue depuis un CSV, du JSON ou une base de données est une chaîne, sauf si le script la
 convertit : convertissez donc les valeurs que vous souhaitez trier ou rechercher par plage. Avec le
-moteur JavaScript, utilisé par défaut par les configurations de banque de données créées en 15.9
+moteur JavaScript, utilisé par défaut par les configurations de magasin de données créées en 15.9
 (``script_type=javascript``) :
 
 ::
@@ -378,8 +378,8 @@ Les champs peuvent alors être utilisés via l'API de recherche :
    Le type d'un champ est fixé lors de l'indexation du premier document qui le contient, et l'API
    de mapping ne peut plus le modifier ensuite. Pour changer le type d'un champ déjà indexé, comme
    chaîne ou comme ``float``, ajoutez la définition à ``doc.json`` comme à l'étape 2 ci-dessus,
-   puis lancez une réindexation depuis la page :doc:`../admin/maintenance-guide` avec « Mise à jour
-   de l'alias » activée. Les documents sont copiés dans un nouvel index créé à partir de
+   puis lancez une réindexation depuis la page :doc:`../admin/maintenance-guide` avec « Remplacer
+   les alias » activé. Les documents sont copiés dans un nouvel index créé à partir de
    ``doc.json``.
 
 .. note::
@@ -394,8 +394,8 @@ Regroupement (collapse) des documents similaires
 =================================================
 
 Paramètres de la fonctionnalité collapse qui regroupe les documents d'un groupe en un seul résultat.
-Le critère de regroupement se choisit dans « Réduire les résultats en double » de [Système > Général] de la console d'administration (voir :doc:`../admin/general-guide`) :
-``minhash`` regroupe les documents similaires (quasi-doublons) par le champ ``content_minhash_bits``, ``host`` regroupe les documents d'un même hôte et ``site`` ceux d'un même site.
+Le critère de regroupement se choisit dans « Réduire les résultats en double » de [Système > Général] de l'interface d'administration (voir :doc:`../admin/general-guide`) :
+``minhash`` regroupe les documents similaires (quasi-doublons) par le champ ``content_minhash_bits``, ``host`` regroupe les documents d'un même hôte.
 ``query.collapse.inner.hits.name`` est le préfixe des clés de réponse d'un résultat regroupé (valeur par défaut ``collapsed_docs``) : un résultat qui représente plusieurs documents contient ``collapsed_docs_count`` et ``collapsed_docs_group``,
 ``query.collapse.inner.hits.size`` est le nombre de documents récupérés par groupe (``0`` signifie aucune récupération),
 ``query.collapse.inner.hits.sorts`` est la condition de tri lors de la récupération de ces documents,

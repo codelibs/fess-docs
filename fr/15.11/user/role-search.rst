@@ -20,7 +20,7 @@ S'il n'est pas connecté, la recherche est effectuée en tant qu'utilisateur gue
 Connexion
 ---------
 
-En cliquant sur le lien Connexion affiché en haut de l'écran de recherche, l'écran de connexion s'affiche. Après avoir saisi le nom d'utilisateur et le mot de passe puis vous être connecté, vous revenez à l'écran de recherche, et les recherches suivantes sont effectuées en fonction des rôles auxquels appartient cet utilisateur.
+En cliquant sur le lien Connexion affiché en haut de l'écran de recherche, l'écran de connexion s'affiche. Une fois que vous avez saisi le nom d'utilisateur et le mot de passe pour vous connecter, vous revenez à l'écran de recherche, et les recherches suivantes sont effectuées en fonction des rôles auxquels appartient cet utilisateur.
 
 .. note::
     En cas d'intégration avec l'authentification unique ou LDAP, la connexion s'effectue selon la méthode d'authentification correspondante. De plus, l'affichage ou non du lien de connexion peut être modifié via la configuration.

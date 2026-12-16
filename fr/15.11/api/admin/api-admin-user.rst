@@ -23,8 +23,8 @@ URL de base
 
     /api/admin/user
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -81,7 +81,7 @@ Paramètres
 
 .. note::
 
-   Dans l'implémentation actuelle, l'endpoint de liste des utilisateurs n'applique pas les paramètres ``size`` et ``page``.
+   Dans l'implémentation actuelle, le point de terminaison de liste des utilisateurs n'applique pas les paramètres ``size`` et ``page``.
    Il retourne toujours la première page, avec le nombre d'éléments défini par le paramètre serveur ``paging.page.size`` (par défaut : 25), trié par nom d'utilisateur (``name``) en ordre croissant.
    Le nombre total d'utilisateurs correspondants est disponible dans ``response.total``.
 
@@ -420,8 +420,8 @@ Modifier les rôles d'un utilisateur
            "version_no": 1
          }'
 
-Références
-==========
+Informations complémentaires
+============================
 
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
 - :doc:`api-admin-role` - API de gestion des rôles

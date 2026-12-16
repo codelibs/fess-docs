@@ -95,14 +95,18 @@ Personnalisation de la configuration (optionnel)
 
 Pour modifier la configuration par défaut, éditez ``compose.yaml``.
 
-Exemple : pour modifier le numéro de port ::
+Exemple : pour modifier le numéro de port :
+
+::
 
     services:
       fess01:
         ports:
           - "9080:8080"  # Mappage sur le port 9080 de l'hôte
 
-Exemple : pour modifier la configuration mémoire ::
+Exemple : pour modifier la configuration mémoire :
+
+::
 
     services:
       fess01:
@@ -145,7 +149,7 @@ Quelle que soit l'image, la vignette d'une page HTML est créée à partir d'une
 
 .. warning::
 
-   Pour l'image, spécifiez une balise contenant la version, comme ``15.11.0``. N'utilisez pas la balise ``latest``. Si vous exécutez ``docker pull ghcr.io/codelibs/fess`` sans balise, ou si vous spécifiez ``latest`` dans ``image``, c'est ``latest`` qui est utilisé.
+   Pour l'image, spécifiez un tag contenant la version, comme ``15.11.0``. N'utilisez pas le tag ``latest``. Si vous exécutez ``docker pull ghcr.io/codelibs/fess`` sans tag, ou si vous spécifiez ``latest`` dans ``image``, c'est ``latest`` qui est utilisé.
 
 Étape 3 : Démarrage des conteneurs Docker
 ==========================================
@@ -164,16 +168,20 @@ Démarrez Fess et OpenSearch avec la commande suivante :
    - L'option ``-f`` permet de spécifier plusieurs fichiers Compose
    - L'option ``-d`` permet d'exécuter en arrière-plan
 
-Vérification des logs de démarrage ::
+Vérification des journaux de démarrage :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml logs -f
 
-Vous pouvez terminer l'affichage des logs avec ``Ctrl+C``.
+Vous pouvez terminer l'affichage des journaux avec ``Ctrl+C``.
 
 Vérification du démarrage
 ---------------------------
 
-Vérifiez l'état des conteneurs ::
+Vérifiez l'état des conteneurs :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml ps
 
@@ -236,12 +244,16 @@ et la clé API (``rag.llm.<provider>.api.key``) ainsi que le modèle (``rag.llm.
 Pour Ollama, la valeur par défaut de ``rag.llm.name`` (``ollama``) est utilisée telle quelle, sans spécification explicite,
 et la destination de connexion (``rag.llm.ollama.api.url``) est configurée.
 
-Exemple d'utilisation de Gemini ::
+Exemple d'utilisation de Gemini :
+
+::
 
     $ export GEMINI_API_KEY="AIzaSy..."
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-gemini.yaml up -d
 
-Exemple d'utilisation d'OpenAI ::
+Exemple d'utilisation d'OpenAI :
+
+::
 
     $ export OPENAI_API_KEY="sk-..."
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
@@ -251,10 +263,12 @@ Exemple d'utilisation d'OpenAI ::
    Le modèle utilisé peut être modifié via les variables d'environnement ``GEMINI_MODEL`` et ``OPENAI_MODEL``
    (les valeurs par défaut sont respectivement ``gemini-2.5-flash`` et ``gpt-5-mini``).
 
-Exemple d'utilisation d'Ollama ::
+Exemple d'utilisation d'Ollama :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-ollama.yaml up -d
-    $ docker exec -it ollama01 ollama pull gpt-oss:20b
+    $ docker exec -it ollama01 ollama pull gemma4:e4b
 
 .. warning::
 
@@ -277,7 +291,9 @@ Toutes les données de |Fess| (index, documents explorés, informations utilisat
 Ces données sont persistées dans les volumes d'OpenSearch, de sorte qu'elles sont conservées même après la suppression des conteneurs.
 Le conteneur de Fess lui-même (``fess01``) est sans état et ne dispose d'aucun volume dédié.
 
-Vérification des volumes ::
+Vérification des volumes :
+
+::
 
     $ docker volume ls
 
@@ -299,18 +315,24 @@ Principaux volumes définis dans ``compose-opensearch3.yaml`` :
 Arrêt des conteneurs Docker
 ============================
 
-Arrêt des conteneurs ::
+Arrêt des conteneurs :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml stop
 
-Arrêt et suppression des conteneurs ::
+Arrêt et suppression des conteneurs :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down
 
 .. warning::
 
    La commande ``down`` supprime les conteneurs, mais pas les volumes.
-   Si vous souhaitez également supprimer les volumes (tels que ``search01_data``), ajoutez l'option ``-v`` ::
+   Si vous souhaitez également supprimer les volumes (tels que ``search01_data``), ajoutez l'option ``-v`` :
+
+   ::
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml down -v
 
@@ -349,7 +371,9 @@ Principales variables d'environnement :
    * - ``FESS_PORT``
      - Port sur lequel Fess écoute à l'intérieur du conteneur (valeur par défaut : 8080)
 
-Exemple ::
+Exemple :
+
+::
 
     services:
       fess01:
@@ -373,29 +397,39 @@ Méthode 1 : Monter le fichier de configuration
 ``/etc/fess`` contient également d'autres fichiers de configuration nécessaires au fonctionnement de Fess ; remplacer directement ce répertoire par un montage entraîne un échec du démarrage.
 Utilisez à la place le répertoire de substitution ``/opt/fess``, qui est ajouté en tête du classpath (il est vide au départ).
 
-1. Créez, côté hôte, un répertoire destiné à contenir le fichier de configuration ::
+1. Créez, côté hôte, un répertoire destiné à contenir le fichier de configuration :
+
+   ::
 
        $ mkdir -p /path/to/fess-config
 
-2. Récupérez le modèle du fichier de configuration (uniquement la première fois) ::
+2. Récupérez le modèle du fichier de configuration (uniquement la première fois) :
+
+   ::
 
        $ curl -o /path/to/fess-config/fess_config.properties https://raw.githubusercontent.com/codelibs/fess/refs/tags/fess-15.11.0/src/main/resources/fess_config.properties
 
-3. Modifiez ``/path/to/fess-config/fess_config.properties`` pour y décrire les paramètres nécessaires ::
+3. Modifiez ``/path/to/fess-config/fess_config.properties`` pour y décrire les paramètres nécessaires :
+
+   ::
 
        # Exemple
        crawler.document.cache.enabled=false
        adaptive.load.control=20
        query.facet.fields=label,host
 
-4. Ajoutez un montage de volume au service ``fess01`` dans ``compose.yaml`` ::
+4. Ajoutez un montage de volume au service ``fess01`` dans ``compose.yaml`` :
+
+   ::
 
        services:
          fess01:
            volumes:
              - /path/to/fess-config/fess_config.properties:/opt/fess/fess_config.properties
 
-5. Démarrez le conteneur ::
+5. Démarrez le conteneur :
+
+   ::
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 
@@ -404,7 +438,7 @@ Utilisez à la place le répertoire de substitution ``/opt/fess``, qui est ajout
    ``/opt/fess`` étant ajouté en tête du classpath, le fichier ``fess_config.properties`` placé ici est prioritaire
    par rapport à celui fourni avec l'image, ``/etc/fess/fess_config.properties``.
    Les fichiers de propriétés sont chargés fichier par fichier et ne sont pas fusionnés élément par élément.
-   Un élément absent de votre fichier n'empêche pas |Fess| de démarrer : la valeur par défaut fournie avec sa version est utilisée et un avertissement par élément est consigné dans les logs.
+   Un élément absent de votre fichier n'empêche pas |Fess| de démarrer : la valeur par défaut fournie avec sa version est utilisée et un avertissement par élément est consigné dans les journaux.
    Un fichier ne contenant que les éléments à modifier fonctionne donc aussi. Pour éviter ces avertissements, partez du fichier complet, comme à l'étape 2.
    Si vous souhaitez ne modifier que certains éléments, utilisez la « Méthode 2 » ci-dessous.
    Si un élément est défini à la fois dans ce fichier et avec ``-Dfess.config.`` (Méthode 2), la valeur définie avec ``-D`` est utilisée.
@@ -417,7 +451,9 @@ Vous pouvez remplacer les paramètres de ``fess_config.properties`` sous forme d
 Les paramètres décrits dans ``fess_config.properties`` (par exemple ``crawler.document.cache.enabled=false``) sont spécifiés
 au format ``-Dfess.config.nom_du_paramètre=valeur``.
 
-Ajoutez ``FESS_JAVA_OPTS`` aux variables d'environnement du service ``fess01`` dans ``compose.yaml`` ::
+Ajoutez ``FESS_JAVA_OPTS`` aux variables d'environnement du service ``fess01`` dans ``compose.yaml`` :
+
+::
 
     services:
       fess01:
@@ -431,7 +467,7 @@ Ajoutez ``FESS_JAVA_OPTS`` aux variables d'environnement du service ``fess01`` d
 
 .. warning::
 
-   Transmettez un secret tel qu'un mot de passe ou une clé API par une variable d'environnement, et non par une option JVM ``-Dfess.config.``. La valeur d'une option ``-D`` apparaît dans ``ps`` et ``docker top`` et est répétée sur la ligne de commande du crawler et des autres processus que |Fess| démarre. Un élément de ``fess_config.properties`` peut aussi être donné par la variable d'environnement formée de ``FESS_CONFIG_`` suivi de la clé en majuscules, où chaque caractère autre qu'une lettre ou un chiffre est remplacé par ``_`` (par exemple, ``http.proxy.password`` devient ``FESS_CONFIG_HTTP_PROXY_PASSWORD``).
+   Transmettez un secret tel qu'un mot de passe ou une clé API par une variable d'environnement, et non par une option JVM ``-Dfess.config.``. La valeur d'une option ``-D`` apparaît dans ``ps`` et ``docker top`` et est répétée sur la ligne de commande du robot d'exploration et des autres processus que |Fess| démarre. Un élément de ``fess_config.properties`` peut aussi être donné par la variable d'environnement formée de ``FESS_CONFIG_`` suivi de la clé en majuscules, où chaque caractère autre qu'une lettre ou un chiffre est remplacé par ``_`` (par exemple, ``http.proxy.password`` devient ``FESS_CONFIG_HTTP_PROXY_PASSWORD``).
 
    ::
 
@@ -447,11 +483,15 @@ Connexion à un OpenSearch externe
 
 Si vous souhaitez utiliser un cluster OpenSearch existant, démarrez uniquement avec ``compose.yaml`` sans utiliser ``compose-opensearch3.yaml``, et modifiez la destination de connexion.
 
-1. Démarrez sans spécifier ``compose-opensearch3.yaml`` ::
+1. Démarrez sans spécifier ``compose-opensearch3.yaml`` :
+
+   ::
 
        $ docker compose -f compose.yaml up -d
 
-2. Configurez la destination de connexion dans le service ``fess01`` de ``compose.yaml`` ::
+2. Configurez la destination de connexion dans le service ``fess01`` de ``compose.yaml`` :
+
+   ::
 
        environment:
          - "SEARCH_ENGINE_HTTP_URL=http://your-opensearch-host:9200"
@@ -487,7 +527,9 @@ Configuration du réseau Docker
 
 Si vous devez intégrer plusieurs services, vous pouvez utiliser un réseau personnalisé.
 
-Exemple ::
+Exemple :
+
+::
 
     networks:
       fess-network:
@@ -503,7 +545,9 @@ Exploitation en production avec Docker Compose
 
 Configuration recommandée pour l'utilisation de Docker Compose en environnement de production :
 
-1. **Configuration des limitations de ressources** ::
+1. **Configuration des limitations de ressources** :
+
+   ::
 
        deploy:
          resources:
@@ -514,11 +558,15 @@ Configuration recommandée pour l'utilisation de Docker Compose en environnement
              cpus: '1.0'
              memory: 2G
 
-2. **Configuration de la politique de redémarrage** ::
+2. **Configuration de la politique de redémarrage** :
+
+   ::
 
        restart: unless-stopped
 
-3. **Configuration des logs** ::
+3. **Configuration des journaux** :
+
+   ::
 
        logging:
          driver: "json-file"
@@ -537,16 +585,22 @@ Dépannage
 Le conteneur ne démarre pas
 ----------------------------
 
-1. Vérification des logs ::
+1. Vérification des journaux :
+
+   ::
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml logs
 
-2. Vérification des conflits de ports ::
+2. Vérification des conflits de ports :
+
+   ::
 
        $ sudo ss -tuln | grep 8080
        $ sudo ss -tuln | grep 9200
 
-3. Vérification de l'espace disque ::
+3. Vérification de l'espace disque :
+
+   ::
 
        $ df -h
 
@@ -555,11 +609,15 @@ Erreur de mémoire insuffisante
 
 Si OpenSearch ne démarre pas en raison d'une mémoire insuffisante, vous devez augmenter ``vm.max_map_count``.
 
-Pour Linux ::
+Pour Linux :
+
+::
 
     $ sudo sysctl -w vm.max_map_count=262144
 
-Pour une configuration permanente ::
+Pour une configuration permanente :
+
+::
 
     $ echo "vm.max_map_count=262144" | sudo tee -a /etc/sysctl.conf
     $ sudo sysctl -p
@@ -567,7 +625,9 @@ Pour une configuration permanente ::
 Initialisation des données
 ---------------------------
 
-Pour supprimer toutes les données et revenir à l'état initial ::
+Pour supprimer toutes les données et revenir à l'état initial :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down -v
     $ docker volume prune
@@ -606,15 +666,21 @@ Q : Comment effectuer les mises à jour des conteneurs ?
 R : Suivez la procédure suivante pour les mises à jour :
 
 1. Obtenir les derniers fichiers Compose
-2. Arrêter les conteneurs ::
+2. Arrêter les conteneurs :
+
+   ::
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml down
 
-3. Obtenir les nouvelles images ::
+3. Obtenir les nouvelles images :
+
+   ::
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml pull
 
-4. Démarrer les conteneurs ::
+4. Démarrer les conteneurs :
+
+   ::
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 

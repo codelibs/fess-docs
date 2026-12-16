@@ -51,11 +51,15 @@ Nombre maximal de mappages de mémoire virtuelle
 
 OpenSearch utilise un grand nombre de mappages mémoire ; définissez donc ``vm.max_map_count`` à ``262144`` ou plus.
 
-Pour une configuration temporaire ::
+Pour une configuration temporaire :
+
+::
 
     $ sudo sysctl -w vm.max_map_count=262144
 
-Pour une configuration permanente ::
+Pour une configuration permanente :
+
+::
 
     $ echo "vm.max_map_count=262144" | sudo tee -a /etc/sysctl.conf
     $ sudo sysctl -p
@@ -65,7 +69,9 @@ Nombre de descripteurs de fichiers
 
 Lorsque vous exécutez OpenSearch manuellement (version TAR.GZ), définissez la limite du nombre de descripteurs de fichiers de l'utilisateur exécutant OpenSearch à ``65535`` ou plus.
 
-Ajoutez ce qui suit dans ``/etc/security/limits.conf`` (remplacez ``opensearch`` par le nom de l'utilisateur exécutant OpenSearch) ::
+Ajoutez ce qui suit dans ``/etc/security/limits.conf`` (remplacez ``opensearch`` par le nom de l'utilisateur exécutant OpenSearch) :
+
+::
 
     opensearch  -  nofile  65535
 
@@ -92,7 +98,7 @@ Installation avec la version ZIP
    commande : il télécharge et extrait OpenSearch dans ``opensearch/`` du répertoire de |Fess|,
    installe les plugins requis, puis ajoute ``configsync.config_path`` et
    ``plugins.security.disabled: true`` à son ``config/opensearch.yml``. Décompressez d'abord le
-   ZIP de |Fess|, comme décrit à l'Étape 2.
+   ZIP de |Fess|, comme décrit à l'étape 2.
 
    ::
 
@@ -100,7 +106,7 @@ Installation avec la version ZIP
        $ bin/fess-setup install opensearch
 
    ``bin/fess.in.sh`` trouve un OpenSearch installé de cette façon et définit
-   ``FESS_DICTIONARY_PATH`` par lui-même : « Configuration de Fess » à l'Étape 2 ne nécessite donc
+   ``FESS_DICTIONARY_PATH`` par lui-même : « Configuration de Fess » à l'étape 2 ne nécessite donc
    aucune modification tant qu'OpenSearch s'exécute sur le même hôte. La commande affiche les
    paramètres ajoutés et indique si ``bin/fess.in.sh`` trouve l'installation. Lisez
    l'avertissement de l'étape 3 avant qu'OpenSearch n'écoute sur une autre adresse que
@@ -115,13 +121,15 @@ Installation avec la version ZIP
 
    OpenSearch ne publie pas de version macOS : sous macOS, ``bin/fess-setup install opensearch``
    se termine donc par une erreur. Installez OpenSearch avec Homebrew et ajoutez les plugins avec
-   ``bin/fess-setup install opensearch-plugins``, ou utilisez plutôt :doc:`install-docker` ::
+   ``bin/fess-setup install opensearch-plugins``, ou utilisez plutôt :doc:`install-docker` :
+
+   ::
 
        $ brew install opensearch
        $ bin/fess-setup install opensearch-plugins --opensearch-home $(brew --prefix opensearch)
 
    Configurez ensuite cet OpenSearch comme à l'étape 3, et définissez ``FESS_DICTIONARY_PATH``
-   comme décrit dans « Configuration de Fess » à l'Étape 2.
+   comme décrit dans « Configuration de Fess » à l'étape 2.
 
 1. Téléchargement d'OpenSearch
 
@@ -193,7 +201,9 @@ Installation avec la version ZIP
    .. tip::
 
       Vous pouvez ajuster d'autres paramètres tels que le nom du cluster et la configuration réseau en fonction de votre environnement.
-      Exemple de configuration ::
+      Exemple de configuration :
+
+      ::
 
           cluster.name: fess-cluster
           node.name: fess-node-1
@@ -242,12 +252,16 @@ Installation avec la version ZIP
 
    Près du début du fichier, supprimez le ``#`` en début de la ligne ``FESS_DICTIONARY_PATH`` et indiquez le chemin, puis modifiez si nécessaire l'URL de la ligne ``SEARCH_ENGINE_HTTP_URL``.
 
-   Avant modification (état par défaut, lignes de commentaire omises) ::
+   Avant modification (état par défaut, lignes de commentaire omises) :
+
+   ::
 
        SEARCH_ENGINE_HTTP_URL=${SEARCH_ENGINE_HTTP_URL:-http://localhost:9200}
        #FESS_DICTIONARY_PATH=/var/lib/opensearch/config/
 
-   Après modification ::
+   Après modification :
+
+   ::
 
        SEARCH_ENGINE_HTTP_URL=${SEARCH_ENGINE_HTTP_URL:-http://localhost:9200}
        FESS_DICTIONARY_PATH=/path/to/opensearch-3.10.1/config/dictionary/
@@ -266,7 +280,9 @@ Installation avec la version ZIP
 
 3. Vérification de l'installation
 
-   Vérifiez que le fichier de configuration a été correctement modifié ::
+   Vérifiez que le fichier de configuration a été correctement modifié :
+
+   ::
 
        $ grep "SEARCH_ENGINE_HTTP_URL" bin/fess.in.sh
        $ grep "FESS_DICTIONARY_PATH" bin/fess.in.sh
@@ -299,11 +315,11 @@ La version RPM est utilisée sur les distributions Linux basées sur RPM telles 
 
    .. note::
 
-      À partir d'OpenSearch 2.12, l'installation du paquet crée aussi la configuration de sécurité de démonstration, qui exige un mot de passe administrateur pour OpenSearch (distinct du compte ``admin`` de |Fess|). Indiquez-le dans la variable d'environnement ``OPENSEARCH_INITIAL_ADMIN_PASSWORD`` comme ci-dessus. Sans elle, la configuration effectuée par le paquet échoue : rpm affiche ``%post scriptlet failed``, mais se termine quand même avec le code 0 et laisse le paquet installé. Dans ce cas, supprimez le paquet avec ``sudo rpm -e opensearch`` et réinstallez-le avec la variable.
+      À partir d'OpenSearch 2.12, l'installation du package crée aussi la configuration de sécurité de démonstration, qui exige un mot de passe administrateur pour OpenSearch (distinct du compte ``admin`` de |Fess|). Indiquez-le dans la variable d'environnement ``OPENSEARCH_INITIAL_ADMIN_PASSWORD`` comme ci-dessus. Sans elle, la configuration effectuée par le package échoue : rpm affiche ``%post scriptlet failed``, mais se termine quand même avec le code 0 et laisse le package installé. Dans ce cas, supprimez le package avec ``sudo rpm -e opensearch`` et réinstallez-le avec la variable.
 
       Remplacez ``<password>`` par un mot de passe fort : de 8 à 100 caractères, avec au moins une majuscule, une minuscule, un chiffre et un caractère spécial, et évalué ``strong`` ou mieux par le contrôle de robustesse ``zxcvbn`` d'OpenSearch. Si le mot de passe contient des caractères interprétés par le shell, placez-le entre apostrophes simples. Il en va de même si vous installez depuis un dépôt.
 
-      Cela n'est nécessaire que pour installer le paquet. ``plugins.security.disabled: true`` au point 3 ci-dessous continue de désactiver le plugin de sécurité pour le développement. Pour la configuration de la sécurité en environnement de production, consultez :doc:`security`.
+      Cela n'est nécessaire que pour installer le package. ``plugins.security.disabled: true`` au point 3 ci-dessous continue de désactiver le plugin de sécurité pour le développement. Pour la configuration de la sécurité en environnement de production, consultez :doc:`security`.
 
    Vous pouvez également ajouter un dépôt pour l'installation.
    Pour plus de détails, consultez `Installing OpenSearch <https://opensearch.org/docs/latest/install-and-configure/install-opensearch/rpm/>`__.
@@ -327,12 +343,16 @@ La version RPM est utilisée sur les distributions Linux basées sur RPM telles 
 
        $ sudo vi /etc/opensearch/opensearch.yml
 
-   Paramètres à ajouter ::
+   Paramètres à ajouter :
+
+   ::
 
        configsync.config_path: /etc/opensearch/dictionary/
        plugins.security.disabled: true
 
-   Créez le répertoire des fichiers de dictionnaire ::
+   Créez le répertoire des fichiers de dictionnaire :
+
+   ::
 
        $ sudo install -d -o opensearch -g opensearch -m 0750 /etc/opensearch/dictionary
 
@@ -368,7 +388,9 @@ La version RPM est utilisée sur les distributions Linux basées sur RPM telles 
 
        $ sudo vi /etc/sysconfig/fess
 
-   Configurez les informations de connexion à OpenSearch. La valeur par défaut de ``FESS_DICTIONARY_PATH``, ``/var/lib/opensearch/config/``, diffère de ``configsync.config_path`` défini à l'étape 3 : modifiez-la comme suit. Modifiez ``SEARCH_ENGINE_HTTP_URL`` si nécessaire ::
+   Configurez les informations de connexion à OpenSearch. La valeur par défaut de ``FESS_DICTIONARY_PATH``, ``/var/lib/opensearch/config/``, diffère de ``configsync.config_path`` défini à l'étape 3 : modifiez-la comme suit. Modifiez ``SEARCH_ENGINE_HTTP_URL`` si nécessaire :
+
+   ::
 
        SEARCH_ENGINE_HTTP_URL=http://localhost:9200
        FESS_DICTIONARY_PATH=/etc/opensearch/dictionary/
@@ -379,7 +401,9 @@ La version RPM est utilisée sur les distributions Linux basées sur RPM telles 
 
 3. Enregistrement et activation du service
 
-   Activez les services à l'aide de systemd (systemd est standard à partir de RHEL 8 et CentOS 8) ::
+   Activez les services à l'aide de systemd (systemd est standard à partir de RHEL 8 et CentOS 8) :
+
+   ::
 
        $ sudo systemctl daemon-reload
        $ sudo systemctl enable opensearch.service
@@ -391,7 +415,9 @@ La version RPM est utilisée sur les distributions Linux basées sur RPM telles 
 
    .. note::
 
-      Dans les environnements traditionnels n'utilisant pas systemd, vous pouvez enregistrer |Fess| avec ``chkconfig`` ::
+      Dans les environnements traditionnels n'utilisant pas systemd, vous pouvez enregistrer |Fess| avec ``chkconfig`` :
+
+      ::
 
           $ sudo /sbin/chkconfig --add fess
 
@@ -421,11 +447,11 @@ La version DEB est utilisée sur les distributions Linux basées sur DEB telles 
 
    .. note::
 
-      À partir d'OpenSearch 2.12, l'installation du paquet crée aussi la configuration de sécurité de démonstration, qui exige un mot de passe administrateur pour OpenSearch (distinct du compte ``admin`` de |Fess|). Indiquez-le dans la variable d'environnement ``OPENSEARCH_INITIAL_ADMIN_PASSWORD`` comme ci-dessus. Sans elle, l'installation échoue (dpkg affiche ``error processing package opensearch``).
+      À partir d'OpenSearch 2.12, l'installation du package crée aussi la configuration de sécurité de démonstration, qui exige un mot de passe administrateur pour OpenSearch (distinct du compte ``admin`` de |Fess|). Indiquez-le dans la variable d'environnement ``OPENSEARCH_INITIAL_ADMIN_PASSWORD`` comme ci-dessus. Sans elle, l'installation échoue (dpkg affiche ``error processing package opensearch``).
 
       Remplacez ``<password>`` par un mot de passe fort : de 8 à 100 caractères, avec au moins une majuscule, une minuscule, un chiffre et un caractère spécial, et évalué ``strong`` ou mieux par le contrôle de robustesse ``zxcvbn`` d'OpenSearch. Si le mot de passe contient des caractères interprétés par le shell, placez-le entre apostrophes simples. Il en va de même si vous installez depuis un dépôt.
 
-      Cela n'est nécessaire que pour installer le paquet. ``plugins.security.disabled: true`` au point 3 ci-dessous continue de désactiver le plugin de sécurité pour le développement. Pour la configuration de la sécurité en environnement de production, consultez :doc:`security`.
+      Cela n'est nécessaire que pour installer le package. ``plugins.security.disabled: true`` au point 3 ci-dessous continue de désactiver le plugin de sécurité pour le développement. Pour la configuration de la sécurité en environnement de production, consultez :doc:`security`.
 
    Vous pouvez également ajouter un dépôt pour l'installation.
    Pour plus de détails, consultez `Installing OpenSearch <https://opensearch.org/docs/latest/install-and-configure/install-opensearch/debian/>`__.
@@ -449,12 +475,16 @@ La version DEB est utilisée sur les distributions Linux basées sur DEB telles 
 
        $ sudo vi /etc/opensearch/opensearch.yml
 
-   Paramètres à ajouter ::
+   Paramètres à ajouter :
+
+   ::
 
        configsync.config_path: /etc/opensearch/dictionary/
        plugins.security.disabled: true
 
-   Créez le répertoire des fichiers de dictionnaire ::
+   Créez le répertoire des fichiers de dictionnaire :
+
+   ::
 
        $ sudo install -d -o opensearch -g opensearch -m 0750 /etc/opensearch/dictionary
 
@@ -490,7 +520,9 @@ La version DEB est utilisée sur les distributions Linux basées sur DEB telles 
 
        $ sudo vi /etc/default/fess
 
-   Configurez les informations de connexion à OpenSearch. La valeur par défaut de ``FESS_DICTIONARY_PATH``, ``/var/lib/opensearch/config/``, diffère de ``configsync.config_path`` défini à l'étape 3 : modifiez-la comme suit. Modifiez ``SEARCH_ENGINE_HTTP_URL`` si nécessaire ::
+   Configurez les informations de connexion à OpenSearch. La valeur par défaut de ``FESS_DICTIONARY_PATH``, ``/var/lib/opensearch/config/``, diffère de ``configsync.config_path`` défini à l'étape 3 : modifiez-la comme suit. Modifiez ``SEARCH_ENGINE_HTTP_URL`` si nécessaire :
+
+   ::
 
        SEARCH_ENGINE_HTTP_URL=http://localhost:9200
        FESS_DICTIONARY_PATH=/etc/opensearch/dictionary/
@@ -501,7 +533,9 @@ La version DEB est utilisée sur les distributions Linux basées sur DEB telles 
 
 3. Enregistrement et activation du service
 
-   Activez le service à l'aide de systemd ::
+   Activez le service à l'aide de systemd :
+
+   ::
 
        $ sudo systemctl daemon-reload
        $ sudo systemctl enable opensearch.service
@@ -534,11 +568,15 @@ Une fois l'installation terminée, veuillez vérifier les éléments suivants :
 
    Vérifiez que le répertoire spécifié dans la configuration (``configsync.config_path`` / ``FESS_DICTIONARY_PATH``) existe et dispose des permissions appropriées.
 
-   Pour la version ZIP ::
+   Pour la version ZIP :
+
+   ::
 
        $ ls -ld /path/to/opensearch-3.10.1/config/dictionary/
 
-   Pour les versions RPM/DEB ::
+   Pour les versions RPM/DEB :
+
+   ::
 
        $ sudo ls -ld /etc/opensearch/dictionary/
 

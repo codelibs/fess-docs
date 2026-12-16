@@ -83,7 +83,7 @@ Les détails de chaque élément de ``response`` sont les suivants.
    * - q
      - Terme de recherche demandé (chaîne de caractères). Retourne une chaîne vide lorsque ``q`` est omis.
    * - page_size
-     - Nombre de mots suggérés effectivement retournés (nombre d'éléments de ``suggest_words``). Ce n'est pas la valeur de ``num`` et il peut être inférieur.
+     - Nombre de mots suggérés effectivement retournés (nombre d'éléments de ``suggest_words``, entier). Ce n'est pas la valeur de ``num`` et il peut être inférieur.
    * - record_count
      - Nombre total de mots suggérés correspondants (entier 64 bits).
    * - query_time

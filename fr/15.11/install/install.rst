@@ -150,7 +150,7 @@ Pour exécuter |Fess|, les composants suivants sont nécessaires.
 Application Fess
 ----------------
 
-Il s'agit du système de recherche plein texte principal. Il fournit des fonctionnalités telles que l'interface Web, le crawler et l'indexeur.
+Il s'agit du système de recherche plein texte principal. Il fournit des fonctionnalités telles que l'interface Web, le robot d'exploration et l'indexeur.
 
 OpenSearch
 ----------

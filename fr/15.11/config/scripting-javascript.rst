@@ -38,7 +38,7 @@ autorisé. Mais comme il ne peut pas être compilé en tant qu'expression, il es
 réinterprété comme un bloc d'instructions et s'exécute comme un script valide.
 
 Aux endroits où chaque ligne est traitée comme une expression unique, comme dans les
-scripts Data Store, un script compose de plusieurs instructions ne peut pas être utilisé.
+scripts de magasin de données, un script composé de plusieurs instructions ne peut pas être utilisé.
 Aux endroits où l'ensemble du script est évalué, comme dans les tâches planifiées, vous
 pouvez librement utiliser des instructions multi-lignes, des déclarations de variables
 ``let`` / ``const`` et des structures de contrôle.
@@ -72,16 +72,16 @@ pouvez librement utiliser des instructions multi-lignes, des déclarations de va
    y est la valeur de retour du script. JavaScript n'a pas cette règle.
 
    C'est la seule différence de la migration qui ne produit ni erreur, ni ligne de journal, ni
-   symptôme autre qu'un champ qui se vide silencieusement : un mapping de data store dont le
+   symptôme autre qu'un champ qui se vide silencieusement : un mappage de magasin de données dont le
    script renvoie ``null`` ne définit tout simplement pas ce champ. Écrivez chaque ligne
-   ``champ=expression`` d'un data store comme une expression pure sans point-virgule final, et
+   ``champ=expression`` d'un magasin de données comme une expression pure sans point-virgule final, et
    donnez à chaque script de tâche planifiée un ``return`` explicite.
 
 Syntaxe de base
 ===============
 
-Une ligne sans point-virgule final est ci-dessous une **expression** et peut être utilisée
-partout, y compris dans une ligne ``champ=expression`` d'un data store. Les déclarations
+Dans les exemples ci-dessous, une ligne sans point-virgule final est une **expression** et peut être utilisée
+partout, y compris dans une ligne ``champ=expression`` d'un magasin de données. Les déclarations
 ( ``let`` / ``const`` ), les blocs ``if`` et les boucles sont des **instructions** : elles ne
 peuvent être utilisées que là où l'ensemble du script est évalué, comme dans une tâche
 planifiée, et le script doit contenir un ``return`` explicite pour produire une valeur. Voir
@@ -156,7 +156,7 @@ Conditions
     }
 
     // Opérateur ternaire
-    data.count > 0 ? "Present" : "Absent"
+    data.count > 0 ? "Présent" : "Absent"
 
     // Valeur par défaut (opérateur OR logique ; JavaScript n'a pas d'opérateur Elvis)
     data.title || "Sans titre"
@@ -186,20 +186,20 @@ Boucles
         // ...
     }
 
-Scripts de Data Store
-======================
+Scripts de magasin de données
+=============================
 
-Exemples de scripts pour la configuration Data Store.
+Exemples de scripts pour la configuration de magasin de données.
 
 .. note::
-   Dans les scripts de data store, chaque ligne ``champ=expression`` est évaluée indépendamment en tant qu'expression unique.
+   Dans les scripts de magasin de données, chaque ligne ``champ=expression`` est évaluée indépendamment en tant qu'expression unique.
    Par conséquent, les déclarations de variables telles que ``let`` / ``const`` et les structures de contrôle multi-lignes qui définissent plusieurs champs à la fois (comme les blocs ``if``) ne peuvent pas être utilisées.
-   Lorsque vous utilisez des classes Java, écrivez-les en tant qu'expression unique avec le nom de classe complet (FQCN), et utilisez un opérateur ternaire par champ pour les valeurs conditionnelles (par exemple, ``url=data.published ? data.url : null`` ).
-   Par ailleurs, le nom de variable ``data`` utilisé ici n'est qu'un exemple ; le nom de variable réel dépend du connecteur de data store utilisé. Consultez :doc:`../admin/dataconfig-guide` pour plus de détails.
+   Lorsque vous utilisez des classes Java, écrivez-les en tant qu'expression unique avec le nom de classe complet (FQCN), et utilisez un opérateur ternaire par champ pour les valeurs conditionnelles (par exemple, ``url=data.published ? data.url : null``).
+   Par ailleurs, le nom de variable ``data`` utilisé ici n'est qu'un exemple ; le nom de variable réel dépend du connecteur de magasin de données utilisé. Consultez :doc:`../admin/dataconfig-guide` pour plus de détails.
    Écrivez l'expression sans point-virgule final : une ligne qui ne peut être analysée qu'en tant que bloc d'instructions est évaluée à ``null`` et le champ reste non défini — voir :ref:`javascript-statement-null`.
 
-Mapping de base
-----------------
+Mappage de base
+---------------
 
 ::
 
@@ -213,7 +213,7 @@ Génération d'URL
 
 ::
 
-    // Generation d'URL basee sur l'ID
+    // Génération d'URL basée sur l'ID
     url="https://example.com/article/" + data.id
 
     // Combinaison de plusieurs champs
@@ -230,7 +230,7 @@ Traitement du contenu
     // Suppression des balises HTML
     content=data.html_content.replace(/<[^>]+>/g, "")
 
-    // Concatenation de plusieurs champs
+    // Concaténation de plusieurs champs
     content=data.title + "\n" + data.description + "\n" + data.body
 
     // Limitation de longueur
@@ -241,7 +241,7 @@ Traitement des dates
 
 ::
 
-    // Analyse de date (expression unique utilisant FQCN ; l'interoperabilite Java utilise la meme notation qu'en Groovy)
+    // Analyse de date (expression unique utilisant FQCN ; l'interopérabilité Java utilise la même notation qu'en Groovy)
     last_modified=new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss").parse(data.date_string)
 
     // Conversion depuis un timestamp Unix (le suffixe L des littéraux long n'est pas nécessaire ; utilisez le FQCN java.util.Date)
@@ -271,11 +271,11 @@ Les objets disponibles dans les scripts varient en fonction du contexte d'exécu
      - Conteneur DI. Utilisé pour accéder aux composants via ``container.getComponent("...")``
    * - Tâches planifiées
      - ``executor``
-     - Contrôle d'exécution des jobs ( ``JobExecutor`` ). Nécessaire pour le support de l'arrêt des jobs
-   * - Data Store
+     - Contrôle d'exécution des tâches ( ``JobExecutor`` ). Nécessaire pour le support de l'arrêt des tâches
+   * - Magasin de données
      - (spécifique au connecteur)
-     - Variables d'enregistrement de données fournies par chaque data store. Le nom de la variable dépend du connecteur
-   * - Mappage de chemins
+     - Variables d'enregistrement de données fournies par chaque magasin de données. Le nom de la variable dépend du connecteur
+   * - Mappage de chemin
      - ``url`` , ``matcher``
      - La chaîne URL à convertir et le résultat de la correspondance par expression régulière ( ``Matcher`` ). Disponible lorsque le remplacement porte le préfixe du nom d'un moteur enregistré, par exemple ``javascript:`` (alias ``js:``, ``sai:``)
    * - Boost de document
@@ -287,45 +287,45 @@ Scripts de tâches planifiées
 
 Exemples de scripts JavaScript pour les tâches planifiées.
 Dans les tâches planifiées, ``container`` et ``executor`` sont disponibles.
-Passer ``executor`` à la méthode ``execute()`` du job active le contrôle d'arrêt du job.
+Passer ``executor`` à la méthode ``execute()`` de la tâche active le contrôle d'arrêt de la tâche.
 
 .. note::
    Un script de tâche planifiée est évalué comme un script complet unique.
    Le moteur de script essaie d'abord de le compiler en tant qu'expression, et ne le réinterprète comme un bloc d'instructions qu'en cas d'échec ; vous pouvez donc utiliser des instructions multi-lignes, des déclarations ``let`` / ``const``, des structures de contrôle et une instruction ``return`` de niveau supérieur (voir « Comment les scripts sont évalués » ci-dessus).
    Les exemples ci-dessous « Utilisation des classes Java », « Accès aux composants Fess », « Gestion des erreurs » et « Débogage et journalisation » supposent également ce contexte de script complet.
 
-Exécution d'un job de crawl
-----------------------------
+Exécution d'une tâche d'exploration
+-----------------------------------
 
 ::
 
     return container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor);
 
-Crawl conditionnel
--------------------
+Exploration conditionnelle
+--------------------------
 
 ::
 
     const cal = java.util.Calendar.getInstance();
     const hour = cal.get(java.util.Calendar.HOUR_OF_DAY);
 
-    // Crawl uniquement en dehors des heures de bureau
+    // Explorer uniquement en dehors des heures de bureau
     if (hour < 9 || hour >= 18) {
         return container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor);
     }
     return "Skipped during business hours";
 
-Exécution séquentielle de plusieurs jobs
------------------------------------------
+Exécution séquentielle de plusieurs tâches
+------------------------------------------
 
 ::
 
     const results = [];
 
-    // Mise a jour des suggestions
+    // Mise à jour des suggestions
     results.push(container.getComponent("suggestJob").logLevel("info").sessionId("SUGGEST").execute(executor));
 
-    // Execution du crawl
+    // Exécution de l'exploration
     results.push(container.getComponent("crawlJob").logLevel("info").gcLogging().execute(executor));
 
     return results.join("\n");
@@ -403,14 +403,14 @@ Exécution de recherche
 ::
 
     const searchHelper = container.getComponent("searchHelper");
-    // Configurer les parametres de recherche et executer
+    // Configurer les paramètres de recherche et exécuter
 
 Gestion des erreurs
 ====================
 
 JavaScript n'a pas d'instruction ``import`` ; les contraintes de placement propres à
 Groovy ne s'appliquent donc pas ici. Vous pouvez intercepter les exceptions avec
-``try-catch`` pour contrôler les erreurs de job.
+``try-catch`` pour contrôler les erreurs de tâche.
 
 ::
 
@@ -426,8 +426,8 @@ Groovy ne s'appliquent donc pas ici. Vous pouvez intercepter les exceptions avec
 Débogage et journalisation
 ============================
 
-Sortie de logs
---------------
+Sortie des journaux
+-------------------
 
 ::
 
@@ -492,7 +492,7 @@ La syntaxe suivante, propre à Groovy, doit être réécrite pour JavaScript.
 Interopérabilité Java
 ----------------------
 
-La notation de l'interopérabilité Java est la même que celle de Nashorn, et diffère peu
+La notation de l'interopérabilité Java suit celle de Nashorn, et diffère peu
 de celle de Groovy. Les appels de constructeurs entièrement qualifiés tels que
 ``new java.io.File(...)``, ``java.lang.System.getProperty(...)`` et
 ``new org.codelibs.fess.job.IndexExportJob()`` se résolvent tels quels.
@@ -512,7 +512,7 @@ Bonnes pratiques
 1. **Garder la simplicité** : Éviter les logiques complexes, privilégier un code lisible
 2. **Valeurs par défaut** : Utiliser l'opérateur OR logique (``||``) à la place de l'opérateur Elvis
 3. **Gestion des exceptions** : Gérer les erreurs inattendues avec try-catch approprié
-4. **Sortie de logs** : Afficher des logs pour faciliter le débogage
+4. **Sortie des journaux** : Afficher des journaux pour faciliter le débogage
 5. **Performance** : Minimiser les accès aux ressources externes
 6. **Opérations numériques** : Là où un entier est attendu, utilisez directement le résultat d'un appel de méthode via l'interopérabilité Java, ou convertissez explicitement si nécessaire
 
@@ -522,5 +522,5 @@ Informations de référence
 - `Référence JavaScript de MDN <https://developer.mozilla.org/fr/docs/Web/JavaScript>`__
 - :doc:`scripting-overview` - Aperçu du scripting
 - :doc:`scripting-groovy` - Guide du scripting Groovy (plugin)
-- :doc:`../admin/dataconfig-guide` - Guide de configuration Data Store
+- :doc:`../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - :doc:`../admin/scheduler-guide` - Guide de configuration du planificateur

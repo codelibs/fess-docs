@@ -33,20 +33,20 @@ Renvoie les documents correspondant à la recherche sous forme de téléchargeme
   jeton d'accès s'utilise comme avec ``/api/v2/search``.
 - Au plus ``api.search.export.max.size`` (par défaut : ``1000``) documents sont exportés. Les
   paramètres de pagination (``start``, ``num``) ne sont pas utilisés.
-- Les champs exportés sont ceux de ``api.search.export.fields`` (par défaut :
-  ``title,url_link,last_modified,content_length,filetype``) qui peuvent aussi figurer dans les
-  réponses de l'API.
+- Seuls les champs de ``api.search.export.fields`` (par défaut :
+  ``title,url_link,last_modified,content_length,filetype``) qui peuvent figurer dans les
+  réponses de l'API sont exportés.
 - Les requêtes sont limitées à ``api.search.export.rate.limit.per.minute`` (par défaut : ``10`` ;
   ``0`` signifie illimité) par minute, comptées par utilisateur connecté ou, pour un invité, par IP
-  cliente. Au-delà, l'endpoint répond ``429`` avec un en-tête ``Retry-After``.
+  cliente. Au-delà, le point de terminaison répond ``429`` avec un en-tête ``Retry-After``.
 - Une exportation n'est pas enregistrée dans le journal de recherche.
 
 Paramètres de requête
 ---------------------
 
 Les mêmes paramètres de condition de recherche que pour ``/api/v2/documents/all`` peuvent être
-indiqués, comme ``q``, ``ex_q``, ``fields.*``, ``sort`` et ``lang`` (voir :doc:`api-search`). Toutefois, ``collapse_group`` n'est pas appliqué. En
-plus :
+indiqués, comme ``q``, ``ex_q``, ``fields.*``, ``sort`` et ``lang`` (voir :doc:`api-search`). Toutefois, ``collapse_group`` n'est pas appliqué.
+Les paramètres suivants s'y ajoutent :
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Paramètres de requête

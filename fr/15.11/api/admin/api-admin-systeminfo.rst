@@ -18,8 +18,8 @@ URL de base
 L'accès à cette API nécessite un jeton d'accès disposant de la permission ``Radmin-api``.
 Pour les détails sur l'authentification, consultez :doc:`api-admin-overview`.
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -42,7 +42,7 @@ Requête
 
     GET /api/admin/systeminfo
 
-Cet endpoint n'accepte aucun paramètre de requête.
+Ce point de terminaison n'accepte aucun paramètre de requête.
 
 Réponse
 -------
@@ -89,7 +89,7 @@ Champs de la réponse
    * - ``version``
      - Version du produit |Fess| (ex. : ``15.11``).
    * - ``status``
-     - Code indiquant le résultat du traitement. ``0`` signifie une terminaison normale.
+     - Code indiquant le résultat du traitement. ``0`` signifie un succès.
    * - ``env_props``
      - Liste des variables d'environnement (tableau de ``label`` / ``value``). Les valeurs retournées sont celles obtenues via ``System.getenv()`` ; les éléments sensibles sont masqués (voir la note ci-dessous).
    * - ``system_props``

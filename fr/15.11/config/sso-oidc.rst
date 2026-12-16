@@ -12,7 +12,7 @@ En utilisant l'authentification OpenID Connect, les informations utilisateur aut
 .. note::
    La prise en charge de l'authentification OpenID Connect provient du plugin
    ``fess-sso-oidc``, qui ne fait pas partie de la distribution. Installez-le depuis la page
-   **Système > Plugin** de l'écran d'administration ou avec
+   « Système > Plugin » de l'interface d'administration ou avec
    ``bin/fess-setup install plugin fess-sso-oidc``. Le plugin s'appelle ``fess-sso-oidc`` alors
    que la valeur de ``sso.type`` reste ``oic``.
    Jusque-là, avec ``sso.type=oic``, toute requête vers ``/sso/`` est simplement redirigée vers
@@ -23,22 +23,22 @@ Fonctionnement de l'authentification OpenID Connect
 
 Dans l'authentification OpenID Connect, |Fess| fonctionne comme une Relying Party (RP) et collabore avec un OpenID Provider (OP) externe pour l'authentification.
 
-1. L'utilisateur accède au endpoint SSO de |Fess| (``/sso/``)
-2. |Fess| redirige vers le endpoint d'autorisation de l'OP
+1. L'utilisateur accède au point de terminaison SSO de |Fess| (``/sso/``)
+2. |Fess| redirige vers le point de terminaison d'autorisation de l'OP
 3. L'utilisateur s'authentifie auprès de l'OP
 4. L'OP redirige le code d'autorisation vers |Fess|
-5. |Fess| utilise le code d'autorisation pour obtenir un ID Token depuis le endpoint de token
+5. |Fess| utilise le code d'autorisation pour obtenir un ID Token depuis le point de terminaison de jeton
 6. |Fess| vérifie les claims de l'ID Token (JWT), en extrait les informations utilisateur et connecte l'utilisateur
 
 .. note::
-   |Fess| utilise le flux de code d'autorisation (Authorization Code Flow). L'ID Token est obtenu directement depuis le endpoint de token via un canal arrière (communication serveur à serveur) entre |Fess| et l'OP, sans passer par le navigateur.
-   |Fess| décode l'ID Token pour extraire les claims (``email``, ``groups``, etc.) et constituer les informations utilisateur, mais ne procède pas à la vérification cryptographique de la signature JWT. OpenID Connect Core l'autorise, car le token est reçu directement depuis le endpoint de token via TLS ; l'URL du endpoint de token (``oic.token.server.url``) doit donc être en HTTPS. ``http`` n'est accepté que pour ``localhost``, ``127.x.x.x`` et ``::1``.
+   |Fess| utilise le flux de code d'autorisation (Authorization Code Flow). L'ID Token est obtenu directement depuis le point de terminaison de jeton via un canal arrière (communication serveur à serveur) entre |Fess| et l'OP, sans passer par le navigateur.
+   |Fess| décode l'ID Token pour extraire les claims (``email``, ``groups``, etc.) et constituer les informations utilisateur, mais ne procède pas à la vérification cryptographique de la signature JWT. OpenID Connect Core l'autorise, car le jeton est reçu directement depuis le point de terminaison de jeton via TLS ; l'URL du point de terminaison de jeton (``oic.token.server.url``) doit donc être en HTTPS. ``http`` n'est accepté que pour ``localhost``, ``127.x.x.x`` et ``::1``.
    |Fess| vérifie en revanche les claims : ``aud`` doit contenir ``oic.client.id`` (et ``azp``, lorsqu'il est présent, doit lui être égal), ``exp`` doit être présent et ne pas être dépassé (un décalage d'horloge pouvant atteindre 300 secondes est toléré), et ``iss`` doit être égal à ``oic.issuer`` lorsque cette clé est définie. Sans ``oic.issuer``, ``iss`` n'est pas vérifié et un avertissement est journalisé lors de la première connexion après chaque démarrage. Un ``nonce`` est envoyé avec chaque requête d'autorisation, et le claim ``nonce`` de l'ID Token doit lui être égal ; un jeton sans ce claim, ou avec une autre valeur, est refusé. Un OP qui ne renvoie pas le ``nonce`` ne peut pas être utilisé, et aucun paramètre ne permet de désactiver cette vérification. PKCE (S256) est utilisé par défaut : chaque requête d'autorisation comporte un ``code_challenge``, et la requête de jeton envoie le ``code_verifier``. Définissez ``oic.pkce=false`` dans ``system.properties`` uniquement pour un OP qui rejette PKCE (l'interface d'administration n'a pas de champ pour cela ; la clé est lue à chaque connexion, aucun redémarrage n'est donc nécessaire). ``iat`` et ``nbf`` ne sont pas vérifiés.
 
 Pour l'intégration avec la recherche basée sur les rôles, voir :doc:`security-role`.
 
 .. note::
-   La session de connexion de |Fess| ne prend pas fin lorsque les jetons émis par l'OP expirent. |Fess| ne vérifie ``exp`` du jeton d'ID que lorsque l'utilisateur se connecte, et la durée de vie du jeton n'est pas utilisée pour la session. Lorsque ``oic.jwks.uri`` n'est pas défini, la connexion dure jusqu'à ce que l'utilisateur se déconnecte ou que le délai d'expiration de la session soit atteint. Pour mettre fin à la session |Fess| lorsque l'utilisateur se déconnecte auprès de l'OP, configurez la `Déconnexion par canal arrière (back-channel logout)`_. SAML est différent : sa session prend fin avec celle de l'IdP (voir :doc:`sso-saml`).
+   La session de connexion de |Fess| ne prend pas fin lorsque les jetons émis par l'OP expirent. |Fess| ne vérifie ``exp`` de l'ID Token que lorsque l'utilisateur se connecte, et la durée de vie du jeton n'est pas utilisée pour la session. Lorsque ``oic.jwks.uri`` n'est pas défini, la connexion dure jusqu'à ce que l'utilisateur se déconnecte ou que le délai d'expiration de la session soit atteint. Pour mettre fin à la session |Fess| lorsque l'utilisateur se déconnecte auprès de l'OP, configurez la `Déconnexion par canal arrière (back-channel logout)`_. SAML est différent : sa session prend fin avec celle de l'IdP (voir :doc:`sso-saml`).
 
 .. note::
    Lorsque vous exécutez plusieurs nœuds, définissez la variable d'environnement ``FESS_SESSION_STORE=opensearch`` pour partager la session HTTP entre eux ; une connexion commencée sur un nœud peut alors être terminée sur un autre. Mettez à jour le plugin sur chaque nœud en 15.11 avant de l'activer : un plugin 15.9.0 ne partage pas l'état de la connexion, et un utilisateur qui revient sur un autre nœud reste anonyme. Sans session partagée, configurez le répartiteur de charge pour qu'il rattache chaque session à un seul nœud.
@@ -101,10 +101,10 @@ Configurez les informations obtenues de votre OP.
      - Description
      - Par défaut
    * - ``oic.auth.server.url``
-     - URL du endpoint d'autorisation
+     - URL du point de terminaison d'autorisation
      - ``https://accounts.google.com/o/oauth2/auth``
    * - ``oic.token.server.url``
-     - URL du endpoint de token
+     - URL du point de terminaison de jeton
      - ``https://accounts.google.com/o/oauth2/token``
    * - ``oic.issuer``
      - Identifiant de l'émetteur (optionnel). Lorsqu'il est défini, le claim ``iss`` de l'ID Token doit lui être strictement égal (une barre oblique finale compte)
@@ -114,11 +114,11 @@ Configurez les informations obtenues de votre OP.
      - (vide : pas de back-channel logout)
 
 .. note::
-   Ces URLs et l'émetteur peuvent être obtenus depuis le endpoint Discovery de l'OP (``/.well-known/openid-configuration``) ; l'émetteur correspond à sa valeur ``issuer``.
+   Ces URL et l'émetteur peuvent être obtenus depuis le point de terminaison Discovery de l'OP (``/.well-known/openid-configuration``) ; l'émetteur correspond à sa valeur ``issuer``.
 
-   L'URL du endpoint de token (``oic.token.server.url``) doit être en HTTPS. ``http`` n'est accepté que si l'hôte est ``localhost`` (sans distinction de casse), une adresse IPv4 de la forme ``127.x.x.x`` ou ``::1``. L'hôte est comparé tel qu'il est écrit et n'est jamais résolu ; un nom de service Docker Compose (par exemple ``http://keycloak:8080/...``) ou un nom d'hôte interne est donc refusé en ``http``, même s'il désigne la même machine.
+   L'URL du point de terminaison de jeton (``oic.token.server.url``) doit être en HTTPS. ``http`` n'est accepté que si l'hôte est ``localhost`` (sans distinction de casse), une adresse IPv4 de la forme ``127.x.x.x`` ou ``::1``. L'hôte est comparé tel qu'il est écrit et n'est jamais résolu ; un nom de service Docker Compose (par exemple ``http://keycloak:8080/...``) ou un nom d'hôte interne est donc refusé en ``http``, même s'il désigne la même machine.
 
-   Seul le endpoint de token est contrôlé, pas le endpoint d'autorisation (``oic.auth.server.url``). Le contrôle a lieu à la connexion, pas au démarrage. Définir ``oic.issuer`` n'assouplit pas cette règle ; cela active seulement la vérification du claim ``iss``.
+   Seul le point de terminaison de jeton est contrôlé, pas le point de terminaison d'autorisation (``oic.auth.server.url``). Le contrôle a lieu à la connexion, pas au démarrage. Définir ``oic.issuer`` n'assouplit pas cette règle ; cela active seulement la vérification du claim ``iss``.
 
 Configuration du client
 -----------------------
@@ -235,17 +235,17 @@ Lors de l'enregistrement de |Fess| comme client (RP) côté OP, configurez les i
 Informations à obtenir de l'OP
 -------------------------------
 
-Obtenez les informations suivantes depuis l'écran de configuration ou le endpoint Discovery de l'OP pour la configuration de |Fess| :
+Obtenez les informations suivantes depuis l'écran de configuration ou le point de terminaison Discovery de l'OP pour la configuration de |Fess| :
 
-- **Endpoint d'autorisation (Authorization Endpoint)** : URL pour initier l'authentification utilisateur
-- **Endpoint de token (Token Endpoint)** : URL pour obtenir les tokens
-- **Issuer** (optionnel) : valeur ``issuer`` du document Discovery, utilisée pour ``oic.issuer``
+- **Point de terminaison d'autorisation (Authorization Endpoint)** : URL pour initier l'authentification utilisateur
+- **Point de terminaison de jeton (Token Endpoint)** : URL pour obtenir les jetons
+- **Émetteur (Issuer)** (optionnel) : valeur ``issuer`` du document Discovery, utilisée pour ``oic.issuer``
 - **ID client** : Identifiant client émis par l'OP
 - **Secret client** : Clé secrète utilisée pour l'authentification du client
 
 .. note::
-   La plupart des OP vous permettent de vérifier les URLs des endpoints d'autorisation et de token depuis le
-   endpoint Discovery (``https://<OP>/.well-known/openid-configuration``).
+   La plupart des OP vous permettent de vérifier les URL des points de terminaison d'autorisation et de jeton depuis le
+   point de terminaison Discovery (``https://<OP>/.well-known/openid-configuration``).
 
 Déconnexion par canal arrière (back-channel logout)
 ===================================================
@@ -264,13 +264,13 @@ Définissez le ``jwks_uri`` de l'OP dans ``app/WEB-INF/conf/system.properties``.
 
 - L'interface d'administration n'a pas de champ pour ``oic.jwks.uri``.
 - ``oic.issuer`` et ``oic.client.id`` doivent aussi être définis, car le jeton de déconnexion est vérifié par rapport à eux. Si l'un d'eux est vide, toutes les requêtes de déconnexion sont refusées.
-- ``oic.jwks.uri`` doit être en HTTPS. Comme pour le endpoint de token, ``http`` n'est accepté que lorsque l'hôte est ``localhost``, ``127.x.x.x`` ou ``::1``. Le contrôle a lieu lorsque les clés sont récupérées pour une requête de déconnexion, et une URL qui ne le respecte pas fait refuser la requête.
-- ``jwks_uri`` et ``issuer`` peuvent être obtenus depuis le endpoint Discovery de l'OP (``/.well-known/openid-configuration``), où ``backchannel_logout_supported`` indique si l'OP prend en charge cette fonction.
+- ``oic.jwks.uri`` doit être en HTTPS. Comme pour le point de terminaison de jeton, ``http`` n'est accepté que lorsque l'hôte est ``localhost``, ``127.x.x.x`` ou ``::1``. Le contrôle a lieu lorsque les clés sont récupérées pour une requête de déconnexion, et une URL qui ne le respecte pas fait refuser la requête.
+- ``jwks_uri`` et ``issuer`` peuvent être obtenus depuis le point de terminaison Discovery de l'OP (``/.well-known/openid-configuration``), où ``backchannel_logout_supported`` indique si l'OP prend en charge cette fonction.
 
 Enregistrement auprès de l'OP
 -----------------------------
 
-- Dans les paramètres du client de l'OP, enregistrez ``https://<hôte de Fess>/sso/logout`` comme URL de back-channel logout.
+- Dans les paramètres du client de l'OP, enregistrez ``https://<Hôte Fess>/sso/logout`` comme URL de back-channel logout.
 - Si l'OP propose l'option (``backchannel_logout_session_required``), faites-lui inclure l'identifiant de session (``sid``) dans le jeton de déconnexion. Avec ``sid``, seule la session correspondante prend fin, et non toutes les sessions de l'utilisateur. L'ID Token émis à la connexion doit contenir le même ``sid``.
 
 Comportement
@@ -281,7 +281,7 @@ Comportement
 - Avec ``sid`` dans le jeton, seule la session de la connexion qui porte ce ``sid`` prend fin. Avec ``sub`` seul, toutes les sessions de cet utilisateur ouvertes avant que |Fess| reçoive la requête prennent fin. Une connexion dont l'ID Token ne contenait pas de ``sid`` n'est pas terminée par un jeton qui contient ``sid``.
 - Une session prend fin lors de sa prochaine utilisation, et cette requête est traitée comme anonyme. Aucune déconnexion n'est renvoyée à l'OP ; seule la session |Fess| prend fin. Le journal d'audit enregistre ``SESSION_END`` avec le ``reason`` ``idp_session_ended`` (voir :doc:`../install/security`).
 - La déconnexion est enregistrée dans l'index coordinateur du moteur de recherche (``fess_config.coordinator``), que tous les nœuds lisent ; elle fonctionne donc avec plusieurs nœuds, que les sessions HTTP soient partagées avec ``FESS_SESSION_STORE=opensearch`` ou non. Sur le nœud qui a reçu la requête, la session prend fin sans délai à sa requête suivante. Un autre nœud vérifie l'enregistrement au plus toutes les 30 secondes ; une session peut donc s'y poursuivre jusqu'à 30 secondes après la requête.
-- Si l'index coordinateur ne peut pas être lu, aucune session ne prend fin (un avertissement est journalisé). Avec ``sub`` seul, l'heure d'une connexion peut être comparée à l'heure à laquelle un autre nœud a reçu la requête ; gardez donc les horloges des nœuds synchronisées.
+- Si l'index coordinateur ne peut pas être lu, aucune session ne prend fin (un avertissement est journalisé une seule fois). Avec ``sub`` seul, l'heure d'une connexion peut être comparée à l'heure à laquelle un autre nœud a reçu la requête ; gardez donc les horloges des nœuds synchronisées.
 - La première requête refusée de chaque type est journalisée comme avertissement, et les suivantes au niveau DEBUG. Ni le jeton, ni ``sid``, ni ``sub`` ne sont journalisés.
 - Les jetons de déconnexion chiffrés (JWE) et le front-channel logout ne sont pas pris en charge.
 
@@ -324,7 +324,7 @@ Voici un exemple de configuration recommandée pour les environnements de produc
     oic.auth.server.url=https://op.example.com/authorize
     oic.token.server.url=https://op.example.com/token
 
-    # Issuer (la valeur « issuer » du document Discovery)
+    # Émetteur (la valeur « issuer » du document Discovery)
     oic.issuer=https://op.example.com
 
     # Configuration du client
@@ -353,12 +353,12 @@ Des erreurs d'authentification se produisent
 
 - Vérifiez que l'ID client et le secret client sont correctement configurés
 - Assurez-vous que le scope inclut ``openid``
-- Vérifiez que l'URL du endpoint d'autorisation et l'URL du endpoint de token sont correctes
+- Vérifiez que l'URL du point de terminaison d'autorisation et l'URL du point de terminaison de jeton sont correctes
 - Si la connexion échoue, ``fess.log`` contient un avertissement ``Failed to process the OpenID Connect callback:`` suivi du motif
 - ``The ID token was not issued for this client`` : le claim ``aud`` de l'ID Token n'est pas ``oic.client.id`` ; vérifiez l'ID client
 - ``The ID token has expired`` : les horloges de l'hôte |Fess| et de l'OP diffèrent de plus de 300 secondes ; synchronisez l'heure (NTP)
 - ``The ID token was not issued by the configured issuer`` : ``oic.issuer`` diffère du ``iss`` indiqué dans le message ; copiez exactement la valeur ``issuer`` du document Discovery
-- ``oic.token.server.url must be https`` : utilisez une URL de endpoint de token en HTTPS (``http`` ne fonctionne que pour ``localhost``, ``127.x.x.x`` et ``::1`` ; ``http`` vers un nom de service Docker Compose ou un nom d'hôte interne est également refusé)
+- ``oic.token.server.url must be https`` : utilisez une URL de point de terminaison de jeton en HTTPS (``http`` ne fonctionne que pour ``localhost``, ``127.x.x.x`` et ``::1`` ; ``http`` vers un nom de service Docker Compose ou un nom d'hôte interne est également refusé)
 
 Impossible de récupérer les informations utilisateur
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -375,9 +375,9 @@ Impossible de récupérer les informations utilisateur
 Configuration de débogage
 --------------------------
 
-Pour investiguer les problèmes, vous pouvez afficher des logs détaillés liés à OpenID Connect en ajustant le niveau de log de |Fess|.
+Pour examiner les problèmes, vous pouvez afficher des journaux détaillés liés à OpenID Connect en ajustant le niveau de journalisation de |Fess|.
 
-Dans ``app/WEB-INF/classes/log4j2.xml``, vous pouvez ajouter le logger suivant pour changer le niveau de log :
+Dans ``app/WEB-INF/classes/log4j2.xml``, vous pouvez ajouter le logger suivant pour changer le niveau de journalisation :
 
 ::
 
@@ -385,8 +385,8 @@ Dans ``app/WEB-INF/classes/log4j2.xml``, vous pouvez ajouter le logger suivant p
 
 .. warning::
    Avec ce logger en DEBUG, les claims de l'ID Token (``email``, ``groups``, etc.) sont écrits dans
-   le fichier de log. Rétablissez le niveau de log une fois l'investigation terminée et traitez la
-   sortie de log en conséquence.
+   le fichier journal. Rétablissez le niveau de journalisation une fois l'investigation terminée et traitez la
+   sortie de journal en conséquence.
 
 Référence
 =========

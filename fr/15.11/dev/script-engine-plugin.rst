@@ -1,53 +1,60 @@
 ==================================
-Plugin Script Engine
+Plugin de moteur de script
 ==================================
 
 Vue d'ensemble
 ==============
 
-En développant un plugin Script Engine, vous pouvez ajouter le support de nouveaux
+En développant un plugin de moteur de script, vous pouvez ajouter le support de nouveaux
 langages de script à |Fess|.
 
 Implémentation de base
 ======================
 
-Implémentez l'interface ``ScriptEngine``:
+Étendez ``AbstractScriptEngine``, qui implémente l'interface ``ScriptEngine`` :
 
 .. code-block:: java
 
     package org.codelibs.fess.script.example;
 
-    import org.codelibs.fess.script.ScriptEngine;
     import java.util.Map;
 
-    public class ExampleScriptEngine implements ScriptEngine {
+    import org.codelibs.fess.script.AbstractScriptEngine;
+
+    public class ExampleEngine extends AbstractScriptEngine {
 
         @Override
-        public String getName() {
+        protected String getName() {
             return "example";
         }
 
         @Override
-        public Object evaluate(String script, Map<String, Object> params) {
-            // Logique d'evaluation du script
-            return executeScript(script, params);
+        public Object evaluate(final String template, final Map<String, Object> paramMap) {
+            // Logique d'évaluation du script (remplacez ceci par l'évaluation du modèle)
+            return template;
         }
     }
 
 Enregistrement
 ==============
 
-.. code-block:: java
+``AbstractScriptEngine#register()`` ajoute le moteur à la fabrique de moteurs de script
+sous le nom retourné par ``getName()``. Appelez-la comme ``postConstruct`` depuis un fichier
+de définition DI (``fess_se++.xml``) du plugin :
 
-    @PostConstruct
-    public void register() {
-        ComponentUtil.getScriptEngineManager().add(this);
-    }
+.. code-block:: xml
+
+    <components>
+        <component name="exampleEngine"
+            class="org.codelibs.fess.script.example.ExampleEngine">
+            <postConstruct name="register"></postConstruct>
+        </component>
+    </components>
 
 Exemple d'utilisation
 =====================
 
-Sélection du type de script dans l'interface d'administration:
+Sélection du type de script dans l'écran d'administration :
 
 ::
 

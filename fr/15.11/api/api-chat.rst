@@ -60,14 +60,14 @@ Pour les détails sur l'obtention du jeton CSRF ainsi que sur l'authentification
 Limite de débit
 ===============
 
-``POST /chat`` , ``POST /chat/stream`` et ``DELETE /chat/sessions/{session_id}`` sont soumis à une limite de débit par utilisateur.
+``POST /chat``, ``POST /chat/stream`` et ``DELETE /chat/sessions/{session_id}`` sont soumis à une limite de débit par utilisateur.
 
 - Valeur par défaut : 30 requêtes par minute (par utilisateur)
 - Clé de configuration : ``api.chat.rate.limit.per.user.per.minute``
 - Définir la valeur à ``0`` ou moins désactive la limite de débit.
 
 En cas de dépassement, une erreur ``rate_limited`` (HTTP 429) est retournée. L'en-tête ``Retry-After`` est défini à une valeur fixe de ``60`` (secondes).
-Cette limite de débit est partagée entre ``POST /chat`` , ``POST /chat/stream`` , ``DELETE /chat/sessions/{session_id}``.
+Cette limite de débit est partagée entre ``POST /chat``, ``POST /chat/stream`` et ``DELETE /chat/sessions/{session_id}``.
 
 .. note::
 
@@ -93,7 +93,7 @@ Corps de la requête
 
 Corps JSON avec ``Content-Type: application/json``.
 
-La taille du corps de la requête est limitée à 32 KiB. La dépasser entraîne une erreur ``payload_too_large`` (HTTP 413).
+La taille du corps de la requête est limitée à 32 Kio. La dépasser entraîne une erreur ``payload_too_large`` (HTTP 413).
 
 .. tabularcolumns:: |p{3.5cm}|p{2.5cm}|p{1.5cm}|p{7cm}|
 .. list-table:: ChatRequest
@@ -129,7 +129,7 @@ Exemple de requête :
 .. code-block:: json
 
     {
-      "message": "Fessとは何ですか？",
+      "message": "Présentez-moi Fess",
       "session_id": "abc123def456",
       "fields": {
         "label": "news"
@@ -200,14 +200,14 @@ Exemple de réponse :
       "response": {
         "status": 0,
         "session_id": "abc123def456",
-        "content": "Fessは全文検索サーバーです。主な特徴として...",
+        "content": "Fess est un serveur de recherche plein texte. Ses principales caractéristiques sont...",
         "sources": [
           {
             "rank": 1,
-            "title": "Fessの概要",
+            "title": "Présentation de Fess",
             "url": "https://fess.codelibs.org/ja/overview.html",
             "doc_id": "abcdef0123456789",
-            "snippet": "Fessは...",
+            "snippet": "Fess est...",
             "url_link": "https://fess.codelibs.org/ja/overview.html",
             "go_url": "/go/?docId=abcdef0123456789"
           }
@@ -233,7 +233,7 @@ Codes de statut HTTP
    * - 405
      - La méthode HTTP n'est pas autorisée.
    * - 413
-     - Le corps de la requête dépasse la limite de taille (32 KiB).
+     - Le corps de la requête dépasse la limite de taille (32 Kio).
    * - 415
      - ``Content-Type`` n'est pas ``application/json``, est absent, ou le ``charset`` n'est pas UTF-8.
    * - 429
@@ -257,7 +257,7 @@ Exemple cURL
          -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
-         -d '{"message":"Fessとは何ですか？","session_id":"abc123def456"}'
+         -d '{"message":"Présentez-moi Fess","session_id":"abc123def456"}'
 
 POST /chat/stream
 =================
@@ -311,13 +311,13 @@ Exemple de stream SSE :
 ::
 
     event: phase
-    data: {"phase":"search","status":"start","message":"Searching documents...","keywords":"Fess インストール"}
+    data: {"phase":"search","status":"start","message":"Searching documents...","keywords":"Fess installation"}
 
     event: chunk
-    data: {"content":"Fessは"}
+    data: {"content":"Fess est"}
 
     event: sources
-    data: {"sources":[{"rank":1,"title":"インストールガイド","url":"https://fess.codelibs.org/ja/install.html"}]}
+    data: {"sources":[{"rank":1,"title":"Guide d'installation","url":"https://fess.codelibs.org/ja/install.html"}]}
 
     event: done
     data: {"session_id":"abc123def456"}
@@ -342,7 +342,7 @@ En cas d'échec de validation avant le démarrage du stream, les codes d'erreur 
    * - 405
      - La méthode HTTP n'est pas autorisée.
    * - 413
-     - Le corps de la requête dépasse la limite de taille (32 KiB).
+     - Le corps de la requête dépasse la limite de taille (32 Kio).
    * - 415
      - ``Content-Type`` n'est pas ``application/json``, est absent, ou le ``charset`` n'est pas UTF-8.
    * - 429
@@ -364,7 +364,7 @@ Exemple cURL
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
          --no-buffer \
-         -d '{"message":"Fessの特徴を教えてください"}'
+         -d '{"message":"Parlez-moi des fonctionnalités de Fess"}'
 
 DELETE /chat/sessions/{session_id}
 ===================================

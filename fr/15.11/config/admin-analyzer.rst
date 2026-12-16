@@ -1,24 +1,24 @@
 ==============================
-Configuration de l'Analyzeur
+Configuration de l'Analyzer
 ==============================
 
-À propos de l'Analyzeur
+À propos de l'Analyzer
 ========================
 
 Lors de la création d'un index pour la recherche, il est nécessaire de segmenter les documents pour les enregistrer en tant qu'entrées d'index.
 |Fess| enregistre la fonctionnalité de décomposition des documents en mots en tant qu'Analyzer.
 L'Analyzer est composé de CharFilter, de Tokenizer et de TokenFilter.
 
-Fondamentalement, les éléments plus petits que l'unité segmentée par l'Analyzer ne seront pas trouvés lors d'une recherche.
+En principe, les éléments plus petits que l'unité segmentée par l'Analyzer ne seront pas trouvés lors d'une recherche.
 Par exemple, considérons la phrase « Habiter à Tokyo ».
-Supposons que cette phrase ait été divisée par l'Analyzer en « Tokyo », « à » et « habiter ».
+Supposons que cette phrase ait été divisée par l'Analyzer en « Habiter », « à » et « Tokyo ».
 Dans ce cas, une recherche du terme « Tokyo » donnera des résultats.
 Cependant, une recherche du terme « Kyo » ne donnera pas de résultats.
 
 |Fess| fournit un Analyzer dédié par langue.
 L'Analyzer à appliquer est automatiquement sélectionné en fonction du suffixe du nom de champ dans l'index (par exemple : ``content_ja``, ``content_en``).
 
-Fichiers de définition de l'Analyzeur
+Fichiers de définition de l'Analyzer
 ======================================
 
 L'Analyzer ne dispose pas d'un écran d'administration dédié ; sa configuration se modifie en éditant directement les fichiers de configuration.
@@ -44,7 +44,7 @@ La définition de l'Analyzer lui-même (combinaison de Tokenizer et de TokenFilt
 .. note::
    Si un fichier du même nom existe sous ``fess_indices/_<type>/`` pour la valeur de ``search_engine.type``, il est prioritaire sur le fichier situé directement sous ``fess_indices/``. Pour les types destinés à un OpenSearch sans les plugins CodeLibs (``vanilla``, ``aws`` et l'ancien ``cloud``), ``fess_indices/_vanilla/fess.json`` et ``fess_indices/_vanilla/fess/doc.json`` sont utilisés. Voir :doc:`search-engine-type`.
 
-Enregistrement de l'Analyzeur
+Enregistrement de l'Analyzer
 ==============================
 
 La configuration de l'Analyzer est enregistrée en créant l'index de recherche à partir des fichiers de configuration ci-dessus, au démarrage de |Fess|, lorsque l'index de recherche n'existe pas encore.

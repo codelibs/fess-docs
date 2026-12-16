@@ -15,8 +15,8 @@ URL de base
 
     /api/admin/role
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1

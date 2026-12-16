@@ -43,7 +43,7 @@ Paramètres GCS
 ~~~~~~~~~~~~~~
 
 - Point de terminaison : Point de terminaison GCS (utilise Google Cloud par défaut si vide)
-- ID de projet : ID de projet Google Cloud
+- ID du projet : ID de projet Google Cloud
 - Chemin des identifiants : Chemin du fichier JSON d'identifiants du compte de service
 
 .. note::
@@ -68,19 +68,19 @@ Pour ouvrir la page de liste d'objets illustrée ci-dessous, cliquez sur [Systè
 
 
 Nom
-::::
+~~~
 
 Nom de fichier de l'objet
 
 
 Taille
-::::::
+~~~~~~
 
 Taille de l'objet
 
 
 Dernière modification
-:::::::::::::::::::::
+~~~~~~~~~~~~~~~~~~~~~
 
 Date de dernière modification de l'objet
 

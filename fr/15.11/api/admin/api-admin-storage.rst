@@ -6,11 +6,11 @@ Vue d'ensemble
 ==============
 
 L'API Storage est une API permettant de gérer le stockage d'objets de |Fess|.
-Elle permet de lister les fichiers et répertoires dans le stockage, ainsi que de télécharger, supprimer et envoyer des fichiers.
+Elle permet de lister les fichiers et répertoires dans le stockage, ainsi que de télécharger, supprimer et téléverser des fichiers.
 
 .. note::
 
-   Cette API n'est utilisable que si un plugin fournissant le client de stockage est installé : ``fess-storage-s3`` pour Amazon S3 et les stockages compatibles S3, ou ``fess-storage-gcs`` pour Google Cloud Storage. Les plugins ne sont pas inclus dans la distribution. Sans l'un d'eux, il n'existe aucun client pour le ``storage.type`` configuré et les requêtes échouent. Par exemple, ``GET /api/admin/storage/list`` ne renvoie pas une liste vide mais une erreur avec HTTP ``400`` (``status`` vaut ``1``), dont le ``message`` contient ``No storage client is registered as ...`` (après le préfixe « Storage Access Error ») et indique le plugin à installer. Installez le plugin depuis la page « Système » > « Plugin » de l'écran d'administration ou avec ``bin/fess-setup install plugin fess-storage-s3`` (``fess-storage-gcs`` pour GCS).
+   Cette API n'est utilisable que si un plugin fournissant le client de stockage est installé : ``fess-storage-s3`` pour Amazon S3 et les stockages compatibles S3, ou ``fess-storage-gcs`` pour Google Cloud Storage. Les plugins ne sont pas inclus dans la distribution. Sans l'un d'eux, il n'existe aucun client pour le ``storage.type`` configuré et les requêtes échouent. Par exemple, ``GET /api/admin/storage/list`` ne renvoie pas une liste vide mais une erreur avec HTTP ``400`` (``status`` vaut ``1``), dont le ``message`` contient ``No storage client is registered as ...`` (après le préfixe « Erreur d'accès au stockage ») et indique le plugin à installer. Installez le plugin depuis la page « Système » > « Plugin » de l'écran d'administration ou avec ``bin/fess-setup install plugin fess-storage-s3`` (``fess-storage-gcs`` pour GCS).
 
 URL de base
 ===========
@@ -22,7 +22,7 @@ URL de base
 Authentification
 =================
 
-Tous les endpoints de l'API Admin, y compris l'API Storage, nécessitent une authentification par jeton d'accès.
+Tous les points de terminaison de l'API Admin, y compris l'API Storage, nécessitent une authentification par jeton d'accès.
 Indiquez le jeton d'accès dans l'en-tête ``Authorization`` de la requête.
 
 ::
@@ -31,8 +31,8 @@ Indiquez le jeton d'accès dans l'en-tête ``Authorization`` de la requête.
 
 Pour plus d'informations sur l'obtention d'un jeton d'accès et sur les permissions requises (par défaut, le rôle ``admin-api``), consultez :doc:`api-admin-overview`.
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -52,7 +52,7 @@ Liste des endpoints
      - Suppression d'un fichier
    * - POST
      - /upload
-     - Envoi d'un fichier
+     - Téléversement d'un fichier
 
 Obtention de la liste des fichiers et répertoires
 ====================================================
@@ -169,10 +169,10 @@ Réponse
       }
     }
 
-Envoi d'un fichier
-====================
+Téléversement d'un fichier
+==========================
 
-Envoie un fichier vers le stockage au format ``multipart/form-data``.
+Téléverse un fichier vers le stockage au format ``multipart/form-data``.
 Le répertoire de destination est spécifié via le champ de formulaire ``path``, et non dans le chemin de l'URL.
 
 Requête
@@ -198,7 +198,7 @@ Description des champs
      - Chemin du répertoire de destination (sans slash initial ni final). Si non spécifié, le fichier est enregistré à la racine (directement sous le bucket).
    * - ``file``
      - Oui
-     - Fichier à envoyer
+     - Fichier à téléverser
 
 Réponse
 -------
@@ -215,7 +215,7 @@ Réponse
 Erreurs
 =======
 
-En cas d'échec du traitement, chaque endpoint retourne une réponse avec un ``status`` différent de 0 (``1`` en cas d'erreur de validation).
+En cas d'échec du traitement, chaque point de terminaison retourne une réponse avec un ``status`` différent de 0 (``1`` en cas d'erreur de validation).
 Le champ ``message`` du corps de la réponse contient le détail de l'erreur. Pour plus de détails sur les valeurs de status et les codes de statut HTTP, consultez :doc:`api-admin-overview`.
 
 Les principaux cas d'erreur sont les suivants.
@@ -224,7 +224,7 @@ Les principaux cas d'erreur sont les suivants.
    :header-rows: 1
    :widths: 30 70
 
-   * - Endpoint
+   * - Point de terminaison
      - Principaux cas d'erreur
    * - Obtention de la liste des fichiers et répertoires
      - Lorsque le nombre d'éléments récupérés dépasse la limite maximale, ou lorsque le stockage est inaccessible (y compris lorsqu'aucun plugin de client de stockage n'est installé)
@@ -232,8 +232,8 @@ Les principaux cas d'erreur sont les suivants.
      - Lorsque l'``id`` est invalide ou que le téléchargement échoue
    * - Suppression d'un fichier
      - Lorsque l'``id`` est invalide ou que la suppression échoue
-   * - Envoi d'un fichier
-     - Lorsque ``file`` n'est pas spécifié ou que l'envoi échoue
+   * - Téléversement d'un fichier
+     - Lorsque ``file`` n'est pas spécifié ou que le téléversement échoue
 
 Exemples d'utilisation
 ======================
@@ -263,8 +263,8 @@ Suppression d'un fichier
     curl -X DELETE "http://localhost:8080/api/admin/storage/delete/c2FtcGxlLnR4dA==" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-Envoi d'un fichier
----------------------
+Téléversement d'un fichier
+--------------------------
 
 .. code-block:: bash
 

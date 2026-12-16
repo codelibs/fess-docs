@@ -39,7 +39,9 @@ RRF calcule un score en additionnant l'inverse du rang de chaque document dans c
 résultat de recherche. Lorsqu'un document est récupéré par plusieurs moteurs de recherche,
 ses scores sont cumulés.
 
-Formule ::
+Formule :
+
+::
 
     score(d) = Σ 1 / (k + rank(d))
 
@@ -62,7 +64,9 @@ Configuration
 fess_config.properties
 ----------------------
 
-Configuration de base ::
+Configuration de base :
+
+::
 
     # Taille de la fenêtre (nombre de résultats à fusionner)
     # Remarque : doit être >= paging.search.page.max.size × 2.
@@ -118,11 +122,15 @@ Propriétés système JVM
 ----------------------
 
 Les moteurs de recherche à utiliser sont spécifiés en tant que propriété système JVM. Ajoutez la
-ligne suivante dans ``fess.in.sh`` ::
+ligne suivante dans ``fess.in.sh`` :
+
+::
 
     FESS_JAVA_OPTS="$FESS_JAVA_OPTS -Drank.fusion.searchers=default,semantic_chunk"
 
-Pour ``fess.in.bat``, écrivez plutôt ::
+Pour ``fess.in.bat``, écrivez plutôt :
+
+::
 
     set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Drank.fusion.searchers=default,semantic_chunk
 
@@ -133,7 +141,7 @@ Ce paramètre se comporte comme suit :
   les autres réglages, ``-Dfess.config.`` ou ``-Dfess.system.`` (par exemple
   ``-Dfess.config.rank.fusion.searchers``), ne sont pas reconnues.
 - À la place d'une option JVM, vous pouvez également le saisir sur une seule ligne, sous la forme
-  ``rank.fusion.searchers=default,semantic_chunk``, dans le champ « Propriétés système » de la
+  ``rank.fusion.searchers=default,semantic_chunk``, dans le champ « Propriété système » de la
   page « Système > Général » de l'interface d'administration. Notez que la valeur de ce champ
   n'est appliquée que si aucune propriété système du même nom n'est déjà définie. Une option
   ``-D`` est donc prioritaire, et modifier une valeur déjà appliquée nécessite un redémarrage de
@@ -182,7 +190,9 @@ distribution standard d'OpenSearch et dans l'image ``ghcr.io/codelibs/fess-opens
 dans la distribution minimale.
 
 Les réglages se placent dans ``fess_config.properties`` (toute modification nécessite un
-redémarrage de |Fess|) ::
+redémarrage de |Fess|) :
+
+::
 
     rank.fusion.engine.enabled=true
     rank.fusion.combination.technique=rrf
@@ -318,7 +328,9 @@ réellement à l'œuvre.
 Ces deux valeurs sont ajoutées dynamiquement au moment de la recherche et ne sont pas stockées
 dans l'index. Elles ne figurent pas non plus par défaut dans la réponse de ``/api/v2/search`` :
 pour les consulter, ajoutez la ligne suivante dans ``fess_config.properties``, puis redémarrez
-|Fess| ::
+|Fess| :
+
+::
 
     query.additional.api.response.fields=rf_score,searcher
 
@@ -334,7 +346,9 @@ Impact sur le nombre de résultats
 
 Lorsque |Fess| exécute le Rank Fusion, le nombre total de résultats retourné n'est pas celui du
 moteur principal (le moteur ``default``, enregistré en tête de liste) tel quel : il est corrigé
-comme suit ::
+comme suit :
+
+::
 
     nombre total de résultats = nombre total de résultats du moteur principal + correction
 
@@ -399,7 +413,9 @@ Recherche hybride de base
 3. Fusionner les deux résultats avec RRF
 4. Générer le classement final
 
-Flux de recherche ::
+Flux de recherche :
+
+::
 
     User Query
         ↓
@@ -524,13 +540,17 @@ La recherche est lente
 
 **Solutions** :
 
-1. Ajuster ``rank.fusion.threads`` ::
+1. Ajuster ``rank.fusion.threads`` :
+
+   ::
 
        rank.fusion.threads=4
 
 2. Réduire ``rank.fusion.window_size``. Cette valeur ne pouvant pas descendre en dessous de sa
    borne inférieure (``paging.search.page.max.size × 2``), les deux réglages suivants doivent être
-   définis ensemble dans la configuration par défaut ::
+   définis ensemble dans la configuration par défaut :
+
+   ::
 
        paging.search.page.max.size=50
        rank.fusion.window_size=100

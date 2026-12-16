@@ -3,7 +3,7 @@ Connecteur Git
 ==================================
 
 Aperçu
-====
+======
 
 Le connecteur Git fournit la fonctionnalité permettant de récupérer les fichiers
 d'un dépôt Git et de les enregistrer dans l'index |Fess|.
@@ -11,7 +11,7 @@ d'un dépôt Git et de les enregistrer dans l'index |Fess|.
 Cette fonctionnalité nécessite le plugin ``fess-ds-git``.
 
 Dépôts pris en charge
-==============
+=====================
 
 - GitHub (public/privé)
 - GitLab (public/privé)
@@ -20,7 +20,7 @@ Dépôts pris en charge
 - Autres services d'hébergement Git
 
 Prérequis
-========
+=========
 
 1. L'installation du plugin est requise
 2. Pour les dépôts privés, les informations d'authentification sont nécessaires
@@ -29,17 +29,17 @@ Prérequis
 Installation du plugin
 ------------------------
 
-Installez depuis l'interface d'administration via "Système" -> "Plugins".
+Installez depuis l'interface d'administration via « Système » → « Plugin ».
 
 Ou consultez :doc:`../../admin/plugin-guide` pour plus de détails.
 
 Configuration
-========
+=============
 
-Configurez depuis l'interface d'administration via "Crawler" -> "Data Store" -> "Nouveau".
+Configurez depuis l'interface d'administration via « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
---------
+---------------------
 
 .. list-table::
    :header-rows: 1
@@ -55,7 +55,7 @@ Configuration de base
      - Oui
 
 Configuration des paramètres
-----------------
+----------------------------
 
 Exemple de dépôt public :
 
@@ -78,7 +78,7 @@ Exemple de dépôt privé (avec authentification) :
     prev_commit_id=
 
 Liste des paramètres
-~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -89,16 +89,16 @@ Liste des paramètres
      - Description
    * - ``uri``
      - Oui
-     - URI du dépôt Git (pour le clone). N'incluez pas d'identifiants (nom d'utilisateur, mot de passe, token) dans l'URI ; indiquez-les avec ``username`` et ``password``. ``uri`` n'est pas chiffré
+     - URI du dépôt Git (pour le clone). N'incluez pas d'identifiants (nom d'utilisateur, mot de passe, jeton) dans l'URI ; indiquez-les avec ``username`` et ``password``. ``uri`` n'est pas chiffré
    * - ``base_url``
      - Non
-     - URL de base pour l'affichage des fichiers. Si non défini, les URLs seront vides et la suppression automatique des fichiers supprimés sera désactivée
+     - URL de base pour l'affichage des fichiers. Si non défini, les URL seront vides et la suppression automatique des fichiers supprimés sera désactivée
    * - ``username``
      - Non
      - Nom d'utilisateur pour l'authentification Git. Utilisé avec ``password``
    * - ``password``
      - Non
-     - Mot de passe ou token pour l'authentification Git. Utilisé avec ``username``. Stocké chiffré
+     - Mot de passe ou jeton pour l'authentification Git. Utilisé avec ``username``. Stocké chiffré
    * - ``extractors``
      - Non
      - Configuration des extracteurs par type MIME
@@ -107,16 +107,16 @@ Liste des paramètres
      - Extracteur de repli quand aucun motif MIME ne correspond (par défaut : ``tikaExtractor``)
    * - ``prev_commit_id``
      - Non
-     - ID du commit précédent (pour le crawl différentiel). Mis à jour automatiquement après un crawl réussi
+     - ID du commit précédent (pour l'exploration incrémentale). Mis à jour automatiquement après une exploration réussie
    * - ``commit_id``
      - Non
-     - ID de commit cible (par défaut : HEAD). Une branche ou un tag peut être spécifié (pour un tag, voir aussi « Spécifier une branche » ci-dessous)
+     - ID de commit cible (par défaut : HEAD). Une branche ou un tag peut être spécifié (pour un tag, voir aussi « Spécification de branche » ci-dessous)
    * - ``ref_specs``
      - Non
-     - Git ref specs (par défaut : ``+refs/heads/*:refs/heads/*``). Pour récupérer les tags, spécifiez ``+refs/tags/*:refs/tags/*`` (voir « Spécifier une branche » ci-dessous)
+     - Git ref specs (par défaut : ``+refs/heads/*:refs/heads/*``). Pour récupérer les tags, spécifiez ``+refs/tags/*:refs/tags/*`` (voir « Spécification de branche » ci-dessous)
    * - ``repository_path``
      - Non
-     - Chemin du dépôt local. Si non défini, un répertoire temporaire est créé et supprimé après le crawl
+     - Chemin du dépôt local. Si non défini, un répertoire temporaire est créé et supprimé après l'exploration
    * - ``include_pattern``
      - Non
      - Filtre d'inclusion des chemins de fichier (regex)
@@ -134,7 +134,7 @@ Liste des paramètres
      - Intervalle de traitement entre chaque fichier (en millisecondes, par défaut : ``0``)
 
 Configuration du script
---------------
+-----------------------
 
 ::
 
@@ -176,28 +176,28 @@ Champs disponibles
    * - ``author``
      - Informations sur le dernier auteur du commit (PersonIdent)
    * - ``committer``
-     - Informations sur le commiteur (PersonIdent). Peut différer de l'auteur
+     - Informations sur le committer (PersonIdent). Peut différer de l'auteur
    * - ``uri``
      - URI du dépôt Git
 
 Authentification Git
-===================
+====================
 
 GitHub Personal Access Token
 -----------------------------
 
 1. Générer un Personal Access Token sur GitHub
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Accédez à https://github.com/settings/tokens :
 
-1. Cliquez sur "Generate new token" -> "Generate new token (classic)"
-2. Entrez un nom de token (ex: Fess Crawler)
-3. Cochez "repo" dans les scopes
-4. Cliquez sur "Generate token"
-5. Copiez le token généré
+1. Cliquez sur « Generate new token » → « Generate new token (classic) »
+2. Entrez un nom de jeton (ex. : Fess Crawler)
+3. Cochez « repo » dans les scopes
+4. Cliquez sur « Generate token »
+5. Copiez le jeton généré
 
-2. Indiquer le token comme mot de passe
+2. Indiquer le jeton comme mot de passe
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
@@ -210,16 +210,16 @@ GitLab Private Token
 --------------------
 
 1. Générer un Access Token sur GitLab
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Dans GitLab User Settings -> Access Tokens :
+Dans GitLab User Settings → Access Tokens :
 
-1. Entrez un nom de token
-2. Cochez "read_repository" dans les scopes
-3. Cliquez sur "Create personal access token"
-4. Copiez le token généré
+1. Entrez un nom de jeton
+2. Cochez « read_repository » dans les scopes
+3. Cliquez sur « Create personal access token »
+4. Copiez le jeton généré
 
-2. Indiquer le token comme mot de passe
+2. Indiquer le jeton comme mot de passe
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
@@ -242,16 +242,16 @@ Indiquez les identifiants avec les paramètres ``username`` et ``password`` au l
 Les identifiants sont utilisés uniquement lorsque ``username`` et ``password`` sont tous les deux spécifiés.
 
 .. warning::
-   N'incluez pas d'identifiants dans ``uri`` (par exemple ``https://<token>@github.com/...``). ``uri`` n'est pas chiffré et s'affiche tel quel dans les paramètres du magasin de données de la console d'administration et dans l'API d'administration. ``password`` est chiffré lors de l'enregistrement. Une configuration avec des identifiants incorporés dans l'URI fonctionne toujours, mais séparez-les en ``username`` et ``password``.
+   N'incluez pas d'identifiants dans ``uri`` (par exemple ``https://<token>@github.com/...``). ``uri`` n'est pas chiffré et s'affiche tel quel dans les paramètres du magasin de données de l'interface d'administration et dans l'API d'administration. ``password`` est chiffré lors de l'enregistrement. Une configuration avec des identifiants incorporés dans l'URI fonctionne toujours, mais séparez-les en ``username`` et ``password``.
 
 .. note::
-   Le connecteur Git prend en charge uniquement l'authentification HTTP/HTTPS (nom d'utilisateur et mot de passe, ou un token d'accès). L'authentification par clé SSH (URI de style ``git@...``) n'est pas prise en charge. Utilisez une URI de style HTTPS.
+   Le connecteur Git prend en charge uniquement l'authentification HTTP/HTTPS (nom d'utilisateur et mot de passe, ou un jeton d'accès). L'authentification par clé SSH (URI de style ``git@...``) n'est pas prise en charge. Utilisez une URI de style HTTPS.
 
 Configuration des extracteurs
-============
+=============================
 
 Extracteurs par type MIME
---------------------
+-------------------------
 
 Spécifiez les extracteurs par type de fichier avec le paramètre ``extractors`` :
 
@@ -262,19 +262,19 @@ Spécifiez les extracteurs par type de fichier avec le paramètre ``extractors``
 Format : ``<regex_type_MIME>:<nom_extracteur>,``
 
 Extracteurs par défaut
-~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
 
 - ``textExtractor`` - Pour les fichiers texte
 - ``tikaExtractor`` - Pour les fichiers binaires (PDF, Word, etc.)
 
-Crawler uniquement les fichiers texte
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Explorer uniquement les fichiers texte
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
     extractors=text/.*:textExtractor,
 
-Crawler tous les fichiers
+Explorer tous les fichiers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
@@ -282,20 +282,20 @@ Crawler tous les fichiers
     extractors=.*:tikaExtractor,
 
 Types de fichiers spécifiques uniquement
-~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
     # Uniquement Markdown, YAML, JSON
     extractors=text/markdown:textExtractor,text/yaml:textExtractor,application/json:textExtractor,
 
-Crawl différentiel
-============
+Exploration incrémentale
+==========================
 
-Crawler uniquement les modifications depuis le dernier commit
-------------------------------------
+Explorer uniquement les modifications depuis le dernier commit
+--------------------------------------------------------------
 
-Après le premier crawl, définissez l'ID du commit précédent dans ``prev_commit_id`` :
+Après la première exploration, définissez l'ID du commit précédent dans ``prev_commit_id`` :
 
 ::
 
@@ -304,11 +304,11 @@ Après le premier crawl, définissez l'ID du commit précédent dans ``prev_comm
     prev_commit_id=a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
 
 .. note::
-   ``prev_commit_id`` est automatiquement mis à jour avec le dernier ID de commit après un crawl réussi.
-   Laissez-le vide pour le premier crawl afin de traiter tous les fichiers ; les crawls suivants ne traiteront que les modifications.
+   ``prev_commit_id`` est automatiquement mis à jour avec le dernier ID de commit après une exploration réussie.
+   Laissez-le vide pour la première exploration afin de traiter tous les fichiers ; les explorations suivantes ne traiteront que les modifications.
 
 Traitement des fichiers supprimés
-------------------------
+---------------------------------
 
 Lorsque ``base_url`` est défini, les fichiers détectés comme supprimés via Git DiffEntry (``ChangeType.DELETE``) sont automatiquement supprimés de l'index.
 
@@ -318,7 +318,7 @@ Lorsqu'un fichier est renommé (``ChangeType.RENAME``), le document à l'ancien 
    La suppression automatique des fichiers supprimés n'est effective que lorsque ``base_url`` est défini. Si ``base_url`` n'est pas défini, l'URL du document est vide et la suppression n'est pas effectuée.
 
 Exemples d'utilisation
-======
+======================
 
 Dépôt public GitHub
 --------------------------
@@ -393,8 +393,8 @@ Script :
     content=content
     last_modified=timestamp
 
-Crawler uniquement la documentation (fichiers Markdown)
---------------------------------------------
+Explorer uniquement la documentation (fichiers Markdown)
+--------------------------------------------------------
 
 Paramètres :
 
@@ -403,45 +403,38 @@ Paramètres :
     uri=https://github.com/codelibs/fess.git
     base_url=https://github.com/codelibs/fess/blob/main/
     extractors=text/markdown:textExtractor,text/plain:textExtractor,
+    include_pattern=.*\.(md|txt)
 
 Script :
 
 ::
 
-    if (mimetype.startsWith("text/")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-    }
+    url=url
+    title=name
+    content=content
+    last_modified=timestamp
 
-Crawler uniquement des répertoires spécifiques
-------------------------------
+Explorer uniquement des répertoires spécifiques
+-----------------------------------------------
 
-Filtrage par script :
+Filtrez avec ``include_pattern`` (expression régulière qui doit correspondre à l'ensemble du chemin du fichier) :
 
 ::
 
-    if (path.startsWith("docs/") || path.startsWith("README")) {
-        url=url
-        title=name
-        content=content
-        last_modified=timestamp
-        mimetype=mimetype
-    }
+    include_pattern=docs/.*|README.*
 
 Dépannage
 ======================
 
 Erreur d'authentification
-----------
+-------------------------
 
 **Symptôme** : ``Authentication failed`` ou ``Not authorized``
 
 **Points à vérifier** :
 
 1. Vérifier si le Personal Access Token est correct
-2. Vérifier si le token a les droits appropriés (scope ``repo``)
+2. Vérifier si le jeton a les droits appropriés (scope ``repo``)
 3. Vérifier si le format de l'URI est correct :
 
    ::
@@ -454,7 +447,7 @@ Erreur d'authentification
        # Incorrect
        uri=https://github.com/company/repo.git?token=...
 
-4. Vérifier la date d'expiration du token
+4. Vérifier la date d'expiration du jeton
 
 Dépôt introuvable
 ------------------------
@@ -469,9 +462,9 @@ Dépôt introuvable
 4. Vérifier si vous avez accès au dépôt
 
 Impossible de récupérer les fichiers
-----------------------
+------------------------------------
 
-**Symptôme** : Le crawl réussit mais 0 fichiers
+**Symptôme** : L'exploration réussit mais aucun fichier n'est récupéré
 
 **Points à vérifier** :
 
@@ -481,9 +474,9 @@ Impossible de récupérer les fichiers
 4. Vérifier si des fichiers existent dans la branche cible
 
 Erreur de type MIME
-----------------
+-------------------
 
-**Symptôme** : Certains fichiers ne sont pas crawlés
+**Symptôme** : Certains fichiers ne sont pas explorés
 
 **Solution** :
 
@@ -494,25 +487,25 @@ Ajuster la configuration des extracteurs :
     # Tous les fichiers
     extractors=.*:tikaExtractor,
 
-    # Ajouter des types MIME specifiques
+    # Ajouter des types MIME spécifiques
     extractors=text/.*:textExtractor,application/json:textExtractor,application/xml:textExtractor,
 
 Dépôts volumineux
-----------------
+-----------------
 
-**Symptôme** : Le crawl prend du temps ou mémoire insuffisante
+**Symptôme** : L'exploration prend du temps ou la mémoire est insuffisante
 
 **Solution** :
 
 1. Limiter les fichiers cibles avec ``extractors``
 2. Filtrer des répertoires spécifiques avec le script
-3. Utiliser le crawl différentiel (paramètre ``prev_commit_id``)
-4. Ajuster l'intervalle de crawl
+3. Utiliser l'exploration incrémentale (paramètre ``prev_commit_id``)
+4. Ajuster l'intervalle d'exploration
 
 Spécification de branche
---------------
+------------------------
 
-Pour crawler une branche autre que celle par défaut, spécifiez le nom de la branche ou du tag avec le paramètre ``commit_id`` :
+Pour explorer une branche autre que celle par défaut, spécifiez le nom de la branche ou du tag avec le paramètre ``commit_id`` :
 
 ::
 
@@ -520,7 +513,7 @@ Pour crawler une branche autre que celle par défaut, spécifiez le nom de la br
     base_url=https://github.com/company/repo/blob/develop/
     commit_id=develop
 
-Pour crawler un tag, celui-ci doit avoir été récupéré. Si la valeur par défaut de ``ref_specs`` ne récupère pas les tags, spécifiez ``ref_specs=+refs/tags/*:refs/tags/*`` (seuls les tags sont récupérés, pas les branches) :
+Pour explorer un tag, celui-ci doit avoir été récupéré. Si la valeur par défaut de ``ref_specs`` ne récupère pas les tags, spécifiez ``ref_specs=+refs/tags/*:refs/tags/*`` (seuls les tags sont récupérés, pas les branches) :
 
 ::
 
@@ -530,10 +523,10 @@ Pour crawler un tag, celui-ci doit avoir été récupéré. Si la valeur par dé
     ref_specs=+refs/tags/*:refs/tags/*
 
 Génération d'URL
-=========
+================
 
-Patterns de configuration base_url
-----------------------
+Modèles de configuration de base_url
+------------------------------------
 
 **GitHub** :
 
@@ -558,7 +551,7 @@ L'URL est générée en concaténant simplement ``base_url`` et le chemin du fic
 Dans le chemin du fichier, seuls ``%``, ``#`` et ``?`` sont encodés en pourcentage (``%`` devient ``%25``, ``#`` devient ``%23`` et ``?`` devient ``%3F``), afin qu'un nom de fichier qui les contient ne soit pas interprété comme une séquence d'échappement, un fragment ou une requête. Par exemple, ``100%.txt`` devient ``100%25.txt``. Tous les autres caractères, y compris ``/``, les espaces et les caractères non ASCII, sont conservés tels quels, et ``base_url`` n'est pas modifié. L'encodage n'est appliqué qu'une seule fois, de sorte qu'un ``%23`` déjà présent dans un nom de fichier devient ``%2523``. La même URL est utilisée pour supprimer les fichiers supprimés. Le champ ``path`` n'est pas encodé : une URL construite dans un script (``"https://..." + path``) ne l'est donc pas non plus.
 
 Génération d'URL dans le script
----------------------
+-------------------------------
 
 ::
 
@@ -575,10 +568,10 @@ Ou URL personnalisée :
     content=content
 
 Informations de référence
-========
+=========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs Data Store
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
 - :doc:`ds-database` - Connecteur de base de données
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration Data Store
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - `GitHub Personal Access Tokens <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token>`_
 - `GitLab Personal Access Tokens <https://docs.gitlab.com/ee/user/profile/personal_access_tokens.html>`_

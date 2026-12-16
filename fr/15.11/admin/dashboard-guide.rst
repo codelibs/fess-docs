@@ -36,7 +36,7 @@ Le tableau de bord fournit un outil d'administration Web pour gérer les cluster
    * - fess_suggest_analyzer
      - Métadonnées de suggestion
    * - fess_crawler
-     - Informations de crawl
+     - Informations d'exploration
 
 La partie qui suit ``fess.`` et ``fess.suggest.`` correspond à la date et à l'heure de création de l'index (17 chiffres, ``yyyyMMddHHmmssSSS``).
 

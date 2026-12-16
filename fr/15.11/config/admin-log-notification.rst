@@ -11,7 +11,7 @@ Cette fonctionnalité permet de détecter rapidement les anomalies du système e
 Principales caractéristiques :
 
 - **Canaux de notification pris en charge** : e-mail, Slack, Google Chat
-- **Processus concernés** : application principale, explorateur, génération de suggestions, génération de miniatures
+- **Processus concernés** : application principale, robot d'exploration, génération de suggestions, génération de miniatures
 - **Désactivé par défaut** : fonctionnement par opt-in, une activation explicite est nécessaire
 
 Fonctionnement
@@ -22,7 +22,7 @@ La notification des journaux fonctionne selon le flux suivant.
 1. Le ``LogNotificationAppender`` de Log4j2 capture les événements de journaux dont le niveau est égal ou supérieur au niveau configuré.
 2. Les événements capturés sont accumulés dans un tampon en mémoire (maximum 1 000 entrées par défaut). Lorsque le tampon dépasse sa limite, les événements les plus anciens sont supprimés en premier.
 3. Un minuteur écrit les événements du tampon dans l'index OpenSearch (``fess_log.notification_queue``) à intervalles de 30 secondes.
-4. Le job planifié « Log Notification » lit les événements depuis OpenSearch toutes les 5 minutes, les regroupe par niveau de journalisation et envoie une notification pour chaque niveau.
+4. La tâche planifiée « Log Notification » lit les événements depuis OpenSearch toutes les 5 minutes, les regroupe par niveau de journalisation et envoie une notification pour chaque niveau.
 5. Après l'envoi des notifications, les événements traités sont supprimés de l'index.
 
 .. note::
@@ -46,8 +46,8 @@ Activation depuis l'interface d'administration
 
 1. Connectez-vous à l'interface d'administration.
 2. Sélectionnez « Général » dans le menu « Système ».
-3. Activez la case à cocher « Log Notification ».
-4. Sélectionnez le niveau cible de notification dans « Log Notification Level » (``ERROR``, ``WARN``, ``INFO``, ``DEBUG``, ``TRACE``).
+3. Activez la case à cocher « Notification des journaux ».
+4. Sélectionnez le niveau cible de notification dans « Niveau de notification des journaux » (``ERROR``, ``WARN``, ``INFO``, ``DEBUG``, ``TRACE``).
 5. Cliquez sur le bouton « Mettre à jour ».
 
 .. note::
@@ -55,9 +55,9 @@ Activation depuis l'interface d'administration
    Si vous sélectionnez ``WARN``, les niveaux ``WARN`` et ``ERROR`` seront tous deux notifiés.
 
 .. important::
-   Un job planifié qui échoue (enregistré avec le statut ``fail`` dans le journal des jobs) est
-   journalisé au niveau ``WARN`` (``Failed to execute job: ...``), et non au niveau ``ERROR``. Avec le
-   niveau réglé sur ``ERROR``, les jobs planifiés en échec ne sont donc **pas notifiés**. Pour en être
+   Une tâche planifiée qui échoue (enregistrée avec le statut ``fail`` dans le journal des tâches) est
+   journalisée au niveau ``WARN`` (``Failed to execute job: ...``), et non au niveau ``ERROR``. Avec le
+   niveau réglé sur ``ERROR``, les tâches planifiées en échec ne sont donc **pas notifiées**. Pour en être
    notifié, réglez le niveau sur ``WARN`` ; tous les autres événements ``WARN`` sont alors également
    notifiés.
 
@@ -76,7 +76,7 @@ Configuration des destinataires
 
 Les destinataires (adresses e-mail, URL de Webhook Slack / Google Chat) sont tous configurés
 dans les paramètres « Système » → « Général » de l'interface d'administration. Configurez au moins
-un destinataire. Si aucun destinataire n'est configuré, le job de notification des journaux se termine
+un destinataire. Si aucun destinataire n'est configuré, la tâche de notification des journaux se termine
 sans rien envoyer.
 
 Notification par e-mail
@@ -91,7 +91,7 @@ Pour utiliser la notification par e-mail, la configuration suivante est nécessa
        mail.smtp.server.main.host.and.port=smtp.example.com:587
 
    Définissez-la dans ``fess_env_web.properties``, lu par le processus web de |Fess| qui envoie la
-   notification des journaux et l'e-mail de test des paramètres **Général**. Le crawler s'exécute
+   notification des journaux et l'e-mail de test des paramètres **Général**. Le robot d'exploration s'exécute
    dans un processus distinct qui lit ``fess_env_crawler.properties`` et envoie l'e-mail de fin
    d'exploration : définissez donc aussi la même valeur dans ce fichier. Les fichiers se trouvent dans
    ``app/WEB-INF/classes/`` pour le paquet ZIP et dans ``/etc/fess/`` pour les paquets RPM/DEB. Une
@@ -140,10 +140,10 @@ Les propriétés suivantes peuvent être configurées dans ``fess_config.propert
      - Nombre maximum d'événements conservés dans le tampon en mémoire
    * - ``log.notification.interval``
      - ``300``
-     - Période d'agrégation affichée dans le message de notification (en secondes). Valeur purement indicative qui ne correspond pas à l'intervalle réel d'exécution du job (voir la note ci-dessous).
+     - Période d'agrégation affichée dans le message de notification (en secondes). Valeur purement indicative qui ne correspond pas à l'intervalle réel d'exécution de la tâche (voir la note ci-dessous).
    * - ``log.notification.search.size``
      - ``1000``
-     - Nombre maximum d'événements récupérés depuis OpenSearch par exécution de job
+     - Nombre maximum d'événements récupérés depuis OpenSearch par exécution de tâche
    * - ``log.notification.max.display.events``
      - ``50``
      - Nombre maximum d'événements inclus dans un message de notification
@@ -160,9 +160,9 @@ Les propriétés suivantes peuvent être configurées dans ``fess_config.propert
 
 .. note::
    ``log.notification.interval`` est la valeur utilisée pour le texte « au cours des N dernières secondes »
-   affiché dans le message de notification ; elle ne modifie pas la fréquence d'exécution du job. L'intervalle
-   d'exécution réel est déterminé par la configuration cron du job planifié « Log Notification »
-   (5 minutes par défaut). Pour modifier l'intervalle d'exécution du job, modifiez l'expression cron de ce job
+   affiché dans le message de notification ; elle ne modifie pas la fréquence d'exécution de la tâche. L'intervalle
+   d'exécution réel est déterminé par la configuration cron de la tâche planifiée « Log Notification »
+   (5 minutes par défaut). Pour modifier l'intervalle d'exécution de la tâche, modifiez l'expression cron de cette tâche
    depuis « Système » → « Planificateur », et ajustez également ``log.notification.interval`` afin que
    l'affichage corresponde à la réalité.
 
@@ -229,8 +229,8 @@ Configuration recommandée
      - Raison
    * - Environnement de production
      - ``ERROR``
-     - Notifier uniquement les erreurs critiques et réduire le bruit. Les jobs planifiés en échec ne
-       sont pas notifiés à ce niveau ; utilisez ``WARN`` si vous en avez besoin
+     - Notifier uniquement les erreurs critiques et réduire le bruit. Les tâches planifiées en échec ne
+       sont pas notifiées à ce niveau ; utilisez ``WARN`` si vous en avez besoin
    * - Environnement de staging
      - ``WARN``
      - Inclure les problèmes potentiels dans les notifications
@@ -248,7 +248,7 @@ de la fonctionnalité.
 Les événements étant supprimés après l'envoi des notifications, la taille de l'index ne devrait normalement pas devenir importante.
 
 .. note::
-   Le nombre d'événements traités par exécution de job est limité par ``log.notification.search.size`` (1 000 par
+   Le nombre d'événements traités par exécution de tâche est limité par ``log.notification.search.size`` (1 000 par
    défaut). Les événements accumulés au-delà de cette limite sont supprimés en bloc après l'envoi des notifications
    et ne sont pas reportés aux exécutions suivantes. Dans les environnements où un grand volume de journaux est
    généré en peu de temps, augmentez ``log.notification.search.size`` selon les besoins.
@@ -261,12 +261,12 @@ Les notifications ne sont pas envoyées
 
 1. **Vérifier l'activation**
 
-   Vérifiez que « Log Notification » est activée dans les paramètres « Général » de l'interface d'administration.
+   Vérifiez que « Notification des journaux » est activée dans les paramètres « Général » de l'interface d'administration.
 
 2. **Vérifier les destinataires**
 
    Vérifiez qu'au moins un destinataire (« E-mail de notification », « Slack Webhook URLs » ou
-   « Google Chat Webhook URLs ») est configuré. Si aucun n'est configuré, le job affiche
+   « Google Chat Webhook URLs ») est configuré. Si aucun n'est configuré, la tâche affiche
    ``No notification targets configured.`` et n'envoie rien.
 
 3. **Vérifier la configuration du serveur de messagerie**
@@ -276,10 +276,10 @@ Les notifications ne sont pas envoyées
    Le bouton « Envoyer un e-mail de test » des paramètres **Général** envoie un e-mail via la même
    configuration.
 
-4. **Vérifier le job planifié**
+4. **Vérifier la tâche planifiée**
 
-   Vérifiez que le job « Log Notification » est activé dans « Système » → « Planificateur ».
-   Si ce job est désactivé, aucune notification n'est envoyée.
+   Vérifiez que la tâche « Log Notification » est activée dans « Système » → « Planificateur ».
+   Si cette tâche est désactivée, aucune notification n'est envoyée.
 
 5. **Vérifier les journaux**
 

@@ -47,7 +47,7 @@ Authentification et CSRF
 ``POST /search/summary`` est une requête qui modifie l'état ; l'en-tête ``X-Fess-CSRF-Token`` est donc requis. Pour savoir comment obtenir le jeton CSRF et pour les détails sur l'authentification et les sessions, voir :doc:`api-overview`.
 
 - Les mêmes filtres de rôles, d'hôte virtuel et d'étiquettes que pour ``/api/v2/search`` s'appliquent ; le résumé n'est donc rédigé qu'à partir de documents que l'appelant peut rechercher.
-- Tant que « Connexion obligatoire » est activé, un appelant anonyme reçoit ``auth_required`` (HTTP 401). Sur ce point de terminaison, un jeton d'accès ne remplace pas la connexion.
+- Tant que « Connexion requise » est activé, un appelant anonyme reçoit ``auth_required`` (HTTP 401). Sur ce point de terminaison, un jeton d'accès ne remplace pas la connexion.
 
 Limite de débit
 ===============
@@ -141,7 +141,7 @@ Une réponse réussie est une série d'événements nommés au format ``text/eve
    * - ``sources``
      - Les documents à partir desquels le résumé est rédigé (``{ sources: [AiSummarySource] }``). Il est envoyé en premier, avant l'appel au LLM, de sorte qu'un client peut déjà repérer dans la liste de résultats les documents cités.
    * - ``chunk``
-     - Fragment du texte du résumé (``{ content }``). Le texte cite les sources sous la forme ``[1]``, ``[2]``, etc. Un marqueur peut être coupé entre deux fragments ; affichez donc le texte collecté jusque-là.
+     - Fragment du texte du résumé (``{ content }``). Le texte cite les sources sous la forme ``[1]``, ``[2]``, etc. Un marqueur peut être coupé entre deux fragments ; affichez donc l'ensemble du texte collecté jusque-là.
    * - ``done``
      - Événement final : le résumé est complet (``{ cached }``). ``cached`` vaut ``true`` lorsque le résumé a été servi depuis le cache.
    * - ``no_answer``
@@ -247,7 +247,7 @@ Les échecs survenant avant le début du flux renvoient une enveloppe JSON. Une 
    * - 400
      - Requête non valide (``q`` manquant, valeur dépassant la longueur maximale, ``rag.summary.enabled=false``, requête invalide, etc.).
    * - 401
-     - Une authentification est requise (« Connexion obligatoire » est activé et l'appelant est anonyme).
+     - Une authentification est requise (« Connexion requise » est activé et l'appelant est anonyme).
    * - 403
      - Jeton CSRF manquant ou expiré.
    * - 405

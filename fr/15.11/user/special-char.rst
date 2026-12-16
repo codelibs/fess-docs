@@ -8,7 +8,7 @@ Les caractères suivants ont une signification particulière dans la syntaxe des
 
     + - && || ! ( ) { } [ ] ^ " ~ * ? : \ /
 
-Ces caractères permettent d'invoquer des fonctionnalités de recherche telles que les termes obligatoires/interdits (``+`` ``-``), les opérateurs booléens (``&&`` ``||`` ``!``), le regroupement (``( )``), la recherche par plage (``[ ]`` ``{ }``), la recherche avec pondération (``^``), la recherche de phrase (``"``), la recherche floue et la recherche de proximité (``~``), la recherche par caractère générique (``*`` ``?``) et la recherche par champ (``:``).
+Ces caractères permettent d'invoquer des fonctionnalités de recherche telles que les termes obligatoires/interdits (``+`` ``-``), les opérateurs booléens (``&&`` ``||`` ``!``), le regroupement (``( )``), la recherche par plage (``[ ]`` ``{ }``), la recherche avec boost (``^``), la recherche de phrase (``"``), la recherche floue et la recherche de proximité (``~``), la recherche avec caractères génériques (``*`` ``?``) et la recherche par champ (``:``).
 
 Par exemple, si vous recherchez tels quels des caractères comme ``/`` ou ``:`` présents dans une URL ou un chemin de fichier, ou encore ``+`` ou ``-`` utilisés dans du code, vous risquez d'obtenir des résultats de recherche inattendus. Reportez-vous à la section ci-dessous pour la méthode d'échappement à utiliser.
 
@@ -64,7 +64,7 @@ Utilisation
 Pour traiter un caractère spécial comme un caractère de recherche littéral, utilisez l'une des méthodes suivantes.
 
 * Placez ``\`` immédiatement avant le caractère pour l'échapper. Le caractère unique qui suit est alors traité comme un caractère normal plutôt que comme un élément de la syntaxe de requête.
-* Entourez le terme de recherche de ``"``. La chaîne ainsi entourée est traitée comme une recherche de phrase, et les caractères spéciaux qu'elle contient ne sont pas interprétés comme faisant partie de la syntaxe de requête. Notez cependant que, s'agissant d'une recherche de phrase, des fonctionnalités telles que la recherche par caractère générique (``*`` ``?``) ne sont pas disponibles.
+* Entourez le terme de recherche de ``"``. La chaîne ainsi entourée est traitée comme une recherche de phrase, et les caractères spéciaux qu'elle contient ne sont pas interprétés comme faisant partie de la syntaxe de requête. Notez cependant que, s'agissant d'une recherche de phrase, des fonctionnalités telles que la recherche avec caractères génériques (``*`` ``?``) ne sont pas disponibles.
 
 ::
 
@@ -79,7 +79,7 @@ Par exemple, si vous souhaitez rechercher le terme « C++ » tel quel, échappez
     "C++"
 
 Voir aussi
------------
+==========
 
 - :doc:`search-field`
 - :doc:`search-wildcard`

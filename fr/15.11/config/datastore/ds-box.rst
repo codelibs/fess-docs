@@ -10,7 +10,7 @@ le stockage cloud Box.com et les enregistrer dans l'index de |Fess|.
 
 Ce connecteur s'authentifie auprès de l'entreprise via JWT (Server Authentication)
 et explore récursivement les fichiers accessibles à chaque utilisateur de l'entreprise
-en les empruntant (impersonation). Les utilisateurs à explorer peuvent être restreints
+en usurpant son identité (impersonation). Les utilisateurs à explorer peuvent être restreints
 avec le paramètre ``filter_term``.
 
 Cette fonctionnalité nécessite le plugin ``fess-ds-box``.
@@ -39,14 +39,14 @@ Méthode 1 : Placement direct du fichier JAR
 
 Méthode 2 : Installation depuis l'interface d'administration
 
-1. Ouvrez « Système » → « Plugins »
-2. Uploadez le fichier JAR
+1. Ouvrez « Système » → « Plugin »
+2. Téléversez le fichier JAR
 3. Redémarrez |Fess|
 
 Méthode de configuration
 ========================
 
-Configurez depuis l'interface d'administration : « Crawler » → « DataStore » → « Nouveau ».
+Configurez depuis l'interface d'administration : « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -59,9 +59,9 @@ Configuration de base
      - Exemple de configuration
    * - Nom
      - Company Box Storage
-   * - Nom du handler
+   * - Nom du gestionnaire
      - BoxDataStore
-   * - Actif
+   * - Activé
      - Oui
 
 Configuration des paramètres
@@ -172,7 +172,7 @@ Paramètres de connexion (optionnels)
      - Numéro de port du proxy HTTP
    * - ``refresh_token_interval``
      - ``3540``
-     - Intervalle de renouvellement du token (en secondes). Par défaut 59 minutes.
+     - Intervalle de renouvellement du jeton (en secondes). Par défaut 59 minutes.
 
 Configuration du script
 -----------------------
@@ -492,7 +492,7 @@ Vérifiez que les retours à la ligne sont correctement convertis en ``\n`` :
 Impossible de récupérer les fichiers
 --------------------------------------
 
-**Symptôme** : L'exploration réussit mais 0 fichier
+**Symptôme** : L'exploration réussit mais aucun fichier n'est récupéré
 
 **Points à vérifier** :
 
@@ -504,14 +504,14 @@ Impossible de récupérer les fichiers
 Nombre de fichiers important
 -----------------------------
 
-**Symptôme** : L'exploration prend du temps ou expire
+**Symptôme** : L'exploration prend du temps ou dépasse le délai d'attente
 
 **Solution** :
 
-Répartissez le traitement dans la configuration du DataStore :
+Répartissez le traitement dans la configuration du magasin de données :
 
 1. Ajustez l'intervalle d'exploration
-2. Répartissez sur plusieurs DataStores (par dossier, par exemple)
+2. Répartissez sur plusieurs magasins de données (par dossier, par exemple)
 3. Augmentez le nombre de threads avec le paramètre ``number_of_threads``
 4. Répartissez la charge avec la configuration des planifications
 
@@ -559,9 +559,9 @@ Pour attribuer un rôle fixe à tous les fichiers, spécifiez-le comme suit :
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs DataStore
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
 - :doc:`ds-dropbox` - Connecteur Dropbox
 - :doc:`ds-gsuite` - Connecteur Google Workspace
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration DataStore
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - `Box Developer Documentation <https://developer.box.com/>`_
 - `Box Platform Authentication <https://developer.box.com/guides/authentication/>`_

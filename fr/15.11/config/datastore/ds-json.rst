@@ -39,7 +39,7 @@ Installation du plugin
 
 Méthode 1 : Installation depuis l'interface d'administration
 
-1. Ouvrir « Système » → « Plugins »
+1. Ouvrir « Système » → « Plugin »
 2. Téléverser le fichier JAR
 3. Redémarrer |Fess|
 
@@ -65,7 +65,7 @@ Méthode 2 : Placement direct du fichier JAR
 Configuration
 =============
 
-Configurez depuis l'interface d'administration via « Crawler » → « Data Store » → « Nouveau ».
+Configurez depuis l'interface d'administration via « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -171,22 +171,22 @@ Ordre d'exploration des fichiers
 
 Le filtrage par ``file_suffixes`` s'applique également aux fichiers spécifiés directement via
 ``files``. Les fichiers dont le suffixe ne correspond pas sont ignorés, et la raison en est
-indiquée dans le log.
+indiquée dans le journal.
 
 Un chemin inexistant, un répertoire spécifié dans ``files``, ou un fichier spécifié dans
-``directories`` sont, dans tous les cas, consignés dans le log comme avertissement, et le crawl
-lui-même se poursuit.
+``directories`` sont, dans tous les cas, consignés dans le journal comme avertissement, et l'exploration
+elle-même se poursuit.
 
 ``format``
 ----------
 
-``auto`` lit le début du document et détermine le format à partir de sa syntaxe. Quel que soit
-le format parmi les trois, cette méthode permet de le déterminer correctement dès lors que le
+``auto`` lit le début du document et détermine le format à partir de sa syntaxe. Pour chacun
+des trois formats, cette méthode permet de le déterminer correctement dès lors que le
 fichier est correctement écrit.
 
 Il convient de spécifier explicitement ``format=jsonl`` lorsqu'il s'agit d'un fichier au format
 JSON Lines dont les lignes situées près du début risquent d'être corrompues (ligne de bannière,
-log de progression, enregistrement interrompu en cours de transfert, etc.). En effet, la
+journal de progression, enregistrement interrompu en cours de transfert, etc.). En effet, la
 détection automatique doit pouvoir ignorer de telles lignes pour effectuer son jugement.
 
 Ce paramètre détermine également l'étendue de l'impact d'un enregistrement invalide.
@@ -223,16 +223,16 @@ Spécifier un JSON Pointer désignant un tableau imbriqué permet d'enregistrer 
 
 ``root_path`` est prioritaire sur ``format``. En effet, un document atteint via un JSON Pointer
 n'est pas lu ligne par ligne ; si ``root_path`` est spécifié en même temps que
-``format=jsonl``, un avertissement à ce sujet est consigné dans le log.
+``format=jsonl``, un avertissement à ce sujet est consigné dans le journal.
 
 .. warning::
 
    ``root_path`` doit commencer par ``/``. Si le ``/`` initial est omis, comme dans
    ``data/items``, la valeur ne peut pas être interprétée comme un JSON Pointer et l'ensemble
-   de la configuration Data Store échoue.
+   de la configuration de magasin de données échoue.
    Dans ce cas, l'URL en échec est enregistrée non pas sous le nom du paramètre mais sous celui
-   de la configuration Data Store ; déterminez quel paramètre en est la cause à partir du
-   message ``JSON Pointer expression must start with '/'`` figurant dans le log.
+   de la configuration de magasin de données ; déterminez quel paramètre en est la cause à partir du
+   message ``JSON Pointer expression must start with '/'`` figurant dans le journal.
 
 .. note::
 
@@ -279,9 +279,9 @@ Champs disponibles
   JSON
 - ``<parent>.<enfant>`` — Champ d'un objet imbriqué
 - ``<tableau>[<index>]`` — Élément d'un tableau
-- ``<tableau>.<méthode>`` — Méthodes du ``java.util.List`` transmis, par exemple ``size()`` .
+- ``<tableau>.<méthode>`` — Méthodes du ``java.util.List`` transmis, par exemple ``size()``.
   Les méthodes de tableau JavaScript telles que ``join()`` et ``map()`` n'y sont **pas**
-  disponibles (voir "Jointure de tableaux")
+  disponibles (voir « Jointure de tableaux »)
 
 .. note::
 
@@ -291,7 +291,7 @@ Champs disponibles
 
    Dans |Fess| 15.9, le moteur de script intégré est devenu JavaScript.
    Groovy est fourni sous forme de plugin ``fess-script-groovy``.
-   Le moteur à utiliser est indiqué via le paramètre de la configuration Data Store
+   Le moteur à utiliser est indiqué via le paramètre de la configuration de magasin de données
    ``script_type`` (par exemple ``script_type=javascript``). Si ce paramètre est omis,
    ``groovy`` est utilisé.
    Les références simples et les concaténations de chaînes telles que dans les exemples
@@ -304,7 +304,7 @@ Remarques
 Un paramètre dont le nom correspond à ``app.encrypt.property.pattern`` (par défaut, les
 paramètres se terminant par ``password``, ``key``, ``token`` ou ``secret``) est référencé
 depuis le script comme valant ``null``. Cela permet d'éviter que des identifiants inscrits dans
-les paramètres de la configuration Data Store ne soient copiés dans un champ de l'index.
+les paramètres de la configuration de magasin de données ne soient copiés dans un champ de l'index.
 
 Si un champ de même nom existe côté enregistrement, la valeur de l'enregistrement est
 prioritaire, comme pour les autres paramètres.
@@ -320,16 +320,16 @@ Paramètres incorrects et erreurs
 ================================
 
 Si une valeur non valide est spécifiée pour ``format``, ``include_pattern``,
-``exclude_pattern`` ou ``urls``, le crawl se termine avant même la lecture des fichiers, et une
+``exclude_pattern`` ou ``urls``, l'exploration se termine avant même la lecture des fichiers, et une
 URL en échec incluant le nom du paramètre concerné (exemple : ``JsonDataStore:format``) est
 enregistrée.
 
-Si une valeur non numérique est spécifiée pour ``max_depth``, cela est consigné dans le log et
+Si une valeur non numérique est spécifiée pour ``max_depth``, cela est consigné dans le journal et
 la valeur par défaut est utilisée.
 
 .. note::
 
-   Le crawl d'une configuration Data Store se termine comme un job normal même si aucun élément
+   L'exploration d'un magasin de données se termine normalement en tant que tâche, même si aucun élément
    n'a pu être récupéré. Si le nombre d'éléments récupérés diffère de ce qui était attendu,
    vérifiez le nombre de documents dans l'index, les URL en échec, ainsi que le fichier
    ``fess-crawler.log``.
@@ -358,8 +358,8 @@ Script :
     host="shop.example.com"
     site="shop.example.com"
 
-Fichier de réponse d'API enregistrée
-------------------------------------
+Fichier contenant une réponse d'API enregistrée
+-----------------------------------------------
 
 Paramètres :
 
@@ -421,13 +421,13 @@ Jointure de tableaux
 .. note::
 
    Un tableau JSON est transmis au script sous la forme d'un ``java.util.List`` et un objet
-   JSON imbriqué sous la forme d'un ``java.util.Map`` , et non sous la forme d'un tableau ou
+   JSON imbriqué sous la forme d'un ``java.util.Map``, et non sous la forme d'un tableau ou
    d'un objet JavaScript. Les méthodes de tableau JavaScript n'existent donc pas sur eux :
    ``tags.join(", ")`` échoue avec ``TypeError: tags.join is not a function`` et le champ est
    abandonné. Utilisez ``java.lang.String.join()`` pour joindre une liste de chaînes, ou
    convertissez la liste en tableau JavaScript avec ``Java.from()`` lorsque vous avez besoin de
-   ``map()`` et des autres méthodes de tableau. L'accès par indice ( ``categories[0]`` ) et
-   l'accès aux propriétés d'un objet imbriqué ( ``.name`` ) sont fournis par
+   ``map()`` et des autres méthodes de tableau. L'accès par indice (``categories[0]``) et
+   l'accès aux propriétés d'un objet imbriqué (``.name``) sont fournis par
    l'interopérabilité Java et fonctionnent tels quels.
 
 Configuration des valeurs par défaut
@@ -473,7 +473,7 @@ Dépannage
 Fichier introuvable
 -------------------
 
-**Symptôme** : le log affiche ``... does not exist.``, ``... is not a file.`` ou
+**Symptôme** : le journal affiche ``... does not exist.``, ``... is not a file.`` ou
 ``... is skipped because its suffix is not one of ...``
 
 **Points à vérifier** :
@@ -487,7 +487,7 @@ Fichier introuvable
 Erreur d'analyse JSON
 ---------------------
 
-**Symptôme** : le log affiche ``Failed to parse ...`` ou ``Failed to read ...``, ou une URL en
+**Symptôme** : le journal affiche ``Failed to parse ...`` ou ``Failed to read ...``, ou une URL en
 échec est enregistrée
 
 **Points à vérifier** :
@@ -510,14 +510,14 @@ Erreur d'analyse JSON
 Impossible de récupérer les données
 -----------------------------------
 
-**Symptôme** : le crawl réussit mais le nombre d'éléments est 0
+**Symptôme** : l'exploration réussit mais aucun élément n'est récupéré
 
 **Points à vérifier** :
 
 1. Si ``root_path`` est spécifié, vérifier que ce JSON Pointer correspond à la structure du
-   document (si ce n'est pas le cas, il n'y a pas d'erreur, mais le nombre d'éléments est de 0)
+   document (si ce n'est pas le cas, il n'y a pas d'erreur, mais aucun élément n'est récupéré)
 2. Vérifier que ``include_pattern``, ``exclude_pattern`` et ``file_suffixes`` n'excluent pas la
-   totalité des fichiers ciblés. Dans ce cas, le log affiche ``No sources to process``
+   totalité des fichiers ciblés. Dans ce cas, le journal affiche ``No sources to process``
 3. Vérifier que la configuration du script est correcte (les références de champs doivent être
    sans préfixe ``data.``)
 4. Vérifier que les noms de champs sont corrects (y compris la casse)
@@ -537,7 +537,7 @@ n'existe pas, une URL en échec est enregistrée pour chaque fichier concerné.
 Fichiers JSON volumineux
 ------------------------
 
-**Symptôme** : mémoire insuffisante ou timeout
+**Symptôme** : mémoire insuffisante ou dépassement du délai d'attente
 
 Comme les enregistrements sont lus un par un, la taille totale du fichier n'a pas d'impact
 direct sur la consommation de mémoire. Cependant, un problème peut survenir si un enregistrement
@@ -551,10 +551,10 @@ est extrêmement volumineux, ou si la charge liée à l'indexation est élevée.
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs Data Store
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
 - :doc:`ds-csv` - Connecteur CSV
 - :doc:`ds-database` - Connecteur de base de données
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration Data Store
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - `JSON (JavaScript Object Notation) <https://www.json.org/>`_
 - `JSON Lines <https://jsonlines.org/>`_
 - `JSON Pointer (RFC 6901) <https://datatracker.ietf.org/doc/html/rfc6901>`_

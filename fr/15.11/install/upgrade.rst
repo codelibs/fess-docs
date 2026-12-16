@@ -68,17 +68,17 @@ Sauvegarde des données de configuration
 
    Connectez-vous à l'écran d'administration et cliquez sur « Informations système » → « Sauvegarde ».
 
-   La page de sauvegarde affiche une liste des données de configuration suivantes, article par article.
+   La page de sauvegarde affiche une liste des données de configuration suivantes, élément par élément.
    Cliquez sur chaque ligne pour télécharger (il ne s'agit pas d'un fichier ZIP unique, mais de
-   fichiers individuels par article. Il n'existe pas de fonction de téléchargement groupé ;
-   téléchargez donc les articles nécessaires un par un).
+   fichiers individuels par élément. Il n'existe pas de fonction de téléchargement groupé ;
+   téléchargez donc les éléments nécessaires un par un).
 
    - ``fess_basic_config.bulk`` - Index de configuration (paramètres d'exploration, planificateur,
      étiquettes, correspondances de clés, rôles, authentification Web/fichiers, etc. ; 19 index)
    - ``fess_config.bulk`` - En plus des 19 index ci-dessus, données d'exécution telles que les
-     informations d'exploration, les URL en échec, les journaux de tâches, la file d'attente des
+     informations d'exploration, les URL d'échec, les journaux de tâches, la file d'attente des
      miniatures, etc. (25 index jusqu'à la 15.8 ; la 15.9 ajoute l'index ``tag_type`` qui contient
-     les tags des utilisateurs, soit 26 ; la 15.10 ajoute l'index ``session``, soit 27 dans l'alias
+     les tags utilisateur, soit 26 ; la 15.10 ajoute l'index ``session``, soit 27 dans l'alias
      ``fess_config``, mais le fichier ne contient aucun enregistrement de session, voir :ref:`L'index fess_config.session pour les sessions <upgrade-1510-session-index>`)
    - ``fess_user.bulk`` - Utilisateurs, rôles, groupes
    - ``system.properties`` - Paramètres système, y compris les paramètres généraux
@@ -102,19 +102,25 @@ Sauvegarde des données de configuration
 
 2. **Sauvegarde des fichiers de configuration**
 
-   Version ZIP ::
+   Version ZIP :
+
+   ::
 
        $ cp /path/to/fess/app/WEB-INF/conf/system.properties /backup/
        $ cp /path/to/fess/app/WEB-INF/classes/fess_config.properties /backup/
        $ cp /path/to/fess/bin/fess.in.sh /backup/
 
-   Version RPM ::
+   Version RPM :
+
+   ::
 
        $ sudo cp /etc/fess/system.properties /backup/
        $ sudo cp /etc/fess/fess_config.properties /backup/
        $ sudo cp /etc/sysconfig/fess /backup/
 
-   Version DEB ::
+   Version DEB :
+
+   ::
 
        $ sudo cp /etc/fess/system.properties /backup/
        $ sudo cp /etc/fess/fess_config.properties /backup/
@@ -129,7 +135,9 @@ Sauvegarde des données de configuration
 
 3. **Fichiers de configuration personnalisés**
 
-   Si vous avez des fichiers de configuration personnalisés, sauvegardez-les également ::
+   Si vous avez des fichiers de configuration personnalisés, sauvegardez-les également :
+
+   ::
 
        $ cp /path/to/fess/app/WEB-INF/classes/log4j2.xml /backup/
        $ cp /path/to/fess/lib/classes/tomcat_config.properties /backup/
@@ -137,7 +145,7 @@ Sauvegarde des données de configuration
    .. note::
 
       ``app/WEB-INF/classes/log4j2.xml`` correspond à la configuration des journaux du processus
-      principal (Web) de |Fess|. Les processus enfants tels que le crawler utilisent des fichiers
+      principal (Web) de |Fess|. Les processus enfants tels que le robot d'exploration utilisent des fichiers
       distincts (par exemple ``app/WEB-INF/env/crawler/resources/log4j2.xml``, pour les quatre
       processus ``crawler``, ``suggest``, ``thumbnail`` et ``chunk``) ; si vous les avez
       personnalisés, pensez à les sauvegarder également.
@@ -157,7 +165,9 @@ Sauvegardez l'index en utilisant la fonction de snapshot d'OpenSearch.
    Pour enregistrer un dépôt de système de fichiers (``fs``), vous devez au préalable spécifier le répertoire de destination de sauvegarde dans
    ``path.repo`` du fichier ``opensearch.yml`` d'OpenSearch, puis redémarrer OpenSearch.
 
-1. Configuration du dépôt ::
+1. Configuration du dépôt :
+
+   ::
 
        $ curl -X PUT "http://localhost:9200/_snapshot/fess_backup" -H 'Content-Type: application/json' -d'
        {
@@ -167,11 +177,15 @@ Sauvegardez l'index en utilisant la fonction de snapshot d'OpenSearch.
          }
        }'
 
-2. Création du snapshot ::
+2. Création du snapshot :
+
+   ::
 
        $ curl -X PUT "http://localhost:9200/_snapshot/fess_backup/snapshot_1?wait_for_completion=true"
 
-3. Vérification du snapshot ::
+3. Vérification du snapshot :
+
+   ::
 
        $ curl -X GET "http://localhost:9200/_snapshot/fess_backup/snapshot_1"
 
@@ -196,12 +210,16 @@ pour les fichiers de dictionnaire.
 .. note::
 
    Le nom réel du volume est préfixé par le nom de projet Compose (par défaut, le nom du répertoire
-   où le fichier Compose est placé). Vérifiez le nom exact avec la commande suivante ::
+   où le fichier Compose est placé). Vérifiez le nom exact avec la commande suivante :
+
+   ::
 
        $ docker volume ls
 
 Arrêtez les conteneurs, puis sauvegardez les volumes. Pour l'option ``-v`` de ``docker run``,
-indiquez le nom réel du volume, préfixe inclus ::
+indiquez le nom réel du volume, préfixe inclus :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml stop
     $ PROJECT=$(basename "$(pwd)")
@@ -230,7 +248,9 @@ indiquez le nom réel du volume, préfixe inclus ::
 Arrêtez Fess et OpenSearch.
 
 La version ZIP ne fournit pas de script d'arrêt. Si vous aviez démarré ``bin/fess`` avec
-l'option ``-p``, arrêtez-le à l'aide du fichier PID ::
+l'option ``-p``, arrêtez-le à l'aide du fichier PID :
+
+::
 
     $ kill $(cat /path/to/fess/fess.pid)
     $ kill <opensearch_pid>
@@ -238,12 +258,16 @@ l'option ``-p``, arrêtez-le à l'aide du fichier PID ::
 Si vous l'aviez démarré sans ``-p``, identifiez le PID du processus et exécutez ``kill``
 manuellement (``-d`` seul ne crée pas de fichier PID).
 
-Version RPM/DEB (systemd) ::
+Version RPM/DEB (systemd) :
+
+::
 
     $ sudo systemctl stop fess.service
     $ sudo systemctl stop opensearch.service
 
-Version Docker ::
+Version Docker :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down
 
@@ -252,7 +276,7 @@ Version Docker ::
    Assurez-vous que |Fess| est arrêté avant de commencer l'étape 3, et ne remplacez ni le paquet ni
    les fichiers d'un |Fess| encore en cours d'exécution. Après le remplacement du paquet DEB d'un
    |Fess| 15.8 en cours d'exécution par celui de la 15.9, l'écran de recherche a répondu ``404``
-   jusqu'au redémarrage de |Fess|. Pour les versions des paquets, vérifiez avec
+   jusqu'au redémarrage de |Fess|. Pour les installations par paquet, vérifiez avec
    ``systemctl status fess.service``.
 
 Étape 3 : Installation de la nouvelle version
@@ -263,7 +287,9 @@ Les procédures diffèrent selon la méthode d'installation.
 Version ZIP
 ------------------
 
-1. Téléchargez et décompressez la nouvelle version ::
+1. Téléchargez et décompressez la nouvelle version :
+
+   ::
 
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.11.0/fess-15.11.0.zip
        $ unzip fess-15.11.0.zip
@@ -273,7 +299,9 @@ Version ZIP
       La version archive de |Fess| n'est distribuée qu'au format ZIP (``fess-15.11.0.tar.gz``
       n'est pas fourni).
 
-2. Copiez la configuration de l'ancienne version ::
+2. Copiez la configuration de l'ancienne version :
+
+   ::
 
        $ cp /path/to/old-fess/app/WEB-INF/conf/system.properties /path/to/fess-15.11.0/app/WEB-INF/conf/
        $ cp /path/to/old-fess/app/WEB-INF/classes/fess_config.properties /path/to/fess-15.11.0/app/WEB-INF/classes/
@@ -288,7 +316,9 @@ Version ZIP
       valeurs que vous avez modifiées vous-même. Voir :ref:`upgrade-159-carried-over-config` (depuis 15.8) et :ref:`upgrade-1510-carried-over-config` (depuis 15.9) pour
       les éléments à vérifier.
 
-3. Si vous avez des personnalisations, copiez également ce qui suit ::
+3. Si vous avez des personnalisations, copiez également ce qui suit :
+
+   ::
 
        # Paramètres de Tomcat (le paramètre SAML tomcat.sameSiteCookies=none se trouve ici)
        $ cp /path/to/old-fess/lib/classes/tomcat_config.properties /path/to/fess-15.11.0/lib/classes/
@@ -327,7 +357,7 @@ Version ZIP
    .. warning::
 
       Ne copiez pas les JSP (``app/WEB-INF/view/``) modifiés depuis l'écran d'administration
-      « Design ». L'écran de recherche de la 15.11 est un thème et n'utilise plus ces JSP ;
+      « Conception de la page ». L'écran de recherche de la 15.11 est un thème et n'utilise plus ces JSP ;
       voir :ref:`upgrade-159-static-theme` pour savoir où ces modifications doivent désormais être
       faites.
 
@@ -343,7 +373,9 @@ Version ZIP
 Version RPM/DEB
 ---------------
 
-Installez le package de la nouvelle version ::
+Installez le paquet de la nouvelle version :
+
+::
 
     # RPM
     $ sudo rpm -Uvh fess-15.11.0.rpm
@@ -387,12 +419,16 @@ Installez le package de la nouvelle version ::
 Version Docker
 --------------
 
-1. Obtenez les fichiers Compose de la nouvelle version ::
+1. Obtenez les fichiers Compose de la nouvelle version :
+
+   ::
 
        $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.11.0/compose/compose.yaml
        $ wget https://raw.githubusercontent.com/codelibs/docker-fess/v15.11.0/compose/compose-opensearch3.yaml
 
-2. Récupérez la nouvelle image ::
+2. Récupérez la nouvelle image :
+
+   ::
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml pull
 
@@ -425,8 +461,8 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
 
    - Il est inclus dans la distribution standard d'OpenSearch et dans l'image de la version
      Docker.
-   - **La distribution minimale ne l'inclut pas : la création d'un nouvel index échoue et
-     |Fess| ne peut pas démarrer.**
+   - **La distribution minimale ne l'inclut pas : la création d'un nouvel index échoue et**
+     |Fess| **ne peut pas démarrer.**
    - Le réglage d'index ``knn.derived_source.enabled`` est également toujours envoyé. Sur un
      OpenSearch ancien qui ne le reconnaît pas, la création de l'index échoue, que le plugin
      k-NN soit présent ou non.
@@ -463,14 +499,18 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
 
 2. Réinstallez les plugins. Supprimez d'abord les quatre plugins de l'ancienne version si le
    répertoire d'OpenSearch les contient déjà (``bin/fess-setup install opensearch`` installe lui aussi
-   les quatre plugins) ::
+   les quatre plugins) :
+
+   ::
 
        $ sudo /usr/share/opensearch/bin/opensearch-plugin remove analysis-fess
        $ sudo /usr/share/opensearch/bin/opensearch-plugin remove analysis-extension
        $ sudo /usr/share/opensearch/bin/opensearch-plugin remove minhash
        $ sudo /usr/share/opensearch/bin/opensearch-plugin remove configsync
 
-   Installez ensuite les plugins de la nouvelle version ::
+   Installez ensuite les plugins de la nouvelle version :
+
+   ::
 
        $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.1/opensearch-analysis-fess-3.10.1.zip
        $ sudo /usr/share/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-extension/3.10.1/opensearch-analysis-extension-3.10.1.zip
@@ -504,7 +544,9 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
    À partir d'OpenSearch 3.8.0, la création d'un index est refusée si les fichiers de dictionnaire se trouvent en dehors du répertoire de configuration d'OpenSearch.
    Si, conformément à l'ancienne procédure, ``configsync.config_path`` pointe vers un emplacement situé en dehors du répertoire de configuration, comme ``/var/lib/opensearch/data/config/`` (``/path/to/opensearch/data/config/`` pour la version ZIP),
    |Fess| ne peut pas créer ses index et ne démarre pas.
-   Pour les versions RPM/DEB, copiez les fichiers de dictionnaire vers ``/etc/opensearch/dictionary/`` comme suit ::
+   Pour les versions RPM/DEB, copiez les fichiers de dictionnaire vers ``/etc/opensearch/dictionary/`` comme suit :
+
+   ::
 
        $ sudo install -d -o opensearch -g opensearch -m 0750 /etc/opensearch/dictionary
        $ sudo cp -a /var/lib/opensearch/data/config/. /etc/opensearch/dictionary/
@@ -513,7 +555,9 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
    Modifiez ensuite ``configsync.config_path`` dans ``/etc/opensearch/opensearch.yml`` et ``FESS_DICTIONARY_PATH`` de |Fess| (``/etc/sysconfig/fess`` pour la version RPM, ``/etc/default/fess`` pour la version DEB) pour qu'ils pointent tous deux vers ``/etc/opensearch/dictionary/``.
    Pour la version ZIP, utilisez le répertoire ``config/dictionary/`` d'OpenSearch. Pour plus de détails, consultez :doc:`install-linux`.
 
-4. Démarrez OpenSearch ::
+4. Démarrez OpenSearch :
+
+   ::
 
        $ sudo systemctl start opensearch.service
 
@@ -540,7 +584,9 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
 
    1. OpenSearch étant arrêté (étape 2), installez OpenSearch 3.10.1 et ses plugins dans un autre
       répertoire (par exemple avec ``bin/fess-setup install opensearch`` dans ``fess-15.11.0``), sans
-      le démarrer. Copiez-y ``data/`` et ``config/dictionary/`` de l'ancien répertoire racine ::
+      le démarrer. Copiez-y ``data/`` et ``config/dictionary/`` de l'ancien répertoire racine :
+
+      ::
 
           $ OLD=/path/to/fess-15.9.0/opensearch/opensearch-3.9.0
           $ NEW=/path/to/fess-15.11.0/opensearch/opensearch-3.10.1
@@ -551,7 +597,9 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
    2. Écartez l'ancien répertoire racine, en dehors du répertoire ``opensearch/`` (conservez-le jusqu'à
       la fin de la mise à niveau ; deux répertoires OpenSearch sous ``opensearch/`` laissent
       ``FESS_DICTIONARY_PATH`` non défini dans ``bin/fess.in.sh``), et placez le nouveau répertoire racine
-      à l'ancien chemin. Le nom du répertoire garde l'ancien numéro de version ::
+      à l'ancien chemin. Le nom du répertoire garde l'ancien numéro de version :
+
+      ::
 
           $ mv $OLD /path/to/opensearch-3.9.0-orig
           $ mv $NEW $OLD
@@ -562,8 +610,8 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
       de configuration d'OpenSearch, plutôt que l'ancien chemin absolu. Avec l'ancienne valeur absolue,
       chaque index que la « Réindexation » de l'étape 7 crée enregistre de nouveau des paramètres
       ``*_path`` absolus ; avec ``dictionary/``, les nouveaux index enregistrent des chemins relatifs et
-      sont verts et interrogeables à côté des anciens index. Une installation neuve avec
-      ``bin/fess-setup install opensearch`` de 15.11 définit aussi ``dictionary/``. Définissez-le explicitement (variable d'environnement ou
+      sont verts et interrogeables à côté des anciens index. Une nouvelle installation avec
+      le ``bin/fess-setup install opensearch`` de la 15.11 définit aussi ``dictionary/``. Définissez-le explicitement (variable d'environnement ou
       ``bin/fess.in.sh``), car ``bin/fess.in.sh`` ne le définit de lui-même que pour un OpenSearch situé sous
       ``opensearch/`` dans le répertoire de |Fess| : avec le ``bin/fess.in.sh`` de 15.9.0 copié à
       l'étape 3 (Version ZIP, étape 2) et rien de défini, ``FESS_DICTIONARY_PATH`` n'est pas défini dans
@@ -578,7 +626,9 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
 
    4. Démarrez OpenSearch depuis ``$OLD``, demandez-lui de réessayer l'allocation des shards en échec (nécessaire
       lorsque le cluster est rouge parce qu'OpenSearch a été démarré auparavant à un autre chemin), et vérifiez
-      l'état de santé ::
+      l'état de santé :
+
+      ::
 
           $ curl -X POST "http://localhost:9200/_cluster/reroute?retry_failed=true"
           $ curl "http://localhost:9200/_cluster/health"
@@ -586,7 +636,9 @@ antérieur à cette version, effectuez la mise à niveau en suivant la procédur
 Étape 5 : Démarrage de la nouvelle version
 ============================================
 
-Version ZIP ::
+Version ZIP :
+
+::
 
     $ cd /path/to/fess-15.11.0
     $ ./bin/fess -d -p /path/to/fess-15.11.0/fess.pid
@@ -596,12 +648,16 @@ Version ZIP ::
    L'option ``-p`` crée un fichier PID, qui permet d'arrêter |Fess| lors du prochain arrêt avec
    ``kill $(cat /path/to/fess-15.11.0/fess.pid)``.
 
-Version RPM/DEB ::
+Version RPM/DEB :
+
+::
 
     $ sudo systemctl start opensearch.service
     $ sudo systemctl start fess.service
 
-Version Docker ::
+Version Docker :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 
@@ -612,15 +668,21 @@ Version Docker ::
 
    Vérifiez qu'il n'y a pas d'erreurs.
 
-   Version ZIP ::
+   Version ZIP :
+
+   ::
 
        $ tail -f /path/to/fess/logs/fess.log
 
-   Version RPM/DEB ::
+   Version RPM/DEB :
+
+   ::
 
        $ sudo tail -f /var/log/fess/fess.log
 
-   Version Docker ::
+   Version Docker :
+
+   ::
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml logs -f fess01
 
@@ -654,7 +716,7 @@ En cas de mise à niveau majeure, il est recommandé de recréer l'index.
 
 .. note::
 
-   Les étapes ci-dessous relancent le crawl ; elles ne mettent pas à jour le mapping de l'index
+   Les étapes ci-dessous relancent l'exploration ; elles ne mettent pas à jour le mapping de l'index
    (définitions des champs). Si vous avez besoin d'une réindexation qui met à jour le mapping —
    par exemple pour activer nouvellement la recherche par vecteurs de chunks (recherche
    sémantique) —, exécutez séparément la « Réindexation » sous « Informations système » →
@@ -668,7 +730,7 @@ En cas de mise à niveau majeure, il est recommandé de recréer l'index.
 
    OpenSearch 3.9.0 et les versions ultérieures, dont le 3.10.1 qu'utilise la 15.11, refusent des
    entrées de dictionnaire que la 15.8 acceptait, comme la même entrée ``mapping`` enregistrée deux
-   fois ou un token ``kuromoji`` qui contient une espace. Avec une telle entrée, la « Réindexation »
+   fois ou un jeton ``kuromoji`` qui contient une espace. Avec une telle entrée, la « Réindexation »
    ne crée pas le nouvel index de documents : ``fess.log`` indique seulement ``Failed to create
    index`` et l'ancien index continue de servir les recherches.
    Téléchargez le dictionnaire sous « Système » → « Dictionnaire », supprimez les lignes en double
@@ -704,11 +766,11 @@ Exécutez ``bin/fess-setup upgrade plugins`` après la mise à niveau (avec Dock
 Une connexion avec le mot de passe initial ne permet que de le changer
 ----------------------------------------------------------------------
 
-Jusqu'à la 15.10, une connexion avec un mot de passe figurant dans ``password.invalid.admin.passwords`` (par défaut ``admin`` pour l'utilisateur ``admin``) demandait un nouveau mot de passe, mais la connexion était déjà établie et l'interface d'administration comme ``/api/v2`` restaient utilisables sans le changer. En 15.11, une session qu'un utilisateur local ouvre avec un tel mot de passe, sur la page de connexion ou par ``POST /api/v2/auth/login``, ne peut que changer le mot de passe tant qu'il n'a pas été changé. L'interface d'administration et les autres pages sont redirigées vers l'écran de changement de mot de passe, et ``/api/v2`` répond ``403 password_change_required`` (voir :ref:`api-password-change-required` pour les endpoints qui restent disponibles). Les API web fournies par des plugins (comme ``/api/v1``, ``/json``, ``/suggest`` et ``/mcp``) répondent elles aussi ``403 password_change_required`` à une telle session. Les requêtes sans session, par exemple les appels à l'API d'administration et les autres requêtes qui n'utilisent qu'un jeton d'accès, ne sont pas concernées. Les utilisateurs LDAP et SSO ne sont pas concernés. Un ``password.invalid.admin.passwords`` vide désactive la vérification.
+Jusqu'à la 15.10, une connexion avec un mot de passe figurant dans ``password.invalid.admin.passwords`` (par défaut ``admin`` pour l'utilisateur ``admin``) demandait un nouveau mot de passe, mais la connexion était déjà établie et l'interface d'administration comme ``/api/v2`` restaient utilisables sans le changer. En 15.11, une session qu'un utilisateur local ouvre avec un tel mot de passe, sur la page de connexion ou par ``POST /api/v2/auth/login``, ne peut que changer le mot de passe tant qu'il n'a pas été changé. L'interface d'administration et les autres pages sont redirigées vers l'écran de changement de mot de passe, et ``/api/v2`` répond ``403 password_change_required`` (voir :ref:`api-password-change-required` pour les points de terminaison qui restent disponibles). Les API web fournies par des plugins (comme ``/api/v1``, ``/json``, ``/suggest`` et ``/mcp``) répondent elles aussi ``403 password_change_required`` à une telle session. Les requêtes sans session, par exemple les appels à l'API d'administration et les autres requêtes qui n'utilisent qu'un jeton d'accès, ne sont pas concernées. Les utilisateurs LDAP et SSO ne sont pas concernés. Un ``password.invalid.admin.passwords`` vide désactive la vérification.
 
 Si un script utilise une session ouverte avec le mot de passe initial, changez d'abord le mot de passe. Pour une nouvelle installation, vous pouvez aussi exécuter ``bin/fess-setup init`` ou définir ``index.user.initial_password`` (également possible avec la variable d'environnement ``FESS_CONFIG_INDEX_USER_INITIAL_PASSWORD``) avant le premier démarrage, qui crée l'utilisateur ``admin``.
 
-Tant que l'utilisateur ``admin`` a encore un mot de passe de la liste, |Fess| écrit un avertissement dans ``fess.log`` au démarrage. Connectez-vous en tant que ``admin`` et définissez un nouveau mot de passe, ou changez-le sur la page des utilisateurs avec un autre compte administrateur.
+Tant que l'utilisateur ``admin`` a encore un mot de passe de la liste, |Fess| écrit un avertissement dans ``fess.log`` au démarrage. Connectez-vous en tant que ``admin`` et définissez un nouveau mot de passe, ou changez-le depuis l'écran « Utilisateur » avec un autre compte administrateur.
 
 Une session ouverte avant la mise à niveau n'est pas restreinte, même si elle a été ouverte avec un tel mot de passe. Tant que des nœuds 15.10 et 15.11 fonctionnent ensemble, un nœud 15.10 n'applique pas la restriction, et une session enregistrée par un nœud 15.10 n'est plus restreinte. Changez le mot de passe de ces comptes après la mise à niveau.
 
@@ -717,7 +779,7 @@ Une session ouverte avant la mise à niveau n'est pas restreinte, même si elle 
 Le plugin classic API respecte login.required
 ---------------------------------------------
 
-Tant que ``login.required`` est activé, ``/json`` et ``/suggest`` du plugin classic API (``fess-webapp-classic-api``) répondent ``401`` à un appelant non connecté, comme ``/api/v1`` et ``/api/v2`` ; le ping reste servi. Un jeton d'accès valide permet toujours la recherche, le scroll, les labels, les mots populaires et les suggestions, et les favoris exigent un utilisateur connecté. Mettez le plugin à jour vers sa version 15.11 pour obtenir ce comportement.
+Tant que ``login.required`` est activé, ``/json`` et ``/suggest`` du plugin classic API (``fess-webapp-classic-api``) répondent ``401`` à un appelant non connecté, comme ``/api/v1`` et ``/api/v2`` ; le ping reste servi. Un jeton d'accès valide permet toujours la recherche, le scroll, les étiquettes, les mots populaires et les suggestions, et les favoris exigent un utilisateur connecté. Mettez le plugin à jour vers sa version 15.11 pour obtenir ce comportement.
 
 .. _upgrade-1511-result-collapsing:
 
@@ -761,17 +823,17 @@ La valeur livrée de ``query.collapse.inner.hits.name`` a également changé. Un
 
 .. _upgrade-1511-ai-summary:
 
-Résumé par IA (expérimental)
-----------------------------
+Résumé IA (expérimental)
+------------------------
 
-Le résumé par IA est une nouvelle fonctionnalité expérimentale de la 15.11, désactivée par défaut. ``POST /api/v2/search/summary`` renvoie un court résumé des premiers résultats d'une recherche. Seul un thème qui le prend en charge peut afficher le résumé : le thème ``bootstrap`` fourni ne le prend pas en charge, le thème ``helpdesk`` du dépôt `fess-themes <https://github.com/codelibs/fess-themes>`__ (15.11.6 ou ultérieur) oui. Il nécessite ``rag.summary.enabled=true`` et un plugin LLM (``rag.llm.name``), mais pas ``rag.chat.enabled``. Tant qu'il est désactivé, l'endpoint répond ``400`` ``invalid_request`` et ``features.ai_summary_enabled`` de ``GET /api/v2/ui/config`` vaut ``false``. Tant qu'il est activé, un avertissement est écrit dans ``fess.log`` au démarrage. Voir :ref:`rag-summary` et :doc:`../api/api-summary`.
+Le résumé IA est une nouvelle fonctionnalité expérimentale de la 15.11, désactivée par défaut. ``POST /api/v2/search/summary`` renvoie un court résumé des premiers résultats d'une recherche. Seul un thème qui le prend en charge peut afficher le résumé : le thème ``bootstrap`` fourni ne le prend pas en charge, le thème ``helpdesk`` du dépôt `fess-themes <https://github.com/codelibs/fess-themes>`__ (15.11.6 ou ultérieur) oui. Il nécessite ``rag.summary.enabled=true`` et un plugin LLM (``rag.llm.name``), mais pas ``rag.chat.enabled``. Tant qu'il est désactivé, le point de terminaison répond ``400`` ``invalid_request`` et ``features.ai_summary_enabled`` de ``GET /api/v2/ui/config`` vaut ``false``. Tant qu'il est activé, un avertissement est écrit dans ``fess.log`` au démarrage. Voir :ref:`rag-summary` et :doc:`../api/api-summary`.
 
 .. _upgrade-1511-chat-errors:
 
 Statut des erreurs du LLM dans l'API de chat
 --------------------------------------------
 
-``POST /api/v2/chat`` répond à un échec du LLM avec un statut propre. Jusqu'à la 15.10, tous ces échecs donnaient ``500`` ``internal_error``. La 15.11 répond ``503`` ``service_unavailable`` lorsque le LLM limite le débit, est injoignable ou trop lent, refuse les identifiants, n'a pas le modèle ou n'est pas disponible, et ``error.details.error_code`` contient le code d'erreur du LLM. Un client qui ne traitait que l'échec ``500`` doit aussi traiter ``503``. Voir :doc:`../api/api-chat`.
+``POST /api/v2/chat`` répond à un échec du LLM avec un statut dédié. Jusqu'à la 15.10, tous ces échecs donnaient ``500`` ``internal_error``. La 15.11 répond ``503`` ``service_unavailable`` lorsque le LLM limite le débit, est injoignable ou trop lent, refuse les identifiants, n'a pas le modèle ou n'est pas disponible, et ``error.details.error_code`` contient le code d'erreur du LLM. Un client qui ne traitait que l'échec ``500`` doit aussi traiter ``503``. Voir :doc:`../api/api-chat`.
 
 .. _upgrade-1511-too-long-search-parameters:
 
@@ -782,10 +844,10 @@ Un ``collapse_group`` ou un ``track_total_hits`` trop long est une requête non 
 
 .. _upgrade-1511-badword-length:
 
-Les mots exclus sont limités à 120 caractères
----------------------------------------------
+Les mots interdits sont limités à 120 caractères
+------------------------------------------------
 
-L'écran des mots exclus (Bad Word) et l'API d'administration refusent un mot plus long, et un import CSV l'ignore en écrivant un avertissement.
+L'écran des mots interdits et l'API d'administration refusent un mot plus long, et un téléversement CSV l'ignore en écrivant un avertissement.
 
 Mise à niveau de 15.9 vers 15.11
 ================================
@@ -800,7 +862,7 @@ Adresse IP du client enregistrée dans les journaux
 Jusqu'à la 15.9, le champ ``ip`` du journal d'audit et le champ ``clientIp`` du journal de recherche enregistraient telle quelle la valeur de l'en-tête ``X-Forwarded-For`` de la requête, quelle que soit l'origine de celle-ci. Si l'en-tête contenait plusieurs adresses, toutes étaient enregistrées, et un client pouvait envoyer n'importe quelle valeur.
 La 15.11 détermine l'adresse selon les mêmes règles que la limitation de débit (:doc:`../config/rate-limiting`). ``X-Forwarded-For`` (toutes les lignes, s'il est réparti sur plusieurs lignes d'en-tête) et ``X-Real-IP`` ne sont utilisés que si la source de la requête figure dans ``rate.limit.trusted.proxies`` (valeur par défaut ``127.0.0.1,::1``). ``X-Forwarded-For`` est lu à partir de la droite, et la première adresse qui n'est pas celle d'un proxy de confiance est enregistrée. Sinon, l'adresse de la source est enregistrée. Ces règles s'appliquent même si ``rate.limit.enabled`` vaut ``false``.
 
-Derrière un reverse proxy absent de ``rate.limit.trusted.proxies``, toutes les requêtes sont enregistrées avec l'adresse du proxy. Pour enregistrer l'adresse du client d'origine, ajoutez l'adresse du proxy à ``rate.limit.trusted.proxies``.
+Derrière un proxy inverse absent de ``rate.limit.trusted.proxies``, toutes les requêtes sont enregistrées avec l'adresse du proxy. Pour enregistrer l'adresse du client d'origine, ajoutez l'adresse du proxy à ``rate.limit.trusted.proxies``.
 
 Si une requête provenant d'une adresse absente de ``rate.limit.trusted.proxies`` contient ``X-Forwarded-For`` ou ``X-Real-IP``, la 15.11 écrit dans ``fess.log`` un avertissement qui indique l'adresse de la source et ``rate.limit.trusted.proxies``. L'avertissement n'est écrit qu'une fois après le démarrage, et non pour chaque requête ; il n'indique donc que la première adresse concernée, et il ne contient pas la valeur de l'en-tête. L'en-tête est toujours ignoré : seul le journal change. Comme le formulaire de connexion utilise les mêmes limites (voir « Limite de tentatives du formulaire de connexion » plus bas), tous les clients derrière un tel proxy sont comptés comme une seule adresse, et dès que les échecs de connexion atteignent la limite, les connexions de tous sont refusées. Si vous voyez cet avertissement, ajoutez l'adresse du proxy à ``rate.limit.trusted.proxies``.
 
@@ -810,8 +872,8 @@ Vérification de ``app.cipher.key``
 ----------------------------------
 
 Si ``app.cipher.key`` est vide, la 15.11 interrompt le démarrage et écrit dans ``fess.log`` une erreur qui nomme la clé ``app.cipher.key``. Définissez une clé de 16, 24 ou 32 caractères, ou exécutez ``bin/fess-setup init`` avant le premier démarrage.
-Si elle conserve la valeur fournie dans ``fess_config.properties`` (``___change__me___``), le démarrage se poursuit et la 15.11 écrit un avertissement dans ``fess.log``. Les processus de tâches tels que le crawler n'en écrivent pas.
-Cette clé chiffre des valeurs telles que les mots de passe enregistrés dans les configurations de crawl et de magasin de données, et la valeur fournie est publique. |Fess| ne modifie pas la clé automatiquement. Après modification, les valeurs chiffrées avec l'ancienne clé ne peuvent plus être déchiffrées ; définissez-la donc avant la mise en exploitation.
+Si elle conserve la valeur fournie dans ``fess_config.properties`` (``___change__me___``), le démarrage se poursuit et la 15.11 écrit un avertissement dans ``fess.log``. Les processus de tâches tels que le robot d'exploration n'en écrivent pas.
+Cette clé chiffre des valeurs telles que les mots de passe enregistrés dans les configurations d'exploration et de magasin de données, et la valeur fournie est publique. |Fess| ne modifie pas la clé automatiquement. Après modification, les valeurs chiffrées avec l'ancienne clé ne peuvent plus être déchiffrées ; définissez-la donc avant la mise en exploitation.
 
 La 15.11 interrompt aussi le démarrage lorsque la clé n'a pas la bonne longueur. Avec ``app.cipher.algorithm=aes`` (la valeur fournie ; toute valeur autre que ``blowfish``, ``des`` et ``rsa`` sélectionne également AES), la clé doit faire 16, 24 ou 32 octets. L'erreur nomme ``app.cipher.key`` et sa longueur en octets. Jusqu'à la 15.9, |Fess| démarrait avec une telle clé, puis le chiffrement et le déchiffrement échouaient avec des erreurs telles que ``Invalid AES key length``. Si |Fess| ne démarre pas pour cette raison :
 
@@ -836,7 +898,7 @@ La procédure ZIP de l'étape 3 copie ``fess_config.properties`` depuis l'ancien
    * - ``crawler.failure.url.status.codes``
      - ``404,403,410,401``
      - ``404,403,410,401,5xx``
-     - Une page qui répond avec un statut HTTP 5xx, comme 500, n'est pas enregistrée comme URL en échec (voir « URL en échec : HTTP 5xx et bombes zip suspectées » plus bas). Ajoutez ``5xx``. Un fichier de 15.8.0 contient ``404,403,410``.
+     - Une page qui répond avec un statut HTTP 5xx, comme 500, n'est pas enregistrée comme URL d'échec (voir « URL d'échec : HTTP 5xx et bombes zip suspectées » plus bas). Ajoutez ``5xx``. Un fichier de 15.8.0 contient ``404,403,410``.
    * - ``crawler.metadata.content.excludes``
      - ``resourceName,X-Parsed-By,Content-Encoding.*,Content-Type.*,X-TIKA.*,X-FESS.*``
      - ``resourceName,X-Parsed-By,Content-Encoding.*,Content-Type.*,X-TIKA.*,tk:.*,X-FESS.*,Content-Length``
@@ -854,50 +916,50 @@ La procédure ZIP de l'étape 3 copie ``fess_config.properties`` depuis l'ancien
      - ``esreq``
      - L'icône d'aide de l'écran « Requête à OpenSearch » (``/admin/sereq/``) ouvre ``sereq-guide.html``, qui n'existe pas. Utilisez ``esreq``, le nom du guide de cet écran.
 
-Des clés ont aussi été ajoutées à ``fess_config.properties`` après la 15.9. La 15.10 a ajouté ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.document.ocr.pdf.max.size``, ``crawler.metadata.content.image.includes``, ``crawler.progress.interval``, ``job.stop.processes.on.shutdown``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled``, ``search.result.link.schemes`` et ``thumbnail.fetch.other.host.enabled``. Les clés ajoutées par la 15.11 sont énumérées dans :ref:`upgrade-1511-carried-over-config`. Un fichier repris de 15.9 n'en contient aucune ; 15.11 utilise donc la valeur qu'elle livre pour chacune d'elles et écrit un avertissement dans ``fess.log`` une fois par clé. Rien ne casse ; ajoutez les clés du fichier de 15.11 pour supprimer les avertissements.
+Des clés ont aussi été ajoutées à ``fess_config.properties`` après la 15.9. La 15.10 a ajouté ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.document.ocr.pdf.max.size``, ``crawler.metadata.content.image.includes``, ``crawler.progress.interval``, ``job.stop.processes.on.shutdown``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled``, ``search.result.link.schemes`` et ``thumbnail.fetch.other.host.enabled``. Les clés ajoutées par la 15.11 sont énumérées dans :ref:`upgrade-1511-carried-over-config`. Un fichier repris de 15.9 n'en contient aucune ; 15.11 utilise donc la valeur qu'elle livre pour chacune d'elles et écrit un avertissement dans ``fess.log`` à la première lecture de la clé, une fois par clé. Une clé dont rien ne se sert dans votre configuration (par exemple ``passkey.rp.id``, ``passkey.origins`` et ``passkey.rp.name`` tant que les clés d'accès sont désactivées) ne provoque pas d'avertissement. Rien ne casse ; ajoutez les clés du fichier de 15.11 pour supprimer les avertissements.
 
 .. _upgrade-1510-failure-url:
 
-URL en échec : HTTP 5xx et bombes zip suspectées
+URL d'échec : HTTP 5xx et bombes zip suspectées
 ------------------------------------------------
 
-Jusqu'à 15.9, une page qui répondait avec HTTP 500 n'était ni indexée ni enregistrée comme URL en échec, car la valeur par défaut de ``crawler.failure.url.status.codes`` était ``404,403,410,401``. La version 15.10 ajoute ``5xx``, qui représente tous les statuts de 500 à 599 ; une telle URL apparaît donc sous « Informations système » → « URL en échec » (voir :doc:`../admin/failureurl-guide` et :doc:`../config/crawler-advanced`). Un 503 est enregistré une fois que le crawler a renoncé à le réessayer.
+Jusqu'à 15.9, une page qui répondait avec HTTP 500 n'était ni indexée ni enregistrée comme URL d'échec, car la valeur par défaut de ``crawler.failure.url.status.codes`` était ``404,403,410,401``. La version 15.10 ajoute ``5xx``, qui représente tous les statuts de 500 à 599 ; une telle URL apparaît donc sous « Informations système » → « URL d'échec » (voir :doc:`../admin/failureurl-guide` et :doc:`../config/crawler-advanced`). Un 503 est enregistré une fois que le robot d'exploration a renoncé à le réessayer.
 
 Un ``fess_config.properties`` repris de 15.9 contient encore l'ancienne liste, et une page qui répond avec HTTP 500 n'est alors toujours pas enregistrée. Ajoutez ``5xx`` à la liste, ou comparez le fichier avec celui de 15.11, puis redémarrez |Fess|. Une liste que vous avez définie vous-même n'est pas modifiée par la mise à niveau ; ajoutez-y aussi ``5xx`` si vous voulez que ces pages soient enregistrées. Les versions 15.9 et antérieures lisent chaque entrée de la liste comme un nombre et ne peuvent pas lire ``5xx`` ; supprimez donc l'entrée avant un retour en arrière (voir l'avertissement de :ref:`Procédure de retour arrière <upgrade-1510-rollback-5xx>`).
 
-Un document que l'extracteur Tika rejette comme une bombe zip suspectée est désormais enregistré comme URL en échec et n'est pas indexé, même lorsque ``crawler.ignore.content.exception`` vaut ``true`` (valeur par défaut). Jusqu'à 15.9, il était indexé sans contenu. Les autres erreurs de contenu que ce paramètre ignore sont inchangées. L'extracteur prend un document pour une bombe zip lorsque son texte extrait dépasse ``maxUncompressionSize`` (10 000 000 de caractères) et est en outre plus de ``maxCompressionRatio`` fois plus long que les octets lus ; les deux valeurs se définissent dans ``crawler/extractor+tikaExtractor.xml``. Le rapport est de 100 (la valeur par défaut de Tika), de sorte qu'une archive ou un document Office de texte, qui s'étend de quelques fois à quelques dizaines de fois, est indexé quelle que soit sa taille. Augmentez ``maxCompressionRatio`` si vous devez indexer un document plus compressible, ou diminuez-le pour un contrôle plus strict.
+Un document que l'extracteur Tika rejette comme une bombe zip suspectée est désormais enregistré comme URL d'échec et n'est pas indexé, même lorsque ``crawler.ignore.content.exception`` vaut ``true`` (valeur par défaut). Jusqu'à 15.9, il était indexé sans contenu. Les autres erreurs de contenu que ce paramètre ignore sont inchangées. L'extracteur prend un document pour une bombe zip lorsque son texte extrait dépasse ``maxUncompressionSize`` (10 000 000 de caractères) et est en outre plus de ``maxCompressionRatio`` fois plus long que les octets lus ; les deux valeurs se définissent dans ``crawler/extractor+tikaExtractor.xml``. Le rapport est de 100 (la valeur par défaut de Tika), de sorte qu'une archive ou un document Office de texte ordinaire, qui s'étend de quelques fois à quelques dizaines de fois, est indexé quelle que soit sa taille. Augmentez ``maxCompressionRatio`` si vous devez indexer un document plus compressible, ou diminuez-le pour un contrôle plus strict.
 
 .. _upgrade-1510-robots-txt:
 
 Request-rate et Visit-time dans robots.txt
 ------------------------------------------
 
-Jusqu'à la version 15.9, les lignes ``Request-rate`` et ``Visit-time`` d'un robots.txt étaient ignorées. La version 15.11 les respecte tant que le traitement de robots.txt est activé (``crawler.ignore.robots.txt`` vaut ``false``, la valeur par défaut). Un site qui déclare ``Request-rate`` est désormais cadencé : |Fess| attend l'intervalle que le débit implique (60 secondes au plus) avant l'URL suivante de cette origine, si bien que le crawl de ce site peut durer plus longtemps. Un site qui déclare ``Visit-time`` n'est crawlé que pendant cette plage horaire (UTC) : une URL de cette origine retirée de la file en dehors de la plage est ignorée, n'est pas réessayée dans le même crawl et n'est pas enregistrée comme URL en échec. Une tâche de crawl qui ne s'exécute jamais dans la plage n'actualise pas les documents de ce site, et avec le réglage par défaut « Supprimer les anciens documents » (``day.for.cleanup``, 3 jours) ils expirent environ 3 jours après le dernier crawl qui les a atteints. Planifiez la tâche de crawl dans la plage. Aucun réglage ne désactive ``Request-rate`` ou ``Visit-time`` seul ; ``crawler.ignore.robots.txt=true`` désactive tout le traitement de robots.txt. Pour les détails, voir :doc:`../config/rate-limiting`.
+Jusqu'à la version 15.9, les lignes ``Request-rate`` et ``Visit-time`` d'un robots.txt étaient ignorées. La version 15.11 les respecte tant que le traitement de robots.txt est activé (``crawler.ignore.robots.txt`` vaut ``false``, la valeur par défaut). Un site qui déclare ``Request-rate`` est désormais cadencé : |Fess| attend l'intervalle que le débit implique (60 secondes au plus) avant l'URL suivante de cette origine, si bien que l'exploration de ce site peut durer plus longtemps. Un site qui déclare ``Visit-time`` n'est exploré que pendant cette plage horaire (UTC) : une URL de cette origine retirée de la file en dehors de la plage est ignorée, n'est pas réessayée dans la même exploration et n'est pas enregistrée comme URL d'échec. Une tâche d'exploration qui ne s'exécute jamais dans la plage n'actualise pas les documents de ce site, et avec le réglage par défaut « Supprimer les anciens documents » (``day.for.cleanup``, 3 jours) ils expirent environ 3 jours après la dernière exploration qui les a atteints. Planifiez la tâche d'exploration dans la plage. Aucun réglage ne désactive ``Request-rate`` ou ``Visit-time`` seul ; ``crawler.ignore.robots.txt=true`` désactive tout le traitement de robots.txt. Pour les détails, voir :doc:`../config/rate-limiting`.
 
 .. _upgrade-1510-removed-pages-robots:
 
 Pages supprimées et directives robots
 -------------------------------------
 
-- Une page qui répond ``410 Gone`` lors d'un nouveau crawl est retirée de l'index, comme une page qui répond ``404``. Jusqu'à 15.9, son document restait dans l'index jusqu'à son expiration (« Supprimer les anciens documents ») et l'URL était enregistrée comme URL en échec.
-- Un document sans date de dernière modification (le site n'envoie pas d'en-tête ``Last-Modified``) est retiré de l'index lorsque sa page répond ``404`` ou ``410`` lors d'un nouveau crawl. Jusqu'à 15.9, un tel document restait trouvable jusqu'à son expiration. Il en va désormais de même lorsque la requête HEAD ne permet pas de décider, par exemple quand le serveur y répond ``405``.
-- Une réponse ``404`` ou ``410`` qui retire un document n'est pas enregistrée comme URL en échec. Une réponse ``404`` ou ``410`` pour une URL qui n'a pas de document dans l'index l'est toujours.
+- Une page qui répond ``410 Gone`` lors d'une nouvelle exploration est retirée de l'index, comme une page qui répond ``404``. Jusqu'à 15.9, son document restait dans l'index jusqu'à son expiration (« Supprimer les anciens documents ») et l'URL était enregistrée comme URL d'échec.
+- Un document sans date de dernière modification (le site n'envoie pas d'en-tête ``Last-Modified``) est retiré de l'index lorsque sa page répond ``404`` ou ``410`` lors d'une nouvelle exploration. Jusqu'à 15.9, un tel document restait trouvable jusqu'à son expiration. Il en va désormais de même lorsque la requête HEAD ne permet pas de décider, par exemple quand le serveur y répond ``405``.
+- Une réponse ``404`` ou ``410`` qui retire un document n'est pas enregistrée comme URL d'échec. Une réponse ``404`` ou ``410`` pour une URL qui n'a pas de document dans l'index l'est toujours.
 
 Ces trois changements s'appliquent aux URL HTTP/HTTPS tant que « Vérifier la dernière modification » est activé (par défaut ; voir :doc:`../admin/general-guide`).
 
-- Un document qui n'est pas du HTML, comme un PDF ou un fichier Office, n'est pas indexé lorsque son en-tête de réponse ``X-Robots-Tag`` indique ``noindex`` ou ``none``. Jusqu'à 15.9, seules les pages HTML étaient vérifiées. Le crawl ne supprime pas une copie indexée auparavant ; supprimez-la dans la liste de recherche (interface d'administration).
+- Un document qui n'est pas du HTML, comme un PDF ou un fichier Office, n'est pas indexé lorsque son en-tête de réponse ``X-Robots-Tag`` indique ``noindex`` ou ``none``. Jusqu'à 15.9, seules les pages HTML étaient vérifiées. L'exploration ne supprime pas une copie indexée auparavant ; supprimez-la dans la liste de recherche (interface d'administration).
 - La balise meta robots et l'en-tête ``X-Robots-Tag`` sont lus directive par directive. Jusqu'à 15.9, on cherchait le texte ``none``, ``noindex`` et ``nofollow`` dans la valeur : une page avec ``max-image-preview:none`` n'était pas indexée et ses liens n'étaient pas suivis, et une règle pour un autre robot comme ``googlebot: noindex`` s'appliquait à |Fess|. Les deux sont désormais ignorées.
 
-``crawler.ignore.robots.tags=true``, ou ``config.ignore.robots.tags=true`` dans les « Paramètres de configuration » d'une configuration de crawl, désactive les deux changements liés aux robots, comme pour le HTML. Pour la lecture de la valeur, voir :doc:`../config/crawler-basic`.
+``crawler.ignore.robots.tags=true``, ou ``config.ignore.robots.tags=true`` dans les « Paramètres de configuration » d'une configuration d'exploration, désactive les deux changements liés aux robots, comme pour le HTML. Pour la lecture de la valeur, voir :doc:`../config/crawler-basic`.
 
 .. _upgrade-1510-user-agent:
 
 Agent utilisateur enregistré par l'écran Général
 ------------------------------------------------
 
-L'agent utilisateur par défaut du crawler contient la version de |Fess| (``Mozilla/5.0 (compatible; Fess/<version>; +http://fess.codelibs.org/bot.html)``). Si vous avez enregistré « Système » → « Général » dans l'interface d'administration en 15.8 ou 15.9, la chaîne affichée dans le champ « Agent utilisateur » a été enregistrée comme ``crawling.user.agent`` dans ``system.properties``, et une valeur enregistrée l'emporte sur la valeur par défaut. Après la mise à niveau, le crawler continue donc de s'annoncer avec la version enregistrée, et non avec 15.11.
+L'agent utilisateur par défaut du robot d'exploration contient la version de |Fess| (``Mozilla/5.0 (compatible; Fess/<version>; +http://fess.codelibs.org/bot.html)``). Si vous avez enregistré « Système » → « Général » dans l'interface d'administration en 15.8 ou 15.9, la chaîne affichée dans le champ « User Agent » a été enregistrée comme ``crawling.user.agent`` dans ``system.properties``, et une valeur enregistrée l'emporte sur la valeur par défaut. Après la mise à niveau, le robot d'exploration continue donc de s'annoncer avec la version enregistrée, et non avec 15.11.
 
-Pour utiliser la nouvelle valeur par défaut, supprimez la ligne ``crawling.user.agent`` de ``system.properties`` (``app/WEB-INF/conf/`` du paquet ZIP, ``/etc/fess/`` du paquet RPM/DEB), ou videz le champ « Agent utilisateur » de l'écran Général et enregistrez-le (un champ vide supprime la clé). Si vous enregistrez l'écran sans vider le champ, l'ancienne valeur est réécrite. Cela vaut partout où ``system.properties`` est reprise dans 15.11, par exemple dans les procédures ZIP, RPM/DEB et Docker si vous conservez le fichier.
+Pour utiliser la nouvelle valeur par défaut, supprimez la ligne ``crawling.user.agent`` de ``system.properties`` (``app/WEB-INF/conf/`` du paquet ZIP, ``/etc/fess/`` du paquet RPM/DEB), ou videz le champ « User Agent » de l'écran Général et enregistrez-le (un champ vide supprime la clé). Si vous enregistrez l'écran sans vider le champ, l'ancienne valeur est réécrite. Cela vaut partout où ``system.properties`` est repris dans 15.11, par exemple dans les procédures ZIP, RPM/DEB et Docker si vous conservez le fichier.
 
 .. _upgrade-1510-link-schemes:
 
@@ -951,7 +1013,7 @@ Candidats de suggestion issus des documents
 
 La 15.10 ajoute aux candidats de suggestion une suite de noms adjacents d'un document japonais (un mot composé comme ``新型コロナ`` ou ``健康診断``) et ne fait plus un candidat d'un fragment dénué de sens : un mot formé uniquement du petit tsu et de la marque de voyelle longue, un mot sans lettre ni chiffre, une forme fléchie d'adjectif comme ``なかっ`` et, dans un document dont la langue est ``ja`` ou n'est pas définie, une seule lettre ou un seul chiffre ASCII ou un seul caractère hiragana ou katakana. Voir :doc:`../admin/suggest-guide` pour les détails.
 
-Rien n'est à faire lors de la mise à niveau. L'index de suggestions créé par la 15.9 est utilisé tel quel jusqu'à la prochaine exécution de la tâche « Suggest Indexer » (tous les jours à 12:00 par défaut ; elle peut aussi être démarrée immédiatement depuis [Système > Planificateur]). La tâche construit un nouvel index avec les nouveaux candidats et bascule vers celui-ci. Les mots exclus et les mots à élever sont enregistrés dans le nouvel index à partir de leur configuration, comme auparavant, et sont donc conservés. Il n'est pas nécessaire de purger les données de suggestion.
+Rien n'est à faire lors de la mise à niveau. L'index de suggestions créé par la 15.9 est utilisé tel quel jusqu'à la prochaine exécution de la tâche « Suggest Indexer » (tous les jours à 12:00 par défaut ; elle peut aussi être démarrée immédiatement depuis [Système > Planificateur]). La tâche construit un nouvel index avec les nouveaux candidats et bascule vers celui-ci. Les mots interdits et les mots à élever sont enregistrés dans le nouvel index à partir de leur configuration, comme auparavant, et sont donc conservés. Il n'est pas nécessaire de purger les données de suggestion.
 
 Pour retrouver les candidats de la 15.9, ajoutez les trois options suivantes à ``FESS_JAVA_OPTS``, redémarrez |Fess| et exécutez la tâche « Suggest Indexer ».
 
@@ -966,18 +1028,18 @@ Autres changements de comportement
 
 - « Tout supprimer » dans les écrans « Rechercher » et « Informations sur l'exploration » de l'interface d'administration requiert le rôle d'édition (``admin-searchlist``, ``admin-crawlinginfo``). Jusqu'à la 15.9, seul le bouton était masqué : les requêtes d'un utilisateur ne possédant qu'un rôle de consultation (un rôle portant le suffixe ``-view``) étaient tout de même acceptées.
 - Le texte converti (``output``) d'une entrée du dictionnaire de mappage est obligatoire. Jusqu'à la 15.9, l'interface d'administration et l'API d'administration acceptaient une entrée sans ce champ et n'enregistraient rien.
-- Dans une recherche, un mot unique entre guillemets doubles (tel que ``"less"``) ne correspond qu'à ce mot. Jusqu'à la 15.9, un mot d'au moins ``query.boost.fuzzy.min.length`` (valeur par défaut ``4``) caractères recevait aussi des conditions de correspondance approximative, de sorte que les documents contenant ``fess`` correspondaient aussi à ``"less"``. Les mots sans guillemets et les mots dont le champ est précisé (tels que ``content:"less"``) ne changent pas.
-- Dans une recherche, la valeur d'un paramètre ``fields.<name>`` (par exemple ``fields.label=a"b``) est insérée dans la requête comme une seule valeur : |Fess| y échappe ``\`` et ``"``. Un client qui avait déjà échappé le guillemet (``fields.label=a\"b``) récupérait le guillemet, car l'analyseur de requêtes supprimait la barre oblique inverse ; en 15.11 la barre oblique inverse est conservée comme caractère de la valeur, envoyez donc la valeur brute. Une valeur comme ``x" OR label:"other`` est une seule valeur et ne peut pas ajouter de condition. Un ``"`` sans pendant dans la requête de recherche ``q`` (par exemple ``5" pipe``) ne mène plus à la page d'erreur : la recherche est relancée avec les guillemets échappés. ``ex_q`` est de la syntaxe de requête et n'est pas échappé.
+- Dans une recherche, un mot unique entre guillemets doubles (tel que ``"less"``) ne correspond qu'à ce mot. Jusqu'à la 15.9, un mot d'au moins ``query.boost.fuzzy.min.length`` (valeur par défaut ``4``) caractères recevait aussi des conditions de correspondance floue, de sorte que les documents contenant ``fess`` correspondaient aussi à ``"less"``. Les mots sans guillemets et les mots dont le champ est précisé (tels que ``content:"less"``) ne changent pas.
+- Dans une recherche, la valeur d'un paramètre ``fields.<name>`` (par exemple ``fields.label=a"b``) est insérée dans la requête comme une seule valeur : |Fess| y échappe ``\`` et ``"``. Un client qui avait déjà échappé le guillemet (``fields.label=a\"b``) récupérait, jusqu'à la 15.9, le guillemet, car l'analyseur de requêtes supprimait la barre oblique inverse ; en 15.11 la barre oblique inverse est conservée comme caractère de la valeur, envoyez donc la valeur brute. Une valeur comme ``x" OR label:"other`` est une seule valeur et ne peut pas ajouter de condition. Un ``"`` sans pendant dans la requête de recherche ``q`` (par exemple ``5" pipe``) ne mène plus à la page d'erreur : la recherche est relancée avec les guillemets échappés. ``ex_q`` est de la syntaxe de requête et n'est pas échappé.
 - Un utilisateur connecté est identifié par la session, et non par un paramètre ``userCode`` ou un cookie que porte la requête (par exemple pour l'API des favoris). Une requête anonyme continue d'utiliser le paramètre ``userCode`` ou le cookie qu'elle porte, mais un code qui est celui d'un utilisateur connecté est ignoré et le client reçoit un identifiant qui lui est propre.
 - ``suggest.popular.word.cache.expire`` est lu en secondes, comme le décrivent ``fess_config.properties`` et :doc:`../config/properties`. Jusqu'à la 15.9, la valeur était utilisée en minutes : avec la valeur par défaut ``60``, les mots populaires restaient en cache 60 minutes ; dans la 15.11, ils y restent 60 secondes. Pour conserver un cache plus long, définissez une valeur plus grande en secondes (``3600`` pour 60 minutes). Le cache est aussi vidé après chaque exécution de la tâche de suggestion.
-- La recherche d'un document par son identifiant applique désormais le filtre de l'hôte virtuel, comme une recherche. Jusqu'à la 15.9, ``/api/v2/cache/{docId}``, la redirection ``/go/``, les miniatures, les points d'accès des favoris et les autres recherches par identifiant de document n'appliquaient que le filtre de rôles et répondaient donc, lorsque les rôles correspondaient, pour un document d'un autre hôte virtuel. Dans la 15.11, un tel document est traité comme introuvable. Comme dans une recherche, un document sans valeur d'hôte virtuel n'est pas renvoyé lorsqu'un hôte virtuel est déterminé pour la requête. Rien ne change pour une requête sans hôte virtuel déterminé (hôte par défaut).
+- La recherche d'un document par son identifiant applique désormais le filtre de l'hôte virtuel, comme une recherche. Jusqu'à la 15.9, ``/api/v2/cache/{docId}``, la redirection ``/go/``, les miniatures, les points de terminaison des favoris et les autres recherches par identifiant de document n'appliquaient que le filtre de rôles et répondaient donc, lorsque les rôles correspondaient, pour un document d'un autre hôte virtuel. Dans la 15.11, un tel document est traité comme introuvable. Comme dans une recherche, un document sans valeur d'hôte virtuel n'est pas renvoyé lorsqu'un hôte virtuel est déterminé pour la requête. Rien ne change pour une requête sans hôte virtuel déterminé (hôte par défaut).
 - La tâche de suggestion ne prend plus de mots dans les documents que la recherche masque. Un document sans valeur ``role`` et un document avec une entrée refusée (une valeur qui commence par ``role.search.denied.prefix`` (valeur par défaut ``D``) suivi du préfixe d'un utilisateur, d'un groupe ou d'un rôle, soit par défaut ``D1``, ``D2`` ou ``DR``) sont ignorés. Jusqu'à la 15.9, les mots de ces documents étaient suggérés à tout le monde. Un document qui a à la fois des entrées autorisées et refusées est ignoré en entier, car une requête de suggestion ne peut pas exprimer un refus pour un seul utilisateur. Les entrées de suggestion déjà créées à partir de tels documents expirent lors de la purge habituelle des anciennes données de suggestion.
 - La limite de tentatives de connexion ne distingue plus les majuscules des minuscules dans le nom d'utilisateur. Jusqu'à 15.9, ``Admin`` et ``admin`` étaient comptés comme deux noms d'utilisateur différents ; des échecs répartis sur plusieurs graphies n'atteignaient donc jamais la limite par compte (5 échecs). 15.11 compte les graphies comme un même compte, aussi bien pour le formulaire de connexion (``/login/``) que pour ``/api/v2/auth/login``.
 - L'appel de ``POST /login/changePassword`` sans l'ancien mot de passe renvoyait HTTP 500 jusqu'à 15.9. 15.11 renvoie une erreur de validation et le mot de passe n'est pas modifié.
 - Un POST vers un formulaire de l'écran d'administration qui ne contient pas ``crudMode`` (par exemple depuis un script) renvoyait HTTP 500 en 15.9 (15.8 et les versions antérieures ne renvoient pas 500). 15.11 renvoie une erreur de validation.
 - La suppression d'un plugin ne concerne que les fichiers situés directement dans le répertoire des plugins. Un nom ou une version contenant ``../`` ne supprime plus de fichier en dehors du répertoire ; un avertissement est écrit dans ``fess.log``. Jusqu'à 15.9, un tel nom pouvait supprimer des fichiers en dehors du répertoire. La suppression s'exécute en arrière-plan : ``DELETE /api/admin/plugin`` renvoie donc ``status`` ``0`` que la suppression réussisse ou non. Vérifiez le résultat dans ``fess.log``.
 - Lorsque le mot de passe d'un utilisateur local est modifié, lorsque les rôles ou les groupes de l'utilisateur sont modifiés, ou lorsque l'utilisateur est supprimé, les autres sessions de connexion de cet utilisateur prennent fin à leur prochaine vérification (voir ci-dessous). Jusqu'à la 15.9, les autres sessions restaient ouvertes et seule la session qui avait effectué la modification prenait fin (et uniquement pour une modification de mot de passe via ``/api/v2``) ; une modification de rôles ou de groupes et une suppression ne mettaient fin à aucune session. Cela s'applique à une modification faite par l'utilisateur comme à une modification faite par un administrateur (écran de gestion des utilisateurs et API REST d'administration). Chaque session lit la modification dans l'index des utilisateurs au plus une fois toutes les ``password.changed.check.interval`` secondes (``60`` par défaut ; voir :doc:`security`), de sorte que les autres sessions prennent fin dans ce délai. Les utilisateurs LDAP et SSO ne sont pas vérifiés. Une session ouverte avant la mise à niveau (seulement si les sessions sont persistées ou répliquées ; la configuration par défaut ne conserve pas les sessions après un redémarrage) prend fin si le mot de passe est modifié après la création de sa session HTTP ; un mot de passe modifié avant la mise à niveau n'a pas d'heure enregistrée, donc une telle session reste ouverte. Le champ ``password_changed_at`` est ajouté à l'index des utilisateurs au démarrage, aucune réindexation n'est donc nécessaire.
-- La connexion LDAP supprime les espaces avant et après le nom d'utilisateur saisi avant de l'utiliser. Jusqu'à la 15.9, le nom était utilisé tel quel (par exemple avec un espace devant) pour l'ID utilisateur de la session, le journal d'audit et la limitation des tentatives de connexion, et comptait donc comme une seconde graphie du même compte. De même, jusqu'à la 15.9, la troncature de ``ldap.max.username.length`` ne s'appliquait qu'au bind, tandis que le nom d'utilisateur, la recherche de rôles, les noms de permission et la session conservaient le nom non tronqué. La 15.11 utilise le nom tronqué pour tous (voir :doc:`../config/ldap-integration`).
+- La connexion LDAP supprime les espaces avant et après le nom d'utilisateur saisi avant de l'utiliser. Jusqu'à la 15.9, le nom était utilisé tel quel (par exemple avec une espace devant) pour l'ID utilisateur de la session, le journal d'audit et la limitation des tentatives de connexion, et comptait donc comme une seconde graphie du même compte. De même, jusqu'à la 15.9, la troncature de ``ldap.max.username.length`` ne s'appliquait qu'au bind, tandis que le nom d'utilisateur, la recherche de rôles, les noms de permission et la session conservaient le nom non tronqué. La 15.11 utilise le nom tronqué pour tous (voir :doc:`../config/ldap-integration`).
 - Un mot de passe de plus de 72 octets en UTF-8 est refusé lorsqu'on le définit ou le modifie (écran de gestion des utilisateurs, changement de mot de passe forcé du formulaire de connexion, ``/api/v2/auth/password`` et API d'administration), quelle que soit la valeur que ``password.max.length`` (``100`` par défaut) autorise. BCrypt ne lit que les 72 premiers octets ; jusqu'à 15.9, un mot de passe plus long était donc accepté puis vérifié uniquement sur ses 72 premiers octets : n'importe quelle fin permettait de se connecter. Les caractères non ASCII occupent plus d'un octet (3 octets pour la plupart des caractères japonais, chinois et coréens). Le refus indique « Le mot de passe ne doit pas dépasser 72 octets. » (``errors.password_too_long``), et ``/api/v2/auth/password`` renvoie cette clé comme ``reason``, accompagnée de ``max_bytes``. Les comptes existants ne sont pas touchés : la connexion ne vérifie pas la longueur, si bien qu'un mot de passe de plus de 72 octets défini avant la mise à niveau permet toujours de se connecter. Il n'est toutefois vérifié que sur ses 72 premiers octets ; modifiez-le donc.
 - Les enregistrements de ``audit.log`` de la version 15.11 diffèrent de ceux de 15.9 de trois façons (voir :doc:`security`). Les enregistrements ``ACCESS`` ont les nouveaux champs ``method`` (méthode HTTP) et ``id`` (le paramètre de requête ``id``, lorsqu'il y en a un). Une nouvelle action ``UPDATE_PASSWORD`` enregistre un changement de mot de passe avec l'utilisateur qui l'effectue (``user``) et l'utilisateur dont le mot de passe a été changé (``target``). Les requêtes vers l'API REST d'administration que refuse la vérification du jeton d'accès sont désormais enregistrées comme ``ACCESS_DENIED``. Si un programme analyse ``audit.log``, vérifiez qu'il gère ces changements.
 - Un lien vers ``/logout/`` placé sur un autre site ne met plus fin à la session. Un navigateur qui suit un tel lien l'indique dans l'en-tête ``Sec-Fetch-Site`` (``cross-site``, ou ``same-site`` pour un autre nom d'hôte du même site), et |Fess| répond par la redirection vers la page de connexion sans mettre fin à la session ni écrire d'enregistrement de déconnexion. Une adresse saisie, un favori, un lien à l'intérieur de |Fess| et la déconnexion de l'écran de recherche et de l'écran d'administration sont inchangés. Un lien de déconnexion qu'un portail maison propose pour |Fess| cesse donc de fonctionner ; les utilisateurs se déconnectent depuis |Fess| lui-même. Les navigateurs n'envoient l'en-tête qu'aux adresses HTTPS et à ``localhost`` ; un |Fess| servi en HTTP simple depuis un autre hôte est donc inchangé.
@@ -993,15 +1055,15 @@ Autres changements de comportement
 - ``PUT /api/admin/<name>/setting`` de 19 autres API d'administration (par exemple ``webconfig``, ``fileconfig``, ``dataconfig``, ``role``, ``group``, ``labeltype``, ``pathmap`` et ``scheduler`` ; pas ``tagtype``, ``general``, ``theme`` ni ``dict``) refuse un ``version_no`` obsolète comme l'API des utilisateurs ci-dessus, avec HTTP 400 et ``status`` ``1``. Jusqu'à la 15.9, la valeur n'était jamais comparée et les listes renvoyaient ``-1`` ; un script qui envoie un ``version_no`` constant échoue donc maintenant : envoyez la valeur lue avec ``GET /api/admin/<name>/setting/{id}`` et relisez le paramètre après un refus. Les mises à jour simultanées d'un même paramètre sont également refusées : sur 5 requêtes ``PUT`` envoyées en même temps avec le même ``version_no``, 1 est appliquée et les 4 autres reçoivent HTTP 400 avec ``status`` ``1``. Renvoyez la mise à jour avec le ``version_no`` actuel.
 - ``POST /api/admin/webconfig/setting``, ``/api/admin/fileconfig/setting`` et ``/api/admin/dataconfig/setting`` sans ``permissions`` stockent ``{role}guest``. Jusqu'à la 15.9, ils ne stockaient aucune permission. ``PUT`` sans ``permissions`` conserve la valeur stockée ; en 15.9, il laissait le champ vide.
 - Le formulaire de connexion, le formulaire de changement de mot de passe et les champs de mot de passe de l'écran de gestion des utilisateurs ne suppriment plus les espaces au début et à la fin d'un mot de passe. Jusqu'à la 15.9, ils le faisaient, alors que ``/api/v2/auth/login`` et l'API d'administration ne le faisaient pas ; un mot de passe avec des espaces autour défini par l'API ne pouvait donc pas se connecter par le formulaire. Désormais chaque point d'entrée prend le mot de passe tel que saisi. Un utilisateur dont les espaces ont été supprimés lors de l'enregistrement du mot de passe en 15.9 doit le saisir sans eux.
-- Une expression régulière qui ne compile pas est refusée à l'enregistrement : les motifs d'inclusion et d'exclusion des configurations de crawl Web et fichiers, les chemins d'un type d'étiquette et l'expression régulière d'un mappage de chemin. Une valeur enregistrée auparavant reste telle quelle et ne peut pas être enregistrée de nouveau inchangée tant qu'elle n'est pas corrigée. En 15.9, un mappage de chemin enregistré avec une expression régulière invalide fait que chaque recherche ne renvoie aucun résultat (``fess.log`` montre ``PatternSyntaxException`` de ``PathMapping``). 15.11 ignore un tel mappage : les recherches renvoient des résultats, les autres mappages de chemin s'appliquent toujours et ``fess.log`` reçoit un avertissement tel que ``The regex of the path mapping "(" is not valid, so the mapping is skipped``. Corrigez ou supprimez le mappage.
-- Le menu des étiquettes de l'écran de recherche, les choix d'étiquette des formulaires d'administration et l'étiquetage des documents crawlés utilisent tous les types d'étiquette. Jusqu'à la 15.9, seuls les ``page.labeltype.max.fetch.size`` (1 000) premiers types d'étiquette étaient lus ; un type d'étiquette au-delà manquait donc dans le menu et les formulaires, et les documents qu'il devait étiqueter ne l'étaient pas. Le paramètre ne fixe plus que la taille des pages de la liste des types d'étiquette dans l'écran d'administration. Au-delà de 1 000 types d'étiquette, ``/api/v2/ui/config`` est plus volumineux (environ 45 octets par type d'étiquette).
+- Une expression régulière qui ne compile pas est refusée à l'enregistrement : les motifs d'inclusion et d'exclusion des configurations d'exploration Web et de fichiers, les chemins d'un type d'étiquette et l'expression régulière d'un mappage de chemin. Une valeur enregistrée auparavant reste telle quelle et ne peut pas être enregistrée de nouveau inchangée tant qu'elle n'est pas corrigée. En 15.9, un mappage de chemin enregistré avec une expression régulière invalide fait que chaque recherche ne renvoie aucun résultat (``fess.log`` montre ``PatternSyntaxException`` de ``PathMapping``). 15.11 ignore un tel mappage : les recherches renvoient des résultats, les autres mappages de chemin s'appliquent toujours et ``fess.log`` reçoit une seule fois un avertissement tel que ``The regex of the path mapping "(" is not valid, so the mapping is skipped``. Corrigez ou supprimez le mappage.
+- Le menu des étiquettes de l'écran de recherche, les choix d'étiquette des formulaires d'administration et l'étiquetage des documents explorés utilisent tous les types d'étiquette. Jusqu'à la 15.9, seuls les ``page.labeltype.max.fetch.size`` (1 000) premiers types d'étiquette étaient lus ; un type d'étiquette au-delà manquait donc dans le menu et les formulaires, et les documents qu'il devait étiqueter ne l'étaient pas. Le paramètre ne fixe plus que la taille des pages de la liste des types d'étiquette dans l'écran d'administration. Au-delà de 1 000 types d'étiquette, ``/api/v2/ui/config`` est plus volumineux (environ 45 octets par type d'étiquette).
 - Une entrée de permission écrite en caractères pleine chasse, comme ``（deny）{user}name`` ou ``(deny)｛user｝name`` (telle qu'un clavier japonais la saisit), est refusée dans les champs de permission des écrans d'administration et par l'API d'administration, avec un message qui demande l'écriture en demi-chasse, comme ``(deny){user}name``. Jusqu'à la 15.9, elle était stockée comme une valeur qui ne correspond à personne, ou supprimée ; un deny destiné à masquer un document restait donc sans effet. Le nom qui suit le marqueur n'est pas modifié ; un rôle nommé en japonais ou avec des lettres pleine chasse reste donc accepté.
 - Une entrée de permission qui comporte un caractère invisible (une espace de largeur nulle, une marque d'ordre des octets ou un caractère de contrôle) à l'endroit où commence le préfixe ``(allow)`` / ``(deny)`` ou le nom, comme ``(deny)<U+200B>{user}name``, est refusée avec un message qui demande de supprimer ce caractère. Un tel caractère arrive le plus souvent avec un texte collé. Jusqu'à la 15.9, l'entrée était stockée comme une valeur qui ne correspond à personne, ou supprimée. Un caractère de ce type à l'intérieur d'un nom, ou à sa fin, n'est pas refusé. Une espace insécable (U+00A0), une espace tabulaire (U+2007) ou une espace fine insécable (U+202F) compte comme une espace : elle est supprimée au début et à la fin d'une entrée (jusqu'à la 15.9, elle était enregistrée avec l'entrée, qui ne correspondait alors à personne), une entrée qui en contient une juste après le préfixe ``(allow)`` / ``(deny)`` ou au début du nom, comme ``(deny)<U+00A0>{user}name``, est refusée comme avec une espace ASCII, et une valeur enregistrée sous cette forme par la 15.9 reste telle quelle jusqu'à ce qu'elle soit corrigée. Un ``POST`` d'une configuration d'exploration via l'API d'administration dont ``permissions`` ne contient que de telles espaces reçoit ``{role}guest``, comme une valeur vide.
 - Un utilisateur déjà connecté qui ouvre ``/login/`` est redirigé vers la page à laquelle mènerait une connexion : le tableau de bord pour un administrateur, le premier écran d'administration que ses rôles autorisent pour un utilisateur doté d'un rôle d'administration, et l'écran de recherche pour tous les autres. Un visiteur anonyme obtient toujours le formulaire de connexion. Pour vous connecter avec un autre compte, déconnectez-vous d'abord. Un lien vers ``/logout/`` placé sur un autre site (voir ci-dessus) conserve la session et aboutit donc lui aussi sur cette page.
 - Un hachage ``{bcrypt}`` stocké avec le préfixe ``$2b$`` (bcrypt de Python et de nombreux autres systèmes) ou le préfixe ``$2y$`` (PHP, ``htpasswd -B``) est désormais vérifié comme un hachage ``$2a$``. Jusqu'à la 15.9, la connexion d'un tel utilisateur échouait toujours. Les nouveaux hachages sont toujours écrits en ``$2a$``.
-- Tant que le moteur de recherche est injoignable, la console d'administration répond ``503`` (500 jusqu'à la 15.9), et le formulaire de connexion affiche un avis indiquant que le moteur de recherche n'est pas disponible au lieu d'une page d'erreur. ``/go/`` (le lien d'un résultat de recherche) répond aussi ``503`` tant que le moteur de recherche n'est pas disponible (``404`` jusqu'à la 15.9). Ces réponses ``503`` portent ``Retry-After: 5``. Une connexion réinitialisée par le moteur de recherche est elle aussi traitée comme une indisponibilité ; la réponse est donc ``503`` au lieu de ``500``.
+- Tant que le moteur de recherche est injoignable, l'interface d'administration répond ``503`` (500 jusqu'à la 15.9), et le formulaire de connexion affiche un avis indiquant que le moteur de recherche n'est pas disponible au lieu d'une page d'erreur. ``/go/`` (le lien d'un résultat de recherche) répond aussi ``503`` tant que le moteur de recherche n'est pas disponible (``404`` jusqu'à la 15.9). Ces réponses ``503`` portent ``Retry-After: 5``. Une connexion réinitialisée par le moteur de recherche est elle aussi traitée comme une indisponibilité ; la réponse est donc ``503`` au lieu de ``500``.
 - ``engine.status`` de ``GET /api/v2/health`` vaut ``YELLOW`` tant qu'un index |Fess| refuse les écritures (il a un blocage d'écriture) et valait ``GREEN`` jusqu'à la 15.9. Un blocage d'écriture sur un index qui n'appartient pas à |Fess| est ignoré.
-- Le plugin SAML (``fess-sso-saml``) de la 15.11 utilise saml4j au lieu de java-saml. Une propriété ``saml.*`` que l'ancienne bibliothèque avait et que la nouvelle n'utilise pas, comme ``saml.security.digest_algorithm`` ou ``saml.sp.contact``, est ignorée ; un avertissement qui les nomme est écrit dans ``fess.log``. Le plugin OpenID Connect (``fess-sso-oidc``) de la 15.11 utilise PKCE (S256) par défaut. Définissez ``oic.pkce=false`` dans ``system.properties`` pour un fournisseur OpenID qui le refuse (voir :doc:`../config/sso-oidc`).
+- Le plugin SAML (``fess-sso-saml``) de la 15.11 utilise saml4j au lieu de java-saml. Une propriété ``saml.*`` que l'ancienne bibliothèque avait et que la nouvelle n'utilise pas, comme ``saml.security.digest_algorithm`` ou ``saml.sp.contact``, est ignorée ; un avertissement qui les nomme est écrit une seule fois dans ``fess.log``. Le plugin OpenID Connect (``fess-sso-oidc``) de la 15.11 utilise PKCE (S256) par défaut. Définissez ``oic.pkce=false`` dans ``system.properties`` pour un fournisseur OpenID qui le refuse (voir :doc:`../config/sso-oidc`).
 - Avec ``entraid.use.ds=true`` (valeur par défaut), le plugin Entra ID (``fess-sso-entraid``) de la 15.11 n'ajoute la partie locale du nom de l'utilisateur connecté (``name`` de ``name@domain``) comme permission au niveau utilisateur que pour un compte membre du locataire (``userType`` vaut ``Member`` dans Microsoft Graph). Jusqu'à la 15.9, elle était aussi ajoutée pour les comptes invités. Un document qu'un invité ne pouvait trouver que par cette permission n'apparaît plus pour lui ; le nom d'utilisateur complet et l'ID d'objet restent des permissions. Juste après la connexion, tant que Microsoft Graph n'a pas répondu, un membre n'a pas encore cette permission non plus. Quelle que soit la valeur de ``entraid.use.ds``, si la requête qui détermine si le compte est membre échoue avant d'avoir obtenu une réponse, l'écran de recherche indique à l'utilisateur que ses autorisations de groupe et de rôle n'ont pas pu être entièrement chargées (voir :doc:`../config/sso-entraid`).
 - Le plugin Entra ID (``fess-sso-entraid``) de la 15.11 met fin à la session de connexion à la requête suivante lorsqu'Entra ID refuse de renouveler les jetons de l'utilisateur : le jeton d'actualisation a été révoqué, le compte a été désactivé, son mot de passe a été réinitialisé, sa connexion a été bloquée, ou Entra ID exige une nouvelle connexion pour une raison de stratégie, comme l'accès conditionnel ou une stratégie de fréquence de connexion. Cela vaut aussi bien pour l'écran de recherche que pour ``/api/v2`` et les écrans d'administration, et l'utilisateur se reconnecte via Entra ID. Jusqu'à la 15.9, la session continuait avec les groupes qu'elle avait à la connexion. Le renouvellement est tenté lorsque le jeton d'accès est sur le point d'expirer. Avec ``FESS_SESSION_STORE=opensearch``, une session utilisée sur un autre nœud que celui qui a traité la connexion n'est pas terminée sur ce nœud (voir :doc:`../config/sso-entraid`).
 - Le plugin OpenID Connect (``fess-sso-oidc``) et le plugin SAML (``fess-sso-saml``) de la 15.11 lisent une clé ``oic.*`` ou ``saml.*`` absente de ``system.properties`` dans l'option ``-Dfess.system.<key>`` et dans la variable d'environnement ``FESS_SYSTEM_<KEY>``. Jusqu'à la 15.9, les plugins ignoraient une telle valeur pour la plupart de ces clés. Avant la mise à niveau, vérifiez dans les options de la JVM et l'environnement du serveur l'absence de valeurs ``oic.*`` et ``saml.*`` que vous ne souhaitez pas utiliser, en particulier ``oic.pkce``, ``oic.jwks.uri``, ``saml.idp.x509cert*`` et ``saml.security.*``. Une option qui ne désigne aucune clé ``saml.*`` fait désormais échouer toutes les connexions SAML, et une option vide telle que ``-Dfess.system.oic.token.server.url=`` remplace la valeur par défaut par une valeur vide si la variable n'est pas définie. Une valeur enregistrée dans ``system.properties`` reste prioritaire. Pour plus de détails, consultez :doc:`../config/sso-oidc` et :doc:`../config/sso-saml`.
@@ -1014,14 +1076,14 @@ Autres changements de comportement
 - Les écrans d'authentification Web et d'authentification de fichiers n'affichent jamais le mot de passe enregistré : le champ est vide, et l'enregistrer vide conserve le mot de passe enregistré. Un ``PUT`` de l'API d'administration ``webauth`` ou ``fileauth`` sans mot de passe est refusé avec HTTP 400 lorsque le mot de passe enregistré ne peut pas être déchiffré.
 - Les choix de rôle du formulaire utilisateur de l'écran de gestion des utilisateurs listent tous les rôles. Jusqu'à la 15.9, seuls les 1 000 premiers rôles étaient proposés.
 - Les écrans d'administration d'un jeton d'accès affichent le jeton sous la forme d'un masque de longueur fixe au lieu de sa valeur. Copiez la valeur depuis la page au lieu de la lire.
-- L'arrêt de |Fess| arrête désormais aussi les processus des tâches en cours (le crawler, le Suggest Indexer, le générateur de vignettes, l'indexeur de vecteurs de fragments et les tâches Python). Jusqu'à la 15.9, ils n'étaient pas arrêtés : après un ``SIGTERM`` envoyé au processus |Fess|, par exemple, un crawler en cours continuait à explorer. Une tâche interrompue de cette façon ne se termine pas ; relancez-la. Pour laisser les processus s'exécuter, définissez ``job.stop.processes.on.shutdown=false`` dans ``fess_config.properties``. Ce paramètre ne peut pas les maintenir en cours d'exécution lorsque ce qui arrête |Fess| les termine aussi, comme l'unité systemd des paquets DEB/RPM ou l'arrêt d'un conteneur.
+- L'arrêt de |Fess| arrête désormais aussi les processus des tâches en cours (le robot d'exploration, le Suggest Indexer, le générateur de miniatures, l'indexeur de vecteurs de chunks et les tâches Python). Jusqu'à la 15.9, ils n'étaient pas arrêtés : après un ``SIGTERM`` envoyé au processus |Fess|, par exemple, un robot d'exploration en cours continuait à explorer. Une tâche interrompue de cette façon ne se termine pas ; relancez-la. Pour laisser les processus s'exécuter, définissez ``job.stop.processes.on.shutdown=false`` dans ``fess_config.properties``. Ce paramètre ne peut pas les maintenir en cours d'exécution lorsque ce qui arrête |Fess| les termine aussi, comme l'unité systemd des paquets DEB/RPM ou l'arrêt d'un conteneur.
 
 .. _upgrade-1510-experimental:
 
 Fonctionnalités expérimentales
 --------------------------------
 
-À partir de la 15.10, certaines fonctionnalités sont signalées comme expérimentales (voir :doc:`../config/experimental-features`) : la connexion par passkey (WebAuthn), le stockage des sessions dans OpenSearch, l'API des documents similaires, les tags utilisateur, le Rank Fusion dans le moteur de recherche, la recherche sémantique, le chunking de contenu et le mode de recherche IA.
+À partir de la 15.10, certaines fonctionnalités sont signalées comme expérimentales (voir :doc:`../config/experimental-features`) : la connexion par clé d'accès (WebAuthn), le stockage des sessions dans OpenSearch, l'API des documents similaires, les tags utilisateur, le Rank Fusion dans le moteur de recherche, la recherche sémantique, le chunking de contenu et le mode de recherche IA.
 
 Les tags utilisateur, le Rank Fusion dans le moteur de recherche, la recherche sémantique, le chunking de contenu et le mode de recherche IA existaient dans des versions antérieures ; cette désignation ne modifie en elle-même ni leur comportement ni leurs paramètres. |Fess| écrit au démarrage un avertissement dans ``fess.log`` pour chaque fonctionnalité expérimentale activée.
 
@@ -1033,10 +1095,10 @@ API ajoutées dans 15.10
 15.10 ajoute les API suivantes. Les modifications d'OpenAPI sont uniquement des ajouts : les clients existants continuent de fonctionner sans changement.
 
 - ``GET /api/v2/documents/{docId}/similar`` : liste les documents au contenu identique (:doc:`../api/api-similar`). Les appels sont limités par ``api.search.similar.rate.limit.per.minute`` (par défaut ``30``). Elle est disponible avec ``api.search.similar=true`` (désactivée par défaut) ; ``features.similar_documents`` de ``GET /api/v2/ui/config`` l'indique.
-- ``theme_settings`` dans ``GET /api/v2/ui/config`` : le contenu de « Paramètres du thème » sous Système > Général dans l'écran d'administration (:doc:`../api/api-uiconfig`).
+- ``theme_settings`` dans ``GET /api/v2/ui/config`` : le contenu de « Paramètres du thème » sous « Système » → « Général » dans l'écran d'administration (:doc:`../api/api-uiconfig`).
 - ``GET /api/admin/crawlinginfo/progress`` : la progression de chaque configuration d'exploration en cours (:doc:`../api/admin/api-admin-crawlinginfo`).
-- ``mime_type``, ``http_status_code`` et ``content_length`` dans ``/api/admin/failureurl`` : informations sur la réponse de l'URL en échec (:doc:`../api/admin/api-admin-failureurl`).
-- ``/api/v2/auth/passkey`` : connexion avec une clé d'accès (WebAuthn) et enregistrement, liste et suppression des clés d'accès. Désactivé par défaut ; tous les points d'accès répondent ``404`` tant qu'il est désactivé (:doc:`../config/security-passkey`).
+- ``mime_type``, ``http_status_code`` et ``content_length`` dans ``/api/admin/failureurl`` : informations sur la réponse de l'URL d'échec (:doc:`../api/admin/api-admin-failureurl`).
+- ``/api/v2/auth/passkey`` : connexion avec une clé d'accès (WebAuthn) et enregistrement, liste et suppression des clés d'accès. Désactivé par défaut ; tous les points de terminaison répondent ``404`` tant qu'il est désactivé (:doc:`../config/security-passkey`).
 - ``result_link_schemes`` et ``features.passkey_enabled`` dans ``GET /api/v2/ui/config`` : les schémas vers lesquels un résultat de recherche peut pointer, et la disponibilité des clés d'accès (:doc:`../api/api-uiconfig`).
 
 .. _upgrade-1510-implicit-fuzzy:
@@ -1069,7 +1131,7 @@ Les paquets ZIP et RPM/DEB ainsi que les images Docker de la version 15.11 ne co
 Les paramètres que vous aviez saisis dans ``tika.xml``, tels que ``parser-exclude``, ne sont plus appliqués : un analyseur que vous y aviez exclu s'exécute de nouveau.
 Si un fichier ``tika.xml`` d'une version antérieure se trouve dans le répertoire de configuration, |Fess| l'ignore et écrit un avertissement dans ``fess.log`` au démarrage. Supprimez ce fichier s'il est toujours là après la mise à niveau.
 
-- Paquet ZIP : dans le ZIP de la version 15.9 et des versions antérieures, le fichier se trouve dans ``app/WEB-INF/classes/tika.xml``. L'avertissement au démarrage de la version 15.11 vérifie à la fois ``app/WEB-INF/classes`` et ``app/WEB-INF/conf``. Supprimez le fichier à la main
+- Paquet ZIP : dans le ZIP de la version 15.9 et des versions antérieures, le fichier se trouve dans ``app/WEB-INF/classes/tika.xml``. L'avertissement au démarrage de la version 15.11 vérifie à la fois ``app/WEB-INF/classes`` et ``app/WEB-INF/conf``. Supprimez le fichier à la main.
 - Paquet RPM/DEB : le fichier est ``/etc/fess/tika.xml`` et la mise à niveau le supprime si vous ne l'avez pas modifié. Si vous l'avez modifié, la mise à niveau conserve votre copie sous le nom ``/etc/fess/tika.xml.rpmsave`` (RPM) ou ``/etc/fess/tika.xml.dpkg-bak`` (DEB). |Fess| ne lit pas ces copies et n'émet pas d'avertissement à leur sujet. Supprimez-les quand vous n'en avez plus besoin. Si vous revenez à l'ancien paquet, l'ancien ``tika.xml`` est de nouveau installé.
 
 .. _upgrade-1510-tika-metadata:
@@ -1092,17 +1154,17 @@ Jusqu'à la version 15.9, toutes les métadonnées d'un fichier image (PNG, JPEG
 Dans la version 15.11, seules les métadonnées dont le nom correspond à ``crawler.metadata.content.image.includes`` sont ajoutées au contenu d'un document dont le type MIME est ``image/*``. Par défaut, ce sont le titre, la description, le créateur, les mots-clés, les commentaires, le copyright et les noms de lieux d'EXIF, XMP et IPTC, les propriétés de l'Explorateur Windows et les segments de texte d'un PNG.
 Les autres métadonnées sont toujours extraites ; elles peuvent donc être utilisées dans ``crawler.metadata.name.mapping`` et dans les scripts. ``crawler.metadata.content.excludes`` s'applique aussi aux noms que la liste retient.
 
-Le contenu d'une image indexée avant la mise à niveau ne change qu'au prochain crawl de cette image. Lorsque « Vérifier la dernière modification » (crawl incrémental, :doc:`../admin/general-guide`) est activé, ce qui est la valeur par défaut, un nouveau crawl ignore une image inchangée ; son contenu reste donc tel quel. Pour l'actualiser, désactivez « Vérifier la dernière modification » le temps d'un crawl, ou supprimez les documents de l'index puis relancez le crawl.
+Le contenu d'une image indexée avant la mise à niveau ne change qu'à la prochaine exploration de cette image. Lorsque « Vérifier la dernière modification » (:doc:`../admin/general-guide`) est activé, ce qui est la valeur par défaut, une nouvelle exploration ignore une image inchangée ; son contenu reste donc tel quel. Pour l'actualiser, désactivez « Vérifier la dernière modification » le temps d'une exploration, ou supprimez les documents de l'index puis relancez l'exploration.
 
-Fichiers de propriétés Tesseract et PDF d'une configuration de crawl
---------------------------------------------------------------------
+Fichiers de propriétés Tesseract et PDF d'une configuration d'exploration
+-------------------------------------------------------------------------
 
-Si une configuration de crawl définit ``config.tika.tesseract.config`` ou ``config.tika.pdf.config``, vérifiez les fichiers de propriétés, car Tika 4 a renommé ou supprimé certaines propriétés.
+Si une configuration d'exploration définit ``config.tika.tesseract.config`` ou ``config.tika.pdf.config``, vérifiez les fichiers de propriétés, car Tika 4 a renommé ou supprimé certaines propriétés.
 Pour chaque clé qu'il ne peut pas appliquer, |Fess| écrit un avertissement dans ``fess-crawler.log`` et ignore la clé.
 
 - ``timeoutSeconds`` du fichier Tesseract devient ``timeoutMillis``. |Fess| convertit ``timeoutSeconds`` en ``timeoutMillis`` (valeur multipliée par 1000), mais écrivez désormais ``timeoutMillis`` en millisecondes. ``crawler.document.ocr.timeout`` reste exprimé en secondes.
 - Des propriétés du fichier PDF, telles que ``ocrStrategy``, ``ocrDPI``, ``ocrImageType``, ``ocrImageFormatName``, ``ocrImageQuality``, ``ocrRenderingStrategy``, ``accessChecker`` et ``renderer``, ont été supprimées de ``PDFParserConfig`` de Tika 4. |Fess| les ignore et écrit un avertissement dans ``fess-crawler.log``. L'OCR des PDF suit alors le comportement par défaut de Tika 4 : automatique, c'est-à-dire que les pages contenant peu de texte passent par l'OCR lorsque ``tesseract`` est disponible et que l'OCR est activé dans |Fess|.
-- L'emplacement de ``tesseract`` ne peut plus être défini dans ``tika.xml``, et ``tesseractPath``, ``tessdataPath`` et ``imageMagickPath`` n'ont aucun effet dans le fichier Tesseract. La commande ``tesseract`` (et ImageMagick, si vous l'utilisez) doit être trouvée dans le ``PATH`` du processus du crawler.
+- L'emplacement de ``tesseract`` ne peut plus être défini dans ``tika.xml``, et ``tesseractPath``, ``tessdataPath`` et ``imageMagickPath`` n'ont aucun effet dans le fichier Tesseract. La commande ``tesseract`` (et ImageMagick, si vous l'utilisez) doit être trouvée dans le ``PATH`` du processus du robot d'exploration.
 
 Détection de l'encodage des caractères
 --------------------------------------
@@ -1112,9 +1174,9 @@ Les noms d'encodage des caractères que Tika 4 indique pour les fichiers texte p
 ``Content-Length`` n'est plus ajouté au contenu
 -----------------------------------------------
 
-Les versions 15.8.0 et 15.9.0 ajoutaient la valeur de la métadonnée ``Content-Length`` au contenu d'un document. Pour un fichier texte brut, la valeur était ``0`` : le contenu indexé se terminait donc par un espace et ``0``.
+Les versions 15.8.0 et 15.9.0 ajoutaient la valeur de la métadonnée ``Content-Length`` au contenu d'un document. Pour un fichier texte brut, la valeur était ``0`` : le contenu indexé se terminait donc par une espace et ``0``.
 La version 15.11 n'ajoute pas ``Content-Length`` au contenu, que ``crawler.metadata.content.excludes`` le mentionne ou non. La valeur est toujours extraite et reste donc utilisable dans ``crawler.metadata.name.mapping`` et dans les scripts.
-Le contenu d'un document indexé avant la mise à niveau ne change qu'à la prochaine exploration de ce document. Comme pour les images (voir « Métadonnées des images dans le contenu » plus haut), un nouveau crawl ignore un document inchangé ; désactivez donc « Vérifier la dernière modification » le temps d'un crawl, ou supprimez les documents puis relancez le crawl.
+Le contenu d'un document indexé avant la mise à niveau ne change qu'à la prochaine exploration de ce document. Comme pour les images (voir « Métadonnées des images dans le contenu » plus haut), une nouvelle exploration ignore un document inchangé ; désactivez donc « Vérifier la dernière modification » le temps d'une exploration, ou supprimez les documents puis relancez l'exploration.
 
 Limite de tentatives du formulaire de connexion
 -----------------------------------------------
@@ -1125,7 +1187,7 @@ Lors du comptage des connexions, les noms d'utilisateur sont comparés sans teni
 Pendant le blocage, même le bon mot de passe ne permet pas de se connecter, et la page affiche le même message que pour un mot de passe erroné. Une connexion réussie rend la place que la tentative a utilisée.
 Tenez compte de cette limite pour les scripts susceptibles d'envoyer un mot de passe erroné et pour les sites où de nombreux utilisateurs partagent une même adresse IP.
 
-Lorsqu'un reverse proxy ajoute ``X-Forwarded-For`` comme ligne d'en-tête distincte (par exemple ``option forwardfor`` de HAProxy), la version 15.11 lit toutes les lignes et utilise comme IP du client la première adresse, en partant de la droite, qui n'est pas un proxy de confiance (voir :doc:`../config/rate-limiting`). Jusqu'à la version 15.9, seule la première ligne, celle envoyée par le client, était lue ; un client pouvait donc choisir l'adresse utilisée par la limite.
+Lorsqu'un proxy inverse ajoute ``X-Forwarded-For`` comme ligne d'en-tête distincte (par exemple ``option forwardfor`` de HAProxy), la version 15.11 lit toutes les lignes et utilise comme IP du client la première adresse, en partant de la droite, qui n'est pas un proxy de confiance (voir :doc:`../config/rate-limiting`). Jusqu'à la version 15.9, seule la première ligne, celle envoyée par le client, était lue ; un client pouvait donc choisir l'adresse utilisée par la limite.
 
 (deny) dans le champ des permissions d'une configuration d'exploration
 ----------------------------------------------------------------------
@@ -1143,17 +1205,17 @@ Au format LTSV, tout caractère de contrôle d'un champ, ainsi que les séparate
 Rôles des fichiers lus à partir des ACL
 ---------------------------------------
 
-Lors du crawl d'un système de fichiers local (URL ``file:``) dont les fichiers ont des ACL (NTFS, par exemple), avec ``file.role.from.file`` à sa valeur par défaut ``true``, la 15.9 transformait chaque entrée d'ACL d'un fichier en un rôle autorisé à lire le document, quels que soient le type et les permissions de l'entrée. Un utilisateur auquel la lecture était refusée, ou qui n'avait reçu que l'accès en écriture, devenait donc lecteur du document indexé.
+Lors de l'exploration d'un système de fichiers local (URL ``file:``) dont les fichiers ont des ACL (NTFS, par exemple), avec ``file.role.from.file`` à sa valeur par défaut ``true``, la 15.9 transformait chaque entrée d'ACL d'un fichier en un rôle autorisé à lire le document, quels que soient le type et les permissions de l'entrée. Un utilisateur auquel la lecture était refusée, ou qui n'avait reçu que l'accès en écriture, devenait donc lecteur du document indexé.
 
 La 15.11 examine le type et les permissions de chaque entrée :
 
 - Une entrée ALLOW qui inclut la lecture des données (``READ_DATA``) donne le rôle à l'utilisateur ou au groupe, comme avant.
-- Une entrée DENY qui inclut ``READ_DATA`` donne un rôle refusé : le rôle précédé de ``role.search.denied.prefix`` (valeur par défaut ``D``), le même préfixe que celui des crawls SMB. La recherche masque le document pour cet utilisateur ou ce groupe.
+- Une entrée DENY qui inclut ``READ_DATA`` donne un rôle refusé : le rôle précédé de ``role.search.denied.prefix`` (valeur par défaut ``D``), le même préfixe que celui des explorations SMB. La recherche masque le document pour cet utilisateur ou ce groupe.
 - Les entrées AUDIT et ALARM, ainsi que les entrées sans ``READ_DATA``, sont ignorées.
 
 Les rôles lus à partir des permissions POSIX (propriétaire et groupe) ne changent pas.
 
-Un document conserve les rôles avec lesquels il a été indexé jusqu'à ce qu'il soit de nouveau crawlé. Pour appliquer les nouvelles règles aux documents existants, relancez le crawl de fichiers. Lorsque « Vérifier la dernière modification » est activé (valeur par défaut), un nouveau crawl ignore un fichier inchangé ; désactivez ce paramètre le temps d'un crawl, ou supprimez les documents puis relancez le crawl.
+Un document conserve les rôles avec lesquels il a été indexé jusqu'à ce qu'il soit de nouveau exploré. Pour appliquer les nouvelles règles aux documents existants, relancez l'exploration de fichiers. Lorsque « Vérifier la dernière modification » est activé (valeur par défaut), une nouvelle exploration ignore un fichier inchangé ; désactivez ce paramètre le temps d'une exploration, ou supprimez les documents puis relancez l'exploration.
 
 LDAP : unités d'organisation des rôles et groupes imbriqués
 -----------------------------------------------------------
@@ -1162,7 +1224,7 @@ Lorsque |Fess| détermine les permissions d'un utilisateur LDAP / Active Directo
 
 La 15.11 analyse le DN et ne traite une entrée comme un rôle que si l'un de ses composants ``ou`` est exactement ``Role`` ou ``Roles`` (sans distinction de casse). Toute autre entrée est un groupe, de même qu'une entrée dont le DN ne peut pas être analysé.
 
-Les entrées sous une OU telle que ``OU=Roles-Requests`` reçoivent donc le nom de permission d'un groupe au lieu de celui d'un rôle (``2name`` au lieu de ``Rname``), et les documents dont les permissions contiennent l'ancien nom ne correspondent plus aux utilisateurs de ces groupes. Si vous vous appuyiez sur une telle OU, déplacez les entrées dans ``OU=Role`` ou ``OU=Roles``, ou mettez à jour les paramètres de permission qui utilisent les anciens noms, puis relancez un crawl (ou une réindexation).
+Les entrées sous une OU telle que ``OU=Roles-Requests`` reçoivent donc le nom de permission d'un groupe au lieu de celui d'un rôle (``2name`` au lieu de ``Rname``), et les documents dont les permissions contiennent l'ancien nom ne correspondent plus aux utilisateurs de ces groupes. Si vous vous appuyiez sur une telle OU, déplacez les entrées dans ``OU=Role`` ou ``OU=Roles``, ou mettez à jour les paramètres de permission qui utilisent les anciens noms, puis relancez une exploration (ou une réindexation).
 
 Lorsque ``ldap.group.filter`` est défini (il est vide par défaut), |Fess| l'utilise pour rechercher les groupes qui contiennent les groupes de l'utilisateur (groupes imbriqués). Jusqu'à la 15.9, les DN des groupes de l'utilisateur étaient insérés dans ce filtre sans être échappés. Un DN contenant un caractère échappé, comme la virgule de ``CN=Sales\, EMEA,...``, ne correspondait pas : les groupes imbriqués d'un tel groupe manquaient donc sans aucune erreur, et un DN contenant des caractères spéciaux des filtres LDAP modifiait le filtre. La 15.11 échappe les DN (RFC 4515). Les groupes imbriqués de ces groupes sont désormais trouvés, et les utilisateurs concernés obtiennent aussi les permissions de ces groupes.
 
@@ -1182,7 +1244,7 @@ Les modifications suivantes concernent les plugins qui utilisent des classes de 
 
 - ``ExtractData`` n'implémente plus les interfaces de Tika (``TikaCoreProperties``, ``HttpHeaders``, etc.). Les constantes de type chaîne ``CONTENT_TYPE`` et ``CONTENT_ENCODING`` sont déclarées par ``ExtractData`` lui-même. ``RESOURCE_NAME_KEY`` vaut toujours ``"resourceName"``.
 - ``TikaExtractor.setTikaConfig`` et le composant ``tikaConfig`` de ``fess.xml`` ont été supprimés.
-- Au niveau de journalisation ``debug``, ``CrawlJob`` ne transmet plus ``-Dorg.apache.tika.service.error.warn=true`` au crawler, car Tika 4 ne lit plus cette propriété.
+- Au niveau de journalisation ``debug``, ``CrawlJob`` ne transmet plus ``-Dorg.apache.tika.service.error.warn=true`` au robot d'exploration, car Tika 4 ne lit plus cette propriété.
 
 Le ``WEB-INF/lib`` de la version 15.11 ne contient plus non plus les bibliothèques suivantes, que la version 15.9 fournissait. Les modules Tika 3 les apportaient ; les modules Tika 4 utilisés par la version 15.11 n'en dépendent pas. Aucune classe du WAR de la version 15.11 n'y fait référence.
 
@@ -1245,8 +1307,8 @@ HTTP une telle requête reste bloquée au lieu d'échouer.
 .. warning::
 
    Les données d'index d'une installation intégrée ne peuvent pas être reprises. Mettez en place
-   un nouveau serveur OpenSearch externe, transférez les paramètres via la page Sauvegarde de
-   l'administration, puis relancez une exploration. La sauvegarde couvre les paramètres
+   un nouveau serveur OpenSearch externe, transférez les paramètres via « Sauvegarde » dans
+   l'écran d'administration, puis relancez une exploration. La sauvegarde couvre les paramètres
    d'exploration, les utilisateurs et les journaux ; elle ne contient **pas** les documents
    explorés.
 
@@ -1262,7 +1324,7 @@ HTTP une telle requête reste bloquée au lieu d'échouer.
      ``fess-script-groovy`` elle échoue avec ``groovy is not found``. Installez le plugin ou faites
      passer ces tâches à JavaScript ; les deux sont décrits dans :ref:`upgrade-159-script-engine`.
    - Les mots de passe et secrets enregistrés dans les paramètres de l'authentification Web, des
-     configurations d'exploration et des configurations DataStore sont chiffrés avec
+     configurations d'exploration et des configurations de magasin de données sont chiffrés avec
      ``app.cipher.key``. Définissez la valeur de l'ancienne installation dans le
      ``fess_config.properties`` du nouveau serveur, comme décrit dans
      :ref:`upgrade-159-carried-over-config` ; sinon ils ne peuvent pas être déchiffrés.
@@ -1276,7 +1338,7 @@ les exécutables Node.js occupait 204,3 Mio.
 
 Si une configuration d'exploration désigne le client Playwright, par exemple avec
 ``client.crawlerClients=playwright:http://.*`` dans ses paramètres, installez à la fois le
-plugin et Node.js. Le plugin s'installe également depuis la page **Système > Plugin** de l'écran
+plugin et Node.js. Le plugin s'installe également depuis la page « Système » → « Plugin » de l'écran
 d'administration. ``bin/fess.in.sh`` détecte Node.js et définit ``PLAYWRIGHT_NODEJS_PATH``.
 
 ::
@@ -1286,11 +1348,11 @@ d'administration. ``bin/fess.in.sh`` détecte Node.js et définit ``PLAYWRIGHT_N
 
 Sans le plugin, une telle configuration est toujours explorée, mais avec le client HTTP ordinaire :
 le texte produit uniquement par JavaScript n'est donc pas indexé. La tâche d'exploration se termine
-malgré tout avec succès et aucune URL en échec n'est enregistrée. À chaque exploration,
+malgré tout avec succès et aucune URL d'échec n'est enregistrée. À chaque exploration,
 ``fess-crawler.log`` consigne un avertissement par configuration d'exploration, qui nomme le plugin
 et les deux commandes ci-dessus.
 
-Le plugin ``fess-thumbnail-playwright``, qui génère avec Playwright les vignettes des pages HTML,
+Le plugin ``fess-thumbnail-playwright``, qui génère avec Playwright les miniatures des pages HTML,
 s'exécute lui aussi sur Node.js. Si vous l'utilisez, installez Node.js avec
 ``bin/fess-setup install nodejs`` ; la même installation sert aux deux plugins.
 
@@ -1301,7 +1363,7 @@ Google Cloud Storage passe dans un plugin
 
 Le SDK Google Cloud Storage ne fait plus partie de la distribution : l'exploration ``gcs://``
 et le type de stockage ``gcs`` proviennent désormais du plugin ``fess-storage-gcs``.
-Installez-le depuis la page **Système > Plugin** de l'écran d'administration ou avec la
+Installez-le depuis la page « Système » → « Plugin » de l'écran d'administration ou avec la
 commande ci-dessous.
 
 ::
@@ -1328,7 +1390,7 @@ Amazon S3 passe dans un plugin
 
 Le SDK AWS ne fait plus partie de la distribution : l'exploration ``s3://`` et les types de
 stockage ``s3`` et ``s3_compat`` proviennent désormais du plugin ``fess-storage-s3``.
-Installez-le depuis la page **Système > Plugin** de l'écran d'administration ou avec la
+Installez-le depuis la page « Système » → « Plugin » de l'écran d'administration ou avec la
 commande ci-dessous.
 
 ::
@@ -1354,7 +1416,7 @@ d'identité dont il a besoin : ``saml`` de ``fess-sso-saml``, ``spnego`` de
 ``fess-sso-spnego``, ``entraid`` (et l'ancien ``aad``) de ``fess-sso-entraid`` et ``oic`` de
 ``fess-sso-oidc``. Notez la dernière paire : le plugin s'appelle ``fess-sso-oidc`` alors que la
 valeur de ``sso.type`` reste ``oic`` ; c'est le seul endroit où les deux diffèrent. Installez
-celui que vous utilisez depuis la page **Système > Plugin** de l'écran d'administration ou avec
+celui que vous utilisez depuis la page « Système » → « Plugin » de l'écran d'administration ou avec
 la commande ci-dessous.
 
 ::
@@ -1377,9 +1439,9 @@ Le plugin ``oic`` est plus strict que l'authentificateur de la 15.8. ``oic.token
 ``aud`` et ``exp`` de l'ID Token sont vérifiés, et ``iss`` est vérifié lorsque la nouvelle clé
 ``oic.issuer`` est définie. Pour plus de détails, consultez :doc:`../config/sso-oidc`.
 
-En 15.8, ``oic.token.server.url`` pouvait être une URL ``http`` vers n'importe quel hôte. En 15.11, ``http`` vers un nom de service Docker Compose (par exemple ``http://keycloak:8080/...``) ou un nom d'hôte interne est refusé, même s'il désigne la même machine. La connexion échoue alors et ``fess.log`` contient un avertissement commençant par ``Failed to process the OpenID Connect callback: oic.token.server.url must be https``. Passez le endpoint de token en URL HTTPS avant la mise à jour.
+En 15.8, ``oic.token.server.url`` pouvait être une URL ``http`` vers n'importe quel hôte. En 15.11, ``http`` vers un nom de service Docker Compose (par exemple ``http://keycloak:8080/...``) ou un nom d'hôte interne est refusé, même s'il désigne la même machine. La connexion échoue alors et ``fess.log`` contient un avertissement commençant par ``Failed to process the OpenID Connect callback: oic.token.server.url must be https``. Remplacez le point de terminaison de jeton par une URL HTTPS avant la mise à niveau.
 
-Définissez aussi ``oic.issuer`` avec la valeur ``issuer`` du document Discovery de l'OP. Sans cette valeur, ``iss`` n'est pas vérifié et un avertissement est journalisé lors de la première connexion après le démarrage. Définir ``oic.issuer`` n'assouplit pas la règle HTTPS.
+Il est aussi recommandé de définir ``oic.issuer`` avec la valeur ``issuer`` du document Discovery de l'OP. Sans cette valeur, ``iss`` n'est pas vérifié et un avertissement est journalisé lors de la première connexion après le démarrage. Définir ``oic.issuer`` n'assouplit pas la règle HTTPS.
 
 15.11 vérifie aussi le ``nonce`` de l'ID Token. Un ``nonce`` est envoyé avec chaque requête d'autorisation, et la connexion est refusée si l'ID Token ne contient pas de claim ``nonce`` de même valeur. OpenID Connect Core exige que l'OP renvoie le ``nonce``, mais un OP qui ne le fait pas ne permet plus de se connecter, et aucun paramètre ne permet de désactiver cette vérification. Avant la mise à jour, vérifiez que l'OP utilisé renvoie le claim ``nonce``. Une connexion commencée avant la mise à jour du plugin échoue une fois ; recommencez-la.
 
@@ -1411,9 +1473,9 @@ fonctionner :
   ``Failed to execute job`` dans ``fess.log``.
 - Les configurations d'exploration Web et de fichiers dont les « Paramètres de configuration »
   contiennent des scripts de champ (``field.script.<nom du champ>``). Chaque document d'une telle
-  configuration échoue avec une ``ScriptEngineException`` et est enregistré comme URL en échec,
+  configuration échoue avec une ``ScriptEngineException`` et est enregistré comme URL d'échec,
   alors que la tâche d'exploration elle-même se termine avec succès.
-- Les configurations DataStore dotées d'un « Script ». Les valeurs qui ne sont pas un simple nom de
+- Les configurations de magasin de données dotées d'un « Script ». Les valeurs qui ne sont pas un simple nom de
   paramètre ne peuvent pas être évaluées ; voir :doc:`../config/datastore/ds-overview`.
 - Les règles de boost de document. Une telle règle ne booste rien.
 - Les mappages de chemin dont le « Remplacement » commence par ``groovy:``. Un tel mappage n'est
@@ -1429,7 +1491,7 @@ créées après la mise à niveau utilisent elles aussi Groovy (voir
 
 - Installez le plugin et redémarrez |Fess|. Les scripts Groovy enregistrés s'exécutent alors sans
   modification et l'avertissement n'est plus journalisé. Le plugin peut aussi être installé depuis
-  « Système » → « Plugins » dans l'écran d'administration.
+  « Système » → « Plugin » dans l'écran d'administration.
 
   ::
 
@@ -1452,7 +1514,7 @@ créées après la mise à niveau utilisent elles aussi Groovy (voir
 
   - Configurations d'exploration Web et de fichiers : ajoutez ``config.script.type=javascript``
     aux « Paramètres de configuration ».
-  - Configurations DataStore : ajoutez ``script_type=javascript`` aux « Paramètres ».
+  - Configurations de magasin de données : ajoutez ``script_type=javascript`` aux « Paramètres ».
   - Règles de boost de document : réglez « Type de Script » sur ``javascript``.
   - Mappages de chemin : commencez le « Remplacement » par ``javascript:`` au lieu de
     ``groovy:``.
@@ -1465,12 +1527,12 @@ créées après la mise à niveau utilisent elles aussi Groovy (voir
 ``crawler.default.script`` n'existe plus dans ``fess_config.properties``. Supprimez-le de votre
 configuration ; une valeur laissée sous ce nom n'a aucun effet.
 
-Le protocole de crawl ``storage`` a été supprimé
-------------------------------------------------
+Le protocole d'exploration ``storage`` a été supprimé
+-----------------------------------------------------
 
 ``storage`` n'est plus accepté dans ``crawler.file.protocols`` ; la valeur fournie est
 ``file,smb,smb1,ftp``. Utilisez ``s3`` à la place et remplacez par un chemin ``s3:`` toute
-configuration de crawl de fichiers dont le chemin commence par ``storage:``. ``s3`` nécessite
+configuration d'exploration de fichiers dont le chemin commence par ``storage:``. ``s3`` nécessite
 le plugin ``fess-storage-s3``.
 
 .. _upgrade-159-index-exporter:
@@ -1551,7 +1613,7 @@ clés suivantes.
      - ``.*password|.*key|.*token|.*secret``
      - ``.*password|.*passphrase|.*key|.*token|.*secret``
      - Un paramètre dont le nom se termine par ``passphrase`` (par exemple ``ssh.passphrase`` d'une
-       configuration DataStore) est enregistré en clair. Une valeur enregistrée auparavant reste en
+       configuration de magasin de données) est enregistré en clair. Une valeur enregistrée auparavant reste en
        clair jusqu'à ce que le paramètre soit de nouveau enregistré avec le motif de la 15.11.
    * - ``index.backup.log.targets``
      - ``click_log.ndjson,favorite_log.ndjson,search_log.ndjson,user_info.ndjson``
@@ -1578,7 +1640,9 @@ l'en-tête ne restreint donc rien et n'ajoute qu'une erreur dans la console. La 
 cette ligne (les lignes ``X-XSS-Protection`` et ``X-Frame-Options`` ne changent pas), mais un
 ``response.headers`` repris de la 15.8 la conserve. Supprimez uniquement cette ligne de
 ``response.headers`` dans ``fess_config.properties``. Le ``\n\`` à la fin de chaque ligne poursuit la
-valeur sur la ligne suivante ; si vous supprimez la ligne entière, les autres restent intactes ::
+valeur sur la ligne suivante ; si vous supprimez la ligne entière, les autres restent intactes :
+
+::
 
     text/html=Content-Security-Policy: reflected-xss block\n\
 
@@ -1592,7 +1656,9 @@ installé par ``bin/fess-setup install nodejs`` : les plugins Playwright ne trou
 vous définissez ``PLAYWRIGHT_NODEJS_PATH``.
 
 Plutôt que de copier l'un ou l'autre fichier en entier, partez du fichier fourni avec la 15.11 et
-réappliquez les valeurs que vous avez modifiées. ``diff`` les affiche ::
+réappliquez les valeurs que vous avez modifiées. ``diff`` les affiche :
+
+::
 
     $ diff /path/to/old-fess/app/WEB-INF/classes/fess_config.properties /path/to/fess-15.11.0/app/WEB-INF/classes/fess_config.properties
     $ diff /path/to/old-fess/bin/fess.in.sh /path/to/fess-15.11.0/bin/fess.in.sh
@@ -1603,9 +1669,9 @@ Pour une mise à niveau RPM, comparez de la même manière ``/etc/fess/fess_conf
 modifié est remplacé par le fichier de la 15.11 lors d'une mise à niveau DEB (voir l'étape 3) : il
 part donc des valeurs de la 15.11.
 
-``app.cipher.key`` est la seule valeur à reprendre même si la 15.11 ne l'a pas modifiée. C'est la
+``app.cipher.key`` est une valeur à reprendre impérativement, même si la 15.11 ne l'a pas modifiée. C'est la
 clé qui chiffre les mots de passe et secrets enregistrés dans les paramètres de l'authentification
-Web, des configurations d'exploration et des configurations DataStore. L'installation que vous mettez
+Web, des configurations d'exploration et des configurations de magasin de données. L'installation que vous mettez
 à niveau ou dans laquelle vous restaurez doit utiliser la même ``app.cipher.key`` que l'installation
 qui a enregistré les données : reprenez la clé avec la sauvegarde.
 
@@ -1618,7 +1684,7 @@ Dès qu'une seule configuration contient une valeur qui ne peut pas être déchi
 
 Pour changer ``app.cipher.key`` délibérément, saisissez de nouveau les secrets enregistrés après le
 changement. Ouvrez depuis son écran de modification chaque configuration d'exploration Web ou de
-fichiers, authentification Web ou de fichiers et configuration DataStore qui contient des valeurs
+fichiers, authentification Web ou de fichiers et configuration de magasin de données qui contient des valeurs
 chiffrées, et remplacez chaque valeur de paramètre qui commence par ``{cipher}`` par sa valeur en clair.
 Tant qu'il en reste une, l'enregistrement échoue avec « Échec de la mise à jour des données. » et
 ``Failed to decrypt a parameter: key=...``, qui nomme la clé. Pour une authentification Web ou de
@@ -1633,7 +1699,7 @@ utilisateur chiffré avec ``app.cipher.key`` ; après le changement, les utilisa
 donc de nouveaux codes utilisateur, et les données enregistrées sous les anciens codes, comme les favoris
 et les journaux de recherche, ne sont pas liées aux nouveaux.
 
-Modifiez les paramétrages sur place plutôt que de les supprimer et de les recréer. Une configuration
+Modifiez les configurations sur place plutôt que de les supprimer et de les recréer. Une configuration
 d'exploration recréée reçoit un nouvel ID, alors que ses authentifications Web ou de fichiers et ses
 en-têtes de requête, les tâches planifiées qui nomment l'ID et les documents indexés (leur
 ``config_id``) font référence à l'ancien ID. Supprimer une configuration d'exploration Web supprime
@@ -1641,7 +1707,7 @@ aussi ses authentifications et ses en-têtes de requête.
 
 .. note::
 
-   |Fess| 15.9 enregistre aussi le ``password`` de l'authentification Web et fichier chiffré avec ``app.cipher.key`` ;
+   |Fess| 15.9 enregistre aussi le ``password`` de l'authentification Web et de fichiers, chiffré avec ``app.cipher.key`` ;
    ``fess_basic_config.bulk`` et ``fess_config.bulk`` d'une sauvegarde contiennent donc les valeurs chiffrées. Restaurez
    une telle sauvegarde dans une installation qui utilise la même ``app.cipher.key`` ; avec une clé différente, les
    explorations qui utilisent ces identifiants échouent avec une erreur jusqu'à ce que la clé d'origine soit définie.
@@ -1756,7 +1822,7 @@ attendent des URL ``/error/``.
    * - ``/go/`` avec un paramètre manquant, ou pour un document qui n'existe pas
      - ``200``, ou ``302`` vers ``/error/``
      - ``400`` ou ``404``
-   * - ``/thumbnail/`` avec un paramètre manquant, pour un document inconnu, ou sans vignette
+   * - ``/thumbnail/`` avec un paramètre manquant, pour un document inconnu, ou sans miniature
      - ``200`` ou ``302``
      - ``400`` ou ``404``
    * - ``/sso/metadata`` et ``/sso/logout`` lorsque le type SSO configuré ne les prend pas en charge
@@ -1874,43 +1940,43 @@ le corps.
      - ``400``. ``message`` indique la cause et, si le plugin est absent, le plugin à installer
    * - Connexions échouées répétées sur le formulaire de connexion (``POST /login/login``) en peu de temps, depuis une même adresse IP ou pour un même utilisateur depuis une même adresse IP
      - Aucune limite
-     - Au-delà de la limite par adresse ou par utilisateur (``theme.api.login.rate.limit.per.ip.per.minute``, ``theme.api.login.rate.limit.per.user.per.minute``), les connexions suivantes depuis cette adresse (pour la limite par utilisateur : de cet utilisateur depuis cette adresse) sont refusées pendant ``theme.api.login.lockout.seconds`` secondes, même avec des identifiants corrects. La réponse est la même erreur de connexion qu'avec des identifiants erronés. Les limites et le verrouillage sont partagés avec ``/api/v2/auth/login`` (voir :doc:`../api/api-auth`) Derrière un proxy inverse dont l'adresse ne figure pas dans ``rate.limit.trusted.proxies``, tous les clients sont comptés comme une seule adresse, de sorte que des échecs répétés peuvent verrouiller tous les utilisateurs. Ajoutez l'adresse du proxy à ``rate.limit.trusted.proxies`` (un avertissement est consigné une seule fois dans ``fess.log`` lorsque ``X-Forwarded-For`` provient d'un pair non approuvé).
+     - Au-delà de la limite par adresse ou par utilisateur (``theme.api.login.rate.limit.per.ip.per.minute``, ``theme.api.login.rate.limit.per.user.per.minute``), les connexions suivantes depuis cette adresse (pour la limite par utilisateur : de cet utilisateur depuis cette adresse) sont refusées pendant ``theme.api.login.lockout.seconds`` secondes, même avec des identifiants corrects. La réponse est la même erreur de connexion qu'avec des identifiants erronés. Les limites et le verrouillage sont partagés avec ``/api/v2/auth/login`` (voir :doc:`../api/api-auth`). Derrière un proxy inverse dont l'adresse ne figure pas dans ``rate.limit.trusted.proxies``, tous les clients sont comptés comme une seule adresse, de sorte que des échecs répétés peuvent verrouiller tous les utilisateurs. Ajoutez l'adresse du proxy à ``rate.limit.trusted.proxies`` (un avertissement est consigné une seule fois dans ``fess.log`` lorsque ``X-Forwarded-For`` provient d'un pair non approuvé).
 
 Les lignes de ``/api/v2/documents/all`` ne portent plus ``score``. Jusqu'à la 15.8, chaque document avait
 son score de recherche ; la 15.11 parcourt tout le résultat avec un point in time et ``search_after``, ce qui
 ne produit pas de score. ``/json?type=scroll`` et ``/api/v1/documents/all`` des plugins des anciennes API se
 comportent de la même façon. Un script qui lit ``score`` doit tolérer son absence.
 
-Les envois de fichiers de l'API d'administration (les six dictionnaires, ``badword``, ``elevateword`` et
+Les téléversements de fichiers de l'API d'administration (les six dictionnaires, ``badword``, ``elevateword`` et
 ``storage``) sont acceptés par ``POST``. La documentation de la 15.8 indiquait ``PUT``, mais un ``PUT`` en
 ``multipart/form-data`` ne transmet jamais le fichier : en 15.8 comme en 15.11, il échoue avec l'erreur de
 validation indiquant que le fichier est obligatoire. Les points de terminaison ``PUT`` subsistent ; utilisez
-``POST`` pour les envois.
+``POST`` pour les téléversements.
 
 Les modifications suivantes ne sont pas des refus, mais peuvent affecter les scripts et les clients de l'API et de l'écran d'administration.
 
-- Les requêtes ``GET`` des API d'administration ``webauth`` et ``fileauth`` (``/api/admin/webauth/settings``, ``/api/admin/webauth/setting/{id}`` et les mêmes points d'accès sous ``fileauth``) ne renvoient plus le mot de passe enregistré. Un ``PUT`` qui omet le mot de passe ou l'envoie vide conserve le mot de passe enregistré ; un mot de passe non vide le remplace.
+- Les requêtes ``GET`` des API d'administration ``webauth`` et ``fileauth`` (``/api/admin/webauth/settings``, ``/api/admin/webauth/setting/{id}`` et les mêmes points de terminaison sous ``fileauth``) ne renvoient plus le mot de passe enregistré. Un ``PUT`` qui omet le mot de passe ou l'envoie vide conserve le mot de passe enregistré ; un mot de passe non vide le remplace.
 - Un utilisateur connecté est identifié par la session, et non par un paramètre ``userCode`` ou un cookie que porte la requête (par exemple pour l'API des favoris). Une requête anonyme continue d'utiliser le paramètre ``userCode`` ou le cookie qu'elle porte, mais un code qui est celui d'un utilisateur connecté est ignoré et le client reçoit un identifiant qui lui est propre.
-- « Tout supprimer » sur les écrans « Liste de recherche » et « Informations d'exploration » de l'écran d'administration exige le rôle d'édition (``admin-searchlist``, ``admin-crawlinginfo``). La requête d'un utilisateur qui n'a que le rôle de consultation (le rôle portant le suffixe ``-view``) est refusée.
+- « Tout supprimer » sur les écrans « Rechercher » et « Informations sur l'exploration » de l'écran d'administration exige le rôle d'édition (``admin-searchlist``, ``admin-crawlinginfo``). La requête d'un utilisateur qui n'a que le rôle de consultation (le rôle portant le suffixe ``-view``) est refusée.
 - Si vous avez activé ``parameterKey``, ``headerKey`` ou ``cookieKey`` dans le composant ``roleQueryHelper`` de ``fess.xml`` sans définir de ``cipher``, et que l'indicateur de chiffrement (``encryptedParameterValue``, ``encryptedHeaderValue`` ou ``encryptedCookieValue``) est resté à ``true``, sa valeur par défaut, la 15.8 lisait la valeur comme une information de rôle non chiffrée. La 15.11 ignore la valeur et écrit un avertissement une seule fois dans le journal. Définissez un ``cipher`` si les valeurs sont chiffrées, ou mettez l'indicateur à ``false`` si elles doivent arriver non chiffrées.
 - Une requête dont le ``Content-Type`` indique un jeu de caractères inconnu de la JVM (par exemple ``charset=nope``) est traitée comme une requête sans jeu de caractères. Auparavant, ``/api/v2/search`` répondait ``500`` (``internal_error``).
-- Lorsqu'un envoi ou un téléchargement via l'API d'administration échoue pour le dictionnaire ``kuromoji``, ``mapping``, ``stemmeroverride`` ou ``synonym``, le message nomme désormais ce dictionnaire. En 15.8, il indiquait « protwords file » pour chacun d'eux.
+- Lorsqu'un téléversement ou un téléchargement via l'API d'administration échoue pour le dictionnaire ``kuromoji``, ``mapping``, ``stemmeroverride`` ou ``synonym``, le message nomme désormais ce dictionnaire. En 15.8, il indiquait « protwords file » pour chacun d'eux.
 
 ``search_engine.type=cloud`` est obsolète
 -----------------------------------------
 
 La version 15.9 ajoute la valeur ``vanilla`` à ``search_engine.type`` pour un OpenSearch standard sans les plugins CodeLibs (voir :doc:`../config/search-engine-type`). ``cloud`` devient un alias obsolète de ``vanilla`` : il continue de fonctionner, mais |Fess| consigne un avertissement au démarrage. Remplacez-le par ``vanilla`` dès que l'installation fonctionne en 15.11. ``aws`` continue de fonctionner comme avant.
 
-* ``vanilla`` nécessite la 15.9. |Fess| 15.8 et les versions antérieures ne connaissent pas cette valeur ; conservez donc ``cloud`` tant que vous pouvez encore revenir à la 15.8.
+* ``vanilla`` est disponible à partir de la 15.9. |Fess| 15.8 et les versions antérieures ne connaissent pas cette valeur ; conservez donc ``cloud`` tant que vous pouvez encore revenir à la 15.8.
 * Les définitions d'index de ``aws`` et de ``cloud`` sont désormais lues dans ``fess_indices/_vanilla/``. Les répertoires ``fess_indices/_aws/`` et ``fess_indices/_cloud/`` fournis n'existent plus, et un répertoire ``fess_indices/_aws/`` ou ``fess_indices/_cloud/`` que vous avez ajouté n'est plus lu. Reportez vos modifications dans ``fess_indices/_vanilla/``. Les index déjà existants ne sont pas modifiés.
 * Les paramètres de suggestion que la 15.8 a enregistrés dans le moteur de recherche sont migrés automatiquement ; vous n'avez rien à faire.
 
-Le DataStore CSV analyse les champs entre guillemets
-----------------------------------------------------
+Le magasin de données CSV analyse les champs entre guillemets
+-------------------------------------------------------------
 
 Le plugin ``fess-ds-csv`` de la 15.11 interprète les guillemets par défaut. Un champ tel que
 ``"Yamada, Taro"`` forme une seule colonne, alors que le plugin de la 15.8.0 le coupait à la
-virgule. Après ``bin/fess-setup upgrade plugins``, vérifiez les configurations DataStore qui lisent
+virgule. Après ``bin/fess-setup upgrade plugins``, vérifiez les configurations de magasin de données qui lisent
 des fichiers CSV contenant des champs entre guillemets. Pour conserver le comportement de la 15.8,
 ajoutez ``quote_disabled=true`` aux « Paramètres » ; voir :doc:`../config/datastore/ds-csv`, qui
 décrit aussi ce que fait un guillemet sans correspondance.
@@ -1927,10 +1993,10 @@ modifiés. Si vous conservez un index de documents créé avec la 15.8 ou antér
 suivants de la 15.11 ne prennent pas effet.
 
 - **Propriétaire et dernier modificateur d'un fichier** (``owner``, ``last_modifier``) : nouveaux
-  champs indexés par les crawls du système de fichiers, SMB et FTP. L'index de documents existant ne
-  les définit pas ; la première valeur crawlée les mappe donc dynamiquement en ``text``, et les
+  champs indexés par les explorations du système de fichiers, SMB et FTP. L'index de documents existant ne
+  les définit pas ; la première valeur explorée les mappe donc dynamiquement en ``text``, et les
   recherches comme ``owner:alice`` ou ``facet.field=owner`` ne fonctionnent pas comme prévu.
-- **ETag** (``etag``) : le champ dans lequel le crawler stocke l'ETag d'une page crawlée, que la
+- **ETag** (``etag``) : le champ dans lequel le robot d'exploration stocke l'ETag d'une page explorée, que la
   15.11 renvoie sous la forme ``If-None-Match`` afin qu'une page inchangée ne soit pas récupérée de
   nouveau. L'index de documents existant ne le définit pas non plus ; il est donc mappé
   dynamiquement en ``text`` au lieu du ``keyword`` non indexé fourni. Les requêtes conditionnelles
@@ -1943,7 +2009,7 @@ suivants de la 15.11 ne prennent pas effet.
 Pour appliquer les deux, activez « Remplacer les alias » et « Réinitialiser les dictionnaires » sous
 « Informations système » → « Maintenance » dans l'interface d'administration, puis lancez la
 « Réindexation ». La réindexation copie les documents existants dans un nouvel index ; il n'est pas
-nécessaire de recrawler.
+nécessaire de relancer l'exploration.
 
 .. warning::
 
@@ -1955,15 +2021,15 @@ nécessaire de recrawler.
    documents » dans « Informations système » → « Maintenance ». Tant que vous ne le faites pas, les
    analyseurs de l'index de documents continuent d'utiliser les dictionnaires fournis et un synonyme
    restauré ne correspond pas, quelle que soit la durée de l'attente. Un dictionnaire qui s'applique
-   à l'indexation exige aussi que les documents soient crawlés de nouveau ; voir
+   à l'indexation exige aussi que les documents soient explorés de nouveau ; voir
    :ref:`dict-apply-changes`.
 
 .. note::
 
    Les fichiers indexés avec la 15.8 ou antérieure n'ont pas de valeur de propriétaire ni de dernier
-   modificateur. Le crawl incrémental ne récupère pas à nouveau les fichiers inchangés ; pour ajouter
+   modificateur. L'exploration incrémentale ne récupère pas à nouveau les fichiers inchangés ; pour ajouter
    les valeurs, désactivez temporairement « Vérifier la dernière modification » sous « Système » →
-   « Général » et lancez un crawl.
+   « Général » et lancez une exploration.
 
 
 Migrations selon les fonctionnalités
@@ -1987,7 +2053,7 @@ Si vous utilisiez le mode de recherche IA (chat RAG)
 
 À partir de la 15.6, la fonctionnalité du mode de recherche IA (chat RAG) a été séparée en
 plugins tels que ``fess-llm-ollama``, ``fess-llm-openai`` et ``fess-llm-gemini``. Installez le
-plugin correspondant au fournisseur que vous utilisez depuis « Système » → « Plugins » dans
+plugin correspondant au fournisseur que vous utilisez depuis « Système » → « Plugin » dans
 l'écran d'administration. La 15.9 ajoute également ``fess-llm-bedrock`` pour Amazon Bedrock.
 
 Si vous utilisiez SPNEGO (authentification intégrée Windows)
@@ -2038,7 +2104,7 @@ démarrée depuis une vignette |Fess| dans un portail IdP, tel que le tableau de
 portail « Mes applications » de Microsoft Entra ID, n'a aucune AuthnRequest correspondante et est
 rejetée. Cela fonctionnait jusqu'à la 15.7 parce que |Fess| renvoyait à l'IdP la réponse qu'il ne
 pouvait pas associer et que l'IdP retournait immédiatement une assertion sollicitée. Si vous
-placez une vignette côté IdP, faites-la pointer vers le point d'accès ``/sso/`` de |Fess| afin que
+placez une vignette côté IdP, faites-la pointer vers le point de terminaison ``/sso/`` de |Fess| afin que
 la connexion soit initiée par le SP.
 
 Par ailleurs, l'IdP renvoie l'assertion via un POST intersites : ``tomcat.sameSiteCookies`` doit
@@ -2101,7 +2167,7 @@ est réévaluée à chaque requête de la même session, si bien qu'une fois la 
    ultérieure : elle donnerait à tous les utilisateurs du locataire des droits d'administrateur
    |Fess| permanents.
 
-Si Vous Utilisez LDAP / Active Directory
+Si vous utilisiez LDAP / Active Directory
 -----------------------------------------
 
 À partir de 15.8, le nom de permission d'un groupe ou d'un rôle correspond à la valeur du RDN de
@@ -2227,11 +2293,15 @@ En cas d'échec de la mise à niveau, vous pouvez revenir en arrière avec les p
 
 Restaurez les fichiers de configuration et les données depuis la sauvegarde.
 
-Version RPM/DEB ::
+Version RPM/DEB :
+
+::
 
     $ sudo rpm -Uvh --oldpackage --nodeps fess-<old-version>.rpm
 
-Ou ::
+Ou :
+
+::
 
     $ sudo dpkg -i fess-<old-version>.deb
 
@@ -2251,12 +2321,12 @@ Ou ::
 
 .. warning::
 
-   **Retirez 5xx de la liste des statuts des URL en échec avant de démarrer l'ancienne version.**
+   **Retirez 5xx de la liste des statuts des URL d'échec avant de démarrer l'ancienne version.**
    La version 15.11 fournit ``crawler.failure.url.status.codes`` avec la valeur ``404,403,410,401,5xx``. Les
    versions |Fess| 15.9.0 et antérieures lisent chaque entrée de cette liste comme un nombre ; avec un
    ``fess_config.properties`` qui contient ``5xx``, elles lèvent une ``NumberFormatException`` pour chaque page
    explorée, et toutes les pages, y compris celles qui ont été récupérées correctement, sont enregistrées comme
-   URL en échec (le journal affiche la ``NumberFormatException``). Ouvrez le ``fess_config.properties`` qu'utilise
+   URL d'échec (le journal affiche la ``NumberFormatException``). Ouvrez le ``fess_config.properties`` qu'utilise
    l'ancienne version (``/etc/fess/fess_config.properties`` pour RPM/DEB, ``app/WEB-INF/classes/fess_config.properties``
    pour ZIP), retirez ``5xx`` pour que la ligne soit ``crawler.failure.url.status.codes=404,403,410,401`` (la
    valeur de 15.9), et retirez-le aussi de l'argument JVM ``-Dfess.config.crawler.failure.url.status.codes`` si
@@ -2296,7 +2366,9 @@ Ou ::
 
 Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et |Fess| arrêté :
 
-1. Démarrez OpenSearch ::
+1. Démarrez OpenSearch :
+
+   ::
 
        $ sudo systemctl start opensearch.service
 
@@ -2304,14 +2376,18 @@ Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et 
    les index Fess, y compris ceux créés après la mise à niveau (par exemple par une
    réindexation), ainsi que l'index ``configsync`` que crée le plugin OpenSearch. Si vous ne
    supprimez que les index présents dans le snapshot, un index créé par la réindexation subsiste,
-   ``fess.search`` pointe sur deux index et la 15.8.0 ne démarre pas ::
+   ``fess.search`` pointe sur deux index et la 15.8.0 ne démarre pas :
+
+   ::
 
        $ curl "http://localhost:9200/_cat/indices/fess*,configsync?h=index"
        $ curl -X DELETE "http://localhost:9200/<index name>"
 
    Exécutez la seconde commande pour chaque index que la première liste.
 
-3. Restaurez le snapshot en indiquant les index à restaurer ::
+3. Restaurez le snapshot en indiquant les index à restaurer :
+
+   ::
 
        $ curl -X POST "http://localhost:9200/_snapshot/fess_backup/snapshot_1/_restore?wait_for_completion=true" \
            -H 'Content-Type: application/json' \
@@ -2326,7 +2402,9 @@ Restauration depuis le snapshot. OpenSearch doit être en cours d'exécution et 
    index qui utilisent les dictionnaires restent en rouge.
 
 Ou restauration du répertoire depuis la sauvegarde (utilisez le nom de l'archive que vous avez
-créée à l'étape 1) ::
+créée à l'étape 1) :
+
+::
 
     $ sudo systemctl stop opensearch
     $ sudo rm -rf /var/lib/opensearch/data/*
@@ -2334,7 +2412,9 @@ créée à l'étape 1) ::
     $ sudo systemctl start opensearch
 
 Pour la version Docker, revenez au fichier Compose de l'ancienne version, puis restaurez le
-contenu du volume ::
+contenu du volume :
+
+::
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down
     $ PROJECT=$(basename "$(pwd)")
@@ -2373,7 +2453,7 @@ contenu du volume ::
 
 .. warning::
 
-   15.11 écrit un champ numérique ``password_changed_at`` (l'heure du changement de mot de passe) dans le document utilisateur (index ``fess_user``) lorsqu'un utilisateur est créé et lorsque son mot de passe est modifié. Les versions 15.9 et antérieures, y compris la 15.9.0 publiée, ne peuvent pas lire ce champ. Si vous les démarrez sur un index qui contient encore un utilisateur créé ou dont le mot de passe a été modifié en 15.11, la connexion de cet utilisateur et la liste des utilisateurs de l'Admin API échouent avec HTTP 500 (``ClassCastException``). Un instantané pris avant la mise à niveau et restauré à l'étape 3 ne contient pas ces utilisateurs. Sinon, supprimez les utilisateurs créés ou modifiés en 15.11 et recréez-les, ou retirez ``password_changed_at`` de l'index des utilisateurs avant le retour arrière.
+   15.11 écrit un champ numérique ``password_changed_at`` (l'heure du changement de mot de passe) dans le document utilisateur (index ``fess_user``) lorsqu'un utilisateur est créé et lorsque son mot de passe est modifié. Les versions 15.9 et antérieures, y compris la 15.9.0 publiée, ne peuvent pas lire ce champ. Si vous les démarrez sur un index qui contient encore un utilisateur créé ou dont le mot de passe a été modifié en 15.11, la connexion de cet utilisateur et la liste des utilisateurs de l'API d'administration échouent avec HTTP 500 (``ClassCastException``). Un snapshot pris avant la mise à niveau et restauré à l'étape 3 ne contient pas ces utilisateurs. Sinon, supprimez les utilisateurs créés ou modifiés en 15.11 et recréez-les, ou retirez ``password_changed_at`` de l'index des utilisateurs avant le retour arrière.
 
 Étape 4 : Démarrage et vérification du service
 -----------------------------------------------

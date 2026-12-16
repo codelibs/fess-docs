@@ -40,12 +40,12 @@ Dans l'authentification Entra ID, |Fess| opère en tant que client OAuth 2.0/Ope
 Pour l'intégration avec la recherche basée sur les rôles, consultez :doc:`security-role`.
 
 .. note::
-   La session de connexion de |Fess| ne prend pas fin lorsque les jetons émis par Entra ID expirent. La connexion dure jusqu'à ce que l'utilisateur se déconnecte, que le délai d'expiration de la session soit atteint ou qu'Entra ID refuse de renouveler les jetons. SAML est différent : sa session prend fin avec celle de l'IdP (voir :doc:`sso-saml`).
+   La session de connexion de |Fess| ne prend pas fin lorsque les jetons émis par Entra ID expirent. La connexion dure jusqu'à ce que l'utilisateur se déconnecte, que le délai d'attente de la session soit atteint ou qu'Entra ID refuse de renouveler les jetons. SAML est différent : sa session prend fin avec celle de l'IdP (voir :doc:`sso-saml`).
 
-   |Fess| renouvelle les jetons lorsque le jeton d'accès est sur le point d'expirer. Si Entra ID refuse le renouvellement (le jeton d'actualisation a été révoqué, le compte a été désactivé, son mot de passe a été réinitialisé, sa connexion a été bloquée, ou Entra ID exige une nouvelle connexion pour une raison de stratégie, comme l'accès conditionnel ou une stratégie de fréquence de connexion), |Fess| met fin à la session de connexion à la requête suivante, sur l'écran de recherche, ``/api/v2`` et les écrans d'administration de la même manière, et l'utilisateur se reconnecte via Entra ID. Un renouvellement qui échoue pour une autre raison, comme un délai dépassé ou un point de terminaison injoignable, ne met pas fin à la session.
+   |Fess| renouvelle les jetons lorsque le jeton d'accès est sur le point d'expirer. Si Entra ID refuse le renouvellement (le jeton d'actualisation a été révoqué, le compte a été désactivé, son mot de passe a été réinitialisé, sa connexion a été bloquée, ou Entra ID exige une nouvelle connexion pour une raison de stratégie, comme l'accès conditionnel ou une stratégie de fréquence de connexion), |Fess| met fin à la session de connexion à la requête suivante, sur l'écran de recherche, ``/api/v2`` et les écrans d'administration de la même manière, et l'utilisateur se reconnecte via Entra ID. Un renouvellement qui échoue pour une autre raison, comme un délai d'attente dépassé ou un point de terminaison injoignable, ne met pas fin à la session.
 
 .. note::
-   Lorsque vous exécutez plusieurs nœuds, définissez la variable d'environnement ``FESS_SESSION_STORE=opensearch`` pour partager la session HTTP entre eux ; une connexion commencée sur un nœud peut alors être terminée sur un autre. Mettez à jour le plugin sur chaque nœud en 15.11 avant de l'activer : un plugin 15.9.0 ne partage pas l'état de la connexion, et un utilisateur qui revient sur un autre nœud reste anonyme. Sans session partagée, configurez le répartiteur de charge pour qu'il rattache chaque session à un seul nœud. Une session utilisée sur un autre nœud que celui qui a traité la connexion ne peut pas y apprendre qu'Entra ID a refusé de renouveler les jetons, et n'est pas terminée sur ce nœud. Même avec une session partagée, un utilisateur n'y est enregistré qu'une fois ses appartenances aux groupes et aux rôles résolues (ou leur recherche en échec) ; jusque-là, tous les autres nœuds considèrent la session comme non connectée. Continuez donc à configurer l'affinité de session (sticky sessions sur le cookie ``JSESSIONID``) sur le répartiteur de charge.
+   Lorsque vous exécutez plusieurs nœuds, définissez la variable d'environnement ``FESS_SESSION_STORE=opensearch`` pour partager la session HTTP entre eux ; une connexion commencée sur un nœud peut alors être terminée sur un autre. Mettez à jour le plugin sur chaque nœud en 15.11 avant de l'activer : un plugin 15.9.0 ne partage pas l'état de la connexion, et un utilisateur qui revient sur un autre nœud reste anonyme. Sans session partagée, configurez le répartiteur de charge pour qu'il rattache chaque session à un seul nœud. Une session utilisée sur un autre nœud que celui qui a traité la connexion ne peut pas y apprendre qu'Entra ID a refusé de renouveler les jetons, et n'est pas terminée sur ce nœud. Même avec une session partagée, tous les autres nœuds considèrent la session comme non connectée tant que les appartenances aux groupes et aux rôles ne sont pas résolues (ou que leur récupération n'a pas échoué). Continuez donc à configurer l'affinité de session (sticky sessions sur le cookie ``JSESSIONID``) sur le répartiteur de charge.
 
    Avec ``FESS_SESSION_STORE=opensearch``, ajouter ou retirer un plugin SSO (``fess-sso-saml``, ``fess-sso-oidc`` ou ``fess-sso-entraid``) change la version de format des sessions stockées. Toutes les sessions stockées deviennent alors invalides et tous les utilisateurs doivent se reconnecter. Installez ou retirez ces plugins sur tous les nœuds : un nœud dont l'ensemble de ces plugins diffère de celui des autres nœuds ne peut pas lire les sessions que ceux-ci ont stockées, et ils ne peuvent pas lire les siennes. Les autres plugins, tels que les plugins de stockage, de scripts et SPNEGO, ne changent pas le format.
 
@@ -55,7 +55,7 @@ Prérequis
 Avant de configurer l'authentification Entra ID, vérifiez les prérequis suivants :
 
 - |Fess| 15.11 ou supérieur est installé
-- Un tenant Microsoft Entra ID (Azure AD) est disponible
+- Un locataire Microsoft Entra ID (Azure AD) est disponible
 - |Fess| est accessible via HTTPS (requis pour les environnements de production)
 - Vous avez la permission d'enregistrer des applications dans Entra ID
 
@@ -84,7 +84,7 @@ Configurez les informations obtenues d'Entra ID.
      - Description
      - Valeur par défaut
    * - ``entraid.tenant``
-     - ID du tenant (ex: ``xxx.onmicrosoft.com``)
+     - ID du locataire (ex : ``xxx.onmicrosoft.com``)
      - (Requis)
    * - ``entraid.client.id``
      - ID d'application (Client)
@@ -97,7 +97,7 @@ Configurez les informations obtenues d'Entra ID.
      - Utilise l'URL de la requête
 
 .. note::
-   Au lieu du préfixe ``entraid.*``, vous pouvez également utiliser le préfixe legacy ``aad.*`` pour la rétrocompatibilité.
+   Au lieu du préfixe ``entraid.*``, vous pouvez également utiliser le préfixe hérité ``aad.*`` pour la rétrocompatibilité.
 
 Paramètres optionnels
 ---------------------
@@ -208,9 +208,9 @@ Enregistrement de l'application dans le portail Azure
       * - Paramètre
         - Valeur
       * - Nom
-        - Tout nom (ex: Fess SSO)
+        - Tout nom (ex : Fess SSO)
       * - Types de comptes pris en charge
-        - "Comptes de cet annuaire d'organisation uniquement"
+        - « Comptes de cet annuaire d'organisation uniquement »
       * - Plateforme
         - Web
       * - URI de redirection
@@ -244,17 +244,17 @@ Configuration des autorisations d'API
 
 4. Sélectionnez **Autorisations déléguées**
 
-5. Ajoutez l'autorisation suivante :
+5. Ajoutez les autorisations suivantes :
 
    - ``User.Read`` - Requis pour récupérer les appartenances aux groupes de l'utilisateur connecté (``/me/memberOf``). Accordé par défaut lors de la création de l'inscription d'application
    - ``GroupMember.Read.All`` - Requis pour lire les attributs de groupe tels que le nom du groupe et pour résoudre les groupes imbriqués
 
 6. Cliquez sur **Ajouter des autorisations**
 
-7. Cliquez sur **Accorder le consentement administrateur pour <nom du tenant>**
+7. Cliquez sur **Accorder le consentement administrateur pour <nom du locataire>**
 
 .. note::
-   Le consentement administrateur nécessite des privilèges d'administrateur de tenant.
+   Le consentement administrateur nécessite des privilèges d'administrateur de locataire.
 
 .. note::
    ``Group.Read.All`` ou ``Directory.Read.All`` peuvent être accordés à la place de
@@ -264,10 +264,10 @@ Configuration des autorisations d'API
 
 .. note::
    Les autorisations ci-dessus ne couvrent pas le ``displayName`` d'un rôle d'annuaire :
-   Microsoft Graph le renvoie à null. Indiquer ``displayName`` dans
+   Microsoft Graph renvoie null pour ce champ. Indiquer ``displayName`` dans
    ``entraid.permission.fields`` n'apporte donc rien pour un rôle d'annuaire, et seul
-   l'identifiant (GUID) du rôle devient une autorisation. Pour utiliser les noms de rôle comme
-   valeurs d'autorisation, accordez également ``RoleManagement.Read.Directory`` (ou
+   l'identifiant (GUID) du rôle devient une permission. Pour utiliser les noms de rôle comme
+   valeurs de permission, accordez également ``RoleManagement.Read.Directory`` (ou
    ``Directory.Read.All``).
 
 .. note::
@@ -281,8 +281,8 @@ Informations à obtenir
 
 Les informations suivantes sont utilisées pour la configuration de Fess :
 
-- **ID d'application (Client)** : Sur la page Vue d'ensemble, sous "ID d'application (client)"
-- **ID du tenant** : Sur la page Vue d'ensemble, sous "ID de répertoire (tenant)" ou au format ``xxx.onmicrosoft.com``
+- **ID d'application (Client)** : Sur la page Vue d'ensemble, sous « ID d'application (client) »
+- **ID du locataire** : Sur la page Vue d'ensemble, sous « ID de répertoire (locataire) » ou au format ``xxx.onmicrosoft.com``
 - **Valeur du secret client** : La valeur créée dans Certificats et secrets
 
 Mappage des groupes et rôles
@@ -345,8 +345,8 @@ Voici un exemple de configuration recommandée pour les environnements de produc
     # Groupes par défaut (optionnel)
     entraid.default.groups=authenticated_users
 
-Configuration legacy (rétrocompatibilité)
------------------------------------------
+Configuration héritée (rétrocompatibilité)
+------------------------------------------
 
 Pour la compatibilité avec les versions antérieures, le préfixe ``aad.*`` peut également être utilisé.
 Quand une propriété ``entraid.*`` n'est pas définie, la valeur de la propriété ``aad.*`` correspondante est utilisée. De plus, ``sso.type=aad`` est traité de la même manière que ``sso.type=entraid``.
@@ -356,7 +356,7 @@ Quand une propriété ``entraid.*`` n'est pas définie, la valeur de la proprié
     # Activer SSO (sso.type=aad peut également être utilisé)
     sso.type=entraid
 
-    # Clés de configuration legacy
+    # Clés de configuration héritées
     aad.tenant=yourcompany.onmicrosoft.com
     aad.client.id=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
     aad.client.secret=your-client-secret-value
@@ -380,14 +380,14 @@ Impossible de revenir à Fess après l'authentification
   par défaut ``lax``, le navigateur n'envoie pas le cookie de session avec le POST inter-sites du
   callback ; avec ``none`` en HTTP simple, le navigateur n'enregistre pas du tout ce cookie, car
   ``none`` exige l'attribut ``Secure``. Dans les deux cas, la connexion échoue une seule fois : le
-  navigateur revient à la page de connexion en affichant "Le processus de connexion SSO a échoué."
+  navigateur revient à la page de connexion en affichant « Le processus de connexion SSO a échoué. »
   et un avertissement indiquant ``Failed to process SSO login: could not validate state`` est écrit
   dans le journal
 
 Des erreurs d'authentification se produisent
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- Vérifiez que l'ID du tenant, l'ID client et le secret client sont correctement configurés
+- Vérifiez que l'ID du locataire, l'ID client et le secret client sont correctement configurés
 - Vérifiez que le secret client n'a pas expiré
 - Vérifiez que le consentement administrateur a été accordé pour les autorisations d'API
 
@@ -404,7 +404,7 @@ Impossible de récupérer les informations de groupe
   ``GroupMember.Read.All``
 - |Fess| résout l'appartenance aux groupes et rôles de l'utilisateur en arrière-plan une fois la
   connexion terminée, si bien que la connexion elle-même n'attend jamais Microsoft Graph. Tant que
-  la résolution n'est pas terminée, l'utilisateur ne dispose que de sa propre autorisation au
+  la résolution n'est pas terminée, l'utilisateur ne dispose que de sa propre permission au
   niveau utilisateur et de ce qu'apportent ``entraid.default.groups`` et
   ``entraid.default.roles``. Si aucun des deux n'est défini — la valeur livrée par défaut —, une
   recherche effectuée pendant cette fenêtre ne renvoie aucun document :
@@ -428,7 +428,7 @@ Impossible de récupérer les informations de groupe
   parce que ``GroupMember.Read.All`` n'a jamais été accordé, |Fess| l'interprète non pas comme un
   échec, mais comme une réponse signifiant que le groupe n'a pas de groupe parent. La résolution
   est alors considérée comme réussie et **aucun message n'est affiché**, bien que les
-  autorisations des groupes parents manquent. Le seul indice est l'avertissement
+  permissions des groupes parents manquent. Le seul indice est l'avertissement
   ``Not allowed to read the parent groups of ...`` dans le journal ; vérifiez donc sa présence dès
   que des groupes imbriqués sont utilisés. La cause habituelle du cas partiel est la limitation de
   débit : un seul HTTP 429 ou 503
@@ -437,7 +437,7 @@ Impossible de récupérer les informations de groupe
   toute recherche de groupes imbriqués est ignorée dans l'ensemble de l'instance |Fess| alors que
   les requêtes directes continuent de répondre. L'échec
   n'est pas nécessairement définitif : la résolution est relancée à chaque renouvellement du jeton
-  d'accès, et une réussite ultérieure fait disparaître le message et restaure les autorisations
+  d'accès, et une réussite ultérieure fait disparaître le message et restaure les permissions
   manquantes. Se déconnecter puis se reconnecter relance la résolution immédiatement — ouvrir
   l'URL de connexion SSO alors qu'il est encore connecté ne fait que le rediriger vers l'écran de
   recherche
@@ -445,9 +445,9 @@ Impossible de récupérer les informations de groupe
 Paramètres de débogage
 ----------------------
 
-Pour investiguer les problèmes, vous pouvez afficher des logs détaillés liés à Entra ID en ajustant le niveau de log de |Fess|.
+Pour examiner les problèmes, vous pouvez afficher des journaux détaillés liés à Entra ID en ajustant le niveau de journalisation de |Fess|.
 
-Dans ``app/WEB-INF/classes/log4j2.xml``, vous pouvez ajouter le logger suivant pour changer le niveau de log :
+Dans ``app/WEB-INF/classes/log4j2.xml``, vous pouvez ajouter le logger suivant pour changer le niveau de journalisation :
 
 ::
 

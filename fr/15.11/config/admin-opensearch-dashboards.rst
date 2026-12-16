@@ -18,7 +18,7 @@ En important la définition de tableau de bord incluse (``fess_log.ndjson``), le
 
 -  Temps de réponse moyen pour afficher les résultats de recherche (``average-response-time``)
 -  Nombre de requêtes de recherche par unité de temps (``search-query-counts-per-sec``)
--  Classement des User Agent des utilisateurs accédant (``rank-of-UserAgent``)
+-  Classement des User Agent des utilisateurs qui accèdent (``rank-of-UserAgent``)
 -  Classement des mots-clés de recherche (``search-term-rank``)
 -  Classement des mots-clés de recherche avec 0 résultat (``search-term-rank-of-no-results``)
 -  Nombre moyen de résultats de recherche (``hit-counts``)

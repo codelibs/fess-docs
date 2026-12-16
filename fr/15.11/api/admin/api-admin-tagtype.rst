@@ -18,7 +18,7 @@ Pour les méthodes d'authentification et les spécifications communes des répon
 (code ``status``, champ ``version``, format des erreurs, codes de statut HTTP, etc.),
 consultez :doc:`api-admin-overview`.
 Pour accéder à cette API, un jeton d'accès disposant de la permission d'API d'administration
-(``admin-api``) doit être indiqué dans l'en-tête ``Authorization: Bearer <jeton d'accès>``.
+(``{role}admin-api``, stockée sous la forme ``Radmin-api``) doit être indiqué dans l'en-tête ``Authorization: Bearer <jeton d'accès>``.
 
 Les noms des champs JSON de cette API sont en snake_case (``sort_order``, ``virtual_host``,
 ``seq_no``, ``primary_term``, etc.).
@@ -30,8 +30,8 @@ URL de base
 
     /api/admin/tagtype
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -88,13 +88,13 @@ Paramètres
    * - ``name``
      - String
      - Non
-     - Filtre sur le nom du tag (recherche avec joker : correspond aux noms qui contiennent le texte).
+     - Filtre sur le nom du tag (recherche avec caractères génériques : correspond aux noms qui contiennent le texte).
    * - ``owner``
      - String
      - Non
-     - Filtre sur le propriétaire (recherche avec joker : correspond aux propriétaires qui contiennent le texte).
+     - Filtre sur le propriétaire (recherche avec caractères génériques : correspond aux propriétaires qui contiennent le texte).
 
-Les tags sont triés par ordre de tri, nom et propriétaire.
+Les tags sont triés par ordre d'affichage, nom et propriétaire.
 
 Réponse
 -------
@@ -200,8 +200,8 @@ Description des champs
    * - ``name``
      - String
      - Oui
-     - Nom du tag. Il est normalisé en NFKC, les suites d'espaces sont réduites et les extrémités
-       rognées ; le résultat doit compter de 1 à ``user.tag.name.max.length`` (par défaut : ``50``)
+     - Nom du tag. Il est normalisé en NFKC, les suites d'espaces sont réduites à une seule et les espaces de début
+       et de fin sont supprimés ; le résultat doit compter de 1 à ``user.tag.name.max.length`` (par défaut : ``50``)
        caractères, sans caractère de contrôle ni de format.
    * - ``owner``
      - String
@@ -211,13 +211,13 @@ Description des champs
      - String
      - Non
      - URL des documents sur lesquels poser le tag, séparées par un saut de ligne (``\n``). Chacune
-       doit être égale au champ ``url`` d'un document. Au plus ``user.tag.max.paths`` (par défaut :
+       doit correspondre exactement au champ ``url`` d'un document. Au plus ``user.tag.max.paths`` (par défaut :
        ``10000``).
    * - ``permissions``
      - String
      - Non
      - Utilisateurs/groupes/rôles qui peuvent voir le tag (ex. ``{role}guest``), séparés par un saut
-       de ligne (``\n``). Vide, seul le propriétaire voit le tag. ``{role}guest`` (la valeur de
+       de ligne (``\n``). S'il est vide, seul le propriétaire peut voir le tag. ``{role}guest`` (la valeur de
        ``role.search.guest.permissions``) partage le tag avec tous les utilisateurs connectés.
    * - ``virtual_host``
      - String
@@ -230,8 +230,7 @@ Description des champs
 
 L'identifiant d'un tag est le SHA-256 de sa valeur, formée du nom et du propriétaire ; il est donc
 décidé par le serveur. Le propriétaire et le nom identifient ensemble un tag : si le propriétaire a
-déjà un tag de ce nom, la création échoue avec une erreur de validation (``status: 1``, « A tag with
-the same name and owner already exists. »).
+déjà un tag de ce nom, la création échoue avec une erreur de validation (``status: 1``, « Un tag portant le même nom et le même propriétaire existe déjà. »).
 
 Réponse
 -------
@@ -301,12 +300,10 @@ entier : envoyez aussi les ``paths`` à conserver.
      - Le ``primary_term`` du tag renvoyé par ``GET /setting/{id}``.
 
 - Si le tag a été modifié après sa lecture, c'est-à-dire que ``seq_no`` et ``primary_term`` ne
-  correspondent plus, la mise à jour échoue avec une erreur de validation (``status: 1``, « The tag
-  was changed by someone else. Reload it and try again. »). Obtenez à nouveau le tag et
+  correspondent plus, la mise à jour échoue avec une erreur de validation (``status: 1``, « Le tag a été modifié par quelqu'un d'autre. Rechargez-le et réessayez. »). Obtenez à nouveau le tag et
   recommencez.
 - Modifier ``name`` ou ``owner`` donne au tag un nouvel identifiant ; l'``id`` de la réponse est le
-  nouveau. Si le propriétaire a déjà un tag du nouveau nom, la mise à jour échoue avec « A tag with
-  the same name and owner already exists. ».
+  nouveau. Si le propriétaire a déjà un tag du nouveau nom, la mise à jour échoue avec « Un tag portant le même nom et le même propriétaire existe déjà. ».
 - Lorsque le propriétaire change, la permission utilisateur de l'ancien propriétaire dans
   ``permissions`` est remplacée par celle du nouveau propriétaire.
 
@@ -346,8 +343,7 @@ Réponse
       }
     }
 
-Si le tag est modifié pendant sa suppression, celle-ci échoue avec « The tag was changed by someone
-else. Reload it and try again. ».
+Si le tag est modifié pendant sa suppression, celle-ci échoue avec « Le tag a été modifié par quelqu'un d'autre. Rechargez-le et réessayez. ».
 
 Comment les modifications atteignent les documents
 ==================================================

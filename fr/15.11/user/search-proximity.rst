@@ -36,7 +36,7 @@ La recherche de proximité peut être combinée avec un boost. Dans l'exemple su
 Comment la distance est comptée
 ---------------------------------
 
-* Le nombre correspond au nombre maximal de déplacements de position autorisés entre les mots. Il est compté en tokens produits par l'analyseur du champ cible, et non en caractères ni en mots séparés par des espaces. Pour un texte en anglais, il correspond approximativement au nombre de mots situés entre les termes. Les mots supprimés comme mots vides (stop words) lors de l'analyse sont également comptés.
+* Le nombre correspond au nombre maximal de déplacements de position autorisés entre les mots. Il est compté en jetons produits par l'analyseur du champ cible, et non en caractères ni en mots séparés par des espaces. Pour un texte en anglais, il correspond approximativement au nombre de mots situés entre les termes. Les mots supprimés comme mots vides (stop words) lors de l'analyse sont également comptés.
 * Les mots peuvent apparaître dans un ordre différent, mais l'ordre inversé nécessite un nombre plus grand. Par exemple, un document contenant « quick brown fox » correspond à ``"quick fox"~1``, mais ne correspond à ``"fox quick"`` qu'à partir de ``~3``.
 
 ::
@@ -50,7 +50,7 @@ Texte japonais, chinois et coréen (CJK)
 Pour le japonais et les autres textes CJK, l'unité dans laquelle la distance est comptée dépend du champ.
 
 * Dans les champs généraux title et content, la distance est proche du nombre de caractères situés entre les mots.
-* Dans les champs propres à chaque langue, la distance est comptée en tokens morphologiques, et les particules supprimées sont également comptées.
+* Dans les champs propres à chaque langue, la distance est comptée en jetons morphologiques, et les particules supprimées sont également comptées.
 
 Séparez donc les mots par des espaces et indiquez un nombre généreux.
 

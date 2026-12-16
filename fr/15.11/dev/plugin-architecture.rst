@@ -25,7 +25,7 @@ suivants :
    * - Type
      - Préfixe
      - Description
-   * - DataStore
+   * - Magasin de données
      - ``fess-ds-*``
      - Récupération de contenu depuis de nouvelles sources de données (Box, Slack, Git, etc.)
    * - Application Web
@@ -43,12 +43,12 @@ suivants :
    * - LLM
      - ``fess-llm-*``
      - Ajout de fournisseurs LLM utilisés pour le RAG/chat
-   * - Crawler
+   * - Robot d'exploration
      - ``fess-crawler-*``
-     - Extension des clients du crawler
+     - Extension des clients du robot d'exploration
    * - Stockage
      - ``fess-storage-*``
-     - Ajout d'un backend de stockage d'objets utilisé pour le crawl et la fonction de stockage
+     - Ajout d'un backend de stockage d'objets utilisé pour l'exploration et la fonction de stockage
    * - SSO
      - ``fess-sso-*``
      - Ajout d'une méthode d'authentification Single Sign-On sélectionnée par ``sso.type``
@@ -66,7 +66,7 @@ Structure de base
 -----------------
 
 En prenant comme exemple `fess-ds-example <https://github.com/codelibs/fess-ds-example>`__,
-le modèle d'implémentation d'un plugin DataStore, un plugin se compose d'une
+le modèle d'implémentation d'un plugin de magasin de données, un plugin se compose d'une
 « classe d'implémentation » et d'un « fichier d'enregistrement DI » :
 
 ::
@@ -75,7 +75,7 @@ le modèle d'implémentation d'un plugin DataStore, un plugin se compose d'une
     ├── pom.xml
     └── src/main/
         ├── java/org/codelibs/fess/ds/example/
-        │   └── ExampleDataStore.java     # Implémentation du DataStore
+        │   └── ExampleDataStore.java     # Implémentation du magasin de données
         └── resources/
             └── fess_ds++.xml             # Enregistrement du composant DI
 
@@ -165,7 +165,7 @@ Initialisation du composant
 
 ``<postConstruct name="register">`` est un paramètre de cycle de vie de
 Lasta Di indiquant la méthode à appeler après la création du composant. Dans
-le cas d'un DataStore, la méthode ``register()`` fournie par
+le cas d'un magasin de données, la méthode ``register()`` fournie par
 ``AbstractDataStore`` est appelée et enregistre celui-ci auprès de
 ``DataStoreFactory`` :
 
@@ -204,7 +204,7 @@ Arrêt
 
 .. note::
 
-   Dans le cas d'un DataStore, ``AbstractDataStore.stop()`` positionne un
+   Dans le cas d'un magasin de données, ``AbstractDataStore.stop()`` positionne un
    indicateur d'arrêt sur l'exploration en cours, ce qui permet à la boucle
    de traitement des enregistrements de se terminer de manière sûre.
 
@@ -248,7 +248,7 @@ Récupération de la configuration
 Récupération des paramètres et de FessConfig
 ----------------------------------------------
 
-Dans la méthode ``storeData()`` d'un DataStore, les paramètres configurés
+Dans la méthode ``storeData()`` d'un magasin de données, les paramètres configurés
 dans l'écran d'administration sont récupérés depuis ``DataStoreParams``.
 Utilisez ``getAsString()`` pour récupérer les valeurs (``DataStoreParams``
 n'implémentant pas ``Map``, ``get()`` ne retourne pas de chaîne de
@@ -261,7 +261,7 @@ récupérées via ``ComponentUtil.getFessConfig()`` :
 
         @Override
         protected String getName() {
-            // Utilisé comme nom de handler. Il est d'usage de retourner le nom simple de la classe
+            // Utilisé comme nom du gestionnaire. Il est d'usage de retourner le nom simple de la classe
             return this.getClass().getSimpleName();
         }
 
@@ -370,7 +370,7 @@ exemples représentatifs (cette liste n'est pas exhaustive) :
    * - ``fess-llm-openai``
      - Fournisseur LLM OpenAI
 
-D'autres connecteurs DataStore tels que ``fess-ds-csv`` / ``fess-ds-db`` /
+D'autres connecteurs de magasin de données tels que ``fess-ds-csv`` / ``fess-ds-db`` /
 ``fess-ds-json`` / ``fess-ds-microsoft365`` / ``fess-ds-sharepoint``, ainsi
 que des fournisseurs LLM tels que ``fess-llm-ollama`` / ``fess-llm-gemini`` / ``fess-llm-bedrock``,
 sont également publiés. Ces plugins sont disponibles sur
@@ -380,7 +380,7 @@ développement.
 Informations complémentaires
 =============================
 
-- :doc:`datastore-plugin` - Développement de plugins DataStore
+- :doc:`datastore-plugin` - Développement de plugins de magasin de données
 - :doc:`script-engine-plugin` - Plugin de moteur de script
 - :doc:`webapp-plugin` - Plugin d'application Web
 - :doc:`ingest-plugin` - Plugin Ingest

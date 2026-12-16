@@ -37,8 +37,8 @@ Spécifiez un nom pour décrire ce jeton d'accès.
 Autorisations
 :::::::::::::
 
-Configure la permission du jeton d'accès.
-Décrivez au format « {user\ |group|\ role}nom ».
+Configurez la permission du jeton d'accès.
+Saisissez-la au format ``{user|group|role}name``.
 Par exemple, pour qu'un utilisateur appartenant au groupe developer affiche les résultats de recherche, configurez la permission « {group}developer ».
 
 .. warning::
@@ -48,7 +48,7 @@ Par exemple, pour qu'un utilisateur appartenant au groupe developer affiche les 
 Nom du paramètre
 ::::::::::::::::
 
-Spécifiez le nom du paramètre de requête pour spécifier la permission comme requête de recherche.
+Spécifiez le nom du paramètre de requête à utiliser pour indiquer la permission dans une requête de recherche.
 
 .. warning::
 
@@ -66,7 +66,7 @@ Spécifiez le nom du paramètre de requête pour spécifier la permission comme 
 Expire
 ::::::
 
-Spécifie la date d'expiration du jeton d'accès.
+Spécifiez la date d'expiration du jeton d'accès.
 
 Suppression de configuration
 ----------------------------

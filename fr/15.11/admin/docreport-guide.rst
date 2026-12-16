@@ -5,7 +5,7 @@ Rapport de documents
 Présentation
 ============
 
-La page Rapport de documents aide à faire le ménage dans les serveurs de fichiers crawlés et autres.
+La page Rapport de documents aide à faire le ménage dans les serveurs de fichiers explorés et autres.
 Elle liste les documents au contenu identique et ceux qui n'ont pas été modifiés depuis longtemps ;
 chaque liste peut être téléchargée en CSV.
 
@@ -28,13 +28,13 @@ fichiers vides) sont exclus.
 
 L'écran affiche au plus ``docreport.duplicate.group.size`` (par défaut : 100) groupes et au plus
 ``docreport.duplicate.docs.size`` (par défaut : 10) documents par groupe. Utilisez [Télécharger le
-CSV] pour obtenir tous les groupes. Le CSV lit tous les groupes, même sur un grand index, avec les
+CSV] pour obtenir tous les groupes. L'export CSV parcourt tous les groupes, même sur un grand index, et produit les
 colonnes
 ``group, groupSize, url, title, filename, contentLength, lastModified, owner, lastModifier, clickCount, docId``.
 
 .. note::
 
-   Le rapport de doublons a besoin de la signature de contenu, que les définitions d'index pour un OpenSearch sans les plugins CodeLibs (``search_engine.type`` valant ``vanilla``, ``aws`` ou l'ancien ``cloud``) ne calculent pas. Avec ces types, l'onglet « Doublons » est masqué et seul le rapport des documents inactifs est disponible. Voir :doc:`../config/search-engine-type`.
+   Le rapport de doublons a besoin de la signature de contenu, que les définitions d'index pour un OpenSearch sans les plugins CodeLibs (``search_engine.type`` valant ``vanilla``, ``aws`` ou ``cloud``, obsolète) ne calculent pas. Avec ces types, l'onglet « Doublons » est masqué et seul le rapport des documents inactifs est disponible. Voir :doc:`../config/search-engine-type`.
 
 Documents inactifs
 ==================
@@ -65,10 +65,10 @@ Les réglages suivants de ``fess_config.properties`` ajustent le rapport.
      - Description
      - Défaut
    * - ``docreport.duplicate.group.size``
-     - Nombre maximal de groupes de doublons affichés par l’écran
+     - Nombre maximal de groupes de doublons affichés par l'écran
      - ``100``
    * - ``docreport.duplicate.docs.size``
-     - Nombre maximal de documents listés par groupe à l’écran
+     - Nombre maximal de documents listés par groupe à l'écran
      - ``10``
    * - ``docreport.duplicate.export.page.size``
      - Nombre de signatures de contenu lues par requête lors du téléchargement du CSV

@@ -15,8 +15,8 @@ URL de base
 
     /api/admin/plugin
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -41,7 +41,7 @@ Liste des endpoints
 Champs des informations de plugin
 ==================================
 
-Chaque élément du tableau ``plugins`` renvoyé par les endpoints de liste
+Chaque élément du tableau ``plugins`` renvoyé par les points de terminaison de liste
 (``/installed`` et ``/available``) est un objet possédant les champs suivants.
 
 .. list-table::
@@ -52,9 +52,9 @@ Chaque élément du tableau ``plugins`` renvoyé par les endpoints de liste
      - Description
    * - ``type``
      - Identifiant de catégorie de l'artefact. L'une des valeurs suivantes :
-       ``fess-ds`` (data store),
+       ``fess-ds`` (magasin de données),
        ``fess-ingest`` (Ingest), ``fess-script`` (script), ``fess-webapp`` (application web),
-       ``fess-thumbnail`` (miniature), ``fess-crawler`` (crawler), ``fess-llm`` (LLM),
+       ``fess-thumbnail`` (miniature), ``fess-crawler`` (robot d'exploration), ``fess-llm`` (LLM),
        ``fess-storage`` (stockage), ``fess-sso`` (SSO),
        ``jar`` (JAR générique pour tout autre cas). ``fess-theme`` a été supprimé en 15.9,
        et un JAR ``fess-theme-*`` est traité comme ``jar``.

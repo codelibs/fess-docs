@@ -233,7 +233,7 @@ Gardez à l'esprit les points suivants.
 - Référencez les fichiers du thème depuis ``index.html`` sous la forme ``{{themePath}}/...``.
 - ``index.html`` est servi avec un en-tête ``Content-Security-Policy`` : les scripts en ligne ne s'exécutent donc pas. Placez les scripts dans des fichiers. Les scripts, les feuilles de style et les polices d'un CDN externe ne sont pas chargés non plus.
 - Le même ``index.html`` est renvoyé pour chaque chemin de l'écran de recherche, comme ``/`` et ``/search``. Cet exemple envoie le formulaire à ``search`` avec ``GET`` et recherche le ``q`` de l'URL.
-- Les textes de l'exemple sont écrits directement en anglais et il n'a pas de style. Dans un vrai thème, ajoutez la traduction et les styles dont vous avez besoin.
+- Les textes de l'exemple sont écrits directement en anglais et il n'a pas de style. Dans un vrai thème, ajoutez la prise en charge multilingue et les styles dont vous avez besoin.
 
 Pour essayer le thème, placez le contenu du répertoire dans un fichier ZIP, téléversez-le dans [Système > Thème] de l'écran d'administration et définissez-le comme thème par défaut (voir :doc:`../admin/theme-guide`).
 
@@ -254,7 +254,7 @@ Le JSON de l'API v2 a la forme ``{"response": {"status": 0, ...}}``. Lorsque ``s
 Jeton CSRF
 ----------
 
-Les requêtes ``POST``, ``PUT`` et ``DELETE`` nécessitent l'en-tête ``X-Fess-CSRF-Token`` (pas la connexion). Utilisez le ``csrf_token`` de ``GET /api/v2/ui/config`` ou de la réponse de connexion. Il change à chaque connexion, déconnexion et changement de mot de passe. Une requête modifiant l'état envoyée après la fin de la session reçoit ``403 forbidden``, et non ``401`` : vérifiez donc l'état de connexion avec ``GET /api/v2/auth/me``.
+Les requêtes ``POST``, ``PUT`` et ``DELETE`` nécessitent l'en-tête ``X-Fess-CSRF-Token`` (la connexion n'en a pas besoin). Utilisez le ``csrf_token`` de ``GET /api/v2/ui/config`` ou de la réponse de connexion. Il change à chaque connexion, déconnexion et changement de mot de passe. Une requête modifiant l'état envoyée après la fin de la session reçoit ``403 forbidden``, et non ``401`` : vérifiez donc l'état de connexion avec ``GET /api/v2/auth/me``.
 
 Connexion
 ---------
@@ -325,4 +325,4 @@ En 15.11, l'API utilisée par les thèmes a changé comme suit. Pour un thème c
    * - Un ``collapse_group`` ou un ``track_total_hits`` trop long reçoit ``400 invalid_request``.
      - Rien à faire pour un thème qui envoie les valeurs reçues dans les réponses.
 
-Le résumé par IA (voir :doc:`../api/api-summary`) est une fonction facultative ajoutée en 15.11. Un thème fonctionne sans elle. Pour la procédure de mise à niveau complète et tous les changements, voir :doc:`../install/upgrade`.
+Le résumé IA (voir :doc:`../api/api-summary`) est une fonction facultative ajoutée en 15.11. Un thème fonctionne sans elle. Pour la procédure de mise à niveau complète et tous les changements, voir :doc:`../install/upgrade`.

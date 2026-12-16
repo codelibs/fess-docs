@@ -6,7 +6,7 @@ Présentation
 ============
 
 Cette section explique la configuration des hôtes en double.
-Les hôtes en double sont utilisés lors du crawl lorsque vous souhaitez traiter différents noms d'hôte comme identiques.
+Les hôtes en double sont utilisés lors de l'exploration lorsque vous souhaitez traiter différents noms d'hôte comme identiques.
 Par exemple, cela peut être utilisé lorsque vous souhaitez traiter www.example.com et example.com comme le même site.
 
 Gestion
@@ -43,8 +43,8 @@ Spécifie le nom d'hôte en double. Spécifiez le nom d'hôte que vous souhaitez
 
 .. note::
 
-   Une URL dont le nom d'hôte correspond à un nom en double est remplacée par l'URL du nom régulier avant l'exploration. Cela concerne les URL saisies dans « URL » (les URL de départ) de la configuration de crawl ainsi que les URL des liens trouvés pendant le crawl.
-   Par conséquent, « URL incluses » et « URL exclues » de la configuration de crawl sont évaluées sur l'URL après remplacement. Écrivez-les avec le nom d'hôte du nom régulier.
+   Une URL dont le nom d'hôte correspond à un nom en double est remplacée par l'URL du nom régulier avant l'exploration. Cela concerne les URL saisies dans « URL » (les URL de départ) de la configuration d'exploration ainsi que les URL des liens trouvés pendant l'exploration.
+   Par conséquent, « URL incluses » et « URL exclues » de la configuration d'exploration sont évaluées sur l'URL après remplacement. Écrivez-les avec le nom d'hôte du nom régulier.
 
    Par exemple, si le nom régulier est ``example.com`` et le nom en double ``www.example.com``, saisir uniquement ``https://www.example.com/.*`` dans « URL incluses » exclut l'URL de départ après remplacement (``https://example.com/``).
    Dans ce cas, aucun document n'est enregistré dans l'index, et aucune erreur ni aucun message de journal n'est produit.

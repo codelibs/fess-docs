@@ -24,8 +24,8 @@ Pour appeler cette API, une authentification par jeton d'accès est requise, com
 Le jeton doit disposer des permissions d'accès à l'API d'administration (par défaut ``Radmin-api``).
 Cette permission peut être modifiée via la clé de configuration ``api.admin.access.permissions``.
 
-Liste des endpoints
-===================
+Liste des points de terminaison
+===============================
 
 .. list-table::
    :header-rows: 1
@@ -124,7 +124,7 @@ Paramètres
 
 .. note::
 
-   Cet endpoint ne prend pas en charge les facettes, la mise en évidence ou la recherche géographique. Ces paramètres sont ignorés s'ils sont spécifiés.
+   Ce point de terminaison ne prend pas en charge les facettes, la mise en évidence ou la recherche géographique. Ces paramètres sont ignorés s'ils sont spécifiés.
 
 Réponse
 -------
@@ -155,7 +155,7 @@ Réponse
           {
             "doc_id": "abcdef0123456789",
             "url": "https://example.com/page1",
-            "title": "Sample Page 1",
+            "title": "Page d'exemple 1",
             "content_description": "..."
           }
         ]
@@ -174,11 +174,11 @@ Champs de la réponse
    * - ``version``
      - Version de |Fess| en cours d'exécution (la valeur d'exemple est indicative).
    * - ``status``
-     - Code de statut (``0`` en cas de succès ; voir "Codes de statut").
+     - Code de statut (``0`` en cas de succès ; voir « Codes de statut »).
    * - ``query_id``
      - ID de la requête de recherche.
    * - ``docs``
-     - Tableau des documents résultats de la recherche. Chaque document est une carte de noms de champs et de valeurs, utilisant les noms de champs de l'index tels quels (``doc_id``, ``url``, ``title``, ``content_description``, etc.).
+     - Tableau des documents du résultat de la recherche. Chaque document est une correspondance entre noms de champs et valeurs, utilisant les noms de champs de l'index tels quels (``doc_id``, ``url``, ``title``, ``content_description``, etc.).
    * - ``exec_time``
      - Temps d'exécution de la recherche (secondes, chaîne de caractères).
    * - ``query_time``
@@ -252,7 +252,7 @@ Réponse
         "doc": {
           "doc_id": "abcdef0123456789",
           "url": "https://example.com/page1",
-          "title": "Sample Page 1"
+          "title": "Page d'exemple 1"
         }
       }
     }
@@ -280,8 +280,8 @@ Corps de la requête
     {
       "doc": {
         "url": "https://example.com/page1",
-        "title": "Sample Page 1",
-        "content": "This is the body text.",
+        "title": "Page d'exemple 1",
+        "content": "Voici le texte du corps de la page.",
         "role": ["{role}guest"],
         "boost": 1.0
       }
@@ -299,10 +299,10 @@ Description des champs
      - Description
    * - ``doc``
      - Oui
-     - Document à enregistrer. Spécifié sous forme de carte de noms de champs d'index et de valeurs.
+     - Document à enregistrer. Spécifié sous forme de correspondance entre noms de champs d'index et valeurs.
 
 Parmi les champs spécifiés dans ``doc``, tous les champs obligatoires configurés dans ``index.admin.required.fields`` (par défaut ``url,title,role,boost``) doivent être fournis.
-Contrairement à l'API :doc:`Documents API <api-admin-documents>` par lot, cet endpoint ne complète pas automatiquement les valeurs par défaut telles que ``role`` ou ``boost``, de sorte que les champs obligatoires doivent être spécifiés explicitement dans la requête.
+Contrairement à l'API :doc:`Documents API <api-admin-documents>` par lot, ce point de terminaison ne complète pas automatiquement les valeurs par défaut telles que ``role`` ou ``boost``, de sorte que les champs obligatoires doivent être spécifiés explicitement dans la requête.
 ``doc_id`` est généré automatiquement côté serveur et n'est pas spécifié lors de la création.
 
 La valeur de chaque champ est validée en fonction de la configuration du type de champ. Si le type ne correspond pas, une erreur (``status`` = ``1``) est retournée.
@@ -373,8 +373,8 @@ Corps de la requête
       "doc": {
         "doc_id": "abcdef0123456789",
         "url": "https://example.com/page1",
-        "title": "Updated Title",
-        "content": "This is the updated body text.",
+        "title": "Titre mis à jour",
+        "content": "Voici le texte du corps mis à jour.",
         "role": ["{role}guest"],
         "boost": 1.0
       }
@@ -392,7 +392,7 @@ Description des champs
      - Description
    * - ``doc``
      - Oui
-     - Document à mettre à jour. Spécifié sous forme de carte de noms de champs d'index et de valeurs.
+     - Document à mettre à jour. Spécifié sous forme de correspondance entre noms de champs d'index et valeurs.
 
 Le document à mettre à jour est identifié par ``doc_id`` dans ``doc``. Si ``doc_id`` n'est pas spécifié, ou si aucun document correspondant n'existe, une erreur (``status`` = ``1``) est retournée.
 Comme pour la création, tous les champs obligatoires configurés dans ``index.admin.required.fields`` (par défaut ``url,title,role,boost``) doivent être fournis, et la valeur de chaque champ est validée en fonction de la configuration du type.
@@ -490,7 +490,7 @@ Paramètres
      - Oui
      - Requête de recherche des documents à supprimer.
 
-La cible de suppression est construite avec la même requête que "Recherche de documents", de sorte que les paramètres de filtrage tels que ``fields.<name>`` et ``ex_q`` peuvent être utilisés conjointement. Si ``q`` n'est pas spécifié, une erreur (``status`` = ``1``) est retournée.
+La cible de suppression est construite avec la même requête que « Recherche de documents », de sorte que les paramètres de filtrage tels que ``fields.<name>`` et ``ex_q`` peuvent être utilisés conjointement. Si ``q`` n'est pas spécifié, une erreur (``status`` = ``1``) est retournée.
 
 Réponse
 -------
@@ -567,8 +567,8 @@ Création d'un document
          -d '{
            "doc": {
              "url": "https://example.com/page1",
-             "title": "Sample Page 1",
-             "content": "This is the body text.",
+             "title": "Page d'\''exemple 1",
+             "content": "Voici le texte du corps de la page.",
              "role": ["{role}guest"],
              "boost": 1.0
            }
@@ -589,5 +589,5 @@ Informations complémentaires
 
 - :doc:`api-admin-overview` - Vue d'ensemble de l'API Admin
 - :doc:`api-admin-documents` - API d'enregistrement en masse de documents
-- :doc:`api-admin-crawlinginfo` - API des informations de crawl
+- :doc:`api-admin-crawlinginfo` - API des informations d'exploration
 - :doc:`../../admin/searchlist-guide` - Guide de gestion de la liste de recherche

@@ -6,7 +6,7 @@ Présentation
 ============
 
 Cette section explique la configuration du mappage de chemin.
-Le mappage de chemin est une fonction qui utilise des expressions régulières pour transformer les URLs des documents explorés par |Fess|.
+Le mappage de chemin est une fonction qui utilise des expressions régulières pour transformer les URL des documents explorés par |Fess|.
 Par exemple, il peut être utilisé lorsque vous souhaitez explorer des documents d'un serveur de fichiers (chemins commençant par ``file://``) et les rendre accessibles via un serveur web (``http://``) depuis les résultats de recherche.
 
 Gestion
@@ -64,24 +64,24 @@ Type de processus
 Spécifie le moment du remplacement. Sélectionnez le type approprié selon votre objectif.
 
 Exploration
-  Remplace l'URL après l'obtention du document lors du crawl et avant l'indexation.
+  Remplace l'URL après l'obtention du document lors de l'exploration et avant l'indexation.
   L'URL convertie est enregistrée dans l'index.
-  Utilisez ceci lorsque vous souhaitez convertir les chemins du serveur de fichiers en URLs de serveur web et les enregistrer dans l'index.
+  Utilisez ceci lorsque vous souhaitez convertir les chemins du serveur de fichiers en URL de serveur web et les enregistrer dans l'index.
 
 Affichage
   Remplace l'URL avant l'affichage des résultats de recherche et lors du clic sur les liens des résultats de recherche.
-  Les URLs stockées dans l'index ne sont pas modifiées.
+  Les URL stockées dans l'index ne sont pas modifiées.
   Utilisez ceci lorsque vous souhaitez conserver l'URL originale dans l'index mais la convertir en une URL différente uniquement lors de l'affichage des résultats de recherche.
 
 Exploration/Affichage
-  Remplace l'URL lors du crawl et de l'affichage.
+  Remplace l'URL lors de l'exploration et de l'affichage.
   Utilisez ceci lorsque vous souhaitez appliquer la même conversion aux deux moments.
 
 Conversion d'URL extraite
-  Remplace les URLs de liens lors de l'extraction de liens à partir de documents HTML.
-  Efficace uniquement avec le crawler web (non efficace avec le crawler de fichiers).
-  Les URLs enregistrées dans l'index ne sont pas modifiées.
-  Utilisez ceci lorsque vous souhaitez convertir les URLs de liens extraites du HTML et les ajouter à la file d'attente de crawl.
+  Remplace les URL de liens lors de l'extraction de liens à partir de documents HTML.
+  Efficace uniquement avec le robot d'exploration web (non efficace avec le robot d'exploration de fichiers).
+  Les URL enregistrées dans l'index ne sont pas modifiées.
+  Utilisez ceci lorsque vous souhaitez convertir les URL de liens extraites du HTML et les ajouter à la file d'attente d'exploration.
 
 Ordre de tri
 ::::::::::::
@@ -123,7 +123,7 @@ Ceci est un exemple de configuration pour explorer des documents d'un serveur de
    * - Type de processus
      - Exploration
 
-Avec cette configuration, les URLs sont enregistrées dans l'index comme ``http://fileserver.example.com/documents/...``.
+Avec cette configuration, les URL sont enregistrées dans l'index comme ``http://fileserver.example.com/documents/...``.
 
 Convertir l'URL uniquement à l'affichage
 ----------------------------------------
@@ -143,7 +143,7 @@ Ceci est un exemple de configuration pour conserver le chemin de fichier origina
    * - Type de processus
      - Affichage
 
-Avec cette configuration, les URLs sont enregistrées dans l'index comme ``file:/srv/documents/...`` et converties en ``http://...`` lors du clic sur les résultats de recherche.
+Avec cette configuration, les URL sont enregistrées dans l'index comme ``file:/srv/documents/...`` et converties en ``http://...`` lors du clic sur les résultats de recherche.
 
 .. note::
 
@@ -161,13 +161,13 @@ Ceci est un exemple de configuration pour convertir les liens dans le HTML d'un 
    * - Élément de configuration
      - Valeur
    * - Expression régulière
-     - ``http://old-server\\.example\\.com/``
+     - ``http://old-server\.example\.com/``
    * - Remplacement
      - ``http://new-server.example.com/``
    * - Type de processus
      - Conversion d'URL extraite
 
-Avec cette configuration, les liens extraits du HTML sont convertis et ajoutés à la file d'attente de crawl.
+Avec cette configuration, les liens extraits du HTML sont convertis et ajoutés à la file d'attente d'exploration.
 
 Notes
 =====
@@ -175,9 +175,9 @@ Notes
 À propos de la conversion d'URL extraite
 ----------------------------------------
 
-La conversion d'URL extraite est efficace uniquement avec le crawler web.
+La conversion d'URL extraite est efficace uniquement avec le robot d'exploration web.
 Elle n'est pas appliquée lors de l'exploration des systèmes de fichiers.
-De plus, les URLs enregistrées dans l'index ne sont pas modifiées ; seules les URLs ajoutées à la file d'attente de crawl sont converties.
+De plus, les URL enregistrées dans l'index ne sont pas modifiées ; seules les URL ajoutées à la file d'attente d'exploration sont converties.
 
 À propos des expressions régulières
 -----------------------------------
@@ -185,7 +185,7 @@ De plus, les URLs enregistrées dans l'index ne sont pas modifiées ; seules les
 Les expressions régulières sont écrites au format d'expressions régulières Java.
 
 * Les références arrière (``$1``, ``$2``, etc.) peuvent être utilisées
-* Les caractères spéciaux doivent être échappés (par exemple, ``.`` → ``\\.``)
+* Les caractères spéciaux doivent être échappés (par exemple, ``.`` → ``\.``)
 
 À propos de l'ordre de tri
 --------------------------

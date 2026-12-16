@@ -16,7 +16,9 @@ Java n'est pas reconnu
 
     -bash: java: command not found
 
-Ou ::
+Ou :
+
+::
 
     'java' is not recognized as an internal or external command
 
@@ -26,12 +28,16 @@ Java n'est pas installé, ou la variable d'environnement PATH n'est pas correcte
 
 **Solution :**
 
-1. Vérifiez si Java est installé ::
+1. Vérifiez si Java est installé :
+
+   ::
 
        $ which java
        $ java -version
 
-2. Si non installé, installez Java 21 ::
+2. Si non installé, installez Java 21 :
+
+   ::
 
        # Ubuntu/Debian
        $ sudo apt-get update
@@ -42,7 +48,9 @@ Java n'est pas installé, ou la variable d'environnement PATH n'est pas correcte
 
    Les dépôts standard de Debian 12 ne proposent pas de paquet ``openjdk-21-jdk``. Sous Debian 12, installez plutôt Eclipse Temurin 21 en suivant les instructions pour Debian du `guide d'installation d'Adoptium pour Linux <https://adoptium.net/installation/linux/>`__.
 
-3. Configurez la variable d'environnement JAVA_HOME ::
+3. Configurez la variable d'environnement JAVA_HOME :
+
+   ::
 
        $ export JAVA_HOME=/path/to/java
        $ export PATH=$JAVA_HOME/bin:$PATH
@@ -66,19 +74,27 @@ Java n'est pas installé, ou la variable d'environnement PATH n'est pas correcte
 
 **Solution :**
 
-1. Vérifiez la version d'OpenSearch ::
+1. Vérifiez la version d'OpenSearch :
+
+   ::
 
        $ /path/to/opensearch/bin/opensearch --version
 
-2. Adaptez la version du plugin à celle d'OpenSearch ::
+2. Adaptez la version du plugin à celle d'OpenSearch :
+
+   ::
 
        $ /path/to/opensearch/bin/opensearch-plugin install https://maven.codelibs.org/release/org/codelibs/opensearch/opensearch-analysis-fess/3.10.1/opensearch-analysis-fess-3.10.1.zip
 
-3. Vérifiez les permissions ::
+3. Vérifiez les permissions :
+
+   ::
 
        $ sudo /path/to/opensearch/bin/opensearch-plugin install ...
 
-4. Pour une installation via proxy ::
+4. Pour une installation via proxy :
+
+   ::
 
        $ export ES_JAVA_OPTS="-Dhttp.proxyHost=proxy.example.com -Dhttp.proxyPort=8080"
        $ /path/to/opensearch/bin/opensearch-plugin install ...
@@ -95,14 +111,18 @@ Une erreur se produit lors de l'exécution de la commande de démarrage de Fess,
 
 **Points de vérification :**
 
-1. **Vérifiez qu'OpenSearch est démarré** ::
+1. **Vérifiez qu'OpenSearch est démarré** :
+
+   ::
 
        $ curl http://localhost:9200/
 
    Si le démarrage est normal, une réponse JSON est retournée.
 
    Lorsqu'aucun OpenSearch ne répond, |Fess| réessaie pendant environ une minute, puis interrompt
-   son démarrage avec le message suivant sur la console et dans ``logs/fess.log`` ::
+   son démarrage avec le message suivant sur la console et dans ``logs/fess.log`` :
+
+   ::
 
        The search engine at http://localhost:9200 did not become available within 60221ms. Check that OpenSearch is running and reachable. If there is none yet, run bin/fess-setup install opensearch to set one up.
 
@@ -110,25 +130,33 @@ Une erreur se produit lors de l'exécution de la commande de démarrage de Fess,
    dispose d'aucun OpenSearch tant qu'il n'a pas été mis en place avec
    ``bin/fess-setup install opensearch`` ; consultez :doc:`install-linux`.
 
-2. **Vérifiez les conflits de ports** ::
+2. **Vérifiez les conflits de ports** :
+
+   ::
 
        $ sudo ss -tuln | grep 8080
 
    Si le port 8080 est déjà utilisé, modifiez le numéro de port dans le fichier de configuration.
 
-3. **Vérifiez les fichiers journaux** ::
+3. **Vérifiez les fichiers journaux** :
+
+   ::
 
        $ tail -f /path/to/fess/logs/fess.log
 
    Identifiez la cause à partir des messages d'erreur.
 
-4. **Vérifiez la version de Java** ::
+4. **Vérifiez la version de Java** :
+
+   ::
 
        $ java -version
 
    Vérifiez que Java 21 ou ultérieur est installé.
 
-5. **Vérifiez la mémoire insuffisante** ::
+5. **Vérifiez s'il y a un manque de mémoire** :
+
+   ::
 
        $ free -h
 
@@ -149,33 +177,47 @@ La configuration du système ne satisfait pas aux exigences d'OpenSearch.
 
 **Solution :**
 
-1. **Configuration de vm.max_map_count** ::
+1. **Configuration de vm.max_map_count** :
+
+   ::
 
        $ sudo sysctl -w vm.max_map_count=262144
 
-   Pour une configuration permanente ::
+   Pour une configuration permanente :
+
+   ::
 
        $ echo "vm.max_map_count=262144" | sudo tee -a /etc/sysctl.conf
        $ sudo sysctl -p
 
-2. **Augmentation de la limite des descripteurs de fichiers** ::
+2. **Augmentation de la limite des descripteurs de fichiers** :
+
+   ::
 
        $ sudo vi /etc/security/limits.conf
 
-   Ajoutez ::
+   Ajoutez :
+
+   ::
 
        opensearch  -  nofile  65535
        opensearch  -  nproc   4096
 
-3. **Configuration du verrouillage mémoire** ::
+3. **Configuration du verrouillage mémoire** :
+
+   ::
 
        $ sudo vi /etc/security/limits.conf
 
-   Ajoutez ::
+   Ajoutez :
+
+   ::
 
        opensearch  -  memlock  unlimited
 
-4. Redémarrez OpenSearch ::
+4. Redémarrez OpenSearch :
+
+   ::
 
        $ sudo systemctl restart opensearch
 
@@ -187,7 +229,9 @@ Impossible de créer l'index (chemin des fichiers de dictionnaire)
 - |Fess| 15.10 ou ultérieur : l'application web n'a pas pu démarrer, donc le processus se termine avec le code de sortie 1 (la console affiche ``Fess aborted the startup because the web application ... failed to initialize.`` et le port est fermé).
 - |Fess| 15.9 ou antérieur : le processus reste actif et chaque requête renvoie une erreur HTTP 404.
 
-Dans les deux cas, l'erreur suivante est enregistrée dans ``fess.log`` ::
+Dans les deux cas, l'erreur suivante est enregistrée dans ``fess.log`` :
+
+::
 
     Failed to create index: index=fess, path=fess_indices/fess.json
     ... reason=Resource path must be inside config directory: /var/lib/opensearch/data/config/ja/mapping.txt
@@ -220,7 +264,9 @@ Conflit de numéros de port
 
 **Solution :**
 
-1. Vérifiez les ports utilisés ::
+1. Vérifiez les ports utilisés :
+
+   ::
 
        $ sudo ss -tuln | grep 8080
        $ sudo lsof -i :8080
@@ -237,7 +283,9 @@ Fess ne peut pas se connecter à OpenSearch
 
 **Symptôme :**
 
-Les journaux affichent des erreurs telles que ::
+Les journaux affichent des erreurs telles que :
+
+::
 
     Connection refused
     ou
@@ -245,17 +293,23 @@ Les journaux affichent des erreurs telles que ::
 
 **Solution :**
 
-1. **Vérifiez qu'OpenSearch est démarré** ::
+1. **Vérifiez qu'OpenSearch est démarré** :
+
+   ::
 
        $ curl http://localhost:9200/
 
 2. **Vérifiez l'URL de connexion**
 
-   Vérifiez que l'URL configurée dans ``fess.in.sh`` ou ``fess.in.bat`` est correcte ::
+   Vérifiez que l'URL configurée dans ``fess.in.sh`` ou ``fess.in.bat`` est correcte :
+
+   ::
 
        SEARCH_ENGINE_HTTP_URL=http://localhost:9200
 
-3. **Vérifiez le pare-feu** ::
+3. **Vérifiez le pare-feu** :
+
+   ::
 
        $ sudo firewall-cmd --list-all
 
@@ -263,7 +317,9 @@ Les journaux affichent des erreurs telles que ::
 
 4. **Vérifiez la connexion réseau**
 
-   Si vous exécutez OpenSearch sur un autre hôte ::
+   Si vous exécutez OpenSearch sur un autre hôte :
+
+   ::
 
        $ ping opensearch-host
        $ telnet opensearch-host 9200
@@ -277,15 +333,21 @@ Impossible d'accéder à http://localhost:8080/ via le navigateur.
 
 **Solution :**
 
-1. **Vérifiez que Fess est démarré** ::
+1. **Vérifiez que Fess est démarré** :
+
+   ::
 
        $ ps aux | grep fess
 
-2. **Essayez d'accéder depuis localhost** ::
+2. **Essayez d'accéder depuis localhost** :
+
+   ::
 
        $ curl http://localhost:8080/
 
-3. **Vérifiez le pare-feu** ::
+3. **Vérifiez le pare-feu** :
+
+   ::
 
        $ sudo firewall-cmd --list-all
 
@@ -293,7 +355,9 @@ Impossible d'accéder à http://localhost:8080/ via le navigateur.
 
 4. **Si vous accédez depuis un autre hôte**
 
-   Vérifiez que Fess écoute sur autre chose que localhost ::
+   Vérifiez que Fess écoute sur autre chose que localhost :
+
+   ::
 
        $ ss -tuln | grep 8080
 
@@ -316,13 +380,17 @@ La recherche est lente
 
 1. **Augmentez la taille du tas**
 
-   Démarrez |Fess| en transmettant ``FESS_HEAP_SIZE`` comme variable d'environnement ::
+   Démarrez |Fess| en transmettant ``FESS_HEAP_SIZE`` comme variable d'environnement :
+
+   ::
 
        $ FESS_HEAP_SIZE=4g bin/fess
 
    Si vous le définissez dans ``bin/fess.in.sh``, écrivez ``FESS_HEAP_SIZE=4g`` **avant** la ligne qui détermine la taille du tas (celle qui définit la valeur par défaut de ``FESS_MIN_MEM``). Si vous l'ajoutez à la fin du fichier, la taille du tas est déjà décidée à ce stade et la valeur n'est pas prise en compte. Pour les versions RPM/DEB, définissez-le dans ``/etc/sysconfig/fess`` (``/etc/default/fess`` pour la version DEB).
 
-   Ajustez également la taille du tas d'OpenSearch ::
+   Ajustez également la taille du tas d'OpenSearch :
+
+   ::
 
        export OPENSEARCH_JAVA_OPTS="-Xms4g -Xmx4g"
 
@@ -357,9 +425,9 @@ L'exploration est lente
 
    Augmentez le « Nombre de threads » de la configuration d'exploration dans l'écran d'administration. La valeur par défaut est 1 pour l'exploration Web et 5 pour l'exploration du système de fichiers.
 
-3. **Ajustez la valeur de timeout**
+3. **Ajustez la valeur du délai d'attente**
 
-   Pour les sites à réponse lente, augmentez la valeur de timeout.
+   Pour les sites à réponse lente, augmentez la valeur du délai d'attente.
 
 Problèmes de données
 =====================
@@ -375,7 +443,9 @@ Les résultats de recherche ne s'affichent pas
 
 **Solution :**
 
-1. **Vérifiez l'index** ::
+1. **Vérifiez l'index** :
+
+   ::
 
        $ curl http://localhost:9200/_cat/indices?v
 
@@ -383,7 +453,7 @@ Les résultats de recherche ne s'affichent pas
 
 2. **Vérifiez les journaux d'exploration**
 
-   Téléchargez le journal d'exploration (``fess-crawler.log``) depuis « Informations système » → « Fichier journal » dans l'écran d'administration et recherchez-y les erreurs.
+   Téléchargez des fichiers journaux tels que ``fess-crawler.log`` depuis « Informations système » → « Fichier journal » dans l'écran d'administration et recherchez-y les erreurs.
 
 3. **Réexécutez l'exploration**
 
@@ -414,7 +484,7 @@ Des erreurs se produisent lors de la recherche, ou des résultats inattendus son
 
 2. **Redémarrez Fess**
 
-   Les index sont créés au démarrage de |Fess|. Juste après la suppression, l'index des informations utilisateur a également disparu : vous ne pouvez donc pas vous connecter à l'écran d'administration (``/api/v2/health`` continue de renvoyer ``200``). Au redémarrage de |Fess|, les index, les travaux par défaut et l'utilisateur initial (``admin``) sont recréés.
+   Les index sont créés au démarrage de |Fess|. Juste après la suppression, l'index des informations utilisateur a également disparu : vous ne pouvez donc pas vous connecter à l'écran d'administration (``/api/v2/health`` continue de renvoyer ``200``). Au redémarrage de |Fess|, les index, les tâches par défaut et l'utilisateur initial (``admin``) sont recréés.
 
 3. **Réexécutez l'exploration**
 
@@ -432,15 +502,19 @@ Le conteneur ne démarre pas avec ``docker compose up``.
 
 **Solution :**
 
-1. **Vérifiez les journaux** ::
+1. **Vérifiez les journaux** :
+
+   ::
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml logs
 
-2. **Vérifiez la mémoire insuffisante**
+2. **Vérifiez s'il y a un manque de mémoire**
 
    Augmentez la mémoire allouée à Docker (depuis les paramètres de Docker Desktop).
 
-3. **Vérifiez les conflits de ports** ::
+3. **Vérifiez les conflits de ports** :
+
+   ::
 
        $ docker ps
 
@@ -448,7 +522,9 @@ Le conteneur ne démarre pas avec ``docker compose up``.
 
 4. **Vérifiez le fichier Docker Compose**
 
-   Vérifiez qu'il n'y a pas d'erreur de syntaxe dans le fichier YAML ::
+   Vérifiez qu'il n'y a pas d'erreur de syntaxe dans le fichier YAML :
+
+   ::
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml config
 
@@ -457,15 +533,21 @@ Le conteneur démarre mais impossible d'accéder à Fess
 
 **Solution :**
 
-1. **Vérifiez l'état du conteneur** ::
+1. **Vérifiez l'état du conteneur** :
+
+   ::
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml ps
 
-2. **Vérifiez les journaux** ::
+2. **Vérifiez les journaux** :
+
+   ::
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml logs fess
 
-3. **Vérifiez la configuration réseau** ::
+3. **Vérifiez la configuration réseau** :
+
+   ::
 
        $ docker network ls
        $ docker network inspect <network_name>
@@ -484,7 +566,9 @@ Des erreurs se produisent si le chemin contient des espaces ou des caractères j
 
 Veuillez installer dans un répertoire dont le chemin ne contient pas d'espaces ou de caractères japonais.
 
-Exemple ::
+Exemple :
+
+::
 
     C:\opensearch  (recommandé)
     C:\Program Files\opensearch  (non recommandé)
@@ -506,14 +590,18 @@ Modification du niveau de journal
 
 Pour vérifier des journaux détaillés, modifiez le niveau de journal en DEBUG.
 
-Modifiez ``log4j2.xml`` ::
+Modifiez ``log4j2.xml`` :
+
+::
 
     <Logger name="org.codelibs.fess" level="debug"/>
 
 Réinitialisation de la base de données
 ---------------------------------------
 
-Pour réinitialiser la configuration, supprimez l'index d'OpenSearch ::
+Pour réinitialiser la configuration, supprimez l'index d'OpenSearch :
+
+::
 
     $ curl -X DELETE 'http://localhost:9200/fess_config.*'
 
@@ -526,11 +614,15 @@ Mot de passe administrateur oublié
 
 Si vous avez oublié le mot de passe de l'administrateur, vous pouvez le réinitialiser en mettant à jour directement le document de l'utilisateur dans l'index ``fess_user.user`` d'OpenSearch. Le mot de passe est stocké dans le champ ``password`` sous la forme d'un hash ``{bcrypt}$2a$...``. La modification prend effet sans redémarrer |Fess|.
 
-1. Créez le hash du nouveau mot de passe. |Fess| n'accepte que les hashes bcrypt commençant par ``$2a$`` ; remplacez donc le ``$2y$`` produit par ``htpasswd`` (fourni par le paquet ``apache2-utils`` ou ``httpd-tools``) par ``$2a$``. Remplacez ``NewPassword`` par le nouveau mot de passe ::
+1. Créez le hash du nouveau mot de passe. |Fess| n'accepte que les hashes bcrypt commençant par ``$2a$`` ; remplacez donc le ``$2y$`` produit par ``htpasswd`` (fourni par le paquet ``apache2-utils`` ou ``httpd-tools``) par ``$2a$``. Remplacez ``NewPassword`` par le nouveau mot de passe :
+
+   ::
 
        $ HASH=$(htpasswd -bnBC 10 "" 'NewPassword' | tr -d ':\n' | sed 's/^\$2y/$2a/')
 
-2. Mettez à jour le mot de passe dans le document de l'utilisateur administrateur. L'ID du document de l'utilisateur administrateur à l'état initial est ``YWRtaW4=`` ::
+2. Mettez à jour le mot de passe dans le document de l'utilisateur administrateur. L'ID du document de l'utilisateur administrateur à l'état initial est ``YWRtaW4=`` :
+
+   ::
 
        $ curl -X POST 'http://localhost:9200/fess_user.user/_update/YWRtaW4=?refresh=true' \
               -H 'Content-Type: application/json' \
@@ -572,28 +664,38 @@ Collecte d'informations de débogage
 
 Lors du signalement d'un problème, il est utile de collecter les informations suivantes :
 
-1. **Informations de version** (``bin/fess -v`` est disponible à partir de la 15.9) ::
+1. **Informations de version** (``bin/fess -v`` est disponible à partir de la 15.9) :
+
+   ::
 
        $ /path/to/fess/bin/fess -v
        $ /path/to/opensearch/bin/opensearch --version
        $ java -version
 
-2. **Informations système** ::
+2. **Informations système** :
+
+   ::
 
        $ uname -a
        $ cat /etc/os-release
        $ free -h
        $ df -h
 
-3. **Fichiers journaux** ::
+3. **Fichiers journaux** :
+
+   ::
 
        $ tar czf fess-logs.tar.gz /path/to/fess/logs/
 
-4. **Fichiers de configuration** (après suppression des informations confidentielles) ::
+4. **Fichiers de configuration** (après suppression des informations confidentielles) :
+
+   ::
 
        $ tar czf fess-config.tar.gz /path/to/fess/app/WEB-INF/conf/
 
-5. **État d'OpenSearch** ::
+5. **État d'OpenSearch** :
+
+   ::
 
        $ curl http://localhost:9200/_cluster/health?pretty
        $ curl http://localhost:9200/_cat/indices?v

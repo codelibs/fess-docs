@@ -14,7 +14,7 @@ En utilisant la fonctionnalité d'hôte virtuel, vous pouvez fournir pour chaque
 - Du contenu isolé
 - Un design personnalisé
 
-L'hôte virtuel courant se reflète dans les résultats de recherche, les labels, le contenu associé,
+L'hôte virtuel courant se reflète dans les résultats de recherche, les étiquettes, le contenu associé,
 les requêtes associées, le design (thème), et les autres fonctionnalités de |Fess|.
 
 Fonctionnalité d'hôte virtuel
@@ -80,19 +80,19 @@ Les clés d'hôte virtuel ont les restrictions suivantes :
 Configuration via l'écran d'administration
 ==========================================
 
-Configuration du crawl
------------------------
+Configuration de l'exploration
+------------------------------
 
-Vous pouvez isoler le contenu en spécifiant l'hôte virtuel dans la configuration du crawl Web :
+Vous pouvez isoler le contenu en spécifiant l'hôte virtuel dans la configuration de l'exploration Web :
 
 1. Connectez-vous à l'écran d'administration
-2. Créez une configuration de crawl dans « Crawler » → « Web »
-3. Sélectionnez la clé d'hôte virtuel configurée dans le champ « Hôte virtuel » (sélection multiple possible)
-4. Le contenu crawlé avec cette configuration ne sera recherchable que sur l'hôte virtuel spécifié
+2. Créez une configuration d'exploration dans « Robot d'exploration » → « Web »
+3. Sélectionnez la clé d'hôte virtuel configurée dans le champ « Hôtes virtuels » (sélection multiple possible)
+4. Le contenu exploré avec cette configuration ne sera recherchable que sur l'hôte virtuel spécifié
 
 .. note::
-   Le champ « Hôte virtuel » est disponible dans les configurations de crawl Web, système de fichiers
-   et datastore. La clé d'hôte virtuel sélectionnée ici est associée à chaque document crawlé
+   Le champ « Hôtes virtuels » est disponible dans les configurations d'exploration Web, système de fichiers
+   et magasin de données. La clé d'hôte virtuel sélectionnée ici est associée à chaque document exploré
    et est utilisée pour filtrer les résultats lors de la recherche selon l'hôte virtuel courant.
 
 Contrôle d'accès
@@ -104,14 +104,14 @@ Combinaison d'hôte virtuel et de rôles
 En combinant les hôtes virtuels avec le contrôle d'accès basé sur les rôles,
 un contrôle d'accès plus granulaire est possible.
 
-Configurez l'hôte virtuel et les permissions ensemble dans la configuration du crawl :
+Configurez l'hôte virtuel et les permissions ensemble dans la configuration de l'exploration :
 
 ::
 
-    # Hôte virtuel dans la configuration du crawl
+    # Hôte virtuel dans la configuration de l'exploration
     tenant1
 
-    # Permissions dans la configuration du crawl
+    # Permissions dans la configuration de l'exploration
     {role}tenant1_user
 
 Recherche basée sur les rôles
@@ -142,13 +142,13 @@ CSS personnalisé
 Pour appliquer un CSS personnalisé par hôte virtuel, modifiez ``assets/styles.css`` dans le thème de
 cet hôte virtuel.
 
-Configuration des labels
--------------------------
+Configuration des étiquettes
+----------------------------
 
-Limiter les labels affichés par hôte virtuel :
+Limiter les étiquettes affichées par hôte virtuel :
 
-1. Spécifiez l'hôte virtuel dans la configuration du type de label
-2. Le label ne sera affiché que sur l'hôte virtuel spécifié
+1. Spécifiez l'hôte virtuel dans la configuration du type d'étiquette
+2. L'étiquette ne sera affichée que sur l'hôte virtuel spécifié
 
 Accès via l'API
 ===============

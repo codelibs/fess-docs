@@ -41,6 +41,7 @@ Les paramètres des clés d'accès se placent dans ``fess_config.properties`` (`
      - Les origines (séparées par des virgules) dont une cérémonie de clé d'accès est acceptée (par exemple ``https://fess.example.com``). Chaque entrée doit être une origine ``http`` ou ``https`` avec un nom d'hôte.
 
 Exemple d'activation de la fonctionnalité :
+
 ::
 
     passkey.enabled=true
@@ -49,7 +50,7 @@ Exemple d'activation de la fonctionnalité :
     passkey.origins=https://fess.example.com
 
 - ``passkey.rp.id`` est le domaine auquel toutes les clés d'accès sont liées. Le modifier alors que des utilisateurs ont enregistré des clés d'accès les rend toutes inutilisables, et les utilisateurs doivent se réenregistrer sous le nouvel ID ; choisissez-le donc une fois pour toutes. L'hôte de chaque origine de ``passkey.origins`` doit être ``passkey.rp.id`` ou l'un de ses sous-domaines.
-- ``passkey.origins`` énumère telles quelles les origines (schéma, hôte et port) auxquelles les utilisateurs ouvrent |Fess| dans le navigateur, et non les adresses situées derrière un reverse proxy. Une cérémonie provenant de toute autre origine est rejetée.
+- ``passkey.origins`` énumère telles quelles les origines (schéma, hôte et port) auxquelles les utilisateurs ouvrent |Fess| dans le navigateur, et non les adresses situées derrière un proxy inverse. Une cérémonie provenant de toute autre origine est rejetée.
 
 Cas où la fonctionnalité reste désactivée
 -----------------------------------------
@@ -128,13 +129,13 @@ Prérequis
 API
 ===
 
-Les API de clés d'accès se trouvent sous ``/api/v2/auth/passkey``. Toutes répondent ``404`` tant que les clés d'accès sont désactivées, une fois que la requête a passé les contrôles que tout endpoint v2 effectue en premier. Les deux endpoints de connexion (``login/options`` et ``login/verify``) n'exigent pas de jeton CSRF et répondent donc toujours ``404``. Les autres endpoints répondent ``403`` à un ``POST`` ou un ``DELETE`` sans session ni jeton CSRF valide, et ``404`` à une requête avec session et jeton CSRF ainsi qu'à un ``GET``. Avec ``login.required``, un appel anonyme à un endpoint autre que les deux endpoints de connexion répond ``401``. ``features.passkey_enabled`` de ``/api/v2/ui/config`` indique si la fonctionnalité est disponible (voir :doc:`../api/api-uiconfig`).
+Les API de clés d'accès se trouvent sous ``/api/v2/auth/passkey``. Toutes répondent ``404`` tant que les clés d'accès sont désactivées, une fois que la requête a passé les contrôles que tout point de terminaison v2 effectue en premier. Les deux points de terminaison de connexion (``login/options`` et ``login/verify``) n'exigent pas de jeton CSRF et répondent donc toujours ``404``. Les autres points de terminaison répondent ``403`` à un ``POST`` ou un ``DELETE`` sans session ni jeton CSRF valide, et ``404`` à une requête avec session et jeton CSRF ainsi qu'à un ``GET``. Avec ``login.required``, un appel anonyme à un point de terminaison autre que les deux points de terminaison de connexion répond ``401``. ``features.passkey_enabled`` de ``/api/v2/ui/config`` indique si la fonctionnalité est disponible (voir :doc:`../api/api-uiconfig`).
 
 .. list-table::
    :header-rows: 1
    :widths: 40 60
 
-   * - Point d'accès
+   * - Point de terminaison
      - Description
    * - ``POST /api/v2/auth/passkey/login/options``
      - Obtient les options de connexion (le défi).

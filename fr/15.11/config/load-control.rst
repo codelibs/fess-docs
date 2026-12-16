@@ -12,13 +12,13 @@ Aperçu
 - Surveillance en temps réel de l'utilisation CPU du cluster OpenSearch
 - Seuils indépendants configurables pour les requêtes web et les requêtes API
 - Retourne HTTP 429 (Too Many Requests) lorsque les seuils sont dépassés
-- Le panneau d'administration, la connexion, le contrôle de santé et les ressources statiques sont exclus du contrôle
+- L'écran d'administration, la connexion, le contrôle de santé et les ressources statiques sont exclus du contrôle
 - Désactivé par défaut (seuil=100)
 
 **Contrôle de charge adaptatif** (``adaptive.load.control``) :
 
 - Surveille l'utilisation CPU système du serveur Fess lui-même
-- Ralentit automatiquement les tâches en arrière-plan telles que le crawling, l'indexation, les mises à jour de suggestions et la génération de vignettes
+- Ralentit automatiquement les tâches en arrière-plan telles que l'exploration, l'indexation, les mises à jour de suggestions et la génération de vignettes
 - Lorsque l'utilisation CPU atteint ou dépasse le seuil, les threads de traitement sont mis en pause et reprennent lorsqu'elle descend en dessous du seuil
 - Activé par défaut (seuil=50)
 
@@ -29,19 +29,19 @@ Définissez les propriétés suivantes dans ``fess_config.properties`` :
 
 ::
 
-    # Seuil d'utilisation CPU pour les requetes web (%)
-    # Les requetes sont rejetees lorsque l'utilisation CPU d'OpenSearch atteint ou depasse cette valeur
-    # Definir a 100 pour desactiver (defaut : 100)
+    # Seuil d'utilisation CPU pour les requêtes web (%)
+    # Les requêtes sont rejetées lorsque l'utilisation CPU d'OpenSearch atteint ou dépasse cette valeur
+    # Définir à 100 pour désactiver (défaut : 100)
     web.load.control=100
 
-    # Seuil d'utilisation CPU pour les requetes API (%)
-    # Les requetes sont rejetees lorsque l'utilisation CPU d'OpenSearch atteint ou depasse cette valeur
-    # Definir a 100 pour desactiver (defaut : 100)
+    # Seuil d'utilisation CPU pour les requêtes API (%)
+    # Les requêtes sont rejetées lorsque l'utilisation CPU d'OpenSearch atteint ou dépasse cette valeur
+    # Définir à 100 pour désactiver (défaut : 100)
     api.load.control=100
 
     # Intervalle de surveillance de l'utilisation CPU (secondes)
-    # Intervalle pour recuperer l'utilisation CPU du cluster OpenSearch
-    # Defaut : 1
+    # Intervalle pour récupérer l'utilisation CPU du cluster OpenSearch
+    # Défaut : 1
     load.control.monitor.interval=1
 
 .. note::
@@ -56,15 +56,15 @@ Mécanisme de surveillance
 
 Lorsque le contrôle de charge est activé (l'un ou l'autre des seuils est inférieur à 100), LoadControlMonitorTarget surveille périodiquement l'utilisation CPU du cluster OpenSearch.
 
-- Récupère les statistiques OS de tous les noeuds du cluster OpenSearch
-- Enregistre l'utilisation CPU la plus élevée parmi tous les noeuds
+- Récupère les statistiques OS de tous les nœuds du cluster OpenSearch
+- Enregistre l'utilisation CPU la plus élevée parmi tous les nœuds
 - Surveille à l'intervalle spécifié par ``load.control.monitor.interval`` (défaut : 1 seconde)
 - La surveillance démarre de manière différée lors de la première requête
 
 .. note::
    Si la récupération des informations de surveillance échoue, l'utilisation CPU est réinitialisée à 0.
-   Les trois premiers échecs consécutifs sont enregistrés au niveau WARNING dans les logs ; à partir
-   du quatrième échec, le niveau passe à DEBUG (afin d'éviter une inflation des logs en cas d'échecs
+   Les trois premiers échecs consécutifs sont enregistrés au niveau WARNING dans les journaux ; à partir
+   du quatrième échec, le niveau passe à DEBUG (afin d'éviter une inflation des journaux en cas d'échecs
    persistants). Le compteur d'échecs est réinitialisé dès qu'une surveillance réussit.
 
 Contrôle des requêtes
@@ -81,10 +81,12 @@ Lorsqu'une requête arrive, LoadControlFilter la traite dans l'ordre suivant :
 
 **Requêtes exclues :**
 
-- Chemins commençant par ``/admin`` (panneau d'administration)
+- Chemins commençant par ``/admin`` (écran d'administration)
 - Chemins commençant par ``/error`` (pages d'erreur)
 - Chemins commençant par ``/login`` (pages de connexion)
 - ``/api/v1/health`` et ``/api/v2/health`` (contrôle de santé, afin que la sonde de vivacité d'un conteneur n'échoue pas sous forte charge et ne redémarre pas Fess)
+- ``/robots.txt`` (robots.txt)
+- Chemins commençant par ``/themes/`` (ressources du thème)
 - Ressources statiques (``.css``, ``.js``, ``.png``, ``.jpg``, ``.gif``, ``.ico``, ``.svg``, ``.woff``, ``.woff2``, ``.ttf``, ``.eot``)
 
 **Pour les requêtes web :**
@@ -98,7 +100,7 @@ Lorsqu'une requête arrive, LoadControlFilter la traite dans l'ordre suivant :
 - Ajoute l'en-tête de réponse HTTP ``Retry-After: 60``
 - Retourne une réponse JSON :
 
-::
+  ::
 
     {
         "response": {
@@ -109,11 +111,11 @@ Lorsqu'une requête arrive, LoadControlFilter la traite dans l'ordre suivant :
     }
 
 .. note::
-   Lorsqu'une requête est rejetée, le message suivant est enregistré au niveau INFO dans les logs du serveur :
+   Lorsqu'une requête est rejetée, le message suivant est enregistré au niveau INFO dans les journaux du serveur :
    ``Rejecting request due to high CPU load: path=..., cpu=...%, threshold=...%``
    Cela permet de vérifier quel chemin a été rejeté et pour quel seuil.
 
-   Ce message est enregistré au niveau INFO ; le niveau de log par défaut (``warn``) ne l'écrit donc pas. Pour le voir, définissez ``FESS_LOG_LEVEL`` à ``info`` et redémarrez |Fess| (voir :doc:`admin-logging`).
+   Ce message est enregistré au niveau INFO ; le niveau de journalisation par défaut (``warn``) ne l'écrit donc pas. Pour le voir, définissez ``FESS_LOG_LEVEL`` à ``info`` et redémarrez |Fess| (voir :doc:`admin-logging`).
 
 Exemples de configuration
 =========================
@@ -125,7 +127,7 @@ Configuration qui limite uniquement les requêtes de recherche web sans restrein
 
 ::
 
-    # Web : Rejeter les requetes lorsque l'utilisation CPU est de 80% ou plus
+    # Web : Rejeter les requêtes lorsque l'utilisation CPU est de 80% ou plus
     web.load.control=80
 
     # API : Aucune restriction
@@ -141,10 +143,10 @@ Exemple avec des seuils différents pour le web et l'API :
 
 ::
 
-    # Web : Rejeter les requetes lorsque l'utilisation CPU est de 70% ou plus
+    # Web : Rejeter les requêtes lorsque l'utilisation CPU est de 70% ou plus
     web.load.control=70
 
-    # API : Rejeter les requetes lorsque l'utilisation CPU est de 80% ou plus
+    # API : Rejeter les requêtes lorsque l'utilisation CPU est de 80% ou plus
     api.load.control=80
 
     # Intervalle de surveillance : 2 secondes
@@ -182,7 +184,7 @@ Ces deux mécanismes protègent le système avec des approches différentes.
      - HTTP 429
    * - Portée
      - Toutes les requêtes HTTP
-     - Requêtes web / Requêtes API (panneau d'administration etc. exclu)
+     - Requêtes web / Requêtes API (écran d'administration, etc., exclu)
 
 La combinaison des deux fonctionnalités permet une protection système plus robuste.
 
@@ -199,9 +201,9 @@ Configuration
 
 ::
 
-    # Seuil d'utilisation CPU du controle de charge adaptatif (%)
-    # Met en pause les taches en arriere-plan lorsque l'utilisation CPU systeme atteint ou depasse cette valeur
-    # Definir a 0 ou moins pour desactiver (defaut : 50)
+    # Seuil d'utilisation CPU du contrôle de charge adaptatif (%)
+    # Met en pause les tâches en arrière-plan lorsque l'utilisation CPU système atteint ou dépasse cette valeur
+    # Définir à 0 ou moins pour désactiver (défaut : 50)
     adaptive.load.control=50
 
 Comportement
@@ -213,7 +215,7 @@ Comportement
 
 **Tâches en arrière-plan concernées :**
 
-- Crawling (Web / Système de fichiers)
+- Exploration (Web / Système de fichiers)
 - Indexation (enregistrement de documents)
 - Traitement du magasin de données
 - Mises à jour des suggestions
@@ -273,14 +275,14 @@ Les requêtes légitimes sont rejetées
    Définir des seuils trop bas peut entraîner le rejet de requêtes même sous charge normale.
    Vérifiez l'utilisation CPU normale de votre cluster OpenSearch avant de définir des seuils appropriés.
 
-Le crawling est lent
---------------------
+L'exploration est lente
+-----------------------
 
 **Cause** : Les threads sont en état d'attente en raison du contrôle de charge adaptatif
 
 **Points à vérifier** :
 
-1. Vérifier si ``Cpu Load XX% is greater than YY%`` apparaît dans les logs
+1. Vérifier si ``Cpu Load XX% is greater than YY%`` apparaît dans les journaux
 2. Vérifier si le seuil ``adaptive.load.control`` est trop bas
 
 **Solution** :

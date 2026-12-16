@@ -83,7 +83,7 @@ Tableau : Champs de réponse
    ``logged: true`` indique que le clic a été accepté dans la file d'attente du journal de recherche. La persistance est effectuée de manière asynchrone.
 
 Réponse d'erreur
-~~~~~~~~~~~~~~~~
+----------------
 
 Pour le détail du modèle d'erreur, voir :doc:`api-overview`. Les statuts HTTP retournés par ce point de terminaison sont les suivants.
 

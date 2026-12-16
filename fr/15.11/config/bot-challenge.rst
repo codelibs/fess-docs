@@ -29,7 +29,7 @@ La configuration se fait dans ``app/WEB-INF/classes/fess_config.properties``.
 
 ::
 
-    # Activer le défi anti-bot (défaut: false)
+    # Activer le défi anti-bot (défaut : false)
     bot.challenge.enabled=true
 
     # Clé utilisée pour la signature. Avec plusieurs nœuds, définissez la même valeur sur tous les nœuds
@@ -96,7 +96,7 @@ Si vous utilisez votre propre thème SPA, le même traitement est nécessaire. L
 Limites
 =======
 
-- Le défi anti-bot sert à arrêter les clients qui ne prévoient pas ce mécanisme. Les clients HTTP qui n'exécutent pas JS et les clients qui automatisent un navigateur avec les paramètres par défaut sont arrêtés.
+- Le défi anti-bot sert à arrêter les clients qui n'ont pas été conçus en tenant compte de ce mécanisme. Les clients HTTP qui n'exécutent pas JS et les clients qui automatisent un navigateur avec les paramètres par défaut sont arrêtés.
 - Les scrapers conçus en tenant compte de ce mécanisme ne peuvent pas être arrêtés. Un client qui récupère le défi, résout lui-même le proof-of-work et envoie ``webdriver=false`` ainsi qu'un User-Agent normal peut obtenir un pass. Il en va de même pour un navigateur qui masque les indices d'automatisation.
 - Comme un pass peut être réutilisé jusqu'à son expiration, le calcul du proof-of-work est effectué une fois par pass, et non une fois par requête.
 - Les clients qui appellent l'API depuis un navigateur d'une autre origine (comme les widgets qui utilisent CORS) sont toujours rejetés, car le Cookie ``SameSite=Lax`` n'est pas envoyé.

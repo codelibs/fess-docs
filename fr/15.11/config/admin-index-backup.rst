@@ -10,7 +10,7 @@ La sauvegarde et la restauration des index de recherche sont essentielles pour u
 Cette section explique les procédures de sauvegarde, de restauration et de migration des index à l'aide de la fonctionnalité de snapshot d'OpenSearch.
 
 .. note::
-   Indépendamment de la sauvegarde des index par snapshot OpenSearch décrite dans cette section, |Fess| propose également une fonctionnalité d'export/import des informations de configuration (paramètres de crawl, informations utilisateur, paramètres système, etc.) depuis l'interface d'administration. Si vous souhaitez uniquement sauvegarder ou migrer des informations de configuration, consultez :doc:`../admin/backup-guide`. Les snapshots OpenSearch sont adaptés à la sauvegarde physique complète des index, y compris les documents de recherche.
+   Indépendamment de la sauvegarde des index par snapshot OpenSearch décrite dans cette section, |Fess| propose également une fonctionnalité d'export/import des informations de configuration (paramètres d'exploration, informations utilisateur, paramètres système, etc.) depuis l'interface d'administration. Si vous souhaitez uniquement sauvegarder ou migrer des informations de configuration, consultez :doc:`../admin/backup-guide`. Les snapshots OpenSearch sont adaptés à la sauvegarde physique complète des index, y compris les documents de recherche.
 
 Structure des index
 ===================
@@ -32,7 +32,7 @@ Structure des index
    * - ``fess_log.*``
      - Journaux de recherche, de clics, etc. (``fess_log.search_log``, ``fess_log.click_log``, ``fess_log.favorite_log``, ``fess_log.user_info``, ``fess_log.notification_queue``)
    * - ``fess_crawler.*``
-     - Index temporaires utilisés pendant le crawl (``fess_crawler.queue``, ``fess_crawler.data``, ``fess_crawler.filter``). Ces index ne sont plus nécessaires une fois le crawl terminé et n'ont généralement pas besoin d'être inclus dans la sauvegarde.
+     - Index temporaires utilisés pendant l'exploration (``fess_crawler.queue``, ``fess_crawler.data``, ``fess_crawler.filter``). Ces index ne sont plus nécessaires une fois l'exploration terminée et n'ont généralement pas besoin d'être inclus dans la sauvegarde.
    * - ``configsync``
      - Contenu des fichiers de dictionnaire (synonymes, mots vides, mappings, etc.). Géré par le plugin OpenSearch configsync, qui l'écrit sous forme de fichiers dans ``config/dictionary`` d'OpenSearch. L'index des documents de recherche et les index de suggestion font référence à ces fichiers : incluez donc toujours cet index dans les sauvegardes.
 

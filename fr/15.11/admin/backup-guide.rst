@@ -29,7 +29,7 @@ fess_config.bulk contient les informations de configuration de |Fess|.
 fess_basic_config.bulk
 ::::::::::::::::::::::
 
-fess_basic_config.bulk contient les informations de configuration de |Fess| à l'exception des informations de crawl, des URL en échec, des journaux de tâches, de la file d'attente des miniatures, des tags utilisateur et de données similaires.
+fess_basic_config.bulk contient les informations de configuration de |Fess| à l'exception des informations d'exploration, des URL en échec, des journaux de tâches, de la file d'attente des miniatures, des tags utilisateur et de données similaires.
 
 fess_user.bulk
 ::::::::::::::
@@ -49,7 +49,7 @@ fess.json contient les informations de configuration de l'index fess.
 doc.json
 ::::::::
 
-doc.json contient les informations de mapping de l'index fess.
+doc.json contient les informations de mappage de l'index fess.
 
 chat_log.ndjson
 :::::::::::::::
@@ -85,15 +85,15 @@ Les fichiers qui peuvent être restaurés sont les suivants :
 - ``*.bulk``
 - ``system.properties``
 - ``fess.json`` et ``doc.json`` : ils remplacent les fichiers de définition d'index utilisés par |Fess|. Les paramètres et le mappage d'un index existant ne sont pas modifiés sur le moment.
-- ``gsa*.xml`` : un fichier de configuration de Google Search Appliance. Il est importé sous forme de configuration de crawl Web, de configuration de crawl de fichiers et d'étiquettes.
+- ``gsa*.xml`` : un fichier de configuration de Google Search Appliance. Il est importé sous forme de configuration d'exploration Web, de configuration d'exploration de fichiers et d'étiquettes.
 
 Les fichiers ``*.ndjson`` (journaux de recherche et autres journaux) ne peuvent pas être téléversés pour être restaurés.
 
 Un document d'un fichier \*.bulk qui possède un ``updatedTime`` n'est écrit que si le document
 stocké n'existe pas, n'a pas de ``updatedTime`` ou est plus ancien. Un document qui n'est pas plus
 récent est ignoré et consigné au niveau INFO dans ``fess.log`` : une restauration n'annule donc pas
-les modifications faites après la sauvegarde, et les jobs planifiés fournis avec la version
-installée (``updatedTime`` 0) sont conservés tels quels. Les documents sans ``updatedTime`` sont
+les modifications faites après la sauvegarde, et les tâches planifiées fournies avec la version
+installée (``updatedTime`` 0) sont conservées telles quelles. Les documents sans ``updatedTime`` sont
 toujours écrits.
 
 .. note::

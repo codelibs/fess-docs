@@ -14,10 +14,10 @@ Cette fonctionnalité nécessite le plugin ``fess-ds-sharepoint``.
 
 .. note::
 
-   Si vous devez crawler SharePoint Online (Microsoft 365), utilisez
+   Si vous devez explorer SharePoint Online (Microsoft 365), utilisez
    :doc:`ds-microsoft365` et non ce connecteur. La prise en charge OAuth de ce
    connecteur ne cible que l'authentification application uniquement (application-only)
-   d'Azure ACS, et il n'intègre aucune intégration avec l'API Microsoft Graph.
+   d'Azure ACS, et il ne propose aucune intégration avec l'API Microsoft Graph.
 
 Versions prises en charge : SharePoint Server 2013 / 2016 / 2019 / Subscription Edition
 (SE)
@@ -33,8 +33,8 @@ Prérequis
 =========
 
 1. L'installation du plugin est requise
-2. Le compte de crawl doit disposer d'un accès en lecture aux sites, listes et
-   bibliothèques de documents crawlés
+2. Le compte d'exploration doit disposer d'un accès en lecture aux sites, listes et
+   bibliothèques de documents explorés
 3. Choisissez exactement une méthode d'authentification - NTLM, Kerberos (SPNEGO) ou
    OAuth (ACS) - et tenez ses identifiants prêts
 
@@ -53,8 +53,7 @@ Consultez :doc:`../../admin/plugin-guide` pour plus de détails.
 Configuration
 =============
 
-Configurez ce connecteur depuis l'interface d'administration via « Crawler » → « Data
-Store » → « Nouveau ».
+Configurez ce connecteur depuis l'interface d'administration via « Robot d'exploration » → « Magasin de données » → « Créer nouveau ».
 
 Configuration de base
 ---------------------
@@ -101,7 +100,7 @@ Liste des paramètres
        ``http://sharepoint.example.com/``
    * - ``site.name``
      - Conditionnel
-     - Nom de la collection de sites crawlée sous
+     - Nom de la collection de sites explorée sous
        ``/sites/<site.name>/``. Non nécessaire si
        ``site.path`` est défini
    * - ``site.path``
@@ -113,27 +112,26 @@ Liste des paramètres
        ``/sites/``, et ``site.name`` n'est plus requis
    * - ``site.list_id``
      - Non
-     - Crawle une seule liste par son GUID (mode Crawl de
+     - Explore une seule liste par son GUID (mode Exploration de
        liste)
    * - ``site.list_name``
      - Non
-     - Crawle une seule liste par son nom d'affichage (mode
-       Crawl de liste)
+     - Explore une seule liste par son nom d'affichage (mode
+       Exploration de liste)
    * - ``site.doclib_path``
      - Non
      - Chemin de la bibliothèque de documents sous le site
-       (mode Crawl de bibliothèque de documents), par exemple
+       (mode Exploration de bibliothèque de documents), par exemple
        ``/Shared Documents``
    * - ``site.exclude_list``
      - Non
      - Motifs regex séparés par des virgules des noms de types
-       d'entité de liste à exclure. S'applique uniquement à un
-       crawl de site complet
+       d'entité de liste à exclure. S'applique uniquement à une exploration de site complet
    * - ``site.exclude_folder``
      - Non
      - Motifs regex séparés par des virgules des titres de
        dossiers de premier niveau à exclure. S'applique
-       uniquement à un crawl de site complet
+       uniquement à une exploration de site complet
    * - ``site.crawl_subsites``
      - Non
      - Parcourt récursivement les sous-sites du site (par
@@ -207,7 +205,7 @@ Liste des paramètres
      - Secret client OAuth
    * - ``auth.oauth.tenant``
      - Non
-     - Nom du tenant, sans ``.sharepoint.com``
+     - Nom du locataire, sans ``.sharepoint.com``
    * - ``auth.oauth.realm``
      - Non
      - ID de royaume/répertoire (realm/directory) Azure AD
@@ -282,11 +280,14 @@ Liste des paramètres
    * - ``include_pattern``
      - Non
      - Regex que la valeur d'un élément doit satisfaire pour
-       être crawlé. Voir la note sous ce tableau pour savoir
-       de quelle valeur il s'agit
+       être exploré. Notez que la valeur comparée est le chemin
+       relatif au serveur du fichier ou de la pièce jointe d'un
+       élément de liste (le ``FileRef`` pour un élément de
+       liste), et non l'URL affichée dans les résultats de
+       recherche
    * - ``exclude_pattern``
      - Non
-     - Regex qui exclut du crawl un élément correspondant
+     - Regex qui exclut de l'exploration un élément correspondant
    * - ``supported_mimetypes``
      - Non
      - Regex séparées par des virgules dont le type MIME d'un
@@ -320,7 +321,7 @@ Liste des paramètres
        2016+)
    * - ``retry_limit``
      - Non
-     - Nombre maximal de tentatives par unité de crawl en cas
+     - Nombre maximal de tentatives par unité d'exploration en cas
        d'exception serveur/client SharePoint (par défaut :
        ``2``)
    * - ``role.skip``
@@ -330,8 +331,7 @@ Liste des paramètres
    * - ``ignore_error``
      - Non
      - Journalise et ignore un échec d'extraction de contenu
-       d'un fichier au lieu de mettre en échec la cible de
-       crawl (par défaut : ``false``)
+       d'un fichier au lieu de mettre en échec la cible d'exploration (par défaut : ``false``)
    * - ``default_permissions``
      - Non
      - Chaînes de permission séparées par des virgules,
@@ -342,12 +342,12 @@ Liste des paramètres
      - Indique si les documents non actualisés lors de cette
        exécution sont supprimés (par défaut du cœur :
        ``true``). Ce plugin le force à ``false`` pour
-       l'exécution en cours dès qu'une cible de crawl a échoué
+       l'exécution en cours dès qu'une cible d'exploration a échoué
    * - ``number_of_threads``
      - Non
-     - Nombre de cibles de crawl traitées simultanément (par
+     - Nombre de cibles d'exploration traitées simultanément (par
        défaut : ``1`` = pas de pool de threads), plafonné au
-       double du nombre de processeurs. Voir `Crawl parallèle
+       double du nombre de processeurs. Voir `Exploration parallèle
        et charge`_
    * - ``script_type``
      - Non
@@ -355,7 +355,7 @@ Liste des paramètres
        données (par défaut : ``groovy``)
    * - ``readInterval``
      - Non
-     - Pause entre deux résultats de crawl successifs, en ms
+     - Pause entre deux résultats d'exploration successifs, en ms
        (par défaut : ``0``). Notez l'orthographe en camelCase,
        contrairement à tous les autres paramètres ci-dessus
 
@@ -415,7 +415,7 @@ Champs disponibles
        title"``
      - ``"[listName] filename"`` (le
        nom de liste est toujours
-       vide pour un crawl de
+       vide pour une exploration de
        bibliothèque de documents,
        donc il s'agit en pratique du
        seul nom de fichier)
@@ -488,7 +488,7 @@ Champs disponibles
    à chaque service. Ne comparez pas le ``content_length`` de ce connecteur à ces
    valeurs.
 
-**Clés dynamiques : ``val_*``**
+**Clés dynamiques :** ``val_*``
 
 Chaque clé du ``FieldValuesAsText`` d'un élément de liste (la map brute des valeurs de
 champs que SharePoint renvoie pour cet élément, y compris les clés de métadonnées OData
@@ -497,7 +497,7 @@ telles que ``odata.metadata``) est exposée sous deux noms : une fois sans préf
 le préfixe ``val_``, systématiquement - par exemple, un champ ``Status`` devient à la
 fois ``Status`` et ``val_Status``.
 
-Les clés ``val_*`` n'existent que sur le **chemin de crawl des éléments de liste
+Les clés ``val_*`` n'existent que sur le **chemin d'exploration des éléments de liste
 (ItemCrawl)**. Un fichier de bibliothèque de documents (FolderCrawl->FileCrawl) ou une
 pièce jointe d'élément de liste (ItemAttachmentsCrawl->FileCrawl) ne produit jamais de
 clé ``val_*``.
@@ -507,7 +507,7 @@ Authentification
 
 Trois méthodes d'authentification sont disponibles, et **une seule peut être
 configurée**. Définir plus d'une des options ``auth.kerberos.principal``,
-``auth.ntlm.user`` et ``auth.oauth.client_id`` fait échouer le job de configuration de
+``auth.ntlm.user`` et ``auth.oauth.client_id`` fait échouer la tâche de configuration de
 données avec une erreur de validation avant qu'aucune requête ne soit émise. C'est voulu
 : un seul jeu d'identifiants est enregistré auprès du client HTTP, et la portée sous
 laquelle il est enregistré correspond aussi bien à un défi ``Negotiate`` qu'à un défi
@@ -533,8 +533,8 @@ ce qui est ce que veut un serveur qui rejette la forme combinée.
 Kerberos (SPNEGO)
 -----------------
 
-**Périmètre pris en charge :** une seule JVM crawler, un ``krb5.conf`` par instance
-Fess, un keytab ou un mot de passe, aucune délégation, aucune liaison de canal (channel
+**Périmètre pris en charge :** une seule JVM du robot d'exploration, un ``krb5.conf`` par instance
+|Fess|, un keytab ou un mot de passe, aucune délégation, aucune liaison de canal (channel
 binding), et mutuellement exclusif avec NTLM et OAuth. Tout ce qui sort de ce périmètre
 n'est pas pris en charge.
 
@@ -548,47 +548,46 @@ n'est pas pris en charge.
     auth.kerberos.krb5_conf={Chemin vers un krb5.conf. Appliqué uniquement si java.security.krb5.conf n'est pas déjà défini.}
     auth.kerberos.debug={true ou false. Sortie de débogage de Krb5LoginModule. Par défaut false.}
 
-- **``krb5.conf`` doit être placé dans ``jvm.crawler.options``**, sous la forme
-  ``-Djava.security.krb5.conf=/path/to/krb5.conf``. Le crawl des data stores s'exécute
-  dans le **processus enfant** du crawler, donc définir ce paramètre à un endroit qui
+- ``krb5.conf`` **doit être placé dans** ``jvm.crawler.options``, sous la forme
+  ``-Djava.security.krb5.conf=/path/to/krb5.conf``. L'exploration des magasins de données s'exécute
+  dans le **processus enfant** du robot d'exploration, donc définir ce paramètre à un endroit qui
   n'affecte que le webapp n'a aucun effet, et un redémarrage du webapp ne prend pas en
-  compte un changement - le job de crawl doit être réexécuté.
+  compte un changement - la tâche d'exploration doit être réexécutée.
   ``auth.kerberos.krb5_conf`` est une commodité pour le cas où rien n'a encore défini
   cette propriété : il **n'écrase jamais une valeur déjà définie**, car cette propriété
-  est globale à la JVM et une seule JVM crawler exécute toutes les configurations de
-  données d'un job de crawl. Lorsqu'il renonce à écraser, il journalise un avertissement
+  est globale à la JVM et une seule JVM du robot d'exploration exécute toutes les configurations de
+  données d'une tâche d'exploration. Lorsqu'il renonce à écraser, il journalise un avertissement
   nommant les deux chemins.
-- **Placez ``udp_preference_limit = 1`` dans la section ``[libdefaults]`` de
-  ``krb5.conf``.** Sans cela, le JDK tente d'abord l'UDP, et lorsque le KDC ne répond
+- **Placez** ``udp_preference_limit = 1`` **dans la section** ``[libdefaults]`` **de**
+  ``krb5.conf``. Sans cela, le JDK tente d'abord l'UDP, et lorsque le KDC ne répond
   pas (injoignable, un pare-feu qui bloque l'UDP 88, ou une réponse plus grande que la
   taille du datagramme), il retente trois fois à trente secondes d'intervalle avant de
-  basculer sur TCP. Un crawl qui semble bloqué pendant environ une minute et demie par
+  basculer sur TCP. Une exploration qui semble bloquée pendant environ une minute et demie par
   authentification, sans rien dans le journal, en est généralement la cause.
-- **Écrivez toujours le principal sous la forme ``user@REALM``.** ``default_realm`` est
+- **Écrivez toujours le principal sous la forme** ``user@REALM``. ``default_realm`` est
   global à la JVM, et plusieurs fermes SharePoint dans des royaumes (realms) différents
   peuvent avoir à partager un seul ``krb5.conf``, donc un simple ``user`` se résout par
   rapport au royaume que ce fichier indique, quel qu'il soit.
-- **``auth.kerberos.use_canonical_hostname`` vaut ``false`` par défaut**, délibérément à
+- ``auth.kerberos.use_canonical_hostname`` **vaut** ``false`` **par défaut**, délibérément à
   l'inverse du défaut propre d'Apache HttpClient. Une fois activé, l'hôte cible passe
   par une résolution DNS inverse avant que le nom de principal de service ne soit
   construit, ce qui, sous des mappages d'accès alternatifs ou derrière un équilibreur de
   charge, peut produire un nom pour lequel aucun SPN n'est enregistré - et l'échec
   résultant ne dit rien sur le DNS. Ne l'activez que si le SPN est réellement enregistré
   sous le nom canonique.
-- **IIS Extended Protection réglé sur ``tokenChecking=Require`` ne peut pas
+- **IIS Extended Protection réglé sur** ``tokenChecking=Require`` **ne peut pas
   fonctionner.** Ni Apache HttpClient 4.5 ni 5.x ne prennent en charge la liaison de
   canal (channel binding). IIS règle ce paramètre par défaut sur ``None``, donc ce n'est
   généralement pas rencontré, et il n'existe aucun contournement lorsque c'est le cas.
-- **Le ticket est obtenu une seule fois, lors de la construction du client HTTP du
-  crawl, et n'est jamais renouvelé.** Un crawl qui dure plus longtemps que la durée de
+- **Le ticket est obtenu une seule fois, lors de la construction du client HTTP de l'exploration, et n'est jamais renouvelé.** Une exploration qui dure plus longtemps que la durée de
   vie du ticket commence à échouer à s'authentifier en cours de route.
-- **``auth.kerberos.password`` est stocké et affiché en texte clair**, exactement comme
-  ``auth.ntlm.password``. Fess n'a aucun mécanisme de masquage pour les paramètres des
-  gestionnaires de data store ; l'écran d'édition de la configuration de données les
+- ``auth.kerberos.password`` **est stocké et affiché en texte clair**, exactement comme
+  ``auth.ntlm.password``. |Fess| n'a aucun mécanisme de masquage pour les paramètres des
+  gestionnaires de magasin de données ; l'écran d'édition de la configuration de données les
   affiche dans une zone de texte brut. Préférez ``auth.kerberos.keytab``, et donnez au
   fichier keytab des permissions restrictives.
 - ``auth.kerberos.debug=true`` fait écrire ``Krb5LoginModule`` sur la sortie standard du
-  processus crawler, et non dans le journal de Fess.
+  processus du robot d'exploration, et non dans le journal de |Fess|.
 
 OAuth (ACS)
 -----------
@@ -597,16 +596,16 @@ OAuth (ACS)
 
     auth.oauth.client_id={ID client OAuth}
     auth.oauth.client_secret={Secret client OAuth}
-    auth.oauth.tenant={Nom du tenant, sans .sharepoint.com}
+    auth.oauth.tenant={Nom du locataire, sans .sharepoint.com}
     auth.oauth.realm={ID de royaume/répertoire Azure AD}
 
 Définir ``auth.oauth.client_id`` active un flux client-credentials (application
 uniquement) vers le Windows Azure Access Control Service,
 ``https://accounts.accesscontrol.windows.net/{realm}/tokens/OAuth/2``. Le jeton d'accès
-est récupéré une seule fois, lors de la construction du client HTTP du crawl, appliqué
+est récupéré une seule fois, lors de la construction du client HTTP de l'exploration, appliqué
 comme en-tête ``Authorization`` ``Bearer`` sur chaque requête, et rafraîchi puis retenté
 une seule fois en cas de 401. **Microsoft a déprécié ACS et prévu son retrait** ; ce
-connecteur journalise un avertissement à ce sujet à chaque crawl configuré avec OAuth.
+connecteur journalise un avertissement à ce sujet à chaque exploration configurée avec OAuth.
 Aucun flux d'enregistrement d'application Entra ID (par certificat ou secret client)
 n'est implémenté ici - seule l'authentification ACS application uniquement, historique
 (legacy), est prise en charge.
@@ -616,12 +615,12 @@ Seule la présence de ``auth.oauth.client_id`` est vérifiée avant l'activation
 rester vides en silence s'ils sont omis, ce qui casse l'acquisition du jeton sans
 message de validation dédié.
 
-**``sp.version=2013`` et OAuth n'ont jamais fonctionné ensemble.** Tous les appels d'API
+``sp.version=2013`` **et OAuth n'ont jamais fonctionné ensemble.** Tous les appels d'API
 SharePoint 2013 effectués par ce connecteur passent par le client XML/Atom, et aucun
 chemin de code de ce client n'attache de jeton OAuth à une requête - donc si les deux
-sont définis, chaque requête est envoyée sans authentification. Le crawl journalise un
+sont définis, chaque requête est envoyée sans authentification. L'exploration journalise un
 avertissement le disant explicitement et mentionnant ``auth.ntlm.*`` comme alternative ;
-cela ne fait pas échouer le job. Utilisez ``auth.ntlm.*`` pour SharePoint 2013.
+cela ne fait pas échouer la tâche. Utilisez ``auth.ntlm.*`` pour SharePoint 2013.
 
 Permissions
 ===========
@@ -634,7 +633,7 @@ paramètre de permission statique de la configuration de données et, si configu
 
 Lorsque les rôles sont récupérés, les utilisateurs, groupes de sécurité et groupes
 SharePoint propres à SharePoint sont développés et mappés vers les rôles de recherche
-Fess :
+|Fess| :
 
 - Un compte ou groupe **AD sur site** (nom de connexion contenant une barre oblique
   inverse, ne commençant pas par un préfixe de revendication (claim) Azure) est mappé
@@ -680,10 +679,10 @@ requis.
        ``/sites/mysite/``
      - ``site.name=mysite`` (laisser ``site.path`` non défini)
 
-Définir ``site.crawl_subsites`` (par défaut ``false``) fait qu'un crawl de site complet
-- un crawl où ni ``site.list_name`` ni ``site.doclib_path`` n'est défini - parcourt
+Définir ``site.crawl_subsites`` (par défaut ``false``) fait qu'une exploration de site complet
+- une exploration où ni ``site.list_name`` ni ``site.doclib_path`` n'est défini - parcourt
 récursivement les sous-sites du site, découverts via ``_api/web/webinfos``. Le laisser
-non défini fait que le crawl continue d'émettre exactement les mêmes requêtes
+non défini fait que l'exploration continue d'émettre exactement les mêmes requêtes
 qu'auparavant, y compris de ne jamais demander ``webinfos``.
 
 Les documents d'un sous-site atterrissent dans la même configuration de données que ceux
@@ -691,45 +690,45 @@ du site racine, sous leurs propres chemins relatifs au serveur - rien dans l'ind
 marque un document comme provenant d'un sous-site plutôt que de la racine.
 
 ``site.max_depth`` (par défaut ``10``) limite le nombre de niveaux de sous-sites en
-dessous du site racine qui sont crawlés une fois ``site.crawl_subsites=true``. Le site
-racine lui-même est à la profondeur 0, donc ``site.max_depth=1`` crawle les enfants
+dessous du site racine qui sont explorés une fois ``site.crawl_subsites=true``. Le site
+racine lui-même est à la profondeur 0, donc ``site.max_depth=1`` explore les enfants
 directs de la racine et rien de plus. Le définir en dessous de ``1`` alors que
 ``site.crawl_subsites=true`` désactive de fait la fonctionnalité - aucun sous-site n'est
-crawlé - et un avertissement est journalisé au démarrage du crawl.
+exploré - et un avertissement est journalisé au démarrage de l'exploration.
 
-Activer le crawl des sous-sites **multiplie le temps total du crawl** par environ le
-nombre de sous-sites découverts (limité par ``site.max_depth``) : chacun reçoit son
+Activer l'exploration des sous-sites **allonge le temps total de l'exploration**, à peu près
+proportionnellement au nombre de sous-sites découverts (limité par ``site.max_depth``) : chacun reçoit son
 propre listing complet de dossiers, son propre listing de listes et, s'il n'est pas à la
-limite de profondeur, son propre appel ``webinfos``, en plus de tout ce que le crawl du
+limite de profondeur, son propre appel ``webinfos``, en plus de tout ce que l'exploration du
 site racine effectue déjà.
 
-``number_of_threads`` et ``readInterval``, décrits dans `Crawl parallèle et charge`_,
-s'appliquent à un crawl récursif de sous-sites de la même façon qu'à tout autre crawl.
+``number_of_threads`` et ``readInterval``, décrits dans `Exploration parallèle et charge`_,
+s'appliquent à une exploration récursive de sous-sites de la même façon qu'à toute autre exploration.
 
-Crawl parallèle et charge
-=========================
+Exploration parallèle et charge
+===============================
 
-``number_of_threads`` (par défaut ``1``) est le nombre de cibles de crawl traitées
-simultanément. Avec la valeur par défaut, le crawl s'exécute exactement comme avant :
-chaque cible est crawlée sur le thread de crawl et **aucun pool de threads n'est créé**.
+``number_of_threads`` (par défaut ``1``) est le nombre de cibles d'exploration traitées
+simultanément. Avec la valeur par défaut, l'exploration s'exécute exactement comme avant :
+chaque cible est explorée sur le thread d'exploration et **aucun pool de threads n'est créé**.
 
 La valeur est **plafonnée au double du nombre de processeurs** de la machine exécutant
-Fess, de sorte qu'une configuration de données ne peut pas demander plus de parallélisme
+|Fess|, de sorte qu'une configuration de données ne peut pas demander plus de parallélisme
 que l'hôte ne peut en servir. Une valeur inférieure à ``1`` - ou une valeur vide ou
-impossible à analyser - retombe à ``1`` plutôt que d'être honorée ou de faire échouer le
-job. Une valeur qui a été plafonnée, ou une valeur inférieure à ``1``, est journalisée
+impossible à analyser - retombe à ``1`` plutôt que d'être honorée ou de faire échouer la
+tâche. Une valeur qui a été plafonnée, ou une valeur inférieure à ``1``, est journalisée
 avec à la fois la valeur demandée et la valeur réelle ; une valeur impossible à analyser
 journalise un avertissement. Une valeur vide ne journalise rien, car un champ vide
 signifie simplement que le paramètre n'a pas été défini.
 
 Le pool de connexions HTTP est dimensionné en conséquence. Apache HttpClient n'autorise
-par défaut que 2 connexions par route, et un crawl entier constitue une seule route :
-sans l'augmenter, chaque thread au-delà du deuxième passerait le crawl à attendre une
+par défaut que 2 connexions par route, et une exploration entière constitue une seule route :
+sans l'augmenter, chaque thread au-delà du deuxième passerait l'exploration à attendre une
 connexion plutôt qu'à émettre des requêtes.
 
-**``readInterval`` continue de cadencer la remise des documents, un document par
+``readInterval`` **continue de cadencer la remise des documents, un document par
 intervalle, quelle que soit sa valeur.** Les threads accélèrent la découverte et la
-récupération par le crawl ; ils n'accélèrent pas l'arrivée des documents à l'indexeur.
+récupération par l'exploration ; ils n'accélèrent pas l'arrivée des documents à l'indexeur.
 C'est voulu : diviser l'intervalle configuré par l'opérateur par le nombre de threads
 multiplierait exactement la charge que cet intervalle est censé limiter. Un worker qui
 termine un document pendant que les précédents sont encore en cours de remise attend
@@ -737,47 +736,47 @@ simplement.
 
 Ce que l'augmentation de ``number_of_threads`` **multiplie** réellement, c'est le débit
 de requêtes vers SharePoint. L'attente de repli (backoff) sur 503 et l'attente liée à
-``X-SharePointHealthScore`` décrites ci-dessous sont appliquées par cible de crawl, sur
-le thread qui la crawle, donc ``n`` threads génèrent jusqu'à ``n`` fois les requêtes
-d'un crawl mono-thread - y compris pendant une période où la ferme signale qu'elle est
+``X-SharePointHealthScore`` décrites ci-dessous sont appliquées par cible d'exploration, sur
+le thread qui l'explore, donc ``n`` threads génèrent jusqu'à ``n`` fois les requêtes
+d'une exploration mono-thread - y compris pendant une période où la ferme signale qu'elle est
 occupée. Sur une ferme sur site, augmentez cette valeur progressivement.
 
 Deux facteurs plafonnent ce que des threads supplémentaires apportent réellement :
 
 - **La première fois que l'appartenance de chaque groupe SharePoint est lue, elle l'est
   par un seul thread à la fois.** Les permissions sont résolues via un cache partagé par
-  tout le crawl, protégé par un verrou unique maintenu pendant les recherches des
+  toute l'exploration, protégé par un verrou unique maintenu pendant les recherches des
   membres d'un groupe. Ce verrou empêche qu'un thread ne transmette à un autre un groupe
   dont les membres sont encore en cours de lecture, ce qui indexerait les éléments que
   ce groupe protège sans aucune de ses permissions. Une fois un groupe mis en cache,
   toute référence ultérieure à celui-ci est une recherche peu coûteuse ; il s'agit donc
-  d'un **coût de cache froid** : le crawl d'un site comportant de nombreux groupes
+  d'un **coût de cache froid** : l'exploration d'un site comportant de nombreux groupes
   distincts passe ses premières minutes plus proche d'un fonctionnement mono-thread que
   de ``n`` threads, tandis qu'un site dont les éléments partagent une poignée de groupes
   le remarque à peine. ``role.skip=true``, qui ne lit aucune permission, évite
   entièrement ce coût.
 - La découverte est séquentielle par site : les listings de dossiers et de listes d'un
-  site constituent une seule cible de crawl, donc les threads n'ont rien à se répartir
+  site constituent une seule cible d'exploration, donc les threads n'ont rien à se répartir
   tant que cette cible n'est pas terminée et que ce qu'elle a trouvé n'est pas mis en
   file d'attente.
 
 **Une réponse 503** est retentée comme n'importe quelle autre erreur, jusqu'à
 ``retry_limit`` fois, mais avec une attente croissante avant chaque nouvelle tentative :
 2 secondes, puis 4, puis 8, en doublant jusqu'à un plafond de 30 secondes, chacune
-randomisée entre 70 et 129 % de cette valeur. Une cible de crawl qui continue de
+randomisée entre 70 et 129 % de cette valeur. Une cible d'exploration qui continue de
 renvoyer 503 paie cette attente avant chaque nouvelle tentative qu'elle obtient
-réellement, mais pas après la dernière.
+réellement, mais pas après la dernière - elle ne retarde donc pas inutilement une cible
+qui sera de toute façon abandonnée une fois ``retry_limit`` atteint.
 
-**Chaque réponse** - qu'elle réussisse ou non, y compris une page d'un listing que le
-crawl s'apprête à écarter - est inspectée pour l'en-tête de réponse
+**Chaque réponse** - qu'elle réussisse ou non, y compris une page d'un listing que l'exploration s'apprête à écarter - est inspectée pour l'en-tête de réponse
 ``X-SharePointHealthScore`` (0 = inactif à 10 = très occupé). Un score de 9 ou plus fait
-attendre le crawl avant toute autre action : un score de 9 attend environ 2 secondes, un
-score de 10 environ 4 secondes, et ainsi de suite, en doublant pour chaque point au-delà
-de 9. **Cela s'accumule sur l'ensemble du crawl, sans plafond global** : une ferme se
+attendre l'exploration avant toute autre action : un score de 9 attend environ 2 secondes, comme la première
+nouvelle tentative après un 503 ci-dessus, un score de 10 environ 4 secondes, et ainsi de suite, en doublant pour chaque point au-delà
+de 9. **Cela s'accumule sur l'ensemble de l'exploration, sans plafond global** : une ferme se
 maintenant à un score de santé de 9 sous charge soutenue ajoute environ 2 secondes à
 *chaque requête* effectuée par ce connecteur - y compris chaque page de chaque listing
-de dossiers et de listes - ce qui peut transformer un crawl qui prendrait autrement des
-heures en un crawl nettement plus long. Si un crawl ralentit de façon inattendue d'un
+de dossiers et de listes - ce qui peut transformer une exploration qui prendrait autrement des
+heures en une exploration nettement plus longue. Si une exploration ralentit de façon inattendue d'un
 ordre de grandeur, vérifiez le score de santé de la ferme durant cette période avant de
 supposer autre chose.
 
@@ -787,8 +786,8 @@ Exemples d'utilisation
 Tous ces exemples supposent NTLM. Pour utiliser Kerberos ou OAuth à la place, voir
 `Authentification`_ et remplacer les lignes ``auth.ntlm.*``.
 
-Crawl de liste
---------------
+Exploration de liste
+--------------------
 
 Paramètres :
 
@@ -811,8 +810,8 @@ Script :
     content_length=content.length()
     last_modified=last_modified
 
-Crawl de bibliothèque de documents
-----------------------------------
+Exploration de bibliothèque de documents
+----------------------------------------
 
 Paramètres :
 
@@ -835,8 +834,8 @@ Script :
     content_length=content.length()
     last_modified=last_modified
 
-Crawl d'un site ``/teams/``
----------------------------
+Exploration d'un site ``/teams/``
+---------------------------------
 
 ``site.path`` permet de pointer directement vers une bibliothèque de documents sur un
 site situé sous un chemin d'accès géré autre que ``/sites/``.
@@ -862,8 +861,8 @@ Script :
     content_length=content.length()
     last_modified=last_modified
 
-Crawl récursif des sous-sites
------------------------------
+Exploration récursive des sous-sites
+------------------------------------
 
 Démarre à la collection de sites racine et suit les sous-sites jusqu'à 3 niveaux de
 profondeur.
@@ -894,19 +893,19 @@ Script :
 Limitations
 ===========
 
-- **Aucun crawl incrémental ou différentiel d'aucune sorte.** Il n'existe dans ce
+- **Aucune exploration incrémentale d'aucune sorte.** Il n'existe dans ce
   connecteur aucun jeton de changement, aucune delta-query, ni aucun filtrage « modifié
   depuis » - chaque exécution effectue un listing complet de chaque liste, dossier et
   fichier qu'elle est configurée pour atteindre. ``delete_old_docs`` contrôle uniquement
-  si les documents que le crawl complet en cours n'a pas revus sont supprimés après coup
+  si les documents que l'exploration complète en cours n'a pas revus sont supprimés après coup
   ; il s'agit d'un nettoyage a posteriori, pas d'une récupération incrémentale.
-- **``%`` et ``#`` dans les noms de fichiers/dossiers** sont pris en charge sur le
+- ``%`` et ``#`` **dans les noms de fichiers/dossiers** sont pris en charge sur le
   chemin de code par défaut (non ``2013``). Seuls SharePoint Server 2019 et la
   Subscription Edition acceptent ces deux caractères dans un nom ; 2016 les refuse
   toujours explicitement, et 2013 également. Le chemin par défaut atteint un tel
   fichier via les points de terminaison ``...ByServerRelativePath(decodedUrl=...)``,
   qui reçoivent le chemin décodé, et l'exploration échappe les deux caractères dans
-  le lien sous lequel elle indexe le fichier. **``sp.version=2013`` ne permet pas
+  le lien sous lequel elle indexe le fichier. ``sp.version=2013`` **ne permet pas
   d'atteindre un tel fichier**, car ce chemin utilise les points de terminaison plus
   anciens ``...ByServerRelativeUrl(...)``, qui lisent leur argument comme une URL
   déjà encodée. Il s'agit d'une limite délibérée et non d'une lacune : une ferme
@@ -917,24 +916,24 @@ Limitations
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2019>`__
   et `File names - expanded support for special characters
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2016>`__.
-- **IIS Extended Protection avec ``tokenChecking=Require`` ne peut pas être pris en
+- **IIS Extended Protection avec** ``tokenChecking=Require`` **ne peut pas être pris en
   charge.** Ni Apache HttpClient 4.5 ni 5.x n'implémentent la liaison de canal (channel
   binding), dont dépend Extended Protection en mode ``Require``. IIS règle ce paramètre
   par défaut sur ``None``, donc la plupart des fermes ne sont pas concernées, et il
   n'existe aucun contournement pour une ferme où il est réglé sur ``Require``.
 - **Les mots de passe dans les paramètres de la configuration de données sont stockés et
   affichés en texte clair.** Cela s'applique aussi bien à ``auth.ntlm.password`` qu'à
-  ``auth.kerberos.password`` : Fess n'a aucun mécanisme de masquage pour les paramètres
-  des gestionnaires de data store, et l'écran d'édition de la configuration de données
+  ``auth.kerberos.password`` : |Fess| n'a aucun mécanisme de masquage pour les paramètres
+  des gestionnaires de magasin de données, et l'écran d'édition de la configuration de données
   les affiche dans une zone de texte brut. Préférez ``auth.kerberos.keytab`` à
   ``auth.kerberos.password`` là où Kerberos est disponible, et donnez au fichier keytab
   des permissions restrictives.
-- **``sp.version=2013`` et OAuth n'ont jamais fonctionné ensemble.** Tout appel d'API
+- ``sp.version=2013`` **et OAuth n'ont jamais fonctionné ensemble.** Tout appel d'API
   SharePoint 2013 passe par le client XML/Atom, et aucun chemin de code de ce client
   n'attache de jeton OAuth à une requête, donc si les deux sont définis, chaque requête
   est envoyée sans authentification. Utilisez ``auth.ntlm.*`` pour SharePoint 2013.
-- **Les chemins d'accès gérés autres que ``/sites/`` et celui défini via ``site.path``
-  ne sont toujours pas découverts automatiquement.** ``site.crawl_subsites`` ne parcourt
+- **Les chemins d'accès gérés autres que** ``/sites/`` **et celui défini via** ``site.path``
+  **ne sont toujours pas découverts automatiquement.** ``site.crawl_subsites`` ne parcourt
   récursivement qu'à partir du site racine que vous configurez, et ``site.path``
   n'atteint que le seul chemin d'accès géré que vous définissez, pas tous les chemins
   d'accès gérés de la ferme.
@@ -951,11 +950,11 @@ journal pour expliquer pourquoi
 **Points à vérifier** :
 
 1. Vérifiez si plus d'une des options ``auth.kerberos.principal``, ``auth.ntlm.user`` et
-   ``auth.oauth.client_id`` est définie - en définir deux ou plus fait échouer le job
-   avec une erreur de validation avant que le crawl ne démarre
+   ``auth.oauth.client_id`` est définie - en définir deux ou plus fait échouer la tâche
+   avec une erreur de validation avant que l'exploration ne démarre
 2. Pour Kerberos, confirmez que ``-Djava.security.krb5.conf=...`` est défini dans
    ``jvm.crawler.options``. Le définir à un endroit qui n'affecte que le webapp n'a
-   aucun effet. Après l'avoir modifié, réexécutez le job de crawl - redémarrer le webapp
+   aucun effet. Après l'avoir modifié, réexécutez la tâche d'exploration - redémarrer le webapp
    ne le prend pas en compte
 3. Pour Kerberos, confirmez que ``udp_preference_limit = 1`` est défini dans la section
    ``[libdefaults]`` de ``krb5.conf``. Sans cela, un KDC qui ne répond pas peut faire
@@ -969,23 +968,23 @@ journal pour expliquer pourquoi
    vides en silence
 6. Confirmez qu'IIS Extended Protection n'est pas réglé sur ``tokenChecking=Require`` -
    il n'existe aucun contournement pour ce paramètre
-7. Pour un crawl de longue durée, vérifiez s'il n'a commencé à échouer qu'à mi-parcours
+7. Pour une exploration de longue durée, vérifiez si elle n'a commencé à échouer qu'à mi-parcours
    - le ticket Kerberos est obtenu une seule fois à la construction du client HTTP et
-   n'est jamais renouvelé, donc un crawl qui dépasse la durée de vie du ticket commence
+   n'est jamais renouvelé, donc une exploration qui dépasse la durée de vie du ticket commence
    à échouer en cours de route
 
-Le crawl est lent (503 et le Health Score)
-------------------------------------------
+L'exploration est lente (503 et score de santé)
+------------------------------------------------
 
-**Symptôme** : le crawl prend beaucoup plus de temps que prévu, ou expire
+**Symptôme** : l'exploration prend beaucoup plus de temps que prévu, ou expire
 
 **Points à vérifier** :
 
 1. Vérifiez le ``X-SharePointHealthScore`` de la ferme SharePoint pendant la période de
    ralentissement. Un score de 9 ou plus ajoute une attente avant chaque requête
    (environ 2 secondes à 9, environ 4 à 10, en doublant ensuite, sans plafond global),
-   ce qui peut transformer un crawl qui devrait prendre des heures en un crawl bien plus
-   long
+   ce qui peut transformer une exploration qui devrait prendre des heures en une exploration bien plus
+   longue
 2. Vérifiez la présence de réponses 503 répétées. Une réponse 503 est retentée jusqu'à
    ``retry_limit`` fois, en attendant 2, puis 4, puis 8 secondes (plafonné à 30) avant
    chaque nouvelle tentative
@@ -993,19 +992,19 @@ Le crawl est lent (503 et le Health Score)
    signifie à peu près proportionnellement plus de requêtes vers SharePoint, ce qui peut
    pousser le score de santé plus haut. Augmentez-le progressivement sur une ferme sur
    site
-4. Si ``site.crawl_subsites=true``, gardez à l'esprit que le temps total du crawl croît
+4. Si ``site.crawl_subsites=true``, gardez à l'esprit que le temps total de l'exploration croît
    à peu près avec le nombre de sous-sites découverts - envisagez de réduire la portée
    avec ``site.max_depth``
 
 Rien n'est indexé
 -----------------
 
-**Symptôme** : le crawl se termine normalement, mais la recherche ne renvoie aucun
+**Symptôme** : l'exploration se termine normalement, mais la recherche ne renvoie aucun
 résultat
 
 **Points à vérifier** :
 
-1. Vérifiez le journal du crawler pour des erreurs ou avertissements (réglez
+1. Vérifiez le journal du robot d'exploration pour des erreurs ou avertissements (réglez
    ``org.codelibs.fess.ds`` sur ``DEBUG`` dans
    ``app/WEB-INF/env/crawler/resources/log4j2.xml``)
 2. Vérifiez ``url``, ``site.name`` (ou ``site.path``) et ``site.list_name`` pour des
@@ -1027,7 +1026,7 @@ résultat
 Informations de référence
 =========================
 
-- :doc:`ds-overview` - Aperçu des connecteurs Data Store
+- :doc:`ds-overview` - Aperçu des connecteurs de magasin de données
 - :doc:`ds-microsoft365` - Connecteur Microsoft 365 (pour SharePoint Online)
-- :doc:`../../admin/dataconfig-guide` - Guide de configuration Data Store
+- :doc:`../../admin/dataconfig-guide` - Guide de configuration de magasin de données
 - :doc:`../../admin/plugin-guide` - Guide de gestion des plugins

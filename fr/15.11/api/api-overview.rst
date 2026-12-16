@@ -137,7 +137,7 @@ Le code de statut HTTP par défaut est déterminé en fonction de ``error.code``
      - ``Content-Type`` non pris en charge (la plupart des points de terminaison requièrent ``application/json``).
    * - ``rate_limited``
      - 429
-     - Limite de tentatives propre à un endpoint (connexion, changement de mot de passe, chat, etc.) dépassée. L'en-tête ``Retry-After`` indique le nombre de secondes d'attente.
+     - Limite de tentatives propre à un point de terminaison (connexion, changement de mot de passe, chat, etc.) dépassée. L'en-tête ``Retry-After`` indique le nombre de secondes d'attente.
    * - ``internal_error``
      - 500
      - Une erreur interne s'est produite sur le serveur.
@@ -185,11 +185,11 @@ Les points de terminaison qui ne nécessitent pas de connexion, comme la recherc
 Sessions devant changer leur mot de passe
 -----------------------------------------
 
-Lorsqu'un utilisateur local se connecte avec un mot de passe figurant dans ``password.invalid.admin.passwords`` (``admin`` par défaut), la session ne peut que changer le mot de passe tant qu'il n'a pas été changé. Cela vaut pour la connexion sur la page de connexion (``/login/``) et par ``POST /auth/login``. Jusque-là, l'API v2 répond ``403 password_change_required``, sauf pour les endpoints suivants.
+Lorsqu'un utilisateur local se connecte avec un mot de passe figurant dans ``password.invalid.admin.passwords`` (``admin`` par défaut), la session ne peut que changer le mot de passe tant qu'il n'a pas été changé. Cela vaut pour la connexion sur la page de connexion (``/login/``) et par ``POST /auth/login``. Jusque-là, l'API v2 répond ``403 password_change_required``, sauf pour les points de terminaison suivants.
 
 - ``/auth/password``
 - ``/auth/me``, ``/auth/login``, ``/auth/logout``
-- La connexion par passkey (``/auth/passkey/login/options``, ``/auth/passkey/login/verify``)
+- La connexion par clé d'accès (``/auth/passkey/login/options``, ``/auth/passkey/login/verify``)
 - ``/ui/config``, ``/health``
 
 Le changement du mot de passe avec ``POST /auth/password`` lève la restriction. Un changement réussi invalide la session : reconnectez-vous avec le nouveau mot de passe. Les utilisateurs LDAP et SSO ne sont pas concernés (un utilisateur LDAP qui appelle ``POST /auth/login`` avec un mot de passe de la liste reçoit seulement ``password_change_required`` dans la réponse). Un ``password.invalid.admin.passwords`` vide désactive la vérification.
