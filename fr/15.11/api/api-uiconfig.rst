@@ -90,6 +90,7 @@ En cas de succès (HTTP 200, UiConfigResponse), une réponse au format d'envelop
           "login": ""
         },
         "facet_views": [],
+        "facet_fields": ["label"],
         "filetype_options": [
           {"value": "html", "label_key": "labels.facet_filetype_html"}
         ],
@@ -162,6 +163,9 @@ Les détails de chaque élément de ``response`` sont les suivants. Tous les cha
    * - ``facet_views``
      - object[]
      - Groupes de vues de facettes configurés. Voir le tableau ci-dessous.
+   * - ``facet_fields``
+     - string[]
+     - Champs indiqués dans ``query.facet.fields`` sur lesquels une recherche peut créer des facettes. Les champs non intégrés doivent aussi être indiqués dans ``query.additional.facet.fields``. Au maximum ``api.param.max.array.size`` éléments (100 par défaut). Vide s'il n'y en a aucun.
    * - ``filetype_options``
      - object[]
      - Options de facette de type de fichier pour le formulaire de recherche avancée. Voir le tableau ci-dessous.

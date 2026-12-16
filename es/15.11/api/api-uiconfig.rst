@@ -90,6 +90,7 @@ En caso de éxito (HTTP 200, UiConfigResponse), se devuelve una respuesta con el
           "login": ""
         },
         "facet_views": [],
+        "facet_fields": ["label"],
         "filetype_options": [
           {"value": "html", "label_key": "labels.facet_filetype_html"}
         ],
@@ -162,6 +163,9 @@ Los elementos de ``response`` son los siguientes. Todos los campos son obligator
    * - ``facet_views``
      - object[]
      - Grupos de vistas de consultas de faceta configurados. Consulte la tabla siguiente para más detalles.
+   * - ``facet_fields``
+     - string[]
+     - Campos indicados en ``query.facet.fields`` por los que una búsqueda puede crear facetas. Los campos no integrados deben indicarse además en ``query.additional.facet.fields``. Como máximo ``api.param.max.array.size`` elementos (100 de forma predeterminada). Vacío si no hay ninguno.
    * - ``filetype_options``
      - object[]
      - Opciones de faceta de tipo de archivo para el formulario de búsqueda avanzada. Consulte la tabla siguiente para más detalles.

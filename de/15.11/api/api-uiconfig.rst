@@ -90,6 +90,7 @@ Bei Erfolg (HTTP 200, UiConfigResponse) wird eine Antwort im gemeinsamen Envelop
           "login": ""
         },
         "facet_views": [],
+        "facet_fields": ["label"],
         "filetype_options": [
           {"value": "html", "label_key": "labels.facet_filetype_html"}
         ],
@@ -162,6 +163,9 @@ Die einzelnen Elemente von ``response`` sind wie folgt beschrieben. Alle Felder 
    * - ``facet_views``
      - object[]
      - Konfigurierte Facettenabfrage-Ansichtsgruppen. Siehe nachfolgende Tabelle.
+   * - ``facet_fields``
+     - string[]
+     - Die in ``query.facet.fields`` angegebenen Felder, nach denen eine Suche facettieren kann. Nicht integrierte Felder müssen zusätzlich in ``query.additional.facet.fields`` angegeben werden. Höchstens ``api.param.max.array.size`` Einträge (standardmäßig 100). Leer, wenn es keine gibt.
    * - ``filetype_options``
      - object[]
      - Dateitypfacetten-Optionen für das erweiterte Suchformular. Siehe nachfolgende Tabelle.

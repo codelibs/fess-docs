@@ -90,6 +90,7 @@ HTTP 方法            GET
           "login": ""
         },
         "facet_views": [],
+        "facet_fields": ["label"],
         "filetype_options": [
           {"value": "html", "label_key": "labels.facet_filetype_html"}
         ],
@@ -162,6 +163,9 @@ HTTP 方法            GET
    * - ``facet_views``
      - object[]
      - 已配置的分面查询视图组。详见下方表格。
+   * - ``facet_fields``
+     - string[]
+     - ``query.facet.fields`` 中指定的、搜索时可用于分面的字段数组。非内置字段还需要在 ``query.additional.facet.fields`` 中指定。最多 ``api.param.max.array.size`` 个（默认 100）。如果没有则为空数组。
    * - ``filetype_options``
      - object[]
      - 高级搜索表单用的文件类型分面选项。详见下方表格。
