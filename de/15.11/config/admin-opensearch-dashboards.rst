@@ -77,13 +77,13 @@ Konfiguration von Index-Mustern
 
 Erstellen Sie ein Index-Muster zur Visualisierung von Suchprotokollen.
 
-1. Wählen Sie im linken Menü „Management" (bei manchen Versionen von OpenSearch Dashboards „Dashboards Management").
-2. Wählen Sie „Index Patterns".
-3. Klicken Sie auf „Create index pattern".
+1. Wählen Sie im linken Menü „Management“ (bei manchen Versionen von OpenSearch Dashboards „Dashboards Management“).
+2. Wählen Sie „Index Patterns“.
+3. Klicken Sie auf „Create index pattern“.
 4. Geben Sie ``fess_log*`` als Index pattern name ein.
-5. Klicken Sie auf „Next step".
+5. Klicken Sie auf „Next step“.
 6. Wählen Sie ``requestedAt`` als Time field.
-7. Klicken Sie auf „Create index pattern".
+7. Klicken Sie auf „Create index pattern“.
 
 .. note::
    Die Suchprotokolle von |Fess| werden in mehreren Indizes gespeichert, die mit ``fess_log`` beginnen, z. B. ``fess_log.search_log`` für Suchprotokolle und ``fess_log.click_log`` für Klickprotokolle.
@@ -94,22 +94,22 @@ Import der Dashboard-Definition
 
 Durch den Import der mitgelieferten Dashboard-Definition von |Fess| können die vorbereiteten Visualisierungen und Dashboards verwendet werden.
 
-1. Wählen Sie im linken Menü „Management" (bei manchen Versionen von OpenSearch Dashboards „Dashboards Management").
-2. Wählen Sie „Saved Objects".
-3. Klicken Sie auf „Import".
+1. Wählen Sie im linken Menü „Management“ (bei manchen Versionen von OpenSearch Dashboards „Dashboards Management“).
+2. Wählen Sie „Saved Objects“.
+3. Klicken Sie auf „Import“.
 4. Wählen Sie ``extension/kibana/fess_log.ndjson`` im Installationsverzeichnis von |Fess|.
-5. Klicken Sie auf „Import", um den Import auszuführen.
+5. Klicken Sie auf „Import“, um den Import auszuführen.
 
 Nach Abschluss des Imports werden sechs Visualisierungen und das ``fess_log``-Dashboard registriert.
 
 .. note::
    ``fess_log.ndjson`` enthält auch das Index-Muster ``fess_log*`` (Zeitfeld ``requestedAt``).
-   Wenn Sie diesen Import durchführen, müssen Sie das Index-Muster daher nicht manuell nach den Schritten im vorherigen Abschnitt „Konfiguration von Index-Mustern" anlegen. Wenn Sie es manuell anlegen und danach importieren, werden zwei Index-Muster mit demselben Namen registriert.
+   Wenn Sie diesen Import durchführen, müssen Sie das Index-Muster daher nicht manuell nach den Schritten im vorherigen Abschnitt „Konfiguration von Index-Mustern“ anlegen. Wenn Sie es manuell anlegen und danach importieren, werden zwei Index-Muster mit demselben Namen registriert.
 
 Dashboard-Anzeige
 -------------------
 
-1. Wählen Sie im linken Menü „Dashboard".
+1. Wählen Sie im linken Menü „Dashboard“.
 2. Wählen Sie das ``fess_log``-Dashboard.
 3. Die Visualisierungsergebnisse der Suchprotokolle werden angezeigt.
 4. Mit der Zeitbereichsauswahl oben rechts können Sie den anzuzeigenden Zeitraum festlegen.
@@ -122,36 +122,36 @@ Zusätzlich zum mitgelieferten Dashboard können auch eigene Visualisierungen un
 Erstellen einer Visualisierung
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. Wählen Sie im linken Menü „Visualize".
-2. Klicken Sie auf „Create visualization".
+1. Wählen Sie im linken Menü „Visualize“.
+2. Klicken Sie auf „Create visualization“.
 3. Wählen Sie den Visualisierungstyp (Liniendiagramm, Kreisdiagramm, Balkendiagramm usw.).
 4. Wählen Sie das erstellte Index-Muster ``fess_log*``.
 5. Konfigurieren Sie die erforderlichen Metriken und Buckets (Aggregationseinheiten).
-6. Klicken Sie auf „Save", um die Visualisierung zu speichern.
+6. Klicken Sie auf „Save“, um die Visualisierung zu speichern.
 
 Erstellen eines Dashboards
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. Wählen Sie im linken Menü „Dashboard".
-2. Klicken Sie auf „Create dashboard".
-3. Klicken Sie auf „Add", um die erstellten Visualisierungen hinzuzufügen.
-4. Passen Sie das Layout an und klicken Sie auf „Save", um zu speichern.
+1. Wählen Sie im linken Menü „Dashboard“.
+2. Klicken Sie auf „Create dashboard“.
+3. Klicken Sie auf „Add“, um die erstellten Visualisierungen hinzuzufügen.
+4. Passen Sie das Layout an und klicken Sie auf „Save“, um zu speichern.
 
 Zeitzoneneinstellung
 ----------------------
 
 Wenn die Zeitanzeige nicht korrekt ist, konfigurieren Sie die Zeitzone.
 
-1. Wählen Sie im linken Menü „Management" (bei manchen Versionen von OpenSearch Dashboards „Dashboards Management").
-2. Wählen Sie „Advanced Settings".
+1. Wählen Sie im linken Menü „Management“ (bei manchen Versionen von OpenSearch Dashboards „Dashboards Management“).
+2. Wählen Sie „Advanced Settings“.
 3. Suchen Sie nach ``dateFormat:tz``.
 4. Legen Sie die Zeitzone auf einen geeigneten Wert fest (z. B. ``Asia/Tokyo`` oder ``UTC``).
-5. Klicken Sie auf „Save".
+5. Klicken Sie auf „Save“.
 
 Überprüfung der Protokolldaten
 --------------------------------
 
-1. Wählen Sie im linken Menü „Discover".
+1. Wählen Sie im linken Menü „Discover“.
 2. Wählen Sie das Index-Muster ``fess_log*``.
 3. Die Daten der Suchprotokolle werden angezeigt.
 4. Mit der Zeitbereichsauswahl oben rechts können Sie den anzuzeigenden Zeitraum festlegen.
@@ -204,8 +204,8 @@ Die Suchprotokolle von |Fess| (``fess_log.search_log``) enthalten folgende Infor
 
 Mit diesen Feldern können Suchprotokolle aus verschiedenen Perspektiven analysiert werden.
 
-Fehlersuche
--------------
+Fehlerbehebung
+--------------
 
 Wenn Daten nicht angezeigt werden
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

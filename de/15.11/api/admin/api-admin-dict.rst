@@ -75,15 +75,15 @@ Wörterbücher auflisten
 
 Ruft die Liste der verfügbaren Wörterbuchdateien ab.
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/dict
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -109,8 +109,8 @@ Response
       }
     }
 
-Response-Felder
-~~~~~~~~~~~~~~~
+Antwortfelder
+~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -134,7 +134,7 @@ Wörterbucheinträge auflisten
 
 Listet die Einträge im angegebenen Wörterbuch auf.
 
-Request
+Anfrage
 -------
 
 ::
@@ -165,8 +165,8 @@ Parameter
      - Nein
      - Seitennummer (beginnt bei 1, Standard: 1)
 
-Response
---------
+Antwort
+-------
 
 Die Felder der einzelnen Einträge im Array ``settings`` der Antwort unterscheiden sich je nach Wörterbuchtyp (siehe weiter unten „Eintragsfelder je Wörterbuchtyp“).
 
@@ -195,7 +195,7 @@ Wörterbucheintrag abrufen
 
 Ruft einen bestimmten Eintrag im Wörterbuch ab.
 
-Request
+Anfrage
 -------
 
 ::
@@ -222,8 +222,8 @@ Parameter
      - Ja
      - Eintrags-ID (Pfadparameter)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -245,7 +245,7 @@ Wörterbucheintrag erstellen
 
 Erstellt einen neuen Eintrag im Wörterbuch.
 
-Request
+Anfrage
 -------
 
 ::
@@ -253,8 +253,8 @@ Request
     POST /api/admin/dict/{type}/setting/{dictId}
     Content-Type: application/json
 
-Request-Body (Synonym-Beispiel)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Anfrage-Body (Synonym-Beispiel)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: json
 
@@ -263,8 +263,8 @@ Request-Body (Synonym-Beispiel)
       "outputs": "検索\nサーチ\nリサーチ"
     }
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -282,7 +282,7 @@ Wörterbucheintrag aktualisieren
 
 Aktualisiert einen bestehenden Eintrag im Wörterbuch.
 
-Request
+Anfrage
 -------
 
 ::
@@ -290,8 +290,8 @@ Request
     PUT /api/admin/dict/{type}/setting/{dictId}
     Content-Type: application/json
 
-Request-Body (Synonym-Beispiel)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Anfrage-Body (Synonym-Beispiel)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. code-block:: json
 
@@ -301,8 +301,8 @@ Request-Body (Synonym-Beispiel)
       "outputs": "検索\nサーチ\nリサーチ\nsearch"
     }
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -320,7 +320,7 @@ Wörterbucheintrag löschen
 
 Löscht einen Eintrag im Wörterbuch.
 
-Request
+Anfrage
 -------
 
 ::
@@ -347,8 +347,8 @@ Parameter
      - Ja
      - Eintrags-ID (Pfadparameter)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -366,7 +366,7 @@ Wörterbuchdatei hochladen
 
 Lädt die gesamte Wörterbuchdatei hoch und ersetzt sie.
 
-Request
+Anfrage
 -------
 
 ::
@@ -376,8 +376,8 @@ Request
 
 Der Name des Dateifelds unterscheidet sich je Wörterbuchtyp (siehe weiter unten „Eintragsfelder je Wörterbuchtyp“).
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -393,7 +393,7 @@ Wörterbuchdatei herunterladen
 
 Lädt die Wörterbuchdatei herunter.
 
-Request
+Anfrage
 -------
 
 ::
@@ -405,7 +405,7 @@ Die Antwort ist die Binärdatei des Wörterbuchs (``application/octet-stream``).
 Eintragsfelder je Wörterbuchtyp
 ===============================
 
-Die Felder im Request-Body zum Erstellen/Aktualisieren von Wörterbucheinträgen sowie in der Antwort unterscheiden sich je Wörterbuchtyp.
+Die Felder im Anfrage-Body zum Erstellen/Aktualisieren von Wörterbucheinträgen sowie in der Antwort unterscheiden sich je Wörterbuchtyp.
 ``id`` (Eintrags-ID) und ``dict_id`` (Wörterbuch-ID) sind in der Antwort gemeinsam enthalten.
 
 .. list-table::
@@ -494,5 +494,4 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`../../admin/dict-guide` - Wörterbuch Verwaltungsanleitung
-- :doc:`../../admin/synonym-guide` - Synonym Verwaltungsanleitung
+- :doc:`../../admin/dict-guide` - Wörterbuch-Verwaltungsanleitung

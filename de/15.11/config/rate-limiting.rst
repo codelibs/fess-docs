@@ -10,14 +10,14 @@ Diese Funktionen schützen das System vor übermäßigen Anfragen und ermöglich
 
 Rate-Limiting wird in folgenden Szenarien angewendet:
 
-- Alle HTTP-Anfragen einschließlich Such-API und AI-Suchmodus-API (``RateLimitFilter``)
+- Alle HTTP-Anfragen einschließlich Such-API und KI-Suchmodus-API (``RateLimitFilter``)
 - Crawler-Anfragen (Steuerung über Crawl-Konfiguration)
 
-HTTP-Anfrage-Ratenbegrenzung
-============================
+Rate-Limiting für HTTP-Anfragen
+===============================
 
 Sie können die Anzahl der HTTP-Anfragen an |Fess| pro IP-Adresse begrenzen.
-Diese Begrenzung gilt für alle HTTP-Anfragen einschließlich Such-API, AI-Suchmodus-API, Admin-Seiten usw.
+Diese Begrenzung gilt für alle HTTP-Anfragen einschließlich Such-API, KI-Suchmodus-API, Verwaltungsoberfläche usw.
 
 Konfiguration
 -------------
@@ -32,7 +32,7 @@ Konfiguration
     # Maximale Anfragen pro Fenster (Standard: 100)
     rate.limit.requests.per.window=100
 
-    # Fenstergroesse (Millisekunden) (Standard: 60000)
+    # Fenstergröße (Millisekunden) (Standard: 60000)
     rate.limit.window.ms=60000
 
 Verhalten
@@ -45,30 +45,30 @@ Verhalten
 - Pro IP-Adresse beginnt das Fenster mit der ersten Anfrage; nach Ablauf der Fensterperiode wird der Zähler zurückgesetzt (Festes-Fenster-Verfahren)
 - Bei Überschreitung wird die IP für die Dauer von ``rate.limit.block.duration.ms`` blockiert
 
-AI-Suchmodus Rate-Limiting
-======================
+Rate-Limiting im KI-Suchmodus
+=============================
 
-Die AI-Suchmodus-Funktionalität verfügt über Rate-Limiting zur Kontrolle von LLM-API-Kosten und Ressourcenverbrauch.
-Für den AI-Suchmodus gilt zusätzlich zur oben beschriebenen HTTP-Anfrage-Ratenbegrenzung eine eigene, AI-Suchmodus-spezifische Ratenbegrenzung.
+Die KI-Suchmodus-Funktionalität verfügt über Rate-Limiting zur Kontrolle von LLM-API-Kosten und Ressourcenverbrauch.
+Für den KI-Suchmodus gilt zusätzlich zum oben beschriebenen Rate-Limiting für HTTP-Anfragen ein eigenes, KI-Suchmodus-spezifisches Rate-Limiting.
 
-AI-Suchmodus-spezifische Rate-Limiting-Einstellungen finden Sie unter :doc:`rag-chat`.
+KI-Suchmodus-spezifische Rate-Limiting-Einstellungen finden Sie unter :doc:`rag-chat`.
 
 .. note::
-   Das AI-Suchmodus-Rate-Limiting wird separat vom Rate-Limiting des LLM-Anbieters angewendet.
+   Das KI-Suchmodus-Rate-Limiting wird separat vom Rate-Limiting des LLM-Anbieters angewendet.
    Konfigurieren Sie beide Limits entsprechend.
 
-Crawler Rate-Limiting
-=====================
+Rate-Limiting des Crawlers
+==========================
 
 Sie können Anfrage-Intervalle konfigurieren, um zu verhindern, dass der Crawler Zielseiten überlastet.
 
 Web-Crawl-Konfiguration
 -----------------------
 
-Konfigurieren Sie Folgendes im Admin-Panel unter "Crawler" -> "Web":
+Konfigurieren Sie Folgendes in der Verwaltungsoberfläche unter „Crawler“ → „Web“:
 
-- **Anfrage-Intervall**: Wartezeit zwischen Anfragen (Millisekunden)
-- **Thread-Anzahl**: Anzahl paralleler Crawling-Threads
+- **Intervall**: Wartezeit zwischen Anfragen (Millisekunden)
+- **Anzahl der Threads**: Anzahl paralleler Crawler-Threads
 
 Empfohlene Einstellungen:
 
@@ -143,7 +143,7 @@ Visit-time
     User-agent: *
     Visit-time: 02:00-06:00
 
-|Fess| wartet nicht, bis das Zeitfenster beginnt, denn das würde einen Crawl-Thread stundenlang blockieren. Eine URL dieses Origin, die außerhalb des Fensters aus der Warteschlange genommen wird, wird übersprungen wie eine mit ``Disallow:`` verbotene URL: Sie wird je Origin einmal auf INFO protokolliert, nicht wieder in die Warteschlange gestellt (im selben Crawl also nicht später erneut versucht) und nicht als Fehler gezählt. Der Crawl muss daher innerhalb des Fensters beginnen. Eine Start-URL, die vor Beginn des Fensters aus der Warteschlange genommen wird, geht für diesen Crawl verloren, auch wenn der Crawl noch läuft, wenn das Fenster beginnt. Eine fehlerhafte Visit-time-Zeile wird ignoriert, es gibt dann keine Einschränkung.
+|Fess| wartet nicht, bis das Zeitfenster beginnt, denn das würde einen Crawler-Thread stundenlang blockieren. Eine URL dieses Origin, die außerhalb des Fensters aus der Warteschlange genommen wird, wird übersprungen wie eine mit ``Disallow:`` verbotene URL: Sie wird je Origin einmal auf INFO protokolliert, nicht wieder in die Warteschlange gestellt (im selben Crawl also nicht später erneut versucht) und nicht als Fehler gezählt. Der Crawl muss daher innerhalb des Fensters beginnen. Eine Start-URL, die vor Beginn des Fensters aus der Warteschlange genommen wird, geht für diesen Crawl verloren, auch wenn der Crawl noch läuft, wenn das Fenster beginnt. Eine fehlerhafte Visit-time-Zeile wird ignoriert, es gibt dann keine Einschränkung.
 
 Läuft der Crawl-Job einer Website, die Visit-time angibt, nie innerhalb des Fensters, wird die Website nicht gecrawlt und ihre indexierten Dokumente werden nicht aktualisiert. Mit der Standardeinstellung „Alte Dokumente löschen“ (``day.for.cleanup``, 3 Tage) laufen sie etwa 3 Tage nach dem letzten Crawl ab, der sie erreicht hat, genau wie bei einer nicht erreichbaren Website. Planen Sie den Crawl-Job innerhalb des Fensters.
 
@@ -191,7 +191,7 @@ Alle in ``app/WEB-INF/classes/fess_config.properties`` konfigurierbaren Eigensch
      - Maximale Anfragen pro Fenster
      - ``100``
    * - ``rate.limit.window.ms``
-     - Fenstergroesse (Millisekunden)
+     - Fenstergröße (Millisekunden)
      - ``60000``
    * - ``rate.limit.block.duration.ms``
      - IP-Blockierungsdauer bei Überschreitung (Millisekunden)
@@ -288,7 +288,7 @@ Wenn Rate-Limiting angewendet wird, wird es in den Protokollen aufgezeichnet:
 
     <Logger name="org.codelibs.fess.helper.RateLimitHelper" level="INFO"/>
 
-Die Meldung steht auf INFO-Ebene und wird bei der Standard-Protokollstufe (``warn``) daher nicht geschrieben. Fügen Sie den obigen ``Logger`` in ``log4j2.xml`` ein (Speicherort siehe :doc:`admin-logging`) oder setzen Sie ``FESS_LOG_LEVEL`` auf ``info``.
+Die Meldung steht auf INFO-Ebene und wird bei der Standard-Protokollebene (``warn``) daher nicht geschrieben. Fügen Sie den obigen ``Logger`` in ``log4j2.xml`` ein (Speicherort siehe :doc:`admin-logging`) oder setzen Sie ``FESS_LOG_LEVEL`` auf ``info``.
 
 Fehlerbehebung
 ==============
@@ -302,7 +302,7 @@ Legitime Anfragen werden blockiert
 
 1. ``rate.limit.requests.per.window`` erhöhen
 2. Bestimmte IPs zur Whitelist hinzufügen (``rate.limit.whitelist.ips``)
-3. Fenstergroesse (``rate.limit.window.ms``) anpassen
+3. Fenstergröße (``rate.limit.window.ms``) anpassen
 
 Rate-Limiting funktioniert nicht
 --------------------------------
@@ -326,6 +326,6 @@ Wenn die Rate-Limiting-Prüfungen selbst die Leistung beeinträchtigen:
 Referenzinformationen
 =====================
 
-- :doc:`rag-chat` - AI-Suchmodus-Konfiguration
+- :doc:`rag-chat` - KI-Suchmodus-Konfiguration
 - :doc:`../admin/webconfig-guide` - Web-Crawl-Konfigurationsleitfaden
 - :doc:`../api/api-overview` - API-Übersicht

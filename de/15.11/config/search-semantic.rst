@@ -122,8 +122,8 @@ Start registriert wird, **erfordert diese Änderung einen Neustart, um wirksam z
 
    Die ``content_chunker.*``-Schlüssel werden ausschließlich über den Kanal ``system.properties``
    gelesen. Einträge in ``fess_config.properties`` oder ``-Dfess.config.<key>`` werden ignoriert —
-   konfigurieren Sie sie daher stets in ``system.properties``. Der Admin-Bildschirm
-   **Systeminformationen > Konfigurationsinformationen** zeigt lediglich die aktuellen Werte an
+   konfigurieren Sie sie daher stets in ``system.properties``. Der Bildschirm
+   **Systeminformationen > Konfigurationsinformationen** der Verwaltungsoberfläche zeigt lediglich die aktuellen Werte an
    und ist **rein lesend**; ``content_chunker.*`` lässt sich dort nicht setzen.
 
 Einstellungen in system.properties
@@ -152,7 +152,7 @@ Einstellungen in system.properties
    * - ``content_chunker.length.overlap``
      - ``0``
      - Anzahl der Zeichen, die sich zwischen Chunks überlappen. Auch der Wiedereinstiegspunkt
-       wird auf eine Grenze gezogen, und zwar ausschließlich nach vorn, sodass die effektive
+       wird auf eine Grenze gezogen, und zwar ausschließlich zum Textanfang hin, sodass die effektive
        Überlappung zwischen diesem Wert und seinem Doppelten liegt
    * - ``content_chunker.length.boundary.enabled``
      - ``true``
@@ -201,7 +201,7 @@ Einstellungen in system.properties
      - ``20``
      - Anzahl der pro Batch abgerufenen und geschriebenen Dokumente
    * - ``content_chunker.job.max_documents_per_run``
-     - ``-1``\ (unbegrenzt)
+     - ``-1`` (unbegrenzt)
      - Maximale Anzahl der pro Job-Lauf verarbeiteten Dokumente. Jeder Wert von ``0`` oder
        kleiner wird als unbegrenzt behandelt
    * - ``content_chunker.job.retry_failed``
@@ -339,8 +339,8 @@ Diese werden in derselben Datei ``system.properties`` wie oben gesetzt.
 
 .. warning::
 
-   Der Inhalt von ``system.properties`` ist im Admin-Bildschirm **Systeminformationen >
-   Konfigurationsinformationen**, im Bereich **App-Eigenschaften**, einsehbar.
+   Der Inhalt von ``system.properties`` ist im Bildschirm **Systeminformationen >
+   Konfigurationsinformationen** der Verwaltungsoberfläche, im Bereich **App-Eigenschaften**, einsehbar.
    ``content_chunker.embedding.opensearch.password`` wird auf diesem Bildschirm zu ``XXXXXXXX``
    maskiert, ``username`` dagegen unverändert angezeigt. Werte, die Sie über
    ``-Dfess.system.<key>`` angeben, sind dagegen in der Prozessliste (``ps`` usw.) sichtbar —
@@ -365,8 +365,8 @@ Die Anbieter ``openai`` und ``gemini`` werden auf dieselbe Weise
 konfiguriert, unter den Präfixen ``content_chunker.embedding.openai.`` bzw.
 ``content_chunker.embedding.gemini.``. Die vollständige Liste der Einstellungen finden Sie in der
 jeweiligen Plugin-Dokumentation. Der Anbieter ``bedrock`` verwendet das Präfix
-``content_chunker.embedding.bedrock.``, und ``content_chunker.embedding.dimension`` muss eine Größe
-sein, die das konfigurierte Modell erzeugt; siehe :doc:`llm-bedrock`.
+``content_chunker.embedding.bedrock.``, und ``content_chunker.embedding.dimension`` muss eine Dimension
+angeben, die das konfigurierte Modell ausgeben kann; siehe :doc:`llm-bedrock`.
 
 Einrichtungsverfahren (Beispiel mit dem Anbieter opensearch)
 ================================================================
@@ -458,12 +458,12 @@ Dimension und ANN-Methodeneinstellungen — wird **in dem Moment angewendet, in 
 
 .. warning::
 
-   Die Neuindizierung läuft als asynchroner Hintergrundprozess, und die Admin-Oberfläche zeigt
+   Die Neuindizierung läuft als asynchroner Hintergrundprozess, und die Verwaltungsoberfläche zeigt
    keine Erfolgsmeldung an. ``_cat/indices`` zeigt nur, dass der neue Index existiert (Status,
    Dokumentanzahl usw.) — nicht, worauf die Aliase zeigen. Bevor Sie mit dem unten beschriebenen
    Indexer-Job fortfahren, prüfen Sie stattdessen ``_cat/aliases`` und vergewissern Sie sich, dass
-   sowohl ``fess.search`` als auch ``fess.update`` auf den neuen Index zeigen; das |Fess|-Log
-   protokolliert nur bei einem Fehler eine Warnung, sodass ein stilles Log kein Erfolgsnachweis
+   sowohl ``fess.search`` als auch ``fess.update`` auf den neuen Index zeigen; das |Fess|-Protokoll
+   gibt nur bei einem Fehler eine Warnung aus, sodass ein stilles Protokoll kein Erfolgsnachweis
    ist, sondern nur das Fehlen eines bekannten Fehlers anzeigt. Der alte Index (der physische
    Index, auf den der Alias ``fess.search`` zuvor verwies, benannt ``fess.<timestamp>``) wird
    nicht automatisch gelöscht; entfernen Sie ihn manuell, sobald Sie ihn nicht mehr benötigen.
@@ -486,8 +486,8 @@ möchten, legen Sie den Zeitplan auf einen Zeitpunkt nach dem erwarteten Ende de
 .. note::
 
    In einer Multi-Node-Bereitstellung empfehlen wir, diesen Job an genau einen Knoten zu binden.
-   Wird er auf jedem Knoten gleichzeitig ausgeführt, führt dies zwar nicht zu Fehlern in der
-   Korrektheit, aber jeder Knoten verarbeitet und embeddet dieselben Dokumente redundant, was die
+   Wird er auf jedem Knoten gleichzeitig ausgeführt, bleibt die Konsistenz zwar
+   gewahrt, aber jeder Knoten verarbeitet und embeddet dieselben Dokumente redundant, was die
    Last und die Kosten bei Ihrem Embedding-Anbieter um die Anzahl der Knoten vervielfacht.
 
    Die Bindung erfordert **beide** der folgenden Einstellungen — jede für sich allein bindet den
@@ -499,7 +499,7 @@ möchten, legen Sie den Zeitplan auf einen Zeitpunkt nach dem erwarteten Ende de
       ``/etc/fess/fess_config.properties``; oder über
       ``-Dfess.config.scheduler.target.name=<eine Kennung>``) und starten Sie diesen Knoten neu.
       (Der Standardwert ist leer; belassen Sie alle anderen Knoten auf dem Standardwert.)
-   2. Öffnen Sie in der Admin-Oberfläche unter **System > Scheduler** den Job Content Chunk
+   2. Öffnen Sie in der Verwaltungsoberfläche unter **System > Scheduler** den Job Content Chunk
       Vector Indexer und ändern Sie dessen Feld **Ziel** von ``all`` auf dieselbe Kennung, die
       Sie in Schritt 1 gesetzt haben, und speichern Sie.
 
@@ -511,10 +511,10 @@ möchten, legen Sie den Zeitplan auf einen Zeitpunkt nach dem erwarteten Ende de
 
 .. warning::
 
-   Führen Sie **Jetzt starten** nach der Bindung ebenfalls **über die Admin-Oberfläche des
+   Führen Sie **Jetzt starten** nach der Bindung ebenfalls **über die Verwaltungsoberfläche des
    Knotens aus, für den Sie in Schritt 1 die Kennung gesetzt haben**. Drücken Sie **Jetzt
-   starten** auf einem anderen Knoten, meldet der Bildschirm zwar „Job … gestartet.", der Job
-   läuft aber wegen der Abweichung im Feld **Ziel** nicht (im Log dieses Knotens erscheint
+   starten** auf einem anderen Knoten, meldet der Bildschirm zwar „Job … gestartet.“, der Job
+   läuft aber wegen der Abweichung im Feld **Ziel** nicht (im Protokoll dieses Knotens erscheint
    lediglich eine INFO-Zeile ``Ignoring job``).
 
 5. Verarbeitungsstatus prüfen
@@ -678,7 +678,7 @@ Einschränkungen
     unscharfe Suche (``~``) mit mindestens einem Buchstaben oder einer Ziffer wird nicht
     übersprungen: Die Zeichen werden so eingebettet, wie sie eingegeben wurden. Daher läuft die
     semantische Suche auch bei einem natürlichsprachlichen Satz, der mit einem ASCII-Fragezeichen
-    endet (etwa „Was ist ...?"), weiter.
+    endet (etwa „Was ist ...?“), weiter.
   - Das Ausschließen eines Wortes (``-wort``, ``NOT wort``, einschließlich der Ausschlusswörter
     der erweiterten Suche) oder dessen Gewichtung (``wort^2``)
   - Eine Anfrage, deren Bedingungen sich nicht als Filter abtrennen lassen, etwa ein Wort und eine
@@ -703,7 +703,7 @@ Einschränkungen
   automatisch auf reine Schlüsselwortergebnisse zurück (die Suche selbst schlägt dadurch nie
   fehl). Die Ergebnisse werden dann als unvollständig gekennzeichnet, und ``partial`` ist in der
   Antwort der Such-API ``true`` (siehe :doc:`rank-fusion`).
-- Die rollen- und virtual-host-basierte Zugriffskontrolle gilt auch für Ergebnisse der
+- Die Zugriffskontrolle über Rollen und virtuelle Hosts gilt auch für Ergebnisse der
   semantischen Suche.
 
 Integration mit dem KI-Suchmodus
@@ -714,7 +714,7 @@ Antwortgenerierung für Dokumente, deren ``content_chunk_status`` ``done`` ist, 
 zu jedem Chunk und verwendet nur die ``content_chunker.chat.top_k`` relevantesten Chunks
 (Standard: ``3``) als Kontext für das LLM.
 
-Eingebettet wird dabei nicht die Äußerung der Nutzenden selbst, sondern die **vom LLM in der
+Eingebettet wird dabei nicht die Äußerung des Benutzers selbst, sondern die **vom LLM in der
 Phase der Absichtserkennung generierte Suchanfrage** (bei einer erneuten Suche entsprechend die
 neu generierte Anfrage). Wird keine Suchanfrage generiert — etwa wenn um die Zusammenfassung
 eines Dokuments gebeten wird —, findet keine Chunk-Auswahl statt.
@@ -765,7 +765,7 @@ Suchergebnisse und das bestehende Indexverhalten nach dem Upgrade nicht ändern.
 Scheduler-Job **Content Chunk Vector Indexer** wird beim Start automatisch registriert, läuft
 aber, da er standardmäßig deaktiviert ist, nie, und der semantische Sucher wird nie bei Rank
 Fusion registriert. (Der Job wird bei jedem Start registriert; löschen Sie ihn in der
-Admin-Oberfläche, wird er beim nächsten Start im deaktivierten Zustand neu angelegt.)
+Verwaltungsoberfläche, wird er beim nächsten Start im deaktivierten Zustand neu angelegt.)
 
 .. note::
 
@@ -785,16 +785,16 @@ Schritte erforderlich.
    beschrieben auf ``system.properties`` an (die konkreten Schritte bei Verwendung des Anbieters
    opensearch finden Sie oben unter *Einrichtungsverfahren*).
 2. Starten Sie |Fess| neu.
-3. Führen Sie in der Admin-Oberfläche unter **Systeminformationen > Wartung** die
+3. Führen Sie in der Verwaltungsoberfläche unter **Systeminformationen > Wartung** die
    **Neuindizierung** mit aktivierter Option **Aliase ersetzen** aus. Dies läuft im Hintergrund
    ohne Erfolgsmeldung ab. ``_cat/indices`` zeigt nur, dass der neue Index existiert, nicht ob die
    Aliase umgeschaltet wurden — prüfen Sie stattdessen ``_cat/aliases`` und vergewissern Sie sich,
-   dass ``fess.search``/``fess.update`` auf den neuen Index zeigen (das |Fess|-Log warnt nur bei
+   dass ``fess.search``/``fess.update`` auf den neuen Index zeigen (das |Fess|-Protokoll warnt nur bei
    einem Fehler, Stille ist also kein Erfolgsnachweis). Der alte Index wird nicht automatisch
    gelöscht (entfernen Sie ihn manuell, sobald Sie ihn nicht mehr benötigen); bis dahin verdoppelt
    sich in etwa die Index-Festplattennutzung.
 4. Erst nachdem Sie den oben genannten Alias-Wechsel bestätigt haben, aktivieren und starten Sie
-   den Job Content Chunk Vector Indexer unter **System > Scheduler** (ein erneutes Crawlen ist
+   den Job Content Chunk Vector Indexer unter **System > Scheduler** (ein erneutes Crawling ist
    nicht erforderlich: Der Job liest ``content`` aus der ``_source`` des bestehenden Index, um es
    zu chunken und zu embedden).
 
@@ -880,7 +880,7 @@ Reihenfolge vor.
 1. Löschen Sie die bestehenden, alten Vektoren. Bleiben Vektoren in der alten Dimension bei der
    Neuindizierung erhalten, akzeptiert das neue Mapping sie nicht, und die Verarbeitung läuft
    weiter, ohne die betroffenen Dokumente in den neuen Index zu kopieren. Da |Fess| nur den
-   HTTP-Status der Neuindizierung prüft, zeigt die Admin-Oberfläche keinen Fehler an, während
+   HTTP-Status der Neuindizierung prüft, zeigt die Verwaltungsoberfläche keinen Fehler an, während
    Dokumente verloren gehen::
 
        curl -XPOST "http://localhost:9200/fess.search/_update_by_query" \
@@ -914,7 +914,7 @@ Dimension, akzeptiert |Fess| das ohne Fehler oder Warnung. Geprüft wird nur die
 Modell, das die Vektoren erzeugt hat, wird im Index nicht festgehalten. Die gespeicherten
 Vektoren stammen dann vom alten Modell und die Abfragevektoren bei der Suche vom neuen; beide
 liegen in verschiedenen Vektorräumen, sodass die Relevanz der Suchergebnisse zusammenbricht.
-Auch die Verteilung der Kosinus-Ähnlichkeitswerte unterscheidet sich von Modell zu Modell, sodass
+Auch die Verteilung der Kosinusähnlichkeitswerte unterscheidet sich von Modell zu Modell, sodass
 ein auf das alte Modell abgestimmtes ``content_chunker.search.min_score`` für das neue Modell zu
 streng sein kann und die meisten Ergebnisse abschneidet.
 
@@ -931,8 +931,8 @@ Wenn der Index ohne Dimension erstellt wurde
 Wird der Index ``fess.search`` erstellt, während ``content_chunker.embedding.dimension`` nicht
 gesetzt ist, erhält das Mapping von ``content_chunk_vector`` ohne jede Warnung die Dimension
 ``768``, und sie lässt sich danach nicht mehr ändern. Führen Sie dann den Indexer-Job aus, lässt
-sich die Dimension beim Embedding nicht lesen, was ein Fehler ist, sodass die Dokumente ``fail``
-werden.
+sich die Dimension zur Laufzeit des Embeddings nicht lesen, und es kommt zu einem Fehler, sodass die
+Dokumente ``fail`` werden.
 
 - Hat das verwendete Modell die Dimension ``768``, setzen Sie
   ``content_chunker.embedding.dimension=768``. Sie stimmt mit dem Mapping überein, der Index
@@ -981,7 +981,7 @@ mehrere Läufe aufzuteilen. ``jvm.chunk.options`` überschreiben Sie in
 ``/etc/fess/fess_config.properties``); siehe :doc:`setup-memory` zum Umgang mit JVM-Optionen.
 
 Derselbe unbegrenzte Standardwert hat auch Kostenfolgen bei einem nutzungsabhängig abgerechneten
-Embedding-Anbieter (``openai``, ``gemini``, ``bedrock``): Der erste Indexer-Lauf embedded den gesamten
+Embedding-Anbieter (``openai``, ``gemini``, ``bedrock``): Der erste Indexer-Lauf embeddet den gesamten
 vorhandenen Korpus in einem Durchgang und verursacht dafür die gesamten Kosten auf einmal. Setzen
 Sie ``content_chunker.job.max_documents_per_run`` auf einen endlichen Wert, um diese Kosten
 stattdessen auf mehrere Läufe zu verteilen.

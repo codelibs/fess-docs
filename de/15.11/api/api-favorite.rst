@@ -30,13 +30,13 @@ Wenn die Funktion ``user.favorite`` deaktiviert ist, wird ``invalid_request`` (4
 Wenn ``query_id`` nicht mit einem gecachten Ergebnissatz in der Sitzung übereinstimmt, werden ``200`` und ein leeres ``data``-Array zurückgegeben.
 
 Anfrageparameter
-~~~~~~~~~~~~~~~~
+----------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Anfrageparameter
 
    * - ``query_id``
-     - Undurchsichtiger ``query_id`` (query, Pflicht, str), der von der Such-API (``/search``) zurückgegeben wird.
+     - Undurchsichtige ``query_id`` (query, Pflicht, str), die von der Such-API (``/search``) zurückgegeben wird.
 
 Tabelle: Anfrageparameter
 
@@ -71,7 +71,7 @@ Die einzelnen Felder sind wie folgt beschrieben:
 Tabelle: Antwortfelder
 
 Fehlerantwort
-~~~~~~~~~~~~~
+-------------
 
 Details zum Fehlermodell finden Sie unter :doc:`api-overview`. Folgende HTTP-Statuscodes können von diesem Endpunkt zurückgegeben werden:
 
@@ -109,7 +109,7 @@ Anonyme (nicht authentifizierte) Aufrufer können diesen Endpunkt ebenfalls verw
 Wenn die Favoriten-Funktion (``user.favorite``) deaktiviert ist, antwortet der Endpunkt mit ``invalid_request`` (400).
 
 Anfrageparameter
-~~~~~~~~~~~~~~~~
+----------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Anfrageparameter
@@ -150,7 +150,7 @@ Die einzelnen Felder sind wie folgt beschrieben:
 Tabelle: Antwortfelder
 
 Fehlerantwort
-~~~~~~~~~~~~~
+-------------
 
 Details zum Fehlermodell finden Sie unter :doc:`api-overview`. Folgende HTTP-Statuscodes können von diesem Endpunkt zurückgegeben werden:
 
@@ -188,7 +188,7 @@ Außerdem muss der aufrufende Benutzer authentifiziert sein; anonyme Aufrufer er
 ``query_id`` wird verwendet, um zu bestätigen, dass das Zieldokument zu einem aktuellen Suchergebnis gehört. Wenn ``query_id`` mit keinem gecachten Ergebnissatz in der Sitzung übereinstimmt, antwortet der Endpunkt mit ``invalid_request`` (400); wenn ``docId`` nicht in diesem Ergebnissatz enthalten ist, wird ``not_found`` (404) zurückgegeben.
 
 Anfrageparameter
-~~~~~~~~~~~~~~~~
+----------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Anfrageparameter
@@ -199,9 +199,9 @@ Anfrageparameter
 Tabelle: Anfrageparameter
 
 Anfrage-Body
-~~~~~~~~~~~~
+------------
 
-Sendet ein JSON (FavoritePostRequest) mit ``Content-Type: application/json`` (Zeichensatz UTF-8) und den folgenden Feldern. Die maximale Größe des Anfrage-Bodys beträgt 1 KiB (1024 Byte); wird diese überschritten, wird ``payload_too_large`` (413) zurückgegeben.
+Senden Sie ein JSON (FavoritePostRequest) mit ``Content-Type: application/json`` (Zeichensatz UTF-8) und den folgenden Feldern. Die maximale Größe des Anfrage-Bodys beträgt 1 KiB (1024 Byte); wird diese überschritten, wird ``payload_too_large`` (413) zurückgegeben.
 
 ::
 
@@ -213,7 +213,7 @@ Sendet ein JSON (FavoritePostRequest) mit ``Content-Type: application/json`` (Ze
 .. list-table:: Anfrage-Body
 
    * - ``query_id``
-     - Undurchsichtiger ``query_id`` (str, Pflicht), der von der Such-API (``/search``) zurückgegeben wird.
+     - Undurchsichtige ``query_id`` (str, Pflicht), die von der Such-API (``/search``) zurückgegeben wird.
 
 Tabelle: Anfrage-Body
 
@@ -253,7 +253,7 @@ Die einzelnen Felder sind wie folgt beschrieben. Das obige Beispiel gilt für ei
 Tabelle: Antwortfelder
 
 Fehlerantwort
-~~~~~~~~~~~~~
+-------------
 
 Details zum Fehlermodell finden Sie unter :doc:`api-overview`. Folgende HTTP-Statuscodes können von diesem Endpunkt zurückgegeben werden:
 
@@ -273,7 +273,7 @@ Details zum Fehlermodell finden Sie unter :doc:`api-overview`. Folgende HTTP-Sta
    * - 405 Method Not Allowed
      - Wenn die HTTP-Methode nicht erlaubt ist.
    * - 413 Payload Too Large
-     - Wenn der Request-Body die Größenbegrenzung überschreitet.
+     - Wenn der Anfrage-Body die Größenbegrenzung überschreitet.
    * - 415 Unsupported Media Type
      - Wenn ein nicht unterstützter ``Content-Type`` angegeben wurde.
    * - 500 Internal Server Error

@@ -40,7 +40,7 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie es über die Administrationsoberfläche unter "System" -> "Plugin":
+Installieren Sie es über die Verwaltungsoberfläche unter „System“ -> „Plugin“:
 
 1. Laden Sie ``fess-ds-sharepoint-X.X.X.jar`` herunter
 2. Platzieren Sie es unter ``$FESS_HOME/app/WEB-INF/lib`` (oder
@@ -52,8 +52,8 @@ Details finden Sie unter :doc:`../../admin/plugin-guide`.
 Konfiguration
 =============
 
-Konfigurieren Sie diesen Konnektor über die Administrationsoberfläche unter "Crawler" ->
-"Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie diesen Konnektor über die Verwaltungsoberfläche unter „Crawler“ ->
+„Datenspeicher“ -> „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -258,8 +258,9 @@ Es darf **genau eines** von ``auth.kerberos.principal``, ``auth.ntlm.user`` und
      - Beschreibung
    * - ``include_pattern``
      - Nein
-     - Regex, dem der Wert eines Elements entsprechen muss, damit es gecrawlt wird. Welcher
-       Wert das genau ist, siehe Hinweis unter dieser Tabelle
+     - Regex, dem der Wert eines Elements entsprechen muss, damit es gecrawlt wird. Verglichen
+       wird der serverrelative Pfad der Datei oder des Listenelement-Anhangs (bei einem
+       Listenelement ``FileRef``), nicht die in den Suchergebnissen angezeigte URL
    * - ``exclude_pattern``
      - Nein
      - Regex, das ein übereinstimmendes Element vom Crawling ausschließt
@@ -426,7 +427,7 @@ Verfügbare Felder
    tatsächliche Bytegröße aus den jeweiligen Datei-Metadaten der Dienste ist. Vergleichen Sie
    ``content_length`` dieses Konnektors nicht mit jenen Werten.
 
-**Dynamische Schlüssel: ``val_*``**
+**Dynamische Schlüssel:** ``val_*``
 
 Jeder Schlüssel der ``FieldValuesAsText`` eines Listenelements (die rohe Feldwert-Map, die
 SharePoint für dieses Element zurückgibt, einschließlich OData-Metadatenschlüsseln wie
@@ -447,7 +448,7 @@ werden darf**. Werden mehr als eines von ``auth.kerberos.principal``, ``auth.ntl
 Validierungsfehler fehl, bevor überhaupt eine Anfrage gestellt wird. Das ist beabsichtigt: Beim
 HTTP-Client wird nur ein einziges Credential registriert, und der Scope, unter dem es registriert
 wird, passt ebenso gut auf eine ``Negotiate``-Challenge wie auf eine ``NTLM``-Challenge. Würde
-man mehr als eines konfigurieren, kämen andernfalls 401-Fehler zustande, die im Log durch nichts
+man mehr als eines konfigurieren, kämen andernfalls 401-Fehler zustande, die im Protokoll durch nichts
 erklärt werden.
 
 NTLM
@@ -483,7 +484,7 @@ ausschließend zu NTLM und OAuth. Alles außerhalb dieses Rahmens wird nicht unt
     auth.kerberos.krb5_conf={Pfad zu einer krb5.conf. Wird nur angewendet, wenn java.security.krb5.conf noch nicht gesetzt ist.}
     auth.kerberos.debug={true oder false. Debug-Ausgabe von Krb5LoginModule. Standard ist false.}
 
-- **``krb5.conf`` gehört in ``jvm.crawler.options``**, etwa als
+- ``krb5.conf`` **gehört in** ``jvm.crawler.options``, etwa als
   ``-Djava.security.krb5.conf=/path/to/krb5.conf``. Das Crawling von Datenspeichern läuft im
   **Kindprozess** des Crawlers, daher hat es keine Wirkung, diese Einstellung irgendwo zu setzen,
   das nur die Webapp betrifft, und ein Neustart der Webapp übernimmt eine Änderung nicht – der
@@ -492,37 +493,37 @@ ausschließend zu NTLM und OAuth. Alles außerhalb dieses Rahmens wird nicht unt
   einen bereits gesetzten Wert**, da die Eigenschaft JVM-global ist und eine einzelne
   Crawler-JVM innerhalb eines Crawl-Jobs jede Datenspeicher-Konfiguration ausführt. Wenn sie das
   Überschreiben verweigert, protokolliert sie eine Warnung, die beide Pfade nennt.
-- **Setzen Sie ``udp_preference_limit = 1`` im Abschnitt ``[libdefaults]`` von ``krb5.conf``.**
+- **Setzen Sie** ``udp_preference_limit = 1`` **im Abschnitt** ``[libdefaults]`` **von** ``krb5.conf``.
   Ohne diese Einstellung versucht das JDK zuerst UDP, und wenn der KDC nicht antwortet (nicht
   erreichbar, eine Firewall verwirft UDP 88, oder die Antwort ist größer als die
   Datagrammgröße), wiederholt es dreimal je dreißig Sekunden, bevor es auf TCP zurückfällt. Ein
   Crawl, der pro Authentifizierung etwa anderthalb Minuten lang hängen zu bleiben scheint, ohne
-  dass etwas im Log steht, hat meist diese Ursache.
-- **Schreiben Sie den Principal immer als ``user@REALM``.** ``default_realm`` ist JVM-global,
+  dass etwas im Protokoll steht, hat meist diese Ursache.
+- **Schreiben Sie den Principal immer als** ``user@REALM``. ``default_realm`` ist JVM-global,
   und mehrere SharePoint-Farmen in unterschiedlichen Realms müssen sich unter Umständen eine
   ``krb5.conf`` teilen, sodass ein bloßes ``user`` gegen den Realm aufgelöst wird, den diese
   Datei zufällig nennt.
-- **``auth.kerberos.use_canonical_hostname`` ist standardmäßig ``false``** – bewusst abweichend
+- ``auth.kerberos.use_canonical_hostname`` **ist standardmäßig** ``false`` – bewusst abweichend
   vom eigenen Standardwert von Apache HttpClient. Ist es aktiviert, wird der Zielhost vor dem
   Erstellen des Service Principal Name einer Reverse-DNS-Auflösung unterzogen, was bei
   alternativen Access Mappings oder hinter einem Load Balancer einen Namen erzeugen kann, für
   den kein SPN registriert ist – und der daraus resultierende Fehler lässt in keiner Weise auf
   DNS als Ursache schließen. Aktivieren Sie es nur, wenn der SPN wirklich gegen den kanonischen
   Namen registriert ist.
-- **IIS Extended Protection mit ``tokenChecking=Require`` kann nicht funktionieren.** Weder
+- **IIS Extended Protection mit** ``tokenChecking=Require`` **kann nicht funktionieren.** Weder
   Apache HttpClient 4.5 noch 5.x unterstützt Channel Binding. IIS setzt diesen Wert
   standardmäßig auf ``None``, sodass dies meist nicht zutrifft; trifft es doch zu, gibt es keine
   Umgehungsmöglichkeit.
 - **Das Ticket wird nur einmal beim Erstellen des HTTP-Clients für den Crawl abgerufen und
   danach nie erneuert.** Ein Crawl, der länger läuft als die Gültigkeitsdauer des Tickets,
   beginnt mittendrin, bei der Authentifizierung zu scheitern.
-- **``auth.kerberos.password`` wird, genau wie ``auth.ntlm.password``, im Klartext gespeichert
+- ``auth.kerberos.password`` **wird, genau wie** ``auth.ntlm.password``\ **, im Klartext gespeichert
   und angezeigt.** Fess besitzt keinen Maskierungsmechanismus für Parameter von
   Datenspeicher-Handlern; der Bearbeitungsbildschirm der Datenspeicher-Konfiguration stellt sie
   als einfaches Textfeld im Klartext dar. Bevorzugen Sie ``auth.kerberos.keytab`` und vergeben
   Sie für die Keytab-Datei restriktive Zugriffsrechte.
 - ``auth.kerberos.debug=true`` bewirkt, dass ``Krb5LoginModule`` in die Standardausgabe des
-  Crawler-Prozesses schreibt, nicht in das Fess-Log.
+  Crawler-Prozesses schreibt, nicht in das Fess-Protokoll.
 
 OAuth (ACS)
 -----------
@@ -536,7 +537,7 @@ OAuth (ACS)
 
 Durch das Setzen von ``auth.oauth.client_id`` wird ein Client-Credentials-Flow
 (anwendungsspezifisch) gegen den Windows Azure Access Control Service aktiviert,
-``https://accounts.accesscontrol.windows.net/{realm}/tokens/OAuth/2``. Das Access Token wird
+``https://accounts.accesscontrol.windows.net/{realm}/tokens/OAuth/2``. Das Zugriffstoken wird
 einmal beim Erstellen des HTTP-Clients für den Crawl abgerufen, bei jeder Anfrage als
 ``Bearer``-``Authorization``-Header angewendet und bei einem 401 einmal erneuert und erneut
 versucht. **Microsoft hat ACS als veraltet eingestuft und dessen Abschaltung angekündigt**;
@@ -544,12 +545,12 @@ dieser Konnektor protokolliert bei jedem OAuth-konfigurierten Crawl eine entspre
 Ein Entra-ID-App-Registrierungsflow (per Zertifikat oder Client-Secret) ist hier nicht
 implementiert – nur die veraltete anwendungsspezifische ACS-Authentifizierung.
 
-Bevor OAuth verdrahtet wird, wird nur geprüft, ob ``auth.oauth.client_id`` vorhanden ist;
+Ob OAuth aktiviert wird, richtet sich allein danach, ob ``auth.oauth.client_id`` vorhanden ist;
 ``client_secret``, ``tenant`` und ``realm`` werden bedingungslos gelesen und können, wenn sie
 weggelassen werden, stillschweigend leer bleiben – das lässt den Tokenerwerb scheitern, ohne
 dass eine eigene Validierungsmeldung erscheint.
 
-**``sp.version=2013`` und OAuth haben noch nie zusammen funktioniert.** Jeder API-Aufruf, den
+``sp.version=2013`` **und OAuth haben noch nie zusammen funktioniert.** Jeder API-Aufruf, den
 dieser Konnektor für SharePoint 2013 ausführt, läuft über den XML/Atom-Client, und kein
 Codepfad in diesem Client hängt einer Anfrage ein OAuth-Token an – sind also beide gesetzt, wird
 jede Anfrage unauthentifiziert gesendet. Der Crawl protokolliert eine Warnung mit genau diesem
@@ -576,7 +577,7 @@ SharePoint-Gruppen expandiert und auf Fess-Suchrollen abgebildet:
   AD-Kontoanteil vor dem ``@`` in diesem Claim –, sodass für denselben Benutzer sowohl eine
   Rolle im Entra-ID-Stil als auch eine im AD-Stil hinzugefügt wird. Eine Sicherheitsgruppe, die
   als Azure-Gruppe erkannt wird (anhand eines von mehreren Claim-Stil-Präfixen, darunter die
-  spezielle "Alle"-Gruppe ``spo-grid-all-users``), wird auf dieselbe Weise in beiden Formen
+  spezielle „Alle“-Gruppe ``spo-grid-all-users``), wird auf dieselbe Weise in beiden Formen
   abgebildet.
 - Bei einer **SharePoint-Gruppe** wird deren eigene Mitgliedschaft (Benutzer,
   Sicherheitsgruppen, verschachtelte Gruppen) rekursiv expandiert, wobei eine Schutzmaßnahme
@@ -585,7 +586,7 @@ SharePoint-Gruppen expandiert und auf Fess-Suchrollen abgebildet:
 
 ``default_permissions`` (kommagetrennt) wird **nach** all dem Vorstehenden eingemischt und gilt
 selbst dann, wenn SharePoint für das Element überhaupt keine Rolle zurückgegeben hat – der Fall,
-den sowohl ``role.skip=true`` als auch "SharePoint hat nichts zurückgegeben" erzeugen. Die
+den sowohl ``role.skip=true`` als auch „SharePoint hat nichts zurückgegeben“ erzeugen. Die
 endgültige Rollenliste ist die – dedupliziert – Vereinigung aus der statischen
 Permission-Einstellung der Datenspeicher-Konfiguration, den von SharePoint abgeleiteten Rollen
 (sofern nicht übersprungen) und ``default_permissions``.
@@ -627,8 +628,8 @@ bei ``site.crawl_subsites=true`` ein Wert unter ``1`` gesetzt, schaltet das die 
 ab – es wird dann überhaupt keine Subsite gecrawlt – und dies wird beim Start des Crawls als
 Warnung protokolliert.
 
-Das Aktivieren des Subsite-Crawlings **vervielfacht die Gesamtdauer des Crawls** ungefähr um die
-Anzahl der gefundenen Subsites (begrenzt durch ``site.max_depth``): Jede Subsite erhält ihre
+Das Aktivieren des Subsite-Crawlings **verlängert die Gesamtdauer des Crawls** ungefähr
+proportional zur Anzahl der gefundenen Subsites (begrenzt durch ``site.max_depth``): Jede Subsite erhält ihre
 eigene vollständige Ordner- und Listenauflistung sowie, falls die Tiefenbegrenzung noch nicht
 erreicht ist, ihren eigenen ``webinfos``-Aufruf – zusätzlich zu allem, was der Crawl der
 Root-Site ohnehin schon leistet.
@@ -641,7 +642,7 @@ Paralleles Crawling und Last
 
 ``number_of_threads`` (Standard ``1``) gibt an, wie viele Crawl-Ziele gleichzeitig bearbeitet
 werden. Beim Standardwert läuft der Crawl exakt wie bisher: Jedes Ziel wird auf dem
-Crawling-Thread gecrawlt, und **es wird überhaupt kein Thread-Pool erstellt**.
+Crawler-Thread gecrawlt, und **es wird überhaupt kein Thread-Pool erstellt**.
 
 Der Wert wird auf **das Doppelte der Prozessoranzahl** der Maschine gedeckelt, auf der Fess
 läuft, damit eine Datenspeicher-Konfiguration nicht mehr Parallelität anfordern kann, als der
@@ -656,7 +657,7 @@ standardmäßig nur 2 Verbindungen pro Route, und ein gesamter Crawl gilt als ei
 Ohne diese Anhebung würde jeder Thread ab dem dritten seine Zeit damit verbringen, auf eine
 Verbindung zu warten, statt Anfragen zu stellen.
 
-**``readInterval`` taktet die Übergabe der Dokumente weiterhin mit einem Dokument pro Intervall,
+``readInterval`` **taktet die Übergabe der Dokumente weiterhin mit einem Dokument pro Intervall,
 unabhängig davon, worauf es gesetzt ist.** Threads machen das Auffinden und Abrufen beim Crawl
 schneller; sie machen nicht, dass Dokumente schneller beim Indexer ankommen. Das ist
 beabsichtigt: Das vom Betreiber konfigurierte Intervall durch die Thread-Anzahl zu teilen, würde
@@ -681,11 +682,11 @@ Zwei Dinge setzen dem tatsächlichen Nutzen zusätzlicher Threads eine Obergrenz
   würde, dass die von dieser Gruppe geschützten Elemente ohne jede ihrer Berechtigungen
   indexiert werden. Sobald eine Gruppe im Cache liegt, ist jeder spätere Zugriff darauf eine
   billige Abfrage; es handelt sich also um **Cold-Cache-Kosten**: Der Crawl einer Site mit vielen
-  unterschiedlichen Gruppen verbringt seine ersten Minuten näher an einem einzelnen Thread als
+  unterschiedlichen Gruppen verbringt seine Anfangsphase näher an einem einzelnen Thread als
   an ``n`` Threads, während eine Site, deren Elemente sich eine Handvoll Gruppen teilen, davon
   kaum etwas merkt. ``role.skip=true``, das überhaupt keine Berechtigungen liest, vermeidet
   diese Kosten vollständig.
-- Die Discovery erfolgt pro Site sequenziell: Die Ordner- und Listenauflistung einer Site bilden
+- Die Ermittlung der Inhalte erfolgt pro Site sequenziell: Die Ordner- und Listenauflistung einer Site bilden
   ein einziges Crawl-Ziel, sodass es für Threads nichts zu verteilen gibt, bis dieses Ziel
   abgeschlossen ist und seine Funde in die Warteschlange eingereiht hat.
 
@@ -693,13 +694,14 @@ Zwei Dinge setzen dem tatsächlichen Nutzen zusätzlicher Threads eine Obergrenz
 jedoch mit einer vor jedem erneuten Versuch wachsenden Wartezeit: 2 Sekunden, dann 4, dann 8,
 verdoppelnd bis zu einer Obergrenze von 30 Sekunden, jeweils zufällig auf 70–129 % dieses Werts
 variiert. Ein Crawl-Ziel, das weiterhin 503 zurückgibt, zahlt diese Wartezeit vor jedem
-tatsächlich stattfindenden erneuten Versuch, aber nicht nach dem letzten.
+tatsächlich stattfindenden erneuten Versuch, aber nicht nach dem letzten – ein Ziel, das
+ohnehin aufgegeben wird, sobald ``retry_limit`` erreicht ist, wird so nicht unnötig verzögert.
 
 **Jede Antwort** – ob erfolgreich oder nicht, einschließlich einer Seite einer Auflistung, die
 der Crawl gleich verwerfen wird – wird auf den Response-Header ``X-SharePointHealthScore``
 (0 = im Leerlauf bis 10 = sehr ausgelastet) untersucht. Ein Wert von 9 oder darüber lässt den
-Crawl warten, bevor irgendetwas anderes geschieht: Bei Score 9 wird etwa 2 Sekunden gewartet, bei
-Score 10 etwa 4 Sekunden, und so weiter, wobei sich der Wert für jeden Punkt über 9 verdoppelt.
+Crawl warten, bevor irgendetwas anderes geschieht: Bei Score 9 wird etwa 2 Sekunden gewartet (genauso
+lange wie beim ersten 503-Wiederholungsversuch oben), bei Score 10 etwa 4 Sekunden, und so weiter, wobei sich der Wert für jeden Punkt über 9 verdoppelt.
 **Das summiert sich über den gesamten Crawl hinweg auf, ohne eine Obergrenze für die Summe**:
 Eine Farm, die unter anhaltender Last bei Health Score 9 verharrt, fügt zu *jeder einzelnen
 Anfrage* dieses Konnektors rund 2 Sekunden hinzu – einschließlich jeder Seite jeder Ordner- und
@@ -762,8 +764,8 @@ Skript:
     content_length=content.length()
     last_modified=last_modified
 
-Crawlen einer ``/teams/``-Site
-------------------------------
+Crawling einer ``/teams/``-Site
+-------------------------------
 
 Mit ``site.path`` können Sie direkt auf eine Dokumentbibliothek einer Site unter einem anderen
 verwalteten Pfad als ``/sites/`` verweisen.
@@ -821,18 +823,18 @@ Einschränkungen
 ===============
 
 - **Keinerlei inkrementelles oder Delta-Crawling.** Es gibt in diesem Konnektor nirgends ein
-  Change-Token, eine Delta-Query oder eine Filterung nach "zuletzt geändert seit" – jeder
+  Change-Token, eine Delta-Query oder eine Filterung nach „zuletzt geändert seit“ – jeder
   Durchlauf listet vollständig jede Liste, jeden Ordner und jede Datei auf, die er erreichen
   soll. ``delete_old_docs`` steuert lediglich, ob Dokumente, die der aktuelle vollständige Crawl
   nicht erneut gesehen hat, im Nachhinein gelöscht werden; das ist nachträgliches Aufräumen,
   kein inkrementelles Abrufen.
-- **``%`` und ``#`` in Datei-/Ordnernamen** werden auf dem Standard-Codepfad (nicht ``2013``)
+- ``%`` **und** ``#`` **in Datei-/Ordnernamen** werden auf dem Standard-Codepfad (nicht ``2013``)
   unterstützt. Nur SharePoint Server 2019 und die Subscription Edition lassen diese beiden
   Zeichen in einem Namen überhaupt zu; 2016 lehnt sie ausdrücklich weiterhin ab, und 2013
   ebenso. Der Standard-Codepfad erreicht eine solche Datei über die
   ``...ByServerRelativePath(decodedUrl=...)``-Endpunkte, die den dekodierten Pfad
   entgegennehmen, und der Crawl maskiert beide Zeichen zusätzlich in dem Link, unter dem er die
-  Datei indexiert. **Mit ``sp.version=2013`` lässt sich eine solche Datei nicht erreichen**, da
+  Datei indexiert. **Mit** ``sp.version=2013`` **lässt sich eine solche Datei nicht erreichen**, da
   dieser Pfad die älteren ``...ByServerRelativeUrl(...)``-Endpunkte verwendet, die ihr Argument
   als bereits kodierte URL lesen. Das ist eine bewusste Einschränkung und keine Lücke: Eine
   SharePoint-2013-Farm kann einen solchen Namen gar nicht enthalten. Relevant wird es nur, wenn
@@ -842,7 +844,7 @@ Einschränkungen
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2019>`__
   und `File names - expanded support for special characters
   <https://learn.microsoft.com/en-us/sharepoint/what-s-new/new-and-improved-features-in-sharepoint-server-2016>`__.
-- **IIS Extended Protection mit ``tokenChecking=Require`` kann nicht unterstützt werden.** Weder
+- **IIS Extended Protection mit** ``tokenChecking=Require`` **kann nicht unterstützt werden.** Weder
   Apache HttpClient 4.5 noch 5.x implementiert Channel Binding, worauf Extended Protection bei
   ``Require`` angewiesen ist. IIS setzt diese Einstellung standardmäßig auf ``None``, sodass die
   meisten Farmen nicht betroffen sind; für eine Farm, bei der ``Require`` gesetzt ist, gibt es
@@ -853,11 +855,11 @@ Einschränkungen
   Bearbeitungsbildschirm der Datenspeicher-Konfiguration stellt sie als einfaches Textfeld im
   Klartext dar. Bevorzugen Sie, wo Kerberos verfügbar ist, ``auth.kerberos.keytab`` gegenüber
   ``auth.kerberos.password``, und vergeben Sie für die Keytab-Datei restriktive Zugriffsrechte.
-- **``sp.version=2013`` und OAuth haben noch nie zusammen funktioniert.** Jeder API-Aufruf für
+- ``sp.version=2013`` **und OAuth haben noch nie zusammen funktioniert.** Jeder API-Aufruf für
   SharePoint 2013 läuft über den XML/Atom-Client, und kein Codepfad in diesem Client hängt einer
   Anfrage ein OAuth-Token an, sodass bei beiden gesetzten Werten jede Anfrage unauthentifiziert
   gesendet wird. Verwenden Sie für SharePoint 2013 ``auth.ntlm.*``.
-- **Verwaltete Pfade außer ``/sites/`` und dem über ``site.path`` gesetzten werden weiterhin
+- **Verwaltete Pfade außer** ``/sites/`` **und dem über** ``site.path`` **gesetzten werden weiterhin
   nicht von selbst entdeckt.** ``site.crawl_subsites`` steigt nur ausgehend von der
   konfigurierten Root-Site rekursiv ab, und ``site.path`` erreicht genau den einen von Ihnen
   gesetzten verwalteten Pfad, nicht jeden verwalteten Pfad auf der Farm.
@@ -868,7 +870,7 @@ Fehlerbehebung
 Authentifizierung schlägt lautlos fehl
 --------------------------------------
 
-**Symptom**: Anfragen liefern 401 (oder Ähnliches) zurück, ohne dass das Log einen klaren Grund
+**Symptom**: Anfragen liefern 401 (oder Ähnliches) zurück, ohne dass das Protokoll einen klaren Grund
 dafür nennt
 
 **Zu überprüfen**:
@@ -883,7 +885,7 @@ dafür nennt
 3. Stellen Sie bei Kerberos sicher, dass ``udp_preference_limit = 1`` im Abschnitt
    ``[libdefaults]`` von ``krb5.conf`` gesetzt ist. Ohne diese Einstellung kann ein nicht
    antwortender KDC dazu führen, dass jede Authentifizierung etwa 90 Sekunden lang hängen
-   bleibt (drei UDP-Wiederholungen zu je 30 Sekunden), ohne dass etwas im Log steht
+   bleibt (drei UDP-Wiederholungen zu je 30 Sekunden), ohne dass etwas im Protokoll steht
 4. Stellen Sie sicher, dass der Principal als ``user@REALM`` geschrieben ist – ein bloßes
    ``user`` wird gegen den ``default_realm`` aufgelöst, den die gemeinsam genutzte
    ``krb5.conf`` zufällig nennt
@@ -925,7 +927,7 @@ Es wird nichts indexiert
 
 **Zu überprüfen**:
 
-1. Prüfen Sie das Crawler-Log auf Fehler oder Warnungen (setzen Sie ``org.codelibs.fess.ds`` in
+1. Prüfen Sie das Crawler-Protokoll auf Fehler oder Warnungen (setzen Sie ``org.codelibs.fess.ds`` in
    ``app/WEB-INF/env/crawler/resources/log4j2.xml`` auf ``DEBUG``)
 2. Prüfen Sie ``url``, ``site.name`` (bzw. ``site.path``) und ``site.list_name`` auf Tippfehler –
    denken Sie daran, dass ``site.name`` nicht mehr benötigt wird, sobald ``site.path`` gesetzt
@@ -939,7 +941,7 @@ Es wird nichts indexiert
    gegen die in den Suchergebnissen angezeigte URL. Prüfen Sie, ob ein Muster versehentlich für
    eine vollständige URL geschrieben wurde
 5. Prüfen Sie, ob ``supported_mimetypes`` oder ``max_content_length`` die erwarteten Dateien
-   ausschließt
+   ausschließen
 6. Prüfen Sie, ob ``site.exclude_list`` oder ``site.exclude_folder`` das Ziel unbeabsichtigt
    ausschließt
 

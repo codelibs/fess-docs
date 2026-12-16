@@ -35,7 +35,7 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugins" oder führen Sie ``bin/fess-setup install plugin fess-ds-notion`` aus
+Installieren Sie über die Verwaltungsoberfläche unter „System“ -> „Plugin“ oder führen Sie ``bin/fess-setup install plugin fess-ds-notion`` aus
 und starten Sie |Fess| neu.
 Weitere Details finden Sie unter :doc:`../../admin/plugin-guide`.
 
@@ -57,7 +57,7 @@ Einrichtung der Notion-Integration
         - Lesen von Seiten, Blöcken, Datenbanken und Datenbankzeilen. Ohne sie schlägt jede Anfrage mit ``401 unauthorized`` fehl und der Crawl wird sofort abgebrochen
       * - Read comments
         - Nur bei ``include_comments=true`` (Standard)
-        - Abrufen der Seitenkommentare. Fehlt die Fähigkeit, wird einmal eine Warnung protokolliert und das Crawlen von Kommentaren für den Rest dieses Crawls deaktiviert; der Crawl selbst schlägt nicht fehl
+        - Abrufen der Seitenkommentare. Fehlt die Fähigkeit, wird einmal eine Warnung protokolliert und das Crawling von Kommentaren für den Rest dieses Crawls deaktiviert; der Crawl selbst schlägt nicht fehl
       * - Read user information
         - Optional
         - Auflösen von Benutzer-IDs (``created_by``, ``last_edited_by`` und ``people``-Eigenschaften) in Anzeigenamen. Ohne sie wird statt des Namens die Benutzer-ID indexiert
@@ -68,7 +68,7 @@ Einrichtung der Notion-Integration
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ -> „Datenspeicher“ -> „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -145,7 +145,7 @@ Parameterliste
 
 .. note::
 
-   Bei einem numerischen Parameter fällt ein leerer oder nicht numerischer Wert mit einer Warnung im Log auf den Standardwert zurück.
+   Bei einem numerischen Parameter fällt ein leerer oder nicht numerischer Wert mit einer Warnung im Protokoll auf den Standardwert zurück.
    Dasselbe gilt für ein negatives ``request_interval`` oder ``max_retry_count`` (``0`` ist für beide gültig) und für einen
    ``true``/``false``-Parameter, der auf einen anderen Wert gesetzt wurde.
 
@@ -234,7 +234,7 @@ Fehlerbehandlung
 - Der Crawl wird nur bei HTTP ``401`` (das Token kann sich nicht authentifizieren) oder bei einer ``429``-Antwort mit ``public_api_request_blocked`` (das Ratenlimit von Notion blockiert die Integration) abgebrochen.
   Der Crawl wird auch abgebrochen, wenn die Suche von Notion fehlschlägt, während weder ``root_page_ids`` noch ``database_ids`` gesetzt ist, da es keinen Ausgangspunkt gibt.
 - Jeder andere Fehler wird pro Dokument behandelt: ein ``404`` oder ``403`` für eine Seite, Datenbank, einen Kommentar-Thread oder Block oder das Erschöpfen von ``max_retry_count`` bei einer Anfrage wird protokolliert und übersprungen, der Crawl läuft weiter.
-- Jeder Fehler pro Dokument wird unter "Crawler" -> "Fehler-URLs" mit der URL dieses Dokuments aufgezeichnet (die Notion-URL einer Seite, ``<Seiten-URL>#<Block-ID>`` bei einem Anhang).
+- Jeder Fehler pro Dokument wird unter „Systeminformationen“ -> „Fehler-URL“ mit der URL dieses Dokuments aufgezeichnet (die Notion-URL einer Seite, ``<Seiten-URL>#<Block-ID>`` bei einem Anhang).
   Die signierte Download-URL eines Anhangs wird weder aufgezeichnet noch protokolliert.
 - Mit ``keep_expires_docs=false`` in den Parametern werden Dokumente des Datenspeichers, die in einem Crawl nicht erneut indexiert wurden, am Ende des Crawls gelöscht; das gilt auch für einen abgebrochenen Crawl.
   Standardmäßig tragen die Dokumente ein Ablaufdatum und bleiben bis zu dessen Ablauf im Index.
@@ -308,7 +308,7 @@ Seiten fehlen im Index
 1. Prüfen Sie, ob die Integration für die Seite oder Datenbank freigegeben wurde
 2. Wenn Sie sich auf die automatische Ermittlung verlassen, setzen Sie ``root_page_ids`` oder ``database_ids`` explizit, da die Suche von Notion nicht garantiert vollständig ist
 3. Prüfen Sie ``include_pattern`` und ``exclude_pattern``
-4. Prüfen Sie unter "Crawler" -> "Fehler-URLs" auf Dokumente, die einzeln fehlgeschlagen sind
+4. Prüfen Sie unter „Systeminformationen“ -> „Fehler-URL“ auf Dokumente, die einzeln fehlgeschlagen sind
 
 Kommentare werden nicht indexiert
 ---------------------------------

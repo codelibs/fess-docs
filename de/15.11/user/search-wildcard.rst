@@ -7,27 +7,27 @@ Sie können Wildcards für ein oder mehrere Zeichen innerhalb von Suchbegriffen 
 Verwendung
 -----------
 
-Um ein Ein-Zeichen-Wildcard zu verwenden, nutzen Sie ? wie folgt:
+Um eine Ein-Zeichen-Wildcard zu verwenden, nutzen Sie ? wie folgt:
 
 ::
 
     te?t
 
-In diesem Fall wird es als Ein-Zeichen-Wildcard behandelt, z. B. text oder test.
+In diesem Fall passt es auf Wörter wie text oder test, bei denen an der Stelle von ? ein beliebiges einzelnes Zeichen steht.
 
-Um ein Mehrzeichen-Wildcard zu verwenden, nutzen Sie \* wie folgt:
+Um eine Mehrzeichen-Wildcard zu verwenden, nutzen Sie \* wie folgt:
 
 ::
 
     test*
 
-In diesem Fall wird es als Mehrzeichen-Wildcard behandelt, z. B. test, tests oder tester. Außerdem
+In diesem Fall passt es auf Wörter wie test, tests oder tester, bei denen an der Stelle von \* eine beliebige Zeichenfolge aus null oder mehr Zeichen steht. Außerdem
 
 ::
 
     te*t
 
-kann innerhalb des Suchbegriffs verwendet werden. Außerdem
+kann innerhalb des Suchbegriffs verwendet werden. Darüber hinaus
 
 ::
 
@@ -43,8 +43,8 @@ Sie können die Wildcard-Suche auch auf ein bestimmtes Feld anwenden. Im folgend
 
 Wenn kein Feld angegeben wird, erfolgt die Suche in den Feldern title und content.
 
-Nutzungsbedingungen
----------------------
+Hinweise zur Anwendung
+----------------------
 
 Beachten Sie bei der Verwendung der Wildcard-Suche die folgenden Punkte:
 

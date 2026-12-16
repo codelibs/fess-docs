@@ -14,7 +14,7 @@ Um diese Einstellung zu deaktivieren, geben Sie ``-1`` an.
 
     query.boost.fuzzy.min.length=-1
 
-Standardwert ist ``4``. Detaillierte Einstellungen zur Fuzzy-Suche finden Sie im nachfolgenden Abschnitt „Einstellungen für Relevanz (Boost)".
+Standardwert ist ``4``. Detaillierte Einstellungen zur Fuzzy-Suche finden Sie im nachfolgenden Abschnitt „Einstellungen für Relevanz (Boost)“.
 
 Such-Timeout-Wert
 =================
@@ -58,7 +58,7 @@ Anzeige der Trefferzahl
 Gibt die Obergrenze für die exakt ermittelte Trefferzahl an.
 Bei der Standardeinstellung wird bei über 10.000 Treffern folgende Anzeige ausgegeben:
 
-``Suchergebnisse für xxxxx ca. 10.000 oder mehr Treffer 1 - 10 von (4,94 Sekunden)``
+``Ergebnisse 1 - 10 von über 10.000 für xxxxx (4,94 Sekunden)``
 
 Wenn eine genaue Trefferzahl über 10.000 angezeigt werden soll, geben Sie einen größeren Wert an.
 ::
@@ -82,7 +82,7 @@ Standardwert ist 100000.
 Schwellenwert für erneute Suche per ODER-Verknüpfung
 ======================================================
 
-Liegt die Trefferzahl einer normalen Suche unter dem hier angegebenen Wert, wird die Suche mit dem ODER-Operator wiederholt.
+Beträgt die Trefferzahl einer normalen Suche höchstens den hier angegebenen Wert, wird die Suche mit dem ODER-Operator wiederholt.
 Dadurch können Ergebnisse ergänzt werden, wenn die UND-Suche nur wenige Treffer liefert.
 Standardwert ist ``-1``; diese Funktion ist deaktiviert.
 ::
@@ -101,11 +101,11 @@ Standardwert ist ``location``.
 
 Informationen zur Verwendung der Standortsuche finden Sie unter :doc:`search-geosearch`.
 
-Sprachangabe über Request-Parameter
-=====================================
+Sprachangabe über Anfrageparameter
+==================================
 
-Gibt den Parameternamen für die Sprachangabe über Request-Parameter an.
-Wird beispielsweise ``browser_lang=en`` als Request-Parameter in der URL übergeben, wechselt die Anzeigesprache des Bildschirms zu Englisch.
+Gibt den Parameternamen für die Sprachangabe über Anfrageparameter an.
+Wird beispielsweise ``browser_lang=en`` als Anfrageparameter in der URL übergeben, wechselt die Anzeigesprache des Bildschirms zu Englisch.
 ::
 
     query.browser.lang.parameter.name=browser_lang
@@ -114,8 +114,8 @@ Standardsprache für die Suche
 ================================
 
 Gibt die Standardsprache für Suchanfragen als kommagetrennte Liste an.
-Ist ein Wert gesetzt, hat dieser Vorrang vor dem Request-Parameter und der Browsersprache.
-Standardwert ist leer (nicht angegeben); in diesem Fall wird der Request-Parameter oder die Browsersprache verwendet.
+Ist ein Wert gesetzt, hat dieser Vorrang vor dem Anfrageparameter und der Browsersprache.
+Standardwert ist leer (nicht angegeben); in diesem Fall wird der Anfrageparameter oder die Browsersprache verwendet.
 ::
 
     query.default.languages=
@@ -124,7 +124,7 @@ Zuordnung von Sprachcodes
 ===========================
 
 Gibt die Normalisierungszuordnung für Sprachcodes an, die bei der Suche verwendet werden.
-Sprachcodes vom Browser oder aus dem Request werden in die intern von |Fess| verwendeten Sprachcodes umgewandelt.
+Sprachcodes vom Browser oder aus der Anfrage werden in die intern von |Fess| verwendeten Sprachcodes umgewandelt.
 In der Regel muss diese Einstellung nicht geändert werden. Im Standardwert sind die Zuordnungen der wichtigsten Sprachen definiert.
 ::
 
@@ -211,10 +211,10 @@ Einstellungen zur Steuerung des detaillierten Hervorhebungsverhaltens.
     query.highlight.text.fragment.prefix.length=5
     query.highlight.text.fragment.suffix.length=5
 
-Zu Response hinzuzufügende Feldnamen
-======================================
+Zur Antwort hinzuzufügende Feldnamen
+====================================
 
-Gibt Feldnamen an, die zur Response bei normaler Suche oder API-Suche hinzugefügt werden.
+Gibt Feldnamen an, die zur Antwort bei normaler Suche oder API-Suche hinzugefügt werden.
 Jeweils entsprechend für normale Suche, API-(JSON/GSA-)Suche, Scroll-Suche und Cache-Anzeige.
 ::
 
@@ -226,10 +226,10 @@ Jeweils entsprechend für normale Suche, API-(JSON/GSA-)Suche, Scroll-Suche und 
 .. note::
 
    ``query.additional.api.response.fields`` fügt Felder nur zur Liste der Felder hinzu, die in die
-   Response der Such-API (``/api/v2/search``) geschrieben werden dürfen. Allein damit erscheint ein Feld
-   nicht in der Response. Die Such-API ruft dieselben Felder aus der Suchmaschine ab wie eine normale
+   Antwort der Such-API (``/api/v2/search``) geschrieben werden dürfen. Allein damit erscheint ein Feld
+   nicht in der Antwort. Die Such-API ruft dieselben Felder aus der Suchmaschine ab wie eine normale
    Suche, einschließlich derer in ``query.additional.response.fields``, und gibt davon nur die Felder
-   zurück, die in dieser Liste stehen. Um ein eigenes Feld in die Response der Such-API aufzunehmen,
+   zurück, die in dieser Liste stehen. Um ein eigenes Feld in die Antwort der Such-API aufzunehmen,
    geben Sie denselben Feldnamen in beiden Einstellungen an.
 
    ::
@@ -237,7 +237,7 @@ Jeweils entsprechend für normale Suche, API-(JSON/GSA-)Suche, Scroll-Suche und 
        query.additional.response.fields=category
        query.additional.api.response.fields=category
 
-Weitere Details zu den Response-Feldern der Scroll-Suche finden Sie unter :doc:`search-scroll`.
+Weitere Details zu den Antwortfeldern der Scroll-Suche finden Sie unter :doc:`search-scroll`.
 
 Hinzufügen von Feldnamen
 ==========================
@@ -262,7 +262,7 @@ Die Bedeutung der einzelnen Einstellungen ist wie folgt:
    * - Einstellung
      - Beschreibung
    * - ``query.additional.default.fields``
-     - Fügt dem Standard-Suchfeld hinzu, das bei Abfragen ohne Feldangabe durchsucht wird.
+     - Fügt Felder zu den Standardfeldern hinzu, die bei Abfragen ohne Feldangabe durchsucht werden.
    * - ``query.additional.search.fields``
      - Fügt Felder hinzu, die bei feldspezifischer Suche angegeben werden können.
    * - ``query.additional.facet.fields``
@@ -282,8 +282,8 @@ Benutzerdefinierte Felder für Facetten, Sortierung und Bereichssuche verwenden
 ------------------------------------------------------------------------------
 
 Ein Feld, das ein Datenspeicher-Skript oder eine Crawl-Konfiguration hinzufügt, etwa ``category``
-oder ``price``, hat keine Definition im Index-Mapping. OpenSearch legt eine anhand des ersten Werts
-an, den es für dieses Feld indiziert:
+oder ``price``, hat keine Definition im Index-Mapping. OpenSearch legt anhand des ersten Werts, den
+es für dieses Feld indiziert, eine Definition an:
 
 - Eine Zeichenkette wird zu einem ``text``-Feld mit einem ``keyword``-Unterfeld namens
   ``<field>.keyword`` (Zeichenketten mit mehr als 256 Zeichen werden nicht im Unterfeld gespeichert).
@@ -373,7 +373,7 @@ Danach lassen sich die Felder über die Such-API verwenden::
    und die Mapping-API kann ihn danach nicht mehr ändern. Um den Typ eines bereits indizierten
    Felds zu ändern, etwa einer Zeichenkette oder eines ``float``, fügen Sie die Definition wie in
    Schritt 2 oben zu ``doc.json`` hinzu und führen Sie auf der Seite
-   :doc:`../admin/maintenance-guide` eine Neuindizierung mit aktiviertem „Alias aktualisieren“ aus.
+   :doc:`../admin/maintenance-guide` eine Neuindizierung mit aktiviertem „Aliase ersetzen“ aus.
    Die Dokumente werden in einen neuen Index kopiert, der aus ``doc.json`` erstellt wird.
 
 .. note::
@@ -388,8 +388,8 @@ Zusammenfassen ähnlicher Dokumente (Collapse)
 ===============================================
 
 Einstellungen für die Collapse-Funktion, die die Dokumente einer Gruppe zu einem Treffer zusammenfasst und gebündelt anzeigt.
-Wonach zusammengefasst wird, legen Sie in der Administrationsoberfläche unter [System > Allgemein] bei „Doppelte Ergebnisse ausblenden“ fest (siehe :doc:`../admin/general-guide`):
-``minhash`` fasst ähnliche (nahezu doppelte) Dokumente anhand des Feldes ``content_minhash_bits`` zusammen, ``host`` die Dokumente eines Hosts und ``site`` die Dokumente einer Site.
+Wonach zusammengefasst wird, legen Sie in der Verwaltungsoberfläche unter [System > Allgemein] bei „Doppelte Ergebnisse ausblenden“ fest (siehe :doc:`../admin/general-guide`):
+``minhash`` fasst ähnliche (nahezu doppelte) Dokumente anhand des Feldes ``content_minhash_bits`` zusammen und ``host`` die Dokumente eines Hosts.
 ``query.collapse.inner.hits.name`` ist das Präfix der Antwortschlüssel eines zusammengefassten Treffers (Standardwert ``collapsed_docs``): Ein Treffer, der mehrere Dokumente vertritt, enthält ``collapsed_docs_count`` und ``collapsed_docs_group``;
 ``query.collapse.inner.hits.size`` ist die Anzahl der Dokumente, die pro Gruppe abgerufen werden (``0`` bedeutet kein Abruf);
 ``query.collapse.inner.hits.sorts`` gibt die Sortierreihenfolge beim Abruf dieser Dokumente an;
@@ -492,7 +492,7 @@ URL-Schemata, auf die ein Suchergebnis verlinken darf
 =====================================================
 
 Der Titel eines Suchergebnisses verlinkt auf die URL des Dokuments. ``search.result.link.schemes`` listet die URL-Schemata (den Teil vor ``:``, etwa ``http``) auf, auf die ein Ergebnis verlinken darf.
-Der Standardwert ist die folgende Liste, die den Schemata entspricht, die der mitgelieferte Suchbildschirm (das Theme ``bootstrap``) bis 15.9 in einer festen Liste zuließ.
+Der Standardwert ist die folgende Liste, die den Schemata entspricht, die die mitgelieferte Suchoberfläche (das Theme ``bootstrap``) bis 15.9 in einer festen Liste zuließ.
 ::
 
     search.result.link.schemes=http,https,ftp,ftps,file,smb,smb1,storage,s3,gcs
@@ -500,30 +500,30 @@ Der Standardwert ist die folgende Liste, die den Schemata entspricht, die der mi
 - Geben Sie die Schemata durch Komma getrennt und ohne ``:`` an (ein ``:`` wird entfernt, wenn Sie es schreiben). Leerzeichen um jeden Eintrag werden entfernt, und die Groß- und Kleinschreibung wird ignoriert (``HTTP`` entspricht ``http``). Ein doppelt geschriebenes Schema zählt einmal.
 - Ein leerer Wert lässt kein Schema zu. Kein Suchergebnis wird zum Link, und ``/go/`` antwortet für ein Dokument, dessen URL ein Schema hat, mit ``404``.
 - Eine URL ohne Schema (eine relative URL) lässt ``/go/`` immer zu.
-- Die Einstellung steht nicht unter „System" > „Allgemein" der Administrationsoberfläche. Es ist ein Schlüssel von ``fess_config.properties``.
+- Die Einstellung steht nicht unter „System“ > „Allgemein“ der Verwaltungsoberfläche. Es ist ein Schlüssel von ``fess_config.properties``.
 
 Die Liste wird an diesen Stellen verwendet.
 
-- Der mitgelieferte Suchbildschirm (das Theme ``bootstrap``) erhält die Liste als ``result_link_schemes`` von ``/api/v2/ui/config`` (siehe :doc:`../api/api-uiconfig`). Ein Suchergebnis, dessen URL ein nicht zugelassenes Schema hat, wird nicht zum Link.
-- ``/go/`` prüft das Schema der URL, nachdem die Pfadzuordnungen für „Anzeige" angewendet wurden. Bei einem nicht zugelassenen Schema antwortet es mit ``404`` und schreibt die Warnung ``The scheme of the redirect URL is not allowed by search.result.link.schemes`` in ``fess.log``.
-- Die Titellinks von „Suche" („Suchliste") in der Administrationsoberfläche verwenden dieselbe Liste.
+- Die mitgelieferte Suchoberfläche (das Theme ``bootstrap``) erhält die Liste als ``result_link_schemes`` von ``/api/v2/ui/config`` (siehe :doc:`../api/api-uiconfig`). Ein Suchergebnis, dessen URL ein nicht zugelassenes Schema hat, wird nicht zum Link.
+- ``/go/`` prüft das Schema der URL, nachdem die Pfadzuordnungen für „Anzeige“ angewendet wurden. Bei einem nicht zugelassenen Schema antwortet es mit ``404`` und schreibt die Warnung ``The scheme of the redirect URL is not allowed by search.result.link.schemes`` in ``fess.log``.
+- Die Titellinks von „Suche“ („Suchliste“) in der Verwaltungsoberfläche verwenden dieselbe Liste.
 - Das Theme ``docsearch`` von fess-themes folgt ebenfalls ``result_link_schemes``. Einige andere Themes behalten ihre eigene feste Liste von Schemata. Bei einem solchen Theme ändert diese Einstellung nicht, ob ein Ergebnis zum Link wird; prüfen Sie es daher mit dem Theme, das Sie verwenden.
 
-Schreibt eine Pfadzuordnung für „Anzeige" (:doc:`../admin/pathmap-guide`) URLs auf ein eigenes Schema um (zum Beispiel ``hammerspoon://...``), ergänzen Sie dieses Schema.
+Schreibt eine Pfadzuordnung für „Anzeige“ (:doc:`../admin/pathmap-guide`) URLs auf ein eigenes Schema um (zum Beispiel ``hammerspoon://...``), ergänzen Sie dieses Schema.
 ::
 
     search.result.link.schemes=http,https,ftp,ftps,file,smb,smb1,storage,s3,gcs,hammerspoon
 
 .. warning::
 
-   Führen Sie ``javascript``, ``data`` und ``vbscript`` nicht auf. ``/go/`` antwortet für ein Dokument, dessen URL mit einem davon beginnt, mit ``404``, sodass ein Klick es nicht ausführt. „Suche" in der Administrationsoberfläche verwendet jedoch die URL eines Dokuments mit zugelassenem Schema unverändert als Linkziel. Wenn Sie eines davon aufführen, erscheint dort ein Dokument, dessen URL dieses Schema hat, als Link.
+   Führen Sie ``javascript``, ``data`` und ``vbscript`` nicht auf. ``/go/`` antwortet für ein Dokument, dessen URL mit einem davon beginnt, mit ``404``, sodass ein Klick es nicht ausführt. „Suche“ in der Verwaltungsoberfläche verwendet jedoch die URL eines Dokuments mit zugelassenem Schema unverändert als Linkziel. Wenn Sie eines davon aufführen, erscheint dort ein Dokument, dessen URL dieses Schema hat, als Link.
 
 Konfiguration für GSA-kompatibles XML-Format bei Suchergebnissen
 =================================================================
 
 Wird beim Abrufen von Suchergebnissen im GSA-kompatiblen XML-Format verwendet.
 
-Gibt Feldnamen an, die zur Response bei Verwendung des GSA-kompatiblen XML-Formats hinzugefügt werden.
+Gibt Feldnamen an, die zur Antwort bei Verwendung des GSA-kompatiblen XML-Formats hinzugefügt werden.
     ::
 
         query.gsa.response.fields=UE,U,T,RK,S,LANG
@@ -538,7 +538,7 @@ Gibt die Standard-Sortierung bei Verwendung des GSA-kompatiblen XML-Formats an.
 
         query.gsa.default.sort=
 
-Gibt den Metadaten-Präfix bei Verwendung des GSA-kompatiblen XML-Formats an.
+Gibt das Metadaten-Präfix bei Verwendung des GSA-kompatiblen XML-Formats an.
     ::
 
         query.gsa.meta.prefix=MT_

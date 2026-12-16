@@ -1,15 +1,15 @@
-======================
+===============================
 Port- und Netzwerkkonfiguration
-======================
+===============================
 
 Übersicht
-====
+=========
 
 Dieser Abschnitt beschreibt die netzwerkbezogenen Konfigurationen von |Fess|.
 Er behandelt Einstellungen für Netzwerkverbindungen wie Änderungen der Portnummer, Proxy-Konfiguration und HTTP-Kommunikationseinstellungen.
 
 Konfiguration der verwendeten Ports
-================
+===================================
 
 Standard-Ports
 ----------------
@@ -33,7 +33,7 @@ Standard-Ports
 --------------------------------------
 
 Konfiguration in Linux-Umgebungen
-~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Um die Portnummer in Linux-Umgebungen zu ändern, bearbeiten Sie ``bin/fess.in.sh``.
 
@@ -51,7 +51,7 @@ Beispiel für die Verwendung von Port 80:
    Für die Verwendung von Portnummern unter 1024 sind Root-Rechte oder entsprechende Berechtigungen (CAP_NET_BIND_SERVICE) erforderlich.
 
 Konfiguration über Umgebungsvariablen
-~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Sie können die Portnummer auch über eine Umgebungsvariable angeben.
 
@@ -72,7 +72,7 @@ Bei RPM-Paketen bearbeiten Sie ``/etc/sysconfig/fess``, bei DEB-Paketen ``/etc/d
     FESS_PORT=8080
 
 Konfiguration in Windows-Umgebungen
-~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 In Windows-Umgebungen bearbeiten Sie ``bin\fess.in.bat``.
 
@@ -81,13 +81,13 @@ In Windows-Umgebungen bearbeiten Sie ``bin\fess.in.bat``.
     set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.port=8080
 
 Bei Registrierung als Windows-Dienst
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Wenn Sie |Fess| in einer Windows-Umgebung als Dienst registrieren und verwenden möchten, ändern Sie bitte auch die Portkonfiguration in ``bin\service.bat``.
 Weitere Informationen finden Sie unter :doc:`setup-windows-service`.
 
 Konfiguration des Kontextpfads
-----------------------
+------------------------------
 
 Wenn Sie |Fess| in einem Unterverzeichnis veröffentlichen möchten, können Sie einen Kontextpfad konfigurieren.
 
@@ -97,9 +97,7 @@ Wenn Sie |Fess| in einem Unterverzeichnis veröffentlichen möchten, können Sie
 
     export FESS_CONTEXT_PATH=/search
 
-**Windows:**
-
-Bearbeiten Sie ``bin\fess.in.bat``:
+Unter Windows bearbeiten Sie ``-Dfess.context.path`` direkt in ``bin\fess.in.bat``.
 
 ::
 
@@ -114,19 +112,19 @@ Mit dieser Einstellung wird der Zugriff unter ``http://localhost:8080/search/`` 
    Wenn Sie den Kontextpfad ändern, müssen Sie auch die Pfade für statische Dateien entsprechend konfigurieren.
 
 Proxy-Konfiguration
-============
+===================
 
 Übersicht
-----
+---------
 
-Beim Crawlen externer Websites aus einem Intranet oder beim Zugriff auf externe APIs kann die Kommunikation durch eine Firewall blockiert werden.
+Beim Crawling externer Websites aus einem Intranet oder beim Zugriff auf externe APIs kann die Kommunikation durch eine Firewall blockiert werden.
 In solchen Umgebungen ist eine Konfiguration für die Kommunikation über einen Proxy-Server erforderlich.
 
 Proxy-Konfiguration für den Crawler
---------------------------
+-----------------------------------
 
 Grundkonfiguration
-~~~~~~~~
+~~~~~~~~~~~~~~~~~~
 
 Geben Sie in den Crawl-Einstellungen in der Verwaltungsoberfläche die folgenden Konfigurationsparameter an.
 
@@ -136,7 +134,7 @@ Geben Sie in den Crawl-Einstellungen in der Verwaltungsoberfläche die folgenden
     client.proxyPort=8080
 
 Konfiguration eines Proxys mit Authentifizierung
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Wenn der Proxy-Server eine Authentifizierung erfordert, fügen Sie Folgendes hinzu.
 
@@ -148,7 +146,7 @@ Wenn der Proxy-Server eine Authentifizierung erfordert, fügen Sie Folgendes hin
     client.proxyPassword=proxypass
 
 Ausschluss bestimmter Hosts vom Proxy
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Die Crawler-Proxy-Einstellungen unterstützen nonProxyHosts nicht.
 Um bestimmte Hosts vom Proxy auszuschließen, verwenden Sie die Umgebungsvariable ``FESS_NON_PROXY_HOSTS``.
@@ -159,7 +157,7 @@ Diese Einstellung wird in die Java-Systemeigenschaft ``http.nonProxyHosts`` umge
     FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
 
 Standard-Proxy-Konfiguration für den Crawler
-------------------------------
+--------------------------------------------
 
 Um einen Standard-Proxy festzulegen, wenn ``client.proxyHost`` nicht in den einzelnen Crawl-Konfigurationen angegeben ist, konfigurieren Sie dies in ``fess_config.properties``.
 Diese Einstellung gilt für den Standard-Proxy des Crawlers sowie für die HTTP-Kommunikation der LLM-Integration und für Plugin-Downloads.
@@ -179,7 +177,7 @@ Um einen Proxy für die gesamte Fess-Anwendung (einschließlich SSO-Authentifizi
 .. note::
    Die Einstellungen ``http.proxy.*`` gelten nicht für die SSO-Authentifizierung usw.
    Um einen Proxy für die gesamte Fess-Anwendung einschließlich SSO-Authentifizierung (JVM-weite HTTP-Kommunikation) zu verwenden, setzen Sie die Umgebungsvariablen ``FESS_PROXY_HOST`` und ``FESS_PROXY_PORT``.
-   Einzelheiten siehe „Proxy-Konfiguration über Umgebungsvariablen" weiter unten.
+   Einzelheiten siehe „Proxy-Konfiguration über Umgebungsvariablen“ weiter unten.
 
 Proxy-Konfiguration über Umgebungsvariablen
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -200,12 +198,12 @@ Für RPM-Pakete konfigurieren Sie in ``/etc/sysconfig/fess``. Für DEB-Pakete ko
    Um einen Proxy für die gesamte Fess-Anwendung einschließlich SSO-Authentifizierung (JVM-weite HTTP-Kommunikation) zu verwenden, setzen Sie die oben genannten Umgebungsvariablen.
 
 HTTP-Kommunikationseinstellungen
-============
+================================
 
 Beschränkung von Datei-Uploads
---------------------------
+------------------------------
 
-Sie können die Größe von Datei-Uploads über die Verwaltungsoberfläche beschränken.
+Sie können die Größe von Datei-Uploads aus der Verwaltungsoberfläche beschränken.
 
 .. list-table::
    :header-rows: 1
@@ -242,10 +240,10 @@ Sie können die OpenSearch-Verbindungs-URL und das Intervall der Integritätspr�
    * - ``search_engine.http.url``
      - OpenSearch-URL (Standard: http://localhost:9200). Die Umgebungsvariable ``SEARCH_ENGINE_HTTP_URL`` hat Vorrang (siehe unten).
    * - ``search_engine.heartbeat_interval``
-     - Intervall für Gesundheitsprüfungen (Millisekunden, Standard: 10000)
+     - Intervall der Integritätsprüfung (Millisekunden, Standard: 10000)
 
 Ändern der OpenSearch-Verbindung
-----------------------
+--------------------------------
 
 Die URL, zu der |Fess| sich verbindet, legen Sie mit der Umgebungsvariablen
 ``SEARCH_ENGINE_HTTP_URL`` fest. Sie hat Vorrang vor ``search_engine.http.url``
@@ -271,7 +269,7 @@ Wo Sie sie setzen, hängt von der Installationsart ab:
     SEARCH_ENGINE_HTTP_URL=http://opensearch-cluster.example.com:9200
 
 Verbindung zu mehreren Knoten
-~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Um eine Verbindung zu mehreren OpenSearch-Knoten herzustellen, trennen Sie die
 URLs durch Kommas. Sind einige der Knoten ausgefallen, verbindet sich |Fess| mit
@@ -282,7 +280,7 @@ den übrigen.
     SEARCH_ENGINE_HTTP_URL=http://node1:9200,http://node2:9200,http://node3:9200
 
 Konfiguration von SSL/TLS-Verbindungen
------------------
+--------------------------------------
 
 Für HTTPS-Verbindungen zu OpenSearch geben Sie auf dieselbe Weise wie oben eine
 ``https://``-URL an:
@@ -304,10 +302,10 @@ fest:
    Für die Zertifikatsvalidierung geben Sie den Pfad zum CA-Zertifikat unter ``certificate_authorities`` an.
 
 Konfiguration virtueller Hosts
-==============
+==============================
 
 Übersicht
-----
+---------
 
 |Fess| kann Suchergebnisse basierend auf dem Hostnamen, über den darauf zugegriffen wird, unterschiedlich darstellen.
 Weitere Informationen finden Sie unter :doc:`security-virtual-host`.
@@ -315,7 +313,7 @@ Weitere Informationen finden Sie unter :doc:`security-virtual-host`.
 Grundkonfiguration
 ------------------
 
-Konfigurieren Sie virtuelle Hosts über die Verwaltungsoberfläche „System > Allgemein" (``virtual.host.headers``).
+Konfigurieren Sie virtuelle Hosts über die Verwaltungsoberfläche „System > Allgemein“ (``virtual.host.headers``).
 Geben Sie pro Zeile einen virtuellen Host im Format ``Host:Hostname[:Port]=VirtualHostName`` an.
 Der Standardwert ist leer (nicht gesetzt), und die Funktion für virtuelle Hosts ist deaktiviert.
 
@@ -330,10 +328,10 @@ Der Standardwert ist leer (nicht gesetzt), und die Funktion für virtuelle Hosts
    Einzelheiten zum Format und zu den Einschränkungen finden Sie unter :doc:`security-virtual-host`.
 
 Integration mit Reverse-Proxys
-========================
+==============================
 
 Konfigurationsbeispiel für Nginx
---------------
+--------------------------------
 
 ::
 
@@ -352,7 +350,7 @@ Konfigurationsbeispiel für Nginx
     }
 
 Konfigurationsbeispiel für Apache
----------------
+---------------------------------
 
 ::
 
@@ -368,7 +366,7 @@ Konfigurationsbeispiel für Apache
     </VirtualHost>
 
 SSL/TLS-Terminierung
------------
+--------------------
 
 Konfigurationsbeispiel für SSL/TLS-Terminierung am Reverse-Proxy (Nginx):
 
@@ -395,10 +393,10 @@ Konfigurationsbeispiel für SSL/TLS-Terminierung am Reverse-Proxy (Nginx):
    Die Weitergabe des Headers ``X-Forwarded-Proto`` ändert nicht das Schema, mit dem |Fess| absolute URLs bildet (zum Beispiel im OpenSearch-Beschreibungsdokument und im SAML-Ziel). Das Schema wird durch die Connector-Einstellungen bestimmt. Setzen Sie ``tomcat.secure=true``, ``tomcat.scheme=https`` und ``tomcat.proxyPort=443`` in ``tomcat_config.properties`` (standardmäßig auskommentiert), lassen Sie den Reverse-Proxy den ursprünglichen ``Host``-Header unverändert weitergeben und starten Sie |Fess| neu.
 
 Firewall-Konfiguration
-====================
+======================
 
 Öffnen erforderlicher Ports
-------------------
+---------------------------
 
 Um |Fess| von extern zugänglich zu machen, öffnen Sie die folgenden Ports.
 
@@ -421,27 +419,28 @@ Um |Fess| von extern zugänglich zu machen, öffnen Sie die folgenden Ports.
     firewall-cmd --reload
 
 Konfiguration von Sicherheitsgruppen (Cloud-Umgebungen)
-------------------------------------------
+-------------------------------------------------------
 
 In Cloud-Umgebungen wie AWS, GCP oder Azure öffnen Sie bitte die entsprechenden Ports über Sicherheitsgruppen oder Netzwerk-ACLs.
 
 Empfohlene Konfiguration:
+
 - Eingehend: Ports 80/443 (über HTTP-Reverse-Proxy)
-- Port 8080 nur intern zugänglich beschränken
-- OpenSearch-Ports 9200/9300 nur intern zugänglich beschränken
+- Zugriff auf Port 8080 nur intern erlauben
+- Zugriff auf die OpenSearch-Ports 9200/9300 nur intern erlauben
 
 Fehlersuche
 ======================
 
 Kein Zugriff nach Portänderung möglich
-------------------------------
+--------------------------------------
 
 1. Überprüfen Sie, ob |Fess| neu gestartet wurde.
 2. Überprüfen Sie, ob der entsprechende Port in der Firewall geöffnet ist.
 3. Überprüfen Sie Fehler in der Protokolldatei (``fess.log``).
 
-Crawlen über Proxy nicht möglich
-------------------------------
+Crawling über Proxy nicht möglich
+---------------------------------
 
 1. Überprüfen Sie, ob Hostname und Port des Proxy-Servers korrekt sind.
 2. Wenn der Proxy-Server eine Authentifizierung erfordert, konfigurieren Sie Benutzername und Passwort.
@@ -449,7 +448,7 @@ Crawlen über Proxy nicht möglich
 4. Überprüfen Sie, ob die Konfiguration von ``nonProxyHosts`` korrekt ist.
 
 Keine Verbindung zu OpenSearch möglich
--------------------------
+--------------------------------------
 
 1. Überprüfen Sie, ob OpenSearch läuft.
 2. Überprüfen Sie, ob die Einstellung ``search_engine.http.url`` korrekt ist.
@@ -465,7 +464,7 @@ Fehlfunktion beim Zugriff über Reverse-Proxy
 4. Überprüfen Sie Fehler im Reverse-Proxy-Protokoll.
 
 Referenzinformationen
-========
+=====================
 
 - :doc:`setup-memory` - Speicherkonfiguration
 - :doc:`setup-windows-service` - Windows-Dienst-Konfiguration

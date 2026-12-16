@@ -44,14 +44,14 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugins" oder führen Sie ``bin/fess-setup install plugin fess-ds-wikipedia`` aus
+Installieren Sie über die Verwaltungsoberfläche unter „System“ → „Plugin“ oder führen Sie ``bin/fess-setup install plugin fess-ds-wikipedia`` aus
 und starten Sie |Fess| neu.
 Weitere Details finden Sie unter :doc:`../../admin/plugin-guide`.
 
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ → „Datenspeicher“ → „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -90,7 +90,7 @@ Parameterliste
    * - ``url``
      - Nein
      - Speicherort des Dumps: eine HTTP(S)-URL, eine ``file:``-URL oder ein lokaler Pfad. Der Standardwert ist der Dump der englischen Wikipedia
-       (``http://download.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles.xml.bz2``), geben Sie diesen Parameter daher explizit an.
+       (``http://download.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles.xml.bz2``); geben Sie diesen Parameter daher explizit an.
        Welche Formen bei ``source=cirrus`` möglich sind, steht unter „CirrusSearch-Dumps“
    * - ``source``
      - Nein
@@ -163,7 +163,7 @@ Skript-Einstellungen
 
 Standardmäßig werden alle im Dump enthaltenen Seiten indexiert. Das gilt auch für Seiten in Namensräumen (Diskussion, Benutzer, Vorlagen usw.) und für Weiterleitungen;
 eine Einschränkung über Parameter ist nicht möglich. Die Namensraumnummer (``ns``) und die Angabe, ob die Seite eine Weiterleitung ist (``redirect``), werden jeder Seite
-als im Skript referenzierbare Werte übergeben (siehe „Verfügbare Felder" unten). Seiten, für die das Skript kein ``url`` setzt, werden nicht übersprungen,
+als im Skript referenzierbare Werte übergeben (siehe „Verfügbare Felder“ unten). Seiten, für die das Skript kein ``url`` setzt, werden nicht übersprungen,
 sondern als nicht in den Index aufnehmbare Seiten in den Fehler-URLs aufgezeichnet.
 
 Verfügbare Felder
@@ -326,7 +326,7 @@ Das Skript ist dasselbe wie unter „Skript-Einstellungen“.
 Ein anderes Wikimedia-Projekt (Wikiquote)
 -----------------------------------------
 
-Aus dem Dumpnamen ``jawikiquote-...`` werden ``host`` und ``url`` nicht abgeleitet, bauen Sie sie daher im Skript zusammen.
+Aus dem Dumpnamen ``jawikiquote-...`` werden ``host`` und ``url`` nicht abgeleitet; bauen Sie sie daher im Skript zusammen.
 
 Skript:
 
@@ -360,14 +360,14 @@ Der Crawl dauert zu lange
 Wikitext-Markup bleibt im Inhalt
 --------------------------------
 
-Verwenden Sie einen CirrusSearch-Dump (``source=cirrus``). Bei ``source=xml`` belässt ``text_extractor=regex`` verschachtelte Vorlagen, Tabellen und mehrzeiliges Markup im Text, verwenden Sie daher ``sweble`` (der Standard).
+Verwenden Sie einen CirrusSearch-Dump (``source=cirrus``). Bei ``source=xml`` belässt ``text_extractor=regex`` verschachtelte Vorlagen, Tabellen und mehrzeiliges Markup im Text; verwenden Sie daher ``sweble`` (der Standard).
 
 Der Dump kann nicht gelesen werden
 ----------------------------------
 
 1. Prüfen Sie, ob URL oder Pfad korrekt sind (das Datum eines CirrusSearch-Dumps kann vom Server entfernt worden sein)
 2. Prüfen Sie bei einer Verzeichnis-URL, ob sie auf ``/`` endet und die Dateien darin auf ``.json.bz2`` oder ``.json`` enden
-3. Den genauen Fehler finden Sie im Log
+3. Den genauen Fehler finden Sie im Protokoll
 
 Weiterführende Informationen
 ============================

@@ -1,31 +1,30 @@
-==================
-Crawl-Informationen
-==================
+======================
+Crawling-Informationen
+======================
 
 Übersicht
 =========
 
-Die Crawl-Ausführungsergebnisse werden aufgezeichnet, und Crawl-Informationen können auf diesem Verwaltungsbildschirm überprüft werden.
+Die Crawl-Ausführungsergebnisse werden aufgezeichnet, und Crawling-Informationen können in dieser Verwaltungsoberfläche überprüft werden.
 
 Verwaltung
 ==========
 
-Übersicht
-=========
+Liste
+=====
 
-Jedes Mal, wenn ein Crawl ausgeführt wird, wird er als Crawl-Information aufgezeichnet.
-In der Übersicht können Sie den Sitzungsnamen und die Ausführungszeit des durchgeführten Crawls überprüfen.
-Um Details der Crawl-Informationen anzuzeigen, klicken Sie auf die entsprechende Crawl-Information.
+Jedes Mal, wenn ein Crawl ausgeführt wird, wird er als Crawling-Information aufgezeichnet.
+In der Liste können Sie die Sitzungs-ID und die Erstellungszeit jeder Crawling-Information überprüfen.
+Um Details der Crawling-Informationen anzuzeigen, klicken Sie auf die entsprechende Crawling-Information.
+Um die Liste einzugrenzen, geben Sie im Suchformular eine Sitzungs-ID ein und klicken Sie auf die Schaltfläche „Suchen“ (mit der Schaltfläche „Zurücksetzen“ wird die Eingabe gelöscht).
+Klicken Sie unter der Liste auf die Schaltfläche „Alle löschen“, um alle Crawling-Informationen zu löschen. Es wird ein Bestätigungsdialog angezeigt.
 
 |image0|
-
-Die Übersicht zeigt die Sitzungs-ID und die Erstellungszeit jeder Crawl-Information. Um die Liste einzugrenzen, geben Sie im Suchformular eine Sitzungs-ID ein und klicken Sie auf die Schaltfläche „Suchen" (mit der Schaltfläche „Zurücksetzen" wird die Eingabe gelöscht).
-Klicken Sie unter der Liste auf die Schaltfläche „Alle löschen", um alle Crawl-Informationen zu löschen. Es wird ein Bestätigungsdialog angezeigt.
 
 Laufende Crawls
 ===============
 
-Solange Crawls laufen, wird oberhalb der Liste „Laufende Crawls" angezeigt. Für jede Crawl-Konfiguration (Web, Dateisystem oder Datenspeicher) gibt es eine Zeile mit den folgenden Angaben.
+Solange Crawls laufen, wird oberhalb der Liste „Laufende Crawls“ angezeigt. Für jede Crawl-Konfiguration (Web, Dateisystem oder Datenspeicher) gibt es eine Zeile mit den folgenden Angaben.
 
 - Crawl-Konfiguration: Der Name der Crawl-Konfiguration.
 - Verarbeitete Dokumente: Die Anzahl der Dokumente, die der laufende Crawl bisher verarbeitet hat. Bei Web- und Dateisystem-Crawls ist das die Anzahl der Zugriffsergebnisse, bei Datenspeicher-Crawls die Anzahl der für die Crawl-Konfiguration indexierten Dokumente.
@@ -41,11 +40,11 @@ Hinweise:
 Details
 =======
 
-Durch Klicken auf die Sitzungs-ID der Crawl-Informationen in der Übersicht werden die Details der entsprechenden Crawl-Informationen angezeigt.
+Durch Klicken auf die Zeile der Crawling-Informationen in der Liste werden die Details der entsprechenden Crawling-Informationen angezeigt.
 
 |image1|
 
-Klicken Sie auf der Detailseite auf die Schaltfläche „Löschen", um die Crawl-Information zu löschen. Es wird ein Bestätigungsdialog angezeigt.
+Klicken Sie auf der Detailseite auf die Schaltfläche „Löschen“, um die Crawling-Information zu löschen. Es wird ein Bestätigungsdialog angezeigt.
 
 Parameterliste
 --------------

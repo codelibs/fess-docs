@@ -60,8 +60,8 @@ Wo die Variable gesetzt wird, hängt davon ab, wie |Fess| gestartet wird:
 - Docker: Übergeben Sie sie mit ``environment:`` in ``compose.yaml`` oder mit ``docker run -e``. ``docker inspect`` zeigt den Wert jedem, der den Docker-Socket verwenden kann.
 - RPM-/DEB-Pakete (systemd): ``/etc/sysconfig/fess`` (bei DEB ``/etc/default/fess``) wird als systemd-``EnvironmentFile`` gelesen. Fügen Sie daher eine Zeile ``FESS_CONFIG_<KEY>=value`` ohne ``export`` hinzu. Das SysV-Init-Skript gibt nur eine feste Liste von Variablen an |Fess| weiter, schreiben Sie dort also ``export FESS_CONFIG_<KEY>=value``. Die Datei sollte nur für ``root`` lesbar sein.
 
-Standard-Skriptsprache
-----------------------
+Standard-Skript
+---------------
 
 ``crawler.default.script`` wurde in |Fess| 15.9 entfernt, und jede Dokument-Boosting-Regel wählt ihren Skripttyp jetzt einzeln auf der Seite :doc:`../admin/boostdoc-guide` aus.
 
@@ -100,7 +100,7 @@ Grundkonfiguration
      - Beschreibung
      - Standard
    * - ``crawler.document.max.site.length``
-     - Maximale Zeichenlänge des Sitenamenfelds
+     - Maximale Zeichenlänge des Site-Namen-Felds
      - ``100``
    * - ``crawler.document.site.encoding``
      - Codierung der Dokumentsite
@@ -214,7 +214,7 @@ Unterstützte Protokolle
      - Protokolle für Datei-Crawling
      - ``file,smb,smb1,ftp``
    * - ``crawler.crawling.data.encoding``
-     - Kodierung der Crawling-Daten
+     - Codierung der Crawl-Daten
      - ``UTF-8``
 
 Konfigurationsbeispiel
@@ -302,7 +302,7 @@ Konfigurationsbeispiel
    Andere Extraktionsfehler werden mit dem Standardwert weiterhin ignoriert.
 
 .. warning::
-   Die Einstellung ``crawler.ignore.robots.txt=true`` kann gegen Nutzungsbedingungen von Websites verstoßen. Seien Sie vorsichtig beim Crawlen externer Sites.
+   Die Einstellung ``crawler.ignore.robots.txt=true`` kann gegen Nutzungsbedingungen von Websites verstoßen. Seien Sie vorsichtig beim Crawling externer Sites.
 
 Fehlerbehandlungs-Konfiguration
 ===============================
@@ -484,14 +484,14 @@ Dies sind systemweite Einstellungen, die für alle Web-Crawl-Konfigurationen gel
 .. note::
 
    Eine Änderung wirkt sich auf Dokumente aus, sobald sie das nächste Mal gecrawlt und indexiert werden.
-   Ist in den allgemeinen Einstellungen „Letzte Änderung prüfen" (inkrementelles Crawling) aktiviert, wird
+   Ist in den allgemeinen Einstellungen „Letzte Änderung prüfen“ (inkrementelles Crawling) aktiviert, wird
    ein Dokument, das sich seit dem letzten Crawl nicht geändert hat (sein ``Last-Modified`` ist nicht neuer
-   als der Zeitpunkt der letzten Änderung im Index), beim erneuten Crawlen nicht wieder abgerufen und behält
+   als der Zeitpunkt der letzten Änderung im Index), beim erneuten Crawling nicht wieder abgerufen und behält
    den mit dem alten XPath extrahierten Inhalt. Um die Änderung auf bereits gecrawlte Dokumente anzuwenden,
    bauen Sie den Index neu auf, zum Beispiel indem Sie diese Dokumente aus dem Index löschen und erneut crawlen.
 
 Um für eine einzelne Crawl-Konfiguration einen anderen XPath zu verwenden, geben Sie ihn in den
-„Konfigurationsparametern" der Web-Crawl-Konfiguration wie folgt an. Für diese Crawl-Konfiguration hat er
+„Konfigurationsparametern“ der Web-Crawl-Konfiguration wie folgt an. Für diese Crawl-Konfiguration hat er
 Vorrang vor ``crawler.document.html.*.xpath``. Sprache und Digest lassen sich ebenso mit
 ``field.xpath.default.lang`` und ``field.xpath.default.digest`` festlegen.
 
@@ -840,7 +840,7 @@ Beispiele für benutzerdefinierte Konfiguration
 
 Die folgenden Beispiele zeigen nur die Zeilen des Standardwerts, die Sie ändern. Lassen Sie alle anderen Zeilen unverändert.
 
-**Beim Crawlen großer Dateien:**
+**Beim Crawling großer Dateien:**
 
 ::
 
@@ -864,7 +864,7 @@ Details siehe :doc:`setup-memory`.
 Einstellungen des SMB-Clients
 -----------------------------
 
-Der SMB-Client des Crawlers (``smb://``) liest seine Einstellungen ``jcifs.*`` nur aus den JVM-Systemeigenschaften des Crawler-Prozesses. Setzen Sie sie als ``-D``-Optionen in ``jvm.crawler.options``, wie es der Standardwert für die SMB-Timeouts tut. Eine Zeile ``jcifs.*`` in den „Konfigurationsparameter“ einer Dateisystem-Crawl-Konfiguration erreicht den SMB-Client nicht.
+Der SMB-Client des Crawlers (``smb://``) liest seine Einstellungen ``jcifs.*`` nur aus den JVM-Systemeigenschaften des Crawler-Prozesses. Setzen Sie sie als ``-D``-Optionen in ``jvm.crawler.options``, wie es der Standardwert für die SMB-Timeouts tut. Eine Zeile ``jcifs.*`` in den „Konfigurationsparametern“ einer Dateisystem-Crawl-Konfiguration erreicht den SMB-Client nicht.
 
 **Für einen Server, der SMB3-Verschlüsselung verlangt:**
 
@@ -915,7 +915,7 @@ Bei langsamen Sites passen Sie Timeouts an.
 
 ::
 
-    # Zu „Konfigurationsparametern" der Crawl-Konfiguration hinzufügen
+    # Zu „Konfigurationsparametern“ der Crawl-Konfiguration hinzufügen
     client.connectionTimeout=10000
     client.soTimeout=30000
 
@@ -928,9 +928,9 @@ Durch Ausschluss von Bildern, CSS, JavaScript-Dateien usw. wird die Crawl-Geschw
     # URL-Ausschlussmuster
     .*\.(jpg|jpeg|png|gif|css|js|ico)$
 
-**4. Retry-Einstellungen**
+**4. Einstellungen für Wiederholungen**
 
-Die Anzahl der HTTP-Crawl-Wiederholungsversuche (Standard: 5) und das Wiederholungsintervall (Standard: 500 ms) sind fest eingebaut und können nicht über das Feld „Konfigurationsparameter" einer Crawl-Konfiguration geändert werden. Um die Wartezeit bei nicht reagierenden URLs zu verkürzen, passen Sie die oben beschriebenen Timeouts an oder schließen Sie nicht benötigte URLs aus.
+Die Anzahl der HTTP-Crawl-Wiederholungsversuche (Standard: 5) und das Wiederholungsintervall (Standard: 500 ms) sind fest eingebaut und können nicht über das Feld „Konfigurationsparameter“ einer Crawl-Konfiguration geändert werden. Um die Wartezeit bei nicht reagierenden URLs zu verkürzen, passen Sie die oben beschriebenen Timeouts an oder schließen Sie nicht benötigte URLs aus.
 
 Optimierung der Speichernutzung
 -------------------------------
@@ -954,7 +954,7 @@ Optimierung der Speichernutzung
 
 ::
 
-    # Zu „Konfigurationsparametern" der Crawl-Konfiguration hinzufügen
+    # Zu „Konfigurationsparametern“ der Crawl-Konfiguration hinzufügen
     client.maxContentLength=10485760  # 10 MB
 
 Details siehe :doc:`setup-memory`.
@@ -986,15 +986,15 @@ Schließen Sie unnötige Elemente (Navigation, Werbung usw.) aus.
         description=digest:string\n\
         keywords=label:string
 
-Fehlersuche
-======================
+Fehlerbehebung
+==============
 
 Speichermangel
 --------------
 
 **Symptome:**
 
-- ``OutOfMemoryError`` in ``fess_crawler.log`` aufgezeichnet
+- ``OutOfMemoryError`` in ``fess-crawler.log`` aufgezeichnet
 - Crawling stoppt mittendrin
 
 **Gegenmaßnahmen:**
@@ -1057,12 +1057,12 @@ Bestimmte Inhalte können nicht extrahiert werden
 
 3. Bei dynamisch durch JavaScript generierten Inhalten alternative Methoden (z. B. API-Crawling) in Betracht ziehen
 
-Zeichenkodierungsprobleme treten auf
+Zeichencodierungsprobleme treten auf
 ------------------------------------
 
 **Symptome:**
 
-- Zeichenkodierungsprobleme in Suchergebnissen
+- Zeichencodierungsprobleme in Suchergebnissen
 - Bestimmte Sprachen werden nicht korrekt angezeigt
 
 **Gegenmaßnahmen:**
@@ -1084,7 +1084,7 @@ Zeichenkodierungsprobleme treten auf
 
    ::
 
-       grep -i "encoding" /var/log/fess/fess_crawler.log
+       grep -i "encoding" /var/log/fess/fess-crawler.log
 
 Best Practices
 ==================
@@ -1103,7 +1103,7 @@ Best Practices
 
    ::
 
-       tail -f /var/log/fess/fess_crawler.log
+       tail -f /var/log/fess/fess-crawler.log
 
 4. **Backup**
 
@@ -1126,11 +1126,11 @@ S3-Crawler
 .. note::
    Die Unterstützung für Amazon S3 und S3-kompatible Speicher kommt aus dem Plugin
    ``fess-storage-s3``, das nicht Teil der Distribution ist. Installieren Sie es über die
-   Seite **System > Plugin** in der Administrationsoberfläche oder mit
+   Seite **System > Plugin** in der Verwaltungsoberfläche oder mit
    ``bin/fess-setup install plugin fess-storage-s3``.
 
-Konfiguration für das Crawlen von S3 und S3-kompatiblem Speicher (wie MinIO).
-Fügen Sie Folgendes zu „Konfigurationsparameter" in den Datei-Crawl-Einstellungen hinzu.
+Konfiguration für das Crawling von S3 und S3-kompatiblem Speicher (wie MinIO).
+Fügen Sie Folgendes zu „Konfigurationsparameter“ in den Datei-Crawl-Einstellungen hinzu.
 
 .. list-table::
    :header-rows: 1
@@ -1156,7 +1156,7 @@ Fügen Sie Folgendes zu „Konfigurationsparameter" in den Datei-Crawl-Einstellu
      - (unbegrenzt)
    * - ``client.maxCachedContentSize``
      - Maximale Größe (Bytes), die im Arbeitsspeicher gecacht wird; größere Inhalte werden in einer temporären Datei gespeichert
-     - ``1048576`` (1MB)
+     - ``1048576`` (1 MB)
    * - ``client.accessTimeout``
      - Zugriffs-Timeout (Sekunden). Deaktiviert, wenn nicht gesetzt
      - (unbegrenzt)
@@ -1177,10 +1177,10 @@ GCS-Crawler
 .. note::
    Die Unterstützung für Google Cloud Storage kommt aus dem Plugin ``fess-storage-gcs``, das
    nicht Teil der Distribution ist. Installieren Sie es über die Seite **System > Plugin** in
-   der Administrationsoberfläche oder mit ``bin/fess-setup install plugin fess-storage-gcs``.
+   der Verwaltungsoberfläche oder mit ``bin/fess-setup install plugin fess-storage-gcs``.
 
-Konfiguration für das Crawlen von Google Cloud Storage.
-Fügen Sie Folgendes zu „Konfigurationsparameter" in den Datei-Crawl-Einstellungen hinzu.
+Konfiguration für das Crawling von Google Cloud Storage.
+Fügen Sie Folgendes zu „Konfigurationsparameter“ in den Datei-Crawl-Einstellungen hinzu.
 
 .. list-table::
    :header-rows: 1
@@ -1203,7 +1203,7 @@ Fügen Sie Folgendes zu „Konfigurationsparameter" in den Datei-Crawl-Einstellu
      - (unbegrenzt)
    * - ``client.maxCachedContentSize``
      - Maximale Größe (Bytes), die im Arbeitsspeicher gecacht wird; größere Inhalte werden in einer temporären Datei gespeichert
-     - ``1048576`` (1MB)
+     - ``1048576`` (1 MB)
    * - ``client.accessTimeout``
      - Zugriffs-Timeout (Sekunden). Deaktiviert, wenn nicht gesetzt
      - (unbegrenzt)
@@ -1219,8 +1219,8 @@ Konfigurationsbeispiel
 .. note::
    Wenn ``credentialsFile`` weggelassen wird, wird die Umgebungsvariable ``GOOGLE_APPLICATION_CREDENTIALS`` verwendet.
 
-Crawlen dynamischer Inhalte (Playwright)
-========================================
+Crawling dynamischer Inhalte (Playwright)
+=========================================
 
 Bei Seiten, die per JavaScript gerendert werden (etwa SPAs), erhält der
 gewöhnliche HTTP-Crawler nur das HTML vor dem Rendern, sodass ihr Fließtext
@@ -1230,7 +1230,7 @@ einem Headless-Browser und ruft anschließend den Inhalt ab.
 Aktivierung
 -----------
 
-Fügen Sie Folgendes zu „Konfigurationsparameter" in einer
+Fügen Sie Folgendes zu „Konfigurationsparameter“ in einer
 Web-Crawl-Konfiguration hinzu.
 
 ::
@@ -1274,7 +1274,7 @@ Konfigurationsparameter
 -----------------------
 
 Die folgenden Parameter werden mit dem Präfix ``client.`` in
-„Konfigurationsparameter" einer Crawl-Konfiguration eingetragen.
+„Konfigurationsparameter“ einer Crawl-Konfiguration eingetragen.
 
 .. list-table::
    :header-rows: 1
@@ -1309,7 +1309,7 @@ Die folgenden Parameter werden mit dem Präfix ``client.`` in
      - (leer)
 
 .. note::
-   Eine Seite, die sich mit ``location.replace(...)`` oder ``<meta http-equiv="refresh" content="0;url=...">`` selbst auf eine andere Seite weiterleitet, wird wie eine Weiterleitung behandelt: Das Ziel wird anhand der URL-Filter der Crawl-Konfiguration geprüft und unter seiner eigenen URL indiziert; ein Ziel außerhalb des Crawls wird ohne Fehler-URL übersprungen. Löst eine Weiterleitung erst aus, nachdem ``client.renderedState`` erreicht wurde (zum Beispiel ein Timer von einigen Sekunden bei ``NETWORKIDLE``), wird die Seite so indiziert, wie sie vor der Weiterleitung war; ``client.contentWaitDuration`` kann das abdecken.
+   Eine Seite, die sich mit ``location.replace(...)`` oder ``<meta http-equiv="refresh" content="0;url=...">`` selbst auf eine andere Seite weiterleitet, wird wie eine Weiterleitung behandelt: Das Ziel wird anhand der URL-Filter der Crawl-Konfiguration geprüft und unter seiner eigenen URL indiziert; ein Ziel außerhalb des Crawls wird ohne Fehler-URL übersprungen. Löst eine Weiterleitung erst aus, nachdem ``client.renderedState`` erreicht wurde (zum Beispiel ein Timer von einigen Sekunden bei ``NETWORKIDLE``), wird die Seite so indiziert, wie sie vor der Weiterleitung war; in diesem Fall können Sie die Wartezeit mit ``client.contentWaitDuration`` verlängern.
 
 Konfigurationsbeispiel
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -1338,7 +1338,7 @@ Konfigurationsbeispiel
 Nur in der DI-Definition konfigurierbare Einträge
 -------------------------------------------------
 
-Die folgenden Einträge können nicht über „Konfigurationsparameter" geändert
+Die folgenden Einträge können nicht über „Konfigurationsparameter“ geändert
 werden. Um sie zu ändern, erstellen Sie
 ``app/WEB-INF/classes/crawler/client+playwrightClient.xml`` und definieren
 die Komponente ``playwrightClient`` neu.
@@ -1425,9 +1425,9 @@ zurückliest.
 
     client.blockedResourceTypes=image,media,font,ping,beacon,cspreport
 
-Geben Sie nur Typen an, die ein Crawl nicht liest. Indem weniger der für die
-Anzeige einer Seite benötigten Ressourcen abgerufen werden, verringern sich
-sowohl die Dauer eines Crawls als auch das übertragene Datenvolumen.
+Geben Sie nur Typen an, die ein Crawl nicht liest. Wenn weniger Ressourcen abgerufen werden, die eine Seite nur für die Anzeige
+benötigt (etwa Bilder und Schriftarten), verringern sich sowohl die Dauer eines
+Crawls als auch das übertragene Datenvolumen.
 
 .. warning::
    Geben Sie ``document`` nicht an. Der Abruf der Seite selbst würde blockiert

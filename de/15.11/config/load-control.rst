@@ -12,7 +12,7 @@ Laststeuerung-Konfiguration
 - Echtzeitüberwachung der CPU-Auslastung des OpenSearch-Clusters
 - Unabhängige Schwellenwerte für Web-Anfragen und API-Anfragen konfigurierbar
 - Gibt HTTP 429 (Too Many Requests) zurück, wenn Schwellenwerte überschritten werden
-- Admin-Panel, Login, Health-Check und statische Ressourcen sind von der Steuerung ausgenommen
+- Verwaltungsoberfläche, Login, Health-Check und statische Ressourcen sind von der Steuerung ausgenommen
 - Standardmäßig deaktiviert (Schwellenwert=100)
 
 **Adaptive Laststeuerung** (``adaptive.load.control``):
@@ -59,12 +59,12 @@ Wenn die Laststeuerung aktiviert ist (ein Schwellenwert unter 100), überwacht L
 - Ruft OS-Statistiken von allen Knoten im OpenSearch-Cluster ab
 - Zeichnet die höchste CPU-Auslastung aller Knoten auf
 - Überwacht im durch ``load.control.monitor.interval`` angegebenen Intervall (Standard: 1 Sekunde)
-- Die Überwachung wird verzögert initialisiert und beim ersten Request gestartet
+- Die Überwachung wird verzögert initialisiert und bei der ersten Anfrage gestartet
 
 .. note::
    Wenn das Abrufen der Überwachungsinformationen fehlschlägt, wird die CPU-Auslastung auf 0 zurückgesetzt.
    Bei den ersten drei aufeinanderfolgenden Fehlern wird dies auf WARNING-Ebene protokolliert, ab dem vierten Fehler wird auf DEBUG-Ebene gewechselt
-   (um eine übermäßige Protokollvergrößerung durch anhaltende Fehler zu verhindern). Sobald die Überwachung einmal erfolgreich ist, wird der Fehlerzähler zurückgesetzt.
+   (um eine übermäßiges Anwachsen des Protokolls durch anhaltende Fehler zu verhindern). Sobald die Überwachung einmal erfolgreich ist, wird der Fehlerzähler zurückgesetzt.
 
 Anfragesteuerung
 ----------------
@@ -80,10 +80,12 @@ Wenn eine Anfrage eintrifft, verarbeitet LoadControlFilter sie in folgender Reih
 
 **Ausgenommene Anfragen:**
 
-- Pfade, die mit ``/admin`` beginnen (Admin-Panel)
+- Pfade, die mit ``/admin`` beginnen (Verwaltungsoberfläche)
 - Pfade, die mit ``/error`` beginnen (Fehlerseiten)
 - Pfade, die mit ``/login`` beginnen (Login-Seiten)
 - ``/api/v1/health`` und ``/api/v2/health`` (Health-Check, damit die Lebendigkeitsprüfung eines Containers unter hoher Last nicht fehlschlägt und Fess neu startet)
+- ``/robots.txt`` (robots.txt)
+- Pfade, die mit ``/themes/`` beginnen (Theme-Assets)
 - Statische Ressourcen (``.css``, ``.js``, ``.png``, ``.jpg``, ``.gif``, ``.ico``, ``.svg``, ``.woff``, ``.woff2``, ``.ttf``, ``.eot``)
 
 **Für Web-Anfragen:**
@@ -108,11 +110,11 @@ Wenn eine Anfrage eintrifft, verarbeitet LoadControlFilter sie in folgender Reih
     }
 
 .. note::
-   Wenn eine Anfrage abgelehnt wird, wird auf INFO-Ebene im Server-Log
+   Wenn eine Anfrage abgelehnt wird, wird auf INFO-Ebene im Server-Protokoll
    ``Rejecting request due to high CPU load: path=..., cpu=...%, threshold=...%``
    ausgegeben. Damit lässt sich nachvollziehen, welcher Pfad mit welchem Schwellenwert abgelehnt wurde.
 
-   Diese Meldung wird auf INFO-Ebene ausgegeben und daher bei der Standard-Protokollstufe (``warn``) nicht geschrieben. Setzen Sie ``FESS_LOG_LEVEL`` auf ``info`` und starten Sie |Fess| neu, um sie zu sehen (siehe :doc:`admin-logging`).
+   Diese Meldung wird auf INFO-Ebene ausgegeben und daher bei der Standard-Protokollebene (``warn``) nicht geschrieben. Setzen Sie ``FESS_LOG_LEVEL`` auf ``info`` und starten Sie |Fess| neu, um sie zu sehen (siehe :doc:`admin-logging`).
 
 Konfigurationsbeispiele
 =======================
@@ -181,7 +183,7 @@ Diese schützen das System mit unterschiedlichen Ansätzen.
      - HTTP 429
    * - Anwendungsbereich
      - Alle HTTP-Anfragen
-     - Web-Anfragen / API-Anfragen (Admin-Panel usw. ausgenommen)
+     - Web-Anfragen / API-Anfragen (Verwaltungsoberfläche usw. ausgenommen)
 
 Die Kombination beider Funktionen ermöglicht einen robusteren Systemschutz.
 
@@ -279,7 +281,7 @@ Crawling ist langsam
 
 **Prüfen**:
 
-1. Ob ``Cpu Load XX% is greater than YY%`` in den Logs erscheint
+1. Ob ``Cpu Load XX% is greater than YY%`` in den Protokollen erscheint
 2. Ob der ``adaptive.load.control``-Schwellenwert zu niedrig ist
 
 **Lösungen**:

@@ -63,7 +63,7 @@ Setup
 
    Führen Sie in der IDE ``org.codelibs.fess.FessBoot`` aus oder starten Sie ihn im Debug-Modus,
    und öffnen Sie im Browser http://localhost:8080/.
-   Der Administrationsbereich ist unter http://localhost:8080/admin/ erreichbar (Standardkonto: ``admin`` / ``admin``).
+   Die Verwaltungsoberfläche ist unter http://localhost:8080/admin/ erreichbar (Standardkonto: ``admin`` / ``admin``).
 
 5. Paket bauen (Erstellung des Verteilungspakets):
 
@@ -140,7 +140,7 @@ Verzeichnisstruktur
     │   ├── indexer/         # Indexverarbeitung
     │   ├── opensearch/      # OpenSearch-Zugriff (ESFlute/FreeGen-generiert)
     │   ├── llm/             # LLM-Integration
-    │   ├── ds/              # DataStore-Konnektoren
+    │   ├── ds/              # Datenspeicher-Konnektoren
     │   ├── ingest/          # Ingest (Datenverarbeitung beim Indexieren)
     │   ├── script/          # Skript-Engine
     │   ├── entity/          # Entitäten
@@ -149,7 +149,7 @@ Verzeichnisstruktur
     │   ├── fess_config.properties  # Konfiguration
     │   └── fess_*.xml              # DI-Konfiguration (app.xml, fess_ds.xml usw.)
     └── src/main/webapp/
-        └── WEB-INF/view/    # JSPs der Verwaltungs- und Anmeldebildschirme
+        └── WEB-INF/view/    # JSPs der Verwaltungsoberfläche und der Anmeldeseite
 
 Erweiterungspunkte
 ====================
@@ -161,9 +161,9 @@ Plugins
 
 Mit Plugins können Funktionen hinzugefügt werden.
 
-- **DataStore-Plugin**: Crawling von neuen Datenquellen (erbt von ``AbstractDataStore``)
-- **Script-Engine-Plugin**: Unterstützung neuer Skriptsprachen (implementiert ``ScriptEngine``)
-- **WebApp-Plugin**: Erweiterung der Weboberfläche (Überschreiben von Lasta-Di-Komponenten und Zusammenführen von Ressourcen)
+- **Datenspeicher-Plugin**: Crawling von neuen Datenquellen (erbt von ``AbstractDataStore``)
+- **Skript-Engine-Plugin**: Unterstützung neuer Skriptsprachen (implementiert ``ScriptEngine``)
+- **Webanwendungs-Plugin**: Erweiterung der Weboberfläche (Überschreiben von Lasta-Di-Komponenten und Zusammenführen von Ressourcen)
 - **Ingest-Plugin**: Datenverarbeitung beim Indexieren (erbt von ``Ingester``)
 
 Details: :doc:`plugin-architecture`
@@ -195,9 +195,9 @@ Plugin-Entwicklung
 Für Details zur Plugin-Entwicklung siehe:
 
 - :doc:`plugin-architecture` - Plugin-Architektur
-- :doc:`datastore-plugin` - DataStore-Plugin-Entwicklung
-- :doc:`script-engine-plugin` - Script-Engine-Plugin
-- :doc:`webapp-plugin` - WebApp-Plugin
+- :doc:`datastore-plugin` - Datenspeicher-Plugin-Entwicklung
+- :doc:`script-engine-plugin` - Skript-Engine-Plugin
+- :doc:`webapp-plugin` - Webanwendungs-Plugin
 - :doc:`ingest-plugin` - Ingest-Plugin
 
 Theme-Entwicklung
@@ -222,12 +222,12 @@ Tests
 - Integrationstests (``*Tests.java``): werden mit ``mvn test -P integrationTests`` ausgeführt.
   Für die Ausführung der Integrationstests sind ein laufender |Fess|-Server und OpenSearch erforderlich
 
-Logging
--------
+Protokollierung
+---------------
 
 - Log4j2 verwenden
 - ``logger.debug()`` / ``logger.info()`` / ``logger.warn()`` / ``logger.error()``
-- Keine sensiblen Informationen in Logs ausgeben
+- Keine sensiblen Informationen in Protokollen ausgeben
 
 Ressourcen
 ===========

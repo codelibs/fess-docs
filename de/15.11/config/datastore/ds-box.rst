@@ -7,7 +7,7 @@ Box-Konnektor
 
 Der Box-Konnektor bietet die Funktionalität, Dateien aus dem Box.com-Cloud-Speicher abzurufen und im |Fess|-Index zu registrieren.
 
-Dieser Konnektor verbindet sich mit dem Unternehmen mittels JWT (Server Authentication) und crawlt rekursiv die Dateien, auf die jeder Benutzer im Unternehmen zugreifen kann, indem er den jeweiligen Benutzer impersoniert. Die zu crawlenden Benutzer können mit dem Parameter ``filter_term`` eingeschränkt werden.
+Dieser Konnektor verbindet sich mit dem Unternehmen mittels JWT (Server Authentication) und crawlt rekursiv die Dateien, auf die jeder Benutzer im Unternehmen zugreifen kann, indem er die Identität des jeweiligen Benutzers annimmt (Impersonation). Die zu crawlenden Benutzer können mit dem Parameter ``filter_term`` eingeschränkt werden.
 
 Für diese Funktion ist das Plugin ``fess-ds-box`` erforderlich.
 
@@ -25,7 +25,7 @@ Methode 1: JAR-Datei direkt platzieren
 
 ::
 
-    # Aus dem CodeLibs-Repository herunterladen (15.8.0 und später sind nicht auf Maven Central)
+    # Aus dem CodeLibs-Repository herunterladen (ab 15.8.0 nicht auf Maven Central verfügbar)
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-box/X.X.X/fess-ds-box-X.X.X.jar
 
     # Platzieren
@@ -33,16 +33,16 @@ Methode 1: JAR-Datei direkt platzieren
     # oder
     cp fess-ds-box-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
 
-Methode 2: Über die Administrationsoberfläche installieren
+Methode 2: Über die Verwaltungsoberfläche installieren
 
-1. Öffnen Sie "System" -> "Plugins"
+1. Öffnen Sie „System“ -> „Plugin“
 2. Laden Sie die JAR-Datei hoch
 3. Starten Sie |Fess| neu
 
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ -> „Datenspeicher“ -> „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -214,7 +214,7 @@ Hauptfelder
    * - ``file.modified_at``
      - Datum der letzten Änderung
    * - ``file.download_url``
-     - Direkter Box-Download-URL
+     - Direkte Box-Download-URL
    * - ``file.id``
      - Box-Element-ID
    * - ``file.description``
@@ -258,7 +258,7 @@ Metadatenfelder
    * - ``file.owned_by``
      - Informationen zum Eigentümer
    * - ``file.shared_link``
-     - Freigegebene Link-Informationen
+     - Informationen zum freigegebenen Link
    * - ``file.parent``
      - Informationen zum übergeordneten Ordner
    * - ``file.item_status``
@@ -297,35 +297,35 @@ Schritte zur JWT-Authentifizierung
 
 Besuchen Sie https://app.box.com/developers/console:
 
-1. Klicken Sie auf "Create New App"
-2. Wählen Sie "Custom App"
-3. Wählen Sie als Authentifizierungsmethode "Server Authentication (with JWT)"
+1. Klicken Sie auf „Create New App“
+2. Wählen Sie „Custom App“
+3. Wählen Sie als Authentifizierungsmethode „Server Authentication (with JWT)“
 4. Geben Sie den App-Namen ein und erstellen Sie sie
 
 2. Anwendungskonfiguration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Konfigurieren Sie im Tab "Configuration":
+Konfigurieren Sie im Tab „Configuration“:
 
 **Application Scopes**:
 
-- Aktivieren Sie "Read all files and folders stored in Box"
+- Aktivieren Sie „Read all files and folders stored in Box“
 
 **Advanced Features**:
 
-- Klicken Sie auf "Generate a Public/Private Keypair"
+- Klicken Sie auf „Generate a Public/Private Keypair“
 - Laden Sie die generierte JSON-Datei herunter (wichtig!)
 
 **App Access Level**:
 
-- Wählen Sie "App + Enterprise Access"
+- Wählen Sie „App + Enterprise Access“
 
 3. Enterprise-Genehmigung
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In der Box Admin-Konsole:
+In der Box-Admin-Konsole:
 
-1. Öffnen Sie "Apps" -> "Custom Apps"
+1. Öffnen Sie „Apps“ -> „Custom Apps“
 2. Genehmigen Sie die erstellte App
 
 4. Authentifizierungsinformationen abrufen
@@ -463,7 +463,7 @@ Authentifizierungsfehler
 1. Überprüfen Sie, ob ``client_id`` und ``client_secret`` korrekt sind
 2. Überprüfen Sie, ob der private Schlüssel korrekt kopiert wurde (Zeilenumbrüche als ``\n``)
 3. Überprüfen Sie, ob die Passphrase korrekt ist
-4. Überprüfen Sie, ob die App in der Box Admin-Konsole genehmigt wurde
+4. Überprüfen Sie, ob die App in der Box-Admin-Konsole genehmigt wurde
 5. Überprüfen Sie, ob die ``enterprise_id`` korrekt ist
 
 Formatfehler beim privaten Schlüssel
@@ -492,8 +492,8 @@ Keine Dateien abrufbar
 
 **Zu überprüfen**:
 
-1. Überprüfen Sie, ob "Read all files and folders" in den Application Scopes aktiviert ist
-2. Überprüfen Sie, ob der App Access Level auf "App + Enterprise Access" gesetzt ist
+1. Überprüfen Sie, ob „Read all files and folders“ in den Application Scopes aktiviert ist
+2. Überprüfen Sie, ob der App Access Level auf „App + Enterprise Access“ gesetzt ist
 3. Überprüfen Sie, ob tatsächlich Dateien im Box-Speicher existieren
 4. Überprüfen Sie, ob das Service-Konto die entsprechenden Berechtigungen hat
 

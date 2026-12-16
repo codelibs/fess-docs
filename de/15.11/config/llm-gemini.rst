@@ -1,14 +1,14 @@
 =============================================
-Google Gemini-Konfiguration (AI-Suche / RAG)
+Google Gemini-Konfiguration (KI-Suche / RAG)
 =============================================
 
 Übersicht
 =========
 
-Diese Seite erläutert, wie Sie das Plugin ``fess-llm-gemini`` konfigurieren, damit |Fess| Google Gemini für seinen **AI-Suchmodus (RAG: Retrieval-Augmented Generation)** nutzen kann — die Beantwortung natürlichsprachlicher Fragen aus Ihrem Unternehmens-Suchindex mit zitierten Quellen. |Fess| ruft die Google AI API (Generative Language API) auf, um RAG über Ihre gecrawlten Dokumente mit Gemini-Modellen auszuführen.
+Diese Seite erläutert, wie Sie das Plugin ``fess-llm-gemini`` konfigurieren, damit |Fess| Google Gemini für seinen **KI-Suchmodus (RAG: Retrieval-Augmented Generation)** nutzen kann — die Beantwortung natürlichsprachlicher Fragen aus Ihrem Unternehmens-Suchindex mit zitierten Quellen. |Fess| ruft die Google AI API (Generative Language API) auf, um RAG über Ihre gecrawlten Dokumente mit Gemini-Modellen auszuführen.
 
 Google Gemini ist ein hochmodernes großes Sprachmodell (LLM) von Google.
-|Fess| kann die Google AI API (Generative Language API) verwenden, um die AI-Suchmodus-Funktion mit Gemini-Modellen zu realisieren.
+|Fess| kann die Google AI API (Generative Language API) verwenden, um die KI-Suchmodus-Funktion mit Gemini-Modellen zu realisieren.
 
 Durch die Verwendung von Gemini wird eine hochwertige Antwortgenerierung mit Googles neuester KI-Technologie ermöglicht.
 
@@ -25,7 +25,7 @@ Unterstützte Modelle
 
 Hauptsächlich verfügbare Modelle bei Gemini:
 
-- ``gemini-3.1-flash-lite-preview`` - Schnelles Modell, leichtgewichtig und kostengünstig (Standard)
+- ``gemini-3.5-flash-lite`` - Schnelles Modell, leichtgewichtig und kostengünstig (Standard)
 - ``gemini-3-flash-preview`` - Standard-Flash-Modell
 - ``gemini-3.1-pro`` / ``gemini-3-pro`` - Modelle mit hoher Schlussfolgerungsfähigkeit
 - ``gemini-2.5-flash`` - Stabile Version des schnellen Modells
@@ -47,8 +47,8 @@ API-Schlüssel abrufen
 ---------------------
 
 1. Besuchen Sie `Google AI Studio <https://aistudio.google.com/>`__
-2. Klicken Sie auf "Get API key"
-3. Wählen Sie "Create API key"
+2. Klicken Sie auf „Get API key“
+3. Wählen Sie „Create API key“
 4. Wählen Sie ein Projekt aus oder erstellen Sie ein neues
 5. Speichern Sie den generierten API-Schlüssel sicher
 
@@ -56,7 +56,7 @@ API-Schlüssel abrufen
    Der API-Schlüssel ist vertraulich. Beachten Sie folgende Punkte:
 
    - Nicht in Versionskontrollsysteme committen
-   - Nicht in Logs ausgeben
+   - Nicht in Protokolle schreiben
    - Mit Umgebungsvariablen oder sicheren Konfigurationsdateien verwalten
 
 Plugin-Installation
@@ -80,61 +80,61 @@ Zur Verwendung von Gemini ist die Installation des Plugins erforderlich.
 Grundeinstellungen
 ==================
 
-Die Auswahl des LLM-Anbieters (``rag.llm.name``) erfolgt über die Administrationsoberfläche oder in ``system.properties``; die Aktivierung der AI-Suchmodus-Funktion und Gemini-spezifische Einstellungen werden in ``fess_config.properties`` vorgenommen.
+Die Auswahl des LLM-Anbieters (``rag.llm.name``) erfolgt über die Verwaltungsoberfläche oder in ``system.properties``; die Aktivierung der KI-Suchmodus-Funktion und Gemini-spezifische Einstellungen werden in ``fess_config.properties`` vorgenommen.
 
 fess_config.properties konfigurieren
 -------------------------------------
 
-Fügen Sie die Aktivierungseinstellung für die AI-Suchmodus-Funktion in ``app/WEB-INF/conf/fess_config.properties`` hinzu.
+Fügen Sie die Aktivierungseinstellung für die KI-Suchmodus-Funktion in ``app/WEB-INF/classes/fess_config.properties`` hinzu.
 
 ::
 
-    # AI-Suchmodus-Funktion aktivieren
+    # KI-Suchmodus-Funktion aktivieren
     rag.chat.enabled=true
 
 LLM-Anbieter konfigurieren
 ---------------------------
 
-Der LLM-Anbietername (``rag.llm.name``) wird über die Administrationsoberfläche (Administration > System > Allgemein) oder in ``system.properties`` konfiguriert. Gemini-spezifische Einstellungen werden in ``fess_config.properties`` eingetragen.
+Der LLM-Anbietername (``rag.llm.name``) wird über die Verwaltungsoberfläche (System > Allgemein) oder in ``system.properties`` konfiguriert. Gemini-spezifische Einstellungen werden in ``fess_config.properties`` eingetragen.
 
 Minimalkonfiguration
 ~~~~~~~~~~~~~~~~~~~~
 
-``system.properties`` (auch über Administration > System > Allgemein konfigurierbar):
+``system.properties`` (auch in der Verwaltungsoberfläche unter System > Allgemein konfigurierbar):
 
 ::
 
     # LLM-Anbieter auf Gemini setzen
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
-    # AI-Suchmodus-Funktion aktivieren
+    # KI-Suchmodus-Funktion aktivieren
     rag.chat.enabled=true
 
     # Gemini API-Schlüssel
     rag.llm.gemini.api.key=AIzaSyxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Zu verwendendes Modell
-    rag.llm.gemini.model=gemini-3.1-flash-lite-preview
+    rag.llm.gemini.model=gemini-3.5-flash-lite
 
 Empfohlene Konfiguration (Produktionsumgebung)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``system.properties`` (auch über Administration > System > Allgemein konfigurierbar):
+``system.properties`` (auch in der Verwaltungsoberfläche unter System > Allgemein konfigurierbar):
 
 ::
 
     # LLM-Anbieter auf Gemini setzen
     rag.llm.name=gemini
 
-``app/WEB-INF/conf/fess_config.properties``:
+``app/WEB-INF/classes/fess_config.properties``:
 
 ::
 
-    # AI-Suchmodus-Funktion aktivieren
+    # KI-Suchmodus-Funktion aktivieren
     rag.chat.enabled=true
 
     # Gemini API-Schlüssel
@@ -166,7 +166,7 @@ Alle verfügbaren Einstellungselemente für den Gemini-Client. Alle Einstellunge
      - ``""``
    * - ``rag.llm.gemini.model``
      - Name des zu verwendenden Modells
-     - ``gemini-3.1-flash-lite-preview``
+     - ``gemini-3.5-flash-lite``
    * - ``rag.llm.gemini.api.url``
      - Basis-URL der API
      - ``https://generativelanguage.googleapis.com/v1beta``
@@ -214,10 +214,10 @@ Authentifizierung
 =================
 
 Der API-Schlüssel wird über den HTTP-Anfrageheader ``x-goog-api-key`` gesendet (die von Google empfohlene Methode).
-Er wird nicht mehr wie zuvor über den Query-Parameter ``?key=...`` an die URL angehängt, sodass der API-Schlüssel nicht in den Zugriffslogs erscheint.
+Er wird nicht mehr wie zuvor über den Query-Parameter ``?key=...`` an die URL angehängt, sodass der API-Schlüssel nicht in den Zugriffsprotokollen erscheint.
 
-Retry-Verhalten
-===============
+Wiederholungsverhalten
+======================
 
 Anfragen an die Gemini API werden bei folgenden HTTP-Statuscodes automatisch wiederholt:
 
@@ -396,8 +396,8 @@ Das Bucket-Mapping für Gemini 3.x ist wie folgt:
 
 .. note::
    Gemini 3.x verbraucht in jedem Bucket eine bestimmte Anzahl an Thinking-Tokens (selbst bei ``thinkingLevel=MINIMAL`` können einige hundert Tokens verbraucht werden).
-   Aus diesem Grund fügt |Fess| bei Verwendung von Gemini 3.x-Modellen den standardmäßigen ``maxOutputTokens`` automatisch zusätzlichen Headroom (1024 Tokens) hinzu, um das Abschneiden der Antwort durch ``finishReason=MAX_TOKENS`` zu vermeiden.
-   Bei Gemini 2.x wird mit ``thinkingBudget=0`` das Thinking selbst deaktiviert, daher wird kein zusätzlicher Headroom hinzugefügt.
+   Aus diesem Grund fügt |Fess| bei Verwendung von Gemini 3.x-Modellen dem standardmäßigen ``maxOutputTokens`` automatisch zusätzlichen Spielraum (1024 Tokens) hinzu, um das Abschneiden der Antwort durch ``finishReason=MAX_TOKENS`` zu vermeiden.
+   Bei Gemini 2.x wird mit ``thinkingBudget=0`` das Thinking selbst deaktiviert, daher wird kein zusätzlicher Spielraum hinzugefügt.
 
 .. note::
    Ein hoch konfiguriertes Thinking-Budget kann die Antwortzeit verlängern.
@@ -432,11 +432,11 @@ Das offizielle |Fess|-Image `docker-fess <https://github.com/codelibs/docker-fes
 Hinweise:
 
 - ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` lässt das ``run.sh`` des Containers das Plugin automatisch herunterladen und in ``app/WEB-INF/plugin/`` installieren
-- ``-Dfess.config.rag.chat.enabled=true`` aktiviert den AI-Suchmodus
+- ``-Dfess.config.rag.chat.enabled=true`` aktiviert den KI-Suchmodus
 - Die Umgebungsvariable ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` setzt den API-Schlüssel, ``-Dfess.config.rag.llm.gemini.model=...`` wählt das Modell
-- ``-Dfess.system.rag.llm.name=gemini`` wirkt nur als initialer Default, bevor ein Wert in OpenSearch persistiert wurde. Nach dem Start kann der Wert auch unter Administration > System > Allgemein (RAG-Sektion) geändert werden
+- ``-Dfess.system.rag.llm.name=gemini`` wirkt nur als initialer Standardwert, bevor ein Wert in OpenSearch persistiert wurde. Nach dem Start kann der Wert auch in der Verwaltungsoberfläche unter System > Allgemein (Abschnitt „KI-Suche“) geändert werden
 
-Bei Internetzugang über einen Proxy geben Sie die ``http.proxy.*``-Einstellungen von |Fess| über ``FESS_JAVA_OPTS`` an (siehe Abschnitt "HTTP-Proxy verwenden" weiter unten).
+Bei Internetzugang über einen Proxy geben Sie die ``http.proxy.*``-Einstellungen von |Fess| über ``FESS_JAVA_OPTS`` an (siehe Abschnitt „HTTP-Proxy verwenden“ weiter unten).
 
 systemd-Umgebung
 ----------------
@@ -480,7 +480,7 @@ In Docker-Umgebungen geben Sie die Werte wie folgt über ``FESS_JAVA_OPTS`` an::
 
 .. note::
    Diese Einstellung wirkt sich auch auf den HTTP-Zugriff von |Fess| insgesamt (z. B. Crawler) aus.
-   Die bisherigen Java-Systemeigenschaften (``-Dhttps.proxyHost`` usw.) werden vom Gemini-Client nicht mehr ausgewertet.
+   Die herkömmlichen Java-Systemeigenschaften (``-Dhttps.proxyHost`` usw.) werden vom Gemini-Client nicht ausgewertet.
 
 Verwendung über Vertex AI
 ==========================
@@ -505,7 +505,7 @@ Richtlinien zur Modellauswahl je nach Verwendungszweck.
      - Geschwindigkeit
      - Qualität
      - Anwendungsfall
-   * - ``gemini-3.1-flash-lite-preview``
+   * - ``gemini-3.5-flash-lite``
      - Schnell
      - Hoch
      - Leichtgewichtig und kostengünstig (Standard, unterstützt ``thinkingLevel=MINIMAL``)
@@ -569,11 +569,11 @@ Die Google AI API wird nutzungsbasiert abgerechnet (mit Gratiskontingent).
 .. note::
    Aktuelle Preise und Informationen zum Gratiskontingent finden Sie unter `Google AI Pricing <https://ai.google.dev/pricing>`__.
 
-Gleichzeitige Anfragensteuerung
+Steuerung gleichzeitiger Anfragen
 =================================
 
 In |Fess| kann die Anzahl gleichzeitiger Anfragen an Gemini gesteuert werden.
-Konfigurieren Sie dazu folgendes Property in ``fess_config.properties``.
+Konfigurieren Sie dazu folgende Eigenschaft in ``fess_config.properties``.
 
 ::
 
@@ -611,7 +611,7 @@ Authentifizierungsfehler
 Ratenbegrenzungsfehler
 ----------------------
 
-**Symptom**: "429 Resource has been exhausted"-Fehler
+**Symptom**: Fehler „429 Resource has been exhausted“
 
 **Lösung**:
 
@@ -634,7 +634,7 @@ Die Google AI API ist nur in bestimmten Regionen verfügbar. Überprüfen Sie di
 Timeout
 -------
 
-**Symptom**: Anfragen laufen in Timeout
+**Symptom**: Anfragen führen zu einem Timeout
 
 **Lösung**:
 
@@ -647,7 +647,7 @@ Timeout
 Debug-Einstellungen
 -------------------
 
-Zur Untersuchung von Problemen können Sie den Log-Level anpassen, um detaillierte Logs zu Gemini auszugeben.
+Zur Untersuchung von Problemen können Sie die Protokollebene anpassen, um detaillierte Protokolle zu Gemini auszugeben.
 
 ``app/WEB-INF/classes/log4j2.xml``:
 
@@ -673,6 +673,6 @@ Weiterführende Informationen
 - `Gemini API Documentation <https://ai.google.dev/docs>`__
 - `Google AI Pricing <https://ai.google.dev/pricing>`__
 - :doc:`llm-overview` - Übersicht LLM-Integration
-- :doc:`rag-chat` - Details zur AI-Suchmodus-Funktion
+- :doc:`rag-chat` - Details zur KI-Suchmodus-Funktion
 - :doc:`rank-fusion` - Hybride Suche: Kombination aus Keyword- und semantischer (Vektor-)Suche
-- :doc:`../user/chat-search` - Verwendung des AI-Suchmodus (Anwenderleitfaden)
+- :doc:`../user/chat-search` - Verwendung des KI-Suchmodus (Anwenderleitfaden)

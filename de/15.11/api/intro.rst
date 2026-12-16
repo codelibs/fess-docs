@@ -23,7 +23,7 @@ Voraussetzungen für die API-Nutzung
 Bevor Sie die API von |Fess| nutzen können, sind folgende Einstellungen erforderlich:
 
 - |Fess| 15.11 oder höher muss installiert und ordnungsgemäß gestartet sein
-- Die erforderlichen Einstellungen für jede API müssen in der Administrationsoberfläche aktiviert werden (siehe jeweilige API-Dokumentation)
+- Die erforderlichen Einstellungen für jede API müssen in der Verwaltungsoberfläche aktiviert werden (siehe jeweilige API-Dokumentation)
 - Der Zugriff auf die API-Endpunkte muss über das Netzwerk möglich sein
 
 Online-Zugriff

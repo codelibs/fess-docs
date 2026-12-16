@@ -58,8 +58,8 @@ Dieser Wert kann über ``fess_config.properties`` nicht geändert werden.
    -löschungen verbunden sind. Sie hat keinen Einfluss auf den Timeout dieser Funktion
    (Scroll-Suche).
 
-Konfiguration der Response-Felder
------------------------------------
+Konfiguration der Antwortfelder
+-------------------------------
 
 Sie können die Felder anpassen, die in den Suchergebnissen enthalten sind.
 Standardmäßig werden zahlreiche Felder zurückgegeben; Sie können jedoch zusätzliche Felder
@@ -73,7 +73,7 @@ angeben.
 Mehrere Felder werden durch Komma getrennt aufgelistet.
 
 .. note::
-   Das Feld ``content`` ist standardmäßig nicht in den Response-Feldern enthalten. Um den
+   Das Feld ``content`` ist standardmäßig nicht in den Antwortfeldern enthalten. Um den
    vollständigen Text abzurufen, sind beide obigen Einstellungen erforderlich.
    ``query.additional.scroll.response.fields`` fügt das Feld zu den aus dem Index abgerufenen Feldern
    hinzu, ``query.additional.api.response.fields`` zu den Feldern, die die API ausgeben darf. Mit nur
@@ -100,8 +100,8 @@ Pro Zeile wird ein Dokument im JSON-Format ausgegeben.
 
     curl "http://localhost:8080/api/v2/documents/all?q=Fess"
 
-Request-Parameter
-------------------
+Anfrageparameter
+----------------
 
 Für die Scroll-Suche können folgende Parameter verwendet werden:
 
@@ -193,13 +193,13 @@ Zugriffskontrolle
    eingeschränkt werden soll, konfigurieren Sie eine IP-Adressen-Beschränkung oder
    Authentifizierung über einen Reverse-Proxy.
 
-Response-Format
-===============
+Antwortformat
+=============
 
 NDJSON-Format
 --------------
 
-Die Response der Scroll-Suche wird im NDJSON-Format (Newline Delimited JSON) zurückgegeben.
+Die Antwort der Scroll-Suche wird im NDJSON-Format (Newline Delimited JSON) zurückgegeben.
 Der Content-Type ist ``application/x-ndjson; charset=UTF-8``.
 Jede Zeile repräsentiert ein Dokument, das in der Form ``{"data": {...}}`` eingeschlossen ist.
 
@@ -219,7 +219,7 @@ Verhalten im Fehlerfall
 ------------------------
 
 Tritt auf der Serverseite ein Fehler auf, nachdem die Übertragung des Streams begonnen hat,
-wird in der letzten Zeile der Response folgende Fehler-Abschlusszeile ausgegeben:
+wird in der letzten Zeile der Antwort folgende Fehler-Abschlusszeile ausgegeben:
 
 ::
 
@@ -232,8 +232,8 @@ wird in der letzten Zeile der Response folgende Fehler-Abschlusszeile ausgegeben
    wird keine Abschlusszeile ausgegeben und der Stream endet vorzeitig. Behandeln Sie daher auch
    unerwartete Verbindungsabbrüche als Fehler.
 
-Response-Felder
-----------------
+Antwortfelder
+-------------
 
 Standardmäßig enthaltene Felder:
 
@@ -263,13 +263,13 @@ Standardmäßig enthaltene Felder:
 - ``site_path``: Site-Pfad
 
 .. note::
-   Die tatsächlich ausgegebenen Felder sind auf die für die API-Response zugelassenen Felder
+   Die tatsächlich ausgegebenen Felder sind auf die für die API-Antwort zugelassenen Felder
    beschränkt. Felder ohne Wert werden nicht ausgegeben.
 
 .. note::
    ``content`` (Volltext) ist standardmäßig nicht enthalten.
    Er wird ausgegeben, wenn er sowohl zu ``query.additional.scroll.response.fields`` als auch zu
-   ``query.additional.api.response.fields`` hinzugefügt wird (siehe Konfiguration der Response-Felder).
+   ``query.additional.api.response.fields`` hinzugefügt wird (siehe Konfiguration der Antwortfelder).
 
 Datenverarbeitungsbeispiele
 ============================
@@ -291,7 +291,7 @@ Verarbeitungsbeispiel mit Python
 
     response = requests.get(url, params=params, stream=True)
 
-    # NDJSON-Response zeilenweise verarbeiten
+    # NDJSON-Antwort zeilenweise verarbeiten
     for line in response.iter_lines():
         if line:
             record = json.loads(line)
@@ -453,13 +453,13 @@ Speichermangel-Fehler
 2. Erhöhen Sie den Heap-Speicher von |Fess|.
 3. Überprüfen Sie den Heap-Speicher von OpenSearch.
 
-Response ist leer
-------------------
+Die Antwort ist leer
+--------------------
 
 1. Überprüfen Sie, ob die Suchabfrage korrekt ist.
 2. Überprüfen Sie, ob die angegebenen Labels oder Filterbedingungen korrekt sind.
 3. Aufgrund der rollenbasierten Zugriffskontrolle sind Dokumente ohne Leseberechtigung nicht
-   im Ergebnis enthalten. Überprüfen Sie die Rolleneinstellungen des Requests.
+   im Ergebnis enthalten. Überprüfen Sie die Rolleneinstellungen der Anfrage.
 
 Referenzinformationen
 =====================

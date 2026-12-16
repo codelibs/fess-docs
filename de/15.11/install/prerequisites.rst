@@ -1,6 +1,6 @@
-==================
+===================
 Systemanforderungen
-==================
+===================
 
 Auf dieser Seite werden die Hardware- und Softwareanforderungen beschrieben, die für den Betrieb von |Fess| erforderlich sind.
 
@@ -171,7 +171,7 @@ Checkliste für Voraussetzungen
      - □
    * - Ist ausreichend Festplattenkapazität vorhanden?
      - □
-   * - Funktioniert die Netzwerkverbindung? (beim Crawlen externer Sites)
+   * - Funktioniert die Netzwerkverbindung? (beim Crawling externer Sites)
      - □
 
 Nächste Schritte

@@ -30,13 +30,14 @@ Unterstützte Skriptsprachen
    * - Groovy
      - ``groovy``
      - Wird als ``fess-script-groovy``-Plugin bereitgestellt, das **nicht Teil der
-       Distribution ist**. Installieren Sie es über die Administrationsoberfläche oder
+       Distribution ist**. Installieren Sie es über die Verwaltungsoberfläche oder
        mit ``bin/fess-setup install plugin fess-script-groovy``.
    * - OGNL
      - ``ognl``
      - Wird als ``fess-script-ognl``-Plugin bereitgestellt, das **nicht Teil der
-       Distribution ist**. Es wertet einen einzelnen Ausdruck aus (keine Anweisungen). Siehe
-       :doc:`scripting-ognl`.
+       Distribution ist**. Installieren Sie es über die Verwaltungsoberfläche oder mit
+       ``bin/fess-setup install plugin fess-script-ognl``. Es wertet einen einzelnen Ausdruck
+       aus (keine Anweisungen). Siehe :doc:`scripting-ognl`.
 
 .. note::
    Eine Skript-Konfiguration ohne hinterlegten Skripttyp wird als Groovy behandelt.
@@ -82,11 +83,11 @@ Datenspeicher-Konnektors.
    (z. B. ``title=enabled === "true" ? name : null``). Klassen werden über ihren
    vollständig qualifizierten Namen (FQCN) inline referenziert.
 
-Pfad-Mapping
-------------
+Pfadzuordnung
+-------------
 
-Pfad-Mapping dient zur Normalisierung und Transformation von Crawling-URLs.
-Standardmäßig wird es als Paar aus „Regulärem Ausdruck" und „Ersetzungszeichenkette"
+Die Pfadzuordnung dient zur Normalisierung und Transformation von Crawl-URLs.
+Standardmäßig wird sie als Paar aus den Feldern „Regulärer Ausdruck“ und „Ersetzung“
 konfiguriert — dies ist kein Skript.
 Beispielsweise ersetzt der reguläre Ausdruck ``http://`` mit der Ersetzungszeichenkette
 ``https://`` das URL-Schema.
@@ -99,7 +100,7 @@ Engine überein, wird der restliche Teil von dieser Engine als Skript ausgewerte
 JavaScript-Engine. Stimmt der Teil vor dem Doppelpunkt mit keiner registrierten
 Engine überein — etwa ``https://`` in einer gewöhnlichen Ersetzungszeichenkette —,
 wird die gesamte Zeichenkette nicht als Skript behandelt, sondern unverändert als
-regulärer Ersetzungsstring verwendet. Wird die Zeichenkette als Skript ausgewertet,
+Ersetzungszeichenkette des regulären Ausdrucks verwendet. Wird die Zeichenkette als Skript ausgewertet,
 stehen darin ``url`` (die zu transformierende URL-Zeichenkette) und ``matcher``
 (der ``java.util.regex.Matcher`` des regulären Ausdrucks) zur Verfügung.
 
@@ -127,14 +128,14 @@ Anweisungsblock ausgeführt. Details siehe :doc:`scripting-javascript`.
 
 Methoden wie ``logLevel("info")`` gehören zur Job-Klasse (``ExecJob`` und deren
 Unterklassen) und können per Method-Chaining aufgerufen werden. Informationen zur
-``executor``-Variablen finden Sie im Abschnitt „Ausführungskontext und verfügbare Objekte".
+``executor``-Variablen finden Sie im Abschnitt „Ausführungskontext und verfügbare Objekte“.
 
 Grundlegende Syntax
 ===================
 
 Im Folgenden finden Sie grundlegende JavaScript-Syntaxbeispiele. Kommentare werden mit
 ``//`` (Zeilenkommentar) oder ``/* */`` (Blockkommentar) angegeben. Beachten Sie, dass
-Kommentare mit ``#`` auch in JavaScript nicht verwendet werden können.
+Kommentare mit ``#`` in JavaScript nicht verwendet werden können.
 
 Variablenzugriff
 ----------------
@@ -206,7 +207,7 @@ Nur ``container`` ist in allen Kontexten verfügbar.
      - Die vom Datenspeicher abgerufenen Felder stehen als Variablen zur Verfügung
        (Variablennamen und Präfixe variieren je nach Konnektor; bei CSV/JSON werden
        Feldnamen direkt als Variablen verwendet)
-   * - Pfad-Mapping
+   * - Pfadzuordnung
      - ``url`` ``matcher``
      - Die zu transformierende URL-Zeichenkette und der ``Matcher`` des regulären Ausdrucks
        (nur wenn die Ersetzung das Präfix ``(Engine-Name):`` trägt; der vorangestellte
@@ -218,7 +219,7 @@ Nur ``container`` ist in allen Kontexten verfügbar.
 .. note::
    Andere Objekte als ``container`` werden nur in bestimmten Kontexten injiziert.
    Beispielsweise ist ``executor`` ausschließlich in geplanten Aufgaben verfügbar und
-   steht in Datenspeicher-Skripten oder beim Pfad-Mapping nicht zur Verfügung.
+   steht in Datenspeicher-Skripten oder bei der Pfadzuordnung nicht zur Verfügung.
 
 Sicherheit
 ==========
@@ -230,7 +231,7 @@ Sicherheit
 - Skripte werden auf dem Server ausgeführt
 - Zugriff auf das Dateisystem und Netzwerk ist möglich
 - Stellen Sie sicher, dass nur Benutzer mit Administratorrechten Skripte bearbeiten können
-- Die Skriptausführung wird im Audit-Log (``audit.log``) protokolliert.
+- Die Skriptausführung wird im Audit-Protokoll (``audit.log``) protokolliert.
   Die Protokollierung wird über ``script.audit.log.enabled`` gesteuert; der Standardwert
   ist ``true``. Die maximale Länge der protokollierten Skriptzeichenkette wird über
   ``script.audit.log.max.length`` gesteuert; der Standardwert beträgt ``100`` Zeichen.
@@ -265,7 +266,7 @@ in ``app/WEB-INF/classes/log4j2.xml`` ein.
 
     <Logger name="fess.script" level="DEBUG"/>
 
-Um Debug-Protokolle der Skript-Engine selbst zu aktivieren, setzen Sie den Protokolllevel
+Um Debug-Protokolle der Skript-Engine selbst zu aktivieren, setzen Sie die Protokollebene
 des Pakets ``org.codelibs.fess.script`` auf ``DEBUG``.
 
 ::

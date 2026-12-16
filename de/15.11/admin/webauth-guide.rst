@@ -1,12 +1,12 @@
-==================
+=====================
 Web-Authentifizierung
-==================
+=====================
 
 Übersicht
 =========
 
-Hier wird die Konfigurationsmethode erläutert, wenn Web-Authentifizierung für das Crawlen von Webs erforderlich ist.
-|Fess| unterstützt das Crawlen mit BASIC-, DIGEST-, NTLM- und FORM-Authentifizierung.
+Hier wird die Konfigurationsmethode erläutert, wenn Web-Authentifizierung für das Crawling von Websites erforderlich ist.
+|Fess| unterstützt das Crawling mit BASIC-, DIGEST-, NTLM- und FORM-Authentifizierung.
 
 Verwaltung
 ==========
@@ -23,7 +23,7 @@ Klicken Sie auf den Konfigurationsnamen, um ihn zu bearbeiten.
 Konfiguration erstellen
 -----------------------
 
-Um die Web-Authentifizierungskonfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen".
+Um die Web-Authentifizierungskonfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 
@@ -69,7 +69,7 @@ Sie können BASIC-, DIGEST-, NTLM- oder FORM-Authentifizierung verwenden.
    Ein als DIGEST gespeicherter Eintrag wird beispielsweise per BASIC gesendet, wenn der Server nur BASIC anfordert (über HTTP liegen die Zugangsdaten dann praktisch im Klartext vor).
    Ein als BASIC gespeicherter Eintrag antwortet mit DIGEST, wenn der Server DIGEST anfordert.
    NTLM und BASIC/DIGEST sind nicht gegeneinander austauschbar.
-   Wählen Sie ein Schema, das der Server nicht verwendet, werden keine Zugangsdaten gesendet und die Dokumente der Site nicht indexiert.
+   Wenn Sie ein Schema wählen, das der Server nicht verwendet, werden keine Zugangsdaten gesendet und die Dokumente der Site nicht indexiert.
    Wählen Sie das vom Server verwendete Verfahren und verwenden Sie nach Möglichkeit HTTPS.
 
 Benutzername
@@ -115,15 +115,15 @@ Wenn die Authentifizierung fehlschlägt
 --------------------------------------
 
 Sind die Zugangsdaten falsch, oder stimmen Hostname, Port oder Realm nicht mit der Site überein, sodass keine Zugangsdaten gesendet werden, antwortet der Server mit 401 (Unauthorized), und die Dokumente der Site werden nicht indexiert.
-Ein 401 wird als Fehler-URL erfasst; prüfen Sie es unter :doc:`failureurl-guide`.
+Ein 401 wird als Fehler-URL erfasst; prüfen Sie dies unter :doc:`failureurl-guide`.
 Die HTTP-Statuscodes, die als Fehler-URL erfasst werden, lassen sich mit ``crawler.failure.url.status.codes`` ändern (:doc:`../config/crawler-advanced`).
 Ein 401 löscht bereits indexierte Dokumente nicht.
 
 Konfiguration löschen
 ---------------------
 
-Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen". Es wird ein Bestätigungsdialog angezeigt.
-Klicken Sie auf die Schaltfläche „Löschen", um die Konfiguration zu löschen.
+Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen“. Es wird ein Bestätigungsdialog angezeigt.
+Klicken Sie auf die Schaltfläche „Löschen“, um die Konfiguration zu löschen.
 
 .. |image0| image:: ../../../resources/images/de/15.11/admin/webauth-1.png
 .. |image1| image:: ../../../resources/images/de/15.11/admin/webauth-2.png

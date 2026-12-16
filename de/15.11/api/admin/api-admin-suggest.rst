@@ -5,15 +5,15 @@ Suggest API
 Übersicht
 =========
 
-Die Suggest API dient zur Verwaltung der Suggest-Wörter (Suchvorschläge), die von der Suggest-Funktion in |Fess| verwendet werden.
-Sie können statistische Informationen zur Anzahl der Suggest-Wörter abrufen und Suggest-Wörter löschen.
+Die Suggest API dient zur Verwaltung der Vorschlagswörter, die von der Vorschlagsfunktion in |Fess| verwendet werden.
+Sie können statistische Informationen zur Anzahl der Vorschlagswörter abrufen und Vorschlagswörter löschen.
 
-Suggest-Wörter werden entweder aus gecrawlten Dokumenten generiert (Dokument-Herkunft) oder aus den Suchanfragen der Benutzer (Suchanfrage-Herkunft). Über diese API können Sie Suggest-Wörter nach Herkunftstyp oder alle zusammen löschen.
+Vorschlagswörter werden entweder aus gecrawlten Dokumenten generiert (Dokument-Herkunft) oder aus den Suchanfragen der Benutzer (Suchanfrage-Herkunft). Über diese API können Sie Vorschlagswörter nach Herkunftstyp oder alle zusammen löschen.
 
 Authentifizierung
 =================
 
-Für den Zugriff auf diese API ist eine Authentifizierung mittels Zugriffstoken erforderlich. Geben Sie das Zugriffstoken im Request-Header an.
+Für den Zugriff auf diese API ist eine Authentifizierung mittels Zugriffstoken erforderlich. Geben Sie das Zugriffstoken im Anfrage-Header an.
 
 ::
 
@@ -41,31 +41,31 @@ Endpunktliste
      - Beschreibung
    * - GET
      - /
-     - Statistische Informationen zu Suggest-Wörtern abrufen
+     - Statistische Informationen zu Vorschlagswörtern abrufen
    * - DELETE
      - /all
-     - Alle Suggest-Wörter löschen
+     - Alle Vorschlagswörter löschen
    * - DELETE
      - /document
-     - Aus Dokumenten abgeleitete Suggest-Wörter löschen
+     - Aus Dokumenten abgeleitete Vorschlagswörter löschen
    * - DELETE
      - /query
-     - Aus Suchanfragen abgeleitete Suggest-Wörter löschen
+     - Aus Suchanfragen abgeleitete Vorschlagswörter löschen
 
-Statistische Informationen zu Suggest-Wörtern abrufen
-=====================================================
+Statistische Informationen zu Vorschlagswörtern abrufen
+=======================================================
 
-Ruft statistische Informationen zur Anzahl der Suggest-Wörter ab.
+Ruft statistische Informationen zur Anzahl der Vorschlagswörter ab.
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/suggest
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -81,8 +81,8 @@ Response
       }
     }
 
-Response-Felder
-~~~~~~~~~~~~~~~
+Antwortfelder
+~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -91,30 +91,30 @@ Response-Felder
    * - Feld
      - Beschreibung
    * - ``setting.total_words_num``
-     - Gesamtzahl der Suggest-Wörter (Anzahl der im Suggest-Index registrierten Suggest-Wörter)
+     - Gesamtzahl der Vorschlagswörter (Anzahl der im Vorschlagsindex registrierten Vorschlagswörter)
    * - ``setting.document_words_num``
-     - Anzahl der aus Dokumenten abgeleiteten Suggest-Wörter (Suggest-Wörter mit einer Dokumenthäufigkeit von 1 oder mehr)
+     - Anzahl der aus Dokumenten abgeleiteten Vorschlagswörter (Vorschlagswörter mit einer Dokumenthäufigkeit von 1 oder mehr)
    * - ``setting.query_words_num``
-     - Anzahl der aus Suchanfragen abgeleiteten Suggest-Wörter (Suggest-Wörter mit einer Anfragehäufigkeit von 1 oder mehr)
+     - Anzahl der aus Suchanfragen abgeleiteten Vorschlagswörter (Vorschlagswörter mit einer Anfragehäufigkeit von 1 oder mehr)
 
 .. note::
 
-   ``document_words_num`` und ``query_words_num`` schließen sich nicht gegenseitig aus. Wenn ein Suggest-Wort sowohl aus Dokumenten als auch aus Suchanfragen stammt, wird es in beiden Zählungen berücksichtigt. Daher kann die Summe von ``document_words_num`` und ``query_words_num`` von ``total_words_num`` abweichen.
+   ``document_words_num`` und ``query_words_num`` schließen sich nicht gegenseitig aus. Wenn ein Vorschlagswort sowohl aus Dokumenten als auch aus Suchanfragen stammt, wird es in beiden Zählungen berücksichtigt. Daher kann die Summe von ``document_words_num`` und ``query_words_num`` von ``total_words_num`` abweichen.
 
-Alle Suggest-Wörter löschen
-============================
+Alle Vorschlagswörter löschen
+=============================
 
-Löscht alle Suggest-Wörter. Es werden alle Suggest-Wörter im Suggest-Index gelöscht, unabhängig davon, ob sie aus Dokumenten oder Suchanfragen stammen.
+Löscht alle Vorschlagswörter. Es werden alle Vorschlagswörter im Vorschlagsindex gelöscht, unabhängig davon, ob sie aus Dokumenten oder Suchanfragen stammen.
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/suggest/all
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -125,20 +125,20 @@ Response
       }
     }
 
-Aus Dokumenten abgeleitete Suggest-Wörter löschen
-==================================================
+Aus Dokumenten abgeleitete Vorschlagswörter löschen
+===================================================
 
-Löscht die aus Dokumenten generierten Suggest-Wörter (Suggest-Wörter mit Dokument-Herkunft).
+Löscht die aus Dokumenten generierten Vorschlagswörter (Vorschlagswörter mit Dokument-Herkunft).
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/suggest/document
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -149,20 +149,20 @@ Response
       }
     }
 
-Aus Suchanfragen abgeleitete Suggest-Wörter löschen
-====================================================
+Aus Suchanfragen abgeleitete Vorschlagswörter löschen
+=====================================================
 
-Löscht die aus Suchanfragen generierten Suggest-Wörter (Suggest-Wörter mit Suchanfrage-Herkunft).
+Löscht die aus Suchanfragen generierten Vorschlagswörter (Vorschlagswörter mit Suchanfrage-Herkunft).
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/suggest/query
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -176,7 +176,7 @@ Response
 Fehlerantwort
 =============
 
-Wenn die Löschoperation fehlschlägt, wird der HTTP-Status ``400`` zurückgegeben, ``status`` im Response-Body wird auf ``1`` (BAD_REQUEST) gesetzt und ``message`` enthält eine Fehlermeldung.
+Wenn die Löschoperation fehlschlägt, wird der HTTP-Status ``400`` zurückgegeben, ``status`` im Antwortkörper wird auf ``1`` (BAD_REQUEST) gesetzt und ``message`` enthält eine Fehlermeldung.
 
 .. code-block:: json
 
@@ -188,7 +188,7 @@ Wenn die Löschoperation fehlschlägt, wird der HTTP-Status ``400`` zurückgegeb
       }
     }
 
-Wenn das Zugriffstoken fehlt, ungültig ist oder keine ausreichenden Berechtigungen vorliegen, wird ``status`` im Response-Body auf ``3`` (UNAUTHORIZED) gesetzt. Eine Liste der ``status``-Werte und HTTP-Statuscodes finden Sie unter :doc:`api-admin-overview`.
+Wenn das Zugriffstoken fehlt, ungültig ist oder keine ausreichenden Berechtigungen vorliegen, wird ``status`` im Antwortkörper auf ``3`` (UNAUTHORIZED) gesetzt. Eine Liste der ``status``-Werte und HTTP-Statuscodes finden Sie unter :doc:`api-admin-overview`.
 
 Verwendungsbeispiele
 ====================
@@ -201,24 +201,24 @@ Statistische Informationen abrufen
     curl -X GET "http://localhost:8080/api/admin/suggest" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-Alle Suggest-Wörter löschen
-----------------------------
+Alle Vorschlagswörter löschen
+-----------------------------
 
 .. code-block:: bash
 
     curl -X DELETE "http://localhost:8080/api/admin/suggest/all" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-Aus Dokumenten abgeleitete Suggest-Wörter löschen
---------------------------------------------------
+Aus Dokumenten abgeleitete Vorschlagswörter löschen
+---------------------------------------------------
 
 .. code-block:: bash
 
     curl -X DELETE "http://localhost:8080/api/admin/suggest/document" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-Aus Suchanfragen abgeleitete Suggest-Wörter löschen
-----------------------------------------------------
+Aus Suchanfragen abgeleitete Vorschlagswörter löschen
+-----------------------------------------------------
 
 .. code-block:: bash
 
@@ -229,6 +229,6 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-badword` - Bad Word API
-- :doc:`api-admin-elevateword` - Elevate Word API
-- :doc:`../../admin/suggest-guide` - Suggest Verwaltungsanleitung
+- :doc:`api-admin-badword` - BadWord API
+- :doc:`api-admin-elevateword` - ElevateWord API
+- :doc:`../../admin/suggest-guide` - Vorschlagswort-Verwaltungsanleitung

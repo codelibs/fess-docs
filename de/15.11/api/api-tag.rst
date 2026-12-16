@@ -33,7 +33,7 @@ Funktionsweise der Tags
   auch kein freigegebenes.
 - Nur der Besitzer kann ein Tag ändern, löschen und an Dokumente vergeben oder davon entfernen. Ein
   freigegebenes Tag eines anderen Benutzers kann nur angezeigt und zum Filtern verwendet werden.
-  Administratoren verwalten alle Tags im Verwaltungsbildschirm (siehe :doc:`../admin/tagtype-guide`).
+  Administratoren verwalten alle Tags in der Verwaltungsoberfläche (siehe :doc:`../admin/tagtype-guide`).
 - Ein Tag wird an die URL eines Dokuments vergeben, sodass jedes indexierte Dokument mit dieser URL
   es erhält. Die Ausnahme ist ein Tag mit virtuellem Host: Es wird nur an die Dokumente der
   Crawl-Einstellungen vergeben, die diesen virtuellen Host haben; dieselbe URL, die für zwei virtuelle
@@ -53,7 +53,7 @@ Jedes Tag hat zwei Bezeichner.
     ``id``.
 
 Ein Tag-Name wird NFKC-normalisiert, Leerzeichenfolgen werden zu einem Leerzeichen zusammengefasst,
-und Anfang und Ende werden getrimmt. Das Ergebnis muss 1 bis ``user.tag.name.max.length``
+und Leerzeichen am Anfang und Ende werden entfernt. Das Ergebnis muss 1 bis ``user.tag.name.max.length``
 (Standard: ``50``) Zeichen lang sein; Namen mit einem Steuer- oder Formatzeichen (etwa einem
 Nullbreitenzeichen oder einer Bidi-Überschreibung) werden abgelehnt.
 
@@ -65,7 +65,7 @@ Wenn virtuelle Hosts konfiguriert sind, folgen Tags wie die Tag-Facette dem virt
 - Ein Tag speichert den virtuellen Host der Anfrage, die es erstellt hat.
 - Bei einer Anfrage, die zu einem virtuellen Host passt, listen ``GET /api/v2/tags`` und das Feld ``addable`` der Dokument-Tag-Endpunkte nur die Tags des Aufrufers dieses virtuellen Hosts auf. Ein Tag eines anderen virtuellen Hosts oder ein Tag ohne virtuellen Host wird nicht aufgelistet. Es umzubenennen, zu löschen oder per ``id`` auf ein Dokument zu setzen, ergibt ``not_found`` (404). Es per ``name`` auf ein Dokument zu setzen, ergibt ``conflict`` (409), weil ein Aufrufer über alle virtuellen Hosts hinweg nur ein Tag je Name hat. Eine Anfrage, die zu keinem virtuellen Host passt, sieht alle Tags.
 - Ein Tag eines virtuellen Hosts wird nur dann auf ein Dokument gesetzt, wenn die Crawl-Einstellungen des Dokuments diesen virtuellen Host enthalten. Das gilt, wenn das Dokument erneut indiziert wird, wenn der Job ``tag_updater`` läuft und wenn das Tag auf das Dokument gesetzt wird. Ein Tag ohne virtuellen Host und ein Dokument ohne virtuellen Host sind nicht eingeschränkt.
-- Ein Administrator kann den virtuellen Host eines Tags ändern oder das Tag auf dem Bildschirm „Tag-Typ" löschen (siehe :doc:`../admin/tagtype-guide`).
+- Ein Administrator kann den virtuellen Host eines Tags ändern oder das Tag auf dem Bildschirm „Tag“ löschen (siehe :doc:`../admin/tagtype-guide`).
 
 Tags in der Suche
 =================
@@ -80,7 +80,7 @@ wie folgt.
 - ``facet.field=tag`` liefert in ``facet_field`` eine Facette der für den Aufrufer sichtbaren Tags.
   Neben ``value`` und ``count`` hat jeder Bucket ``label`` (den Tag-Namen), ``owner``, ``mine`` und
   ``shared``.
-- ``fields.tag=<Wert>`` grenzt die Ergebnisse auf Dokumente mit einem Tag ein. Übergeben Sie den
+- ``fields.tag=<value>`` grenzt die Ergebnisse auf Dokumente mit einem Tag ein. Übergeben Sie den
   ``value`` aus ``tags`` eines Treffers oder aus einem Facetten-Bucket unverändert.
 
 Eine Bedingung auf Tags (``fields.tag``, ``tag:``, ``ex_q``, ``facet.query``) trifft nur den exakten
@@ -148,7 +148,7 @@ Bei Erfolg (200) werden die folgenden Felder direkt unter ``response`` des gemei
 
    * - ``tags``
      - Die Tags des Aufrufers. Jedes hat ``id``, ``value``, ``name``, ``shared`` (``true`` für ein
-       freigegebenes Tag), ``sort_order`` und ``path_count`` (die Anzahl der URLs mit dem Tag).
+       freigegebenes Tag), ``sort_order`` (Sortierreihenfolge) und ``path_count`` (die Anzahl der URLs mit dem Tag).
 
 Tabelle: Antwortfelder
 
@@ -382,9 +382,9 @@ HTTP-Status zurück.
    * - Statuscode
      - Beschreibung
    * - 400 Bad Request
-     - Wenn die Anfrage ungültig ist, auch wenn Tags deaktiviert sind, der Tag-Name ungültig ist, ein
-       erforderliches Feld fehlt oder ``user.tag.max.tags`` bzw. ``user.tag.max.paths``
-       überschritten würde.
+     - Wenn die Anfrage ungültig ist. Dazu zählen deaktivierte Tags, ein ungültiger Tag-Name, ein
+       fehlendes erforderliches Feld und das Überschreiten von ``user.tag.max.tags`` bzw.
+       ``user.tag.max.paths``.
    * - 401 Unauthorized
      - Ohne Anmeldung (ein Zugriffstoken ersetzt sie nicht).
    * - 403 Forbidden
@@ -436,7 +436,7 @@ Die folgenden Einstellungen in ``fess_config.properties`` passen die Tags an.
      - ``10000``
    * - ``user.tag.queue.max.size``
      - Maximale Anzahl Änderungen, die im Speicher gehalten werden, bis sie die Dokumente erreichen.
-       Eine Änderung darüber hinaus wird mit einem WARN-Log verworfen.
+       Eine Änderung darüber hinaus wird mit einem WARN-Protokolleintrag verworfen.
      - ``10000``
    * - ``user.tag.process.batch.size``
      - Anzahl der URLs pro Bulk-Anfrage, wenn Änderungen auf die Dokumente angewendet werden.

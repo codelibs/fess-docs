@@ -10,10 +10,10 @@ Durch die Verwendung von SAML-Authentifizierung können Benutzerinformationen, d
 
 .. note::
    Die Unterstützung für die SAML-Authentifizierung kommt aus dem Plugin ``fess-sso-saml``,
-   das nicht Teil der Distribution ist. Installieren Sie es über die Seite **System > Plugin**
-   in der Administrationsoberfläche oder mit ``bin/fess-setup install plugin fess-sso-saml``.
+   das nicht Teil der Distribution ist. Installieren Sie es über die Seite „System > Plugin“
+   in der Verwaltungsoberfläche oder mit ``bin/fess-setup install plugin fess-sso-saml``.
    Das Plugin verarbeitet SAML-Nachrichten mit der SAML-Bibliothek `saml4j <https://github.com/codelibs/saml4j>`__.
-   Bis dahin wird eine Anfrage an ``/sso/`` mit ``sso.type=saml`` nur zur Anmeldeseite
+   Bis zur Installation wird eine Anfrage an ``/sso/`` mit ``sso.type=saml`` nur zur Anmeldeseite
    zurückgeleitet.
 
 Funktionsweise der SAML-Authentifizierung
@@ -21,23 +21,23 @@ Funktionsweise der SAML-Authentifizierung
 
 Bei der SAML-Authentifizierung fungiert |Fess| als SP (Service Provider) und arbeitet mit einem externen IdP zur Authentifizierung zusammen.
 
-1. Benutzer greift auf den |Fess| SSO-Endpunkt (``/sso/``) zu
+1. Der Benutzer greift auf den |Fess|-SSO-Endpunkt (``/sso/``) zu
 2. |Fess| leitet die Authentifizierungsanfrage an den IdP weiter
-3. Benutzer authentifiziert sich beim IdP
-4. IdP sendet SAML-Assertion an |Fess|
+3. Der Benutzer authentifiziert sich beim IdP
+4. Der IdP sendet die SAML-Assertion an |Fess|
 5. |Fess| validiert die Assertion und meldet den Benutzer an
 
 .. note::
    Unterstützt wird ausschließlich die SP-initiierte Anmeldung, die wie oben beschrieben am
-   |Fess| SSO-Endpunkt (``/sso/``) beginnt. |Fess| bindet jede SAML-Antwort an die ID der von ihm
+   |Fess|-SSO-Endpunkt (``/sso/``) beginnt. |Fess| bindet jede SAML-Antwort an die ID der von ihm
    gesendeten AuthnRequest. Eine IdP-initiierte (unaufgeforderte) Antwort, etwa von einer
-   |Fess| -Kachel im Okta-Dashboard oder im Portal „Meine Apps" von Microsoft Entra ID, hat daher
+   |Fess|-Kachel im Okta-Dashboard oder im Portal „Meine Apps“ von Microsoft Entra ID, hat daher
    keine zugehörige AuthnRequest und wird abgelehnt. Wenn Sie auf der IdP-Seite eine Kachel
-   anlegen, lassen Sie diese auf den |Fess| -Endpunkt ``/sso/`` verweisen.
+   anlegen, lassen Sie diese auf den |Fess|-Endpunkt ``/sso/`` verweisen.
 
-   Beachten Sie: In 15.7 funktionierte eine IdP-initiierte Anmeldung zufällig, wenn
+   Beachten Sie: In 15.7 funktionierte eine IdP-initiierte Anmeldung faktisch, wenn
    ``tomcat.sameSiteCookies=none`` gesetzt war. |Fess| schickte die nicht zuordenbare Antwort an den
-   IdP zurück, und der IdP lieferte sofort eine angeforderte Assertion. In 15.8 erfolgt dieses
+   IdP zurück, und der IdP lieferte sofort die Assertion einer SP-initiierten Anmeldung. In 15.8 erfolgt dieses
    Zurückschicken nicht mehr, sodass die IdP-initiierte Anmeldung nicht funktioniert.
 
 Für die Integration mit rollenbasierter Suche siehe :doc:`security-role`.
@@ -57,7 +57,7 @@ Voraussetzungen
 - |Fess| ist über HTTPS erreichbar (erforderlich für Produktionsumgebungen)
 - Sie haben die Berechtigung, |Fess| als SP beim IdP zu registrieren
 
-Unterstützte IdP-Beispiele:
+Beispiele für unterstützte IdPs:
 
 - Microsoft Entra ID (Azure AD)
 - Okta
@@ -79,9 +79,9 @@ Um die SAML-Authentifizierung zu aktivieren, fügen Sie die folgende Einstellung
     sso.type=saml
 
 .. note::
-   ``sso.type`` und die grundlegenden SAML-Einstellungen (IdP-Informationen, SP-Informationen, Benutzerattribut-Zuordnung) können auch über die Administrationsseite „System > Allgemein" konfiguriert werden.
-   Im Admin-Bereich vorgenommene Änderungen werden in ``system.properties`` gespeichert und bleiben nach einem Neustart erhalten.
-   Sicherheitseinstellungen wie Signierung/Verschlüsselung sowie das SP-Zertifikat und der private Schlüssel können jedoch nicht über die Administrationsseite konfiguriert werden und müssen direkt in ``system.properties`` eingetragen oder wie unten beschrieben angegeben werden.
+   ``sso.type`` und die grundlegenden SAML-Einstellungen (IdP-Informationen, SP-Informationen, Benutzerattribut-Zuordnung) können auch über die Verwaltungsseite „System > Allgemein“ konfiguriert werden.
+   In der Verwaltungsoberfläche vorgenommene Änderungen werden in ``system.properties`` gespeichert und bleiben nach einem Neustart erhalten.
+   Sicherheitseinstellungen wie Signierung/Verschlüsselung sowie das SP-Zertifikat und der private Schlüssel können jedoch nicht über die Verwaltungsseite konfiguriert werden und müssen direkt in ``system.properties`` eingetragen oder wie unten beschrieben angegeben werden.
 
 .. note::
    Ein ``saml.*``-Schlüssel, den ``system.properties`` nicht enthält, wird auch aus der Option ``-Dfess.system.<key>``
@@ -102,7 +102,7 @@ Um die SAML-Authentifizierung zu aktivieren, fügen Sie die folgende Einstellung
 Konfiguration des Sitzungs-Cookies
 ----------------------------------
 
-Der IdP sendet die Assertion als **seitenübergreifenden POST** an |Fess| zurück. Ein ``SameSite=Lax``-Cookie wird bei einer solchen Anfrage nicht mitgesendet, sodass die SAML-Anmeldung mit dem von |Fess| ausgelieferten Standardwert nicht abgeschlossen wird.
+Der IdP sendet die Assertion als **websiteübergreifenden POST** an |Fess| zurück. Ein ``SameSite=Lax``-Cookie wird bei einer solchen Anfrage nicht mitgesendet, sodass die SAML-Anmeldung mit dem von |Fess| ausgelieferten Standardwert nicht abgeschlossen wird.
 
 Ändern Sie ``tomcat.sameSiteCookies`` in ``tomcat_config.properties`` auf ``none``. Diese Datei liegt beim ZIP-Paket unter ``lib/classes/`` und bei den DEB-/RPM-Paketen unter ``/etc/fess/``.
 
@@ -187,7 +187,7 @@ Konfigurieren Sie die von Ihrem IdP erhaltenen Informationen.
      - IdP SSO-Service-URL
      - (Erforderlich)
    * - ``saml.idp.x509cert``
-     - IdP-Signatur X.509-Zertifikat (Base64-codiert, ohne Zeilenumbrüche)
+     - X.509-Zertifikat des IdP für Signaturen (Base64-codiert, ohne Zeilenumbrüche)
      - (Erforderlich)
    * - ``saml.idp.single_logout_service.url``
      - IdP SLO-Service-URL
@@ -332,7 +332,7 @@ und jedes Keycloak-Konto besitzt mehrere Standard-Realm-Rollen. In |Fess| ist da
 Sicherheitskonfiguration
 ========================
 
-Für die folgenden Sicherheitseinstellungen hat die Administrationsseite kein Feld. Tragen Sie sie in ``system.properties`` ein oder geben Sie sie wie oben beschrieben über eine JVM-Option oder eine Umgebungsvariable an.
+Für die folgenden Sicherheitseinstellungen hat die Verwaltungsseite kein Feld. Tragen Sie sie in ``system.properties`` ein oder geben Sie sie wie oben beschrieben über eine JVM-Option oder eine Umgebungsvariable an.
 
 .. note::
    Wenn Einstellungen bestehen bleiben, die die Standardwerte abschwächen (``saml.security.want_logout_signed=false``
@@ -352,7 +352,7 @@ Für die folgenden Sicherheitseinstellungen hat die Administrationsseite kein Fe
      - ``true``
 
 .. note::
-   Die Einstellung hat keine Wirkung, wenn der IdP kein ``SessionNotOnOrAfter`` sendet. Wenn der IdP seine Sitzung auf eine kurze Zeit begrenzt (der Standard in Keycloak ist 10 Stunden), können Benutzer früher als bisher abgemeldet werden. Eine Abmeldung am IdP beendet die |Fess|-Anmeldung nicht vor diesem Zeitpunkt. Endet die Anmeldung auf diese Weise, wird im Audit-Log ein ``SESSION_END``-Eintrag mit dem Grund ``idp_session_ended`` geschrieben (siehe :doc:`../install/security`).
+   Die Einstellung hat keine Wirkung, wenn der IdP kein ``SessionNotOnOrAfter`` sendet. Wenn der IdP seine Sitzung auf eine kurze Zeit begrenzt (der Standard in Keycloak ist 10 Stunden), können Benutzer früher als bisher abgemeldet werden. Eine Abmeldung am IdP beendet die |Fess|-Anmeldung nicht vor diesem Zeitpunkt. Endet die Anmeldung auf diese Weise, wird im Audit-Protokoll ein ``SESSION_END``-Eintrag mit dem Grund ``idp_session_ended`` geschrieben (siehe :doc:`../install/security`).
 
 Signatureinstellungen
 ---------------------
@@ -432,10 +432,10 @@ Wenn der SP Authentifizierungsanfragen oder Logout-Nachrichten signiert (z. B. `
      - Standard
    * - ``saml.sp.x509cert``
      - SP X.509-Zertifikat (Base64-codiert, ohne Zeilenumbrüche)
-     -
+     - (leer)
    * - ``saml.sp.privatekey``
      - Privater Schlüssel des SP (Base64-codiert, ohne Zeilenumbrüche)
-     -
+     - (leer)
 
 .. note::
    Für ``saml.sp.x509cert`` und ``saml.sp.privatekey`` gilt, wie bei ``saml.idp.x509cert``, dass der Base64-codierte Inhalt als einzelne Zeile ohne Zeilenumbrüche angegeben werden muss (die Zeilen ``-----BEGIN ...-----`` und ``-----END ...-----`` dürfen nicht enthalten sein).
@@ -483,7 +483,7 @@ Die folgenden Eigenschaften werden ignoriert. Eine einzelne Warnung, die sie nen
    :widths: 45 55
 
    * - Eigenschaft
-     - Jetzt
+     - Aktuelle Behandlung
    * - ``saml.security.reject_deprecated_alg``
      - SHA-1-Signaturen werden standardmäßig abgelehnt; ``saml.security.allow_deprecated_alg=true`` akzeptiert sie
    * - ``saml.security.allowed_key_transport_algorithms``
@@ -526,7 +526,7 @@ Konfigurationsbeispiele
 Minimale Konfiguration (für Tests)
 ----------------------------------
 
-Das Folgende ist ein minimales Konfigurationsbeispiel zur Überprüfung in einer Testumgebung.
+Nachfolgend finden Sie ein minimales Konfigurationsbeispiel zur Überprüfung in einer Testumgebung.
 
 ::
 
@@ -536,7 +536,7 @@ Das Folgende ist ein minimales Konfigurationsbeispiel zur Überprüfung in einer
     # SP-Konfiguration
     saml.sp.base.url=https://fess.example.com
 
-    # IdP-Konfiguration (Werte aus der IdP-Administrationskonsole setzen)
+    # IdP-Konfiguration (Werte aus der Verwaltungsoberfläche des IdP setzen)
     saml.idp.entityid=https://idp.example.com/saml/metadata
     saml.idp.single_sign_on_service.url=https://idp.example.com/saml/sso
     saml.idp.x509cert=MIIDpDCCAoygAwIBAgI...(Base64-codiertes Zertifikat)
@@ -547,7 +547,7 @@ Das Folgende ist ein minimales Konfigurationsbeispiel zur Überprüfung in einer
 Empfohlene Konfiguration (für Produktion)
 -----------------------------------------
 
-Das Folgende ist ein empfohlenes Konfigurationsbeispiel für Produktionsumgebungen.
+Nachfolgend finden Sie ein empfohlenes Konfigurationsbeispiel für Produktionsumgebungen.
 
 ::
 
@@ -579,12 +579,12 @@ Fehlerbehebung
 Häufige Probleme und Lösungen
 -----------------------------
 
-Kann nach der Authentifizierung nicht zu Fess zurückkehren
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Rückkehr zu |Fess| nach der Authentifizierung nicht möglich
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Überprüfen Sie, ob die ACS URL auf der IdP-Seite korrekt konfiguriert ist
 - Stellen Sie sicher, dass der Wert von ``saml.sp.base.url`` mit der IdP-Konfiguration übereinstimmt
-- Die SAML-Assertion trifft als seitenübergreifender POST vom IdP ein. Wenn
+- Die SAML-Assertion trifft als websiteübergreifender POST vom IdP ein. Wenn
   ``tomcat.sameSiteCookies`` in ``tomcat_config.properties`` auf ``lax`` (Standard) steht, sendet der
   Browser das Sitzungs-Cookie nicht mit, und die Anmeldung schlägt einmalig fehl.
   Setzen Sie in diesem Fall ``tomcat.sameSiteCookies = none`` (``SameSite=None`` erfordert HTTPS)
@@ -619,8 +619,8 @@ Signaturüberprüfungsfehler
   (SHA-1 wird nur mit ``saml.security.allow_deprecated_alg=true`` akzeptiert)
 - Der Grund, warum eine Response abgelehnt wurde, wird als ``Authentication failed: <reason> - <detail>`` in das Protokoll geschrieben
 
-Benutzergruppen/-rollen werden nicht reflektiert
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Benutzergruppen und -rollen werden nicht übernommen
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Überprüfen Sie, ob die Attribute auf der IdP-Seite korrekt konfiguriert sind
 - Stellen Sie sicher, dass der Wert von ``saml.attribute.group.name`` mit dem vom IdP gesendeten Attributnamen übereinstimmt

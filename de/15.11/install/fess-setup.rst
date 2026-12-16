@@ -5,7 +5,7 @@ Der Befehl fess-setup
 ``bin/fess-setup`` (unter Windows ``bin\fess-setup.bat``) liegt dem ZIP-Paket von |Fess| bei.
 Es installiert, was |Fess| benötigt, aber nicht mitliefert: OpenSearch mit den von |Fess|
 benötigten Plugins, Node.js für die Playwright-Plugins, |Fess|-Plugins und Themes. Außerdem prüft es eine
-Installation. Außerdem setzt es das Initialpasswort des Benutzers ``admin`` und den Chiffrierschlüssel (``init``).
+Installation. Zudem setzt es das Anfangspasswort des Benutzers ``admin`` und den Chiffrierschlüssel (``init``).
 
 Führen Sie es im |Fess|-Verzeichnis aus. Ohne Argumente gibt es die Liste der Befehle aus.
 
@@ -92,7 +92,7 @@ gesetzt werden.
    * - ``--version <version>``
      - Die zu installierende OpenSearch-Version. Die Plugins werden in derselben Version installiert.
    * - ``--keep-bundled-plugins``
-     - Behält die mitgelieferten Plugins (``opensearch-security-analytics`` und ``opensearch-performance-analyzer``), statt sie zu entfernen, und lässt den Download unverändert.
+     - Behält die mitgelieferten Plugins (``opensearch-security-analytics`` und ``opensearch-performance-analyzer``), statt sie zu entfernen, und belässt sie so, wie sie im Download enthalten sind.
 
 OpenSearch veröffentlicht offizielle Builds nur für Linux und Windows. Auf anderen Plattformen wie
 macOS beendet sich der Befehl vor jedem Download mit dem Exit-Code ``1`` und schlägt vor, OpenSearch
@@ -177,7 +177,7 @@ Verwaltung von Plugins
 
 Diese Befehle arbeiten mit dem Plugin-Verzeichnis ``app/WEB-INF/plugin`` der |Fess|-Installation.
 Starten Sie |Fess| neu, nachdem Sie Plugins installiert, aktualisiert oder entfernt haben. Plugins
-lassen sich auch über die Seite **System > Plugin** in der Administrationsoberfläche verwalten; siehe
+lassen sich auch über die Seite **System > Plugin** in der Verwaltungsoberfläche verwalten; siehe
 :doc:`../admin/plugin-guide`.
 
 ``install plugin``, ``list plugins``, ``list installed``, ``upgrade plugins``, ``remove plugin`` und ``check`` akzeptieren ``--dest <dir>``. Damit wird das Plugin-Verzeichnis angegeben, das anstelle von ``app/WEB-INF/plugin`` verwendet wird: das Verzeichnis, das die Plugin-JARs selbst enthält, nicht dessen übergeordnetes Verzeichnis. Ein relativer Pfad wird ab dem aktuellen Verzeichnis aufgelöst, nicht ab dem |Fess|-Verzeichnis. Bei ``install opensearch`` und ``install nodejs`` ist ``--dest`` dagegen das Verzeichnis, in das das Archiv entpackt wird.
@@ -279,7 +279,7 @@ Umgebungen ohne Internetzugang
 ------------------------------
 
 ``install plugin``, ``list plugins`` und ``upgrade plugins`` beziehen Plugins aus Repositorys im
-Internet. Auch die Installationsseite unter **System > Plugin** in der Administrationsoberfläche
+Internet. Auch die Installationsseite unter **System > Plugin** in der Verwaltungsoberfläche
 bezieht die Liste der installierbaren Plugins aus den Repositorys (``plugin.repositories``) und kann
 sie daher ohne Zugang nach außen nicht anzeigen.
 
@@ -290,8 +290,8 @@ Bringen Sie in einer solchen Umgebung die JARs der Plugins selbst mit:
    ``https://maven.codelibs.org/release/org/codelibs/fess/<name>/<version>/<name>-<version>.jar``.
    Wählen Sie die Version für dieses |Fess| (15.11.x für |Fess| 15.11).
 2. Entpacken Sie in der Zielumgebung das ZIP und legen Sie die JARs in ``app/WEB-INF/plugin/`` ab.
-   Nach dem Start von |Fess| können Sie sie auch auf der Registerkarte „Lokal" der
-   Plugin-Installationsseite in der Administrationsoberfläche hochladen; siehe :doc:`../admin/plugin-guide`.
+   Nach dem Start von |Fess| können Sie sie auch auf der Registerkarte „Lokal“ der
+   Plugin-Installationsseite in der Verwaltungsoberfläche hochladen; siehe :doc:`../admin/plugin-guide`.
 3. Starten Sie |Fess|. Wenn Sie die JARs während des Betriebs abgelegt haben, starten Sie es neu.
 
 Statt jedes JAR einzeln mitzubringen, können Sie auch den benötigten Teil des Maven-Repositorys (die
@@ -325,7 +325,7 @@ legt die Version dieses Themes fest, und ``--version`` gilt für jeden Namen, de
 
 Das Archiv wird gegen die SHA-1-Prüfsumme geprüft, die das Maven-Repository veröffentlicht, und
 nach ``app/themes/<name>`` entpackt. Ein unter diesem Namen bereits installiertes Theme wird
-ebenso lange als Sicherung aufbewahrt wie eines, das über die Administrationsoberfläche ersetzt
+ebenso lange als Sicherung aufbewahrt wie eines, das über die Verwaltungsoberfläche ersetzt
 wurde (Standard 7 Tage, ``theme.upload.attic.retention.days``).
 
 Herunterladen, Entpacken und die Prüfung des Manifests geschehen alle, bevor etwas Installiertes

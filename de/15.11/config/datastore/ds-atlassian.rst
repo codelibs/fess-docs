@@ -25,16 +25,16 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie über "System" -> "Plugins" in der Administrationsoberfläche:
+Installieren Sie über „System“ -> „Plugin“ in der Verwaltungsoberfläche:
 
-1. Laden Sie ``fess-ds-atlassian-X.X.X.jar`` von Maven Central herunter
+1. Laden Sie ``fess-ds-atlassian-X.X.X.jar`` aus dem `CodeLibs-Repository <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-atlassian/>`__ herunter (ab Version 15.8.0 nicht mehr auf Maven Central verfügbar)
 2. Laden Sie es hoch und installieren Sie es über die Plugin-Verwaltung
 3. Starten Sie |Fess| neu
 
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ -> „Datenspeicher“ -> „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -107,7 +107,7 @@ Parameterliste
      - ``cloud`` für Atlassian Cloud, ``datacenter`` für Data Center oder Server (``data_center`` und ``dc`` werden ebenfalls akzeptiert). Wenn nicht angegeben, wird ein Hostname mit der Endung ``.atlassian.net`` als Cloud und jeder andere als Data Center behandelt.
    * - ``is_cloud``
      - Nein
-     - **Veraltet** (verwenden Sie ``deployment``). ``true`` für Cloud, ``false`` für Data Center / Server. Wird weiterhin ausgewertet und schreibt eine Warnung ins Log; bei Angabe beider Parameter hat ``deployment`` Vorrang. Wird in 16.0 entfernt.
+     - **Veraltet** (verwenden Sie ``deployment``). ``true`` für Cloud, ``false`` für Data Center / Server. Wird weiterhin ausgewertet und schreibt eine Warnung ins Protokoll; bei Angabe beider Parameter hat ``deployment`` Vorrang. Wird in 16.0 entfernt.
    * - ``auth_type``
      - Ja
      - Authentifizierungstyp: ``oauth``, ``oauth2``, ``basic``, ``pat``
@@ -122,7 +122,7 @@ Parameterliste
      - Verification Code
    * - ``oauth.access_token``
      - Bei OAuth 1.0a
-     - Access Token
+     - Zugriffstoken
    * - ``oauth2.client_id``
      - Bei OAuth 2.0
      - Client-ID
@@ -131,10 +131,10 @@ Parameterliste
      - Client-Secret
    * - ``oauth2.access_token``
      - Bei OAuth 2.0
-     - Access Token
+     - Zugriffstoken
    * - ``oauth2.refresh_token``
      - Nein
-     - Refresh Token (OAuth 2.0)
+     - Aktualisierungstoken (OAuth 2.0)
    * - ``oauth2.token_url``
      - Nein
      - Token-URL (OAuth 2.0, Standard: ``https://auth.atlassian.com/oauth/token``)
@@ -161,7 +161,7 @@ Parameterliste
      - Maximale Inhalte pro Confluence-API-Anfrage (Standard: ``25``, nur Confluence)
    * - ``issue.jql``
      - Nein
-     - **Veraltet** (verwenden Sie ``jira.jql``). Wird weiterhin ausgewertet und schreibt eine Warnung ins Log; bei Angabe beider Parameter hat der neue Name Vorrang. Wird in 16.0 entfernt.
+     - **Veraltet** (verwenden Sie ``jira.jql``). Wird weiterhin ausgewertet und schreibt eine Warnung ins Protokoll; bei Angabe beider Parameter hat der neue Name Vorrang. Wird in 16.0 entfernt.
    * - ``issue_max_results``
      - Nein
      - **Veraltet** (verwenden Sie ``jira.max_results``). Behandlung wie oben.
@@ -251,7 +251,7 @@ Für Cloud-Version (empfohlen)
    - Jira: ``read:jira-work``, ``read:jira-user``
    - Confluence: ``read:confluence-content.all``, ``read:confluence-user``
 
-4. Erhalten Sie Access Token und Refresh Token
+4. Erhalten Sie Zugriffstoken und Aktualisierungstoken
 
 OAuth 1.0a-Authentifizierung einrichten
 =======================================
@@ -397,7 +397,7 @@ Keine Daten abrufbar
 1. Überprüfen Sie, ob JQL zu restriktiv filtert
 2. Überprüfen Sie, ob der Benutzer Lesezugriff auf die Projekte/Spaces hat
 3. Überprüfen Sie die Skript-Einstellungen
-4. Prüfen Sie die Logs auf Fehler
+4. Prüfen Sie die Protokolle auf Fehler
 
 OAuth 2.0-Token-Aktualisierung
 ------------------------------
@@ -406,13 +406,13 @@ OAuth 2.0-Token-Aktualisierung
 
 **Lösung**:
 
-OAuth 2.0-Access-Tokens haben ein Ablaufdatum. Durch Konfiguration des Refresh Tokens ist eine automatische Aktualisierung möglich:
+OAuth 2.0-Zugriffstokens haben ein Ablaufdatum. Durch Konfiguration des Aktualisierungstokens ist eine automatische Aktualisierung möglich:
 
 ::
 
     oauth2.refresh_token=your_refresh_token
 
-Bei einer Token-Aktualisierung werden das neue Access Token und das neue Refresh Token automatisch in der Datenspeicher-Konfiguration gespeichert, sodass nachfolgende Crawling-Vorgänge die aktualisierten Tokens verwenden (eine manuelle Aktualisierung ist nicht erforderlich).
+Bei einer Token-Aktualisierung werden das neue Zugriffstoken und das neue Aktualisierungstoken automatisch in den Parametern der Datenspeicher-Konfiguration gespeichert, sodass nachfolgende Crawl-Vorgänge die aktualisierten Tokens verwenden (eine manuelle Aktualisierung ist nicht erforderlich).
 
 Weiterführende Informationen
 ============================

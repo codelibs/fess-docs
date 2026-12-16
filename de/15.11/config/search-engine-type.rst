@@ -25,7 +25,7 @@ Typen
    * - ``aws``
      - Wie ``vanilla``, vorgesehen für Amazon OpenSearch Service. Siehe :ref:`search-engine-type-aws`.
    * - ``cloud``
-     - Ein veralteter Alias für ``vanilla``. |Fess| schreibt beim Start eine Warnung ins Log. Ändern Sie den Wert auf ``vanilla``.
+     - Ein veralteter Alias für ``vanilla``. |Fess| schreibt beim Start eine Warnung ins Protokoll. Ändern Sie den Wert auf ``vanilla``.
    * - Jeder andere Wert
      - Wird wie ``default`` behandelt, mit dem Unterschied, dass Definitionsdateien unter ``fess_indices/_<Typ>/`` Vorrang vor den gleichnamigen Dateien unter ``fess_indices/`` haben.
 
@@ -34,11 +34,11 @@ Typen
 Ohne die Plugins nicht verfügbare Funktionen
 ============================================
 
-Mit ``vanilla`` und ``aws`` (einschließlich des veralteten ``cloud``) stehen die folgenden Funktionen nicht zur Verfügung. Die davon abhängigen Einträge der Administrationsoberfläche werden ausgeblendet.
+Mit ``vanilla`` und ``aws`` (einschließlich des veralteten ``cloud``) stehen die folgenden Funktionen nicht zur Verfügung. Die davon abhängigen Einträge der Verwaltungsoberfläche werden ausgeblendet.
 
 * **Wörterbuchverwaltung**: [System > Wörterbuch] wird ausgeblendet. Die Wörterbuchseiten und die Wörterbuch-Administrations-API (``/api/admin/dict/``) können nicht verwendet werden. Auch „Wörterbücher zurücksetzen“ und „Dokumentenindex neu laden“ auf der Seite Wartung werden ausgeblendet. Die Analyzer verwenden die in der Indexdefinition enthaltenen Regeln, keine Wörterbuchdateien.
 * **Zusammenfassen von Ergebnissen**: Bei „Doppelte Ergebnisse ausblenden“ unter Allgemein steht „Ähnlicher Inhalt“ nicht zur Auswahl, und ein gespeichertes ``minhash`` wird als ``none`` behandelt. „Gleicher Host“ benötigt kein Plugin und bleibt verfügbar.
-* **Duplikaterkennung**: Die Inhaltssignatur, mit der Dokumente mit gleichem Inhalt gefunden werden, wird nicht berechnet. Die Registerkarte „Duplikate“ des Dokumentberichts wird ausgeblendet (der Bericht über inaktive Dokumente bleibt verfügbar), und der Suchparameter ``collapse_group`` (er listet die Dokumente einer Gruppe auf) wird ignoriert, sofern die Ergebnisse nicht nach Host zusammengefasst werden.
+* **Duplikaterkennung**: Die Inhaltssignatur, mit der Dokumente mit gleichem Inhalt gefunden werden, wird nicht berechnet. Die Registerkarte „Duplikate“ des Dokumentberichts wird ausgeblendet (die Registerkarte „Inaktive Dokumente“ bleibt verfügbar), und der Suchparameter ``collapse_group`` (er listet die Dokumente einer Gruppe auf) wird ignoriert, sofern die Ergebnisse nicht nach Host zusammengefasst werden.
 * **Analyzer**: Japanisch, Koreanisch und vereinfachtes Chinesisch werden statt mit den CodeLibs-Tokenizern mit den OpenSearch-Analyzern Kuromoji, Nori und SmartCN zerlegt, sodass sich die Tokens von denen bei ``default`` unterscheiden. Für Vietnamesisch (Felder ``*_vi``) und traditionelles Chinesisch (Felder ``*_zh-tw``) wird ein leerer Analyzer verwendet, der keine Terme registriert. Dokumente in diesen Sprachen werden weiterhin in den sprachunabhängigen Feldern ``content`` und ``title`` indexiert.
 
 Erforderliche OpenSearch-Plugins
@@ -53,7 +53,7 @@ Die Indexdefinitionen für ``vanilla`` und ``aws`` verwenden Analyzer und einen 
 
 Die CodeLibs-Plugins sind nicht erforderlich. Bei einem OpenSearch, das Sie selbst betreiben, installieren Sie ein Plugin mit ``opensearch-plugin install``, zum Beispiel ``bin/opensearch-plugin install analysis-nori``. Zu Amazon OpenSearch Service siehe :ref:`search-engine-type-aws`.
 
-Ist der Typ ``vanilla`` oder ``aws``, listet |Fess| beim Start die installierten Plugins auf (``GET /_cat/plugins``). Fehlt eines der oben genannten Plugins, schreibt es eine Warnung ins Log, die die fehlenden Plugins nennt, und startet weiter. Schlägt die Anfrage fehl, zum Beispiel weil der Dienst sie nicht zulässt, wird die Prüfung übersprungen.
+Ist der Typ ``vanilla`` oder ``aws``, listet |Fess| beim Start die installierten Plugins auf (``GET /_cat/plugins``). Fehlt eines der oben genannten Plugins, schreibt |Fess| eine einzelne Warnung ins Protokoll, die die fehlenden Plugins nennt, und startet trotzdem weiter. Schlägt die Anfrage fehl, zum Beispiel weil der Dienst sie nicht zulässt, wird die Prüfung übersprungen.
 
 Typ festlegen
 =============
@@ -126,7 +126,7 @@ Um eine Domain von Amazon OpenSearch Service zu verwenden, setzen Sie ``search_e
 Voraussetzungen
 ---------------
 
-* Die Domain führt OpenSearch 3.x aus. |Fess| prüft die Engine beim Start und startet mit allem anderen als OpenSearch 3 nicht.
+* Die Domain führt OpenSearch 3.x aus. |Fess| prüft die Engine beim Start und startet nicht, wenn es sich nicht um OpenSearch 3 handelt.
 * Die unter „Erforderliche OpenSearch-Plugins“ aufgeführten Plugins sind in der Domain verfügbar. In Amazon OpenSearch Service ist Nori ein optionales Paket: Ordnen Sie es der Domain zu, bevor Sie |Fess| starten.
 * Der Endpunkt verwendet HTTPS.
 * Die differenzierte Zugriffssteuerung (Fine-Grained Access Control) ist aktiviert und enthält einen internen Benutzer, mit dem sich |Fess| anmeldet (HTTP-Basic-Authentifizierung). Das Signieren von Anfragen mit AWS-IAM-Anmeldedaten (SigV4) wird noch nicht unterstützt; eine Domain, die nur IAM-signierte Anfragen akzeptiert, kann daher nicht verwendet werden.
@@ -145,7 +145,7 @@ Prüfungen beim Start
 --------------------
 
 * Die unter „Erforderliche OpenSearch-Plugins“ beschriebene Plugin-Prüfung läuft auch bei ``aws``. Haben Sie vergessen, Nori zuzuordnen, erscheint in ``fess.log`` eine Warnung.
-* Weist die Domain eine Anfrage mit HTTP 401 oder 403 ab, schreibt |Fess| eine Warnung ins Log. Führt dies zu einem fehlgeschlagenen Start, verweist die Fehlermeldung auf Benutzername, Passwort und Zugriffsrichtlinie der Domain.
+* Weist die Domain eine Anfrage mit HTTP 401 oder 403 ab, schreibt |Fess| eine Warnung ins Protokoll. Führt dies zu einem fehlgeschlagenen Start, verweist die Fehlermeldung auf Benutzername, Passwort und Zugriffsrichtlinie der Domain.
 
 DNS-Cache-TTL
 -------------

@@ -28,10 +28,10 @@ Aliase ersetzen
 Durch Aktivierung können Sie nach Abschluss der Neuindizierung die Aliasse fess.search und fess.update, die dem vorhandenen Index zugewiesen sind, auf den neuen Index umstellen.
 
 
-Wörterbuch initialisieren
+Wörterbücher zurücksetzen
 :::::::::::::::::::::::::
 
-Durch Aktivierung können Sie die Wörterbuchkonfiguration initialisieren.
+Durch Aktivierung können Sie die Wörterbuchkonfiguration zurücksetzen.
 
 Ist ``search_engine.type`` auf ``vanilla`` oder ``aws`` gesetzt, wird dieser Eintrag nicht angezeigt.
 
@@ -67,7 +67,7 @@ Durch Aktivierung werden bei der Neuerstellung Standarddaten geladen. Vorhandene
 Dokumentenindex neu laden
 -------------------------
 
-Sie können den Dokumentindex neu laden, um die Indexkonfiguration zu übernehmen.
+Sie können den Dokumentenindex neu laden, um die Indexkonfiguration zu übernehmen.
 Auf diesem Weg werden auch Wörterbuchänderungen für die Suche übernommen: Die gespeicherten
 Wörterbücher werden in ihre Dateien in OpenSearch geschrieben, dann wird der Index, auf den der
 Alias ``fess.update`` zeigt, geschlossen und geöffnet. Solange der Index geschlossen ist, kann er
@@ -79,7 +79,7 @@ Ist ``search_engine.type`` auf ``vanilla`` oder ``aws`` gesetzt, wird diese Funk
 Crawler-Index
 -------------
 
-Sie können den fess_crawler-Index (Crawl-Informationen) löschen.
+Sie können den fess_crawler-Index (Crawling-Informationen) löschen.
 Führen Sie dies nicht während der Crawler-Ausführung aus.
 
 

@@ -1,6 +1,6 @@
-================
+===================
 Kuromoji-Wörterbuch
-================
+===================
 
 Übersicht
 =========
@@ -8,7 +8,7 @@ Kuromoji-Wörterbuch
 Personennamen, Eigennamen, Fachbegriffe usw. können für die morphologische Analyse registriert werden.
 
 Dieses Wörterbuch gilt für Japanisch (``ja/kuromoji.txt``) und wird nur bei der Analyse der ``_ja``-Felder wie ``content_ja`` verwendet.
-Das Speichern allein wirkt sich noch nicht auf die Suche aus. Wie Sie eine Änderung übernehmen, steht unter :ref:`dict-apply-changes`. Da dieses Wörterbuch beim Indizieren wirkt, sind bereits indizierte Dokumente erst nach erneutem Crawlen betroffen.
+Das Speichern allein wirkt sich noch nicht auf die Suche aus. Wie Sie eine Änderung übernehmen, steht unter :ref:`dict-apply-changes`. Da dieses Wörterbuch beim Indizieren wirkt, sind bereits indizierte Dokumente erst nach erneutem Crawling betroffen.
 
 Verwaltung
 ==========
@@ -22,12 +22,12 @@ Um die Kuromoji-Konfigurationsübersichtsseite zu öffnen, wählen Sie im linken
 
 Klicken Sie auf den Konfigurationsnamen, um ihn zu bearbeiten.
 
-Die Schaltflächen oben rechts auf der Seite sind „Wörterbuch" (zurück zur Wörterbuchübersicht), „Liste", „Neu erstellen", „Herunterladen" und „Hochladen" (öffnen die Download-Seite bzw. die Upload-Seite).
+Die Schaltflächen oben rechts auf der Seite sind „Wörterbuch“ (zurück zur Wörterbuchübersicht), „Liste“, „Neu erstellen“, „Herunterladen“ und „Hochladen“ (öffnen die Download-Seite bzw. die Upload-Seite).
 
 Konfigurationsmethode
 ---------------------
 
-Um die Kuromoji-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen".
+Um die Kuromoji-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 
@@ -43,14 +43,14 @@ Segmentierung
 :::::::::::::
 
 Wenn das Wort aus zusammengesetzten Wörtern besteht, kann es so konfiguriert werden, dass es auch bei der Suche nach segmentierten Wörtern gefunden wird.
-Zum Beispiel können Sie „全文検索エンジン" als „全文 検索 エンジン" eingeben, damit auch nach segmentierten Wörtern gesucht werden kann.
+Zum Beispiel können Sie „全文検索エンジン“ als „全文 検索 エンジン“ eingeben, damit auch nach segmentierten Wörtern gesucht werden kann.
 
-Lesung
-::::::
+Lesen
+:::::
 
 Geben Sie die Lesung des als Token eingegebenen Worts in Katakana ein.
 Wenn Sie segmentiert haben, geben Sie die Lesung segmentiert ein.
-Zum Beispiel geben Sie „ゼンブン ケンサク エンジン" ein.
+Zum Beispiel geben Sie „ゼンブン ケンサク エンジン“ ein.
 
 Wortart
 :::::::
@@ -66,7 +66,7 @@ Upload
 ======
 
 Sie können im Kuromoji-Wörterbuchformat hochladen.
-Das Kuromoji-Wörterbuchformat ist durch Kommas (,) getrennt: „Token,Segmentiertes Token,Lesung des segmentierten Tokens,Wortart".
+Das Kuromoji-Wörterbuchformat ist durch Kommas (,) getrennt: „Token,Segmentiertes Token,Lesung des segmentierten Tokens,Wortart“.
 Segmentierte Token werden durch Leerzeichen getrennt.
 Wenn keine Segmentierung erforderlich ist, sind Token und segmentiertes Token gleich.
 Zum Beispiel:
@@ -82,8 +82,8 @@ Zum Beispiel:
 
 .. note::
 
-   Das mitgelieferte Wörterbuch enthält die beiden obigen Beispiele („朝青龍" und „関西国際空港") bereits.
-   Bei der Analyse von ``content_ja`` werden Zeichen vor der morphologischen Analyse durch das Zeichenersetzungs-Wörterbuch ``ja/mapping.txt`` ersetzt (siehe :doc:`mapping-guide`). Das mitgelieferte ``ja/mapping.txt`` enthält ``龍 => 竜``; daher wird „朝青龍" vor der Analyse durch ``朝青竜`` ersetzt; es stimmt nicht mit „朝青龍" im Wörterbuch überein und wird in ``朝 青 竜`` zerlegt.
+   Das mitgelieferte Wörterbuch enthält die beiden obigen Beispiele („朝青龍“ und „関西国際空港“) bereits.
+   Bei der Analyse von ``content_ja`` werden Zeichen vor der morphologischen Analyse durch das Zeichenersetzungs-Wörterbuch ``ja/mapping.txt`` ersetzt (siehe :doc:`mapping-guide`). Das mitgelieferte ``ja/mapping.txt`` enthält ``龍 => 竜``; daher wird „朝青龍“ vor der Analyse durch ``朝青竜`` ersetzt; es stimmt nicht mit „朝青龍“ im Wörterbuch überein und wird in ``朝 青 竜`` zerlegt.
    Um die Wirkung einer Registrierung zu prüfen, verwenden Sie ein Wort, das nicht im Wörterbuch steht und kein durch ``ja/mapping.txt`` ersetztes Zeichen enthält.
 
 

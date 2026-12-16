@@ -20,8 +20,8 @@ Basis-URL
 Authentifizierung
 =================
 
-Um diese API aufzurufen, ist eine Authentifizierung mit einem Access Token erforderlich, wie in :doc:`api-admin-overview` beschrieben.
-Der Token muss mit der Zugriffsberechtigung für die Admin API (standardmäßig ``Radmin-api``) ausgestattet sein.
+Um diese API aufzurufen, ist eine Authentifizierung mit einem Zugriffstoken erforderlich, wie in :doc:`api-admin-overview` beschrieben.
+Das Zugriffstoken muss mit der Zugriffsberechtigung für die Admin API (standardmäßig ``Radmin-api``) ausgestattet sein.
 Diese Berechtigung kann über den Konfigurationsschlüssel ``api.admin.access.permissions`` geändert werden.
 
 Endpunktliste
@@ -51,14 +51,14 @@ Endpunktliste
      - Dokument löschen (per ID)
    * - DELETE
      - /query
-     - Dokumente löschen (per Query)
+     - Dokumente löschen (per Abfrage)
 
 Dokumente suchen
 ================
 
 Sucht nach Dokumenten, die den Suchbedingungen entsprechen.
 
-Request
+Anfrage
 -------
 
 ::
@@ -126,8 +126,8 @@ Parameter
 
    Dieser Endpunkt unterstützt kein Faceting, keine Hervorhebung und keine Geo-Suche. Entsprechende Parameter werden ignoriert, wenn sie angegeben werden.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -162,8 +162,8 @@ Response
       }
     }
 
-Response-Felder
-~~~~~~~~~~~~~~~
+Antwortfelder
+~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -174,9 +174,9 @@ Response-Felder
    * - ``version``
      - Die Version des laufenden |Fess| (der Beispielwert ist illustrativ).
    * - ``status``
-     - Statuscode (``0`` für Erfolg; siehe „Statuscodes").
+     - Statuscode (``0`` für Erfolg; siehe „Statuscodes“).
    * - ``query_id``
-     - Such-Query-ID.
+     - Suchanfrage-ID.
    * - ``docs``
      - Array der Suchergebnis-Dokumente. Jedes Dokument ist eine Map aus Feldnamen und Werten, wobei die Index-Feldnamen unverändert verwendet werden (``doc_id``, ``url``, ``title``, ``content_description`` usw.).
    * - ``exec_time``
@@ -217,7 +217,7 @@ Dokument abrufen
 
 Ruft ein einzelnes Dokument anhand der Dokument-ID ab.
 
-Request
+Anfrage
 -------
 
 ::
@@ -240,8 +240,8 @@ Parameter
      - Ja
      - Dokument-ID (der Wert von ``doc_id``, Pfadparameter).
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -264,7 +264,7 @@ Dokument erstellen
 
 Erstellt ein neues Dokument im Index.
 
-Request
+Anfrage
 -------
 
 ::
@@ -272,7 +272,7 @@ Request
     POST /api/admin/searchlist/doc
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -326,8 +326,8 @@ Die Werte der einzelnen Felder werden gemäß den Feldtypkonfigurationen validie
    * - ``index.admin.double.fields``
      - (leer)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -356,7 +356,7 @@ Dokument aktualisieren
 
 Aktualisiert ein vorhandenes Dokument.
 
-Request
+Anfrage
 -------
 
 ::
@@ -364,7 +364,7 @@ Request
     PUT /api/admin/searchlist/doc
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -397,8 +397,8 @@ Feldbeschreibungen
 Das zu aktualisierende Dokument wird über ``doc_id`` innerhalb von ``doc`` identifiziert. Wenn ``doc_id`` nicht angegeben ist oder kein passendes Dokument vorhanden ist, wird ein Fehler (``status`` = ``1``) zurückgegeben.
 Wie beim Erstellen müssen alle Pflichtfelder, die in ``index.admin.required.fields`` konfiguriert sind (Standard ``url,title,role,boost``), angegeben werden, und die Feldwerte werden gemäß den Typkonfigurationen validiert.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -427,7 +427,7 @@ Dokument löschen (per ID)
 
 Löscht ein Dokument anhand der Dokument-ID.
 
-Request
+Anfrage
 -------
 
 ::
@@ -450,8 +450,8 @@ Parameter
      - Ja
      - Dokument-ID (der Wert von ``doc_id``, Pfadparameter).
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -462,12 +462,12 @@ Response
       }
     }
 
-Dokumente löschen (per Query)
-==============================
+Dokumente löschen (per Abfrage)
+===============================
 
 Löscht alle Dokumente, die einer Suchanfrage entsprechen, in einem Vorgang.
 
-Request
+Anfrage
 -------
 
 ::
@@ -490,10 +490,10 @@ Parameter
      - Ja
      - Suchanfrage für die zu löschenden Dokumente.
 
-Das Löschziel wird mit derselben Abfrage wie bei „Dokumente suchen" erstellt, sodass Einschränkungsparameter wie ``fields.<name>`` und ``ex_q`` gemeinsam verwendet werden können. Wenn ``q`` nicht angegeben ist, wird ein Fehler (``status`` = ``1``) zurückgegeben.
+Die Abfrage für die Löschung wird auf dieselbe Weise wie bei „Dokumente suchen“ aufgebaut, sodass Einschränkungsparameter wie ``fields.<name>`` und ``ex_q`` gemeinsam verwendet werden können. Wenn ``q`` nicht angegeben ist, wird ein Fehler (``status`` = ``1``) zurückgegeben.
 
-Response
---------
+Antwort
+-------
 
 Gibt die Anzahl der gelöschten Dokumente in ``count`` zurück.
 
@@ -574,8 +574,8 @@ Dokument erstellen
            }
          }'
 
-Dokumente per Query löschen
-----------------------------
+Dokumente per Abfrage löschen
+-----------------------------
 
 .. code-block:: bash
 
@@ -589,5 +589,5 @@ Referenzinformationen
 
 - :doc:`api-admin-overview` - Admin API Übersicht
 - :doc:`api-admin-documents` - API zur Massenregistrierung von Dokumenten
-- :doc:`api-admin-crawlinginfo` - Crawl-Informationen API
+- :doc:`api-admin-crawlinginfo` - Crawling-Informationen-API
 - :doc:`../../admin/searchlist-guide` - Anleitung zur Verwaltung der Suchliste

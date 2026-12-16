@@ -1,6 +1,6 @@
-============
+=============
 Zugriffstoken
-============
+=============
 
 Übersicht
 =========
@@ -17,12 +17,12 @@ Um die Konfigurationsübersichtsseite für Zugriffstoken zu öffnen, klicken Sie
 
 |image0|
 
-Klicken Sie auf den Konfigurationsnamen, um die Detailseite zu öffnen, und klicken Sie dann auf die Schaltfläche „Bearbeiten", um die Konfiguration zu bearbeiten.
+Klicken Sie auf den Konfigurationsnamen, um die Detailseite zu öffnen, und klicken Sie dann auf die Schaltfläche „Bearbeiten“, um die Konfiguration zu bearbeiten.
 
 Konfiguration erstellen
 -----------------------
 
-Um die Konfigurationsseite für Zugriffstoken zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen".
+Um die Konfigurationsseite für Zugriffstoken zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 
@@ -38,8 +38,8 @@ Berechtigungen
 ::::::::::::::
 
 Legen Sie die Berechtigung für das Zugriffstoken fest.
-Geben Sie diese im Format „{user\ |group|\ role}name" an.
-Um beispielsweise Suchergebnisse für Benutzer anzuzeigen, die zur Gruppe „developer" gehören, legen Sie die Berechtigung auf „{group}developer" fest.
+Geben Sie diese im Format ``{user|group|role}name`` an.
+Um beispielsweise Suchergebnisse für Benutzer anzuzeigen, die zur Gruppe „developer“ gehören, legen Sie die Berechtigung auf „{group}developer“ fest.
 
 .. warning::
 
@@ -48,7 +48,7 @@ Um beispielsweise Suchergebnisse für Benutzer anzuzeigen, die zur Gruppe „dev
 Parametername
 :::::::::::::
 
-Geben Sie den Namen des Anforderungsparameters an, wenn Sie die Berechtigung als Suchabfrage angeben.
+Geben Sie den Namen des Anfrageparameters an, wenn Sie die Berechtigung als Suchabfrage angeben.
 
 .. warning::
 
@@ -71,8 +71,8 @@ Geben Sie das Ablaufdatum des Zugriffstokens an.
 Konfiguration löschen
 ---------------------
 
-Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen". Es wird ein Bestätigungsdialog angezeigt.
-Klicken Sie im Dialog auf die Schaltfläche „Löschen", um die Konfiguration zu löschen.
+Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen“. Es wird ein Bestätigungsdialog angezeigt.
+Klicken Sie im Dialog auf die Schaltfläche „Löschen“, um die Konfiguration zu löschen.
 
 
 

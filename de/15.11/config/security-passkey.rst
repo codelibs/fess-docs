@@ -9,16 +9,16 @@ Konfiguration der Anmeldung mit Passkey (WebAuthn)
 Übersicht
 =========
 
-|Fess| ermöglicht es einem lokalen Benutzer (einem Benutzer, der unter „Benutzer“ in der Administrationsoberfläche angelegt wurde), sich statt mit einem Passwort mit einem Passkey (WebAuthn) anzumelden. Die Funktion ist neu in 15.10 und standardmäßig deaktiviert.
+|Fess| ermöglicht es einem lokalen Benutzer (einem Benutzer, der unter „Benutzer“ in der Verwaltungsoberfläche angelegt wurde), sich statt mit einem Passwort mit einem Passkey (WebAuthn) anzumelden. Die Funktion ist neu in 15.10 und standardmäßig deaktiviert.
 
 - Ein Benutzer kann sich entweder mit dem Passwort oder mit einem Passkey anmelden. Es handelt sich nicht um eine Multi-Faktor-Authentifizierung, die beides verlangt.
-- Erfasst werden nur lokale Benutzer des Index ``fess_user``. Ein LDAP- oder SSO-Benutzer kann keinen Passkey registrieren, und eine Anmeldung mit Passkey fragt nie LDAP ab.
+- Unterstützt werden nur lokale Benutzer des Index ``fess_user``. Ein LDAP- oder SSO-Benutzer kann keinen Passkey registrieren, und eine Anmeldung mit Passkey fragt nie LDAP ab.
 - |Fess| speichert den öffentlichen Schlüssel und den Namen eines Passkeys und Ähnliches. Der private Schlüssel bleibt im Authenticator des Benutzers (ein Browser, ein Betriebssystem, ein Sicherheitsschlüssel usw.) und gelangt nie zu |Fess|.
 
 Einstellungen
 =============
 
-Die Passkey-Einstellungen gehören in ``fess_config.properties`` (``app/WEB-INF/classes/fess_config.properties`` beim ZIP-Paket, ``/etc/fess/fess_config.properties`` beim RPM/DEB-Paket). In der Administrationsoberfläche gibt es unter „System“ > „Allgemein“ kein Feld dafür, und sie können nicht in ``system.properties`` gesetzt werden. Zum Übernehmen einer Änderung ist ein Neustart von |Fess| erforderlich. Bei Docker können Sie sie als ``-Dfess.config.passkey.enabled=true`` in ``FESS_JAVA_OPTS`` übergeben (siehe :doc:`../install/install-docker`).
+Die Passkey-Einstellungen gehören in ``fess_config.properties`` (``app/WEB-INF/classes/fess_config.properties`` beim ZIP-Paket, ``/etc/fess/fess_config.properties`` beim RPM/DEB-Paket). In der Verwaltungsoberfläche gibt es unter „System“ > „Allgemein“ kein Feld dafür, und sie können nicht in ``system.properties`` gesetzt werden. Zum Übernehmen einer Änderung ist ein Neustart von |Fess| erforderlich. Bei Docker können Sie sie als ``-Dfess.config.passkey.enabled=true`` in ``FESS_JAVA_OPTS`` übergeben (siehe :doc:`../install/install-docker`).
 
 .. list-table::
    :header-rows: 1
@@ -48,7 +48,7 @@ Ein Beispiel, das die Funktion aktiviert:
     passkey.rp.name=Fess
     passkey.origins=https://fess.example.com
 
-- ``passkey.rp.id`` ist die Domain, an die jeder Passkey gebunden ist. Wird sie geändert, nachdem Benutzer Passkeys registriert haben, werden alle unbrauchbar, und die Benutzer müssen sich unter der neuen ID erneut registrieren. Wählen Sie sie daher nur einmal. Der Host jeder Origin in ``passkey.origins`` muss ``passkey.rp.id`` oder eine Subdomain davon sein.
+- ``passkey.rp.id`` ist die Domain, an die jeder Passkey gebunden ist. Wird sie geändert, nachdem Benutzer Passkeys registriert haben, werden alle unbrauchbar, und die Benutzer müssen ihre Passkeys unter der neuen ID erneut registrieren. Legen Sie sie daher gleich zu Beginn fest. Der Host jeder Origin in ``passkey.origins`` muss ``passkey.rp.id`` oder eine Subdomain davon sein.
 - ``passkey.origins`` listet unverändert die Origins (Schema, Host und Port) auf, unter denen Benutzer |Fess| im Browser öffnen, nicht die Adressen hinter einem Reverse-Proxy. Ein Vorgang von einer anderen Origin wird abgelehnt.
 
 Wenn die Funktion deaktiviert bleibt
@@ -68,7 +68,7 @@ Verwendung
 Anmeldung
 ---------
 
-Sind Passkeys aktiviert und unterstützt der Browser WebAuthn, erscheint in der Anmeldung des Suchbildschirms und auf der Anmeldeseite der Administrationsoberfläche die Schaltfläche „Mit Passkey anmelden“. Der Browser fragt nach dem Authenticator, und der Benutzer meldet sich an, ohne einen Benutzernamen einzugeben.
+Sind Passkeys aktiviert und unterstützt der Browser WebAuthn, erscheint in der Anmeldung des Suchbildschirms und auf der Anmeldeseite der Verwaltungsoberfläche die Schaltfläche „Mit Passkey anmelden“. Der Browser fragt nach dem Authenticator, und der Benutzer meldet sich an, ohne einen Benutzernamen einzugeben.
 
 Eine Anmeldung mit Passkey unterliegt demselben Limit je IP-Adresse (``theme.api.login.*``) wie eine Anmeldung mit Passwort. Ein Fehlversuch wird angerechnet, ein Erfolg gibt die Anrechnung zurück (siehe :doc:`rate-limiting`). Der Bildschirm nennt den Grund eines Fehlschlags nicht; er zeigt dieselbe Meldung wie bei einem falschen Passwort.
 
@@ -88,7 +88,7 @@ Ein lokaler Benutzer registriert und löscht seine eigenen Passkeys im Abschnitt
 Aktionen des Administrators
 ---------------------------
 
-Die Detailseite eines Benutzers unter „Benutzer“ in der Administrationsoberfläche listet die Passkeys des Benutzers auf (Bezeichnung, Erstellungszeitpunkt, Zeitpunkt der letzten Verwendung). Ein Administrator kann keinen Passkey registrieren, aber ein Administrator mit Bearbeitungsberechtigung kann einen mit „Zurücksetzen“ löschen, zum Beispiel wenn der Benutzer den Authenticator verloren hat. Der Benutzer kann dann einen neuen Passkey registrieren. Ein Zurücksetzen beendet außerdem die Anmeldesitzungen dieses Benutzers (siehe „Beziehung zum Passwort“ unten). Wird für den Benutzer ein neues Passwort gesetzt, werden außerdem alle Passkeys des Benutzers gelöscht.
+Die Detailseite eines Benutzers unter „Benutzer“ in der Verwaltungsoberfläche listet die Passkeys des Benutzers auf (Bezeichnung, Erstellungszeitpunkt, Zeitpunkt der letzten Verwendung). Ein Administrator kann keinen Passkey registrieren, aber ein Administrator mit Bearbeitungsberechtigung kann einen mit „Zurücksetzen“ löschen, zum Beispiel wenn der Benutzer den Authenticator verloren hat. Der Benutzer kann dann einen neuen Passkey registrieren. Ein Zurücksetzen beendet außerdem die Anmeldesitzungen dieses Benutzers (siehe „Beziehung zum Passwort“ unten). Wird für den Benutzer ein neues Passwort gesetzt, werden außerdem alle Passkeys des Benutzers gelöscht.
 
 Nachdem ``passkey.enabled`` wieder auf ``false`` gesetzt wurde, listet die Detailseite die Passkeys eines Benutzers, der welche hat, weiterhin auf, und sie können gelöscht werden. Das Deaktivieren der Funktion löscht keine Passkey-Daten.
 
@@ -96,7 +96,7 @@ Beziehung zum Passwort
 ======================
 
 - Ein Passkey und ein Passwort sind getrennte Zugangsdaten. Ändert ein Benutzer sein eigenes Passwort unter „Passwort ändern“ (``/profile``), über die erzwungene Passwortänderung im Anmeldeformular oder mit ``POST /api/v2/auth/password``, bleiben die registrierten Passkeys erhalten und können weiterhin zur Anmeldung verwendet werden.
-- Wird für einen Benutzer unter „Benutzer“ in der Administrationsoberfläche (ein beim Bearbeiten des Benutzers eingegebenes Passwort) oder mit ``password`` in ``PUT /api/admin/user/setting`` ein neues Passwort gesetzt, werden alle Passkeys dieses Benutzers gelöscht, damit ein Passkey, den jemand mit Kenntnis des alten Passworts registriert hat, das Zurücksetzen nicht überdauert. Das gilt auch, wenn ein Administrator dort sein eigenes Konto bearbeitet. Für jeden gelöschten Passkey wird ein ``DELETE_PASSKEY``-Eintrag in das Audit-Protokoll geschrieben (siehe :doc:`../install/security`). Eine Bearbeitung ohne neues Passwort (zum Beispiel eine, die nur die Rollen ändert) lässt die Passkeys bestehen, ebenso eine Bearbeitung, die abgelehnt wird, weil der Benutzer nach dem Lesen geändert wurde. Um Passkeys zu löschen, ohne das Passwort zu ändern, verwendet ein Administrator „Zurücksetzen“ auf der Detailseite des Benutzers (siehe „Aktionen des Administrators“ oben).
+- Wird für einen Benutzer unter „Benutzer“ in der Verwaltungsoberfläche (ein beim Bearbeiten des Benutzers eingegebenes Passwort) oder mit ``password`` in ``PUT /api/admin/user/setting`` ein neues Passwort gesetzt, werden alle Passkeys dieses Benutzers gelöscht, damit ein Passkey, den jemand mit Kenntnis des alten Passworts registriert hat, das Zurücksetzen nicht überdauert. Das gilt auch, wenn ein Administrator dort sein eigenes Konto bearbeitet. Für jeden gelöschten Passkey wird ein ``DELETE_PASSKEY``-Eintrag in das Audit-Protokoll geschrieben (siehe :doc:`../install/security`). Eine Bearbeitung ohne neues Passwort (zum Beispiel eine, die nur die Rollen ändert) lässt die Passkeys bestehen, ebenso eine Bearbeitung, die abgelehnt wird, weil der Benutzer nach dem Lesen geändert wurde. Um Passkeys zu löschen, ohne das Passwort zu ändern, verwendet ein Administrator „Zurücksetzen“ auf der Detailseite des Benutzers (siehe „Aktionen des Administrators“ oben).
 - Wird ein Passwort geändert, enden die übrigen Anmeldesitzungen des Benutzers (siehe :doc:`../install/security`). Das schließt eine mit einem Passkey geöffnete Sitzung ein. Jede Sitzung prüft höchstens einmal je ``password.changed.check.interval`` Sekunden (Standard ``60``), sodass die Sitzungen innerhalb dieser Zeit enden.
 - Eine Sitzung, die durch eine Passwortänderung beendet wird, kann bis dahin keinen Passkey mehr registrieren: Eine Registrierung, die in ihr abgeschlossen wird, wird mit ``401`` abgelehnt, auch wenn sie vor der Änderung begonnen wurde, und es wird kein Passkey gespeichert.
 - Das Löschen eines Passkeys beendet die übrigen Sitzungen auf dieselbe Weise (siehe oben).
@@ -108,19 +108,19 @@ Ein Passkey ist nur über den Benutzernamen an einen Benutzer gebunden. Damit ei
 
 - Wenn ein Benutzer gelöscht wird.
 - Wenn ein Benutzer angelegt wird (jeder unter diesem Namen verbliebene Passkey wird gelöscht).
-- Wenn ein Benutzer umbenannt wird (die Passkeys des bisherigen und des neuen Namens werden gelöscht). Ein Passkey folgt einer Umbenennung nicht, der Benutzer registriert sich daher erneut. Eine Umbenennung in einen Namen, den bereits ein anderer Benutzer hat, wird abgelehnt, bevor ein Passkey gelöscht wird.
+- Wenn ein Benutzer umbenannt wird (die Passkeys des bisherigen und des neuen Namens werden gelöscht). Ein Passkey folgt einer Umbenennung nicht, der Benutzer registriert daher einen neuen Passkey. Eine Umbenennung in einen Namen, den bereits ein anderer Benutzer hat, wird abgelehnt, bevor ein Passkey gelöscht wird.
 
 Speicherung und Sicherung
 =========================
 
 Passkeys werden im Index ``fess_user.passkey`` gespeichert (das Präfix ist ``index.user.index``, standardmäßig ``fess_user``). Der Index wird beim Start von |Fess| auch dann angelegt, wenn Passkeys deaktiviert sind, und er wird beim Löschen oder Umbenennen eines Benutzers sowie auf der Benutzerdetailseite verwendet. Darf |Fess| keine Indizes anlegen, legen Sie ihn vor dem Upgrade an (siehe :ref:`upgrade-1510-passkey`).
 
-Der Index gehört nicht zum Alias ``fess_user``, daher enthält ``fess_user.bulk`` unter „Sicherung“ in der Administrationsoberfläche keine Passkeys. Nach einer Wiederherstellung aus einer Sicherung registrieren die Benutzer ihre Passkeys erneut.
+Der Index gehört nicht zum Alias ``fess_user``, daher enthält ``fess_user.bulk`` unter „Sicherung“ in der Verwaltungsoberfläche keine Passkeys. Nach einer Wiederherstellung aus einer Sicherung registrieren die Benutzer ihre Passkeys erneut.
 
 Anforderungen
 =============
 
-- **HTTPS**: Browser erlauben WebAuthn nur in einem sicheren Kontext (HTTPS oder ``localhost``). |Fess| akzeptiert in ``passkey.origins`` auch eine ``http``-Origin, aber betreiben Sie |Fess| in der Produktion über HTTPS und geben Sie ``https://``-Origins an (siehe „HTTPS aktivieren“ in :doc:`../install/security`).
+- **HTTPS**: Browser erlauben WebAuthn nur in einem sicheren Kontext (HTTPS oder ``localhost``). |Fess| akzeptiert in ``passkey.origins`` auch eine ``http``-Origin, aber betreiben Sie |Fess| in der Produktion über HTTPS und geben Sie ``https://``-Origins an (siehe „Aktivierung von HTTPS“ in :doc:`../install/security`).
 - **Browser**: Erforderlich ist ein Browser mit der WebAuthn-API (``PublicKeyCredential``). In einem Browser ohne sie werden weder die Anmeldeschaltfläche noch der Registrierungsabschnitt angezeigt.
 - **Authenticator**: Er muss auffindbare Anmeldedaten (Discoverable Credentials) und die Benutzerverifizierung (PIN, Biometrie usw.) unterstützen. |Fess| verlangt beides, unterstützt die Signaturalgorithmen ES256 und RS256 und verwendet keine Attestation.
 - **Mehrere Knoten**: Die Challenge eines Passkey-Vorgangs wird 5 Minuten lang in der HTTP-Sitzung gehalten. Wenn Sie mehrere Knoten hinter einem Load Balancer betreiben, teilen Sie die Sitzungen zwischen den Knoten (Umgebungsvariable ``FESS_SESSION_STORE=opensearch``) oder lassen Sie den Load Balancer jede Sitzung an einen Knoten binden. Bei gemeinsam genutzten Sitzungen macht das Hinzufügen oder Entfernen eines SSO-Plugins alle gespeicherten Sitzungen ungültig (siehe den Hinweis in :doc:`sso-saml`). Was geteilt wird und was geschieht, wenn der Sitzungsspeicher nicht erreichbar ist, steht unter :doc:`session-store`.
@@ -128,7 +128,7 @@ Anforderungen
 API
 ===
 
-Die Passkey-APIs liegen unter ``/api/v2/auth/passkey``. Alle antworten mit ``404``, solange Passkeys deaktiviert sind, sofern die Anfrage zuvor die Prüfungen bestanden hat, die jeder v2-Endpunkt als Erstes durchführt. Die beiden Login-Endpunkte (``login/options`` und ``login/verify``) benötigen kein CSRF-Token und antworten daher immer mit ``404``. Die übrigen Endpunkte antworten auf ein ``POST`` oder ``DELETE`` ohne Sitzung und gültiges CSRF-Token mit ``403``, auf eine Anfrage mit Sitzung und CSRF-Token sowie auf ein ``GET`` mit ``404``. Mit ``login.required`` antworten diese Endpunkte auf einen anonymen Aufruf, der nicht an einen der beiden Login-Endpunkte geht, mit ``401``. ``features.passkey_enabled`` von ``/api/v2/ui/config`` zeigt an, ob die Funktion verfügbar ist (siehe :doc:`../api/api-uiconfig`).
+Die Passkey-APIs liegen unter ``/api/v2/auth/passkey``. Alle antworten mit ``404``, solange Passkeys deaktiviert sind, sofern die Anfrage zuvor die Prüfungen (darunter die des CSRF-Tokens) bestanden hat, die jeder v2-Endpunkt als Erstes durchführt. Die beiden Login-Endpunkte (``login/options`` und ``login/verify``) benötigen kein CSRF-Token und antworten daher immer mit ``404``. Die übrigen Endpunkte antworten auf ein ``POST`` oder ``DELETE`` ohne Sitzung und gültiges CSRF-Token mit ``403``, auf eine Anfrage mit Sitzung und CSRF-Token sowie auf ein ``GET`` mit ``404``. Mit ``login.required`` antworten diese Endpunkte auf einen anonymen Aufruf, der nicht an einen der beiden Login-Endpunkte geht, mit ``401``. ``features.passkey_enabled`` von ``/api/v2/ui/config`` zeigt an, ob die Funktion verfügbar ist (siehe :doc:`../api/api-uiconfig`).
 
 .. list-table::
    :header-rows: 1
@@ -166,4 +166,4 @@ Registrierung oder Anmeldung schlägt fehl
 -----------------------------------------
 
 - Enthält ``fess.log`` eine Warnung mit ``is not in passkey.origins``, ergänzen Sie die im Browser geöffnete Origin in ``passkey.origins``.
-- Nachdem ``passkey.rp.id`` geändert wurde, können die davor registrierten Passkeys nicht mehr verwendet werden. Löschen Sie die alten Passkeys und registrieren Sie sich erneut.
+- Nachdem ``passkey.rp.id`` geändert wurde, können die davor registrierten Passkeys nicht mehr verwendet werden. Löschen Sie die alten Passkeys und registrieren Sie neue.

@@ -9,7 +9,7 @@ Indem Sie bei der Indexerstellung jedem Dokument Standortinformationen (Breiten-
 
 Bei der standortbasierten Suche werden nur Dokumente in die Suchergebnisse aufgenommen, die sich innerhalb eines Radius um einen angegebenen Punkt (Breiten- und Längengrad) befinden. Diese Einschränkung wird als Filter mithilfe einer geo_distance-Abfrage von OpenSearch angewendet und wirkt sich daher nicht auf die Bewertung (Relevanz) aus. Zudem wird eine Sortierung nach Entfernung nicht unterstützt.
 
-Das Feld, in dem die Standortinformationen gespeichert werden, muss im OpenSearch-Mapping als Typ ``geo_point`` definiert sein. Standardmäßig ist das Feld ``location`` als Typ ``geo_point`` vorbereitet. Da jedoch standardmäßig kein Mechanismus zum Speichern von Werten im Feld ``location`` bereitgestellt wird, müssen Sie die Standortinformationen selbst hinterlegen, etwa über die Feldzuordnung beim Data-Store-Crawling, per Skript oder über die API zum Registrieren von Dokumenten in der Suchmaschine.
+Das Feld, in dem die Standortinformationen gespeichert werden, muss im OpenSearch-Mapping als Typ ``geo_point`` definiert sein. Standardmäßig ist das Feld ``location`` als Typ ``geo_point`` vorbereitet. Da jedoch standardmäßig kein Mechanismus zum Speichern von Werten im Feld ``location`` bereitgestellt wird, müssen Sie die Standortinformationen selbst hinterlegen, etwa über die Feldzuordnung beim Crawling von Datenspeichern, per Skript oder über die API zum Registrieren von Dokumenten in der Suchmaschine.
 
 Verwendung
 -------------
@@ -44,8 +44,8 @@ Der Wert von ``geo.<fieldname>.distance`` wird als Entfernungseinheit von OpenSe
 Mehrfachangabe
 -----------------
 
-* Wenn Sie für dasselbe Feld mehrere ``geo.<fieldname>.point``-Werte angeben, werden Dokumente gesucht, die sich innerhalb des Radius mindestens eines der Punkte befinden (ODER-Bedingung).
-* Wenn Sie für unterschiedliche Felder jeweils Standortinformationen angeben, werden Dokumente gesucht, die alle Bedingungen erfüllen (UND-Bedingung).
+* Wenn Sie für dasselbe Feld mehrere ``geo.<fieldname>.point``-Werte angeben, werden Dokumente gesucht, die sich innerhalb des Radius mindestens eines der Punkte befinden (OR-Bedingung).
+* Wenn Sie für unterschiedliche Felder jeweils Standortinformationen angeben, werden Dokumente gesucht, die alle Bedingungen erfüllen (AND-Bedingung).
 
 .. note::
 
@@ -53,4 +53,4 @@ Mehrfachangabe
 
 .. note::
 
-   Die Standortsuche ist eine Einschränkung der Suchbegriffe. Ist der Suchbegriff leer, wird die Suche daher nicht ausgeführt und das Ergebnis enthält 0 Treffer. Geben Sie bei Anfragen für die Standortsuche einen Suchbegriff an.
+   Die standortbasierte Suche ist ein Filter, der auf die Suche nach einem Suchbegriff angewendet wird. Ist der Suchbegriff leer, wird die Suche daher nicht ausgeführt und das Ergebnis enthält 0 Treffer. Geben Sie bei Anfragen für die standortbasierte Suche einen Suchbegriff an.

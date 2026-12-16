@@ -34,7 +34,7 @@ Konfiguration des Virtueller-Host-Headers
 
 Um die Virtueller-Host-Funktion zu aktivieren, konfigurieren Sie die Zuordnung zwischen den HTTP-Anfrage-Headern und den virtuellen Host-Keys. Es gibt zwei Konfigurationsmethoden:
 
-- **Verwaltungsoberfläche (empfohlen)**: Geben Sie den Wert im Feld „Virtueller Host" unter „System" → „Allgemein" ein.
+- **Verwaltungsoberfläche (empfohlen)**: Geben Sie den Wert im Feld „Virtueller Host“ unter „System“ → „Allgemein“ ein.
   Dieser Wert wird als Systemeinstellung gespeichert und bleibt auch nach einem Neustart erhalten. Er hat Vorrang vor
   ``virtual.host.headers`` in ``fess_config.properties``.
 - **Konfigurationsdatei**: Geben Sie den Wert in der Eigenschaft ``virtual.host.headers`` in ``fess_config.properties`` an.
@@ -57,7 +57,7 @@ Für mehrere virtuelle Hosts trennen Sie die Einträge durch Zeilenumbrüche.
 Matching-Verhalten
 ------------------
 
-Bei jeder eingehenden Anfrage vergleicht |Fess| den Wert des in der jeweiligen Zeile angegebenen Header-Namens mit dem konfigurierten Headerwert.
+Bei jeder eingehenden Anfrage vergleicht |Fess| den Wert des Anfrage-Headers, der dem Headernamen der jeweiligen Zeile entspricht, mit dem konfigurierten Headerwert.
 
 - Beim Vergleich von Headerwerten wird nicht zwischen Groß- und Kleinschreibung unterschieden.
 - Die konfigurierten Zeilen werden von oben nach unten ausgewertet; der virtuelle Host-Key der ersten übereinstimmenden Zeile wird angewendet.
@@ -81,12 +81,12 @@ Crawl-Konfiguration
 Durch Angabe eines virtuellen Hosts in den Web-Crawl-Einstellungen können Sie Inhalte trennen:
 
 1. Melden Sie sich in der Verwaltungsoberfläche an
-2. Erstellen Sie eine Crawl-Konfiguration unter „Crawler" → „Web"
-3. Wählen Sie im Feld „Virtueller Host" einen oder mehrere bereits konfigurierte virtuelle Host-Keys aus
+2. Erstellen Sie eine Crawl-Konfiguration unter „Crawler“ → „Web“
+3. Wählen Sie im Feld „Virtueller Host“ einen oder mehrere bereits konfigurierte virtuelle Host-Keys aus
 4. Mit dieser Konfiguration gecrawlte Inhalte sind nur über den angegebenen virtuellen Host durchsuchbar
 
 .. note::
-   Das Feld „Virtueller Host" ist in den Crawl-Konfigurationen für Web, Dateisystem und Datenspeicher verfügbar. Der hier ausgewählte virtuelle Host-Key wird jedem gecrawlten Dokument zugewiesen und bei der Suche nach dem aktuellen virtuellen Host gefiltert.
+   Das Feld „Virtueller Host“ ist in den Crawl-Konfigurationen für Web, Dateisystem und Datenspeicher verfügbar. Der hier ausgewählte virtuelle Host-Key wird jedem gecrawlten Dokument zugewiesen und bei der Suche nach dem aktuellen virtuellen Host gefiltert.
 
 Zugriffskontrolle
 =================
@@ -121,9 +121,9 @@ Themes anwenden
 
 Wenden Sie verschiedene Themes für jeden virtuellen Host an:
 
-1. Erstellen Sie ein Theme, dessen Name der Schlüssel des virtuellen Hosts in Kleinbuchstaben
+1. Erstellen Sie ein Theme, dessen Name der virtuelle Host-Key in Kleinbuchstaben
    ist, zum Beispiel ``tenant1`` (siehe :ref:`theme-customize-bundled`)
-2. Installieren Sie es unter „System" → „Theme"
+2. Installieren Sie es unter „System“ → „Theme“
 
 Eine Anfrage für diesen virtuellen Host wird dann mit dem Theme ausgeliefert. Details finden Sie unter
 :doc:`security-virtual-host`.
@@ -161,7 +161,7 @@ Bei der Authentifizierung mit einem Zugriffstoken wird dieses im ``Authorization
          "https://tenant1.example.com/api/v2/search?q=keyword"
 
 .. note::
-   Zugriffstokens sind nicht an einen bestimmten virtuellen Host gebunden. Ein Token ist für alle virtuellen Hosts gültig; der Ziel-virtuelle-Host wird durch den Hostnamen des Anfragziels bestimmt. Wird dasselbe Token an einen anderen Hostnamen gesendet, wird es einem anderen virtuellen Host zugeordnet. Wenn Sie den Zugriffsbereich unabhängig vom virtuellen Host steuern möchten, kombinieren Sie dies mit der rollenbasierten Zugriffskontrolle (:doc:`security-role`).
+   Zugriffstokens sind nicht an einen bestimmten virtuellen Host gebunden. Ein Token ist für alle virtuellen Hosts gültig; der virtuelle Zielhost wird durch den Hostnamen des Anfrageziels bestimmt. Wird dasselbe Token an einen anderen Hostnamen gesendet, wird es einem anderen virtuellen Host zugeordnet. Wenn Sie den Zugriffsbereich unabhängig vom virtuellen Host steuern möchten, kombinieren Sie dies mit der rollenbasierten Zugriffskontrolle (:doc:`security-role`).
 
 DNS-Konfiguration
 =================

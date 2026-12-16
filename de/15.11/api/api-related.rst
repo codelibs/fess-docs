@@ -1,5 +1,5 @@
 ================================================
-Verwandte-Abfragen- und Verwandte-Inhalte-API
+API für verwandte Abfragen und verwandte Inhalte
 ================================================
 
 Diese Seite beschreibt zwei Endpunkte zum Abrufen verwandter Informationen zu einer Abfrage.
@@ -18,8 +18,8 @@ Anfrage
 -------
 
 ==================  ====================================================
-HTTP-Methode         GET
-Endpunkt             ``/api/v2/related-queries``
+HTTP-Methode        GET
+Endpunkt            ``/api/v2/related-queries``
 ==================  ====================================================
 
 Durch Senden einer Anfrage wie ``http://<Server Name>/api/v2/related-queries?q=fess`` an |Fess| können Sie eine Liste verwandter Abfrageausdrücke zur angegebenen Abfrage im JSON-Format erhalten.
@@ -53,7 +53,7 @@ Bei Erfolg wird eine Antwort im gemeinsamen Envelope-Format zurückgegeben:
       }
     }
 
-Die einzelnen Elemente von ``response`` sind wie folgt beschrieben:
+Die einzelnen Elemente von ``response`` haben folgende Bedeutung:
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Antwortinformationen
@@ -94,8 +94,8 @@ Anfrage
 -------
 
 ==================  ====================================================
-HTTP-Methode         GET
-Endpunkt             ``/api/v2/related-content``
+HTTP-Methode        GET
+Endpunkt            ``/api/v2/related-content``
 ==================  ====================================================
 
 Durch Senden einer Anfrage wie ``http://<Server Name>/api/v2/related-content?q=fess`` an |Fess| können Sie verwandten HTML-Inhalt zur angegebenen Abfrage im JSON-Format erhalten.
@@ -127,7 +127,7 @@ Bei Erfolg wird eine Antwort im gemeinsamen Envelope-Format zurückgegeben:
       }
     }
 
-Die einzelnen Elemente von ``response`` sind wie folgt beschrieben:
+Die einzelnen Elemente von ``response`` haben folgende Bedeutung:
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Antwortinformationen

@@ -1,9 +1,9 @@
-============
+=====================
 Speicherkonfiguration
-============
+=====================
 
 Übersicht
-====
+=========
 
 Java-Anwendungen erfordern die Konfiguration des maximalen Heap-Speichers pro Prozess.
 Bei |Fess| werden Speichereinstellungen für die folgenden drei Komponenten separat konfiguriert.
@@ -15,10 +15,10 @@ Bei |Fess| werden Speichereinstellungen für die folgenden drei Komponenten sepa
 Durch angemessene Speicherkonfiguration können Leistungsverbesserungen und stabiler Betrieb erreicht werden.
 
 Speicherkonfiguration der Fess-Webanwendung
-======================================
+===========================================
 
 Situationen, in denen Konfiguration erforderlich ist
-----------------
+----------------------------------------------------
 
 Erwägen Sie die Anpassung der Speichergröße in folgenden Fällen:
 
@@ -29,7 +29,7 @@ Erwägen Sie die Anpassung der Speichergröße in folgenden Fällen:
 Die Standardspeichergröße ist für normale Nutzung ausreichend, aber in Umgebungen mit hoher Last ist eine Erhöhung erforderlich.
 
 Konfiguration über Umgebungsvariablen
-------------------
+-------------------------------------
 
 Setzen Sie die Umgebungsvariable ``FESS_HEAP_SIZE``.
 
@@ -91,7 +91,7 @@ Bei DEB-Paketen bearbeiten Sie ``/etc/default/fess``.
    Nach Änderung der Speichergröße muss der |Fess|-Dienst neu gestartet werden.
 
 Empfohlene Speichergrößen
-----------------
+-------------------------
 
 .. list-table::
    :header-rows: 1
@@ -111,22 +111,22 @@ Empfohlene Speichergrößen
      - Hunderttausende bis Millionen Dokumente
    * - Große Produktionsumgebung
      - 4g–8g
-     - Mehrere Millionen Dokumente
+     - Mehrere Millionen Dokumente und mehr
 
 Speicherkonfiguration des Crawlers
-======================
+==================================
 
 Situationen, in denen Konfiguration erforderlich ist
-----------------
+----------------------------------------------------
 
 In folgenden Fällen muss die Speichergröße des Crawlers erhöht werden:
 
 - Bei Erhöhung der Anzahl paralleler Crawls
-- Beim Crawlen großer Dateien
+- Beim Crawling großer Dateien
 - Bei Auftreten von OutOfMemory-Fehlern während der Crawler-Ausführung
 
 Konfigurationsmethode
---------
+---------------------
 
 Bearbeiten Sie ``app/WEB-INF/classes/fess_config.properties`` oder ``/etc/fess/fess_config.properties``.
 
@@ -144,14 +144,14 @@ Um beispielsweise den maximalen Heap auf 1 GB zu ändern, ändern Sie die Zeile 
    Bei gleichzeitiger Ausführung mehrerer Crawler-Jobs wird für jeden Job der angegebene Speicher verwendet.
 
 Empfohlene Einstellungen
---------
+------------------------
 
 - **Normales Web-Crawling**: 512m–1g
 - **Massiv paralleles Crawling**: 1g–2g
-- **Crawlen großer Dateien**: 2g–4g
+- **Crawling großer Dateien**: 2g–4g
 
 Detaillierte JVM-Optionen
-------------------
+-------------------------
 
 Detaillierte JVM-Optionen für den Crawler können über ``jvm.crawler.options`` konfiguriert werden.
 Die Standardkonfiguration umfasst folgende Optimierungen:
@@ -171,15 +171,15 @@ Die Standardkonfiguration umfasst folgende Optimierungen:
    * - ``-XX:+UseG1GC``
      - Verwendung des G1-Garbage-Collectors
    * - ``-XX:MaxGCPauseMillis=60000``
-     - Maximales GC-Pausenzeit-Ziel (60 Sekunden) – ein bewusst lockeres Ziel für Crawler-Workloads (typischer Standardwert ~200 ms)
+     - Ziel für die maximale GC-Pausenzeit (60 Sekunden) – ein bewusst lockeres Ziel für Crawler-Workloads (typischer Standardwert ~200 ms)
    * - ``-XX:-HeapDumpOnOutOfMemoryError``
      - Deaktivierung von Heap-Dumps bei OutOfMemory
 
 Speicherkonfiguration von OpenSearch
-=======================
+====================================
 
 Wichtige Überlegungen
---------------
+---------------------
 
 Bei OpenSearch müssen folgende zwei Punkte für die Speicherkonfiguration berücksichtigt werden:
 
@@ -192,12 +192,12 @@ Bei OpenSearch müssen folgende zwei Punkte für die Speicherkonfiguration berü
    was die Such-Performance beeinträchtigt.
 
 Konfigurationsmethode
---------
+---------------------
 
 Linux-Umgebungen
-~~~~~~~~~
+~~~~~~~~~~~~~~~~
 
-Der Heap-Speicher von OpenSearch wird über die OpenSearch-Konfigurationsdatei ``config/jvm.options`` angegeben.
+Es wird empfohlen, den Heap-Speicher von OpenSearch in ``config/jvm.options`` zu konfigurieren.
 
 Bearbeiten Sie ``config/jvm.options``:
 
@@ -217,7 +217,7 @@ Bearbeiten Sie ``config/jvm.options``:
        export OPENSEARCH_JAVA_OPTS="-Xms2g -Xmx2g"
 
 Windows-Umgebungen
-~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~
 
 Bearbeiten Sie die Datei ``config\jvm.options``.
 
@@ -227,7 +227,7 @@ Bearbeiten Sie die Datei ``config\jvm.options``.
     -Xmx2g
 
 Empfohlene Speichergrößen
-----------------
+-------------------------
 
 .. list-table::
    :header-rows: 1
@@ -273,7 +273,7 @@ Speicherkonfiguration für Vorschlag-, Chunk- und Thumbnail-Verarbeitung
 =======================================================================
 
 Vorschlags-Generierungsprozess
-----------------------
+------------------------------
 
 Die Speicherkonfiguration für die Vorschlags-Generierung wird über ``jvm.suggest.options`` konfiguriert.
 
@@ -302,7 +302,7 @@ Standardmäßig werden folgende Einstellungen verwendet:
    Bei großen Korpora muss der maximale Heap erhöht werden. Einzelheiten finden Sie unter :doc:`search-semantic`.
 
 Thumbnail-Generierungsprozess
-----------------------
+-----------------------------
 
 Die Speicherkonfiguration für die Thumbnail-Generierung wird über ``jvm.thumbnail.options`` konfiguriert.
 
@@ -318,15 +318,15 @@ Standardmäßig werden folgende Einstellungen verwendet:
    Bei der Verarbeitung großer Bilder für die Thumbnail-Generierung muss der Speicher erhöht werden.
 
 Speicherüberwachung und -Tuning
-========================
+===============================
 
 Überprüfung der Speichernutzung
---------------------
+-------------------------------
 
 Speichernutzung von Fess
-~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~
 
-Kann in der Verwaltungsoberfläche unter „Systeminformationen" überprüft werden.
+Kann in der Verwaltungsoberfläche unter „Systeminformationen“ überprüft werden.
 
 Oder verwenden Sie JVM-Überwachungstools:
 
@@ -336,7 +336,7 @@ Oder verwenden Sie JVM-Überwachungstools:
     jstat -gcutil <PID> 1000  # GC-Statistiken jede Sekunde anzeigen
 
 Speichernutzung von OpenSearch
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -344,7 +344,7 @@ Speichernutzung von OpenSearch
     curl -X GET "localhost:9200/_cat/nodes?v&h=heap.percent,ram.percent"
 
 Anzeichen von Speichermangel
-----------------
+----------------------------
 
 Bei folgenden Symptomen besteht möglicherweise Speichermangel.
 
@@ -358,7 +358,7 @@ Bei folgenden Symptomen besteht möglicherweise Speichermangel.
 
 - Crawling stoppt mittendrin
 - ``OutOfMemoryError`` in ``fess-crawler.log`` aufgezeichnet
-- Crawlen großer Dateien schlägt fehl
+- Crawling großer Dateien schlägt fehl
 
 **OpenSearch:**
 
@@ -390,15 +390,15 @@ Tuning-Verfahren
    Überwachen Sie kontinuierlich die Speichernutzung und passen Sie bei Bedarf an.
 
 Maßnahmen gegen Speicherlecks
-----------------
+-----------------------------
 
 Bei Verdacht auf Speicherlecks:
 
 1. **Heap-Dump erstellen**
 
-::
+   ::
 
-    jmap -dump:format=b,file=heap.bin <PID>
+       jmap -dump:format=b,file=heap.bin <PID>
 
 2. **Heap-Dump analysieren**
 
@@ -418,7 +418,7 @@ OutOfMemoryError tritt auf
 
 1. Erhöhen Sie ``FESS_HEAP_SIZE``.
 2. Beschränken Sie die Anzahl gleichzeitiger Zugriffe.
-3. Senken Sie den Log-Level, um Speichernutzung durch Protokollierung zu reduzieren.
+3. Senken Sie die Protokollebene, um Speichernutzung durch Protokollierung zu reduzieren.
 
 **Crawler:**
 
@@ -433,21 +433,21 @@ OutOfMemoryError tritt auf
 3. Überprüfen Sie die Komplexität der Abfragen.
 
 Lange Pausenzeiten durch GC
-----------------------
+---------------------------
 
 1. Passen Sie die G1GC-Einstellungen an.
 2. Konfigurieren Sie die Heap-Größe angemessen (sowohl zu groß als auch zu klein führt zu häufigen GCs).
 3. Erwägen Sie ein Update auf eine neuere Java-Version.
 
 Leistung verbessert sich nicht trotz Speicherkonfiguration
-------------------------------
+----------------------------------------------------------
 
 1. Überprüfen Sie andere Ressourcen wie CPU, Disk-I/O, Netzwerk.
 2. Führen Sie eine Indexoptimierung durch.
 3. Überprüfen Sie Abfragen und Crawler-Konfigurationen.
 
 Referenzinformationen
-========
+=====================
 
 - :doc:`setup-port-network` - Port- und Netzwerkkonfiguration
 - :doc:`crawler-advanced` - Erweiterte Crawler-Konfiguration

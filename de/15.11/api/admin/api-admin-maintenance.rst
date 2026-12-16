@@ -10,7 +10,7 @@ Mit der Maintenance API lassen sich die Operationen der Seite :doc:`../../admin/
 Authentifizierung
 =================
 
-Für den Zugriff auf diese API ist eine Authentifizierung mittels Zugriffstoken erforderlich. Geben Sie das Zugriffstoken im Request-Header an.
+Für den Zugriff auf diese API ist eine Authentifizierung mittels Zugriffstoken erforderlich. Geben Sie das Zugriffstoken im Anfrage-Header an.
 
 ::
 
@@ -103,7 +103,7 @@ Antwort
 
    Beachten Sie beim Auswerten von ``running`` Folgendes.
 
-   - ``false`` bedeutet nicht Erfolg. Der Wert ist auch nach einer fehlgeschlagenen Operation ``false``. Fehler werden im Server-Log protokolliert.
+   - ``false`` bedeutet nicht Erfolg. Der Wert ist auch nach einer fehlgeschlagenen Operation ``false``. Fehler werden im Server-Protokoll aufgezeichnet.
    - Eine Neuindizierung mit ``replace_aliases`` auf ``false`` hebt den Ausführungsstatus auf, sobald der Kopiervorgang an die Suchmaschine übergeben wurde. Sie zeigt daher ``false``, während noch kopiert wird.
    - Der Ausführungsstatus läuft nach ``coordinator.operation.ttl`` (standardmäßig 7200000 Millisekunden, also 2 Stunden) ab und wird nicht verlängert. Eine länger dauernde Operation zeigt ``false``, obwohl sie noch läuft, und dieselbe Operation wird erneut angenommen.
    - Der Wert ist auch ``false``, wenn der Status nicht aus der Suchmaschine gelesen werden kann.
@@ -240,13 +240,13 @@ Anfrage
    * - ``rebuild_log_index``
      - boolean
      - ``false``
-     - Die Log-Indizes (``fess_log``) neu erstellen
+     - Die Protokollindizes (``fess_log``) neu erstellen
    * - ``load_bulk_data``
      - boolean
      - ``false``
      - Beim Neuerstellen die Standarddaten laden. Vorhandene Daten werden nicht überschrieben
 
-Setzen Sie mindestens eines der Felder ``rebuild_config_index``, ``rebuild_user_index`` und ``rebuild_log_index`` auf ``true``. Anders als in der Administrationsoberfläche ist kein Ziel vorausgewählt.
+Setzen Sie mindestens eines der Felder ``rebuild_config_index``, ``rebuild_user_index`` und ``rebuild_log_index`` auf ``true``. Anders als in der Verwaltungsoberfläche ist kein Ziel vorausgewählt.
 
 .. warning::
 
@@ -257,7 +257,7 @@ Setzen Sie mindestens eines der Felder ``rebuild_config_index``, ``rebuild_user_
 Diagnoseinformationen herunterladen
 ===================================
 
-Liefert dieselbe Diagnose-ZIP-Datei wie der Log-Download auf der Wartungsseite. Die enthaltenen Dateien sind unter :doc:`../../admin/maintenance-guide` beschrieben.
+Liefert dieselbe Diagnose-ZIP-Datei wie „Protokolle herunterladen“ in der Verwaltungsoberfläche. Die enthaltenen Dateien sind unter :doc:`../../admin/maintenance-guide` beschrieben.
 
 Anfrage
 -------
@@ -273,7 +273,7 @@ Die Antwort ist eine Datei vom Typ ``application/octet-stream`` mit dem Namen ``
 
 .. warning::
 
-   Die Log-Dateien und ``fess_basic_config.bulk`` werden nicht maskiert. Prüfen Sie den Inhalt, bevor Sie die ZIP-Datei weitergeben.
+   Die Protokolldateien und ``fess_basic_config.bulk`` werden nicht maskiert. Prüfen Sie den Inhalt, bevor Sie die ZIP-Datei weitergeben.
 
 Fehlerantworten
 ===============
@@ -318,8 +318,8 @@ Eine andere Zeichenkette als ``true`` oder ``false`` in einem booleschen Feld wi
 
 Einzelheiten zu den Werten von ``status`` und zu den HTTP-Statuscodes finden Sie unter :doc:`api-admin-overview`.
 
-Anwendungsbeispiele
-===================
+Verwendungsbeispiele
+====================
 
 Ausführungsstatus abrufen
 -------------------------
@@ -379,4 +379,4 @@ Referenzinformationen
 
 - :doc:`api-admin-overview` - Übersicht der Admin API
 - :doc:`api-admin-backup` - Backup API
-- :doc:`../../admin/maintenance-guide` - Administrationshandbuch Wartung
+- :doc:`../../admin/maintenance-guide` - Verwaltungsanleitung für die Wartung

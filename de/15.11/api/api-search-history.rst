@@ -74,7 +74,7 @@ Bei Erfolg (200) werden die folgenden Felder direkt unter ``response`` des gemei
    * - ``data[].q``
      - Der Suchbegriff (str).
    * - ``data[].fields``
-     - Mit ``fields.<name>`` angegebene Feldbedingungen, nach Feldnamen, jeweils mit ihren Werten.
+     - Mit ``fields.<name>`` angegebene Feldbedingungen; der Schlüssel ist der Feldname, der Wert ein Array der angegebenen Werte.
    * - ``data[].ex_q``
      - Zusätzliche Abfragen (Array von str).
    * - ``data[].sort``

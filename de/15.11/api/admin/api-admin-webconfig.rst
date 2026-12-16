@@ -49,7 +49,7 @@ Endpunktliste
 Web-Crawl-Konfigurationsliste abrufen
 ======================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -92,8 +92,8 @@ Parameter
      - Nein
      - Filterung nach Beschreibung
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -132,15 +132,15 @@ Response
 Web-Crawl-Konfiguration abrufen
 ================================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/webconfig/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -178,14 +178,14 @@ Response
 
 .. note::
 
-   Die Response enthält die vom Server automatisch gesetzten Felder ``created_by``, ``created_time``,
+   Die Antwort enthält die vom Server automatisch gesetzten Felder ``created_by``, ``created_time``,
    ``updated_by``, ``updated_time`` und ``version_no``.
-   ``version_no`` wird bei der Aktualisierung benötigt (siehe „Web-Crawl-Konfiguration aktualisieren" weiter unten).
+   ``version_no`` wird bei der Aktualisierung benötigt (siehe „Web-Crawl-Konfiguration aktualisieren“ weiter unten).
 
 Web-Crawl-Konfiguration erstellen
 ===================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -193,7 +193,7 @@ Request
     POST /api/admin/webconfig/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -230,7 +230,7 @@ Feldbeschreibungen
      - Beschreibung der Konfiguration (max. 1000 Zeichen)
    * - ``urls``
      - Ja
-     - Crawl-Start-URLs (bei mehreren durch Zeilenumbruch getrennt). Anzugeben mit ``http:`` oder ``https:``
+     - Crawl-Start-URLs (bei mehreren durch Zeilenumbruch getrennt). Die Angabe erfolgt mit ``http:`` oder ``https:``
    * - ``included_urls``
      - Nein
      - Regex-Muster für zu crawlende URLs
@@ -280,10 +280,10 @@ Feldbeschreibungen
 .. note::
 
    Audit-Felder wie ``created_by``, ``created_time``, ``updated_by`` und ``updated_time`` werden
-   serverseitig automatisch gesetzt und müssen nicht im Request-Body angegeben werden.
+   serverseitig automatisch gesetzt und müssen nicht im Anfrage-Body angegeben werden.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -298,7 +298,7 @@ Response
 Web-Crawl-Konfiguration aktualisieren
 =======================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -306,11 +306,11 @@ Request
     PUT /api/admin/webconfig/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 Bei der Aktualisierung sind neben den Feldern aus der Erstellung zusätzlich ``id`` zur Identifikation der Zielkonfiguration und ``version_no`` als Versionsnummer erforderlich.
-Für ``version_no`` ist der aktuelle Wert aus der Response der Abruf-API (GET) anzugeben.
+Für ``version_no`` ist der aktuelle Wert aus der Antwort der Abruf-API (GET) anzugeben.
 
 .. code-block:: json
 
@@ -346,10 +346,10 @@ Zusätzliche Felder bei der Aktualisierung
      - Konfigurations-ID der zu aktualisierenden Konfiguration (max. 1000 Zeichen)
    * - ``version_no``
      - Ja
-     - Aktuelle Versionsnummer der zu aktualisierenden Konfiguration. Anzugeben ist der ``version_no``-Wert aus der Response der Abruf-API (GET)
+     - Aktuelle Versionsnummer der zu aktualisierenden Konfiguration. Anzugeben ist der ``version_no``-Wert aus der Antwort der Abruf-API (GET)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -364,15 +364,15 @@ Response
 Web-Crawl-Konfiguration löschen
 =================================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/webconfig/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -457,6 +457,6 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-fileconfig` - Datei-Crawl-Konfiguration API
-- :doc:`api-admin-dataconfig` - Datenspeicher-Konfiguration API
+- :doc:`api-admin-fileconfig` - Datei-Crawl-Konfigurations-API
+- :doc:`api-admin-dataconfig` - Datenspeicher-Konfigurations-API
 - :doc:`../../admin/webconfig-guide` - Web-Crawl-Konfigurationsanleitung

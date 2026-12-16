@@ -7,69 +7,69 @@ Der erweiterte Suchbildschirm ermöglicht komplexere Suchen durch die Kombinatio
 Verwendung
 -----------
 
-Der erweiterte Suchbildschirm wird über den Link "Erweiterte Suche" in den Suchoptionen des Suchbildschirms aufgerufen. Wird er vom Suchergebnisbildschirm aus geöffnet, werden die bereits eingegebenen Suchbegriffe in das Feld "Alle Wörter enthalten" übernommen.
+Der erweiterte Suchbildschirm wird über den Link „Erweitert“ in den Suchoptionen des Suchbildschirms aufgerufen. Wird er vom Suchergebnisbildschirm aus geöffnet, werden die bereits eingegebenen Suchbegriffe in das Feld „Alle diese Wörter“ übernommen.
 
 |image0|
 
-Geben Sie in jedem Feld die gewünschten Bedingungen ein und klicken Sie auf die Suchschaltfläche unten auf der Seite. Die mehreren eingegebenen Felder werden zu einer einzigen Suchbedingung kombiniert.
+Geben Sie in jedem Feld die gewünschten Bedingungen ein und klicken Sie auf die Schaltfläche „Suchen“ unten auf der Seite. Die mehreren eingegebenen Felder werden zu einer einzigen Suchbedingung kombiniert.
 
 Elementliste
 -------------
 
-Alle Wörter enthalten
-:::::::::::::::::::::::::
+Alle diese Wörter
+:::::::::::::::::
 
-Sucht nach Dokumenten, die alle eingegebenen Wörter enthalten (UND-Suche). Mehrere Wörter können durch Leerzeichen getrennt angegeben werden.
+Sucht nach Dokumenten, die alle eingegebenen Wörter enthalten (AND-Suche). Mehrere Wörter können durch Leerzeichen getrennt angegeben werden.
 
-Exakte Übereinstimmung einschließlich Wortreihenfolge
-:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+mit der exakten Wortgruppe
+::::::::::::::::::::::::::
 
 Sucht nach Dokumenten, die die eingegebene Zeichenkette exakt, einschließlich der Wortreihenfolge, enthalten (Phrasensuche). Da die gesamte Zeichenkette einschließlich der Leerzeichen als eine einzige Phrase behandelt wird, kann sie nicht in einzelne Wörter für die Suche aufgeteilt werden.
 
-Eines der Wörter enthalten
-::::::::::::::::::::::::::::::::
+Eines dieser Wörter
+:::::::::::::::::::
 
-Sucht nach Dokumenten, die eines der eingegebenen Wörter enthalten (ODER-Suche). Mehrere Wörter können durch Leerzeichen getrennt angegeben werden.
+Sucht nach Dokumenten, die eines der eingegebenen Wörter enthalten (OR-Suche). Mehrere Wörter können durch Leerzeichen getrennt angegeben werden.
 
-Auszuschließende Wörter
-::::::::::::::::::::::::::::
+ohne die Wörter
+:::::::::::::::
 
 Sucht nach Dokumenten, die die eingegebenen Wörter nicht enthalten. Mehrere Wörter können durch Leerzeichen getrennt angegeben werden; alle angegebenen Wörter werden aus den Suchergebnissen ausgeschlossen.
 
-Anzahl der Anzeigen
-::::::::::::::::::::::
+Pro Seite
+:::::::::
 
-Gibt die Anzahl der pro Seite angezeigten Suchergebnisse an. Sie können zwischen 10, 20, 30, 40, 50 und 100 wählen. Wenn kein Wert angegeben wird, wird die Standardanzahl der Anzeigen (Anfangswert 10) verwendet.
+Gibt die Anzahl der pro Seite angezeigten Suchergebnisse an. Sie können zwischen 10, 20, 30, 40, 50 und 100 wählen. Wenn kein Wert angegeben wird, wird die standardmäßige Anzahl pro Seite (Anfangswert 10) verwendet.
 
-Sortierung
-::::::::::::
+Sortieren
+:::::::::
 
-Gibt das Kriterium für die Sortierung der Suchergebnisse an. Sie können zwischen "nach Punktzahl", "nach Dateiname", "nach Datum", "nach Größe" und "nach letzter Änderung" wählen, jeweils in aufsteigender oder absteigender Reihenfolge. Die Sortierung "nach Klickanzahl" oder "nach Favoritenanzahl" ist verfügbar, wenn die entsprechende Funktion aktiviert ist.
+Gibt das Kriterium für die Sortierung der Suchergebnisse an. Sie können zwischen „nach Punktzahl“, „nach Dateiname“, „nach Datum“, „nach Größe“ und „nach letzter Änderung“ wählen, jeweils in aufsteigender oder absteigender Reihenfolge. Die Sortierung „nach Klickanzahl“ oder „nach Favoritenanzahl“ ist verfügbar, wenn die entsprechende Funktion aktiviert ist.
 
 Bevorzugte Sprache
 ::::::::::::::::::::
 
-Gibt die bevorzugte Sprache für die Suchergebnisse an. Es können mehrere Sprachen ausgewählt werden. Wenn "Alle Sprachen" ausgewählt ist, wird keine bestimmte Sprache bevorzugt.
+Gibt die bevorzugte Sprache für die Suchergebnisse an. Es können mehrere Sprachen ausgewählt werden. Wenn „Alle Sprachen“ ausgewählt ist, wird keine bestimmte Sprache bevorzugt.
 
 Label
+:::::
+
+Filtert die Suche nach Labels. Es können mehrere Labels ausgewählt werden. Das Feld wird nicht angezeigt, wenn keine Labels registriert sind oder es keine Labels gibt, die der aktuelle Benutzer anzeigen darf.
+
+Letzte Aktualisierung
+:::::::::::::::::::::
+
+Filtert die Suche nach dem Aktualisierungsdatum bzw. -zeitpunkt des Dokuments. Sie können zwischen „Jederzeit“, „Innerhalb von 24 Stunden“, „Innerhalb einer Woche“, „Innerhalb eines Monats“ und „Innerhalb eines Jahres“ wählen.
+
+Dateityp
 ::::::::
 
-Filtert die Suche nach Label. Es können mehrere Label ausgewählt werden. Es wird nicht angezeigt, wenn keine Label registriert sind oder wenn es keine Label gibt, die der aktuelle Benutzer anzeigen darf.
+Filtert die Suche nach dem Dateityp des Dokuments. Sie können zwischen „Beliebiges Format“, „HTML“, „PDF“, „MS Word“, „MS Excel“ und „MS PowerPoint“ wählen.
 
-Aktualisierungsdatum
-::::::::::::::::::::::::
+Vorkommen
+:::::::::
 
-Filtert die Suche nach dem Aktualisierungsdatum bzw. -zeitpunkt des Dokuments. Sie können zwischen "Jederzeit", "Letzte 24 Stunden", "Letzte Woche", "Letzter Monat" und "Letztes Jahr" wählen.
-
-Dateiformat
-:::::::::::::
-
-Filtert die Suche nach dem Dateiformat des Dokuments. Sie können zwischen "Beliebiges Format", "HTML", "PDF", "MS Word", "MS Excel" und "MS PowerPoint" wählen.
-
-Suchziel
-::::::::::
-
-Gibt an, wo gesucht werden soll. Sie können zwischen "Überall auf der Seite", "im Titel der Seite" und "in der URL der Seite" wählen. Wenn "im Titel der Seite" oder "in der URL der Seite" ausgewählt ist, werden die eingegebenen Wörter nur im Titel bzw. in der URL gesucht.
+Gibt an, wo gesucht werden soll. Sie können zwischen „Überall auf der Seite“, „im Titel der Seite“ und „in der URL der Seite“ wählen. Wenn „im Titel der Seite“ oder „in der URL der Seite“ ausgewählt ist, werden die eingegebenen Wörter nur im Titel bzw. in der URL gesucht.
 
 Website oder Domain
 ::::::::::::::::::::::

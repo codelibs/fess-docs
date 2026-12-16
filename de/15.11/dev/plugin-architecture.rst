@@ -23,7 +23,7 @@ Artefaktnamens (``PluginHelper.ArtifactType``). Die wichtigsten Typen sind:
    * - Typ
      - Präfix
      - Beschreibung
-   * - DataStore
+   * - Datenspeicher
      - ``fess-ds-*``
      - Inhaltserfassung aus neuen Datenquellen (Box, Slack, Git usw.)
    * - Webanwendung
@@ -64,8 +64,8 @@ Grundstruktur
 -------------
 
 Am Beispiel von `fess-ds-example <https://github.com/codelibs/fess-ds-example>`__,
-der Implementierungsvorlage für DataStore-Plugins, besteht ein Plugin aus
-einer „Implementierungsklasse" und einer „DI-Registrierungsdatei":
+der Implementierungsvorlage für Datenspeicher-Plugins, besteht ein Plugin aus
+einer „Implementierungsklasse“ und einer „DI-Registrierungsdatei“:
 
 ::
 
@@ -73,7 +73,7 @@ einer „Implementierungsklasse" und einer „DI-Registrierungsdatei":
     ├── pom.xml
     └── src/main/
         ├── java/org/codelibs/fess/ds/example/
-        │   └── ExampleDataStore.java     # DataStore-Implementierung
+        │   └── ExampleDataStore.java     # Datenspeicher-Implementierung
         └── resources/
             └── fess_ds++.xml             # DI-Komponentenregistrierung
 
@@ -154,7 +154,7 @@ bearbeiten.
         </component>
     </components>
 
-Je nach Plugin-Typ unterscheidet sich die Ziel-Datei für das Merging.
+Je nach Plugin-Typ unterscheidet sich die Zieldatei für das Zusammenführen.
 Beispielsweise verwendet die Skript-Engine ``fess_se++.xml``, Ingest
 ``fess_ingest++.xml``, der LLM-Anbieter ``fess_llm++.xml`` und die
 Webanwendung ``app++.xml``.
@@ -164,7 +164,7 @@ Initialisierung der Komponente
 
 ``<postConstruct name="register">`` ist eine Lifecycle-Konfiguration von
 Lasta Di, die die nach der Erzeugung der Komponente aufzurufende Methode
-angibt. Im Fall eines DataStore wird die von ``AbstractDataStore``
+angibt. Im Fall eines Datenspeichers wird die von ``AbstractDataStore``
 bereitgestellte Methode ``register()`` aufgerufen, wodurch sich die
 Komponente selbst bei ``DataStoreFactory`` registriert:
 
@@ -181,7 +181,7 @@ Komponente selbst bei ``DataStoreFactory`` registriert:
    ``@PostConstruct``, sondern über das Element ``<postConstruct>`` der
    DI-Konfigurationsdatei. Der registrierte Name ist der Rückgabewert von
    ``getName()`` und entspricht dem Namen, der bei der Auswahl des Plugins
-   in der Administrationsoberfläche verwendet wird.
+   in der Verwaltungsoberfläche verwendet wird.
 
 Plugin-Lebenszyklus
 =====================
@@ -206,7 +206,7 @@ Beendigung
 
 .. note::
 
-   Im Fall eines DataStore wird ein laufender Crawl-Vorgang durch
+   Im Fall eines Datenspeichers wird ein laufender Crawl-Vorgang durch
    ``AbstractDataStore.stop()`` mit einem Stopp-Flag versehen, sodass die
    Verarbeitungsschleife für die Datensätze sicher beendet wird.
 
@@ -250,8 +250,8 @@ Abrufen der Konfiguration
 Abrufen von Parametern und FessConfig
 ----------------------------------------
 
-In ``storeData()`` eines DataStore werden die in der
-Administrationsoberfläche konfigurierten Parameter aus ``DataStoreParams``
+In ``storeData()`` eines Datenspeichers werden die in der
+Verwaltungsoberfläche konfigurierten Parameter aus ``DataStoreParams``
 abgerufen. Zum Abrufen der Werte wird ``getAsString()`` verwendet (da
 ``DataStoreParams`` das Interface ``Map`` nicht implementiert, gibt
 ``get()`` keinen String zurück). Konfigurationswerte von |Fess| lassen sich
@@ -301,9 +301,9 @@ Im Verzeichnis ``target/`` wird eine JAR-Datei erzeugt (z. B.
 Installation
 ------------
 
-1. **Über die Administrationsoberfläche**:
+1. **Über die Verwaltungsoberfläche**:
 
-   - Öffnen Sie „System" → „Plugin" → „Installieren".
+   - Öffnen Sie „System“ → „Plugin“ → „Installieren“.
    - Wählen Sie aus der Liste des Plugin-Repositorys aus, oder laden Sie die
      erstellte JAR-Datei hoch, um sie zu installieren.
 
@@ -319,8 +319,8 @@ Details zum Installationsvorgang finden Sie unter
 Debugging
 =========
 
-Log-Ausgabe
-------------
+Protokollausgabe
+----------------
 
 |Fess| verwendet Log4j2. Der Logger wird über ``LogManager.getLogger()``
 abgerufen:
@@ -337,7 +337,7 @@ abgerufen:
 .. note::
 
    Geben Sie keine sensiblen Informationen wie Passwörter oder Token in
-   Logs aus.
+   Protokollen aus.
 
 Entwicklungsmodus
 ------------------
@@ -374,7 +374,7 @@ finden Sie repräsentative Beispiele (diese Liste ist nicht vollständig):
    * - ``fess-llm-openai``
      - OpenAI-LLM-Anbieter
 
-Darüber hinaus sind DataStore-Konnektoren wie ``fess-ds-csv`` /
+Darüber hinaus sind Datenspeicher-Konnektoren wie ``fess-ds-csv`` /
 ``fess-ds-db`` / ``fess-ds-json`` / ``fess-ds-microsoft365`` /
 ``fess-ds-sharepoint`` sowie LLM-Anbieter wie ``fess-llm-ollama`` /
 ``fess-llm-gemini`` / ``fess-llm-bedrock`` veröffentlicht. Diese Plugins sind als Referenz für die
@@ -383,7 +383,7 @@ Entwicklung auf `GitHub <https://github.com/codelibs>`__ veröffentlicht.
 Referenzinformationen
 =======================
 
-- :doc:`datastore-plugin` - DataStore-Plugin-Entwicklung
+- :doc:`datastore-plugin` - Datenspeicher-Plugin-Entwicklung
 - :doc:`script-engine-plugin` - Skript-Engine-Plugin
 - :doc:`webapp-plugin` - Webanwendungs-Plugin
 - :doc:`ingest-plugin` - Ingest-Plugin

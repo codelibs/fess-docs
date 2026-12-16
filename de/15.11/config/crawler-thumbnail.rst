@@ -127,7 +127,7 @@ SVG-Unterstützung
      - Linux (apt)
      - Mac (Homebrew)
    * - rsvg-convert
-     - SVG zu PNG Konvertierung
+     - SVG-zu-PNG-Konvertierung
      - ``apt install librsvg2-bin``
      - ``brew install librsvg``
 
@@ -143,7 +143,7 @@ PDF-Unterstützung
      - Linux (apt)
      - Mac (Homebrew)
    * - pdftoppm
-     - PDF zu PNG Konvertierung
+     - PDF-zu-PNG-Konvertierung
      - ``apt install poppler-utils``
      - ``brew install poppler``
 
@@ -159,11 +159,11 @@ MS Office-Unterstützung
      - Linux (apt)
      - Mac (Homebrew)
    * - unoconv
-     - Office zu PDF Konvertierung
+     - Office-zu-PDF-Konvertierung
      - ``apt install unoconv``
      - ``brew install unoconv``
    * - pdftoppm
-     - PDF zu PNG Konvertierung
+     - PDF-zu-PNG-Konvertierung
      - ``apt install poppler-utils``
      - ``brew install poppler``
 
@@ -185,11 +185,11 @@ PostScript-Unterstützung
      - Linux (apt)
      - Mac (Homebrew)
    * - ps2pdf
-     - PS zu PDF Konvertierung
+     - PS-zu-PDF-Konvertierung
      - ``apt install ghostscript``
      - ``brew install ghostscript``
    * - pdftoppm
-     - PDF zu PNG Konvertierung
+     - PDF-zu-PNG-Konvertierung
      - ``apt install poppler-utils``
      - ``brew install poppler``
 
@@ -256,7 +256,7 @@ Die folgenden Optionen können in ``app/WEB-INF/classes/fess_config.properties``
     thumbnail.system.monitor.interval=60
 
 .. note::
-   Die folgenden Eigenschaften werden in der Verwaltungsoberfläche unter „Allgemeine Einstellungen" oder in ``system.properties`` konfiguriert, nicht in ``fess_config.properties``.
+   Die folgenden Eigenschaften werden in der Verwaltungsoberfläche unter „Allgemein“ oder in ``system.properties`` konfiguriert, nicht in ``fess_config.properties``.
 
 ::
 
@@ -390,7 +390,7 @@ Deaktivierung des Thumbnail-Jobs
 
 Um den Thumbnail-Job zu deaktivieren, konfigurieren Sie Folgendes:
 
-1. Entfernen Sie in der Verwaltungsoberfläche unter System > Allgemein das Häkchen bei "Thumbnail-Anzeige" und klicken Sie auf "Aktualisieren".
+1. Entfernen Sie in der Verwaltungsoberfläche unter System > Allgemein das Häkchen bei „Miniaturansicht anzeigen“ und klicken Sie auf „Aktualisieren“.
 2. Setzen Sie ``thumbnail.crawler.enabled`` in ``app/WEB-INF/classes/fess_config.properties`` oder ``/etc/fess/fess_config.properties`` auf ``false`` (Standardwert ist ``true``).
 
 ::
@@ -418,7 +418,7 @@ Thumbnails werden nicht generiert
     # pdftoppm überprüfen (für PDF)
     which pdftoppm
 
-2. **Logs überprüfen**
+2. **Protokolle überprüfen**
 
 ::
 

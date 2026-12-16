@@ -36,7 +36,7 @@ Der v2-Such-Endpunkt ist ``GET /api/v2/search``.
     # Suche mit Facetten (Aggregationen)
     curl "http://localhost:8080/api/v2/search?q=fess&facet.field=label"
 
-    # Suche mit URL-Kodierung
+    # Suche auf Japanisch (URL-kodiert)
     curl "http://localhost:8080/api/v2/search?q=%E6%A4%9C%E7%B4%A2"
 
 **Beispielantwort (formatiert):**
@@ -136,7 +136,7 @@ Collection-Einrichtung
 ----------------------
 
 1. Öffnen Sie Postman und erstellen Sie eine neue Collection.
-2. Fügen Sie die folgenden Requests hinzu:
+2. Fügen Sie die folgenden Anfragen hinzu:
 
 **Such-API:**
 
@@ -164,9 +164,9 @@ Umgebungsvariablen
 
 Es wird empfohlen, Postman-Umgebungsvariablen zur Verwaltung der Server-URL zu verwenden.
 
-1. Erstellen Sie eine neue Umgebung unter „Environments".
-2. Variable hinzufügen: ``fess_url`` = ``http://localhost:8080``
-3. Request-URL ändern zu ``{{fess_url}}/api/v2/search``
+1. Erstellen Sie eine neue Umgebung unter „Environments“.
+2. Fügen Sie eine Variable hinzu: ``fess_url`` = ``http://localhost:8080``
+3. Ändern Sie die Anfrage-URL in ``{{fess_url}}/api/v2/search``
 
 Codebeispiele nach Programmiersprache
 ======================================
@@ -269,9 +269,12 @@ API-Versionskompatibilität
    * - Fess-Version
      - API-Version
      - Hinweise
-   * - 15.x
+   * - 15.7 und höher
      - v2
      - Neueste Version. Unterstützt alle Funktionen.
+   * - 15.0 - 15.6
+     - v1
+     - Mit 15.7 durch v2 ersetzt.
    * - 14.x
      - v1
      - Nur ältere API unterstützt.
@@ -281,7 +284,7 @@ API-Versionskompatibilität
 
 .. note::
 
-   In |Fess| 15.7 wurden die bisherige JSON-Such-API und die Chat-API unter ``/api/v1`` abgekündigt.
+   In |Fess| 15.7 wurden die bisherige JSON-Such-API und die Chat-API unter ``/api/v1`` eingestellt.
    Clients, die ``/api/v1`` verwenden, sollten auf ``/api/v2`` migrieren.
    Detaillierte Unterschiede zwischen den Versionen finden Sie in den `Release-Notes <https://github.com/codelibs/fess/releases>`__.
 
@@ -291,14 +294,14 @@ Fehlerbehebung
 API funktioniert nicht
 ----------------------
 
-1. **Überprüfen, ob |Fess| läuft**
+1. **Überprüfen, ob** |Fess| **läuft**
 
    Stellen Sie sicher, dass http://localhost:8080/ erreichbar ist.
 
 2. **Überprüfen, ob der Endpunkt v2 ist**
 
    Stellen Sie sicher, dass der Anfragepfad ``/api/v2/...`` lautet.
-   Die alten ``/api/v1``-Endpunkte wurden abgekündigt.
+   Die alten ``/api/v1``-Endpunkte wurden eingestellt.
 
 3. **Wenn Authentifizierung erforderlich ist**
 

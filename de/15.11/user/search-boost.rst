@@ -28,7 +28,7 @@ Als Boost-Wert geben Sie eine Zahl an. Neben Ganzzahlen können auch Dezimalzahl
 - Bei Angabe eines Werts größer als 1 erhöht sich die Gewichtung dieses Suchbegriffs.
 - Bei Angabe eines Werts größer als 0 und kleiner als 1 (z. B. ``0.5``) verringert sich die Gewichtung dieses Suchbegriffs.
 
-Der Boost-Wert legt nicht absolut die Score der Suchergebnisse fest, sondern passt die relative Gewichtung im Verhältnis zu den anderen Suchbegriffen an.
+Der Boost-Wert legt nicht absolut den Score der Suchergebnisse fest, sondern passt die relative Gewichtung im Verhältnis zu den anderen Suchbegriffen an.
 
 Kombination mit anderer Suchsyntax
 ------------------------------------

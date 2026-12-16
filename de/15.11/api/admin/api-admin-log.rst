@@ -50,15 +50,15 @@ Protokolldateien auflisten
 Gibt eine Liste der im Protokollausgabeverzeichnis des Servers vorhandenen Protokolldateien (``.log`` und ``.log.gz``) zurück.
 Die Dateien werden in aufsteigender Reihenfolge nach Dateinamen sortiert zurückgegeben.
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/log/files
 
-Response
---------
+Antwort
+-------
 
 In ``files`` wird ein Array von Objekten gespeichert, die die Informationen der einzelnen Protokolldateien darstellen, und in ``total`` die Anzahl.
 Jedes Objekt hat die folgenden Felder.
@@ -70,7 +70,7 @@ Jedes Objekt hat die folgenden Felder.
    * - Feld
      - Beschreibung
    * - ``id``
-     - Base64-URL-codierter Wert des Dateinamens (wird beim Herunterladen als ``{id}`` verwendet)
+     - Base64-URL-kodierter Wert des Dateinamens (wird beim Herunterladen als ``{id}`` verwendet)
    * - ``name``
      - Name der Protokolldatei
    * - ``lastModified``
@@ -107,7 +107,7 @@ Protokolldatei herunterladen
 ============================
 
 Lädt den Inhalt der angegebenen Protokolldatei herunter.
-Für ``{id}`` wird die beim Auflisten erhaltene ``id`` (der mit Base64-URL-Kodierung codierte Dateiname) unverändert angegeben.
+Für ``{id}`` wird die beim Auflisten erhaltene ``id`` (der Base64-URL-kodierte Dateiname) unverändert angegeben.
 Die Antwort wird als Stream vom Typ ``application/octet-stream`` zurückgegeben.
 Aus Sicherheitsgründen werden nur Namen akzeptiert, die auf ``.log`` oder ``.log.gz`` enden; Namen mit Pfadmanipulationssequenzen wie ``..`` werden abgelehnt.
 Wird ein nicht existierender Dateiname, ein als Protokolldatei nicht zulässiger Name oder eine ``id`` angegeben, die kein gültiges Base64 ist, wird ein Validierungsfehler zurückgegeben (HTTP ``400``, ``status`` im Antwort-Body ist ``1``).
@@ -116,15 +116,15 @@ Wird ein nicht existierender Dateiname, ein als Protokolldatei nicht zulässiger
 
    Die ``id`` ist URL-sicheres Base64 (mit ``-`` und ``_``). Eine ``id`` im Standardalphabet (``+`` und ``/``) wird ebenfalls akzeptiert; um Mehrdeutigkeiten beim Einfügen in eine URL zu vermeiden, verwenden Sie jedoch die beim Auflisten erhaltene ``id`` unverändert.
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/log/file/{id}
 
-Response
---------
+Antwort
+-------
 
 Binärer Stream der Protokolldatei (``Content-Type: application/octet-stream``).
 

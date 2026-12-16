@@ -77,15 +77,15 @@ Installierte Plugins auflisten
 Gibt die Liste der installierten Plugins zurück. Die Artefakte im Plugin-Verzeichnis werden
 nach Typ durchsucht, alphabetisch nach Namen sortiert und zurückgegeben.
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/plugin/installed
 
-Response
---------
+Antwort
+-------
 
 In ``plugins`` wird ein Array von Objekten gespeichert, die die Plugin-Informationen darstellen.
 Die Felder jedes Objekts sind unter `Felder der Plugin-Informationen`_ beschrieben.
@@ -115,15 +115,15 @@ Gibt die Liste der installierbaren Plugins zurück. Die Artefakte aller Typen we
 Repositorys abgerufen, die in ``plugin.repositories`` der ``fess_config.properties`` konfiguriert sind.
 Das Ergebnis wird für eine bestimmte Zeit (standardmäßig 5 Minuten) zwischengespeichert.
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/plugin/available
 
-Response
---------
+Antwort
+-------
 
 In ``plugins`` wird ein Array von Objekten gespeichert, die die Informationen der installierbaren Plugins darstellen.
 Die Felder jedes Objekts sind unter `Felder der Plugin-Informationen`_ beschrieben.
@@ -152,7 +152,7 @@ Plugin installieren
 
 Installiert das Plugin mit dem angegebenen Namen und der angegebenen Version.
 
-Request
+Anfrage
 -------
 
 ::
@@ -160,7 +160,7 @@ Request
     POST /api/admin/plugin
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -193,8 +193,8 @@ Feldbeschreibungen
    ``/available`` abgerufen werden können. Wenn kein passendes Artefakt vorhanden ist,
    wird ein Fehler zurückgegeben.
 
-Response
---------
+Antwort
+-------
 
 Wenn die Anfrage akzeptiert wird, wird eine Antwort mit ``status`` ``0`` (OK) zurückgegeben.
 
@@ -234,7 +234,7 @@ Plugin löschen
 
 Löscht das Plugin mit dem angegebenen Namen und der angegebenen Version.
 
-Request
+Anfrage
 -------
 
 ::
@@ -242,7 +242,7 @@ Request
     DELETE /api/admin/plugin
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -269,8 +269,8 @@ Feldbeschreibungen
      - Nein
      - Plugin-Version (maximal 100 Zeichen). Es wird empfohlen, diese Angabe zu machen, um das zu löschende Plugin eindeutig zu identifizieren.
 
-Response
---------
+Antwort
+-------
 
 Wenn die Anfrage akzeptiert wird, wird eine Antwort mit ``status`` ``0`` (OK) zurückgegeben.
 

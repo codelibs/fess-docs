@@ -27,12 +27,12 @@ Dokumente, deren Inhalt keine Wörter enthält (etwa leere Dateien), werden ausg
 
 Die Seite zeigt bis zu ``docreport.duplicate.group.size`` (Standard: 100) Gruppen und je Gruppe bis zu
 ``docreport.duplicate.docs.size`` (Standard: 10) Dokumente. Mit [CSV herunterladen] erhalten Sie alle
-Gruppen. Die CSV-Datei liest auch bei einem großen Index alle Gruppen, mit den Spalten
-``group, groupSize, url, title, filename, contentLength, lastModified, owner, lastModifier, clickCount, docId``.
+Gruppen. Der CSV-Export liest auch bei einem großen Index alle Gruppen und gibt die Spalten
+``group, groupSize, url, title, filename, contentLength, lastModified, owner, lastModifier, clickCount, docId`` aus.
 
 .. note::
 
-   Der Duplikatbericht benötigt die Inhaltssignatur, die die Indexdefinitionen für ein OpenSearch ohne die CodeLibs-Plugins (``search_engine.type`` mit ``vanilla``, ``aws`` oder dem veralteten ``cloud``) nicht berechnen. Bei diesen Typen wird die Registerkarte „Duplikate“ ausgeblendet, und nur der Bericht über inaktive Dokumente ist verfügbar. Siehe :doc:`../config/search-engine-type`.
+   Der Duplikatbericht benötigt die Inhaltssignatur. Bei den Indexdefinitionen für OpenSearch ohne die CodeLibs-Plugins (``search_engine.type`` mit ``vanilla``, ``aws`` oder dem veralteten ``cloud``) wird sie jedoch nicht berechnet. Bei diesen Typen wird die Registerkarte „Duplikate“ ausgeblendet, und nur der Bericht über inaktive Dokumente ist verfügbar. Siehe :doc:`../config/search-engine-type`.
 
 Inaktive Dokumente
 ==================

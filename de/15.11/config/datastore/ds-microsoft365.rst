@@ -9,6 +9,12 @@ Der Microsoft 365-Konnektor bietet die Funktionalität, Daten von Microsoft 365-
 
 Für diese Funktion ist das Plugin ``fess-ds-microsoft365`` erforderlich.
 
+.. note::
+
+   Der SharePoint, den dieser Konnektor anspricht, ist SharePoint Online (Microsoft 365).
+   Zum Crawling einer On-Premises-Installation von SharePoint Server (2013, 2016, 2019,
+   Subscription Edition) verwenden Sie :doc:`ds-sharepoint`.
+
 Unterstützte Dienste
 ====================
 
@@ -34,7 +40,7 @@ Methode 1: JAR-Datei direkt platzieren
 
 ::
 
-    # Aus dem CodeLibs-Repository herunterladen (15.8.0 und später sind nicht auf Maven Central)
+    # Aus dem CodeLibs-Repository herunterladen (ab 15.8.0 nicht auf Maven Central verfügbar)
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-microsoft365/X.X.X/fess-ds-microsoft365-X.X.X.jar
 
     # Platzieren
@@ -56,7 +62,7 @@ Starten Sie |Fess| nach der Installation neu.
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ -> „Datenspeicher“ -> „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -137,30 +143,30 @@ Azure AD-Anwendungsregistrierung
 
 Öffnen Sie Azure Active Directory unter https://portal.azure.com:
 
-1. Klicken Sie auf "App-Registrierungen" -> "Neue Registrierung"
+1. Klicken Sie auf „App-Registrierungen“ -> „Neue Registrierung“
 2. Geben Sie den Anwendungsnamen ein
 3. Wählen Sie den unterstützten Kontotyp
-4. Klicken Sie auf "Registrieren"
+4. Klicken Sie auf „Registrieren“
 
 2. Client-Secret erstellen
 --------------------------
 
-Unter "Zertifikate und Geheimnisse":
+Unter „Zertifikate und Geheimnisse“:
 
-1. Klicken Sie auf "Neuer geheimer Clientschlüssel"
+1. Klicken Sie auf „Neuer geheimer Clientschlüssel“
 2. Legen Sie Beschreibung und Ablaufdatum fest
-3. Kopieren Sie den Geheimniswert (kann später nicht mehr eingesehen werden)
+3. Kopieren Sie den Wert des Client-Secrets (kann später nicht mehr eingesehen werden)
 
 3. API-Berechtigungen hinzufügen
 --------------------------------
 
-Unter "API-Berechtigungen":
+Unter „API-Berechtigungen“:
 
-1. Klicken Sie auf "Berechtigung hinzufügen"
-2. Wählen Sie "Microsoft Graph"
-3. Wählen Sie "Anwendungsberechtigungen"
+1. Klicken Sie auf „Berechtigung hinzufügen“
+2. Wählen Sie „Microsoft Graph“
+3. Wählen Sie „Anwendungsberechtigungen“
 4. Fügen Sie die erforderlichen Berechtigungen hinzu (siehe unten)
-5. Klicken Sie auf "Administratoreinwilligung erteilen"
+5. Klicken Sie auf „Administratoreinwilligung erteilen“
 
 Erforderliche Berechtigungen nach Datenspeicher
 ===============================================
@@ -508,8 +514,8 @@ SharePoint Pages
 Anwendungsbeispiele
 ===================
 
-Alle OneDrive-Laufwerke crawlen
--------------------------------
+Alle OneDrive-Drives crawlen
+-----------------------------
 
 Parameter:
 
@@ -620,7 +626,7 @@ Keine Daten abrufbar
 1. Überprüfen Sie, ob die Zieldaten existieren
 2. Überprüfen Sie, ob die API-Berechtigungen korrekt konfiguriert sind
 3. Überprüfen Sie die Einstellungen der Benutzer-/Gruppen-Drive-Crawler
-4. Überprüfen Sie die Logs auf Fehlermeldungen
+4. Überprüfen Sie die Protokolle auf Fehlermeldungen
 
 SharePoint-Site-ID ermitteln
 ----------------------------
@@ -653,6 +659,7 @@ Weiterführende Informationen
 
 - :doc:`ds-overview` - Übersicht der Datenspeicher-Konnektoren
 - :doc:`ds-gsuite` - Google Workspace-Konnektor
+- :doc:`ds-sharepoint` - SharePoint Server-Konnektor (On-Premises)
 - :doc:`../../admin/dataconfig-guide` - Leitfaden zur Datenspeicher-Konfiguration
 - `Microsoft Graph API <https://docs.microsoft.com/en-us/graph/>`_
 - `Azure AD App Registration <https://docs.microsoft.com/en-us/azure/active-directory/develop/>`_

@@ -129,7 +129,7 @@ Diese Eigenschaft verhält sich wie folgt:
   vorangestelltem ``-Dfess.config.`` oder ``-Dfess.system.`` (etwa
   ``-Dfess.config.rank.fusion.searchers``) werden nicht erkannt.
 - Anstelle einer JVM-Option können Sie den Wert auch in der Verwaltungsoberfläche unter
-  „System > Allgemein" im Feld „Systemeigenschaften" als einzelne Zeile eintragen, etwa
+  „System > Allgemein“ im Feld „Systemeigenschaft“ als einzelne Zeile eintragen, etwa
   ``rank.fusion.searchers=default,semantic_chunk``. Beachten Sie jedoch, dass ein Wert in diesem
   Feld nur angewendet wird, wenn noch keine gleichnamige Systemeigenschaft gesetzt ist. Eine
   Angabe per ``-D`` hat also Vorrang, und um einen bereits angewendeten Wert zu ändern, ist ein
@@ -155,7 +155,7 @@ Diese Eigenschaft verhält sich wie folgt:
    Schlüsselwortsuchergebnisse (beim Start wird zwar eine Warnung protokolliert, aber der
    Ausschluss pro Anfrage selbst wird nur auf DEBUG-Ebene protokolliert). Wenn Ihre Konfiguration
    ``default,semantic`` angibt, entfernen Sie diese Einstellung entweder oder fügen Sie
-   ``semantic_chunk`` hinzu. Siehe „Migration von 15.7 oder früheren Versionen" in
+   ``semantic_chunk`` hinzu. Siehe „Migration von 15.7 oder früheren Versionen“ in
    :doc:`search-semantic` für Details.
 
 .. _rank-fusion-engine:
@@ -168,7 +168,7 @@ Rank Fusion in der Suchmaschine
    Diese Funktion ist experimentell. Sie kann in einer zukünftigen Version inkompatibel geändert oder entfernt werden (siehe :doc:`experimental-features`). Wenn Ihnen etwas auffällt, lassen Sie es uns bitte im Forum oder auf anderem Weg wissen.
 
 Mit ``rank.fusion.engine.enabled=true`` führt OpenSearch statt |Fess| die Fusion durch. Die
-Anfragen der Sucher werden zu einer einzigen Suchanfrage (einer ``hybrid``-Abfrage)
+Abfragen der Sucher werden zu einer einzigen Suchanfrage (einer ``hybrid``-Abfrage)
 zusammengefasst, und eine OpenSearch-Such-Pipeline normalisiert und kombiniert die Scores. Da die
 Fusion in einer einzigen Anfrage erfolgt, beziehen sich auch die Gesamttrefferzahl und die
 Facettenzahlen auf die fusionierte Ergebnismenge.
@@ -239,15 +239,15 @@ die nächste Suche wird wieder von der Suchmaschine fusioniert.
 Beachten Sie Folgendes, wenn die Suchmaschine die Fusion durchführt.
 
 - ``rank.fusion.timeout`` gilt für die Zeit, die die anderen Sucher als der Hauptsucher zum
-  Aufbau ihrer Anfragen benötigen. Der semantische Sucher berechnet beim Aufbau seiner Anfrage das
-  Embedding der Anfrage; ein langsamer oder nicht antwortender Embedding-Anbieter hält die Suche
-  daher höchstens bis ``rank.fusion.timeout`` auf. Ein Sucher, der seine Anfrage bis dahin nicht
+  Aufbau ihrer Abfragen benötigen. Der semantische Sucher berechnet beim Aufbau seiner Abfrage das
+  Embedding der Abfrage; ein langsamer oder nicht antwortender Embedding-Anbieter hält die Suche
+  daher höchstens bis ``rank.fusion.timeout`` auf. Ein Sucher, der seine Abfrage bis dahin nicht
   aufgebaut hat oder bei deren Aufbau fehlgeschlagen ist, wird bei dieser Suche ausgelassen, und
   die Ergebnisse werden als unvollständig gekennzeichnet (bei Ablauf der Zeit zusätzlich als
   Zeitüberschreitung).
 - ``rank.fusion.window_size`` wird nur verwendet, wenn |Fess| die Fusion durchführt. Führt die
   Suchmaschine die Fusion durch, wird der Thread-Pool von ``rank.fusion.threads`` für den Aufbau
-  der Anfragen der anderen Sucher als des Hauptsuchers verwendet.
+  der Abfragen der anderen Sucher als des Hauptsuchers verwendet.
 - Eine fusionierte Suche kann höchstens ``rank.fusion.pagination_depth`` Ergebnisse durchblättern,
   weil die Suchmaschine nur die ersten ``rank.fusion.pagination_depth`` Ergebnisse jedes Suchers pro
   Shard fusioniert. Seitenanzahl, Link zur nächsten Seite und Seitennummern enden dort, und eine
@@ -427,7 +427,7 @@ Verarbeitungszeit
    unvollständig (Zeitüberschreitung) gekennzeichnet. Auf den Hauptsucher wird stets gewartet.
    Bei ``0`` oder kleiner wird ohne Begrenzung gewartet. Führt die Suchmaschine die Fusion durch,
    gilt diese Einstellung für die Zeit, die die anderen Sucher als der Hauptsucher zum Aufbau
-   ihrer Anfragen benötigen (siehe :ref:`rank-fusion-engine`).
+   ihrer Abfragen benötigen (siehe :ref:`rank-fusion-engine`).
 
 Verhalten bei Fehlern eines Suchers
 ===================================
@@ -464,7 +464,7 @@ Suchergebnisse weichen von Erwartungen ab
 
 **Prüfpunkte**:
 
-1. Prüfen Sie das Feld ``searcher`` (siehe „Fusionsergebnisse überprüfen"). Enthält es bei allen
+1. Prüfen Sie das Feld ``searcher`` (siehe „Fusionsergebnisse überprüfen“). Enthält es bei allen
    Dokumenten nur ``["default"]``, liefert der semantische Sucher keine Ergebnisse.
 2. Prüfen Sie, ob die semantische Suche übersprungen wird. Neben Anfragen, die Suchsyntax wie
    Phrasen enthalten, liefert der semantische Sucher auch bei sortierten Suchen,
@@ -512,13 +512,13 @@ Speichermangel
 
 **Lösungen**:
 
-1. ``rank.fusion.window_size`` wie unter „Suche ist langsam" beschrieben reduzieren
+1. ``rank.fusion.window_size`` wie unter „Suche ist langsam“ beschrieben reduzieren
 2. JVM-Heap-Größe erhöhen
 
 Referenz
 ========
 
 - :doc:`search-semantic` - Konfiguration der semantischen Suche (Content-Chunking)
-- :doc:`scripting-overview` - Scripting-Übersicht
+- :doc:`scripting-overview` - Skripting-Übersicht
 - :doc:`search-advanced` - Erweiterte Sucheinstellungen
 - :doc:`llm-overview` - LLM-Integrations-Leitfaden (Semantische Suche)

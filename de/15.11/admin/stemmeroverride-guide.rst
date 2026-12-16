@@ -1,6 +1,6 @@
-=============================
+==================================
 Stemmer-Überschreibungs-Wörterbuch
-=============================
+==================================
 
 Übersicht
 =========
@@ -25,12 +25,12 @@ Um die Stemmer-Überschreibungs-Konfigurationsübersichtsseite zu öffnen, wähl
 
 Klicken Sie auf den Konfigurationsnamen, um ihn zu bearbeiten.
 
-Die Schaltflächen oben rechts auf der Seite sind „Wörterbuch" (zurück zur Wörterbuchübersicht), „Liste", „Neu erstellen", „Herunterladen" und „Hochladen" (öffnen die Download-Seite bzw. die Upload-Seite).
+Die Schaltflächen oben rechts auf der Seite sind „Wörterbuch“ (zurück zur Wörterbuchübersicht), „Liste“, „Neu erstellen“, „Herunterladen“ und „Hochladen“ (öffnen die Download-Seite bzw. die Upload-Seite).
 
 Konfigurationsmethode
 ---------------------
 
-Um die Stemmer-Überschreibungs-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen".
+Um die Stemmer-Überschreibungs-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 

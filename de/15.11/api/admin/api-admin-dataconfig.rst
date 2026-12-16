@@ -44,7 +44,7 @@ Endpunktliste
 Datenspeicher-Konfigurationsliste abrufen
 =========================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -83,8 +83,8 @@ Parameter
      - Nein
      - Filtern nach Beschreibung
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -113,15 +113,15 @@ Response
 Datenspeicher-Konfiguration abrufen
 ===================================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/dataconfig/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -147,7 +147,7 @@ Response
 Datenspeicher-Konfiguration erstellen
 =====================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -155,7 +155,7 @@ Request
     POST /api/admin/dataconfig/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -212,8 +212,8 @@ Feldbeschreibungen
      - Nein
      - Virtuelle Hosts (bei mehreren durch Zeilenumbrüche getrennt)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -228,7 +228,7 @@ Response
 Datenspeicher-Konfiguration aktualisieren
 =========================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -236,7 +236,7 @@ Request
     PUT /api/admin/dataconfig/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -269,8 +269,8 @@ Aktualisierungsanfragen erfordern dieselben Pflichtfelder wie beim Erstellen (``
      - Ja
      - Versionsnummer für optimistisches Sperren (den beim Abrufen erhaltenen Wert angeben)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -285,15 +285,15 @@ Response
 Datenspeicher-Konfiguration löschen
 ===================================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/dataconfig/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -353,6 +353,6 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-webconfig` - Web-Crawl-Konfiguration API
-- :doc:`api-admin-fileconfig` - Datei-Crawl-Konfiguration API
+- :doc:`api-admin-webconfig` - Web-Crawl-Konfigurations-API
+- :doc:`api-admin-fileconfig` - Datei-Crawl-Konfigurations-API
 - :doc:`../../admin/dataconfig-guide` - Datenspeicher-Konfigurationsanleitung

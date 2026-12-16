@@ -22,7 +22,7 @@ Klicken Sie auf den Konfigurationsnamen, um ihn zu bearbeiten.
 Konfiguration erstellen
 -----------------------
 
-Um die Benutzer-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen".
+Um die Benutzer-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 
@@ -37,7 +37,7 @@ Geben Sie den Benutzernamen des Benutzers an. Er kann nach dem Erstellen des Ben
 Passwort, Passwort (bestätigen)
 :::::::::::::::::::::::::::::::
 
-Geben Sie das Passwort des Benutzers an und wiederholen Sie es unter „Passwort (bestätigen)". Beim Erstellen eines Benutzers ist das Passwort erforderlich. Beim Bearbeiten eines Benutzers lassen Sie beide Felder leer, um das aktuelle Passwort beizubehalten.
+Geben Sie das Passwort des Benutzers an und wiederholen Sie es unter „Passwort (bestätigen)“. Beim Erstellen eines Benutzers ist das Passwort erforderlich. Beim Bearbeiten eines Benutzers lassen Sie beide Felder leer, um das aktuelle Passwort beizubehalten.
 
 Nachname, Vorname, E-Mail
 :::::::::::::::::::::::::
@@ -65,8 +65,8 @@ Geben Sie die Gruppe an, zu der der Benutzer gehört.
 Konfiguration löschen
 ---------------------
 
-Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen". Es wird ein Bestätigungsdialog angezeigt.
-Klicken Sie im Dialog auf die Schaltfläche „Löschen", um die Konfiguration zu löschen.
+Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen“. Es wird ein Bestätigungsdialog angezeigt.
+Klicken Sie im Dialog auf die Schaltfläche „Löschen“, um die Konfiguration zu löschen.
 
 .. |image0| image:: ../../../resources/images/de/15.11/admin/user-1.png
 .. |image1| image:: ../../../resources/images/de/15.11/admin/user-2.png

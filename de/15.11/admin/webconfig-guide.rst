@@ -5,7 +5,7 @@ Web-Crawl (Website-Suche)
 Übersicht
 =========
 
-Web-Crawl ist eine Funktion, mit der ein Web-Crawler öffentliche Websites oder Websites im Intranet durchsucht und die gesammelten Seiten in den Index von |Fess| aufnimmt, sodass sie per Volltextsuche (Website-Suche) auffindbar sind. Auch das Crawlen von Sites, die durch BASIC-, DIGEST-, NTLM- oder Formular-Authentifizierung geschützt sind, wird unterstützt.
+Web-Crawl ist eine Funktion, mit der ein Web-Crawler öffentliche Websites oder Websites im Intranet durchsucht und die gesammelten Seiten in den Index von |Fess| aufnimmt, sodass sie per Volltextsuche (Website-Suche) auffindbar sind. Auch das Crawling von Sites, die durch BASIC-, DIGEST-, NTLM- oder Formular-Authentifizierung geschützt sind, wird unterstützt.
 
 Die Web-Crawl-Konfigurationsseite konfiguriert Web-Crawling.
 
@@ -24,10 +24,10 @@ Klicken Sie auf den Konfigurationsnamen, um ihn zu bearbeiten.
 Konfiguration erstellen
 -----------------------
 
-Um die Web-Crawl-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen".
-Die Seite ist in vier Registerkarten unterteilt: „Allgemein", „Ein- und Ausschlüsse", „Crawl-Einstellungen" und „Zugriff und Status". Klicken Sie auf den Namen einer Registerkarte, um zu wechseln. Enthält eine Eingabe einen Fehler, wird automatisch die Registerkarte geöffnet, die sie enthält. Die Felder der einzelnen Registerkarten werden nachfolgend beschrieben.
+Um die Web-Crawl-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
+Die Seite ist in vier Registerkarten unterteilt: „Allgemein“, „Ein- und Ausschlüsse“, „Crawl-Einstellungen“ und „Zugriff und Status“. Klicken Sie auf den Namen einer Registerkarte, um zu wechseln. Enthält eine Eingabe einen Fehler, wird automatisch die Registerkarte geöffnet, die sie enthält. Die Felder der einzelnen Registerkarten werden nachfolgend beschrieben.
 
-Registerkarte „Allgemein"
+Registerkarte „Allgemein“
 -------------------------
 
 |image1|
@@ -42,42 +42,42 @@ URLs
 
 Die Start-URLs für das Crawling. Geben Sie eine URL pro Zeile an.
 
-Registerkarte „Ein- und Ausschlüsse"
+Registerkarte „Ein- und Ausschlüsse“
 ------------------------------------
 
 |image2|
 
-Zu crawlende URL
-::::::::::::::::
+Eingeschlossene URLs
+::::::::::::::::::::
 
 URLs, die mit dem regulären Ausdruck (Java-Format) übereinstimmen, der in diesem Element angegeben ist, werden vom |Fess| Crawler gecrawlt.
 
-Vom Crawlen ausgeschlossene URL
-::::::::::::::::::::::::::::::::
+Ausgeschlossene URLs
+::::::::::::::::::::
 
 URLs, die mit dem regulären Ausdruck (Java-Format) übereinstimmen, der in diesem Element angegeben ist, werden vom |Fess| Crawler nicht gecrawlt.
 
 .. note::
-   Im Formular zum Anlegen in der Administrationsoberfläche ist dieses Feld mit ``(?i).*(css|js|jpeg|jpg|gif|png|bmp|wmv|xml|ico|exe)`` vorbelegt.
+   Im Formular zum Anlegen in der Verwaltungsoberfläche ist dieses Feld mit ``(?i).*(css|js|jpeg|jpg|gif|png|bmp|wmv|xml|ico|exe)`` vorbelegt.
    Das Muster wird gegen die gesamte URL geprüft und gilt auch für die Start-URLs eines Crawls.
    Der Standardwert passt auf jede URL, die auf einen Begriff wie ``css``, ``js`` oder ``xml`` endet (ohne Beachtung der Groß- und Kleinschreibung). Eine Start-URL wie ``sitemap.xml`` wird daher nicht abgerufen, und es wird nichts gecrawlt.
    Um eine solche URL zu crawlen, entfernen Sie den passenden Begriff aus dem Standardwert.
    Passt eine Start-URL auf ein Muster dieses Feldes, werden der Name der Crawl-Konfiguration, die Start-URL und das passende Muster als WARN in ``fess-crawler.log`` protokolliert.
 
-Zu durchsuchende URL
-:::::::::::::::::::::
+Eingeschlossene Dokumenten-URLs
+:::::::::::::::::::::::::::::::
 
 URLs, die mit dem regulären Ausdruck (Java-Format) übereinstimmen, der in diesem Element angegeben ist, werden in die Suche einbezogen.
 
-Von der Suche ausgeschlossene URL
-::::::::::::::::::::::::::::::::::
+Ausgeschlossene Dokumenten-URLs
+:::::::::::::::::::::::::::::::
 
 URLs, die mit dem regulären Ausdruck (Java-Format) übereinstimmen, der in diesem Element angegeben ist, werden von der Suche ausgeschlossen.
 
 .. note::
-   Diese Angabe wirkt sich nur auf Dokumente aus, die bei späteren Crawls indexiert werden (übereinstimmende Dokumente werden nicht indexiert). Bereits indexierte Dokumente werden durch das Hinzufügen dieser Angabe nicht gelöscht und bleiben in den Suchergebnissen. Ist „Letzte Änderung prüfen" in den allgemeinen Einstellungen aktiviert (Standard), wird die Ablaufzeit nicht geänderter Dokumente bei jedem Crawl verlängert (siehe „Letzte Änderung prüfen" in :doc:`general-guide`); daher verschwinden sie nicht zwangsläufig, wenn die unter „Alte Dokumente löschen" festgelegte Frist erreicht ist. Dokumente, die sicher aus den Suchergebnissen verschwinden sollen, löschen Sie in der Suchliste (Verwaltungsoberfläche). Ein gelöschtes Dokument wird beim nächsten Crawl nicht erneut indexiert, solange es mit dieser Angabe übereinstimmt.
+   Diese Angabe wirkt sich nur auf Dokumente aus, die bei späteren Crawls indexiert werden (übereinstimmende Dokumente werden nicht indexiert). Bereits indexierte Dokumente werden durch das Hinzufügen dieser Angabe nicht gelöscht und bleiben in den Suchergebnissen. Ist „Letzte Änderung prüfen“ in den allgemeinen Einstellungen aktiviert (Standard), wird die Ablaufzeit nicht geänderter Dokumente bei jedem Crawl verlängert (siehe „Letzte Änderung prüfen“ in :doc:`general-guide`); daher verschwinden sie nicht zwangsläufig, wenn die unter „Alte Dokumente löschen“ festgelegte Frist erreicht ist. Dokumente, die sicher aus den Suchergebnissen verschwinden sollen, löschen Sie in der Suchliste (Verwaltungsoberfläche). Ein gelöschtes Dokument wird beim nächsten Crawl nicht erneut indexiert, solange es mit dieser Angabe übereinstimmt.
 
-Registerkarte „Crawl-Einstellungen"
+Registerkarte „Crawl-Einstellungen“
 -----------------------------------
 
 |image3|
@@ -92,32 +92,32 @@ Tiefe
 
 Sie können die Tiefe beim Verfolgen von Links angeben, die in gecrawlten Dokumenten enthalten sind.
 
-Maximale Zugriffszahl
-:::::::::::::::::::::
+Maximale Zugriffsanzahl
+:::::::::::::::::::::::
 
-Die Anzahl der zu indizierenden URLs.
+Die Anzahl der zu indexierenden URLs.
 
 User-Agent
 ::::::::::
 
 Der Name des |Fess| Crawlers.
 
-Thread-Anzahl
-:::::::::::::
+Anzahl der Threads
+::::::::::::::::::
 
-Die Anzahl der Crawl-Threads für diese Konfiguration.
+Die Anzahl der Crawler-Threads für diese Konfiguration.
 
 Intervall
 :::::::::
 
-Das Zeitintervall für jeden Thread beim Crawlen von URLs, in Millisekunden.
+Das Zeitintervall für jeden Thread beim Crawling von URLs, in Millisekunden.
 
 Boost
 :::::
 
-Die Gewichtung von Dokumenten, die durch diese Konfiguration indiziert werden.
+Die Gewichtung von Dokumenten, die durch diese Konfiguration indexiert werden.
 
-Registerkarte „Zugriff und Status"
+Registerkarte „Zugriff und Status“
 ----------------------------------
 
 |image4|
@@ -126,7 +126,7 @@ Berechtigungen
 ::::::::::::::
 
 Geben Sie die Berechtigung für diese Konfiguration an.
-Um beispielsweise Suchergebnisse für Benutzer anzuzeigen, die zur Gruppe „developer" gehören, geben Sie {group}developer an.
+Um beispielsweise Suchergebnisse für Benutzer anzuzeigen, die zur Gruppe „developer“ gehören, geben Sie {group}developer an.
 Für Benutzerebene geben Sie {user}Benutzername an, für Rollenebene {role}Rollenname und für Gruppenebene {group}Gruppenname.
 Stellen Sie einem Eintrag ``(deny)`` voran, z. B. ``(deny){role}Rollenname``, um den Zugriff zu verweigern. Ab 15.10 werden beim Speichern folgende Einträge mit einem Fehler abgelehnt: Leerzeichen (auch ein Leerzeichen in Vollbreite oder ein geschütztes Leerzeichen) direkt nach ``(allow)`` / ``(deny)`` oder am Zeilenanfang vor ``{user}``, ``{group}`` oder ``{role}``; ``(deny)``, ``{role}`` und Ähnliches, das mit Zeichen in Vollbreite eingegeben wurde; sowie ein unsichtbares Zeichen (z. B. ein Zero-Width-Space oder eine Byte-Order-Mark) am Anfang eines Eintrags oder direkt nach ``(allow)`` / ``(deny)``. Wenn ein mit einer früheren Version gespeicherter Wert eine dieser Formen enthält, geben Sie ihn erneut ein. Einzelheiten finden Sie unter :doc:`../config/security-role`.
 
@@ -149,7 +149,7 @@ Sie können eine Beschreibung eingeben.
 Konfiguration löschen
 ---------------------
 
-Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen". Es wird ein Bestätigungsdialog angezeigt. Klicken Sie auf die Schaltfläche „Löschen", um die Konfiguration zu löschen.
+Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen“. Es wird ein Bestätigungsdialog angezeigt. Klicken Sie auf die Schaltfläche „Löschen“, um die Konfiguration zu löschen.
 
 .. note::
 
@@ -177,7 +177,7 @@ Um eine Web-Crawl-Konfiguration zu erstellen, die Seiten unter https://fess.code
      - Fess
    * - URLs
      - https://fess.codelibs.org/
-   * - Zu crawlende URL
+   * - Eingeschlossene URLs
      - ``https://fess.codelibs.org/.*``
 
 Andere Konfigurationswerte verwenden Standardwerte.
@@ -185,7 +185,7 @@ Andere Konfigurationswerte verwenden Standardwerte.
 Web-Authentifizierungs-Site crawlen
 ------------------------------------
 
-Fess unterstützt das Crawlen mit BASIC-, DIGEST- und NTLM-Authentifizierung.
+Fess unterstützt das Crawling mit BASIC-, DIGEST- und NTLM-Authentifizierung.
 Weitere Details zur Web-Authentifizierung finden Sie auf der Web-Authentifizierungsseite.
 
 Redmine
@@ -203,7 +203,7 @@ Um eine Web-Crawl-Konfiguration zu erstellen, die passwortgeschützte Redmine-Se
      - Redmine
    * - URLs
      - https://<server>/my/page
-   * - Zu crawlende URL
+   * - Eingeschlossene URLs
      - https://<server>/.\*
    * - Konfigurationsparameter
      - client.robotsTxtEnabled=false (Optional)
@@ -250,7 +250,7 @@ Um eine Web-Crawl-Konfiguration zu erstellen, die XWiki-Seiten (z. B. https://<s
      - XWiki
    * - URLs
      - https://<server>/xwiki/bin/view/Main/
-   * - Zu crawlende URL
+   * - Eingeschlossene URLs
      - https://<server>/.\*
    * - Konfigurationsparameter
      - client.robotsTxtEnabled=false (Optional)

@@ -16,8 +16,8 @@ verwaltet die Tags aller Benutzer, unabhängig davon, ob ``user.tag.enabled`` de
 Informationen zur Authentifizierung sowie zu den gemeinsamen Spezifikationen von Antworten
 (``status``-Code, ``version``-Feld, Fehlerformat, HTTP-Statuscodes usw.) finden Sie unter
 :doc:`api-admin-overview`.
-Für den Zugriff auf diese API ist ein Access Token mit Admin-API-Berechtigung (``admin-api``)
-im Header ``Authorization: Bearer <access_token>`` erforderlich.
+Für den Zugriff auf diese API ist ein Zugriffstoken mit Admin-API-Berechtigung (``{role}admin-api``, gespeichert als ``Radmin-api``)
+im Header ``Authorization: Bearer <Zugriffstoken>`` erforderlich.
 
 Die JSON-Feldnamen dieser API sind in snake_case (``sort_order``, ``virtual_host``, ``seq_no``,
 ``primary_term`` usw.).
@@ -172,8 +172,8 @@ Anfrage
     POST /api/admin/tagtype/setting
     Content-Type: application/json
 
-Anfragetext
-~~~~~~~~~~~
+Anfragekörper
+~~~~~~~~~~~~~
 
 .. code-block:: json
 
@@ -199,13 +199,13 @@ Feldbeschreibung
    * - ``name``
      - String
      - Ja
-     - Tag-Name. Er wird NFKC-normalisiert, Leerzeichenfolgen werden zusammengefasst und Anfang und
-       Ende getrimmt; das Ergebnis muss 1 bis ``user.tag.name.max.length`` (Standard: ``50``)
+     - Tag-Name. Er wird NFKC-normalisiert, Leerzeichenfolgen werden zusammengefasst, führende und
+       nachgestellte Leerzeichen werden entfernt; das Ergebnis muss 1 bis ``user.tag.name.max.length`` (Standard: ``50``)
        Zeichen ohne Steuer- oder Formatzeichen umfassen.
    * - ``owner``
      - String
      - Ja
-     - Benutzer-ID der Anmeldung des Besitzers (max. 1000 Zeichen).
+     - Anmelde-Benutzer-ID des Benutzers, der das Tag besitzt (max. 1000 Zeichen).
    * - ``paths``
      - String
      - Nein
@@ -226,12 +226,12 @@ Feldbeschreibung
    * - ``sort_order``
      - Integer
      - Nein
-     - Anzeigereihenfolge (nicht negative Ganzzahl). Ohne Angabe ``0``.
+     - Sortierreihenfolge (nicht negative Ganzzahl). Ohne Angabe ``0``.
 
 Die ID eines Tags ist der SHA-256 seines aus Name und Besitzer gebildeten Werts und wird daher vom
 Server bestimmt. Besitzer und Name kennzeichnen ein Tag gemeinsam: Hat der Besitzer bereits ein Tag
-dieses Namens, schlägt das Erstellen mit einem Validierungsfehler fehl (``status: 1``, „A tag with
-the same name and owner already exists.“).
+dieses Namens, schlägt das Erstellen mit einem Validierungsfehler fehl (``status: 1``, „Ein Tag mit
+demselben Namen und Besitzer ist bereits vorhanden.“).
 
 Antwort
 -------
@@ -259,8 +259,8 @@ Anfrage
     PUT /api/admin/tagtype/setting
     Content-Type: application/json
 
-Anfragetext
-~~~~~~~~~~~
+Anfragekörper
+~~~~~~~~~~~~~
 
 .. code-block:: json
 
@@ -276,7 +276,7 @@ Anfragetext
       "sort_order": 0
     }
 
-Der Text enthält alle Felder der Erstellung und zusätzlich die folgenden Felder. Das Tag wird als
+Zusätzlich zu allen Feldern der Erstellung sind die folgenden Felder erforderlich. Das Tag wird als
 Ganzes ersetzt; senden Sie also auch die ``paths``, die erhalten bleiben sollen.
 
 .. list-table::
@@ -301,12 +301,12 @@ Ganzes ersetzt; senden Sie also auch die ``paths``, die erhalten bleiben sollen.
      - Der von ``GET /setting/{id}`` zurückgegebene ``primary_term`` des Tags.
 
 - Wurde das Tag nach dem Lesen geändert, sodass ``seq_no`` und ``primary_term`` nicht mehr passen,
-  schlägt die Aktualisierung mit einem Validierungsfehler fehl (``status: 1``, „The tag was changed
-  by someone else. Reload it and try again.“). Rufen Sie das Tag erneut ab und wiederholen Sie den
+  schlägt die Aktualisierung mit einem Validierungsfehler fehl (``status: 1``, „Der Tag wurde von einer
+  anderen Person geändert. Laden Sie ihn neu und versuchen Sie es erneut.“). Rufen Sie das Tag erneut ab und wiederholen Sie den
   Vorgang.
 - Eine Änderung von ``name`` oder ``owner`` gibt dem Tag eine neue ID; die ``id`` der Antwort ist die
-  neue. Hat der Besitzer bereits ein Tag des neuen Namens, schlägt die Aktualisierung mit „A tag
-  with the same name and owner already exists.“ fehl.
+  neue. Hat der Besitzer bereits ein Tag des neuen Namens, schlägt die Aktualisierung mit „Ein Tag
+  mit demselben Namen und Besitzer ist bereits vorhanden.“ fehl.
 - Ändert sich der Besitzer, wird die Benutzerberechtigung des alten Besitzers in ``permissions``
   durch die des neuen Besitzers ersetzt.
 
@@ -346,8 +346,8 @@ Antwort
       }
     }
 
-Wird das Tag während des Löschens geändert, schlägt das Löschen mit „The tag was changed by someone
-else. Reload it and try again.“ fehl.
+Wird das Tag während des Löschens geändert, schlägt das Löschen mit „Der Tag wurde von einer anderen
+Person geändert. Laden Sie ihn neu und versuchen Sie es erneut.“ fehl.
 
 Wie Änderungen die Dokumente erreichen
 ======================================
@@ -396,8 +396,8 @@ Die Tags eines Benutzers auflisten
          -H "Content-Type: application/json" \
          -d '{"owner": "alice", "size": 50, "page": 1}'
 
-Siehe auch
-==========
+Referenzinformationen
+=====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
 - :doc:`../api-tag` - Tags-API

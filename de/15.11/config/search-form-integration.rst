@@ -1,15 +1,15 @@
-==============
+==============================
 Platzierung von Suchformularen
-==============
+==============================
 
 Methode zur Platzierung von Suchformularen
-=================
+==========================================
 
 Durch Platzierung eines Suchformulars auf einer bestehenden Website können Sie zu |Fess|-Suchergebnissen leiten.
 Hier wird am Beispiel erklärt, wie |Fess| unter https://search.n2sm.co.jp/ aufgebaut wird und Suchformulare auf einzelnen Seiten einer bestehenden Website platziert werden.
 
 Suchformular
----------
+------------
 
 Platzieren Sie an der Stelle auf der Seite, wo Sie das Suchformular einfügen möchten, folgenden Code:
 
@@ -21,16 +21,16 @@ Platzieren Sie an der Stelle auf der Seite, wo Sie das Suchformular einfügen m�
     </form>
 
 Passen Sie das Design entsprechend Ihrer Website an, indem Sie z. B. Klassennamen per class-Attribut hinzufügen und mit CSS nach Bedarf anpassen.
-Ändern Sie die URL https://search.n2sm.co.jp/ zur URL Ihres aufgebauten |Fess|-Servers.
+Ersetzen Sie die URL https://search.n2sm.co.jp/ durch die URL Ihres eingerichteten |Fess|-Servers.
 
 Das Suchwort wird als Parameter ``q`` an die Suchseite von |Fess| (``/search/``) gesendet.
 Setzen Sie ``maxlength`` auf einen Wert, der ``query.max.length`` (Standardwert ``1000``) entspricht, der maximalen Suchwortlänge auf der |Fess|-Seite.
 
 
 Vorschläge
---------
+----------
 
-Sie können auch Vorschlagsfunktion für platzierte Suchformulare konfigurieren.
+Sie können auch die Vorschlagsfunktion für platzierte Suchformulare konfigurieren.
 Zur Konfiguration fügen Sie folgenden Code vor </body> hinzu:
 
 ::
@@ -93,7 +93,7 @@ Die wichtigsten Optionen, die für ``suggestor`` angegeben werden können, sind 
    * - ``listDeselectedCssInfo``
      - Das auf nicht ausgewählte Kandidaten angewendete CSS (optional).
 
-Geben Sie für "z-index" einen Wert an, der sich nicht mit anderen Elementen überschneidet.
+Geben Sie für „z-index“ einen Wert an, der sich nicht mit anderen Elementen überschneidet.
 
 .. note::
     Wenn das Suchformular auf einer Seite platziert wird, deren Domain sich vom |Fess|-Server unterscheidet, wird die Anfrage an die Vorschlags-API zu einer Cross-Origin-Anfrage.

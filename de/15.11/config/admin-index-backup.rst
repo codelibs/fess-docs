@@ -10,7 +10,7 @@ Backup und Wiederherstellung von Suchindizes sind für den stabilen Systembetrie
 Dieser Abschnitt beschreibt Backup-, Wiederherstellungs- und Migrationsverfahren für Indizes mithilfe der OpenSearch-Snapshot-Funktion.
 
 .. note::
-   |Fess| verfügt neben dem in diesem Abschnitt beschriebenen Index-Backup über OpenSearch-Snapshots auch über eine Funktion zum Export/Import von Konfigurationsdaten (Crawl-Einstellungen, Benutzerinformationen, Systemeinstellungen usw.) über die Verwaltungsoberfläche. Wenn Sie nur Konfigurationsdaten sichern oder migrieren möchten, siehe :doc:`../admin/backup-guide`. OpenSearch-Snapshots eignen sich für den physischen Backup eines gesamten Index einschließlich der Suchdokumente.
+   |Fess| verfügt neben dem in diesem Abschnitt beschriebenen Index-Backup über OpenSearch-Snapshots auch über eine Funktion zum Export/Import von Konfigurationsdaten (Crawl-Einstellungen, Benutzerinformationen, Systemeinstellungen usw.) über die Verwaltungsoberfläche. Wenn Sie nur Konfigurationsdaten sichern oder migrieren möchten, siehe :doc:`../admin/backup-guide`. OpenSearch-Snapshots eignen sich für die physische Sicherung eines gesamten Index einschließlich der Suchdokumente.
 
 Index-Struktur
 ==============
@@ -34,7 +34,7 @@ Index-Struktur
    * - ``fess_crawler.*``
      - Temporäre Indizes, die während der Crawl-Verarbeitung verwendet werden (``fess_crawler.queue``, ``fess_crawler.data``, ``fess_crawler.filter``). Da diese nach Abschluss des Crawlings nicht mehr benötigt werden, müssen sie normalerweise nicht in das Backup einbezogen werden.
    * - ``configsync``
-     - Inhalt der Wörterbuchdateien (Synonyme, Stoppwörter, Mappings usw.). Wird vom OpenSearch-Plugin configsync verwaltet, das ihn als Dateien unter ``config/dictionary`` von OpenSearch ausschreibt. Der Index für Suchdokumente und die Suggest-Indizes verweisen auf diese Dateien; nehmen Sie diesen Index daher immer in die Sicherung auf.
+     - Inhalt der Wörterbuchdateien (Synonyme, Stoppwörter, Mappings usw.). Wird vom OpenSearch-Plugin configsync verwaltet, das ihn als Dateien unter ``config/dictionary`` von OpenSearch ausschreibt. Der Index für Suchdokumente und die Suggest-Indizes verweisen auf diese Dateien; nehmen Sie diesen Index daher immer in das Backup auf.
 
 .. warning::
    Ein Snapshot enthält nur Indizes, nicht die Wörterbuchdateien unter ``config/dictionary`` von OpenSearch.
@@ -163,7 +163,7 @@ Wiederherstellung aller Indizes
 Stellen Sie zuerst den Index ``configsync`` wieder her und schreiben Sie die Wörterbuchdateien aus; stellen Sie danach die |Fess|-Indizes (``fess*``) wieder her. Führen Sie die Wiederherstellung bei gestopptem |Fess| aus.
 
 Eine Wiederherstellung aller Indizes auf einmal mit ``"indices": "*"`` ist nicht möglich. OpenSearch legt Indizes wie ``configsync`` beim Start selbst an, daher schlägt die Wiederherstellung auch auf einem neuen OpenSearch mit ``cannot restore index [configsync] because an open index with same name already exists in the cluster`` fehl.
-Nur ``fess*`` wiederherzustellen genügt ebenfalls nicht: Ohne die Wörterbuchdateien können ``fess.{Zeitstempel}`` und ``fess_suggest_analyzer`` nicht geöffnet werden, der Cluster wird red, und ein dagegen gestartetes |Fess| startet nicht (jede Seite liefert 404).
+Nur ``fess*`` wiederherzustellen genügt ebenfalls nicht: Ohne die Wörterbuchdateien können ``fess.{Zeitstempel}`` und ``fess_suggest_analyzer`` nicht geöffnet werden, der Cluster wird red, und ein gegen diesen Cluster gestartetes |Fess| startet nicht (jede Seite liefert 404).
 
 1. Löschen Sie den leeren Index ``configsync``, den das configsync-Plugin beim Start angelegt hat, und stellen Sie ``configsync`` aus dem Snapshot wieder her.
 
@@ -220,7 +220,7 @@ Der Index für Suchdokumente hat einen Namen im Format ``fess.{yyyyMMddHHmmssSSS
       "include_global_state": false
     }'
 
-Wiederherstellung mit umbenennen des Index
+Wiederherstellung mit Umbenennung des Index
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Beim Wiederherstellen kann der Indexname geändert werden.
@@ -305,7 +305,7 @@ Zu sichernde Dateien
      - Vorschaubilder (bei Bedarf)
 
 .. note::
-   Bei der RPM/DEB-Paketversion befinden sich im Verzeichnis ``/etc/fess/`` neben ``fess_config.properties`` auch Konfigurationsdateien wie ``fess_env_crawler.properties`` und weitere ``fess_env_*.properties``-Dateien. Es wird empfohlen, das gesamte Verzeichnis ``/etc/fess/`` zu sichern. Die Datei ``system.properties`` wird als ``/etc/fess/system.properties`` erstellt bzw. aktualisiert, wenn Einstellungen unter "System > Allgemein" in der Verwaltungsoberfläche gespeichert werden.
+   Bei der RPM/DEB-Paketversion befinden sich im Verzeichnis ``/etc/fess/`` neben ``fess_config.properties`` auch Konfigurationsdateien wie ``fess_env_crawler.properties`` und weitere ``fess_env_*.properties``-Dateien. Es wird empfohlen, das gesamte Verzeichnis ``/etc/fess/`` zu sichern. Die Datei ``system.properties`` wird als ``/etc/fess/system.properties`` erstellt bzw. aktualisiert, wenn Einstellungen unter „System > Allgemein“ in der Verwaltungsoberfläche gespeichert werden.
 
 Beispiel für das Backup von Konfigurationsdateien
 ---------------------------------------------------

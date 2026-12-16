@@ -20,7 +20,7 @@ Basis-URL
 
     /api/admin/stats
 
-Für den Zugriff auf diese API ist ein Access Token mit der Berechtigung ``Radmin-api`` erforderlich.
+Für den Zugriff auf diese API ist ein Zugriffstoken mit der Berechtigung ``Radmin-api`` erforderlich.
 Informationen zur Authentifizierung finden Sie unter :doc:`api-admin-overview`.
 
 Endpunktliste
@@ -40,7 +40,7 @@ Endpunktliste
 Systemstatistiken abrufen
 =========================
 
-Request
+Anfrage
 -------
 
 ::
@@ -49,8 +49,8 @@ Request
 
 Dieser Endpunkt akzeptiert keine Query-Parameter.
 
-Response
---------
+Antwort
+-------
 
 Die Antwort enthält ``version`` (die Produktversion), ``status`` (das Verarbeitungsergebnis) sowie
 das Objekt ``stats``, das die Systemmetriken speichert.
@@ -135,8 +135,8 @@ das Objekt ``stats``, das die Systemmetriken speichert.
       }
     }
 
-Response-Felder (oberste Ebene)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Antwortfelder (oberste Ebene)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -177,13 +177,13 @@ Response-Felder (oberste Ebene)
    * - ``memory.non_heap.percent``
      - Nicht-Heap-Speicherauslastung in Prozent (%). In der aktuellen Implementierung ist dieser Wert nicht gesetzt und gibt stets ``0`` zurück.
    * - ``pools``
-     - Array der Buffer-Pools. Jedes Element enthält ``key`` (Pool-Name), ``count`` (Anzahl der Puffer), ``used`` (verwendeter Speicher, Bytes) und ``capacity`` (Gesamtkapazität, Bytes).
+     - Array der Pufferpools. Jedes Element enthält ``key`` (Pool-Name), ``count`` (Anzahl der Puffer), ``used`` (verwendeter Speicher, Bytes) und ``capacity`` (Gesamtkapazität, Bytes).
    * - ``gc``
      - Array der Garbage Collectors. Jedes Element enthält ``key`` (Collector-Name), ``count`` (Anzahl der Durchläufe) und ``time`` (kumulierte Laufzeit in Millisekunden).
    * - ``threads.count``
      - Aktuelle Anzahl der Threads.
    * - ``threads.peak``
-     - Maximale Anzahl der Threads.
+     - Spitzenwert der Thread-Anzahl.
    * - ``classes.loaded``
      - Anzahl der aktuell geladenen Klassen.
    * - ``classes.total_loaded``
@@ -227,7 +227,7 @@ Response-Felder (oberste Ebene)
    * - ``file_fescriptor.open``
      - Anzahl der aktuell geöffneten Dateideskriptoren.
    * - ``file_fescriptor.max``
-     - Maximale Anzahl der öffenbaren Dateideskriptoren.
+     - Maximale Anzahl der Dateideskriptoren, die geöffnet werden können.
    * - ``cpu.percent``
      - CPU-Auslastung des Prozesses in Prozent (%).
    * - ``cpu.total``
@@ -265,7 +265,7 @@ Zustandsinformationen des Suchmaschinen-Clusters (OpenSearch).
    * - ``active_shards_percent``
      - Anteil der aktiven Shards in Prozent (%).
    * - ``relocating_shards``
-     - Anzahl der verschobenen Shards.
+     - Anzahl der Shards, die gerade verschoben werden.
    * - ``initializing_shards``
      - Anzahl der initialisierenden Shards.
    * - ``unassigned_shards``
@@ -338,5 +338,5 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-systeminfo` - Systeminformationen API
+- :doc:`api-admin-systeminfo` - Systeminformationen-API
 - :doc:`api-admin-searchlist` - Dokumentsuche- und -verwaltungs-API

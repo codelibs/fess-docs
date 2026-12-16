@@ -50,7 +50,7 @@ Endpunktliste
 Geplante Jobs auflisten
 =======================
 
-Request
+Anfrage
 -------
 
 ::
@@ -77,8 +77,8 @@ Parameter
      - Nein
      - Seitennummer (1-basiert; Standard: 1)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -112,20 +112,20 @@ Response
 
 .. note::
 
-   Im Response werden ``job_logging`` / ``crawler`` / ``available`` als Zeichenketten (``"true"`` / ``"false"``) zurückgegeben. ``running`` ist ein boolescher Wert und ein reines Response-Feld, das anzeigt, ob der Job gerade ausgeführt wird (kann im Request nicht gesetzt werden). ``total`` ist die Gesamtanzahl der zur Abfrage passenden Jobs.
+   In der Antwort werden ``job_logging`` / ``crawler`` / ``available`` als Zeichenketten (``"true"`` / ``"false"``) zurückgegeben. ``running`` ist ein boolescher Wert und ein reines Antwortfeld, das anzeigt, ob der Job gerade ausgeführt wird (kann in der Anfrage nicht gesetzt werden). ``total`` ist die Gesamtanzahl der zur Abfrage passenden Jobs.
 
 Geplanten Job abrufen
 =====================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/scheduler/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -152,7 +152,7 @@ Response
 Geplanten Job erstellen
 =======================
 
-Request
+Anfrage
 -------
 
 ::
@@ -160,7 +160,7 @@ Request
     POST /api/admin/scheduler/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -204,7 +204,7 @@ Feldbeschreibungen
      - Ausführungsskript. Die maximale Größe richtet sich nach ``form.admin.max.input.size`` in ``fess_config.properties``
    * - ``job_logging``
      - Nein
-     - Job-Protokollierung aktivieren (Zeichenkette)
+     - Jobprotokollierung aktivieren (Zeichenkette)
    * - ``crawler``
      - Nein
      - Ob es ein Crawler-Job ist (Zeichenkette)
@@ -217,14 +217,14 @@ Feldbeschreibungen
 
 .. note::
 
-   ``job_logging`` / ``crawler`` / ``available`` sind Zeichenkettenfelder. Im Request aktiviert die Angabe von ``"on"`` oder ``"true"`` (Groß-/Kleinschreibung wird nicht berücksichtigt) das jeweilige Feld; jeder andere Wert (``"false"``, leere Zeichenkette oder nicht angegeben) wird als deaktiviert behandelt. Im Response werden die Werte als ``"true"`` / ``"false"`` zurückgegeben.
+   ``job_logging`` / ``crawler`` / ``available`` sind Zeichenkettenfelder. In der Anfrage aktiviert die Angabe von ``"on"`` oder ``"true"`` (Groß-/Kleinschreibung wird nicht berücksichtigt) das jeweilige Feld; jeder andere Wert (``"false"``, leere Zeichenkette oder nicht angegeben) wird als deaktiviert behandelt. In der Antwort werden die Werte als ``"true"`` / ``"false"`` zurückgegeben.
 
 .. note::
 
-   ``crud_mode`` wird serverseitig automatisch gesetzt und muss im Request nicht angegeben werden. Audit-Felder wie ``created_by`` / ``created_time`` werden ebenfalls serverseitig gesetzt.
+   ``crud_mode`` wird serverseitig automatisch gesetzt und muss in der Anfrage nicht angegeben werden. Audit-Felder wie ``created_by`` / ``created_time`` werden ebenfalls serverseitig gesetzt.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -236,8 +236,8 @@ Response
       }
     }
 
-Cron-Ausdrücke Beispiele
-~~~~~~~~~~~~~~~~~~~~~~~~
+Beispiele für Cron-Ausdrücke
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -248,7 +248,7 @@ Cron-Ausdrücke Beispiele
    * - ``0 2 * * *``
      - Täglich um 2:00 Uhr ausführen
    * - ``0 */6 * * *``
-     - Alle 6 Stunden ausführen
+     - Alle 6 Stunden (um 0, 6, 12 und 18 Uhr) ausführen
    * - ``0 2 * * 1``
      - Jeden Montag um 2:00 Uhr ausführen (Wochentage: ``0`` für Sonntag bis ``6`` für Samstag)
    * - ``0 2 1 * *``
@@ -257,7 +257,7 @@ Cron-Ausdrücke Beispiele
 Geplanten Job aktualisieren
 ===========================
 
-Request
+Anfrage
 -------
 
 ::
@@ -265,7 +265,7 @@ Request
     PUT /api/admin/scheduler/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -286,10 +286,10 @@ Request-Body
 
 .. note::
 
-   Für Aktualisierungen sind ``id`` (max. 1000 Zeichen) und ``version_no`` Pflichtfelder. ``version_no`` wird für optimistisches Sperren verwendet; geben Sie den Wert an, der im GET-Response zurückgegeben wurde. Stimmt der Wert nicht überein, schlägt die Aktualisierung fehl. Die weiteren Pflichtfelder (``name`` / ``target`` / ``script_type`` / ``sort_order``) sind dieselben wie beim Erstellen.
+   Für Aktualisierungen sind ``id`` (max. 1000 Zeichen) und ``version_no`` Pflichtfelder. ``version_no`` wird für optimistisches Sperren verwendet; geben Sie den Wert an, der in der Antwort beim Abrufen zurückgegeben wurde. Stimmt der Wert nicht überein, schlägt die Aktualisierung fehl. Die weiteren Pflichtfelder (``name`` / ``target`` / ``script_type`` / ``sort_order``) sind dieselben wie beim Erstellen.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -306,15 +306,15 @@ Geplanten Job löschen
 
 Ein laufender Job wird vor dem Löschen angehalten. |Fess| wartet bis zu 30 Sekunden auf das Ende des Jobs, sodass die Antwort so lange dauern kann. Lässt sich der Job nicht anhalten oder ist er nach 30 Sekunden noch nicht beendet, wird er nicht gelöscht und ein Fehler zurückgegeben (HTTP-Status ``400``, ``status`` ``1``).
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/scheduler/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -331,15 +331,15 @@ Job starten
 
 Führt einen geplanten Job sofort aus.
 
-Request
+Anfrage
 -------
 
 ::
 
     PUT /api/admin/scheduler/{id}/start
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -350,8 +350,8 @@ Response
       }
     }
 
-Response-Felder
-~~~~~~~~~~~~~~~
+Antwortfelder
+~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -360,29 +360,29 @@ Response-Felder
    * - Feld
      - Beschreibung
    * - ``job_log_id``
-     - Job-Protokoll-ID des gestarteten Jobs. Wird ausgegeben, wenn die Job-Protokollierung aktiviert ist. Ist die Job-Protokollierung deaktiviert, fehlt das Feld in der Antwort.
+     - Jobprotokoll-ID des gestarteten Jobs. Wird ausgegeben, wenn die Jobprotokollierung aktiviert ist. Ist die Jobprotokollierung deaktiviert, fehlt das Feld in der Antwort.
 
 Hinweise
 --------
 
 - Wenn der Job bereits läuft, schlägt der Start fehl und es wird ein Fehler zurückgegeben (``status`` ungleich ``0``).
 - Wenn der Job deaktiviert ist (``available`` ist nicht aktiviert), schlägt der Start ebenfalls fehl und es wird ein Fehler zurückgegeben.
-- ``job_log_id`` wird nur ausgegeben, wenn die Job-Protokollierung aktiviert ist (``job_logging`` ist aktiviert).
+- ``job_log_id`` wird nur ausgegeben, wenn die Jobprotokollierung aktiviert ist (``job_logging`` ist aktiviert).
 
 Job stoppen
 ===========
 
 Stoppt einen laufenden Job.
 
-Request
+Anfrage
 -------
 
 ::
 
     PUT /api/admin/scheduler/{id}/stop
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -435,5 +435,5 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-joblog` - Job-Protokoll API
+- :doc:`api-admin-joblog` - Jobprotokoll-API
 - :doc:`../../admin/scheduler-guide` - Scheduler-Verwaltungsanleitung

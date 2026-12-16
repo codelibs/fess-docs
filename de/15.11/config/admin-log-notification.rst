@@ -46,8 +46,8 @@ Aktivierung über die Verwaltungsoberfläche
 
 1. Melden Sie sich an der Verwaltungsoberfläche an.
 2. Wählen Sie im Menü **System** den Punkt **Allgemein**.
-3. Aktivieren Sie das Kontrollkästchen **Log Notification**.
-4. Wählen Sie unter **Log Notification Level** die zu benachrichtigende Ebene aus (``ERROR``, ``WARN``, ``INFO``, ``DEBUG``, ``TRACE``).
+3. Aktivieren Sie das Kontrollkästchen **Protokollbenachrichtigung**.
+4. Wählen Sie unter **Protokollbenachrichtigungsebene** die zu benachrichtigende Ebene aus (``ERROR``, ``WARN``, ``INFO``, ``DEBUG``, ``TRACE``).
 5. Klicken Sie auf die Schaltfläche „Aktualisieren“.
 
 .. note::
@@ -55,7 +55,7 @@ Aktivierung über die Verwaltungsoberfläche
    Bei Auswahl von ``WARN`` werden sowohl ``WARN`` als auch ``ERROR`` benachrichtigt.
 
 .. important::
-   Ein geplanter Job, der fehlschlägt (im Job-Protokoll mit dem Status ``fail`` erfasst), wird auf
+   Ein geplanter Job, der fehlschlägt (im Jobprotokoll mit dem Status ``fail`` erfasst), wird auf
    der Ebene ``WARN`` (``Failed to execute job: ...``) protokolliert, nicht auf ``ERROR``. Ist die
    Ebene auf ``ERROR`` gesetzt, werden fehlgeschlagene geplante Jobs daher **nicht benachrichtigt**.
    Um darüber benachrichtigt zu werden, setzen Sie die Ebene auf ``WARN``; dann wird auch jedes
@@ -228,7 +228,7 @@ Empfohlene Einstellungen
      - Begründung
    * - Produktionsumgebung
      - ``ERROR``
-     - Nur kritische Fehler benachrichtigen, um Störgeräusche zu reduzieren. Fehlgeschlagene geplante
+     - Nur kritische Fehler benachrichtigen, um unwichtige Benachrichtigungen zu reduzieren. Fehlgeschlagene geplante
        Jobs werden auf dieser Ebene nicht benachrichtigt; verwenden Sie ``WARN``, wenn Sie sie benötigen
    * - Staging-Umgebung
      - ``WARN``
@@ -247,7 +247,7 @@ Da Ereignisse nach dem Versand der Benachrichtigungen gelöscht werden, wächst 
 
 .. note::
    Die Anzahl der pro Jobausführung verarbeiteten Ereignisse ist durch ``log.notification.search.size`` (Standard
-   1.000 Einträge) begrenzt. Über diese Grenze hinaus angesammelte Ereignisse werden nach dem Versand der Benachrichtigungen gesammelt verworfen
+   1.000 Einträge) begrenzt. Über diese Grenze hinaus angesammelte Ereignisse werden nach dem Versand der Benachrichtigungen auf einmal verworfen
    und nicht in nachfolgende Ausführungen übernommen. In Umgebungen, in denen in kurzer Zeit große Mengen an Protokollen anfallen, erhöhen Sie
    bei Bedarf ``log.notification.search.size``.
 
@@ -259,7 +259,7 @@ Benachrichtigungen werden nicht gesendet
 
 1. **Aktivierung überprüfen**
 
-   Überprüfen Sie in den **Allgemein**-Einstellungen der Verwaltungsoberfläche, ob **Log Notification** aktiviert ist.
+   Überprüfen Sie in den **Allgemein**-Einstellungen der Verwaltungsoberfläche, ob **Protokollbenachrichtigung** aktiviert ist.
 
 2. **Benachrichtigungsziel überprüfen**
 
@@ -270,12 +270,12 @@ Benachrichtigungen werden nicht gesendet
 3. **Mailserver-Einstellungen überprüfen**
 
    Überprüfen Sie bei Verwendung der E-Mail-Benachrichtigung in ``fess_env_web.properties``, ob der Mailserver korrekt
-   konfiguriert ist (siehe „E-Mail-Benachrichtigung" unter „Einrichtung"). Die Schaltfläche [Test-E-Mail senden] in den
+   konfiguriert ist (siehe „E-Mail-Benachrichtigung“ unter „Einrichtung“). Die Schaltfläche [Test-E-Mail senden] in den
    **Allgemein**-Einstellungen sendet eine E-Mail über dieselbe Konfiguration.
 
 4. **Geplanten Job überprüfen**
 
-   Überprüfen Sie unter **System** → **Scheduler**, ob der Job **Log Notification** aktiviert ist.
+   Überprüfen Sie unter **System** → **Scheduler**, ob der Job „Log Notification“ aktiviert ist.
    Ist dieser Job deaktiviert, werden keine Benachrichtigungen gesendet.
 
 5. **Protokolle überprüfen**

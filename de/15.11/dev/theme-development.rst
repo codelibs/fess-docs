@@ -8,7 +8,7 @@ Theme-Entwicklungsleitfaden
 In |Fess| 15.9 ist die Suchoberfläche immer ein Theme. Ein
 Theme ist eine eigenständige SPA (Single-Page-Anwendung),
 die die ``/api/v2/*`` API nutzt. Themes werden als ZIP-Dateien
-verteilt, über die Administrationsoberfläche hochgeladen und dort
+verteilt, über die Verwaltungsoberfläche hochgeladen und dort
 aktiviert. Ist kein Theme ausgewählt, verwendet |Fess| ``bootstrap``,
 das mitgelieferte Theme.
 
@@ -94,7 +94,7 @@ Die folgenden Felder können angegeben werden.
        Auslieferungs-URL (``/themes/<name>/``).
    * - ``displayName``
      - Erforderlich
-     - Der in der Administrationsoberfläche angezeigte Name.
+     - Der in der Verwaltungsoberfläche angezeigte Name.
    * - ``version``
      - Erforderlich
      - Format nach Semantic Versioning (Beispiel: ``15.11.0``,
@@ -140,9 +140,9 @@ Die folgenden Felder können angegeben werden.
 
 .. note::
 
-   Das Vorschau-Thumbnail wird im Stammverzeichnis des Themes unter dem
+   Das Vorschaubild wird im Stammverzeichnis des Themes unter dem
    festen Namen ``thumbnail.png`` abgelegt (es wird in der Theme-Liste
-   der Administrationsoberfläche angezeigt). Dieses Bild wird anhand
+   der Verwaltungsoberfläche angezeigt). Dieses Bild wird anhand
    des Dateinamens erkannt, nicht über ein Feld im Manifest. Empfohlen
    wird eine Größe von maximal 512 KB und maximal 512×512 Pixeln.
 
@@ -160,7 +160,7 @@ Auslieferung und API
 - Auch Fehler werden vom Theme dargestellt: Schlägt eine Anfrage fehl,
   erhält ein Browser das Einstiegs-HTML des Themes unter der
   angeforderten URL, mit dem tatsächlichen HTTP-Status.
-- Die Administrationsoberfläche (``/admin/*``), ``/api/*``, die
+- Die Verwaltungsoberfläche (``/admin/*``), ``/api/*``, die
   Anmeldeseite und Ähnliches fallen nicht unter das Theme und
   werden vom |Fess|-Kern selbst verarbeitet.
 - ``{{themePath}}`` im Einstiegs-HTML wird bei der Auslieferung durch
@@ -190,10 +190,10 @@ Auslieferung und API
 Theme-Einstellungen lesen
 -------------------------
 
-Die ``key=value``-Paare, die ein Administrator in der Verwaltungsoberfläche unter [System > Allgemein] bei „Theme-Einstellungen" einträgt, gelangen als ``theme_settings`` (ein flaches Objekt aus Zeichenfolgen) in ``GET /api/v2/ui/config`` zum Theme (siehe :doc:`../api/api-uiconfig`). |Fess| interpretiert sie nicht; das Theme bestimmt daher die Schlüsselnamen, das Format der Werte und die Aufteilung eines Werts mit mehreren Angaben. Das Theme „File Search" verwendet Schlüssel mit dem Theme-Namen als Präfix, etwa ``filesearch.roots`` (siehe :ref:`theme-settings`).
+Die ``key=value``-Paare, die ein Administrator in der Verwaltungsoberfläche unter [System > Allgemein] bei „Theme-Einstellungen“ einträgt, gelangen als ``theme_settings`` (ein flaches Objekt aus Zeichenfolgen) in ``GET /api/v2/ui/config`` zum Theme (siehe :doc:`../api/api-uiconfig`). |Fess| interpretiert sie nicht; das Theme bestimmt daher die Schlüsselnamen, das Format der Werte und die Aufteilung eines Werts mit mehreren Angaben. Das Theme „File Search“ verwendet Schlüssel mit dem Theme-Namen als Präfix, etwa ``filesearch.roots`` (siehe :ref:`theme-settings`).
 
 - ``theme_settings`` ist immer vorhanden und ``{}``, wenn nichts gesetzt ist. Das Theme sollte auch ohne Einstellungen funktionieren.
-- Ist „Anmeldung erforderlich" aktiviert, erhalten nicht angemeldete Benutzer ``{}``.
+- Ist „Anmeldung erforderlich“ aktiviert, erhalten nicht angemeldete Benutzer ``{}``.
 - Der Inhalt von ``theme_settings`` hängt vom Anmeldestatus ab. Rufen Sie ``GET /api/v2/ui/config`` nach der An- und Abmeldung des Benutzers erneut ab.
 - Behandeln Sie die Werte ausschließlich als Daten. Fügen Sie sie niemals als HTML ein (``innerHTML``) und verwenden Sie sie niemals als Navigationsziel (Link, Weiterleitung oder ``href``).
 - Die Werte sind für alle Benutzer der Suchoberfläche sichtbar.
@@ -247,18 +247,18 @@ dasselbe -- zu dem Zeitpunkt, an dem man es weiß.
 Installation und Aktivierung
 ------------------------------
 
-1. Öffnen Sie in der Administrationsoberfläche „System" → „Theme"
+1. Öffnen Sie in der Verwaltungsoberfläche „System“ → „Theme“
    (``/admin/theme/``).
 2. Laden Sie die erstellte ZIP-Datei hoch. Ein veröffentlichtes Theme lässt sich
    stattdessen mit ``bin/fess-setup install theme <name>`` von der Kommandozeile
    installieren; siehe :doc:`../install/fess-setup`.
-3. Wählen Sie auf der Listenseite im Dropdown-Menü „Standard-Theme" das
+3. Wählen Sie auf der Listenseite im Dropdown-Menü „Standard-Theme“ das
    gewünschte Theme aus, und klicken Sie auf die Schaltfläche
-   „Festlegen", um es zu aktivieren.
+   „Festlegen“, um es zu aktivieren.
 
 Der Aktivierungsmechanismus funktioniert wie folgt.
 
-- Beim Klicken auf die Schaltfläche „Festlegen" wird der Name des
+- Beim Klicken auf die Schaltfläche „Festlegen“ wird der Name des
   ausgewählten Themes in der Systemeigenschaft ``theme.default``
   gespeichert und wird so zum systemweiten Standard-Theme.
 - Wenn der Theme-Name mit dem Schlüssel eines virtuellen Hosts
@@ -266,7 +266,7 @@ Der Aktivierungsmechanismus funktioniert wie folgt.
   Host angewendet. Dadurch kann das Theme pro virtuellem Host
   umgeschaltet werden.
 - Wenn Sie das Verzeichnis ``themes/`` direkt auf der Festplatte
-  aktualisieren, können Sie mit „Neu laden" ein erneutes Scannen
+  aktualisieren, können Sie mit „Neu laden“ ein erneutes Scannen
   auslösen.
 
 .. note::
@@ -319,13 +319,13 @@ Sie es stattdessen unter einem neuen Namen.
    - Seitenstruktur: ``index.html``.
 
 5. Packen Sie das Verzeichnis als ZIP mit ``theme.yml`` im
-   Stammverzeichnis und laden Sie es in der Administrationsoberfläche
-   unter „System" → „Theme" hoch::
+   Stammverzeichnis und laden Sie es in der Verwaltungsoberfläche
+   unter „System“ → „Theme“ hoch::
 
        $ cd /tmp/mytheme && zip -r ../mytheme.zip .
 
    Alternativ legen Sie das Verzeichnis in ``app/themes/`` ab und
-   klicken auf derselben Seite auf „Neu laden".
+   klicken auf derselben Seite auf „Neu laden“.
 
 6. Wählen Sie auf dieser Seite ``mytheme`` als Standard-Theme aus.
 
@@ -343,7 +343,7 @@ Der Typ JAR-Theme-Plugin, der JSPs, CSS und Bilder in einem ``fess-theme-*``-JAR
 und sie als das nach dem Schlüssel eines virtuellen Hosts benannte Theme anwendete, wurde in
 |Fess| 15.9 entfernt. 15.9 entpackt kein JAR-Theme und verwendet es für keinen Bildschirm.
 
-- Wenn Sie eines über „System" → „Plugin" in der Verwaltungsoberfläche installieren, wird es
+- Wenn Sie eines über „System“ → „Plugin“ in der Verwaltungsoberfläche installieren, wird es
   nur als allgemeines JAR vom Typ ``jar`` in ``app/WEB-INF/plugin/`` abgelegt; kein
   Bildschirm ändert sich. Ein aus einer früheren Version verbliebenes ``fess-theme-*.jar``
   wird ebenso aufgeführt und kann auf dieser Seite oder mit
@@ -355,14 +355,14 @@ und sie als das nach dem Schlüssel eines virtuellen Hosts benannte Theme anwend
 - Für Farben, Layout und Logo der Suchoberfläche kopieren Sie das mitgelieferte Theme und
   ändern die Kopie (siehe `Mitgeliefertes Theme anpassen`_).
 - Wenn Sie das Aussehen pro virtuellem Host geändert haben, installieren Sie ein Theme, das nach dem virtuellen Host benannt ist (siehe :doc:`../config/security-virtual-host`).
-- Der Anmeldebildschirm (``/login/``) ist für alle virtuellen Hosts derselbe. Ein Theme
+- Die Anmeldeseite (``/login/``) ist für alle virtuellen Hosts derselbe. Ein Theme
   kann ihn nicht ändern.
 
 Beispiele für vorhandene Themes
 ===================================
 
 - `fess-themes <https://github.com/codelibs/fess-themes>`__ - Sammlung
-  Themes (enthält mehrere Themes wie
+  von Themes (enthält mehrere Themes wie
   ``codesearch`` und ``docsearch``)
 
 Referenzinformationen

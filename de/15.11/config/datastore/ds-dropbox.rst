@@ -26,9 +26,9 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugins":
+Installieren Sie über die Verwaltungsoberfläche unter „System“ → „Plugin“:
 
-1. Laden Sie ``fess-ds-dropbox-X.X.X.jar`` von Maven Central herunter
+1. Laden Sie ``fess-ds-dropbox-X.X.X.jar`` aus dem `CodeLibs-Repository <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-dropbox/>`__ herunter (ab Version 15.8.0 nicht mehr auf Maven Central verfügbar)
 2. Laden Sie es über die Plugin-Verwaltungsoberfläche hoch und installieren Sie es
 3. Starten Sie |Fess| neu
 
@@ -37,7 +37,7 @@ Weitere Details finden Sie unter :doc:`../../admin/plugin-guide`.
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ → „Datenspeicher“ → „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -102,10 +102,10 @@ Parameterliste
      - Regex-Muster für erlaubte MIME-Typen, kommagetrennt (Standard: ``.*``)
    * - ``include_pattern``
      - Nein
-     - URL-Muster für einzuschließendes Crawling
+     - URL-Muster, die in das Crawling eingeschlossen werden sollen
    * - ``exclude_pattern``
      - Nein
-     - URL-Muster für auszuschließendes Crawling
+     - URL-Muster, die vom Crawling ausgeschlossen werden sollen
    * - ``default_permissions``
      - Nein
      - Standardberechtigungen für indizierte Dokumente, kommagetrennt
@@ -245,38 +245,38 @@ Schritte zum Abrufen des Zugriffstokens
 
 Besuchen Sie https://www.dropbox.com/developers/apps:
 
-1. Klicken Sie auf "Create app"
-2. Wählen Sie als API-Typ "Scoped access"
-3. Wählen Sie den Zugriffstyp (bei kontoübergreifendem Crawling wird "Full Dropbox" empfohlen)
+1. Klicken Sie auf „Create app“
+2. Wählen Sie als API-Typ „Scoped access“
+3. Wählen Sie den Zugriffstyp (bei kontoübergreifendem Crawling wird „Full Dropbox“ empfohlen)
 4. Geben Sie den App-Namen ein und erstellen Sie sie
 
 2. Berechtigungen konfigurieren
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Wählen Sie im Tab "Permissions" die erforderlichen Berechtigungen aus:
+Wählen Sie im Tab „Permissions“ die erforderlichen Berechtigungen aus:
 
-**Erforderliche Berechtigungen für das Crawlen von Dateien und Paper**:
+**Erforderliche Berechtigungen für das Crawling von Dateien und Paper**:
 
 - ``files.metadata.read`` - Lesen von Datei-Metadaten
 - ``files.content.read`` - Lesen von Datei- und Paper-Dokumentinhalten
 - ``sharing.read`` - Lesen von Freigabeinformationen
 
-**Zusätzlich erforderliche Berechtigungen für Teamkonten (``basic_plan=false``)**:
+**Zusätzlich erforderliche Berechtigungen für Teamkonten (**\ ``basic_plan=false``\ **)**:
 
 - ``members.read`` - Lesen der Teammitgliederliste
 - Zugriffsberechtigungen für Teamdaten/Teamspaces (erforderlich für das Crawling von Dateien einzelner Mitglieder und Teamordnern)
 
 .. note::
    Im Teamkontomodus erfolgt der Zugriff auf einzelne Mitglieder und Teamordner als Teamadministrator.
-   Aktivieren Sie die oben genannten teambezogenen Berechtigungen im Tab "Permissions" und generieren Sie ein Token mit Teamadministrator-Rechten.
+   Aktivieren Sie die oben genannten teambezogenen Berechtigungen im Tab „Permissions“ und generieren Sie ein Token mit Teamadministrator-Rechten.
 
 3. Zugriffstoken generieren
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Im Tab "Settings":
+Im Tab „Settings“:
 
-1. Scrollen Sie zum Abschnitt "Generated access token"
-2. Klicken Sie auf die Schaltfläche "Generate"
+1. Scrollen Sie zum Abschnitt „Generated access token“
+2. Klicken Sie auf die Schaltfläche „Generate“
 3. Kopieren Sie das generierte Token (dieses Token wird nur einmal angezeigt)
 
 .. warning::
@@ -354,8 +354,8 @@ Skript:
     mimetype=paper.mimetype
     filetype=paper.filetype
 
-Crawlen mit Berechtigungen
---------------------------
+Crawling mit Berechtigungen
+---------------------------
 
 Parameter:
 
@@ -441,10 +441,10 @@ Keine Dateien abrufbar
 
 **Zu überprüfen**:
 
-1. Überprüfen Sie, ob der "Access type" der App korrekt ist:
+1. Überprüfen Sie, ob der „Access type“ der App korrekt ist:
 
-   - "Full Dropbox": Zugriff auf gesamte Dropbox
-   - "App folder": Zugriff nur auf bestimmten Ordner
+   - „Full Dropbox“: Zugriff auf gesamte Dropbox
+   - „App folder“: Zugriff nur auf bestimmten Ordner
 
 2. Überprüfen Sie, ob die erforderlichen Berechtigungen erteilt wurden:
 
@@ -466,7 +466,7 @@ API-Ratenbegrenzungsfehler
 3. Datenspeicher in mehrere aufteilen (z.B. nach Ordner) und die Ausführungszeiten versetzt planen
 
 .. note::
-   ``basic_plan`` ist ein Parameter zur Auswahl des Kontotyps (Team/Einzelkonto) und hat keinen Einfluss auf die Ratenbegrenzung. Setzen Sie ihn entsprechend Ihrem Konto korrekt.
+   ``basic_plan`` ist ein Parameter zur Auswahl des Kontotyps (Team/Einzelkonto) und hat keinen Einfluss auf die Ratenbegrenzung. Setzen Sie ihn passend zu Ihrem Konto.
 
 Paper-Dokumente werden nicht abgerufen
 --------------------------------------

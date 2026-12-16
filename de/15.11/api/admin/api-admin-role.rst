@@ -44,7 +44,7 @@ Endpunktliste
 Rollenliste abrufen
 ===================
 
-Request
+Anfrage
 -------
 
 ::
@@ -75,8 +75,8 @@ Parameter
      - Nein
      - Filtert anhand der exakten Übereinstimmung mit der angegebenen Rollen-ID
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -102,15 +102,15 @@ Response
 Rolle abrufen
 =============
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/role/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -128,7 +128,7 @@ Response
 Rolle erstellen
 ===============
 
-Request
+Anfrage
 -------
 
 ::
@@ -136,7 +136,7 @@ Request
     POST /api/admin/role/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -162,8 +162,8 @@ Feldbeschreibungen
      - Nein
      - Attribut-Map. Werte werden als Zeichenketten angegeben
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -178,7 +178,7 @@ Response
 Rolle aktualisieren
 ===================
 
-Request
+Anfrage
 -------
 
 ::
@@ -186,7 +186,7 @@ Request
     PUT /api/admin/role/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -220,8 +220,8 @@ Feldbeschreibungen
      - Ja
      - Versionsnummer für optimistisches Sperren. Geben Sie den Wert von ``version_no`` an, der beim Abrufen der Rolle ermittelt wurde
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -236,15 +236,15 @@ Response
 Rolle löschen
 =============
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/role/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -285,6 +285,6 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-user` - Benutzerverwaltung API
-- :doc:`api-admin-group` - Gruppenverwaltung API
+- :doc:`api-admin-user` - Benutzerverwaltungs-API
+- :doc:`api-admin-group` - Gruppenverwaltungs-API
 - :doc:`../../admin/role-guide` - Rollenverwaltungsanleitung

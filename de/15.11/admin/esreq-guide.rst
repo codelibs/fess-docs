@@ -16,10 +16,10 @@ Zum Senden einer Anfrage ist die Rolle ``admin`` (Administratoren) oder die Roll
 Bedienung
 =========
 
-Anforderung senden
-------------------
+Anfrage senden
+--------------
 
-Erstellen Sie die Anfrage, die Sie an OpenSearch senden möchten, als JSON-Datei, wählen Sie diese Datei als „Anforderungsdatei" aus und klicken Sie auf die Schaltfläche „Senden", um die Anfrage an OpenSearch zu senden.
+Erstellen Sie die Anfrage, die Sie an OpenSearch senden möchten, als JSON-Datei, wählen Sie diese Datei als „Anforderungsdatei“ aus und klicken Sie auf die Schaltfläche „Senden“, um die Anfrage an OpenSearch zu senden.
 Die Antwort wird als Datei heruntergeladen.
 
 Konfigurationsparameter

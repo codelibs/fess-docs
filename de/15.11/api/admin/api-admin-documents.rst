@@ -19,8 +19,8 @@ Basis-URL
 Authentifizierung
 =================
 
-Um diese API aufzurufen, ist eine Authentifizierung mit einem Access Token erforderlich, wie in :doc:`api-admin-overview` beschrieben.
-Der Token muss mit der Zugriffsberechtigung für die Admin API (standardmäßig ``Radmin-api``) ausgestattet sein.
+Um diese API aufzurufen, ist eine Authentifizierung mit einem Zugriffstoken erforderlich, wie in :doc:`api-admin-overview` beschrieben.
+Das Zugriffstoken muss mit der Zugriffsberechtigung für die Admin API (standardmäßig ``Radmin-api``) ausgestattet sein.
 Diese Berechtigung kann über den Konfigurationsschlüssel ``api.admin.access.permissions`` geändert werden.
 
 Endpunktliste
@@ -46,7 +46,7 @@ Dokumente gesammelt registrieren
 
 Registriert mehrere Dokumente gesammelt im Index.
 
-Request
+Anfrage
 -------
 
 ::
@@ -54,7 +54,7 @@ Request
     PUT /api/admin/documents/bulk
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -143,8 +143,8 @@ Ergänzende Hinweise
   ``index.admin.date.fields``, ``index.admin.long.fields`` usw.) validiert.
   Bei Typinkonsistenz wird ein Fehler zurückgegeben (``status`` = ``1``).
 
-Response
---------
+Antwort
+-------
 
 Die Antwort gibt das Verarbeitungsergebnis jedes registrierten Dokuments im Array ``items`` zurück.
 Erfolgreiche Einträge enthalten ``result`` und ``id``, fehlgeschlagene Einträge enthalten ``result`` und ``message``.
@@ -173,7 +173,7 @@ Bei ``items[].result`` wird ``CREATED`` für neu erstellte Dokumente und ``OK`` 
 vorhandene Dokumente gesetzt.
 
 Schlägt die Registrierung bei einem der Einträge fehl, wird ``status`` zu ``9`` (FAILED) und
-der betreffende Eintrag enthält ein ``message``-Feld (``result`` enthält dann einen Fehlerstatusname
+der betreffende Eintrag enthält ein ``message``-Feld (``result`` enthält dann einen Fehlerstatusnamen
 wie ``CONFLICT`` oder ``BAD_REQUEST``). Erfolgreiche Einträge geben weiterhin ihre ``id`` zurück.
 
 .. code-block:: json
@@ -202,8 +202,8 @@ wie ``CONFLICT`` oder ``BAD_REQUEST``). Erfolgreiche Einträge geben weiterhin i
    eine Fehlerantwort mit ``status`` = ``1`` (BAD_REQUEST) und ``message`` zurückgegeben.
    In diesem Fall wird kein ``items``-Array zurückgegeben.
 
-Response-Felder
-~~~~~~~~~~~~~~~
+Antwortfelder
+~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -246,5 +246,5 @@ Referenzinformationen
 
 - :doc:`api-admin-overview` - Admin API Übersicht
 - :doc:`api-admin-searchlist` - Dokumentsuche- und -verwaltungs-API
-- :doc:`api-admin-crawlinginfo` - Crawl-Informationen API
+- :doc:`api-admin-crawlinginfo` - Crawling-Informationen-API
 - :doc:`../../admin/searchlist-guide` - Suchlistenverwaltungsanleitung

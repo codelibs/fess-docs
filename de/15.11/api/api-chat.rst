@@ -21,7 +21,7 @@ Diese API stellt drei Endpunkte bereit:
    * - Endpunkt
      - Beschreibung
    * - ``POST /chat``
-     - Gebündelte (nicht-streaming) RAG-Chat-Vervollständigung.
+     - RAG-Chat-Vervollständigung als Gesamtantwort (ohne Streaming).
    * - ``POST /chat/stream``
      - Streaming-RAG-Chat-Vervollständigung (Server-Sent Events).
    * - ``DELETE /chat/sessions/{session_id}``
@@ -60,14 +60,14 @@ Informationen zum Abrufen des CSRF-Tokens sowie zu Authentifizierung und Sitzung
 Rate-Limiting
 =============
 
-Für ``POST /chat`` , ``POST /chat/stream`` und ``DELETE /chat/sessions/{session_id}`` gilt ein benutzerspezifisches Rate-Limit.
+Für ``POST /chat``, ``POST /chat/stream`` und ``DELETE /chat/sessions/{session_id}`` gilt ein benutzerspezifisches Rate-Limit.
 
 - Standardwert: 30 Anfragen pro Minute (pro Benutzer)
 - Konfigurationsschlüssel: ``api.chat.rate.limit.per.user.per.minute``
 - Bei einem Wert von ``0`` oder kleiner ist das Rate-Limit deaktiviert.
 
 Bei Überschreitung des Rate-Limits wird der Fehler ``rate_limited`` (HTTP 429) zurückgegeben. Der ``Retry-After``-Header ist auf den festen Wert ``60`` (Sekunden) gesetzt.
-Dieses Rate-Limit wird zwischen ``POST /chat`` , ``POST /chat/stream`` , ``DELETE /chat/sessions/{session_id}`` geteilt.
+Dieses Rate-Limit wird zwischen ``POST /chat``, ``POST /chat/stream`` und ``DELETE /chat/sessions/{session_id}`` geteilt.
 
 .. note::
 
@@ -129,7 +129,7 @@ Anfrage-Beispiel:
 .. code-block:: json
 
     {
-      "message": "Fessとは何ですか？",
+      "message": "Was ist Fess?",
       "session_id": "abc123def456",
       "fields": {
         "label": "news"
@@ -200,14 +200,14 @@ Antwort-Beispiel:
       "response": {
         "status": 0,
         "session_id": "abc123def456",
-        "content": "Fessは全文検索サーバーです。主な特徴として...",
+        "content": "Fess ist ein Volltextsuchserver. Zu den wichtigsten Merkmalen gehören...",
         "sources": [
           {
             "rank": 1,
-            "title": "Fessの概要",
+            "title": "Überblick über Fess",
             "url": "https://fess.codelibs.org/ja/overview.html",
             "doc_id": "abcdef0123456789",
-            "snippet": "Fessは...",
+            "snippet": "Fess ist...",
             "url_link": "https://fess.codelibs.org/ja/overview.html",
             "go_url": "/go/?docId=abcdef0123456789"
           }
@@ -229,7 +229,7 @@ HTTP-Statuscodes
    * - 400
      - Ungültige Anfrage (z. B. fehlendes ``message``-Feld, Überschreitung der maximalen Nachrichtenlänge, ``rag.chat.enabled=false``).
    * - 403
-     - Fehlender oder abgelaufener CSRF-Token.
+     - Fehlendes oder abgelaufenes CSRF-Token.
    * - 405
      - HTTP-Methode nicht erlaubt.
    * - 413
@@ -257,7 +257,7 @@ cURL-Beispiel
          -b cookies.txt \
          -H "Content-Type: application/json" \
          -H "X-Fess-CSRF-Token: <token>" \
-         -d '{"message":"Fessとは何ですか？","session_id":"abc123def456"}'
+         -d '{"message":"Was ist Fess?","session_id":"abc123def456"}'
 
 POST /chat/stream
 =================
@@ -304,20 +304,20 @@ SSE-Ereignisse
    * - ``done``
      - Stream-Ende (``{ session_id, html_content? }``).
    * - ``error``
-     - Terminaler Stream-Fehler mitten im Stream (``{ phase?, message, error_code }``). Das Feld ``message`` enthält denselben Wert wie ``error_code``. Clients sollten ``error_code`` zur Lokalisierung verwenden.
+     - Abschließender Fehler mitten im Stream (``{ phase?, message, error_code }``). Das Feld ``message`` enthält denselben Wert wie ``error_code``. Clients sollten ``error_code`` zur Lokalisierung verwenden.
 
 SSE-Stream-Beispiel:
 
 ::
 
     event: phase
-    data: {"phase":"search","status":"start","message":"Searching documents...","keywords":"Fess インストール"}
+    data: {"phase":"search","status":"start","message":"Searching documents...","keywords":"Fess Installation"}
 
     event: chunk
-    data: {"content":"Fessは"}
+    data: {"content":"Fess ist"}
 
     event: sources
-    data: {"sources":[{"rank":1,"title":"インストールガイド","url":"https://fess.codelibs.org/ja/install.html"}]}
+    data: {"sources":[{"rank":1,"title":"Installationsanleitung","url":"https://fess.codelibs.org/ja/install.html"}]}
 
     event: done
     data: {"session_id":"abc123def456"}
@@ -338,7 +338,7 @@ Wenn die Validierung vor dem Stream fehlschlägt, werden folgende Fehlercodes al
    * - 400
      - Ungültige Anfrage (z. B. fehlendes ``message``-Feld, ``rag.chat.enabled=false``).
    * - 403
-     - Fehlender oder abgelaufener CSRF-Token.
+     - Fehlendes oder abgelaufenes CSRF-Token.
    * - 405
      - HTTP-Methode nicht erlaubt.
    * - 413
@@ -364,7 +364,7 @@ cURL-Beispiel
          -H "X-Fess-CSRF-Token: <token>" \
          -H "Accept: text/event-stream" \
          --no-buffer \
-         -d '{"message":"Fessの特徴を教えてください"}'
+         -d '{"message":"Erzählen Sie mir etwas über die Funktionen von Fess"}'
 
 DELETE /chat/sessions/{session_id}
 ===================================
@@ -442,7 +442,7 @@ HTTP-Statuscodes
    * - 400
      - Ungültige Anfrage (z. B. ``session_id`` entspricht nicht dem Muster ``^[A-Za-z0-9._-]+$`` oder der Längenbegrenzung von 1–100 Zeichen, oder ``rag.chat.enabled=false``).
    * - 403
-     - Fehlender oder abgelaufener CSRF-Token.
+     - Fehlendes oder abgelaufenes CSRF-Token.
    * - 404
      - Keine übereinstimmende aktive Sitzung gefunden.
    * - 405

@@ -6,7 +6,7 @@ Anforderungsheader
 =========
 
 Hier wird die Konfiguration von Anforderungsheadern erläutert.
-Die Anforderungsheader-Funktion fügt Anforderungsheaderinformationen zu Anforderungen hinzu, die beim Crawlen von Dokumenten gestellt werden.
+Die Anforderungsheader-Funktion fügt Anforderungsheaderinformationen zu Anforderungen hinzu, die beim Crawling von Dokumenten gestellt werden.
 Dies kann beispielsweise verwendet werden, wenn ein Authentifizierungssystem Headerinformationen überprüft und bei bestimmten Werten eine automatische Anmeldung durchführt.
 
 Verwaltung
@@ -24,7 +24,7 @@ Klicken Sie auf den Konfigurationsnamen, um ihn zu bearbeiten.
 Konfiguration erstellen
 -----------------------
 
-Um die Anforderungsheader-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen".
+Um die Anforderungsheader-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 
@@ -50,8 +50,8 @@ Der Anforderungsheader wird nur zu den ausgewählten Crawl-Konfigurationen hinzu
 Konfiguration löschen
 ---------------------
 
-Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen". Es wird ein Bestätigungsdialog angezeigt.
-Klicken Sie auf die Schaltfläche „Löschen", um die Konfiguration zu löschen.
+Klicken Sie auf den Konfigurationsnamen auf der Übersichtsseite und dann auf die Schaltfläche „Löschen“. Es wird ein Bestätigungsdialog angezeigt.
+Klicken Sie auf die Schaltfläche „Löschen“, um die Konfiguration zu löschen.
 
 .. |image0| image:: ../../../resources/images/de/15.11/admin/reqheader-1.png
 .. |image1| image:: ../../../resources/images/de/15.11/admin/reqheader-2.png

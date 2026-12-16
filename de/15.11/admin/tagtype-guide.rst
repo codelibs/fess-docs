@@ -101,9 +101,9 @@ Name hinter ``=`` in der Einstellung „Virtueller Host“ in :doc:`general-guid
 verborgen bleibt. Ein von einem Benutzer erstelltes Tag erhält den virtuellen Host, über den der
 Benutzer zugegriffen hat. Auf einem über einen virtuellen Host aufgerufenen Suchbildschirm sind nur
 die Tags sichtbar, die hier diesen virtuellen Hostnamen haben. Ein Zugriff, der keinem virtuellen
-Host entspricht, sieht die Tags unabhängig von diesem Feld. Beim erneuten Crawlen, beim Ausführen des
+Host entspricht, sieht die Tags unabhängig von diesem Feld. Beim erneuten Crawling, beim Ausführen des
 Jobs ``tag_updater`` und beim Hinzufügen eines Tags zu einem Dokument wird ein Tag mit virtuellem Host
-nur an die Dokumente der Crawl-Einstellungen vergeben, die diesen virtuellen Host haben. Weitere
+nur an die Dokumente der Crawl-Konfigurationen vergeben, die diesen virtuellen Host haben. Weitere
 Informationen finden Sie unter
 :doc:`Virtueller Host im Konfigurationshandbuch <../config/security-virtual-host>`.
 
@@ -162,7 +162,7 @@ Hinweise für den Betrieb
   ``user.tag.enabled=false`` gilt, erreichen Tag-Änderungen die Dokumente nicht, und ein erneuter
   Crawl löscht ihr Feld ``tag``. Auch nach einer Wiederherstellung aus einer Sicherung müssen die
   Tags der Dokumente neu aufgebaut werden. Und wenn die Warteschlange ``user.tag.queue.max.size``
-  (Standard: 10000) überschreitet, werden die überzähligen Änderungen mit einem WARN-Log verworfen.
+  (Standard: 10000) überschreitet, werden die überzähligen Änderungen mit einem WARN-Protokolleintrag verworfen.
   In jedem dieser Fälle baut ``tag_updater`` die Tags der Dokumente neu auf.
 - **Führen Sie Tag Updater aus, nachdem Sie den virtuellen Host eines Tags geändert haben.** Bereits
   indexierte Dokumente behalten die alten ``tag``-Werte, bis Sie den Job ``tag_updater`` ausführen

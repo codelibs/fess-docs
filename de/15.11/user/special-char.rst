@@ -8,9 +8,9 @@ Die folgenden Zeichen haben in der Syntax der Suchanfrage eine besondere Bedeutu
 
     + - && || ! ( ) { } [ ] ^ " ~ * ? : \ /
 
-Diese Zeichen werden verwendet, um Suchfunktionen wie erforderliche/ausgeschlossene Begriffe (``+`` ``-``), boolesche Operatoren (``&&`` ``||`` ``!``), Gruppierung (``( )``), Bereichssuche (``[ ]`` ``{ }``), Boost-Suche (``^``), Phrasensuche (``"``), unscharfe Suche und Näherungssuche (``~``), Platzhaltersuche (``*`` ``?``) und Feldsuche (``:``) aufzurufen.
+Diese Zeichen werden verwendet, um Suchfunktionen wie erforderliche/ausgeschlossene Begriffe (``+`` ``-``), boolesche Operatoren (``&&`` ``||`` ``!``), Gruppierung (``( )``), Bereichssuche (``[ ]`` ``{ }``), Boost-Suche (``^``), Phrasensuche (``"``), unscharfe Suche und Näherungssuche (``~``), Wildcard-Suche (``*`` ``?``) und Feldsuche (``:``) aufzurufen.
 
-Wird beispielsweise ein in einer URL oder einem Dateipfad enthaltenes „/" oder „:" oder ein in Programmcode enthaltenes „+" oder „-" unmaskiert als Suchbegriff verwendet, kann dies zu einem unerwarteten Suchergebnis führen.
+Wird beispielsweise ein in einer URL oder einem Dateipfad enthaltenes „/“ oder „:“ oder ein in Programmcode enthaltenes „+“ oder „-“ unmaskiert als Suchbegriff verwendet, kann dies zu einem unerwarteten Suchergebnis führen. Wie Sie dies vermeiden, wird im Folgenden beschrieben.
 
 Liste der Sonderzeichen und ihre Bedeutung
 --------------------------------------------
@@ -40,7 +40,7 @@ Liste der Sonderzeichen und ihre Bedeutung
      - Boost-Suche (Gewichtung)
      - :doc:`search-boost`
    * - ``"``
-     - Phrasensuche (behandelt den eingeschlossenen Text als zusammenhängendes Wort; kann auch anstelle einer Maskierung verwendet werden)
+     - Phrasensuche (behandelt den eingeschlossenen Text als zusammenhängende Wortgruppe; kann auch anstelle einer Maskierung verwendet werden)
      - :doc:`advanced-search`
    * - ``~``
      - Unscharfe Suche (nach einem Wort) / Näherungssuche (nach einer Phrase)
@@ -64,14 +64,14 @@ Verwendung
 Um ein Sonderzeichen als literales Suchzeichen zu behandeln, verwenden Sie eine der folgenden Methoden.
 
 * Setzen Sie ``\`` unmittelbar vor das zu maskierende Zeichen. Das darauffolgende einzelne Zeichen wird als normales Zeichen behandelt und nicht als Syntax der Suchanfrage interpretiert.
-* Schließen Sie den Suchbegriff in ``"`` ein. Die eingeschlossene Zeichenfolge wird als Phrasensuche behandelt, und die darin enthaltenen Sonderzeichen werden nicht als Syntax der Suchanfrage interpretiert. Beachten Sie jedoch, dass dadurch Funktionen wie die Platzhaltersuche (``*`` ``?``) nicht verfügbar sind, da es sich um eine Phrasensuche handelt.
+* Schließen Sie den Suchbegriff in ``"`` ein. Die eingeschlossene Zeichenfolge wird als Phrasensuche behandelt, und die darin enthaltenen Sonderzeichen werden nicht als Syntax der Suchanfrage interpretiert. Beachten Sie jedoch, dass dadurch Funktionen wie die Wildcard-Suche (``*`` ``?``) nicht verfügbar sind, da es sich um eine Phrasensuche handelt.
 
 ::
 
     aaa\/bbb
     "aaa/bbb"
 
-Möchten Sie beispielsweise „C++" als Suchbegriff verwenden, maskieren Sie es wie folgt:
+Möchten Sie beispielsweise „C++“ als Suchbegriff verwenden, maskieren Sie es wie folgt:
 
 ::
 
@@ -79,7 +79,7 @@ Möchten Sie beispielsweise „C++" als Suchbegriff verwenden, maskieren Sie es 
     "C++"
 
 Siehe auch
------------
+==========
 
 - :doc:`search-field`
 - :doc:`search-wildcard`

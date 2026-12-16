@@ -11,9 +11,9 @@ Durch die Verwendung der Windows-integrierten Authentifizierung können Benutzer
 .. note::
    Die Unterstützung für die Windows-integrierte Authentifizierung kommt aus dem Plugin
    ``fess-sso-spnego``, das nicht Teil der Distribution ist. Installieren Sie es über die Seite
-   **System > Plugin** in der Administrationsoberfläche oder mit
+   „System > Plugin“ in der Verwaltungsoberfläche oder mit
    ``bin/fess-setup install plugin fess-sso-spnego``.
-   Bis dahin wird eine Anfrage an ``/sso/`` mit ``sso.type=spnego`` nur zur Anmeldeseite
+   Bis zur Installation wird eine Anfrage an ``/sso/`` mit ``sso.type=spnego`` nur zur Anmeldeseite
    zurückgeleitet.
 
 Wie die Windows-integrierte Authentifizierung funktioniert
@@ -21,13 +21,13 @@ Wie die Windows-integrierte Authentifizierung funktioniert
 
 Bei der Windows-integrierten Authentifizierung verwendet |Fess| das SPNEGO-Protokoll (Simple and Protected GSSAPI Negotiation Mechanism) für die Kerberos-Authentifizierung.
 
-1. Benutzer meldet sich an der Windows-Domäne an
-2. Benutzer greift auf |Fess| zu
-3. |Fess| sendet eine SPNEGO-Herausforderung
-4. Browser erhält ein Kerberos-Ticket und sendet es an den Server
+1. Der Benutzer meldet sich an der Windows-Domäne an
+2. Der Benutzer greift auf |Fess| zu
+3. |Fess| sendet eine SPNEGO-Challenge
+4. Der Browser erhält ein Kerberos-Ticket und sendet es an den Server
 5. |Fess| validiert das Ticket und ruft den Benutzernamen ab
 6. Gruppeninformationen des Benutzers werden über LDAP abgerufen
-7. Benutzer ist angemeldet und Gruppeninformationen werden auf die rollenbasierte Suche angewendet
+7. Der Benutzer ist angemeldet und Gruppeninformationen werden auf die rollenbasierte Suche angewendet
 
 Informationen zur Integration mit der rollenbasierten Suche finden Sie unter :doc:`security-role`.
 
@@ -122,7 +122,7 @@ Erstellen Sie ``app/WEB-INF/classes/krb5.conf`` mit der Kerberos-Konfiguration.
    ``aes256-cts-hmac-sha384-192`` und ``aes128-cts-hmac-sha256-128`` sind die von Windows Server 2025
    unterstützten AES-SHA2-Typen (RFC 8009).
    Ein Dienstkonto, das nur einen RC4-Schlüssel besitzt, kann nicht für die Kerberos-Authentifizierung
-   verwendet werden. Setzen Sie sein Kennwort zurück, damit AES-Schlüssel erzeugt werden.
+   verwendet werden. Setzen Sie sein Passwort zurück, damit AES-Schlüssel erzeugt werden.
 
 Login-Konfigurationsdatei
 -------------------------
@@ -173,7 +173,7 @@ Fügen Sie die folgenden Einstellungen zu ``app/WEB-INF/conf/system.properties``
 .. note::
    Bleiben ``spnego.preauth.username`` und ``spnego.preauth.password`` beide leer, verwendet das
    Server-Login-Modul eine Keytab-Datei.
-   Wenn Sie das Kennwort des AD-Dienstkontos nicht in einer |Fess|-Konfigurationsdatei speichern
+   Wenn Sie das Passwort des AD-Dienstkontos nicht in einer |Fess|-Konfigurationsdatei speichern
    möchten, erstellen Sie eine Keytab-Datei und konfigurieren Sie ``spnego-server`` in
    ``auth_login.conf`` wie folgt.
 
@@ -225,7 +225,7 @@ Die folgenden Einstellungen können bei Bedarf hinzugefügt werden.
      - Zusätzlich zur Server-Realm akzeptierte Kerberos-Realms (kommagetrennt)
      - (Keine)
    * - ``spnego.logger.level``
-     - Interner Protokollierungsgrad der SPNEGO-Bibliothek (``1`` =FINEST, ``2`` =FINER, ``3`` =FINE, ``4`` =CONFIG, ``6`` =WARNING, ``7`` =SEVERE; alle anderen Werte einschließlich ``0`` und ``5`` werden als INFO behandelt)
+     - Interne Protokollebene der SPNEGO-Bibliothek (``1`` =FINEST, ``2`` =FINER, ``3`` =FINE, ``4`` =CONFIG, ``6`` =WARNING, ``7`` =SEVERE; alle anderen Werte einschließlich ``0`` und ``5`` werden als INFO behandelt)
      - (Automatisch)
 
 .. warning::
@@ -275,20 +275,20 @@ Die folgenden Einstellungen können bei Bedarf hinzugefügt werden.
    Wird diese Bedingung nicht erfüllt, tritt bei der SPNEGO-Initialisierung ein Fehler auf.
 
 .. note::
-   ``spnego.logger.level`` steuert den Protokollierungsgrad des internen Loggers der SPNEGO-Bibliothek (``java.util.logging``-Logger mit dem Namen ``Spnego``).
-   Wenn nicht gesetzt, wird er automatisch entsprechend dem Protokollierungsgrad von |Fess| bestimmt.
+   ``spnego.logger.level`` steuert die Protokollebene des internen Loggers der SPNEGO-Bibliothek (``java.util.logging``-Logger mit dem Namen ``Spnego``).
+   Wenn nicht gesetzt, wird sie automatisch entsprechend der Protokollebene von |Fess| bestimmt.
 
 .. note::
    Ein ``spnego.*``-Schlüssel, den ``system.properties`` nicht enthält, wird auch aus der Option ``-Dfess.system.<key>``
    und aus der Umgebungsvariable ``FESS_SYSTEM_<KEY>`` gelesen (``spnego.preauth.password`` ist
-   ``FESS_SYSTEM_SPNEGO_PREAUTH_PASSWORD``). Geben Sie ein Kennwort über die Variable an: Eine Option ist in der
+   ``FESS_SYSTEM_SPNEGO_PREAUTH_PASSWORD``). Geben Sie ein Passwort über die Variable an: Eine Option ist in der
    Prozessliste sichtbar. Ein in ``system.properties`` gespeicherter Wert hat Vorrang.
 
 .. note::
    Eine Basic-Anmeldung wird mit einem Service-Ticket für den Principal des Servers bestätigt: In Active Directory
    benötigt das Konto dieses Principals einen Dienstprinzipalnamen, und ein Benutzer aus einer anderen Realm benötigt
    eine Vertrauensstellung, die zur Realm des Servers führt. Eine aus diesem Grund abgelehnte Anmeldung wird wie ein
-   falsches Kennwort mit 401 beantwortet, und der Grund wird in ``logs/server_0.log`` (ZIP-Distribution) als
+   falsches Passwort mit 401 beantwortet, und der Grund wird in ``logs/server_0.log`` (ZIP-Distribution) als
    ``Basic Auth refused: ...`` protokolliert.
 
 Begrenzung fehlgeschlagener Basic-Authentifizierung
@@ -317,7 +317,7 @@ LDAP-Konfiguration
 ==================
 
 Die LDAP-Konfiguration ist erforderlich, um Gruppeninformationen für Benutzer abzurufen, die über Windows-integrierte Authentifizierung authentifiziert werden.
-Konfigurieren Sie LDAP-Einstellungen im |Fess|-Administrationsbereich unter "System" -> "Allgemein".
+Konfigurieren Sie LDAP-Einstellungen in der |Fess|-Verwaltungsoberfläche unter „System“ → „Allgemein“.
 
 .. list-table::
    :header-rows: 1
@@ -344,9 +344,9 @@ Konfigurieren Sie LDAP-Einstellungen im |Fess|-Administrationsbereich unter "Sys
    |Fess| liest das Attribut ``memberOf`` des Benutzers nur eine Ebene tief, sodass verschachtelte
    Gruppen (eine Gruppe als Mitglied einer anderen Gruppe) standardmäßig nicht aufgelöst werden.
    Um verschachtelte AD-Gruppen abzubilden, setzen Sie unter „System“ → „Allgemein“ in der
-   Administrationsoberfläche den Gruppenfilter (``ldap.group.filter``) auf
+   Verwaltungsoberfläche den Gruppenfilter (``ldap.group.filter``) auf
    ``(member:1.2.840.113556.1.4.1941:=%s)``. Die Auflösung läuft nach der Anmeldung asynchron,
-   daher enthält der Anmeldeeintrag im Audit-Log nur die zuvor aufgelösten Gruppen.
+   daher enthält der Anmeldeeintrag im Audit-Protokoll nur die zuvor aufgelösten Gruppen.
 
 Browser-Einstellungen
 =====================
@@ -357,12 +357,12 @@ Internet Explorer / Microsoft Edge
 ----------------------------------
 
 1. Internetoptionen öffnen
-2. Registerkarte "Sicherheit" auswählen
-3. Auf "Sites" für die Zone "Lokales Intranet" klicken
-4. Auf "Erweitert" klicken und die Fess-URL hinzufügen
-5. Auf "Stufe anpassen" für die Zone "Lokales Intranet" klicken
-6. Unter "Benutzerauthentifizierung" -> "Anmeldung" die Option "Automatische Anmeldung nur in der Intranetzone" auswählen
-7. Auf der Registerkarte "Erweitert" die Option "Integrierte Windows-Authentifizierung aktivieren" aktivieren
+2. Registerkarte „Sicherheit“ auswählen
+3. Auf „Sites“ für die Zone „Lokales Intranet“ klicken
+4. Auf „Erweitert“ klicken und die Fess-URL hinzufügen
+5. Auf „Stufe anpassen“ für die Zone „Lokales Intranet“ klicken
+6. Unter „Benutzerauthentifizierung“ → „Anmeldung“ die Option „Automatische Anmeldung nur in der Intranetzone“ auswählen
+7. Auf der Registerkarte „Erweitert“ die Option „Integrierte Windows-Authentifizierung aktivieren“ aktivieren
 
 Google Chrome
 -------------
@@ -383,7 +383,7 @@ Konfigurationsbeispiele
 Minimale Konfiguration (zum Testen)
 ------------------------------------
 
-Das Folgende ist ein minimales Konfigurationsbeispiel für eine Testumgebung.
+Nachfolgend finden Sie ein minimales Konfigurationsbeispiel für eine Testumgebung.
 
 ``app/WEB-INF/conf/system.properties``:
 
@@ -433,7 +433,7 @@ Das Folgende ist ein minimales Konfigurationsbeispiel für eine Testumgebung.
 Empfohlene Konfiguration (für Produktion)
 ------------------------------------------
 
-Das Folgende ist ein empfohlenes Konfigurationsbeispiel für Produktionsumgebungen.
+Nachfolgend finden Sie ein empfohlenes Konfigurationsbeispiel für Produktionsumgebungen.
 
 ``app/WEB-INF/conf/system.properties``:
 
@@ -467,8 +467,8 @@ Häufige Probleme und Lösungen
 Authentifizierungsdialog erscheint
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- Überprüfen Sie, ob der Fess-Server in den Browser-Einstellungen zur Zone "Lokales Intranet" hinzugefügt wurde
-- Überprüfen Sie, ob "Integrierte Windows-Authentifizierung aktivieren" aktiviert ist
+- Überprüfen Sie, ob der Fess-Server in den Browser-Einstellungen zur Zone „Lokales Intranet“ hinzugefügt wurde
+- Überprüfen Sie, ob „Integrierte Windows-Authentifizierung aktivieren“ aktiviert ist
 - Überprüfen Sie, ob der SPN korrekt registriert ist (``setspn -L <Benutzername>``)
 
 Authentifizierungsfehler treten auf
@@ -497,13 +497,13 @@ Erhöhen Sie das Limit in ``tomcat_config.properties``.
 
     tomcat.maxHttpHeaderSize=65536
 
-Nach Änderung des Dienstkonto-Kennworts schlägt die Authentifizierung fehl
+Nach Änderung des Dienstkonto-Passworts schlägt die Authentifizierung fehl
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Die Server-Anmeldeinformationen werden bei der ersten Anmeldung ermittelt und, solange sich keine
 ``spnego.*``-Einstellung ändert, für die Laufzeit des Prozesses zwischengespeichert.
-Starten Sie |Fess| neu, nachdem Sie das Kennwort des Dienstkontos in AD geändert oder die
-Keytab-Datei ersetzt haben. Eine Änderung einer ``spnego.*``-Einstellung erfordert dagegen keinen Neustart, egal ob sie auf der Administrationsseite gespeichert oder durch Bearbeiten von ``system.properties`` vorgenommen wird.
+Starten Sie |Fess| neu, nachdem Sie das Passwort des Dienstkontos in AD geändert oder die
+Keytab-Datei ersetzt haben. Eine Änderung einer ``spnego.*``-Einstellung erfordert dagegen keinen Neustart, egal ob sie auf der Verwaltungsseite gespeichert oder durch Bearbeiten von ``system.properties`` vorgenommen wird.
 |Fess| vergleicht die Einstellungen bei jeder Anmeldung und baut SPNEGO nach einer Änderung bei der nächsten Anmeldung mit den neuen Werten neu auf.
 Ein Handshake, der während des Neuaufbaus läuft, kann einmal fehlschlagen; der Browser versucht es dann erneut.
 Verglichen werden nur die Einstellungen. Wenn Sie eine Keytab-Datei ersetzen oder nur den Inhalt von ``krb5.conf`` oder der Anmeldekonfigurationsdatei bearbeiten, ohne eine Einstellung zu ändern, ist daher weiterhin ein Neustart erforderlich, wie oben beschrieben.

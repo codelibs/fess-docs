@@ -15,9 +15,9 @@ verwendet), und Skripte werden als ECMAScript 6 ausgeführt. Der Bezeichner laut
 Wie Skripte ausgewertet werden
 ================================
 
-Die Skript-Engine von |Fess| versucht zunächst, den Skripttext als einzelnen „Ausdruck"
+Die Skript-Engine von |Fess| versucht zunächst, den Skripttext als einzelnen „Ausdruck“
 zu kompilieren. Nur wenn dies syntaktisch fehlschlägt, wird der Text erneut als Block von
-„Anweisungen" kompiliert.
+„Anweisungen“ kompiliert.
 
 Deshalb funktioniert sowohl ein einfacher Ausdruck, der lediglich einen Wert zurückgibt:
 
@@ -70,7 +70,7 @@ und Kontrollstrukturen verwenden.
    Anweisung der Rückgabewert des Skripts ist. In JavaScript gibt es diese Regel nicht.
 
    Dies ist der einzige Unterschied bei der Migration, der weder einen Fehler noch eine
-   Logzeile erzeugt und dessen einziges Symptom ein still leer bleibendes Feld ist: Ein
+   Protokollzeile erzeugt und dessen einziges Symptom ein still leer bleibendes Feld ist: Ein
    Datenspeicher-Mapping, dessen Skript ``null`` zurückgibt, setzt dieses Feld schlicht nicht.
    Schreiben Sie jede ``Feldname=Ausdruck``-Zeile eines Datenspeichers als reinen Ausdruck ohne
    abschließendes Semikolon, und geben Sie jedem Skript einer geplanten Aufgabe ein explizites
@@ -84,7 +84,7 @@ verwendet werden, auch in einer ``Feldname=Ausdruck``-Zeile eines Datenspeichers
 Deklarationen ( ``let`` / ``const`` ), ``if``-Blöcke und Schleifen sind **Anweisungen**: Sie
 können nur dort verwendet werden, wo das gesamte Skript ausgewertet wird, etwa in einer
 geplanten Aufgabe, und das Skript muss ein explizites ``return`` enthalten, um einen Wert zu
-liefern. Siehe „Wie Skripte ausgewertet werden" oben.
+liefern. Siehe „Wie Skripte ausgewertet werden“ oben.
 
 Variablendeklaration
 --------------------
@@ -96,7 +96,7 @@ Variablendeklaration
     let count = 100;
 
     // const (nicht neu zuweisbare Konstante)
-    const title = "Dokumenttitel";
+    const title = "Document Title";
     const pageNum = 1;
 
 Zeichenkettenoperationen
@@ -110,19 +110,19 @@ Zeichenkettenoperationen
 
     // Mehrzeilige Zeichenketten (Template-Literal)
     const content = `
-    Dies ist eine
-    mehrzeilige Zeichenkette
+    This is a
+    multi-line string
     `;
 
     // Ersetzung (mit regulärem Ausdruck; ECMAScript 6 kennt kein String#replaceAll)
-    title.replace(/alt/g, "neu")
+    title.replace(/old/g, "new")
     title.replace(/\s+/g, " ")  // Aufeinanderfolgende Leerzeichen zusammenfassen
 
     // Teilen und Verbinden
     const tags = "tag1,tag2,tag3".split(",");
     const joined = tags.join(", ");
 
-    // Gross-/Kleinschreibung ändern
+    // Groß-/Kleinschreibung ändern
     title.toUpperCase()
     title.toLowerCase()
 
@@ -272,9 +272,9 @@ Die in Skripten verfügbaren Objekte variieren je nach Ausführungskontext.
      - ``executor``
      - Job-Ausführungssteuerung ( ``JobExecutor`` ). Erforderlich für die Unterstützung des Jobstopps
    * - Datenspeicher
-     - (Connector-spezifisch)
+     - (Konnektor-spezifisch)
      - Von jedem Datenspeicher bereitgestellte Datensatzvariablen. Der Variablenname hängt vom Konnektor ab
-   * - Pfad-Mapping
+   * - Pfadzuordnung
      - ``url`` , ``matcher``
      - Die zu konvertierende URL-Zeichenkette und das Ergebnis des Regulärausdruck-Abgleichs ( ``Matcher`` ). Verfügbar, wenn die Ersetzung mit dem Namen einer registrierten Engine vorangestellt ist, z. B. ``javascript:`` (Aliase ``js:``, ``sai:``)
    * - Dokument-Boost
@@ -290,8 +290,8 @@ Durch Übergabe von ``executor`` an die ``execute()``-Methode des Jobs wird die 
 
 .. note::
    Ein geplantes Aufgaben-Skript wird als vollständiges Skript in einem einzigen Durchlauf ausgewertet.
-   Die Skript-Engine versucht zunächst, es als Ausdruck zu kompilieren, und interpretiert es nur bei einem Fehlschlag als Block von Anweisungen neu. Daher können mehrzeilige Anweisungen, ``let`` / ``const``-Deklarationen, Kontrollstrukturen und eine ``return``-Anweisung auf oberster Ebene verwendet werden (Details siehe „Wie Skripte ausgewertet werden" oben).
-   Die nachfolgenden Beispiele unter „Java-Klassen verwenden", „Zugriff auf Fess-Komponenten", „Fehlerbehandlung" und „Debugging und Protokollausgabe" setzen ebenfalls diesen vollständigen Skript-Kontext voraus.
+   Die Skript-Engine versucht zunächst, es als Ausdruck zu kompilieren, und interpretiert es nur bei einem Fehlschlag als Block von Anweisungen neu. Daher können mehrzeilige Anweisungen, ``let`` / ``const``-Deklarationen, Kontrollstrukturen und eine ``return``-Anweisung auf oberster Ebene verwendet werden (Details siehe „Wie Skripte ausgewertet werden“ oben).
+   Die nachfolgenden Beispiele unter „Java-Klassen verwenden“, „Zugriff auf Fess-Komponenten“, „Fehlerbehandlung“ und „Debugging und Protokollausgabe“ setzen ebenfalls diesen vollständigen Skript-Kontext voraus.
 
 Crawl-Aufgabe ausführen
 -------------------------
@@ -357,7 +357,7 @@ Dateioperationen
 ::
 
     const content = new java.lang.String(
-        java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("/pfad/zur/datei.txt")));
+        java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("/path/to/file.txt")));
 
 HTTP-Kommunikation
 --------------------

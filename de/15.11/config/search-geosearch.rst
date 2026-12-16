@@ -2,7 +2,6 @@
 Standortsuche
 =============
 
-=========
 Übersicht
 =========
 
@@ -13,7 +12,6 @@ oder Suchsysteme in Verbindung mit Kartendiensten wie Google Maps aufbauen.
 Intern wird die geo-distance-Abfrage von OpenSearch verwendet, um Dokumente zu filtern,
 die innerhalb einer angegebenen Entfernung vom angegebenen Mittelpunkt liegen.
 
-===============
 Anwendungsfälle
 ===============
 
@@ -24,7 +22,6 @@ Standortsuche kann für folgende Zwecke genutzt werden:
 - Veranstaltungssuche: Suche nach Veranstaltungsinformationen in der Umgebung eines bestimmten Ortes
 - Einrichtungssuche: Suche nach Sehenswürdigkeiten oder öffentlichen Einrichtungen in der Nähe
 
-=============
 Konfiguration
 =============
 
@@ -84,7 +81,7 @@ Ein Präfix wie ``data.`` wird nicht vorangestellt.
 Hinzufügen von Standortinformationen per Skript
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Sie können Standortinformationen auch dynamisch zu Dokumenten hinzufügen, indem Sie die Skriptfunktion der Crawl-Konfiguration verwenden (standardmäßig JavaScript; Groovy kann ebenfalls ausgewählt werden).
+Sie können Standortinformationen auch dynamisch zu Dokumenten hinzufügen, indem Sie die Skriptfunktion der Crawling-Konfiguration verwenden (standardmäßig JavaScript; Groovy kann ebenfalls ausgewählt werden).
 Weisen Sie den Wert direkt dem Feldnamen zu.
 
 ::
@@ -97,10 +94,10 @@ Weitere Details zu Skripten finden Sie unter :doc:`scripting-overview`.
 Konfiguration bei der Suche
 ----------------------------
 
-Für die Standortsuche geben Sie Mittelpunkt und Suchradius über Request-Parameter an.
+Für die Standortsuche geben Sie Mittelpunkt und Suchradius über Anfrageparameter an.
 
-Request-Parameter
-~~~~~~~~~~~~~~~~~
+Anfrageparameter
+~~~~~~~~~~~~~~~~
 
 Der Parametername für die Standortsuche hat das Format ``geo.<Feldname>.point`` und ``geo.<Feldname>.distance``.
 Für ``<Feldname>`` wird der in ``query.geo.fields`` konfigurierte Feldname eingesetzt
@@ -123,7 +120,7 @@ Für ``<Feldname>`` wird der in ``query.geo.fields`` konfigurierte Feldname eing
    bei ungültigem Format tritt ein Fehler auf.
 
 .. note::
-   Die Standortsuche arbeitet als Einschränkung der Suchanfrage ``q``. Ist ``q`` leer, wird die Suche selbst nicht ausgeführt
+   Die Standortsuche arbeitet als Einschränkung des Suchbegriffs ``q``. Ist ``q`` leer, wird die Suche selbst nicht ausgeführt
    und das Ergebnis enthält 0 Treffer. Geben Sie bei Anfragen für die Standortsuche daher einen Suchbegriff an.
 
 .. note::
@@ -154,9 +151,8 @@ Die Ergebnisse werden wie gewohnt nach Relevanz (oder der mit dem ``sort``-Param
 
 .. note::
    |Fess| unterstützt keine Sortierung nach Entfernung (Sortierung nach Nähe).
-   Wenn Sie Ergebnisse nach Entfernung sortiert anzeigen möchten, verwenden Sie die im Response enthaltenen Koordinaten und sortieren Sie clientseitig.
+   Wenn Sie Ergebnisse nach Entfernung sortiert anzeigen möchten, verwenden Sie die in der Antwort enthaltenen Koordinaten und sortieren Sie clientseitig.
 
-=============
 Suchbeispiele
 =============
 
@@ -182,7 +178,7 @@ Verwendung in der API
 ---------------------
 
 Die Standortsuche kann auch über die JSON-Suche-API v2 ( ``/api/v2/search`` ) verwendet werden.
-Geben Sie ``geo.location.point`` und ``geo.location.distance`` als Request-Parameter an.
+Geben Sie ``geo.location.point`` und ``geo.location.distance`` als Anfrageparameter an.
 
 ::
 
@@ -203,7 +199,6 @@ und :doc:`../api/api-overview`.
        query.additional.response.fields=location
        query.additional.api.response.fields=location
 
-=======================
 Anpassung von Feldnamen
 =======================
 
@@ -224,12 +219,11 @@ Zur Angabe mehrerer Feldnamen trennen Sie diese durch Kommas.
     query.geo.fields=location,geo_point,coordinates
 
 .. note::
-   - Der Name des Request-Parameters richtet sich nach dem konfigurierten Feldnamen. Bei der Einstellung
+   - Der Name des Anfrageparameters richtet sich nach dem konfigurierten Feldnamen. Bei der Einstellung
      ``query.geo.fields=coordinates`` werden beispielsweise ``geo.coordinates.point`` und
      ``geo.coordinates.distance`` verwendet.
    - Jedes hier angegebene Feld muss im Index-Mapping als ``geo_point``-Typ definiert sein.
 
-=========================
 Implementierungsbeispiele
 =========================
 
@@ -288,14 +282,13 @@ Beispiel für die Anzeige von Suchergebnissen als Marker auf Google Maps:
             });
         });
 
-====================
 Leistungsoptimierung
 ====================
 
 Überprüfung der Indexeinstellungen
 ------------------------------------
 
-Das Standortfeld ist in der Installationsumgebung unter
+Das Standortfeld ist im Installationsverzeichnis unter
 ``app/WEB-INF/classes/fess_indices/fess/doc.json`` als ``geo_point``-Typ definiert.
 
 ::
@@ -314,7 +307,6 @@ Ein größerer Suchradius erhöht die Anzahl der übereinstimmenden Dokumente, w
 - Legen Sie je nach Verwendungszweck einen angemessenen Suchradius fest.
 - Wenn viele Ergebnisse für die Kartenanzeige verarbeitet werden, begrenzen Sie die Anzahl der abgerufenen Einträge durch Anpassen der Seitengröße (``num``-Parameter).
 
-==============
 Fehlerbehebung
 ==============
 
@@ -348,7 +340,6 @@ Standortinformationen werden nicht korrekt gespeichert
 2. Überprüfen Sie, ob Breiten-/Längengrad aus der Datenquelle korrekt abgerufen werden.
 3. Wenn Standortinformationen per Skript gesetzt werden, überprüfen Sie, ob das Zeichenfolgenformat ``Breitengrad,Längengrad`` korrekt ist.
 
-=====================
 Referenzinformationen
 =====================
 

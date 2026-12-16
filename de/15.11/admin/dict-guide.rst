@@ -14,15 +14,15 @@ Fehlerhafte Wörterbuchänderungen können dazu führen, dass auf den Index nich
 
    Ist ``search_engine.type`` auf ``vanilla`` oder ``aws`` gesetzt (das OpenSearch hat also keine CodeLibs-Plugins), steht die Wörterbuchverwaltung nicht zur Verfügung. Siehe :doc:`../config/search-engine-type`.
 
-Übersicht
-=========
+Liste
+=====
 
-Um die Übersichtsseite der verwaltbaren Wörterbücher zu öffnen, klicken Sie im linken Menü auf [System > Wörterbuch].
+Um die Listenseite der verwaltbaren Wörterbücher zu öffnen, klicken Sie im linken Menü auf [System > Wörterbuch].
 
 
 |image0|
 
-Die Übersicht zeigt den Namen (Dateipfad) und den Typ jedes Wörterbuchs. Klicken Sie auf eine Zeile, um die Wortliste des Wörterbuchs zu öffnen.
+Die Liste zeigt den Namen (Dateipfad) und den Typ jedes Wörterbuchs. Klicken Sie auf eine Zeile, um die Wortliste des Wörterbuchs zu öffnen.
 
 
 Geltungsbereich der Wörterbücher und Zeitpunkt der Wirksamkeit
@@ -43,19 +43,19 @@ nicht ändern, prüfen Sie zuerst diese Tabelle.
    * - Kuromoji
      - ``ja/kuromoji.txt``
      - Nur ``_ja``-Felder wie ``content_ja``
-     - Beim Indexieren (erneutes Crawlen erforderlich)
+     - Beim Indexieren (erneutes Crawling erforderlich)
    * - Synonym
      - ``synonym.txt``
      - ``content`` und ``title``
-     - Bei der Suche (kein erneutes Crawlen nötig)
+     - Bei der Suche (kein erneutes Crawling nötig)
    * - Mapping (alle Sprachen)
      - ``mapping.txt``
      - ``content`` und ``title``
-     - Beim Indexieren (erneutes Crawlen erforderlich)
+     - Beim Indexieren (erneutes Crawling erforderlich)
    * - Mapping (je Sprache)
      - ``ja/mapping.txt``
      - Nur ``_ja``-Felder wie ``content_ja``
-     - Beim Indexieren (erneutes Crawlen erforderlich)
+     - Beim Indexieren (erneutes Crawling erforderlich)
    * - Protwords
      - ``en/protwords.txt``
      - ``content`` und ``title``

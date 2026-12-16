@@ -29,7 +29,7 @@ fess_config.bulk enthält die Konfigurationsinformationen von |Fess|.
 fess_basic_config.bulk
 ::::::::::::::::::::::
 
-fess_basic_config.bulk enthält die Konfigurationsinformationen von |Fess| ohne Crawl-Informationen, Fehler-URLs, Job-Protokolle, Thumbnail-Warteschlange, Benutzer-Tags und Ähnliches.
+fess_basic_config.bulk enthält die Konfigurationsinformationen von |Fess| ohne Crawling-Informationen, Fehler-URLs, Jobprotokolle, Thumbnail-Warteschlange, Benutzer-Tags und Ähnliches.
 
 fess_user.bulk
 ::::::::::::::
@@ -59,17 +59,17 @@ chat_log.ndjson enthält die Nutzungsprotokolle des KI-Chats.
 click_log.ndjson
 ::::::::::::::::
 
-click_log.ndjson enthält Klick-Protokollinformationen.
+click_log.ndjson enthält Klickprotokollinformationen.
 
 favorite_log.ndjson
 :::::::::::::::::::
 
-favorite_log.ndjson enthält Favoriten-Protokollinformationen.
+favorite_log.ndjson enthält Favoritenprotokollinformationen.
 
 search_log.ndjson
 :::::::::::::::::
 
-search_log.ndjson enthält Such-Protokollinformationen.
+search_log.ndjson enthält Suchprotokollinformationen.
 
 user_info.ndjson
 ::::::::::::::::
@@ -79,7 +79,7 @@ user_info.ndjson enthält Informationen zu Suchbenutzern.
 Upload
 ------
 
-Sie können Konfigurationsinformationen hochladen und importieren. Wählen Sie dazu oben auf der Seite unter „Bulk-Datei" die Datei aus und klicken Sie auf die Schaltfläche „Hochladen".
+Sie können Konfigurationsinformationen hochladen und importieren. Wählen Sie dazu oben auf der Seite unter „Bulk-Datei“ die Datei aus und klicken Sie auf die Schaltfläche „Hochladen“.
 Folgende Dateien können wiederhergestellt werden:
 
 - ``*.bulk``
@@ -98,7 +98,7 @@ Version gelieferten geplanten Jobs (``updatedTime`` 0) bleiben unverändert. Dok
 
 .. note::
 
-   Das Überspringen wird auf INFO-Ebene protokolliert und erscheint daher mit der Standard-Protokollebene (``warn``) nicht in ``fess.log``. Um diese Einträge zu sehen, setzen Sie die Protokollebene vor der Wiederherstellung auf ``info``. Sie können sie in der Verwaltungsoberfläche unter [System > Allgemein] auf der Registerkarte [Protokollierung] bei „Protokollebene" ändern (nach einem Neustart von |Fess| gilt wieder der konfigurierte Wert) oder unter Linux mit ``FESS_LOG_LEVEL=info``. Details finden Sie unter :doc:`../config/admin-logging`.
+   Das Überspringen wird auf INFO-Ebene protokolliert und erscheint daher mit der Standard-Protokollebene (``warn``) nicht in ``fess.log``. Um diese Einträge zu sehen, setzen Sie die Protokollebene vor der Wiederherstellung auf ``info``. Sie können sie in der Verwaltungsoberfläche unter [System > Allgemein] auf der Registerkarte [Protokollierung] bei „Protokollebene“ ändern (nach einem Neustart von |Fess| gilt wieder der konfigurierte Wert) oder unter Linux mit ``FESS_LOG_LEVEL=info``. Details finden Sie unter :doc:`../config/admin-logging`.
 
 .. note::
 

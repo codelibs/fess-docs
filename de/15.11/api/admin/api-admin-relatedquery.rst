@@ -11,7 +11,7 @@ Zu einem vom Benutzer eingegebenen Suchbegriff (``term``) können verwandte Such
 auf der Suchoberfläche als verwandte Suchvorschläge angezeigt.
 
 Informationen zur Authentifizierung, zum gemeinsamen Antwortformat (``version``-Feld und ``status``-Codes),
-zur Paginierung sowie zu Fehler-Responses finden Sie unter :doc:`api-admin-overview`.
+zur Paginierung sowie zu Fehlerantworten finden Sie unter :doc:`api-admin-overview`.
 
 Basis-URL
 =========
@@ -32,7 +32,7 @@ Endpunktliste
      - Beschreibung
    * - GET
      - /settings
-     - Verwandte Abfragen Liste abrufen
+     - Liste der verwandten Abfragen abrufen
    * - GET
      - /setting/{id}
      - Verwandte Abfrage abrufen
@@ -46,10 +46,10 @@ Endpunktliste
      - /setting/{id}
      - Verwandte Abfrage löschen
 
-Verwandte Abfragen Liste abrufen
-=================================
+Liste der verwandten Abfragen abrufen
+=====================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -76,8 +76,8 @@ Parameter
      - Nein
      - Seitennummer (beginnt bei 1; Standard: 1)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -101,20 +101,20 @@ Response
 
    Jede Einstellung enthält ``version_no`` (Versionsnummer für optimistisches Sperren). ``virtual_host``
    und Audit-Felder (``created_by``, ``created_time``, ``updated_by``, ``updated_time``) werden nur dann
-   aufgenommen, wenn ein Wert gesetzt ist. Ein leerer ``virtual_host`` wird nicht in die Response aufgenommen.
+   aufgenommen, wenn ein Wert gesetzt ist. Ein leerer ``virtual_host`` wird nicht in die Antwort aufgenommen.
 
 Verwandte Abfrage abrufen
 ==========================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/relatedquery/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -135,7 +135,7 @@ Response
 Verwandte Abfrage erstellen
 ============================
 
-Request
+Anfrage
 -------
 
 ::
@@ -143,7 +143,7 @@ Request
     POST /api/admin/relatedquery/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -176,10 +176,10 @@ Feldbeschreibungen
 
 .. note::
 
-   ``crud_mode`` wird serverseitig automatisch gesetzt und muss nicht im Request-Body angegeben werden.
+   ``crud_mode`` wird serverseitig automatisch gesetzt und muss nicht im Anfrage-Body angegeben werden.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -195,7 +195,7 @@ Response
 Verwandte Abfrage aktualisieren
 ================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -203,7 +203,7 @@ Request
     PUT /api/admin/relatedquery/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -240,10 +240,10 @@ Feldbeschreibungen
      - Virtueller Host (maximal 1000 Zeichen)
    * - ``version_no``
      - Ja
-     - Versionsnummer für optimistisches Sperren. Geben Sie den beim Abrufen in der Response enthaltenen Wert an.
+     - Versionsnummer für optimistisches Sperren. Geben Sie den beim Abrufen in der Antwort enthaltenen Wert an.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -259,15 +259,15 @@ Response
 Verwandte Abfrage löschen
 ==========================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/relatedquery/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -278,10 +278,10 @@ Response
       }
     }
 
-Fehler-Response
-===============
+Fehlerantwort
+=============
 
-Schlägt ein Request fehl, wird in ``status`` ein von 0 verschiedener Wert gesetzt und ``message`` enthält
+Schlägt eine Anfrage fehl, wird in ``status`` ein von 0 verschiedener Wert gesetzt und ``message`` enthält
 eine Fehlerbeschreibung. Bei Validierungsfehlern, z. B. fehlenden Pflichtfeldern, wird ``status`` auf ``1`` gesetzt.
 Eine Übersicht der Statuscodes finden Sie unter :doc:`api-admin-overview`.
 
@@ -328,6 +328,6 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-relatedcontent` - Verwandte Inhalte API
-- :doc:`api-admin-suggest` - Suggest-Verwaltung API
-- :doc:`../../admin/relatedquery-guide` - Verwandte Abfragen Verwaltungsanleitung
+- :doc:`api-admin-relatedcontent` - API für verwandte Inhalte
+- :doc:`api-admin-suggest` - Suggest-Verwaltungs-API
+- :doc:`../../admin/relatedquery-guide` - Verwaltungsanleitung für verwandte Abfragen

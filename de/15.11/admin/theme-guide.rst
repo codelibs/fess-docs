@@ -67,7 +67,7 @@ Die Übersichtsseite zeigt alle im Theme-Verzeichnis registrierten Themes an. Fo
    * - Standard
      - Ein Häkchen wird angezeigt, wenn dieses Theme als Standardtheme festgelegt ist.
    * - Aktion
-     - Zeigt eine Schaltfläche „Löschen" zum Entfernen des Themes an (wird für das Standardtheme nicht angezeigt).
+     - Zeigt eine Schaltfläche „Löschen“ zum Entfernen des Themes an (wird für das Standardtheme nicht angezeigt).
 
 Tabelle: Spalten der Themenliste
 
@@ -84,7 +84,7 @@ Aus dem Repository installieren
 
 Die Übersichtsseite installiert auch Themes, die im Theme-Repository veröffentlicht sind (``theme.repositories``, standardmäßig https://maven.codelibs.org/release/org/codelibs/fess/themes/ ).
 
-Im Abschnitt „Theme installieren" unterhalb der Liste wählen Sie das Theme und anschließend seine Version.
+Im Abschnitt „Theme installieren“ unterhalb der Liste wählen Sie das Theme und anschließend seine Version.
 
 1. Wählen Sie das Theme im Dropdown-Menü [Name] aus und klicken Sie auf [Auswählen]. Die Seite zeigt dann den Namen des Themes und ein Dropdown-Menü [Version] an.
 2. Wählen Sie die Version aus und klicken Sie auf [Installieren]. Die neueste stabile Version ist vorausgewählt; eine Vorabversion ist nur dann vorausgewählt, wenn das Theme keine stabile Version hat.
@@ -97,7 +97,7 @@ Das ZIP wird aus dem Repository heruntergeladen, gegen seine veröffentlichte ``
 Theme hochladen
 ---------------
 
-Klicken Sie auf die Schaltfläche [Hochladen], um die Upload-Seite zu öffnen. Wählen Sie eine Theme-ZIP-Datei unter „Theme-ZIP-Datei" aus und klicken Sie auf die Schaltfläche [Hochladen], um das Theme zu installieren.
+Klicken Sie auf die Schaltfläche [Hochladen], um die Upload-Seite zu öffnen. Wählen Sie eine Theme-ZIP-Datei unter „Theme-ZIP-Datei“ aus und klicken Sie auf die Schaltfläche [Hochladen], um das Theme zu installieren.
 
 |image1|
 
@@ -168,7 +168,7 @@ Tabelle: Felder der theme.yml
 Theme löschen
 -------------
 
-Ein Theme kann über die Schaltfläche „Löschen" in der Übersichtsseite oder über die Schaltfläche [Löschen] auf der Detailseite entfernt werden. Das als Standardtheme festgelegte Theme kann nicht gelöscht werden. Heben Sie zuerst die Standardtheme-Zuweisung auf, bevor Sie das Theme löschen. Gelöschte Themes werden für einen festgelegten Zeitraum (Standard: 7 Tage, ``theme.upload.attic.retention.days``) als Sicherung aufbewahrt.
+Ein Theme kann über die Schaltfläche „Löschen“ in der Übersichtsseite oder über die Schaltfläche [Löschen] auf der Detailseite entfernt werden. Das als Standardtheme festgelegte Theme kann nicht gelöscht werden. Heben Sie zuerst die Standardtheme-Zuweisung auf, bevor Sie das Theme löschen. Gelöschte Themes werden für einen festgelegten Zeitraum (Standard: 7 Tage, ``theme.upload.attic.retention.days``) als Sicherung aufbewahrt.
 
 
 Neu laden
@@ -188,14 +188,14 @@ Durch Klicken auf einen Theme-Namen in der Übersichtsseite wird die Detailseite
 Theme-Einstellungen
 -------------------
 
-Manche Themes lassen sich durch übergebene Einstellungen im Verhalten anpassen. Tragen Sie die Einstellungen in der Verwaltungsoberfläche unter [System > Allgemein] auf der Registerkarte [System] im Feld „Theme-Einstellungen" ein, eine ``key=value``-Angabe pro Zeile (siehe :doc:`general-guide`). |Fess| interpretiert sie nicht, sondern gibt sie als ``theme_settings`` in ``GET /api/v2/ui/config`` an das Theme weiter (siehe :doc:`../api/api-uiconfig`). Welche Schlüssel gelten und was ihre Werte bedeuten, legt jedes Theme selbst fest.
+Manche Themes lassen sich durch übergebene Einstellungen im Verhalten anpassen. Tragen Sie die Einstellungen in der Verwaltungsoberfläche unter [System > Allgemein] auf der Registerkarte [System] im Feld „Theme-Einstellungen“ ein, eine ``key=value``-Angabe pro Zeile (siehe :doc:`general-guide`). |Fess| interpretiert sie nicht, sondern gibt sie als ``theme_settings`` in ``GET /api/v2/ui/config`` an das Theme weiter (siehe :doc:`../api/api-uiconfig`). Welche Schlüssel gelten und was ihre Werte bedeuten, legt jedes Theme selbst fest.
 
 Die Werte sind für alle Benutzer der Suchoberfläche sichtbar. Geben Sie daher keine geheimen Daten wie Passwörter ein.
 
-``filesearch.roots`` des Themes „File Search"
+``filesearch.roots`` des Themes „File Search“
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Mit ``filesearch.roots`` legen Sie beim Theme „File Search" (``filesearch``, ab Version 15.10.6) fest, welche Ordner auf der obersten Ebene des Ordnerbaums erscheinen. Ohne diese Einstellung beginnt der Baum bei den Quellen (Hosts). Erforderlich ist |Fess| 15.10 oder neuer.
+Mit ``filesearch.roots`` legen Sie beim Theme „File Search“ (``filesearch``, ab Version 15.10.6) fest, welche Ordner auf der obersten Ebene des Ordnerbaums erscheinen. Ohne diese Einstellung beginnt der Baum bei den Quellen (Hosts). Erforderlich ist |Fess| 15.10 oder neuer.
 
 ::
 

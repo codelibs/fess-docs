@@ -1,6 +1,6 @@
-======================
-Ähnliche-Dokumente-API
-======================
+==========================
+API für ähnliche Dokumente
+==========================
 
 .. note::
 
@@ -12,7 +12,7 @@ Die Basis-URL lautet ``http://<Server Name>/api/v2/`` (Beispiel für eine lokale
 
 .. note::
 
-   Diese API findet Kopien und nahezu identische Dokumente. Dokumente, die lediglich dasselbe Thema behandeln, findet sie nicht (siehe „Welche Dokumente zurückgegeben werden" weiter unten).
+   Diese API findet Kopien und nahezu identische Dokumente. Dokumente, die lediglich dasselbe Thema behandeln, findet sie nicht (siehe „Welche Dokumente zurückgegeben werden“ weiter unten).
 
 Ähnliche Dokumente abrufen
 ==========================
@@ -25,7 +25,7 @@ HTTP-Methode        GET
 Endpunkt            ``/api/v2/documents/{docId}/similar``
 ==================  ====================================================
 
-Gibt die Dokumente zurück, die dieselbe Inhaltssignatur wie das Dokument ``docId`` haben. So kann ein Client neben einem Treffer einen Link „Ähnliche Dokumente" anbieten.
+Gibt die Dokumente zurück, die dieselbe Inhaltssignatur wie das Dokument ``docId`` haben. So kann ein Client neben einem Treffer einen Link „Ähnliche Dokumente“ anbieten.
 
 - Die API ist standardmäßig deaktiviert. Um sie zu verwenden, setzen Sie ``api.search.similar=true`` in ``fess_config.properties`` und starten |Fess| neu. Solange sie deaktiviert ist, antwortet sie mit ``invalid_request`` (400). ``features.similar_documents`` von ``/api/v2/ui/config`` gibt an, ob sie aktiviert ist.
 - Für das angegebene Dokument und für die zurückgegebenen Dokumente gelten derselbe Rollenfilter, Filter für virtuelle Hosts und dieselbe zusätzliche Abfrage wie bei ``/api/v2/search``. Ein nicht vorhandenes Dokument und ein für den Aufrufer nicht sichtbares Dokument liefern beide ``not_found`` (404). Das angegebene Dokument selbst und jedes andere Dokument mit derselben URL werden nie zurückgegeben.
@@ -33,7 +33,7 @@ Gibt die Dokumente zurück, die dieselbe Inhaltssignatur wie das Dokument ``docI
 - Anfragen sind auf ``api.search.similar.rate.limit.per.minute`` (Standard: ``30``; ``0`` bedeutet unbegrenzt) pro Minute begrenzt, gezählt je angemeldetem Benutzer bzw. je Client-IP bei einem Gast. Bei Überschreitung antwortet der Endpunkt mit ``429`` und einem ``Retry-After``-Header.
 - Es wird nur eine Seite zurückgegeben, sortiert nach URL und dann nach Dokument-ID. Es gibt keinen Parameter ``start`` oder Offset.
 - Bei einer Anfrage, für die kein virtueller Host bestimmt wird (Standard-Host), wird kein Filter für virtuelle Hosts hinzugefügt, sodass auch Dokumente mit einem Wert für den virtuellen Host einbezogen werden (wie bei ``/api/v2/search``). Dokumente, die Benutzer des Standard-Hosts nicht sehen dürfen, sollten Sie über Rollen einschränken.
-- Ändert sich der Inhalt eines Dokuments und wird es erneut gecrawlt, ändert sich seine ``doc_id``. Eine gespeicherte ``doc_id`` kann nach dem erneuten Crawlen ``not_found`` (404) liefern.
+- Ändert sich der Inhalt eines Dokuments und wird es erneut gecrawlt, ändert sich seine ``doc_id``. Eine gespeicherte ``doc_id`` kann nach dem erneuten Crawling ``not_found`` (404) liefern.
 
 Welche Dokumente zurückgegeben werden
 -------------------------------------
@@ -102,7 +102,7 @@ Die Felder im Einzelnen:
    * - ``doc_id``
      - ID des angegebenen Dokuments.
    * - ``exec_time``
-     - Ausführungszeit in Sekunden (eine Dezimalzahl als Zeichenfolge, z. B. ``"0.01"``).
+     - Ausführungszeit in Sekunden (eine Dezimalzahl als Zeichenkette, z. B. ``"0.01"``).
    * - ``query_time``
      - Abfragezeit der Suchmaschine (int64, Millisekunden).
    * - ``page_size``
@@ -135,7 +135,7 @@ Fehlerantwort
    * - 400 Bad Request
      - ``docId`` entspricht nicht dem Muster, oder ``num`` ist ``0`` oder kleiner.
    * - 401 Unauthorized
-     - Eine Authentifizierung ist erforderlich (die Einstellung „Anmeldung erforderlich" ist aktiviert und der Aufrufer anonym, oder die Anfrage enthält ein nicht registriertes oder abgelaufenes Zugriffstoken).
+     - Eine Authentifizierung ist erforderlich (die Einstellung „Anmeldung erforderlich“ ist aktiviert und der Aufrufer anonym, oder die Anfrage enthält ein nicht registriertes oder abgelaufenes Zugriffstoken).
    * - 404 Not Found
      - Das angegebene Dokument existiert nicht oder ist für den Aufrufer nicht sichtbar (``not_found``).
    * - 405 Method Not Allowed

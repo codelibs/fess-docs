@@ -232,8 +232,8 @@ Portnummer-Konflikt
 Verbindungsprobleme
 ===================
 
-Fess kann nicht mit OpenSearch verbinden
------------------------------------------
+Fess kann keine Verbindung zu OpenSearch herstellen
+---------------------------------------------------
 
 **Symptom:**
 
@@ -281,7 +281,7 @@ Kein Zugriff auf http://localhost:8080/ über den Browser möglich.
 
        $ ps aux | grep fess
 
-2. **Versuchen Sie Zugriff über Localhost**::
+2. **Versuchen Sie den Zugriff über localhost**::
 
        $ curl http://localhost:8080/
 
@@ -297,7 +297,7 @@ Kein Zugriff auf http://localhost:8080/ über den Browser möglich.
 
        $ ss -tuln | grep 8080
 
-   Falls ``127.0.0.1:8080``, ändern Sie die Konfiguration, um auf ``0.0.0.0:8080`` oder einer bestimmten IP-Adresse zu lauschen.
+   Wird ``127.0.0.1:8080`` angezeigt, ändern Sie die Konfiguration so, dass |Fess| auf ``0.0.0.0:8080`` oder einer bestimmten IP-Adresse lauscht.
 
 Leistungsprobleme
 =================
@@ -347,7 +347,7 @@ Crawling ist langsam
 
 1. **Crawl-Intervall anpassen**
 
-   Verkürzen Sie das „Intervall" in der Crawl-Konfiguration der Verwaltungsseite (in Millisekunden).
+   Verkürzen Sie das „Intervall“ in der Crawl-Konfiguration der Verwaltungsoberfläche (in Millisekunden).
 
    .. warning::
 
@@ -355,7 +355,7 @@ Crawling ist langsam
 
 2. **Thread-Anzahl erhöhen**
 
-   Erhöhen Sie in der Verwaltungsseite die „Anzahl der Threads" der Crawl-Konfiguration. Der Standardwert beträgt 1 für Web-Crawls und 5 für Dateisystem-Crawls.
+   Erhöhen Sie in der Verwaltungsoberfläche die „Anzahl der Threads“ der Crawl-Konfiguration. Der Standardwert beträgt 1 für Web-Crawls und 5 für Dateisystem-Crawls.
 
 3. **Timeout-Wert anpassen**
 
@@ -381,13 +381,13 @@ Keine Suchergebnisse angezeigt
 
    Überprüfen Sie, ob |Fess|-Indizes vorhanden sind.
 
-2. **Crawl-Protokoll überprüfen**
+2. **Crawler-Protokoll überprüfen**
 
-   Laden Sie in der Verwaltungsseite unter „Systeminformationen" → „Protokolldatei" das Crawl-Protokoll (``fess-crawler.log``) herunter und prüfen Sie es auf Fehler.
+   Laden Sie in der Verwaltungsoberfläche unter „Systeminformationen“ → „Protokolldatei“ das Crawler-Protokoll (``fess-crawler.log``) herunter und prüfen Sie es auf Fehler.
 
 3. **Crawl erneut ausführen**
 
-   Führen Sie in der Verwaltungsseite unter „System" → „Scheduler" den „Default Crawler" aus.
+   Führen Sie in der Verwaltungsoberfläche unter „System“ → „Scheduler“ den „Default Crawler“ aus.
 
 4. **Such-Query vereinfachen**
 
@@ -414,11 +414,11 @@ Bei der Suche treten Fehler auf oder es werden unerwartete Ergebnisse zurückgeg
 
 2. **Fess neu starten**
 
-   Die Indizes werden beim Start von |Fess| angelegt. Unmittelbar nach dem Löschen ist auch der Index mit den Benutzerinformationen verloren, sodass Sie sich nicht in der Verwaltungsseite anmelden können (``/api/v2/health`` liefert weiterhin ``200``). Nach einem Neustart von |Fess| werden die Indizes, die Standard-Jobs und der Anfangsbenutzer (``admin``) neu erstellt.
+   Die Indizes werden beim Start von |Fess| angelegt. Unmittelbar nach dem Löschen ist auch der Index mit den Benutzerinformationen verloren, sodass Sie sich nicht an der Verwaltungsoberfläche anmelden können (``/api/v2/health`` liefert weiterhin ``200``). Nach einem Neustart von |Fess| werden die Indizes, die Standard-Jobs und der Anfangsbenutzer (``admin``) neu erstellt.
 
 3. **Crawl erneut ausführen**
 
-   Führen Sie über die Verwaltungsseite „Default Crawler" aus, um die zu durchsuchenden Dokumente erneut zu registrieren.
+   Führen Sie über die Verwaltungsoberfläche „Default Crawler“ aus, um die zu durchsuchenden Dokumente erneut zu registrieren.
 
 Docker-spezifische Probleme
 ===========================
@@ -501,10 +501,10 @@ Details finden Sie unter :doc:`install-windows`.
 Sonstige Probleme
 =================
 
-Änderung des Protokollniveaus
+Änderung der Protokollebene
 ------------------------------
 
-Ändern Sie das Protokollniveau auf DEBUG, um detaillierte Protokolle zu überprüfen.
+Ändern Sie die Protokollebene auf DEBUG, um detaillierte Protokolle zu überprüfen.
 
 Bearbeiten Sie ``log4j2.xml``::
 
@@ -538,7 +538,7 @@ Wenn Sie das Administratorpasswort vergessen haben, können Sie es zurücksetzen
 
    Um das Passwort eines anderen Benutzers zurückzusetzen, ermitteln Sie die ``_id`` mit ``curl 'http://localhost:9200/fess_user.user/_search?q=name:BENUTZERNAME'`` und verwenden Sie diese ID. Wenn für OpenSearch eine Authentifizierung aktiviert ist, geben Sie die Zugangsdaten bei curl an.
 
-3. Prüfen Sie, ob Sie sich mit dem neuen Passwort an der Verwaltungsseite anmelden können. Bleibt das Passwort in Ihrem Befehlsverlauf erhalten, setzen Sie es nach der Anmeldung unter [Benutzer > Benutzer] erneut.
+3. Prüfen Sie, ob Sie sich mit dem neuen Passwort an der Verwaltungsoberfläche anmelden können. Bleibt das Passwort in Ihrem Befehlsverlauf erhalten, setzen Sie es nach der Anmeldung unter [Benutzer > Benutzer] erneut.
 
 Support-Informationen
 =====================

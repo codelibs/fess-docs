@@ -10,7 +10,7 @@ Konfiguration) von |Fess|. Sie können Einstellungen für Crawling, Protokollier
 Anzeige von Suchergebnissen, Suggest, Protokoll-Aufbewahrungszeiträume,
 Benachrichtigungen, Authentifizierung (LDAP / SSO) und Cloud-Speicher-Anbindung
 abrufen und aktualisieren. Diese Einstellungen entsprechen den
-„Allgemein"-Einstellungen in der Admin-Oberfläche
+„Allgemein“-Einstellungen in der Verwaltungsoberfläche
 (:doc:`../../admin/general-guide`).
 
 Basis-URL
@@ -44,7 +44,7 @@ Endpunktliste
 Allgemeine Einstellungen abrufen
 ================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -53,8 +53,8 @@ Request
 
 Dieser Endpunkt akzeptiert keine Abfrageparameter.
 
-Response
---------
+Antwort
+-------
 
 ``response.setting`` enthält die aktuellen allgemeinen Einstellungen. Die Antwort
 enthält alle aktualisierbaren Einstellungsfelder; das nachstehende Beispiel zeigt nur
@@ -108,7 +108,7 @@ Zahlen ausgedrückt werden.
    Das obige Beispiel zeigt nur repräsentative Felder. Das ``setting``-Objekt in der
    tatsächlichen Antwort enthält alle Felder der allgemeinen Einstellungen (Crawling,
    Suche, Benachrichtigungen, LDAP, SSO, Speicher usw.). Die vollständige Feldliste
-   finden Sie auf der Admin-Seite „Allgemein".
+   finden Sie auf der Seite „Allgemein“ der Verwaltungsoberfläche.
 
 .. note::
 
@@ -126,7 +126,7 @@ Zahlen ausgedrückt werden.
 Allgemeine Einstellungen aktualisieren
 ======================================
 
-Request
+Anfrage
 -------
 
 ::
@@ -134,7 +134,7 @@ Request
     PUT /api/admin/general
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 Aktualisierungen werden als partielle Aktualisierung (merge) verarbeitet. Der
@@ -145,7 +145,7 @@ ihre vorhandenen Werte.
 
 .. warning::
 
-   Die folgenden vier Felder sind erforderlich und MÜSSEN in **jedem** PUT-Request
+   Die folgenden vier Felder sind erforderlich und MÜSSEN in **jeder** PUT-Anfrage
    enthalten sein, auch bei einer partiellen Aktualisierung:
 
    - ``day_for_cleanup``
@@ -174,7 +174,7 @@ ihre vorhandenen Werte.
    ``"on"`` (jeweils unabhängig von Groß-/Kleinschreibung) eine Aktivierung. Jeder
    andere Wert (z. B. ``"false"`` oder eine leere Zeichenkette) wird als deaktiviert
    (``false``) behandelt. Der bestehende Wert bleibt nur dann erhalten, wenn das Feld
-   weggelassen (nicht gesendet) wird. Im GET-Response werden diese Felder als
+   weggelassen (nicht gesendet) wird. In der GET-Antwort werden diese Felder als
    Zeichenketten ``"true"`` / ``"false"`` zurückgegeben.
 
 .. code-block:: json
@@ -192,8 +192,8 @@ Wichtigste Felder
 ~~~~~~~~~~~~~~~~~
 
 Es gibt zahlreiche Konfigurationselemente. Im Folgenden sind die wichtigsten
-Felder aufgeführt (alle Felder entsprechen den „Allgemein"-Einstellungen in der
-Admin-Oberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
+Felder aufgeführt (alle Felder entsprechen den „Allgemein“-Einstellungen in der
+Verwaltungsoberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
 ``"false"`` angegeben.
 
 .. list-table::
@@ -271,7 +271,7 @@ Admin-Oberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
      - Anzahl der Tage, die das Suchprotokoll aufbewahrt wird (-1 = deaktiviert; Bereich: -1 bis 100000)
    * - ``purge_job_log_day``
      - Nein
-     - Anzahl der Tage, die das Job-Protokoll aufbewahrt wird (-1 = deaktiviert; Bereich: -1 bis 100000)
+     - Anzahl der Tage, die das Jobprotokoll aufbewahrt wird (-1 = deaktiviert; Bereich: -1 bis 100000)
    * - ``purge_user_info_day``
      - Nein
      - Anzahl der Tage, die Benutzerinformationen aufbewahrt werden (-1 = deaktiviert; Bereich: -1 bis 100000)
@@ -295,7 +295,7 @@ Admin-Oberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
      - Benachrichtigungstext, der auf der erweiterten Suchseite angezeigt wird
    * - ``theme_settings``
      - Nein
-     - An das Theme übergebene Einstellungen (eine Zeichenfolge mit ``key=value``-Zeilen, getrennt durch Zeilenumbrüche). Es gelten dieselben Regeln wie für „Theme-Einstellungen" in der Verwaltungsoberfläche; eine Zeile, die sie verletzt, führt zu HTTP 400. Eine leere Zeichenfolge entfernt die Einstellungen; wird das Feld weggelassen, bleibt der gespeicherte Wert erhalten. GET liefert nur die gültigen Zeilen
+     - An das Theme übergebene Einstellungen (eine Zeichenfolge mit ``key=value``-Zeilen, getrennt durch Zeilenumbrüche). Es gelten dieselben Regeln wie für „Theme-Einstellungen“ in der Verwaltungsoberfläche; eine Zeile, die sie verletzt, führt zu HTTP 400. Eine leere Zeichenfolge entfernt die Einstellungen; wird das Feld weggelassen, bleibt der gespeicherte Wert erhalten. GET liefert nur die gültigen Zeilen
    * - ``suggest_search_log``
      - Nein
      - Suggest aus dem Suchprotokoll aktivieren/deaktivieren
@@ -304,13 +304,13 @@ Admin-Oberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
      - Suggest aus Dokumenten aktivieren/deaktivieren
    * - ``log_level``
      - Nein
-     - Log-Level des Systemprotokolls
+     - Protokollebene des Systemprotokolls
    * - ``log_notification_enabled``
      - Nein
      - Benachrichtigung über ERROR/WARN-Protokolle aktivieren/deaktivieren
    * - ``log_notification_level``
      - Nein
-     - Log-Benachrichtigungsstufe
+     - Protokollebene für Benachrichtigungen
    * - ``slack_webhook_urls``
      - Nein
      - Slack-Webhook-URL für Benachrichtigungen
@@ -319,21 +319,21 @@ Admin-Oberfläche). Ein-/Aus-Einstellungen werden als Zeichenketten ``"true"`` /
      - Google-Chat-Webhook-URL für Benachrichtigungen
    * - ``search_use_browser_locale``
      - Nein
-     - Ob der Browser-Locale bei der Suche verwendet werden soll
+     - Ob das Browser-Gebietsschema bei der Suche verwendet werden soll
    * - ``rag_llm_name``
      - Nein
-     - Name des LLM-Providers für RAG
+     - Name des LLM-Anbieters für RAG
    * - ``llm_log_level``
      - Nein
-     - Log-Level für LLM-bezogene Pakete
+     - Protokollebene für LLM-bezogene Pakete
 
 Authentifizierungsbezogene Felder
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Auch die Einstellungen zu LDAP und SSO (OpenID Connect, SAML, SPNEGO, Entra ID)
 werden über diese API verwaltet. Im Folgenden sind die wichtigsten Felder
-aufgeführt (alle Felder entsprechen den „Allgemein"-Einstellungen in der
-Admin-Oberfläche).
+aufgeführt (alle Felder entsprechen den „Allgemein“-Einstellungen in der
+Verwaltungsoberfläche).
 
 .. list-table::
    :header-rows: 1
@@ -406,8 +406,8 @@ verwaltet werden.
    bleibt. Daher können diese Secret-Felder über die API nicht auf einen leeren Wert
    zurückgesetzt werden.
 
-Response
---------
+Antwort
+-------
 
 Bei erfolgreicher Aktualisierung werden nur ``version`` und ``status``
 zurückgegeben (``id`` und ``created`` sind nicht enthalten).
@@ -492,5 +492,5 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-systeminfo` - Systeminformationen API
-- :doc:`../../admin/general-guide` - Allgemeine Einstellungen Anleitung
+- :doc:`api-admin-systeminfo` - Systeminformationen-API
+- :doc:`../../admin/general-guide` - Anleitung zu den allgemeinen Einstellungen

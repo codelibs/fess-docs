@@ -1,6 +1,6 @@
-==================================
+=======================================
 Übersicht der Datenspeicher-Konnektoren
-==================================
+=======================================
 
 Übersicht
 =========
@@ -115,23 +115,23 @@ Installation von Konnektoren
 Plugin-Installation
 -------------------
 
-Datenspeicher-Konnektor-Plugins können über die Administrationsoberfläche installiert werden.
+Datenspeicher-Konnektor-Plugins können über die Verwaltungsoberfläche installiert werden.
 
-Über die Administrationsoberfläche
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Über die Verwaltungsoberfläche
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. Bei der Administrationsoberfläche anmelden
-2. Zu "System" → "Plugin" navigieren
-3. Auf die Schaltfläche "Installieren" klicken
-4. Das Plugin im Tab "Remote" auswählen (oder im Tab "Lokal" eine JAR-Datei hochladen)
-5. Auf "Installieren" klicken
+1. Bei der Verwaltungsoberfläche anmelden
+2. Zu „System“ → „Plugin“ navigieren
+3. Auf die Schaltfläche „Installieren“ klicken
+4. Das Plugin im Tab „Remote“ auswählen (oder im Tab „Lokal“ eine JAR-Datei hochladen)
+5. Auf „Installieren“ klicken
 6. |Fess| neu starten
 
 
 Grundlagen der Datenspeicher-Konfiguration
 ==========================================
 
-Die Konfiguration der Datenspeicher-Konnektoren erfolgt in der Administrationsoberfläche unter "Crawler" -> "Datenspeicher".
+Die Konfiguration der Datenspeicher-Konnektoren erfolgt in der Verwaltungsoberfläche unter „Crawler“ → „Datenspeicher“.
 
 Gemeinsame Einstellungen
 ------------------------
@@ -146,10 +146,12 @@ Einstellungen, die allen Datenspeicher-Konnektoren gemeinsam sind:
      - Beschreibung
    * - Name
      - Identifikationsname der Konfiguration
+   * - Beschreibung
+     - Beschreibung der Konfiguration
    * - Handler-Name
      - Name des zu verwendenden Konnektor-Handlers (z.B. ``CsvDataStore``)
    * - Parameter
-     - Konnektor-spezifische Konfigurationsparameter (Schlüssel=Wert-Format)
+     - Konnektor-spezifische Konfigurationsparameter (Format key=value)
    * - Skript
      - Mapping-Skript für Index-Felder
    * - Boost
@@ -158,8 +160,6 @@ Einstellungen, die allen Datenspeicher-Konnektoren gemeinsam sind:
      - Zugriffsberechtigungen für die gecrawlten Dokumente
    * - Virtuelle Hosts
      - Virtuelle Hosts, denen diese Konfiguration zugeordnet ist
-   * - Beschreibung
-     - Optionale Beschreibung dieser Konfiguration
    * - Sortierreihenfolge
      - Reihenfolge zur Sortierung der Konfigurationen in der Verwaltungsliste
    * - Aktiviert
@@ -168,7 +168,7 @@ Einstellungen, die allen Datenspeicher-Konnektoren gemeinsam sind:
 Parameter-Einstellungen
 -----------------------
 
-Parameter werden im Format ``Schlüssel=Wert`` mit Zeilenumbrüchen als Trennzeichen angegeben:
+Parameter werden im Format ``key=value`` mit Zeilenumbrüchen als Trennzeichen angegeben:
 
 ::
 
@@ -206,14 +206,14 @@ Das folgende Beispiel gilt für den CSV-Konnektor mit den Spaltenüberschriften 
 Authentifizierung
 =================
 
+Viele Datenspeicher-Konnektoren erfordern eine Authentifizierung (OAuth 2.0, API-Schlüssel, Dienstkonten usw.).
 Die Authentifizierungsparameter sind konnektorspezifisch.
-Jeder Konnektor erfordert unterschiedliche Anmeldedaten und Konfigurationsschlüssel.
-Weitere Informationen finden Sie in der Dokumentation des jeweiligen Konnektors.
+Weitere Informationen zu den erforderlichen Einstellungen finden Sie in der Dokumentation des jeweiligen Konnektors.
 
 Gemeinsame Parameter
 ====================
 
-Der folgende Parameter wird von ``AbstractDataStore`` vererbt und steht in allen Konnektoren zur Verfügung:
+Die folgenden Parameter werden von ``AbstractDataStore`` vererbt und stehen in allen Konnektoren zur Verfügung:
 
 .. list-table::
    :header-rows: 1
@@ -228,7 +228,7 @@ Der folgende Parameter wird von ``AbstractDataStore`` vererbt und steht in allen
    * - ``script_type``
      - ``javascript``
      - Typ der Skript-Engine für das Mapping der Indexfelder. JavaScript ist die in |Fess|
-       eingebaute Skript-Engine, und die Anlegemaske einer neuen Data-Store-Konfiguration ist mit
+       eingebaute Skript-Engine, und die Anlegemaske einer neuen Datenspeicher-Konfiguration ist mit
        ``script_type=javascript`` vorbelegt. ``groovy`` steht weiterhin über das Plugin
        ``fess-script-groovy`` zur Verfügung. Eine Konfiguration ohne hinterlegten ``script_type``
        wird als Groovy behandelt, sodass eine vor 15.9 erstellte Konfiguration unverändert
@@ -242,7 +242,7 @@ Konnektor wird nicht angezeigt
 
 1. Überprüfen Sie, ob das Plugin korrekt installiert ist
 2. Starten Sie |Fess| neu
-3. Prüfen Sie die Logs auf Fehler
+3. Prüfen Sie die Protokolle auf Fehler
 
 Authentifizierungsfehler
 ------------------------
@@ -258,13 +258,13 @@ Keine Daten abrufbar
 1. Überprüfen Sie das Format der Parameter
 2. Überprüfen Sie die Zugriffsrechte auf die Ziel-Ordner/Dateien
 3. Überprüfen Sie die Filtereinstellungen
-4. Prüfen Sie detaillierte Fehlermeldungen in den Logs
+4. Prüfen Sie detaillierte Fehlermeldungen in den Protokollen
 
 Debug-Einstellungen
 -------------------
 
-Bei der Untersuchung von Problemen passen Sie das Log-Level an.
-Das Crawlen von Datenspeichern läuft im Crawler-Prozess, daher muss die Log-Konfigurationsdatei des Crawlers bearbeitet werden:
+Bei der Untersuchung von Problemen passen Sie die Protokollebene an.
+Das Crawling von Datenspeichern läuft im Crawler-Prozess, daher muss die Protokollkonfigurationsdatei des Crawlers bearbeitet werden:
 
 ``app/WEB-INF/env/crawler/resources/log4j2.xml``:
 

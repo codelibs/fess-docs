@@ -10,7 +10,7 @@ Sie können Dateien und Verzeichnisse im Speicher auflisten sowie Dateien herunt
 
 .. note::
 
-   Diese API lässt sich nur verwenden, wenn ein Plugin installiert ist, das den Speicher-Client bereitstellt: ``fess-storage-s3`` für Amazon S3 und S3-kompatiblen Speicher oder ``fess-storage-gcs`` für Google Cloud Storage. Die Plugins sind nicht in der Distribution enthalten. Ohne eines gibt es keinen Client für den konfigurierten ``storage.type``, und die Anfragen schlagen fehl. ``GET /api/admin/storage/list`` liefert zum Beispiel keine leere Liste, sondern einen Fehler mit HTTP ``400`` (``status`` ist ``1``), dessen ``message`` den Text ``No storage client is registered as ...`` (nach dem Präfix „Storage Access Error“) enthält und das zu installierende Plugin nennt. Installieren Sie das Plugin auf der Seite „System“ > „Plugin“ der Administrationsoberfläche oder mit ``bin/fess-setup install plugin fess-storage-s3`` (für GCS ``fess-storage-gcs``).
+   Diese API lässt sich nur verwenden, wenn ein Plugin installiert ist, das den Speicher-Client bereitstellt: ``fess-storage-s3`` für Amazon S3 und S3-kompatiblen Speicher oder ``fess-storage-gcs`` für Google Cloud Storage. Die Plugins sind nicht in der Distribution enthalten. Ohne eines gibt es keinen Client für den konfigurierten ``storage.type``, und die Anfragen schlagen fehl. ``GET /api/admin/storage/list`` liefert zum Beispiel keine leere Liste, sondern einen Fehler mit HTTP ``400`` (``status`` ist ``1``), dessen ``message`` den Text ``No storage client is registered as ...`` (nach dem Präfix „Storage Access Error“) enthält und das zu installierende Plugin nennt. Installieren Sie das Plugin auf der Seite „System“ > „Plugin“ der Verwaltungsoberfläche oder mit ``bin/fess-setup install plugin fess-storage-s3`` (für GCS ``fess-storage-gcs``).
 
 Basis-URL
 =========
@@ -22,14 +22,14 @@ Basis-URL
 Authentifizierung
 =================
 
-Alle Endpunkte der Admin API einschließlich der Storage API erfordern eine Authentifizierung mit einem Access Token.
-Geben Sie den Access Token im ``Authorization``-Header des Requests an.
+Alle Endpunkte der Admin API einschließlich der Storage API erfordern eine Authentifizierung mit einem Zugriffstoken.
+Geben Sie das Zugriffstoken im ``Authorization``-Header der Anfrage an.
 
 ::
 
-    Authorization: Bearer <Access Token>
+    Authorization: Bearer <Zugriffstoken>
 
-Einzelheiten zur Beschaffung des Access Tokens und zu den erforderlichen Berechtigungen (standardmäßig die Rolle ``admin-api``) finden Sie unter
+Einzelheiten zur Beschaffung des Zugriffstokens und zu den erforderlichen Berechtigungen (standardmäßig die Rolle ``admin-api``) finden Sie unter
 :doc:`api-admin-overview`.
 
 Endpunktliste
@@ -61,15 +61,15 @@ Dateien und Verzeichnisse auflisten
 Gibt die Liste der Dateien und Verzeichnisse unterhalb des angegebenen Verzeichnisses zurück.
 Für ``{id}`` wird die beim Auflisten erhaltene ``id`` eines Verzeichnisses angegeben. Wird ``{id}`` weggelassen, wird die Liste des Wurzelverzeichnisses abgerufen.
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/storage/list/{id}
 
-Response
---------
+Antwort
+-------
 
 In ``items`` wird ein Array von Objekten gespeichert, die die Informationen der Dateien und Verzeichnisse darstellen (Verzeichnisse zuerst, Dateien danach).
 Jedes Objekt hat die folgenden Felder.
@@ -129,15 +129,15 @@ Datei herunterladen
 Lädt eine Datei aus dem Speicher herunter. Für ``{id}`` wird die beim Auflisten erhaltene ``id`` angegeben.
 Die Antwort wird als Stream vom Typ ``application/octet-stream`` zurückgegeben.
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/storage/download/{id}
 
-Response
---------
+Antwort
+-------
 
 Binärer Stream der Datei (``Content-Type: application/octet-stream``).
 
@@ -151,15 +151,15 @@ Datei löschen
 
 Löscht eine Datei aus dem Speicher. Für ``{id}`` wird die beim Auflisten erhaltene ``id`` angegeben.
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/storage/delete/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -176,7 +176,7 @@ Datei hochladen
 Lädt eine Datei in den Speicher hoch. Die Übertragung erfolgt im Format ``multipart/form-data``.
 Das Zielverzeichnis wird nicht im URL-Pfad, sondern über das Formularfeld ``path`` angegeben.
 
-Request
+Anfrage
 -------
 
 ::
@@ -201,8 +201,8 @@ Feldbeschreibungen
      - Ja
      - Hochzuladende Datei
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 

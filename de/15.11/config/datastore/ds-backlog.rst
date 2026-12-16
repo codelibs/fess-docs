@@ -34,14 +34,14 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Installieren Sie über die Administrationsoberfläche unter "System" -> "Plugins" oder führen Sie ``bin/fess-setup install plugin fess-ds-backlog`` aus
+Installieren Sie über die Verwaltungsoberfläche unter „System“ -> „Plugin“ oder führen Sie ``bin/fess-setup install plugin fess-ds-backlog`` aus
 und starten Sie |Fess| neu.
 Weitere Details finden Sie unter :doc:`../../admin/plugin-guide`.
 
 Einrichtung in Backlog
 ----------------------
 
-1. Erstellen Sie einen dedizierten Backlog-Benutzer für das Crawlen und stellen Sie dafür einen API-Schlüssel aus („Persönliche Einstellungen“ -> „API“).
+1. Erstellen Sie einen dedizierten Backlog-Benutzer für das Crawling und stellen Sie dafür einen API-Schlüssel aus („Persönliche Einstellungen“ -> „API“).
    Der Crawl sieht genau das, was dieser Benutzer sieht.
 2. Fügen Sie den Benutzer zu jedem zu crawlenden Projekt hinzu. Der Konnektor fragt keine Projekte ab, denen der Benutzer nicht beigetreten ist,
    auch wenn der Benutzer Space-Administrator ist.
@@ -54,17 +54,17 @@ Einrichtung in Backlog
    (RequiredMFAError) und der Crawl wird abgebrochen.
 
 Der API-Schlüssel wird nur im Request-Header ``Backlog-API-Key`` gesendet. Er wird nicht an das Skript übergeben,
-von diesem Konnektor nicht ins Log geschrieben, und HTTP-Weiterleitungen werden nicht verfolgt, sodass der Schlüssel den Space-Host nie verlässt.
+von diesem Konnektor nicht ins Protokoll geschrieben, und HTTP-Weiterleitungen werden nicht verfolgt, sodass der Schlüssel den Space-Host nie verlässt.
 
 .. warning::
 
    Aktivieren Sie kein ``FINE``-Logging für den Logger ``org.codelibs.curl``. Der HTTP-Client protokolliert auf dieser Stufe Request-Header
-   und maskiert nur Header im Stil von ``Authorization`` und ``Cookie``, sodass der Header ``Backlog-API-Key`` ins Log geschrieben würde.
+   und maskiert nur Header im Stil von ``Authorization`` und ``Cookie``, sodass der Header ``Backlog-API-Key`` ins Protokoll geschrieben würde.
 
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ -> „Datenspeicher“ -> „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -168,7 +168,7 @@ Parameterliste
 
 .. note::
 
-   Ein ungültiger Wert (eine Nichtzahl, ein negatives Intervall oder eine negative Wiederholungsanzahl, ein nicht positives Timeout oder ``max_file_size``
+   Ein ungültiger Wert (ein nicht numerischer Wert, ein negatives Intervall oder eine negative Wiederholungsanzahl, ein nicht positives Timeout oder ``max_file_size``
    oder ein anderer Wahrheitswert als ``true``/``false``) wird als Warnung protokolliert und der Standardwert verwendet.
    ``0`` ist für ``request_interval``, ``search_request_interval`` und ``max_retry_count`` gültig.
 
@@ -289,18 +289,18 @@ Berechtigungen
 Mit ``permission_sync=true`` (Standard) erhält jedes Dokument eines Projekts die folgenden Rollen:
 
 - eine ``{user}``-Rolle für die ``mailAddress`` und eine für die ``userId`` jedes Projektmitglieds
-  (leere Werte werden übersprungen), sodass sich ein Mitglied mit beiden bei |Fess| anmelden kann
+  (leere Werte werden übersprungen), sodass sich ein Mitglied mit einem von beiden bei |Fess| anmelden kann
 - den Wert von ``default_permissions``
 - den Wert des Felds „Berechtigungen“ der Datenspeicher-Konfiguration
 
 Können die Projektmitglieder nicht abgerufen werden oder hat keines von ihnen eine verwendbare ``mailAddress`` oder ``userId``,
-wird das gesamte Projekt übersprungen und unter "Crawler" -> "Fehler-URLs" aufgezeichnet. Es wird nie ohne seine Mitgliederrollen indexiert.
+wird das gesamte Projekt übersprungen und unter „Systeminformationen“ -> „Fehler-URL“ aufgezeichnet. Es wird nie ohne seine Mitgliederrollen indexiert.
 
 Mit ``permission_sync=false`` gelten nur ``default_permissions`` und das Feld „Berechtigungen“.
 
 .. warning::
 
-   Leeren Sie das Feld „Berechtigungen“ der Datenspeicher-Konfiguration. Die Administrationsoberfläche füllt es vorab mit ``{role}guest``,
+   Leeren Sie das Feld „Berechtigungen“ der Datenspeicher-Konfiguration. Die Verwaltungsoberfläche füllt es vorab mit ``{role}guest``,
    das jeder Benutzer einschließlich anonymer Suchender besitzt. Bleibt es stehen, wird es mit den Rollen jedes Dokuments zusammengeführt
    und alle Backlog-Inhalte werden für alle durchsuchbar.
    Bei ``permission_sync=true`` protokolliert der Konnektor pro Projekt eine Warnung, wenn eine Gastrolle unter seinen Rollen landet.
@@ -377,7 +377,7 @@ Fehlerbehandlung
   Bei HTTP ``5xx`` und Verbindungsfehlern wird die Anfrage mit exponentiellem Backoff wiederholt (1 Sekunde, 2 Sekunden, 4 Sekunden, bis zu 60 Sekunden).
   Sind ``max_retry_count`` Wiederholungen aufgebraucht, schlägt dieses Element fehl.
 - Jeder andere Fehler (``403``, ``404``, aufgebrauchte Wiederholungen) wird für dieses eine Element aufgezeichnet und der Crawl läuft weiter.
-- Ein fehlgeschlagenes Element lässt den Crawl-Job nicht fehlschlagen. Prüfen Sie nach einem Crawl "Crawler" -> "Fehler-URLs" und das Crawler-Log.
+- Ein fehlgeschlagenes Element lässt den Crawl-Job nicht fehlschlagen. Prüfen Sie nach einem Crawl „Systeminformationen“ -> „Fehler-URL“ und das Crawler-Protokoll.
 - Mit ``keep_expires_docs=false`` werden Inhalte unter einem Fehler nicht erneut indexiert und deshalb am Ende dieses Crawls gelöscht:
   alles unter einer fehlgeschlagenen Auflistung, einem übersprungenen Projekt oder einer bei einem 403 übersprungenen Funktion verschwindet aus dem Index, bis ein späterer Crawl ohne diesen Fehler abgeschlossen wird.
   Dasselbe gilt für einen abgebrochenen Crawl. Standardmäßig bleiben solche Inhalte bis zu ihrem Ablauf durchsuchbar.
@@ -396,13 +396,13 @@ Ein Projekt wird nicht indexiert
 --------------------------------
 
 1. Prüfen Sie, ob der API-Benutzer Mitglied des Projekts ist
-2. Bei ``permission_sync=true`` wird ein Projekt übersprungen, dessen Mitglieder nicht abgerufen werden können oder von denen keines eine verwendbare E-Mail-Adresse oder Benutzer-ID hat. Siehe "Crawler" -> "Fehler-URLs"
+2. Bei ``permission_sync=true`` wird ein Projekt übersprungen, dessen Mitglieder nicht abgerufen werden können oder von denen keines eine verwendbare E-Mail-Adresse oder Benutzer-ID hat. Siehe „Systeminformationen“ -> „Fehler-URL“
 3. Prüfen Sie ``project_keys`` und ``include_archived``
 
 Anhänge oder freigegebene Dateien fehlen
 ----------------------------------------
 
-Weisen Sie dem API-Benutzer eine Rolle ohne Einschränkungen zu. Das Log enthält pro Projekt und Funktion, die bei HTTP 403 übersprungen wurde, eine Warnung.
+Weisen Sie dem API-Benutzer eine Rolle ohne Einschränkungen zu. Das Protokoll enthält pro Projekt und Funktion, die bei HTTP 403 übersprungen wurde, eine Warnung.
 
 Weiterführende Informationen
 ============================

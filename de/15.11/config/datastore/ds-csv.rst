@@ -28,9 +28,9 @@ Methode 1: Mit ``fess-setup`` installieren
 Damit wird die für Ihr |Fess| gebaute Version in ``app/WEB-INF/plugin/`` installiert; starten Sie
 |Fess| anschließend neu. Siehe :doc:`../../install/fess-setup`.
 
-Methode 2: Über die Administrationsoberfläche installieren
+Methode 2: Über die Verwaltungsoberfläche installieren
 
-1. Öffnen Sie "System" -> "Plugins"
+1. Öffnen Sie „System“ -> „Plugin“
 2. Installieren Sie ``fess-ds-csv`` oder laden Sie die JAR-Datei hoch
 3. Starten Sie |Fess| neu
 
@@ -41,7 +41,7 @@ Methode 3: JAR-Datei direkt platzieren
     # Aus dem CodeLibs-Repository herunterladen
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-csv/X.X.X/fess-ds-csv-X.X.X.jar
 
-    # Platzieren, im selben Verzeichnis, in das die Administrationsoberfläche installiert
+    # Platzieren, im selben Verzeichnis, in das die Verwaltungsoberfläche installiert
     cp fess-ds-csv-X.X.X.jar $FESS_HOME/app/WEB-INF/plugin/
     # oder
     cp fess-ds-csv-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
@@ -55,7 +55,7 @@ Methode 3: JAR-Datei direkt platzieren
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ -> „Datenspeicher“ -> „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -103,8 +103,8 @@ Mehrere Dateien:
    Anführungszeichen eingeschlossen sind und Trennzeichen oder Zeilenumbrüche enthalten, werden
    ohne zusätzliche Parameter korrekt verarbeitet.
    Wie Sie zum bisherigen Verhalten (Anführungszeichenverarbeitung deaktivieren) zurückkehren
-   und was dabei zu beachten ist, erfahren Sie im Abschnitt "Deaktivierung der Anführungszeichen-
-   und Escape-Verarbeitung" weiter unten.
+   und was dabei zu beachten ist, erfahren Sie im Abschnitt „Deaktivierung der Anführungszeichen-
+   und Escape-Verarbeitung“ weiter unten.
 
 Parameterliste
 ~~~~~~~~~~~~~~
@@ -159,13 +159,13 @@ Die folgenden Parameter steuern das CSV-Parsing-Verhalten sowie das Indexierungs
    * - ``escape_disabled``
      - Gibt an, ob die Escape-Verarbeitung deaktiviert ist (Standard: identisch mit dem aufgelösten Wert von ``quote_disabled``). Ein explizit angegebener Wert hat Vorrang.
    * - ``delete_old_docs``
-     - Gibt an, ob nach Abschluss des Crawlings Dokumente gelöscht werden, die zu dieser Datenspeicher-Konfiguration gehören und in der aktuellen Crawling-Sitzung nicht erneut registriert wurden (Standard: true). Wenn Sie mehrere CSV-Dateien zu unterschiedlichen Zeitpunkten in dieselbe Datenspeicher-Konfiguration einspeisen, geben Sie ``false`` an -- sonst werden die zuvor eingespeisten Dokumente gelöscht (Details siehe Abschnitt zur Fehlerbehebung weiter unten).
+     - Gibt an, ob nach Abschluss des Crawlings Dokumente gelöscht werden, die zu dieser Datenspeicher-Konfiguration gehören und in der aktuellen Crawl-Sitzung nicht erneut registriert wurden (Standard: true). Wenn Sie mehrere CSV-Dateien zu unterschiedlichen Zeitpunkten in dieselbe Datenspeicher-Konfiguration einspeisen, geben Sie ``false`` an -- sonst werden die zuvor eingespeisten Dokumente gelöscht (Details siehe Abschnitt zur Fehlerbehebung weiter unten).
    * - ``keep_expires_docs``
-     - Gibt an, ob beim Löschen über ``delete_old_docs`` Dokumente ausgenommen werden, deren Ablaufzeitpunkt ("expires", z. B. über ``time_to_live`` gesetzt) noch nicht erreicht ist (Standard: true). Bei ``false`` werden nicht erneut registrierte Dokumente auch innerhalb ihrer Ablaufzeit gelöscht.
+     - Gibt an, ob beim Löschen über ``delete_old_docs`` Dokumente ausgenommen werden, deren Ablaufzeitpunkt („expires“, z. B. über ``time_to_live`` gesetzt) noch nicht erreicht ist (Standard: true). Bei ``false`` werden nicht erneut registrierte Dokumente auch innerhalb ihrer Ablaufzeit gelöscht.
    * - ``time_to_live``
      - Nach wie vielen Minuten ab dem Registrierungszeitpunkt der Ablaufzeitpunkt eines Dokuments gesetzt wird (in Minuten; Standard: nicht gesetzt, d. h. unbegrenzt).
    * - ``skip_lines``
-     - Anzahl der zu überspringenden Kopfzeilen (Standard: 0)
+     - Anzahl der zu überspringenden ersten Zeilen (Standard: 0)
    * - ``ignore_line_patterns``
      - Reguläres Ausdrucksmuster für zu ignorierende Zeilen. Das Muster muss auf die gesamte Zeile passen (keine Teilübereinstimmung). ``^#.*`` ignoriert beispielsweise Kommentarzeilen, die mit ``#`` beginnen, während ``#`` allein eine Zeile wie ``#comment`` nicht ignoriert.
    * - ``ignore_empty_lines``
@@ -239,8 +239,8 @@ Standard-CSV (RFC 4180-konform)
    Einschließen in Anführungszeichen zu verwenden, wird das Feld mit den Standardeinstellungen
    (Anführungszeichenverarbeitung aktiviert) bereits korrekt als ein einziges Feld verarbeitet.
    Wie Sie zum bisherigen Verhalten (Anführungszeichen als normale Zeichen, Aufteilung der Felder
-   am Trennzeichen) zurückkehren, erfahren Sie im Abschnitt "Deaktivierung der Anführungszeichen-
-   und Escape-Verarbeitung" weiter unten.
+   am Trennzeichen) zurückkehren, erfahren Sie im Abschnitt „Deaktivierung der Anführungszeichen-
+   und Escape-Verarbeitung“ weiter unten.
 
 Deaktivierung der Anführungszeichen- und Escape-Verarbeitung
 -------------------------------------------------------------
@@ -485,7 +485,7 @@ Fehlerbehebung
 Datei nicht gefunden
 --------------------
 
-**Symptom**: Das Crawling wird ausgeführt, aber die Datei wird nicht verarbeitet; im Log erscheint ``is not found``
+**Symptom**: Das Crawling wird ausgeführt, aber die Datei wird nicht verarbeitet; im Protokoll erscheint ``is not found``
 
 **Zu überprüfen**:
 
@@ -581,7 +581,7 @@ Keine Daten abrufbar
 1. Überprüfen Sie, ob die CSV-Datei nicht leer ist
 2. Überprüfen Sie die Skript-Einstellungen (ob Spaltenname- oder ``cell<N>``-Referenzen ohne ``data.``-Präfix angegeben sind)
 3. Überprüfen Sie die Spaltennamen (bei has_header_line=true)
-4. Überprüfen Sie die Logs auf Fehlermeldungen
+4. Überprüfen Sie die Protokolle auf Fehlermeldungen
 5. Prüfen Sie, ob ein Parametername falsch geschrieben ist (ein nicht erkannter
    Parametername wird ohne Warnung ignoriert; ``has_headerline=true`` belässt
    ``has_header_line`` beispielsweise beim Standardwert ``false``)
@@ -599,8 +599,8 @@ Nach Abschluss eines Crawlings löscht |Fess| aus dem Index alle Dokumente, die 
 Datenspeicher-Konfiguration gehören und in der aktuellen Sitzung nicht erneut registriert wurden
 (``delete_old_docs``, Standard: true). Wenn Sie mehrere CSV-Dateien zu unterschiedlichen
 Zeitpunkten in dieselbe Datenspeicher-Konfiguration einspeisen, gelten beim Crawling der später
-eingespeisten Datei die durch die frühere Datei registrierten Inhalte als "in der aktuellen
-Sitzung nicht erneut registriert" und werden gelöscht.
+eingespeisten Datei die durch die frühere Datei registrierten Inhalte als „in der aktuellen
+Sitzung nicht erneut registriert“ und werden gelöscht.
 
 **Lösung**:
 
@@ -613,7 +613,7 @@ einspeisen und deren Inhalte kumulieren möchten, geben Sie Folgendes an.
 
 .. note::
 
-   Mit den Standardeinstellungen tragen die Dokumente eines Data Stores ein Ablaufdatum (die Einstellung „Alte Dokumente löschen“ unter „Allgemein“), und ``keep_expires_docs`` (Standard: true) behält die Dokumente, die eines haben. ``delete_old_docs`` löscht daher standardmäßig nichts, und ein Dokument, dessen Zeile aus der CSV-Datei entfernt wurde, bleibt im Index, bis sein Ablaufdatum verstrichen ist und der Doc Purger es entfernt. Das oben beschriebene Symptom tritt auf, wenn ``keep_expires_docs=false`` angegeben ist oder „Alte Dokumente löschen“ deaktiviert wurde.
+   Mit den Standardeinstellungen tragen die Dokumente eines Datenspeichers ein Ablaufdatum (die Einstellung „Alte Dokumente löschen“ unter „Allgemein“), und ``keep_expires_docs`` (Standard: true) behält die Dokumente, die eines haben. ``delete_old_docs`` löscht daher standardmäßig nichts, und ein Dokument, dessen Zeile aus der CSV-Datei entfernt wurde, bleibt im Index, bis sein Ablaufdatum verstrichen ist und der Doc Purger es entfernt. Das oben beschriebene Symptom tritt auf, wenn ``keep_expires_docs=false`` angegeben ist oder „Alte Dokumente löschen“ deaktiviert wurde.
 
 Große CSV-Dateien
 -----------------
@@ -707,7 +707,7 @@ CSV-Zeilenformat (Ereignistyp)
 -----------------------------------
 
 CSV-Dateien, die an ``CsvListDataStore`` übergeben werden, benötigen pro Zeile mindestens zwei
-Spalten: einen "Ereignistyp" und eine "URL". Weitere Spalten können hinzugefügt und als
+Spalten: einen „Ereignistyp“ und eine „URL“. Weitere Spalten können hinzugefügt und als
 ``cell3``, ``cell4`` ... referenziert werden (z. B. um einen Wert an ``timestamp.overwrite`` zu übergeben).
 
 ::
@@ -735,11 +735,11 @@ die folgenden Parameter anpassen.
    * - ``field.event_type``
      - Spaltenname, in dem der Ereignistyp gespeichert ist (Standard: ``event_type``)
    * - ``event.create``
-     - Wert für "erstellt" (Standard: ``create``)
+     - Wert für „erstellt“ (Standard: ``create``)
    * - ``event.modify``
-     - Wert für "geändert" (Standard: ``modify``)
+     - Wert für „geändert“ (Standard: ``modify``)
    * - ``event.delete``
-     - Wert für "gelöscht" (Standard: ``delete``)
+     - Wert für „gelöscht“ (Standard: ``delete``)
 
 Beispiel für eine CSV-Datei:
 
@@ -759,8 +759,8 @@ Beispiel-Skript (ohne Kopfzeile):
 -------------------------------------------
 
 Wird der Name eines im Skript zusammengestellten Indexfelds mit ``.overwrite`` versehen, wird der
-Wert dieses Feldes nicht aus dem tatsächlichen Crawling-Ergebnis der Datei, sondern aus dem in der
-CSV gesetzten Wert überschrieben.
+Wert dieses Feldes nicht aus dem tatsächlichen Crawl-Ergebnis der Datei übernommen, sondern mit dem
+in der CSV gesetzten Wert überschrieben.
 
 ::
 
@@ -776,8 +776,8 @@ CSV gesetzten Wert überschrieben.
 -----------------------------------------------------------
 
 ``CsvListDataStore`` crawlt tatsächlich die in der CSV enthaltenen URLs; Authentifizierungs- und
-Proxy-Einstellungen, die in der Datenspeicher-Konfiguration des Datei- oder Web-Crawlings
-konfiguriert sind, werden dabei jedoch nicht übernommen. Geben Sie benötigte Einstellungen
+Proxy-Einstellungen, die in der Konfiguration des Dateicrawlings oder des Web-Crawlings
+hinterlegt sind, werden dabei jedoch nicht übernommen. Geben Sie benötigte Einstellungen
 einzeln als Parameter dieser Datenspeicher-Konfiguration an.
 
 Beispiel für SMB-Authentifizierung:
@@ -839,7 +839,7 @@ Bedingte Indizierung
    Wie oben gezeigt, wird eine Zeile, in der ``url`` den Wert ``null`` liefert, nicht als Fehler
    behandelt, sondern stillschweigend übersprungen. Die Anzahl der übersprungenen Zeilen wird pro
    CSV-Datei gezählt und jeweils nach Abschluss der Leseschleife dieser Datei als eine einzelne
-   zusammenfassende WARN-Logzeile ausgegeben (es wird nicht jede fehlgeschlagene URL einzeln
+   zusammenfassende WARN-Protokollzeile ausgegeben (es wird nicht jede Fehler-URL einzeln
    protokolliert; werden mehrere CSV-Dateien verarbeitet, erscheint pro Datei eine WARN-Zeile).
 
 Mehrere Spalten kombinieren

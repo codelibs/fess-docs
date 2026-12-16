@@ -19,12 +19,12 @@ Um die Mapping-Konfigurationsübersichtsseite zu öffnen, wählen Sie im linken 
 
 Klicken Sie auf den Konfigurationsnamen, um ihn zu bearbeiten.
 
-Die Schaltflächen oben rechts auf der Seite sind „Wörterbuch" (zurück zur Wörterbuchübersicht), „Liste", „Neu erstellen", „Herunterladen" und „Hochladen" (öffnen die Download-Seite bzw. die Upload-Seite).
+Die Schaltflächen oben rechts auf der Seite sind „Wörterbuch“ (zurück zur Wörterbuchübersicht), „Liste“, „Neu erstellen“, „Herunterladen“ und „Hochladen“ (öffnen die Download-Seite bzw. die Upload-Seite).
 
 Konfigurationsmethode
 ---------------------
 
-Um die Mapping-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen".
+Um die Mapping-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläche „Neu erstellen“.
 
 |image1|
 
@@ -77,7 +77,7 @@ weil die morphologische Analyse sie benötigt, und vereinheitlicht nur Schreibwe
    seine Analyse-Einstellungen und Wörterbücher, bis er neu indexiert wird. Um sie auf einen
    bestehenden Index anzuwenden, indexieren Sie auf der Seite :doc:`maintenance-guide` mit
    aktiviertem „Wörterbücher zurücksetzen“ neu. Das Zurücksetzen überschreibt Änderungen an
-   ``mapping.txt`` / ``ja/mapping.txt``, die in der Administrationsoberfläche vorgenommen wurden.
+   ``mapping.txt`` / ``ja/mapping.txt``, die in der Verwaltungsoberfläche vorgenommen wurden.
 
 .. |image0| image:: ../../../resources/images/de/15.11/admin/mapping-1.png
 .. |image1| image:: ../../../resources/images/de/15.11/admin/mapping-2.png

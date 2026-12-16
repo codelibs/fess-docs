@@ -21,11 +21,11 @@ Das Standard-Administratorpasswort (``admin`` / ``admin``) muss unbedingt geänd
 
 **Vorgehensweise:**
 
-1. Anmeldung in der Verwaltungsseite: http://localhost:8080/admin
-2. Klicken Sie auf „Benutzer" → „Benutzer"
+1. Melden Sie sich an der Verwaltungsoberfläche an: http://localhost:8080/admin
+2. Klicken Sie auf „Benutzer“ → „Benutzer“
 3. Wählen Sie den Benutzer ``admin``
 4. Setzen Sie ein starkes Passwort
-5. Klicken Sie auf die Schaltfläche „Aktualisieren"
+5. Klicken Sie auf die Schaltfläche „Aktualisieren“
 
 .. note::
 
@@ -33,7 +33,7 @@ Das Standard-Administratorpasswort (``admin`` / ``admin``) muss unbedingt geänd
 
 .. note::
 
-   Meldet sich ein lokaler Benutzer mit einem Passwort an, das in ``password.invalid.admin.passwords`` aufgeführt ist (standardmäßig ``admin``), kann die Sitzung nur das Passwort ändern, bis es geändert ist. Die Verwaltungsoberfläche und andere Seiten werden auf die Seite zum Ändern des Passworts geleitet, und ``/api/v2`` antwortet mit ``403 password_change_required`` (siehe :ref:`api-password-change-required`). Auch die von Plugins bereitgestellten Web-APIs (etwa ``/api/v1``, ``/json``, ``/suggest`` und ``/mcp``) antworten einer solchen Sitzung mit ``403 password_change_required``. Anfragen ohne Sitzung, etwa Aufrufe der Admin-API und andere Anfragen, die nur ein Zugriffstoken verwenden, sind nicht betroffen. LDAP- und SSO-Benutzer sind nicht betroffen. Ein leeres ``password.invalid.admin.passwords`` schaltet die Prüfung ab. Verwendet ein Skript eine Sitzung, die mit dem Initialpasswort angemeldet wurde, ändern Sie zuerst das Passwort. Bei einer Neuinstallation können Sie stattdessen vor dem ersten Start mit ``bin/fess-setup init`` oder ``index.user.initial_password`` ein anderes Initialpasswort setzen.
+   Meldet sich ein lokaler Benutzer mit einem Passwort an, das in ``password.invalid.admin.passwords`` aufgeführt ist (standardmäßig ``admin``), kann die Sitzung nur das Passwort ändern, bis es geändert ist. Die Verwaltungsoberfläche und andere Seiten werden auf die Seite zum Ändern des Passworts geleitet, und ``/api/v2`` antwortet mit ``403 password_change_required`` (siehe :ref:`api-password-change-required`). Auch die von Plugins bereitgestellten Web-APIs (etwa ``/api/v1``, ``/json``, ``/suggest`` und ``/mcp``) antworten einer solchen Sitzung mit ``403 password_change_required``. Anfragen ohne Sitzung, etwa Aufrufe der Admin API und andere Anfragen, die nur ein Zugriffstoken verwenden, sind nicht betroffen. LDAP- und SSO-Benutzer sind nicht betroffen. Ein leeres ``password.invalid.admin.passwords`` schaltet die Prüfung ab. Verwendet ein Skript eine Sitzung, die mit dem Initialpasswort angemeldet wurde, ändern Sie zuerst das Passwort. Bei einer Neuinstallation können Sie stattdessen vor dem ersten Start mit ``bin/fess-setup init`` oder ``index.user.initial_password`` ein anderes Initialpasswort setzen.
 
 **Empfohlene Passwort-Richtlinie:**
 
@@ -54,15 +54,15 @@ Das Standard-Administratorpasswort (``admin`` / ``admin``) muss unbedingt geänd
 
 |Fess| speichert das Passwort eines lokalen Benutzers als Hash. ``app.password.algorithm`` (Standard: ``bcrypt``) wählt den Algorithmus für neue und geänderte Passwörter, und ``app.password.bcrypt.cost`` (Standard: ``10``) legt den Kostenfaktor von BCrypt fest. Solange ``app.password.upgrade.enabled`` den Wert ``true`` hat (Standard), erhält ein Benutzer, dessen gespeicherter Hash älter ist (ein alter Hash ohne Präfix ``{id}``, der Hash eines anderen Algorithmus oder ein BCrypt-Hash mit niedrigerem Kostenfaktor), bei der nächsten erfolgreichen Anmeldung einen neuen Hash. Der Algorithmus ist eine Komponente, ein Plugin kann also einen anderen bereitstellen (siehe :ref:`webapp-plugin-password-encoder`).
 
-Die Byte-Begrenzung gehört zum Algorithmus. BCrypt liest nur die ersten 72 Bytes eines Passworts in UTF-8. Seit 15.10 wird daher ein Passwort, das länger als 72 Bytes ist, beim Festlegen (Benutzerverwaltung, erzwungene Passwortänderung im Anmeldeformular, ``/api/v2/auth/password`` und Admin-API) mit „Das Passwort darf höchstens 72 Bytes lang sein." abgelehnt, unabhängig davon, was ``password.max.length`` (standardmäßig 100 Zeichen) erlaubt. Ein Zeichen außerhalb von ASCII belegt mehr als ein Byte (3 Bytes bei den meisten japanischen, chinesischen und koreanischen Zeichen). Ein Konto, dessen Passwort zuvor länger als 72 Bytes festgelegt wurde, kann sich weiterhin anmelden, weil die Prüfung eines Passworts keine Längenbegrenzung anwendet. Es werden jedoch nur die ersten 72 Bytes verglichen; jedes beliebige Ende nach dem 72. Byte wird daher akzeptiert. Das Festlegen eines neuen Passworts (höchstens 72 Bytes) beseitigt das.
+Die Byte-Begrenzung gehört zum Algorithmus. BCrypt liest nur die ersten 72 Bytes eines Passworts in UTF-8. Seit 15.10 wird daher ein Passwort, das länger als 72 Bytes ist, beim Festlegen (Benutzerverwaltung, erzwungene Passwortänderung im Anmeldeformular, ``/api/v2/auth/password`` und Admin API) mit „Das Passwort darf höchstens 72 Bytes lang sein.“ abgelehnt, unabhängig davon, was ``password.max.length`` (standardmäßig 100 Zeichen) erlaubt. Ein Zeichen außerhalb von ASCII belegt mehr als ein Byte (3 Bytes bei den meisten japanischen, chinesischen und koreanischen Zeichen). Ein Konto, dessen Passwort zuvor länger als 72 Bytes festgelegt wurde, kann sich weiterhin anmelden, weil die Prüfung eines Passworts keine Längenbegrenzung anwendet. Es werden jedoch nur die ersten 72 Bytes verglichen; jedes beliebige Ende nach dem 72. Byte wird daher akzeptiert. Das Festlegen eines neuen Passworts (höchstens 72 Bytes) beseitigt das.
 
 **Sitzungen nach einer Passwortänderung:**
 
-Wird das Passwort eines lokalen Benutzers geändert, sei es durch den Benutzer selbst oder durch einen Administrator auf der Benutzerverwaltungsseite oder über die Admin-REST-API, enden die übrigen Anmeldesitzungen dieses Benutzers bei ihrer nächsten Prüfung (siehe unten). Jede Anmeldesitzung liest den Zeitpunkt der letzten Passwortänderung höchstens einmal je ``password.changed.check.interval`` aus ``fess_config.properties`` aus dem Benutzerindex (Standard: ``60`` Sekunden; bei ``0`` oder weniger wird bei jeder Anfrage geprüft), sodass die übrigen Sitzungen auf jedem Knoten innerhalb dieser Anzahl von Sekunden enden. Über LDAP oder SSO authentifizierte Benutzer sind nicht betroffen, da ihre Passwörter außerhalb von |Fess| verwaltet werden.
+Wird das Passwort eines lokalen Benutzers geändert, sei es durch den Benutzer selbst oder durch einen Administrator auf der Benutzerverwaltungsseite oder über die Admin API, enden die übrigen Anmeldesitzungen dieses Benutzers bei ihrer nächsten Prüfung (siehe unten). Jede Anmeldesitzung liest den Zeitpunkt der letzten Passwortänderung höchstens einmal je ``password.changed.check.interval`` aus ``fess_config.properties`` aus dem Benutzerindex (Standard: ``60`` Sekunden; bei ``0`` oder weniger wird bei jeder Anfrage geprüft), sodass die übrigen Sitzungen auf jedem Knoten innerhalb dieser Anzahl von Sekunden enden. Über LDAP oder SSO authentifizierte Benutzer sind nicht betroffen, da ihre Passwörter außerhalb von |Fess| verwaltet werden.
 
 **Sitzungen nach einer Änderung von Rollen oder Gruppen:**
 
-Werden die Rollen oder die Gruppen eines lokalen Benutzers geändert, nachdem eine Sitzung geöffnet wurde, endet die Anmeldesitzung dieses Benutzers. Das gilt für die Bearbeitung des Benutzers (auf der Benutzerverwaltungsseite oder über die Admin-REST-API) und auch für das Löschen einer Rolle oder einer Gruppe, die der Benutzer hatte. Das Prüfintervall ist dasselbe ``password.changed.check.interval`` (Standard: ``60`` Sekunden) wie bei einer Passwortänderung. Anders als bei einer Passwortänderung gibt es keine Ausnahme für die Sitzung, die die Änderung vorgenommen hat: Ändert ein Administrator beispielsweise die eigenen Rollen, endet auch die Sitzung des Administrators, und er muss sich erneut anmelden. Eine beendete Sitzung wird im Audit-Protokoll als ``SESSION_END`` mit ``reason`` ``permissions_changed`` aufgezeichnet. Über LDAP oder SSO authentifizierte Benutzer sind nicht betroffen, da ihre Rollen und Gruppen bei jeder Anmeldung vom Identity Provider bezogen werden.
+Werden die Rollen oder die Gruppen eines lokalen Benutzers geändert, nachdem eine Sitzung geöffnet wurde, endet die Anmeldesitzung dieses Benutzers. Das gilt für die Bearbeitung des Benutzers (auf der Benutzerverwaltungsseite oder über die Admin API) und auch für das Löschen einer Rolle oder einer Gruppe, die der Benutzer hatte. Das Prüfintervall ist dasselbe ``password.changed.check.interval`` (Standard: ``60`` Sekunden) wie bei einer Passwortänderung. Anders als bei einer Passwortänderung gibt es keine Ausnahme für die Sitzung, die die Änderung vorgenommen hat: Ändert ein Administrator beispielsweise die eigenen Rollen, endet auch die Sitzung des Administrators, und er muss sich erneut anmelden. Eine beendete Sitzung wird im Audit-Protokoll als ``SESSION_END`` mit ``reason`` ``permissions_changed`` aufgezeichnet. Über LDAP oder SSO authentifizierte Benutzer sind nicht betroffen, da ihre Rollen und Gruppen bei jeder Anmeldung von der Authentifizierungsquelle bezogen werden.
 
 Chiffrierschlüssel ändern
 -------------------------
@@ -124,7 +124,7 @@ Nginx-Konfigurationsbeispiel::
 
     server {
         listen 443 ssl http2;
-        server_name ihre-fess-domain.com;
+        server_name your-fess-domain.com;
 
         ssl_certificate /path/to/cert.pem;
         ssl_certificate_key /path/to/key.pem;
@@ -188,7 +188,7 @@ IP-Adressbeschränkung::
 Zugriffskontroll-Konfiguration
 -------------------------------
 
-Erwägen Sie, den Zugriff auf die Verwaltungsseite auf bestimmte IP-Adressen zu beschränken.
+Erwägen Sie, den Zugriff auf die Verwaltungsoberfläche auf bestimmte IP-Adressen zu beschränken.
 
 Nginx-Zugriffsbeschränkungsbeispiel::
 
@@ -208,7 +208,7 @@ Rollen und Zugriffskontrolle
 - ``admin``: Administratorrolle, die alle Operationen einschließlich der Verwaltungsseite ausführen kann.
 - ``guest``: Rolle, die nicht angemeldeten (anonymen) Benutzern zugewiesen wird.
 
-Alle anderen Rollen können frei über die Verwaltungsseite erstellt werden. In |Fess| ist eine Rolle ein Tag, das nur einen Namen besitzt, und wird hauptsächlich zur Zugriffskontrolle von Suchergebnissen verwendet (welche Dokumente ein Benutzer einsehen darf). Eine Ausnahme bildet eine Rolle mit dem Namen ``admin-``, gefolgt vom Namen einer Verwaltungsseite, etwa ``admin-user`` oder ``admin-scheduler``: Sie erlaubt es einem Benutzer, diese Seite zu öffnen, und die ``-view``-Form, etwa ``admin-user-view``, erlaubt reinen Lesezugriff.
+Alle anderen Rollen können frei über die Verwaltungsoberfläche erstellt werden. In |Fess| ist eine Rolle ein Tag, das nur einen Namen besitzt, und wird hauptsächlich zur Zugriffskontrolle von Suchergebnissen verwendet (welche Dokumente ein Benutzer einsehen darf). Eine Ausnahme bildet eine Rolle mit dem Namen ``admin-``, gefolgt vom Namen einer Verwaltungsseite, etwa ``admin-user`` oder ``admin-scheduler``: Sie erlaubt es einem Benutzer, diese Seite zu öffnen, und die ``-view``-Form, etwa ``admin-user-view``, erlaubt reinen Lesezugriff.
 
 .. warning::
 
@@ -218,16 +218,16 @@ Befolgen Sie das Prinzip der geringsten Rechte: Gewähren Sie die Administratorr
 
 **Vorgehensweise:**
 
-1. Klicken Sie in der Verwaltungsseite auf „Benutzer" → „Rolle"
+1. Klicken Sie in der Verwaltungsoberfläche auf „Benutzer“ → „Rolle“
 2. Erstellen Sie die erforderlichen Rollen
-3. Weisen Sie Benutzern unter „Benutzer" → „Benutzer" Rollen zu
+3. Weisen Sie Benutzern unter „Benutzer“ → „Benutzer“ Rollen zu
 
 Audit-Protokollierung
 ----------------------
 
-Der Systembetriebsverlauf, wie Authentifizierung und administrative Operationen, wird standardmäßig als Audit-Protokoll aufgezeichnet. Das Audit-Protokoll wird vom Logger ``fess.log.audit`` ausgegeben, der in ``log4j2.xml`` definiert ist, und sein Standard-Ausgabeziel ist ``audit.log``.
+Der Verlauf von Systemoperationen, etwa Authentifizierung und administrativen Vorgängen, wird standardmäßig als Audit-Protokoll aufgezeichnet. Das Audit-Protokoll wird vom Logger ``fess.log.audit`` ausgegeben, der in ``log4j2.xml`` definiert ist, und sein Standard-Ausgabeziel ist ``audit.log``.
 
-Da dies standardmäßig aktiviert ist, ist keine zusätzliche Konfiguration erforderlich. Um das Ausgabeziel oder die Protokollstufe anzupassen, bearbeiten Sie die folgende Definition in ``log4j2.xml``::
+Da dies standardmäßig aktiviert ist, ist keine zusätzliche Konfiguration erforderlich. Um das Ausgabeziel oder die Protokollebene anzupassen, bearbeiten Sie die folgende Definition in ``log4j2.xml``::
 
     <Logger name="fess.log.audit" additivity="false" level="info">
         <AppenderRef ref="AuditFile"/>
@@ -256,13 +256,13 @@ Jeder Audit-Eintrag ist eine Zeile aus tabulatorgetrennten ``key:value``-Feldern
      - eine Anmeldung abgelehnt wird, im Anmeldeformular, in der Anmelde-API oder per SSO. Auch eine Anmeldung, die ein SSO-Authentifikator mit einer Ausnahme ablehnt, wird erfasst.
    * - ``ACCESS``
      - ``user``, ``path``, ``execute``, ``method``, ``id``
-     - eine Anfrage an eine Verwaltungsseite oder die Admin-REST-API eingeht, bevor die Aktion ausgeführt wird. Bei der Admin-REST-API geschieht das, nachdem das Zugriffstoken akzeptiert wurde.
+     - eine Anfrage an die Verwaltungsoberfläche oder die Admin API eingeht, bevor die Aktion ausgeführt wird. Bei der Admin API geschieht das, nachdem das Zugriffstoken akzeptiert wurde.
    * - ``ACCESS_DENIED``
      - ``user``, ``path``
-     - eine Anfrage an eine Verwaltungsseite wegen der Rollen des Benutzers abgelehnt wird oder eine Anfrage an die Admin-REST-API von der Prüfung des Zugriffstokens abgelehnt wird (die API antwortet mit HTTP 401).
+     - eine Anfrage an die Verwaltungsoberfläche wegen der Rollen des Benutzers abgelehnt wird oder eine Anfrage an die Admin API von der Prüfung des Zugriffstokens abgelehnt wird (die API antwortet mit HTTP 401).
    * - ``UPDATE_PASSWORD``
      - ``user``, ``target``
-     - ein Passwort geändert wird: von einem Benutzer über die Anmeldeseite oder ``/api/v2/auth/password`` oder von einem Administrator, der auf der Benutzerverwaltungsseite oder über die Admin-REST-API ein neues Passwort für einen Benutzer setzt.
+     - ein Passwort geändert wird: von einem Benutzer über die Anmeldeseite oder ``/api/v2/auth/password`` oder von einem Administrator, der auf der Benutzerverwaltungsseite oder über die Admin API ein neues Passwort für einen Benutzer setzt.
    * - ``UPDATE_PERMISSION``
      - ``user``, ``permissions``
      - die Berechtigungen eines LDAP-Benutzers aktualisiert werden.
@@ -277,8 +277,8 @@ Jeder Audit-Eintrag ist eine Zeile aus tabulatorgetrennten ``key:value``-Feldern
      - ein Skript ausgeführt wird. Siehe :doc:`../config/scripting-overview`.
 
 - ``LOGIN_FAILURE``: ``user`` ist der eingegebene Benutzername und ``class`` der Typ der Anmeldeinformationen. Lehnt ein SSO-Authentifikator eine Anmeldung mit einer Ausnahme ab, wurden keine Anmeldeinformationen ermittelt; der Eintrag enthält dann weder ``user`` noch ``class``, und nichts aus der Ausnahme wird geschrieben.
-- ``ACCESS``: ``user`` ist der angemeldete Benutzer, wenn die Anfrage eine Sitzung mitbringt. Wird die Admin-REST-API nur mit einem Zugriffstoken und ohne Sitzung aufgerufen, ist es der Name des Zugriffstokens (das Token selbst wird nie geschrieben; ``-``, wenn der Name nicht ermittelt werden kann). ``user`` von ``ACCESS_DENIED`` folgt derselben Regel. ``method`` ist die HTTP-Methode. ``id`` ist der Wert des Anfrageparameters ``id`` und wird nur geschrieben, wenn die Anfrage ihn enthält (bei einer Upload-Anfrage wird er nicht gelesen). Kein anderer Anfrageparameter wird geschrieben, weil die Verwaltungsformulare Passwörter und Schlüssel enthalten.
-- ``ACCESS_DENIED``: Bei einer abgelehnten Anfrage an die Admin-REST-API wird nur der Pfad der Anfrage geschrieben. Weder das Zugriffstoken noch der Parameter, der es übermittelt hat, wird erfasst.
+- ``ACCESS``: ``user`` ist der angemeldete Benutzer, wenn die Anfrage eine Sitzung mitbringt. Wird die Admin API nur mit einem Zugriffstoken und ohne Sitzung aufgerufen, ist es der Name des Zugriffstokens (das Token selbst wird nie geschrieben; ``-``, wenn der Name nicht ermittelt werden kann). ``user`` von ``ACCESS_DENIED`` folgt derselben Regel. ``method`` ist die HTTP-Methode. ``id`` ist der Wert des Anfrageparameters ``id`` und wird nur geschrieben, wenn die Anfrage ihn enthält (bei einer Upload-Anfrage wird er nicht gelesen). Kein anderer Anfrageparameter wird geschrieben, weil die Verwaltungsformulare Passwörter und Schlüssel enthalten.
+- ``ACCESS_DENIED``: Bei einer abgelehnten Anfrage an die Admin API wird nur der Pfad der Anfrage geschrieben. Weder das Zugriffstoken noch der Parameter, der es übermittelt hat, wird erfasst.
 - ``REGISTER_PASSKEY`` und ``DELETE_PASSKEY``: ``user`` ist der Benutzer, der den Vorgang ausgeführt hat, und ``target`` der Name des Benutzers, dem der Passkey gehört. ``credentialId`` sind die ersten 8 Zeichen der Credential-ID, gefolgt von ``...``, wenn sie länger ist. Der Schlüssel des Passkeys wird nie geschrieben.
 - ``UPDATE_PASSWORD``: ``user`` ist der Benutzer, der das Passwort geändert hat, und ``target`` der Name des Benutzers, dessen Passwort geändert wurde. Das Passwort und sein Hash werden nie geschrieben, und eine abgelehnte Änderung erzeugt keinen Eintrag.
 - ``SESSION_END``: ``user`` ist der Benutzer, dessen Sitzung endete, und ``reason`` der Grund. ``password_changed``: Das Passwort des Benutzers wurde geändert, nachdem die Sitzung geöffnet wurde. ``permissions_changed``: Die Rollen oder die Gruppen des lokalen Benutzers wurden geändert, nachdem die Sitzung geöffnet wurde (durch Bearbeiten des Benutzers oder durch Löschen einer Rolle oder einer Gruppe, die der Benutzer hatte). ``user_not_found``: Das Dokument des lokalen Benutzers existiert nicht mehr, zum Beispiel weil der Benutzer gelöscht oder umbenannt wurde. ``idp_session_ended``: Der Identity Provider hat seine Sitzung beendet (das ``SessionNotOnOrAfter`` von SAML, siehe :doc:`../config/sso-saml`, oder das Back-Channel-Logout von OpenID Connect, siehe :doc:`../config/sso-oidc`).
@@ -311,7 +311,7 @@ Beispiel für verschlüsselte Backups::
     $ tar czf fess-backup.tar.gz /etc/fess
     $ gpg --symmetric --cipher-algo AES256 fess-backup.tar.gz
 
-Das Datenverzeichnis eines laufenden OpenSearch (``/var/lib/opensearch``) lässt sich durch Kopieren der Dateien nicht konsistent sichern. Verwenden Sie für die Indexdaten die `Snapshot-Funktion von OpenSearch <https://docs.opensearch.org/latest/tuning-your-cluster/availability-and-recovery/snapshots/index/>`__. Die Konfigurationsdaten von |Fess| können auf der Backup-Seite der Administrationsoberfläche heruntergeladen werden (siehe :doc:`../admin/backup-guide`).
+Das Datenverzeichnis eines laufenden OpenSearch (``/var/lib/opensearch``) lässt sich durch Kopieren der Dateien nicht konsistent sichern. Verwenden Sie für die Indexdaten die `Snapshot-Funktion von OpenSearch <https://docs.opensearch.org/latest/tuning-your-cluster/availability-and-recovery/snapshots/index/>`__. Die Konfigurationsdaten von |Fess| können auf der Backup-Seite der Verwaltungsoberfläche heruntergeladen werden (siehe :doc:`../admin/backup-guide`).
 
 Sicherheits-Best-Practices
 ===========================
@@ -333,7 +333,7 @@ Netzwerk-Isolation
 Regelmäßige Sicherheitsaudits
 ------------------------------
 
-- Regelmäßige Überprüfung von Zugriffslogs
+- Regelmäßige Überprüfung von Zugriffsprotokollen
 - Erkennung abnormaler Zugriffsmuster
 - Regelmäßige Durchführung von Schwachstellen-Scans
 
@@ -364,7 +364,7 @@ Netzwerksicherheit
 ------------------
 
 - [ ] Unnötige Ports mit Firewall geschlossen
-- [ ] Zugriff auf Verwaltungsseite IP-beschränkt (falls möglich)
+- [ ] Zugriff auf die Verwaltungsoberfläche IP-beschränkt (falls möglich)
 - [ ] Zugriff auf OpenSearch nur auf internes Netzwerk beschränkt
 
 Zugriffskontrolle
@@ -379,7 +379,7 @@ Zugriffskontrolle
 
 - [ ] Bestätigt, dass die Audit-Protokollierung aktiviert ist
 - [ ] Aufbewahrungsdauer für Protokolle konfiguriert
-- [ ] Log-Überwachungsmechanismus eingerichtet (falls möglich)
+- [ ] Protokollüberwachungsmechanismus eingerichtet (falls möglich)
 
 Backup und Recovery
 -------------------

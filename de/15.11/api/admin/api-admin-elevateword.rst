@@ -5,8 +5,9 @@ ElevateWord API
 Übersicht
 =========
 
-Die ElevateWord API dient zur Verwaltung von Elevate Words (Beeinflussung des Suchrangs für bestimmte Schlüsselwörter) in |Fess|.
-Für bestimmte Suchanfragen können Sie bestimmte Dokumente höher oder niedriger platzieren.
+Die ElevateWord API dient zur Verwaltung von Elevate Words (Wörter, die den Vorschlagskandidaten hinzugefügt werden) in |Fess|.
+Die Vorschlagswörter für Schlüsselwörter werden automatisch aus Suchanfragen und indexierten Inhalten erzeugt; Sie können ihnen Wörter hinzufügen.
+Ein Elevate Word ändert den Rang der Suchergebnisse nicht; dazu siehe die :doc:`api-admin-keymatch` und die :doc:`api-admin-boostdoc`.
 
 Basis-URL
 =========
@@ -27,7 +28,7 @@ Endpunktliste
      - Beschreibung
    * - GET
      - /settings
-     - Elevate Word Liste abrufen
+     - Liste der Elevate Words abrufen
    * - GET
      - /setting/{id}
      - Elevate Word abrufen
@@ -42,15 +43,15 @@ Endpunktliste
      - Elevate Word löschen
    * - POST
      - /upload
-     - Elevate Word CSV hochladen
+     - CSV-Datei mit Elevate Words hochladen
    * - GET
      - /download
-     - Elevate Word CSV herunterladen
+     - CSV-Datei mit Elevate Words herunterladen
 
-Elevate Word Liste abrufen
-==========================
+Liste der Elevate Words abrufen
+===============================
 
-Request
+Anfrage
 -------
 
 ::
@@ -79,12 +80,12 @@ Parameter
    * - ``id``
      - String
      - Nein
-     - Exact-Match-Filter nach Elevate-Word-ID
+     - Filtert anhand der exakten Übereinstimmung mit der Elevate-Word-ID
 
-Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte in der URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
+Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -108,15 +109,15 @@ Response
 Elevate Word abrufen
 ====================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/elevateword/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -137,7 +138,7 @@ Response
 Elevate Word erstellen
 ======================
 
-Request
+Anfrage
 -------
 
 ::
@@ -145,7 +146,7 @@ Request
     POST /api/admin/elevateword/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -184,8 +185,8 @@ Feldbeschreibungen
      - Nein
      - Ziel-Label-IDs (Array von Zeichenketten)
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -200,7 +201,7 @@ Response
 Elevate Word aktualisieren
 ==========================
 
-Request
+Anfrage
 -------
 
 ::
@@ -208,7 +209,7 @@ Request
     PUT /api/admin/elevateword/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -230,8 +231,8 @@ Request-Body
    - ``id`` - ID des zu aktualisierenden Elevate Words
    - ``version_no`` - Versionsnummer für optimistisches Sperren. Geben Sie den Wert an, der über ``GET /setting/{id}`` abgerufen wurde.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -246,15 +247,15 @@ Response
 Elevate Word löschen
 ====================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/elevateword/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -266,12 +267,12 @@ Response
       }
     }
 
-Elevate Word CSV hochladen
-==========================
+CSV-Datei mit Elevate Words hochladen
+=====================================
 
-Registriert Elevate Words gesammelt aus einer CSV-Datei. Die Datei wird als ``multipart/form-data`` gesendet. Der Import wird serverseitig asynchron ausgeführt.
+Registriert Elevate Words in einem Durchgang aus einer CSV-Datei. Die Datei wird als ``multipart/form-data`` gesendet. Der Import wird serverseitig asynchron ausgeführt.
 
-Request
+Anfrage
 -------
 
 ::
@@ -293,8 +294,8 @@ Parameter
      - Ja
      - Hochzuladende Elevate-Word-CSV-Datei
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -304,12 +305,12 @@ Response
       }
     }
 
-Elevate Word CSV herunterladen
-==============================
+CSV-Datei mit Elevate Words herunterladen
+=========================================
 
 Lädt die registrierten Elevate Words als CSV-Datei (``elevate.csv``) herunter. Die Antwort ist ein Stream vom Typ ``application/octet-stream``.
 
-Request
+Anfrage
 -------
 
 ::
@@ -372,4 +373,4 @@ Referenzinformationen
 - :doc:`api-admin-overview` - Admin API Übersicht
 - :doc:`api-admin-keymatch` - KeyMatch API
 - :doc:`api-admin-boostdoc` - BoostDoc API
-- :doc:`../../admin/elevateword-guide` - Elevate Word Verwaltungsanleitung
+- :doc:`../../admin/elevateword-guide` - Elevate-Word-Verwaltungsanleitung

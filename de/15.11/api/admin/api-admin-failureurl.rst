@@ -5,7 +5,7 @@ FailureUrl API
 Übersicht
 =========
 
-Die FailureUrl API dient zur Verwaltung von fehlgeschlagenen Crawl-URLs in |Fess|.
+Die FailureUrl API dient zur Verwaltung von Fehler-URLs in |Fess|.
 Sie können URLs, bei denen während des Crawlings ein Fehler aufgetreten ist, auflisten, einzeln abrufen und löschen.
 
 Basis-URL
@@ -27,21 +27,21 @@ Endpunktliste
      - Beschreibung
    * - GET
      - /logs
-     - Fehlgeschlagene URLs auflisten
+     - Fehler-URLs auflisten
    * - GET
      - /log/{id}
-     - Fehlgeschlagene URL abrufen
+     - Fehler-URL abrufen
    * - DELETE
      - /log/{id}
-     - Fehlgeschlagene URL löschen
+     - Fehler-URL löschen
    * - DELETE
      - /all
-     - Alle fehlgeschlagenen URLs löschen
+     - Alle Fehler-URLs löschen
 
-Fehlgeschlagene URLs auflisten
-==============================
+Fehler-URLs auflisten
+=====================
 
-Request
+Anfrage
 -------
 
 ::
@@ -74,20 +74,20 @@ Parameter
    * - ``error_count_min``
      - Integer
      - Nein
-     - Untergrenze für die Fehleranzahl (größer als oder gleich dem angegebenen Wert)
+     - Untergrenze für die Fehleranzahl (größer oder gleich dem angegebenen Wert)
    * - ``error_count_max``
      - Integer
      - Nein
-     - Obergrenze für die Fehleranzahl (kleiner als oder gleich dem angegebenen Wert)
+     - Obergrenze für die Fehleranzahl (kleiner oder gleich dem angegebenen Wert)
    * - ``error_name``
      - String
      - Nein
      - Fehlername-Filter (Wildcard-Abgleich mit dem gespeicherten vollständig qualifizierten Klassennamen; ``*`` ``?`` werden unterstützt)
 
-Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte in der URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
+Diese Parameter werden im JSON-Anfragekörper angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfragekörper werden daher immer die ersten 25 Einträge zurückgegeben.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -123,8 +123,8 @@ Response
       }
     }
 
-Response-Felder
-~~~~~~~~~~~~~~~
+Antwortfelder
+~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -133,25 +133,25 @@ Response-Felder
    * - Feld
      - Beschreibung
    * - ``id``
-     - Fehlgeschlagene-URL-ID
+     - Fehler-URL-ID
    * - ``url``
-     - Die fehlgeschlagene URL
+     - Die Fehler-URL
    * - ``thread_name``
      - Thread-Name
    * - ``error_name``
      - Fehlername (vollständig qualifizierter Klassenname der aufgetretenen Ausnahme; z. B. ``java.net.ConnectException``)
    * - ``error_log``
-     - Fehlerprotokoll (Ausnahme-Meldung oder Stack-Trace)
+     - Fehlerprotokoll (Ausnahmemeldung oder Stacktrace)
    * - ``error_count``
      - Anzahl der aufgetretenen Fehler (numerischer Wert als Zeichenkette)
    * - ``last_access_time``
      - Letzte Zugriffszeit (Epoch-Millisekunden als Zeichenkette)
    * - ``content_length``
-     - Größe des Dokuments in Bytes (ein numerischer Wert als Zeichenfolge)
+     - Größe des Dokuments in Bytes (ein numerischer Wert als Zeichenkette)
    * - ``mime_type``
      - MIME-Typ des Dokuments
    * - ``http_status_code``
-     - HTTP-Status (ein numerischer Wert als Zeichenfolge; nur ``http``-/``https``-URLs)
+     - HTTP-Status (ein numerischer Wert als Zeichenkette; nur ``http``-/``https``-URLs)
    * - ``config_id``
      - Crawl-Konfigurations-ID
 
@@ -161,20 +161,20 @@ Response-Felder
 
 .. note::
 
-   ``content_length``, ``mime_type`` und ``http_status_code`` sind nur enthalten, wenn der Crawler sie kannte; andernfalls entfällt das Feld. Welche Fehler diese Angaben haben, steht unter :doc:`../../admin/failureurl-guide`.
+   ``content_length``, ``mime_type`` und ``http_status_code`` sind nur enthalten, wenn der Crawler sie kannte; andernfalls entfällt das Feld. Zu den erfassten Fehlern siehe :doc:`../../admin/failureurl-guide`.
 
-Fehlgeschlagene URL abrufen
-===========================
+Fehler-URL abrufen
+==================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/failureurl/log/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -194,18 +194,18 @@ Response
       }
     }
 
-Fehlgeschlagene URL löschen
-===========================
+Fehler-URL löschen
+==================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/failureurl/log/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -215,20 +215,20 @@ Response
       }
     }
 
-Alle fehlgeschlagenen URLs löschen
-==================================
+Alle Fehler-URLs löschen
+========================
 
-Löscht alle fehlgeschlagenen URLs. Es gibt keine Parameter.
+Löscht alle Fehler-URLs. Es gibt keine Parameter.
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/failureurl/all
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -267,8 +267,8 @@ Fehlertypen
 Verwendungsbeispiele
 ====================
 
-Fehlgeschlagene URLs auflisten
-------------------------------
+Fehler-URLs auflisten
+---------------------
 
 .. code-block:: bash
 
@@ -299,24 +299,24 @@ Nach Fehlername filtern
          -H "Content-Type: application/json" \
          -d '{"error_name": "*ConnectException"}'
 
-Fehlgeschlagene URL abrufen
----------------------------
+Fehler-URL abrufen
+------------------
 
 .. code-block:: bash
 
     curl -X GET "http://localhost:8080/api/admin/failureurl/log/failure_id_1" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-Fehlgeschlagene URL löschen
----------------------------
+Fehler-URL löschen
+------------------
 
 .. code-block:: bash
 
     curl -X DELETE "http://localhost:8080/api/admin/failureurl/log/failure_id_1" \
          -H "Authorization: Bearer YOUR_TOKEN"
 
-Alle fehlgeschlagenen URLs löschen
-----------------------------------
+Alle Fehler-URLs löschen
+------------------------
 
 .. code-block:: bash
 
@@ -339,6 +339,6 @@ Referenzinformationen
 =====================
 
 - :doc:`api-admin-overview` - Admin API Übersicht
-- :doc:`api-admin-crawlinginfo` - Crawl-Informationen API
-- :doc:`api-admin-joblog` - Job-Protokoll API
-- :doc:`../../admin/failureurl-guide` - Fehlgeschlagene URLs Verwaltungsanleitung
+- :doc:`api-admin-crawlinginfo` - Crawling-Informationen-API
+- :doc:`api-admin-joblog` - Jobprotokoll-API
+- :doc:`../../admin/failureurl-guide` - Verwaltungsanleitung für Fehler-URLs

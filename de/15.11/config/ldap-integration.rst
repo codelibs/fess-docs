@@ -39,7 +39,7 @@ Die LDAP-Konfiguration von |Fess| wird je nach Verwendungszweck an zwei Stellen 
 
 Verbindungs- und Authentifizierungseinstellungen (Verwaltungsoberfläche / ``system.properties``)
    Dies sind Einstellungen für die Verbindung zum LDAP-Server und die Anmeldeauthentifizierung.
-   Sie können im Abschnitt „LDAP" auf der Seite **„System > Allgemein"** der Verwaltungsoberfläche
+   Sie können im Abschnitt „LDAP“ auf der Seite **„System > Allgemein“** der Verwaltungsoberfläche
    konfiguriert werden und werden in ``app/WEB-INF/conf/system.properties`` gespeichert.
 
 LDAP-Verwaltungsfunktionen und Verhaltenseinstellungen (``fess_config.properties``)
@@ -51,14 +51,14 @@ LDAP-Verwaltungsfunktionen und Verhaltenseinstellungen (``fess_config.properties
 .. note::
 
    Wenn Sie ausschließlich die Anmeldeauthentifizierung verwenden möchten, genügen die
-   „Verbindungs- und Authentifizierungseinstellungen". Die „LDAP-Verwaltungsfunktion"
+   „Verbindungs- und Authentifizierungseinstellungen“. Die „LDAP-Verwaltungsfunktion“
    (``ldap.admin.enabled``) ist nur erforderlich, wenn Sie LDAP-Benutzer, -Rollen oder
    -Gruppen über die Verwaltungsoberfläche erstellen, aktualisieren oder löschen möchten.
 
 Verbindungs- und Authentifizierungseinstellungen
 ================================================
 
-Diese Einstellungen können im Abschnitt „LDAP" unter „System > Allgemein" der
+Diese Einstellungen können im Abschnitt „LDAP“ unter „System > Allgemein“ der
 Verwaltungsoberfläche konfiguriert werden und werden in
 ``app/WEB-INF/conf/system.properties`` gespeichert. Sie können die Datei auch direkt
 bearbeiten.
@@ -111,14 +111,14 @@ Konfigurationsbeispiel (bei direkter Bearbeitung von ``system.properties``):
     # Basis-DN
     ldap.base.dn=dc=example,dc=com
 
-    # Bind-DN-Vorlage fuer die Benutzerauthentifizierung (%s wird durch den Benutzernamen ersetzt)
+    # Bind-DN-Vorlage für die Benutzerauthentifizierung (%s wird durch den Benutzernamen ersetzt)
     ldap.security.principal=uid=%s,ou=People,dc=example,dc=com
 
-    # Bind-DN und Passwort des Dienstkontos fuer Suchen
+    # Bind-DN und Passwort des Dienstkontos für Suchen
     ldap.admin.security.principal=cn=fess,ou=services,dc=example,dc=com
     ldap.admin.security.credentials=your_password
 
-    # Filter fuer die Rollenaufloesung
+    # Filter für die Rollenauflösung
     ldap.account.filter=uid=%s
     ldap.group.filter=(member=%s)
 
@@ -128,7 +128,7 @@ Konfigurationsbeispiel (bei direkter Bearbeitung von ``system.properties``):
    ``ldap.security.principal``, ``ldap.account.filter``, ``ldap.group.filter`` und
    alle administrativen Filter verwenden das ``%s``-Format (nicht das ``{0}``-Format).
    Der an die Filter übergebene Benutzername wird in |Fess| intern automatisch
-   gegen LDAP-Injection-Angriffe escapet.
+   gegen LDAP-Injection-Angriffe maskiert.
 
 LDAP-Verwaltungsfunktionen und Verhaltenseinstellungen
 ======================================================
@@ -234,7 +234,7 @@ Steuert das Verhalten bei der Rollen- und Gruppenauflösung nach der Anmeldung.
      - Verwendet das Attribut ``sAMAccountName`` als Gruppenname (für Active Directory).
    * - ``ldap.max.username.length``
      - ``-1``
-     - Ein eingegebener Benutzername, der länger ist, wird auf diese Anzahl der ersten Zeichen gekürzt (gedacht für den 20 Zeichen langen Anmeldenamen eines älteren Active Directory). Der gekürzte Name wird für den Bind, den Benutzernamen, die Rollensuche, die Berechtigungsnamen und die Sitzung verwendet; die Anmeldung wird nie wegen der Länge abgelehnt. Ein negativer Wert (Standard ``-1``) kürzt nicht.
+     - Ist ein eingegebener Benutzername länger als diese Zeichenanzahl, wird er auf seine ersten Zeichen in dieser Anzahl gekürzt (gedacht für den 20 Zeichen langen Anmeldenamen eines älteren Active Directory). Der gekürzte Name wird für den Bind, den Benutzernamen, die Rollensuche, die Berechtigungsnamen und die Sitzung verwendet; die Anmeldung wird nie wegen der Länge abgelehnt. Ein negativer Wert (Standard ``-1``) kürzt nicht.
 
 .. note::
    Bei einer Anmeldung mit LDAP-Benutzername und -Passwort werden Leerzeichen vor und nach dem eingegebenen Benutzernamen entfernt (Leerzeichen innerhalb des Namens bleiben erhalten). Danach wird gekürzt; ein Leerzeichen am Ende des gekürzten Namens wird ebenfalls entfernt.
@@ -272,10 +272,10 @@ bestimmt, wie verglichen wird.
      - Reservierte Administrator-Benutzernamen, durch Kommas getrennt.
    * - ``authentication.admin.users.ignore.case``
      - ``auto``
-     - Wie die reservierten Namen verglichen werden. ``auto`` ignoriert die Groß- und Kleinschreibung nur, wenn ``ldap.provider.url`` gesetzt ist, andernfalls wird exakt verglichen. ``true`` und ``false`` legen es unmittelbar fest.
+     - Wie die reservierten Namen verglichen werden. ``auto`` ignoriert die Groß- und Kleinschreibung nur, wenn ``ldap.provider.url`` gesetzt ist, andernfalls wird exakt verglichen. ``true`` und ``false`` legen den Vergleich ausdrücklich fest.
 
 .. note::
-   Ist ``ldap.provider.url`` gesetzt, ignoriert ``auto`` die Groß- und Kleinschreibung. Ein Verzeichniskonto, dessen Name sich von einem reservierten nur in der Schreibweise unterscheidet, kann sich dann nicht mehr anmelden und wird nicht mehr aus der Administrationsoberfläche in das Verzeichnis synchronisiert. Setzen Sie ``authentication.admin.users.ignore.case=false``, um weiterhin exakt zu vergleichen.
+   Ist ``ldap.provider.url`` gesetzt, ignoriert ``auto`` die Groß- und Kleinschreibung. Ein Verzeichniskonto, dessen Name sich von einem reservierten nur in der Schreibweise unterscheidet, kann sich dann nicht mehr anmelden und wird nicht mehr aus der Verwaltungsoberfläche in das Verzeichnis synchronisiert. Setzen Sie ``authentication.admin.users.ignore.case=false``, um weiterhin exakt zu vergleichen.
 
 .. _local-username-policy:
 
@@ -326,7 +326,7 @@ sie kann jedoch bei abweichendem Schema angepasst werden. Typische Beispiele:
 .. note::
 
    Einige Eigenschaften stimmen nicht mit dem LDAP-Attributnamen überein, z. B. wird
-   ``ldap.attr.state`` auf ``st`` und ``ldap.attr.city`` auf ``l`` gemappt.
+   ``ldap.attr.state`` auf ``st`` und ``ldap.attr.city`` auf ``l`` abgebildet.
    Die vollständige Liste finden Sie in ``fess_config.properties`` in den Zeilen,
    die mit ``ldap.attr.`` beginnen.
 
@@ -340,10 +340,10 @@ Konfigurationsbeispiel für Microsoft Active Directory (``system.properties`` od
     ldap.provider.url=ldap://ad.example.com:389
     ldap.base.dn=dc=example,dc=com
 
-    # Bind-DN-Vorlage fuer die Benutzerauthentifizierung (UPN-Format)
+    # Bind-DN-Vorlage für die Benutzerauthentifizierung (UPN-Format)
     ldap.security.principal=%s@example.com
 
-    # Dienstkonto fuer Suchen
+    # Dienstkonto für Suchen
     ldap.admin.security.principal=cn=fess,cn=Users,dc=example,dc=com
     ldap.admin.security.credentials=your_password
 
@@ -373,17 +373,17 @@ Konfigurationsbeispiel für OpenLDAP.
     ldap.provider.url=ldap://openldap.example.com:389
     ldap.base.dn=dc=example,dc=com
 
-    # Bind-DN-Vorlage fuer die Benutzerauthentifizierung
+    # Bind-DN-Vorlage für die Benutzerauthentifizierung
     ldap.security.principal=uid=%s,ou=People,dc=example,dc=com
 
-    # Dienstkonto fuer Suchen
+    # Dienstkonto für Suchen
     ldap.admin.security.principal=cn=admin,dc=example,dc=com
     ldap.admin.security.credentials=your_password
 
     # Kontofilter
     ldap.account.filter=uid=%s
 
-    # Gruppenfilter (fuer posixGroup)
+    # Gruppenfilter (für posixGroup)
     ldap.group.filter=(memberUid=%s)
 
 .. note::
@@ -465,7 +465,7 @@ Gruppen/Rollen können nicht abgerufen werden
 
 1. Ist ``ldap.group.filter`` korrekt?
 2. Ist ``ldap.memberof.attribute`` korrekt (bei Active Directory)?
-3. Befinden sich die Gruppen innerhalb des Suche-Basis-DN?
+3. Befinden sich die Gruppen innerhalb des Such-Basis-DN?
 4. Sind die ``ldap.role.search.*.enabled``-Einstellungen aktiviert?
 
 Benutzerverwaltung über die Verwaltungsoberfläche nicht möglich

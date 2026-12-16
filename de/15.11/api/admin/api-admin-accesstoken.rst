@@ -9,12 +9,12 @@ Die AccessToken API dient zur Verwaltung von API-Zugriffstoken in |Fess|.
 Sie können Token erstellen, abrufen, aktualisieren und löschen.
 
 Zugriffstoken werden zur Authentifizierung beim programmatischen Aufruf der Such-API oder der Admin API von |Fess| verwendet.
-Die gemeinsamen Spezifikationen der Admin API (Authentifizierungsmethode, Response-Format, ``status``-Werte, Fehler-Response,
+Die gemeinsamen Spezifikationen der Admin API (Authentifizierungsmethode, Antwortformat, ``status``-Werte, Fehlerantwort,
 HTTP-Statuscodes) einschließlich dieser API finden Sie unter :doc:`api-admin-overview`.
 
 .. note::
 
-   Für den Zugriff auf diese API benötigt der verwendete Zugriffstoken eine Berechtigung,
+   Für den Zugriff auf diese API benötigt das verwendete Zugriffstoken eine Berechtigung,
    die ``api.admin.access.permissions`` (Standardwert ``{role}admin-api`` ) entspricht.
 
 Basis-URL
@@ -53,7 +53,7 @@ Endpunktliste
 Zugriffstoken-Liste abrufen
 ============================
 
-Request
+Anfrage
 -------
 
 ::
@@ -82,10 +82,10 @@ Parameter
    * - ``id``
      - String
      - Nein
-     - Filter, um nur den Token mit der angegebenen ID abzurufen
+     - Filter, um nur das Token mit der angegebenen ID abzurufen
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -117,21 +117,21 @@ Response
    Jedes Token-Objekt enthält außerdem Audit- und Versionsinformationen wie ``created_by``, ``created_time``, ``updated_by``,
    ``updated_time`` und ``version_no``.
    ``created_time`` und ``updated_time`` werden als Millisekunden seit der Epoche (numerisch) angegeben.
-   Felder mit dem Wert ``null`` werden aus der Response ausgeschlossen.
+   Felder mit dem Wert ``null`` werden aus der Antwort ausgeschlossen.
    ``permissions`` wird als durch Zeilenumbrüche ( ``\n`` ) getrennte Zeichenkette zurückgegeben.
 
 Zugriffstoken abrufen
 ======================
 
-Request
+Anfrage
 -------
 
 ::
 
     GET /api/admin/accesstoken/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -157,7 +157,7 @@ Response
 Zugriffstoken erstellen
 ========================
 
-Request
+Anfrage
 -------
 
 ::
@@ -165,7 +165,7 @@ Request
     POST /api/admin/accesstoken/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -194,19 +194,19 @@ Feldbeschreibungen
      - Dem Token zugewiesene Berechtigungen. Mehrere Berechtigungen können durch Zeilenumbrüche ( ``\n`` ) getrennt angegeben werden (Beispiel: ``{role}admin-api`` ). Token, die die Admin API aufrufen sollen, benötigen eine Berechtigung, die ``api.admin.access.permissions`` (Standardwert ``{role}admin-api`` ) entspricht.
    * - ``parameter_name``
      - Nein
-     - Name des Request-Parameters zur Übergabe zusätzlicher Berechtigungen. Enthält eine mit diesem Token authentifizierte Anfrage einen Parameter mit dem hier angegebenen Namen, wird dessen Wert zu ``permissions`` hinzugefügt. Wird dieses Feld weggelassen, wird kein Parameter konfiguriert.
+     - Name des Anfrageparameters zur Übergabe zusätzlicher Berechtigungen. Enthält eine mit diesem Token authentifizierte Anfrage einen Parameter mit dem hier angegebenen Namen, wird dessen Wert zu ``permissions`` hinzugefügt. Wird dieses Feld weggelassen, wird kein Parameter konfiguriert.
    * - ``expires``
      - Nein
-     - Ablaufzeitpunkt. Als Zeichenkette im Format ``YYYY-MM-DDTHH:MM:SS`` angeben (Beispiel: ``2026-01-01T00:00:00`` ). Wird das Feld weggelassen, läuft der Token nie ab.
+     - Ablaufzeitpunkt. Als Zeichenkette im Format ``YYYY-MM-DDTHH:MM:SS`` angeben (Beispiel: ``2026-01-01T00:00:00`` ). Wird das Feld weggelassen, läuft das Token nie ab.
 
 .. note::
 
-   Der Token-String ( ``token`` ) wird serverseitig automatisch generiert. Ein im Request-Body
-   angegebenes ``token``-Feld wird ignoriert. Da die Erstellungs-Response keinen Token-String enthält,
-   rufen Sie den generierten Token-String über "Zugriffstoken abrufen" ( ``GET /setting/{id}`` ) ab.
+   Der Token-String ( ``token`` ) wird serverseitig automatisch generiert. Ein im Anfrage-Body
+   angegebenes ``token``-Feld wird ignoriert. Da die Erstellungsantwort keinen Token-String enthält,
+   rufen Sie den generierten Token-String über „Zugriffstoken abrufen“ ( ``GET /setting/{id}`` ) ab.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -221,7 +221,7 @@ Response
 Zugriffstoken aktualisieren
 ============================
 
-Request
+Anfrage
 -------
 
 ::
@@ -229,7 +229,7 @@ Request
     PUT /api/admin/accesstoken/setting
     Content-Type: application/json
 
-Request-Body
+Anfrage-Body
 ~~~~~~~~~~~~
 
 .. code-block:: json
@@ -263,11 +263,11 @@ Bei der Aktualisierung werden zusätzlich zu den Feldern der Erstellung folgende
 
 .. note::
 
-   Der Token-String ( ``token`` ) kann nicht aktualisiert werden. Ein im Request-Body angegebenes
+   Der Token-String ( ``token`` ) kann nicht aktualisiert werden. Ein im Anfrage-Body angegebenes
    ``token``-Feld wird ignoriert und der vorhandene Wert bleibt erhalten.
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -282,15 +282,15 @@ Response
 Zugriffstoken löschen
 ======================
 
-Request
+Anfrage
 -------
 
 ::
 
     DELETE /api/admin/accesstoken/setting/{id}
 
-Response
---------
+Antwort
+-------
 
 .. code-block:: json
 
@@ -319,7 +319,7 @@ API-Token erstellen
 API-Aufruf mit Token
 --------------------
 
-Der erstellte Token wird zur Authentifizierung beim Aufruf der Such-API und anderer APIs verwendet.
+Das erstellte Token wird zur Authentifizierung beim Aufruf der Such-API und anderer APIs verwendet.
 
 .. code-block:: bash
 
@@ -333,6 +333,6 @@ Der erstellte Token wird zur Authentifizierung beim Aufruf der Such-API und ande
 Referenzinformationen
 =====================
 
-- :doc:`api-admin-overview` - Admin API Übersicht (Authentifizierung, Response-Format, Fehler)
+- :doc:`api-admin-overview` - Admin API Übersicht (Authentifizierung, Antwortformat, Fehler)
 - :doc:`../api-search` - Such-API
 - :doc:`../../admin/accesstoken-guide` - Zugriffstoken-Verwaltungsanleitung

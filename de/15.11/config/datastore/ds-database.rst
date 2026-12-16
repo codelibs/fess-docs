@@ -34,9 +34,9 @@ Voraussetzungen
 Plugin-Installation
 -------------------
 
-Methode 1: Installation über die Administrationsoberfläche
+Methode 1: Installation über die Verwaltungsoberfläche
 
-1. "System" -> "Plugins" öffnen
+1. „System“ → „Plugin“ öffnen
 2. JAR-Datei hochladen
 3. |Fess| neu starten
 
@@ -47,7 +47,7 @@ Methode 2: JAR-Datei direkt platzieren
     # Herunterladen aus dem CodeLibs-Repository
     wget https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-db/X.X.X/fess-ds-db-X.X.X.jar
 
-    # Platzieren (dasselbe Verzeichnis, in das auch über die Administrationsoberfläche installiert wird)
+    # Platzieren (dasselbe Verzeichnis, in das auch über die Verwaltungsoberfläche installiert wird)
     cp fess-ds-db-X.X.X.jar $FESS_HOME/app/WEB-INF/plugin/
     # oder
     cp fess-ds-db-X.X.X.jar /usr/share/fess/app/WEB-INF/plugin/
@@ -78,7 +78,7 @@ Starten Sie |Fess| neu, um den Treiber zu laden.
 Konfiguration
 =============
 
-Konfigurieren Sie über die Administrationsoberfläche unter "Crawler" -> "Datenspeicher" -> "Neu erstellen".
+Konfigurieren Sie über die Verwaltungsoberfläche unter „Crawler“ → „Datenspeicher“ → „Neu erstellen“.
 
 Grundeinstellungen
 ------------------
@@ -223,8 +223,8 @@ unterzogen - derselbe Extraktor wie beim Datei-Crawling - und als Text indiziert
 CLOB, NCLOB und Zeichen-Streams durchlaufen **keinen** Extraktor. Sie werden unverändert als
 Text gelesen; die unten beschriebenen MIME-Typ-Hinweise gelten für sie nicht.
 
-Spalten vom Array-Typ werden zu ihren mit Leerzeichen verbundenen Elementen. NULL-Werte
-werden zu leeren Zeichenketten.
+Werte von Spalten vom Array-Typ werden zu einer Zeichenkette, in der die Elemente durch
+Leerzeichen verbunden sind. NULL-Werte werden zu leeren Zeichenketten.
 
 .. note::
    Ob eine BLOB-Spalte als ``java.sql.Blob`` oder als Byte-Array ankommt, entscheidet der
@@ -349,9 +349,9 @@ Empfohlene Methoden:
 
    Der Wert eines Parameters, dessen Name auf ``app.encrypt.property.pattern`` passt
    (Standard ``.*password|.*key|.*token|.*secret``), wird beim Speichern über die
-   Administrationsoberfläche verschlüsselt und mit dem Präfix ``{cipher}`` abgelegt.
+   Verwaltungsoberfläche verschlüsselt und mit dem Präfix ``{cipher}`` abgelegt.
    ``password`` passt auf dieses Muster und wird daher nicht im Klartext gespeichert,
-   wenn es über die Administrationsoberfläche gesetzt wird.
+   wenn es über die Verwaltungsoberfläche gesetzt wird.
 
 2. Umgebungsvariablen verwenden
 
@@ -370,7 +370,7 @@ Empfohlene Methoden:
 .. note::
    Das Anheben von ``org.codelibs.fess.ds`` auf DEBUG legt keine Anmeldedaten offen: Die Werte
    von Parametern, die auf ``app.encrypt.property.pattern`` passen, sowie in der JDBC-URL
-   eingebettete Anmeldedaten werden im Log maskiert.
+   eingebettete Anmeldedaten werden im Protokoll maskiert.
 
 Prinzip der minimalen Rechte
 -----------------------------
@@ -436,7 +436,7 @@ Skript:
 Fehlerbehebung
 ==============
 
-Schlägt ein Crawling fehl, gibt die Meldung im Log an, welcher Schritt fehlgeschlagen ist.
+Schlägt ein Crawling fehl, gibt die Meldung im Protokoll an, welcher Schritt fehlgeschlagen ist.
 
 JDBC-Treiber nicht gefunden
 ----------------------------
@@ -482,7 +482,7 @@ Ein erforderlicher Parameter ist nicht gesetzt. Überprüfen Sie das Parameterfe
 Nur einzelne Zeilen schlagen fehl
 ---------------------------------
 
-Eine fehlgeschlagene Zeile bricht das Crawling nicht ab; sie wird unter "System" -> "Fehlerhafte URL"
+Eine fehlgeschlagene Zeile bricht das Crawling nicht ab; sie wird unter „Systeminformationen“ → „Fehler-URL“
 protokolliert. Verwendet wird die Dokument-URL, sofern die Skripte eine erzeugt haben, und
 ``datastore://<ID der Datenspeicher-Konfiguration>/<Zeilennummer>``, wenn nicht.
 
@@ -490,7 +490,7 @@ Dokumente erscheinen nicht in den Suchergebnissen
 -------------------------------------------------
 
 1. Überprüfen Sie, ob die Skripte ``url``, ``title`` und ``content`` setzen
-2. Überprüfen Sie, ob die Groß-/Kleinschreibung der Spaltenbezeichner mit der in den Skripten verwendeten übereinstimmt (siehe "Skript-Einstellungen")
+2. Überprüfen Sie, ob die Groß-/Kleinschreibung der Spaltenbezeichner mit der in den Skripten verwendeten übereinstimmt (siehe „Skript-Einstellungen“)
 3. Überprüfen Sie die Anzahl der Dokumente im Protokoll des Crawl-Jobs
 
 Weiterführende Informationen

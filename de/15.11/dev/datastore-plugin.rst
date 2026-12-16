@@ -1,14 +1,14 @@
 ==================================
-DataStore-Plugin-Entwicklung
+Datenspeicher-Plugin-Entwicklung
 ==================================
 
 Übersicht
 =========
 
-Durch die Entwicklung eines DataStore-Plugins können Sie |Fess| um die Fähigkeit
-zur Inhaltserfassung aus neuen Datenquellen erweitern. Ein DataStore ruft
+Durch die Entwicklung eines Datenspeicher-Plugins können Sie |Fess| um die Fähigkeit
+zur Inhaltserfassung aus neuen Datenquellen erweitern. Ein Datenspeicher ruft
 Datensätze aus externen Systemen wie Datenbanken, APIs oder Dateien ab, wandelt
-sie gemäß dem in der Administrationsoberfläche konfigurierten Mapping-Skript in
+sie gemäß dem in der Verwaltungsoberfläche konfigurierten Mapping-Skript in
 Indexfelder um und registriert sie anschließend im Index von |Fess|.
 
 Alle öffentlich verfügbaren Konnektoren (``fess-ds-*``) für CSV, JSON,
@@ -21,7 +21,7 @@ Repository zu kopieren und darauf aufzubauen.
 Grundstruktur
 =============
 
-Ein DataStore-Plugin besteht aus den folgenden drei Elementen:
+Ein Datenspeicher-Plugin besteht aus den folgenden drei Elementen:
 
 - Erstellen einer Klasse, die von ``AbstractDataStore`` erbt
 - Implementieren der beiden Methoden ``getName()`` und ``storeData()``
@@ -69,7 +69,7 @@ Minimale Implementierung
 Komponenten-Registrierung
 --------------------------
 
-Damit |Fess| den erstellten DataStore erkennt, wird die Komponente in
+Damit |Fess| den erstellten Datenspeicher erkennt, wird die Komponente in
 ``src/main/resources/fess_ds++.xml`` registriert.
 
 .. code-block:: xml
@@ -88,8 +88,8 @@ Komponente automatisch die von ``AbstractDataStore`` bereitgestellte Methode
 ``register()`` aufgerufen, wodurch sich die Komponente selbst bei
 ``DataStoreFactory`` registriert. Der dabei registrierte Name ist der
 Rückgabewert von ``getName()`` (im obigen Beispiel ``ExampleDataStore``) und
-entspricht dem „Handler-Name", der in der Datenspeicher-Konfiguration der
-Administrationsoberfläche ausgewählt wird.
+entspricht dem „Handler-Name“, der in der Datenspeicher-Konfiguration der
+Verwaltungsoberfläche ausgewählt wird.
 
 AbstractDataStore
 =================
@@ -106,7 +106,7 @@ Wichtige Methoden
      - Beschreibung
    * - ``getName()``
      - Implementierung (erforderlich)
-     - Abstrakte Methode, die den Handler-Namen des DataStore zurückgibt. Es ist üblich, ``getClass().getSimpleName()`` zurückzugeben
+     - Abstrakte Methode, die den Handler-Namen des Datenspeichers zurückgibt. Es ist üblich, ``getClass().getSimpleName()`` zurückzugeben
    * - ``storeData()``
      - Implementierung (erforderlich)
      - Abstrakte Methode, die Datenabruf, -umwandlung und Index-Registrierung durchführt
@@ -149,10 +149,10 @@ An die Methode ``storeData()`` übergebene Parameter:
      - Callback zur Registrierung des erzeugten Dokuments im Index
    * - ``paramMap``
      - ``DataStoreParams``
-     - Konfigurationswerte aus dem Feld „Parameter" der Administrationsoberfläche. Zugriff über ``getAsString(key)`` / ``getAsString(key, default)`` / ``get(key)`` / ``asMap()`` / ``containsKey(key)``
+     - Konfigurationswerte aus dem Feld „Parameter“ der Verwaltungsoberfläche. Zugriff über ``getAsString(key)`` / ``getAsString(key, default)`` / ``get(key)`` / ``asMap()`` / ``containsKey(key)``
    * - ``scriptMap``
      - ``Map<String, String>``
-     - Konfiguration aus dem Feld „Skript" der Administrationsoberfläche. Der Schlüssel ist der Indexfeldname, der Wert das auszuwertende Skript-Template
+     - Konfiguration aus dem Feld „Skript“ der Verwaltungsoberfläche. Der Schlüssel ist der Indexfeldname, der Wert das auszuwertende Skript-Template
    * - ``defaultDataMap``
      - ``Map<String, Object>``
      - Standardfeldwerte jedes Dokuments (Konfigurations-ID, Boost, Rolle, MIME-Type, virtueller Host usw.), die vom Framework bereitgestellt werden
@@ -176,15 +176,15 @@ Die Implementierung von ``storeData()`` verarbeitet Daten in folgendem Ablauf.
 #. Auswerten jedes Eintrags von ``scriptMap`` mit
    ``convertValue(scriptType, template, resultMap)`` und Speichern des
    Ergebnisses in ``dataMap``. Wichtig ist, dass das Mapping nicht im Code fest
-   verdrahtet ist, sondern vom Administrator im Feld „Skript" definiert wird.
+   verdrahtet ist, sondern vom Administrator im Feld „Skript“ definiert wird.
 #. Aufrufen von ``callback.store(paramMap, dataMap)``, um das Dokument im Index
    zu registrieren.
 
 Implementierungsbeispiel
 ==========================
 
-Einfacher DataStore
----------------------
+Einfacher Datenspeicher
+-----------------------
 
 Ein Beispiel, das Datensätze von einer externen API abruft und im Index
 registriert.
@@ -352,7 +352,7 @@ Bei fatalen Fehlern, die die Verarbeitung abbrechen sollen, wird
    Bei tatsächlichen Konnektoren wie ``fess-ds-example`` wird
    ``CrawlingAccessException`` pro Datensatz abgefangen, damit ein Fehler bei
    einem einzelnen Datensatz nicht den gesamten Crawl-Vorgang stoppt; die
-   fehlerhafte URL wird dabei bei ``FailureUrlService`` protokolliert. Außerdem
+   Fehler-URL wird dabei über ``FailureUrlService`` protokolliert. Außerdem
    wird über das Abbruch-Flag von ``DataStoreCrawlingException`` gesteuert, ob
    der gesamte Crawl-Vorgang abgebrochen werden soll. Wenn Sie einen robusten
    Konnektor implementieren möchten, orientieren Sie sich an der
@@ -499,19 +499,19 @@ Installation
 Installieren Sie das erzeugte JAR in |Fess| und starten Sie |Fess| neu.
 Details zum Installationsvorgang finden Sie unter
 :doc:`../admin/plugin-guide`. Erstellen Sie nach der Installation über
-„Crawler > Datenspeicher" in der Administrationsoberfläche eine neue
-Konfiguration und geben Sie als „Handler-Name" den von ``getName()``
+„Crawler > Datenspeicher“ in der Verwaltungsoberfläche eine neue
+Konfiguration und geben Sie als „Handler-Name“ den von ``getName()``
 zurückgegebenen Namen an (in diesem Beispiel ``ExampleDataStore``).
 
 Konfigurationsbeispiel
 ========================
 
-Konfigurationsbeispiel in der Administrationsoberfläche:
+Konfigurationsbeispiel in der Verwaltungsoberfläche:
 
 Parameter
 ---------
 
-Im Feld „Parameter" werden die Schlüssel und Werte angegeben, die der
+Im Feld „Parameter“ werden die Schlüssel und Werte angegeben, die der
 Konnektor aus ``paramMap`` ausliest.
 
 ::
@@ -522,7 +522,7 @@ Konnektor aus ``paramMap`` ausliest.
 Skript
 ------
 
-Im Feld „Skript" wird das Mapping im Format ``linke Seite=rechte Seite``
+Im Feld „Skript“ wird das Mapping im Format ``linke Seite=rechte Seite``
 angegeben. Die linke Seite ist der Indexfeldname, die rechte Seite ein Skript
 (JavaScript bei einer neu erstellten Konfiguration; eine Konfiguration ohne
 hinterlegten Skripttyp wird als Groovy behandelt), das auf ein Feld des
@@ -553,5 +553,5 @@ Referenzinformationen
 - :doc:`plugin-architecture` - Plugin-Architektur
 - :doc:`../admin/plugin-guide` - Plugin-Installation
 - :doc:`../config/datastore/ds-overview` - Übersicht der Datenspeicher-Konnektoren
-- `fess-ds-example <https://github.com/codelibs/fess-ds-example>`__ - Implementierungsvorlage für DataStore-Plugins
+- `fess-ds-example <https://github.com/codelibs/fess-ds-example>`__ - Implementierungsvorlage für Datenspeicher-Plugins
 - `GitHub: fess-ds-* <https://github.com/codelibs?q=fess-ds>`__ - Beispiele veröffentlichter Konnektoren

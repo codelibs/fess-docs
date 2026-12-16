@@ -6,7 +6,7 @@ Admin API Übersicht
 =========
 
 |Fess| Admin API ist eine RESTful API für den programmatischen Zugriff auf Verwaltungsfunktionen.
-Die meisten Operationen, die über die Administrationsoberfläche durchgeführt werden können, wie Crawl-Konfiguration, Benutzerverwaltung und Scheduler-Steuerung, können über die API ausgeführt werden.
+Die meisten Operationen, die über die Verwaltungsoberfläche durchgeführt werden können, wie Crawl-Konfiguration, Benutzerverwaltung und Scheduler-Steuerung, können über die API ausgeführt werden.
 
 Mit dieser API können Sie die Konfiguration von |Fess| automatisieren oder mit externen Systemen integrieren.
 
@@ -28,40 +28,40 @@ Beispiel für eine lokale Umgebung:
 Authentifizierung
 =================
 
-Für den Zugriff auf die Admin API ist eine Authentifizierung mit einem Access Token erforderlich.
+Für den Zugriff auf die Admin API ist eine Authentifizierung mit einem Zugriffstoken erforderlich.
 
-Access Token erhalten
----------------------
+Zugriffstoken erhalten
+----------------------
 
-1. Melden Sie sich in der Administrationsoberfläche an
-2. Navigieren Sie zu "System" -> "Access Token"
-3. Klicken Sie auf "Neu erstellen"
-4. Geben Sie einen Token-Namen ein und legen Sie im Feld "Berechtigungen" die dem Token zu erteilenden Berechtigungen fest (für die Nutzung der Admin API geben Sie ``{role}admin-api`` ein)
-5. Klicken Sie auf "Erstellen", um den Token zu erhalten
+1. Melden Sie sich in der Verwaltungsoberfläche an
+2. Navigieren Sie zu „System“ -> „Zugriffstoken“
+3. Klicken Sie auf „Neu erstellen“
+4. Geben Sie einen Token-Namen ein und legen Sie im Feld „Berechtigungen“ die dem Token zu erteilenden Berechtigungen fest (für die Nutzung der Admin API geben Sie ``{role}admin-api`` ein)
+5. Klicken Sie auf „Erstellen“, um das Token zu erhalten
 
 Token verwenden
 ---------------
 
-Fügen Sie den Access Token in den Request-Header ein:
+Fügen Sie das Zugriffstoken in den Anfrage-Header ein:
 
 ::
 
-    Authorization: Bearer <Access Token>
+    Authorization: Bearer <Zugriffstoken>
 
-Sie können ``Bearer`` auch weglassen und nur den Token angeben:
+Sie können ``Bearer`` auch weglassen und nur das Token angeben:
 
 ::
 
-    Authorization: <Access Token>
+    Authorization: <Zugriffstoken>
 
 Eine Angabe als Query-Parameter ist ebenfalls möglich, ist aber standardmäßig deaktiviert. Wenn Sie in
-``fess_config.properties`` unter ``api.access.token.request.parameter`` einen Parameternamen festlegen, können Sie den
+``fess_config.properties`` unter ``api.access.token.request.parameter`` einen Parameternamen festlegen, können Sie das
 Token unter diesem Namen übergeben (da der Standardwert leer ist, ist nur die Angabe über den Header wirksam).
 Wenn Sie zum Beispiel ``api.access.token.request.parameter=token`` festlegen:
 
 ::
 
-    ?token=<Access Token>
+    ?token=<Zugriffstoken>
 
 cURL-Beispiel
 ~~~~~~~~~~~~~
@@ -75,11 +75,11 @@ Erforderliche Berechtigungen
 ----------------------------
 
 Der Zugriff auf die Admin API wird nicht pro Funktion, sondern über ein einziges Berechtigungsset gesteuert. Um einen
-beliebigen Endpunkt der Admin API zu nutzen, muss dem Access Token eine der Berechtigungen erteilt sein, die in
+beliebigen Endpunkt der Admin API zu nutzen, muss dem Zugriffstoken eine der Berechtigungen erteilt sein, die in
 ``fess_config.properties`` unter ``api.admin.access.permissions`` festgelegt sind.
 
 Der Standardwert ist ``Radmin-api``, was die kodierte Form der Rolle ``admin-api`` ist
-(das vorangestellte ``R`` ist der Wert von ``role.search.role.prefix``). Wenn Sie beim Erstellen des Access Tokens
+(das vorangestellte ``R`` ist der Wert von ``role.search.role.prefix``). Wenn Sie beim Erstellen des Zugriffstokens
 im Berechtigungsfeld ``{role}admin-api`` eingeben, wird dies intern als ``Radmin-api`` gespeichert.
 
 .. note::
@@ -101,7 +101,7 @@ Liste abrufen (GET /settings)
 
 Ruft eine Liste von Einstellungen ab.
 
-Request
+Anfrage
 ~~~~~~~
 
 ::
@@ -124,10 +124,10 @@ Parameter (Paginierung):
      - Integer
      - Seitennummer (beginnt bei 1; Standard: 1; Werte <= 0 werden als 1 behandelt)
 
-Diese Parameter sowie die Filterparameter der einzelnen Ressourcen werden in einem JSON-Request-Body mit Schlüsseln in snake_case angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im Query-String der URL werden ignoriert.
+Diese Parameter sowie die Filterparameter der einzelnen Ressourcen werden in einem JSON-Anfragetext mit Schlüsseln in snake_case angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im Query-String der URL werden ignoriert.
 
-Response
-~~~~~~~~
+Antwort
+~~~~~~~
 
 .. code-block:: json
 
@@ -150,15 +150,15 @@ Einzelne Einstellung abrufen (GET /setting/{id})
 
 Ruft eine einzelne Einstellung anhand der ID ab.
 
-Request
+Anfrage
 ~~~~~~~
 
 ::
 
     GET /api/admin/<resource>/setting/{id}
 
-Response
-~~~~~~~~
+Antwort
+~~~~~~~
 
 .. code-block:: json
 
@@ -174,7 +174,7 @@ Neu erstellen (POST /setting)
 
 Erstellt eine neue Einstellung.
 
-Request
+Anfrage
 ~~~~~~~
 
 ::
@@ -187,8 +187,8 @@ Request
       "...": "..."
     }
 
-Response
-~~~~~~~~
+Antwort
+~~~~~~~
 
 .. code-block:: json
 
@@ -205,7 +205,7 @@ Aktualisieren (PUT /setting)
 
 Aktualisiert eine bestehende Einstellung.
 
-Request
+Anfrage
 ~~~~~~~
 
 ::
@@ -219,8 +219,8 @@ Request
       "...": "..."
     }
 
-Response
-~~~~~~~~
+Antwort
+~~~~~~~
 
 .. code-block:: json
 
@@ -237,15 +237,15 @@ Löschen (DELETE /setting/{id})
 
 Löscht eine Einstellung.
 
-Request
+Anfrage
 ~~~~~~~
 
 ::
 
     DELETE /api/admin/<resource>/setting/{id}
 
-Response
-~~~~~~~~
+Antwort
+~~~~~~~
 
 Das Format der Löschantwort unterscheidet sich je Ressource (Aktion). Viele Ressourcen
 geben nur ``status`` zurück.
@@ -272,10 +272,10 @@ Bei einigen Ressourcen wird das Löschergebnis als ``ApiUpdateResponse`` zurück
     }
 
 Außerdem kann bei Ressourcen, die ein ``ApiDeleteResponse`` zurückgeben, ``count``
-(Anzahl der Löschungen, Standardwert ``1``) hinzugefügt werden. Das tatsächliche Format siehe auf der Seite der jeweiligen Ressource.
+(Anzahl der Löschungen, Standardwert ``1``) hinzugefügt werden. Das tatsächliche Format ist auf der Seite der jeweiligen Ressource beschrieben.
 
-Response-Format
-===============
+Antwortformat
+=============
 
 Alle Antworten werden in ein ``response``-Objekt verpackt und enthalten stets
 ``version`` (die Produktversion) und ``status`` (das Verarbeitungsergebnis).
@@ -299,8 +299,8 @@ Die Werte von ``status`` sind wie folgt.
    * - ``9``
      - FAILED (Verarbeitung fehlgeschlagen)
 
-Erfolgreiche Response
----------------------
+Erfolgreiche Antwort
+--------------------
 
 .. code-block:: json
 
@@ -314,8 +314,8 @@ Erfolgreiche Response
 
 ``status: 0`` zeigt Erfolg an.
 
-Fehler-Response
----------------
+Fehlerantwort
+-------------
 
 Im Fehlerfall wird in ``status`` ein von 0 verschiedener Wert gesetzt und in ``message`` ist
 eine Fehlermeldung enthalten.
@@ -346,22 +346,24 @@ Die tatsächlich zurückgegebenen HTTP-Statuscodes sind wie folgt.
    * - Code
      - Beschreibung
    * - 200
-     - Normale Antwort. Neben dem Erfolgsfall (``status: 0``) werden auch die meisten Fehler mit diesem Code
-       zurückgegeben. Wenn beispielsweise der Access Token nicht angegeben oder ungültig ist oder die Berechtigung
-       fehlt, wird ``status: 3``, bei einem Systemfehler ``status: 2`` zurückgegeben, jeweils mit HTTP ``200``.
+     - Normale Antwort. Neben dem Erfolgsfall (``status: 0``) werden auch einige Fehler mit diesem Code
+       zurückgegeben. Beispielsweise wird bei einem Systemfehler ``status: 2`` mit HTTP ``200`` zurückgegeben.
    * - 400
-     - Validierungsfehler der Request-Parameter. Das Feld ``status`` im Antwortkörper ist ``1``.
+     - Validierungsfehler der Anfrageparameter. Das Feld ``status`` im Antwortkörper ist ``1``.
        Auch beim Versuch, eine nicht vorhandene Ressource abzurufen, wird dieser Code zurückgegeben.
    * - 401
-     - Wenn eine Ausnahme im Zusammenhang mit der Login-Authentifizierung auftritt. Das Feld ``status`` im Antwortkörper ist ``3``.
-       Hinweis: Wenn der Access Token nicht angegeben oder ungültig ist, wird nicht dieser Code, sondern HTTP ``200`` mit
-       ``status: 3`` zurückgegeben.
+     - Wenn das Zugriffstoken nicht angegeben oder ungültig ist oder dem Token die Berechtigung
+       ``api.admin.access.permissions`` fehlt. Das Feld ``status`` im Antwortkörper ist ``3``.
+       Der Code wird auch zurückgegeben, wenn eine Ausnahme im Zusammenhang mit der Login-Authentifizierung auftritt.
+   * - 404
+     - Die API funktioniert nur mit den CodeLibs-Plugins der Suchmaschine (die Wörterbuch-APIs und Reload in
+       :doc:`api-admin-maintenance`), und die Suchmaschine läuft ohne diese Plugins.
+       Das Feld ``status`` im Antwortkörper ist ``9``.
 
 .. note::
 
-   Die Admin API gibt keine HTTP-Statuscodes wie ``403``, ``404`` oder ``500`` zurück.
-   Fehlende Berechtigungen oder nicht vorhandene Ressourcen werden ebenfalls durch das im Antwortkörper der
-   HTTP-``200``- oder ``400``-Antwort enthaltene ``status`` angezeigt.
+   Die Admin API gibt keine HTTP-Statuscodes wie ``403`` oder ``500`` zurück.
+   Fehlende Berechtigungen werden als ``401`` und nicht vorhandene Ressourcen als ``400`` zurückgegeben.
 
 Verfügbare APIs
 ===============
@@ -388,8 +390,8 @@ Crawl-Konfiguration
 
    Darüber hinaus werden auch die folgenden Ressourcen zu Anmeldeinformationen und Crawl-Steuerung als API bereitgestellt
    (derzeit gibt es noch keine eigenen Seiten): ``webauth`` (Web-Authentifizierung), ``fileauth`` (Datei-Authentifizierung),
-   ``reqheader`` (Request-Header), ``pathmap`` (Pfad-Mapping),
-   ``duplicatehost`` (doppelte Hosts), ``searchlist`` (Such-/Dokumentlisten-Operationen).
+   ``reqheader`` (Anfrage-Header), ``pathmap`` (Pfadzuordnung),
+   ``duplicatehost`` (doppelte Hosts).
 
 Index-Verwaltung
 ----------------
@@ -403,11 +405,11 @@ Index-Verwaltung
    * - :doc:`api-admin-documents`
      - Dokument-Massenoperationen
    * - :doc:`api-admin-crawlinginfo`
-     - Crawl-Informationen
+     - Crawling-Informationen
    * - :doc:`api-admin-failureurl`
-     - Fehlgeschlagene URL-Verwaltung
+     - Verwaltung von Fehler-URLs
    * - :doc:`api-admin-backup`
-     - Backup/Wiederherstellung
+     - Backup (nur Abfrage und Download)
    * - :doc:`api-admin-maintenance`
      - Wartungsoperationen
 
@@ -423,7 +425,7 @@ Scheduler
    * - :doc:`api-admin-scheduler`
      - Job-Scheduling
    * - :doc:`api-admin-joblog`
-     - Job-Protokoll abrufen
+     - Jobprotokoll abrufen
 
 Benutzer- und Rechteverwaltung
 ------------------------------
@@ -463,7 +465,7 @@ Such-Tuning
    * - :doc:`api-admin-elevateword`
      - Elevate Word
    * - :doc:`api-admin-badword`
-     - Verbotene Wörter
+     - Ausschlusswörter
    * - :doc:`api-admin-relatedcontent`
      - Verwandte Inhalte
    * - :doc:`api-admin-relatedquery`
@@ -562,4 +564,4 @@ Referenzinformationen
 =====================
 
 - :doc:`../api-overview` - API-Übersicht
-- :doc:`../../admin/accesstoken-guide` - Access Token Verwaltungsanleitung
+- :doc:`../../admin/accesstoken-guide` - Zugriffstoken-Verwaltungsanleitung

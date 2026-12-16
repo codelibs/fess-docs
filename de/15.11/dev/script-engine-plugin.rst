@@ -1,53 +1,60 @@
 ==================================
-Script-Engine-Plugin
+Skript-Engine-Plugin
 ==================================
 
 Übersicht
 =========
 
-Durch die Entwicklung eines Script-Engine-Plugins konnen Sie |Fess| Unterstutzung
-fur neue Skriptsprachen hinzufugen.
+Durch die Entwicklung eines Skript-Engine-Plugins können Sie |Fess| Unterstützung
+für neue Skriptsprachen hinzufügen.
 
 Grundimplementierung
 ====================
 
-Implementieren Sie das ``ScriptEngine``-Interface:
+Erweitern Sie ``AbstractScriptEngine``, das das ``ScriptEngine``-Interface implementiert:
 
 .. code-block:: java
 
     package org.codelibs.fess.script.example;
 
-    import org.codelibs.fess.script.ScriptEngine;
     import java.util.Map;
 
-    public class ExampleScriptEngine implements ScriptEngine {
+    import org.codelibs.fess.script.AbstractScriptEngine;
+
+    public class ExampleEngine extends AbstractScriptEngine {
 
         @Override
-        public String getName() {
+        protected String getName() {
             return "example";
         }
 
         @Override
-        public Object evaluate(String script, Map<String, Object> params) {
-            // Skript-Auswertungslogik
-            return executeScript(script, params);
+        public Object evaluate(final String template, final Map<String, Object> paramMap) {
+            // Skript-Auswertungslogik (hier wird das Template ausgewertet und das Ergebnis zurückgegeben)
+            return template;
         }
     }
 
 Registrierung
 =============
 
-.. code-block:: java
+``AbstractScriptEngine#register()`` fügt die Engine unter dem von ``getName()`` zurückgegebenen
+Namen zur Skript-Engine-Factory hinzu. Rufen Sie die Methode als ``postConstruct`` aus einer
+DI-Definitionsdatei (``fess_se++.xml``) im Plugin auf:
 
-    @PostConstruct
-    public void register() {
-        ComponentUtil.getScriptEngineManager().add(this);
-    }
+.. code-block:: xml
+
+    <components>
+        <component name="exampleEngine"
+            class="org.codelibs.fess.script.example.ExampleEngine">
+            <postConstruct name="register"></postConstruct>
+        </component>
+    </components>
 
 Verwendungsbeispiel
 ===================
 
-Auswahl als Skripttyp in der Administrationsoberflache:
+Auswahl als Skripttyp in der Verwaltungsoberfläche:
 
 ::
 
@@ -58,4 +65,4 @@ Referenzinformationen
 =====================
 
 - :doc:`plugin-architecture` - Plugin-Architektur
-- :doc:`../config/scripting-overview` - Scripting-Übersicht
+- :doc:`../config/scripting-overview` - Skripting-Übersicht

@@ -25,7 +25,7 @@ Dieser Endpunkt wendet dieselbe Berechtigungs- (Rollen-) Filterung wie die Suche
 Wenn die Anmeldepflicht-Einstellung (Systemeinstellung „Anmeldung erforderlich“) aktiviert ist und der Aufrufer anonym ist, wird ``auth_required`` (401) zurückgegeben.
 
 Anfrageparameter
-~~~~~~~~~~~~~~~~
+----------------
 
 .. tabularcolumns:: |p{4cm}|p{11cm}|
 .. list-table:: Anfrageparameter
@@ -72,12 +72,12 @@ Die einzelnen Felder sind wie folgt beschrieben:
    * - ``created``
      - Erstellungszeitstempel des Dokuments (str, ISO 8601-Format, z. B. ``2024-05-31T12:00:00.000Z``). Wird weggelassen, wenn der Index keinen Wert enthält.
    * - ``charset``
-     - Zeichensatz, der aus dem Mimetype des Dokuments ermittelt wurde (str). Wenn nicht vorhanden, ist ``UTF-8`` der Standardwert.
+     - Zeichensatz, der aus dem MIME-Typ des Dokuments ermittelt wurde (str). Wenn nicht vorhanden, ist ``UTF-8`` der Standardwert.
 
 Tabelle: Antwortfelder
 
 Fehlerantwort
-~~~~~~~~~~~~~
+-------------
 
 Details zum Fehlermodell finden Sie unter :doc:`api-overview`. Folgende HTTP-Statuscodes können von diesem Endpunkt zurückgegeben werden:
 
