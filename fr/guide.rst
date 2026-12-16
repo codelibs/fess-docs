@@ -81,6 +81,7 @@ Cas d'utilisation et comparaisons
 - :doc:`articles/use-cases` - Cas d'utilisation par secteur et par taille, et les articles utiles pour chacun
 - :doc:`articles/comparison` - Comparaison de Fess avec d'autres solutions de recherche (OpenSearch seul, Solr, produits commerciaux, etc.)
 - :doc:`articles/file-server-search` - Ce qu'il faut vérifier avant de mettre en place la recherche plein texte sur des serveurs de fichiers
+- :doc:`articles/migration-from-elastic-and-kendra` - Correspondance entre les composants d'Elastic Enterprise Search et d'Amazon Kendra et les fonctionnalités de Fess, et ordre des opérations pour une migration
 
 .. toctree::
    :hidden:
@@ -112,3 +113,4 @@ Cas d'utilisation et comparaisons
    articles/use-cases
    articles/comparison
    articles/file-server-search
+   articles/migration-from-elastic-and-kendra

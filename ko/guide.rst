@@ -81,6 +81,7 @@ AI로 검색 강화하기
 - :doc:`articles/use-cases` - 업종별·규모별 활용 사례와 각각에 도움이 되는 글
 - :doc:`articles/comparison` - Fess와 다른 검색 솔루션(OpenSearch 단독, Solr, 상용 제품 등)의 비교
 - :doc:`articles/file-server-search` - 파일 서버 전문 검색을 도입하기 전에 확인해야 할 점
+- :doc:`articles/migration-from-elastic-and-kendra` - Elastic Enterprise Search·Amazon Kendra의 구성 요소와 Fess 기능의 대응, 이전 작업의 순서
 
 .. toctree::
    :hidden:
@@ -112,3 +113,4 @@ AI로 검색 강화하기
    articles/use-cases
    articles/comparison
    articles/file-server-search
+   articles/migration-from-elastic-and-kendra

@@ -81,6 +81,7 @@ Anwendungsfälle und Vergleiche
 - :doc:`articles/use-cases` - Anwendungsfälle nach Branche und Größe und die jeweils hilfreichen Artikel
 - :doc:`articles/comparison` - Fess im Vergleich mit anderen Suchlösungen (OpenSearch allein, Solr, kommerzielle Produkte usw.)
 - :doc:`articles/file-server-search` - Was Sie vor der Einführung einer Volltextsuche für Dateiserver prüfen sollten
+- :doc:`articles/migration-from-elastic-and-kendra` - Wie die Bestandteile von Elastic Enterprise Search und Amazon Kendra den Funktionen von Fess entsprechen und in welcher Reihenfolge ein Umstieg abläuft
 
 .. toctree::
    :hidden:
@@ -112,3 +113,4 @@ Anwendungsfälle und Vergleiche
    articles/use-cases
    articles/comparison
    articles/file-server-search
+   articles/migration-from-elastic-and-kendra
