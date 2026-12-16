@@ -201,7 +201,6 @@ VS Code
 コミュニティ
 ~~~~~~~~~~
 
-- `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__: 質問や議論
 - `Issue Tracker <https://github.com/codelibs/fess/issues>`__: バグ報告や機能リクエスト
 - `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: 日本語コミュニティフォーラム
 
@@ -416,7 +415,6 @@ OpenSearch の操作
 
 開発中に質問や相談がある場合は、以下を利用してください：
 
-- `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__: 一般的な質問や議論
 - `GitHub Issues <https://github.com/codelibs/fess/issues>`__: バグ報告や機能リクエスト
 - `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: 日本語フォーラム
 

@@ -49,7 +49,6 @@ Issue の報告
 コミュニティ活動
 --------------
 
-- GitHub Discussions での議論
 - フォーラムでの質問への回答
 - ブログ記事やチュートリアルの執筆
 - イベントでの発表
@@ -389,7 +388,6 @@ Draft PR の活用
 
 **質問する場所:**
 
-- `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__: 一般的な質問や議論
 - `Issue トラッカー <https://github.com/codelibs/fess/issues>`__: バグ報告や機能リクエスト
 - `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: 日本語フォーラム
 
@@ -533,7 +531,6 @@ Fess は日本発のプロジェクトなので、日本語のサポートも充
 ==================
 
 - **GitHub**: `codelibs/fess <https://github.com/codelibs/fess>`__
-- **Discussions**: `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__
 - **Forum**: `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__
 - **Twitter**: `@codelibs <https://twitter.com/codelibs>`__
 - **Website**: `fess.codelibs.org <https://fess.codelibs.org/ja/>`__

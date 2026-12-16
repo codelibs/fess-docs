@@ -191,7 +191,7 @@ A: 建议从以下相对简单的工作开始：
 - `Fess 官方网站 <https://fess.codelibs.org/ja/>`__
 - `GitHub 仓库 <https://github.com/codelibs/fess>`__
 - `Issue 跟踪器 <https://github.com/codelibs/fess/issues>`__
-- `Discussions <https://github.com/codelibs/fess/discussions>`__
+- `Fess 论坛 <https://discuss.codelibs.org/c/FessEN>`__
 
 技术文档
 --------------

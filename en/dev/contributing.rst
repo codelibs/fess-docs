@@ -49,7 +49,6 @@ Reporting Issues
 Community Activities
 --------------
 
-- Discussions on GitHub Discussions
 - Answering questions on forums
 - Writing blog posts and tutorials
 - Presenting at events
@@ -388,7 +387,6 @@ Communication
 
 **Where to ask questions:**
 
-- `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__: General questions and discussions
 - `Issue Tracker <https://github.com/codelibs/fess/issues>`__: Bug reports and feature requests
 - `Fess Forum <https://discuss.codelibs.org/c/FessEN>`__: Community forum
 
@@ -532,7 +530,6 @@ Community Resources
 ==================
 
 - **GitHub**: `codelibs/fess <https://github.com/codelibs/fess>`__
-- **Discussions**: `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__
 - **Forum**: `Fess Forum <https://discuss.codelibs.org/c/FessEN>`__
 - **Twitter**: `@codelibs <https://twitter.com/codelibs>`__
 - **Website**: `fess.codelibs.org <https://fess.codelibs.org/>`__

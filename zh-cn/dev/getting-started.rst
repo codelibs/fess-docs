@@ -201,7 +201,6 @@ VS Code
 社区
 ~~~~~~~~~~
 
-- `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__: 问题和讨论
 - `Issue Tracker <https://github.com/codelibs/fess/issues>`__: 错误报告和功能请求
 - `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: 日语社区论坛
 
@@ -417,7 +416,6 @@ OpenSearch 的操作
 
 开发中有问题或咨询时，请使用以下资源：
 
-- `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__: 一般问题和讨论
 - `GitHub Issues <https://github.com/codelibs/fess/issues>`__: 错误报告和功能请求
 - `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: 日语论坛
 

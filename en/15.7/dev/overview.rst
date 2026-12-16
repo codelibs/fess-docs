@@ -186,5 +186,5 @@ Resources
 
 - `GitHub Repository <https://github.com/codelibs/fess>`__
 - `Issue Tracker <https://github.com/codelibs/fess/issues>`__
-- `Discussions <https://github.com/codelibs/fess/discussions>`__
+- `Fess Forum <https://discuss.codelibs.org/c/FessEN>`__
 

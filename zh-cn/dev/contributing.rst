@@ -49,7 +49,6 @@ Issue 报告
 社区活动
 --------------
 
-- GitHub Discussions 的讨论
 - 在论坛回答问题
 - 撰写博客文章或教程
 - 活动演讲
@@ -388,7 +387,6 @@ Draft PR 的活用
 
 **提问的地方:**
 
-- `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__: 一般问题和讨论
 - `Issue 跟踪器 <https://github.com/codelibs/fess/issues>`__: 错误报告和功能请求
 - `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: 日语论坛
 
@@ -532,7 +530,6 @@ Fess 是日本发起的项目，所以日语支持也很充实。
 ==================
 
 - **GitHub**: `codelibs/fess <https://github.com/codelibs/fess>`__
-- **Discussions**: `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__
 - **Forum**: `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__
 - **Twitter**: `@codelibs <https://twitter.com/codelibs>`__
 - **Website**: `fess.codelibs.org <https://fess.codelibs.org/ja/>`__

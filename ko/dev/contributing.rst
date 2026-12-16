@@ -49,7 +49,6 @@ Issue 보고
 커뮤니티 활동
 --------------
 
-- GitHub Discussions에서 토론
 - 포럼에서 질문에 답변
 - 블로그 글이나 튜토리얼 작성
 - 이벤트에서 발표
@@ -389,7 +388,6 @@ Draft PR 활용
 
 **질문할 곳:**
 
-- `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__: 일반적인 질문과 토론
 - `Issue 트래커 <https://github.com/codelibs/fess/issues>`__: 버그 보고 및 기능 요청
 - `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__: 일본어 포럼
 
@@ -533,7 +531,6 @@ Fess는 일본 발 프로젝트이므로 일본어 지원도 충실합니다.
 ==================
 
 - **GitHub**: `codelibs/fess <https://github.com/codelibs/fess>`__
-- **Discussions**: `GitHub Discussions <https://github.com/codelibs/fess/discussions>`__
 - **Forum**: `Fess Forum <https://discuss.codelibs.org/c/FessJA>`__
 - **Twitter**: `@codelibs <https://twitter.com/codelibs>`__
 - **Website**: `fess.codelibs.org <https://fess.codelibs.org/ja/>`__

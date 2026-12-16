@@ -190,7 +190,7 @@ Recursos Oficiales
 - `Sitio Oficial de Fess <https://fess.codelibs.org/ja/>`__
 - `Repositorio de GitHub <https://github.com/codelibs/fess>`__
 - `Rastreador de Problemas <https://github.com/codelibs/fess/issues>`__
-- `Discusiones <https://github.com/codelibs/fess/discussions>`__
+- `Foro de Fess <https://discuss.codelibs.org/c/FessEN>`__
 
 Documentación Técnica
 --------------
