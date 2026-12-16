@@ -358,6 +358,36 @@ et ceux des facettes diffèrent donc selon ``rank.fusion.engine.enabled`` ; sur 
 tendent à être plus élevés lorsque la fusion est effectuée côté moteur de recherche, car la
 recherche sémantique apporte ses résultats.
 
+.. _rank-fusion-collapse:
+
+Réduction des résultats et Rank Fusion
+======================================
+
+« Réduire les résultats en double » (``result.collapsed``, ``minhash`` ou ``host`` ; voir :doc:`../admin/general-guide`) s'applique uniquement à la requête du moteur principal. Le moteur sémantique ne réduit pas ses résultats. Cela a les effets suivants lorsque la recherche hybride est utilisée.
+
+Lorsque |Fess| effectue la fusion (par défaut) :
+
+- Un document trouvé uniquement par la recherche sémantique est ajouté aux résultats fusionnés même si son hôte ou son groupe de documents similaires figure déjà parmi les résultats. Une même réponse peut donc contenir plusieurs résultats du même hôte.
+- ``record_count``, le nombre de pages et le nombre de résultats du journal de recherche correspondent au nombre du moteur principal plus la correction décrite dans `Impact sur le nombre de résultats`_. Avec ``host``, ce n'est donc pas le nombre d'hôtes.
+- Un résultat trouvé uniquement par la recherche sémantique ne porte ni ``collapsed_docs_count`` ni ``collapsed_docs_group``.
+
+Lorsque la fusion est effectuée côté moteur de recherche (voir :ref:`rank-fusion-engine`), la réduction est appliquée dans le moteur de recherche, et les résultats ainsi que ``record_count`` suivent les groupes. Gardez les points suivants à l'esprit.
+
+- ``collapsed_docs_count`` d'un résultat compte aussi les documents de son groupe trouvés par la recherche sémantique. La liste de ``collapse_group`` est une recherche par mots-clés (le moteur sémantique n'est pas exécuté) ; elle peut donc contenir moins de documents que le résultat n'en annonçait, et aucun pour un résultat trouvé uniquement par la recherche sémantique.
+- Une page qui commence après le dernier groupe (par exemple depuis un lien périmé) est l'exception à la page vide décrite plus haut : elle n'est pas renvoyée vide. |Fess| effectue lui-même la fusion de cette recherche, de sorte que la page n'est pas réduite.
+
+Lorsqu'une réponse réduite doit contenir un résultat par groupe, laissez la recherche sémantique désactivée pour cet usage (une recherche qui spécifie un ordre de tri est déjà limitée aux mots-clés), ou choisissez la fusion côté moteur de recherche et restez dans les pages de la réponse.
+
+``minhash`` et documents découpés en chunks
+-------------------------------------------
+
+La tâche du planificateur **Content Chunk Vector Indexer** (voir :doc:`search-semantic`) stocke le texte d'un document dans ``content`` sous forme de plusieurs chunks, et chaque chunk reçoit sa propre signature de contenu similaire dans ``content_minhash_bits``. Un document dont les chunks diffèrent possède donc plusieurs valeurs dans ce champ, et une réduction par ``minhash`` ne peut pas regrouper selon un champ à plusieurs valeurs. Lorsqu'une recherche avec ``minhash`` trouve un tel document, le moteur de recherche refuse la réduction, avec ou sans recherche hybride :
+
+- Lorsque |Fess| effectue la fusion, ou que la recherche est limitée aux mots-clés : avec un seul shard, ou lorsque chaque shard contient un document correspondant, la recherche échoue (``400`` ``invalid_request`` dans l'API de recherche v2) ; avec plusieurs shards, les shards qui contiennent un document correspondant échouent et la réponse est renvoyée avec ``partial`` à ``true``, sans les résultats de ces shards. L'erreur n'est consignée qu'au niveau DEBUG.
+- Lorsque la fusion est effectuée côté moteur de recherche (voir :ref:`rank-fusion-engine`) : la réduction couvre aussi les voisins que trouve la recherche sémantique, de sorte que la plupart des recherches trouvent un tel document et échouent avec ``400`` ``invalid_request``, y compris avec plusieurs shards.
+
+Une recherche qui ne trouve aucun document de ce type, un document découpé en un seul chunk ou dont les chunks contiennent le même texte, et ``host`` ne sont pas concernés. Choisissez ``host`` ou ``none`` lorsque l'index contient des documents découpés en chunks.
+
 Exemples d'utilisation
 =======================
 
