@@ -9,14 +9,14 @@ Fess は Apache ライセンスで提供されるオープンソースで、個�
 
 `N2SM, Inc. <https://www.n2sm.net/>`__ は以下を提供しています。
 
-- `N2 Search <https://www.n2sm.net/n2search.html>`__: Fessの商用製品版
+- `N2 Search <https://www.n2sm.net/campaign/n2search/?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ja-support-services>`__: Fessの商用製品版
 
 - `検索ソリューションのサポート <https://www.n2sm.net/products/n2search/support.html>`__: Fess や OpenSearch のカスタマイズおよび構築支援等
 
 N2 Search
 =========
 
-`N2 Search <https://www.n2sm.net/n2search.html>`__ は Fess と比べて以下の点が異なります。
+`N2 Search <https://www.n2sm.net/campaign/n2search/?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ja-support-services>`__ は Fess と比べて以下の点が異なります。
 
 - 検索パフォーマンスの向上
 
