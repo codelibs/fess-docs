@@ -384,4 +384,3 @@ Reference
 - :doc:`ingest-plugin` - Ingest plugin
 - :doc:`theme-development` - Theme customization
 - :doc:`../admin/plugin-guide` - Plugin installation
-</content>

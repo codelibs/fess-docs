@@ -28,7 +28,7 @@ Installing the Plugin
 
 Install from the admin console under "System" -> "Plugins":
 
-1. Download ``fess-ds-dropbox-X.X.X.jar`` from Maven Central
+1. Download ``fess-ds-dropbox-X.X.X.jar`` from the `CodeLibs repository <https://maven.codelibs.org/release/org/codelibs/fess/fess-ds-dropbox/>`__ (15.8.0 and later are not on Maven Central)
 2. Upload and install from the plugin management screen
 3. Restart |Fess|
 
