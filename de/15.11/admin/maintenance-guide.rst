@@ -97,6 +97,6 @@ In ``system.properties`` und ``fess_config.properties`` werden geheime Werte nac
 
 .. note::
 
-   Protokolldateien und der Inhalt von ``fess_basic_config.bulk`` werden nicht maskiert. Prüfen Sie den Inhalt, bevor Sie die ZIP-Datei an Dritte weitergeben.
+   Protokolldateien werden nicht maskiert. In ``fess_basic_config.bulk`` werden nur die Werte von Anforderungsheadern und die Passwörter der Web-Authentifizierung und der Datei-Authentifizierung durch ``XXXXXXXX`` ersetzt, und Zugriffstoken werden nicht ausgegeben. Alles andere wird so ausgegeben, wie es gespeichert ist. Prüfen Sie den Inhalt, bevor Sie die ZIP-Datei an Dritte weitergeben.
 
 .. |image0| image:: ../../../resources/images/de/15.11/admin/maintenance-1.png

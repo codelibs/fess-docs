@@ -88,6 +88,6 @@ In ``system.properties`` and ``fess_config.properties``, secret values are repla
 
 .. note::
 
-   Log files and the contents of ``fess_basic_config.bulk`` are not masked. Check the contents before you send the zip outside your organization.
+   Log files are not masked. In ``fess_basic_config.bulk``, only the values of request headers and the passwords of web and file authentication are replaced with ``XXXXXXXX``, and access tokens are left out of the file. Everything else is written as stored. Check the contents before you send the zip outside your organization.
 
 .. |image0| image:: ../../../resources/images/en/15.11/admin/maintenance-1.png

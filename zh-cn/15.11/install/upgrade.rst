@@ -247,7 +247,7 @@ ZIP 版
 
       如果原样复制 ``fess_config.properties`` 与 ``fess.in.sh``，旧版本的值会被沿用，其中也包括
       15.9 中默认值已变更的项。例如，升级后新建的作业默认将使用 Groovy。执行最后两条命令之前，请将各文件与 ``fess-15.11.0`` 中的文件进行比较，只迁移自己修改过的值。需要确认的项目请参阅
-      :ref:`upgrade-159-carried-over-config` （从 15.8 升级）和 :ref:`upgrade-1510-carried-over-config` （从 15.9 升级）。
+      :ref:`upgrade-159-carried-over-config` （从 15.8 升级）、 :ref:`upgrade-1510-carried-over-config` （从 15.9 升级）和 :ref:`upgrade-1511-carried-over-config` （从 15.10 升级）。
 
 3. 如有定制内容，请同时复制以下文件::
 
@@ -299,7 +299,7 @@ RPM/DEB 版
 
 .. note::
 
-   RPM 版中，``/etc/fess/*`` 的配置文件被注册为 ``%config(noreplace)``，因此在升级时会被保留（新的默认文件会以 ``.rpmnew`` 的形式并存）。如果添加了新的配置选项，需要手动调整。修改过的 ``/etc/fess/fess_config.properties`` 与 ZIP 版步骤中复制的文件一样，在 15.11 中仍使用旧值。请参阅 :ref:`upgrade-159-carried-over-config` 和 :ref:`upgrade-1510-carried-over-config`。
+   RPM 版中，``/etc/fess/*`` 的配置文件被注册为 ``%config(noreplace)``，因此在升级时会被保留（新的默认文件会以 ``.rpmnew`` 的形式并存）。如果添加了新的配置选项，需要手动调整。修改过的 ``/etc/fess/fess_config.properties`` 与 ZIP 版步骤中复制的文件一样，在 15.11 中仍使用旧值。请参阅 :ref:`upgrade-159-carried-over-config`、 :ref:`upgrade-1510-carried-over-config` 和 :ref:`upgrade-1511-carried-over-config`。
 
 .. warning::
 
@@ -552,6 +552,26 @@ Docker 版::
 
 升级后请执行 ``bin/fess-setup upgrade plugins`` （使用 Docker 时，请修改 ``FESS_PLUGINS`` 中指定的版本。请参阅 :ref:`upgrade-plugin-versions`）。继承 ``SearchRequestParams`` 的自定义插件需要重新构建。``bin/fess-setup check`` 会报告为其他版本构建的 JAR。
 
+.. _upgrade-1511-themes:
+
+重新安装主题
+------------
+
+升级 |Fess| 不会更新您安装的主题（例如 `fess-themes <https://github.com/codelibs/fess-themes>`__ 中的主题），发行包中只包含内置主题 ``bootstrap``。请为每个这样的主题安装面向 15.11 的构建（``bin/fess-setup install theme <name>``，或在“系统”→“主题”→“安装”中选择列表里最新的版本）。保留 15.10 版主题时的表现如下。
+
+- 启用折叠搜索结果时，不显示指向同组其余文档的链接。当 ``query.collapse.inner.hits.name`` 仍为 ``similar_docs`` 时，链接会显示，但不会缩小搜索范围（请参阅 :ref:`upgrade-1511-result-collapsing`）。
+- 不处理必须修改密码的会话：关闭新密码输入步骤或重新加载页面后，页面看起来仍处于登录状态，但搜索会失败（请参阅 :ref:`upgrade-1511-password-change`）。
+- 启用机器人挑战时，从首页发起的第一次搜索会以错误结束（请参阅 :doc:`../config/bot-challenge`）。
+
+.. _upgrade-1511-plugin-catalog:
+
+插件目录不能指向本地文件
+------------------------
+
+在 YAML 格式的插件目录（``plugin.repositories`` 中以 ``.yaml`` 结尾的条目）中，每个构件的 ``url`` 必须以 ``http://`` 或 ``https://`` 开头。15.10 及之前版本会把其他值当作 |Fess| 服务器上文件的路径读取，因此可以安装本地路径中的 JAR。15.11 会拒绝此类 URL，但插件页面和 ``POST /api/admin/plugin`` 仍返回成功，仅在 ``fess.log`` 中输出 ``Failed to install`` 警告。 ``bin/fess-setup`` 不使用这些目录，通过 ``--repository`` 指定 ``file:`` URL 的方式与以前相同。
+
+请通过 HTTP 或 HTTPS 提供 JAR 文件，或在插件安装页面的“本地”选项卡的“Jar文件”中上传 JAR 文件，上传方式与以前相同（请从已安装插件列表中删除旧版本的插件）。
+
 .. _upgrade-1511-password-change:
 
 使用初始密码登录后只能修改密码
@@ -605,8 +625,10 @@ classic API 插件遵循 login.required
 沿用自 15.10 的 ``fess_config.properties`` （在 ZIP 步骤中复制的文件，或 RPM/DEB 升级时保留的、修改过的 ``/etc/fess/fess_config.properties``）中没有 15.11 新增的下列键。
 
 - ``api.summary.rate.limit.per.user.per.minute``
+- ``api.suggest.max.languages``、``api.suggest.max.terms``
 - ``bot.challenge.enabled``、``bot.challenge.exempt.ips``、``bot.challenge.exempt.user.agents``、``bot.challenge.paths``、``bot.challenge.pow.difficulty.bits``、``bot.challenge.secret``、``bot.challenge.ttl.seconds`` （请参阅 :doc:`../config/bot-challenge`）
 - ``rag.summary.cache.max.entries``、``rag.summary.cache.ttl.seconds``、``rag.summary.circuit.breaker.seconds``、``rag.summary.context.max.chars``、``rag.summary.context.max.documents``、``rag.summary.enabled``、``rag.summary.max.tokens`` （请参阅 :ref:`rag-summary`）
+- ``theme.api.login.rate.limit.idle.window.seconds``、``theme.api.login.rate.limit.sweep.interval.seconds``
 
 15.11 对每个键使用其内置值，并在首次读取该键时向 ``fess.log`` 输出一次警告（每个键一次）。不会出现故障；如需消除警告，请从 15.11 的文件中添加这些键。
 

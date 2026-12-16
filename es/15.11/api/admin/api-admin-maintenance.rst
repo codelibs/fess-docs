@@ -273,7 +273,7 @@ La respuesta es un archivo ``application/octet-stream`` llamado ``log<yyyyMMddHH
 
 .. warning::
 
-   Los archivos de registro y ``fess_basic_config.bulk`` no se enmascaran. Revise el contenido antes de enviar el archivo zip a terceros.
+   Los archivos de registro no se enmascaran. En ``fess_basic_config.bulk`` solo se sustituyen por ``XXXXXXXX`` los valores de los encabezados de solicitud y las contraseñas de la autenticación web y de archivos, y los tokens de acceso no se incluyen; todo lo demás se escribe tal como está almacenado. Revise el contenido antes de enviar el archivo zip a terceros.
 
 Respuestas de error
 ===================

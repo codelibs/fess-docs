@@ -279,7 +279,7 @@ ZIP 버전
       ``fess_config.properties`` 와 ``fess.in.sh`` 를 그대로 복사하면 15.9에서 기본값이 바뀐 값을
       포함해 이전 버전의 값이 그대로 이어집니다. 예를 들어 업그레이드 후에 만든 작업의 기본값이
       Groovy가 됩니다. 마지막 두 명령을 실행하기 전에 각 파일을 ``fess-15.11.0`` 의 파일과 비교하고,
-      직접 변경한 값만 옮기십시오. 확인할 항목은 :ref:`upgrade-159-carried-over-config` (15.8부터) 및 :ref:`upgrade-1510-carried-over-config` (15.9부터) 를
+      직접 변경한 값만 옮기십시오. 확인할 항목은 :ref:`upgrade-159-carried-over-config` (15.8부터), :ref:`upgrade-1510-carried-over-config` (15.9부터) 및 :ref:`upgrade-1511-carried-over-config` (15.10부터) 를
       참조하십시오.
 
 3. 커스터마이징한 경우에는 다음도 복사합니다::
@@ -346,7 +346,7 @@ RPM/DEB 버전
    업그레이드 시에도 유지됩니다(새 기본 파일은 ``.rpmnew`` 로 함께 배치됩니다).
    새로운 설정 옵션이 추가된 경우에는 수동으로 조정이 필요합니다. 변경한
    ``/etc/fess/fess_config.properties`` 는 ZIP 버전 절차에서 복사한 파일과 마찬가지로 15.11에서도
-   이전 값이 그대로 사용됩니다. :ref:`upgrade-159-carried-over-config` 과 :ref:`upgrade-1510-carried-over-config` 을 참조하십시오.
+   이전 값이 그대로 사용됩니다. :ref:`upgrade-159-carried-over-config` , :ref:`upgrade-1510-carried-over-config` 및 :ref:`upgrade-1511-carried-over-config` 을 참조하십시오.
 
 .. warning::
 
@@ -656,6 +656,26 @@ Docker 버전::
 
 업그레이드한 후 ``bin/fess-setup upgrade plugins`` 를 실행하십시오(Docker에서는 ``FESS_PLUGINS`` 에 지정한 버전을 변경합니다. :ref:`upgrade-plugin-versions` 참조). ``SearchRequestParams`` 를 상속하는 자체 플러그인은 다시 빌드하십시오. ``bin/fess-setup check`` 는 다른 릴리스용으로 빌드된 JAR을 보고합니다.
 
+.. _upgrade-1511-themes:
+
+테마 다시 설치하기
+------------------
+
+`fess-themes <https://github.com/codelibs/fess-themes>`__ 의 테마처럼 직접 설치한 테마는 |Fess| 를 업그레이드해도 갱신되지 않습니다(배포본에 포함되는 것은 기본 제공 테마 ``bootstrap`` 뿐입니다). 설치한 테마는 각각 15.11용 빌드를 다시 설치하십시오( ``bin/fess-setup install theme <name>`` , 또는 "시스템"→"테마"→"설치"에서 목록의 최신 버전). 15.10용 테마를 그대로 두면 다음과 같이 동작합니다.
+
+- 검색 결과 접기를 사용하는 경우, 묶인 나머지 문서로 가는 링크가 표시되지 않습니다. ``query.collapse.inner.hits.name`` 이 ``similar_docs`` 로 남아 있으면 링크는 표시되지만 검색이 좁혀지지 않습니다( :ref:`upgrade-1511-result-collapsing` 참조).
+- 비밀번호를 변경해야 하는 세션을 처리하지 않습니다. 새 비밀번호 입력 화면을 닫거나 페이지를 다시 불러오면, 로그인된 것처럼 보이는 상태에서 검색이 실패합니다( :ref:`upgrade-1511-password-change` 참조).
+- 봇 챌린지를 사용하는 경우, 홈 화면에서의 첫 검색이 오류가 됩니다( :doc:`../config/bot-challenge` 참조).
+
+.. _upgrade-1511-plugin-catalog:
+
+플러그인 카탈로그에는 로컬 파일을 지정할 수 없음
+------------------------------------------------
+
+YAML 형식의 플러그인 카탈로그( ``plugin.repositories`` 중 ``.yaml`` 로 끝나는 항목)에서는 각 아티팩트의 ``url`` 이 ``http://`` 또는 ``https://`` 로 시작해야 합니다. 15.10까지는 그 밖의 값을 |Fess| 서버에 있는 파일의 경로로 읽었으므로 로컬 경로의 JAR을 설치할 수 있었습니다. 15.11은 이러한 URL을 거부하지만, 플러그인 화면과 ``POST /api/admin/plugin`` 은 성공으로 응답하며 ``fess.log`` 에 ``Failed to install`` 경고만 출력됩니다. ``bin/fess-setup`` 은 이 카탈로그를 사용하지 않으며, ``--repository`` 에 ``file:`` URL을 지정하는 방법은 이전과 같이 사용할 수 있습니다.
+
+JAR 파일을 HTTP 또는 HTTPS로 제공하거나, 플러그인 설치 화면의 "로컬" 탭 "Jar 파일"에서 JAR 파일을 업로드하십시오. 업로드는 이전과 같이 사용할 수 있습니다(이전 버전의 플러그인은 설치된 플러그인 목록에서 삭제하십시오).
+
 .. _upgrade-1511-password-change:
 
 초기 비밀번호로 로그인하면 비밀번호 변경만 가능
@@ -709,8 +729,10 @@ classic API 플러그인이 login.required를 따름
 15.10에서 이어받은 ``fess_config.properties`` (ZIP 절차에서 복사한 파일, 또는 RPM/DEB 업그레이드에서 유지되는 수정된 ``/etc/fess/fess_config.properties`` )에는 15.11에서 추가된 다음 키가 없습니다.
 
 - ``api.summary.rate.limit.per.user.per.minute``
+- ``api.suggest.max.languages`` , ``api.suggest.max.terms``
 - ``bot.challenge.enabled`` , ``bot.challenge.exempt.ips`` , ``bot.challenge.exempt.user.agents`` , ``bot.challenge.paths`` , ``bot.challenge.pow.difficulty.bits`` , ``bot.challenge.secret`` , ``bot.challenge.ttl.seconds`` ( :doc:`../config/bot-challenge` 참조)
 - ``rag.summary.cache.max.entries`` , ``rag.summary.cache.ttl.seconds`` , ``rag.summary.circuit.breaker.seconds`` , ``rag.summary.context.max.chars`` , ``rag.summary.context.max.documents`` , ``rag.summary.enabled`` , ``rag.summary.max.tokens`` ( :ref:`rag-summary` 참조)
+- ``theme.api.login.rate.limit.idle.window.seconds`` , ``theme.api.login.rate.limit.sweep.interval.seconds``
 
 15.11은 각 키에 대해 기본 제공 값을 사용하고, 그 키를 처음 읽을 때 키마다 한 번씩 ``fess.log`` 에 경고를 출력합니다. 동작에는 문제가 없습니다. 경고를 없애려면 15.11의 파일에서 키를 추가하십시오.
 

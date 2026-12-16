@@ -313,7 +313,8 @@ Version ZIP
       valeurs, y compris celles dont la valeur par défaut a changé en 15.9 : par exemple, les
       tâches créées ensuite utilisent Groovy par défaut. Avant d'exécuter les deux dernières
       commandes, comparez chaque fichier avec celui de ``fess-15.11.0`` et ne reportez que les
-      valeurs que vous avez modifiées vous-même. Voir :ref:`upgrade-159-carried-over-config` (depuis 15.8) et :ref:`upgrade-1510-carried-over-config` (depuis 15.9) pour
+      valeurs que vous avez modifiées vous-même. Voir :ref:`upgrade-159-carried-over-config` (depuis 15.8), :ref:`upgrade-1510-carried-over-config` (depuis 15.9) et
+      :ref:`upgrade-1511-carried-over-config` (depuis 15.10) pour
       les éléments à vérifier.
 
 3. Si vous avez des personnalisations, copiez également ce qui suit :
@@ -390,7 +391,7 @@ Installez le paquet de la nouvelle version :
    par défaut sont placés à côté avec l'extension ``.rpmnew``). Si de nouvelles options de
    configuration ont été ajoutées, un ajustement manuel peut être nécessaire. Un fichier
    ``/etc/fess/fess_config.properties`` que vous avez modifié conserve ses anciennes valeurs en
-   15.11, comme un fichier copié dans la procédure ZIP ; voir :ref:`upgrade-159-carried-over-config` et :ref:`upgrade-1510-carried-over-config`.
+   15.11, comme un fichier copié dans la procédure ZIP ; voir :ref:`upgrade-159-carried-over-config`, :ref:`upgrade-1510-carried-over-config` et :ref:`upgrade-1511-carried-over-config`.
 
 .. warning::
 
@@ -761,6 +762,26 @@ Les distributions ZIP, RPM et DEB de |Fess| ne contiennent aucun JAR de plugin :
 
 Exécutez ``bin/fess-setup upgrade plugins`` après la mise à niveau (avec Docker, modifiez les versions indiquées dans ``FESS_PLUGINS`` ; voir :ref:`upgrade-plugin-versions`). Recompilez vos propres plugins qui étendent ``SearchRequestParams``. ``bin/fess-setup check`` signale chaque JAR compilé pour une autre version.
 
+.. _upgrade-1511-themes:
+
+Réinstaller les thèmes
+----------------------
+
+La mise à niveau de |Fess| ne met pas à jour un thème que vous avez installé, par exemple l'un de ceux de `fess-themes <https://github.com/codelibs/fess-themes>`__ ; seul le thème livré ``bootstrap`` est fourni avec la distribution. Installez la version pour 15.11 de chacun de ces thèmes (``bin/fess-setup install theme <name>``, ou « Système » → « Thème » → « Installer » avec la version la plus récente de la liste). Un thème 15.10 laissé en place se comporte comme suit.
+
+- Lorsque la réduction des résultats est activée, le lien vers le reste d'un groupe est absent. Tant que ``query.collapse.inner.hits.name`` vaut encore ``similar_docs``, le lien est affiché mais ne restreint pas la recherche (:ref:`upgrade-1511-result-collapsing`).
+- Il ne gère pas une session dont le mot de passe doit être changé : après la fermeture de l'étape du nouveau mot de passe ou le rechargement de la page, les recherches échouent alors que la page semble toujours connectée (:ref:`upgrade-1511-password-change`).
+- Lorsque le défi anti-bot est activé, la première recherche depuis la page d'accueil se termine par une erreur (:doc:`../config/bot-challenge`).
+
+.. _upgrade-1511-plugin-catalog:
+
+Un catalogue de plugins ne peut pas désigner des fichiers locaux
+----------------------------------------------------------------
+
+Dans un catalogue de plugins YAML (une entrée de ``plugin.repositories`` qui se termine par ``.yaml``), l'``url`` de chaque artefact doit commencer par ``http://`` ou ``https://``. Jusqu'à la 15.10, toute autre valeur était lue comme le chemin d'un fichier sur le serveur |Fess|, de sorte qu'un catalogue pouvait installer un JAR depuis un chemin local. La 15.11 refuse une telle URL, mais l'écran des plugins et ``POST /api/admin/plugin`` annoncent toujours une réussite ; le seul signe est un avertissement ``Failed to install`` dans ``fess.log``. ``bin/fess-setup`` n'utilise pas ces catalogues, et ``--repository`` avec une URL ``file:`` fonctionne comme auparavant.
+
+Publiez les fichiers JAR en HTTP ou HTTPS, ou téléversez un fichier JAR dans « Fichier Jar » de l'onglet « Local » de la page d'installation des plugins, ce qui fonctionne comme auparavant (supprimez l'ancienne version du plugin dans la liste des plugins installés).
+
 .. _upgrade-1511-password-change:
 
 Une connexion avec le mot de passe initial ne permet que de le changer
@@ -814,8 +835,10 @@ Configuration reprise de la 15.10
 Un ``fess_config.properties`` repris de la 15.10 (copié lors de la procédure ZIP, ou un ``/etc/fess/fess_config.properties`` modifié qu'une mise à niveau RPM ou DEB conserve) ne contient pas les clés suivantes, ajoutées par la 15.11.
 
 - ``api.summary.rate.limit.per.user.per.minute``
+- ``api.suggest.max.languages``, ``api.suggest.max.terms``
 - ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (voir :doc:`../config/bot-challenge`)
 - ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.max.tokens`` (voir :ref:`rag-summary`)
+- ``theme.api.login.rate.limit.idle.window.seconds``, ``theme.api.login.rate.limit.sweep.interval.seconds``
 
 La 15.11 utilise pour chacune la valeur qu'elle livre et écrit un avertissement dans ``fess.log`` à la première lecture de la clé, une fois par clé. Rien n'est cassé ; pour faire cesser les avertissements, ajoutez les clés du fichier de la 15.11.
 

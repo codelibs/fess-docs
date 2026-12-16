@@ -99,6 +99,6 @@
 
 .. note::
 
-   日志文件和 ``fess_basic_config.bulk`` 的内容不会被屏蔽。将 zip 发送到外部之前，请先确认其内容。
+   日志文件不会被屏蔽。在 ``fess_basic_config.bulk`` 中，只有请求头的值以及Web认证和文件认证的密码会替换为 ``XXXXXXXX``。访问令牌不会输出。其他内容按存储的原样输出。将 zip 发送到外部之前，请先确认其内容。
 
 .. |image0| image:: ../../../resources/images/zh-cn/15.11/admin/maintenance-1.png

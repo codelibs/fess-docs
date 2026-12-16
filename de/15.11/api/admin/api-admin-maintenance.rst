@@ -273,7 +273,7 @@ Die Antwort ist eine Datei vom Typ ``application/octet-stream`` mit dem Namen ``
 
 .. warning::
 
-   Die Protokolldateien und ``fess_basic_config.bulk`` werden nicht maskiert. Prüfen Sie den Inhalt, bevor Sie die ZIP-Datei weitergeben.
+   Die Protokolldateien werden nicht maskiert. In ``fess_basic_config.bulk`` werden nur die Werte von Anforderungsheadern und die Passwörter der Web-Authentifizierung und der Datei-Authentifizierung durch ``XXXXXXXX`` ersetzt, und Zugriffstoken werden nicht ausgegeben; alles andere wird so ausgegeben, wie es gespeichert ist. Prüfen Sie den Inhalt, bevor Sie die ZIP-Datei weitergeben.
 
 Fehlerantworten
 ===============
