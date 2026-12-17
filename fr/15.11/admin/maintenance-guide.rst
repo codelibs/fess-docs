@@ -79,15 +79,24 @@ La reconstruction copie l'index d'origine dans un index nommé ``<nom de l'index
 
    Ne relancez pas la reconstruction avant d'avoir terminé la récupération. L'index incomplet servirait de source à la nouvelle reconstruction : les documents manquants ne reviendraient pas, même si celle-ci réussit.
 
+   Si le journal indique ``Failed to recreate index`` et que ``fess_user.user`` n'apparaît pas dans la liste, ou a été créé après la sauvegarde, bloquez l'accès externe jusqu'à la recopie des documents. Même sans redémarrage, une tâche exécutée par Fess peut créer l'index avec les données par défaut : l'utilisateur ``admin`` peut alors se connecter avec le mot de passe initial.
+
 Si les informations des utilisateurs n'ont pas pu être restaurées, il se peut que vous ne puissiez pas vous connecter à l'écran d'administration. Les étapes suivantes accèdent donc directement à OpenSearch. Remplacez ``http://localhost:9200`` par votre point d'accès et, si une authentification est requise, ajoutez des options telles que ``-u`` de curl. Utilisez les noms d'index et de sauvegarde indiqués dans le journal.
 
-1. Vérifiez les index et leur nombre de documents.
+1. Vérifiez le nombre de documents et la date de création des index.
 
    .. code-block:: bash
 
-       curl "http://localhost:9200/_cat/indices/fess_config.*,fess_user.*,fess_log.*?v&h=index,docs.count&s=index"
+       curl "http://localhost:9200/_cat/indices/fess_config.*,fess_user.*,fess_log.*?v&h=index,docs.count,creation.date.string&s=index"
 
-2. Si l'index n'apparaît pas dans la liste, redémarrez Fess. L'index est créé au démarrage avec les bons mappings et les données par défaut. Si l'index existe, vérifiez ses mappings.
+2. Dans la liste, comparez la date de création et le nombre de documents de l'index avec ceux de sa sauvegarde. Dans les deux cas suivants, l'index contient déjà les documents. Ignorez les étapes 3 et 4 et passez à l'étape 5.
+
+   - Le journal indique ``Failed to recreate index`` et l'index a été créé avant la sauvegarde. Il s'agit de l'index d'origine, qui n'a pas été supprimé.
+   - Le journal indique ``Document count mismatch`` et l'index contient au moins autant de documents que la sauvegarde.
+
+   Si aucun de ces cas ne s'applique, passez à l'étape 3.
+
+3. Si l'index n'apparaît pas dans la liste, redémarrez Fess. L'index est créé au démarrage avec les bons mappings et les données par défaut. Si l'index existe, vérifiez ses mappings.
 
    .. code-block:: bash
 
@@ -97,13 +106,6 @@ Si les informations des utilisateurs n'ont pas pu être restaurées, il se peut 
 
    N'exécutez pas l'étape 4 tant que l'index n'existe pas. Les mappings seraient générés automatiquement et Fess ne fonctionnerait pas correctement.
 
-3. Dans les deux cas suivants, l'index contient déjà les documents. Passez à l'étape 5 sans les copier.
-
-   - Le journal indique ``Document count mismatch`` et l'index contient au moins autant de documents que la sauvegarde.
-   - Le journal indique ``Failed to recreate index``, Fess n'a pas été redémarré depuis la reconstruction (y compris à l'étape 2) et l'index contient au moins autant de documents que la sauvegarde. Dans ce cas, l'index d'origine n'a pas été supprimé.
-
-   Si le journal indique ``Failed to restore``, passez à l'étape 4 quel que soit le nombre de documents.
-
 4. Recopiez les documents depuis la sauvegarde, et vérifiez que ``failures`` est vide dans la réponse.
 
    .. code-block:: bash
@@ -112,17 +114,13 @@ Si les informations des utilisateurs n'ont pas pu être restaurées, il se peut 
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   Les documents ayant le même ID sont remplacés par ceux de la sauvegarde. Pour conserver les modifications effectuées après la reconstruction, ajoutez ``"op_type":"create"`` dans ``dest`` et ``"conflicts":"proceed"`` dans la requête : seuls les documents manquants sont alors copiés. Les données par défaut créées par un redémarrage sont elles aussi conservées ; n'utilisez donc pas ces paramètres si vous avez redémarré à l'étape 2.
+   Les documents ayant le même ID sont remplacés par ceux de la sauvegarde, et les documents supprimés après la reconstruction réapparaissent. Uniquement si le journal indique ``Failed to restore`` et que Fess n'a pas été redémarré depuis la reconstruction (y compris à l'étape 3), vous pouvez ajouter ``"op_type":"create"`` dans ``dest`` et ``"conflicts":"proceed"`` dans la requête : seuls les documents manquants sont alors copiés et les modifications effectuées après la reconstruction sont conservées. Dans tout autre cas, les données par défaut seraient conservées au lieu de recopier la sauvegarde. Les données par défaut absentes de la sauvegarde, par exemple un utilisateur ``admin`` que vous aviez supprimé, restent après la copie. Supprimez-les si nécessaire.
 
 5. Vérifiez le nombre de documents, la connexion et vos paramètres, puis supprimez la sauvegarde.
 
    .. code-block:: bash
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
-
-.. note::
-
-   Après le redémarrage de l'étape 2 et jusqu'à la recopie des documents, l'utilisateur ``admin`` peut se connecter avec le mot de passe initial. Recopiez-les immédiatement, ou bloquez l'accès externe entre-temps. Les données par défaut créées par le redémarrage et absentes de la sauvegarde, par exemple un utilisateur ``admin`` que vous aviez supprimé, restent après la copie. Supprimez-les si nécessaire.
 
 Recharger l'index des documents
 -------------------------------

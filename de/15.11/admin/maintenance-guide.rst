@@ -79,15 +79,24 @@ Bei der Neuerstellung wird der ursprüngliche Index in einen Index namens ``<Ind
 
    Führen Sie die Neuerstellung erst wieder aus, nachdem Sie die Wiederherstellung abgeschlossen haben. Sonst dient der unvollständige Index als Quelle, und die fehlenden Dokumente kommen auch dann nicht zurück, wenn die Neuerstellung erfolgreich ist.
 
+   Lautet die Meldung ``Failed to recreate index`` und fehlt ``fess_user.user`` in der Liste oder wurde er nach der Sicherung erstellt, sperren Sie den externen Zugriff, bis die Dokumente zurückkopiert sind. Auch ohne Neustart kann ein von Fess ausgeführter Job den Index mit den Standarddaten anlegen, sodass sich der Benutzer ``admin`` mit dem Initialpasswort anmelden kann.
+
 Wenn die Benutzerdaten nicht wiederhergestellt werden konnten, ist eine Anmeldung an der Administrationsoberfläche unter Umständen nicht möglich. Die folgenden Schritte greifen daher direkt auf OpenSearch zu. Ersetzen Sie ``http://localhost:9200`` durch Ihren Endpunkt und geben Sie bei Bedarf Optionen zur Authentifizierung an, etwa ``-u`` von curl. Verwenden Sie die Index- und Sicherungsnamen aus dem Protokoll.
 
-1. Prüfen Sie die Indizes und die Anzahl ihrer Dokumente.
+1. Prüfen Sie die Anzahl der Dokumente und das Erstellungsdatum der Indizes.
 
    .. code-block:: bash
 
-       curl "http://localhost:9200/_cat/indices/fess_config.*,fess_user.*,fess_log.*?v&h=index,docs.count&s=index"
+       curl "http://localhost:9200/_cat/indices/fess_config.*,fess_user.*,fess_log.*?v&h=index,docs.count,creation.date.string&s=index"
 
-2. Fehlt der Index in der Liste, starten Sie Fess neu. Beim Start wird der Index mit den richtigen Mappings und den Standarddaten angelegt. Ist der Index vorhanden, prüfen Sie seine Mappings.
+2. Vergleichen Sie in der Liste Erstellungsdatum und Dokumentanzahl des Index mit denen seiner Sicherung. In den beiden folgenden Fällen enthält der Index die Dokumente bereits. Überspringen Sie die Schritte 3 und 4 und fahren Sie mit Schritt 5 fort.
+
+   - Die Meldung lautet ``Failed to recreate index``, und der Index wurde vor der Sicherung erstellt. Es ist der ursprüngliche Index, der nicht gelöscht wurde.
+   - Die Meldung lautet ``Document count mismatch``, und der Index enthält mindestens so viele Dokumente wie die Sicherung.
+
+   Trifft keiner der Fälle zu, fahren Sie mit Schritt 3 fort.
+
+3. Fehlt der Index in der Liste, starten Sie Fess neu. Beim Start wird der Index mit den richtigen Mappings und den Standarddaten angelegt. Ist der Index vorhanden, prüfen Sie seine Mappings.
 
    .. code-block:: bash
 
@@ -97,13 +106,6 @@ Wenn die Benutzerdaten nicht wiederhergestellt werden konnten, ist eine Anmeldun
 
    Führen Sie Schritt 4 nicht aus, solange der Index nicht vorhanden ist. Die Mappings würden automatisch erzeugt, und Fess würde nicht korrekt funktionieren.
 
-3. In den beiden folgenden Fällen enthält der Index die Dokumente bereits. Fahren Sie ohne Kopieren mit Schritt 5 fort.
-
-   - Die Meldung lautet ``Document count mismatch``, und der Index enthält mindestens so viele Dokumente wie die Sicherung.
-   - Die Meldung lautet ``Failed to recreate index``, Fess wurde seit der Neuerstellung nicht neu gestartet (auch nicht in Schritt 2), und der Index enthält mindestens so viele Dokumente wie die Sicherung. In diesem Fall wurde der ursprüngliche Index nicht gelöscht.
-
-   Lautet die Meldung ``Failed to restore``, fahren Sie unabhängig von der Anzahl mit Schritt 4 fort.
-
 4. Kopieren Sie die Dokumente aus der Sicherung zurück und prüfen Sie, dass ``failures`` in der Antwort leer ist.
 
    .. code-block:: bash
@@ -112,17 +114,13 @@ Wenn die Benutzerdaten nicht wiederhergestellt werden konnten, ist eine Anmeldun
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   Dokumente mit derselben ID werden durch die der Sicherung überschrieben. Um nach der Neuerstellung vorgenommene Änderungen zu behalten, ergänzen Sie ``"op_type":"create"`` in ``dest`` und ``"conflicts":"proceed"`` in der Anfrage; dann werden nur fehlende Dokumente kopiert. Dabei bleiben auch die beim Neustart angelegten Standarddaten erhalten. Verwenden Sie diese Angaben deshalb nicht, wenn Sie in Schritt 2 neu gestartet haben.
+   Dokumente mit derselben ID werden durch die der Sicherung überschrieben, und nach der Neuerstellung gelöschte Dokumente sind wieder vorhanden. Nur wenn die Meldung ``Failed to restore`` lautet und Fess seit der Neuerstellung nicht neu gestartet wurde (auch nicht in Schritt 3), können Sie ``"op_type":"create"`` in ``dest`` und ``"conflicts":"proceed"`` in der Anfrage ergänzen: Dann werden nur fehlende Dokumente kopiert, und nach der Neuerstellung vorgenommene Änderungen bleiben erhalten. In allen anderen Fällen blieben damit die Standarddaten erhalten, statt die Sicherung zu kopieren. Standarddaten, die nicht in der Sicherung enthalten sind, etwa ein von Ihnen gelöschter Benutzer ``admin``, bleiben nach dem Kopieren erhalten. Löschen Sie sie bei Bedarf.
 
 5. Prüfen Sie die Anzahl der Dokumente, die Anmeldung und Ihre Einstellungen und löschen Sie anschließend die Sicherung.
 
    .. code-block:: bash
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
-
-.. note::
-
-   Nach dem Neustart in Schritt 2 kann sich der Benutzer ``admin`` mit dem Initialpasswort anmelden, bis die Dokumente zurückkopiert sind. Kopieren Sie sie sofort zurück oder sperren Sie in der Zwischenzeit den externen Zugriff. Beim Neustart angelegte Standarddaten, die nicht in der Sicherung enthalten sind, etwa ein von Ihnen gelöschter Benutzer ``admin``, bleiben nach dem Kopieren erhalten. Löschen Sie sie bei Bedarf.
 
 Dokumentenindex neu laden
 -------------------------

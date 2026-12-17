@@ -73,15 +73,24 @@ A rebuild copies the original index into an index named ``<index name>.backup.<t
 
    Do not run the rebuild again until you have recovered. The incomplete index would become the source of the new rebuild, so the missing documents would not come back even if that rebuild succeeds.
 
+   If the log says ``Failed to recreate index`` and ``fess_user.user`` is not listed, or was created after the backup, block external access until the documents are copied back. Even without a restart, a job run by Fess may create the index with the default data, so that the ``admin`` user can log in with the initial password.
+
 You may not be able to log in to the administration screen when the user information could not be restored, so the following steps access OpenSearch directly. Replace ``http://localhost:9200`` with your endpoint, and add options such as curl's ``-u`` if authentication is required. Use the index and backup names shown in the log.
 
-1. Check the indices and their document counts.
+1. Check the document counts and creation dates of the indices.
 
    .. code-block:: bash
 
-       curl "http://localhost:9200/_cat/indices/fess_config.*,fess_user.*,fess_log.*?v&h=index,docs.count&s=index"
+       curl "http://localhost:9200/_cat/indices/fess_config.*,fess_user.*,fess_log.*?v&h=index,docs.count,creation.date.string&s=index"
 
-2. If the index is not listed, restart Fess. The index is created at startup with the correct mappings and the default data. If the index exists, check its mappings.
+2. In the list, compare the creation date and document count of the index with those of its backup. In either of the following cases the index already has the documents. Skip steps 3 and 4 and go to step 5.
+
+   - The log says ``Failed to recreate index``, and the index was created before the backup. It is the original index, which was never deleted.
+   - The log says ``Document count mismatch``, and the index has at least as many documents as the backup.
+
+   If neither applies, go to step 3.
+
+3. If the index is not listed, restart Fess. The index is created at startup with the correct mappings and the default data. If the index exists, check its mappings.
 
    .. code-block:: bash
 
@@ -91,13 +100,6 @@ You may not be able to log in to the administration screen when the user informa
 
    Do not run step 4 while the index does not exist. Mappings would be generated automatically and Fess would not work correctly.
 
-3. In either of the following cases the index already has the documents. Go to step 5 without copying.
-
-   - The log says ``Document count mismatch``, and the index has at least as many documents as the backup.
-   - The log says ``Failed to recreate index``, Fess has not been restarted since the rebuild (including in step 2), and the index has at least as many documents as the backup. In this case the original index was never deleted.
-
-   If the log says ``Failed to restore``, go to step 4 whatever the counts are.
-
 4. Copy the documents back from the backup, and check that ``failures`` in the response is empty.
 
    .. code-block:: bash
@@ -106,17 +108,13 @@ You may not be able to log in to the administration screen when the user informa
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   Documents with the same ID are overwritten with those of the backup. To keep changes made after the rebuild, add ``"op_type":"create"`` to ``dest`` and ``"conflicts":"proceed"`` to the request, so that only missing documents are copied. This also keeps the default data created by a restart, so do not use it if you restarted in step 2.
+   Documents with the same ID are overwritten with those of the backup, and documents deleted after the rebuild come back. Only if the log says ``Failed to restore`` and Fess has not been restarted since the rebuild (including in step 3), you can add ``"op_type":"create"`` to ``dest`` and ``"conflicts":"proceed"`` to the request: only missing documents are then copied, and changes made after the rebuild are kept. In any other case this would keep the default data instead of copying the backup. Default data that is not in the backup, such as an ``admin`` user you had deleted, remains after the copy. Delete it if necessary.
 
 5. Check the document count, the login, and your settings, then delete the backup.
 
    .. code-block:: bash
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
-
-.. note::
-
-   After the restart in step 2 and until the documents are copied back, the ``admin`` user can log in with the initial password. Copy them back immediately, or block external access in the meantime. Default data created by the restart that is not in the backup, such as an ``admin`` user you had deleted, remains after the copy. Delete it if necessary.
 
 Reload Document Index
 ---------------------

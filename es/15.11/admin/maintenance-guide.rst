@@ -79,15 +79,24 @@ La reconstrucción copia el índice original en un índice llamado ``<nombre del
 
    No vuelva a ejecutar la reconstrucción hasta que haya terminado la recuperación. El índice incompleto sería el origen de la nueva reconstrucción, por lo que los documentos que faltan no volverían aunque esta tuviera éxito.
 
+   Si el registro indica ``Failed to recreate index`` y ``fess_user.user`` no aparece en la lista, o se creó después que la copia de seguridad, bloquee el acceso externo hasta que se copien los documentos. Incluso sin reiniciar, una tarea ejecutada por Fess puede crear el índice con los datos predeterminados, de modo que el usuario ``admin`` puede iniciar sesión con la contraseña inicial.
+
 Si no se pudo restaurar la información de los usuarios, es posible que no pueda iniciar sesión en la pantalla de administración, por lo que los pasos siguientes acceden directamente a OpenSearch. Sustituya ``http://localhost:9200`` por su punto de conexión y, si se requiere autenticación, añada opciones como ``-u`` de curl. Utilice los nombres de índice y de copia de seguridad que aparecen en el registro.
 
-1. Compruebe los índices y su número de documentos.
+1. Compruebe el número de documentos y la fecha de creación de los índices.
 
    .. code-block:: bash
 
-       curl "http://localhost:9200/_cat/indices/fess_config.*,fess_user.*,fess_log.*?v&h=index,docs.count&s=index"
+       curl "http://localhost:9200/_cat/indices/fess_config.*,fess_user.*,fess_log.*?v&h=index,docs.count,creation.date.string&s=index"
 
-2. Si el índice no aparece en la lista, reinicie Fess. El índice se crea al arrancar con los mapeos correctos y los datos predeterminados. Si el índice existe, compruebe sus mapeos.
+2. En la lista, compare la fecha de creación y el número de documentos del índice con los de su copia de seguridad. En cualquiera de los dos casos siguientes, el índice ya tiene los documentos. Omita los pasos 3 y 4 y vaya al paso 5.
+
+   - El registro indica ``Failed to recreate index`` y el índice se creó antes que la copia de seguridad. Es el índice original, que no llegó a eliminarse.
+   - El registro indica ``Document count mismatch`` y el índice tiene al menos tantos documentos como la copia de seguridad.
+
+   Si no se cumple ninguno, vaya al paso 3.
+
+3. Si el índice no aparece en la lista, reinicie Fess. El índice se crea al arrancar con los mapeos correctos y los datos predeterminados. Si el índice existe, compruebe sus mapeos.
 
    .. code-block:: bash
 
@@ -97,13 +106,6 @@ Si no se pudo restaurar la información de los usuarios, es posible que no pueda
 
    No ejecute el paso 4 mientras el índice no exista. Los mapeos se generarían automáticamente y Fess no funcionaría correctamente.
 
-3. En cualquiera de los dos casos siguientes, el índice ya tiene los documentos. Vaya al paso 5 sin copiar.
-
-   - El registro indica ``Document count mismatch`` y el índice tiene al menos tantos documentos como la copia de seguridad.
-   - El registro indica ``Failed to recreate index``, Fess no se ha reiniciado desde la reconstrucción (tampoco en el paso 2) y el índice tiene al menos tantos documentos como la copia de seguridad. En este caso, el índice original no llegó a eliminarse.
-
-   Si el registro indica ``Failed to restore``, vaya al paso 4 sea cual sea el número de documentos.
-
 4. Copie los documentos desde la copia de seguridad y compruebe que ``failures`` esté vacío en la respuesta.
 
    .. code-block:: bash
@@ -112,17 +114,13 @@ Si no se pudo restaurar la información de los usuarios, es posible que no pueda
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   Los documentos con el mismo ID se sobrescriben con los de la copia de seguridad. Para conservar los cambios hechos después de la reconstrucción, añada ``"op_type":"create"`` en ``dest`` y ``"conflicts":"proceed"`` en la solicitud; así solo se copian los documentos que faltan. De este modo también se conservan los datos predeterminados creados al reiniciar, así que no lo utilice si reinició en el paso 2.
+   Los documentos con el mismo ID se sobrescriben con los de la copia de seguridad, y los documentos eliminados después de la reconstrucción vuelven a aparecer. Solo si el registro indica ``Failed to restore`` y Fess no se ha reiniciado desde la reconstrucción (tampoco en el paso 3), puede añadir ``"op_type":"create"`` en ``dest`` y ``"conflicts":"proceed"`` en la solicitud: así solo se copian los documentos que faltan y se conservan los cambios hechos después de la reconstrucción. En cualquier otro caso, se conservarían los datos predeterminados en lugar de copiar la copia de seguridad. Los datos predeterminados que no están en la copia de seguridad, como un usuario ``admin`` que usted hubiera eliminado, permanecen después de la copia. Elimínelos si es necesario.
 
 5. Compruebe el número de documentos, el inicio de sesión y su configuración, y después elimine la copia de seguridad.
 
    .. code-block:: bash
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
-
-.. note::
-
-   Desde el reinicio del paso 2 hasta que se copien los documentos, el usuario ``admin`` puede iniciar sesión con la contraseña inicial. Cópielos de inmediato o bloquee mientras tanto el acceso externo. Los datos predeterminados creados al reiniciar que no están en la copia de seguridad, como un usuario ``admin`` que usted hubiera eliminado, permanecen después de la copia. Elimínelos si es necesario.
 
 Recargar índice de documentos
 ------------------------------
