@@ -217,6 +217,8 @@ Unterstützte Protokolle
      - Codierung der Crawl-Daten
      - ``UTF-8``
 
+Ein Web-Crawling folgt nur den Protokollen aus ``crawler.web.protocols``, ein Datei-Crawling nur den Protokollen aus ``crawler.file.protocols``; in beiden Fällen gehören die von Plugins hinzugefügten Protokolle dazu. Das gilt für die Start-URLs und Startpfade und auch für die URLs, die der Crawler während des Crawlings findet und in seine Warteschlange aufnimmt, etwa Links in Dokumenten, Sitemap-URLs und Weiterleitungsziele. Während des Crawlings gefundene URLs mit anderen Protokollen werden übersprungen; dies wird nur auf der Stufe DEBUG protokolliert. Datenspeicher-Crawls sind nicht betroffen.
+
 Konfigurationsbeispiel
 ~~~~~~~~~~~~~~~~~~~~~~
 

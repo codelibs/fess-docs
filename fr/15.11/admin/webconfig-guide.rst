@@ -42,6 +42,8 @@ URL
 
 URL de départ de l'exploration. Spécifiez une URL par ligne.
 
+Seules les URL dont le protocole figure dans ``crawler.web.protocols`` (par défaut ``http,https``) sont explorées. Il en va de même pour les liens découverts pendant une exploration (voir :doc:`../config/crawler-advanced`). Pour indexer des fichiers vers lesquels un site Web pointe avec un autre protocole, comme ``file:`` ou ``smb:``, créez pour eux une configuration d'exploration de fichiers.
+
 Onglet Inclusions et exclusions
 -------------------------------
 

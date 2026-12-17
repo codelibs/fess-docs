@@ -353,10 +353,11 @@ comme suit :
     nombre total de résultats = nombre total de résultats du moteur principal + correction
 
 La correction correspond au nombre de documents figurant parmi les ``window_size ÷ 2`` premiers
-résultats fusionnés, mais absents des ``window_size ÷ 2`` premiers résultats du moteur principal.
-Autrement dit, le nombre de résultats augmente du nombre de documents trouvés uniquement par la
-recherche sémantique. Pour une même requête, le nombre de résultats peut donc varier selon que la
-recherche hybride est activée ou non.
+résultats fusionnés, mais absents des ``window_size`` premiers résultats du moteur principal.
+Autrement dit, le nombre de résultats augmente du nombre de documents qui ne figurent pas parmi
+les ``window_size`` premiers résultats du moteur principal et que la recherche sémantique a
+placés en tête des résultats fusionnés. Pour une même requête, le nombre de résultats peut donc
+varier selon que la recherche hybride est activée ou non.
 
 À noter : lorsque le nombre total de résultats du moteur principal est retourné sous forme de
 valeur approchée (borne inférieure), cette correction n'est pas appliquée.

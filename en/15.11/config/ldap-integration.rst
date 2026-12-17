@@ -418,6 +418,8 @@ Password Protection
 Credentials configured from the administration screen are stored encrypted internally.
 Restrict file permissions appropriately.
 
+When the LDAP administration feature (``ldap.admin.enabled``) creates or updates a user, or changes a password, |Fess| writes the password to the ``userPassword`` attribute without hashing it. Configure password hashing and password policies on the directory server. For example, with the ``ppolicy_hash_cleartext`` directive of the OpenLDAP ppolicy overlay, cleartext passwords in add and modify requests are hashed before they are stored. To protect the connection, use ``ldaps://`` (see "LDAPS (SSL/TLS)" above).
+
 Failover
 ========
 

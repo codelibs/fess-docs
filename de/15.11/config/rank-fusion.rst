@@ -334,9 +334,10 @@ sondern wird wie folgt korrigiert::
     Gesamttrefferzahl = Gesamttrefferzahl des Hauptsuchers + Korrekturwert
 
 Der Korrekturwert ist die Anzahl derjenigen Dokumente unter den obersten ``window_size ÷ 2``
-Ergebnissen nach der Fusion, die nicht in den obersten ``window_size ÷ 2`` Ergebnissen des
-Hauptsuchers enthalten waren. Die Trefferzahl erhöht sich also genau um die Dokumente, die nur
-die semantische Suche gefunden hat.
+Ergebnissen nach der Fusion, die nicht in den obersten ``window_size`` Ergebnissen des
+Hauptsuchers enthalten waren. Die Trefferzahl erhöht sich also um die Dokumente, die nicht in
+den obersten ``window_size`` Ergebnissen des Hauptsuchers stehen und durch die semantische
+Suche in die obersten fusionierten Ergebnisse gelangt sind.
 Daher kann sich die Trefferzahl bei derselben Anfrage unterscheiden, je nachdem, ob die
 Hybridsuche aktiviert ist oder nicht.
 

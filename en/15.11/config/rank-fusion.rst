@@ -317,8 +317,9 @@ searcher (the ``default`` searcher registered first) as-is; it is adjusted as fo
     total hits = total hits of the main searcher + adjustment
 
 The adjustment is the number of documents among the top ``window_size ÷ 2`` fused results that
-were not among the top ``window_size ÷ 2`` results of the main searcher. In other words, the count
-increases by the number of documents that only semantic search found.
+were not among the top ``window_size`` results of the main searcher. In other words, the count
+increases by the number of documents that are not in the main searcher's top ``window_size``
+results and reached the top of the fused results through semantic search.
 As a result, the same query can report a different hit count depending on whether hybrid search is
 enabled.
 

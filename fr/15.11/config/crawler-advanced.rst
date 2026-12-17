@@ -218,6 +218,8 @@ Protocoles supportés
      - Encodage des données d'exploration
      - ``UTF-8``
 
+Une exploration Web ne suit que les protocoles de ``crawler.web.protocols``, et une exploration de fichiers que ceux de ``crawler.file.protocols`` ; dans les deux cas, les protocoles ajoutés par des plugins sont inclus. Cela vaut pour les URL et chemins de départ, ainsi que pour les URL que le robot découvre pendant une exploration et ajoute à sa file d'attente, comme les liens des documents, les URL des sitemaps et les destinations de redirection. Les URL d'autres protocoles découvertes pendant une exploration sont ignorées, ce qui n'est journalisé qu'au niveau DEBUG. Les explorations de magasins de données ne sont pas concernées.
+
 Exemple de configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~
 

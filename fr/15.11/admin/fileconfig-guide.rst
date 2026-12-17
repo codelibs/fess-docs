@@ -51,6 +51,8 @@ Chemins
 
 Ces chemins spécifient les emplacements de départ de l'exploration (ex. : file:/, smb://, s3://, gcs://). Spécifiez un chemin par ligne.
 
+Seuls les protocoles de ``crawler.file.protocols`` (par défaut ``file,smb,smb1,ftp``) et les protocoles ajoutés par des plugins, comme ``s3`` et ``gcs``, sont explorés. Il en va de même pour les URL découvertes pendant une exploration. Les URL ``http:`` et ``https:`` ne sont pas explorées ; pour les sites Web, utilisez une configuration d'exploration Web.
+
 Onglet Inclusions et exclusions
 -------------------------------
 

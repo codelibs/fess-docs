@@ -51,6 +51,8 @@ Paths
 
 These paths specify where crawling begins (e.g., file:/, smb://, s3://, gcs://). Specify one path per line.
 
+Only the protocols in ``crawler.file.protocols`` (default: ``file,smb,smb1,ftp``) and the protocols added by plugins, such as ``s3`` and ``gcs``, are crawled. The same applies to URLs found during a crawl. ``http:`` and ``https:`` URLs are not crawled; use a web crawl configuration for web sites.
+
 Include and Exclude Tab
 -----------------------
 

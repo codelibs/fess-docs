@@ -782,6 +782,17 @@ Dans un catalogue de plugins YAML (une entrée de ``plugin.repositories`` qui se
 
 Publiez les fichiers JAR en HTTP ou HTTPS, ou téléversez un fichier JAR dans « Fichier Jar » de l'onglet « Local » de la page d'installation des plugins, ce qui fonctionne comme auparavant (supprimez l'ancienne version du plugin dans la liste des plugins installés).
 
+.. _upgrade-1511-crawl-protocols:
+
+Une exploration ne suit que les protocoles de son type de configuration
+-----------------------------------------------------------------------
+
+Jusqu'à la 15.10, ``crawler.web.protocols`` (par défaut ``http,https``) et ``crawler.file.protocols`` (par défaut ``file,smb,smb1,ftp``) ne s'appliquaient qu'aux URL et chemins de départ ; une exploration Web pouvait donc aussi suivre un lien ou une redirection vers ``file:``, ``smb:``, ``smb1:`` ou ``ftp:``. En 15.11, une exploration Web ne suit que les protocoles de ``crawler.web.protocols``, et une exploration de fichiers que ceux de ``crawler.file.protocols`` ; dans les deux cas, les protocoles ajoutés par des plugins sont inclus. Les liens d'autres protocoles sont ignorés, ce qui n'est journalisé qu'au niveau DEBUG. Les explorations de magasins de données ne sont pas concernées. Vérifiez les points suivants.
+
+- Si vous indexiez des fichiers à travers les liens d'un site Web, créez pour eux une configuration d'exploration de fichiers.
+- L'ajout d'un protocole à ``crawler.web.protocols`` permet aussi aux configurations d'exploration Web de l'utiliser dans leurs URL de départ.
+- Si vous avez retiré ``file`` de ``crawler.file.protocols``, les chemins locaux, explorés comme des URL ``file:``, sont désormais ignorés.
+
 .. _upgrade-1511-password-change:
 
 Une connexion avec le mot de passe initial ne permet que de le changer

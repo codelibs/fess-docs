@@ -332,9 +332,10 @@ la siguiente manera::
     Número total de resultados = número total del buscador principal + valor de corrección
 
 El valor de corrección es el número de documentos que, estando entre los ``window_size ÷ 2``
-primeros resultados tras la fusión, no estaban entre los ``window_size ÷ 2`` primeros resultados
-del buscador principal. Es decir, el número aumenta en la cantidad de documentos que solo
-encontró la búsqueda semántica.
+primeros resultados tras la fusión, no estaban entre los ``window_size`` primeros resultados
+del buscador principal. Es decir, el número aumenta en la cantidad de documentos que no están
+entre los ``window_size`` primeros resultados del buscador principal y que llegaron a los
+primeros resultados fusionados gracias a la búsqueda semántica.
 Por ello, para una misma consulta el número de resultados puede variar según si la búsqueda
 híbrida está habilitada o no.
 

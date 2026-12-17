@@ -399,6 +399,8 @@ LDAPS（SSL/TLS）
 通过管理界面设置的认证信息会在内部加密后保存。
 请对文件访问权限进行适当限制。
 
+当LDAP管理功能（``ldap.admin.enabled``）创建或更新用户、或者修改密码时，|Fess| 会将密码未经哈希处理直接写入 ``userPassword`` 属性。请在目录服务器上配置密码哈希和密码策略。例如，使用 OpenLDAP ppolicy overlay 的 ``ppolicy_hash_cleartext`` 指令后，添加和修改请求中的明文密码会在存储前进行哈希处理。为保护连接，请使用 ``ldaps://``\ （请参阅上文的“LDAPS（SSL/TLS）”）。
+
 故障转移
 ========
 

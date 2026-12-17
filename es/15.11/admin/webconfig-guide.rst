@@ -42,6 +42,8 @@ URLs
 
 Las URL que serán el punto de inicio del rastreo. Especifique una URL por línea.
 
+Solo se rastrean las URL con los protocolos de ``crawler.web.protocols`` (de forma predeterminada, ``http,https``). Lo mismo se aplica a los enlaces encontrados durante el rastreo (consulte :doc:`../config/crawler-advanced`). Para indexar archivos que un sitio web enlaza con otro protocolo, como ``file:`` o ``smb:``, cree una configuración de rastreo de archivos para ellos.
+
 Pestaña Inclusiones y exclusiones
 ---------------------------------
 

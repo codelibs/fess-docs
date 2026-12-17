@@ -42,6 +42,8 @@ URLs
 
 The URLs where crawling begins. Specify one URL per line.
 
+Only URLs of the protocols in ``crawler.web.protocols`` (default: ``http,https``) are crawled. The same applies to links found during a crawl (see :doc:`../config/crawler-advanced`). To index files that a web site links to with another protocol, such as ``file:`` or ``smb:``, create a file crawl configuration for them.
+
 Include and Exclude Tab
 -----------------------
 

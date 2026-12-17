@@ -420,6 +420,8 @@ Die über die Verwaltungsoberfläche eingegebenen Anmeldedaten werden intern
 verschlüsselt abgelegt. Beschränken Sie die Dateizugriffsberechtigungen
 entsprechend.
 
+Wenn die LDAP-Verwaltungsfunktion (``ldap.admin.enabled``) einen Benutzer anlegt oder aktualisiert oder ein Passwort ändert, schreibt |Fess| das Passwort ungehasht in das Attribut ``userPassword``. Konfigurieren Sie das Hashen von Passwörtern und die Passwortrichtlinien auf dem Verzeichnisserver. Mit der Direktive ``ppolicy_hash_cleartext`` des ppolicy-Overlays von OpenLDAP werden beispielsweise Klartextpasswörter in Add- und Modify-Anfragen vor dem Speichern gehasht. Verwenden Sie ``ldaps://``, um die Verbindung zu schützen (siehe oben „LDAPS (SSL/TLS)“).
+
 Failover
 ========
 

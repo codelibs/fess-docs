@@ -42,6 +42,8 @@ URLs
 
 Die Start-URLs für das Crawling. Geben Sie eine URL pro Zeile an.
 
+Gecrawlt werden nur URLs mit den Protokollen aus ``crawler.web.protocols`` (Standard: ``http,https``). Das gilt auch für Links, die während des Crawlings gefunden werden (siehe :doc:`../config/crawler-advanced`). Um Dateien zu indizieren, auf die eine Website mit einem anderen Protokoll wie ``file:`` oder ``smb:`` verlinkt, erstellen Sie dafür eine Datei-Crawl-Konfiguration.
+
 Registerkarte „Ein- und Ausschlüsse“
 ------------------------------------
 
