@@ -642,6 +642,9 @@ Die folgenden Einstellungen werden in ``fess_config.properties`` vorgenommen.
    * - ``api.summary.rate.limit.per.user.per.minute``
      - Maximale Anzahl von Zusammenfassungsanfragen pro Minute für jeden Benutzer (bei Gästen für jede Client-IP). Bei ``0`` oder kleiner ist das Limit deaktiviert.
      - ``30``
+   * - ``api.summary.stream.keepalive.interval.ms``
+     - Abstand in Millisekunden zwischen den SSE-Keep-alive-Kommentaren, die während des Streamings der Zusammenfassung gesendet werden. Bei ``0`` oder kleiner werden keine gesendet. Der Wert ist unabhängig von ``api.chat.stream.keepalive.interval.ms`` des Chats.
+     - ``15000``
 
 Einstellungen des Prompt-Typs
 -----------------------------

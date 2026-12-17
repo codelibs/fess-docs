@@ -130,7 +130,7 @@ Por ello, un cliente que muestra el resumen encima de la lista de resultados de 
 Respuesta
 ---------
 
-Una respuesta correcta es una serie de eventos con nombre en formato ``text/event-stream`` (Server-Sent Events). Cada evento consta de ``event: <nombre>`` y ``data: <JSON>``; los datos usan claves en ``snake_case``. Mientras el LLM trabaja, se envía una línea de comentario (``: keepalive``) con el intervalo de ``api.chat.stream.keepalive.interval.ms`` (15 segundos de forma predeterminada; ``0`` la desactiva) para que un proxy no cierre la conexión.
+Una respuesta correcta es una serie de eventos con nombre en formato ``text/event-stream`` (Server-Sent Events). Cada evento consta de ``event: <nombre>`` y ``data: <JSON>``; los datos usan claves en ``snake_case``. Mientras el LLM trabaja, se envía una línea de comentario (``: keepalive``) con el intervalo de ``api.summary.stream.keepalive.interval.ms`` (15 segundos de forma predeterminada; ``0`` la desactiva) para que un proxy no cierre la conexión.
 
 .. tabularcolumns:: |p{2.5cm}|p{12.5cm}|
 .. list-table:: Eventos SSE

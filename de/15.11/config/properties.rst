@@ -2472,15 +2472,15 @@ Web
   * - rag.summary.enabled
     - [Experimental] Ob die KI-Zusammenfassung oberhalb der Suchergebnisse (POST /api/v2/search/summary) aktiviert ist. Sie benötigt ein konfiguriertes LLM (rag.llm.name), aber nicht rag.chat.enabled; der Chat wird dadurch also nicht freigegeben.
     - ``false``
+  * - rag.summary.log.enabled
+    - Gibt an, ob die Nutzung jeder Anfrage an die KI-Zusammenfassung (Benutzer, Zeit, LLM-Aufrufe und Tokens) im Chat-Protokoll aufgezeichnet werden soll. Die Frage und die Antwort werden nie aufgezeichnet.
+    - ``true``
   * - rag.summary.context.max.documents
     - Anzahl der obersten Suchtreffer, aus denen die KI-Zusammenfassung geschrieben wird (und die sie als [1], [2], ... zitiert).
     - ``5``
   * - rag.summary.context.max.chars
     - Maximale Anzahl Zeichen jedes Treffers, die für die KI-Zusammenfassung an das LLM übergeben werden.
     - ``1500``
-  * - rag.summary.log.enabled
-    - Gibt an, ob die Nutzung jeder Anfrage an die KI-Zusammenfassung (Benutzer, Zeit, LLM-Aufrufe und Tokens) im Chat-Protokoll aufgezeichnet werden soll. Die Frage und die Antwort werden nie aufgezeichnet.
-    - ``true``
   * - rag.summary.circuit.breaker.seconds
     - Sekunden, für die die KI-Zusammenfassung das LLM nicht aufruft, nachdem es ein Rate-Limit gemeldet hatte, nicht verfügbar, nicht autorisiert oder nicht erreichbar war oder das Modell nicht hatte (0 oder kleiner deaktiviert).
     - ``60``
@@ -2496,6 +2496,9 @@ Web
   * - api.summary.rate.limit.per.user.per.minute
     - Maximale Anzahl von Anfragen für die KI-Zusammenfassung pro Minute für jeden Benutzer (bei Gästen für jede Client-IP). 0 oder kleiner deaktiviert das Limit.
     - ``30``
+  * - api.summary.stream.keepalive.interval.ms
+    - Intervall zwischen den SSE-Keep-alive-Pings von POST /api/v2/search/summary, wie api.chat.stream.keepalive.interval.ms beim Chat. Mit <=0 wird es deaktiviert. Einheit: Millisekunden.
+    - ``15000``
   * - index.export.path
     - Verzeichnis, in das der Index-Export-Job seine Dateien schreibt.
     - ``/var/lib/fess/export``

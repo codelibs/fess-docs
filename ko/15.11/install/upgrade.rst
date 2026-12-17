@@ -746,7 +746,7 @@ classic API 플러그인이 login.required를 따름
 
 15.10에서 이어받은 ``fess_config.properties`` (ZIP 절차에서 복사한 파일, 또는 RPM/DEB 업그레이드에서 유지되는 수정된 ``/etc/fess/fess_config.properties`` )에는 15.11에서 추가된 다음 키가 없습니다.
 
-- ``api.summary.rate.limit.per.user.per.minute``
+- ``api.summary.rate.limit.per.user.per.minute`` , ``api.summary.stream.keepalive.interval.ms``
 - ``api.suggest.max.languages`` , ``api.suggest.max.terms``
 - ``bot.challenge.enabled`` , ``bot.challenge.exempt.ips`` , ``bot.challenge.exempt.user.agents`` , ``bot.challenge.paths`` , ``bot.challenge.pow.difficulty.bits`` , ``bot.challenge.secret`` , ``bot.challenge.ttl.seconds`` ( :doc:`../config/bot-challenge` 참조)
 - ``rag.summary.cache.max.entries`` , ``rag.summary.cache.ttl.seconds`` , ``rag.summary.circuit.breaker.seconds`` , ``rag.summary.context.max.chars`` , ``rag.summary.context.max.documents`` , ``rag.summary.enabled`` , ``rag.summary.log.enabled`` , ``rag.summary.max.tokens`` ( :ref:`rag-summary` 참조)

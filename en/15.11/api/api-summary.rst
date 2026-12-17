@@ -130,7 +130,7 @@ Because of this, a client that shows the summary above the result list of a plai
 Response
 --------
 
-A successful response is a series of named events in ``text/event-stream`` format (Server-Sent Events). Each event consists of ``event: <name>`` and ``data: <JSON>``; the data uses ``snake_case`` keys. While the LLM is working, a comment line (``: keepalive``) is sent at the interval of ``api.chat.stream.keepalive.interval.ms`` (default 15 seconds; ``0`` turns it off) so that a proxy does not close the connection.
+A successful response is a series of named events in ``text/event-stream`` format (Server-Sent Events). Each event consists of ``event: <name>`` and ``data: <JSON>``; the data uses ``snake_case`` keys. While the LLM is working, a comment line (``: keepalive``) is sent at the interval of ``api.summary.stream.keepalive.interval.ms`` (default 15 seconds; ``0`` turns it off) so that a proxy does not close the connection.
 
 .. tabularcolumns:: |p{2.5cm}|p{12.5cm}|
 .. list-table:: SSE Events

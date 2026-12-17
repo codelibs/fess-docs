@@ -130,7 +130,7 @@ POST /search/summary
 响应
 ----
 
-成功时的响应是 ``text/event-stream`` 格式（Server-Sent Events）的一系列具名事件。每个事件由 ``event: <名称>`` 和 ``data: <JSON>`` 组成，数据的键为 ``snake_case`` 。在等待 LLM 处理期间，为避免代理断开连接，会按 ``api.chat.stream.keepalive.interval.ms`` 的间隔（默认 15 秒，``0`` 表示禁用）发送注释行（ ``: keepalive`` ）。
+成功时的响应是 ``text/event-stream`` 格式（Server-Sent Events）的一系列具名事件。每个事件由 ``event: <名称>`` 和 ``data: <JSON>`` 组成，数据的键为 ``snake_case`` 。在等待 LLM 处理期间，为避免代理断开连接，会按 ``api.summary.stream.keepalive.interval.ms`` 的间隔（默认 15 秒，``0`` 表示禁用）发送注释行（ ``: keepalive`` ）。
 
 .. tabularcolumns:: |p{2.5cm}|p{12.5cm}|
 .. list-table:: SSE 事件

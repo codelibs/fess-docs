@@ -2472,15 +2472,15 @@ Web
   * - rag.summary.enabled
     - [Experimental] 是否启用搜索结果上方的 AI 摘要（POST /api/v2/search/summary）。它需要配置 LLM（rag.llm.name），但不需要 rag.chat.enabled，因此不会借此开放聊天。
     - ``false``
+  * - rag.summary.log.enabled
+    - 是否在聊天日志中记录每个 AI 摘要请求的使用情况（用户、时间、LLM 调用次数和 token 数）。绝不会记录问题和答案。
+    - ``true``
   * - rag.summary.context.max.documents
     - AI 摘要所依据（并以 [1]、[2]、... 引用）的搜索前几条命中结果的数量。
     - ``5``
   * - rag.summary.context.max.chars
     - 为 AI 摘要传递给 LLM 的每条命中结果的最大字符数。
     - ``1500``
-  * - rag.summary.log.enabled
-    - 是否在聊天日志中记录每个 AI 摘要请求的使用情况（用户、时间、LLM 调用次数和 token 数）。绝不会记录问题和答案。
-    - ``true``
   * - rag.summary.circuit.breaker.seconds
     - LLM 受到速率限制、不可用、认证失败、无法连接或缺少模型之后，AI 摘要不调用 LLM 的秒数（0 以下表示禁用）。
     - ``60``
@@ -2496,6 +2496,9 @@ Web
   * - api.summary.rate.limit.per.user.per.minute
     - 每个用户（访客为每个客户端 IP）每分钟的 AI 摘要请求数上限。0 以下表示禁用该限制。
     - ``30``
+  * - api.summary.stream.keepalive.interval.ms
+    - POST /api/v2/search/summary 的 SSE keep-alive ping 的间隔，与聊天的 api.chat.stream.keepalive.interval.ms 类似。设置为 <=0 可禁用。单位：毫秒。
+    - ``15000``
   * - index.export.path
     - 索引导出作业写入文件的目录。
     - ``/var/lib/fess/export``

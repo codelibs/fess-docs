@@ -648,6 +648,9 @@ AI 요약 설정
    * - ``api.summary.rate.limit.per.user.per.minute``
      - 사용자별(게스트는 클라이언트 IP별) 1분당 요약 요청 수의 상한. ``0`` 이하이면 제한을 비활성화합니다.
      - ``30``
+   * - ``api.summary.stream.keepalive.interval.ms``
+     - 요약을 스트리밍하는 동안 보내는 SSE keep-alive 주석의 간격(밀리초). ``0`` 이하이면 비활성화합니다. 채팅의 ``api.chat.stream.keepalive.interval.ms`` 와는 별도의 설정입니다.
+     - ``15000``
 
 프롬프트 타입 설정
 ------------------

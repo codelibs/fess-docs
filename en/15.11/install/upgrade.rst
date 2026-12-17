@@ -767,7 +767,7 @@ Configuration Carried Over from 15.10
 
 A ``fess_config.properties`` carried over from 15.10 (copied in the ZIP procedure, or a modified ``/etc/fess/fess_config.properties`` that an RPM or DEB upgrade keeps) lacks the following keys that 15.11 adds.
 
-- ``api.summary.rate.limit.per.user.per.minute``
+- ``api.summary.rate.limit.per.user.per.minute``, ``api.summary.stream.keepalive.interval.ms``
 - ``api.suggest.max.languages``, ``api.suggest.max.terms``
 - ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (see :doc:`../config/bot-challenge`)
 - ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.log.enabled``, ``rag.summary.max.tokens`` (see :ref:`rag-summary`)

@@ -2472,15 +2472,15 @@ HTTP
   * - rag.summary.enabled
     - [Experimental] 검색 결과 위의 AI 요약(POST /api/v2/search/summary)을 활성화할지 여부. LLM(rag.llm.name) 설정이 필요하지만 rag.chat.enabled 는 필요하지 않으므로, 이로 인해 채팅이 공개되지는 않습니다.
     - ``false``
+  * - rag.summary.log.enabled
+    - AI 요약 요청마다의 사용 내역(사용자, 시간, LLM 호출 및 토큰)을 채팅 로그에 기록할지 여부입니다. 질문과 답변은 절대 기록되지 않습니다.
+    - ``true``
   * - rag.summary.context.max.documents
     - AI 요약의 바탕이 되는( [1], [2], ... 로 인용하는) 검색 상위 히트의 건수.
     - ``5``
   * - rag.summary.context.max.chars
     - AI 요약을 위해 LLM 에 전달하는 각 히트의 최대 문자 수.
     - ``1500``
-  * - rag.summary.log.enabled
-    - AI 요약 요청마다의 사용 내역(사용자, 시간, LLM 호출 및 토큰)을 채팅 로그에 기록할지 여부입니다. 질문과 답변은 절대 기록되지 않습니다.
-    - ``true``
   * - rag.summary.circuit.breaker.seconds
     - LLM 이 속도 제한에 걸렸거나, 사용할 수 없거나, 인증에 실패했거나, 접속할 수 없거나, 모델이 없었던 뒤 AI 요약이 LLM 을 호출하지 않는 초 수(0 이하이면 비활성).
     - ``60``
@@ -2496,6 +2496,9 @@ HTTP
   * - api.summary.rate.limit.per.user.per.minute
     - 사용자별(게스트는 클라이언트 IP 별) 1분당 AI 요약 요청의 최대 수. 0 이하이면 제한을 비활성화합니다.
     - ``30``
+  * - api.summary.stream.keepalive.interval.ms
+    - POST /api/v2/search/summary 의 SSE keep-alive ping 간격. 채팅의 api.chat.stream.keepalive.interval.ms 와 같은 방식입니다. <=0 으로 설정하면 비활성화됩니다. 단위: 밀리초.
+    - ``15000``
   * - index.export.path
     - 인덱스 내보내기 작업이 파일을 기록하는 디렉터리입니다.
     - ``/var/lib/fess/export``

@@ -130,7 +130,7 @@ POST /search/summary
 レスポンス
 ----------
 
-成功時のレスポンスは、 ``text/event-stream`` 形式（Server-Sent Events）の名前付きイベントの列です。各イベントは ``event: <名前>`` と ``data: <JSON>`` からなり、データのキーは ``snake_case`` です。LLM の処理を待っている間は、プロキシが接続を切らないように、 ``api.chat.stream.keepalive.interval.ms`` の間隔（既定 15 秒。 ``0`` で無効）でコメント行（ ``: keepalive`` ）が送られます。
+成功時のレスポンスは、 ``text/event-stream`` 形式（Server-Sent Events）の名前付きイベントの列です。各イベントは ``event: <名前>`` と ``data: <JSON>`` からなり、データのキーは ``snake_case`` です。LLM の処理を待っている間は、プロキシが接続を切らないように、 ``api.summary.stream.keepalive.interval.ms`` の間隔（既定 15 秒。 ``0`` で無効）でコメント行（ ``: keepalive`` ）が送られます。
 
 .. tabularcolumns:: |p{2.5cm}|p{12.5cm}|
 .. list-table:: SSEイベント

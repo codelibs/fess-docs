@@ -2472,15 +2472,15 @@ Web
   * - rag.summary.enabled
     - [Experimental] Indica si el resumen con IA encima de los resultados de búsqueda (POST /api/v2/search/summary) está habilitado. Necesita un LLM configurado (rag.llm.name), pero no rag.chat.enabled, por lo que el chat no queda expuesto.
     - ``false``
+  * - rag.summary.log.enabled
+    - Indica si se registra el uso de cada solicitud de resumen con IA (usuario, hora, llamadas al LLM y tokens) en el registro del chat. La pregunta y la respuesta nunca se registran.
+    - ``true``
   * - rag.summary.context.max.documents
     - Número de primeros resultados de búsqueda a partir de los cuales se redacta el resumen con IA (y que cita como [1], [2], ...).
     - ``5``
   * - rag.summary.context.max.chars
     - Número máximo de caracteres de cada resultado que se entregan al LLM para el resumen con IA.
     - ``1500``
-  * - rag.summary.log.enabled
-    - Indica si se registra el uso de cada solicitud de resumen con IA (usuario, hora, llamadas al LLM y tokens) en el registro del chat. La pregunta y la respuesta nunca se registran.
-    - ``true``
   * - rag.summary.circuit.breaker.seconds
     - Segundos durante los cuales el resumen con IA no llama al LLM después de que este haya limitado la tasa de solicitudes, no estuviera disponible, rechazara las credenciales, no se pudiera alcanzar o no tuviera el modelo (0 o menos lo deshabilita).
     - ``60``
@@ -2496,6 +2496,9 @@ Web
   * - api.summary.rate.limit.per.user.per.minute
     - Número máximo de solicitudes de resumen con IA por minuto para cada usuario (para cada IP de cliente en el caso de un invitado). 0 o menos deshabilita el límite.
     - ``30``
+  * - api.summary.stream.keepalive.interval.ms
+    - Intervalo entre los pings keep-alive de SSE de POST /api/v2/search/summary, como api.chat.stream.keepalive.interval.ms del chat. Establezca <=0 para deshabilitarlo. Unidad: milisegundos.
+    - ``15000``
   * - index.export.path
     - Directorio en el que el trabajo de exportación del índice escribe sus archivos.
     - ``/var/lib/fess/export``

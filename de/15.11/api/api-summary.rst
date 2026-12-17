@@ -130,7 +130,7 @@ Ein Client, der die Zusammenfassung oberhalb der Ergebnisliste einer einfachen S
 Antwort
 -------
 
-Eine erfolgreiche Antwort ist eine Reihe benannter Ereignisse im Format ``text/event-stream`` (Server-Sent Events). Jedes Ereignis besteht aus ``event: <Name>`` und ``data: <JSON>``; die Daten verwenden Schlüssel in ``snake_case``. Während das LLM arbeitet, wird im Abstand von ``api.chat.stream.keepalive.interval.ms`` (Standard 15 Sekunden; ``0`` schaltet es aus) eine Kommentarzeile (``: keepalive``) gesendet, damit ein Proxy die Verbindung nicht schließt.
+Eine erfolgreiche Antwort ist eine Reihe benannter Ereignisse im Format ``text/event-stream`` (Server-Sent Events). Jedes Ereignis besteht aus ``event: <Name>`` und ``data: <JSON>``; die Daten verwenden Schlüssel in ``snake_case``. Während das LLM arbeitet, wird im Abstand von ``api.summary.stream.keepalive.interval.ms`` (Standard 15 Sekunden; ``0`` schaltet es aus) eine Kommentarzeile (``: keepalive``) gesendet, damit ein Proxy die Verbindung nicht schließt.
 
 .. tabularcolumns:: |p{2.5cm}|p{12.5cm}|
 .. list-table:: SSE-Ereignisse

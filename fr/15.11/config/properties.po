@@ -2103,14 +2103,14 @@ msgstr "Langue dans laquelle le LLM doit répondre. browser: la langue du naviga
 msgid "[Experimental] Whether the AI summary above the search results (POST /api/v2/search/summary) is enabled. It needs a configured LLM (rag.llm.name) but not rag.chat.enabled, so the chat is not exposed by it."
 msgstr "[Experimental] Indique si le résumé IA au-dessus des résultats de recherche (POST /api/v2/search/summary) est activé. Il nécessite un LLM configuré (rag.llm.name) mais pas rag.chat.enabled ; le chat n'est donc pas exposé par ce biais."
 
+msgid "Whether to record the usage of each AI summary request (user, time, LLM calls and tokens) in the chat log. The question and the answer are never recorded."
+msgstr "Indique s'il faut enregistrer l'utilisation de chaque requête de résumé IA (utilisateur, heure, appels au LLM et tokens) dans le journal de chat. La question et la réponse ne sont jamais enregistrées."
+
 msgid "Number of top search hits the AI summary is written from (and cites as [1], [2], ...)."
 msgstr "Nombre de premiers résultats de recherche à partir desquels le résumé IA est rédigé (et qu'il cite sous la forme [1], [2], ...)."
 
 msgid "Maximum number of characters of each hit that is given to the LLM for the AI summary."
 msgstr "Nombre maximal de caractères de chaque résultat transmis au LLM pour le résumé IA."
-
-msgid "Whether to record the usage of each AI summary request (user, time, LLM calls and tokens) in the chat log. The question and the answer are never recorded."
-msgstr "Indique s'il faut enregistrer l'utilisation de chaque requête de résumé IA (utilisateur, heure, appels au LLM et tokens) dans le journal de chat. La question et la réponse ne sont jamais enregistrées."
 
 msgid "Seconds the AI summary skips the LLM after it was rate limited, unavailable, unauthorized, unreachable or without the model (0 or less disables)."
 msgstr "Nombre de secondes pendant lesquelles le résumé IA n'appelle pas le LLM après que celui-ci a limité le débit, a été indisponible, a refusé les identifiants ou a été injoignable, ou n'avait pas le modèle (0 ou moins désactive)."
@@ -2126,6 +2126,9 @@ msgstr "Limite supérieure du nombre de jetons que le LLM peut générer pour un
 
 msgid "Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit."
 msgstr "Nombre maximal de requêtes de résumé IA par minute pour chaque utilisateur (pour chaque IP client dans le cas d'un invité). 0 ou moins désactive la limite."
+
+msgid "Interval between SSE keep-alive pings of POST /api/v2/search/summary, like api.chat.stream.keepalive.interval.ms of the chat. Set <=0 to disable. Unit: milliseconds."
+msgstr "Intervalle entre les pings keep-alive SSE de POST /api/v2/search/summary, comme api.chat.stream.keepalive.interval.ms pour le chat. Définir <=0 pour désactiver. Unité : millisecondes."
 
 msgid "Directory the index export job writes its files to."
 msgstr "Répertoire dans lequel la tâche d'export de l'index écrit ses fichiers."

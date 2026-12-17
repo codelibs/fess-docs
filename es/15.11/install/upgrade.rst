@@ -782,7 +782,7 @@ Configuración heredada de 15.10
 
 A un ``fess_config.properties`` heredado de 15.10 (copiado en el procedimiento ZIP, o un ``/etc/fess/fess_config.properties`` modificado que una actualización RPM o DEB conserva) le faltan las siguientes claves que añade 15.11.
 
-- ``api.summary.rate.limit.per.user.per.minute``
+- ``api.summary.rate.limit.per.user.per.minute``, ``api.summary.stream.keepalive.interval.ms``
 - ``api.suggest.max.languages``, ``api.suggest.max.terms``
 - ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (consulte :doc:`../config/bot-challenge`)
 - ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.log.enabled``, ``rag.summary.max.tokens`` (consulte :ref:`rag-summary`)

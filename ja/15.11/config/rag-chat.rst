@@ -647,6 +647,9 @@ AI要約の設定
    * - ``api.summary.rate.limit.per.user.per.minute``
      - ユーザーごと（ゲストはクライアント IP ごと）の、1 分あたりの要約リクエスト数の上限。 ``0`` 以下で制限を無効にします。
      - ``30``
+   * - ``api.summary.stream.keepalive.interval.ms``
+     - 要約をストリーミングするあいだに送る SSE の keep-alive コメントの間隔（ミリ秒）。 ``0`` 以下で無効にします。チャットの ``api.chat.stream.keepalive.interval.ms`` とは別の設定です。
+     - ``15000``
 
 プロンプトタイプの設定
 ----------------------

@@ -130,7 +130,7 @@ POST /search/summary
 응답
 ----
 
-성공 시 응답은 ``text/event-stream`` 형식(Server-Sent Events)의 이름이 붙은 이벤트의 연속입니다. 각 이벤트는 ``event: <이름>`` 과 ``data: <JSON>`` 으로 이루어지며, 데이터의 키는 ``snake_case`` 입니다. LLM 의 처리를 기다리는 동안에는 프록시가 연결을 끊지 않도록 ``api.chat.stream.keepalive.interval.ms`` 간격(기본 15초, ``0`` 이면 비활성)으로 주석 행( ``: keepalive`` )이 전송됩니다.
+성공 시 응답은 ``text/event-stream`` 형식(Server-Sent Events)의 이름이 붙은 이벤트의 연속입니다. 각 이벤트는 ``event: <이름>`` 과 ``data: <JSON>`` 으로 이루어지며, 데이터의 키는 ``snake_case`` 입니다. LLM 의 처리를 기다리는 동안에는 프록시가 연결을 끊지 않도록 ``api.summary.stream.keepalive.interval.ms`` 간격(기본 15초, ``0`` 이면 비활성)으로 주석 행( ``: keepalive`` )이 전송됩니다.
 
 .. tabularcolumns:: |p{2.5cm}|p{12.5cm}|
 .. list-table:: SSE 이벤트

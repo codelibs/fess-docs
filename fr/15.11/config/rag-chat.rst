@@ -645,6 +645,9 @@ Les paramètres suivants se configurent dans ``fess_config.properties``.
    * - ``api.summary.rate.limit.per.user.per.minute``
      - Nombre maximal de requêtes de résumé par minute pour chaque utilisateur (pour chaque IP client dans le cas d'un invité). Une valeur de ``0`` ou inférieure désactive la limite.
      - ``30``
+   * - ``api.summary.stream.keepalive.interval.ms``
+     - Intervalle, en millisecondes, entre les commentaires keep-alive SSE envoyés pendant la diffusion du résumé. Une valeur de ``0`` ou inférieure les désactive. Il est indépendant de ``api.chat.stream.keepalive.interval.ms`` du chat.
+     - ``15000``
 
 Paramètres du type de prompt
 ----------------------------

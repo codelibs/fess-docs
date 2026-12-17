@@ -638,6 +638,9 @@ AI 摘要的设置
    * - ``api.summary.rate.limit.per.user.per.minute``
      - 每个用户（访客为每个客户端 IP）每分钟的摘要请求数上限。设置为 ``0`` 以下的值将禁用该限制。
      - ``30``
+   * - ``api.summary.stream.keepalive.interval.ms``
+     - 流式传输摘要期间发送 SSE keep-alive 注释的间隔（毫秒）。设置为 ``0`` 以下的值将禁用。它与聊天的 ``api.chat.stream.keepalive.interval.ms`` 相互独立。
+     - ``15000``
 
 提示词类型的设置
 ----------------
