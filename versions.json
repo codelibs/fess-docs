@@ -1,7 +1,8 @@
 {
-  "_comment": "Which Fess documentation versions are current, and when each one reaches end of life. The maintenance tables in <lang>/eol.rst are generated from this file by tools/update_eol.py -- edit here, not there.",
+  "_comment": "Which Fess documentation versions are current, and when each one reaches end of life. The maintenance tables in <lang>/eol.rst are generated from this file by tools/update_eol.py -- edit here, not there. tools/update_roadmap.py generates the version lines of <lang>/roadmap.rst from it too; after changing release, re-read the direction section of the roadmap and set roadmap_reviewed to the same version.",
   "release": "15.10",
   "development": "15.11",
+  "roadmap_reviewed": "15.10",
   "supported": [
     "15.1",
     "15.2",
