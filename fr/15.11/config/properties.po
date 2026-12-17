@@ -1533,6 +1533,9 @@ msgstr "Hauteur minimale des images HTML dans les vignettes."
 msgid "Maximum aspect ratio for HTML images in thumbnails."
 msgstr "Rapport d'aspect maximal des images HTML dans les vignettes."
 
+msgid "Maximum number of pixels of an HTML image to make a thumbnail from."
+msgstr "Nombre maximal de pixels d'une image HTML à partir de laquelle une vignette est créée."
+
 msgid "Width of generated thumbnail images."
 msgstr "Largeur des images de vignette générées."
 

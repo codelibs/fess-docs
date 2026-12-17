@@ -1898,6 +1898,9 @@ Web
   * - thumbnail.html.image.max.aspect.ratio
     - Relación de aspecto máxima de las imágenes HTML en las miniaturas.
     - ``3.0``
+  * - thumbnail.html.image.max.pixels
+    - Número máximo de píxeles de una imagen HTML a partir de la cual se crea una miniatura.
+    - ``100000000``
   * - thumbnail.html.image.thumbnail.width
     - Ancho de las imágenes de miniatura generadas.
     - ``100``

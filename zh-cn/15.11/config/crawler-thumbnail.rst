@@ -203,6 +203,8 @@ HTML 的缩略图使用 HTML 中指定的图片或包含的图片。
 2. property 属性为 "og:image" 的 meta 标签的 content 值
 3. img 标签中适合缩略图大小的图片
 
+来源图片须为 PNG、GIF、JPEG、BMP 或 WebP（有损且无透明）文件，且像素数（宽x高）不超过 ``thumbnail.html.image.max.pixels``。
+
 配置
 ====
 
@@ -230,6 +232,9 @@ HTML 的缩略图使用 HTML 中指定的图片或包含的图片。
 
     # 最大宽高比（宽:高或高:宽）
     thumbnail.html.image.max.aspect.ratio=3.0
+
+    # 来源图片的最大像素数（宽x高）
+    thumbnail.html.image.max.pixels=100000000
 
     # 生成的缩略图宽度
     thumbnail.html.image.thumbnail.width=100

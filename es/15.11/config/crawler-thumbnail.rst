@@ -203,6 +203,8 @@ Las imágenes en miniatura se buscan en el siguiente orden y se muestran si est�
 2. Valor del atributo content de la etiqueta meta con el atributo property establecido en "og:image"
 3. Imágenes de tamaño adecuado para miniaturas en las etiquetas img
 
+La imagen de origen debe ser un archivo PNG, GIF, JPEG, BMP o WebP (con pérdida y sin transparencia) de ``thumbnail.html.image.max.pixels`` píxeles (ancho x alto) como máximo.
+
 Configuración
 =============
 
@@ -230,6 +232,9 @@ Las siguientes opciones pueden configurarse en ``app/WEB-INF/classes/fess_config
 
     # Relación de aspecto máxima (ancho:altura o altura:ancho)
     thumbnail.html.image.max.aspect.ratio=3.0
+
+    # Número máximo de píxeles (ancho x alto) de la imagen de origen
+    thumbnail.html.image.max.pixels=100000000
 
     # Ancho de miniatura generada
     thumbnail.html.image.thumbnail.width=100

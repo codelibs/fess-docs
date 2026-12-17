@@ -203,6 +203,8 @@ HTMLのサムネイル画像はHTML内で指定された画像または含まれ
 2. property属性がog:imageで指定されたmetaタグのcontentの値
 3. imgタグでサムネイルに適したサイズの画像
 
+作成元の画像は PNG、GIF、JPEG、BMP、WebP（非可逆・透過なし）で、画素数（幅×高さ）が ``thumbnail.html.image.max.pixels`` 以下のものが対象です。
+
 設定
 ====
 
@@ -230,6 +232,9 @@ HTMLのサムネイル画像はHTML内で指定された画像または含まれ
 
     # 最大アスペクト比（幅:高さまたは高さ:幅）
     thumbnail.html.image.max.aspect.ratio=3.0
+
+    # サムネイルの作成元にする画像の最大画素数（幅×高さ）
+    thumbnail.html.image.max.pixels=100000000
 
     # 生成されるサムネイルの幅
     thumbnail.html.image.thumbnail.width=100

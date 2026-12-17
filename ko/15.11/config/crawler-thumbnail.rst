@@ -203,6 +203,8 @@ HTML의 썸네일 이미지는 HTML 내에서 지정된 이미지 또는 포함�
 2. property 속성이 og:image로 지정된 meta 태그의 content 값
 3. img 태그에서 썸네일에 적합한 크기의 이미지
 
+원본 이미지는 PNG, GIF, JPEG, BMP 또는 WebP(손실 압축, 투명도 없음) 파일이어야 하며, 픽셀 수(너비x높이)가 ``thumbnail.html.image.max.pixels`` 이하여야 합니다.
+
 설정
 ====
 
@@ -230,6 +232,9 @@ HTML의 썸네일 이미지는 HTML 내에서 지정된 이미지 또는 포함�
 
     # 최대 종횡비(너비:높이 또는 높이:너비)
     thumbnail.html.image.max.aspect.ratio=3.0
+
+    # 원본 이미지의 최대 픽셀 수(너비x높이)
+    thumbnail.html.image.max.pixels=100000000
 
     # 생성되는 썸네일의 너비
     thumbnail.html.image.thumbnail.width=100

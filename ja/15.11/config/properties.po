@@ -1533,6 +1533,9 @@ msgstr "サムネイルに使用するHTML画像の最小高さ。"
 msgid "Maximum aspect ratio for HTML images in thumbnails."
 msgstr "サムネイルに使用するHTML画像の最大アスペクト比。"
 
+msgid "Maximum number of pixels of an HTML image to make a thumbnail from."
+msgstr "サムネイルの作成元にするHTML画像の最大画素数。"
+
 msgid "Width of generated thumbnail images."
 msgstr "生成されるサムネイル画像の幅。"
 

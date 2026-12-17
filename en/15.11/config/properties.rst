@@ -1898,6 +1898,9 @@ Web
   * - thumbnail.html.image.max.aspect.ratio
     - Maximum aspect ratio for HTML images in thumbnails.
     - ``3.0``
+  * - thumbnail.html.image.max.pixels
+    - Maximum number of pixels of an HTML image to make a thumbnail from.
+    - ``100000000``
   * - thumbnail.html.image.thumbnail.width
     - Width of generated thumbnail images.
     - ``100``

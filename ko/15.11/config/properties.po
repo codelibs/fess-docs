@@ -1533,6 +1533,9 @@ msgstr "썸네일의 HTML 이미지 최소 높이."
 msgid "Maximum aspect ratio for HTML images in thumbnails."
 msgstr "썸네일의 HTML 이미지 최대 종횡비."
 
+msgid "Maximum number of pixels of an HTML image to make a thumbnail from."
+msgstr "썸네일을 만드는 원본 HTML 이미지의 최대 픽셀 수."
+
 msgid "Width of generated thumbnail images."
 msgstr "생성되는 썸네일 이미지의 너비."
 
