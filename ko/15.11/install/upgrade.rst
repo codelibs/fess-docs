@@ -746,10 +746,10 @@ classic API 플러그인이 login.required를 따름
 
 15.10에서 이어받은 ``fess_config.properties`` (ZIP 절차에서 복사한 파일, 또는 RPM/DEB 업그레이드에서 유지되는 수정된 ``/etc/fess/fess_config.properties`` )에는 15.11에서 추가된 다음 키가 없습니다.
 
-- ``api.summary.rate.limit.per.user.per.minute``
+- ``api.summary.rate.limit.per.user.per.minute`` , ``api.summary.stream.keepalive.interval.ms``
 - ``api.suggest.max.languages`` , ``api.suggest.max.terms``
 - ``bot.challenge.enabled`` , ``bot.challenge.exempt.ips`` , ``bot.challenge.exempt.user.agents`` , ``bot.challenge.paths`` , ``bot.challenge.pow.difficulty.bits`` , ``bot.challenge.secret`` , ``bot.challenge.ttl.seconds`` ( :doc:`../config/bot-challenge` 참조)
-- ``rag.summary.cache.max.entries`` , ``rag.summary.cache.ttl.seconds`` , ``rag.summary.circuit.breaker.seconds`` , ``rag.summary.context.max.chars`` , ``rag.summary.context.max.documents`` , ``rag.summary.enabled`` , ``rag.summary.max.tokens`` ( :ref:`rag-summary` 참조)
+- ``rag.summary.cache.max.entries`` , ``rag.summary.cache.ttl.seconds`` , ``rag.summary.circuit.breaker.seconds`` , ``rag.summary.context.max.chars`` , ``rag.summary.context.max.documents`` , ``rag.summary.enabled`` , ``rag.summary.log.enabled`` , ``rag.summary.max.tokens`` ( :ref:`rag-summary` 참조)
 - ``theme.api.login.rate.limit.idle.window.seconds`` , ``theme.api.login.rate.limit.sweep.interval.seconds``
 
 15.11은 각 키에 대해 기본 제공 값을 사용하고, 그 키를 처음 읽을 때 키마다 한 번씩 ``fess.log`` 에 경고를 출력합니다. 동작에는 문제가 없습니다. 경고를 없애려면 15.11의 파일에서 키를 추가하십시오.
@@ -762,6 +762,8 @@ AI 요약(Experimental)
 ---------------------
 
 AI 요약은 15.11의 새로운 Experimental 기능으로 기본적으로 비활성화되어 있습니다. ``POST /api/v2/search/summary`` 가 검색 상위 히트의 짧은 요약을 반환합니다. 요약을 화면에 표시할 수 있는 것은 이를 지원하는 테마뿐입니다. 번들 ``bootstrap`` 테마는 지원하지 않으며, `fess-themes <https://github.com/codelibs/fess-themes>`__ 저장소의 ``helpdesk`` 테마(15.11.6 이상)는 지원합니다. 사용하려면 ``rag.summary.enabled=true`` 와 LLM 플러그인( ``rag.llm.name`` )이 필요하며 ``rag.chat.enabled`` 는 필요하지 않습니다. 비활성화되어 있는 동안 이 엔드포인트는 ``400`` ``invalid_request`` 를 반환하고, ``GET /api/v2/ui/config`` 의 ``features.ai_summary_enabled`` 는 ``false`` 입니다. 활성화하면 시작할 때 ``fess.log`` 에 경고를 출력합니다. 자세한 내용은 :ref:`rag-summary` 및 :doc:`../api/api-summary` 를 참조하십시오.
+
+AI 요약은 AI 검색 모드(채팅)와는 별도의 기능입니다. LLM 호출에는 LLM 플러그인의 ``searchsummary`` 프롬프트 타입 설정( ``rag.llm.<name>.searchsummary.*`` )이 사용되며, 채팅의 ``summary`` 프롬프트 타입은 사용되지 않습니다. 따라서 ``searchsummary`` 의 기본값을 제공하는 15.11의 LLM 플러그인을 사용하십시오. ``rag.chat.permissions`` 와 ``rag.chat.labels`` 는 적용되지 않습니다. 이용 내역은 ``rag.summary.log.enabled=false`` 로 하지 않는 한 기록되며, 검색 로그 화면의 "AI 요약" 탭에 표시됩니다.
 
 .. _upgrade-1511-chat-errors:
 

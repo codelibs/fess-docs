@@ -2103,6 +2103,9 @@ msgstr "Sprache, in der das LLM antworten soll. browser: die Sprache des Browser
 msgid "[Experimental] Whether the AI summary above the search results (POST /api/v2/search/summary) is enabled. It needs a configured LLM (rag.llm.name) but not rag.chat.enabled, so the chat is not exposed by it."
 msgstr "[Experimental] Ob die KI-Zusammenfassung oberhalb der Suchergebnisse (POST /api/v2/search/summary) aktiviert ist. Sie benötigt ein konfiguriertes LLM (rag.llm.name), aber nicht rag.chat.enabled; der Chat wird dadurch also nicht freigegeben."
 
+msgid "Whether to record the usage of each AI summary request (user, time, LLM calls and tokens) in the chat log. The question and the answer are never recorded."
+msgstr "Gibt an, ob die Nutzung jeder Anfrage an die KI-Zusammenfassung (Benutzer, Zeit, LLM-Aufrufe und Tokens) im Chat-Protokoll aufgezeichnet werden soll. Die Frage und die Antwort werden nie aufgezeichnet."
+
 msgid "Number of top search hits the AI summary is written from (and cites as [1], [2], ...)."
 msgstr "Anzahl der obersten Suchtreffer, aus denen die KI-Zusammenfassung geschrieben wird (und die sie als [1], [2], ... zitiert)."
 
@@ -2118,11 +2121,14 @@ msgstr "Maximale Anzahl zwischengespeicherter KI-Zusammenfassungen; darüber hin
 msgid "Seconds a cached AI summary is served (0 or less disables the cache)."
 msgstr "Sekunden, für die eine zwischengespeicherte KI-Zusammenfassung ausgeliefert wird (0 oder kleiner deaktiviert den Cache)."
 
-msgid "Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the summary prompt type). The sampling and the thinking of the AI summary are those of the summary prompt type of the LLM plugin (rag.llm.<name>.summary.*)."
-msgstr "Obergrenze der Tokens, die das LLM für eine KI-Zusammenfassung erzeugen darf (0 oder kleiner behält den Wert, den das LLM-Plugin für den Prompt-Typ summary setzt). Sampling und Thinking der KI-Zusammenfassung entsprechen dem Prompt-Typ summary des LLM-Plugins (rag.llm.<name>.summary.*)."
+msgid "Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the searchsummary prompt type). The sampling and the thinking of the AI summary are those of the searchsummary prompt type of the LLM plugin (rag.llm.<name>.searchsummary.*). The summary prompt type (rag.llm.<name>.summary.*) is the chat's."
+msgstr "Obergrenze der Tokens, die das LLM für eine KI-Zusammenfassung erzeugen darf (0 oder kleiner behält den Wert, den das LLM-Plugin für den Prompt-Typ searchsummary setzt). Sampling und Thinking der KI-Zusammenfassung entsprechen dem Prompt-Typ searchsummary des LLM-Plugins (rag.llm.<name>.searchsummary.*). Der Prompt-Typ summary (rag.llm.<name>.summary.*) gehört zum Chat."
 
 msgid "Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit."
 msgstr "Maximale Anzahl von Anfragen für die KI-Zusammenfassung pro Minute für jeden Benutzer (bei Gästen für jede Client-IP). 0 oder kleiner deaktiviert das Limit."
+
+msgid "Interval between SSE keep-alive pings of POST /api/v2/search/summary, like api.chat.stream.keepalive.interval.ms of the chat. Set <=0 to disable. Unit: milliseconds."
+msgstr "Intervall zwischen den SSE-Keep-alive-Pings von POST /api/v2/search/summary, wie api.chat.stream.keepalive.interval.ms beim Chat. Mit <=0 wird es deaktiviert. Einheit: Millisekunden."
 
 msgid "Directory the index export job writes its files to."
 msgstr "Verzeichnis, in das der Index-Export-Job seine Dateien schreibt."

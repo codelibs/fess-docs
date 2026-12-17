@@ -230,8 +230,9 @@ Per-Prompt-Type Settings
     rag.llm.bedrock.{promptType}.context.max.chars
     rag.llm.bedrock.{promptType}.additional.model.request.fields
 
-``{promptType}`` is one of ``intent``, ``evaluation``, ``unclear``, ``noresults``, ``docnotfound``, ``direct``, ``faq``, ``answer``, ``summary`` and ``queryregeneration``.
+``{promptType}`` is one of ``intent``, ``evaluation``, ``unclear``, ``noresults``, ``docnotfound``, ``direct``, ``faq``, ``answer``, ``summary``, ``searchsummary`` and ``queryregeneration``.
 A per-prompt-type ``additional.model.request.fields`` replaces the global value for that prompt type.
+``searchsummary`` is used by the AI summary (see :ref:`rag-summary`).
 
 Default values used when nothing is configured:
 
@@ -257,7 +258,7 @@ Default values used when nothing is configured:
    * - ``answer``
      - ``0.5``
      - ``2048``
-   * - ``summary``
+   * - ``summary``, ``searchsummary``
      - ``0.3``
      - ``2048``
    * - ``queryregeneration``

@@ -308,6 +308,8 @@ Tipos de prompt disponibles:
      - Prompt de generación de respuesta
    * - ``summary``
      - Prompt de generación de resumen
+   * - ``searchsummary``
+     - Resumen con IA (consulte :ref:`rag-summary`)
    * - ``faq``
      - Prompt de generación de FAQ
    * - ``direct``
@@ -376,6 +378,8 @@ Cada tipo de prompt tiene valores predeterminados codificados que se aplican cua
      - ``256``
      - ``0``
      - ``6000``
+
+Los valores predeterminados de ``temperature``, ``max.tokens`` y ``thinking.budget`` de ``searchsummary`` son los mismos que los de ``summary``.
 
 Ejemplo de configuración::
 
@@ -535,7 +539,7 @@ Puntos clave:
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` hace que el script de inicio obtenga automáticamente el JAR del plugin y lo coloque en ``app/WEB-INF/plugin/`` (ajuste la versión a la de su |Fess|)
 - ``-Dfess.config.rag.chat.enabled=true`` habilita el modo de búsqueda IA
 - ``-Dfess.config.rag.llm.ollama.api.url=...`` especifica la URL del servidor Ollama (dentro de la red de Docker Compose se resuelve por el nombre del servicio, como ``ollama01``)
-- El valor predeterminado del proveedor LLM (``rag.llm.name``) es ``ollama``, por lo que si solo se usa Ollama no es necesaria una especificación explícita. Si se cambia desde otro proveedor, agregue ``-Dfess.system.rag.llm.name=ollama`` a ``FESS_JAVA_OPTS`` o configúrelo después del inicio en la pantalla de administración "Sistema > General", sección "Búsqueda IA"
+- El valor predeterminado del proveedor LLM (``rag.llm.name``) es ``ollama``, por lo que si solo se usa Ollama no es necesaria una especificación explícita. Si se cambia desde otro proveedor, agregue ``-Dfess.system.rag.llm.name=ollama`` a ``FESS_JAVA_OPTS`` o configúrelo después del inicio en la pantalla de administración "Sistema > General", sección "LLM"
 - El bloque ``deploy.resources.reservations.devices`` es la configuración para usar GPU. Si no se usa GPU (ejecutando solo con CPU), elimine este bloque
 
 .. note::

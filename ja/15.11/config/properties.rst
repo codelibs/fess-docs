@@ -2472,6 +2472,9 @@ Web
   * - rag.summary.enabled
     - [Experimental] 検索結果の上のAI要約（POST /api/v2/search/summary）を有効にするかどうか。LLM（rag.llm.name）の設定が必要ですが rag.chat.enabled は不要なので、これによってチャットが公開されることはありません。
     - ``false``
+  * - rag.summary.log.enabled
+    - AI要約の各リクエストの利用状況（ユーザー、時刻、LLM呼び出しとトークン）をチャットログに記録するかどうか。質問と回答が記録されることはありません。
+    - ``true``
   * - rag.summary.context.max.documents
     - AI要約を書く元になる（[1]、[2]、... として引用する）、検索の上位ヒットの件数。
     - ``5``
@@ -2488,11 +2491,14 @@ Web
     - キャッシュしたAI要約を返す秒数（0以下の場合はキャッシュを無効にします）。
     - ``3600``
   * - rag.summary.max.tokens
-    - 1件のAI要約でLLMが生成してよいトークン数の上限（0以下の場合は、LLMプラグインが summary プロンプトタイプに設定した値のままになります）。AI要約のサンプリングと思考は、LLMプラグインの summary プロンプトタイプ（rag.llm.<name>.summary.\*）のものです。
+    - 1件のAI要約でLLMが生成してよいトークン数の上限（0以下の場合は、LLMプラグインが searchsummary プロンプトタイプに設定した値のままになります）。AI要約のサンプリングと思考は、LLMプラグインの searchsummary プロンプトタイプ（rag.llm.<name>.searchsummary.\*）のものです。summary プロンプトタイプ（rag.llm.<name>.summary.\*）はチャット用です。
     - ``2048``
   * - api.summary.rate.limit.per.user.per.minute
     - ユーザーごと（ゲストの場合はクライアントIPごと）の、1分あたりのAI要約リクエストの最大数。0以下の場合は制限を無効にします。
     - ``30``
+  * - api.summary.stream.keepalive.interval.ms
+    - POST /api/v2/search/summary の SSE キープアライブ ping の間隔。チャットの api.chat.stream.keepalive.interval.ms と同様です。<=0 を設定すると無効になります。単位: ミリ秒。
+    - ``15000``
   * - index.export.path
     - インデックスエクスポートジョブがファイルを書き出すディレクトリ。
     - ``/var/lib/fess/export``

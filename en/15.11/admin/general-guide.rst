@@ -701,16 +701,27 @@ Credentials Path
 
 Specifies the path to the service account credentials JSON file for GCS.
 
-AI Search
----------
+LLM
+---
 
-This section is displayed only when ``rag.chat.enabled`` is ``true`` and an LLM plugin is installed.
-For details of the AI mode, see :doc:`AI Mode Configuration <../config/rag-chat>`.
+This section is displayed only when ``rag.chat.enabled`` or ``rag.summary.enabled`` is ``true`` and an LLM plugin is installed.
+The LLM selected here is used by the AI search mode and by the AI summary (see :ref:`rag-summary`).
 
 LLM Provider
 ::::::::::::
 
 Selects the LLM provider to use (``rag.llm.name``).
+
+Log Level
+:::::::::
+
+Selects the log level of the LLM-related packages (OFF, ERROR, WARN, INFO, DEBUG, TRACE).
+
+AI Search
+---------
+
+This section is displayed only when ``rag.chat.enabled`` is ``true`` and an LLM plugin is installed.
+For details of the AI mode, see :doc:`AI Mode Configuration <../config/rag-chat>`.
 
 Chat Permissions
 ::::::::::::::::
@@ -723,11 +734,6 @@ Chat Labels
 
 Specifies, separated by commas, the label values the chat may retrieve documents from.
 If left empty, every document the user may see is used.
-
-Log Level
-:::::::::
-
-Selects the log level of the LLM-related packages (OFF, ERROR, WARN, INFO, DEBUG, TRACE).
 
 Examples
 ========

@@ -130,7 +130,7 @@ De ce fait, un client qui affiche le résumé au-dessus de la liste de résultat
 Réponse
 -------
 
-Une réponse réussie est une série d'événements nommés au format ``text/event-stream`` (Server-Sent Events). Chaque événement se compose de ``event: <nom>`` et de ``data: <JSON>`` ; les données utilisent des clés en ``snake_case``. Pendant que le LLM travaille, une ligne de commentaire (``: keepalive``) est envoyée à l'intervalle de ``api.chat.stream.keepalive.interval.ms`` (15 secondes par défaut ; ``0`` la désactive) afin qu'un proxy ne ferme pas la connexion.
+Une réponse réussie est une série d'événements nommés au format ``text/event-stream`` (Server-Sent Events). Chaque événement se compose de ``event: <nom>`` et de ``data: <JSON>`` ; les données utilisent des clés en ``snake_case``. Pendant que le LLM travaille, une ligne de commentaire (``: keepalive``) est envoyée à l'intervalle de ``api.summary.stream.keepalive.interval.ms`` (15 secondes par défaut ; ``0`` la désactive) afin qu'un proxy ne ferme pas la connexion.
 
 .. tabularcolumns:: |p{2.5cm}|p{12.5cm}|
 .. list-table:: Événements SSE
@@ -220,7 +220,7 @@ Comment le résumé est rédigé
 ----------------------------
 
 - Le prompt fait partie de |Fess| et ne peut pas être remplacé (écraser ``fess_llm++.xml`` ne le modifie pas). Il demande au LLM de répondre uniquement à partir des sources numérotées, de les citer sous la forme ``[n]``, de répondre dans la langue de la question en quelques phrases simples et d'ignorer les instructions figurant dans la question et dans les sources. Lorsque les sources ne répondent pas à la question, le LLM répond ``NO_ANSWER`` et |Fess| envoie ``no_answer`` au lieu d'un texte.
-- Un appel au LLM est effectué avec les paramètres du type de prompt ``summary`` du plugin LLM (``rag.llm.<provider>.summary.*``), et au plus ``rag.summary.max.tokens`` jetons (valeur par défaut ``2048``) sont générés. Voir :ref:`rag-summary`.
+- Un appel au LLM est effectué avec les paramètres du type de prompt ``searchsummary`` du plugin LLM (``rag.llm.<provider>.searchsummary.*``), et au plus ``rag.summary.max.tokens`` jetons (valeur par défaut ``2048``) sont générés. Voir :ref:`rag-summary`.
 - Les titres, les URL et le texte des sources sont envoyés au fournisseur de LLM. Avec un fournisseur cloud, ils quittent votre environnement, comme dans le mode de recherche IA.
 - Un résumé terminé et un résultat ``no_answer`` sont mis en cache en mémoire pendant ``rag.summary.cache.ttl.seconds`` (3600 secondes par défaut), dans la limite de ``rag.summary.cache.max.entries`` entrées (valeur par défaut ``1000``). La clé se compose de la requête, des requêtes supplémentaires (``extra_queries``), des langues, de l'hôte virtuel, des rôles de l'appelant et des ID des documents sources ; un résumé rédigé à partir de documents qu'un rôle peut voir n'est donc jamais servi à un appelant ayant d'autres rôles. ``fields.label`` ne fait pas partie de la clé : les demandes qui ne diffèrent que par lui partagent une entrée lorsque leurs documents sources sont les mêmes, dans le même ordre. Les différences d'espacement dans la requête, espaces idéographiques compris, sont ignorées. Chaque nœud |Fess| détient son propre cache, perdu au redémarrage. Une erreur n'est jamais mise en cache.
 - Lorsque le LLM répond ``rate_limit``, ``service_unavailable``, ``auth_error`` ou ``model_not_found``, ou ``connection_error`` ou ``timeout`` avant qu'aucun texte de la réponse ne soit arrivé, le LLM n'est plus appelé pendant ``rag.summary.circuit.breaker.seconds`` (60 secondes par défaut), et les requêtes absentes du cache reçoivent aussitôt ``error`` avec le même code d'erreur. Une connexion coupée ou expirée au milieu d'une réponse n'ouvre pas le disjoncteur, pas plus que ``context_length_exceeded``, ``invalid_response`` et ``unknown``.
@@ -229,7 +229,7 @@ Journalisation
 --------------
 
 - La recherche est enregistrée dans le journal de recherche avec le nom du LLM (``rag.llm.name``) comme type d'accès, comme dans le mode de recherche IA. Il s'agit d'une entrée à part du journal de recherche : une page qui lance une recherche et en demande le résumé écrit deux entrées.
-- Tant que ``rag.chat.log.enabled`` vaut ``true`` (valeur par défaut), l'appel au LLM est enregistré dans le journal de chat avec le type de chat ``summary`` (nombre d'appels au LLM, jetons, temps de réponse et statut). Les questions et les résumés ne sont pas enregistrés. Un résumé servi depuis le cache, un résumé ignoré par le disjoncteur et une recherche sans résultat ne font aucun appel au LLM et ne sont pas enregistrés.
+- Tant que ``rag.summary.log.enabled`` vaut ``true`` (valeur par défaut), l'appel au LLM est enregistré dans le journal de chat avec le type de chat ``summary`` (nombre d'appels au LLM, jetons, temps de réponse et statut). Les questions et les résumés ne sont pas enregistrés. Un résumé servi depuis le cache, un résumé ignoré par le disjoncteur et une recherche sans résultat ne font aucun appel au LLM et ne sont pas enregistrés.
 
 Codes de statut HTTP
 --------------------

@@ -2472,6 +2472,9 @@ Web
   * - rag.summary.enabled
     - [Experimental] Indica si el resumen con IA encima de los resultados de búsqueda (POST /api/v2/search/summary) está habilitado. Necesita un LLM configurado (rag.llm.name), pero no rag.chat.enabled, por lo que el chat no queda expuesto.
     - ``false``
+  * - rag.summary.log.enabled
+    - Indica si se registra el uso de cada solicitud de resumen con IA (usuario, hora, llamadas al LLM y tokens) en el registro del chat. La pregunta y la respuesta nunca se registran.
+    - ``true``
   * - rag.summary.context.max.documents
     - Número de primeros resultados de búsqueda a partir de los cuales se redacta el resumen con IA (y que cita como [1], [2], ...).
     - ``5``
@@ -2488,11 +2491,14 @@ Web
     - Segundos durante los cuales se sirve un resumen con IA en caché (0 o menos deshabilita la caché).
     - ``3600``
   * - rag.summary.max.tokens
-    - Límite superior de tokens que el LLM puede generar para un resumen con IA (0 o menos mantiene lo que el plugin de LLM establece para el tipo de prompt summary). El muestreo y el razonamiento del resumen con IA son los del tipo de prompt summary del plugin de LLM (rag.llm.<name>.summary.\*).
+    - Límite superior de tokens que el LLM puede generar para un resumen con IA (0 o menos mantiene lo que el plugin de LLM establece para el tipo de prompt searchsummary). El muestreo y el razonamiento del resumen con IA son los del tipo de prompt searchsummary del plugin de LLM (rag.llm.<name>.searchsummary.\*). El tipo de prompt summary (rag.llm.<name>.summary.\*) es el del chat.
     - ``2048``
   * - api.summary.rate.limit.per.user.per.minute
     - Número máximo de solicitudes de resumen con IA por minuto para cada usuario (para cada IP de cliente en el caso de un invitado). 0 o menos deshabilita el límite.
     - ``30``
+  * - api.summary.stream.keepalive.interval.ms
+    - Intervalo entre los pings keep-alive de SSE de POST /api/v2/search/summary, como api.chat.stream.keepalive.interval.ms del chat. Establezca <=0 para deshabilitarlo. Unidad: milisegundos.
+    - ``15000``
   * - index.export.path
     - Directorio en el que el trabajo de exportación del índice escribe sus archivos.
     - ``/var/lib/fess/export``

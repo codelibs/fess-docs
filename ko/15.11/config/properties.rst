@@ -2472,6 +2472,9 @@ HTTP
   * - rag.summary.enabled
     - [Experimental] 검색 결과 위의 AI 요약(POST /api/v2/search/summary)을 활성화할지 여부. LLM(rag.llm.name) 설정이 필요하지만 rag.chat.enabled 는 필요하지 않으므로, 이로 인해 채팅이 공개되지는 않습니다.
     - ``false``
+  * - rag.summary.log.enabled
+    - AI 요약 요청마다의 사용 내역(사용자, 시간, LLM 호출 및 토큰)을 채팅 로그에 기록할지 여부입니다. 질문과 답변은 절대 기록되지 않습니다.
+    - ``true``
   * - rag.summary.context.max.documents
     - AI 요약의 바탕이 되는( [1], [2], ... 로 인용하는) 검색 상위 히트의 건수.
     - ``5``
@@ -2488,11 +2491,14 @@ HTTP
     - 캐시한 AI 요약을 반환하는 초 수(0 이하이면 캐시를 비활성화).
     - ``3600``
   * - rag.summary.max.tokens
-    - AI 요약 1건에서 LLM 이 생성해도 되는 토큰 수의 상한(0 이하이면 LLM 플러그인이 summary 프롬프트 타입에 설정한 값이 그대로 유지됩니다). AI 요약의 샘플링과 사고(thinking)는 LLM 플러그인의 summary 프롬프트 타입(rag.llm.<name>.summary.\*)의 것입니다.
+    - AI 요약 1건에서 LLM 이 생성해도 되는 토큰 수의 상한(0 이하이면 LLM 플러그인이 searchsummary 프롬프트 타입에 설정한 값이 그대로 유지됩니다). AI 요약의 샘플링과 사고(thinking)는 LLM 플러그인의 searchsummary 프롬프트 타입(rag.llm.<name>.searchsummary.\*)의 것입니다. summary 프롬프트 타입(rag.llm.<name>.summary.\*)은 채팅용입니다.
     - ``2048``
   * - api.summary.rate.limit.per.user.per.minute
     - 사용자별(게스트는 클라이언트 IP 별) 1분당 AI 요약 요청의 최대 수. 0 이하이면 제한을 비활성화합니다.
     - ``30``
+  * - api.summary.stream.keepalive.interval.ms
+    - POST /api/v2/search/summary 의 SSE keep-alive ping 간격. 채팅의 api.chat.stream.keepalive.interval.ms 와 같은 방식입니다. <=0 으로 설정하면 비활성화됩니다. 단위: 밀리초.
+    - ``15000``
   * - index.export.path
     - 인덱스 내보내기 작업이 파일을 기록하는 디렉터리입니다.
     - ``/var/lib/fess/export``

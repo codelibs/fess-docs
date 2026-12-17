@@ -696,16 +696,27 @@ Google Chat Webhook 地址（Google Chat Webhook URLs）
 
 指定 GCS 用服务账户凭证 JSON 文件的路径。
 
-AI搜索
-------
+LLM
+---
 
-仅当 ``rag.chat.enabled`` 为 ``true`` 且已安装 LLM 插件时才会显示。
-有关 AI 搜索模式，请参阅 :doc:`../config/rag-chat` 。
+仅当 ``rag.chat.enabled`` 或 ``rag.summary.enabled`` 为 ``true`` 且已安装 LLM 插件时才会显示。
+此处选择的 LLM 由 AI 搜索模式和 AI 摘要（请参阅 :ref:`rag-summary` ）使用。
 
 LLM提供商
 :::::::::
 
 指定要使用的 LLM 提供商（ ``rag.llm.name`` ）。
+
+日志级别
+::::::::
+
+选择 LLM 相关包的日志级别（OFF、ERROR、WARN、INFO、DEBUG、TRACE）。
+
+AI搜索
+------
+
+仅当 ``rag.chat.enabled`` 为 ``true`` 且已安装 LLM 插件时才会显示。
+有关 AI 搜索模式，请参阅 :doc:`../config/rag-chat` 。
 
 聊天权限
 ::::::::
@@ -718,11 +729,6 @@ LLM提供商
 
 以逗号分隔指定聊天可从中搜索文档的标签值。
 留空则使用用户可查看的所有文档。
-
-日志级别
-::::::::
-
-选择 LLM 相关包的日志级别（OFF、ERROR、WARN、INFO、DEBUG、TRACE）。
 
 示例
 ====

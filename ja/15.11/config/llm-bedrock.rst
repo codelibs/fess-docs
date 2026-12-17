@@ -230,8 +230,9 @@ IAMプリンシパルには、使用するモデルに対する ``bedrock:Invoke
     rag.llm.bedrock.{promptType}.context.max.chars
     rag.llm.bedrock.{promptType}.additional.model.request.fields
 
-``{promptType}`` は ``intent`` 、 ``evaluation`` 、 ``unclear`` 、 ``noresults`` 、 ``docnotfound`` 、 ``direct`` 、 ``faq`` 、 ``answer`` 、 ``summary`` 、 ``queryregeneration`` のいずれかです。
+``{promptType}`` は ``intent`` 、 ``evaluation`` 、 ``unclear`` 、 ``noresults`` 、 ``docnotfound`` 、 ``direct`` 、 ``faq`` 、 ``answer`` 、 ``summary`` 、 ``searchsummary`` 、 ``queryregeneration`` のいずれかです。
 プロンプトタイプ別の ``additional.model.request.fields`` は、そのプロンプトタイプに限りグローバルな値を置き換えます。
+``searchsummary`` は AI要約（ :ref:`rag-summary` を参照）で使われます。
 
 何も設定しなかった場合のデフォルト値:
 
@@ -257,7 +258,7 @@ IAMプリンシパルには、使用するモデルに対する ``bedrock:Invoke
    * - ``answer``
      - ``0.5``
      - ``2048``
-   * - ``summary``
+   * - ``summary`` 、 ``searchsummary``
      - ``0.3``
      - ``2048``
    * - ``queryregeneration``

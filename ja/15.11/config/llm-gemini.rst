@@ -268,6 +268,8 @@ Gemini APIへのリクエストは以下のHTTPステータスコードに対し
      - 回答生成プロンプト
    * - ``summary``
      - 要約生成プロンプト
+   * - ``searchsummary``
+     - AI要約（ :ref:`rag-summary` を参照）
    * - ``faq``
      - FAQ生成プロンプト
    * - ``direct``
@@ -321,6 +323,10 @@ Gemini APIへのリクエストは以下のHTTPステータスコードに対し
      - ``8192``
      - ``0``
    * - ``summary``
+     - ``0.3``
+     - ``4096``
+     - ``0``
+   * - ``searchsummary``
      - ``0.3``
      - ``4096``
      - ``0``
@@ -434,7 +440,7 @@ Docker環境
 - ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` で ``run.sh`` がプラグイン JAR を自動取得して ``app/WEB-INF/plugin/`` に配置します
 - ``-Dfess.config.rag.chat.enabled=true`` で AI検索モードを有効化
 - ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` 環境変数で API キー、 ``-Dfess.config.rag.llm.gemini.model=...`` でモデルを指定
-- ``-Dfess.system.rag.llm.name=gemini`` は OpenSearch にまだ値が書き込まれていない初回起動時にデフォルトとして効きます。起動後は管理画面「システム > 全般」のAI検索セクションでも変更できます
+- ``-Dfess.system.rag.llm.name=gemini`` は OpenSearch にまだ値が書き込まれていない初回起動時にデフォルトとして効きます。起動後は管理画面「システム > 全般」のLLMセクションでも変更できます
 
 Proxy 経由でインターネットに接続する場合は、 |Fess| の ``http.proxy.*`` 設定を ``FESS_JAVA_OPTS`` 経由で指定してください（後述の「HTTPプロキシ経由の利用」を参照）。
 

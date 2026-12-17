@@ -607,7 +607,7 @@ AI 요약 활성화
 
 3. 이를 지원하는 테마를 사용하고, ``GET /api/v2/ui/config`` 의 ``features.ai_summary_enabled`` 이 ``true`` 인지 확인합니다.
 
-``rag.summary.enabled`` 은 FessConfig 계열의 프로퍼티이며 관리 화면에서는 설정할 수 없습니다. 활성화되어 있는 동안 |Fess|\ 는 시작 시 ``fess.log`` 에 경고를 출력합니다( :doc:`experimental-features` 참조). LLM 가용성 체크도 ``rag.chat.enabled`` 이 ``false`` 여도 실행됩니다.
+``rag.summary.enabled`` 은 FessConfig 계열의 프로퍼티이며 관리 화면에서는 설정할 수 없습니다. 활성화되어 있는 동안 |Fess|\ 는 시작 시 ``fess.log`` 에 경고를 출력합니다( :doc:`experimental-features` 참조). LLM 가용성 체크도 ``rag.chat.enabled`` 이 ``false`` 여도 실행됩니다. 또한 LLM 플러그인이 설치되어 있으면, 활성화되어 있는 동안에는 관리 화면 "시스템 > 일반"의 LLM 섹션에서 LLM 프로바이더와 로그 레벨을 설정할 수 있습니다.
 
 AI 요약 설정
 ------------
@@ -630,6 +630,9 @@ AI 요약 설정
    * - ``rag.summary.context.max.chars``
      - 각 히트 중 LLM에 전달하는 최대 문자 수.
      - ``1500``
+   * - ``rag.summary.log.enabled``
+     - AI 요약의 사용 내역을 채팅 로그에 기록합니다. ``rag.chat.log.enabled`` 은 채팅만 대상으로 합니다.
+     - ``true``
    * - ``rag.summary.circuit.breaker.seconds``
      - LLM이 ``rate_limit`` , ``service_unavailable`` , ``auth_error`` , ``model_not_found`` 중 하나를 반환한 뒤, 또는 답변 텍스트가 도착하기 전에 ``connection_error`` 나 ``timeout`` 이 발생한 뒤 LLM을 호출하지 않는 초 수. 이 동안 캐시에 없는 요청에는 ``error`` 이벤트를 바로 반환합니다. ``0`` 이하이면 서킷 브레이커를 비활성화합니다.
      - ``60``
@@ -640,30 +643,33 @@ AI 요약 설정
      - 캐시한 요약을 반환하는 초 수. ``0`` 이하이면 캐시를 비활성화합니다.
      - ``3600``
    * - ``rag.summary.max.tokens``
-     - 요약 1건에서 LLM이 생성해도 되는 토큰 수의 상한. 아래의 ``summary`` 프롬프트 타입 설정을 적용한 뒤에 적용됩니다. ``0`` 이하이면 LLM 플러그인이 ``summary`` 프롬프트 타입에 설정한 값이 그대로 유지됩니다.
+     - 요약 1건에서 LLM이 생성해도 되는 토큰 수의 상한. 아래의 ``searchsummary`` 프롬프트 타입 설정을 적용한 뒤에 적용됩니다. ``0`` 이하이면 LLM 플러그인이 ``searchsummary`` 프롬프트 타입에 설정한 값이 그대로 유지됩니다.
      - ``2048``
    * - ``api.summary.rate.limit.per.user.per.minute``
      - 사용자별(게스트는 클라이언트 IP별) 1분당 요약 요청 수의 상한. ``0`` 이하이면 제한을 비활성화합니다.
      - ``30``
+   * - ``api.summary.stream.keepalive.interval.ms``
+     - 요약을 스트리밍하는 동안 보내는 SSE keep-alive 주석의 간격(밀리초). ``0`` 이하이면 비활성화합니다. 채팅의 ``api.chat.stream.keepalive.interval.ms`` 와는 별도의 설정입니다.
+     - ``15000``
 
 프롬프트 타입 설정
 ------------------
 
-AI 요약의 프롬프트는 |Fess|\ 에 내장되어 있습니다. 플러그인의 ``fess_llm++.xml`` 에서는 읽지 않으므로 그 파일을 덮어써도 바뀌지 않습니다. LLM에 대한 요청에는 AI 검색 모드가 자신의 요청에 대해 하는 것과 같이 LLM 플러그인의 ``summary`` 프롬프트 타입 파라미터가 사용됩니다. 채팅의 ``summary`` 프롬프트 타입과 공유하는 다음 키가 AI 요약에도 적용됩니다.
+AI 요약의 프롬프트는 |Fess|\ 에 내장되어 있습니다. 플러그인의 ``fess_llm++.xml`` 에서는 읽지 않으므로 그 파일을 덮어써도 바뀌지 않습니다. LLM에 대한 요청에는 LLM 플러그인의 ``searchsummary`` 프롬프트 타입 파라미터가 사용됩니다. 이 프롬프트 타입은 AI 요약 전용이며, 채팅(AI 검색 모드)의 ``summary`` 프롬프트 타입과는 별도로 조정합니다. AI 요약에는 다음 키가 적용됩니다.
 
-- ``rag.llm.{provider}.summary.temperature``
-- ``rag.llm.{provider}.summary.max.tokens``
-- ``rag.llm.{provider}.summary.thinking.budget``
-- ``summary`` 프롬프트 타입의 프로바이더 고유 키( ``rag.llm.ollama.summary.thinking.level`` , ``rag.llm.openai.summary.reasoning.effort`` , ``rag.llm.bedrock.summary.additional.model.request.fields`` 등)
+- ``rag.llm.{provider}.searchsummary.temperature``
+- ``rag.llm.{provider}.searchsummary.max.tokens``
+- ``rag.llm.{provider}.searchsummary.thinking.budget``
+- ``searchsummary`` 프롬프트 타입의 프로바이더 고유 키( ``rag.llm.ollama.searchsummary.thinking.level`` , ``rag.llm.openai.searchsummary.reasoning.effort`` , ``rag.llm.bedrock.searchsummary.additional.model.request.fields`` 등)
 
-``{provider}`` 는 프로바이더 이름으로 바꿉니다. 값과 기본값은 각 프로바이더의 페이지( :doc:`llm-ollama` , :doc:`llm-openai` , :doc:`llm-gemini` , :doc:`llm-bedrock` )를 참조하십시오. ``rag.llm.{provider}.summary.context.max.chars`` 는 AI 요약에서 사용되지 않으며, ``rag.summary.context.max.chars`` 가 사용됩니다. 프로바이더의 동시 실행 수 제한( ``rag.llm.{provider}.max.concurrent.requests`` )은 채팅과 공유됩니다.
+``{provider}`` 는 프로바이더 이름으로 바꿉니다. 값과 기본값은 각 프로바이더의 페이지( :doc:`llm-ollama` , :doc:`llm-openai` , :doc:`llm-gemini` , :doc:`llm-bedrock` )를 참조하십시오. 15.11의 LLM 플러그인은 ``searchsummary`` 에 ``summary`` 와 같은 생성 파라미터(temperature, max.tokens 등) 기본값을 제공합니다. ``rag.llm.{provider}.searchsummary.context.max.chars`` 는 AI 요약에서 사용되지 않으며, ``rag.summary.context.max.chars`` 가 사용됩니다. 프로바이더의 동시 실행 수 제한( ``rag.llm.{provider}.max.concurrent.requests`` )은 채팅과 공유됩니다.
 
 주의 사항
 ---------
 
 - 사용자가 검색할 수 있는 상위 히트의 제목, URL, 텍스트가 LLM 프로바이더에 전송됩니다. 클라우드 프로바이더를 사용하는 경우 이들은 환경 밖으로 나갑니다.
 - 요약은 검색의 히트만으로, 검색과 같은 역할 필터로 작성됩니다. ``rag.chat.permissions`` , ``rag.chat.labels`` , ``rag.chat.response.language`` 등 채팅 설정은 적용되지 않으며, 요약은 질문과 같은 언어로 작성됩니다.
-- LLM 호출별 사용 상황은 ``rag.chat.log.enabled`` 이 ``true`` 인 동안 채팅 로그(채팅 타입 ``summary`` )에 기록됩니다. 질문과 요약은 기록되지 않습니다. 검색은 LLM 이름을 액세스 타입으로 하여 검색 로그에 기록됩니다.
+- LLM 호출별 사용 상황은 ``rag.summary.log.enabled`` 이 ``true`` (기본값)인 동안 채팅 로그(채팅 타입 ``summary`` )에 기록되며, 검색 로그 화면의 "AI 요약" 탭에 표시됩니다. 질문과 요약은 기록되지 않습니다. 검색은 LLM 이름을 액세스 타입으로 하여 검색 로그에 기록됩니다.
 - API, 이벤트, 캐시는 :doc:`../api/api-summary` 를 참조하십시오.
 
 문제 해결
@@ -691,7 +697,7 @@ AI 요약의 프롬프트는 |Fess|\ 에 내장되어 있습니다. 플러그인
 3. ``rag.llm.name`` 의 값이 설치된 플러그인과 일치하는가
 
    - 기본값은 ``ollama`` 입니다. Gemini 플러그인만 설치한 경우에는 명시적으로 ``gemini`` (또는 ``openai`` )로 변경해야 합니다
-   - 설정 방법 (a): 관리 화면 > 시스템 > 일반의 AI 검색 섹션에서 ``rag.llm.name`` 을 편집하고 저장
+   - 설정 방법 (a): 관리 화면 > 시스템 > 일반의 LLM 섹션에서 ``rag.llm.name`` 을 편집하고 저장
    - 설정 방법 (b): 시작 시 ``FESS_JAVA_OPTS`` 에 ``-Dfess.system.rag.llm.name=gemini`` 를 포함 (OpenSearch에 값이 아직 저장되지 않은 첫 시작 시에만 기본값으로 적용됨)
 
 4. 시작 로그에 ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` 과 같은 WARN이 계속 출력되는가

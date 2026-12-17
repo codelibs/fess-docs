@@ -363,6 +363,9 @@ Lista de tipos de prompt
    * - Resumen
      - ``summary``
      - Genera un resumen del documento
+   * - Resumen con IA
+     - ``searchsummary``
+     - Genera el resumen con IA que se muestra sobre los resultados de búsqueda (consulte :ref:`rag-summary`)
    * - FAQ
      - ``faq``
      - Genera una respuesta en formato FAQ

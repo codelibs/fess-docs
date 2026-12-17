@@ -65,8 +65,15 @@ Pestañas
   solicitudes por intención y por modelo. El uso del chat se registra mientras
   ``rag.chat.log.enabled`` (predeterminado: ``true``) está activado. Las preguntas y las respuestas no
   se registran. El número de tokens solo se registra cuando el plugin de LLM lo informa.
+  Las solicitudes de resumen con IA no se cuentan aquí.
 
   |image5|
+
+- **Resumen con IA**: las solicitudes, los usuarios, el total de tokens, el tiempo de respuesta medio
+  y la tasa de errores del resumen con IA, con los usuarios más activos y las solicitudes por modelo.
+  El uso del resumen con IA se registra mientras ``rag.summary.log.enabled`` (predeterminado:
+  ``true``) está activado. Las preguntas y los resúmenes no se registran. El número de tokens solo se
+  registra cuando el plugin de LLM lo informa.
 
 - **Registros**: la lista de registros individuales; consulte "Lista de registros" más abajo.
 

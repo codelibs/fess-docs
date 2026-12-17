@@ -66,8 +66,15 @@ Registerkarten
   Modell. Die Chat-Nutzung wird aufgezeichnet, solange ``rag.chat.log.enabled`` (Standard: ``true``)
   aktiviert ist. Fragen und Antworten werden nicht aufgezeichnet. Token-Zahlen werden nur
   aufgezeichnet, wenn das LLM-Plugin sie meldet.
+  Anfragen an die KI-Zusammenfassung werden hier nicht mitgezählt.
 
   |image5|
+
+- **KI-Zusammenfassung**: Anfragen, Benutzer, Tokens insgesamt, durchschnittliche Antwortzeit und
+  Fehlerquote der KI-Zusammenfassung sowie die häufigsten Benutzer und die Anfragen nach Modell. Die
+  Nutzung der KI-Zusammenfassung wird aufgezeichnet, solange ``rag.summary.log.enabled`` (Standard:
+  ``true``) aktiviert ist. Fragen und Zusammenfassungen werden nicht aufgezeichnet. Token-Zahlen
+  werden nur aufgezeichnet, wenn das LLM-Plugin sie meldet.
 
 - **Protokolle**: die Liste der einzelnen Protokolle; siehe „Protokollliste“ unten.
 

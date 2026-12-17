@@ -2103,6 +2103,9 @@ msgstr "LLMに回答を求める言語。browser: ユーザーのブラウザー
 msgid "[Experimental] Whether the AI summary above the search results (POST /api/v2/search/summary) is enabled. It needs a configured LLM (rag.llm.name) but not rag.chat.enabled, so the chat is not exposed by it."
 msgstr "[Experimental] 検索結果の上のAI要約（POST /api/v2/search/summary）を有効にするかどうか。LLM（rag.llm.name）の設定が必要ですが rag.chat.enabled は不要なので、これによってチャットが公開されることはありません。"
 
+msgid "Whether to record the usage of each AI summary request (user, time, LLM calls and tokens) in the chat log. The question and the answer are never recorded."
+msgstr "AI要約の各リクエストの利用状況（ユーザー、時刻、LLM呼び出しとトークン）をチャットログに記録するかどうか。質問と回答が記録されることはありません。"
+
 msgid "Number of top search hits the AI summary is written from (and cites as [1], [2], ...)."
 msgstr "AI要約を書く元になる（[1]、[2]、... として引用する）、検索の上位ヒットの件数。"
 
@@ -2118,11 +2121,14 @@ msgstr "キャッシュするAI要約の最大件数。超えると、最も長�
 msgid "Seconds a cached AI summary is served (0 or less disables the cache)."
 msgstr "キャッシュしたAI要約を返す秒数（0以下の場合はキャッシュを無効にします）。"
 
-msgid "Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the summary prompt type). The sampling and the thinking of the AI summary are those of the summary prompt type of the LLM plugin (rag.llm.<name>.summary.*)."
-msgstr "1件のAI要約でLLMが生成してよいトークン数の上限（0以下の場合は、LLMプラグインが summary プロンプトタイプに設定した値のままになります）。AI要約のサンプリングと思考は、LLMプラグインの summary プロンプトタイプ（rag.llm.<name>.summary.*）のものです。"
+msgid "Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the searchsummary prompt type). The sampling and the thinking of the AI summary are those of the searchsummary prompt type of the LLM plugin (rag.llm.<name>.searchsummary.*). The summary prompt type (rag.llm.<name>.summary.*) is the chat's."
+msgstr "1件のAI要約でLLMが生成してよいトークン数の上限（0以下の場合は、LLMプラグインが searchsummary プロンプトタイプに設定した値のままになります）。AI要約のサンプリングと思考は、LLMプラグインの searchsummary プロンプトタイプ（rag.llm.<name>.searchsummary.*）のものです。summary プロンプトタイプ（rag.llm.<name>.summary.*）はチャット用です。"
 
 msgid "Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit."
 msgstr "ユーザーごと（ゲストの場合はクライアントIPごと）の、1分あたりのAI要約リクエストの最大数。0以下の場合は制限を無効にします。"
+
+msgid "Interval between SSE keep-alive pings of POST /api/v2/search/summary, like api.chat.stream.keepalive.interval.ms of the chat. Set <=0 to disable. Unit: milliseconds."
+msgstr "POST /api/v2/search/summary の SSE キープアライブ ping の間隔。チャットの api.chat.stream.keepalive.interval.ms と同様です。<=0 を設定すると無効になります。単位: ミリ秒。"
 
 msgid "Directory the index export job writes its files to."
 msgstr "インデックスエクスポートジョブがファイルを書き出すディレクトリ。"

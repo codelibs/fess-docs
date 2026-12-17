@@ -62,8 +62,14 @@ Tabs
   search mode (RAG chat), with the top users and the requests by intent and by model. Chat usage is
   recorded while ``rag.chat.log.enabled`` (default: ``true``) is on. Questions and answers are not
   recorded. Token counts are recorded only when the LLM plugin reports them.
+  AI summary requests are not counted here.
 
   |image5|
+
+- **AI Summary**: the requests, users, total tokens, average response time and error rate of the AI
+  summary, with the top users and the requests by model. AI summary usage is recorded while
+  ``rag.summary.log.enabled`` (default: ``true``) is on. Questions and summaries are not recorded.
+  Token counts are recorded only when the LLM plugin reports them.
 
 - **Logs**: the list of individual logs; see "Log List" below.
 

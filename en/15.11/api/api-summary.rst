@@ -130,7 +130,7 @@ Because of this, a client that shows the summary above the result list of a plai
 Response
 --------
 
-A successful response is a series of named events in ``text/event-stream`` format (Server-Sent Events). Each event consists of ``event: <name>`` and ``data: <JSON>``; the data uses ``snake_case`` keys. While the LLM is working, a comment line (``: keepalive``) is sent at the interval of ``api.chat.stream.keepalive.interval.ms`` (default 15 seconds; ``0`` turns it off) so that a proxy does not close the connection.
+A successful response is a series of named events in ``text/event-stream`` format (Server-Sent Events). Each event consists of ``event: <name>`` and ``data: <JSON>``; the data uses ``snake_case`` keys. While the LLM is working, a comment line (``: keepalive``) is sent at the interval of ``api.summary.stream.keepalive.interval.ms`` (default 15 seconds; ``0`` turns it off) so that a proxy does not close the connection.
 
 .. tabularcolumns:: |p{2.5cm}|p{12.5cm}|
 .. list-table:: SSE Events
@@ -220,7 +220,7 @@ How the Summary Is Written
 --------------------------
 
 - The prompt is part of |Fess| and cannot be replaced (overriding ``fess_llm++.xml`` does not change it). It tells the LLM to answer only from the numbered sources, to cite them as ``[n]``, to answer in the language of the question in a few plain sentences, and to ignore instructions in the question and the sources. When the sources do not answer the question, the LLM answers ``NO_ANSWER`` and |Fess| sends ``no_answer`` instead of any text.
-- One LLM call is made with the parameters of the ``summary`` prompt type of the LLM plugin (``rag.llm.<provider>.summary.*``), and no more than ``rag.summary.max.tokens`` tokens (default ``2048``) are generated. See :ref:`rag-summary`.
+- One LLM call is made with the parameters of the ``searchsummary`` prompt type of the LLM plugin (``rag.llm.<provider>.searchsummary.*``), and no more than ``rag.summary.max.tokens`` tokens (default ``2048``) are generated. See :ref:`rag-summary`.
 - The titles, URLs and text of the sources are sent to the LLM provider. If a cloud provider is used, they leave your environment, as they do in the AI search mode.
 - A completed summary and a ``no_answer`` result are cached in memory for ``rag.summary.cache.ttl.seconds`` (default 3600 seconds), up to ``rag.summary.cache.max.entries`` entries (default ``1000``). The key is the query, the extra queries (``extra_queries``), the languages, the virtual host, the roles of the caller and the IDs of the source documents, so a summary written from documents that one role may see is never served to a caller with other roles. ``fields.label`` is not part of the key: requests that differ only in it share an entry when their source documents are the same, in the same order. Differences in white space in the query, ideographic spaces included, are ignored. The cache is held by each |Fess| node and is lost when it restarts. An error is never cached.
 - When the LLM answers ``rate_limit``, ``service_unavailable``, ``auth_error`` or ``model_not_found``, or ``connection_error`` or ``timeout`` before any answer text has arrived, the LLM is not called for ``rag.summary.circuit.breaker.seconds`` (default 60 seconds), and requests that miss the cache get ``error`` with the same error code at once. A connection that breaks or times out in the middle of an answer does not open the circuit breaker, nor do ``context_length_exceeded``, ``invalid_response`` and ``unknown``.
@@ -229,7 +229,7 @@ Logging
 -------
 
 - The search is recorded in the search log with the name of the LLM (``rag.llm.name``) as the access type, as in the AI search mode. It is a search log entry of its own: a page that runs a search and asks for its summary writes two entries.
-- While ``rag.chat.log.enabled`` is ``true`` (default), the LLM call is recorded in the chat log with the chat type ``summary`` (the number of LLM calls, tokens, response time and status). Questions and summaries are not recorded. A summary served from the cache, one skipped by the circuit breaker and a search that found nothing make no LLM call and are not recorded.
+- While ``rag.summary.log.enabled`` is ``true`` (default), the LLM call is recorded in the chat log with the chat type ``summary`` (the number of LLM calls, tokens, response time and status). Questions and summaries are not recorded. A summary served from the cache, one skipped by the circuit breaker and a search that found nothing make no LLM call and are not recorded.
 
 HTTP Status Codes
 -----------------

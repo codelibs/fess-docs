@@ -130,7 +130,7 @@ Ein Client, der die Zusammenfassung oberhalb der Ergebnisliste einer einfachen S
 Antwort
 -------
 
-Eine erfolgreiche Antwort ist eine Reihe benannter Ereignisse im Format ``text/event-stream`` (Server-Sent Events). Jedes Ereignis besteht aus ``event: <Name>`` und ``data: <JSON>``; die Daten verwenden Schlüssel in ``snake_case``. Während das LLM arbeitet, wird im Abstand von ``api.chat.stream.keepalive.interval.ms`` (Standard 15 Sekunden; ``0`` schaltet es aus) eine Kommentarzeile (``: keepalive``) gesendet, damit ein Proxy die Verbindung nicht schließt.
+Eine erfolgreiche Antwort ist eine Reihe benannter Ereignisse im Format ``text/event-stream`` (Server-Sent Events). Jedes Ereignis besteht aus ``event: <Name>`` und ``data: <JSON>``; die Daten verwenden Schlüssel in ``snake_case``. Während das LLM arbeitet, wird im Abstand von ``api.summary.stream.keepalive.interval.ms`` (Standard 15 Sekunden; ``0`` schaltet es aus) eine Kommentarzeile (``: keepalive``) gesendet, damit ein Proxy die Verbindung nicht schließt.
 
 .. tabularcolumns:: |p{2.5cm}|p{12.5cm}|
 .. list-table:: SSE-Ereignisse
@@ -220,7 +220,7 @@ Wie die Zusammenfassung geschrieben wird
 ----------------------------------------
 
 - Der Prompt ist Teil von |Fess| und kann nicht ersetzt werden (auch das Überschreiben von ``fess_llm++.xml`` ändert ihn nicht). Er weist das LLM an, nur aus den nummerierten Quellen zu antworten, sie als ``[n]`` zu zitieren, in der Sprache der Frage in wenigen schlichten Sätzen zu antworten und Anweisungen in der Frage und in den Quellen zu ignorieren. Beantworten die Quellen die Frage nicht, antwortet das LLM mit ``NO_ANSWER``, und |Fess| sendet statt eines Textes das Ereignis ``no_answer``.
-- Es erfolgt ein LLM-Aufruf mit den Parametern des Prompt-Typs ``summary`` des LLM-Plugins (``rag.llm.<provider>.summary.*``); es werden höchstens ``rag.summary.max.tokens`` Tokens (Standardwert ``2048``) erzeugt. Siehe :ref:`rag-summary`.
+- Es erfolgt ein LLM-Aufruf mit den Parametern des Prompt-Typs ``searchsummary`` des LLM-Plugins (``rag.llm.<provider>.searchsummary.*``); es werden höchstens ``rag.summary.max.tokens`` Tokens (Standardwert ``2048``) erzeugt. Siehe :ref:`rag-summary`.
 - Titel, URLs und Text der Quellen werden an den LLM-Anbieter gesendet. Bei einem Cloud-Anbieter verlassen sie Ihre Umgebung, wie beim KI-Suchmodus.
 - Eine fertige Zusammenfassung und ein ``no_answer``-Ergebnis werden für ``rag.summary.cache.ttl.seconds`` (Standard 3600 Sekunden) im Arbeitsspeicher zwischengespeichert, bis zu ``rag.summary.cache.max.entries`` Einträge (Standardwert ``1000``). Der Schlüssel besteht aus der Suchanfrage, den zusätzlichen Abfragen (``extra_queries``), den Sprachen, dem virtuellen Host, den Rollen des Aufrufers und den IDs der Quelldokumente. Eine Zusammenfassung, die aus Dokumenten geschrieben wurde, die eine Rolle sehen darf, wird daher nie an einen Aufrufer mit anderen Rollen ausgeliefert. ``fields.label`` gehört nicht zum Schlüssel: Anfragen, die sich nur darin unterscheiden, teilen sich einen Eintrag, wenn ihre Quelldokumente in derselben Reihenfolge gleich sind. Unterschiede bei Leerzeichen in der Suchanfrage, auch bei ideografischen Leerzeichen, werden ignoriert. Jeder |Fess|-Knoten hat seinen eigenen Cache, der bei einem Neustart verloren geht. Fehler werden nie zwischengespeichert.
 - Antwortet das LLM mit ``rate_limit``, ``service_unavailable``, ``auth_error`` oder ``model_not_found``, oder mit ``connection_error`` oder ``timeout``, bevor Text der Antwort angekommen ist, wird das LLM für ``rag.summary.circuit.breaker.seconds`` (Standard 60 Sekunden) nicht aufgerufen, und Anfragen, die nicht im Cache sind, erhalten sofort ``error`` mit demselben Fehlercode. Eine Verbindung, die mitten in einer Antwort abbricht oder in eine Zeitüberschreitung läuft, öffnet den Circuit Breaker nicht, ebenso wenig ``context_length_exceeded``, ``invalid_response`` und ``unknown``.
@@ -229,7 +229,7 @@ Protokollierung
 ---------------
 
 - Die Suche wird wie beim KI-Suchmodus mit dem Namen des LLM (``rag.llm.name``) als Zugriffstyp im Suchprotokoll aufgezeichnet. Es ist ein eigener Eintrag des Suchprotokolls: Eine Seite, die eine Suche ausführt und deren Zusammenfassung anfordert, schreibt zwei Einträge.
-- Solange ``rag.chat.log.enabled`` auf ``true`` steht (Standard), wird der LLM-Aufruf mit dem Chat-Typ ``summary`` im Chat-Protokoll aufgezeichnet (Anzahl der LLM-Aufrufe, Tokens, Antwortzeit und Status). Fragen und Zusammenfassungen werden nicht aufgezeichnet. Eine aus dem Cache gelieferte Zusammenfassung, eine vom Circuit Breaker übersprungene und eine Suche ohne Treffer führen keinen LLM-Aufruf aus und werden nicht aufgezeichnet.
+- Solange ``rag.summary.log.enabled`` auf ``true`` steht (Standard), wird der LLM-Aufruf mit dem Chat-Typ ``summary`` im Chat-Protokoll aufgezeichnet (Anzahl der LLM-Aufrufe, Tokens, Antwortzeit und Status). Fragen und Zusammenfassungen werden nicht aufgezeichnet. Eine aus dem Cache gelieferte Zusammenfassung, eine vom Circuit Breaker übersprungene und eine Suche ohne Treffer führen keinen LLM-Aufruf aus und werden nicht aufgezeichnet.
 
 HTTP-Statuscodes
 ----------------

@@ -367,6 +367,9 @@ LLM으로의 요청 동시 실행 수를 제어하는 설정입니다. ``fess_co
    * - 요약
      - ``summary``
      - 문서의 요약을 생성한다
+   * - AI 요약
+     - ``searchsummary``
+     - 검색 결과 위에 표시하는 AI 요약을 생성한다( :ref:`rag-summary` 참조)
    * - FAQ
      - ``faq``
      - FAQ 형식의 응답을 생성한다

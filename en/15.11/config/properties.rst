@@ -2472,6 +2472,9 @@ Web
   * - rag.summary.enabled
     - [Experimental] Whether the AI summary above the search results (POST /api/v2/search/summary) is enabled. It needs a configured LLM (rag.llm.name) but not rag.chat.enabled, so the chat is not exposed by it.
     - ``false``
+  * - rag.summary.log.enabled
+    - Whether to record the usage of each AI summary request (user, time, LLM calls and tokens) in the chat log. The question and the answer are never recorded.
+    - ``true``
   * - rag.summary.context.max.documents
     - Number of top search hits the AI summary is written from (and cites as [1], [2], ...).
     - ``5``
@@ -2488,11 +2491,14 @@ Web
     - Seconds a cached AI summary is served (0 or less disables the cache).
     - ``3600``
   * - rag.summary.max.tokens
-    - Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the summary prompt type). The sampling and the thinking of the AI summary are those of the summary prompt type of the LLM plugin (rag.llm.<name>.summary.\*).
+    - Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the searchsummary prompt type). The sampling and the thinking of the AI summary are those of the searchsummary prompt type of the LLM plugin (rag.llm.<name>.searchsummary.\*). The summary prompt type (rag.llm.<name>.summary.\*) is the chat's.
     - ``2048``
   * - api.summary.rate.limit.per.user.per.minute
     - Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit.
     - ``30``
+  * - api.summary.stream.keepalive.interval.ms
+    - Interval between SSE keep-alive pings of POST /api/v2/search/summary, like api.chat.stream.keepalive.interval.ms of the chat. Set <=0 to disable. Unit: milliseconds.
+    - ``15000``
   * - index.export.path
     - Directory the index export job writes its files to.
     - ``/var/lib/fess/export``

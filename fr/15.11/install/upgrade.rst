@@ -852,10 +852,10 @@ Configuration reprise de la 15.10
 
 Un ``fess_config.properties`` repris de la 15.10 (copié lors de la procédure ZIP, ou un ``/etc/fess/fess_config.properties`` modifié qu'une mise à niveau RPM ou DEB conserve) ne contient pas les clés suivantes, ajoutées par la 15.11.
 
-- ``api.summary.rate.limit.per.user.per.minute``
+- ``api.summary.rate.limit.per.user.per.minute``, ``api.summary.stream.keepalive.interval.ms``
 - ``api.suggest.max.languages``, ``api.suggest.max.terms``
 - ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (voir :doc:`../config/bot-challenge`)
-- ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.max.tokens`` (voir :ref:`rag-summary`)
+- ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.log.enabled``, ``rag.summary.max.tokens`` (voir :ref:`rag-summary`)
 - ``theme.api.login.rate.limit.idle.window.seconds``, ``theme.api.login.rate.limit.sweep.interval.seconds``
 
 La 15.11 utilise pour chacune la valeur qu'elle livre et écrit un avertissement dans ``fess.log`` à la première lecture de la clé, une fois par clé. Rien n'est cassé ; pour faire cesser les avertissements, ajoutez les clés du fichier de la 15.11.
@@ -868,6 +868,8 @@ Résumé IA (expérimental)
 ------------------------
 
 Le résumé IA est une nouvelle fonctionnalité expérimentale de la 15.11, désactivée par défaut. ``POST /api/v2/search/summary`` renvoie un court résumé des premiers résultats d'une recherche. Seul un thème qui le prend en charge peut afficher le résumé : le thème ``bootstrap`` fourni ne le prend pas en charge, le thème ``helpdesk`` du dépôt `fess-themes <https://github.com/codelibs/fess-themes>`__ (15.11.6 ou ultérieur) oui. Il nécessite ``rag.summary.enabled=true`` et un plugin LLM (``rag.llm.name``), mais pas ``rag.chat.enabled``. Tant qu'il est désactivé, le point de terminaison répond ``400`` ``invalid_request`` et ``features.ai_summary_enabled`` de ``GET /api/v2/ui/config`` vaut ``false``. Tant qu'il est activé, un avertissement est écrit dans ``fess.log`` au démarrage. Voir :ref:`rag-summary` et :doc:`../api/api-summary`.
+
+Le résumé IA est une fonctionnalité distincte du mode de recherche IA (le chat) : ses appels au LLM utilisent les paramètres du type de prompt ``searchsummary`` du plugin LLM (``rag.llm.<name>.searchsummary.*``), et non le type de prompt ``summary`` du chat ; utilisez donc les plugins LLM de la version 15.11, qui lui donnent ses valeurs par défaut. ``rag.chat.permissions`` et ``rag.chat.labels`` ne s'y appliquent pas. Son utilisation est enregistrée sauf si ``rag.summary.log.enabled=false``, et s'affiche dans l'onglet « Résumé IA » de l'écran du journal de recherche.
 
 .. _upgrade-1511-chat-errors:
 

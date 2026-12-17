@@ -308,6 +308,8 @@ Types de prompt disponibles :
      - Prompt de génération de réponse
    * - ``summary``
      - Prompt de génération de résumé
+   * - ``searchsummary``
+     - Résumé IA (voir :ref:`rag-summary`)
    * - ``faq``
      - Prompt de génération de FAQ
    * - ``direct``
@@ -376,6 +378,8 @@ Chaque type de prompt dispose de valeurs par défaut codées en dur, appliquées
      - ``256``
      - ``0``
      - ``6000``
+
+Les valeurs par défaut de ``temperature``, ``max.tokens`` et ``thinking.budget`` de ``searchsummary`` sont les mêmes que celles de ``summary``.
 
 Exemple de configuration :
 
@@ -539,7 +543,7 @@ Points importants :
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` permet au script de démarrage de récupérer automatiquement le JAR du plugin et de le placer dans ``app/WEB-INF/plugin/`` (adaptez la version à votre installation de |Fess|)
 - ``-Dfess.config.rag.chat.enabled=true`` active le mode de recherche IA
 - ``-Dfess.config.rag.llm.ollama.api.url=...`` spécifie l'URL du serveur Ollama (dans le réseau Docker Compose, elle est résolue via le nom de service, par exemple ``ollama01``)
-- Le fournisseur LLM (``rag.llm.name``) ayant ``ollama`` comme valeur par défaut, aucune spécification explicite n'est nécessaire si Ollama est le seul fournisseur utilisé. Pour basculer depuis un autre fournisseur, ajoutez ``-Dfess.system.rag.llm.name=ollama`` dans ``FESS_JAVA_OPTS``, ou configurez-le après le démarrage sous Administration > Système > Général (section « Recherche IA »)
+- Le fournisseur LLM (``rag.llm.name``) ayant ``ollama`` comme valeur par défaut, aucune spécification explicite n'est nécessaire si Ollama est le seul fournisseur utilisé. Pour basculer depuis un autre fournisseur, ajoutez ``-Dfess.system.rag.llm.name=ollama`` dans ``FESS_JAVA_OPTS``, ou configurez-le après le démarrage sous Administration > Système > Général (section « LLM »)
 - Le bloc ``deploy.resources.reservations.devices`` sert à l'utilisation du GPU. Si vous n'utilisez pas de GPU (exécution en CPU uniquement), supprimez ce bloc
 
 .. note::

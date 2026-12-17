@@ -767,10 +767,10 @@ Configuration Carried Over from 15.10
 
 A ``fess_config.properties`` carried over from 15.10 (copied in the ZIP procedure, or a modified ``/etc/fess/fess_config.properties`` that an RPM or DEB upgrade keeps) lacks the following keys that 15.11 adds.
 
-- ``api.summary.rate.limit.per.user.per.minute``
+- ``api.summary.rate.limit.per.user.per.minute``, ``api.summary.stream.keepalive.interval.ms``
 - ``api.suggest.max.languages``, ``api.suggest.max.terms``
 - ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (see :doc:`../config/bot-challenge`)
-- ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.max.tokens`` (see :ref:`rag-summary`)
+- ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.log.enabled``, ``rag.summary.max.tokens`` (see :ref:`rag-summary`)
 - ``theme.api.login.rate.limit.idle.window.seconds``, ``theme.api.login.rate.limit.sweep.interval.seconds``
 
 15.11 uses the value it ships for each of them and writes a warning to ``fess.log`` the first time it reads the key, once per key. Nothing breaks; add the keys from the 15.11 file to stop the warnings.
@@ -783,6 +783,8 @@ AI summary (experimental)
 -------------------------
 
 The AI summary is a new experimental feature of 15.11 and is disabled by default. ``POST /api/v2/search/summary`` returns a short summary of the top hits of a search. Only a theme that supports it can show the summary: the bundled ``bootstrap`` theme does not, and the ``helpdesk`` theme of the `fess-themes <https://github.com/codelibs/fess-themes>`__ repository (15.11.6 or later) does. It needs ``rag.summary.enabled=true`` and an LLM plugin (``rag.llm.name``), but not ``rag.chat.enabled``. While it is disabled, the endpoint answers ``400`` ``invalid_request`` and ``features.ai_summary_enabled`` of ``GET /api/v2/ui/config`` is ``false``. While it is enabled, a warning is written to ``fess.log`` at startup. See :ref:`rag-summary` and :doc:`../api/api-summary`.
+
+The AI summary is a separate feature from the AI search mode (the chat): its LLM calls use the settings of the ``searchsummary`` prompt type of the LLM plugin (``rag.llm.<name>.searchsummary.*``), not the chat's ``summary`` prompt type, so use the 15.11 LLM plugins, which give it its defaults. ``rag.chat.permissions`` and ``rag.chat.labels`` do not apply to it. Its usage is recorded unless ``rag.summary.log.enabled=false``, and is shown on the "AI Summary" tab of the search log screen.
 
 .. _upgrade-1511-chat-errors:
 

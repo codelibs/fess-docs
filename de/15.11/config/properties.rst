@@ -2472,6 +2472,9 @@ Web
   * - rag.summary.enabled
     - [Experimental] Ob die KI-Zusammenfassung oberhalb der Suchergebnisse (POST /api/v2/search/summary) aktiviert ist. Sie benötigt ein konfiguriertes LLM (rag.llm.name), aber nicht rag.chat.enabled; der Chat wird dadurch also nicht freigegeben.
     - ``false``
+  * - rag.summary.log.enabled
+    - Gibt an, ob die Nutzung jeder Anfrage an die KI-Zusammenfassung (Benutzer, Zeit, LLM-Aufrufe und Tokens) im Chat-Protokoll aufgezeichnet werden soll. Die Frage und die Antwort werden nie aufgezeichnet.
+    - ``true``
   * - rag.summary.context.max.documents
     - Anzahl der obersten Suchtreffer, aus denen die KI-Zusammenfassung geschrieben wird (und die sie als [1], [2], ... zitiert).
     - ``5``
@@ -2488,11 +2491,14 @@ Web
     - Sekunden, für die eine zwischengespeicherte KI-Zusammenfassung ausgeliefert wird (0 oder kleiner deaktiviert den Cache).
     - ``3600``
   * - rag.summary.max.tokens
-    - Obergrenze der Tokens, die das LLM für eine KI-Zusammenfassung erzeugen darf (0 oder kleiner behält den Wert, den das LLM-Plugin für den Prompt-Typ summary setzt). Sampling und Thinking der KI-Zusammenfassung entsprechen dem Prompt-Typ summary des LLM-Plugins (rag.llm.<name>.summary.\*).
+    - Obergrenze der Tokens, die das LLM für eine KI-Zusammenfassung erzeugen darf (0 oder kleiner behält den Wert, den das LLM-Plugin für den Prompt-Typ searchsummary setzt). Sampling und Thinking der KI-Zusammenfassung entsprechen dem Prompt-Typ searchsummary des LLM-Plugins (rag.llm.<name>.searchsummary.\*). Der Prompt-Typ summary (rag.llm.<name>.summary.\*) gehört zum Chat.
     - ``2048``
   * - api.summary.rate.limit.per.user.per.minute
     - Maximale Anzahl von Anfragen für die KI-Zusammenfassung pro Minute für jeden Benutzer (bei Gästen für jede Client-IP). 0 oder kleiner deaktiviert das Limit.
     - ``30``
+  * - api.summary.stream.keepalive.interval.ms
+    - Intervall zwischen den SSE-Keep-alive-Pings von POST /api/v2/search/summary, wie api.chat.stream.keepalive.interval.ms beim Chat. Mit <=0 wird es deaktiviert. Einheit: Millisekunden.
+    - ``15000``
   * - index.export.path
     - Verzeichnis, in das der Index-Export-Job seine Dateien schreibt.
     - ``/var/lib/fess/export``

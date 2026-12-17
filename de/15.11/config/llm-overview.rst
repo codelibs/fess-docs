@@ -365,6 +365,9 @@ Prompttypen-Übersicht
    * - Zusammenfassung
      - ``summary``
      - Generiert eine Zusammenfassung des Dokuments
+   * - KI-Zusammenfassung
+     - ``searchsummary``
+     - Generiert die KI-Zusammenfassung über den Suchergebnissen (siehe :ref:`rag-summary`)
    * - FAQ
      - ``faq``
      - Generiert eine Antwort im FAQ-Format

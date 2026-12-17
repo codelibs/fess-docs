@@ -230,8 +230,9 @@ Configuration par type de prompt
     rag.llm.bedrock.{promptType}.context.max.chars
     rag.llm.bedrock.{promptType}.additional.model.request.fields
 
-``{promptType}`` est l'un de ``intent``, ``evaluation``, ``unclear``, ``noresults``, ``docnotfound``, ``direct``, ``faq``, ``answer``, ``summary`` et ``queryregeneration``.
+``{promptType}`` est l'un de ``intent``, ``evaluation``, ``unclear``, ``noresults``, ``docnotfound``, ``direct``, ``faq``, ``answer``, ``summary``, ``searchsummary`` et ``queryregeneration``.
 Un ``additional.model.request.fields`` défini pour un type de prompt remplace la valeur globale pour ce type de prompt.
+``searchsummary`` est utilisé par le résumé IA (voir :ref:`rag-summary`).
 
 Valeurs par défaut utilisées lorsqu'aucune configuration n'est définie :
 
@@ -257,7 +258,7 @@ Valeurs par défaut utilisées lorsqu'aucune configuration n'est définie :
    * - ``answer``
      - ``0.5``
      - ``2048``
-   * - ``summary``
+   * - ``summary``, ``searchsummary``
      - ``0.3``
      - ``2048``
    * - ``queryregeneration``

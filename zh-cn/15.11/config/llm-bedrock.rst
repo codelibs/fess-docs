@@ -230,8 +230,9 @@ IAM主体需要对其所用模型拥有 ``bedrock:InvokeModel`` （Converse 和 
     rag.llm.bedrock.{promptType}.context.max.chars
     rag.llm.bedrock.{promptType}.additional.model.request.fields
 
-``{promptType}`` 为 ``intent`` 、 ``evaluation`` 、 ``unclear`` 、 ``noresults`` 、 ``docnotfound`` 、 ``direct`` 、 ``faq`` 、 ``answer`` 、 ``summary`` 和 ``queryregeneration`` 之一。
+``{promptType}`` 为 ``intent`` 、 ``evaluation`` 、 ``unclear`` 、 ``noresults`` 、 ``docnotfound`` 、 ``direct`` 、 ``faq`` 、 ``answer`` 、 ``summary`` 、 ``searchsummary`` 和 ``queryregeneration`` 之一。
 按提示词类型设置的 ``additional.model.request.fields`` 会替换该提示词类型的全局值。
+``searchsummary`` 用于 AI 摘要（请参阅 :ref:`rag-summary` ）。
 
 未配置时使用的默认值：
 
@@ -257,7 +258,7 @@ IAM主体需要对其所用模型拥有 ``bedrock:InvokeModel`` （Converse 和 
    * - ``answer``
      - ``0.5``
      - ``2048``
-   * - ``summary``
+   * - ``summary`` 、 ``searchsummary``
      - ``0.3``
      - ``2048``
    * - ``queryregeneration``

@@ -130,7 +130,7 @@ Por ello, un cliente que muestra el resumen encima de la lista de resultados de 
 Respuesta
 ---------
 
-Una respuesta correcta es una serie de eventos con nombre en formato ``text/event-stream`` (Server-Sent Events). Cada evento consta de ``event: <nombre>`` y ``data: <JSON>``; los datos usan claves en ``snake_case``. Mientras el LLM trabaja, se envía una línea de comentario (``: keepalive``) con el intervalo de ``api.chat.stream.keepalive.interval.ms`` (15 segundos de forma predeterminada; ``0`` la desactiva) para que un proxy no cierre la conexión.
+Una respuesta correcta es una serie de eventos con nombre en formato ``text/event-stream`` (Server-Sent Events). Cada evento consta de ``event: <nombre>`` y ``data: <JSON>``; los datos usan claves en ``snake_case``. Mientras el LLM trabaja, se envía una línea de comentario (``: keepalive``) con el intervalo de ``api.summary.stream.keepalive.interval.ms`` (15 segundos de forma predeterminada; ``0`` la desactiva) para que un proxy no cierre la conexión.
 
 .. tabularcolumns:: |p{2.5cm}|p{12.5cm}|
 .. list-table:: Eventos SSE
@@ -220,7 +220,7 @@ Cómo se redacta el resumen
 --------------------------
 
 - El prompt forma parte de |Fess| y no puede sustituirse (sobrescribir ``fess_llm++.xml`` no lo cambia). Indica al LLM que responda solo a partir de las fuentes numeradas, que las cite como ``[n]``, que responda en el idioma de la pregunta con unas pocas frases sencillas y que ignore las instrucciones que aparezcan en la pregunta y en las fuentes. Cuando las fuentes no responden a la pregunta, el LLM responde ``NO_ANSWER`` y |Fess| envía ``no_answer`` en lugar de texto.
-- Se realiza una llamada al LLM con los parámetros del tipo de prompt ``summary`` del plugin de LLM (``rag.llm.<provider>.summary.*``), y se generan como máximo ``rag.summary.max.tokens`` tokens (valor predeterminado: ``2048``). Consulte :ref:`rag-summary`.
+- Se realiza una llamada al LLM con los parámetros del tipo de prompt ``searchsummary`` del plugin de LLM (``rag.llm.<provider>.searchsummary.*``), y se generan como máximo ``rag.summary.max.tokens`` tokens (valor predeterminado: ``2048``). Consulte :ref:`rag-summary`.
 - Los títulos, las URL y el texto de las fuentes se envían al proveedor de LLM. Si se usa un proveedor en la nube, salen de su entorno, igual que en el modo de búsqueda con IA.
 - Un resumen completado y un resultado ``no_answer`` se almacenan en la memoria caché durante ``rag.summary.cache.ttl.seconds`` (3600 segundos de forma predeterminada), hasta ``rag.summary.cache.max.entries`` entradas (valor predeterminado: ``1000``). La clave es la consulta, las consultas adicionales (``extra_queries``), los idiomas, el host virtual, los roles del llamante y los ID de los documentos fuente, de modo que un resumen redactado a partir de documentos que un rol puede ver nunca se sirve a un llamante con otros roles. ``fields.label`` no forma parte de la clave: las solicitudes que solo se diferencian en él comparten una entrada cuando sus documentos fuente son los mismos y están en el mismo orden. Las diferencias de espacios en blanco en la consulta, incluidos los espacios ideográficos, se ignoran. Cada nodo de |Fess| mantiene su propia caché, que se pierde al reiniciar. Los errores nunca se almacenan en la caché.
 - Cuando el LLM responde ``rate_limit``, ``service_unavailable``, ``auth_error`` o ``model_not_found``, o ``connection_error`` o ``timeout`` antes de que haya llegado texto de la respuesta, no se llama al LLM durante ``rag.summary.circuit.breaker.seconds`` (60 segundos de forma predeterminada), y las solicitudes que no están en la caché reciben ``error`` con el mismo código de error de inmediato. Una conexión que se corta o agota el tiempo de espera en mitad de una respuesta no abre el interruptor de circuito, como tampoco lo abren ``context_length_exceeded``, ``invalid_response`` y ``unknown``.
@@ -229,7 +229,7 @@ Registro
 --------
 
 - La búsqueda se registra en el registro de búsqueda con el nombre del LLM (``rag.llm.name``) como tipo de acceso, como en el modo de búsqueda con IA. Es una entrada propia del registro de búsqueda: una página que ejecuta una búsqueda y solicita su resumen escribe dos entradas.
-- Mientras ``rag.chat.log.enabled`` sea ``true`` (valor predeterminado), la llamada al LLM se registra en el registro de chat con el tipo de chat ``summary`` (número de llamadas al LLM, tokens, tiempo de respuesta y estado). Las preguntas y los resúmenes no se registran. Un resumen servido desde la caché, uno omitido por el interruptor de circuito y una búsqueda sin resultados no hacen ninguna llamada al LLM y no se registran.
+- Mientras ``rag.summary.log.enabled`` sea ``true`` (valor predeterminado), la llamada al LLM se registra en el registro de chat con el tipo de chat ``summary`` (número de llamadas al LLM, tokens, tiempo de respuesta y estado). Las preguntas y los resúmenes no se registran. Un resumen servido desde la caché, uno omitido por el interruptor de circuito y una búsqueda sin resultados no hacen ninguna llamada al LLM y no se registran.
 
 Códigos de estado HTTP
 ----------------------

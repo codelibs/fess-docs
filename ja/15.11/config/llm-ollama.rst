@@ -308,6 +308,8 @@ Ollamaへの各リクエストは、初回を含めて最大 ``rag.llm.ollama.re
      - 回答生成プロンプト
    * - ``summary``
      - 要約生成プロンプト
+   * - ``searchsummary``
+     - AI要約（ :ref:`rag-summary` を参照）
    * - ``faq``
      - FAQ生成プロンプト
    * - ``direct``
@@ -376,6 +378,8 @@ Ollamaへの各リクエストは、初回を含めて最大 ``rag.llm.ollama.re
      - ``256``
      - ``0``
      - ``6000``
+
+``searchsummary`` の ``temperature`` 、 ``max.tokens`` 、 ``thinking.budget`` の既定値は ``summary`` と同じです。
 
 設定例::
 
@@ -535,7 +539,7 @@ Dockerでの構成
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` で起動スクリプトがプラグイン JAR を自動取得して ``app/WEB-INF/plugin/`` に配置します（バージョンはお使いの |Fess| に合わせてください）
 - ``-Dfess.config.rag.chat.enabled=true`` で AI検索モードを有効化
 - ``-Dfess.config.rag.llm.ollama.api.url=...`` で Ollama サーバーの URL を指定（Docker Composeネットワーク内では ``ollama01`` などのサービス名で解決）
-- LLMプロバイダー（ ``rag.llm.name`` ）のデフォルトは ``ollama`` のため、Ollamaのみを使用する場合は明示的な指定は不要です。別のプロバイダーから切り替える場合などは、 ``FESS_JAVA_OPTS`` に ``-Dfess.system.rag.llm.name=ollama`` を追加するか、起動後に管理画面「システム > 全般」のAI検索セクションで設定してください
+- LLMプロバイダー（ ``rag.llm.name`` ）のデフォルトは ``ollama`` のため、Ollamaのみを使用する場合は明示的な指定は不要です。別のプロバイダーから切り替える場合などは、 ``FESS_JAVA_OPTS`` に ``-Dfess.system.rag.llm.name=ollama`` を追加するか、起動後に管理画面「システム > 全般」のLLMセクションで設定してください
 - ``deploy.resources.reservations.devices`` のブロックは GPU を利用するための設定です。GPU を使用しない（CPU のみで実行する）場合は、このブロックを削除してください
 
 .. note::

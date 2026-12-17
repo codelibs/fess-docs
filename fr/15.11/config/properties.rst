@@ -2472,6 +2472,9 @@ Web
   * - rag.summary.enabled
     - [Experimental] Indique si le résumé IA au-dessus des résultats de recherche (POST /api/v2/search/summary) est activé. Il nécessite un LLM configuré (rag.llm.name) mais pas rag.chat.enabled ; le chat n'est donc pas exposé par ce biais.
     - ``false``
+  * - rag.summary.log.enabled
+    - Indique s'il faut enregistrer l'utilisation de chaque requête de résumé IA (utilisateur, heure, appels au LLM et tokens) dans le journal de chat. La question et la réponse ne sont jamais enregistrées.
+    - ``true``
   * - rag.summary.context.max.documents
     - Nombre de premiers résultats de recherche à partir desquels le résumé IA est rédigé (et qu'il cite sous la forme [1], [2], ...).
     - ``5``
@@ -2488,11 +2491,14 @@ Web
     - Nombre de secondes pendant lesquelles un résumé IA en cache est servi (0 ou moins désactive le cache).
     - ``3600``
   * - rag.summary.max.tokens
-    - Limite supérieure du nombre de jetons que le LLM peut générer pour un résumé IA (0 ou moins conserve ce que le plugin LLM définit pour le type de prompt summary). L'échantillonnage et la réflexion du résumé IA sont ceux du type de prompt summary du plugin LLM (rag.llm.<name>.summary.\*).
+    - Limite supérieure du nombre de jetons que le LLM peut générer pour un résumé IA (0 ou moins conserve ce que le plugin LLM définit pour le type de prompt searchsummary). L'échantillonnage et la réflexion du résumé IA sont ceux du type de prompt searchsummary du plugin LLM (rag.llm.<name>.searchsummary.\*). Le type de prompt summary (rag.llm.<name>.summary.\*) est celui du chat.
     - ``2048``
   * - api.summary.rate.limit.per.user.per.minute
     - Nombre maximal de requêtes de résumé IA par minute pour chaque utilisateur (pour chaque IP client dans le cas d'un invité). 0 ou moins désactive la limite.
     - ``30``
+  * - api.summary.stream.keepalive.interval.ms
+    - Intervalle entre les pings keep-alive SSE de POST /api/v2/search/summary, comme api.chat.stream.keepalive.interval.ms pour le chat. Définir <=0 pour désactiver. Unité : millisecondes.
+    - ``15000``
   * - index.export.path
     - Répertoire dans lequel la tâche d'export de l'index écrit ses fichiers.
     - ``/var/lib/fess/export``

@@ -274,6 +274,8 @@ Verfügbare Prompttypen:
      - Prompt zur Antwortgenerierung
    * - ``summary``
      - Prompt zur Zusammenfassungsgenerierung
+   * - ``searchsummary``
+     - KI-Zusammenfassung (siehe :ref:`rag-summary`)
    * - ``faq``
      - Prompt zur FAQ-Generierung
    * - ``direct``
@@ -330,6 +332,10 @@ Standardwerte für jeden Prompttyp. Die Temperatureinstellung wird bei Reasoning
      - 0.3
      - 2048
      - Zusammenfassungsgenerierung
+   * - ``searchsummary``
+     - 0.3
+     - 2048
+     - KI-Zusammenfassung
    * - ``queryregeneration``
      - 0.3
      - 256
@@ -481,7 +487,7 @@ Hinweise:
 - ``FESS_PLUGINS=fess-llm-openai:15.11.0`` lässt das ``run.sh`` des Containers das Plugin automatisch herunterladen und in ``app/WEB-INF/plugin/`` installieren
 - ``-Dfess.config.rag.chat.enabled=true`` aktiviert den KI-Suchmodus
 - Die Umgebungsvariable ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` setzt den API-Schlüssel, ``-Dfess.config.rag.llm.openai.model=...`` wählt das Modell
-- ``-Dfess.system.rag.llm.name=openai`` wirkt nur als initialer Default, bevor ein Wert in OpenSearch persistiert wurde. Nach dem Start kann der Wert auch unter Administration > System > Allgemein (Abschnitt „KI-Suche“) geändert werden
+- ``-Dfess.system.rag.llm.name=openai`` wirkt nur als initialer Default, bevor ein Wert in OpenSearch persistiert wurde. Nach dem Start kann der Wert auch unter Administration > System > Allgemein (Abschnitt „LLM“) geändert werden
 
 Bei Internetzugang über einen Proxy geben Sie die ``http.proxy.*``-Einstellungen von |Fess| über ``FESS_JAVA_OPTS`` an (siehe Abschnitt „HTTP-Proxy verwenden“ weiter unten).
 

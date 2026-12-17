@@ -696,16 +696,27 @@ GCSのGoogle CloudプロジェクトIDを指定します。
 
 GCS用のサービスアカウント認証情報JSONファイルのパスを指定します。
 
-AI検索
-------
+LLM
+---
 
-``rag.chat.enabled`` が ``true`` で、LLMプラグインがインストールされている場合にのみ表示されます。
-AI検索モードについては :doc:`../config/rag-chat` を参照してください。
+``rag.chat.enabled`` または ``rag.summary.enabled`` が ``true`` で、LLMプラグインがインストールされている場合にのみ表示されます。
+ここで選択した LLM は、AI検索モードと AI要約（ :ref:`rag-summary` を参照）で使われます。
 
 LLMプロバイダー
 :::::::::::::::
 
 使用するLLMプロバイダーを選択します（ ``rag.llm.name`` ）。
+
+ログレベル
+::::::::::
+
+LLM関連パッケージのログレベルを選択します（OFF、ERROR、WARN、INFO、DEBUG、TRACE）。
+
+AI検索
+------
+
+``rag.chat.enabled`` が ``true`` で、LLMプラグインがインストールされている場合にのみ表示されます。
+AI検索モードについては :doc:`../config/rag-chat` を参照してください。
 
 チャット権限
 ::::::::::::
@@ -718,11 +729,6 @@ LLMプロバイダー
 
 チャットが文書を取得できるラベル値をカンマ区切りで指定します。
 空の場合はユーザーが閲覧できるすべての文書を対象にします。
-
-ログレベル
-::::::::::
-
-LLM関連パッケージのログレベルを選択します（OFF、ERROR、WARN、INFO、DEBUG、TRACE）。
 
 例
 ==
