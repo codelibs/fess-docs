@@ -67,6 +67,64 @@
 启用后，重建时将加载默认数据。现有文档不会被覆盖。
 
 
+重建失败时
+::::::::::
+
+重建时，先将原索引复制到名为 ``<索引名>.backup.<日期时间>`` 的索引，然后重新创建原索引，再将文档写回。如果写回的文档数不一致，或者无法重新创建索引，备份不会被删除，并且 ``fess.log`` 中会输出如下消息。当日志像这样输出了备份名称（``Keeping backup:``）时，请执行以下步骤。
+
+.. code-block:: text
+
+    [Rebuild] Failed to restore fess_user.user: expected=4, actual=1. Keeping backup: fess_user.user.backup.20261217182017543. Recover the documents from it before rebuilding again.
+    [Rebuild] Failed to recreate index: fess_user.user. Keeping backup: fess_user.user.backup.20261217182244555
+    [Rebuild] Document count mismatch after rebuild: expected=10, actual=12 for fess_log.search_log. Keeping backup: fess_log.search_log.backup.20261217182244555
+
+.. warning::
+
+   恢复完成之前，请不要再次执行重建。缺少文档的索引会成为重建的数据来源，即使重建成功，缺失的文档也不会恢复。如果已经再次执行过，同一索引有多个备份，请使用第一次失败时的备份和日志消息。
+
+   如果日志为 ``Failed to recreate index`` ，并且列表中没有 ``fess_user.user`` 或其创建时间晚于备份，或者在步骤 3 中要重新创建 ``fess_user.user`` ，请在写回文档之前阻止外部访问。该索引可能在 Fess 启动时，或者即使不重新启动也由 Fess 执行的作业以默认数据创建，使 ``admin`` 用户可以用初始密码登录。
+
+如果用户信息未能写回，可能无法登录管理页面，因此以下步骤直接访问 OpenSearch 进行操作。请将 ``http://localhost:9200`` 替换为实际的连接地址；如果需要认证，请指定 curl 的 ``-u`` 等选项。索引名和备份名请使用日志中输出的名称。
+
+1. 确认各索引的文档数和创建时间。
+
+   .. code-block:: bash
+
+       curl "http://localhost:9200/_cat/indices/fess_config.*,fess_user.*,fess_log.*?v&h=index,docs.count,creation.date.string&s=index"
+
+2. 在列表中比较索引与其备份的创建时间和文档数。符合以下任一情况时，索引中已经有全部文档。请不要执行步骤 3 和 4，直接进入步骤 5。
+
+   - 日志为 ``Failed to recreate index`` ，并且索引的创建时间早于备份。这是没有被删除的原索引。
+   - 日志为 ``Document count mismatch`` ，并且列表中有该索引。写回已经完成。
+
+   如果两种情况都不符合，请进入步骤 3。
+
+3. 如果列表中没有该索引，请重新启动 Fess。启动时会以正确的映射和默认数据创建索引。如果索引存在，请检查其映射。
+
+   .. code-block:: bash
+
+       curl "http://localhost:9200/fess_user.user/_mapping?pretty"
+
+   如果映射为空，或者备份中为 ``keyword`` 的字段变成了 ``text`` ，请停止 Fess，删除该索引后重新启动。
+
+   请不要在索引不存在时执行步骤 4。否则映射会被自动生成，Fess 将无法正常工作。
+
+4. 从备份写回文档，并确认响应中的 ``failures`` 为空。
+
+   .. code-block:: bash
+
+       curl -X POST "http://localhost:9200/_reindex?wait_for_completion=true&refresh=true" \
+         -H "Content-Type: application/json" \
+         -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
+
+   ID 相同的文档会被备份的内容覆盖，重建之后删除的文档会恢复出来。备份中没有的默认数据（例如您已删除的 ``admin`` 用户）在写回后仍会保留。请根据需要重新调整。
+
+5. 确认文档数、登录和设置内容没有问题后，删除备份。
+
+   .. code-block:: bash
+
+       curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
+
 重新加载文档索引
 --------------------------
 

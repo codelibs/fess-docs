@@ -67,6 +67,64 @@ OpenSearchの最大レプリカ数(index.auto_expand_replicas)を指定するこ
 有効にすることで、再構築時にデフォルトデータを読み込むことができます。既存のドキュメントは上書きされません。
 
 
+再構築に失敗した場合
+::::::::::::::::::::
+
+再構築では、元のインデックスを ``<インデックス名>.backup.<日時>`` という名前のインデックスにコピーしてから作り直し、そこから書き戻します。書き戻したドキュメントの件数が一致しなかった場合や、インデックスを作り直せなかった場合は、バックアップは削除されずに残り、 ``fess.log`` に次のようなメッセージが出力されます。以下の手順は、このようにログにバックアップ名（ ``Keeping backup:`` ）が出力された場合に行います。
+
+.. code-block:: text
+
+    [Rebuild] Failed to restore fess_user.user: expected=4, actual=1. Keeping backup: fess_user.user.backup.20261217182017543. Recover the documents from it before rebuilding again.
+    [Rebuild] Failed to recreate index: fess_user.user. Keeping backup: fess_user.user.backup.20261217182244555
+    [Rebuild] Document count mismatch after rebuild: expected=10, actual=12 for fess_log.search_log. Keeping backup: fess_log.search_log.backup.20261217182244555
+
+.. warning::
+
+   復旧が終わるまで、再構築をもう一度実行しないでください。ドキュメントが欠けたインデックスが再構築の元になるため、再構築が成功しても欠けたドキュメントは戻りません。すでに再実行して、同じインデックスのバックアップが複数ある場合は、最初に失敗したときのバックアップとログのメッセージを使います。
+
+   ログが ``Failed to recreate index`` で ``fess_user.user`` が一覧に無いか、バックアップより後に作成されている場合や、手順 3 で ``fess_user.user`` を作り直す場合は、書き戻すまで外部からのアクセスを止めてください。 Fess の起動時や、再起動しなくても Fess が実行するジョブによって初期データ付きで作成され、 ``admin`` ユーザーが初期パスワードでログインできる状態になることがあります。
+
+ユーザー情報を書き戻せなかった場合は管理画面にログインできないことがあるため、以下は OpenSearch に直接アクセスして行います。 ``http://localhost:9200`` は実際の接続先に置き換え、認証が必要な場合は curl の ``-u`` オプションなどを指定してください。インデックス名とバックアップ名には、ログに出力された名前を使います。
+
+1. インデックスの件数と作成日時を確認します。
+
+   .. code-block:: bash
+
+       curl "http://localhost:9200/_cat/indices/fess_config.*,fess_user.*,fess_log.*?v&h=index,docs.count,creation.date.string&s=index"
+
+2. 一覧で、インデックスとそのバックアップの作成日時や件数を比べます。次のどちらかに当てはまる場合、ドキュメントはインデックスに揃っています。手順 3 と 4 は行わずに、手順 5 に進みます。
+
+   - ログが ``Failed to recreate index`` で、インデックスの作成日時がバックアップより前である。元のインデックスが削除されずに残っています。
+   - ログが ``Document count mismatch`` で、インデックスが一覧にある。書き戻しは完了しています。
+
+   どちらにも当てはまらない場合は、手順 3 に進みます。
+
+3. インデックスが一覧に無い場合は、Fess を再起動します。起動時に、インデックスが正しいマッピングと初期データ付きで作成されます。インデックスがある場合は、マッピングを確認します。
+
+   .. code-block:: bash
+
+       curl "http://localhost:9200/fess_user.user/_mapping?pretty"
+
+   マッピングが空の場合や、バックアップで ``keyword`` の項目が ``text`` になっている場合は、Fess を停止してそのインデックスを削除してから、起動し直します。
+
+   インデックスが無い状態で手順 4 を実行しないでください。マッピングが自動的に作られ、Fess が正しく動作しなくなります。
+
+4. バックアップから書き戻します。レスポンスの ``failures`` が空であることを確認します。
+
+   .. code-block:: bash
+
+       curl -X POST "http://localhost:9200/_reindex?wait_for_completion=true&refresh=true" \
+         -H "Content-Type: application/json" \
+         -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
+
+   同じ ID のドキュメントはバックアップの内容で上書きされ、再構築の後に削除したドキュメントは元に戻ります。初期データのうちバックアップに無いもの（削除していた ``admin`` ユーザーなど）は、書き戻した後も残ります。いずれも必要に応じて設定し直してください。
+
+5. 件数を確認し、ログインや設定の内容に問題がなければ、バックアップを削除します。
+
+   .. code-block:: bash
+
+       curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
+
 ドキュメントインデックスのリロード
 ----------------------------------
 
