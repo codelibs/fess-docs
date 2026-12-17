@@ -708,7 +708,7 @@ Actualizar |Fess| no actualiza un tema que haya instalado, por ejemplo uno de `f
 Un catálogo de plugins no puede apuntar a archivos locales
 ----------------------------------------------------------
 
-En un catálogo de plugins YAML (una entrada de ``plugin.repositories`` que termina en ``.yaml``), la ``url`` de cada artefacto debe empezar por ``http://`` o ``https://``. Hasta 15.10, cualquier otro valor se leía como la ruta de un archivo del servidor de |Fess|, por lo que un catálogo podía instalar un JAR desde una ruta local. 15.11 rechaza una URL así, pero la pantalla de plugins y ``POST /api/admin/plugin`` siguen indicando que ha ido bien; la única señal es una advertencia ``Failed to install`` en ``fess.log``. ``bin/fess-setup`` no usa estos catálogos, y ``--repository`` con una URL ``file:`` funciona como antes.
+En un catálogo de plugins YAML (una entrada de ``plugin.repositories`` que termina en ``.yaml``), la ``url`` de cada artefacto debe empezar por ``http://`` o ``https://``. Hasta 15.10, cualquier otro valor se leía como la ruta de un archivo del servidor de |Fess|. 15.11 rechaza una URL así, pero la pantalla de plugins y ``POST /api/admin/plugin`` siguen indicando que ha ido bien; la única señal es una advertencia ``Failed to install`` en ``fess.log``. ``bin/fess-setup`` no usa estos catálogos, y ``--repository`` con una URL ``file:`` funciona como antes.
 
 Publique los archivos JAR por HTTP o HTTPS, o suba un archivo JAR en «Archivo Jar» de la pestaña «Local» de la página de instalación de plugins, que funciona como antes (elimine la versión anterior del plugin en la lista de plugins instalados).
 
