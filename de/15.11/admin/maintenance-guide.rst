@@ -77,9 +77,9 @@ Bei der Neuerstellung wird der ursprüngliche Index in einen Index namens ``<Ind
 
 .. warning::
 
-   Führen Sie die Neuerstellung erst wieder aus, nachdem Sie die Wiederherstellung abgeschlossen haben. Sonst dient der unvollständige Index als Quelle, und die fehlenden Dokumente kommen auch dann nicht zurück, wenn die Neuerstellung erfolgreich ist.
+   Führen Sie die Neuerstellung erst wieder aus, nachdem Sie die Wiederherstellung abgeschlossen haben. Sonst dient der unvollständige Index als Quelle, und die fehlenden Dokumente kommen auch dann nicht zurück, wenn die Neuerstellung erfolgreich ist. Haben Sie sie bereits erneut ausgeführt und gibt es mehrere Sicherungen eines Index, verwenden Sie die Sicherung und die Protokollmeldung des ersten fehlgeschlagenen Laufs.
 
-   Lautet die Meldung ``Failed to recreate index`` und fehlt ``fess_user.user`` in der Liste oder wurde er nach der Sicherung erstellt, sperren Sie den externen Zugriff, bis die Dokumente zurückkopiert sind. Auch ohne Neustart kann ein von Fess ausgeführter Job den Index mit den Standarddaten anlegen, sodass sich der Benutzer ``admin`` mit dem Initialpasswort anmelden kann.
+   Sperren Sie den externen Zugriff, bis die Dokumente zurückkopiert sind, wenn die Meldung ``Failed to recreate index`` lautet und ``fess_user.user`` in der Liste fehlt oder nach der Sicherung erstellt wurde, oder wenn Sie ``fess_user.user`` in Schritt 3 neu anlegen. Er kann beim Start von Fess oder auch ohne Neustart durch einen von Fess ausgeführten Job mit den Standarddaten angelegt werden, sodass sich der Benutzer ``admin`` mit dem Initialpasswort anmelden kann.
 
 Wenn die Benutzerdaten nicht wiederhergestellt werden konnten, ist eine Anmeldung an der Administrationsoberfläche unter Umständen nicht möglich. Die folgenden Schritte greifen daher direkt auf OpenSearch zu. Ersetzen Sie ``http://localhost:9200`` durch Ihren Endpunkt und geben Sie bei Bedarf Optionen zur Authentifizierung an, etwa ``-u`` von curl. Verwenden Sie die Index- und Sicherungsnamen aus dem Protokoll.
 
@@ -92,7 +92,7 @@ Wenn die Benutzerdaten nicht wiederhergestellt werden konnten, ist eine Anmeldun
 2. Vergleichen Sie in der Liste Erstellungsdatum und Dokumentanzahl des Index mit denen seiner Sicherung. In den beiden folgenden Fällen enthält der Index die Dokumente bereits. Überspringen Sie die Schritte 3 und 4 und fahren Sie mit Schritt 5 fort.
 
    - Die Meldung lautet ``Failed to recreate index``, und der Index wurde vor der Sicherung erstellt. Es ist der ursprüngliche Index, der nicht gelöscht wurde.
-   - Die Meldung lautet ``Document count mismatch``, und der Index enthält mindestens so viele Dokumente wie die Sicherung.
+   - Die Meldung lautet ``Document count mismatch``, und der Index steht in der Liste. Die Dokumente sind wiederhergestellt.
 
    Trifft keiner der Fälle zu, fahren Sie mit Schritt 3 fort.
 
@@ -114,7 +114,7 @@ Wenn die Benutzerdaten nicht wiederhergestellt werden konnten, ist eine Anmeldun
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   Dokumente mit derselben ID werden durch die der Sicherung überschrieben, und nach der Neuerstellung gelöschte Dokumente sind wieder vorhanden. Nur wenn die Meldung ``Failed to restore`` lautet und Fess seit der Neuerstellung nicht neu gestartet wurde (auch nicht in Schritt 3), können Sie ``"op_type":"create"`` in ``dest`` und ``"conflicts":"proceed"`` in der Anfrage ergänzen: Dann werden nur fehlende Dokumente kopiert, und nach der Neuerstellung vorgenommene Änderungen bleiben erhalten. In allen anderen Fällen blieben damit die Standarddaten erhalten, statt die Sicherung zu kopieren. Standarddaten, die nicht in der Sicherung enthalten sind, etwa ein von Ihnen gelöschter Benutzer ``admin``, bleiben nach dem Kopieren erhalten. Löschen Sie sie bei Bedarf.
+   Dokumente mit derselben ID werden durch die der Sicherung überschrieben, und nach der Neuerstellung gelöschte Dokumente sind wieder vorhanden. Standarddaten, die nicht in der Sicherung enthalten sind, etwa ein von Ihnen gelöschter Benutzer ``admin``, bleiben nach dem Kopieren erhalten. Passen Sie dies bei Bedarf an.
 
 5. Prüfen Sie die Anzahl der Dokumente, die Anmeldung und Ihre Einstellungen und löschen Sie anschließend die Sicherung.
 

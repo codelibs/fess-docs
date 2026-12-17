@@ -77,9 +77,9 @@ La reconstrucción copia el índice original en un índice llamado ``<nombre del
 
 .. warning::
 
-   No vuelva a ejecutar la reconstrucción hasta que haya terminado la recuperación. El índice incompleto sería el origen de la nueva reconstrucción, por lo que los documentos que faltan no volverían aunque esta tuviera éxito.
+   No vuelva a ejecutar la reconstrucción hasta que haya terminado la recuperación. El índice incompleto sería el origen de la nueva reconstrucción, por lo que los documentos que faltan no volverían aunque esta tuviera éxito. Si ya la ha vuelto a ejecutar y hay varias copias de seguridad de un mismo índice, utilice la copia y el mensaje del registro de la primera ejecución fallida.
 
-   Si el registro indica ``Failed to recreate index`` y ``fess_user.user`` no aparece en la lista, o se creó después que la copia de seguridad, bloquee el acceso externo hasta que se copien los documentos. Incluso sin reiniciar, una tarea ejecutada por Fess puede crear el índice con los datos predeterminados, de modo que el usuario ``admin`` puede iniciar sesión con la contraseña inicial.
+   Bloquee el acceso externo hasta que se copien los documentos si el registro indica ``Failed to recreate index`` y ``fess_user.user`` no aparece en la lista o se creó después que la copia de seguridad, o si vuelve a crear ``fess_user.user`` en el paso 3. Puede crearse con los datos predeterminados al arrancar Fess, o sin reiniciar mediante una tarea ejecutada por Fess, de modo que el usuario ``admin`` puede iniciar sesión con la contraseña inicial.
 
 Si no se pudo restaurar la información de los usuarios, es posible que no pueda iniciar sesión en la pantalla de administración, por lo que los pasos siguientes acceden directamente a OpenSearch. Sustituya ``http://localhost:9200`` por su punto de conexión y, si se requiere autenticación, añada opciones como ``-u`` de curl. Utilice los nombres de índice y de copia de seguridad que aparecen en el registro.
 
@@ -92,7 +92,7 @@ Si no se pudo restaurar la información de los usuarios, es posible que no pueda
 2. En la lista, compare la fecha de creación y el número de documentos del índice con los de su copia de seguridad. En cualquiera de los dos casos siguientes, el índice ya tiene los documentos. Omita los pasos 3 y 4 y vaya al paso 5.
 
    - El registro indica ``Failed to recreate index`` y el índice se creó antes que la copia de seguridad. Es el índice original, que no llegó a eliminarse.
-   - El registro indica ``Document count mismatch`` y el índice tiene al menos tantos documentos como la copia de seguridad.
+   - El registro indica ``Document count mismatch`` y el índice aparece en la lista. Los documentos ya están restaurados.
 
    Si no se cumple ninguno, vaya al paso 3.
 
@@ -114,7 +114,7 @@ Si no se pudo restaurar la información de los usuarios, es posible que no pueda
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   Los documentos con el mismo ID se sobrescriben con los de la copia de seguridad, y los documentos eliminados después de la reconstrucción vuelven a aparecer. Solo si el registro indica ``Failed to restore`` y Fess no se ha reiniciado desde la reconstrucción (tampoco en el paso 3), puede añadir ``"op_type":"create"`` en ``dest`` y ``"conflicts":"proceed"`` en la solicitud: así solo se copian los documentos que faltan y se conservan los cambios hechos después de la reconstrucción. En cualquier otro caso, se conservarían los datos predeterminados en lugar de copiar la copia de seguridad. Los datos predeterminados que no están en la copia de seguridad, como un usuario ``admin`` que usted hubiera eliminado, permanecen después de la copia. Elimínelos si es necesario.
+   Los documentos con el mismo ID se sobrescriben con los de la copia de seguridad, y los documentos eliminados después de la reconstrucción vuelven a aparecer. Los datos predeterminados que no están en la copia de seguridad, como un usuario ``admin`` que usted hubiera eliminado, permanecen después de la copia. Ajústelos si es necesario.
 
 5. Compruebe el número de documentos, el inicio de sesión y su configuración, y después elimine la copia de seguridad.
 
