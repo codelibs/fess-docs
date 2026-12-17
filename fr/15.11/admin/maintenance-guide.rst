@@ -64,6 +64,66 @@ Charger les données par défaut
 
 En l'activant, les données par défaut seront chargées lors de la reconstruction. Les documents existants ne seront pas écrasés.
 
+En cas d'échec de la reconstruction
+:::::::::::::::::::::::::::::::::::
+
+La reconstruction copie l'index d'origine dans un index nommé ``<nom de l'index>.backup.<horodatage>``, recrée l'index d'origine, puis y recopie les documents. Si le nombre de documents restaurés ne correspond pas, ou si l'index ne peut pas être recréé, la sauvegarde n'est pas supprimée et ``fess.log`` contient un message tel que les suivants. Suivez ces étapes lorsque le journal indique ainsi une sauvegarde (``Keeping backup:``).
+
+.. code-block:: text
+
+    [Rebuild] Failed to restore fess_user.user: expected=4, actual=1. Keeping backup: fess_user.user.backup.20261217182017543. Recover the documents from it before rebuilding again.
+    [Rebuild] Failed to recreate index: fess_user.user. Keeping backup: fess_user.user.backup.20261217182244555
+    [Rebuild] Document count mismatch after rebuild: expected=10, actual=12 for fess_log.search_log. Keeping backup: fess_log.search_log.backup.20261217182244555
+
+.. warning::
+
+   Ne relancez pas la reconstruction avant d'avoir terminé la récupération. L'index incomplet servirait de source à la nouvelle reconstruction : les documents manquants ne reviendraient pas, même si celle-ci réussit.
+
+Si les informations des utilisateurs n'ont pas pu être restaurées, il se peut que vous ne puissiez pas vous connecter à l'écran d'administration. Les étapes suivantes accèdent donc directement à OpenSearch. Remplacez ``http://localhost:9200`` par votre point d'accès et, si une authentification est requise, ajoutez des options telles que ``-u`` de curl. Utilisez les noms d'index et de sauvegarde indiqués dans le journal.
+
+1. Vérifiez les index et leur nombre de documents.
+
+   .. code-block:: bash
+
+       curl "http://localhost:9200/_cat/indices/fess_config.*,fess_user.*,fess_log.*?v&h=index,docs.count&s=index"
+
+2. Si l'index n'apparaît pas dans la liste, redémarrez Fess. L'index est créé au démarrage avec les bons mappings et les données par défaut. Si l'index existe, vérifiez ses mappings.
+
+   .. code-block:: bash
+
+       curl "http://localhost:9200/fess_user.user/_mapping?pretty"
+
+   Si les mappings sont vides, ou si un champ de type ``keyword`` dans la sauvegarde est de type ``text``, arrêtez Fess, supprimez cet index, puis redémarrez Fess.
+
+   N'exécutez pas l'étape 4 tant que l'index n'existe pas. Les mappings seraient générés automatiquement et Fess ne fonctionnerait pas correctement.
+
+3. Dans les deux cas suivants, l'index contient déjà les documents. Passez à l'étape 5 sans les copier.
+
+   - Le journal indique ``Document count mismatch`` et l'index contient au moins autant de documents que la sauvegarde.
+   - Le journal indique ``Failed to recreate index``, Fess n'a pas été redémarré depuis la reconstruction (y compris à l'étape 2) et l'index contient au moins autant de documents que la sauvegarde. Dans ce cas, l'index d'origine n'a pas été supprimé.
+
+   Si le journal indique ``Failed to restore``, passez à l'étape 4 quel que soit le nombre de documents.
+
+4. Recopiez les documents depuis la sauvegarde, et vérifiez que ``failures`` est vide dans la réponse.
+
+   .. code-block:: bash
+
+       curl -X POST "http://localhost:9200/_reindex?wait_for_completion=true&refresh=true" \
+         -H "Content-Type: application/json" \
+         -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
+
+   Les documents ayant le même ID sont remplacés par ceux de la sauvegarde. Pour conserver les modifications effectuées après la reconstruction, ajoutez ``"op_type":"create"`` dans ``dest`` et ``"conflicts":"proceed"`` dans la requête : seuls les documents manquants sont alors copiés. Les données par défaut créées par un redémarrage sont elles aussi conservées ; n'utilisez donc pas ces paramètres si vous avez redémarré à l'étape 2.
+
+5. Vérifiez le nombre de documents, la connexion et vos paramètres, puis supprimez la sauvegarde.
+
+   .. code-block:: bash
+
+       curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
+
+.. note::
+
+   Après le redémarrage de l'étape 2 et jusqu'à la recopie des documents, l'utilisateur ``admin`` peut se connecter avec le mot de passe initial. Recopiez-les immédiatement, ou bloquez l'accès externe entre-temps. Les données par défaut créées par le redémarrage et absentes de la sauvegarde, par exemple un utilisateur ``admin`` que vous aviez supprimé, restent après la copie. Supprimez-les si nécessaire.
+
 Recharger l'index des documents
 -------------------------------
 

@@ -64,6 +64,66 @@ Standarddaten laden
 
 Durch Aktivierung werden bei der Neuerstellung Standarddaten geladen. Vorhandene Dokumente werden nicht überschrieben.
 
+Wenn die Neuerstellung fehlschlägt
+::::::::::::::::::::::::::::::::::
+
+Bei der Neuerstellung wird der ursprüngliche Index in einen Index namens ``<Indexname>.backup.<Zeitstempel>`` kopiert, neu angelegt und anschließend aus dieser Kopie wiederhergestellt. Stimmt die Anzahl der wiederhergestellten Dokumente nicht überein oder kann der Index nicht neu angelegt werden, wird die Sicherung nicht gelöscht, und ``fess.log`` enthält eine Meldung wie die folgende. Führen Sie die folgenden Schritte aus, wenn das Protokoll auf diese Weise eine Sicherung nennt (``Keeping backup:``).
+
+.. code-block:: text
+
+    [Rebuild] Failed to restore fess_user.user: expected=4, actual=1. Keeping backup: fess_user.user.backup.20261217182017543. Recover the documents from it before rebuilding again.
+    [Rebuild] Failed to recreate index: fess_user.user. Keeping backup: fess_user.user.backup.20261217182244555
+    [Rebuild] Document count mismatch after rebuild: expected=10, actual=12 for fess_log.search_log. Keeping backup: fess_log.search_log.backup.20261217182244555
+
+.. warning::
+
+   Führen Sie die Neuerstellung erst wieder aus, nachdem Sie die Wiederherstellung abgeschlossen haben. Sonst dient der unvollständige Index als Quelle, und die fehlenden Dokumente kommen auch dann nicht zurück, wenn die Neuerstellung erfolgreich ist.
+
+Wenn die Benutzerdaten nicht wiederhergestellt werden konnten, ist eine Anmeldung an der Administrationsoberfläche unter Umständen nicht möglich. Die folgenden Schritte greifen daher direkt auf OpenSearch zu. Ersetzen Sie ``http://localhost:9200`` durch Ihren Endpunkt und geben Sie bei Bedarf Optionen zur Authentifizierung an, etwa ``-u`` von curl. Verwenden Sie die Index- und Sicherungsnamen aus dem Protokoll.
+
+1. Prüfen Sie die Indizes und die Anzahl ihrer Dokumente.
+
+   .. code-block:: bash
+
+       curl "http://localhost:9200/_cat/indices/fess_config.*,fess_user.*,fess_log.*?v&h=index,docs.count&s=index"
+
+2. Fehlt der Index in der Liste, starten Sie Fess neu. Beim Start wird der Index mit den richtigen Mappings und den Standarddaten angelegt. Ist der Index vorhanden, prüfen Sie seine Mappings.
+
+   .. code-block:: bash
+
+       curl "http://localhost:9200/fess_user.user/_mapping?pretty"
+
+   Sind die Mappings leer oder ist ein Feld, das in der Sicherung ``keyword`` ist, als ``text`` angelegt, stoppen Sie Fess, löschen Sie diesen Index und starten Sie Fess erneut.
+
+   Führen Sie Schritt 4 nicht aus, solange der Index nicht vorhanden ist. Die Mappings würden automatisch erzeugt, und Fess würde nicht korrekt funktionieren.
+
+3. In den beiden folgenden Fällen enthält der Index die Dokumente bereits. Fahren Sie ohne Kopieren mit Schritt 5 fort.
+
+   - Die Meldung lautet ``Document count mismatch``, und der Index enthält mindestens so viele Dokumente wie die Sicherung.
+   - Die Meldung lautet ``Failed to recreate index``, Fess wurde seit der Neuerstellung nicht neu gestartet (auch nicht in Schritt 2), und der Index enthält mindestens so viele Dokumente wie die Sicherung. In diesem Fall wurde der ursprüngliche Index nicht gelöscht.
+
+   Lautet die Meldung ``Failed to restore``, fahren Sie unabhängig von der Anzahl mit Schritt 4 fort.
+
+4. Kopieren Sie die Dokumente aus der Sicherung zurück und prüfen Sie, dass ``failures`` in der Antwort leer ist.
+
+   .. code-block:: bash
+
+       curl -X POST "http://localhost:9200/_reindex?wait_for_completion=true&refresh=true" \
+         -H "Content-Type: application/json" \
+         -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
+
+   Dokumente mit derselben ID werden durch die der Sicherung überschrieben. Um nach der Neuerstellung vorgenommene Änderungen zu behalten, ergänzen Sie ``"op_type":"create"`` in ``dest`` und ``"conflicts":"proceed"`` in der Anfrage; dann werden nur fehlende Dokumente kopiert. Dabei bleiben auch die beim Neustart angelegten Standarddaten erhalten. Verwenden Sie diese Angaben deshalb nicht, wenn Sie in Schritt 2 neu gestartet haben.
+
+5. Prüfen Sie die Anzahl der Dokumente, die Anmeldung und Ihre Einstellungen und löschen Sie anschließend die Sicherung.
+
+   .. code-block:: bash
+
+       curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
+
+.. note::
+
+   Nach dem Neustart in Schritt 2 kann sich der Benutzer ``admin`` mit dem Initialpasswort anmelden, bis die Dokumente zurückkopiert sind. Kopieren Sie sie sofort zurück oder sperren Sie in der Zwischenzeit den externen Zugriff. Beim Neustart angelegte Standarddaten, die nicht in der Sicherung enthalten sind, etwa ein von Ihnen gelöschter Benutzer ``admin``, bleiben nach dem Kopieren erhalten. Löschen Sie sie bei Bedarf.
+
 Dokumentenindex neu laden
 -------------------------
 

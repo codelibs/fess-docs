@@ -67,6 +67,66 @@ OpenSearchの最大レプリカ数(index.auto_expand_replicas)を指定するこ
 有効にすることで、再構築時にデフォルトデータを読み込むことができます。既存のドキュメントは上書きされません。
 
 
+再構築に失敗した場合
+::::::::::::::::::::
+
+再構築では、元のインデックスを ``<インデックス名>.backup.<日時>`` という名前のインデックスにコピーしてから作り直し、そこから書き戻します。書き戻したドキュメントの件数が一致しなかった場合や、インデックスを作り直せなかった場合は、バックアップは削除されずに残り、 ``fess.log`` に次のようなメッセージが出力されます。以下の手順は、このようにログにバックアップ名（ ``Keeping backup:`` ）が出力された場合に行います。
+
+.. code-block:: text
+
+    [Rebuild] Failed to restore fess_user.user: expected=4, actual=1. Keeping backup: fess_user.user.backup.20261217182017543. Recover the documents from it before rebuilding again.
+    [Rebuild] Failed to recreate index: fess_user.user. Keeping backup: fess_user.user.backup.20261217182244555
+    [Rebuild] Document count mismatch after rebuild: expected=10, actual=12 for fess_log.search_log. Keeping backup: fess_log.search_log.backup.20261217182244555
+
+.. warning::
+
+   復旧が終わるまで、再構築をもう一度実行しないでください。ドキュメントが欠けたインデックスが再構築の元になるため、再構築が成功しても欠けたドキュメントは戻りません。
+
+ユーザー情報を書き戻せなかった場合は管理画面にログインできないことがあるため、以下は OpenSearch に直接アクセスして行います。 ``http://localhost:9200`` は実際の接続先に置き換え、認証が必要な場合は curl の ``-u`` オプションなどを指定してください。インデックス名とバックアップ名には、ログに出力された名前を使います。
+
+1. インデックスと件数を確認します。
+
+   .. code-block:: bash
+
+       curl "http://localhost:9200/_cat/indices/fess_config.*,fess_user.*,fess_log.*?v&h=index,docs.count&s=index"
+
+2. インデックスが一覧に無い場合は、Fess を再起動します。起動時に、インデックスが正しいマッピングと初期データ付きで作成されます。インデックスがある場合は、マッピングを確認します。
+
+   .. code-block:: bash
+
+       curl "http://localhost:9200/fess_user.user/_mapping?pretty"
+
+   マッピングが空の場合や、バックアップで ``keyword`` の項目が ``text`` になっている場合は、Fess を停止してそのインデックスを削除してから、起動し直します。
+
+   インデックスが無い状態で手順 4 を実行しないでください。マッピングが自動的に作られ、Fess が正しく動作しなくなります。
+
+3. 次のどちらかに当てはまる場合、ドキュメントはインデックスに揃っています。コピーせずに手順 5 に進みます。
+
+   - ログが ``Document count mismatch`` で、インデックスの件数がバックアップ以上である。
+   - ログが ``Failed to recreate index`` で、再構築の後に Fess を一度も再起動しておらず（手順 2 の再起動を含む）、インデックスの件数がバックアップ以上である。この場合は、元のインデックスが削除されずに残っています。
+
+   ログが ``Failed to restore`` の場合は、件数にかかわらず手順 4 に進みます。
+
+4. バックアップから書き戻します。レスポンスの ``failures`` が空であることを確認します。
+
+   .. code-block:: bash
+
+       curl -X POST "http://localhost:9200/_reindex?wait_for_completion=true&refresh=true" \
+         -H "Content-Type: application/json" \
+         -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
+
+   同じ ID のドキュメントは、バックアップの内容で上書きされます。再構築の後に行った変更を残したい場合は、 ``dest`` に ``"op_type":"create"`` を、リクエスト全体に ``"conflicts":"proceed"`` を追加すると、存在しないドキュメントだけがコピーされます。ただし、この場合は再起動で作成された初期データもそのまま残るため、手順 2 で再起動したときは指定しないでください。
+
+5. 件数を確認し、ログインや設定の内容に問題がなければ、バックアップを削除します。
+
+   .. code-block:: bash
+
+       curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
+
+.. note::
+
+   手順 2 で再起動してから書き戻すまでの間は、 ``admin`` ユーザーが初期パスワードでログインできます。すぐに書き戻すか、その間は外部からのアクセスを止めてください。再起動で作成された初期データのうちバックアップに無いもの（削除していた ``admin`` ユーザーなど）は、書き戻した後も残ります。必要に応じて削除してください。
+
 ドキュメントインデックスのリロード
 ----------------------------------
 

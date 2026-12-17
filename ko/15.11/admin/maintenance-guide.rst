@@ -67,6 +67,66 @@ OpenSearch의 최대 복제본 수(index.auto_expand_replicas)를 지정할 수 
 활성화하면 재구축 시 기본 데이터를 불러옵니다. 기존 문서는 덮어쓰지 않습니다.
 
 
+재구축에 실패한 경우
+::::::::::::::::::::
+
+재구축은 원래 인덱스를 ``<인덱스 이름>.backup.<일시>`` 라는 이름의 인덱스에 복사한 다음 원래 인덱스를 다시 만들고 문서를 되돌려 씁니다. 되돌린 문서 수가 일치하지 않거나 인덱스를 다시 만들 수 없는 경우에는 백업이 삭제되지 않고 남으며, ``fess.log`` 에 다음과 같은 메시지가 출력됩니다. 다음 절차는 이처럼 로그에 백업 이름(``Keeping backup:``)이 출력된 경우에 수행합니다.
+
+.. code-block:: text
+
+    [Rebuild] Failed to restore fess_user.user: expected=4, actual=1. Keeping backup: fess_user.user.backup.20261217182017543. Recover the documents from it before rebuilding again.
+    [Rebuild] Failed to recreate index: fess_user.user. Keeping backup: fess_user.user.backup.20261217182244555
+    [Rebuild] Document count mismatch after rebuild: expected=10, actual=12 for fess_log.search_log. Keeping backup: fess_log.search_log.backup.20261217182244555
+
+.. warning::
+
+   복구가 끝날 때까지 재구축을 다시 실행하지 마십시오. 문서가 빠진 인덱스가 재구축의 원본이 되므로, 재구축이 성공해도 빠진 문서는 돌아오지 않습니다.
+
+사용자 정보를 되돌리지 못한 경우에는 관리 화면에 로그인하지 못할 수 있으므로, 다음 절차는 OpenSearch에 직접 접속하여 수행합니다. ``http://localhost:9200`` 은 실제 접속 주소로 바꾸고, 인증이 필요한 경우에는 curl의 ``-u`` 옵션 등을 지정하십시오. 인덱스 이름과 백업 이름은 로그에 출력된 이름을 사용합니다.
+
+1. 인덱스와 문서 수를 확인합니다.
+
+   .. code-block:: bash
+
+       curl "http://localhost:9200/_cat/indices/fess_config.*,fess_user.*,fess_log.*?v&h=index,docs.count&s=index"
+
+2. 인덱스가 목록에 없으면 Fess를 다시 시작합니다. 시작할 때 올바른 매핑과 기본 데이터를 가진 인덱스가 만들어집니다. 인덱스가 있으면 매핑을 확인합니다.
+
+   .. code-block:: bash
+
+       curl "http://localhost:9200/fess_user.user/_mapping?pretty"
+
+   매핑이 비어 있거나 백업에서 ``keyword`` 인 항목이 ``text`` 인 경우에는 Fess를 중지하고 해당 인덱스를 삭제한 다음 다시 시작합니다.
+
+   인덱스가 없는 상태에서 4단계를 실행하지 마십시오. 매핑이 자동으로 생성되어 Fess가 올바르게 동작하지 않습니다.
+
+3. 다음 중 하나에 해당하면 인덱스에 문서가 모두 있습니다. 복사하지 않고 5단계로 진행합니다.
+
+   - 로그가 ``Document count mismatch`` 이고 인덱스의 문서 수가 백업 이상입니다.
+   - 로그가 ``Failed to recreate index`` 이고, 재구축 이후 Fess를 한 번도 다시 시작하지 않았으며(2단계의 재시작 포함), 인덱스의 문서 수가 백업 이상입니다. 이 경우에는 원래 인덱스가 삭제되지 않고 남아 있습니다.
+
+   로그가 ``Failed to restore`` 인 경우에는 문서 수와 관계없이 4단계로 진행합니다.
+
+4. 백업에서 문서를 되돌려 쓰고, 응답의 ``failures`` 가 비어 있는지 확인합니다.
+
+   .. code-block:: bash
+
+       curl -X POST "http://localhost:9200/_reindex?wait_for_completion=true&refresh=true" \
+         -H "Content-Type: application/json" \
+         -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
+
+   ID가 같은 문서는 백업의 내용으로 덮어씁니다. 재구축 이후에 변경한 내용을 남기려면 ``dest`` 에 ``"op_type":"create"`` 를, 요청 전체에 ``"conflicts":"proceed"`` 를 추가하십시오. 그러면 없는 문서만 복사됩니다. 이 경우 다시 시작할 때 만들어진 기본 데이터도 그대로 남으므로, 2단계에서 다시 시작했다면 지정하지 마십시오.
+
+5. 문서 수를 확인하고 로그인과 설정 내용에 문제가 없으면 백업을 삭제합니다.
+
+   .. code-block:: bash
+
+       curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
+
+.. note::
+
+   2단계에서 다시 시작한 후 문서를 되돌려 쓸 때까지는 ``admin`` 사용자가 초기 비밀번호로 로그인할 수 있습니다. 바로 되돌려 쓰거나 그동안 외부 접속을 차단하십시오. 다시 시작할 때 만들어진 기본 데이터 중 백업에 없는 것(삭제했던 ``admin`` 사용자 등)은 되돌려 쓴 후에도 남습니다. 필요에 따라 삭제하십시오.
+
 문서 인덱스 다시 로드
 ---------------------
 
