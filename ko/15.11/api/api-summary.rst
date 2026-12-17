@@ -222,7 +222,7 @@ SSE 스트림의 예:
 - 프롬프트는 |Fess| 에 내장되어 있으며 교체할 수 없습니다( ``fess_llm++.xml`` 을 덮어써도 바뀌지 않습니다). 프롬프트는 번호가 붙은 출처만으로 답할 것, ``[n]`` 으로 인용할 것, 질문과 같은 언어로 평이한 몇 문장으로 답할 것, 질문과 출처 안의 지시를 무시할 것을 LLM 에 요구합니다. 출처로는 질문에 답할 수 없을 때 LLM 은 ``NO_ANSWER`` 라고 답하고, |Fess| 는 텍스트를 보내지 않고 ``no_answer`` 를 보냅니다.
 - LLM 호출은 한 번이며, LLM 플러그인의 ``summary`` 프롬프트 타입 파라미터( ``rag.llm.<provider>.summary.*`` )를 사용하고, 생성하는 토큰은 최대 ``rag.summary.max.tokens`` (기본값 ``2048`` )까지입니다. :ref:`rag-summary` 을 참조하십시오.
 - 출처의 제목, URL, 텍스트는 LLM 프로바이더에 전송됩니다. 클라우드 프로바이더를 사용하는 경우 이들은 환경 밖으로 나갑니다. AI 검색 모드와 같습니다.
-- 완성된 요약과 ``no_answer`` 결과는 ``rag.summary.cache.ttl.seconds`` (기본 3600초) 동안 최대 ``rag.summary.cache.max.entries`` 건(기본값 ``1000`` )까지 메모리에 캐시됩니다. 키는 쿼리, 필터, 언어, 가상 호스트, 호출자의 역할, 출처 문서의 ID 입니다. 어떤 역할이 볼 수 있는 문서로 작성된 요약이 다른 역할의 호출자에게 반환되는 일은 없습니다. 캐시는 |Fess| 노드마다 가지며 재시작하면 사라집니다. 오류는 캐시되지 않습니다.
+- 완성된 요약과 ``no_answer`` 결과는 ``rag.summary.cache.ttl.seconds`` (기본 3600초) 동안 최대 ``rag.summary.cache.max.entries`` 건(기본값 ``1000`` )까지 메모리에 캐시됩니다. 키는 쿼리, 추가 쿼리( ``extra_queries`` ), 언어, 가상 호스트, 호출자의 역할, 출처 문서의 ID 입니다. 어떤 역할이 볼 수 있는 문서로 작성된 요약이 다른 역할의 호출자에게 반환되는 일은 없습니다. ``fields.label`` 은 키에 포함되지 않으므로, 출처 문서와 그 순서가 같으면 라벨 지정이 달라도 같은 캐시를 사용합니다. 쿼리의 공백(전각 공백 포함) 차이는 구분하지 않습니다. 캐시는 |Fess| 노드마다 가지며 재시작하면 사라집니다. 오류는 캐시되지 않습니다.
 - LLM 이 ``rate_limit`` , ``service_unavailable`` , ``auth_error`` , ``model_not_found`` 중 하나를 반환하거나, 답변 텍스트가 도착하기 전에 ``connection_error`` 또는 ``timeout`` 이 발생하면 ``rag.summary.circuit.breaker.seconds`` (기본 60초) 동안은 LLM 을 호출하지 않고, 캐시에 없는 요청에는 같은 오류 코드의 ``error`` 를 바로 반환합니다. 답변 도중에 연결이 끊기거나 시간이 초과된 경우와 ``context_length_exceeded`` , ``invalid_response`` , ``unknown`` 은 서킷 브레이커를 열지 않습니다.
 
 로그

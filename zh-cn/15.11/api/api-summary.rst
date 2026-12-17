@@ -222,7 +222,7 @@ SSE 流示例：
 - 提示词内置于 |Fess| ，无法替换（覆盖 ``fess_llm++.xml`` 也不会改变它）。提示词要求 LLM 只根据带编号的出处回答、以 ``[n]`` 引用出处、用与问题相同的语言以几句平实的句子回答，并忽略问题和出处中的指令。当出处无法回答问题时，LLM 回答 ``NO_ANSWER`` ，|Fess| 不发送文本，而是发送 ``no_answer`` 。
 - 只调用一次 LLM，使用 LLM 插件的 ``summary`` 提示词类型的参数（ ``rag.llm.<provider>.summary.*`` ），生成的令牌数最多为 ``rag.summary.max.tokens`` （默认值 ``2048`` ）。请参阅 :ref:`rag-summary` 。
 - 出处的标题、URL 和文本会发送给 LLM 提供商。使用云端提供商时，这些内容会离开您的环境，这与 AI 搜索模式相同。
-- 已完成的摘要和 ``no_answer`` 结果会在内存中缓存 ``rag.summary.cache.ttl.seconds`` （默认 3600 秒），最多 ``rag.summary.cache.max.entries`` 条（默认值 ``1000`` ）。缓存键由查询、过滤条件、语言、虚拟主机、调用方的角色和出处文档的 ID 组成，因此根据某个角色可见的文档生成的摘要，绝不会返回给具有其他角色的调用方。缓存由每个 |Fess| 节点各自持有，重启后会丢失。错误不会被缓存。
+- 已完成的摘要和 ``no_answer`` 结果会在内存中缓存 ``rag.summary.cache.ttl.seconds`` （默认 3600 秒），最多 ``rag.summary.cache.max.entries`` 条（默认值 ``1000`` ）。缓存键由查询、附加查询（ ``extra_queries`` ）、语言、虚拟主机、调用方的角色和出处文档的 ID 组成，因此根据某个角色可见的文档生成的摘要，绝不会返回给具有其他角色的调用方。``fields.label`` 不包含在缓存键中：只要出处文档及其顺序相同，即使指定的标签不同，也使用同一缓存条目。查询中空白字符（包括全角空格）的差异会被忽略。缓存由每个 |Fess| 节点各自持有，重启后会丢失。错误不会被缓存。
 - 当 LLM 返回 ``rate_limit`` 、 ``service_unavailable`` 、 ``auth_error`` 或 ``model_not_found`` ，或者在回答文本到达之前出现 ``connection_error`` 或 ``timeout`` 时，在 ``rag.summary.circuit.breaker.seconds`` （默认 60 秒）内不再调用 LLM，对未命中缓存的请求立即返回带有相同错误码的 ``error`` 。回答中途连接中断或超时，以及 ``context_length_exceeded`` 、 ``invalid_response`` 和 ``unknown`` 不会触发熔断器。
 
 日志
