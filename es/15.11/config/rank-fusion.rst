@@ -332,9 +332,10 @@ la siguiente manera::
     Número total de resultados = número total del buscador principal + valor de corrección
 
 El valor de corrección es el número de documentos que, estando entre los ``window_size ÷ 2``
-primeros resultados tras la fusión, no estaban entre los ``window_size ÷ 2`` primeros resultados
-del buscador principal. Es decir, el número aumenta en la cantidad de documentos que solo
-encontró la búsqueda semántica.
+primeros resultados tras la fusión, no estaban entre los ``window_size`` primeros resultados
+del buscador principal. Es decir, el número aumenta en la cantidad de documentos que no están
+entre los ``window_size`` primeros resultados del buscador principal y que llegaron a los
+primeros resultados fusionados gracias a la búsqueda semántica.
 Por ello, para una misma consulta el número de resultados puede variar según si la búsqueda
 híbrida está habilitada o no.
 
@@ -470,9 +471,9 @@ búsqueda).
 Sin embargo, los errores de sintaxis de consulta (``InvalidQueryException``) y la superación del
 límite de paginación (``ResultOffsetExceededException``) son excepciones a esta regla: estos se
 devuelven como errores tal cual. Además, en las páginas profundas en las que no se realiza la
-fusión (donde ``posición de inicio × 2`` es mayor o igual que ``rank.fusion.window_size``), una
-excepción producida en el buscador principal se devuelve tal cual como error de la solicitud de
-búsqueda.
+fusión (donde ``start`` es mayor o igual que ``rank.fusion.window_size`` más el ``offset`` de la
+solicitud), una excepción producida en el buscador principal se devuelve tal cual como error de
+la solicitud de búsqueda.
 
 El buscador semántico devuelve resultados vacíos cuando no puede conectarse al proveedor de
 embeddings o cuando falla el procesamiento de los embeddings (y, cuando la fusión la realiza
@@ -504,12 +505,15 @@ Los resultados de búsqueda difieren de lo esperado
    más detalles sobre las condiciones de omisión.
 3. Verificar los resultados de cada tipo de búsqueda individualmente
 4. Ajustar el valor de ``rank.fusion.rank_constant``
-5. En páginas profundas (donde ``posición de inicio × 2`` es mayor o igual que
-   ``rank.fusion.window_size``; de forma predeterminada, a partir del resultado 101), la fusión
-   no se realiza y solo se utiliza el buscador principal. Si desea resultados fusionados en más
-   páginas, aumente ``rank.fusion.window_size``. Cuando la fusión la realiza el motor de
-   búsqueda, este límite no existe: se fusionan todas las páginas, hasta
-   ``rank.fusion.pagination_depth`` resultados (consulte :ref:`rank-fusion-engine`).
+5. Solo los primeros ``rank.fusion.window_size ÷ 2`` resultados se ordenan por la puntuación
+   fusionada. Después de ellos (de forma predeterminada, a partir del resultado 101) siguen los
+   resultados del buscador principal en su propio orden. Además, en las páginas en las que
+   ``start`` es mayor o igual que ``rank.fusion.window_size`` más el ``offset`` de la solicitud
+   (de forma predeterminada y sin ``offset``, a partir del resultado 201), la fusión no se realiza
+   y solo se utiliza el buscador principal. Si desea que la fusión abarque más resultados, aumente
+   ``rank.fusion.window_size``. Cuando la fusión la realiza el motor de búsqueda, estos límites no
+   existen: se fusionan todas las páginas, hasta ``rank.fusion.pagination_depth`` resultados
+   (consulte :ref:`rank-fusion-engine`).
 
 La búsqueda es lenta
 --------------------

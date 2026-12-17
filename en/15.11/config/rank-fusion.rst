@@ -317,8 +317,9 @@ searcher (the ``default`` searcher registered first) as-is; it is adjusted as fo
     total hits = total hits of the main searcher + adjustment
 
 The adjustment is the number of documents among the top ``window_size ÷ 2`` fused results that
-were not among the top ``window_size ÷ 2`` results of the main searcher. In other words, the count
-increases by the number of documents that only semantic search found.
+were not among the top ``window_size`` results of the main searcher. In other words, the count
+increases by the number of documents that are not in the main searcher's top ``window_size``
+results and reached the top of the fused results through semantic search.
 As a result, the same query can report a different hit count depending on whether hybrid search is
 enabled.
 
@@ -447,9 +448,9 @@ response).
 
 Query syntax errors (``InvalidQueryException``) and paging limit violations
 (``ResultOffsetExceededException``) are the exceptions to this rule: they are returned as errors
-as-is. In addition, on deep pages where fusion is not performed (where ``start position × 2`` is
-greater than or equal to ``rank.fusion.window_size``), an exception raised by the main searcher is
-returned as a search request error as-is.
+as-is. In addition, on deep pages where fusion is not performed (where ``start`` is greater than
+or equal to ``rank.fusion.window_size`` plus the ``offset`` of the request), an exception raised by
+the main searcher is returned as a search request error as-is.
 
 The semantic searcher returns empty results when it cannot connect to the embedding provider or
 when embedding processing fails (and, when |Fess| performs the fusion, also when the vector search
@@ -477,12 +478,14 @@ Search Results Differ from Expectations
    :doc:`search-semantic` for details on the skip conditions.
 3. Verify the results of each search type individually
 4. Adjust the ``rank.fusion.rank_constant`` value
-5. On deep pages (where ``start position × 2`` is greater than or equal to
-   ``rank.fusion.window_size``, which by default means from the 101st result onward), fusion is
-   not performed and only the main searcher is used. If you want fused results on more pages,
-   increase ``rank.fusion.window_size``. This boundary does not exist when the search
-   engine performs the fusion: every page is fused, up to ``rank.fusion.pagination_depth``
-   results (see :ref:`rank-fusion-engine`).
+5. Only the top ``rank.fusion.window_size ÷ 2`` results are ordered by the fused score. After
+   them (from the 101st result by default), the results of the main searcher follow in its own
+   order. In addition, on pages where ``start`` is greater than or equal to
+   ``rank.fusion.window_size`` plus the ``offset`` of the request (from the 201st result by default
+   when no ``offset`` is sent), fusion is not performed and only the main searcher is used. If you
+   want fusion to cover more results, increase ``rank.fusion.window_size``. These boundaries do not
+   exist when the search engine performs the fusion: every page is fused, up to
+   ``rank.fusion.pagination_depth`` results (see :ref:`rank-fusion-engine`).
 
 Slow Search
 -----------

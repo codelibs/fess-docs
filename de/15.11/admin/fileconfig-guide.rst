@@ -49,6 +49,8 @@ Pfade
 
 Geben Sie hier an, wo das Crawling beginnen soll (z. B. file:/, smb://, s3://, gcs://). Geben Sie einen Pfad pro Zeile an.
 
+Gecrawlt werden nur die Protokolle aus ``crawler.file.protocols`` (Standard: ``file,smb,smb1,ftp``) und die von Plugins hinzugefügten Protokolle wie ``s3`` und ``gcs``. Das gilt auch für URLs, die während des Crawlings gefunden werden. URLs mit ``http:`` und ``https:`` werden nicht gecrawlt; verwenden Sie für Websites eine Web-Crawl-Konfiguration.
+
 Registerkarte „Ein- und Ausschlüsse“
 ------------------------------------
 

@@ -218,6 +218,8 @@ Supported Protocols
      - Crawling data encoding
      - ``UTF-8``
 
+A web crawl follows only the protocols in ``crawler.web.protocols``, and a file crawl follows only the protocols in ``crawler.file.protocols``; in both cases, protocols added by plugins are included. This applies to the start URLs and paths, and also to the URLs that the crawler finds during a crawl and adds to its queue, such as links in documents, sitemap URLs, and redirect destinations. URLs of other protocols that are found during a crawl are skipped, and this is logged only at the DEBUG level. Data store crawls are not affected.
+
 Configuration Example
 ~~~~~~~~~~~~~~~~~~~~~
 

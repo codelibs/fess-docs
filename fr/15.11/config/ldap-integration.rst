@@ -419,6 +419,8 @@ Les informations d'identification configurées depuis l'interface d'administrati
 sont stockées chiffrées en interne. Veillez à restreindre les droits d'accès
 au fichier de manière appropriée.
 
+Lorsque la gestion LDAP (``ldap.admin.enabled``) crée ou met à jour un utilisateur, ou change un mot de passe, |Fess| écrit le mot de passe dans l'attribut ``userPassword`` sans le hacher. Configurez le hachage et les politiques de mots de passe sur le serveur d'annuaire. Par exemple, avec la directive ``ppolicy_hash_cleartext`` de l'overlay ppolicy d'OpenLDAP, les mots de passe en clair des requêtes d'ajout et de modification sont hachés avant d'être enregistrés. Pour protéger la connexion, utilisez ``ldaps://`` (voir « LDAPS (SSL/TLS) » ci-dessus).
+
 Basculement (Failover)
 =======================
 

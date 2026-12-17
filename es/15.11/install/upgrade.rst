@@ -712,6 +712,17 @@ En un catálogo de plugins YAML (una entrada de ``plugin.repositories`` que term
 
 Publique los archivos JAR por HTTP o HTTPS, o suba un archivo JAR en «Archivo Jar» de la pestaña «Local» de la página de instalación de plugins, que funciona como antes (elimine la versión anterior del plugin en la lista de plugins instalados).
 
+.. _upgrade-1511-crawl-protocols:
+
+Un rastreo solo sigue los protocolos de su tipo de configuración
+----------------------------------------------------------------
+
+Hasta 15.10, ``crawler.web.protocols`` (de forma predeterminada, ``http,https``) y ``crawler.file.protocols`` (de forma predeterminada, ``file,smb,smb1,ftp``) solo se aplicaban a las URL y rutas de inicio, por lo que un rastreo web también podía seguir un enlace o una redirección a ``file:``, ``smb:``, ``smb1:`` o ``ftp:``. En 15.11, un rastreo web solo sigue los protocolos de ``crawler.web.protocols``, y un rastreo de archivos solo los de ``crawler.file.protocols``; en ambos casos se incluyen los protocolos que añaden los plugins. Los enlaces con otros protocolos se omiten, y esto solo se registra en el nivel DEBUG. Los rastreos de almacenes de datos no se ven afectados. Compruebe lo siguiente.
+
+- Si indexaba archivos a través de enlaces de un sitio web, cree una configuración de rastreo de archivos para ellos.
+- Si añade un protocolo a ``crawler.web.protocols``, las configuraciones de rastreo web también podrán usarlo en sus URL de inicio.
+- Si ha quitado ``file`` de ``crawler.file.protocols``, ahora se omiten las rutas locales, que se rastrean como URL ``file:``.
+
 .. _upgrade-1511-password-change:
 
 Un inicio de sesión con la contraseña inicial solo permite cambiarla

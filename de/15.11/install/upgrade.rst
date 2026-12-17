@@ -717,6 +717,17 @@ In einem YAML-Plugin-Katalog (ein Eintrag von ``plugin.repositories``, der auf `
 
 Stellen Sie die JAR-Dateien über HTTP oder HTTPS bereit, oder laden Sie eine JAR-Datei auf der Registerkarte „Lokal“ der Plugin-Installation unter „Jar-Datei“ hoch, was wie bisher funktioniert (löschen Sie eine ältere Version des Plugins in der Liste der installierten Plugins).
 
+.. _upgrade-1511-crawl-protocols:
+
+Ein Crawling folgt nur den Protokollen seines Konfigurationstyps
+----------------------------------------------------------------
+
+Bis 15.10 galten ``crawler.web.protocols`` (Standard: ``http,https``) und ``crawler.file.protocols`` (Standard: ``file,smb,smb1,ftp``) nur für die Start-URLs und Startpfade. Ein Web-Crawling konnte daher auch einem Link oder einer Weiterleitung zu ``file:``, ``smb:``, ``smb1:`` oder ``ftp:`` folgen. In 15.11 folgt ein Web-Crawling nur den Protokollen aus ``crawler.web.protocols`` und ein Datei-Crawling nur denen aus ``crawler.file.protocols``; in beiden Fällen gehören die von Plugins hinzugefügten Protokolle dazu. Links mit anderen Protokollen werden übersprungen; dies wird nur auf der Stufe DEBUG protokolliert. Datenspeicher-Crawls sind nicht betroffen. Prüfen Sie die folgenden Punkte.
+
+- Wenn Sie Dateien über Links auf einer Website indiziert haben, erstellen Sie dafür eine Datei-Crawl-Konfiguration.
+- Wenn Sie ein Protokoll zu ``crawler.web.protocols`` hinzufügen, können Web-Crawl-Konfigurationen es auch in ihren Start-URLs verwenden.
+- Wenn Sie ``file`` aus ``crawler.file.protocols`` entfernt haben, werden lokale Pfade, die als ``file:``-URLs gecrawlt werden, jetzt übersprungen.
+
 .. _upgrade-1511-password-change:
 
 Eine Anmeldung mit dem Initialpasswort kann nur das Passwort ändern

@@ -51,6 +51,8 @@ Rutas
 
 Estas rutas especifican dónde comenzar el rastreo (ejemplo: file:/, smb://, s3://, gcs://). Especifique una ruta por línea.
 
+Solo se rastrean los protocolos de ``crawler.file.protocols`` (de forma predeterminada, ``file,smb,smb1,ftp``) y los protocolos que añaden los plugins, como ``s3`` y ``gcs``. Lo mismo se aplica a las URL encontradas durante el rastreo. Las URL ``http:`` y ``https:`` no se rastrean; para los sitios web, utilice una configuración de rastreo web.
+
 Pestaña Inclusiones y exclusiones
 ---------------------------------
 

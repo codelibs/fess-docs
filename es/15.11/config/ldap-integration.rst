@@ -413,6 +413,8 @@ Protección de contraseñas
 Las credenciales configuradas desde la pantalla de administración se almacenan cifradas internamente.
 Restrinja adecuadamente los permisos de acceso al archivo.
 
+Cuando la función de administración LDAP (``ldap.admin.enabled``) crea o actualiza un usuario, o cambia una contraseña, |Fess| escribe la contraseña en el atributo ``userPassword`` sin aplicarle un hash. Configure el hash de las contraseñas y las políticas de contraseñas en el servidor de directorio. Por ejemplo, con la directiva ``ppolicy_hash_cleartext`` del overlay ppolicy de OpenLDAP, a las contraseñas en texto plano de las solicitudes de adición y modificación se les aplica un hash antes de almacenarlas. Para proteger la conexión, utilice ``ldaps://`` (consulte "LDAPS (SSL/TLS)" más arriba).
+
 Failover
 ==========
 

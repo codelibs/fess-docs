@@ -218,6 +218,8 @@ Protocolos Compatibles
      - Codificación de datos de rastreo
      - ``UTF-8``
 
+Un rastreo web solo sigue los protocolos de ``crawler.web.protocols`` y un rastreo de archivos solo los de ``crawler.file.protocols``; en ambos casos se incluyen los protocolos que añaden los plugins. Esto se aplica a las URL y rutas de inicio, y también a las URL que el rastreador encuentra durante el rastreo y añade a su cola, como los enlaces de los documentos, las URL de los sitemaps y los destinos de las redirecciones. Las URL con otros protocolos encontradas durante el rastreo se omiten, y esto solo se registra en el nivel DEBUG. Los rastreos de almacenes de datos no se ven afectados.
+
 Ejemplo de Configuración
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 

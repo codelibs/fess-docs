@@ -42,6 +42,8 @@ URL
 
 爬取的起始URL。每行指定一个URL。
 
+只爬取使用 ``crawler.web.protocols`` 中协议（默认为 ``http,https``）的URL。爬取过程中发现的链接也是如此（请参阅 :doc:`../config/crawler-advanced`）。如需索引网站通过 ``file:``、``smb:`` 等其他协议链接的文件，请为这些文件创建文件爬取配置。
+
 包含与排除选项卡
 ----------------
 

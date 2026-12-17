@@ -697,6 +697,17 @@ In a YAML plugin catalog (an entry of ``plugin.repositories`` that ends in ``.ya
 
 Serve the JAR files over HTTP or HTTPS, or upload a JAR file in "Jar File" on the "Local" tab of the plugin installation page, which works as before (delete an older version of the plugin from the list of installed plugins).
 
+.. _upgrade-1511-crawl-protocols:
+
+A crawl follows only the protocols of its configuration type
+------------------------------------------------------------
+
+Up to 15.10, ``crawler.web.protocols`` (default: ``http,https``) and ``crawler.file.protocols`` (default: ``file,smb,smb1,ftp``) applied to the start URLs and paths only, so a web crawl could also follow a link or redirect to ``file:``, ``smb:``, ``smb1:`` or ``ftp:``. In 15.11, a web crawl follows only the protocols in ``crawler.web.protocols``, and a file crawl only those in ``crawler.file.protocols``; in both cases, protocols added by plugins are included. Links of other protocols are skipped, and this is logged only at the DEBUG level. Data store crawls are not affected. Check the following.
+
+- If you indexed files through links on a web site, create a file crawl configuration for them.
+- Adding a protocol to ``crawler.web.protocols`` also allows web crawl configurations to use it in their start URLs.
+- If you removed ``file`` from ``crawler.file.protocols``, local paths, which are crawled as ``file:`` URLs, are now skipped.
+
 .. _upgrade-1511-password-change:
 
 A login with the initial password can only change the password

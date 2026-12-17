@@ -572,6 +572,17 @@ Docker 版::
 
 请通过 HTTP 或 HTTPS 提供 JAR 文件，或在插件安装页面的“本地”选项卡的“Jar文件”中上传 JAR 文件，上传方式与以前相同（请从已安装插件列表中删除旧版本的插件）。
 
+.. _upgrade-1511-crawl-protocols:
+
+爬取只跟踪其配置类型对应的协议
+------------------------------
+
+直到 15.10，``crawler.web.protocols`` （默认为 ``http,https``）和 ``crawler.file.protocols`` （默认为 ``file,smb,smb1,ftp``）仅适用于起始URL和起始路径，因此网页爬取也可能跟踪指向 ``file:``、``smb:``、``smb1:``、``ftp:`` 的链接或重定向。在 15.11 中，网页爬取只跟踪 ``crawler.web.protocols`` 中的协议，文件爬取只跟踪 ``crawler.file.protocols`` 中的协议（两者都包括插件添加的协议）。其他协议的链接会被跳过，且仅记录在 DEBUG 级别的日志中。数据存储爬取不受影响。请确认以下事项。
+
+- 如果您此前通过网站上的链接索引文件，请为这些文件创建文件爬取配置。
+- 向 ``crawler.web.protocols`` 添加协议后，网页爬取配置的起始URL中也可以使用该协议。
+- 如果您已从 ``crawler.file.protocols`` 中删除 ``file``，本地路径（作为 ``file:`` URL爬取）现在会被跳过。
+
 .. _upgrade-1511-password-change:
 
 使用初始密码登录后只能修改密码
