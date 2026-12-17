@@ -44,6 +44,15 @@ bash ./build_pdf.sh
 ```
 Copies the previous version's docs and images, replaces version numbers in all RST files across all languages (`ja`, `en`, `de`, `fr`, `es`, `zh-cn`, `ko`).
 
+## Support Periods and Roadmap
+
+`versions.json` is the source for `<lang>/eol.rst` and the generated blocks of `<lang>/roadmap.rst`.
+When changing `release`:
+
+1. Run `python3 tools/update_eol.py` and `python3 tools/update_roadmap.py`.
+2. Re-read the direction section of `ja/roadmap.rst`; if it changes, update all seven languages.
+3. Set `roadmap_reviewed` in `versions.json` to the new release (CI fails until then).
+
 ## Documentation Format
 
 - All documentation files use reStructuredText (`.rst`) format
