@@ -355,6 +355,9 @@ fess_config.properties
    * - 摘要
      - ``summary``
      - 生成文档摘要
+   * - AI 摘要
+     - ``searchsummary``
+     - 生成显示在搜索结果上方的 AI 摘要（请参阅 :ref:`rag-summary` ）
    * - FAQ
      - ``faq``
      - 生成 FAQ 形式的回答

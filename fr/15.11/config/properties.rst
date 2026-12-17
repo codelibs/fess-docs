@@ -2478,6 +2478,9 @@ Web
   * - rag.summary.context.max.chars
     - Nombre maximal de caractères de chaque résultat transmis au LLM pour le résumé IA.
     - ``1500``
+  * - rag.summary.log.enabled
+    - Indique s'il faut enregistrer l'utilisation de chaque requête de résumé IA (utilisateur, heure, appels au LLM et tokens) dans le journal de chat. La question et la réponse ne sont jamais enregistrées.
+    - ``true``
   * - rag.summary.circuit.breaker.seconds
     - Nombre de secondes pendant lesquelles le résumé IA n'appelle pas le LLM après que celui-ci a limité le débit, a été indisponible, a refusé les identifiants ou a été injoignable, ou n'avait pas le modèle (0 ou moins désactive).
     - ``60``
@@ -2488,7 +2491,7 @@ Web
     - Nombre de secondes pendant lesquelles un résumé IA en cache est servi (0 ou moins désactive le cache).
     - ``3600``
   * - rag.summary.max.tokens
-    - Limite supérieure du nombre de jetons que le LLM peut générer pour un résumé IA (0 ou moins conserve ce que le plugin LLM définit pour le type de prompt summary). L'échantillonnage et la réflexion du résumé IA sont ceux du type de prompt summary du plugin LLM (rag.llm.<name>.summary.\*).
+    - Limite supérieure du nombre de jetons que le LLM peut générer pour un résumé IA (0 ou moins conserve ce que le plugin LLM définit pour le type de prompt searchsummary). L'échantillonnage et la réflexion du résumé IA sont ceux du type de prompt searchsummary du plugin LLM (rag.llm.<name>.searchsummary.\*). Le type de prompt summary (rag.llm.<name>.summary.\*) est celui du chat.
     - ``2048``
   * - api.summary.rate.limit.per.user.per.minute
     - Nombre maximal de requêtes de résumé IA par minute pour chaque utilisateur (pour chaque IP client dans le cas d'un invité). 0 ou moins désactive la limite.

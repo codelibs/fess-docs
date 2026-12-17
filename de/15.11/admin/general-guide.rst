@@ -709,16 +709,27 @@ Anmeldedaten-Pfad
 
 Geben Sie den Pfad zur Dienstkonto-Anmeldedaten-JSON-Datei für GCS an.
 
-KI-Suche
---------
+LLM
+---
 
-Dieser Abschnitt wird nur angezeigt, wenn ``rag.chat.enabled`` auf ``true`` gesetzt und ein LLM-Plugin installiert ist.
-Einzelheiten zum KI-Suchmodus finden Sie unter :doc:`KI-Suchmodus-Funktion konfigurieren <../config/rag-chat>`.
+Dieser Abschnitt wird nur angezeigt, wenn ``rag.chat.enabled`` oder ``rag.summary.enabled`` auf ``true`` gesetzt und ein LLM-Plugin installiert ist.
+Das hier ausgewählte LLM wird vom KI-Suchmodus und von der KI-Zusammenfassung (siehe :ref:`rag-summary`) verwendet.
 
 LLM-Anbieter
 ::::::::::::
 
 Wählt den zu verwendenden LLM-Anbieter aus (``rag.llm.name``).
+
+Protokollebene
+::::::::::::::
+
+Wählt die Protokollebene der LLM-bezogenen Pakete aus (OFF, ERROR, WARN, INFO, DEBUG, TRACE).
+
+KI-Suche
+--------
+
+Dieser Abschnitt wird nur angezeigt, wenn ``rag.chat.enabled`` auf ``true`` gesetzt und ein LLM-Plugin installiert ist.
+Einzelheiten zum KI-Suchmodus finden Sie unter :doc:`KI-Suchmodus-Funktion konfigurieren <../config/rag-chat>`.
 
 Chat-Berechtigungen
 :::::::::::::::::::
@@ -731,11 +742,6 @@ Chat-Labels
 
 Gibt, durch Kommas getrennt, die Label-Werte an, aus denen der Chat Dokumente abrufen darf.
 Bei leerem Feld werden alle Dokumente verwendet, die der Benutzer sehen darf.
-
-Protokollebene
-::::::::::::::
-
-Wählt die Protokollebene der LLM-bezogenen Pakete aus (OFF, ERROR, WARN, INFO, DEBUG, TRACE).
 
 Beispiele
 =========

@@ -2109,6 +2109,9 @@ msgstr "AI要約を書く元になる（[1]、[2]、... として引用する）
 msgid "Maximum number of characters of each hit that is given to the LLM for the AI summary."
 msgstr "AI要約のためにLLMに渡す、各ヒットの最大文字数。"
 
+msgid "Whether to record the usage of each AI summary request (user, time, LLM calls and tokens) in the chat log. The question and the answer are never recorded."
+msgstr "AI要約の各リクエストの利用状況（ユーザー、時刻、LLM呼び出しとトークン）をチャットログに記録するかどうか。質問と回答が記録されることはありません。"
+
 msgid "Seconds the AI summary skips the LLM after it was rate limited, unavailable, unauthorized, unreachable or without the model (0 or less disables)."
 msgstr "LLMがレート制限中、利用不可、認証エラー、接続不可、またはモデルがない状態だったあと、AI要約がLLMを呼び出さない秒数（0以下の場合は無効）。"
 
@@ -2118,8 +2121,8 @@ msgstr "キャッシュするAI要約の最大件数。超えると、最も長�
 msgid "Seconds a cached AI summary is served (0 or less disables the cache)."
 msgstr "キャッシュしたAI要約を返す秒数（0以下の場合はキャッシュを無効にします）。"
 
-msgid "Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the summary prompt type). The sampling and the thinking of the AI summary are those of the summary prompt type of the LLM plugin (rag.llm.<name>.summary.*)."
-msgstr "1件のAI要約でLLMが生成してよいトークン数の上限（0以下の場合は、LLMプラグインが summary プロンプトタイプに設定した値のままになります）。AI要約のサンプリングと思考は、LLMプラグインの summary プロンプトタイプ（rag.llm.<name>.summary.*）のものです。"
+msgid "Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the searchsummary prompt type). The sampling and the thinking of the AI summary are those of the searchsummary prompt type of the LLM plugin (rag.llm.<name>.searchsummary.*). The summary prompt type (rag.llm.<name>.summary.*) is the chat's."
+msgstr "1件のAI要約でLLMが生成してよいトークン数の上限（0以下の場合は、LLMプラグインが searchsummary プロンプトタイプに設定した値のままになります）。AI要約のサンプリングと思考は、LLMプラグインの searchsummary プロンプトタイプ（rag.llm.<name>.searchsummary.*）のものです。summary プロンプトタイプ（rag.llm.<name>.summary.*）はチャット用です。"
 
 msgid "Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit."
 msgstr "ユーザーごと（ゲストの場合はクライアントIPごと）の、1分あたりのAI要約リクエストの最大数。0以下の場合は制限を無効にします。"

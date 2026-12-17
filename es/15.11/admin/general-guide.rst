@@ -701,16 +701,27 @@ Ruta de credenciales
 
 Especifique la ruta al archivo JSON de credenciales de la cuenta de servicio para GCS.
 
-Búsqueda IA
------------
+LLM
+---
 
-Esta sección solo se muestra cuando ``rag.chat.enabled`` es ``true`` y hay un plugin de LLM instalado.
-Para más detalles sobre el modo de búsqueda IA, consulte :doc:`Configuración del modo de búsqueda IA <../config/rag-chat>`.
+Esta sección solo se muestra cuando ``rag.chat.enabled`` o ``rag.summary.enabled`` es ``true`` y hay un plugin de LLM instalado.
+El LLM seleccionado aquí lo usan el modo de búsqueda IA y el resumen con IA (consulte :ref:`rag-summary`).
 
 Proveedor de LLM
 ::::::::::::::::
 
 Seleccione el proveedor de LLM que se utilizará (``rag.llm.name``).
+
+Nivel de registro
+:::::::::::::::::
+
+Seleccione el nivel de registro de los paquetes relacionados con LLM (OFF, ERROR, WARN, INFO, DEBUG, TRACE).
+
+Búsqueda IA
+-----------
+
+Esta sección solo se muestra cuando ``rag.chat.enabled`` es ``true`` y hay un plugin de LLM instalado.
+Para más detalles sobre el modo de búsqueda IA, consulte :doc:`Configuración del modo de búsqueda IA <../config/rag-chat>`.
 
 Permisos del chat
 :::::::::::::::::
@@ -723,11 +734,6 @@ Etiquetas del chat
 
 Especifique, separados por comas, los valores de etiqueta de los que el chat puede recuperar documentos.
 Si se deja vacío, se utilizan todos los documentos que el usuario puede ver.
-
-Nivel de registro
-:::::::::::::::::
-
-Seleccione el nivel de registro de los paquetes relacionados con LLM (OFF, ERROR, WARN, INFO, DEBUG, TRACE).
 
 Ejemplo
 =======

@@ -732,7 +732,7 @@ classic API プラグインが login.required に従う
 - ``api.summary.rate.limit.per.user.per.minute``
 - ``api.suggest.max.languages`` 、 ``api.suggest.max.terms``
 - ``bot.challenge.enabled`` 、 ``bot.challenge.exempt.ips`` 、 ``bot.challenge.exempt.user.agents`` 、 ``bot.challenge.paths`` 、 ``bot.challenge.pow.difficulty.bits`` 、 ``bot.challenge.secret`` 、 ``bot.challenge.ttl.seconds`` （ :doc:`../config/bot-challenge` を参照）
-- ``rag.summary.cache.max.entries`` 、 ``rag.summary.cache.ttl.seconds`` 、 ``rag.summary.circuit.breaker.seconds`` 、 ``rag.summary.context.max.chars`` 、 ``rag.summary.context.max.documents`` 、 ``rag.summary.enabled`` 、 ``rag.summary.max.tokens`` （ :ref:`rag-summary` を参照）
+- ``rag.summary.cache.max.entries`` 、 ``rag.summary.cache.ttl.seconds`` 、 ``rag.summary.circuit.breaker.seconds`` 、 ``rag.summary.context.max.chars`` 、 ``rag.summary.context.max.documents`` 、 ``rag.summary.enabled`` 、 ``rag.summary.log.enabled`` 、 ``rag.summary.max.tokens`` （ :ref:`rag-summary` を参照）
 - ``theme.api.login.rate.limit.idle.window.seconds`` 、 ``theme.api.login.rate.limit.sweep.interval.seconds``
 
 15.11 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、 ``fess.log`` へ警告を出力します。動作に問題はありません。警告を止めるには、15.11 のファイルからキーを追加してください。
@@ -745,6 +745,8 @@ AI要約（Experimental）
 ----------------------
 
 AI要約は 15.11 の新しい Experimental の機能で、既定では無効です。 ``POST /api/v2/search/summary`` が検索の上位ヒットの短い要約を返します。要約を画面に表示できるのは、それに対応したテーマだけです。同梱の ``bootstrap`` テーマは対応しておらず、 `fess-themes <https://github.com/codelibs/fess-themes>`__ リポジトリの ``helpdesk`` テーマ（15.11.6 以降）は対応しています。利用するには ``rag.summary.enabled=true`` と LLM プラグイン（ ``rag.llm.name`` ）が必要です。 ``rag.chat.enabled`` は不要です。無効の間、このエンドポイントは ``400`` の ``invalid_request`` を返し、 ``GET /api/v2/ui/config`` の ``features.ai_summary_enabled`` は ``false`` になります。有効にすると、起動時に ``fess.log`` へ警告を出力します。詳細は :ref:`rag-summary` と :doc:`../api/api-summary` を参照してください。
+
+AI要約は AI検索モード（チャット）とは別の機能です。LLM の呼び出しには LLM プラグインの ``searchsummary`` プロンプトタイプの設定（ ``rag.llm.<name>.searchsummary.*`` ）が使われ、チャットの ``summary`` プロンプトタイプは使われません。そのため、 ``searchsummary`` の既定値を持つ 15.11 の LLM プラグインを使ってください。 ``rag.chat.permissions`` と ``rag.chat.labels`` は適用されません。利用状況は ``rag.summary.log.enabled=false`` にしない限り記録され、検索ログ画面の「AI要約」タブに表示されます。
 
 .. _upgrade-1511-chat-errors:
 

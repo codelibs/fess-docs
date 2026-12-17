@@ -2478,6 +2478,9 @@ Web
   * - rag.summary.context.max.chars
     - Número máximo de caracteres de cada resultado que se entregan al LLM para el resumen con IA.
     - ``1500``
+  * - rag.summary.log.enabled
+    - Indica si se registra el uso de cada solicitud de resumen con IA (usuario, hora, llamadas al LLM y tokens) en el registro del chat. La pregunta y la respuesta nunca se registran.
+    - ``true``
   * - rag.summary.circuit.breaker.seconds
     - Segundos durante los cuales el resumen con IA no llama al LLM después de que este haya limitado la tasa de solicitudes, no estuviera disponible, rechazara las credenciales, no se pudiera alcanzar o no tuviera el modelo (0 o menos lo deshabilita).
     - ``60``
@@ -2488,7 +2491,7 @@ Web
     - Segundos durante los cuales se sirve un resumen con IA en caché (0 o menos deshabilita la caché).
     - ``3600``
   * - rag.summary.max.tokens
-    - Límite superior de tokens que el LLM puede generar para un resumen con IA (0 o menos mantiene lo que el plugin de LLM establece para el tipo de prompt summary). El muestreo y el razonamiento del resumen con IA son los del tipo de prompt summary del plugin de LLM (rag.llm.<name>.summary.\*).
+    - Límite superior de tokens que el LLM puede generar para un resumen con IA (0 o menos mantiene lo que el plugin de LLM establece para el tipo de prompt searchsummary). El muestreo y el razonamiento del resumen con IA son los del tipo de prompt searchsummary del plugin de LLM (rag.llm.<name>.searchsummary.\*). El tipo de prompt summary (rag.llm.<name>.summary.\*) es el del chat.
     - ``2048``
   * - api.summary.rate.limit.per.user.per.minute
     - Número máximo de solicitudes de resumen con IA por minuto para cada usuario (para cada IP de cliente en el caso de un invitado). 0 o menos deshabilita el límite.

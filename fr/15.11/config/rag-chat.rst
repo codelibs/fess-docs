@@ -604,7 +604,7 @@ Activer le résumé IA
 
 3. Utilisez un thème qui la prend en charge et vérifiez que ``features.ai_summary_enabled`` de ``GET /api/v2/ui/config`` vaut ``true``.
 
-``rag.summary.enabled`` est une propriété de la famille FessConfig et ne peut pas être définie depuis l'écran d'administration. Tant qu'elle est activée, |Fess| écrit un avertissement dans ``fess.log`` au démarrage (voir :doc:`experimental-features`). La vérification de disponibilité du LLM est également exécutée, même si ``rag.chat.enabled`` vaut ``false``.
+``rag.summary.enabled`` est une propriété de la famille FessConfig et ne peut pas être définie depuis l'écran d'administration. Tant qu'elle est activée, |Fess| écrit un avertissement dans ``fess.log`` au démarrage (voir :doc:`experimental-features`). La vérification de disponibilité du LLM est également exécutée, même si ``rag.chat.enabled`` vaut ``false``. Si un plugin LLM est installé, le fournisseur LLM et le niveau de journalisation du LLM peuvent alors être définis sous Administration > Système > Général, section « LLM ».
 
 Paramètres du résumé IA
 -----------------------
@@ -627,6 +627,9 @@ Les paramètres suivants se configurent dans ``fess_config.properties``.
    * - ``rag.summary.context.max.chars``
      - Nombre maximal de caractères de chaque résultat transmis au LLM.
      - ``1500``
+   * - ``rag.summary.log.enabled``
+     - Enregistre l'utilisation du résumé IA dans le journal de chat. ``rag.chat.log.enabled`` ne concerne que le chat.
+     - ``true``
    * - ``rag.summary.circuit.breaker.seconds``
      - Nombre de secondes pendant lesquelles le LLM n'est pas appelé après qu'il a répondu ``rate_limit``, ``service_unavailable``, ``auth_error`` ou ``model_not_found``, ou après un ``connection_error`` ou un ``timeout`` survenu avant l'arrivée du texte de la réponse. Pendant ce temps, une requête absente du cache reçoit aussitôt un événement ``error``. Une valeur de ``0`` ou inférieure désactive le disjoncteur (circuit breaker).
      - ``60``
@@ -637,7 +640,7 @@ Les paramètres suivants se configurent dans ``fess_config.properties``.
      - Nombre de secondes pendant lesquelles un résumé en cache est servi. Une valeur de ``0`` ou inférieure désactive le cache.
      - ``3600``
    * - ``rag.summary.max.tokens``
-     - Limite supérieure du nombre de jetons que le LLM peut générer pour un résumé, appliquée après les paramètres du type de prompt ``summary`` décrits ci-dessous. Une valeur de ``0`` ou inférieure conserve ce que le plugin LLM définit pour le type de prompt ``summary``.
+     - Limite supérieure du nombre de jetons que le LLM peut générer pour un résumé, appliquée après les paramètres du type de prompt ``searchsummary`` décrits ci-dessous. Une valeur de ``0`` ou inférieure conserve ce que le plugin LLM définit pour le type de prompt ``searchsummary``.
      - ``2048``
    * - ``api.summary.rate.limit.per.user.per.minute``
      - Nombre maximal de requêtes de résumé par minute pour chaque utilisateur (pour chaque IP client dans le cas d'un invité). Une valeur de ``0`` ou inférieure désactive la limite.
@@ -646,21 +649,21 @@ Les paramètres suivants se configurent dans ``fess_config.properties``.
 Paramètres du type de prompt
 ----------------------------
 
-Le prompt du résumé IA est intégré à |Fess|. Il n'est pas lu depuis le ``fess_llm++.xml`` du plugin ; écraser ce fichier ne le modifie donc pas. La requête au LLM utilise les paramètres du type de prompt ``summary`` du plugin LLM, comme le fait le mode de recherche IA pour ses propres requêtes. Ces clés, que le type de prompt ``summary`` partage avec le chat, s'appliquent aussi au résumé IA :
+Le prompt du résumé IA est intégré à |Fess|. Il n'est pas lu depuis le ``fess_llm++.xml`` du plugin ; écraser ce fichier ne le modifie donc pas. La requête au LLM utilise les paramètres du type de prompt ``searchsummary`` du plugin LLM. Ce type de prompt est réservé au résumé IA et se règle séparément du type de prompt ``summary`` du chat (mode de recherche IA). Ces clés s'appliquent au résumé IA :
 
-- ``rag.llm.{provider}.summary.temperature``
-- ``rag.llm.{provider}.summary.max.tokens``
-- ``rag.llm.{provider}.summary.thinking.budget``
-- les clés propres au fournisseur du type de prompt ``summary``, comme ``rag.llm.ollama.summary.thinking.level``, ``rag.llm.openai.summary.reasoning.effort`` et ``rag.llm.bedrock.summary.additional.model.request.fields``
+- ``rag.llm.{provider}.searchsummary.temperature``
+- ``rag.llm.{provider}.searchsummary.max.tokens``
+- ``rag.llm.{provider}.searchsummary.thinking.budget``
+- les clés propres au fournisseur du type de prompt ``searchsummary``, comme ``rag.llm.ollama.searchsummary.thinking.level``, ``rag.llm.openai.searchsummary.reasoning.effort`` et ``rag.llm.bedrock.searchsummary.additional.model.request.fields``
 
-``{provider}`` est remplacé par le nom du fournisseur. Pour les valeurs et les valeurs par défaut, voir les pages de chaque fournisseur (:doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`). ``rag.llm.{provider}.summary.context.max.chars`` n'est pas utilisé par le résumé IA ; c'est ``rag.summary.context.max.chars`` qui l'est. La limite de concurrence du fournisseur (``rag.llm.{provider}.max.concurrent.requests``) est partagée avec le chat.
+``{provider}`` est remplacé par le nom du fournisseur. Pour les valeurs et les valeurs par défaut, voir les pages de chaque fournisseur (:doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`). Les plugins LLM de la version 15.11 donnent à ``searchsummary`` les mêmes valeurs par défaut intégrées qu'à ``summary`` pour les paramètres de génération (temperature, max.tokens, etc.). ``rag.llm.{provider}.searchsummary.context.max.chars`` n'est pas utilisé par le résumé IA ; c'est ``rag.summary.context.max.chars`` qui l'est. La limite de concurrence du fournisseur (``rag.llm.{provider}.max.concurrent.requests``) est partagée avec le chat.
 
 Remarques
 ---------
 
 - Les titres, les URL et le texte des premiers résultats que l'utilisateur peut rechercher sont envoyés au fournisseur de LLM. Avec un fournisseur cloud, ils quittent votre environnement.
 - Le résumé n'est rédigé qu'à partir des résultats de la recherche, avec le même filtre de rôles que la recherche. Les paramètres du chat tels que ``rag.chat.permissions``, ``rag.chat.labels`` et ``rag.chat.response.language`` ne s'appliquent pas ; le résumé est rédigé dans la langue de la question.
-- L'utilisation de chaque appel au LLM est enregistrée dans le journal de chat (type de chat ``summary``) tant que ``rag.chat.log.enabled`` vaut ``true`` ; les questions et les résumés ne sont pas enregistrés. La recherche est enregistrée dans le journal de recherche avec le nom du LLM comme type d'accès.
+- L'utilisation de chaque appel au LLM est enregistrée dans le journal de chat (type de chat ``summary``) tant que ``rag.summary.log.enabled`` vaut ``true`` (valeur par défaut), et s'affiche dans l'onglet « Résumé IA » de l'écran du journal de recherche ; les questions et les résumés ne sont pas enregistrés. La recherche est enregistrée dans le journal de recherche avec le nom du LLM comme type d'accès.
 - Pour l'API, les événements et le cache, voir :doc:`../api/api-summary`.
 
 Dépannage
@@ -688,7 +691,7 @@ de recherche, et accéder à ``/chat`` redirige vers la page d'accueil.
 3. ``rag.llm.name`` correspond-il à un plugin installé ?
 
    - La valeur par défaut est ``ollama``. Si seul le plugin Gemini est installé, vous devez explicitement le définir à ``gemini`` (de même ``openai`` pour le plugin OpenAI)
-   - Méthode (a) : modifier ``rag.llm.name`` depuis Administration > Système > Général (section « Recherche IA ») et enregistrer
+   - Méthode (a) : modifier ``rag.llm.name`` depuis Administration > Système > Général (section « LLM ») et enregistrer
    - Méthode (b) : inclure ``-Dfess.system.rag.llm.name=gemini`` dans ``FESS_JAVA_OPTS`` au démarrage. N'agit que comme valeur par défaut initiale avant qu'une valeur ne soit persistée dans OpenSearch
 
 4. Un WARN comme ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` se répète-t-il dans le journal ?

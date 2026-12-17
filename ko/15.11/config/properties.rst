@@ -2478,6 +2478,9 @@ HTTP
   * - rag.summary.context.max.chars
     - AI 요약을 위해 LLM 에 전달하는 각 히트의 최대 문자 수.
     - ``1500``
+  * - rag.summary.log.enabled
+    - AI 요약 요청마다의 사용 내역(사용자, 시간, LLM 호출 및 토큰)을 채팅 로그에 기록할지 여부입니다. 질문과 답변은 절대 기록되지 않습니다.
+    - ``true``
   * - rag.summary.circuit.breaker.seconds
     - LLM 이 속도 제한에 걸렸거나, 사용할 수 없거나, 인증에 실패했거나, 접속할 수 없거나, 모델이 없었던 뒤 AI 요약이 LLM 을 호출하지 않는 초 수(0 이하이면 비활성).
     - ``60``
@@ -2488,7 +2491,7 @@ HTTP
     - 캐시한 AI 요약을 반환하는 초 수(0 이하이면 캐시를 비활성화).
     - ``3600``
   * - rag.summary.max.tokens
-    - AI 요약 1건에서 LLM 이 생성해도 되는 토큰 수의 상한(0 이하이면 LLM 플러그인이 summary 프롬프트 타입에 설정한 값이 그대로 유지됩니다). AI 요약의 샘플링과 사고(thinking)는 LLM 플러그인의 summary 프롬프트 타입(rag.llm.<name>.summary.\*)의 것입니다.
+    - AI 요약 1건에서 LLM 이 생성해도 되는 토큰 수의 상한(0 이하이면 LLM 플러그인이 searchsummary 프롬프트 타입에 설정한 값이 그대로 유지됩니다). AI 요약의 샘플링과 사고(thinking)는 LLM 플러그인의 searchsummary 프롬프트 타입(rag.llm.<name>.searchsummary.\*)의 것입니다. summary 프롬프트 타입(rag.llm.<name>.summary.\*)은 채팅용입니다.
     - ``2048``
   * - api.summary.rate.limit.per.user.per.minute
     - 사용자별(게스트는 클라이언트 IP 별) 1분당 AI 요약 요청의 최대 수. 0 이하이면 제한을 비활성화합니다.

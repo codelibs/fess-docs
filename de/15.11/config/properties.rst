@@ -2478,6 +2478,9 @@ Web
   * - rag.summary.context.max.chars
     - Maximale Anzahl Zeichen jedes Treffers, die für die KI-Zusammenfassung an das LLM übergeben werden.
     - ``1500``
+  * - rag.summary.log.enabled
+    - Gibt an, ob die Nutzung jeder Anfrage an die KI-Zusammenfassung (Benutzer, Zeit, LLM-Aufrufe und Tokens) im Chat-Protokoll aufgezeichnet werden soll. Die Frage und die Antwort werden nie aufgezeichnet.
+    - ``true``
   * - rag.summary.circuit.breaker.seconds
     - Sekunden, für die die KI-Zusammenfassung das LLM nicht aufruft, nachdem es ein Rate-Limit gemeldet hatte, nicht verfügbar, nicht autorisiert oder nicht erreichbar war oder das Modell nicht hatte (0 oder kleiner deaktiviert).
     - ``60``
@@ -2488,7 +2491,7 @@ Web
     - Sekunden, für die eine zwischengespeicherte KI-Zusammenfassung ausgeliefert wird (0 oder kleiner deaktiviert den Cache).
     - ``3600``
   * - rag.summary.max.tokens
-    - Obergrenze der Tokens, die das LLM für eine KI-Zusammenfassung erzeugen darf (0 oder kleiner behält den Wert, den das LLM-Plugin für den Prompt-Typ summary setzt). Sampling und Thinking der KI-Zusammenfassung entsprechen dem Prompt-Typ summary des LLM-Plugins (rag.llm.<name>.summary.\*).
+    - Obergrenze der Tokens, die das LLM für eine KI-Zusammenfassung erzeugen darf (0 oder kleiner behält den Wert, den das LLM-Plugin für den Prompt-Typ searchsummary setzt). Sampling und Thinking der KI-Zusammenfassung entsprechen dem Prompt-Typ searchsummary des LLM-Plugins (rag.llm.<name>.searchsummary.\*). Der Prompt-Typ summary (rag.llm.<name>.summary.\*) gehört zum Chat.
     - ``2048``
   * - api.summary.rate.limit.per.user.per.minute
     - Maximale Anzahl von Anfragen für die KI-Zusammenfassung pro Minute für jeden Benutzer (bei Gästen für jede Client-IP). 0 oder kleiner deaktiviert das Limit.

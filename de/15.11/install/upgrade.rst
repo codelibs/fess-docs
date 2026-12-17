@@ -790,7 +790,7 @@ Einer aus 15.10 übernommenen ``fess_config.properties`` (beim ZIP-Verfahren kop
 - ``api.summary.rate.limit.per.user.per.minute``
 - ``api.suggest.max.languages``, ``api.suggest.max.terms``
 - ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (siehe :doc:`../config/bot-challenge`)
-- ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.max.tokens`` (siehe :ref:`rag-summary`)
+- ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.log.enabled``, ``rag.summary.max.tokens`` (siehe :ref:`rag-summary`)
 - ``theme.api.login.rate.limit.idle.window.seconds``, ``theme.api.login.rate.limit.sweep.interval.seconds``
 
 15.11 verwendet für jeden von ihnen den mitgelieferten Wert und schreibt beim ersten Lesen des Schlüssels einmal pro Schlüssel eine Warnung in ``fess.log``. Die Funktion wird dadurch nicht beeinträchtigt; um die Warnungen zu beenden, ergänzen Sie die Schlüssel aus der Datei von 15.11.
@@ -803,6 +803,8 @@ KI-Zusammenfassung (experimentell)
 ----------------------------------
 
 Die KI-Zusammenfassung ist eine neue experimentelle Funktion von 15.11 und standardmäßig deaktiviert. ``POST /api/v2/search/summary`` gibt eine kurze Zusammenfassung der obersten Treffer einer Suche zurück. Anzeigen kann die Zusammenfassung nur ein Theme, das sie unterstützt: Das mitgelieferte Theme ``bootstrap`` tut das nicht, das Theme ``helpdesk`` aus dem Repository `fess-themes <https://github.com/codelibs/fess-themes>`__ (ab 15.11.6) schon. Erforderlich sind ``rag.summary.enabled=true`` und ein LLM-Plugin (``rag.llm.name``), nicht aber ``rag.chat.enabled``. Solange sie deaktiviert ist, antwortet der Endpunkt mit ``400`` ``invalid_request``, und ``features.ai_summary_enabled`` von ``GET /api/v2/ui/config`` ist ``false``. Ist sie aktiviert, wird beim Start eine Warnung in ``fess.log`` geschrieben. Siehe :ref:`rag-summary` und :doc:`../api/api-summary`.
+
+Die KI-Zusammenfassung ist eine vom KI-Suchmodus (dem Chat) getrennte Funktion: Ihre LLM-Aufrufe verwenden die Einstellungen des Prompt-Typs ``searchsummary`` des LLM-Plugins (``rag.llm.<name>.searchsummary.*``), nicht den Prompt-Typ ``summary`` des Chats. Verwenden Sie daher die LLM-Plugins für 15.11, die diesem Prompt-Typ Standardwerte geben. ``rag.chat.permissions`` und ``rag.chat.labels`` gelten für sie nicht. Ihre Nutzung wird aufgezeichnet, sofern nicht ``rag.summary.log.enabled=false`` gesetzt ist, und auf der Registerkarte „KI-Zusammenfassung“ der Suchprotokoll-Seite angezeigt.
 
 .. _upgrade-1511-chat-errors:
 

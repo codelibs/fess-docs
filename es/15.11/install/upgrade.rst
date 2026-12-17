@@ -785,7 +785,7 @@ A un ``fess_config.properties`` heredado de 15.10 (copiado en el procedimiento Z
 - ``api.summary.rate.limit.per.user.per.minute``
 - ``api.suggest.max.languages``, ``api.suggest.max.terms``
 - ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (consulte :doc:`../config/bot-challenge`)
-- ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.max.tokens`` (consulte :ref:`rag-summary`)
+- ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.log.enabled``, ``rag.summary.max.tokens`` (consulte :ref:`rag-summary`)
 - ``theme.api.login.rate.limit.idle.window.seconds``, ``theme.api.login.rate.limit.sweep.interval.seconds``
 
 15.11 usa el valor que incluye para cada una y escribe una advertencia en ``fess.log`` la primera vez que lee la clave, una vez por clave. No se rompe nada; para que dejen de aparecer las advertencias, añada las claves del archivo de 15.11.
@@ -798,6 +798,8 @@ Resumen con IA (experimental)
 -----------------------------
 
 El resumen con IA es una función experimental nueva de 15.11 y está desactivado de forma predeterminada. ``POST /api/v2/search/summary`` devuelve un resumen breve de los primeros resultados de una búsqueda. Solo puede mostrar el resumen un tema que lo admita: el tema ``bootstrap`` incluido no lo admite, y el tema ``helpdesk`` del repositorio `fess-themes <https://github.com/codelibs/fess-themes>`__ (15.11.6 o posterior) sí. Requiere ``rag.summary.enabled=true`` y un plugin de LLM (``rag.llm.name``), pero no ``rag.chat.enabled``. Mientras está desactivado, el endpoint responde ``400`` ``invalid_request`` y ``features.ai_summary_enabled`` de ``GET /api/v2/ui/config`` es ``false``. Mientras está activado, se escribe una advertencia en ``fess.log`` al arrancar. Consulte :ref:`rag-summary` y :doc:`../api/api-summary`.
+
+El resumen con IA es una función independiente del modo de búsqueda IA (el chat): sus llamadas al LLM usan la configuración del tipo de prompt ``searchsummary`` del plugin de LLM (``rag.llm.<name>.searchsummary.*``), no el tipo de prompt ``summary`` del chat, así que utilice los plugins de LLM de 15.11, que le asignan sus valores predeterminados. ``rag.chat.permissions`` y ``rag.chat.labels`` no se le aplican. Su uso se registra salvo que se establezca ``rag.summary.log.enabled=false``, y se muestra en la pestaña "Resumen con IA" de la pantalla de registro de búsqueda.
 
 .. _upgrade-1511-chat-errors:
 

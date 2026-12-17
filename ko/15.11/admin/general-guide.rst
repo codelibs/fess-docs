@@ -696,16 +696,27 @@ GCS의 Google Cloud 프로젝트 ID를 지정합니다.
 
 GCS용 서비스 계정 인증 정보 JSON 파일의 경로를 지정합니다.
 
-AI 검색
--------
+LLM
+---
 
-이 섹션은 ``rag.chat.enabled`` 가 ``true`` 이고 LLM 플러그인이 설치된 경우에만 표시됩니다.
-AI 검색 모드에 대해서는 :doc:`../config/rag-chat` 을 참조하십시오.
+이 섹션은 ``rag.chat.enabled`` 또는 ``rag.summary.enabled`` 가 ``true`` 이고 LLM 플러그인이 설치된 경우에만 표시됩니다.
+여기에서 선택한 LLM은 AI 검색 모드와 AI 요약( :ref:`rag-summary` 참조)에서 사용됩니다.
 
 LLM 제공자
 ::::::::::
 
 사용할 LLM 제공자를 선택합니다(``rag.llm.name``).
+
+로그 레벨
+:::::::::
+
+LLM 관련 패키지의 로그 레벨을 선택합니다(OFF, ERROR, WARN, INFO, DEBUG, TRACE).
+
+AI 검색
+-------
+
+이 섹션은 ``rag.chat.enabled`` 가 ``true`` 이고 LLM 플러그인이 설치된 경우에만 표시됩니다.
+AI 검색 모드에 대해서는 :doc:`../config/rag-chat` 을 참조하십시오.
 
 채팅 권한
 :::::::::
@@ -718,11 +729,6 @@ LLM 제공자
 
 채팅이 문서를 검색할 수 있는 라벨 값을 쉼표로 구분하여 지정합니다.
 비워 두면 사용자가 볼 수 있는 모든 문서를 대상으로 합니다.
-
-로그 레벨
-:::::::::
-
-LLM 관련 패키지의 로그 레벨을 선택합니다(OFF, ERROR, WARN, INFO, DEBUG, TRACE).
 
 예제
 ====

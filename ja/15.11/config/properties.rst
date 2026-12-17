@@ -2478,6 +2478,9 @@ Web
   * - rag.summary.context.max.chars
     - AI要約のためにLLMに渡す、各ヒットの最大文字数。
     - ``1500``
+  * - rag.summary.log.enabled
+    - AI要約の各リクエストの利用状況（ユーザー、時刻、LLM呼び出しとトークン）をチャットログに記録するかどうか。質問と回答が記録されることはありません。
+    - ``true``
   * - rag.summary.circuit.breaker.seconds
     - LLMがレート制限中、利用不可、認証エラー、接続不可、またはモデルがない状態だったあと、AI要約がLLMを呼び出さない秒数（0以下の場合は無効）。
     - ``60``
@@ -2488,7 +2491,7 @@ Web
     - キャッシュしたAI要約を返す秒数（0以下の場合はキャッシュを無効にします）。
     - ``3600``
   * - rag.summary.max.tokens
-    - 1件のAI要約でLLMが生成してよいトークン数の上限（0以下の場合は、LLMプラグインが summary プロンプトタイプに設定した値のままになります）。AI要約のサンプリングと思考は、LLMプラグインの summary プロンプトタイプ（rag.llm.<name>.summary.\*）のものです。
+    - 1件のAI要約でLLMが生成してよいトークン数の上限（0以下の場合は、LLMプラグインが searchsummary プロンプトタイプに設定した値のままになります）。AI要約のサンプリングと思考は、LLMプラグインの searchsummary プロンプトタイプ（rag.llm.<name>.searchsummary.\*）のものです。summary プロンプトタイプ（rag.llm.<name>.summary.\*）はチャット用です。
     - ``2048``
   * - api.summary.rate.limit.per.user.per.minute
     - ユーザーごと（ゲストの場合はクライアントIPごと）の、1分あたりのAI要約リクエストの最大数。0以下の場合は制限を無効にします。

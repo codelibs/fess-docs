@@ -605,7 +605,7 @@ Enabling the AI Summary
 
 3. Use a theme that supports it, and confirm that ``features.ai_summary_enabled`` of ``GET /api/v2/ui/config`` is ``true``.
 
-``rag.summary.enabled`` is a FessConfig-family property and cannot be set on the administration screen. While it is enabled, |Fess| writes a warning to ``fess.log`` at startup (see :doc:`experimental-features`). The LLM availability check also runs, even when ``rag.chat.enabled`` is ``false``.
+``rag.summary.enabled`` is a FessConfig-family property and cannot be set on the administration screen. While it is enabled, |Fess| writes a warning to ``fess.log`` at startup (see :doc:`experimental-features`). The LLM availability check also runs, even when ``rag.chat.enabled`` is ``false``. With an LLM plugin installed, the LLM provider and the LLM log level can then be set under "LLM" in Administration > System > General.
 
 AI Summary Settings
 -------------------
@@ -628,6 +628,9 @@ The following settings are configured in ``fess_config.properties``.
    * - ``rag.summary.context.max.chars``
      - Maximum number of characters of each hit that are given to the LLM.
      - ``1500``
+   * - ``rag.summary.log.enabled``
+     - Record the usage of the AI summary in the chat log. ``rag.chat.log.enabled`` covers only the chat.
+     - ``true``
    * - ``rag.summary.circuit.breaker.seconds``
      - Seconds for which the LLM is not called after it answered ``rate_limit``, ``service_unavailable``, ``auth_error`` or ``model_not_found``, or after ``connection_error`` or ``timeout`` before any answer text arrived. In that time a request that misses the cache gets an ``error`` event at once. ``0`` or less disables the circuit breaker.
      - ``60``
@@ -638,7 +641,7 @@ The following settings are configured in ``fess_config.properties``.
      - Seconds for which a cached summary is served. ``0`` or less disables the cache.
      - ``3600``
    * - ``rag.summary.max.tokens``
-     - Upper bound of the tokens that the LLM may generate for one summary, applied after the ``summary`` prompt type settings below. ``0`` or less keeps what the LLM plugin sets for the ``summary`` prompt type.
+     - Upper bound of the tokens that the LLM may generate for one summary, applied after the ``searchsummary`` prompt type settings below. ``0`` or less keeps what the LLM plugin sets for the ``searchsummary`` prompt type.
      - ``2048``
    * - ``api.summary.rate.limit.per.user.per.minute``
      - Maximum number of summary requests per minute for each user (each client IP for a guest). ``0`` or less disables the limit.
@@ -647,21 +650,21 @@ The following settings are configured in ``fess_config.properties``.
 Prompt Type Settings
 --------------------
 
-The prompt of the AI summary is fixed in |Fess|; it is not read from the ``fess_llm++.xml`` of the plugin, so overriding that file does not change it. The LLM request uses the parameters of the ``summary`` prompt type of the LLM plugin, as the AI search mode does for its own requests. These keys, which the ``summary`` prompt type of the chat shares, apply to the AI summary:
+The prompt of the AI summary is fixed in |Fess|; it is not read from the ``fess_llm++.xml`` of the plugin, so overriding that file does not change it. The LLM request uses the parameters of the ``searchsummary`` prompt type of the LLM plugin. This prompt type is only for the AI summary: it is tuned apart from the ``summary`` prompt type of the chat (AI search mode). These keys apply to the AI summary:
 
-- ``rag.llm.{provider}.summary.temperature``
-- ``rag.llm.{provider}.summary.max.tokens``
-- ``rag.llm.{provider}.summary.thinking.budget``
-- the provider-specific keys of the ``summary`` prompt type, such as ``rag.llm.ollama.summary.thinking.level``, ``rag.llm.openai.summary.reasoning.effort`` and ``rag.llm.bedrock.summary.additional.model.request.fields``
+- ``rag.llm.{provider}.searchsummary.temperature``
+- ``rag.llm.{provider}.searchsummary.max.tokens``
+- ``rag.llm.{provider}.searchsummary.thinking.budget``
+- the provider-specific keys of the ``searchsummary`` prompt type, such as ``rag.llm.ollama.searchsummary.thinking.level``, ``rag.llm.openai.searchsummary.reasoning.effort`` and ``rag.llm.bedrock.searchsummary.additional.model.request.fields``
 
-``{provider}`` is replaced with the provider name. See the pages of each provider (:doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`) for the values and the defaults. ``rag.llm.{provider}.summary.context.max.chars`` is not used by the AI summary; ``rag.summary.context.max.chars`` is. The concurrency limit of the provider (``rag.llm.{provider}.max.concurrent.requests``) is shared with the chat.
+``{provider}`` is replaced with the provider name. See the pages of each provider (:doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`) for the values and the defaults. The 15.11 LLM plugins give ``searchsummary`` the same built-in defaults of the generation parameters (such as temperature and max.tokens) as ``summary``. ``rag.llm.{provider}.searchsummary.context.max.chars`` is not used by the AI summary; ``rag.summary.context.max.chars`` is. The concurrency limit of the provider (``rag.llm.{provider}.max.concurrent.requests``) is shared with the chat.
 
 Notes
 -----
 
 - The titles, URLs and text of the top hits that the user may search are sent to the LLM provider. When a cloud provider is used, they leave your environment.
 - The summary is written only from the hits of the search, with the same role filter as the search. Settings of the chat such as ``rag.chat.permissions``, ``rag.chat.labels`` and ``rag.chat.response.language`` do not apply; the summary is written in the language of the question.
-- The usage of each LLM call is recorded in the chat log (chat type ``summary``) while ``rag.chat.log.enabled`` is ``true``; questions and summaries are not recorded. The search is recorded in the search log with the LLM name as the access type.
+- The usage of each LLM call is recorded in the chat log (chat type ``summary``) while ``rag.summary.log.enabled`` is ``true`` (default), and is shown on the "AI Summary" tab of the search log screen; questions and summaries are not recorded. The search is recorded in the search log with the LLM name as the access type.
 - For the API, the events and the cache, see :doc:`../api/api-summary`.
 
 Troubleshooting
@@ -689,7 +692,7 @@ and accessing ``/chat`` redirects back to the top page.
 3. Does ``rag.llm.name`` match an installed plugin?
 
    - The default value is ``ollama``. If only the Gemini plugin is installed, you must explicitly set ``gemini`` (likewise ``openai`` for the OpenAI plugin)
-   - Method (a): edit ``rag.llm.name`` from Administration > System > General (AI Search section) and save
+   - Method (a): edit ``rag.llm.name`` from Administration > System > General (LLM section) and save
    - Method (b): include ``-Dfess.system.rag.llm.name=gemini`` in ``FESS_JAVA_OPTS`` at startup. This only acts as the initial default before a value is persisted in OpenSearch
 
 4. Is a WARN like ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` repeating in the startup log?

@@ -701,16 +701,27 @@ Chemin des identifiants
 
 Spécifie le chemin vers le fichier JSON d'identifiants du compte de service pour GCS.
 
-Recherche IA
-------------
+LLM
+---
 
-Cette section n'est affichée que lorsque ``rag.chat.enabled`` vaut ``true`` et qu'un plugin LLM est installé.
-Pour les détails du mode IA, consultez :doc:`Configuration du mode de recherche IA <../config/rag-chat>`.
+Cette section n'est affichée que lorsque ``rag.chat.enabled`` ou ``rag.summary.enabled`` vaut ``true`` et qu'un plugin LLM est installé.
+Le LLM sélectionné ici est utilisé par le mode de recherche IA et par le résumé IA (voir :ref:`rag-summary`).
 
 Fournisseur LLM
 :::::::::::::::
 
 Sélectionne le fournisseur LLM à utiliser (``rag.llm.name``).
+
+Niveau de journalisation
+::::::::::::::::::::::::
+
+Sélectionne le niveau de journalisation des packages liés au LLM (OFF, ERROR, WARN, INFO, DEBUG, TRACE).
+
+Recherche IA
+------------
+
+Cette section n'est affichée que lorsque ``rag.chat.enabled`` vaut ``true`` et qu'un plugin LLM est installé.
+Pour les détails du mode IA, consultez :doc:`Configuration du mode de recherche IA <../config/rag-chat>`.
 
 Autorisations du chat
 :::::::::::::::::::::
@@ -723,11 +734,6 @@ Libellés du chat
 
 Spécifie, séparées par des virgules, les valeurs de libellé à partir desquelles le chat peut récupérer des documents.
 Si ce champ est vide, tous les documents que l'utilisateur peut voir sont utilisés.
-
-Niveau de journalisation
-::::::::::::::::::::::::
-
-Sélectionne le niveau de journalisation des packages liés au LLM (OFF, ERROR, WARN, INFO, DEBUG, TRACE).
 
 Exemples
 ========

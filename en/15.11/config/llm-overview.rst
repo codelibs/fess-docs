@@ -363,6 +363,9 @@ Prompt Type List
    * - Summary
      - ``summary``
      - Generates a summary of documents
+   * - AI summary
+     - ``searchsummary``
+     - Writes the AI summary shown above the search results (see :ref:`rag-summary`)
    * - FAQ
      - ``faq``
      - Generates FAQ-style answers

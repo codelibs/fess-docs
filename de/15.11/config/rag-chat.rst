@@ -601,7 +601,7 @@ KI-Zusammenfassung aktivieren
 
 3. Verwenden Sie ein Theme, das sie unterstützt, und prüfen Sie, dass ``features.ai_summary_enabled`` von ``GET /api/v2/ui/config`` ``true`` ist.
 
-``rag.summary.enabled`` ist eine Eigenschaft der FessConfig-Familie und lässt sich nicht in der Verwaltungsoberfläche setzen. Solange sie aktiviert ist, schreibt |Fess| beim Start eine Warnung in ``fess.log`` (siehe :doc:`experimental-features`). Die Verfügbarkeitsprüfung des LLM wird auch dann ausgeführt, wenn ``rag.chat.enabled`` auf ``false`` steht.
+``rag.summary.enabled`` ist eine Eigenschaft der FessConfig-Familie und lässt sich nicht in der Verwaltungsoberfläche setzen. Solange sie aktiviert ist, schreibt |Fess| beim Start eine Warnung in ``fess.log`` (siehe :doc:`experimental-features`). Die Verfügbarkeitsprüfung des LLM wird auch dann ausgeführt, wenn ``rag.chat.enabled`` auf ``false`` steht. Ist ein LLM-Plugin installiert, lassen sich dann der LLM-Anbieter und die LLM-Protokollebene unter Administration > System > Allgemein im Abschnitt „LLM“ festlegen.
 
 Einstellungen der KI-Zusammenfassung
 ------------------------------------
@@ -624,6 +624,9 @@ Die folgenden Einstellungen werden in ``fess_config.properties`` vorgenommen.
    * - ``rag.summary.context.max.chars``
      - Maximale Anzahl Zeichen jedes Treffers, die an das LLM übergeben werden.
      - ``1500``
+   * - ``rag.summary.log.enabled``
+     - Zeichnet die Nutzung der KI-Zusammenfassung im Chat-Protokoll auf. ``rag.chat.log.enabled`` betrifft nur den Chat.
+     - ``true``
    * - ``rag.summary.circuit.breaker.seconds``
      - Sekunden, für die das LLM nicht aufgerufen wird, nachdem es mit ``rate_limit``, ``service_unavailable``, ``auth_error`` oder ``model_not_found`` geantwortet hat oder nachdem ``connection_error`` oder ``timeout`` auftrat, bevor Text der Antwort angekommen war. In dieser Zeit erhält eine Anfrage, die nicht im Cache ist, sofort das Ereignis ``error``. Bei ``0`` oder kleiner ist der Circuit Breaker deaktiviert.
      - ``60``
@@ -634,7 +637,7 @@ Die folgenden Einstellungen werden in ``fess_config.properties`` vorgenommen.
      - Sekunden, für die eine zwischengespeicherte Zusammenfassung ausgeliefert wird. Bei ``0`` oder kleiner ist der Cache deaktiviert.
      - ``3600``
    * - ``rag.summary.max.tokens``
-     - Obergrenze der Tokens, die das LLM für eine Zusammenfassung erzeugen darf; sie wird nach den unten beschriebenen Einstellungen des Prompt-Typs ``summary`` angewendet. Bei ``0`` oder kleiner bleibt der Wert, den das LLM-Plugin für den Prompt-Typ ``summary`` setzt.
+     - Obergrenze der Tokens, die das LLM für eine Zusammenfassung erzeugen darf; sie wird nach den unten beschriebenen Einstellungen des Prompt-Typs ``searchsummary`` angewendet. Bei ``0`` oder kleiner bleibt der Wert, den das LLM-Plugin für den Prompt-Typ ``searchsummary`` setzt.
      - ``2048``
    * - ``api.summary.rate.limit.per.user.per.minute``
      - Maximale Anzahl von Zusammenfassungsanfragen pro Minute für jeden Benutzer (bei Gästen für jede Client-IP). Bei ``0`` oder kleiner ist das Limit deaktiviert.
@@ -643,21 +646,21 @@ Die folgenden Einstellungen werden in ``fess_config.properties`` vorgenommen.
 Einstellungen des Prompt-Typs
 -----------------------------
 
-Der Prompt der KI-Zusammenfassung ist fest in |Fess| eingebaut. Er wird nicht aus der ``fess_llm++.xml`` des Plugins gelesen, das Überschreiben dieser Datei ändert ihn also nicht. Die LLM-Anfrage verwendet die Parameter des Prompt-Typs ``summary`` des LLM-Plugins, so wie es der KI-Suchmodus für seine eigenen Anfragen tut. Diese Schlüssel, die sich der Prompt-Typ ``summary`` mit dem Chat teilt, gelten auch für die KI-Zusammenfassung:
+Der Prompt der KI-Zusammenfassung ist fest in |Fess| eingebaut. Er wird nicht aus der ``fess_llm++.xml`` des Plugins gelesen, das Überschreiben dieser Datei ändert ihn also nicht. Die LLM-Anfrage verwendet die Parameter des Prompt-Typs ``searchsummary`` des LLM-Plugins. Dieser Prompt-Typ gilt nur für die KI-Zusammenfassung und wird getrennt vom Prompt-Typ ``summary`` des Chats (KI-Suchmodus) eingestellt. Diese Schlüssel gelten für die KI-Zusammenfassung:
 
-- ``rag.llm.{provider}.summary.temperature``
-- ``rag.llm.{provider}.summary.max.tokens``
-- ``rag.llm.{provider}.summary.thinking.budget``
-- die anbieterspezifischen Schlüssel des Prompt-Typs ``summary``, etwa ``rag.llm.ollama.summary.thinking.level``, ``rag.llm.openai.summary.reasoning.effort`` und ``rag.llm.bedrock.summary.additional.model.request.fields``
+- ``rag.llm.{provider}.searchsummary.temperature``
+- ``rag.llm.{provider}.searchsummary.max.tokens``
+- ``rag.llm.{provider}.searchsummary.thinking.budget``
+- die anbieterspezifischen Schlüssel des Prompt-Typs ``searchsummary``, etwa ``rag.llm.ollama.searchsummary.thinking.level``, ``rag.llm.openai.searchsummary.reasoning.effort`` und ``rag.llm.bedrock.searchsummary.additional.model.request.fields``
 
-``{provider}`` wird durch den Anbieternamen ersetzt. Werte und Standardwerte finden Sie auf den Seiten der einzelnen Anbieter (:doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`). ``rag.llm.{provider}.summary.context.max.chars`` wird von der KI-Zusammenfassung nicht verwendet; es gilt ``rag.summary.context.max.chars``. Das Limit gleichzeitiger Anfragen des Anbieters (``rag.llm.{provider}.max.concurrent.requests``) teilt sie sich mit dem Chat.
+``{provider}`` wird durch den Anbieternamen ersetzt. Werte und Standardwerte finden Sie auf den Seiten der einzelnen Anbieter (:doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`). Die LLM-Plugins für 15.11 geben ``searchsummary`` für die Generierungsparameter (etwa temperature und max.tokens) dieselben eingebauten Standardwerte wie ``summary``. ``rag.llm.{provider}.searchsummary.context.max.chars`` wird von der KI-Zusammenfassung nicht verwendet; es gilt ``rag.summary.context.max.chars``. Das Limit gleichzeitiger Anfragen des Anbieters (``rag.llm.{provider}.max.concurrent.requests``) teilt sie sich mit dem Chat.
 
 Hinweise
 --------
 
 - Titel, URLs und Text der obersten Treffer, die der Benutzer durchsuchen darf, werden an den LLM-Anbieter gesendet. Bei einem Cloud-Anbieter verlassen sie Ihre Umgebung.
 - Die Zusammenfassung wird nur aus den Treffern der Suche geschrieben, mit demselben Rollenfilter wie die Suche. Chat-Einstellungen wie ``rag.chat.permissions``, ``rag.chat.labels`` und ``rag.chat.response.language`` gelten nicht; die Zusammenfassung wird in der Sprache der Frage geschrieben.
-- Die Nutzung jedes LLM-Aufrufs wird im Chat-Protokoll (Chat-Typ ``summary``) aufgezeichnet, solange ``rag.chat.log.enabled`` auf ``true`` steht; Fragen und Zusammenfassungen werden nicht aufgezeichnet. Die Suche wird mit dem LLM-Namen als Zugriffstyp im Suchprotokoll aufgezeichnet.
+- Die Nutzung jedes LLM-Aufrufs wird im Chat-Protokoll (Chat-Typ ``summary``) aufgezeichnet, solange ``rag.summary.log.enabled`` auf ``true`` steht (Standard), und auf der Registerkarte „KI-Zusammenfassung“ der Suchprotokoll-Seite angezeigt; Fragen und Zusammenfassungen werden nicht aufgezeichnet. Die Suche wird mit dem LLM-Namen als Zugriffstyp im Suchprotokoll aufgezeichnet.
 - Informationen zur API, zu den Ereignissen und zum Cache finden Sie in :doc:`../api/api-summary`.
 
 Fehlerbehebung
@@ -685,7 +688,7 @@ und der Aufruf von ``/chat`` leitet zur Startseite zurück.
 3. Stimmt ``rag.llm.name`` mit dem installierten Plugin überein?
 
    - Standardwert ist ``ollama``. Ist nur das Gemini-Plugin installiert, muss explizit ``gemini`` (bzw. ``openai``) gesetzt werden
-   - Methode (a): ``rag.llm.name`` unter Verwaltungsoberfläche > System > Allgemein (Abschnitt „KI-Suche“) bearbeiten und speichern
+   - Methode (a): ``rag.llm.name`` unter Verwaltungsoberfläche > System > Allgemein (Abschnitt „LLM“) bearbeiten und speichern
    - Methode (b): ``-Dfess.system.rag.llm.name=gemini`` in ``FESS_JAVA_OPTS`` beim Start. Wirkt nur als initialer Default, bevor ein Wert in OpenSearch persistiert wurde
 
 4. Erscheint im Startprotokoll wiederholt ein WARN wie ``[LLM] LlmClient not found. componentName=ollamaLlmClient``?

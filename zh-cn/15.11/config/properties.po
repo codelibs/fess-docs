@@ -2109,6 +2109,9 @@ msgstr "AI 摘要所依据（并以 [1]、[2]、... 引用）的搜索前几条�
 msgid "Maximum number of characters of each hit that is given to the LLM for the AI summary."
 msgstr "为 AI 摘要传递给 LLM 的每条命中结果的最大字符数。"
 
+msgid "Whether to record the usage of each AI summary request (user, time, LLM calls and tokens) in the chat log. The question and the answer are never recorded."
+msgstr "是否在聊天日志中记录每个 AI 摘要请求的使用情况（用户、时间、LLM 调用次数和 token 数）。绝不会记录问题和答案。"
+
 msgid "Seconds the AI summary skips the LLM after it was rate limited, unavailable, unauthorized, unreachable or without the model (0 or less disables)."
 msgstr "LLM 受到速率限制、不可用、认证失败、无法连接或缺少模型之后，AI 摘要不调用 LLM 的秒数（0 以下表示禁用）。"
 
@@ -2118,8 +2121,8 @@ msgstr "缓存的 AI 摘要的最大数量；超过时从最久未使用的开�
 msgid "Seconds a cached AI summary is served (0 or less disables the cache)."
 msgstr "提供已缓存 AI 摘要的秒数（0 以下表示禁用缓存）。"
 
-msgid "Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the summary prompt type). The sampling and the thinking of the AI summary are those of the summary prompt type of the LLM plugin (rag.llm.<name>.summary.*)."
-msgstr "LLM 为一条 AI 摘要可生成的令牌数的上限（0 以下表示保持 LLM 插件为 summary 提示词类型所设置的值）。AI 摘要的采样和思考（thinking）取自 LLM 插件的 summary 提示词类型（rag.llm.<name>.summary.*）。"
+msgid "Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the searchsummary prompt type). The sampling and the thinking of the AI summary are those of the searchsummary prompt type of the LLM plugin (rag.llm.<name>.searchsummary.*). The summary prompt type (rag.llm.<name>.summary.*) is the chat's."
+msgstr "LLM 为一条 AI 摘要可生成的令牌数的上限（0 以下表示保持 LLM 插件为 searchsummary 提示词类型所设置的值）。AI 摘要的采样和思考（thinking）取自 LLM 插件的 searchsummary 提示词类型（rag.llm.<name>.searchsummary.*）。summary 提示词类型（rag.llm.<name>.summary.*）属于聊天。"
 
 msgid "Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit."
 msgstr "每个用户（访客为每个客户端 IP）每分钟的 AI 摘要请求数上限。0 以下表示禁用该限制。"

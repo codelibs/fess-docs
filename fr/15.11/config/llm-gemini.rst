@@ -268,6 +268,8 @@ Types de prompt disponibles
      - Prompt de génération de réponse
    * - ``summary``
      - Prompt de génération de résumé
+   * - ``searchsummary``
+     - Résumé IA (voir :ref:`rag-summary`)
    * - ``faq``
      - Prompt de génération de FAQ
    * - ``direct``
@@ -321,6 +323,10 @@ Valeurs par défaut pour chaque type de prompt. Ces valeurs sont utilisées lors
      - ``8192``
      - ``0``
    * - ``summary``
+     - ``0.3``
+     - ``4096``
+     - ``0``
+   * - ``searchsummary``
      - ``0.3``
      - ``4096``
      - ``0``
@@ -435,7 +441,7 @@ Points clés :
 - ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` fait que ``run.sh`` télécharge automatiquement le plugin JAR et le place dans ``app/WEB-INF/plugin/``
 - ``-Dfess.config.rag.chat.enabled=true`` active le mode de recherche IA
 - La variable d'environnement ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` définit la clé API, ``-Dfess.config.rag.llm.gemini.model=...`` choisit le modèle
-- ``-Dfess.system.rag.llm.name=gemini`` n'agit que comme valeur par défaut initiale avant qu'une valeur ne soit persistée dans OpenSearch. Après démarrage, le paramètre peut aussi être modifié sous Administration > Système > Général (section « Recherche IA »)
+- ``-Dfess.system.rag.llm.name=gemini`` n'agit que comme valeur par défaut initiale avant qu'une valeur ne soit persistée dans OpenSearch. Après démarrage, le paramètre peut aussi être modifié sous Administration > Système > Général (section « LLM »)
 
 Si l'accès Internet passe par un proxy, spécifiez la configuration ``http.proxy.*`` de |Fess| via ``FESS_JAVA_OPTS`` (voir la section « Utilisation via un proxy HTTP » ci-dessous).
 

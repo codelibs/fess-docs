@@ -274,6 +274,8 @@ OpenAI客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
      - 生成回答的提示词
    * - ``summary``
      - 生成摘要的提示词
+   * - ``searchsummary``
+     - AI 摘要（请参阅 :ref:`rag-summary` ）
    * - ``faq``
      - 生成FAQ的提示词
    * - ``direct``
@@ -330,6 +332,10 @@ OpenAI客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
      - 0.3
      - 2048
      - 摘要生成
+   * - ``searchsummary``
+     - 0.3
+     - 2048
+     - AI 摘要
    * - ``queryregeneration``
      - 0.3
      - 256
@@ -481,7 +487,7 @@ overlay 文件 ``compose-openai.yaml``\ 。最小步骤：
 - ``FESS_PLUGINS=fess-llm-openai:15.11.0`` 让容器的 ``run.sh`` 自动下载并安装插件到 ``app/WEB-INF/plugin/``
 - ``-Dfess.config.rag.chat.enabled=true`` 启用 AI 搜索模式
 - 环境变量 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 设置 API 密钥，``-Dfess.config.rag.llm.openai.model=...`` 选择模型
-- ``-Dfess.system.rag.llm.name=openai`` 仅在 OpenSearch 尚未保存值的首次启动时作为默认值生效。启动后也可在管理界面“系统 > 通用”的“AI搜索”区段进行修改
+- ``-Dfess.system.rag.llm.name=openai`` 仅在 OpenSearch 尚未保存值的首次启动时作为默认值生效。启动后也可在管理界面“系统 > 通用”的“LLM”区段进行修改
 
 如果通过代理访问互联网，请通过 ``FESS_JAVA_OPTS`` 指定 |Fess| 的 ``http.proxy.*`` 配置（参见后述“通过 HTTP 代理使用”一节）。
 

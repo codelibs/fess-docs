@@ -308,6 +308,8 @@ Available prompt types:
      - Answer generation prompt
    * - ``summary``
      - Summary generation prompt
+   * - ``searchsummary``
+     - AI summary (see :ref:`rag-summary`)
    * - ``faq``
      - FAQ generation prompt
    * - ``direct``
@@ -376,6 +378,8 @@ Each prompt type has hardcoded defaults that are applied when a setting is omitt
      - ``256``
      - ``0``
      - ``6000``
+
+The ``temperature``, ``max.tokens`` and ``thinking.budget`` defaults of ``searchsummary`` are the same as those of ``summary``.
 
 Configuration Examples::
 
@@ -535,7 +539,7 @@ Notes:
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` causes the startup script to automatically download the plugin JAR and place it in ``app/WEB-INF/plugin/`` (adjust the version to match your |Fess| version)
 - ``-Dfess.config.rag.chat.enabled=true`` enables AI search mode
 - ``-Dfess.config.rag.llm.ollama.api.url=...`` sets the Ollama server URL (within the Docker Compose network, resolve it by the service name such as ``ollama01``)
-- The default LLM provider (``rag.llm.name``) is ``ollama``, so no explicit setting is needed when using only Ollama. When switching from another provider, add ``-Dfess.system.rag.llm.name=ollama`` to ``FESS_JAVA_OPTS``, or configure it after startup from Administration > System > General in the AI Search section
+- The default LLM provider (``rag.llm.name``) is ``ollama``, so no explicit setting is needed when using only Ollama. When switching from another provider, add ``-Dfess.system.rag.llm.name=ollama`` to ``FESS_JAVA_OPTS``, or configure it after startup from Administration > System > General in the LLM section
 - The ``deploy.resources.reservations.devices`` block enables GPU usage. Remove this block if you do not use a GPU (CPU-only execution)
 
 .. note::

@@ -274,6 +274,8 @@ Types de prompt disponibles :
      - Prompt pour générer une réponse
    * - ``summary``
      - Prompt pour générer un résumé
+   * - ``searchsummary``
+     - Résumé IA (voir :ref:`rag-summary`)
    * - ``faq``
      - Prompt pour générer une FAQ
    * - ``direct``
@@ -330,6 +332,10 @@ Valeurs par défaut pour chaque type de prompt. La configuration de temperature 
      - 0.3
      - 2048
      - Génération de résumé
+   * - ``searchsummary``
+     - 0.3
+     - 2048
+     - Résumé IA
    * - ``queryregeneration``
      - 0.3
      - 256
@@ -481,7 +487,7 @@ Notes :
 - ``FESS_PLUGINS=fess-llm-openai:15.11.0`` fait que ``run.sh`` du conteneur télécharge et installe automatiquement le plugin dans ``app/WEB-INF/plugin/``
 - ``-Dfess.config.rag.chat.enabled=true`` active le mode de recherche IA
 - La variable d'environnement ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` définit la clé API, ``-Dfess.config.rag.llm.openai.model=...`` choisit le modèle
-- ``-Dfess.system.rag.llm.name=openai`` n'agit que comme valeur par défaut initiale avant qu'une valeur ne soit persistée dans OpenSearch. Après démarrage, le paramètre peut aussi être modifié sous Administration > Système > Général (section « Recherche IA »)
+- ``-Dfess.system.rag.llm.name=openai`` n'agit que comme valeur par défaut initiale avant qu'une valeur ne soit persistée dans OpenSearch. Après démarrage, le paramètre peut aussi être modifié sous Administration > Système > Général (section « LLM »)
 
 Si l'accès Internet passe par un proxy, spécifiez la configuration ``http.proxy.*`` de |Fess| via ``FESS_JAVA_OPTS`` (voir la section « Utilisation via un proxy HTTP » ci-dessous).
 

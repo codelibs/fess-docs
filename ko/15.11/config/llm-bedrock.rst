@@ -230,8 +230,9 @@ IAM 주체에는 사용하는 모델에 대한 ``bedrock:InvokeModel`` (Converse
     rag.llm.bedrock.{promptType}.context.max.chars
     rag.llm.bedrock.{promptType}.additional.model.request.fields
 
-``{promptType}`` 은 ``intent``, ``evaluation``, ``unclear``, ``noresults``, ``docnotfound``, ``direct``, ``faq``, ``answer``, ``summary``, ``queryregeneration`` 중 하나입니다.
+``{promptType}`` 은 ``intent``, ``evaluation``, ``unclear``, ``noresults``, ``docnotfound``, ``direct``, ``faq``, ``answer``, ``summary``, ``searchsummary``, ``queryregeneration`` 중 하나입니다.
 프롬프트 타입별 ``additional.model.request.fields`` 는 해당 프롬프트 타입에 대해 전역 값을 대체합니다.
+``searchsummary`` 는 AI 요약( :ref:`rag-summary` 참조)에서 사용됩니다.
 
 아무것도 설정하지 않았을 때 사용되는 기본값은 다음과 같습니다.
 
@@ -257,7 +258,7 @@ IAM 주체에는 사용하는 모델에 대한 ``bedrock:InvokeModel`` (Converse
    * - ``answer``
      - ``0.5``
      - ``2048``
-   * - ``summary``
+   * - ``summary``, ``searchsummary``
      - ``0.3``
      - ``2048``
    * - ``queryregeneration``

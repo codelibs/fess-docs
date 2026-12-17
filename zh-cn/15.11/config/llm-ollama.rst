@@ -308,6 +308,8 @@ Ollama客户端可用的所有配置项。 ``rag.llm.name`` 以外的所有配�
      - 生成回答的提示词
    * - ``summary``
      - 生成摘要的提示词
+   * - ``searchsummary``
+     - AI 摘要（请参阅 :ref:`rag-summary` ）
    * - ``faq``
      - 生成FAQ的提示词
    * - ``direct``
@@ -376,6 +378,8 @@ Ollama客户端可用的所有配置项。 ``rag.llm.name`` 以外的所有配�
      - ``256``
      - ``0``
      - ``6000``
+
+``searchsummary`` 的 ``temperature`` 、 ``max.tokens`` 、 ``thinking.budget`` 默认值与 ``summary`` 相同。
 
 配置示例::
 
@@ -535,7 +539,7 @@ Docker配置
 - ``FESS_PLUGINS=fess-llm-ollama:15.11.0`` 使启动脚本自动获取插件JAR并放置到 ``app/WEB-INF/plugin/``\ （版本请与您使用的 |Fess| 保持一致）
 - ``-Dfess.config.rag.chat.enabled=true`` 启用AI搜索模式
 - ``-Dfess.config.rag.llm.ollama.api.url=...`` 指定Ollama服务器的URL（在Docker Compose网络内可使用 ``ollama01`` 等服务名进行解析）
-- LLM提供商（ ``rag.llm.name`` ）的默认值为 ``ollama``，因此仅使用Ollama时无需显式指定。从其他提供商切换时，可在 ``FESS_JAVA_OPTS`` 中添加 ``-Dfess.system.rag.llm.name=ollama``，或在启动后通过管理界面“系统 > 通用”的“AI搜索”区段进行设置
+- LLM提供商（ ``rag.llm.name`` ）的默认值为 ``ollama``，因此仅使用Ollama时无需显式指定。从其他提供商切换时，可在 ``FESS_JAVA_OPTS`` 中添加 ``-Dfess.system.rag.llm.name=ollama``，或在启动后通过管理界面“系统 > 通用”的“LLM”区段进行设置
 - ``deploy.resources.reservations.devices`` 块是使用GPU的配置。不使用GPU（仅CPU运行）时，请删除此块
 
 .. note::

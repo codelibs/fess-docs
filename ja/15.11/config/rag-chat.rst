@@ -606,7 +606,7 @@ AI要約を有効にする
 
 3. 対応するテーマを使い、 ``GET /api/v2/ui/config`` の ``features.ai_summary_enabled`` が ``true`` になっていることを確認します。
 
-``rag.summary.enabled`` は FessConfig 系のプロパティで、管理画面からは設定できません。有効な間、 |Fess| は起動時に ``fess.log`` へ警告を出力します（ :doc:`experimental-features` を参照）。LLM の可用性チェックも、 ``rag.chat.enabled`` が ``false`` であっても実行されます。
+``rag.summary.enabled`` は FessConfig 系のプロパティで、管理画面からは設定できません。有効な間、 |Fess| は起動時に ``fess.log`` へ警告を出力します（ :doc:`experimental-features` を参照）。LLM の可用性チェックも、 ``rag.chat.enabled`` が ``false`` であっても実行されます。また、LLM プラグインがインストールされていれば、有効な間は管理画面の [システム > 全般] の「LLM」で LLM プロバイダーとログレベルを設定できます。
 
 AI要約の設定
 ------------
@@ -629,6 +629,9 @@ AI要約の設定
    * - ``rag.summary.context.max.chars``
      - 各ヒットのうち、LLM に渡す最大文字数。
      - ``1500``
+   * - ``rag.summary.log.enabled``
+     - AI要約の利用状況をチャットログに記録します。 ``rag.chat.log.enabled`` はチャットだけが対象です。
+     - ``true``
    * - ``rag.summary.circuit.breaker.seconds``
      - LLM が ``rate_limit`` 、 ``service_unavailable`` 、 ``auth_error`` 、 ``model_not_found`` のいずれかを返したあと、または回答のテキストが届く前に ``connection_error`` か ``timeout`` になったあと、LLM を呼び出さない秒数。この間、キャッシュにないリクエストには ``error`` イベントをすぐに返します。 ``0`` 以下でサーキットブレーカーを無効にします。
      - ``60``
@@ -639,7 +642,7 @@ AI要約の設定
      - キャッシュした要約を返す秒数。 ``0`` 以下でキャッシュを無効にします。
      - ``3600``
    * - ``rag.summary.max.tokens``
-     - 1 件の要約で LLM が生成してよいトークン数の上限。後述の ``summary`` プロンプトタイプの設定を適用したあとに掛けます。 ``0`` 以下の場合は、LLM プラグインが ``summary`` プロンプトタイプに設定した値のままになります。
+     - 1 件の要約で LLM が生成してよいトークン数の上限。後述の ``searchsummary`` プロンプトタイプの設定を適用したあとに掛けます。 ``0`` 以下の場合は、LLM プラグインが ``searchsummary`` プロンプトタイプに設定した値のままになります。
      - ``2048``
    * - ``api.summary.rate.limit.per.user.per.minute``
      - ユーザーごと（ゲストはクライアント IP ごと）の、1 分あたりの要約リクエスト数の上限。 ``0`` 以下で制限を無効にします。
@@ -648,21 +651,21 @@ AI要約の設定
 プロンプトタイプの設定
 ----------------------
 
-AI要約のプロンプトは |Fess| に組み込まれています。プラグインの ``fess_llm++.xml`` からは読み込まれないため、そのファイルを上書きしても変わりません。LLM へのリクエストには、AI検索モードが自身のリクエストに対して行うのと同じように、LLM プラグインの ``summary`` プロンプトタイプのパラメーターが使われます。チャットの ``summary`` プロンプトタイプと共有する次のキーが、AI要約にも適用されます。
+AI要約のプロンプトは |Fess| に組み込まれています。プラグインの ``fess_llm++.xml`` からは読み込まれないため、そのファイルを上書きしても変わりません。LLM へのリクエストには、LLM プラグインの ``searchsummary`` プロンプトタイプのパラメーターが使われます。このプロンプトタイプは AI要約専用で、チャット（AI検索モード）の ``summary`` プロンプトタイプとは別に調整します。AI要約には次のキーが適用されます。
 
-- ``rag.llm.{provider}.summary.temperature``
-- ``rag.llm.{provider}.summary.max.tokens``
-- ``rag.llm.{provider}.summary.thinking.budget``
-- ``summary`` プロンプトタイプのプロバイダー固有のキー（ ``rag.llm.ollama.summary.thinking.level`` 、 ``rag.llm.openai.summary.reasoning.effort`` 、 ``rag.llm.bedrock.summary.additional.model.request.fields`` など）
+- ``rag.llm.{provider}.searchsummary.temperature``
+- ``rag.llm.{provider}.searchsummary.max.tokens``
+- ``rag.llm.{provider}.searchsummary.thinking.budget``
+- ``searchsummary`` プロンプトタイプのプロバイダー固有のキー（ ``rag.llm.ollama.searchsummary.thinking.level`` 、 ``rag.llm.openai.searchsummary.reasoning.effort`` 、 ``rag.llm.bedrock.searchsummary.additional.model.request.fields`` など）
 
-``{provider}`` はプロバイダー名に置き換えます。値と既定値は各プロバイダーのページ（ :doc:`llm-ollama` 、 :doc:`llm-openai` 、 :doc:`llm-gemini` 、 :doc:`llm-bedrock` ）を参照してください。 ``rag.llm.{provider}.summary.context.max.chars`` はAI要約では使われず、 ``rag.summary.context.max.chars`` が使われます。プロバイダーの同時実行数の制限（ ``rag.llm.{provider}.max.concurrent.requests`` ）は、チャットと共有されます。
+``{provider}`` はプロバイダー名に置き換えます。値と既定値は各プロバイダーのページ（ :doc:`llm-ollama` 、 :doc:`llm-openai` 、 :doc:`llm-gemini` 、 :doc:`llm-bedrock` ）を参照してください。 15.11 の LLM プラグインは、 ``searchsummary`` に ``summary`` と同じ生成パラメーター（temperature や max.tokens など）の既定値を与えます。 ``rag.llm.{provider}.searchsummary.context.max.chars`` はAI要約では使われず、 ``rag.summary.context.max.chars`` が使われます。プロバイダーの同時実行数の制限（ ``rag.llm.{provider}.max.concurrent.requests`` ）は、チャットと共有されます。
 
 注意事項
 --------
 
 - ユーザーが検索できる上位ヒットのタイトル、URL、テキストが LLM プロバイダーに送られます。クラウドのプロバイダーを使う場合、これらは環境の外に出ます。
 - 要約は、検索のヒットだけから、検索と同じロールフィルターで書かれます。 ``rag.chat.permissions`` 、 ``rag.chat.labels`` 、 ``rag.chat.response.language`` などのチャットの設定は適用されず、要約は質問と同じ言語で書かれます。
-- LLM を呼び出すたびの利用状況は、 ``rag.chat.log.enabled`` が ``true`` の間、チャットログ（チャットタイプ ``summary`` ）に記録されます。質問と要約は記録されません。検索は、LLM 名をアクセスタイプとして検索ログに記録されます。
+- LLM を呼び出すたびの利用状況は、 ``rag.summary.log.enabled`` が ``true`` （デフォルト）の間、チャットログ（チャットタイプ ``summary`` ）に記録され、検索ログ画面の「AI要約」タブに表示されます。質問と要約は記録されません。検索は、LLM 名をアクセスタイプとして検索ログに記録されます。
 - API、イベント、キャッシュについては :doc:`../api/api-summary` を参照してください。
 
 トラブルシューティング
@@ -689,7 +692,7 @@ AI検索モードボタンが検索画面に表示されない
 3. ``rag.llm.name`` の値がインストール済みプラグインと一致しているか
 
    - 既定値は ``ollama`` です。Geminiプラグインだけを入れている場合などは、明示的に ``gemini`` （または ``openai``）に変更する必要があります
-   - 設定方法 (a): 管理画面 > システム > 全般 のAI検索セクションで ``rag.llm.name`` を編集して保存
+   - 設定方法 (a): 管理画面 > システム > 全般 のLLMセクションで ``rag.llm.name`` を編集して保存
    - 設定方法 (b): 起動時の ``FESS_JAVA_OPTS`` に ``-Dfess.system.rag.llm.name=gemini`` を含める（OpenSearch にまだ値が保存されていない初回のみデフォルトとして効きます）
 
 4. 起動ログに ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` のような WARN が継続して出ていないか

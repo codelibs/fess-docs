@@ -68,8 +68,15 @@ Onglets
   par intention et par modèle. L'utilisation du chat est enregistrée tant que
   ``rag.chat.log.enabled`` (par défaut : ``true``) est activé. Les questions et les réponses ne sont
   pas enregistrées. Le nombre de jetons n'est enregistré que si le plugin LLM le communique.
+  Les requêtes de résumé IA ne sont pas comptées ici.
 
   |image5|
+
+- **Résumé IA** : les requêtes, les utilisateurs, le total de jetons, le temps de réponse moyen et le
+  taux d'erreur du résumé IA, avec les principaux utilisateurs et les requêtes par modèle.
+  L'utilisation du résumé IA est enregistrée tant que ``rag.summary.log.enabled`` (par défaut :
+  ``true``) est activé. Les questions et les résumés ne sont pas enregistrés. Le nombre de jetons
+  n'est enregistré que si le plugin LLM le communique.
 
 - **Journaux** : la liste des journaux individuels ; voir « Liste des journaux » ci-dessous.
 

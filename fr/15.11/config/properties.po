@@ -2109,6 +2109,9 @@ msgstr "Nombre de premiers résultats de recherche à partir desquels le résum�
 msgid "Maximum number of characters of each hit that is given to the LLM for the AI summary."
 msgstr "Nombre maximal de caractères de chaque résultat transmis au LLM pour le résumé IA."
 
+msgid "Whether to record the usage of each AI summary request (user, time, LLM calls and tokens) in the chat log. The question and the answer are never recorded."
+msgstr "Indique s'il faut enregistrer l'utilisation de chaque requête de résumé IA (utilisateur, heure, appels au LLM et tokens) dans le journal de chat. La question et la réponse ne sont jamais enregistrées."
+
 msgid "Seconds the AI summary skips the LLM after it was rate limited, unavailable, unauthorized, unreachable or without the model (0 or less disables)."
 msgstr "Nombre de secondes pendant lesquelles le résumé IA n'appelle pas le LLM après que celui-ci a limité le débit, a été indisponible, a refusé les identifiants ou a été injoignable, ou n'avait pas le modèle (0 ou moins désactive)."
 
@@ -2118,8 +2121,8 @@ msgstr "Nombre maximal de résumés IA en cache ; au-delà, les moins récemment
 msgid "Seconds a cached AI summary is served (0 or less disables the cache)."
 msgstr "Nombre de secondes pendant lesquelles un résumé IA en cache est servi (0 ou moins désactive le cache)."
 
-msgid "Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the summary prompt type). The sampling and the thinking of the AI summary are those of the summary prompt type of the LLM plugin (rag.llm.<name>.summary.*)."
-msgstr "Limite supérieure du nombre de jetons que le LLM peut générer pour un résumé IA (0 ou moins conserve ce que le plugin LLM définit pour le type de prompt summary). L'échantillonnage et la réflexion du résumé IA sont ceux du type de prompt summary du plugin LLM (rag.llm.<name>.summary.*)."
+msgid "Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the searchsummary prompt type). The sampling and the thinking of the AI summary are those of the searchsummary prompt type of the LLM plugin (rag.llm.<name>.searchsummary.*). The summary prompt type (rag.llm.<name>.summary.*) is the chat's."
+msgstr "Limite supérieure du nombre de jetons que le LLM peut générer pour un résumé IA (0 ou moins conserve ce que le plugin LLM définit pour le type de prompt searchsummary). L'échantillonnage et la réflexion du résumé IA sont ceux du type de prompt searchsummary du plugin LLM (rag.llm.<name>.searchsummary.*). Le type de prompt summary (rag.llm.<name>.summary.*) est celui du chat."
 
 msgid "Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit."
 msgstr "Nombre maximal de requêtes de résumé IA par minute pour chaque utilisateur (pour chaque IP client dans le cas d'un invité). 0 ou moins désactive la limite."

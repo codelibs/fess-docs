@@ -597,7 +597,7 @@ AI 摘要根据搜索的前几条命中结果写出一段简短的回答，并�
 
 3. 使用支持它的主题，并确认 ``GET /api/v2/ui/config`` 的 ``features.ai_summary_enabled`` 为 ``true`` 。
 
-``rag.summary.enabled`` 是 FessConfig 系列的属性，无法在管理界面中设置。启用期间， |Fess| 会在启动时向 ``fess.log`` 输出警告（请参阅 :doc:`experimental-features` ）。即使 ``rag.chat.enabled`` 为 ``false`` ，也会执行 LLM 的可用性检查。
+``rag.summary.enabled`` 是 FessConfig 系列的属性，无法在管理界面中设置。启用期间， |Fess| 会在启动时向 ``fess.log`` 输出警告（请参阅 :doc:`experimental-features` ）。即使 ``rag.chat.enabled`` 为 ``false`` ，也会执行 LLM 的可用性检查。此外，启用期间只要安装了 LLM 插件，就可以在管理界面“系统 > 通用”的“LLM”区段中设置 LLM 提供商和日志级别。
 
 AI 摘要的设置
 -------------
@@ -620,6 +620,9 @@ AI 摘要的设置
    * - ``rag.summary.context.max.chars``
      - 每条命中结果中传递给 LLM 的最大字符数。
      - ``1500``
+   * - ``rag.summary.log.enabled``
+     - 在聊天日志中记录 AI 摘要的使用情况。 ``rag.chat.log.enabled`` 仅针对聊天。
+     - ``true``
    * - ``rag.summary.circuit.breaker.seconds``
      - LLM 返回 ``rate_limit`` 、 ``service_unavailable`` 、 ``auth_error`` 或 ``model_not_found`` 之后，或在回答文本到达之前出现 ``connection_error`` 或 ``timeout`` 之后，不调用 LLM 的秒数。在此期间，对未命中缓存的请求立即返回 ``error`` 事件。设置为 ``0`` 以下的值将禁用熔断器。
      - ``60``
@@ -630,7 +633,7 @@ AI 摘要的设置
      - 提供已缓存摘要的秒数。设置为 ``0`` 以下的值将禁用缓存。
      - ``3600``
    * - ``rag.summary.max.tokens``
-     - LLM 为一条摘要可生成的 token 数的上限，在应用下述 ``summary`` 提示词类型的设置之后再施加。设置为 ``0`` 以下的值时，保持 LLM 插件为 ``summary`` 提示词类型所设置的值。
+     - LLM 为一条摘要可生成的 token 数的上限，在应用下述 ``searchsummary`` 提示词类型的设置之后再施加。设置为 ``0`` 以下的值时，保持 LLM 插件为 ``searchsummary`` 提示词类型所设置的值。
      - ``2048``
    * - ``api.summary.rate.limit.per.user.per.minute``
      - 每个用户（访客为每个客户端 IP）每分钟的摘要请求数上限。设置为 ``0`` 以下的值将禁用该限制。
@@ -639,21 +642,21 @@ AI 摘要的设置
 提示词类型的设置
 ----------------
 
-AI 摘要的提示词内置于 |Fess| 。它不会从插件的 ``fess_llm++.xml`` 中读取，因此覆盖该文件不会改变它。对 LLM 的请求会使用 LLM 插件的 ``summary`` 提示词类型的参数，与 AI 搜索模式对其自身请求的做法相同。与聊天的 ``summary`` 提示词类型共用的以下键也适用于 AI 摘要：
+AI 摘要的提示词内置于 |Fess| 。它不会从插件的 ``fess_llm++.xml`` 中读取，因此覆盖该文件不会改变它。对 LLM 的请求会使用 LLM 插件的 ``searchsummary`` 提示词类型的参数。该提示词类型仅用于 AI 摘要，与聊天（AI 搜索模式）的 ``summary`` 提示词类型分开调整。以下键适用于 AI 摘要：
 
-- ``rag.llm.{provider}.summary.temperature``
-- ``rag.llm.{provider}.summary.max.tokens``
-- ``rag.llm.{provider}.summary.thinking.budget``
-- ``summary`` 提示词类型中各提供商特有的键（例如 ``rag.llm.ollama.summary.thinking.level`` 、 ``rag.llm.openai.summary.reasoning.effort`` 、 ``rag.llm.bedrock.summary.additional.model.request.fields`` ）
+- ``rag.llm.{provider}.searchsummary.temperature``
+- ``rag.llm.{provider}.searchsummary.max.tokens``
+- ``rag.llm.{provider}.searchsummary.thinking.budget``
+- ``searchsummary`` 提示词类型中各提供商特有的键（例如 ``rag.llm.ollama.searchsummary.thinking.level`` 、 ``rag.llm.openai.searchsummary.reasoning.effort`` 、 ``rag.llm.bedrock.searchsummary.additional.model.request.fields`` ）
 
-``{provider}`` 替换为提供商名称。取值和默认值请参阅各提供商的页面（ :doc:`llm-ollama` 、 :doc:`llm-openai` 、 :doc:`llm-gemini` 、 :doc:`llm-bedrock` ）。AI 摘要不使用 ``rag.llm.{provider}.summary.context.max.chars`` ，而使用 ``rag.summary.context.max.chars`` 。提供商的并发数限制（ ``rag.llm.{provider}.max.concurrent.requests`` ）与聊天共用。
+``{provider}`` 替换为提供商名称。取值和默认值请参阅各提供商的页面（ :doc:`llm-ollama` 、 :doc:`llm-openai` 、 :doc:`llm-gemini` 、 :doc:`llm-bedrock` ）。15.11 版的 LLM 插件为 ``searchsummary`` 提供与 ``summary`` 相同的生成参数（temperature、max.tokens 等）默认值。AI 摘要不使用 ``rag.llm.{provider}.searchsummary.context.max.chars`` ，而使用 ``rag.summary.context.max.chars`` 。提供商的并发数限制（ ``rag.llm.{provider}.max.concurrent.requests`` ）与聊天共用。
 
 注意事项
 --------
 
 - 用户可以搜索到的前几条命中结果的标题、URL 和文本会发送给 LLM 提供商。使用云端提供商时，这些内容会离开您的环境。
 - 摘要仅根据搜索的命中结果生成，使用与搜索相同的角色过滤器。 ``rag.chat.permissions`` 、 ``rag.chat.labels`` 、 ``rag.chat.response.language`` 等聊天设置不适用，摘要使用与问题相同的语言。
-- 当 ``rag.chat.log.enabled`` 为 ``true`` 时，每次 LLM 调用的使用情况会记录到聊天日志（聊天类型 ``summary`` ）中。不会记录问题和摘要。搜索会以 LLM 名称作为访问类型记录到搜索日志中。
+- 当 ``rag.summary.log.enabled`` 为 ``true`` （默认）时，每次 LLM 调用的使用情况会记录到聊天日志（聊天类型 ``summary`` ）中，并显示在搜索日志页面的“AI 摘要”标签页中。不会记录问题和摘要。搜索会以 LLM 名称作为访问类型记录到搜索日志中。
 - 关于 API、事件和缓存，请参阅 :doc:`../api/api-summary` 。
 
 故障排除
@@ -680,7 +683,7 @@ AI 摘要的提示词内置于 |Fess| 。它不会从插件的 ``fess_llm++.xml`
 3. ``rag.llm.name`` 的值是否与已安装的插件一致
 
    - 默认值是 ``ollama``\ 。如仅安装 Gemini 插件等情况下，需要显式改为 ``gemini`` （或 ``openai``）
-   - 设置方法（a）：在管理界面 > 系统 > 通用 的“AI搜索”区段中编辑 ``rag.llm.name`` 并保存
+   - 设置方法（a）：在管理界面 > 系统 > 通用 的“LLM”区段中编辑 ``rag.llm.name`` 并保存
    - 设置方法（b）：在启动时的 ``FESS_JAVA_OPTS`` 中包含 ``-Dfess.system.rag.llm.name=gemini`` （仅在 OpenSearch 尚未保存值的首次启动时作为默认值生效）
 
 4. 启动日志中是否持续出现 ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` 类似的 WARN

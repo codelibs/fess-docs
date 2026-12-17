@@ -2478,6 +2478,9 @@ Web
   * - rag.summary.context.max.chars
     - Maximum number of characters of each hit that is given to the LLM for the AI summary.
     - ``1500``
+  * - rag.summary.log.enabled
+    - Whether to record the usage of each AI summary request (user, time, LLM calls and tokens) in the chat log. The question and the answer are never recorded.
+    - ``true``
   * - rag.summary.circuit.breaker.seconds
     - Seconds the AI summary skips the LLM after it was rate limited, unavailable, unauthorized, unreachable or without the model (0 or less disables).
     - ``60``
@@ -2488,7 +2491,7 @@ Web
     - Seconds a cached AI summary is served (0 or less disables the cache).
     - ``3600``
   * - rag.summary.max.tokens
-    - Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the summary prompt type). The sampling and the thinking of the AI summary are those of the summary prompt type of the LLM plugin (rag.llm.<name>.summary.\*).
+    - Upper bound of the tokens the LLM may generate for one AI summary (0 or less keeps what the LLM plugin sets for the searchsummary prompt type). The sampling and the thinking of the AI summary are those of the searchsummary prompt type of the LLM plugin (rag.llm.<name>.searchsummary.\*). The summary prompt type (rag.llm.<name>.summary.\*) is the chat's.
     - ``2048``
   * - api.summary.rate.limit.per.user.per.minute
     - Maximum number of AI summary requests per minute for each user (each client IP for a guest). 0 or less disables the limit.

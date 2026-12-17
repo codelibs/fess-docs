@@ -274,6 +274,8 @@ OpenAIクライアントで使用可能なすべての設定項目です。 ``ra
      - 回答を生成するプロンプト
    * - ``summary``
      - 要約を生成するプロンプト
+   * - ``searchsummary``
+     - AI要約（ :ref:`rag-summary` を参照）
    * - ``faq``
      - FAQを生成するプロンプト
    * - ``direct``
@@ -330,6 +332,10 @@ OpenAIクライアントで使用可能なすべての設定項目です。 ``ra
      - 0.3
      - 2048
      - 要約生成
+   * - ``searchsummary``
+     - 0.3
+     - 2048
+     - AI要約
    * - ``queryregeneration``
      - 0.3
      - 256
@@ -480,7 +486,7 @@ Docker環境
 - ``FESS_PLUGINS=fess-llm-openai:15.11.0`` で ``run.sh`` がプラグイン JAR を自動取得して ``app/WEB-INF/plugin/`` に配置します
 - ``-Dfess.config.rag.chat.enabled=true`` で AI検索モードを有効化
 - ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 環境変数で API キー、 ``-Dfess.config.rag.llm.openai.model=...`` でモデルを指定
-- ``-Dfess.system.rag.llm.name=openai`` は OpenSearch にまだ値が書き込まれていない初回起動時にデフォルトとして効きます。起動後は管理画面「システム > 全般」のAI検索セクションでも変更できます
+- ``-Dfess.system.rag.llm.name=openai`` は OpenSearch にまだ値が書き込まれていない初回起動時にデフォルトとして効きます。起動後は管理画面「システム > 全般」のLLMセクションでも変更できます
 
 Proxy 経由でインターネットに接続する場合は、 |Fess| の ``http.proxy.*`` 設定を ``FESS_JAVA_OPTS`` 経由で指定してください（後述の「HTTPプロキシ経由の利用」を参照）。
 
