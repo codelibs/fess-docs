@@ -471,9 +471,9 @@ unvollständig gekennzeichnet (``partial`` ist in der Antwort der Such-API ``tru
 Ausgenommen davon sind Syntaxfehler in der Anfrage (``InvalidQueryException``) und das
 Überschreiten der Paging-Obergrenze (``ResultOffsetExceededException``) — diese werden
 unverändert als Fehler zurückgegeben. Zudem wird bei tiefen Seiten, auf denen keine Fusion
-durchgeführt wird (wo ``Startposition × 2`` größer oder gleich ``rank.fusion.window_size`` ist),
-eine im Hauptsucher aufgetretene Ausnahme unverändert als Fehler der Suchanfrage
-zurückgegeben.
+durchgeführt wird (wo ``start`` größer oder gleich ``rank.fusion.window_size`` plus dem
+``offset`` der Anfrage ist), eine im Hauptsucher aufgetretene Ausnahme unverändert als Fehler der
+Suchanfrage zurückgegeben.
 
 Kann der semantische Sucher den Embedding-Anbieter nicht erreichen oder schlägt die
 Embedding-Verarbeitung fehl (führt |Fess| die Fusion durch, auch wenn die Anfrage der Vektorsuche
@@ -504,12 +504,14 @@ Suchergebnisse weichen von Erwartungen ab
    Bedingungen für das Überspringen finden Sie unter :doc:`search-semantic`.
 3. Ergebnisse jedes Suchtyps einzeln überprüfen
 4. Den Wert von ``rank.fusion.rank_constant`` anpassen
-5. Bei tiefen Seiten (wo ``Startposition × 2`` größer oder gleich ``rank.fusion.window_size``
-   ist, standardmäßig also ab dem 101. Ergebnis) wird keine Fusion durchgeführt und nur der
-   Hauptsucher wird verwendet. Wenn Sie auf mehr Seiten fusionierte Ergebnisse wünschen, erhöhen
-   Sie ``rank.fusion.window_size``. Führt die Suchmaschine die Fusion durch, gibt
-   es diese Grenze nicht: Jede Seite wird fusioniert, bis zu ``rank.fusion.pagination_depth``
-   Ergebnisse (siehe :ref:`rank-fusion-engine`).
+5. Nur die obersten ``rank.fusion.window_size ÷ 2`` Ergebnisse sind nach dem fusionierten Score
+   geordnet. Danach (standardmäßig ab dem 101. Ergebnis) folgen die Ergebnisse des Hauptsuchers in
+   dessen Reihenfolge. Außerdem wird auf Seiten, bei denen ``start`` größer oder gleich
+   ``rank.fusion.window_size`` plus dem ``offset`` der Anfrage ist (standardmäßig ohne ``offset``
+   ab dem 201. Ergebnis), keine Fusion durchgeführt und nur der Hauptsucher verwendet. Wenn die
+   Fusion mehr Ergebnisse abdecken soll, erhöhen Sie ``rank.fusion.window_size``. Führt die
+   Suchmaschine die Fusion durch, gibt es diese Grenzen nicht: Jede Seite wird fusioniert, bis zu
+   ``rank.fusion.pagination_depth`` Ergebnisse (siehe :ref:`rank-fusion-engine`).
 
 Suche ist langsam
 -----------------

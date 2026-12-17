@@ -492,8 +492,8 @@ partiels (``partial`` vaut ``true`` dans la réponse de l'API de recherche).
 Font toutefois exception les erreurs de syntaxe de requête (``InvalidQueryException``) et les
 dépassements de la limite de pagination (``ResultOffsetExceededException``) : celles-ci sont
 retournées telles quelles en tant qu'erreurs. Par ailleurs, sur les pages profondes où la fusion
-n'est pas effectuée (où ``position de début × 2`` est supérieur ou égal à
-``rank.fusion.window_size``), une exception levée par le moteur principal est retournée telle
+n'est pas effectuée (où ``start`` est supérieur ou égal à ``rank.fusion.window_size`` augmenté de
+l'``offset`` de la requête), une exception levée par le moteur principal est retournée telle
 quelle en tant qu'erreur de la requête de recherche.
 
 Le moteur de recherche sémantique retourne des résultats vides lorsqu'il ne parvient pas à joindre
@@ -527,12 +527,15 @@ Les résultats de recherche diffèrent des attentes
    d'exclusion.
 3. Vérifier les résultats de chaque type de recherche individuellement
 4. Ajuster la valeur de ``rank.fusion.rank_constant``
-5. Sur les pages profondes (où ``position de début × 2`` est supérieur ou égal à
-   ``rank.fusion.window_size``, soit à partir du 101e résultat avec les valeurs par défaut), la
-   fusion n'est pas effectuée et seul le moteur principal est utilisé. Pour obtenir des résultats
-   fusionnés sur davantage de pages, augmentez ``rank.fusion.window_size``. Lorsque la fusion est
-   effectuée côté moteur de recherche, cette limite n'existe pas : toutes les pages sont
-   fusionnées, jusqu'à ``rank.fusion.pagination_depth`` résultats (voir :ref:`rank-fusion-engine`).
+5. Seuls les ``rank.fusion.window_size ÷ 2`` premiers résultats sont classés selon le score
+   fusionné. Ensuite (à partir du 101e résultat avec les valeurs par défaut) viennent les
+   résultats du moteur principal, dans son propre ordre. De plus, sur les pages où ``start`` est
+   supérieur ou égal à ``rank.fusion.window_size`` augmenté de l'``offset`` de la requête (à partir
+   du 201e résultat avec les valeurs par défaut et sans ``offset``), la fusion n'est pas effectuée
+   et seul le moteur principal est utilisé. Pour que la fusion couvre davantage de résultats,
+   augmentez ``rank.fusion.window_size``. Lorsque la fusion est effectuée côté moteur de
+   recherche, ces limites n'existent pas : toutes les pages sont fusionnées, jusqu'à
+   ``rank.fusion.pagination_depth`` résultats (voir :ref:`rank-fusion-engine`).
 
 La recherche est lente
 -----------------------
