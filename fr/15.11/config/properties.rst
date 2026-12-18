@@ -1898,6 +1898,9 @@ Web
   * - thumbnail.html.image.max.aspect.ratio
     - Rapport d'aspect maximal des images HTML dans les vignettes.
     - ``3.0``
+  * - thumbnail.html.image.max.pixels
+    - Nombre maximal de pixels d'une image HTML à partir de laquelle une vignette est créée.
+    - ``100000000``
   * - thumbnail.html.image.thumbnail.width
     - Largeur des images de vignette générées.
     - ``100``

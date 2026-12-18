@@ -203,6 +203,8 @@ Thumbnails are searched and displayed in the following order:
 2. The content value of a meta tag with property attribute "og:image"
 3. An appropriately sized image from an img tag
 
+The source image has to be a PNG, GIF, JPEG, BMP or WebP (lossy, without transparency) file of no more than ``thumbnail.html.image.max.pixels`` pixels (width x height).
+
 Configuration
 =============
 
@@ -230,6 +232,9 @@ The following items can be configured in ``app/WEB-INF/classes/fess_config.prope
 
     # Maximum aspect ratio (width:height or height:width)
     thumbnail.html.image.max.aspect.ratio=3.0
+
+    # Maximum number of pixels (width x height) of a source image
+    thumbnail.html.image.max.pixels=100000000
 
     # Generated thumbnail width
     thumbnail.html.image.thumbnail.width=100

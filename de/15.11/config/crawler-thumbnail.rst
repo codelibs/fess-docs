@@ -203,6 +203,8 @@ Thumbnail-Bilder werden in folgender Reihenfolge gesucht und angezeigt:
 2. Der Wert des content-Attributs eines meta-Tags mit property-Attribut "og:image"
 3. Bilder in geeigneter Größe für Thumbnails in img-Tags
 
+Als Quellbild dient eine PNG-, GIF-, JPEG-, BMP- oder WebP-Datei (verlustbehaftet, ohne Transparenz) mit höchstens ``thumbnail.html.image.max.pixels`` Pixeln (Breite x Höhe).
+
 Konfiguration
 =============
 
@@ -230,6 +232,9 @@ Die folgenden Optionen können in ``app/WEB-INF/classes/fess_config.properties``
 
     # Maximales Seitenverhältnis (Breite:Höhe oder Höhe:Breite)
     thumbnail.html.image.max.aspect.ratio=3.0
+
+    # Maximale Pixelanzahl (Breite x Höhe) eines Quellbildes
+    thumbnail.html.image.max.pixels=100000000
 
     # Generierte Thumbnail-Breite
     thumbnail.html.image.thumbnail.width=100

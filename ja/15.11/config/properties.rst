@@ -1898,6 +1898,9 @@ Web
   * - thumbnail.html.image.max.aspect.ratio
     - サムネイルに使用するHTML画像の最大アスペクト比。
     - ``3.0``
+  * - thumbnail.html.image.max.pixels
+    - サムネイルの作成元にするHTML画像の最大画素数。
+    - ``100000000``
   * - thumbnail.html.image.thumbnail.width
     - 生成されるサムネイル画像の幅。
     - ``100``

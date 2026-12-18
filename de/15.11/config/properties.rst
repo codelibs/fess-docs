@@ -1898,6 +1898,9 @@ Web
   * - thumbnail.html.image.max.aspect.ratio
     - Maximales Seitenverhältnis für HTML-Bilder in Thumbnails.
     - ``3.0``
+  * - thumbnail.html.image.max.pixels
+    - Maximale Pixelanzahl eines HTML-Bildes, aus dem ein Thumbnail erstellt wird.
+    - ``100000000``
   * - thumbnail.html.image.thumbnail.width
     - Breite generierter Thumbnail-Bilder.
     - ``100``

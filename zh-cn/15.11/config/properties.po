@@ -1533,6 +1533,9 @@ msgstr "缩略图中 HTML 图像的最小高度。"
 msgid "Maximum aspect ratio for HTML images in thumbnails."
 msgstr "缩略图中 HTML 图像的最大纵横比。"
 
+msgid "Maximum number of pixels of an HTML image to make a thumbnail from."
+msgstr "用于生成缩略图的 HTML 图像的最大像素数。"
+
 msgid "Width of generated thumbnail images."
 msgstr "生成的缩略图图像的宽度。"
 

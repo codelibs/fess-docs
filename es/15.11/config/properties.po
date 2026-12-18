@@ -1533,6 +1533,9 @@ msgstr "Alto mínimo de las imágenes HTML en las miniaturas."
 msgid "Maximum aspect ratio for HTML images in thumbnails."
 msgstr "Relación de aspecto máxima de las imágenes HTML en las miniaturas."
 
+msgid "Maximum number of pixels of an HTML image to make a thumbnail from."
+msgstr "Número máximo de píxeles de una imagen HTML a partir de la cual se crea una miniatura."
+
 msgid "Width of generated thumbnail images."
 msgstr "Ancho de las imágenes de miniatura generadas."
 

@@ -1898,6 +1898,9 @@ HTTP
   * - thumbnail.html.image.max.aspect.ratio
     - 썸네일의 HTML 이미지 최대 종횡비.
     - ``3.0``
+  * - thumbnail.html.image.max.pixels
+    - 썸네일을 만드는 원본 HTML 이미지의 최대 픽셀 수.
+    - ``100000000``
   * - thumbnail.html.image.thumbnail.width
     - 생성되는 썸네일 이미지의 너비.
     - ``100``

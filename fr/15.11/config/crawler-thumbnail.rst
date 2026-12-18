@@ -203,6 +203,8 @@ Les vignettes sont recherchées dans l'ordre suivant et affichées si elles sont
 2. Valeur de l'attribut content d'une balise meta avec l'attribut property défini sur "og:image"
 3. Image de taille appropriée pour une vignette dans une balise img
 
+L'image source doit être un fichier PNG, GIF, JPEG, BMP ou WebP (avec perte et sans transparence) d'au plus ``thumbnail.html.image.max.pixels`` pixels (largeur x hauteur).
+
 Configuration
 =============
 
@@ -230,6 +232,9 @@ Les options suivantes peuvent être configurées dans ``app/WEB-INF/classes/fess
 
     # Rapport d'aspect maximum (largeur:hauteur ou hauteur:largeur)
     thumbnail.html.image.max.aspect.ratio=3.0
+
+    # Nombre maximal de pixels (largeur x hauteur) d'une image source
+    thumbnail.html.image.max.pixels=100000000
 
     # Largeur des vignettes générées
     thumbnail.html.image.thumbnail.width=100

@@ -1898,6 +1898,9 @@ Web
   * - thumbnail.html.image.max.aspect.ratio
     - 缩略图中 HTML 图像的最大纵横比。
     - ``3.0``
+  * - thumbnail.html.image.max.pixels
+    - 用于生成缩略图的 HTML 图像的最大像素数。
+    - ``100000000``
   * - thumbnail.html.image.thumbnail.width
     - 生成的缩略图图像的宽度。
     - ``100``
