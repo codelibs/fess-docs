@@ -1473,6 +1473,12 @@ msgstr "Nombre maximum de valeurs d'un paramètre de requête répétable de l'A
 msgid "Maximum click-log timestamp (rt, epoch ms) accepted by the v2 click API. OWASP API4:2023."
 msgstr "Horodatage maximal du journal de clics (rt, epoch ms) accepté par l'API de clics v2. OWASP API4:2023."
 
+msgid "Maximum number of space-separated terms in the q parameter of the v2 suggest-words API."
+msgstr "Nombre maximal de termes séparés par des espaces dans le paramètre q de l'API suggest-words v2."
+
+msgid "Maximum number of distinct lang values accepted by the v2 suggest-words API."
+msgstr "Nombre maximal de valeurs lang distinctes acceptées par l'API suggest-words v2."
+
 msgid "Shard size of the terms aggregations of the search log, chat log and related query analytics. -1 leaves the size to OpenSearch."
 msgstr "Taille de shard des agrégations de termes dans l'analyse du journal de recherche, du journal de chat et des requêtes associées. -1 laisse la taille à OpenSearch."
 

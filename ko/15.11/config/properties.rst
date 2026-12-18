@@ -1781,10 +1781,10 @@ HTTP
     - 페이지당 가져올 스케줄 작업 레코드의 최대 수.
     - ``100``
   * - page.elevate.word.max.fetch.size
-    - 추천 인덱스에 기록하는 추가 단어의 총 최대 수(페이지당이 아님). 초과분은 무시됩니다.
+    - 페이지당 가져올 추가 단어 레코드의 최대 수.
     - ``1000``
   * - page.bad.word.max.fetch.size
-    - 추천과 관련 검색어에 적용하는 제외 단어의 총 최대 수(페이지당이 아님). 초과분은 무시됩니다.
+    - 페이지당 가져올 제외 단어 레코드의 최대 수.
     - ``1000``
   * - page.dictionary.max.fetch.size
     - 페이지당 가져올 사전 레코드의 최대 수.
@@ -1839,10 +1839,10 @@ HTTP
     - v2 클릭 API가 받아들이는 클릭 로그 타임스탬프(rt, epoch ms)의 최대값. OWASP API4:2023.
     - ``9999999999999``
   * - api.suggest.max.terms
-    - v2 추천 단어 API의 q에 지정할 수 있는 단어 (반각 또는 전각 공백으로 구분) 의 최대 수. 초과하면 HTTP 400이 됩니다.
+    - v2 suggest-words API의 q 파라미터에 지정할 수 있는 공백 구분 단어의 최대 수.
     - ``20``
   * - api.suggest.max.languages
-    - v2 추천 단어 API가 사용하는 언어 (lang) 의 최대 수. 초과분은 무시됩니다.
+    - v2 suggest-words API가 허용하는 서로 다른 lang 값의 최대 수.
     - ``5``
   * - searchlog.agg.shard.size
     - 검색 로그, 채팅 로그, 관련 쿼리 분석의 terms 집계에 사용하는 샤드 크기입니다. -1이면 크기를 OpenSearch에 맡깁니다.

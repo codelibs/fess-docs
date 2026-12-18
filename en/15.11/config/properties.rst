@@ -1781,10 +1781,10 @@ Web
     - Maximum number of scheduled job records to fetch per page.
     - ``100``
   * - page.elevate.word.max.fetch.size
-    - Maximum number of elevate words written to the suggest index in total (not per page). Words beyond this number are ignored.
+    - Maximum number of elevate word records to fetch per page.
     - ``1000``
   * - page.bad.word.max.fetch.size
-    - Maximum number of bad words applied to suggestions and related queries in total (not per page). Words beyond this number are ignored.
+    - Maximum number of bad word records to fetch per page.
     - ``1000``
   * - page.dictionary.max.fetch.size
     - Maximum number of dictionary records to fetch per page.
@@ -1839,10 +1839,10 @@ Web
     - Maximum click-log timestamp (rt, epoch ms) accepted by the v2 click API. OWASP API4:2023.
     - ``9999999999999``
   * - api.suggest.max.terms
-    - Maximum number of terms (separated by spaces or ideographic spaces) in q of the v2 suggest-words API. Exceeding it results in HTTP 400.
+    - Maximum number of space-separated terms in the q parameter of the v2 suggest-words API.
     - ``20``
   * - api.suggest.max.languages
-    - Maximum number of languages (lang) used by the v2 suggest-words API. Those beyond it are ignored.
+    - Maximum number of distinct lang values accepted by the v2 suggest-words API.
     - ``5``
   * - searchlog.agg.shard.size
     - Shard size of the terms aggregations of the search log, chat log and related query analytics. -1 leaves the size to OpenSearch.

@@ -1781,10 +1781,10 @@ Web
     - Nombre maximum d'enregistrements de jobs planifiés à récupérer par page.
     - ``100``
   * - page.elevate.word.max.fetch.size
-    - Nombre total maximum de mots ajoutés écrits dans l'index de suggestion (et non par page). Les mots au-delà de ce nombre sont ignorés.
+    - Nombre maximum d'enregistrements de mots ajoutés à récupérer par page.
     - ``1000``
   * - page.bad.word.max.fetch.size
-    - Nombre total maximum de mots interdits appliqués aux suggestions et aux requêtes associées (et non par page). Les mots au-delà de ce nombre sont ignorés.
+    - Nombre maximum d'enregistrements de mots interdits à récupérer par page.
     - ``1000``
   * - page.dictionary.max.fetch.size
     - Nombre maximum d'enregistrements de dictionnaires à récupérer par page.
@@ -1839,10 +1839,10 @@ Web
     - Horodatage maximal du journal de clics (rt, epoch ms) accepté par l'API de clics v2. OWASP API4:2023.
     - ``9999999999999``
   * - api.suggest.max.terms
-    - Nombre maximal de termes (séparés par des espaces ou des espaces idéographiques) dans q de l'API suggest-words v2. Le dépasser entraîne une réponse HTTP 400.
+    - Nombre maximal de termes séparés par des espaces dans le paramètre q de l'API suggest-words v2.
     - ``20``
   * - api.suggest.max.languages
-    - Nombre maximal de langues (lang) utilisées par l'API suggest-words v2. Les suivantes sont ignorées.
+    - Nombre maximal de valeurs lang distinctes acceptées par l'API suggest-words v2.
     - ``5``
   * - searchlog.agg.shard.size
     - Taille de shard des agrégations de termes dans l'analyse du journal de recherche, du journal de chat et des requêtes associées. -1 laisse la taille à OpenSearch.
