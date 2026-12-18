@@ -1781,10 +1781,10 @@ Web
     - Número máximo de registros de trabajo programado que se obtienen por página.
     - ``100``
   * - page.elevate.word.max.fetch.size
-    - Número máximo de registros de palabra adicional que se obtienen por página.
+    - Número máximo total de palabras adicionales que se escriben en el índice de sugerencias (no por página). Las que excedan este número se ignoran.
     - ``1000``
   * - page.bad.word.max.fetch.size
-    - Número máximo de registros de palabra no deseada que se obtienen por página.
+    - Número máximo total de palabras no deseadas que se aplican a las sugerencias y a las consultas relacionadas (no por página). Las que excedan este número se ignoran.
     - ``1000``
   * - page.dictionary.max.fetch.size
     - Número máximo de registros de diccionario que se obtienen por página.
@@ -1838,6 +1838,12 @@ Web
   * - api.click.max.timestamp
     - Marca de tiempo máxima del registro de clics (rt, epoch ms) que acepta la API de clics v2. OWASP API4:2023.
     - ``9999999999999``
+  * - api.suggest.max.terms
+    - Número máximo de términos (separados por espacios o espacios ideográficos) en q de la API suggest-words v2. Si se supera, se devuelve HTTP 400.
+    - ``20``
+  * - api.suggest.max.languages
+    - Número máximo de idiomas (lang) que usa la API suggest-words v2. Los que lo superan se ignoran.
+    - ``5``
   * - searchlog.agg.shard.size
     - Tamaño de shard de las agregaciones de términos del análisis del registro de búsqueda, del registro de chat y de las consultas relacionadas. -1 deja el tamaño a OpenSearch.
     - ``-1``

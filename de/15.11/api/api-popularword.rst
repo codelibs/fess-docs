@@ -28,11 +28,11 @@ Die verfügbaren Anfrageparameter sind wie folgt:
 .. list-table:: Anfrageparameter
 
    * - seed
-     - Seed zum Abrufen beliebter Wörter (Zeichenkette). Durch diesen Wert können verschiedene Muster von Wörtern abgerufen werden. (Beispiel) ``seed=123``
+     - Seed zum Abrufen beliebter Wörter (Zeichenkette). Durch diesen Wert können verschiedene Muster von Wörtern abgerufen werden. Die maximale Länge beträgt ``api.param.max.length`` (Standardwert 1000) Zeichen. Bei Überschreitung wird ein ``invalid_request``-Fehler (HTTP 400) zurückgegeben. (Beispiel) ``seed=123``
    * - label
-     - Zu filternder Label-Name. Kann mehrfach angegeben werden (Array). (Beispiel) ``label=java``
+     - Zu filternder Label-Name. Kann mehrfach angegeben werden (Array). Höchstens ``api.param.max.array.size`` (Standardwert 100) Werte mit jeweils höchstens ``api.param.max.length`` (Standardwert 1000) Zeichen. Bei Überschreitung wird ein ``invalid_request``-Fehler (HTTP 400) zurückgegeben. (Beispiel) ``label=java``
    * - field
-     - Feldname zur Generierung beliebter Wörter. Kann mehrfach angegeben werden (Array). (Beispiel) ``field=label``
+     - Feldname zur Generierung beliebter Wörter. Kann mehrfach angegeben werden (Array). Für Anzahl und Länge der Werte gelten dieselben Grenzen wie bei ``label``. (Beispiel) ``field=label``
 
 Antwort
 -------

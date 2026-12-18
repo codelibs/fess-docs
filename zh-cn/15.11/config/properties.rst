@@ -1781,10 +1781,10 @@ Web
     - 每页获取的计划作业记录的最大数量。
     - ``100``
   * - page.elevate.word.max.fetch.size
-    - 每页获取的提升词记录的最大数量。
+    - 写入建议索引的提升词的总数上限（不是每页）。超出的部分将被忽略。
     - ``1000``
   * - page.bad.word.max.fetch.size
-    - 每页获取的屏蔽词记录的最大数量。
+    - 应用于搜索建议和相关查询的屏蔽词的总数上限（不是每页）。超出的部分将被忽略。
     - ``1000``
   * - page.dictionary.max.fetch.size
     - 每页获取的字典记录的最大数量。
@@ -1838,6 +1838,12 @@ Web
   * - api.click.max.timestamp
     - v2 点击 API 接受的点击日志时间戳（rt，epoch 毫秒）的最大值。OWASP API4:2023。
     - ``9999999999999``
+  * - api.suggest.max.terms
+    - v2 建议词 API 的 q 中可指定的词（以半角或全角空格分隔）的最大数量。超过时返回 HTTP 400。
+    - ``20``
+  * - api.suggest.max.languages
+    - v2 建议词 API 使用的语言（lang）的最大数量。超出部分会被忽略。
+    - ``5``
   * - searchlog.agg.shard.size
     - 搜索日志、聊天日志和相关查询分析中 terms 聚合所用的分片大小。-1 表示由 OpenSearch 决定。
     - ``-1``

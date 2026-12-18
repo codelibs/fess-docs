@@ -35,15 +35,15 @@ HTTP 메서드          GET
 .. list-table:: 요청 파라미터
 
    * - q
-     - 추천을 수행할 검색어 (접두사). 생략한 경우 접두사 필터링 없이 추천 단어를 반환합니다. (예) ``q=fes``
+     - 추천을 수행할 검색어 (접두사). 생략한 경우 접두사 필터링 없이 추천 단어를 반환합니다. 최대 문자 수는 ``api.param.max.length`` (기본값 1000), 단어 수 (반각 또는 전각 공백으로 구분) 는 ``api.suggest.max.terms`` (기본값 20) 까지입니다. 초과한 경우 ``invalid_request`` 오류 (HTTP 400) 가 됩니다. (예) ``q=fes``
    * - num
      - 추천되는 단어의 최대 수 (1 이상의 정수). 기본값 ``10`` . 0 이하이면 ``invalid_request`` (HTTP 400) 가 됩니다. ``paging.search.page.max.size`` (기본값 ``100`` ) 를 초과하는 값은 그 값으로 제한됩니다. 숫자 이외의 값을 지정한 경우 기본값이 사용됩니다. (예) ``num=20``
    * - fn
-     - 추천 대상을 좁히는 필드 이름. 반복 지정으로 배열로 처리됩니다. (예) ``fn=content&fn=title``
+     - 추천 대상을 좁히는 필드 이름. 반복 지정으로 배열로 처리됩니다. 값은 ``api.param.max.array.size`` (기본값 100) 개까지, 각 값은 ``api.param.max.length`` (기본값 1000) 자까지입니다. 초과한 경우 ``invalid_request`` 오류 (HTTP 400) 가 됩니다. (예) ``fn=content&fn=title``
    * - lang
-     - 검색 언어 지정. 반복 지정으로 배열로 처리됩니다. (예) ``lang=en``
+     - 검색 언어 지정. 반복 지정으로 배열로 처리됩니다. 값은 ``query.language.mapping`` 에 따라 언어 코드로 변환되며 (예: ``en-US`` 는 ``en``), 지원하지 않는 값과 중복 값은 제외됩니다. 지정 순서대로 앞의 ``api.suggest.max.languages`` (기본값 5) 개가 사용되고, 나머지는 오류 없이 무시됩니다. 값의 개수와 길이 제한은 ``fn`` 과 같습니다. (예) ``lang=en``
    * - label
-     - 필터링할 라벨 (태그) 이름. 반복 지정으로 배열로 처리됩니다. 지정한 값은 각 추천 단어의 ``types`` 에 대해 조회됩니다. (예) ``label=java``
+     - 필터링할 라벨 (태그) 이름. 반복 지정으로 배열로 처리됩니다. 지정한 값은 각 추천 단어의 ``types`` 에 대해 조회됩니다. 값의 개수와 길이 제한은 ``fn`` 과 같습니다. (예) ``label=java``
 
 .. note::
 
@@ -120,7 +120,7 @@ curl 명령으로 요청하는 예:
    * - 상태 코드
      - 설명
    * - 400 Bad Request
-     - ``num`` 이 ``0`` 이하인 경우. ``error.code`` 는 ``invalid_request`` 입니다.
+     - ``num`` 이 ``0`` 이하인 경우, ``q``, ``fn``, ``lang``, ``label`` 이 ``api.param.max.length`` 또는 ``api.param.max.array.size`` 를 초과한 경우, ``q`` 의 단어 수가 ``api.suggest.max.terms`` 를 초과한 경우. ``error.code`` 는 ``invalid_request`` 입니다.
    * - 401 Unauthorized
      - 인증이 필요한 경우 ("로그인 필요" 설정이 활성화되어 있고 익명 호출자이거나, 등록되지 않았거나 만료된 액세스 토큰이 포함된 요청).
    * - 405 Method Not Allowed

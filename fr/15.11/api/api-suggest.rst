@@ -35,15 +35,15 @@ Les paramètres de requête disponibles sont les suivants.
 .. list-table:: Paramètres de requête
 
    * - q
-     - Terme de recherche (préfixe) pour la suggestion. Si omis, les mots suggérés sont retournés sans filtrage par préfixe. (Ex.) ``q=fes``
+     - Terme de recherche (préfixe) pour la suggestion. Si omis, les mots suggérés sont retournés sans filtrage par préfixe. La longueur maximale est de ``api.param.max.length`` (valeur par défaut 1000) caractères et le nombre maximal de termes séparés par des espaces ou des espaces idéographiques est de ``api.suggest.max.terms`` (valeur par défaut 20). Dépasser l'une de ces limites entraîne une erreur ``invalid_request`` (HTTP 400). (Ex.) ``q=fes``
    * - num
      - Nombre maximum de mots suggérés (entier >= 1). Valeur par défaut ``10``. Une valeur inférieure ou égale à ``0`` produit ``invalid_request`` (HTTP 400). Une valeur supérieure à ``paging.search.page.max.size`` (``100`` par défaut) est plafonnée à cette valeur. Si une valeur non numérique est spécifiée, la valeur par défaut est utilisée. (Ex.) ``num=20``
    * - fn
-     - Nom de champ pour affiner les cibles de suggestion. Peut être répété pour être traité comme un tableau. (Ex.) ``fn=content&fn=title``
+     - Nom de champ pour affiner les cibles de suggestion. Peut être répété pour être traité comme un tableau. Au plus ``api.param.max.array.size`` (valeur par défaut 100) valeurs d'au plus ``api.param.max.length`` (valeur par défaut 1000) caractères chacune. Un dépassement entraîne une erreur ``invalid_request`` (HTTP 400). (Ex.) ``fn=content&fn=title``
    * - lang
-     - Langue de recherche. Peut être répété pour être traité comme un tableau. (Ex.) ``lang=en``
+     - Langue de recherche. Peut être répété pour être traité comme un tableau. Les valeurs sont converties en codes de langue selon ``query.language.mapping`` (par exemple ``en-US`` devient ``en``), et les valeurs non prises en charge ainsi que les doublons sont écartés. Les ``api.suggest.max.languages`` (valeur par défaut 5) premières dans l'ordre indiqué sont utilisées, les autres sont ignorées sans erreur. Les limites sur le nombre et la longueur des valeurs sont les mêmes que pour ``fn``. (Ex.) ``lang=en``
    * - label
-     - Nom d'étiquette (tag) pour filtrer. Peut être répété pour être traité comme un tableau. Les valeurs spécifiées sont comparées aux ``types`` de chaque mot suggéré. (Ex.) ``label=java``
+     - Nom d'étiquette (tag) pour filtrer. Peut être répété pour être traité comme un tableau. Les valeurs spécifiées sont comparées aux ``types`` de chaque mot suggéré. Les limites sur le nombre et la longueur des valeurs sont les mêmes que pour ``fn``. (Ex.) ``label=java``
 
 .. note::
 
@@ -120,7 +120,7 @@ En cas d'échec de l'API de suggestions, l'enveloppe d'erreur commune est retour
    * - Code de statut
      - Description
    * - 400 Bad Request
-     - ``num`` est inférieur ou égal à ``0``. ``error.code`` vaut ``invalid_request``.
+     - ``num`` est inférieur ou égal à ``0`` ; ``q``, ``fn``, ``lang`` ou ``label`` dépasse ``api.param.max.length`` ou ``api.param.max.array.size`` ; ou ``q`` contient plus de termes que ``api.suggest.max.terms``. ``error.code`` vaut ``invalid_request``.
    * - 401 Unauthorized
      - Authentification requise (connexion obligatoire activée avec un appelant anonyme, ou requête portant un jeton d'accès non enregistré ou expiré).
    * - 405 Method Not Allowed

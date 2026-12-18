@@ -1781,10 +1781,10 @@ Web
     - Maximale Anzahl von Datensätzen geplanter Jobs, die pro Seite abgerufen werden.
     - ``100``
   * - page.elevate.word.max.fetch.size
-    - Maximale Anzahl von Datensätzen für zusätzliche Wörter, die pro Seite abgerufen werden.
+    - Maximale Gesamtzahl der zusätzlichen Wörter, die in den Suggest-Index geschrieben werden (nicht pro Seite). Weitere Wörter werden ignoriert.
     - ``1000``
   * - page.bad.word.max.fetch.size
-    - Maximale Anzahl von Datensätzen für Ausschlusswörter, die pro Seite abgerufen werden.
+    - Maximale Gesamtzahl der Ausschlusswörter, die auf Vorschläge und verwandte Suchanfragen angewendet werden (nicht pro Seite). Weitere Wörter werden ignoriert.
     - ``1000``
   * - page.dictionary.max.fetch.size
     - Maximale Anzahl von Wörterbuch-Datensätzen, die pro Seite abgerufen werden.
@@ -1838,6 +1838,12 @@ Web
   * - api.click.max.timestamp
     - Maximaler Klickprotokoll-Zeitstempel (rt, Epoch ms), der von der v2-Klick-API akzeptiert wird. OWASP API4:2023.
     - ``9999999999999``
+  * - api.suggest.max.terms
+    - Maximale Anzahl der Begriffe (durch Leerzeichen oder ideografische Leerzeichen getrennt) in q der v2-Suggest-Words-API. Bei Überschreitung wird HTTP 400 zurückgegeben.
+    - ``20``
+  * - api.suggest.max.languages
+    - Maximale Anzahl der Sprachen (lang), die die v2-Suggest-Words-API verwendet. Darüber hinausgehende werden ignoriert.
+    - ``5``
   * - searchlog.agg.shard.size
     - Shard-Größe der Terms-Aggregationen in den Analysen von Suchprotokoll, Chat-Protokoll und verwandten Suchanfragen. -1 überlässt die Größe OpenSearch.
     - ``-1``

@@ -35,15 +35,15 @@ HTTP 方法            GET
 .. list-table:: 请求参数
 
    * - q
-     - 用于建议的搜索词（前缀）。如果省略，则不进行前缀过滤，直接返回建议词。（例）\ ``q=fes``
+     - 用于建议的搜索词（前缀）。如果省略，则不进行前缀过滤，直接返回建议词。最大长度为 ``api.param.max.length``\ （默认值 1000）个字符，以半角或全角空格分隔的词数上限为 ``api.suggest.max.terms``\ （默认值 20）。超过时返回 ``invalid_request`` 错误（HTTP 400）。（例）\ ``q=fes``
    * - num
      - 建议词的最大数量（1 以上的整数）。默认值 ``10``\ 。小于等于 0 时返回 ``invalid_request``\ （HTTP 400）。超过 ``paging.search.page.max.size``\ （默认值 ``100``\ ）的值会被限制为该值。如果指定了非数值，则使用默认值。（例）\ ``num=20``
    * - fn
-     - 限定建议范围的字段名。可重复指定，以数组形式处理。（例）\ ``fn=content&fn=title``
+     - 限定建议范围的字段名。可重复指定，以数组形式处理。最多 ``api.param.max.array.size``\ （默认值 100）个值，每个值最长 ``api.param.max.length``\ （默认值 1000）个字符。超过时返回 ``invalid_request`` 错误（HTTP 400）。（例）\ ``fn=content&fn=title``
    * - lang
-     - 搜索语言。可重复指定，以数组形式处理。（例）\ ``lang=en``
+     - 搜索语言。可重复指定，以数组形式处理。值按照 ``query.language.mapping`` 转换为语言代码（例如 ``en-US`` 转换为 ``en``\ ），不支持的值和重复的值会被去除。按指定顺序使用前 ``api.suggest.max.languages``\ （默认值 5）个，其余的会被忽略且不报错。值的个数和长度上限与 ``fn`` 相同。（例）\ ``lang=en``
    * - label
-     - 用于过滤的标签名。可重复指定，以数组形式处理。指定的值将与各建议词的 ``types`` 进行匹配。（例）\ ``label=java``
+     - 用于过滤的标签名。可重复指定，以数组形式处理。指定的值将与各建议词的 ``types`` 进行匹配。值的个数和长度上限与 ``fn`` 相同。（例）\ ``label=java``
 
 .. note::
 
@@ -120,7 +120,7 @@ HTTP 方法            GET
    * - 状态码
      - 说明
    * - 400 Bad Request
-     - ``num`` 小于等于 ``0`` 时。 ``error.code`` 为 ``invalid_request``\ 。
+     - ``num`` 小于等于 ``0``\ ，\ ``q``\ 、\ ``fn``\ 、\ ``lang``\ 、\ ``label`` 超过 ``api.param.max.length`` 或 ``api.param.max.array.size``\ ，或者 ``q`` 的词数超过 ``api.suggest.max.terms`` 时。\ ``error.code`` 为 ``invalid_request``\ 。
    * - 401 Unauthorized
      - 需要认证时（“需要登录”设置已启用且调用方为匿名，或请求携带了未注册或已过期的访问令牌）。
    * - 405 Method Not Allowed
