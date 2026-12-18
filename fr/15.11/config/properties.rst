@@ -1780,12 +1780,6 @@ Web
   * - page.scheduled.job.max.fetch.size
     - Nombre maximum d'enregistrements de jobs planifiés à récupérer par page.
     - ``100``
-  * - page.elevate.word.max.fetch.size
-    - Nombre maximum d'enregistrements de mots ajoutés à récupérer par page.
-    - ``1000``
-  * - page.bad.word.max.fetch.size
-    - Nombre maximum d'enregistrements de mots interdits à récupérer par page.
-    - ``1000``
   * - page.dictionary.max.fetch.size
     - Nombre maximum d'enregistrements de dictionnaires à récupérer par page.
     - ``1000``

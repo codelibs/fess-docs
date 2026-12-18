@@ -1780,12 +1780,6 @@ Web
   * - page.scheduled.job.max.fetch.size
     - 每页获取的计划作业记录的最大数量。
     - ``100``
-  * - page.elevate.word.max.fetch.size
-    - 每页获取的提升词记录的最大数量。
-    - ``1000``
-  * - page.bad.word.max.fetch.size
-    - 每页获取的屏蔽词记录的最大数量。
-    - ``1000``
   * - page.dictionary.max.fetch.size
     - 每页获取的字典记录的最大数量。
     - ``1000``
