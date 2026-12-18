@@ -713,7 +713,7 @@ Ein Upgrade von |Fess| aktualisiert kein von Ihnen installiertes Theme, zum Beis
 Ein Plugin-Katalog kann nicht auf lokale Dateien verweisen
 ----------------------------------------------------------
 
-In einem YAML-Plugin-Katalog (ein Eintrag von ``plugin.repositories``, der auf ``.yaml`` endet) muss die ``url`` jedes Artefakts mit ``http://`` oder ``https://`` beginnen. Bis 15.10 wurde jeder andere Wert als Pfad einer Datei auf dem |Fess|-Server gelesen, sodass ein Katalog ein JAR von einem lokalen Pfad installieren konnte. 15.11 lehnt eine solche URL ab, die Plugin-Ansicht und ``POST /api/admin/plugin`` melden jedoch weiterhin Erfolg; zu erkennen ist es nur an einer Warnung ``Failed to install`` in ``fess.log``. ``bin/fess-setup`` verwendet diese Kataloge nicht; ``--repository`` mit einer ``file:``-URL funktioniert wie bisher.
+In einem YAML-Plugin-Katalog (ein Eintrag von ``plugin.repositories``, der auf ``.yaml`` endet) muss die ``url`` jedes Artefakts mit ``http://`` oder ``https://`` beginnen. Bis 15.10 wurde jeder andere Wert als Pfad einer Datei auf dem |Fess|-Server gelesen. 15.11 lehnt eine solche URL ab, die Plugin-Ansicht und ``POST /api/admin/plugin`` melden jedoch weiterhin Erfolg; zu erkennen ist es nur an einer Warnung ``Failed to install`` in ``fess.log``. ``bin/fess-setup`` verwendet diese Kataloge nicht; ``--repository`` mit einer ``file:``-URL funktioniert wie bisher.
 
 Stellen Sie die JAR-Dateien über HTTP oder HTTPS bereit, oder laden Sie eine JAR-Datei auf der Registerkarte „Lokal“ der Plugin-Installation unter „Jar-Datei“ hoch, was wie bisher funktioniert (löschen Sie eine ältere Version des Plugins in der Liste der installierten Plugins).
 

@@ -568,7 +568,7 @@ Docker 版::
 插件目录不能指向本地文件
 ------------------------
 
-在 YAML 格式的插件目录（``plugin.repositories`` 中以 ``.yaml`` 结尾的条目）中，每个构件的 ``url`` 必须以 ``http://`` 或 ``https://`` 开头。15.10 及之前版本会把其他值当作 |Fess| 服务器上文件的路径读取，因此可以安装本地路径中的 JAR。15.11 会拒绝此类 URL，但插件页面和 ``POST /api/admin/plugin`` 仍返回成功，仅在 ``fess.log`` 中输出 ``Failed to install`` 警告。 ``bin/fess-setup`` 不使用这些目录，通过 ``--repository`` 指定 ``file:`` URL 的方式与以前相同。
+在 YAML 格式的插件目录（``plugin.repositories`` 中以 ``.yaml`` 结尾的条目）中，每个构件的 ``url`` 必须以 ``http://`` 或 ``https://`` 开头。15.10 及之前版本会把其他值当作 |Fess| 服务器上文件的路径读取。15.11 会拒绝此类 URL，但插件页面和 ``POST /api/admin/plugin`` 仍返回成功，仅在 ``fess.log`` 中输出 ``Failed to install`` 警告。 ``bin/fess-setup`` 不使用这些目录，通过 ``--repository`` 指定 ``file:`` URL 的方式与以前相同。
 
 请通过 HTTP 或 HTTPS 提供 JAR 文件，或在插件安装页面的“本地”选项卡的“Jar文件”中上传 JAR 文件，上传方式与以前相同（请从已安装插件列表中删除旧版本的插件）。
 
