@@ -1838,6 +1838,12 @@ Web
   * - api.click.max.timestamp
     - Maximum click-log timestamp (rt, epoch ms) accepted by the v2 click API. OWASP API4:2023.
     - ``9999999999999``
+  * - api.suggest.max.terms
+    - Maximum number of space-separated terms in the q parameter of the v2 suggest-words API.
+    - ``20``
+  * - api.suggest.max.languages
+    - Maximum number of distinct lang values accepted by the v2 suggest-words API.
+    - ``5``
   * - searchlog.agg.shard.size
     - Shard size of the terms aggregations of the search log, chat log and related query analytics. -1 leaves the size to OpenSearch.
     - ``-1``

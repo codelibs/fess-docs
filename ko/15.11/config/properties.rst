@@ -1838,6 +1838,12 @@ HTTP
   * - api.click.max.timestamp
     - v2 클릭 API가 받아들이는 클릭 로그 타임스탬프(rt, epoch ms)의 최대값. OWASP API4:2023.
     - ``9999999999999``
+  * - api.suggest.max.terms
+    - v2 suggest-words API의 q 파라미터에 지정할 수 있는 공백 구분 단어의 최대 수.
+    - ``20``
+  * - api.suggest.max.languages
+    - v2 suggest-words API가 허용하는 서로 다른 lang 값의 최대 수.
+    - ``5``
   * - searchlog.agg.shard.size
     - 검색 로그, 채팅 로그, 관련 쿼리 분석의 terms 집계에 사용하는 샤드 크기입니다. -1이면 크기를 OpenSearch에 맡깁니다.
     - ``-1``

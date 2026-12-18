@@ -35,15 +35,15 @@ The available request parameters are as follows:
 .. list-table:: Request Parameters
 
    * - q
-     - Search term (prefix) for suggestion. If omitted, suggest words are returned without prefix filtering. (Example) ``q=fes``
+     - Search term (prefix) for suggestion. If omitted, suggest words are returned without prefix filtering. The maximum length is ``api.param.max.length`` (default 1000) characters, and the maximum number of terms separated by spaces or ideographic spaces is ``api.suggest.max.terms`` (default 20). Exceeding either results in an ``invalid_request`` error (HTTP 400). (Example) ``q=fes``
    * - num
      - Maximum number of suggested words (integer, >= 1). Default ``10``. A value of ``0`` or less produces ``invalid_request`` (HTTP 400). A value above ``paging.search.page.max.size`` (default ``100``) is clamped to it. If a non-numeric value is specified, the default is used. (Example) ``num=20``
    * - fn
-     - Field name to narrow down suggestion targets. Can be specified multiple times (array). (Example) ``fn=content&fn=title``
+     - Field name to narrow down suggestion targets. Can be specified multiple times (array). Up to ``api.param.max.array.size`` (default 100) values of up to ``api.param.max.length`` (default 1000) characters each. Exceeding this results in an ``invalid_request`` error (HTTP 400). (Example) ``fn=content&fn=title``
    * - lang
-     - Search language. Can be specified multiple times (array). (Example) ``lang=en``
+     - Search language. Can be specified multiple times (array). Values are converted to language codes by ``query.language.mapping`` (for example, ``en-US`` becomes ``en``), and unsupported and duplicate values are dropped. The first ``api.suggest.max.languages`` (default 5) in the order given are used, and the rest are ignored without an error. The limits on the number and length of values are the same as for ``fn``. (Example) ``lang=en``
    * - label
-     - Label (tag) name to filter by. Can be specified multiple times (array). The specified values are matched against the ``types`` of each suggest word. (Example) ``label=java``
+     - Label (tag) name to filter by. Can be specified multiple times (array). The specified values are matched against the ``types`` of each suggest word. The limits on the number and length of values are the same as for ``fn``. (Example) ``label=java``
 
 .. note::
 
@@ -120,7 +120,7 @@ When the Suggest API fails, a common error envelope is returned. For details on 
    * - Status Code
      - Description
    * - 400 Bad Request
-     - ``num`` is ``0`` or less. ``error.code`` is ``invalid_request``.
+     - ``num`` is ``0`` or less; ``q``, ``fn``, ``lang`` or ``label`` exceeds ``api.param.max.length`` or ``api.param.max.array.size``; or ``q`` has more terms than ``api.suggest.max.terms``. ``error.code`` is ``invalid_request``.
    * - 401 Unauthorized
      - Authentication is required (the login-required setting is enabled with an anonymous caller, or the request carries an access token that is not registered or has expired).
    * - 405 Method Not Allowed

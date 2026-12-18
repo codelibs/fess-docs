@@ -1473,6 +1473,12 @@ msgstr "v2 API 可重复查询参数的最大值个数。"
 msgid "Maximum click-log timestamp (rt, epoch ms) accepted by the v2 click API. OWASP API4:2023."
 msgstr "v2 点击 API 接受的点击日志时间戳（rt，epoch 毫秒）的最大值。OWASP API4:2023。"
 
+msgid "Maximum number of space-separated terms in the q parameter of the v2 suggest-words API."
+msgstr "v2 suggest-words API 的 q 参数中以空格分隔的词的最大数量。"
+
+msgid "Maximum number of distinct lang values accepted by the v2 suggest-words API."
+msgstr "v2 suggest-words API 接受的不同 lang 值的最大数量。"
+
 msgid "Shard size of the terms aggregations of the search log, chat log and related query analytics. -1 leaves the size to OpenSearch."
 msgstr "搜索日志、聊天日志和相关查询分析中 terms 聚合所用的分片大小。-1 表示由 OpenSearch 决定。"
 

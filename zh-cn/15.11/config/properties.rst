@@ -1838,6 +1838,12 @@ Web
   * - api.click.max.timestamp
     - v2 点击 API 接受的点击日志时间戳（rt，epoch 毫秒）的最大值。OWASP API4:2023。
     - ``9999999999999``
+  * - api.suggest.max.terms
+    - v2 suggest-words API 的 q 参数中以空格分隔的词的最大数量。
+    - ``20``
+  * - api.suggest.max.languages
+    - v2 suggest-words API 接受的不同 lang 值的最大数量。
+    - ``5``
   * - searchlog.agg.shard.size
     - 搜索日志、聊天日志和相关查询分析中 terms 聚合所用的分片大小。-1 表示由 OpenSearch 决定。
     - ``-1``

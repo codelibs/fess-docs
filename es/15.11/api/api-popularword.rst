@@ -28,11 +28,11 @@ Los parámetros de solicitud disponibles son los siguientes:
 .. list-table:: Parámetros de solicitud
 
    * - seed
-     - Semilla para obtener palabras populares (cadena de texto). Este valor permite obtener diferentes patrones de palabras. (Ejemplo) ``seed=123``
+     - Semilla para obtener palabras populares (cadena de texto). Este valor permite obtener diferentes patrones de palabras. La longitud máxima es de ``api.param.max.length`` (valor predeterminado: 1000) caracteres. Si se supera, se produce un error ``invalid_request`` (HTTP 400). (Ejemplo) ``seed=123``
    * - label
-     - Nombre de etiqueta para filtrar. Se puede repetir para tratarlo como un array. (Ejemplo) ``label=java``
+     - Nombre de etiqueta para filtrar. Se puede repetir para tratarlo como un array. Hasta ``api.param.max.array.size`` (valor predeterminado: 100) valores de hasta ``api.param.max.length`` (valor predeterminado: 1000) caracteres cada uno. Si se supera, se produce un error ``invalid_request`` (HTTP 400). (Ejemplo) ``label=java``
    * - field
-     - Nombre de campo para generar palabras populares. Se puede repetir para tratarlo como un array. (Ejemplo) ``field=label``
+     - Nombre de campo para generar palabras populares. Se puede repetir para tratarlo como un array. Los límites de número y longitud de los valores son los mismos que los de ``label``. (Ejemplo) ``field=label``
 
 Respuesta
 ---------

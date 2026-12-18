@@ -1838,6 +1838,12 @@ Web
   * - api.click.max.timestamp
     - Horodatage maximal du journal de clics (rt, epoch ms) accepté par l'API de clics v2. OWASP API4:2023.
     - ``9999999999999``
+  * - api.suggest.max.terms
+    - Nombre maximal de termes séparés par des espaces dans le paramètre q de l'API suggest-words v2.
+    - ``20``
+  * - api.suggest.max.languages
+    - Nombre maximal de valeurs lang distinctes acceptées par l'API suggest-words v2.
+    - ``5``
   * - searchlog.agg.shard.size
     - Taille de shard des agrégations de termes dans l'analyse du journal de recherche, du journal de chat et des requêtes associées. -1 laisse la taille à OpenSearch.
     - ``-1``

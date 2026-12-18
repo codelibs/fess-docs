@@ -1838,6 +1838,12 @@ Web
   * - api.click.max.timestamp
     - Maximaler Klickprotokoll-Zeitstempel (rt, Epoch ms), der von der v2-Klick-API akzeptiert wird. OWASP API4:2023.
     - ``9999999999999``
+  * - api.suggest.max.terms
+    - Maximale Anzahl durch Leerzeichen getrennter Begriffe im Parameter q der v2-API suggest-words.
+    - ``20``
+  * - api.suggest.max.languages
+    - Maximale Anzahl unterschiedlicher lang-Werte, die die v2-API suggest-words akzeptiert.
+    - ``5``
   * - searchlog.agg.shard.size
     - Shard-Größe der Terms-Aggregationen in den Analysen von Suchprotokoll, Chat-Protokoll und verwandten Suchanfragen. -1 überlässt die Größe OpenSearch.
     - ``-1``

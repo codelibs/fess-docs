@@ -28,11 +28,11 @@ The available request parameters are as follows:
 .. list-table:: Request Parameters
 
    * - seed
-     - Seed for retrieving popular words (string). This value allows you to obtain words in different patterns. (Example) ``seed=123``
+     - Seed for retrieving popular words (string). This value allows you to obtain words in different patterns. The maximum length is ``api.param.max.length`` (default 1000) characters. Exceeding it results in an ``invalid_request`` error (HTTP 400). (Example) ``seed=123``
    * - label
-     - Label name to filter by. Can be specified multiple times (array). (Example) ``label=java``
+     - Label name to filter by. Can be specified multiple times (array). Up to ``api.param.max.array.size`` (default 100) values of up to ``api.param.max.length`` (default 1000) characters each. Exceeding this results in an ``invalid_request`` error (HTTP 400). (Example) ``label=java``
    * - field
-     - Field name used to generate popular words. Can be specified multiple times (array). (Example) ``field=label``
+     - Field name used to generate popular words. Can be specified multiple times (array). The limits on the number and length of values are the same as for ``label``. (Example) ``field=label``
 
 Response
 --------

@@ -1838,6 +1838,12 @@ Web
   * - api.click.max.timestamp
     - v2クリックAPIが受け付けるクリックログのタイムスタンプ（rt、エポックミリ秒）の最大値。OWASP API4:2023。
     - ``9999999999999``
+  * - api.suggest.max.terms
+    - v2サジェストAPIの q パラメーターに指定できる、空白区切りの語の最大数。
+    - ``20``
+  * - api.suggest.max.languages
+    - v2サジェストAPIが受け付ける lang の値（重複を除く）の最大数。
+    - ``5``
   * - searchlog.agg.shard.size
     - 検索ログ、チャットログ、関連クエリの分析で使う terms 集計のシャードサイズ。-1 の場合は OpenSearch に任せます。
     - ``-1``

@@ -28,11 +28,11 @@ HTTP 方法            GET
 .. list-table:: 请求参数
 
    * - seed
-     - 获取热门词的种子（字符串）。通过该值可以获取不同模式的词。（例）\ ``seed=123``
+     - 获取热门词的种子（字符串）。通过该值可以获取不同模式的词。最大长度为 ``api.param.max.length``\ （默认值 1000）个字符，超过时返回 ``invalid_request`` 错误（HTTP 400）。（例）\ ``seed=123``
    * - label
-     - 过滤的标签名。可重复指定，以数组形式处理。（例）\ ``label=java``
+     - 过滤的标签名。可重复指定，以数组形式处理。最多 ``api.param.max.array.size``\ （默认值 100）个值，每个值最长 ``api.param.max.length``\ （默认值 1000）个字符。超过时返回 ``invalid_request`` 错误（HTTP 400）。（例）\ ``label=java``
    * - field
-     - 生成热门词的字段名。可重复指定，以数组形式处理。（例）\ ``field=label``
+     - 生成热门词的字段名。可重复指定，以数组形式处理。值的个数和长度上限与 ``label`` 相同。（例）\ ``field=label``
 
 响应
 ----

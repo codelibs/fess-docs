@@ -35,15 +35,15 @@ Los parámetros de solicitud disponibles son los siguientes:
 .. list-table:: Parámetros de solicitud
 
    * - q
-     - Término de búsqueda (prefijo) para realizar sugerencias. Si se omite, se devuelven palabras sugeridas sin filtrado por prefijo. (Ejemplo) ``q=fes``
+     - Término de búsqueda (prefijo) para realizar sugerencias. Si se omite, se devuelven palabras sugeridas sin filtrado por prefijo. La longitud máxima es de ``api.param.max.length`` (valor predeterminado: 1000) caracteres, y el número máximo de términos separados por espacios o espacios ideográficos es ``api.suggest.max.terms`` (valor predeterminado: 20). Si se supera cualquiera de los dos, se produce un error ``invalid_request`` (HTTP 400). (Ejemplo) ``q=fes``
    * - num
      - Número máximo de palabras sugeridas (entero mayor o igual a 1). Predeterminado ``10``. Un valor de ``0`` o menos produce ``invalid_request`` (HTTP 400). Un valor superior a ``paging.search.page.max.size`` (predeterminado ``100``) se limita a ese máximo. Si se especifica un valor no numérico, se utiliza el valor predeterminado. (Ejemplo) ``num=20``
    * - fn
-     - Nombre de campo para filtrar el objetivo de sugerencia. Se puede especificar varias veces (array). (Ejemplo) ``fn=content&fn=title``
+     - Nombre de campo para filtrar el objetivo de sugerencia. Se puede especificar varias veces (array). Hasta ``api.param.max.array.size`` (valor predeterminado: 100) valores de hasta ``api.param.max.length`` (valor predeterminado: 1000) caracteres cada uno. Si se supera, se produce un error ``invalid_request`` (HTTP 400). (Ejemplo) ``fn=content&fn=title``
    * - lang
-     - Idioma de búsqueda. Se puede especificar varias veces (array). (Ejemplo) ``lang=en``
+     - Idioma de búsqueda. Se puede especificar varias veces (array). Los valores se convierten en códigos de idioma según ``query.language.mapping`` (por ejemplo, ``en-US`` pasa a ``en``), y se descartan los valores no admitidos y los duplicados. Se usan los primeros ``api.suggest.max.languages`` (valor predeterminado: 5) en el orden indicado y el resto se ignora sin error. Los límites de número y longitud de los valores son los mismos que los de ``fn``. (Ejemplo) ``lang=en``
    * - label
-     - Nombre de etiqueta (tag) para filtrar. Se puede especificar varias veces (array). Los valores especificados se comparan contra los ``types`` de cada palabra sugerida. (Ejemplo) ``label=java``
+     - Nombre de etiqueta (tag) para filtrar. Se puede especificar varias veces (array). Los valores especificados se comparan contra los ``types`` de cada palabra sugerida. Los límites de número y longitud de los valores son los mismos que los de ``fn``. (Ejemplo) ``label=java``
 
 .. note::
 
@@ -120,7 +120,7 @@ Si la API de sugerencias falla, se devuelve el sobre de error común. Consulte :
    * - Código de estado
      - Descripción
    * - 400 Bad Request
-     - Cuando ``num`` es ``0`` o menos. ``error.code`` es ``invalid_request``.
+     - Cuando ``num`` es ``0`` o menos, cuando ``q``, ``fn``, ``lang`` o ``label`` superan ``api.param.max.length`` o ``api.param.max.array.size``, o cuando ``q`` tiene más términos que ``api.suggest.max.terms``. ``error.code`` es ``invalid_request``.
    * - 401 Unauthorized
      - Cuando se requiere autenticación (el inicio de sesión obligatorio está habilitado y el llamante es anónimo, o la solicitud lleva un token de acceso no registrado o caducado).
    * - 405 Method Not Allowed

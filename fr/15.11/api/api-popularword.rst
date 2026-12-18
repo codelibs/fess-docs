@@ -28,11 +28,11 @@ Les paramètres de requête disponibles sont les suivants.
 .. list-table:: Paramètres de requête
 
    * - seed
-     - Graine (seed) pour la récupération des mots populaires (chaîne de caractères). Cette valeur permet d'obtenir différents ensembles de mots. (Ex.) ``seed=123``
+     - Graine (seed) pour la récupération des mots populaires (chaîne de caractères). Cette valeur permet d'obtenir différents ensembles de mots. La longueur maximale est de ``api.param.max.length`` (valeur par défaut 1000) caractères. La dépasser entraîne une erreur ``invalid_request`` (HTTP 400). (Ex.) ``seed=123``
    * - label
-     - Nom d'étiquette à filtrer. Peut être répété pour être traité comme un tableau. (Ex.) ``label=java``
+     - Nom d'étiquette à filtrer. Peut être répété pour être traité comme un tableau. Au plus ``api.param.max.array.size`` (valeur par défaut 100) valeurs d'au plus ``api.param.max.length`` (valeur par défaut 1000) caractères chacune. Un dépassement entraîne une erreur ``invalid_request`` (HTTP 400). (Ex.) ``label=java``
    * - field
-     - Nom de champ pour générer les mots populaires. Peut être répété pour être traité comme un tableau. (Ex.) ``field=label``
+     - Nom de champ pour générer les mots populaires. Peut être répété pour être traité comme un tableau. Les limites sur le nombre et la longueur des valeurs sont les mêmes que pour ``label``. (Ex.) ``field=label``
 
 Réponse
 -------

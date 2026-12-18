@@ -1473,6 +1473,12 @@ msgstr "v2 APIの繰り返し指定可能なクエリパラメーターの値の
 msgid "Maximum click-log timestamp (rt, epoch ms) accepted by the v2 click API. OWASP API4:2023."
 msgstr "v2クリックAPIが受け付けるクリックログのタイムスタンプ（rt、エポックミリ秒）の最大値。OWASP API4:2023。"
 
+msgid "Maximum number of space-separated terms in the q parameter of the v2 suggest-words API."
+msgstr "v2サジェストAPIの q パラメーターに指定できる、空白区切りの語の最大数。"
+
+msgid "Maximum number of distinct lang values accepted by the v2 suggest-words API."
+msgstr "v2サジェストAPIが受け付ける lang の値（重複を除く）の最大数。"
+
 msgid "Shard size of the terms aggregations of the search log, chat log and related query analytics. -1 leaves the size to OpenSearch."
 msgstr "検索ログ、チャットログ、関連クエリの分析で使う terms 集計のシャードサイズ。-1 の場合は OpenSearch に任せます。"
 
