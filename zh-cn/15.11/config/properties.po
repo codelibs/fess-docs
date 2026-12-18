@@ -1419,12 +1419,6 @@ msgstr "每页获取的请求头记录的最大数量。"
 msgid "Maximum number of scheduled job records to fetch per page."
 msgstr "每页获取的计划作业记录的最大数量。"
 
-msgid "Maximum number of elevate word records to fetch per page."
-msgstr "每页获取的提升词记录的最大数量。"
-
-msgid "Maximum number of bad word records to fetch per page."
-msgstr "每页获取的屏蔽词记录的最大数量。"
-
 msgid "Maximum number of dictionary records to fetch per page."
 msgstr "每页获取的字典记录的最大数量。"
 

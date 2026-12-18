@@ -1780,12 +1780,6 @@ HTTP
   * - page.scheduled.job.max.fetch.size
     - 페이지당 가져올 스케줄 작업 레코드의 최대 수.
     - ``100``
-  * - page.elevate.word.max.fetch.size
-    - 페이지당 가져올 추가 단어 레코드의 최대 수.
-    - ``1000``
-  * - page.bad.word.max.fetch.size
-    - 페이지당 가져올 제외 단어 레코드의 최대 수.
-    - ``1000``
   * - page.dictionary.max.fetch.size
     - 페이지당 가져올 사전 레코드의 최대 수.
     - ``1000``

@@ -1780,12 +1780,6 @@ Web
   * - page.scheduled.job.max.fetch.size
     - Número máximo de registros de trabajo programado que se obtienen por página.
     - ``100``
-  * - page.elevate.word.max.fetch.size
-    - Número máximo de registros de palabra adicional que se obtienen por página.
-    - ``1000``
-  * - page.bad.word.max.fetch.size
-    - Número máximo de registros de palabra no deseada que se obtienen por página.
-    - ``1000``
   * - page.dictionary.max.fetch.size
     - Número máximo de registros de diccionario que se obtienen por página.
     - ``1000``

@@ -1419,12 +1419,6 @@ msgstr "페이지당 가져올 요청 헤더 레코드의 최대 수."
 msgid "Maximum number of scheduled job records to fetch per page."
 msgstr "페이지당 가져올 스케줄 작업 레코드의 최대 수."
 
-msgid "Maximum number of elevate word records to fetch per page."
-msgstr "페이지당 가져올 추가 단어 레코드의 최대 수."
-
-msgid "Maximum number of bad word records to fetch per page."
-msgstr "페이지당 가져올 제외 단어 레코드의 최대 수."
-
 msgid "Maximum number of dictionary records to fetch per page."
 msgstr "페이지당 가져올 사전 레코드의 최대 수."
 

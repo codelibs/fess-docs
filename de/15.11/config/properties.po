@@ -1419,12 +1419,6 @@ msgstr "Maximale Anzahl von Anfrage-Header-Datensätzen, die pro Seite abgerufen
 msgid "Maximum number of scheduled job records to fetch per page."
 msgstr "Maximale Anzahl von Datensätzen geplanter Jobs, die pro Seite abgerufen werden."
 
-msgid "Maximum number of elevate word records to fetch per page."
-msgstr "Maximale Anzahl von Datensätzen für zusätzliche Wörter, die pro Seite abgerufen werden."
-
-msgid "Maximum number of bad word records to fetch per page."
-msgstr "Maximale Anzahl von Datensätzen für Ausschlusswörter, die pro Seite abgerufen werden."
-
 msgid "Maximum number of dictionary records to fetch per page."
 msgstr "Maximale Anzahl von Wörterbuch-Datensätzen, die pro Seite abgerufen werden."
 

@@ -1780,12 +1780,6 @@ Web
   * - page.scheduled.job.max.fetch.size
     - Maximum number of scheduled job records to fetch per page.
     - ``100``
-  * - page.elevate.word.max.fetch.size
-    - Maximum number of elevate word records to fetch per page.
-    - ``1000``
-  * - page.bad.word.max.fetch.size
-    - Maximum number of bad word records to fetch per page.
-    - ``1000``
   * - page.dictionary.max.fetch.size
     - Maximum number of dictionary records to fetch per page.
     - ``1000``

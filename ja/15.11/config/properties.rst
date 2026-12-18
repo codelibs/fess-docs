@@ -1780,12 +1780,6 @@ Web
   * - page.scheduled.job.max.fetch.size
     - 1ページあたりに取得するスケジュールジョブレコードの最大数。
     - ``100``
-  * - page.elevate.word.max.fetch.size
-    - 1ページあたりに取得する追加ワードレコードの最大数。
-    - ``1000``
-  * - page.bad.word.max.fetch.size
-    - 1ページあたりに取得する除外ワードレコードの最大数。
-    - ``1000``
   * - page.dictionary.max.fetch.size
     - 1ページあたりに取得する辞書レコードの最大数。
     - ``1000``

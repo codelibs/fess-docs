@@ -1780,12 +1780,6 @@ Web
   * - page.scheduled.job.max.fetch.size
     - Maximale Anzahl von Datensätzen geplanter Jobs, die pro Seite abgerufen werden.
     - ``100``
-  * - page.elevate.word.max.fetch.size
-    - Maximale Anzahl von Datensätzen für zusätzliche Wörter, die pro Seite abgerufen werden.
-    - ``1000``
-  * - page.bad.word.max.fetch.size
-    - Maximale Anzahl von Datensätzen für Ausschlusswörter, die pro Seite abgerufen werden.
-    - ``1000``
   * - page.dictionary.max.fetch.size
     - Maximale Anzahl von Wörterbuch-Datensätzen, die pro Seite abgerufen werden.
     - ``1000``
