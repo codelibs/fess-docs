@@ -331,9 +331,14 @@ FileConfig API는 |Fess| 의 파일 크롤링 설정을 관리하기 위한 API�
    * - Windows 공유 (SMB)
      - ``file://///server/share/path``
    * - SMB 인증 포함
-     - ``smb://username:password@server/share/path``
+     - ``smb://server/share/path``
    * - NFS
      - ``file://///nfs-server/export/path``
+
+.. note::
+
+   SMB/CIFS 및 FTP의 인증 정보 (사용자 이름, 비밀번호)는 경로에 포함하지 않고
+   「파일 인증」 설정에서 구성합니다. 자세한 내용은 :doc:`../../admin/fileauth-guide` 를 참조하십시오.
 
 사용 예
 ======
@@ -348,7 +353,7 @@ SMB 공유 크롤링 설정
          -H "Content-Type: application/json" \
          -d '{
            "name": "SMB Share",
-           "paths": "smb://user:pass@server/documents",
+           "paths": "smb://server/documents",
            "includedPaths": ".*\\.(pdf|doc|docx)$",
            "excludedPaths": ".*/(temp|private)/.*",
            "depth": -1,
@@ -358,6 +363,11 @@ SMB 공유 크롤링 설정
            "available": true,
            "permissions": ["guest"]
          }'
+
+.. note::
+
+   SMB 공유 접근에 인증이 필요한 경우, 사전에 「파일 인증」 설정에서
+   대상 호스트의 인증 정보를 등록해 주십시오.
 
 참고 정보
 ========

@@ -331,9 +331,15 @@ Format des chemins
    * - Partage Windows (SMB)
      - ``file://///server/share/path``
    * - SMB avec authentification
-     - ``smb://username:password@server/share/path``
+     - ``smb://server/share/path``
    * - NFS
      - ``file://///nfs-server/export/path``
+
+.. note::
+
+   Les informations d'authentification (nom d'utilisateur et mot de passe) pour SMB/CIFS ou FTP
+   ne doivent pas être intégrées dans le chemin. Configurez-les via la fonctionnalité
+   « Authentification de fichier ». Pour plus de détails, consultez :doc:`../../admin/fileauth-guide`.
 
 Exemples d'utilisation
 ======================
@@ -348,7 +354,7 @@ Configuration de crawl pour un partage SMB
          -H "Content-Type: application/json" \
          -d '{
            "name": "SMB Share",
-           "paths": "smb://user:pass@server/documents",
+           "paths": "smb://server/documents",
            "includedPaths": ".*\\.(pdf|doc|docx)$",
            "excludedPaths": ".*/(temp|private)/.*",
            "depth": -1,
@@ -358,6 +364,11 @@ Configuration de crawl pour un partage SMB
            "available": true,
            "permissions": ["guest"]
          }'
+
+.. note::
+
+   Si l'accès au partage SMB nécessite une authentification, enregistrez préalablement
+   les informations d'identification de l'hôte cible via la configuration « Authentification de fichier ».
 
 Informations complementaires
 ============================

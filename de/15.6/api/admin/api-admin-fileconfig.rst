@@ -331,9 +331,14 @@ Pfadformate
    * - Windows-Freigabe (SMB)
      - ``file://///server/share/path``
    * - SMB mit Authentifizierung
-     - ``smb://username:password@server/share/path``
+     - ``smb://server/share/path``
    * - NFS
      - ``file://///nfs-server/export/path``
+
+.. note::
+
+   Anmeldeinformationen (Benutzername und Passwort) für SMB/CIFS oder FTP sollten nicht in den Pfad eingebettet werden.
+   Konfigurieren Sie diese stattdessen in der „Datei-Authentifizierung"-Einstellung. Details finden Sie unter :doc:`../../admin/fileauth-guide`.
 
 Verwendungsbeispiele
 ====================
@@ -348,7 +353,7 @@ SMB-Freigabe-Crawl-Konfiguration
          -H "Content-Type: application/json" \
          -d '{
            "name": "SMB Share",
-           "paths": "smb://user:pass@server/documents",
+           "paths": "smb://server/documents",
            "includedPaths": ".*\\.(pdf|doc|docx)$",
            "excludedPaths": ".*/(temp|private)/.*",
            "depth": -1,
@@ -358,6 +363,11 @@ SMB-Freigabe-Crawl-Konfiguration
            "available": true,
            "permissions": ["guest"]
          }'
+
+.. note::
+
+   Falls für den Zugriff auf die SMB-Freigabe eine Authentifizierung erforderlich ist, registrieren Sie
+   vorab die Anmeldeinformationen für den Ziel-Host in der „Datei-Authentifizierung"-Einstellung.
 
 Referenzinformationen
 =====================
