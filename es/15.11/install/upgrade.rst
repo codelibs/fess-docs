@@ -1175,8 +1175,8 @@ Caracteres de control en audit.log
 
 En el formato LTSV, todo carácter de control de un campo, y los separadores de línea Unicode NEL, LS y PS, se sustituye por un espacio (un tabulador por un guion bajo), de modo que un nombre de usuario escrito no pueda iniciar un segundo registro. La versión 15.9 solo sustituía CR y LF.
 
-Roles de archivo leídos de los permisos
----------------------------------------
+Roles de archivos leídos de las ACL
+-----------------------------------
 
 Al rastrear un sistema de archivos local (URL ``file:``) cuyos archivos tienen ACL (por ejemplo, NTFS), con ``file.role.from.file`` en su valor predeterminado ``true``, 15.9 convertía cada entrada de ACL de un archivo en un rol con permiso para leer el documento, sin tener en cuenta el tipo ni los permisos de la entrada. Un usuario al que se había denegado la lectura, o al que solo se había concedido el acceso de escritura, pasaba así a ser lector del documento indexado.
 
