@@ -1256,9 +1256,9 @@ La 15.11 examine le type et les permissions de chaque entrée :
 - Une entrée DENY qui inclut ``READ_DATA`` donne un rôle refusé : le rôle précédé de ``role.search.denied.prefix`` (valeur par défaut ``D``), le même préfixe que celui des explorations SMB. La recherche masque le document pour cet utilisateur ou ce groupe.
 - Les entrées AUDIT et ALARM, ainsi que les entrées sans ``READ_DATA``, sont ignorées.
 
-Les rôles lus à partir des permissions POSIX (propriétaire et groupe) ne changent pas.
+Sur un système de fichiers à permissions POSIX, jusqu'à la 15.10, le propriétaire et le groupe d'un fichier obtenaient un rôle, qu'ils puissent le lire ou non. La 15.11 ne donne un rôle au propriétaire qu'avec la permission de lecture du propriétaire, et au groupe qu'avec la permission de lecture du groupe. La permission des autres ne donne aucun rôle, comme auparavant.
 
-Un document conserve les rôles avec lesquels il a été indexé jusqu'à ce qu'il soit de nouveau exploré. Pour appliquer les nouvelles règles aux documents existants, relancez l'exploration de fichiers. Lorsque « Vérifier la dernière modification » est activé (valeur par défaut), une nouvelle exploration ignore un fichier inchangé ; désactivez ce paramètre le temps d'une exploration, ou supprimez les documents puis relancez l'exploration.
+Un document conserve les rôles avec lesquels il a été indexé jusqu'à ce qu'il soit de nouveau exploré. Pour appliquer les nouvelles règles aux documents existants, relancez l'exploration de fichiers. Une exploration différentielle récupère de nouveau chaque fichier dont les rôles changent ; « Vérifier la dernière modification » peut donc rester activé.
 
 LDAP : unités d'organisation des rôles et groupes imbriqués
 -----------------------------------------------------------

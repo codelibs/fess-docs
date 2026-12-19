@@ -1191,9 +1191,9 @@ Beim Crawling eines lokalen Dateisystems (``file:``-URLs), dessen Dateien ACLs h
 - Ein DENY-Eintrag, der ``READ_DATA`` einschließt, ergibt eine verweigerte Rolle: die Rolle mit vorangestelltem ``role.search.denied.prefix`` (Standardwert ``D``), demselben Präfix, das SMB-Crawls verwenden. Die Suche blendet das Dokument für diesen Benutzer oder diese Gruppe aus.
 - AUDIT- und ALARM-Einträge sowie Einträge ohne ``READ_DATA`` werden ignoriert.
 
-Die aus POSIX-Berechtigungen (Eigentümer und Gruppe) gelesenen Rollen bleiben unverändert.
+Auf einem Dateisystem mit POSIX-Berechtigungen erhielten bis 15.10 der Eigentümer und die Gruppe einer Datei eine Rolle, unabhängig davon, ob sie die Datei lesen konnten. 15.11 gibt dem Eigentümer nur mit der Leseberechtigung des Eigentümers eine Rolle und der Gruppe nur mit der Leseberechtigung der Gruppe. Die Berechtigung für andere ergibt wie bisher keine Rolle.
 
-Ein Dokument behält die Rollen, mit denen es indexiert wurde, bis es erneut gecrawlt wird. Um die neuen Regeln auf vorhandene Dokumente anzuwenden, führen Sie den Dateicrawl erneut aus. Bei aktiviertem „Letzte Änderung prüfen“ (Standard) überspringt ein erneutes Crawlen eine unveränderte Datei; deaktivieren Sie die Einstellung daher für einen Crawl, oder löschen Sie die Dokumente und crawlen Sie erneut.
+Ein Dokument behält die Rollen, mit denen es indexiert wurde, bis es erneut gecrawlt wird. Um die neuen Regeln auf vorhandene Dokumente anzuwenden, führen Sie den Dateicrawl erneut aus. Ein differenzieller Crawl ruft jede Datei, deren Rollen sich ändern, erneut ab; „Letzte Änderung prüfen“ kann daher aktiviert bleiben.
 
 LDAP: Organisationseinheiten für Rollen und verschachtelte Gruppen
 ------------------------------------------------------------------
