@@ -227,7 +227,7 @@ Controla el comportamiento de la resolución de roles y grupos tras el inicio de
      - Convierte los nombres de permiso a minúsculas.
    * - ``ldap.samaccountname.group``
      - ``false``
-     - Utiliza el atributo ``sAMAccountName`` como nombre de grupo (para Active Directory).
+     - Concede el permiso de cada grupo con su atributo ``sAMAccountName``, además de con su nombre (CN) (para Active Directory). La cuenta de administración (``ldap.admin.security.principal``) debe poder leer el ``sAMAccountName`` de los grupos. Si el directorio no devuelve la entrada o el atributo de un grupo, la resolución termina sin ese nombre y una denegación (deny) escrita con él no se aplica.
    * - ``ldap.max.username.length``
      - ``-1``
      - Si el nombre de usuario introducido es más largo, se recorta a este número de caracteres, conservando los primeros (pensado para el nombre de inicio de sesión de 20 caracteres de un Active Directory antiguo). El nombre recortado se usa para el bind, el nombre de usuario, la búsqueda de roles, los nombres de permiso y la sesión, y el inicio de sesión nunca se rechaza por su longitud. Un valor negativo (el predeterminado ``-1``) no recorta.

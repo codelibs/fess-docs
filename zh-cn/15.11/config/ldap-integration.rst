@@ -219,7 +219,7 @@ LDAP管理功能与行为设置
      - 将权限名转换为小写。
    * - ``ldap.samaccountname.group``
      - ``false``
-     - 使用 ``sAMAccountName`` 属性作为组名（适用于Active Directory）。
+     - 除组名（CN）对应的权限外，还按各组的 ``sAMAccountName`` 属性授予权限（适用于 Active Directory）。管理账户（ ``ldap.admin.security.principal`` ）必须能够读取组的 ``sAMAccountName`` 。如果目录未返回某个组的条目或属性，解析会在缺少该名称的情况下完成，用该名称指定的拒绝（deny）不会生效。
    * - ``ldap.max.username.length``
      - ``-1``
      - 输入的用户名超过该长度时，保留开头的该数量字符，其余截去（用于旧版 Active Directory 的 20 个字符的登录名）。绑定、用户名、角色搜索、权限名称和会话都使用截断后的名称，不会因长度而拒绝登录。负值（默认值 ``-1``）表示不截断。

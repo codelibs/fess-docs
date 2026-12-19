@@ -231,7 +231,7 @@ Steuert das Verhalten bei der Rollen- und Gruppenauflösung nach der Anmeldung.
      - Konvertiert Berechtigungsnamen in Kleinbuchstaben.
    * - ``ldap.samaccountname.group``
      - ``false``
-     - Verwendet das Attribut ``sAMAccountName`` als Gruppenname (für Active Directory).
+     - Vergibt die Berechtigung jeder Gruppe zusätzlich zum Namen (CN) auch unter ihrem Attribut ``sAMAccountName`` (für Active Directory). Das Administratorkonto (``ldap.admin.security.principal``) muss ``sAMAccountName`` der Gruppen lesen können. Liefert das Verzeichnis für eine Gruppe keinen Eintrag oder kein Attribut, wird die Auflösung ohne diesen Namen abgeschlossen, und ein mit ihm geschriebenes Verbot (deny) wird nicht angewendet.
    * - ``ldap.max.username.length``
      - ``-1``
      - Ist ein eingegebener Benutzername länger als diese Zeichenanzahl, wird er auf seine ersten Zeichen in dieser Anzahl gekürzt (gedacht für den 20 Zeichen langen Anmeldenamen eines älteren Active Directory). Der gekürzte Name wird für den Bind, den Benutzernamen, die Rollensuche, die Berechtigungsnamen und die Sitzung verwendet; die Anmeldung wird nie wegen der Länge abgelehnt. Ein negativer Wert (Standard ``-1``) kürzt nicht.

@@ -230,7 +230,7 @@ Controls the behavior of role and group resolution after login.
      - Converts permission names to lowercase.
    * - ``ldap.samaccountname.group``
      - ``false``
-     - Uses the ``sAMAccountName`` attribute for group names (for Active Directory).
+     - Grants each group's permission under its ``sAMAccountName`` attribute as well as under its name (CN) (for Active Directory). The admin account (``ldap.admin.security.principal``) must be able to read ``sAMAccountName`` of the groups. If the directory returns no entry or no attribute for a group, the resolution completes without that name, and a deny written with it does not apply.
    * - ``ldap.max.username.length``
      - ``-1``
      - A typed username longer than this is cut to its first this-many characters (meant for the 20-character logon name of an old Active Directory). The cut name is used for the bind, the user name, the role search, the permission names and the session, and the login is never refused for its length. A negative value (the default ``-1``) does not cut.

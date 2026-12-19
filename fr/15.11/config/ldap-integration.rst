@@ -231,7 +231,7 @@ Contrôle le comportement de la résolution des rôles/groupes après la connexi
      - Convertit les noms de permissions en minuscules.
    * - ``ldap.samaccountname.group``
      - ``false``
-     - Utilise l'attribut ``sAMAccountName`` pour les noms de groupes (pour Active Directory).
+     - Accorde la permission de chaque groupe sous son attribut ``sAMAccountName`` en plus de son nom (CN) (pour Active Directory). Le compte d'administration (``ldap.admin.security.principal``) doit pouvoir lire le ``sAMAccountName`` des groupes. Si l'annuaire ne renvoie pas l'entrée ou l'attribut d'un groupe, la résolution se termine sans ce nom et un refus (deny) écrit avec lui ne s'applique pas.
    * - ``ldap.max.username.length``
      - ``-1``
      - Si le nom d'utilisateur saisi est plus long, il est tronqué à ce nombre de caractères, les premiers étant conservés (prévu pour le nom d'ouverture de session de 20 caractères d'un ancien Active Directory). Le nom tronqué est utilisé pour le bind, le nom d'utilisateur, la recherche de rôles, les noms de permission et la session, et la connexion n'est jamais refusée à cause de la longueur. Une valeur négative (``-1`` par défaut) ne tronque pas.
