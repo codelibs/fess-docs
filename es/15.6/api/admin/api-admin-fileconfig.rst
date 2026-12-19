@@ -331,9 +331,15 @@ Formato de Rutas
    * - Recurso compartido de Windows (SMB)
      - ``file://///server/share/path``
    * - SMB con autenticacion
-     - ``smb://username:password@server/share/path``
+     - ``smb://server/share/path``
    * - NFS
      - ``file://///nfs-server/export/path``
+
+.. note::
+
+   Las credenciales de autenticación (nombre de usuario y contraseña) para SMB/CIFS y FTP
+   no se incluyen en la ruta, sino que se configuran en la sección "Autenticación de archivos".
+   Consulte :doc:`../../admin/fileauth-guide` para más información.
 
 Ejemplos de Uso
 ===============
@@ -348,7 +354,7 @@ Configuracion de Rastreo de Recurso Compartido SMB
          -H "Content-Type: application/json" \
          -d '{
            "name": "SMB Share",
-           "paths": "smb://user:pass@server/documents",
+           "paths": "smb://server/documents",
            "includedPaths": ".*\\.(pdf|doc|docx)$",
            "excludedPaths": ".*/(temp|private)/.*",
            "depth": -1,
@@ -358,6 +364,11 @@ Configuracion de Rastreo de Recurso Compartido SMB
            "available": true,
            "permissions": ["guest"]
          }'
+
+.. note::
+
+   Si el acceso al recurso compartido SMB requiere autenticación, registre previamente
+   las credenciales del host de destino en la configuración de "Autenticación de archivos".
 
 Informacion de Referencia
 =========================

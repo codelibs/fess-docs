@@ -331,9 +331,14 @@ FileConfig APIは、|Fess| のファイルクロール設定を管理するた�
    * - Windows共有 (SMB)
      - ``file://///server/share/path``
    * - SMB認証付き
-     - ``smb://username:password@server/share/path``
+     - ``smb://server/share/path``
    * - NFS
      - ``file://///nfs-server/export/path``
+
+.. note::
+
+   SMB/CIFSやFTPの認証情報（ユーザー名・パスワード）は、パスに埋め込まず
+   「ファイル認証」設定で構成します。詳細は :doc:`../../admin/fileauth-guide` を参照してください。
 
 使用例
 ======
@@ -348,7 +353,7 @@ SMB共有のクロール設定
          -H "Content-Type: application/json" \
          -d '{
            "name": "SMB Share",
-           "paths": "smb://user:pass@server/documents",
+           "paths": "smb://server/documents",
            "includedPaths": ".*\\.(pdf|doc|docx)$",
            "excludedPaths": ".*/(temp|private)/.*",
            "depth": -1,
@@ -358,6 +363,11 @@ SMB共有のクロール設定
            "available": true,
            "permissions": ["guest"]
          }'
+
+.. note::
+
+   SMB共有へのアクセスに認証が必要な場合は、事前に「ファイル認証」設定で
+   対象ホストの認証情報を登録してください。
 
 参考情報
 ========

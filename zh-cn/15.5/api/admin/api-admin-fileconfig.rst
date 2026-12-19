@@ -331,9 +331,14 @@ FileConfig API是用于管理 |Fess| 文件爬虫设置的API。
    * - Windows共享 (SMB)
      - ``file://///server/share/path``
    * - SMB带认证
-     - ``smb://username:password@server/share/path``
+     - ``smb://server/share/path``
    * - NFS
      - ``file://///nfs-server/export/path``
+
+.. note::
+
+   SMB/CIFS及FTP的认证信息（用户名和密码）请勿嵌入路径中，
+   应通过"文件认证"设置进行配置。详情请参阅 :doc:`../../admin/fileauth-guide` 。
 
 使用示例
 ========
@@ -348,7 +353,7 @@ SMB共享爬虫设置
          -H "Content-Type: application/json" \
          -d '{
            "name": "SMB Share",
-           "paths": "smb://user:pass@server/documents",
+           "paths": "smb://server/documents",
            "includedPaths": ".*\\.(pdf|doc|docx)$",
            "excludedPaths": ".*/(temp|private)/.*",
            "depth": -1,
@@ -358,6 +363,10 @@ SMB共享爬虫设置
            "available": true,
            "permissions": ["guest"]
          }'
+
+.. note::
+
+   如果访问SMB共享需要认证，请事先在"文件认证"设置中注册目标主机的认证信息。
 
 参考信息
 ========

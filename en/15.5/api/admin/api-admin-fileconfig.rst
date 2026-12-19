@@ -331,9 +331,14 @@ Path Formats
    * - Windows share (SMB)
      - ``file://///server/share/path``
    * - SMB with authentication
-     - ``smb://username:password@server/share/path``
+     - ``smb://server/share/path``
    * - NFS
      - ``file://///nfs-server/export/path``
+
+.. note::
+
+   Credentials (username and password) for SMB/CIFS or FTP access should not be embedded in the path.
+   Configure them in the File Authentication settings instead. See :doc:`../../admin/fileauth-guide` for details.
 
 Usage Examples
 ==============
@@ -348,7 +353,7 @@ SMB Share Crawl Configuration
          -H "Content-Type: application/json" \
          -d '{
            "name": "SMB Share",
-           "paths": "smb://user:pass@server/documents",
+           "paths": "smb://server/documents",
            "includedPaths": ".*\\.(pdf|doc|docx)$",
            "excludedPaths": ".*/(temp|private)/.*",
            "depth": -1,
@@ -358,6 +363,11 @@ SMB Share Crawl Configuration
            "available": true,
            "permissions": ["guest"]
          }'
+
+.. note::
+
+   If authentication is required to access an SMB share, register the credentials for the target host
+   in the File Authentication settings beforehand.
 
 Reference
 =========
