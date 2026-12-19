@@ -228,8 +228,10 @@ Códigos de estado HTTP
      - Solicitud exitosa.
    * - 400
      - Solicitud inválida (ausencia de ``message``, longitud de ``message`` que supera el máximo permitido, ``rag.chat.enabled=false``, etc.).
+   * - 401
+     - Se requiere autenticación o las credenciales no son válidas (``auth_required``): un solicitante anónimo mientras "Requiere inicio de sesión" esté habilitado, un solicitante anónimo no autorizado por ``rag.chat.permissions``, o un token de acceso mal formado, no registrado o caducado.
    * - 403
-     - Token CSRF ausente o expirado, entre otros motivos.
+     - Token CSRF ausente o expirado, o un usuario con sesión iniciada no autorizado por ``rag.chat.permissions``, entre otros motivos.
    * - 405
      - El método HTTP no está permitido.
    * - 413
@@ -337,8 +339,10 @@ Cuando la validación previa al stream falla, se devuelven los siguientes códig
      - Inicio del stream SSE (éxito).
    * - 400
      - Solicitud inválida (ausencia de ``message``, ``rag.chat.enabled=false``, etc.).
+   * - 401
+     - Se requiere autenticación o las credenciales no son válidas (``auth_required``): un solicitante anónimo mientras "Requiere inicio de sesión" esté habilitado, un solicitante anónimo no autorizado por ``rag.chat.permissions``, o un token de acceso mal formado, no registrado o caducado.
    * - 403
-     - Token CSRF ausente o expirado, entre otros motivos.
+     - Token CSRF ausente o expirado, o un usuario con sesión iniciada no autorizado por ``rag.chat.permissions``, entre otros motivos.
    * - 405
      - El método HTTP no está permitido.
    * - 413
@@ -441,8 +445,10 @@ Códigos de estado HTTP
      - La sesión fue borrada.
    * - 400
      - La solicitud no es válida (por ejemplo, ``session_id`` no coincide con el patrón ``^[A-Za-z0-9._-]+$`` o con el límite de longitud de 1–100 caracteres, o ``rag.chat.enabled=false``).
+   * - 401
+     - Se requiere autenticación o las credenciales no son válidas (``auth_required``): un solicitante anónimo mientras "Requiere inicio de sesión" esté habilitado, un solicitante anónimo no autorizado por ``rag.chat.permissions``, o un token de acceso mal formado, no registrado o caducado.
    * - 403
-     - Token CSRF ausente o expirado, entre otros motivos.
+     - Token CSRF ausente o expirado, o un usuario con sesión iniciada no autorizado por ``rag.chat.permissions``, entre otros motivos.
    * - 404
      - No se encontró ninguna sesión activa coincidente.
    * - 405

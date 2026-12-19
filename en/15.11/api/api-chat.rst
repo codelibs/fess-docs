@@ -228,8 +228,10 @@ HTTP Status Codes
      - Request successful.
    * - 400
      - Invalid request (missing ``message``, message exceeding the maximum length, ``rag.chat.enabled=false``, etc.).
+   * - 401
+     - Authentication is required or the credentials are invalid (``auth_required``): an anonymous caller while "Login Required" is enabled, an anonymous caller not permitted by ``rag.chat.permissions``, or an access token that is malformed, not registered or expired.
    * - 403
-     - Missing or expired CSRF token.
+     - Missing or expired CSRF token, or a signed-in user not permitted by ``rag.chat.permissions``.
    * - 405
      - HTTP method not allowed.
    * - 413
@@ -337,8 +339,10 @@ When pre-stream validation fails, the following error codes are returned in a JS
      - SSE stream started (success).
    * - 400
      - Invalid request (missing ``message``, ``rag.chat.enabled=false``, etc.).
+   * - 401
+     - Authentication is required or the credentials are invalid (``auth_required``): an anonymous caller while "Login Required" is enabled, an anonymous caller not permitted by ``rag.chat.permissions``, or an access token that is malformed, not registered or expired.
    * - 403
-     - Missing or expired CSRF token.
+     - Missing or expired CSRF token, or a signed-in user not permitted by ``rag.chat.permissions``.
    * - 405
      - HTTP method not allowed.
    * - 413
@@ -441,8 +445,10 @@ HTTP Status Codes
      - Session cleared.
    * - 400
      - Invalid request (e.g., ``session_id`` does not match the pattern ``^[A-Za-z0-9._-]+$`` or the length limit of 1–100 characters, or ``rag.chat.enabled=false``).
+   * - 401
+     - Authentication is required or the credentials are invalid (``auth_required``): an anonymous caller while "Login Required" is enabled, an anonymous caller not permitted by ``rag.chat.permissions``, or an access token that is malformed, not registered or expired.
    * - 403
-     - Missing or expired CSRF token.
+     - Missing or expired CSRF token, or a signed-in user not permitted by ``rag.chat.permissions``.
    * - 404
      - No matching active session found.
    * - 405

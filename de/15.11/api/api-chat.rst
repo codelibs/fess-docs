@@ -228,8 +228,10 @@ HTTP-Statuscodes
      - Anfrage erfolgreich.
    * - 400
      - Ungültige Anfrage (z. B. fehlendes ``message``-Feld, Überschreitung der maximalen Nachrichtenlänge, ``rag.chat.enabled=false``).
+   * - 401
+     - Eine Anmeldung ist erforderlich oder die Zugangsdaten sind ungültig (``auth_required``): ein anonymer Aufrufer, solange „Anmeldung erforderlich“ aktiviert ist, ein anonymer Aufrufer, den ``rag.chat.permissions`` nicht zulässt, oder ein Zugriffstoken, das fehlerhaft, nicht registriert oder abgelaufen ist.
    * - 403
-     - Fehlendes oder abgelaufenes CSRF-Token.
+     - Fehlendes oder abgelaufenes CSRF-Token, oder ein angemeldeter Benutzer, den ``rag.chat.permissions`` nicht zulässt.
    * - 405
      - HTTP-Methode nicht erlaubt.
    * - 413
@@ -337,8 +339,10 @@ Wenn die Validierung vor dem Stream fehlschlägt, werden folgende Fehlercodes al
      - SSE-Stream gestartet (Erfolg).
    * - 400
      - Ungültige Anfrage (z. B. fehlendes ``message``-Feld, ``rag.chat.enabled=false``).
+   * - 401
+     - Eine Anmeldung ist erforderlich oder die Zugangsdaten sind ungültig (``auth_required``): ein anonymer Aufrufer, solange „Anmeldung erforderlich“ aktiviert ist, ein anonymer Aufrufer, den ``rag.chat.permissions`` nicht zulässt, oder ein Zugriffstoken, das fehlerhaft, nicht registriert oder abgelaufen ist.
    * - 403
-     - Fehlendes oder abgelaufenes CSRF-Token.
+     - Fehlendes oder abgelaufenes CSRF-Token, oder ein angemeldeter Benutzer, den ``rag.chat.permissions`` nicht zulässt.
    * - 405
      - HTTP-Methode nicht erlaubt.
    * - 413
@@ -441,8 +445,10 @@ HTTP-Statuscodes
      - Sitzung wurde gelöscht.
    * - 400
      - Ungültige Anfrage (z. B. ``session_id`` entspricht nicht dem Muster ``^[A-Za-z0-9._-]+$`` oder der Längenbegrenzung von 1–100 Zeichen, oder ``rag.chat.enabled=false``).
+   * - 401
+     - Eine Anmeldung ist erforderlich oder die Zugangsdaten sind ungültig (``auth_required``): ein anonymer Aufrufer, solange „Anmeldung erforderlich“ aktiviert ist, ein anonymer Aufrufer, den ``rag.chat.permissions`` nicht zulässt, oder ein Zugriffstoken, das fehlerhaft, nicht registriert oder abgelaufen ist.
    * - 403
-     - Fehlendes oder abgelaufenes CSRF-Token.
+     - Fehlendes oder abgelaufenes CSRF-Token, oder ein angemeldeter Benutzer, den ``rag.chat.permissions`` nicht zulässt.
    * - 404
      - Keine übereinstimmende aktive Sitzung gefunden.
    * - 405
