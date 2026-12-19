@@ -122,7 +122,7 @@ init
    * - ``--config <file>``
      - 変更する ``fess_config.properties`` です。既定は |Fess| のディレクトリの ``app/WEB-INF/classes/fess_config.properties`` です。このファイルがない場合（RPM / DEB パッケージなど）は ``/etc/fess/fess_config.properties`` です。
    * - ``--force``
-     - 同梱の値ではなくなっている暗号鍵を置き換えます。古い鍵で |Fess| が保存した値は、``rekey`` で移行するまで読めません。
+     - 同梱の値ではなくなっている暗号鍵を置き換えます。古い鍵で |Fess| が保存した値は、 ``rekey`` で移行するまで読めません。
 
 ``init`` は、値が受け付けられない場合（上のオプションを参照）、 ``--config`` で指定したファイルがない場合、暗号鍵がすでに変更されていて ``--force`` を指定していない場合、ファイルの ``app.cipher.algorithm`` が ``aes`` 以外に設定されている場合（ ``init`` は ``aes`` の鍵だけを設定します）に、何も変更せずに終了コード ``1`` で終了します。未知のオプションや、値のないオプションは、終了コード ``2`` で終了します。
 
@@ -167,9 +167,9 @@ rekey
    * - ``--url <engine url>``
      - 検索エンジンの URL です。省略すると、環境変数 ``SEARCH_ENGINE_HTTP_URL`` 、次に ``search_engine.http.url`` を使います。
 
-鍵と検索エンジンの接続設定は、 ``fess_config.properties`` と、コマンドを実行するシェルの ``FESS_CONFIG_*`` 環境変数から読み込みます。 ``/etc/sysconfig/fess`` 、 ``/etc/default/fess`` 、 ``bin/fess.in.sh`` は読み込まないため、そこに設定した値は先に export してください。 ``system.properties`` はサーバーごとのファイルなので、パスワードを保存しているすべてのサーバーで実行してください。
+鍵と検索エンジンの接続設定は、 ``fess_config.properties`` と、コマンドを実行するシェルの ``FESS_CONFIG_*`` 環境変数から読み込みます。 ``/etc/sysconfig/fess`` 、 ``/etc/default/fess`` 、 ``bin/fess.in.sh`` は読み込まないため、そこに設定した値は先に export してください。 ``system.properties`` はサーバーごとのファイルなので、パスワードを保存しているすべてのサーバーで実行してください。 ``sudo`` で実行すると export した環境変数が引き継がれないことがあるため、コマンドが表示する読み込み元と URL を確認してください。
 
-Docker では、 |Fess| のサービスの環境変数に ``FESS_CONFIG_APP_CIPHER_KEY`` を追加し、 |Fess| を停止した状態で、新しいコンテナで実行します。
+Docker では、 |Fess| のサービスの環境変数に ``FESS_CONFIG_APP_CIPHER_KEY`` を追加し、 |Fess| を停止した状態で、新しいコンテナで実行します。イメージと同じく、 ``/opt/fess`` に ``fess_config.properties`` や ``system.properties`` があれば、そちらを読み込みます。
 
 ::
 

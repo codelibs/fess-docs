@@ -202,9 +202,9 @@ Proceed as follows.
    * - ``--url <engine url>``
      - The URL of the search engine. Without it the environment variable ``SEARCH_ENGINE_HTTP_URL``, then ``search_engine.http.url``, is used.
 
-The key and the connection settings of the search engine are read from ``fess_config.properties`` and from the ``FESS_CONFIG_*`` environment variables of the shell that runs the command. ``/etc/sysconfig/fess``, ``/etc/default/fess`` and ``bin/fess.in.sh`` are not read, so export what you set there first. ``system.properties`` belongs to each server: run the command on every server that keeps a password there.
+The key and the connection settings of the search engine are read from ``fess_config.properties`` and from the ``FESS_CONFIG_*`` environment variables of the shell that runs the command. ``/etc/sysconfig/fess``, ``/etc/default/fess`` and ``bin/fess.in.sh`` are not read, so export what you set there first. ``system.properties`` belongs to each server: run the command on every server that keeps a password there. ``sudo`` may drop exported variables, so check the files and the URL the command prints.
 
-With Docker, add ``FESS_CONFIG_APP_CIPHER_KEY`` to the environment of the |Fess| service and run the command in a new container while |Fess| is stopped.
+With Docker, add ``FESS_CONFIG_APP_CIPHER_KEY`` to the environment of the |Fess| service and run the command in a new container while |Fess| is stopped. As the image does, the command reads ``fess_config.properties`` and ``system.properties`` from ``/opt/fess`` when they are there.
 
 ::
 

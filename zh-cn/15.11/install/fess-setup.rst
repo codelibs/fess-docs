@@ -167,9 +167,9 @@ rekey
    * - ``--url <engine url>``
      - 搜索引擎的 URL。省略时依次使用环境变量 ``SEARCH_ENGINE_HTTP_URL`` 和 ``search_engine.http.url`` 。
 
-密钥和搜索引擎的连接设置从 ``fess_config.properties`` 以及运行命令的 shell 中的 ``FESS_CONFIG_*`` 环境变量读取。不会读取 ``/etc/sysconfig/fess`` 、 ``/etc/default/fess`` 和 ``bin/fess.in.sh`` ，因此请先 export 在其中设置的值。 ``system.properties`` 是每台服务器各自的文件，请在所有保存了密码的服务器上运行。
+密钥和搜索引擎的连接设置从 ``fess_config.properties`` 以及运行命令的 shell 中的 ``FESS_CONFIG_*`` 环境变量读取。不会读取 ``/etc/sysconfig/fess`` 、 ``/etc/default/fess`` 和 ``bin/fess.in.sh`` ，因此请先 export 在其中设置的值。 ``system.properties`` 是每台服务器各自的文件，请在所有保存了密码的服务器上运行。 ``sudo`` 可能会丢弃已 export 的环境变量，请确认命令输出的文件和 URL。
 
-使用 Docker 时，请在 |Fess| 服务的环境变量中添加 ``FESS_CONFIG_APP_CIPHER_KEY`` ，并在 |Fess| 停止的状态下用新容器运行。
+使用 Docker 时，请在 |Fess| 服务的环境变量中添加 ``FESS_CONFIG_APP_CIPHER_KEY`` ，并在 |Fess| 停止的状态下用新容器运行。与镜像相同，如果 ``/opt/fess`` 中有 ``fess_config.properties`` 或 ``system.properties`` ，命令会读取它们。
 
 ::
 

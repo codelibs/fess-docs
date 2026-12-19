@@ -167,9 +167,9 @@ rekey
    * - ``--url <engine url>``
      - 검색 엔진의 URL입니다. 생략하면 환경 변수 ``SEARCH_ENGINE_HTTP_URL`` , 그다음 ``search_engine.http.url`` 을 사용합니다.
 
-키와 검색 엔진 연결 설정은 ``fess_config.properties`` 와 명령을 실행하는 셸의 ``FESS_CONFIG_*`` 환경 변수에서 읽습니다. ``/etc/sysconfig/fess`` , ``/etc/default/fess`` , ``bin/fess.in.sh`` 는 읽지 않으므로 거기에 설정한 값은 먼저 export하십시오. ``system.properties`` 는 서버마다 있는 파일이므로, 비밀번호를 저장한 모든 서버에서 실행하십시오.
+키와 검색 엔진 연결 설정은 ``fess_config.properties`` 와 명령을 실행하는 셸의 ``FESS_CONFIG_*`` 환경 변수에서 읽습니다. ``/etc/sysconfig/fess`` , ``/etc/default/fess`` , ``bin/fess.in.sh`` 는 읽지 않으므로 거기에 설정한 값은 먼저 export하십시오. ``system.properties`` 는 서버마다 있는 파일이므로, 비밀번호를 저장한 모든 서버에서 실행하십시오. ``sudo`` 는 export한 환경 변수를 전달하지 않을 수 있으므로, 명령이 출력하는 파일과 URL을 확인하십시오.
 
-Docker에서는 |Fess| 서비스의 환경 변수에 ``FESS_CONFIG_APP_CIPHER_KEY`` 를 추가하고, |Fess| 를 중지한 상태에서 새 컨테이너로 실행합니다.
+Docker에서는 |Fess| 서비스의 환경 변수에 ``FESS_CONFIG_APP_CIPHER_KEY`` 를 추가하고, |Fess| 를 중지한 상태에서 새 컨테이너로 실행합니다. 이미지와 마찬가지로 ``/opt/fess`` 에 ``fess_config.properties`` 나 ``system.properties`` 가 있으면 그것을 읽습니다.
 
 ::
 

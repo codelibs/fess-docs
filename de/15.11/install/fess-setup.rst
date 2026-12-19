@@ -213,9 +213,9 @@ Gehen Sie wie folgt vor.
    * - ``--url <engine url>``
      - Die URL der Suchmaschine. Ohne Angabe werden die Umgebungsvariable ``SEARCH_ENGINE_HTTP_URL`` und danach ``search_engine.http.url`` verwendet.
 
-Schlüssel und Verbindungseinstellungen der Suchmaschine werden aus ``fess_config.properties`` und aus den ``FESS_CONFIG_*``-Umgebungsvariablen der Shell gelesen, in der der Befehl läuft. ``/etc/sysconfig/fess``, ``/etc/default/fess`` und ``bin/fess.in.sh`` werden nicht gelesen; exportieren Sie dort gesetzte Werte vorher. ``system.properties`` gehört zum jeweiligen Server: Führen Sie den Befehl auf jedem Server aus, der dort ein Passwort speichert.
+Schlüssel und Verbindungseinstellungen der Suchmaschine werden aus ``fess_config.properties`` und aus den ``FESS_CONFIG_*``-Umgebungsvariablen der Shell gelesen, in der der Befehl läuft. ``/etc/sysconfig/fess``, ``/etc/default/fess`` und ``bin/fess.in.sh`` werden nicht gelesen; exportieren Sie dort gesetzte Werte vorher. ``system.properties`` gehört zum jeweiligen Server: Führen Sie den Befehl auf jedem Server aus, der dort ein Passwort speichert. ``sudo`` kann exportierte Variablen verwerfen; prüfen Sie daher die Dateien und die URL, die der Befehl ausgibt.
 
-Fügen Sie bei Docker ``FESS_CONFIG_APP_CIPHER_KEY`` zur Umgebung des |Fess|-Dienstes hinzu und führen Sie den Befehl in einem neuen Container aus, während |Fess| angehalten ist.
+Fügen Sie bei Docker ``FESS_CONFIG_APP_CIPHER_KEY`` zur Umgebung des |Fess|-Dienstes hinzu und führen Sie den Befehl in einem neuen Container aus, während |Fess| angehalten ist. Wie das Image liest der Befehl ``fess_config.properties`` und ``system.properties`` aus ``/opt/fess``, wenn sie dort vorhanden sind.
 
 ::
 

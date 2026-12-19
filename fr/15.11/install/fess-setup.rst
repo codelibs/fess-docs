@@ -210,9 +210,9 @@ Procédez comme suit.
    * - ``--url <engine url>``
      - L'URL du moteur de recherche. À défaut, la variable d'environnement ``SEARCH_ENGINE_HTTP_URL`` puis ``search_engine.http.url`` sont utilisées.
 
-La clé et les paramètres de connexion au moteur de recherche sont lus dans ``fess_config.properties`` et dans les variables d'environnement ``FESS_CONFIG_*`` du shell qui exécute la commande. ``/etc/sysconfig/fess``, ``/etc/default/fess`` et ``bin/fess.in.sh`` ne sont pas lus : exportez au préalable ce que vous y avez défini. ``system.properties`` est propre à chaque serveur : exécutez la commande sur chaque serveur qui y conserve un mot de passe.
+La clé et les paramètres de connexion au moteur de recherche sont lus dans ``fess_config.properties`` et dans les variables d'environnement ``FESS_CONFIG_*`` du shell qui exécute la commande. ``/etc/sysconfig/fess``, ``/etc/default/fess`` et ``bin/fess.in.sh`` ne sont pas lus : exportez au préalable ce que vous y avez défini. ``system.properties`` est propre à chaque serveur : exécutez la commande sur chaque serveur qui y conserve un mot de passe. ``sudo`` peut supprimer les variables exportées : vérifiez les fichiers et l'URL qu'affiche la commande.
 
-Avec Docker, ajoutez ``FESS_CONFIG_APP_CIPHER_KEY`` à l'environnement du service |Fess| et exécutez la commande dans un nouveau conteneur pendant que |Fess| est arrêté.
+Avec Docker, ajoutez ``FESS_CONFIG_APP_CIPHER_KEY`` à l'environnement du service |Fess| et exécutez la commande dans un nouveau conteneur pendant que |Fess| est arrêté. Comme l'image, la commande lit ``fess_config.properties`` et ``system.properties`` dans ``/opt/fess`` lorsqu'ils s'y trouvent.
 
 ::
 
