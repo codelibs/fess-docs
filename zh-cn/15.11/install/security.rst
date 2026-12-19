@@ -79,6 +79,8 @@ RPM / DEB 包请运行 ``/usr/share/fess/bin/fess-setup init``。命令会生成
 
    在爬取设置或数据存储设置中保存了密码之后再更改密钥，这些值将无法解密。请将密钥与 ``fess_config.properties`` 的备份一起保管，迁移到其他环境时使用同一个密钥。
 
+   要将已保存的值迁移到新密钥，请使用 ``bin/fess-setup rekey`` （请参阅 :doc:`fess-setup` ）。
+
 启用 OpenSearch 安全插件
 --------------------------------------
 

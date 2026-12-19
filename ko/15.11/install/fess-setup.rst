@@ -2,7 +2,7 @@
 fess-setup 명령
 ====================
 
-``bin/fess-setup`` (Windows 에서는 ``bin\fess-setup.bat`` )은 |Fess| 의 ZIP 패키지에 포함되어 있습니다. |Fess| 에 필요하지만 배포물에 포함되지 않은 것, 즉 |Fess| 가 필요로 하는 플러그인을 넣은 OpenSearch, Playwright 플러그인이 사용하는 Node.js, |Fess| 플러그인, 테마를 설치합니다. 설치 상태를 진단할 수도 있습니다. ``admin`` 사용자의 초기 비밀번호와 암호화 키도 설정합니다(``init``).
+``bin/fess-setup`` (Windows 에서는 ``bin\fess-setup.bat`` )은 |Fess| 의 ZIP 패키지에 포함되어 있습니다. |Fess| 에 필요하지만 배포물에 포함되지 않은 것, 즉 |Fess| 가 필요로 하는 플러그인을 넣은 OpenSearch, Playwright 플러그인이 사용하는 Node.js, |Fess| 플러그인, 테마를 설치합니다. 설치 상태를 진단할 수도 있습니다. ``admin`` 사용자의 초기 비밀번호와 암호화 키도 설정합니다(``init``). 암호화 키를 변경할 때 저장된 값을 새 키로 옮길 수도 있습니다( ``rekey`` ).
 
 |Fess| 디렉터리에서 실행합니다. 인수 없이 실행하면 명령 목록을 표시합니다.
 
@@ -122,9 +122,64 @@ init
    * - ``--config <file>``
      - 변경할 ``fess_config.properties`` 입니다. 기본값은 |Fess| 디렉터리의 ``app/WEB-INF/classes/fess_config.properties`` 입니다. 이 파일이 없으면(RPM / DEB 패키지 등) ``/etc/fess/fess_config.properties`` 입니다.
    * - ``--force``
-     - 기본 제공 값이 아니게 된 암호화 키를 바꿉니다. 이전 키로 |Fess| 가 저장한 값은 이후 읽을 수 없게 됩니다.
+     - 기본 제공 값이 아니게 된 암호화 키를 바꿉니다. 이전 키로 |Fess| 가 저장한 값은 ``rekey`` 로 변환하기 전까지 읽을 수 없습니다.
 
 ``init`` 은 값이 받아들여지지 않는 경우(위의 옵션 참조), ``--config`` 로 지정한 파일이 없는 경우, 암호화 키가 이미 변경되었는데 ``--force`` 를 지정하지 않은 경우, 파일의 ``app.cipher.algorithm`` 이 ``aes`` 가 아닌 값으로 설정된 경우( ``init`` 은 ``aes`` 용 키만 설정합니다)에는 아무것도 변경하지 않고 종료 코드 ``1`` 로 종료합니다. 알 수 없는 옵션이나 값이 없는 옵션은 종료 코드 ``2`` 로 종료합니다.
+
+rekey
+-----
+
+::
+
+    $ bin/fess-setup rekey [--apply] [--old-key <key>] [--config <file>] [--system-properties <file>] [--url <engine url>]
+
+``app.cipher.key`` 를 변경하면 이전 키로 저장한 값은 읽을 수 없게 됩니다. ``rekey`` 는 그 값을 현재 사용하는 키로 다시 암호화합니다. 변환 대상은 다음과 같습니다.
+
+- 웹 / 파일 인증, 크롤링 설정, 데이터 스토어 설정에 저장된 비밀번호와 ``{cipher}`` 값
+- ``system.properties`` 의 ``{cipher}`` 값(LDAP 관리자 비밀번호 등)
+- 로그인 사용자의 즐겨찾기(사용자 코드는 암호화 키로 만들어집니다)
+
+검색 로그, 클릭 로그, 채팅 로그는 다시 쓰지 않으므로, 분석에서는 키 변경 전후의 같은 사용자가 서로 다른 사용자로 집계됩니다.
+
+절차는 다음과 같습니다.
+
+#. 검색 엔진의 데이터와 ``system.properties`` 를 백업합니다.
+#. |Fess| 를 중지합니다. 검색 엔진은 계속 실행해 둡니다.
+#. ``fess_config.properties`` 의 ``app.cipher.key`` 또는 환경 변수 ``FESS_CONFIG_APP_CIPHER_KEY`` 에 새 키(ASCII 문자 16자, 24자 또는 32자)를 설정합니다.
+#. ``bin/fess-setup rekey`` 로 변환 대상을 확인합니다. 아무것도 쓰지 않습니다.
+#. ``bin/fess-setup rekey --apply`` 로 변환합니다.
+#. |Fess| 를 시작합니다.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - 옵션
+     - 설명
+   * - ``--apply``
+     - 변환을 실행합니다. 지정하지 않으면 대상만 표시합니다.
+   * - ``--old-key <key>``
+     - 값을 저장할 때 사용한 키입니다. 기본값은 배포본의 값 ``___change__me___`` 입니다. 명령줄에 지정한 키는 같은 컴퓨터의 다른 사용자에게도 보입니다.
+   * - ``--config <file>``
+     - 읽어 들일 ``fess_config.properties`` 입니다. 기본값은 ``init`` 와 같습니다.
+   * - ``--system-properties <file>``
+     - 변환할 ``system.properties`` 입니다. 기본값은 ``FESS_CONF_PATH`` 가 설정되어 있으면 그 디렉터리, 그렇지 않으면 ZIP 패키지는 ``app/WEB-INF/conf`` , RPM / DEB 패키지는 ``/etc/fess`` 의 파일입니다.
+   * - ``--url <engine url>``
+     - 검색 엔진의 URL입니다. 생략하면 환경 변수 ``SEARCH_ENGINE_HTTP_URL`` , 그다음 ``search_engine.http.url`` 을 사용합니다.
+
+키와 검색 엔진 연결 설정은 ``fess_config.properties`` 와 명령을 실행하는 셸의 ``FESS_CONFIG_*`` 환경 변수에서 읽습니다. ``/etc/sysconfig/fess`` , ``/etc/default/fess`` , ``bin/fess.in.sh`` 는 읽지 않으므로 거기에 설정한 값은 먼저 export하십시오. ``system.properties`` 는 서버마다 있는 파일이므로, 비밀번호를 저장한 모든 서버에서 실행하십시오.
+
+Docker에서는 |Fess| 서비스의 환경 변수에 ``FESS_CONFIG_APP_CIPHER_KEY`` 를 추가하고, |Fess| 를 중지한 상태에서 새 컨테이너로 실행합니다.
+
+::
+
+    $ docker compose stop fess01
+    $ docker compose run --rm --entrypoint /usr/share/fess/bin/fess-setup fess01 rekey --apply
+    $ docker compose up -d
+
+volume에 두지 않은 ``system.properties`` 는 새 컨테이너에서 볼 수 없고 컨테이너를 다시 만들면 사라지므로, LDAP 관리자 비밀번호는 나중에 다시 입력하십시오.
+
+두 키 모두로 읽을 수 없는 값은 변경하지 않고 목록으로 표시하며, 종료 코드 ``1`` 로 종료합니다. 다시 실행해도 변환된 값은 바뀌지 않습니다. 검색 엔진에 |Fess| 의 설정 인덱스가 없으면 아무것도 변경하지 않습니다. 변경 전에 만든 백업이나 설정 내보내기에는 이전 키의 값이 들어 있으므로, 복원한 경우에는 다시 실행하십시오.
 
 플러그인 관리
 ================

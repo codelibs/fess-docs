@@ -2,7 +2,7 @@
 fess-setup 命令
 ====================
 
-``bin/fess-setup``\ （Windows 上为 ``bin\fess-setup.bat``\ ）随 |Fess| 的 ZIP 包提供。它用于安装 |Fess| 需要但发行包中未包含的内容：带有 |Fess| 所需插件的 OpenSearch、Playwright 插件所需的 Node.js、 |Fess| 插件以及主题。它还可以检查安装状态，并设置 ``admin`` 用户的初始密码和加密密钥（``init``）。
+``bin/fess-setup``\ （Windows 上为 ``bin\fess-setup.bat``\ ）随 |Fess| 的 ZIP 包提供。它用于安装 |Fess| 需要但发行包中未包含的内容：带有 |Fess| 所需插件的 OpenSearch、Playwright 插件所需的 Node.js、 |Fess| 插件以及主题。它还可以检查安装状态，并设置 ``admin`` 用户的初始密码和加密密钥（``init``）。还可以在更换加密密钥时，将已保存的值迁移到新密钥（ ``rekey`` ）。
 
 请在 |Fess| 目录中运行。不带参数运行时，会显示命令列表。
 
@@ -122,9 +122,64 @@ init
    * - ``--config <file>``
      - 要修改的 ``fess_config.properties`` 。默认为 |Fess| 目录下的 ``app/WEB-INF/classes/fess_config.properties`` 。没有该文件时（如 RPM / DEB 包），为 ``/etc/fess/fess_config.properties`` 。
    * - ``--force``
-     - 替换已不是内置值的加密密钥。用旧密钥保存的值之后将无法读取。
+     - 替换已不是内置值的加密密钥。用旧密钥保存的值在用 ``rekey`` 转换之前将无法读取。
 
 在值不被接受（参见上面的选项）、 ``--config`` 指定的文件不存在、加密密钥已被更改且未指定 ``--force``，或文件中的 ``app.cipher.algorithm`` 设置为 ``aes`` 以外的值（ ``init`` 只设置 ``aes`` 的密钥）时， ``init`` 不做任何更改，并以退出码 ``1`` 结束。未知的选项或没有值的选项以退出码 ``2`` 结束。
+
+rekey
+-----
+
+::
+
+    $ bin/fess-setup rekey [--apply] [--old-key <key>] [--config <file>] [--system-properties <file>] [--url <engine url>]
+
+更改 ``app.cipher.key`` 后，用旧密钥保存的值将无法读取。 ``rekey`` 会用当前使用的密钥重新加密这些值。转换对象如下：
+
+- Web / 文件认证、爬取设置和数据存储设置中保存的密码以及 ``{cipher}`` 值
+- ``system.properties`` 中的 ``{cipher}`` 值（例如 LDAP 管理员密码）
+- 登录用户的收藏（用户代码由加密密钥生成）
+
+搜索日志、点击日志和聊天日志不会改写，因此在分析中，更换密钥前后的同一用户会被算作两个用户。
+
+步骤如下。
+
+#. 备份搜索引擎的数据和 ``system.properties`` 。
+#. 停止 |Fess| 。搜索引擎保持运行。
+#. 在 ``fess_config.properties`` 的 ``app.cipher.key`` 或环境变量 ``FESS_CONFIG_APP_CIPHER_KEY`` 中设置新密钥（16、24 或 32 个 ASCII 字符）。
+#. 运行 ``bin/fess-setup rekey`` 查看将要转换的内容。此时不写入任何数据。
+#. 运行 ``bin/fess-setup rekey --apply`` 进行转换。
+#. 启动 |Fess| 。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - 选项
+     - 说明
+   * - ``--apply``
+     - 执行转换。不指定时只显示转换对象。
+   * - ``--old-key <key>``
+     - 保存这些值时使用的密钥。默认为随发行版提供的值 ``___change__me___`` 。在命令行中指定的密钥对同一台机器上的其他用户可见。
+   * - ``--config <file>``
+     - 要读取的 ``fess_config.properties`` 。默认与 ``init`` 相同。
+   * - ``--system-properties <file>``
+     - 要转换的 ``system.properties`` 。默认情况下，如果设置了 ``FESS_CONF_PATH`` ，则为该目录中的文件；否则 ZIP 软件包为 ``app/WEB-INF/conf`` ，RPM / DEB 软件包为 ``/etc/fess`` 中的文件。
+   * - ``--url <engine url>``
+     - 搜索引擎的 URL。省略时依次使用环境变量 ``SEARCH_ENGINE_HTTP_URL`` 和 ``search_engine.http.url`` 。
+
+密钥和搜索引擎的连接设置从 ``fess_config.properties`` 以及运行命令的 shell 中的 ``FESS_CONFIG_*`` 环境变量读取。不会读取 ``/etc/sysconfig/fess`` 、 ``/etc/default/fess`` 和 ``bin/fess.in.sh`` ，因此请先 export 在其中设置的值。 ``system.properties`` 是每台服务器各自的文件，请在所有保存了密码的服务器上运行。
+
+使用 Docker 时，请在 |Fess| 服务的环境变量中添加 ``FESS_CONFIG_APP_CIPHER_KEY`` ，并在 |Fess| 停止的状态下用新容器运行。
+
+::
+
+    $ docker compose stop fess01
+    $ docker compose run --rm --entrypoint /usr/share/fess/bin/fess-setup fess01 rekey --apply
+    $ docker compose up -d
+
+新容器看不到未放在 volume 上的 ``system.properties`` ，重新创建容器后该文件也会丢失，因此请之后重新输入 LDAP 管理员密码。
+
+两个密钥都无法读取的值保持不变并列出，命令以状态码 ``1`` 退出。再次运行不会改变已转换的值。如果搜索引擎中没有 |Fess| 的配置索引，则不做任何更改。更换密钥之前生成的备份或配置导出中包含旧密钥的值，恢复后请再次运行。
 
 管理插件
 ========

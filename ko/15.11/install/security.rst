@@ -79,6 +79,8 @@ RPM / DEB 패키지에서는 ``/usr/share/fess/bin/fess-setup init`` 을 실행�
 
    크롤링 설정이나 데이터 스토어 설정에 비밀번호를 저장한 뒤에 키를 변경하면 해당 값을 복호화할 수 없게 됩니다. 키는 ``fess_config.properties`` 백업과 함께 보관하고, 다른 환경으로 이전할 때 같은 키를 사용하십시오.
 
+   저장된 값을 새 키로 옮기려면 ``bin/fess-setup rekey`` 를 사용하십시오( :doc:`fess-setup` 참조).
+
 OpenSearch 보안 플러그인 활성화
 --------------------------------------
 

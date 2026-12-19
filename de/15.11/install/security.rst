@@ -79,6 +79,8 @@ Bei den RPM- und DEB-Paketen führen Sie ``/usr/share/fess/bin/fess-setup init``
 
    Wird der Schlüssel geändert, nachdem Passwörter in Crawl- oder Datenspeicher-Konfigurationen gespeichert wurden, lassen sich diese Werte nicht mehr entschlüsseln. Bewahren Sie den Schlüssel zusammen mit Ihren Sicherungen von ``fess_config.properties`` auf und verwenden Sie bei einem Umzug auf eine andere Installation denselben Schlüssel.
 
+   Um gespeicherte Werte auf den neuen Schlüssel umzustellen, verwenden Sie ``bin/fess-setup rekey`` (siehe :doc:`fess-setup`).
+
 Aktivierung des OpenSearch-Sicherheits-Plugins
 -----------------------------------------------
 
