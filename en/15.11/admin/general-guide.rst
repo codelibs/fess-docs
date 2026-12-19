@@ -728,6 +728,7 @@ Chat Permissions
 
 Specifies, separated by commas, the permissions allowed to use the chat, in the same notation as the permissions of a crawl configuration.
 Include the guest role to allow anonymous users. If left empty, all users can use the chat.
+Permissions passed in a request through the parameter name of an access token (see :doc:`accesstoken-guide`) are included in this check.
 
 Chat Labels
 :::::::::::
