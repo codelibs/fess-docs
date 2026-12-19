@@ -728,6 +728,7 @@ Autorisations du chat
 
 Spécifie, séparées par des virgules, les autorisations autorisées à utiliser le chat, avec la même notation que les autorisations d'une configuration d'exploration.
 Ajoutez le rôle invité pour autoriser les utilisateurs anonymes. Si ce champ est vide, tous les utilisateurs peuvent utiliser le chat.
+Les autorisations transmises dans une requête au moyen du nom de paramètre d'un jeton d'accès (voir :doc:`accesstoken-guide`) sont également prises en compte dans cette vérification.
 
 Libellés du chat
 ::::::::::::::::

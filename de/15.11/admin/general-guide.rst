@@ -736,6 +736,7 @@ Chat-Berechtigungen
 
 Gibt, durch Kommas getrennt, die Berechtigungen an, die den Chat verwenden dürfen, in derselben Schreibweise wie die Berechtigungen einer Crawl-Konfiguration.
 Fügen Sie die Gastrolle hinzu, um anonyme Benutzer zuzulassen. Bei leerem Feld können alle Benutzer den Chat verwenden.
+Auch Berechtigungen, die in einer Anfrage über den Parameternamen eines Zugriffstokens übergeben werden (siehe :doc:`accesstoken-guide`), werden bei dieser Prüfung berücksichtigt.
 
 Chat-Labels
 :::::::::::

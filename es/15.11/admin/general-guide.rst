@@ -728,6 +728,7 @@ Permisos del chat
 
 Especifique, separados por comas, los permisos que pueden usar el chat, con la misma notación que los permisos de una configuración de rastreo.
 Incluya el rol de invitado para permitir usuarios anónimos. Si se deja vacío, todos los usuarios pueden usar el chat.
+En esta comprobación también se incluyen los permisos indicados en una solicitud mediante el nombre de parámetro de un token de acceso (consulte :doc:`accesstoken-guide`).
 
 Etiquetas del chat
 ::::::::::::::::::

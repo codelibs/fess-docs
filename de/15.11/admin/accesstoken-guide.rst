@@ -62,6 +62,7 @@ Geben Sie den Namen des Anfrageparameters an, wenn Sie die Berechtigung als Such
    * Verwenden Sie diese Funktion nur, wenn Fess in eine andere Anwendung oder einen Dienst eingebettet ist, der eingehende Anfragen vollständig kontrolliert.
    * Konfigurieren Sie keinen Parameternamen, wenn Fess für nicht vertrauenswürdige Netzwerke zugänglich ist.
    * Stellen Sie sicher, dass URL-Parameter bei Verwendung von Zugriffstoken nicht von externen Benutzern manipuliert werden können.
+   * Über den Parameter übergebene Berechtigungen werden nicht nur zum Filtern der Suchergebnisse verwendet, sondern auch zur Prüfung der „Chat-Berechtigungen" des KI-Suchmodus.
 
 Läuft ab
 ::::::::
