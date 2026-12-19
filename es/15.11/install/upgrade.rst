@@ -1175,8 +1175,8 @@ Caracteres de control en audit.log
 
 En el formato LTSV, todo carácter de control de un campo, y los separadores de línea Unicode NEL, LS y PS, se sustituye por un espacio (un tabulador por un guion bajo), de modo que un nombre de usuario escrito no pueda iniciar un segundo registro. La versión 15.9 solo sustituía CR y LF.
 
-Roles de archivos leídos de las ACL
------------------------------------
+Roles de archivo leídos de los permisos
+---------------------------------------
 
 Al rastrear un sistema de archivos local (URL ``file:``) cuyos archivos tienen ACL (por ejemplo, NTFS), con ``file.role.from.file`` en su valor predeterminado ``true``, 15.9 convertía cada entrada de ACL de un archivo en un rol con permiso para leer el documento, sin tener en cuenta el tipo ni los permisos de la entrada. Un usuario al que se había denegado la lectura, o al que solo se había concedido el acceso de escritura, pasaba así a ser lector del documento indexado.
 
@@ -1186,9 +1186,9 @@ Al rastrear un sistema de archivos local (URL ``file:``) cuyos archivos tienen A
 - Una entrada DENY que incluye ``READ_DATA`` produce un rol denegado: el rol precedido de ``role.search.denied.prefix`` (valor predeterminado ``D``), el mismo prefijo que usan los rastreos SMB. La búsqueda oculta el documento a ese usuario o grupo.
 - Las entradas AUDIT y ALARM, y las entradas que no incluyen ``READ_DATA``, se ignoran.
 
-Los roles leídos de permisos POSIX (propietario y grupo) no cambian.
+En un sistema de archivos con permisos POSIX, hasta 15.10 el propietario y el grupo de un archivo recibían un rol pudieran o no leerlo. 15.11 da un rol al propietario solo si tiene el permiso de lectura de propietario, y al grupo solo si tiene el permiso de lectura de grupo. El permiso para otros no da ningún rol, como antes.
 
-Un documento conserva los roles con los que se indexó hasta que se vuelve a rastrear. Para aplicar las nuevas reglas a los documentos existentes, ejecute de nuevo el rastreo de archivos. Con "Comprobar fecha de última modificación" activado (el valor por defecto), un nuevo rastreo omite un archivo que no ha cambiado; desactive el ajuste durante un rastreo, o elimine los documentos y vuelva a rastrear.
+Un documento conserva los roles con los que se indexó hasta que se vuelve a rastrear. Para aplicar las nuevas reglas a los documentos existentes, ejecute de nuevo el rastreo de archivos. Un rastreo diferencial vuelve a obtener cada archivo cuyos roles cambian, por lo que "Comprobar fecha de última modificación" puede seguir activado.
 
 LDAP: unidades organizativas de roles y grupos anidados
 -------------------------------------------------------

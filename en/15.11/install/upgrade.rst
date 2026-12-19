@@ -1160,8 +1160,8 @@ Control Characters in audit.log
 
 In the LTSV format, every control character, and the Unicode line separators NEL, LS and PS, in a field is replaced by a space (a tab by an underscore), so a typed user name cannot start a second record. 15.9 replaced only CR and LF.
 
-Roles of Files Read from ACLs
------------------------------
+File Roles Read from Permissions
+--------------------------------
 
 For a crawl of a local file system (``file:`` URLs) whose files have ACLs, such as NTFS, with ``file.role.from.file`` left at the default ``true``, 15.9 turned every ACL entry of a file into a role that may read the document, whatever the type or the permissions of the entry. A user who was denied reading, or who was granted only write access, therefore became a reader of the indexed document.
 
@@ -1171,9 +1171,9 @@ For a crawl of a local file system (``file:`` URLs) whose files have ACLs, such 
 - A DENY entry that includes ``READ_DATA`` gives a denied role: the role with ``role.search.denied.prefix`` (default ``D``) in front of it, the same prefix that SMB crawls use. Search hides the document from that user or group.
 - AUDIT and ALARM entries, and entries that do not include ``READ_DATA``, are ignored.
 
-The roles read from POSIX permissions (owner and group) are unchanged.
+On a file system with POSIX permissions, until 15.10 the owner and the group of a file got a role whether or not they could read it. 15.11 gives the owner a role only with the owner read permission, and the group only with the group read permission. The permission for others gives no role, as before.
 
-A document keeps the roles it was indexed with until it is crawled again. To apply the new rules to the documents you already have, run the file crawl again. A re-crawl skips a file that has not changed when "Check Last Modified" is on (the default), so turn it off for one crawl, or delete the documents and crawl again.
+A document keeps the roles it was indexed with until it is crawled again. To apply the new rules to the documents you already have, run the file crawl again. A differential crawl fetches again each file whose roles change, so "Check Last Modified" can stay on.
 
 LDAP Role Organizational Units and Nested Groups
 ------------------------------------------------
