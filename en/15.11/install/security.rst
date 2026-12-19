@@ -79,6 +79,8 @@ For the RPM and DEB packages, run ``/usr/share/fess/bin/fess-setup init``. The c
 
    Changing the key after passwords have been saved in crawl or data store configurations makes those values impossible to decrypt. Keep the key with your backups of ``fess_config.properties``, and use the same key when you move to another installation.
 
+   To move saved values to the new key, use ``bin/fess-setup rekey`` (see :doc:`fess-setup`).
+
 Enable OpenSearch Security Plugin
 ----------------------------------
 

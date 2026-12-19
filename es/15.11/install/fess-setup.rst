@@ -5,7 +5,7 @@ Comando fess-setup
 ``bin/fess-setup`` (``bin\fess-setup.bat`` en Windows) se incluye con el paquete ZIP de |Fess|.
 Instala lo que |Fess| necesita pero no incluye: OpenSearch con los plugins que requiere |Fess|,
 Node.js para los plugins de Playwright, los plugins de |Fess| y los temas. También informa sobre el estado
-de una instalación y establece la contraseña inicial del usuario ``admin`` y la clave de cifrado (``init``).
+de una instalación y establece la contraseña inicial del usuario ``admin`` y la clave de cifrado (``init``). También permite pasar los valores guardados a una nueva clave de cifrado (``rekey``).
 
 Ejecútelo desde el directorio de |Fess|. Sin argumentos, muestra la lista de comandos.
 
@@ -161,9 +161,64 @@ La clave de cifrado cifra las contraseñas que |Fess| guarda en las configuracio
    * - ``--config <file>``
      - El ``fess_config.properties`` que se modificará. El valor predeterminado es ``app/WEB-INF/classes/fess_config.properties`` en el directorio de |Fess|; si la instalación no tiene ese archivo, como en los paquetes RPM y DEB, ``/etc/fess/fess_config.properties``.
    * - ``--force``
-     - Sustituye una clave de cifrado que ya no tiene el valor distribuido. Los valores que |Fess| guardó con la clave anterior no se podrán leer después.
+     - Sustituye una clave de cifrado que ya no tiene el valor distribuido. Los valores que |Fess| guardó con la clave anterior no se podrán leer hasta que ``rekey`` los convierta.
 
 ``init`` termina con el código ``1`` y no cambia nada cuando un valor no es aceptable (vea las opciones anteriores), cuando el archivo indicado con ``--config`` no existe, cuando la clave de cifrado ya se ha cambiado y no se indica ``--force``, o cuando ``app.cipher.algorithm`` en el archivo tiene un valor distinto de ``aes`` (``init`` solo establece una clave para ``aes``). Una opción desconocida, o una opción sin valor, termina con el código ``2``.
+
+rekey
+-----
+
+::
+
+    $ bin/fess-setup rekey [--apply] [--old-key <key>] [--config <file>] [--system-properties <file>] [--url <engine url>]
+
+Tras cambiar ``app.cipher.key``, los valores guardados con la clave anterior no se pueden leer. ``rekey`` los vuelve a cifrar con la clave que se usa ahora. Convierte:
+
+- las contraseñas y los valores ``{cipher}`` de las autenticaciones web y de archivos, de las configuraciones de rastreo y de las configuraciones de almacén de datos
+- los valores ``{cipher}`` de ``system.properties``, como la contraseña del administrador LDAP
+- los favoritos de los usuarios que han iniciado sesión (el código de usuario se genera con la clave)
+
+Los registros de búsqueda, de clics y de chat no se reescriben, por lo que los análisis cuentan a un mismo usuario dos veces a ambos lados del cambio de clave.
+
+Proceda como sigue.
+
+#. Haga una copia de seguridad de los datos del motor de búsqueda y de ``system.properties``.
+#. Detenga |Fess|. Deje el motor de búsqueda en ejecución.
+#. Defina una clave nueva de 16, 24 o 32 caracteres ASCII como ``app.cipher.key`` en ``fess_config.properties`` o en la variable de entorno ``FESS_CONFIG_APP_CIPHER_KEY``.
+#. Ejecute ``bin/fess-setup rekey`` para ver qué se convertiría. No se escribe nada.
+#. Ejecute ``bin/fess-setup rekey --apply`` para convertir.
+#. Inicie |Fess|.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Opción
+     - Descripción
+   * - ``--apply``
+     - Convierte. Sin ella el comando solo informa.
+   * - ``--old-key <key>``
+     - La clave con la que se guardaron los valores. De forma predeterminada es el valor distribuido ``___change__me___``. Una clave indicada en la línea de comandos es visible para otros usuarios del equipo.
+   * - ``--config <file>``
+     - El ``fess_config.properties`` que se lee. El predeterminado es el de ``init``.
+   * - ``--system-properties <file>``
+     - El ``system.properties`` que se convierte. De forma predeterminada es el de ``FESS_CONF_PATH`` si está definida; si no, el de ``app/WEB-INF/conf`` en el paquete ZIP y el de ``/etc/fess`` en los paquetes RPM y DEB.
+   * - ``--url <engine url>``
+     - La URL del motor de búsqueda. Sin ella se usa la variable de entorno ``SEARCH_ENGINE_HTTP_URL`` y después ``search_engine.http.url``.
+
+La clave y los ajustes de conexión del motor de búsqueda se leen de ``fess_config.properties`` y de las variables de entorno ``FESS_CONFIG_*`` del shell que ejecuta el comando. No se leen ``/etc/sysconfig/fess``, ``/etc/default/fess`` ni ``bin/fess.in.sh``, así que exporte antes lo que haya definido en ellos. ``system.properties`` es propio de cada servidor: ejecute el comando en todos los servidores que guarden en él una contraseña. ``sudo`` puede descartar las variables exportadas, así que compruebe los archivos y la URL que muestra el comando.
+
+Con Docker, añada ``FESS_CONFIG_APP_CIPHER_KEY`` al entorno del servicio de |Fess| y ejecute el comando en un contenedor nuevo mientras |Fess| está detenido. Al igual que la imagen, el comando lee ``fess_config.properties`` y ``system.properties`` de ``/opt/fess`` cuando están allí.
+
+::
+
+    $ docker compose stop fess01
+    $ docker compose run --rm --entrypoint /usr/share/fess/bin/fess-setup fess01 rekey --apply
+    $ docker compose up -d
+
+El contenedor nuevo no ve un ``system.properties`` que no esté en un volumen, y al recrear el contenedor ese archivo se pierde, así que vuelva a introducir después la contraseña del administrador LDAP.
+
+Un valor que ninguna de las dos claves puede leer se deja como está y se muestra en una lista, y el comando termina con estado ``1``. Volver a ejecutarlo no cambia los valores ya convertidos. Si el motor de búsqueda no tiene ningún índice de configuración de |Fess|, no se cambia nada. Una copia de seguridad o exportación de la configuración hecha antes del cambio contiene valores con la clave antigua; vuelva a ejecutar el comando después de restaurarla.
 
 Gestión de Plugins
 ==================

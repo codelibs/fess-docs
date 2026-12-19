@@ -81,6 +81,8 @@ Pour les packages RPM et DEB, exécutez ``/usr/share/fess/bin/fess-setup init``.
 
    Modifier la clé après l'enregistrement de mots de passe dans des configurations d'exploration ou de magasin de données rend ces valeurs impossibles à déchiffrer. Conservez la clé avec vos sauvegardes de ``fess_config.properties`` et utilisez la même clé lorsque vous passez à une autre installation.
 
+   Pour faire passer les valeurs enregistrées à la nouvelle clé, utilisez ``bin/fess-setup rekey`` (voir :doc:`fess-setup`).
+
 Activation du plugin de sécurité OpenSearch
 --------------------------------------------
 

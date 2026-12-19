@@ -79,6 +79,8 @@ En los paquetes RPM y DEB, ejecute ``/usr/share/fess/bin/fess-setup init``. El c
 
    Si cambia la clave después de guardar contraseñas en configuraciones de rastreo o de almacén de datos, esos valores ya no se podrán descifrar. Conserve la clave junto con sus copias de seguridad de ``fess_config.properties`` y use la misma clave al pasar a otra instalación.
 
+   Para pasar los valores guardados a la clave nueva, use ``bin/fess-setup rekey`` (consulte :doc:`fess-setup`).
+
 Habilitación del Plugin de Seguridad de OpenSearch
 ---------------------------------------------------
 
