@@ -62,7 +62,7 @@ Spécifiez le nom du paramètre de requête à utiliser pour indiquer la permiss
    * Utilisez cette fonctionnalité uniquement lorsque Fess est intégré dans une autre application ou service qui contrôle entièrement les requêtes entrantes.
    * Ne configurez pas de nom de paramètre lorsque Fess est exposé à des réseaux non fiables.
    * Assurez-vous que les paramètres d'URL ne peuvent pas être manipulés par des utilisateurs externes lors de l'utilisation de jetons d'accès.
-   * Les autorisations transmises par le paramètre servent non seulement à filtrer les résultats de recherche, mais aussi à vérifier les « Autorisations du chat » du mode de recherche IA.
+   * Les permissions transmises par le paramètre servent non seulement à filtrer les résultats de recherche, mais aussi à vérifier le réglage « Autorisations du chat » du mode de recherche IA.
 
 Expire
 ::::::
