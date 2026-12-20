@@ -228,7 +228,7 @@ LDAP 관리 기능·동작 설정
      - 퍼미션 이름을 소문자로 변환합니다.
    * - ``ldap.samaccountname.group``
      - ``false``
-     - 그룹명에 ``sAMAccountName`` 속성을 사용합니다(Active Directory용).
+     - 그룹 이름(CN)의 권한에 더해 각 그룹의 ``sAMAccountName`` 속성 이름으로도 권한을 부여합니다(Active Directory용). 관리용 계정(``ldap.admin.security.principal``)에는 그룹의 ``sAMAccountName`` 을 읽을 권한이 필요합니다. 디렉터리가 그룹의 항목이나 속성을 반환하지 않으면 해당 이름 없이 확인이 완료되며, 그 이름으로 지정한 거부(deny)는 적용되지 않습니다.
    * - ``ldap.max.username.length``
      - ``-1``
      - 입력한 사용자 이름이 이 값보다 길면 앞에서부터 이 글자 수까지만 남기고 잘라냅니다(이전 Active Directory의 20자 로그온 이름용). 바인드, 사용자 이름, 역할 검색, 권한 이름, 세션 모두 잘라낸 이름을 사용하며, 길이를 이유로 로그인이 거부되지는 않습니다. 음수 값(기본값 ``-1``)은 잘라내지 않습니다.
