@@ -100,7 +100,7 @@ Einschränkungen
 - Scraper, die im Hinblick auf diesen Mechanismus entwickelt wurden, lassen sich nicht stoppen. Ein Client, der die Challenge abruft, den proof-of-work selbst löst und ``webdriver=false`` sowie einen normalen User-Agent sendet, kann einen Pass erhalten. Dasselbe gilt für einen Browser, der die Anzeichen der Automatisierung verbirgt.
 - Da ein Pass bis zu seinem Ablauf wiederverwendet werden kann, wird die proof-of-work-Berechnung einmal pro Pass durchgeführt, nicht pro Anfrage.
 - Clients, die die API aus einem Browser eines anderen Origins aufrufen (z. B. Widgets, die CORS verwenden), werden immer abgewiesen, da das ``SameSite=Lax``-Cookie nicht gesendet wird.
-- Die Challenge-Seite enthält keine übersetzten Texte (nur eine englische ``<noscript>``-Zeile).
+- Die Challenge-Seite zeigt kurze Texte (während der Berechnung, bei fehlgeschlagener Prüfung und für einen Browser ohne JavaScript) in der Sprache des ``Accept-Language``-Headers des Browsers, unter den 16 Sprachen der Konsole. Für eine Sprache ohne Bundle wird Englisch verwendet.
 - Die folgenden Pfade sind standardmäßig nicht betroffen.
 
   - ``/api/v2/suggest-words`` und ``/api/v2/popular-words``: Das mitgelieferte Theme ruft sie von der Startseite aus auf. Die Startseite ist nicht betroffen, sodass Besucher beim ersten Zugriff dort keinen Pass haben. Wenn Sie diese Pfade hinzufügen, werden Suchvorschläge und beliebte Suchwörter nicht mehr angezeigt.

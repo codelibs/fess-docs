@@ -100,7 +100,7 @@ Limites
 - Les scrapers conçus en tenant compte de ce mécanisme ne peuvent pas être arrêtés. Un client qui récupère le défi, résout lui-même le proof-of-work et envoie ``webdriver=false`` ainsi qu'un User-Agent normal peut obtenir un pass. Il en va de même pour un navigateur qui masque les indices d'automatisation.
 - Comme un pass peut être réutilisé jusqu'à son expiration, le calcul du proof-of-work est effectué une fois par pass, et non une fois par requête.
 - Les clients qui appellent l'API depuis un navigateur d'une autre origine (comme les widgets qui utilisent CORS) sont toujours rejetés, car le Cookie ``SameSite=Lax`` n'est pas envoyé.
-- La page de défi ne contient aucun texte traduit (seulement une ligne ``<noscript>`` en anglais).
+- La page de défi affiche de courts textes (pendant le calcul, en cas d'échec de la vérification et pour un navigateur sans JavaScript) dans la langue de l'en-tête ``Accept-Language`` du navigateur, parmi les 16 langues de la console. Une langue sans fichier de messages est servie en anglais.
 - Les chemins suivants ne sont pas concernés par défaut.
 
   - ``/api/v2/suggest-words`` et ``/api/v2/popular-words`` : le thème fourni les appelle depuis la page d'accueil. La page d'accueil n'est pas concernée, un visiteur n'y a donc pas de pass lors de son premier accès ; si vous ajoutez ces chemins, les suggestions et les mots populaires ne s'affichent plus.

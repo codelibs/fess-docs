@@ -100,7 +100,7 @@ Limitations
 - Scrapers built with this mechanism in mind cannot be stopped. A client that fetches the challenge, solves the proof-of-work on its own, and sends ``webdriver=false`` and a normal User-Agent can obtain a pass. The same applies to a browser that hides the signs of automation.
 - Because a pass can be reused until it expires, the proof-of-work computation is done once per pass, not once per request.
 - A client that calls the API from a browser of a different origin (such as a widget that uses CORS) is always rejected, because the ``SameSite=Lax`` Cookie is not sent.
-- The challenge page has no translated text (only one English ``<noscript>`` line).
+- The challenge page shows short texts (while it computes, when the check fails, and for a browser without JavaScript) in the language of the browser's ``Accept-Language`` header, among the 16 languages of the console. A language without a bundle gets English.
 - The following paths are not targeted by default.
 
   - ``/api/v2/suggest-words`` and ``/api/v2/popular-words``: the bundled theme calls them from the top page. The top page is not targeted, so a first-time visitor has no pass there, and suggestions and popular words stop appearing if you add these paths.
