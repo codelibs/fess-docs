@@ -423,7 +423,7 @@ URL 대소문자 구분 안 함
 
     client.maxContentLength=10485760
 
-10MB까지의 파일을 가져옵니다. 기본값은 제한 없음입니다.
+10MB까지의 파일은 콘텐츠를 가져옵니다. 기본값은 제한 없음이지만 다음 절의 상한도 적용됩니다.
 
 .. note::
    큰 파일을 크롤링하는 경우 메모리 설정도 조정하십시오.
@@ -439,36 +439,22 @@ URL 대소문자 구분 안 함
 - HTML 파일: 2.5MB
 - 기타 파일: 10MB
 
-**설정 파일:** ``app/WEB-INF/classes/crawler/contentlength.xml``
+변경하려면 ``fess_config.properties`` 에 다음 키를 설정합니다. 두 키 모두 기본값은 비어 있으며, 이 경우 ``app/WEB-INF/classes/crawler/contentlength.xml`` 의 값이 사용되므로 해당 파일을 편집할 필요가 없습니다.
 
-**기본 설정:**
+- ``crawler.document.max.content.length`` : 파일 또는 페이지의 최대 크기(바이트, 비어 있으면 10485760). ``text/html`` (2621440)처럼 자체 항목이 있는 MIME 타입은 그 항목을 유지합니다.
+- ``crawler.document.max.content.length.mimetypes`` : MIME 타입별 최대 크기(바이트)이며, 한 줄에 ``mimetype=bytes`` 를 하나씩 지정합니다. ``contentlength.xml`` 의 항목보다 우선합니다.
 
-::
-
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!DOCTYPE components PUBLIC "-//DBFLUTE//DTD LastaDi 1.0//EN"
-            "http://dbflute.org/meta/lastadi10.dtd">
-    <components namespace="fessCrawler">
-            <include path="crawler/container.xml" />
-
-            <component name="contentLengthHelper"
-                    class="org.codelibs.fess.crawler.helper.ContentLengthHelper" instance="singleton">
-                    <property name="defaultMaxLength">10485760</property><!-- 10M -->
-                    <postConstruct name="addMaxLength">
-                            <arg>"text/html"</arg>
-                            <arg>2621440</arg><!-- 2.5M -->
-                    </postConstruct>
-            </component>
-    </components>
-
-**사용자 지정 예제 (PDF 파일을 5MB까지 처리하는 설정 추가):**
+**사용자 지정 예제 (전체 20MB, HTML 5MB, PDF 50MB):**
 
 ::
 
-                    <postConstruct name="addMaxLength">
-                            <arg>"application/pdf"</arg>
-                            <arg>5242880</arg><!-- 5M -->
-                    </postConstruct>
+    crawler.document.max.content.length=20971520
+    crawler.document.max.content.length.mimetypes=\
+    text/html=5242880\n\
+    application/pdf=52428800
+
+.. note::
+   이 두 키를 읽는 것은 ``org.codelibs.fess.crawler.helper.FessContentLengthHelper`` 클래스이며, |Fess| 의 ``contentlength.xml`` 은 ``contentLengthHelper`` 에 이 클래스를 지정합니다. ``ContentLengthHelper`` 를 지정한 자체 복사본을 사용하는 경우 이 키는 무시됩니다.
 
 .. warning::
    처리할 파일 크기를 늘리는 경우 크롤러의 메모리 설정도 늘리십시오.
@@ -476,6 +462,18 @@ URL 대소문자 구분 안 함
 .. note::
    문서에서 추출한 텍스트가 약 37MB를 초과하면(매우 큰 Excel 파일 등) 기본 상한에 따라 텍스트가 잘리거나 문서가 건너뛰어집니다.
    상한을 올리는 방법은 `매우 큰 추출 텍스트의 상한 올리기`_ 를 참조하십시오. 이 설정은 ``opensearch.yml`` 이 아니라 OpenSearch의 JVM 시스템 프로퍼티입니다.
+
+최대 크기를 초과하는 파일
+-------------------------
+
+웹 크롤링과 파일 크롤링은 최대 크기를 초과하는 파일이나 페이지를 콘텐츠 없이 해당 권한을 붙여 색인하므로, 이름으로 검색할 수 있습니다. 크롤러 로그에 경고( ``The content is over the maximum length`` )를 출력하며 장애 URL로는 기록하지 않습니다. 이러한 파일을 장애 URL로 기록하고 색인하지 않으려면 ``fess_config.properties`` 에 다음 키를 설정합니다:
+
+::
+
+    crawler.ignore.max.content.length.exception=false
+
+- 최대 크기를 초과하는 사이트맵은 어느 값이든 실패입니다. 데이터 스토어 크롤링은 이 키를 사용하지 않습니다.
+- 콘텐츠 없이 색인된 문서는 파일이 변경될 때까지 다시 읽지 않습니다. 상한을 올린 뒤에는 일반 화면의 "최종 갱신 일시 확인"을 비활성화하고 한 번 크롤링하십시오.
 
 매우 큰 추출 텍스트의 상한 올리기
 =================================
@@ -490,8 +488,8 @@ OpenSearch는 JSON 문서 안의 50,000,000자를 초과하는 문자열을 읽�
 
 기본적으로 |Fess| 는 다음과 같이 상한 범위 안에서 동작합니다:
 
-- ``TikaExtractor`` 는 추출 텍스트를 UTF-8 기준 36,000,000바이트에서 자릅니다( ``maxTextBytes`` ). 그 지점까지의 텍스트는 인덱싱되고 경고가 로그에 기록됩니다.
-- ``OpenSearchDataService`` 는 37,000,000바이트를 초과하는 크롤링 데이터를 저장하지 않습니다( ``maxDataSize`` ). 경고가 로그에 기록되고 해당 문서는 인덱싱되지 않습니다.
+- Tika 추출기(Office 문서, 아카이브, 텍스트)는 추출 텍스트를 UTF-8 기준 36,000,000바이트에서 자릅니다( ``crawler.document.tika.max.text.bytes`` ). 그 지점까지의 텍스트는 인덱싱되고 경고가 로그에 기록됩니다.
+- 웹 크롤링과 파일 크롤링은 37,000,000바이트를 초과하는 크롤링 데이터를 저장하지 않습니다( ``crawler.data.max.bytes`` ). 경고가 로그에 기록되고 해당 문서는 인덱싱되지 않습니다.
 - OpenSearch가 읽을 수 없는 크롤링 데이터가 이미 저장되어 있으면 인덱스 갱신 처리가 경고를 기록하고 삭제하므로, 문서 한 건 때문에 크롤링이 멈추지 않습니다.
 
 상한 올리기
@@ -511,46 +509,33 @@ OpenSearch는 JSON 문서 안의 50,000,000자를 초과하는 문자열을 읽�
 
        -Dopensearch.xcontent.string.length.max=104857600\n\
 
-3. ``maxDataSize``: ``app/WEB-INF/classes/crawler_opensearch+dataService.xml`` 을 다음 내용으로 만듭니다.
+3. ``crawler.data.max.bytes``: ``fess_config.properties`` 에 설정합니다.
 
    ::
 
-       <?xml version="1.0" encoding="UTF-8"?>
-       <!DOCTYPE components PUBLIC "-//DBFLUTE//DTD LastaDi 1.0//EN"
-               "http://dbflute.org/meta/lastadi10.dtd">
-       <components namespace="fessCrawler">
-               <component name="dataService"
-                       class="org.codelibs.fess.crawler.service.impl.OpenSearchDataService">
-                       <arg>crawlerConfig</arg>
-                       <property name="maxDataSize">74000000</property>
-               </component>
-       </components>
+       crawler.data.max.bytes=74000000
 
-4. ``maxTextBytes``: ``app/WEB-INF/classes/crawler/extractor+tikaExtractor.xml`` 에 프로퍼티를 추가합니다.
+4. ``crawler.document.tika.max.text.bytes``: 마찬가지로 ``fess_config.properties`` 에 설정합니다. 예를 들어 매우 큰 Excel 파일은 zip 폭탄(텍스트가 10,000,000자를 넘고 파일 바이트 크기의 2배도 넘는 경우, :doc:`crawler-advanced` 참조)으로 판단되어 텍스트가 인덱싱되지 않을 수도 있으므로, ``crawler.document.tika.max.compression.ratio`` (기본값: ``2``)도 함께 올리십시오.
 
    ::
 
-       <component name="tikaExtractor"
-               class="org.codelibs.fess.crawler.extractor.impl.TikaExtractor">
-               <property name="maxCompressionRatio">100</property>
-               <property name="maxUncompressionSize">10000000</property>
-               <property name="maxTextBytes">72000000</property>
-       </component>
+       crawler.document.tika.max.text.bytes=72000000
+       crawler.document.tika.max.compression.ratio=100
 
 설정값 정하는 방법
 ------------------
 
 base64에서는 n바이트가 4 * ceil(n / 3) 문자가 되므로 다음 대소 관계를 유지하십시오:
 
-``maxTextBytes`` < ``maxDataSize`` <= ( ``opensearch.xcontent.string.length.max`` 값) * 3/4
+``crawler.document.tika.max.text.bytes`` < ``crawler.data.max.bytes`` <= ( ``opensearch.xcontent.string.length.max`` 값) * 3/4
 
-100MB 예시에서는 104857600 * 3/4 = 78,643,200이므로 ``maxDataSize`` 를 74,000,000, ``maxTextBytes`` 를 72,000,000으로 하면 메타데이터를 위한 여유가 남습니다.
+100MB 예시에서는 104857600 * 3/4 = 78,643,200이므로 ``crawler.data.max.bytes`` 를 74,000,000, ``crawler.document.tika.max.text.bytes`` 를 72,000,000으로 하면 메타데이터를 위한 여유가 남습니다.
 ``opensearch.xcontent.string.length.max`` 의 값은 2,147,483,647까지의 정수입니다.
 
 .. warning::
    OpenSearch는 이러한 문서를 파싱할 때마다 상한 크기의 문자열을 메모리에 보관하며 크롤러도 마찬가지이므로, OpenSearch와 크롤러의 힙도 함께 늘리십시오.
    문서를 인덱싱할 때도 같은 상한이 적용되므로 인덱싱되는 추출 텍스트도 그 범위에 들어와야 합니다.
-   크롤링 대상 파일 크기의 상한은 별도의 설정입니다( `가져올 파일 크기 상한`_ 참조).
+   크롤링 대상 파일 크기의 상한은 별도의 설정입니다( `인덱싱할 파일 크기 상한`_ 참조).
 
 단어 길이 제한
 ==============

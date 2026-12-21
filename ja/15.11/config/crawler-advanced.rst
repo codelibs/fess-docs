@@ -285,6 +285,12 @@ robots.txt 設定
    * - ``crawler.ignore.content.exception``
      - コンテンツ例外を無視
      - ``true``
+   * - ``crawler.ignore.zip.bomb.exception``
+     - zip 爆弾の疑いがある文書を本文なしでインデックス
+     - ``true``
+   * - ``crawler.ignore.max.content.length.exception``
+     - 上限サイズを超えるファイルやページを本文なしでインデックス
+     - ``true``
 
 設定例
 ------
@@ -301,8 +307,9 @@ robots.txt 設定
     crawler.ignore.content.exception=true
 
 .. note::
-   zip 爆弾の疑いで Tika 抽出が拒否した文書は、このキーが ``true`` でも障害 URL に記録され、インデックスされません。
-   それ以外の抽出失敗は、既定のとおり無視されます。
+   Tika の抽出処理が zip 爆弾と判定した文書は、本文なしでインデックスされ、クローラーのログに警告が出力されます。 ``crawler.ignore.zip.bomb.exception=false`` または ``crawler.ignore.content.exception=false`` の場合は、障害 URL に記録され、インデックスされません。テキストが ``crawler.document.tika.max.uncompression.size`` （デフォルトは ``10000000``）文字より長く、かつファイルのバイト数の ``crawler.document.tika.max.compression.ratio`` （デフォルトは ``2``）倍よりも長い文書が、zip 爆弾と判定されます。
+
+   上限サイズを超えるファイルやページも、本文なしでインデックスされます。 ``crawler.ignore.max.content.length.exception=false`` の場合は、障害 URL に記録され、インデックスされません（ :doc:`crawler-basic` を参照）。
 
 .. warning::
    ``crawler.ignore.robots.txt=true`` に設定すると、サイトの利用規約に
@@ -955,12 +962,14 @@ HTTPクロールのリトライ回数(デフォルト5回)とリトライ間隔(
 
     crawler.document.cache.max.size=1048576  # 1MB
 
-**3. 大きなファイルの除外**
+**3. 大きなファイルの本文を取り込まない**
 
 ::
 
     # クロール設定の「設定パラメーター」に追加
-    client.maxContentLength=10485760  # 10MB
+    client.maxContentLength=10485760
+
+上限を超えるファイルは、本文なしで名前をもとにインデックスされます（ :doc:`crawler-basic` を参照）。
 
 詳細は :doc:`setup-memory` を参照してください。
 
@@ -1156,7 +1165,7 @@ S3およびS3互換ストレージ（MinIO等）をクロールするための�
      - AWSリージョン
      - ``us-east-1``
    * - ``client.maxContentLength``
-     - 取得するオブジェクトの最大サイズ(バイト)。超過したオブジェクトはスキップ
+     - 取得するオブジェクトの最大サイズ(バイト)。超過したオブジェクトは本文なしでインデックス( ``crawler.ignore.max.content.length.exception`` を参照)
      - (無制限)
    * - ``client.maxCachedContentSize``
      - メモリにキャッシュする最大サイズ(バイト)。超過分は一時ファイルを使用
@@ -1203,7 +1212,7 @@ Google Cloud Storageをクロールするための設定です。
      - カスタムエンドポイント
      - (オプション)
    * - ``client.maxContentLength``
-     - 取得するオブジェクトの最大サイズ(バイト)。超過したオブジェクトはスキップ
+     - 取得するオブジェクトの最大サイズ(バイト)。超過したオブジェクトは本文なしでインデックス( ``crawler.ignore.max.content.length.exception`` を参照)
      - (無制限)
    * - ``client.maxCachedContentSize``
      - メモリにキャッシュする最大サイズ(バイト)。超過分は一時ファイルを使用

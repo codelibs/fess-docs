@@ -122,13 +122,10 @@ For example, to leave out PDFs larger than 10 MB::
 A PDF over the size is still indexed and can be found by its file name and so on. The content of a scanned PDF with no text is empty.
 Text extraction from a PDF that has text does not change. A skipped OCR is logged in ``fess-crawler.log``.
 
-A PDF over the :doc:`maximum file size to index <crawler-basic>` (10 MB by default) is not indexed, whatever this property says.
-To index PDFs larger than 10 MB, raise that limit in ``crawler/contentlength.xml``. For example, add the following definition to set the limit for PDFs to 50 MB::
+A PDF over the :doc:`maximum file size to index <crawler-basic>` (10 MB by default) is indexed without its content and is not OCR'd, whatever this property says (with ``crawler.ignore.max.content.length.exception=false``, it is not indexed at all).
+To OCR PDFs larger than 10 MB, raise that limit in ``fess_config.properties``. For example, to set the limit for PDFs to 50 MB::
 
-    <postConstruct name="addMaxLength">
-        <arg>"application/pdf"</arg>
-        <arg>52428800</arg><!-- 50M -->
-    </postConstruct>
+    crawler.document.max.content.length.mimetypes=application/pdf=52428800
 
 - Only the file size is checked, not the number of pages. A multi-page scanned PDF over the size is not OCR'd either. A PDF within the size is OCR'd even if its pages are large.
 - The limit also applies when a crawl config specifies ``config.tika.tesseract.config``.

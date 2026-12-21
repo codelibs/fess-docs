@@ -285,6 +285,12 @@ Configuration de robots.txt
    * - ``crawler.ignore.content.exception``
      - Ignorer les exceptions de contenu
      - ``true``
+   * - ``crawler.ignore.zip.bomb.exception``
+     - Indexer sans contenu un document suspecté d'être une bombe zip
+     - ``true``
+   * - ``crawler.ignore.max.content.length.exception``
+     - Indexer sans contenu un fichier ou une page qui dépasse la taille maximale
+     - ``true``
 
 Exemple de configuration
 ------------------------
@@ -301,8 +307,9 @@ Exemple de configuration
     crawler.ignore.content.exception=true
 
 .. note::
-   Un document que l'extracteur Tika rejette comme une bombe zip suspectée est enregistré comme URL en échec et n'est pas indexé, même lorsque cette clé vaut ``true``.
-   Les autres échecs d'extraction restent ignorés avec la valeur par défaut.
+   Un document que l'extracteur Tika prend pour une bombe zip est indexé sans son contenu, et un avertissement est écrit dans le journal du robot. Avec ``crawler.ignore.zip.bomb.exception=false``, ou avec ``crawler.ignore.content.exception=false``, il est enregistré comme URL en échec et n'est pas indexé. L'extracteur prend un document pour une bombe zip lorsque son texte dépasse ``crawler.document.tika.max.uncompression.size`` (par défaut : ``10000000``) caractères et aussi ``crawler.document.tika.max.compression.ratio`` (par défaut : ``2``) fois la taille du fichier en octets.
+
+   Un fichier ou une page qui dépasse la taille maximale est aussi indexé sans son contenu. Avec ``crawler.ignore.max.content.length.exception=false``, il est enregistré comme URL en échec et n'est pas indexé (voir :doc:`crawler-basic`).
 
 .. warning::
    Définir ``crawler.ignore.robots.txt=true`` peut violer
@@ -954,12 +961,14 @@ Modifiez les lignes ``-Xms128m`` et ``-Xmx512m`` de la valeur par défaut comme 
 
     crawler.document.cache.max.size=1048576  # 1 Mo
 
-**3. Exclusion des fichiers volumineux**
+**3. Omission du contenu des fichiers volumineux**
 
 ::
 
     # Ajouter aux « Paramètres de configuration » de la configuration d'exploration
-    client.maxContentLength=10485760  # 10 Mo
+    client.maxContentLength=10485760
+
+Un fichier plus volumineux est indexé par son nom, sans son contenu (voir :doc:`crawler-basic`).
 
 Consultez :doc:`setup-memory` pour plus de détails.
 
@@ -1156,7 +1165,7 @@ Ajoutez ce qui suit aux « Paramètres de configuration » dans les paramètres 
      - Région AWS
      - ``us-east-1``
    * - ``client.maxContentLength``
-     - Taille maximale (octets) des objets à récupérer ; les objets plus volumineux sont ignorés
+     - Taille maximale (octets) des objets à récupérer ; un objet plus volumineux est indexé sans son contenu (voir ``crawler.ignore.max.content.length.exception``)
      - (illimité)
    * - ``client.maxCachedContentSize``
      - Taille maximale (octets) mise en cache en mémoire ; le contenu plus volumineux utilise un fichier temporaire
@@ -1203,7 +1212,7 @@ Ajoutez ce qui suit aux « Paramètres de configuration » dans les paramètres 
      - Point de terminaison personnalisé
      - (Optionnel)
    * - ``client.maxContentLength``
-     - Taille maximale (octets) des objets à récupérer ; les objets plus volumineux sont ignorés
+     - Taille maximale (octets) des objets à récupérer ; un objet plus volumineux est indexé sans son contenu (voir ``crawler.ignore.max.content.length.exception``)
      - (illimité)
    * - ``client.maxCachedContentSize``
      - Taille maximale (octets) mise en cache en mémoire ; le contenu plus volumineux utilise un fichier temporaire

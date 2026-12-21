@@ -32,8 +32,8 @@ URL, 오류 횟수, 종류의 검색 폼과 검색 버튼으로 목록을 좁힐
 
 MIME 유형, HTTP 상태, 크기는 크롤러가 파악한 경우에만 기록되며, 파악하지 못한 경우에는 빈칸입니다.
 
-- 기록되는 경우: 문서를 가져온 뒤 처리에 실패했을 때(크기 상한 초과 등)와, ``crawler.failure.url.status.codes`` 에 포함된 HTTP 상태가 반환되었을 때. 가져오기 전에 크기 상한을 초과한다고 판단되어 거부된 경우에는 크기만 기록됩니다.
-- 기록되지 않는 경우: 타임아웃이나 연결 오류 등으로 응답을 가져오지 못했을 때와, 데이터 스토어 크롤링의 실패. 텍스트 추출 실패(예: 읽을 수 없는 PDF)도 기본값인 ``crawler.ignore.content.exception=true`` 에서는 기록되지 않으며, 문서는 본문 없이 색인됩니다. 이 키가 ``false`` 일 때만 기록됩니다. 단, zip 폭탄이 의심되어 거부된 문서는 이 키가 ``true`` 여도 장애 URL로 기록되며 색인되지 않습니다.
+- 기록되는 경우: 문서를 가져온 뒤 처리에 실패했을 때와, ``crawler.failure.url.status.codes`` 에 포함된 HTTP 상태가 반환되었을 때. 최대 크기를 초과하는 파일이나 페이지가 가져오기 전에 거부된 경우( ``crawler.ignore.max.content.length.exception=false`` 일 때)에는 크기만 기록됩니다.
+- 기록되지 않는 경우: 타임아웃이나 연결 오류 등으로 응답을 가져오지 못했을 때와, 데이터 스토어 크롤링의 실패. 텍스트 추출 실패(예: 읽을 수 없는 PDF)도 기본값인 ``crawler.ignore.content.exception=true`` 에서는 기록되지 않으며, 문서는 본문 없이 색인됩니다. 이 키가 ``false`` 일 때만 기록됩니다. zip 폭탄이 의심되는 문서도 ``crawler.ignore.zip.bomb.exception`` 이 ``true`` (기본값)인 동안에는 같게 처리되며, ``false`` 이면 장애 URL로 기록되고 색인되지 않습니다. 최대 크기를 초과하는 파일이나 페이지는 ``crawler.ignore.max.content.length.exception`` 이 ``true`` (기본값)인 동안에는 콘텐츠 없이 색인되며 기록되지 않습니다.
 - HTTP 상태는 ``http`` / ``https`` URL에만 기록됩니다. 파일이나 SMB 등에서는 빈칸입니다.
 - |Fess| 15.10 이전에 기록된 장애 URL에서는 해당 URL이 다시 실패할 때까지 이 항목들이 빈칸입니다.
 - ``crawler.failure.url.status.codes`` 의 ``5xx`` 는 |Fess| 15.10 이후에서만 읽을 수 있습니다. 15.9 이전 버전은 읽지 못하고 모든 페이지를 장애 URL로 기록하므로, 롤백하기 전에 제거하십시오(:ref:`롤백 절차 <upgrade-1510-rollback-5xx>` 참조).

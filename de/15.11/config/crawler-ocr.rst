@@ -122,13 +122,10 @@ Um zum Beispiel PDFs über 10 MB auszunehmen, geben Sie Folgendes an::
 Ein PDF über dieser Größe wird trotzdem indexiert und ist zum Beispiel über den Dateinamen auffindbar. Der Inhalt eines gescannten PDFs ohne Text bleibt leer.
 Die Textextraktion aus PDFs mit Text ändert sich nicht. Eine übersprungene OCR wird in ``fess-crawler.log`` protokolliert.
 
-Ein PDF über der :doc:`maximalen Dateigröße für die Indexierung <crawler-basic>` (standardmäßig 10 MB) wird unabhängig von dieser Eigenschaft nicht indexiert.
-Um PDFs über 10 MB zu indexieren, erhöhen Sie diese Grenze in ``crawler/contentlength.xml``. Um die Grenze für PDFs zum Beispiel auf 50 MB zu setzen, fügen Sie die folgende Definition hinzu::
+Ein PDF über der :doc:`maximalen Dateigröße für die Indexierung <crawler-basic>` (standardmäßig 10 MB) wird unabhängig von dieser Eigenschaft ohne Inhalt indexiert, und es wird keine OCR angewendet (mit ``crawler.ignore.max.content.length.exception=false`` wird es gar nicht indexiert).
+Um OCR auf PDFs über 10 MB anzuwenden, erhöhen Sie diese Grenze in ``fess_config.properties``. Um die Grenze für PDFs zum Beispiel auf 50 MB zu setzen::
 
-    <postConstruct name="addMaxLength">
-        <arg>"application/pdf"</arg>
-        <arg>52428800</arg><!-- 50M -->
-    </postConstruct>
+    crawler.document.max.content.length.mimetypes=application/pdf=52428800
 
 - Geprüft wird nur die Dateigröße, nicht die Seitenzahl. Auch auf ein mehrseitiges gescanntes PDF über dieser Größe wird keine OCR angewendet. Auf ein PDF innerhalb der Größe wird OCR auch dann angewendet, wenn seine Seiten groß sind.
 - Die Grenze gilt auch, wenn eine Crawl-Konfiguration ``config.tika.tesseract.config`` angibt.

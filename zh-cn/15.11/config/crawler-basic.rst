@@ -402,7 +402,7 @@ URL 不区分大小写
 
     client.maxContentLength=10485760
 
-获取最大10MB的文件。默认无限制。
+获取不超过 10MB 的文件内容。默认无限制，但下一节的上限同样适用。
 
 .. note::
    爬取大型文件时，请同时调整内存配置。
@@ -418,36 +418,22 @@ URL 不区分大小写
 - HTML文件：2.5MB
 - 其他文件：10MB
 
-**配置文件：** ``app/WEB-INF/classes/crawler/contentlength.xml``
+要更改这些值，请在 ``fess_config.properties`` 中设置以下键。两者默认留空，此时使用 ``app/WEB-INF/classes/crawler/contentlength.xml`` 中的值，因此无需编辑该文件。
 
-**默认配置：**
+- ``crawler.document.max.content.length``：文件或页面的最大大小（字节；留空表示 10485760）。有单独条目的 MIME 类型，例如 ``text/html`` （2621440），仍使用其条目。
+- ``crawler.document.max.content.length.mimetypes``：按 MIME 类型设置的最大大小（字节），每行一个 ``mimetype=bytes``。它们优先于 ``contentlength.xml`` 中的条目。
 
-::
-
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!DOCTYPE components PUBLIC "-//DBFLUTE//DTD LastaDi 1.0//EN"
-            "http://dbflute.org/meta/lastadi10.dtd">
-    <components namespace="fessCrawler">
-            <include path="crawler/container.xml" />
-
-            <component name="contentLengthHelper"
-                    class="org.codelibs.fess.crawler.helper.ContentLengthHelper" instance="singleton">
-                    <property name="defaultMaxLength">10485760</property><!-- 10M -->
-                    <postConstruct name="addMaxLength">
-                            <arg>"text/html"</arg>
-                            <arg>2621440</arg><!-- 2.5M -->
-                    </postConstruct>
-            </component>
-    </components>
-
-**自定义示例（添加处理PDF文件最大5MB的配置）：**
+**自定义示例（整体 20MB，HTML 5MB，PDF 50MB）：**
 
 ::
 
-    <postConstruct name="addMaxLength">
-            <arg>"application/pdf"</arg>
-            <arg>5242880</arg><!-- 5M -->
-    </postConstruct>
+    crawler.document.max.content.length=20971520
+    crawler.document.max.content.length.mimetypes=\
+    text/html=5242880\n\
+    application/pdf=52428800
+
+.. note::
+   读取这两个键的是 ``org.codelibs.fess.crawler.helper.FessContentLengthHelper`` 类，|Fess| 的 ``contentlength.xml`` 将它指定给 ``contentLengthHelper``。如果使用指定了 ``ContentLengthHelper`` 的自定义副本，这两个键会被忽略。
 
 .. warning::
    增加处理文件大小时，也需要增加爬虫的内存配置。
@@ -455,6 +441,18 @@ URL 不区分大小写
 .. note::
    如果从文档中提取的文本超过约 37MB（例如非常大的 Excel 文件），默认上限会截断文本或跳过该文档。
    提高上限的方法请参见 `提高超大提取文本的上限`_ 。该设置是 OpenSearch 的 JVM 系统属性，而不是 ``opensearch.yml`` 的设置。
+
+超过最大大小的文件
+------------------
+
+网页爬取和文件爬取会将超过最大大小的文件或页面在不含内容的情况下连同其权限编入索引，因此可以按名称搜索到它。爬虫日志中会输出警告（ ``The content is over the maximum length`` ），并且不记录失败 URL。如果希望将此类文件记录为失败 URL 且不编入索引，请在 ``fess_config.properties`` 中设置以下键：
+
+::
+
+    crawler.ignore.max.content.length.exception=false
+
+- 超过最大大小的站点地图，无论该键取何值都视为失败。数据存储爬取不使用此键。
+- 不含内容编入索引的文档，在文件发生变化之前不会被重新读取。提高上限后，请在禁用“通用”页面的“检查上次修改时间”的情况下爬取一次。
 
 提高超大提取文本的上限
 ======================
@@ -468,8 +466,8 @@ OpenSearch 无法读取 JSON 文档中超过 50,000,000 个字符的字符串。
 
 默认情况下，|Fess| 在上限范围内工作：
 
-- ``TikaExtractor`` 将提取的文本在 UTF-8 的 36,000,000 字节处截断（ ``maxTextBytes`` ）。截断点之前的文本会被索引，并记录警告日志。
-- ``OpenSearchDataService`` 不保存超过 37,000,000 字节的爬取数据（ ``maxDataSize`` ）。会记录警告日志，该文档不会被索引。
+- Tika 提取器（Office 文档、压缩包和文本）将提取的文本在 UTF-8 的 36,000,000 字节处截断（ ``crawler.document.tika.max.text.bytes`` ）。截断点之前的文本会被索引，并记录警告日志。
+- 网页爬取和文件爬取不保存超过 37,000,000 字节的爬取数据（ ``crawler.data.max.bytes`` ）。会记录警告日志，该文档不会被索引。
 - 如果已经保存了 OpenSearch 无法读取的爬取数据，索引更新处理会在记录警告后将其删除，避免一个文档使爬取停滞。
 
 提高上限
@@ -489,46 +487,33 @@ OpenSearch 无法读取 JSON 文档中超过 50,000,000 个字符的字符串。
 
        -Dopensearch.xcontent.string.length.max=104857600\n\
 
-3. ``maxDataSize``：按如下内容创建 ``app/WEB-INF/classes/crawler_opensearch+dataService.xml`` 。
+3. ``crawler.data.max.bytes``：在 ``fess_config.properties`` 中设置。
 
    ::
 
-       <?xml version="1.0" encoding="UTF-8"?>
-       <!DOCTYPE components PUBLIC "-//DBFLUTE//DTD LastaDi 1.0//EN"
-               "http://dbflute.org/meta/lastadi10.dtd">
-       <components namespace="fessCrawler">
-               <component name="dataService"
-                       class="org.codelibs.fess.crawler.service.impl.OpenSearchDataService">
-                       <arg>crawlerConfig</arg>
-                       <property name="maxDataSize">74000000</property>
-               </component>
-       </components>
+       crawler.data.max.bytes=74000000
 
-4. ``maxTextBytes``：在 ``app/WEB-INF/classes/crawler/extractor+tikaExtractor.xml`` 中添加属性。
+4. ``crawler.document.tika.max.text.bytes``：同样在 ``fess_config.properties`` 中设置。例如，非常大的 Excel 文件还可能被判定为 zip 炸弹（文本超过 10,000,000 个字符，且超过文件字节大小的 2 倍，参见 :doc:`crawler-advanced` ），此时其文本不会被索引。因此请同时提高 ``crawler.document.tika.max.compression.ratio`` （默认为 ``2``）。
 
    ::
 
-       <component name="tikaExtractor"
-               class="org.codelibs.fess.crawler.extractor.impl.TikaExtractor">
-               <property name="maxCompressionRatio">100</property>
-               <property name="maxUncompressionSize">10000000</property>
-               <property name="maxTextBytes">72000000</property>
-       </component>
+       crawler.document.tika.max.text.bytes=72000000
+       crawler.document.tika.max.compression.ratio=100
 
 取值方法
 --------
 
 base64 会将 n 字节变为 4 * ceil(n / 3) 个字符，因此请保持以下大小关系：
 
-``maxTextBytes`` < ``maxDataSize`` <= （ ``opensearch.xcontent.string.length.max`` 的值） * 3/4
+``crawler.document.tika.max.text.bytes`` < ``crawler.data.max.bytes`` <= （ ``opensearch.xcontent.string.length.max`` 的值） * 3/4
 
-在 100MB 的示例中，104857600 * 3/4 = 78,643,200，因此将 ``maxDataSize`` 设为 74,000,000、 ``maxTextBytes`` 设为 72,000,000，即可为元数据留出余量。
+在 100MB 的示例中，104857600 * 3/4 = 78,643,200，因此将 ``crawler.data.max.bytes`` 设为 74,000,000、 ``crawler.document.tika.max.text.bytes`` 设为 72,000,000，即可为元数据留出余量。
 ``opensearch.xcontent.string.length.max`` 的值是不超过 2,147,483,647 的整数。
 
 .. warning::
    OpenSearch 每次解析此类文档时都会在内存中保留与上限同样大小的字符串，爬虫也是如此，因此请同时增大 OpenSearch 和爬虫的堆内存。
    索引文档时也适用同样的上限，因此被索引的提取文本也必须在该范围内。
-   要爬取的文件大小上限是另一项设置（参见 `获取文件大小上限`_ ）。
+   要爬取的文件大小上限是另一项设置（参见 `索引文件大小上限`_ ）。
 
 单词长度限制
 ==============

@@ -723,6 +723,19 @@ Hasta 15.10, ``crawler.web.protocols`` (de forma predeterminada, ``http,https``)
 - Si añade un protocolo a ``crawler.web.protocols``, las configuraciones de rastreo web también podrán usarlo en sus URL de inicio.
 - Si ha quitado ``file`` de ``crawler.file.protocols``, ahora se omiten las rutas locales, que se rastrean como URL ``file:``.
 
+.. _upgrade-1511-crawl-limits:
+
+Los archivos grandes y las sospechas de zip bomb se indexan sin contenido
+-------------------------------------------------------------------------
+
+15.10 registraba como URL de fallo, sin indexarlos, un archivo o una página que superaba la longitud máxima de contenido y un documento que el extractor Tika consideraba una zip bomb. 15.11 los indexa sin su contenido y con sus permisos, de modo que se pueden encontrar por su nombre, y escribe una advertencia en el registro del rastreador (``The content is over the maximum length`` o ``Could not extract a text``). Un sitemap que supera el límite sigue siendo un fallo. El cambio del límite de tamaño no afecta a los rastreos de almacenes de datos. La comprobación de zip bomb más estricta que se describe abajo también se les aplica, y un rastreo de almacén de datos trata una sospecha de zip bomb como su plugin trata un fallo de extracción.
+
+- Para volver a registrarlos como URL de fallo en los rastreos web y de archivos, defina ``crawler.ignore.max.content.length.exception=false`` o ``crawler.ignore.zip.bomb.exception=false`` en ``fess_config.properties``.
+- La comprobación de zip bomb es más estricta. 15.10 consideraba zip bomb un texto de más de 10.000.000 de caracteres solo cuando además era más de 100 veces el tamaño del archivo; 15.11 lo hace cuando es más de 2 veces, así que un archivo comprimido o un documento de Office normal y grande puede indexarse sin su texto. Defina ``crawler.document.tika.max.compression.ratio=100`` para tomar su texto como hacía 15.10 (esto requiere más heap del rastreador).
+- Ahora los límites se pueden definir en ``fess_config.properties`` (consulte :doc:`../config/crawler-basic`). Si conserva una copia propia de ``crawler/contentlength.xml``, ``crawler_opensearch+dataService.xml`` o ``crawler/extractor+tikaExtractor.xml`` en ``app/WEB-INF/classes``, tome el archivo de 15.11 y defina sus valores con estas claves: una copia hecha para 15.10 no las lee.
+- Una URL que haya alcanzado el "Umbral de recuento de fallos" de la pantalla "General" se sigue omitiendo. Elimine las URL de fallo de esos archivos para volver a rastrearlos.
+- Un documento sin contenido no se vuelve a leer hasta que el archivo cambie. Después de cambiar un límite, ejecute un rastreo una vez con "Comprobar fecha de última modificación" de la pantalla "General" desactivado.
+
 .. _upgrade-1511-password-change:
 
 Un inicio de sesión con la contraseña inicial solo permite cambiarla
@@ -784,9 +797,12 @@ A un ``fess_config.properties`` heredado de 15.10 (copiado en el procedimiento Z
 
 - ``api.summary.rate.limit.per.user.per.minute``, ``api.summary.stream.keepalive.interval.ms``
 - ``api.suggest.max.languages``, ``api.suggest.max.terms``
+- ``crawler.data.max.bytes``, ``crawler.document.max.content.length``, ``crawler.document.max.content.length.mimetypes``, ``crawler.document.tika.max.compression.ratio``, ``crawler.document.tika.max.text.bytes``, ``crawler.document.tika.max.uncompression.size``, ``crawler.ignore.max.content.length.exception``, ``crawler.ignore.zip.bomb.exception`` (consulte :ref:`upgrade-1511-crawl-limits`)
 - ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (consulte :doc:`../config/bot-challenge`)
 - ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.log.enabled``, ``rag.summary.max.tokens`` (consulte :ref:`rag-summary`)
 - ``theme.api.login.rate.limit.idle.window.seconds``, ``theme.api.login.rate.limit.sweep.interval.seconds``
+- ``rate.limit.ipv6.prefix.length``
+- ``thumbnail.html.image.max.pixels`` (consulte :doc:`../config/crawler-thumbnail`)
 
 15.11 usa el valor que incluye para cada una y escribe una advertencia en ``fess.log`` la primera vez que lee la clave, una vez por clave. No se rompe nada; para que dejen de aparecer las advertencias, añada las claves del archivo de 15.11.
 
@@ -900,7 +916,7 @@ Hasta la versión 15.9, una página que respondía con HTTP 500 no se indexaba n
 
 Un ``fess_config.properties`` heredado de 15.9 conserva la lista antigua, y entonces una página que responde con HTTP 500 sigue sin registrarse. Añada ``5xx`` a la lista, o compare el archivo con el de 15.11, y reinicie |Fess|. Una lista que haya definido usted mismo no la cambia la actualización, así que añada también ``5xx`` en ella si quiere que se registren esas páginas. Las versiones 15.9 y anteriores leen cada entrada de la lista como un número y no pueden leer ``5xx``, así que elimínela antes de volver atrás (consulte la advertencia de :ref:`Procedimientos de Reversión <upgrade-1510-rollback-5xx>`).
 
-Un documento que el extractor Tika rechaza por sospecha de zip bomb se registra ahora como URL de fallo y no se indexa, incluso con ``crawler.ignore.content.exception`` en ``true`` (el valor por defecto). Hasta la versión 15.9 se indexaba sin contenido. Los demás errores de contenido que ignora este ajuste no cambian. El extractor considera que un documento es una zip bomb cuando su texto extraído supera ``maxUncompressionSize`` (10 000 000 de caracteres) y además es más de ``maxCompressionRatio`` veces más largo que los bytes de los que se leyó; ambos valores se definen en ``crawler/extractor+tikaExtractor.xml``. La relación es 100 (el valor por defecto de Tika), de modo que un archivo comprimido o un documento de Office con texto, que se expande entre unas pocas y unas decenas de veces, se indexa sea cual sea su tamaño. Aumente ``maxCompressionRatio`` si necesita indexar un documento más compresible, o redúzcalo para una comprobación más estricta.
+15.10 registraba además como URL de fallo, sin indexarlo, un documento que el extractor Tika rechazaba por sospecha de zip bomb. En 15.11 no es así: con la configuración predeterminada, ese documento se indexa sin su contenido, no se registra ninguna URL de fallo y se escribe una advertencia en el registro del rastreador. Con ``crawler.ignore.zip.bomb.exception=false``, o con ``crawler.ignore.content.exception=false``, se registra como URL de fallo y no se indexa. El extractor considera que un documento es una zip bomb cuando su texto extraído supera ``crawler.document.tika.max.uncompression.size`` (10 000 000 de caracteres) y además es más de ``crawler.document.tika.max.compression.ratio`` (2) veces el tamaño del archivo en bytes. Los dos límites son ahora claves de ``fess_config.properties``, no propiedades de ``crawler/extractor+tikaExtractor.xml``; consulte :ref:`upgrade-1511-crawl-limits`.
 
 .. _upgrade-1510-robots-txt:
 

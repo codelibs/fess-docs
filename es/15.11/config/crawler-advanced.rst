@@ -285,6 +285,12 @@ Configuración de robots.txt
    * - ``crawler.ignore.content.exception``
      - Ignorar excepción de contenido
      - ``true``
+   * - ``crawler.ignore.zip.bomb.exception``
+     - Indexar sin contenido un documento sospechoso de zip bomb
+     - ``true``
+   * - ``crawler.ignore.max.content.length.exception``
+     - Indexar sin contenido un archivo o una página que supera el tamaño máximo
+     - ``true``
 
 Ejemplo de Configuración
 -------------------------
@@ -301,8 +307,9 @@ Ejemplo de Configuración
     crawler.ignore.content.exception=true
 
 .. note::
-   Un documento que el extractor Tika rechaza por sospecha de zip bomb se registra como URL de fallo y no se indexa, incluso con este valor en ``true``.
-   Los demás fallos de extracción se siguen ignorando con el valor predeterminado.
+   Un documento que el extractor Tika considera una zip bomb se indexa sin su contenido y se escribe una advertencia en el registro del rastreador. Con ``crawler.ignore.zip.bomb.exception=false``, o con ``crawler.ignore.content.exception=false``, se registra como URL de fallo y no se indexa. El extractor considera que un documento es una zip bomb cuando su texto supera ``crawler.document.tika.max.uncompression.size`` (por defecto: ``10000000``) caracteres y además ``crawler.document.tika.max.compression.ratio`` (por defecto: ``2``) veces el tamaño del archivo en bytes.
+
+   Un archivo o una página que supera el tamaño máximo también se indexa sin su contenido. Con ``crawler.ignore.max.content.length.exception=false``, se registra como URL de fallo y no se indexa (consulte :doc:`crawler-basic`).
 
 .. warning::
    Configurar ``crawler.ignore.robots.txt=true`` puede violar los términos de servicio del sitio.
@@ -954,12 +961,14 @@ Modifique las líneas ``-Xms128m`` y ``-Xmx512m`` del valor predeterminado de la
 
     crawler.document.cache.max.size=1048576  # 1MB
 
-**3. Exclusión de Archivos Grandes**
+**3. Omisión del Contenido de Archivos Grandes**
 
 ::
 
     # Agregar a «Parámetro de configuración» en la configuración de rastreo
-    client.maxContentLength=10485760  # 10MB
+    client.maxContentLength=10485760
+
+Un archivo más grande se indexa por su nombre, sin su contenido (consulte :doc:`crawler-basic`).
 
 Para más detalles, consulte :doc:`setup-memory`.
 
@@ -1156,7 +1165,7 @@ Escriba lo siguiente en «Parámetro de configuración» de la configuración de
      - Región de AWS
      - ``us-east-1``
    * - ``client.maxContentLength``
-     - Tamaño máximo (bytes) de los objetos a obtener; los objetos más grandes se omiten
+     - Tamaño máximo (bytes) de los objetos a obtener; un objeto más grande se indexa sin su contenido (consulte ``crawler.ignore.max.content.length.exception``)
      - (ilimitado)
    * - ``client.maxCachedContentSize``
      - Tamaño máximo (bytes) almacenado en memoria caché; el contenido mayor utiliza un archivo temporal
@@ -1203,7 +1212,7 @@ Escriba lo siguiente en «Parámetro de configuración» de la configuración de
      - Endpoint personalizado
      - (opcional)
    * - ``client.maxContentLength``
-     - Tamaño máximo (bytes) de los objetos a obtener; los objetos más grandes se omiten
+     - Tamaño máximo (bytes) de los objetos a obtener; un objeto más grande se indexa sin su contenido (consulte ``crawler.ignore.max.content.length.exception``)
      - (ilimitado)
    * - ``client.maxCachedContentSize``
      - Tamaño máximo (bytes) almacenado en memoria caché; el contenido mayor utiliza un archivo temporal

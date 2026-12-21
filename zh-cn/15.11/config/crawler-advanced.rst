@@ -284,6 +284,12 @@ robots.txt 配置
    * - ``crawler.ignore.content.exception``
      - 忽略内容异常
      - ``true``
+   * - ``crawler.ignore.zip.bomb.exception``
+     - 将疑似 zip 炸弹的文档不含内容编入索引
+     - ``true``
+   * - ``crawler.ignore.max.content.length.exception``
+     - 将超过最大大小的文件或页面不含内容编入索引
+     - ``true``
 
 配置示例
 --------
@@ -300,8 +306,9 @@ robots.txt 配置
     crawler.ignore.content.exception=true
 
 .. note::
-   被 Tika 提取器判定为疑似 zip 炸弹而拒绝的文档，即使该键为 ``true``，也会记录为失败 URL，并且不会被索引。
-   其他提取失败在默认设置下仍会被忽略。
+   被 Tika 提取器判定为 zip 炸弹的文档会不含内容编入索引，并在爬虫日志中输出警告。当 ``crawler.ignore.zip.bomb.exception=false`` 或 ``crawler.ignore.content.exception=false`` 时，它会被记录为失败 URL，并且不会被索引。当文本长度超过 ``crawler.document.tika.max.uncompression.size`` （默认为 ``10000000``）个字符，且超过文件字节大小的 ``crawler.document.tika.max.compression.ratio`` （默认为 ``2``）倍时，该文档会被判定为 zip 炸弹。
+
+   超过最大大小的文件或页面同样会不含内容编入索引。当 ``crawler.ignore.max.content.length.exception=false`` 时，它会被记录为失败 URL，并且不会被索引（参见 :doc:`crawler-basic` ）。
 
 .. warning::
    设置为 ``crawler.ignore.robots.txt=true`` 可能违反网站的使用条款。
@@ -942,12 +949,14 @@ HTTP 爬取的重试次数（默认5次）和重试间隔（默认500毫秒）�
 
     crawler.document.cache.max.size=1048576  # 1MB
 
-**3. 排除大型文件**
+**3. 不读取大型文件的内容**
 
 ::
 
     # 在爬取配置的“配置参数”中添加
-    client.maxContentLength=10485760  # 10MB
+    client.maxContentLength=10485760
+
+超过该大小的文件会不含内容、按名称编入索引（参见 :doc:`crawler-basic` ）。
 
 详情请参阅 :doc:`setup-memory`。
 
@@ -1141,7 +1150,7 @@ S3 爬虫
      - AWS 区域
      - ``us-east-1``
    * - ``client.maxContentLength``
-     - 获取对象的最大大小（字节）；超过此大小的对象将被跳过
+     - 获取对象的最大大小（字节）；超过此大小的对象不含内容编入索引（参见 ``crawler.ignore.max.content.length.exception`` ）
      - （无限制）
    * - ``client.maxCachedContentSize``
      - 在内存中缓存的最大大小（字节）；超过此大小的内容将使用临时文件
@@ -1186,7 +1195,7 @@ GCS 爬虫
      - 自定义端点
      - （可选）
    * - ``client.maxContentLength``
-     - 获取对象的最大大小（字节）；超过此大小的对象将被跳过
+     - 获取对象的最大大小（字节）；超过此大小的对象不含内容编入索引（参见 ``crawler.ignore.max.content.length.exception`` ）
      - （无限制）
    * - ``client.maxCachedContentSize``
      - 在内存中缓存的最大大小（字节）；超过此大小的内容将使用临时文件

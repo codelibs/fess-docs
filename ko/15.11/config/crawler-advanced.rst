@@ -285,6 +285,12 @@ robots.txt 설정
    * - ``crawler.ignore.content.exception``
      - 콘텐츠 예외 무시
      - ``true``
+   * - ``crawler.ignore.zip.bomb.exception``
+     - zip 폭탄 의심 문서를 콘텐츠 없이 색인
+     - ``true``
+   * - ``crawler.ignore.max.content.length.exception``
+     - 최대 크기를 초과하는 파일이나 페이지를 콘텐츠 없이 색인
+     - ``true``
 
 설정 예
 -------
@@ -301,8 +307,9 @@ robots.txt 설정
     crawler.ignore.content.exception=true
 
 .. note::
-   zip 폭탄이 의심되어 Tika 추출기가 거부한 문서는 이 키가 ``true`` 여도 장애 URL로 기록되며 색인되지 않습니다.
-   그 외의 추출 실패는 기본 동작대로 무시됩니다.
+   Tika 추출기가 zip 폭탄으로 판단한 문서는 콘텐츠 없이 색인되고 크롤러 로그에 경고가 출력됩니다. ``crawler.ignore.zip.bomb.exception=false`` 또는 ``crawler.ignore.content.exception=false`` 인 경우에는 장애 URL로 기록되며 색인되지 않습니다. 텍스트가 ``crawler.document.tika.max.uncompression.size`` (기본값: ``10000000``)자보다 길고 파일 바이트 크기의 ``crawler.document.tika.max.compression.ratio`` (기본값: ``2``)배보다도 긴 문서를 zip 폭탄으로 판단합니다.
+
+   최대 크기를 초과하는 파일이나 페이지도 콘텐츠 없이 색인됩니다. ``crawler.ignore.max.content.length.exception=false`` 인 경우에는 장애 URL로 기록되며 색인되지 않습니다( :doc:`crawler-basic` 참조).
 
 .. warning::
    ``crawler.ignore.robots.txt=true`` 로 설정하면 사이트의 이용 약관을
@@ -953,12 +960,14 @@ HTTP 크롤링의 재시도 횟수(기본값 5회)와 재시도 간격(기본값
 
     crawler.document.cache.max.size=1048576  # 1MB
 
-**3. 큰 파일 제외**
+**3. 큰 파일의 콘텐츠 생략**
 
 ::
 
     # 크롤링 설정의 "설정 파라미터"에 추가
-    client.maxContentLength=10485760  # 10MB
+    client.maxContentLength=10485760
+
+더 큰 파일은 콘텐츠 없이 이름으로 색인됩니다( :doc:`crawler-basic` 참조).
 
 자세한 내용은 :doc:`setup-memory` 을 참조하십시오.
 
@@ -1154,7 +1163,7 @@ S3 및 S3 호환 스토리지(MinIO 등)를 크롤링하기 위한 설정입니�
      - AWS 리전
      - ``us-east-1``
    * - ``client.maxContentLength``
-     - 가져올 오브젝트의 최대 크기(바이트). 초과한 오브젝트는 건너뜀
+     - 가져올 오브젝트의 최대 크기(바이트). 초과한 오브젝트는 콘텐츠 없이 색인( ``crawler.ignore.max.content.length.exception`` 참조)
      - (무제한)
    * - ``client.maxCachedContentSize``
      - 메모리에 캐시할 최대 크기(바이트). 초과분은 임시 파일을 사용
@@ -1201,7 +1210,7 @@ Google Cloud Storage를 크롤링하기 위한 설정입니다.
      - 사용자 지정 엔드포인트
      - (선택)
    * - ``client.maxContentLength``
-     - 가져올 오브젝트의 최대 크기(바이트). 초과한 오브젝트는 건너뜀
+     - 가져올 오브젝트의 최대 크기(바이트). 초과한 오브젝트는 콘텐츠 없이 색인( ``crawler.ignore.max.content.length.exception`` 참조)
      - (무제한)
    * - ``client.maxCachedContentSize``
      - 메모리에 캐시할 최대 크기(바이트). 초과분은 임시 파일을 사용

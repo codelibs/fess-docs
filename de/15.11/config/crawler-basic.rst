@@ -428,7 +428,7 @@ Fügen Sie Folgendes zu den „Konfigurationsparametern“ der Crawler-Konfigura
 
     client.maxContentLength=10485760
 
-Ruft Dateien bis zu 10 MB ab. Standardmäßig keine Beschränkung.
+Ruft den Inhalt von Dateien bis zu 10 MB ab. Standardmäßig keine Beschränkung; die Obergrenzen des nächsten Abschnitts gelten jedoch ebenfalls.
 
 .. note::
    Beim Crawling großer Dateien passen Sie auch die Speichereinstellungen an.
@@ -444,36 +444,22 @@ Sie können Obergrenzen für zu indizierende Größen nach Dateityp festlegen.
 - HTML-Dateien: 2,5 MB
 - Andere Dateien: 10 MB
 
-**Konfigurationsdatei:** ``app/WEB-INF/classes/crawler/contentlength.xml``
+Um sie zu ändern, setzen Sie die folgenden Schlüssel in ``fess_config.properties``. Beide sind standardmäßig leer; dann gelten die Werte aus ``app/WEB-INF/classes/crawler/contentlength.xml``, sodass Sie diese Datei nicht bearbeiten müssen.
 
-**Standardkonfiguration:**
+- ``crawler.document.max.content.length``: maximale Größe einer Datei oder Seite in Byte (leer: 10485760). Ein MIME-Typ mit eigenem Eintrag, etwa ``text/html`` (2621440), behält diesen.
+- ``crawler.document.max.content.length.mimetypes``: maximale Größe in Byte je MIME-Typ, ein ``mimetype=bytes`` pro Zeile. Diese Werte haben Vorrang vor den Einträgen in ``contentlength.xml``.
 
-::
-
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!DOCTYPE components PUBLIC "-//DBFLUTE//DTD LastaDi 1.0//EN"
-            "http://dbflute.org/meta/lastadi10.dtd">
-    <components namespace="fessCrawler">
-            <include path="crawler/container.xml" />
-
-            <component name="contentLengthHelper"
-                    class="org.codelibs.fess.crawler.helper.ContentLengthHelper" instance="singleton">
-                    <property name="defaultMaxLength">10485760</property><!-- 10M -->
-                    <postConstruct name="addMaxLength">
-                            <arg>"text/html"</arg>
-                            <arg>2621440</arg><!-- 2.5M -->
-                    </postConstruct>
-            </component>
-    </components>
-
-**Anpassungsbeispiel (PDF-Dateien bis zu 5 MB verarbeiten):**
+**Anpassungsbeispiel (allgemein 20 MB, für HTML 5 MB und für PDF 50 MB):**
 
 ::
 
-    <postConstruct name="addMaxLength">
-            <arg>"application/pdf"</arg>
-            <arg>5242880</arg><!-- 5M -->
-    </postConstruct>
+    crawler.document.max.content.length=20971520
+    crawler.document.max.content.length.mimetypes=\
+    text/html=5242880\n\
+    application/pdf=52428800
+
+.. note::
+   Die beiden Schlüssel liest die Klasse ``org.codelibs.fess.crawler.helper.FessContentLengthHelper``, die die ``contentlength.xml`` von |Fess| für ``contentLengthHelper`` angibt. Wenn Sie eine eigene Kopie der Datei mit ``ContentLengthHelper`` verwenden, werden die Schlüssel ignoriert.
 
 .. warning::
    Bei größeren Dateigrößen erhöhen Sie auch die Crawler-Speichereinstellungen.
@@ -481,6 +467,18 @@ Sie können Obergrenzen für zu indizierende Größen nach Dateityp festlegen.
 .. note::
    Überschreitet der extrahierte Text eines Dokuments etwa 37 MB (z. B. sehr große Excel-Dateien), kürzen die Standardlimits den Text oder überspringen das Dokument.
    Wie Sie die Limits erhöhen, steht unter `Limit für sehr großen extrahierten Text erhöhen`_. Die Einstellung ist eine JVM-Systemeigenschaft von OpenSearch und keine Einstellung von ``opensearch.yml``.
+
+Dateien über der maximalen Größe
+--------------------------------
+
+Ein Web- oder Datei-Crawl indexiert eine Datei oder Seite, die eine maximale Größe überschreitet, ohne ihren Inhalt und mit ihren Berechtigungen, sodass sie über ihren Namen gefunden werden kann. Er schreibt eine Warnung (``The content is over the maximum length``) in das Crawler-Log und zeichnet keine Fehler-URL auf. Um solche Dateien stattdessen als Fehler-URLs aufzuzeichnen und nicht zu indexieren, setzen Sie den folgenden Schlüssel in ``fess_config.properties``:
+
+::
+
+    crawler.ignore.max.content.length.exception=false
+
+- Eine Sitemap über der maximalen Größe ist bei beiden Werten ein Fehler. Datenspeicher-Crawls verwenden diesen Schlüssel nicht.
+- Ein ohne Inhalt indexiertes Dokument wird erst wieder gelesen, wenn sich die Datei ändert. Nachdem Sie eine Obergrenze erhöht haben, führen Sie einmal einen Crawl aus, bei dem „Letzte Änderung prüfen“ auf dem Bildschirm „Allgemein“ deaktiviert ist.
 
 Limit für sehr großen extrahierten Text erhöhen
 ===============================================
@@ -495,8 +493,8 @@ Ein Text mit Multibyte-Zeichen belegt in UTF-8 3 Bytes pro Zeichen und erreicht 
 
 Standardmäßig arbeitet |Fess| innerhalb des Limits:
 
-- ``TikaExtractor`` kürzt den extrahierten Text bei 36.000.000 Bytes in UTF-8 (``maxTextBytes``). Der Text bis dahin wird indexiert, und eine Warnung wird protokolliert.
-- ``OpenSearchDataService`` speichert keine Crawl-Daten über 37.000.000 Bytes (``maxDataSize``). Eine Warnung wird protokolliert, und das Dokument wird nicht indexiert.
+- Der Tika-Extraktor (Office-Dokumente, Archive und Text) kürzt den extrahierten Text bei 36.000.000 Bytes in UTF-8 (``crawler.document.tika.max.text.bytes``). Der Text bis dahin wird indexiert, und eine Warnung wird protokolliert.
+- Ein Web- oder Datei-Crawl speichert keine Crawl-Daten über 37.000.000 Bytes (``crawler.data.max.bytes``). Eine Warnung wird protokolliert, und das Dokument wird nicht indexiert.
 - Sind bereits Crawl-Daten gespeichert, die OpenSearch nicht lesen kann, löscht der Index-Updater sie mit einer Warnung, damit ein einzelnes Dokument den Crawl nicht anhält.
 
 Limit erhöhen
@@ -516,46 +514,33 @@ Um größere Texte zu indexieren, erhöhen Sie die folgenden vier Einstellungen 
 
        -Dopensearch.xcontent.string.length.max=104857600\n\
 
-3. ``maxDataSize``: Erstellen Sie ``app/WEB-INF/classes/crawler_opensearch+dataService.xml`` wie folgt.
+3. ``crawler.data.max.bytes``: Setzen Sie den Schlüssel in ``fess_config.properties``.
 
    ::
 
-       <?xml version="1.0" encoding="UTF-8"?>
-       <!DOCTYPE components PUBLIC "-//DBFLUTE//DTD LastaDi 1.0//EN"
-               "http://dbflute.org/meta/lastadi10.dtd">
-       <components namespace="fessCrawler">
-               <component name="dataService"
-                       class="org.codelibs.fess.crawler.service.impl.OpenSearchDataService">
-                       <arg>crawlerConfig</arg>
-                       <property name="maxDataSize">74000000</property>
-               </component>
-       </components>
+       crawler.data.max.bytes=74000000
 
-4. ``maxTextBytes``: Fügen Sie die Eigenschaft zu ``app/WEB-INF/classes/crawler/extractor+tikaExtractor.xml`` hinzu.
+4. ``crawler.document.tika.max.text.bytes``: Setzen Sie den Schlüssel ebenfalls in ``fess_config.properties``. Zum Beispiel kann eine sehr große Excel-Datei auch als Zip-Bombe eingestuft werden, also als Text mit mehr als 10.000.000 Zeichen, der mehr als doppelt so groß wie die Datei ist (siehe :doc:`crawler-advanced`); ihr Text wird dann nicht indexiert. Erhöhen Sie daher auch ``crawler.document.tika.max.compression.ratio`` (Standard: ``2``).
 
    ::
 
-       <component name="tikaExtractor"
-               class="org.codelibs.fess.crawler.extractor.impl.TikaExtractor">
-               <property name="maxCompressionRatio">100</property>
-               <property name="maxUncompressionSize">10000000</property>
-               <property name="maxTextBytes">72000000</property>
-       </component>
+       crawler.document.tika.max.text.bytes=72000000
+       crawler.document.tika.max.compression.ratio=100
 
 Zu wählende Werte
 -----------------
 
 Base64 macht aus n Bytes 4 * ceil(n / 3) Zeichen. Halten Sie daher folgende Reihenfolge ein:
 
-``maxTextBytes`` < ``maxDataSize`` <= (Wert von ``opensearch.xcontent.string.length.max``) * 3/4
+``crawler.document.tika.max.text.bytes`` < ``crawler.data.max.bytes`` <= (Wert von ``opensearch.xcontent.string.length.max``) * 3/4
 
-Im Beispiel mit 100 MB ist 104857600 * 3/4 = 78.643.200; mit ``maxDataSize`` 74.000.000 und ``maxTextBytes`` 72.000.000 bleibt Platz für die Metadaten.
+Im Beispiel mit 100 MB ist 104857600 * 3/4 = 78.643.200; mit ``crawler.data.max.bytes`` 74.000.000 und ``crawler.document.tika.max.text.bytes`` 72.000.000 bleibt Platz für die Metadaten.
 Der Wert von ``opensearch.xcontent.string.length.max`` ist eine ganze Zahl bis 2.147.483.647.
 
 .. warning::
    OpenSearch hält bei jedem Parsen eines solchen Dokuments eine Zeichenfolge in der Größe des Limits im Speicher, und der Crawler tut dasselbe. Erhöhen Sie daher auch den Heap von OpenSearch und des Crawlers.
    Beim Indexieren des Dokuments gilt dasselbe Limit, der indexierte extrahierte Text muss also ebenfalls hineinpassen.
-   Die Obergrenze der Größe der zu crawlenden Datei ist eine eigene Einstellung (siehe `Obergrenze für abzurufende Dateigrößen`_).
+   Die Obergrenze der Größe der zu crawlenden Datei ist eine eigene Einstellung (siehe `Obergrenze für zu indizierende Dateigrößen`_).
 
 Längenbeschränkung für Wörter
 =============================
