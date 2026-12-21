@@ -71,8 +71,8 @@ Core
     - Lazy re-hashing on successful login for legacy hashes.
     - ``true``
   * - app.encrypt.property.pattern
-    - NOTE: app.digest.algorithm is kept for LEGACY password verification only (pre-upgrade hashes that have no {id} prefix). Do not use for new passwords. Regex pattern for properties to encrypt.
-    - ``.*password|.*passphrase|.*key|.*token|.*secret``
+    - NOTE: app.digest.algorithm is kept for LEGACY password verification only (pre-upgrade hashes that have no {id} prefix). Do not use for new passwords. Regex pattern for properties to encrypt. (?i) makes the match ignore letter case.
+    - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
   * - app.log.sensitive.property.pattern
     - Regex pattern for sensitive values to mask in debug logs (case-insensitive match against property/env keys).
     - ``.*password.*|.*secret.*|.*key.*|.*token.*|.*credential.*|.*auth.*|.*private.*``
@@ -396,6 +396,9 @@ Rate Limiting
   * - rate.limit.cleanup.interval
     - Number of requests between cleanup operations to prevent memory leaks.
     - ``1000``
+  * - rate.limit.ipv6.prefix.length
+    - IPv6 addresses with this many leading bits in common count as one client in the rate limits (1-128, 128 counts each address).
+    - ``64``
 
 Bot Challenge
 -------------
@@ -477,6 +480,15 @@ Index
   * - crawler.data.serializer
     - Serializer type for crawler data (e.g., kryo).
     - ``kryo``
+  * - crawler.data.max.bytes
+    - Maximum size in bytes of the data that a web or file crawl keeps for a document until it is indexed. A document over it is not indexed. Blank means 37000000, 0 or less means no limit. Keep it at least as large as crawler.document.tika.max.text.bytes; a value over 37500000 also needs a larger -Dopensearch.xcontent.string.length.max for OpenSearch and the crawler.
+    - (empty)
+  * - crawler.document.max.content.length
+    - Maximum size in bytes of a file or page that the crawler reads. Blank means the defaultMaxLength of crawler/contentlength.xml (10485760). A MIME type that has an entry of its own keeps that one.
+    - (empty)
+  * - crawler.document.max.content.length.mimetypes
+    - Maximum size in bytes for MIME types, one mimetype=bytes per line. These override the entries of crawler/contentlength.xml (text/html=2621440).
+    - (empty)
   * - crawler.document.max.site.length
     - Maximum length of site name in documents.
     - ``100``
@@ -531,6 +543,21 @@ Index
   * - crawler.ignore.content.exception
     - Whether to ignore content exceptions during crawling.
     - ``true``
+  * - crawler.ignore.max.content.length.exception
+    - Whether a file or page over the maximum content length is indexed by its name, without its content (true), or recorded as a failure URL (false).
+    - ``true``
+  * - crawler.ignore.zip.bomb.exception
+    - Whether a document that is taken for a zip bomb is indexed without its content (true) or recorded as a failure URL (false). It is not indexed without content when crawler.ignore.content.exception is false.
+    - ``true``
+  * - crawler.document.tika.max.compression.ratio
+    - The extractor of Office documents, archives and text takes a document for a zip bomb when its text is longer than max.uncompression.size characters and than max.compression.ratio times its size in bytes.
+    - ``2``
+  * - crawler.document.tika.max.uncompression.size
+    -
+    - ``10000000``
+  * - crawler.document.tika.max.text.bytes
+    - Maximum size in bytes (UTF-8) of the text that the extractor keeps; the rest is cut. Blank means 36000000. A crawl data over 37000000 bytes is not indexed, so a larger value, or 0 (no limit), can lose documents.
+    - (empty)
   * - crawler.failure.url.status.codes
     - HTTP status codes considered as failure URLs. 5xx stands for 500 to 599.
     - ``404,403,410,401,5xx``
@@ -1824,7 +1851,7 @@ Web
     - Maximum size of search results per page.
     - ``100``
   * - api.param.max.length
-    - Maximum length of a v2 API string query parameter (q, sort, collapse_group). OWASP API4:2023.
+    - Maximum length of a v2 API string query parameter (q, sort, collapse_group) and of q of /api/v1 and the classic API. OWASP API4:2023.
     - ``1000``
   * - api.param.max.array.size
     - Maximum number of values for a v2 API repeatable query parameter.
@@ -2580,6 +2607,12 @@ Web
   * - theme.api.login.rate.limit.max.entries
     - Maximum login rate-limit buckets held in memory; idle buckets are evicted at the cap.
     - ``100000``
+  * - theme.api.login.rate.limit.sweep.interval.seconds
+    - Interval at which idle rate-limit buckets are removed from memory; 0 or less means 300.
+    - ``300``
+  * - theme.api.login.rate.limit.idle.window.seconds
+    - Age at which a recorded attempt no longer keeps a bucket in memory; 1 to 59 are read as 60, 0 or less as 300.
+    - ``300``
   * - api.chat.stream.keepalive.interval.ms
     - Interval between SSE keep-alive pings emitted by /api/v2/chat/stream. The ping is a comment-only line (": keepalive\\n\\n") that does not affect the event stream but defeats intermediaries (nginx default proxy_read_timeout is 60s) that drop idle connections during long LLM phases. Set <=0 to disable. Unit: milliseconds.
     - ``15000``

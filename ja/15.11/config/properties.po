@@ -54,8 +54,8 @@ msgstr "BCryptのコスト（ログラウンド数）。10はSpring Security v5.
 msgid "Lazy re-hashing on successful login for legacy hashes."
 msgstr "レガシーなハッシュに対する、ログイン成功時の遅延再ハッシュ。"
 
-msgid "NOTE: app.digest.algorithm is kept for LEGACY password verification only (pre-upgrade hashes that have no {id} prefix). Do not use for new passwords. Regex pattern for properties to encrypt."
-msgstr "注意: app.digest.algorithmはレガシーパスワードの検証専用に残されています（{id}プレフィックスを持たない、アップグレード前のハッシュ）。新しいパスワードには使用しないでください。暗号化するプロパティの正規表現パターン。"
+msgid "NOTE: app.digest.algorithm is kept for LEGACY password verification only (pre-upgrade hashes that have no {id} prefix). Do not use for new passwords. Regex pattern for properties to encrypt. (?i) makes the match ignore letter case."
+msgstr "注意: app.digest.algorithmはレガシーパスワードの検証専用に残されています（{id}プレフィックスを持たない、アップグレード前のハッシュ）。新しいパスワードには使用しないでください。暗号化するプロパティの正規表現パターン。(?i)を指定すると、大文字小文字を区別せずにマッチします。"
 
 msgid "Regex pattern for sensitive values to mask in debug logs (case-insensitive match against property/env keys)."
 msgstr "デバッグログでマスクする機密値の正規表現パターン（プロパティ/環境変数のキーに対する大文字小文字を区別しないマッチ）。"
@@ -246,6 +246,9 @@ msgstr "信頼するプロキシIPのカンマ区切りリスト。これらのI
 msgid "Number of requests between cleanup operations to prevent memory leaks."
 msgstr "メモリリークを防ぐための、クリーンアップ操作の間のリクエスト数。"
 
+msgid "IPv6 addresses with this many leading bits in common count as one client in the rate limits (1-128, 128 counts each address)."
+msgstr "先頭からこのビット数までが共通するIPv6アドレスは、レート制限で1つのクライアントとして数えます（1～128。128の場合はアドレスごとに数えます）。"
+
 msgid "Bot Challenge"
 msgstr "ボットチャレンジ"
 
@@ -309,6 +312,15 @@ msgstr "HTTPクロールのスレッド数。"
 msgid "Serializer type for crawler data (e.g., kryo)."
 msgstr "クローラーデータのシリアライザーの種類（例: kryo）。"
 
+msgid "Maximum size in bytes of the data that a web or file crawl keeps for a document until it is indexed. A document over it is not indexed. Blank means 37000000, 0 or less means no limit. Keep it at least as large as crawler.document.tika.max.text.bytes; a value over 37500000 also needs a larger -Dopensearch.xcontent.string.length.max for OpenSearch and the crawler."
+msgstr "Webクロールとファイルクロールがドキュメントをインデックスするまで保持するデータの最大サイズ（バイト）。これを超えるドキュメントはインデックスされません。空の場合は37000000、0以下の場合は無制限です。crawler.document.tika.max.text.bytes以上にしてください。37500000を超える値にする場合は、OpenSearchとクローラーの-Dopensearch.xcontent.string.length.maxも大きくする必要があります。"
+
+msgid "Maximum size in bytes of a file or page that the crawler reads. Blank means the defaultMaxLength of crawler/contentlength.xml (10485760). A MIME type that has an entry of its own keeps that one."
+msgstr "クローラーが読み込むファイルまたはページの最大サイズ（バイト）。空の場合はcrawler/contentlength.xmlのdefaultMaxLength（10485760）です。個別のエントリを持つMIMEタイプは、そのエントリの値のままです。"
+
+msgid "Maximum size in bytes for MIME types, one mimetype=bytes per line. These override the entries of crawler/contentlength.xml (text/html=2621440)."
+msgstr "MIMEタイプごとの最大サイズ（バイト）。1行にmimetype=bytesを1つ指定します。crawler/contentlength.xmlのエントリ（text/html=2621440）より優先されます。"
+
 msgid "Maximum length of site name in documents."
 msgstr "ドキュメント内のサイト名の最大長。"
 
@@ -362,6 +374,18 @@ msgstr "クロール時にrobotsメタタグを無視するかどうか。"
 
 msgid "Whether to ignore content exceptions during crawling."
 msgstr "クロール時にコンテンツ例外を無視するかどうか。"
+
+msgid "Whether a file or page over the maximum content length is indexed by its name, without its content (true), or recorded as a failure URL (false)."
+msgstr "最大コンテンツ長を超えるファイルやページを、本文なしで名前をもとにインデックスする（true）か、障害URLとして記録する（false）か。"
+
+msgid "Whether a document that is taken for a zip bomb is indexed without its content (true) or recorded as a failure URL (false). It is not indexed without content when crawler.ignore.content.exception is false."
+msgstr "zip爆弾と判定された文書を、本文なしでインデックスする（true）か、障害URLとして記録する（false）か。crawler.ignore.content.exceptionがfalseの場合は、本文なしでインデックスされることはありません。"
+
+msgid "The extractor of Office documents, archives and text takes a document for a zip bomb when its text is longer than max.uncompression.size characters and than max.compression.ratio times its size in bytes."
+msgstr "Office文書・アーカイブ・テキストの抽出処理は、テキストがmax.uncompression.size文字より長く、かつ文書のバイト数のmax.compression.ratio倍より長い場合に、その文書をzip爆弾と判定します。"
+
+msgid "Maximum size in bytes (UTF-8) of the text that the extractor keeps; the rest is cut. Blank means 36000000. A crawl data over 37000000 bytes is not indexed, so a larger value, or 0 (no limit), can lose documents."
+msgstr "抽出処理が保持するテキストの最大サイズ（UTF-8のバイト数）。残りは切り捨てます。空の場合は36000000です。37000000バイトを超えるクロールデータはインデックスされないため、これより大きい値や0（無制限）を指定すると、ドキュメントが失われることがあります。"
 
 msgid "HTTP status codes considered as failure URLs. 5xx stands for 500 to 599."
 msgstr "障害URLとみなすHTTPステータスコード。5xxは500から599を表します。"
@@ -1458,8 +1482,8 @@ msgstr "1ページあたりの検索結果のデフォルトサイズ。"
 msgid "Maximum size of search results per page."
 msgstr "1ページあたりの検索結果の最大サイズ。"
 
-msgid "Maximum length of a v2 API string query parameter (q, sort, collapse_group). OWASP API4:2023."
-msgstr "v2 APIの文字列クエリパラメーター（q、sort、collapse_group）の最大長。OWASP API4:2023。"
+msgid "Maximum length of a v2 API string query parameter (q, sort, collapse_group) and of q of /api/v1 and the classic API. OWASP API4:2023."
+msgstr "v2 APIの文字列クエリパラメーター（q、sort、collapse_group）と、/api/v1およびclassic APIのqの最大長。OWASP API4:2023。"
 
 msgid "Maximum number of values for a v2 API repeatable query parameter."
 msgstr "v2 APIの繰り返し指定可能なクエリパラメーターの値の最大数。"
@@ -2210,6 +2234,12 @@ msgstr "ログインのレート制限を超えた時点で適用されるロッ
 
 msgid "Maximum login rate-limit buckets held in memory; idle buckets are evicted at the cap."
 msgstr "メモリ上に保持するログインレート制限バケットの最大数。上限に達すると、アイドル状態のバケットは破棄されます。"
+
+msgid "Interval at which idle rate-limit buckets are removed from memory; 0 or less means 300."
+msgstr "アイドル状態のレート制限バケットをメモリから削除する間隔。0以下の場合は300です。"
+
+msgid "Age at which a recorded attempt no longer keeps a bucket in memory; 1 to 59 are read as 60, 0 or less as 300."
+msgstr "記録した試行が、この時間を過ぎるとバケットをメモリに残す理由にならなくなります。1～59は60、0以下は300として扱います。"
 
 msgid "Interval between SSE keep-alive pings emitted by /api/v2/chat/stream. The ping is a comment-only line (\": keepalive\\n\\n\") that does not affect the event stream but defeats intermediaries (nginx default proxy_read_timeout is 60s) that drop idle connections during long LLM phases. Set <=0 to disable. Unit: milliseconds."
 msgstr "/api/v2/chat/streamが送信するSSEキープアライブpingの間隔。pingはコメントのみの行（\": keepalive\\n\\n\"）で、イベントストリームには影響しませんが、長いLLMフェーズの間にアイドル接続を切断する中間装置（nginxのデフォルトのproxy_read_timeoutは60s）を回避します。<=0を設定すると無効になります。単位: ミリ秒。"

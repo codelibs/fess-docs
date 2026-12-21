@@ -71,8 +71,8 @@ one, fill in ``properties.po`` beside this file.
     - 登录成功时对旧版哈希进行延迟重新哈希。
     - ``true``
   * - app.encrypt.property.pattern
-    - 注意：app.digest.algorithm 仅为旧版密码校验而保留（针对没有 {id} 前缀的升级前哈希）。请勿用于新密码。要加密的属性的正则表达式。
-    - ``.*password|.*passphrase|.*key|.*token|.*secret``
+    - 注意：app.digest.algorithm 仅为旧版密码校验而保留（针对没有 {id} 前缀的升级前哈希）。请勿用于新密码。要加密的属性的正则表达式。(?i) 使匹配忽略大小写。
+    - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
   * - app.log.sensitive.property.pattern
     - 调试日志中要遮蔽的敏感值的正则表达式（对属性/环境变量键进行不区分大小写的匹配）。
     - ``.*password.*|.*secret.*|.*key.*|.*token.*|.*credential.*|.*auth.*|.*private.*``
@@ -396,6 +396,9 @@ one, fill in ``properties.po`` beside this file.
   * - rate.limit.cleanup.interval
     - 为防止内存泄漏而执行清理操作之间的请求数。
     - ``1000``
+  * - rate.limit.ipv6.prefix.length
+    - 前导位中有这么多位相同的 IPv6 地址，在速率限制中算作同一个客户端（1-128，128 表示按每个地址分别计算）。
+    - ``64``
 
 机器人挑战
 ----------
@@ -477,6 +480,15 @@ HTTP
   * - crawler.data.serializer
     - 爬虫数据的序列化器类型（例如 kryo）。
     - ``kryo``
+  * - crawler.data.max.bytes
+    - 网页爬取和文件爬取在文档被索引之前为其保留的数据的最大大小（字节）。超过该大小的文档不会被索引。留空表示 37000000，0 或更小表示不限制。请使其不小于 crawler.document.tika.max.text.bytes；超过 37500000 的值还需要为 OpenSearch 和爬虫设置更大的 -Dopensearch.xcontent.string.length.max。
+    - (empty)
+  * - crawler.document.max.content.length
+    - 爬虫读取的文件或页面的最大大小（字节）。留空表示 crawler/contentlength.xml 的 defaultMaxLength（10485760）。有单独条目的 MIME 类型仍使用其条目。
+    - (empty)
+  * - crawler.document.max.content.length.mimetypes
+    - 按 MIME 类型设置的最大大小（字节），每行一个 mimetype=bytes。它们优先于 crawler/contentlength.xml 中的条目（text/html=2621440）。
+    - (empty)
   * - crawler.document.max.site.length
     - 文档中站点名称的最大长度。
     - ``100``
@@ -531,6 +543,21 @@ HTTP
   * - crawler.ignore.content.exception
     - 爬取时是否忽略内容异常。
     - ``true``
+  * - crawler.ignore.max.content.length.exception
+    - 超过最大内容长度的文件或页面，是不含内容、按名称编入索引（true），还是记录为失败 URL（false）。
+    - ``true``
+  * - crawler.ignore.zip.bomb.exception
+    - 被判定为 zip 炸弹的文档，是不含内容编入索引（true），还是记录为失败 URL（false）。当 crawler.ignore.content.exception 为 false 时，不会在没有内容的情况下编入索引。
+    - ``true``
+  * - crawler.document.tika.max.compression.ratio
+    - Office 文档、压缩包和文本的提取器，当文档的文本长度超过 max.uncompression.size 个字符，且超过其字节大小的 max.compression.ratio 倍时，将该文档判定为 zip 炸弹。
+    - ``2``
+  * - crawler.document.tika.max.uncompression.size
+    -
+    - ``10000000``
+  * - crawler.document.tika.max.text.bytes
+    - 提取器保留的文本的最大大小（UTF-8 字节），超出部分会被截断。留空表示 36000000。超过 37000000 字节的爬取数据不会被索引，因此更大的值或 0（不限制）可能导致文档丢失。
+    - (empty)
   * - crawler.failure.url.status.codes
     - 被视为失败 URL 的 HTTP 状态码。5xx 表示 500 到 599。
     - ``404,403,410,401,5xx``
@@ -1824,7 +1851,7 @@ Web
     - 每页搜索结果的最大大小。
     - ``100``
   * - api.param.max.length
-    - v2 API 字符串查询参数（q、sort、collapse_group）的最大长度。OWASP API4:2023。
+    - v2 API 字符串查询参数（q、sort、collapse_group）以及 /api/v1 和 classic API 的 q 的最大长度。OWASP API4:2023。
     - ``1000``
   * - api.param.max.array.size
     - v2 API 可重复查询参数的最大值个数。
@@ -2580,6 +2607,12 @@ Web
   * - theme.api.login.rate.limit.max.entries
     - 内存中保留的登录速率限制桶的最大数量；达到上限时，空闲的桶会被逐出。
     - ``100000``
+  * - theme.api.login.rate.limit.sweep.interval.seconds
+    - 从内存中移除空闲速率限制桶的时间间隔；0 或更小表示 300。
+    - ``300``
+  * - theme.api.login.rate.limit.idle.window.seconds
+    - 已记录的尝试超过该时长后，不再使桶保留在内存中；1 到 59 按 60 处理，0 或更小按 300 处理。
+    - ``300``
   * - api.chat.stream.keepalive.interval.ms
     - /api/v2/chat/stream 发出的 SSE keep-alive ping 的间隔。该 ping 是仅含注释的一行（": keepalive\\n\\n"），不会影响事件流，但能够规避在长时间的 LLM 阶段断开空闲连接的中间设备（nginx 默认的 proxy_read_timeout 为 60s）。设置为 <=0 表示禁用。单位：毫秒。
     - ``15000``

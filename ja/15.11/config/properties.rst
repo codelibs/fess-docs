@@ -71,8 +71,8 @@ one, fill in ``properties.po`` beside this file.
     - レガシーなハッシュに対する、ログイン成功時の遅延再ハッシュ。
     - ``true``
   * - app.encrypt.property.pattern
-    - 注意: app.digest.algorithmはレガシーパスワードの検証専用に残されています（{id}プレフィックスを持たない、アップグレード前のハッシュ）。新しいパスワードには使用しないでください。暗号化するプロパティの正規表現パターン。
-    - ``.*password|.*passphrase|.*key|.*token|.*secret``
+    - 注意: app.digest.algorithmはレガシーパスワードの検証専用に残されています（{id}プレフィックスを持たない、アップグレード前のハッシュ）。新しいパスワードには使用しないでください。暗号化するプロパティの正規表現パターン。(?i)を指定すると、大文字小文字を区別せずにマッチします。
+    - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
   * - app.log.sensitive.property.pattern
     - デバッグログでマスクする機密値の正規表現パターン（プロパティ/環境変数のキーに対する大文字小文字を区別しないマッチ）。
     - ``.*password.*|.*secret.*|.*key.*|.*token.*|.*credential.*|.*auth.*|.*private.*``
@@ -396,6 +396,9 @@ one, fill in ``properties.po`` beside this file.
   * - rate.limit.cleanup.interval
     - メモリリークを防ぐための、クリーンアップ操作の間のリクエスト数。
     - ``1000``
+  * - rate.limit.ipv6.prefix.length
+    - 先頭からこのビット数までが共通するIPv6アドレスは、レート制限で1つのクライアントとして数えます（1～128。128の場合はアドレスごとに数えます）。
+    - ``64``
 
 ボットチャレンジ
 ----------------
@@ -477,6 +480,15 @@ HTTP
   * - crawler.data.serializer
     - クローラーデータのシリアライザーの種類（例: kryo）。
     - ``kryo``
+  * - crawler.data.max.bytes
+    - Webクロールとファイルクロールがドキュメントをインデックスするまで保持するデータの最大サイズ（バイト）。これを超えるドキュメントはインデックスされません。空の場合は37000000、0以下の場合は無制限です。crawler.document.tika.max.text.bytes以上にしてください。37500000を超える値にする場合は、OpenSearchとクローラーの-Dopensearch.xcontent.string.length.maxも大きくする必要があります。
+    - (empty)
+  * - crawler.document.max.content.length
+    - クローラーが読み込むファイルまたはページの最大サイズ（バイト）。空の場合はcrawler/contentlength.xmlのdefaultMaxLength（10485760）です。個別のエントリを持つMIMEタイプは、そのエントリの値のままです。
+    - (empty)
+  * - crawler.document.max.content.length.mimetypes
+    - MIMEタイプごとの最大サイズ（バイト）。1行にmimetype=bytesを1つ指定します。crawler/contentlength.xmlのエントリ（text/html=2621440）より優先されます。
+    - (empty)
   * - crawler.document.max.site.length
     - ドキュメント内のサイト名の最大長。
     - ``100``
@@ -531,6 +543,21 @@ HTTP
   * - crawler.ignore.content.exception
     - クロール時にコンテンツ例外を無視するかどうか。
     - ``true``
+  * - crawler.ignore.max.content.length.exception
+    - 最大コンテンツ長を超えるファイルやページを、本文なしで名前をもとにインデックスする（true）か、障害URLとして記録する（false）か。
+    - ``true``
+  * - crawler.ignore.zip.bomb.exception
+    - zip爆弾と判定された文書を、本文なしでインデックスする（true）か、障害URLとして記録する（false）か。crawler.ignore.content.exceptionがfalseの場合は、本文なしでインデックスされることはありません。
+    - ``true``
+  * - crawler.document.tika.max.compression.ratio
+    - Office文書・アーカイブ・テキストの抽出処理は、テキストがmax.uncompression.size文字より長く、かつ文書のバイト数のmax.compression.ratio倍より長い場合に、その文書をzip爆弾と判定します。
+    - ``2``
+  * - crawler.document.tika.max.uncompression.size
+    -
+    - ``10000000``
+  * - crawler.document.tika.max.text.bytes
+    - 抽出処理が保持するテキストの最大サイズ（UTF-8のバイト数）。残りは切り捨てます。空の場合は36000000です。37000000バイトを超えるクロールデータはインデックスされないため、これより大きい値や0（無制限）を指定すると、ドキュメントが失われることがあります。
+    - (empty)
   * - crawler.failure.url.status.codes
     - 障害URLとみなすHTTPステータスコード。5xxは500から599を表します。
     - ``404,403,410,401,5xx``
@@ -1824,7 +1851,7 @@ Web
     - 1ページあたりの検索結果の最大サイズ。
     - ``100``
   * - api.param.max.length
-    - v2 APIの文字列クエリパラメーター（q、sort、collapse_group）の最大長。OWASP API4:2023。
+    - v2 APIの文字列クエリパラメーター（q、sort、collapse_group）と、/api/v1およびclassic APIのqの最大長。OWASP API4:2023。
     - ``1000``
   * - api.param.max.array.size
     - v2 APIの繰り返し指定可能なクエリパラメーターの値の最大数。
@@ -2580,6 +2607,12 @@ Web
   * - theme.api.login.rate.limit.max.entries
     - メモリ上に保持するログインレート制限バケットの最大数。上限に達すると、アイドル状態のバケットは破棄されます。
     - ``100000``
+  * - theme.api.login.rate.limit.sweep.interval.seconds
+    - アイドル状態のレート制限バケットをメモリから削除する間隔。0以下の場合は300です。
+    - ``300``
+  * - theme.api.login.rate.limit.idle.window.seconds
+    - 記録した試行が、この時間を過ぎるとバケットをメモリに残す理由にならなくなります。1～59は60、0以下は300として扱います。
+    - ``300``
   * - api.chat.stream.keepalive.interval.ms
     - /api/v2/chat/streamが送信するSSEキープアライブpingの間隔。pingはコメントのみの行（": keepalive\\n\\n"）で、イベントストリームには影響しませんが、長いLLMフェーズの間にアイドル接続を切断する中間装置（nginxのデフォルトのproxy_read_timeoutは60s）を回避します。<=0を設定すると無効になります。単位: ミリ秒。
     - ``15000``
