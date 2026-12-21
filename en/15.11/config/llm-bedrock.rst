@@ -171,6 +171,9 @@ All options of the AI search mode client. They are configured in ``fess_config.p
    * - ``rag.llm.bedrock.retry.base.delay.ms``
      - Base delay for exponential backoff (in milliseconds)
      - ``2000``
+   * - ``rag.llm.bedrock.retry.max.delay.ms``
+     - Upper bound of one retry wait, ``Retry-After`` included (in milliseconds). A zero, negative or non-numeric value is logged as a warning and read as the default
+     - ``60000``
 
 .. _bedrock-authentication:
 
@@ -216,7 +219,11 @@ Retry Behavior
 
 Requests are retried on ``429``, ``500``, ``502``, ``503`` and ``504``, and when the connection to Bedrock could not be established.
 Retries wait with exponential backoff (base ``rag.llm.bedrock.retry.base.delay.ms``, +/-20% jitter, up to ``rag.llm.bedrock.retry.max`` attempts); a ``Retry-After`` header takes precedence.
+Either way, one wait never exceeds ``rag.llm.bedrock.retry.max.delay.ms`` (default ``60000`` milliseconds, 60 seconds). The limit of ``600`` seconds on a ``Retry-After`` that is read stays, and the shorter of the two applies.
 For streaming requests, only the initial request is retried; an error after the answer has started streaming, including an exception event inside the stream, ends the request.
+
+.. note::
+   With the default settings (10 attempts, 2-second base, at most 60 seconds per wait), the waits of one model call add up to ``2 + 4 + 8 + 16 + 32 + 4 x 60 = 302 seconds (about 5 minutes)`` for the 9 retries, jitter not included. If every response carries a ``Retry-After`` of 60 seconds or more, the limit is ``9 x 60 seconds = 540 seconds (9 minutes)``. Up to 15.10.0 a wait had no upper bound other than the 600 seconds of ``Retry-After``: the same settings added up to ``1022 seconds (about 17 minutes)``, and to ``9 x 600 seconds = 5400 seconds (90 minutes)`` when every response carried a ``Retry-After``. These are waits only; each attempt also takes up to ``rag.llm.bedrock.timeout``. One question in AI mode makes several model calls in sequence (intent analysis, evaluation and answer generation), and each call has its own waits. If you need tighter latency control, lower ``rag.llm.bedrock.retry.max`` or ``rag.llm.bedrock.retry.max.delay.ms``.
 
 Per-Prompt-Type Settings
 ========================

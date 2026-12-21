@@ -195,12 +195,16 @@ Alle verfügbaren Einstellungselemente für den OpenAI-Client. Alle Einstellunge
      - ``4``
      - fess_config.properties
    * - ``rag.llm.openai.retry.max``
-     - Maximale Anzahl von HTTP-Wiederholungsversuchen (bei ``429`` und ``5xx``-Fehlern)
-     - ``10``
+     - Maximale Anzahl von HTTP-Versuchen einschließlich des ersten (bei ``429`` und ``5xx``-Fehlern)
+     - ``3``
      - fess_config.properties
    * - ``rag.llm.openai.retry.base.delay.ms``
      - Basisverzögerung des exponentiellen Backoffs (in Millisekunden)
      - ``2000``
+     - fess_config.properties
+   * - ``rag.llm.openai.retry.max.delay.ms``
+     - Obergrenze einer einzelnen Wartezeit zwischen Wiederholungsversuchen, ``Retry-After`` eingeschlossen (in Millisekunden). Ein Wert von 0, ein negativer oder ein nicht numerischer Wert wird als Standardwert gelesen
+     - ``60000``
      - fess_config.properties
    * - ``rag.llm.openai.stream.include.usage``
      - Beim Streaming ``stream_options.include_usage=true`` senden, um im letzten Chunk die Token-Nutzungsinformationen zu erhalten
@@ -371,12 +375,15 @@ Anfragen an die OpenAI-API werden bei folgenden HTTP-Statuscodes automatisch wie
 
 Bei einem Wiederholungsversuch wird mit exponentiellem Backoff gewartet (Basiswert ``rag.llm.openai.retry.base.delay.ms`` Millisekunden, maximal ``rag.llm.openai.retry.max`` Versuche, mit ±20% Jitter).
 Sendet der Server einen ``Retry-After``-Header (ganzzahlige Sekunden, auf maximal ``600`` Sekunden begrenzt), so hat dessen Wert Vorrang vor dem exponentiellen Backoff. Dies entspricht der offiziellen Empfehlung von OpenAI.
+In beiden Fällen überschreitet eine einzelne Wartezeit nie ``rag.llm.openai.retry.max.delay.ms`` (Standard ``60000`` Millisekunden, also 60 Sekunden).
 
 Beachten Sie, dass ``IOException`` (Verbindungstimeout, Socket-Reset, DNS-Fehler) nicht wiederholt werden. Falls die Anfrage den Server möglicherweise erreicht hat, könnte ein Wiederholungsversuch zu doppelter Abrechnung führen.
 Bei Streaming-Anfragen wird nur der initiale Verbindungsaufbau wiederholt; Fehler, die nach Beginn des Empfangs des Antwortkörpers auftreten, werden sofort weitergegeben.
 
 .. note::
-   Im ungünstigsten Fall mit den Standardwerten (max. 10 Versuche, Basis 2 Sekunden) beträgt die Summe der Backoff-Zeiten für 9 Versuche ``2 + 4 + 8 + ... + 512 ≈ 1022 Sekunden (etwa 17 Minuten)``. Wenn jedes Mal ein ``Retry-After`` (max. 600 Sekunden) zurückgegeben wird, kann sich dies im Extremfall auf ``9 × 600 Sekunden = 90 Minuten`` ausdehnen. Wenn Sie die Latenz strenger kontrollieren möchten, setzen Sie ``rag.llm.openai.retry.max`` auf einen kleineren Wert.
+   Mit den Standardwerten (3 Versuche, Basis 2 Sekunden) summieren sich die Wartezeiten eines Modellaufrufs für die 2 Wiederholungen auf ``2 + 4 = 6 Sekunden`` (höchstens 6.8 Sekunden: der Jitter beträgt bis zu 0.4 Sekunden pro Wartezeit). Enthält jede Antwort einen ``Retry-After``-Header von 60 Sekunden oder mehr, liegt die Obergrenze bei ``2 × 60 Sekunden = 2 Minuten``. Das sind nur Wartezeiten; jeder Versuch dauert zusätzlich bis zu ``rag.llm.openai.timeout``. Eine Frage im KI-Suchmodus löst nacheinander mehrere Modellaufrufe aus (Absichtsanalyse, Bewertung und Antwortgenerierung; die Query-Regenerierung kann weitere hinzufügen), und jeder Aufruf hat seine eigenen Wartezeiten, die Gesamtzeit ist also entsprechend höher.
+
+   Der Standardwert von ``rag.llm.openai.retry.max`` war bis 15.10.0 ``10``. Erhöhen Sie ihn, um längere Ausfälle zu überbrücken, oder verringern Sie ihn (oder ``rag.llm.openai.retry.max.delay.ms``), wenn Sie die Latenz strenger kontrollieren möchten.
 
 Streaming und Nutzungsinformationen
 ===================================

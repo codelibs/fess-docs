@@ -204,11 +204,14 @@ Alle verfügbaren Einstellungselemente für den Gemini-Client. Alle Einstellunge
      - Maximale Zeichenzahl für Assistenten-Zusammenfassungsverlauf
      - ``1000``
    * - ``rag.llm.gemini.retry.max``
-     - Maximale Anzahl von HTTP-Wiederholungsversuchen (bei ``429`` und ``5xx``-Fehlern)
+     - Maximale Anzahl von HTTP-Versuchen einschließlich des ersten (bei ``429`` und ``5xx``-Fehlern)
      - ``10``
    * - ``rag.llm.gemini.retry.base.delay.ms``
      - Basisverzögerung des exponentiellen Backoffs (in Millisekunden)
      - ``2000``
+   * - ``rag.llm.gemini.retry.max.delay.ms``
+     - Obergrenze einer einzelnen Wartezeit zwischen Wiederholungsversuchen (in Millisekunden). Ein Wert von 0, ein negativer oder ein nicht numerischer Wert wird als Standardwert gelesen
+     - ``60000``
 
 Authentifizierung
 =================
@@ -227,7 +230,11 @@ Anfragen an die Gemini API werden bei folgenden HTTP-Statuscodes automatisch wie
 - ``504`` Gateway Timeout
 
 Bei einem Wiederholungsversuch wird mit exponentiellem Backoff gewartet (Basiswert ``rag.llm.gemini.retry.base.delay.ms`` Millisekunden, maximal ``rag.llm.gemini.retry.max`` Versuche, mit ±20% Jitter).
+Eine einzelne Wartezeit überschreitet nie ``rag.llm.gemini.retry.max.delay.ms`` (Standard ``60000`` Millisekunden, also 60 Sekunden). Der Gemini-Client liest den ``Retry-After``-Header nicht.
 Bei Streaming-Anfragen wird nur der initiale Verbindungsaufbau wiederholt; Fehler, die nach Beginn des Empfangs des Antwortkörpers auftreten, werden sofort weitergegeben.
+
+.. note::
+   Mit den Standardwerten (10 Versuche, Basis 2 Sekunden, höchstens 60 Sekunden pro Wartezeit) summieren sich die Wartezeiten eines Modellaufrufs für die 9 Wiederholungen auf ``2 + 4 + 8 + 16 + 32 + 4 × 60 = 302 Sekunden (etwa 5 Minuten)``, ohne Jitter. Bis 15.10.0 gab es keine Obergrenze für eine Wartezeit; mit denselben Einstellungen waren es ``1022 Sekunden (etwa 17 Minuten)``. Das sind nur Wartezeiten; jeder Versuch dauert zusätzlich bis zu ``rag.llm.gemini.timeout``. Eine Frage im KI-Suchmodus löst nacheinander mehrere Modellaufrufe aus (Absichtsanalyse, Bewertung und Antwortgenerierung), und jeder Aufruf hat seine eigenen Wartezeiten. Wenn Sie die Latenz strenger kontrollieren möchten, verringern Sie ``rag.llm.gemini.retry.max`` oder ``rag.llm.gemini.retry.max.delay.ms``.
 
 Prompttypspezifische Einstellungen
 ===================================

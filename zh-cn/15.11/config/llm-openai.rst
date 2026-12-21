@@ -195,12 +195,16 @@ OpenAI客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
      - ``4``
      - fess_config.properties
    * - ``rag.llm.openai.retry.max``
-     - HTTP重试的最大尝试次数（``429`` 及 ``5xx`` 类错误时）
-     - ``10``
+     - HTTP请求的最大尝试次数（含首次，``429`` 及 ``5xx`` 类错误时）
+     - ``3``
      - fess_config.properties
    * - ``rag.llm.openai.retry.base.delay.ms``
      - 指数退避的基准延迟时间（毫秒）
      - ``2000``
+     - fess_config.properties
+   * - ``rag.llm.openai.retry.max.delay.ms``
+     - 单次重试等待的上限，包含 ``Retry-After`` （毫秒）。0、负数或非数字的值按默认值处理
+     - ``60000``
      - fess_config.properties
    * - ``rag.llm.openai.stream.include.usage``
      - 流式输出时发送 ``stream_options.include_usage=true``，在最终分块中接收使用token信息
@@ -371,12 +375,15 @@ OpenAI客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
 
 重试时采用指数退避（基准值 ``rag.llm.openai.retry.base.delay.ms`` 毫秒、最多 ``rag.llm.openai.retry.max`` 次、带±20%抖动）进行等待。
 当服务器返回 ``Retry-After`` 响应头（整数秒，最大限制为 ``600`` 秒）时，该值优先于指数退避使用。这遵循OpenAI官方指南。
+无论哪种情况，单次等待时间都不会超过 ``rag.llm.openai.retry.max.delay.ms`` （默认 ``60000`` 毫秒，即60秒）。
 
 需要注意， ``IOException`` （连接超时、套接字重置、DNS失败）不会被重试。因为请求可能已到达服务器，重试可能导致重复计费。
 对于流式请求，仅初次连接会被重试，响应主体接收开始后发生的错误会立即向上传播。
 
 .. note::
-   在默认配置（最多10次、基准2秒）的最坏情况下，9次重试的退避总和为 ``2 + 4 + 8 + ... + 512 ≈ 1022秒（约17分钟）``\ 。在每次都返回 ``Retry-After`` （最大600秒）的场景下，最坏情况会膨胀到 ``9 × 600秒 = 90分钟``\ 。如需更严格地控制延迟，请将 ``rag.llm.openai.retry.max`` 设置得小一些。
+   在默认配置（最多3次、基准2秒）下，一次模型调用的等待时间合计为2次重试的 ``2 + 4 = 6秒``\ （每次等待的抖动最多0.4秒，因此最多6.8秒）。如果每个响应都带有60秒以上的 ``Retry-After`` ，则上限为 ``2 × 60秒 = 2分钟``\ 。以上仅为等待时间，每次尝试还会额外花费最多 ``rag.llm.openai.timeout`` 的时间。AI搜索模式下的一次提问会依次进行多次模型调用（意图分析、评估、生成回答等，查询再生成可能使调用更多），每次调用都有各自的等待时间，因此总时间要按调用次数相乘。
+
+   ``rag.llm.openai.retry.max`` 的默认值在15.10.0及之前为 ``10``\ 。如需熬过更长时间的故障，请调大该值；如需更严格地控制延迟，请调小该值或 ``rag.llm.openai.retry.max.delay.ms``\ 。
 
 流式输出和使用量信息
 ====================
