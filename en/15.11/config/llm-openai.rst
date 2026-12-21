@@ -195,12 +195,16 @@ All configuration options available for the OpenAI client. All settings except `
      - ``4``
      - fess_config.properties
    * - ``rag.llm.openai.retry.max``
-     - Maximum number of HTTP retries (on ``429`` and ``5xx`` errors)
-     - ``10``
+     - Maximum number of HTTP attempts, including the first (on ``429`` and ``5xx`` errors)
+     - ``3``
      - fess_config.properties
    * - ``rag.llm.openai.retry.base.delay.ms``
      - Base delay for exponential backoff (in milliseconds)
      - ``2000``
+     - fess_config.properties
+   * - ``rag.llm.openai.retry.max.delay.ms``
+     - Upper bound of one retry wait, ``Retry-After`` included (in milliseconds). A zero, negative or non-numeric value is read as the default
+     - ``60000``
      - fess_config.properties
    * - ``rag.llm.openai.stream.include.usage``
      - Send ``stream_options.include_usage=true`` so the final chunk carries token usage information during streaming
@@ -371,12 +375,15 @@ Requests to the OpenAI API are automatically retried on the following HTTP statu
 
 Retries wait using exponential backoff (base ``rag.llm.openai.retry.base.delay.ms`` milliseconds, up to ``rag.llm.openai.retry.max`` attempts, with a jitter of +/-20%).
 If the server returns a ``Retry-After`` header (integer seconds, clamped to a maximum of ``600`` seconds), that value takes precedence over the exponential backoff. This follows OpenAI's official guidance.
+Either way, one wait never exceeds ``rag.llm.openai.retry.max.delay.ms`` (default ``60000`` milliseconds, 60 seconds).
 
 Note that ``IOException`` cases (connection timeouts, socket resets, DNS failures) are *not* retried, because the request may already have reached the server and a retry could result in double billing.
 For streaming requests, only the initial connection is eligible for retry; any error that occurs after the response body has started streaming is propagated immediately.
 
 .. note::
-   With the default settings (10 attempts, 2-second base), the worst-case total backoff for 9 retries is ``2 + 4 + 8 + ... + 512 ~= 1022 seconds (about 17 minutes)``. If a ``Retry-After`` of up to 600 seconds is returned every time, this can grow to ``9 x 600 seconds = 90 minutes``. If you need tighter latency control, lower ``rag.llm.openai.retry.max``.
+   With the default settings (3 attempts, 2-second base), the waits of one model call add up to ``2 + 4 = 6 seconds`` for the 2 retries (at most 6.8 seconds: the jitter is up to 0.4 seconds per wait). If every response carries a ``Retry-After`` of 60 seconds or more, the limit is ``2 x 60 seconds = 2 minutes``. These are waits only; each attempt also takes up to ``rag.llm.openai.timeout``. One question in AI mode makes several model calls in sequence (intent analysis, evaluation and answer generation; query regeneration can add more), and each call has its own waits, so multiply accordingly.
+
+   The default of ``rag.llm.openai.retry.max`` was ``10`` up to 15.10.0. Raise it to ride out longer outages, or lower it (or ``rag.llm.openai.retry.max.delay.ms``) if you need tighter latency control.
 
 Streaming and Usage Information
 ===============================

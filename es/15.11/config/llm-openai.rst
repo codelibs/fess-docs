@@ -195,12 +195,16 @@ Todos los elementos de configuración disponibles para el cliente de OpenAI. Exc
      - ``4``
      - fess_config.properties
    * - ``rag.llm.openai.retry.max``
-     - Número máximo de reintentos HTTP (en errores ``429`` y de la familia ``5xx``)
-     - ``10``
+     - Número máximo de intentos HTTP, incluido el primero (en errores ``429`` y de la familia ``5xx``)
+     - ``3``
      - fess_config.properties
    * - ``rag.llm.openai.retry.base.delay.ms``
      - Retardo base del backoff exponencial (milisegundos)
      - ``2000``
+     - fess_config.properties
+   * - ``rag.llm.openai.retry.max.delay.ms``
+     - Límite superior de una espera entre reintentos, incluido ``Retry-After`` (milisegundos). Un valor cero, negativo o no numérico se interpreta como el valor predeterminado
+     - ``60000``
      - fess_config.properties
    * - ``rag.llm.openai.stream.include.usage``
      - Envía ``stream_options.include_usage=true`` durante el streaming para recibir la información de tokens utilizados en el chunk final
@@ -371,12 +375,15 @@ Las solicitudes a la API de OpenAI se reintentan automáticamente para los sigui
 
 Durante los reintentos se aplica un backoff exponencial (valor base ``rag.llm.openai.retry.base.delay.ms`` milisegundos, hasta ``rag.llm.openai.retry.max`` intentos, con jitter de +/-20%).
 Si el servidor devuelve un encabezado ``Retry-After`` (segundos enteros, limitado a ``600`` segundos como máximo), ese valor tiene prioridad sobre el backoff exponencial. Esto sigue la guía oficial de OpenAI.
+En ambos casos, una espera nunca supera ``rag.llm.openai.retry.max.delay.ms`` (valor predeterminado ``60000`` milisegundos, es decir, 60 segundos).
 
 Tenga en cuenta que las ``IOException`` (tiempos de espera de conexión, reset de socket, fallos de DNS) no se reintentan, ya que la solicitud podría haber llegado al servidor y un reintento podría provocar un cobro doble.
 En las solicitudes de streaming, solo la conexión inicial es objeto de reintentos; los errores que ocurren después de comenzar a recibir el cuerpo de la respuesta se propagan inmediatamente.
 
 .. note::
-   Con la configuración predeterminada (máximo 10 intentos, base 2 segundos), en el peor caso la suma de los 9 backoffs es ``2 + 4 + 8 + ... + 512 = aproximadamente 1022 segundos (aproximadamente 17 minutos)``. Si ``Retry-After`` (máximo 600 segundos) se devuelve en cada intento, el peor caso puede llegar a ``9 x 600 segundos = 90 minutos``. Si desea controlar la latencia de forma más estricta, reduzca ``rag.llm.openai.retry.max``.
+   Con la configuración predeterminada (3 intentos, base 2 segundos), las esperas de una llamada al modelo suman ``2 + 4 = 6 segundos`` para los 2 reintentos (como máximo 6.8 segundos: el jitter es de hasta 0.4 segundos por espera). Si cada respuesta incluye un encabezado ``Retry-After`` de 60 segundos o más, el límite es ``2 x 60 segundos = 2 minutos``. Se trata solo de esperas; cada intento tarda además hasta ``rag.llm.openai.timeout``. Una pregunta en el modo de búsqueda IA realiza varias llamadas al modelo en secuencia (análisis de intención, evaluación y generación de la respuesta; la regeneración de consultas puede añadir más), y cada llamada tiene sus propias esperas, por lo que el total se multiplica en consecuencia.
+
+   El valor predeterminado de ``rag.llm.openai.retry.max`` era ``10`` hasta la 15.10.0. Auméntelo para superar interrupciones más largas, o redúzcalo (o reduzca ``rag.llm.openai.retry.max.delay.ms``) si desea controlar la latencia de forma más estricta.
 
 Streaming e información de uso
 ==============================

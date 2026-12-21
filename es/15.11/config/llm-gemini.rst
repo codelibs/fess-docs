@@ -204,11 +204,14 @@ Todos los elementos de configuración disponibles para el cliente de Gemini. Exc
      - Número máximo de caracteres del resumen del historial del asistente
      - ``1000``
    * - ``rag.llm.gemini.retry.max``
-     - Número máximo de reintentos HTTP (en errores ``429`` y de la familia ``5xx``)
+     - Número máximo de intentos HTTP, incluido el primero (en errores ``429`` y de la familia ``5xx``)
      - ``10``
    * - ``rag.llm.gemini.retry.base.delay.ms``
      - Retardo base del backoff exponencial (milisegundos)
      - ``2000``
+   * - ``rag.llm.gemini.retry.max.delay.ms``
+     - Límite superior de una espera entre intentos (milisegundos). Un valor cero, negativo o no numérico se interpreta como el valor predeterminado
+     - ``60000``
 
 Método de autenticación
 =======================
@@ -227,7 +230,11 @@ Las solicitudes a la API de Gemini se reintentan automáticamente para los sigui
 - ``504`` Gateway Timeout
 
 Durante los reintentos se aplica un backoff exponencial (valor base ``rag.llm.gemini.retry.base.delay.ms`` milisegundos, hasta ``rag.llm.gemini.retry.max`` intentos, con jitter de +/-20%).
+Una espera nunca supera ``rag.llm.gemini.retry.max.delay.ms`` (valor predeterminado ``60000`` milisegundos, es decir, 60 segundos). El cliente de Gemini no lee el encabezado ``Retry-After``.
 En las solicitudes de streaming, solo la conexión inicial es objeto de reintentos; los errores que ocurren después de comenzar a recibir el cuerpo de la respuesta se propagan inmediatamente.
+
+.. note::
+   Con la configuración predeterminada (10 intentos, base 2 segundos, como máximo 60 segundos por espera), las esperas de una llamada al modelo suman, para los 9 reintentos, ``2 + 4 + 8 + 16 + 32 + 4 x 60 = 302 segundos (aproximadamente 5 minutos)``, sin contar el jitter. Hasta la 15.10.0 una espera no tenía límite superior y, con los mismos ajustes, la suma era de ``1022 segundos (aproximadamente 17 minutos)``. Se trata solo de esperas; cada intento tarda además hasta ``rag.llm.gemini.timeout``. Una pregunta en el modo de búsqueda IA realiza varias llamadas al modelo en secuencia (análisis de intención, evaluación y generación de la respuesta), y cada llamada tiene sus propias esperas. Si desea controlar la latencia de forma más estricta, reduzca ``rag.llm.gemini.retry.max`` o ``rag.llm.gemini.retry.max.delay.ms``.
 
 Configuración por tipo de prompt
 =================================

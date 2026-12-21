@@ -209,6 +209,9 @@ Gemini客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
    * - ``rag.llm.gemini.retry.base.delay.ms``
      - 指数退避的基准延迟时间（毫秒）
      - ``2000``
+   * - ``rag.llm.gemini.retry.max.delay.ms``
+     - 单次重试等待的上限（毫秒）。0、负数或非数字的值按默认值处理
+     - ``60000``
 
 认证方式
 ========
@@ -227,7 +230,11 @@ API密钥通过 ``x-goog-api-key`` HTTP请求头发送（Google推荐方式）�
 - ``504`` Gateway Timeout
 
 重试时采用指数退避（基准值 ``rag.llm.gemini.retry.base.delay.ms`` 毫秒、最多 ``rag.llm.gemini.retry.max`` 次、带±20%抖动）进行等待。
+单次等待时间不会超过 ``rag.llm.gemini.retry.max.delay.ms`` （默认 ``60000`` 毫秒，即60秒）。Gemini客户端不读取 ``Retry-After`` 响应头。
 对于流式请求，仅初次连接会被重试，响应主体接收开始后发生的错误会立即向上传播。
+
+.. note::
+   在默认配置（最多10次、基准2秒、单次等待上限60秒）下，一次模型调用的等待时间合计为9次重试的 ``2 + 4 + 8 + 16 + 32 + 4 × 60 = 302秒（约5分钟）``\ （不含抖动）。15.10.0之前单次等待没有上限，同样的配置下为 ``1022秒（约17分钟）``\ 。以上仅为等待时间，每次尝试还会额外花费最多 ``rag.llm.gemini.timeout`` 的时间。AI搜索模式下的一次提问会依次进行多次模型调用（意图分析、评估、生成回答等），每次调用都有各自的等待时间。如需更严格地控制延迟，请调小 ``rag.llm.gemini.retry.max`` 或 ``rag.llm.gemini.retry.max.delay.ms``\ 。
 
 按提示词类型配置
 ======================

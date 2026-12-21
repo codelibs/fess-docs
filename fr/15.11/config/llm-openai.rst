@@ -195,12 +195,16 @@ Tous les éléments de configuration disponibles pour le client OpenAI. Sauf ``r
      - ``4``
      - fess_config.properties
    * - ``rag.llm.openai.retry.max``
-     - Nombre maximum de tentatives HTTP (lors d'erreurs ``429`` et ``5xx``)
-     - ``10``
+     - Nombre maximum de tentatives HTTP, y compris la première (lors d'erreurs ``429`` et ``5xx``)
+     - ``3``
      - fess_config.properties
    * - ``rag.llm.openai.retry.base.delay.ms``
      - Délai de base du backoff exponentiel (millisecondes)
      - ``2000``
+     - fess_config.properties
+   * - ``rag.llm.openai.retry.max.delay.ms``
+     - Borne supérieure d'une attente entre deux tentatives, ``Retry-After`` inclus (en millisecondes). Une valeur nulle, négative ou non numérique est lue comme la valeur par défaut
+     - ``60000``
      - fess_config.properties
    * - ``rag.llm.openai.stream.include.usage``
      - Envoyer ``stream_options.include_usage=true`` en streaming et recevoir les informations d'utilisation des jetons dans le dernier chunk
@@ -371,12 +375,15 @@ Les requêtes vers l'API OpenAI sont automatiquement réessayées pour les codes
 
 Lors d'un réessai, |Fess| attend selon un backoff exponentiel (valeur de base ``rag.llm.openai.retry.base.delay.ms`` millisecondes, jusqu'à ``rag.llm.openai.retry.max`` tentatives, avec une gigue de ±20%).
 Si le serveur renvoie un en-tête ``Retry-After`` (en secondes entières, plafonné à ``600`` secondes), cette valeur prend le pas sur le backoff exponentiel. Cela suit les recommandations officielles d'OpenAI.
+Dans les deux cas, une attente ne dépasse jamais ``rag.llm.openai.retry.max.delay.ms`` (par défaut ``60000`` millisecondes, soit 60 secondes).
 
 Notez que les ``IOException`` (dépassements de délai d'attente de connexion, réinitialisations de socket, échecs DNS) ne sont pas réessayées. Si la requête a pu atteindre le serveur, un réessai pourrait entraîner une double facturation.
 Pour les requêtes en streaming, seule la connexion initiale est sujette aux réessais ; les erreurs survenant après le début de la réception du corps de la réponse sont propagées immédiatement.
 
 .. note::
-   Avec les valeurs par défaut (10 tentatives maximum, base de 2 secondes), le pire cas pour la somme des 9 backoffs est ``2 + 4 + 8 + ... + 512 ≈ 1022 secondes (environ 17 minutes)``. Lorsque ``Retry-After`` (jusqu'à 600 secondes) est renvoyé à chaque tentative, le pire cas atteint ``9 × 600 secondes = 90 minutes``. Pour un contrôle plus strict de la latence, réduisez ``rag.llm.openai.retry.max``.
+   Avec les valeurs par défaut (3 tentatives, base de 2 secondes), les attentes d'un appel au modèle totalisent ``2 + 4 = 6 secondes`` pour les 2 réessais (au plus 6.8 secondes : la gigue atteint 0.4 seconde par attente). Si chaque réponse porte un en-tête ``Retry-After`` de 60 secondes ou plus, la limite est de ``2 × 60 secondes = 2 minutes``. Il ne s'agit que des attentes ; chaque tentative prend en outre jusqu'à ``rag.llm.openai.timeout``. Une question en mode de recherche IA effectue plusieurs appels au modèle à la suite (analyse d'intention, évaluation et génération de la réponse ; la régénération de requête peut en ajouter), et chaque appel a ses propres attentes : multipliez en conséquence.
+
+   La valeur par défaut de ``rag.llm.openai.retry.max`` était ``10`` jusqu'à la version 15.10.0. Augmentez-la pour absorber des pannes plus longues, ou réduisez-la (ou réduisez ``rag.llm.openai.retry.max.delay.ms``) pour un contrôle plus strict de la latence.
 
 Streaming et informations d'utilisation
 ==========================================
