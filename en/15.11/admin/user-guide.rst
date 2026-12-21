@@ -26,6 +26,10 @@ To open the User settings page, click on the "Create New" button.
 
 |image1|
 
+.. note::
+
+   While LDAP administration is enabled (``ldap.admin.enabled=true``, see :doc:`../config/ldap-integration`), the form is split into the tabs "Basic" (the username, the password, the surname, the given name and the mail address), "Attributes" (further attributes of the LDAP entry, such as the employee number and the telephone number) and "Roles and Groups" (the roles and the groups of the user). Without it, the form has no tabs.
+
 Configurations
 --------------
 

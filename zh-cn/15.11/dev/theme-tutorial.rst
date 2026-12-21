@@ -298,6 +298,11 @@ LDAP 用户只是在响应中带有 ``password_change_required``\ ，不会受�
 
 当设置为折叠搜索结果时，命中项带有 ``collapsed_docs_count``\ （它所代表的文档数）和 ``collapsed_docs_group``\ （表示该组的值）。将 ``collapsed_docs_group`` 的值指定给 ``collapse_group`` 参数进行搜索，会列出该组的文档。按什么折叠可通过 ``features.collapse_type`` 得知（参见 :doc:`../api/api-uiconfig`\ ）。
 
+数据分析
+--------
+
+在“通用”页面设置了 Google Analytics 4 或 Google Tag Manager 的 ID 期间（参见 :doc:`../admin/general-guide`\ ），|Fess| 会将 ``js/analytics.js`` 添加到主题的入口文件中。当主题在搜索后于 ``document`` 上派发 ``fess:search:after``\ （将搜索的响应作为 ``detail``\ ）时，它会发送 ``search`` 事件；点击经由 ``go/`` 的结果链接时，会发送 ``select_content`` 事件。派发 ``fess:search:after`` 并通过 ``go/`` 链接结果的主题无需自行编写分析代码。两个 ID 都为空期间，不会发送任何内容。
+
 错误页面
 --------
 
@@ -324,5 +329,9 @@ LDAP 用户只是在响应中带有 ``password_change_required``\ ，不会受�
      - 带聊天功能的主题应将 ``503`` 也作为错误处理（参见 :doc:`../api/api-chat`\ ）。
    * - 过长的 ``collapse_group`` 和 ``track_total_hits`` 返回 ``400 invalid_request``\ 。
      - 原样发送响应中所得值的主题无需处理。
+   * - 新增了 Google Analytics 4 和 Google Tag Manager 的事件（未设置 ID 期间不会发送任何内容）。
+     - 如果需要这些事件，请在搜索后派发 ``fess:search:after``\ ，并通过 ``go/`` 链接结果（参见 `数据分析`_\ ）。
+   * - 为 ``author`` 等只保存一个值的字段指定了列表或映射的 ``theme.yml`` 不再被加载。
+     - 将这类字段改为单个值（参见 :doc:`../install/upgrade`\ ）。
 
 AI 摘要（参见 :doc:`../api/api-summary`\ ）是 15.11 新增的可选功能，不支持它，主题也能正常工作。升级的完整步骤和变更请参见 :doc:`../install/upgrade`\ 。

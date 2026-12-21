@@ -2487,6 +2487,9 @@ HTTP
   * - rag.summary.circuit.breaker.seconds
     - LLM 이 속도 제한에 걸렸거나, 사용할 수 없거나, 인증에 실패했거나, 접속할 수 없거나, 모델이 없었던 뒤 AI 요약이 LLM 을 호출하지 않는 초 수(0 이하이면 비활성).
     - ``60``
+  * - rag.summary.rate.limit.notice.enabled
+    - AI 요약이 속도 제한에 걸렸을 때(LLM 에 의한 것이든 api.summary.rate.limit.per.user.per.minute 에 의한 것이든), 요약을 숨기기만 하지 않고 사용할 수 없음을 테마가 사용자에게 표시하는지 여부.
+    - ``true``
   * - rag.summary.cache.max.entries
     - 캐시하는 AI 요약의 최대 건수. 초과하면 가장 오래 사용되지 않은 것부터 삭제됩니다(0 이하이면 캐시를 비활성화).
     - ``1000``

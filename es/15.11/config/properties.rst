@@ -2487,6 +2487,9 @@ Web
   * - rag.summary.circuit.breaker.seconds
     - Segundos durante los cuales el resumen con IA no llama al LLM después de que este haya limitado la tasa de solicitudes, no estuviera disponible, rechazara las credenciales, no se pudiera alcanzar o no tuviera el modelo (0 o menos lo deshabilita).
     - ``60``
+  * - rag.summary.rate.limit.notice.enabled
+    - Si un tema indica al usuario que el resumen con IA no está disponible cuando se ha superado su límite de velocidad (por el LLM o por api.summary.rate.limit.per.user.per.minute), en lugar de limitarse a ocultarlo.
+    - ``true``
   * - rag.summary.cache.max.entries
     - Número máximo de resúmenes con IA en caché; por encima de este valor se eliminan los menos usados recientemente (0 o menos deshabilita la caché).
     - ``1000``

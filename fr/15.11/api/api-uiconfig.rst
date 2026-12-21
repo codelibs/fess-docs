@@ -70,6 +70,7 @@ En cas de succès (HTTP 200, UiConfigResponse), une réponse au format d'envelop
           "osdd_link": true,
           "rag_chat_enabled": false,
           "ai_summary_enabled": false,
+          "ai_summary_rate_limit_notice": true,
           "passkey_enabled": false
         },
         "result_link_schemes": ["http", "https", "ftp", "ftps", "file", "smb", "smb1", "storage", "s3", "gcs"],
@@ -302,6 +303,9 @@ Tous les champs sont obligatoires.
    * - ``ai_summary_enabled``
      - boolean
      - Indique si le résumé IA (``POST /api/v2/search/summary``) est disponible : ``true`` lorsque ``rag.summary.enabled`` vaut ``true`` et qu'un LLM est disponible. Il ne dépend pas de ``rag.chat.enabled`` (voir :doc:`api-summary`).
+   * - ``ai_summary_rate_limit_notice``
+     - boolean
+     - Indique si le thème signale que le résumé IA est indisponible lorsqu'il est limité en débit (par le LLM ou par ``api.summary.rate.limit.per.user.per.minute``), au lieu de simplement le masquer. ``rag.summary.rate.limit.notice.enabled`` (``true`` par défaut) le définit (voir :doc:`api-summary`).
    * - ``passkey_enabled``
      - boolean
      - Indique si la connexion avec une clé d'accès (WebAuthn) est disponible : ``true`` lorsque ``passkey.enabled`` vaut ``true`` et que ``passkey.rp.id`` et ``passkey.origins`` contiennent des valeurs utilisables. Tant que la valeur est ``false``, tous les points de terminaison sous ``/api/v2/auth/passkey`` répondent ``404`` (voir :doc:`../config/security-passkey`).

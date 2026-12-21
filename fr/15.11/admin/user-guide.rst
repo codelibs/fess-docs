@@ -26,6 +26,10 @@ Cliquez sur le bouton Créer nouveau pour ouvrir la page de configuration des ut
 
 |image1|
 
+.. note::
+
+   Tant que la gestion LDAP est activée (``ldap.admin.enabled=true``, voir :doc:`../config/ldap-integration`), le formulaire est réparti dans les onglets « Général » (le nom d'utilisateur, le mot de passe, le nom de famille, le prénom et l'adresse e-mail), « Attributs » (d'autres attributs de l'entrée LDAP, comme le numéro d'employé et le numéro de téléphone) et « Rôles et groupes » (les rôles et les groupes de l'utilisateur). Sans elle, le formulaire n'a pas d'onglets.
+
 Paramètres de configuration
 ---------------------------
 

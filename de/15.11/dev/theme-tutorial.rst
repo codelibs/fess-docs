@@ -298,6 +298,11 @@ Zusammengefasste Treffer
 
 Werden die Suchergebnisse zusammengefasst, hat ein Treffer ``collapsed_docs_count`` (die Anzahl der Dokumente, für die er steht) und ``collapsed_docs_group`` (den Wert, der die Gruppe bezeichnet). Eine Suche mit dem Wert von ``collapsed_docs_group`` im Parameter ``collapse_group`` listet die Dokumente der Gruppe auf. Wonach zusammengefasst wird, zeigt ``features.collapse_type`` (siehe :doc:`../api/api-uiconfig`).
 
+Analytics
+---------
+
+Solange auf der Seite „Allgemein“ (siehe :doc:`../admin/general-guide`) eine Google-Analytics-4-Mess-ID oder eine Google-Tag-Manager-Container-ID gesetzt ist, ergänzt |Fess| ``js/analytics.js`` in der Einstiegsdatei des Themes. Das Skript sendet das Ereignis ``search``, wenn das Theme nach einer Suche ``fess:search:after`` auf ``document`` auslöst, mit der Antwort der Suche als ``detail``, und das Ereignis ``select_content``, wenn ein Ergebnislink über ``go/`` angeklickt wird. Ein Theme, das ``fess:search:after`` auslöst und seine Ergebnisse über ``go/`` verlinkt, benötigt keinen eigenen Analytics-Code. Solange beide IDs leer sind, wird nichts gesendet.
+
 Fehlerseiten
 ------------
 
@@ -324,5 +329,9 @@ In 15.11 hat sich die von Themes genutzte API wie folgt geändert. Prüfen Sie b
      - Ein Theme mit Chat-Funktion behandelt auch ``503`` als Fehler (siehe :doc:`../api/api-chat`).
    * - Ein zu langes ``collapse_group`` oder ``track_total_hits`` ergibt ``400 invalid_request``.
      - Nichts zu tun, wenn das Theme die in Antworten erhaltenen Werte sendet.
+   * - Die Ereignisse für Google Analytics 4 und Google Tag Manager wurden hinzugefügt (solange keine ID gesetzt ist, wird nichts gesendet).
+     - Lösen Sie nach einer Suche ``fess:search:after`` aus und verlinken Sie die Ergebnisse über ``go/`` (siehe `Analytics`_), wenn Sie die Ereignisse wünschen.
+   * - Eine ``theme.yml``, die einem Feld, das einen einzelnen Wert enthält, etwa ``author``, eine Liste oder eine Zuordnung gibt, wird nicht mehr geladen.
+     - Geben Sie einem solchen Feld einen einzelnen Wert (siehe :doc:`../install/upgrade`).
 
 Die KI-Zusammenfassung (siehe :doc:`../api/api-summary`) ist eine in 15.11 hinzugekommene optionale Funktion. Ein Theme funktioniert auch ohne sie. Den gesamten Ablauf des Upgrades und alle Änderungen finden Sie unter :doc:`../install/upgrade`.

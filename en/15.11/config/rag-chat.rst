@@ -634,6 +634,9 @@ The following settings are configured in ``fess_config.properties``.
    * - ``rag.summary.circuit.breaker.seconds``
      - Seconds for which the LLM is not called after it answered ``rate_limit``, ``service_unavailable``, ``auth_error`` or ``model_not_found``, or after ``connection_error`` or ``timeout`` before any answer text arrived. In that time a request that misses the cache gets an ``error`` event at once. ``0`` or less disables the circuit breaker.
      - ``60``
+   * - ``rag.summary.rate.limit.notice.enabled``
+     - Let a theme say that the summary is unavailable when it is rate limited (by the LLM or by ``api.summary.rate.limit.per.user.per.minute``), instead of only hiding it. It is reported as ``features.ai_summary_rate_limit_notice`` of ``GET /api/v2/ui/config``.
+     - ``true``
    * - ``rag.summary.cache.max.entries``
      - Maximum number of cached summaries per |Fess| node. The least recently used entries are evicted above it. ``0`` or less disables the cache.
      - ``1000``

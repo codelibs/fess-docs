@@ -298,6 +298,11 @@ LDAP 사용자는 응답에 ``password_change_required`` 가 붙을 뿐 제한�
 
 검색 결과를 묶도록 설정한 경우, 히트는 ``collapsed_docs_count`` (묶인 건수)와 ``collapsed_docs_group`` (묶음을 나타내는 값)을 가집니다. ``collapsed_docs_group`` 의 값을 ``collapse_group`` 파라미터에 지정하여 검색하면 그 묶음의 문서가 목록으로 표시됩니다. 무엇으로 묶는지는 ``features.collapse_type`` 으로 알 수 있습니다( :doc:`../api/api-uiconfig` 참조).
 
+애널리틱스
+----------
+
+"일반" 페이지에서 Google Analytics 4 또는 Google Tag Manager 의 ID 를 설정하는 동안( :doc:`../admin/general-guide` 참조), |Fess| 는 테마의 엔트리 파일에 ``js/analytics.js`` 를 추가합니다. 이 스크립트는 테마가 검색 후 ``document`` 에서 ``fess:search:after`` 를 발생시키면 ``search`` 이벤트를 전송하고( ``detail`` 로 검색 응답이 전달됩니다), ``go/`` 결과 링크를 클릭하면 ``select_content`` 이벤트를 전송합니다. ``fess:search:after`` 를 발생시키고 결과를 ``go/`` 로 링크하는 테마에는 별도의 분석 코드가 필요 없습니다. 두 ID 가 모두 비어 있는 동안에는 아무것도 전송되지 않습니다.
+
 오류 페이지
 -----------
 
@@ -324,5 +329,9 @@ LDAP 사용자는 응답에 ``password_change_required`` 가 붙을 뿐 제한�
      - 채팅 기능이 있는 테마는 ``503`` 도 오류로 처리합니다( :doc:`../api/api-chat` 참조).
    * - 너무 긴 ``collapse_group`` 과 ``track_total_hits`` 는 ``400 invalid_request`` 가 됩니다.
      - 응답으로 받은 값을 그대로 보내는 테마는 처리할 필요가 없습니다.
+   * - Google Analytics 4 와 Google Tag Manager 용 이벤트가 추가되었습니다(ID 를 설정하지 않는 동안에는 아무것도 전송되지 않습니다).
+     - 이벤트가 필요하면 검색 후 ``fess:search:after`` 를 발생시키고 결과를 ``go/`` 로 링크하십시오( `애널리틱스`_ 참조).
+   * - ``author`` 처럼 값을 하나만 가지는 항목에 목록이나 매핑을 지정한 ``theme.yml`` 은 더 이상 로드되지 않습니다.
+     - 그러한 항목에는 값을 하나만 지정하십시오( :doc:`../install/upgrade` 참조).
 
 AI 요약( :doc:`../api/api-summary` 참조)은 15.11 에서 추가된 선택 기능입니다. 처리하지 않아도 테마는 동작합니다. 업그레이드 전체 절차와 변경 사항은 :doc:`../install/upgrade` 를 참조하십시오.

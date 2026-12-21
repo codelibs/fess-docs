@@ -563,6 +563,13 @@ Docker 版::
 - 不处理必须修改密码的会话：关闭新密码输入步骤或重新加载页面后，页面看起来仍处于登录状态，但搜索会失败（请参阅 :ref:`upgrade-1511-password-change`）。
 - 启用机器人挑战时，从首页发起的第一次搜索会以错误结束（请参阅 :doc:`../config/bot-challenge`）。
 
+.. _upgrade-1511-theme-yml:
+
+``theme.yml`` 的每个字段只接受一个值
+------------------------------------
+
+如果 ``theme.yml`` 为 ``author`` 等字段指定了列表或映射，或者通过 YAML 别名重复使用了列表或映射，该主题将不再被加载。``fess.log`` 中会输出 ``Skipping malformed theme``，如果被跳过的主题是默认主题，则使用 ``bootstrap`` 主题。包含此类 ``theme.yml`` 的 ZIP 文件无法在“主题”页面中安装。请将该字段改为单个值。只有 ``supportedLocales`` 是列表。
+
 .. _upgrade-1511-plugin-catalog:
 
 插件目录不能指向本地文件
@@ -645,7 +652,7 @@ classic API 插件遵循 login.required
 - ``api.summary.rate.limit.per.user.per.minute``、``api.summary.stream.keepalive.interval.ms``
 - ``api.suggest.max.languages``、``api.suggest.max.terms``
 - ``bot.challenge.enabled``、``bot.challenge.exempt.ips``、``bot.challenge.exempt.user.agents``、``bot.challenge.paths``、``bot.challenge.pow.difficulty.bits``、``bot.challenge.secret``、``bot.challenge.ttl.seconds`` （请参阅 :doc:`../config/bot-challenge`）
-- ``rag.summary.cache.max.entries``、``rag.summary.cache.ttl.seconds``、``rag.summary.circuit.breaker.seconds``、``rag.summary.context.max.chars``、``rag.summary.context.max.documents``、``rag.summary.enabled``、``rag.summary.log.enabled``、``rag.summary.max.tokens`` （请参阅 :ref:`rag-summary`）
+- ``rag.summary.cache.max.entries``、``rag.summary.cache.ttl.seconds``、``rag.summary.circuit.breaker.seconds``、``rag.summary.context.max.chars``、``rag.summary.context.max.documents``、``rag.summary.enabled``、``rag.summary.log.enabled``、``rag.summary.max.tokens``、``rag.summary.rate.limit.notice.enabled`` （请参阅 :ref:`rag-summary`）
 - ``theme.api.login.rate.limit.idle.window.seconds``、``theme.api.login.rate.limit.sweep.interval.seconds``
 
 15.11 对每个键使用其内置值，并在首次读取该键时向 ``fess.log`` 输出一次警告（每个键一次）。不会出现故障；如需消除警告，请从 15.11 的文件中添加这些键。
@@ -660,6 +667,15 @@ AI 摘要（Experimental）
 AI 摘要是 15.11 新增的 Experimental 功能，默认禁用。``POST /api/v2/search/summary`` 返回搜索排名靠前结果的简短摘要。只有支持该功能的主题才能显示摘要：内置的 ``bootstrap`` 主题不支持，`fess-themes <https://github.com/codelibs/fess-themes>`__ 仓库中的 ``helpdesk`` 主题（15.11.6 及以上）支持。启用它需要 ``rag.summary.enabled=true`` 和 LLM 插件（``rag.llm.name``），不需要 ``rag.chat.enabled``。禁用期间，该端点返回 ``400`` ``invalid_request``，``GET /api/v2/ui/config`` 的 ``features.ai_summary_enabled`` 为 ``false``。启用后，启动时会向 ``fess.log`` 输出警告。详情请参阅 :ref:`rag-summary` 和 :doc:`../api/api-summary`。
 
 AI 摘要是独立于 AI 搜索模式（聊天）的功能：调用 LLM 时使用 LLM 插件的 ``searchsummary`` 提示词类型的设置（ ``rag.llm.<name>.searchsummary.*`` ），而不是聊天的 ``summary`` 提示词类型，因此请使用为其提供默认值的 15.11 版 LLM 插件。 ``rag.chat.permissions`` 和 ``rag.chat.labels`` 不适用于它。除非设置 ``rag.summary.log.enabled=false`` ，否则其使用情况会被记录，并显示在搜索日志页面的“AI 摘要”标签页中。
+
+当 AI 摘要受到速率限制（由 LLM 限制，或由 ``api.summary.rate.limit.per.user.per.minute`` 限制）时，``GET /api/v2/ui/config`` 的 ``features.ai_summary_rate_limit_notice`` 会请求主题提示摘要不可用，而不是仅仅隐藏摘要。``helpdesk`` 主题会这样提示。设置 ``rag.summary.rate.limit.notice.enabled=false`` 可保持摘要隐藏。请参阅 :doc:`../api/api-uiconfig`。
+
+.. _upgrade-1511-deny-labels:
+
+``(deny)`` 会隐藏标签和用户标签
+-------------------------------
+
+直到 15.10，标签列表和用户标签会忽略其权限中的 ``(deny)`` 条目。在 15.11 中，被拒绝的用户、组或角色将不再获得该标签，也看不到其他用户拥有的用户标签（所有者仍可看到）。拒绝共享角色（默认为 ``{role}guest``）会使用户标签对所有者以外的所有人隐藏。在目录用户的组尚未解析期间，带有任何 ``(deny)`` 条目的标签或用户标签不会显示。如果仍希望显示该标签或用户标签，请从其权限中删除 ``(deny)`` 条目。
 
 .. _upgrade-1511-chat-errors:
 

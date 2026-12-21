@@ -298,6 +298,11 @@ Collapsed Results
 
 When the search results are collapsed, a hit has ``collapsed_docs_count`` (the number of documents it stands for) and ``collapsed_docs_group`` (the value that identifies the group). A search with the ``collapsed_docs_group`` value in the ``collapse_group`` parameter lists the documents of the group. ``features.collapse_type`` tells what the results are collapsed by (see :doc:`../api/api-uiconfig`).
 
+Analytics
+---------
+
+While a Google Analytics 4 or Google Tag Manager ID is set on the "General Settings" page (see :doc:`../admin/general-guide`), |Fess| adds ``js/analytics.js`` to the entry file of the theme. It sends the ``search`` event when the theme dispatches ``fess:search:after`` on ``document`` after a search, with the response of the search as ``detail``, and the ``select_content`` event when a ``go/`` result link is clicked. A theme that dispatches ``fess:search:after`` and links its results through ``go/`` needs no analytics code of its own. Nothing is sent while both IDs are empty.
+
 Error Pages
 -----------
 
@@ -324,5 +329,9 @@ In 15.11, the API that themes use changed as follows. For a theme made for 15.9 
      - A theme with a chat feature treats ``503`` as an error too (see :doc:`../api/api-chat`).
    * - A too long ``collapse_group`` or ``track_total_hits`` gets ``400 invalid_request``.
      - Nothing to do for a theme that sends the values it received in responses.
+   * - The events for Google Analytics 4 and Google Tag Manager were added (nothing is sent while no ID is set).
+     - Dispatch ``fess:search:after`` after a search and link the results through ``go/`` (see `Analytics`_), if you want the events.
+   * - A ``theme.yml`` that gives a list or a mapping to a field that holds one value, such as ``author``, is no longer loaded.
+     - Give such a field a single value (see :doc:`../install/upgrade`).
 
 The AI summary (see :doc:`../api/api-summary`) is an optional feature added in 15.11. A theme works without it. For the whole upgrade procedure and all changes, see :doc:`../install/upgrade`.

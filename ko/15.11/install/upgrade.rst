@@ -667,6 +667,13 @@ Docker 버전::
 - 비밀번호를 변경해야 하는 세션을 처리하지 않습니다. 새 비밀번호 입력 화면을 닫거나 페이지를 다시 불러오면, 로그인된 것처럼 보이는 상태에서 검색이 실패합니다( :ref:`upgrade-1511-password-change` 참조).
 - 봇 챌린지를 사용하는 경우, 홈 화면에서의 첫 검색이 오류가 됩니다( :doc:`../config/bot-challenge` 참조).
 
+.. _upgrade-1511-theme-yml:
+
+``theme.yml`` 의 항목에는 값을 하나만 지정할 수 있음
+----------------------------------------------------
+
+``theme.yml`` 의 ``author`` 등의 항목에 목록이나 매핑을 지정한 테마, 또는 YAML 별칭(alias)으로 목록이나 매핑을 재사용한 테마는 더 이상 로드되지 않습니다. ``fess.log`` 에 ``Skipping malformed theme`` 가 출력되며, 로드되지 않은 테마가 기본 테마였다면 ``bootstrap`` 테마가 사용됩니다. 이러한 ``theme.yml`` 이 들어 있는 ZIP 파일은 "테마" 화면에서 설치되지 않습니다. 해당 항목을 하나의 값으로 바꾸십시오. 목록이 될 수 있는 것은 ``supportedLocales`` 뿐입니다.
+
 .. _upgrade-1511-plugin-catalog:
 
 플러그인 카탈로그에는 로컬 파일을 지정할 수 없음
@@ -749,7 +756,7 @@ classic API 플러그인이 login.required를 따름
 - ``api.summary.rate.limit.per.user.per.minute`` , ``api.summary.stream.keepalive.interval.ms``
 - ``api.suggest.max.languages`` , ``api.suggest.max.terms``
 - ``bot.challenge.enabled`` , ``bot.challenge.exempt.ips`` , ``bot.challenge.exempt.user.agents`` , ``bot.challenge.paths`` , ``bot.challenge.pow.difficulty.bits`` , ``bot.challenge.secret`` , ``bot.challenge.ttl.seconds`` ( :doc:`../config/bot-challenge` 참조)
-- ``rag.summary.cache.max.entries`` , ``rag.summary.cache.ttl.seconds`` , ``rag.summary.circuit.breaker.seconds`` , ``rag.summary.context.max.chars`` , ``rag.summary.context.max.documents`` , ``rag.summary.enabled`` , ``rag.summary.log.enabled`` , ``rag.summary.max.tokens`` ( :ref:`rag-summary` 참조)
+- ``rag.summary.cache.max.entries`` , ``rag.summary.cache.ttl.seconds`` , ``rag.summary.circuit.breaker.seconds`` , ``rag.summary.context.max.chars`` , ``rag.summary.context.max.documents`` , ``rag.summary.enabled`` , ``rag.summary.log.enabled`` , ``rag.summary.max.tokens`` , ``rag.summary.rate.limit.notice.enabled`` ( :ref:`rag-summary` 참조)
 - ``theme.api.login.rate.limit.idle.window.seconds`` , ``theme.api.login.rate.limit.sweep.interval.seconds``
 
 15.11은 각 키에 대해 기본 제공 값을 사용하고, 그 키를 처음 읽을 때 키마다 한 번씩 ``fess.log`` 에 경고를 출력합니다. 동작에는 문제가 없습니다. 경고를 없애려면 15.11의 파일에서 키를 추가하십시오.
@@ -764,6 +771,15 @@ AI 요약(Experimental)
 AI 요약은 15.11의 새로운 Experimental 기능으로 기본적으로 비활성화되어 있습니다. ``POST /api/v2/search/summary`` 가 검색 상위 히트의 짧은 요약을 반환합니다. 요약을 화면에 표시할 수 있는 것은 이를 지원하는 테마뿐입니다. 번들 ``bootstrap`` 테마는 지원하지 않으며, `fess-themes <https://github.com/codelibs/fess-themes>`__ 저장소의 ``helpdesk`` 테마(15.11.6 이상)는 지원합니다. 사용하려면 ``rag.summary.enabled=true`` 와 LLM 플러그인( ``rag.llm.name`` )이 필요하며 ``rag.chat.enabled`` 는 필요하지 않습니다. 비활성화되어 있는 동안 이 엔드포인트는 ``400`` ``invalid_request`` 를 반환하고, ``GET /api/v2/ui/config`` 의 ``features.ai_summary_enabled`` 는 ``false`` 입니다. 활성화하면 시작할 때 ``fess.log`` 에 경고를 출력합니다. 자세한 내용은 :ref:`rag-summary` 및 :doc:`../api/api-summary` 를 참조하십시오.
 
 AI 요약은 AI 검색 모드(채팅)와는 별도의 기능입니다. LLM 호출에는 LLM 플러그인의 ``searchsummary`` 프롬프트 타입 설정( ``rag.llm.<name>.searchsummary.*`` )이 사용되며, 채팅의 ``summary`` 프롬프트 타입은 사용되지 않습니다. 따라서 ``searchsummary`` 의 기본값을 제공하는 15.11의 LLM 플러그인을 사용하십시오. ``rag.chat.permissions`` 와 ``rag.chat.labels`` 는 적용되지 않습니다. 이용 내역은 ``rag.summary.log.enabled=false`` 로 하지 않는 한 기록되며, 검색 로그 화면의 "AI 요약" 탭에 표시됩니다.
+
+AI 요약이 속도 제한에 걸리면(LLM에 의한 것이든 ``api.summary.rate.limit.per.user.per.minute`` 에 의한 것이든), ``GET /api/v2/ui/config`` 의 ``features.ai_summary_rate_limit_notice`` 가 테마에 요약을 숨기기만 하지 말고 사용할 수 없음을 표시하도록 요청합니다. ``helpdesk`` 테마는 그렇게 표시합니다. 요약을 계속 숨기려면 ``rag.summary.rate.limit.notice.enabled=false`` 로 설정하십시오. :doc:`../api/api-uiconfig` 를 참조하십시오.
+
+.. _upgrade-1511-deny-labels:
+
+``(deny)`` 로 라벨과 태그가 표시되지 않음
+-----------------------------------------
+
+15.10까지 라벨 목록과 사용자 태그는 권한의 ``(deny)`` 항목을 무시했습니다. 15.11에서는 거부된 사용자, 그룹, 역할에는 해당 라벨이 표시되지 않으며, 다른 사용자가 소유한 태그도 표시되지 않습니다(소유자에게는 계속 표시됩니다). 공유 역할(기본값은 ``{role}guest`` )을 거부하면 소유자를 제외한 모든 사용자에게 태그가 표시되지 않습니다. 디렉터리 사용자의 그룹이 확인되지 않는 동안에는 ``(deny)`` 항목이 하나라도 있는 라벨이나 태그는 표시되지 않습니다. 그래도 표시해야 하는 라벨이나 태그라면 권한에서 ``(deny)`` 항목을 삭제하십시오.
 
 .. _upgrade-1511-chat-errors:
 

@@ -632,6 +632,9 @@ Los siguientes ajustes se configuran en ``fess_config.properties``.
    * - ``rag.summary.circuit.breaker.seconds``
      - Segundos durante los cuales no se llama al LLM después de que haya respondido ``rate_limit``, ``service_unavailable``, ``auth_error`` o ``model_not_found``, o después de un ``connection_error`` o ``timeout`` antes de que llegara texto de la respuesta. En ese tiempo, una solicitud que no está en la caché recibe de inmediato un evento ``error``. Un valor de ``0`` o inferior deshabilita el interruptor de circuito (circuit breaker).
      - ``60``
+   * - ``rag.summary.rate.limit.notice.enabled``
+     - Permite que un tema indique que el resumen no está disponible cuando se ha superado su límite de velocidad (por el LLM o por ``api.summary.rate.limit.per.user.per.minute``), en lugar de limitarse a ocultarlo. Se informa como ``features.ai_summary_rate_limit_notice`` de ``GET /api/v2/ui/config``.
+     - ``true``
    * - ``rag.summary.cache.max.entries``
      - Número máximo de resúmenes en caché por nodo de |Fess|. Por encima de este valor se eliminan los menos usados recientemente. Un valor de ``0`` o inferior deshabilita la caché.
      - ``1000``

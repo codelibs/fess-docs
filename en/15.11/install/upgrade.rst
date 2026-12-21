@@ -688,6 +688,13 @@ Upgrading |Fess| does not update a theme that you installed, such as one of `fes
 - It does not handle a session that has to change its password: after the new-password step is closed or the page is reloaded, searches fail although the page still looks signed in (:ref:`upgrade-1511-password-change`).
 - With the bot challenge enabled, the first search from the home page ends in an error (:doc:`../config/bot-challenge`).
 
+.. _upgrade-1511-theme-yml:
+
+``theme.yml`` takes one value per field
+---------------------------------------
+
+A theme whose ``theme.yml`` gives a list or a mapping to a field such as ``author``, or reuses a list or a mapping through a YAML alias, is no longer loaded. ``fess.log`` shows ``Skipping malformed theme``, and the ``bootstrap`` theme is used if the skipped theme was the default theme. A ZIP file with such a ``theme.yml`` is not installed on the "Theme" screen. Change the field to a single value. Only ``supportedLocales`` is a list.
+
 .. _upgrade-1511-plugin-catalog:
 
 A plugin catalog cannot point to local files
@@ -770,7 +777,7 @@ A ``fess_config.properties`` carried over from 15.10 (copied in the ZIP procedur
 - ``api.summary.rate.limit.per.user.per.minute``, ``api.summary.stream.keepalive.interval.ms``
 - ``api.suggest.max.languages``, ``api.suggest.max.terms``
 - ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (see :doc:`../config/bot-challenge`)
-- ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.log.enabled``, ``rag.summary.max.tokens`` (see :ref:`rag-summary`)
+- ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.log.enabled``, ``rag.summary.max.tokens``, ``rag.summary.rate.limit.notice.enabled`` (see :ref:`rag-summary`)
 - ``theme.api.login.rate.limit.idle.window.seconds``, ``theme.api.login.rate.limit.sweep.interval.seconds``
 
 15.11 uses the value it ships for each of them and writes a warning to ``fess.log`` the first time it reads the key, once per key. Nothing breaks; add the keys from the 15.11 file to stop the warnings.
@@ -785,6 +792,15 @@ AI summary (experimental)
 The AI summary is a new experimental feature of 15.11 and is disabled by default. ``POST /api/v2/search/summary`` returns a short summary of the top hits of a search. Only a theme that supports it can show the summary: the bundled ``bootstrap`` theme does not, and the ``helpdesk`` theme of the `fess-themes <https://github.com/codelibs/fess-themes>`__ repository (15.11.6 or later) does. It needs ``rag.summary.enabled=true`` and an LLM plugin (``rag.llm.name``), but not ``rag.chat.enabled``. While it is disabled, the endpoint answers ``400`` ``invalid_request`` and ``features.ai_summary_enabled`` of ``GET /api/v2/ui/config`` is ``false``. While it is enabled, a warning is written to ``fess.log`` at startup. See :ref:`rag-summary` and :doc:`../api/api-summary`.
 
 The AI summary is a separate feature from the AI search mode (the chat): its LLM calls use the settings of the ``searchsummary`` prompt type of the LLM plugin (``rag.llm.<name>.searchsummary.*``), not the chat's ``summary`` prompt type, so use the 15.11 LLM plugins, which give it its defaults. ``rag.chat.permissions`` and ``rag.chat.labels`` do not apply to it. Its usage is recorded unless ``rag.summary.log.enabled=false``, and is shown on the "AI Summary" tab of the search log screen.
+
+When the AI summary is rate limited, by the LLM or by ``api.summary.rate.limit.per.user.per.minute``, ``features.ai_summary_rate_limit_notice`` of ``GET /api/v2/ui/config`` asks the theme to say that the summary is unavailable instead of only hiding it. The ``helpdesk`` theme does so. Set ``rag.summary.rate.limit.notice.enabled=false`` to keep the summary hidden. See :doc:`../api/api-uiconfig`.
+
+.. _upgrade-1511-deny-labels:
+
+``(deny)`` hides labels and tags
+--------------------------------
+
+Up to 15.10, the label list and the user tags ignored the ``(deny)`` entries in their permissions. In 15.11, a denied user, group or role no longer gets the label, nor a tag that another user owns (the owner still sees it). Denying the sharing role (``{role}guest`` by default) hides a tag from everyone but its owner. While the groups of a directory user are not resolved, a label or tag that has any ``(deny)`` entry is not shown. Remove the ``(deny)`` entry from the permissions of the label or tag if it should still be shown.
 
 .. _upgrade-1511-chat-errors:
 

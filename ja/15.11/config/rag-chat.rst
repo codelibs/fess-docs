@@ -635,6 +635,9 @@ AI要約の設定
    * - ``rag.summary.circuit.breaker.seconds``
      - LLM が ``rate_limit`` 、 ``service_unavailable`` 、 ``auth_error`` 、 ``model_not_found`` のいずれかを返したあと、または回答のテキストが届く前に ``connection_error`` か ``timeout`` になったあと、LLM を呼び出さない秒数。この間、キャッシュにないリクエストには ``error`` イベントをすぐに返します。 ``0`` 以下でサーキットブレーカーを無効にします。
      - ``60``
+   * - ``rag.summary.rate.limit.notice.enabled``
+     - AI要約がレート制限された（LLM によるもの、または ``api.summary.rate.limit.per.user.per.minute`` によるもの）とき、要約を隠すだけでなく、利用できないことをテーマが表示するようにします。 ``GET /api/v2/ui/config`` の ``features.ai_summary_rate_limit_notice`` として返されます。
+     - ``true``
    * - ``rag.summary.cache.max.entries``
      - |Fess| のノードごとにキャッシュする要約の最大件数。超えると、最も長く使われていないものから削除されます。 ``0`` 以下でキャッシュを無効にします。
      - ``1000``
