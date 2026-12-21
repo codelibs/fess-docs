@@ -874,9 +874,11 @@ Un ``fess_config.properties`` repris de la 15.10 (copié lors de la procédure Z
 - ``rate.limit.ipv6.prefix.length``
 - ``thumbnail.html.image.max.pixels`` (voir :doc:`../config/crawler-thumbnail`)
 
-La 15.11 utilise pour chacune la valeur qu'elle livre et écrit un avertissement dans ``fess.log`` à la première lecture de la clé, une fois par clé. Rien n'est cassé ; pour faire cesser les avertissements, ajoutez les clés du fichier de la 15.11.
+La 15.11 utilise pour chacune la valeur qu'elle livre et écrit un avertissement à la première lecture de la clé, une fois par clé. L'avertissement va dans le journal du processus qui lit la clé : ``fess.log`` pour l'application Web et, par exemple, ``fess-crawler.log`` pour une exploration. Rien n'est cassé ; pour faire cesser les avertissements, ajoutez les clés du fichier de la 15.11.
 
 La valeur livrée de ``query.collapse.inner.hits.name`` a également changé. Un fichier repris conserve ``similar_docs`` ; remplacez-la par ``collapsed_docs`` (voir :ref:`upgrade-1511-result-collapsing`).
+
+La valeur livrée de ``app.encrypt.property.pattern`` a également changé : elle commence désormais par ``(?i)``, de sorte qu'elle correspond aux noms de paramètre sans tenir compte de la casse. Un fichier repris conserve l'ancienne valeur, et des paramètres tels que ``client.proxyPassword`` et ``client.secretKey`` sont alors toujours enregistrés en clair. Définissez ``app.encrypt.property.pattern=(?i).*password|.*passphrase|.*key|.*token|.*secret``, redémarrez |Fess|, puis enregistrez de nouveau chaque configuration d'exploration ou d'authentification qui possède un tel paramètre pour chiffrer les valeurs enregistrées par la 15.10.
 
 .. _upgrade-1511-ai-summary:
 
@@ -974,8 +976,12 @@ La procédure ZIP de l'étape 3 copie ``fess_config.properties`` depuis l'ancien
      - ``sereq``
      - ``esreq``
      - L'icône d'aide de l'écran « Requête à OpenSearch » (``/admin/sereq/``) ouvre ``sereq-guide.html``, qui n'existe pas. Utilisez ``esreq``, le nom du guide de cet écran.
+   * - ``app.encrypt.property.pattern``
+     - ``.*password|.*passphrase|.*key|.*token|.*secret``
+     - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
+     - Un paramètre tel que ``client.proxyPassword`` ou ``client.secretKey`` est enregistré en clair. Définissez la valeur de la 15.11 et enregistrez de nouveau le réglage qui contient le paramètre.
 
-Des clés ont aussi été ajoutées à ``fess_config.properties`` après la 15.9. La 15.10 a ajouté ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.document.ocr.pdf.max.size``, ``crawler.metadata.content.image.includes``, ``crawler.progress.interval``, ``job.stop.processes.on.shutdown``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled``, ``search.result.link.schemes`` et ``thumbnail.fetch.other.host.enabled``. Les clés ajoutées par la 15.11 sont énumérées dans :ref:`upgrade-1511-carried-over-config`. Un fichier repris de 15.9 n'en contient aucune ; 15.11 utilise donc la valeur qu'elle livre pour chacune d'elles et écrit un avertissement dans ``fess.log`` à la première lecture de la clé, une fois par clé. Une clé dont rien ne se sert dans votre configuration (par exemple ``passkey.rp.id``, ``passkey.origins`` et ``passkey.rp.name`` tant que les clés d'accès sont désactivées) ne provoque pas d'avertissement. Rien ne casse ; ajoutez les clés du fichier de 15.11 pour supprimer les avertissements.
+Des clés ont aussi été ajoutées à ``fess_config.properties`` après la 15.9. La 15.10 a ajouté ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.document.ocr.pdf.max.size``, ``crawler.metadata.content.image.includes``, ``crawler.progress.interval``, ``job.stop.processes.on.shutdown``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled``, ``search.result.link.schemes`` et ``thumbnail.fetch.other.host.enabled``. Les clés ajoutées par la 15.11 sont énumérées dans :ref:`upgrade-1511-carried-over-config`. Un fichier repris de 15.9 n'en contient aucune ; 15.11 utilise donc la valeur qu'elle livre pour chacune d'elles et écrit un avertissement à la première lecture de la clé, une fois par clé. L'avertissement va dans le journal du processus qui lit la clé : ``fess.log`` pour l'application Web et, par exemple, ``fess-crawler.log`` pour une exploration. Une clé dont rien ne se sert dans votre configuration (par exemple ``passkey.rp.id``, ``passkey.origins`` et ``passkey.rp.name`` tant que les clés d'accès sont désactivées) ne provoque pas d'avertissement. Rien ne casse ; ajoutez les clés du fichier de 15.11 pour supprimer les avertissements.
 
 .. _upgrade-1510-failure-url:
 

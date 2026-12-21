@@ -768,9 +768,11 @@ classic API 플러그인이 login.required를 따름
 - ``rate.limit.ipv6.prefix.length``
 - ``thumbnail.html.image.max.pixels`` ( :doc:`../config/crawler-thumbnail` 참조)
 
-15.11은 각 키에 대해 기본 제공 값을 사용하고, 그 키를 처음 읽을 때 키마다 한 번씩 ``fess.log`` 에 경고를 출력합니다. 동작에는 문제가 없습니다. 경고를 없애려면 15.11의 파일에서 키를 추가하십시오.
+15.11은 각 키에 대해 기본 제공 값을 사용하고, 그 키를 처음 읽을 때 키마다 한 번씩 경고를 출력합니다. 경고는 그 키를 읽는 프로세스의 로그에 기록됩니다. 웹 애플리케이션은 ``fess.log``, 크롤링은 ``fess-crawler.log`` 등입니다. 동작에는 문제가 없습니다. 경고를 없애려면 15.11의 파일에서 키를 추가하십시오.
 
 또한 ``query.collapse.inner.hits.name`` 의 기본 제공 값이 바뀌었습니다. 이어받은 파일에는 ``similar_docs`` 가 남으므로 ``collapsed_docs`` 로 변경하십시오( :ref:`upgrade-1511-result-collapsing` 참조).
+
+``app.encrypt.property.pattern`` 의 기본 제공 값도 바뀌었습니다. 이제 ``(?i)`` 로 시작하므로 파라미터 이름을 대소문자 구분 없이 일치시킵니다. 이어받은 파일에는 이전 값이 남으므로 ``client.proxyPassword`` 나 ``client.secretKey`` 같은 파라미터는 여전히 암호화되지 않고 저장됩니다. ``app.encrypt.property.pattern=(?i).*password|.*passphrase|.*key|.*token|.*secret`` 을 설정하고 |Fess| 를 재시작한 다음, 15.10에서 저장한 값을 암호화하도록 해당 파라미터가 있는 크롤링 설정과 인증 설정을 다시 저장하십시오.
 
 .. _upgrade-1511-ai-summary:
 
@@ -868,8 +870,12 @@ AI 요약은 AI 검색 모드(채팅)와는 별도의 기능입니다. LLM 호�
      - ``sereq``
      - ``esreq``
      - "OpenSearch에 요청" 화면(``/admin/sereq/``)의 도움말 아이콘이 존재하지 않는 ``sereq-guide.html`` 을 엽니다. 이 화면의 가이드 이름인 ``esreq`` 를 사용하십시오.
+   * - ``app.encrypt.property.pattern``
+     - ``.*password|.*passphrase|.*key|.*token|.*secret``
+     - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
+     - ``client.proxyPassword`` 나 ``client.secretKey`` 같은 파라미터가 암호화되지 않고 저장됩니다. 15.11의 값을 설정하고 해당 파라미터가 있는 설정을 다시 저장하십시오.
 
-``fess_config.properties`` 에는 15.9 이후에 다음 키도 추가되었습니다. 15.10에서 추가된 키는 ``api.search.similar`` , ``api.search.similar.rate.limit.per.minute`` , ``authentication.local.username.policy`` , ``crawler.document.ocr.pdf.max.size`` , ``crawler.metadata.content.image.includes`` , ``crawler.progress.interval`` , ``job.stop.processes.on.shutdown`` , ``passkey.enabled`` , ``passkey.origins`` , ``passkey.rp.id`` , ``passkey.rp.name`` , ``password.changed.check.interval`` , ``query.boost.fuzzy.cjk.enabled`` , ``query.boost.fuzzy.digit.enabled`` , ``search.result.link.schemes`` , ``thumbnail.fetch.other.host.enabled`` 입니다. 15.11에서 추가된 키는 :ref:`upgrade-1511-carried-over-config` 에 정리되어 있습니다. 15.9에서 이어받은 파일에는 이 키들이 모두 없으므로 15.11은 각 키에 대해 기본 제공 값을 사용하고, 그 키를 처음 읽을 때 키마다 한 번씩 ``fess.log`` 에 경고를 출력합니다. 설정에서 사용되지 않는 키(예: 패스키가 비활성일 때의 ``passkey.rp.id`` , ``passkey.origins`` , ``passkey.rp.name`` )는 경고를 출력하지 않습니다. 동작에는 문제가 없습니다. 경고를 없애려면 15.11 파일의 키를 추가하십시오.
+``fess_config.properties`` 에는 15.9 이후에 다음 키도 추가되었습니다. 15.10에서 추가된 키는 ``api.search.similar`` , ``api.search.similar.rate.limit.per.minute`` , ``authentication.local.username.policy`` , ``crawler.document.ocr.pdf.max.size`` , ``crawler.metadata.content.image.includes`` , ``crawler.progress.interval`` , ``job.stop.processes.on.shutdown`` , ``passkey.enabled`` , ``passkey.origins`` , ``passkey.rp.id`` , ``passkey.rp.name`` , ``password.changed.check.interval`` , ``query.boost.fuzzy.cjk.enabled`` , ``query.boost.fuzzy.digit.enabled`` , ``search.result.link.schemes`` , ``thumbnail.fetch.other.host.enabled`` 입니다. 15.11에서 추가된 키는 :ref:`upgrade-1511-carried-over-config` 에 정리되어 있습니다. 15.9에서 이어받은 파일에는 이 키들이 모두 없으므로 15.11은 각 키에 대해 기본 제공 값을 사용하고, 그 키를 처음 읽을 때 키마다 한 번씩 경고를 출력합니다. 경고는 그 키를 읽는 프로세스의 로그에 기록됩니다. 웹 애플리케이션은 ``fess.log``, 크롤링은 ``fess-crawler.log`` 등입니다. 설정에서 사용되지 않는 키(예: 패스키가 비활성일 때의 ``passkey.rp.id`` , ``passkey.origins`` , ``passkey.rp.name`` )는 경고를 출력하지 않습니다. 동작에는 문제가 없습니다. 경고를 없애려면 15.11 파일의 키를 추가하십시오.
 
 .. _upgrade-1510-failure-url:
 

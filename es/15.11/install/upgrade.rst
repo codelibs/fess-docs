@@ -804,9 +804,11 @@ A un ``fess_config.properties`` heredado de 15.10 (copiado en el procedimiento Z
 - ``rate.limit.ipv6.prefix.length``
 - ``thumbnail.html.image.max.pixels`` (consulte :doc:`../config/crawler-thumbnail`)
 
-15.11 usa el valor que incluye para cada una y escribe una advertencia en ``fess.log`` la primera vez que lee la clave, una vez por clave. No se rompe nada; para que dejen de aparecer las advertencias, añada las claves del archivo de 15.11.
+15.11 usa el valor que incluye para cada una y escribe una advertencia la primera vez que lee la clave, una vez por clave. La advertencia va al registro del proceso que lee la clave: ``fess.log`` para la aplicación web y, por ejemplo, ``fess-crawler.log`` para un rastreo. No se rompe nada; para que dejen de aparecer las advertencias, añada las claves del archivo de 15.11.
 
 También cambió el valor incluido de ``query.collapse.inner.hits.name``. Un archivo heredado conserva ``similar_docs``; cámbielo a ``collapsed_docs`` (consulte :ref:`upgrade-1511-result-collapsing`).
+
+También cambió el valor incluido de ``app.encrypt.property.pattern``: ahora empieza por ``(?i)``, de modo que coincide con los nombres de parámetro sin distinguir mayúsculas de minúsculas. Un archivo heredado conserva el valor antiguo y, entonces, parámetros como ``client.proxyPassword`` y ``client.secretKey`` se siguen guardando sin cifrar. Defina ``app.encrypt.property.pattern=(?i).*password|.*passphrase|.*key|.*token|.*secret``, reinicie |Fess| y vuelva a guardar cada configuración de rastreo o de autenticación que tenga un parámetro así para cifrar los valores que guardó 15.10.
 
 .. _upgrade-1511-ai-summary:
 
@@ -904,8 +906,12 @@ El procedimiento ZIP del Paso 3 copia ``fess_config.properties`` de la instalaci
      - ``sereq``
      - ``esreq``
      - El icono de ayuda de la pantalla "Solicitud a OpenSearch" (``/admin/sereq/``) abre ``sereq-guide.html``, que no existe. Use ``esreq``, el nombre de la guía de esa pantalla.
+   * - ``app.encrypt.property.pattern``
+     - ``.*password|.*passphrase|.*key|.*token|.*secret``
+     - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
+     - Un parámetro como ``client.proxyPassword`` o ``client.secretKey`` se guarda sin cifrar. Defina el valor de 15.11 y vuelva a guardar la configuración que tiene el parámetro.
 
-Después de 15.9 también se añadieron a ``fess_config.properties`` las claves siguientes. 15.10 añadió ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.document.ocr.pdf.max.size``, ``crawler.metadata.content.image.includes``, ``crawler.progress.interval``, ``job.stop.processes.on.shutdown``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled``, ``search.result.link.schemes`` y ``thumbnail.fetch.other.host.enabled``. Las claves que añadió 15.11 se indican en :ref:`upgrade-1511-carried-over-config`. En un archivo heredado de 15.9 faltan todas, por lo que 15.11 usa el valor que incluye para cada una y escribe una advertencia en ``fess.log`` la primera vez que lee la clave, una vez por clave. Una clave que nada lee en su configuración (por ejemplo ``passkey.rp.id``, ``passkey.origins`` y ``passkey.rp.name`` mientras las passkeys están desactivadas) no genera ninguna advertencia. No se rompe nada; añada las claves del archivo de 15.11 para que dejen de aparecer las advertencias.
+Después de 15.9 también se añadieron a ``fess_config.properties`` las claves siguientes. 15.10 añadió ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.document.ocr.pdf.max.size``, ``crawler.metadata.content.image.includes``, ``crawler.progress.interval``, ``job.stop.processes.on.shutdown``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled``, ``search.result.link.schemes`` y ``thumbnail.fetch.other.host.enabled``. Las claves que añadió 15.11 se indican en :ref:`upgrade-1511-carried-over-config`. En un archivo heredado de 15.9 faltan todas, por lo que 15.11 usa el valor que incluye para cada una y escribe una advertencia la primera vez que lee la clave, una vez por clave. La advertencia va al registro del proceso que lee la clave: ``fess.log`` para la aplicación web y, por ejemplo, ``fess-crawler.log`` para un rastreo. Una clave que nada lee en su configuración (por ejemplo ``passkey.rp.id``, ``passkey.origins`` y ``passkey.rp.name`` mientras las passkeys están desactivadas) no genera ninguna advertencia. No se rompe nada; añada las claves del archivo de 15.11 para que dejen de aparecer las advertencias.
 
 .. _upgrade-1510-failure-url:
 

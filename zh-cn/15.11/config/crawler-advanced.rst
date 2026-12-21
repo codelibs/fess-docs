@@ -947,7 +947,8 @@ HTTP 爬取的重试次数（默认5次）和重试间隔（默认500毫秒）�
 
 ::
 
-    crawler.document.cache.max.size=1048576  # 1MB
+    # 1MB
+    crawler.document.cache.max.size=1048576
 
 **3. 不读取大型文件的内容**
 

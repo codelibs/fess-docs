@@ -959,7 +959,8 @@ Modifique las líneas ``-Xms128m`` y ``-Xmx512m`` del valor predeterminado de la
 
 ::
 
-    crawler.document.cache.max.size=1048576  # 1MB
+    # 1MB
+    crawler.document.cache.max.size=1048576
 
 **3. Omisión del Contenido de Archivos Grandes**
 

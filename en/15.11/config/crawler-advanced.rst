@@ -959,7 +959,8 @@ Rewrite the ``-Xms128m`` and ``-Xmx512m`` lines of the default value as follows.
 
 ::
 
-    crawler.document.cache.max.size=1048576  # 1MB
+    # 1MB
+    crawler.document.cache.max.size=1048576
 
 **3. Skip the Content of Large Files**
 

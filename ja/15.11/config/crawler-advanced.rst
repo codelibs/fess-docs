@@ -960,7 +960,8 @@ HTTPクロールのリトライ回数(デフォルト5回)とリトライ間隔(
 
 ::
 
-    crawler.document.cache.max.size=1048576  # 1MB
+    # 1MB
+    crawler.document.cache.max.size=1048576
 
 **3. 大きなファイルの本文を取り込まない**
 

@@ -664,9 +664,11 @@ classic API 插件遵循 login.required
 - ``rate.limit.ipv6.prefix.length``
 - ``thumbnail.html.image.max.pixels`` （请参阅 :doc:`../config/crawler-thumbnail`）
 
-15.11 对每个键使用其内置值，并在首次读取该键时向 ``fess.log`` 输出一次警告（每个键一次）。不会出现故障；如需消除警告，请从 15.11 的文件中添加这些键。
+15.11 对每个键使用其内置值，并在首次读取该键时输出一次警告（每个键一次）。警告写入读取该键的进程的日志：Web 应用为 ``fess.log``，爬取时例如为 ``fess-crawler.log``。不会出现故障；如需消除警告，请从 15.11 的文件中添加这些键。
 
 此外，``query.collapse.inner.hits.name`` 的内置值也已更改。沿用的文件仍为 ``similar_docs``，请改为 ``collapsed_docs`` （请参阅 :ref:`upgrade-1511-result-collapsing`）。
+
+``app.encrypt.property.pattern`` 的内置值也已更改：它现在以 ``(?i)`` 开头，因此匹配参数名时不区分大小写。沿用的文件仍为旧值，``client.proxyPassword``、``client.secretKey`` 等参数会继续以未加密的形式保存。请设置 ``app.encrypt.property.pattern=(?i).*password|.*passphrase|.*key|.*token|.*secret``，重新启动 |Fess|，然后重新保存包含此类参数的爬取配置和认证配置，以便将 15.10 保存的值加密。
 
 .. _upgrade-1511-ai-summary:
 
@@ -762,8 +764,12 @@ AI 摘要是独立于 AI 搜索模式（聊天）的功能：调用 LLM 时使�
      - ``sereq``
      - ``esreq``
      - “对OpenSearch的请求”页面（``/admin/sereq/``）的帮助图标会打开不存在的 ``sereq-guide.html``。请使用该页面指南的名称 ``esreq``。
+   * - ``app.encrypt.property.pattern``
+     - ``.*password|.*passphrase|.*key|.*token|.*secret``
+     - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
+     - ``client.proxyPassword``、``client.secretKey`` 等参数以未加密的形式保存。请设置 15.11 的值，并重新保存包含该参数的配置。
 
-15.9 之后 ``fess_config.properties`` 中还新增了下列键。15.10 新增了 ``api.search.similar``、``api.search.similar.rate.limit.per.minute``、``authentication.local.username.policy``、``crawler.document.ocr.pdf.max.size``、``crawler.metadata.content.image.includes``、``crawler.progress.interval``、``job.stop.processes.on.shutdown``、``passkey.enabled``、``passkey.origins``、``passkey.rp.id``、``passkey.rp.name``、``password.changed.check.interval``、``query.boost.fuzzy.cjk.enabled``、``query.boost.fuzzy.digit.enabled``、``search.result.link.schemes`` 和 ``thumbnail.fetch.other.host.enabled``。15.11 新增的键见 :ref:`upgrade-1511-carried-over-config`。沿用自 15.9 的文件中没有这些键，因此 15.11 对每个键使用其内置值，并在首次读取该键时向 ``fess.log`` 输出警告（每个键一次）。当前设置下没有任何地方读取的键（例如禁用通行密钥时的 ``passkey.rp.id``、``passkey.origins`` 和 ``passkey.rp.name``）不会输出警告。不会出现故障；如需消除警告，请从 15.11 的文件中添加这些键。
+15.9 之后 ``fess_config.properties`` 中还新增了下列键。15.10 新增了 ``api.search.similar``、``api.search.similar.rate.limit.per.minute``、``authentication.local.username.policy``、``crawler.document.ocr.pdf.max.size``、``crawler.metadata.content.image.includes``、``crawler.progress.interval``、``job.stop.processes.on.shutdown``、``passkey.enabled``、``passkey.origins``、``passkey.rp.id``、``passkey.rp.name``、``password.changed.check.interval``、``query.boost.fuzzy.cjk.enabled``、``query.boost.fuzzy.digit.enabled``、``search.result.link.schemes`` 和 ``thumbnail.fetch.other.host.enabled``。15.11 新增的键见 :ref:`upgrade-1511-carried-over-config`。沿用自 15.9 的文件中没有这些键，因此 15.11 对每个键使用其内置值，并在首次读取该键时输出警告（每个键一次）。警告写入读取该键的进程的日志：Web 应用为 ``fess.log``，爬取时例如为 ``fess-crawler.log``。当前设置下没有任何地方读取的键（例如禁用通行密钥时的 ``passkey.rp.id``、``passkey.origins`` 和 ``passkey.rp.name``）不会输出警告。不会出现故障；如需消除警告，请从 15.11 的文件中添加这些键。
 
 .. _upgrade-1510-failure-url:
 

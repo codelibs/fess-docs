@@ -958,7 +958,8 @@ HTTP 크롤링의 재시도 횟수(기본값 5회)와 재시도 간격(기본값
 
 ::
 
-    crawler.document.cache.max.size=1048576  # 1MB
+    # 1MB
+    crawler.document.cache.max.size=1048576
 
 **3. 큰 파일의 콘텐츠 생략**
 

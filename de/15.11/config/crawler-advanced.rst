@@ -957,7 +957,8 @@ Optimierung der Speichernutzung
 
 ::
 
-    crawler.document.cache.max.size=1048576  # 1 MB
+    # 1 MB
+    crawler.document.cache.max.size=1048576
 
 **3. Inhalt großer Dateien auslassen**
 

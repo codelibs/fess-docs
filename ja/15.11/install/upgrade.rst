@@ -751,9 +751,11 @@ classic API プラグインが login.required に従う
 - ``rate.limit.ipv6.prefix.length``
 - ``thumbnail.html.image.max.pixels`` （ :doc:`../config/crawler-thumbnail` を参照）
 
-15.11 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、 ``fess.log`` へ警告を出力します。動作に問題はありません。警告を止めるには、15.11 のファイルからキーを追加してください。
+15.11 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、警告を出力します。警告の出力先は、そのキーを読み込むプロセスのログです。Web アプリケーションは ``fess.log`` 、クロールは ``fess-crawler.log`` などです。動作に問題はありません。警告を止めるには、15.11 のファイルからキーを追加してください。
 
 また、 ``query.collapse.inner.hits.name`` は同梱の値が変わりました。引き継いだファイルは ``similar_docs`` のままになるため、 ``collapsed_docs`` に変更してください（ :ref:`upgrade-1511-result-collapsing` を参照）。
+
+``app.encrypt.property.pattern`` も同梱の値が変わりました。先頭に ``(?i)`` が付き、パラメーター名を大文字小文字の区別なく照合します。引き継いだファイルは古い値のままになるため、 ``client.proxyPassword`` や ``client.secretKey`` のようなパラメーターは暗号化されずに保存されます。 ``app.encrypt.property.pattern=(?i).*password|.*passphrase|.*key|.*token|.*secret`` を設定して |Fess| を再起動し、15.10 で保存した値を暗号化するために、該当するパラメーターを持つクロール設定や認証設定を再度保存してください。
 
 .. _upgrade-1511-ai-summary:
 
@@ -851,8 +853,12 @@ AI要約は AI検索モード（チャット）とは別の機能です。LLM �
      - ``sereq``
      - ``esreq``
      - 「OpenSearchへのリクエスト」画面（ ``/admin/sereq/`` ）のヘルプアイコンが、存在しない ``sereq-guide.html`` を開きます。この画面のガイドの名前である ``esreq`` にしてください。
+   * - ``app.encrypt.property.pattern``
+     - ``.*password|.*passphrase|.*key|.*token|.*secret``
+     - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
+     - ``client.proxyPassword`` や ``client.secretKey`` のようなパラメーターが暗号化されずに保存されます。15.11 の値を設定し、そのパラメーターを持つ設定を再度保存してください。
 
-``fess_config.properties`` には、15.9 より後に次のキーも追加されています。15.10 で追加されたキーは ``api.search.similar`` 、 ``api.search.similar.rate.limit.per.minute`` 、 ``authentication.local.username.policy`` 、 ``crawler.document.ocr.pdf.max.size`` 、 ``crawler.metadata.content.image.includes`` 、 ``crawler.progress.interval`` 、 ``job.stop.processes.on.shutdown`` 、 ``passkey.enabled`` 、 ``passkey.origins`` 、 ``passkey.rp.id`` 、 ``passkey.rp.name`` 、 ``password.changed.check.interval`` 、 ``query.boost.fuzzy.cjk.enabled`` 、 ``query.boost.fuzzy.digit.enabled`` 、 ``search.result.link.schemes`` 、 ``thumbnail.fetch.other.host.enabled`` です。15.11 で追加されたキーは :ref:`upgrade-1511-carried-over-config` に記載しています。15.9 から引き継いだファイルにはこれらがないため、15.11 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、 ``fess.log`` へ警告を出力します。設定で使われないキー（たとえばパスキーが無効のときの ``passkey.rp.id`` 、 ``passkey.origins`` 、 ``passkey.rp.name`` ）は警告を出力しません。動作に問題はありません。警告を止めるには、15.11 のファイルからキーを追加してください。
+``fess_config.properties`` には、15.9 より後に次のキーも追加されています。15.10 で追加されたキーは ``api.search.similar`` 、 ``api.search.similar.rate.limit.per.minute`` 、 ``authentication.local.username.policy`` 、 ``crawler.document.ocr.pdf.max.size`` 、 ``crawler.metadata.content.image.includes`` 、 ``crawler.progress.interval`` 、 ``job.stop.processes.on.shutdown`` 、 ``passkey.enabled`` 、 ``passkey.origins`` 、 ``passkey.rp.id`` 、 ``passkey.rp.name`` 、 ``password.changed.check.interval`` 、 ``query.boost.fuzzy.cjk.enabled`` 、 ``query.boost.fuzzy.digit.enabled`` 、 ``search.result.link.schemes`` 、 ``thumbnail.fetch.other.host.enabled`` です。15.11 で追加されたキーは :ref:`upgrade-1511-carried-over-config` に記載しています。15.9 から引き継いだファイルにはこれらがないため、15.11 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、警告を出力します。警告の出力先は、そのキーを読み込むプロセスのログです。Web アプリケーションは ``fess.log`` 、クロールは ``fess-crawler.log`` などです。設定で使われないキー（たとえばパスキーが無効のときの ``passkey.rp.id`` 、 ``passkey.origins`` 、 ``passkey.rp.name`` ）は警告を出力しません。動作に問題はありません。警告を止めるには、15.11 のファイルからキーを追加してください。
 
 .. _upgrade-1510-failure-url:
 
