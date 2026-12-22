@@ -397,7 +397,7 @@ Configuración de firma
    Registre también en el IdP la URL ``/sso/logout`` para el enlace POST; una LogoutResponse
    que el IdP envía por POST al servicio Assertion Consumer no se reconoce.
 
-   Un cierre de sesión único iniciado por el IdP solo termina la sesión de |Fess| cuando la LogoutRequest llega a través del navegador del usuario (front channel), porque |Fess| termina la sesión de ese navegador. Una LogoutRequest que el IdP envía directamente a |Fess| (back channel) se acepta, pero no termina ninguna sesión.
+   Un cierre de sesión único iniciado por el IdP solo termina la sesión de |Fess| cuando la LogoutRequest llega a través del navegador del usuario (front channel), porque |Fess| termina la sesión de ese navegador. Una LogoutRequest que el IdP envía directamente a |Fess| (back channel) no termina ninguna sesión.
 
 Configuración de cifrado
 ------------------------

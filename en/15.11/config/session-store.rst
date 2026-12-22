@@ -18,8 +18,8 @@ Setting the Variable
 
 Set ``FESS_SESSION_STORE=opensearch`` on every node as follows, then restart |Fess|.
 
-- ZIP package: run ``export FESS_SESSION_STORE=opensearch`` in the shell that starts ``bin/fess``, or add that line to ``bin/fess.in.sh``. On Windows, when you start ``bin\fess.bat``, add ``set FESS_SESSION_STORE=opensearch`` to ``bin\fess.in.bat``. A Windows service registered with ``service.bat`` does not get ``FESS_SESSION_STORE`` from ``fess.in.bat``, so set it as a system environment variable.
-- RPM/DEB package: add ``FESS_SESSION_STORE=opensearch`` to the environment file, ``/etc/sysconfig/fess`` (RPM) or ``/etc/default/fess`` (DEB). If you start |Fess| with the SysV init script (``/etc/init.d/fess``), write ``export FESS_SESSION_STORE=opensearch``.
+- ZIP package: run ``export FESS_SESSION_STORE=opensearch`` in the shell that starts ``bin/fess``, or add that line to ``bin/fess.in.sh``. On Windows, when you start ``bin\fess.bat``, add ``set FESS_SESSION_STORE=opensearch`` to ``bin\fess.in.bat``. A Windows service registered with ``service.bat`` does not get ``FESS_SESSION_STORE`` from ``fess.in.bat``, so set it as a system environment variable. Then restart the service, and restart Windows too if the service does not pick up the variable.
+- RPM/DEB package: add ``FESS_SESSION_STORE=opensearch`` to the environment file, ``/etc/sysconfig/fess`` (RPM) or ``/etc/default/fess`` (DEB).
 - Docker: add it to ``environment`` of the |Fess| service in ``compose.yaml``::
 
       services:
@@ -47,4 +47,4 @@ What Is Not Shared Between Nodes
 Deleting the Session Index
 ==========================
 
-If the ``fess_config.session`` index is deleted while nodes are running, the next save creates it again without its proper mapping. To delete it, stop all nodes, delete the index, and then start the nodes, which create it with the correct definition.
+If the ``fess_config.session`` index is deleted while nodes are running, the next save creates it again without its proper mapping. To delete it, stop all nodes, delete the index, and then start the nodes, which create it with the correct definition. Everyone has to log in again.

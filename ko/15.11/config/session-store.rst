@@ -18,8 +18,8 @@ SSO 플러그인을 추가하거나 삭제하면 저장된 모든 세션이 무�
 
 모든 노드에서 ``FESS_SESSION_STORE=opensearch`` 를 다음과 같이 지정한 후 |Fess| 를 재시작하십시오.
 
-- ZIP 버전: ``bin/fess`` 를 실행하는 셸에서 ``export FESS_SESSION_STORE=opensearch`` 를 실행하거나, ``bin/fess.in.sh`` 에 이 줄을 추가합니다. Windows에서 ``bin\fess.bat`` 로 실행하는 경우에는 ``bin\fess.in.bat`` 에 ``set FESS_SESSION_STORE=opensearch`` 를 추가합니다. ``service.bat`` 로 등록한 Windows 서비스에는 ``fess.in.bat`` 의 ``FESS_SESSION_STORE`` 가 전달되지 않으므로 시스템 환경 변수로 설정하십시오.
-- RPM / DEB 버전: 환경 설정 파일(RPM은 ``/etc/sysconfig/fess``, DEB는 ``/etc/default/fess``)에 ``FESS_SESSION_STORE=opensearch`` 를 추가합니다. SysV init 스크립트(``/etc/init.d/fess``)로 시작하는 경우에는 ``export FESS_SESSION_STORE=opensearch`` 로 작성하십시오.
+- ZIP 버전: ``bin/fess`` 를 실행하는 셸에서 ``export FESS_SESSION_STORE=opensearch`` 를 실행하거나, ``bin/fess.in.sh`` 에 이 줄을 추가합니다. Windows에서 ``bin\fess.bat`` 로 실행하는 경우에는 ``bin\fess.in.bat`` 에 ``set FESS_SESSION_STORE=opensearch`` 를 추가합니다. ``service.bat`` 로 등록한 Windows 서비스에는 ``fess.in.bat`` 의 ``FESS_SESSION_STORE`` 가 전달되지 않으므로 시스템 환경 변수로 설정하십시오. 설정한 후에는 서비스를 재시작하고, 서비스에 변수가 반영되지 않으면 Windows도 재시작하십시오.
+- RPM / DEB 버전: 환경 설정 파일(RPM은 ``/etc/sysconfig/fess``, DEB는 ``/etc/default/fess``)에 ``FESS_SESSION_STORE=opensearch`` 를 추가합니다.
 - Docker: ``compose.yaml`` 의 |Fess| 서비스 ``environment`` 에 추가합니다::
 
       services:
@@ -47,4 +47,4 @@ SSO 플러그인을 추가하거나 삭제하면 저장된 모든 세션이 무�
 세션 인덱스를 삭제하는 경우
 ===========================
 
-노드가 실행 중일 때 ``fess_config.session`` 인덱스를 삭제하면 다음 저장 시 올바른 매핑이 없는 인덱스가 다시 만들어집니다. 삭제하려면 모든 노드를 중지하고 인덱스를 삭제한 다음 노드를 시작하십시오. 시작할 때 올바른 정의로 만들어집니다.
+노드가 실행 중일 때 ``fess_config.session`` 인덱스를 삭제하면 다음 저장 시 올바른 매핑이 없는 인덱스가 다시 만들어집니다. 삭제하려면 모든 노드를 중지하고 인덱스를 삭제한 다음 노드를 시작하십시오. 시작할 때 올바른 정의로 만들어집니다. 모든 사용자가 다시 로그인해야 합니다.

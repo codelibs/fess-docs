@@ -79,7 +79,7 @@ Sauvegarde des données de configuration
      informations d'exploration, les URL d'échec, les journaux de tâches, la file d'attente des
      miniatures, etc. (25 index jusqu'à la 15.8 ; la 15.9 ajoute l'index ``tag_type`` qui contient
      les tags utilisateur, soit 26 ; la 15.10 ajoute l'index ``session``, soit 27 dans l'alias
-     ``fess_config``, mais le fichier ne contient aucun enregistrement de session, voir :ref:`L'index fess_config.session pour les sessions <upgrade-1510-session-index>`)
+     ``fess_config`` ; la 15.11 le crée hors de l'alias, soit 26 ; le fichier ne contient aucun enregistrement de session, voir :ref:`L'index fess_config.session pour les sessions <upgrade-1510-session-index>`)
    - ``fess_user.bulk`` - Utilisateurs, rôles, groupes
    - ``system.properties`` - Paramètres système, y compris les paramètres généraux
    - ``fess.json`` - Paramètres d'index (nombre de shards, ``index.knn``, etc.)

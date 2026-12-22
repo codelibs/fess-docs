@@ -383,7 +383,7 @@ Keycloak 默认发送这种形式的断言：除非启用其角色映射器和�
    单点登出服务（``/sso/logout``）接受重定向绑定（GET）和POST绑定。
    请同时在IdP侧为POST绑定注册\ ``/sso/logout``\ URL；IdP向断言消费者服务POST的LogoutResponse不会被识别。
 
-   由IdP发起的单点登出，只有当LogoutRequest经由用户的浏览器到达时（前端通道），才会结束 |Fess| 的会话，因为 |Fess| 结束的是该浏览器的会话。IdP直接发送给 |Fess| 的LogoutRequest（后端通道）会被接受，但不会结束任何会话。
+   由IdP发起的单点登出，只有当LogoutRequest经由用户的浏览器到达时（前端通道），才会结束 |Fess| 的会话，因为 |Fess| 结束的是该浏览器的会话。IdP直接发送给 |Fess| 的LogoutRequest（后端通道）不会结束任何会话。
 
 加密设置
 --------

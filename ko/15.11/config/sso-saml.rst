@@ -393,7 +393,7 @@ Keycloak은 기본적으로 이러한 형태의 어서션을 보냅니다. 역�
    IdP 측에도 ``/sso/logout`` URL을 POST 바인딩용으로 등록하십시오. IdP가 Assertion Consumer Service로
    POST하는 LogoutResponse는 인식되지 않습니다.
 
-   IdP에서 시작하는 싱글 로그아웃은 LogoutRequest가 사용자의 브라우저를 통해 도착하는 경우(프런트 채널)에만 |Fess| 세션을 종료합니다. |Fess| 는 그 브라우저의 세션을 종료하기 때문입니다. IdP가 |Fess| 에 직접 보내는 LogoutRequest(백 채널)는 받아들이지만 어떤 세션도 종료하지 않습니다.
+   IdP에서 시작하는 싱글 로그아웃은 LogoutRequest가 사용자의 브라우저를 통해 도착하는 경우(프런트 채널)에만 |Fess| 세션을 종료합니다. |Fess| 는 그 브라우저의 세션을 종료하기 때문입니다. IdP가 |Fess| 에 직접 보내는 LogoutRequest(백 채널)는 어떤 세션도 종료하지 않습니다.
 
 암호화 설정
 -----------

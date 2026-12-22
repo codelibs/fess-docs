@@ -18,8 +18,8 @@ Die Variable setzen
 
 Setzen Sie ``FESS_SESSION_STORE=opensearch`` auf jedem Knoten wie folgt und starten Sie |Fess| neu.
 
-- ZIP-Paket: Führen Sie ``export FESS_SESSION_STORE=opensearch`` in der Shell aus, die ``bin/fess`` startet, oder fügen Sie diese Zeile in ``bin/fess.in.sh`` ein. Wenn Sie unter Windows ``bin\fess.bat`` starten, fügen Sie ``set FESS_SESSION_STORE=opensearch`` in ``bin\fess.in.bat`` ein. Ein mit ``service.bat`` registrierter Windows-Dienst erhält ``FESS_SESSION_STORE`` nicht aus ``fess.in.bat``; legen Sie dafür eine Systemumgebungsvariable an.
-- RPM/DEB-Paket: Fügen Sie ``FESS_SESSION_STORE=opensearch`` in die Umgebungsdatei ein, ``/etc/sysconfig/fess`` (RPM) bzw. ``/etc/default/fess`` (DEB). Wenn Sie |Fess| mit dem SysV-Init-Skript (``/etc/init.d/fess``) starten, schreiben Sie ``export FESS_SESSION_STORE=opensearch``.
+- ZIP-Paket: Führen Sie ``export FESS_SESSION_STORE=opensearch`` in der Shell aus, die ``bin/fess`` startet, oder fügen Sie diese Zeile in ``bin/fess.in.sh`` ein. Wenn Sie unter Windows ``bin\fess.bat`` starten, fügen Sie ``set FESS_SESSION_STORE=opensearch`` in ``bin\fess.in.bat`` ein. Ein mit ``service.bat`` registrierter Windows-Dienst erhält ``FESS_SESSION_STORE`` nicht aus ``fess.in.bat``; legen Sie dafür eine Systemumgebungsvariable an. Starten Sie danach den Dienst neu und, falls er die Variable nicht übernimmt, auch Windows.
+- RPM/DEB-Paket: Fügen Sie ``FESS_SESSION_STORE=opensearch`` in die Umgebungsdatei ein, ``/etc/sysconfig/fess`` (RPM) bzw. ``/etc/default/fess`` (DEB).
 - Docker: Tragen Sie die Variable unter ``environment`` des |Fess|-Dienstes in ``compose.yaml`` ein::
 
       services:
@@ -47,4 +47,4 @@ Was die Knoten nicht teilen
 Den Sitzungsindex löschen
 =========================
 
-Wird der Index ``fess_config.session`` gelöscht, während Knoten laufen, legt der nächste Speichervorgang ihn ohne das richtige Mapping neu an. Zum Löschen stoppen Sie alle Knoten, löschen den Index und starten dann die Knoten; dabei wird er mit der richtigen Definition angelegt.
+Wird der Index ``fess_config.session`` gelöscht, während Knoten laufen, legt der nächste Speichervorgang ihn ohne das richtige Mapping neu an. Zum Löschen stoppen Sie alle Knoten, löschen den Index und starten dann die Knoten; dabei wird er mit der richtigen Definition angelegt. Alle Benutzer müssen sich neu anmelden.

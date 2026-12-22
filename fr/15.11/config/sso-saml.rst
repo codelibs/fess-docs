@@ -406,7 +406,7 @@ Paramètres de signature
    Enregistrez aussi l'URL ``/sso/logout`` pour la liaison POST côté IdP ; une LogoutResponse que l'IdP
    envoie par POST au service Assertion Consumer n'est pas reconnue.
 
-   Une déconnexion unique lancée par l'IdP ne met fin à la session |Fess| que si la LogoutRequest passe par le navigateur de l'utilisateur (front channel), car |Fess| met fin à la session de ce navigateur. Une LogoutRequest que l'IdP envoie directement à |Fess| (back channel) est acceptée, mais ne met fin à aucune session.
+   Une déconnexion unique lancée par l'IdP ne met fin à la session |Fess| que si la LogoutRequest passe par le navigateur de l'utilisateur (front channel), car |Fess| met fin à la session de ce navigateur. Une LogoutRequest que l'IdP envoie directement à |Fess| (back channel) ne met fin à aucune session.
 
 Paramètres de chiffrement
 -------------------------

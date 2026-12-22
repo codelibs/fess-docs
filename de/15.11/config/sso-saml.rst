@@ -398,7 +398,7 @@ Signatureinstellungen
    Registrieren Sie die URL ``/sso/logout`` auch für die POST-Bindung auf der IdP-Seite; eine LogoutResponse,
    die der IdP an den Assertion Consumer Service postet, wird nicht erkannt.
 
-   Ein vom IdP ausgehendes Single Logout beendet die |Fess|-Sitzung nur, wenn die LogoutRequest über den Browser des Benutzers eintrifft (Front-Channel), denn |Fess| beendet die Sitzung dieses Browsers. Eine LogoutRequest, die der IdP direkt an |Fess| sendet (Back-Channel), wird angenommen, beendet aber keine Sitzung.
+   Ein vom IdP ausgehendes Single Logout beendet die |Fess|-Sitzung nur, wenn die LogoutRequest über den Browser des Benutzers eintrifft (Front-Channel), denn |Fess| beendet die Sitzung dieses Browsers. Eine LogoutRequest, die der IdP direkt an |Fess| sendet (Back-Channel), beendet keine Sitzung.
 
 Verschlüsselungseinstellungen
 -----------------------------

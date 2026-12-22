@@ -79,7 +79,7 @@ Backup der Konfigurationsdaten
      Crawling-Informationen, Fehler-URLs, Jobprotokolle und Thumbnail-Warteschlange,
      insgesamt 25 Indizes bis 15.8; 15.9 ergänzt den Index ``tag_type``, der die Benutzer-Tags
      enthält, sodass es 26 sind; 15.10 ergänzt den Index ``session``, sodass der Alias ``fess_config``
-     27 Indizes umfasst, die Datei enthält jedoch keinen Sitzungsdatensatz, siehe :ref:`Der Index fess_config.session für Sitzungen <upgrade-1510-session-index>`
+     27 Indizes umfasst; 15.11 legt ihn außerhalb des Alias an, sodass es 26 sind; die Datei enthält keinen Sitzungsdatensatz, siehe :ref:`Der Index fess_config.session für Sitzungen <upgrade-1510-session-index>`
    - ``fess_user.bulk`` - Benutzer, Rollen und Gruppen
    - ``system.properties`` - Systemeinstellungen einschließlich der allgemeinen Einstellungen
    - ``fess.json`` - Indexeinstellungen (Anzahl der Shards, ``index.knn`` usw.)

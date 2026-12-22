@@ -18,8 +18,8 @@ Definir la variable
 
 Defina ``FESS_SESSION_STORE=opensearch`` en todos los nodos como se indica a continuación y reinicie |Fess|.
 
-- Paquete ZIP: ejecute ``export FESS_SESSION_STORE=opensearch`` en el shell que arranca ``bin/fess``, o añada esa línea a ``bin/fess.in.sh``. En Windows, si arranca ``bin\fess.bat``, añada ``set FESS_SESSION_STORE=opensearch`` a ``bin\fess.in.bat``. Un servicio de Windows registrado con ``service.bat`` no recibe ``FESS_SESSION_STORE`` desde ``fess.in.bat``; defínala como variable de entorno del sistema.
-- Paquete RPM/DEB: añada ``FESS_SESSION_STORE=opensearch`` al archivo de entorno, ``/etc/sysconfig/fess`` (RPM) o ``/etc/default/fess`` (DEB). Si arranca |Fess| con el script de inicio SysV (``/etc/init.d/fess``), escriba ``export FESS_SESSION_STORE=opensearch``.
+- Paquete ZIP: ejecute ``export FESS_SESSION_STORE=opensearch`` en el shell que arranca ``bin/fess``, o añada esa línea a ``bin/fess.in.sh``. En Windows, si arranca ``bin\fess.bat``, añada ``set FESS_SESSION_STORE=opensearch`` a ``bin\fess.in.bat``. Un servicio de Windows registrado con ``service.bat`` no recibe ``FESS_SESSION_STORE`` desde ``fess.in.bat``; defínala como variable de entorno del sistema. Después reinicie el servicio y, si el servicio no recoge la variable, reinicie también Windows.
+- Paquete RPM/DEB: añada ``FESS_SESSION_STORE=opensearch`` al archivo de entorno, ``/etc/sysconfig/fess`` (RPM) o ``/etc/default/fess`` (DEB).
 - Docker: añada la variable a ``environment`` del servicio de |Fess| en ``compose.yaml``::
 
       services:
@@ -47,4 +47,4 @@ Qué no se comparte entre nodos
 Eliminar el índice de sesiones
 ==============================
 
-Si el índice ``fess_config.session`` se elimina mientras hay nodos en marcha, el siguiente guardado lo vuelve a crear sin el mapping correcto. Para eliminarlo, detenga todos los nodos, elimine el índice y arranque los nodos, que lo crean con la definición correcta.
+Si el índice ``fess_config.session`` se elimina mientras hay nodos en marcha, el siguiente guardado lo vuelve a crear sin el mapping correcto. Para eliminarlo, detenga todos los nodos, elimine el índice y arranque los nodos, que lo crean con la definición correcta. Todos los usuarios tienen que volver a iniciar sesión.

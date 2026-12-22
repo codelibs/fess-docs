@@ -77,7 +77,7 @@ Configuration Data Backup
    - ``fess_config.bulk`` - The same 19 indices plus runtime data such as crawling information,
      failure URLs, job logs, and the thumbnail queue (25 indices in total up to 15.8; 15.9 adds the
      ``tag_type`` index that holds user tags, for 26; 15.10 adds the ``session`` index, for 27 in the
-     ``fess_config`` alias, but the file holds no session record, see :ref:`The fess_config.session Index for Sessions <upgrade-1510-session-index>`)
+     ``fess_config`` alias; 15.11 creates it outside the alias, for 26; the file holds no session record, see :ref:`The fess_config.session Index for Sessions <upgrade-1510-session-index>`)
    - ``fess_user.bulk`` - Users, roles, and groups
    - ``system.properties`` - System settings, including general configuration
    - ``fess.json`` - Index settings (shard count, ``index.knn``, and so on)

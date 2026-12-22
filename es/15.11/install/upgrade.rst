@@ -78,7 +78,7 @@ Respaldo de Datos de Configuración
      información de rastreo, URL de fallo, registros de trabajos y la cola de miniaturas
      (25 índices en total hasta 15.8; 15.9 añade el índice ``tag_type``, que contiene las etiquetas de
      usuario, con lo que son 26; 15.10 añade el índice ``session``, con lo que son 27 en el alias
-     ``fess_config``, pero el archivo no contiene ningún registro de sesión, consulte :ref:`El índice fess_config.session para las sesiones <upgrade-1510-session-index>`)
+     ``fess_config``; 15.11 lo crea fuera del alias, con lo que son 26; el archivo no contiene ningún registro de sesión, consulte :ref:`El índice fess_config.session para las sesiones <upgrade-1510-session-index>`)
    - ``fess_user.bulk`` - Usuarios, roles y grupos
    - ``system.properties`` - Configuración del sistema, incluidos los ajustes generales
    - ``fess.json`` - Configuración del índice (número de shards, ``index.knn``, etc.)

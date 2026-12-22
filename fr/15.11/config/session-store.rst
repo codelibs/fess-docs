@@ -18,8 +18,8 @@ Définir la variable
 
 Définissez ``FESS_SESSION_STORE=opensearch`` sur chaque nœud comme suit, puis redémarrez |Fess|.
 
-- Paquet ZIP : exécutez ``export FESS_SESSION_STORE=opensearch`` dans le shell qui lance ``bin/fess``, ou ajoutez cette ligne à ``bin/fess.in.sh``. Sous Windows, si vous lancez ``bin\fess.bat``, ajoutez ``set FESS_SESSION_STORE=opensearch`` à ``bin\fess.in.bat``. Un service Windows enregistré avec ``service.bat`` ne reçoit pas ``FESS_SESSION_STORE`` depuis ``fess.in.bat`` ; définissez-la comme variable d'environnement système.
-- Paquet RPM/DEB : ajoutez ``FESS_SESSION_STORE=opensearch`` au fichier d'environnement, ``/etc/sysconfig/fess`` (RPM) ou ``/etc/default/fess`` (DEB). Si vous lancez |Fess| avec le script d'initialisation SysV (``/etc/init.d/fess``), écrivez ``export FESS_SESSION_STORE=opensearch``.
+- Paquet ZIP : exécutez ``export FESS_SESSION_STORE=opensearch`` dans le shell qui lance ``bin/fess``, ou ajoutez cette ligne à ``bin/fess.in.sh``. Sous Windows, si vous lancez ``bin\fess.bat``, ajoutez ``set FESS_SESSION_STORE=opensearch`` à ``bin\fess.in.bat``. Un service Windows enregistré avec ``service.bat`` ne reçoit pas ``FESS_SESSION_STORE`` depuis ``fess.in.bat`` ; définissez-la comme variable d'environnement système. Redémarrez ensuite le service, et aussi Windows si le service ne prend pas en compte la variable.
+- Paquet RPM/DEB : ajoutez ``FESS_SESSION_STORE=opensearch`` au fichier d'environnement, ``/etc/sysconfig/fess`` (RPM) ou ``/etc/default/fess`` (DEB).
 - Docker : ajoutez la variable à ``environment`` du service |Fess| dans ``compose.yaml``::
 
       services:
@@ -47,4 +47,4 @@ Ce qui n'est pas partagé entre les nœuds
 Supprimer l'index des sessions
 ==============================
 
-Si l'index ``fess_config.session`` est supprimé pendant que des nœuds fonctionnent, le prochain enregistrement le recrée sans le mapping voulu. Pour le supprimer, arrêtez tous les nœuds, supprimez l'index, puis démarrez les nœuds, qui le créent avec la bonne définition.
+Si l'index ``fess_config.session`` est supprimé pendant que des nœuds fonctionnent, le prochain enregistrement le recrée sans le mapping voulu. Pour le supprimer, arrêtez tous les nœuds, supprimez l'index, puis démarrez les nœuds, qui le créent avec la bonne définition. Tous les utilisateurs doivent se reconnecter.

@@ -18,8 +18,8 @@
 
 请在所有节点上按如下方式指定 ``FESS_SESSION_STORE=opensearch``，然后重新启动 |Fess| 。
 
-- ZIP版：在启动 ``bin/fess`` 的shell中执行 ``export FESS_SESSION_STORE=opensearch``，或将该行添加到 ``bin/fess.in.sh``。在Windows上启动 ``bin\fess.bat`` 时，请在 ``bin\fess.in.bat`` 中添加 ``set FESS_SESSION_STORE=opensearch``。用 ``service.bat`` 注册的Windows服务不会从 ``fess.in.bat`` 获得 ``FESS_SESSION_STORE``，请将其设置为系统环境变量。
-- RPM/DEB版：在环境配置文件（RPM为 ``/etc/sysconfig/fess``，DEB为 ``/etc/default/fess``）中添加 ``FESS_SESSION_STORE=opensearch``。如果使用SysV init脚本（``/etc/init.d/fess``）启动，请写为 ``export FESS_SESSION_STORE=opensearch``。
+- ZIP版：在启动 ``bin/fess`` 的shell中执行 ``export FESS_SESSION_STORE=opensearch``，或将该行添加到 ``bin/fess.in.sh``。在Windows上启动 ``bin\fess.bat`` 时，请在 ``bin\fess.in.bat`` 中添加 ``set FESS_SESSION_STORE=opensearch``。用 ``service.bat`` 注册的Windows服务不会从 ``fess.in.bat`` 获得 ``FESS_SESSION_STORE``，请将其设置为系统环境变量。设置后请重新启动服务；如果服务仍未读取到该变量，请同时重新启动Windows。
+- RPM/DEB版：在环境配置文件（RPM为 ``/etc/sysconfig/fess``，DEB为 ``/etc/default/fess``）中添加 ``FESS_SESSION_STORE=opensearch``。
 - Docker：在 ``compose.yaml`` 中 |Fess| 服务的 ``environment`` 里添加::
 
       services:
@@ -47,4 +47,4 @@
 删除会话索引时
 ==============
 
-在节点运行期间删除 ``fess_config.session`` 索引后，下一次保存会重新创建一个没有正确映射的索引。如需删除，请先停止所有节点，删除索引，然后启动节点，启动时会按正确的定义创建索引。
+在节点运行期间删除 ``fess_config.session`` 索引后，下一次保存会重新创建一个没有正确映射的索引。如需删除，请先停止所有节点，删除索引，然后启动节点，启动时会按正确的定义创建索引。所有用户都需要重新登录。

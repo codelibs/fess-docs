@@ -68,7 +68,7 @@
 
    - ``fess_basic_config.bulk`` - 配置索引（爬取设置、调度器、标签、关键词匹配、角色、Web/文件认证等 19 个索引）
    - ``fess_config.bulk`` - 除上述 19 个索引外，还包含爬取信息、失败 URL、作业日志、缩略图队列等运行时数据，共 25 个索引（15.8 及之前；15.9 增加了保存用户标签的
-     ``tag_type`` 索引，共 26 个；15.10 增加了 ``session`` 索引，``fess_config`` 别名下共 27 个，但文件中不含任何会话记录，请参阅 :ref:`用于会话的 fess_config.session 索引 <upgrade-1510-session-index>`）
+     ``tag_type`` 索引，共 26 个；15.10 增加了 ``session`` 索引，``fess_config`` 别名下共 27 个；15.11 在别名之外创建该索引，共 26 个；文件中不含任何会话记录，请参阅 :ref:`用于会话的 fess_config.session 索引 <upgrade-1510-session-index>`）
    - ``fess_user.bulk`` - 用户、角色、群组
    - ``system.properties`` - 包含通用设置的系统设置
    - ``fess.json`` - 索引设置（分片数、\ ``index.knn`` 等）

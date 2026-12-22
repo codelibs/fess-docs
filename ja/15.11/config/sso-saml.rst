@@ -392,7 +392,7 @@ Keycloakのアカウントは既定で複数のレルムロールを持つため
    IdP側にも、POSTバインディング用として ``/sso/logout`` のURLを登録してください。
    IdPがAssertion Consumer ServiceにPOSTしてくるLogoutResponseは認識されません。
 
-   IdP から開始するシングルログアウトで |Fess| のセッションが終了するのは、LogoutRequest がユーザーのブラウザを経由して届く場合（フロントチャネル）だけです。 |Fess| はそのブラウザのセッションを終了します。IdP が |Fess| に直接送る LogoutRequest（バックチャネル）は受け付けますが、どのセッションも終了しません。
+   IdP から開始するシングルログアウトで |Fess| のセッションが終了するのは、LogoutRequest がユーザーのブラウザを経由して届く場合（フロントチャネル）だけです。 |Fess| はそのブラウザのセッションを終了します。IdP が |Fess| に直接送る LogoutRequest（バックチャネル）では、どのセッションも終了しません。
 
 暗号化の設定
 ------------
