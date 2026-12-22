@@ -773,6 +773,13 @@ La mise à niveau de |Fess| ne met pas à jour un thème que vous avez installé
 - Il ne gère pas une session dont le mot de passe doit être changé : après la fermeture de l'étape du nouveau mot de passe ou le rechargement de la page, les recherches échouent alors que la page semble toujours connectée (:ref:`upgrade-1511-password-change`).
 - Lorsque le défi anti-bot est activé, la première recherche depuis la page d'accueil se termine par une erreur (:doc:`../config/bot-challenge`).
 
+.. _upgrade-1511-theme-yml:
+
+``theme.yml`` accepte une seule valeur par champ
+------------------------------------------------
+
+Un thème dont le ``theme.yml`` donne une liste ou un mappage à un champ tel que ``author``, ou réutilise une liste ou un mappage au moyen d'un alias YAML, n'est plus chargé. ``fess.log`` affiche ``Skipping malformed theme``, et le thème ``bootstrap`` est utilisé si le thème ignoré était le thème par défaut. Une archive ZIP dont le ``theme.yml`` est de cette forme n'est pas installée dans l'écran « Thème ». Remplacez la valeur du champ par une valeur unique. Seul ``supportedLocales`` est une liste.
+
 .. _upgrade-1511-plugin-catalog:
 
 Un catalogue de plugins ne peut pas désigner des fichiers locaux
@@ -855,7 +862,7 @@ Un ``fess_config.properties`` repris de la 15.10 (copié lors de la procédure Z
 - ``api.summary.rate.limit.per.user.per.minute``, ``api.summary.stream.keepalive.interval.ms``
 - ``api.suggest.max.languages``, ``api.suggest.max.terms``
 - ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (voir :doc:`../config/bot-challenge`)
-- ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.log.enabled``, ``rag.summary.max.tokens`` (voir :ref:`rag-summary`)
+- ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.log.enabled``, ``rag.summary.max.tokens``, ``rag.summary.rate.limit.notice.enabled`` (voir :ref:`rag-summary`)
 - ``theme.api.login.rate.limit.idle.window.seconds``, ``theme.api.login.rate.limit.sweep.interval.seconds``
 
 La 15.11 utilise pour chacune la valeur qu'elle livre et écrit un avertissement dans ``fess.log`` à la première lecture de la clé, une fois par clé. Rien n'est cassé ; pour faire cesser les avertissements, ajoutez les clés du fichier de la 15.11.
@@ -870,6 +877,15 @@ Résumé IA (expérimental)
 Le résumé IA est une nouvelle fonctionnalité expérimentale de la 15.11, désactivée par défaut. ``POST /api/v2/search/summary`` renvoie un court résumé des premiers résultats d'une recherche. Seul un thème qui le prend en charge peut afficher le résumé : le thème ``bootstrap`` fourni ne le prend pas en charge, le thème ``helpdesk`` du dépôt `fess-themes <https://github.com/codelibs/fess-themes>`__ (15.11.6 ou ultérieur) oui. Il nécessite ``rag.summary.enabled=true`` et un plugin LLM (``rag.llm.name``), mais pas ``rag.chat.enabled``. Tant qu'il est désactivé, le point de terminaison répond ``400`` ``invalid_request`` et ``features.ai_summary_enabled`` de ``GET /api/v2/ui/config`` vaut ``false``. Tant qu'il est activé, un avertissement est écrit dans ``fess.log`` au démarrage. Voir :ref:`rag-summary` et :doc:`../api/api-summary`.
 
 Le résumé IA est une fonctionnalité distincte du mode de recherche IA (le chat) : ses appels au LLM utilisent les paramètres du type de prompt ``searchsummary`` du plugin LLM (``rag.llm.<name>.searchsummary.*``), et non le type de prompt ``summary`` du chat ; utilisez donc les plugins LLM de la version 15.11, qui lui donnent ses valeurs par défaut. ``rag.chat.permissions`` et ``rag.chat.labels`` ne s'y appliquent pas. Son utilisation est enregistrée sauf si ``rag.summary.log.enabled=false``, et s'affiche dans l'onglet « Résumé IA » de l'écran du journal de recherche.
+
+Lorsque le résumé IA est limité en débit, par le LLM ou par ``api.summary.rate.limit.per.user.per.minute``, ``features.ai_summary_rate_limit_notice`` de ``GET /api/v2/ui/config`` demande au thème d'indiquer que le résumé est indisponible au lieu de simplement le masquer. Le thème ``helpdesk`` le fait. Définissez ``rag.summary.rate.limit.notice.enabled=false`` pour que le résumé reste masqué. Voir :doc:`../api/api-uiconfig`.
+
+.. _upgrade-1511-deny-labels:
+
+``(deny)`` masque les étiquettes et les tags
+--------------------------------------------
+
+Jusqu'à la 15.10, la liste des étiquettes et les tags utilisateur ignoraient les entrées ``(deny)`` de leurs permissions. En 15.11, un utilisateur, un groupe ou un rôle refusé n'obtient plus l'étiquette, ni un tag qui appartient à un autre utilisateur (le propriétaire le voit toujours). Refuser le rôle de partage (``{role}guest`` par défaut) masque un tag à tous, sauf à son propriétaire. Tant que les groupes d'un utilisateur de l'annuaire ne sont pas résolus, une étiquette ou un tag qui comporte une entrée ``(deny)`` n'est pas affiché. Supprimez l'entrée ``(deny)`` des permissions de l'étiquette ou du tag s'il doit rester affiché.
 
 .. _upgrade-1511-chat-errors:
 

@@ -26,6 +26,10 @@ Um die Benutzer-Konfigurationsseite zu öffnen, klicken Sie auf die Schaltfläch
 
 |image1|
 
+.. note::
+
+   Solange die LDAP-Verwaltungsfunktion aktiviert ist (``ldap.admin.enabled=true``, siehe :doc:`../config/ldap-integration`), ist das Formular in die Registerkarten „Allgemein“ (der Benutzername, das Passwort, der Nachname, der Vorname und die E-Mail-Adresse), „Attribute“ (weitere Attribute des LDAP-Eintrags, etwa die Mitarbeiternummer und die Telefonnummer) und „Rollen und Gruppen“ (die Rollen und die Gruppen des Benutzers) unterteilt. Ohne sie hat das Formular keine Registerkarten.
+
 Konfigurationsparameter
 -----------------------
 

@@ -2487,6 +2487,9 @@ Web
   * - rag.summary.circuit.breaker.seconds
     - LLM 受到速率限制、不可用、认证失败、无法连接或缺少模型之后，AI 摘要不调用 LLM 的秒数（0 以下表示禁用）。
     - ``60``
+  * - rag.summary.rate.limit.notice.enabled
+    - 当 AI 摘要受到速率限制（由 LLM 限制，或由 api.summary.rate.limit.per.user.per.minute 限制）时，主题是否向用户提示摘要不可用，而不是仅仅隐藏摘要。
+    - ``true``
   * - rag.summary.cache.max.entries
     - 缓存的 AI 摘要的最大数量；超过时从最久未使用的开始删除（0 以下表示禁用缓存）。
     - ``1000``

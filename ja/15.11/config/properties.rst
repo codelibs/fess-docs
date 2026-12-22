@@ -2487,6 +2487,9 @@ Web
   * - rag.summary.circuit.breaker.seconds
     - LLMがレート制限中、利用不可、認証エラー、接続不可、またはモデルがない状態だったあと、AI要約がLLMを呼び出さない秒数（0以下の場合は無効）。
     - ``60``
+  * - rag.summary.rate.limit.notice.enabled
+    - AI要約がレート制限された（LLM によるもの、または api.summary.rate.limit.per.user.per.minute によるもの）とき、要約を隠すだけでなく、利用できないことをテーマがユーザーに表示するかどうか。
+    - ``true``
   * - rag.summary.cache.max.entries
     - キャッシュするAI要約の最大件数。超えると、最も長く使われていないものから削除されます（0以下の場合はキャッシュを無効にします）。
     - ``1000``

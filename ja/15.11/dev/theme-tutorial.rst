@@ -298,6 +298,11 @@ LDAP のユーザーは、応答に ``password_change_required`` が付くだけ
 
 検索結果をまとめる設定のとき、ヒットは ``collapsed_docs_count`` （まとめた件数）と ``collapsed_docs_group`` （まとまりを表す値）を持ちます。 ``collapsed_docs_group`` の値を ``collapse_group`` パラメーターに指定して検索すると、そのまとまりのドキュメントが一覧になります。何でまとめているかは ``features.collapse_type`` でわかります（ :doc:`../api/api-uiconfig` を参照）。
 
+アナリティクス
+--------------
+
+「全般」ページで Google Analytics 4 または Google Tag Manager の ID を設定している間、 |Fess| はテーマのエントリファイルに ``js/analytics.js`` を追加します。テーマが検索のあとに ``document`` で ``fess:search:after`` を発行すると（ ``detail`` に検索の応答を渡します）、 ``search`` イベントを送信し、 ``go/`` の結果リンクがクリックされると ``select_content`` イベントを送信します（ :doc:`../admin/general-guide` を参照）。 ``fess:search:after`` を発行し、結果を ``go/`` 経由でリンクするテーマは、独自の計測コードを書く必要がありません。2 つの ID がどちらも空の間は、何も送信されません。
+
 エラーページ
 ------------
 
@@ -324,5 +329,9 @@ LDAP のユーザーは、応答に ``password_change_required`` が付くだけ
      - チャット機能を持つテーマは、 ``503`` もエラーとして扱います（ :doc:`../api/api-chat` を参照）。
    * - 長すぎる ``collapse_group`` と ``track_total_hits`` は ``400 invalid_request`` になります。
      - 応答で受け取った値をそのまま送るテーマは、対応は不要です。
+   * - Google Analytics 4 と Google Tag Manager のイベントが追加されました（ID を設定しない間は何も送信されません）。
+     - イベントが必要なら、検索のあとに ``fess:search:after`` を発行し、結果を ``go/`` 経由でリンクします（ `アナリティクス`_ を参照）。
+   * - ``author`` のように 1 つの値だけを持つ項目にリストやマッピングを指定した ``theme.yml`` は、読み込まれなくなりました。
+     - その項目を 1 つの値にします（ :doc:`../install/upgrade` を参照）。
 
 AI要約（ :doc:`../api/api-summary` を参照）は、15.11 で追加された任意の機能です。対応しなくても、テーマは動作します。アップグレード全体の手順と変更点は :doc:`../install/upgrade` を参照してください。

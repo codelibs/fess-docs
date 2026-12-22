@@ -298,6 +298,11 @@ Resultados contraídos
 
 Cuando los resultados de búsqueda se contraen, un resultado tiene ``collapsed_docs_count`` (el número de documentos que representa) y ``collapsed_docs_group`` (el valor que identifica el grupo). Una búsqueda con el valor de ``collapsed_docs_group`` en el parámetro ``collapse_group`` enumera los documentos del grupo. ``features.collapse_type`` indica según qué criterio se contraen (consulte :doc:`../api/api-uiconfig`).
 
+Analítica
+---------
+
+Mientras haya un ID de Google Analytics 4 o de Google Tag Manager configurado en la página "General" (consulte :doc:`../admin/general-guide`), |Fess| añade ``js/analytics.js`` al HTML de entrada del tema. Envía el evento ``search`` cuando el tema emite ``fess:search:after`` en ``document`` después de una búsqueda, con la respuesta de la búsqueda como ``detail``, y el evento ``select_content`` cuando se hace clic en un enlace de resultado ``go/``. Un tema que emite ``fess:search:after`` y enlaza sus resultados mediante ``go/`` no necesita código de analítica propio. No se envía nada mientras ambos ID estén vacíos.
+
 Páginas de error
 ----------------
 
@@ -324,5 +329,9 @@ En 15.11, la API que utilizan los temas cambió como sigue. Para un tema creado 
      - Un tema con función de chat trata también ``503`` como error (consulte :doc:`../api/api-chat`).
    * - Un ``collapse_group`` o ``track_total_hits`` demasiado largo recibe ``400 invalid_request``.
      - Nada que hacer si el tema envía los valores que recibió en las respuestas.
+   * - Se añadieron los eventos para Google Analytics 4 y Google Tag Manager (no se envía nada mientras no haya ningún ID configurado).
+     - Emita ``fess:search:after`` después de una búsqueda y enlace los resultados mediante ``go/`` (consulte `Analítica`_), si desea los eventos.
+   * - Un ``theme.yml`` que da una lista o un mapeo a un campo que contiene un solo valor, como ``author``, ya no se carga.
+     - Dé a ese campo un único valor (consulte :doc:`../install/upgrade`).
 
 El resumen con IA (consulte :doc:`../api/api-summary`) es una función opcional añadida en 15.11. Un tema funciona sin ella. Para el procedimiento completo de actualización y todos los cambios, consulte :doc:`../install/upgrade`.

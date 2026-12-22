@@ -26,6 +26,10 @@ Para abrir la página de configuración de usuario, haga clic en el botón "Crea
 
 |image1|
 
+.. note::
+
+   Mientras la administración LDAP está habilitada (``ldap.admin.enabled=true``, consulte :doc:`../config/ldap-integration`), el formulario se divide en las pestañas "Básico" (el nombre de usuario, la contraseña, el apellido, el nombre de pila y la dirección de correo electrónico), "Atributos" (otros atributos de la entrada LDAP, como el número de empleado y el número de teléfono) y "Roles y grupos" (los roles y los grupos del usuario). Sin ella, el formulario no tiene pestañas.
+
 Parámetros de configuración
 ----------------------------
 

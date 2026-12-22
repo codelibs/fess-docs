@@ -650,6 +650,13 @@ ZIP、RPM、DEB の配布物にはプラグインの JAR が含まれないた�
 - パスワードの変更が必要なセッションに対応していません。新しいパスワードの入力画面を閉じるかページを再読み込みすると、ログインしているように見えたまま検索が失敗します（ :ref:`upgrade-1511-password-change` を参照）。
 - ボットチャレンジを有効にしている場合、ホーム画面からの最初の検索がエラーになります（ :doc:`../config/bot-challenge` を参照）。
 
+.. _upgrade-1511-theme-yml:
+
+``theme.yml`` は 1 つの項目に 1 つの値だけ
+------------------------------------------
+
+``theme.yml`` の ``author`` などの項目にリストやマッピングを指定しているテーマ、または YAML のエイリアスでリストやマッピングを再利用しているテーマは、読み込まれなくなります。 ``fess.log`` に ``Skipping malformed theme`` と出力され、読み込まれなかったテーマが既定のテーマだった場合は ``bootstrap`` が使われます。そのような ``theme.yml`` を含む ZIP ファイルは、「テーマ」画面でインストールされません。項目を 1 つの値に直してください。リストにできるのは ``supportedLocales`` だけです。
+
 .. _upgrade-1511-plugin-catalog:
 
 プラグインのカタログにローカルのファイルは指定できない
@@ -732,7 +739,7 @@ classic API プラグインが login.required に従う
 - ``api.summary.rate.limit.per.user.per.minute`` 、 ``api.summary.stream.keepalive.interval.ms``
 - ``api.suggest.max.languages`` 、 ``api.suggest.max.terms``
 - ``bot.challenge.enabled`` 、 ``bot.challenge.exempt.ips`` 、 ``bot.challenge.exempt.user.agents`` 、 ``bot.challenge.paths`` 、 ``bot.challenge.pow.difficulty.bits`` 、 ``bot.challenge.secret`` 、 ``bot.challenge.ttl.seconds`` （ :doc:`../config/bot-challenge` を参照）
-- ``rag.summary.cache.max.entries`` 、 ``rag.summary.cache.ttl.seconds`` 、 ``rag.summary.circuit.breaker.seconds`` 、 ``rag.summary.context.max.chars`` 、 ``rag.summary.context.max.documents`` 、 ``rag.summary.enabled`` 、 ``rag.summary.log.enabled`` 、 ``rag.summary.max.tokens`` （ :ref:`rag-summary` を参照）
+- ``rag.summary.cache.max.entries`` 、 ``rag.summary.cache.ttl.seconds`` 、 ``rag.summary.circuit.breaker.seconds`` 、 ``rag.summary.context.max.chars`` 、 ``rag.summary.context.max.documents`` 、 ``rag.summary.enabled`` 、 ``rag.summary.log.enabled`` 、 ``rag.summary.max.tokens`` 、 ``rag.summary.rate.limit.notice.enabled`` （ :ref:`rag-summary` を参照）
 - ``theme.api.login.rate.limit.idle.window.seconds`` 、 ``theme.api.login.rate.limit.sweep.interval.seconds``
 
 15.11 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、 ``fess.log`` へ警告を出力します。動作に問題はありません。警告を止めるには、15.11 のファイルからキーを追加してください。
@@ -747,6 +754,15 @@ AI要約（Experimental）
 AI要約は 15.11 の新しい Experimental の機能で、既定では無効です。 ``POST /api/v2/search/summary`` が検索の上位ヒットの短い要約を返します。要約を画面に表示できるのは、それに対応したテーマだけです。同梱の ``bootstrap`` テーマは対応しておらず、 `fess-themes <https://github.com/codelibs/fess-themes>`__ リポジトリの ``helpdesk`` テーマ（15.11.6 以降）は対応しています。利用するには ``rag.summary.enabled=true`` と LLM プラグイン（ ``rag.llm.name`` ）が必要です。 ``rag.chat.enabled`` は不要です。無効の間、このエンドポイントは ``400`` の ``invalid_request`` を返し、 ``GET /api/v2/ui/config`` の ``features.ai_summary_enabled`` は ``false`` になります。有効にすると、起動時に ``fess.log`` へ警告を出力します。詳細は :ref:`rag-summary` と :doc:`../api/api-summary` を参照してください。
 
 AI要約は AI検索モード（チャット）とは別の機能です。LLM の呼び出しには LLM プラグインの ``searchsummary`` プロンプトタイプの設定（ ``rag.llm.<name>.searchsummary.*`` ）が使われ、チャットの ``summary`` プロンプトタイプは使われません。そのため、 ``searchsummary`` の既定値を持つ 15.11 の LLM プラグインを使ってください。 ``rag.chat.permissions`` と ``rag.chat.labels`` は適用されません。利用状況は ``rag.summary.log.enabled=false`` にしない限り記録され、検索ログ画面の「AI要約」タブに表示されます。
+
+AI要約がレート制限された場合（LLM によるもの、または ``api.summary.rate.limit.per.user.per.minute`` によるもの）、 ``GET /api/v2/ui/config`` の ``features.ai_summary_rate_limit_notice`` は、テーマに対して、要約を隠すだけでなく、要約が利用できないことを表示するよう求めます。 ``helpdesk`` テーマは表示します。表示せず隠したままにするには ``rag.summary.rate.limit.notice.enabled=false`` にしてください。 :doc:`../api/api-uiconfig` を参照してください。
+
+.. _upgrade-1511-deny-labels:
+
+``(deny)`` でラベルとタグが非表示になる
+---------------------------------------
+
+15.10 までは、ラベルの一覧とユーザータグは、権限の ``(deny)`` を無視していました。15.11 では、拒否されたユーザー、グループ、ロールにはそのラベルが表示されず、ほかのユーザーが所有するタグも表示されません（所有者には表示されます）。共有のロール（既定では ``{role}guest`` ）を拒否すると、タグは所有者以外の全員に表示されなくなります。ディレクトリのユーザーのグループが解決されない間は、 ``(deny)`` を 1 つでも含むラベルとタグは表示されません。表示したいラベルやタグは、権限から ``(deny)`` の指定を外してください。
 
 .. _upgrade-1511-chat-errors:
 

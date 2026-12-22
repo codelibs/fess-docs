@@ -2487,6 +2487,9 @@ Web
   * - rag.summary.circuit.breaker.seconds
     - Sekunden, für die die KI-Zusammenfassung das LLM nicht aufruft, nachdem es ein Rate-Limit gemeldet hatte, nicht verfügbar, nicht autorisiert oder nicht erreichbar war oder das Modell nicht hatte (0 oder kleiner deaktiviert).
     - ``60``
+  * - rag.summary.rate.limit.notice.enabled
+    - Gibt an, ob ein Theme dem Benutzer mitteilt, dass die KI-Zusammenfassung nicht verfügbar ist, wenn sie durch ein Rate-Limit begrenzt wurde (das des LLM oder api.summary.rate.limit.per.user.per.minute), statt sie nur auszublenden.
+    - ``true``
   * - rag.summary.cache.max.entries
     - Maximale Anzahl zwischengespeicherter KI-Zusammenfassungen; darüber hinaus werden die am längsten nicht verwendeten entfernt (0 oder kleiner deaktiviert den Cache).
     - ``1000``

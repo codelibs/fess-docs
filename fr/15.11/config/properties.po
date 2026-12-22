@@ -2118,6 +2118,9 @@ msgstr "Nombre maximal de caractères de chaque résultat transmis au LLM pour l
 msgid "Seconds the AI summary skips the LLM after it was rate limited, unavailable, unauthorized, unreachable or without the model (0 or less disables)."
 msgstr "Nombre de secondes pendant lesquelles le résumé IA n'appelle pas le LLM après que celui-ci a limité le débit, a été indisponible, a refusé les identifiants ou a été injoignable, ou n'avait pas le modèle (0 ou moins désactive)."
 
+msgid "Whether a theme tells the user that the AI summary is unavailable when it was rate limited (by the LLM or by api.summary.rate.limit.per.user.per.minute), instead of only hiding it."
+msgstr "Indique si un thème signale à l'utilisateur que le résumé IA est indisponible lorsqu'il a été limité en débit (par le LLM ou par api.summary.rate.limit.per.user.per.minute), au lieu de simplement le masquer."
+
 msgid "Maximum cached AI summaries; least recently used are evicted above it (0 or less disables the cache)."
 msgstr "Nombre maximal de résumés IA en cache ; au-delà, les moins récemment utilisés sont évincés (0 ou moins désactive le cache)."
 

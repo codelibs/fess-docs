@@ -2487,6 +2487,9 @@ Web
   * - rag.summary.circuit.breaker.seconds
     - Seconds the AI summary skips the LLM after it was rate limited, unavailable, unauthorized, unreachable or without the model (0 or less disables).
     - ``60``
+  * - rag.summary.rate.limit.notice.enabled
+    - Whether a theme tells the user that the AI summary is unavailable when it was rate limited (by the LLM or by api.summary.rate.limit.per.user.per.minute), instead of only hiding it.
+    - ``true``
   * - rag.summary.cache.max.entries
     - Maximum cached AI summaries; least recently used are evicted above it (0 or less disables the cache).
     - ``1000``

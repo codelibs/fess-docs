@@ -630,6 +630,9 @@ Die folgenden Einstellungen werden in ``fess_config.properties`` vorgenommen.
    * - ``rag.summary.circuit.breaker.seconds``
      - Sekunden, für die das LLM nicht aufgerufen wird, nachdem es mit ``rate_limit``, ``service_unavailable``, ``auth_error`` oder ``model_not_found`` geantwortet hat oder nachdem ``connection_error`` oder ``timeout`` auftrat, bevor Text der Antwort angekommen war. In dieser Zeit erhält eine Anfrage, die nicht im Cache ist, sofort das Ereignis ``error``. Bei ``0`` oder kleiner ist der Circuit Breaker deaktiviert.
      - ``60``
+   * - ``rag.summary.rate.limit.notice.enabled``
+     - Lässt ein Theme mitteilen, dass die Zusammenfassung nicht verfügbar ist, wenn sie durch ein Rate-Limit begrenzt wird (das des LLM oder ``api.summary.rate.limit.per.user.per.minute``), statt sie nur auszublenden. Es wird als ``features.ai_summary_rate_limit_notice`` von ``GET /api/v2/ui/config`` gemeldet.
+     - ``true``
    * - ``rag.summary.cache.max.entries``
      - Maximale Anzahl zwischengespeicherter Zusammenfassungen pro |Fess|-Knoten. Darüber hinaus werden die am längsten nicht verwendeten Einträge entfernt. Bei ``0`` oder kleiner ist der Cache deaktiviert.
      - ``1000``

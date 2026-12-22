@@ -2487,6 +2487,9 @@ Web
   * - rag.summary.circuit.breaker.seconds
     - Nombre de secondes pendant lesquelles le résumé IA n'appelle pas le LLM après que celui-ci a limité le débit, a été indisponible, a refusé les identifiants ou a été injoignable, ou n'avait pas le modèle (0 ou moins désactive).
     - ``60``
+  * - rag.summary.rate.limit.notice.enabled
+    - Indique si un thème signale à l'utilisateur que le résumé IA est indisponible lorsqu'il a été limité en débit (par le LLM ou par api.summary.rate.limit.per.user.per.minute), au lieu de simplement le masquer.
+    - ``true``
   * - rag.summary.cache.max.entries
     - Nombre maximal de résumés IA en cache ; au-delà, les moins récemment utilisés sont évincés (0 ou moins désactive le cache).
     - ``1000``

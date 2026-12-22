@@ -298,6 +298,11 @@ Résultats regroupés
 
 Lorsque les résultats de recherche sont regroupés, un résultat possède ``collapsed_docs_count`` (le nombre de documents qu'il représente) et ``collapsed_docs_group`` (la valeur qui identifie le groupe). Une recherche avec la valeur de ``collapsed_docs_group`` dans le paramètre ``collapse_group`` liste les documents du groupe. ``features.collapse_type`` indique le critère de regroupement (voir :doc:`../api/api-uiconfig`).
 
+Analytics
+---------
+
+Tant qu'un ID de mesure Google Analytics 4 ou un ID de conteneur Google Tag Manager est défini dans la page « Général » (voir :doc:`../admin/general-guide`), |Fess| ajoute ``js/analytics.js`` au fichier d'entrée du thème. Il envoie l'événement ``search`` lorsque le thème déclenche ``fess:search:after`` sur ``document`` après une recherche, avec la réponse de la recherche comme ``detail``, et l'événement ``select_content`` lorsqu'un lien de résultat ``go/`` est cliqué. Un thème qui déclenche ``fess:search:after`` et dont les liens de résultat passent par ``go/`` n'a besoin d'aucun code d'analyse propre. Rien n'est envoyé tant que les deux ID sont vides.
+
 Pages d'erreur
 --------------
 
@@ -324,5 +329,9 @@ En 15.11, l'API utilisée par les thèmes a changé comme suit. Pour un thème c
      - Un thème avec une fonction de chat traite aussi ``503`` comme une erreur (voir :doc:`../api/api-chat`).
    * - Un ``collapse_group`` ou un ``track_total_hits`` trop long reçoit ``400 invalid_request``.
      - Rien à faire pour un thème qui envoie les valeurs reçues dans les réponses.
+   * - Les événements pour Google Analytics 4 et Google Tag Manager ont été ajoutés (rien n'est envoyé tant qu'aucun ID n'est défini).
+     - Déclenchez ``fess:search:after`` après une recherche et faites passer les liens de résultat par ``go/`` (voir `Analytics`_), si vous voulez ces événements.
+   * - Un ``theme.yml`` qui donne une liste ou un mappage à un champ qui ne contient qu'une valeur, comme ``author``, n'est plus chargé.
+     - Donnez à un tel champ une valeur unique (voir :doc:`../install/upgrade`).
 
 Le résumé IA (voir :doc:`../api/api-summary`) est une fonction facultative ajoutée en 15.11. Un thème fonctionne sans elle. Pour la procédure de mise à niveau complète et tous les changements, voir :doc:`../install/upgrade`.
