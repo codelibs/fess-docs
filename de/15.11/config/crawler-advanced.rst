@@ -284,6 +284,12 @@ robots.txt-Konfiguration
    * - ``crawler.ignore.content.exception``
      - Inhaltsausnahmen ignorieren
      - ``true``
+   * - ``crawler.ignore.zip.bomb.exception``
+     - Ein als Zip-Bombe vermutetes Dokument ohne Inhalt indexieren
+     - ``true``
+   * - ``crawler.ignore.max.content.length.exception``
+     - Eine Datei oder Seite über der maximalen Größe ohne Inhalt indexieren
+     - ``true``
 
 Konfigurationsbeispiel
 ----------------------
@@ -300,8 +306,9 @@ Konfigurationsbeispiel
     crawler.ignore.content.exception=true
 
 .. note::
-   Ein Dokument, das der Tika-Extraktor als vermutete Zip-Bombe ablehnt, wird auch bei ``true`` als Fehler-URL aufgezeichnet und nicht indiziert.
-   Andere Extraktionsfehler werden mit dem Standardwert weiterhin ignoriert.
+   Ein Dokument, das der Tika-Extraktor für eine Zip-Bombe hält, wird ohne Inhalt indexiert, und eine Warnung wird in das Crawler-Log geschrieben. Mit ``crawler.ignore.zip.bomb.exception=false`` oder ``crawler.ignore.content.exception=false`` wird es als Fehler-URL aufgezeichnet und nicht indiziert. Der Extraktor hält ein Dokument für eine Zip-Bombe, wenn sein Text länger als ``crawler.document.tika.max.uncompression.size`` (Standard: ``10000000``) Zeichen und zugleich länger als das ``crawler.document.tika.max.compression.ratio``-Fache (Standard: ``2``) der Dateigröße in Byte ist.
+
+   Eine Datei oder Seite über der maximalen Größe wird ebenfalls ohne Inhalt indexiert. Mit ``crawler.ignore.max.content.length.exception=false`` wird sie als Fehler-URL aufgezeichnet und nicht indiziert (siehe :doc:`crawler-basic`).
 
 .. warning::
    Die Einstellung ``crawler.ignore.robots.txt=true`` kann gegen Nutzungsbedingungen von Websites verstoßen. Seien Sie vorsichtig beim Crawling externer Sites.
@@ -950,14 +957,17 @@ Optimierung der Speichernutzung
 
 ::
 
-    crawler.document.cache.max.size=1048576  # 1 MB
+    # 1 MB
+    crawler.document.cache.max.size=1048576
 
-**3. Große Dateien ausschließen**
+**3. Inhalt großer Dateien auslassen**
 
 ::
 
     # Zu „Konfigurationsparametern“ der Crawl-Konfiguration hinzufügen
-    client.maxContentLength=10485760  # 10 MB
+    client.maxContentLength=10485760
+
+Eine größere Datei wird ohne ihren Inhalt unter ihrem Namen indexiert (siehe :doc:`crawler-basic`).
 
 Details siehe :doc:`setup-memory`.
 
@@ -1154,7 +1164,7 @@ Fügen Sie Folgendes zu „Konfigurationsparameter“ in den Datei-Crawl-Einstel
      - AWS-Region
      - ``us-east-1``
    * - ``client.maxContentLength``
-     - Maximale Größe (Bytes) der abzurufenden Objekte; größere Objekte werden übersprungen
+     - Maximale Größe (Bytes) der abzurufenden Objekte; ein größeres Objekt wird ohne Inhalt indexiert (siehe ``crawler.ignore.max.content.length.exception``)
      - (unbegrenzt)
    * - ``client.maxCachedContentSize``
      - Maximale Größe (Bytes), die im Arbeitsspeicher gecacht wird; größere Inhalte werden in einer temporären Datei gespeichert
@@ -1201,7 +1211,7 @@ Fügen Sie Folgendes zu „Konfigurationsparameter“ in den Datei-Crawl-Einstel
      - Benutzerdefinierter Endpunkt
      - (Optional)
    * - ``client.maxContentLength``
-     - Maximale Größe (Bytes) der abzurufenden Objekte; größere Objekte werden übersprungen
+     - Maximale Größe (Bytes) der abzurufenden Objekte; ein größeres Objekt wird ohne Inhalt indexiert (siehe ``crawler.ignore.max.content.length.exception``)
      - (unbegrenzt)
    * - ``client.maxCachedContentSize``
      - Maximale Größe (Bytes), die im Arbeitsspeicher gecacht wird; größere Inhalte werden in einer temporären Datei gespeichert

@@ -122,13 +122,10 @@ OCR の有効化
 サイズを超えた PDF も索引に登録され、ファイル名などで検索できます。テキストを持たないスキャン PDF の本文は空になります。
 テキストを持つ PDF のテキスト抽出は変わりません。OCR をスキップしたことは ``fess-crawler.log`` に出力されます。
 
-:doc:`インデックスするファイルサイズの上限 <crawler-basic>`\ （デフォルトは 10MB）を超える PDF は、このプロパティに関係なく索引に登録されません。
-10MB を超える PDF を登録するには、``crawler/contentlength.xml`` で上限を引き上げます。たとえば PDF の上限を 50MB にするには、次の定義を追加します::
+:doc:`インデックスするファイルサイズの上限 <crawler-basic>`\ （デフォルトは 10MB）を超える PDF は、このプロパティに関係なく本文なしで索引に登録され、OCR は実行されません（ ``crawler.ignore.max.content.length.exception=false`` の場合は索引に登録されません）。
+10MB を超える PDF に OCR を実行するには、``fess_config.properties`` で上限を引き上げます。たとえば PDF の上限を 50MB にするには、次のように指定します::
 
-    <postConstruct name="addMaxLength">
-        <arg>"application/pdf"</arg>
-        <arg>52428800</arg><!-- 50M -->
-    </postConstruct>
+    crawler.document.max.content.length.mimetypes=application/pdf=52428800
 
 - 判定に使うのはファイルサイズだけで、ページ数は考慮しません。上限を超える複数ページのスキャン PDF も OCR の対象外になります。上限以下の PDF は、ページの寸法が大きくても OCR の対象です。
 - クロール設定で ``config.tika.tesseract.config`` を指定している場合にも適用されます。

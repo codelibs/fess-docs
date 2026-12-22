@@ -54,8 +54,8 @@ msgstr "BCrypt-Kostenfaktor (Log-Runden). 10 entspricht dem Standardwert von Spr
 msgid "Lazy re-hashing on successful login for legacy hashes."
 msgstr "Verzögertes erneutes Hashing bei erfolgreicher Anmeldung für Legacy-Hashes."
 
-msgid "NOTE: app.digest.algorithm is kept for LEGACY password verification only (pre-upgrade hashes that have no {id} prefix). Do not use for new passwords. Regex pattern for properties to encrypt."
-msgstr "HINWEIS: app.digest.algorithm bleibt nur für die Überprüfung von LEGACY-Passwörtern erhalten (Hashes von vor dem Upgrade, die kein {id}-Präfix haben). Nicht für neue Passwörter verwenden. Regex-Muster für zu verschlüsselnde Eigenschaften."
+msgid "NOTE: app.digest.algorithm is kept for LEGACY password verification only (pre-upgrade hashes that have no {id} prefix). Do not use for new passwords. Regex pattern for properties to encrypt. (?i) makes the match ignore letter case."
+msgstr "HINWEIS: app.digest.algorithm bleibt nur für die Überprüfung von LEGACY-Passwörtern erhalten (Hashes von vor dem Upgrade, die kein {id}-Präfix haben). Nicht für neue Passwörter verwenden. Regex-Muster für zu verschlüsselnde Eigenschaften. Mit (?i) wird beim Abgleich die Groß-/Kleinschreibung ignoriert."
 
 msgid "Regex pattern for sensitive values to mask in debug logs (case-insensitive match against property/env keys)."
 msgstr "Regex-Muster für sensible Werte, die in Debug-Protokollen maskiert werden (Abgleich ohne Beachtung der Groß-/Kleinschreibung mit den Schlüsseln von Eigenschaften/Umgebungsvariablen)."
@@ -246,6 +246,9 @@ msgstr "Kommagetrennte Liste vertrauenswürdiger Proxy-IPs. Vertrauen Sie X-Forw
 msgid "Number of requests between cleanup operations to prevent memory leaks."
 msgstr "Anzahl der Anfragen zwischen Bereinigungsvorgängen zur Vermeidung von Speicherlecks."
 
+msgid "IPv6 addresses with this many leading bits in common count as one client in the rate limits (1-128, 128 counts each address)."
+msgstr "IPv6-Adressen, bei denen so viele führende Bits übereinstimmen, gelten bei den Rate-Limits als ein Client (1-128; bei 128 wird jede Adresse einzeln gezählt)."
+
 msgid "Bot Challenge"
 msgstr "Bot-Challenge"
 
@@ -309,6 +312,15 @@ msgstr "Anzahl der Threads für das HTTP-Crawling."
 msgid "Serializer type for crawler data (e.g., kryo)."
 msgstr "Serializer-Typ für Crawler-Daten (z. B. kryo)."
 
+msgid "Maximum size in bytes of the data that a web or file crawl keeps for a document until it is indexed. A document over it is not indexed. Blank means 37000000, 0 or less means no limit. Keep it at least as large as crawler.document.tika.max.text.bytes; a value over 37500000 also needs a larger -Dopensearch.xcontent.string.length.max for OpenSearch and the crawler."
+msgstr "Maximale Größe in Byte der Daten, die ein Web- oder Datei-Crawl für ein Dokument bis zur Indexierung aufbewahrt. Ein größeres Dokument wird nicht indexiert. Leer bedeutet 37000000, 0 oder weniger bedeutet unbegrenzt. Der Wert sollte mindestens so groß wie crawler.document.tika.max.text.bytes sein; ein Wert über 37500000 erfordert außerdem ein größeres -Dopensearch.xcontent.string.length.max für OpenSearch und den Crawler."
+
+msgid "Maximum size in bytes of a file or page that the crawler reads. Blank means the defaultMaxLength of crawler/contentlength.xml (10485760). A MIME type that has an entry of its own keeps that one."
+msgstr "Maximale Größe in Byte einer Datei oder Seite, die der Crawler liest. Leer bedeutet den defaultMaxLength aus crawler/contentlength.xml (10485760). Ein MIME-Typ mit eigenem Eintrag behält diesen."
+
+msgid "Maximum size in bytes for MIME types, one mimetype=bytes per line. These override the entries of crawler/contentlength.xml (text/html=2621440)."
+msgstr "Maximale Größe in Byte je MIME-Typ, ein mimetype=bytes pro Zeile. Diese Werte haben Vorrang vor den Einträgen in crawler/contentlength.xml (text/html=2621440)."
+
 msgid "Maximum length of site name in documents."
 msgstr "Maximale Länge des Site-Namens in Dokumenten."
 
@@ -362,6 +374,18 @@ msgstr "Gibt an, ob Robots-Meta-Tags beim Crawling ignoriert werden sollen."
 
 msgid "Whether to ignore content exceptions during crawling."
 msgstr "Gibt an, ob Inhaltsausnahmen beim Crawling ignoriert werden sollen."
+
+msgid "Whether a file or page over the maximum content length is indexed by its name, without its content (true), or recorded as a failure URL (false)."
+msgstr "Gibt an, ob eine Datei oder Seite über der maximalen Inhaltslänge ohne ihren Inhalt unter ihrem Namen indexiert (true) oder als Fehler-URL aufgezeichnet wird (false)."
+
+msgid "Whether a document that is taken for a zip bomb is indexed without its content (true) or recorded as a failure URL (false). It is not indexed without content when crawler.ignore.content.exception is false."
+msgstr "Gibt an, ob ein als Zip-Bombe eingestuftes Dokument ohne Inhalt indexiert (true) oder als Fehler-URL aufgezeichnet wird (false). Ist crawler.ignore.content.exception false, wird es nicht ohne Inhalt indexiert."
+
+msgid "The extractor of Office documents, archives and text takes a document for a zip bomb when its text is longer than max.uncompression.size characters and than max.compression.ratio times its size in bytes."
+msgstr "Der Extraktor für Office-Dokumente, Archive und Text hält ein Dokument für eine Zip-Bombe, wenn sein Text länger als max.uncompression.size Zeichen und länger als das max.compression.ratio-Fache seiner Größe in Byte ist."
+
+msgid "Maximum size in bytes (UTF-8) of the text that the extractor keeps; the rest is cut. Blank means 36000000. A crawl data over 37000000 bytes is not indexed, so a larger value, or 0 (no limit), can lose documents."
+msgstr "Maximale Größe in Byte (UTF-8) des Texts, den der Extraktor behält; der Rest wird abgeschnitten. Leer bedeutet 36000000. Crawl-Daten über 37000000 Bytes werden nicht indexiert, sodass bei einem größeren Wert oder 0 (unbegrenzt) Dokumente verloren gehen können."
 
 msgid "HTTP status codes considered as failure URLs. 5xx stands for 500 to 599."
 msgstr "HTTP-Statuscodes, die als Fehler-URLs gelten. 5xx steht für 500 bis 599."
@@ -1458,8 +1482,8 @@ msgstr "Standardgröße der Suchergebnisse pro Seite."
 msgid "Maximum size of search results per page."
 msgstr "Maximale Größe der Suchergebnisse pro Seite."
 
-msgid "Maximum length of a v2 API string query parameter (q, sort, collapse_group). OWASP API4:2023."
-msgstr "Maximale Länge eines String-Abfrageparameters der v2-API (q, sort, collapse_group). OWASP API4:2023."
+msgid "Maximum length of a v2 API string query parameter (q, sort, collapse_group) and of q of /api/v1 and the classic API. OWASP API4:2023."
+msgstr "Maximale Länge eines String-Abfrageparameters der v2-API (q, sort, collapse_group) sowie von q bei /api/v1 und der Classic API. OWASP API4:2023."
 
 msgid "Maximum number of values for a v2 API repeatable query parameter."
 msgstr "Maximale Anzahl von Werten für einen wiederholbaren Abfrageparameter der v2-API."
@@ -2213,6 +2237,12 @@ msgstr "Sperrzeit (Sekunden), die angewendet wird, sobald ein Login-Rate-Limit �
 
 msgid "Maximum login rate-limit buckets held in memory; idle buckets are evicted at the cap."
 msgstr "Maximale Anzahl von Login-Rate-Limit-Buckets im Speicher; inaktive Buckets werden bei Erreichen der Obergrenze verdrängt."
+
+msgid "Interval at which idle rate-limit buckets are removed from memory; 0 or less means 300."
+msgstr "Intervall, in dem inaktive Rate-Limit-Buckets aus dem Speicher entfernt werden; 0 oder weniger bedeutet 300."
+
+msgid "Age at which a recorded attempt no longer keeps a bucket in memory; 1 to 59 are read as 60, 0 or less as 300."
+msgstr "Alter, ab dem ein aufgezeichneter Versuch einen Bucket nicht mehr im Speicher hält; 1 bis 59 werden als 60 gelesen, 0 oder weniger als 300."
 
 msgid "Interval between SSE keep-alive pings emitted by /api/v2/chat/stream. The ping is a comment-only line (\": keepalive\\n\\n\") that does not affect the event stream but defeats intermediaries (nginx default proxy_read_timeout is 60s) that drop idle connections during long LLM phases. Set <=0 to disable. Unit: milliseconds."
 msgstr "Intervall zwischen den SSE-Keep-alive-Pings, die von /api/v2/chat/stream ausgegeben werden. Der Ping ist eine reine Kommentarzeile (\": keepalive\\n\\n\"), die den Event-Stream nicht beeinflusst, aber Zwischeninstanzen umgeht (der nginx-Standardwert für proxy_read_timeout ist 60s), die inaktive Verbindungen während langer LLM-Phasen trennen. Setzen Sie <=0 zum Deaktivieren. Einheit: Millisekunden."

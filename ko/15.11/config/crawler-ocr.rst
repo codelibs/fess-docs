@@ -122,13 +122,10 @@ OCR 활성화
 크기를 초과한 PDF도 색인에 등록되며 파일 이름 등으로 검색할 수 있습니다. 텍스트가 없는 스캔 PDF의 본문은 비어 있습니다.
 텍스트가 있는 PDF의 텍스트 추출은 달라지지 않습니다. OCR을 건너뛴 사실은 ``fess-crawler.log``\ 에 출력됩니다.
 
-:doc:`색인할 파일 크기의 상한 <crawler-basic>`\ (기본값 10MB)을 초과하는 PDF는 이 프로퍼티와 관계없이 색인에 등록되지 않습니다.
-10MB를 초과하는 PDF를 등록하려면 ``crawler/contentlength.xml``\ 에서 상한을 높입니다. 예를 들어 PDF의 상한을 50MB로 하려면 다음 정의를 추가합니다::
+:doc:`색인할 파일 크기의 상한 <crawler-basic>`\ (기본값 10MB)을 초과하는 PDF는 이 프로퍼티와 관계없이 콘텐츠 없이 색인에 등록되며 OCR을 실행하지 않습니다( ``crawler.ignore.max.content.length.exception=false`` 이면 색인에 등록되지 않습니다).
+10MB를 초과하는 PDF에 OCR을 실행하려면 ``fess_config.properties``\ 에서 상한을 높입니다. 예를 들어 PDF의 상한을 50MB로 하려면 다음과 같이 지정합니다::
 
-    <postConstruct name="addMaxLength">
-        <arg>"application/pdf"</arg>
-        <arg>52428800</arg><!-- 50M -->
-    </postConstruct>
+    crawler.document.max.content.length.mimetypes=application/pdf=52428800
 
 - 파일 크기만 확인하며 페이지 수는 고려하지 않습니다. 크기를 초과하는 여러 페이지의 스캔 PDF에도 OCR을 실행하지 않습니다. 크기 이하의 PDF는 페이지 치수가 커도 OCR 대상입니다.
 - 크롤링 설정에서 ``config.tika.tesseract.config``\ 를 지정한 경우에도 적용됩니다.

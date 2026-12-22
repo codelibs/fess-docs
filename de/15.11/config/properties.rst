@@ -71,8 +71,8 @@ Kern
     - Verzögertes erneutes Hashing bei erfolgreicher Anmeldung für Legacy-Hashes.
     - ``true``
   * - app.encrypt.property.pattern
-    - HINWEIS: app.digest.algorithm bleibt nur für die Überprüfung von LEGACY-Passwörtern erhalten (Hashes von vor dem Upgrade, die kein {id}-Präfix haben). Nicht für neue Passwörter verwenden. Regex-Muster für zu verschlüsselnde Eigenschaften.
-    - ``.*password|.*passphrase|.*key|.*token|.*secret``
+    - HINWEIS: app.digest.algorithm bleibt nur für die Überprüfung von LEGACY-Passwörtern erhalten (Hashes von vor dem Upgrade, die kein {id}-Präfix haben). Nicht für neue Passwörter verwenden. Regex-Muster für zu verschlüsselnde Eigenschaften. Mit (?i) wird beim Abgleich die Groß-/Kleinschreibung ignoriert.
+    - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
   * - app.log.sensitive.property.pattern
     - Regex-Muster für sensible Werte, die in Debug-Protokollen maskiert werden (Abgleich ohne Beachtung der Groß-/Kleinschreibung mit den Schlüsseln von Eigenschaften/Umgebungsvariablen).
     - ``.*password.*|.*secret.*|.*key.*|.*token.*|.*credential.*|.*auth.*|.*private.*``
@@ -396,6 +396,9 @@ Rate-Limiting
   * - rate.limit.cleanup.interval
     - Anzahl der Anfragen zwischen Bereinigungsvorgängen zur Vermeidung von Speicherlecks.
     - ``1000``
+  * - rate.limit.ipv6.prefix.length
+    - IPv6-Adressen, bei denen so viele führende Bits übereinstimmen, gelten bei den Rate-Limits als ein Client (1-128; bei 128 wird jede Adresse einzeln gezählt).
+    - ``64``
 
 Bot-Challenge
 -------------
@@ -477,6 +480,15 @@ Index
   * - crawler.data.serializer
     - Serializer-Typ für Crawler-Daten (z. B. kryo).
     - ``kryo``
+  * - crawler.data.max.bytes
+    - Maximale Größe in Byte der Daten, die ein Web- oder Datei-Crawl für ein Dokument bis zur Indexierung aufbewahrt. Ein größeres Dokument wird nicht indexiert. Leer bedeutet 37000000, 0 oder weniger bedeutet unbegrenzt. Der Wert sollte mindestens so groß wie crawler.document.tika.max.text.bytes sein; ein Wert über 37500000 erfordert außerdem ein größeres -Dopensearch.xcontent.string.length.max für OpenSearch und den Crawler.
+    - (empty)
+  * - crawler.document.max.content.length
+    - Maximale Größe in Byte einer Datei oder Seite, die der Crawler liest. Leer bedeutet den defaultMaxLength aus crawler/contentlength.xml (10485760). Ein MIME-Typ mit eigenem Eintrag behält diesen.
+    - (empty)
+  * - crawler.document.max.content.length.mimetypes
+    - Maximale Größe in Byte je MIME-Typ, ein mimetype=bytes pro Zeile. Diese Werte haben Vorrang vor den Einträgen in crawler/contentlength.xml (text/html=2621440).
+    - (empty)
   * - crawler.document.max.site.length
     - Maximale Länge des Site-Namens in Dokumenten.
     - ``100``
@@ -531,6 +543,21 @@ Index
   * - crawler.ignore.content.exception
     - Gibt an, ob Inhaltsausnahmen beim Crawling ignoriert werden sollen.
     - ``true``
+  * - crawler.ignore.max.content.length.exception
+    - Gibt an, ob eine Datei oder Seite über der maximalen Inhaltslänge ohne ihren Inhalt unter ihrem Namen indexiert (true) oder als Fehler-URL aufgezeichnet wird (false).
+    - ``true``
+  * - crawler.ignore.zip.bomb.exception
+    - Gibt an, ob ein als Zip-Bombe eingestuftes Dokument ohne Inhalt indexiert (true) oder als Fehler-URL aufgezeichnet wird (false). Ist crawler.ignore.content.exception false, wird es nicht ohne Inhalt indexiert.
+    - ``true``
+  * - crawler.document.tika.max.compression.ratio
+    - Der Extraktor für Office-Dokumente, Archive und Text hält ein Dokument für eine Zip-Bombe, wenn sein Text länger als max.uncompression.size Zeichen und länger als das max.compression.ratio-Fache seiner Größe in Byte ist.
+    - ``2``
+  * - crawler.document.tika.max.uncompression.size
+    -
+    - ``10000000``
+  * - crawler.document.tika.max.text.bytes
+    - Maximale Größe in Byte (UTF-8) des Texts, den der Extraktor behält; der Rest wird abgeschnitten. Leer bedeutet 36000000. Crawl-Daten über 37000000 Bytes werden nicht indexiert, sodass bei einem größeren Wert oder 0 (unbegrenzt) Dokumente verloren gehen können.
+    - (empty)
   * - crawler.failure.url.status.codes
     - HTTP-Statuscodes, die als Fehler-URLs gelten. 5xx steht für 500 bis 599.
     - ``404,403,410,401,5xx``
@@ -1824,7 +1851,7 @@ Web
     - Maximale Größe der Suchergebnisse pro Seite.
     - ``100``
   * - api.param.max.length
-    - Maximale Länge eines String-Abfrageparameters der v2-API (q, sort, collapse_group). OWASP API4:2023.
+    - Maximale Länge eines String-Abfrageparameters der v2-API (q, sort, collapse_group) sowie von q bei /api/v1 und der Classic API. OWASP API4:2023.
     - ``1000``
   * - api.param.max.array.size
     - Maximale Anzahl von Werten für einen wiederholbaren Abfrageparameter der v2-API.
@@ -2583,6 +2610,12 @@ Web
   * - theme.api.login.rate.limit.max.entries
     - Maximale Anzahl von Login-Rate-Limit-Buckets im Speicher; inaktive Buckets werden bei Erreichen der Obergrenze verdrängt.
     - ``100000``
+  * - theme.api.login.rate.limit.sweep.interval.seconds
+    - Intervall, in dem inaktive Rate-Limit-Buckets aus dem Speicher entfernt werden; 0 oder weniger bedeutet 300.
+    - ``300``
+  * - theme.api.login.rate.limit.idle.window.seconds
+    - Alter, ab dem ein aufgezeichneter Versuch einen Bucket nicht mehr im Speicher hält; 1 bis 59 werden als 60 gelesen, 0 oder weniger als 300.
+    - ``300``
   * - api.chat.stream.keepalive.interval.ms
     - Intervall zwischen den SSE-Keep-alive-Pings, die von /api/v2/chat/stream ausgegeben werden. Der Ping ist eine reine Kommentarzeile (": keepalive\\n\\n"), die den Event-Stream nicht beeinflusst, aber Zwischeninstanzen umgeht (der nginx-Standardwert für proxy_read_timeout ist 60s), die inaktive Verbindungen während langer LLM-Phasen trennen. Setzen Sie <=0 zum Deaktivieren. Einheit: Millisekunden.
     - ``15000``

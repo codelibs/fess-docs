@@ -285,6 +285,12 @@ robots.txt Settings
    * - ``crawler.ignore.content.exception``
      - Ignore content exceptions
      - ``true``
+   * - ``crawler.ignore.zip.bomb.exception``
+     - Index a suspected zip bomb without its content
+     - ``true``
+   * - ``crawler.ignore.max.content.length.exception``
+     - Index a file or page over the maximum size without its content
+     - ``true``
 
 Configuration Example
 ---------------------
@@ -301,8 +307,9 @@ Configuration Example
     crawler.ignore.content.exception=true
 
 .. note::
-   A document that the Tika extractor rejects as a suspected zip bomb is recorded as a failure URL and is not indexed, even when this key is ``true``.
-   Other extraction failures are still ignored under the default.
+   A document that the Tika extractor takes for a zip bomb is indexed without its content, and a warning is written to the crawler log. With ``crawler.ignore.zip.bomb.exception=false``, or with ``crawler.ignore.content.exception=false``, it is recorded as a failure URL and is not indexed. The extractor takes a document for a zip bomb when its text is longer than ``crawler.document.tika.max.uncompression.size`` (default: ``10000000``) characters and also longer than ``crawler.document.tika.max.compression.ratio`` (default: ``2``) times the size of the file in bytes.
+
+   A file or page over the maximum size is also indexed without its content. With ``crawler.ignore.max.content.length.exception=false``, it is recorded as a failure URL and is not indexed (see :doc:`crawler-basic`).
 
 .. warning::
    Setting ``crawler.ignore.robots.txt=true`` may violate site terms of service.
@@ -952,14 +959,17 @@ Rewrite the ``-Xms128m`` and ``-Xmx512m`` lines of the default value as follows.
 
 ::
 
-    crawler.document.cache.max.size=1048576  # 1MB
+    # 1MB
+    crawler.document.cache.max.size=1048576
 
-**3. Exclude Large Files**
+**3. Skip the Content of Large Files**
 
 ::
 
     # Add to "Configuration Parameters" in crawl configuration
-    client.maxContentLength=10485760  # 10MB
+    client.maxContentLength=10485760
+
+A larger file is indexed by its name, without its content (see :doc:`crawler-basic`).
 
 For details, see :doc:`setup-memory`.
 
@@ -1155,7 +1165,7 @@ Add the following to "Configuration Parameters" in the file crawl settings.
      - AWS region
      - ``us-east-1``
    * - ``client.maxContentLength``
-     - Maximum size (bytes) of objects to fetch. Objects exceeding this are skipped
+     - Maximum size (bytes) of objects to fetch. A larger object is indexed without its content (see ``crawler.ignore.max.content.length.exception``)
      - (unlimited)
    * - ``client.maxCachedContentSize``
      - Maximum size (bytes) cached in memory; larger content uses a temporary file
@@ -1202,7 +1212,7 @@ Add the following to "Configuration Parameters" in the file crawl settings.
      - Custom endpoint
      - (Optional)
    * - ``client.maxContentLength``
-     - Maximum size (bytes) of objects to fetch. Objects exceeding this are skipped
+     - Maximum size (bytes) of objects to fetch. A larger object is indexed without its content (see ``crawler.ignore.max.content.length.exception``)
      - (unlimited)
    * - ``client.maxCachedContentSize``
      - Maximum size (bytes) cached in memory; larger content uses a temporary file

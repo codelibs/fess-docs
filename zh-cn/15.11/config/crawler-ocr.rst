@@ -122,13 +122,10 @@ RHEL / Rocky Linux / AlmaLinux（请先启用 EPEL）::
 超过大小的 PDF 仍会写入索引，可以按文件名等进行搜索。没有文本的扫描 PDF 的正文为空。
 含有文本的 PDF 的文本提取不受影响。跳过 OCR 的信息会输出到 ``fess-crawler.log``。
 
-超过 :doc:`索引文件大小上限 <crawler-basic>`\ （默认为 10MB）的 PDF，无论该属性如何设置，都不会写入索引。
-要索引超过 10MB 的 PDF，请在 ``crawler/contentlength.xml`` 中提高上限。例如，要将 PDF 的上限设为 50MB，请添加以下定义::
+超过 :doc:`索引文件大小上限 <crawler-basic>`\ （默认为 10MB）的 PDF，无论该属性如何设置，都会在不含内容的情况下写入索引，且不执行 OCR（当 ``crawler.ignore.max.content.length.exception=false`` 时不写入索引）。
+要对超过 10MB 的 PDF 执行 OCR，请在 ``fess_config.properties`` 中提高上限。例如，要将 PDF 的上限设为 50MB::
 
-    <postConstruct name="addMaxLength">
-        <arg>"application/pdf"</arg>
-        <arg>52428800</arg><!-- 50M -->
-    </postConstruct>
+    crawler.document.max.content.length.mimetypes=application/pdf=52428800
 
 - 仅根据文件大小判断，不考虑页数。超过大小的多页扫描 PDF 同样不执行 OCR。未超过大小的 PDF，即使页面尺寸很大也会执行 OCR。
 - 当爬取配置指定了 ``config.tika.tesseract.config`` 时，该限制同样适用。

@@ -54,8 +54,8 @@ msgstr "BCrypt 的 cost（对数轮数）。10 与 Spring Security v5.8 的默�
 msgid "Lazy re-hashing on successful login for legacy hashes."
 msgstr "登录成功时对旧版哈希进行延迟重新哈希。"
 
-msgid "NOTE: app.digest.algorithm is kept for LEGACY password verification only (pre-upgrade hashes that have no {id} prefix). Do not use for new passwords. Regex pattern for properties to encrypt."
-msgstr "注意：app.digest.algorithm 仅为旧版密码校验而保留（针对没有 {id} 前缀的升级前哈希）。请勿用于新密码。要加密的属性的正则表达式。"
+msgid "NOTE: app.digest.algorithm is kept for LEGACY password verification only (pre-upgrade hashes that have no {id} prefix). Do not use for new passwords. Regex pattern for properties to encrypt. (?i) makes the match ignore letter case."
+msgstr "注意：app.digest.algorithm 仅为旧版密码校验而保留（针对没有 {id} 前缀的升级前哈希）。请勿用于新密码。要加密的属性的正则表达式。(?i) 使匹配忽略大小写。"
 
 msgid "Regex pattern for sensitive values to mask in debug logs (case-insensitive match against property/env keys)."
 msgstr "调试日志中要遮蔽的敏感值的正则表达式（对属性/环境变量键进行不区分大小写的匹配）。"
@@ -246,6 +246,9 @@ msgstr "受信任代理 IP 的逗号分隔列表。仅信任来自这些 IP 的 
 msgid "Number of requests between cleanup operations to prevent memory leaks."
 msgstr "为防止内存泄漏而执行清理操作之间的请求数。"
 
+msgid "IPv6 addresses with this many leading bits in common count as one client in the rate limits (1-128, 128 counts each address)."
+msgstr "前导位中有这么多位相同的 IPv6 地址，在速率限制中算作同一个客户端（1-128，128 表示按每个地址分别计算）。"
+
 msgid "Bot Challenge"
 msgstr "机器人挑战"
 
@@ -309,6 +312,15 @@ msgstr "HTTP 爬取的线程数。"
 msgid "Serializer type for crawler data (e.g., kryo)."
 msgstr "爬虫数据的序列化器类型（例如 kryo）。"
 
+msgid "Maximum size in bytes of the data that a web or file crawl keeps for a document until it is indexed. A document over it is not indexed. Blank means 37000000, 0 or less means no limit. Keep it at least as large as crawler.document.tika.max.text.bytes; a value over 37500000 also needs a larger -Dopensearch.xcontent.string.length.max for OpenSearch and the crawler."
+msgstr "网页爬取和文件爬取在文档被索引之前为其保留的数据的最大大小（字节）。超过该大小的文档不会被索引。留空表示 37000000，0 或更小表示不限制。请使其不小于 crawler.document.tika.max.text.bytes；超过 37500000 的值还需要为 OpenSearch 和爬虫设置更大的 -Dopensearch.xcontent.string.length.max。"
+
+msgid "Maximum size in bytes of a file or page that the crawler reads. Blank means the defaultMaxLength of crawler/contentlength.xml (10485760). A MIME type that has an entry of its own keeps that one."
+msgstr "爬虫读取的文件或页面的最大大小（字节）。留空表示 crawler/contentlength.xml 的 defaultMaxLength（10485760）。有单独条目的 MIME 类型仍使用其条目。"
+
+msgid "Maximum size in bytes for MIME types, one mimetype=bytes per line. These override the entries of crawler/contentlength.xml (text/html=2621440)."
+msgstr "按 MIME 类型设置的最大大小（字节），每行一个 mimetype=bytes。它们优先于 crawler/contentlength.xml 中的条目（text/html=2621440）。"
+
 msgid "Maximum length of site name in documents."
 msgstr "文档中站点名称的最大长度。"
 
@@ -362,6 +374,18 @@ msgstr "爬取时是否忽略 robots meta 标签。"
 
 msgid "Whether to ignore content exceptions during crawling."
 msgstr "爬取时是否忽略内容异常。"
+
+msgid "Whether a file or page over the maximum content length is indexed by its name, without its content (true), or recorded as a failure URL (false)."
+msgstr "超过最大内容长度的文件或页面，是不含内容、按名称编入索引（true），还是记录为失败 URL（false）。"
+
+msgid "Whether a document that is taken for a zip bomb is indexed without its content (true) or recorded as a failure URL (false). It is not indexed without content when crawler.ignore.content.exception is false."
+msgstr "被判定为 zip 炸弹的文档，是不含内容编入索引（true），还是记录为失败 URL（false）。当 crawler.ignore.content.exception 为 false 时，不会在没有内容的情况下编入索引。"
+
+msgid "The extractor of Office documents, archives and text takes a document for a zip bomb when its text is longer than max.uncompression.size characters and than max.compression.ratio times its size in bytes."
+msgstr "Office 文档、压缩包和文本的提取器，当文档的文本长度超过 max.uncompression.size 个字符，且超过其字节大小的 max.compression.ratio 倍时，将该文档判定为 zip 炸弹。"
+
+msgid "Maximum size in bytes (UTF-8) of the text that the extractor keeps; the rest is cut. Blank means 36000000. A crawl data over 37000000 bytes is not indexed, so a larger value, or 0 (no limit), can lose documents."
+msgstr "提取器保留的文本的最大大小（UTF-8 字节），超出部分会被截断。留空表示 36000000。超过 37000000 字节的爬取数据不会被索引，因此更大的值或 0（不限制）可能导致文档丢失。"
 
 msgid "HTTP status codes considered as failure URLs. 5xx stands for 500 to 599."
 msgstr "被视为失败 URL 的 HTTP 状态码。5xx 表示 500 到 599。"
@@ -1458,8 +1482,8 @@ msgstr "每页搜索结果的默认大小。"
 msgid "Maximum size of search results per page."
 msgstr "每页搜索结果的最大大小。"
 
-msgid "Maximum length of a v2 API string query parameter (q, sort, collapse_group). OWASP API4:2023."
-msgstr "v2 API 字符串查询参数（q、sort、collapse_group）的最大长度。OWASP API4:2023。"
+msgid "Maximum length of a v2 API string query parameter (q, sort, collapse_group) and of q of /api/v1 and the classic API. OWASP API4:2023."
+msgstr "v2 API 字符串查询参数（q、sort、collapse_group）以及 /api/v1 和 classic API 的 q 的最大长度。OWASP API4:2023。"
 
 msgid "Maximum number of values for a v2 API repeatable query parameter."
 msgstr "v2 API 可重复查询参数的最大值个数。"
@@ -2213,6 +2237,12 @@ msgstr "超过登录速率限制后实施的锁定时间（秒）；0 或更小�
 
 msgid "Maximum login rate-limit buckets held in memory; idle buckets are evicted at the cap."
 msgstr "内存中保留的登录速率限制桶的最大数量；达到上限时，空闲的桶会被逐出。"
+
+msgid "Interval at which idle rate-limit buckets are removed from memory; 0 or less means 300."
+msgstr "从内存中移除空闲速率限制桶的时间间隔；0 或更小表示 300。"
+
+msgid "Age at which a recorded attempt no longer keeps a bucket in memory; 1 to 59 are read as 60, 0 or less as 300."
+msgstr "已记录的尝试超过该时长后，不再使桶保留在内存中；1 到 59 按 60 处理，0 或更小按 300 处理。"
 
 msgid "Interval between SSE keep-alive pings emitted by /api/v2/chat/stream. The ping is a comment-only line (\": keepalive\\n\\n\") that does not affect the event stream but defeats intermediaries (nginx default proxy_read_timeout is 60s) that drop idle connections during long LLM phases. Set <=0 to disable. Unit: milliseconds."
 msgstr "/api/v2/chat/stream 发出的 SSE keep-alive ping 的间隔。该 ping 是仅含注释的一行（\": keepalive\\n\\n\"），不会影响事件流，但能够规避在长时间的 LLM 阶段断开空闲连接的中间设备（nginx 默认的 proxy_read_timeout 为 60s）。设置为 <=0 表示禁用。单位：毫秒。"

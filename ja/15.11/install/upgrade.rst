@@ -677,6 +677,19 @@ JAR ファイルを HTTP または HTTPS で公開するか、プラグインの
 - ``crawler.web.protocols`` にプロトコルを追加すると、ウェブクロール設定の開始URLにもそのプロトコルを指定できるようになります。
 - ``crawler.file.protocols`` から ``file`` を削除している場合、ローカルのパス（ ``file:`` のURLとしてクロールされます）はスキップされます。
 
+.. _upgrade-1511-crawl-limits:
+
+大きなファイルと zip 爆弾の疑いがある文書は本文なしでインデックスする
+---------------------------------------------------------------------
+
+15.10 は、最大コンテンツ長を超えるファイルやページと、Tika の抽出処理が zip 爆弾と判定した文書を、障害 URL に記録してインデックスしませんでした。15.11 は、これらを本文なしで、それぞれの権限を付けてインデックスするため、名前で検索できます。クローラーのログには警告（ ``The content is over the maximum length`` または ``Could not extract a text`` ）を出力します。上限を超えるサイトマップは、引き続き失敗になります。サイズの上限の変更は、データストアクロールには影響しません。次に述べる厳しくなった zip 爆弾の判定はデータストアクロールにも適用され、zip 爆弾と判定された文書は、プラグインが抽出の失敗を扱うのと同じように扱われます。
+
+- Web クロールとファイルクロールで以前のように障害 URL として記録するには、 ``fess_config.properties`` で ``crawler.ignore.max.content.length.exception=false`` または ``crawler.ignore.zip.bomb.exception=false`` を設定してください。
+- zip 爆弾の判定は厳しくなりました。15.10 は、10,000,000 文字を超えるテキストがファイルのサイズの 100 倍も超える場合にだけ zip 爆弾と判定しましたが、15.11 は 2 倍を超えるとそう判定するため、大きな通常のアーカイブや Office 文書がテキストなしでインデックスされることがあります。15.10 と同じようにテキストを取り込むには、 ``crawler.document.tika.max.compression.ratio=100`` を設定してください（クローラーのヒープがより多く必要です）。
+- これらの上限は ``fess_config.properties`` で設定できるようになりました（ :doc:`../config/crawler-basic` を参照）。 ``app/WEB-INF/classes`` の ``crawler/contentlength.xml`` 、 ``crawler_opensearch+dataService.xml`` 、 ``crawler/extractor+tikaExtractor.xml`` に独自のコピーを置いている場合は、15.11 のファイルを使い、これらのキーで値を設定してください。15.10 向けに作ったコピーは、これらのキーを読み込みません。
+- 全般画面の「障害数のしきい値」に達した URL は、引き続きスキップされます。該当するファイルを再びクロールするには、その障害 URL を削除してください。
+- 本文のない文書は、ファイルが変更されるまで再度読み込まれません。上限を変更したあとは、全般画面の「最終更新日時の確認」を無効にして一度クロールしてください。
+
 .. _upgrade-1511-password-change:
 
 初期パスワードのままのログインはパスワードの変更しかできない
@@ -738,13 +751,18 @@ classic API プラグインが login.required に従う
 
 - ``api.summary.rate.limit.per.user.per.minute`` 、 ``api.summary.stream.keepalive.interval.ms``
 - ``api.suggest.max.languages`` 、 ``api.suggest.max.terms``
+- ``crawler.data.max.bytes`` 、 ``crawler.document.max.content.length`` 、 ``crawler.document.max.content.length.mimetypes`` 、 ``crawler.document.tika.max.compression.ratio`` 、 ``crawler.document.tika.max.text.bytes`` 、 ``crawler.document.tika.max.uncompression.size`` 、 ``crawler.ignore.max.content.length.exception`` 、 ``crawler.ignore.zip.bomb.exception`` （ :ref:`upgrade-1511-crawl-limits` を参照）
 - ``bot.challenge.enabled`` 、 ``bot.challenge.exempt.ips`` 、 ``bot.challenge.exempt.user.agents`` 、 ``bot.challenge.paths`` 、 ``bot.challenge.pow.difficulty.bits`` 、 ``bot.challenge.secret`` 、 ``bot.challenge.ttl.seconds`` （ :doc:`../config/bot-challenge` を参照）
 - ``rag.summary.cache.max.entries`` 、 ``rag.summary.cache.ttl.seconds`` 、 ``rag.summary.circuit.breaker.seconds`` 、 ``rag.summary.context.max.chars`` 、 ``rag.summary.context.max.documents`` 、 ``rag.summary.enabled`` 、 ``rag.summary.log.enabled`` 、 ``rag.summary.max.tokens`` 、 ``rag.summary.rate.limit.notice.enabled`` （ :ref:`rag-summary` を参照）
 - ``theme.api.login.rate.limit.idle.window.seconds`` 、 ``theme.api.login.rate.limit.sweep.interval.seconds``
+- ``rate.limit.ipv6.prefix.length``
+- ``thumbnail.html.image.max.pixels`` （ :doc:`../config/crawler-thumbnail` を参照）
 
-15.11 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、 ``fess.log`` へ警告を出力します。動作に問題はありません。警告を止めるには、15.11 のファイルからキーを追加してください。
+15.11 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、警告を出力します。警告の出力先は、そのキーを読み込むプロセスのログです。Web アプリケーションは ``fess.log`` 、クロールは ``fess-crawler.log`` などです。動作に問題はありません。警告を止めるには、15.11 のファイルからキーを追加してください。
 
 また、 ``query.collapse.inner.hits.name`` は同梱の値が変わりました。引き継いだファイルは ``similar_docs`` のままになるため、 ``collapsed_docs`` に変更してください（ :ref:`upgrade-1511-result-collapsing` を参照）。
+
+``app.encrypt.property.pattern`` も同梱の値が変わりました。先頭に ``(?i)`` が付き、パラメーター名を大文字小文字の区別なく照合します。引き継いだファイルは古い値のままになるため、 ``client.proxyPassword`` や ``client.secretKey`` のようなパラメーターは暗号化されずに保存されます。 ``app.encrypt.property.pattern=(?i).*password|.*passphrase|.*key|.*token|.*secret`` を設定して |Fess| を再起動し、15.10 で保存した値を暗号化するために、該当するパラメーターを持つクロール設定や認証設定を再度保存してください。
 
 .. _upgrade-1511-ai-summary:
 
@@ -851,8 +869,12 @@ AI要約がレート制限された場合（LLM によるもの、または ``ap
      - ``sereq``
      - ``esreq``
      - 「OpenSearchへのリクエスト」画面（ ``/admin/sereq/`` ）のヘルプアイコンが、存在しない ``sereq-guide.html`` を開きます。この画面のガイドの名前である ``esreq`` にしてください。
+   * - ``app.encrypt.property.pattern``
+     - ``.*password|.*passphrase|.*key|.*token|.*secret``
+     - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
+     - ``client.proxyPassword`` や ``client.secretKey`` のようなパラメーターが暗号化されずに保存されます。15.11 の値を設定し、そのパラメーターを持つ設定を再度保存してください。
 
-``fess_config.properties`` には、15.9 より後に次のキーも追加されています。15.10 で追加されたキーは ``api.search.similar`` 、 ``api.search.similar.rate.limit.per.minute`` 、 ``authentication.local.username.policy`` 、 ``crawler.document.ocr.pdf.max.size`` 、 ``crawler.metadata.content.image.includes`` 、 ``crawler.progress.interval`` 、 ``job.stop.processes.on.shutdown`` 、 ``passkey.enabled`` 、 ``passkey.origins`` 、 ``passkey.rp.id`` 、 ``passkey.rp.name`` 、 ``password.changed.check.interval`` 、 ``query.boost.fuzzy.cjk.enabled`` 、 ``query.boost.fuzzy.digit.enabled`` 、 ``search.result.link.schemes`` 、 ``thumbnail.fetch.other.host.enabled`` です。15.11 で追加されたキーは :ref:`upgrade-1511-carried-over-config` に記載しています。15.9 から引き継いだファイルにはこれらがないため、15.11 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、 ``fess.log`` へ警告を出力します。設定で使われないキー（たとえばパスキーが無効のときの ``passkey.rp.id`` 、 ``passkey.origins`` 、 ``passkey.rp.name`` ）は警告を出力しません。動作に問題はありません。警告を止めるには、15.11 のファイルからキーを追加してください。
+``fess_config.properties`` には、15.9 より後に次のキーも追加されています。15.10 で追加されたキーは ``api.search.similar`` 、 ``api.search.similar.rate.limit.per.minute`` 、 ``authentication.local.username.policy`` 、 ``crawler.document.ocr.pdf.max.size`` 、 ``crawler.metadata.content.image.includes`` 、 ``crawler.progress.interval`` 、 ``job.stop.processes.on.shutdown`` 、 ``passkey.enabled`` 、 ``passkey.origins`` 、 ``passkey.rp.id`` 、 ``passkey.rp.name`` 、 ``password.changed.check.interval`` 、 ``query.boost.fuzzy.cjk.enabled`` 、 ``query.boost.fuzzy.digit.enabled`` 、 ``search.result.link.schemes`` 、 ``thumbnail.fetch.other.host.enabled`` です。15.11 で追加されたキーは :ref:`upgrade-1511-carried-over-config` に記載しています。15.9 から引き継いだファイルにはこれらがないため、15.11 は各キーについて同梱の値を使い、そのキーを最初に読み込むときに、キーごとに 1 回、警告を出力します。警告の出力先は、そのキーを読み込むプロセスのログです。Web アプリケーションは ``fess.log`` 、クロールは ``fess-crawler.log`` などです。設定で使われないキー（たとえばパスキーが無効のときの ``passkey.rp.id`` 、 ``passkey.origins`` 、 ``passkey.rp.name`` ）は警告を出力しません。動作に問題はありません。警告を止めるには、15.11 のファイルからキーを追加してください。
 
 .. _upgrade-1510-failure-url:
 
@@ -863,7 +885,7 @@ AI要約がレート制限された場合（LLM によるもの、または ``ap
 
 15.9 から引き継いだ ``fess_config.properties`` には古い一覧が残っており、HTTP 500 を返すページは引き続き記録されません。一覧に ``5xx`` を追加するか、15.11 のファイルと比較して、 |Fess| を再起動してください。自分で設定した一覧はアップグレードで変更されないため、これらのページを記録したい場合は、その一覧にも ``5xx`` を追加してください。15.9 以前は一覧の各項目を数値として読み、 ``5xx`` を読めないため、ロールバックする前に取り除いてください（ :ref:`ロールバック手順 <upgrade-1510-rollback-5xx>` の警告を参照）。
 
-Tika の抽出処理が zip 爆弾の疑いで拒否した文書は、 ``crawler.ignore.content.exception`` が ``true`` （既定）でも、障害 URL として記録され、インデックスされなくなりました。15.9 まではコンテンツなしでインデックスされていました。この設定が無視するその他のコンテンツエラーは変わりません。抽出したテキストが ``maxUncompressionSize`` （10,000,000 文字）を超え、かつ読み込んだバイト数の ``maxCompressionRatio`` 倍を超える文書が zip 爆弾の疑いと判定されます。どちらも ``crawler/extractor+tikaExtractor.xml`` で設定します。比は 100（Tika の既定値）なので、数倍から数十倍に展開される通常のテキストのアーカイブや Office 文書は、サイズにかかわらずインデックスされます。さらに圧縮率の高い文書をインデックスする必要がある場合は ``maxCompressionRatio`` を上げ、より厳しくするには下げてください。
+15.10 では、Tika の抽出処理が zip 爆弾の疑いで拒否した文書も、障害 URL に記録してインデックスしないようにしました。15.11 ではそうではありません。既定の設定では、このような文書は本文なしでインデックスされ、障害 URL には記録されず、クローラーのログに警告が出力されます。 ``crawler.ignore.zip.bomb.exception=false`` または ``crawler.ignore.content.exception=false`` の場合は、障害 URL として記録され、インデックスされません。抽出したテキストが ``crawler.document.tika.max.uncompression.size`` （10,000,000 文字）を超え、かつファイルのバイト数の ``crawler.document.tika.max.compression.ratio`` （2）倍を超える文書が zip 爆弾の疑いと判定されます。この 2 つの上限は ``crawler/extractor+tikaExtractor.xml`` のプロパティではなく、 ``fess_config.properties`` のキーになりました。 :ref:`upgrade-1511-crawl-limits` を参照してください。
 
 .. _upgrade-1510-robots-txt:
 

@@ -71,8 +71,8 @@ Cœur
     - Re-hachage différé lors d'une connexion réussie pour les hachages hérités.
     - ``true``
   * - app.encrypt.property.pattern
-    - REMARQUE : app.digest.algorithm est conservé uniquement pour la vérification des mots de passe HÉRITÉS (hachages antérieurs à la mise à niveau qui n'ont pas de préfixe {id}). Ne pas l'utiliser pour les nouveaux mots de passe. Motif d'expression régulière des propriétés à chiffrer.
-    - ``.*password|.*passphrase|.*key|.*token|.*secret``
+    - REMARQUE : app.digest.algorithm est conservé uniquement pour la vérification des mots de passe HÉRITÉS (hachages antérieurs à la mise à niveau qui n'ont pas de préfixe {id}). Ne pas l'utiliser pour les nouveaux mots de passe. Motif d'expression régulière des propriétés à chiffrer. (?i) rend la correspondance insensible à la casse.
+    - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
   * - app.log.sensitive.property.pattern
     - Motif d'expression régulière des valeurs sensibles à masquer dans les journaux de débogage (correspondance insensible à la casse avec les clés de propriété/d'environnement).
     - ``.*password.*|.*secret.*|.*key.*|.*token.*|.*credential.*|.*auth.*|.*private.*``
@@ -396,6 +396,9 @@ Limitation de débit
   * - rate.limit.cleanup.interval
     - Nombre de requêtes entre les opérations de nettoyage pour éviter les fuites de mémoire.
     - ``1000``
+  * - rate.limit.ipv6.prefix.length
+    - Les adresses IPv6 qui ont en commun ce nombre de bits de tête comptent pour un seul client dans les limites de débit (1-128 ; avec 128, chaque adresse est comptée séparément).
+    - ``64``
 
 Défi anti-bot
 -------------
@@ -477,6 +480,15 @@ Index
   * - crawler.data.serializer
     - Type de sérialiseur pour les données du crawler (par exemple, kryo).
     - ``kryo``
+  * - crawler.data.max.bytes
+    - Taille maximale en octets des données qu'une exploration Web ou de fichiers conserve pour un document jusqu'à son indexation. Un document qui la dépasse n'est pas indexé. Une valeur vide signifie 37000000 ; 0 ou moins signifie sans limite. Gardez-la au moins aussi grande que crawler.document.tika.max.text.bytes ; une valeur supérieure à 37500000 exige aussi un -Dopensearch.xcontent.string.length.max plus grand pour OpenSearch et le robot d'exploration.
+    - (empty)
+  * - crawler.document.max.content.length
+    - Taille maximale en octets d'un fichier ou d'une page que lit le robot d'exploration. Une valeur vide signifie le defaultMaxLength de crawler/contentlength.xml (10485760). Un type MIME qui a sa propre entrée la conserve.
+    - (empty)
+  * - crawler.document.max.content.length.mimetypes
+    - Taille maximale en octets par type MIME, un mimetype=bytes par ligne. Ces valeurs remplacent les entrées de crawler/contentlength.xml (text/html=2621440).
+    - (empty)
   * - crawler.document.max.site.length
     - Longueur maximale du nom de site dans les documents.
     - ``100``
@@ -531,6 +543,21 @@ Index
   * - crawler.ignore.content.exception
     - Indique s'il faut ignorer les exceptions de contenu pendant le crawl.
     - ``true``
+  * - crawler.ignore.max.content.length.exception
+    - Indique si un fichier ou une page qui dépasse la longueur maximale du contenu est indexé par son nom, sans son contenu (true), ou enregistré comme URL d'échec (false).
+    - ``true``
+  * - crawler.ignore.zip.bomb.exception
+    - Indique si un document pris pour une bombe zip est indexé sans son contenu (true) ou enregistré comme URL d'échec (false). Il n'est pas indexé sans contenu lorsque crawler.ignore.content.exception vaut false.
+    - ``true``
+  * - crawler.document.tika.max.compression.ratio
+    - L'extracteur des documents Office, des archives et du texte prend un document pour une bombe zip lorsque son texte dépasse à la fois max.uncompression.size caractères et max.compression.ratio fois sa taille en octets.
+    - ``2``
+  * - crawler.document.tika.max.uncompression.size
+    -
+    - ``10000000``
+  * - crawler.document.tika.max.text.bytes
+    - Taille maximale en octets (UTF-8) du texte que conserve l'extracteur ; le reste est tronqué. Une valeur vide signifie 36000000. Des données d'exploration de plus de 37000000 octets ne sont pas indexées ; une valeur plus grande, ou 0 (sans limite), peut donc faire perdre des documents.
+    - (empty)
   * - crawler.failure.url.status.codes
     - Codes d'état HTTP considérés comme des URL en échec. 5xx désigne les codes de 500 à 599.
     - ``404,403,410,401,5xx``
@@ -1824,7 +1851,7 @@ Web
     - Taille maximale des résultats de recherche par page.
     - ``100``
   * - api.param.max.length
-    - Longueur maximale d'un paramètre de requête de type chaîne de l'API v2 (q, sort, collapse_group). OWASP API4:2023.
+    - Longueur maximale d'un paramètre de requête de type chaîne de l'API v2 (q, sort, collapse_group), ainsi que du paramètre q de /api/v1 et de l'API classic. OWASP API4:2023.
     - ``1000``
   * - api.param.max.array.size
     - Nombre maximum de valeurs d'un paramètre de requête répétable de l'API v2.
@@ -2583,6 +2610,12 @@ Web
   * - theme.api.login.rate.limit.max.entries
     - Nombre maximum de buckets de limitation de débit de connexion conservés en mémoire ; les buckets inactifs sont évincés lorsque le plafond est atteint.
     - ``100000``
+  * - theme.api.login.rate.limit.sweep.interval.seconds
+    - Intervalle auquel les buckets de limitation de débit inactifs sont retirés de la mémoire ; 0 ou moins signifie 300.
+    - ``300``
+  * - theme.api.login.rate.limit.idle.window.seconds
+    - Ancienneté à partir de laquelle une tentative enregistrée ne retient plus un bucket en mémoire ; les valeurs de 1 à 59 sont lues comme 60, et 0 ou moins comme 300.
+    - ``300``
   * - api.chat.stream.keepalive.interval.ms
     - Intervalle entre les pings keep-alive SSE émis par /api/v2/chat/stream. Le ping est une ligne de commentaire uniquement (": keepalive\\n\\n") qui n'affecte pas le flux d'événements mais contourne les intermédiaires (le proxy_read_timeout par défaut de nginx est de 60s) qui coupent les connexions inactives pendant les longues phases LLM. Définissez <=0 pour désactiver. Unité : millisecondes.
     - ``15000``

@@ -71,8 +71,8 @@ Núcleo
     - Re-hash diferido al iniciar sesión correctamente para los hashes heredados.
     - ``true``
   * - app.encrypt.property.pattern
-    - NOTA: app.digest.algorithm se conserva únicamente para la verificación HEREDADA de contraseñas (hashes anteriores a la actualización que no tienen el prefijo {id}). No lo utilice para contraseñas nuevas. Patrón de expresión regular de las propiedades que se cifran.
-    - ``.*password|.*passphrase|.*key|.*token|.*secret``
+    - NOTA: app.digest.algorithm se conserva únicamente para la verificación HEREDADA de contraseñas (hashes anteriores a la actualización que no tienen el prefijo {id}). No lo utilice para contraseñas nuevas. Patrón de expresión regular de las propiedades que se cifran. (?i) hace que la coincidencia no distinga mayúsculas de minúsculas.
+    - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
   * - app.log.sensitive.property.pattern
     - Patrón de expresión regular de los valores sensibles que se enmascaran en los registros de depuración (coincidencia sin distinguir mayúsculas y minúsculas con las claves de propiedades y de variables de entorno).
     - ``.*password.*|.*secret.*|.*key.*|.*token.*|.*credential.*|.*auth.*|.*private.*``
@@ -396,6 +396,9 @@ Límite de tasa
   * - rate.limit.cleanup.interval
     - Número de solicitudes entre las operaciones de limpieza para evitar fugas de memoria.
     - ``1000``
+  * - rate.limit.ipv6.prefix.length
+    - Las direcciones IPv6 que tienen en común este número de bits iniciales cuentan como un solo cliente en los límites de tasa (1-128; con 128 se cuenta cada dirección por separado).
+    - ``64``
 
 Desafío para bots
 -----------------
@@ -477,6 +480,15 @@ HTTP
   * - crawler.data.serializer
     - Tipo de serializador para los datos del rastreador (p. ej., kryo).
     - ``kryo``
+  * - crawler.data.max.bytes
+    - Tamaño máximo en bytes de los datos que un rastreo web o de archivos conserva de un documento hasta que se indexa. Un documento que lo supere no se indexa. En blanco significa 37000000; 0 o menos significa sin límite. Manténgalo al menos tan grande como crawler.document.tika.max.text.bytes; un valor superior a 37500000 requiere además un -Dopensearch.xcontent.string.length.max mayor para OpenSearch y el rastreador.
+    - (empty)
+  * - crawler.document.max.content.length
+    - Tamaño máximo en bytes de un archivo o una página que lee el rastreador. En blanco significa el defaultMaxLength de crawler/contentlength.xml (10485760). Un tipo MIME que tiene su propia entrada conserva la suya.
+    - (empty)
+  * - crawler.document.max.content.length.mimetypes
+    - Tamaño máximo en bytes por tipo MIME, un mimetype=bytes por línea. Estos valores prevalecen sobre las entradas de crawler/contentlength.xml (text/html=2621440).
+    - (empty)
   * - crawler.document.max.site.length
     - Longitud máxima del nombre del sitio en los documentos.
     - ``100``
@@ -531,6 +543,21 @@ HTTP
   * - crawler.ignore.content.exception
     - Indica si se ignoran las excepciones de contenido durante el rastreo.
     - ``true``
+  * - crawler.ignore.max.content.length.exception
+    - Indica si un archivo o una página que supera la longitud máxima de contenido se indexa por su nombre, sin su contenido (true), o se registra como URL de fallo (false).
+    - ``true``
+  * - crawler.ignore.zip.bomb.exception
+    - Indica si un documento considerado una zip bomb se indexa sin su contenido (true) o se registra como URL de fallo (false). No se indexa sin contenido cuando crawler.ignore.content.exception es false.
+    - ``true``
+  * - crawler.document.tika.max.compression.ratio
+    - El extractor de documentos de Office, archivos comprimidos y texto considera que un documento es una zip bomb cuando su texto supera max.uncompression.size caracteres y además max.compression.ratio veces su tamaño en bytes.
+    - ``2``
+  * - crawler.document.tika.max.uncompression.size
+    -
+    - ``10000000``
+  * - crawler.document.tika.max.text.bytes
+    - Tamaño máximo en bytes (UTF-8) del texto que conserva el extractor; el resto se recorta. En blanco significa 36000000. Los datos de rastreo de más de 37000000 bytes no se indexan, así que un valor mayor, o 0 (sin límite), puede hacer que se pierdan documentos.
+    - (empty)
   * - crawler.failure.url.status.codes
     - Códigos de estado HTTP considerados como URLs de fallo. 5xx representa de 500 a 599.
     - ``404,403,410,401,5xx``
@@ -1824,7 +1851,7 @@ Web
     - Tamaño máximo de los resultados de búsqueda por página.
     - ``100``
   * - api.param.max.length
-    - Longitud máxima de un parámetro de consulta de tipo cadena de la API v2 (q, sort, collapse_group). OWASP API4:2023.
+    - Longitud máxima de un parámetro de consulta de tipo cadena de la API v2 (q, sort, collapse_group) y del parámetro q de /api/v1 y de la API classic. OWASP API4:2023.
     - ``1000``
   * - api.param.max.array.size
     - Número máximo de valores de un parámetro de consulta repetible de la API v2.
@@ -2583,6 +2610,12 @@ Web
   * - theme.api.login.rate.limit.max.entries
     - Número máximo de buckets de límite de tasa de inicio de sesión que se mantienen en memoria; los buckets inactivos se desalojan al alcanzar el tope.
     - ``100000``
+  * - theme.api.login.rate.limit.sweep.interval.seconds
+    - Intervalo con el que se eliminan de la memoria los buckets de límite de tasa inactivos; 0 o menos significa 300.
+    - ``300``
+  * - theme.api.login.rate.limit.idle.window.seconds
+    - Antigüedad a partir de la cual un intento registrado deja de mantener un bucket en memoria; de 1 a 59 se interpreta como 60, y 0 o menos como 300.
+    - ``300``
   * - api.chat.stream.keepalive.interval.ms
     - Intervalo entre los pings de keep-alive de SSE que emite /api/v2/chat/stream. El ping es una línea de solo comentario (": keepalive\\n\\n") que no afecta al flujo de eventos pero neutraliza a los intermediarios (el proxy_read_timeout predeterminado de nginx es 60s) que descartan las conexiones inactivas durante las fases largas del LLM. Establezca <=0 para deshabilitarlo. Unidad: milisegundos.
     - ``15000``

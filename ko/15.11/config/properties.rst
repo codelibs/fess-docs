@@ -71,8 +71,8 @@ one, fill in ``properties.po`` beside this file.
     - 레거시 해시에 대해 로그인 성공 시 수행하는 지연 재해싱.
     - ``true``
   * - app.encrypt.property.pattern
-    - 참고: app.digest.algorithm 은 레거시 비밀번호 검증 전용으로 유지됩니다(업그레이드 이전의 {id} 접두사가 없는 해시). 새 비밀번호에는 사용하지 마십시오. 암호화할 프로퍼티의 정규 표현식 패턴입니다.
-    - ``.*password|.*passphrase|.*key|.*token|.*secret``
+    - 참고: app.digest.algorithm 은 레거시 비밀번호 검증 전용으로 유지됩니다(업그레이드 이전의 {id} 접두사가 없는 해시). 새 비밀번호에는 사용하지 마십시오. 암호화할 프로퍼티의 정규 표현식 패턴입니다. (?i)를 지정하면 대소문자를 구분하지 않고 일치시킵니다.
+    - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
   * - app.log.sensitive.property.pattern
     - 디버그 로그에서 마스킹할 민감한 값의 정규 표현식 패턴(프로퍼티/환경 변수 키에 대해 대소문자를 구분하지 않고 일치 판정).
     - ``.*password.*|.*secret.*|.*key.*|.*token.*|.*credential.*|.*auth.*|.*private.*``
@@ -396,6 +396,9 @@ one, fill in ``properties.po`` beside this file.
   * - rate.limit.cleanup.interval
     - 메모리 누수를 방지하기 위한 클린업 작업 간의 요청 수.
     - ``1000``
+  * - rate.limit.ipv6.prefix.length
+    - 앞부분의 이 비트 수가 같은 IPv6 주소는 속도 제한에서 하나의 클라이언트로 계산합니다(1-128, 128이면 주소마다 따로 계산).
+    - ``64``
 
 봇 챌린지
 ---------
@@ -477,6 +480,15 @@ HTTP
   * - crawler.data.serializer
     - 크롤러 데이터의 시리얼라이저 타입(예: kryo).
     - ``kryo``
+  * - crawler.data.max.bytes
+    - 웹 크롤링과 파일 크롤링이 문서를 색인할 때까지 보관하는 데이터의 최대 크기(바이트). 이를 초과하는 문서는 색인되지 않습니다. 비어 있으면 37000000이며, 0 이하면 제한이 없습니다. crawler.document.tika.max.text.bytes 이상으로 유지하십시오. 37500000을 초과하는 값을 사용하려면 OpenSearch와 크롤러의 -Dopensearch.xcontent.string.length.max도 늘려야 합니다.
+    - (empty)
+  * - crawler.document.max.content.length
+    - 크롤러가 읽는 파일 또는 페이지의 최대 크기(바이트). 비어 있으면 crawler/contentlength.xml의 defaultMaxLength(10485760)입니다. 자체 항목이 있는 MIME 타입은 그 항목을 유지합니다.
+    - (empty)
+  * - crawler.document.max.content.length.mimetypes
+    - MIME 타입별 최대 크기(바이트)이며, 한 줄에 mimetype=bytes를 하나씩 지정합니다. crawler/contentlength.xml의 항목(text/html=2621440)보다 우선합니다.
+    - (empty)
   * - crawler.document.max.site.length
     - 문서 내 사이트 이름의 최대 길이.
     - ``100``
@@ -531,6 +543,21 @@ HTTP
   * - crawler.ignore.content.exception
     - 크롤링 중 콘텐츠 예외 무시 여부.
     - ``true``
+  * - crawler.ignore.max.content.length.exception
+    - 최대 콘텐츠 길이를 초과하는 파일이나 페이지를 콘텐츠 없이 이름으로 색인할지(true), 장애 URL로 기록할지(false) 여부.
+    - ``true``
+  * - crawler.ignore.zip.bomb.exception
+    - zip 폭탄으로 판단된 문서를 콘텐츠 없이 색인할지(true), 장애 URL로 기록할지(false) 여부. crawler.ignore.content.exception이 false이면 콘텐츠 없이 색인되지 않습니다.
+    - ``true``
+  * - crawler.document.tika.max.compression.ratio
+    - Office 문서, 아카이브, 텍스트의 추출기는 텍스트가 max.uncompression.size자보다 길고 문서의 바이트 크기의 max.compression.ratio배보다도 길면 해당 문서를 zip 폭탄으로 판단합니다.
+    - ``2``
+  * - crawler.document.tika.max.uncompression.size
+    -
+    - ``10000000``
+  * - crawler.document.tika.max.text.bytes
+    - 추출기가 보관하는 텍스트의 최대 크기(UTF-8 바이트)이며 나머지는 잘립니다. 비어 있으면 36000000입니다. 37000000바이트를 초과하는 크롤링 데이터는 색인되지 않으므로, 더 큰 값이나 0(제한 없음)을 지정하면 문서가 누락될 수 있습니다.
+    - (empty)
   * - crawler.failure.url.status.codes
     - 장애 URL로 간주하는 HTTP 상태 코드. 5xx는 500부터 599까지를 뜻합니다.
     - ``404,403,410,401,5xx``
@@ -1824,7 +1851,7 @@ HTTP
     - 페이지당 검색 결과의 최대 크기.
     - ``100``
   * - api.param.max.length
-    - v2 API 문자열 쿼리 파라미터(q, sort, collapse_group)의 최대 길이. OWASP API4:2023.
+    - v2 API 문자열 쿼리 파라미터(q, sort, collapse_group)와 /api/v1 및 classic API의 q의 최대 길이. OWASP API4:2023.
     - ``1000``
   * - api.param.max.array.size
     - v2 API 반복 가능 쿼리 파라미터의 최대 값 수.
@@ -2583,6 +2610,12 @@ HTTP
   * - theme.api.login.rate.limit.max.entries
     - 메모리에 보관하는 로그인 속도 제한 버킷의 최대 수이며, 상한에 도달하면 유휴 버킷부터 제거됩니다.
     - ``100000``
+  * - theme.api.login.rate.limit.sweep.interval.seconds
+    - 유휴 속도 제한 버킷을 메모리에서 제거하는 주기이며, 0 이하면 300입니다.
+    - ``300``
+  * - theme.api.login.rate.limit.idle.window.seconds
+    - 기록된 시도가 더 이상 버킷을 메모리에 남겨 두지 않게 되는 경과 시간이며, 1~59는 60으로, 0 이하는 300으로 읽습니다.
+    - ``300``
   * - api.chat.stream.keepalive.interval.ms
     - /api/v2/chat/stream 이 내보내는 SSE keep-alive ping의 간격입니다. ping은 주석만 있는 행(": keepalive\\n\\n")으로 이벤트 스트림에 영향을 주지 않으며, 긴 LLM 단계 동안 유휴 연결을 끊는 중간 장치(nginx의 기본 proxy_read_timeout은 60s)를 무력화합니다. 비활성화하려면 <=0으로 설정하십시오. 단위: 밀리초.
     - ``15000``

@@ -735,6 +735,19 @@ Bis 15.10 galten ``crawler.web.protocols`` (Standard: ``http,https``) und ``craw
 - Wenn Sie ein Protokoll zu ``crawler.web.protocols`` hinzufügen, können Web-Crawl-Konfigurationen es auch in ihren Start-URLs verwenden.
 - Wenn Sie ``file`` aus ``crawler.file.protocols`` entfernt haben, werden lokale Pfade, die als ``file:``-URLs gecrawlt werden, jetzt übersprungen.
 
+.. _upgrade-1511-crawl-limits:
+
+Große Dateien und vermutete Zip-Bomben werden ohne Inhalt indexiert
+-------------------------------------------------------------------
+
+15.10 zeichnete eine Datei oder Seite über der maximalen Inhaltslänge und ein Dokument, das der Tika-Extraktor für eine Zip-Bombe hielt, als Fehler-URL auf und indexierte sie nicht. 15.11 indexiert sie ohne Inhalt und mit ihren Berechtigungen, sodass sie über ihren Namen gefunden werden können, und schreibt eine Warnung in das Crawler-Log (``The content is over the maximum length`` oder ``Could not extract a text``). Eine Sitemap über der Grenze ist weiterhin ein Fehler. Die geänderte Größengrenze betrifft Datenspeicher-Crawls nicht. Die unten beschriebene strengere Zip-Bomben-Prüfung gilt auch für sie, und ein Datenspeicher-Crawl behandelt eine vermutete Zip-Bombe so, wie sein Plugin eine fehlgeschlagene Extraktion behandelt.
+
+- Um sie in Web- und Datei-Crawls wieder als Fehler-URLs aufzuzeichnen, setzen Sie ``crawler.ignore.max.content.length.exception=false`` oder ``crawler.ignore.zip.bomb.exception=false`` in ``fess_config.properties``.
+- Die Prüfung auf Zip-Bomben ist strenger. 15.10 hielt einen Text mit mehr als 10.000.000 Zeichen nur dann für eine Zip-Bombe, wenn er auch mehr als 100-mal so groß wie die Datei war; 15.11 tut dies schon bei mehr als dem 2-Fachen, sodass ein großes gewöhnliches Archiv oder Office-Dokument ohne seinen Text indexiert werden kann. Setzen Sie ``crawler.document.tika.max.compression.ratio=100``, um seinen Text wie 15.10 zu übernehmen (dafür benötigt der Crawler mehr Heap).
+- Die Grenzen lassen sich jetzt in ``fess_config.properties`` festlegen (siehe :doc:`../config/crawler-basic`). Wenn Sie eine eigene Kopie von ``crawler/contentlength.xml``, ``crawler_opensearch+dataService.xml`` oder ``crawler/extractor+tikaExtractor.xml`` in ``app/WEB-INF/classes`` verwenden, übernehmen Sie die Datei von 15.11 und legen Sie Ihre Werte mit diesen Schlüsseln fest: Eine für 15.10 erstellte Kopie liest sie nicht.
+- Eine URL, die die „Fehleranzahlschwelle“ des Bildschirms „Allgemein“ erreicht hat, wird weiterhin übersprungen. Löschen Sie die Fehler-URLs solcher Dateien, um sie erneut zu crawlen.
+- Ein Dokument ohne Inhalt wird erst wieder gelesen, wenn sich die Datei ändert. Nachdem Sie eine Grenze geändert haben, führen Sie einmal einen Crawl aus, bei dem „Letzte Änderung prüfen“ auf dem Bildschirm „Allgemein“ deaktiviert ist.
+
 .. _upgrade-1511-password-change:
 
 Eine Anmeldung mit dem Initialpasswort kann nur das Passwort ändern
@@ -796,13 +809,18 @@ Einer aus 15.10 übernommenen ``fess_config.properties`` (beim ZIP-Verfahren kop
 
 - ``api.summary.rate.limit.per.user.per.minute``, ``api.summary.stream.keepalive.interval.ms``
 - ``api.suggest.max.languages``, ``api.suggest.max.terms``
+- ``crawler.data.max.bytes``, ``crawler.document.max.content.length``, ``crawler.document.max.content.length.mimetypes``, ``crawler.document.tika.max.compression.ratio``, ``crawler.document.tika.max.text.bytes``, ``crawler.document.tika.max.uncompression.size``, ``crawler.ignore.max.content.length.exception``, ``crawler.ignore.zip.bomb.exception`` (siehe :ref:`upgrade-1511-crawl-limits`)
 - ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (siehe :doc:`../config/bot-challenge`)
 - ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.log.enabled``, ``rag.summary.max.tokens``, ``rag.summary.rate.limit.notice.enabled`` (siehe :ref:`rag-summary`)
 - ``theme.api.login.rate.limit.idle.window.seconds``, ``theme.api.login.rate.limit.sweep.interval.seconds``
+- ``rate.limit.ipv6.prefix.length``
+- ``thumbnail.html.image.max.pixels`` (siehe :doc:`../config/crawler-thumbnail`)
 
-15.11 verwendet für jeden von ihnen den mitgelieferten Wert und schreibt beim ersten Lesen des Schlüssels einmal pro Schlüssel eine Warnung in ``fess.log``. Die Funktion wird dadurch nicht beeinträchtigt; um die Warnungen zu beenden, ergänzen Sie die Schlüssel aus der Datei von 15.11.
+15.11 verwendet für jeden von ihnen den mitgelieferten Wert und schreibt beim ersten Lesen des Schlüssels einmal pro Schlüssel eine Warnung. Die Warnung steht im Log des Prozesses, der den Schlüssel liest: ``fess.log`` für die Webanwendung und zum Beispiel ``fess-crawler.log`` für einen Crawl. Die Funktion wird dadurch nicht beeinträchtigt; um die Warnungen zu beenden, ergänzen Sie die Schlüssel aus der Datei von 15.11.
 
 Außerdem hat sich der mitgelieferte Wert von ``query.collapse.inner.hits.name`` geändert. Eine übernommene Datei behält ``similar_docs``; ändern Sie den Wert in ``collapsed_docs`` (siehe :ref:`upgrade-1511-result-collapsing`).
+
+Auch der mitgelieferte Wert von ``app.encrypt.property.pattern`` hat sich geändert: Er beginnt jetzt mit ``(?i)`` und passt damit auf Parameternamen unabhängig von der Groß- und Kleinschreibung. Eine übernommene Datei behält den alten Wert, und Parameter wie ``client.proxyPassword`` und ``client.secretKey`` werden dann weiterhin unverschlüsselt gespeichert. Setzen Sie ``app.encrypt.property.pattern=(?i).*password|.*passphrase|.*key|.*token|.*secret``, starten Sie |Fess| neu und speichern Sie jede Crawl- oder Authentifizierungseinstellung mit einem solchen Parameter erneut, um die von 15.10 gespeicherten Werte zu verschlüsseln.
 
 .. _upgrade-1511-ai-summary:
 
@@ -909,8 +927,12 @@ Das ZIP-Verfahren in Schritt 3 kopiert die ``fess_config.properties`` aus der al
      - ``sereq``
      - ``esreq``
      - Das Hilfesymbol des Bildschirms „Anfrage an OpenSearch“ (``/admin/sereq/``) öffnet ``sereq-guide.html``, das nicht existiert. Verwenden Sie ``esreq``, den Namen der Anleitung dieses Bildschirms.
+   * - ``app.encrypt.property.pattern``
+     - ``.*password|.*passphrase|.*key|.*token|.*secret``
+     - ``(?i).*password|.*passphrase|.*key|.*token|.*secret``
+     - Ein Parameter wie ``client.proxyPassword`` oder ``client.secretKey`` wird unverschlüsselt gespeichert. Setzen Sie den Wert von 15.11 und speichern Sie die Einstellung mit dem Parameter erneut.
 
-Nach 15.9 kamen in ``fess_config.properties`` außerdem die folgenden Schlüssel hinzu. 15.10 fügte ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.document.ocr.pdf.max.size``, ``crawler.metadata.content.image.includes``, ``crawler.progress.interval``, ``job.stop.processes.on.shutdown``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled``, ``search.result.link.schemes`` und ``thumbnail.fetch.other.host.enabled`` hinzu. Die von 15.11 hinzugefügten Schlüssel sind unter :ref:`upgrade-1511-carried-over-config` aufgeführt. In einer aus 15.9 übernommenen Datei fehlen sie alle, daher verwendet 15.11 für jeden von ihnen den mitgelieferten Wert und schreibt beim ersten Lesen des Schlüssels einmal pro Schlüssel eine Warnung in ``fess.log``. Ein Schlüssel, den Ihre Konfiguration nicht verwendet (zum Beispiel ``passkey.rp.id``, ``passkey.origins`` und ``passkey.rp.name``, solange Passkeys deaktiviert sind), erzeugt keine Warnung. Die Funktion wird dadurch nicht beeinträchtigt; übernehmen Sie die Schlüssel aus der Datei von 15.11, um die Warnungen zu beenden.
+Nach 15.9 kamen in ``fess_config.properties`` außerdem die folgenden Schlüssel hinzu. 15.10 fügte ``api.search.similar``, ``api.search.similar.rate.limit.per.minute``, ``authentication.local.username.policy``, ``crawler.document.ocr.pdf.max.size``, ``crawler.metadata.content.image.includes``, ``crawler.progress.interval``, ``job.stop.processes.on.shutdown``, ``passkey.enabled``, ``passkey.origins``, ``passkey.rp.id``, ``passkey.rp.name``, ``password.changed.check.interval``, ``query.boost.fuzzy.cjk.enabled``, ``query.boost.fuzzy.digit.enabled``, ``search.result.link.schemes`` und ``thumbnail.fetch.other.host.enabled`` hinzu. Die von 15.11 hinzugefügten Schlüssel sind unter :ref:`upgrade-1511-carried-over-config` aufgeführt. In einer aus 15.9 übernommenen Datei fehlen sie alle, daher verwendet 15.11 für jeden von ihnen den mitgelieferten Wert und schreibt beim ersten Lesen des Schlüssels einmal pro Schlüssel eine Warnung. Die Warnung steht im Log des Prozesses, der den Schlüssel liest: ``fess.log`` für die Webanwendung und zum Beispiel ``fess-crawler.log`` für einen Crawl. Ein Schlüssel, den Ihre Konfiguration nicht verwendet (zum Beispiel ``passkey.rp.id``, ``passkey.origins`` und ``passkey.rp.name``, solange Passkeys deaktiviert sind), erzeugt keine Warnung. Die Funktion wird dadurch nicht beeinträchtigt; übernehmen Sie die Schlüssel aus der Datei von 15.11, um die Warnungen zu beenden.
 
 .. _upgrade-1510-failure-url:
 
@@ -921,7 +943,7 @@ Bis 15.9 wurde eine Seite, die mit HTTP 500 antwortete, weder indexiert noch als
 
 Eine aus 15.9 übernommene ``fess_config.properties`` enthält noch die alte Liste, und dann wird eine Seite, die mit HTTP 500 antwortet, weiterhin nicht aufgezeichnet. Ergänzen Sie ``5xx`` in der Liste oder vergleichen Sie die Datei mit der von 15.11, und starten Sie |Fess| neu. Eine Liste, die Sie selbst festgelegt haben, ändert das Upgrade nicht; ergänzen Sie ``5xx`` auch dort, wenn diese Seiten aufgezeichnet werden sollen. 15.9 und früher lesen jeden Eintrag der Liste als Zahl und können ``5xx`` nicht lesen; entfernen Sie den Eintrag daher, bevor Sie zurückrollen (siehe die Warnung unter :ref:`Rollback-Verfahren <upgrade-1510-rollback-5xx>`).
 
-Ein Dokument, das der Tika-Extraktor als vermutete Zip-Bombe ablehnt, wird jetzt als Fehler-URL aufgezeichnet und nicht indexiert, auch wenn ``crawler.ignore.content.exception`` ``true`` ist (Standard). Bis 15.9 wurde es ohne Inhalt indexiert. Andere Inhaltsfehler, die diese Einstellung ignoriert, bleiben unverändert. Der Extraktor hält ein Dokument für eine Zip-Bombe, wenn sein extrahierter Text länger als ``maxUncompressionSize`` (10.000.000 Zeichen) und zugleich mehr als ``maxCompressionRatio``-mal so lang ist wie die gelesenen Bytes; beide Werte stehen in ``crawler/extractor+tikaExtractor.xml``. Das Verhältnis beträgt 100 (der Standardwert von Tika), sodass ein gewöhnliches Archiv oder Office-Dokument mit Text, das auf das Mehrfache bis einige Dutzendfache anwächst, unabhängig von seiner Größe indexiert wird. Erhöhen Sie ``maxCompressionRatio``, wenn Sie ein stärker komprimierbares Dokument indexieren müssen, oder senken Sie den Wert für eine strengere Prüfung.
+15.10 machte außerdem ein Dokument, das der Tika-Extraktor als vermutete Zip-Bombe ablehnte, zu einer Fehler-URL, die nicht indexiert wird. In 15.11 ist das nicht so: Mit den Standardeinstellungen wird ein solches Dokument ohne Inhalt indexiert, es wird keine Fehler-URL aufgezeichnet, und eine Warnung wird in das Crawler-Log geschrieben. Mit ``crawler.ignore.zip.bomb.exception=false`` oder ``crawler.ignore.content.exception=false`` wird es als Fehler-URL aufgezeichnet und nicht indexiert. Der Extraktor hält ein Dokument für eine Zip-Bombe, wenn sein extrahierter Text länger als ``crawler.document.tika.max.uncompression.size`` (10.000.000 Zeichen) und zugleich mehr als ``crawler.document.tika.max.compression.ratio``-mal (2) so lang wie die Dateigröße in Byte ist. Die beiden Grenzen sind jetzt Schlüssel in ``fess_config.properties`` und keine Eigenschaften in ``crawler/extractor+tikaExtractor.xml``; siehe :ref:`upgrade-1511-crawl-limits`.
 
 .. _upgrade-1510-robots-txt:
 
