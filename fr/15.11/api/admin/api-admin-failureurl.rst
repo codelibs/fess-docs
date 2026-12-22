@@ -262,7 +262,7 @@ Types d'erreurs
    * - ``org.codelibs.fess.exception.ContentNotFoundException``
      - URL ayant retourné un code de statut HTTP configuré dans ``crawler.failure.url.status.codes`` (défaut : 404, 403, 410, 401, 5xx ; ``5xx`` représente 500 à 599)
    * - ``org.codelibs.fess.crawler.exception.MaxLengthExceededException``
-     - Le contenu a dépassé la longueur maximale autorisée
+     - Le contenu a dépassé la longueur maximale autorisée. Enregistré principalement pour un sitemap, et pour un fichier ou une page qui dépasse la taille maximale avec ``crawler.ignore.max.content.length.exception=false``. Avec ``crawler.ignore.content.exception=false``, il est aussi enregistré lorsqu'un extracteur dépasse sa propre limite (par exemple la taille ou le nombre d'entrées d'une archive, ou la taille d'un message EML). Par défaut, un fichier ou une page qui dépasse la taille maximale est indexé sans son contenu
 
 Exemples d'utilisation
 ======================

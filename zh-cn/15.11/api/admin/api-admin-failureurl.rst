@@ -262,7 +262,7 @@ FailureUrl API是用于管理 |Fess| 爬取失败URL的API。
    * - ``org.codelibs.fess.exception.ContentNotFoundException``
      - 返回了 ``crawler.failure.url.status.codes`` 中配置的HTTP状态码（默认：404、403、410、401、5xx。``5xx`` 表示 500～599）的URL
    * - ``org.codelibs.fess.crawler.exception.MaxLengthExceededException``
-     - 内容超过最大长度限制
+     - 内容超过最大长度限制。主要在站点地图，以及 ``crawler.ignore.max.content.length.exception=false`` 时超过最大大小的文件或页面上记录。``crawler.ignore.content.exception=false`` 时，超过提取器自身的上限（如归档文件的大小或条目数、EML 邮件的大小）也会记录。默认情况下，超过最大大小的文件或页面会不含内容地编入索引
 
 使用示例
 ========
