@@ -13,11 +13,38 @@ Standardmäßig hält jeder |Fess|-Knoten seine HTTP-Sitzungen im eigenen Arbeit
 
 Zum Hinzufügen oder Entfernen eines SSO-Plugins, wodurch alle gespeicherten Sitzungen ungültig werden, siehe den Hinweis in :doc:`sso-saml`.
 
+Die Variable setzen
+===================
+
+Setzen Sie ``FESS_SESSION_STORE=opensearch`` auf jedem Knoten wie folgt und starten Sie |Fess| neu.
+
+- ZIP-Paket: Führen Sie ``export FESS_SESSION_STORE=opensearch`` in der Shell aus, die ``bin/fess`` startet, oder fügen Sie diese Zeile in ``bin/fess.in.sh`` ein. Wenn Sie unter Windows ``bin\fess.bat`` starten, fügen Sie ``set FESS_SESSION_STORE=opensearch`` in ``bin\fess.in.bat`` ein. Ein mit ``service.bat`` registrierter Windows-Dienst erhält ``FESS_SESSION_STORE`` nicht aus ``fess.in.bat``; legen Sie dafür eine Systemumgebungsvariable an.
+- RPM/DEB-Paket: Fügen Sie ``FESS_SESSION_STORE=opensearch`` in die Umgebungsdatei ein, ``/etc/sysconfig/fess`` (RPM) bzw. ``/etc/default/fess`` (DEB). Wenn Sie |Fess| mit dem SysV-Init-Skript (``/etc/init.d/fess``) starten, schreiben Sie ``export FESS_SESSION_STORE=opensearch``.
+- Docker: Tragen Sie die Variable unter ``environment`` des |Fess|-Dienstes in ``compose.yaml`` ein::
+
+      services:
+        fess01:
+          environment:
+            - "FESS_SESSION_STORE=opensearch"
+
+Wie Sie den Sitzungs-Timeout ändern, lesen Sie unter :ref:`session-timeout`. Verwenden Sie auf allen Knoten denselben Wert.
+
 Speichern und Fehlerfälle
 =========================
 
 Ein Knoten speichert die Sitzungen, die eine Anfrage berührt hat, in der Suchmaschine, bevor er die Antwort sendet. Ein Client, der seine nächste Anfrage direkt nach der Antwort an einen anderen Knoten sendet, zum Beispiel direkt nach der Anmeldung, findet die Sitzung dort daher. Änderungen, die nach dem Beginn der Antwort erfolgen, werden am Ende der Anfrage gespeichert.
 
-Kann die Suchmaschine nicht gelesen oder beschrieben werden, wird die Anfrage dennoch beantwortet, und im Protokoll erscheint eine Warnung wie „Failed to save the session to the session store.“ oder „Failed to load the session from the session store. The session is kept in memory only.“ (höchstens einmal pro Minute). Der Knoten hält die Sitzung dann nur in seinem eigenen Arbeitsspeicher, und die anderen Knoten sehen sie nicht, bis sie wieder gespeichert werden kann. Kann eine Abmeldung die gespeicherte Sitzung nicht löschen, lehnt der Knoten diese Sitzung fortan ab, die anderen Knoten akzeptieren sie jedoch, bis sie abläuft.
+Kann die Suchmaschine nicht gelesen oder beschrieben werden, wird die Anfrage dennoch beantwortet, und im Protokoll erscheint eine Warnung wie „Failed to save the session to the session store.“ oder „Failed to load the session from the session store. The session is kept in memory only.“ (höchstens einmal pro Minute). Der Knoten hält die Sitzung dann nur in seinem eigenen Arbeitsspeicher, und die anderen Knoten sehen sie nicht, bis sie wieder gespeichert werden kann. Ein Knoten, der keine Kopie der Sitzung besitzt und sie nicht lesen kann, behandelt die Anfrage als nicht angemeldet, sodass der Benutzer abgemeldet werden kann. Kann eine Abmeldung die gespeicherte Sitzung nicht löschen, lehnt der Knoten diese Sitzung fortan ab, die anderen Knoten akzeptieren sie jedoch, bis sie abläuft. Der Knoten merkt sich die abgelehnten Sitzungen nur im Arbeitsspeicher (die letzten 1.024) und vergisst sie beim Neustart.
 
 Ohne ``FESS_SESSION_STORE`` hält jeder Knoten seine Sitzungen nur im eigenen Arbeitsspeicher, und ein Client, der an einen anderen Knoten geleitet wird, ist dort nicht angemeldet. Teilen Sie die Sitzungen wie oben beschrieben, oder lassen Sie den Load Balancer jeden Client immer demselben Knoten zuweisen.
+
+Was die Knoten nicht teilen
+===========================
+
+- Die Suchbedingungen und Seitennummern der Listen in der Verwaltungsoberfläche werden je Knoten gehalten. Verwenden Sie für die Verwaltungsoberfläche Sticky Sessions auf dem Load Balancer.
+- Bearbeiten mehrere Knoten gleichzeitig Anfragen derselben Sitzung, ersetzt der letzte Speichervorgang die gesamte Sitzung, und die Änderungen eines anderen Knotens gehen verloren.
+
+Den Sitzungsindex löschen
+=========================
+
+Wird der Index ``fess_config.session`` gelöscht, während Knoten laufen, legt der nächste Speichervorgang ihn ohne das richtige Mapping neu an. Zum Löschen stoppen Sie alle Knoten, löschen den Index und starten dann die Knoten; dabei wird er mit der richtigen Definition angelegt.

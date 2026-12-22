@@ -224,6 +224,32 @@ Befolgen Sie das Prinzip der geringsten Rechte: Gewähren Sie die Administratorr
 2. Erstellen Sie die erforderlichen Rollen
 3. Weisen Sie Benutzern unter „Benutzer“ → „Benutzer“ Rollen zu
 
+.. _session-timeout:
+
+Sitzungs-Timeout
+----------------
+
+Eine HTTP-Sitzung einschließlich der Anmeldung läuft nach 30 Minuten ohne Anfrage ab. Um das zu ändern, fügen Sie ``<session-timeout>`` (in Minuten) in das Element ``<session-config>`` von ``app/WEB-INF/web.xml`` ein und starten |Fess| neu::
+
+    <session-config>
+      <session-timeout>60</session-timeout>
+      <cookie-config>
+        <http-only>true</http-only>
+      </cookie-config>
+      <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+``web.xml`` liegt an folgendem Ort. Ein Upgrade ersetzt die Datei, nehmen Sie die Änderung danach also erneut vor.
+
+- ZIP-Paket: ``app/WEB-INF/web.xml`` im entpackten Verzeichnis
+- RPM/DEB-Paket: ``/usr/share/fess/app/WEB-INF/web.xml``
+- Docker: ``/usr/share/fess/app/WEB-INF/web.xml`` im Container. Kopieren Sie die Datei mit ``docker compose cp fess01:/usr/share/fess/app/WEB-INF/web.xml .`` heraus, bearbeiten Sie sie und binden Sie sie ein. Wenn Sie die Image-Version wechseln, kopieren Sie die Datei des neuen Images erneut::
+
+      services:
+        fess01:
+          volumes:
+            - ./web.xml:/usr/share/fess/app/WEB-INF/web.xml:ro
+
 Audit-Protokollierung
 ----------------------
 

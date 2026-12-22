@@ -224,6 +224,32 @@ Nginx 访问限制示例::
 2. 创建必要的角色
 3. 在“用户”→“用户”中为用户分配角色
 
+.. _session-timeout:
+
+会话超时时间
+------------
+
+HTTP会话（包括登录状态）在30分钟内没有请求时会失效。如需修改，请在 ``app/WEB-INF/web.xml`` 的 ``<session-config>`` 中添加 ``<session-timeout>`` （单位为分钟），然后重新启动 |Fess| 。示例如下::
+
+    <session-config>
+      <session-timeout>60</session-timeout>
+      <cookie-config>
+        <http-only>true</http-only>
+      </cookie-config>
+      <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+``web.xml`` 位于以下位置。升级时该文件会被替换，因此需要重新修改。
+
+- ZIP版：解压目录中的 ``app/WEB-INF/web.xml``
+- RPM/DEB版：``/usr/share/fess/app/WEB-INF/web.xml``
+- Docker：容器中的 ``/usr/share/fess/app/WEB-INF/web.xml``。请用 ``docker compose cp fess01:/usr/share/fess/app/WEB-INF/web.xml .`` 取出，编辑后挂载。更换镜像版本后，请从新镜像重新取出该文件::
+
+      services:
+        fess01:
+          volumes:
+            - ./web.xml:/usr/share/fess/app/WEB-INF/web.xml:ro
+
 审计日志
 --------
 

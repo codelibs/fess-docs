@@ -977,7 +977,7 @@ The ``fess_config.session`` Index for Sessions
 
 15.10 adds an opt-in store that keeps the HTTP sessions in the search engine, so that several |Fess| nodes can share them. It is on only when the environment variable ``FESS_SESSION_STORE`` is ``opensearch`` on the node; without it, every node keeps its sessions in memory as before (see :doc:`../config/session-store`).
 
-Even while the store is off, |Fess| creates the index ``fess_config.session`` at every startup. The index is a member of the ``fess_config`` alias, which is why the alias has 27 indices in 15.11 (26 in 15.9). The index is excluded from the backup export, so ``fess_config.bulk`` holds no session record even while sessions are stored.
+Even while the store is off, |Fess| creates the index ``fess_config.session`` at startup if it is missing. 15.11 creates it outside the ``fess_config`` alias, so the alias has 26 indices, as in 15.9. An index that 15.10 created stays in the alias, which then has 27 indices. In both cases, the index is excluded from the backup export, so ``fess_config.bulk`` holds no session record even while sessions are stored.
 
 .. _upgrade-1510-passkey:
 

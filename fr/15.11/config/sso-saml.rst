@@ -406,6 +406,8 @@ Paramètres de signature
    Enregistrez aussi l'URL ``/sso/logout`` pour la liaison POST côté IdP ; une LogoutResponse que l'IdP
    envoie par POST au service Assertion Consumer n'est pas reconnue.
 
+   Une déconnexion unique lancée par l'IdP ne met fin à la session |Fess| que si la LogoutRequest passe par le navigateur de l'utilisateur (front channel), car |Fess| met fin à la session de ce navigateur. Une LogoutRequest que l'IdP envoie directement à |Fess| (back channel) est acceptée, mais ne met fin à aucune session.
+
 Paramètres de chiffrement
 -------------------------
 
@@ -602,7 +604,7 @@ Impossible de retourner à |Fess| après l'authentification
   conteneur de servlets, 30 minutes, s'applique donc, et elle est plus courte que les 3600 secondes
   de ``saml.request.id.ttl``, si bien que la session est écartée en premier. Augmenter uniquement
   ``saml.request.id.ttl`` ne laisse pas plus de temps aux utilisateurs pour terminer la connexion
-  chez l'IdP : allongez aussi le délai d'expiration de session
+  chez l'IdP : allongez aussi le délai d'expiration de session (voir :ref:`session-timeout`)
 
 La validation de Destination ou de Recipient échoue
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

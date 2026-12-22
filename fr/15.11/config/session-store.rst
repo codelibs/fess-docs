@@ -13,11 +13,38 @@ Par défaut, chaque nœud |Fess| conserve ses sessions HTTP dans sa propre mémo
 
 Pour l'ajout ou la suppression d'un plugin SSO, qui invalide toutes les sessions stockées, voir la note de :doc:`sso-saml`.
 
+Définir la variable
+===================
+
+Définissez ``FESS_SESSION_STORE=opensearch`` sur chaque nœud comme suit, puis redémarrez |Fess|.
+
+- Paquet ZIP : exécutez ``export FESS_SESSION_STORE=opensearch`` dans le shell qui lance ``bin/fess``, ou ajoutez cette ligne à ``bin/fess.in.sh``. Sous Windows, si vous lancez ``bin\fess.bat``, ajoutez ``set FESS_SESSION_STORE=opensearch`` à ``bin\fess.in.bat``. Un service Windows enregistré avec ``service.bat`` ne reçoit pas ``FESS_SESSION_STORE`` depuis ``fess.in.bat`` ; définissez-la comme variable d'environnement système.
+- Paquet RPM/DEB : ajoutez ``FESS_SESSION_STORE=opensearch`` au fichier d'environnement, ``/etc/sysconfig/fess`` (RPM) ou ``/etc/default/fess`` (DEB). Si vous lancez |Fess| avec le script d'initialisation SysV (``/etc/init.d/fess``), écrivez ``export FESS_SESSION_STORE=opensearch``.
+- Docker : ajoutez la variable à ``environment`` du service |Fess| dans ``compose.yaml``::
+
+      services:
+        fess01:
+          environment:
+            - "FESS_SESSION_STORE=opensearch"
+
+Pour modifier le délai d'expiration de session, voir :ref:`session-timeout`. Utilisez la même valeur sur tous les nœuds.
+
 Enregistrement et pannes
 ========================
 
 Un nœud enregistre dans le moteur de recherche les sessions qu'une requête a utilisées avant d'envoyer la réponse ; un client qui envoie sa requête suivante à un autre nœud juste après la réponse, par exemple juste après une connexion, y retrouve donc la session. Les modifications faites après le début de la réponse sont enregistrées à la fin de la requête.
 
-Lorsque le moteur de recherche ne peut pas être lu ou écrit, la requête reçoit tout de même sa réponse et un avertissement tel que « Failed to save the session to the session store. » ou « Failed to load the session from the session store. The session is kept in memory only. » est écrit dans le journal (au plus une fois par minute). Le nœud ne conserve alors la session que dans sa propre mémoire, et les autres nœuds ne la voient pas tant qu'elle ne peut pas être de nouveau enregistrée. Lorsqu'une déconnexion ne peut pas supprimer la session stockée, le nœud refuse désormais cette session, mais les autres nœuds l'acceptent jusqu'à son expiration.
+Lorsque le moteur de recherche ne peut pas être lu ou écrit, la requête reçoit tout de même sa réponse et un avertissement tel que « Failed to save the session to the session store. » ou « Failed to load the session from the session store. The session is kept in memory only. » est écrit dans le journal (au plus une fois par minute). Le nœud ne conserve alors la session que dans sa propre mémoire, et les autres nœuds ne la voient pas tant qu'elle ne peut pas être de nouveau enregistrée. Un nœud qui ne possède pas de copie de la session et ne peut pas la lire traite la requête comme non connectée ; l'utilisateur peut donc être déconnecté. Lorsqu'une déconnexion ne peut pas supprimer la session stockée, le nœud refuse désormais cette session, mais les autres nœuds l'acceptent jusqu'à son expiration. Le nœud ne mémorise les sessions refusées qu'en mémoire (les 1 024 dernières) et les oublie à son redémarrage.
 
 Sans ``FESS_SESSION_STORE``, chaque nœud ne conserve ses sessions que dans sa propre mémoire, et un client dirigé vers un autre nœud n'y est pas connecté. Partagez les sessions comme décrit ci-dessus, ou configurez le répartiteur de charge pour qu'il dirige toujours chaque client vers le même nœud.
+
+Ce qui n'est pas partagé entre les nœuds
+========================================
+
+- Les critères de recherche et les numéros de page des listes de l'interface d'administration sont conservés par chaque nœud. Utilisez des sessions persistantes (sticky sessions) sur le répartiteur de charge pour l'interface d'administration.
+- Lorsque plusieurs nœuds traitent en même temps des requêtes de la même session, le dernier enregistrement remplace la session entière et les changements d'un autre nœud sont perdus.
+
+Supprimer l'index des sessions
+==============================
+
+Si l'index ``fess_config.session`` est supprimé pendant que des nœuds fonctionnent, le prochain enregistrement le recrée sans le mapping voulu. Pour le supprimer, arrêtez tous les nœuds, supprimez l'index, puis démarrez les nœuds, qui le créent avec la bonne définition.

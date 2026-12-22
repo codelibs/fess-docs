@@ -13,11 +13,38 @@
 
 关于添加或删除SSO插件会使所有已保存的会话失效，请参阅 :doc:`sso-saml` 中的说明。
 
+设置方法
+========
+
+请在所有节点上按如下方式指定 ``FESS_SESSION_STORE=opensearch``，然后重新启动 |Fess| 。
+
+- ZIP版：在启动 ``bin/fess`` 的shell中执行 ``export FESS_SESSION_STORE=opensearch``，或将该行添加到 ``bin/fess.in.sh``。在Windows上启动 ``bin\fess.bat`` 时，请在 ``bin\fess.in.bat`` 中添加 ``set FESS_SESSION_STORE=opensearch``。用 ``service.bat`` 注册的Windows服务不会从 ``fess.in.bat`` 获得 ``FESS_SESSION_STORE``，请将其设置为系统环境变量。
+- RPM/DEB版：在环境配置文件（RPM为 ``/etc/sysconfig/fess``，DEB为 ``/etc/default/fess``）中添加 ``FESS_SESSION_STORE=opensearch``。如果使用SysV init脚本（``/etc/init.d/fess``）启动，请写为 ``export FESS_SESSION_STORE=opensearch``。
+- Docker：在 ``compose.yaml`` 中 |Fess| 服务的 ``environment`` 里添加::
+
+      services:
+        fess01:
+          environment:
+            - "FESS_SESSION_STORE=opensearch"
+
+修改会话超时时间的方法请参阅 :ref:`session-timeout`。请在所有节点上使用相同的值。
+
 保存时机与故障时的行为
 ======================
 
 节点在发送响应之前，会将请求所涉及的会话保存到搜索引擎。因此，在登录之后等响应刚结束就向其他节点发送下一次请求的客户端，也能在该节点上找到会话。响应开始发送之后所做的更改，会在请求结束时保存。
 
-无法读取或写入搜索引擎时，请求仍会正常响应，并在日志中记录“Failed to save the session to the session store.”或“Failed to load the session from the session store. The session is kept in memory only.”之类的警告（最多每分钟一次）。此时节点只在自己的内存中保留该会话，在能够再次保存之前，其他节点看不到它。注销时无法删除已保存的会话时，该节点此后会拒绝该会话，但其他节点在会话过期之前仍会接受它。
+无法读取或写入搜索引擎时，请求仍会正常响应，并在日志中记录“Failed to save the session to the session store.”或“Failed to load the session from the session store. The session is kept in memory only.”之类的警告（最多每分钟一次）。此时节点只在自己的内存中保留该会话，在能够再次保存之前，其他节点看不到它。没有该会话副本的节点在读取失败时，会将请求视为未登录，因此用户可能会被注销。注销时无法删除已保存的会话时，该节点此后会拒绝该会话，但其他节点在会话过期之前仍会接受它。节点只在内存中记录它拒绝的会话（最近的1024个），重新启动后即丢失该记录。
 
 未设置 ``FESS_SESSION_STORE`` 时，每个节点只在自己的内存中保存会话，被分配到其他节点的客户端在该节点上处于未登录状态。请按上文共享会话，或让负载均衡器始终将同一客户端分配到同一节点。
+
+节点之间不共享的内容
+====================
+
+- 管理界面列表的搜索条件和页码由各节点分别保存。请对管理界面使用负载均衡器的粘性会话。
+- 多个节点同时处理同一会话的请求时，最后一次保存会替换整个会话，其他节点所做的更改会丢失。
+
+删除会话索引时
+==============
+
+在节点运行期间删除 ``fess_config.session`` 索引后，下一次保存会重新创建一个没有正确映射的索引。如需删除，请先停止所有节点，删除索引，然后启动节点，启动时会按正确的定义创建索引。

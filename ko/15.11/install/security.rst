@@ -224,6 +224,32 @@ Nginx에서 액세스 제한 예::
 2. 필요한 역할 생성
 3. "사용자"→"사용자"에서 사용자에게 역할 할당
 
+.. _session-timeout:
+
+세션 타임아웃
+-------------
+
+HTTP 세션(로그인 상태 포함)은 30분 동안 요청이 없으면 만료됩니다. 변경하려면 ``app/WEB-INF/web.xml`` 의 ``<session-config>`` 에 ``<session-timeout>`` (분 단위)을 추가하고 |Fess| 를 재시작합니다::
+
+    <session-config>
+      <session-timeout>60</session-timeout>
+      <cookie-config>
+        <http-only>true</http-only>
+      </cookie-config>
+      <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+``web.xml`` 의 위치는 다음과 같습니다. 업그레이드하면 파일이 교체되므로 다시 변경하십시오.
+
+- ZIP 버전: 압축을 푼 디렉터리의 ``app/WEB-INF/web.xml``
+- RPM / DEB 버전: ``/usr/share/fess/app/WEB-INF/web.xml``
+- Docker: 컨테이너의 ``/usr/share/fess/app/WEB-INF/web.xml``. ``docker compose cp fess01:/usr/share/fess/app/WEB-INF/web.xml .`` 로 꺼내 편집한 후 마운트합니다. 이미지 버전을 바꾼 경우에는 새 이미지의 파일을 다시 꺼내십시오::
+
+      services:
+        fess01:
+          volumes:
+            - ./web.xml:/usr/share/fess/app/WEB-INF/web.xml:ro
+
 감사 로그
 ------------
 

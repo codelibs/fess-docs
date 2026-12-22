@@ -1062,7 +1062,7 @@ L'index ``fess_config.session`` pour les sessions
 
 La 15.10 ajoute un magasin optionnel qui conserve les sessions HTTP dans le moteur de recherche, afin que plusieurs nœuds |Fess| puissent les partager. Il n'est actif que si la variable d'environnement ``FESS_SESSION_STORE`` vaut ``opensearch`` sur le nœud ; sans elle, chaque nœud conserve ses sessions en mémoire comme avant (voir :doc:`../config/session-store`).
 
-Même lorsque le magasin est désactivé, |Fess| crée l'index ``fess_config.session`` à chaque démarrage. L'index est membre de l'alias ``fess_config``, ce qui explique que l'alias compte 27 index dans la 15.11 (26 dans la 15.9). L'index est exclu de l'export de sauvegarde ; ``fess_config.bulk`` ne contient donc aucun enregistrement de session, même lorsque des sessions sont stockées.
+Même lorsque le magasin est désactivé, |Fess| crée au démarrage l'index ``fess_config.session`` s'il n'existe pas. La 15.11 le crée hors de l'alias ``fess_config``, qui compte donc 26 index, comme dans la 15.9. Un index créé par la 15.10 reste dans l'alias, qui en compte alors 27. Dans les deux cas, l'index est exclu de l'export de sauvegarde ; ``fess_config.bulk`` ne contient donc aucun enregistrement de session, même lorsque des sessions sont stockées.
 
 .. _upgrade-1510-passkey:
 

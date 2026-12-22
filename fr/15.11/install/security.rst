@@ -246,6 +246,32 @@ Conformément au principe du moindre privilège, accordez le rôle administrateu
 2. Créez les rôles nécessaires
 3. Attribuez des rôles aux utilisateurs dans « Utilisateur » → « Utilisateur »
 
+.. _session-timeout:
+
+Délai d'expiration de session
+-----------------------------
+
+Une session HTTP, connexion comprise, expire après 30 minutes sans requête. Pour modifier ce délai, ajoutez ``<session-timeout>`` (en minutes) à l'élément ``<session-config>`` de ``app/WEB-INF/web.xml``, puis redémarrez |Fess|::
+
+    <session-config>
+      <session-timeout>60</session-timeout>
+      <cookie-config>
+        <http-only>true</http-only>
+      </cookie-config>
+      <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+``web.xml`` se trouve à l'emplacement suivant. Une mise à niveau remplace le fichier : refaites la modification ensuite.
+
+- Paquet ZIP : ``app/WEB-INF/web.xml`` dans le répertoire décompressé
+- Paquet RPM/DEB : ``/usr/share/fess/app/WEB-INF/web.xml``
+- Docker : ``/usr/share/fess/app/WEB-INF/web.xml`` dans le conteneur. Copiez-le avec ``docker compose cp fess01:/usr/share/fess/app/WEB-INF/web.xml .``, modifiez-le et montez-le. Lorsque vous changez de version d'image, copiez à nouveau le fichier de la nouvelle image::
+
+      services:
+        fess01:
+          volumes:
+            - ./web.xml:/usr/share/fess/app/WEB-INF/web.xml:ro
+
 Journalisation d'audit
 ------------------------
 

@@ -392,6 +392,8 @@ Signature Settings
    Register the ``/sso/logout`` URL for the POST binding on the IdP side as well; a LogoutResponse
    that the IdP posts to the assertion consumer service is not recognized.
 
+   An IdP-initiated single logout ends the |Fess| session only when the LogoutRequest arrives through the user's browser (front channel), because |Fess| ends the session of that browser. A LogoutRequest that the IdP sends directly to |Fess| (back channel) is accepted but ends no session.
+
 Encryption Settings
 -------------------
 
@@ -587,7 +589,7 @@ Cannot return to Fess after authentication
 - |Fess| leaves ``session-timeout`` unset in ``app/WEB-INF/web.xml``, so the servlet container's
   default of 30 minutes applies and is shorter than the 3600 seconds of ``saml.request.id.ttl``.
   Raising ``saml.request.id.ttl`` on its own therefore does not give users longer to finish logging
-  in at the IdP: raise the session timeout as well
+  in at the IdP: raise the session timeout as well (see :ref:`session-timeout`)
 
 Destination or Recipient validation fails
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

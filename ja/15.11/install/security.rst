@@ -224,6 +224,32 @@ Nginx でのアクセス制限例::
 2. 必要なロールを作成
 3. 「ユーザー」→「ユーザー」でユーザーにロールを割り当て
 
+.. _session-timeout:
+
+セッションの有効期限
+--------------------
+
+HTTP セッション（ログイン状態を含む）は、30 分間リクエストがないと無効になります。変更するには、 ``app/WEB-INF/web.xml`` の ``<session-config>`` に ``<session-timeout>`` （分単位）を追加して |Fess| を再起動します::
+
+    <session-config>
+      <session-timeout>60</session-timeout>
+      <cookie-config>
+        <http-only>true</http-only>
+      </cookie-config>
+      <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+``web.xml`` は次の場所にあります。アップグレードするとファイルは置き換わるため、変更し直してください。
+
+- ZIP 版: 展開したディレクトリの ``app/WEB-INF/web.xml``
+- RPM / DEB 版: ``/usr/share/fess/app/WEB-INF/web.xml``
+- Docker: コンテナ内の ``/usr/share/fess/app/WEB-INF/web.xml`` 。 ``docker compose cp fess01:/usr/share/fess/app/WEB-INF/web.xml .`` で取り出して編集し、マウントします。イメージのバージョンを変えた場合は、新しいイメージのファイルを取り出し直してください::
+
+      services:
+        fess01:
+          volumes:
+            - ./web.xml:/usr/share/fess/app/WEB-INF/web.xml:ro
+
 監査ログ
 --------
 
