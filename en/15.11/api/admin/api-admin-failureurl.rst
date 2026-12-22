@@ -265,7 +265,7 @@ depending on the exception that was raised. The following are representative exa
    * - ``org.codelibs.fess.exception.ContentNotFoundException``
      - URL that returned an HTTP status code configured in ``crawler.failure.url.status.codes`` (default: 404, 403, 410, 401, 5xx; ``5xx`` stands for 500-599)
    * - ``org.codelibs.fess.crawler.exception.MaxLengthExceededException``
-     - Content exceeded the maximum length
+     - Content exceeded the maximum length. Recorded for a sitemap, for a page of the Playwright crawler, and for a web or file crawl with ``crawler.ignore.max.content.length.exception=false``; by default a file or page over the maximum size is indexed without its content instead
 
 Usage Examples
 ==============

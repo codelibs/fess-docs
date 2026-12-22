@@ -262,7 +262,7 @@ Types d'erreurs
    * - ``org.codelibs.fess.exception.ContentNotFoundException``
      - URL ayant retourné un code de statut HTTP configuré dans ``crawler.failure.url.status.codes`` (défaut : 404, 403, 410, 401, 5xx ; ``5xx`` représente 500 à 599)
    * - ``org.codelibs.fess.crawler.exception.MaxLengthExceededException``
-     - Le contenu a dépassé la longueur maximale autorisée
+     - Le contenu a dépassé la longueur maximale autorisée. Enregistré pour un sitemap, pour une page du robot Playwright et pour une exploration web ou de fichiers avec ``crawler.ignore.max.content.length.exception=false`` ; par défaut, un fichier ou une page qui dépasse la taille maximale est indexé sans son contenu
 
 Exemples d'utilisation
 ======================

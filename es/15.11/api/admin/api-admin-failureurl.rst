@@ -262,7 +262,7 @@ Tipos de Error
    * - ``org.codelibs.fess.exception.ContentNotFoundException``
      - URL que devolvió un código de estado HTTP configurado en ``crawler.failure.url.status.codes`` (predeterminado: 404, 403, 410, 401, 5xx; ``5xx`` representa 500–599)
    * - ``org.codelibs.fess.crawler.exception.MaxLengthExceededException``
-     - El contenido superó la longitud máxima
+     - El contenido superó la longitud máxima. Se registra para un sitemap, para una página del rastreador Playwright y para un rastreo web o de archivos con ``crawler.ignore.max.content.length.exception=false``; de forma predeterminada, un archivo o una página que supera el tamaño máximo se indexa sin su contenido
 
 Ejemplos de Uso
 ===============

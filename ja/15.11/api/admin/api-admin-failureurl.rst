@@ -265,7 +265,7 @@ FailureUrl APIは、|Fess| のクロール障害URLを管理するためのAPI�
    * - ``org.codelibs.fess.exception.ContentNotFoundException``
      - ``crawler.failure.url.status.codes`` に設定したHTTPステータスコード（デフォルト: 404, 403, 410, 401, 5xx。 ``5xx`` は 500〜599 を表します）が返されたURL
    * - ``org.codelibs.fess.crawler.exception.MaxLengthExceededException``
-     - コンテンツが最大長を超過
+     - コンテンツが最大長を超過。サイトマップ、Playwright クローラーのページ、および ``crawler.ignore.max.content.length.exception=false`` のWebクロールとファイルクロールで記録されます。既定では、上限サイズを超えるファイルやページは本文なしでインデックスされます
 
 使用例
 ======
