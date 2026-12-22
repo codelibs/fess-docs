@@ -100,7 +100,7 @@ Limitaciones
 - No se puede detener a los scrapers creados teniendo en cuenta este mecanismo. Un cliente que obtiene el desafío, resuelve por su cuenta el proof-of-work y envía ``webdriver=false`` y un User-Agent normal puede obtener un pase. Lo mismo ocurre con un navegador que oculta los indicios de automatización.
 - Como el pase se puede reutilizar hasta que caduca, el cálculo del proof-of-work se realiza una vez por pase, no una vez por solicitud.
 - Los clientes que llaman a la API desde un navegador de otro origen (como los widgets que usan CORS) siempre son rechazados, porque no se envía la cookie ``SameSite=Lax``.
-- La página de desafío no tiene textos traducidos (solo una línea ``<noscript>`` en inglés).
+- La página de desafío muestra textos breves (mientras calcula, cuando falla la comprobación y para un navegador sin JavaScript) en el idioma de mayor prioridad del encabezado ``Accept-Language`` del navegador, si es uno de los 16 idiomas de la consola. Solo se lee ese primer idioma: con ``sr, ja;q=0.9`` la página está en inglés, no en japonés. Si no hay traducción para el idioma, o la solicitud no lleva el encabezado, se usa el inglés.
 - De forma predeterminada no se incluyen las siguientes rutas.
 
   - ``/api/v2/suggest-words`` y ``/api/v2/popular-words``: el tema incluido las llama desde la página principal. La página principal no está afectada, por lo que en el primer acceso el visitante no tiene pase allí; si añade estas rutas, dejan de mostrarse las sugerencias y las palabras populares.
