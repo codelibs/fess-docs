@@ -262,7 +262,7 @@ FailureUrl API는 |Fess| 의 크롤링 장애 URL을 관리하기 위한 API입�
    * - ``org.codelibs.fess.exception.ContentNotFoundException``
      - ``crawler.failure.url.status.codes`` 에 설정된 HTTP 상태 코드를 반환한 URL (기본값: 404, 403, 410, 401, 5xx. ``5xx`` 는 500~599를 의미합니다)
    * - ``org.codelibs.fess.crawler.exception.MaxLengthExceededException``
-     - 콘텐츠가 최대 길이를 초과함. 사이트맵, Playwright 크롤러의 페이지, 그리고 ``crawler.ignore.max.content.length.exception=false`` 인 웹 크롤링과 파일 크롤링에서 기록됩니다. 기본값에서는 최대 크기를 초과하는 파일이나 페이지가 본문 없이 색인됩니다
+     - 콘텐츠가 최대 길이를 초과함. 주로 사이트맵, 그리고 ``crawler.ignore.max.content.length.exception=false`` 일 때 최대 크기를 초과하는 파일이나 페이지에서 기록됩니다. ``crawler.ignore.content.exception=false`` 일 때는 추출기 자체의 상한(아카이브의 크기나 항목 수, EML 메시지의 크기 등)을 초과한 경우에도 기록됩니다. 기본값에서는 최대 크기를 초과하는 파일이나 페이지가 본문 없이 색인됩니다
 
 사용 예
 =======

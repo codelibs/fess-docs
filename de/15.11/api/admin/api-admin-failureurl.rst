@@ -262,7 +262,7 @@ Fehlertypen
    * - ``org.codelibs.fess.exception.ContentNotFoundException``
      - URL, die einen HTTP-Statuscode zurückgegeben hat, der in ``crawler.failure.url.status.codes`` konfiguriert ist (Standard: 404, 403, 410, 401, 5xx; ``5xx`` steht für 500–599)
    * - ``org.codelibs.fess.crawler.exception.MaxLengthExceededException``
-     - Inhalt hat die maximale Länge überschritten. Wird aufgezeichnet bei einer Sitemap, bei einer Seite des Playwright-Crawlers und bei einem Web- oder Datei-Crawl mit ``crawler.ignore.max.content.length.exception=false``; standardmäßig wird eine Datei oder Seite über der maximalen Größe stattdessen ohne Inhalt indiziert
+     - Inhalt hat die maximale Länge überschritten. Wird hauptsächlich bei einer Sitemap aufgezeichnet sowie bei einer Datei oder Seite über der maximalen Größe mit ``crawler.ignore.max.content.length.exception=false``. Mit ``crawler.ignore.content.exception=false`` wird er auch aufgezeichnet, wenn ein eigenes Limit eines Extraktors überschritten wird (z. B. Größe oder Anzahl der Einträge eines Archivs oder Größe einer EML-Nachricht). Standardmäßig wird eine Datei oder Seite über der maximalen Größe stattdessen ohne Inhalt indiziert
 
 Verwendungsbeispiele
 ====================
