@@ -340,6 +340,6 @@ check
 ``search_engine.type`` が ``vanilla`` または ``aws`` の場合は、4 つのプラグインと ``configsync`` の代わりに、 ``analysis-kuromoji`` 、 ``analysis-nori`` 、 ``analysis-smartcn`` 、k-NN のプラグインが導入されているかを確認し、エンジンとプラグインのバージョンの比較は行いません。種別は、Docker イメージでは環境変数 ``SEARCH_ENGINE_TYPE`` 、次に ``FESS_CONFIG_SEARCH_ENGINE_TYPE`` 、それもなければ ``fess_config.properties`` から読み取ります。 ``FESS_JAVA_OPTS`` に追加した ``-Dfess.config.search_engine.type`` は読み取らないため、 ``check`` を使う場合は ``fess_config.properties`` に指定してください（ :doc:`../config/search-engine-type` を参照）。
 ``aws`` の場合、欠けているプラグインは失敗ではなく警告になります。 ``fess_config.properties`` を読み取れない場合は、警告を表示して ``default`` として確認します。
 
-検索エンジンの URL は ``--url`` 、指定がなければ環境変数 ``SEARCH_ENGINE_HTTP_URL`` 、それもなければ ``http://localhost:9200`` です。 ``bin/fess-setup`` は ``bin/fess.in.sh`` を読まないため、OpenSearch がほかの場所にある場合は ``--url`` を指定してください。Node.js がないことは報告されるだけですが、 ``--playwright`` を指定すると失敗として扱われます。
+検索エンジンの URL は ``--url`` 、指定がなければ環境変数 ``SEARCH_ENGINE_HTTP_URL`` 、それもなければ ``fess_config.properties`` の ``search_engine.http.url`` （既定は ``http://localhost:9200`` ）です。接続には ``search_engine.username`` と ``search_engine.password`` を使い、 ``search_engine.http.ssl.certificate_authorities`` の証明書を信頼します（いずれも ``rekey`` と同じく ``FESS_CONFIG_*`` 環境変数でも指定できます）。 ``bin/fess-setup`` は ``bin/fess.in.sh`` を読まないため、OpenSearch がほかの場所にある場合は ``--url`` を指定してください。Node.js がないことは報告されるだけですが、 ``--playwright`` を指定すると失敗として扱われます。
 
 失敗した項目がなければ、警告があっても終了コード ``0`` で終了します。失敗した項目があれば終了コード ``1`` で終了します。

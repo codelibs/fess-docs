@@ -441,7 +441,10 @@ With ``aws``, a missing plugin is a warning rather than a failure. When ``fess_c
 cannot be read, the command warns and checks as ``default``.
 
 The engine URL is ``--url``, otherwise the ``SEARCH_ENGINE_HTTP_URL`` environment variable,
-otherwise ``http://localhost:9200``. ``bin/fess-setup`` does not read ``bin/fess.in.sh``, so pass
+otherwise ``search_engine.http.url`` in ``fess_config.properties`` (``http://localhost:9200`` by
+default). It signs in with ``search_engine.username`` and ``search_engine.password`` and trusts the
+certificates of ``search_engine.http.ssl.certificate_authorities``; as with ``rekey``, the
+``FESS_CONFIG_*`` environment variables work too. ``bin/fess-setup`` does not read ``bin/fess.in.sh``, so pass
 ``--url`` when OpenSearch is somewhere else. A missing Node.js is only reported, unless
 ``--playwright`` is given, which makes it a failure.
 
