@@ -245,7 +245,7 @@ Alle Felder sind Pflichtfelder.
      - Ob der Export von Suchergebnissen (``GET /api/v2/documents/export``) aktiviert ist (``api.search.export``).
    * - ``similar_documents``
      - boolean
-     - Ob die API für ähnliche Dokumente (``GET /api/v2/documents/{docId}/similar``) aktiviert ist (``api.search.similar``).
+     - Ob die API für ähnliche Dokumente (``GET /api/v2/documents/{docId}/similar``) aktiviert ist (``api.search.similar``). Immer ``false``, wenn ``search_engine.type`` auf ``vanilla``, ``aws`` oder ``cloud`` gesetzt ist.
    * - ``collapse_type``
      - string
      - Wonach die Suchergebnisse zusammengefasst werden (``result.collapsed``): ``none``, ``minhash`` (ähnlicher Inhalt) oder ``host``.

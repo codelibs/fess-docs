@@ -450,6 +450,17 @@ Die Version ist auch dann eine Warnung, wenn die Suchmaschine eine andere Versio
 ``install opensearch-plugins`` ohne ``--version`` installiert. Um die Plugins in einer solchen Suchmaschine zu
 installieren, geben Sie diesem Befehl ``--version <Version der Suchmaschine>`` an.
 
+Ist ``search_engine.type`` auf ``vanilla`` oder ``aws`` (oder das veraltete ``cloud``) gesetzt,
+prüft der Befehl statt der vier Plugins und ``configsync``, ob die Plugins ``analysis-kuromoji``,
+``analysis-nori``, ``analysis-smartcn`` und k-NN installiert sind, und vergleicht keine
+Plugin-Versionen. Den Typ liest er im Docker-Image aus der Umgebungsvariable
+``SEARCH_ENGINE_TYPE``, dann aus ``FESS_CONFIG_SEARCH_ENGINE_TYPE``, dann aus
+``fess_config.properties``. Ein zu ``FESS_JAVA_OPTS`` hinzugefügtes
+``-Dfess.config.search_engine.type`` sieht er nicht; setzen Sie den Typ daher in
+``fess_config.properties``, wenn Sie ``check`` verwenden (siehe :doc:`../config/search-engine-type`).
+Bei ``aws`` ist ein fehlendes Plugin eine Warnung und kein Fehler. Kann
+``fess_config.properties`` nicht gelesen werden, warnt der Befehl und prüft wie bei ``default``.
+
 Die URL der Suchmaschine ist ``--url``, andernfalls die Umgebungsvariable
 ``SEARCH_ENGINE_HTTP_URL``, andernfalls ``http://localhost:9200``. ``bin/fess-setup`` liest
 ``bin/fess.in.sh`` nicht; geben Sie daher ``--url`` an, wenn OpenSearch woanders läuft. Ein

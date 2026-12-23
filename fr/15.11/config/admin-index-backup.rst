@@ -40,6 +40,11 @@ Structure des index
    Un snapshot ne contient que des index ; il ne contient pas les fichiers de dictionnaire situés dans ``config/dictionary`` d'OpenSearch.
    Si l'index ``configsync`` n'est pas sauvegardé, les fichiers de dictionnaire n'existent pas lors d'une restauration vers un nouvel OpenSearch, et ``fess.{horodatage}`` et ``fess_suggest_analyzer`` ne peuvent pas être ouverts (``IOException while reading ..._path: file not readable``) ; l'état du cluster passe à red.
 
+.. note::
+   Lorsque ``search_engine.type`` vaut ``vanilla`` ou ``aws`` (ou l'ancienne valeur ``cloud``), il
+   n'y a ni index ``configsync`` ni fichiers de dictionnaire. Ignorez tout ce qui, sur cette page,
+   concerne ``configsync`` et ``_configsync/flush``.
+
 Sauvegarde et restauration des index
 =====================================
 
