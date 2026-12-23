@@ -443,7 +443,7 @@ La version donne aussi lieu à un avertissement lorsque le moteur est dans une a
 ``install opensearch-plugins`` installe les plugins sans ``--version``. Pour installer les plugins dans un tel
 moteur, passez ``--version <version du moteur>`` à cette commande.
 
-Lorsque ``search_engine.type`` vaut ``vanilla`` ou ``aws`` (ou l'ancienne valeur ``cloud``), la
+Lorsque ``search_engine.type`` vaut ``vanilla`` ou ``aws``, la
 commande vérifie la présence des plugins ``analysis-kuromoji``, ``analysis-nori``,
 ``analysis-smartcn`` et k-NN au lieu des quatre plugins et de ``configsync``, et ne compare pas la
 version du moteur à celle des plugins. Elle lit le type dans la variable d'environnement ``SEARCH_ENGINE_TYPE`` pour

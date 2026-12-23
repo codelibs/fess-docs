@@ -450,7 +450,7 @@ Die Version ist auch dann eine Warnung, wenn die Suchmaschine eine andere Versio
 ``install opensearch-plugins`` ohne ``--version`` installiert. Um die Plugins in einer solchen Suchmaschine zu
 installieren, geben Sie diesem Befehl ``--version <Version der Suchmaschine>`` an.
 
-Ist ``search_engine.type`` auf ``vanilla`` oder ``aws`` (oder das veraltete ``cloud``) gesetzt,
+Ist ``search_engine.type`` auf ``vanilla`` oder ``aws`` gesetzt,
 prüft der Befehl statt der vier Plugins und ``configsync``, ob die Plugins ``analysis-kuromoji``,
 ``analysis-nori``, ``analysis-smartcn`` und k-NN installiert sind, und vergleicht die Version der
 Suchmaschine nicht mit einer Plugin-Version. Den Typ liest er im Docker-Image aus der Umgebungsvariable

@@ -443,7 +443,7 @@ La versión también es una advertencia cuando el motor tiene una versión disti
 instala ``install opensearch-plugins`` sin ``--version``. Para instalar los plugins en un motor así, indique
 ``--version <versión del motor>`` a ese comando.
 
-Cuando ``search_engine.type`` es ``vanilla`` o ``aws`` (o el valor obsoleto ``cloud``), el comando
+Cuando ``search_engine.type`` es ``vanilla`` o ``aws``, el comando
 comprueba los plugins ``analysis-kuromoji``, ``analysis-nori``, ``analysis-smartcn`` y k-NN en lugar
 de los cuatro plugins y ``configsync``, y no compara la versión del motor con la de ningún plugin. Lee el
 tipo primero de la variable de entorno ``SEARCH_ENGINE_TYPE`` (en la imagen de Docker), luego de

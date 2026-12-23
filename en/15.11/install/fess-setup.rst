@@ -430,7 +430,7 @@ The version is also a warning when the engine runs another version than the one 
 ``install opensearch-plugins`` installs without ``--version``. To install the plugins into such an
 engine, pass ``--version <engine version>`` to that command.
 
-With ``search_engine.type`` set to ``vanilla`` or ``aws`` (or the deprecated ``cloud``), the
+With ``search_engine.type`` set to ``vanilla`` or ``aws``, the
 command checks for the ``analysis-kuromoji``, ``analysis-nori``, ``analysis-smartcn`` and k-NN
 plugins instead of the four plugins and ``configsync``, and does not compare the engine version with a plugin version. It
 reads the type from the ``SEARCH_ENGINE_TYPE`` environment variable in the Docker image, then from

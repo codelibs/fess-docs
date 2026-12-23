@@ -41,7 +41,7 @@
    如果未备份 ``configsync`` 索引，恢复到新的 OpenSearch 时词典文件不存在， ``fess.{时间戳}`` 和 ``fess_suggest_analyzer`` 会因 ``IOException while reading ..._path: file not readable`` 而无法打开（集群状态变为 red）。
 
 .. note::
-   当 ``search_engine.type`` 为 ``vanilla`` 或 ``aws``\ （包括已弃用的 ``cloud``\ ）时，既没有 ``configsync`` 索引，也没有词典文件。请省略本页中与 ``configsync`` 和 ``_configsync/flush`` 有关的指定和步骤。
+   当 ``search_engine.type`` 为 ``vanilla`` 或 ``aws`` 时，既没有 ``configsync`` 索引，也没有词典文件。请省略本页中与 ``configsync`` 和 ``_configsync/flush`` 有关的指定和步骤。
 
 索引备份与恢复
 ====================================

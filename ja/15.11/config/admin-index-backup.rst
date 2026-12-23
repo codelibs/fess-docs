@@ -41,7 +41,7 @@
    ``configsync`` インデックスをバックアップしていないと、新しい OpenSearch へリストアしたときに辞書ファイルが存在せず、 ``fess.{タイムスタンプ}`` と ``fess_suggest_analyzer`` が ``IOException while reading ..._path: file not readable`` で開けません（クラスタの状態が red になります）。
 
 .. note::
-   ``search_engine.type`` が ``vanilla`` または ``aws`` （非推奨の ``cloud`` を含む）の場合は、 ``configsync`` インデックスも辞書ファイルもありません。本ページの ``configsync`` と ``_configsync/flush`` に関する指定と手順は省いてください。
+   ``search_engine.type`` が ``vanilla`` または ``aws`` の場合は、 ``configsync`` インデックスも辞書ファイルもありません。本ページの ``configsync`` と ``_configsync/flush`` に関する指定と手順は省いてください。
 
 インデックスのバックアップとリストア
 ====================================

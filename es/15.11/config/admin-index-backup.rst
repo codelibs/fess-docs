@@ -41,7 +41,7 @@ Estructura de Índices
    Si no se respalda el índice ``configsync``, los archivos de diccionario no existen al restaurar en un OpenSearch nuevo, y ``fess.{marca_de_tiempo}`` y ``fess_suggest_analyzer`` no se pueden abrir por ``IOException while reading ..._path: file not readable`` (el estado del clúster pasa a red).
 
 .. note::
-   Cuando ``search_engine.type`` es ``vanilla`` o ``aws`` (o el valor obsoleto ``cloud``), no hay
+   Cuando ``search_engine.type`` es ``vanilla`` o ``aws``, no hay
    índice ``configsync`` ni archivos de diccionario. Omita todo lo que en esta página se refiere a
    ``configsync`` y ``_configsync/flush``.
 

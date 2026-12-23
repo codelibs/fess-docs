@@ -245,7 +245,7 @@ features
      - 검색 결과 내보내기( ``GET /api/v2/documents/export`` )가 활성화되어 있는지 여부( ``api.search.export`` ).
    * - ``similar_documents``
      - boolean
-     - 유사 문서 API( ``GET /api/v2/documents/{docId}/similar`` )가 활성화되어 있는지 여부( ``api.search.similar`` ). ``search_engine.type`` 이 ``vanilla`` , ``aws`` , ``cloud`` 인 경우에는 항상 ``false`` 입니다.
+     - 유사 문서 API( ``GET /api/v2/documents/{docId}/similar`` )가 활성화되어 있는지 여부( ``api.search.similar`` ). ``search_engine.type`` 이 ``vanilla`` 또는 ``aws`` 인 경우에는 항상 ``false`` 입니다.
    * - ``collapse_type``
      - string
      - 검색 결과를 무엇을 기준으로 접는지( ``result.collapsed`` ). ``none`` , ``minhash`` (유사한 콘텐츠), ``host`` 중 하나입니다.

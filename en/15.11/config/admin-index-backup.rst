@@ -41,7 +41,7 @@ Index Structure
    If the ``configsync`` index is not backed up, the dictionary files do not exist when you restore onto a new OpenSearch, and ``fess.{timestamp}`` and ``fess_suggest_analyzer`` cannot be opened with ``IOException while reading ..._path: file not readable`` (the cluster status becomes red).
 
 .. note::
-   With ``search_engine.type`` set to ``vanilla`` or ``aws`` (or the deprecated ``cloud``), there is
+   With ``search_engine.type`` set to ``vanilla`` or ``aws``, there is
    no ``configsync`` index and there are no dictionary files. Leave out everything on this page that
    concerns ``configsync`` and ``_configsync/flush``.
 
