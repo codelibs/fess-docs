@@ -245,7 +245,7 @@ features
      - 検索結果のエクスポート（ ``GET /api/v2/documents/export`` ）が有効かどうか（ ``api.search.export`` ）。
    * - ``similar_documents``
      - boolean
-     - 類似ドキュメント API（ ``GET /api/v2/documents/{docId}/similar`` ）が有効かどうか（ ``api.search.similar`` ）。
+     - 類似ドキュメント API（ ``GET /api/v2/documents/{docId}/similar`` ）が有効かどうか（ ``api.search.similar`` ）。 ``search_engine.type`` が ``vanilla`` または ``aws`` の場合は常に ``false`` です。
    * - ``collapse_type``
      - string
      - 検索結果を何で折り畳むか（ ``result.collapsed`` ）。 ``none`` 、 ``minhash`` （類似コンテンツ）、 ``host`` のいずれかです。

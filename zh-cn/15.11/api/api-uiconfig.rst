@@ -245,7 +245,7 @@ features
      - 搜索结果导出（ ``GET /api/v2/documents/export`` ）是否启用（ ``api.search.export`` ）。
    * - ``similar_documents``
      - boolean
-     - 相似文档 API（ ``GET /api/v2/documents/{docId}/similar`` ）是否启用（ ``api.search.similar`` ）。
+     - 相似文档 API（ ``GET /api/v2/documents/{docId}/similar`` ）是否启用（ ``api.search.similar`` ）。当 ``search_engine.type`` 为 ``vanilla`` 或 ``aws`` 时，始终为 ``false``\ 。
    * - ``collapse_type``
      - string
      - 按什么折叠搜索结果（ ``result.collapsed`` ）：``none`` 、 ``minhash`` （相似内容）或 ``host`` 。

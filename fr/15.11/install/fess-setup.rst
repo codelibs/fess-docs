@@ -443,6 +443,18 @@ La version donne aussi lieu à un avertissement lorsque le moteur est dans une a
 ``install opensearch-plugins`` installe les plugins sans ``--version``. Pour installer les plugins dans un tel
 moteur, passez ``--version <version du moteur>`` à cette commande.
 
+Lorsque ``search_engine.type`` vaut ``vanilla`` ou ``aws``, la
+commande vérifie la présence des plugins ``analysis-kuromoji``, ``analysis-nori``,
+``analysis-smartcn`` et k-NN au lieu des quatre plugins et de ``configsync``, et ne compare pas la
+version du moteur à celle des plugins. Elle lit le type dans la variable d'environnement ``SEARCH_ENGINE_TYPE`` pour
+l'image Docker, puis dans ``FESS_CONFIG_SEARCH_ENGINE_TYPE``, puis dans
+``fess_config.properties``. Elle ne voit pas une option ``-Dfess.config.search_engine.type``
+ajoutée à ``FESS_JAVA_OPTS`` : définissez donc le type dans ``fess_config.properties`` si vous
+utilisez ``check`` (voir :doc:`../config/search-engine-type`).
+Avec ``aws``, un plugin manquant donne un avertissement et non un échec. Lorsque
+``fess_config.properties`` ne peut pas être lu, la commande avertit et vérifie comme pour
+``default``.
+
 L'URL du moteur est ``--url``, sinon la variable d'environnement ``SEARCH_ENGINE_HTTP_URL``, sinon
 ``http://localhost:9200``. ``bin/fess-setup`` ne lit pas ``bin/fess.in.sh`` : indiquez donc
 ``--url`` lorsqu'OpenSearch se trouve ailleurs. L'absence de Node.js est seulement signalée, sauf si

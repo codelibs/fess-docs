@@ -40,6 +40,11 @@ Index-Struktur
    Ein Snapshot enthält nur Indizes, nicht die Wörterbuchdateien unter ``config/dictionary`` von OpenSearch.
    Wurde der Index ``configsync`` nicht gesichert, fehlen die Wörterbuchdateien bei der Wiederherstellung in ein neues OpenSearch, und ``fess.{Zeitstempel}`` sowie ``fess_suggest_analyzer`` können wegen ``IOException while reading ..._path: file not readable`` nicht geöffnet werden (der Clusterstatus wird red).
 
+.. note::
+   Ist ``search_engine.type`` auf ``vanilla`` oder ``aws`` gesetzt,
+   gibt es weder den Index ``configsync`` noch Wörterbuchdateien. Lassen Sie alles auf dieser Seite
+   weg, was ``configsync`` und ``_configsync/flush`` betrifft.
+
 Index-Backup und -Wiederherstellung
 =====================================
 

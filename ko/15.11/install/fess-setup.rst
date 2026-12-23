@@ -336,6 +336,9 @@ check
 
 검색 엔진의 버전이 ``install opensearch-plugins`` 가 ``--version`` 없이 설치하는 플러그인의 버전과 다른 경우에도 버전 항목은 경고가 됩니다. 그 엔진에 플러그인을 설치하려면 ``--version <엔진 버전>`` 을 지정하십시오.
 
+``search_engine.type`` 이 ``vanilla`` 또는 ``aws`` 인 경우에는 4개의 플러그인과 ``configsync`` 대신 ``analysis-kuromoji`` , ``analysis-nori`` , ``analysis-smartcn`` , k-NN 플러그인이 설치되어 있는지 확인하며, 검색 엔진의 버전과 플러그인의 버전은 비교하지 않습니다. 종류는 Docker 이미지에서는 환경 변수 ``SEARCH_ENGINE_TYPE`` , 그다음 ``FESS_CONFIG_SEARCH_ENGINE_TYPE`` , 그것도 없으면 ``fess_config.properties`` 에서 읽습니다. ``FESS_JAVA_OPTS`` 에 추가한 ``-Dfess.config.search_engine.type`` 은 읽지 않으므로, ``check`` 를 사용하려면 ``fess_config.properties`` 에 지정하십시오( :doc:`../config/search-engine-type` 참조).
+``aws`` 인 경우 누락된 플러그인은 실패가 아니라 경고가 됩니다. ``fess_config.properties`` 를 읽을 수 없으면 경고를 표시하고 ``default`` 로 확인합니다.
+
 검색 엔진 URL 은 ``--url`` , 지정하지 않으면 환경 변수 ``SEARCH_ENGINE_HTTP_URL`` , 그것도 없으면 ``http://localhost:9200`` 입니다. ``bin/fess-setup`` 은 ``bin/fess.in.sh`` 를 읽지 않으므로, OpenSearch 가 다른 곳에 있으면 ``--url`` 을 지정하십시오. Node.js 가 없는 것은 보고만 되지만, ``--playwright`` 를 지정하면 실패로 처리됩니다.
 
 실패한 항목이 없으면 경고가 있더라도 종료 코드 ``0`` 으로 종료하고, 실패한 항목이 있으면 종료 코드 ``1`` 로 종료합니다.

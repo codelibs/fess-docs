@@ -40,6 +40,9 @@
    스냅샷에는 인덱스만 포함되며, OpenSearch의 ``config/dictionary`` 아래에 있는 사전 파일 자체는 포함되지 않습니다.
    ``configsync`` 인덱스를 백업하지 않으면 새 OpenSearch로 복원할 때 사전 파일이 존재하지 않아 ``fess.{타임스탬프}`` 와 ``fess_suggest_analyzer`` 가 ``IOException while reading ..._path: file not readable`` 로 열리지 않습니다(클러스터 상태가 red가 됩니다).
 
+.. note::
+   ``search_engine.type`` 이 ``vanilla`` 또는 ``aws`` 인 경우에는 ``configsync`` 인덱스도 사전 파일도 없습니다. 이 페이지의 ``configsync`` 와 ``_configsync/flush`` 에 관한 지정과 절차는 생략하십시오.
+
 인덱스 백업 및 복원
 ====================================
 

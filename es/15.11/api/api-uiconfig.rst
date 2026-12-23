@@ -245,7 +245,7 @@ Todos los campos son obligatorios.
      - Si la exportación de resultados de búsqueda (``GET /api/v2/documents/export``) está habilitada (``api.search.export``).
    * - ``similar_documents``
      - boolean
-     - Si la API de documentos similares (``GET /api/v2/documents/{docId}/similar``) está activada (``api.search.similar``).
+     - Si la API de documentos similares (``GET /api/v2/documents/{docId}/similar``) está activada (``api.search.similar``). Siempre es ``false`` cuando ``search_engine.type`` es ``vanilla`` o ``aws``.
    * - ``collapse_type``
      - string
      - Criterio por el que se contraen los resultados de búsqueda (``result.collapsed``): ``none``, ``minhash`` (contenido similar) o ``host``.
