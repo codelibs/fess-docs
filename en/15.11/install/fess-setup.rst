@@ -432,7 +432,7 @@ engine, pass ``--version <engine version>`` to that command.
 
 With ``search_engine.type`` set to ``vanilla`` or ``aws`` (or the deprecated ``cloud``), the
 command checks for the ``analysis-kuromoji``, ``analysis-nori``, ``analysis-smartcn`` and k-NN
-plugins instead of the four plugins and ``configsync``, and does not compare plugin versions. It
+plugins instead of the four plugins and ``configsync``, and does not compare the engine version with a plugin version. It
 reads the type from the ``SEARCH_ENGINE_TYPE`` environment variable in the Docker image, then from
 ``FESS_CONFIG_SEARCH_ENGINE_TYPE``, then from ``fess_config.properties``. It does not see a
 ``-Dfess.config.search_engine.type`` added to ``FESS_JAVA_OPTS``, so set the type in

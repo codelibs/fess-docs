@@ -445,8 +445,8 @@ moteur, passez ``--version <version du moteur>`` à cette commande.
 
 Lorsque ``search_engine.type`` vaut ``vanilla`` ou ``aws`` (ou l'ancienne valeur ``cloud``), la
 commande vérifie la présence des plugins ``analysis-kuromoji``, ``analysis-nori``,
-``analysis-smartcn`` et k-NN au lieu des quatre plugins et de ``configsync``, et ne compare pas les
-versions de plugins. Elle lit le type dans la variable d'environnement ``SEARCH_ENGINE_TYPE`` pour
+``analysis-smartcn`` et k-NN au lieu des quatre plugins et de ``configsync``, et ne compare pas la
+version du moteur à celle des plugins. Elle lit le type dans la variable d'environnement ``SEARCH_ENGINE_TYPE`` pour
 l'image Docker, puis dans ``FESS_CONFIG_SEARCH_ENGINE_TYPE``, puis dans
 ``fess_config.properties``. Elle ne voit pas une option ``-Dfess.config.search_engine.type``
 ajoutée à ``FESS_JAVA_OPTS`` : définissez donc le type dans ``fess_config.properties`` si vous

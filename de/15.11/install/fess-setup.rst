@@ -452,8 +452,8 @@ installieren, geben Sie diesem Befehl ``--version <Version der Suchmaschine>`` a
 
 Ist ``search_engine.type`` auf ``vanilla`` oder ``aws`` (oder das veraltete ``cloud``) gesetzt,
 prüft der Befehl statt der vier Plugins und ``configsync``, ob die Plugins ``analysis-kuromoji``,
-``analysis-nori``, ``analysis-smartcn`` und k-NN installiert sind, und vergleicht keine
-Plugin-Versionen. Den Typ liest er im Docker-Image aus der Umgebungsvariable
+``analysis-nori``, ``analysis-smartcn`` und k-NN installiert sind, und vergleicht die Version der
+Suchmaschine nicht mit einer Plugin-Version. Den Typ liest er im Docker-Image aus der Umgebungsvariable
 ``SEARCH_ENGINE_TYPE``, dann aus ``FESS_CONFIG_SEARCH_ENGINE_TYPE``, dann aus
 ``fess_config.properties``. Ein zu ``FESS_JAVA_OPTS`` hinzugefügtes
 ``-Dfess.config.search_engine.type`` sieht er nicht; setzen Sie den Typ daher in

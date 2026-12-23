@@ -445,9 +445,9 @@ instala ``install opensearch-plugins`` sin ``--version``. Para instalar los plug
 
 Cuando ``search_engine.type`` es ``vanilla`` o ``aws`` (o el valor obsoleto ``cloud``), el comando
 comprueba los plugins ``analysis-kuromoji``, ``analysis-nori``, ``analysis-smartcn`` y k-NN en lugar
-de los cuatro plugins y ``configsync``, y no compara las versiones de los plugins. Lee el tipo de la
-variable de entorno ``SEARCH_ENGINE_TYPE`` en la imagen de Docker, después de
-``FESS_CONFIG_SEARCH_ENGINE_TYPE`` y después de ``fess_config.properties``. No ve un
+de los cuatro plugins y ``configsync``, y no compara la versión del motor con la de ningún plugin. Lee el
+tipo primero de la variable de entorno ``SEARCH_ENGINE_TYPE`` (en la imagen de Docker), luego de
+``FESS_CONFIG_SEARCH_ENGINE_TYPE`` y, por último, de ``fess_config.properties``. No ve un
 ``-Dfess.config.search_engine.type`` añadido a ``FESS_JAVA_OPTS``, así que defina el tipo en
 ``fess_config.properties`` si usa ``check`` (consulte :doc:`../config/search-engine-type`).
 Con ``aws``, un plugin que falta es una advertencia y no un fallo. Cuando no se puede leer
