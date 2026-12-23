@@ -393,6 +393,8 @@ Keycloak은 기본적으로 이러한 형태의 어서션을 보냅니다. 역�
    IdP 측에도 ``/sso/logout`` URL을 POST 바인딩용으로 등록하십시오. IdP가 Assertion Consumer Service로
    POST하는 LogoutResponse는 인식되지 않습니다.
 
+   IdP에서 시작하는 싱글 로그아웃은 LogoutRequest가 사용자의 브라우저를 통해 도착하는 경우(프런트 채널)에만 |Fess| 세션을 종료합니다. |Fess| 는 그 브라우저의 세션을 종료하기 때문입니다. IdP가 |Fess| 에 직접 보내는 LogoutRequest(백 채널)는 어떤 세션도 종료하지 않습니다.
+
 암호화 설정
 -----------
 
@@ -591,7 +593,7 @@ IdP 로그인 화면을 열어둔 채로 방치하는 등의 이유로 유효 �
 - |Fess| 는 ``app/WEB-INF/web.xml`` 에 ``session-timeout`` 을 지정하지 않으므로 서블릿 컨테이너의
   기본값인 30분이 적용됩니다. 이는 ``saml.request.id.ttl`` 의 3600초보다 짧아 세션이 먼저 폐기됩니다.
   따라서 ``saml.request.id.ttl`` 만 늘려도 사용자가 IdP에서 로그인을 마칠 수 있는 시간은 늘어나지
-  않으므로, 세션 타임아웃도 함께 늘리십시오
+  않으므로, 세션 타임아웃도 함께 늘리십시오(:ref:`session-timeout` 참조)
 
 Destination 또는 Recipient 검증에 실패함
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

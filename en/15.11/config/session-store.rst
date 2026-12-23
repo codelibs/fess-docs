@@ -13,11 +13,38 @@ By default, each |Fess| node keeps its HTTP sessions in its own memory. When you
 
 For adding or removing an SSO plugin, which invalidates every stored session, see the note in :doc:`sso-saml`.
 
+Setting the Variable
+====================
+
+Set ``FESS_SESSION_STORE=opensearch`` on every node as follows, then restart |Fess|.
+
+- ZIP package: run ``export FESS_SESSION_STORE=opensearch`` in the shell that starts ``bin/fess``, or add that line to ``bin/fess.in.sh``. On Windows, when you start ``bin\fess.bat``, add ``set FESS_SESSION_STORE=opensearch`` to ``bin\fess.in.bat``. A Windows service registered with ``service.bat`` does not get ``FESS_SESSION_STORE`` from ``fess.in.bat``, so set it as a system environment variable. Then restart the service, and restart Windows too if the service does not pick up the variable.
+- RPM/DEB package: add ``FESS_SESSION_STORE=opensearch`` to the environment file, ``/etc/sysconfig/fess`` (RPM) or ``/etc/default/fess`` (DEB).
+- Docker: add it to ``environment`` of the |Fess| service in ``compose.yaml``::
+
+      services:
+        fess01:
+          environment:
+            - "FESS_SESSION_STORE=opensearch"
+
+To change the session timeout, see :ref:`session-timeout`. Use the same value on every node.
+
 Saving and Failures
 ===================
 
 A node saves the sessions that a request touched to the search engine before it sends the response, so a client that sends its next request to another node right after the response, for example directly after a login, finds the session there. Changes made after the response has been started are saved at the end of the request.
 
-When the search engine cannot be read or written, the request is still answered, and a warning such as "Failed to save the session to the session store." or "Failed to load the session from the session store. The session is kept in memory only." is written to the log (at most once a minute). The node then keeps the session only in its own memory, and the other nodes do not see it until it can be saved again. When a logout cannot delete the stored session, the node refuses that session from then on, but the other nodes accept it until it expires.
+When the search engine cannot be read or written, the request is still answered, and a warning such as "Failed to save the session to the session store." or "Failed to load the session from the session store. The session is kept in memory only." is written to the log (at most once a minute). The node then keeps the session only in its own memory, and the other nodes do not see it until it can be saved again. A node that has no copy of the session and cannot read it treats the request as not logged in, so the user can be signed out. When a logout cannot delete the stored session, the node refuses that session from then on, but the other nodes accept it until it expires. The node remembers the sessions it refuses only in memory (the latest 1,024), and forgets them when it restarts.
 
 Without ``FESS_SESSION_STORE``, each node keeps its sessions only in its own memory, and a client that is sent to another node is not logged in there. Either share the sessions as described above, or make the load balancer send each client to the same node.
+
+What Is Not Shared Between Nodes
+================================
+
+- The search conditions and page numbers of the admin lists are kept on each node. Use sticky sessions on the load balancer for the admin UI.
+- When several nodes handle requests of the same session at the same time, the last save replaces the whole session, and what another node changed is lost.
+
+Deleting the Session Index
+==========================
+
+If the ``fess_config.session`` index is deleted while nodes are running, the next save creates it again without its proper mapping. To delete it, stop all nodes, delete the index, and then start the nodes, which create it with the correct definition. Everyone has to log in again.

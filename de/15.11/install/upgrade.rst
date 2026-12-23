@@ -79,7 +79,7 @@ Backup der Konfigurationsdaten
      Crawling-Informationen, Fehler-URLs, Jobprotokolle und Thumbnail-Warteschlange,
      insgesamt 25 Indizes bis 15.8; 15.9 ergänzt den Index ``tag_type``, der die Benutzer-Tags
      enthält, sodass es 26 sind; 15.10 ergänzt den Index ``session``, sodass der Alias ``fess_config``
-     27 Indizes umfasst, die Datei enthält jedoch keinen Sitzungsdatensatz, siehe :ref:`Der Index fess_config.session für Sitzungen <upgrade-1510-session-index>`
+     27 Indizes umfasst; 15.11 legt ihn außerhalb des Alias an, sodass es 26 sind; die Datei enthält keinen Sitzungsdatensatz, siehe :ref:`Der Index fess_config.session für Sitzungen <upgrade-1510-session-index>`
    - ``fess_user.bulk`` - Benutzer, Rollen und Gruppen
    - ``system.properties`` - Systemeinstellungen einschließlich der allgemeinen Einstellungen
    - ``fess.json`` - Indexeinstellungen (Anzahl der Shards, ``index.knn`` usw.)
@@ -997,7 +997,7 @@ Der Index ``fess_config.session`` für Sitzungen
 
 15.10 fügt einen optionalen Speicher hinzu, der die HTTP-Sitzungen in der Suchmaschine ablegt, sodass mehrere |Fess|-Knoten sie gemeinsam nutzen können. Er ist nur aktiv, wenn die Umgebungsvariable ``FESS_SESSION_STORE`` auf dem Knoten ``opensearch`` ist; ohne sie behält jeder Knoten seine Sitzungen wie bisher im Arbeitsspeicher (siehe :doc:`../config/session-store`).
 
-Auch bei ausgeschaltetem Speicher legt |Fess| bei jedem Start den Index ``fess_config.session`` an. Der Index gehört zum Alias ``fess_config``, weshalb der Alias in 15.11 27 Indizes hat (26 in 15.9). Der Index ist vom Backup-Export ausgenommen, sodass ``fess_config.bulk`` keinen Sitzungsdatensatz enthält, auch wenn Sitzungen gespeichert werden.
+Auch bei ausgeschaltetem Speicher legt |Fess| beim Start den Index ``fess_config.session`` an, falls er fehlt. 15.11 legt ihn außerhalb des Alias ``fess_config`` an, sodass der Alias wie in 15.9 26 Indizes hat. Ein von 15.10 angelegter Index bleibt im Alias, der dann 27 Indizes hat. In beiden Fällen ist der Index vom Backup-Export ausgenommen, sodass ``fess_config.bulk`` keinen Sitzungsdatensatz enthält, auch wenn Sitzungen gespeichert werden.
 
 .. _upgrade-1510-passkey:
 

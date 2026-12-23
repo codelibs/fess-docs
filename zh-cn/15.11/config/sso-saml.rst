@@ -383,6 +383,8 @@ Keycloak 默认发送这种形式的断言：除非启用其角色映射器和�
    单点登出服务（``/sso/logout``）接受重定向绑定（GET）和POST绑定。
    请同时在IdP侧为POST绑定注册\ ``/sso/logout``\ URL；IdP向断言消费者服务POST的LogoutResponse不会被识别。
 
+   由IdP发起的单点登出，只有当LogoutRequest经由用户的浏览器到达时（前端通道），才会结束 |Fess| 的会话，因为 |Fess| 结束的是该浏览器的会话。IdP直接发送给 |Fess| 的LogoutRequest（后端通道）不会结束任何会话。
+
 加密设置
 --------
 
@@ -576,7 +578,7 @@ IdP返回的SAML响应会根据记录的ID进行校验。
 - 如果在IdP上的登录耗时过长，断言返回时AuthnRequest ID已经不存在，登录会当场只失败一次，需要重新开始登录
 - |Fess| 未在\ ``app/WEB-INF/web.xml``\ 中设置\ ``session-timeout``\ ，因此采用Servlet容器的默认值30分钟。
   该值短于\ ``saml.request.id.ttl``\ 的3600秒，会话会先被丢弃，
-  因此仅调大\ ``saml.request.id.ttl``\ 并不能延长用户在IdP完成登录的时间，还需要同时延长会话超时时间
+  因此仅调大\ ``saml.request.id.ttl``\ 并不能延长用户在IdP完成登录的时间，还需要同时延长会话超时时间（请参阅 :ref:`session-timeout`）
 
 Destination或Recipient验证失败
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

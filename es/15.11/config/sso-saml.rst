@@ -397,6 +397,8 @@ Configuración de firma
    Registre también en el IdP la URL ``/sso/logout`` para el enlace POST; una LogoutResponse
    que el IdP envía por POST al servicio Assertion Consumer no se reconoce.
 
+   Un cierre de sesión único iniciado por el IdP solo termina la sesión de |Fess| cuando la LogoutRequest llega a través del navegador del usuario (front channel), porque |Fess| termina la sesión de ese navegador. Una LogoutRequest que el IdP envía directamente a |Fess| (back channel) no termina ninguna sesión.
+
 Configuración de cifrado
 ------------------------
 
@@ -594,7 +596,7 @@ No se puede regresar a |Fess| después de la autenticación
   predeterminado del contenedor de servlets, 30 minutos, más corto que los 3600 segundos de
   ``saml.request.id.ttl``, y la sesión se descarta antes. Aumentar solo ``saml.request.id.ttl`` no da
   a los usuarios más tiempo para completar el inicio de sesión en el IdP, así que amplíe también el
-  tiempo de espera de la sesión
+  tiempo de espera de la sesión (consulte :ref:`session-timeout`)
 
 Falla la validación de Destination o Recipient
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

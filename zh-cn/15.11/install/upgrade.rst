@@ -68,7 +68,7 @@
 
    - ``fess_basic_config.bulk`` - 配置索引（爬取设置、调度器、标签、关键词匹配、角色、Web/文件认证等 19 个索引）
    - ``fess_config.bulk`` - 除上述 19 个索引外，还包含爬取信息、失败 URL、作业日志、缩略图队列等运行时数据，共 25 个索引（15.8 及之前；15.9 增加了保存用户标签的
-     ``tag_type`` 索引，共 26 个；15.10 增加了 ``session`` 索引，``fess_config`` 别名下共 27 个，但文件中不含任何会话记录，请参阅 :ref:`用于会话的 fess_config.session 索引 <upgrade-1510-session-index>`）
+     ``tag_type`` 索引，共 26 个；15.10 增加了 ``session`` 索引，``fess_config`` 别名下共 27 个；15.11 在别名之外创建该索引，共 26 个；文件中不含任何会话记录，请参阅 :ref:`用于会话的 fess_config.session 索引 <upgrade-1510-session-index>`）
    - ``fess_user.bulk`` - 用户、角色、群组
    - ``system.properties`` - 包含通用设置的系统设置
    - ``fess.json`` - 索引设置（分片数、\ ``index.knn`` 等）
@@ -850,7 +850,7 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过“�
 
 15.10 新增了一个可选的存储，将 HTTP 会话保存在搜索引擎中，以便多个 |Fess| 节点共享会话。只有当节点上的环境变量 ``FESS_SESSION_STORE`` 为 ``opensearch`` 时才会启用；否则，每个节点仍像以前一样将会话保存在内存中（请参阅 :doc:`../config/session-store`）。
 
-即使该存储处于关闭状态，|Fess| 也会在每次启动时创建索引 ``fess_config.session``。该索引是 ``fess_config`` 别名的成员，因此该别名在 15.11 中有 27 个索引（15.9 中为 26 个）。该索引不包含在备份导出中，因此即使会话被保存，``fess_config.bulk`` 中也不含任何会话记录。
+即使该存储处于关闭状态，|Fess| 也会在启动时创建索引 ``fess_config.session``（如果尚不存在）。15.11 创建该索引时不将其加入 ``fess_config`` 别名，因此该别名与 15.9 一样有 26 个索引。由 15.10 创建的索引仍保留在别名中，此时有 27 个索引。无论哪种情况，该索引都不包含在备份导出中，因此即使会话被保存，``fess_config.bulk`` 中也不含任何会话记录。
 
 .. _upgrade-1510-passkey:
 

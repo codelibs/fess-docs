@@ -398,6 +398,8 @@ Signatureinstellungen
    Registrieren Sie die URL ``/sso/logout`` auch für die POST-Bindung auf der IdP-Seite; eine LogoutResponse,
    die der IdP an den Assertion Consumer Service postet, wird nicht erkannt.
 
+   Ein vom IdP ausgehendes Single Logout beendet die |Fess|-Sitzung nur, wenn die LogoutRequest über den Browser des Benutzers eintrifft (Front-Channel), denn |Fess| beendet die Sitzung dieses Browsers. Eine LogoutRequest, die der IdP direkt an |Fess| sendet (Back-Channel), beendet keine Sitzung.
+
 Verschlüsselungseinstellungen
 -----------------------------
 
@@ -594,7 +596,7 @@ Rückkehr zu |Fess| nach der Authentifizierung nicht möglich
   Servlet-Containers von 30 Minuten gilt; er ist kürzer als die 3600 Sekunden von
   ``saml.request.id.ttl``, sodass die Sitzung zuerst verworfen wird. Ein höherer Wert für
   ``saml.request.id.ttl`` allein verlängert daher nicht die Zeit, die Benutzer für die Anmeldung am
-  IdP haben. Erhöhen Sie dafür auch den Sitzungs-Timeout
+  IdP haben. Erhöhen Sie dafür auch den Sitzungs-Timeout (siehe :ref:`session-timeout`)
 
 Destination- oder Recipient-Validierung schlägt fehl
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

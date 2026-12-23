@@ -78,7 +78,7 @@ Respaldo de Datos de Configuración
      información de rastreo, URL de fallo, registros de trabajos y la cola de miniaturas
      (25 índices en total hasta 15.8; 15.9 añade el índice ``tag_type``, que contiene las etiquetas de
      usuario, con lo que son 26; 15.10 añade el índice ``session``, con lo que son 27 en el alias
-     ``fess_config``, pero el archivo no contiene ningún registro de sesión, consulte :ref:`El índice fess_config.session para las sesiones <upgrade-1510-session-index>`)
+     ``fess_config``; 15.11 lo crea fuera del alias, con lo que son 26; el archivo no contiene ningún registro de sesión, consulte :ref:`El índice fess_config.session para las sesiones <upgrade-1510-session-index>`)
    - ``fess_user.bulk`` - Usuarios, roles y grupos
    - ``system.properties`` - Configuración del sistema, incluidos los ajustes generales
    - ``fess.json`` - Configuración del índice (número de shards, ``index.knn``, etc.)
@@ -992,7 +992,7 @@ El índice ``fess_config.session`` para las sesiones
 
 15.10 añade un almacén opcional que guarda las sesiones HTTP en el motor de búsqueda, para que varios nodos de |Fess| puedan compartirlas. Solo está activado cuando la variable de entorno ``FESS_SESSION_STORE`` es ``opensearch`` en el nodo; sin ella, cada nodo conserva sus sesiones en memoria como antes (consulte :doc:`../config/session-store`).
 
-Aunque el almacén esté desactivado, |Fess| crea el índice ``fess_config.session`` en cada arranque. El índice es miembro del alias ``fess_config``, por lo que el alias tiene 27 índices en 15.11 (26 en 15.9). El índice se excluye de la exportación de la copia de seguridad, por lo que ``fess_config.bulk`` no contiene ningún registro de sesión aunque las sesiones se almacenen.
+Aunque el almacén esté desactivado, |Fess| crea al arrancar el índice ``fess_config.session`` si no existe. 15.11 lo crea fuera del alias ``fess_config``, por lo que el alias tiene 26 índices, como en 15.9. Un índice creado por 15.10 permanece en el alias, que entonces tiene 27. En ambos casos, el índice se excluye de la exportación de la copia de seguridad, por lo que ``fess_config.bulk`` no contiene ningún registro de sesión aunque las sesiones se almacenen.
 
 .. _upgrade-1510-passkey:
 

@@ -224,6 +224,32 @@ Following the principle of least privilege, grant the administrator role (``admi
 2. Create the necessary roles
 3. Assign roles to users in "User" → "User"
 
+.. _session-timeout:
+
+Session Timeout
+---------------
+
+An HTTP session, including the login, expires after 30 minutes without a request. To change this, add ``<session-timeout>`` (in minutes) to the ``<session-config>`` element of ``app/WEB-INF/web.xml`` and restart |Fess|::
+
+    <session-config>
+      <session-timeout>60</session-timeout>
+      <cookie-config>
+        <http-only>true</http-only>
+      </cookie-config>
+      <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+``web.xml`` is at the following location. An upgrade replaces the file, so make the change again afterwards.
+
+- ZIP package: ``app/WEB-INF/web.xml`` in the extracted directory
+- RPM/DEB package: ``/usr/share/fess/app/WEB-INF/web.xml``
+- Docker: ``/usr/share/fess/app/WEB-INF/web.xml`` in the container. Copy it out with ``docker compose cp fess01:/usr/share/fess/app/WEB-INF/web.xml .``, edit it and mount it. When you change the image version, copy the file of the new image again::
+
+      services:
+        fess01:
+          volumes:
+            - ./web.xml:/usr/share/fess/app/WEB-INF/web.xml:ro
+
 Audit Logging
 -------------
 
