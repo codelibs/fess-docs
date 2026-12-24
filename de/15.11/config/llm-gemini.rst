@@ -222,7 +222,7 @@ Alle verfügbaren Einstellungselemente für den Gemini-Client. Alle Einstellunge
      - ``1000``
    * - ``rag.llm.gemini.retry.max``
      - Maximale Anzahl von HTTP-Versuchen einschließlich des ersten (bei ``429`` und ``5xx``-Fehlern)
-     - ``10``
+     - ``3``
    * - ``rag.llm.gemini.retry.base.delay.ms``
      - Basisverzögerung des exponentiellen Backoffs (in Millisekunden)
      - ``2000``
@@ -253,7 +253,9 @@ Eine einzelne Wartezeit überschreitet nie ``rag.llm.gemini.retry.max.delay.ms``
 Bei Streaming-Anfragen wird nur der initiale Verbindungsaufbau wiederholt; Fehler, die nach Beginn des Empfangs des Antwortkörpers auftreten, werden sofort weitergegeben.
 
 .. note::
-   Mit den Standardwerten (10 Versuche, Basis 2 Sekunden, höchstens 60 Sekunden pro Wartezeit) summieren sich die Wartezeiten eines Modellaufrufs für die 9 Wiederholungen auf ``2 + 4 + 8 + 16 + 32 + 4 × 60 = 302 Sekunden (etwa 5 Minuten)``, ohne Jitter. Bis 15.10.0 gab es keine Obergrenze für eine Wartezeit; mit denselben Einstellungen waren es ``1022 Sekunden (etwa 17 Minuten)``. Das sind nur Wartezeiten; jeder Versuch dauert zusätzlich bis zu ``rag.llm.gemini.timeout``. Eine Frage im KI-Suchmodus löst nacheinander mehrere Modellaufrufe aus (Absichtsanalyse, Bewertung und Antwortgenerierung), und jeder Aufruf hat seine eigenen Wartezeiten. Wenn Sie die Latenz strenger kontrollieren möchten, verringern Sie ``rag.llm.gemini.retry.max`` oder ``rag.llm.gemini.retry.max.delay.ms``.
+   Mit den Standardwerten (3 Versuche, Basis 2 Sekunden) summieren sich die Wartezeiten eines Modellaufrufs für die 2 Wiederholungen auf ``2 + 4 = 6 Sekunden``, ohne Jitter. Das sind nur Wartezeiten; jeder Versuch dauert zusätzlich bis zu ``rag.llm.gemini.timeout``. Eine Frage im KI-Suchmodus löst nacheinander mehrere Modellaufrufe aus (Absichtsanalyse, Bewertung und Antwortgenerierung), und jeder Aufruf hat seine eigenen Wartezeiten.
+
+   Der Standardwert von ``rag.llm.gemini.retry.max`` war bis 15.10.0 ``10``. Erhöhen Sie ihn, um längere Ausfälle zu überbrücken, oder verringern Sie ihn (oder ``rag.llm.gemini.retry.max.delay.ms``), wenn Sie die Latenz strenger kontrollieren möchten.
 
 Prompttypspezifische Einstellungen
 ===================================

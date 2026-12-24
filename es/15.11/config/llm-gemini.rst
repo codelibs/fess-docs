@@ -222,7 +222,7 @@ Todos los elementos de configuración disponibles para el cliente de Gemini. Exc
      - ``1000``
    * - ``rag.llm.gemini.retry.max``
      - Número máximo de intentos HTTP, incluido el primero (en errores ``429`` y de la familia ``5xx``)
-     - ``10``
+     - ``3``
    * - ``rag.llm.gemini.retry.base.delay.ms``
      - Retardo base del backoff exponencial (milisegundos)
      - ``2000``
@@ -253,7 +253,9 @@ Una espera nunca supera ``rag.llm.gemini.retry.max.delay.ms`` (valor predetermin
 En las solicitudes de streaming, solo la conexión inicial es objeto de reintentos; los errores que ocurren después de comenzar a recibir el cuerpo de la respuesta se propagan inmediatamente.
 
 .. note::
-   Con la configuración predeterminada (10 intentos, base 2 segundos, como máximo 60 segundos por espera), las esperas de una llamada al modelo suman, para los 9 reintentos, ``2 + 4 + 8 + 16 + 32 + 4 x 60 = 302 segundos (aproximadamente 5 minutos)``, sin contar el jitter. Hasta la 15.10.0 una espera no tenía límite superior y, con los mismos ajustes, la suma era de ``1022 segundos (aproximadamente 17 minutos)``. Se trata solo de esperas; cada intento tarda además hasta ``rag.llm.gemini.timeout``. Una pregunta en el modo de búsqueda IA realiza varias llamadas al modelo en secuencia (análisis de intención, evaluación y generación de la respuesta), y cada llamada tiene sus propias esperas. Si desea controlar la latencia de forma más estricta, reduzca ``rag.llm.gemini.retry.max`` o ``rag.llm.gemini.retry.max.delay.ms``.
+   Con la configuración predeterminada (3 intentos, base 2 segundos), las esperas de una llamada al modelo suman ``2 + 4 = 6 segundos`` para los 2 reintentos, sin contar el jitter. Se trata solo de esperas; cada intento tarda además hasta ``rag.llm.gemini.timeout``. Una pregunta en el modo de búsqueda IA realiza varias llamadas al modelo en secuencia (análisis de intención, evaluación y generación de la respuesta), y cada llamada tiene sus propias esperas.
+
+   El valor predeterminado de ``rag.llm.gemini.retry.max`` era ``10`` hasta la 15.10.0. Auméntelo para superar interrupciones más largas, o redúzcalo (o reduzca ``rag.llm.gemini.retry.max.delay.ms``) si desea controlar la latencia de forma más estricta.
 
 Configuración por tipo de prompt
 =================================

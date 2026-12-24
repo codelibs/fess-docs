@@ -222,7 +222,7 @@ Tous les éléments de configuration disponibles pour le client Gemini. Tous sau
      - ``1000``
    * - ``rag.llm.gemini.retry.max``
      - Nombre maximum de tentatives HTTP (lors d'erreurs ``429`` et ``5xx``)
-     - ``10``
+     - ``3``
    * - ``rag.llm.gemini.retry.base.delay.ms``
      - Délai de base du backoff exponentiel (millisecondes)
      - ``2000``
@@ -253,7 +253,9 @@ Une attente ne dépasse jamais ``rag.llm.gemini.retry.max.delay.ms`` (par défau
 Pour les requêtes en streaming, seule la connexion initiale est sujette aux réessais ; les erreurs survenant après le début de la réception du corps de la réponse sont propagées immédiatement.
 
 .. note::
-   Avec les valeurs par défaut (10 tentatives, base de 2 secondes, au plus 60 secondes par attente), les attentes d'un appel au modèle totalisent, pour les 9 réessais, ``2 + 4 + 8 + 16 + 32 + 4 × 60 = 302 secondes (environ 5 minutes)``, gigue non comprise. Jusqu'à la version 15.10.0, une attente n'avait pas de borne supérieure ; avec les mêmes réglages, le total atteignait ``1022 secondes (environ 17 minutes)``. Il ne s'agit que des attentes ; chaque tentative prend en outre jusqu'à ``rag.llm.gemini.timeout``. Une question en mode de recherche IA effectue plusieurs appels au modèle à la suite (analyse d'intention, évaluation et génération de la réponse), et chaque appel a ses propres attentes. Pour un contrôle plus strict de la latence, réduisez ``rag.llm.gemini.retry.max`` ou ``rag.llm.gemini.retry.max.delay.ms``.
+   Avec les valeurs par défaut (3 tentatives, base de 2 secondes), les attentes d'un appel au modèle totalisent ``2 + 4 = 6 secondes`` pour les 2 réessais, gigue non comprise. Il ne s'agit que des attentes ; chaque tentative prend en outre jusqu'à ``rag.llm.gemini.timeout``. Une question en mode de recherche IA effectue plusieurs appels au modèle à la suite (analyse d'intention, évaluation et génération de la réponse), et chaque appel a ses propres attentes.
+
+   La valeur par défaut de ``rag.llm.gemini.retry.max`` était ``10`` jusqu'à la version 15.10.0. Augmentez-la pour absorber des pannes plus longues, ou réduisez-la (ou réduisez ``rag.llm.gemini.retry.max.delay.ms``) pour un contrôle plus strict de la latence.
 
 Configuration par type de prompt
 ==================================

@@ -222,7 +222,7 @@ All configuration options available for the Gemini client. All settings except `
      - ``1000``
    * - ``rag.llm.gemini.retry.max``
      - Maximum number of HTTP attempts, including the first (on ``429`` and ``5xx`` errors)
-     - ``10``
+     - ``3``
    * - ``rag.llm.gemini.retry.base.delay.ms``
      - Base delay for exponential backoff (in milliseconds)
      - ``2000``
@@ -253,7 +253,9 @@ One wait never exceeds ``rag.llm.gemini.retry.max.delay.ms`` (default ``60000`` 
 For streaming requests, only the initial connection is eligible for retry; any error that occurs after the response body has started streaming is propagated immediately.
 
 .. note::
-   With the default settings (10 attempts, 2-second base, at most 60 seconds per wait), the waits of one model call add up to ``2 + 4 + 8 + 16 + 32 + 4 x 60 = 302 seconds (about 5 minutes)`` for the 9 retries, jitter not included. Up to 15.10.0 a wait had no upper bound, and the same settings added up to ``1022 seconds (about 17 minutes)``. These are waits only; each attempt also takes up to ``rag.llm.gemini.timeout``. One question in AI mode makes several model calls in sequence (intent analysis, evaluation and answer generation), and each call has its own waits. If you need tighter latency control, lower ``rag.llm.gemini.retry.max`` or ``rag.llm.gemini.retry.max.delay.ms``.
+   With the default settings (3 attempts, 2-second base), the waits of one model call add up to ``2 + 4 = 6 seconds`` for the 2 retries, jitter not included. These are waits only; each attempt also takes up to ``rag.llm.gemini.timeout``. One question in AI mode makes several model calls in sequence (intent analysis, evaluation and answer generation), and each call has its own waits.
+
+   The default of ``rag.llm.gemini.retry.max`` was ``10`` up to 15.10.0. Raise it to ride out longer outages, or lower it (or ``rag.llm.gemini.retry.max.delay.ms``) if you need tighter latency control.
 
 Per-Prompt-Type Settings
 ========================
