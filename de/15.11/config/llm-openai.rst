@@ -25,8 +25,8 @@ Unterstützte Modelle
 
 Hauptsächlich verfügbare Modelle bei OpenAI:
 
-- ``gpt-5`` - Neuestes Hochleistungsmodell
-- ``gpt-5-mini`` - Kompaktversion von GPT-5 (kosteneffizienter)
+- ``gpt-6-luna`` - Standardmodell, effizient für klar umrissene Aufgaben in großer Zahl
+- ``gpt-6.1-terra`` - Leistungsfähigeres, teureres Modell
 - ``gpt-4o`` - Hochleistungs-Multimodalmodell
 - ``gpt-4o-mini`` - Kompaktversion von GPT-4o
 - ``o3-mini`` - Leichtgewichtiges Modell für Schlussfolgerungen
@@ -34,9 +34,10 @@ Hauptsächlich verfügbare Modelle bei OpenAI:
 
 .. note::
    Aktuelle Informationen zu verfügbaren Modellen finden Sie unter `OpenAI Models <https://platform.openai.com/docs/models>`__.
+   OpenAI stellt ``gpt-5``, ``gpt-5-mini`` und ``gpt-5-nano`` zum 11.12.2026 ein.
 
 .. note::
-   Bei Verwendung von Modellen der o1/o3/o4-Serie oder der gpt-5-Serie verwendet |Fess| automatisch den OpenAI-API-Parameter ``max_completion_tokens``. Eine Konfigurationsänderung ist nicht erforderlich.
+   Bei Verwendung von Modellen der o1/o3/o4-Serie oder der gpt-5/gpt-6-Serie verwendet |Fess| automatisch den OpenAI-API-Parameter ``max_completion_tokens``. Eine Konfigurationsänderung ist nicht erforderlich.
 
 Voraussetzungen
 ===============
@@ -130,7 +131,7 @@ Empfohlene Konfiguration (Produktionsumgebung)
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Modelleinstellungen (Hochleistungsmodell verwenden)
-    rag.llm.openai.model=gpt-4o
+    rag.llm.openai.model=gpt-6.1-terra
 
     # API-Endpunkt (normalerweise keine Änderung erforderlich)
     rag.llm.openai.api.url=https://api.openai.com/v1
@@ -249,7 +250,7 @@ Konfigurationsmuster
 
 Prompttypspezifische Einstellungen werden nach folgendem Muster angegeben:
 
-- ``rag.llm.openai.{promptType}.temperature`` - Zufälligkeit der Generierung (0.0-2.0). Wird bei Reasoning-Modellen (o1/o3/o4/gpt-5-Serie) ignoriert
+- ``rag.llm.openai.{promptType}.temperature`` - Zufälligkeit der Generierung (0.0-2.0). Wird bei Reasoning-Modellen (o1/o3/o4/gpt-5/gpt-6-Serie) ignoriert
 - ``rag.llm.openai.{promptType}.max.tokens`` - Maximale Token-Anzahl
 - ``rag.llm.openai.{promptType}.context.max.chars`` - Maximale Zeichenzahl des Kontexts (Standard: ``16000`` für answer/summary, ``10000`` für andere)
 
@@ -290,7 +291,7 @@ Verfügbare Prompttypen:
 Standardwerte
 -------------
 
-Standardwerte für jeden Prompttyp. Die Temperatureinstellung wird bei Reasoning-Modellen (o1/o3/o4/gpt-5-Serie) ignoriert.
+Standardwerte für jeden Prompttyp. Die Temperatureinstellung wird bei Reasoning-Modellen (o1/o3/o4/gpt-5/gpt-6-Serie) ignoriert.
 
 .. list-table::
    :header-rows: 1
@@ -416,10 +417,10 @@ Der offizielle OpenAI-Endpunkt (``https://api.openai.com``) authentifiziert sich
 Unterstützung für Reasoning-Modelle
 =====================================
 
-Bei Verwendung von Reasoning-Modellen der o1/o3/o4-Serie oder der gpt-5-Serie verwendet |Fess| automatisch den OpenAI-API-Parameter ``max_completion_tokens`` anstelle von ``max_tokens``. Keine zusätzlichen Konfigurationsänderungen sind erforderlich.
+Bei Verwendung von Reasoning-Modellen der o1/o3/o4-Serie oder der gpt-5/gpt-6-Serie verwendet |Fess| automatisch den OpenAI-API-Parameter ``max_completion_tokens`` anstelle von ``max_tokens``. Keine zusätzlichen Konfigurationsänderungen sind erforderlich.
 
 .. note::
-   Reasoning-Modelle (o1/o3/o4/gpt-5-Serie) ignorieren die ``temperature``-Einstellung und verwenden einen festen Wert (1). Außerdem wird bei Reasoning-Modellen der Standard-``max_tokens`` mit ``reasoning.token.multiplier`` (Standard: 4) multipliziert.
+   Reasoning-Modelle (o1/o3/o4/gpt-5/gpt-6-Serie) ignorieren die ``temperature``-Einstellung und verwenden einen festen Wert (1). Außerdem wird bei Reasoning-Modellen der Standard-``max_tokens`` mit ``reasoning.token.multiplier`` (Standard: 4) multipliziert.
 
 Zusätzliche Parameter für Reasoning-Modelle
 --------------------------------------------
@@ -434,7 +435,7 @@ Bei Verwendung von Reasoning-Modellen können folgende zusätzliche Parameter in
      - Beschreibung
      - Standard
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
-     - Reasoning-Effort-Einstellung für o-Modelle (``low``, ``medium``, ``high``)
+     - Reasoning-Effort-Einstellung für Reasoning-Modelle (``low``, ``medium``, ``high``)
      - ``low`` (intent/evaluation/docnotfound/unclear/noresults/queryregeneration), nicht gesetzt (andere)
    * - ``rag.llm.openai.{promptType}.top.p``
      - Wahrscheinlichkeitsschwelle für die Token-Auswahl (0.0-1.0)
@@ -448,6 +449,8 @@ Bei Verwendung von Reasoning-Modellen können folgende zusätzliche Parameter in
 
 ``{promptType}`` kann ``intent``, ``evaluation``, ``answer``, ``summary`` usw. sein.
 
+``top.p``, ``frequency.penalty`` und ``presence.penalty`` werden standardmäßig nicht an Reasoning-Modelle gesendet.
+
 Konfigurationsbeispiel
 ----------------------
 
@@ -457,8 +460,8 @@ Konfigurationsbeispiel
     rag.llm.openai.model=o3-mini
     rag.llm.openai.answer.reasoning.effort=high
 
-    # top_p und Strafen für die Antwortgenerierung mit gpt-5 konfigurieren
-    rag.llm.openai.model=gpt-5
+    # top_p und Strafen für die Antwortgenerierung mit gpt-4o konfigurieren
+    rag.llm.openai.model=gpt-4o
     rag.llm.openai.answer.top.p=0.9
     rag.llm.openai.answer.frequency.penalty=0.5
 
@@ -476,6 +479,7 @@ liefert ein OpenAI-Overlay (``compose-openai.yaml``) mit. Die minimalen Schritte
 ::
 
     export OPENAI_API_KEY="sk-..."
+    export OPENAI_MODEL="gpt-6-luna"
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml``, umgeschrieben, sodass der API-Schlüssel über eine Umgebungsvariable übergeben wird (als Referenz für eigenes Setup):
@@ -486,7 +490,7 @@ liefert ein OpenAI-Overlay (``compose-openai.yaml``) mit. Die minimalen Schritte
       fess01:
         environment:
           - "FESS_PLUGINS=fess-llm-openai:15.11.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-6-luna} -Dfess.system.rag.llm.name=openai"
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
 
 Hinweise:
@@ -575,7 +579,7 @@ Richtlinien zur Modellauswahl je nach Verwendungszweck.
      - Kosten
      - Qualität
      - Anwendungsfall
-   * - ``gpt-5-mini``
+   * - ``gpt-6-luna``
      - Mittel
      - Hoch
      - Ausgewogener Einsatz (empfohlen)
@@ -583,7 +587,7 @@ Richtlinien zur Modellauswahl je nach Verwendungszweck.
      - Niedrig-Mittel
      - Hoch
      - Kostenorientierter Einsatz
-   * - ``gpt-5``
+   * - ``gpt-6.1-terra``
      - Hoch
      - Sehr hoch
      - Komplexe Schlussfolgerungen, wenn hohe Qualität erforderlich
@@ -676,7 +680,7 @@ Timeout
 
     rag.llm.openai.timeout=180000
 
-2. Erwägen Sie ein schnelleres Modell (gpt-5-mini usw.)
+2. Erwägen Sie ein schnelleres Modell (gpt-6-luna usw.)
 
 Debug-Einstellungen
 -------------------

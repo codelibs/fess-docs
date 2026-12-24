@@ -25,8 +25,8 @@ Supported Models
 
 Main models available with OpenAI:
 
-- ``gpt-5`` - Latest high-performance model
-- ``gpt-5-mini`` - Lightweight version of GPT-5 (cost-efficient)
+- ``gpt-6-luna`` - Default model, efficient for focused, high-volume tasks
+- ``gpt-6.1-terra`` - More capable, higher-priced model
 - ``gpt-4o`` - High-performance multimodal model
 - ``gpt-4o-mini`` - Lightweight version of GPT-4o
 - ``o3-mini`` - Lightweight reasoning-focused model
@@ -34,9 +34,10 @@ Main models available with OpenAI:
 
 .. note::
    For the latest information on available models, see `OpenAI Models <https://platform.openai.com/docs/models>`__.
+   OpenAI shuts down ``gpt-5``, ``gpt-5-mini`` and ``gpt-5-nano`` on 2026-12-11.
 
 .. note::
-   When using o1/o3/o4 series or gpt-5 series models, |Fess| automatically uses the OpenAI API ``max_completion_tokens`` parameter. No configuration changes are required.
+   When using o1/o3/o4 series or gpt-5/gpt-6 series models, |Fess| automatically uses the OpenAI API ``max_completion_tokens`` parameter. No configuration changes are required.
 
 Prerequisites
 =============
@@ -123,7 +124,7 @@ Recommended Configuration (Production)
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # Model setting (use high-performance model)
-    rag.llm.openai.model=gpt-4o
+    rag.llm.openai.model=gpt-6.1-terra
 
     # API endpoint (usually no change needed)
     rag.llm.openai.api.url=https://api.openai.com/v1
@@ -249,7 +250,7 @@ Configuration Pattern
 
 Per-prompt-type settings are specified using the following pattern:
 
-- ``rag.llm.openai.{promptType}.temperature`` - Generation randomness (0.0 to 2.0). Ignored for reasoning models (o1/o3/o4/gpt-5 series)
+- ``rag.llm.openai.{promptType}.temperature`` - Generation randomness (0.0 to 2.0). Ignored for reasoning models (o1/o3/o4/gpt-5/gpt-6 series)
 - ``rag.llm.openai.{promptType}.max.tokens`` - Maximum number of tokens
 - ``rag.llm.openai.{promptType}.context.max.chars`` - Maximum number of context characters (default: ``16000`` for answer/summary, ``10000`` for others)
 
@@ -290,7 +291,7 @@ Available prompt types:
 Default Values
 --------------
 
-Default values for each prompt type. Temperature settings are ignored for reasoning models (o1/o3/o4/gpt-5 series).
+Default values for each prompt type. Temperature settings are ignored for reasoning models (o1/o3/o4/gpt-5/gpt-6 series).
 
 .. list-table::
    :header-rows: 1
@@ -416,10 +417,10 @@ The official OpenAI endpoint (``https://api.openai.com``) authenticates via the 
 Reasoning Model Support
 =======================
 
-When using reasoning models such as o1/o3/o4 series or gpt-5 series, |Fess| automatically uses the OpenAI API ``max_completion_tokens`` parameter instead of ``max_tokens``. No additional configuration changes are required.
+When using reasoning models such as o1/o3/o4 series or gpt-5/gpt-6 series, |Fess| automatically uses the OpenAI API ``max_completion_tokens`` parameter instead of ``max_tokens``. No additional configuration changes are required.
 
 .. note::
-   Reasoning models (o1/o3/o4/gpt-5 series) ignore the ``temperature`` setting and use a fixed value (1). Also, when using reasoning models, the default ``max_tokens`` is multiplied by ``reasoning.token.multiplier`` (default: 4).
+   Reasoning models (o1/o3/o4/gpt-5/gpt-6 series) ignore the ``temperature`` setting and use a fixed value (1). Also, when using reasoning models, the default ``max_tokens`` is multiplied by ``reasoning.token.multiplier`` (default: 4).
 
 Additional Parameters for Reasoning Models
 -------------------------------------------
@@ -434,7 +435,7 @@ When using reasoning models, the following additional parameters can be configur
      - Description
      - Default
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
-     - Reasoning effort setting for o-series models (``low``, ``medium``, ``high``)
+     - Reasoning effort setting for reasoning models (``low``, ``medium``, ``high``)
      - ``low`` (intent/evaluation/docnotfound/unclear/noresults/queryregeneration), not set (others)
    * - ``rag.llm.openai.{promptType}.top.p``
      - Token selection probability threshold (0.0 to 1.0)
@@ -448,6 +449,8 @@ When using reasoning models, the following additional parameters can be configur
 
 ``{promptType}`` can be ``intent``, ``evaluation``, ``answer``, ``summary``, etc.
 
+By default, ``top.p``, ``frequency.penalty`` and ``presence.penalty`` are not sent to reasoning models.
+
 Configuration Examples
 ----------------------
 
@@ -457,8 +460,8 @@ Configuration Examples
     rag.llm.openai.model=o3-mini
     rag.llm.openai.answer.reasoning.effort=high
 
-    # Set top_p and penalties for answer generation with gpt-5
-    rag.llm.openai.model=gpt-5
+    # Set top_p and penalties for answer generation with gpt-4o
+    rag.llm.openai.model=gpt-4o
     rag.llm.openai.answer.top.p=0.9
     rag.llm.openai.answer.frequency.penalty=0.5
 
@@ -476,6 +479,7 @@ ships an OpenAI overlay (``compose-openai.yaml``). The minimum steps are:
 ::
 
     export OPENAI_API_KEY="sk-..."
+    export OPENAI_MODEL="gpt-6-luna"
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml`` rewritten to pass the API key by an environment variable (use as a reference if you build your own equivalent):
@@ -486,7 +490,7 @@ ships an OpenAI overlay (``compose-openai.yaml``). The minimum steps are:
       fess01:
         environment:
           - "FESS_PLUGINS=fess-llm-openai:15.11.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-6-luna} -Dfess.system.rag.llm.name=openai"
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
 
 Notes:
@@ -575,7 +579,7 @@ Guidelines for selecting models based on intended use.
      - Cost
      - Quality
      - Use Case
-   * - ``gpt-5-mini``
+   * - ``gpt-6-luna``
      - Medium
      - High
      - Balanced use cases (recommended)
@@ -583,7 +587,7 @@ Guidelines for selecting models based on intended use.
      - Low-Medium
      - High
      - Cost-focused use cases
-   * - ``gpt-5``
+   * - ``gpt-6.1-terra``
      - High
      - Highest
      - Complex reasoning, when high quality is needed
@@ -676,7 +680,7 @@ Timeout
 
     rag.llm.openai.timeout=180000
 
-2. Consider using a faster model (e.g., gpt-5-mini)
+2. Consider using a faster model (e.g., gpt-6-luna)
 
 Debug Settings
 --------------

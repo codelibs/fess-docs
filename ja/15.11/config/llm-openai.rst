@@ -25,8 +25,8 @@ OpenAIを使用することで、最先端のAIモデルによる高品質な回
 
 OpenAIで利用可能な主なモデル:
 
-- ``gpt-5`` - 最新の高性能モデル
-- ``gpt-5-mini`` - GPT-5の軽量版（コスト効率が良い）
+- ``gpt-6-luna`` - デフォルトのモデル（大量の処理向けの高効率モデル）
+- ``gpt-6.1-terra`` - より高性能で高価格のモデル
 - ``gpt-4o`` - 高性能マルチモーダルモデル
 - ``gpt-4o-mini`` - GPT-4oの軽量版
 - ``o3-mini`` - 推論特化の軽量モデル
@@ -34,9 +34,10 @@ OpenAIで利用可能な主なモデル:
 
 .. note::
    利用可能なモデルの最新情報は `OpenAI Models <https://platform.openai.com/docs/models>`__ で確認できます。
+   ``gpt-5`` 、 ``gpt-5-mini`` 、 ``gpt-5-nano`` は、OpenAI が 2026-12-11 に提供を終了するモデルです。
 
 .. note::
-   o1/o3/o4系やgpt-5系のモデルを使用する場合、|Fess| はOpenAI APIの ``max_completion_tokens`` パラメータを自動的に使用します。設定の変更は不要です。
+   o1/o3/o4系やgpt-5/gpt-6系のモデルを使用する場合、|Fess| はOpenAI APIの ``max_completion_tokens`` パラメータを自動的に使用します。設定の変更は不要です。
 
 前提条件
 ========
@@ -130,7 +131,7 @@ OpenAI連携機能はプラグインとして提供されています。使用�
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
     # モデル設定（高性能モデルを使用）
-    rag.llm.openai.model=gpt-4o
+    rag.llm.openai.model=gpt-6.1-terra
 
     # APIエンドポイント（通常は変更不要）
     rag.llm.openai.api.url=https://api.openai.com/v1
@@ -249,7 +250,7 @@ OpenAIクライアントで使用可能なすべての設定項目です。 ``ra
 
 プロンプトタイプ別の設定は以下のパターンで指定します:
 
-- ``rag.llm.openai.{promptType}.temperature`` - 生成のランダム性（0.0〜2.0）。推論モデル（o1/o3/o4/gpt-5系）では無視されます
+- ``rag.llm.openai.{promptType}.temperature`` - 生成のランダム性（0.0〜2.0）。推論モデル（o1/o3/o4/gpt-5/gpt-6系）では無視されます
 - ``rag.llm.openai.{promptType}.max.tokens`` - 最大トークン数
 - ``rag.llm.openai.{promptType}.context.max.chars`` - コンテキストの最大文字数（デフォルト: answer/summaryは ``16000`` 、その他は ``10000`` ）
 
@@ -290,7 +291,7 @@ OpenAIクライアントで使用可能なすべての設定項目です。 ``ra
 デフォルト値
 ------------
 
-各プロンプトタイプのデフォルト値は以下の通りです。推論モデル（o1/o3/o4/gpt-5系）ではtemperatureの設定は無視されます。
+各プロンプトタイプのデフォルト値は以下の通りです。推論モデル（o1/o3/o4/gpt-5/gpt-6系）ではtemperatureの設定は無視されます。
 
 .. list-table::
    :header-rows: 1
@@ -416,10 +417,10 @@ OpenAI公式エンドポイント（ ``https://api.openai.com`` ）は ``Authori
 推論モデル対応
 ==============
 
-o1/o3/o4系やgpt-5系の推論モデルを使用する場合、|Fess| は自動的にOpenAI APIの ``max_completion_tokens`` パラメータを ``max_tokens`` の代わりに使用します。追加の設定変更は不要です。
+o1/o3/o4系やgpt-5/gpt-6系の推論モデルを使用する場合、|Fess| は自動的にOpenAI APIの ``max_completion_tokens`` パラメータを ``max_tokens`` の代わりに使用します。追加の設定変更は不要です。
 
 .. note::
-   推論モデル（o1/o3/o4/gpt-5系）では ``temperature`` の設定は無視され、固定値（1）が使用されます。また、推論モデル使用時はデフォルトの ``max_tokens`` が ``reasoning.token.multiplier``\ （デフォルト: 4）倍に増加されます。
+   推論モデル（o1/o3/o4/gpt-5/gpt-6系）では ``temperature`` の設定は無視され、固定値（1）が使用されます。また、推論モデル使用時はデフォルトの ``max_tokens`` が ``reasoning.token.multiplier``\ （デフォルト: 4）倍に増加されます。
 
 推論モデル向け追加パラメータ
 ----------------------------
@@ -434,7 +435,7 @@ o1/o3/o4系やgpt-5系の推論モデルを使用する場合、|Fess| は自動
      - 説明
      - デフォルト
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
-     - o系モデルの推論effort設定（``low``、``medium``、``high``）
+     - 推論モデルの推論effort設定（``low``、``medium``、``high``）
      - ``low``\ （intent/evaluation/docnotfound/unclear/noresults/queryregeneration）、未設定（その他）
    * - ``rag.llm.openai.{promptType}.top.p``
      - トークン選択の確率閾値（0.0〜1.0）
@@ -448,6 +449,8 @@ o1/o3/o4系やgpt-5系の推論モデルを使用する場合、|Fess| は自動
 
 ``{promptType}`` には ``intent``、``evaluation``、``answer``、``summary`` 等のプロンプトタイプが入ります。
 
+``top.p`` 、 ``frequency.penalty`` 、 ``presence.penalty`` は、推論モデルには既定で送信されません。
+
 設定例
 ------
 
@@ -457,8 +460,8 @@ o1/o3/o4系やgpt-5系の推論モデルを使用する場合、|Fess| は自動
     rag.llm.openai.model=o3-mini
     rag.llm.openai.answer.reasoning.effort=high
 
-    # gpt-5で回答生成時のtop_pとペナルティを設定
-    rag.llm.openai.model=gpt-5
+    # gpt-4oで回答生成時のtop_pとペナルティを設定
+    rag.llm.openai.model=gpt-4o
     rag.llm.openai.answer.top.p=0.9
     rag.llm.openai.answer.frequency.penalty=0.5
 
@@ -475,6 +478,7 @@ Docker環境
 ::
 
     export OPENAI_API_KEY="sk-..."
+    export OPENAI_MODEL="gpt-6-luna"
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml`` をもとに、API キーを環境変数で渡す形にした例（同等の構成を自前で書く場合の参考）:
@@ -485,7 +489,7 @@ Docker環境
       fess01:
         environment:
           - "FESS_PLUGINS=fess-llm-openai:15.11.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-6-luna} -Dfess.system.rag.llm.name=openai"
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
 
 ポイント:
@@ -574,7 +578,7 @@ Microsoft Azure経由でOpenAIモデルを使用する場合は、APIエンド�
      - コスト
      - 品質
      - 用途
-   * - ``gpt-5-mini``
+   * - ``gpt-6-luna``
      - 中
      - 高
      - バランスの取れた用途（推奨）
@@ -582,7 +586,7 @@ Microsoft Azure経由でOpenAIモデルを使用する場合は、APIエンド�
      - 低〜中
      - 高
      - コスト重視の用途
-   * - ``gpt-5``
+   * - ``gpt-6.1-terra``
      - 高
      - 最高
      - 複雑な推論、高品質が必要な場合
@@ -675,7 +679,7 @@ OpenAIアカウントのTierに応じて ``rag.llm.openai.max.concurrent.request
 
     rag.llm.openai.timeout=180000
 
-2. より高速なモデル（gpt-5-mini等）を検討
+2. より高速なモデル（gpt-6-luna等）を検討
 
 デバッグ設定
 ------------
