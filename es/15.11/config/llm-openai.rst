@@ -433,7 +433,7 @@ Al usar modelos de inferencia, se pueden configurar los siguientes parámetros a
      - Predeterminado
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
      - Configuración de reasoning effort para modelos de inferencia (``low``, ``medium``, ``high``)
-     - ``low`` (intent/evaluation/docnotfound/unclear/noresults/queryregeneration), no configurado (otros)
+     - ``low`` (intent/evaluation/docnotfound/unclear/noresults/queryregeneration/searchsummary), no configurado (otros)
    * - ``rag.llm.openai.{promptType}.top.p``
      - Umbral de probabilidad para la selección de tokens (0.0 a 1.0)
      - (no configurado)

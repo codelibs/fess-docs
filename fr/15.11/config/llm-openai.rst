@@ -433,7 +433,7 @@ Lors de l'utilisation de modèles de raisonnement, les paramètres supplémentai
      - Valeur par défaut
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
      - Paramètre d'effort de raisonnement pour les modèles de raisonnement (``low``, ``medium``, ``high``)
-     - ``low`` (intent/evaluation/docnotfound/unclear/noresults/queryregeneration), non défini (autres)
+     - ``low`` (intent/evaluation/docnotfound/unclear/noresults/queryregeneration/searchsummary), non défini (autres)
    * - ``rag.llm.openai.{promptType}.top.p``
      - Seuil de probabilité pour la sélection de jetons (0.0 à 1.0)
      - (Non défini)

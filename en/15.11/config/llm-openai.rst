@@ -433,7 +433,7 @@ When using reasoning models, the following additional parameters can be configur
      - Default
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
      - Reasoning effort setting for reasoning models (``low``, ``medium``, ``high``)
-     - ``low`` (intent/evaluation/docnotfound/unclear/noresults/queryregeneration), not set (others)
+     - ``low`` (intent/evaluation/docnotfound/unclear/noresults/queryregeneration/searchsummary), not set (others)
    * - ``rag.llm.openai.{promptType}.top.p``
      - Token selection probability threshold (0.0 to 1.0)
      - (Not set)

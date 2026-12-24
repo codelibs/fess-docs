@@ -433,7 +433,7 @@ o1/o3/o4 계열 또는 gpt-5/gpt-6 계열 추론 모델을 사용하는 경우, 
      - 기본값
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
      - 추론 모델의 추론 effort 설정(``low``, ``medium``, ``high``)
-     - ``low``\ (intent/evaluation/docnotfound/unclear/noresults/queryregeneration), 미설정(기타)
+     - ``low``\ (intent/evaluation/docnotfound/unclear/noresults/queryregeneration/searchsummary), 미설정(기타)
    * - ``rag.llm.openai.{promptType}.top.p``
      - 토큰 선택의 확률 임계값(0.0~1.0)
      - (미설정)
