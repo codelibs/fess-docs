@@ -1158,6 +1158,9 @@ msgstr "Definición de las consultas de faceta."
 msgid "Ranking"
 msgstr "Ranking"
 
+msgid "How a document search combines the keyword search with vector search. keyword: keyword search only. hybrid: the search engine fuses the searchers into one request, so facets and total hits describe the fused result set. Recommended for hybrid search. fusion: [Experimental] like hybrid, using the fusion block of OpenSearch 3.10 or later instead of a search pipeline. It pages through at most 1023 results. While search results are collapsed, searches are sent as in hybrid. legacy: [Deprecated] Fess runs every searcher and fuses their results itself. Changing this value needs a restart."
+msgstr "Cómo una búsqueda de documentos combina la búsqueda por palabras clave con la búsqueda vectorial. keyword: solo búsqueda por palabras clave. hybrid: el motor de búsqueda fusiona los searchers en una sola solicitud, de modo que las facetas y el total de resultados describen el conjunto fusionado. Recomendado para la búsqueda híbrida. fusion: [Experimental] como hybrid, pero usa el bloque fusion de OpenSearch 3.10 o posterior en lugar de un pipeline de búsqueda. Permite paginar 1023 resultados como máximo. Mientras los resultados de búsqueda están contraídos, las búsquedas se envían como en hybrid. legacy: [Obsoleto] Fess ejecuta cada searcher y fusiona sus resultados por sí mismo. Cambiar este valor requiere un reinicio."
+
 msgid "Window size for rank fusion."
 msgstr "Tamaño de ventana para rank fusion."
 
@@ -1167,14 +1170,11 @@ msgstr "Constante de rango para rank fusion."
 msgid "Number of threads for rank fusion."
 msgstr "Número de hilos para rank fusion."
 
-msgid "Maximum time (milliseconds) to wait for the searchers other than the main one: for their results when Fess fuses them itself (rank.fusion.engine.enabled=false), and for their queries, such as the embedding of the semantic query, when the search engine fuses them. A searcher that has not answered by then is left out of that search, and the results are flagged as partial and timed out. The main searcher is always waited for. 0 or less waits without a limit."
-msgstr "Tiempo máximo (milisegundos) de espera de los buscadores distintos del principal: de sus resultados cuando Fess los fusiona por sí mismo (rank.fusion.engine.enabled=false), y de sus consultas, como el embedding de la consulta semántica, cuando los fusiona el motor de búsqueda. Un buscador que no ha respondido para entonces se deja fuera de esa búsqueda, y los resultados se marcan como parciales y con el tiempo de espera agotado. Siempre se espera al buscador principal. 0 o menos espera sin límite."
+msgid "Maximum time (milliseconds) to wait for the searchers other than the main one: for their results when Fess fuses them itself (rank.fusion.mode=legacy), and for their queries, such as the embedding of the semantic query, when the search engine fuses them. A searcher that has not answered by then is left out of that search, and the results are flagged as partial and timed out. The main searcher is always waited for. 0 or less waits without a limit."
+msgstr "Tiempo máximo (milisegundos) de espera de los buscadores distintos del principal: de sus resultados cuando Fess los fusiona por sí mismo (rank.fusion.mode=legacy), y de sus consultas, como el embedding de la consulta semántica, cuando los fusiona el motor de búsqueda. Un buscador que no ha respondido para entonces se deja fuera de esa búsqueda, y los resultados se marcan como parciales y con el tiempo de espera agotado. Siempre se espera al buscador principal. 0 o menos espera sin límite."
 
 msgid "Score field for rank fusion."
 msgstr "Campo de puntuación para rank fusion."
-
-msgid "[Experimental] Whether the search engine performs rank fusion. When true, the searchers that can take part contribute their queries to a single request, so facets and total hits describe the fused result set. When false, Fess fuses the searchers' results itself."
-msgstr "[Experimental] Indica si el motor de búsqueda realiza la rank fusion. Cuando es true, los buscadores que pueden participar aportan sus consultas a una única solicitud, de modo que las facetas y el total de resultados describen el conjunto de resultados fusionado. Cuando es false, Fess fusiona por sí mismo los resultados de los buscadores."
 
 msgid "How the search engine combines the fused scores: rrf, arithmetic_mean, geometric_mean or harmonic_mean."
 msgstr "Cómo combina el motor de búsqueda las puntuaciones fusionadas: rrf, arithmetic_mean, geometric_mean o harmonic_mean."

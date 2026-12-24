@@ -7,7 +7,7 @@
 
 **混合搜索**\ 在 |Fess| 中结合了传统的关键词搜索（BM25）与\ **语义（向量）搜索**，并通过 **Rank Fusion** 将两组结果合并，以生成更准确、更相关的排名。Rank Fusion 会将多个搜索器的结果整合为单一的优化排名。
 
-在 |Fess| 15.8 中，语义搜索（内容分块 + 向量搜索）作为核心功能提供。启用后，语义搜索器会自动注册到 Rank Fusion 中。有关如何配置，请参阅 :doc:`search-semantic`。
+在 |Fess| 15.8 中，语义搜索（内容分块 + 向量搜索）作为核心功能提供。当 ``rank.fusion.mode`` 不为 ``keyword`` （默认值）时，语义搜索器会自动注册到 Rank Fusion 中（请参阅 :ref:`rank-fusion-mode` ）。有关如何配置，请参阅 :doc:`search-semantic`。
 
 |Fess| 的 Rank Fusion 功能可以整合多个搜索结果，
 提供更精确的搜索结果。
@@ -44,9 +44,39 @@ RRF 通过对每个搜索结果中文档排名的倒数求和来计算分数。
 
 .. note::
 
-   由 |Fess| 执行融合时（默认），融合算法固定为 RRF，也不支持按搜索器设置权重。各搜索器的贡献会以相同的权重进行合计，唯一能够调整排名倾向的设置是 ``rank.fusion.rank_constant``\ 。
+   由 |Fess| 执行融合时（ ``rank.fusion.mode=legacy`` ，或搜索引擎无法融合的搜索），融合算法固定为 RRF，也不支持按搜索器设置权重。各搜索器的贡献会以相同的权重进行合计，唯一能够调整排名倾向的设置是 ``rank.fusion.rank_constant``\ 。
    由搜索引擎执行融合时，可以使用其他组合方式，并可按搜索器指定权重（请参阅
    :ref:`rank-fusion-engine`\ ）。
+
+.. _rank-fusion-mode:
+
+搜索模式（rank.fusion.mode）
+============================
+
+``fess_config.properties`` 中的 ``rank.fusion.mode`` 用于选择文档搜索如何结合关键词搜索与向量搜索。
+更改后需要重启 |Fess| 。使用 Docker 时，请在 ``FESS_JAVA_OPTS`` 中添加
+``-Dfess.config.rank.fusion.mode=hybrid`` 。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
+
+   * - 值
+     - 行为
+   * - ``keyword``
+     - 默认值。仅关键词搜索。只运行主搜索器（ ``default`` ），因此语义搜索器和插件添加的搜索器都不参与。
+   * - ``hybrid``
+     - 混合搜索的推荐值。搜索引擎将各搜索器融合为一个请求（请参阅 :ref:`rank-fusion-engine` ）。无法融合的搜索由 |Fess| 融合。
+   * - ``legacy``
+     - 已弃用。由 |Fess| 运行所有搜索器并自行融合其结果。
+   * - ``fusion``
+     - 实验性（Experimental）。与 ``hybrid`` 类似，但使用 OpenSearch 3.10 或更高版本的 ``fusion`` 块代替搜索管道进行融合（请参阅 :ref:`rank-fusion-mode-fusion` ）。
+
+空值表示 ``keyword`` 。未知的值同样按 ``keyword`` 处理，并在启动时输出 ERROR 日志。
+
+15.10 及更早版本的 ``content_chunker.search.enabled`` 和 ``rank.fusion.engine.enabled`` 已被移除，会被忽略。
+升级时请参阅 :ref:`upgrade-1511-rank-fusion-mode` 。在 ``rank.fusion.searchers`` 中指定的 ``legacy`` 与
+``rank.fusion.mode=legacy`` 无关：它表示仅关键词的搜索器，请用 ``rank.fusion.mode=keyword`` 代替。
 
 配置
 ====
@@ -128,7 +158,7 @@ JVM 系统属性
   （``SemanticChunkSearcher`` → ``semantic_chunk``）。核心内置的语义搜索器
   （:doc:`search-semantic`）注册的名称为 ``semantic_chunk``\ 。
 - 若未指定此属性，将使用所有已注册的搜索器。若指定的名称与任何已注册搜索器均不匹配，则仅使用 ``default`` 搜索器。如果您使用核心内置的语义搜索器（:doc:`search-semantic`），通常完全不需要设置此属性。
-- 结果融合仅在可用搜索器为 2 个或以上时执行。若只有 1 个搜索器可用，则不进行融合，直接返回普通搜索结果。
+- 结果融合仅在可用搜索器为 2 个或以上时执行。若只有 1 个搜索器可用，则不进行融合，直接返回普通搜索结果。当 ``rank.fusion.mode=keyword`` （默认值）时，只运行 ``default`` 搜索器。
 
 .. warning::
 
@@ -143,11 +173,7 @@ JVM 系统属性
 在搜索引擎中执行 Rank Fusion
 ============================
 
-.. note::
-
-   此功能为实验性（Experimental）功能，今后可能进行不兼容的变更或被删除（请参阅 :doc:`experimental-features`）。如发现任何问题，请通过论坛等方式告知我们。
-
-设置 ``rank.fusion.engine.enabled=true`` 后，融合将由 OpenSearch 而非 |Fess| 执行。
+设置 ``rank.fusion.mode=hybrid`` （推荐）后，融合将由 OpenSearch 而非 |Fess| 执行。
 各搜索器的查询会合并为一个搜索请求（``hybrid`` 查询），并由 OpenSearch 的搜索管道对分数进行归一化和组合。由于融合在一次请求中完成，总命中数量和分面数量也反映融合后的结果集。
 
 此功能需要 OpenSearch 的 neural-search 插件。标准发行版的 OpenSearch 和
@@ -155,7 +181,7 @@ JVM 系统属性
 
 配置写入 ``fess_config.properties``\ （更改后需要重启 |Fess| 才能生效）::
 
-    rank.fusion.engine.enabled=true
+    rank.fusion.mode=hybrid
     rank.fusion.combination.technique=rrf
     rank.fusion.normalization.technique=min_max
     rank.fusion.combination.weights=
@@ -168,9 +194,9 @@ JVM 系统属性
    * - 属性
      - 默认值
      - 说明
-   * - ``rank.fusion.engine.enabled``
-     - ``false``
-     - 设为 ``true`` 时由搜索引擎执行融合。
+   * - ``rank.fusion.mode``
+     - ``keyword``
+     - 设为 ``hybrid`` （或 ``fusion`` ）时由搜索引擎执行融合（请参阅 :ref:`rank-fusion-mode` ）。
    * - ``rank.fusion.combination.technique``
      - ``rrf``
      - 分数的组合方式：\ ``rrf``\ 、\ ``arithmetic_mean``\ 、\ ``geometric_mean`` 或 ``harmonic_mean``\ 。对于 ``rrf``\ ，\ ``rank.fusion.rank_constant`` 会用作常数 ``k``\ ，计算公式与由 |Fess| 执行融合时相同。
@@ -182,7 +208,7 @@ JVM 系统属性
      - 各搜索器的权重，以逗号分隔的 ``名称:权重`` 对指定（例如 ``default:0.7,semantic_chunk:0.3``）。每个权重必须在 ``0.0`` 到 ``1.0`` 之间，权重之和必须为 ``1.0``\ ，并且必须指定参与融合的所有搜索器。为空时各搜索器权重相等。不满足这些规则的值会输出 ERROR 日志，该次搜索将由 |Fess| 执行融合。
    * - ``rank.fusion.pagination_depth``
      - ``1000``
-     - 每个搜索器在每个分片上提供给融合的结果数量。它限制了客户端可以翻页的深度，以及参与融合的文档范围。由搜索引擎融合的搜索最多可以翻页到这么多条结果。发送给搜索引擎的值不会超过 ``indexer.max.result.window.size``\ 。
+     - 每个搜索器在每个分片上提供给融合的结果数量。它限制了客户端可以翻页的深度，以及参与融合的文档范围。由搜索引擎融合的搜索最多可以翻页到这么多条结果。发送给搜索引擎的值不会超过 ``indexer.max.result.window.size``\ 。在 ``fusion`` 模式下还以 1023 为上限。
 
 .. note::
 
@@ -210,10 +236,10 @@ JVM 系统属性
   届时仍未构建好查询的搜索器，或构建查询失败的搜索器，会从该次搜索中排除，搜索结果会被标记为部分结果（超时的情况下也会被标记为超时）。
 - ``rank.fusion.window_size`` 仅在由 |Fess| 执行融合时使用。由搜索引擎执行融合时，
   ``rank.fusion.threads`` 的线程池用于构建主搜索器以外的搜索器的查询。
-- 由搜索引擎融合的搜索最多只能翻页到 ``rank.fusion.pagination_depth`` 条结果，因为搜索引擎只融合每个搜索器在每个分片上排名前 ``rank.fusion.pagination_depth`` 的结果。总页数、是否有下一页以及页码都止于此，请求起始位置（``start``\ ）大于等于 ``rank.fusion.pagination_depth`` 的页面时，会返回与其他搜索请求超过 ``index.max_result_window`` 的页面时相同的错误（在 v2 搜索 API
+- 由搜索引擎融合的搜索最多只能翻页到 ``rank.fusion.pagination_depth`` 条结果（ ``fusion`` 模式下最多 1023 条），因为搜索引擎只融合每个搜索器在每个分片上排名前 ``rank.fusion.pagination_depth`` 的结果。总页数、是否有下一页以及页码都止于此，请求起始位置（``start``\ ）大于等于 ``rank.fusion.pagination_depth`` 的页面时，会返回与其他搜索请求超过 ``index.max_result_window`` 的页面时相同的错误（在 v2 搜索 API
   中为 HTTP 400 的 ``invalid_request``\ ）。即使在此范围内，从最后一条融合结果之后开始的页面（例如过时的链接）也会返回空页面。不由搜索引擎融合的搜索仍与以前一样，可以翻页到
   ``index.max_result_window``\ 。
-- 总命中数量低于 ``rank.fusion.pagination_depth`` 时是精确的。达到或超过该值时，搜索引擎统计的命中数量可能少于实际匹配的数量，因此会作为下限报告（搜索 API 的 ``record_count_relation`` 为
+- 在 ``hybrid`` 模式下，总命中数量低于 ``rank.fusion.pagination_depth`` 时是精确的。达到或超过该值时，搜索引擎统计的命中数量可能少于实际匹配的数量，因此会作为下限报告（搜索 API 的 ``record_count_relation`` 为
   ``GREATER_THAN_OR_EQUAL_TO``\ ）。
 - 增大 ``rank.fusion.pagination_depth`` 可以翻到更深的页面，但每次融合搜索都会按搜索器和分片收集这么多条结果，因此不仅是深层页面，所有搜索都会变慢。
 - 语义搜索器 knn 查询的 ``k``\ （每个分片的近邻数量）为 ``content_chunker.search.knn.k``\ 。
@@ -222,20 +248,41 @@ JVM 系统属性
   :doc:`search-semantic`\ ）。
 - 搜索结果中照常附加 ``searcher`` 字段，但不会附加 ``rf_score``\ 。
 
+.. _rank-fusion-mode-fusion:
+
+fusion 模式（Experimental）
+---------------------------
+
+.. note::
+
+   此模式为实验性（Experimental）功能，今后可能进行不兼容的变更或被删除（请参阅 :doc:`experimental-features`）。如发现任何问题，请通过论坛等方式告知我们。
+
+当 ``rank.fusion.mode=fusion`` 时，各搜索器的查询与 ``hybrid`` 一样被合并，但请求携带的是 ``hybrid``
+查询的 ``fusion`` 块，而不是搜索管道，因此排序与 ``hybrid`` 不同。该模式需要已开启混合 fusion 的
+OpenSearch 3.10 或更高版本。上述组合方式、归一化和权重设置，以及由 |Fess| 自行融合结果的情况，同样适用。
+与 ``hybrid`` 的区别如下。
+
+- 该块的 ``window_size`` 为 ``rank.fusion.pagination_depth`` ，上限为 1023（且不超过
+  ``indexer.max.result.window.size`` ），因此最多可翻页浏览 1023 条结果。
+- 搜索会统计所有匹配项，因此总命中数量不会仅因达到该深度而按下限值报告。
+- 在搜索结果被折叠期间（ ``result.collapsed`` ），按 ``hybrid`` 的方式发送搜索，因为 ``fusion`` 块会在
+  结果折叠之前对其范围进行排序。
+- 当集群拒绝请求时（例如 OpenSearch 版本低于 3.10、并非所有节点的版本都足够新，或 fusion 被关闭），
+  |Fess| 会输出 WARN 日志，并自行融合该次搜索。下一次搜索会再次请求搜索引擎执行融合。
+
 与混合搜索的集成
 ================
 
 Rank Fusion 在结合关键词搜索与语义搜索的混合搜索中尤为有效。要使用语义搜索，请在配置内容分块功能之后设置
-``content_chunker.search.enabled=true``\ 。
+``rank.fusion.mode=hybrid``\ 。
 
 .. warning::
 
-   ``content_chunker.enabled`` 和 ``content_chunker.search.enabled`` 等
-   ``content_chunker.*`` 配置属于\ **系统属性**\ ，而不是 ``fess_config.properties``\ 。
-   请将其写入 ``conf/system.properties``\ ，或以
-   ``-Dfess.system.content_chunker.search.enabled=true`` 这样的形式指定为 JVM 选项。
-   即使写入 ``fess_config.properties`` 也不会生效。
-   另外，``content_chunker.search.enabled`` 仅在启动时评估，因此启用后需要重启 |Fess|\ 。
+   ``content_chunker.enabled`` 等 ``content_chunker.*`` 配置属于\ **系统属性**\ ，而不是
+   ``fess_config.properties``\ 。请将其写入 ``conf/system.properties``\ ，或以
+   ``-Dfess.system.content_chunker.enabled=true`` 这样的形式指定为 JVM 选项。
+   即使写入 ``fess_config.properties`` 也不会生效。而 ``rank.fusion.mode`` 是
+   ``fess_config.properties`` 中的设置，在启动时读取，因此更改后需要重启 |Fess|\ 。
 
 详情请参阅 :doc:`search-semantic`\ 。
 
@@ -284,7 +331,7 @@ Rank Fusion 在结合关键词搜索与语义搜索的混合搜索中尤为有�
 另外，分面（标签等）的数量会原样采用主搜索器的搜索结果。
 
 由搜索引擎执行融合时（请参阅 :ref:`rank-fusion-engine`\ ），总命中数量和分面数量统计的是关键词搜索与语义搜索两者命中结果的并集。每个搜索器在每个分片上最多提供 ``rank.fusion.pagination_depth`` 条结果，语义搜索器还额外受 ``content_chunker.search.knn.k`` 的限制。因此，同一个查询在切换
-``rank.fusion.engine.enabled`` 后，命中数量和分面数量都会不同；在小规模索引中，由搜索引擎执行融合时因为加入了语义搜索的命中，数量往往更大。
+``rank.fusion.mode`` 后，命中数量和分面数量都会不同；在小规模索引中，由搜索引擎执行融合时因为加入了语义搜索的命中，数量往往更大。
 
 .. _rank-fusion-collapse:
 
@@ -293,7 +340,7 @@ Rank Fusion 在结合关键词搜索与语义搜索的混合搜索中尤为有�
 
 “折叠重复结果”（ ``result.collapsed`` 、 ``minhash`` 或 ``host`` ；请参阅 :doc:`../admin/general-guide` ）仅应用于主搜索器的查询。语义搜索器的结果不会被折叠。使用混合搜索时，会产生以下影响。
 
-由 |Fess| 执行融合时（默认）：
+由 |Fess| 执行融合时（ ``rank.fusion.mode=legacy`` ，或搜索引擎无法融合的搜索）：
 
 - 仅由语义搜索找到的文档，即使其主机或相似文档分组已在命中结果中，也会加入融合结果。因此，同一个结果中可能包含同一主机的多条命中。
 - ``record_count`` 、页数和搜索日志的命中数量，是主搜索器的数量加上 `对命中数量的影响`_ 中所述的修正值。因此即使使用 ``host`` ，也不是主机的数量。
@@ -304,7 +351,7 @@ Rank Fusion 在结合关键词搜索与语义搜索的混合搜索中尤为有�
 - 命中的 ``collapsed_docs_count`` 也会统计其分组中由语义搜索找到的文档。 ``collapse_group`` 的列表是关键词搜索（不会运行语义搜索器），因此其中的文档可能比命中所示的数量少，对于仅由语义搜索找到的命中则为空。
 - 从最后一个分组之后开始的页面（例如来自过期链接）是上文所述空页面的例外：不会返回空结果。 |Fess| 自行对该搜索执行融合，因此该页面不会被折叠。
 
-如果希望折叠后的结果每个分组只有一条命中，则在该用途中请不要使用语义搜索（指定了排序方式的搜索本来就只进行关键词搜索），或者选择由搜索引擎执行融合，并在结果的页面范围内使用。
+如果希望折叠后的结果每个分组只有一条命中，则在该用途中请通过 ``rank.fusion.mode=keyword`` 不使用语义搜索（指定了排序方式的搜索本来就只进行关键词搜索），或者选择由搜索引擎执行融合，并在结果的页面范围内使用。
 
 ``minhash`` 与已分块的文档
 --------------------------
@@ -411,7 +458,7 @@ Rank Fusion 在结合关键词搜索与语义搜索的混合搜索中尤为有�
 **检查事项**：
 
 1. 确认 ``searcher`` 字段（请参阅“融合结果的确认”）。如果所有文档都仅为
-   ``["default"]``\ ，则说明语义搜索器没有返回结果。
+   ``["default"]``\ ，则说明语义搜索器没有返回结果。还请确认 ``rank.fusion.mode`` 不是 ``keyword`` （默认值）。
 2. 确认语义搜索是否被跳过。除了包含短语等搜索语法的查询之外，在排序搜索、位置信息搜索、
    相似文档搜索时，语义搜索器也不会返回结果，仅返回关键词搜索的结果。
    跳过条件的详细信息请参阅 :doc:`search-semantic`\ 。
@@ -420,7 +467,7 @@ Rank Fusion 在结合关键词搜索与语义搜索的混合搜索中尤为有�
 5. 仅前 ``rank.fusion.window_size ÷ 2`` 条结果按融合分数排序，其后（默认情况下为第 101 条起）按主搜索器自身的顺序排列其结果。
    此外，在 ``start`` 大于等于 ``rank.fusion.window_size`` 加上请求的 ``offset`` 的页面（默认且未指定 ``offset`` 时为第 201 条起）不会执行融合，仅使用主搜索器进行搜索。
    若希望融合覆盖更多结果，请增大 ``rank.fusion.window_size``\ 。由搜索引擎执行融合时没有这些分界，
-   最多 ``rank.fusion.pagination_depth`` 条结果以内的所有页面都会被融合（请参阅
+   最多 ``rank.fusion.pagination_depth`` 条结果以内的所有页面都会被融合（ ``fusion`` 模式下为 1023 条；请参阅
    :ref:`rank-fusion-engine`\ ）。
 
 搜索缓慢

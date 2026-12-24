@@ -8,7 +8,8 @@
 |Fess| の **ハイブリッド検索** は、従来のキーワード検索（BM25）と **セマンティック（ベクトル）検索** を組み合わせ、両方の検索結果を **Rank Fusion** で統合することで、より精度が高く関連性の高いランキングを実現します。Rank Fusionは、複数のサーチャーの検索結果を単一の最適化されたランキングに統合します。
 
 |Fess| 15.8 では、セマンティック検索（コンテンツチャンク＋ベクトル検索）はコア機能として提供されます。
-有効化すると、セマンティックサーチャーは自動的にRank Fusionに登録されます。
+``rank.fusion.mode`` が ``keyword`` （デフォルト）以外の場合、セマンティックサーチャーは自動的に
+Rank Fusionに登録されます（ :ref:`rank-fusion-mode` を参照）。
 設定方法は :doc:`search-semantic` を参照してください。
 
 |Fess| のRank Fusion機能は、複数の検索結果を統合して
@@ -47,10 +48,41 @@ RRFは、各検索結果におけるドキュメントの順位の逆数を合�
 
 .. note::
 
-   |Fess| 側で融合する場合（既定）、融合アルゴリズムはRRF固定で、サーチャーごとの重み付けも
+   |Fess| 側で融合する場合（ ``rank.fusion.mode=legacy`` 、または検索エンジンが融合できない検索）、融合アルゴリズムはRRF固定で、サーチャーごとの重み付けも
    サポートしていません。各サーチャーの寄与は同じ重みで合計され、ランキングの傾向を調整できる
    のは ``rank.fusion.rank_constant`` のみです。検索エンジン側で融合する場合は、他の結合方式や
    サーチャーごとの重みを指定できます（:ref:`rank-fusion-engine` を参照）。
+
+.. _rank-fusion-mode:
+
+検索モード（rank.fusion.mode）
+==============================
+
+``fess_config.properties`` の ``rank.fusion.mode`` で、文書検索がキーワード検索とベクトル検索をどう組み合わせるかを選びます。
+変更の反映には |Fess| の再起動が必要です。Docker の場合は ``-Dfess.config.rank.fusion.mode=hybrid`` を
+``FESS_JAVA_OPTS`` に追加します。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
+
+   * - 値
+     - 動作
+   * - ``keyword``
+     - デフォルト。キーワード検索のみです。メイン（ ``default`` ）のサーチャーだけが動くため、セマンティックサーチャーも、プラグインが追加したサーチャーも参加しません。
+   * - ``hybrid``
+     - ハイブリッド検索の推奨値です。検索エンジンが各サーチャーを1つのリクエストに融合します（ :ref:`rank-fusion-engine` を参照）。融合できない検索は |Fess| が融合します。
+   * - ``legacy``
+     - 非推奨です。|Fess| がすべてのサーチャーを実行し、結果を自分で融合します。
+   * - ``fusion``
+     - Experimental です。 ``hybrid`` と同様ですが、検索パイプラインの代わりに OpenSearch 3.10 以降の ``fusion`` ブロックで融合します（ :ref:`rank-fusion-mode-fusion` を参照）。
+
+空の値は ``keyword`` です。不明な値も ``keyword`` として扱い、起動時にERRORログを出力します。
+
+15.10 以前の ``content_chunker.search.enabled`` と ``rank.fusion.engine.enabled`` は削除され、無視されます。
+アップグレードする場合は :ref:`upgrade-1511-rank-fusion-mode` を参照してください。 ``rank.fusion.searchers`` に指定する
+``legacy`` は ``rank.fusion.mode=legacy`` とは無関係で、キーワード検索のみのサーチャーを指します。
+これは ``rank.fusion.mode=keyword`` で置き換えます。
 
 設定
 ====
@@ -134,7 +166,7 @@ JVMシステムプロパティ
   ものです（``SemanticChunkSearcher`` → ``semantic_chunk``）。コア内蔵のセマンティック
   サーチャー（:doc:`search-semantic`）は ``semantic_chunk`` という名前で登録されます。
 - このプロパティを指定しない場合は、登録されているすべてのサーチャーが使用されます。指定した名前がいずれのサーチャーにも一致しない場合は、``default`` サーチャーのみが使用されます。コア内蔵のセマンティックサーチャー（:doc:`search-semantic`）を利用する場合は、通常このプロパティの指定自体が不要です。
-- Rank Fusionによる結果の融合は、利用可能なサーチャーが2つ以上ある場合に実行されます。サーチャーが1つだけの場合は、融合は行われず通常の検索結果が返されます。
+- Rank Fusionによる結果の融合は、利用可能なサーチャーが2つ以上ある場合に実行されます。サーチャーが1つだけの場合は、融合は行われず通常の検索結果が返されます。 ``rank.fusion.mode=keyword`` （デフォルト）の場合は、 ``default`` サーチャーだけが動きます。
 
 .. warning::
 
@@ -154,11 +186,7 @@ JVMシステムプロパティ
 検索エンジン側でのランクフュージョン
 ====================================
 
-.. note::
-
-   この機能は Experimental です。今後、非互換な変更や削除を行う可能性があります（ :doc:`experimental-features` ）。お気づきの点があれば、フォーラムなどでお知らせください。
-
-``rank.fusion.engine.enabled=true`` を設定すると、融合を |Fess| ではなく OpenSearch が行います。
+``rank.fusion.mode=hybrid`` （推奨）を設定すると、融合を |Fess| ではなく OpenSearch が行います。
 各サーチャーのクエリを1つの検索リクエスト（``hybrid`` クエリ）にまとめ、OpenSearch の検索
 パイプラインでスコアを正規化・結合します。1回のリクエストで融合するため、総ヒット件数と
 ファセットの件数も融合後の結果集合を表します。
@@ -168,7 +196,7 @@ JVMシステムプロパティ
 
 設定は ``fess_config.properties`` に記述します（変更の反映には |Fess| の再起動が必要です）::
 
-    rank.fusion.engine.enabled=true
+    rank.fusion.mode=hybrid
     rank.fusion.combination.technique=rrf
     rank.fusion.normalization.technique=min_max
     rank.fusion.combination.weights=
@@ -181,9 +209,9 @@ JVMシステムプロパティ
    * - プロパティ
      - デフォルト
      - 説明
-   * - ``rank.fusion.engine.enabled``
-     - ``false``
-     - ``true`` にすると検索エンジン側で融合します。
+   * - ``rank.fusion.mode``
+     - ``keyword``
+     - ``hybrid`` （または ``fusion`` ）にすると検索エンジン側で融合します（ :ref:`rank-fusion-mode` を参照）。
    * - ``rank.fusion.combination.technique``
      - ``rrf``
      - スコアの結合方式。\ ``rrf``\ 、\ ``arithmetic_mean``\ 、\ ``geometric_mean``\ 、\ ``harmonic_mean`` のいずれか。\ ``rrf`` の定数 ``k`` には ``rank.fusion.rank_constant`` が使われ、|Fess| 側で融合する場合と同じ計算式になります。
@@ -195,7 +223,7 @@ JVMシステムプロパティ
      - サーチャーごとの重みを ``名前:重み`` のカンマ区切りで指定します（例: ``default:0.7,semantic_chunk:0.3``）。重みは ``0.0``\ 〜\ ``1.0`` で合計が ``1.0`` になる必要があり、融合に参加するすべてのサーチャーを指定する必要があります。空の場合は均等に扱われます。条件を満たさない場合はERRORログを出力し、その検索は |Fess| 側で融合されます。
    * - ``rank.fusion.pagination_depth``
      - ``1000``
-     - 各サーチャーがシャードごとに融合へ提供する結果の件数。ページングできる深さと、融合の対象になるドキュメントの範囲を決めます。検索エンジン側で融合した検索は、最大でこの件数までページングできます。検索エンジンに送る値は ``indexer.max.result.window.size`` を超えません。
+     - 各サーチャーがシャードごとに融合へ提供する結果の件数。ページングできる深さと、融合の対象になるドキュメントの範囲を決めます。検索エンジン側で融合した検索は、最大でこの件数までページングできます。検索エンジンに送る値は ``indexer.max.result.window.size`` を超えません。 ``fusion`` モードでは、さらに 1023 が上限になります。
 
 .. note::
 
@@ -232,15 +260,15 @@ JVMシステムプロパティ
 - ``rank.fusion.window_size`` は、|Fess| 側で融合する場合にのみ使われます。
   ``rank.fusion.threads`` のスレッドプールは、検索エンジン側で融合する場合はメインサーチャー
   以外のサーチャーのクエリの組み立てに使われます。
-- 検索エンジン側で融合した検索は、最大で ``rank.fusion.pagination_depth`` 件までページング
-  できます。検索エンジンは各サーチャーのシャードごとの上位 ``rank.fusion.pagination_depth`` 件
+- 検索エンジン側で融合した検索は、最大で ``rank.fusion.pagination_depth`` 件（ ``fusion`` モードでは
+  最大 1023 件）までページングできます。検索エンジンは各サーチャーのシャードごとの上位 ``rank.fusion.pagination_depth`` 件
   だけを融合するためです。ページ数、次ページの有無、ページ番号はこの件数で打ち切られ、開始位置
   （``start``）が ``rank.fusion.pagination_depth`` 以上のページを要求すると、ほかの検索で
   ``index.max_result_window`` を超えたページを要求した場合と同じエラー（検索API v2 では
   HTTP 400 の ``invalid_request``）になります。この範囲内でも、融合結果の最後の件より後から
   始まるページ（古いリンクなど）は空のページになります。検索エンジン側で融合しない検索は、
   これまでどおり ``index.max_result_window`` までページングできます。
-- 総ヒット件数は ``rank.fusion.pagination_depth`` 未満であれば正確です。この値以上になると、
+- ``hybrid`` モードでは、総ヒット件数は ``rank.fusion.pagination_depth`` 未満であれば正確です。この値以上になると、
   検索エンジンが実際に一致する件数より少なく数えることがあるため、下限値として扱われます
   （検索APIの ``record_count_relation`` は ``GREATER_THAN_OR_EQUAL_TO`` になります）。
 - ``rank.fusion.pagination_depth`` を大きくすると深いページまで参照できますが、融合するすべての
@@ -254,23 +282,45 @@ JVMシステムプロパティ
   には ``content_chunker.search.min_score`` を設定してください（:doc:`search-semantic` を参照）。
 - 検索結果の ``searcher`` フィールドは同様に付与されますが、\ ``rf_score`` は付与されません。
 
+.. _rank-fusion-mode-fusion:
+
+fusion モード（Experimental）
+-----------------------------
+
+.. note::
+
+   このモードは Experimental です。今後、非互換な変更や削除を行う可能性があります（ :doc:`experimental-features` ）。お気づきの点があれば、フォーラムなどでお知らせください。
+
+``rank.fusion.mode=fusion`` では、各サーチャーのクエリを ``hybrid`` と同様にまとめますが、リクエストには
+検索パイプラインの代わりに ``hybrid`` クエリの ``fusion`` ブロックを付けるため、順位付けは ``hybrid`` と
+異なります。ハイブリッドの fusion が有効な OpenSearch 3.10 以降が必要です。前述の結合方式・正規化・重みの
+設定と、 |Fess| 側で融合する条件は、このモードにも適用されます。 ``hybrid`` との違いは次のとおりです。
+
+- ``fusion`` ブロックの ``window_size`` は ``rank.fusion.pagination_depth`` で、1023（および
+  ``indexer.max.result.window.size`` ）が上限です。そのため、ページングできるのは最大 1023 件です。
+- 一致するドキュメントをすべて数えるため、総ヒット件数がこの件数に達しただけでは下限値として扱いません。
+- 検索結果を折り畳んでいる間（ ``result.collapsed`` ）は、 ``hybrid`` と同じ形式で検索を送ります。
+  ``fusion`` ブロックは折り畳みの前に対象範囲を順位付けするためです。
+- クラスタがリクエストを受け付けない場合（OpenSearch が 3.10 より古い、すべてのノードが対応バージョンではない、
+  fusion が無効になっているなど）は、WARNログを出力して、その検索を |Fess| 側で融合します。次の検索では再び
+  検索エンジンに融合を依頼します。
+
 ハイブリッド検索との連携
 ========================
 
 Rank Fusionは、キーワード検索とセマンティック検索を組み合わせた
 ハイブリッド検索で特に効果を発揮します。
 セマンティック検索を利用するには、コンテンツチャンク機能を設定したうえで
-``content_chunker.search.enabled=true`` を設定します。
+``rank.fusion.mode=hybrid`` を設定します。
 
 .. warning::
 
-   ``content_chunker.enabled`` や ``content_chunker.search.enabled`` などの
-   ``content_chunker.*`` の設定は、``fess_config.properties`` ではなく
+   ``content_chunker.enabled`` などの ``content_chunker.*`` の設定は、``fess_config.properties`` ではなく
    **システムプロパティ** です。\ ``conf/system.properties`` に記述するか、
-   ``-Dfess.system.content_chunker.search.enabled=true`` のようにJVMオプションとして
+   ``-Dfess.system.content_chunker.enabled=true`` のようにJVMオプションとして
    指定してください。\ ``fess_config.properties`` に記述しても反映されません。
-   また ``content_chunker.search.enabled`` は起動時にのみ評価されるため、
-   有効化後は |Fess| の再起動が必要です。
+   一方、``rank.fusion.mode`` は ``fess_config.properties`` の設定で、起動時に読み込まれるため、
+   変更後は |Fess| の再起動が必要です。
 
 詳細は :doc:`search-semantic` を参照してください。
 
@@ -323,7 +373,7 @@ Rank Fusionが実際に動作しているかは、検索結果に付与される
 検索エンジン側で融合する場合（:ref:`rank-fusion-engine` を参照）、総ヒット件数とファセットの件数は、
 キーワード検索とセマンティック検索の両方のヒットの和集合を数えます。各サーチャーがシャードごとに
 提供するのは最大で ``rank.fusion.pagination_depth`` 件で、セマンティックサーチャーはさらに
-``content_chunker.search.knn.k`` 件が上限です。そのため、同じクエリでも ``rank.fusion.engine.enabled``
+``content_chunker.search.knn.k`` 件が上限です。そのため、同じクエリでも ``rank.fusion.mode``
 を切り替えると件数もファセットの件数も変わり、小規模なインデックスでは、セマンティック検索が加わる
 検索エンジン側で融合した場合のほうが大きくなりやすくなります。
 
@@ -334,7 +384,7 @@ Rank Fusionが実際に動作しているかは、検索結果に付与される
 
 全般画面の「重複結果の折り畳み」（ ``result.collapsed`` 、 ``minhash`` または ``host`` 。 :doc:`../admin/general-guide` を参照）は、メインのサーチャーのクエリにだけ適用されます。セマンティックサーチャーの結果は折り畳まれません。ハイブリッド検索では、次のようになります。
 
-|Fess| 側で融合する場合（既定）:
+|Fess| 側で融合する場合（ ``rank.fusion.mode=legacy`` 、または検索エンジンが融合できない検索）:
 
 - セマンティック検索だけが見つけたドキュメントは、そのホストや類似ドキュメントのグループがすでにヒットに含まれていても、融合結果に加わります。そのため、1 つの結果に同じホストのヒットが複数含まれることがあります。
 - ``record_count`` 、ページ数、検索ログのヒット数は、メインのサーチャーの件数に `ヒット件数への影響`_ の調整分を足した値です。 ``host`` でもホストの数にはなりません。
@@ -345,7 +395,7 @@ Rank Fusionが実際に動作しているかは、検索結果に付与される
 - ヒットの ``collapsed_docs_count`` は、セマンティック検索が見つけたグループ内のドキュメントも数えます。 ``collapse_group`` の一覧はキーワード検索（セマンティックサーチャーは動きません）なので、ヒットが示した件数より少なくなることがあり、セマンティック検索だけが見つけたヒットでは空になります。
 - 最後のグループより後ろから始まるページ（古いリンクなど）は、前述の空のページの例外で、空では返りません。 |Fess| が自身で融合するため、そのページは折り畳まれません。
 
-折り畳んだ結果をグループごとに 1 ヒットにしたい用途では、セマンティック検索を使わないか（ソート順を指定した検索は、もともとキーワード検索のみです）、検索エンジン側での融合を選び、結果のページの範囲内で使ってください。
+折り畳んだ結果をグループごとに 1 ヒットにしたい用途では、``rank.fusion.mode=keyword`` でセマンティック検索を使わないか（ソート順を指定した検索は、もともとキーワード検索のみです）、検索エンジン側での融合を選び、結果のページの範囲内で使ってください。
 
 ``minhash`` とチャンク化されたドキュメント
 ------------------------------------------
@@ -461,6 +511,7 @@ WARNログを出力したうえで、残りのサーチャーの結果だけで�
 
 1. ``searcher`` フィールドを確認する（「融合結果の確認」を参照）。すべてのドキュメントが
    ``["default"]`` のみの場合、セマンティックサーチャーが結果を返していません。
+   ``rank.fusion.mode`` が ``keyword`` （デフォルト）になっていないかも確認してください。
 2. セマンティック検索がスキップされていないか確認する。フレーズなどの検索構文を
    含むクエリのほか、ソート、位置情報検索、類似ドキュメント検索では、セマンティックサーチャーは
    結果を返さずキーワード検索のみの結果になります。スキップ条件の詳細は :doc:`search-semantic`
@@ -473,7 +524,7 @@ WARNログを出力したうえで、残りのサーチャーの結果だけで�
    （既定で ``offset`` を指定しない場合は201件目以降）では融合が行われず、メインサーチャーのみで
    検索されます。より多くの結果で融合を利用したい場合は ``rank.fusion.window_size`` を大きく
    してください。検索エンジン側で融合する場合はこれらの境界はなく、最大
-   ``rank.fusion.pagination_depth`` 件までのすべてのページが融合されます
+   ``rank.fusion.pagination_depth`` 件（ ``fusion`` モードでは 1023 件）までのすべてのページが融合されます
    （:ref:`rank-fusion-engine` を参照）。
 
 検索が遅い

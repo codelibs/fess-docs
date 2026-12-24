@@ -639,6 +639,38 @@ ZIP、RPM、DEB の配布物にはプラグインの JAR が含まれないた�
 
 アップグレード後に ``bin/fess-setup upgrade plugins`` を実行してください（Docker では ``FESS_PLUGINS`` に指定したバージョンを変更します。 :ref:`upgrade-plugin-versions` を参照）。 ``SearchRequestParams`` を継承する独自のプラグインは、ビルドし直してください。 ``bin/fess-setup check`` は、別のリリース向けにビルドされた JAR を報告します。
 
+.. _upgrade-1511-rank-fusion-mode:
+
+ベクトル検索を続けるには ``rank.fusion.mode`` を設定する
+--------------------------------------------------------
+
+15.11 では ``content_chunker.search.enabled`` （システムプロパティ）と ``rank.fusion.engine.enabled``
+（ ``fess_config.properties`` ）が削除され、どちらも無視されます。代わりに ``fess_config.properties`` の
+``rank.fusion.mode`` で設定します。デフォルトは ``keyword`` のため、
+**セマンティック検索を有効にしていた環境は、このモードを設定するまでキーワード検索のみになります**。
+反映には再起動が必要です。Docker の場合は ``-Dfess.config.rank.fusion.mode=hybrid`` を ``FESS_JAVA_OPTS``
+に追加します。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 30 40
+
+   * - 15.10 の ``content_chunker.search.enabled``
+     - 15.10 の ``rank.fusion.engine.enabled``
+     - 15.11 の ``rank.fusion.mode``
+   * - ``false`` （デフォルト）
+     - 任意
+     - ``keyword`` （デフォルト）
+   * - ``true``
+     - ``false`` （デフォルト）
+     - ``hybrid`` （推奨）。順位付けを変えない場合は ``legacy``
+   * - ``true``
+     - ``true``
+     - ``hybrid``
+
+削除された設定が ``true`` のまま残っている場合と、非推奨の ``rank.fusion.mode=legacy`` を設定した場合は、
+起動時に警告ログを出力します。値の説明は :ref:`rank-fusion-mode` を参照してください。
+
 .. _upgrade-1511-themes:
 
 テーマをインストールし直す
@@ -755,6 +787,7 @@ classic API プラグインが login.required に従う
 - ``bot.challenge.enabled`` 、 ``bot.challenge.exempt.ips`` 、 ``bot.challenge.exempt.user.agents`` 、 ``bot.challenge.paths`` 、 ``bot.challenge.pow.difficulty.bits`` 、 ``bot.challenge.secret`` 、 ``bot.challenge.ttl.seconds`` （ :doc:`../config/bot-challenge` を参照）
 - ``rag.summary.cache.max.entries`` 、 ``rag.summary.cache.ttl.seconds`` 、 ``rag.summary.circuit.breaker.seconds`` 、 ``rag.summary.context.max.chars`` 、 ``rag.summary.context.max.documents`` 、 ``rag.summary.enabled`` 、 ``rag.summary.log.enabled`` 、 ``rag.summary.max.tokens`` 、 ``rag.summary.rate.limit.notice.enabled`` （ :ref:`rag-summary` を参照）
 - ``theme.api.login.rate.limit.idle.window.seconds`` 、 ``theme.api.login.rate.limit.sweep.interval.seconds``
+- ``rank.fusion.mode`` （ :ref:`upgrade-1511-rank-fusion-mode` を参照）
 - ``rate.limit.ipv6.prefix.length``
 - ``thumbnail.html.image.max.pixels`` （ :doc:`../config/crawler-thumbnail` を参照）
 
@@ -1044,6 +1077,8 @@ Experimental の機能
 15.10 から、一部の機能を Experimental と表示します（ :doc:`../config/experimental-features` ）。対象は、パスキー（WebAuthn）ログイン、OpenSearch セッションストア、類似ドキュメント API、ユーザータグ、検索エンジン側でのランクフュージョン、セマンティック検索、コンテンツチャンク、AI検索モードです。
 
 ユーザータグ、検索エンジン側でのランクフュージョン、セマンティック検索、コンテンツチャンク、AI検索モードは以前のバージョンから提供している機能ですが、Experimental の指定そのものによる動作や設定の変更はありません。有効にしている Experimental の機能は、起動時に ``fess.log`` へ警告を出力します。
+
+15.11 からは、検索エンジン側でのランクフュージョンは Experimental ではなくなり、セマンティック検索の設定も変わりました（ :ref:`upgrade-1511-rank-fusion-mode` を参照）。
 
 .. _upgrade-1510-new-api:
 

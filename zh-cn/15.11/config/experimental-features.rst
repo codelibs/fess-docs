@@ -48,14 +48,14 @@
      - 15.9
      - ``user.tag.enabled=true``
      - :doc:`../admin/tagtype-guide`、 :doc:`../api/api-tag`
-   * - 在搜索引擎中执行 Rank Fusion
-     - 15.9
-     - ``rank.fusion.engine.enabled=true``
-     - :ref:`rank-fusion-engine`
    * - 语义搜索
      - 15.8
-     - ``content_chunker.search.enabled=true`` （``system.properties``）
+     - ``keyword`` 以外的 ``rank.fusion.mode``
      - :doc:`search-semantic`
+   * - Rank Fusion 的 ``fusion`` 模式
+     - 15.11
+     - ``rank.fusion.mode=fusion``
+     - :ref:`rank-fusion-mode-fusion`
    * - 内容分块
      - 15.8
      - ``content_chunker.enabled=true`` （``system.properties``）
@@ -66,6 +66,8 @@
      - :doc:`rag-chat`、 :doc:`../api/api-chat`
 
 使用语义搜索的插件（如 ``fess-webapp-multimodal`` ）会用到实验性功能。
+
+在搜索引擎中执行 Rank Fusion（ ``rank.fusion.engine.enabled`` ）在 15.10 及以前是实验性功能，现在不再是实验性功能：它即 ``rank.fusion.mode=hybrid`` （请参阅 :ref:`rank-fusion-mode` ）。
 
 启动时的日志
 ==============

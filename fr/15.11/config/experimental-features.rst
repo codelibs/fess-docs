@@ -48,14 +48,14 @@ Fonctionnalités expérimentales de cette version
      - 15.9
      - ``user.tag.enabled=true``
      - :doc:`../admin/tagtype-guide`, :doc:`../api/api-tag`
-   * - Rank Fusion dans le moteur de recherche
-     - 15.9
-     - ``rank.fusion.engine.enabled=true``
-     - :ref:`rank-fusion-engine`
    * - Recherche sémantique
      - 15.8
-     - ``content_chunker.search.enabled=true`` (``system.properties``)
+     - ``rank.fusion.mode`` autre que ``keyword``
      - :doc:`search-semantic`
+   * - Mode ``fusion`` du Rank Fusion
+     - 15.11
+     - ``rank.fusion.mode=fusion``
+     - :ref:`rank-fusion-mode-fusion`
    * - Chunking de contenu
      - 15.8
      - ``content_chunker.enabled=true`` (``system.properties``)
@@ -66,6 +66,8 @@ Fonctionnalités expérimentales de cette version
      - :doc:`rag-chat`, :doc:`../api/api-chat`
 
 Un plugin qui utilise la recherche sémantique, comme ``fess-webapp-multimodal``, utilise une fonctionnalité expérimentale.
+
+Le Rank Fusion dans le moteur de recherche, expérimental jusqu'à la 15.10 (``rank.fusion.engine.enabled``), n'est plus expérimental : il s'agit de ``rank.fusion.mode=hybrid`` (voir :ref:`rank-fusion-mode`).
 
 Journal au démarrage
 ======================

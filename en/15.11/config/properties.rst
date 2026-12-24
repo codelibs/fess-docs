@@ -1499,6 +1499,9 @@ Index
   * - Name
     - Description
     - Default
+  * - rank.fusion.mode
+    - How a document search combines the keyword search with vector search. keyword: keyword search only. hybrid: the search engine fuses the searchers into one request, so facets and total hits describe the fused result set. Recommended for hybrid search. fusion: [Experimental] like hybrid, using the fusion block of OpenSearch 3.10 or later instead of a search pipeline. It pages through at most 1023 results. While search results are collapsed, searches are sent as in hybrid. legacy: [Deprecated] Fess runs every searcher and fuses their results itself. Changing this value needs a restart.
+    - ``keyword``
   * - rank.fusion.window_size
     - Window size for rank fusion.
     - ``200``
@@ -1509,14 +1512,11 @@ Index
     - Number of threads for rank fusion.
     - ``-1``
   * - rank.fusion.timeout
-    - Maximum time (milliseconds) to wait for the searchers other than the main one: for their results when Fess fuses them itself (rank.fusion.engine.enabled=false), and for their queries, such as the embedding of the semantic query, when the search engine fuses them. A searcher that has not answered by then is left out of that search, and the results are flagged as partial and timed out. The main searcher is always waited for. 0 or less waits without a limit.
+    - Maximum time (milliseconds) to wait for the searchers other than the main one: for their results when Fess fuses them itself (rank.fusion.mode=legacy), and for their queries, such as the embedding of the semantic query, when the search engine fuses them. A searcher that has not answered by then is left out of that search, and the results are flagged as partial and timed out. The main searcher is always waited for. 0 or less waits without a limit.
     - ``10000``
   * - rank.fusion.score_field
     - Score field for rank fusion.
     - ``rf_score``
-  * - rank.fusion.engine.enabled
-    - [Experimental] Whether the search engine performs rank fusion. When true, the searchers that can take part contribute their queries to a single request, so facets and total hits describe the fused result set. When false, Fess fuses the searchers' results itself.
-    - ``false``
   * - rank.fusion.combination.technique
     - How the search engine combines the fused scores: rrf, arithmetic_mean, geometric_mean or harmonic_mean.
     - ``rrf``

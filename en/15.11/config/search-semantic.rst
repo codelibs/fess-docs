@@ -34,8 +34,8 @@ Processing Flow
    into an array of those chunks (``content_length`` keeps its original value).
 3. The outcome of that processing is recorded in the ``content_chunk_status`` field (described
    below).
-4. When ``content_chunker.search.enabled=true``, the semantic searcher participates in Rank
-   Fusion at search time.
+4. When ``rank.fusion.mode`` is not ``keyword`` (``hybrid`` is recommended; see
+   :ref:`rank-fusion-mode`), the semantic searcher participates in Rank Fusion at search time.
 
 Prerequisites
 =============
@@ -109,10 +109,9 @@ All ``content_chunker.*`` settings live in a single channel: **system properties
 (``system.properties``). Set them in ``app/WEB-INF/conf/system.properties``
 (``/etc/fess/system.properties`` on the RPM/DEB packages, ``/opt/fess/system.properties`` on
 Docker), or supply an initial value with the ``-Dfess.system.<key>`` startup option. Values are
-reloaded at runtime, so most settings take effect immediately after you change them. The one
-exception is enabling
-``content_chunker.search.enabled`` (``false`` → ``true``): because the semantic searcher is only
-registered at startup, **this change requires a restart to take effect**.
+reloaded at runtime, so most settings take effect immediately after you change them. Whether semantic
+search takes part is set not here but with ``rank.fusion.mode`` in ``fess_config.properties``, and
+**changing it requires a restart** (see :ref:`rank-fusion-mode`).
 
 .. note::
 
@@ -206,9 +205,6 @@ system.properties Settings
    * - ``content_chunker.chat.top_k``
      - ``3``
      - Number of chunks selected when AI search mode generates an answer
-   * - ``content_chunker.search.enabled``
-     - ``false``
-     - Rank Fusion integration for semantic search (**enabling this requires a restart**)
    * - ``content_chunker.search.min_score``
      - (unset)
      - Minimum cosine similarity (0-1) required for a result to be included. No cutoff when unset.
@@ -405,9 +401,12 @@ Register and deploy the model (example: a 384-dimension sentence embedding model
     content_chunker.embedding.dimension=384
     content_chunker.embedding.opensearch.model.id=<model_id>
 
-If you also want to use semantic search, add the following as well::
+If you also want to use semantic search, add the following to ``fess_config.properties`` (not
+``system.properties``)::
 
-    content_chunker.search.enabled=true
+    rank.fusion.mode=hybrid
+
+With Docker, add ``-Dfess.config.rank.fusion.mode=hybrid`` to ``FESS_JAVA_OPTS``.
 
 Restart |Fess| after making these changes.
 
@@ -553,11 +552,10 @@ message is logged).
 How Semantic Search Behaves
 ==============================
 
-Setting ``content_chunker.search.enabled=true`` registers the semantic searcher with Rank Fusion,
-which then merges keyword search results with vector search results. (See :doc:`rank-fusion` for
-how Rank Fusion works.) By default |Fess| performs the fusion itself; setting
-``rank.fusion.engine.enabled=true`` has OpenSearch perform it instead (see
-:ref:`rank-fusion-engine`).
+Setting ``rank.fusion.mode`` to a value other than ``keyword`` registers the semantic searcher with
+Rank Fusion, which then merges keyword search results with vector search results. (See
+:doc:`rank-fusion` for how Rank Fusion works.) With ``hybrid`` (recommended), OpenSearch performs the
+fusion (see :ref:`rank-fusion-engine`); with ``legacy`` (deprecated), |Fess| performs it itself.
 Note that ``content_chunker.enabled`` is also consulted at search time: when
 ``content_chunker.enabled=false`` or ``content_chunker.embedding.name=none``, semantic search does
 not run even though the searcher is registered. (This is evaluated per request, so no restart is
@@ -565,9 +563,8 @@ needed.)
 
 .. warning::
 
-   Because the semantic searcher is registered at startup, **enabling this requires a restart**.
-   Disabling it (changing the value back to ``false``) is evaluated per request, so it takes
-   effect immediately.
+   Because the semantic searcher is registered at startup, **changing** ``rank.fusion.mode``
+   **requires a restart**.
 
 exact Mode and ann Mode
 --------------------------
@@ -591,7 +588,7 @@ The search method is chosen automatically based on the state of the index.
        indexes
 
 Any ``fess.search`` index newly created under |Fess| 15.11 always has ``index.knn`` and ANN method
-settings, regardless of the value of ``content_chunker.search.enabled`` — so ``ann`` mode is
+settings, regardless of the value of ``rank.fusion.mode`` — so ``ann`` mode is
 normally always used. ``exact`` mode is a fallback for older indexes created before this mechanism
 existed. Because k-NN settings cannot be added to an existing index after the fact, switching an
 ``exact``-mode index to ``ann`` mode requires recreating the index (see
@@ -649,12 +646,12 @@ Limitations
   search.
 - How deep result pages are handled depends on where the fusion is performed.
 
-  - When |Fess| performs the fusion (the default), the boundary is determined by
-    ``rank.fusion.window_size`` (default ``200``); by default everything from result 101 onward
-    is keyword-only.
-  - When the search engine performs the fusion (``rank.fusion.engine.enabled=true``), every
-    page is fused, but paging stops at ``rank.fusion.pagination_depth`` results (default
-    ``1000``); a page beyond that cannot be requested.
+  - When |Fess| performs the fusion (``rank.fusion.mode=legacy``, or a search that the search engine
+    cannot fuse), the boundary is determined by ``rank.fusion.window_size`` (default ``200``); by
+    default everything from result 101 onward is keyword-only.
+  - When the search engine performs the fusion (``hybrid`` or ``fusion``), every page is fused, but
+    paging stops at ``rank.fusion.pagination_depth`` results (default ``1000``; at most 1023 in
+    ``fusion`` mode); a page beyond that cannot be requested.
 
   See :doc:`rank-fusion` for details.
 - If the embedding provider is unreachable or a search error occurs, |Fess| automatically falls
@@ -682,7 +679,7 @@ improve answer accuracy and reduce token usage. For documents whose ``content_ch
 matching instead of a similarity computation. Documents that are ``skipped`` or ``fail``, and
 unprocessed documents, still use the full body (or a highlighted excerpt) as before.
 
-This behavior is independent of ``content_chunker.search.enabled``, but it does require
+This behavior is independent of ``rank.fusion.mode``, but it does require
 ``content_chunker.enabled`` to be on. Note that the text formed by joining the selected chunks is
 still truncated at ``rag.chat.content.fulltext.max.length`` (default ``3000``), so raising
 ``content_chunker.chat.top_k`` or ``content_chunker.length.chunk_size`` never sends more characters
@@ -713,8 +710,8 @@ first created. (See *Setup Procedure* above for the concrete steps.)
 Existing Users Who Do Not Want Vector Search
 ------------------------------------------------
 
-No work is needed. ``content_chunker.enabled`` and ``content_chunker.search.enabled`` are both
-``false`` by default, so your search results and existing index behavior are unchanged after the
+No work is needed. By default ``content_chunker.enabled`` is ``false`` and ``rank.fusion.mode`` is
+``keyword``, so your search results and existing index behavior are unchanged after the
 upgrade. The new scheduler job **Content Chunk Vector Indexer** is registered automatically at
 startup, but since it is disabled by default it never runs, and the semantic searcher is never
 registered with Rank Fusion. (The job is registered on every startup, so if you delete it from the
@@ -750,10 +747,10 @@ required.
 
 .. note::
 
-   If you also apply ``content_chunker.search.enabled=true`` in step 1, then between the restart in
-   step 2 and the completion of step 4 every search embeds the query without that embedding
-   affecting the results at all. With a metered provider such as ``openai``, ``gemini`` or ``bedrock``, apply
-   ``content_chunker.search.enabled=true`` and restart only after step 4 has completed.
+   If you also set ``rank.fusion.mode=hybrid`` in step 1, then between the restart in step 2 and the
+   completion of step 4 every search embeds the query without that embedding affecting the results at
+   all. With a metered provider such as ``openai``, ``gemini`` or ``bedrock``, set
+   ``rank.fusion.mode=hybrid`` and restart only after step 4 has completed.
 
 If You Were Using the fess-webapp-semantic-search Plugin
 --------------------------------------------------------------

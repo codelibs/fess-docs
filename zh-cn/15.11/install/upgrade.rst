@@ -552,6 +552,37 @@ Docker 版::
 
 升级后请执行 ``bin/fess-setup upgrade plugins`` （使用 Docker 时，请修改 ``FESS_PLUGINS`` 中指定的版本。请参阅 :ref:`upgrade-plugin-versions`）。继承 ``SearchRequestParams`` 的自定义插件需要重新构建。``bin/fess-setup check`` 会报告为其他版本构建的 JAR。
 
+.. _upgrade-1511-rank-fusion-mode:
+
+要继续使用向量搜索，请设置 ``rank.fusion.mode``
+-----------------------------------------------
+
+15.11 移除了 ``content_chunker.search.enabled`` （系统属性）和 ``rank.fusion.engine.enabled``
+（ ``fess_config.properties`` ），两者都会被忽略。取而代之的是 ``fess_config.properties`` 中的
+``rank.fusion.mode`` 。其默认值为 ``keyword`` ，因此**此前启用了语义搜索的环境，在设置该模式之前只会进行关键词搜索**。
+需要重启才能生效。使用 Docker 时，请在 ``FESS_JAVA_OPTS`` 中添加
+``-Dfess.config.rank.fusion.mode=hybrid`` 。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 30 40
+
+   * - 15.10 的 ``content_chunker.search.enabled``
+     - 15.10 的 ``rank.fusion.engine.enabled``
+     - 15.11 的 ``rank.fusion.mode``
+   * - ``false`` （默认）
+     - 任意
+     - ``keyword`` （默认）
+   * - ``true``
+     - ``false`` （默认）
+     - ``hybrid`` （推荐）；若要保持相同的排序则用 ``legacy``
+   * - ``true``
+     - ``true``
+     - ``hybrid``
+
+如果已移除的设置仍为 ``true`` ，或设置了已弃用的 ``rank.fusion.mode=legacy`` ，启动时会输出警告日志。
+各值的说明请参阅 :ref:`rank-fusion-mode` 。
+
 .. _upgrade-1511-themes:
 
 重新安装主题
@@ -668,6 +699,7 @@ classic API 插件遵循 login.required
 - ``bot.challenge.enabled``、``bot.challenge.exempt.ips``、``bot.challenge.exempt.user.agents``、``bot.challenge.paths``、``bot.challenge.pow.difficulty.bits``、``bot.challenge.secret``、``bot.challenge.ttl.seconds`` （请参阅 :doc:`../config/bot-challenge`）
 - ``rag.summary.cache.max.entries``、``rag.summary.cache.ttl.seconds``、``rag.summary.circuit.breaker.seconds``、``rag.summary.context.max.chars``、``rag.summary.context.max.documents``、``rag.summary.enabled``、``rag.summary.log.enabled``、``rag.summary.max.tokens``、``rag.summary.rate.limit.notice.enabled`` （请参阅 :ref:`rag-summary`）
 - ``theme.api.login.rate.limit.idle.window.seconds``、``theme.api.login.rate.limit.sweep.interval.seconds``
+- ``rank.fusion.mode`` （请参阅 :ref:`upgrade-1511-rank-fusion-mode` ）
 - ``rate.limit.ipv6.prefix.length``
 - ``thumbnail.html.image.max.pixels`` （请参阅 :doc:`../config/crawler-thumbnail`）
 
@@ -955,6 +987,8 @@ URL 的协议不在列表中的搜索结果不会成为链接。对于经过“�
 从 15.10 起，部分功能被标记为实验性功能（请参阅 :doc:`../config/experimental-features`）：通行密钥（WebAuthn）登录、OpenSearch 会话存储、相似文档 API、用户标签、在搜索引擎中执行 Rank Fusion、语义搜索、内容分块以及 AI 搜索模式。
 
 用户标签、在搜索引擎中执行 Rank Fusion、语义搜索、内容分块和 AI 搜索模式在以前的版本中就已提供；此项指定本身不改变它们的行为和设置。对于每个已启用的实验性功能，|Fess| 会在启动时向 ``fess.log`` 输出警告。
+
+从 15.11 起，在搜索引擎中执行 Rank Fusion 不再是实验性功能，语义搜索的设置方式也已更改（请参阅 :ref:`upgrade-1511-rank-fusion-mode` ）。
 
 .. _upgrade-1510-new-api:
 

@@ -31,8 +31,8 @@
    ``content`` 필드 자체도 청크의 배열로 재작성됩니다(``content_length`` 는 원래 값 그대로
    유지됩니다).
 3. 처리 결과는 ``content_chunk_status`` 필드에 기록됩니다(아래에서 설명).
-4. ``content_chunker.search.enabled=true`` 인 경우, 검색 시점에 시맨틱 서처가 Rank Fusion에
-   참여합니다.
+4. ``rank.fusion.mode`` 가 ``keyword`` 가 아니면(권장은 ``hybrid``. :ref:`rank-fusion-mode` 참조), 검색
+   시점에 시맨틱 서처가 Rank Fusion에 참여합니다.
 
 전제 조건
 =========
@@ -105,9 +105,9 @@
 통합되어 있습니다. ``app/WEB-INF/conf/system.properties``\ (RPM/DEB 패키지는
 ``/etc/fess/system.properties``, Docker 버전은 ``/opt/fess/system.properties``)에 설정하거나,
 시작 옵션 ``-Dfess.system.<키>`` 로 초기값을 지정할 수 있습니다. 값은 실행 중에 다시 로드되므로
-대부분의 설정은 변경 직후 바로 반영됩니다. 유일한 예외는 ``content_chunker.search.enabled`` 를
-활성화(``false`` → ``true``)하는 경우입니다. 시맨틱 서처는 시작 시에만 등록되므로, **이 변경을
-반영하려면 재시작이 필요합니다**.
+대부분의 설정은 변경 직후 바로 반영됩니다. 시맨틱 검색의 참여 여부는 여기가 아니라
+``fess_config.properties`` 의 ``rank.fusion.mode`` 로 설정하며, **변경을 반영하려면 재시작이 필요합니다**
+(:ref:`rank-fusion-mode` 참조).
 
 .. note::
 
@@ -192,9 +192,6 @@ system.properties 설정
    * - ``content_chunker.chat.top_k``
      - ``3``
      - AI 검색 모드가 답변을 생성할 때 선택하는 청크 수
-   * - ``content_chunker.search.enabled``
-     - ``false``
-     - 시맨틱 검색을 위한 Rank Fusion 통합(**활성화에는 재시작이 필요**)
    * - ``content_chunker.search.min_score``
      - (미설정)
      - 결과에 포함되기 위해 필요한 최소 코사인 유사도(0-1). 미설정 시 컷오프 없음. ``ann``
@@ -386,9 +383,12 @@ Docker 버전은 ``/opt/fess/system.properties``. 아래 항목은 모두 같은
     content_chunker.embedding.dimension=384
     content_chunker.embedding.opensearch.model.id=<model_id>
 
-시맨틱 검색도 함께 사용하려면 다음도 추가합니다::
+시맨틱 검색도 함께 사용하려면 ``system.properties`` 가 아닌 ``fess_config.properties`` 에 다음을
+추가합니다::
 
-    content_chunker.search.enabled=true
+    rank.fusion.mode=hybrid
+
+Docker에서는 ``-Dfess.config.rank.fusion.mode=hybrid`` 를 ``FESS_JAVA_OPTS`` 에 추가합니다.
 
 변경 후 |Fess|\ 를 재시작합니다.
 
@@ -527,19 +527,17 @@ Docker 버전은 ``/opt/fess/system.properties``. 아래 항목은 모두 같은
 시맨틱 검색의 동작 방식
 ==========================
 
-``content_chunker.search.enabled=true`` 를 설정하면 시맨틱 서처가 Rank Fusion에 등록되며,
+``rank.fusion.mode`` 를 ``keyword`` 이외의 값으로 설정하면 시맨틱 서처가 Rank Fusion에 등록되며,
 그 이후 키워드 검색 결과와 벡터 검색 결과가 병합됩니다(Rank Fusion의 동작 방식은
-:doc:`rank-fusion` 를 참조하십시오). 융합은 기본적으로 |Fess|\ 가 수행하지만,
-``rank.fusion.engine.enabled=true`` 를 설정하면 OpenSearch 측에서 수행할 수도 있습니다
-(:ref:`rank-fusion-engine` 을 참조하십시오).
+:doc:`rank-fusion` 를 참조하십시오). ``hybrid`` (권장)에서는 OpenSearch가 융합을 수행하고
+(:ref:`rank-fusion-engine` 참조), ``legacy`` (지원 중단 예정)에서는 |Fess|\ 가 수행합니다.
 또한 검색 시에는 ``content_chunker.enabled`` 도 함께 참조됩니다. ``content_chunker.enabled=false``
 이거나 ``content_chunker.embedding.name=none`` 인 경우에는 서처가 등록되어 있더라도 시맨틱
 검색은 실행되지 않습니다(이 판정은 요청마다 이루어지므로 재시작은 필요하지 않습니다).
 
 .. warning::
 
-   시맨틱 서처는 시작 시에 등록되므로 **활성화에는 재시작이 필요합니다**. 비활성화(값을 다시
-   ``false`` 로 변경)는 요청 단위로 판정되므로 즉시 반영됩니다.
+   시맨틱 서처는 시작 시에 등록되므로 ``rank.fusion.mode`` 의 **변경에는 재시작이 필요합니다**.
 
 exact 모드와 ann 모드
 ------------------------
@@ -561,7 +559,7 @@ exact 모드와 ann 모드
        실패한 경우를 포함)
      - 모든 벡터에 대한 정확한 코사인 유사도 계산. 중소 규모 인덱스에 적합
 
-|Fess| 15.11\ 에서 새로 생성되는 ``fess.search`` 인덱스는 ``content_chunker.search.enabled`` 값과
+|Fess| 15.11\ 에서 새로 생성되는 ``fess.search`` 인덱스는 ``rank.fusion.mode`` 값과
 관계없이 항상 ``index.knn`` 과 ANN 방식 설정을 가지므로, 평소에는 항상 ``ann`` 모드가
 사용됩니다. ``exact`` 모드는 이 메커니즘이 도입되기 전에 만들어진 오래된 인덱스를 위한
 폴백입니다. 기존 인덱스에는 나중에 k-NN 설정을 추가할 수 없으므로, ``exact`` 모드 인덱스를
@@ -616,11 +614,12 @@ exact 모드와 ann 모드
 - 위치 정보 검색(지오 필터) 또는 유사 문서 검색과 조합된 경우에도 건너뜁니다.
 - 깊은 페이지의 처리는 융합을 수행하는 위치에 따라 다릅니다.
 
-  - |Fess| 측에서 융합하는 경우(기본값)에는 경계가 ``rank.fusion.window_size``\ (기본값
-    ``200``)로 결정되며, 기본 설정에서는 검색 결과의 101번째 이후가 키워드 검색만의 결과가 됩니다.
-  - 검색 엔진 측에서 융합하는 경우(``rank.fusion.engine.enabled=true``)에는 모든 페이지가
-    융합되지만, 페이징은 ``rank.fusion.pagination_depth``\ (기본값 ``1000``)건에서 끝나며 그
-    이후의 페이지는 요청할 수 없습니다.
+  - |Fess| 측에서 융합하는 경우( ``rank.fusion.mode=legacy`` 또는 검색 엔진이 융합할 수 없는 검색)에는
+    경계가 ``rank.fusion.window_size``\ (기본값 ``200``)로 결정되며, 기본 설정에서는 검색 결과의
+    101번째 이후가 키워드 검색만의 결과가 됩니다.
+  - 검색 엔진 측에서 융합하는 경우( ``hybrid`` 또는 ``fusion`` )에는 모든 페이지가 융합되지만, 페이징은
+    ``rank.fusion.pagination_depth``\ (기본값 ``1000``, ``fusion`` 모드에서는 최대 1023)건에서 끝나며
+    그 이후의 페이지는 요청할 수 없습니다.
 
   자세한 내용은 :doc:`rank-fusion` 를 참조하십시오.
 - 임베딩 프로바이더에 연결할 수 없거나 검색 오류가 발생한 경우, |Fess|\ 는 자동으로 키워드
@@ -645,7 +644,7 @@ LLM의 컨텍스트로 사용합니다.
 유사도 계산 대신 키워드(하이라이트) 일치에 의한 청크 선택이 이루어집니다. ``skipped`` /
 ``fail`` 및 미처리 문서는 이전과 마찬가지로 전체 본문(또는 하이라이트된 발췌)을 사용합니다.
 
-이 동작은 ``content_chunker.search.enabled`` 와 무관하지만, ``content_chunker.enabled`` 가
+이 동작은 ``rank.fusion.mode`` 와 무관하지만, ``content_chunker.enabled`` 가
 활성화되어 있어야 합니다. 또한 선택된 청크를 연결한 텍스트도
 ``rag.chat.content.fulltext.max.length``\ (기본값 ``3000``)로 잘리므로,
 ``content_chunker.chat.top_k`` 나 ``content_chunker.length.chunk_size`` 를 크게 설정하더라도
@@ -674,8 +673,8 @@ LLM에 전달되는 문자 수는 이 상한을 넘지 않습니다.
 기존 사용자로, 벡터 검색을 이용하지 않는 경우
 ------------------------------------------------
 
-아무런 작업도 필요하지 않습니다. ``content_chunker.enabled`` 와 ``content_chunker.search.enabled``
-는 모두 기본값이 ``false`` 이므로, 업그레이드 후에도 검색 결과와 기존 인덱스의 동작은 변하지
+아무런 작업도 필요하지 않습니다. 기본적으로 ``content_chunker.enabled`` 는 ``false``, ``rank.fusion.mode``
+는 ``keyword`` 이므로, 업그레이드 후에도 검색 결과와 기존 인덱스의 동작은 변하지
 않습니다. 새로 추가된 스케줄러 작업 **Content Chunk Vector Indexer**\ 는 시작 시 자동으로
 등록되지만, 기본적으로 비활성화되어 있으므로 실행되지 않으며 시맨틱 서처도 Rank Fusion에
 등록되지 않습니다(이 작업은 시작할 때마다 등록되므로, 관리 화면에서 삭제해도 다음 시작 시
@@ -710,10 +709,10 @@ LLM에 전달되는 문자 수는 이 상한을 넘지 않습니다.
 
 .. note::
 
-   1단계에서 ``content_chunker.search.enabled=true`` 까지 함께 적용하면, 2단계의 재시작부터
-   4단계가 완료될 때까지 검색할 때마다 쿼리의 임베딩만 실행되고 그 결과는 반영되지 않는 상태가
-   됩니다. ``openai``, ``gemini``, ``bedrock`` 처럼 종량제 프로바이더를 사용하는 경우에는
-   ``content_chunker.search.enabled=true`` 의 적용과 재시작을 4단계 완료 후에 수행하십시오.
+   1단계에서 ``rank.fusion.mode=hybrid`` 까지 함께 적용하면, 2단계의 재시작부터 4단계가 완료될 때까지
+   검색할 때마다 쿼리의 임베딩만 실행되고 그 결과는 반영되지 않는 상태가 됩니다. ``openai``,
+   ``gemini``, ``bedrock`` 처럼 종량제 프로바이더를 사용하는 경우에는 ``rank.fusion.mode=hybrid`` 의
+   적용과 재시작을 4단계 완료 후에 수행하십시오.
 
 fess-webapp-semantic-search 플러그인을 사용하고 있었던 경우
 ----------------------------------------------------------------

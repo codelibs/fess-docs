@@ -48,14 +48,14 @@ Experimental の機能は、今後、非互換な変更や削除を行う可能�
      - 15.9
      - ``user.tag.enabled=true``
      - :doc:`../admin/tagtype-guide` 、 :doc:`../api/api-tag`
-   * - 検索エンジン側でのランクフュージョン
-     - 15.9
-     - ``rank.fusion.engine.enabled=true``
-     - :ref:`rank-fusion-engine`
    * - セマンティック検索
      - 15.8
-     - ``content_chunker.search.enabled=true`` (``system.properties``)
+     - ``rank.fusion.mode`` が ``keyword`` 以外
      - :doc:`search-semantic`
+   * - ランクフュージョンの ``fusion`` モード
+     - 15.11
+     - ``rank.fusion.mode=fusion``
+     - :ref:`rank-fusion-mode-fusion`
    * - コンテンツチャンク
      - 15.8
      - ``content_chunker.enabled=true`` (``system.properties``)
@@ -66,6 +66,8 @@ Experimental の機能は、今後、非互換な変更や削除を行う可能�
      - :doc:`rag-chat` 、 :doc:`../api/api-chat`
 
 セマンティック検索を利用するプラグイン（ ``fess-webapp-multimodal`` など）は、Experimental の機能を利用することになります。
+
+15.10 まで Experimental だった検索エンジン側でのランクフュージョン（ ``rank.fusion.engine.enabled`` ）は、Experimental ではなくなりました。 ``rank.fusion.mode=hybrid`` です（ :ref:`rank-fusion-mode` を参照）。
 
 起動時のログ
 ==============

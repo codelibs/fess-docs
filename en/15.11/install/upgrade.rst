@@ -677,6 +677,37 @@ The ZIP, RPM and DEB distributions of |Fess| contain no plugin JAR, so upgrading
 
 Run ``bin/fess-setup upgrade plugins`` after the upgrade (with Docker, change the versions listed in ``FESS_PLUGINS``; see :ref:`upgrade-plugin-versions`). Rebuild a plugin of your own that extends ``SearchRequestParams``. ``bin/fess-setup check`` reports each JAR that was built for another release.
 
+.. _upgrade-1511-rank-fusion-mode:
+
+Set ``rank.fusion.mode`` to keep searching with vectors
+-------------------------------------------------------
+
+15.11 removes ``content_chunker.search.enabled`` (system property) and ``rank.fusion.engine.enabled``
+(``fess_config.properties``); both are ignored. One setting in ``fess_config.properties``,
+``rank.fusion.mode``, replaces them. Its default is ``keyword``, so **an installation that had enabled
+semantic search searches by keyword only until the mode is set**. A restart is needed. With Docker, add
+``-Dfess.config.rank.fusion.mode=hybrid`` to ``FESS_JAVA_OPTS``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 30 40
+
+   * - 15.10 ``content_chunker.search.enabled``
+     - 15.10 ``rank.fusion.engine.enabled``
+     - 15.11 ``rank.fusion.mode``
+   * - ``false`` (default)
+     - any
+     - ``keyword`` (default)
+   * - ``true``
+     - ``false`` (default)
+     - ``hybrid`` (recommended), or ``legacy`` to keep the same ranking
+   * - ``true``
+     - ``true``
+     - ``hybrid``
+
+At startup, |Fess| writes a warning for a removed setting that is still ``true``, and for
+``rank.fusion.mode=legacy``, which is deprecated. See :ref:`rank-fusion-mode` for the values.
+
 .. _upgrade-1511-themes:
 
 Install the themes again
@@ -793,6 +824,7 @@ A ``fess_config.properties`` carried over from 15.10 (copied in the ZIP procedur
 - ``bot.challenge.enabled``, ``bot.challenge.exempt.ips``, ``bot.challenge.exempt.user.agents``, ``bot.challenge.paths``, ``bot.challenge.pow.difficulty.bits``, ``bot.challenge.secret``, ``bot.challenge.ttl.seconds`` (see :doc:`../config/bot-challenge`)
 - ``rag.summary.cache.max.entries``, ``rag.summary.cache.ttl.seconds``, ``rag.summary.circuit.breaker.seconds``, ``rag.summary.context.max.chars``, ``rag.summary.context.max.documents``, ``rag.summary.enabled``, ``rag.summary.log.enabled``, ``rag.summary.max.tokens``, ``rag.summary.rate.limit.notice.enabled`` (see :ref:`rag-summary`)
 - ``theme.api.login.rate.limit.idle.window.seconds``, ``theme.api.login.rate.limit.sweep.interval.seconds``
+- ``rank.fusion.mode`` (see :ref:`upgrade-1511-rank-fusion-mode`)
 - ``rate.limit.ipv6.prefix.length``
 - ``thumbnail.html.image.max.pixels`` (see :doc:`../config/crawler-thumbnail`)
 
@@ -1082,6 +1114,8 @@ Experimental Features
 From 15.10, some features are marked experimental (see :doc:`../config/experimental-features`): passkey (WebAuthn) login, the OpenSearch session store, the similar documents API, user tags, rank fusion in the search engine, semantic search, content chunking, and the AI search mode.
 
 User tags, rank fusion in the search engine, semantic search, content chunking and the AI search mode were released in earlier versions; the designation itself changes neither their behaviour nor their settings. |Fess| writes a warning to ``fess.log`` at startup for each experimental feature that is enabled.
+
+Since 15.11, rank fusion in the search engine is no longer experimental, and the setting of semantic search has changed (see :ref:`upgrade-1511-rank-fusion-mode`).
 
 .. _upgrade-1510-new-api:
 
