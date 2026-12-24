@@ -178,8 +178,8 @@ A escala de toda la empresa, considere lo siguiente además de la configuración
 - Para separar la página de búsqueda o los destinos de búsqueda por organización, utilice hosts virtuales o instancias de Fess separadas (:doc:`guide-13`)
 - Revise periódicamente en el registro de búsqueda los términos sin resultados y los términos cuyos resultados no reciben clics (:doc:`guide-08`)
 
-Fess también puede ejecutarse en Kubernetes, pero no se ofrece un chart de Helm oficial.
-Convierta los archivos de Docker Compose o escriba usted mismo los manifiestos (consulte las preguntas frecuentes de `Instalación con Docker (detalles) <https://fess.codelibs.org/es/stable/install/install-docker.html>`__).
+Para ejecutar Fess en Kubernetes, puede usar el `chart de Helm <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__ que publica CodeLibs.
+Consulte los detalles en las preguntas frecuentes de `Instalación con Docker (detalles) <https://fess.codelibs.org/es/stable/install/install-docker.html>`__.
 
 Para implantaciones en entornos de gran escala, considere también el `soporte comercial <../support-services.html>`__.
 

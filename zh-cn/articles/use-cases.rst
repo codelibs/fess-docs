@@ -178,8 +178,8 @@ IT・软件业：在一个地方查找开发信息
 - 如果要按组织区分搜索页面或搜索对象，请使用虚拟主机，或者分开 Fess 实例（:doc:`guide-13`）
 - 定期在搜索日志中检查结果为 0 条的词和未被点击的词（:doc:`guide-08`）
 
-也可以在 Kubernetes 上运行，但没有提供官方的 Helm Chart。
-请转换 Docker Compose 的文件，或者自行编写清单（见 `Docker 安装（详细） <https://fess.codelibs.org/zh-cn/stable/install/install-docker.html>`__ 中的 FAQ）。
+在 Kubernetes 上运行时，可以使用 CodeLibs 发布的 `Helm Chart <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__\ 。
+详情请参阅 `Docker 安装（详细） <https://fess.codelibs.org/zh-cn/stable/install/install-docker.html>`__ 中的 FAQ。
 
 在大规模环境中部署时，也请考虑利用 `商业支持 <../support-services.html>`__。
 

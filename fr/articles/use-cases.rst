@@ -178,8 +178,8 @@ Utilisation à l'échelle de l'entreprise
 - Pour séparer la page de recherche ou les cibles par organisation, utilisez les hôtes virtuels ou des instances Fess distinctes (:doc:`guide-13`)
 - Vérifiez régulièrement dans le journal de recherche les termes sans résultat et ceux dont les résultats ne sont pas cliqués (:doc:`guide-08`)
 
-Fess peut aussi fonctionner sur Kubernetes, mais aucun chart Helm officiel n'est fourni.
-Convertissez les fichiers Docker Compose ou écrivez vous-même les manifestes (voir la FAQ de `Installation Docker (détails) <https://fess.codelibs.org/fr/stable/install/install-docker.html>`__).
+Pour exécuter Fess sur Kubernetes, vous pouvez utiliser le `chart Helm <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__ publié par CodeLibs.
+Pour les détails, voir la FAQ de `Installation Docker (détails) <https://fess.codelibs.org/fr/stable/install/install-docker.html>`__.
 
 Pour un déploiement dans un environnement de grande taille, envisagez aussi le `support commercial <../support-services.html>`__.
 

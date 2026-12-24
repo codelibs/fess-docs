@@ -180,7 +180,7 @@ Nous recommandons de vérifier les produits candidats et Fess dans les mêmes co
    * - Emplacement des données
      - L'index est stocké dans un OpenSearch que vous exploitez vous-même. Si vous utilisez des services externes pour le LLM ou les embeddings, les questions et le contenu des documents sont envoyés à ces services
    * - Mode d'exploitation
-     - Logiciel auto-hébergé. Il s'installe avec Docker, sous Linux (ZIP, RPM, DEB) et sous Windows. Il fonctionne aussi sur Kubernetes, mais il n'existe pas de chart Helm officiel
+     - Logiciel auto-hébergé. Il s'installe avec Docker, sous Linux (ZIP, RPM, DEB) et sous Windows. Pour Kubernetes, CodeLibs publie un `chart Helm <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__
    * - Coûts et support
      - Aucun coût de licence. Les coûts sont les serveurs et l'effort d'exploitation. Pour le support commercial, consultez `Support commercial <https://fess.codelibs.org/fr/support-services.html>`__
    * - Liberté de modification

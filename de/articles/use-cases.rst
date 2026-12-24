@@ -178,8 +178,8 @@ Im unternehmensweiten Maßstab sollten Sie zusätzlich zur obigen Konfiguration 
 - Um Suchseite oder Suchziele je Organisation zu trennen, verwenden Sie virtuelle Hosts oder getrennte Fess-Instanzen (:doc:`guide-13`)
 - Prüfen Sie im Suchprotokoll regelmäßig Begriffe ohne Treffer und Begriffe, deren Ergebnisse nicht angeklickt werden (:doc:`guide-08`)
 
-Fess lässt sich auch auf Kubernetes betreiben, ein offizielles Helm-Chart gibt es jedoch nicht.
-Konvertieren Sie die Docker-Compose-Dateien oder erstellen Sie die Manifeste selbst (siehe die FAQ in `Docker-Installation (Details) <https://fess.codelibs.org/de/stable/install/install-docker.html>`__).
+Für den Betrieb auf Kubernetes können Sie das von CodeLibs veröffentlichte `Helm-Chart <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__ verwenden.
+Einzelheiten finden Sie in der FAQ in `Docker-Installation (Details) <https://fess.codelibs.org/de/stable/install/install-docker.html>`__.
 
 Für Einführungen in großen Umgebungen ziehen Sie auch den `kommerziellen Support <../support-services.html>`__ in Betracht.
 
