@@ -222,7 +222,6 @@ Si la hora de inicio es 10:35 am, ingrese ``35 10 * * *`` (formato: ``minuto hor
 **3. Buscar**
 
 Cuando termine el rastreo, abra la sesión en **Información del sistema** > **Información de rastreo** y compruebe **Tamaño del índice (Web/Archivo)**.
-Después busque, por ejemplo, ``Fess``.
 
 Visite http://localhost:8080/ y busque, por ejemplo, ``Fess``.
 
