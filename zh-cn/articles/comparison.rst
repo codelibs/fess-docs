@@ -189,6 +189,14 @@ FSS 会调用 ``/api/v1``\ ，因此在 15.10 中需要 ``fess-webapp-v1-api`` �
 商业产品适合的情况是：产品已具备所需的连接器和管理功能，并希望将运维交给供应商。
 Fess 适合的情况是：希望将数据保留在自己的环境中，组合所需的功能来构建搜索平台。
 
+与 Glean 的区别
+---------------
+
+Glean 是一款包含企业搜索功能的商业产品。
+根据 `Glean 的文档 <https://docs.glean.com/get-started/prepare/about-deployment>`__\ ，它既可以托管在 Glean 的环境中，也可以运行在客户自己的 GCP 或 AWS 环境中，两种方式都由 Glean 运维。
+Fess 是需要您自行安装和运维的软件。
+功能对应关系请参阅 :doc:`self-hosted-glean-alternative`\ 。
+
 选型参考
 ========
 

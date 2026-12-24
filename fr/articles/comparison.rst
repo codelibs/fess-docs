@@ -189,6 +189,14 @@ Nous recommandons de vérifier les produits candidats et Fess dans les mêmes co
 Les produits commerciaux conviennent lorsque le produit offre déjà les connecteurs et les fonctions de gestion nécessaires et que vous souhaitez confier l'exploitation au fournisseur.
 Fess convient lorsque vous souhaitez construire une plateforme de recherche en combinant les fonctionnalités nécessaires tout en gardant vos données dans votre propre environnement.
 
+Glean
+-----
+
+Glean est un produit commercial qui comprend une recherche d'entreprise.
+Selon la `documentation de Glean <https://docs.glean.com/get-started/prepare/about-deployment>`__, il est soit hébergé dans l'environnement de Glean, soit exécuté dans l'environnement GCP ou AWS du client, et Glean l'exploite dans les deux cas.
+Fess est un logiciel que vous installez et exploitez vous-même.
+Pour la correspondance des fonctionnalités, voir :doc:`self-hosted-glean-alternative`.
+
 Comment choisir
 ===============
 

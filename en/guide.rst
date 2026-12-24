@@ -82,6 +82,7 @@ Use Cases and Comparisons
 - :doc:`articles/comparison` - How Fess compares with other search solutions (OpenSearch alone, Solr, commercial products, and others)
 - :doc:`articles/file-server-search` - What to check before introducing full-text search for file servers
 - :doc:`articles/migration-from-elastic-and-kendra` - How the parts of Elastic Enterprise Search and Amazon Kendra correspond to Fess features, and the order of work for a move
+- :doc:`articles/self-hosted-glean-alternative` - Which Fess features cover a self-hosted alternative to Glean, and what Fess does not provide
 
 .. toctree::
    :hidden:
@@ -114,3 +115,4 @@ Use Cases and Comparisons
    articles/comparison
    articles/file-server-search
    articles/migration-from-elastic-and-kendra
+   articles/self-hosted-glean-alternative

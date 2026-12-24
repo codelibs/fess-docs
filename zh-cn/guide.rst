@@ -82,6 +82,7 @@
 - :doc:`articles/comparison` - Fess 与其他搜索解决方案（单独使用 OpenSearch、Solr、商业产品等）的比较
 - :doc:`articles/file-server-search` - 引入文件服务器全文搜索之前需要确认的事项
 - :doc:`articles/migration-from-elastic-and-kendra` - 从 Elastic Enterprise Search、Amazon Kendra 迁移到 Fess 时各构成要素的对应关系和工作顺序
+- :doc:`articles/self-hosted-glean-alternative` - 可作为 Glean 自托管替代方案的 Fess 功能，以及 Fess 不提供的内容
 
 .. toctree::
    :hidden:
@@ -114,3 +115,4 @@
    articles/comparison
    articles/file-server-search
    articles/migration-from-elastic-and-kendra
+   articles/self-hosted-glean-alternative
