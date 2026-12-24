@@ -81,13 +81,13 @@ Fess との違い
    * - 分類
      - プラグイン（対象）
    * - クラウドストレージ
-     - ``fess-ds-box``（Box）、``fess-ds-dropbox``（Dropbox）、``fess-ds-gsuite``（Google ドライブ）、``fess-ds-microsoft365``（OneDrive、SharePoint Online、Teams など）
+     - ``fess-ds-box``\ （Box）、``fess-ds-dropbox``\ （Dropbox）、``fess-ds-gsuite``\ （Google ドライブ）、``fess-ds-microsoft365``\ （OneDrive、SharePoint Online、Teams など）
    * - コラボレーション
-     - ``fess-ds-atlassian``（Confluence、Jira）、``fess-ds-slack``（Slack）、``fess-ds-notion``（Notion）、``fess-ds-backlog``（Backlog）、``fess-ds-sharepoint``（オンプレミスの SharePoint Server）
+     - ``fess-ds-atlassian``\ （Confluence、Jira）、``fess-ds-slack``\ （Slack）、``fess-ds-notion``\ （Notion）、``fess-ds-backlog``\ （Backlog）、``fess-ds-sharepoint``\ （オンプレミスの SharePoint Server）
    * - 開発・業務システム
-     - ``fess-ds-git``（Git リポジトリ）、``fess-ds-salesforce``（Salesforce）
+     - ``fess-ds-git``\ （Git リポジトリ）、``fess-ds-salesforce``\ （Salesforce）
    * - データ
-     - ``fess-ds-db``（JDBC で接続できるデータベース）、``fess-ds-csv``（CSV）、``fess-ds-json``（JSON）、``fess-ds-wikipedia``（Wikipedia のダンプ）
+     - ``fess-ds-db``\ （JDBC で接続できるデータベース）、``fess-ds-csv``\ （CSV）、``fess-ds-json``\ （JSON）、``fess-ds-wikipedia``\ （Wikipedia のダンプ）
 
 Fess が提供しないもの
 =====================
