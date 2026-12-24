@@ -76,9 +76,9 @@ OpenID Connect認証を有効にするには、``app/WEB-INF/conf/system.propert
     sso.type=oic
 
 .. note::
-   ``sso.type`` および以降で説明する ``oic.*`` の各設定（``oic.issuer`` と ``oic.jwks.uri`` を除く）は、管理画面の「システム > 全般」ページからも設定・変更できます。
+   ``sso.type`` および以降で説明する ``oic.*`` の各設定（``oic.issuer``、``oic.jwks.uri``、``oic.email.verified.required`` を除く）は、管理画面の「システム > 全般」ページからも設定・変更できます。
    管理画面で変更した設定は ``system.properties`` に保存され、再起動後も保持されます。
-   ``oic.issuer`` と ``oic.jwks.uri`` は管理画面に項目がありません。``system.properties`` に記述するか、次に示す方法で指定してください。
+   ``oic.issuer``、``oic.jwks.uri``、``oic.email.verified.required`` は管理画面に項目がありません。``system.properties`` に記述するか、次に示す方法で指定してください。
 
 .. note::
    ``system.properties`` にない ``oic.*`` キーは、 ``-Dfess.system.<key>`` オプションと環境変数 ``FESS_SYSTEM_<KEY>``
@@ -201,6 +201,15 @@ OIDCで認証されたユーザーに割り当てるデフォルトのグルー�
    * - ``oic.default.roles``
      - デフォルトロール（カンマ区切り）
      - （空文字）
+   * - ``oic.email.verified.required``
+     - ``true`` にすると、ID Tokenの ``email_verified`` クレームがtrueでないログインを拒否します。ログインごとに読み込まれるため、再起動は不要です
+     - ``false``
+
+.. note::
+   |Fess| はデフォルトでは、\ ``email`` クレームのアドレスがOPで確認済みかどうかを検査しません。
+   OP側でユーザーが自分のアドレスを登録・変更できる場合は、\ ``oic.email.verified.required=true`` を設定してください。
+   設定すると、\ ``email_verified`` クレームがfalseの場合や存在しない場合はログインが拒否されます。対象のユーザーについてOPがこのクレームをtrueで送信することを、事前に確認してください。
+   たとえばKeycloakは、管理者が「Email verified」をオンにせずに作成したユーザーについて ``false`` を送信します。
 
 .. note::
    ロールベース検索を使用する場合は、ユーザーに適切なグループまたはロールを割り当てる必要があります。
@@ -351,6 +360,7 @@ OPへの登録
 - ``The ID token has expired``: |Fess| のホストとOPの時計が300秒を超えてずれています。時刻を同期（NTP）してください
 - ``The ID token was not issued by the configured issuer``: ``oic.issuer`` がメッセージに表示された ``iss`` と異なります。Discoveryドキュメントの ``issuer`` の値を正確にコピーしてください
 - ``oic.token.server.url must be https``: HTTPSのトークンエンドポイントURLを指定してください（``http`` が使えるのは ``localhost``、``127.x.x.x``、``::1`` のみです。Docker Composeのサービス名や社内のホスト名への ``http`` も拒否されます）
+- ``The email_verified claim of the ID token is absent or not true``: ``oic.email.verified.required`` が ``true`` ですが、OPが ``email_verified`` をtrueで送信していません。OP側でユーザーのアドレスを確認済みにするか、OPがこのクレームを送信しているか確認してください
 
 ユーザー情報が取得できない
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

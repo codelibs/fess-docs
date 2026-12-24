@@ -76,9 +76,9 @@ To enable OpenID Connect authentication, add the following setting to ``app/WEB-
     sso.type=oic
 
 .. note::
-   The ``sso.type`` setting and the ``oic.*`` settings described below, except ``oic.issuer`` and ``oic.jwks.uri``, can also be configured and changed from the admin "System > General" page.
+   The ``sso.type`` setting and the ``oic.*`` settings described below, except ``oic.issuer``, ``oic.jwks.uri`` and ``oic.email.verified.required``, can also be configured and changed from the admin "System > General" page.
    Settings changed through the admin page are saved to ``system.properties`` and persist after restart.
-   The admin page has no field for ``oic.issuer`` and ``oic.jwks.uri``; write them in ``system.properties``, or give them as described below.
+   The admin page has no field for ``oic.issuer``, ``oic.jwks.uri`` and ``oic.email.verified.required``; write them in ``system.properties``, or give them as described below.
 
 .. note::
    An ``oic.*`` key that ``system.properties`` does not hold is also read from the ``-Dfess.system.<key>`` option and the
@@ -205,6 +205,15 @@ The user ID, groups, and roles are determined as follows:
    * - ``oic.default.roles``
      - Default roles (comma-separated)
      - (empty)
+   * - ``oic.email.verified.required``
+     - When ``true``, a login is refused unless the ``email_verified`` claim of the ID Token is true. The key is read for each login, so no restart is needed
+     - ``false``
+
+.. note::
+   By default, |Fess| does not check whether the OP has verified the address in the ``email`` claim.
+   If users can set or change their own address at the OP, set ``oic.email.verified.required=true``.
+   A login whose ``email_verified`` claim is false or missing is then refused, so check first that the OP sends the claim as true for your users.
+   Keycloak, for example, sends ``false`` for a user whom an administrator created without turning on "Email verified".
 
 .. note::
    When using role-based search, you must assign appropriate groups or roles to users.
@@ -355,6 +364,7 @@ Authentication Errors Occur
 - ``The ID token has expired``: the clocks of the |Fess| host and the OP differ by more than 300 seconds; synchronize the time (NTP)
 - ``The ID token was not issued by the configured issuer``: ``oic.issuer`` differs from the ``iss`` shown in the message; copy the ``issuer`` value of the Discovery document exactly
 - ``oic.token.server.url must be https``: use an HTTPS token endpoint URL (``http`` works only for ``localhost``, ``127.x.x.x`` and ``::1``; ``http`` to a Docker Compose service name or an internal host name is refused too)
+- ``The email_verified claim of the ID token is absent or not true``: ``oic.email.verified.required`` is ``true``, but the OP did not send ``email_verified`` as true; verify the user's address at the OP, or check that the OP sends the claim
 
 Cannot Retrieve User Information
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
