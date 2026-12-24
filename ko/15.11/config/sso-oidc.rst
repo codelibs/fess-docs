@@ -76,9 +76,9 @@ OpenID Connect 인증을 활성화하려면 ``app/WEB-INF/conf/system.properties
     sso.type=oic
 
 .. note::
-   ``sso.type`` 및 이후에 설명하는 ``oic.*`` 의 각 설정(``oic.issuer`` 와 ``oic.jwks.uri`` 제외)은 관리 화면의 "시스템 > 일반" 페이지에서도 설정·변경할 수 있습니다.
+   ``sso.type`` 및 이후에 설명하는 ``oic.*`` 의 각 설정(``oic.issuer``, ``oic.jwks.uri``, ``oic.email.verified.required`` 제외)은 관리 화면의 "시스템 > 일반" 페이지에서도 설정·변경할 수 있습니다.
    관리 화면에서 변경한 설정은 ``system.properties`` 에 저장되며, 재시작 후에도 유지됩니다.
-   ``oic.issuer`` 와 ``oic.jwks.uri`` 는 관리 화면에 항목이 없습니다. ``system.properties`` 에 기술하거나 아래에 설명하는 방법으로 지정하십시오.
+   ``oic.issuer``, ``oic.jwks.uri``, ``oic.email.verified.required`` 는 관리 화면에 항목이 없습니다. ``system.properties`` 에 기술하거나 아래에 설명하는 방법으로 지정하십시오.
 
 .. note::
    ``system.properties`` 에 없는 ``oic.*`` 키는 ``-Dfess.system.<key>`` 옵션과 환경 변수 ``FESS_SYSTEM_<KEY>``
@@ -203,6 +203,15 @@ OIDC로 인증된 사용자에게 할당할 기본 그룹·역할을 설정합�
    * - ``oic.default.roles``
      - 기본 역할(쉼표로 구분)
      - (빈 문자열)
+   * - ``oic.email.verified.required``
+     - ``true`` 로 설정하면 ID Token의 ``email_verified`` 클레임이 true가 아닌 로그인을 거부합니다. 로그인할 때마다 읽으므로 재시작할 필요가 없습니다
+     - ``false``
+
+.. note::
+   |Fess| 는 기본적으로 ``email`` 클레임의 주소가 OP에서 확인되었는지 검사하지 않습니다.
+   OP 측에서 사용자가 자신의 주소를 등록하거나 변경할 수 있는 경우 ``oic.email.verified.required=true`` 를 설정하십시오.
+   설정하면 ``email_verified`` 클레임이 false이거나 없는 로그인은 거부됩니다. 대상 사용자에 대해 OP가 이 클레임을 true로 보내는지 먼저 확인하십시오.
+   예를 들어 Keycloak은 관리자가 "Email verified"를 켜지 않고 만든 사용자에 대해 ``false`` 를 보냅니다.
 
 .. note::
    역할 기반 검색을 사용하는 경우 사용자에게 적절한 그룹 또는 역할을 할당해야 합니다.
@@ -353,6 +362,7 @@ OP에 등록
 - ``The ID token has expired``: |Fess| 호스트와 OP의 시계가 300초를 넘게 어긋나 있습니다. 시각을 동기화(NTP)하십시오
 - ``The ID token was not issued by the configured issuer``: ``oic.issuer`` 가 메시지에 표시된 ``iss`` 와 다릅니다. Discovery 문서의 ``issuer`` 값을 정확히 복사하십시오
 - ``oic.token.server.url must be https``: HTTPS 토큰 엔드포인트 URL을 사용하십시오(``http`` 는 ``localhost``, ``127.x.x.x``, ``::1`` 에서만 사용할 수 있으며, Docker Compose의 서비스 이름이나 사내 호스트 이름에 대한 ``http`` 도 거부됩니다)
+- ``The email_verified claim of the ID token is absent or not true``: ``oic.email.verified.required`` 가 ``true`` 이지만 OP가 ``email_verified`` 를 true로 보내지 않았습니다. OP 측에서 사용자의 주소를 확인된 상태로 만들거나, OP가 이 클레임을 보내는지 확인하십시오
 
 사용자 정보를 가져올 수 없음
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

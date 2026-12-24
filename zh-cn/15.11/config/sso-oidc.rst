@@ -73,9 +73,9 @@ OpenID Connect认证的工作原理
     sso.type=oic
 
 .. note::
-   ``sso.type`` 以及后文说明的各项 ``oic.*`` 设置（``oic.issuer`` 和 ``oic.jwks.uri`` 除外），也可以通过管理界面的“系统 > 通用”页面进行设置和修改。
+   ``sso.type`` 以及后文说明的各项 ``oic.*`` 设置（``oic.issuer``、``oic.jwks.uri`` 和 ``oic.email.verified.required`` 除外），也可以通过管理界面的“系统 > 通用”页面进行设置和修改。
    在管理界面中修改的设置将保存到 ``system.properties``，重启后仍会保留。
-   管理界面中没有 ``oic.issuer`` 和 ``oic.jwks.uri`` 的设置项。请写入 ``system.properties``\ ，或按下文所述的方式指定。
+   管理界面中没有 ``oic.issuer``、``oic.jwks.uri`` 和 ``oic.email.verified.required`` 的设置项。请写入 ``system.properties``\ ，或按下文所述的方式指定。
 
 .. note::
    ``system.properties`` 中没有的 ``oic.*`` 键，也会从 ``-Dfess.system.<key>`` 选项和环境变量
@@ -197,6 +197,15 @@ OpenID Connect认证的工作原理
    * - ``oic.default.roles``
      - 默认角色（逗号分隔）
      - （空字符串）
+   * - ``oic.email.verified.required``
+     - 设为 ``true`` 时，如果ID Token的 ``email_verified`` 声明不为true，则拒绝登录。每次登录时都会读取该设置，因此无需重启
+     - ``false``
+
+.. note::
+   默认情况下，|Fess| 不检查OP是否已验证 ``email`` 声明中的地址。
+   如果用户可以在OP侧自行设置或更改自己的地址，请设置 ``oic.email.verified.required=true``。
+   设置后，如果 ``email_verified`` 声明为false或不存在，登录将被拒绝。因此，请事先确认OP会为您的用户发送值为true的该声明。
+   例如，对于管理员在未启用“Email verified”的情况下创建的用户，Keycloak会发送 ``false``。
 
 .. note::
    使用基于角色的搜索时，需要为用户分配适当的组或角色。
@@ -347,6 +356,7 @@ OP侧配置
 - ``The ID token has expired``：|Fess| 主机与OP的时钟相差超过300秒，请同步时间（NTP）
 - ``The ID token was not issued by the configured issuer``：``oic.issuer`` 与消息中显示的 ``iss`` 不同，请原样复制Discovery文档中的 ``issuer`` 值
 - ``oic.token.server.url must be https``：请使用HTTPS的令牌端点URL（只有 ``localhost``、``127.x.x.x`` 和 ``::1`` 可以使用 ``http``；指向Docker Compose服务名或内部主机名的 ``http`` 也会被拒绝）
+- ``The email_verified claim of the ID token is absent or not true``：``oic.email.verified.required`` 为 ``true``，但OP未发送值为true的 ``email_verified``。请在OP侧验证用户的地址，或确认OP是否发送该声明
 
 无法获取用户信息
 ~~~~~~~~~~~~~~~~

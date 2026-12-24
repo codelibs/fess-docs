@@ -76,9 +76,9 @@ Para habilitar la autenticación OpenID Connect, agregue la siguiente configurac
     sso.type=oic
 
 .. note::
-   Los ajustes de ``sso.type`` y los de ``oic.*`` descritos a continuación, excepto ``oic.issuer`` y ``oic.jwks.uri``, también pueden configurarse y modificarse desde la página "Sistema > General" de la pantalla de administración.
+   Los ajustes de ``sso.type`` y los de ``oic.*`` descritos a continuación, excepto ``oic.issuer``, ``oic.jwks.uri`` y ``oic.email.verified.required``, también pueden configurarse y modificarse desde la página "Sistema > General" de la pantalla de administración.
    Los cambios realizados en la pantalla de administración se guardan en ``system.properties`` y se conservan tras el reinicio.
-   La pantalla de administración no tiene ningún campo para ``oic.issuer`` ni ``oic.jwks.uri``; escríbalos en ``system.properties`` o indíquelos como se describe a continuación.
+   La pantalla de administración no tiene ningún campo para ``oic.issuer``, ``oic.jwks.uri`` ni ``oic.email.verified.required``; escríbalos en ``system.properties`` o indíquelos como se describe a continuación.
 
 .. note::
    Una clave ``oic.*`` que no está en ``system.properties`` también se lee de la opción ``-Dfess.system.<key>`` y de
@@ -207,6 +207,15 @@ El ID de usuario, los grupos y los roles se determinan de la siguiente manera:
    * - ``oic.default.roles``
      - Roles por defecto (separados por comas)
      - (vacío)
+   * - ``oic.email.verified.required``
+     - Con ``true``, se rechaza el inicio de sesión si el claim ``email_verified`` del ID Token no es true. La clave se lee en cada inicio de sesión, por lo que no es necesario reiniciar
+     - ``false``
+
+.. note::
+   De forma predeterminada, |Fess| no comprueba si el OP ha verificado la dirección del claim ``email``.
+   Si los usuarios pueden establecer o cambiar su propia dirección en el OP, configure ``oic.email.verified.required=true``.
+   En ese caso se rechaza el inicio de sesión cuando el claim ``email_verified`` es false o no existe, por lo que debe comprobar antes que el OP envía el claim con el valor true para sus usuarios.
+   Keycloak, por ejemplo, envía ``false`` para un usuario creado por un administrador sin activar "Email verified".
 
 .. note::
    Si utiliza búsqueda basada en roles, debe asignar los grupos o roles apropiados al usuario.
@@ -357,6 +366,7 @@ Ocurren errores de autenticación
 - ``The ID token has expired``: los relojes del host de |Fess| y del OP difieren en más de 300 segundos; sincronice la hora (NTP)
 - ``The ID token was not issued by the configured issuer``: ``oic.issuer`` difiere del ``iss`` que muestra el mensaje; copie exactamente el valor ``issuer`` del documento Discovery
 - ``oic.token.server.url must be https``: utilice una URL de endpoint de token HTTPS (``http`` solo funciona con ``localhost``, ``127.x.x.x`` y ``::1``; ``http`` hacia el nombre de un servicio de Docker Compose o un nombre de host interno también se rechaza)
+- ``The email_verified claim of the ID token is absent or not true``: ``oic.email.verified.required`` es ``true``, pero el OP no envió ``email_verified`` con el valor true; verifique la dirección del usuario en el OP o compruebe que el OP envía el claim
 
 No se puede recuperar información del usuario
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
