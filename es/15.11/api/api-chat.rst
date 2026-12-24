@@ -63,7 +63,7 @@ Límite de velocidad
 ``POST /chat``, ``POST /chat/stream`` y ``DELETE /chat/sessions/{session_id}`` tienen un límite de velocidad por usuario.
 
 - Valor predeterminado: 30 solicitudes por minuto (por usuario)
-- Clave de configuración: ``api.chat.rate.limit.per.user.per.minute``
+- Clave de configuración: ``api.chat.rate.limit.per.user.per.minute`` (``system.properties``)
 - Establecer el valor en ``0`` o menos desactiva el límite de velocidad.
 
 Cuando se supera el límite de velocidad, se devuelve el error ``rate_limited`` (HTTP 429). El encabezado ``Retry-After`` se establece con un valor fijo de ``60`` (segundos).
@@ -71,7 +71,18 @@ Este límite de velocidad se comparte entre ``POST /chat``, ``POST /chat/stream`
 
 .. note::
 
-   El límite de velocidad se aplica únicamente cuando es posible identificar al usuario. En llamadas anónimas en las que no se ha establecido sesión y no se puede resolver el ID de usuario, el límite de velocidad se omite.
+   Los usuarios que han iniciado sesión se cuentan por nombre de usuario, y los invitados (llamadas anónimas) por dirección IP del cliente. Las direcciones IPv6 que comparten el prefijo de ``rate.limit.ipv6.prefix.length`` (``64`` de forma predeterminada) se cuentan juntas.
+
+Límite de solicitudes simultáneas
+---------------------------------
+
+``POST /chat`` y ``POST /chat/stream`` limitan además cuántas solicitudes de un mismo llamante (identificado igual que en el límite de velocidad anterior) pueden ejecutarse a la vez. Los dos endpoints comparten el límite, y cada nodo de |Fess| lo cuenta por separado.
+
+- Valor predeterminado: 3
+- Clave de configuración: ``api.chat.max.concurrent.requests.per.user`` (``system.properties``)
+- Establecer el valor en ``0`` o menos desactiva este límite.
+
+Una solicitud que supera el límite recibe un error ``rate_limited`` (HTTP 429) sin que se llame al LLM. ``error.details.reason`` es ``concurrent_limit`` y el encabezado ``Retry-After`` es ``5`` (segundos). Un hueco queda libre cuando termina una solicitud en ejecución.
 
 POST /chat
 ==========
@@ -239,7 +250,7 @@ Códigos de estado HTTP
    * - 415
      - ``Content-Type`` no es ``application/json``, está ausente, o el ``charset`` no es UTF-8.
    * - 429
-     - Se superó el límite de velocidad.
+     - Se superó el límite de velocidad o el de solicitudes simultáneas.
    * - 500
      - Error interno del servidor. Si falló el LLM, ``error.details.error_code`` es ``context_length_exceeded``, ``invalid_response`` o ``unknown``.
    * - 503
@@ -350,7 +361,7 @@ Cuando la validación previa al stream falla, se devuelven los siguientes códig
    * - 415
      - ``Content-Type`` no es ``application/json``, está ausente, o el ``charset`` no es UTF-8.
    * - 429
-     - Se superó el límite de velocidad.
+     - Se superó el límite de velocidad o el de solicitudes simultáneas.
    * - 500
      - Error interno del servidor.
 

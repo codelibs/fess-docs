@@ -45,6 +45,10 @@ Supported Providers
      - ``bedrock``
      - ``fess-llm-bedrock``
      - AWS's managed model service. Enables use of models such as Amazon Nova and Anthropic Claude.
+   * - Anthropic Claude
+     - ``claude``
+     - ``fess-llm-claude``
+     - Anthropic's cloud API. Enables use of Claude models.
 
 Provider Comparison
 --------------------
@@ -70,13 +74,18 @@ Provider Comparison
    * - Google Gemini (``gemini``)
      - ``gemini-3.5-flash-lite``
      - ``https://generativelanguage.googleapis.com/v1beta``
-     - ``x-goog-api-key`` (``rag.llm.gemini.api.key``)
+     - ``x-goog-api-key`` (``rag.llm.gemini.api.key``), or ADC for Vertex AI (``rag.llm.gemini.auth.type=adc``)
      - Cloud — the question and retrieved documents are sent to Google
    * - Amazon Bedrock (``bedrock``)
      - ``us.amazon.nova-2-lite-v1:0``
      - ``https://bedrock-runtime.<region>.amazonaws.com``
      - ``Authorization: Bearer`` (``rag.llm.bedrock.api.key``) or AWS SigV4 (AWS credentials)
      - Cloud — the question and retrieved documents are sent to Amazon Bedrock in the configured AWS region
+   * - Anthropic Claude (``claude``)
+     - ``claude-haiku-5-5``
+     - ``https://api.anthropic.com``
+     - ``x-api-key`` (``rag.llm.claude.api.key``)
+     - Cloud — the question and retrieved documents are sent to Anthropic
 
 .. note::
 
@@ -137,7 +146,7 @@ Configure in the administration screen general settings or in ``system.propertie
 
 ::
 
-    # Specify LLM provider (ollama, openai, gemini, bedrock)
+    # Specify LLM provider (ollama, openai, gemini, bedrock, claude)
     rag.llm.name=ollama
 
 fess_config.properties
@@ -161,6 +170,7 @@ For detailed configuration of each provider, please refer to the following docum
 - :doc:`llm-openai` - OpenAI configuration
 - :doc:`llm-gemini` - Google Gemini configuration
 - :doc:`llm-bedrock` - Amazon Bedrock configuration
+- :doc:`llm-claude` - Anthropic Claude configuration
 
 Common Settings
 ===============
@@ -213,6 +223,8 @@ The component names for each provider are as follows.
      - ``geminiLlmClient``
    * - Amazon Bedrock
      - ``bedrockLlmClient``
+   * - Anthropic Claude
+     - ``claudeLlmClient``
 
 For example, to change the answer generation prompt for the OpenAI provider, create ``app/WEB-INF/classes/fess_llm+openaiLlmClient.xml``.
 
@@ -408,20 +420,23 @@ In addition, each provider supports its own provider-specific parameters. Suppor
 
 .. list-table::
    :header-rows: 1
-   :widths: 32 17 17 17 17
+   :widths: 30 14 14 14 14 14
 
    * - Parameter
      - Ollama
      - OpenAI
      - Gemini
      - Bedrock
+     - Claude
    * - ``thinking.budget``
      - Supported
      - Not supported
      - Supported
      - Not supported
+     - Not supported
    * - ``thinking.level``
      - Supported
+     - Not supported
      - Not supported
      - Not supported
      - Not supported
@@ -430,8 +445,10 @@ In addition, each provider supports its own provider-specific parameters. Suppor
      - Supported
      - Not supported
      - Not supported
+     - Not supported
    * - ``top.k``, ``num.ctx``
      - Supported
+     - Not supported
      - Not supported
      - Not supported
      - Not supported
@@ -440,9 +457,11 @@ In addition, each provider supports its own provider-specific parameters. Suppor
      - Supported
      - Not supported
      - Not supported
+     - Not supported
    * - ``frequency.penalty``, ``presence.penalty``
      - Not supported
      - Supported
+     - Not supported
      - Not supported
      - Not supported
    * - ``additional.model.request.fields``
@@ -450,15 +469,16 @@ In addition, each provider supports its own provider-specific parameters. Suppor
      - Not supported
      - Not supported
      - Supported
+     - Not supported
 
 .. note::
 
-   Specifying a "Not supported" parameter does not cause an error; it is simply ignored. For details on the meaning of each parameter and its allowed values, refer to the documentation for each provider.
+   Specifying a "Not supported" parameter does not cause an error; it is simply ignored. For details on the meaning of each parameter and its allowed values, refer to the documentation for each provider. Claude's thinking setting (``rag.llm.claude.thinking.type``) is not per prompt type; one value applies to all (see :doc:`llm-claude`).
 
 .. note::
 
    Only the Ollama provider has a fallback that references ``rag.llm.ollama.default.{parameter}`` when no per-prompt-type setting exists
-   (except for ``context.max.chars``). The OpenAI, Gemini and Bedrock providers have no such fallback; when no per-prompt-type setting exists,
+   (except for ``context.max.chars``). The OpenAI, Gemini, Bedrock and Claude providers have no such fallback; when no per-prompt-type setting exists,
    the plugin's built-in default value is used instead.
 
 Next Steps
@@ -468,6 +488,7 @@ Next Steps
 - :doc:`llm-openai` - Detailed OpenAI configuration
 - :doc:`llm-gemini` - Detailed Google Gemini configuration
 - :doc:`llm-bedrock` - Detailed Amazon Bedrock configuration
+- :doc:`llm-claude` - Detailed Anthropic Claude configuration
 - :doc:`rag-chat` - Detailed AI search mode configuration
 - :doc:`rank-fusion` - Rank Fusion settings (hybrid search result merging)
 - :doc:`../user/chat-search` - How to use AI search mode

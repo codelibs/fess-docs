@@ -46,6 +46,10 @@ Fournisseurs pris en charge
      - ``bedrock``
      - ``fess-llm-bedrock``
      - Service de modèles géré d'AWS. Permet d'utiliser des modèles tels qu'Amazon Nova et Anthropic Claude.
+   * - Anthropic Claude
+     - ``claude``
+     - ``fess-llm-claude``
+     - API cloud d'Anthropic. Permet d'utiliser les modèles Claude.
 
 Comparaison des fournisseurs
 ------------------------------
@@ -71,13 +75,18 @@ Comparaison des fournisseurs
    * - Google Gemini (``gemini``)
      - ``gemini-3.5-flash-lite``
      - ``https://generativelanguage.googleapis.com/v1beta``
-     - ``x-goog-api-key`` (``rag.llm.gemini.api.key``)
+     - ``x-goog-api-key`` (``rag.llm.gemini.api.key``), ou ADC pour Vertex AI (``rag.llm.gemini.auth.type=adc``)
      - Cloud — la question et les documents récupérés sont envoyés à Google
    * - Amazon Bedrock (``bedrock``)
      - ``us.amazon.nova-2-lite-v1:0``
      - ``https://bedrock-runtime.<region>.amazonaws.com``
      - ``Authorization: Bearer`` (``rag.llm.bedrock.api.key``) ou AWS SigV4 (identifiants AWS)
      - Cloud — la question et les documents récupérés sont envoyés à Amazon Bedrock dans la région AWS configurée
+   * - Anthropic Claude (``claude``)
+     - ``claude-haiku-5-5``
+     - ``https://api.anthropic.com``
+     - ``x-api-key`` (``rag.llm.claude.api.key``)
+     - Cloud — la question et les documents récupérés sont envoyés à Anthropic
 
 .. note::
 
@@ -138,7 +147,7 @@ La configuration s'effectue dans la configuration générale de l'administration
 
 ::
 
-    # Spécifier le fournisseur LLM (ollama, openai, gemini, bedrock)
+    # Spécifier le fournisseur LLM (ollama, openai, gemini, bedrock, claude)
     rag.llm.name=ollama
 
 fess_config.properties
@@ -162,6 +171,7 @@ Pour la configuration détaillée de chaque fournisseur, consultez les documents
 - :doc:`llm-openai` - Configuration d'OpenAI
 - :doc:`llm-gemini` - Configuration de Google Gemini
 - :doc:`llm-bedrock` - Configuration d'Amazon Bedrock
+- :doc:`llm-claude` - Configuration d'Anthropic Claude
 
 Configuration commune
 ======================
@@ -214,6 +224,8 @@ Le nom du composant varie selon le fournisseur, comme indiqué ci-dessous.
      - ``geminiLlmClient``
    * - Amazon Bedrock
      - ``bedrockLlmClient``
+   * - Anthropic Claude
+     - ``claudeLlmClient``
 
 Par exemple, pour modifier le prompt de génération de réponse du fournisseur OpenAI, créez ``app/WEB-INF/classes/fess_llm+openaiLlmClient.xml``.
 
@@ -409,20 +421,23 @@ En outre, chaque fournisseur prend en charge des paramètres qui lui sont propre
 
 .. list-table::
    :header-rows: 1
-   :widths: 32 17 17 17 17
+   :widths: 30 14 14 14 14 14
 
    * - Paramètre
      - Ollama
      - OpenAI
      - Gemini
      - Bedrock
+     - Claude
    * - ``thinking.budget``
      - Pris en charge
      - Non pris en charge
      - Pris en charge
      - Non pris en charge
+     - Non pris en charge
    * - ``thinking.level``
      - Pris en charge
+     - Non pris en charge
      - Non pris en charge
      - Non pris en charge
      - Non pris en charge
@@ -431,8 +446,10 @@ En outre, chaque fournisseur prend en charge des paramètres qui lui sont propre
      - Pris en charge
      - Non pris en charge
      - Non pris en charge
+     - Non pris en charge
    * - ``top.k``, ``num.ctx``
      - Pris en charge
+     - Non pris en charge
      - Non pris en charge
      - Non pris en charge
      - Non pris en charge
@@ -441,9 +458,11 @@ En outre, chaque fournisseur prend en charge des paramètres qui lui sont propre
      - Pris en charge
      - Non pris en charge
      - Non pris en charge
+     - Non pris en charge
    * - ``frequency.penalty``, ``presence.penalty``
      - Non pris en charge
      - Pris en charge
+     - Non pris en charge
      - Non pris en charge
      - Non pris en charge
    * - ``additional.model.request.fields``
@@ -451,15 +470,16 @@ En outre, chaque fournisseur prend en charge des paramètres qui lui sont propre
      - Non pris en charge
      - Non pris en charge
      - Pris en charge
+     - Non pris en charge
 
 .. note::
 
-   Spécifier un paramètre « Non pris en charge » ne provoque pas d'erreur ; il est simplement ignoré. Pour la signification de chaque paramètre et les valeurs possibles, consultez la documentation de chaque fournisseur.
+   Spécifier un paramètre « Non pris en charge » ne provoque pas d'erreur ; il est simplement ignoré. Pour la signification de chaque paramètre et les valeurs possibles, consultez la documentation de chaque fournisseur. Le réglage de réflexion de Claude (``rag.llm.claude.thinking.type``) n'est pas défini par type de prompt : une seule valeur s'applique à tous (voir :doc:`llm-claude`).
 
 .. note::
 
    Seul le fournisseur Ollama dispose d'un repli sur ``rag.llm.ollama.default.{paramètre}`` lorsqu'aucune configuration par type de prompt n'existe
-   (à l'exception de ``context.max.chars``). Les fournisseurs OpenAI, Gemini et Bedrock ne disposent pas de ce repli ;
+   (à l'exception de ``context.max.chars``). Les fournisseurs OpenAI, Gemini, Bedrock et Claude ne disposent pas de ce repli ;
    en l'absence de configuration par type de prompt, la valeur par défaut intégrée au plugin est utilisée.
 
 Étapes suivantes
@@ -469,6 +489,7 @@ En outre, chaque fournisseur prend en charge des paramètres qui lui sont propre
 - :doc:`llm-openai` - Configuration détaillée d'OpenAI
 - :doc:`llm-gemini` - Configuration détaillée de Google Gemini
 - :doc:`llm-bedrock` - Configuration détaillée d'Amazon Bedrock
+- :doc:`llm-claude` - Configuration détaillée d'Anthropic Claude
 - :doc:`rag-chat` - Configuration détaillée de la fonctionnalité de mode de recherche IA
 - :doc:`rank-fusion` - Configuration du Rank Fusion (fusion des résultats de recherche hybride)
 - :doc:`../user/chat-search` - Utilisation du mode de recherche IA

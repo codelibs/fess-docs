@@ -63,7 +63,7 @@ CSRF トークンの取得方法および認証・セッションの詳細は :d
 ``POST /chat`` 、 ``POST /chat/stream`` および ``DELETE /chat/sessions/{session_id}`` には、ユーザーごとのレート制限が適用されます。
 
 - 既定値: 1分あたり30リクエスト（ユーザーごと）
-- 設定キー: ``api.chat.rate.limit.per.user.per.minute``
+- 設定キー: ``api.chat.rate.limit.per.user.per.minute`` （ ``system.properties`` ）
 - 値を ``0`` 以下に設定するとレート制限は無効になります。
 
 レート制限を超えた場合、 ``rate_limited`` エラー（HTTP 429）が返されます。 ``Retry-After`` ヘッダーには固定値 ``60`` （秒）が設定されます。
@@ -71,7 +71,18 @@ CSRF トークンの取得方法および認証・セッションの詳細は :d
 
 .. note::
 
-   レート制限はユーザーを識別できる場合にのみ適用されます。セッションが確立されておらずユーザーIDを解決できない匿名呼び出しでは、レート制限はスキップされます。
+   ログインしているユーザーはユーザー名ごと、ゲスト（匿名の呼び出し元）はクライアント IP アドレスごとに数えます。 ``rate.limit.ipv6.prefix.length`` （既定 ``64`` ）のプレフィックスが同じ IPv6 アドレスは、まとめて数えます。
+
+同時実行数の制限
+----------------
+
+``POST /chat`` と ``POST /chat/stream`` には、呼び出し元（上のレート制限と同じ単位）ごとに、同時に実行できるリクエスト数の上限もあります。上限は 2 つのエンドポイントで共有し、 |Fess| のノードごとに数えます。
+
+- 既定値: 3
+- 設定キー: ``api.chat.max.concurrent.requests.per.user`` （ ``system.properties`` ）
+- 値を ``0`` 以下に設定すると、この制限は無効になります。
+
+上限を超えたリクエストは、LLM を呼び出さずに ``rate_limited`` エラー（HTTP 429）になります。 ``error.details.reason`` は ``concurrent_limit`` 、 ``Retry-After`` ヘッダーは ``5`` （秒）です。実行中のリクエストが終了すると、その分の枠が空きます。
 
 POST /chat
 ==========
@@ -239,7 +250,7 @@ HTTPステータスコード
    * - 415
      - ``Content-Type`` が ``application/json`` でない、欠落している、または ``charset`` が UTF-8 以外です。
    * - 429
-     - レート制限を超えました。
+     - レート制限または同時実行数の上限を超えました。
    * - 500
      - サーバー内部エラー。LLM の失敗の場合、 ``error.details.error_code`` は ``context_length_exceeded`` 、 ``invalid_response`` 、 ``unknown`` のいずれかです。
    * - 503
@@ -350,7 +361,7 @@ HTTPステータスコード
    * - 415
      - ``Content-Type`` が ``application/json`` でない、欠落している、または ``charset`` が UTF-8 以外です。
    * - 429
-     - レート制限を超えました。
+     - レート制限または同時実行数の上限を超えました。
    * - 500
      - サーバー内部エラー。
 

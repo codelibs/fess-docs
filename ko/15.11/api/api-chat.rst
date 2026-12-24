@@ -63,7 +63,7 @@ CSRF 토큰을 가져오는 방법 및 인증·세션의 자세한 내용은 :do
 ``POST /chat`` , ``POST /chat/stream`` 및 ``DELETE /chat/sessions/{session_id}`` 에는 사용자별 속도 제한이 적용됩니다.
 
 - 기본값: 1분당 30 요청 (사용자별)
-- 설정 키: ``api.chat.rate.limit.per.user.per.minute``
+- 설정 키: ``api.chat.rate.limit.per.user.per.minute`` ( ``system.properties`` )
 - 값을 ``0`` 이하로 설정하면 속도 제한이 비활성화됩니다.
 
 속도 제한을 초과한 경우 ``rate_limited`` 오류 (HTTP 429) 가 반환됩니다. ``Retry-After`` 헤더에는 고정값 ``60`` (초) 로 설정됩니다.
@@ -71,7 +71,18 @@ CSRF 토큰을 가져오는 방법 및 인증·세션의 자세한 내용은 :do
 
 .. note::
 
-   속도 제한은 사용자를 식별할 수 있는 경우에만 적용됩니다. 세션이 확립되지 않아 사용자 ID를 확인할 수 없는 익명 호출에서는 속도 제한이 적용되지 않습니다.
+   로그인한 사용자는 사용자 이름별로, 게스트(익명 호출자)는 클라이언트 IP 주소별로 셉니다. ``rate.limit.ipv6.prefix.length`` (기본값 ``64`` ) 프리픽스가 같은 IPv6 주소는 함께 셉니다.
+
+동시 실행 수 제한
+-----------------
+
+``POST /chat`` 과 ``POST /chat/stream`` 에는 호출자(위의 속도 제한과 같은 단위)별로 동시에 실행할 수 있는 요청 수의 상한도 있습니다. 두 엔드포인트가 이 상한을 공유하며, |Fess| 노드별로 셉니다.
+
+- 기본값: 3
+- 설정 키: ``api.chat.max.concurrent.requests.per.user`` ( ``system.properties`` )
+- 값을 ``0`` 이하로 설정하면 이 제한이 비활성화됩니다.
+
+상한을 초과한 요청은 LLM 을 호출하지 않고 ``rate_limited`` 오류 (HTTP 429) 가 됩니다. ``error.details.reason`` 은 ``concurrent_limit`` , ``Retry-After`` 헤더는 ``5`` (초) 입니다. 실행 중인 요청이 끝나면 그만큼 자리가 생깁니다.
 
 POST /chat
 ==========
@@ -239,7 +250,7 @@ HTTP 상태 코드
    * - 415
      - ``Content-Type`` 이 ``application/json`` 이 아니거나, 누락되어 있거나, ``charset`` 이 UTF-8 이 아닙니다.
    * - 429
-     - 속도 제한을 초과했습니다.
+     - 속도 제한 또는 동시 실행 수 상한을 초과했습니다.
    * - 500
      - 서버 내부 오류. LLM 이 실패한 경우 ``error.details.error_code`` 는 ``context_length_exceeded`` , ``invalid_response`` , ``unknown`` 중 하나입니다.
    * - 503
@@ -350,7 +361,7 @@ HTTP 상태 코드
    * - 415
      - ``Content-Type`` 이 ``application/json`` 이 아니거나, 누락되어 있거나, ``charset`` 이 UTF-8 이 아닙니다.
    * - 429
-     - 속도 제한을 초과했습니다.
+     - 속도 제한 또는 동시 실행 수 상한을 초과했습니다.
    * - 500
      - 서버 내부 오류.
 

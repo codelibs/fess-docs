@@ -63,7 +63,7 @@ Rate-Limiting
 Für ``POST /chat``, ``POST /chat/stream`` und ``DELETE /chat/sessions/{session_id}`` gilt ein benutzerspezifisches Rate-Limit.
 
 - Standardwert: 30 Anfragen pro Minute (pro Benutzer)
-- Konfigurationsschlüssel: ``api.chat.rate.limit.per.user.per.minute``
+- Konfigurationsschlüssel: ``api.chat.rate.limit.per.user.per.minute`` (``system.properties``)
 - Bei einem Wert von ``0`` oder kleiner ist das Rate-Limit deaktiviert.
 
 Bei Überschreitung des Rate-Limits wird der Fehler ``rate_limited`` (HTTP 429) zurückgegeben. Der ``Retry-After``-Header ist auf den festen Wert ``60`` (Sekunden) gesetzt.
@@ -71,7 +71,18 @@ Dieses Rate-Limit wird zwischen ``POST /chat``, ``POST /chat/stream`` und ``DELE
 
 .. note::
 
-   Das Rate-Limit wird nur angewendet, wenn der Benutzer identifiziert werden kann. Bei anonymen Aufrufen, bei denen keine Sitzung aufgebaut wurde und die Benutzer-ID nicht aufgelöst werden kann, wird das Rate-Limit übersprungen.
+   Angemeldete Benutzer werden nach Benutzername gezählt, Gäste (anonyme Aufrufer) nach der Client-IP-Adresse. IPv6-Adressen mit demselben Präfix der Länge ``rate.limit.ipv6.prefix.length`` (Standard ``64``) werden zusammen gezählt.
+
+Limit gleichzeitiger Anfragen
+-----------------------------
+
+``POST /chat`` und ``POST /chat/stream`` begrenzen außerdem, wie viele Anfragen eines Aufrufers (ermittelt wie beim Rate-Limit oben) gleichzeitig laufen dürfen. Beide Endpunkte teilen sich das Limit, und jeder |Fess|-Knoten zählt für sich.
+
+- Standardwert: 3
+- Konfigurationsschlüssel: ``api.chat.max.concurrent.requests.per.user`` (``system.properties``)
+- Ein Wert von ``0`` oder kleiner deaktiviert dieses Limit.
+
+Eine Anfrage über dem Limit erhält den Fehler ``rate_limited`` (HTTP 429), ohne dass das LLM aufgerufen wird. ``error.details.reason`` ist ``concurrent_limit``, und der ``Retry-After``-Header ist ``5`` (Sekunden). Ein Platz wird frei, wenn eine laufende Anfrage endet.
 
 POST /chat
 ==========
@@ -239,7 +250,7 @@ HTTP-Statuscodes
    * - 415
      - ``Content-Type`` ist nicht ``application/json``, fehlt oder ``charset`` ist nicht UTF-8.
    * - 429
-     - Rate-Limit überschritten.
+     - Rate-Limit oder Limit gleichzeitiger Anfragen überschritten.
    * - 500
      - Interner Serverfehler. Bei einem Fehler des LLM ist ``error.details.error_code`` ``context_length_exceeded``, ``invalid_response`` oder ``unknown``.
    * - 503
@@ -350,7 +361,7 @@ Wenn die Validierung vor dem Stream fehlschlägt, werden folgende Fehlercodes al
    * - 415
      - ``Content-Type`` ist nicht ``application/json``, fehlt oder ``charset`` ist nicht UTF-8.
    * - 429
-     - Rate-Limit überschritten.
+     - Rate-Limit oder Limit gleichzeitiger Anfragen überschritten.
    * - 500
      - Interner Serverfehler.
 

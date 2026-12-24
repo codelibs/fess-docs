@@ -45,6 +45,10 @@ Proveedores compatibles
      - ``bedrock``
      - ``fess-llm-bedrock``
      - Servicio de modelos administrado de AWS. Disponible para modelos como Amazon Nova y Anthropic Claude.
+   * - Anthropic Claude
+     - ``claude``
+     - ``fess-llm-claude``
+     - API en la nube de Anthropic. Disponible para modelos Claude.
 
 Comparación de proveedores
 --------------------------
@@ -70,13 +74,18 @@ Comparación de proveedores
    * - Google Gemini (``gemini``)
      - ``gemini-3.5-flash-lite``
      - ``https://generativelanguage.googleapis.com/v1beta``
-     - ``x-goog-api-key`` (``rag.llm.gemini.api.key``)
+     - ``x-goog-api-key`` (``rag.llm.gemini.api.key``), o ADC para Vertex AI (``rag.llm.gemini.auth.type=adc``)
      - Nube — la pregunta y los documentos recuperados se envían a Google
    * - Amazon Bedrock (``bedrock``)
      - ``us.amazon.nova-2-lite-v1:0``
      - ``https://bedrock-runtime.<region>.amazonaws.com``
      - ``Authorization: Bearer`` (``rag.llm.bedrock.api.key``) o AWS SigV4 (credenciales de AWS)
      - Nube — la pregunta y los documentos recuperados se envían a Amazon Bedrock en la región de AWS configurada
+   * - Anthropic Claude (``claude``)
+     - ``claude-haiku-5-5``
+     - ``https://api.anthropic.com``
+     - ``x-api-key`` (``rag.llm.claude.api.key``)
+     - Nube — la pregunta y los documentos recuperados se envían a Anthropic
 
 .. note::
 
@@ -137,7 +146,7 @@ Se configura en la configuración general de la pantalla de administración o en
 
 ::
 
-    # Especificar el proveedor LLM (ollama, openai, gemini, bedrock)
+    # Especificar el proveedor LLM (ollama, openai, gemini, bedrock, claude)
     rag.llm.name=ollama
 
 fess_config.properties
@@ -161,6 +170,7 @@ Para la configuración detallada de cada proveedor, consulte los siguientes docu
 - :doc:`llm-openai` - Configuración de OpenAI
 - :doc:`llm-gemini` - Configuración de Google Gemini
 - :doc:`llm-bedrock` - Configuración de Amazon Bedrock
+- :doc:`llm-claude` - Configuración de Anthropic Claude
 
 Configuración común
 ===================
@@ -213,6 +223,8 @@ Los nombres de componente para cada proveedor son los siguientes.
      - ``geminiLlmClient``
    * - Amazon Bedrock
      - ``bedrockLlmClient``
+   * - Anthropic Claude
+     - ``claudeLlmClient``
 
 Por ejemplo, para cambiar el prompt de generación de respuesta del proveedor OpenAI, cree ``app/WEB-INF/classes/fess_llm+openaiLlmClient.xml``.
 
@@ -408,20 +420,23 @@ Además, cada proveedor soporta parámetros específicos propios. El estado de c
 
 .. list-table::
    :header-rows: 1
-   :widths: 32 17 17 17 17
+   :widths: 30 14 14 14 14 14
 
    * - Parámetro
      - Ollama
      - OpenAI
      - Gemini
      - Bedrock
+     - Claude
    * - ``thinking.budget``
      - Compatible
      - No compatible
      - Compatible
      - No compatible
+     - No compatible
    * - ``thinking.level``
      - Compatible
+     - No compatible
      - No compatible
      - No compatible
      - No compatible
@@ -430,8 +445,10 @@ Además, cada proveedor soporta parámetros específicos propios. El estado de c
      - Compatible
      - No compatible
      - No compatible
+     - No compatible
    * - ``top.k``, ``num.ctx``
      - Compatible
+     - No compatible
      - No compatible
      - No compatible
      - No compatible
@@ -440,9 +457,11 @@ Además, cada proveedor soporta parámetros específicos propios. El estado de c
      - Compatible
      - No compatible
      - No compatible
+     - No compatible
    * - ``frequency.penalty``, ``presence.penalty``
      - No compatible
      - Compatible
+     - No compatible
      - No compatible
      - No compatible
    * - ``additional.model.request.fields``
@@ -450,15 +469,16 @@ Además, cada proveedor soporta parámetros específicos propios. El estado de c
      - No compatible
      - No compatible
      - Compatible
+     - No compatible
 
 .. note::
 
-   Especificar un parámetro «No compatible» no genera un error; simplemente se ignora. Para más detalles sobre el significado de cada parámetro y los valores configurables, consulte la documentación de cada proveedor.
+   Especificar un parámetro «No compatible» no genera un error; simplemente se ignora. Para más detalles sobre el significado de cada parámetro y los valores configurables, consulte la documentación de cada proveedor. La configuración de razonamiento de Claude (``rag.llm.claude.thinking.type``) no es por tipo de prompt: un único valor se aplica a todos (consulte :doc:`llm-claude`).
 
 .. note::
 
    Solo el proveedor Ollama dispone de un mecanismo de reserva (fallback) que, cuando no existe una configuración específica por tipo de prompt, recurre a ``rag.llm.ollama.default.{parámetro}``
-   (excepto para ``context.max.chars``). Los proveedores OpenAI, Gemini y Bedrock no disponen de este mecanismo de reserva; cuando no hay configuración específica por tipo de prompt,
+   (excepto para ``context.max.chars``). Los proveedores OpenAI, Gemini, Bedrock y Claude no disponen de este mecanismo de reserva; cuando no hay configuración específica por tipo de prompt,
    se utiliza el valor predeterminado incorporado en el plugin.
 
 Siguientes pasos
@@ -468,6 +488,7 @@ Siguientes pasos
 - :doc:`llm-openai` - Configuración detallada de OpenAI
 - :doc:`llm-gemini` - Configuración detallada de Google Gemini
 - :doc:`llm-bedrock` - Configuración detallada de Amazon Bedrock
+- :doc:`llm-claude` - Configuración detallada de Anthropic Claude
 - :doc:`rag-chat` - Configuración detallada de la funcionalidad de modo de búsqueda IA
 - :doc:`rank-fusion` - Configuración de Rank Fusion (fusión de resultados de búsqueda híbrida)
 - :doc:`../user/chat-search` - Cómo usar el modo de búsqueda IA

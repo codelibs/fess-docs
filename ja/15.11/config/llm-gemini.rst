@@ -5,7 +5,7 @@ Google Geminiの設定（AI検索 / RAG）
 概要
 ====
 
-このページでは、|Fess| がGoogle Geminiを **AI検索モード（RAG: Retrieval-Augmented Generation）** で利用できるように ``fess-llm-gemini`` プラグインを設定する方法を説明します。AI検索モードは、自然言語の質問に対して社内の検索インデックスから引用元付きで回答します。|Fess| はGoogle AI API（Generative Language API）を呼び出し、Geminiモデルでクロール済みドキュメントに対するRAGを実行します。
+このページでは、|Fess| がGoogle Geminiを **AI検索モード（RAG: Retrieval-Augmented Generation）** で利用できるように ``fess-llm-gemini`` プラグインを設定する方法を説明します。AI検索モードは、自然言語の質問に対して社内の検索インデックスから引用元付きで回答します。|Fess| はGoogle AI API（Generative Language API）を呼び出し、Geminiモデルでクロール済みドキュメントに対するRAGを実行します。ADC 認証を使う場合は、代わりに Vertex AI を呼び出します（ :ref:`gemini-vertex-adc` ）。
 
 Google Geminiは、Google社が提供する最先端の大規模言語モデル（LLM）です。
 |Fess| ではGoogle AI API（Generative Language API）を使用してGeminiモデルによるAI検索モード機能を実現できます。
@@ -42,6 +42,8 @@ Geminiを使用する前に、以下を準備してください。
 1. **Googleアカウント**: Googleアカウントが必要
 2. **Google AI Studioアクセス**: `https://aistudio.google.com/ <https://aistudio.google.com/>`__ にアクセス
 3. **APIキー**: Google AI StudioでAPIキーを生成
+
+API キーを使わず、ADC で認証して Vertex AI を利用することもできます（ :ref:`gemini-vertex-adc` ）。
 
 APIキーの取得
 -------------
@@ -168,8 +170,23 @@ Geminiクライアントで使用可能なすべての設定項目です。 ``ra
      - 使用するモデル名
      - ``gemini-3.5-flash-lite``
    * - ``rag.llm.gemini.api.url``
-     - APIのベースURL
+     - APIのベースURL（ ``auth.type=api_key`` の場合）
      - ``https://generativelanguage.googleapis.com/v1beta``
+   * - ``rag.llm.gemini.auth.type``
+     - 認証方式。 ``api_key`` （Gemini API）または ``adc`` （Vertex AI）
+     - ``api_key``
+   * - ``rag.llm.gemini.vertex.project``
+     - ``adc`` の場合の Google Cloud プロジェクト
+     - ``""``
+   * - ``rag.llm.gemini.vertex.location``
+     - ``adc`` の場合の Vertex AI のロケーション
+     - ``global``
+   * - ``rag.llm.gemini.vertex.api.url``
+     - ``adc`` の場合のベースURL（APIバージョンを含む）。空の場合はロケーションから決まります
+     - ``""``
+   * - ``rag.llm.gemini.adc.credentials.file``
+     - ``adc`` の場合の認証情報ファイルのパス
+     - ``""``
    * - ``rag.llm.gemini.timeout``
      - リクエストのタイムアウト時間（ミリ秒）
      - ``60000``
@@ -215,6 +232,8 @@ Geminiクライアントで使用可能なすべての設定項目です。 ``ra
 
 認証方式
 ========
+
+認証方式は ``rag.llm.gemini.auth.type`` で選びます。 ``api_key`` （デフォルト）は API キーで Gemini API を呼び出し、 ``adc`` は Application Default Credentials で Vertex AI を呼び出します（ :ref:`gemini-vertex-adc` ）。それ以外の値は警告を出力し、 ``api_key`` として扱います。
 
 APIキーは ``x-goog-api-key`` HTTPリクエストヘッダで送信されます（Googleの推奨方式）。
 従来のように ``?key=...`` クエリパラメータでURLに付与することはなくなったため、APIキーがアクセスログに残ることはありません。
@@ -495,15 +514,59 @@ Docker環境では ``FESS_JAVA_OPTS`` に以下のように指定します::
    この設定はクローラーなど |Fess| 全体のHTTPアクセスにも影響します。
    従来のJavaシステムプロパティ（ ``-Dhttps.proxyHost`` 等）はGeminiクライアントからは参照されません。
 
-Vertex AI経由の使用
-===================
+.. _gemini-vertex-adc:
 
-Google Cloud Platformを使用している場合、Vertex AI経由でGeminiを使用することもできます。
-Vertex AIを使用する場合は、APIエンドポイントと認証方法が異なります。
+ADC認証でのVertex AIの使用
+==========================
+
+組織のポリシーで API キーを作成できない場合などは、 ``rag.llm.gemini.auth.type=adc`` を設定すると、Application Default Credentials（ADC）で認証して Vertex AI の Gemini を呼び出せます。プロンプト、思考の設定、ストリーミングは API キーの場合と同じです。
 
 .. note::
-   現在の |Fess| はGoogle AI API（generativelanguage.googleapis.com）を使用しています。
-   Vertex AI経由での使用が必要な場合は、カスタム実装が必要になる場合があります。
+   この機能は Google のドキュメントに沿って実装されていますが、実際の Google Cloud に対しては動作を確認していません。
+
+``system.properties``:
+
+::
+
+    rag.llm.name=gemini
+
+``app/WEB-INF/classes/fess_config.properties``:
+
+::
+
+    rag.chat.enabled=true
+    rag.llm.gemini.auth.type=adc
+    rag.llm.gemini.vertex.project=my-project
+    rag.llm.gemini.vertex.location=global
+    rag.llm.gemini.model=gemini-3.5-flash-lite
+
+認証情報
+--------
+
+認証情報は次の順に参照し、最初に見つかったものを使います。
+
+1. ``rag.llm.gemini.adc.credentials.file`` のファイル
+2. 環境変数 ``GOOGLE_APPLICATION_CREDENTIALS`` のファイル
+3. ``gcloud auth application-default login`` が作成するファイル（ |Fess| を実行する OS ユーザーのもの）
+4. メタデータサーバー（Compute Engine、GKE、Cloud Run に割り当てたサービスアカウント）
+
+対応するファイルは ``service_account`` と ``authorized_user`` です。 ``external_account`` （Workload Identity 連携）と ``impersonated_service_account`` には対応していません。指定したファイルがない、または使えない場合は、次の候補に進まずエラーになります。Docker では、ファイルを読み取り専用でマウントし、コンテナ内のパスを ``GOOGLE_APPLICATION_CREDENTIALS`` に指定します。
+
+プロジェクトは、 ``rag.llm.gemini.vertex.project`` 、環境変数 ``GOOGLE_CLOUD_PROJECT`` 、認証情報のプロジェクトの順に決まります。ロケーションは、 ``rag.llm.gemini.vertex.location`` 、環境変数 ``GOOGLE_CLOUD_LOCATION`` の順に参照し、どちらもなければ ``global`` です。
+
+Google Cloud側の準備
+--------------------
+
+- 対象のプロジェクトで Vertex AI API（ ``aiplatform.googleapis.com`` ）を有効にします
+- 認証に使うアカウントに、Vertex AI ユーザー（ ``roles/aiplatform.user`` ）ロールを付与します
+- 認証情報ファイルに ``quota_project_id`` がある場合は、そのプロジェクトの ``serviceusage.services.use`` 権限も必要です
+
+動作
+----
+
+- エンドポイントのホストは、ロケーションが ``global`` なら ``aiplatform.googleapis.com`` 、 ``us`` と ``eu`` なら ``aiplatform.<location>.rep.googleapis.com`` 、それ以外は ``<location>-aiplatform.googleapis.com`` です。使うモデルがそのロケーションで提供されていることを確認してください
+- 可用性チェックは Vertex AI やトークンの発行元を呼び出さず、認証情報の取得元、プロジェクト、ロケーションがそろっているかを確認します（認証情報ファイルがない場合はメタデータサーバーに問い合わせます）。認証情報の誤りや権限の不足は、最初のリクエストで ``auth_error`` になります
+- コンテンツチャンクの埋め込みは ``auth.type`` の対象外で、API キーが必要です
 
 モデルの選択ガイド
 ==================
@@ -620,6 +683,7 @@ Google AI APIには無料枠がありますが、以下の制限があります:
 2. APIキーがGoogle AI Studio上で有効か確認
 3. APIキーに必要な権限があるか確認
 4. APIがプロジェクトで有効化されているか確認
+5. ``auth.type=adc`` の場合は、認証情報、IAM ロール、 ``vertex.project`` を確認（ログに ``[LLM:GEMINI] Could not obtain a Google access token.`` が出力されます）
 
 レート制限エラー
 ----------------

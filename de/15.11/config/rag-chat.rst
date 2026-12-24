@@ -71,7 +71,7 @@ Wählen Sie den gewünschten LLM-Anbieter in der Einstellungsmaske unter Verwalt
 
 ::
 
-    # LLM-Anbieter auswählen (ollama, openai, gemini, bedrock)
+    # LLM-Anbieter auswählen (ollama, openai, gemini, bedrock, claude)
     rag.llm.name=ollama
 
 Detaillierte Einstellungen für LLM-Anbieter finden Sie unter:
@@ -80,6 +80,7 @@ Detaillierte Einstellungen für LLM-Anbieter finden Sie unter:
 - :doc:`llm-openai` - OpenAI-Konfiguration
 - :doc:`llm-gemini` - Google Gemini-Konfiguration
 - :doc:`llm-bedrock` - Amazon Bedrock-Konfiguration
+- :doc:`llm-claude` - Anthropic Claude-Konfiguration
 
 Konfigurationspfad-Schnellreferenz
 ==================================
@@ -135,6 +136,14 @@ in OpenSearch persistiert). Die Konfigurationspfade unterscheiden sich, daher ni
    * - ``rag.llm.bedrock.model``
      - FessConfig
      - ``-Dfess.config.rag.llm.bedrock.model=...``
+     - Nein
+   * - ``rag.llm.claude.api.key``
+     - FessConfig
+     - ``-Dfess.config.rag.llm.claude.api.key=...``
+     - Nein
+   * - ``rag.llm.claude.model``
+     - FessConfig
+     - ``-Dfess.config.rag.llm.claude.model=...``
      - Nein
 
 .. note::
@@ -215,6 +224,7 @@ Detaillierte Informationen finden Sie in der Dokumentation des jeweiligen Anbiet
 - :doc:`llm-openai` - Generierungsparameter-Einstellungen für OpenAI
 - :doc:`llm-gemini` - Generierungsparameter-Einstellungen für Google Gemini
 - :doc:`llm-bedrock` - Generierungsparameter-Einstellungen für Amazon Bedrock
+- :doc:`llm-claude` - Generierungsparameter-Einstellungen für Anthropic Claude
 
 Kontexteinstellungen
 =====================
@@ -248,7 +258,7 @@ Folgende Einstellungen werden pro Anbieter in ``fess_config.properties`` vorgeno
 - ``rag.llm.{provider}.{promptType}.context.max.chars`` - Maximale Zeichenzahl des Kontexts
 - ``rag.llm.{provider}.chat.evaluation.max.relevant.docs`` - Maximale Anzahl relevanter Dokumente in der Bewertungsphase
 
-Für ``{provider}`` wird der Anbietername wie ``ollama``, ``openai``, ``gemini`` oder ``bedrock`` eingesetzt.
+Für ``{provider}`` wird der Anbietername wie ``ollama``, ``openai``, ``gemini``, ``bedrock`` oder ``claude`` eingesetzt.
 Für ``{promptType}`` wird der Prompttyp wie ``intent``, ``evaluation``, ``answer``, ``summary``, ``faq``, ``queryregeneration``,
 ``unclear``, ``noresults``, ``docnotfound``, ``direct`` eingesetzt.
 Die unterstützten Prompttypen sind in der jeweiligen ``*LlmClient``-Implementierung jedes Plugins definiert.
@@ -291,6 +301,7 @@ Detaillierte Informationen finden Sie in der Dokumentation des jeweiligen Anbiet
 - :doc:`llm-openai` - OpenAI-Prompt-Einstellungen
 - :doc:`llm-gemini` - Google Gemini-Prompt-Einstellungen
 - :doc:`llm-bedrock` - Amazon Bedrock-Prompt-Einstellungen
+- :doc:`llm-claude` - Anthropic Claude-Prompt-Einstellungen
 
 Sitzungsverwaltung
 ==================
@@ -321,6 +332,8 @@ Sitzungsverhalten
 - In der Sitzung wird der Gesprächsverlauf gespeichert, um kontextbezogene Dialoge zu ermöglichen
 - Nach Ablauf der Timeout-Zeit wird die Sitzung automatisch gelöscht
 - Wenn der Gesprächsverlauf die maximale Nachrichtenanzahl überschreitet, werden ältere Nachrichten gelöscht
+- Sitzungen (der Gesprächsverlauf) werden im Arbeitsspeicher des jeweiligen |Fess|-Knotens gehalten. Bei einem Neustart von |Fess| gehen sie verloren; ein Chat mit einer früheren ``session_id`` beginnt dann eine neue Sitzung
+- Die Knoten teilen sich die Chat-Sitzungen nicht (``FESS_SESSION_STORE=opensearch`` erfasst sie nicht). Richten Sie bei mehreren Knoten Sticky Sessions im Load Balancer ein
 
 Gleichzeitigkeitssteuerung
 ===========================
@@ -344,6 +357,27 @@ Die Anzahl gleichzeitiger LLM-Anfragen wird pro Anbieter in ``fess_config.proper
 - In Hochlastumgebungen wird ein niedrigerer Wert empfohlen
 - Bei Erreichen der maximalen gleichzeitigen Anfragen werden weitere Anfragen in die Warteschlange gestellt und der Reihe nach verarbeitet
 - Wenn das Warten auf ein Permit die ``concurrency.wait.timeout``-Grenze überschreitet, schlägt die Anfrage mit einem Timeout-Fehler fehl
+
+Limits je Aufrufer
+------------------
+
+Die obigen Einstellungen begrenzen die Anfragen an das LLM. Die Chat API begrenzt zusätzlich jeden Aufrufer (angemeldete Benutzer je Benutzer, Gäste je Client-IP). Setzen Sie Folgendes in ``system.properties``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 45 40 15
+
+   * - Eigenschaft
+     - Beschreibung
+     - Standard
+   * - ``api.chat.rate.limit.per.user.per.minute``
+     - Maximale Anzahl Anfragen pro Minute. ``0`` oder kleiner deaktiviert das Limit
+     - ``30``
+   * - ``api.chat.max.concurrent.requests.per.user``
+     - Maximale Anzahl gleichzeitig laufender Anfragen. ``0`` oder kleiner deaktiviert das Limit
+     - ``3``
+
+Details finden Sie unter :doc:`../api/api-chat`.
 
 Gesprächsverlaufsmodus
 ======================
@@ -659,7 +693,7 @@ Der Prompt der KI-Zusammenfassung ist fest in |Fess| eingebaut. Er wird nicht au
 - ``rag.llm.{provider}.searchsummary.thinking.budget``
 - die anbieterspezifischen Schlüssel des Prompt-Typs ``searchsummary``, etwa ``rag.llm.ollama.searchsummary.thinking.level``, ``rag.llm.openai.searchsummary.reasoning.effort`` und ``rag.llm.bedrock.searchsummary.additional.model.request.fields``
 
-``{provider}`` wird durch den Anbieternamen ersetzt. Werte und Standardwerte finden Sie auf den Seiten der einzelnen Anbieter (:doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`). Die LLM-Plugins für 15.11 geben ``searchsummary`` für die Generierungsparameter (etwa temperature und max.tokens) dieselben eingebauten Standardwerte wie ``summary``. ``rag.llm.{provider}.searchsummary.context.max.chars`` wird von der KI-Zusammenfassung nicht verwendet; es gilt ``rag.summary.context.max.chars``. Das Limit gleichzeitiger Anfragen des Anbieters (``rag.llm.{provider}.max.concurrent.requests``) teilt sie sich mit dem Chat.
+``{provider}`` wird durch den Anbieternamen ersetzt. Werte und Standardwerte finden Sie auf den Seiten der einzelnen Anbieter (:doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`, :doc:`llm-claude`). Die LLM-Plugins für 15.11 geben ``searchsummary`` für die Generierungsparameter (etwa temperature und max.tokens) dieselben eingebauten Standardwerte wie ``summary``. ``rag.llm.{provider}.searchsummary.context.max.chars`` wird von der KI-Zusammenfassung nicht verwendet; es gilt ``rag.summary.context.max.chars``. Das Limit gleichzeitiger Anfragen des Anbieters (``rag.llm.{provider}.max.concurrent.requests``) teilt sie sich mit dem Chat.
 
 Hinweise
 --------
@@ -687,7 +721,7 @@ und der Aufruf von ``/chat`` leitet zur Startseite zurück.
 
 2. Ist das passende ``fess-llm-*``-Plugin installiert?
 
-   - Docker: ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` (oder ``fess-llm-openai`` / ``fess-llm-ollama`` / ``fess-llm-bedrock``) gesetzt?
+   - Docker: ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` (oder ``fess-llm-openai`` / ``fess-llm-ollama`` / ``fess-llm-bedrock`` / ``fess-llm-claude``) gesetzt?
    - Paketinstallation: JAR liegt in ``app/WEB-INF/plugin/``?
    - Startprotokoll enthält ``Installing fess-llm-XXX-15.11.0.jar``?
 
@@ -706,12 +740,13 @@ und der Aufruf von ``/chat`` leitet zur Startseite zurück.
 5. Ist der anbieterspezifische API-Schlüssel konfiguriert?
 
    - Wenn ``rag.llm.gemini.api.key`` / ``rag.llm.openai.api.key`` leer ist, liefert ``checkAvailabilityNow`` ``false`` und der KI-Suchmodus ist deaktiviert
+   - Wird Gemini mit ``rag.llm.gemini.auth.type=adc`` verwendet, ist kein API-Schlüssel erforderlich (siehe :ref:`gemini-vertex-adc`)
    - Mit DEBUG auf ``org.codelibs.fess.llm.gemini`` in ``log4j2.xml`` erscheinen Meldungen wie ``[LLM:GEMINI] Gemini is not available. apiKey is blank``
    - Bei ``bedrock`` muss entweder ``rag.llm.bedrock.api.key`` gesetzt sein, oder es müssen AWS-Zugangsdaten verfügbar sein; mit DEBUG auf ``org.codelibs.fess.llm.bedrock`` sehen Sie, warum die Zugangsdaten nicht aufgelöst werden konnten
 
 6. Ist eine Netzwerkverbindung zum LLM-Anbieter möglich?
 
-   - Bei Cloud-APIs (Gemini / OpenAI / Bedrock) muss der Container Internetzugriff haben
+   - Bei Cloud-APIs (Gemini / OpenAI / Bedrock / Claude) muss der Container Internetzugriff haben
    - Bei Proxy-Nutzung konfigurieren Sie ``http.proxy.host`` / ``http.proxy.port`` (bei Bedarf ``http.proxy.username`` / ``http.proxy.password``) in ``fess_config.properties``. In Docker-Umgebungen fügen Sie ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` zu ``FESS_JAVA_OPTS`` hinzu (seit |Fess| 15.6.1 verwenden die LLM-Clients die gemeinsame Proxy-Konfiguration von |Fess|)
 
 .. note::
@@ -777,7 +812,7 @@ Auf INFO-Ebene werden Protokolle zum Chat-Abschluss (Dauer, Quellenanzahl) ausge
 Suchprotokoll und Zugriffstyp
 ------------------------------
 
-Suchen über den KI-Suchmodus werden mit dem LLM-Anbieternamen (z.B. ``ollama``, ``openai``, ``gemini``, ``bedrock``) als Zugriffstyp im Suchprotokoll aufgezeichnet. Dies ermöglicht die Unterscheidung von KI-Suchmodus-Suchen und regulären Web- oder API-Suchen in der Analyse.
+Suchen über den KI-Suchmodus werden mit dem LLM-Anbieternamen (z.B. ``ollama``, ``openai``, ``gemini``, ``bedrock``, ``claude``) als Zugriffstyp im Suchprotokoll aufgezeichnet. Dies ermöglicht die Unterscheidung von KI-Suchmodus-Suchen und regulären Web- oder API-Suchen in der Analyse.
 
 Weiterführende Informationen
 ============================
@@ -787,6 +822,7 @@ Weiterführende Informationen
 - :doc:`llm-openai` - OpenAI-Konfiguration
 - :doc:`llm-gemini` - Google Gemini-Konfiguration
 - :doc:`llm-bedrock` - Amazon Bedrock-Konfiguration
+- :doc:`llm-claude` - Anthropic Claude-Konfiguration
 - :doc:`../api/api-chat` - Chat-API-Referenz
 - :doc:`../api/api-summary` - Referenz der KI-Zusammenfassungs-API
 - :doc:`../user/chat-search` - Chat-Such-Anleitung für Endbenutzer

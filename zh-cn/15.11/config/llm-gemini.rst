@@ -5,7 +5,7 @@ Google Gemini配置（AI搜索 / RAG）
 概述
 ====
 
-本页说明如何配置 ``fess-llm-gemini`` 插件，以便 |Fess| 使用 Google Gemini 实现其\ **AI搜索模式（RAG：Retrieval-Augmented Generation）** —— 基于引用来源，直接从您的企业搜索索引回答自然语言问题。|Fess| 会调用 Google AI API（Generative Language API），使用 Gemini 模型对已爬取的文档执行 RAG。
+本页说明如何配置 ``fess-llm-gemini`` 插件，以便 |Fess| 使用 Google Gemini 实现其\ **AI搜索模式（RAG：Retrieval-Augmented Generation）** —— 基于引用来源，直接从您的企业搜索索引回答自然语言问题。|Fess| 会调用 Google AI API（Generative Language API），使用 Gemini 模型对已爬取的文档执行 RAG。使用 ADC 认证时，则改为调用 Vertex AI（ :ref:`gemini-vertex-adc` ）。
 
 Google Gemini是Google公司提供的最先进的大型语言模型（LLM）。
 |Fess| 可以使用Google AI API（Generative Language API）通过Gemini模型实现AI搜索模式功能。
@@ -42,6 +42,8 @@ Gemini可用的主要模型：
 1. **Google账户**：需要Google账户
 2. **Google AI Studio访问**：访问 `https://aistudio.google.com/ <https://aistudio.google.com/>`__
 3. **API密钥**：在Google AI Studio生成API密钥
+
+也可以不使用 API 密钥，而通过 ADC 认证来使用 Vertex AI（ :ref:`gemini-vertex-adc` ）。
 
 获取API密钥
 -----------
@@ -168,8 +170,23 @@ Gemini客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
      - 使用的模型名称
      - ``gemini-3.5-flash-lite``
    * - ``rag.llm.gemini.api.url``
-     - API的基础URL
+     - API的基础URL（ ``auth.type=api_key`` 时）
      - ``https://generativelanguage.googleapis.com/v1beta``
+   * - ``rag.llm.gemini.auth.type``
+     - 认证方式： ``api_key`` （Gemini API）或 ``adc`` （Vertex AI）
+     - ``api_key``
+   * - ``rag.llm.gemini.vertex.project``
+     - ``adc`` 时使用的 Google Cloud 项目
+     - ``""``
+   * - ``rag.llm.gemini.vertex.location``
+     - ``adc`` 时使用的 Vertex AI 区域
+     - ``global``
+   * - ``rag.llm.gemini.vertex.api.url``
+     - ``adc`` 时的基础 URL（包含 API 版本）。为空时根据区域决定
+     - ``""``
+   * - ``rag.llm.gemini.adc.credentials.file``
+     - ``adc`` 时的凭据文件路径
+     - ``""``
    * - ``rag.llm.gemini.timeout``
      - 请求超时时间（毫秒）
      - ``60000``
@@ -215,6 +232,8 @@ Gemini客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
 
 认证方式
 ========
+
+认证方式由 ``rag.llm.gemini.auth.type`` 选择。 ``api_key`` （默认）使用 API 密钥调用 Gemini API， ``adc`` 使用 Application Default Credentials 调用 Vertex AI（ :ref:`gemini-vertex-adc` ）。其他值会输出警告，并按 ``api_key`` 处理。
 
 API密钥通过 ``x-goog-api-key`` HTTP请求头发送（Google推荐方式）。
 不再像以往那样以 ``?key=...`` 查询参数附加到URL，因此API密钥不会残留在访问日志中。
@@ -496,15 +515,59 @@ Gemini客户端会共享 |Fess| 整体的HTTP代理配置。请在 ``fess_config
    此配置同样会影响爬虫等 |Fess| 整体的HTTP访问。
    传统的Java系统属性（ ``-Dhttps.proxyHost`` 等）不会被Gemini客户端引用。
 
-通过Vertex AI使用
-=================
+.. _gemini-vertex-adc:
 
-如果使用Google Cloud Platform，也可以通过Vertex AI使用Gemini。
-使用Vertex AI时，API端点和认证方法不同。
+使用ADC认证访问Vertex AI
+========================
+
+例如当组织策略不允许使用 API 密钥时，设置 ``rag.llm.gemini.auth.type=adc`` ，即可通过 Application Default Credentials（ADC）认证并调用 Vertex AI 上的 Gemini。提示词、思考设置和流式处理与使用 API 密钥时相同。
 
 .. note::
-   当前 |Fess| 使用Google AI API（generativelanguage.googleapis.com）。
-   如需通过Vertex AI使用，可能需要自定义实现。
+   此功能按照 Google 的文档实现，但尚未在实际的 Google Cloud 服务上验证。
+
+``system.properties``:
+
+::
+
+    rag.llm.name=gemini
+
+``app/WEB-INF/classes/fess_config.properties``:
+
+::
+
+    rag.chat.enabled=true
+    rag.llm.gemini.auth.type=adc
+    rag.llm.gemini.vertex.project=my-project
+    rag.llm.gemini.vertex.location=global
+    rag.llm.gemini.model=gemini-3.5-flash-lite
+
+凭据
+----
+
+按以下顺序查找凭据，使用最先找到的一个。
+
+1. ``rag.llm.gemini.adc.credentials.file`` 指定的文件
+2. 环境变量 ``GOOGLE_APPLICATION_CREDENTIALS`` 指定的文件
+3. ``gcloud auth application-default login`` 生成的文件（运行 |Fess| 的操作系统用户的文件）
+4. 元数据服务器（Compute Engine、GKE、Cloud Run 上绑定的服务账号）
+
+支持 ``service_account`` 和 ``authorized_user`` 类型的文件，不支持 ``external_account`` （Workload Identity Federation）和 ``impersonated_service_account`` 。指定的文件不存在或无法使用时直接报错，不会尝试下一个来源。使用 Docker 时，请以只读方式挂载该文件，并将 ``GOOGLE_APPLICATION_CREDENTIALS`` 设置为其在容器内的路径。
+
+项目依次取自 ``rag.llm.gemini.vertex.project`` 、环境变量 ``GOOGLE_CLOUD_PROJECT`` 、凭据中的项目。区域依次取自 ``rag.llm.gemini.vertex.location`` 、环境变量 ``GOOGLE_CLOUD_LOCATION`` ，两者都未设置时为 ``global`` 。
+
+Google Cloud端的准备
+--------------------
+
+- 在项目中启用 Vertex AI API（ ``aiplatform.googleapis.com`` ）
+- 为用于认证的账号授予 Vertex AI User 角色（ ``roles/aiplatform.user`` ）
+- 如果凭据文件中包含 ``quota_project_id`` ，该账号还需要对该项目拥有 ``serviceusage.services.use`` 权限
+
+行为
+----
+
+- 端点主机名：区域为 ``global`` 时是 ``aiplatform.googleapis.com`` ， ``us`` 和 ``eu`` 时是 ``aiplatform.<location>.rep.googleapis.com`` ，其他区域是 ``<location>-aiplatform.googleapis.com`` 。请确认所用模型在该区域可用
+- 可用性检查不会调用 Vertex AI 或令牌端点，只确认凭据来源、项目和区域是否齐备（没有凭据文件时会查询元数据服务器）。凭据错误或权限不足会在第一次请求时表现为 ``auth_error``
+- 内容分块的嵌入不受 ``auth.type`` 控制，仍需要 API 密钥
 
 模型选择指南
 ============
@@ -621,6 +684,7 @@ Google AI API有免费额度，但有以下限制：
 2. 确认API密钥在Google AI Studio上有效
 3. 确认API密钥具有所需权限
 4. 确认API在项目中已启用
+5. 使用 ``auth.type=adc`` 时，请确认凭据、IAM 角色和 ``vertex.project`` （日志中会输出 ``[LLM:GEMINI] Could not obtain a Google access token.`` ）
 
 速率限制错误
 ------------
