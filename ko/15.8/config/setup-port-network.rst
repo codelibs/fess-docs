@@ -161,7 +161,7 @@ Linux 환경에서는 환경 변수 ``FESS_CONTEXT_PATH`` 를 사용할 수도 �
 
 ::
 
-    FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
+    FESS_NON_PROXY_HOSTS="localhost|*.local|192.168.*"
 
 크롤러의 기본 프록시 설정
 ------------------------------
@@ -193,7 +193,7 @@ SSO 인증과 같은 Java 라이브러리가 프록시를 사용해야 하는 �
 
     FESS_PROXY_HOST=proxy.example.com
     FESS_PROXY_PORT=8080
-    FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
+    FESS_NON_PROXY_HOSTS="localhost|*.local|192.168.*"
 
 RPM 패키지의 경우 ``/etc/sysconfig/fess`` 에서 구성합니다. DEB 패키지의 경우 ``/etc/default/fess`` 에서 구성합니다.
 

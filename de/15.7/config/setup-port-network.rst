@@ -156,7 +156,7 @@ Diese Einstellung wird in die Java-Systemeigenschaft ``http.nonProxyHosts`` umge
 
 ::
 
-    FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
+    FESS_NON_PROXY_HOSTS="localhost|*.local|192.168.*"
 
 Standard-Proxy-Konfiguration für den Crawler
 ------------------------------
@@ -191,7 +191,7 @@ Diese Umgebungsvariablen werden in Java-Systemeigenschaften (``http.proxyHost``,
 
     FESS_PROXY_HOST=proxy.example.com
     FESS_PROXY_PORT=8080
-    FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
+    FESS_NON_PROXY_HOSTS="localhost|*.local|192.168.*"
 
 Für RPM-Pakete konfigurieren Sie in ``/etc/sysconfig/fess``. Für DEB-Pakete konfigurieren Sie in ``/etc/default/fess``.
 
