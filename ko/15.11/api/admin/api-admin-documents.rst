@@ -23,6 +23,12 @@ Documents API는 |Fess| 인덱스에 문서를 일괄 등록하기 위한 Admin 
 토큰에는 Admin API에 대한 접근 권한(기본값: ``Radmin-api``)이 부여되어 있어야 합니다.
 이 권한은 설정 키 ``api.admin.access.permissions`` 에서 변경할 수 있습니다.
 
+.. warning::
+
+   이 권한이 있는 토큰은 이 엔드포인트뿐 아니라 모든 Admin API를 호출할 수 있습니다.
+   등록 전용 토큰을 발급하여 유효 기한을 설정하고, 유출되지 않도록 관리하십시오.
+   액세스 토큰 화면의 권한 입력란에는 ``{role}admin-api`` 를 입력합니다( ``Radmin-api`` 로 저장됩니다).
+
 엔드포인트 목록
 ================
 
@@ -96,6 +102,8 @@ Documents API는 |Fess| 인덱스에 문서를 일괄 등록하기 위한 Admin 
 ``index.admin.required.fields`` 에 따릅니다. 기본값은 ``url,title,role,boost`` 이며,
 ``role`` 과 ``boost`` 는 후술하는 바와 같이 자동으로 보완되므로 실질적으로 ``url`` 과 ``title`` 이 필수입니다).
 
+문서 한 건이라도 필수 필드가 없거나 타입이 일치하지 않으면 요청 전체가 거부되며, 어떤 문서도 등록되지 않습니다.
+
 다음 필드는 생략한 경우 자동으로 보완됩니다.
 
 .. list-table::
@@ -113,7 +121,7 @@ Documents API는 |Fess| 인덱스에 문서를 일괄 등록하기 위한 Admin 
    * - ``boost``
      - ``1.0``
    * - ``role``
-     - 검색 게스트 역할(게스트 사용자용으로 설정된 검색 역할)
+     - ``["Rguest", "1guest"]`` (게스트 역할. ``role.search.guest.permissions`` 가 기본값인 경우)
    * - ``last_modified``
      - 현재 시각
    * - ``timestamp``
@@ -128,8 +136,38 @@ Documents API는 |Fess| 인덱스에 문서를 일괄 등록하기 위한 Admin 
 
 .. note::
 
-   ``id`` 는 ``url`` 로부터 결정론적으로 생성되므로, 동일한 ``url`` 의 문서를 다시 등록하면
-   기존 문서가 업데이트됩니다(``items[].result`` 가 ``OK`` 가 됩니다).
+   ``id`` 는 ``url`` , ``role`` , ``virtual_host`` 의 조합에서 생성됩니다. 같은 조합으로 다시 등록하면
+   기존 문서 전체가 교체됩니다( ``items[].result`` 는 ``OK`` ). 생략한 필드는 이어받지 않으며,
+   ``click_count`` 등은 기본값으로 돌아갑니다.
+
+   ``role`` 이나 ``virtual_host`` 를 바꿔 등록하면 다른 문서가 되며, 이전 권한의 문서는 남습니다.
+   권한을 변경하려면 URL을 지정하여 삭제한 뒤(「사용 예」 참조) 다시 등록하십시오.
+
+권한 지정(role)
+~~~~~~~~~~~~~~~
+
+``role`` 의 값은 변환되지 않고 지정한 문자열 그대로 저장됩니다.
+``{user}taro`` 나 ``{role}guest`` 형식으로 지정하면 어떤 검색 사용자와도 일치하지 않습니다.
+다음과 같이 인코딩된 값을 배열로 지정하십시오.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - 값
+     - 의미
+   * - ``1taro``
+     - 사용자 ``taro`` (접두어 ``1`` )
+   * - ``2sales``
+     - 그룹 ``sales`` (접두어 ``2`` )
+   * - ``Radmin``
+     - 역할 ``admin`` (접두어 ``R`` )
+   * - ``D2sales``
+     - 그룹 ``sales`` 거부(거부할 값 앞에 ``D`` 를 추가)
+
+이름은 대소문자까지 완전히 일치해야 합니다.
+거부 값은 허용 값과 함께 지정하십시오. 거부 값만 있는 문서는 검색 결과에 표시되지 않습니다.
+``role`` 을 생략하면 게스트 역할이 설정되어, 로그인하지 않은 사용자의 검색에도 표시됩니다.
 
 보충 설명
 ~~~~~~~~~
@@ -141,6 +179,9 @@ Documents API는 |Fess| 인덱스에 문서를 일괄 등록하기 위한 Admin 
 - 각 필드의 값은 필드 타입 설정(``index.admin.array.fields``,
   ``index.admin.date.fields``, ``index.admin.long.fields`` 등)에 따라 검증됩니다.
   타입이 일치하지 않으면 오류(``status`` = ``1``)가 발생합니다.
+- |Fess| 의 ingest 플러그인은 적용되지 않습니다( ``config_id`` 에 의한 수집 파이프라인은 검색 엔진의 기능으로, ingest 플러그인과는 별개입니다).
+- 라벨 설정의 대상 URL에 따른 ``label`` 은 부여되지 않습니다. 필요한 경우 ``label`` 에 라벨 값을 배열로 지정하십시오.
+  또한 「Label Updater」 작업을 실행하면 ``label`` 은 URL에 따른 값으로 덮어써집니다.
 
 응답
 ----
@@ -227,17 +268,36 @@ Documents API는 |Fess| 인덱스에 문서를 일괄 등록하기 위한 Admin 
 .. code-block:: bash
 
     curl -X PUT "http://localhost:8080/api/admin/documents/bulk" \
-         -H "Authorization: Bearer YOUR_TOKEN" \
+         -H "Authorization: Bearer ${FESS_TOKEN}" \
          -H "Content-Type: application/json" \
          -d '{
            "documents": [
              {
                "url": "https://example.com/page1",
                "title": "샘플 페이지 1",
-               "content": "페이지 1의 본문 텍스트입니다."
+               "content": "페이지 1의 본문 텍스트입니다.",
+               "role": ["Rguest"]
              }
            ]
          }'
+
+URL을 지정한 문서 삭제
+----------------------
+
+삭제에는 :doc:`api-admin-searchlist` 의 ``DELETE /api/admin/searchlist/query`` 를 사용합니다.
+``q`` 는 URL의 쿼리 문자열이 아니라 JSON 요청 본문으로 지정합니다.
+``url:"..."`` 처럼 URL을 큰따옴표로 감싸면 URL이 완전히 일치하는 문서가 대상이 됩니다.
+
+.. code-block:: bash
+
+    curl -X DELETE "http://localhost:8080/api/admin/searchlist/query" \
+         -H "Authorization: Bearer ${FESS_TOKEN}" \
+         -H "Content-Type: application/json" \
+         -d '{"q": "url:\"https://example.com/page1\""}'
+
+``role`` 이나 ``virtual_host`` 가 다른 문서와, 크롤링으로 등록된 같은 URL의 문서도 삭제됩니다.
+삭제 건수는 응답의 ``count`` 로 반환됩니다(해당 문서가 없어도 ``status`` 는 ``0`` 입니다).
+일괄 등록의 ``items[].id`` 는 ``doc_id`` 가 아니므로 ``DELETE /api/admin/searchlist/doc/{id}`` 에는 지정할 수 없습니다.
 
 참고 정보
 =========

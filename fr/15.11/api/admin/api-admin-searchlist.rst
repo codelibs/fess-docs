@@ -282,7 +282,7 @@ Corps de la requête
         "url": "https://example.com/page1",
         "title": "Page d'exemple 1",
         "content": "Voici le texte du corps de la page.",
-        "role": ["{role}guest"],
+        "role": ["Rguest"],
         "boost": 1.0
       }
     }
@@ -375,7 +375,7 @@ Corps de la requête
         "url": "https://example.com/page1",
         "title": "Titre mis à jour",
         "content": "Voici le texte du corps mis à jour.",
-        "role": ["{role}guest"],
+        "role": ["Rguest"],
         "boost": 1.0
       }
     }
@@ -544,7 +544,7 @@ Recherche de documents
 .. code-block:: bash
 
     curl -X GET "http://localhost:8080/api/admin/searchlist/docs" \
-         -H "Authorization: Bearer YOUR_TOKEN" \
+         -H "Authorization: Bearer ${FESS_TOKEN}" \
          -H "Content-Type: application/json" \
          -d '{"q": "Fess", "size": 20}'
 
@@ -554,7 +554,7 @@ Obtention d'un document
 .. code-block:: bash
 
     curl -X GET "http://localhost:8080/api/admin/searchlist/doc/abcdef0123456789" \
-         -H "Authorization: Bearer YOUR_TOKEN"
+         -H "Authorization: Bearer ${FESS_TOKEN}"
 
 Création d'un document
 ----------------------
@@ -562,14 +562,14 @@ Création d'un document
 .. code-block:: bash
 
     curl -X POST "http://localhost:8080/api/admin/searchlist/doc" \
-         -H "Authorization: Bearer YOUR_TOKEN" \
+         -H "Authorization: Bearer ${FESS_TOKEN}" \
          -H "Content-Type: application/json" \
          -d '{
            "doc": {
              "url": "https://example.com/page1",
              "title": "Page d'\''exemple 1",
              "content": "Voici le texte du corps de la page.",
-             "role": ["{role}guest"],
+             "role": ["Rguest"],
              "boost": 1.0
            }
          }'
@@ -580,9 +580,9 @@ Suppression de documents par requête
 .. code-block:: bash
 
     curl -X DELETE "http://localhost:8080/api/admin/searchlist/query" \
-         -H "Authorization: Bearer YOUR_TOKEN" \
+         -H "Authorization: Bearer ${FESS_TOKEN}" \
          -H "Content-Type: application/json" \
-         -d '{"q": "url:example.com"}'
+         -d '{"q": "url:\"https://example.com/page1\""}'
 
 Informations complémentaires
 =============================

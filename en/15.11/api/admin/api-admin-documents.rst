@@ -23,6 +23,12 @@ Calling this API requires authentication using an access token as described in :
 The token must be granted permission to access the Admin API (``Radmin-api`` by default).
 This permission can be changed via the configuration key ``api.admin.access.permissions``.
 
+.. warning::
+
+   A token with this permission can call every Admin API, not only this endpoint.
+   Issue a dedicated token for registration, set an expiration date, and keep it secret.
+   In the permission field of the access token screen, enter ``{role}admin-api`` (it is stored as ``Radmin-api``).
+
 Endpoint List
 =============
 
@@ -97,6 +103,8 @@ At a minimum, ``url`` and ``title`` must be provided (as governed by the require
 ``role`` and ``boost`` are auto-populated as described below, ``url`` and ``title`` are
 effectively required).
 
+If any one document has a missing required field or a type mismatch, the whole request is rejected and no document is registered.
+
 The following fields are automatically populated when omitted:
 
 .. list-table::
@@ -114,7 +122,7 @@ The following fields are automatically populated when omitted:
    * - ``boost``
      - ``1.0``
    * - ``role``
-     - Search guest role (the search role configured for guest users)
+     - ``["Rguest", "1guest"]`` (guest roles, when ``role.search.guest.permissions`` has its default value)
    * - ``last_modified``
      - Current timestamp
    * - ``timestamp``
@@ -128,8 +136,38 @@ The following fields are generated automatically at registration time:
 
 .. note::
 
-   Because ``id`` is deterministically generated from ``url``, registering a document with the
-   same ``url`` again will update the existing document (``items[].result`` will be ``OK``).
+   ``id`` is generated from the combination of ``url``, ``role`` and ``virtual_host``. Registering the same
+   combination again replaces the whole existing document (``items[].result`` is ``OK``). Omitted fields are not
+   carried over, and values such as ``click_count`` return to their defaults.
+
+   Registering with a different ``role`` or ``virtual_host`` creates another document, and the one with the old
+   permissions remains. To change permissions, delete by URL (see Usage Examples) and register again.
+
+Specifying Permissions (role)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``role`` values are not converted. They are stored exactly as given.
+Values in the form ``{user}taro`` or ``{role}guest`` match no search user.
+Specify encoded values such as the following in an array.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Value
+     - Meaning
+   * - ``1taro``
+     - User ``taro`` (prefix ``1``)
+   * - ``2sales``
+     - Group ``sales`` (prefix ``2``)
+   * - ``Radmin``
+     - Role ``admin`` (prefix ``R``)
+   * - ``D2sales``
+     - Deny group ``sales`` (add ``D`` in front of the value to deny)
+
+Names are compared as exact, case-sensitive matches.
+Specify deny values together with allow values. A document with only deny values does not appear in search results.
+If ``role`` is omitted, the guest roles are set, and the document also appears in searches by users who are not logged in.
 
 Notes
 ~~~~~
@@ -140,6 +178,9 @@ Notes
 - Values for each field are validated against the field type settings (``index.admin.array.fields``,
   ``index.admin.date.fields``, ``index.admin.long.fields``, etc.).
   A type mismatch results in an error (``status`` = ``1``).
+- |Fess| ingest plugins are not applied (the ingest pipeline selected by ``config_id`` is a search engine feature, separate from ingest plugins).
+- ``label`` is not assigned from the target URLs of the label settings. If needed, specify label values in ``label`` as an array.
+  Running the "Label Updater" job overwrites ``label`` with the values based on the URL.
 
 Response
 --------
@@ -226,17 +267,36 @@ Bulk Register Documents
 .. code-block:: bash
 
     curl -X PUT "http://localhost:8080/api/admin/documents/bulk" \
-         -H "Authorization: Bearer YOUR_TOKEN" \
+         -H "Authorization: Bearer ${FESS_TOKEN}" \
          -H "Content-Type: application/json" \
          -d '{
            "documents": [
              {
                "url": "https://example.com/page1",
                "title": "Sample Page 1",
-               "content": "This is the body text of page 1."
+               "content": "This is the body text of page 1.",
+               "role": ["Rguest"]
              }
            ]
          }'
+
+Deleting Documents by URL
+-------------------------
+
+To delete, use ``DELETE /api/admin/searchlist/query`` of the :doc:`api-admin-searchlist`.
+Specify ``q`` in a JSON request body, not in the URL query string.
+Enclosing the URL in double quotes, as in ``url:"..."``, selects the documents whose URL matches exactly.
+
+.. code-block:: bash
+
+    curl -X DELETE "http://localhost:8080/api/admin/searchlist/query" \
+         -H "Authorization: Bearer ${FESS_TOKEN}" \
+         -H "Content-Type: application/json" \
+         -d '{"q": "url:\"https://example.com/page1\""}'
+
+Documents with a different ``role`` or ``virtual_host``, and crawled documents with the same URL, are deleted too.
+The number of deleted documents is returned in ``count`` (``status`` is ``0`` even when nothing matched).
+``items[].id`` of the bulk registration is not a ``doc_id``, so it cannot be used with ``DELETE /api/admin/searchlist/doc/{id}``.
 
 Reference
 =========
