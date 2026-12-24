@@ -306,6 +306,7 @@ nom.
    - Couleurs et mise en page : ``assets/styles.css``.
    - Logos : ``assets/logo-head.png`` (en-tête) et ``assets/logo.png``
      (page d'accueil de la recherche).
+   - Icône de l'onglet du navigateur : ``assets/favicon.svg``.
    - Textes, comme le pied de page (``footer.copyright_org``) : les fichiers
      ``i18n/messages.<locale>.json``, un par langue.
    - Structure de la page : ``index.html``.

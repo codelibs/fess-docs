@@ -290,6 +290,7 @@ nor replaced by an upload. Copy it under a new name instead.
    - Colors and layout: ``assets/styles.css``.
    - Logos: ``assets/logo-head.png`` (header) and ``assets/logo.png``
      (search top page).
+   - Browser tab icon: ``assets/favicon.svg``.
    - Texts, such as the footer (``footer.copyright_org``): the
      ``i18n/messages.<locale>.json`` files, one per language.
    - Page structure: ``index.html``.

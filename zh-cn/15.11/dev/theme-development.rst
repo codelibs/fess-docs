@@ -234,6 +234,7 @@
    - 配色和布局：``assets/styles.css``\ 。
    - 徽标：``assets/logo-head.png``\ （页眉）和 ``assets/logo.png``
      （搜索首页）。
+   - 浏览器标签页图标：``assets/favicon.svg``\ 。
    - 页脚（\ ``footer.copyright_org``\ ）等文本：每种语言一个的
      ``i18n/messages.<locale>.json`` 文件。
    - 页面结构：``index.html``\ 。

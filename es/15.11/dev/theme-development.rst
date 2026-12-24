@@ -314,6 +314,7 @@ lugar, cópielo con otro nombre.
    - Colores y diseño: ``assets/styles.css``.
    - Logotipos: ``assets/logo-head.png`` (encabezado) y
      ``assets/logo.png`` (página inicial de búsqueda).
+   - Icono de la pestaña del navegador: ``assets/favicon.svg``.
    - Textos, como el pie de página (``footer.copyright_org``): los
      archivos ``i18n/messages.<locale>.json``, uno por idioma.
    - Estructura de la página: ``index.html``.

@@ -314,6 +314,7 @@ Sie es stattdessen unter einem neuen Namen.
    - Farben und Layout: ``assets/styles.css``.
    - Logos: ``assets/logo-head.png`` (Kopfzeile) und ``assets/logo.png``
      (Startseite der Suche).
+   - Symbol im Browser-Tab: ``assets/favicon.svg``.
    - Texte, etwa die Fußzeile (``footer.copyright_org``): die Dateien
      ``i18n/messages.<locale>.json``, eine pro Sprache.
    - Seitenstruktur: ``index.html``.
