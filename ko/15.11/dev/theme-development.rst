@@ -265,6 +265,7 @@
    - 배색과 레이아웃: ``assets/styles.css``.
    - 로고: ``assets/logo-head.png`` (헤더)와 ``assets/logo.png``
      (검색 첫 페이지).
+   - 브라우저 탭 아이콘: ``assets/favicon.svg``.
    - 푸터(``footer.copyright_org``) 등의 텍스트: 언어별로 하나씩 있는
      ``i18n/messages.<locale>.json`` 파일.
    - 페이지 구조: ``index.html``.

@@ -261,6 +261,7 @@
 
    - 配色・レイアウト: ``assets/styles.css``
    - ロゴ: ``assets/logo-head.png`` (ヘッダー)と ``assets/logo.png`` (検索トップ)
+   - ブラウザーのタブのアイコン: ``assets/favicon.svg``
    - フッター(``footer.copyright_org``)などの文言: 言語ごとの
      ``i18n/messages.<locale>.json``
    - ページの構造: ``index.html``
