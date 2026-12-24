@@ -71,7 +71,7 @@ This rate limit is shared between ``POST /chat`` , ``POST /chat/stream`` and ``D
 
 .. note::
 
-   A logged-in user is counted by user name, and a guest (anonymous caller) by client IP address. IPv6 addresses that share the ``rate.limit.ipv6.prefix.length`` prefix (``64`` by default) are counted together.
+   A logged-in user is counted by user name, and a guest (anonymous caller) by client IP address. IPv6 addresses that share the ``rate.limit.ipv6.prefix.length`` prefix (``64`` by default) are counted together. A call with an access token but no login session is also counted by IP address. Guests behind the same NAT, or behind a reverse proxy that is not listed in ``rate.limit.trusted.proxies``, share one count (see :doc:`../config/rate-limiting`).
 
 Concurrent Request Limit
 ------------------------

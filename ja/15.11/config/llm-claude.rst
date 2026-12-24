@@ -13,8 +13,8 @@ Anthropic Claudeの設定（AI検索 / RAG）
 使用するモデルは ``rag.llm.claude.model`` にモデルIDで指定します。例:
 
 - ``claude-haiku-5-5`` - デフォルト
-- ``claude-sonnet-5-5``
-- ``claude-opus-5-5``
+- ``claude-sonnet-5-6``
+- ``claude-opus-5-6``
 - ``claude-fable-5-2``
 
 .. note::
@@ -186,7 +186,7 @@ Claude連携機能はプラグインとして提供されています。
      - ``disabled`` （デフォルト）
    * - ``claude-sonnet-5-5``
      - ``between_tools`` （思考をオフにします。このモデルのみ指定できます）
-   * - ``claude-opus-5-5`` 、 ``claude-fable-5-2`` など ``disabled`` を受け付けないモデル
+   * - ``claude-sonnet-5-6`` 、 ``claude-opus-5-6`` 、 ``claude-opus-5-5`` 、 ``claude-fable-5-2`` など ``disabled`` を受け付けないモデル
      - ``adaptive`` 、または空（ ``thinking`` を送信しない）
 
 思考が行われる場合は、回答が途中で切れないように ``{promptType}.max.tokens`` （AI要約は ``rag.summary.max.tokens`` も）を大きくしてください。思考の内容はユーザーに表示されません。

@@ -71,7 +71,7 @@ Este límite de velocidad se comparte entre ``POST /chat``, ``POST /chat/stream`
 
 .. note::
 
-   Los usuarios que han iniciado sesión se cuentan por nombre de usuario, y los invitados (llamadas anónimas) por dirección IP del cliente. Las direcciones IPv6 que comparten el prefijo de ``rate.limit.ipv6.prefix.length`` (``64`` de forma predeterminada) se cuentan juntas.
+   Los usuarios que han iniciado sesión se cuentan por nombre de usuario, y los invitados (llamadas anónimas) por dirección IP del cliente. Las direcciones IPv6 que comparten el prefijo de ``rate.limit.ipv6.prefix.length`` (``64`` de forma predeterminada) se cuentan juntas. Una llamada con token de acceso pero sin sesión iniciada también se cuenta por dirección IP. Los invitados que están detrás del mismo NAT, o de un proxy inverso que no figura en ``rate.limit.trusted.proxies``, comparten un mismo recuento (consulte :doc:`../config/rate-limiting`).
 
 Límite de solicitudes simultáneas
 ---------------------------------

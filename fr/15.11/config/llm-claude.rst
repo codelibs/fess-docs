@@ -13,8 +13,8 @@ Modèles pris en charge
 Indiquez l'ID du modèle dans ``rag.llm.claude.model``. Par exemple :
 
 - ``claude-haiku-5-5`` - par défaut
-- ``claude-sonnet-5-5``
-- ``claude-opus-5-5``
+- ``claude-sonnet-5-6``
+- ``claude-opus-5-6``
 - ``claude-fable-5-2``
 
 .. note::
@@ -186,7 +186,7 @@ Les modèles Claude récents réfléchissent par défaut, et les tokens de réfl
      - ``disabled`` (par défaut)
    * - ``claude-sonnet-5-5``
      - ``between_tools`` (désactive la réflexion ; seul ce modèle accepte cette valeur)
-   * - ``claude-opus-5-5``, ``claude-fable-5-2`` et les autres modèles qui n'acceptent pas ``disabled``
+   * - ``claude-sonnet-5-6``, ``claude-opus-5-6``, ``claude-opus-5-5``, ``claude-fable-5-2`` et les autres modèles qui n'acceptent pas ``disabled``
      - ``adaptive``, ou vide (aucun champ ``thinking`` n'est envoyé)
 
 Quand le modèle réfléchit, augmentez ``{promptType}.max.tokens`` (et ``rag.summary.max.tokens`` pour le résumé IA) afin que les réponses ne soient pas tronquées. Le contenu de la réflexion n'est pas montré aux utilisateurs.

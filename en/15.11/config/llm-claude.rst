@@ -13,8 +13,8 @@ Supported Models
 Specify the model ID in ``rag.llm.claude.model``. For example:
 
 - ``claude-haiku-5-5`` - default
-- ``claude-sonnet-5-5``
-- ``claude-opus-5-5``
+- ``claude-sonnet-5-6``
+- ``claude-opus-5-6``
 - ``claude-fable-5-2``
 
 .. note::
@@ -186,7 +186,7 @@ Recent Claude models think by default, and thinking tokens count against the max
      - ``disabled`` (default)
    * - ``claude-sonnet-5-5``
      - ``between_tools`` (turns thinking off; only this model accepts it)
-   * - ``claude-opus-5-5``, ``claude-fable-5-2`` and other models that do not accept ``disabled``
+   * - ``claude-sonnet-5-6``, ``claude-opus-5-6``, ``claude-opus-5-5``, ``claude-fable-5-2`` and other models that do not accept ``disabled``
      - ``adaptive``, or empty (no ``thinking`` field is sent)
 
 When the model thinks, raise ``{promptType}.max.tokens`` (and ``rag.summary.max.tokens`` for AI summary) so that answers are not cut off. Thinking content is not shown to users.

@@ -13,8 +13,8 @@ Modelos compatibles
 Indique el ID del modelo en ``rag.llm.claude.model``. Por ejemplo:
 
 - ``claude-haiku-5-5`` - predeterminado
-- ``claude-sonnet-5-5``
-- ``claude-opus-5-5``
+- ``claude-sonnet-5-6``
+- ``claude-opus-5-6``
 - ``claude-fable-5-2``
 
 .. note::
@@ -186,7 +186,7 @@ Los modelos Claude recientes razonan de forma predeterminada, y los tokens de ra
      - ``disabled`` (predeterminado)
    * - ``claude-sonnet-5-5``
      - ``between_tools`` (desactiva el razonamiento; solo este modelo admite el valor)
-   * - ``claude-opus-5-5``, ``claude-fable-5-2`` y otros modelos que no admiten ``disabled``
+   * - ``claude-sonnet-5-6``, ``claude-opus-5-6``, ``claude-opus-5-5``, ``claude-fable-5-2`` y otros modelos que no admiten ``disabled``
      - ``adaptive``, o vacío (no se envía el campo ``thinking``)
 
 Cuando el modelo razona, aumente ``{promptType}.max.tokens`` (y ``rag.summary.max.tokens`` para el resumen de IA) para que las respuestas no se corten. El contenido del razonamiento no se muestra a los usuarios.

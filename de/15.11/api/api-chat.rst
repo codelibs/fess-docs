@@ -71,7 +71,7 @@ Dieses Rate-Limit wird zwischen ``POST /chat``, ``POST /chat/stream`` und ``DELE
 
 .. note::
 
-   Angemeldete Benutzer werden nach Benutzername gezählt, Gäste (anonyme Aufrufer) nach der Client-IP-Adresse. IPv6-Adressen mit demselben Präfix der Länge ``rate.limit.ipv6.prefix.length`` (Standard ``64``) werden zusammen gezählt.
+   Angemeldete Benutzer werden nach Benutzername gezählt, Gäste (anonyme Aufrufer) nach der Client-IP-Adresse. IPv6-Adressen mit demselben Präfix der Länge ``rate.limit.ipv6.prefix.length`` (Standard ``64``) werden zusammen gezählt. Auch ein Aufruf mit Zugriffstoken, aber ohne Anmeldesitzung, wird nach der IP-Adresse gezählt. Gäste hinter demselben NAT oder hinter einem Reverse-Proxy, der nicht in ``rate.limit.trusted.proxies`` eingetragen ist, teilen sich einen Zähler (siehe :doc:`../config/rate-limiting`).
 
 Limit gleichzeitiger Anfragen
 -----------------------------

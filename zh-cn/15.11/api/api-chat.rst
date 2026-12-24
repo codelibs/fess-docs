@@ -71,7 +71,7 @@ Chat API 的所有端点均为修改状态的请求（\ ``POST`` / ``DELETE``\ �
 
 .. note::
 
-   已登录用户按用户名计数，访客（匿名调用方）按客户端 IP 地址计数。 ``rate.limit.ipv6.prefix.length`` （默认 ``64`` ）前缀相同的 IPv6 地址合并计数。
+   已登录用户按用户名计数，访客（匿名调用方）按客户端 IP 地址计数。 ``rate.limit.ipv6.prefix.length`` （默认 ``64`` ）前缀相同的 IPv6 地址合并计数。没有登录会话、仅携带访问令牌的调用同样按 IP 地址计数。位于同一 NAT 之后，或经由未列入 ``rate.limit.trusted.proxies`` 的反向代理访问的访客，合并为一个计数（ :doc:`../config/rate-limiting` ）。
 
 并发请求数限制
 --------------

@@ -13,8 +13,8 @@ Anthropic Claude配置（AI搜索 / RAG）
 在 ``rag.llm.claude.model`` 中以模型 ID 指定要使用的模型。例如：
 
 - ``claude-haiku-5-5`` - 默认
-- ``claude-sonnet-5-5``
-- ``claude-opus-5-5``
+- ``claude-sonnet-5-6``
+- ``claude-opus-5-6``
 - ``claude-fable-5-2``
 
 .. note::
@@ -186,7 +186,7 @@ Claude 集成功能以插件形式提供。
      - ``disabled`` （默认）
    * - ``claude-sonnet-5-5``
      - ``between_tools`` （关闭思考。仅该模型接受此值）
-   * - ``claude-opus-5-5`` 、 ``claude-fable-5-2`` 等不接受 ``disabled`` 的模型
+   * - ``claude-sonnet-5-6`` 、 ``claude-opus-5-6`` 、 ``claude-opus-5-5`` 、 ``claude-fable-5-2`` 等不接受 ``disabled`` 的模型
      - ``adaptive`` ，或留空（不发送 ``thinking`` ）
 
 当模型进行思考时，请增大 ``{promptType}.max.tokens`` （AI摘要还需增大 ``rag.summary.max.tokens`` ），以免回答被截断。思考内容不会显示给用户。

@@ -71,7 +71,7 @@ Cette limite de débit est partagée entre ``POST /chat``, ``POST /chat/stream``
 
 .. note::
 
-   Un utilisateur connecté est compté par nom d'utilisateur, et un invité (appelant anonyme) par adresse IP du client. Les adresses IPv6 qui partagent le préfixe de ``rate.limit.ipv6.prefix.length`` (``64`` par défaut) sont comptées ensemble.
+   Un utilisateur connecté est compté par nom d'utilisateur, et un invité (appelant anonyme) par adresse IP du client. Les adresses IPv6 qui partagent le préfixe de ``rate.limit.ipv6.prefix.length`` (``64`` par défaut) sont comptées ensemble. Un appel avec un jeton d'accès mais sans session de connexion est lui aussi compté par adresse IP. Les invités situés derrière le même NAT, ou derrière un proxy inverse absent de ``rate.limit.trusted.proxies``, partagent le même compteur (voir :doc:`../config/rate-limiting`).
 
 Limite de requêtes simultanées
 ------------------------------

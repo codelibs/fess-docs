@@ -13,8 +13,8 @@ Anthropic Claude 설정 (AI 검색 / RAG)
 사용할 모델은 ``rag.llm.claude.model`` 에 모델 ID로 지정합니다. 예:
 
 - ``claude-haiku-5-5`` - 기본값
-- ``claude-sonnet-5-5``
-- ``claude-opus-5-5``
+- ``claude-sonnet-5-6``
+- ``claude-opus-5-6``
 - ``claude-fable-5-2``
 
 .. note::
@@ -186,7 +186,7 @@ Claude 연동 기능은 플러그인으로 제공됩니다.
      - ``disabled`` (기본값)
    * - ``claude-sonnet-5-5``
      - ``between_tools`` (사고를 끕니다. 이 모델에서만 지정할 수 있습니다)
-   * - ``claude-opus-5-5`` , ``claude-fable-5-2`` 등 ``disabled`` 를 받지 않는 모델
+   * - ``claude-sonnet-5-6`` , ``claude-opus-5-6`` , ``claude-opus-5-5`` , ``claude-fable-5-2`` 등 ``disabled`` 를 받지 않는 모델
      - ``adaptive`` 또는 빈 값( ``thinking`` 을 전송하지 않음)
 
 사고가 수행되는 경우에는 답변이 중간에 끊기지 않도록 ``{promptType}.max.tokens`` (AI 요약은 ``rag.summary.max.tokens`` 도)를 늘리십시오. 사고 내용은 사용자에게 표시되지 않습니다.

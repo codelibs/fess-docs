@@ -13,8 +13,8 @@ Unterstützte Modelle
 Geben Sie die Modell-ID in ``rag.llm.claude.model`` an. Zum Beispiel:
 
 - ``claude-haiku-5-5`` - Standard
-- ``claude-sonnet-5-5``
-- ``claude-opus-5-5``
+- ``claude-sonnet-5-6``
+- ``claude-opus-5-6``
 - ``claude-fable-5-2``
 
 .. note::
@@ -186,7 +186,7 @@ Neuere Claude-Modelle denken standardmäßig nach, und die dafür verbrauchten T
      - ``disabled`` (Standard)
    * - ``claude-sonnet-5-5``
      - ``between_tools`` (schaltet Thinking ab; nur dieses Modell akzeptiert den Wert)
-   * - ``claude-opus-5-5``, ``claude-fable-5-2`` und andere Modelle, die ``disabled`` nicht akzeptieren
+   * - ``claude-sonnet-5-6``, ``claude-opus-5-6``, ``claude-opus-5-5``, ``claude-fable-5-2`` und andere Modelle, die ``disabled`` nicht akzeptieren
      - ``adaptive`` oder leer (es wird kein Feld ``thinking`` gesendet)
 
 Wenn das Modell nachdenkt, erhöhen Sie ``{promptType}.max.tokens`` (für die KI-Zusammenfassung auch ``rag.summary.max.tokens``), damit Antworten nicht abgeschnitten werden. Der Inhalt des Nachdenkens wird den Benutzern nicht angezeigt.
