@@ -5,9 +5,9 @@ Connecteur JSON
 Aperçu
 ======
 
-Le connecteur JSON fournit la fonctionnalité permettant de récupérer des données à partir de
-fichiers JSON présents sur le système de fichiers local et de les enregistrer dans l'index
-|Fess|.
+Le connecteur JSON fournit la fonctionnalité permettant de lire des données à partir de
+fichiers JSON présents sur le système de fichiers local, ou de JSON récupéré via HTTP, et de
+les enregistrer dans l'index |Fess|.
 
 Cette fonctionnalité nécessite le plugin ``fess-ds-json``.
 
@@ -23,15 +23,14 @@ maintien de l'intégralité du fichier en mémoire.
 
 .. note::
 
-   Ce connecteur ne traite que les fichiers JSON présents sur le système de fichiers local.
-   Il ne prend pas en charge la récupération distante via HTTP ou un autre protocole ; si le
-   paramètre ``urls`` est spécifié, cela ne sera pas ignoré mais provoquera une erreur.
+   La récupération via HTTP (paramètre ``urls``) et la définition des autorisations à partir
+   des enregistrements sont disponibles avec ``fess-ds-json`` 15.11 et versions ultérieures.
 
 Prérequis
 =========
 
 1. L'installation du plugin est requise
-2. L'accès au fichier JSON est nécessaire
+2. L'accès au fichier JSON ou à l'API est nécessaire
 3. La structure du JSON doit être connue
 
 Installation du plugin
@@ -155,11 +154,12 @@ Liste des paramètres
 
 .. note::
 
-   Spécifiez au moins l'un des paramètres ``files`` ou ``directories``.
-   Si les deux sont vides, une erreur se produit.
-   Les deux ne sont pas exclusifs l'un de l'autre : si les deux sont spécifiés, ils sont tous
-   deux traités.
-   Si un même fichier est atteint par les deux, il n'est lu qu'une seule fois.
+   Spécifiez au moins l'un des paramètres ``files``, ``directories`` ou ``urls``.
+   S'ils sont tous vides, une erreur se produit.
+   Ils ne sont pas exclusifs les uns des autres : si plusieurs sont spécifiés, ils sont tous
+   traités.
+   Si un même fichier est atteint à la fois par ``files`` et ``directories``, il n'est lu
+   qu'une seule fois.
 
 Ordre d'exploration des fichiers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -243,6 +243,151 @@ n'est pas lu ligne par ligne ; si ``root_path`` est spécifié en même temps qu
    d'échecs.
    Pour ce type de document, spécifiez ``root_path``.
 
+Récupération depuis des URL (``urls``)
+--------------------------------------
+
+Si vous spécifiez une URL qui renvoie du JSON, comme une API REST, la réponse est lue et
+enregistrée.
+
+::
+
+    urls=https://api.example.com/v1/articles
+    auth.type=bearer
+    auth.token=xxxxxxxx
+    paging.type=cursor
+    paging.next_pointer=/meta/next_cursor
+    root_path=/data
+
+Chaque URL est récupérée avec ``GET``. Séparez plusieurs URL par des virgules (une virgule
+située dans la requête n'agit pas comme séparateur). ``format``, ``root_path`` et
+``file_encoding`` s'appliquent également à la réponse.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 12 58
+
+   * - Paramètre
+     - Valeur par défaut
+     - Description
+   * - ``urls``
+     -
+     - URL en ``http`` / ``https`` (plusieurs URL séparées par des virgules). Aucun nom d'utilisateur ne peut être spécifié dans l'URL.
+   * - ``auth.type``
+     - ``none``
+     - L'une des valeurs suivantes : ``none``, ``bearer`` (``auth.token``), ``basic`` (``auth.username``, ``auth.password``) ou ``header`` (``auth.header`` est le nom de l'en-tête et ``auth.token`` sa valeur).
+   * - ``header.<nom>``
+     -
+     - En-tête de requête à ajouter.
+   * - ``paging.type``
+     - ``none``
+     - L'une des valeurs suivantes : ``none``, ``page``, ``offset``, ``cursor``, ``link``.
+   * - ``paging.page_param``, ``paging.start``
+     - ``page``, ``1``
+     - Nom du paramètre de requête et numéro de la première page pour la méthode ``page``.
+   * - ``paging.offset_param``, ``paging.limit_param``, ``paging.limit``
+     - ``offset``, ``limit``, ``100``
+     - Noms des paramètres de requête et nombre d'éléments par page pour la méthode ``offset``.
+   * - ``paging.cursor_param``
+     - ``cursor``
+     - Nom du paramètre de requête servant à transmettre le curseur avec la méthode ``cursor``.
+   * - ``paging.next_pointer``
+     -
+     - JSON Pointer désignant le curseur suivant (obligatoire avec la méthode ``cursor``) ou l'URL suivante (méthode ``link``). S'il est omis avec la méthode ``link``, l'en-tête ``Link`` avec ``rel="next"`` est utilisé.
+   * - ``paging.max_pages``
+     - ``10000``
+     - L'exploration échoue si le nombre de pages dépasse cette valeur.
+   * - ``max_retry_count``
+     - ``3``
+     - Nombre de nouvelles tentatives en cas de réponse ``429`` ou ``5xx``. Le connecteur attend conformément à ``Retry-After`` (60 secondes au maximum).
+   * - ``connection_timeout``, ``read_timeout``
+     - ``10000``, ``30000``
+     - Délais d'attente (en millisecondes).
+
+- ``page`` et ``offset`` se terminent sur une réponse sans enregistrement.
+- ``cursor`` et ``link`` se terminent lorsqu'il n'y a plus de valeur suivante.
+- Une URL de page suivante dont le schéma, l'hôte ou le port diffère n'est pas demandée.
+  Les redirections ne sont pas suivies non plus.
+- Les mêmes ``auth.*`` et ``header.*`` sont envoyés à toutes les URL de ``urls``.
+  Ne spécifiez que des serveurs auxquels ils peuvent être envoyés.
+- Spécifiez les identifiants dans ``auth.token`` ou ``auth.password``. |Fess| chiffre les
+  paramètres portant ces noms. ``urls``, ``auth.*`` et ``header.*`` ne peuvent pas être
+  référencés depuis les scripts.
+- La récupération incrémentielle, OAuth et ``POST`` ne sont pas pris en charge. Il n'existe
+  pas non plus de configuration de proxy.
+
+En cas d'échec de la récupération
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Dans les cas suivants, l'exploration de la configuration de magasin de données concernée
+échoue.
+
+- Le statut de la réponse n'est pas ``2xx``
+- La réponse est vide ou ne peut pas être analysée
+- ``root_path`` ne correspond à rien
+- ``paging.max_pages`` a été dépassé
+
+La raison est enregistrée dans l'URL en échec, la requête étant retirée de l'URL. La lecture
+des autres URL se poursuit. Avec |Fess| 15.11 et versions ultérieures, les documents
+enregistrés lors des explorations précédentes sont conservés. Avec les versions antérieures,
+les documents qui n'ont pas été lus cette fois-ci sont supprimés.
+
+.. note::
+
+   Avec la méthode ``page`` ou ``offset``, l'exploration échoue pour cette raison avec les
+   API qui renvoient ``404`` après la dernière page, ou avec celles qui cessent de renvoyer
+   la clé de ``root_path`` elle-même.
+
+Utiliser les autorisations des enregistrements
+----------------------------------------------
+
+Si les enregistrements contiennent des noms d'utilisateurs ou de groupes, vous pouvez les
+utiliser comme autorisations des documents. Cela fonctionne aussi bien avec les fichiers
+qu'avec les URL.
+
+::
+
+    role.user_pointer=/acl/users
+    role.group_pointer=/acl/groups
+    default_permissions={role}admin
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Paramètre
+     - Description
+   * - ``role.user_pointer``, ``role.group_pointer``
+     - JSON Pointer désignant, dans chaque enregistrement (sous ``root_path``), un nom ou un tableau de noms.
+   * - ``default_permissions``
+     - Autorisations telles que ``{role}admin`` (séparées par des virgules). Elles sont ajoutées à tous les documents. Utilisé uniquement lorsque l'un des paramètres ci-dessus est spécifié.
+
+.. warning::
+
+   Si vous spécifiez l'un ou l'autre Pointer, le champ **Autorisations** de la configuration
+   de magasin de données n'est pas appliqué. Les autorisations d'un document sont les noms
+   de l'enregistrement et ``default_permissions`` (si le script spécifie ``role``, elles sont
+   remplacées par cette valeur).
+
+Les noms doivent correspondre à ceux par lesquels |Fess| identifie les utilisateurs et les
+groupes. Les objets et les noms contenant une barre oblique inverse sont ignorés avec un
+avertissement. Un enregistrement sans nom ne reçoit que ``default_permissions`` et, si
+celui-ci est également vide, le document n'apparaît pas dans les résultats de recherche. Si
+vous spécifiez ``{role}guest`` dans ``default_permissions``, tous les documents deviennent
+publics.
+
+.. warning::
+
+   Même si les autorisations changent, la version précédente d'un document n'est pas
+   supprimée immédiatement. Comme les autorisations font partie de l'ID du document, un
+   enregistrement modifié est enregistré comme un nouveau document, et l'ancien document
+   reste consultable par la recherche avec les anciennes autorisations jusqu'à son
+   expiration (la période de nettoyage, 3 jours par défaut). Il en va de même pour les
+   documents enregistrés avant la première spécification d'un Pointer (ils possèdent
+   généralement ``{role}guest``). Pour les supprimer à chaque exploration, spécifiez
+   ``keep_expires_docs=false`` dans la configuration de magasin de données. Dans ce cas,
+   toutefois, même une exploration qui n'a lu qu'une partie des données et s'est terminée
+   normalement supprime immédiatement les documents restants.
+
 Configuration du script
 -----------------------
 
@@ -319,10 +464,12 @@ prioritaire, comme pour les autres paramètres.
 Paramètres incorrects et erreurs
 ================================
 
-Si une valeur non valide est spécifiée pour ``format``, ``include_pattern``,
-``exclude_pattern`` ou ``urls``, l'exploration se termine avant même la lecture des fichiers, et une
-URL en échec incluant le nom du paramètre concerné (exemple : ``JsonDataStore:format``) est
-enregistrée.
+Si une valeur non valide est spécifiée pour ``format``, ``include_pattern`` ou
+``exclude_pattern``, ou si la configuration de ``urls``, ``auth.*``, ``paging.*``, ``role.*``
+ou ``default_permissions`` est erronée, l'exploration se termine avant même la lecture des
+données, et une URL en échec (exemple : ``JsonDataStore:format``) est enregistrée. Les erreurs
+concernant ``urls``, ``auth.*`` et ``paging.*`` sont enregistrées sous ``JsonDataStore:urls``,
+et celles concernant ``role.*`` et ``default_permissions`` sous ``JsonDataStore:role``.
 
 Si une valeur non numérique est spécifiée pour ``max_depth``, cela est consigné dans le journal et
 la valeur par défaut est utilisée.

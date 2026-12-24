@@ -5,8 +5,9 @@ JSON Connector
 Overview
 ========
 
-The JSON Connector provides functionality to retrieve data from JSON files
-on the local file system and register it in the |Fess| index.
+The JSON Connector provides functionality to read data from JSON files on the
+local file system, or from JSON retrieved over HTTP, and register it in the
+|Fess| index.
 
 This feature requires the ``fess-ds-json`` plugin.
 
@@ -22,15 +23,14 @@ is never held in memory.
 
 .. note::
 
-   This connector only targets JSON files on the local file system. It does
-   not support remote retrieval such as HTTP, and specifying the ``urls``
-   parameter results in an error rather than being ignored.
+   Retrieval over HTTP (the ``urls`` parameter) and setting permissions from
+   records are available in ``fess-ds-json`` 15.11 and later.
 
 Prerequisites
 =============
 
 1. Plugin installation is required
-2. Access to the JSON file is required
+2. Access to the JSON file or API is required
 3. You must understand the structure of the JSON
 
 Plugin Installation
@@ -160,10 +160,10 @@ Parameter List
 
 .. note::
 
-   Specify at least one of ``files`` or ``directories``. If both are empty,
-   an error occurs. The two are not mutually exclusive; if both are
-   specified, both are processed. If the same file is reachable from both,
-   it is read only once.
+   Specify at least one of ``files``, ``directories``, or ``urls``. If all of
+   them are empty, an error occurs. They are not mutually exclusive; if more
+   than one is specified, all of them are processed. If the same file is
+   reachable from both ``files`` and ``directories``, it is read only once.
 
 File Discovery Order
 ~~~~~~~~~~~~~~~~~~~~~
@@ -247,6 +247,160 @@ output to the log.
    records cannot be obtained and failures are recorded. For such
    documents, specify ``root_path``.
 
+Retrieving from URLs (``urls``)
+-------------------------------
+
+If you specify a URL that returns JSON, such as a REST API, the response is
+read and registered.
+
+::
+
+    urls=https://api.example.com/v1/articles
+    auth.type=bearer
+    auth.token=xxxxxxxx
+    paging.type=cursor
+    paging.next_pointer=/meta/next_cursor
+    root_path=/data
+
+Each URL is retrieved with ``GET``. Separate multiple URLs with commas (a
+comma inside a query does not act as a separator). ``format``, ``root_path``,
+and ``file_encoding`` also apply to the response.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 12 58
+
+   * - Parameter
+     - Default
+     - Description
+   * - ``urls``
+     -
+     - ``http`` / ``https`` URL(s) (multiple URLs can be specified, separated
+       by commas). A user name cannot be specified in the URL.
+   * - ``auth.type``
+     - ``none``
+     - One of ``none``, ``bearer`` (``auth.token``), ``basic``
+       (``auth.username``, ``auth.password``), or ``header`` (``auth.header``
+       is the header name and ``auth.token`` is its value).
+   * - ``header.<name>``
+     -
+     - A request header to add.
+   * - ``paging.type``
+     - ``none``
+     - One of ``none``, ``page``, ``offset``, ``cursor``, or ``link``.
+   * - ``paging.page_param``, ``paging.start``
+     - ``page``, ``1``
+     - The query parameter name and the first page number for the ``page``
+       method.
+   * - ``paging.offset_param``, ``paging.limit_param``, ``paging.limit``
+     - ``offset``, ``limit``, ``100``
+     - The query parameter names and the number of items per page for the
+       ``offset`` method.
+   * - ``paging.cursor_param``
+     - ``cursor``
+     - The query parameter name used to pass the cursor in the ``cursor``
+       method.
+   * - ``paging.next_pointer``
+     -
+     - JSON Pointer to the next cursor (required for the ``cursor`` method)
+       or to the next URL (``link`` method). If omitted in the ``link``
+       method, the ``Link`` header with ``rel="next"`` is used.
+   * - ``paging.max_pages``
+     - ``10000``
+     - The crawl fails if the number of pages exceeds this value.
+   * - ``max_retry_count``
+     - ``3``
+     - The number of times to retry a ``429`` or ``5xx`` response. The
+       connector waits as directed by ``Retry-After`` (up to 60 seconds).
+   * - ``connection_timeout``, ``read_timeout``
+     - ``10000``, ``30000``
+     - Timeouts (in milliseconds).
+
+- ``page`` and ``offset`` end at a response that has no records.
+- ``cursor`` and ``link`` end when there is no next value.
+- A next-page URL with a different scheme, host, or port is not requested.
+  Redirects are not followed either.
+- The same ``auth.*`` and ``header.*`` are sent to every URL in ``urls``.
+  Specify only servers that you may send them to.
+- Specify credentials in ``auth.token`` or ``auth.password``. |Fess| encrypts
+  parameters with these names. ``urls``, ``auth.*``, and ``header.*`` cannot
+  be referenced from scripts.
+- Incremental retrieval, OAuth, and ``POST`` are not supported. There are no
+  proxy settings either.
+
+When Retrieval Fails
+~~~~~~~~~~~~~~~~~~~~
+
+The crawl of that data store config fails in the following cases.
+
+- The response status is not ``2xx``
+- The response is empty or cannot be parsed
+- ``root_path`` does not match anything
+- ``paging.max_pages`` is exceeded
+
+The reason is recorded in the failure URL, with the query removed from the
+URL. Reading of the other URLs continues. In |Fess| 15.11 and later, documents
+registered by previous crawls remain. In earlier versions, documents that were
+not read this time are deleted.
+
+.. note::
+
+   With the ``page`` or ``offset`` method, the crawl fails for this reason
+   with an API that returns ``404`` after the last page, or an API that stops
+   returning the ``root_path`` key itself.
+
+Using Permissions from Records
+------------------------------
+
+If records have the names of users or groups, you can use them as the
+permissions of the documents. This works with both files and URLs.
+
+::
+
+    role.user_pointer=/acl/users
+    role.group_pointer=/acl/groups
+    default_permissions={role}admin
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Parameter
+     - Description
+   * - ``role.user_pointer``, ``role.group_pointer``
+     - JSON Pointer to a name or an array of names within each record
+       (below ``root_path``).
+   * - ``default_permissions``
+     - Permissions such as ``{role}admin`` (separated by commas). They are
+       added to every document. Used only when one of the above is
+       specified.
+
+.. warning::
+
+   If you specify either Pointer, the **Permissions** field of the data store
+   config is not applied. The permissions of a document are the names in the
+   record and ``default_permissions`` (if the script specifies ``role``, that
+   value replaces them).
+
+The names must match the names by which |Fess| identifies users and groups.
+Objects and names containing a backslash are skipped with a warning. A record
+without names gets only ``default_permissions``, and if that is also empty,
+the document does not appear in search results. If you specify
+``{role}guest`` in ``default_permissions``, all documents become public.
+
+.. warning::
+
+   Even if permissions change, the previous version of a document is not
+   deleted immediately. Because permissions are part of the document ID, a
+   changed record is registered as a new document, and the old document
+   remains searchable with its previous permissions until it expires (the
+   cleanup period, 3 days by default). The same applies to documents
+   registered before you first specified a Pointer (these usually have
+   ``{role}guest``). To delete them on every crawl, specify
+   ``keep_expires_docs=false`` in the data store config. In that case,
+   however, even a crawl that reads only part of the data and completes
+   normally deletes the remaining documents immediately.
+
 Script Settings
 ----------------
 
@@ -322,10 +476,13 @@ value takes precedence, just as with other parameters.
 Incorrect Parameters and Errors
 ================================
 
-If an unusable value is specified for ``format``, ``include_pattern``,
-``exclude_pattern``, or ``urls``, the crawl ends before any files are read,
-and a failure URL containing that parameter name (e.g.,
-``JsonDataStore:format``) is recorded.
+If an unusable value is specified for ``format``, ``include_pattern``, or
+``exclude_pattern``, or if the settings of ``urls``, ``auth.*``,
+``paging.*``, ``role.*``, or ``default_permissions`` are incorrect, the
+crawl ends before any data is read, and a failure URL (e.g.,
+``JsonDataStore:format``) is recorded. Errors in ``urls``, ``auth.*``, and
+``paging.*`` are recorded as ``JsonDataStore:urls``, and errors in
+``role.*`` and ``default_permissions`` as ``JsonDataStore:role``.
 
 If a non-numeric value is specified for ``max_depth``, it is logged and
 the default value is used.

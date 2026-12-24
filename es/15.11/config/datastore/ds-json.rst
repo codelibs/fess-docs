@@ -5,8 +5,9 @@ Conector JSON
 Descripción general
 ===================
 
-El conector JSON proporciona la funcionalidad para obtener datos de archivos JSON
-del sistema de archivos local y registrarlos en el índice de |Fess|.
+El conector JSON proporciona la funcionalidad para leer datos de archivos JSON del
+sistema de archivos local, o de JSON obtenido mediante HTTP, y registrarlos en el
+índice de |Fess|.
 
 Esta funcionalidad requiere el plugin ``fess-ds-json``.
 
@@ -22,15 +23,14 @@ completo no se mantiene en memoria.
 
 .. note::
 
-   Este conector solo admite archivos JSON en el sistema de archivos local. No admite
-   la obtención remota mediante HTTP u otros medios, y si se especifica el parámetro
-   ``urls``, esto no se ignora, sino que provoca un error.
+   La obtención mediante HTTP (parámetro ``urls``) y la configuración de permisos a
+   partir de los registros están disponibles en ``fess-ds-json`` 15.11 y posteriores.
 
 Requisitos previos
 ==================
 
 1. Es necesario instalar el plugin
-2. Se requiere acceso a los archivos JSON
+2. Se requiere acceso a los archivos JSON o a la API
 3. Es necesario comprender la estructura del JSON
 
 Instalación del plugin
@@ -155,9 +155,10 @@ Lista de parámetros
 
 .. note::
 
-   Especifique al menos uno de ``files`` o ``directories``. Si ambos están vacíos, se
-   produce un error. No son excluyentes entre sí: si se especifican ambos, se procesan
-   los dos. Aunque el mismo archivo sea alcanzable desde ambos, solo se lee una vez.
+   Especifique al menos uno de ``files``, ``directories`` o ``urls``. Si todos están
+   vacíos, se produce un error. No son excluyentes entre sí: si se especifican varios,
+   se procesan todos. Aunque el mismo archivo sea alcanzable desde ``files`` y
+   ``directories``, solo se lee una vez.
 
 Orden de exploración de archivos
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -241,6 +242,149 @@ llega mediante el JSON Pointer no se lee línea por línea; si se especifica jun
    se obtendrán los registros previstos y se registrarán fallos. Para este tipo de
    documentos, especifique ``root_path``.
 
+Obtención desde URL (``urls``)
+------------------------------
+
+Si especifica una URL que devuelve JSON, como una API REST, la respuesta se lee y se
+registra.
+
+::
+
+    urls=https://api.example.com/v1/articles
+    auth.type=bearer
+    auth.token=xxxxxxxx
+    paging.type=cursor
+    paging.next_pointer=/meta/next_cursor
+    root_path=/data
+
+Cada URL se obtiene con ``GET``. Separe varias URL con comas (una coma dentro de la
+consulta no actúa como separador). ``format``, ``root_path`` y ``file_encoding``
+también se aplican a la respuesta.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 12 58
+
+   * - Parámetro
+     - Valor predeterminado
+     - Descripción
+   * - ``urls``
+     -
+     - URL con ``http`` / ``https`` (se pueden especificar varias, separadas por comas). No se puede especificar un nombre de usuario en la URL.
+   * - ``auth.type``
+     - ``none``
+     - Uno de ``none``, ``bearer`` (``auth.token``), ``basic`` (``auth.username``, ``auth.password``) o ``header`` (``auth.header`` es el nombre de la cabecera y ``auth.token`` su valor).
+   * - ``header.<nombre>``
+     -
+     - Cabecera de solicitud que se añade.
+   * - ``paging.type``
+     - ``none``
+     - Uno de ``none``, ``page``, ``offset``, ``cursor`` o ``link``.
+   * - ``paging.page_param``, ``paging.start``
+     - ``page``, ``1``
+     - Nombre del parámetro de consulta y número de la primera página en el método ``page``.
+   * - ``paging.offset_param``, ``paging.limit_param``, ``paging.limit``
+     - ``offset``, ``limit``, ``100``
+     - Nombres de los parámetros de consulta y número de elementos por página en el método ``offset``.
+   * - ``paging.cursor_param``
+     - ``cursor``
+     - Nombre del parámetro de consulta con el que se pasa el cursor en el método ``cursor``.
+   * - ``paging.next_pointer``
+     -
+     - JSON Pointer que apunta al siguiente cursor (obligatorio en el método ``cursor``) o a la siguiente URL (método ``link``). Si se omite en el método ``link``, se usa la cabecera ``Link`` con ``rel="next"``.
+   * - ``paging.max_pages``
+     - ``10000``
+     - El rastreo falla si el número de páginas supera este valor.
+   * - ``max_retry_count``
+     - ``3``
+     - Número de reintentos ante una respuesta ``429`` o ``5xx``. Se espera según indique ``Retry-After`` (máximo 60 segundos).
+   * - ``connection_timeout``, ``read_timeout``
+     - ``10000``, ``30000``
+     - Tiempos de espera (en milisegundos).
+
+- ``page`` y ``offset`` finalizan con una respuesta sin registros.
+- ``cursor`` y ``link`` finalizan cuando no hay un valor siguiente.
+- No se solicita una URL de página siguiente con un esquema, host o puerto diferente.
+  Tampoco se siguen las redirecciones.
+- A todas las URL de ``urls`` se les envían los mismos ``auth.*`` y ``header.*``.
+  Especifique únicamente servidores a los que se puedan enviar.
+- Especifique las credenciales en ``auth.token`` o ``auth.password``. |Fess| cifra los
+  parámetros con estos nombres. ``urls``, ``auth.*`` y ``header.*`` no se pueden
+  referenciar desde los scripts.
+- No se admiten la obtención incremental, OAuth ni ``POST``. Tampoco hay
+  configuración de proxy.
+
+Si la obtención falla
+~~~~~~~~~~~~~~~~~~~~~
+
+En los siguientes casos, el rastreo de esa configuración del almacén de datos falla.
+
+- El estado de la respuesta no es ``2xx``
+- La respuesta está vacía o no se puede analizar
+- ``root_path`` no coincide con nada
+- Se ha superado ``paging.max_pages``
+
+El motivo se registra en la URL fallida, eliminando la consulta de la URL. La lectura
+de las demás URL continúa. En |Fess| 15.11 y posteriores, se conservan los documentos
+registrados en rastreos anteriores. En versiones anteriores, se eliminan los
+documentos que no se hayan leído esta vez.
+
+.. note::
+
+   Con el método ``page`` u ``offset``, el rastreo falla por este motivo con las API
+   que devuelven ``404`` después de la última página, o con las API que dejan de
+   devolver la propia clave de ``root_path``.
+
+Uso de los permisos de los registros
+------------------------------------
+
+Si los registros contienen nombres de usuarios o grupos, puede usarlos como permisos
+de los documentos. Funciona tanto con archivos como con URL.
+
+::
+
+    role.user_pointer=/acl/users
+    role.group_pointer=/acl/groups
+    default_permissions={role}admin
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Parámetro
+     - Descripción
+   * - ``role.user_pointer``, ``role.group_pointer``
+     - JSON Pointer que apunta, dentro de cada registro (por debajo de ``root_path``), a un nombre o a un array de nombres.
+   * - ``default_permissions``
+     - Permisos como ``{role}admin`` (separados por comas). Se añaden a todos los documentos. Solo se usa cuando se especifica alguno de los anteriores.
+
+.. warning::
+
+   Si especifica cualquiera de los Pointer, no se aplica el campo **Permisos** de la
+   configuración del almacén de datos. Los permisos de un documento son los nombres del
+   registro y ``default_permissions`` (si el script especifica ``role``, se sustituyen
+   por ese valor).
+
+Los nombres deben coincidir con los nombres con los que |Fess| identifica a los
+usuarios y grupos. Los objetos y los nombres que contienen una barra invertida se
+omiten con una advertencia. A un registro sin nombres solo se le asigna
+``default_permissions``, y si este también está vacío, el documento no aparece en los
+resultados de búsqueda. Si especifica ``{role}guest`` en ``default_permissions``,
+todos los documentos pasan a ser públicos.
+
+.. warning::
+
+   Aunque cambien los permisos, la versión anterior de un documento no se elimina de
+   inmediato. Como los permisos forman parte del ID del documento, un registro
+   modificado se registra como un documento nuevo, y el documento antiguo se puede
+   seguir buscando con los permisos anteriores hasta que caduque (el período de
+   limpieza, 3 días de forma predeterminada). Lo mismo ocurre con los documentos
+   registrados antes de especificar un Pointer por primera vez (normalmente tienen
+   ``{role}guest``). Para eliminarlos en cada rastreo, especifique
+   ``keep_expires_docs=false`` en la configuración del almacén de datos. En ese caso,
+   sin embargo, incluso un rastreo que solo haya leído parte de los datos y haya
+   finalizado normalmente elimina de inmediato los documentos restantes.
+
 Configuración de scripts
 ------------------------
 
@@ -315,10 +459,13 @@ parámetros, tiene prioridad el valor del registro.
 Errores en los parámetros
 =========================
 
-Si se especifica un valor no válido para ``format``, ``include_pattern``,
-``exclude_pattern`` o ``urls``, el rastreo finaliza antes de leer ningún archivo, y se
-registra una URL fallida que incluye el nombre del parámetro (por ejemplo,
-``JsonDataStore:format``).
+Si se especifica un valor no válido para ``format``, ``include_pattern`` o
+``exclude_pattern``, o si la configuración de ``urls``, ``auth.*``, ``paging.*``,
+``role.*`` o ``default_permissions`` es incorrecta, el rastreo finaliza antes de leer
+ningún dato, y se registra una URL fallida (por ejemplo, ``JsonDataStore:format``).
+Los errores de ``urls``, ``auth.*`` y ``paging.*`` se registran como
+``JsonDataStore:urls``, y los de ``role.*`` y ``default_permissions`` como
+``JsonDataStore:role``.
 
 Si se especifica un valor no numérico para ``max_depth``, esto se anota en el registro y se
 utiliza el valor predeterminado.

@@ -6,7 +6,8 @@ JSON-Konnektor
 ===========
 
 Der JSON-Konnektor bietet die Funktionalität, Daten aus JSON-Dateien im lokalen
-Dateisystem abzurufen und im |Fess|-Index zu registrieren.
+Dateisystem oder aus per HTTP abgerufenem JSON einzulesen und im |Fess|-Index zu
+registrieren.
 
 Für diese Funktion ist das Plugin ``fess-ds-json`` erforderlich.
 
@@ -23,15 +24,14 @@ niemals die gesamte Datei im Speicher gehalten.
 
 .. note::
 
-   Dieser Konnektor verarbeitet ausschließlich JSON-Dateien im lokalen Dateisystem.
-   Ein entfernter Abruf, etwa über HTTP, wird nicht unterstützt; wird der Parameter
-   ``urls`` angegeben, wird dieser nicht ignoriert, sondern führt zu einem Fehler.
+   Der Abruf über HTTP (Parameter ``urls``) und das Setzen von Berechtigungen aus
+   den Datensätzen stehen ab ``fess-ds-json`` 15.11 zur Verfügung.
 
 Voraussetzungen
 ==================
 
 1. Die Installation des Plugins ist erforderlich
-2. Zugriffsrechte auf die JSON-Dateien sind erforderlich
+2. Zugriffsrechte auf die JSON-Dateien oder die API sind erforderlich
 3. Die Struktur der JSON-Daten muss bekannt sein
 
 Plugin-Installation
@@ -156,11 +156,11 @@ Parameterliste
 
 .. note::
 
-   Geben Sie mindestens einen der Parameter ``files`` oder ``directories`` an.
-   Sind beide leer, führt dies zu einem Fehler.
-   Die beiden Parameter schließen sich nicht gegenseitig aus; werden beide angegeben,
-   werden beide verarbeitet. Ist dieselbe Datei über beide Parameter erreichbar, wird
-   sie dennoch nur einmal eingelesen.
+   Geben Sie mindestens einen der Parameter ``files``, ``directories`` oder ``urls`` an.
+   Sind alle leer, führt dies zu einem Fehler.
+   Die Parameter schließen sich nicht gegenseitig aus; werden mehrere angegeben,
+   werden alle verarbeitet. Ist dieselbe Datei sowohl über ``files`` als auch über
+   ``directories`` erreichbar, wird sie dennoch nur einmal eingelesen.
 
 Verarbeitungsreihenfolge der Dateien
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -249,6 +249,151 @@ Dokument wird nicht zeilenweise eingelesen; wird ``root_path`` zusammen mit
    beabsichtigten Datensätze werden dabei nicht erfasst, und es wird ein Fehler
    aufgezeichnet. Geben Sie für solche Dokumente ``root_path`` an.
 
+Abruf von URLs (``urls``)
+-------------------------
+
+Geben Sie eine URL an, die JSON zurückgibt, etwa eine REST-API, wird die Antwort
+eingelesen und registriert.
+
+::
+
+    urls=https://api.example.com/v1/articles
+    auth.type=bearer
+    auth.token=xxxxxxxx
+    paging.type=cursor
+    paging.next_pointer=/meta/next_cursor
+    root_path=/data
+
+Jede URL wird mit ``GET`` abgerufen. Mehrere URLs werden durch Kommas getrennt
+(ein Komma innerhalb einer Query wirkt nicht als Trennzeichen). ``format``,
+``root_path`` und ``file_encoding`` gelten auch für die Antwort.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 12 58
+
+   * - Parameter
+     - Standardwert
+     - Beschreibung
+   * - ``urls``
+     -
+     - URLs mit ``http`` / ``https`` (mehrere Angaben möglich: kommagetrennt). In der URL kann kein Benutzername angegeben werden.
+   * - ``auth.type``
+     - ``none``
+     - Einer von ``none``, ``bearer`` (``auth.token``), ``basic`` (``auth.username``, ``auth.password``) oder ``header`` (``auth.header`` ist der Header-Name, ``auth.token`` dessen Wert).
+   * - ``header.<Name>``
+     -
+     - Zusätzlicher Request-Header.
+   * - ``paging.type``
+     - ``none``
+     - Einer von ``none``, ``page``, ``offset``, ``cursor`` oder ``link``.
+   * - ``paging.page_param``, ``paging.start``
+     - ``page``, ``1``
+     - Name des Query-Parameters und erste Seitennummer beim Verfahren ``page``.
+   * - ``paging.offset_param``, ``paging.limit_param``, ``paging.limit``
+     - ``offset``, ``limit``, ``100``
+     - Namen der Query-Parameter und Anzahl der Einträge pro Seite beim Verfahren ``offset``.
+   * - ``paging.cursor_param``
+     - ``cursor``
+     - Name des Query-Parameters, mit dem beim Verfahren ``cursor`` der Cursor übergeben wird.
+   * - ``paging.next_pointer``
+     -
+     - JSON Pointer auf den nächsten Cursor (beim Verfahren ``cursor`` erforderlich) oder auf die nächste URL (Verfahren ``link``). Wird er beim Verfahren ``link`` weggelassen, wird der ``Link``-Header mit ``rel="next"`` verwendet.
+   * - ``paging.max_pages``
+     - ``10000``
+     - Überschreitet die Anzahl der Seiten diesen Wert, schlägt das Crawling fehl.
+   * - ``max_retry_count``
+     - ``3``
+     - Anzahl der Wiederholungen bei einer Antwort mit ``429`` oder ``5xx``. Es wird gemäß ``Retry-After`` gewartet (maximal 60 Sekunden).
+   * - ``connection_timeout``, ``read_timeout``
+     - ``10000``, ``30000``
+     - Zeitüberschreitungen (in Millisekunden).
+
+- ``page`` und ``offset`` enden bei einer Antwort ohne Datensätze.
+- ``cursor`` und ``link`` enden, wenn es keinen nächsten Wert mehr gibt.
+- Eine URL der nächsten Seite mit abweichendem Schema, Host oder Port wird nicht
+  angefordert. Weiterleitungen werden ebenfalls nicht verfolgt.
+- An alle URLs in ``urls`` werden dieselben ``auth.*`` und ``header.*`` gesendet.
+  Geben Sie nur Server an, an die diese gesendet werden dürfen.
+- Geben Sie Zugangsdaten in ``auth.token`` oder ``auth.password`` an. Parameter mit
+  diesen Namen werden von |Fess| verschlüsselt. ``urls``, ``auth.*`` und ``header.*``
+  können aus Skripten nicht referenziert werden.
+- Inkrementeller Abruf, OAuth und ``POST`` werden nicht unterstützt. Es gibt auch
+  keine Proxy-Einstellungen.
+
+Wenn der Abruf fehlschlägt
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In den folgenden Fällen schlägt das Crawling der betreffenden
+Datenspeicher-Konfiguration fehl.
+
+- Der Status der Antwort ist nicht ``2xx``
+- Die Antwort ist leer oder kann nicht geparst werden
+- ``root_path`` trifft auf nichts zu
+- ``paging.max_pages`` wurde überschritten
+
+Der Grund wird in der Fehler-URL erfasst, wobei die Query aus der URL entfernt wird.
+Das Einlesen der anderen URLs wird fortgesetzt. Ab |Fess| 15.11 bleiben die in
+früheren Crawlings registrierten Dokumente erhalten. In älteren Versionen werden die
+Dokumente gelöscht, die diesmal nicht eingelesen wurden.
+
+.. note::
+
+   Beim Verfahren ``page`` oder ``offset`` schlägt das Crawling aus diesem Grund bei
+   APIs fehl, die nach der letzten Seite ``404`` zurückgeben, oder bei APIs, die den
+   Schlüssel aus ``root_path`` selbst nicht mehr zurückgeben.
+
+Berechtigungen aus den Datensätzen verwenden
+--------------------------------------------
+
+Enthalten die Datensätze Namen von Benutzern oder Gruppen, können Sie diese als
+Berechtigungen der Dokumente verwenden. Dies ist sowohl bei Dateien als auch bei
+URLs möglich.
+
+::
+
+    role.user_pointer=/acl/users
+    role.group_pointer=/acl/groups
+    default_permissions={role}admin
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Parameter
+     - Beschreibung
+   * - ``role.user_pointer``, ``role.group_pointer``
+     - JSON Pointer auf einen Namen oder ein Array von Namen innerhalb jedes Datensatzes (unterhalb von ``root_path``).
+   * - ``default_permissions``
+     - Berechtigungen wie ``{role}admin`` (kommagetrennt). Sie werden allen Dokumenten hinzugefügt. Wird nur verwendet, wenn einer der oben genannten Parameter angegeben ist.
+
+.. warning::
+
+   Wird einer der beiden Pointer angegeben, wird das Feld **Berechtigungen** der
+   Datenspeicher-Konfiguration nicht angewendet. Die Berechtigungen eines Dokuments
+   sind die Namen aus dem Datensatz und ``default_permissions`` (wird ``role`` im
+   Skript angegeben, werden sie durch diesen Wert ersetzt).
+
+Die Namen müssen mit den Namen übereinstimmen, anhand derer |Fess| Benutzer und
+Gruppen identifiziert. Objekte und Namen, die einen Backslash enthalten, werden mit
+einer Warnung übersprungen. Ein Datensatz ohne Namen erhält nur
+``default_permissions``; ist auch dieser Wert leer, erscheint das Dokument nicht in
+den Suchergebnissen. Geben Sie in ``default_permissions`` ``{role}guest`` an, werden
+alle Dokumente öffentlich.
+
+.. warning::
+
+   Auch wenn sich Berechtigungen ändern, wird die frühere Version eines Dokuments
+   nicht sofort gelöscht. Da die Berechtigungen Teil der Dokument-ID sind, wird ein
+   geänderter Datensatz als neues Dokument registriert, und das alte Dokument bleibt
+   mit den früheren Berechtigungen durchsuchbar, bis es abläuft (Bereinigungszeitraum,
+   standardmäßig 3 Tage). Dasselbe gilt für Dokumente, die vor der erstmaligen Angabe
+   eines Pointers registriert wurden (diese haben normalerweise ``{role}guest``). Um
+   sie bei jedem Crawling zu löschen, geben Sie ``keep_expires_docs=false`` in der
+   Datenspeicher-Konfiguration an. In diesem Fall werden jedoch die übrigen Dokumente
+   auch dann sofort gelöscht, wenn ein Crawling nur einen Teil der Daten eingelesen
+   hat und normal beendet wurde.
+
 Skript-Einstellungen
 ------------------------
 
@@ -326,10 +471,13 @@ Existiert auf Seiten des Datensatzes ein Feld mit demselben Namen, hat wie bei d
 Fehlerhafte Parameter und Fehler
 ===================================
 
-Wird für ``format``, ``include_pattern``, ``exclude_pattern`` oder ``urls`` ein
-ungültiger Wert angegeben, endet das Crawling bereits vor dem Einlesen der Dateien,
-und es wird eine Fehler-URL erfasst, die den Parameternamen enthält (Beispiel:
-``JsonDataStore:format``).
+Wird für ``format``, ``include_pattern`` oder ``exclude_pattern`` ein ungültiger Wert
+angegeben, oder sind die Einstellungen von ``urls``, ``auth.*``, ``paging.*``,
+``role.*`` oder ``default_permissions`` fehlerhaft, endet das Crawling bereits vor dem
+Einlesen der Daten, und es wird eine Fehler-URL erfasst (Beispiel:
+``JsonDataStore:format``). Fehler bei ``urls``, ``auth.*`` und ``paging.*`` werden als
+``JsonDataStore:urls``, Fehler bei ``role.*`` und ``default_permissions`` als
+``JsonDataStore:role`` erfasst.
 
 Wird für ``max_depth`` ein nicht-numerischer Wert angegeben, wird dies im Protokoll
 vermerkt, und es wird der Standardwert verwendet.
