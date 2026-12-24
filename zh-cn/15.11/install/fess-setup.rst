@@ -340,5 +340,6 @@ check
 使用 ``aws`` 时，缺少插件是警告而不是失败。无法读取 ``fess_config.properties`` 时，该命令会发出警告并按 ``default`` 进行检查。
 
 搜索引擎的 URL 为 ``--url``\ ，未指定时为环境变量 ``SEARCH_ENGINE_HTTP_URL``\ ，仍未设置时为 ``fess_config.properties`` 中的 ``search_engine.http.url``\ （默认为 ``http://localhost:9200``\ ）。该命令使用 ``search_engine.username`` 和 ``search_engine.password`` 登录，并信任 ``search_engine.http.ssl.certificate_authorities`` 中的证书；与 ``rekey`` 一样，也可以通过 ``FESS_CONFIG_*`` 环境变量指定。\ ``bin/fess-setup`` 不读取 ``bin/fess.in.sh``\ ，因此当 OpenSearch 位于其他位置时，请指定 ``--url``\ 。缺少 Node.js 时只会报告，但指定 ``--playwright`` 后会视为失败。
+另外，通过 ``bin/fess`` 启动的 |Fess| 会优先使用 ``bin/fess.in.sh`` 中的 ``SEARCH_ENGINE_HTTP_URL``\ ，而不是 ``search_engine.http.url``\ ，因此请确认 ``Engine`` 行显示的 URL。
 
 没有检查项失败时，即使有警告，命令也以退出码 ``0`` 结束；否则以退出码 ``1`` 结束。

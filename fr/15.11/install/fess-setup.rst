@@ -462,6 +462,8 @@ confiance aux certificats de ``search_engine.http.ssl.certificate_authorities`` 
 ``rekey``, les variables d'environnement ``FESS_CONFIG_*`` fonctionnent aussi. ``bin/fess-setup`` ne lit pas ``bin/fess.in.sh`` : indiquez donc
 ``--url`` lorsqu'OpenSearch se trouve ailleurs. L'absence de Node.js est seulement signalée, sauf si
 ``--playwright`` est indiqué, auquel cas elle constitue un échec.
+Un |Fess| démarré par ``bin/fess`` préfère le ``SEARCH_ENGINE_HTTP_URL`` de ``bin/fess.in.sh`` à
+``search_engine.http.url`` : vérifiez donc l'URL de la ligne ``Engine``.
 
 La commande se termine avec le code ``0`` lorsqu'aucune vérification n'a échoué, même si certaines
 ont produit des avertissements, et avec le code ``1`` sinon.

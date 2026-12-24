@@ -341,5 +341,6 @@ check
 ``aws`` の場合、欠けているプラグインは失敗ではなく警告になります。 ``fess_config.properties`` を読み取れない場合は、警告を表示して ``default`` として確認します。
 
 検索エンジンの URL は ``--url`` 、指定がなければ環境変数 ``SEARCH_ENGINE_HTTP_URL`` 、それもなければ ``fess_config.properties`` の ``search_engine.http.url`` （既定は ``http://localhost:9200`` ）です。接続には ``search_engine.username`` と ``search_engine.password`` を使い、 ``search_engine.http.ssl.certificate_authorities`` の証明書を信頼します（いずれも ``rekey`` と同じく ``FESS_CONFIG_*`` 環境変数でも指定できます）。 ``bin/fess-setup`` は ``bin/fess.in.sh`` を読まないため、OpenSearch がほかの場所にある場合は ``--url`` を指定してください。Node.js がないことは報告されるだけですが、 ``--playwright`` を指定すると失敗として扱われます。
+なお、 ``bin/fess`` で起動した |Fess| は ``bin/fess.in.sh`` の ``SEARCH_ENGINE_HTTP_URL`` を ``search_engine.http.url`` より優先するため、表示される ``Engine`` の URL を確認してください。
 
 失敗した項目がなければ、警告があっても終了コード ``0`` で終了します。失敗した項目があれば終了コード ``1`` で終了します。

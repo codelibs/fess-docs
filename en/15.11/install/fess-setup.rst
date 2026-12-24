@@ -447,6 +447,8 @@ certificates of ``search_engine.http.ssl.certificate_authorities``; as with ``re
 ``FESS_CONFIG_*`` environment variables work too. ``bin/fess-setup`` does not read ``bin/fess.in.sh``, so pass
 ``--url`` when OpenSearch is somewhere else. A missing Node.js is only reported, unless
 ``--playwright`` is given, which makes it a failure.
+A |Fess| started by ``bin/fess`` prefers the ``SEARCH_ENGINE_HTTP_URL`` of ``bin/fess.in.sh`` to
+``search_engine.http.url``, so check the URL on the ``Engine`` line.
 
 The command exits with code ``0`` when no check failed, even if some produced warnings, and with
 code ``1`` otherwise.

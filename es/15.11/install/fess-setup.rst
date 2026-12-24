@@ -461,6 +461,8 @@ y si tampoco existe, ``search_engine.http.url`` de ``fess_config.properties``
 variables de entorno ``FESS_CONFIG_*``. ``bin/fess-setup`` no lee ``bin/fess.in.sh``, así
 que indique ``--url`` cuando OpenSearch esté en otro lugar. La ausencia de Node.js solo se
 notifica, salvo que se indique ``--playwright``, que la convierte en un fallo.
+Un |Fess| iniciado con ``bin/fess`` prefiere el ``SEARCH_ENGINE_HTTP_URL`` de ``bin/fess.in.sh`` a
+``search_engine.http.url``, así que compruebe la URL de la línea ``Engine``.
 
 El comando termina con el código ``0`` cuando ninguna comprobación ha fallado, aunque alguna haya
 producido advertencias, y con el código ``1`` en caso contrario.
