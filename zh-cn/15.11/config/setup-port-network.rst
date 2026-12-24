@@ -155,7 +155,7 @@ Linux 环境：
 
 ::
 
-    FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
+    FESS_NON_PROXY_HOSTS="localhost|*.local|192.168.*"
 
 爬虫默认代理配置
 ------------------------------
@@ -186,7 +186,7 @@ Linux 环境：
 
     FESS_PROXY_HOST=proxy.example.com
     FESS_PROXY_PORT=8080
-    FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
+    FESS_NON_PROXY_HOSTS="localhost|*.local|192.168.*"
 
 对于 RPM 包，在 ``/etc/sysconfig/fess`` 中配置。对于 DEB 包，在 ``/etc/default/fess`` 中配置。
 

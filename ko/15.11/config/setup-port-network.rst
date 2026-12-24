@@ -155,7 +155,7 @@ Windows 환경에서는 ``bin\fess.in.bat`` 의 ``-Dfess.context.path`` 를 직�
 
 ::
 
-    FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
+    FESS_NON_PROXY_HOSTS="localhost|*.local|192.168.*"
 
 크롤러의 기본 프록시 설정
 ------------------------------
@@ -187,7 +187,7 @@ SSO 인증과 같은 Java 라이브러리가 프록시를 사용하는 경우에
 
     FESS_PROXY_HOST=proxy.example.com
     FESS_PROXY_PORT=8080
-    FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
+    FESS_NON_PROXY_HOSTS="localhost|*.local|192.168.*"
 
 RPM 패키지에서는 ``/etc/sysconfig/fess``, DEB 패키지에서는 ``/etc/default/fess`` 에 설정합니다.
 
