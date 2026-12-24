@@ -24,7 +24,7 @@
 2. 调度器作业 **Content Chunk Vector Indexer** 会查找尚未处理的文档，将其正文（``content`` 字段）
    拆分为分块并生成嵌入向量，然后存入 ``content_chunk_vector`` 字段。此时 ``content`` 字段本身也会被改写为分块数组（``content_length`` 仍保留原来的值）。
 3. 该处理的结果会被记录到 ``content_chunk_status`` 字段中（说明见下文）。
-4. 当 ``content_chunker.search.enabled=true`` 时，语义搜索器会在搜索时参与 Rank Fusion。
+4. 当 ``rank.fusion.mode`` 不为 ``keyword`` 时（推荐 ``hybrid`` ，请参阅 :ref:`rank-fusion-mode` ），语义搜索器会在搜索时参与 Rank Fusion。
 
 前提条件
 ========
@@ -90,7 +90,7 @@
 
 所有 ``content_chunker.*`` 配置都统一在\ **系统属性**\ （``system.properties``）这一个通道中。
 可以设置在 ``app/WEB-INF/conf/system.properties``\ （RPM/DEB 软件包为
-``/etc/fess/system.properties``\ ，Docker 为 ``/opt/fess/system.properties``）中，也可以通过启动选项 ``-Dfess.system.<键名>`` 提供初始值。配置值会在运行时被重新加载，因此大多数设置在更改后会立即生效。唯一的例外是启用 ``content_chunker.search.enabled``\ （``false`` → ``true``）：由于语义搜索器仅在启动时注册，**此项更改需要重启才能生效**。
+``/etc/fess/system.properties``\ ，Docker 为 ``/opt/fess/system.properties``）中，也可以通过启动选项 ``-Dfess.system.<键名>`` 提供初始值。配置值会在运行时被重新加载，因此大多数设置在更改后会立即生效。语义搜索是否参与并不在此处设置，而是由 ``fess_config.properties`` 中的 ``rank.fusion.mode`` 决定，**更改后需要重启** （请参阅 :ref:`rank-fusion-mode` ）。
 
 .. note::
 
@@ -160,9 +160,6 @@ system.properties 配置
    * - ``content_chunker.chat.top_k``
      - ``3``
      - AI 搜索模式生成回答时选取的分块数
-   * - ``content_chunker.search.enabled``
-     - ``false``
-     - 语义搜索的 Rank Fusion 集成（**启用此项需要重启**）
    * - ``content_chunker.search.min_score``
      - （未设置）
      - 结果被纳入所需的最小余弦相似度（0-1）。未设置时不进行截断。在 ``ann`` 模式下，若
@@ -335,9 +332,11 @@ Docker 为 ``/opt/fess/system.properties``\ 。以下各项均写入同一个文
     content_chunker.embedding.dimension=384
     content_chunker.embedding.opensearch.model.id=<model_id>
 
-如果您还想使用语义搜索，请再添加以下内容::
+如果您还想使用语义搜索，请在 ``fess_config.properties`` （而非 ``system.properties`` ）中添加以下内容::
 
-    content_chunker.search.enabled=true
+    rank.fusion.mode=hybrid
+
+使用 Docker 时，请在 ``FESS_JAVA_OPTS`` 中添加 ``-Dfess.config.rank.fusion.mode=hybrid`` 。
 
 完成这些更改后重启 |Fess|\ 。
 
@@ -450,15 +449,14 @@ Docker 为 ``/opt/fess/system.properties``\ 。以下各项均写入同一个文
 语义搜索的工作方式
 ====================
 
-设置 ``content_chunker.search.enabled=true`` 会将语义搜索器注册到 Rank Fusion 中，之后它会将关键词搜索结果与向量搜索结果合并。（有关 Rank Fusion 的工作原理，请参阅 :doc:`rank-fusion`\ 。）
-默认情况下由 |Fess| 自身执行融合；设置 ``rank.fusion.engine.enabled=true`` 后，改由 OpenSearch
-执行融合（请参阅 :ref:`rank-fusion-engine`\ ）。
+将 ``rank.fusion.mode`` 设置为 ``keyword`` 以外的值，会将语义搜索器注册到 Rank Fusion 中，之后它会将关键词搜索结果与向量搜索结果合并。（有关 Rank Fusion 的工作原理，请参阅 :doc:`rank-fusion`\ 。）
+``hybrid`` （推荐）时由 OpenSearch 执行融合（请参阅 :ref:`rank-fusion-engine`\ ）； ``legacy`` （已弃用）时由 |Fess| 执行。
 另外，搜索时还会参照 ``content_chunker.enabled``\ 。当 ``content_chunker.enabled=false`` 或
 ``content_chunker.embedding.name=none`` 时，即使搜索器已经注册，也不会执行语义搜索（该判断按每次请求进行，因此无需重启）。
 
 .. warning::
 
-   由于语义搜索器是在启动时注册的，**启用此项需要重启**。禁用它（将值改回 ``false``）是按请求逐次判断的，因此会立即生效。
+   由于语义搜索器是在启动时注册的，**更改** ``rank.fusion.mode`` **需要重启**。
 
 exact 模式与 ann 模式
 ------------------------
@@ -479,7 +477,7 @@ exact 模式与 ann 模式
      - 除上述之外的情况（缺少 ``index.knn`` 或 ANN 方法设置中任意一项的索引，包括索引状态判定失败的情况）
      - 对所有向量进行精确的余弦相似度计算。适合中小规模索引
 
-在 |Fess| 15.11 下新创建的任何 ``fess.search`` 索引，无论 ``content_chunker.search.enabled`` 的值如何，始终具有 ``index.knn`` 和 ANN 方法设置——因此通常总是使用 ``ann`` 模式。``exact`` 模式是为该机制引入之前创建的旧索引提供的后备方案。由于无法在事后为现有索引添加 k-NN 设置，将
+在 |Fess| 15.11 下新创建的任何 ``fess.search`` 索引，无论 ``rank.fusion.mode`` 的值如何，始终具有 ``index.knn`` 和 ANN 方法设置——因此通常总是使用 ``ann`` 模式。``exact`` 模式是为该机制引入之前创建的旧索引提供的后备方案。由于无法在事后为现有索引添加 k-NN 设置，将
 ``exact`` 模式的索引切换为 ``ann`` 模式需要重新创建索引（参阅 :ref:`semantic-search-migration`）。
 另外，该判定结果会被缓存 60 秒，因此在重新创建索引之后，最多需要 60 秒才会反映出来。
 
@@ -519,9 +517,10 @@ exact 模式与 ann 模式
 - 与位置信息搜索（地理过滤）或相似文档搜索结合使用时，同样会被跳过。
 - 较深页码的处理方式取决于在何处执行融合。
 
-  - 由 |Fess| 执行融合时（默认），分界由 ``rank.fusion.window_size``\ （默认 ``200``）决定；
-    默认情况下，搜索结果的第 101 条及以后仅来自关键词搜索。
-  - 由搜索引擎执行融合时（``rank.fusion.engine.enabled=true``），所有页面都会被融合，但翻页止于 ``rank.fusion.pagination_depth``\ （默认 ``1000``）条结果，无法请求其后的页面。
+  - 由 |Fess| 执行融合时（ ``rank.fusion.mode=legacy`` ，或搜索引擎无法融合的搜索），分界由
+    ``rank.fusion.window_size``\ （默认 ``200``）决定；默认情况下，搜索结果的第 101 条及以后仅来自关键词搜索。
+  - 由搜索引擎执行融合时（ ``hybrid`` 或 ``fusion`` ），所有页面都会被融合，但翻页止于
+    ``rank.fusion.pagination_depth``\ （默认 ``1000``，``fusion`` 模式下最多 1023）条结果，无法请求其后的页面。
 
   详情请参阅 :doc:`rank-fusion`\ 。
 - 如果嵌入提供商不可访问，或发生搜索错误，|Fess| 会自动回退为仅使用关键词搜索的结果（搜索本身不会因此失败）。此时搜索结果会被标记为部分结果，搜索 API 响应中的 ``partial`` 为 ``true``
@@ -540,7 +539,7 @@ exact 模式与 ann 模式
 对于 ``content_chunk_status`` 为 ``chunked``\ （已有分块但没有向量）的文档，会改为基于关键词
 （高亮）匹配来选择分块，而不是计算相似度。``skipped`` / ``fail`` 以及尚未处理的文档，仍会像以前一样使用完整正文（或高亮摘录）。
 
-此行为与 ``content_chunker.search.enabled`` 无关，但需要 ``content_chunker.enabled`` 处于启用状态。另外，将所选分块拼接而成的文本同样会被 ``rag.chat.content.fulltext.max.length``\ （默认
+此行为与 ``rank.fusion.mode`` 无关，但需要 ``content_chunker.enabled`` 处于启用状态。另外，将所选分块拼接而成的文本同样会被 ``rag.chat.content.fulltext.max.length``\ （默认
 ``3000``）截断，因此即使调大 ``content_chunker.chat.top_k`` 或
 ``content_chunker.length.chunk_size``\ ，传递给 LLM 的字符数也不会超过该上限。
 
@@ -564,8 +563,8 @@ exact 模式与 ann 模式
 现有用户且不想使用向量搜索
 --------------------------
 
-无需任何操作。``content_chunker.enabled`` 与 ``content_chunker.search.enabled`` 默认均为
-``false``，因此升级后您的搜索结果和现有索引行为不会改变。新增的调度器作业 **Content Chunk
+无需任何操作。默认情况下 ``content_chunker.enabled`` 为 ``false`` ， ``rank.fusion.mode`` 为
+``keyword`` ，因此升级后您的搜索结果和现有索引行为不会改变。新增的调度器作业 **Content Chunk
 Vector Indexer** 会在启动时自动注册，但由于默认处于禁用状态，它不会运行，语义搜索器也不会被注册到 Rank Fusion 中（该作业在每次启动时都会被注册，因此即使在管理界面中将其删除，下次启动时也会以禁用状态重新创建）。
 
 .. note::
@@ -588,9 +587,9 @@ Vector Indexer** 会在启动时自动注册，但由于默认处于禁用状态
 
 .. note::
 
-   如果在步骤 1 中就一并写入 ``content_chunker.search.enabled=true``\ ，那么从步骤 2 的重启到步骤 4 完成之前，每次搜索都只会执行查询侧的嵌入，而结果中并不会体现出来。使用 ``openai`` /
+   如果在步骤 1 中就一并写入 ``rank.fusion.mode=hybrid``\ ，那么从步骤 2 的重启到步骤 4 完成之前，每次搜索都只会执行查询侧的嵌入，而结果中并不会体现出来。使用 ``openai`` /
    ``gemini`` / ``bedrock`` 等按量计费的提供商时，请在步骤 4 完成之后再写入
-   ``content_chunker.search.enabled=true`` 并重启。
+   ``rank.fusion.mode=hybrid`` 并重启。
 
 若您之前使用 fess-webapp-semantic-search 插件
 ------------------------------------------------

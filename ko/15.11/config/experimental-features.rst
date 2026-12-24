@@ -48,14 +48,14 @@ Experimental 기능은 향후 호환되지 않게 변경되거나 제거될 수 
      - 15.9
      - ``user.tag.enabled=true``
      - :doc:`../admin/tagtype-guide`, :doc:`../api/api-tag`
-   * - 검색 엔진 측에서의 Rank Fusion
-     - 15.9
-     - ``rank.fusion.engine.enabled=true``
-     - :ref:`rank-fusion-engine`
    * - 시맨틱 검색
      - 15.8
-     - ``content_chunker.search.enabled=true`` (``system.properties``)
+     - ``keyword`` 이외의 ``rank.fusion.mode``
      - :doc:`search-semantic`
+   * - Rank Fusion의 ``fusion`` 모드
+     - 15.11
+     - ``rank.fusion.mode=fusion``
+     - :ref:`rank-fusion-mode-fusion`
    * - 콘텐츠 청킹
      - 15.8
      - ``content_chunker.enabled=true`` (``system.properties``)
@@ -66,6 +66,8 @@ Experimental 기능은 향후 호환되지 않게 변경되거나 제거될 수 
      - :doc:`rag-chat`, :doc:`../api/api-chat`
 
 시맨틱 검색을 사용하는 플러그인( ``fess-webapp-multimodal`` 등)은 Experimental 기능을 사용하게 됩니다.
+
+15.10까지 Experimental이었던 검색 엔진 측에서의 Rank Fusion( ``rank.fusion.engine.enabled`` )은 더 이상 Experimental이 아닙니다. ``rank.fusion.mode=hybrid`` 입니다(:ref:`rank-fusion-mode` 참조).
 
 시작 시 로그
 ==============

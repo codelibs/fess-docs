@@ -7,9 +7,9 @@
 
 |Fess|\ 의 **하이브리드 검색**\ 은 기존 키워드 검색(BM25)과 **시맨틱(벡터) 검색**\ 을 결합하고, 두 결과 집합을 **Rank Fusion**\ 으로 병합하여 더 정확하고 관련성 높은 랭킹을 제공합니다. Rank Fusion은 여러 검색기의 결과를 하나의 최적화된 랭킹으로 통합합니다.
 
-|Fess| 15.8\ 에서는 시맨틱 검색(콘텐츠 청킹 + 벡터 검색)이 코어 기능으로 제공됩니다. 이를
-활성화하면 시맨틱 검색기가 자동으로 Rank Fusion에 등록됩니다. 설정 방법은 :doc:`search-semantic`
-을 참조하십시오.
+|Fess| 15.8\ 에서는 시맨틱 검색(콘텐츠 청킹 + 벡터 검색)이 코어 기능으로 제공됩니다. ``rank.fusion.mode`` 가
+``keyword`` (기본값)가 아니면 시맨틱 검색기가 자동으로 Rank Fusion에 등록됩니다
+(:ref:`rank-fusion-mode` 참조). 설정 방법은 :doc:`search-semantic` 을 참조하십시오.
 
 |Fess|\ 의 Rank Fusion 기능은 여러 검색 결과를 통합하여
 보다 정확한 검색 결과를 제공합니다.
@@ -47,10 +47,41 @@ RRF는 각 검색 결과에서 문서의 순위 역수를 합산하여 스코어
 
 .. note::
 
-   |Fess| 측에서 융합하는 경우(기본값), 융합 알고리즘은 RRF로 고정되어 있으며 검색기별 가중치도
+   |Fess| 측에서 융합하는 경우( ``rank.fusion.mode=legacy`` 또는 검색 엔진이 융합할 수 없는 검색), 융합 알고리즘은 RRF로 고정되어 있으며 검색기별 가중치도
    지원하지 않습니다. 각 검색기의 기여도는 동일한 가중치로 합산되며, 랭킹 경향을 조정할 수 있는
    것은 ``rank.fusion.rank_constant`` 뿐입니다. 검색 엔진 측에서 융합하는 경우에는 다른 결합
    방식이나 검색기별 가중치를 지정할 수 있습니다(:ref:`rank-fusion-engine` 참조).
+
+.. _rank-fusion-mode:
+
+검색 모드(rank.fusion.mode)
+===========================
+
+``fess_config.properties`` 의 ``rank.fusion.mode`` 로 문서 검색이 키워드 검색과 벡터 검색을 어떻게 결합할지
+선택합니다. 변경 사항을 반영하려면 |Fess|\ 를 재시작해야 합니다. Docker에서는
+``-Dfess.config.rank.fusion.mode=hybrid`` 를 ``FESS_JAVA_OPTS`` 에 추가합니다.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
+
+   * - 값
+     - 동작
+   * - ``keyword``
+     - 기본값. 키워드 검색만 수행합니다. 메인( ``default`` ) 검색기만 동작하므로 시맨틱 검색기도, 플러그인이 추가한 검색기도 참여하지 않습니다.
+   * - ``hybrid``
+     - 하이브리드 검색의 권장값입니다. 검색 엔진이 검색기들을 하나의 요청으로 융합합니다(:ref:`rank-fusion-engine` 참조). 융합할 수 없는 검색은 |Fess|\ 가 융합합니다.
+   * - ``legacy``
+     - 지원 중단 예정(deprecated)입니다. |Fess|\ 가 모든 검색기를 실행하고 결과를 직접 융합합니다.
+   * - ``fusion``
+     - Experimental(실험적)입니다. ``hybrid`` 와 같지만 검색 파이프라인 대신 OpenSearch 3.10 이상의 ``fusion`` 블록으로 융합합니다(:ref:`rank-fusion-mode-fusion` 참조).
+
+빈 값은 ``keyword`` 입니다. 알 수 없는 값도 ``keyword`` 로 처리하며, 시작 시 ERROR 로그를 출력합니다.
+
+15.10 이전의 ``content_chunker.search.enabled`` 와 ``rank.fusion.engine.enabled`` 는 제거되었으며
+무시됩니다. 업그레이드하는 경우 :ref:`upgrade-1511-rank-fusion-mode` 를 참조하십시오.
+``rank.fusion.searchers`` 에 지정하는 ``legacy`` 는 ``rank.fusion.mode=legacy`` 와 관계가 없으며, 키워드
+검색 전용 검색기를 가리킵니다. 이는 ``rank.fusion.mode=keyword`` 로 대체합니다.
 
 설정
 ====
@@ -134,7 +165,7 @@ JVM 시스템 프로퍼티
   형태입니다(``SemanticChunkSearcher`` → ``semantic_chunk``). 코어에 통합된 시맨틱
   검색기(:doc:`search-semantic`)는 ``semantic_chunk`` 라는 이름으로 등록됩니다.
 - 이 프로퍼티를 지정하지 않으면 등록된 모든 검색기가 사용됩니다. 지정한 이름 중 어느 것도 등록된 검색기와 일치하지 않으면 ``default`` 검색기만 사용됩니다. 코어에 통합된 시맨틱 검색기(:doc:`search-semantic`)를 사용하는 경우, 일반적으로는 이 프로퍼티 자체를 설정할 필요가 없습니다.
-- Rank Fusion에 의한 결과 융합은 사용 가능한 검색기가 2개 이상인 경우에 실행됩니다. 검색기가 1개뿐인 경우에는 융합이 수행되지 않고 일반 검색 결과가 반환됩니다.
+- Rank Fusion에 의한 결과 융합은 사용 가능한 검색기가 2개 이상인 경우에 실행됩니다. 검색기가 1개뿐인 경우에는 융합이 수행되지 않고 일반 검색 결과가 반환됩니다. ``rank.fusion.mode=keyword`` (기본값)에서는 ``default`` 검색기만 동작합니다.
 
 .. warning::
 
@@ -155,11 +186,7 @@ JVM 시스템 프로퍼티
 검색 엔진 측에서의 Rank Fusion
 ================================
 
-.. note::
-
-   이 기능은 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다(:doc:`experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주십시오.
-
-``rank.fusion.engine.enabled=true`` 를 설정하면 융합을 |Fess|\ 가 아닌 OpenSearch가 수행합니다.
+``rank.fusion.mode=hybrid`` (권장)를 설정하면 융합을 |Fess|\ 가 아닌 OpenSearch가 수행합니다.
 각 검색기의 쿼리를 하나의 검색 요청(``hybrid`` 쿼리)으로 묶고, OpenSearch의 검색 파이프라인에서
 스코어를 정규화·결합합니다. 한 번의 요청으로 융합하므로 총 히트 건수와 패싯 건수도 융합 후의
 결과 집합을 나타냅니다.
@@ -170,7 +197,7 @@ JVM 시스템 프로퍼티
 
 설정은 ``fess_config.properties`` 에 작성합니다(변경 사항을 반영하려면 |Fess|\ 를 재시작해야 합니다)::
 
-    rank.fusion.engine.enabled=true
+    rank.fusion.mode=hybrid
     rank.fusion.combination.technique=rrf
     rank.fusion.normalization.technique=min_max
     rank.fusion.combination.weights=
@@ -183,9 +210,9 @@ JVM 시스템 프로퍼티
    * - 프로퍼티
      - 기본값
      - 설명
-   * - ``rank.fusion.engine.enabled``
-     - ``false``
-     - ``true`` 로 설정하면 검색 엔진 측에서 융합합니다.
+   * - ``rank.fusion.mode``
+     - ``keyword``
+     - ``hybrid`` (또는 ``fusion`` )로 설정하면 검색 엔진 측에서 융합합니다(:ref:`rank-fusion-mode` 참조).
    * - ``rank.fusion.combination.technique``
      - ``rrf``
      - 스코어 결합 방식. ``rrf``, ``arithmetic_mean``, ``geometric_mean``, ``harmonic_mean`` 중 하나. ``rrf`` 의 상수 ``k`` 에는 ``rank.fusion.rank_constant`` 이 사용되며, |Fess| 측에서 융합하는 경우와 동일한 계산식이 됩니다.
@@ -197,7 +224,7 @@ JVM 시스템 프로퍼티
      - 검색기별 가중치를 ``이름:가중치`` 의 쉼표 구분 형식으로 지정합니다(예: ``default:0.7,semantic_chunk:0.3``). 각 가중치는 ``0.0``\ ~\ ``1.0`` 이어야 하고 합계가 ``1.0`` 이 되어야 하며, 융합에 참여하는 모든 검색기를 지정해야 합니다. 비어 있으면 균등하게 취급됩니다. 조건을 충족하지 않는 경우에는 ERROR 로그를 출력하고, 해당 검색은 |Fess| 측에서 융합됩니다.
    * - ``rank.fusion.pagination_depth``
      - ``1000``
-     - 각 검색기가 샤드별로 융합에 제공하는 결과 건수. 페이징할 수 있는 깊이와 융합 대상이 되는 문서의 범위를 결정합니다. 검색 엔진 측에서 융합한 검색은 최대 이 건수까지 페이징할 수 있습니다. 검색 엔진에 보내는 값은 ``indexer.max.result.window.size`` 를 넘지 않습니다.
+     - 각 검색기가 샤드별로 융합에 제공하는 결과 건수. 페이징할 수 있는 깊이와 융합 대상이 되는 문서의 범위를 결정합니다. 검색 엔진 측에서 융합한 검색은 최대 이 건수까지 페이징할 수 있습니다. 검색 엔진에 보내는 값은 ``indexer.max.result.window.size`` 를 넘지 않습니다. ``fusion`` 모드에서는 1023도 상한이 됩니다.
 
 .. note::
 
@@ -233,15 +260,15 @@ JVM 시스템 프로퍼티
 - ``rank.fusion.window_size`` 는 |Fess| 측에서 융합하는 경우에만 사용됩니다.
   ``rank.fusion.threads`` 의 스레드 풀은 검색 엔진 측에서 융합하는 경우 메인 검색기 이외의
   검색기의 쿼리 구성에 사용됩니다.
-- 검색 엔진 측에서 융합한 검색은 최대 ``rank.fusion.pagination_depth`` 건까지 페이징할 수
-  있습니다. 검색 엔진은 각 검색기의 샤드별 상위 ``rank.fusion.pagination_depth`` 건만 융합하기
+- 검색 엔진 측에서 융합한 검색은 최대 ``rank.fusion.pagination_depth`` 건( ``fusion`` 모드에서는
+  최대 1023건)까지 페이징할 수 있습니다. 검색 엔진은 각 검색기의 샤드별 상위 ``rank.fusion.pagination_depth`` 건만 융합하기
   때문입니다. 페이지 수, 다음 페이지 여부, 페이지 번호는 이 건수에서 끝나며, 시작 위치
   (``start``)가 ``rank.fusion.pagination_depth`` 이상인 페이지를 요청하면 다른 검색에서
   ``index.max_result_window`` 를 넘는 페이지를 요청한 경우와 같은 오류(검색 API v2에서는 HTTP
   400의 ``invalid_request``)가 됩니다. 이 범위 안이라도 융합 결과의 마지막 건 이후에서 시작하는
   페이지(오래된 링크 등)는 빈 페이지가 됩니다. 검색 엔진 측에서 융합하지 않는 검색은 지금까지와
   마찬가지로 ``index.max_result_window`` 까지 페이징할 수 있습니다.
-- 총 히트 건수는 ``rank.fusion.pagination_depth`` 미만이면 정확합니다. 이 값 이상이 되면 검색
+- ``hybrid`` 모드에서는 총 히트 건수가 ``rank.fusion.pagination_depth`` 미만이면 정확합니다. 이 값 이상이 되면 검색
   엔진이 실제로 일치하는 건수보다 적게 셀 수 있으므로 하한값으로 취급됩니다(검색 API의
   ``record_count_relation`` 은 ``GREATER_THAN_OR_EQUAL_TO`` 가 됩니다).
 - ``rank.fusion.pagination_depth`` 를 크게 하면 더 깊은 페이지까지 볼 수 있지만, 융합하는 모든
@@ -254,23 +281,45 @@ JVM 시스템 프로퍼티
   (:doc:`search-semantic` 참조).
 - 검색 결과의 ``searcher`` 필드는 동일하게 부여되지만, ``rf_score`` 는 부여되지 않습니다.
 
+.. _rank-fusion-mode-fusion:
+
+fusion 모드(Experimental)
+-------------------------
+
+.. note::
+
+   이 모드는 Experimental(실험적) 기능입니다. 향후 호환되지 않게 변경되거나 제거될 수 있습니다(:doc:`experimental-features` 참조). 문제가 있으면 포럼 등을 통해 알려 주십시오.
+
+``rank.fusion.mode=fusion`` 에서는 검색기들의 쿼리를 ``hybrid`` 와 같이 묶지만, 요청에는 검색 파이프라인
+대신 ``hybrid`` 쿼리의 ``fusion`` 블록을 붙이므로 순위가 ``hybrid`` 와 다릅니다. 하이브리드 fusion이 켜진
+OpenSearch 3.10 이상이 필요합니다. 위의 결합 방식, 정규화, 가중치 설정과 |Fess|\ 가 결과를 직접 융합하는
+경우는 이 모드에도 적용됩니다. ``hybrid`` 와의 차이는 다음과 같습니다.
+
+- 블록의 ``window_size`` 는 ``rank.fusion.pagination_depth`` 이며 1023(및
+  ``indexer.max.result.window.size`` )이 상한입니다. 따라서 최대 1023건까지 페이징할 수 있습니다.
+- 일치하는 문서를 모두 세므로, 총 히트 건수가 이 깊이에 도달했다는 이유만으로 하한값으로 보고하지
+  않습니다.
+- 검색 결과를 접는 동안( ``result.collapsed`` )에는 ``hybrid`` 와 같은 형식으로 검색을 보냅니다.
+  ``fusion`` 블록은 결과를 접기 전에 대상 범위의 순위를 매기기 때문입니다.
+- 클러스터가 요청을 거부하면(예: OpenSearch가 3.10보다 오래되었거나, 모든 노드가 충분히 새 버전이
+  아니거나, fusion이 꺼져 있는 경우) |Fess|\ 는 WARN 로그를 출력하고 그 검색을 직접 융합합니다. 다음
+  검색에서는 다시 검색 엔진에 융합을 요청합니다.
+
 하이브리드 검색과의 연계
 ==========================
 
 Rank Fusion은 키워드 검색과 시맨틱 검색을 결합한
 하이브리드 검색에서 특히 효과적입니다.
 시맨틱 검색을 사용하려면 콘텐츠 청킹 기능을 설정한 뒤
-``content_chunker.search.enabled=true`` 를 설정하십시오.
+``rank.fusion.mode=hybrid`` 를 설정하십시오.
 
 .. warning::
 
-   ``content_chunker.enabled`` 이나 ``content_chunker.search.enabled`` 등
-   ``content_chunker.*`` 설정은 ``fess_config.properties`` 가 아니라
+   ``content_chunker.enabled`` 등 ``content_chunker.*`` 설정은 ``fess_config.properties`` 가 아니라
    **시스템 프로퍼티**\ 입니다. ``conf/system.properties`` 에 작성하거나
-   ``-Dfess.system.content_chunker.search.enabled=true`` 와 같이 JVM 옵션으로
-   지정하십시오. ``fess_config.properties`` 에 작성해도 반영되지 않습니다.
-   또한 ``content_chunker.search.enabled`` 는 시작 시에만 평가되므로
-   활성화한 뒤에는 |Fess|\ 를 재시작해야 합니다.
+   ``-Dfess.system.content_chunker.enabled=true`` 와 같이 JVM 옵션으로 지정하십시오.
+   ``fess_config.properties`` 에 작성해도 반영되지 않습니다. 반면 ``rank.fusion.mode`` 는
+   ``fess_config.properties`` 의 설정이며 시작 시에 읽으므로, 변경한 뒤에는 |Fess|\ 를 재시작해야 합니다.
 
 자세한 내용은 :doc:`search-semantic` 을 참조하십시오.
 
@@ -323,7 +372,7 @@ Rank Fusion이 실제로 동작하고 있는지는 검색 결과에 부여되는
 검색 엔진 측에서 융합하는 경우(:ref:`rank-fusion-engine` 참조), 총 히트 건수와 패싯 건수는
 키워드 검색과 시맨틱 검색 양쪽 히트의 합집합을 셉니다. 각 검색기가 샤드별로 제공하는 것은 최대
 ``rank.fusion.pagination_depth`` 건이며, 시맨틱 검색기는 추가로 ``content_chunker.search.knn.k``
-건이 상한입니다. 그래서 같은 쿼리라도 ``rank.fusion.engine.enabled`` 를 전환하면 히트 건수도
+건이 상한입니다. 그래서 같은 쿼리라도 ``rank.fusion.mode`` 를 전환하면 히트 건수도
 패싯 건수도 달라지며, 소규모 인덱스에서는 시맨틱 검색의 히트가 더해지는 검색 엔진 측 융합 쪽이
 더 커지기 쉽습니다.
 
@@ -334,7 +383,7 @@ Rank Fusion이 실제로 동작하고 있는지는 검색 결과에 부여되는
 
 「중복 결과 접기」(``result.collapsed``, ``minhash`` 또는 ``host``, :doc:`../admin/general-guide` 참조)는 메인 검색기의 쿼리에만 적용됩니다. 시맨틱 검색기의 결과는 접히지 않습니다. 하이브리드 검색에서는 다음과 같이 됩니다.
 
-|Fess| 측에서 융합하는 경우(기본값):
+|Fess| 측에서 융합하는 경우( ``rank.fusion.mode=legacy`` 또는 검색 엔진이 융합할 수 없는 검색):
 
 - 시맨틱 검색만 찾아낸 문서는 해당 호스트나 유사 문서 그룹이 이미 히트에 포함되어 있어도 융합 결과에 추가됩니다. 그래서 하나의 결과에 같은 호스트의 히트가 여러 건 포함될 수 있습니다.
 - ``record_count``, 페이지 수, 검색 로그의 히트 건수는 메인 검색기의 건수에 `히트 건수에 대한 영향`_ 에서 설명한 보정분을 더한 값입니다. ``host`` 에서도 호스트의 수가 되지 않습니다.
@@ -345,7 +394,7 @@ Rank Fusion이 실제로 동작하고 있는지는 검색 결과에 부여되는
 - 히트의 ``collapsed_docs_count`` 는 시맨틱 검색이 찾아낸 그룹 내 문서도 셉니다. ``collapse_group`` 의 목록은 키워드 검색(시맨틱 검색기는 동작하지 않음)이므로 히트가 나타낸 건수보다 적어질 수 있으며, 시맨틱 검색만 찾아낸 히트에서는 비어 있습니다.
 - 마지막 그룹 이후에서 시작하는 페이지(오래된 링크 등)는 앞에서 설명한 빈 페이지의 예외로, 비어 있는 채로 반환되지 않습니다. |Fess| 가 직접 융합하므로 그 페이지는 접히지 않습니다.
 
-접은 결과를 그룹마다 1건으로 하고 싶은 용도에서는 시맨틱 검색을 사용하지 않거나(정렬 순서를 지정한 검색은 원래 키워드 검색만 수행됩니다), 검색 엔진 측 융합을 선택하여 결과의 페이지 범위 안에서 사용하세요.
+접은 결과를 그룹마다 1건으로 하고 싶은 용도에서는 ``rank.fusion.mode=keyword`` 로 시맨틱 검색을 사용하지 않거나(정렬 순서를 지정한 검색은 원래 키워드 검색만 수행됩니다), 검색 엔진 측 융합을 선택하여 결과의 페이지 범위 안에서 사용하세요.
 
 ``minhash`` 와 청크로 분할된 문서
 ---------------------------------
@@ -460,7 +509,8 @@ WARN 로그를 출력합니다. 시맨틱 검색이 비활성화된 경우나 �
 **확인 사항**:
 
 1. ``searcher`` 필드를 확인합니다("융합 결과 확인" 참조). 모든 문서가 ``["default"]`` 만
-   포함하고 있다면 시맨틱 검색기가 결과를 반환하지 않은 것입니다.
+   포함하고 있다면 시맨틱 검색기가 결과를 반환하지 않은 것입니다. ``rank.fusion.mode`` 가
+   ``keyword`` (기본값)가 아닌지도 확인하십시오.
 2. 시맨틱 검색이 건너뛰어지지 않았는지 확인합니다. 프레이즈 등의 검색 구문을
    포함하는 쿼리 외에, 정렬, 위치 정보 검색, 유사 문서 검색에서는 시맨틱 검색기가 결과를 반환하지
    않고 키워드 검색만의 결과가 됩니다. 건너뛰는 조건에 대한 자세한 내용은 :doc:`search-semantic`
@@ -473,7 +523,7 @@ WARN 로그를 출력합니다. 시맨틱 검색이 비활성화된 경우나 �
    지정하지 않으면 201번째 이후)에서는 융합이 수행되지 않고 메인 검색기만으로 검색됩니다. 더 많은
    결과에 융합을 적용하려면 ``rank.fusion.window_size`` 를 크게 늘려 주십시오. 검색 엔진 측에서
    융합하는 경우에는 이러한 경계가 없으며, 최대 ``rank.fusion.pagination_depth`` 건까지의 모든
-   페이지가 융합됩니다(:ref:`rank-fusion-engine` 참조).
+   페이지가 융합됩니다( ``fusion`` 모드에서는 1023건. :ref:`rank-fusion-engine` 참조).
 
 검색이 느림
 ------------

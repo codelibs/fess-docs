@@ -36,8 +36,9 @@ Flux de traitement
    conserve sa valeur d'origine).
 3. Le résultat de ce traitement est enregistré dans le champ ``content_chunk_status`` (décrit
    ci-dessous).
-4. Lorsque ``content_chunker.search.enabled=true``, le moteur de recherche sémantique participe
-   au Rank Fusion au moment de la recherche.
+4. Lorsque ``rank.fusion.mode`` n'est pas ``keyword`` (``hybrid`` est recommandé ; voir
+   :ref:`rank-fusion-mode`), le moteur de recherche sémantique participe au Rank Fusion au moment de la
+   recherche.
 
 Prérequis
 =========
@@ -116,10 +117,9 @@ système** (``system.properties``). Définissez-les dans
 ``app/WEB-INF/conf/system.properties`` (``/etc/fess/system.properties`` pour les paquets RPM/DEB,
 ``/opt/fess/system.properties`` sous Docker), ou fournissez une valeur initiale via l'option de
 démarrage ``-Dfess.system.<key>``. Les valeurs sont rechargées à l'exécution, de sorte que la
-plupart des réglages prennent effet immédiatement après leur modification. La seule exception est
-l'activation de ``content_chunker.search.enabled`` (``false`` → ``true``) : le moteur de
-recherche sémantique n'étant enregistré qu'au démarrage, **ce changement nécessite un redémarrage
-pour prendre effet**.
+plupart des réglages prennent effet immédiatement après leur modification. La participation de la
+recherche sémantique ne se règle pas ici, mais avec ``rank.fusion.mode`` dans ``fess_config.properties``,
+et **sa modification nécessite un redémarrage** (voir :ref:`rank-fusion-mode`).
 
 .. note::
 
@@ -219,10 +219,6 @@ Réglages dans system.properties
    * - ``content_chunker.chat.top_k``
      - ``3``
      - Nombre de chunks sélectionnés lorsque le mode de recherche IA génère une réponse
-   * - ``content_chunker.search.enabled``
-     - ``false``
-     - Intégration au Rank Fusion pour la recherche sémantique (**l'activation nécessite un
-       redémarrage**)
    * - ``content_chunker.search.min_score``
      - (non défini)
      - Similarité cosinus minimale (0-1) requise pour qu'un résultat soit inclus. Aucune coupure
@@ -433,11 +429,14 @@ dimensions) :
     content_chunker.embedding.dimension=384
     content_chunker.embedding.opensearch.model.id=<model_id>
 
-Si vous souhaitez également utiliser la recherche sémantique, ajoutez aussi ce qui suit :
+Si vous souhaitez également utiliser la recherche sémantique, ajoutez ce qui suit à
+``fess_config.properties`` (et non à ``system.properties``) :
 
 ::
 
-    content_chunker.search.enabled=true
+    rank.fusion.mode=hybrid
+
+Avec Docker, ajoutez ``-Dfess.config.rank.fusion.mode=hybrid`` à ``FESS_JAVA_OPTS``.
 
 Redémarrez |Fess| après avoir effectué ces changements.
 
@@ -601,11 +600,11 @@ mais si presque tous les documents sont ``skipped``, soupçonnez une valeur erro
 Comportement de la recherche sémantique
 ==========================================
 
-Définir ``content_chunker.search.enabled=true`` enregistre le moteur de recherche sémantique
-auprès du Rank Fusion, qui fusionne ensuite les résultats de la recherche par mots-clés avec ceux
-de la recherche vectorielle. (Voir :doc:`rank-fusion` pour le fonctionnement du Rank Fusion.)
-Par défaut, |Fess| effectue lui-même la fusion ; définir ``rank.fusion.engine.enabled=true``
-la confie plutôt à OpenSearch (voir :ref:`rank-fusion-engine`).
+Définir ``rank.fusion.mode`` sur une valeur autre que ``keyword`` enregistre le moteur de recherche
+sémantique auprès du Rank Fusion, qui fusionne ensuite les résultats de la recherche par mots-clés avec
+ceux de la recherche vectorielle. (Voir :doc:`rank-fusion` pour le fonctionnement du Rank Fusion.) Avec
+``hybrid`` (recommandé), OpenSearch effectue la fusion (voir :ref:`rank-fusion-engine`) ; avec ``legacy``
+(obsolète), |Fess| l'effectue lui-même.
 Au moment de la recherche, ``content_chunker.enabled`` est également consulté : si
 ``content_chunker.enabled=false`` ou ``content_chunker.embedding.name=none``, la recherche
 sémantique n'est pas exécutée, même lorsque le moteur est enregistré (cette évaluation ayant lieu
@@ -613,9 +612,8 @@ sémantique n'est pas exécutée, même lorsque le moteur est enregistré (cette
 
 .. warning::
 
-   Le moteur de recherche sémantique étant enregistré au démarrage, **l'activation nécessite un
-   redémarrage**. La désactivation (remettre la valeur à ``false``) est évaluée par requête et
-   prend donc effet immédiatement.
+   Le moteur de recherche sémantique étant enregistré au démarrage, **la modification de**
+   ``rank.fusion.mode`` **nécessite un redémarrage**.
 
 Mode exact et mode ann
 -------------------------
@@ -640,7 +638,7 @@ La méthode de recherche est choisie automatiquement en fonction de l'état de l
 
 Tout index ``fess.search`` nouvellement créé sous |Fess| 15.11 dispose toujours des réglages
 ``index.knn`` et de méthode ANN, quelle que soit la valeur de
-``content_chunker.search.enabled`` — le mode ``ann`` est donc normalement toujours utilisé. Le
+``rank.fusion.mode`` — le mode ``ann`` est donc normalement toujours utilisé. Le
 mode ``exact`` est un repli pour les index plus anciens créés avant l'existence de ce mécanisme.
 Les réglages k-NN ne pouvant pas être ajoutés a posteriori à un index existant, faire passer un
 index en mode ``exact`` au mode ``ann`` nécessite de recréer l'index (voir
@@ -706,13 +704,13 @@ Limitations
   filtre géo) ou à une recherche de documents similaires.
 - Le traitement des pages profondes dépend de l'endroit où la fusion est effectuée.
 
-  - Lorsque |Fess| effectue la fusion (par défaut), la limite est déterminée par
-    ``rank.fusion.window_size`` (par défaut ``200``) ; avec les valeurs par défaut, tous les
-    résultats à partir du 101e proviennent uniquement de la recherche par mots-clés.
-  - Lorsque la fusion est effectuée côté moteur de recherche
-    (``rank.fusion.engine.enabled=true``), toutes les pages sont fusionnées, mais la pagination
-    s'arrête à ``rank.fusion.pagination_depth`` résultats (par défaut ``1000``) ; une page
-    au-delà ne peut pas être demandée.
+  - Lorsque |Fess| effectue la fusion (``rank.fusion.mode=legacy``, ou une recherche que le moteur de
+    recherche ne peut pas fusionner), la limite est déterminée par ``rank.fusion.window_size`` (par
+    défaut ``200``) ; avec les valeurs par défaut, tous les résultats à partir du 101e proviennent
+    uniquement de la recherche par mots-clés.
+  - Lorsque la fusion est effectuée côté moteur de recherche (``hybrid`` ou ``fusion``), toutes les pages
+    sont fusionnées, mais la pagination s'arrête à ``rank.fusion.pagination_depth`` résultats (par défaut
+    ``1000`` ; au plus 1023 en mode ``fusion``) ; une page au-delà ne peut pas être demandée.
 
   Voir :doc:`rank-fusion` pour plus de détails.
 - Si le fournisseur d'embedding est inaccessible ou qu'une erreur de recherche survient, |Fess|
@@ -743,7 +741,7 @@ vecteurs), la sélection des chunks s'appuie sur la correspondance de mots-clés
 lieu du calcul de similarité. Les documents en ``skipped`` / ``fail`` ainsi que les documents non
 traités continuent d'utiliser le corps complet (ou un extrait surligné) comme auparavant.
 
-Ce comportement est indépendant de ``content_chunker.search.enabled``, mais il nécessite que
+Ce comportement est indépendant de ``rank.fusion.mode``, mais il nécessite que
 ``content_chunker.enabled`` soit activé. Notez également que le texte obtenu en concaténant les
 chunks sélectionnés est lui aussi tronqué à ``rag.chat.content.fulltext.max.length`` (par défaut
 ``3000``) : augmenter ``content_chunker.chat.top_k`` ou ``content_chunker.length.chunk_size`` ne
@@ -775,8 +773,8 @@ configuration* ci-dessus pour les étapes concrètes.)
 Utilisateurs existants ne souhaitant pas la recherche vectorielle
 -----------------------------------------------------------------------
 
-Aucune action n'est nécessaire. ``content_chunker.enabled`` et
-``content_chunker.search.enabled`` valent tous deux ``false`` par défaut, de sorte que vos
+Aucune action n'est nécessaire. Par défaut, ``content_chunker.enabled`` vaut ``false`` et
+``rank.fusion.mode`` vaut ``keyword``, de sorte que vos
 résultats de recherche et le comportement de l'index existant restent inchangés après la mise à
 niveau. La nouvelle tâche du planificateur **Content Chunk Vector Indexer** est enregistrée
 automatiquement au démarrage, mais comme elle est désactivée par défaut, elle ne s'exécute
@@ -817,11 +815,11 @@ suivantes sont donc requises.
 
 .. note::
 
-   Si vous appliquez dès l'étape 1 le réglage ``content_chunker.search.enabled=true``, alors
-   entre le redémarrage de l'étape 2 et l'achèvement de l'étape 4, chaque recherche calcule
-   l'embedding de la requête sans que cela se répercute sur les résultats. Avec un fournisseur
-   facturé à l'usage comme ``openai``, ``gemini`` ou ``bedrock``, appliquez
-   ``content_chunker.search.enabled=true`` et redémarrez seulement une fois l'étape 4 terminée.
+   Si vous définissez dès l'étape 1 ``rank.fusion.mode=hybrid``, alors entre le redémarrage de l'étape 2
+   et l'achèvement de l'étape 4, chaque recherche calcule l'embedding de la requête sans que cela se
+   répercute sur les résultats. Avec un fournisseur facturé à l'usage comme ``openai``, ``gemini`` ou
+   ``bedrock``, définissez ``rank.fusion.mode=hybrid`` et redémarrez seulement une fois l'étape 4
+   terminée.
 
 Si vous utilisiez le plugin fess-webapp-semantic-search
 ------------------------------------------------------------

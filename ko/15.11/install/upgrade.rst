@@ -656,6 +656,37 @@ Docker 버전::
 
 업그레이드한 후 ``bin/fess-setup upgrade plugins`` 를 실행하십시오(Docker에서는 ``FESS_PLUGINS`` 에 지정한 버전을 변경합니다. :ref:`upgrade-plugin-versions` 참조). ``SearchRequestParams`` 를 상속하는 자체 플러그인은 다시 빌드하십시오. ``bin/fess-setup check`` 는 다른 릴리스용으로 빌드된 JAR을 보고합니다.
 
+.. _upgrade-1511-rank-fusion-mode:
+
+벡터 검색을 계속하려면 ``rank.fusion.mode`` 를 설정하기
+-------------------------------------------------------
+
+15.11에서는 ``content_chunker.search.enabled`` (시스템 프로퍼티)와 ``rank.fusion.engine.enabled``
+( ``fess_config.properties`` )가 제거되었으며 둘 다 무시됩니다. 대신 ``fess_config.properties`` 의
+``rank.fusion.mode`` 로 설정합니다. 기본값은 ``keyword`` 이므로, **시맨틱 검색을 활성화했던 환경은 이
+모드를 설정하기 전까지 키워드 검색만 수행합니다**. 반영하려면 재시작이 필요합니다. Docker에서는
+``-Dfess.config.rank.fusion.mode=hybrid`` 를 ``FESS_JAVA_OPTS`` 에 추가합니다.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 30 40
+
+   * - 15.10의 ``content_chunker.search.enabled``
+     - 15.10의 ``rank.fusion.engine.enabled``
+     - 15.11의 ``rank.fusion.mode``
+   * - ``false`` (기본값)
+     - 모든 값
+     - ``keyword`` (기본값)
+   * - ``true``
+     - ``false`` (기본값)
+     - ``hybrid`` (권장). 순위를 그대로 유지하려면 ``legacy``
+   * - ``true``
+     - ``true``
+     - ``hybrid``
+
+제거된 설정이 ``true`` 로 남아 있는 경우와 지원 중단 예정인 ``rank.fusion.mode=legacy`` 를 설정한 경우에는
+시작 시 경고 로그를 출력합니다. 값에 대한 설명은 :ref:`rank-fusion-mode` 를 참조하십시오.
+
 .. _upgrade-1511-themes:
 
 테마 다시 설치하기
@@ -772,6 +803,7 @@ classic API 플러그인이 login.required를 따름
 - ``bot.challenge.enabled`` , ``bot.challenge.exempt.ips`` , ``bot.challenge.exempt.user.agents`` , ``bot.challenge.paths`` , ``bot.challenge.pow.difficulty.bits`` , ``bot.challenge.secret`` , ``bot.challenge.ttl.seconds`` ( :doc:`../config/bot-challenge` 참조)
 - ``rag.summary.cache.max.entries`` , ``rag.summary.cache.ttl.seconds`` , ``rag.summary.circuit.breaker.seconds`` , ``rag.summary.context.max.chars`` , ``rag.summary.context.max.documents`` , ``rag.summary.enabled`` , ``rag.summary.log.enabled`` , ``rag.summary.max.tokens`` , ``rag.summary.rate.limit.notice.enabled`` ( :ref:`rag-summary` 참조)
 - ``theme.api.login.rate.limit.idle.window.seconds`` , ``theme.api.login.rate.limit.sweep.interval.seconds``
+- ``rank.fusion.mode`` ( :ref:`upgrade-1511-rank-fusion-mode` 참조)
 - ``rate.limit.ipv6.prefix.length``
 - ``thumbnail.html.image.max.pixels`` ( :doc:`../config/crawler-thumbnail` 참조)
 
@@ -1061,6 +1093,8 @@ Experimental(실험적) 기능
 15.10부터 일부 기능을 Experimental로 표시합니다( :doc:`../config/experimental-features` 참조). 대상은 패스키(WebAuthn) 로그인, OpenSearch 세션 저장소, 유사 문서 API, 사용자 태그, 검색 엔진 측에서의 Rank Fusion, 시맨틱 검색, 콘텐츠 청킹, AI 검색 모드입니다.
 
 사용자 태그, 검색 엔진 측에서의 Rank Fusion, 시맨틱 검색, 콘텐츠 청킹, AI 검색 모드는 이전 버전부터 제공해 온 기능이지만, Experimental 지정 자체로 동작이나 설정이 바뀌지는 않습니다. 활성화한 Experimental 기능은 시작할 때 ``fess.log`` 에 경고를 출력합니다.
+
+15.11부터 검색 엔진 측에서의 Rank Fusion은 Experimental이 아니며, 시맨틱 검색의 설정도 바뀌었습니다( :ref:`upgrade-1511-rank-fusion-mode` 참조).
 
 .. _upgrade-1510-new-api:
 

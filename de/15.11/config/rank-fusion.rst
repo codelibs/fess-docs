@@ -8,8 +8,9 @@ Hybride Suche und Rank Fusion (Semantisch + Schlüsselwort)
 **Hybride Suche** in |Fess| kombiniert die klassische Schlüsselwortsuche (BM25) mit **semantischer (Vektor-)Suche** und führt beide Ergebnismengen mit **Rank Fusion** zu präziseren, relevanteren Rankings zusammen. Rank Fusion integriert die Ergebnisse mehrerer Sucher zu einem einzigen optimierten Ranking.
 
 In |Fess| 15.8 wird die semantische Suche (Content-Chunking + Vektorsuche) als Kernfunktion
-bereitgestellt. Sobald Sie sie aktivieren, wird der semantische Sucher automatisch bei Rank Fusion
-registriert. Siehe :doc:`search-semantic` zur Konfiguration.
+bereitgestellt. Ist ``rank.fusion.mode`` nicht ``keyword`` (Standard), wird der
+semantische Sucher automatisch bei Rank Fusion registriert (siehe :ref:`rank-fusion-mode`).
+Siehe :doc:`search-semantic` zur Konfiguration.
 
 Die Rank Fusion-Funktion von |Fess| integriert mehrere Suchergebnisse,
 um genauere Suchergebnisse zu liefern.
@@ -48,11 +49,43 @@ Formel::
 
 .. note::
 
-   Führt |Fess| die Fusion durch (Standard), ist der Algorithmus fest auf RRF eingestellt und es
+   Führt |Fess| die Fusion durch (``rank.fusion.mode=legacy`` oder eine Suche, die die Suchmaschine nicht fusionieren kann), ist der Algorithmus fest auf RRF eingestellt und es
    wird keine Gewichtung einzelner Sucher unterstützt — der Beitrag jedes Suchers geht mit
    demselben Gewicht in die Summe ein, und die einzige Stellschraube für die Ranking-Tendenz ist
    ``rank.fusion.rank_constant``. Führt die Suchmaschine die Fusion durch, stehen andere
    Kombinationsverfahren und Gewichte pro Sucher zur Verfügung (siehe :ref:`rank-fusion-engine`).
+
+.. _rank-fusion-mode:
+
+Suchmodus (rank.fusion.mode)
+============================
+
+``rank.fusion.mode`` in ``fess_config.properties`` legt fest, wie eine Dokumentsuche die Stichwortsuche
+mit der Vektorsuche kombiniert. Eine Änderung erfordert einen Neustart von |Fess|. Unter Docker fügen Sie
+``-Dfess.config.rank.fusion.mode=hybrid`` zu ``FESS_JAVA_OPTS`` hinzu.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
+
+   * - Wert
+     - Verhalten
+   * - ``keyword``
+     - Standard. Nur Stichwortsuche. Es läuft nur der Hauptsucher (``default``), sodass weder der semantische Sucher noch ein von einem Plugin hinzugefügter Sucher teilnimmt.
+   * - ``hybrid``
+     - Für die Hybridsuche empfohlen. Die Suchmaschine fusioniert die Sucher zu einer Anfrage (siehe :ref:`rank-fusion-engine`). Eine Suche, die sie nicht fusionieren kann, fusioniert |Fess|.
+   * - ``legacy``
+     - Veraltet. |Fess| führt jeden Sucher aus und fusioniert ihre Ergebnisse selbst.
+   * - ``fusion``
+     - Experimentell. Wie ``hybrid``, aber die Suchmaschine fusioniert mit dem ``fusion``-Block von OpenSearch 3.10 oder höher anstelle einer Such-Pipeline (siehe :ref:`rank-fusion-mode-fusion`).
+
+Ein leerer Wert bedeutet ``keyword``. Ein unbekannter Wert wird ebenfalls als ``keyword`` behandelt, und
+|Fess| schreibt beim Start einen ERROR-Log.
+
+``content_chunker.search.enabled`` und ``rank.fusion.engine.enabled`` aus 15.10 und früher wurden entfernt
+und werden ignoriert. Beim Upgrade siehe :ref:`upgrade-1511-rank-fusion-mode`. Die Angabe von ``legacy`` in
+``rank.fusion.searchers`` hat nichts mit ``rank.fusion.mode=legacy`` zu tun: Sie wählt einen Sucher nur für
+die Stichwortsuche, den ``rank.fusion.mode=keyword`` ersetzt.
 
 Einstellungen
 =============
@@ -140,7 +173,7 @@ Diese Eigenschaft verhält sich wie folgt:
   (``SemanticChunkSearcher`` → ``semantic_chunk``). Der im Kern integrierte semantische Sucher
   (:doc:`search-semantic`) wird unter dem Namen ``semantic_chunk`` registriert.
 - Wird diese Eigenschaft nicht angegeben, werden alle registrierten Sucher verwendet. Stimmt keiner der angegebenen Namen mit einem registrierten Sucher überein, wird nur der ``default``-Sucher verwendet. Wenn Sie den im Kern integrierten semantischen Sucher (:doc:`search-semantic`) verwenden, müssen Sie diese Eigenschaft normalerweise überhaupt nicht setzen.
-- Die Ergebnisfusion durch Rank Fusion wird nur ausgeführt, wenn zwei oder mehr Sucher verfügbar sind. Bei nur einem verfügbaren Sucher wird keine Fusion durchgeführt und normale Suchergebnisse werden zurückgegeben.
+- Die Ergebnisfusion durch Rank Fusion wird nur ausgeführt, wenn zwei oder mehr Sucher verfügbar sind. Bei nur einem verfügbaren Sucher wird keine Fusion durchgeführt und normale Suchergebnisse werden zurückgegeben. Mit ``rank.fusion.mode=keyword`` (Standard) läuft nur der ``default``-Sucher.
 
 .. warning::
 
@@ -163,11 +196,7 @@ Diese Eigenschaft verhält sich wie folgt:
 Rank Fusion in der Suchmaschine
 ===============================
 
-.. note::
-
-   Diese Funktion ist experimentell. Sie kann in einer zukünftigen Version inkompatibel geändert oder entfernt werden (siehe :doc:`experimental-features`). Wenn Ihnen etwas auffällt, lassen Sie es uns bitte im Forum oder auf anderem Weg wissen.
-
-Mit ``rank.fusion.engine.enabled=true`` führt OpenSearch statt |Fess| die Fusion durch. Die
+Mit ``rank.fusion.mode=hybrid`` (empfohlen) führt OpenSearch statt |Fess| die Fusion durch. Die
 Abfragen der Sucher werden zu einer einzigen Suchanfrage (einer ``hybrid``-Abfrage)
 zusammengefasst, und eine OpenSearch-Such-Pipeline normalisiert und kombiniert die Scores. Da die
 Fusion in einer einzigen Anfrage erfolgt, beziehen sich auch die Gesamttrefferzahl und die
@@ -180,7 +209,7 @@ Minimaldistribution.
 Die Einstellungen gehören in ``fess_config.properties`` (eine Änderung erfordert einen Neustart
 von |Fess|)::
 
-    rank.fusion.engine.enabled=true
+    rank.fusion.mode=hybrid
     rank.fusion.combination.technique=rrf
     rank.fusion.normalization.technique=min_max
     rank.fusion.combination.weights=
@@ -193,9 +222,9 @@ von |Fess|)::
    * - Eigenschaft
      - Standard
      - Beschreibung
-   * - ``rank.fusion.engine.enabled``
-     - ``false``
-     - Bei ``true`` führt die Suchmaschine die Fusion durch.
+   * - ``rank.fusion.mode``
+     - ``keyword``
+     - Bei ``hybrid`` (oder ``fusion``) führt die Suchmaschine die Fusion durch (siehe :ref:`rank-fusion-mode`).
    * - ``rank.fusion.combination.technique``
      - ``rrf``
      - Wie die Scores kombiniert werden: ``rrf``, ``arithmetic_mean``, ``geometric_mean`` oder ``harmonic_mean``. Bei ``rrf`` wird ``rank.fusion.rank_constant`` als Konstante ``k`` verwendet, sodass sich dieselbe Formel ergibt wie bei der Fusion durch |Fess|.
@@ -207,7 +236,7 @@ von |Fess|)::
      - Gewicht pro Sucher als kommagetrennte ``name:weight``-Paare (zum Beispiel ``default:0.7,semantic_chunk:0.3``). Jedes Gewicht muss zwischen ``0.0`` und ``1.0`` liegen, die Gewichte müssen in der Summe ``1.0`` ergeben, und jeder an der Fusion beteiligte Sucher muss genannt werden. Bei leerem Wert werden die Sucher gleich gewichtet. Ein Wert, der diese Regeln nicht erfüllt, wird mit einer ERROR-Meldung protokolliert, und diese Suche wird von |Fess| fusioniert.
    * - ``rank.fusion.pagination_depth``
      - ``1000``
-     - Wie viele Ergebnisse jeder Sucher pro Shard zur Fusion beiträgt. Der Wert begrenzt, wie tief ein Client blättern kann, sowie die Menge der fusionierten Dokumente: Eine in der Suchmaschine fusionierte Suche kann höchstens so viele Ergebnisse durchblättern. Der an die Suchmaschine gesendete Wert überschreitet nie ``indexer.max.result.window.size``.
+     - Wie viele Ergebnisse jeder Sucher pro Shard zur Fusion beiträgt. Der Wert begrenzt, wie tief ein Client blättern kann, sowie die Menge der fusionierten Dokumente: Eine in der Suchmaschine fusionierte Suche kann höchstens so viele Ergebnisse durchblättern. Der an die Suchmaschine gesendete Wert überschreitet nie ``indexer.max.result.window.size``. Im Modus ``fusion`` ist er außerdem auf 1023 begrenzt.
 
 .. note::
 
@@ -248,7 +277,8 @@ Beachten Sie Folgendes, wenn die Suchmaschine die Fusion durchführt.
 - ``rank.fusion.window_size`` wird nur verwendet, wenn |Fess| die Fusion durchführt. Führt die
   Suchmaschine die Fusion durch, wird der Thread-Pool von ``rank.fusion.threads`` für den Aufbau
   der Abfragen der anderen Sucher als des Hauptsuchers verwendet.
-- Eine fusionierte Suche kann höchstens ``rank.fusion.pagination_depth`` Ergebnisse durchblättern,
+- Eine fusionierte Suche kann höchstens ``rank.fusion.pagination_depth`` Ergebnisse (im Modus
+  ``fusion`` höchstens 1023) durchblättern,
   weil die Suchmaschine nur die ersten ``rank.fusion.pagination_depth`` Ergebnisse jedes Suchers pro
   Shard fusioniert. Seitenanzahl, Link zur nächsten Seite und Seitennummern enden dort, und eine
   Seite, deren Startposition (``start``) ``rank.fusion.pagination_depth`` oder mehr beträgt, wird
@@ -257,7 +287,7 @@ Beachten Sie Folgendes, wenn die Suchmaschine die Fusion durchführt.
   die nach dem letzten fusionierten Ergebnis, aber innerhalb dieser Grenze beginnt (zum Beispiel
   über einen veralteten Link), wird leer zurückgegeben. Suchen, die nicht in der Suchmaschine
   fusioniert werden, lassen sich wie bisher bis ``index.max_result_window`` durchblättern.
-- Die Gesamttrefferzahl ist exakt, solange sie unter ``rank.fusion.pagination_depth`` liegt. Ab
+- Im Modus ``hybrid`` ist die Gesamttrefferzahl exakt, solange sie unter ``rank.fusion.pagination_depth`` liegt. Ab
   diesem Wert kann die Suchmaschine weniger Treffer zählen, als tatsächlich übereinstimmen; die
   Zahl wird daher als Untergrenze gemeldet (in der Such-API ist ``record_count_relation`` dann
   ``GREATER_THAN_OR_EQUAL_TO``).
@@ -273,23 +303,47 @@ Beachten Sie Folgendes, wenn die Suchmaschine die Fusion durchführt.
   :doc:`search-semantic`).
 - Das Feld ``searcher`` wird den Ergebnissen wie gewohnt hinzugefügt, ``rf_score`` jedoch nicht.
 
+.. _rank-fusion-mode-fusion:
+
+Modus fusion (experimentell)
+----------------------------
+
+.. note::
+
+   Dieser Modus ist experimentell. Er kann in einer zukünftigen Version inkompatibel geändert oder entfernt werden (siehe :doc:`experimental-features`). Wenn Ihnen etwas auffällt, lassen Sie es uns bitte im Forum oder auf anderem Weg wissen.
+
+Mit ``rank.fusion.mode=fusion`` werden die Abfragen der Sucher wie bei ``hybrid`` zusammengefasst, die
+Anfrage trägt jedoch anstelle einer Such-Pipeline den ``fusion``-Block der ``hybrid``-Abfrage, sodass sich
+die Rangfolge von ``hybrid`` unterscheidet. Erforderlich ist OpenSearch 3.10 oder höher mit aktivierter
+Hybrid-Fusion. Die obigen Einstellungen für Kombination, Normalisierung und Gewichte gelten ebenso wie die
+Fälle, in denen |Fess| die Ergebnisse selbst fusioniert. Die Unterschiede zu ``hybrid`` sind:
+
+- Die ``window_size`` des Blocks ist ``rank.fusion.pagination_depth``, begrenzt auf 1023 (und nicht über
+  ``indexer.max.result.window.size``). Eine Suche lässt sich daher durch höchstens 1023 Ergebnisse
+  blättern.
+- Die Suche zählt jeden Treffer, sodass die Gesamttrefferzahl nicht schon deshalb als Untergrenze
+  gemeldet wird, weil sie diese Tiefe erreicht.
+- Solange Suchergebnisse zusammengefasst werden (``result.collapsed``), werden Suchen wie bei ``hybrid``
+  gesendet, weil ein ``fusion``-Block sein Fenster ordnet, bevor die Ergebnisse zusammengefasst werden.
+- Lehnt der Cluster die Anfrage ab (etwa weil OpenSearch älter als 3.10 ist, nicht jeder Knoten neu genug
+  ist oder die Fusion abgeschaltet ist), schreibt |Fess| einen WARN-Log und fusioniert diese Suche selbst.
+  Die nächste Suche fragt wieder die Suchmaschine.
+
 Integration mit Hybridsuche
 ============================
 
 Rank Fusion ist besonders effektiv bei der Hybridsuche, die Schlüsselwortsuche
 und semantische Suche kombiniert. Um die semantische Suche zu nutzen, konfigurieren Sie die
-Content-Chunking-Funktion und setzen Sie anschließend ``content_chunker.search.enabled=true``.
+Content-Chunking-Funktion und setzen Sie anschließend ``rank.fusion.mode=hybrid``.
 
 .. warning::
 
-   Die Einstellungen unter ``content_chunker.*`` — etwa ``content_chunker.enabled`` oder
-   ``content_chunker.search.enabled`` — sind **Systemeigenschaften** und gehören nicht in
-   ``fess_config.properties``. Tragen Sie sie in ``conf/system.properties`` ein oder geben Sie
-   sie als JVM-Option an, zum Beispiel
-   ``-Dfess.system.content_chunker.search.enabled=true``. Einträge in
-   ``fess_config.properties`` bleiben wirkungslos. Zudem wird
-   ``content_chunker.search.enabled`` nur beim Start ausgewertet; nach dem Aktivieren ist daher
-   ein Neustart von |Fess| erforderlich.
+   Die Einstellungen unter ``content_chunker.*`` — etwa ``content_chunker.enabled`` — sind
+   **Systemeigenschaften** und gehören nicht in ``fess_config.properties``. Tragen Sie sie in
+   ``conf/system.properties`` ein oder geben Sie sie als JVM-Option an, zum Beispiel
+   ``-Dfess.system.content_chunker.enabled=true``. Einträge in ``fess_config.properties`` bleiben
+   wirkungslos. ``rank.fusion.mode`` ist dagegen eine Einstellung in ``fess_config.properties``, die beim
+   Start gelesen wird; starten Sie |Fess| nach einer Änderung neu.
 
 Siehe :doc:`search-semantic` für Details.
 
@@ -351,7 +405,7 @@ Gesamttrefferzahl und die Facettenzahlen die Vereinigungsmenge der Treffer von S
 und semantischer Suche. Jeder Sucher liefert höchstens ``rank.fusion.pagination_depth``
 Ergebnisse pro Shard, und der semantische Sucher ist zusätzlich auf
 ``content_chunker.search.knn.k`` begrenzt. Daher meldet dieselbe Anfrage je nach
-``rank.fusion.engine.enabled`` unterschiedliche Trefferzahlen und Facettenzahlen, und bei einem
+``rank.fusion.mode`` unterschiedliche Trefferzahlen und Facettenzahlen, und bei einem
 kleinen Index fallen sie tendenziell größer aus, wenn die Suchmaschine die Fusion durchführt, weil
 die semantische Suche ihre Treffer beisteuert.
 
@@ -362,7 +416,7 @@ Zusammenfassen von Ergebnissen und Rank Fusion
 
 „Doppelte Ergebnisse ausblenden“ (``result.collapsed``, ``minhash`` oder ``host``; siehe :doc:`../admin/general-guide`) wird nur auf die Anfrage des Hauptsuchers angewendet. Der semantische Sucher fasst seine Ergebnisse nicht zusammen. Bei Hybridsuche hat das die folgenden Auswirkungen.
 
-Führt |Fess| die Fusion durch (Standard):
+Führt |Fess| die Fusion durch (``rank.fusion.mode=legacy`` oder eine Suche, die die Suchmaschine nicht fusionieren kann):
 
 - Ein Dokument, das nur die semantische Suche gefunden hat, wird den fusionierten Ergebnissen auch dann hinzugefügt, wenn sein Host oder seine Gruppe ähnlicher Dokumente bereits unter den Treffern ist. Eine Antwort kann daher mehrere Treffer desselben Hosts enthalten.
 - ``record_count``, die Seitenzahl und die Trefferzahl des Suchprotokolls entsprechen der Zahl des Hauptsuchers plus der unter `Auswirkungen auf die Trefferzahl`_ beschriebenen Korrektur. Bei ``host`` ist es daher nicht die Zahl der Hosts.
@@ -373,7 +427,7 @@ Führt die Suchmaschine die Fusion durch (siehe :ref:`rank-fusion-engine`), wird
 - ``collapsed_docs_count`` eines Treffers zählt auch die Dokumente seiner Gruppe, die die semantische Suche gefunden hat. Die Auflistung von ``collapse_group`` ist eine Schlüsselwortsuche (der semantische Sucher läuft dabei nicht). Sie kann daher weniger Dokumente enthalten, als der Treffer angekündigt hat, und bei einem Treffer, den nur die semantische Suche gefunden hat, keines.
 - Eine Seite, die nach der letzten Gruppe beginnt (zum Beispiel über einen veralteten Link), ist die Ausnahme zu der oben beschriebenen leeren Seite: Sie wird nicht leer beantwortet. |Fess| fusioniert diese Suche selbst, sodass die Seite nicht zusammengefasst wird.
 
-Muss eine zusammengefasste Antwort einen Treffer pro Gruppe enthalten, lassen Sie die semantische Suche für diesen Zweck ausgeschaltet (eine Suche mit angegebener Sortierreihenfolge ist ohnehin reine Schlüsselwortsuche), oder wählen Sie die Fusion in der Suchmaschine und bleiben Sie bei den Seiten der Antwort.
+Muss eine zusammengefasste Antwort einen Treffer pro Gruppe enthalten, lassen Sie die semantische Suche für diesen Zweck mit ``rank.fusion.mode=keyword`` ausgeschaltet (eine Suche mit angegebener Sortierreihenfolge ist ohnehin reine Schlüsselwortsuche), oder wählen Sie die Fusion in der Suchmaschine und bleiben Sie bei den Seiten der Antwort.
 
 ``minhash`` und in Chunks aufgeteilte Dokumente
 -----------------------------------------------
@@ -496,7 +550,8 @@ Suchergebnisse weichen von Erwartungen ab
 **Prüfpunkte**:
 
 1. Prüfen Sie das Feld ``searcher`` (siehe „Fusionsergebnisse überprüfen“). Enthält es bei allen
-   Dokumenten nur ``["default"]``, liefert der semantische Sucher keine Ergebnisse.
+   Dokumenten nur ``["default"]``, liefert der semantische Sucher keine Ergebnisse. Prüfen Sie auch,
+   dass ``rank.fusion.mode`` nicht ``keyword`` (Standard) ist.
 2. Prüfen Sie, ob die semantische Suche übersprungen wird. Neben Anfragen, die Suchsyntax wie
    Phrasen enthalten, liefert der semantische Sucher auch bei sortierten Suchen,
    bei der Geolokalisierungssuche und bei der Suche nach ähnlichen Dokumenten keine Ergebnisse;
@@ -511,7 +566,8 @@ Suchergebnisse weichen von Erwartungen ab
    ab dem 201. Ergebnis), keine Fusion durchgeführt und nur der Hauptsucher verwendet. Wenn die
    Fusion mehr Ergebnisse abdecken soll, erhöhen Sie ``rank.fusion.window_size``. Führt die
    Suchmaschine die Fusion durch, gibt es diese Grenzen nicht: Jede Seite wird fusioniert, bis zu
-   ``rank.fusion.pagination_depth`` Ergebnisse (siehe :ref:`rank-fusion-engine`).
+   ``rank.fusion.pagination_depth`` Ergebnisse (im Modus ``fusion`` 1023; siehe
+   :ref:`rank-fusion-engine`).
 
 Suche ist langsam
 -----------------

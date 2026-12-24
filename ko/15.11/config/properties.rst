@@ -1499,6 +1499,9 @@ HTTP
   * - Name
     - Description
     - Default
+  * - rank.fusion.mode
+    - 문서 검색에서 키워드 검색과 벡터 검색을 결합하는 방식입니다. keyword: 키워드 검색만 수행합니다. hybrid: 검색 엔진이 서처들을 하나의 요청으로 융합하므로 패싯과 총 히트 수가 융합된 결과 집합을 나타냅니다. 하이브리드 검색에 권장합니다. fusion: [Experimental] hybrid와 같지만 검색 파이프라인 대신 OpenSearch 3.10 이상의 fusion 블록을 사용합니다. 최대 1023건까지 페이징할 수 있습니다. 검색 결과를 접는 동안에는 검색이 hybrid와 같은 형식으로 전송됩니다. legacy: [지원 중단 예정] Fess가 모든 서처를 실행하고 결과를 직접 융합합니다. 이 값을 변경하려면 다시 시작해야 합니다.
+    - ``keyword``
   * - rank.fusion.window_size
     - Rank Fusion의 윈도우 크기.
     - ``200``
@@ -1509,14 +1512,11 @@ HTTP
     - Rank Fusion의 스레드 수.
     - ``-1``
   * - rank.fusion.timeout
-    - 메인 검색기 이외의 검색기를 기다리는 최대 시간(밀리초)입니다. Fess가 결과를 직접 융합할 때(rank.fusion.engine.enabled=false)는 그 결과를, 검색 엔진이 융합할 때는 시맨틱 쿼리의 임베딩과 같은 쿼리를 기다립니다. 그때까지 응답하지 않은 검색기는 해당 검색에서 제외되며, 결과에는 부분 결과이며 타임아웃되었다는 표시가 붙습니다. 메인 검색기는 항상 기다립니다. 0 이하이면 제한 없이 기다립니다.
+    - 메인 검색기 이외의 검색기를 기다리는 최대 시간(밀리초)입니다. Fess가 결과를 직접 융합할 때(rank.fusion.mode=legacy)는 그 결과를, 검색 엔진이 융합할 때는 시맨틱 쿼리의 임베딩과 같은 쿼리를 기다립니다. 그때까지 응답하지 않은 검색기는 해당 검색에서 제외되며, 결과에는 부분 결과이며 타임아웃되었다는 표시가 붙습니다. 메인 검색기는 항상 기다립니다. 0 이하이면 제한 없이 기다립니다.
     - ``10000``
   * - rank.fusion.score_field
     - Rank Fusion의 스코어 필드.
     - ``rf_score``
-  * - rank.fusion.engine.enabled
-    - [Experimental] 검색 엔진이 Rank Fusion을 수행할지 여부입니다. true이면 참여할 수 있는 검색기가 자신의 쿼리를 하나의 요청에 제공하므로 패싯과 총 히트 건수는 융합된 결과 집합을 나타냅니다. false이면 Fess가 검색기의 결과를 직접 융합합니다.
-    - ``false``
   * - rank.fusion.combination.technique
     - 검색 엔진이 융합된 스코어를 결합하는 방식: rrf, arithmetic_mean, geometric_mean 또는 harmonic_mean.
     - ``rrf``

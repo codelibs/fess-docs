@@ -1499,6 +1499,9 @@ HTTP
   * - Name
     - Description
     - Default
+  * - rank.fusion.mode
+    - 文档搜索将关键词搜索与向量搜索相结合的方式。keyword：仅关键词搜索。hybrid：搜索引擎将各搜索器融合为一个请求，因此分面和总命中数描述的是融合后的结果集。推荐用于混合搜索。fusion：[Experimental] 与 hybrid 类似，但使用 OpenSearch 3.10 或更高版本的 fusion 块代替搜索管道。最多可翻页浏览 1023 条结果。在搜索结果被折叠期间，搜索按 hybrid 的方式发送。legacy：[已弃用] Fess 运行每个搜索器并自行融合其结果。更改此值需要重启。
+    - ``keyword``
   * - rank.fusion.window_size
     - Rank Fusion 的窗口大小。
     - ``200``
@@ -1509,14 +1512,11 @@ HTTP
     - Rank Fusion 的线程数。
     - ``-1``
   * - rank.fusion.timeout
-    - 等待主搜索器以外的搜索器的最长时间（毫秒）：当 Fess 自行融合结果时（rank.fusion.engine.enabled=false）等待它们的结果；当由搜索引擎融合时，等待它们的查询（例如语义查询的嵌入）。到那时仍未应答的搜索器将被排除在该次搜索之外，并且结果会被标记为部分结果和已超时。始终会等待主搜索器。0 或更小的值表示无限期等待。
+    - 等待主搜索器以外的搜索器的最长时间（毫秒）：当 Fess 自行融合结果时（rank.fusion.mode=legacy）等待它们的结果；当由搜索引擎融合时，等待它们的查询（例如语义查询的嵌入）。到那时仍未应答的搜索器将被排除在该次搜索之外，并且结果会被标记为部分结果和已超时。始终会等待主搜索器。0 或更小的值表示无限期等待。
     - ``10000``
   * - rank.fusion.score_field
     - Rank Fusion 的分数字段。
     - ``rf_score``
-  * - rank.fusion.engine.enabled
-    - [Experimental] 是否由搜索引擎执行 Rank Fusion。为 true 时，能够参与的搜索器会把各自的查询合并到同一个请求中，因此分面和总命中数描述的是融合后的结果集。为 false 时，由 Fess 自行融合各搜索器的结果。
-    - ``false``
   * - rank.fusion.combination.technique
     - 搜索引擎组合融合分数的方式：rrf、arithmetic_mean、geometric_mean 或 harmonic_mean。
     - ``rrf``

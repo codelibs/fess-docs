@@ -8,9 +8,9 @@ Aperçu
 La **recherche hybride** dans |Fess| combine la recherche traditionnelle par mots-clés (BM25) avec la **recherche sémantique (vectorielle)**, puis fusionne les deux ensembles de résultats grâce au **Rank Fusion** afin de produire des classements plus précis et plus pertinents. Le Rank Fusion intègre les résultats de plusieurs moteurs de recherche en un classement unique optimisé.
 
 Dans |Fess| 15.8, la recherche sémantique (chunking de contenu + recherche vectorielle) est
-fournie comme une fonctionnalité du cœur. Une fois activée, le moteur de recherche sémantique est
-enregistré automatiquement auprès du Rank Fusion. Voir :doc:`search-semantic` pour sa
-configuration.
+fournie comme une fonctionnalité du cœur. Lorsque ``rank.fusion.mode`` n'est pas ``keyword`` (valeur par
+défaut), le moteur de recherche sémantique est enregistré automatiquement auprès du Rank Fusion (voir
+:ref:`rank-fusion-mode`). Voir :doc:`search-semantic` pour sa configuration.
 
 La fonctionnalité Rank Fusion de |Fess| intègre plusieurs résultats de recherche pour
 fournir des résultats de recherche plus précis.
@@ -51,12 +51,44 @@ Formule :
 
 .. note::
 
-   Lorsque |Fess| effectue la fusion (par défaut), l'algorithme est fixé à RRF et la pondération
+   Lorsque |Fess| effectue la fusion (``rank.fusion.mode=legacy``, ou une recherche que le moteur de recherche ne peut pas fusionner), l'algorithme est fixé à RRF et la pondération
    par moteur de recherche n'est pas prise en charge : la contribution de chaque moteur est
    additionnée avec le même poids, et le seul paramètre permettant d'ajuster la tendance du
    classement est ``rank.fusion.rank_constant``. Lorsque la fusion est effectuée côté moteur de
    recherche, d'autres techniques de combinaison et une pondération par moteur sont disponibles
    (voir :ref:`rank-fusion-engine`).
+
+.. _rank-fusion-mode:
+
+Mode de recherche (rank.fusion.mode)
+====================================
+
+``rank.fusion.mode`` dans ``fess_config.properties`` détermine la façon dont une recherche de documents
+combine la recherche par mots-clés avec la recherche vectorielle. Une modification nécessite un redémarrage
+de |Fess|. Avec Docker, ajoutez ``-Dfess.config.rank.fusion.mode=hybrid`` à ``FESS_JAVA_OPTS``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
+
+   * - Valeur
+     - Comportement
+   * - ``keyword``
+     - Valeur par défaut. Recherche par mots-clés uniquement. Seul le moteur principal (``default``) s'exécute : ni le moteur sémantique ni un moteur ajouté par un plugin ne participent.
+   * - ``hybrid``
+     - Recommandé pour la recherche hybride. Le moteur de recherche fusionne les moteurs en une seule requête (voir :ref:`rank-fusion-engine`). Une recherche qu'il ne peut pas fusionner est fusionnée par |Fess|.
+   * - ``legacy``
+     - Obsolète. |Fess| exécute chaque moteur et fusionne lui-même leurs résultats.
+   * - ``fusion``
+     - Expérimental. Comme ``hybrid``, mais le moteur de recherche fusionne avec le bloc ``fusion`` d'OpenSearch 3.10 ou version ultérieure au lieu d'un pipeline de recherche (voir :ref:`rank-fusion-mode-fusion`).
+
+Une valeur vide signifie ``keyword``. Une valeur inconnue est également traitée comme ``keyword``, et |Fess|
+écrit un journal ERROR au démarrage.
+
+``content_chunker.search.enabled`` et ``rank.fusion.engine.enabled`` des versions 15.10 et antérieures ont été
+supprimés et sont ignorés. Lors d'une mise à niveau, voir :ref:`upgrade-1511-rank-fusion-mode`. Indiquer
+``legacy`` dans ``rank.fusion.searchers`` n'a aucun rapport avec ``rank.fusion.mode=legacy`` : cela désigne un
+moteur limité aux mots-clés, que ``rank.fusion.mode=keyword`` remplace.
 
 Configuration
 =============
@@ -152,7 +184,7 @@ Ce paramètre se comporte comme suit :
   (``SemanticChunkSearcher`` → ``semantic_chunk``). Le moteur de recherche sémantique intégré au
   cœur (:doc:`search-semantic`) est enregistré sous le nom ``semantic_chunk``.
 - Si ce paramètre n'est pas spécifié, tous les moteurs enregistrés sont utilisés. Si aucun des noms spécifiés ne correspond à un moteur enregistré, seul le moteur ``default`` est utilisé. Si vous utilisez le moteur de recherche sémantique intégré au cœur (:doc:`search-semantic`), vous n'avez normalement pas besoin de définir ce paramètre du tout.
-- La fusion des résultats n'est effectuée que lorsque deux moteurs de recherche ou plus sont disponibles. Lorsqu'un seul moteur est disponible, aucune fusion n'est effectuée et les résultats de recherche normaux sont retournés.
+- La fusion des résultats n'est effectuée que lorsque deux moteurs de recherche ou plus sont disponibles. Lorsqu'un seul moteur est disponible, aucune fusion n'est effectuée et les résultats de recherche normaux sont retournés. Avec ``rank.fusion.mode=keyword`` (valeur par défaut), seul le moteur ``default`` s'exécute.
 
 .. warning::
 
@@ -175,11 +207,7 @@ Ce paramètre se comporte comme suit :
 Rank Fusion dans le moteur de recherche
 =======================================
 
-.. note::
-
-   Cette fonctionnalité est expérimentale. Elle pourra changer de manière incompatible ou être supprimée dans une version future (voir :doc:`experimental-features`). Si vous remarquez un problème, signalez-le-nous, par exemple sur le forum.
-
-Définir ``rank.fusion.engine.enabled=true`` confie la fusion à OpenSearch plutôt qu'à |Fess|. Les
+Avec ``rank.fusion.mode=hybrid`` (recommandé), la fusion est confiée à OpenSearch plutôt qu'à |Fess|. Les
 requêtes des moteurs sont combinées en une seule requête de recherche (une requête ``hybrid``),
 et un pipeline de recherche OpenSearch normalise et combine les scores. La fusion ayant lieu en
 une seule requête, le nombre total de résultats et le nombre de résultats des facettes portent
@@ -194,7 +222,7 @@ redémarrage de |Fess|) :
 
 ::
 
-    rank.fusion.engine.enabled=true
+    rank.fusion.mode=hybrid
     rank.fusion.combination.technique=rrf
     rank.fusion.normalization.technique=min_max
     rank.fusion.combination.weights=
@@ -207,9 +235,9 @@ redémarrage de |Fess|) :
    * - Propriété
      - Défaut
      - Description
-   * - ``rank.fusion.engine.enabled``
-     - ``false``
-     - ``true`` confie la fusion au moteur de recherche.
+   * - ``rank.fusion.mode``
+     - ``keyword``
+     - ``hybrid`` (ou ``fusion``) confie la fusion au moteur de recherche (voir :ref:`rank-fusion-mode`).
    * - ``rank.fusion.combination.technique``
      - ``rrf``
      - Méthode de combinaison des scores : ``rrf``, ``arithmetic_mean``, ``geometric_mean`` ou ``harmonic_mean``. Avec ``rrf``, ``rank.fusion.rank_constant`` est utilisé comme constante ``k``, ce qui donne la même formule que lorsque |Fess| effectue la fusion.
@@ -221,7 +249,7 @@ redémarrage de |Fess|) :
      - Poids de chaque moteur de recherche, sous forme de paires ``nom:poids`` séparées par des virgules (par exemple ``default:0.7,semantic_chunk:0.3``). Chaque poids doit être compris entre ``0.0`` et ``1.0``, la somme des poids doit valoir ``1.0``, et chaque moteur participant à la fusion doit être nommé. Si la valeur est vide, les moteurs ont tous le même poids. Une valeur qui ne respecte pas ces règles est signalée par un journal ERROR, et la recherche concernée est fusionnée par |Fess|.
    * - ``rank.fusion.pagination_depth``
      - ``1000``
-     - Nombre de résultats que chaque moteur de recherche fournit à la fusion, par shard. Cette valeur borne la profondeur de pagination accessible à un client ainsi que l'ensemble des documents fusionnés : une recherche fusionnée côté moteur de recherche peut paginer au plus ce nombre de résultats. La valeur envoyée au moteur de recherche ne dépasse jamais ``indexer.max.result.window.size``.
+     - Nombre de résultats que chaque moteur de recherche fournit à la fusion, par shard. Cette valeur borne la profondeur de pagination accessible à un client ainsi que l'ensemble des documents fusionnés : une recherche fusionnée côté moteur de recherche peut paginer au plus ce nombre de résultats. La valeur envoyée au moteur de recherche ne dépasse jamais ``indexer.max.result.window.size``. En mode ``fusion``, elle est en outre limitée à 1023.
 
 .. note::
 
@@ -262,7 +290,8 @@ Gardez les points suivants à l'esprit lorsque la fusion est effectuée côté m
 - ``rank.fusion.window_size`` n'est utilisé que lorsque |Fess| effectue la fusion. Lorsque la
   fusion est effectuée côté moteur de recherche, le pool de threads de ``rank.fusion.threads``
   sert à construire les requêtes des moteurs de recherche autres que le moteur principal.
-- Une recherche fusionnée peut paginer au plus ``rank.fusion.pagination_depth`` résultats, car
+- Une recherche fusionnée peut paginer au plus ``rank.fusion.pagination_depth`` résultats (au plus
+  1023 en mode ``fusion``), car
   le moteur de recherche ne fusionne que les ``rank.fusion.pagination_depth`` premiers résultats de
   chaque moteur, par shard. Le nombre de pages, le lien vers la page suivante et les numéros de
   page s'arrêtent là, et une page dont la position de départ (``start``) vaut
@@ -272,7 +301,7 @@ Gardez les points suivants à l'esprit lorsque la fusion est effectuée côté m
   dernier résultat fusionné mais dans cette limite (par exemple depuis un lien périmé) est renvoyée
   vide. Les recherches qui ne sont pas fusionnées côté moteur de recherche peuvent toujours paginer
   jusqu'à ``index.max_result_window``.
-- Le nombre total de résultats est exact tant qu'il reste inférieur à
+- En mode ``hybrid``, le nombre total de résultats est exact tant qu'il reste inférieur à
   ``rank.fusion.pagination_depth``. À partir de cette valeur, le moteur de recherche peut compter
   moins de résultats qu'il n'y en a réellement : le nombre est donc signalé comme une borne
   inférieure (dans l'API de recherche, ``record_count_relation`` vaut
@@ -288,23 +317,48 @@ Gardez les points suivants à l'esprit lorsque la fusion est effectuée côté m
   le restreindre (voir :doc:`search-semantic`).
 - Le champ ``searcher`` est ajouté aux résultats comme d'habitude, mais pas ``rf_score``.
 
+.. _rank-fusion-mode-fusion:
+
+Mode fusion (Experimental)
+--------------------------
+
+.. note::
+
+   Ce mode est expérimental. Il pourra changer de manière incompatible ou être supprimé dans une version future (voir :doc:`experimental-features`). Si vous remarquez un problème, signalez-le-nous, par exemple sur le forum.
+
+Avec ``rank.fusion.mode=fusion``, les requêtes des moteurs sont combinées comme avec ``hybrid``, mais la
+requête porte le bloc ``fusion`` de la requête ``hybrid`` au lieu d'un pipeline de recherche : le classement
+diffère donc de celui de ``hybrid``. Ce mode nécessite OpenSearch 3.10 ou version ultérieure avec la fusion
+hybride activée. Les réglages de combinaison, de normalisation et de pondération ci-dessus s'appliquent,
+tout comme les cas dans lesquels |Fess| fusionne lui-même les résultats. Les différences avec ``hybrid``
+sont les suivantes.
+
+- La ``window_size`` du bloc est ``rank.fusion.pagination_depth``, limitée à 1023 (et sans dépasser
+  ``indexer.max.result.window.size``) : une recherche peut donc paginer au plus 1023 résultats.
+- La recherche compte toutes les correspondances : le nombre total de résultats n'est pas signalé comme une
+  borne inférieure du seul fait qu'il atteint cette profondeur.
+- Tant que les résultats de recherche sont réduits (``result.collapsed``), les recherches sont envoyées comme
+  avec ``hybrid``, car un bloc ``fusion`` classe sa fenêtre avant que les résultats ne soient réduits.
+- Lorsque le cluster refuse la requête (par exemple OpenSearch est antérieur à la version 3.10, tous les
+  nœuds ne sont pas assez récents ou la fusion est désactivée), |Fess| écrit un journal WARN et fusionne
+  lui-même cette recherche. La recherche suivante interroge de nouveau le moteur de recherche.
+
 Intégration avec la recherche hybride
 =======================================
 
 Le Rank Fusion est particulièrement efficace pour la recherche hybride, qui combine la
 recherche par mots-clés et la recherche sémantique. Pour utiliser la recherche sémantique,
 configurez la fonctionnalité de chunking de contenu, puis définissez
-``content_chunker.search.enabled=true``.
+``rank.fusion.mode=hybrid``.
 
 .. warning::
 
-   Les réglages ``content_chunker.*``, tels que ``content_chunker.enabled`` ou
-   ``content_chunker.search.enabled``, sont des **propriétés système** et non des réglages de
-   ``fess_config.properties``. Définissez-les dans ``conf/system.properties``, ou fournissez-les
-   en tant qu'option JVM sous la forme ``-Dfess.system.content_chunker.search.enabled=true``.
-   Les écrire dans ``fess_config.properties`` reste sans effet. Par ailleurs,
-   ``content_chunker.search.enabled`` n'étant évalué qu'au démarrage, un redémarrage de |Fess|
-   est nécessaire après son activation.
+   Les réglages ``content_chunker.*``, tels que ``content_chunker.enabled``, sont des **propriétés
+   système** et non des réglages de ``fess_config.properties``. Définissez-les dans
+   ``conf/system.properties``, ou fournissez-les en tant qu'option JVM sous la forme
+   ``-Dfess.system.content_chunker.enabled=true``. Les écrire dans ``fess_config.properties`` reste sans
+   effet. ``rank.fusion.mode``, en revanche, est un réglage de ``fess_config.properties`` lu au
+   démarrage : redémarrez |Fess| après l'avoir modifié.
 
 Voir :doc:`search-semantic` pour plus de détails.
 
@@ -369,7 +423,7 @@ nombre total de résultats et les nombres de résultats des facettes portent sur
 résultats de la recherche par mots-clés et de la recherche sémantique. Chaque moteur apporte au
 plus ``rank.fusion.pagination_depth`` résultats par shard, et le moteur sémantique est en outre
 limité par ``content_chunker.search.knn.k``. Pour une même requête, le nombre total de résultats
-et ceux des facettes diffèrent donc selon ``rank.fusion.engine.enabled`` ; sur un petit index, ils
+et ceux des facettes diffèrent donc selon ``rank.fusion.mode`` ; sur un petit index, ils
 tendent à être plus élevés lorsque la fusion est effectuée côté moteur de recherche, car la
 recherche sémantique apporte ses résultats.
 
@@ -380,7 +434,7 @@ Réduction des résultats et Rank Fusion
 
 « Réduire les résultats en double » (``result.collapsed``, ``minhash`` ou ``host`` ; voir :doc:`../admin/general-guide`) s'applique uniquement à la requête du moteur principal. Le moteur sémantique ne réduit pas ses résultats. Cela a les effets suivants lorsque la recherche hybride est utilisée.
 
-Lorsque |Fess| effectue la fusion (par défaut) :
+Lorsque |Fess| effectue la fusion (``rank.fusion.mode=legacy``, ou une recherche que le moteur de recherche ne peut pas fusionner) :
 
 - Un document trouvé uniquement par la recherche sémantique est ajouté aux résultats fusionnés même si son hôte ou son groupe de documents similaires figure déjà parmi les résultats. Une même réponse peut donc contenir plusieurs résultats du même hôte.
 - ``record_count``, le nombre de pages et le nombre de résultats du journal de recherche correspondent au nombre du moteur principal plus la correction décrite dans `Impact sur le nombre de résultats`_. Avec ``host``, ce n'est donc pas le nombre d'hôtes.
@@ -391,7 +445,7 @@ Lorsque la fusion est effectuée côté moteur de recherche (voir :ref:`rank-fus
 - ``collapsed_docs_count`` d'un résultat compte aussi les documents de son groupe trouvés par la recherche sémantique. La liste de ``collapse_group`` est une recherche par mots-clés (le moteur sémantique n'est pas exécuté) ; elle peut donc contenir moins de documents que le résultat n'en annonçait, et aucun pour un résultat trouvé uniquement par la recherche sémantique.
 - Une page qui commence après le dernier groupe (par exemple depuis un lien périmé) est l'exception à la page vide décrite plus haut : elle n'est pas renvoyée vide. |Fess| effectue lui-même la fusion de cette recherche, de sorte que la page n'est pas réduite.
 
-Lorsqu'une réponse réduite doit contenir un résultat par groupe, laissez la recherche sémantique désactivée pour cet usage (une recherche qui spécifie un ordre de tri est déjà limitée aux mots-clés), ou choisissez la fusion côté moteur de recherche et restez dans les pages de la réponse.
+Lorsqu'une réponse réduite doit contenir un résultat par groupe, laissez la recherche sémantique désactivée pour cet usage avec ``rank.fusion.mode=keyword`` (une recherche qui spécifie un ordre de tri est déjà limitée aux mots-clés), ou choisissez la fusion côté moteur de recherche et restez dans les pages de la réponse.
 
 ``minhash`` et documents découpés en chunks
 -------------------------------------------
@@ -518,7 +572,8 @@ Les résultats de recherche diffèrent des attentes
 
 1. Vérifier le champ ``searcher`` (voir « Vérification des résultats de fusion »). Si tous les
    documents ne contiennent que ``["default"]``, le moteur de recherche sémantique ne retourne
-   aucun résultat.
+   aucun résultat. Vérifiez aussi que ``rank.fusion.mode`` n'est pas ``keyword`` (valeur par
+   défaut).
 2. Vérifier que la recherche sémantique n'est pas ignorée. Outre les requêtes contenant une
    syntaxe de recherche telle que des phrases, les recherches triées,
    la recherche par géolocalisation et la recherche de documents similaires font que le moteur de
@@ -535,7 +590,7 @@ Les résultats de recherche diffèrent des attentes
    et seul le moteur principal est utilisé. Pour que la fusion couvre davantage de résultats,
    augmentez ``rank.fusion.window_size``. Lorsque la fusion est effectuée côté moteur de
    recherche, ces limites n'existent pas : toutes les pages sont fusionnées, jusqu'à
-   ``rank.fusion.pagination_depth`` résultats (voir :ref:`rank-fusion-engine`).
+   ``rank.fusion.pagination_depth`` résultats (1023 en mode ``fusion`` ; voir :ref:`rank-fusion-engine`).
 
 La recherche est lente
 -----------------------

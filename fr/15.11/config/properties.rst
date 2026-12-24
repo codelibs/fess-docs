@@ -1499,6 +1499,9 @@ Index
   * - Name
     - Description
     - Default
+  * - rank.fusion.mode
+    - La façon dont une recherche de documents combine la recherche par mots-clés avec la recherche vectorielle. keyword : recherche par mots-clés uniquement. hybrid : le moteur de recherche fusionne les searchers en une seule requête, de sorte que les facettes et le nombre total de résultats décrivent l'ensemble fusionné. Recommandé pour la recherche hybride. fusion : [Experimental] comme hybrid, mais avec le bloc fusion d'OpenSearch 3.10 ou version ultérieure au lieu d'un pipeline de recherche. La pagination porte sur 1023 résultats au maximum. Tant que les résultats de recherche sont regroupés, les recherches sont envoyées comme avec hybrid. legacy : [Obsolète] Fess exécute chaque searcher et fusionne lui-même leurs résultats. La modification de cette valeur nécessite un redémarrage.
+    - ``keyword``
   * - rank.fusion.window_size
     - Taille de la fenêtre pour le rank fusion.
     - ``200``
@@ -1509,14 +1512,11 @@ Index
     - Nombre de threads pour le rank fusion.
     - ``-1``
   * - rank.fusion.timeout
-    - Durée maximale (millisecondes) d'attente des searchers autres que le searcher principal : de leurs résultats lorsque Fess les fusionne lui-même (rank.fusion.engine.enabled=false), et de leurs requêtes, comme l'embedding de la requête sémantique, lorsque le moteur de recherche les fusionne. Un searcher qui n'a pas répondu d'ici là est exclu de cette recherche, et les résultats sont marqués comme partiels et expirés. Le searcher principal est toujours attendu. 0 ou moins attend sans limite.
+    - Durée maximale (millisecondes) d'attente des searchers autres que le searcher principal : de leurs résultats lorsque Fess les fusionne lui-même (rank.fusion.mode=legacy), et de leurs requêtes, comme l'embedding de la requête sémantique, lorsque le moteur de recherche les fusionne. Un searcher qui n'a pas répondu d'ici là est exclu de cette recherche, et les résultats sont marqués comme partiels et expirés. Le searcher principal est toujours attendu. 0 ou moins attend sans limite.
     - ``10000``
   * - rank.fusion.score_field
     - Champ de score pour le rank fusion.
     - ``rf_score``
-  * - rank.fusion.engine.enabled
-    - [Experimental] Indique si le moteur de recherche effectue le rank fusion. Si true, les searchers pouvant y participer apportent leurs requêtes à une seule requête, de sorte que les facettes et le nombre total de hits décrivent l'ensemble de résultats fusionné. Si false, Fess fusionne lui-même les résultats des searchers.
-    - ``false``
   * - rank.fusion.combination.technique
     - Manière dont le moteur de recherche combine les scores fusionnés : rrf, arithmetic_mean, geometric_mean ou harmonic_mean.
     - ``rrf``

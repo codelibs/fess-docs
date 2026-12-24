@@ -1158,6 +1158,9 @@ msgstr "ファセットクエリの定義。"
 msgid "Ranking"
 msgstr "ランキング"
 
+msgid "How a document search combines the keyword search with vector search. keyword: keyword search only. hybrid: the search engine fuses the searchers into one request, so facets and total hits describe the fused result set. Recommended for hybrid search. fusion: [Experimental] like hybrid, using the fusion block of OpenSearch 3.10 or later instead of a search pipeline. It pages through at most 1023 results. While search results are collapsed, searches are sent as in hybrid. legacy: [Deprecated] Fess runs every searcher and fuses their results itself. Changing this value needs a restart."
+msgstr "文書検索でキーワード検索とベクトル検索を組み合わせる方法。keyword: キーワード検索のみ。hybrid: 検索エンジンがサーチャーを1つのリクエストに融合するため、ファセットと総ヒット数は融合後の結果セットを表します。ハイブリッド検索に推奨します。fusion: [Experimental] hybridと同様ですが、検索パイプラインの代わりにOpenSearch 3.10以降のfusionブロックを使用します。ページングできるのは最大1023件です。検索結果を折り畳んでいる間、検索はhybridと同じ形式で送信されます。legacy: [非推奨] Fessがすべてのサーチャーを実行し、結果を自分で融合します。この値の変更には再起動が必要です。"
+
 msgid "Window size for rank fusion."
 msgstr "ランクフュージョンのウィンドウサイズ。"
 
@@ -1167,14 +1170,11 @@ msgstr "ランクフュージョンのランク定数。"
 msgid "Number of threads for rank fusion."
 msgstr "ランクフュージョンのスレッド数。"
 
-msgid "Maximum time (milliseconds) to wait for the searchers other than the main one: for their results when Fess fuses them itself (rank.fusion.engine.enabled=false), and for their queries, such as the embedding of the semantic query, when the search engine fuses them. A searcher that has not answered by then is left out of that search, and the results are flagged as partial and timed out. The main searcher is always waited for. 0 or less waits without a limit."
-msgstr "メイン以外のサーチャーを待機する最大時間（ミリ秒）。Fessが結果を自分で融合する場合（rank.fusion.engine.enabled=false）はその結果を、検索エンジンが融合する場合はセマンティッククエリの埋め込みなどのクエリを待ちます。それまでに応答しなかったサーチャーはその検索から除外され、結果は部分的かつタイムアウトとしてマークされます。メインのサーチャーは常に待機されます。0以下の場合は制限なしで待機します。"
+msgid "Maximum time (milliseconds) to wait for the searchers other than the main one: for their results when Fess fuses them itself (rank.fusion.mode=legacy), and for their queries, such as the embedding of the semantic query, when the search engine fuses them. A searcher that has not answered by then is left out of that search, and the results are flagged as partial and timed out. The main searcher is always waited for. 0 or less waits without a limit."
+msgstr "メイン以外のサーチャーを待機する最大時間（ミリ秒）。Fessが結果を自分で融合する場合（rank.fusion.mode=legacy）はその結果を、検索エンジンが融合する場合はセマンティッククエリの埋め込みなどのクエリを待ちます。それまでに応答しなかったサーチャーはその検索から除外され、結果は部分的かつタイムアウトとしてマークされます。メインのサーチャーは常に待機されます。0以下の場合は制限なしで待機します。"
 
 msgid "Score field for rank fusion."
 msgstr "ランクフュージョンのスコアフィールド。"
-
-msgid "[Experimental] Whether the search engine performs rank fusion. When true, the searchers that can take part contribute their queries to a single request, so facets and total hits describe the fused result set. When false, Fess fuses the searchers' results itself."
-msgstr "[Experimental] 検索エンジンがランクフュージョンを行うかどうか。trueの場合、参加できるサーチャーが単一のリクエストにクエリを提供するため、ファセットと総ヒット数は融合後の結果セットを表します。falseの場合、Fessがサーチャーの結果を自分で融合します。"
 
 msgid "How the search engine combines the fused scores: rrf, arithmetic_mean, geometric_mean or harmonic_mean."
 msgstr "検索エンジンが融合したスコアを結合する方法: rrf、arithmetic_mean、geometric_mean、harmonic_meanのいずれか。"
