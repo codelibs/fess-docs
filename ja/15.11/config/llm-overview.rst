@@ -41,7 +41,7 @@ AI検索モードの検索ステップを含むすべての検索でRank Fusion�
    * - OpenAI
      - ``openai``
      - ``fess-llm-openai``
-     - OpenAI社のクラウドAPI。GPT-5などのモデルを利用可能。
+     - OpenAI社のクラウドAPI。GPT-6などのモデルを利用可能。
    * - Google Gemini
      - ``gemini``
      - ``fess-llm-gemini``

@@ -7,7 +7,7 @@ Overview
 
 This page explains how to configure the ``fess-llm-openai`` plugin so |Fess| can use OpenAI for its **AI search mode (RAG: Retrieval-Augmented Generation)** — answering natural-language questions from your enterprise search index with cited sources. |Fess| calls the OpenAI API to run RAG over your crawled documents with GPT models.
 
-OpenAI is a cloud service that provides high-performance Large Language Models (LLM), including GPT-4.
+OpenAI is a cloud service that provides high-performance Large Language Models (LLM), including GPT-6.
 |Fess| can use the OpenAI API to implement AI mode functionality.
 
 Using OpenAI enables high-quality response generation powered by state-of-the-art AI models.
@@ -27,14 +27,11 @@ Main models available with OpenAI:
 
 - ``gpt-6-luna`` - Default model, efficient for focused, high-volume tasks
 - ``gpt-6.1-terra`` - More capable, higher-priced model
-- ``gpt-4o`` - High-performance multimodal model
-- ``gpt-4o-mini`` - Lightweight version of GPT-4o
-- ``o3-mini`` - Lightweight reasoning-focused model
-- ``o4-mini`` - Next-generation lightweight reasoning model
+- ``gpt-6.2-sol`` - Highest tier and highest price of the three
 
 .. note::
    For the latest information on available models, see `OpenAI Models <https://platform.openai.com/docs/models>`__.
-   OpenAI shuts down ``gpt-5``, ``gpt-5-mini`` and ``gpt-5-nano`` on 2026-12-11.
+   OpenAI shut down ``gpt-5``, ``gpt-5-mini`` and ``gpt-5-nano`` on 2026-12-11.
 
 .. note::
    When using o1/o3/o4 series or gpt-5/gpt-6 series models, |Fess| automatically uses the OpenAI API ``max_completion_tokens`` parameter. No configuration changes are required.
@@ -123,7 +120,7 @@ Recommended Configuration (Production)
     # OpenAI API key
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-    # Model setting (use high-performance model)
+    # Model setting (example of a more capable, higher-priced model than the default)
     rag.llm.openai.model=gpt-6.1-terra
 
     # API endpoint (usually no change needed)
@@ -456,14 +453,9 @@ Configuration Examples
 
 ::
 
-    # Set reasoning effort to high for answer generation with o3-mini
-    rag.llm.openai.model=o3-mini
+    # Set reasoning effort to high for answer generation with gpt-6.1-terra
+    rag.llm.openai.model=gpt-6.1-terra
     rag.llm.openai.answer.reasoning.effort=high
-
-    # Set top_p and penalties for answer generation with gpt-4o
-    rag.llm.openai.model=gpt-4o
-    rag.llm.openai.answer.top.p=0.9
-    rag.llm.openai.answer.frequency.penalty=0.5
 
 Configuration via JVM Options
 =============================
@@ -573,32 +565,20 @@ Guidelines for selecting models based on intended use.
 
 .. list-table::
    :header-rows: 1
-   :widths: 25 20 20 35
+   :widths: 25 15 60
 
    * - Model
      - Cost
-     - Quality
      - Use Case
    * - ``gpt-6-luna``
-     - Medium
-     - High
-     - Balanced use cases (recommended)
-   * - ``gpt-4o-mini``
-     - Low-Medium
-     - High
-     - Cost-focused use cases
+     - Low
+     - Default model, for focused, high-volume tasks (OpenAI's replacement for ``gpt-5-nano``)
    * - ``gpt-6.1-terra``
-     - High
-     - Highest
-     - Complex reasoning, when high quality is needed
-   * - ``gpt-4o``
-     - Medium-High
-     - Highest
-     - When multimodal support is needed
-   * - ``o3-mini`` / ``o4-mini``
      - Medium
-     - Highest
-     - Reasoning tasks such as math and coding
+     - More capable than ``gpt-6-luna`` (OpenAI's replacement for ``gpt-5-mini``)
+   * - ``gpt-6.2-sol``
+     - High
+     - Highest tier of the three (OpenAI's replacement for ``gpt-5``)
 
 Cost Reference
 --------------
@@ -679,8 +659,6 @@ Timeout
 1. Extend timeout duration::
 
     rag.llm.openai.timeout=180000
-
-2. Consider using a faster model (e.g., gpt-6-luna)
 
 Debug Settings
 --------------

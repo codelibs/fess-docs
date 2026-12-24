@@ -36,7 +36,7 @@ Proveedores compatibles
    * - OpenAI
      - ``openai``
      - ``fess-llm-openai``
-     - API en la nube de OpenAI. Disponible para modelos como GPT-5.
+     - API en la nube de OpenAI. Disponible para modelos como GPT-6.
    * - Google Gemini
      - ``gemini``
      - ``fess-llm-gemini``

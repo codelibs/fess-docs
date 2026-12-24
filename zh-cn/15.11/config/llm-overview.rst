@@ -38,7 +38,7 @@ Rank Fusion，无需为了让语义搜索器参与其中而进行 AI 搜索模�
    * - OpenAI
      - ``openai``
      - ``fess-llm-openai``
-     - OpenAI 公司的云 API。可使用 GPT-5 等模型。
+     - OpenAI 公司的云 API。可使用 GPT-6 等模型。
    * - Google Gemini
      - ``gemini``
      - ``fess-llm-gemini``

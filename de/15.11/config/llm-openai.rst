@@ -7,7 +7,7 @@ OpenAI-Konfiguration (KI-Suche / RAG)
 
 Diese Seite erläutert, wie Sie das Plugin ``fess-llm-openai`` konfigurieren, damit |Fess| OpenAI für seinen **KI-Suchmodus (RAG: Retrieval-Augmented Generation)** nutzen kann — die Beantwortung natürlichsprachlicher Fragen aus Ihrem Unternehmens-Suchindex mit zitierten Quellen. |Fess| ruft die OpenAI-API auf, um RAG über Ihre gecrawlten Dokumente mit GPT-Modellen auszuführen.
 
-OpenAI ist ein Cloud-Dienst, der leistungsstarke große Sprachmodelle (LLM) wie GPT-4 anbietet.
+OpenAI ist ein Cloud-Dienst, der leistungsstarke große Sprachmodelle (LLM) wie GPT-6 anbietet.
 |Fess| kann die OpenAI-API verwenden, um die KI-Suchmodus-Funktion zu realisieren.
 
 Durch die Verwendung von OpenAI wird eine hochwertige Antwortgenerierung durch modernste KI-Modelle ermöglicht.
@@ -27,14 +27,11 @@ Hauptsächlich verfügbare Modelle bei OpenAI:
 
 - ``gpt-6-luna`` - Standardmodell, effizient für klar umrissene Aufgaben in großer Zahl
 - ``gpt-6.1-terra`` - Leistungsfähigeres, teureres Modell
-- ``gpt-4o`` - Hochleistungs-Multimodalmodell
-- ``gpt-4o-mini`` - Kompaktversion von GPT-4o
-- ``o3-mini`` - Leichtgewichtiges Modell für Schlussfolgerungen
-- ``o4-mini`` - Leichtgewichtiges Modell der nächsten Generation für Schlussfolgerungen
+- ``gpt-6.2-sol`` - Höchste Stufe und höchster Preis der drei
 
 .. note::
    Aktuelle Informationen zu verfügbaren Modellen finden Sie unter `OpenAI Models <https://platform.openai.com/docs/models>`__.
-   OpenAI stellt ``gpt-5``, ``gpt-5-mini`` und ``gpt-5-nano`` zum 11.12.2026 ein.
+   OpenAI hat ``gpt-5``, ``gpt-5-mini`` und ``gpt-5-nano`` am 11.12.2026 eingestellt.
 
 .. note::
    Bei Verwendung von Modellen der o1/o3/o4-Serie oder der gpt-5/gpt-6-Serie verwendet |Fess| automatisch den OpenAI-API-Parameter ``max_completion_tokens``. Eine Konfigurationsänderung ist nicht erforderlich.
@@ -130,7 +127,7 @@ Empfohlene Konfiguration (Produktionsumgebung)
     # OpenAI API-Schlüssel
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-    # Modelleinstellungen (Hochleistungsmodell verwenden)
+    # Modelleinstellung (Beispiel mit einem leistungsfähigeren, teureren Modell als dem Standard)
     rag.llm.openai.model=gpt-6.1-terra
 
     # API-Endpunkt (normalerweise keine Änderung erforderlich)
@@ -456,14 +453,9 @@ Konfigurationsbeispiel
 
 ::
 
-    # Reasoning-Effort für die Antwortgenerierung mit o3-mini auf high setzen
-    rag.llm.openai.model=o3-mini
+    # Reasoning-Effort für die Antwortgenerierung mit gpt-6.1-terra auf high setzen
+    rag.llm.openai.model=gpt-6.1-terra
     rag.llm.openai.answer.reasoning.effort=high
-
-    # top_p und Strafen für die Antwortgenerierung mit gpt-4o konfigurieren
-    rag.llm.openai.model=gpt-4o
-    rag.llm.openai.answer.top.p=0.9
-    rag.llm.openai.answer.frequency.penalty=0.5
 
 Konfiguration über JVM-Optionen
 ===============================
@@ -573,32 +565,20 @@ Richtlinien zur Modellauswahl je nach Verwendungszweck.
 
 .. list-table::
    :header-rows: 1
-   :widths: 25 20 20 35
+   :widths: 25 15 60
 
    * - Modell
      - Kosten
-     - Qualität
      - Anwendungsfall
    * - ``gpt-6-luna``
-     - Mittel
-     - Hoch
-     - Ausgewogener Einsatz (empfohlen)
-   * - ``gpt-4o-mini``
-     - Niedrig-Mittel
-     - Hoch
-     - Kostenorientierter Einsatz
+     - Niedrig
+     - Standardmodell für klar umrissene Aufgaben in großer Zahl (von OpenAI genannter Nachfolger von ``gpt-5-nano``)
    * - ``gpt-6.1-terra``
-     - Hoch
-     - Sehr hoch
-     - Komplexe Schlussfolgerungen, wenn hohe Qualität erforderlich
-   * - ``gpt-4o``
-     - Mittel-Hoch
-     - Sehr hoch
-     - Wenn Multimodal-Unterstützung erforderlich ist
-   * - ``o3-mini`` / ``o4-mini``
      - Mittel
-     - Sehr hoch
-     - Schlussfolgerungsaufgaben wie Mathematik und Programmierung
+     - Leistungsfähiger als ``gpt-6-luna`` (von OpenAI genannter Nachfolger von ``gpt-5-mini``)
+   * - ``gpt-6.2-sol``
+     - Hoch
+     - Höchste Stufe der drei (von OpenAI genannter Nachfolger von ``gpt-5``)
 
 Kostenrichtlinien
 -----------------
@@ -679,8 +659,6 @@ Timeout
 1. Verlängern Sie die Timeout-Zeit::
 
     rag.llm.openai.timeout=180000
-
-2. Erwägen Sie ein schnelleres Modell (gpt-6-luna usw.)
 
 Debug-Einstellungen
 -------------------

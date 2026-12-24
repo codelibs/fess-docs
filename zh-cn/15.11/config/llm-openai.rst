@@ -7,7 +7,7 @@ OpenAI配置（AI搜索 / RAG）
 
 本页说明如何配置 ``fess-llm-openai`` 插件，以便 |Fess| 使用 OpenAI 实现其\ **AI搜索模式（RAG：Retrieval-Augmented Generation）** —— 基于引用来源，直接从您的企业搜索索引回答自然语言问题。|Fess| 会调用 OpenAI API，使用 GPT 模型对已爬取的文档执行 RAG。
 
-OpenAI是提供GPT-4等高性能大型语言模型（LLM）的云服务。
+OpenAI是提供GPT-6等高性能大型语言模型（LLM）的云服务。
 |Fess| 可以使用OpenAI API实现AI搜索模式功能。
 
 使用OpenAI，可以通过最先进的AI模型生成高质量的回答。
@@ -27,14 +27,11 @@ OpenAI可用的主要模型：
 
 - ``gpt-6-luna`` - 默认模型，适用于大批量任务的高效模型
 - ``gpt-6.1-terra`` - 能力更强、价格更高的模型
-- ``gpt-4o`` - 高性能多模态模型
-- ``gpt-4o-mini`` - GPT-4o的轻量版
-- ``o3-mini`` - 专为推理优化的轻量模型
-- ``o4-mini`` - 下一代专为推理优化的轻量模型
+- ``gpt-6.2-sol`` - 三者中级别最高、价格也最高的模型
 
 .. note::
    可用模型的最新信息请查阅 `OpenAI Models <https://platform.openai.com/docs/models>`__
-   OpenAI 于 2026-12-11 停止提供 ``gpt-5`` 、 ``gpt-5-mini`` 和 ``gpt-5-nano`` 。
+   OpenAI 已于 2026-12-11 停止提供 ``gpt-5`` 、 ``gpt-5-mini`` 和 ``gpt-5-nano`` 。
 
 .. note::
    使用o1/o3/o4系列或gpt-5/gpt-6系列模型时，|Fess| 会自动使用OpenAI API的 ``max_completion_tokens`` 参数。无需更改配置。
@@ -130,7 +127,7 @@ OpenAI集成功能以插件形式提供。使用前需要安装 ``fess-llm-opena
     # OpenAI API密钥
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-    # 模型设置（使用高性能模型）
+    # 模型设置（使用比默认模型能力更强、价格更高的模型的示例）
     rag.llm.openai.model=gpt-6.1-terra
 
     # API端点（通常无需更改）
@@ -456,14 +453,9 @@ OpenAI官方端点（ ``https://api.openai.com`` ）通过 ``Authorization: Bear
 
 ::
 
-    # 对o3-mini在生成回答时将推理effort设置为high
-    rag.llm.openai.model=o3-mini
+    # 对gpt-6.1-terra在生成回答时将推理effort设置为high
+    rag.llm.openai.model=gpt-6.1-terra
     rag.llm.openai.answer.reasoning.effort=high
-
-    # 对gpt-4o在生成回答时设置top_p和惩罚
-    rag.llm.openai.model=gpt-4o
-    rag.llm.openai.answer.top.p=0.9
-    rag.llm.openai.answer.frequency.penalty=0.5
 
 通过 JVM 选项配置
 =================
@@ -573,32 +565,20 @@ OpenAI客户端会共享 |Fess| 整体的HTTP代理配置。请在 ``fess_config
 
 .. list-table::
    :header-rows: 1
-   :widths: 25 20 20 35
+   :widths: 25 15 60
 
    * - 模型
      - 成本
-     - 质量
      - 用途
    * - ``gpt-6-luna``
-     - 中
-     - 高
-     - 均衡用途（推荐）
-   * - ``gpt-4o-mini``
-     - 低～中
-     - 高
-     - 成本优先的用途
+     - 低
+     - 默认模型，适用于目标明确的大批量任务（OpenAI 指定的 ``gpt-5-nano`` 的替代模型）
    * - ``gpt-6.1-terra``
-     - 高
-     - 最高
-     - 复杂推理、需要高质量
-   * - ``gpt-4o``
-     - 中～高
-     - 最高
-     - 需要多模态支持
-   * - ``o3-mini`` / ``o4-mini``
      - 中
-     - 最高
-     - 数学、编程等推理任务
+     - 能力强于 ``gpt-6-luna`` （OpenAI 指定的 ``gpt-5-mini`` 的替代模型）
+   * - ``gpt-6.2-sol``
+     - 高
+     - 三者中级别最高（OpenAI 指定的 ``gpt-5`` 的替代模型）
 
 成本估算
 ------------
@@ -679,8 +659,6 @@ OpenAI API端的限制因账户Tier而异：
 1. 延长超时时间::
 
     rag.llm.openai.timeout=180000
-
-2. 考虑使用更快的模型（如gpt-6-luna等）
 
 调试设置
 ------------

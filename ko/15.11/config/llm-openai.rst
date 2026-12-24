@@ -7,7 +7,7 @@ OpenAI 설정 (AI 검색 / RAG)
 
 이 페이지에서는 |Fess|\ 가 OpenAI를 **AI 검색 모드(RAG: Retrieval-Augmented Generation)** — 검색 인덱스를 기반으로 자연어 질문에 출처를 인용하여 답변하는 기능 — 에 사용할 수 있도록 ``fess-llm-openai`` 플러그인을 설정하는 방법을 설명합니다. |Fess|\ 는 OpenAI API를 호출하여 GPT 모델로 크롤링한 문서에 대해 RAG를 수행합니다.
 
-OpenAI는 GPT-4를 비롯한 고성능 대규모 언어 모델(LLM)을 제공하는 클라우드 서비스입니다.
+OpenAI는 GPT-6를 비롯한 고성능 대규모 언어 모델(LLM)을 제공하는 클라우드 서비스입니다.
 |Fess|\ 에서는 OpenAI API를 사용하여 AI 검색 모드 기능을 구현할 수 있습니다.
 
 OpenAI를 사용하면 최첨단 AI 모델을 통한 고품질 응답 생성이 가능합니다.
@@ -27,14 +27,11 @@ OpenAI에서 이용 가능한 주요 모델:
 
 - ``gpt-6-luna`` - 기본 모델(대량 처리에 적합한 고효율 모델)
 - ``gpt-6.1-terra`` - 성능이 더 높고 가격이 더 높은 모델
-- ``gpt-4o`` - 고성능 멀티모달 모델
-- ``gpt-4o-mini`` - GPT-4o의 경량 버전
-- ``o3-mini`` - 추론 특화 경량 모델
-- ``o4-mini`` - 차세대 추론 특화 경량 모델
+- ``gpt-6.2-sol`` - 세 모델 중 최상위이며 가격도 가장 높은 모델
 
 .. note::
    이용 가능한 모델의 최신 정보는 `OpenAI Models <https://platform.openai.com/docs/models>`__\ 에서 확인할 수 있습니다.
-   ``gpt-5`` , ``gpt-5-mini`` , ``gpt-5-nano`` 는 OpenAI가 2026-12-11에 제공을 종료하는 모델입니다.
+   OpenAI는 2026-12-11에 ``gpt-5`` , ``gpt-5-mini`` , ``gpt-5-nano`` 의 제공을 종료했습니다.
 
 .. note::
    o1/o3/o4 계열 또는 gpt-5/gpt-6 계열 모델을 사용하는 경우, |Fess|\ 는 OpenAI API의 ``max_completion_tokens`` 파라미터를 자동으로 사용합니다. 설정 변경은 필요 없습니다.
@@ -130,7 +127,7 @@ OpenAI 연계 기능은 플러그인으로 제공됩니다. 사용하려면 ``fe
     # OpenAI API 키
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-    # 모델 설정(고성능 모델 사용)
+    # 모델 설정(기본 모델보다 성능과 가격이 높은 모델의 예)
     rag.llm.openai.model=gpt-6.1-terra
 
     # API 엔드포인트(일반적으로 변경 불필요)
@@ -456,14 +453,9 @@ o1/o3/o4 계열 또는 gpt-5/gpt-6 계열 추론 모델을 사용하는 경우, 
 
 ::
 
-    # o3-mini로 답변 생성 시 추론 effort를 high로 설정
-    rag.llm.openai.model=o3-mini
+    # gpt-6.1-terra로 답변 생성 시 추론 effort를 high로 설정
+    rag.llm.openai.model=gpt-6.1-terra
     rag.llm.openai.answer.reasoning.effort=high
-
-    # gpt-4o로 답변 생성 시 top_p와 페널티 설정
-    rag.llm.openai.model=gpt-4o
-    rag.llm.openai.answer.top.p=0.9
-    rag.llm.openai.answer.frequency.penalty=0.5
 
 JVM 옵션 설정
 =============
@@ -573,32 +565,20 @@ Microsoft Azure를 통해 OpenAI 모델을 사용하는 경우 API 엔드포인�
 
 .. list-table::
    :header-rows: 1
-   :widths: 25 20 20 35
+   :widths: 25 15 60
 
    * - 모델
      - 비용
-     - 품질
      - 용도
    * - ``gpt-6-luna``
-     - 중간
-     - 높음
-     - 균형 잡힌 용도(권장)
-   * - ``gpt-4o-mini``
-     - 낮음~중간
-     - 높음
-     - 비용 중시 용도
+     - 낮음
+     - 기본 모델. 대상을 좁힌 대량 처리용(OpenAI가 안내하는 ``gpt-5-nano`` 의 후속)
    * - ``gpt-6.1-terra``
-     - 높음
-     - 최고
-     - 복잡한 추론, 고품질이 필요한 경우
-   * - ``gpt-4o``
-     - 중간~높음
-     - 최고
-     - 멀티모달 지원이 필요한 경우
-   * - ``o3-mini`` / ``o4-mini``
      - 중간
-     - 최고
-     - 수학, 코딩 등의 추론 태스크
+     - ``gpt-6-luna`` 보다 고성능(OpenAI가 안내하는 ``gpt-5-mini`` 의 후속)
+   * - ``gpt-6.2-sol``
+     - 높음
+     - 세 모델 중 최상위(OpenAI가 안내하는 ``gpt-5`` 의 후속)
 
 비용 기준
 ------------
@@ -679,8 +659,6 @@ OpenAI 계정의 Tier에 따라 ``rag.llm.openai.max.concurrent.requests`` 를 �
 1. 타임아웃 시간 연장::
 
     rag.llm.openai.timeout=180000
-
-2. 더 빠른 모델(gpt-6-luna 등) 검토
 
 디버그 설정
 ------------

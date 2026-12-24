@@ -36,7 +36,7 @@ Supported Providers
    * - OpenAI
      - ``openai``
      - ``fess-llm-openai``
-     - OpenAI's cloud API. Enables use of models such as GPT-5.
+     - OpenAI's cloud API. Enables use of models such as GPT-6.
    * - Google Gemini
      - ``gemini``
      - ``fess-llm-gemini``

@@ -7,7 +7,7 @@ OpenAIの設定（AI検索 / RAG）
 
 このページでは、|Fess| がOpenAIを **AI検索モード（RAG: Retrieval-Augmented Generation）** で利用できるように ``fess-llm-openai`` プラグインを設定する方法を説明します。AI検索モードは、自然言語の質問に対して社内の検索インデックスから引用元付きで回答します。|Fess| はOpenAI APIを呼び出し、GPTモデルでクロール済みドキュメントに対するRAGを実行します。
 
-OpenAIは、GPT-4をはじめとする高性能な大規模言語モデル（LLM）を提供するクラウドサービスです。
+OpenAIは、GPT-6をはじめとする高性能な大規模言語モデル（LLM）を提供するクラウドサービスです。
 |Fess| ではOpenAI APIを使用してAI検索モード機能を実現できます。
 
 OpenAIを使用することで、最先端のAIモデルによる高品質な回答生成が可能になります。
@@ -27,14 +27,11 @@ OpenAIで利用可能な主なモデル:
 
 - ``gpt-6-luna`` - デフォルトのモデル（大量の処理向けの高効率モデル）
 - ``gpt-6.1-terra`` - より高性能で高価格のモデル
-- ``gpt-4o`` - 高性能マルチモーダルモデル
-- ``gpt-4o-mini`` - GPT-4oの軽量版
-- ``o3-mini`` - 推論特化の軽量モデル
-- ``o4-mini`` - 推論特化の次世代軽量モデル
+- ``gpt-6.2-sol`` - 3 つの中で最上位で、価格も最も高いモデル
 
 .. note::
    利用可能なモデルの最新情報は `OpenAI Models <https://platform.openai.com/docs/models>`__ で確認できます。
-   ``gpt-5`` 、 ``gpt-5-mini`` 、 ``gpt-5-nano`` は、OpenAI が 2026-12-11 に提供を終了するモデルです。
+   OpenAI は ``gpt-5`` 、 ``gpt-5-mini`` 、 ``gpt-5-nano`` の提供を 2026-12-11 に終了しました。
 
 .. note::
    o1/o3/o4系やgpt-5/gpt-6系のモデルを使用する場合、|Fess| はOpenAI APIの ``max_completion_tokens`` パラメータを自動的に使用します。設定の変更は不要です。
@@ -130,7 +127,7 @@ OpenAI連携機能はプラグインとして提供されています。使用�
     # OpenAI APIキー
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-    # モデル設定（高性能モデルを使用）
+    # モデル設定（既定より高性能で高価格のモデルの例）
     rag.llm.openai.model=gpt-6.1-terra
 
     # APIエンドポイント（通常は変更不要）
@@ -456,14 +453,9 @@ o1/o3/o4系やgpt-5/gpt-6系の推論モデルを使用する場合、|Fess| は
 
 ::
 
-    # o3-miniで回答生成時の推論effortをhighに設定
-    rag.llm.openai.model=o3-mini
+    # gpt-6.1-terraで回答生成時の推論effortをhighに設定
+    rag.llm.openai.model=gpt-6.1-terra
     rag.llm.openai.answer.reasoning.effort=high
-
-    # gpt-4oで回答生成時のtop_pとペナルティを設定
-    rag.llm.openai.model=gpt-4o
-    rag.llm.openai.answer.top.p=0.9
-    rag.llm.openai.answer.frequency.penalty=0.5
 
 JVMオプションでの設定
 =====================
@@ -572,32 +564,20 @@ Microsoft Azure経由でOpenAIモデルを使用する場合は、APIエンド�
 
 .. list-table::
    :header-rows: 1
-   :widths: 25 20 20 35
+   :widths: 25 15 60
 
    * - モデル
      - コスト
-     - 品質
      - 用途
    * - ``gpt-6-luna``
-     - 中
-     - 高
-     - バランスの取れた用途（推奨）
-   * - ``gpt-4o-mini``
-     - 低〜中
-     - 高
-     - コスト重視の用途
+     - 低
+     - 既定のモデル。対象を絞った大量の処理向け（OpenAI が示す ``gpt-5-nano`` の後継）
    * - ``gpt-6.1-terra``
-     - 高
-     - 最高
-     - 複雑な推論、高品質が必要な場合
-   * - ``gpt-4o``
-     - 中〜高
-     - 最高
-     - マルチモーダル対応が必要な場合
-   * - ``o3-mini`` / ``o4-mini``
      - 中
-     - 最高
-     - 数学・コーディングなどの推論タスク
+     - ``gpt-6-luna`` より高性能（OpenAI が示す ``gpt-5-mini`` の後継）
+   * - ``gpt-6.2-sol``
+     - 高
+     - 3 つの中で最上位（OpenAI が示す ``gpt-5`` の後継）
 
 コストの目安
 ------------
@@ -678,8 +658,6 @@ OpenAIアカウントのTierに応じて ``rag.llm.openai.max.concurrent.request
 1. タイムアウト時間を延長::
 
     rag.llm.openai.timeout=180000
-
-2. より高速なモデル（gpt-6-luna等）を検討
 
 デバッグ設定
 ------------

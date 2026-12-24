@@ -41,7 +41,7 @@ AI 검색 모드는 전용 벡터 인덱스가 아닌 |Fess|\ 의 표준 검색 
    * - OpenAI
      - ``openai``
      - ``fess-llm-openai``
-     - OpenAI의 클라우드 API. GPT-5 등의 모델 이용 가능.
+     - OpenAI의 클라우드 API. GPT-6 등의 모델 이용 가능.
    * - Google Gemini
      - ``gemini``
      - ``fess-llm-gemini``

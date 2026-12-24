@@ -37,7 +37,7 @@ Fournisseurs pris en charge
    * - OpenAI
      - ``openai``
      - ``fess-llm-openai``
-     - API cloud d'OpenAI. Permet d'utiliser des modèles comme GPT-5.
+     - API cloud d'OpenAI. Permet d'utiliser des modèles comme GPT-6.
    * - Google Gemini
      - ``gemini``
      - ``fess-llm-gemini``

@@ -7,7 +7,7 @@ Descripción general
 
 Esta página explica cómo configurar el plugin ``fess-llm-openai`` para que |Fess| pueda usar OpenAI en su **modo de búsqueda IA (RAG: Retrieval-Augmented Generation)** — respondiendo preguntas en lenguaje natural a partir de su índice de búsqueda empresarial con fuentes citadas. |Fess| llama a la API de OpenAI para ejecutar RAG sobre sus documentos rastreados con modelos GPT.
 
-OpenAI es un servicio en la nube que proporciona modelos de lenguaje grandes (LLM) de alto rendimiento, comenzando con GPT-4.
+OpenAI es un servicio en la nube que proporciona modelos de lenguaje grandes (LLM) de alto rendimiento, comenzando con GPT-6.
 |Fess| puede utilizar la API de OpenAI para implementar la funcionalidad de modo de búsqueda IA.
 
 Al usar OpenAI, es posible generar respuestas de alta calidad con modelos de IA de última generación.
@@ -27,14 +27,11 @@ Principales modelos disponibles en OpenAI:
 
 - ``gpt-6-luna`` - Modelo predeterminado, eficiente para tareas concretas de gran volumen
 - ``gpt-6.1-terra`` - Modelo más capaz y de mayor precio
-- ``gpt-4o`` - Modelo multimodal de alto rendimiento
-- ``gpt-4o-mini`` - Versión ligera de GPT-4o
-- ``o3-mini`` - Modelo ligero especializado en razonamiento
-- ``o4-mini`` - Modelo ligero de próxima generación especializado en razonamiento
+- ``gpt-6.2-sol`` - El de nivel y precio más altos de los tres
 
 .. note::
    Para la información más reciente sobre modelos disponibles, consulte `OpenAI Models <https://platform.openai.com/docs/models>`__.
-   OpenAI retira ``gpt-5``, ``gpt-5-mini`` y ``gpt-5-nano`` el 11-12-2026.
+   OpenAI retiró ``gpt-5``, ``gpt-5-mini`` y ``gpt-5-nano`` el 11-12-2026.
 
 .. note::
    Al usar modelos de la serie o1/o3/o4 o de la serie gpt-5/gpt-6, |Fess| utiliza automáticamente el parámetro ``max_completion_tokens`` de la API de OpenAI. No se requieren cambios de configuración.
@@ -130,7 +127,7 @@ Configuración recomendada (entorno de producción)
     # Clave API de OpenAI
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-    # Configuración del modelo (usar modelo de alto rendimiento)
+    # Configuración del modelo (ejemplo con un modelo más capaz y caro que el predeterminado)
     rag.llm.openai.model=gpt-6.1-terra
 
     # Endpoint de API (normalmente no necesita cambios)
@@ -456,14 +453,9 @@ Ejemplo de configuración
 
 ::
 
-    # Configurar reasoning effort en high para la generación de respuestas con o3-mini
-    rag.llm.openai.model=o3-mini
+    # Configurar reasoning effort en high para la generación de respuestas con gpt-6.1-terra
+    rag.llm.openai.model=gpt-6.1-terra
     rag.llm.openai.answer.reasoning.effort=high
-
-    # Configurar top_p y penalizaciones para la generación de respuestas con gpt-4o
-    rag.llm.openai.model=gpt-4o
-    rag.llm.openai.answer.top.p=0.9
-    rag.llm.openai.answer.frequency.penalty=0.5
 
 Configuración vía opciones JVM
 ==============================
@@ -573,32 +565,20 @@ Guía para la selección de modelos según el propósito de uso.
 
 .. list-table::
    :header-rows: 1
-   :widths: 25 20 20 35
+   :widths: 25 15 60
 
    * - Modelo
      - Costo
-     - Calidad
      - Uso
    * - ``gpt-6-luna``
-     - Medio
-     - Alta
-     - Uso equilibrado (recomendado)
-   * - ``gpt-4o-mini``
-     - Bajo-Medio
-     - Alta
-     - Uso con prioridad en costos
+     - Bajo
+     - Modelo predeterminado, para tareas concretas de gran volumen (sustituto de ``gpt-5-nano`` indicado por OpenAI)
    * - ``gpt-6.1-terra``
-     - Alto
-     - Máxima
-     - Razonamiento complejo, cuando se requiere alta calidad
-   * - ``gpt-4o``
-     - Medio-Alto
-     - Máxima
-     - Cuando se requiere soporte multimodal
-   * - ``o3-mini`` / ``o4-mini``
      - Medio
-     - Máxima
-     - Tareas de razonamiento como matemáticas y programación
+     - Más capaz que ``gpt-6-luna`` (sustituto de ``gpt-5-mini`` indicado por OpenAI)
+   * - ``gpt-6.2-sol``
+     - Alto
+     - El nivel más alto de los tres (sustituto de ``gpt-5`` indicado por OpenAI)
 
 Estimación de costos
 --------------------
@@ -679,8 +659,6 @@ Tiempo de espera agotado
 1. Aumentar el tiempo de espera::
 
     rag.llm.openai.timeout=180000
-
-2. Considerar usar un modelo más rápido (como gpt-6-luna)
 
 Configuración de depuración
 ---------------------------
