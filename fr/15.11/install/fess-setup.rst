@@ -456,9 +456,14 @@ Avec ``aws``, un plugin manquant donne un avertissement et non un échec. Lorsqu
 ``default``.
 
 L'URL du moteur est ``--url``, sinon la variable d'environnement ``SEARCH_ENGINE_HTTP_URL``, sinon
-``http://localhost:9200``. ``bin/fess-setup`` ne lit pas ``bin/fess.in.sh`` : indiquez donc
+``search_engine.http.url`` dans ``fess_config.properties`` (``http://localhost:9200`` par défaut).
+La commande se connecte avec ``search_engine.username`` et ``search_engine.password`` et fait
+confiance aux certificats de ``search_engine.http.ssl.certificate_authorities`` ; comme pour
+``rekey``, les variables d'environnement ``FESS_CONFIG_*`` fonctionnent aussi. ``bin/fess-setup`` ne lit pas ``bin/fess.in.sh`` : indiquez donc
 ``--url`` lorsqu'OpenSearch se trouve ailleurs. L'absence de Node.js est seulement signalée, sauf si
 ``--playwright`` est indiqué, auquel cas elle constitue un échec.
+Un |Fess| démarré par ``bin/fess`` préfère le ``SEARCH_ENGINE_HTTP_URL`` de ``bin/fess.in.sh`` à
+``search_engine.http.url`` : vérifiez donc l'URL de la ligne ``Engine``.
 
 La commande se termine avec le code ``0`` lorsqu'aucune vérification n'a échoué, même si certaines
 ont produit des avertissements, et avec le code ``1`` sinon.
