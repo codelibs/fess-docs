@@ -180,7 +180,7 @@ FSS は ``/api/v1`` を呼び出すため、15.10 では ``fess-webapp-v1-api`` 
    * - データの置き場所
      - インデックスは自社で運用する OpenSearch に置きます。LLM や埋め込みに外部のサービスを使う場合は、質問や文書の本文がそのサービスに送られます
    * - 運用の形態
-     - 自社で運用するソフトウェアです。Docker、Linux（ZIP・RPM・DEB）、Windows に導入できます。Kubernetes でも動かせますが、公式の Helm チャートはありません
+     - 自社で運用するソフトウェアです。Docker、Linux（ZIP・RPM・DEB）、Windows に導入できます。Kubernetes では、CodeLibs が公開している `Helm チャート <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__ を使えます
    * - 費用とサポート
      - ライセンス費用はかかりません。費用はサーバーと運用の工数です。商用サポートは `各種サポートサービス <https://fess.codelibs.org/ja/support-services.html>`__ で案内しています
    * - 変更の自由度

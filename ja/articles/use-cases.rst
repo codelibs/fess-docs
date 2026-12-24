@@ -178,8 +178,8 @@ Fess を複数台にする場合は、［全般］の設定、``fess_config.prop
 - 組織ごとに検索画面や対象を分ける場合は、仮想ホストを使うか、Fess のインスタンスを分けます（:doc:`guide-13`）
 - 検索ログで、結果が 0 件の語やクリックされない語を定期的に確認します（:doc:`guide-08`）
 
-Kubernetes で動かすこともできますが、公式の Helm チャートは提供されていません。
-Docker Compose のファイルを変換するか、マニフェストを自分で作ります（`Docker でのインストール (詳細) <https://fess.codelibs.org/ja/stable/install/install-docker.html>`__ の FAQ）。
+Kubernetes で動かす場合は、CodeLibs が公開している `Helm チャート <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__ を使えます。
+詳しくは `Docker でのインストール (詳細) <https://fess.codelibs.org/ja/stable/install/install-docker.html>`__ の FAQ を参照してください。
 
 大規模な環境での導入は、`商用サポート <../support-services.html>`__ の利用も検討してください。
 

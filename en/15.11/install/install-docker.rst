@@ -596,8 +596,15 @@ Depending on your network environment, the download may take some time.
 Q: Can I run this on Kubernetes?
 --------------------------------
 
-A: Yes, it is possible. You can convert the Docker Compose files into Kubernetes manifests using a tool such as ``kompose``,
-or create your own manifests to operate on Kubernetes (an official Helm chart is not provided).
+A: Yes. CodeLibs publishes a `Helm chart for Fess <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__ for Fess 15.10.
+By default, it deploys Fess together with a single-node OpenSearch.
+
+::
+
+    $ helm install fess oci://ghcr.io/codelibs/charts/fess --version 0.1.0 --namespace fess --create-namespace
+
+For production use, set the administrator password and the cipher key before the first start, as described in the chart's README.
+You can also convert the Docker Compose files with a tool such as ``kompose``, or write your own manifests.
 
 Q: How do I update the containers?
 ----------------------------------

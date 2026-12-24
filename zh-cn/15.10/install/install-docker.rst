@@ -596,8 +596,15 @@ A：Fess 和 OpenSearch 的镜像会在首次启动时下载，合计需要几 G
 Q: 可以在 Kubernetes 上运行吗？
 -------------------------------
 
-A：可以。可以使用 ``kompose`` 等工具将 Docker Compose 文件转换为 Kubernetes 清单，
-也可以自行编写清单进行运维（官方未提供 Helm chart）。
+A：可以。CodeLibs 针对 Fess 15.10 发布了 `Fess 的 Helm Chart <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__\ 。
+默认情况下，它会将 Fess 与单节点 OpenSearch 一起部署。
+
+::
+
+    $ helm install fess oci://ghcr.io/codelibs/charts/fess --version 0.1.0 --namespace fess --create-namespace
+
+用于生产环境时，请按照 Chart 的 README，在首次启动之前设置管理员密码和加密密钥。
+也可以使用 ``kompose`` 等工具转换 Docker Compose 文件，或者自行编写清单进行运维。
 
 Q: 如何更新容器？
 -----------------

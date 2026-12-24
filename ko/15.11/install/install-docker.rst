@@ -596,8 +596,15 @@ A: Fess와 OpenSearch의 이미지는 처음 시작할 때 다운로드되며, �
 Q: Kubernetes에서의 운용이 가능합니까?
 --------------------------------------------
 
-A: 가능합니다. Docker Compose 파일을 ``kompose`` 등의 도구로 Kubernetes 매니페스트로 변환하거나,
-직접 매니페스트를 작성하여 운용할 수 있습니다(공식 Helm 차트는 제공되지 않습니다).
+A: 가능합니다. CodeLibs가 Fess 15.10용 `Fess Helm 차트 <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__\ 를 공개하고 있습니다.
+기본적으로 단일 노드 OpenSearch와 함께 Fess를 배포합니다.
+
+::
+
+    $ helm install fess oci://ghcr.io/codelibs/charts/fess --version 0.1.0 --namespace fess --create-namespace
+
+운영 환경에서는 차트의 README에 따라 최초 시작 전에 관리자 비밀번호와 암호화 키를 설정하십시오.
+Docker Compose 파일을 ``kompose`` 등의 도구로 변환하거나, 직접 매니페스트를 작성하여 운용할 수도 있습니다.
 
 Q: 컨테이너 업데이트는 어떻게 수행합니까?
 --------------------------------------------------

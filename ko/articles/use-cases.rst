@@ -178,8 +178,8 @@ Fess를 여러 대로 운영하는 경우 [일반]의 설정, ``fess_config.prop
 - 조직별로 검색 화면이나 대상을 나누려면 가상 호스트를 사용하거나 Fess 인스턴스를 나눕니다(:doc:`guide-13`)
 - 검색 로그에서 결과가 0건인 단어나 클릭되지 않는 단어를 정기적으로 확인합니다(:doc:`guide-08`)
 
-Kubernetes에서 실행할 수도 있지만, 공식 Helm 차트는 제공되지 않습니다.
-Docker Compose 파일을 변환하거나 매니페스트를 직접 만듭니다(`Docker 설치 (상세) <https://fess.codelibs.org/ko/stable/install/install-docker.html>`__\ 의 FAQ).
+Kubernetes에서 실행하는 경우에는 CodeLibs가 공개하는 `Helm 차트 <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__\ 를 사용할 수 있습니다.
+자세한 내용은 `Docker 설치 (상세) <https://fess.codelibs.org/ko/stable/install/install-docker.html>`__\ 의 FAQ를 참조하십시오.
 
 대규모 환경에 도입할 때는 `상용 지원 <../support-services.html>`__ 이용도 검토하십시오.
 

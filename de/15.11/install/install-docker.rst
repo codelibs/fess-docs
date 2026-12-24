@@ -596,8 +596,15 @@ Je nach Netzwerkumgebung kann der Download einige Zeit in Anspruch nehmen.
 F: Ist ein Betrieb unter Kubernetes möglich?
 -----------------------------------------------
 
-A: Ja, das ist möglich. Sie können die Docker Compose-Dateien mit Tools wie ``kompose`` in Kubernetes-Manifeste konvertieren
-oder eigene Manifeste erstellen und damit betreiben (ein offizielles Helm-Chart wird nicht bereitgestellt).
+A: Ja. CodeLibs veröffentlicht ein `Helm-Chart für Fess <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__ für Fess 15.10.
+Standardmäßig stellt es Fess zusammen mit einem OpenSearch mit einem einzelnen Knoten bereit.
+
+::
+
+    $ helm install fess oci://ghcr.io/codelibs/charts/fess --version 0.1.0 --namespace fess --create-namespace
+
+Setzen Sie für den Produktivbetrieb vor dem ersten Start das Administratorpasswort und den Chiffrierschlüssel, wie im README des Charts beschrieben.
+Sie können auch die Docker-Compose-Dateien mit einem Tool wie ``kompose`` konvertieren oder eigene Manifeste erstellen.
 
 F: Wie aktualisiert man die Container?
 ------------------------------------------

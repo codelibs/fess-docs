@@ -180,7 +180,7 @@ FSS 会调用 ``/api/v1``\ ，因此在 15.10 中需要 ``fess-webapp-v1-api`` �
    * - 数据存放位置
      - 索引存放在自行运维的 OpenSearch 中。如果对 LLM 或嵌入使用外部服务，问题和文档正文会被发送到该服务
    * - 运维形态
-     - 自行运维的软件。可以通过 Docker、Linux（ZIP、RPM、DEB）、Windows 安装。也可以在 Kubernetes 上运行，但没有官方的 Helm Chart
+     - 自行运维的软件。可以通过 Docker、Linux（ZIP、RPM、DEB）、Windows 安装。在 Kubernetes 上可以使用 CodeLibs 发布的 `Helm Chart <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__
    * - 费用与支持
      - 不需要许可证费用。费用为服务器和运维工时。商业支持请参见 `商业支持 <https://fess.codelibs.org/zh-cn/support-services.html>`__
    * - 修改的自由度
