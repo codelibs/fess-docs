@@ -697,7 +697,7 @@ The prompt of the AI summary is fixed in |Fess|; it is not read from the ``fess_
 - ``rag.llm.{provider}.searchsummary.thinking.budget``
 - the provider-specific keys of the ``searchsummary`` prompt type, such as ``rag.llm.ollama.searchsummary.thinking.level``, ``rag.llm.openai.searchsummary.reasoning.effort`` and ``rag.llm.bedrock.searchsummary.additional.model.request.fields``
 
-``{provider}`` is replaced with the provider name. See the pages of each provider (:doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`, :doc:`llm-claude`) for the values and the defaults. The 15.11 LLM plugins give ``searchsummary`` the same built-in defaults of the generation parameters (such as temperature and max.tokens) as ``summary``. ``rag.llm.{provider}.searchsummary.context.max.chars`` is not used by the AI summary; ``rag.summary.context.max.chars`` is. The concurrency limit of the provider (``rag.llm.{provider}.max.concurrent.requests``) is shared with the chat.
+``{provider}`` is replaced with the provider name. See the pages of each provider (:doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`, :doc:`llm-claude`) for the values and the defaults. The 15.11 LLM plugins give ``searchsummary`` the same built-in defaults of the generation parameters (such as temperature and max.tokens) as ``summary``. The openai plugin additionally sets ``reasoning.effort`` of ``searchsummary`` to ``low``. ``rag.llm.{provider}.searchsummary.context.max.chars`` is not used by the AI summary; ``rag.summary.context.max.chars`` is. The concurrency limit of the provider (``rag.llm.{provider}.max.concurrent.requests``) is shared with the chat.
 
 Notes
 -----

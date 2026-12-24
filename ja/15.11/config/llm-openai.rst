@@ -433,7 +433,7 @@ o1/o3/o4系やgpt-5/gpt-6系の推論モデルを使用する場合、|Fess| は
      - デフォルト
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
      - 推論モデルの推論effort設定（``low``、``medium``、``high``）
-     - ``low``\ （intent/evaluation/docnotfound/unclear/noresults/queryregeneration）、未設定（その他）
+     - ``low``\ （intent/evaluation/docnotfound/unclear/noresults/queryregeneration/searchsummary）、未設定（その他）
    * - ``rag.llm.openai.{promptType}.top.p``
      - トークン選択の確率閾値（0.0〜1.0）
      - （未設定）

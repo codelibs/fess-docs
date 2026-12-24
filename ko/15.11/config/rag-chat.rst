@@ -699,7 +699,7 @@ AI 요약의 프롬프트는 |Fess|\ 에 내장되어 있습니다. 플러그인
 - ``rag.llm.{provider}.searchsummary.thinking.budget``
 - ``searchsummary`` 프롬프트 타입의 프로바이더 고유 키( ``rag.llm.ollama.searchsummary.thinking.level`` , ``rag.llm.openai.searchsummary.reasoning.effort`` , ``rag.llm.bedrock.searchsummary.additional.model.request.fields`` 등)
 
-``{provider}`` 는 프로바이더 이름으로 바꿉니다. 값과 기본값은 각 프로바이더의 페이지( :doc:`llm-ollama` , :doc:`llm-openai` , :doc:`llm-gemini` , :doc:`llm-bedrock` , :doc:`llm-claude` )를 참조하십시오. 15.11의 LLM 플러그인은 ``searchsummary`` 에 ``summary`` 와 같은 생성 파라미터(temperature, max.tokens 등) 기본값을 제공합니다. ``rag.llm.{provider}.searchsummary.context.max.chars`` 는 AI 요약에서 사용되지 않으며, ``rag.summary.context.max.chars`` 가 사용됩니다. 프로바이더의 동시 실행 수 제한( ``rag.llm.{provider}.max.concurrent.requests`` )은 채팅과 공유됩니다.
+``{provider}`` 는 프로바이더 이름으로 바꿉니다. 값과 기본값은 각 프로바이더의 페이지( :doc:`llm-ollama` , :doc:`llm-openai` , :doc:`llm-gemini` , :doc:`llm-bedrock` , :doc:`llm-claude` )를 참조하십시오. 15.11의 LLM 플러그인은 ``searchsummary`` 에 ``summary`` 와 같은 생성 파라미터(temperature, max.tokens 등) 기본값을 제공합니다. openai 플러그인은 추가로 ``searchsummary`` 의 ``reasoning.effort`` 를 ``low`` 로 설정합니다. ``rag.llm.{provider}.searchsummary.context.max.chars`` 는 AI 요약에서 사용되지 않으며, ``rag.summary.context.max.chars`` 가 사용됩니다. 프로바이더의 동시 실행 수 제한( ``rag.llm.{provider}.max.concurrent.requests`` )은 채팅과 공유됩니다.
 
 주의 사항
 ---------

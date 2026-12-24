@@ -433,7 +433,7 @@ OpenAI官方端点（ ``https://api.openai.com`` ）通过 ``Authorization: Bear
      - 默认值
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
      - 推理模型的推理effort设置（``low``、``medium``、``high``）
-     - ``low``\ （intent/evaluation/docnotfound/unclear/noresults/queryregeneration），未设置（其他）
+     - ``low``\ （intent/evaluation/docnotfound/unclear/noresults/queryregeneration/searchsummary），未设置（其他）
    * - ``rag.llm.openai.{promptType}.top.p``
      - token选择的概率阈值（0.0～1.0）
      - （未设置）

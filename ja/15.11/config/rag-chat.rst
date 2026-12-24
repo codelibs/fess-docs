@@ -698,7 +698,7 @@ AI要約のプロンプトは |Fess| に組み込まれています。プラグ�
 - ``rag.llm.{provider}.searchsummary.thinking.budget``
 - ``searchsummary`` プロンプトタイプのプロバイダー固有のキー（ ``rag.llm.ollama.searchsummary.thinking.level`` 、 ``rag.llm.openai.searchsummary.reasoning.effort`` 、 ``rag.llm.bedrock.searchsummary.additional.model.request.fields`` など）
 
-``{provider}`` はプロバイダー名に置き換えます。値と既定値は各プロバイダーのページ（ :doc:`llm-ollama` 、 :doc:`llm-openai` 、 :doc:`llm-gemini` 、 :doc:`llm-bedrock` 、 :doc:`llm-claude` ）を参照してください。 15.11 の LLM プラグインは、 ``searchsummary`` に ``summary`` と同じ生成パラメーター（temperature や max.tokens など）の既定値を与えます。 ``rag.llm.{provider}.searchsummary.context.max.chars`` はAI要約では使われず、 ``rag.summary.context.max.chars`` が使われます。プロバイダーの同時実行数の制限（ ``rag.llm.{provider}.max.concurrent.requests`` ）は、チャットと共有されます。
+``{provider}`` はプロバイダー名に置き換えます。値と既定値は各プロバイダーのページ（ :doc:`llm-ollama` 、 :doc:`llm-openai` 、 :doc:`llm-gemini` 、 :doc:`llm-bedrock` 、 :doc:`llm-claude` ）を参照してください。 15.11 の LLM プラグインは、 ``searchsummary`` に ``summary`` と同じ生成パラメーター（temperature や max.tokens など）の既定値を与えます。 openai プラグインは、これに加えて ``searchsummary`` の ``reasoning.effort`` を ``low`` にします。 ``rag.llm.{provider}.searchsummary.context.max.chars`` はAI要約では使われず、 ``rag.summary.context.max.chars`` が使われます。プロバイダーの同時実行数の制限（ ``rag.llm.{provider}.max.concurrent.requests`` ）は、チャットと共有されます。
 
 注意事項
 --------

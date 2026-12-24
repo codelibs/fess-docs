@@ -689,7 +689,7 @@ AI 摘要的提示词内置于 |Fess| 。它不会从插件的 ``fess_llm++.xml`
 - ``rag.llm.{provider}.searchsummary.thinking.budget``
 - ``searchsummary`` 提示词类型中各提供商特有的键（例如 ``rag.llm.ollama.searchsummary.thinking.level`` 、 ``rag.llm.openai.searchsummary.reasoning.effort`` 、 ``rag.llm.bedrock.searchsummary.additional.model.request.fields`` ）
 
-``{provider}`` 替换为提供商名称。取值和默认值请参阅各提供商的页面（ :doc:`llm-ollama` 、 :doc:`llm-openai` 、 :doc:`llm-gemini` 、 :doc:`llm-bedrock` 、 :doc:`llm-claude` ）。15.11 版的 LLM 插件为 ``searchsummary`` 提供与 ``summary`` 相同的生成参数（temperature、max.tokens 等）默认值。AI 摘要不使用 ``rag.llm.{provider}.searchsummary.context.max.chars`` ，而使用 ``rag.summary.context.max.chars`` 。提供商的并发数限制（ ``rag.llm.{provider}.max.concurrent.requests`` ）与聊天共用。
+``{provider}`` 替换为提供商名称。取值和默认值请参阅各提供商的页面（ :doc:`llm-ollama` 、 :doc:`llm-openai` 、 :doc:`llm-gemini` 、 :doc:`llm-bedrock` 、 :doc:`llm-claude` ）。15.11 版的 LLM 插件为 ``searchsummary`` 提供与 ``summary`` 相同的生成参数（temperature、max.tokens 等）默认值。此外，openai 插件会将 ``searchsummary`` 的 ``reasoning.effort`` 设为 ``low`` 。AI 摘要不使用 ``rag.llm.{provider}.searchsummary.context.max.chars`` ，而使用 ``rag.summary.context.max.chars`` 。提供商的并发数限制（ ``rag.llm.{provider}.max.concurrent.requests`` ）与聊天共用。
 
 注意事项
 --------
