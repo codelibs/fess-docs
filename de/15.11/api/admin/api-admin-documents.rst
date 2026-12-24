@@ -23,6 +23,12 @@ Um diese API aufzurufen, ist eine Authentifizierung mit einem Zugriffstoken erfo
 Das Zugriffstoken muss mit der Zugriffsberechtigung für die Admin API (standardmäßig ``Radmin-api``) ausgestattet sein.
 Diese Berechtigung kann über den Konfigurationsschlüssel ``api.admin.access.permissions`` geändert werden.
 
+.. warning::
+
+   Ein Token mit dieser Berechtigung kann alle Admin-APIs aufrufen, nicht nur diesen Endpunkt.
+   Stellen Sie für die Registrierung ein eigenes Token aus, setzen Sie ein Ablaufdatum und halten Sie es geheim.
+   Geben Sie im Berechtigungsfeld des Zugriffstoken-Bildschirms ``{role}admin-api`` ein (gespeichert wird ``Radmin-api``).
+
 Endpunktliste
 =============
 
@@ -97,6 +103,8 @@ Mindestens ``url`` und ``title`` müssen angegeben werden (gemäß der Konfigura
 ``role`` und ``boost`` wie unten beschrieben automatisch ergänzt werden und daher praktisch nur
 ``url`` und ``title`` verpflichtend sind).
 
+Fehlt bei nur einem Dokument ein Pflichtfeld oder passt ein Typ nicht, wird die gesamte Anfrage abgelehnt und kein Dokument registriert.
+
 Die folgenden Felder werden automatisch ergänzt, wenn sie weggelassen werden:
 
 .. list-table::
@@ -114,7 +122,7 @@ Die folgenden Felder werden automatisch ergänzt, wenn sie weggelassen werden:
    * - ``boost``
      - ``1.0``
    * - ``role``
-     - Such-Gastrolle (die für Gastbenutzer konfigurierte Suchrolle)
+     - ``["Rguest", "1guest"]`` (Gastrollen, wenn ``role.search.guest.permissions`` den Standardwert hat)
    * - ``last_modified``
      - Aktueller Zeitstempel
    * - ``timestamp``
@@ -129,8 +137,39 @@ Außerdem werden folgende Felder bei der Registrierung automatisch generiert:
 
 .. note::
 
-   Da ``id`` deterministisch aus der ``url`` generiert wird, wird ein Dokument mit derselben ``url``
-   beim erneuten Registrieren aktualisiert (``items[].result`` ist dann ``OK``).
+   ``id`` wird aus der Kombination von ``url``, ``role`` und ``virtual_host`` erzeugt. Wird dieselbe Kombination
+   erneut registriert, wird das vorhandene Dokument vollständig ersetzt (``items[].result`` ist ``OK``). Weggelassene
+   Felder werden nicht übernommen, und Werte wie ``click_count`` fallen auf den Standardwert zurück.
+
+   Mit anderem ``role`` oder ``virtual_host`` entsteht ein weiteres Dokument, und das Dokument mit den alten
+   Berechtigungen bleibt bestehen. Um Berechtigungen zu ändern, löschen Sie nach URL (siehe Verwendungsbeispiele)
+   und registrieren Sie erneut.
+
+Berechtigungen angeben (role)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Werte von ``role`` werden nicht umgewandelt, sondern genau wie angegeben gespeichert.
+Werte der Form ``{user}taro`` oder ``{role}guest`` passen zu keinem Suchbenutzer.
+Geben Sie kodierte Werte wie die folgenden als Array an.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Wert
+     - Bedeutung
+   * - ``1taro``
+     - Benutzer ``taro`` (Präfix ``1``)
+   * - ``2sales``
+     - Gruppe ``sales`` (Präfix ``2``)
+   * - ``Radmin``
+     - Rolle ``admin`` (Präfix ``R``)
+   * - ``D2sales``
+     - Gruppe ``sales`` verweigern (``D`` vor den zu verweigernden Wert setzen)
+
+Namen werden exakt verglichen, auch hinsichtlich Groß- und Kleinschreibung.
+Geben Sie Verweigerungswerte zusammen mit Erlaubniswerten an. Ein Dokument nur mit Verweigerungswerten erscheint nicht in den Suchergebnissen.
+Wird ``role`` weggelassen, werden die Gastrollen gesetzt, und das Dokument erscheint auch bei Suchen nicht angemeldeter Benutzer.
 
 Ergänzende Hinweise
 ~~~~~~~~~~~~~~~~~~~
@@ -142,6 +181,9 @@ Ergänzende Hinweise
 - Die Werte der einzelnen Felder werden gemäß den Typkonfigurationen (``index.admin.array.fields``,
   ``index.admin.date.fields``, ``index.admin.long.fields`` usw.) validiert.
   Bei Typinkonsistenz wird ein Fehler zurückgegeben (``status`` = ``1``).
+- Ingest-Plugins von |Fess| werden nicht angewendet (die über ``config_id`` gewählte Ingest-Pipeline ist eine Funktion der Suchmaschine und hat damit nichts zu tun).
+- ``label`` wird nicht anhand der Ziel-URLs der Label-Einstellungen vergeben. Geben Sie bei Bedarf Label-Werte als Array in ``label`` an.
+  Der Job "Label Updater" überschreibt ``label`` mit den Werten, die sich aus der URL ergeben.
 
 Antwort
 -------
@@ -229,17 +271,36 @@ Dokumente gesammelt registrieren
 .. code-block:: bash
 
     curl -X PUT "http://localhost:8080/api/admin/documents/bulk" \
-         -H "Authorization: Bearer YOUR_TOKEN" \
+         -H "Authorization: Bearer ${FESS_TOKEN}" \
          -H "Content-Type: application/json" \
          -d '{
            "documents": [
              {
                "url": "https://example.com/page1",
                "title": "Beispielseite 1",
-               "content": "Dies ist der Textinhalt von Seite 1."
+               "content": "Dies ist der Textinhalt von Seite 1.",
+               "role": ["Rguest"]
              }
            ]
          }'
+
+Dokumente nach URL löschen
+--------------------------
+
+Zum Löschen dient ``DELETE /api/admin/searchlist/query`` der :doc:`api-admin-searchlist`.
+``q`` wird im JSON-Anfragetext angegeben, nicht in der Query-Zeichenfolge der URL.
+Steht die URL in Anführungszeichen, wie in ``url:"..."``, werden die Dokumente mit genau dieser URL ausgewählt.
+
+.. code-block:: bash
+
+    curl -X DELETE "http://localhost:8080/api/admin/searchlist/query" \
+         -H "Authorization: Bearer ${FESS_TOKEN}" \
+         -H "Content-Type: application/json" \
+         -d '{"q": "url:\"https://example.com/page1\""}'
+
+Auch Dokumente mit anderem ``role`` oder ``virtual_host`` sowie gecrawlte Dokumente mit derselben URL werden gelöscht.
+Die Anzahl der gelöschten Dokumente wird in ``count`` zurückgegeben (``status`` ist auch ohne Treffer ``0``).
+``items[].id`` der Massenregistrierung ist keine ``doc_id`` und kann daher nicht für ``DELETE /api/admin/searchlist/doc/{id}`` verwendet werden.
 
 Referenzinformationen
 =====================

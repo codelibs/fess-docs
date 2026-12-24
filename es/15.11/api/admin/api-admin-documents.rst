@@ -23,6 +23,12 @@ Para llamar a esta API se requiere autenticación mediante token de acceso, tal 
 El token debe tener el permiso de acceso a Admin API (por defecto ``Radmin-api``).
 Este permiso se puede cambiar mediante la clave de configuración ``api.admin.access.permissions``.
 
+.. warning::
+
+   Un token con este permiso puede llamar a todas las API de administración, no solo a este endpoint.
+   Emita un token dedicado para el registro, establezca una fecha de caducidad y manténgalo en secreto.
+   En el campo de permisos de la pantalla de tokens de acceso, introduzca ``{role}admin-api`` (se guarda como ``Radmin-api``).
+
 Lista de Endpoints
 ==================
 
@@ -96,6 +102,8 @@ Como mínimo, se deben especificar ``url`` y ``title`` (según la configuración
 ``index.admin.required.fields``; el valor predeterminado es ``url,title,role,boost``, y dado que
 ``role`` y ``boost`` se autocompletan como se describe más adelante, en la práctica ``url`` y ``title`` son obligatorios).
 
+Si a un solo documento le falta un campo obligatorio o tiene un tipo incorrecto, se rechaza toda la solicitud y no se registra ningún documento.
+
 Los siguientes campos se completan automáticamente si se omiten:
 
 .. list-table::
@@ -113,7 +121,7 @@ Los siguientes campos se completan automáticamente si se omiten:
    * - ``boost``
      - ``1.0``
    * - ``role``
-     - Rol de búsqueda para invitados (rol de búsqueda configurado para usuarios invitados)
+     - ``["Rguest", "1guest"]`` (roles de invitado, cuando ``role.search.guest.permissions`` tiene el valor predeterminado)
    * - ``last_modified``
      - Hora actual
    * - ``timestamp``
@@ -128,9 +136,38 @@ Además, los siguientes campos se generan automáticamente al registrar:
 
 .. note::
 
-   Dado que ``id`` se genera de forma determinista a partir de ``url``, si se registra de nuevo
-   un documento con la misma ``url``, el documento existente será actualizado
-   (``items[].result`` será ``OK``).
+   ``id`` se genera a partir de la combinación de ``url``, ``role`` y ``virtual_host``. Si se vuelve a registrar la
+   misma combinación, se sustituye todo el documento existente (``items[].result`` es ``OK``). Los campos omitidos no
+   se conservan y valores como ``click_count`` vuelven a los predeterminados.
+
+   Si se registra con otro ``role`` o ``virtual_host``, se crea otro documento y el de los permisos anteriores
+   permanece. Para cambiar los permisos, elimine por URL (consulte Ejemplos de Uso) y vuelva a registrar.
+
+Especificación de permisos (role)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Los valores de ``role`` no se convierten: se almacenan tal como se indican.
+Los valores con la forma ``{user}taro`` o ``{role}guest`` no coinciden con ningún usuario de búsqueda.
+Indique en un array valores codificados como los siguientes.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Valor
+     - Significado
+   * - ``1taro``
+     - Usuario ``taro`` (prefijo ``1``)
+   * - ``2sales``
+     - Grupo ``sales`` (prefijo ``2``)
+   * - ``Radmin``
+     - Rol ``admin`` (prefijo ``R``)
+   * - ``D2sales``
+     - Denegar el grupo ``sales`` (anteponga ``D`` al valor que se deniega)
+
+Los nombres se comparan de forma exacta, distinguiendo mayúsculas y minúsculas.
+Indique los valores de denegación junto con valores de permiso. Un documento que solo tiene valores de denegación no aparece en los resultados.
+Si se omite ``role``, se asignan los roles de invitado y el documento aparece también en las búsquedas de usuarios sin sesión iniciada.
 
 Notas Adicionales
 ~~~~~~~~~~~~~~~~~
@@ -141,6 +178,9 @@ Notas Adicionales
 - Los valores de cada campo se validan según la configuración de tipo del campo (``index.admin.array.fields``,
   ``index.admin.date.fields``, ``index.admin.long.fields``, etc.).
   Si el tipo no coincide, se devuelve un error (``status`` = ``1``).
+- No se aplican los plugins de ingesta de |Fess| (el ingest pipeline elegido con ``config_id`` es una función del motor de búsqueda, distinta de esos plugins).
+- No se asigna ``label`` según las URL objetivo de la configuración de etiquetas. Si es necesario, indique en ``label`` un array de valores de etiqueta.
+  Al ejecutar el trabajo "Label Updater", ``label`` se sobrescribe con los valores basados en la URL.
 
 Respuesta
 ---------
@@ -227,17 +267,36 @@ Registro Masivo de Documentos
 .. code-block:: bash
 
     curl -X PUT "http://localhost:8080/api/admin/documents/bulk" \
-         -H "Authorization: Bearer YOUR_TOKEN" \
+         -H "Authorization: Bearer ${FESS_TOKEN}" \
          -H "Content-Type: application/json" \
          -d '{
            "documents": [
              {
                "url": "https://example.com/page1",
                "title": "Página de ejemplo 1",
-               "content": "Este es el texto del cuerpo de la página 1."
+               "content": "Este es el texto del cuerpo de la página 1.",
+               "role": ["Rguest"]
              }
            ]
          }'
+
+Eliminación de Documentos por URL
+---------------------------------
+
+Para eliminar, use ``DELETE /api/admin/searchlist/query`` de la :doc:`api-admin-searchlist`.
+Indique ``q`` en un cuerpo de solicitud JSON, no en la cadena de consulta de la URL.
+Al encerrar la URL entre comillas dobles, como en ``url:"..."``, se seleccionan los documentos cuya URL coincide exactamente.
+
+.. code-block:: bash
+
+    curl -X DELETE "http://localhost:8080/api/admin/searchlist/query" \
+         -H "Authorization: Bearer ${FESS_TOKEN}" \
+         -H "Content-Type: application/json" \
+         -d '{"q": "url:\"https://example.com/page1\""}'
+
+También se eliminan los documentos con otro ``role`` o ``virtual_host`` y los documentos rastreados con la misma URL.
+El número de documentos eliminados se devuelve en ``count`` (``status`` es ``0`` aunque no haya coincidencias).
+``items[].id`` del registro masivo no es un ``doc_id``, por lo que no sirve para ``DELETE /api/admin/searchlist/doc/{id}``.
 
 Información de Referencia
 =========================

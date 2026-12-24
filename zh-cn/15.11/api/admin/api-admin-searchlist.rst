@@ -282,7 +282,7 @@ SearchList API是用于在 |Fess| 索引中搜索和管理文档的Admin API。
         "url": "https://example.com/page1",
         "title": "Sample Page 1",
         "content": "This is the body text.",
-        "role": ["{role}guest"],
+        "role": ["Rguest"],
         "boost": 1.0
       }
     }
@@ -375,7 +375,7 @@ SearchList API是用于在 |Fess| 索引中搜索和管理文档的Admin API。
         "url": "https://example.com/page1",
         "title": "Updated Title",
         "content": "This is the updated body text.",
-        "role": ["{role}guest"],
+        "role": ["Rguest"],
         "boost": 1.0
       }
     }
@@ -544,7 +544,7 @@ SearchList API是用于在 |Fess| 索引中搜索和管理文档的Admin API。
 .. code-block:: bash
 
     curl -X GET "http://localhost:8080/api/admin/searchlist/docs" \
-         -H "Authorization: Bearer YOUR_TOKEN" \
+         -H "Authorization: Bearer ${FESS_TOKEN}" \
          -H "Content-Type: application/json" \
          -d '{"q": "Fess", "size": 20}'
 
@@ -554,7 +554,7 @@ SearchList API是用于在 |Fess| 索引中搜索和管理文档的Admin API。
 .. code-block:: bash
 
     curl -X GET "http://localhost:8080/api/admin/searchlist/doc/abcdef0123456789" \
-         -H "Authorization: Bearer YOUR_TOKEN"
+         -H "Authorization: Bearer ${FESS_TOKEN}"
 
 创建文档
 --------
@@ -562,14 +562,14 @@ SearchList API是用于在 |Fess| 索引中搜索和管理文档的Admin API。
 .. code-block:: bash
 
     curl -X POST "http://localhost:8080/api/admin/searchlist/doc" \
-         -H "Authorization: Bearer YOUR_TOKEN" \
+         -H "Authorization: Bearer ${FESS_TOKEN}" \
          -H "Content-Type: application/json" \
          -d '{
            "doc": {
              "url": "https://example.com/page1",
              "title": "Sample Page 1",
              "content": "This is the body text.",
-             "role": ["{role}guest"],
+             "role": ["Rguest"],
              "boost": 1.0
            }
          }'
@@ -580,9 +580,9 @@ SearchList API是用于在 |Fess| 索引中搜索和管理文档的Admin API。
 .. code-block:: bash
 
     curl -X DELETE "http://localhost:8080/api/admin/searchlist/query" \
-         -H "Authorization: Bearer YOUR_TOKEN" \
+         -H "Authorization: Bearer ${FESS_TOKEN}" \
          -H "Content-Type: application/json" \
-         -d '{"q": "url:example.com"}'
+         -d '{"q": "url:\"https://example.com/page1\""}'
 
 参考信息
 ========
