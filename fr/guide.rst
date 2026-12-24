@@ -82,6 +82,7 @@ Cas d'utilisation et comparaisons
 - :doc:`articles/comparison` - Comparaison de Fess avec d'autres solutions de recherche (OpenSearch seul, Solr, produits commerciaux, etc.)
 - :doc:`articles/file-server-search` - Ce qu'il faut vérifier avant de mettre en place la recherche plein texte sur des serveurs de fichiers
 - :doc:`articles/migration-from-elastic-and-kendra` - Correspondance entre les composants d'Elastic Enterprise Search et d'Amazon Kendra et les fonctionnalités de Fess, et ordre des opérations pour une migration
+- :doc:`articles/self-hosted-glean-alternative` - Les fonctionnalités de Fess qui permettent une alternative auto-hébergée à Glean, et ce que Fess ne fournit pas
 
 .. toctree::
    :hidden:
@@ -114,3 +115,4 @@ Cas d'utilisation et comparaisons
    articles/comparison
    articles/file-server-search
    articles/migration-from-elastic-and-kendra
+   articles/self-hosted-glean-alternative

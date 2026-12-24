@@ -82,6 +82,7 @@ AI로 검색 강화하기
 - :doc:`articles/comparison` - Fess와 다른 검색 솔루션(OpenSearch 단독, Solr, 상용 제품 등)의 비교
 - :doc:`articles/file-server-search` - 파일 서버 전문 검색을 도입하기 전에 확인해야 할 점
 - :doc:`articles/migration-from-elastic-and-kendra` - Elastic Enterprise Search·Amazon Kendra의 구성 요소와 Fess 기능의 대응, 이전 작업의 순서
+- :doc:`articles/self-hosted-glean-alternative` - Glean의 셀프 호스팅 대안으로 사용할 수 있는 Fess의 기능과 Fess가 제공하지 않는 것
 
 .. toctree::
    :hidden:
@@ -114,3 +115,4 @@ AI로 검색 강화하기
    articles/comparison
    articles/file-server-search
    articles/migration-from-elastic-and-kendra
+   articles/self-hosted-glean-alternative

@@ -84,6 +84,7 @@ AI で検索を強化する
 - :doc:`articles/file-server-search` - ファイルサーバーの全文検索を導入する前に確認すべき点
 - :doc:`articles/legacy-search-migration` - Namazu・Hyper Estraier などの全文検索から Fess へ移行する手順
 - :doc:`articles/migration-from-elastic-and-kendra` - Elastic Enterprise Search・Amazon Kendra から Fess へ移行するときの構成要素の対応と作業の順序
+- :doc:`articles/self-hosted-glean-alternative` - Glean の代替を自分たちで運用したい場合の、Fess の機能の対応と提供しないもの
 
 .. toctree::
    :hidden:
@@ -118,3 +119,4 @@ AI で検索を強化する
    articles/file-server-search
    articles/legacy-search-migration
    articles/migration-from-elastic-and-kendra
+   articles/self-hosted-glean-alternative

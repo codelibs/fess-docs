@@ -189,6 +189,14 @@ FSS는 ``/api/v1``\ 을 호출하므로 15.10에서는 ``fess-webapp-v1-api`` �
 상용 제품이 적합한 것은 필요한 커넥터나 관리 기능이 제품에 갖추어져 있고 운영을 벤더에 맡기고 싶은 경우입니다.
 Fess가 적합한 것은 자사 환경에 데이터를 둔 채 필요한 기능을 조합하여 검색 기반을 만들고 싶은 경우입니다.
 
+Glean과의 차이
+--------------
+
+Glean은 엔터프라이즈 검색을 포함한 상용 제품입니다.
+`Glean 문서 <https://docs.glean.com/get-started/prepare/about-deployment>`__\ 에 따르면 Glean의 환경에서 호스팅하는 방식과 고객의 GCP 또는 AWS 환경에서 실행하는 방식이 있으며, 두 경우 모두 Glean이 운영합니다.
+Fess는 직접 설치하여 운영하는 소프트웨어입니다.
+기능의 대응 관계는 :doc:`self-hosted-glean-alternative`\ 를 참조하십시오.
+
 선택 기준
 =========
 
