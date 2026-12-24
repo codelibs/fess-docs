@@ -1,15 +1,15 @@
 ==============
-Guia de Configuracion Rapida
+Guía de Configuración Rápida
 ==============
 
-Introduccion
+Introducción
 ============
 
 Fess es un servidor de búsqueda de texto completo de código abierto que rastrea sitios web y servidores de archivos, permitiendo la búsqueda cruzada del contenido recopilado.
 
 Esta guía está destinada a quienes desean probar Fess rápidamente, describiendo los pasos mínimos para ponerlo en marcha.
 
-¿Qué metodo usar?
+¿Qué método usar?
 ==================
 
 .. list-table::
@@ -29,7 +29,7 @@ Esta guía está destinada a quienes desean probar Fess rápidamente, describien
      - Quienes quieren probarlo primero
      - Quienes no pueden usar Docker en su entorno
 
-Metodo 1: Docker (Recomendado)
+Método 1: Docker (Recomendado)
 ================================
 
 Tiempo estimado: **5–10 minutos en el primer inicio** (incluyendo la descarga de la imagen Docker)
@@ -37,7 +37,7 @@ Tiempo estimado: **5–10 minutos en el primer inicio** (incluyendo la descarga 
 Docker proporciona la forma más rápida y fiable de ejecutar Fess. Todas las dependencias
 están incluidas, por lo que no es necesario instalar nada más.
 
-**Paso 1: Descargar los archivos de configuracion**
+**Paso 1: Descargar los archivos de configuración**
 
 .. code-block:: bash
 
@@ -47,21 +47,30 @@ están incluidas, por lo que no es necesario instalar nada más.
 
 **Paso 2: Iniciar los contenedores**
 
+En Linux, OpenSearch necesita que ``vm.max_map_count`` sea 262144 o superior. Compruebe el valor actual con ``sysctl vm.max_map_count`` y, si es menor, auméntelo antes de iniciar los contenedores::
+
+    $ sudo sysctl -w vm.max_map_count=262144
+
 .. code-block:: bash
 
     docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
+
+.. warning::
+
+   Esta configuración publica OpenSearch en el puerto 9200 con su plugin de seguridad desactivado: cualquiera que pueda acceder al puerto puede leer y modificar todos los datos.
+   Úsela solo en un equipo al que otros no puedan acceder, o cambie la asignación de puertos en ``compose-opensearch3.yaml`` a ``127.0.0.1:9200:9200``.
 
 **Paso 3: Acceder a Fess**
 
 Espere un par de minutos para que los servicios se inicialicen, luego abra su navegador:
 
-- **Interfaz de busqueda:** http://localhost:8080/
-- **Panel de administracion:** http://localhost:8080/admin
+- **Interfaz de búsqueda:** http://localhost:8080/
+- **Panel de administración:** http://localhost:8080/admin
 - **Credenciales predeterminadas:** admin / admin
 
 .. warning::
 
-   **Aviso de seguridad:** Cambie la contrasena de administrador predeterminada inmediatamente despues de su primer inicio de sesion.
+   En el primer inicio de sesión, Fess le pide que establezca una nueva contraseña de administrador (8 caracteres o más).
 
 **Paso 4: Detener Fess**
 
@@ -69,12 +78,12 @@ Espere un par de minutos para que los servicios se inicialicen, luego abra su na
 
     docker compose -f compose.yaml -f compose-opensearch3.yaml down
 
-Para configuracion avanzada de Docker (ajustes personalizados, OpenSearch externo, Kubernetes),
-consulte la :doc:`Guia de instalacion con Docker <15.10/install/install-docker>`.
+Para configuración avanzada de Docker (ajustes personalizados, OpenSearch externo, Kubernetes),
+consulte la :doc:`Guía de instalación con Docker <15.10/install/install-docker>`.
 
 ----
 
-Metodo 2: Paquete ZIP
+Método 2: Paquete ZIP
 ======================
 
 Tiempo estimado: **20–30 minutos en el primer inicio** (incluyendo la instalación de Java y la descarga de OpenSearch)
@@ -85,10 +94,10 @@ descarga OpenSearch e instala los plugins que Fess necesita.
 
 .. note::
 
-   Este metodo esta destinado a fines de evaluacion. Para implementaciones en produccion,
+   Este método está destinado a fines de evaluación. Para implementaciones en producción,
    recomendamos usar Docker o instalar con :doc:`paquetes RPM/DEB <setup>`.
 
-Preparacion Previa
+Preparación Previa
 ------------------
 
 Instale Java 21 antes de comenzar. Se recomienda `Eclipse Temurin <https://adoptium.net/temurin>`__ para Java 21.
@@ -156,18 +165,17 @@ Inicie primero OpenSearch y después Fess:
 
 Espere aproximadamente 30 segundos para que Fess se inicie, luego acceda a:
 
-- http://localhost:8080/ (Busqueda)
-- http://localhost:8080/admin (Administracion - usuario: admin/admin)
+- http://localhost:8080/ (Búsqueda)
+- http://localhost:8080/admin (Administración - usuario: admin/admin)
 
 Para comprobar la instalación, ejecute ``bin/fess-setup check`` (``bin\fess-setup.bat check`` en Windows).
 Informa de si OpenSearch es accesible y tiene los plugins que Fess necesita.
 
 .. warning::
 
-   Asegurese de cambiar la contrasena predeterminada.
-   En entornos de produccion, se recomienda encarecidamente cambiar la contrasena inmediatamente despues del primer inicio de sesion.
+   En el primer inicio de sesión, Fess le pide que establezca una nueva contraseña de administrador (8 caracteres o más).
 
-Detencion de Fess (ZIP)
+Detención de Fess (ZIP)
 ------------------------
 
 Presione ``Ctrl+C`` en la terminal, o use ``kill`` para detener el proceso fess.
@@ -175,53 +183,56 @@ A continuación, detenga OpenSearch de la misma forma (``kill`` a su proceso, o 
 
 ----
 
-Configuracion de Rastreo y Busqueda
+Configuración de Rastreo y Búsqueda
 =====================================
 
-**1. Crear una configuracion de rastreo web**
+**1. Crear una configuración de rastreo web**
 
-1. Inicie sesion en el Panel de administracion (http://localhost:8080/admin)
-2. Navegue a **Crawler** > **Web** en el menu de la izquierda
-3. Haga clic en **Crear nuevo** para crear una nueva configuracion
+1. Inicie sesión en el Panel de administración (http://localhost:8080/admin)
+2. Navegue a **Rastreador** > **Web** en el menú de la izquierda
+3. Haga clic en **Crear nuevo** para crear una nueva configuración
 4. Complete los campos requeridos:
 
    - **Nombre:** Mi primer rastreo
-   - **URL:** https://www.example.com/ (URL del sitio a rastrear)
-   - **Maximo de accesos:** 10 (para pruebas iniciales, se recomienda un valor pequeño)
+   - **URLs:** https://fess.codelibs.org/es/ (URL del sitio a rastrear)
+   - **URLs a incluir en el rastreo:** ``https://fess.codelibs.org/es/.*`` (limita el rastreo a este sitio)
+   - **Número máximo de accesos:** 10 (para pruebas iniciales, se recomienda un valor pequeño)
    - **Intervalo:** 10000 (milisegundos entre solicitudes; se recomienda el valor predeterminado ``10000`` ms)
 
 5. Haga clic en **Crear** para guardar
 
+Los campos están repartidos en pestañas: **Nombre** y **URLs** en **Básico**, **URLs a incluir en el rastreo** en **Inclusiones y exclusiones**, y **Número máximo de accesos** e **Intervalo** en **Configuración de rastreo**.
+
 .. warning::
 
-   Establecer el Maximo de accesos demasiado alto puede sobrecargar el sitio objetivo.
+   Establecer un Número máximo de accesos demasiado alto puede sobrecargar el sitio objetivo.
    Siempre comience con un valor pequeño (alrededor de 10–100) para las pruebas.
-   Al rastrear sitios que no administra, siga la configuracion de robots.txt.
+   Al rastrear sitios que no administra, siga la configuración de robots.txt.
 
 **2. Ejecutar el rastreador**
 
 1. Vaya a **Sistema** > **Programador**
 2. Encuentre **Default Crawler** en la lista
 3. Haga clic en **Iniciar ahora**
-4. Monitoree el progreso en **Sistema** > **Informacion de rastreo**
+4. Monitoree el progreso en **Información del sistema** > **Información de rastreo**
 
-Para ejecucion programada, seleccione **Default Crawler** y configure el horario.
-Si la hora de inicio es 10:35 am, ingrese ``35 10 * * ?`` (formato: ``minuto hora dia mes dia_semana``).
+Para la ejecución programada, seleccione **Default Crawler** y configure el horario.
+Si la hora de inicio es 10:35 am, ingrese ``35 10 * * *`` (formato: ``minuto hora día mes día_semana``).
 
 **3. Buscar**
 
-Una vez completado el rastreo (verifique WebIndexSize en la informacion de sesion):
+Cuando termine el rastreo, abra la sesión en **Información del sistema** > **Información de rastreo** y compruebe **Tamaño del índice (Web/Archivo)**.
 
-Visite http://localhost:8080/ e ingrese un termino de busqueda para ver sus resultados.
+Visite http://localhost:8080/ y busque, por ejemplo, ``Fess``.
 
 ----
 
-Para saber mas
+Para saber más
 ==============
 
-- :doc:`Documentacion completa <documentation>` - Guia de referencia completa
-- :doc:`Guia de instalacion <setup>` - Opciones de implementacion en produccion
-- :doc:`Guia de administracion <15.10/admin/index>` - Configuracion y gestion
-- :doc:`Referencia de API <15.10/api/index>` - Integre la busqueda en sus aplicaciones
-- `Foro de discusion <https://discuss.codelibs.org/c/fessen/>`__ - Haga preguntas, comparta consejos
+- :doc:`Documentación completa <documentation>` - Guía de referencia completa
+- :doc:`Guía de instalación <setup>` - Opciones de implementación en producción
+- :doc:`Guía de administración <15.10/admin/index>` - Configuración y gestión
+- :doc:`Referencia de API <15.10/api/index>` - Integre la búsqueda en sus aplicaciones
+- `Foro de discusión <https://discuss.codelibs.org/c/fessen/>`__ - Haga preguntas, comparta consejos
 - `GitHub Issues <https://github.com/codelibs/fess/issues>`__ - Reporte errores, solicite funciones

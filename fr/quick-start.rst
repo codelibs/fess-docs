@@ -47,9 +47,18 @@ La méthode la plus simple pour essayer Fess est d'utiliser Docker.
 
 **Étape 2 : Démarrer les conteneurs**
 
+Sous Linux, OpenSearch a besoin que ``vm.max_map_count`` vaille au moins 262144. Vérifiez la valeur actuelle avec ``sysctl vm.max_map_count`` et, si elle est inférieure, augmentez-la avant de démarrer les conteneurs : ::
+
+    $ sudo sysctl -w vm.max_map_count=262144
+
 .. code-block:: bash
 
     docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
+
+.. warning::
+
+   Cette configuration publie OpenSearch sur le port 9200 avec son plugin de sécurité désactivé : toute personne pouvant atteindre ce port peut lire et modifier toutes les données.
+   Utilisez-la uniquement sur une machine inaccessible aux autres, ou remplacez le mappage de port dans ``compose-opensearch3.yaml`` par ``127.0.0.1:9200:9200``.
 
 **Étape 3 : Vérifier le démarrage**
 
@@ -61,8 +70,7 @@ Attendez quelques minutes que les services s'initialisent, puis accédez à :
 
 .. warning::
 
-   Veuillez obligatoirement modifier le mot de passe par défaut.
-   En environnement de production, il est fortement recommandé de changer le mot de passe immédiatement après la première connexion.
+   À la première connexion, Fess vous demande de définir un nouveau mot de passe administrateur (8 caractères minimum).
 
 **Étape 4 : Arrêter**
 
@@ -161,8 +169,7 @@ La commande indique si OpenSearch est joignable et dispose des plugins nécessai
 
 .. warning::
 
-   Veuillez obligatoirement modifier le mot de passe par défaut.
-   En environnement de production, il est fortement recommandé de changer le mot de passe immédiatement après la première connexion.
+   À la première connexion, Fess vous demande de définir un nouveau mot de passe administrateur (8 caractères minimum).
 
 Arrêt de Fess (ZIP)
 --------------------
@@ -177,15 +184,18 @@ Configuration du crawl et recherche
 
 **1. Création de la configuration de crawl**
 
-Après la connexion, cliquez sur « Crawler » > « Web » dans le menu de gauche.
-Cliquez sur le bouton « Nouvelle création » pour créer les informations de configuration du crawl web.
+Après la connexion, cliquez sur « Robot d'exploration » > « Web » dans le menu de gauche.
+Cliquez sur le bouton « Créer nouveau » pour créer les informations de configuration du crawl web.
 
 Veuillez saisir les informations suivantes :
 
 - **Nom** : Nom de la configuration de crawl (exemple : Site Web de l'entreprise)
-- **URL** : URL cible du crawl (exemple : https://www.example.com/)
-- **Nombre maximum d'accès** : Limite du nombre de pages à crawler (pour les débutants, une valeur de ``10`` est recommandée)
+- **URL** : URL cible du crawl (exemple : https://fess.codelibs.org/fr/)
+- **URL incluses** : ``https://fess.codelibs.org/fr/.*`` (limite l'exploration à ce site)
+- **Nombre d'accès maximum** : Limite du nombre de pages à crawler (pour les débutants, une valeur de ``10`` est recommandée)
 - **Intervalle** : Intervalle de crawl en millisecondes (la valeur par défaut ``10000`` ms est recommandée)
+
+Les champs sont répartis sur plusieurs onglets : « Nom » et « URL » se trouvent dans « Général », « URL incluses » dans « Inclusions et exclusions », « Nombre d'accès maximum » et « Intervalle » dans « Paramètres d’exploration ».
 
 .. warning::
 
@@ -199,15 +209,15 @@ Cliquez sur « Système » > « Planificateur » dans le menu de gauche.
 Cliquez sur le bouton « Démarrer maintenant » du job « Default Crawler » pour démarrer immédiatement le crawl.
 
 Pour une exécution planifiée, sélectionnez « Default Crawler » et configurez le planning.
-Si l'heure de début est 10:35 am, entrez ``35 10 * * ?`` (le format est « minute heure jour mois jour_de_semaine »).
+Si l'heure de début est 10:35 am, entrez ``35 10 * * *`` (le format est « minute heure jour mois jour_de_semaine »).
 Une fois mis à jour, le crawl démarrera à partir de cette heure.
 
-Vous pouvez vérifier si le crawl a démarré dans « Informations de crawl ».
-Après la fin du crawl, les informations WebIndexSize s'affichent dans les informations de session.
+Vous pouvez vérifier si le crawl a démarré dans « Informations système » > « Informations sur l'exploration ».
+Après la fin du crawl, ouvrez la session dans « Informations sur l'exploration » et vérifiez « Taille de l'index (Web/Fichier) ».
 
 **3. Recherche**
 
-Après la fin du crawl, accédez à \http://localhost:8080/ et effectuez une recherche pour afficher les résultats.
+Après la fin du crawl, accédez à \http://localhost:8080/ et recherchez par exemple ``Fess`` pour afficher les résultats.
 
 Pour en savoir plus
 ===================
