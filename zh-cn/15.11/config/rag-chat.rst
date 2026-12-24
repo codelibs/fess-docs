@@ -71,7 +71,7 @@ LLM提供商的选择在管理界面或系统属性中进行。
 
 ::
 
-    # 选择LLM提供商（ollama, openai, gemini, bedrock）
+    # 选择LLM提供商（ollama, openai, gemini, bedrock, claude）
     rag.llm.name=ollama
 
 有关LLM提供商的详细配置，请参阅以下内容：
@@ -80,6 +80,7 @@ LLM提供商的选择在管理界面或系统属性中进行。
 - :doc:`llm-openai` - OpenAI配置
 - :doc:`llm-gemini` - Google Gemini配置
 - :doc:`llm-bedrock` - Amazon Bedrock配置
+- :doc:`llm-claude` - Anthropic Claude配置
 
 配置路径快速参考
 ================
@@ -134,6 +135,14 @@ SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）
    * - ``rag.llm.bedrock.model``
      - FessConfig
      - ``-Dfess.config.rag.llm.bedrock.model=...``
+     - 无
+   * - ``rag.llm.claude.api.key``
+     - FessConfig
+     - ``-Dfess.config.rag.llm.claude.api.key=...``
+     - 无
+   * - ``rag.llm.claude.model``
+     - FessConfig
+     - ``-Dfess.config.rag.llm.claude.model=...``
      - 无
 
 .. note::
@@ -211,6 +220,7 @@ SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）
 - :doc:`llm-openai` - OpenAI生成参数配置
 - :doc:`llm-gemini` - Google Gemini生成参数配置
 - :doc:`llm-bedrock` - Amazon Bedrock生成参数配置
+- :doc:`llm-claude` - Anthropic Claude生成参数配置
 
 上下文配置
 ================
@@ -244,7 +254,7 @@ SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）
 - ``rag.llm.{provider}.{promptType}.context.max.chars`` - 上下文最大字符数
 - ``rag.llm.{provider}.chat.evaluation.max.relevant.docs`` - 评估阶段选择的最大相关文档数
 
-``{provider}`` 处填入 ``ollama``、``openai``、``gemini``、``bedrock`` 等提供商名称。
+``{provider}`` 处填入 ``ollama``、``openai``、``gemini``、``bedrock``、``claude`` 等提供商名称。
 ``{promptType}`` 处填入 ``intent``、``evaluation``、``answer``、``summary``、``faq``、``queryregeneration``、
 ``unclear``、``noresults``、``docnotfound``、``direct`` 等提示词类型。
 支持的提示词类型列表在各插件的 ``*LlmClient`` 实现中定义。
@@ -288,6 +298,7 @@ SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）
 - :doc:`llm-openai` - OpenAI提示词配置
 - :doc:`llm-gemini` - Google Gemini提示词配置
 - :doc:`llm-bedrock` - Amazon Bedrock提示词配置
+- :doc:`llm-claude` - Anthropic Claude提示词配置
 
 会话管理
 ==============
@@ -318,6 +329,8 @@ SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）
 - 会话中保存对话历史，可进行保持上下文的对话
 - 超过超时时间后，会话自动删除
 - 对话历史超过最大消息数时，从旧消息开始删除
+- 会话（对话历史）保存在每个 |Fess| 节点的内存中。 |Fess| 重启后会丢失，此时指定之前的 ``session_id`` 进行聊天将开始一个新会话
+- 节点之间不共享聊天会话（ ``FESS_SESSION_STORE=opensearch`` 不包含聊天会话）。使用多个节点时，请在负载均衡器上配置粘性会话
 
 并发控制
 ============
@@ -341,6 +354,27 @@ SystemProperty 系列（ ``system.properties`` ，持久化在 OpenSearch 中）
 - 高负载环境中建议设置更小的值
 - 达到并发数上限时，请求将进入队列依次处理
 - 等待获取许可超过 ``concurrency.wait.timeout`` 时，请求将以超时错误失败
+
+按调用方的限制
+--------------
+
+上述设置限制的是发往 LLM 的请求。此外，Chat API 还对每个调用方进行限制（已登录用户按用户，访客按客户端 IP）。以下设置在 ``system.properties`` 中进行。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 45 40 15
+
+   * - 属性
+     - 说明
+     - 默认值
+   * - ``api.chat.rate.limit.per.user.per.minute``
+     - 每分钟请求数上限。 ``0`` 或更小时禁用
+     - ``30``
+   * - ``api.chat.max.concurrent.requests.per.user``
+     - 可同时执行的请求数上限。 ``0`` 或更小时禁用
+     - ``3``
+
+详情请参阅 :doc:`../api/api-chat` 。
 
 对话历史模式
 ============
@@ -655,7 +689,7 @@ AI 摘要的提示词内置于 |Fess| 。它不会从插件的 ``fess_llm++.xml`
 - ``rag.llm.{provider}.searchsummary.thinking.budget``
 - ``searchsummary`` 提示词类型中各提供商特有的键（例如 ``rag.llm.ollama.searchsummary.thinking.level`` 、 ``rag.llm.openai.searchsummary.reasoning.effort`` 、 ``rag.llm.bedrock.searchsummary.additional.model.request.fields`` ）
 
-``{provider}`` 替换为提供商名称。取值和默认值请参阅各提供商的页面（ :doc:`llm-ollama` 、 :doc:`llm-openai` 、 :doc:`llm-gemini` 、 :doc:`llm-bedrock` ）。15.11 版的 LLM 插件为 ``searchsummary`` 提供与 ``summary`` 相同的生成参数（temperature、max.tokens 等）默认值。AI 摘要不使用 ``rag.llm.{provider}.searchsummary.context.max.chars`` ，而使用 ``rag.summary.context.max.chars`` 。提供商的并发数限制（ ``rag.llm.{provider}.max.concurrent.requests`` ）与聊天共用。
+``{provider}`` 替换为提供商名称。取值和默认值请参阅各提供商的页面（ :doc:`llm-ollama` 、 :doc:`llm-openai` 、 :doc:`llm-gemini` 、 :doc:`llm-bedrock` 、 :doc:`llm-claude` ）。15.11 版的 LLM 插件为 ``searchsummary`` 提供与 ``summary`` 相同的生成参数（temperature、max.tokens 等）默认值。AI 摘要不使用 ``rag.llm.{provider}.searchsummary.context.max.chars`` ，而使用 ``rag.summary.context.max.chars`` 。提供商的并发数限制（ ``rag.llm.{provider}.max.concurrent.requests`` ）与聊天共用。
 
 注意事项
 --------
@@ -682,7 +716,7 @@ AI 摘要的提示词内置于 |Fess| 。它不会从插件的 ``fess_llm++.xml`
 
 2. 对应的 ``fess-llm-*`` 插件是否已安装
 
-   - Docker：是否指定了 ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` （或 ``fess-llm-openai`` / ``fess-llm-ollama`` / ``fess-llm-bedrock`` ）
+   - Docker：是否指定了 ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` （或 ``fess-llm-openai`` / ``fess-llm-ollama`` / ``fess-llm-bedrock`` / ``fess-llm-claude`` ）
    - 软件包安装：对应的 JAR 文件是否放置在 ``app/WEB-INF/plugin/``
    - 启动日志中是否输出 ``Installing fess-llm-XXX-15.11.0.jar``
 
@@ -701,12 +735,13 @@ AI 摘要的提示词内置于 |Fess| 。它不会从插件的 ``fess_llm++.xml`
 5. 提供商专属的 API 密钥是否正确配置
 
    - 当 ``rag.llm.gemini.api.key`` / ``rag.llm.openai.api.key`` 为空时，``checkAvailabilityNow`` 返回 ``false``，AI 模式不可用
+   - 以 ``rag.llm.gemini.auth.type=adc`` 使用 Gemini 时不需要 API 密钥（ :ref:`gemini-vertex-adc` ）
    - 在 ``log4j2.xml`` 中将 ``org.codelibs.fess.llm.gemini`` 设为 ``DEBUG`` 后，可以看到 ``[LLM:GEMINI] Gemini is not available. apiKey is blank`` 类似日志
    - 对于 ``bedrock`` ，必须提供 ``rag.llm.bedrock.api.key`` 或 AWS 凭据；对 ``org.codelibs.fess.llm.bedrock`` 启用 DEBUG 后，可以看到无法解析凭据的原因
 
 6. 是否能连接到 LLM 提供商
 
-   - 对于云端 API（Gemini / OpenAI / Bedrock），容器需要能访问外网
+   - 对于云端 API（Gemini / OpenAI / Bedrock / Claude），容器需要能访问外网
    - 如需经代理，请在 ``fess_config.properties`` 中设置 ``http.proxy.host`` / ``http.proxy.port`` （必要时设置 ``http.proxy.username`` / ``http.proxy.password`` ）。在Docker环境中，于 ``FESS_JAVA_OPTS`` 中追加 ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` （自 |Fess| 15.6.1 起，LLM客户端会引用 |Fess| 通用的代理配置）
 
 .. note::
@@ -772,7 +807,7 @@ INFO级别输出聊天完成日志（耗时、来源数），DEBUG级别输出to
 搜索日志与访问类型
 ------------------
 
-通过AI搜索模式进行的搜索，会在搜索日志中以LLM提供商名称（如 ``ollama``、``openai``、``gemini``、``bedrock`` ）作为访问类型记录。
+通过AI搜索模式进行的搜索，会在搜索日志中以LLM提供商名称（如 ``ollama``、``openai``、``gemini``、``bedrock``、``claude`` ）作为访问类型记录。
 这样可以在分析中区分AI搜索模式的搜索与普通Web搜索或API搜索。
 
 参考信息
@@ -783,6 +818,7 @@ INFO级别输出聊天完成日志（耗时、来源数），DEBUG级别输出to
 - :doc:`llm-openai` - OpenAI配置
 - :doc:`llm-gemini` - Google Gemini配置
 - :doc:`llm-bedrock` - Amazon Bedrock配置
+- :doc:`llm-claude` - Anthropic Claude配置
 - :doc:`../api/api-chat` - Chat API参考
 - :doc:`../api/api-summary` - AI 摘要 API 参考
 - :doc:`../user/chat-search` - 终端用户聊天搜索指南

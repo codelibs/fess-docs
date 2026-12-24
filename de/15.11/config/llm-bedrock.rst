@@ -167,7 +167,7 @@ Alle Einstellungselemente des Clients für den KI-Suchmodus. Sie werden in ``fes
      - ``800``
    * - ``rag.llm.bedrock.retry.max``
      - Maximale Anzahl von HTTP-Versuchen (bei ``429``, ``500``, ``502``, ``503`` und ``504``)
-     - ``10``
+     - ``3``
    * - ``rag.llm.bedrock.retry.base.delay.ms``
      - Basisverzögerung des exponentiellen Backoffs (in Millisekunden)
      - ``2000``
@@ -223,7 +223,9 @@ In beiden Fällen überschreitet eine einzelne Wartezeit nie ``rag.llm.bedrock.r
 Bei Streaming-Anfragen wird nur die initiale Anfrage wiederholt; ein Fehler nach Beginn des Streamings der Antwort, einschließlich eines Exception-Events innerhalb des Streams, beendet die Anfrage.
 
 .. note::
-   Mit den Standardwerten (10 Versuche, Basis 2 Sekunden, höchstens 60 Sekunden pro Wartezeit) summieren sich die Wartezeiten eines Modellaufrufs für die 9 Wiederholungen auf ``2 + 4 + 8 + 16 + 32 + 4 × 60 = 302 Sekunden (etwa 5 Minuten)``, ohne Jitter. Enthält jede Antwort einen ``Retry-After``-Header von 60 Sekunden oder mehr, liegt die Obergrenze bei ``9 × 60 Sekunden = 540 Sekunden (9 Minuten)``. Bis 15.10.0 gab es für eine Wartezeit keine andere Obergrenze als die 600 Sekunden von ``Retry-After``: Mit denselben Einstellungen waren es ``1022 Sekunden (etwa 17 Minuten)``, und mit einem ``Retry-After`` in jeder Antwort ``9 × 600 Sekunden = 5400 Sekunden (90 Minuten)``. Das sind nur Wartezeiten; jeder Versuch dauert zusätzlich bis zu ``rag.llm.bedrock.timeout``. Eine Frage im KI-Suchmodus löst nacheinander mehrere Modellaufrufe aus (Absichtsanalyse, Bewertung und Antwortgenerierung), und jeder Aufruf hat seine eigenen Wartezeiten. Wenn Sie die Latenz strenger kontrollieren möchten, verringern Sie ``rag.llm.bedrock.retry.max`` oder ``rag.llm.bedrock.retry.max.delay.ms``.
+   Mit den Standardwerten (3 Versuche, Basis 2 Sekunden) summieren sich die Wartezeiten eines Modellaufrufs für die 2 Wiederholungen auf ``2 + 4 = 6 Sekunden``, ohne Jitter. Enthält jede Antwort einen ``Retry-After``-Header von 60 Sekunden oder mehr, liegt die Obergrenze bei ``2 × 60 Sekunden = 2 Minuten``. Das sind nur Wartezeiten; jeder Versuch dauert zusätzlich bis zu ``rag.llm.bedrock.timeout``. Eine Frage im KI-Suchmodus löst nacheinander mehrere Modellaufrufe aus (Absichtsanalyse, Bewertung und Antwortgenerierung), und jeder Aufruf hat seine eigenen Wartezeiten.
+
+   Der Standardwert von ``rag.llm.bedrock.retry.max`` war bis 15.10.0 ``10``. Erhöhen Sie ihn, um längere Ausfälle zu überbrücken, oder verringern Sie ihn (oder ``rag.llm.bedrock.retry.max.delay.ms``), wenn Sie die Latenz strenger kontrollieren möchten.
 
 Prompttypspezifische Einstellungen
 ==================================

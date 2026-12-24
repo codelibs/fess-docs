@@ -5,7 +5,7 @@ Google Gemini-Konfiguration (KI-Suche / RAG)
 Übersicht
 =========
 
-Diese Seite erläutert, wie Sie das Plugin ``fess-llm-gemini`` konfigurieren, damit |Fess| Google Gemini für seinen **KI-Suchmodus (RAG: Retrieval-Augmented Generation)** nutzen kann — die Beantwortung natürlichsprachlicher Fragen aus Ihrem Unternehmens-Suchindex mit zitierten Quellen. |Fess| ruft die Google AI API (Generative Language API) auf, um RAG über Ihre gecrawlten Dokumente mit Gemini-Modellen auszuführen.
+Diese Seite erläutert, wie Sie das Plugin ``fess-llm-gemini`` konfigurieren, damit |Fess| Google Gemini für seinen **KI-Suchmodus (RAG: Retrieval-Augmented Generation)** nutzen kann — die Beantwortung natürlichsprachlicher Fragen aus Ihrem Unternehmens-Suchindex mit zitierten Quellen. |Fess| ruft die Google AI API (Generative Language API) auf, um RAG über Ihre gecrawlten Dokumente mit Gemini-Modellen auszuführen. Mit ADC-Authentifizierung ruft es stattdessen Vertex AI auf (siehe :ref:`gemini-vertex-adc`).
 
 Google Gemini ist ein hochmodernes großes Sprachmodell (LLM) von Google.
 |Fess| kann die Google AI API (Generative Language API) verwenden, um die KI-Suchmodus-Funktion mit Gemini-Modellen zu realisieren.
@@ -42,6 +42,8 @@ Bevor Sie Gemini verwenden, bereiten Sie Folgendes vor.
 1. **Google-Konto**: Ein Google-Konto ist erforderlich
 2. **Google AI Studio-Zugang**: Besuchen Sie `https://aistudio.google.com/ <https://aistudio.google.com/>`__
 3. **API-Schlüssel**: Generieren Sie einen API-Schlüssel in Google AI Studio
+
+Anstelle eines API-Schlüssels können Sie sich auch mit ADC authentifizieren und Vertex AI verwenden (siehe :ref:`gemini-vertex-adc`).
 
 API-Schlüssel abrufen
 ---------------------
@@ -168,8 +170,23 @@ Alle verfügbaren Einstellungselemente für den Gemini-Client. Alle Einstellunge
      - Name des zu verwendenden Modells
      - ``gemini-3.5-flash-lite``
    * - ``rag.llm.gemini.api.url``
-     - Basis-URL der API
+     - Basis-URL der API (bei ``auth.type=api_key``)
      - ``https://generativelanguage.googleapis.com/v1beta``
+   * - ``rag.llm.gemini.auth.type``
+     - Authentifizierungsmodus: ``api_key`` (Gemini API) oder ``adc`` (Vertex AI)
+     - ``api_key``
+   * - ``rag.llm.gemini.vertex.project``
+     - Google-Cloud-Projekt bei ``adc``
+     - ``""``
+   * - ``rag.llm.gemini.vertex.location``
+     - Vertex-AI-Standort bei ``adc``
+     - ``global``
+   * - ``rag.llm.gemini.vertex.api.url``
+     - Basis-URL bei ``adc`` einschließlich API-Version. Ist sie leer, wird sie aus dem Standort abgeleitet
+     - ``""``
+   * - ``rag.llm.gemini.adc.credentials.file``
+     - Pfad der Anmeldedatendatei bei ``adc``
+     - ``""``
    * - ``rag.llm.gemini.timeout``
      - Anfrage-Timeout (Millisekunden)
      - ``60000``
@@ -205,7 +222,7 @@ Alle verfügbaren Einstellungselemente für den Gemini-Client. Alle Einstellunge
      - ``1000``
    * - ``rag.llm.gemini.retry.max``
      - Maximale Anzahl von HTTP-Versuchen einschließlich des ersten (bei ``429`` und ``5xx``-Fehlern)
-     - ``10``
+     - ``3``
    * - ``rag.llm.gemini.retry.base.delay.ms``
      - Basisverzögerung des exponentiellen Backoffs (in Millisekunden)
      - ``2000``
@@ -215,6 +232,8 @@ Alle verfügbaren Einstellungselemente für den Gemini-Client. Alle Einstellunge
 
 Authentifizierung
 =================
+
+``rag.llm.gemini.auth.type`` legt den Authentifizierungsmodus fest. ``api_key`` (Standard) ruft die Gemini API mit einem API-Schlüssel auf, ``adc`` ruft Vertex AI mit Application Default Credentials auf (siehe :ref:`gemini-vertex-adc`). Jeder andere Wert wird mit einer Warnung gemeldet und wie ``api_key`` behandelt.
 
 Der API-Schlüssel wird über den HTTP-Anfrageheader ``x-goog-api-key`` gesendet (die von Google empfohlene Methode).
 Er wird nicht mehr wie zuvor über den Query-Parameter ``?key=...`` an die URL angehängt, sodass der API-Schlüssel nicht in den Zugriffsprotokollen erscheint.
@@ -234,7 +253,9 @@ Eine einzelne Wartezeit überschreitet nie ``rag.llm.gemini.retry.max.delay.ms``
 Bei Streaming-Anfragen wird nur der initiale Verbindungsaufbau wiederholt; Fehler, die nach Beginn des Empfangs des Antwortkörpers auftreten, werden sofort weitergegeben.
 
 .. note::
-   Mit den Standardwerten (10 Versuche, Basis 2 Sekunden, höchstens 60 Sekunden pro Wartezeit) summieren sich die Wartezeiten eines Modellaufrufs für die 9 Wiederholungen auf ``2 + 4 + 8 + 16 + 32 + 4 × 60 = 302 Sekunden (etwa 5 Minuten)``, ohne Jitter. Bis 15.10.0 gab es keine Obergrenze für eine Wartezeit; mit denselben Einstellungen waren es ``1022 Sekunden (etwa 17 Minuten)``. Das sind nur Wartezeiten; jeder Versuch dauert zusätzlich bis zu ``rag.llm.gemini.timeout``. Eine Frage im KI-Suchmodus löst nacheinander mehrere Modellaufrufe aus (Absichtsanalyse, Bewertung und Antwortgenerierung), und jeder Aufruf hat seine eigenen Wartezeiten. Wenn Sie die Latenz strenger kontrollieren möchten, verringern Sie ``rag.llm.gemini.retry.max`` oder ``rag.llm.gemini.retry.max.delay.ms``.
+   Mit den Standardwerten (3 Versuche, Basis 2 Sekunden) summieren sich die Wartezeiten eines Modellaufrufs für die 2 Wiederholungen auf ``2 + 4 = 6 Sekunden``, ohne Jitter. Das sind nur Wartezeiten; jeder Versuch dauert zusätzlich bis zu ``rag.llm.gemini.timeout``. Eine Frage im KI-Suchmodus löst nacheinander mehrere Modellaufrufe aus (Absichtsanalyse, Bewertung und Antwortgenerierung), und jeder Aufruf hat seine eigenen Wartezeiten.
+
+   Der Standardwert von ``rag.llm.gemini.retry.max`` war bis 15.10.0 ``10``. Erhöhen Sie ihn, um längere Ausfälle zu überbrücken, oder verringern Sie ihn (oder ``rag.llm.gemini.retry.max.delay.ms``), wenn Sie die Latenz strenger kontrollieren möchten.
 
 Prompttypspezifische Einstellungen
 ===================================
@@ -495,15 +516,59 @@ In Docker-Umgebungen geben Sie die Werte wie folgt über ``FESS_JAVA_OPTS`` an::
    Diese Einstellung wirkt sich auch auf den HTTP-Zugriff von |Fess| insgesamt (z. B. Crawler) aus.
    Die herkömmlichen Java-Systemeigenschaften (``-Dhttps.proxyHost`` usw.) werden vom Gemini-Client nicht ausgewertet.
 
-Verwendung über Vertex AI
-==========================
+.. _gemini-vertex-adc:
 
-Wenn Sie Google Cloud Platform verwenden, können Sie Gemini auch über Vertex AI nutzen.
-Bei Verwendung von Vertex AI unterscheiden sich API-Endpunkt und Authentifizierungsmethode.
+Vertex AI mit ADC-Authentifizierung verwenden
+=============================================
+
+Wenn zum Beispiel die Richtlinie Ihrer Organisation keine API-Schlüssel zulässt, setzen Sie ``rag.llm.gemini.auth.type=adc``, um sich mit Application Default Credentials (ADC) zu authentifizieren und Gemini auf Vertex AI aufzurufen. Prompts, Thinking-Einstellungen und Streaming verhalten sich wie mit einem API-Schlüssel.
 
 .. note::
-   Die aktuelle |Fess|-Version verwendet die Google AI API (generativelanguage.googleapis.com).
-   Falls die Verwendung über Vertex AI erforderlich ist, kann eine benutzerdefinierte Implementierung notwendig sein.
+   Diese Funktion folgt der Dokumentation von Google, wurde aber nicht gegen den produktiven Google-Cloud-Dienst geprüft.
+
+``system.properties``:
+
+::
+
+    rag.llm.name=gemini
+
+``app/WEB-INF/classes/fess_config.properties``:
+
+::
+
+    rag.chat.enabled=true
+    rag.llm.gemini.auth.type=adc
+    rag.llm.gemini.vertex.project=my-project
+    rag.llm.gemini.vertex.location=global
+    rag.llm.gemini.model=gemini-3.5-flash-lite
+
+Anmeldedaten
+------------
+
+Die Anmeldedaten werden in folgender Reihenfolge gesucht; der erste Treffer wird verwendet.
+
+1. Die in ``rag.llm.gemini.adc.credentials.file`` angegebene Datei
+2. Die in der Umgebungsvariable ``GOOGLE_APPLICATION_CREDENTIALS`` angegebene Datei
+3. Die von ``gcloud auth application-default login`` erzeugte Datei (des Betriebssystembenutzers, unter dem |Fess| läuft)
+4. Der Metadatenserver (das an Compute Engine, GKE oder Cloud Run angehängte Dienstkonto)
+
+Unterstützt werden Dateien vom Typ ``service_account`` und ``authorized_user``, nicht aber ``external_account`` (Workload Identity Federation) und ``impersonated_service_account``. Eine angegebene Datei, die fehlt oder unbrauchbar ist, führt zu einem Fehler; die nächste Quelle wird nicht versucht. Binden Sie die Datei bei Docker schreibgeschützt ein und setzen Sie ``GOOGLE_APPLICATION_CREDENTIALS`` auf ihren Pfad im Container.
+
+Das Projekt wird aus ``rag.llm.gemini.vertex.project``, dann aus der Umgebungsvariable ``GOOGLE_CLOUD_PROJECT``, dann aus den Anmeldedaten übernommen. Der Standort wird aus ``rag.llm.gemini.vertex.location``, dann aus der Umgebungsvariable ``GOOGLE_CLOUD_LOCATION`` übernommen; ist beides nicht gesetzt, gilt ``global``.
+
+Einrichtung in Google Cloud
+---------------------------
+
+- Aktivieren Sie im Projekt die Vertex AI API (``aiplatform.googleapis.com``)
+- Weisen Sie dem zur Authentifizierung verwendeten Konto die Rolle „Vertex AI User“ (``roles/aiplatform.user``) zu
+- Enthält die Anmeldedatendatei eine ``quota_project_id``, benötigt das Konto zusätzlich ``serviceusage.services.use`` in diesem Projekt
+
+Verhalten
+---------
+
+- Der Host des Endpunkts ist für den Standort ``global`` ``aiplatform.googleapis.com``, für ``us`` und ``eu`` ``aiplatform.<location>.rep.googleapis.com`` und sonst ``<location>-aiplatform.googleapis.com``. Prüfen Sie, ob das verwendete Modell an diesem Standort angeboten wird
+- Die Verfügbarkeitsprüfung ruft weder Vertex AI noch den Token-Endpunkt auf. Sie prüft, ob eine Quelle für Anmeldedaten, ein Projekt und ein Standort vorhanden sind, und fragt ohne Anmeldedatendatei den Metadatenserver ab. Falsche Anmeldedaten oder fehlende Berechtigungen zeigen sich bei der ersten Anfrage als ``auth_error``
+- Für das Embedding von Content-Chunks gilt ``auth.type`` nicht; dafür ist ein API-Schlüssel erforderlich
 
 Modellauswahl-Leitfaden
 ========================
@@ -620,6 +685,7 @@ Authentifizierungsfehler
 2. Überprüfen Sie, ob der API-Schlüssel in Google AI Studio gültig ist
 3. Überprüfen Sie, ob der API-Schlüssel die erforderlichen Berechtigungen hat
 4. Überprüfen Sie, ob die API im Projekt aktiviert ist
+5. Prüfen Sie bei ``auth.type=adc`` die Anmeldedaten, die IAM-Rolle und ``vertex.project`` (im Protokoll steht ``[LLM:GEMINI] Could not obtain a Google access token.``)
 
 Ratenbegrenzungsfehler
 ----------------------

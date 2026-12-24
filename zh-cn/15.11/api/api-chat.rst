@@ -63,7 +63,7 @@ Chat API 的所有端点均为修改状态的请求（\ ``POST`` / ``DELETE``\ �
 ``POST /chat`` 、 ``POST /chat/stream`` 和 ``DELETE /chat/sessions/{session_id}`` 适用每用户速率限制。
 
 - 默认值：每分钟 30 个请求（每用户）
-- 配置键：\ ``api.chat.rate.limit.per.user.per.minute``
+- 配置键：\ ``api.chat.rate.limit.per.user.per.minute`` （ ``system.properties`` ）
 - 将值设置为 ``0`` 或更小的值时，速率限制将被禁用。
 
 超过速率限制时，返回 ``rate_limited`` 错误（HTTP 429）。\ ``Retry-After`` 响应头将设为固定值 ``60``\ （秒）。
@@ -71,7 +71,18 @@ Chat API 的所有端点均为修改状态的请求（\ ``POST`` / ``DELETE``\ �
 
 .. note::
 
-   速率限制仅在能够识别用户时适用。未建立会话且无法解析用户 ID 的匿名调用，将跳过速率限制。
+   已登录用户按用户名计数，访客（匿名调用方）按客户端 IP 地址计数。 ``rate.limit.ipv6.prefix.length`` （默认 ``64`` ）前缀相同的 IPv6 地址合并计数。没有登录会话、仅携带访问令牌的调用同样按 IP 地址计数。位于同一 NAT 之后，或经由未列入 ``rate.limit.trusted.proxies`` 的反向代理访问的访客，合并为一个计数（ :doc:`../config/rate-limiting` ）。
+
+并发请求数限制
+--------------
+
+``POST /chat`` 和 ``POST /chat/stream`` 还限制同一调用方（识别方式与上述速率限制相同）可同时执行的请求数。两个端点共享该上限，并且每个 |Fess| 节点分别计数。
+
+- 默认值：3
+- 配置键： ``api.chat.max.concurrent.requests.per.user`` （ ``system.properties`` ）
+- 将值设置为 ``0`` 或更小时，此限制将被禁用。
+
+超过上限的请求不会调用 LLM，直接返回 ``rate_limited`` 错误（HTTP 429）。 ``error.details.reason`` 为 ``concurrent_limit`` ， ``Retry-After`` 响应头为 ``5`` （秒）。正在执行的请求结束后，名额随即释放。
 
 POST /chat
 ==========
@@ -239,7 +250,7 @@ HTTP 状态码
    * - 415
      - ``Content-Type`` 不是 ``application/json``\ 、缺失或 ``charset`` 不是 UTF-8。
    * - 429
-     - 超过速率限制。
+     - 超过速率限制或并发请求数上限。
    * - 500
      - 服务器内部错误。LLM 失败时，\ ``error.details.error_code`` 为 ``context_length_exceeded``\ 、\ ``invalid_response`` 或 ``unknown``\ 。
    * - 503
@@ -350,7 +361,7 @@ HTTP 状态码
    * - 415
      - ``Content-Type`` 不是 ``application/json``\ 、缺失或 ``charset`` 不是 UTF-8。
    * - 429
-     - 超过速率限制。
+     - 超过速率限制或并发请求数上限。
    * - 500
      - 服务器内部错误。
 

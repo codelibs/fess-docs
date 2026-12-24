@@ -73,7 +73,7 @@ Select the LLM provider to use from the settings screen at Administration > Syst
 
 ::
 
-    # Select LLM provider (ollama, openai, gemini, bedrock)
+    # Select LLM provider (ollama, openai, gemini, bedrock, claude)
     rag.llm.name=ollama
 
 For detailed LLM provider configuration, refer to:
@@ -82,6 +82,7 @@ For detailed LLM provider configuration, refer to:
 - :doc:`llm-openai` - OpenAI Configuration
 - :doc:`llm-gemini` - Google Gemini Configuration
 - :doc:`llm-bedrock` - Amazon Bedrock Configuration
+- :doc:`llm-claude` - Anthropic Claude Configuration
 
 Configuration Path Quick Reference
 ==================================
@@ -138,6 +139,14 @@ not mix them up.
    * - ``rag.llm.bedrock.model``
      - FessConfig
      - ``-Dfess.config.rag.llm.bedrock.model=...``
+     - No
+   * - ``rag.llm.claude.api.key``
+     - FessConfig
+     - ``-Dfess.config.rag.llm.claude.api.key=...``
+     - No
+   * - ``rag.llm.claude.model``
+     - FessConfig
+     - ``-Dfess.config.rag.llm.claude.model=...``
      - No
 
 .. note::
@@ -218,6 +227,7 @@ For details, refer to each provider's documentation:
 - :doc:`llm-openai` - OpenAI generation parameter settings
 - :doc:`llm-gemini` - Google Gemini generation parameter settings
 - :doc:`llm-bedrock` - Amazon Bedrock generation parameter settings
+- :doc:`llm-claude` - Anthropic Claude generation parameter settings
 
 Context Settings
 ================
@@ -251,7 +261,7 @@ The following settings are configured per provider in ``fess_config.properties``
 - ``rag.llm.{provider}.{promptType}.context.max.chars`` - Maximum number of context characters
 - ``rag.llm.{provider}.chat.evaluation.max.relevant.docs`` - Maximum number of relevant documents to select in the evaluation phase
 
-``{provider}`` is replaced with the provider name such as ``ollama``, ``openai``, ``gemini``, or ``bedrock``.
+``{provider}`` is replaced with the provider name such as ``ollama``, ``openai``, ``gemini``, ``bedrock``, or ``claude``.
 ``{promptType}`` is replaced with the prompt type: ``intent``, ``evaluation``, ``answer``, ``summary``, ``faq``, ``queryregeneration``,
 ``unclear``, ``noresults``, ``docnotfound``, ``direct``.
 The list of supported prompt types is defined in each plugin's ``*LlmClient`` implementation.
@@ -296,6 +306,7 @@ For details, refer to each provider's documentation:
 - :doc:`llm-openai` - OpenAI prompt settings
 - :doc:`llm-gemini` - Google Gemini prompt settings
 - :doc:`llm-bedrock` - Amazon Bedrock prompt settings
+- :doc:`llm-claude` - Anthropic Claude prompt settings
 
 Session Management
 ==================
@@ -326,6 +337,8 @@ Session Behavior
 - Conversation history is saved in the session, enabling context-aware dialogue
 - Sessions are automatically deleted after the timeout period
 - When conversation history exceeds the maximum message count, older messages are deleted first
+- Sessions (the conversation history) are held in the memory of each |Fess| node. They are lost when |Fess| restarts, and a chat that passes an earlier ``session_id`` then starts a new session
+- Nodes do not share chat sessions (``FESS_SESSION_STORE=opensearch`` does not cover them). With several nodes, configure sticky sessions on the load balancer
 
 Concurrency Control
 ===================
@@ -349,6 +362,27 @@ Concurrency Control Considerations
 - In high-load environments, it is recommended to set lower values
 - When the concurrency limit is reached, requests are queued and processed sequentially
 - If waiting for a permit exceeds ``concurrency.wait.timeout``, the request fails with a timeout error.
+
+Limits per Caller
+-----------------
+
+The settings above limit the requests to the LLM. The Chat API also limits each caller (per user for logged-in users, per client IP for guests). Set the following in ``system.properties``.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 45 40 15
+
+   * - Property
+     - Description
+     - Default
+   * - ``api.chat.rate.limit.per.user.per.minute``
+     - Maximum requests per minute. ``0`` or less disables it
+     - ``30``
+   * - ``api.chat.max.concurrent.requests.per.user``
+     - Maximum requests running at the same time. ``0`` or less disables it
+     - ``3``
+
+See :doc:`../api/api-chat` for details.
 
 Conversation History Mode
 =========================
@@ -663,7 +697,7 @@ The prompt of the AI summary is fixed in |Fess|; it is not read from the ``fess_
 - ``rag.llm.{provider}.searchsummary.thinking.budget``
 - the provider-specific keys of the ``searchsummary`` prompt type, such as ``rag.llm.ollama.searchsummary.thinking.level``, ``rag.llm.openai.searchsummary.reasoning.effort`` and ``rag.llm.bedrock.searchsummary.additional.model.request.fields``
 
-``{provider}`` is replaced with the provider name. See the pages of each provider (:doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`) for the values and the defaults. The 15.11 LLM plugins give ``searchsummary`` the same built-in defaults of the generation parameters (such as temperature and max.tokens) as ``summary``. ``rag.llm.{provider}.searchsummary.context.max.chars`` is not used by the AI summary; ``rag.summary.context.max.chars`` is. The concurrency limit of the provider (``rag.llm.{provider}.max.concurrent.requests``) is shared with the chat.
+``{provider}`` is replaced with the provider name. See the pages of each provider (:doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`, :doc:`llm-claude`) for the values and the defaults. The 15.11 LLM plugins give ``searchsummary`` the same built-in defaults of the generation parameters (such as temperature and max.tokens) as ``summary``. ``rag.llm.{provider}.searchsummary.context.max.chars`` is not used by the AI summary; ``rag.summary.context.max.chars`` is. The concurrency limit of the provider (``rag.llm.{provider}.max.concurrent.requests``) is shared with the chat.
 
 Notes
 -----
@@ -691,7 +725,7 @@ and accessing ``/chat`` redirects back to the top page.
 
 2. Is the matching ``fess-llm-*`` plugin installed?
 
-   - Docker: ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` (or ``fess-llm-openai`` / ``fess-llm-ollama`` / ``fess-llm-bedrock``) must be set
+   - Docker: ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` (or ``fess-llm-openai`` / ``fess-llm-ollama`` / ``fess-llm-bedrock`` / ``fess-llm-claude``) must be set
    - Package install: the JAR must be placed in ``app/WEB-INF/plugin/``
    - Startup logs should include ``Installing fess-llm-XXX-15.11.0.jar``
 
@@ -710,12 +744,13 @@ and accessing ``/chat`` redirects back to the top page.
 5. Is the provider-specific API key configured?
 
    - When ``rag.llm.gemini.api.key`` / ``rag.llm.openai.api.key`` is empty, ``checkAvailabilityNow`` returns ``false`` and AI mode is disabled
+   - No API key is needed when Gemini is used with ``rag.llm.gemini.auth.type=adc`` (see :ref:`gemini-vertex-adc`)
    - Enabling DEBUG on ``org.codelibs.fess.llm.gemini`` in ``log4j2.xml`` surfaces messages such as ``[LLM:GEMINI] Gemini is not available. apiKey is blank``
    - For ``bedrock``, either ``rag.llm.bedrock.api.key`` or AWS credentials must be available; enabling DEBUG on ``org.codelibs.fess.llm.bedrock`` shows why the credentials could not be resolved
 
 6. Can the Fess host reach the LLM provider?
 
-   - For cloud APIs (Gemini / OpenAI / Bedrock), the container must have outbound Internet access
+   - For cloud APIs (Gemini / OpenAI / Bedrock / Claude), the container must have outbound Internet access
    - When a proxy is required, set ``http.proxy.host`` / ``http.proxy.port`` (and optionally ``http.proxy.username`` / ``http.proxy.password``) in ``fess_config.properties``. In Docker environments, append ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` to ``FESS_JAVA_OPTS`` (since |Fess| 15.6.1, the LLM clients consult the |Fess|-wide proxy configuration)
 
 .. note::
@@ -781,7 +816,7 @@ At INFO level, chat completion logs (elapsed time, source count) are output. At 
 Search Log and Access Type
 --------------------------
 
-Searches through AI mode are recorded with the LLM provider name (e.g., ``ollama``, ``openai``, ``gemini``, ``bedrock``) as the access type in search logs. This allows distinguishing AI mode searches from regular web or API searches in analytics.
+Searches through AI mode are recorded with the LLM provider name (e.g., ``ollama``, ``openai``, ``gemini``, ``bedrock``, ``claude``) as the access type in search logs. This allows distinguishing AI mode searches from regular web or API searches in analytics.
 
 References
 ==========
@@ -791,6 +826,7 @@ References
 - :doc:`llm-openai` - OpenAI Configuration
 - :doc:`llm-gemini` - Google Gemini Configuration
 - :doc:`llm-bedrock` - Amazon Bedrock Configuration
+- :doc:`llm-claude` - Anthropic Claude Configuration
 - :doc:`../api/api-chat` - Chat API Reference
 - :doc:`../api/api-summary` - AI Summary API Reference
 - :doc:`../user/chat-search` - End User Chat Search Guide

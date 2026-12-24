@@ -7,7 +7,7 @@ OpenAI配置（AI搜索 / RAG）
 
 本页说明如何配置 ``fess-llm-openai`` 插件，以便 |Fess| 使用 OpenAI 实现其\ **AI搜索模式（RAG：Retrieval-Augmented Generation）** —— 基于引用来源，直接从您的企业搜索索引回答自然语言问题。|Fess| 会调用 OpenAI API，使用 GPT 模型对已爬取的文档执行 RAG。
 
-OpenAI是提供GPT-4等高性能大型语言模型（LLM）的云服务。
+OpenAI是提供GPT-6等高性能大型语言模型（LLM）的云服务。
 |Fess| 可以使用OpenAI API实现AI搜索模式功能。
 
 使用OpenAI，可以通过最先进的AI模型生成高质量的回答。
@@ -25,18 +25,16 @@ OpenAI是提供GPT-4等高性能大型语言模型（LLM）的云服务。
 
 OpenAI可用的主要模型：
 
-- ``gpt-5`` - 最新高性能模型
-- ``gpt-5-mini`` - GPT-5的轻量版（成本效益高）
-- ``gpt-4o`` - 高性能多模态模型
-- ``gpt-4o-mini`` - GPT-4o的轻量版
-- ``o3-mini`` - 专为推理优化的轻量模型
-- ``o4-mini`` - 下一代专为推理优化的轻量模型
+- ``gpt-6-luna`` - 默认模型，适用于大批量任务的高效模型
+- ``gpt-6.1-terra`` - 能力更强、价格更高的模型
+- ``gpt-6.2-sol`` - 三者中级别最高、价格也最高的模型
 
 .. note::
    可用模型的最新信息请查阅 `OpenAI Models <https://platform.openai.com/docs/models>`__
+   OpenAI 已于 2026-12-11 停止提供 ``gpt-5`` 、 ``gpt-5-mini`` 和 ``gpt-5-nano`` 。
 
 .. note::
-   使用o1/o3/o4系列或gpt-5系列模型时，|Fess| 会自动使用OpenAI API的 ``max_completion_tokens`` 参数。无需更改配置。
+   使用o1/o3/o4系列或gpt-5/gpt-6系列模型时，|Fess| 会自动使用OpenAI API的 ``max_completion_tokens`` 参数。无需更改配置。
 
 前提条件
 ========
@@ -129,8 +127,8 @@ OpenAI集成功能以插件形式提供。使用前需要安装 ``fess-llm-opena
     # OpenAI API密钥
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-    # 模型设置（使用高性能模型）
-    rag.llm.openai.model=gpt-4o
+    # 模型设置（使用比默认模型能力更强、价格更高的模型的示例）
+    rag.llm.openai.model=gpt-6.1-terra
 
     # API端点（通常无需更改）
     rag.llm.openai.api.url=https://api.openai.com/v1
@@ -249,7 +247,7 @@ OpenAI客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
 
 按提示词类型的配置以如下模式指定：
 
-- ``rag.llm.openai.{promptType}.temperature`` - 生成随机性（0.0～2.0）。推理模型（o1/o3/o4/gpt-5系列）会忽略此设置
+- ``rag.llm.openai.{promptType}.temperature`` - 生成随机性（0.0～2.0）。推理模型（o1/o3/o4/gpt-5/gpt-6系列）会忽略此设置
 - ``rag.llm.openai.{promptType}.max.tokens`` - 最大token数
 - ``rag.llm.openai.{promptType}.context.max.chars`` - 上下文最大字符数（默认值：answer/summary为 ``16000``，其他为 ``10000``）
 
@@ -290,7 +288,7 @@ OpenAI客户端可用的所有配置项。 ``rag.llm.name`` 在 ``system.propert
 默认值
 ------
 
-各提示词类型的默认值如下。推理模型（o1/o3/o4/gpt-5系列）会忽略temperature设置。
+各提示词类型的默认值如下。推理模型（o1/o3/o4/gpt-5/gpt-6系列）会忽略temperature设置。
 
 .. list-table::
    :header-rows: 1
@@ -416,10 +414,10 @@ OpenAI官方端点（ ``https://api.openai.com`` ）通过 ``Authorization: Bear
 推理模型支持
 ==============
 
-使用o1/o3/o4系列或gpt-5系列推理模型时，|Fess| 会自动使用OpenAI API的 ``max_completion_tokens`` 参数代替 ``max_tokens``\ 。无需额外更改配置。
+使用o1/o3/o4系列或gpt-5/gpt-6系列推理模型时，|Fess| 会自动使用OpenAI API的 ``max_completion_tokens`` 参数代替 ``max_tokens``\ 。无需额外更改配置。
 
 .. note::
-   推理模型（o1/o3/o4/gpt-5系列）会忽略 ``temperature`` 设置，使用固定值（1）。此外，使用推理模型时，默认的 ``max_tokens`` 会乘以 ``reasoning.token.multiplier``\ （默认值：4）。
+   推理模型（o1/o3/o4/gpt-5/gpt-6系列）会忽略 ``temperature`` 设置，使用固定值（1）。此外，使用推理模型时，默认的 ``max_tokens`` 会乘以 ``reasoning.token.multiplier``\ （默认值：4）。
 
 推理模型的附加参数
 ----------------------------
@@ -434,7 +432,7 @@ OpenAI官方端点（ ``https://api.openai.com`` ）通过 ``Authorization: Bear
      - 说明
      - 默认值
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
-     - o系列模型的推理effort设置（``low``、``medium``、``high``）
+     - 推理模型的推理effort设置（``low``、``medium``、``high``）
      - ``low``\ （intent/evaluation/docnotfound/unclear/noresults/queryregeneration），未设置（其他）
    * - ``rag.llm.openai.{promptType}.top.p``
      - token选择的概率阈值（0.0～1.0）
@@ -448,19 +446,16 @@ OpenAI官方端点（ ``https://api.openai.com`` ）通过 ``Authorization: Bear
 
 ``{promptType}`` 可以是 ``intent``、``evaluation``、``answer``、``summary`` 等提示词类型。
 
+``top.p`` 、 ``frequency.penalty`` 、 ``presence.penalty`` 默认不会发送给推理模型。
+
 配置示例
 --------
 
 ::
 
-    # 对o3-mini在生成回答时将推理effort设置为high
-    rag.llm.openai.model=o3-mini
+    # 对gpt-6.1-terra在生成回答时将推理effort设置为high
+    rag.llm.openai.model=gpt-6.1-terra
     rag.llm.openai.answer.reasoning.effort=high
-
-    # 对gpt-5在生成回答时设置top_p和惩罚
-    rag.llm.openai.model=gpt-5
-    rag.llm.openai.answer.top.p=0.9
-    rag.llm.openai.answer.frequency.penalty=0.5
 
 通过 JVM 选项配置
 =================
@@ -476,6 +471,7 @@ overlay 文件 ``compose-openai.yaml``\ 。最小步骤：
 ::
 
     export OPENAI_API_KEY="sk-..."
+    export OPENAI_MODEL="gpt-6-luna"
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 以 ``compose-openai.yaml`` 为基础、改为通过环境变量传递 API 密钥的示例（自行编写等价配置时的参考）：
@@ -486,7 +482,7 @@ overlay 文件 ``compose-openai.yaml``\ 。最小步骤：
       fess01:
         environment:
           - "FESS_PLUGINS=fess-llm-openai:15.11.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-6-luna} -Dfess.system.rag.llm.name=openai"
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
 
 要点：
@@ -569,32 +565,20 @@ OpenAI客户端会共享 |Fess| 整体的HTTP代理配置。请在 ``fess_config
 
 .. list-table::
    :header-rows: 1
-   :widths: 25 20 20 35
+   :widths: 25 15 60
 
    * - 模型
      - 成本
-     - 质量
      - 用途
-   * - ``gpt-5-mini``
+   * - ``gpt-6-luna``
+     - 低
+     - 默认模型，适用于目标明确的大批量任务（OpenAI 指定的 ``gpt-5-nano`` 的替代模型）
+   * - ``gpt-6.1-terra``
      - 中
+     - 能力强于 ``gpt-6-luna`` （OpenAI 指定的 ``gpt-5-mini`` 的替代模型）
+   * - ``gpt-6.2-sol``
      - 高
-     - 均衡用途（推荐）
-   * - ``gpt-4o-mini``
-     - 低～中
-     - 高
-     - 成本优先的用途
-   * - ``gpt-5``
-     - 高
-     - 最高
-     - 复杂推理、需要高质量
-   * - ``gpt-4o``
-     - 中～高
-     - 最高
-     - 需要多模态支持
-   * - ``o3-mini`` / ``o4-mini``
-     - 中
-     - 最高
-     - 数学、编程等推理任务
+     - 三者中级别最高（OpenAI 指定的 ``gpt-5`` 的替代模型）
 
 成本估算
 ------------
@@ -675,8 +659,6 @@ OpenAI API端的限制因账户Tier而异：
 1. 延长超时时间::
 
     rag.llm.openai.timeout=180000
-
-2. 考虑使用更快的模型（如gpt-5-mini等）
 
 调试设置
 ------------

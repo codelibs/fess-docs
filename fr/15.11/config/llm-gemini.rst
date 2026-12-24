@@ -5,7 +5,7 @@ Configuration de Google Gemini (Recherche IA / RAG)
 Aperçu
 ======
 
-Cette page explique comment configurer le plugin ``fess-llm-gemini`` afin que |Fess| puisse utiliser Google Gemini pour son **mode de recherche IA (RAG : Retrieval-Augmented Generation)** — qui répond à des questions en langage naturel à partir de votre index de recherche d'entreprise, avec citation des sources. |Fess| appelle l'API Google AI (Generative Language API) pour exécuter le RAG sur vos documents explorés avec les modèles Gemini.
+Cette page explique comment configurer le plugin ``fess-llm-gemini`` afin que |Fess| puisse utiliser Google Gemini pour son **mode de recherche IA (RAG : Retrieval-Augmented Generation)** — qui répond à des questions en langage naturel à partir de votre index de recherche d'entreprise, avec citation des sources. |Fess| appelle l'API Google AI (Generative Language API) pour exécuter le RAG sur vos documents explorés avec les modèles Gemini. Avec l'authentification ADC, il appelle Vertex AI à la place (voir :ref:`gemini-vertex-adc`).
 
 Google Gemini est un grand modèle de langage (LLM) de pointe fourni par Google.
 |Fess| peut utiliser l'API Google AI (Generative Language API) pour réaliser la fonctionnalité de mode de recherche IA avec les modèles Gemini.
@@ -42,6 +42,8 @@ Avant d'utiliser Gemini, préparez les éléments suivants.
 1. **Compte Google** : Un compte Google est requis
 2. **Accès Google AI Studio** : Accédez à `https://aistudio.google.com/ <https://aistudio.google.com/>`__
 3. **Clé API** : Générez une clé API dans Google AI Studio
+
+Au lieu d'utiliser une clé API, vous pouvez aussi vous authentifier avec ADC et utiliser Vertex AI (voir :ref:`gemini-vertex-adc`).
 
 Obtention de la clé API
 ------------------------
@@ -168,8 +170,23 @@ Tous les éléments de configuration disponibles pour le client Gemini. Tous sau
      - Nom du modèle à utiliser
      - ``gemini-3.5-flash-lite``
    * - ``rag.llm.gemini.api.url``
-     - URL de base de l'API
+     - URL de base de l'API (avec ``auth.type=api_key``)
      - ``https://generativelanguage.googleapis.com/v1beta``
+   * - ``rag.llm.gemini.auth.type``
+     - Mode d'authentification : ``api_key`` (Gemini API) ou ``adc`` (Vertex AI)
+     - ``api_key``
+   * - ``rag.llm.gemini.vertex.project``
+     - Projet Google Cloud avec ``adc``
+     - ``""``
+   * - ``rag.llm.gemini.vertex.location``
+     - Emplacement Vertex AI avec ``adc``
+     - ``global``
+   * - ``rag.llm.gemini.vertex.api.url``
+     - URL de base avec ``adc``, version de l'API comprise. Déduite de l'emplacement si elle est vide
+     - ``""``
+   * - ``rag.llm.gemini.adc.credentials.file``
+     - Chemin du fichier d'identifiants avec ``adc``
+     - ``""``
    * - ``rag.llm.gemini.timeout``
      - Délai d'attente de la requête (millisecondes)
      - ``60000``
@@ -205,7 +222,7 @@ Tous les éléments de configuration disponibles pour le client Gemini. Tous sau
      - ``1000``
    * - ``rag.llm.gemini.retry.max``
      - Nombre maximum de tentatives HTTP (lors d'erreurs ``429`` et ``5xx``)
-     - ``10``
+     - ``3``
    * - ``rag.llm.gemini.retry.base.delay.ms``
      - Délai de base du backoff exponentiel (millisecondes)
      - ``2000``
@@ -215,6 +232,8 @@ Tous les éléments de configuration disponibles pour le client Gemini. Tous sau
 
 Méthode d'authentification
 ===========================
+
+``rag.llm.gemini.auth.type`` choisit le mode d'authentification. ``api_key`` (par défaut) appelle la Gemini API avec une clé API, et ``adc`` appelle Vertex AI avec les Application Default Credentials (voir :ref:`gemini-vertex-adc`). Toute autre valeur donne lieu à un avertissement et est traitée comme ``api_key``.
 
 La clé API est transmise via l'en-tête HTTP ``x-goog-api-key`` (méthode recommandée par Google).
 Elle n'est plus ajoutée à l'URL en tant que paramètre de requête ``?key=...`` comme auparavant ; la clé API ne reste donc plus dans les journaux d'accès.
@@ -234,7 +253,9 @@ Une attente ne dépasse jamais ``rag.llm.gemini.retry.max.delay.ms`` (par défau
 Pour les requêtes en streaming, seule la connexion initiale est sujette aux réessais ; les erreurs survenant après le début de la réception du corps de la réponse sont propagées immédiatement.
 
 .. note::
-   Avec les valeurs par défaut (10 tentatives, base de 2 secondes, au plus 60 secondes par attente), les attentes d'un appel au modèle totalisent, pour les 9 réessais, ``2 + 4 + 8 + 16 + 32 + 4 × 60 = 302 secondes (environ 5 minutes)``, gigue non comprise. Jusqu'à la version 15.10.0, une attente n'avait pas de borne supérieure ; avec les mêmes réglages, le total atteignait ``1022 secondes (environ 17 minutes)``. Il ne s'agit que des attentes ; chaque tentative prend en outre jusqu'à ``rag.llm.gemini.timeout``. Une question en mode de recherche IA effectue plusieurs appels au modèle à la suite (analyse d'intention, évaluation et génération de la réponse), et chaque appel a ses propres attentes. Pour un contrôle plus strict de la latence, réduisez ``rag.llm.gemini.retry.max`` ou ``rag.llm.gemini.retry.max.delay.ms``.
+   Avec les valeurs par défaut (3 tentatives, base de 2 secondes), les attentes d'un appel au modèle totalisent ``2 + 4 = 6 secondes`` pour les 2 réessais, gigue non comprise. Il ne s'agit que des attentes ; chaque tentative prend en outre jusqu'à ``rag.llm.gemini.timeout``. Une question en mode de recherche IA effectue plusieurs appels au modèle à la suite (analyse d'intention, évaluation et génération de la réponse), et chaque appel a ses propres attentes.
+
+   La valeur par défaut de ``rag.llm.gemini.retry.max`` était ``10`` jusqu'à la version 15.10.0. Augmentez-la pour absorber des pannes plus longues, ou réduisez-la (ou réduisez ``rag.llm.gemini.retry.max.delay.ms``) pour un contrôle plus strict de la latence.
 
 Configuration par type de prompt
 ==================================
@@ -498,15 +519,59 @@ Dans un environnement Docker, spécifiez ce qui suit dans ``FESS_JAVA_OPTS`` :
    Cette configuration s'applique également à tous les accès HTTP de |Fess|, notamment ceux du robot d'exploration.
    Les propriétés système Java traditionnelles (``-Dhttps.proxyHost``, etc.) ne sont pas prises en compte par le client Gemini.
 
-Utilisation via Vertex AI
-==========================
+.. _gemini-vertex-adc:
 
-Si vous utilisez Google Cloud Platform, vous pouvez également utiliser Gemini via Vertex AI.
-Pour Vertex AI, le point de terminaison API et la méthode d'authentification diffèrent.
+Utiliser Vertex AI avec l'authentification ADC
+==============================================
+
+Lorsque, par exemple, la politique de votre organisation n'autorise pas les clés API, définissez ``rag.llm.gemini.auth.type=adc`` pour vous authentifier avec les Application Default Credentials (ADC) et appeler Gemini sur Vertex AI. Les prompts, les réglages de réflexion et le streaming fonctionnent comme avec une clé API.
 
 .. note::
-   La version actuelle de |Fess| utilise l'API Google AI (generativelanguage.googleapis.com).
-   Si l'utilisation via Vertex AI est nécessaire, une implémentation personnalisée peut être requise.
+   Cette fonction suit la documentation de Google, mais elle n'a pas été vérifiée sur le service Google Cloud réel.
+
+``system.properties``:
+
+::
+
+    rag.llm.name=gemini
+
+``app/WEB-INF/classes/fess_config.properties``:
+
+::
+
+    rag.chat.enabled=true
+    rag.llm.gemini.auth.type=adc
+    rag.llm.gemini.vertex.project=my-project
+    rag.llm.gemini.vertex.location=global
+    rag.llm.gemini.model=gemini-3.5-flash-lite
+
+Identifiants
+------------
+
+Les identifiants sont recherchés dans l'ordre suivant ; les premiers trouvés sont utilisés.
+
+1. Le fichier indiqué par ``rag.llm.gemini.adc.credentials.file``
+2. Le fichier indiqué par la variable d'environnement ``GOOGLE_APPLICATION_CREDENTIALS``
+3. Le fichier créé par ``gcloud auth application-default login`` (pour l'utilisateur système qui exécute |Fess|)
+4. Le serveur de métadonnées (le compte de service associé sur Compute Engine, GKE ou Cloud Run)
+
+Les fichiers ``service_account`` et ``authorized_user`` sont pris en charge ; ``external_account`` (Workload Identity Federation) et ``impersonated_service_account`` ne le sont pas. Un fichier indiqué mais absent ou inutilisable provoque une erreur, sans essayer la source suivante. Avec Docker, montez le fichier en lecture seule et donnez à ``GOOGLE_APPLICATION_CREDENTIALS`` son chemin dans le conteneur.
+
+Le projet est pris dans ``rag.llm.gemini.vertex.project``, puis dans la variable d'environnement ``GOOGLE_CLOUD_PROJECT``, puis dans les identifiants. L'emplacement est pris dans ``rag.llm.gemini.vertex.location``, puis dans la variable d'environnement ``GOOGLE_CLOUD_LOCATION`` ; si aucune n'est définie, c'est ``global``.
+
+Préparation côté Google Cloud
+-----------------------------
+
+- Activez la Vertex AI API (``aiplatform.googleapis.com``) dans le projet
+- Attribuez le rôle Utilisateur Vertex AI (``roles/aiplatform.user``) au compte utilisé pour l'authentification
+- Si le fichier d'identifiants contient un ``quota_project_id``, le compte a aussi besoin de ``serviceusage.services.use`` sur ce projet
+
+Comportement
+------------
+
+- L'hôte du point de terminaison est ``aiplatform.googleapis.com`` pour l'emplacement ``global``, ``aiplatform.<location>.rep.googleapis.com`` pour ``us`` et ``eu``, et ``<location>-aiplatform.googleapis.com`` sinon. Vérifiez que le modèle utilisé est proposé à cet emplacement
+- La vérification de disponibilité n'appelle ni Vertex AI ni le point de terminaison des jetons. Elle vérifie qu'une source d'identifiants, un projet et un emplacement sont présents, en interrogeant le serveur de métadonnées s'il n'y a pas de fichier d'identifiants. Des identifiants erronés ou des droits manquants apparaissent comme ``auth_error`` à la première requête
+- ``auth.type`` ne s'applique pas à l'embedding des fragments de contenu, qui nécessite une clé API
 
 Guide de sélection des modèles
 ================================
@@ -623,6 +688,7 @@ Erreur d'authentification
 2. Vérifier si la clé API est valide dans Google AI Studio
 3. Vérifier si la clé API a les permissions nécessaires
 4. Vérifier si l'API est activée dans le projet
+5. Avec ``auth.type=adc``, vérifiez les identifiants, le rôle IAM et ``vertex.project`` (le journal affiche ``[LLM:GEMINI] Could not obtain a Google access token.``)
 
 Erreur de limitation de débit
 -------------------------------

@@ -41,7 +41,7 @@ AI検索モードの検索ステップを含むすべての検索でRank Fusion�
    * - OpenAI
      - ``openai``
      - ``fess-llm-openai``
-     - OpenAI社のクラウドAPI。GPT-5などのモデルを利用可能。
+     - OpenAI社のクラウドAPI。GPT-6などのモデルを利用可能。
    * - Google Gemini
      - ``gemini``
      - ``fess-llm-gemini``
@@ -50,6 +50,10 @@ AI検索モードの検索ステップを含むすべての検索でRank Fusion�
      - ``bedrock``
      - ``fess-llm-bedrock``
      - AWSのマネージドモデルサービス。Amazon NovaやAnthropic Claudeなどのモデルを利用可能。
+   * - Anthropic Claude
+     - ``claude``
+     - ``fess-llm-claude``
+     - Anthropic社のクラウドAPI。Claudeモデルを利用可能。
 
 プロバイダー比較
 ----------------
@@ -75,13 +79,18 @@ AI検索モードの検索ステップを含むすべての検索でRank Fusion�
    * - Google Gemini（ ``gemini`` ）
      - ``gemini-3.5-flash-lite``
      - ``https://generativelanguage.googleapis.com/v1beta``
-     - ``x-goog-api-key`` （ ``rag.llm.gemini.api.key`` ）
+     - ``x-goog-api-key`` （ ``rag.llm.gemini.api.key`` ）、または ADC（ ``rag.llm.gemini.auth.type=adc`` 、Vertex AI）
      - クラウド — 質問と取得されたドキュメントがGoogleに送信されます
    * - Amazon Bedrock（ ``bedrock`` ）
      - ``us.amazon.nova-2-lite-v1:0``
      - ``https://bedrock-runtime.<region>.amazonaws.com``
      - ``Authorization: Bearer`` （ ``rag.llm.bedrock.api.key`` ）またはAWS SigV4（AWS認証情報）
      - クラウド — 質問と取得されたドキュメントが設定したAWSリージョンのAmazon Bedrockに送信されます
+   * - Anthropic Claude（ ``claude`` ）
+     - ``claude-haiku-5-5``
+     - ``https://api.anthropic.com``
+     - ``x-api-key`` （ ``rag.llm.claude.api.key`` ）
+     - クラウド — 質問と取得されたドキュメントがAnthropicに送信されます
 
 .. note::
 
@@ -142,7 +151,7 @@ LLM機能の設定は、以下の2つの場所で行います。
 
 ::
 
-    # LLMプロバイダーを指定（ollama, openai, gemini, bedrock）
+    # LLMプロバイダーを指定（ollama, openai, gemini, bedrock, claude）
     rag.llm.name=ollama
 
 fess_config.properties
@@ -166,6 +175,7 @@ AI検索モードの有効化、セッション・履歴関連の設定に加え
 - :doc:`llm-openai` - OpenAIの設定
 - :doc:`llm-gemini` - Google Geminiの設定
 - :doc:`llm-bedrock` - Amazon Bedrockの設定
+- :doc:`llm-claude` - Anthropic Claudeの設定
 
 共通設定
 ========
@@ -218,6 +228,8 @@ AI検索モードの有効化、セッション・履歴関連の設定に加え
      - ``geminiLlmClient``
    * - Amazon Bedrock
      - ``bedrockLlmClient``
+   * - Anthropic Claude
+     - ``claudeLlmClient``
 
 例として、OpenAIプロバイダーの回答生成プロンプトを変更する場合は、 ``app/WEB-INF/classes/fess_llm+openaiLlmClient.xml`` を作成します。
 
@@ -413,20 +425,23 @@ LLMへのリクエストの同時実行数を制御する設定です。 ``fess_
 
 .. list-table::
    :header-rows: 1
-   :widths: 32 17 17 17 17
+   :widths: 30 14 14 14 14 14
 
    * - パラメーター
      - Ollama
      - OpenAI
      - Gemini
      - Bedrock
+     - Claude
    * - ``thinking.budget``
      - 対応
      - 非対応
      - 対応
      - 非対応
+     - 非対応
    * - ``thinking.level``
      - 対応
+     - 非対応
      - 非対応
      - 非対応
      - 非対応
@@ -435,8 +450,10 @@ LLMへのリクエストの同時実行数を制御する設定です。 ``fess_
      - 対応
      - 非対応
      - 非対応
+     - 非対応
    * - ``top.k`` 、 ``num.ctx``
      - 対応
+     - 非対応
      - 非対応
      - 非対応
      - 非対応
@@ -445,9 +462,11 @@ LLMへのリクエストの同時実行数を制御する設定です。 ``fess_
      - 対応
      - 非対応
      - 非対応
+     - 非対応
    * - ``frequency.penalty`` 、 ``presence.penalty``
      - 非対応
      - 対応
+     - 非対応
      - 非対応
      - 非対応
    * - ``additional.model.request.fields``
@@ -455,15 +474,16 @@ LLMへのリクエストの同時実行数を制御する設定です。 ``fess_
      - 非対応
      - 非対応
      - 対応
+     - 非対応
 
 .. note::
 
-   「非対応」のパラメーターを指定してもエラーにはならず、単に無視されます。各パラメーターの意味や設定可能な値の詳細は、各プロバイダーのドキュメントを参照してください。
+   「非対応」のパラメーターを指定してもエラーにはならず、単に無視されます。各パラメーターの意味や設定可能な値の詳細は、各プロバイダーのドキュメントを参照してください。Claude の思考の設定（ ``rag.llm.claude.thinking.type`` ）は、プロンプトタイプ別ではなく全体で 1 つです（ :doc:`llm-claude` ）。
 
 .. note::
 
    Ollamaプロバイダーのみ、プロンプトタイプ別の設定が存在しない場合に ``rag.llm.ollama.default.{パラメーター}`` を参照するフォールバックがあります
-   （ ``context.max.chars`` を除く）。OpenAI、Gemini、Bedrockの各プロバイダーにはこのフォールバックはなく、
+   （ ``context.max.chars`` を除く）。OpenAI、Gemini、Bedrock、Claudeの各プロバイダーにはこのフォールバックはなく、
    プロンプトタイプ別の設定がない場合はプラグイン組み込みのデフォルト値が使用されます。
 
 次のステップ
@@ -473,6 +493,7 @@ LLMへのリクエストの同時実行数を制御する設定です。 ``fess_
 - :doc:`llm-openai` - OpenAIの詳細設定
 - :doc:`llm-gemini` - Google Geminiの詳細設定
 - :doc:`llm-bedrock` - Amazon Bedrockの詳細設定
+- :doc:`llm-claude` - Anthropic Claudeの詳細設定
 - :doc:`rag-chat` - AI検索モード機能の詳細設定
 - :doc:`rank-fusion` - Rank Fusion設定（ハイブリッド検索の結果統合）
 - :doc:`../user/chat-search` - AI検索モードの使い方

@@ -63,7 +63,7 @@ Limite de débit
 ``POST /chat``, ``POST /chat/stream`` et ``DELETE /chat/sessions/{session_id}`` sont soumis à une limite de débit par utilisateur.
 
 - Valeur par défaut : 30 requêtes par minute (par utilisateur)
-- Clé de configuration : ``api.chat.rate.limit.per.user.per.minute``
+- Clé de configuration : ``api.chat.rate.limit.per.user.per.minute`` (``system.properties``)
 - Définir la valeur à ``0`` ou moins désactive la limite de débit.
 
 En cas de dépassement, une erreur ``rate_limited`` (HTTP 429) est retournée. L'en-tête ``Retry-After`` est défini à une valeur fixe de ``60`` (secondes).
@@ -71,7 +71,18 @@ Cette limite de débit est partagée entre ``POST /chat``, ``POST /chat/stream``
 
 .. note::
 
-   La limite de débit s'applique uniquement lorsque l'utilisateur peut être identifié. Pour les appels anonymes où aucune session n'est établie et où l'identifiant de l'utilisateur ne peut pas être résolu, la limite de débit est ignorée.
+   Un utilisateur connecté est compté par nom d'utilisateur, et un invité (appelant anonyme) par adresse IP du client. Les adresses IPv6 qui partagent le préfixe de ``rate.limit.ipv6.prefix.length`` (``64`` par défaut) sont comptées ensemble. Un appel avec un jeton d'accès mais sans session de connexion est lui aussi compté par adresse IP. Les invités situés derrière le même NAT, ou derrière un proxy inverse absent de ``rate.limit.trusted.proxies``, partagent le même compteur (voir :doc:`../config/rate-limiting`).
+
+Limite de requêtes simultanées
+------------------------------
+
+``POST /chat`` et ``POST /chat/stream`` limitent aussi le nombre de requêtes d'un même appelant (identifié comme pour la limite de débit ci-dessus) qui peuvent s'exécuter en même temps. Les deux points de terminaison partagent cette limite, et chaque nœud |Fess| la compte séparément.
+
+- Valeur par défaut : 3
+- Clé de configuration : ``api.chat.max.concurrent.requests.per.user`` (``system.properties``)
+- Définir la valeur à ``0`` ou moins désactive cette limite.
+
+Une requête au-delà de la limite reçoit une erreur ``rate_limited`` (HTTP 429) sans que le LLM soit appelé. ``error.details.reason`` vaut ``concurrent_limit`` et l'en-tête ``Retry-After`` vaut ``5`` (secondes). Une place se libère quand une requête en cours se termine.
 
 POST /chat
 ==========
@@ -239,7 +250,7 @@ Codes de statut HTTP
    * - 415
      - ``Content-Type`` n'est pas ``application/json``, est absent, ou le ``charset`` n'est pas UTF-8.
    * - 429
-     - Limite de débit dépassée.
+     - Limite de débit ou limite de requêtes simultanées dépassée.
    * - 500
      - Erreur interne du serveur. En cas d'échec du LLM, ``error.details.error_code`` vaut ``context_length_exceeded``, ``invalid_response`` ou ``unknown``.
    * - 503
@@ -350,7 +361,7 @@ En cas d'échec de validation avant le démarrage du stream, les codes d'erreur 
    * - 415
      - ``Content-Type`` n'est pas ``application/json``, est absent, ou le ``charset`` n'est pas UTF-8.
    * - 429
-     - Limite de débit dépassée.
+     - Limite de débit ou limite de requêtes simultanées dépassée.
    * - 500
      - Erreur interne du serveur.
 

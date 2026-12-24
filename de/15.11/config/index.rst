@@ -76,6 +76,7 @@ Ein umfassender Leitfaden zur Konfiguration von |Fess|. Jeder Abschnitt ist nach
    llm-openai
    llm-gemini
    llm-bedrock
+   llm-claude
    rag-chat
 
 .. toctree::

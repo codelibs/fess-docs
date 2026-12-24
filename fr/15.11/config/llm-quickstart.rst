@@ -51,7 +51,7 @@ Chaque fichier overlay ajoute un plugin ``fess-llm-*`` à ``fess01`` et définit
      - ``ollama`` (valeur par défaut ; non définie par le fichier)
      - Un modèle téléchargé dans le conteneur ``ollama01`` (étape 2)
 
-Amazon Bedrock n'a pas de fichier overlay. Voir :doc:`llm-bedrock`.
+Amazon Bedrock et Anthropic Claude n'ont pas de fichier overlay. Voir :doc:`llm-bedrock` ou :doc:`llm-claude`.
 
 Chaque fichier overlay définit aussi ``-Dfess.config.rag.chat.enabled=true`` dans ``FESS_JAVA_OPTS``.
 Pour OpenAI et Gemini, la clé API est transmise par la variable d'environnement ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` ou ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` (Fess 15.10 ou ultérieur), ce qui évite que la clé n'apparaisse dans la liste des processus.
@@ -179,6 +179,6 @@ Pour aller plus loin
 
 - :doc:`llm-overview` - Fournisseurs, installation des plugins et paramètres communs
 - :doc:`rag-chat` - Fonctionnement du mode de recherche IA et contrôle d'accès du chat
-- :doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock` - Paramètres de chaque fournisseur
+- :doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`, :doc:`llm-claude` - Paramètres de chaque fournisseur
 - :doc:`experimental-features` - Ce que signifie « expérimental » et les autres fonctionnalités expérimentales
 - :doc:`../install/install-docker` - Installation avec Docker Compose

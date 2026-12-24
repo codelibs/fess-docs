@@ -76,6 +76,7 @@
    llm-openai
    llm-gemini
    llm-bedrock
+   llm-claude
    rag-chat
 
 .. toctree::

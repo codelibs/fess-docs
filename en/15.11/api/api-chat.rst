@@ -63,7 +63,7 @@ Rate Limiting
 ``POST /chat`` , ``POST /chat/stream`` and ``DELETE /chat/sessions/{session_id}`` have per-user rate limits applied.
 
 - Default: 30 requests per minute (per user)
-- Configuration key: ``api.chat.rate.limit.per.user.per.minute``
+- Configuration key: ``api.chat.rate.limit.per.user.per.minute`` (``system.properties``)
 - Setting the value to ``0`` or less disables the rate limit.
 
 When the rate limit is exceeded, a ``rate_limited`` error (HTTP 429) is returned. The ``Retry-After`` header is set to a fixed value of ``60`` (seconds).
@@ -71,7 +71,18 @@ This rate limit is shared between ``POST /chat`` , ``POST /chat/stream`` and ``D
 
 .. note::
 
-   The rate limit applies only when the user can be identified. For anonymous calls where no session is established and the user ID cannot be resolved, the rate limit is skipped.
+   A logged-in user is counted by user name, and a guest (anonymous caller) by client IP address. IPv6 addresses that share the ``rate.limit.ipv6.prefix.length`` prefix (``64`` by default) are counted together. A call with an access token but no login session is also counted by IP address. Guests behind the same NAT, or behind a reverse proxy that is not listed in ``rate.limit.trusted.proxies``, share one count (see :doc:`../config/rate-limiting`).
+
+Concurrent Request Limit
+------------------------
+
+``POST /chat`` and ``POST /chat/stream`` also limit how many requests of one caller (identified in the same way as for the rate limit above) can run at the same time. The two endpoints share the limit, and each |Fess| node counts it separately.
+
+- Default: 3
+- Configuration key: ``api.chat.max.concurrent.requests.per.user`` (``system.properties``)
+- Setting the value to ``0`` or less disables this limit.
+
+A request over the limit gets a ``rate_limited`` error (HTTP 429) without calling the LLM. ``error.details.reason`` is ``concurrent_limit`` and the ``Retry-After`` header is ``5`` (seconds). A slot becomes free when a running request ends.
 
 POST /chat
 ==========
@@ -239,7 +250,7 @@ HTTP Status Codes
    * - 415
      - The ``Content-Type`` is not ``application/json``, is missing, or the ``charset`` is not UTF-8.
    * - 429
-     - Rate limit exceeded.
+     - Rate limit or concurrent request limit exceeded.
    * - 500
      - Internal server error. For a failure of the LLM, ``error.details.error_code`` is ``context_length_exceeded``, ``invalid_response`` or ``unknown``.
    * - 503
@@ -350,7 +361,7 @@ When pre-stream validation fails, the following error codes are returned in a JS
    * - 415
      - The ``Content-Type`` is not ``application/json``, is missing, or the ``charset`` is not UTF-8.
    * - 429
-     - Rate limit exceeded.
+     - Rate limit or concurrent request limit exceeded.
    * - 500
      - Internal server error.
 

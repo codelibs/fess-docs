@@ -41,7 +41,7 @@ AI 검색 모드는 전용 벡터 인덱스가 아닌 |Fess|\ 의 표준 검색 
    * - OpenAI
      - ``openai``
      - ``fess-llm-openai``
-     - OpenAI의 클라우드 API. GPT-5 등의 모델 이용 가능.
+     - OpenAI의 클라우드 API. GPT-6 등의 모델 이용 가능.
    * - Google Gemini
      - ``gemini``
      - ``fess-llm-gemini``
@@ -50,6 +50,10 @@ AI 검색 모드는 전용 벡터 인덱스가 아닌 |Fess|\ 의 표준 검색 
      - ``bedrock``
      - ``fess-llm-bedrock``
      - AWS의 관리형 모델 서비스. Amazon Nova, Anthropic Claude 등의 모델 이용 가능.
+   * - Anthropic Claude
+     - ``claude``
+     - ``fess-llm-claude``
+     - Anthropic의 클라우드 API. Claude 모델 이용 가능.
 
 프로바이더 비교
 ----------------
@@ -75,13 +79,18 @@ AI 검색 모드는 전용 벡터 인덱스가 아닌 |Fess|\ 의 표준 검색 
    * - Google Gemini( ``gemini`` )
      - ``gemini-3.5-flash-lite``
      - ``https://generativelanguage.googleapis.com/v1beta``
-     - ``x-goog-api-key`` ( ``rag.llm.gemini.api.key`` )
+     - ``x-goog-api-key`` ( ``rag.llm.gemini.api.key`` ) 또는 Vertex AI용 ADC( ``rag.llm.gemini.auth.type=adc`` )
      - 클라우드 — 질문과 가져온 문서가 Google로 전송됩니다
    * - Amazon Bedrock( ``bedrock`` )
      - ``us.amazon.nova-2-lite-v1:0``
      - ``https://bedrock-runtime.<region>.amazonaws.com``
      - ``Authorization: Bearer`` ( ``rag.llm.bedrock.api.key`` ) 또는 AWS SigV4(AWS 인증 정보)
      - 클라우드 — 질문과 가져온 문서가 설정된 AWS 리전의 Amazon Bedrock으로 전송됩니다
+   * - Anthropic Claude( ``claude`` )
+     - ``claude-haiku-5-5``
+     - ``https://api.anthropic.com``
+     - ``x-api-key`` ( ``rag.llm.claude.api.key`` )
+     - 클라우드 — 질문과 가져온 문서가 Anthropic으로 전송됩니다
 
 .. note::
 
@@ -142,7 +151,7 @@ LLM 기능의 설정은 다음 두 곳에서 수행합니다.
 
 ::
 
-    # LLM 프로바이더 지정(ollama, openai, gemini, bedrock)
+    # LLM 프로바이더 지정(ollama, openai, gemini, bedrock, claude)
     rag.llm.name=ollama
 
 fess_config.properties
@@ -165,6 +174,7 @@ fess_config.properties
 - :doc:`llm-openai` - OpenAI 설정
 - :doc:`llm-gemini` - Google Gemini 설정
 - :doc:`llm-bedrock` - Amazon Bedrock 설정
+- :doc:`llm-claude` - Anthropic Claude 설정
 
 공통 설정
 =========
@@ -217,6 +227,8 @@ fess_config.properties
      - ``geminiLlmClient``
    * - Amazon Bedrock
      - ``bedrockLlmClient``
+   * - Anthropic Claude
+     - ``claudeLlmClient``
 
 예로, OpenAI 프로바이더의 답변 생성 프롬프트를 변경하는 경우 ``app/WEB-INF/classes/fess_llm+openaiLlmClient.xml`` 을 작성합니다.
 
@@ -412,20 +424,23 @@ LLM으로의 요청 동시 실행 수를 제어하는 설정입니다. ``fess_co
 
 .. list-table::
    :header-rows: 1
-   :widths: 32 17 17 17 17
+   :widths: 30 14 14 14 14 14
 
    * - 파라미터
      - Ollama
      - OpenAI
      - Gemini
      - Bedrock
+     - Claude
    * - ``thinking.budget``
      - 지원
      - 미지원
      - 지원
      - 미지원
+     - 미지원
    * - ``thinking.level``
      - 지원
+     - 미지원
      - 미지원
      - 미지원
      - 미지원
@@ -434,8 +449,10 @@ LLM으로의 요청 동시 실행 수를 제어하는 설정입니다. ``fess_co
      - 지원
      - 미지원
      - 미지원
+     - 미지원
    * - ``top.k`` , ``num.ctx``
      - 지원
+     - 미지원
      - 미지원
      - 미지원
      - 미지원
@@ -444,9 +461,11 @@ LLM으로의 요청 동시 실행 수를 제어하는 설정입니다. ``fess_co
      - 지원
      - 미지원
      - 미지원
+     - 미지원
    * - ``frequency.penalty`` , ``presence.penalty``
      - 미지원
      - 지원
+     - 미지원
      - 미지원
      - 미지원
    * - ``additional.model.request.fields``
@@ -454,15 +473,16 @@ LLM으로의 요청 동시 실행 수를 제어하는 설정입니다. ``fess_co
      - 미지원
      - 미지원
      - 지원
+     - 미지원
 
 .. note::
 
-   "미지원" 파라미터를 지정해도 오류가 발생하지 않으며 단순히 무시됩니다. 각 파라미터의 의미나 설정 가능한 값에 대한 자세한 내용은 각 프로바이더의 문서를 참조하십시오.
+   "미지원" 파라미터를 지정해도 오류가 발생하지 않으며 단순히 무시됩니다. 각 파라미터의 의미나 설정 가능한 값에 대한 자세한 내용은 각 프로바이더의 문서를 참조하십시오. Claude의 사고 설정( ``rag.llm.claude.thinking.type`` )은 프롬프트 타입별이 아니라 전체에 하나입니다( :doc:`llm-claude` ).
 
 .. note::
 
    Ollama 프로바이더에서만, 프롬프트 타입별 설정이 존재하지 않는 경우 ``rag.llm.ollama.default.{파라미터}`` 를 참조하는 폴백이 있습니다
-   ( ``context.max.chars`` 는 제외). OpenAI, Gemini, Bedrock 프로바이더에는 이 폴백이 없으며,
+   ( ``context.max.chars`` 는 제외). OpenAI, Gemini, Bedrock, Claude 프로바이더에는 이 폴백이 없으며,
    프롬프트 타입별 설정이 없는 경우 플러그인에 내장된 기본값이 사용됩니다.
 
 다음 단계
@@ -472,6 +492,7 @@ LLM으로의 요청 동시 실행 수를 제어하는 설정입니다. ``fess_co
 - :doc:`llm-openai` - OpenAI 상세 설정
 - :doc:`llm-gemini` - Google Gemini 상세 설정
 - :doc:`llm-bedrock` - Amazon Bedrock 상세 설정
+- :doc:`llm-claude` - Anthropic Claude 상세 설정
 - :doc:`rag-chat` - AI 검색 모드 기능 상세 설정
 - :doc:`rank-fusion` - Rank Fusion 설정(하이브리드 검색 결과 통합)
 - :doc:`../user/chat-search` - AI 검색 모드 사용법

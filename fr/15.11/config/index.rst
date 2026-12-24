@@ -76,6 +76,7 @@ Ce guide complet couvre la configuration de |Fess|. Chaque section est organisé
    llm-openai
    llm-gemini
    llm-bedrock
+   llm-claude
    rag-chat
 
 .. toctree::

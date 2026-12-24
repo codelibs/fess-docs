@@ -7,7 +7,7 @@ OpenAI 설정 (AI 검색 / RAG)
 
 이 페이지에서는 |Fess|\ 가 OpenAI를 **AI 검색 모드(RAG: Retrieval-Augmented Generation)** — 검색 인덱스를 기반으로 자연어 질문에 출처를 인용하여 답변하는 기능 — 에 사용할 수 있도록 ``fess-llm-openai`` 플러그인을 설정하는 방법을 설명합니다. |Fess|\ 는 OpenAI API를 호출하여 GPT 모델로 크롤링한 문서에 대해 RAG를 수행합니다.
 
-OpenAI는 GPT-4를 비롯한 고성능 대규모 언어 모델(LLM)을 제공하는 클라우드 서비스입니다.
+OpenAI는 GPT-6를 비롯한 고성능 대규모 언어 모델(LLM)을 제공하는 클라우드 서비스입니다.
 |Fess|\ 에서는 OpenAI API를 사용하여 AI 검색 모드 기능을 구현할 수 있습니다.
 
 OpenAI를 사용하면 최첨단 AI 모델을 통한 고품질 응답 생성이 가능합니다.
@@ -25,18 +25,16 @@ OpenAI를 사용하면 최첨단 AI 모델을 통한 고품질 응답 생성이 
 
 OpenAI에서 이용 가능한 주요 모델:
 
-- ``gpt-5`` - 최신 고성능 모델
-- ``gpt-5-mini`` - GPT-5의 경량 버전(비용 효율적)
-- ``gpt-4o`` - 고성능 멀티모달 모델
-- ``gpt-4o-mini`` - GPT-4o의 경량 버전
-- ``o3-mini`` - 추론 특화 경량 모델
-- ``o4-mini`` - 차세대 추론 특화 경량 모델
+- ``gpt-6-luna`` - 기본 모델(대량 처리에 적합한 고효율 모델)
+- ``gpt-6.1-terra`` - 성능이 더 높고 가격이 더 높은 모델
+- ``gpt-6.2-sol`` - 세 모델 중 최상위이며 가격도 가장 높은 모델
 
 .. note::
    이용 가능한 모델의 최신 정보는 `OpenAI Models <https://platform.openai.com/docs/models>`__\ 에서 확인할 수 있습니다.
+   OpenAI는 2026-12-11에 ``gpt-5`` , ``gpt-5-mini`` , ``gpt-5-nano`` 의 제공을 종료했습니다.
 
 .. note::
-   o1/o3/o4 계열 또는 gpt-5 계열 모델을 사용하는 경우, |Fess|\ 는 OpenAI API의 ``max_completion_tokens`` 파라미터를 자동으로 사용합니다. 설정 변경은 필요 없습니다.
+   o1/o3/o4 계열 또는 gpt-5/gpt-6 계열 모델을 사용하는 경우, |Fess|\ 는 OpenAI API의 ``max_completion_tokens`` 파라미터를 자동으로 사용합니다. 설정 변경은 필요 없습니다.
 
 전제 조건
 =========
@@ -129,8 +127,8 @@ OpenAI 연계 기능은 플러그인으로 제공됩니다. 사용하려면 ``fe
     # OpenAI API 키
     rag.llm.openai.api.key=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-    # 모델 설정(고성능 모델 사용)
-    rag.llm.openai.model=gpt-4o
+    # 모델 설정(기본 모델보다 성능과 가격이 높은 모델의 예)
+    rag.llm.openai.model=gpt-6.1-terra
 
     # API 엔드포인트(일반적으로 변경 불필요)
     rag.llm.openai.api.url=https://api.openai.com/v1
@@ -249,7 +247,7 @@ OpenAI 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
 
 프롬프트 타입별 설정은 다음 패턴으로 지정합니다:
 
-- ``rag.llm.openai.{promptType}.temperature`` - 생성의 무작위성(0.0~2.0). 추론 모델(o1/o3/o4/gpt-5 계열)에서는 무시됩니다
+- ``rag.llm.openai.{promptType}.temperature`` - 생성의 무작위성(0.0~2.0). 추론 모델(o1/o3/o4/gpt-5/gpt-6 계열)에서는 무시됩니다
 - ``rag.llm.openai.{promptType}.max.tokens`` - 최대 토큰 수
 - ``rag.llm.openai.{promptType}.context.max.chars`` - 컨텍스트의 최대 문자 수(기본값: answer/summary는 ``16000``, 기타는 ``10000``)
 
@@ -290,7 +288,7 @@ OpenAI 클라이언트에서 사용 가능한 모든 설정 항목입니다. ``r
 기본값
 ------
 
-각 프롬프트 타입의 기본값입니다. 추론 모델(o1/o3/o4/gpt-5 계열)에서는 temperature 설정이 무시됩니다.
+각 프롬프트 타입의 기본값입니다. 추론 모델(o1/o3/o4/gpt-5/gpt-6 계열)에서는 temperature 설정이 무시됩니다.
 
 .. list-table::
    :header-rows: 1
@@ -416,10 +414,10 @@ OpenAI 공식 엔드포인트( ``https://api.openai.com`` )는 ``Authorization: 
 추론 모델 지원
 ==============
 
-o1/o3/o4 계열 또는 gpt-5 계열 추론 모델을 사용하는 경우, |Fess|\ 는 자동으로 OpenAI API의 ``max_completion_tokens`` 파라미터를 ``max_tokens`` 대신 사용합니다. 추가 설정 변경은 필요 없습니다.
+o1/o3/o4 계열 또는 gpt-5/gpt-6 계열 추론 모델을 사용하는 경우, |Fess|\ 는 자동으로 OpenAI API의 ``max_completion_tokens`` 파라미터를 ``max_tokens`` 대신 사용합니다. 추가 설정 변경은 필요 없습니다.
 
 .. note::
-   추론 모델(o1/o3/o4/gpt-5 계열)에서는 ``temperature`` 설정이 무시되고 고정값(1)이 사용됩니다. 또한 추론 모델 사용 시 기본 ``max_tokens``\ 가 ``reasoning.token.multiplier``\ (기본값: 4)배로 증가합니다.
+   추론 모델(o1/o3/o4/gpt-5/gpt-6 계열)에서는 ``temperature`` 설정이 무시되고 고정값(1)이 사용됩니다. 또한 추론 모델 사용 시 기본 ``max_tokens``\ 가 ``reasoning.token.multiplier``\ (기본값: 4)배로 증가합니다.
 
 추론 모델용 추가 파라미터
 ----------------------------
@@ -434,7 +432,7 @@ o1/o3/o4 계열 또는 gpt-5 계열 추론 모델을 사용하는 경우, |Fess|
      - 설명
      - 기본값
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
-     - o 계열 모델의 추론 effort 설정(``low``, ``medium``, ``high``)
+     - 추론 모델의 추론 effort 설정(``low``, ``medium``, ``high``)
      - ``low``\ (intent/evaluation/docnotfound/unclear/noresults/queryregeneration), 미설정(기타)
    * - ``rag.llm.openai.{promptType}.top.p``
      - 토큰 선택의 확률 임계값(0.0~1.0)
@@ -448,19 +446,16 @@ o1/o3/o4 계열 또는 gpt-5 계열 추론 모델을 사용하는 경우, |Fess|
 
 ``{promptType}``\ 에는 ``intent``, ``evaluation``, ``answer``, ``summary`` 등의 프롬프트 타입이 들어갑니다.
 
+``top.p`` , ``frequency.penalty`` , ``presence.penalty`` 는 기본적으로 추론 모델에는 전송되지 않습니다.
+
 설정 예
 -------
 
 ::
 
-    # o3-mini로 답변 생성 시 추론 effort를 high로 설정
-    rag.llm.openai.model=o3-mini
+    # gpt-6.1-terra로 답변 생성 시 추론 effort를 high로 설정
+    rag.llm.openai.model=gpt-6.1-terra
     rag.llm.openai.answer.reasoning.effort=high
-
-    # gpt-5로 답변 생성 시 top_p와 페널티 설정
-    rag.llm.openai.model=gpt-5
-    rag.llm.openai.answer.top.p=0.9
-    rag.llm.openai.answer.frequency.penalty=0.5
 
 JVM 옵션 설정
 =============
@@ -476,6 +471,7 @@ OpenAI용 오버레이 ``compose-openai.yaml`` 이 포함되어 있습니다. �
 ::
 
     export OPENAI_API_KEY="sk-..."
+    export OPENAI_MODEL="gpt-6-luna"
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 API 키를 환경 변수로 전달하도록 고쳐 쓴 ``compose-openai.yaml`` (동등 구성을 직접 작성할 때의 참고):
@@ -486,7 +482,7 @@ API 키를 환경 변수로 전달하도록 고쳐 쓴 ``compose-openai.yaml`` (
       fess01:
         environment:
           - "FESS_PLUGINS=fess-llm-openai:15.11.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-6-luna} -Dfess.system.rag.llm.name=openai"
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
 
 요점:
@@ -569,32 +565,20 @@ Microsoft Azure를 통해 OpenAI 모델을 사용하는 경우 API 엔드포인�
 
 .. list-table::
    :header-rows: 1
-   :widths: 25 20 20 35
+   :widths: 25 15 60
 
    * - 모델
      - 비용
-     - 품질
      - 용도
-   * - ``gpt-5-mini``
+   * - ``gpt-6-luna``
+     - 낮음
+     - 기본 모델. 대상을 좁힌 대량 처리용(OpenAI가 안내하는 ``gpt-5-nano`` 의 후속)
+   * - ``gpt-6.1-terra``
      - 중간
+     - ``gpt-6-luna`` 보다 고성능(OpenAI가 안내하는 ``gpt-5-mini`` 의 후속)
+   * - ``gpt-6.2-sol``
      - 높음
-     - 균형 잡힌 용도(권장)
-   * - ``gpt-4o-mini``
-     - 낮음~중간
-     - 높음
-     - 비용 중시 용도
-   * - ``gpt-5``
-     - 높음
-     - 최고
-     - 복잡한 추론, 고품질이 필요한 경우
-   * - ``gpt-4o``
-     - 중간~높음
-     - 최고
-     - 멀티모달 지원이 필요한 경우
-   * - ``o3-mini`` / ``o4-mini``
-     - 중간
-     - 최고
-     - 수학, 코딩 등의 추론 태스크
+     - 세 모델 중 최상위(OpenAI가 안내하는 ``gpt-5`` 의 후속)
 
 비용 기준
 ------------
@@ -675,8 +659,6 @@ OpenAI 계정의 Tier에 따라 ``rag.llm.openai.max.concurrent.requests`` 를 �
 1. 타임아웃 시간 연장::
 
     rag.llm.openai.timeout=180000
-
-2. 더 빠른 모델(gpt-5-mini 등) 검토
 
 디버그 설정
 ------------

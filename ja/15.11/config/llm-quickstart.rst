@@ -50,7 +50,7 @@ Docker を使わずに導入する場合は :doc:`llm-overview` を、アクセ�
      - ``ollama`` （既定値。ファイルは設定しません）
      - ``ollama01`` コンテナに取得したモデル（手順 2）
 
-Amazon Bedrock 用のオーバーレイファイルはありません。 :doc:`llm-bedrock` を参照してください。
+Amazon Bedrock と Anthropic Claude 用のオーバーレイファイルはありません。 :doc:`llm-bedrock` または :doc:`llm-claude` を参照してください。
 
 どのファイルも、 ``FESS_JAVA_OPTS`` に ``-Dfess.config.rag.chat.enabled=true`` を設定します。
 OpenAI と Gemini の API キーは、環境変数 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` と ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` で渡します（Fess 15.10 以降）。プロセス一覧にキーが表れません。
@@ -178,6 +178,6 @@ AI 検索モードは、 ``rag.chat.enabled=true`` でなければ無効なの�
 
 - :doc:`llm-overview` - プロバイダー、プラグインの導入、共通の設定
 - :doc:`rag-chat` - AI 検索モードの仕組みと、チャットのアクセス制御
-- :doc:`llm-ollama` 、 :doc:`llm-openai` 、 :doc:`llm-gemini` 、 :doc:`llm-bedrock` - 各プロバイダーの設定
+- :doc:`llm-ollama` 、 :doc:`llm-openai` 、 :doc:`llm-gemini` 、 :doc:`llm-bedrock` 、 :doc:`llm-claude` - 各プロバイダーの設定
 - :doc:`experimental-features` - Experimental の意味と、他の Experimental 機能
 - :doc:`../install/install-docker` - Docker Compose での導入

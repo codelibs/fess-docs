@@ -51,7 +51,7 @@ Cada archivo de superposición añade un plugin ``fess-llm-*`` a ``fess01`` y es
      - ``ollama`` (el valor predeterminado; el archivo no lo establece)
      - Un modelo descargado en el contenedor ``ollama01`` (Paso 2)
 
-Amazon Bedrock no tiene archivo de superposición. Consulte :doc:`llm-bedrock`.
+Amazon Bedrock y Anthropic Claude no tienen archivo de superposición. Consulte :doc:`llm-bedrock` o :doc:`llm-claude`.
 
 Todos los archivos de superposición establecen además ``-Dfess.config.rag.chat.enabled=true`` en ``FESS_JAVA_OPTS``.
 En OpenAI y Gemini, la clave de API se pasa como variable de entorno ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` o ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` (Fess 15.10 o posterior), de modo que la clave no aparece en la lista de procesos.
@@ -171,6 +171,6 @@ Qué leer a continuación
 
 - :doc:`llm-overview` - Proveedores, instalación de plugins y ajustes comunes
 - :doc:`rag-chat` - Cómo funciona el modo de búsqueda IA y el control de acceso del chat
-- :doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock` - Ajustes de cada proveedor
+- :doc:`llm-ollama`, :doc:`llm-openai`, :doc:`llm-gemini`, :doc:`llm-bedrock`, :doc:`llm-claude` - Ajustes de cada proveedor
 - :doc:`experimental-features` - Qué significa «experimental» y las demás funciones experimentales
 - :doc:`../install/install-docker` - Instalación con Docker Compose

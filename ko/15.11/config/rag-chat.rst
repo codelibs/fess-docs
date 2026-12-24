@@ -76,7 +76,7 @@ LLM 프로바이더 선택은 관리 화면 또는 시스템 프로퍼티에서 
 
 ::
 
-    # LLM 프로바이더 선택(ollama, openai, gemini, bedrock)
+    # LLM 프로바이더 선택(ollama, openai, gemini, bedrock, claude)
     rag.llm.name=ollama
 
 LLM 프로바이더의 상세 설정은 다음을 참조하십시오:
@@ -85,6 +85,7 @@ LLM 프로바이더의 상세 설정은 다음을 참조하십시오:
 - :doc:`llm-openai` - OpenAI 설정
 - :doc:`llm-gemini` - Google Gemini 설정
 - :doc:`llm-bedrock` - Amazon Bedrock 설정
+- :doc:`llm-claude` - Anthropic Claude 설정
 
 설정 경로 빠른 참조
 ===================
@@ -140,6 +141,14 @@ OpenSearch에 영속화). 두 계열의 설정 경로가 다르므로 혼동하�
    * - ``rag.llm.bedrock.model``
      - FessConfig
      - ``-Dfess.config.rag.llm.bedrock.model=...``
+     - 없음
+   * - ``rag.llm.claude.api.key``
+     - FessConfig
+     - ``-Dfess.config.rag.llm.claude.api.key=...``
+     - 없음
+   * - ``rag.llm.claude.model``
+     - FessConfig
+     - ``-Dfess.config.rag.llm.claude.model=...``
      - 없음
 
 .. note::
@@ -220,6 +229,7 @@ OpenSearch에 영속화). 두 계열의 설정 경로가 다르므로 혼동하�
 - :doc:`llm-openai` - OpenAI 생성 파라미터 설정
 - :doc:`llm-gemini` - Google Gemini 생성 파라미터 설정
 - :doc:`llm-bedrock` - Amazon Bedrock 생성 파라미터 설정
+- :doc:`llm-claude` - Anthropic Claude 생성 파라미터 설정
 
 컨텍스트 설정
 ================
@@ -253,7 +263,7 @@ OpenSearch에 영속화). 두 계열의 설정 경로가 다르므로 혼동하�
 - ``rag.llm.{provider}.{promptType}.context.max.chars`` - 컨텍스트의 최대 문자 수
 - ``rag.llm.{provider}.chat.evaluation.max.relevant.docs`` - 평가 단계에서 선택할 최대 관련 문서 수
 
-``{provider}`` 에는 ``ollama``, ``openai``, ``gemini``, ``bedrock`` 등의 프로바이더명이 들어갑니다.
+``{provider}`` 에는 ``ollama``, ``openai``, ``gemini``, ``bedrock``, ``claude`` 등의 프로바이더명이 들어갑니다.
 ``{promptType}`` 에는 ``intent``, ``evaluation``, ``answer``, ``summary``, ``faq``, ``queryregeneration``,
 ``unclear``, ``noresults``, ``docnotfound``, ``direct`` 등의 프롬프트 타입이 들어갑니다.
 지원되는 프롬프트 타입 목록은 각 플러그인의 ``*LlmClient`` 구현에 정의되어 있습니다.
@@ -298,6 +308,7 @@ OpenSearch에 영속화). 두 계열의 설정 경로가 다르므로 혼동하�
 - :doc:`llm-openai` - OpenAI 프롬프트 설정
 - :doc:`llm-gemini` - Google Gemini 프롬프트 설정
 - :doc:`llm-bedrock` - Amazon Bedrock 프롬프트 설정
+- :doc:`llm-claude` - Anthropic Claude 프롬프트 설정
 
 세션 관리
 ==============
@@ -328,6 +339,8 @@ OpenSearch에 영속화). 두 계열의 설정 경로가 다르므로 혼동하�
 - 세션에는 대화 이력이 저장되어 문맥을 유지한 대화가 가능합니다
 - 타임아웃 시간이 경과하면 세션이 자동으로 삭제됩니다
 - 대화 이력이 최대 메시지 수를 초과하면 오래된 메시지부터 삭제됩니다
+- 세션(대화 이력)은 각 |Fess| 노드의 메모리에 보관됩니다. |Fess| 를 재시작하면 사라지며, 이전 ``session_id`` 를 지정한 채팅은 새 세션이 됩니다
+- 채팅 세션은 노드 간에 공유되지 않습니다( ``FESS_SESSION_STORE=opensearch`` 의 대상이 아닙니다). 여러 노드를 사용하는 경우 로드 밸런서에 스티키 세션을 설정하십시오
 
 동시 실행 제어
 ==============
@@ -351,6 +364,27 @@ LLM으로의 요청 동시 실행 수는 프로바이더별로 ``fess_config.pro
 - 고부하 환경에서는 더 작은 값을 설정하는 것을 권장합니다
 - 동시 실행 수의 상한에 도달한 경우 요청은 큐에 들어가 순차적으로 처리됩니다
 - 퍼밋 획득 대기가 ``concurrency.wait.timeout`` 을 초과한 경우 타임아웃 오류가 발생합니다
+
+호출자별 제한
+-------------
+
+위의 설정은 LLM 으로 보내는 요청의 제한입니다. 이와 별도로 Chat API 에는 호출자별(로그인 사용자는 사용자별, 게스트는 클라이언트 IP별) 제한이 있습니다. 다음 설정은 ``system.properties`` 에서 합니다.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 45 40 15
+
+   * - 속성
+     - 설명
+     - 기본값
+   * - ``api.chat.rate.limit.per.user.per.minute``
+     - 1분당 요청 수의 상한. ``0`` 이하이면 비활성화
+     - ``30``
+   * - ``api.chat.max.concurrent.requests.per.user``
+     - 동시에 실행할 수 있는 요청 수의 상한. ``0`` 이하이면 비활성화
+     - ``3``
+
+자세한 내용은 :doc:`../api/api-chat` 을 참조하십시오.
 
 대화 이력 모드
 ==============
@@ -665,7 +699,7 @@ AI 요약의 프롬프트는 |Fess|\ 에 내장되어 있습니다. 플러그인
 - ``rag.llm.{provider}.searchsummary.thinking.budget``
 - ``searchsummary`` 프롬프트 타입의 프로바이더 고유 키( ``rag.llm.ollama.searchsummary.thinking.level`` , ``rag.llm.openai.searchsummary.reasoning.effort`` , ``rag.llm.bedrock.searchsummary.additional.model.request.fields`` 등)
 
-``{provider}`` 는 프로바이더 이름으로 바꿉니다. 값과 기본값은 각 프로바이더의 페이지( :doc:`llm-ollama` , :doc:`llm-openai` , :doc:`llm-gemini` , :doc:`llm-bedrock` )를 참조하십시오. 15.11의 LLM 플러그인은 ``searchsummary`` 에 ``summary`` 와 같은 생성 파라미터(temperature, max.tokens 등) 기본값을 제공합니다. ``rag.llm.{provider}.searchsummary.context.max.chars`` 는 AI 요약에서 사용되지 않으며, ``rag.summary.context.max.chars`` 가 사용됩니다. 프로바이더의 동시 실행 수 제한( ``rag.llm.{provider}.max.concurrent.requests`` )은 채팅과 공유됩니다.
+``{provider}`` 는 프로바이더 이름으로 바꿉니다. 값과 기본값은 각 프로바이더의 페이지( :doc:`llm-ollama` , :doc:`llm-openai` , :doc:`llm-gemini` , :doc:`llm-bedrock` , :doc:`llm-claude` )를 참조하십시오. 15.11의 LLM 플러그인은 ``searchsummary`` 에 ``summary`` 와 같은 생성 파라미터(temperature, max.tokens 등) 기본값을 제공합니다. ``rag.llm.{provider}.searchsummary.context.max.chars`` 는 AI 요약에서 사용되지 않으며, ``rag.summary.context.max.chars`` 가 사용됩니다. 프로바이더의 동시 실행 수 제한( ``rag.llm.{provider}.max.concurrent.requests`` )은 채팅과 공유됩니다.
 
 주의 사항
 ---------
@@ -693,7 +727,7 @@ AI 요약의 프롬프트는 |Fess|\ 에 내장되어 있습니다. 플러그인
 
 2. 해당 ``fess-llm-*`` 플러그인이 설치되어 있는가
 
-   - Docker: ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` (또는 ``fess-llm-openai`` / ``fess-llm-ollama`` / ``fess-llm-bedrock`` )가 지정되어 있는가
+   - Docker: ``FESS_PLUGINS=fess-llm-gemini:15.11.0`` (또는 ``fess-llm-openai`` / ``fess-llm-ollama`` / ``fess-llm-bedrock`` / ``fess-llm-claude`` )가 지정되어 있는가
    - 패키지 설치: JAR 파일이 ``app/WEB-INF/plugin/`` 에 배치되어 있는가
    - 시작 로그에 ``Installing fess-llm-XXX-15.11.0.jar`` 가 출력되고 있는가
 
@@ -712,12 +746,13 @@ AI 요약의 프롬프트는 |Fess|\ 에 내장되어 있습니다. 플러그인
 5. 프로바이더 고유 API 키가 올바르게 설정되어 있는가
 
    - ``rag.llm.gemini.api.key`` / ``rag.llm.openai.api.key`` 등이 비어 있으면 ``checkAvailabilityNow`` 가 ``false`` 를 반환하므로 AI 모드를 이용할 수 없습니다
+   - Gemini 를 ``rag.llm.gemini.auth.type=adc`` 로 사용하는 경우 API 키가 필요하지 않습니다( :ref:`gemini-vertex-adc` )
    - ``log4j2.xml`` 에서 ``org.codelibs.fess.llm.gemini`` 를 ``DEBUG`` 로 설정하면 ``[LLM:GEMINI] Gemini is not available. apiKey is blank`` 과 같은 로그로 확인할 수 있습니다
    - ``bedrock`` 의 경우 ``rag.llm.bedrock.api.key`` 또는 AWS 인증 정보 중 하나를 사용할 수 있어야 합니다. ``org.codelibs.fess.llm.bedrock`` 을 ``DEBUG`` 로 설정하면 인증 정보를 확인하지 못한 이유가 출력됩니다
 
 6. LLM 프로바이더로의 네트워크 연결이 가능한가
 
-   - 클라우드 API(Gemini / OpenAI / Bedrock)의 경우 컨테이너에서 외부로 도달할 수 있어야 합니다
+   - 클라우드 API(Gemini / OpenAI / Bedrock / Claude)의 경우 컨테이너에서 외부로 도달할 수 있어야 합니다
    - 프록시 경유가 필요한 경우, ``fess_config.properties`` 의 ``http.proxy.host`` / ``http.proxy.port`` (필요에 따라 ``http.proxy.username`` / ``http.proxy.password`` )를 설정하십시오. Docker 환경에서는 ``FESS_JAVA_OPTS`` 에 ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` 를 추가합니다( |Fess| 15.6.1 이후, LLM 클라이언트는 |Fess| 공통의 프록시 설정을 참조합니다)
 
 .. note::
@@ -785,7 +820,7 @@ INFO 레벨에서는 채팅 완료 로그(소요 시간, 소스 수)가 출력�
 검색 로그와 액세스 타입
 ------------------------
 
-AI 검색 모드를 통한 검색은 검색 로그의 액세스 타입으로 LLM 프로바이더명(예: ``ollama``, ``openai``, ``gemini``, ``bedrock``)이
+AI 검색 모드를 통한 검색은 검색 로그의 액세스 타입으로 LLM 프로바이더명(예: ``ollama``, ``openai``, ``gemini``, ``bedrock``, ``claude``)이
 기록됩니다. 이를 통해 일반 웹 검색이나 API 검색과 AI 검색 모드 경유 검색을 구분하여 분석할 수 있습니다.
 
 참고 정보
@@ -796,6 +831,7 @@ AI 검색 모드를 통한 검색은 검색 로그의 액세스 타입으로 LLM
 - :doc:`llm-openai` - OpenAI 설정
 - :doc:`llm-gemini` - Google Gemini 설정
 - :doc:`llm-bedrock` - Amazon Bedrock 설정
+- :doc:`llm-claude` - Anthropic Claude 설정
 - :doc:`../api/api-chat` - Chat API 레퍼런스
 - :doc:`../api/api-summary` - AI 요약 API 레퍼런스
 - :doc:`../user/chat-search` - 최종 사용자용 채팅 검색 가이드

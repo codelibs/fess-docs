@@ -167,7 +167,7 @@ Todos los elementos de configuración del cliente del modo de búsqueda IA. Se c
      - ``800``
    * - ``rag.llm.bedrock.retry.max``
      - Número máximo de intentos HTTP (en errores ``429``, ``500``, ``502``, ``503`` y ``504``)
-     - ``10``
+     - ``3``
    * - ``rag.llm.bedrock.retry.base.delay.ms``
      - Retardo base del backoff exponencial (milisegundos)
      - ``2000``
@@ -223,7 +223,9 @@ En ambos casos, una espera nunca supera ``rag.llm.bedrock.retry.max.delay.ms`` (
 En las solicitudes de streaming, solo se reintenta la solicitud inicial; un error posterior al inicio del streaming de la respuesta, incluido un evento de excepción dentro del stream, finaliza la solicitud.
 
 .. note::
-   Con la configuración predeterminada (10 intentos, base 2 segundos, como máximo 60 segundos por espera), las esperas de una llamada al modelo suman, para los 9 reintentos, ``2 + 4 + 8 + 16 + 32 + 4 x 60 = 302 segundos (aproximadamente 5 minutos)``, sin contar el jitter. Si cada respuesta incluye un encabezado ``Retry-After`` de 60 segundos o más, el límite es ``9 x 60 segundos = 540 segundos (9 minutos)``. Hasta la 15.10.0 una espera no tenía más límite superior que los 600 segundos de ``Retry-After``: con los mismos ajustes, la suma era de ``1022 segundos (aproximadamente 17 minutos)`` y de ``9 x 600 segundos = 5400 segundos (90 minutos)`` cuando cada respuesta incluía un ``Retry-After``. Se trata solo de esperas; cada intento tarda además hasta ``rag.llm.bedrock.timeout``. Una pregunta en el modo de búsqueda IA realiza varias llamadas al modelo en secuencia (análisis de intención, evaluación y generación de la respuesta), y cada llamada tiene sus propias esperas. Si desea controlar la latencia de forma más estricta, reduzca ``rag.llm.bedrock.retry.max`` o ``rag.llm.bedrock.retry.max.delay.ms``.
+   Con la configuración predeterminada (3 intentos, base 2 segundos), las esperas de una llamada al modelo suman ``2 + 4 = 6 segundos`` para los 2 reintentos, sin contar el jitter. Si cada respuesta incluye un encabezado ``Retry-After`` de 60 segundos o más, el límite es ``2 x 60 segundos = 2 minutos``. Se trata solo de esperas; cada intento tarda además hasta ``rag.llm.bedrock.timeout``. Una pregunta en el modo de búsqueda IA realiza varias llamadas al modelo en secuencia (análisis de intención, evaluación y generación de la respuesta), y cada llamada tiene sus propias esperas.
+
+   El valor predeterminado de ``rag.llm.bedrock.retry.max`` era ``10`` hasta la 15.10.0. Auméntelo para superar interrupciones más largas, o redúzcalo (o reduzca ``rag.llm.bedrock.retry.max.delay.ms``) si desea controlar la latencia de forma más estricta.
 
 Configuración por tipo de prompt
 ================================

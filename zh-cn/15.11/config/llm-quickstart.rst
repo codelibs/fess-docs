@@ -51,7 +51,7 @@ AI 搜索模式默认禁用（``rag.chat.enabled=false``），overlay 文件会�
      - ``ollama``\ （默认值；不由文件设置）
      - 已拉取到 ``ollama01`` 容器中的模型（步骤 2）
 
-Amazon Bedrock 没有 overlay 文件。请参阅 :doc:`llm-bedrock`。
+Amazon Bedrock 和 Anthropic Claude 没有 overlay 文件。请参阅 :doc:`llm-bedrock` 或 :doc:`llm-claude` 。
 
 所有 overlay 文件还会在 ``FESS_JAVA_OPTS`` 中设置 ``-Dfess.config.rag.chat.enabled=true``。
 对于 OpenAI 和 Gemini，API 密钥通过环境变量 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 或 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` 传递（Fess 15.10 或更高版本），这样密钥就不会出现在进程列表中。
@@ -171,6 +171,6 @@ API 密钥必须是非空字符串。
 
 - :doc:`llm-overview` - 提供商、插件安装和通用设置
 - :doc:`rag-chat` - AI 搜索模式的工作机制，以及聊天的访问控制
-- :doc:`llm-ollama`\ 、\ :doc:`llm-openai`\ 、\ :doc:`llm-gemini`\ 、\ :doc:`llm-bedrock` - 各提供商的设置
+- :doc:`llm-ollama`\ 、\ :doc:`llm-openai`\ 、\ :doc:`llm-gemini`\ 、\ :doc:`llm-bedrock`\ 、\ :doc:`llm-claude` - 各提供商的设置
 - :doc:`experimental-features` - 实验性（Experimental）的含义，以及其他实验性功能
 - :doc:`../install/install-docker` - 使用 Docker Compose 安装
