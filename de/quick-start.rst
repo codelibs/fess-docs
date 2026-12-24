@@ -47,7 +47,7 @@ sind gebündelt, sodass Sie nichts anderes installieren müssen.
 
 **Schritt 2: Container starten**
 
-Unter Linux benötigt OpenSearch für ``vm.max_map_count`` mindestens den Wert 262144. Setzen Sie ihn, bevor Sie die Container starten::
+Unter Linux benötigt OpenSearch für ``vm.max_map_count`` mindestens den Wert 262144. Prüfen Sie den aktuellen Wert mit ``sysctl vm.max_map_count`` und erhöhen Sie ihn, falls er kleiner ist, bevor Sie die Container starten::
 
     $ sudo sysctl -w vm.max_map_count=262144
 
@@ -173,8 +173,7 @@ Der Befehl meldet, ob OpenSearch erreichbar ist und die von Fess benötigten Plu
 
 .. warning::
 
-   Bitte ändern Sie das Standard-Passwort. In Produktionsumgebungen wird empfohlen,
-   das Passwort sofort nach der ersten Anmeldung zu ändern.
+   Bei der ersten Anmeldung verlangt Fess ein neues Administratorpasswort (mindestens 8 Zeichen).
 
 Fess stoppen (ZIP)
 ------------------
@@ -202,9 +201,11 @@ Crawl-Konfiguration und Suche
 
 5. Klicken Sie auf **Erstellen**, um zu speichern
 
+Die Felder sind auf Registerkarten verteilt: **Name** und **URLs** stehen unter **Allgemein**, die eingeschlossenen URLs unter **Ein- und Ausschlüsse**, die maximale Zugriffsanzahl und das Intervall unter **Crawl-Einstellungen**.
+
 .. warning::
 
-   Ein zu hoher Max.-Zugriffsanzahl-Wert kann den Zielserver übermäßig belasten.
+   Eine zu hohe maximale Zugriffsanzahl kann den Zielserver übermäßig belasten.
    Beginnen Sie bei der Funktionsprüfung immer mit einem kleinen Wert (ca. 10–100).
    Beim Crawlen von Seiten, die Sie nicht verwalten, befolgen Sie bitte die robots.txt-Einstellungen.
 
@@ -221,9 +222,8 @@ Wenn die Startzeit 10:35 Uhr ist, geben Sie ``35 10 * * *`` ein (Format: ``Minut
 **3. Suchen**
 
 Wenn das Crawling abgeschlossen ist, öffnen Sie die Sitzung unter **Systeminformationen** → **Crawling-Informationen** und prüfen Sie **Indexgröße (Web/Datei)**.
-Suchen Sie dann zum Beispiel nach ``Fess``.
 
-Besuchen Sie http://localhost:8080/ und geben Sie einen Suchbegriff ein, um Ihre Ergebnisse zu sehen.
+Besuchen Sie http://localhost:8080/ und suchen Sie zum Beispiel nach ``Fess``.
 
 ----
 

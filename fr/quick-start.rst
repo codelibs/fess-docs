@@ -47,7 +47,7 @@ La méthode la plus simple pour essayer Fess est d'utiliser Docker.
 
 **Étape 2 : Démarrer les conteneurs**
 
-Sous Linux, OpenSearch a besoin que ``vm.max_map_count`` vaille au moins 262144. Définissez cette valeur avant de démarrer les conteneurs ::
+Sous Linux, OpenSearch a besoin que ``vm.max_map_count`` vaille au moins 262144. Vérifiez la valeur actuelle avec ``sysctl vm.max_map_count`` et, si elle est inférieure, augmentez-la avant de démarrer les conteneurs : ::
 
     $ sudo sysctl -w vm.max_map_count=262144
 
@@ -169,8 +169,7 @@ La commande indique si OpenSearch est joignable et dispose des plugins nécessai
 
 .. warning::
 
-   Veuillez obligatoirement modifier le mot de passe par défaut.
-   En environnement de production, il est fortement recommandé de changer le mot de passe immédiatement après la première connexion.
+   À la première connexion, Fess vous demande de définir un nouveau mot de passe administrateur (8 caractères minimum).
 
 Arrêt de Fess (ZIP)
 --------------------
@@ -196,6 +195,8 @@ Veuillez saisir les informations suivantes :
 - **Nombre d'accès maximum** : Limite du nombre de pages à crawler (pour les débutants, une valeur de ``10`` est recommandée)
 - **Intervalle** : Intervalle de crawl en millisecondes (la valeur par défaut ``10000`` ms est recommandée)
 
+Les champs sont répartis sur plusieurs onglets : « Nom » et « URL » se trouvent dans « Général », « URL incluses » dans « Inclusions et exclusions », « Nombre d'accès maximum » et « Intervalle » dans « Paramètres d’exploration ».
+
 .. warning::
 
    Un nombre maximum d'accès trop élevé peut surcharger le site cible.
@@ -213,11 +214,10 @@ Une fois mis à jour, le crawl démarrera à partir de cette heure.
 
 Vous pouvez vérifier si le crawl a démarré dans « Informations système » > « Informations sur l'exploration ».
 Après la fin du crawl, ouvrez la session dans « Informations sur l'exploration » et vérifiez « Taille de l'index (Web/Fichier) ».
-Recherchez ensuite par exemple ``Fess``.
 
 **3. Recherche**
 
-Après la fin du crawl, accédez à \http://localhost:8080/ et effectuez une recherche pour afficher les résultats.
+Après la fin du crawl, accédez à \http://localhost:8080/ et recherchez par exemple ``Fess`` pour afficher les résultats.
 
 Pour en savoir plus
 ===================

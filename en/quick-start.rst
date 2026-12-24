@@ -47,7 +47,7 @@ are bundled, so there's nothing else to install.
 
 **Step 2: Start the containers**
 
-On Linux, OpenSearch needs ``vm.max_map_count`` to be 262144 or higher. Set it before you start the containers::
+On Linux, OpenSearch needs ``vm.max_map_count`` to be 262144 or higher. Check the current value with ``sysctl vm.max_map_count``, and if it is lower, raise it before you start the containers::
 
     $ sudo sysctl -w vm.max_map_count=262144
 
@@ -173,8 +173,7 @@ It reports whether OpenSearch is reachable and has the plugins Fess requires.
 
 .. warning::
 
-   Please change the default password. For production environments, it is strongly
-   recommended to change the password immediately after your first login.
+   At the first login, Fess asks you to set a new administrator password (8 characters or more).
 
 Stop Fess (ZIP)
 ---------------
@@ -197,10 +196,13 @@ Crawl Configuration and Search
    - **Name:** My First Crawl
    - **URLs:** https://fess.codelibs.org/ (URL of the site to crawl)
    - **Included URLs for Crawling:** ``https://fess.codelibs.org/.*`` (keeps the crawl on this site)
+   - **Excluded URLs for Crawling:** ``https://fess.codelibs.org/(ja|de|es|fr|ko|zh-cn)/.*`` (skips the pages in other languages; add it on a new line and keep the pattern already in the field)
    - **Max Access Count:** 10 (for initial testing, a small value is recommended)
    - **Interval:** 10000 (milliseconds between requests; the default 10000 ms is recommended)
 
 5. Click **Create** to save
+
+The fields are on different tabs: **Name** and **URLs** are on **Basic**, the included and excluded URLs on **Include and Exclude**, and **Max Access Count** and **Interval** on **Crawl Settings**.
 
 .. warning::
 
@@ -221,9 +223,8 @@ If the start time is 10:35 am, enter ``35 10 * * *`` (format: ``minute hour day 
 **3. Search**
 
 When the crawl has finished, open the session in **System Info** → **Crawling Info** and check **Index Size (Web/File)**.
-Then search for a word such as ``Fess``.
 
-Visit http://localhost:8080/ and enter a search term to see your results.
+Visit http://localhost:8080/ and search for a word such as ``Fess``.
 
 ----
 
