@@ -47,9 +47,18 @@ are bundled, so there's nothing else to install.
 
 **Step 2: Start the containers**
 
+On Linux, OpenSearch needs ``vm.max_map_count`` to be 262144 or higher. Set it before you start the containers::
+
+    $ sudo sysctl -w vm.max_map_count=262144
+
 .. code-block:: bash
 
     docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
+
+.. warning::
+
+   This setup publishes OpenSearch on port 9200 with its security plugin disabled: anyone who can reach the port can read and change all data.
+   Use it only on a machine that others cannot reach, or change the port mapping in ``compose-opensearch3.yaml`` to ``127.0.0.1:9200:9200``.
 
 **Step 3: Access Fess**
 
@@ -61,7 +70,7 @@ Wait a couple of minutes for the services to initialize, then open your browser:
 
 .. warning::
 
-   **Security Notice:** Change the default admin password immediately after your first login.
+   At the first login, Fess asks you to set a new administrator password (8 characters or more).
 
 **Step 4: Stop Fess**
 
@@ -182,11 +191,12 @@ Crawl Configuration and Search
 
 1. Log in to the Admin Panel (http://localhost:8080/admin)
 2. Navigate to **Crawler** → **Web** in the left menu
-3. Click **New** to create a new configuration
+3. Click **Create New** to create a new configuration
 4. Fill in the required fields:
 
    - **Name:** My First Crawl
-   - **URL:** https://www.example.com/ (URL of the site to crawl)
+   - **URLs:** https://fess.codelibs.org/ (URL of the site to crawl)
+   - **Included URLs for Crawling:** ``https://fess.codelibs.org/.*`` (keeps the crawl on this site)
    - **Max Access Count:** 10 (for initial testing, a small value is recommended)
    - **Interval:** 10000 (milliseconds between requests; the default 10000 ms is recommended)
 
@@ -203,14 +213,15 @@ Crawl Configuration and Search
 1. Go to **System** → **Scheduler**
 2. Find **Default Crawler** in the list
 3. Click **Start Now**
-4. Monitor progress in **System** → **Crawling Info**
+4. Monitor progress in **System Info** → **Crawling Info**
 
 For scheduled execution, select **Default Crawler** and set the schedule.
-If the start time is 10:35 am, enter ``35 10 * * ?`` (format: ``minute hour day month weekday``).
+If the start time is 10:35 am, enter ``35 10 * * *`` (format: ``minute hour day month weekday``).
 
 **3. Search**
 
-Once crawling completes (check for WebIndexSize in session info):
+When the crawl has finished, open the session in **System Info** → **Crawling Info** and check **Index Size (Web/File)**.
+Then search for a word such as ``Fess``.
 
 Visit http://localhost:8080/ and enter a search term to see your results.
 

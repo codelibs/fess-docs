@@ -47,9 +47,18 @@ están incluidas, por lo que no es necesario instalar nada más.
 
 **Paso 2: Iniciar los contenedores**
 
+En Linux, OpenSearch necesita que ``vm.max_map_count`` sea 262144 o superior. Configúrelo antes de iniciar los contenedores::
+
+    $ sudo sysctl -w vm.max_map_count=262144
+
 .. code-block:: bash
 
     docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
+
+.. warning::
+
+   Esta configuración publica OpenSearch en el puerto 9200 con su plugin de seguridad desactivado: cualquiera que pueda acceder al puerto puede leer y modificar todos los datos.
+   Úsela solo en un equipo al que otros no puedan acceder, o cambie la asignación de puertos en ``compose-opensearch3.yaml`` a ``127.0.0.1:9200:9200``.
 
 **Paso 3: Acceder a Fess**
 
@@ -61,7 +70,7 @@ Espere un par de minutos para que los servicios se inicialicen, luego abra su na
 
 .. warning::
 
-   **Aviso de seguridad:** Cambie la contrasena de administrador predeterminada inmediatamente despues de su primer inicio de sesion.
+   En el primer inicio de sesión, Fess le pide que establezca una nueva contraseña de administrador (8 caracteres o más).
 
 **Paso 4: Detener Fess**
 
@@ -181,13 +190,14 @@ Configuracion de Rastreo y Busqueda
 **1. Crear una configuracion de rastreo web**
 
 1. Inicie sesion en el Panel de administracion (http://localhost:8080/admin)
-2. Navegue a **Crawler** > **Web** en el menu de la izquierda
+2. Navegue a **Rastreador** > **Web** en el menu de la izquierda
 3. Haga clic en **Crear nuevo** para crear una nueva configuracion
 4. Complete los campos requeridos:
 
    - **Nombre:** Mi primer rastreo
-   - **URL:** https://www.example.com/ (URL del sitio a rastrear)
-   - **Maximo de accesos:** 10 (para pruebas iniciales, se recomienda un valor pequeño)
+   - **URLs:** https://fess.codelibs.org/es/ (URL del sitio a rastrear)
+   - **URLs a incluir en el rastreo:** ``https://fess.codelibs.org/es/.*`` (limita el rastreo a este sitio)
+   - **Número máximo de accesos:** 10 (para pruebas iniciales, se recomienda un valor pequeño)
    - **Intervalo:** 10000 (milisegundos entre solicitudes; se recomienda el valor predeterminado ``10000`` ms)
 
 5. Haga clic en **Crear** para guardar
@@ -203,14 +213,15 @@ Configuracion de Rastreo y Busqueda
 1. Vaya a **Sistema** > **Programador**
 2. Encuentre **Default Crawler** en la lista
 3. Haga clic en **Iniciar ahora**
-4. Monitoree el progreso en **Sistema** > **Informacion de rastreo**
+4. Monitoree el progreso en **Información del sistema** > **Información de rastreo**
 
 Para ejecucion programada, seleccione **Default Crawler** y configure el horario.
-Si la hora de inicio es 10:35 am, ingrese ``35 10 * * ?`` (formato: ``minuto hora dia mes dia_semana``).
+Si la hora de inicio es 10:35 am, ingrese ``35 10 * * *`` (formato: ``minuto hora dia mes dia_semana``).
 
 **3. Buscar**
 
-Una vez completado el rastreo (verifique WebIndexSize en la informacion de sesion):
+Cuando termine el rastreo, abra la sesión en **Información del sistema** > **Información de rastreo** y compruebe **Tamaño del índice (Web/Archivo)**.
+Después busque, por ejemplo, ``Fess``.
 
 Visite http://localhost:8080/ e ingrese un termino de busqueda para ver sus resultados.
 

@@ -47,9 +47,18 @@ sind gebündelt, sodass Sie nichts anderes installieren müssen.
 
 **Schritt 2: Container starten**
 
+Unter Linux benötigt OpenSearch für ``vm.max_map_count`` mindestens den Wert 262144. Setzen Sie ihn, bevor Sie die Container starten::
+
+    $ sudo sysctl -w vm.max_map_count=262144
+
 .. code-block:: bash
 
     docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
+
+.. warning::
+
+   Diese Konfiguration veröffentlicht OpenSearch auf Port 9200 bei deaktiviertem Sicherheits-Plugin: Wer den Port erreicht, kann alle Daten lesen und ändern.
+   Verwenden Sie sie nur auf einem Rechner, den andere nicht erreichen können, oder ändern Sie die Portzuordnung in ``compose-opensearch3.yaml`` auf ``127.0.0.1:9200:9200``.
 
 **Schritt 3: Auf Fess zugreifen**
 
@@ -61,7 +70,7 @@ Warten Sie einige Minuten, bis die Dienste initialisiert sind, und öffnen Sie d
 
 .. warning::
 
-   **Sicherheitshinweis:** Ändern Sie das Standard-Admin-Passwort sofort nach Ihrer ersten Anmeldung.
+   Bei der ersten Anmeldung verlangt Fess ein neues Administratorpasswort (mindestens 8 Zeichen).
 
 **Schritt 4: Fess stoppen**
 
@@ -182,12 +191,13 @@ Crawl-Konfiguration und Suche
 
 1. Melden Sie sich im Admin-Bereich an (http://localhost:8080/admin)
 2. Navigieren Sie zu **Crawler** → **Web** im linken Menü
-3. Klicken Sie auf **Neu**, um eine neue Konfiguration zu erstellen
+3. Klicken Sie auf **Neu erstellen**, um eine neue Konfiguration zu erstellen
 4. Füllen Sie die erforderlichen Felder aus:
 
    - **Name:** Mein erster Crawl
-   - **URL:** https://www.example.com/ (URL der zu crawlenden Website)
-   - **Max. Zugriffe:** 10 (für erste Tests wird ein kleiner Wert empfohlen)
+   - **URLs:** https://fess.codelibs.org/de/ (URL der zu crawlenden Website)
+   - **Eingeschlossene URLs:** ``https://fess.codelibs.org/de/.*`` (beschränkt das Crawling auf diese Website)
+   - **Maximale Zugriffsanzahl:** 10 (für erste Tests wird ein kleiner Wert empfohlen)
    - **Intervall:** 10000 (Millisekunden zwischen Anfragen; der Standardwert ``10000`` ms wird empfohlen)
 
 5. Klicken Sie auf **Erstellen**, um zu speichern
@@ -203,14 +213,15 @@ Crawl-Konfiguration und Suche
 1. Gehen Sie zu **System** → **Scheduler**
 2. Finden Sie **Default Crawler** in der Liste
 3. Klicken Sie auf **Jetzt starten**
-4. Überwachen Sie den Fortschritt unter **System** → **Crawl-Informationen**
+4. Überwachen Sie den Fortschritt unter **Systeminformationen** → **Crawling-Informationen**
 
 Für geplante Ausführung wählen Sie **Default Crawler** und konfigurieren Sie den Zeitplan.
-Wenn die Startzeit 10:35 Uhr ist, geben Sie ``35 10 * * ?`` ein (Format: ``Minute Stunde Tag Monat Wochentag``).
+Wenn die Startzeit 10:35 Uhr ist, geben Sie ``35 10 * * *`` ein (Format: ``Minute Stunde Tag Monat Wochentag``).
 
 **3. Suchen**
 
-Sobald das Crawling abgeschlossen ist (prüfen Sie WebIndexSize in den Sitzungsinformationen):
+Wenn das Crawling abgeschlossen ist, öffnen Sie die Sitzung unter **Systeminformationen** → **Crawling-Informationen** und prüfen Sie **Indexgröße (Web/Datei)**.
+Suchen Sie dann zum Beispiel nach ``Fess``.
 
 Besuchen Sie http://localhost:8080/ und geben Sie einen Suchbegriff ein, um Ihre Ergebnisse zu sehen.
 
