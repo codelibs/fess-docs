@@ -155,7 +155,7 @@ Ce paramètre est converti en propriété système Java ``http.nonProxyHosts`` e
 
 ::
 
-    FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
+    FESS_NON_PROXY_HOSTS="localhost|*.local|192.168.*"
 
 Configuration du proxy par défaut du robot d'exploration
 --------------------------------------------------------
@@ -186,7 +186,7 @@ Ces variables d'environnement sont converties en propriétés système Java (``h
 
     FESS_PROXY_HOST=proxy.example.com
     FESS_PROXY_PORT=8080
-    FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
+    FESS_NON_PROXY_HOSTS="localhost|*.local|192.168.*"
 
 Pour les paquets RPM, configurez dans ``/etc/sysconfig/fess``. Pour les paquets DEB, configurez dans ``/etc/default/fess``.
 

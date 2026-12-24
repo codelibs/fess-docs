@@ -155,7 +155,7 @@ Esta configuración se convierte en la propiedad del sistema Java ``http.nonProx
 
 ::
 
-    FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
+    FESS_NON_PROXY_HOSTS="localhost|*.local|192.168.*"
 
 Configuración de Proxy Predeterminado del Rastreador
 -----------------------------------------------------
@@ -186,7 +186,7 @@ Estas variables de entorno se convierten en propiedades del sistema Java (``http
 
     FESS_PROXY_HOST=proxy.example.com
     FESS_PROXY_PORT=8080
-    FESS_NON_PROXY_HOSTS=localhost|*.local|192.168.*
+    FESS_NON_PROXY_HOSTS="localhost|*.local|192.168.*"
 
 Para paquetes RPM, configure en ``/etc/sysconfig/fess``. Para paquetes DEB, configure en ``/etc/default/fess``.
 
