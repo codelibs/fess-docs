@@ -756,6 +756,37 @@ to every server that asked for them. With the 15.11 ``fess-crawler-playwright`` 
 only to the server that its hostname and port name, and all of them apply. If a crawl has to log in to another host or
 port as well, add a web authentication for it. See :doc:`../admin/webauth-guide`.
 
+.. _upgrade-1511-ftps:
+
+FTPS Checks the Server Certificate and Transfers Data over TLS
+--------------------------------------------------------------
+
+This concerns file crawls of ``ftp://`` paths that set ``client.isImplicit``; plain FTP is not changed. Until 15.10, by default
+only the validity period of the certificate was checked, and listings and files were transferred unencrypted. 15.11 verifies the certificate chain with the trust store of the JVM, requires the certificate to
+name the host in the path, and protects the data connection (``PROT P``). A server that does not meet these checks, such as
+one with a self-signed certificate, or that requires TLS session resumption on data connections, can no longer be crawled
+without a change of settings. See "Config Parameters" in :doc:`../admin/fileconfig-guide`.
+
+.. _upgrade-1511-playwright-headers:
+
+The Playwright Crawler Sends Request Headers Only to the Crawled Site
+---------------------------------------------------------------------
+
+With Chromium (the default) and the 15.11 ``fess-crawler-playwright`` plugin, the request headers of a web crawl
+(:doc:`../admin/reqheader-guide`) are added only to a request whose scheme, host and port are those of the URL being
+crawled, and for an ``http`` URL on port 80 also to ``https`` on port 443 of that host. Until 15.10, the browser sent them
+with every request, including those for images, scripts and frames of other servers.
+
+- A redirect to another host, a subdomain included, no longer gets them. If ``example.com`` redirects to
+  ``www.example.com``, crawl the ``www`` URL.
+- The robots.txt of a redirect target on another scheme, host or port is fetched without them, and a 401 or 403 answer
+  there allows every URL of that origin for the rest of the crawl.
+- Windows that a page opens and WebSocket connections do not get them, and service workers are bypassed while headers are
+  configured.
+
+Every URL that the crawler itself fetches still gets them, whatever its host. Firefox and WebKit still send them with every
+request, and now log a warning.
+
 .. _upgrade-1511-crawl-limits:
 
 Large files and suspected zip bombs are indexed without content

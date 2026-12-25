@@ -98,6 +98,24 @@ Beim Crawling von Pfaden, die mit ``file:`` beginnen (lokales oder eingehängtes
 
     client.followSymlink=false
 
+Um einen FTPS-Server zu crawlen, geben Sie ``ftp://``-Pfade an und setzen ``client.isImplicit``: ``true`` für implizites
+FTPS, ``false`` für explizites FTPS (``AUTH TLS``). Ohne diese Angabe wird normales FTP verwendet. Ein Pfad ohne Port
+verwendet Port 21; geben Sie daher bei implizitem FTPS den Port an, etwa ``ftp://server:990/``.
+
+::
+
+    client.isImplicit=false
+
+Das Serverzertifikat wird mit dem Truststore der JVM geprüft und muss den Host im Pfad nennen. Bei einem Zertifikat einer
+privaten CA importieren Sie das CA-Zertifikat in den Truststore der JVMs von |Fess| (Crawler und Webanwendung, die eine
+aus den Suchergebnissen geöffnete Datei liest). Um jedes Zertifikat ohne Prüfung des Hostnamens zu akzeptieren, etwa ein
+selbstsigniertes, fügen Sie ``client.trustManager=all`` hinzu. Ein Datenspeicher, der Dateien crawlt, erhält diese
+Einstellungen als ``crawler.param.isImplicit`` und ``crawler.param.trustManager``.
+
+Verzeichnislisten und Dateien werden über TLS übertragen. Ein Server, der die Wiederaufnahme der TLS-Sitzung auf
+Datenverbindungen verlangt, wie vsftpd standardmäßig (``require_ssl_reuse=YES``), kann nicht gecrawlt werden; schalten Sie
+diese Anforderung auf dem Server ab.
+
 Tiefe
 :::::
 

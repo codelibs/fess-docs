@@ -772,6 +772,39 @@ autenticación web se entrega solo al servidor que indican su nombre de host y s
 rastreo también tiene que iniciar sesión en otro host o puerto, añada una autenticación web para él. Consulte
 :doc:`../admin/webauth-guide`.
 
+.. _upgrade-1511-ftps:
+
+FTPS comprueba el certificado del servidor y transfiere los datos por TLS
+-------------------------------------------------------------------------
+
+Afecta a los rastreos de archivos con rutas ``ftp://`` que establecen ``client.isImplicit``; el FTP sin cifrar no cambia.
+Hasta la 15.10, de forma predeterminada solo se comprobaba el periodo de validez del certificado, y los listados y
+archivos se transferían sin cifrar. La 15.11 verifica la cadena de certificados con el almacén de
+confianza de la JVM, exige que el certificado nombre el host de la ruta y protege la conexión de datos (``PROT P``). Un
+servidor que no supere estas comprobaciones, como uno con un certificado autofirmado, o que exija reanudar la sesión TLS
+en las conexiones de datos, ya no puede rastrearse sin cambiar la configuración. Consulte «Parámetros de configuración» en
+:doc:`../admin/fileconfig-guide`.
+
+.. _upgrade-1511-playwright-headers:
+
+El rastreador Playwright envía los encabezados de solicitud solo al sitio rastreado
+-----------------------------------------------------------------------------------
+
+Con Chromium (predeterminado) y el plugin ``fess-crawler-playwright`` 15.11, los encabezados de solicitud de un rastreo web
+(:doc:`../admin/reqheader-guide`) se añaden solo a las solicitudes cuyo esquema, host y puerto son los de la URL que se
+está rastreando y, para una URL ``http`` en el puerto 80, también a ``https`` en el puerto 443 de ese host. Hasta la 15.10,
+el navegador los enviaba con todas las solicitudes, incluidas las de imágenes, scripts y marcos de otros servidores.
+
+- Una redirección a otro host, subdominios incluidos, ya no los recibe. Si ``example.com`` redirige a
+  ``www.example.com``, rastree la URL ``www``.
+- El robots.txt de un destino de redirección con otro esquema, host o puerto se obtiene sin ellos, y una respuesta 401 o
+  403 allí permite todas las URL de ese origen durante el resto del rastreo.
+- Las ventanas que abre la página y las conexiones WebSocket no los reciben, y los service workers se omiten mientras
+  haya encabezados configurados.
+
+Cada URL que obtiene el propio rastreador los sigue recibiendo, sea cual sea su host. Firefox y WebKit siguen enviándolos
+con todas las solicitudes y ahora registran una advertencia.
+
 .. _upgrade-1511-crawl-limits:
 
 Los archivos grandes y las sospechas de zip bomb se indexan sin contenido

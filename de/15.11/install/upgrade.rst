@@ -777,6 +777,39 @@ Hostname und Port bezeichnete Server die jeweiligen Zugangsdaten, und alle Eintr
 Crawl auch an einem anderen Host oder Port anmelden, legen Sie dafür eine weitere Web-Authentifizierung an. Siehe
 :doc:`../admin/webauth-guide`.
 
+.. _upgrade-1511-ftps:
+
+FTPS prüft das Serverzertifikat und überträgt Daten über TLS
+------------------------------------------------------------
+
+Dies betrifft Datei-Crawls von ``ftp://``-Pfaden, die ``client.isImplicit`` setzen; normales FTP ändert sich nicht. Bis
+15.10 wurde standardmäßig nur die Gültigkeitsdauer des Zertifikats geprüft, und Verzeichnislisten und Dateien wurden
+unverschlüsselt übertragen. 15.11 prüft die Zertifikatskette mit dem Truststore der
+JVM, verlangt, dass das Zertifikat den Host im Pfad nennt, und schützt die Datenverbindung (``PROT P``). Ein Server, der
+diese Prüfungen nicht besteht, etwa mit einem selbstsignierten Zertifikat, oder der die Wiederaufnahme der TLS-Sitzung
+auf Datenverbindungen verlangt, kann ohne geänderte Einstellungen nicht mehr gecrawlt werden. Siehe
+„Konfigurationsparameter“ in :doc:`../admin/fileconfig-guide`.
+
+.. _upgrade-1511-playwright-headers:
+
+Der Playwright-Crawler sendet Anforderungsheader nur an die gecrawlte Site
+--------------------------------------------------------------------------
+
+Mit Chromium (Standard) und dem Plugin ``fess-crawler-playwright`` 15.11 werden die Anforderungsheader eines Web-Crawls
+(:doc:`../admin/reqheader-guide`) nur Anfragen hinzugefügt, deren Schema, Host und Port denen der gerade gecrawlten URL
+entsprechen, und bei einer ``http``-URL auf Port 80 auch ``https`` auf Port 443 desselben Hosts. Bis 15.10 sendete der
+Browser sie mit jeder Anfrage, auch für Bilder, Skripte und Frames anderer Server.
+
+- Eine Weiterleitung auf einen anderen Host, auch auf eine Subdomain, erhält sie nicht mehr. Leitet ``example.com`` auf
+  ``www.example.com`` weiter, crawlen Sie die ``www``-URL.
+- Die robots.txt eines Weiterleitungsziels mit anderem Schema, Host oder Port wird ohne sie abgerufen, und eine Antwort
+  401 oder 403 erlaubt dort jede URL dieses Ursprungs für den Rest des Crawls.
+- Von der Seite geöffnete Fenster und WebSocket-Verbindungen erhalten sie nicht, und Service Worker werden umgangen,
+  solange Header konfiguriert sind.
+
+Jede URL, die der Crawler selbst abruft, erhält sie weiterhin, unabhängig vom Host. Firefox und WebKit senden sie weiterhin
+mit jeder Anfrage und protokollieren nun eine Warnung.
+
 .. _upgrade-1511-crawl-limits:
 
 Große Dateien und vermutete Zip-Bomben werden ohne Inhalt indexiert

@@ -100,6 +100,22 @@
 
     client.followSymlink=false
 
+要爬取 FTPS 服务器，请指定 ``ftp://`` 路径并设置 ``client.isImplicit``\ ：隐式 FTPS 设为 ``true``\ ，
+显式 FTPS（\ ``AUTH TLS``\ ）设为 ``false``\ 。未设置时使用普通 FTP。
+不带端口的路径使用 21 端口，因此隐式 FTPS 请指定端口，例如 ``ftp://server:990/``\ 。
+
+::
+
+    client.isImplicit=false
+
+服务器证书使用 JVM 的信任库进行验证，并且必须包含路径中的主机名。使用私有 CA 的证书时，请将 CA 证书导入
+|Fess| 的 JVM（爬虫，以及读取从搜索结果中打开的文件的 Web 应用程序）的信任库。
+若要在不检查主机名的情况下接受任何证书（例如自签名证书），请添加 ``client.trustManager=all``\ 。
+爬取文件的数据存储使用 ``crawler.param.isImplicit`` 和 ``crawler.param.trustManager`` 指定这些设置。
+
+目录列表和文件通过 TLS 传输。要求数据连接复用 TLS 会话的服务器（如默认设置 ``require_ssl_reuse=YES`` 的 vsftpd）
+无法爬取，请在服务器端关闭该要求。
+
 深度
 ::::
 
