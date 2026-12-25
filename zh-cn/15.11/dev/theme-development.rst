@@ -215,7 +215,7 @@
 --------------
 
 内置主题 ``bootstrap`` 位于 |Fess| 安装目录的 ``app/themes/bootstrap/``
-（RPM/DEB 软件包为 ``/usr/share/fess/app/themes/bootstrap/``\ ）。请不要直接编辑它：升级时它会被替换，而且 ``bootstrap`` 这一名称为其保留，既无法删除，也无法通过上传替换。请以新名称复制后再修改。
+（RPM/DEB 软件包为 ``/usr/share/fess/app/themes/bootstrap/``\ ）。请不要直接编辑它：升级时，或安装名为 ``bootstrap`` 的主题时，它会被替换。该主题无法删除。请以新名称复制后再修改。
 
 1. 复制该目录，例如复制为 ``mytheme`` ::
 

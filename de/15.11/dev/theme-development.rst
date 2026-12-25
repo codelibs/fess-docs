@@ -287,10 +287,10 @@ Mitgeliefertes Theme anpassen
 
 Das mitgelieferte Theme ``bootstrap`` liegt in ``app/themes/bootstrap/``
 der |Fess|-Installation (``/usr/share/fess/app/themes/bootstrap/`` bei
-den RPM/DEB-Paketen). Bearbeiten Sie es nicht direkt: Ein Upgrade
-ersetzt es, und der Name ``bootstrap`` ist dafür reserviert, sodass es
-weder gelöscht noch durch einen Upload ersetzt werden kann. Kopieren
-Sie es stattdessen unter einem neuen Namen.
+den RPM/DEB-Paketen). Bearbeiten Sie es nicht direkt: Ein Upgrade oder
+die Installation eines Themes namens ``bootstrap`` ersetzt es. Löschen
+lässt es sich nicht. Kopieren Sie es stattdessen unter einem neuen
+Namen.
 
 1. Kopieren Sie das Verzeichnis, zum Beispiel nach ``mytheme``::
 

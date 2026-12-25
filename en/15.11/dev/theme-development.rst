@@ -266,9 +266,9 @@ Customizing the Bundled Theme
 
 The bundled theme ``bootstrap`` is in ``app/themes/bootstrap/`` of the
 |Fess| installation (``/usr/share/fess/app/themes/bootstrap/`` for the
-RPM/DEB packages). Do not edit it in place: an upgrade replaces it, and
-the name ``bootstrap`` is reserved for it, so it can be neither deleted
-nor replaced by an upload. Copy it under a new name instead.
+RPM/DEB packages). Do not edit it in place: an upgrade, or the
+installation of a theme named ``bootstrap``, replaces it. It cannot be
+deleted. Copy it under a new name instead.
 
 1. Copy the directory, for example to ``mytheme``::
 
