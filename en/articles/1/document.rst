@@ -1,6 +1,13 @@
+.. meta::
+   :robots: noindex, follow
+
 =================================
 Part 1: Getting Started with Fess
 =================================
+
+.. warning::
+
+   **This article is outdated.** It was written for Fess 13.4 or earlier, which used Elasticsearch. Current releases use OpenSearch, and screens, settings and steps have changed. For current information, see :doc:`../../quick-start`.
 
 After Google ended its Google Site Search in March 2018, many people began looking for a search service to incorporate into their websites.
 At the same time, the number of files owned by companies and individuals is increasing year by year.

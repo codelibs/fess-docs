@@ -289,9 +289,9 @@ Past Releases (EOL)
      -
      - `Elasticsearch 2.1.2 <https://www.elastic.co/jp/downloads/past-releases/elasticsearch-2-1-2>`_
 
-Releases for Fess 9.x and earlier can be downloaded from OSDN.
-
-* `Fess ~9.x <https://osdn.jp/projects/fess/releases/p9987>`_
+Releases for Fess 9.x and earlier were distributed on OSDN, and these downloads are no longer available.
+The source code of Fess 9.x is available from the
+`GitHub tags <https://github.com/codelibs/fess/tags>`__.
 
 Other Information
 =================

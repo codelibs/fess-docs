@@ -1,6 +1,13 @@
-===============================================
+.. meta::
+   :robots: noindex, follow
+
+==================================================================
 Building an Enterprise Search Environment with Fess - Introduction
-===============================================
+==================================================================
+
+.. warning::
+
+   **This article is outdated.** It was written for Fess 15.3. For current instructions, see :doc:`../quick-start` and :doc:`guide-02`.
 
 Introduction
 ========
@@ -10,9 +17,9 @@ As the number of documents to be managed increases, it becomes increasingly diff
 One solution to this problem is to introduce a full-text search server that can search through vast amounts of information.
 
 Fess is a Java-based open-source full-text search server that is easy to deploy.
-Fess uses Elasticsearch as its search engine.
-Elasticsearch is a Lucene-based, scalable, flexible, and highly functional search engine.
-On the other hand, if you try to build a full-text search system with Elasticsearch, you need to implement various features such as the crawler component yourself.
+Fess uses OpenSearch as its search engine.
+OpenSearch is a Lucene-based, scalable, flexible, and highly functional search engine.
+On the other hand, if you try to build a full-text search system with OpenSearch, you need to implement various features such as the crawler component yourself.
 Fess uses Fess Crawler as its crawler component, allowing you to collect and index various types of documents from the web and file systems.
 
 In this article, we will introduce how to build a search server using Fess.
@@ -26,7 +33,7 @@ Target Audience
 
 - Those who want to create an environment where internal search is implemented and knowledge can be leveraged
 
--  Those interested in search software such as Lucene and Elasticsearch
+-  Those interested in search software such as Lucene and OpenSearch
 
 Required Environment
 ==========
@@ -41,7 +48,7 @@ What is Fess
 =========
 
 Fess is an open-source full-text search system for the web and file systems.
-It is provided under the Apache license from the `Fess site <https://fess.codelibs.org/ja/>`__\ of the CodeLibs project on GitHub.
+It is provided under the Apache license from the `Fess site <https://fess.codelibs.org/>`__\ of the CodeLibs project on GitHub.
 
 Features of Fess
 -----------
@@ -94,7 +101,7 @@ Download and Installation
 --------------------------
 
 Downloading Fess
-^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~
 
 Download the latest package from https://github.com/codelibs/fess/releases.
 At the time of writing this article (November 2025), the latest version is 15.3.0.
@@ -104,7 +111,7 @@ Downloading Fess
 |image1|
 
 Downloading OpenSearch
-^^^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~
 
 Download from the OpenSearch `download page <https://opensearch.org/downloads.html>`__\.
 The Fess download page lists the corresponding OpenSearch version for each version, so check the version before downloading.
@@ -115,7 +122,7 @@ Configuration
 ----
 
 Before starting, configure the settings for Fess to connect to the OpenSearch cluster.
-For configuration methods for ZIP/TAR.GZ packages, refer to the `installation method <https://fess.codelibs.org/ja/15.3/install/install.html>`__\ on the installation page.
+For configuration methods for ZIP/TAR.GZ packages, refer to the `installation method <https://fess.codelibs.org/15.3/install/install.html>`__\ on the installation page.
 If you are using RPM/DEB packages, refer to the same installation page.
 
 Startup
@@ -217,7 +224,7 @@ From Index Creation to Search
 ==============================
 
 Immediately after startup, no index for searching has been created, so searching will not return any results.
-Therefore, you first need to create an index. Here, we will use https://fess.codelibs.org/ja/ and below as an example of creating an index and performing a search.
+Therefore, you first need to create an index. Here, we will use https://fess.codelibs.org/ and below as an example of creating an index and performing a search.
 
 Logging into the Administration Page
 ----------------------
@@ -237,8 +244,8 @@ In the initial state, nothing is registered, so select [New].
 Select [New]
 |image4|
 
-As a web crawl configuration, this time we will crawl the pages under https://fess.codelibs.org/ja/ at 10-second intervals with 2 threads (crawling about 2 pages every 10 seconds), targeting about 100 pages for search.
-Set the configuration items as follows: URL: \https://fess.codelibs.org/ja/, URL to crawl: \https://fess.codelibs.org/ja/.\*, Max Access Count: 100, Number of Threads: 2, Interval: 10000 milliseconds, and leave the rest as default.
+As a web crawl configuration, this time we will crawl the pages under https://fess.codelibs.org/ at 10-second intervals with 2 threads (crawling about 2 pages every 10 seconds), targeting about 100 pages for search.
+Set the configuration items as follows: URL: \https://fess.codelibs.org/, URL to crawl: \https://fess.codelibs.org/.\*, Max Access Count: 100, Number of Threads: 2, Interval: 10000 milliseconds, and leave the rest as default.
 
 Web Crawl Configuration
 |image5|
@@ -344,11 +351,12 @@ It can also be deployed when you want to add site search functionality to existi
 References
 ========
 
--  `Fess <https://fess.codelibs.org/ja/>`__
+-  `Fess <https://fess.codelibs.org/>`__
 
 -  `OpenSearch <https://opensearch.org/>`__
 
 -  `LastaFlute <https://lastaflute.dbflute.org/>`__
+
 .. |image1| image:: ../../resources/images/en/article/1/fess-download.png
 .. |image2| image:: ../../resources/images/en/article/1/top.png
 .. |image3| image:: ../../resources/images/en/article/1/login.png

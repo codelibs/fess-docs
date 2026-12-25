@@ -260,7 +260,7 @@ Cannot Retrieve Data
 Debug Configuration
 -------------------
 
-When investigating issues, adjust the log level. Datastore crawling runs in the crawler process, so you must edit the crawler's log configuration file:
+When investigating issues, adjust the log level. Data store crawling runs in the crawler process, so you must edit the crawler's log configuration file:
 
 ``app/WEB-INF/env/crawler/resources/log4j2.xml``:
 

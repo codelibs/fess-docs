@@ -29,6 +29,10 @@ Which Method Should You Use?
      - Those who want to try it first
      - Those in environments where Docker is unavailable
 
+Either method runs Fess and OpenSearch, which need at least 4 GB of memory and 10 GB of free disk space to try out
+(with Docker Desktop, that is the memory available to Docker). For production, 8 GB of memory or more is recommended.
+See :doc:`System Requirements <15.10/install/prerequisites>`.
+
 Method 1: Docker (Recommended)
 ===============================
 
@@ -90,7 +94,7 @@ downloads OpenSearch and installs the plugins Fess requires.
 .. note::
 
    This method is intended for evaluation purposes. For production deployments,
-   we recommend using Docker or installing with :doc:`RPM/DEB packages <setup>`.
+   we recommend using Docker or installing with :doc:`RPM/DEB packages <15.10/install/install-linux>`.
 
 Prerequisites
 -------------
@@ -223,11 +227,93 @@ Visit http://localhost:8080/ and search for a word such as ``Fess``.
 
 ----
 
-What's Next?
-============
+Next Steps
+==========
+
+Once your first search works, try Fess with your own data and your own users.
+The plugins named below are added from **System** → **Plugin** (restart Fess afterwards),
+or with Docker, by listing them in ``FESS_PLUGINS`` in ``compose.yaml``.
+Use the plugin version that matches your Fess version.
+
+Search Your Own File Server, with Permissions
+---------------------------------------------
+
+Fess crawls Windows file shares and NAS devices over SMB and reads the access control list (ACL) of each file.
+See :doc:`articles/file-server-search`.
+
+.. warning::
+
+   A new crawl configuration has ``{role}guest`` in **Permissions**, so users who are not logged in can find
+   every document it crawls, including files that the ACL restricts.
+   To restrict results by file permissions, delete ``{role}guest`` from **Permissions** and run the crawl again,
+   or turn on **Login Required** in **System** → **General** so that nobody can search without logging in.
+
+For users to find the files they are allowed to read, Fess also has to know their groups,
+through Active Directory or LDAP integration. See :doc:`articles/guide-05`.
+With Docker, settings saved on the **General** page, including **Login Required**, are lost when the Fess container
+is re-created; see :doc:`articles/guide-15`.
+
+Connect Your Data Sources
+-------------------------
+
+Data store plugins import content from Microsoft 365, SharePoint, Google Workspace, Slack, Confluence and Jira,
+Box, Dropbox, Notion, Salesforce, databases, and more.
+Start with :doc:`articles/datastore-basics`, and see the :doc:`connector reference <15.10/config/datastore/index>`
+for each plugin. With the default settings, imported documents can be searched without logging in.
+
+Set Up Single Sign-On
+---------------------
+
+Plugins let users log in with Microsoft Entra ID, OpenID Connect, SAML, or SPNEGO (Windows integrated authentication).
+See :doc:`articles/guide-15`.
+
+Try AI Search Mode (Experimental)
+---------------------------------
+
+In AI search mode, users ask a question and get an answer with links to the documents it is based on.
+You choose the LLM: a model you run yourself with Ollama, or a cloud service.
+The question and the content of the documents found are sent to that LLM.
+The mode is disabled by default, and as an experimental feature it may change incompatibly or be removed.
+See :doc:`articles/guide-19`.
+
+Use Fess from AI Agents (MCP)
+-----------------------------
+
+With the ``fess-webapp-mcp`` plugin, Fess becomes a server for the Model Context Protocol (MCP):
+AI agents such as Claude Code can search your indexed documents and read them.
+Search results are filtered by role as on the search page, and you do not need to configure an LLM in Fess.
+
+With the Docker setup above, add this line under ``environment`` of ``fess01`` in ``compose.yaml``:
+
+.. code-block:: yaml
+
+    - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+
+Run the ``up -d`` command again and wait for Fess to start.
+This re-creates the Fess container, which resets the settings saved on the **General** page:
+if you turned on **Login Required**, restore it as described in :doc:`articles/guide-15`.
+While it is on, ``/mcp`` refuses requests without an access token.
+
+Then register the endpoint in your agent. For Claude Code:
+
+.. code-block:: bash
+
+    claude mcp add --transport http fess http://localhost:8080/mcp
+
+.. warning::
+
+   By default, ``/mcp`` requires no authentication: anyone who can reach it can search and read
+   whatever a user who is not logged in can see. The Compose file publishes port 8080 on all interfaces,
+   so use these steps only on a machine that others cannot reach, and require an access token before you share Fess.
+
+:doc:`articles/guide-20` covers authentication, permissions, and other AI agents.
+
+Learn More
+----------
 
 - :doc:`Full Documentation <documentation>` - Complete reference guide
-- :doc:`Installation Guide <setup>` - Production deployment options
+- :doc:`Articles <articles>` - Use cases and a practical guide series
+- :doc:`Installation Guide <15.10/install/index>` - Production deployment options
 - :doc:`Admin Guide <15.10/admin/index>` - Configuration and management
 - :doc:`API Reference <15.10/api/index>` - Integrate search into your applications
 - `Discussion Forum <https://discuss.codelibs.org/c/fessen/>`__ - Ask questions, share tips

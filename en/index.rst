@@ -134,7 +134,7 @@ For past news, please see :doc:`here <news>`.
 Forum
 ==========
 
-If you have questions, please use the `forum <https://discuss.codelibs.org/c/FessJA/>`__.
+If you have questions, please use the `forum <https://discuss.codelibs.org/c/fessen/>`__.
 
 Commercial Support
 ============
@@ -154,7 +154,7 @@ Commercial support also handles performance tuning such as improving search qual
 Fess Site Search
 ================
 
-CodeLibs Project provides `Fess Site Search (FSS) <https://fss-generator.codelibs.org/ja/>`__.
+CodeLibs Project provides `Fess Site Search (FSS) <https://fss-generator.codelibs.org/>`__.
 You can embed Fess search pages into existing sites simply by placing JavaScript.
 FSS makes it easy to migrate from Google Site Search and Yahoo! Search Custom Search.
 If you need an affordable Fess server, please see `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=en-index-fss>`__.

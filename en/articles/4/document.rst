@@ -1,6 +1,13 @@
+.. meta::
+   :robots: noindex, follow
+
 =============================================
 Part 4: Natural Language Processing with Fess
 =============================================
+
+.. warning::
+
+   **This article is outdated.** It was written for Fess 13.4 or earlier, which used Elasticsearch. Current releases use OpenSearch, and screens, settings and steps have changed. For current information, see :doc:`../guide-09`.
 
 Last time, we used Fess as a web scraping server to gather information from the site.
 This time, we will introduce natural language processing using Python with the information collected by Fess.

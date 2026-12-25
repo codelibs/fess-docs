@@ -128,10 +128,10 @@ You do not need to switch to N2 Search.
 Q: Can I try Fess before asking for support?
 --------------------------------------------
 
-A: Yes. The open source Fess can be downloaded and tried immediately from the `download page <downloads.html>`__.
+A: Yes. The open source Fess can be downloaded and tried immediately from the `download page <downloads.html>`__; see the :doc:`Quick Start Guide <quick-start>`.
 
 Q: Can Fess be used in cloud environments?
 ------------------------------------------
 
 A: Yes, it can be used on major cloud platforms such as AWS, Azure, and GCP.
-For Docker-based deployment, see the `Docker Installation Guide <15.5/install/install-docker.html>`__.
+For Docker-based deployment, see the :doc:`Docker Installation Guide <15.10/install/install-docker>`.

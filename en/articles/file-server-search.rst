@@ -120,6 +120,15 @@ Logged-in users are not given the ``guest`` role.
 So even if ``{role}guest`` remains, logged-in users get results that follow the ACLs.
 As shown in "Verifying the Behavior", always check while not logged in as well.
 
+As an alternative, you can turn on "Login Required" under [System] > [General].
+Users who are not logged in then cannot search at all, so ``{role}guest`` no longer shows documents to anonymous visitors.
+Users who have the ``guest`` role, such as the built-in ``admin`` user, still see every document that has ``Rguest``.
+
+.. note::
+
+   With Docker, the settings saved under [System] > [General], including "Login Required", are lost when the Fess container is re-created.
+   Back them up and restore them as described in :doc:`guide-15`.
+
 Matching the Names on the Login Side
 ------------------------------------
 
@@ -271,6 +280,8 @@ Further Reading
 - Steps for searching multiple file servers and internal websites together: :doc:`guide-04`
 - Designing result filtering with roles and groups: :doc:`guide-05`
 - Trying Fess locally with Docker: :doc:`guide-02`
+- What else Fess can crawl: :doc:`connectors`
+- Running Fess without internet access: :doc:`self-hosted-offline-search`
 
 References
 ==========

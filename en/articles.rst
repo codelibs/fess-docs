@@ -2,8 +2,87 @@
 Articles
 ========
 
-List of Articles
-================
+Start in English with the pages in the first two sections.
+The articles in the last section are written in **Japanese**.
+
+Choosing and Planning
+=====================
+
+- :doc:`articles/use-cases`
+
+- :doc:`articles/file-server-search`
+
+- :doc:`articles/connectors`
+
+- :doc:`articles/self-hosted-offline-search`
+
+- :doc:`articles/datastore-basics`
+
+- :doc:`articles/comparison`
+
+- :doc:`articles/self-hosted-glean-alternative`
+
+- :doc:`articles/migration-from-elastic-and-kendra`
+
+Practical Guide Series
+======================
+
+#. :doc:`articles/guide-01`
+
+#. :doc:`articles/guide-02`
+
+#. :doc:`articles/guide-03`
+
+#. :doc:`articles/guide-04`
+
+#. :doc:`articles/guide-05`
+
+#. :doc:`articles/guide-06`
+
+#. :doc:`articles/guide-07`
+
+#. :doc:`articles/guide-08`
+
+#. :doc:`articles/guide-09`
+
+#. :doc:`articles/guide-10`
+
+#. :doc:`articles/guide-11`
+
+#. :doc:`articles/guide-12`
+
+#. :doc:`articles/guide-13`
+
+#. :doc:`articles/guide-14`
+
+#. :doc:`articles/guide-15`
+
+#. :doc:`articles/guide-16`
+
+#. :doc:`articles/guide-17`
+
+#. :doc:`articles/guide-18`
+
+#. :doc:`articles/guide-19`
+
+#. :doc:`articles/guide-20`
+
+#. :doc:`articles/guide-21`
+
+#. :doc:`articles/guide-22`
+
+#. :doc:`articles/guide-23`
+
+Japanese-Language Articles
+==========================
+
+.. note::
+
+   All articles in this section are written in Japanese; only their titles are translated here.
+   Many of them were written for earlier versions of Fess.
+
+MyNavi Series (Japanese)
+------------------------
 
 - `Part 58: OpenAPI-compliant Search API <https://news.mynavi.jp/techplus/article/_ossfess-58/>`__
 
@@ -121,10 +200,13 @@ List of Articles
 
 - `Part 1: Introducing the Full-Text Search Server Fess <https://news.mynavi.jp/itsearch/article/bizapp/3154>`__
 
+Other Articles (Japanese)
+-------------------------
+
 - `"Full-Text Search Server Based on Apache Solr with Fess - Role-Based Search Edition" (CodeZine) <http://codezine.jp/article/detail/5605>`__
 
 - `"Full-Text Search Server Based on Apache Solr with Fess - Mobile Edition" (CodeZine) <http://codezine.jp/article/detail/4527>`__
 
-- `"Try the Full-Text Search Server Fess in 5 Minutes!" (MyNavi Journal) <http://journal.mycom.co.jp/articles/2009/11/20/fess/index.html>`__
+- `"Try the Full-Text Search Server Fess in 5 Minutes!" (MyNavi Journal) <https://news.mynavi.jp/techplus/article/20091120-fess/>`__
 
 - `"Full-Text Search Server Based on Apache Solr with Fess - Installation Edition" (CodeZine) <http://codezine.jp/article/detail/4526>`__

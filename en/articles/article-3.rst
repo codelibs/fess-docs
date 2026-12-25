@@ -1,6 +1,13 @@
-========================================================
-Building an Elasticsearch-based Search Server with Fess - API
-========================================================
+.. meta::
+   :robots: noindex, follow
+
+==========================================================
+Building an OpenSearch-based Search Server with Fess - API
+==========================================================
+
+.. warning::
+
+   **This article is outdated.** It was written for Fess 15.3. Its sample code calls ``/api/v1/documents``. Since Fess 15.7, the search API is ``/api/v2/search``, and ``/api/v1`` is provided only by the ``fess-webapp-v1-api`` plugin. For current instructions, see :doc:`guide-11` and the :doc:`search API reference <../15.10/api/api-search>`.
 
 Introduction
 ========
@@ -9,7 +16,7 @@ This article will introduce how to use the API provided by Fess to perform searc
 By using the API, it becomes possible to use Fess as a search server in existing web systems and integrate it with HTML-only changes.
 
 This article uses Fess 15.3.0 for the explanation.
-For information on how to build Fess, please refer to the\ `Introduction <https://fess.codelibs.org/ja/articles/article-1.html>`__\.
+For information on how to build Fess, please refer to the\ :doc:`Introduction <article-1>`\.
 
 Target Audience
 ========
@@ -30,7 +37,7 @@ In addition to the usual HTML search representation, Fess can respond with searc
 By using the API, you can easily implement a system where a Fess server is built and existing systems only query for search results.
 Since search results can be handled in a language-independent format, it should be easy to integrate Fess with systems other than Java.
 
-For information about the responses provided by Fess's API, please refer to `JSON Response <https://fess.codelibs.org/ja/15.3/api/api-search.html>`__.
+For information about the responses provided by Fess's API, please refer to `JSON Response <https://fess.codelibs.org/15.3/api/api-search.html>`__.
 
 Fess uses OpenSearch as its internal search engine.
 OpenSearch also provides a JSON API, but Fess's API is different.
@@ -310,7 +317,7 @@ The search result object returned from the Fess server is passed to the success 
 
 First, at 10, check the status content of the response.
 If the search request is processed normally, 0 is set.
-For details on Fess's JSON response, see the\ `Fess site <https://fess.codelibs.org/ja/15.3/api/api-search.html>`__\.
+For details on Fess's JSON response, see the\ `Fess site <https://fess.codelibs.org/15.3/api/api-search.html>`__\.
 
 If the search request is processed normally and there are no search results, the content of the subheader area is emptied in the 11 conditional statement, and a message indicating that there are no search results is displayed in the result area.
 
@@ -355,12 +362,12 @@ We built a jQuery-based client search site using Fess's JSON API.
 By using the JSON API, you can build systems that call and use Fess from other applications, not limited to browser-based applications.
 
 Note that while this article's sample code shows the traditional API endpoint format, for Fess 15.3, using the ``/api/v1/documents`` endpoint is recommended.
-For details, refer to the `API Specifications <https://fess.codelibs.org/ja/15.3/api/api-search.html>`__.
+For details, refer to the `API Specifications <https://fess.codelibs.org/15.3/api/api-search.html>`__.
 
 References
 ========
 
--  `Fess <https://fess.codelibs.org/ja/>`__
+-  `Fess <https://fess.codelibs.org/>`__
 
 -  `jQuery <http://jquery.com/>`__
 
