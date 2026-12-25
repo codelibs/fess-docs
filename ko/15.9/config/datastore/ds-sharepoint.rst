@@ -323,7 +323,6 @@ Edition)가 REST/OData API(2013의 경우 XML/Atom API)로 제공하는 문서 �
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 사용 가능한 필드
 ~~~~~~~~~~~~~~~~
@@ -389,10 +388,6 @@ Edition)가 REST/OData API(2013의 경우 XML/Atom API)로 제공하는 문서 �
      - ``mimetype`` 에서 파생
      - ``mimetype`` 에서 파생
      - ``mimetype`` 에서 파생
-   * - ``role``
-     - 권한 목록(비어 있지 않은 경우에만)
-     - 권한 목록(비어 있지 않은 경우에만)
-     - 권한 목록(비어 있지 않은 경우에만)
    * - ``list_name``
      - 있음
      - **없음**
@@ -540,6 +535,10 @@ SharePoint 2013을 대상으로 수행하는 모든 API 호출은 XML/Atom 클�
 
 권한
 ====
+
+가져온 권한은 플러그인이 문서에 직접 설정합니다. ``role`` 은 스크립트에서 참조할 수 없으므로
+스크립트에 ``role=role`` 을 지정하지 마십시오(지정하면 스크립트 평가에 실패하여 문서가 색인되지
+않습니다).
 
 ``role.skip=true`` (기본값 ``false``)로 설정하면 항목별 권한 가져오기를 완전히
 건너뜁니다: ``GetListItemRole`` 호출이 전혀 이루어지지 않고, 항목에 ``role`` 키가
@@ -789,7 +788,6 @@ HTTP 커넥션 풀 크기도 이 값에 맞춰 조정됩니다. Apache HttpClien
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 제한 사항
 =========

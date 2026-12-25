@@ -370,7 +370,6 @@ Configuration du script
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 Champs disponibles
 ~~~~~~~~~~~~~~~~~~
@@ -457,15 +456,6 @@ Champs disponibles
        ``mimetype``
      - Dérivé de ``mimetype``
      - Dérivé de ``mimetype``
-   * - ``role``
-     - Liste de
-       permissions,
-       uniquement si non
-       vide
-     - Liste de permissions,
-       uniquement si non vide
-     - Liste de permissions,
-       uniquement si non vide
    * - ``list_name``
      - Présent
      - **Absent**
@@ -625,6 +615,10 @@ cela ne fait pas échouer le job. Utilisez ``auth.ntlm.*`` pour SharePoint 2013.
 
 Permissions
 ===========
+
+Le plugin définit lui-même sur les documents les permissions récupérées. ``role`` ne peut pas
+être référencé depuis les scripts : n'ajoutez donc pas ``role=role`` au script (l'évaluation du
+script échoue et le document n'est pas indexé).
 
 ``role.skip=true`` (par défaut ``false``) ignore complètement la récupération des
 permissions par élément : aucun appel ``GetListItemRole`` n'est effectué, la clé
@@ -889,7 +883,6 @@ Script :
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 Limitations
 ===========
