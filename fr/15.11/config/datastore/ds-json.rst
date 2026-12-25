@@ -378,8 +378,8 @@ Le plugin n'attribue pas lui-même les autorisations. Il les propose au script s
 
    Supprimez ``{role}guest`` du champ **Autorisations**. Une nouvelle configuration de
    magasin de données le contient par défaut, et il est ajouté à ``json.roles`` comme les
-   autres valeurs du champ : tant que vous ne le supprimez pas, tout le monde peut
-   rechercher tous les documents.
+   autres valeurs du champ : tant que vous ne le supprimez pas, tous les documents peuvent
+   être recherchés sans se connecter.
 
 Si aucune valeur du script ne fait référence à ``json.roles``, un document n'a que le champ
 **Autorisations**, et les Pointer et ``default_permissions`` sont sans effet.
@@ -389,7 +389,7 @@ groupes. Les objets et les noms contenant une barre oblique inverse sont ignoré
 avertissement. Un enregistrement sans nom ne reçoit que ``default_permissions`` et le champ
 **Autorisations** et, si les deux sont vides, le document n'apparaît pas dans les résultats
 de recherche. Si vous spécifiez ``{role}guest`` dans ``default_permissions``, tous les
-documents deviennent publics.
+documents peuvent être recherchés sans se connecter.
 
 .. warning::
 

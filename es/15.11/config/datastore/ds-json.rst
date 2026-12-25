@@ -375,8 +375,8 @@ El plugin no asigna los permisos por sí mismo. Los ofrece al script como
 
    Elimine ``{role}guest`` del campo **Permisos**. Una configuración de almacén de datos
    nueva lo incluye de forma predeterminada, y se añade a ``json.roles`` como los demás
-   valores del campo, por lo que cualquiera puede buscar todos los documentos hasta que
-   lo elimine.
+   valores del campo, por lo que todos los documentos se pueden buscar sin iniciar sesión
+   hasta que lo elimine.
 
 Si ningún valor del script hace referencia a ``json.roles``, un documento solo tiene el
 campo **Permisos**, y los Pointer y ``default_permissions`` no tienen efecto.
@@ -386,7 +386,8 @@ usuarios y grupos. Los objetos y los nombres que contienen una barra invertida s
 omiten con una advertencia. A un registro sin nombres solo se le asignan
 ``default_permissions`` y el campo **Permisos**, y si ambos están vacíos, el documento
 no aparece en los resultados de búsqueda. Si especifica ``{role}guest`` en
-``default_permissions``, todos los documentos pasan a ser públicos.
+``default_permissions``, todos los documentos se pueden buscar sin iniciar
+sesión.
 
 .. warning::
 

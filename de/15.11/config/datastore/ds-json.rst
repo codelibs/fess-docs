@@ -386,7 +386,7 @@ enthält.
    Entfernen Sie ``{role}guest`` aus dem Feld **Berechtigungen**. Eine neue
    Datenspeicher-Konfiguration enthält diesen Wert standardmäßig, und er wird wie die
    übrigen Werte des Feldes zu ``json.roles`` hinzugefügt. Solange Sie ihn nicht
-   entfernen, kann jeder alle Dokumente durchsuchen.
+   entfernen, sind alle Dokumente ohne Anmeldung durchsuchbar.
 
 Verweist kein Skriptwert auf ``json.roles``, hat ein Dokument nur die Werte des Feldes
 **Berechtigungen**, und die Pointer und ``default_permissions`` bleiben ohne Wirkung.
@@ -396,7 +396,8 @@ Gruppen identifiziert. Objekte und Namen, die einen Backslash enthalten, werden 
 einer Warnung übersprungen. Ein Datensatz ohne Namen erhält nur
 ``default_permissions`` und die Werte des Feldes **Berechtigungen**; ist beides leer,
 erscheint das Dokument nicht in den Suchergebnissen. Geben Sie in
-``default_permissions`` ``{role}guest`` an, werden alle Dokumente öffentlich.
+``default_permissions`` ``{role}guest`` an, sind alle Dokumente ohne
+Anmeldung durchsuchbar.
 
 .. warning::
 

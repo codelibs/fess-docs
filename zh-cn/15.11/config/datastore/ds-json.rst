@@ -336,7 +336,7 @@ JSON连接器提供从本地文件系统上的JSON文件或通过HTTP获取的JS
 .. warning::
 
    请从 **权限** 栏中删除 ``{role}guest`` 。新建的数据存储配置默认填有该值，
-   它会与该栏的其他值一样被添加到 ``json.roles`` ，因此在删除之前，任何人都可以搜索到所有文档。
+   它会与该栏的其他值一样被添加到 ``json.roles`` ，因此在删除之前，无需登录即可搜索到所有文档。
 
 如果没有任何脚本值引用 ``json.roles`` ，文档的权限只有 **权限** 栏的值，
 Pointer和 ``default_permissions`` 不起作用。
@@ -345,7 +345,7 @@ Pointer和 ``default_permissions`` 不起作用。
 对象以及包含反斜杠的名称会输出警告并被跳过。
 没有名称的记录只会设置 ``default_permissions`` 和 **权限** 栏的权限，如果两者都为空，
 则该文档不会显示在搜索结果中。如果在 ``default_permissions`` 中指定 ``{role}guest`` ，
-所有文档都将公开。
+无需登录即可搜索到所有文档。
 
 .. warning::
 

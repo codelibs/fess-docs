@@ -392,7 +392,8 @@ as ``json.roles``, and they are applied when the script has the following line.
 
    Remove ``{role}guest`` from the **Permissions** field. A new data store config
    has it by default, and it is added to ``json.roles`` like the other values of
-   the field, so every document is searchable by everyone until you remove it.
+   the field, so every document is searchable without logging in until you remove
+   it.
 
 If no script value refers to ``json.roles``, a document has only the
 **Permissions** field, and the Pointers and ``default_permissions`` have no
@@ -402,7 +403,8 @@ The names must match the names by which |Fess| identifies users and groups.
 Objects and names containing a backslash are skipped with a warning. A record
 without names gets only ``default_permissions`` and the **Permissions** field,
 and if both are empty, the document does not appear in search results. If you
-specify ``{role}guest`` in ``default_permissions``, all documents become public.
+specify ``{role}guest`` in ``default_permissions``, all documents are
+searchable without logging in.
 
 .. warning::
 
