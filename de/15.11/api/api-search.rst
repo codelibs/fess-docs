@@ -34,7 +34,7 @@ Anfrageparameter
    * - ``start``
      - Startposition (0-basiert; integer, ``>=0``, Standardwert ``0``).
    * - ``offset``
-     - Senden Sie den ``offset`` der Antwort auf die vorherige Seite zurück, wenn Sie eine Seite anfordern, deren ``start`` bei ``rank.fusion.window_size`` (Standardwert ``200``) oder dahinter liegt (integer, ``>=0``, Standardwert ``0``). Bei Rank Fusion sind die ersten Seiten fusionierte Ergebnisse und die späteren Seiten Schlüsselwort-Ergebnisse. ``offset`` gibt an, wie viele der obersten fusionierten Ergebnisse nicht im Fenster der Schlüsselwort-Ergebnisse liegen; er verschiebt ``start`` entsprechend zurück, sodass die späteren Seiten ohne Lücke und ohne Wiederholung an die fusionierten anschließen. Ohne Angabe gilt ``0``.
+     - Senden Sie den ``offset`` der Antwort auf die vorherige Seite zurück, wenn Sie eine Seite anfordern, deren ``start`` bei ``rank.fusion.window_size`` (Standardwert ``200``) oder dahinter liegt (integer, ``>=0``, Standardwert ``0``). Führt |Fess| die Rank Fusion durch (``rank.fusion.mode=legacy`` oder eine Suche, die die Suchmaschine nicht fusionieren kann), sind die ersten Seiten fusionierte Ergebnisse und die späteren Seiten Schlüsselwort-Ergebnisse. ``offset`` gibt an, wie viele der obersten fusionierten Ergebnisse nicht im Fenster der Schlüsselwort-Ergebnisse liegen; er verschiebt ``start`` entsprechend zurück, sodass die späteren Seiten ohne Lücke und ohne Wiederholung an die fusionierten anschließen. Führt die Suchmaschine die Fusion durch, ist jede Seite fusioniert und ``offset`` ist ``0``. Ohne Angabe gilt ``0``.
    * - ``num``
      - Seitengröße (integer, ``>=1``, Standardwert ``10``). ``<= 0`` ergibt ``invalid_request``. Werte über dem konfigurierten Maximum werden stillschweigend begrenzt. Ob eine Begrenzung stattfand, lässt sich durch Vergleich von ``num`` in der Anfrage und ``page_size`` in der Antwort feststellen.
    * - ``sort``
@@ -151,7 +151,7 @@ Die einzelnen Felder haben folgende Bedeutung:
    * - ``page_count``
      - Gesamtanzahl der Seiten.
    * - ``offset``
-     - Wert des Anfrageparameters ``offset``, der bei der Anforderung einer späteren Seite mitzusenden ist (integer, ``>=0``); siehe ``offset`` in den Anfrageparametern. ``0``, wenn die Ergebnisse nicht fusioniert sind.
+     - Wert des Anfrageparameters ``offset``, der bei der Anforderung einer späteren Seite mitzusenden ist (integer, ``>=0``); siehe ``offset`` in den Anfrageparametern. ``0``, wenn |Fess| die Ergebnisse nicht selbst fusioniert.
    * - ``highlight_params``
      - Abfrageparameter-Zeichenkette für die Hervorhebung.
    * - ``next_page``

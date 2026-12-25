@@ -7,7 +7,7 @@
 
 **混合搜索**\ 在 |Fess| 中结合了传统的关键词搜索（BM25）与\ **语义（向量）搜索**，并通过 **Rank Fusion** 将两组结果合并，以生成更准确、更相关的排名。Rank Fusion 会将多个搜索器的结果整合为单一的优化排名。
 
-在 |Fess| 15.8 中，语义搜索（内容分块 + 向量搜索）作为核心功能提供。当 ``rank.fusion.mode`` 不为 ``keyword`` （默认值）时，语义搜索器会自动注册到 Rank Fusion 中（请参阅 :ref:`rank-fusion-mode` ）。有关如何配置，请参阅 :doc:`search-semantic`。
+自 |Fess| 15.8 起，语义搜索（内容分块 + 向量搜索）作为核心功能提供。在 15.11 中，当 ``rank.fusion.mode`` 不为 ``keyword`` （默认值）时，语义搜索器会自动注册到 Rank Fusion 中（请参阅 :ref:`rank-fusion-mode` ）。有关如何配置，请参阅 :doc:`search-semantic`。
 
 |Fess| 的 Rank Fusion 功能可以整合多个搜索结果，
 提供更精确的搜索结果。
@@ -64,7 +64,7 @@ RRF 通过对每个搜索结果中文档排名的倒数求和来计算分数。
    * - 值
      - 行为
    * - ``keyword``
-     - 默认值。仅关键词搜索。只运行主搜索器（ ``default`` ），因此语义搜索器和插件添加的搜索器都不参与。
+     - 默认值。语义搜索器不参与，因此在只有 |Fess| 自带搜索器时即为仅关键词搜索。插件添加的搜索器仍由 |Fess| 进行融合。
    * - ``hybrid``
      - 混合搜索的推荐值。搜索引擎将各搜索器融合为一个请求（请参阅 :ref:`rank-fusion-engine` ）。无法融合的搜索由 |Fess| 融合。
    * - ``legacy``
@@ -236,12 +236,13 @@ JVM 系统属性
   届时仍未构建好查询的搜索器，或构建查询失败的搜索器，会从该次搜索中排除，搜索结果会被标记为部分结果（超时的情况下也会被标记为超时）。
 - ``rank.fusion.window_size`` 仅在由 |Fess| 执行融合时使用。由搜索引擎执行融合时，
   ``rank.fusion.threads`` 的线程池用于构建主搜索器以外的搜索器的查询。
-- 由搜索引擎融合的搜索最多只能翻页到 ``rank.fusion.pagination_depth`` 条结果（ ``fusion`` 模式下最多 1023 条），因为搜索引擎只融合每个搜索器在每个分片上排名前 ``rank.fusion.pagination_depth`` 的结果。总页数、是否有下一页以及页码都止于此，请求起始位置（``start``\ ）大于等于 ``rank.fusion.pagination_depth`` 的页面时，会返回与其他搜索请求超过 ``index.max_result_window`` 的页面时相同的错误（在 v2 搜索 API
+- 由搜索引擎融合的搜索最多只能翻页到 ``rank.fusion.pagination_depth`` 条结果（ ``fusion`` 模式下最多 1023 条），因为搜索引擎只融合每个搜索器在每个分片上排名前 ``rank.fusion.pagination_depth`` 的结果。总页数、是否有下一页以及页码都止于此，请求起始位置（``start``\ ）大于等于该上限的页面时，会返回与其他搜索请求超过 ``index.max_result_window`` 的页面时相同的错误（在 v2 搜索 API
   中为 HTTP 400 的 ``invalid_request``\ ）。即使在此范围内，从最后一条融合结果之后开始的页面（例如过时的链接）也会返回空页面。不由搜索引擎融合的搜索仍与以前一样，可以翻页到
   ``index.max_result_window``\ 。
 - 在 ``hybrid`` 模式下，总命中数量低于 ``rank.fusion.pagination_depth`` 时是精确的。达到或超过该值时，搜索引擎统计的命中数量可能少于实际匹配的数量，因此会作为下限报告（搜索 API 的 ``record_count_relation`` 为
   ``GREATER_THAN_OR_EQUAL_TO``\ ）。
 - 增大 ``rank.fusion.pagination_depth`` 可以翻到更深的页面，但每次融合搜索都会按搜索器和分片收集这么多条结果，因此不仅是深层页面，所有搜索都会变慢。
+  在 ``fusion`` 模式下上限仍为 1023，因此大于 1023 的值没有效果。
 - 语义搜索器 knn 查询的 ``k``\ （每个分片的近邻数量）为 ``content_chunker.search.knn.k``\ 。
   向量搜索即使在相似度较低时也会返回近邻，因此在未设置
   ``content_chunker.search.min_score`` 的情况下，总命中数量会包含这些向量搜索的命中，在小规模索引中可能涵盖用户可见的大部分文档。若要缩小范围，请设置 ``content_chunker.search.min_score``\ （请参阅
@@ -269,6 +270,9 @@ OpenSearch 3.10 或更高版本。上述组合方式、归一化和权重设置�
   结果折叠之前对其范围进行排序。
 - 当集群拒绝请求时（例如 OpenSearch 版本低于 3.10、并非所有节点的版本都足够新，或 fusion 被关闭），
   |Fess| 会输出 WARN 日志，并自行融合该次搜索。下一次搜索会再次请求搜索引擎执行融合。
+  搜索引擎会为每一条参与排名的结果在请求中添加一个子句。当查询因此超过子句数上限时，
+  |Fess| 也会自行融合该次搜索，并输出 WARN 日志。调小 ``rank.fusion.pagination_depth`` ，
+  可以为查询本身的子句留出余地。
 
 与混合搜索的集成
 ================
@@ -393,6 +397,10 @@ Rank Fusion 在结合关键词搜索与语义搜索的混合搜索中尤为有�
 性能注意事项
 ============
 
+以下关于内存使用和处理时间的说明针对由 |Fess| 执行的融合（``rank.fusion.mode=legacy``\ ，或搜索引擎无法融合的搜索）。
+由搜索引擎执行融合时，
+|Fess| 只发送一个搜索请求，并且不使用 ``rank.fusion.window_size``\ （请参阅 :ref:`rank-fusion-engine`\ ）。
+
 内存使用
 --------
 
@@ -490,6 +498,7 @@ Rank Fusion 在结合关键词搜索与语义搜索的混合搜索中尤为有�
    请注意，每页可请求的最大结果数量也会随之下降。设置后需要重启。
 
 3. 由搜索引擎执行融合时，减小 ``rank.fusion.pagination_depth``\ 。请注意，融合结果可以翻页的深度也会随之变浅。设置后需要重启。
+   在 ``fusion`` 模式下，只有小于 1023 的值才有效果。
 
 内存不足
 --------
@@ -498,7 +507,7 @@ Rank Fusion 在结合关键词搜索与语义搜索的混合搜索中尤为有�
 
 **解决方法**：
 
-1. 按照“搜索缓慢”中的相同步骤减小 ``rank.fusion.window_size``
+1. 由 |Fess| 执行融合时，按照“搜索缓慢”中的相同步骤减小 ``rank.fusion.window_size``
 2. 增加 JVM 堆大小
 
 参考信息
