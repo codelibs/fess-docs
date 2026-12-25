@@ -135,11 +135,12 @@ In the directory where you placed the Compose files in :doc:`guide-02`, download
 
     $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-openai.yaml
 
-Put the API key in a shell environment variable and start with the three files specified.
+Put the API key in a shell environment variable and start with the three files specified. OpenAI shut down ``gpt-5-mini``, the default model of the v15.10.0 file, on 2026-12-11, so set ``OPENAI_MODEL`` as well.
 
 ::
 
     $ export OPENAI_API_KEY="sk-..."
+    $ export OPENAI_MODEL="gpt-5.4-mini"
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml`` adds the following environment variables to ``fess01``.
@@ -159,7 +160,7 @@ If ``fess01`` is already running, this command recreates ``fess01``, and any set
 Specify the same three files for subsequent commands such as ``ps``, ``logs`` and ``down`` as well.
 
 For Gemini, download ``compose-gemini.yaml``, set ``GEMINI_API_KEY``, and specify it as the third file in the same way.
-This file sets the model from ``GEMINI_MODEL`` (``gemini-2.5-flash`` if unset), so ``gemini-2.5-flash`` is used instead of the plugin's default model.
+This file sets the model from ``GEMINI_MODEL`` (``gemini-2.5-flash`` if unset), so ``gemini-2.5-flash`` is used instead of the plugin's default model. Google retired ``gemini-2.5-flash`` on 2026-12-01, so set ``GEMINI_MODEL=gemini-3.5-flash-lite``.
 
 .. note::
 
@@ -221,7 +222,7 @@ Configuring Without Docker (ZIP, RPM and DEB)
 
        rag.chat.enabled=true
        rag.llm.openai.api.key=sk-...
-       rag.llm.openai.model=gpt-5-mini
+       rag.llm.openai.model=gpt-5.4-mini
 
 3. Restart Fess. Both the plugin and the changes to ``fess_config.properties`` are loaded on restart
 4. Open [System] > [General], select ``openai`` for "LLM Provider" in the "AI Search" section, and click [Update]

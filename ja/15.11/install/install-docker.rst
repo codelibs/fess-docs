@@ -249,7 +249,7 @@ OpenAI を使う例::
 .. note::
 
    使用するモデルは、``GEMINI_MODEL`` および ``OPENAI_MODEL`` 環境変数で変更できます
-   （既定値はそれぞれ ``gemini-2.5-flash`` と ``gpt-5-mini`` です）。
+   （既定値はそれぞれ ``gemini-3.5-flash-lite`` と ``gpt-6-luna`` です）。
 
 Ollama を使う例::
 

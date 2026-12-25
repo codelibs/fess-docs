@@ -463,6 +463,7 @@ OpenAI용 오버레이 ``compose-openai.yaml`` 이 포함되어 있습니다. �
 ::
 
     export OPENAI_API_KEY="sk-..."
+    export OPENAI_MODEL="gpt-5.4-mini"
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 API 키를 환경 변수로 전달하도록 고쳐 쓴 ``compose-openai.yaml`` (동등 구성을 직접 작성할 때의 참고):
@@ -473,7 +474,7 @@ API 키를 환경 변수로 전달하도록 고쳐 쓴 ``compose-openai.yaml`` (
       fess01:
         environment:
           - "FESS_PLUGINS=fess-llm-openai:15.10.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5.4-mini} -Dfess.system.rag.llm.name=openai"
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
 
 요점:

@@ -461,7 +461,7 @@ incluye un overlay Gemini (``compose-gemini.yaml``). Pasos mínimos:
       fess01:
         environment:
           - "FESS_PLUGINS=fess-llm-gemini:15.11.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.gemini.model=${GEMINI_MODEL:-gemini-3.1-flash-lite-preview} -Dfess.system.rag.llm.name=gemini"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.gemini.model=${GEMINI_MODEL:-gemini-3.5-flash-lite} -Dfess.system.rag.llm.name=gemini"
           - "FESS_CONFIG_RAG_LLM_GEMINI_API_KEY=${GEMINI_API_KEY:-}"
 
 Notas:

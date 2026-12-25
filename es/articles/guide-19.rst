@@ -135,11 +135,12 @@ En el directorio donde colocó los archivos Compose en :doc:`guide-02`, descargu
 
     $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-openai.yaml
 
-Guarde la clave de API en una variable de entorno del shell e inicie indicando los tres archivos.
+Guarde la clave de API en una variable de entorno del shell e inicie indicando los tres archivos. OpenAI retiró el 2026-12-11 ``gpt-5-mini``, el modelo predeterminado del archivo de v15.10.0, por lo que también debe establecer ``OPENAI_MODEL``.
 
 ::
 
     $ export OPENAI_API_KEY="sk-..."
+    $ export OPENAI_MODEL="gpt-5.4-mini"
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml`` añade las siguientes variables de entorno a ``fess01``.
@@ -159,7 +160,7 @@ Si ``fess01`` ya está en ejecución, este comando vuelve a crear ``fess01`` y l
 Indique también los mismos tres archivos en los comandos posteriores, como ``ps``, ``logs`` y ``down``.
 
 Para Gemini, descargue ``compose-gemini.yaml``, defina ``GEMINI_API_KEY`` e indíquelo de la misma forma como tercer archivo.
-Este archivo establece el modelo a partir de ``GEMINI_MODEL`` (``gemini-2.5-flash`` si no está definida), por lo que se usa ``gemini-2.5-flash`` en lugar del modelo predeterminado del plugin.
+Este archivo establece el modelo a partir de ``GEMINI_MODEL`` (``gemini-2.5-flash`` si no está definida), por lo que se usa ``gemini-2.5-flash`` en lugar del modelo predeterminado del plugin. Google retiró ``gemini-2.5-flash`` el 2026-12-01, por lo que debe establecer ``GEMINI_MODEL=gemini-3.5-flash-lite``.
 
 .. note::
 
@@ -221,7 +222,7 @@ Configurar sin Docker (ZIP, RPM y DEB)
 
        rag.chat.enabled=true
        rag.llm.openai.api.key=sk-...
-       rag.llm.openai.model=gpt-5-mini
+       rag.llm.openai.model=gpt-5.4-mini
 
 3. Reinicie Fess. Tanto el plugin como los cambios en ``fess_config.properties`` se cargan al reiniciar
 4. Abra [Sistema] > [General], seleccione ``openai`` en "Proveedor de LLM" de la sección "Búsqueda IA" y haga clic en [Actualizar]

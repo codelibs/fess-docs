@@ -417,6 +417,7 @@ overlay 文件 ``compose-gemini.yaml``\ 。最小步骤：
 ::
 
     export GEMINI_API_KEY="AIzaSy..."
+    export GEMINI_MODEL="gemini-3.5-flash-lite"
     docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-gemini.yaml up -d
 
 改写为通过环境变量传递 API 密钥的 ``compose-gemini.yaml`` （自行编写等价配置时的参考）：
@@ -427,7 +428,7 @@ overlay 文件 ``compose-gemini.yaml``\ 。最小步骤：
       fess01:
         environment:
           - "FESS_PLUGINS=fess-llm-gemini:15.10.0"
-          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.gemini.model=${GEMINI_MODEL:-gemini-3.1-flash-lite-preview} -Dfess.system.rag.llm.name=gemini"
+          - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.gemini.model=${GEMINI_MODEL:-gemini-3.5-flash-lite} -Dfess.system.rag.llm.name=gemini"
           - "FESS_CONFIG_RAG_LLM_GEMINI_API_KEY=${GEMINI_API_KEY:-}"
 
 要点：

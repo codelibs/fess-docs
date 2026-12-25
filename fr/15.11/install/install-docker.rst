@@ -261,7 +261,7 @@ Exemple d'utilisation d'OpenAI :
 .. note::
 
    Le modèle utilisé peut être modifié via les variables d'environnement ``GEMINI_MODEL`` et ``OPENAI_MODEL``
-   (les valeurs par défaut sont respectivement ``gemini-2.5-flash`` et ``gpt-5-mini``).
+   (les valeurs par défaut sont respectivement ``gemini-3.5-flash-lite`` et ``gpt-6-luna``).
 
 Exemple d'utilisation d'Ollama :
 

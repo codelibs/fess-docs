@@ -250,6 +250,7 @@ OpenAI を使う例::
 
    使用するモデルは、``GEMINI_MODEL`` および ``OPENAI_MODEL`` 環境変数で変更できます
    （既定値はそれぞれ ``gemini-2.5-flash`` と ``gpt-5-mini`` です）。
+   OpenAI は ``gpt-5-mini`` を 2026-12-11 に停止し、Google は ``gemini-2.5-flash`` を 2026-12-01 に廃止したため、``GEMINI_MODEL=gemini-3.5-flash-lite`` と ``OPENAI_MODEL=gpt-5.4-mini`` を指定してください。
 
 Ollama を使う例::
 
