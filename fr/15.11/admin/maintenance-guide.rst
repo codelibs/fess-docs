@@ -109,9 +109,9 @@ Les copies de la reconstruction s'exécutent dans OpenSearch et peuvent continue
 
    - Le journal indique ``Failed to recreate index``, ou ne contient aucun message ``Keeping backup:`` pour cette sauvegarde (comme après une reconstruction interrompue), et l'index a été créé avant la sauvegarde. Il s'agit de l'index d'origine, qui n'a pas été supprimé.
    - Le journal indique ``Document count mismatch`` et l'index apparaît dans la liste. Les documents sont restaurés.
-   - Le journal ne contient aucun message ``Keeping backup:`` pour cette sauvegarde, l'index a été créé après elle et il contient vos propres données, comme vos paramètres et vos utilisateurs, et pas seulement les données par défaut. Il est restauré. Ne vous fiez pas au seul nombre de documents : les données par défaut peuvent en compter autant (pour ``fess_user.user``, il s'agit du seul utilisateur ``admin``).
+   - Le journal ne contient aucun message ``Keeping backup:`` pour cette sauvegarde, l'index a été créé après elle, il contient au moins autant de documents qu'elle et il contient vos propres données antérieures à la reconstruction, comme vos paramètres et vos utilisateurs, et pas seulement les données par défaut. Il est restauré. Les données par défaut peuvent compter autant de documents que la sauvegarde (pour ``fess_user.user``, il s'agit du seul utilisateur ``admin``) : le nombre seul ne le montre donc pas.
 
-   Si aucun de ces cas ne s'applique, passez à l'étape 3.
+   Si aucun de ces cas ne s'applique, ou si vous avez un doute, passez à l'étape 3.
 
 3. Si l'index n'apparaît pas dans la liste, redémarrez Fess. L'index est créé au démarrage avec les bons mappings et les données par défaut. Si l'index existe, vérifiez ses mappings.
 
@@ -119,13 +119,13 @@ Les copies de la reconstruction s'exécutent dans OpenSearch et peuvent continue
 
        curl "http://localhost:9200/fess_user.user/_mapping?pretty"
 
-   Si les mappings sont vides, ou si un champ de type ``keyword`` dans la sauvegarde est de type ``text``, arrêtez Fess, supprimez cet index, puis redémarrez Fess.
+   Si les mappings sont vides, ou si un champ de type ``keyword`` dans la sauvegarde est de type ``text``, arrêtez Fess, supprimez cet index, puis redémarrez Fess. Sa suppression fait perdre ce qui y a été écrit depuis la reconstruction ; si vous en avez besoin, copiez-le d'abord dans un index portant un autre nom. Si les mappings sont corrects, conservez l'index même s'il lui manque des documents : l'étape 4 les ajoute.
 
    N'exécutez pas l'étape 4 tant que l'index n'existe pas. Les mappings seraient générés automatiquement et Fess ne fonctionnerait pas correctement.
 
-4. Recopiez les documents depuis la sauvegarde, et vérifiez que ``failures`` est vide dans la réponse.
+4. Recopiez les documents depuis la sauvegarde, et vérifiez que ``failures`` est vide dans la réponse. Utilisez la première requête ci-dessous pour un index qui ne contient que les données par défaut, comme un index que Fess a recréé au démarrage : il n'est pas restauré. Utilisez la seconde pour un index qui contient vos propres données mais moins de documents que la sauvegarde, ou si vous avez un doute : des documents peuvent manquer.
 
-   Les documents ayant le même ID sont remplacés par ceux de la sauvegarde, et les documents supprimés après la reconstruction réapparaissent. Les données par défaut absentes de la sauvegarde, par exemple un utilisateur ``admin`` que vous aviez supprimé, restent après la copie. Ajustez-les si nécessaire. Si l'index a été modifié depuis la création de la sauvegarde, enregistrez-le d'abord, par exemple en le copiant dans un index portant un autre nom, ou utilisez la seconde requête ci-dessous, qui n'ajoute que les documents manquants.
+   La première requête remplace les documents ayant le même ID par ceux de la sauvegarde, et les documents supprimés après la reconstruction réapparaissent. Les données par défaut absentes de la sauvegarde, par exemple un utilisateur ``admin`` que vous aviez supprimé, restent après la copie. Ajustez-les si nécessaire. Si l'index a été modifié depuis la création de la sauvegarde, enregistrez-le d'abord, par exemple en le copiant dans un index portant un autre nom, ou utilisez la seconde requête.
 
    .. code-block:: bash
 
@@ -133,7 +133,7 @@ Les copies de la reconstruction s'exécutent dans OpenSearch et peuvent continue
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   Pour n'ajouter que les documents manquants, utilisez plutôt la requête suivante. Les documents déjà présents dans l'index, y compris un utilisateur ``admin`` par défaut, restent tels quels. Les documents supprimés réapparaissent dans ce cas aussi.
+   La seconde requête n'ajoute que les documents manquants. Les documents déjà présents dans l'index restent tels quels, y compris les données par défaut que Fess charge au démarrage : l'utilisateur ``admin``, les rôles ``admin`` et ``guest`` et les tâches planifiées par défaut. Vos modifications sur ceux-ci ne figurent alors que dans la sauvegarde : comparez-les avant de la supprimer. Les documents supprimés réapparaissent dans ce cas aussi.
 
    .. code-block:: bash
 
@@ -141,7 +141,7 @@ Les copies de la reconstruction s'exécutent dans OpenSearch et peuvent continue
          -H "Content-Type: application/json" \
          -d '{"conflicts":"proceed","source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user","op_type":"create"}}'
 
-5. Vérifiez le nombre de documents, la connexion et vos paramètres, puis supprimez la sauvegarde.
+5. Vérifiez le nombre de documents, la connexion et vos paramètres, puis supprimez la sauvegarde. Conservez-la si l'index contient moins de documents qu'elle et que vous ne les avez pas supprimés vous-même.
 
    .. code-block:: bash
 

@@ -109,9 +109,9 @@ Die Kopiervorgänge der Neuerstellung laufen in OpenSearch und können weiterlau
 
    - Die Meldung lautet ``Failed to recreate index``, oder das Protokoll enthält für diese Sicherung keine Meldung mit ``Keeping backup:`` (etwa nach einer unterbrochenen Neuerstellung), und der Index wurde vor der Sicherung erstellt. Es ist der ursprüngliche Index, der nicht gelöscht wurde.
    - Die Meldung lautet ``Document count mismatch``, und der Index steht in der Liste. Die Dokumente sind wiederhergestellt.
-   - Das Protokoll enthält für diese Sicherung keine Meldung mit ``Keeping backup:``, der Index wurde nach der Sicherung erstellt, und er enthält Ihre eigenen Daten, etwa Ihre Einstellungen und Benutzer, nicht nur die Standarddaten. Er ist wiederhergestellt. Beurteilen Sie das nicht allein anhand der Dokumentanzahl: Die Standarddaten können dieselbe Anzahl haben (bei ``fess_user.user`` ist es nur der Benutzer ``admin``).
+   - Das Protokoll enthält für diese Sicherung keine Meldung mit ``Keeping backup:``, der Index wurde nach der Sicherung erstellt, er hat mindestens so viele Dokumente wie die Sicherung, und er enthält Ihre eigenen Daten aus der Zeit vor der Neuerstellung, etwa Ihre Einstellungen und Benutzer, nicht nur die Standarddaten. Er ist wiederhergestellt. Die Standarddaten können dieselbe Anzahl haben wie die Sicherung (bei ``fess_user.user`` ist es nur der Benutzer ``admin``), die Anzahl allein zeigt das also nicht.
 
-   Trifft keiner der Fälle zu, fahren Sie mit Schritt 3 fort.
+   Trifft keiner der Fälle zu oder sind Sie nicht sicher, fahren Sie mit Schritt 3 fort.
 
 3. Fehlt der Index in der Liste, starten Sie Fess neu. Beim Start wird der Index mit den richtigen Mappings und den Standarddaten angelegt. Ist der Index vorhanden, prüfen Sie seine Mappings.
 
@@ -119,13 +119,13 @@ Die Kopiervorgänge der Neuerstellung laufen in OpenSearch und können weiterlau
 
        curl "http://localhost:9200/fess_user.user/_mapping?pretty"
 
-   Sind die Mappings leer oder ist ein Feld, das in der Sicherung ``keyword`` ist, als ``text`` angelegt, stoppen Sie Fess, löschen Sie diesen Index und starten Sie Fess erneut.
+   Sind die Mappings leer oder ist ein Feld, das in der Sicherung ``keyword`` ist, als ``text`` angelegt, stoppen Sie Fess, löschen Sie diesen Index und starten Sie Fess erneut. Beim Löschen geht verloren, was seit der Neuerstellung in den Index geschrieben wurde; kopieren Sie ihn daher vorher in einen Index mit anderem Namen, falls Sie das benötigen. Sind die Mappings richtig, behalten Sie den Index, auch wenn Dokumente fehlen: Schritt 4 fügt sie hinzu.
 
    Führen Sie Schritt 4 nicht aus, solange der Index nicht vorhanden ist. Die Mappings würden automatisch erzeugt, und Fess würde nicht korrekt funktionieren.
 
-4. Kopieren Sie die Dokumente aus der Sicherung zurück und prüfen Sie, dass ``failures`` in der Antwort leer ist.
+4. Kopieren Sie die Dokumente aus der Sicherung zurück und prüfen Sie, dass ``failures`` in der Antwort leer ist. Verwenden Sie die erste Anfrage unten für einen Index, der nur die Standarddaten enthält, etwa weil Fess ihn beim Start neu angelegt hat: Er ist nicht wiederhergestellt. Verwenden Sie die zweite Anfrage für einen Index, der Ihre eigenen Daten, aber weniger Dokumente als die Sicherung enthält, oder wenn Sie nicht sicher sind: Dann können Dokumente fehlen.
 
-   Dokumente mit derselben ID werden durch die der Sicherung überschrieben, und nach der Neuerstellung gelöschte Dokumente sind wieder vorhanden. Standarddaten, die nicht in der Sicherung enthalten sind, etwa ein von Ihnen gelöschter Benutzer ``admin``, bleiben nach dem Kopieren erhalten. Passen Sie dies bei Bedarf an. Wurde der Index seit dem Erstellen der Sicherung geändert, sichern Sie ihn zuerst, etwa durch Kopieren in einen Index mit anderem Namen, oder verwenden Sie die zweite Anfrage unten, die nur die fehlenden Dokumente hinzufügt.
+   Die erste Anfrage überschreibt Dokumente mit derselben ID mit denen der Sicherung, und nach der Neuerstellung gelöschte Dokumente sind wieder vorhanden. Standarddaten, die nicht in der Sicherung enthalten sind, etwa ein von Ihnen gelöschter Benutzer ``admin``, bleiben nach dem Kopieren erhalten. Passen Sie dies bei Bedarf an. Wurde der Index seit dem Erstellen der Sicherung geändert, sichern Sie ihn zuerst, etwa durch Kopieren in einen Index mit anderem Namen, oder verwenden Sie die zweite Anfrage.
 
    .. code-block:: bash
 
@@ -133,7 +133,7 @@ Die Kopiervorgänge der Neuerstellung laufen in OpenSearch und können weiterlau
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   Um nur die fehlenden Dokumente hinzuzufügen, verwenden Sie stattdessen die folgende Anfrage. Bereits vorhandene Dokumente, auch ein Standardbenutzer ``admin``, bleiben dann unverändert. Gelöschte Dokumente sind auch hierbei wieder vorhanden.
+   Die zweite Anfrage fügt nur die fehlenden Dokumente hinzu. Bereits vorhandene Dokumente bleiben unverändert, auch die Standarddaten, die Fess beim Start lädt: der Benutzer ``admin``, die Rollen ``admin`` und ``guest`` und die Standard-Jobs des Schedulers. Ihre Änderungen daran stehen dann nur in der Sicherung; vergleichen Sie sie, bevor Sie die Sicherung löschen. Gelöschte Dokumente sind auch hierbei wieder vorhanden.
 
    .. code-block:: bash
 
@@ -141,7 +141,7 @@ Die Kopiervorgänge der Neuerstellung laufen in OpenSearch und können weiterlau
          -H "Content-Type: application/json" \
          -d '{"conflicts":"proceed","source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user","op_type":"create"}}'
 
-5. Prüfen Sie die Anzahl der Dokumente, die Anmeldung und Ihre Einstellungen und löschen Sie anschließend die Sicherung.
+5. Prüfen Sie die Anzahl der Dokumente, die Anmeldung und Ihre Einstellungen und löschen Sie anschließend die Sicherung. Behalten Sie sie, wenn der Index weniger Dokumente als die Sicherung hat und Sie diese nicht selbst gelöscht haben.
 
    .. code-block:: bash
 

@@ -109,9 +109,9 @@ Las copias de la reconstrucción se ejecutan en OpenSearch y pueden continuar de
 
    - El registro indica ``Failed to recreate index``, o no contiene ningún mensaje ``Keeping backup:`` para esta copia de seguridad (como tras una reconstrucción interrumpida), y el índice se creó antes que la copia de seguridad. Es el índice original, que no llegó a eliminarse.
    - El registro indica ``Document count mismatch`` y el índice aparece en la lista. Los documentos ya están restaurados.
-   - El registro no contiene ningún mensaje ``Keeping backup:`` para esta copia de seguridad, el índice se creó después que ella y contiene sus propios datos, como su configuración y sus usuarios, y no solo los datos predeterminados. Ya está restaurado. No lo juzgue solo por el número de documentos: los datos predeterminados pueden tener el mismo número (en ``fess_user.user`` son únicamente el usuario ``admin``).
+   - El registro no contiene ningún mensaje ``Keeping backup:`` para esta copia de seguridad, el índice se creó después que ella, tiene al menos tantos documentos como ella y contiene sus propios datos anteriores a la reconstrucción, como su configuración y sus usuarios, y no solo los datos predeterminados. Ya está restaurado. Los datos predeterminados pueden sumar el mismo número que la copia de seguridad (en ``fess_user.user`` son únicamente el usuario ``admin``), así que el número por sí solo no lo demuestra.
 
-   Si no se cumple ninguno, vaya al paso 3.
+   Si no se cumple ninguno, o si no está seguro, vaya al paso 3.
 
 3. Si el índice no aparece en la lista, reinicie Fess. El índice se crea al arrancar con los mapeos correctos y los datos predeterminados. Si el índice existe, compruebe sus mapeos.
 
@@ -119,13 +119,13 @@ Las copias de la reconstrucción se ejecutan en OpenSearch y pueden continuar de
 
        curl "http://localhost:9200/fess_user.user/_mapping?pretty"
 
-   Si los mapeos están vacíos, o un campo que es ``keyword`` en la copia de seguridad aparece como ``text``, detenga Fess, elimine ese índice y vuelva a arrancar Fess.
+   Si los mapeos están vacíos, o un campo que es ``keyword`` en la copia de seguridad aparece como ``text``, detenga Fess, elimine ese índice y vuelva a arrancar Fess. Al eliminarlo se pierde lo que se haya escrito en él desde la reconstrucción, así que, si lo necesita, cópielo antes en un índice con otro nombre. Si los mapeos son correctos, conserve el índice aunque le falten documentos: el paso 4 los añade.
 
    No ejecute el paso 4 mientras el índice no exista. Los mapeos se generarían automáticamente y Fess no funcionaría correctamente.
 
-4. Copie los documentos desde la copia de seguridad y compruebe que ``failures`` esté vacío en la respuesta.
+4. Copie los documentos desde la copia de seguridad y compruebe que ``failures`` esté vacío en la respuesta. Use la primera solicitud de abajo para un índice que solo tiene los datos predeterminados, como uno que Fess volvió a crear al arrancar: no está restaurado. Use la segunda para un índice que tiene sus propios datos pero menos documentos que la copia de seguridad, o si no está seguro: pueden faltar documentos.
 
-   Los documentos con el mismo ID se sobrescriben con los de la copia de seguridad, y los documentos eliminados después de la reconstrucción vuelven a aparecer. Los datos predeterminados que no están en la copia de seguridad, como un usuario ``admin`` que usted hubiera eliminado, permanecen después de la copia. Ajústelos si es necesario. Si el índice se ha modificado desde que se creó la copia de seguridad, guárdelo primero, por ejemplo copiándolo en un índice con otro nombre, o use la segunda solicitud de abajo, que solo añade los documentos que faltan.
+   La primera solicitud sobrescribe los documentos con el mismo ID con los de la copia de seguridad, y los documentos eliminados después de la reconstrucción vuelven a aparecer. Los datos predeterminados que no están en la copia de seguridad, como un usuario ``admin`` que usted hubiera eliminado, permanecen después de la copia. Ajústelos si es necesario. Si el índice se ha modificado desde que se creó la copia de seguridad, guárdelo primero, por ejemplo copiándolo en un índice con otro nombre, o use la segunda solicitud.
 
    .. code-block:: bash
 
@@ -133,7 +133,7 @@ Las copias de la reconstrucción se ejecutan en OpenSearch y pueden continuar de
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   Para añadir solo los documentos que faltan, use en su lugar la siguiente solicitud. Los documentos que ya están en el índice, incluido un usuario ``admin`` predeterminado, se quedan como están. Los documentos eliminados también vuelven a aparecer en este caso.
+   La segunda solicitud solo añade los documentos que faltan. Los documentos que ya están en el índice se quedan como están, incluidos los datos predeterminados que Fess carga al arrancar: el usuario ``admin``, los roles ``admin`` y ``guest`` y las tareas programadas predeterminadas. Sus cambios en ellos quedan solo en la copia de seguridad, así que compárelos antes de eliminarla. Los documentos eliminados también vuelven a aparecer en este caso.
 
    .. code-block:: bash
 
@@ -141,7 +141,7 @@ Las copias de la reconstrucción se ejecutan en OpenSearch y pueden continuar de
          -H "Content-Type: application/json" \
          -d '{"conflicts":"proceed","source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user","op_type":"create"}}'
 
-5. Compruebe el número de documentos, el inicio de sesión y su configuración, y después elimine la copia de seguridad.
+5. Compruebe el número de documentos, el inicio de sesión y su configuración, y después elimine la copia de seguridad. Consérvela si el índice tiene menos documentos que ella y no los ha eliminado usted.
 
    .. code-block:: bash
 

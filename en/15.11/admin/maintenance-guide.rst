@@ -103,9 +103,9 @@ The rebuild copies documents with tasks that run in OpenSearch, and such a task 
 
    - The log says ``Failed to recreate index``, or has no ``Keeping backup:`` message for this backup (as after an interrupted rebuild), and the index was created before the backup. It is the original index, which was never deleted.
    - The log says ``Document count mismatch``, and the index is listed. The documents have been restored.
-   - The log has no ``Keeping backup:`` message for this backup, the index was created after the backup, and your own data, such as your settings and users, is in it, not just the default data. It has been restored. Do not judge this by the document count alone: the default data can have the same count (for ``fess_user.user`` it is the ``admin`` user only).
+   - The log has no ``Keeping backup:`` message for this backup, the index was created after the backup, it has at least as many documents as the backup, and your own data from before the rebuild, such as your settings and users, is in it, not just the default data. It has been restored. The default data can have the same count as the backup (for ``fess_user.user`` it is the ``admin`` user only), so the count alone does not show this.
 
-   If none of them applies, go to step 3.
+   If none of them applies, or you are not sure, go to step 3.
 
 3. If the index is not listed, restart Fess. The index is created at startup with the correct mappings and the default data. If the index exists, check its mappings.
 
@@ -113,13 +113,13 @@ The rebuild copies documents with tasks that run in OpenSearch, and such a task 
 
        curl "http://localhost:9200/fess_user.user/_mapping?pretty"
 
-   If the mappings are empty, or a field that is ``keyword`` in the backup is ``text``, stop Fess, delete that index, and start Fess again.
+   If the mappings are empty, or a field that is ``keyword`` in the backup is ``text``, stop Fess, delete that index, and start Fess again. Deleting it loses what was written to it since the rebuild, so copy it into an index with another name first if you need that. If the mappings are correct, keep the index, even when documents are missing: step 4 adds them.
 
    Do not run step 4 while the index does not exist. Mappings would be generated automatically and Fess would not work correctly.
 
-4. Copy the documents back from the backup, and check that ``failures`` in the response is empty.
+4. Copy the documents back from the backup, and check that ``failures`` in the response is empty. Use the first request below for an index that holds only the default data, such as one that Fess created again at startup: it has not been restored. Use the second request for an index that has your own data but fewer documents than the backup, or if you are not sure: some documents may be missing.
 
-   Documents with the same ID are overwritten with those of the backup, and documents deleted after the rebuild come back. Default data that is not in the backup, such as an ``admin`` user you had deleted, remains after the copy. Adjust these if necessary. If the index has been changed since the backup was created, save it first, for example by copying it into an index with another name, or use the second request below, which adds only the missing documents.
+   The first request overwrites documents with the same ID with those of the backup, and documents deleted after the rebuild come back. Default data that is not in the backup, such as an ``admin`` user you had deleted, remains after the copy. Adjust these if necessary. If the index has been changed since the backup was created, save it first, for example by copying it into an index with another name, or use the second request.
 
    .. code-block:: bash
 
@@ -127,7 +127,7 @@ The rebuild copies documents with tasks that run in OpenSearch, and such a task 
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   To add only the documents that are missing, use the following request instead. Documents that are already in the index, including a default ``admin`` user, then stay as they are. Deleted documents still come back.
+   The second request adds only the documents that are missing. Documents that are already in the index stay as they are, including the default data that Fess loads at startup: the ``admin`` user, the ``admin`` and ``guest`` roles and the default scheduled jobs. Your changes to those remain only in the backup, so compare them before you delete it. Deleted documents still come back.
 
    .. code-block:: bash
 
@@ -135,7 +135,7 @@ The rebuild copies documents with tasks that run in OpenSearch, and such a task 
          -H "Content-Type: application/json" \
          -d '{"conflicts":"proceed","source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user","op_type":"create"}}'
 
-5. Check the document count, the login, and your settings, then delete the backup.
+5. Check the document count, the login, and your settings, then delete the backup. Keep it if the index has fewer documents than the backup and you did not delete them yourself.
 
    .. code-block:: bash
 
