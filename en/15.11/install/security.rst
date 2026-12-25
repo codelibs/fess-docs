@@ -21,7 +21,7 @@ The default administrator password (``admin`` / ``admin``) must be changed.
 
 **Procedure:**
 
-1. Log in to the admin screen: http://localhost:8080/admin
+1. Log in to the admin console: http://localhost:8080/admin
 2. Click "User" → "User"
 3. Select the ``admin`` user
 4. Set a strong password
@@ -190,7 +190,7 @@ IP address restriction::
 Access Control Configuration
 -----------------------------
 
-Consider restricting access to the admin screen to specific IP addresses.
+Consider restricting access to the admin console to specific IP addresses.
 
 Nginx access restriction example::
 
@@ -207,10 +207,10 @@ Roles and Access Control
 
 |Fess| provides two built-in roles:
 
-- ``admin``: Administrator role that can perform all operations, including the admin screen.
+- ``admin``: Administrator role that can perform all operations, including the admin console.
 - ``guest``: Role assigned to unauthenticated (anonymous) users.
 
-Any other roles can be freely created from the admin screen. In |Fess|, a role is a tag that has only a name and is used mainly for access control of search results (which documents a user can view). The exception is a role named ``admin-`` followed by the name of an admin screen, such as ``admin-user`` or ``admin-scheduler``: it allows a user to open that screen, and the ``-view`` form, such as ``admin-user-view``, allows read-only access.
+Any other roles can be freely created from the admin console. In |Fess|, a role is a tag that has only a name and is used mainly for access control of search results (which documents a user can view). The exception is a role named ``admin-`` followed by the name of an admin console, such as ``admin-user`` or ``admin-scheduler``: it allows a user to open that screen, and the ``-view`` form, such as ``admin-user-view``, allows read-only access.
 
 .. warning::
 
@@ -220,7 +220,7 @@ Following the principle of least privilege, grant the administrator role (``admi
 
 **Procedure:**
 
-1. Click "User" → "Role" in the admin screen
+1. Click "User" → "Role" in the admin console
 2. Create the necessary roles
 3. Assign roles to users in "User" → "User"
 
@@ -284,10 +284,10 @@ Each audit record is one line of tab-separated ``key:value`` fields (LTSV). A re
      - A login is rejected, on the login form, in the login API or by SSO. A login that an SSO authenticator rejects with an exception is recorded as well.
    * - ``ACCESS``
      - ``user``, ``path``, ``execute``, ``method``, ``id``
-     - A request reaches an admin screen or the admin REST API, before the action runs. For the admin REST API this is after the access token has been accepted.
+     - A request reaches an admin console or the admin REST API, before the action runs. For the admin REST API this is after the access token has been accepted.
    * - ``ACCESS_DENIED``
      - ``user``, ``path``
-     - A request to an admin screen is rejected because of the user's roles, or an admin REST API request is rejected by the access token check (the API answers HTTP 401).
+     - A request to an admin console is rejected because of the user's roles, or an admin REST API request is rejected by the access token check (the API answers HTTP 401).
    * - ``UPDATE_PASSWORD``
      - ``user``, ``target``
      - A password is changed: by a user through the login screen or ``/api/v2/auth/password``, or by an administrator who sets a new password for a user on the user admin screen or through the admin REST API.
@@ -339,7 +339,7 @@ Encrypted backup example::
     $ tar czf fess-backup.tar.gz /etc/fess
     $ gpg --symmetric --cipher-algo AES256 fess-backup.tar.gz
 
-The data directory of a running OpenSearch (``/var/lib/opensearch``) cannot be backed up consistently by copying files. Use the `OpenSearch snapshot feature <https://docs.opensearch.org/latest/tuning-your-cluster/availability-and-recovery/snapshots/index/>`__ for index data. The configuration data of |Fess| can be downloaded from the Backup page of the admin screen (see :doc:`../admin/backup-guide`).
+The data directory of a running OpenSearch (``/var/lib/opensearch``) cannot be backed up consistently by copying files. Use the `OpenSearch snapshot feature <https://docs.opensearch.org/latest/tuning-your-cluster/availability-and-recovery/snapshots/index/>`__ for index data. The configuration data of |Fess| can be downloaded from the Backup page of the admin console (see :doc:`../admin/backup-guide`).
 
 Security Best Practices
 ========================

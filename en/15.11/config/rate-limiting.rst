@@ -65,7 +65,7 @@ You can configure request intervals to prevent the crawler from overloading targ
 Web Crawl Configuration
 -----------------------
 
-Configure the following in Admin Panel under "Crawler" -> "Web":
+Configure the following in Admin Console under "Crawler" -> "Web":
 
 - **Request Interval**: Wait time between requests (milliseconds)
 - **Thread Count**: Number of parallel crawling threads

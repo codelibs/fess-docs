@@ -74,7 +74,7 @@ The Index Export job is registered as a scheduled job but is disabled by default
 
 To enable the job:
 
-1. Log in to the |Fess| administration console
+1. Log in to the |Fess| admin console
 2. Navigate to **System** > **Scheduler**
 3. Find **Index Exporter** in the job list
 4. Click to edit the job settings

@@ -9,7 +9,7 @@ If you haven't installed Fess yet, please refer to :doc:`setup` or :doc:`quick-s
 
    To search with Fess, you must first configure and run a crawl to build the index.
    Immediately after installation, search results will return 0 results.
-   For crawl configuration, refer to `Administration Screen (For Administrators)`_.
+   For crawl configuration, refer to `Admin Console (For Administrators)`_.
 
 About Fess UI
 ===================
@@ -17,7 +17,7 @@ About Fess UI
 Fess provides the following UIs:
 
 -  Search and search results UI via browser (for general users)
--  Administration UI via browser (for administrators)
+-  Admin console via browser (for administrators)
 
 Search Screen (For General Users)
 ===========================
@@ -80,11 +80,11 @@ The following options are available on the search screen:
 - **Date Range**: Search only documents updated within a specific period
 - **File Type**: Search only specific file types (PDF, Word, etc.)
 
-Administration Screen (For Administrators)
-====================
+Admin Console (For Administrators)
+==================================
 
-Accessing the Administration Screen
-------------------
+Accessing the Admin Console
+---------------------------
 
 This is the UI for administrators to manage Fess.
 
@@ -105,7 +105,7 @@ Default administrator account:
 
 .. note::
 
-   The administration UI does not support Responsive Web Design.
+   The admin console does not support Responsive Web Design.
    We recommend accessing from a PC browser.
 
 Main Administration Features

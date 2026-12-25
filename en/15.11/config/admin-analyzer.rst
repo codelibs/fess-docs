@@ -59,7 +59,7 @@ Therefore, if you change Analyzer definitions, you must rebuild the index to ref
 Tuning with Dictionaries
 =========================
 
-The dictionaries referenced by the Analyzer can be edited from the administration screen.
+The dictionaries referenced by the Analyzer can be edited from the admin console.
 
 * :doc:`../admin/kuromoji-guide` - User dictionary for Japanese morphological analysis
 * :doc:`../admin/synonym-guide` - Synonym dictionary

@@ -15,7 +15,7 @@ detailed answers based on search results.
 
 In |Fess| 15.6, LLM functionality has been separated as ``fess-llm-*`` plugins.
 Core settings and LLM provider-specific settings are configured in ``fess_config.properties``, while
-the LLM provider selection (``rag.llm.name``) is configured in ``system.properties`` or from the administration screen.
+the LLM provider selection (``rag.llm.name``) is configured in ``system.properties`` or from the admin console.
 
 Retrieval Pipeline
 ===================
@@ -60,12 +60,12 @@ Configure in ``app/WEB-INF/classes/fess_config.properties``.
     # Enable AI mode functionality
     rag.chat.enabled=true
 
-LLM Provider Selection (system.properties / Administration Screen)
+LLM Provider Selection (system.properties / Admin Console)
 -------------------------------------------------------------------
 
-The LLM provider is selected from the administration screen or in ``system.properties``. Only ``rag.llm.name`` is configured here.
+The LLM provider is selected from the admin console or in ``system.properties``. Only ``rag.llm.name`` is configured here.
 
-**Configuring from the administration screen**:
+**Configuring from the admin console**:
 
 Select the LLM provider to use from the settings screen at Administration > System > General.
 
@@ -99,7 +99,7 @@ not mix them up.
    * - Property
      - Family
      - How to pass via Docker / JVM options
-     - Admin UI
+     - Admin console
    * - ``rag.chat.enabled``
      - FessConfig
      - ``-Dfess.config.rag.chat.enabled=true``
@@ -639,7 +639,7 @@ Enabling the AI Summary
 
 3. Use a theme that supports it, and confirm that ``features.ai_summary_enabled`` of ``GET /api/v2/ui/config`` is ``true``.
 
-``rag.summary.enabled`` is a FessConfig-family property and cannot be set on the administration screen. While it is enabled, |Fess| writes a warning to ``fess.log`` at startup (see :doc:`experimental-features`). The LLM availability check also runs, even when ``rag.chat.enabled`` is ``false``. With an LLM plugin installed, the LLM provider and the LLM log level can then be set under "LLM" in Administration > System > General.
+``rag.summary.enabled`` is a FessConfig-family property and cannot be set on the admin console. While it is enabled, |Fess| writes a warning to ``fess.log`` at startup (see :doc:`experimental-features`). The LLM availability check also runs, even when ``rag.chat.enabled`` is ``false``. With an LLM plugin installed, the LLM provider and the LLM log level can then be set under "LLM" in Administration > System > General.
 
 AI Summary Settings
 -------------------

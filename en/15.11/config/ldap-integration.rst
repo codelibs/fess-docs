@@ -12,7 +12,7 @@ LDAP integration enables:
 
 - User authentication (login) with Active Directory or OpenLDAP
 - Group- and role-based access control
-- Management of LDAP users, roles, and groups from the administration screen (optional)
+- Management of LDAP users, roles, and groups from the admin console (optional)
 
 Supported LDAP Servers
 ======================
@@ -37,15 +37,15 @@ Configuration Overview
 
 LDAP configuration in |Fess| is managed in two separate locations depending on its purpose.
 
-Connection and Authentication Settings (administration screen / ``system.properties``)
+Connection and Authentication Settings (admin console / ``system.properties``)
    These settings control the connection to the LDAP server and login authentication.
-   They can be configured from the **"System > General"** page in the administration screen,
+   They can be configured from the **"System > General"** page in the admin console,
    under the "LDAP" section, and are saved to
    ``app/WEB-INF/conf/system.properties``.
 
 LDAP Administration and Behavior Settings (``fess_config.properties``)
    These settings control features for managing LDAP users, roles, and groups from the
-   administration screen, as well as behaviors such as role resolution. They are defined in
+   admin console, as well as behaviors such as role resolution. They are defined in
    ``app/WEB-INF/classes/fess_config.properties`` and can be changed by editing that file.
 
 .. note::
@@ -147,10 +147,10 @@ Enabling the Administration Feature
      - Description
    * - ``ldap.admin.enabled``
      - ``false``
-     - Enables the ability to create, update, and delete LDAP users, roles, and groups from the administration screen. **Not required for login authentication** — LDAP login works without enabling this.
+     - Enables the ability to create, update, and delete LDAP users, roles, and groups from the admin console. **Not required for login authentication** — LDAP login works without enabling this.
    * - ``ldap.admin.sync.password``
      - ``true``
-     - Synchronizes the |Fess| password with LDAP when a user is updated from the administration screen.
+     - Synchronizes the |Fess| password with LDAP when a user is updated from the admin console.
    * - ``ldap.auth.validation``
      - ``true``
      - Validates LDAP authentication at login.
@@ -158,7 +158,7 @@ Enabling the Administration Feature
 Filters and Base DNs for User, Role, and Group Administration
 --------------------------------------------------------------
 
-Used to operate LDAP entries from the administration screen when ``ldap.admin.enabled=true``.
+Used to operate LDAP entries from the admin console when ``ldap.admin.enabled=true``.
 
 .. list-table:: Administration Filters and Base DNs
    :header-rows: 1
@@ -273,7 +273,7 @@ changing the spelling. ``authentication.admin.users.ignore.case`` decides how th
      - How the reserved names are compared. ``auto`` ignores case only when ``ldap.provider.url`` is set, and compares exactly when it is not. ``true`` and ``false`` decide it outright.
 
 .. note::
-   Where ``ldap.provider.url`` is set, ``auto`` ignores case. A directory account whose name differs from a reserved one only in case can then no longer log in, and is no longer synchronised to the directory from the admin UI. Set ``authentication.admin.users.ignore.case=false`` to keep comparing the names exactly.
+   Where ``ldap.provider.url`` is set, ``auto`` ignores case. A directory account whose name differs from a reserved one only in case can then no longer log in, and is no longer synchronised to the directory from the admin console. Set ``authentication.admin.users.ignore.case=false`` to keep comparing the names exactly.
 
 .. _local-username-policy:
 
@@ -332,7 +332,7 @@ Active Directory Configuration
 ==============================
 
 Configuration example for Microsoft Active Directory (``system.properties`` or the
-administration screen).
+admin console).
 
 ::
 
@@ -415,7 +415,7 @@ Password Protection
 -------------------
 
 ``ldap.admin.security.credentials`` is stored in ``system.properties``.
-Credentials configured from the administration screen are stored encrypted internally.
+Credentials configured from the admin console are stored encrypted internally.
 Restrict file permissions appropriately.
 
 When the LDAP administration feature (``ldap.admin.enabled``) creates or updates a user, or changes a password, |Fess| writes the password to the ``userPassword`` attribute without hashing it. Configure password hashing and password policies on the directory server. For example, with the ``ppolicy_hash_cleartext`` directive of the OpenLDAP ppolicy overlay, cleartext passwords in add and modify requests are hashed before they are stored. To protect the connection, use ``ldaps://`` (see "LDAPS (SSL/TLS)" above).
@@ -468,10 +468,10 @@ Cannot Retrieve Groups or Roles
 3. Do the groups exist within the search base DN?
 4. Are the ``ldap.role.search.*.enabled`` properties enabled?
 
-Cannot Manage Users from the Administration Screen
+Cannot Manage Users from the Admin Console
 --------------------------------------------------
 
-**Symptom**: Cannot create, edit, or delete LDAP users from the administration screen
+**Symptom**: Cannot create, edit, or delete LDAP users from the admin console
 
 **Check**:
 

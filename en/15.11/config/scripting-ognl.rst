@@ -15,7 +15,7 @@ needs statements or loops, use :doc:`scripting-javascript` or :doc:`scripting-gr
 
 .. important::
    The plugin is **not part of the distribution**. Install it from the System > Plugin page in
-   the administration screen, or run ``bin/fess-setup install plugin fess-script-ognl``.
+   the admin console, or run ``bin/fess-setup install plugin fess-script-ognl``.
    To install manually, place the JAR file (for example, ``fess-script-ognl-15.11.0.jar``) in
    ``app/WEB-INF/plugin/`` and restart |Fess|.
 

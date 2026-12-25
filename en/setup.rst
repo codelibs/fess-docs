@@ -131,7 +131,7 @@ Verification
    Once startup is complete, access the following URLs in your browser to verify.
 
    - **Search:** http://localhost:8080/
-   - **Admin UI:** http://localhost:8080/admin/
+   - **Admin console:** http://localhost:8080/admin/
 
 The default administrator account username/password is admin/admin.
 
@@ -139,7 +139,7 @@ The default administrator account username/password is admin/admin.
 
    At the first login, |Fess| asks you to set a new administrator password (8 characters or more).
 
-Users, roles, and groups are managed by |Fess| itself, under **User** in the left menu of the admin UI.
+Users, roles, and groups are managed by |Fess| itself, under **User** in the left menu of the admin console.
 By default, users who have the ``admin`` role are administrators (the ``authentication.admin.roles`` setting).
 
 The search screen has nothing to find until you crawl something.

@@ -89,7 +89,7 @@ It also supports numerous formats including HTML, MS Office files such as Word a
 
 Fess uses Fess Crawler to crawl documents on the web and file systems and collect text information.
 The file formats supported are those that Fess Crawler can handle.
-Parameters for executing crawls with Fess Crawler can be configured from the Fess administration UI.
+Parameters for executing crawls with Fess Crawler can be configured from the Fess admin console.
 
 Installation and Startup
 ==================
@@ -195,7 +195,7 @@ Fess Directory Structure
 
 Fess is structured based on TomcatBoot provided by LastaFlute.
 Fess application files are placed under the app directory.
-Although they can be edited from the administration interface, JSPs for search screens are stored under app/WEB-INF/view.
+Although they can be edited from the admin console, JSPs for search screens are stored under app/WEB-INF/view.
 Additionally, js, css, and images directly under the app directory are the files used by the search screen.
 
 OpenSearch Directory Structure

@@ -72,7 +72,7 @@ This time, we will create two roles: sales department (sales) and technical depa
 Creating Roles
 ------------
 
-First, access the administration screen.
+First, access the admin console.
 \http://localhost:8080/admin/
 
 From User > Role > New, enter "sales" as the name and create the sales role.
@@ -118,8 +118,8 @@ Verifying Registered Users
 
 With this configuration, three users - admin, taro, and hanako - can log in to Fess.
 Please confirm that you can log in with each user in order.
-When you access \http://localhost:8080/admin/ and log in with the admin user, the administration screen will be displayed as usual.
-Next, log out the admin user. Click the button in the upper right corner of the administration screen.
+When you access \http://localhost:8080/admin/ and log in with the admin user, the admin console will be displayed as usual.
+Next, log out the admin user. Click the button in the upper right corner of the admin console.
 
 Logout Button
 |image2|

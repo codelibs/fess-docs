@@ -12,7 +12,7 @@ allows you to write scripts with a more concise syntax.
 .. important::
    Starting with |Fess| 15.9, Groovy is provided as the ``fess-script-groovy`` plugin,
    and **the plugin is not part of the distribution**. Install it from the
-   System > Plugin page in the administration screen, or run
+   System > Plugin page in the admin console, or run
    ``bin/fess-setup install plugin fess-script-groovy``. To install manually, place the
    corresponding JAR file (for example, ``fess-script-groovy-15.11.0.jar``) in
    ``app/WEB-INF/plugin/`` and restart |Fess| after installation.

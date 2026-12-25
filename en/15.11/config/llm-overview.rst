@@ -99,7 +99,7 @@ Plugin Installation
 
 LLM functionality is provided as plugins. Install the ``fess-llm-{provider}`` plugin corresponding to the provider you want to use.
 
-You can install it from the System > Plugin page in the administration screen. ``fess-llm-*`` plugins appear in the list of installable plugins.
+You can install it from the System > Plugin page in the admin console. ``fess-llm-*`` plugins appear in the list of installable plugins.
 
 To install manually, place the corresponding JAR file (for example, ``fess-llm-openai-15.11.0.jar`` for the OpenAI provider) in the following directory.
 
@@ -139,10 +139,10 @@ Basic Configuration
 
 LLM functionality is configured in the following two locations.
 
-Administration Screen General Settings / system.properties
+Admin Console General Settings / system.properties
 ----------------------------------------------------------
 
-Configure in the administration screen general settings or in ``system.properties``. Used for selecting the LLM provider.
+Configure in the admin console general settings or in ``system.properties``. Used for selecting the LLM provider.
 
 ::
 

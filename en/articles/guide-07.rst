@@ -47,7 +47,7 @@ If you run Fess on Docker, list the plugin names and versions, separated by spac
     environment:
       - FESS_PLUGINS=fess-ds-gsuite:15.10.0 fess-ds-microsoft365:15.10.0 fess-ds-box:15.10.0
 
-If you install them from the admin UI or with ``fess-setup``, restart Fess after the installation (``FESS_PLUGINS`` installs plugins before Fess starts, so no restart is needed).
+If you install them from the admin console or with ``fess-setup``, restart Fess after the installation (``FESS_PLUGINS`` installs plugins before Fess starts, so no restart is needed).
 
 Decide First: Who May See the Search Results
 ============================================

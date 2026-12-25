@@ -126,7 +126,7 @@ Minimal Configuration
     rag.llm.ollama.model=gemma4:e4b
 
 .. note::
-   The LLM provider setting can also be configured by setting ``rag.llm.name`` from the administration screen (Administration > System > General).
+   The LLM provider setting can also be configured by setting ``rag.llm.name`` from the admin console (Administration > System > General).
 
 Recommended Configuration (Production)
 ---------------------------------------

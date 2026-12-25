@@ -8,7 +8,7 @@ Overview
 The Backup API is an API for referencing and downloading the backup target data of |Fess|.
 It allows you to retrieve a list of backup targets and download individual backup files (system properties, bulk data of each index, and NDJSON data of logs).
 
-This API is read-only (reference and download). The restore function for uploading and restoring backup files is not provided through the API; if you need to restore, please use System Info → Backup in the admin UI.
+This API is read-only (reference and download). The restore function for uploading and restoring backup files is not provided through the API; if you need to restore, please use System Info → Backup in the admin console.
 
 Base URL
 ========
@@ -119,7 +119,7 @@ Depending on the type of ``{id}``, the response content switches as follows.
 .. note::
 
    This API only downloads. To restore (upload) backup files, including ``fess.json`` and
-   ``doc.json``, use System Info → Backup in the admin UI.
+   ``doc.json``, use System Info → Backup in the admin console.
 
 If you specify an ``{id}`` that does not exist among the backup targets, an error response is returned containing a non-zero value in ``status`` and the error message ``Could not find any backup index.``.
 

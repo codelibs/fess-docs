@@ -915,7 +915,7 @@ Increase parallel crawl count to improve crawl speed.
 
 ::
 
-    # Adjust thread count in crawl configuration on administration screen
+    # Adjust thread count in crawl configuration on admin console
     Thread Count: 10
 
 However, be mindful of load on target servers.
@@ -1140,7 +1140,7 @@ S3 Crawler
 .. note::
    Amazon S3 and S3-compatible storage support comes from the ``fess-storage-s3`` plugin, which
    is not part of the distribution. Install it from the System > Plugin page in the
-   administration screen, or with ``bin/fess-setup install plugin fess-storage-s3``.
+   admin console, or with ``bin/fess-setup install plugin fess-storage-s3``.
 
 Configuration for crawling S3 and S3-compatible storage (such as MinIO).
 Add the following to "Configuration Parameters" in the file crawl settings.
@@ -1189,7 +1189,7 @@ GCS Crawler
 
 .. note::
    Google Cloud Storage support comes from the ``fess-storage-gcs`` plugin, which is not part of
-   the distribution. Install it from the System > Plugin page in the administration screen,
+   the distribution. Install it from the System > Plugin page in the admin console,
    or with ``bin/fess-setup install plugin fess-storage-gcs``.
 
 Configuration for crawling Google Cloud Storage.

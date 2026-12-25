@@ -54,7 +54,7 @@ Creating Crawl Configurations
 Adding Basic Crawl Configuration
 ---------------------------------
 
-1. **Access the Administration Screen**
+1. **Access the Admin Console**
 
    Access ``http://localhost:8080/admin`` in your browser and log in as administrator.
 
@@ -138,7 +138,7 @@ Authentication Configuration
 
 To access sites or file servers that require authentication, configure authentication credentials.
 
-1. Select "Crawler" → "Web Authentication" (or "File Authentication" for file servers) in the administration screen
+1. Select "Crawler" → "Web Authentication" (or "File Authentication" for file servers) in the admin console
 2. Click "New"
 3. Enter authentication information:
 
@@ -274,7 +274,7 @@ Restrict the depth of link traversal:
 - **blank (unset)**: Unlimited (follow all links)
 
 .. note::
-   The admin UI "Depth" field accepts only integers >= 0; to crawl with unlimited depth, leave the
+   The admin console "Depth" field accepts only integers >= 0; to crawl with unlimited depth, leave the
    field blank (internally treated as -1, meaning unlimited).
 
 Maximum Access Count
@@ -584,7 +584,7 @@ In such cases, crawl via a proxy server.
 Configuration Method
 --------------------
 
-Add the following to "Configuration Parameters" in the crawl configuration on the administration screen.
+Add the following to "Configuration Parameters" in the crawl configuration on the admin console.
 
 **Basic proxy configuration:**
 

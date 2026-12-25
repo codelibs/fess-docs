@@ -163,7 +163,7 @@ This property behaves as follows:
   are not recognized.
 - Instead of a JVM option, you can also enter it on a single line, such as
   ``rank.fusion.searchers=default,semantic_chunk``, in the "System Property" field under
-  System > General in the administration UI. Note that a value in that field is applied only when
+  System > General in the admin console. Note that a value in that field is applied only when
   a system property of the same name is not already set. A ``-D`` option therefore takes
   precedence, and changing a value that has already been applied requires restarting |Fess|.
 - ``default`` is the searcher that performs standard keyword search and is always available.

@@ -246,7 +246,7 @@ Request
      - ``false``
      - Load the default data during the rebuild. Existing data is not overwritten
 
-Set at least one of ``rebuild_config_index``, ``rebuild_user_index`` and ``rebuild_log_index`` to ``true``. Unlike the administration screen, no target is selected by default.
+Set at least one of ``rebuild_config_index``, ``rebuild_user_index`` and ``rebuild_log_index`` to ``true``. Unlike the admin console, no target is selected by default.
 
 .. warning::
 

@@ -5,7 +5,7 @@ Digging into Search Logs with OpenSearch Dashboards
 Introduction
 ============
 
-In Fess 15.10, [System Info] > [Search Log] in the administration screen shows the zero-hit rate, the click-through rate, the distribution of click positions, response times, search counts by day of week and hour, and search counts by role and group.
+In Fess 15.10, [System Info] > [Search Log] in the admin console shows the zero-hit rate, the click-through rate, the distribution of click positions, response times, search counts by day of week and hour, and search counts by role and group.
 Each table can be downloaded as CSV.
 The workflow of finding problematic search terms and fixing them with synonyms or Key Match is described in :doc:`guide-08`.
 
@@ -152,7 +152,7 @@ The fields most often used in aggregations are as follows.
      - Start position and page size. From the second page onward, ``queryOffset`` is greater than 0
    * - ``accessType``
      - keyword
-     - One of ``json``, ``gsa``, ``admin``, ``other`` and ``web``. The search page of the default theme calls ``/api/v2/search``, so it is ``json``; searches from [System Info] > [Search] in the administration screen are ``admin``
+     - One of ``json``, ``gsa``, ``admin``, ``other`` and ``web``. The search page of the default theme calls ``/api/v2/search``, so it is ``json``; searches from [System Info] > [Search] in the admin console are ``admin``
    * - ``user`` / ``roles``
      - keyword
      - The ID of the logged-in user, and the list of roles used for the search. The first character of a ``roles`` value indicates its type: ``R`` is a role, ``2`` is a group and ``1`` is a user (example: ``Rguest``)
@@ -305,7 +305,7 @@ Look at the long-term trend of the zero-hit rate (a ratio, not a count) beyond t
     }
 
 Each monthly bucket returns the number of searches (``doc_count``), the number of zero-hit searches (``zero_hit.doc_count``) and the zero-hit rate (``zero_hit_rate.value``, between 0 and 1).
-``time_zone`` makes months break at midnight in the given time zone (here ``Asia/Tokyo``; replace it with your own), and ``must_not`` excludes searches made from the administration screen.
+``time_zone`` makes months break at midnight in the given time zone (here ``Asia/Tokyo``; replace it with your own), and ``must_not`` excludes searches made from the admin console.
 Whether two years of logs are available depends on the retention settings described in the next section.
 
 Retention and Personal Information
