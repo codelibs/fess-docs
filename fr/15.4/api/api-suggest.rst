@@ -8,10 +8,10 @@ Obtention de la liste des suggestions de mots
 Requête
 -------
 
-==================  ====================================================
-Méthode HTTP        GET
-Point de terminaison ``/api/v1/suggest-words``
-==================  ====================================================
+====================  ====================================================
+Méthode HTTP          GET
+Point de terminaison  ``/api/v1/suggest-words``
+====================  ====================================================
 
 En envoyant une requête à |Fess| de type ``http://<Nom du serveur>/api/v1/suggest-words?q=mot_suggestion``, vous pouvez recevoir la liste des suggestions de mots enregistrées dans |Fess| au format JSON.
 Pour utiliser l'API de suggestions de mots, vous devez activer « Suggérer à partir des documents » ou « Suggérer à partir des mots de recherche » dans les paramètres généraux du système dans l'interface d'administration.

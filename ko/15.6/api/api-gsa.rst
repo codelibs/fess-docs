@@ -6,12 +6,12 @@ Google Search Appliance 호환 API
 XML 포맷에 대한 자세한 내용은 \ `GSA 공식 문서 <https://www.google.com/support/enterprise/static/gsa/docs/admin/74/gsa_doc_set/xml_reference/results_format.html>`__\ 를 참조하십시오.
 
 설정
-==
+====
 
 system.properties에 ``web.api.gsa=true`` 를 추가하여 Google Search Appliance 호환 API를 활성화하십시오.
 
 요청
-==
+====
 
 |Fess| 에
 ``http://localhost:8080/gsa/?q=검색어``

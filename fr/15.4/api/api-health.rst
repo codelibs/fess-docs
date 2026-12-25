@@ -8,10 +8,10 @@ Obtention de l'état
 Requête
 -------
 
-==================  ====================================================
-Méthode HTTP        GET
-Point de terminaison ``/api/v1/health``
-==================  ====================================================
+====================  ====================================================
+Méthode HTTP          GET
+Point de terminaison  ``/api/v1/health``
+====================  ====================================================
 
 En envoyant une requête à |Fess| de type ``http://<Nom du serveur>/api/v1/health``, vous pouvez recevoir l'état du serveur |Fess| au format JSON.
 

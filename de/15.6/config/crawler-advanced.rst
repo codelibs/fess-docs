@@ -263,7 +263,7 @@ robots.txt-Konfiguration
      - ``true``
 
 Konfigurationsbeispiel
-~~~~~~
+------
 
 ::
 
@@ -294,7 +294,7 @@ Fehlerbehandlungs-Konfiguration
      - ``404``
 
 Konfigurationsbeispiel
-~~~~~~
+------
 
 ::
 
@@ -379,7 +379,7 @@ Metadaten-Konfiguration
      - ``title=title:string...``
 
 Konfigurationsbeispiel
-~~~~~~
+------
 
 ::
 

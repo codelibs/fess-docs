@@ -8,10 +8,10 @@ Obtention de la liste des mots populaires
 Requête
 -------
 
-==================  ====================================================
-Méthode HTTP        GET
-Point de terminaison ``/api/v1/popular-words``
-==================  ====================================================
+====================  ====================================================
+Méthode HTTP          GET
+Point de terminaison  ``/api/v1/popular-words``
+====================  ====================================================
 
 En envoyant une requête à |Fess| de type ``http://<Nom du serveur>/api/v1/popular-words?seed=123``, vous pouvez recevoir la liste des mots populaires enregistrés dans |Fess| au format JSON.
 Pour utiliser l'API des mots populaires, vous devez activer la réponse des mots populaires dans les paramètres généraux du système dans l'interface d'administration.
