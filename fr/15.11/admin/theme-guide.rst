@@ -7,7 +7,7 @@ Présentation
 
 La fonctionnalité de thèmes permet de gérer les thèmes, c'est-à-dire des ensembles d'éléments statiques (HTML / CSS / JavaScript, etc.) qui définissent l'apparence de l'écran de recherche. Un thème est téléversé sous forme d'archive ZIP, puis décompressé dans le répertoire de thèmes sur le serveur (par défaut : ``themes``, modifiable via ``theme.directory.path``). À la racine de chaque thème doit se trouver un manifeste ``theme.yml`` décrivant les métadonnées du thème.
 
-L'écran de recherche est toujours un thème. Lorsqu'aucun thème par défaut n'est défini, |Fess| utilise ``bootstrap``, le thème fourni avec lui. Le thème fourni ne peut être ni supprimé ni remplacé ; pour le modifier, copiez-le sous un nouveau nom (voir :ref:`theme-customize-bundled`).
+L'écran de recherche est toujours un thème. Lorsqu'aucun thème par défaut n'est défini, |Fess| utilise ``bootstrap``, le thème fourni avec lui. Le thème fourni ne peut pas être supprimé. L'installation d'un thème nommé ``bootstrap`` le remplace, ce qui permet de mettre à jour l'écran de recherche standard sans nouvelle version de |Fess|. Pour vos propres modifications, copiez-le sous un nouveau nom (voir :ref:`theme-customize-bundled`).
 
 .. note::
    Les thèmes basés sur JSP (plugins de thème JAR ``fess-theme-*``) ont été supprimés en 15.9. Pour modifier l'apparence, utilisez un thème (voir :ref:`upgrade-159-static-theme`).

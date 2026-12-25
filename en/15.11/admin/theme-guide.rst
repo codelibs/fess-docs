@@ -7,7 +7,7 @@ Overview
 
 The Theme feature manages themes — a bundled set of static assets (HTML / CSS / JavaScript, etc.) that define the appearance of the search interface. A theme is uploaded as a ZIP archive and extracted into the theme directory on the server (default: ``themes``, configurable via ``theme.directory.path``). Each theme root must contain a ``theme.yml`` manifest that describes the theme's metadata.
 
-The search interface is always a theme. When no default theme is set, |Fess| uses ``bootstrap``, the theme bundled with it. The bundled theme cannot be deleted or replaced; to change it, copy it under a new name (see :ref:`theme-customize-bundled`).
+The search interface is always a theme. When no default theme is set, |Fess| uses ``bootstrap``, the theme bundled with it. The bundled theme cannot be deleted. Installing a theme named ``bootstrap`` replaces it, which updates the standard search screen without a new |Fess| release. To make changes of your own, copy it under a new name (see :ref:`theme-customize-bundled`).
 
 .. note::
    JSP-based themes (``fess-theme-*`` JAR theme plugins) were removed in 15.9. Use a theme to change the look (see :ref:`upgrade-159-static-theme`).

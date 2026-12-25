@@ -287,10 +287,9 @@ Personalización del Tema Incluido
 
 El tema incluido ``bootstrap`` se encuentra en ``app/themes/bootstrap/``
 de la instalación de |Fess| (``/usr/share/fess/app/themes/bootstrap/``
-en los paquetes RPM/DEB). No lo edite directamente: una actualización
-lo reemplaza, y el nombre ``bootstrap`` está reservado para él, por lo
-que no se puede eliminar ni reemplazar mediante una subida. En su
-lugar, cópielo con otro nombre.
+en los paquetes RPM/DEB). No lo edite directamente: una actualización,
+o la instalación de un tema llamado ``bootstrap``, lo reemplaza. No se
+puede eliminar. En su lugar, cópielo con otro nombre.
 
 1. Copie el directorio, por ejemplo a ``mytheme``::
 

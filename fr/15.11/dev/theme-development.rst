@@ -278,10 +278,9 @@ Personnalisation du thème fourni
 
 Le thème fourni ``bootstrap`` se trouve dans ``app/themes/bootstrap/`` de
 l'installation de |Fess| (``/usr/share/fess/app/themes/bootstrap/`` pour les
-paquets RPM/DEB). Ne le modifiez pas sur place : une mise à niveau le
-remplace, et le nom ``bootstrap`` lui est réservé, de sorte qu'il ne peut être
-ni supprimé ni remplacé par un téléversement. Copiez-le plutôt sous un nouveau
-nom.
+paquets RPM/DEB). Ne le modifiez pas sur place : une mise à niveau, ou
+l'installation d'un thème nommé ``bootstrap``, le remplace. Il ne peut pas
+être supprimé. Copiez-le plutôt sous un nouveau nom.
 
 1. Copiez le répertoire, par exemple vers ``mytheme`` :
 

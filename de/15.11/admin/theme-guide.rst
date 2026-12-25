@@ -7,7 +7,7 @@ Theme
 
 Die Theme-Funktion verwaltet Themes – Pakete aus statischen Assets (HTML / CSS / JavaScript usw.), die das Erscheinungsbild des Suchbildschirms bestimmen. Themes werden als ZIP-Archiv hochgeladen und in das Theme-Verzeichnis auf dem Server entpackt (Standard: ``themes``, änderbar über ``theme.directory.path``). Im Stammverzeichnis jedes Themes muss sich das ``theme.yml``-Manifest mit den Theme-Metadaten befinden.
 
-Der Suchbildschirm ist immer ein Theme. Ist kein Standardtheme festgelegt, verwendet |Fess| ``bootstrap``, das mitgelieferte Theme. Das mitgelieferte Theme kann weder gelöscht noch ersetzt werden; um es zu ändern, kopieren Sie es unter einem neuen Namen (siehe :ref:`theme-customize-bundled`).
+Der Suchbildschirm ist immer ein Theme. Ist kein Standardtheme festgelegt, verwendet |Fess| ``bootstrap``, das mitgelieferte Theme. Das mitgelieferte Theme kann nicht gelöscht werden. Wenn Sie ein Theme namens ``bootstrap`` installieren, ersetzt es das mitgelieferte, sodass sich der Standard-Suchbildschirm ohne ein neues |Fess|-Release aktualisieren lässt. Für eigene Änderungen kopieren Sie es unter einem neuen Namen (siehe :ref:`theme-customize-bundled`).
 
 .. note::
    JSP-basierte Themes (``fess-theme-*``-JAR-Theme-Plugins) wurden in 15.9 entfernt. Verwenden Sie ein Theme, um das Aussehen zu ändern (siehe :ref:`upgrade-159-static-theme`).
