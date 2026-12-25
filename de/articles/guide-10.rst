@@ -396,6 +396,8 @@ Warten Sie einen Moment und prüfen Sie dann Folgendes.
 - Unter [Benutzer] > [Benutzer] erscheinen die Benutzer des Quellservers
 - Benachrichtigungsziele und andere Einstellungen unter [System] > [Allgemein] haben die Werte des Quellservers
 
+Die hochgeladene ``system.properties`` wird angewendet, aber nicht in der Datei gespeichert. Öffnen Sie [System] > [Allgemein] und klicken Sie auf [Aktualisieren], sonst gehen die Einstellungen beim nächsten Neustart verloren.
+
 Stellen Sie zum Schluss die Wörterbücher wieder her und bauen Sie die Dokumente neu auf.
 
 - Wörterbücher: Öffnen Sie unter [System] > [Wörterbuch] den Bildschirm des jeweiligen Typs und laden Sie die gesicherte Wörterbuchdatei hoch. Führen Sie anschließend „Dokumentenindex neu laden“ unter [Systeminformationen] > [Wartung] aus. Während des Neuladens ist die Suche kurzzeitig nicht verfügbar

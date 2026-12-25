@@ -85,6 +85,7 @@ Les modifications des paramètres SPNEGO sont elles aussi prises en compte à pa
 
 Le conteneur ``fess01`` de Docker n'a pas de volume : si vous exécutez ``docker compose down`` puis ``up``, les paramètres de [Général] sont perdus.
 Avant de recréer le conteneur, téléchargez ``system.properties`` depuis [Informations système] > [Sauvegarde], puis, après l'avoir recréé, téléversez-le depuis le même écran pour restaurer les paramètres.
+Le fichier téléversé est appliqué mais n'est pas enregistré. Ouvrez ensuite [Général] et cliquez sur [Mettre à jour], sinon les paramètres sont perdus au prochain redémarrage.
 
 SSO avec Entra ID
 =================

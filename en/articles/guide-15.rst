@@ -85,6 +85,7 @@ Changes to the SPNEGO settings are also used from the next login. However, if yo
 
 The ``fess01`` container in Docker has no volume, so the [General] settings are lost when you run ``docker compose down`` and then ``up``.
 Before recreating the container, download ``system.properties`` from [System Info] > [Backup], and after recreating it, upload the file from the same screen to restore the settings.
+The uploaded file is applied but not saved, so then open [General] and click [Update]; otherwise the settings are lost at the next restart.
 
 SSO with Entra ID
 =================

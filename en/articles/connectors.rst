@@ -46,13 +46,13 @@ These sources are crawled from **Crawler** → **Web** or **Crawler** → **File
      - No. Only the **Permissions** of the crawl configuration apply
    * - `Windows file shares and NAS (SMB) <https://fess.codelibs.org/stable/admin/fileconfig-guide.html>`__
      - Files under ``smb://`` and ``smb1://`` paths
-     - Yes, by default: the access control list (ACL) of each file
+     - Yes, by default: the access control list (ACL) of each file. Share permissions are not read
    * - `Local and mounted directories <https://fess.codelibs.org/stable/admin/fileconfig-guide.html>`__
      - Files under ``file:`` paths on the Fess server
-     - Yes, by default: the ACL, or only the owner and group where the file system has no ACL. The ACLs of a mounted NAS are not read
+     - Yes, by default: the ACL on Windows. On Linux, only the file's owner and group, even when the group has no read permission; POSIX ACLs, including those of a mounted NAS, are not read
    * - `FTP servers <https://fess.codelibs.org/stable/admin/fileconfig-guide.html>`__
      - Files under ``ftp://`` paths
-     - Yes, by default: the owner and group that the server returns
+     - Yes, by default: the owner and group that the server returns, even when the group has no read permission
    * - `Amazon S3 and S3-compatible storage <https://fess.codelibs.org/stable/admin/fileconfig-guide.html>`__
      - Objects under ``s3://`` paths, with the ``fess-storage-s3`` plugin
      - No
@@ -67,7 +67,8 @@ Pages that build their content with JavaScript need the `Playwright crawler plug
 Data Store Plugins
 ==================
 
-Data store plugins are added from **System** → **Plugin** (restart Fess afterwards), or with Docker, by listing them in ``FESS_PLUGINS``, for example ``fess-ds-slack:15.10.0``.
+With the ZIP, RPM, or DEB packages, data store plugins are added from **System** → **Plugin** (restart Fess afterwards).
+With Docker, list them in ``FESS_PLUGINS``, for example ``fess-ds-slack:15.10.0``, because plugins installed from the admin console are lost when the container is re-created.
 Then create a configuration in **Crawler** → **Data Store**.
 
 In the last column, **Yes** means that the plugin reads permissions from the source.
@@ -85,15 +86,15 @@ Unless noted otherwise, they reach the documents only when the script of the dat
      - Yes: collaborations on files and folders. Map ``role=file.roles``
    * - `Dropbox <https://fess.codelibs.org/stable/config/datastore/ds-dropbox.html>`__ (``fess-ds-dropbox``)
      - Files and Dropbox Paper documents
-     - Partly, for team accounts: the member who owns the files, or the members of a team folder. Sharing of individual files is not read. Map ``role=file.roles`` or ``role=paper.roles``
+     - Partly, for team accounts: a member's files get that member. Files in team folders get **every member of the team**, because the membership of the folder is not read. Sharing of individual files is not read. Map ``role=file.roles`` or ``role=paper.roles``
    * - `Google Drive <https://fess.codelibs.org/stable/config/datastore/ds-gsuite.html>`__ (``fess-ds-gsuite``)
      - Files in Google Drive
-     - Yes: Drive sharing. Link-only sharing gives no access. Map ``role=file.roles``
+     - Yes: Drive sharing. Link-only sharing gives no access. In shared drives, folder permissions are not read, so a file in a folder with limited access is treated as visible to every member of the shared drive. Map ``role=file.roles``
    * - `OneDrive <https://fess.codelibs.org/stable/config/datastore/ds-microsoft365.html>`__ (``fess-ds-microsoft365``)
      - Files in OneDrive and other Microsoft 365 drives
-     - Yes: the users and groups with access to each file. Map ``role=file.roles``
+     - Yes: the users and groups with access to each file, plus the owner of a user's OneDrive. Every file in the drive of a Microsoft 365 group also gets the whole group, even when the file is restricted to fewer people. Map ``role=file.roles``
    * - `Microsoft Teams <https://fess.codelibs.org/stable/config/datastore/ds-microsoft365.html>`__ (``fess-ds-microsoft365``)
-     - Channel and chat messages
+     - Channel messages, and the messages of a chat given by ``chat_id``
      - Yes: channel or chat members. Map ``role=message.roles``
    * - `OneNote <https://fess.codelibs.org/stable/config/datastore/ds-microsoft365.html>`__ (``fess-ds-microsoft365``)
      - Notebooks of users, groups, and sites
@@ -109,7 +110,7 @@ Unless noted otherwise, they reach the documents only when the script of the dat
      - No
    * - `Slack <https://fess.codelibs.org/stable/config/datastore/ds-slack.html>`__ (``fess-ds-slack``)
      - Channel messages and, optionally, files. No direct messages
-     - Yes, when enabled: members of private channels. Set ``permission_sync=true`` and map ``role=message.roles``
+     - Yes, when enabled: members of private channels. Set ``include_private=true`` and ``permission_sync=true``, and map ``role=message.roles``. Without ``permission_sync``, private channel messages get only the **Permissions** of the configuration
    * - `Notion <https://fess.codelibs.org/stable/config/datastore/ds-notion.html>`__ (``fess-ds-notion``)
      - Pages and database rows shared with the integration
      - No: the Notion API does not expose them
@@ -136,7 +137,8 @@ Unless noted otherwise, they reach the documents only when the script of the dat
      - No
 
 Remember that the **Permissions** of the configuration are usually added to the roles taken from the source, so ``{role}guest`` left there makes those documents visible to everyone.
-Google Drive and Dropbox are different when ``role`` is mapped: the script value replaces the **Permissions** field.
+Google Drive, Dropbox, databases, CSV files, and JSON files are different when ``role`` is mapped: the script value replaces the **Permissions** field.
+For databases, CSV files, and JSON files, the value must be a role string such as ``1alice`` (user), ``2sales`` (group), or ``Rguest``, not a plain name.
 Each plugin has its own conditions, such as the form of the user names and what happens to shared links. Read its configuration page, and test with a user who must not see a document.
 
 If Your Source Is Not Listed

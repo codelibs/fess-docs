@@ -128,6 +128,7 @@ Users who have the ``guest`` role, such as the built-in ``admin`` user, still se
 
    With Docker, the settings saved under [System] > [General], including "Login Required", are lost when the Fess container is re-created.
    Back them up and restore them as described in :doc:`guide-15`.
+   To keep **Login Required** on, add ``FESS_SYSTEM_LOGIN_REQUIRED=true`` under ``environment`` of ``fess01``.
 
 Matching the Names on the Login Side
 ------------------------------------
