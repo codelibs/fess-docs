@@ -121,7 +121,7 @@
    要立即删除这些文档，请自行从索引中删除。在搜索界面（ :doc:`searchlist-guide`）中搜索该配置的文档（例如用 ``url:`` 或 ``host:`` 缩小范围），确认命中的文档后，点击“删除此查询的所有内容”按钮。也可以使用 ``DELETE /api/admin/searchlist/query`` 完成同样的操作（请参阅 :doc:`../api/admin/api-admin-searchlist`）。
 
 示例
-==
+====
 
 DatabaseDataStore
 -----------------
