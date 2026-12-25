@@ -5,8 +5,8 @@ JSON 커넥터
 개요
 ====
 
-JSON 커넥터는 로컬 파일 시스템 상의 JSON 파일에서 데이터를 가져와
-|Fess| 인덱스에 등록하는 기능을 제공합니다.
+JSON 커넥터는 로컬 파일 시스템 상의 JSON 파일 또는 HTTP로 가져온 JSON에서
+데이터를 읽어 들여 |Fess| 인덱스에 등록하는 기능을 제공합니다.
 
 이 기능을 사용하려면 ``fess-ds-json`` 플러그인이 필요합니다.
 
@@ -21,15 +21,14 @@ JSON 커넥터는 로컬 파일 시스템 상의 JSON 파일에서 데이터를 
 
 .. note::
 
-   이 커넥터는 로컬 파일 시스템 상의 JSON 파일만을 대상으로 합니다.
-   HTTP 등을 통한 원격 가져오기에는 대응하지 않으며, ``urls`` 파라미터를 지정한 경우에는
-   무시되는 것이 아니라 오류가 됩니다.
+   HTTP를 통한 가져오기( ``urls`` 파라미터)와 레코드로부터의 권한 설정은
+   15.11 이후의 ``fess-ds-json`` 에서 사용할 수 있습니다.
 
 전제 조건
 =========
 
 1. 플러그인 설치가 필요합니다
-2. JSON 파일에 대한 액세스 권한이 필요합니다
+2. JSON 파일 또는 API에 대한 액세스 권한이 필요합니다
 3. JSON 구조를 이해하고 있어야 합니다
 
 플러그인 설치
@@ -152,10 +151,10 @@ JSON 커넥터는 로컬 파일 시스템 상의 JSON 파일에서 데이터를 
 
 .. note::
 
-   ``files`` 와 ``directories`` 중 적어도 하나를 지정하십시오.
-   양쪽 모두 비어 있으면 오류가 발생합니다.
-   양자는 배타적이지 않으며, 양쪽을 모두 지정한 경우 양쪽 모두 처리됩니다.
-   같은 파일이 양쪽에서 도달하는 경우에도 읽어 들이는 것은 1회뿐입니다.
+   ``files`` , ``directories`` , ``urls`` 중 적어도 하나를 지정하십시오.
+   모두 비어 있으면 오류가 발생합니다.
+   이들은 배타적이지 않으며, 여러 개를 지정한 경우 모두 처리됩니다.
+   같은 파일이 ``files`` 와 ``directories`` 양쪽에서 도달하는 경우에도 읽어 들이는 것은 1회뿐입니다.
 
 파일 탐색 순서
 ~~~~~~~~~~~~~~
@@ -225,6 +224,157 @@ JSON 커넥터는 로컬 파일 시스템 상의 JSON 파일에서 데이터를 
    (메타 정보와 배열을 포함하는 이른바 래퍼 형식)를 읽어 들이면, 행 단위 파싱이
    시도되기 때문에 의도한 레코드를 가져오지 못하고 실패가 기록됩니다.
    그러한 문서에서는 ``root_path`` 를 지정하십시오.
+
+URL에서 가져오기( ``urls`` )
+----------------------------
+
+REST API처럼 JSON을 반환하는 URL을 지정하면, 응답을 읽어 들여 등록합니다.
+
+::
+
+    urls=https://api.example.com/v1/articles
+    auth.type=bearer
+    auth.token=xxxxxxxx
+    paging.type=cursor
+    paging.next_pointer=/meta/next_cursor
+    root_path=/data
+
+각 URL은 ``GET`` 으로 가져옵니다. 여러 URL은 쉼표로 구분합니다(쿼리 안의 쉼표는 구분자가 되지 않습니다).
+``format`` , ``root_path`` , ``file_encoding`` 은 응답에도 적용됩니다.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 12 58
+
+   * - 파라미터
+     - 기본값
+     - 설명
+   * - ``urls``
+     -
+     - ``http`` / ``https`` URL(복수 지정 가능: 쉼표 구분). URL에 사용자 이름은 지정할 수 없습니다.
+   * - ``auth.type``
+     - ``none``
+     - ``none`` , ``bearer`` ( ``auth.token`` ), ``basic`` ( ``auth.username`` , ``auth.password`` ), ``header`` ( ``auth.header`` 가 헤더 이름, ``auth.token`` 이 그 값) 중 하나.
+   * - ``header.<이름>``
+     -
+     - 추가할 요청 헤더.
+   * - ``paging.type``
+     - ``none``
+     - ``none`` , ``page`` , ``offset`` , ``cursor`` , ``link`` 중 하나.
+   * - ``paging.page_param`` , ``paging.start``
+     - ``page`` , ``1``
+     - ``page`` 방식의 쿼리 파라미터 이름과 첫 페이지 번호.
+   * - ``paging.offset_param`` , ``paging.limit_param`` , ``paging.limit``
+     - ``offset`` , ``limit`` , ``100``
+     - ``offset`` 방식의 쿼리 파라미터 이름과 1페이지당 건수.
+   * - ``paging.cursor_param``
+     - ``cursor``
+     - ``cursor`` 방식에서 커서를 전달하는 쿼리 파라미터 이름.
+   * - ``paging.next_pointer``
+     -
+     - 다음 커서( ``cursor`` 방식에서는 필수) 또는 다음 URL( ``link`` 방식)을 가리키는 JSON Pointer. ``link`` 방식에서 생략하면 ``rel="next"`` 의 ``Link`` 헤더를 사용합니다.
+   * - ``paging.max_pages``
+     - ``10000``
+     - 페이지 수가 이 값을 초과하면 실패가 됩니다.
+   * - ``max_retry_count``
+     - ``3``
+     - ``429`` 또는 ``5xx`` 응답을 재시도하는 횟수. ``Retry-After`` 에 따라 대기합니다(최대 60초).
+   * - ``connection_timeout`` , ``read_timeout``
+     - ``10000`` , ``30000``
+     - 타임아웃(밀리초).
+
+- ``page`` 와 ``offset`` 은 레코드가 없는 응답에서 종료합니다.
+- ``cursor`` 와 ``link`` 는 다음 값이 없어지면 종료합니다.
+- 스킴, 호스트, 포트가 다른 다음 페이지의 URL은 요청하지 않습니다. 리다이렉트도 따라가지 않습니다.
+- ``urls`` 의 모든 URL에 동일한 ``auth.*`` 와 ``header.*`` 가 전송됩니다.
+  전송해도 되는 서버만 지정하십시오.
+- 자격 증명은 ``auth.token`` 또는 ``auth.password`` 에 지정하십시오. 이 이름의 파라미터는
+  |Fess| 가 암호화합니다. ``urls`` , ``auth.*`` , ``header.*`` 는 스크립트에서 참조할 수 없습니다.
+- 증분 가져오기, OAuth, ``POST`` 에는 대응하지 않습니다. 프록시 설정도 없습니다.
+
+가져오기에 실패한 경우
+~~~~~~~~~~~~~~~~~~~~~~
+
+다음의 경우에는 해당 데이터 설정의 크롤링이 실패합니다.
+
+- 응답 상태가 ``2xx`` 가 아님
+- 응답이 비어 있거나 파싱할 수 없음
+- ``root_path`` 가 어디에도 일치하지 않음
+- ``paging.max_pages`` 를 초과함
+
+이유는 URL의 쿼리를 제외한 형태로 장애 URL에 기록됩니다. 다른 URL의 읽기는 계속합니다.
+|Fess| 15.11 이후에서는 이전 크롤링까지 등록한 문서가 남습니다.
+그 이전 버전에서는 이번에 읽어 들이지 않은 문서가 삭제됩니다.
+
+.. note::
+
+   ``page`` 나 ``offset`` 방식에서, 마지막 페이지 다음에 ``404`` 를 반환하는 API나
+   ``root_path`` 의 키 자체를 반환하지 않게 되는 API는 이 이유로 크롤링이 실패합니다.
+
+레코드의 권한 사용하기
+----------------------
+
+레코드가 사용자나 그룹의 이름을 가지고 있는 경우에는 이를 문서의 권한으로 사용할 수 있습니다.
+파일과 URL 모두에서 사용할 수 있습니다.
+
+::
+
+    role.user_pointer=/acl/users
+    role.group_pointer=/acl/groups
+    default_permissions={role}admin
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - 파라미터
+     - 설명
+   * - ``role.user_pointer`` , ``role.group_pointer``
+     - 각 레코드 안( ``root_path`` 의 하위)의 이름 또는 이름 배열을 가리키는 JSON Pointer.
+   * - ``default_permissions``
+     - ``{role}admin`` 과 같은 권한(쉼표 구분). ``json.roles`` 에 추가합니다. 위의 파라미터 중 하나를 지정한 경우에만 사용됩니다.
+
+플러그인은 권한을 직접 설정하지 않고 ``json.roles`` 로 스크립트에 전달합니다.
+적용하려면 스크립트에 다음 줄을 지정합니다.
+
+::
+
+    role=json.roles
+
+``json.roles`` 에는 다음이 담깁니다.
+
+- Pointer가 가리키는 레코드 안의 사용자 이름과 그룹 이름
+- ``default_permissions``
+- 데이터 설정의 **권한** 항목
+
+.. warning::
+
+   **권한** 항목에서 ``{role}guest`` 를 삭제하십시오. 새 데이터 설정에는 기본으로 입력되어 있으며,
+   항목의 다른 값과 마찬가지로 ``json.roles`` 에 추가되므로, 삭제하기 전까지는 로그인하지 않고도 모든 문서를 검색할 수 있습니다.
+
+``json.roles`` 를 참조하는 스크립트 값이 없으면 문서의 권한은 **권한** 항목뿐이며,
+Pointer와 ``default_permissions`` 는 효과가 없습니다.
+
+이름은 |Fess| 가 사용자나 그룹을 식별하는 이름과 일치시키십시오.
+오브젝트나 백슬래시를 포함하는 이름은 경고를 출력하고 건너뜁니다.
+이름이 없는 레코드에는 ``default_permissions`` 와 **권한** 항목의 권한만 설정되며, 둘 다 비어 있는 경우
+해당 문서는 검색 결과에 표시되지 않습니다. ``default_permissions`` 에 ``{role}guest`` 를 지정하면
+로그인하지 않고도 모든 문서를 검색할 수 있게 됩니다.
+
+.. warning::
+
+   권한을 변경해도 이전 버전의 문서가 항상 바로 삭제되는 것은 아닙니다. 권한은 문서 ID의 일부이므로,
+   변경된 레코드는 새로운 문서로 등록되고, 이전 문서는 유효 기간(클린업 기간,
+   기본값은 3일)이 만료될 때까지 이전 권한으로 검색할 수 있습니다. ``json.roles`` 를 처음 사용하기 전에
+   등록한 문서(일반적으로 ``{role}guest`` 를 가집니다)도 마찬가지입니다.
+
+   스크립트가 ``json.roles`` 를 사용하고 데이터 설정이 ``urls`` 만 읽어 들이는 경우에는,
+   데이터 설정에 지정하지 않았다면 ``keep_expires_docs=false`` 가 설정됩니다.
+   따라서 정상 종료한 크롤링은 이번에 다시 등록하지 않은 문서를 삭제합니다
+   (스크립트에서 실패한 레코드의 문서도 포함됩니다).
+
+   ``files`` 나 ``directories`` 를 사용하는 경우에는 파일이 없거나 손상되어도 크롤링이 실패하지 않으므로
+   설정되지 않습니다. ``keep_expires_docs=false`` 를 직접 지정하면 읽어 들이지 않은 부분의 문서도 삭제됩니다.
 
 스크립트 설정
 -------------
@@ -297,9 +447,11 @@ JSON 오브젝트 최상위 레벨의 필드는 스크립트 내에서 **접두�
 잘못된 파라미터와 오류
 ======================
 
-``format`` , ``include_pattern`` , ``exclude_pattern`` , ``urls`` 에 사용할 수 없는 값을
-지정한 경우에는 파일을 읽어 들이기 전에 크롤링이 종료되며, 해당 파라미터 이름을 포함한
-장애 URL(예: ``JsonDataStore:format`` )이 기록됩니다.
+``format`` , ``include_pattern`` , ``exclude_pattern`` 에 사용할 수 없는 값을 지정한 경우나,
+``urls`` , ``auth.*`` , ``paging.*`` , ``role.*`` , ``default_permissions`` 설정에 오류가 있는 경우에는
+데이터를 읽어 들이기 전에 크롤링이 종료되며, 장애 URL(예: ``JsonDataStore:format`` )이 기록됩니다.
+``urls`` , ``auth.*`` , ``paging.*`` 의 오류는 ``JsonDataStore:urls`` 로,
+``role.*`` 과 ``default_permissions`` 의 오류는 ``JsonDataStore:role`` 로 기록됩니다.
 
 ``max_depth`` 에 숫자가 아닌 값을 지정한 경우에는 로그에 기록된 후 기본값이 사용됩니다.
 

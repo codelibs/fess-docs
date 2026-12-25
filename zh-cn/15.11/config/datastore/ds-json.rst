@@ -5,8 +5,8 @@ JSON连接器
 概述
 ====
 
-JSON连接器提供从本地文件系统上的JSON文件获取数据并注册到
-|Fess| 索引的功能。
+JSON连接器提供从本地文件系统上的JSON文件或通过HTTP获取的JSON中
+读取数据并注册到 |Fess| 索引的功能。
 
 此功能需要 ``fess-ds-json`` 插件。
 
@@ -20,13 +20,13 @@ JSON连接器提供从本地文件系统上的JSON文件获取数据并注册到
 
 .. note::
 
-   此连接器仅面向本地文件系统上的JSON文件。不支持HTTP等远程获取方式，若指定了 ``urls`` 参数，不会被忽略，而是会导致报错。
+   通过HTTP获取（ ``urls`` 参数）以及根据记录设置权限，可在15.11及以后版本的 ``fess-ds-json`` 中使用。
 
 前提条件
 ========
 
 1. 需要安装插件
-2. 需要具有JSON文件的访问权限
+2. 需要具有JSON文件或API的访问权限
 3. 需要了解JSON的结构
 
 插件安装
@@ -148,10 +148,10 @@ JSON连接器提供从本地文件系统上的JSON文件获取数据并注册到
 
 .. note::
 
-   请至少指定 ``files`` 和 ``directories`` 中的一个。
-   两者均为空时将报错。
-   两者并非互斥关系，若同时指定则两者都会被处理。
-   即使同一个文件通过两者都能到达，也只会被读取一次。
+   请至少指定 ``files`` 、 ``directories`` 、 ``urls`` 中的一个。
+   全部为空时将报错。
+   它们并非互斥关系，若指定了多个则全部都会被处理。
+   即使同一个文件通过 ``files`` 和 ``directories`` 都能到达，也只会被读取一次。
 
 文件搜索顺序
 ~~~~~~~~~~~~~~~~~~
@@ -210,6 +210,157 @@ JSON连接器提供从本地文件系统上的JSON文件获取数据并注册到
 
    如果不指定 ``root_path`` ，而直接读取记录跨多行格式化的文档（即包含元信息和数组的所谓包装器格式），系统会尝试按行解析，导致无法获取预期的记录并记录失败。
    对于此类文档，请务必指定 ``root_path`` 。
+
+从URL获取（ ``urls`` ）
+------------------------
+
+指定像REST API这样返回JSON的URL后，将读取响应并进行注册。
+
+::
+
+    urls=https://api.example.com/v1/articles
+    auth.type=bearer
+    auth.token=xxxxxxxx
+    paging.type=cursor
+    paging.next_pointer=/meta/next_cursor
+    root_path=/data
+
+各URL使用 ``GET`` 获取。多个URL用逗号分隔（查询字符串中的逗号不作为分隔符）。
+``format`` 、 ``root_path`` 、 ``file_encoding`` 同样适用于响应。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 12 58
+
+   * - 参数
+     - 默认值
+     - 说明
+   * - ``urls``
+     -
+     - ``http`` / ``https`` 的URL（可指定多个：逗号分隔）。URL中不能指定用户名。
+   * - ``auth.type``
+     - ``none``
+     - ``none`` 、 ``bearer`` （ ``auth.token`` ）、 ``basic`` （ ``auth.username`` 、 ``auth.password`` ）、 ``header`` （ ``auth.header`` 为请求头名称， ``auth.token`` 为其值）之一。
+   * - ``header.<名称>``
+     -
+     - 要添加的请求头。
+   * - ``paging.type``
+     - ``none``
+     - ``none`` 、 ``page`` 、 ``offset`` 、 ``cursor`` 、 ``link`` 之一。
+   * - ``paging.page_param`` 、 ``paging.start``
+     - ``page`` 、 ``1``
+     - ``page`` 方式的查询参数名和起始页码。
+   * - ``paging.offset_param`` 、 ``paging.limit_param`` 、 ``paging.limit``
+     - ``offset`` 、 ``limit`` 、 ``100``
+     - ``offset`` 方式的查询参数名和每页条数。
+   * - ``paging.cursor_param``
+     - ``cursor``
+     - ``cursor`` 方式中传递游标的查询参数名。
+   * - ``paging.next_pointer``
+     -
+     - 指向下一个游标（ ``cursor`` 方式中必填）或下一个URL（ ``link`` 方式）的JSON Pointer。在 ``link`` 方式中省略时，使用 ``rel="next"`` 的 ``Link`` 响应头。
+   * - ``paging.max_pages``
+     - ``10000``
+     - 页数超过此值时视为失败。
+   * - ``max_retry_count``
+     - ``3``
+     - 对 ``429`` 或 ``5xx`` 响应进行重试的次数。按照 ``Retry-After`` 等待（最长60秒）。
+   * - ``connection_timeout`` 、 ``read_timeout``
+     - ``10000`` 、 ``30000``
+     - 超时时间（毫秒）。
+
+- ``page`` 和 ``offset`` 在收到没有记录的响应时结束。
+- ``cursor`` 和 ``link`` 在没有下一个值时结束。
+- 不会请求协议、主机或端口不同的下一页URL。也不会跟随重定向。
+- ``urls`` 中的所有URL都会发送相同的 ``auth.*`` 和 ``header.*`` 。
+  请仅指定允许向其发送这些信息的服务器。
+- 请将凭据指定在 ``auth.token`` 或 ``auth.password`` 中。使用这些名称的参数会由
+  |Fess| 进行加密。脚本中无法引用 ``urls`` 、 ``auth.*`` 、 ``header.*`` 。
+- 不支持增量获取、OAuth和 ``POST`` 。也没有代理设置。
+
+获取失败时
+~~~~~~~~~~
+
+在以下情况下，该数据存储配置的爬取将失败。
+
+- 响应状态不是 ``2xx``
+- 响应为空或无法解析
+- ``root_path`` 未匹配到任何内容
+- 超过了 ``paging.max_pages``
+
+原因会以去除查询字符串后的URL记录到失败URL中。其他URL的读取会继续进行。
+在 |Fess| 15.11及以后版本中，之前的爬取所注册的文档会保留。
+在更早的版本中，本次未读取到的文档会被删除。
+
+.. note::
+
+   在 ``page`` 或 ``offset`` 方式中，对于在最后一页之后返回 ``404`` 的API，
+   或不再返回 ``root_path`` 的键本身的API，爬取会因此原因而失败。
+
+使用记录中的权限
+----------------
+
+如果记录中包含用户或组的名称，可以将其用作文档的权限。
+文件和URL均可使用。
+
+::
+
+    role.user_pointer=/acl/users
+    role.group_pointer=/acl/groups
+    default_permissions={role}admin
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - 参数
+     - 说明
+   * - ``role.user_pointer`` 、 ``role.group_pointer``
+     - 指向各记录内（ ``root_path`` 之下）的名称或名称数组的JSON Pointer。
+   * - ``default_permissions``
+     - 类似 ``{role}admin`` 的权限（逗号分隔）。会添加到 ``json.roles`` 。仅在指定了上述任一参数时使用。
+
+插件本身不设置权限，而是将其作为 ``json.roles`` 提供给脚本。
+要应用这些权限，请在脚本中指定以下行。
+
+::
+
+    role=json.roles
+
+``json.roles`` 包含以下内容：
+
+- Pointer所指向的记录中的用户名和组名
+- ``default_permissions``
+- 数据存储配置的 **权限** 栏
+
+.. warning::
+
+   请从 **权限** 栏中删除 ``{role}guest`` 。新建的数据存储配置默认填有该值，
+   它会与该栏的其他值一样被添加到 ``json.roles`` ，因此在删除之前，无需登录即可搜索到所有文档。
+
+如果没有任何脚本值引用 ``json.roles`` ，文档的权限只有 **权限** 栏的值，
+Pointer和 ``default_permissions`` 不起作用。
+
+名称必须与 |Fess| 用于识别用户和组的名称一致。
+对象以及包含反斜杠的名称会输出警告并被跳过。
+没有名称的记录只会设置 ``default_permissions`` 和 **权限** 栏的权限，如果两者都为空，
+则该文档不会显示在搜索结果中。如果在 ``default_permissions`` 中指定 ``{role}guest`` ，
+无需登录即可搜索到所有文档。
+
+.. warning::
+
+   即使更改了权限，旧版本的文档也未必会立即删除。由于权限是文档ID的一部分，
+   发生变更的记录会作为新文档注册，而旧文档在有效期（清理周期，
+   默认为3天）届满之前，仍可按以前的权限被搜索到。在首次使用 ``json.roles`` 之前
+   注册的文档（通常带有 ``{role}guest`` ）也是如此。
+
+   如果脚本使用 ``json.roles`` ，且数据存储配置只读取 ``urls`` ，
+   则在配置中未指定该参数时，会设置 ``keep_expires_docs=false`` 。
+   因此，正常结束的爬取会删除本次未重新注册的文档
+   （包括在脚本中处理失败的记录的文档）。
+
+   使用 ``files`` 或 ``directories`` 时，由于文件缺失或损坏不会导致爬取失败，
+   因此不会设置该参数。如果自行指定 ``keep_expires_docs=false`` ，未读取到的部分对应的文档也会被删除。
 
 脚本设置
 --------------
@@ -278,7 +429,9 @@ JSON对象的顶层字段在脚本中可作为 **无前缀的变量**
 参数错误与报错
 ==========================
 
-若为 ``format`` 、 ``include_pattern`` 、 ``exclude_pattern`` 、 ``urls`` 指定了无法使用的值，则会在读取文件之前结束爬取，并记录包含该参数名的失败URL（例：``JsonDataStore:format`` ）。
+若为 ``format`` 、 ``include_pattern`` 、 ``exclude_pattern`` 指定了无法使用的值，或 ``urls`` 、 ``auth.*`` 、 ``paging.*`` 、 ``role.*`` 、 ``default_permissions`` 的设置有误，则会在读取数据之前结束爬取，并记录失败URL（例： ``JsonDataStore:format`` ）。
+``urls`` 、 ``auth.*`` 、 ``paging.*`` 的错误记录为 ``JsonDataStore:urls`` ，
+``role.*`` 和 ``default_permissions`` 的错误记录为 ``JsonDataStore:role`` 。
 
 若为 ``max_depth`` 指定了非数值，则会在记录到日志后使用默认值。
 
