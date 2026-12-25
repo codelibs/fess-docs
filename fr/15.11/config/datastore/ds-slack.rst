@@ -332,6 +332,13 @@ Script :
 
     role=message.roles
 
+.. warning::
+
+   Supprimez ``{role}guest`` du champ « Autorisations » de la configuration du magasin de données. L'interface d'administration le
+   préremplit, et c'est le rôle attribué aux utilisateurs anonymes (non connectés). S'il est conservé, il est ajouté aux
+   rôles de chaque document même avec ``role=message.roles``, et le contenu des canaux privés devient consultable sans
+   connexion. Si les documents des canaux publics ont besoin de lecteurs, définissez ``default_permissions``.
+
 Comportement fail-closed
 ------------------------
 

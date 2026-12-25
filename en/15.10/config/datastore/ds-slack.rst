@@ -327,6 +327,13 @@ Script:
 
     role=message.roles
 
+.. warning::
+
+   Remove ``{role}guest`` from the "Permissions" field of the data store configuration. The admin console pre-fills it,
+   and it is the role given to anonymous (not logged in) searchers. If it is left in place, it is added to the roles of
+   every document even with ``role=message.roles``, and private channel content becomes searchable without logging in.
+   If public channel documents need an audience, set ``default_permissions``.
+
 Fail-Closed Behavior
 --------------------
 

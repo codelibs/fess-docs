@@ -303,7 +303,7 @@ With ``permission_sync=false``, only ``default_permissions`` and the "Permission
    Clear the "Permissions" field of the data store configuration. The admin console pre-fills it with ``{role}guest``,
    which is the role given to anonymous (not logged in) searchers. If it is left in place, it is merged into the roles of every document
    and all Backlog content becomes searchable without logging in.
-   With ``permission_sync=true``, the connector logs a warning per project when a guest role ends up among its roles.
+   With ``permission_sync=true``, the connector logs a warning once per crawl when the documents get a guest role.
 
 Points to know before relying on the member roles:
 

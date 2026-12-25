@@ -480,6 +480,10 @@ OAuth（ACS）
 
 ``default_permissions`` （逗号分隔）会在上述所有映射之后进行合并，即使 SharePoint 对该项目完全没有返回任何角色（``role.skip=true`` 和“SharePoint 未返回任何内容”这两种情况都属于此类）也同样会应用。最终的角色列表是数据设置的静态权限设置、SharePoint 派生的角色（除非被跳过）以及 ``default_permissions`` 三者的并集，并经过去重。
 
+.. warning::
+
+   请从数据存储配置的“权限”字段中删除 ``{role}guest``\ 。管理界面会预先填入该值，而它是授予匿名（未登录）搜索用户的角色。如果保留，它会与从SharePoint获取的权限一起添加到每个文档的角色中，使SharePoint的内容无需登录即可搜索。如果未获得SharePoint权限的文档需要可见对象，请设置 ``default_permissions``\ 。
+
 子站点和托管路径
 ================
 

@@ -332,6 +332,13 @@ Script:
 
     role=message.roles
 
+.. warning::
+
+   Elimine ``{role}guest`` del campo «Permisos» de la configuración del almacén de datos. La pantalla de administración lo
+   rellena de antemano, y es el rol que se asigna a los buscadores anónimos (sin sesión iniciada). Si se deja, se añade a
+   los roles de todos los documentos incluso con ``role=message.roles``, y el contenido de los canales privados pasa a ser
+   buscable sin iniciar sesión. Si los documentos de los canales públicos necesitan lectores, defina ``default_permissions``.
+
 Comportamiento de Fallo Cerrado (Fail-Closed)
 ---------------------------------------------
 

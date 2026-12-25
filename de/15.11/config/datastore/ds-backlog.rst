@@ -303,7 +303,7 @@ Mit ``permission_sync=false`` gelten nur ``default_permissions`` und das Feld �
    Leeren Sie das Feld „Berechtigungen“ der Datenspeicher-Konfiguration. Die Verwaltungsoberfläche füllt es vorab mit ``{role}guest``,
    der Rolle, die anonyme (nicht angemeldete) Suchende erhalten. Bleibt es stehen, wird es mit den Rollen jedes Dokuments zusammengeführt
    und alle Backlog-Inhalte werden ohne Anmeldung durchsuchbar.
-   Bei ``permission_sync=true`` protokolliert der Konnektor pro Projekt eine Warnung, wenn eine Gastrolle unter seinen Rollen landet.
+   Bei ``permission_sync=true`` protokolliert der Konnektor einmal pro Crawl eine Warnung, wenn die Dokumente eine Gastrolle erhalten.
 
 Was Sie wissen sollten, bevor Sie sich auf die Mitgliederrollen verlassen:
 

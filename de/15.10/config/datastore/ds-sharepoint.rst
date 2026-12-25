@@ -589,6 +589,14 @@ endgültige Rollenliste ist die – dedupliziert – Vereinigung aus der statisc
 Permission-Einstellung der Datenspeicher-Konfiguration, den von SharePoint abgeleiteten Rollen
 (sofern nicht übersprungen) und ``default_permissions``.
 
+.. warning::
+
+   Entfernen Sie ``{role}guest`` aus dem Feld „Berechtigungen“ der Datenspeicher-Konfiguration. Die Administrationsoberfläche füllt
+   es vorab aus; es ist die Rolle, die anonyme (nicht angemeldete) Suchende erhalten. Bleibt es stehen, wird es zusätzlich
+   zu den Berechtigungen aus SharePoint den Rollen jedes Dokuments hinzugefügt, und SharePoint-Inhalte werden ohne
+   Anmeldung durchsuchbar. Benötigen Dokumente, für die SharePoint keine Berechtigung liefert, einen Leserkreis, setzen
+   Sie ``default_permissions``.
+
 Subsites und verwaltete Pfade
 =============================
 

@@ -653,6 +653,13 @@ renvoyé ». La liste de rôles finale est l'union du paramètre de permission 
 la configuration de données, des rôles dérivés de SharePoint (sauf s'ils sont ignorés)
 et de ``default_permissions``, après suppression des doublons.
 
+.. warning::
+
+   Supprimez ``{role}guest`` du champ « Permissions » de la configuration du Data Store. L'interface d'administration le
+   préremplit, et c'est le rôle attribué aux utilisateurs anonymes (non connectés). S'il est conservé, il est ajouté aux
+   rôles de chaque document en plus des permissions issues de SharePoint, et le contenu de SharePoint devient consultable
+   sans connexion. Si les documents sans permission SharePoint ont besoin de lecteurs, définissez ``default_permissions``.
+
 Sous-sites et chemins d'accès gérés
 ===================================
 

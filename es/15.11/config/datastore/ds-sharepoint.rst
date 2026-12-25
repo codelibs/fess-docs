@@ -544,6 +544,14 @@ incluso cuando SharePoint no devolvió ningún rol para el elemento, el caso que
 duplicados, del ajuste estático de permisos de la configuración de datos, los roles derivados de
 SharePoint (salvo que se omitan) y ``default_permissions``.
 
+.. warning::
+
+   Elimine ``{role}guest`` del campo «Permisos» de la configuración del almacén de datos. La pantalla de administración lo
+   rellena de antemano, y es el rol que se asigna a los buscadores anónimos (sin sesión iniciada). Si se deja, se añade a
+   los roles de todos los documentos junto con los permisos obtenidos de SharePoint, y el contenido de SharePoint pasa a
+   ser buscable sin iniciar sesión. Si los documentos sin permisos de SharePoint necesitan lectores, defina
+   ``default_permissions``.
+
 Subsitios y rutas administradas
 ===============================
 

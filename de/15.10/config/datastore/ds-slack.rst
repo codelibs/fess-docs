@@ -331,6 +331,13 @@ Skript:
 
     role=message.roles
 
+.. warning::
+
+   Entfernen Sie ``{role}guest`` aus dem Feld „Berechtigungen“ der Datenspeicher-Konfiguration. Die Administrationsoberfläche füllt
+   es vorab aus; es ist die Rolle, die anonyme (nicht angemeldete) Suchende erhalten. Bleibt es stehen, wird es auch mit
+   ``role=message.roles`` den Rollen jedes Dokuments hinzugefügt, und Inhalte privater Kanäle werden ohne Anmeldung
+   durchsuchbar. Benötigen Dokumente öffentlicher Kanäle einen Leserkreis, setzen Sie ``default_permissions``.
+
 Fail-Closed-Verhalten
 ---------------------
 

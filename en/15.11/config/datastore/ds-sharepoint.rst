@@ -545,6 +545,13 @@ even when SharePoint returned no role for the item at all - the case both ``role
 static Permission setting, the SharePoint-derived roles (unless skipped), and
 ``default_permissions``, de-duplicated.
 
+.. warning::
+
+   Remove ``{role}guest`` from the "Permissions" field of the data store configuration. The admin console pre-fills it,
+   and it is the role given to anonymous (not logged in) searchers. If it is left in place, it is added to the roles of
+   every document along with the permissions from SharePoint, and SharePoint content becomes searchable without logging in.
+   If documents that get no permission from SharePoint need an audience, set ``default_permissions``.
+
 Subsites and Managed Paths
 ==========================
 
