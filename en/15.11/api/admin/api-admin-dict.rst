@@ -180,8 +180,8 @@ The fields of each item in the ``settings`` array of the response differ by dict
           {
             "id": 1,
             "dict_id": "ZjA5...synonym.txt",
-            "inputs": "検索\nサーチ",
-            "outputs": "検索\nサーチ\nリサーチ"
+            "inputs": "car\nautomobile",
+            "outputs": "car\nautomobile\nvehicle"
           }
         ],
         "total": 1
@@ -234,8 +234,8 @@ Response
         "setting": {
           "id": 1,
           "dict_id": "ZjA5...synonym.txt",
-          "inputs": "検索\nサーチ",
-          "outputs": "検索\nサーチ\nリサーチ"
+          "inputs": "car\nautomobile",
+          "outputs": "car\nautomobile\nvehicle"
         }
       }
     }
@@ -259,8 +259,8 @@ Request Body (synonym example)
 .. code-block:: json
 
     {
-      "inputs": "検索\nサーチ",
-      "outputs": "検索\nサーチ\nリサーチ"
+      "inputs": "car\nautomobile",
+      "outputs": "car\nautomobile\nvehicle"
     }
 
 Response
@@ -297,8 +297,8 @@ Request Body (synonym example)
 
     {
       "id": 1,
-      "inputs": "検索\nサーチ",
-      "outputs": "検索\nサーチ\nリサーチ\nsearch"
+      "inputs": "car\nautomobile",
+      "outputs": "car\nautomobile\nvehicle\nsearch"
     }
 
 Response
@@ -438,7 +438,7 @@ The fields of the request body and response for creating and updating dictionary
 
    For ``synonym``, ``inputs`` and ``outputs`` (and ``inputs`` of ``mapping``) take one word per line, separated by a newline (``\n`` in a JSON string).
    For ``synonym``, a value that contains a comma (``,``) or ``=>`` is rejected, because the dictionary file format uses these as separators.
-   For example, ``"inputs": "検索,サーチ"`` is rejected, while ``"inputs": "検索\nサーチ"`` is accepted.
+   For example, ``"inputs": "car,automobile"`` is rejected, while ``"inputs": "car\nautomobile"`` is accepted.
 
 Usage Examples
 ==============
@@ -468,8 +468,8 @@ Add an Item to the Synonym Dictionary
          -H "Authorization: Bearer YOUR_TOKEN" \
          -H "Content-Type: application/json" \
          -d '{
-           "inputs": "検索\nサーチ",
-           "outputs": "検索\nサーチ\nリサーチ"
+           "inputs": "car\nautomobile",
+           "outputs": "car\nautomobile\nvehicle"
          }'
 
 Upload a Synonym Dictionary File

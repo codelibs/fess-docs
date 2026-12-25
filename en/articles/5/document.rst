@@ -1,6 +1,13 @@
+.. meta::
+   :robots: noindex, follow
+
 =======================================
 Part 5: Tokenizing for Full-Text Search
 =======================================
+
+.. warning::
+
+   **This article is outdated.** It was written for Fess 13.4 or earlier, which used Elasticsearch. Current releases use OpenSearch, and screens, settings and steps have changed. For current information, see :doc:`../guide-09`.
 
 In full-text search, a query only matches a document when their **words (tokens)** line up — so how text is broken into tokens directly determines search quality. This article introduces the **Analyzer**, the component that turns text into those tokens. Fess uses OpenSearch (or Elasticsearch) as its search engine, which builds on Apache Lucene; the Analyzer described here is a Lucene feature.
 

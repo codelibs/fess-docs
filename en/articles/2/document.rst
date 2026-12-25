@@ -1,6 +1,13 @@
+.. meta::
+   :robots: noindex, follow
+
 ===============================
 Part 2: Migrate from GSS to FSS
 ===============================
+
+.. warning::
+
+   **This article is outdated.** It was written for Fess 13.4 or earlier, which used Elasticsearch. Current releases use OpenSearch, and screens, settings and steps have changed. For current information, see :doc:`../guide-03`.
 
 Last time, we introduced how to build and use the full-text search server Fess.
 This time, we will explain how to incorporate a search service into your website using the Fess server that we have built.

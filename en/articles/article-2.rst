@@ -1,6 +1,13 @@
-====================================================================
-Building an Elasticsearch-based Search Server with Fess - Role-based Search
-====================================================================
+.. meta::
+   :robots: noindex, follow
+
+========================================================================
+Building an OpenSearch-based Search Server with Fess - Role-based Search
+========================================================================
+
+.. warning::
+
+   **This article is outdated.** It was written for Fess 15.3. For current instructions, see :doc:`guide-05`.
 
 Introduction
 ========
@@ -8,7 +15,7 @@ Introduction
 In this article, we will introduce the role-based search feature, which is one of the distinctive features of Fess.
 
 This article uses Fess 15.3.0 for the explanation.
-For information on how to build Fess, please refer to the\ `Introduction <https://fess.codelibs.org/ja/articles/article-1.html>`__\.
+For information on how to build Fess, please refer to the\ :doc:`Introduction <article-1>`\.
 
 Target Audience
 ========
@@ -53,7 +60,7 @@ Settings for Using Role-based Search
 ====================================
 
 It is assumed that Fess 15.3.0 is installed.
-If you have not installed it yet, please refer to the\ `Introduction <https://fess.codelibs.org/ja/articles/article-1.html>`__\ and install it.
+If you have not installed it yet, please refer to the\ :doc:`Introduction <article-1>`\ and install it.
 
 This time, we will explain role-based search using Fess's user management feature.
 
@@ -184,7 +191,7 @@ Since search results can be differentiated by user attributes, it is possible to
 References
 ========
 
--  `Fess <https://fess.codelibs.org/ja/>`__
+-  `Fess <https://fess.codelibs.org/>`__
 
 .. |image0| image:: ../../resources/images/en/article/3/role-1.png
 .. |image2| image:: ../../resources/images/en/article/3/logout.png

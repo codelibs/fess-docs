@@ -83,6 +83,7 @@ Data Store Connectors
 
 The following data store plugins are published for 15.10.
 Configuration details are in each connector's reference.
+For what each plugin imports and whether it carries over source permissions, see :doc:`connectors`.
 
 .. list-table::
    :header-rows: 1
@@ -240,7 +241,9 @@ What to Read Next
 - To understand how Fess is structured and how to read through the articles: :doc:`guide-01`
 - To get it running locally first: :doc:`guide-02`
 - To add search to an existing site: :doc:`guide-03`
+- To see every source Fess can crawl: :doc:`connectors`
 - To search data in databases or SaaS: :doc:`datastore-basics`
+- To run on a network without internet access: :doc:`self-hosted-offline-search`
 - To reflect file server permissions in search results: :doc:`file-server-search`
 - To have generative AI answer from internal documents: :doc:`guide-19`
 - To prepare for growth in scale: :doc:`guide-14`

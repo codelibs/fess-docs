@@ -84,9 +84,9 @@ Check the above logs in case of problems with operation.
 Change log level
 ----------------
 
-You can change the log level value of the output log in General on the management screen.
+You can change the log level value of the output log in General on the admin screen.
 If you want to configure more detailed log settings, you can change them in ``app/WEB-INF/classes/log4j2.xml`` or ``/etc/fess/log4j2.xml``.
 By default, the output is at WARN level.
 
 Crawler logs are output at INFO level by default.
-If you want to change the log level, specify it using the logLevel(String) method in the crawl job settings on the management screen.
+If you want to change the log level, specify it using the logLevel(String) method in the crawl job settings on the admin screen.

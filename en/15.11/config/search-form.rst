@@ -19,7 +19,7 @@ Place the following code in the location where you want to have a search form wi
 
     <form id="searchForm" method="get" action="https://search.n2sm.co.jp/search/">
     <input id="query" type="text" name="q" maxlength="1000" autocomplete="off">
-    <input type="submit" name="search" value="検索">
+    <input type="submit" name="search" value="Search">
     </form>
 
 Please adjust it as needed using CSS to match the design of your site by adding class names through the class attribute.

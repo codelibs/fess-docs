@@ -55,7 +55,7 @@ v2 responses are returned in the ``response`` envelope.
         "data": [
           {
             "title": "Fess - Open Source Enterprise Search Server",
-            "url": "https://fess.codelibs.org/ja/",
+            "url": "https://fess.codelibs.org/",
             "content_description": "<strong>Fess</strong> is easy to deploy...",
             "host": "fess.codelibs.org",
             "mimetype": "text/html"

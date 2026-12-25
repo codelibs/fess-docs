@@ -52,7 +52,7 @@ Target
 ::::::
 
 Expands the word entered in the source field with the converted word.
-For example, to treat "TV" as both "TV" and "テレビ", enter "TV" in the source field and enter "TV" and "テレビ" in the target field.
+For example, to treat "TV" as both "TV" and "television", enter "TV" in the source field and enter "TV" and "television" in the target field.
 
 .. note::
 
@@ -69,23 +69,23 @@ Upload
 
 You can upload in the synonym dictionary format provided by Apache Lucene.
 Since synonyms replace one word group with another word group, the dictionary notation uses commas (,) and conversion (=>).
-For example, to replace "TV" with "テレビ", use => and write as follows:
+For example, to replace "TV" with "television", use => and write as follows:
 
 ::
 
-    TV=>テレビ
+    TV=>television
 
-To treat "fess" and "フェス" as equivalent, write as follows:
+To treat "car" and "automobile" as equivalent, write as follows:
 
 ::
 
-    fess,フエス=>fess,フエス
+    car,automobile=>car,automobile
 
 In cases like above, you can omit => and write as follows:
 
 ::
 
-    fess,フエス
+    car,automobile
 
 Related Topics
 ==============

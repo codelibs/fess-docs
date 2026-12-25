@@ -1,28 +1,22 @@
-================
-Installation Guide
-================
+==========================================
+Trying Fess on Windows with Docker Desktop
+==========================================
 
-Installation Methods
-====================
+About This Page
+===============
 
-Fess provides distributions in ZIP archives, RPM/DEB packages, and Docker images.
-Using Docker allows you to easily set up Fess on Windows, Mac, and other platforms.
+This page walks through trying |Fess| on **Windows with Docker Desktop**, from installing Docker Desktop to logging in for the first time.
+It is a setup for evaluation, not for production use or load testing.
 
-.. note::
+For other platforms, other packages, and production environments, see the installation guide:
 
-   This page explains setup on **Windows using Docker**. Users on Linux or macOS can follow similar steps, but the Docker Desktop installation differs by platform.
-   For details, refer to the `Docker <https://docs.docker.com/get-docker/>`_ documentation.
+- :doc:`Installation Guide <15.10/install/index>` — overview of all installation methods
+- :doc:`Docker <15.10/install/install-docker>` — Docker and Docker Compose in detail
+- :doc:`Linux <15.10/install/install-linux>` — ZIP, RPM, and DEB packages
+- :doc:`Windows <15.10/install/install-windows>` — ZIP package without Docker
+- :doc:`System requirements <15.10/install/prerequisites>`
 
-For production environments, be sure to refer to :doc:`15.10/install/index`.
-For system requirements, see :doc:`15.10/install/prerequisites`.
-
-.. warning::
-
-   **Important Notes for Production Environments**
-
-   This page describes a setup for trying out Fess. For production environments or load testing,
-   set up a dedicated OpenSearch server by referring to :doc:`15.10/install/install-docker` or
-   :doc:`15.10/install/index`.
+To try |Fess|, give Docker at least 4 GB of memory and have at least 10 GB of free disk space.
 
 Setup Overview
 --------------
@@ -74,8 +68,17 @@ After clicking "Skip tutorial", the Dashboard will be displayed.
 Configuration
 =============
 
-To allow OpenSearch to run as a Docker container, adjust the "vm.max_map_count" value on the OS side.
-The configuration method differs depending on your environment, so refer to "`Set vm.max_map_count to at least 262144 <https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html#_set_vm_max_map_count_to_at_least_262144>`_" for configuration methods for each environment.
+OpenSearch needs the kernel setting ``vm.max_map_count`` to be 262144 or higher.
+With the WSL 2 backend of Docker Desktop, open a command prompt and set the value in the ``docker-desktop`` distribution:
+
+.. code-block:: bat
+
+    wsl -d docker-desktop
+    sysctl -w vm.max_map_count=262144
+    exit
+
+If OpenSearch stops starting after you restart Windows or Docker Desktop, check this value again.
+For Linux and other environments, see `Configure important host settings <https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/#configure-important-host-settings>`__ in the OpenSearch documentation.
 
 Setting Up Fess
 ===============
@@ -134,13 +137,13 @@ The default administrator account username/password is admin/admin.
 
 .. warning::
 
-   **Important Security Notice**
+   At the first login, |Fess| asks you to set a new administrator password (8 characters or more).
 
-   Be sure to change the default password.
-   Especially in production environments, it is strongly recommended to change the password immediately after the first login.
+Users, roles, and groups are managed by |Fess| itself, under **User** in the left menu of the admin UI.
+By default, users who have the ``admin`` role are administrators (the ``authentication.admin.roles`` setting).
 
-The administrator account is managed by the application server.
-In Fess's admin UI, users authenticated with the fess role by the application server are treated as administrators.
+The search screen has nothing to find until you crawl something.
+To crawl a first website and search it, continue with :doc:`Crawl Configuration and Search <quick-start>` in the Quick Start Guide.
 
 Other
 =====
@@ -172,17 +175,19 @@ To stop and remove containers:
 Changing Administrator Password
 --------------------------------
 
-You can change the password on the User edit page in the admin UI.
+To change the password again after the first login:
 
 1. Access http://localhost:8080/admin/ and log in.
-2. Select "User" from the top-right menu.
-3. Open the edit page for the admin user and change the password.
+2. In the left menu, select **User** → **User**.
+3. Click the ``admin`` user, and then click **Edit**.
+4. Enter the new password in **Password** and **Password (Confirm)**, and click **Update**.
 
 Next Steps
 ==========
 
 Now that Fess is set up, refer to the following documentation to get started:
 
+- :doc:`quick-start` — Crawl your first site, and then try your own data
 - :doc:`15.10/install/run` — Detailed startup, stop, and configuration
 - :doc:`15.10/admin/index` — Administrator guide (crawl settings, user management, etc.)
 - :doc:`15.10/user/index` — User guide (how to search)

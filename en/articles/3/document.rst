@@ -1,6 +1,13 @@
+.. meta::
+   :robots: noindex, follow
+
 ==============================
 Part 3: Web Scraping with Fess
 ==============================
+
+.. warning::
+
+   **This article is outdated.** It was written for Fess 13.4 or earlier, which used Elasticsearch. Current releases use OpenSearch, and screens, settings and steps have changed. For current information, see :doc:`../../15.10/config/crawler-advanced`.
 
 In our previous article, we showed you how to add site search to your existing site.
 This time, we would like to introduce the web scraping function of Fess.

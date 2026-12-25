@@ -96,7 +96,7 @@ The content of downloaded/uploaded CSV file is 5 column. The first line is a hea
 ::
 
     "SuggestWord","Reading","Permissions","Labels","Boost"
-    "fess","ふぇす","{role}role1","label1","100"
+    "fess","fess","{role}role1","label1","100"
 
 .. note::
    In the Permissions column, specify each value with one of ``{role}``, ``{user}`` and ``{group}``, such as ``{role}role1`` (separate multiple values with commas). A value without a prefix, such as ``role1``, is not treated as a role, and the word is not suggested to users who have that role. A row with a ``(deny)`` entry is not registered (see Permissions above).
