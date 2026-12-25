@@ -36,7 +36,7 @@ Virtual Host Header Configuration
 To enable the virtual host feature, configure the mapping between HTTP request headers
 and virtual host keys. There are two ways to do this:
 
-- **Admin UI (recommended)**: Enter the setting in the "Virtual Host" field under "System" -> "General".
+- **Admin console (recommended)**: Enter the setting in the "Virtual Host" field under "System" -> "General".
   This value is saved as a system setting and persists across restarts. It takes precedence over
   ``virtual.host.headers`` in ``fess_config.properties``.
 - **Configuration file**: Set the ``virtual.host.headers`` property in ``fess_config.properties``.
@@ -75,15 +75,15 @@ Virtual host keys have the following restrictions:
 - Only alphanumeric characters and underscores (``a-zA-Z0-9_``) are allowed. Other characters are automatically removed.
 - The following key names are reserved and cannot be used: ``admin``, ``common``, ``error``, ``login``, ``profile``
 
-Admin UI Configuration
-=======================
+Admin Console Configuration
+===========================
 
 Crawl Configuration
 --------------------
 
 By specifying a virtual host in web crawl settings, you can separate content:
 
-1. Log in to the admin UI
+1. Log in to the admin console
 2. Create a crawl configuration under "Crawler" -> "Web"
 3. In the "Virtual Host" field, select the configured virtual host key (multiple selections allowed)
 4. Content crawled with this configuration will only be searchable from the specified virtual host
@@ -254,7 +254,7 @@ Best Practices
 Limitations
 ===========
 
-- The admin UI is shared across all tenants
+- The admin console is shared across all tenants
 - System settings affect all tenants
 - Some features may not support virtual hosts
 

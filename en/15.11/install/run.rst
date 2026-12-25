@@ -218,12 +218,12 @@ Search Screen
 The Fess search screen will be displayed. In the initial state, no search results will be displayed because no crawl configuration has been performed.
 
 The search screen is ``bootstrap``, the theme bundled with |Fess|. To change how it looks,
-install another theme from "System" > "Theme" in the admin screen or with
+install another theme from "System" > "Theme" in the admin console or with
 ``bin/fess-setup install theme <name>`` (see :doc:`fess-setup`), or copy the bundled theme and
 change the copy (see :ref:`theme-customize-bundled`).
 
-Admin Screen
-------------
+Admin Console
+-------------
 
 **URL**: http://localhost:8080/admin
 
@@ -242,14 +242,14 @@ Default administrator account:
 Initial Setup
 =============
 
-After logging into the admin screen, perform the following initial configuration.
+After logging into the admin console, perform the following initial configuration.
 
 Step 1: Change Administrator Password
 --------------------------------------
 
 If you set a new password when you first signed in, you can skip this step.
 
-1. Log in to the admin screen (http://localhost:8080/admin)
+1. Log in to the admin console (http://localhost:8080/admin)
 2. Click "User" → "User" from the left menu
 3. Click the ``admin`` user
 4. Enter a new password in the [Password] field
@@ -387,7 +387,7 @@ SMTP server and the notification recipient address.
    process reads the first, and the crawler, which sends the crawl completion
    mail, reads the second; ``fess_env.properties`` is not used. A restart of
    |Fess| is required after the change.
-2. In the admin UI, click [System] → [General] in the left menu.
+2. In the admin console, click [System] → [General] in the left menu.
 3. Enter the recipient email address in the [Notification Mail] field.
 4. Click the [Update] button.
 5. You can verify that mail is sent correctly with the [Send Test Mail] button.
@@ -396,7 +396,7 @@ Configure Time Zone
 -------------------
 
 |Fess| uses the server's (OS / JVM) time zone. There is no setting to change the
-time zone in the admin UI. To change it, change the OS time zone setting, or add
+time zone in the admin console. To change it, change the OS time zone setting, or add
 the JVM option ``-Duser.timezone=Asia/Tokyo`` to ``FESS_JAVA_OPTS`` in
 ``bin/fess.in.sh`` (on Windows, ``bin\fess.in.bat``).
 

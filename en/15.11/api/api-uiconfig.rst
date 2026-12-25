@@ -124,7 +124,7 @@ Each element of ``response`` is as follows. All fields are required.
      - The display language of the search screen as a BCP 47 tag (for example ``ja`` or ``pt-BR``). It is determined from the request parameter ``browser_lang`` (remembered in the session once given), then the session, then the ``Accept-Language`` header. Empty when it cannot be determined. Not the same as ``locales``, which lists the search languages. With no request parameter, no session and no ``Accept-Language`` header, it is the default locale of the server.
    * - ``default_label_values``
      - string[]
-     - Label values that the search screen pre-selects. For the current user, they are taken from "Default Label Value" on the "General Settings" page of the admin UI, including values set per role or group. An empty array when ``label_options`` is empty. ``/api/v2/search`` does not apply them.
+     - Label values that the search screen pre-selects. For the current user, they are taken from "Default Label Value" on the "General Settings" page of the admin console, including values set per role or group. An empty array when ``label_options`` is empty. ``/api/v2/search`` does not apply them.
    * - ``default_sort``
      - string
      - Sort value that the search screen pre-selects. For the current user, it is taken from "Default Sort Value" on the same page. Empty when none applies. ``/api/v2/search`` does not apply it.
@@ -133,7 +133,7 @@ Each element of ``response`` is as follows. All fields are required.
      - Active theme descriptor. See the table below for details.
    * - ``theme_settings``
      - object
-     - The content of "Theme Settings" in System > General of the admin UI, as a flat object of string values by key; ``{}`` when nothing is set. See ``theme_settings`` below.
+     - The content of "Theme Settings" in System > General of the admin console, as a flat object of string values by key; ``{}`` when nothing is set. See ``theme_settings`` below.
    * - ``features``
      - object
      - Feature flags. See the table below for details.
@@ -207,7 +207,7 @@ Manifest-derived keys (``display_name`` / ``version`` / ``supported_locales``) a
 theme_settings
 ~~~~~~~~~~~~~~
 
-Returns the settings that an administrator entered in "Theme Settings" in System > General of the admin UI (the system property ``theme.settings``), as a flat object of string values by key. |Fess| does not interpret them; the active theme defines the keys and their meaning. The object is empty when nothing is set.
+Returns the settings that an administrator entered in "Theme Settings" in System > General of the admin console (the system property ``theme.settings``), as a flat object of string values by key. |Fess| does not interpret them; the active theme defines the keys and their meaning. The object is empty when nothing is set.
 
 .. code-block:: json
 
@@ -290,7 +290,7 @@ All fields are required.
      - Resolved installation guide URL. Empty string when it cannot be resolved.
    * - ``login_link``
      - boolean or string
-     - Whether to show the login link ("Display Login Link" on the "General Settings" page of the admin UI). When the link is enabled and login goes through SSO (``sso_enabled`` below is ``true``), the string ``"sso/"``, a URL relative to the base URL of the page, is returned instead of a boolean.
+     - Whether to show the login link ("Display Login Link" on the "General Settings" page of the admin console). When the link is enabled and login goes through SSO (``sso_enabled`` below is ``true``), the string ``"sso/"``, a URL relative to the base URL of the page, is returned instead of a boolean.
    * - ``sso_enabled``
      - boolean
      - ``true`` when ``sso.type`` is set and the ``fess-sso-*`` plugin that serves it is installed.

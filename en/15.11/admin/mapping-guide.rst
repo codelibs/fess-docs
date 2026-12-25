@@ -75,7 +75,7 @@ because the morphological analyzer needs them, and folds only spellings such as 
    settings and dictionaries until it is reindexed. To apply them to an existing index, reindex
    with "Reset Dictionaries" enabled on the :doc:`maintenance-guide` page. Resetting the
    dictionaries overwrites any edits to ``mapping.txt`` / ``ja/mapping.txt`` made in the
-   administration screen.
+   admin console.
 
 .. |image0| image:: ../../../resources/images/en/15.11/admin/mapping-1.png
 .. |image1| image:: ../../../resources/images/en/15.11/admin/mapping-2.png

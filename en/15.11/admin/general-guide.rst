@@ -585,7 +585,7 @@ Notice
 
 .. note::
 
-   The notice of the login page is shown in the sign-in dialog of the theme and is filtered in the same way. The built-in login page of the administration console (``/login/``) does not show it.
+   The notice of the login page is shown in the sign-in dialog of the theme and is filtered in the same way. The built-in login page of the admin console (``/login/``) does not show it.
 
 Login Page
 ::::::::::

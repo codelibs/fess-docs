@@ -349,7 +349,7 @@ Slow Crawling
 
 1. **Adjust crawl interval**
 
-   Shorten the "Interval" in crawl configuration on the admin screen (in milliseconds).
+   Shorten the "Interval" in crawl configuration on the admin console (in milliseconds).
 
    .. warning::
 
@@ -357,7 +357,7 @@ Slow Crawling
 
 2. **Increase number of threads**
 
-   Increase the "Number of Threads" of the crawl configuration on the admin screen. The default is 1 for Web crawls and 5 for file system crawls.
+   Increase the "Number of Threads" of the crawl configuration on the admin console. The default is 1 for Web crawls and 5 for file system crawls.
 
 3. **Adjust timeout values**
 
@@ -385,11 +385,11 @@ No Search Results Displayed
 
 2. **Check crawl logs**
 
-   Download the crawl log (``fess-crawler.log``) from "System Info" → "Log File" in the admin screen and check it for errors.
+   Download the crawl log (``fess-crawler.log``) from "System Info" → "Log File" in the admin console and check it for errors.
 
 3. **Re-run crawl**
 
-   Execute "Default Crawler" from "System" → "Scheduler" in the admin screen.
+   Execute "Default Crawler" from "System" → "Scheduler" in the admin console.
 
 4. **Simplify search query**
 
@@ -416,11 +416,11 @@ Errors occur during search or unexpected results are returned.
 
 2. **Restart Fess**
 
-   The indexes are created when |Fess| starts. Immediately after the deletion, the user information index is also lost, so you cannot log in to the admin screen (``/api/v2/health`` keeps returning ``200``). Restarting |Fess| recreates the indexes, the default jobs, and the initial user (``admin``).
+   The indexes are created when |Fess| starts. Immediately after the deletion, the user information index is also lost, so you cannot log in to the admin console (``/api/v2/health`` keeps returning ``200``). Restarting |Fess| recreates the indexes, the default jobs, and the initial user (``admin``).
 
 3. **Re-run crawl**
 
-   Execute "Default Crawler" from the admin screen to register the documents to be searched again.
+   Execute "Default Crawler" from the admin console to register the documents to be searched again.
 
 Docker-Specific Issues
 ======================
@@ -540,7 +540,7 @@ If you forgot the administrator password, you can reset it by updating the user 
 
    To reset the password of another user, look up the ``_id`` with ``curl 'http://localhost:9200/fess_user.user/_search?q=name:USERNAME'`` and use that ID. If authentication is enabled for OpenSearch, add the credentials to curl.
 
-3. Confirm that you can log in to the admin screen with the new password. If the password remains in your command history, set the password again under [User > User] after logging in.
+3. Confirm that you can log in to the admin console with the new password. If the password remains in your command history, set the password again under [User > User] after logging in.
 
 Support Information
 ===================

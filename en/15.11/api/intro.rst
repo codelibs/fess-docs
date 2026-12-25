@@ -23,7 +23,7 @@ API Usage Prerequisites
 Before using the |Fess| API, the following setup is required:
 
 - |Fess| 15.11 or later must be installed and running properly
-- Enable required settings for each API through the administration screen (refer to each API documentation)
+- Enable required settings for each API through the admin console (refer to each API documentation)
 - API endpoints must be accessible via network
 
 Online Access

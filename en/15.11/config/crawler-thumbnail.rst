@@ -261,7 +261,7 @@ The following items can be configured in ``app/WEB-INF/classes/fess_config.prope
     thumbnail.system.monitor.interval=60
 
 .. note::
-   The following properties are configured in the administration screen under "General Settings" or in ``system.properties``, not in ``fess_config.properties``.
+   The following properties are configured in the admin console under "General Settings" or in ``system.properties``, not in ``fess_config.properties``.
 
 ::
 
@@ -395,7 +395,7 @@ Disabling Thumbnail Job
 
 To disable the thumbnail job, configure the following:
 
-1. In the administration screen under System > General, uncheck "Display Thumbnails" and click the "Update" button.
+1. In the admin console under System > General, uncheck "Display Thumbnails" and click the "Update" button.
 2. Set ``thumbnail.crawler.enabled`` to ``false`` in ``app/WEB-INF/classes/fess_config.properties`` or ``/etc/fess/fess_config.properties`` (default value is ``true``).
 
 ::

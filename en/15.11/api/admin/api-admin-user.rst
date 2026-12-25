@@ -222,11 +222,11 @@ Field Description
 
    Give the ID of a role or group in ``roles`` and ``groups``, not its name. An ID that does not exist (including a role or group name) is rejected with ``400``.
    You can find the IDs in the ``id`` returned by ``GET /api/admin/role/settings`` and ``GET /api/admin/group/settings``.
-   The ID of a role or group created in the admin UI or through the API is its name encoded as Base64 URL (for example, ``YWRtaW4=`` for the built-in role ``admin`` and ``Z3Vlc3Q=`` for ``guest``).
+   The ID of a role or group created in the admin console or through the API is its name encoded as Base64 URL (for example, ``YWRtaW4=`` for the built-in role ``admin`` and ``Z3Vlc3Q=`` for ``guest``).
 
 .. note::
 
-   The same password checks as in the admin UI apply. A create request without ``password``, a ``confirm_password`` that differs from ``password`` (``confirm_password`` itself may be omitted), and a password that breaks the password policy (``password.min.length`` (default ``8``), ``password.max.length``, ``password.require.*`` and ``password.invalid.admin.passwords`` in ``fess_config.properties``) are all rejected with ``400``.
+   The same password checks as in the admin console apply. A create request without ``password``, a ``confirm_password`` that differs from ``password`` (``confirm_password`` itself may be omitted), and a password that breaks the password policy (``password.min.length`` (default ``8``), ``password.max.length``, ``password.require.*`` and ``password.invalid.admin.passwords`` in ``fess_config.properties``) are all rejected with ``400``.
 
 The keys of ``attributes`` are the user entity attribute names (the schema item names derived from LDAP).
 The most common keys are:

@@ -41,10 +41,10 @@ Setup
 Enabling
 --------
 
-Enabling from the Administration Screen
+Enabling from the Admin Console
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. Log in to the administration screen.
+1. Log in to the admin console.
 2. Select **General** from the **System** menu.
 3. Enable the **Log Notification** checkbox.
 4. Select the target level in **Log Notification Level** (``ERROR``, ``WARN``, ``INFO``, ``DEBUG``, ``TRACE``).
@@ -63,7 +63,7 @@ Enabling from the Administration Screen
 Enabling via System Properties
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-You can also directly set the system properties (``system.properties``) that are saved in the **General** settings of the administration screen.
+You can also directly set the system properties (``system.properties``) that are saved in the **General** settings of the admin console.
 
 ::
 
@@ -74,7 +74,7 @@ Notification Destination Configuration
 --------------------------------------
 
 The notification destinations (email recipients, Slack / Google Chat Webhook URLs) are all configured in the
-**System** -> **General** settings of the administration screen. Configure at least one notification destination.
+**System** -> **General** settings of the admin console. Configure at least one notification destination.
 If no notification destination is configured, the log notification job terminates without sending anything.
 
 Email Notification
@@ -96,20 +96,20 @@ To use email notification, the following configuration is required.
    used, because ``bin/fess`` starts |Fess| with ``-Dlasta.env=web``. Restart |Fess| after the
    change.
 
-2. Enter email addresses in **Notification Mail** in the **General** settings of the administration screen.
+2. Enter email addresses in **Notification Mail** in the **General** settings of the admin console.
    Multiple addresses can be specified separated by commas.
 
 Slack Notification
 ~~~~~~~~~~~~~~~~~~~
 
-Enter a Slack Incoming Webhook URL in **Slack Webhook URLs** in the **General** settings of the administration screen.
+Enter a Slack Incoming Webhook URL in **Slack Webhook URLs** in the **General** settings of the admin console.
 Multiple URLs can be specified separated by commas or whitespace.
 This value is saved as the system property ``slack.webhook.urls``.
 
 Google Chat Notification
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Enter a Google Chat Webhook URL in **Google Chat Webhook URLs** in the **General** settings of the administration screen.
+Enter a Google Chat Webhook URL in **Google Chat Webhook URLs** in the **General** settings of the admin console.
 Multiple URLs can be specified separated by commas or whitespace.
 This value is saved as the system property ``google.chat.webhook.urls``.
 
@@ -258,7 +258,7 @@ Notifications Are Not Being Sent
 
 1. **Verify enablement**
 
-   Check that **Log Notification** is enabled in the **General** settings of the administration screen.
+   Check that **Log Notification** is enabled in the **General** settings of the admin console.
 
 2. **Verify notification destination**
 

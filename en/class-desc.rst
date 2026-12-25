@@ -37,7 +37,7 @@ Crawler
 - **Execution Modes**:
 
   - Scheduled periodic execution
-  - Manual execution from admin interface
+  - Manual execution from admin console
   - Command-line execution
 
 WebCrawler
@@ -181,7 +181,7 @@ The administration subsystem manages Fess configuration and operation.
 AdminConsole
 ~~~~~~~~~~~~
 
-- **Role**: Web-based administration interface
+- **Role**: Web-based admin console
 - **Key Features**:
 
   - Crawl configuration management

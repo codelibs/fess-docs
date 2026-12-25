@@ -56,7 +56,7 @@ Plugin Installation
 ===================
 
 Bedrock integration is provided as the ``fess-llm-bedrock`` plugin.
-Install it from "System" > "Plugins" in the administration screen, or place the JAR file manually and restart |Fess|.
+Install it from "System" > "Plugins" in the admin console, or place the JAR file manually and restart |Fess|.
 
 ::
 
@@ -68,7 +68,7 @@ Install it from "System" > "Plugins" in the administration screen, or place the 
 Basic Configuration
 ===================
 
-The LLM provider (``rag.llm.name``) is selected from the administration screen (Administration > System > General) or in ``system.properties``.
+The LLM provider (``rag.llm.name``) is selected from the admin console (Administration > System > General) or in ``system.properties``.
 Enabling AI search mode and the ``rag.llm.bedrock.*`` settings go in ``fess_config.properties``.
 
 ``system.properties`` (also configurable from Administration > System > General):

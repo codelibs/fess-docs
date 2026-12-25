@@ -9,7 +9,7 @@ Passkey (WebAuthn) Login Configuration
 Overview
 ========
 
-|Fess| lets a local user (a user created under "User" in the administration screen) log in with a passkey (WebAuthn) instead of a password. The feature is new in 15.10 and is off by default.
+|Fess| lets a local user (a user created under "User" in the admin console) log in with a passkey (WebAuthn) instead of a password. The feature is new in 15.10 and is off by default.
 
 - A user can log in with either the password or a passkey. It is not multi-factor authentication that asks for both.
 - Only a local user of the ``fess_user`` index is covered. An LDAP or SSO user cannot register a passkey, and a passkey login never asks LDAP.
@@ -18,7 +18,7 @@ Overview
 Settings
 ========
 
-Passkey settings go in ``fess_config.properties`` (``app/WEB-INF/classes/fess_config.properties`` for the ZIP package, ``/etc/fess/fess_config.properties`` for RPM/DEB). There is no item for them in "System" > "General" in the administration screen, and they cannot be set in ``system.properties``. A restart of |Fess| is required to apply a change. With Docker, you can pass them as ``-Dfess.config.passkey.enabled=true`` in ``FESS_JAVA_OPTS`` (see :doc:`../install/install-docker`).
+Passkey settings go in ``fess_config.properties`` (``app/WEB-INF/classes/fess_config.properties`` for the ZIP package, ``/etc/fess/fess_config.properties`` for RPM/DEB). There is no item for them in "System" > "General" in the admin console, and they cannot be set in ``system.properties``. A restart of |Fess| is required to apply a change. With Docker, you can pass them as ``-Dfess.config.passkey.enabled=true`` in ``FESS_JAVA_OPTS`` (see :doc:`../install/install-docker`).
 
 .. list-table::
    :header-rows: 1
@@ -68,7 +68,7 @@ Usage
 Logging in
 ----------
 
-When passkeys are on and the browser supports WebAuthn, a "Sign in with a passkey" button appears in the login of the search screen and on the login page of the administration screen. The browser asks for the authenticator, and the user logs in without typing a user name.
+When passkeys are on and the browser supports WebAuthn, a "Sign in with a passkey" button appears in the login of the search screen and on the login page of the admin console. The browser asks for the authenticator, and the user logs in without typing a user name.
 
 A passkey login uses the same per-IP-address rate limit (``theme.api.login.*``) as a password login. A failure counts against it, and a success gives the count back (see :doc:`rate-limiting`). The screen does not tell the reason of a failure; it shows the same message as for a wrong password.
 
@@ -88,7 +88,7 @@ A local user registers and deletes their own passkeys under "Passkeys" on "Chang
 Administrator actions
 ---------------------
 
-The details page of a user under "User" in the administration screen lists the passkeys of the user (label, creation time, last use time). An administrator cannot register a passkey, but an administrator with the edit permission can delete one with "Reset", for example when the user lost the authenticator. The user can then register a new passkey. A reset also ends the login sessions of that user (see "Relation to the password" below). Setting a new password for the user also deletes all passkeys of the user.
+The details page of a user under "User" in the admin console lists the passkeys of the user (label, creation time, last use time). An administrator cannot register a passkey, but an administrator with the edit permission can delete one with "Reset", for example when the user lost the authenticator. The user can then register a new passkey. A reset also ends the login sessions of that user (see "Relation to the password" below). Setting a new password for the user also deletes all passkeys of the user.
 
 After ``passkey.enabled`` is set back to ``false``, the details page still lists the passkeys of a user who has some, and they can be deleted. Turning the feature off does not delete passkey data.
 
@@ -96,7 +96,7 @@ Relation to the password
 ========================
 
 - A passkey and a password are separate credentials. When a user changes their own password on "Change Password" (``/profile``), with the forced password change on the login form, or with ``POST /api/v2/auth/password``, the registered passkeys are kept and can still be used to log in.
-- When a new password is set for a user under "User" in the administration screen (a password entered when editing the user) or with ``password`` in ``PUT /api/admin/user/setting``, all passkeys of that user are deleted, so that a passkey registered by someone who knew the old password does not survive the reset. This also applies when an administrator edits their own account there. One ``DELETE_PASSKEY`` record is written to the audit log for each deleted passkey (see :doc:`../install/security`). An edit that sets no new password (one that changes only the roles, for example) keeps the passkeys, and so does an edit that is refused because the user was changed after it was read. To delete passkeys without changing the password, an administrator uses "Reset" on the details page of the user (see "Administrator actions" above).
+- When a new password is set for a user under "User" in the admin console (a password entered when editing the user) or with ``password`` in ``PUT /api/admin/user/setting``, all passkeys of that user are deleted, so that a passkey registered by someone who knew the old password does not survive the reset. This also applies when an administrator edits their own account there. One ``DELETE_PASSKEY`` record is written to the audit log for each deleted passkey (see :doc:`../install/security`). An edit that sets no new password (one that changes only the roles, for example) keeps the passkeys, and so does an edit that is refused because the user was changed after it was read. To delete passkeys without changing the password, an administrator uses "Reset" on the details page of the user (see "Administrator actions" above).
 - When a password is changed, the other login sessions of the user end (see :doc:`../install/security`). This includes a session opened with a passkey. Each session checks at most once every ``password.changed.check.interval`` seconds (default ``60``), so the sessions end within that time.
 - A session that a password change ends cannot register a passkey in the meantime: a registration that completes in it is refused with ``401``, even when it was started before the change, and no passkey is stored.
 - Deleting a passkey ends the other sessions the same way (see above).
@@ -115,7 +115,7 @@ Storage and backup
 
 Passkeys are stored in the ``fess_user.passkey`` index (the prefix is ``index.user.index``, ``fess_user`` by default). The index is created when |Fess| starts even if passkeys are off, and it is used when a user is deleted or renamed and on the user details page. If |Fess| is not allowed to create indices, create it before the upgrade (see :ref:`upgrade-1510-passkey`).
 
-The index does not join the ``fess_user`` alias, so the ``fess_user.bulk`` of "Backup" in the administration screen does not contain passkeys. After a restore from a backup, users register their passkeys again.
+The index does not join the ``fess_user`` alias, so the ``fess_user.bulk`` of "Backup" in the admin console does not contain passkeys. After a restore from a backup, users register their passkeys again.
 
 Requirements
 ============

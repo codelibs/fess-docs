@@ -141,7 +141,7 @@ The following table shows what each image supports.
      - Not generated
      - Not generated
 
-With any image, the thumbnail of an HTML page is created from an image in the page. To display thumbnails, also enable thumbnail display in the General settings of the administration screen. See :doc:`../config/crawler-thumbnail` for details.
+With any image, the thumbnail of an HTML page is created from an image in the page. To display thumbnails, also enable thumbnail display in the General settings of the admin console. See :doc:`../config/crawler-thumbnail` for details.
 
 .. warning::
 
@@ -193,7 +193,7 @@ Step 4: Access via Browser
 Once startup is complete, access the following URLs:
 
 - **Search screen**: http://localhost:8080/
-- **Admin screen**: http://localhost:8080/admin
+- **Admin console**: http://localhost:8080/admin
 
 The search screen is ``bootstrap``, the theme bundled with |Fess|. To change how it looks,
 see :doc:`../admin/theme-guide`.
@@ -265,7 +265,7 @@ Example using Ollama::
 .. tip::
 
    After startup, you can change the LLM provider to use (``rag.llm.name``) and provider-specific settings
-   from the "System > General" settings screen in the administration screen. However, since these changes are saved to
+   from the "System > General" settings screen in the admin console. However, since these changes are saved to
    the configuration file inside the container, they are lost when the container is re-created (``up`` after ``docker compose down``).
    To persist the settings, specify them in ``FESS_JAVA_OPTS`` in the Compose file, as in the examples above.
 

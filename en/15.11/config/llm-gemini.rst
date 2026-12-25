@@ -82,7 +82,7 @@ To use Gemini, you must install the plugin.
 Basic Configuration
 ===================
 
-The LLM provider (``rag.llm.name``) is selected from the administration screen or in ``system.properties``, while enabling AI search mode functionality and Gemini-specific settings are done in ``fess_config.properties``.
+The LLM provider (``rag.llm.name``) is selected from the admin console or in ``system.properties``, while enabling AI search mode functionality and Gemini-specific settings are done in ``fess_config.properties``.
 
 fess_config.properties Settings
 --------------------------------
@@ -97,7 +97,7 @@ Add the AI search mode enable setting to ``app/WEB-INF/classes/fess_config.prope
 LLM Provider Settings
 ---------------------
 
-The LLM provider name (``rag.llm.name``) is configured from the administration screen (Administration > System > General) or in ``system.properties``. Gemini-specific settings are specified in ``fess_config.properties``.
+The LLM provider name (``rag.llm.name``) is configured from the admin console (Administration > System > General) or in ``system.properties``. Gemini-specific settings are specified in ``fess_config.properties``.
 
 Minimal Configuration
 ~~~~~~~~~~~~~~~~~~~~~

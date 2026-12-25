@@ -10,7 +10,7 @@ Backup and restore of search indexes is essential for stable system operation.
 This section explains index backup, restore, and migration procedures using OpenSearch's snapshot functionality.
 
 .. note::
-   In addition to the OpenSearch snapshot-based index backup described in this section, |Fess| also provides a feature to export/import configuration information (crawl configuration, user information, system settings, etc.) from the administration screen. If you only need to back up or migrate configuration information, refer to :doc:`../admin/backup-guide`. OpenSearch snapshots are suited for physically backing up entire indexes including search documents.
+   In addition to the OpenSearch snapshot-based index backup described in this section, |Fess| also provides a feature to export/import configuration information (crawl configuration, user information, system settings, etc.) from the admin console. If you only need to back up or migrate configuration information, refer to :doc:`../admin/backup-guide`. OpenSearch snapshots are suited for physically backing up entire indexes including search documents.
 
 Index Structure
 ===============
@@ -310,7 +310,7 @@ Files to Back Up
      - Thumbnail images (as needed)
 
 .. note::
-   In the RPM/DEB package installation, the ``/etc/fess/`` directory contains not only ``fess_config.properties`` but also other configuration files such as ``fess_env_crawler.properties`` and other ``fess_env_*.properties`` files. It is recommended to back up the entire ``/etc/fess/`` directory. The ``system.properties`` file is created and updated as ``/etc/fess/system.properties`` when settings are saved in the administration screen under "System > General".
+   In the RPM/DEB package installation, the ``/etc/fess/`` directory contains not only ``fess_config.properties`` but also other configuration files such as ``fess_env_crawler.properties`` and other ``fess_env_*.properties`` files. It is recommended to back up the entire ``/etc/fess/`` directory. The ``system.properties`` file is created and updated as ``/etc/fess/system.properties`` when settings are saved in the admin console under "System > General".
 
 Configuration File Backup Example
 ----------------------------------
@@ -366,7 +366,7 @@ Migration Procedure to a Different Environment
 5. **Verify Operation**
 
    - Start |Fess|.
-   - Access the administration screen and verify the configuration.
+   - Access the admin console and verify the configuration.
    - Verify that search functionality works correctly.
 
 Version Upgrade Considerations
@@ -376,7 +376,7 @@ When migrating data between different |Fess| versions, note the following:
 
 - If OpenSearch major versions differ, compatibility issues may occur.
 - If the index structure has changed, reindexing may be necessary.
-- If you want to migrate configuration information across index structure changes, consider using the administration screen backup feature (:doc:`../admin/backup-guide`) for logical export/import rather than OpenSearch snapshots.
+- If you want to migrate configuration information across index structure changes, consider using the admin console backup feature (:doc:`../admin/backup-guide`) for logical export/import rather than OpenSearch snapshots.
 - For details, refer to the upgrade guide for each version.
 
 Troubleshooting
@@ -436,7 +436,7 @@ Cannot Search After Restore
 Related Topics
 ==============
 
-- :doc:`../admin/backup-guide` - Backup/restore of configuration information from the administration screen
+- :doc:`../admin/backup-guide` - Backup/restore of configuration information from the admin console
 - :doc:`admin-index-export` - Index export functionality
 - :doc:`admin-logging` - Log configuration
 

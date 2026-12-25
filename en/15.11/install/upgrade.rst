@@ -64,9 +64,9 @@ Back up all data before upgrading.
 Configuration Data Backup
 --------------------------
 
-1. **Backup from Admin Screen**
+1. **Backup from Admin Console**
 
-   Log in to the admin screen and click "System Info" → "Backup".
+   Log in to the admin console and click "System Info" → "Backup".
 
    The backup page lists the following configuration data as individual items.
    Click each row to download it (these are individual files per item, not a single ZIP; there is
@@ -216,8 +216,8 @@ prefix, for ``-v`` in ``docker run``::
 .. note::
 
    The |Fess| main container (``fess01``) has no dedicated volume of its own, so the two volumes
-   above are the only backup targets. However, general settings changed from the admin UI and
-   plugins installed from the admin UI are stored only inside the container and are lost when the
+   above are the only backup targets. However, general settings changed from the admin console and
+   plugins installed from the admin console are stored only inside the container and are lost when the
    container is recreated. Persist these instead by specifying them via ``FESS_JAVA_OPTS`` or
    ``FESS_PLUGINS`` in the Compose file.
 
@@ -319,7 +319,7 @@ ZIP Version
 
    .. warning::
 
-      Do not copy JSPs (``app/WEB-INF/view/``) edited via "Design" in the admin UI. The search
+      Do not copy JSPs (``app/WEB-INF/view/``) edited via "Design" in the admin console. The search
       screen of 15.11 is a theme and no longer uses those JSPs; see
       :ref:`upgrade-159-static-theme` for where such changes go now.
 
@@ -614,13 +614,13 @@ Step 6: Verify Operation
 
    Access http://localhost:8080/ in a browser.
 
-3. **Log in to Admin Screen**
+3. **Log in to Admin Console**
 
    Access http://localhost:8080/admin and log in with the administrator account.
 
 4. **Check the Version**
 
-   In the admin UI, click "System Info" → "Config Info" and confirm that ``fess.version``
+   In the admin console, click "System Info" → "Config Info" and confirm that ``fess.version``
    shown under "System Properties" reflects the new version.
 
 5. **Verify Search Operation**
@@ -637,7 +637,7 @@ For major version upgrades, it is recommended to recreate the index.
    The steps below re-run the crawl; they do not update the index mapping (field definitions).
    If you need a re-index that updates the mapping — for example, to newly enable chunk-vector
    search (semantic search) — separately run "Re-indexing" under "System Info" → "Maintenance" in
-   the admin UI. See :ref:`semantic-search-migration` (in :doc:`../config/search-semantic`) for
+   the admin console. See :ref:`semantic-search-migration` (in :doc:`../config/search-semantic`) for
    details.
 
    If you keep a document index created by 15.8 or earlier, also see
@@ -985,7 +985,7 @@ These three changes apply to HTTP/HTTPS URLs while "Check Last Modified" is on (
 User Agent Saved by the General Screen
 --------------------------------------
 
-The default user agent of the crawler contains the version of |Fess| (``Mozilla/5.0 (compatible; Fess/<version>; +http://fess.codelibs.org/bot.html)``). If you saved "System" → "General" in the admin UI in 15.8 or 15.9, the string shown in the "User Agent" field was stored as ``crawling.user.agent`` in ``system.properties``, and a stored value takes precedence over the default. After the upgrade, the crawler therefore keeps announcing the version it was saved with, not 15.11.
+The default user agent of the crawler contains the version of |Fess| (``Mozilla/5.0 (compatible; Fess/<version>; +http://fess.codelibs.org/bot.html)``). If you saved "System" → "General" in the admin console in 15.8 or 15.9, the string shown in the "User Agent" field was stored as ``crawling.user.agent`` in ``system.properties``, and a stored value takes precedence over the default. After the upgrade, the crawler therefore keeps announcing the version it was saved with, not 15.11.
 
 To use the new default, delete the ``crawling.user.agent`` line from ``system.properties`` (``app/WEB-INF/conf/`` of the ZIP package, ``/etc/fess/`` of the RPM/DEB package), or clear the "User Agent" field of the General screen and save it (a blank field removes the key). Saving the screen without clearing the field writes the old value again. This applies wherever ``system.properties`` is carried over to 15.11, such as the ZIP, RPM/DEB and Docker procedures when you keep the file.
 
@@ -1018,7 +1018,7 @@ The ``fess_user.passkey`` Index for Passkeys
 
 15.10 adds login of a local user with a passkey (WebAuthn). It is off by default; see :doc:`../config/security-passkey` for the settings.
 
-Even while the feature is off, |Fess| creates the new index ``fess_user.passkey`` at startup, because deleting, creating and renaming a user and the user details page of the administration screen use it. Where |Fess| is not allowed to create indices, create ``fess_user.passkey`` before the upgrade from ``fess_indices/fess_user.passkey.json`` and ``fess_indices/fess_user.passkey/passkey.json`` (the prefix is ``index.user.index``, ``fess_user`` by default). The index does not join the ``fess_user`` alias, so passkeys are not in the ``fess_user.bulk`` backup. After a restore, users register their passkeys again.
+Even while the feature is off, |Fess| creates the new index ``fess_user.passkey`` at startup, because deleting, creating and renaming a user and the user details page of the admin console use it. Where |Fess| is not allowed to create indices, create ``fess_user.passkey`` before the upgrade from ``fess_indices/fess_user.passkey.json`` and ``fess_indices/fess_user.passkey/passkey.json`` (the prefix is ``index.user.index``, ``fess_user`` by default). The index does not join the ``fess_user`` alias, so passkeys are not in the ``fess_user.bulk`` backup. After a restore, users register their passkeys again.
 
 .. _upgrade-1510-libraries:
 
@@ -1054,8 +1054,8 @@ To get the candidates of 15.9 back, add the following three options to ``FESS_JA
 Other Behavior Changes
 ----------------------
 
-- "Delete all" in the "Search" and "Crawling Info" screens of the admin UI requires the edit role (``admin-searchlist``, ``admin-crawlinginfo``). Up to 15.9, only the button was hidden: requests from a user who had only a view role (a role with the ``-view`` suffix) were still accepted.
-- The converted text (``output``) of a mapping dictionary item is required. Up to 15.9, the admin UI and the admin API accepted an item without it and stored nothing.
+- "Delete all" in the "Search" and "Crawling Info" screens of the admin console requires the edit role (``admin-searchlist``, ``admin-crawlinginfo``). Up to 15.9, only the button was hidden: requests from a user who had only a view role (a role with the ``-view`` suffix) were still accepted.
+- The converted text (``output``) of a mapping dictionary item is required. Up to 15.9, the admin console and the admin API accepted an item without it and stored nothing.
 - In a search, a single word in double quotes (such as ``"less"``) matches only that word. Up to 15.9, a word at least ``query.boost.fuzzy.min.length`` (default ``4``) long also got fuzzy match conditions, so documents containing ``fess`` also matched ``"less"``. Unquoted words and words with a field specified (such as ``content:"less"``) are unchanged.
 - In a search, the value of a ``fields.<name>`` parameter (for example ``fields.label=a"b``) is put into the query as one value: |Fess| escapes ``\`` and ``"`` in it. A client that had escaped the quote itself (``fields.label=a\"b``) used to get the quote back, because the query parser dropped the backslash; in 15.11 the backslash is kept as a character of the value, so send the raw value. A value such as ``x" OR label:"other`` is one value and cannot add a clause. A ``"`` with no partner in the search query ``q`` (for example ``5" pipe``) no longer ends on the error page: the search is retried with the quotes escaped. ``ex_q`` is query syntax and is not escaped.
 - A logged-in user is identified by the session, not by a ``userCode`` parameter or cookie that the request carries (for example for the favorite API). An anonymous request still uses the ``userCode`` parameter or cookie it carries, but a code that is the code of a logged-in user is ignored and the client gets an ID of its own.
@@ -1064,7 +1064,7 @@ Other Behavior Changes
 - The suggest job no longer takes words from a document that search hides. It skips a document that has no ``role`` value and a document that has a denied entry (a value that starts with ``role.search.denied.prefix`` (default ``D``) followed by the prefix of a user, group or role, that is ``D1``, ``D2`` or ``DR`` by default). Up to 15.9, the words of such documents were suggested to everyone. A document that has both allowed and denied entries is skipped as a whole, because a suggest request cannot express a denial for one user. Suggest entries already created from such documents expire through the usual purge of old suggest data.
 - The login rate limit no longer distinguishes upper and lower case in the user name. Up to 15.9, ``Admin`` and ``admin`` were counted as different user names, so failures spread over different spellings never reached the per-account limit (5 failures). 15.11 counts the spellings as the same account, both for the login form (``/login/``) and for ``/api/v2/auth/login``.
 - Calling ``POST /login/changePassword`` without the old password returned HTTP 500 up to 15.9. 15.11 returns a validation error, and the password is not changed.
-- A POST to an admin screen form that does not include ``crudMode`` (for example from a script) returned HTTP 500 in 15.9 (15.8 and earlier do not return 500). 15.11 returns a validation error.
+- A POST to a form of the admin console that does not include ``crudMode`` (for example from a script) returned HTTP 500 in 15.9 (15.8 and earlier do not return 500). 15.11 returns a validation error.
 - Deleting a plugin only affects files directly in the plugin directory. A name or version that contains ``../`` no longer deletes a file outside the directory; a warning is written to ``fess.log`` instead. Up to 15.9, such a name could delete files outside the directory. Deletion runs in the background, so ``DELETE /api/admin/plugin`` returns ``status`` ``0`` whether or not the deletion succeeds. Check ``fess.log`` for the result.
 - When the password of a local user is changed, when the roles or the groups of the user are changed, or when the user is deleted, the other login sessions of that user end at their next check (see below). Up to 15.9 the other sessions stayed open, and only the session that made the change ended (and only for a password change through ``/api/v2``); a change of roles or groups and a deletion ended no session. This applies to a change by the user and to a change by an administrator (user management screen and Admin API). Each session looks up the change in the user index at most once per ``password.changed.check.interval`` seconds (default ``60``; see :doc:`security`), so the other sessions end within that time. Users of LDAP and SSO are not checked. A session opened before the upgrade (only where sessions are persisted or replicated; the default configuration does not keep sessions across a restart) ends if the password is changed after its HTTP session was created; a password changed before the upgrade has no recorded time, so such a session stays open. The field ``password_changed_at`` is added to the user index at startup, so no reindex is needed.
 - LDAP login drops the blanks around the typed username before using it. Up to 15.9 the name was used as typed (for example with a blank in front of it) for the session user ID, the audit log and the login attempt limit, so it counted as a second spelling of the same account. Likewise, the cut made by ``ldap.max.username.length`` was applied to the bind only up to 15.9, while the user name, the role search, the permission names and the session kept the uncut name. 15.11 uses the cut name for all of them (see :doc:`../config/ldap-integration`).
@@ -1125,7 +1125,7 @@ API added in 15.10
 15.10 adds the following APIs. The OpenAPI changes are additions only, so existing clients keep working unchanged.
 
 - ``GET /api/v2/documents/{docId}/similar``: lists documents with the same content (:doc:`../api/api-similar`). Calls are limited by ``api.search.similar.rate.limit.per.minute`` (default ``30``). It is available when ``api.search.similar=true`` (disabled by default); ``features.similar_documents`` of ``GET /api/v2/ui/config`` tells whether it is.
-- ``theme_settings`` in ``GET /api/v2/ui/config``: the contents of "Theme Settings" under System > General in the admin screen (:doc:`../api/api-uiconfig`).
+- ``theme_settings`` in ``GET /api/v2/ui/config``: the contents of "Theme Settings" under System > General in the admin console (:doc:`../api/api-uiconfig`).
 - ``GET /api/admin/crawlinginfo/progress``: the progress of each running crawl configuration (:doc:`../api/admin/api-admin-crawlinginfo`).
 - ``mime_type``, ``http_status_code`` and ``content_length`` in ``/api/admin/failureurl``: information about the response of the failed URL (:doc:`../api/admin/api-admin-failureurl`).
 - ``/api/v2/auth/passkey``: login with a passkey (WebAuthn) and registering, listing and deleting passkeys. Off by default; every endpoint answers ``404`` while it is off (:doc:`../config/security-passkey`).
@@ -1222,10 +1222,10 @@ When a reverse proxy adds ``X-Forwarded-For`` as a header line of its own (for e
 (deny) in the Permission Field of a Crawl Configuration
 -------------------------------------------------------
 
-If you write ``(deny)`` followed by a space in the permission field of a crawl configuration or a similar setting, such as ``(deny) {user}name``, 15.9 did not store it as a deny: it stored the text with the space as it was. Opening such a configuration in the admin screen and saving it then turned it into an allow (``{user}name``).
+If you write ``(deny)`` followed by a space in the permission field of a crawl configuration or a similar setting, such as ``(deny) {user}name``, 15.9 did not store it as a deny: it stored the text with the space as it was. Opening such a configuration in the admin console and saving it then turned it into an allow (``{user}name``).
 15.11 does not convert such an entry. The admin screens and the admin API refuse a permission entry that has a space after ``(deny)`` or ``(allow)``, or a space before ``{user}``, ``{group}`` or ``{role}``, and report an error on the permission field. Write the entry without spaces, as ``(deny){user}name`` or ``(allow){user}name``. A ``(deny)`` line that has none of ``{user}``, ``{group}`` or ``{role}`` is not stored.
 
-A setting saved in 15.9 or earlier is not repaired automatically, and the admin screen shows the entry as it was stored, with a leading space. Saving it unchanged is refused with the error above. Check the permission field of every crawl configuration that uses ``(deny)``, enter each such line again in the form ``(deny){user}name`` (or ``(allow){user}name``), save it, and crawl again.
+A setting saved in 15.9 or earlier is not repaired automatically, and the admin console shows the entry as it was stored, with a leading space. Saving it unchanged is refused with the error above. Check the permission field of every crawl configuration that uses ``(deny)``, enter each such line again in the form ``(deny){user}name`` (or ``(allow){user}name``), save it, and crawl again.
 
 Control Characters in audit.log
 -------------------------------
@@ -1362,7 +1362,7 @@ Node.js executables took up 204.3 MiB.
 If a crawl configuration names the Playwright client, for example with
 ``client.crawlerClients=playwright:http://.*`` in its configuration parameters, install both the
 plugin and Node.js. The plugin is also available from the System > Plugin page in the
-administration screen. ``bin/fess.in.sh`` discovers Node.js and sets ``PLAYWRIGHT_NODEJS_PATH``.
+admin console. ``bin/fess.in.sh`` discovers Node.js and sets ``PLAYWRIGHT_NODEJS_PATH``.
 
 ::
 
@@ -1386,7 +1386,7 @@ Google Cloud Storage Moved to a Plugin
 
 The Google Cloud Storage SDK is no longer part of the distribution, so ``gcs://`` crawling
 and the ``gcs`` storage type now come from the ``fess-storage-gcs`` plugin. Install it from the
-System > Plugin page in the administration screen, or with the command below.
+System > Plugin page in the admin console, or with the command below.
 
 ::
 
@@ -1397,7 +1397,7 @@ System > Plugin page in the administration screen, or with the command below.
 configuration whose path begins with ``gcs:`` is logged as a warning and crawls nothing. An
 installation that upgrades keeps its own ``crawler.file.protocols``, so the path is still
 accepted but no crawler client handles it; on a new installation ``gcs:`` is not a configured
-protocol, so the administration screen refuses to save the path and a path saved earlier is
+protocol, so the admin console refuses to save the path and a path saved earlier is
 read as a local file path. The storage page logs a warning as well and shows the failure as an
 error naming the plugin to install, where before it rendered an empty file list.
 
@@ -1409,7 +1409,7 @@ Amazon S3 Moved to a Plugin
 
 The AWS SDK is no longer part of the distribution, so ``s3://`` crawling and the ``s3`` and
 ``s3_compat`` storage types now come from the ``fess-storage-s3`` plugin. Install it from the
-System > Plugin page in the administration screen, or with the command below.
+System > Plugin page in the admin console, or with the command below.
 
 ::
 
@@ -1417,7 +1417,7 @@ System > Plugin page in the administration screen, or with the command below.
 
 ``s3`` also left the shipped ``crawler.file.protocols``, which is now ``file,smb,smb1,ftp``;
 the plugin adds it back when it is installed. ``storage.type`` still defaults to ``auto``,
-which resolves to S3 when no endpoint is set, so the storage page in the administration screen
+which resolves to S3 when no endpoint is set, so the storage page in the admin console
 does not work until the plugin is installed even if you never named ``s3`` yourself. Your
 ``storage.*`` values are kept, because they live in ``WEB-INF/conf/system.properties``, and an
 existing ``crawler.file.protocols`` is not replaced by the upgrade either.
@@ -1432,7 +1432,7 @@ value now comes from its own plugin, which carries the identity library it needs
 ``fess-sso-saml``, ``spnego`` from ``fess-sso-spnego``, ``entraid`` (and the legacy ``aad``)
 from ``fess-sso-entraid``, and ``oic`` from ``fess-sso-oidc``. Note the last pair: the plugin is
 named ``fess-sso-oidc`` while the ``sso.type`` value stays ``oic``, the one place where the two
-differ. Install the one you use from the System > Plugin page in the administration screen, or
+differ. Install the one you use from the System > Plugin page in the admin console, or
 with the command below.
 
 ::
@@ -1441,7 +1441,7 @@ with the command below.
 
 Your settings are kept, because ``sso.type`` and the ``saml.*``, ``spnego.*``, ``entraid.*``,
 ``aad.*`` and ``oic.*`` keys live in ``WEB-INF/conf/system.properties``. "System" → "General" in
-the admin UI also still offers all four types and still shows their settings, because a plugin
+the admin console also still offers all four types and still shows their settings, because a plugin
 cannot supply a JSP, so nothing on that screen reports a missing plugin.
 
 Until the plugin is installed, a request to ``/sso/`` is redirected back to the login page,
@@ -1500,7 +1500,7 @@ sets ``groovy``, in which case jobs created after the upgrade use Groovy too (se
 
 - Install the plugin and restart |Fess|. The stored Groovy scripts then run unchanged, and the
   warning is no longer logged. The plugin can also be installed from "System" → "Plugins" in the
-  admin UI.
+  admin console.
 
   ::
 
@@ -1767,10 +1767,10 @@ search screen. If you had set a default theme in 15.8, that setting is kept; ins
 of the theme (``bin/fess-setup install theme <name>``), because a default that names a theme that is
 not installed falls back to ``bootstrap`` with a warning in ``fess.log``.
 
-If you changed the JSPs, CSS or images of the search screen, through "Page Design" in the admin UI
+If you changed the JSPs, CSS or images of the search screen, through "Page Design" in the admin console
 or in a JAR theme plugin, those changes no longer show. Make them in a theme: copy the bundled
 theme and change the copy, as described in :ref:`theme-customize-bundled`, or install a published
-theme from "System" > "Theme" in the admin UI or with ``bin/fess-setup install theme <name>``. A
+theme from "System" > "Theme" in the admin console or with ``bin/fess-setup install theme <name>``. A
 per-virtual-host look is now a theme named after the virtual host; see
 :doc:`../config/security-virtual-host`.
 
@@ -1846,7 +1846,7 @@ it from another origin, name that origin instead (see :doc:`../dev/theme-develop
 The Page Design Editor Was Removed
 ----------------------------------
 
-[System > Page Design] is no longer in the admin UI, so the JSP, CSS and image files of the search
+[System > Page Design] is no longer in the admin console, so the JSP, CSS and image files of the search
 screen can no longer be edited there. Use a theme to change how the search screen looks (see
 :ref:`theme-customize-bundled`).
 
@@ -1860,7 +1860,7 @@ names is not used.
 - ``online.help.name.design``
 
 The ``admin-design`` and ``admin-design-view`` roles no longer grant anything. A user who has only
-these roles is taken to the search screen instead of the admin UI after logging in.
+these roles is taken to the search screen instead of the admin console after logging in.
 
 ``api.access.token.required`` Was Removed
 -----------------------------------------
@@ -1934,11 +1934,11 @@ accepted by ``POST``. The 15.8 documentation told you to use ``PUT``, but a ``mu
 never delivers the file, so in 15.8 as well as in 15.11 it fails with the validation error that the file is
 required. The ``PUT`` endpoints remain; use ``POST`` for uploads.
 
-The following changes are not refusals, but can affect scripts and clients of the API and the admin UI.
+The following changes are not refusals, but can affect scripts and clients of the API and the admin console.
 
 - The ``GET`` requests of the ``webauth`` and ``fileauth`` admin APIs (``/api/admin/webauth/settings``, ``/api/admin/webauth/setting/{id}`` and the same under ``fileauth``) no longer return the stored password. A ``PUT`` that omits the password or sends it blank keeps the stored password; a password that is not blank replaces it.
 - A logged-in user is identified by the session, not by a ``userCode`` parameter or cookie that the request carries (for example for the favorite API). An anonymous request still uses the ``userCode`` parameter or cookie it carries, but a code that is the code of a logged-in user is ignored and the client gets an ID of its own.
-- "Delete all" on the search list and crawling info screens of the admin UI needs the edit role (``admin-searchlist``, ``admin-crawlinginfo``). The request of a user who has only the view role (the role with the ``-view`` suffix) is refused.
+- "Delete all" on the search list and crawling info screens of the admin console needs the edit role (``admin-searchlist``, ``admin-crawlinginfo``). The request of a user who has only the view role (the role with the ``-view`` suffix) is refused.
 - If you enabled ``parameterKey``, ``headerKey`` or ``cookieKey`` in the ``roleQueryHelper`` component of ``fess.xml`` but set no ``cipher``, and the encryption flag (``encryptedParameterValue``, ``encryptedHeaderValue`` or ``encryptedCookieValue``) is still ``true``, the default, 15.8 read the value as unencrypted role information. 15.11 ignores the value and logs a warning once. Set a ``cipher`` if the values are encrypted, or set the flag to ``false`` if they are meant to arrive unencrypted.
 - A request whose ``Content-Type`` names a character set that the JVM does not know (for example ``charset=nope``) is handled like a request without a character set. ``/api/v2/search`` used to answer ``500`` (``internal_error``) for it.
 - When an upload or download through the admin API fails for the ``kuromoji``, ``mapping``, ``stemmeroverride`` or ``synonym`` dictionary, the message now names that dictionary. In 15.8 it said "protwords file" for every one of them.
@@ -1985,14 +1985,14 @@ earlier, the following 15.11 changes do not take effect.
   not get them.
 
 To apply both, enable "Replace Aliases" and "Reset Dictionaries" under "System Info" → "Maintenance"
-in the admin UI and run "Re-indexing". Re-indexing copies the existing documents into a new index, so
+in the admin console and run "Re-indexing". Re-indexing copies the existing documents into a new index, so
 you do not need to crawl again.
 
 .. warning::
 
    "Reset Dictionaries" overwrites the dictionaries on the OpenSearch side with the bundled
    dictionary files. If you have edited synonyms or other dictionaries under "Dictionary" in the
-   admin UI, download them first and apply them again after re-indexing: remove duplicate or
+   admin console, download them first and apply them again after re-indexing: remove duplicate or
    invalid entries from the downloaded files (see Step 7), upload them, and then click "Reload"
    under Reload Document Index in "System Info" → "Maintenance". Until you do, the analyzers of the
    document index keep using the bundled dictionaries and a restored synonym does not match, however
@@ -2026,7 +2026,7 @@ If You Were Using AI Search Mode (RAG)
 
 Starting with 15.6, AI search mode (RAG) functionality has been split out into plugins such as
 ``fess-llm-ollama``, ``fess-llm-openai``, and ``fess-llm-gemini``. Install the plugin that
-corresponds to the provider you use from "System" → "Plugins" in the admin UI. 15.9 also adds
+corresponds to the provider you use from "System" → "Plugins" in the admin console. 15.9 also adds
 ``fess-llm-bedrock`` for Amazon Bedrock.
 
 If You Were Using SPNEGO (Windows Integrated Authentication)
@@ -2035,7 +2035,7 @@ If You Were Using SPNEGO (Windows Integrated Authentication)
 Starting with 15.8, a SPNEGO login is rejected when the Kerberos realm of the client principal
 differs from the server realm. If your users log in from a child domain of an AD domain tree or
 from a trusted forest, list those realms in ``spnego.allowed.realms``, separated by commas, from
-"System" → "General" in the admin UI or in ``app/WEB-INF/conf/system.properties``. Otherwise
+"System" → "General" in the admin console or in ``app/WEB-INF/conf/system.properties``. Otherwise
 users who could log in up to 15.7 are rejected with ``Kerberos realm is not allowed``. For
 details, see :doc:`../config/sso-spnego`.
 
@@ -2050,12 +2050,12 @@ no longer log in. Set ``tomcat.secure=true`` in ``tomcat_config.properties`` in 
 
 .. warning::
 
-   A coded default only applies while the key is absent, and "System" → "General" in the admin UI
+   A coded default only applies while the key is absent, and "System" → "General" in the admin console
    writes every ``spnego.*`` key each time you save. An installation that ever pressed Update on
    that screen under 15.7 therefore still has ``spnego.allow.unsecure.basic=true`` and
    ``spnego.allow.localhost=true`` stored, so upgrading to 15.11 does not harden it: the permissive
    behavior is kept silently, and 15.11 only records a warning in ``fess.log`` when SPNEGO is
-   initialized. Open "System" → "General" in the admin UI (or edit ``system.properties``) and
+   initialized. Open "System" → "General" in the admin console (or edit ``system.properties``) and
    turn both off deliberately. ``spnego.allow.localhost=true`` is the more dangerous of the two,
    because the SPNEGO library then authenticates same-host requests as the server OS user with no
    Kerberos verification at all, which is unsafe behind a same-host reverse proxy.
@@ -2360,7 +2360,7 @@ contents::
 
 .. note::
 
-   Configuration data downloaded from the admin screen can be re-imported after starting |Fess|
+   Configuration data downloaded from the admin console can be re-imported after starting |Fess|
    via the upload feature on the "System Info" → "Backup" page. You can upload ``*.bulk`` files,
    ``*.properties`` files starting with ``system``, ``*.xml`` files starting with ``gsa``,
    ``*.json`` files starting with ``fess``, and ``*.json`` files starting with ``doc`` — one file

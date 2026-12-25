@@ -248,7 +248,7 @@ These projects are developed and maintained by CodeLibs together with Fess.
      - SAML 2.0 service provider
      - https://github.com/codelibs/saml4j
    * - Fess KOPF
-     - Admin UI for OpenSearch (fork of elasticsearch-kopf)
+     - Admin console for OpenSearch (fork of elasticsearch-kopf)
      - https://github.com/codelibs/fess-kopf
    * - fessctl
      - CLI tool that manages Fess through the admin API

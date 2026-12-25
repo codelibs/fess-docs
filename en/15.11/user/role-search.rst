@@ -48,7 +48,7 @@ Logging Out
 -----------
 
 While logged in, click the username displayed at the top of the search screen and select "Logout" from the menu to log out.
-Users with administrator privileges can also select "Administration" from the same menu to go to the administration screen.
+Users with administrator privileges can also select "Administration" from the same menu to go to the admin console.
 
 
 

@@ -9,7 +9,7 @@ General API is an API for managing the |Fess| general settings (system-wide
 configuration). You can retrieve and update settings for crawling, logging,
 search result display, suggest, log retention periods, notifications,
 authentication (LDAP / SSO), and cloud storage integration. These settings
-correspond to the "General" settings in the admin UI
+correspond to the "General" settings in the admin console
 (:doc:`../../admin/general-guide`).
 
 Base URL
@@ -184,7 +184,7 @@ Main Fields
 ~~~~~~~~~~~
 
 There are a wide variety of setting items. The representative fields are shown
-below (all fields correspond to the "General" settings in the admin UI). On/off
+below (all fields correspond to the "General" settings in the admin console). On/off
 settings are specified as the strings ``"true"`` / ``"false"``.
 
 .. list-table::
@@ -286,7 +286,7 @@ settings are specified as the strings ``"true"`` / ``"false"``.
      - Notification message displayed on the advanced search page
    * - ``theme_settings``
      - No
-     - Settings passed to the theme (one string with ``key=value`` lines separated by line feeds). The rules are the same as for "Theme Settings" in the admin UI, and a line that breaks them produces HTTP 400. An empty string removes the settings; omitting the field keeps the stored value. GET returns only the valid lines
+     - Settings passed to the theme (one string with ``key=value`` lines separated by line feeds). The rules are the same as for "Theme Settings" in the admin console, and a line that breaks them produces HTTP 400. An empty string removes the settings; omitting the field keeps the stored value. GET returns only the valid lines
    * - ``suggest_search_log``
      - No
      - Enable/disable suggest from search logs
@@ -323,7 +323,7 @@ Authentication-Related Fields
 
 Settings related to LDAP and SSO (OpenID Connect, SAML, SPNEGO, Entra ID) are
 also managed by this API. The representative fields are shown below (all fields
-correspond to the "General" settings in the admin UI).
+correspond to the "General" settings in the admin console).
 
 .. list-table::
    :header-rows: 1
