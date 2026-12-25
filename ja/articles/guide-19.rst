@@ -135,11 +135,12 @@ docker-fess には、LLM をつなぐための重ね合わせ用 Compose ファ�
 
     $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-openai.yaml
 
-API キーをシェルの環境変数に入れて、3 つのファイルを指定して起動します。
+API キーをシェルの環境変数に入れて、3 つのファイルを指定して起動します。v15.10.0 のファイルの既定モデル ``gpt-5-mini`` は OpenAI が 2026-12-11 に停止したため、``OPENAI_MODEL`` も指定します。
 
 ::
 
     $ export OPENAI_API_KEY="sk-..."
+    $ export OPENAI_MODEL="gpt-5.4-mini"
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml`` は ``fess01`` に次の環境変数を足します。
@@ -159,7 +160,7 @@ API キーとモデル名は、シェルの ``OPENAI_API_KEY`` と ``OPENAI_MODE
 以降の ``ps``\ ・``logs``\ ・``down`` などのコマンドにも、同じ 3 つのファイルを指定してください。
 
 Gemini の場合は ``compose-gemini.yaml`` を取得し、``GEMINI_API_KEY`` を設定して、同じように 3 つ目のファイルとして指定します。
-このファイルはモデルを ``GEMINI_MODEL``\ （未設定なら ``gemini-2.5-flash``\ ）から設定するので、プラグインの既定モデルではなく ``gemini-2.5-flash`` が使われます。
+このファイルはモデルを ``GEMINI_MODEL``\ （未設定なら ``gemini-2.5-flash``\ ）から設定するので、プラグインの既定モデルではなく ``gemini-2.5-flash`` が使われます。``gemini-2.5-flash`` は Google が 2026-12-01 に廃止したため、``GEMINI_MODEL=gemini-3.5-flash-lite`` を指定してください。
 
 .. note::
 
@@ -221,7 +222,7 @@ Docker 以外（ZIP・RPM・DEB）で設定する
 
        rag.chat.enabled=true
        rag.llm.openai.api.key=sk-...
-       rag.llm.openai.model=gpt-5-mini
+       rag.llm.openai.model=gpt-5.4-mini
 
 3. Fess を再起動します。プラグインも ``fess_config.properties`` の変更も、再起動で読み込まれます
 4. ［システム］>［全般］を開き、「AI検索」欄の「LLMプロバイダー」で ``openai`` を選んで［更新］をクリックします

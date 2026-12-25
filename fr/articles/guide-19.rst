@@ -135,11 +135,12 @@ Dans le répertoire où vous avez placé les fichiers Compose dans :doc:`guide-0
 
     $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-openai.yaml
 
-Placez la clé d'API dans une variable d'environnement du shell, puis démarrez en indiquant les trois fichiers.
+Placez la clé d'API dans une variable d'environnement du shell, puis démarrez en indiquant les trois fichiers. OpenAI a arrêté le 2026-12-11 ``gpt-5-mini``, le modèle par défaut du fichier de la v15.10.0 : définissez donc aussi ``OPENAI_MODEL``.
 
 ::
 
     $ export OPENAI_API_KEY="sk-..."
+    $ export OPENAI_MODEL="gpt-5.4-mini"
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml`` ajoute les variables d'environnement suivantes à ``fess01``.
@@ -159,7 +160,7 @@ Si ``fess01`` est déjà en cours d'exécution, cette commande recrée ``fess01`
 Indiquez également les trois mêmes fichiers pour les commandes suivantes, comme ``ps``, ``logs`` et ``down``.
 
 Pour Gemini, téléchargez ``compose-gemini.yaml``, définissez ``GEMINI_API_KEY`` et indiquez-le de la même façon comme troisième fichier.
-Ce fichier définit le modèle à partir de ``GEMINI_MODEL`` (``gemini-2.5-flash`` si elle n'est pas définie) ; c'est donc ``gemini-2.5-flash`` qui est utilisé, et non le modèle par défaut du plugin.
+Ce fichier définit le modèle à partir de ``GEMINI_MODEL`` (``gemini-2.5-flash`` si elle n'est pas définie) ; c'est donc ``gemini-2.5-flash`` qui est utilisé, et non le modèle par défaut du plugin. Google a retiré ``gemini-2.5-flash`` le 2026-12-01 : définissez donc ``GEMINI_MODEL=gemini-3.5-flash-lite``.
 
 .. note::
 
@@ -221,7 +222,7 @@ Configurer sans Docker (ZIP, RPM et DEB)
 
        rag.chat.enabled=true
        rag.llm.openai.api.key=sk-...
-       rag.llm.openai.model=gpt-5-mini
+       rag.llm.openai.model=gpt-5.4-mini
 
 3. Redémarrez Fess. Le plugin comme les modifications de ``fess_config.properties`` sont chargés au redémarrage
 4. Ouvrez [Système] > [Général], sélectionnez ``openai`` dans « Fournisseur LLM » de la section « Recherche IA », puis cliquez sur [Mettre à jour]

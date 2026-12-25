@@ -135,11 +135,12 @@ Laden Sie im Verzeichnis, in dem Sie in :doc:`guide-02` die Compose-Dateien abge
 
     $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-openai.yaml
 
-Legen Sie den API-Schlüssel in einer Umgebungsvariablen der Shell ab und starten Sie mit Angabe der drei Dateien.
+Legen Sie den API-Schlüssel in einer Umgebungsvariablen der Shell ab und starten Sie mit Angabe der drei Dateien. OpenAI hat ``gpt-5-mini``, das Standardmodell der Datei aus v15.10.0, am 2026-12-11 abgeschaltet. Setzen Sie daher auch ``OPENAI_MODEL``.
 
 ::
 
     $ export OPENAI_API_KEY="sk-..."
+    $ export OPENAI_MODEL="gpt-5.4-mini"
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml`` ergänzt ``fess01`` um die folgenden Umgebungsvariablen.
@@ -159,7 +160,7 @@ Läuft ``fess01`` bereits, wird ``fess01`` durch diesen Befehl neu erstellt, und
 Geben Sie auch bei nachfolgenden Befehlen wie ``ps``, ``logs`` und ``down`` dieselben drei Dateien an.
 
 Für Gemini laden Sie ``compose-gemini.yaml`` herunter, setzen ``GEMINI_API_KEY`` und geben die Datei auf dieselbe Weise als dritte Datei an.
-Diese Datei setzt das Modell aus ``GEMINI_MODEL`` (``gemini-2.5-flash``, falls nicht gesetzt), daher wird statt des Standardmodells des Plugins ``gemini-2.5-flash`` verwendet.
+Diese Datei setzt das Modell aus ``GEMINI_MODEL`` (``gemini-2.5-flash``, falls nicht gesetzt), daher wird statt des Standardmodells des Plugins ``gemini-2.5-flash`` verwendet. Google hat ``gemini-2.5-flash`` am 2026-12-01 eingestellt. Setzen Sie daher ``GEMINI_MODEL=gemini-3.5-flash-lite``.
 
 .. note::
 
@@ -221,7 +222,7 @@ Ohne Docker konfigurieren (ZIP, RPM und DEB)
 
        rag.chat.enabled=true
        rag.llm.openai.api.key=sk-...
-       rag.llm.openai.model=gpt-5-mini
+       rag.llm.openai.model=gpt-5.4-mini
 
 3. Starten Sie Fess neu. Sowohl das Plugin als auch die Änderungen an ``fess_config.properties`` werden beim Neustart geladen
 4. Öffnen Sie [System] > [Allgemein], wählen Sie im Bereich „KI-Suche“ unter „LLM-Anbieter“ ``openai`` aus und klicken Sie auf [Aktualisieren]

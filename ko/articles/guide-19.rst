@@ -135,11 +135,12 @@ docker-fess에는 LLM을 연결하기 위한 오버레이용 Compose 파일이 �
 
     $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-openai.yaml
 
-API 키를 셸의 환경 변수에 넣고, 세 파일을 지정하여 시작합니다.
+API 키를 셸의 환경 변수에 넣고, 세 파일을 지정하여 시작합니다. v15.10.0 파일의 기본 모델 ``gpt-5-mini`` 는 OpenAI가 2026-12-11에 종료했으므로 ``OPENAI_MODEL`` 도 지정합니다.
 
 ::
 
     $ export OPENAI_API_KEY="sk-..."
+    $ export OPENAI_MODEL="gpt-5.4-mini"
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml``\ 은 ``fess01``\ 에 다음 환경 변수를 추가합니다.
@@ -159,7 +160,7 @@ API 키와 모델 이름은 셸의 ``OPENAI_API_KEY``\ 와 ``OPENAI_MODEL``\ (�
 이후의 ``ps``\ ·\ ``logs``\ ·\ ``down`` 등의 명령에도 같은 세 파일을 지정하십시오.
 
 Gemini의 경우에는 ``compose-gemini.yaml``\ 을 받고 ``GEMINI_API_KEY``\ 를 설정하여, 같은 방법으로 세 번째 파일로 지정합니다.
-이 파일은 모델을 ``GEMINI_MODEL``\ (설정하지 않으면 ``gemini-2.5-flash``\ )에서 설정하므로, 플러그인의 기본 모델이 아니라 ``gemini-2.5-flash``\ 가 사용됩니다.
+이 파일은 모델을 ``GEMINI_MODEL``\ (설정하지 않으면 ``gemini-2.5-flash``\ )에서 설정하므로, 플러그인의 기본 모델이 아니라 ``gemini-2.5-flash``\ 가 사용됩니다. Google은 ``gemini-2.5-flash`` 를 2026-12-01에 폐기했으므로 ``GEMINI_MODEL=gemini-3.5-flash-lite`` 를 지정하십시오.
 
 .. note::
 
@@ -221,7 +222,7 @@ Docker 이외(ZIP·RPM·DEB)에서 설정하기
 
        rag.chat.enabled=true
        rag.llm.openai.api.key=sk-...
-       rag.llm.openai.model=gpt-5-mini
+       rag.llm.openai.model=gpt-5.4-mini
 
 3. Fess를 재시작합니다. 플러그인도 ``fess_config.properties``\ 의 변경도 재시작 시 읽어 들입니다
 4. [시스템] > [일반]을 열고, "AI 검색" 영역의 "LLM 제공자"에서 ``openai``\ 를 골라 [갱신]을 클릭합니다

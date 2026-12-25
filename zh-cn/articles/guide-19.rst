@@ -135,11 +135,12 @@ docker-fess 提供了用于连接 LLM 的叠加用 Compose 文件。
 
     $ curl -LO https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0/compose/compose-openai.yaml
 
-将 API 密钥放入 shell 的环境变量，指定三个文件启动。
+将 API 密钥放入 shell 的环境变量，指定三个文件启动。v15.10.0 文件的默认模型 ``gpt-5-mini`` 已于 2026-12-11 被 OpenAI 停用，因此还要设置 ``OPENAI_MODEL`` 。
 
 ::
 
     $ export OPENAI_API_KEY="sk-..."
+    $ export OPENAI_MODEL="gpt-5.4-mini"
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml -f compose-openai.yaml up -d
 
 ``compose-openai.yaml`` 会为 ``fess01`` 添加以下环境变量。
@@ -159,7 +160,7 @@ API 密钥和模型名取自 shell 的 ``OPENAI_API_KEY`` 和 ``OPENAI_MODEL``\ 
 之后的 ``ps``\ 、\ ``logs``\ 、\ ``down`` 等命令也请指定同样的三个文件。
 
 使用 Gemini 时，下载 ``compose-gemini.yaml``\ ，设置 ``GEMINI_API_KEY``\ ，并以同样的方式将其指定为第三个文件。
-该文件从 ``GEMINI_MODEL``\ （未设置时为 ``gemini-2.5-flash``\ ）设置模型，因此使用的是 ``gemini-2.5-flash``\ ，而不是插件的默认模型。
+该文件从 ``GEMINI_MODEL``\ （未设置时为 ``gemini-2.5-flash``\ ）设置模型，因此使用的是 ``gemini-2.5-flash``\ ，而不是插件的默认模型。Google 已于 2026-12-01 淘汰 ``gemini-2.5-flash`` ，因此请设置 ``GEMINI_MODEL=gemini-3.5-flash-lite`` 。
 
 .. note::
 
@@ -221,7 +222,7 @@ LLM 插件使用 Fess 通用的代理设置。
 
        rag.chat.enabled=true
        rag.llm.openai.api.key=sk-...
-       rag.llm.openai.model=gpt-5-mini
+       rag.llm.openai.model=gpt-5.4-mini
 
 3. 重启 Fess。插件和 ``fess_config.properties`` 的更改都会在重启时加载
 4. 打开 [系统] > [通用]，在「AI搜索」栏的「LLM提供商」中选择 ``openai``\ ，然后点击 [更新]
