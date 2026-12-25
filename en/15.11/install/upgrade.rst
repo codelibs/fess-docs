@@ -64,7 +64,7 @@ Back up all data before upgrading.
 Configuration Data Backup
 --------------------------
 
-1. **Backup from Admin Console**
+1. **Backup from the admin console**
 
    Log in to the admin console and click "System Info" → "Backup".
 
@@ -614,7 +614,7 @@ Step 6: Verify Operation
 
    Access http://localhost:8080/ in a browser.
 
-3. **Log in to Admin Console**
+3. **Log in to the admin console**
 
    Access http://localhost:8080/admin and log in with the administrator account.
 

@@ -177,7 +177,7 @@ The following settings can be added as needed.
    every later resolution, so Microsoft Graph never takes them away. In particular, never put the
    |Fess| administrator role — ``admin`` with the shipped ``authentication.admin.roles`` — in
    ``entraid.default.roles``: that grants every user in the tenant permanent access to the
-   administration screens.
+   admin console.
 
 Entra ID Side Configuration
 ===========================
