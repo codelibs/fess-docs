@@ -746,6 +746,16 @@ Up to 15.10, ``crawler.web.protocols`` (default: ``http,https``) and ``crawler.f
 - Adding a protocol to ``crawler.web.protocols`` also allows web crawl configurations to use it in their start URLs.
 - If you removed ``file`` from ``crawler.file.protocols``, local paths, which are crawled as ``file:`` URLs, are now skipped.
 
+.. _upgrade-1511-playwright-auth:
+
+The Playwright Crawler Sends Web Authentication Only to the Configured Servers
+------------------------------------------------------------------------------
+
+Until 15.10, the Playwright crawler gave the username and password of the first BASIC, DIGEST or NTLM web authentication
+to every server that asked for them. With the 15.11 ``fess-crawler-playwright`` plugin, each web authentication is given
+only to the server that its hostname and port name, and all of them apply. If a crawl has to log in to another host or
+port as well, add a web authentication for it. See :doc:`../admin/webauth-guide`.
+
 .. _upgrade-1511-crawl-limits:
 
 Large files and suspected zip bombs are indexed without content

@@ -110,6 +110,22 @@ Web Config
 Select the web configuration to apply the authentication settings.
 You need to pre-register the web crawl configuration.
 
+Using the Playwright Crawler
+----------------------------
+
+The descriptions above are for the ordinary web crawler. For URLs retrieved with the Playwright crawler
+(:doc:`../config/crawler-advanced`), BASIC, DIGEST and NTLM authentication differ as follows.
+
+- The credentials are given only to the server that the hostname and port name, over both HTTP and HTTPS. If the hostname
+  is blank, they are given to every server that asks for them.
+- If the port is blank, they are given on the default ports and on the port of each URL that is crawled. A redirect that
+  the browser follows by itself to another port is not covered until a URL of that port is crawled.
+- The realm is not used.
+- The scheme does not restrict the method. For example, an entry saved as NTLM is also sent when the server requests BASIC.
+- The ``domain`` and ``workstation`` parameters are not used. For a domain account, specify the username as
+  ``DOMAIN\user`` (checked with Chromium, the default browser).
+- With ``client.sharedClient=true``, the authentication settings of the client that was initialized first apply to all.
+
 When Authentication Fails
 -------------------------
 

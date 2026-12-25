@@ -621,6 +621,16 @@ Docker 版::
 - 向 ``crawler.web.protocols`` 添加协议后，网页爬取配置的起始URL中也可以使用该协议。
 - 如果您已从 ``crawler.file.protocols`` 中删除 ``file``，本地路径（作为 ``file:`` URL爬取）现在会被跳过。
 
+.. _upgrade-1511-playwright-auth:
+
+Playwright 爬虫仅向配置的服务器发送 Web 认证信息
+------------------------------------------------
+
+在 15.10 及之前版本中，Playwright 爬虫会将第一个 BASIC、DIGEST 或 NTLM Web 认证的用户名和密码发送给任何提出要求的服务器。
+使用 15.11 的 ``fess-crawler-playwright`` 插件时，每个 Web 认证仅发送给其主机名和端口所指定的服务器，
+并且所有已注册的 Web 认证都会生效。如果爬取时还需要登录其他主机或端口，请为其添加 Web 认证。
+详情请参阅 :doc:`../admin/webauth-guide`\ 。
+
 .. _upgrade-1511-crawl-limits:
 
 大型文件和疑似 zip 炸弹的文档不含内容编入索引

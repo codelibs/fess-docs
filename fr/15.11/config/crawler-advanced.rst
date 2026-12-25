@@ -1342,6 +1342,7 @@ Exemple de configuration
    configuration d'exploration sont utilisés tels quels. Les paramètres communs
    tels que ``client.proxyHost``, ``client.proxyPort`` et
    ``client.maxContentLength`` s'appliquent également au navigateur.
+   L'authentification Web est en partie traitée différemment ; consultez :doc:`../admin/webauth-guide`.
 
 .. note::
    Un client Playwright utilise une seule page de navigateur et les requêtes

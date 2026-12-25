@@ -111,6 +111,23 @@ Configuration Web
 Sélectionnez le nom de configuration Web auquel appliquer les paramètres d'authentification ci-dessus.
 Vous devez enregistrer la configuration d'exploration Web au préalable.
 
+Utilisation du robot d'exploration Playwright
+---------------------------------------------
+
+Les descriptions ci-dessus concernent le robot d'exploration Web ordinaire. Pour les URLs récupérées avec le robot
+Playwright (:doc:`../config/crawler-advanced`), les authentifications BASIC, DIGEST et NTLM diffèrent comme suit.
+
+- Les identifiants ne sont transmis qu'au serveur désigné par le nom d'hôte et le port, en HTTP comme en HTTPS. Si le nom
+  d'hôte est vide, ils sont transmis à tout serveur qui les demande.
+- Si le port est vide, ils sont envoyés sur les ports par défaut et sur le port de chaque URL explorée. Une redirection
+  vers un autre port que le navigateur suit de lui-même n'est couverte qu'après l'exploration d'une URL de ce port.
+- Le realm n'est pas utilisé.
+- Le schéma ne restreint pas la méthode. Par exemple, une entrée enregistrée en NTLM est aussi envoyée si le serveur
+  demande BASIC.
+- Les paramètres ``domain`` et ``workstation`` ne sont pas utilisés. Pour un compte de domaine, indiquez le nom
+  d'utilisateur sous la forme ``DOMAIN\user`` (vérifié avec Chromium, le navigateur par défaut).
+- Avec ``client.sharedClient=true``, les réglages d'authentification du premier client initialisé s'appliquent à tous.
+
 En cas d'échec de l'authentification
 ------------------------------------
 

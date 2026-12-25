@@ -761,6 +761,17 @@ Hasta 15.10, ``crawler.web.protocols`` (de forma predeterminada, ``http,https``)
 - Si añade un protocolo a ``crawler.web.protocols``, las configuraciones de rastreo web también podrán usarlo en sus URL de inicio.
 - Si ha quitado ``file`` de ``crawler.file.protocols``, ahora se omiten las rutas locales, que se rastrean como URL ``file:``.
 
+.. _upgrade-1511-playwright-auth:
+
+El rastreador Playwright envía la autenticación web solo a los servidores configurados
+--------------------------------------------------------------------------------------
+
+Hasta la 15.10, el rastreador Playwright entregaba el nombre de usuario y la contraseña de la primera autenticación web
+BASIC, DIGEST o NTLM a cualquier servidor que los pidiera. Con el plugin ``fess-crawler-playwright`` 15.11, cada
+autenticación web se entrega solo al servidor que indican su nombre de host y su puerto, y se aplican todas. Si un
+rastreo también tiene que iniciar sesión en otro host o puerto, añada una autenticación web para él. Consulte
+:doc:`../admin/webauth-guide`.
+
 .. _upgrade-1511-crawl-limits:
 
 Los archivos grandes y las sospechas de zip bomb se indexan sin contenido

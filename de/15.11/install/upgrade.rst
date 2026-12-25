@@ -766,6 +766,17 @@ Bis 15.10 galten ``crawler.web.protocols`` (Standard: ``http,https``) und ``craw
 - Wenn Sie ein Protokoll zu ``crawler.web.protocols`` hinzufügen, können Web-Crawl-Konfigurationen es auch in ihren Start-URLs verwenden.
 - Wenn Sie ``file`` aus ``crawler.file.protocols`` entfernt haben, werden lokale Pfade, die als ``file:``-URLs gecrawlt werden, jetzt übersprungen.
 
+.. _upgrade-1511-playwright-auth:
+
+Der Playwright-Crawler sendet die Web-Authentifizierung nur an die konfigurierten Server
+----------------------------------------------------------------------------------------
+
+Bis 15.10 übergab der Playwright-Crawler den Benutzernamen und das Passwort der ersten Web-Authentifizierung mit BASIC,
+DIGEST oder NTLM an jeden Server, der danach fragte. Mit dem Plugin ``fess-crawler-playwright`` 15.11 erhält nur der durch
+Hostname und Port bezeichnete Server die jeweiligen Zugangsdaten, und alle Einträge werden angewendet. Muss sich ein
+Crawl auch an einem anderen Host oder Port anmelden, legen Sie dafür eine weitere Web-Authentifizierung an. Siehe
+:doc:`../admin/webauth-guide`.
+
 .. _upgrade-1511-crawl-limits:
 
 Große Dateien und vermutete Zip-Bomben werden ohne Inhalt indexiert

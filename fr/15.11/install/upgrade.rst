@@ -832,6 +832,17 @@ Jusqu'à la 15.10, ``crawler.web.protocols`` (par défaut ``http,https``) et ``c
 - L'ajout d'un protocole à ``crawler.web.protocols`` permet aussi aux configurations d'exploration Web de l'utiliser dans leurs URL de départ.
 - Si vous avez retiré ``file`` de ``crawler.file.protocols``, les chemins locaux, explorés comme des URL ``file:``, sont désormais ignorés.
 
+.. _upgrade-1511-playwright-auth:
+
+Le robot Playwright n'envoie l'authentification Web qu'aux serveurs configurés
+------------------------------------------------------------------------------
+
+Jusqu'à la 15.10, le robot d'exploration Playwright transmettait le nom d'utilisateur et le mot de passe de la première
+authentification Web BASIC, DIGEST ou NTLM à tout serveur qui les demandait. Avec le plugin ``fess-crawler-playwright``
+15.11, chaque authentification Web n'est transmise qu'au serveur désigné par son nom d'hôte et son port, et toutes
+s'appliquent. Si une exploration doit aussi se connecter à un autre hôte ou port, ajoutez une authentification Web pour
+celui-ci. Consultez :doc:`../admin/webauth-guide`.
+
 .. _upgrade-1511-crawl-limits:
 
 Les fichiers volumineux et les bombes zip suspectées sont indexés sans contenu

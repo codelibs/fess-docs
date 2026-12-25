@@ -1339,6 +1339,7 @@ Configuration Example
    configuration are used as they are. Common parameters such as
    ``client.proxyHost``, ``client.proxyPort`` and ``client.maxContentLength``
    are applied to the browser as well.
+   Web authentication is handled differently in part; see :doc:`../admin/webauth-guide`.
 
 .. note::
    One Playwright client uses one browser page, and requests to it are

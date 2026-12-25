@@ -1336,6 +1336,7 @@ Playwright 크롤러를 사용하면 헤드리스 브라우저에서 페이지�
    "사용자 에이전트" 및 요청 헤더 설정이 그대로 사용됩니다.
    ``client.proxyHost``, ``client.proxyPort``, ``client.maxContentLength`` 등의
    공통 파라미터도 브라우저에 적용됩니다.
+   웹 인증은 일부 다르게 처리됩니다. :doc:`../admin/webauth-guide` 를 참조하십시오.
 
 .. note::
    하나의 Playwright 클라이언트는 하나의 브라우저 페이지를 사용하며,

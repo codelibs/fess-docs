@@ -725,6 +725,17 @@ JAR 파일을 HTTP 또는 HTTPS로 제공하거나, 플러그인 설치 화면�
 - ``crawler.web.protocols`` 에 프로토콜을 추가하면 웹 크롤링 설정의 시작 URL에도 그 프로토콜을 지정할 수 있게 됩니다.
 - ``crawler.file.protocols`` 에서 ``file`` 을 삭제한 경우, 로컬 경로( ``file:`` URL로 크롤링됩니다)는 이제 건너뜁니다.
 
+.. _upgrade-1511-playwright-auth:
+
+Playwright 크롤러는 웹 인증 정보를 지정한 서버에만 보냄
+-------------------------------------------------------
+
+15.10까지 Playwright 크롤러는 첫 번째 BASIC, DIGEST 또는 NTLM 웹 인증의 사용자 이름과 비밀번호를
+요구하는 모든 서버에 보냈습니다. 15.11의 ``fess-crawler-playwright`` 플러그인에서는 각 웹 인증이
+호스트 이름과 포트로 지정한 서버에만 전달되며, 등록한 모든 웹 인증이 사용됩니다.
+다른 호스트나 포트에도 로그인해야 하는 경우에는 해당 웹 인증을 추가하십시오.
+자세한 내용은 :doc:`../admin/webauth-guide` 를 참조하십시오.
+
 .. _upgrade-1511-crawl-limits:
 
 큰 파일과 zip 폭탄 의심 문서는 콘텐츠 없이 색인
