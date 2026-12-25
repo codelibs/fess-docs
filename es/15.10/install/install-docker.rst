@@ -254,6 +254,7 @@ Ejemplo de uso de OpenAI::
 
    El modelo utilizado se puede cambiar mediante las variables de entorno ``GEMINI_MODEL`` y ``OPENAI_MODEL``
    (los valores predeterminados son ``gemini-2.5-flash`` y ``gpt-5-mini``, respectivamente).
+   OpenAI retiró ``gpt-5-mini`` el 2026-12-11 y Google retiró ``gemini-2.5-flash`` el 2026-12-01, por lo que debe establecer ``GEMINI_MODEL=gemini-3.5-flash-lite`` y ``OPENAI_MODEL=gpt-5.4-mini``.
 
 Ejemplo de uso de Ollama::
 

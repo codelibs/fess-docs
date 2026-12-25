@@ -245,7 +245,7 @@ Ollama 会直接使用 ``rag.llm.name`` 的默认值 (``ollama``)，因此无需
 
 .. note::
 
-   使用的模型可以通过 ``GEMINI_MODEL`` 和 ``OPENAI_MODEL`` 环境变量更改（默认值分别为 ``gemini-2.5-flash`` 和 ``gpt-5-mini``）。
+   使用的模型可以通过 ``GEMINI_MODEL`` 和 ``OPENAI_MODEL`` 环境变量更改（默认值分别为 ``gemini-3.5-flash-lite`` 和 ``gpt-6-luna``）。
 
 使用 Ollama 的示例::
 

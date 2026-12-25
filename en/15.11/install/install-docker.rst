@@ -249,7 +249,7 @@ Example using OpenAI::
 .. note::
 
    The model to use can be changed with the ``GEMINI_MODEL`` and ``OPENAI_MODEL`` environment variables
-   (the defaults are ``gemini-2.5-flash`` and ``gpt-5-mini``, respectively).
+   (the defaults are ``gemini-3.5-flash-lite`` and ``gpt-6-luna``, respectively).
 
 Example using Ollama::
 

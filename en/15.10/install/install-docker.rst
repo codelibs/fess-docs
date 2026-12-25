@@ -250,6 +250,7 @@ Example using OpenAI::
 
    The model to use can be changed with the ``GEMINI_MODEL`` and ``OPENAI_MODEL`` environment variables
    (the defaults are ``gemini-2.5-flash`` and ``gpt-5-mini``, respectively).
+   OpenAI shut down ``gpt-5-mini`` on 2026-12-11 and Google retired ``gemini-2.5-flash`` on 2026-12-01, so set ``GEMINI_MODEL=gemini-3.5-flash-lite`` and ``OPENAI_MODEL=gpt-5.4-mini``.
 
 Example using Ollama::
 
