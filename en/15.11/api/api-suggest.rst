@@ -17,8 +17,8 @@ By sending a request to |Fess| such as ``http://<Server Name>/api/v2/suggest-wor
 
 Suggest words come from three sources:
 
-- **Documents** — Generated from crawled documents. To obtain them, enable "Suggest from Documents" in the Admin console under System > General.
-- **Search terms (search log)** — Generated from users' search logs. To obtain them, enable "Suggest from Search Terms" in the Admin console under System > General.
+- **Documents** — Generated from crawled documents. To obtain them, enable "Suggest from Documents" in the admin console under System > General.
+- **Search terms (search log)** — Generated from users' search logs. To obtain them, enable "Suggest from Search Terms" in the admin console under System > General.
 - **User dictionary** — Suggest words registered by administrators. These are always returned regardless of the settings above.
 
 Even when "Suggest from Documents" and "Suggest from Search Terms" are disabled, the API does not return an error; the corresponding suggest words are simply omitted from the results.

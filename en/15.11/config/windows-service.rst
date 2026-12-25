@@ -37,7 +37,7 @@ Edit ``c:\opt\fess\bin\fess.in.bat`` and set SEARCH_ENGINE_HOME to the installat
 
     set SEARCH_ENGINE_HOME=c:/opt/opensearch
 
-The default port for |Fess| search and administration interfaces is 8080. If you want to change it to port 80, modify the fess.port in ``c:\opt\fess\bin\fess.in.bat``.
+The default port for the |Fess| search page and admin console is 8080. If you want to change it to port 80, modify the fess.port in ``c:\opt\fess\bin\fess.in.bat``.
 
 ::
 

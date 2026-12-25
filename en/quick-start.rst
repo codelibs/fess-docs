@@ -74,7 +74,7 @@ On Linux, OpenSearch needs ``vm.max_map_count`` to be 262144 or higher. Check th
 Wait a couple of minutes for the services to initialize, then open your browser:
 
 - **Search Interface:** http://localhost:8080/
-- **Admin Panel:** http://localhost:8080/admin
+- **Admin Console:** http://localhost:8080/admin
 - **Default credentials:** admin / admin
 
 .. warning::
@@ -197,7 +197,7 @@ Crawl Configuration and Search
 
 **1. Create a Web Crawl Configuration**
 
-1. Log in to the Admin Panel (http://localhost:8080/admin)
+1. Log in to the admin console (http://localhost:8080/admin)
 2. Navigate to **Crawler** → **Web** in the left menu
 3. Click **Create New** to create a new configuration
 4. Fill in the required fields:

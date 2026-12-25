@@ -47,7 +47,7 @@ Add the settings required to connect to OpenSearch to ``c:\opt\fess\bin\fess.in.
    - If OpenSearch is running on a different host, change the hostname or IP address accordingly.
    - Use ``/`` as the path separator.
 
-The default port number for the |Fess| search and administration screens is ``8080``. To change it to a different port, edit ``-Dfess.port`` in ``c:\opt\fess\bin\fess.in.bat``.
+The default port number for the |Fess| search page and admin console is ``8080``. To change it to a different port, edit ``-Dfess.port`` in ``c:\opt\fess\bin\fess.in.bat``.
 
 ::
 
