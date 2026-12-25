@@ -7,8 +7,8 @@ Overview
 
 **Hybrid search** in |Fess| combines traditional keyword search (BM25) with **semantic (vector) search** and merges the two result sets with **Rank Fusion** to produce more accurate, more relevant rankings. Rank Fusion integrates the results of multiple searchers into a single optimized ranking.
 
-In |Fess| 15.8, semantic search (content chunking + vector search) is provided as a core
-feature. When ``rank.fusion.mode`` is not ``keyword`` (the default), the
+Since |Fess| 15.8, semantic search (content chunking + vector search) has been provided as a core
+feature. In 15.11, when ``rank.fusion.mode`` is not ``keyword`` (the default), the
 semantic searcher is registered with Rank Fusion automatically (see :ref:`rank-fusion-mode`).
 See :doc:`search-semantic` for how to configure it.
 
@@ -71,7 +71,7 @@ search with vector search. A change requires a restart of |Fess|. With Docker, a
    * - Value
      - Behavior
    * - ``keyword``
-     - Default. Keyword search only. Only the main (``default``) searcher runs, so neither the semantic searcher nor a searcher added by a plugin takes part.
+     - Default. The semantic searcher takes no part, so with the searchers shipped with |Fess| this is keyword search only. A searcher added by a plugin is still fused by |Fess|.
    * - ``hybrid``
      - Recommended for hybrid search. The search engine fuses the searchers into one request (see :ref:`rank-fusion-engine`). A search that it cannot fuse is fused by |Fess|.
    * - ``legacy``
@@ -272,7 +272,7 @@ Keep the following in mind when the search engine performs the fusion.
 - A fused search pages through at most ``rank.fusion.pagination_depth`` results (at most 1023 in ``fusion`` mode), because the
   search engine fuses only the top ``rank.fusion.pagination_depth`` results of each searcher per
   shard. The page count, the next-page link and the page numbers stop there, and a page whose
-  start position (``start``) is ``rank.fusion.pagination_depth`` or more is refused with the same
+  start position (``start``) is at or beyond that limit is refused with the same
   error as a page beyond ``index.max_result_window`` in any other search (in the v2 search API,
   HTTP 400 with ``invalid_request``). A page that starts after the last fused result but within
   that limit (for example, from an outdated link) is returned empty. Searches that are not fused
@@ -282,6 +282,7 @@ Keep the following in mind when the search engine performs the fusion.
   bound (in the search API, ``record_count_relation`` is ``GREATER_THAN_OR_EQUAL_TO``).
 - Raising ``rank.fusion.pagination_depth`` lets users page deeper, but every fused search collects
   that many results per searcher and shard, so it makes every search slower, not only deep pages.
+  In ``fusion`` mode the limit stays at 1023, so a value above that has no effect.
 - The ``k`` of the semantic searcher's knn query (the number of neighbors per shard) is
   ``content_chunker.search.knn.k``. A vector search
   returns neighbors even when their similarity is low, so without
@@ -314,6 +315,9 @@ itself. The differences from ``hybrid`` are as follows.
 - When the cluster refuses the request (for example, OpenSearch is older than 3.10, not every node is
   new enough, or fusion is turned off), |Fess| writes a WARN log and fuses that search itself. The next
   search asks the search engine again.
+  The search engine adds a clause to the request for every ranked result. When a request exceeds
+  its clause limit because of this, |Fess| also fuses that search itself, with a WARN log. Lowering
+  ``rank.fusion.pagination_depth`` leaves room for the clauses of the query.
 
 Integration with Hybrid Search
 ===============================
@@ -448,6 +452,11 @@ Search Flow::
 Performance Considerations
 ==========================
 
+Memory usage and processing time below are about the fusion that |Fess| performs
+(``rank.fusion.mode=legacy``, or a search that the search engine cannot fuse). When the search
+engine performs the fusion, |Fess| sends a single search request and ``rank.fusion.window_size``
+is not used (see :ref:`rank-fusion-engine`).
+
 Memory Usage
 ------------
 
@@ -565,6 +574,7 @@ Slow Search
 3. When the search engine performs the fusion, reduce ``rank.fusion.pagination_depth``. This
    also lowers how deep users can page through fused results. A restart is required after
    changing it.
+   In ``fusion`` mode, only a value below 1023 has an effect.
 
 Out of Memory
 -------------
@@ -573,7 +583,7 @@ Out of Memory
 
 **Solutions**:
 
-1. Reduce ``rank.fusion.window_size`` using the same procedure as in "Slow Search"
+1. When |Fess| performs the fusion, reduce ``rank.fusion.window_size`` using the same procedure as in "Slow Search"
 2. Increase the JVM heap size
 
 Reference

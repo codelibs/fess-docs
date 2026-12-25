@@ -7,8 +7,8 @@ Descripción general
 
 La **búsqueda híbrida** en |Fess| combina la búsqueda tradicional por palabras clave (BM25) con la **búsqueda semántica (vectorial)** y fusiona ambos conjuntos de resultados mediante **Rank Fusion** para producir clasificaciones más precisas y relevantes. Rank Fusion integra los resultados de múltiples buscadores en un único ranking optimizado.
 
-En |Fess| 15.8, la búsqueda semántica (chunking de contenido + búsqueda vectorial) se proporciona
-como una función del núcleo. Cuando ``rank.fusion.mode`` no es ``keyword`` (valor
+Desde |Fess| 15.8, la búsqueda semántica (chunking de contenido + búsqueda vectorial) se proporciona
+como una función del núcleo. En 15.11, cuando ``rank.fusion.mode`` no es ``keyword`` (valor
 predeterminado), el buscador semántico se registra automáticamente con Rank Fusion (consulte
 :ref:`rank-fusion-mode`). Consulte :doc:`search-semantic` para su configuración.
 
@@ -71,7 +71,7 @@ añada ``-Dfess.config.rank.fusion.mode=hybrid`` a ``FESS_JAVA_OPTS``.
    * - Valor
      - Comportamiento
    * - ``keyword``
-     - Valor predeterminado. Solo búsqueda por palabras clave. Solo se ejecuta el buscador principal (``default``), por lo que no participan ni el buscador semántico ni un buscador añadido por un plugin.
+     - Valor predeterminado. El buscador semántico no participa, por lo que con los buscadores incluidos en |Fess| se trata solo de búsqueda por palabras clave. |Fess| sigue fusionando un buscador añadido por un plugin.
    * - ``hybrid``
      - Recomendado para la búsqueda híbrida. El motor de búsqueda fusiona los buscadores en una sola solicitud (consulte :ref:`rank-fusion-engine`). Una búsqueda que no puede fusionar la fusiona |Fess|.
    * - ``legacy``
@@ -280,8 +280,8 @@ Tenga en cuenta lo siguiente cuando la fusión la realiza el motor de búsqueda.
   máximo 1023 en el modo ``fusion``),
   porque el motor de búsqueda solo fusiona los primeros ``rank.fusion.pagination_depth``
   resultados de cada buscador por shard. El número de páginas, el enlace a la página siguiente y
-  los números de página se detienen ahí, y una página cuya posición inicial (``start``) es
-  ``rank.fusion.pagination_depth`` o mayor se rechaza con el mismo error que, en cualquier otra
+  los números de página se detienen ahí, y una página cuya posición inicial (``start``) está
+  en ese límite o más allá se rechaza con el mismo error que, en cualquier otra
   búsqueda, una página más allá de ``index.max_result_window`` (en la API de búsqueda v2, HTTP 400
   con ``invalid_request``). Una
   página que empieza después del último resultado fusionado pero dentro de ese límite (por
@@ -294,6 +294,7 @@ Tenga en cuenta lo siguiente cuando la fusión la realiza el motor de búsqueda.
 - Aumentar ``rank.fusion.pagination_depth`` permite paginar más a fondo, pero cada búsqueda
   fusionada recopila esa cantidad de resultados por buscador y shard, por lo que todas las
   búsquedas se vuelven más lentas, no solo las páginas profundas.
+  En el modo ``fusion`` el límite se mantiene en 1023, por lo que un valor superior no tiene efecto.
 - El ``k`` de la consulta knn del buscador semántico (el número de vecinos por shard) es
   ``content_chunker.search.knn.k``. Una búsqueda
   vectorial devuelve vecinos aunque su similitud sea baja, por lo que, sin
@@ -328,6 +329,10 @@ Se aplican los ajustes de combinación, normalización y pesos anteriores, así 
 - Cuando el clúster rechaza la solicitud (por ejemplo, OpenSearch es anterior a la 3.10, no todos los
   nodos tienen una versión suficiente o la fusión está desactivada), |Fess| escribe un registro WARN y
   fusiona esa búsqueda por sí mismo. La siguiente búsqueda vuelve a pedirlo al motor de búsqueda.
+  El motor de búsqueda añade a la solicitud una cláusula por cada resultado clasificado. Cuando por ello
+  una consulta supera su límite de cláusulas, |Fess| también fusiona esa búsqueda por sí mismo y
+  escribe un registro WARN. Reducir ``rank.fusion.pagination_depth`` deja margen para
+  las cláusulas de la consulta.
 
 Integración con la búsqueda híbrida
 =====================================
@@ -470,6 +475,11 @@ Flujo de búsqueda::
 Consideraciones de rendimiento
 ================================
 
+Lo que sigue sobre el uso de memoria y el tiempo de procesamiento se refiere a la fusión que realiza
+|Fess| (``rank.fusion.mode=legacy``, o una búsqueda que el motor de búsqueda no puede fusionar).
+Cuando la fusión la realiza el motor de búsqueda, |Fess| envía una sola solicitud de búsqueda y
+``rank.fusion.window_size`` no se utiliza (consulte :ref:`rank-fusion-engine`).
+
 Uso de memoria
 --------------
 
@@ -596,6 +606,7 @@ La búsqueda es lenta
 3. Cuando la fusión la realiza el motor de búsqueda, reducir ``rank.fusion.pagination_depth``.
    Esto también reduce la profundidad hasta la que se pueden paginar los resultados fusionados.
    Tras cambiarlo es necesario reiniciar.
+   En el modo ``fusion``, solo tiene efecto un valor inferior a 1023.
 
 Memoria insuficiente
 --------------------
@@ -604,7 +615,7 @@ Memoria insuficiente
 
 **Soluciones**:
 
-1. Reducir ``rank.fusion.window_size`` siguiendo el mismo procedimiento que en "La búsqueda es lenta"
+1. Cuando la fusión la realiza |Fess|, reducir ``rank.fusion.window_size`` siguiendo el mismo procedimiento que en "La búsqueda es lenta"
 2. Aumentar el tamaño del heap de JVM
 
 Referencia
