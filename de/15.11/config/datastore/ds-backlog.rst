@@ -134,7 +134,7 @@ Parameterliste
      - Freigegebene Dateien in Projekten herunterladen und indexieren, in denen die Dateifreigabe aktiviert ist (Standard: ``true``)
    * - ``permission_sync``
      - Nein
-     - Jedem Dokument eines Projekts pro Projektmitglied eine ``{user}``-Rolle geben (Standard: ``true``). Siehe „Berechtigungen“
+     - **Veraltet**, aus Gründen der Kompatibilität mit 15.9 und 15.10 noch vorhanden: Eine spätere Version entfernt den Parameter, dann entscheidet allein die Zeile ``role=backlog.roles`` im Skript. Jedem Dokument eines Projekts pro Projektmitglied eine ``{user}``-Rolle geben (Standard: ``true``). Siehe „Berechtigungen“
    * - ``default_permissions``
      - Nein
      - Kommagetrennte Berechtigungen (``{user}name``, ``{group}name`` oder ``{role}name``), die jedem Dokument hinzugefügt werden
@@ -301,9 +301,9 @@ Mit ``permission_sync=false`` gelten nur ``default_permissions`` und das Feld �
 .. warning::
 
    Leeren Sie das Feld „Berechtigungen“ der Datenspeicher-Konfiguration. Die Verwaltungsoberfläche füllt es vorab mit ``{role}guest``,
-   das jeder Benutzer einschließlich anonymer Suchender besitzt. Bleibt es stehen, wird es mit den Rollen jedes Dokuments zusammengeführt
-   und alle Backlog-Inhalte werden für alle durchsuchbar.
-   Bei ``permission_sync=true`` protokolliert der Konnektor pro Projekt eine Warnung, wenn eine Gastrolle unter seinen Rollen landet.
+   der Rolle, die anonyme (nicht angemeldete) Suchende erhalten. Bleibt es stehen, wird es mit den Rollen jedes Dokuments zusammengeführt
+   und alle Backlog-Inhalte werden ohne Anmeldung durchsuchbar.
+   Bei ``permission_sync=true`` protokolliert der Konnektor einmal pro Crawl eine Warnung, wenn die Dokumente eine Gastrolle erhalten.
 
 Was Sie wissen sollten, bevor Sie sich auf die Mitgliederrollen verlassen:
 

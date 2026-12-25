@@ -51,7 +51,7 @@ Cambios de Comportamiento
    * - Compartir solo mediante enlace ya no concede un rol de búsqueda
      - Un permiso ``domain`` o ``anyone`` con ``allowFileDiscovery=false`` significa "cualquier persona con el enlace", algo que Drive tampoco hace localizable mediante la búsqueda.
    * - Un documento cuya ACL no resuelve nada se omite en lugar de indexarse sin roles
-     - Establezca ``default_permissions`` para seguir indexando esos documentos. Antes eran visibles para todos los usuarios, porque una lista de roles vacía desactiva el filtro de permisos.
+     - Establezca ``default_permissions`` para seguir indexando esos documentos. Un documento sin ningún rol no aparecería en los resultados de búsqueda de nadie aunque se indexara.
    * - ``fields`` ya no tiene el valor predeterminado ``*``, sino una lista de campos explícita
      - Un script de rastreo que haga referencia a un campo poco habitual leerá ahora null. Establezca ``fields=*`` para restaurar la proyección anterior.
    * - Los Documentos de Google se exportan como Markdown en lugar de texto plano, y las Hojas de cálculo como TSV en lugar de CSV
@@ -661,10 +661,9 @@ Documentos Omitidos
 **Solución**:
 
 La ACL de Drive del documento no resolvió ningún rol de búsqueda, por lo que se omitió en
-lugar de indexarse. Indexar un documento sin ningún rol desactiva el filtro de permisos de
-|Fess| para ese documento y lo hace visible para todos los usuarios; por eso se omite. Un
-documento omitido no es un fallo de rastreo, así que aparece solo en el log del rastreador y
-no en la lista de URL fallidas.
+lugar de indexarse. Un documento sin ningún rol no aparecería en los resultados de búsqueda
+de nadie aunque se indexara. Un documento omitido no es un fallo de rastreo, así que aparece
+solo en el log del rastreador y no en la lista de URL fallidas.
 
 1. Establezca ``default_permissions`` para indexar esos documentos con un permiso de reserva
 2. Verifique que la cuenta indicada en ``impersonate_user`` sea administradora del dominio,

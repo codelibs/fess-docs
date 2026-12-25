@@ -177,7 +177,7 @@ périmètre fin de l'exploration, ainsi que la synchronisation des permissions :
    * - ``max_content_length``
      - Nombre maximal de caractères que l'extracteur de contenu (Tika) peut extraire d'un fichier (par défaut : non défini, la limite par type MIME propre à |Fess| s'applique alors). ``max_filesize`` est la limite côté transfert qui rejette les fichiers selon leur taille avant le téléchargement, tandis que ``max_content_length`` est la limite côté extraction sur la quantité de texte extraite après le téléchargement ; les deux agissent indépendamment. Réduire ``max_filesize`` ne remplace pas ``max_content_length`` (par exemple, une archive de 1 Mo peut se développer en un texte bien plus volumineux une fois extraite)
    * - ``permission_sync``
-     - Détermine si l'appartenance à un canal privé doit être convertie en permissions de recherche (rôles) (par défaut : ``false``). Voir « Synchronisation des permissions (ACL) » ci-dessous pour plus de détails
+     - **Obsolète**, conservé pour la compatibilité avec les versions 15.9 et 15.10 : une version ultérieure le supprimera, et seule la ligne ``role=message.roles`` du script décidera. Dans la version 15.11, ``permission_sync=true`` reste nécessaire pour que ``message.roles`` soit défini. Détermine si l'appartenance à un canal privé doit être convertie en permissions de recherche (rôles) (par défaut : ``false``). Voir « Synchronisation des permissions (ACL) » ci-dessous pour plus de détails
    * - ``default_permissions``
      - Permissions supplémentaires appliquées à tous les documents indexés, indépendamment de l'appartenance au canal (format ``{user}``/``{group}``/``{role}``, séparés par des virgules, par défaut : vide). Appliqué uniquement lorsque ``permission_sync`` est activé
 
@@ -332,6 +332,13 @@ Script :
 
     role=message.roles
 
+.. warning::
+
+   Supprimez ``{role}guest`` du champ « Autorisations » de la configuration du magasin de données. L'interface d'administration le
+   préremplit, et c'est le rôle attribué aux utilisateurs anonymes (non connectés). S'il est conservé, il est ajouté aux
+   rôles de chaque document même avec ``role=message.roles``, et le contenu des canaux privés devient consultable sans
+   connexion. Si les documents des canaux publics ont besoin de lecteurs, définissez ``default_permissions``.
+
 Comportement fail-closed
 ------------------------
 
@@ -344,8 +351,10 @@ jamais une exposition accidentelle du contenu à tout le monde) :
 - Le canal a des membres, mais aucune de leurs adresses e-mail n'a pu être résolue (le plus
   souvent parce que le scope ``users:read.email`` est manquant)
 
-Les canaux publics n'appellent jamais ``conversations.members`` et sont toujours considérés
-comme visibles par tous.
+Les canaux publics n'appellent jamais ``conversations.members`` et ne reçoivent aucun rôle de
+membre. Leurs documents reçoivent uniquement les valeurs de ``default_permissions`` et du champ
+« Autorisations » de la configuration du magasin de données. Si les deux sont vides, les documents
+n'apparaissent dans les résultats de recherche de personne.
 
 Correspondance du nom de principal
 ----------------------------------
@@ -367,9 +376,10 @@ Autres remarques
   documents, indépendamment de l'appartenance au canal (appliqué uniquement lorsque
   ``permission_sync=true``)
 - Laisser ``permission_sync=false`` tout en définissant ``include_private=true`` indexe le
-  contenu des canaux privés en utilisant uniquement les permissions configurées dans le champ
-  « Autorisations » du magasin de données ; si ce champ est laissé vide, le contenu devient de fait
-  public pour tous
+  contenu des canaux privés avec uniquement le champ « Autorisations » de la configuration du
+  magasin de données. L'interface d'administration préremplit ce champ avec ``{role}guest`` ; s'il est
+  laissé tel quel, les utilisateurs non connectés peuvent rechercher ce contenu. Si le champ est
+  vide, les documents ne reçoivent aucun rôle et n'apparaissent dans les résultats de personne
 - Activer ``permission_sync`` ultérieurement ne sécurise pas rétroactivement le contenu déjà
   indexé par une exploration antérieure sans restriction. Pour appliquer des rôles à ce contenu,
   définissez ``permission_sync=true`` et ``role=message.roles``, puis relancez une exploration. De

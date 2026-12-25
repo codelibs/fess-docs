@@ -298,7 +298,6 @@ Configuración de scripts
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 Campos disponibles
 ~~~~~~~~~~~~~~~~~~
@@ -363,10 +362,6 @@ Campos disponibles
      - Derivado de ``mimetype``
      - Derivado de ``mimetype``
      - Derivado de ``mimetype``
-   * - ``role``
-     - Lista de permisos, solo si no está vacía
-     - Lista de permisos, solo si no está vacía
-     - Lista de permisos, solo si no está vacía
    * - ``list_name``
      - Presente
      - **Ausente**
@@ -517,6 +512,10 @@ SharePoint 2013.
 Permisos
 ========
 
+El plugin establece él mismo en los documentos los permisos obtenidos. ``role`` no se puede
+referenciar desde los scripts, así que no añada ``role=role`` al script (la evaluación del script
+falla y el documento no se indexa).
+
 ``role.skip=true`` (predeterminado ``false``) omite por completo la obtención de permisos por
 elemento: no se realiza ninguna llamada a ``GetListItemRole``, nunca se establece la clave ``role``
 para el elemento, y el documento termina llevando únicamente el ajuste estático de permisos de la
@@ -544,6 +543,14 @@ incluso cuando SharePoint no devolvió ningún rol para el elemento, el caso que
 ``role.skip=true`` como «SharePoint no devolvió nada». La lista final de roles es la unión, sin
 duplicados, del ajuste estático de permisos de la configuración de datos, los roles derivados de
 SharePoint (salvo que se omitan) y ``default_permissions``.
+
+.. warning::
+
+   Elimine ``{role}guest`` del campo «Permisos» de la configuración del almacén de datos. La pantalla de administración lo
+   rellena de antemano, y es el rol que se asigna a los buscadores anónimos (sin sesión iniciada). Si se deja, se añade a
+   los roles de todos los documentos junto con los permisos obtenidos de SharePoint, y el contenido de SharePoint pasa a
+   ser buscable sin iniciar sesión. Si los documentos sin permisos de SharePoint necesitan lectores, defina
+   ``default_permissions``.
 
 Subsitios y rutas administradas
 ===============================
@@ -764,7 +771,6 @@ Script:
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 Limitaciones
 ============

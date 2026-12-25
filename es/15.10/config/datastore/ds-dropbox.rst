@@ -497,10 +497,10 @@ Cuando Hay un Gran Número de Archivos
 Permisos y Control de Acceso
 ==============================
 
-Reflejar Permisos de Uso Compartido de Dropbox
-------------------------------------------------
+Reflejar Permisos de Acceso de Dropbox
+--------------------------------------
 
-Puede reflejar la configuración de uso compartido de Dropbox en los permisos de Fess:
+Con ``role=file.roles`` (``role=paper.roles`` para Paper) en el script, los roles determinados durante el rastreo se asignan a los documentos:
 
 Parámetros:
 
@@ -521,7 +521,12 @@ Script:
     filename=file.name
     last_modified=file.client_modified
 
-``file.roles`` o ``paper.roles`` contienen información de uso compartido de Dropbox.
+En una cuenta de equipo (``basic_plan=false``), ``file.roles`` y ``paper.roles`` contienen el rol
+correspondiente a la dirección de correo del miembro del equipo del que se obtuvo el archivo
+(para los archivos de carpetas de equipo, todos los miembros del equipo) y los valores de
+``default_permissions``. Con ``basic_plan=true`` contienen solo los valores de
+``default_permissions`` y, si no se define ninguno, los documentos no aparecen en los resultados
+de nadie. La configuración de uso compartido de Dropbox no se refleja.
 
 Información de Referencia
 ==========================

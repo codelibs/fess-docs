@@ -332,6 +332,13 @@ Script:
 
     role=message.roles
 
+.. warning::
+
+   Elimine ``{role}guest`` del campo «Permisos» de la configuración del almacén de datos. La pantalla de administración lo
+   rellena de antemano, y es el rol que se asigna a los buscadores anónimos (sin sesión iniciada). Si se deja, se añade a
+   los roles de todos los documentos incluso con ``role=message.roles``, y el contenido de los canales privados pasa a ser
+   buscable sin iniciar sesión. Si los documentos de los canales públicos necesitan lectores, defina ``default_permissions``.
+
 Comportamiento de Fallo Cerrado (Fail-Closed)
 ---------------------------------------------
 
@@ -345,8 +352,10 @@ exponer contenido accidentalmente a todos):
 - El canal tiene miembros, pero no se pudo resolver la dirección de correo de ninguno de ellos
   (generalmente porque falta el ámbito ``users:read.email``)
 
-Los canales públicos nunca invocan ``conversations.members`` y siempre se consideran visibles
-para todos.
+Los canales públicos nunca invocan ``conversations.members`` y no reciben roles de miembros.
+Sus documentos reciben únicamente los valores de ``default_permissions`` y del campo
+«Permisos» de la configuración del almacén de datos. Si ambos están vacíos, los documentos no
+aparecen en los resultados de búsqueda de nadie.
 
 Coincidencia del Nombre de Principal
 ------------------------------------
@@ -367,10 +376,11 @@ Otras Notas
   directamente a partir de la dirección de correo de cada miembro
 - ``default_permissions`` le permite otorgar permisos adicionales a todos los documentos
   independientemente de la membresía del canal (se aplica solo cuando ``permission_sync=true``)
-- Dejar ``permission_sync=false`` mientras se establece ``include_private=true`` indexa el
-  contenido de canales privados usando únicamente los permisos configurados en el campo
-  "Permiso" del almacén de datos; si ese campo se deja vacío, el contenido queda efectivamente
-  público para todos
+- Si deja ``permission_sync=false`` y establece ``include_private=true``, el contenido de los
+  canales privados se indexa únicamente con el campo «Permisos» de la configuración del almacén
+  de datos. La pantalla de administración rellena ese campo de antemano con ``{role}guest``; si
+  se deja así, los usuarios que no han iniciado sesión pueden buscar ese contenido. Si el campo
+  está vacío, los documentos no reciben ningún rol y no aparecen en los resultados de nadie
 - Habilitar ``permission_sync`` más tarde no asegura de forma retroactiva el contenido ya
   indexado por un rastreo anterior sin restricciones. Para aplicar roles a ese contenido,
   establezca ``permission_sync=true`` y ``role=message.roles``, y vuelva a rastrear. Del mismo

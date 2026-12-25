@@ -134,7 +134,7 @@ Parameter List
      - Download and index shared files, in projects where file sharing is enabled (default: ``true``)
    * - ``permission_sync``
      - No
-     - Give every document of a project one ``{user}`` role per project member (default: ``true``). See "Permissions"
+     - **Deprecated**, kept for compatibility with 15.9 and 15.10: a later release will remove it, and the script's ``role=backlog.roles`` line alone will decide. Give every document of a project one ``{user}`` role per project member (default: ``true``). See "Permissions"
    * - ``default_permissions``
      - No
      - Comma-separated permissions (``{user}name``, ``{group}name`` or ``{role}name``) added to every document
@@ -301,9 +301,9 @@ With ``permission_sync=false``, only ``default_permissions`` and the "Permission
 .. warning::
 
    Clear the "Permissions" field of the data store configuration. The admin console pre-fills it with ``{role}guest``,
-   which every user, anonymous searchers included, holds. If it is left in place, it is merged into the roles of every document
-   and all Backlog content becomes searchable by everyone.
-   With ``permission_sync=true``, the connector logs a warning per project when a guest role ends up among its roles.
+   which is the role given to anonymous (not logged in) searchers. If it is left in place, it is merged into the roles of every document
+   and all Backlog content becomes searchable without logging in.
+   With ``permission_sync=true``, the connector logs a warning once per crawl when the documents get a guest role.
 
 Points to know before relying on the member roles:
 

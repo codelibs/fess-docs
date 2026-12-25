@@ -493,10 +493,10 @@ En cas de grand nombre de fichiers
 Permissions et contrôle d'accès
 =================================
 
-Reflet des permissions de partage Dropbox
-------------------------------------------
+Reflet des permissions d'accès Dropbox
+--------------------------------------
 
-Les paramètres de partage Dropbox peuvent être reflétés dans les permissions Fess :
+Avec ``role=file.roles`` (``role=paper.roles`` pour Paper) dans le script, les rôles déterminés pendant le crawl sont attribués aux documents :
 
 Paramètres :
 
@@ -517,7 +517,12 @@ Script :
     filename=file.name
     last_modified=file.client_modified
 
-``file.roles`` ou ``paper.roles`` contiennent les informations de partage Dropbox.
+Pour un compte d'équipe (``basic_plan=false``), ``file.roles`` et ``paper.roles`` contiennent le
+rôle correspondant à l'adresse e-mail du membre de l'équipe auprès duquel le fichier a été
+récupéré (pour les fichiers des dossiers d'équipe, tous les membres de l'équipe) ainsi que
+les valeurs de ``default_permissions``. Avec ``basic_plan=true``, ils ne contiennent que les
+valeurs de ``default_permissions`` et, si aucune n'est définie, les documents n'apparaissent dans
+les résultats de personne. Les paramètres de partage Dropbox ne sont pas reflétés.
 
 Informations de référence
 ==========================

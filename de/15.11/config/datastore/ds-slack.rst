@@ -176,7 +176,7 @@ Steuerung des Crawl-Umfangs sowie die Berechtigungssynchronisierung:
    * - ``max_content_length``
      - Maximale Anzahl an Zeichen, die die Inhaltsextraktion (Tika) aus einer Datei extrahieren darf (Standard: nicht gesetzt, es gilt dann das MIME-Typ-spezifische Limit von |Fess|). ``max_filesize`` ist das übertragungsseitige Limit, das Dateien anhand ihrer Größe bereits vor dem Download ablehnt, während ``max_content_length`` das extraktionsseitige Limit für die nach dem Download extrahierte Textmenge ist; beide wirken unabhängig voneinander. Ein kleineres ``max_filesize`` ersetzt ``max_content_length`` nicht (z. B. kann ein 1-MB-Archiv nach der Extraktion in weit mehr Text resultieren)
    * - ``permission_sync``
-     - Gibt an, ob die Mitgliedschaft in privaten Kanälen in Suchberechtigungen (Rollen) umgewandelt wird (Standard: ``false``). Details siehe Abschnitt „Berechtigungssynchronisierung (ACL)“ weiter unten
+     - **Veraltet**, aus Gründen der Kompatibilität mit 15.9 und 15.10 noch vorhanden: Eine spätere Version entfernt den Parameter, dann entscheidet allein die Zeile ``role=message.roles`` im Skript. In 15.11 ist ``permission_sync=true`` weiterhin erforderlich, damit ``message.roles`` gesetzt wird. Gibt an, ob die Mitgliedschaft in privaten Kanälen in Suchberechtigungen (Rollen) umgewandelt wird (Standard: ``false``). Details siehe Abschnitt „Berechtigungssynchronisierung (ACL)“ weiter unten
    * - ``default_permissions``
      - Zusätzliche Berechtigungen, die unabhängig von der Kanalmitgliedschaft allen indexierten Dokumenten zugewiesen werden (Format ``{user}``/``{group}``/``{role}``, kommagetrennt, Standard: leer). Wird nur angewendet, wenn ``permission_sync`` aktiviert ist
 
@@ -331,6 +331,13 @@ Skript:
 
     role=message.roles
 
+.. warning::
+
+   Entfernen Sie ``{role}guest`` aus dem Feld „Berechtigungen“ der Datenspeicher-Konfiguration. Die Verwaltungsoberfläche füllt
+   es vorab aus; es ist die Rolle, die anonyme (nicht angemeldete) Suchende erhalten. Bleibt es stehen, wird es auch mit
+   ``role=message.roles`` den Rollen jedes Dokuments hinzugefügt, und Inhalte privater Kanäle werden ohne Anmeldung
+   durchsuchbar. Benötigen Dokumente öffentlicher Kanäle einen Leserkreis, setzen Sie ``default_permissions``.
+
 Fail-Closed-Verhalten
 ---------------------
 
@@ -344,8 +351,10 @@ Unter-Indexierung, niemals darin, Inhalte versehentlich für alle offenzulegen):
 - Der Kanal hat Mitglieder, aber für keinen von ihnen konnte eine E-Mail-Adresse aufgelöst
   werden (meist weil der Scope ``users:read.email`` fehlt)
 
-Öffentliche Kanäle rufen ``conversations.members`` niemals auf und gelten stets als für alle
-sichtbar.
+Öffentliche Kanäle rufen ``conversations.members`` niemals auf und erhalten keine
+Mitgliederrollen. Ihre Dokumente bekommen nur die Werte von ``default_permissions`` und des
+Felds „Berechtigungen“ der Datenspeicher-Konfiguration. Sind beide leer, erscheinen die
+Dokumente in den Suchergebnissen von niemandem.
 
 Übereinstimmung des Principal-Namens
 ------------------------------------
@@ -365,10 +374,11 @@ Weitere Hinweise
   der E-Mail-Adresse jedes einzelnen Mitglieds berechnet
 - Mit ``default_permissions`` können Sie unabhängig von der Kanalmitgliedschaft zusätzliche
   Berechtigungen für jedes Dokument vergeben (wird nur angewendet, wenn ``permission_sync=true``)
-- Bleibt ``permission_sync=false``, während ``include_private=true`` gesetzt ist, wird der
-  Inhalt privater Kanäle ausschließlich anhand der im Feld „Berechtigungen“ der
-  Datenspeicher-Konfiguration hinterlegten Berechtigungen indexiert; bleibt dieses Feld leer,
-  ist der Inhalt faktisch für alle zugänglich
+- Wenn Sie ``permission_sync=false`` belassen und ``include_private=true`` setzen, werden die
+  Inhalte privater Kanäle nur mit dem Feld „Berechtigungen“ der Datenspeicher-Konfiguration
+  indiziert. Die Verwaltungsoberfläche füllt dieses Feld mit ``{role}guest`` vorab; bleibt es
+  so, können auch nicht angemeldete Benutzer die Inhalte durchsuchen. Ist das Feld leer,
+  erhalten die Dokumente keine Rolle und erscheinen in den Suchergebnissen von niemandem
 - Wird ``permission_sync`` erst nachträglich aktiviert, werden bereits durch einen früheren,
   uneingeschränkten Crawl indexierte Inhalte nicht rückwirkend abgesichert. Um Rollen auf diese
   Inhalte anzuwenden, setzen Sie ``permission_sync=true`` und ``role=message.roles`` und

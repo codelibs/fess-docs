@@ -134,7 +134,7 @@ Lista de Parámetros
      - Descargar e indexar los archivos compartidos, en los proyectos en los que el uso compartido de archivos está habilitado (predeterminado: ``true``)
    * - ``permission_sync``
      - No
-     - Dar a cada documento de un proyecto un rol ``{user}`` por cada miembro del proyecto (predeterminado: ``true``). Consulte «Permisos»
+     - **Obsoleto**, se mantiene por compatibilidad con 15.9 y 15.10: una versión posterior lo eliminará y decidirá únicamente la línea ``role=backlog.roles`` del script. Dar a cada documento de un proyecto un rol ``{user}`` por cada miembro del proyecto (predeterminado: ``true``). Consulte «Permisos»
    * - ``default_permissions``
      - No
      - Permisos separados por comas (``{user}name``, ``{group}name`` o ``{role}name``) que se añaden a cada documento
@@ -301,9 +301,9 @@ Con ``permission_sync=false``, solo se aplican ``default_permissions`` y el camp
 .. warning::
 
    Vacíe el campo «Permisos» de la configuración del almacén de datos. La pantalla de administración lo rellena de antemano con ``{role}guest``,
-   que tienen todos los usuarios, incluidos los buscadores anónimos. Si se deja, se combina con los roles de cada documento
-   y todo el contenido de Backlog pasa a ser buscable por todos.
-   Con ``permission_sync=true``, el conector registra una advertencia por proyecto cuando un rol de invitado acaba entre sus roles.
+   que es el rol que se asigna a los buscadores anónimos (sin sesión iniciada). Si se deja, se combina con los roles de cada documento
+   y todo el contenido de Backlog pasa a ser buscable sin iniciar sesión.
+   Con ``permission_sync=true``, el conector registra una advertencia una vez por rastreo cuando los documentos reciben un rol de invitado.
 
 Qué conviene saber antes de confiar en los roles de los miembros:
 

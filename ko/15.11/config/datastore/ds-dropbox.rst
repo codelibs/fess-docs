@@ -495,10 +495,10 @@ Paper 문서를 가져올 수 없음
 권한과 액세스 제어
 ==================
 
-Dropbox 공유 권한 반영
-----------------------
+Dropbox 액세스 권한 반영
+------------------------
 
-Dropbox 공유 설정을 Fess 권한에 반영할 수 있습니다:
+스크립트에서 ``role=file.roles`` (Paper는 ``role=paper.roles``)를 지정하면 크롤링 시 구한 역할을 문서에 부여할 수 있습니다:
 
 파라미터:
 
@@ -519,7 +519,10 @@ Dropbox 공유 설정을 Fess 권한에 반영할 수 있습니다:
     filename=file.name
     last_modified=file.client_modified
 
-``file.roles`` 또는 ``paper.roles`` 에 Dropbox 공유 정보가 포함됩니다.
+``file.roles`` 와 ``paper.roles`` 에는 팀 계정(``basic_plan=false``)의 경우, 파일을 가져온 팀 멤버
+(팀 폴더의 파일은 기본적으로 모든 팀 멤버)의 이메일 주소에 해당하는 역할과 ``default_permissions``
+값이 포함됩니다. ``basic_plan=true`` 인 경우에는 ``default_permissions`` 값뿐이며, 지정하지 않으면
+문서는 누구의 검색 결과에도 표시되지 않습니다. Dropbox의 공유 설정은 반영되지 않습니다.
 
 참고 정보
 =========

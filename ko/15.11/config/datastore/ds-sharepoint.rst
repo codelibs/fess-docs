@@ -324,7 +324,6 @@ Edition)가 REST/OData API(2013의 경우 XML/Atom API)로 제공하는 문서 �
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 사용 가능한 필드
 ~~~~~~~~~~~~~~~~
@@ -390,10 +389,6 @@ Edition)가 REST/OData API(2013의 경우 XML/Atom API)로 제공하는 문서 �
      - ``mimetype`` 에서 파생
      - ``mimetype`` 에서 파생
      - ``mimetype`` 에서 파생
-   * - ``role``
-     - 권한 목록(비어 있지 않은 경우에만)
-     - 권한 목록(비어 있지 않은 경우에만)
-     - 권한 목록(비어 있지 않은 경우에만)
    * - ``list_name``
      - 있음
      - **없음**
@@ -542,6 +537,10 @@ SharePoint 2013을 대상으로 수행하는 모든 API 호출은 XML/Atom 클�
 권한
 ====
 
+가져온 권한은 플러그인이 문서에 직접 설정합니다. ``role`` 은 스크립트에서 참조할 수 없으므로
+스크립트에 ``role=role`` 을 지정하지 마십시오(지정하면 스크립트 평가에 실패하여 문서가 색인되지
+않습니다).
+
 ``role.skip=true`` (기본값 ``false``)로 설정하면 항목별 권한 가져오기를 완전히
 건너뜁니다: ``GetListItemRole`` 호출이 전혀 이루어지지 않고, 항목에 ``role`` 키가
 설정되는 일도 없으며, 문서에는 데이터 설정 자체의 정적 권한 설정과, 설정되어
@@ -569,6 +568,13 @@ SharePoint가 해당 항목에 대해 권한을 전혀 반환하지 않은 경�
 최종 권한 목록은 데이터 설정 자체의 정적 권한 설정, SharePoint에서 유래한 권한
 (건너뛰지 않은 경우), 그리고 ``default_permissions`` 의 합집합에서 중복을 제거한
 것입니다.
+
+.. warning::
+
+   데이터 스토어 설정의 "권한" 필드에서 ``{role}guest`` 를 삭제하십시오. 관리 화면은 이 값을 미리 채워 두는데,
+   이는 로그인하지 않은(익명) 검색 사용자에게 부여되는 역할입니다. 그대로 두면 SharePoint에서 가져온 권한과 함께
+   모든 문서의 역할에 추가되어 SharePoint 콘텐츠를 로그인 없이 검색할 수 있게 됩니다. SharePoint 권한이 없는
+   문서에 열람 대상이 필요하면 ``default_permissions`` 를 지정하십시오.
 
 하위 사이트와 관리되는 경로
 ===========================
@@ -791,7 +797,6 @@ HTTP 커넥션 풀 크기도 이 값에 맞춰 조정됩니다. Apache HttpClien
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 제한 사항
 =========

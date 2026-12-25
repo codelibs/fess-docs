@@ -327,6 +327,13 @@ Script:
 
     role=message.roles
 
+.. warning::
+
+   Remove ``{role}guest`` from the "Permissions" field of the data store configuration. The admin console pre-fills it,
+   and it is the role given to anonymous (not logged in) searchers. If it is left in place, it is added to the roles of
+   every document even with ``role=message.roles``, and private channel content becomes searchable without logging in.
+   If public channel documents need an audience, set ``default_permissions``.
+
 Fail-Closed Behavior
 --------------------
 
@@ -340,8 +347,9 @@ everyone):
 - The channel has members, but none of their email addresses could be resolved (usually
   because the ``users:read.email`` scope is missing)
 
-Public channels never call ``conversations.members`` and are always treated as visible to
-everyone.
+Public channels never call ``conversations.members`` and get no member roles. Their documents
+receive only the values of ``default_permissions`` and of the "Permissions" field of the data
+store configuration. If both are empty, the documents appear in no one's search results.
 
 Principal Name Matching
 -----------------------
@@ -361,8 +369,10 @@ Other Notes
 - ``default_permissions`` lets you grant additional permissions to every document regardless
   of channel membership (applied only when ``permission_sync=true``)
 - Leaving ``permission_sync=false`` while setting ``include_private=true`` indexes private
-  channel content using only the permissions configured on the data store's "Permission"
-  field; if that field is left empty, the content is effectively public to everyone
+  channel content with only the data store configuration's "Permissions" field. The admin
+  console pre-fills that field with ``{role}guest``, so if it is left as it is, users who are not
+  logged in can search the content. If the field is empty, the documents get no role and appear
+  in no one's search results
 - Enabling ``permission_sync`` later does not retroactively secure content already indexed
   by an earlier, unrestricted crawl. To apply roles to that content, set
   ``permission_sync=true`` and ``role=message.roles``, then re-crawl. Likewise, disabling

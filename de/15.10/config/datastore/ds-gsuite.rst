@@ -50,7 +50,7 @@ Verhaltensänderungen
    * - Eine reine Link-Freigabe vergibt keine Suchrolle mehr
      - Eine ``domain``- oder ``anyone``-Berechtigung mit ``allowFileDiscovery=false`` bedeutet "jeder, der über den Link verfügt"; Drive selbst macht solche Dateien ebenfalls nicht über die Suche auffindbar.
    * - Ein Dokument, dessen ACL nichts ergibt, wird übersprungen, statt ohne Rollen indiziert zu werden
-     - Setzen Sie ``default_permissions``, um solche Dokumente weiterhin zu indizieren. Bisher waren sie für jeden Benutzer sichtbar, da eine leere Rollenliste den Berechtigungsfilter deaktiviert.
+     - Setzen Sie ``default_permissions``, um solche Dokumente weiterhin zu indizieren. Ein Dokument ohne Rolle würde auch bei einer Indizierung in den Suchergebnissen von niemandem erscheinen.
    * - ``fields`` hat nicht mehr den Standardwert ``*``, sondern eine explizite Feldliste
      - Ein Crawl-Skript, das ein ungewöhnliches Feld verwendet, liest jetzt null. Setzen Sie ``fields=*``, um die bisherige Projektion wiederherzustellen.
    * - Google Docs werden als Markdown statt als reiner Text exportiert, Google Tabellen als TSV statt als CSV
@@ -776,9 +776,8 @@ Dokumente werden übersprungen
 **Lösung**:
 
 Die Drive-ACL des Dokuments ergab überhaupt keine Suchrolle, sodass es übersprungen statt
-indiziert wurde. Ein Dokument ohne Rolle zu indizieren, deaktiviert den
-|Fess|-Berechtigungsfilter für dieses Dokument und macht es für jeden Benutzer sichtbar --
-deshalb wird es stattdessen übersprungen. Ein übersprungenes Dokument ist kein Crawl-Fehler
+indiziert wurde. Ein Dokument ohne Rolle würde auch bei einer Indizierung in den
+Suchergebnissen von niemandem erscheinen. Ein übersprungenes Dokument ist kein Crawl-Fehler
 und erscheint daher nur im Crawler-Log, nicht in der Liste der fehlgeschlagenen URLs.
 
 1. Setzen Sie ``default_permissions``, um solche Dokumente mit einer Rückfallberechtigung

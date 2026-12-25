@@ -315,7 +315,6 @@ Edition）が REST/OData API（および 2013 向けの XML/Atom API）で公開
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 利用可能なフィールド
 ~~~~~~~~~~~~~~~~~~~~
@@ -381,10 +380,6 @@ Edition）が REST/OData API（および 2013 向けの XML/Atom API）で公開
      - ``mimetype`` から導出
      - ``mimetype`` から導出
      - ``mimetype`` から導出
-   * - ``role``
-     - 権限リスト（空でない場合のみ）
-     - 権限リスト（空でない場合のみ）
-     - 権限リスト（空でない場合のみ）
    * - ``list_name``
      - あり
      - **なし**
@@ -527,6 +522,10 @@ SharePoint 2013には ``auth.ntlm.*`` を使用してください。
 権限
 ====
 
+取得した権限は、プラグインがドキュメントに直接設定します。``role`` はスクリプトから参照できないため、
+スクリプトに ``role=role`` を指定しないでください（指定するとスクリプトの評価に失敗し、
+ドキュメントが索引されません）。
+
 ``role.skip=true`` （デフォルト ``false``）を設定すると、項目ごとの権限取得を完全にスキップします:
 ``GetListItemRole`` は一切呼び出されず、項目に ``role`` キーが設定されることもなく、ドキュメントには
 データ設定自体の静的な権限設定と、設定していれば ``default_permissions`` だけが適用されます —
@@ -553,6 +552,13 @@ SharePointが項目に対して権限を一切返さなかった場合（``role.
 何も返さなかった」場合の両方に該当）でも適用されます。最終的な権限リストは、データ設定自体の
 静的な権限設定・SharePoint由来のロール（``role.skip`` していない場合）・``default_permissions``
 の和集合を重複排除したものになります。
+
+.. warning::
+
+   データ設定の「権限」フィールドから ``{role}guest`` を削除してください。管理画面はこの値を初期入力しますが、
+   これはログインしていない（匿名の）検索ユーザーに与えられるロールです。そのままにすると、SharePointから取得した
+   権限に加えてすべての文書のロールに加えられ、SharePointのコンテンツがログインせずに検索可能になります。
+   SharePointの権限が得られない文書に閲覧者が必要な場合は、``default_permissions`` を指定してください。
 
 サブサイトとマネージドパス
 ==========================
@@ -765,7 +771,6 @@ HTTPコネクションプールはこの値に連動してサイズが調整さ�
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 制限事項
 ========

@@ -490,10 +490,10 @@ API速率限制错误
 权限和访问控制
 ==============
 
-反映Dropbox共享权限
+反映Dropbox访问权限
 -------------------
 
-可以将Dropbox的共享设置反映到Fess的权限中：
+在脚本中指定 ``role=file.roles``\ （Paper为 ``role=paper.roles``\ ）后，爬取时确定的角色会授予文档：
 
 参数：
 
@@ -514,7 +514,10 @@ API速率限制错误
     filename=file.name
     last_modified=file.client_modified
 
-``file.roles`` 或 ``paper.roles`` 中包含Dropbox的共享信息。
+对于团队账户（``basic_plan=false``\ ），``file.roles`` 和 ``paper.roles`` 包含从其账户中获取到该文件的团队成员
+（团队文件夹中的文件默认为全体团队成员）的邮箱地址对应的角色，以及 ``default_permissions`` 的值。
+当 ``basic_plan=true`` 时，只包含 ``default_permissions`` 的值；如果未指定，文档不会出现在任何人的
+搜索结果中。Dropbox的共享设置不会被反映。
 
 参考信息
 ========

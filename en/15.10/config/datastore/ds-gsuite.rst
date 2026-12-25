@@ -51,7 +51,7 @@ Behaviour Changes
    * - Link-only sharing no longer grants a search role
      - A ``domain`` or ``anyone`` permission with ``allowFileDiscovery=false`` means "anyone with the link", which Drive itself does not make discoverable by search.
    * - A document whose ACL resolves to nothing is skipped instead of being indexed with no roles
-     - Set ``default_permissions`` to keep indexing such documents. Previously they were visible to every user, because an empty role list disables the permission filter.
+     - Set ``default_permissions`` to keep indexing such documents. A document with no role would not appear in anyone's search results even if it were indexed.
    * - ``fields`` no longer defaults to ``*`` but to an explicit field list
      - A crawl script that references an unusual field now reads null. Set ``fields=*`` to restore the previous projection.
    * - Google Docs are exported as Markdown instead of plain text, and Google Sheets as TSV instead of CSV
@@ -761,10 +761,9 @@ Documents Are Skipped
 **Resolution**:
 
 The Drive ACL of the document resolved to no search role at all, so it was skipped rather
-than indexed. Indexing a document with no role disables the |Fess| permission filter for
-it and makes it visible to every user, which is why it is skipped instead. A skipped
-document is not a crawl failure, so it appears only in the crawler log and not in the
-failure URL list.
+than indexed. A document with no role would not appear in anyone's search results even if it
+were indexed. A skipped document is not a crawl failure, so it appears only in the crawler log
+and not in the failure URL list.
 
 1. Set ``default_permissions`` to index such documents under a fallback permission
 2. Verify that the account named by ``impersonate_user`` is a domain administrator, so

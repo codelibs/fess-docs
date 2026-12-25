@@ -134,7 +134,7 @@ Liste des paramètres
      - Télécharger et indexer les fichiers partagés, dans les projets où le partage de fichiers est activé (par défaut : ``true``)
    * - ``permission_sync``
      - Non
-     - Donner à chaque document d'un projet un rôle ``{user}`` par membre du projet (par défaut : ``true``). Voir « Autorisations »
+     - **Obsolète**, conservé pour la compatibilité avec les versions 15.9 et 15.10 : une version ultérieure le supprimera, et seule la ligne ``role=backlog.roles`` du script décidera. Donner à chaque document d'un projet un rôle ``{user}`` par membre du projet (par défaut : ``true``). Voir « Autorisations »
    * - ``default_permissions``
      - Non
      - Autorisations séparées par des virgules (``{user}name``, ``{group}name`` ou ``{role}name``) ajoutées à chaque document
@@ -301,9 +301,9 @@ Avec ``permission_sync=false``, seuls ``default_permissions`` et le champ « Aut
 .. warning::
 
    Videz le champ « Autorisations » de la configuration du magasin de données. L'interface d'administration le préremplit avec ``{role}guest``,
-   que détiennent tous les utilisateurs, y compris les utilisateurs de recherche anonymes. S'il est conservé, il est fusionné dans les rôles de chaque document
-   et tout le contenu de Backlog devient consultable par tous.
-   Avec ``permission_sync=true``, le connecteur consigne un avertissement par projet lorsqu'un rôle invité se retrouve parmi ses rôles.
+   le rôle attribué aux utilisateurs de recherche anonymes (non connectés). S'il est conservé, il est fusionné dans les rôles de chaque document
+   et tout le contenu de Backlog devient consultable sans connexion.
+   Avec ``permission_sync=true``, le connecteur consigne un avertissement une fois par exploration lorsque les documents reçoivent un rôle invité.
 
 À savoir avant de s'appuyer sur les rôles des membres :
 

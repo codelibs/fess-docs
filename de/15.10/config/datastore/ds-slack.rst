@@ -331,6 +331,13 @@ Skript:
 
     role=message.roles
 
+.. warning::
+
+   Entfernen Sie ``{role}guest`` aus dem Feld „Berechtigungen“ der Datenspeicher-Konfiguration. Die Administrationsoberfläche füllt
+   es vorab aus; es ist die Rolle, die anonyme (nicht angemeldete) Suchende erhalten. Bleibt es stehen, wird es auch mit
+   ``role=message.roles`` den Rollen jedes Dokuments hinzugefügt, und Inhalte privater Kanäle werden ohne Anmeldung
+   durchsuchbar. Benötigen Dokumente öffentlicher Kanäle einen Leserkreis, setzen Sie ``default_permissions``.
+
 Fail-Closed-Verhalten
 ---------------------
 
@@ -344,8 +351,10 @@ Unter-Indexierung, niemals darin, Inhalte versehentlich für alle offenzulegen):
 - Der Kanal hat Mitglieder, aber für keinen von ihnen konnte eine E-Mail-Adresse aufgelöst
   werden (meist weil der Scope ``users:read.email`` fehlt)
 
-Öffentliche Kanäle rufen ``conversations.members`` niemals auf und gelten stets als für alle
-sichtbar.
+Öffentliche Kanäle rufen ``conversations.members`` niemals auf und erhalten keine
+Mitgliederrollen. Ihre Dokumente bekommen nur die Werte von ``default_permissions`` und des
+Felds „Berechtigungen“ der Datenspeicher-Konfiguration. Sind beide leer, erscheinen die
+Dokumente in den Suchergebnissen von niemandem.
 
 Übereinstimmung des Principal-Namens
 ------------------------------------
@@ -365,10 +374,11 @@ Weitere Hinweise
   der E-Mail-Adresse jedes einzelnen Mitglieds berechnet
 - Mit ``default_permissions`` können Sie unabhängig von der Kanalmitgliedschaft zusätzliche
   Berechtigungen für jedes Dokument vergeben (wird nur angewendet, wenn ``permission_sync=true``)
-- Bleibt ``permission_sync=false``, während ``include_private=true`` gesetzt ist, wird der
-  Inhalt privater Kanäle ausschließlich anhand der im Feld "Berechtigung" der
-  Datenspeicher-Konfiguration hinterlegten Berechtigungen indexiert; bleibt dieses Feld leer,
-  ist der Inhalt de facto für alle öffentlich
+- Wenn Sie ``permission_sync=false`` belassen und ``include_private=true`` setzen, werden die
+  Inhalte privater Kanäle nur mit dem Feld „Berechtigungen“ der Datenspeicher-Konfiguration
+  indiziert. Die Administrationsoberfläche füllt dieses Feld mit ``{role}guest`` vorab; bleibt es
+  so, können auch nicht angemeldete Benutzer die Inhalte durchsuchen. Ist das Feld leer,
+  erhalten die Dokumente keine Rolle und erscheinen in den Suchergebnissen von niemandem
 - Wird ``permission_sync`` erst nachträglich aktiviert, werden bereits durch einen früheren,
   uneingeschränkten Crawl indexierte Inhalte nicht rückwirkend abgesichert. Um Rollen auf diese
   Inhalte anzuwenden, setzen Sie ``permission_sync=true`` und ``role=message.roles`` und
