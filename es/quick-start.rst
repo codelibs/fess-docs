@@ -1,6 +1,6 @@
-==============
+============================
 Guía de Configuración Rápida
-==============
+============================
 
 Introducción
 ============
@@ -28,6 +28,10 @@ Esta guía está destinada a quienes desean probar Fess rápidamente, describien
    * - Ideal para
      - Quienes quieren probarlo primero
      - Quienes no pueden usar Docker en su entorno
+
+Cualquiera de los dos métodos ejecuta Fess y OpenSearch, que necesitan al menos 4 GB de memoria y 10 GB de espacio libre en disco para una prueba
+(con Docker Desktop, es la memoria disponible para Docker). Para producción, se recomiendan 8 GB de memoria o más.
+Consulte :doc:`Requisitos del sistema <15.10/install/prerequisites>`.
 
 Método 1: Docker (Recomendado)
 ================================
@@ -70,7 +74,7 @@ En Linux, OpenSearch necesita que ``vm.max_map_count`` sea 262144 o superior. Co
 Espere un par de minutos para que los servicios se inicialicen, luego abra su navegador:
 
 - **Interfaz de búsqueda:** http://localhost:8080/
-- **Panel de administración:** http://localhost:8080/admin
+- **Consola de administración:** http://localhost:8080/admin
 - **Credenciales predeterminadas:** admin / admin
 
 .. warning::
@@ -100,7 +104,7 @@ descarga OpenSearch e instala los plugins que Fess necesita.
 .. note::
 
    Este método está destinado a fines de evaluación. Para implementaciones en producción,
-   recomendamos usar Docker o instalar con :doc:`paquetes RPM/DEB <setup>`.
+   recomendamos usar Docker o instalar con :doc:`paquetes RPM/DEB <15.10/install/install-linux>`.
 
 Preparación Previa
 ------------------
@@ -193,7 +197,7 @@ Configuración de Rastreo y Búsqueda
 
 **1. Crear una configuración de rastreo web**
 
-1. Inicie sesión en el Panel de administración (http://localhost:8080/admin)
+1. Inicie sesión en la consola de administración (http://localhost:8080/admin)
 2. Navegue a **Rastreador** > **Web** en el menú de la izquierda
 3. Haga clic en **Crear nuevo** para crear una nueva configuración
 4. Complete los campos requeridos:
@@ -232,11 +236,99 @@ Visite http://localhost:8080/ y busque, por ejemplo, ``Fess``.
 
 ----
 
-Para saber más
+Próximos pasos
 ==============
 
+Cuando su primera búsqueda funcione, pruebe Fess con sus propios datos y sus propios usuarios.
+Con Docker, añada los plugins de almacén de datos, de IA y de MCP que se nombran a continuación indicándolos en ``FESS_PLUGINS`` en ``compose.yaml``,
+todos en una sola línea y separados por espacios; los plugins instalados desde la consola de administración se pierden al volver a crear el contenedor.
+Si además usa un archivo como ``compose-openai.yaml`` que establece ``FESS_PLUGINS``, indique todos los plugins en ese archivo, porque su línea sustituye a la de ``compose.yaml``.
+Los plugins de inicio de sesión único ya están en la imagen.
+Con los paquetes ZIP, RPM o DEB, añada plugins desde **Sistema** → **Plugin** (reinicie Fess después).
+Use la versión del plugin que corresponda a su versión de Fess.
+
+Buscar en su propio servidor de archivos, con permisos
+------------------------------------------------------
+
+Fess rastrea los recursos compartidos de Windows y los dispositivos NAS mediante SMB y lee la lista de control de acceso (ACL) de cada archivo.
+Consulte :doc:`articles/file-server-search`.
+
+.. warning::
+
+   Una configuración de rastreo nueva tiene ``{role}guest`` en **Permisos**, así que los usuarios que no han iniciado sesión pueden encontrar
+   todos los documentos que rastrea, incluidos los archivos que la ACL restringe.
+   Para restringir los resultados según los permisos de los archivos, elimine ``{role}guest`` de **Permisos** y ejecute de nuevo el rastreo,
+   o active **Requiere inicio de sesión** en **Sistema** → **General** de modo que nadie pueda buscar sin iniciar sesión.
+
+Para que los usuarios encuentren los archivos que tienen permiso para leer, Fess también tiene que conocer sus grupos,
+mediante la integración con Active Directory o LDAP. Consulte :doc:`articles/guide-05`.
+Con Docker, la configuración guardada en la página **General**, incluido **Requiere inicio de sesión**, se pierde al volver a crear el contenedor de Fess;
+consulte :doc:`articles/guide-15`.
+Para mantener activado **Requiere inicio de sesión**, añada ``FESS_SYSTEM_LOGIN_REQUIRED=true`` en ``environment`` de ``fess01``.
+
+Conectar sus fuentes de datos
+-----------------------------
+
+Los plugins de almacén de datos importan contenido de Microsoft 365, SharePoint, Google Workspace, Slack, Confluence y Jira,
+Box, Dropbox, Notion, Salesforce, bases de datos y más.
+Empiece por :doc:`articles/datastore-basics` y consulte la :doc:`referencia de conectores <15.10/config/datastore/index>`
+para cada plugin. Con la configuración predeterminada, los documentos importados se pueden buscar sin iniciar sesión.
+
+Configurar el inicio de sesión único
+------------------------------------
+
+Los plugins permiten que los usuarios inicien sesión con Microsoft Entra ID, OpenID Connect, SAML o SPNEGO (autenticación integrada de Windows).
+Consulte :doc:`articles/guide-15`.
+
+Probar el modo de búsqueda con IA (experimental)
+------------------------------------------------
+
+En el modo de búsqueda con IA, los usuarios hacen una pregunta y reciben una respuesta con enlaces a los documentos en los que se basa.
+Usted elige el LLM: un modelo que ejecuta usted mismo con Ollama o un servicio en la nube.
+La pregunta y el contenido de los documentos encontrados se envían a ese LLM.
+El modo está deshabilitado de forma predeterminada y, como función experimental, puede cambiar de forma incompatible o eliminarse.
+Consulte :doc:`articles/guide-19`.
+
+Usar Fess desde agentes de IA (MCP)
+-----------------------------------
+
+Con el plugin ``fess-webapp-mcp``, Fess se convierte en un servidor del Model Context Protocol (MCP):
+los agentes de IA como Claude Code pueden buscar en sus documentos indexados y leerlos.
+Los resultados de búsqueda se filtran por rol como en la página de búsqueda, y no necesita configurar un LLM en Fess.
+
+Con la instalación de Docker anterior, añada esta línea en ``environment`` de ``fess01`` en ``compose.yaml``
+(si ya tiene una línea ``FESS_PLUGINS``, añada el plugin a ella):
+
+.. code-block:: yaml
+
+    - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+
+Ejecute de nuevo el comando ``up -d`` y espere a que Fess arranque.
+Esto vuelve a crear el contenedor de Fess, lo que restablece la configuración guardada en la página **General**:
+si había activado **Requiere inicio de sesión**, restáurelo como se describe en :doc:`articles/guide-15`,
+o añada ``FESS_SYSTEM_LOGIN_REQUIRED=true`` junto a la línea anterior.
+Mientras esté activado, ``/mcp`` rechaza todas las solicitudes hasta que lo cambie a la autenticación con token de acceso (:doc:`articles/guide-20`).
+
+Después, registre el punto de conexión en su agente. Para Claude Code:
+
+.. code-block:: bash
+
+    claude mcp add --transport http fess http://localhost:8080/mcp
+
+.. warning::
+
+   De forma predeterminada, ``/mcp`` no requiere autenticación: cualquiera que pueda acceder a él puede buscar y leer
+   todo lo que puede ver un usuario que no ha iniciado sesión. El archivo de Compose publica el puerto 8080 en todas las interfaces,
+   así que siga estos pasos solo en una máquina a la que otros no puedan acceder, y exija un token de acceso antes de compartir Fess.
+
+:doc:`articles/guide-20` trata la autenticación, los permisos y otros agentes de IA.
+
+Para saber más
+--------------
+
 - :doc:`Documentación completa <documentation>` - Guía de referencia completa
-- :doc:`Guía de instalación <setup>` - Opciones de implementación en producción
+- :doc:`Artículos <articles>` - Casos de uso y una serie de guías prácticas
+- :doc:`Guía de instalación <15.10/install/index>` - Opciones de implementación en producción
 - :doc:`Guía de administración <15.10/admin/index>` - Configuración y gestión
 - :doc:`Referencia de API <15.10/api/index>` - Integre la búsqueda en sus aplicaciones
 - `Foro de discusión <https://discuss.codelibs.org/c/fessen/>`__ - Haga preguntas, comparta consejos

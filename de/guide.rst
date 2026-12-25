@@ -81,6 +81,8 @@ Anwendungsfälle und Vergleiche
 - :doc:`articles/use-cases` - Anwendungsfälle nach Branche und Größe und die jeweils hilfreichen Artikel
 - :doc:`articles/comparison` - Fess im Vergleich mit anderen Suchlösungen (OpenSearch allein, Solr, kommerzielle Produkte usw.)
 - :doc:`articles/file-server-search` - Was Sie vor der Einführung einer Volltextsuche für Dateiserver prüfen sollten
+- :doc:`articles/connectors` - Alle Quellen, die Fess crawlen kann, und ob die Berechtigungen der Quelle mitkommen
+- :doc:`articles/self-hosted-offline-search` - Was auf Ihren eigenen Servern läuft, wofür Netzwerkzugriff nötig ist und wie Sie ein Netzwerk ohne Internet vorbereiten
 - :doc:`articles/migration-from-elastic-and-kendra` - Wie die Bestandteile von Elastic Enterprise Search und Amazon Kendra den Funktionen von Fess entsprechen und in welcher Reihenfolge ein Umstieg abläuft
 - :doc:`articles/self-hosted-glean-alternative` - Welche Funktionen von Fess eine selbst gehostete Alternative zu Glean abdecken und was Fess nicht bietet
 
@@ -114,5 +116,7 @@ Anwendungsfälle und Vergleiche
    articles/use-cases
    articles/comparison
    articles/file-server-search
+   articles/connectors
+   articles/self-hosted-offline-search
    articles/migration-from-elastic-and-kendra
    articles/self-hosted-glean-alternative

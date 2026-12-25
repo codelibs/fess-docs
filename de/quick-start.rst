@@ -1,6 +1,6 @@
-====================
+======================
 Schnellstart-Anleitung
-====================
+======================
 
 Einführung
 ==========
@@ -28,6 +28,10 @@ Welche Methode sollten Sie verwenden?
    * - Am besten für
      - Diejenigen, die es zuerst ausprobieren möchten
      - Umgebungen, in denen Docker nicht verfügbar ist
+
+Beide Methoden führen Fess und OpenSearch aus, die zum Ausprobieren mindestens 4 GB Arbeitsspeicher und 10 GB freien Speicherplatz benötigen
+(bei Docker Desktop ist damit der für Docker verfügbare Arbeitsspeicher gemeint). Für den Produktivbetrieb werden 8 GB Arbeitsspeicher oder mehr empfohlen.
+Siehe :doc:`Systemanforderungen <15.10/install/prerequisites>`.
 
 Methode 1: Docker (Empfohlen)
 ==============================
@@ -70,7 +74,7 @@ Unter Linux benötigt OpenSearch für ``vm.max_map_count`` mindestens den Wert 2
 Warten Sie einige Minuten, bis die Dienste initialisiert sind, und öffnen Sie dann Ihren Browser:
 
 - **Suchoberfläche:** http://localhost:8080/
-- **Admin-Bereich:** http://localhost:8080/admin
+- **Administrationsoberfläche:** http://localhost:8080/admin
 - **Standard-Anmeldedaten:** admin / admin
 
 .. warning::
@@ -100,7 +104,7 @@ lädt OpenSearch herunter und installiert die von Fess benötigten Plugins.
 .. note::
 
    Diese Methode ist für Evaluierungszwecke gedacht. Für Produktionsumgebungen
-   empfehlen wir Docker oder die Installation mit :doc:`RPM/DEB-Paketen <setup>`.
+   empfehlen wir Docker oder die Installation mit :doc:`RPM/DEB-Paketen <15.10/install/install-linux>`.
 
 Voraussetzungen
 ---------------
@@ -193,7 +197,7 @@ Crawl-Konfiguration und Suche
 
 **1. Web-Crawl-Konfiguration erstellen**
 
-1. Melden Sie sich im Admin-Bereich an (http://localhost:8080/admin)
+1. Melden Sie sich in der Administrationsoberfläche an (http://localhost:8080/admin)
 2. Navigieren Sie zu **Crawler** → **Web** im linken Menü
 3. Klicken Sie auf **Neu erstellen**, um eine neue Konfiguration zu erstellen
 4. Füllen Sie die erforderlichen Felder aus:
@@ -232,11 +236,99 @@ Besuchen Sie http://localhost:8080/ und suchen Sie zum Beispiel nach ``Fess``.
 
 ----
 
-Was kommt als Nächstes?
-=======================
+Nächste Schritte
+================
+
+Sobald Ihre erste Suche funktioniert, probieren Sie Fess mit Ihren eigenen Daten und Ihren eigenen Benutzern aus.
+Bei Docker fügen Sie die unten genannten Datenspeicher-, KI- und MCP-Plugins hinzu, indem Sie sie in ``compose.yaml`` in ``FESS_PLUGINS`` aufführen,
+alle in einer Zeile und durch Leerzeichen getrennt; Plugins, die über die Administrationsoberfläche installiert wurden, gehen beim Neuerstellen des Containers verloren.
+Wenn Sie außerdem eine Datei wie ``compose-openai.yaml`` verwenden, die ``FESS_PLUGINS`` setzt, führen Sie alle Plugins in dieser Datei auf, denn ihre Zeile ersetzt die in ``compose.yaml``.
+Die Single-Sign-On-Plugins sind bereits im Image enthalten.
+Bei den ZIP-, RPM- oder DEB-Paketen fügen Sie Plugins über **System** → **Plugin** hinzu (starten Sie Fess danach neu).
+Verwenden Sie die Plugin-Version, die zu Ihrer Fess-Version passt.
+
+Den eigenen Dateiserver mit Berechtigungen durchsuchen
+------------------------------------------------------
+
+Fess crawlt Windows-Dateifreigaben und NAS-Geräte über SMB und liest die Zugriffssteuerungsliste (ACL) jeder Datei.
+Siehe :doc:`articles/file-server-search`.
+
+.. warning::
+
+   Eine neue Crawl-Konfiguration hat ``{role}guest`` in **Berechtigungen**, sodass nicht angemeldete Benutzer
+   jedes Dokument finden können, das sie crawlt, einschließlich Dateien, die durch die ACL beschränkt sind.
+   Um die Ergebnisse nach Dateiberechtigungen einzuschränken, löschen Sie ``{role}guest`` aus **Berechtigungen** und führen den Crawl erneut aus,
+   oder aktivieren Sie unter **System** → **Allgemein** die Option **Anmeldung erforderlich**, damit niemand ohne Anmeldung suchen kann.
+
+Damit Benutzer die Dateien finden, die sie lesen dürfen, muss Fess außerdem ihre Gruppen kennen,
+durch die Anbindung an Active Directory oder LDAP. Siehe :doc:`articles/guide-05`.
+Bei Docker gehen die auf der Seite **Allgemein** gespeicherten Einstellungen, einschließlich **Anmeldung erforderlich**, verloren, wenn der Fess-Container
+neu erstellt wird; siehe :doc:`articles/guide-15`.
+Damit **Anmeldung erforderlich** aktiviert bleibt, fügen Sie unter ``environment`` von ``fess01`` den Eintrag ``FESS_SYSTEM_LOGIN_REQUIRED=true`` hinzu.
+
+Ihre Datenquellen anbinden
+--------------------------
+
+Datenspeicher-Plugins importieren Inhalte aus Microsoft 365, SharePoint, Google Workspace, Slack, Confluence und Jira,
+Box, Dropbox, Notion, Salesforce, Datenbanken und mehr.
+Beginnen Sie mit :doc:`articles/datastore-basics` und sehen Sie für jedes Plugin in der :doc:`Konnektor-Referenz <15.10/config/datastore/index>`
+nach. Mit den Standardeinstellungen können importierte Dokumente ohne Anmeldung durchsucht werden.
+
+Single Sign-On einrichten
+-------------------------
+
+Plugins ermöglichen Benutzern die Anmeldung mit Microsoft Entra ID, OpenID Connect, SAML oder SPNEGO (integrierte Windows-Authentifizierung).
+Siehe :doc:`articles/guide-15`.
+
+KI-Suchmodus ausprobieren (experimentell)
+-----------------------------------------
+
+Im KI-Suchmodus stellen Benutzer eine Frage und erhalten eine Antwort mit Links zu den Dokumenten, auf denen sie beruht.
+Sie wählen das LLM: ein Modell, das Sie mit Ollama selbst betreiben, oder einen Cloud-Dienst.
+Die Frage und der Inhalt der gefundenen Dokumente werden an dieses LLM gesendet.
+Der Modus ist standardmäßig deaktiviert, und als experimentelle Funktion kann er inkompatibel geändert oder entfernt werden.
+Siehe :doc:`articles/guide-19`.
+
+Fess aus KI-Agenten nutzen (MCP)
+--------------------------------
+
+Mit dem Plugin ``fess-webapp-mcp`` wird Fess zu einem Server für das Model Context Protocol (MCP):
+KI-Agenten wie Claude Code können Ihre indizierten Dokumente durchsuchen und lesen.
+Die Suchergebnisse werden wie auf der Suchseite nach Rollen gefiltert, und Sie müssen in Fess kein LLM konfigurieren.
+
+Fügen Sie beim oben beschriebenen Docker-Aufbau diese Zeile unter ``environment`` von ``fess01`` in ``compose.yaml`` ein
+(wenn Sie bereits eine Zeile ``FESS_PLUGINS`` haben, ergänzen Sie das Plugin darin):
+
+.. code-block:: yaml
+
+    - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+
+Führen Sie den Befehl ``up -d`` erneut aus und warten Sie, bis Fess gestartet ist.
+Dabei wird der Fess-Container neu erstellt, wodurch die auf der Seite **Allgemein** gespeicherten Einstellungen zurückgesetzt werden:
+Wenn Sie **Anmeldung erforderlich** aktiviert hatten, stellen Sie die Option wie in :doc:`articles/guide-15` beschrieben wieder her
+oder fügen Sie neben der obigen Zeile ``FESS_SYSTEM_LOGIN_REQUIRED=true`` hinzu.
+Solange die Option aktiviert ist, weist ``/mcp`` jede Anfrage ab, bis Sie auf die Authentifizierung mit Zugriffstoken umstellen (:doc:`articles/guide-20`).
+
+Registrieren Sie anschließend den Endpunkt in Ihrem Agenten. Für Claude Code:
+
+.. code-block:: bash
+
+    claude mcp add --transport http fess http://localhost:8080/mcp
+
+.. warning::
+
+   Standardmäßig verlangt ``/mcp`` keine Authentifizierung: Jeder, der den Endpunkt erreicht, kann alles durchsuchen und lesen,
+   was ein nicht angemeldeter Benutzer sehen kann. Die Compose-Datei veröffentlicht Port 8080 auf allen Schnittstellen.
+   Führen Sie diese Schritte daher nur auf einem Rechner aus, den andere nicht erreichen können, und verlangen Sie ein Zugriffstoken, bevor Sie Fess freigeben.
+
+:doc:`articles/guide-20` behandelt Authentifizierung, Berechtigungen und weitere KI-Agenten.
+
+Mehr erfahren
+-------------
 
 - :doc:`Vollständige Dokumentation <documentation>` - Umfassendes Referenzhandbuch
-- :doc:`Installationsanleitung <setup>` - Optionen für Produktionsbereitstellung
+- :doc:`Artikel <articles>` - Anwendungsfälle und eine praktische Leitfadenreihe
+- :doc:`Installationsanleitung <15.10/install/index>` - Optionen für Produktionsbereitstellung
 - :doc:`Admin-Handbuch <15.10/admin/index>` - Konfiguration und Verwaltung
 - :doc:`API-Referenz <15.10/api/index>` - Integration der Suche in Ihre Anwendungen
 - `Diskussionsforum <https://discuss.codelibs.org/c/fessen/>`__ - Fragen stellen, Tipps teilen

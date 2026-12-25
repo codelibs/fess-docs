@@ -82,6 +82,8 @@ AI で検索を強化する
 - :doc:`articles/comparison` - Fess と他の検索ソリューション（OpenSearch 単体、Solr、商用製品など）の比較
 - :doc:`articles/comparison-enterprise-search` - Fess と国産のエンタープライズ検索製品（Neuron ES・QuickSolution・CBES）の機能を一覧で比較
 - :doc:`articles/file-server-search` - ファイルサーバーの全文検索を導入する前に確認すべき点
+- :doc:`articles/connectors` - Fess がクロールできるすべてのデータソースと、データソースの権限が引き継がれるかどうか
+- :doc:`articles/self-hosted-offline-search` - 自分たちのサーバーで動くもの、ネットワーク接続が必要なもの、インターネットに接続できないネットワークの準備方法
 - :doc:`articles/legacy-search-migration` - Namazu・Hyper Estraier などの全文検索から Fess へ移行する手順
 - :doc:`articles/migration-from-elastic-and-kendra` - Elastic Enterprise Search・Amazon Kendra から Fess へ移行するときの構成要素の対応と作業の順序
 - :doc:`articles/self-hosted-glean-alternative` - Glean の代替を自分たちで運用したい場合の、Fess の機能の対応と提供しないもの
@@ -117,6 +119,8 @@ AI で検索を強化する
    articles/comparison
    articles/comparison-enterprise-search
    articles/file-server-search
+   articles/connectors
+   articles/self-hosted-offline-search
    articles/legacy-search-migration
    articles/migration-from-elastic-and-kendra
    articles/self-hosted-glean-alternative

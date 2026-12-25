@@ -1,6 +1,6 @@
-==============
+================
 빠른 구축 가이드
-==============
+================
 
 시작하기
 ========
@@ -29,6 +29,10 @@ Fess는 웹사이트와 파일 서버를 대상으로 크롤(순회)하고, 수�
      - 먼저 시도해보고 싶은 분
      - Docker를 사용할 수 없는 환경의 분
 
+어느 방법이든 Fess와 OpenSearch를 실행하며, 시험해 보려면 최소 4 GB의 메모리와 10 GB의 여유 디스크 공간이 필요합니다
+(Docker Desktop을 사용하는 경우에는 Docker에 할당된 메모리를 말합니다). 프로덕션 환경에서는 8 GB 이상의 메모리를 권장합니다.
+:doc:`시스템 요구사항 <15.10/install/prerequisites>`\ 을 참조하세요.
+
 Docker로 빠른 시작 (권장)
 =========================
 
@@ -45,7 +49,7 @@ Docker는 Fess를 가장 빠르고 안정적으로 실행하는 방법을 제공
 
     curl -fsSL https://raw.githubusercontent.com/codelibs/docker-fess/main/install.sh | bash -s -- --sample
 
-Docker Compose 2.24.4 이상이 필요합니다. 실행하기 전에 스크립트를 확인하는 방법과 옵션은 `Quick Install <https://github.com/codelibs/docker-fess#quick-install>`__을 참조하세요. 단계별로 시작하려면 아래 절차를 따르세요.
+Docker Compose 2.24.4 이상이 필요합니다. 실행하기 전에 스크립트를 확인하는 방법과 옵션은 `Quick Install <https://github.com/codelibs/docker-fess#quick-install>`__\ 을 참조하세요. 단계별로 시작하려면 아래 절차를 따르세요.
 
 **Step 1: Docker Compose 파일 다운로드**
 
@@ -99,8 +103,8 @@ OpenSearch를 다운로드하고 Fess에 필요한 플러그인을 설치합니�
 
 .. note::
 
-   이 방법은 시험용 시작 방법이므로 운용 환경 구축 절차는 Docker를 이용하는 :doc:`설치 절차 <setup>` 등을 참조하세요.
-   (이 절차로 시작한 Fess는 간단한 동작 확인용으로서의 이용을 상정하고 있으며 이 환경의 운용은 권장하지 않습니다)
+   이 방법은 시험(평가)용입니다. 프로덕션 환경에 배포할 때는
+   Docker를 사용하거나 :doc:`RPM/DEB 패키지 <15.10/install/install-linux>`\ 로 설치하는 것을 권장합니다.
 
 사전 준비
 ---------
@@ -111,7 +115,7 @@ OpenSearch는 미리 설치할 필요가 없습니다. Step 2에서 설치합니
 .. note::
 
    OpenSearch는 Linux와 Windows용 공식 빌드만 공개하고 있습니다. macOS에서는
-   ``fess-setup install opensearch`` 가 오류로 종료되므로 Docker(방법 1)를 이용하거나,
+   ``fess-setup install opensearch`` 가 오류로 종료되므로 Docker를 이용하거나,
    Homebrew로 OpenSearch를 설치하는 방법은 :doc:`15.10/install/install-linux` 를 참조하세요.
 
 Step 1: 다운로드 및 압축 해제
@@ -232,12 +236,100 @@ http://localhost:8080/ 에 접속하여 예를 들어 ``Fess``\ 를 검색하면
 
 ----
 
-더 자세히 알려면
-================
+다음 단계
+=========
+
+첫 검색이 동작하면, 직접 보유한 데이터와 사용자로 Fess를 사용해 보세요.
+Docker를 사용하는 경우, 아래에서 언급하는 데이터 저장소, AI, MCP 플러그인은 ``compose.yaml``\ 의 ``FESS_PLUGINS``\ 에 나열하여 추가합니다.
+모두 한 줄에 공백으로 구분하여 적으십시오. 관리 콘솔에서 설치한 플러그인은 컨테이너를 다시 생성하면 사라집니다.
+``compose-openai.yaml``\ 처럼 ``FESS_PLUGINS``\ 를 설정하는 파일을 함께 사용하는 경우에는, 그 파일의 줄이 ``compose.yaml``\ 의 줄을 대체하므로 모든 플러그인을 그 파일에 나열하십시오.
+싱글 사인온 플러그인은 이미 이미지에 포함되어 있습니다.
+ZIP, RPM, DEB 패키지를 사용하는 경우에는 **시스템** → **플러그인**\ 에서 플러그인을 추가합니다(추가한 뒤 Fess를 재시작하십시오).
+플러그인은 사용 중인 Fess 버전에 맞는 버전을 사용하십시오.
+
+자체 파일 서버를 권한에 맞춰 검색하기
+-------------------------------------
+
+Fess는 SMB를 통해 Windows 파일 공유와 NAS 장비를 크롤링하고, 각 파일의 접근 제어 목록(ACL)을 읽습니다.
+:doc:`articles/file-server-search`\ 를 참조하세요.
+
+.. warning::
+
+   새 크롤링 설정의 **권한**\ 에는 ``{role}guest``\ 가 들어 있으므로, 로그인하지 않은 사용자도
+   ACL로 제한된 파일을 포함하여 크롤링한 모든 문서를 찾을 수 있습니다.
+   파일 권한에 따라 검색 결과를 제한하려면 **권한**\ 에서 ``{role}guest``\ 를 삭제하고 크롤링을 다시 실행하거나,
+   **시스템** → **일반**\ 에서 **로그인 필요**\ 를 켜서 누구도 로그인하지 않고는 검색할 수 없게 하십시오.
+
+사용자가 읽을 수 있도록 허용된 파일을 찾으려면, Fess가 Active Directory 또는 LDAP 연동을 통해
+사용자의 그룹도 알아야 합니다. :doc:`articles/guide-05`\ 를 참조하세요.
+Docker를 사용하는 경우, **로그인 필요**\ 를 포함하여 **일반** 페이지에 저장한 설정은 Fess 컨테이너를
+다시 생성하면 사라집니다. :doc:`articles/guide-15`\ 를 참조하세요.
+**로그인 필요**\ 를 계속 켜 두려면 ``fess01``\ 의 ``environment`` 아래에 ``FESS_SYSTEM_LOGIN_REQUIRED=true``\ 를 추가하십시오.
+
+데이터 소스 연결하기
+--------------------
+
+데이터 저장소 플러그인은 Microsoft 365, SharePoint, Google Workspace, Slack, Confluence와 Jira,
+Box, Dropbox, Notion, Salesforce, 데이터베이스 등에서 콘텐츠를 가져옵니다.
+:doc:`articles/datastore-basics`\ 부터 시작하고, 플러그인별 내용은 :doc:`커넥터 레퍼런스 <15.10/config/datastore/index>`\ 를
+참조하세요. 기본 설정에서는 가져온 문서를 로그인하지 않고도 검색할 수 있습니다.
+
+싱글 사인온 설정하기
+--------------------
+
+플러그인을 사용하면 사용자가 Microsoft Entra ID, OpenID Connect, SAML 또는 SPNEGO(Windows 통합 인증)로 로그인할 수 있습니다.
+:doc:`articles/guide-15`\ 를 참조하세요.
+
+AI 검색 모드 사용해 보기 (Experimental)
+---------------------------------------
+
+AI 검색 모드에서는 사용자가 질문을 하면, 근거가 된 문서의 링크와 함께 답변을 받습니다.
+LLM은 직접 선택합니다. Ollama로 직접 실행하는 모델이나 클라우드 서비스를 사용할 수 있습니다.
+질문과 검색된 문서의 내용은 해당 LLM으로 전송됩니다.
+이 모드는 기본적으로 비활성화되어 있으며, Experimental(실험적) 기능이므로 호환되지 않게 변경되거나 삭제될 수 있습니다.
+:doc:`articles/guide-19`\ 를 참조하세요.
+
+AI 에이전트에서 Fess 사용하기 (MCP)
+-----------------------------------
+
+``fess-webapp-mcp`` 플러그인을 사용하면 Fess가 Model Context Protocol(MCP) 서버가 됩니다.
+Claude Code와 같은 AI 에이전트가 색인된 문서를 검색하고 읽을 수 있습니다.
+검색 결과는 검색 화면과 마찬가지로 역할에 따라 필터링되며, Fess에 LLM을 설정할 필요가 없습니다.
+
+위의 Docker 구성에서는 ``compose.yaml``\ 의 ``fess01``\ 의 ``environment`` 아래에 다음 줄을 추가합니다
+(이미 ``FESS_PLUGINS`` 줄이 있으면 그 줄에 플러그인을 추가하십시오).
+
+.. code-block:: yaml
+
+    - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+
+``up -d`` 명령을 다시 실행하고 Fess가 시작될 때까지 기다립니다.
+이 과정에서 Fess 컨테이너가 다시 생성되어 **일반** 페이지에 저장한 설정이 초기화됩니다.
+**로그인 필요**\ 를 켜 두었다면 :doc:`articles/guide-15`\ 의 설명에 따라 복원하거나,
+위의 줄 옆에 ``FESS_SYSTEM_LOGIN_REQUIRED=true``\ 를 추가하십시오.
+**로그인 필요**\ 가 켜져 있는 동안 ``/mcp``\ 는 액세스 토큰 인증으로 전환하기 전까지 모든 요청을 거부합니다(:doc:`articles/guide-20`).
+
+그런 다음 에이전트에 엔드포인트를 등록합니다. Claude Code의 경우는 다음과 같습니다.
+
+.. code-block:: bash
+
+    claude mcp add --transport http fess http://localhost:8080/mcp
+
+.. warning::
+
+   기본적으로 ``/mcp``\ 는 인증을 요구하지 않습니다. 접속할 수 있는 사람은 누구나 로그인하지 않은 사용자가
+   볼 수 있는 모든 내용을 검색하고 읽을 수 있습니다. Compose 파일은 8080 포트를 모든 인터페이스에 공개하므로,
+   이 절차는 다른 사람이 접속할 수 없는 컴퓨터에서만 사용하고, Fess를 공유하기 전에 액세스 토큰을 필수로 설정하십시오.
+
+:doc:`articles/guide-20`\ 에서 인증, 권한, 그 밖의 AI 에이전트를 다룹니다.
+
+더 알아보기
+-----------
 
 - :doc:`문서 목록 <documentation>` - 종합 참조 가이드
-- :doc:`설치 가이드 <setup>` - 프로덕션 배포 옵션
+- :doc:`실천 가이드 <guide>` - 유스케이스와 실천 가이드 시리즈
+- :doc:`설치 가이드 <15.10/install/index>` - 프로덕션 배포 옵션
 - :doc:`관리 가이드 <15.10/admin/index>` - 설정 및 관리
 - :doc:`API 참조 <15.10/api/index>` - 검색을 애플리케이션에 통합
-- `디스커션 포럼 <https://discuss.codelibs.org/c/fessja/>`__ - 질문 및 정보 공유
+- `디스커션 포럼 <https://discuss.codelibs.org/c/fessen/>`__ - 질문 및 정보 공유
 - `GitHub Issues <https://github.com/codelibs/fess/issues>`__ - 버그 보고, 기능 요청
