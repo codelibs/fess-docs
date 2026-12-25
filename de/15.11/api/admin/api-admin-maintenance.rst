@@ -56,6 +56,10 @@ Endpunktliste
 
 Neuindizierung, Neuladen, Löschen und Neuerstellen werden asynchron ausgeführt. Eine Antwort mit ``status`` ``0`` bedeutet, dass die Operation angenommen wurde, nicht dass sie abgeschlossen oder erfolgreich ist. Solange dieselbe Operation läuft, wird die Anfrage abgelehnt.
 
+.. note::
+
+   Diese Operationen werden auch dann nicht gestartet, wenn auf irgendeiner Instanz ein Job läuft. Es wird der HTTP-Status ``400`` zurückgegeben, und ``message`` nennt die laufenden Jobs. Auch Jobs, die jede Minute ausgeführt werden, wie ``Thumbnail Generator``, zählen, während sie laufen; wiederholen Sie eine abgelehnte Anfrage daher nach einigen Sekunden. Ein Job, der auf einer gestoppten oder neu gestarteten Instanz lief, zählt noch bis zu ``coordinator.heartbeat.ttl`` (standardmäßig 180000 Millisekunden, also 3 Minuten) als laufend.
+
 Ausführungsstatus abrufen
 =========================
 
@@ -288,6 +292,9 @@ Fehlerantworten
    * - 400
      - 1
      - Dieselbe Operation läuft bereits
+   * - 400
+     - 1
+     - Ein Job läuft
    * - 400
      - 1
      - Der Zielindex der Neuindizierung kann nicht erstellt werden

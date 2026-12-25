@@ -12,6 +12,10 @@ La página de mantenimiento se utiliza al ejecutar operaciones de datos del sist
 Método de operación
 ===================
 
+.. note::
+
+   Salvo la descarga de diagnóstico, las operaciones de esta página no se inician mientras haya un trabajo en ejecución en cualquier instancia, y la pantalla muestra los nombres de los trabajos en ejecución. Espere a que terminen o deténgalos y vuelva a intentarlo. Los trabajos que se ejecutan cada minuto, como ``Thumbnail Generator``, también cuentan mientras se ejecutan; si se muestra uno de ellos, vuelva a intentarlo al cabo de unos segundos. Un trabajo que se estaba ejecutando en una instancia detenida o reiniciada sigue contando hasta ``coordinator.heartbeat.ttl`` (3 minutos por defecto).
+
 Reindexación
 ------------
 

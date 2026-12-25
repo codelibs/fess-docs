@@ -56,6 +56,10 @@ Liste des points de terminaison
 
 La réindexation, le rechargement, la suppression et la reconstruction sont exécutés de manière asynchrone. Une réponse avec ``status`` ``0`` signifie que l'opération a été acceptée, et non qu'elle est terminée ou réussie. La requête est refusée tant que la même opération est en cours.
 
+.. note::
+
+   Ces opérations ne sont pas non plus lancées tant qu'une tâche est en cours d'exécution sur une instance. Le statut HTTP ``400`` est renvoyé et ``message`` indique le nom des tâches en cours. Les tâches exécutées toutes les minutes, comme ``Thumbnail Generator``, comptent pendant leur exécution ; réessayez donc une requête refusée après quelques secondes. Une tâche qui s'exécutait sur une instance arrêtée ou redémarrée est encore prise en compte pendant ``coordinator.heartbeat.ttl`` au maximum (180000 millisecondes, soit 3 minutes, par défaut).
+
 Obtenir l'état d'exécution
 ==========================
 
@@ -288,6 +292,9 @@ Réponses d'erreur
    * - 400
      - 1
      - La même opération est déjà en cours
+   * - 400
+     - 1
+     - Une tâche est en cours d'exécution
    * - 400
      - 1
      - L'index de destination de la réindexation ne peut pas être créé

@@ -12,6 +12,10 @@ La page de maintenance est utilisée pour exécuter des opérations de données 
 Méthode d'opération
 ===================
 
+.. note::
+
+   À l'exception du téléchargement des informations de diagnostic, les opérations de cette page ne sont pas lancées tant qu'une tâche est en cours d'exécution sur une instance, et l'écran indique le nom des tâches en cours. Attendez qu'elles se terminent ou arrêtez-les, puis réessayez. Les tâches exécutées toutes les minutes, comme ``Thumbnail Generator``, comptent aussi pendant leur exécution ; si l'une d'elles est indiquée, réessayez après quelques secondes. Une tâche qui s'exécutait sur une instance arrêtée ou redémarrée est encore prise en compte pendant ``coordinator.heartbeat.ttl`` au maximum (3 minutes par défaut).
+
 Réindexation
 ------------
 
