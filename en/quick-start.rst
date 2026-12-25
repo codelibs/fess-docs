@@ -292,7 +292,7 @@ With the Docker setup above, add this line under ``environment`` of ``fess01`` i
 Run the ``up -d`` command again and wait for Fess to start.
 This re-creates the Fess container, which resets the settings saved on the **General** page:
 if you turned on **Login Required**, restore it as described in :doc:`articles/guide-15`.
-While it is on, ``/mcp`` refuses requests without an access token.
+While it is on, ``/mcp`` rejects every request until you switch it to access-token authentication (:doc:`articles/guide-20`).
 
 Then register the endpoint in your agent. For Claude Code:
 
