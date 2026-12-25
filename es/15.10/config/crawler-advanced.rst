@@ -285,7 +285,7 @@ Configuración de robots.txt
      - ``true``
 
 Ejemplo de Configuración
-~~~~~~~~~~~~~~~~~~~~~~~~~
+-------------------------
 
 ::
 
@@ -323,7 +323,7 @@ Configuración de Manejo de Errores
 Una clase como ``5xx`` representa todos los códigos de estado de 500 a 599.
 
 Ejemplo de Configuración
-~~~~~~~~~~~~~~~~~~~~~~~~~
+-------------------------
 
 ::
 
@@ -411,7 +411,7 @@ Configuración de Metadatos
      - ``title=title:string...``
 
 Ejemplo de Configuración
-~~~~~~~~~~~~~~~~~~~~~~~~~
+-------------------------
 
 ::
 
