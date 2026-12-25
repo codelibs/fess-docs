@@ -147,7 +147,7 @@ Las copias de la reconstrucción se ejecutan en OpenSearch y pueden continuar de
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
 
-   Si la reconstrucción se interrumpió, vuelva a ejecutarla cuando haya tratado todas las copias de seguridad de la lista, con los mismos índices de destino (reconstruir solo ``fess_config``, por ejemplo, no desbloquea un índice de ``fess_user``). Un índice de usuarios puede seguir rechazando escrituras, de modo que falle al guardar un usuario, un rol o un grupo. A un índice recreado pueden faltarle sus alias, y hasta que se vuelva a ejecutar la reconstrucción, una descarga en la página :doc:`backup-guide` puede omitir ese índice. La nueva reconstrucción corrige ambas cosas. Durante un máximo de ``coordinator.heartbeat.ttl`` (por defecto 3 minutos) después de que Fess se detuviera, la solicitud puede rechazarse porque la reconstrucción todavía figura como en ejecución; en ese caso, vuelva a intentarlo más tarde.
+   Si la reconstrucción se interrumpió, vuelva a ejecutarla cuando haya tratado todas las copias de seguridad de la lista, con los mismos índices de destino (reconstruir solo ``fess_config``, por ejemplo, no desbloquea un índice de ``fess_user``). Un índice de usuarios puede seguir rechazando escrituras, de modo que falle al guardar un usuario, un rol o un grupo. La nueva reconstrucción lo corrige. Durante un máximo de ``coordinator.heartbeat.ttl`` (por defecto 3 minutos) después de que Fess se detuviera, la solicitud puede rechazarse porque la reconstrucción todavía figura como en ejecución; en ese caso, vuelva a intentarlo más tarde.
 
 Recargar índice de documentos
 ------------------------------

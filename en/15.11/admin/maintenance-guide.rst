@@ -141,7 +141,7 @@ The rebuild copies documents with tasks that run in OpenSearch, and such a task 
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
 
-   If the rebuild was interrupted, run it again once every listed backup has been dealt with, selecting the same target indices (rebuilding only ``fess_config``, for example, does not unblock a ``fess_user`` index). A user index can be left rejecting writes, so that saving a user, role or group fails. A recreated index can be left without its aliases, and until the rebuild is run again, a download on the :doc:`backup-guide` page can leave that index out. Rebuilding fixes both. For up to ``coordinator.heartbeat.ttl`` (3 minutes by default) after |Fess| stopped, the request can be refused because the rebuild still counts as running; try again later.
+   If the rebuild was interrupted, run it again once every listed backup has been dealt with, selecting the same target indices (rebuilding only ``fess_config``, for example, does not unblock a ``fess_user`` index). A user index can be left rejecting writes, so that saving a user, role or group fails. Rebuilding fixes this. For up to ``coordinator.heartbeat.ttl`` (3 minutes by default) after |Fess| stopped, the request can be refused because the rebuild still counts as running; try again later.
 
 Reload Document Index
 ---------------------
