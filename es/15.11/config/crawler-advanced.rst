@@ -1341,6 +1341,7 @@ Ejemplo de Configuración
    de rastreo se utilizan tal cual. Los parámetros comunes como
    ``client.proxyHost``, ``client.proxyPort`` y ``client.maxContentLength``
    también se aplican al navegador.
+   La autenticación web se trata en parte de otra forma; consulte :doc:`../admin/webauth-guide`.
 
 .. note::
    Un cliente de Playwright utiliza una única página del navegador y sus

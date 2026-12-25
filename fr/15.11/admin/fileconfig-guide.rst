@@ -100,6 +100,26 @@ Lors de l'exploration de chemins commençant par ``file:`` (système de fichiers
 
     client.followSymlink=false
 
+Pour explorer un serveur FTPS, indiquez des chemins ``ftp://`` et définissez ``client.isImplicit`` : ``true`` pour le FTPS
+implicite, ``false`` pour le FTPS explicite (``AUTH TLS``). Sans ce paramètre, le FTP simple est utilisé. Un chemin sans
+port utilise le port 21 ; indiquez donc le port en FTPS implicite, par exemple ``ftp://server:990/``.
+
+::
+
+    client.isImplicit=false
+
+Le certificat du serveur est vérifié avec le magasin de confiance de la JVM et doit nommer l'hôte du chemin. Pour un
+certificat d'une autorité privée, importez le certificat de l'autorité dans le magasin de confiance des JVM de |Fess| (le
+robot, le processus de génération des vignettes et l'application Web, qui lit un fichier ouvert depuis les résultats de
+recherche). Pour accepter tout certificat
+sans vérifier le nom d'hôte, par exemple un certificat auto-signé, ajoutez ``client.trustManager=all``. Un magasin de
+données qui explore des fichiers reçoit ces réglages sous la forme ``crawler.param.isImplicit`` et
+``crawler.param.trustManager``.
+
+Les listes et les fichiers sont transférés par TLS. Un serveur qui exige la reprise de session TLS sur les connexions de
+données, comme vsftpd par défaut (``require_ssl_reuse=YES``), ne peut pas être exploré ; désactivez cette exigence sur le
+serveur.
+
 Profondeur
 ::::::::::
 

@@ -98,6 +98,23 @@
 
     client.followSymlink=false
 
+FTPS サーバーをクロールする場合は、 ``ftp://`` のパスを指定し、 ``client.isImplicit`` を設定します。
+Implicit FTPS は ``true`` 、Explicit FTPS（ ``AUTH TLS`` ）は ``false`` です。指定しない場合は通常の FTP になります。
+ポートのないパスはポート 21 を使うため、Implicit FTPS では ``ftp://server:990/`` のようにポートを指定してください。
+
+::
+
+    client.isImplicit=false
+
+サーバー証明書は JVM のトラストストアで検証され、パスのホスト名を含んでいる必要があります。プライベート CA の
+証明書を使う場合は、CA 証明書を |Fess| の JVM（クローラー、サムネイル生成プロセス、検索結果から開いたファイルを読み込む
+ウェブアプリケーション）のトラストストアに登録してください。自己署名証明書などを、ホスト名を確認せずに受け入れる場合は、
+``client.trustManager=all`` を追加します。ファイルをクロールするデータストアでは、 ``crawler.param.isImplicit`` と
+``crawler.param.trustManager`` で指定します。
+
+一覧とファイルは TLS で転送されます。データ接続で TLS セッションの再利用を必須にするサーバー（vsftpd の既定の
+``require_ssl_reuse=YES`` など）はクロールできません。サーバー側でこの設定を無効にしてください。
+
 深さ
 ::::
 

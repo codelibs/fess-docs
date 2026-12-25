@@ -76,7 +76,7 @@ Nombre de usuario
 :::::::::::::::::
 
 Especifique el nombre de usuario para iniciar sesión en el sitio de autenticación.
-Si la autenticación NTLM requiere un dominio, no escriba el nombre de usuario con el formato ``DOMINIO\usuario``; especifique el dominio con el parámetro ``domain`` que se describe más abajo.
+Si la autenticación NTLM requiere un dominio, no escriba el nombre de usuario con el formato ``DOMINIO\usuario``; especifique el dominio con el parámetro ``domain`` que se describe más abajo (con el rastreador Playwright es distinto; véase "Uso del rastreador Playwright").
 Un valor como ``DOMINIO\usuario`` no se divide: la cadena completa se envía como nombre de usuario con el dominio vacío.
 
 Contraseña
@@ -110,6 +110,25 @@ Configuración web
 
 Seleccione el nombre de configuración web al que se aplicará la configuración de autenticación anterior.
 Es necesario registrar la configuración de rastreo web de antemano.
+
+Uso del rastreador Playwright
+-----------------------------
+
+Las descripciones anteriores corresponden al rastreador web habitual. En las URL que se obtienen con el rastreador
+Playwright (:doc:`../config/crawler-advanced`), la autenticación BASIC, DIGEST y NTLM difiere en lo siguiente.
+
+- Las credenciales se entregan solo al servidor que indican el nombre de host y el puerto, tanto por HTTP como por HTTPS.
+  Si el nombre de host está vacío, se entregan a cualquier servidor que las pida.
+- Si el puerto está vacío, se envían en los puertos predeterminados y en el puerto de cada URL rastreada. Una redirección
+  a otro puerto que el navegador sigue por sí mismo no queda cubierta hasta que se rastrea una URL de ese puerto.
+  Del mismo modo, las imágenes, los scripts y los marcos que una página carga desde un puerto no predeterminado que
+  nunca se rastrea no reciben credenciales.
+- El realm no se utiliza.
+- El esquema no restringe el método. Por ejemplo, una entrada guardada como NTLM también se envía si el servidor pide
+  BASIC.
+- Los parámetros ``domain`` y ``workstation`` no se utilizan. Para una cuenta de dominio, indique el nombre de usuario
+  como ``DOMAIN\user`` (comprobado con Chromium, el navegador predeterminado).
+- Con ``client.sharedClient=true``, la configuración de autenticación del primer cliente inicializado se aplica a todos.
 
 Cuando falla la autenticación
 -----------------------------

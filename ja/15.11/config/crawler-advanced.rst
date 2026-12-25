@@ -1339,6 +1339,7 @@ Playwright クローラーを使用すると、ヘッドレスブラウザーで
    「ユーザーエージェント」およびリクエストヘッダーの設定がそのまま使用されます。
    ``client.proxyHost`` 、``client.proxyPort`` 、``client.maxContentLength`` などの
    共通のパラメーターもブラウザーに適用されます。
+   ウェブ認証の扱いは一部異なります。 :doc:`../admin/webauth-guide` を参照してください。
 
 .. note::
    1 つの Playwright クライアントは 1 つのブラウザーページを使用し、

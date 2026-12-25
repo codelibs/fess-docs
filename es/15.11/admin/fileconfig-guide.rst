@@ -100,6 +100,24 @@ En el rastreo de rutas que comienzan con ``file:`` (sistema de archivos local o 
 
     client.followSymlink=false
 
+Para rastrear un servidor FTPS, indique rutas ``ftp://`` y establezca ``client.isImplicit``: ``true`` para FTPS implícito,
+``false`` para FTPS explícito (``AUTH TLS``). Sin este parámetro se usa FTP sin cifrar. Una ruta sin puerto usa el puerto
+21, así que indique el puerto en FTPS implícito, por ejemplo ``ftp://server:990/``.
+
+::
+
+    client.isImplicit=false
+
+El certificado del servidor se verifica con el almacén de confianza de la JVM y debe nombrar el host de la ruta. Para un
+certificado de una CA privada, importe el certificado de la CA en el almacén de confianza de las JVM de |Fess| (el
+rastreador, el proceso de miniaturas y la aplicación web, que lee un archivo abierto desde los resultados de búsqueda).
+Para aceptar cualquier certificado sin comprobar el nombre de host, por ejemplo uno autofirmado, añada ``client.trustManager=all``. Un almacén de
+datos que rastrea archivos recibe estos ajustes como ``crawler.param.isImplicit`` y ``crawler.param.trustManager``.
+
+Los listados y archivos se transfieren por TLS. Un servidor que exija reanudar la sesión TLS en las conexiones de datos,
+como hace vsftpd de forma predeterminada (``require_ssl_reuse=YES``), no puede rastrearse; desactive ese requisito en el
+servidor.
+
 Profundidad
 :::::::::::
 

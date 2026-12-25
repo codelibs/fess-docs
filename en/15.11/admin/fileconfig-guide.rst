@@ -100,6 +100,23 @@ For crawls of paths that start with ``file:`` (the local or mounted file system)
 
     client.followSymlink=false
 
+To crawl an FTPS server, specify ``ftp://`` paths and set ``client.isImplicit``: ``true`` for implicit FTPS, ``false`` for
+explicit FTPS (``AUTH TLS``). Without it, plain FTP is used. A path without a port uses port 21, so write the port for
+implicit FTPS, such as ``ftp://server:990/``.
+
+::
+
+    client.isImplicit=false
+
+The server certificate is verified with the trust store of the JVM and must name the host in the path. For a certificate
+from a private CA, import the CA certificate into the trust store of the |Fess| JVMs (the crawler, the thumbnail
+process, and the web application, which reads a file that is opened from the search results). To accept any certificate
+without checking the host name, for example a self-signed one, add ``client.trustManager=all``. A data store that crawls files takes these
+settings as ``crawler.param.isImplicit`` and ``crawler.param.trustManager``.
+
+Listings and files are transferred over TLS. A server that requires TLS session resumption on data connections, as vsftpd
+does by default (``require_ssl_reuse=YES``), cannot be crawled; turn the requirement off on the server.
+
 Depth
 :::::
 

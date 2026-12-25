@@ -76,7 +76,7 @@ Benutzername
 ::::::::::::
 
 Geben Sie den Benutzernamen für die Anmeldung bei der Authentifizierungssite an.
-Wenn die NTLM-Authentifizierung eine Domäne erfordert, schreiben Sie den Benutzernamen nicht als ``DOMAIN\Benutzer``, sondern geben Sie die Domäne im unten beschriebenen Parameter ``domain`` an.
+Wenn die NTLM-Authentifizierung eine Domäne erfordert, schreiben Sie den Benutzernamen nicht als ``DOMAIN\Benutzer``, sondern geben Sie die Domäne im unten beschriebenen Parameter ``domain`` an (beim Playwright-Crawler ist das anders, siehe "Verwendung des Playwright-Crawlers").
 Ein Wert wie ``DOMAIN\Benutzer`` wird nicht aufgeteilt: Die gesamte Zeichenfolge wird als Benutzername mit leerer Domäne gesendet.
 
 Passwort
@@ -110,6 +110,26 @@ Web-Konfiguration
 
 Wählen Sie den Web-Konfigurationsnamen aus, auf den die oben genannte Authentifizierungskonfiguration angewendet werden soll.
 Sie müssen die Web-Crawl-Konfiguration im Voraus registrieren.
+
+Verwendung des Playwright-Crawlers
+----------------------------------
+
+Die obigen Beschreibungen gelten für den gewöhnlichen Web-Crawler. Für URLs, die mit dem Playwright-Crawler
+(:doc:`../config/crawler-advanced`) abgerufen werden, unterscheidet sich die BASIC-, DIGEST- und NTLM-Authentifizierung
+wie folgt.
+
+- Die Zugangsdaten erhält nur der durch Hostname und Port bezeichnete Server, über HTTP und HTTPS. Ist der Hostname leer,
+  erhält sie jeder Server, der danach fragt.
+- Ist der Port leer, werden sie auf den Standardports und auf dem Port jeder gecrawlten URL gesendet. Eine Weiterleitung
+  auf einen anderen Port, der der Browser selbst folgt, ist erst abgedeckt, nachdem eine URL dieses Ports gecrawlt wurde.
+  Ebenso erhalten Bilder, Skripte und Frames, die eine Seite von einem nie gecrawlten Nicht-Standardport lädt, keine
+  Zugangsdaten.
+- Der Realm wird nicht verwendet.
+- Das Schema schränkt das Verfahren nicht ein. Ein als NTLM gespeicherter Eintrag wird zum Beispiel auch gesendet, wenn
+  der Server BASIC verlangt.
+- Die Parameter ``domain`` und ``workstation`` werden nicht verwendet. Geben Sie bei einem Domänenkonto den Benutzernamen
+  als ``DOMAIN\user`` an (mit Chromium, dem Standardbrowser, geprüft).
+- Mit ``client.sharedClient=true`` gelten für alle die Authentifizierungseinstellungen des zuerst initialisierten Clients.
 
 Wenn die Authentifizierung fehlschlägt
 --------------------------------------

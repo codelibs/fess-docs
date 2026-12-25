@@ -100,6 +100,22 @@
 
     client.followSymlink=false
 
+FTPS 서버를 크롤링하려면 ``ftp://`` 경로를 지정하고 ``client.isImplicit`` 를 설정합니다.
+Implicit FTPS는 ``true``, Explicit FTPS(``AUTH TLS``)는 ``false`` 입니다. 지정하지 않으면 일반 FTP를 사용합니다.
+포트가 없는 경로는 포트 21을 사용하므로, Implicit FTPS에서는 ``ftp://server:990/`` 처럼 포트를 지정하십시오.
+
+::
+
+    client.isImplicit=false
+
+서버 인증서는 JVM의 트러스트 스토어로 검증되며 경로의 호스트 이름이 있어야 합니다. 사설 CA의 인증서를 사용하는 경우에는
+CA 인증서를 |Fess| JVM(크롤러, 썸네일 생성 프로세스, 그리고 검색 결과에서 연 파일을 읽는 웹 애플리케이션)의 트러스트 스토어에 등록하십시오.
+자체 서명 인증서 등을 호스트 이름 확인 없이 허용하려면 ``client.trustManager=all`` 을 추가합니다.
+파일을 크롤링하는 데이터 스토어에서는 ``crawler.param.isImplicit`` 와 ``crawler.param.trustManager`` 로 지정합니다.
+
+목록과 파일은 TLS로 전송됩니다. vsftpd의 기본값(``require_ssl_reuse=YES``)처럼 데이터 연결에서 TLS 세션 재사용을
+요구하는 서버는 크롤링할 수 없습니다. 서버에서 이 요구 설정을 해제하십시오.
+
 깊이
 ::::
 

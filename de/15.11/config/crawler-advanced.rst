@@ -1340,6 +1340,7 @@ Konfigurationsbeispiel
    konfiguriert sind, werden unverändert verwendet. Gemeinsame Parameter wie
    ``client.proxyHost``, ``client.proxyPort`` und ``client.maxContentLength``
    werden ebenfalls auf den Browser angewendet.
+   Die Web-Authentifizierung wird teilweise anders behandelt; siehe :doc:`../admin/webauth-guide`.
 
 .. note::
    Ein Playwright-Client verwendet eine Browser-Seite, und die Anfragen an ihn

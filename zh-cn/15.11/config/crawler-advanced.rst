@@ -1316,6 +1316,7 @@ HTML，因此正文不会被索引。使用 Playwright 爬虫可以先用无头�
    用户代理和请求头将直接使用爬取配置中的“用户代理”以及请求头的设置。
    ``client.proxyHost``\ 、``client.proxyPort``\ 、``client.maxContentLength``
    等通用参数也会应用到浏览器。
+   Web 认证的处理方式部分不同，请参阅 :doc:`../admin/webauth-guide`\ 。
 
 .. note::
    一个 Playwright 客户端使用一个浏览器页面，请求将串行处理。

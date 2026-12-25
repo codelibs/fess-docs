@@ -832,6 +832,51 @@ Jusqu'à la 15.10, ``crawler.web.protocols`` (par défaut ``http,https``) et ``c
 - L'ajout d'un protocole à ``crawler.web.protocols`` permet aussi aux configurations d'exploration Web de l'utiliser dans leurs URL de départ.
 - Si vous avez retiré ``file`` de ``crawler.file.protocols``, les chemins locaux, explorés comme des URL ``file:``, sont désormais ignorés.
 
+.. _upgrade-1511-playwright-auth:
+
+Le robot Playwright n'envoie l'authentification Web qu'aux serveurs configurés
+------------------------------------------------------------------------------
+
+Jusqu'à la 15.10, le robot d'exploration Playwright transmettait le nom d'utilisateur et le mot de passe de la première
+authentification Web BASIC, DIGEST ou NTLM à tout serveur qui les demandait. Avec le plugin ``fess-crawler-playwright``
+15.11, chaque authentification Web n'est transmise qu'au serveur désigné par son nom d'hôte et son port, et toutes
+s'appliquent. Si une exploration doit aussi se connecter à un autre hôte ou port, ajoutez une authentification Web pour
+celui-ci. Consultez :doc:`../admin/webauth-guide`.
+
+.. _upgrade-1511-ftps:
+
+FTPS vérifie le certificat du serveur et transfère les données par TLS
+----------------------------------------------------------------------
+
+Sont concernées les explorations de fichiers de chemins ``ftp://`` qui définissent ``client.isImplicit`` ; le FTP simple ne
+change pas. Jusqu'à la 15.10, par défaut, seule la période de validité du certificat était vérifiée, et les listes et fichiers
+étaient transférés en clair. La 15.11 vérifie la chaîne de certificats avec le
+magasin de confiance de la JVM, exige que le certificat nomme l'hôte du chemin et protège la connexion de données
+(``PROT P``). Un serveur qui ne satisfait pas ces contrôles, par exemple avec un certificat auto-signé, ou qui exige la
+reprise de session TLS sur les connexions de données, ne peut plus être exploré sans modifier les réglages. Voir
+« Paramètres de configuration » dans :doc:`../admin/fileconfig-guide`.
+
+.. _upgrade-1511-playwright-headers:
+
+Le robot Playwright n'envoie les en-têtes de requête qu'au site exploré
+-----------------------------------------------------------------------
+
+Avec Chromium (par défaut) et le plugin ``fess-crawler-playwright`` 15.11, les en-têtes de requête d'une exploration Web
+(:doc:`../admin/reqheader-guide`) ne sont ajoutés qu'aux requêtes dont le schéma, l'hôte et le port sont ceux de l'URL en
+cours d'exploration et, pour une URL ``http`` sur le port 80, aussi à ``https`` sur le port 443 de cet hôte. Jusqu'à la
+15.10, le navigateur les envoyait avec toutes les requêtes, y compris celles des images, scripts et cadres d'autres
+serveurs.
+
+- Une redirection vers un autre hôte, sous-domaine compris, ne les reçoit plus. Si ``example.com`` redirige vers
+  ``www.example.com``, explorez l'URL en ``www``.
+- Le robots.txt d'une cible de redirection hors du site exploré est récupéré sans eux, et une réponse
+  401 ou 403 y autorise toutes les URLs de cette origine pour le reste de l'exploration.
+- Les fenêtres ouvertes par la page et les connexions WebSocket ne les reçoivent pas, et les service workers sont
+  contournés tant que des en-têtes sont configurés.
+
+Chaque URL que le robot récupère lui-même les reçoit toujours, quel que soit son hôte. Firefox et WebKit les envoient
+toujours avec toutes les requêtes et consignent désormais un avertissement.
+
 .. _upgrade-1511-crawl-limits:
 
 Les fichiers volumineux et les bombes zip suspectées sont indexés sans contenu
