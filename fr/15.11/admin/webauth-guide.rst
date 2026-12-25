@@ -76,7 +76,7 @@ Nom d'utilisateur
 :::::::::::::::::
 
 Spécifie le nom d'utilisateur pour se connecter au site d'authentification.
-Si l'authentification NTLM nécessite un domaine, n'écrivez pas le nom d'utilisateur sous la forme ``DOMAINE\utilisateur`` ; indiquez le domaine avec le paramètre ``domain`` décrit ci-dessous.
+Si l'authentification NTLM nécessite un domaine, n'écrivez pas le nom d'utilisateur sous la forme ``DOMAINE\utilisateur`` ; indiquez le domaine avec le paramètre ``domain`` décrit ci-dessous (le robot Playwright se comporte différemment ; voir « Utilisation du robot d'exploration Playwright »).
 Une valeur telle que ``DOMAINE\utilisateur`` n'est pas décomposée : la chaîne entière est envoyée comme nom d'utilisateur, avec un domaine vide.
 
 Mot de passe
@@ -121,6 +121,8 @@ Playwright (:doc:`../config/crawler-advanced`), les authentifications BASIC, DIG
   d'hôte est vide, ils sont transmis à tout serveur qui les demande.
 - Si le port est vide, ils sont envoyés sur les ports par défaut et sur le port de chaque URL explorée. Une redirection
   vers un autre port que le navigateur suit de lui-même n'est couverte qu'après l'exploration d'une URL de ce port.
+  De même, les images, scripts et cadres qu'une page charge depuis un port non standard jamais exploré ne reçoivent pas
+  les identifiants.
 - Le realm n'est pas utilisé.
 - Le schéma ne restreint pas la méthode. Par exemple, une entrée enregistrée en NTLM est aussi envoyée si le serveur
   demande BASIC.

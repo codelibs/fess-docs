@@ -76,7 +76,7 @@ Benutzername
 ::::::::::::
 
 Geben Sie den Benutzernamen für die Anmeldung bei der Authentifizierungssite an.
-Wenn die NTLM-Authentifizierung eine Domäne erfordert, schreiben Sie den Benutzernamen nicht als ``DOMAIN\Benutzer``, sondern geben Sie die Domäne im unten beschriebenen Parameter ``domain`` an.
+Wenn die NTLM-Authentifizierung eine Domäne erfordert, schreiben Sie den Benutzernamen nicht als ``DOMAIN\Benutzer``, sondern geben Sie die Domäne im unten beschriebenen Parameter ``domain`` an (beim Playwright-Crawler ist das anders, siehe "Verwendung des Playwright-Crawlers").
 Ein Wert wie ``DOMAIN\Benutzer`` wird nicht aufgeteilt: Die gesamte Zeichenfolge wird als Benutzername mit leerer Domäne gesendet.
 
 Passwort
@@ -122,6 +122,8 @@ wie folgt.
   erhält sie jeder Server, der danach fragt.
 - Ist der Port leer, werden sie auf den Standardports und auf dem Port jeder gecrawlten URL gesendet. Eine Weiterleitung
   auf einen anderen Port, der der Browser selbst folgt, ist erst abgedeckt, nachdem eine URL dieses Ports gecrawlt wurde.
+  Ebenso erhalten Bilder, Skripte und Frames, die eine Seite von einem nie gecrawlten Nicht-Standardport lädt, keine
+  Zugangsdaten.
 - Der Realm wird nicht verwendet.
 - Das Schema schränkt das Verfahren nicht ein. Ein als NTLM gespeicherter Eintrag wird zum Beispiel auch gesendet, wenn
   der Server BASIC verlangt.

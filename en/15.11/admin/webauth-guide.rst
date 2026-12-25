@@ -75,7 +75,7 @@ Username
 ::::::::
 
 Specify the username to log in to the authentication site.
-For NTLM authentication that requires a domain, do not write the username as ``DOMAIN\user``; specify the domain with the ``domain`` parameter described below.
+For NTLM authentication that requires a domain, do not write the username as ``DOMAIN\user``; specify the domain with the ``domain`` parameter described below (the Playwright crawler differs; see "Using the Playwright Crawler").
 A value such as ``DOMAIN\user`` is not split: the whole string is sent as the username with an empty domain.
 
 Password
@@ -120,6 +120,8 @@ The descriptions above are for the ordinary web crawler. For URLs retrieved with
   is blank, they are given to every server that asks for them.
 - If the port is blank, they are given on the default ports and on the port of each URL that is crawled. A redirect that
   the browser follows by itself to another port is not covered until a URL of that port is crawled.
+  Likewise, images, scripts and frames that a page loads from a non-default port that is never crawled get no
+  credentials.
 - The realm is not used.
 - The scheme does not restrict the method. For example, an entry saved as NTLM is also sent when the server requests BASIC.
 - The ``domain`` and ``workstation`` parameters are not used. For a domain account, specify the username as
