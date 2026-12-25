@@ -109,7 +109,7 @@ Implicit FTPS는 ``true``, Explicit FTPS(``AUTH TLS``)는 ``false`` 입니다. �
     client.isImplicit=false
 
 서버 인증서는 JVM의 트러스트 스토어로 검증되며 경로의 호스트 이름이 있어야 합니다. 사설 CA의 인증서를 사용하는 경우에는
-CA 인증서를 |Fess| JVM(크롤러, 그리고 검색 결과에서 연 파일을 읽는 웹 애플리케이션)의 트러스트 스토어에 등록하십시오.
+CA 인증서를 |Fess| JVM(크롤러, 썸네일 생성 프로세스, 그리고 검색 결과에서 연 파일을 읽는 웹 애플리케이션)의 트러스트 스토어에 등록하십시오.
 자체 서명 인증서 등을 호스트 이름 확인 없이 허용하려면 ``client.trustManager=all`` 을 추가합니다.
 파일을 크롤링하는 데이터 스토어에서는 ``crawler.param.isImplicit`` 와 ``crawler.param.trustManager`` 로 지정합니다.
 

@@ -110,7 +110,8 @@ port utilise le port 21 ; indiquez donc le port en FTPS implicite, par exemple `
 
 Le certificat du serveur est vérifié avec le magasin de confiance de la JVM et doit nommer l'hôte du chemin. Pour un
 certificat d'une autorité privée, importez le certificat de l'autorité dans le magasin de confiance des JVM de |Fess| (le
-robot et l'application Web, qui lit un fichier ouvert depuis les résultats de recherche). Pour accepter tout certificat
+robot, le processus de génération des vignettes et l'application Web, qui lit un fichier ouvert depuis les résultats de
+recherche). Pour accepter tout certificat
 sans vérifier le nom d'hôte, par exemple un certificat auto-signé, ajoutez ``client.trustManager=all``. Un magasin de
 données qui explore des fichiers reçoit ces réglages sous la forme ``crawler.param.isImplicit`` et
 ``crawler.param.trustManager``.

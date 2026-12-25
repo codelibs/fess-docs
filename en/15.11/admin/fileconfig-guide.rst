@@ -109,9 +109,9 @@ implicit FTPS, such as ``ftp://server:990/``.
     client.isImplicit=false
 
 The server certificate is verified with the trust store of the JVM and must name the host in the path. For a certificate
-from a private CA, import the CA certificate into the trust store of the |Fess| JVMs (the crawler, and the web
-application, which reads a file that is opened from the search results). To accept any certificate without checking the
-host name, for example a self-signed one, add ``client.trustManager=all``. A data store that crawls files takes these
+from a private CA, import the CA certificate into the trust store of the |Fess| JVMs (the crawler, the thumbnail
+process, and the web application, which reads a file that is opened from the search results). To accept any certificate
+without checking the host name, for example a self-signed one, add ``client.trustManager=all``. A data store that crawls files takes these
 settings as ``crawler.param.isImplicit`` and ``crawler.param.trustManager``.
 
 Listings and files are transferred over TLS. A server that requires TLS session resumption on data connections, as vsftpd

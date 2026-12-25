@@ -869,7 +869,7 @@ serveurs.
 
 - Une redirection vers un autre hôte, sous-domaine compris, ne les reçoit plus. Si ``example.com`` redirige vers
   ``www.example.com``, explorez l'URL en ``www``.
-- Le robots.txt d'une cible de redirection de schéma, d'hôte ou de port différent est récupéré sans eux, et une réponse
+- Le robots.txt d'une cible de redirection hors du site exploré est récupéré sans eux, et une réponse
   401 ou 403 y autorise toutes les URLs de cette origine pour le reste de l'exploration.
 - Les fenêtres ouvertes par la page et les connexions WebSocket ne les reçoivent pas, et les service workers sont
   contournés tant que des en-têtes sont configurés.

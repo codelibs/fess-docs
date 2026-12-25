@@ -109,7 +109,7 @@
     client.isImplicit=false
 
 服务器证书使用 JVM 的信任库进行验证，并且必须包含路径中的主机名。使用私有 CA 的证书时，请将 CA 证书导入
-|Fess| 的 JVM（爬虫，以及读取从搜索结果中打开的文件的 Web 应用程序）的信任库。
+|Fess| 的 JVM（爬虫、缩略图生成进程，以及读取从搜索结果中打开的文件的 Web 应用程序）的信任库。
 若要在不检查主机名的情况下接受任何证书（例如自签名证书），请添加 ``client.trustManager=all``\ 。
 爬取文件的数据存储使用 ``crawler.param.isImplicit`` 和 ``crawler.param.trustManager`` 指定这些设置。
 

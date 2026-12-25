@@ -779,8 +779,8 @@ with every request, including those for images, scripts and frames of other serv
 
 - A redirect to another host, a subdomain included, no longer gets them. If ``example.com`` redirects to
   ``www.example.com``, crawl the ``www`` URL.
-- The robots.txt of a redirect target on another scheme, host or port is fetched without them, and a 401 or 403 answer
-  there allows every URL of that origin for the rest of the crawl.
+- The robots.txt of a redirect target outside the crawled site is fetched without them, and a 401 or 403 answer there
+  allows every URL of that origin for the rest of the crawl.
 - Windows that a page opens and WebSocket connections do not get them, and service workers are bypassed while headers are
   configured.
 

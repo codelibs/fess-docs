@@ -107,8 +107,8 @@ verwendet Port 21; geben Sie daher bei implizitem FTPS den Port an, etwa ``ftp:/
     client.isImplicit=false
 
 Das Serverzertifikat wird mit dem Truststore der JVM geprüft und muss den Host im Pfad nennen. Bei einem Zertifikat einer
-privaten CA importieren Sie das CA-Zertifikat in den Truststore der JVMs von |Fess| (Crawler und Webanwendung, die eine
-aus den Suchergebnissen geöffnete Datei liest). Um jedes Zertifikat ohne Prüfung des Hostnamens zu akzeptieren, etwa ein
+privaten CA importieren Sie das CA-Zertifikat in den Truststore der JVMs von |Fess| (Crawler, Thumbnail-Prozess und
+Webanwendung, die eine aus den Suchergebnissen geöffnete Datei liest). Um jedes Zertifikat ohne Prüfung des Hostnamens zu akzeptieren, etwa ein
 selbstsigniertes, fügen Sie ``client.trustManager=all`` hinzu. Ein Datenspeicher, der Dateien crawlt, erhält diese
 Einstellungen als ``crawler.param.isImplicit`` und ``crawler.param.trustManager``.
 

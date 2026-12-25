@@ -802,7 +802,7 @@ Browser sie mit jeder Anfrage, auch für Bilder, Skripte und Frames anderer Serv
 
 - Eine Weiterleitung auf einen anderen Host, auch auf eine Subdomain, erhält sie nicht mehr. Leitet ``example.com`` auf
   ``www.example.com`` weiter, crawlen Sie die ``www``-URL.
-- Die robots.txt eines Weiterleitungsziels mit anderem Schema, Host oder Port wird ohne sie abgerufen, und eine Antwort
+- Die robots.txt eines Weiterleitungsziels außerhalb der gecrawlten Site wird ohne sie abgerufen, und eine Antwort
   401 oder 403 erlaubt dort jede URL dieses Ursprungs für den Rest des Crawls.
 - Von der Seite geöffnete Fenster und WebSocket-Verbindungen erhalten sie nicht, und Service Worker werden umgangen,
   solange Header konfiguriert sind.
