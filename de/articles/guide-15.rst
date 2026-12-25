@@ -85,6 +85,7 @@ Auch Änderungen der SPNEGO-Einstellungen gelten ab der nächsten Anmeldung. Wen
 
 Der Container ``fess01`` in Docker hat kein Volume, sodass die Einstellungen unter [Allgemein] verloren gehen, wenn Sie nach ``docker compose down`` wieder ``up`` ausführen.
 Laden Sie vor dem Neuerstellen des Containers ``system.properties`` unter [Systeminformationen] > [Sicherung] herunter und stellen Sie die Datei nach dem Neuerstellen über denselben Bildschirm per Upload wieder her.
+Die hochgeladene Datei wird angewendet, aber nicht gespeichert. Öffnen Sie danach [Allgemein] und klicken Sie auf [Aktualisieren], sonst gehen die Einstellungen beim nächsten Neustart verloren.
 
 SSO mit Entra ID
 ================

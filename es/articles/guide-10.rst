@@ -396,6 +396,8 @@ Espere un momento y compruebe lo siguiente.
 - Los usuarios del origen aparecen en [Usuario] > [Usuario]
 - Los destinos de notificación y otros ajustes de [Sistema] > [General] tienen los valores del origen
 
+El archivo ``system.properties`` subido se aplica, pero no se guarda en disco. Abra [Sistema] > [General] y haga clic en [Actualizar]; de lo contrario, la configuración se pierde en el siguiente reinicio.
+
 Por último, restaure los diccionarios y reconstruya los documentos.
 
 - Diccionarios: en [Sistema] > [Diccionario], abra la pantalla de cada tipo y suba el archivo de diccionario respaldado. A continuación, ejecute "Recargar índice de documentos" en [Información del sistema] > [Mantenimiento]. Durante la recarga, la búsqueda deja de estar disponible por poco tiempo

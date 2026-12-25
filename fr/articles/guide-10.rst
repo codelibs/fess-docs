@@ -396,6 +396,8 @@ Patientez un peu, puis vérifiez les points suivants.
 - Les utilisateurs du serveur d'origine apparaissent dans [Utilisateur] > [Utilisateur]
 - Les destinataires des notifications et autres paramètres de [Système] > [Général] ont les valeurs du serveur d'origine
 
+Le fichier ``system.properties`` téléversé est appliqué mais n'est pas enregistré sur le disque. Ouvrez [Système] > [Général] et cliquez sur [Mettre à jour], sinon les paramètres sont perdus au prochain redémarrage.
+
 Enfin, restaurez les dictionnaires et reconstruisez les documents.
 
 - Dictionnaires : dans [Système] > [Dictionnaire], ouvrez l'écran de chaque type et téléversez le fichier de dictionnaire sauvegardé. Exécutez ensuite « Recharger l'index des documents » dans [Informations système] > [Maintenance]. Pendant le rechargement, la recherche est brièvement indisponible

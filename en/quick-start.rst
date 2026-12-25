@@ -231,8 +231,11 @@ Next Steps
 ==========
 
 Once your first search works, try Fess with your own data and your own users.
-The plugins named below are added from **System** → **Plugin** (restart Fess afterwards),
-or with Docker, by listing them in ``FESS_PLUGINS`` in ``compose.yaml``.
+With Docker, add the data store, AI and MCP plugins named below by listing them in ``FESS_PLUGINS`` in ``compose.yaml``,
+all in one line separated by spaces; plugins installed from the admin console are lost when the container is re-created.
+If you also use a file such as ``compose-openai.yaml`` that sets ``FESS_PLUGINS``, list all plugins in that file, because its line replaces the one in ``compose.yaml``.
+The single sign-on plugins are already in the image.
+With the ZIP, RPM, or DEB packages, add plugins from **System** → **Plugin** (restart Fess afterwards).
 Use the plugin version that matches your Fess version.
 
 Search Your Own File Server, with Permissions
@@ -252,6 +255,7 @@ For users to find the files they are allowed to read, Fess also has to know thei
 through Active Directory or LDAP integration. See :doc:`articles/guide-05`.
 With Docker, settings saved on the **General** page, including **Login Required**, are lost when the Fess container
 is re-created; see :doc:`articles/guide-15`.
+To keep **Login Required** on, add ``FESS_SYSTEM_LOGIN_REQUIRED=true`` under ``environment`` of ``fess01``.
 
 Connect Your Data Sources
 -------------------------
@@ -283,7 +287,8 @@ With the ``fess-webapp-mcp`` plugin, Fess becomes a server for the Model Context
 AI agents such as Claude Code can search your indexed documents and read them.
 Search results are filtered by role as on the search page, and you do not need to configure an LLM in Fess.
 
-With the Docker setup above, add this line under ``environment`` of ``fess01`` in ``compose.yaml``:
+With the Docker setup above, add this line under ``environment`` of ``fess01`` in ``compose.yaml``
+(if you already have a ``FESS_PLUGINS`` line, add the plugin to it):
 
 .. code-block:: yaml
 
@@ -291,7 +296,8 @@ With the Docker setup above, add this line under ``environment`` of ``fess01`` i
 
 Run the ``up -d`` command again and wait for Fess to start.
 This re-creates the Fess container, which resets the settings saved on the **General** page:
-if you turned on **Login Required**, restore it as described in :doc:`articles/guide-15`.
+if you turned on **Login Required**, restore it as described in :doc:`articles/guide-15`,
+or add ``FESS_SYSTEM_LOGIN_REQUIRED=true`` next to the line above.
 While it is on, ``/mcp`` rejects every request until you switch it to access-token authentication (:doc:`articles/guide-20`).
 
 Then register the endpoint in your agent. For Claude Code:

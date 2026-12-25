@@ -85,6 +85,7 @@ Los cambios en la configuración de SPNEGO también se aplican a partir del sigu
 
 El contenedor ``fess01`` de Docker no tiene volumen, así que la configuración de [General] se pierde si ejecuta ``docker compose down`` y después ``up``.
 Antes de recrear el contenedor, descargue ``system.properties`` desde [Información del sistema] > [Copia de seguridad] y, después de recrearlo, súbalo desde la misma pantalla para restaurarla.
+El archivo subido se aplica, pero no se guarda. Abra después [General] y haga clic en [Actualizar]; de lo contrario, la configuración se pierde en el siguiente reinicio.
 
 SSO con Entra ID
 ================

@@ -396,6 +396,8 @@ Wait a moment, then check the following.
 - The source's users appear in [User] > [User]
 - The notification destinations and other settings in [System] > [General] have the source's values
 
+The uploaded ``system.properties`` is applied but not saved to the file. Open [System] > [General] and click [Update], or the settings are lost at the next restart.
+
 Finally, restore the dictionaries and rebuild the documents.
 
 - Dictionaries: in [System] > [Dictionary], open the screen for each type and upload the backed-up dictionary file. Then run "Reload Document Index" in [System Info] > [Maintenance]. Search is unavailable for a short time during the reload

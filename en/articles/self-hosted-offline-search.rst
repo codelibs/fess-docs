@@ -34,7 +34,7 @@ No LLM Is Needed for Search
 ===========================
 
 Crawling and search work without a large language model (LLM).
-AI search mode, search result summaries, and semantic search are disabled by default.
+AI search mode and semantic search are disabled by default.
 
 If you enable one of them, choose where the model runs.
 With Ollama, it runs on your own server.
@@ -64,7 +64,7 @@ What Needs Network Access
      - Add the plugins to the image. A JAR file uploaded on that screen is lost when the container is re-created
    * - The theme list in **System** → **Theme**
      - The screen shows that no installable themes were found
-     - Upload the ZIP file of a theme
+     - Upload the ZIP file of a theme. It is lost when the container is re-created
    * - Ollama's requests to ``ollama.com``
      - They fail with warnings in the log; AI search mode still answered
      - Set ``OLLAMA_NO_CLOUD=1``, which turns off Ollama's cloud features
@@ -192,13 +192,14 @@ Check these points before other people can reach the server.
 - **Port 9200** (OpenSearch) is published on all interfaces by the Compose files of the ``v15.10.0`` tag, and the OpenSearch security plugin is disabled there. Anyone who can reach the port can read, change, and delete the data without logging in. The files on the ``main`` branch of docker-fess bind it to ``127.0.0.1``
 - **Search needs no login** by default. A new crawl configuration has ``{role}guest`` in **Permissions**, so anyone who can reach port 8080 can find what it crawls. Turn on **Login Required** in **System** → **General**, or change the permissions. With **Login Required** on, ordinary logged-in users do not have the ``guest`` role, so give the documents roles that those users have (:doc:`guide-05`)
 - **The administrator** starts as ``admin`` with the password ``admin``. At the first login, Fess asks you to set a new one
-- **The cipher key** that encrypts stored passwords has a public default value. Set your own before you register credentials (`Security <https://fess.codelibs.org/stable/install/security.html>`__)
+- **The cipher key** that encrypts stored passwords has a public default value. Set your own before you register credentials (`Security <https://fess.codelibs.org/stable/install/security.html>`__). With Docker, add ``FESS_CONFIG_APP_CIPHER_KEY`` (16, 24, or 32 characters) under ``environment`` of ``fess01``, and keep the same value from then on: stored passwords cannot be decrypted with another key
 - **Ollama** has no authentication in this setup. The overlay above publishes no port for it. The ``compose-ollama.yaml`` of docker-fess publishes port 11434 on all interfaces
 
 .. warning::
 
    Settings saved in **System** → **General**, including **Login Required**, are lost when the Fess container is re-created, for example after you change a Compose file.
-   Download ``system.properties`` from **System Info** → **Backup** beforehand, and upload it afterwards (:doc:`guide-15`).
+   Download ``system.properties`` from **System Info** → **Backup** beforehand, upload it afterwards, and then click **Update** on **System** → **General** to save it (:doc:`guide-15`).
+   To keep only **Login Required**, you can instead add ``FESS_SYSTEM_LOGIN_REQUIRED=true`` under ``environment`` of ``fess01``.
    Data stored in OpenSearch, such as crawl configurations and the administrator password, is kept in its volume.
 
 Further Reading
