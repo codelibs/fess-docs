@@ -897,10 +897,10 @@ Changer de modèle d'embedding (dimension)
 Pour passer à un modèle d'embedding avec une dimension différente, suivez cet ordre.
 
 1. Supprimez les anciens vecteurs existants. Si des vecteurs de l'ancienne dimension subsistent
-   au moment de la réindexation, le nouveau mapping ne peut pas les accepter et les documents
-   concernés ne sont pas copiés dans le nouvel index, sans que le traitement s'interrompe pour
-   autant. |Fess| ne vérifiant que le statut HTTP de la réindexation, aucune erreur n'apparaît
-   dans l'interface d'administration alors même que des documents ont disparu :
+   au moment de la réindexation, le nouveau mapping ne peut pas les accepter et la copie échoue,
+   laissant le nouvel index incomplet. |Fess| écrit alors l'avertissement ``Failed to reindex``
+   dans ``fess.log`` et ne bascule pas les alias : les recherches continuent d'utiliser l'ancien
+   index. Aucune erreur n'apparaît dans l'interface d'administration :
 
    ::
 

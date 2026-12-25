@@ -876,10 +876,10 @@ Cambiar el modelo de embedding (dimensión)
 Para cambiar a un modelo de embedding con una dimensión diferente, siga este orden.
 
 1. Elimine los vectores antiguos existentes. Si reindexa con vectores de la dimensión antigua
-   todavía presentes, el nuevo mapeo no los acepta y esos documentos no se copian al índice
-   nuevo, mientras el proceso sigue adelante. Como |Fess| solo comprueba el estado HTTP de la
-   reindexación, la interfaz de administración no muestra ningún error y aun así se pierden
-   documentos::
+   todavía presentes, el nuevo mapeo no los acepta y la copia falla, por lo que el índice nuevo
+   queda incompleto. En ese caso, |Fess| escribe la advertencia ``Failed to reindex`` en
+   ``fess.log`` y no cambia los alias, de modo que las búsquedas siguen usando el índice antiguo.
+   La interfaz de administración no muestra ningún error::
 
        curl -XPOST "http://localhost:9200/fess.search/_update_by_query" \
             -H "Content-Type: application/json" -d '
