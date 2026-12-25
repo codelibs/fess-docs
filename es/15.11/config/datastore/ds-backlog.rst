@@ -134,7 +134,7 @@ Lista de Parámetros
      - Descargar e indexar los archivos compartidos, en los proyectos en los que el uso compartido de archivos está habilitado (predeterminado: ``true``)
    * - ``permission_sync``
      - No
-     - Dar a cada documento de un proyecto un rol ``{user}`` por cada miembro del proyecto (predeterminado: ``true``). Consulte «Permisos»
+     - **Obsoleto**, se mantiene por compatibilidad con 15.9 y 15.10: una versión posterior lo eliminará y decidirá únicamente la línea ``role=backlog.roles`` del script. Dar a cada documento de un proyecto un rol ``{user}`` por cada miembro del proyecto (predeterminado: ``true``). Consulte «Permisos»
    * - ``default_permissions``
      - No
      - Permisos separados por comas (``{user}name``, ``{group}name`` o ``{role}name``) que se añaden a cada documento

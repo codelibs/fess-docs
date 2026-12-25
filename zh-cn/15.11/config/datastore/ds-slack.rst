@@ -179,7 +179,7 @@ Slack连接器提供从Slack工作区获取频道消息并注册到
        ``max_content_length`` 是下载后提取文本量的上限，两者各自独立生效。调小
        ``max_filesize`` 并不能替代 ``max_content_length``\ （例如，1MB的压缩文件解压后可能产生远大于此的文本量）
    * - ``permission_sync``
-     - 是否将私有频道的成员关系转换为搜索用权限（角色）（默认：``false``）。详情参见后文“权限同步（ACL）”
+     - **已弃用。** 为兼容15.9和15.10而保留：后续版本将删除该参数，届时仅由脚本中的 ``role=message.roles`` 行决定。在15.11中，要设置 ``message.roles`` 仍需指定 ``permission_sync=true``\ 。是否将私有频道的成员关系转换为搜索用权限（角色）（默认：``false``）。详情参见后文“权限同步（ACL）”
    * - ``default_permissions``
      - 无论频道成员关系如何，都授予所有已索引文档的附加权限（``{user}``/``{group}``/
        ``{role}``\ 格式，逗号分隔，默认：空）。仅在启用 ``permission_sync`` 时生效

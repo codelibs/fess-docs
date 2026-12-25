@@ -177,7 +177,7 @@ detallado del rastreo, y la sincronización de permisos:
    * - ``max_content_length``
      - Número máximo de caracteres que el extractor de contenido (Tika) puede extraer de un archivo (predeterminado: sin definir, se aplica entonces el límite de |Fess| específico para cada tipo MIME). ``max_filesize`` es el límite del lado de la transferencia que rechaza archivos por tamaño antes de la descarga, mientras que ``max_content_length`` es el límite del lado de la extracción sobre la cantidad de texto extraído después de la descarga; ambos funcionan de forma independiente. Reducir ``max_filesize`` no sustituye a ``max_content_length`` (por ejemplo, un archivo comprimido de 1MB puede expandirse a mucho más texto al extraerse)
    * - ``permission_sync``
-     - Si se debe convertir la membresía de canales privados en permisos de búsqueda (roles) (predeterminado: ``false``). Véase "Sincronización de Permisos (ACL)" más adelante para más detalles
+     - **Obsoleto**, se mantiene por compatibilidad con 15.9 y 15.10: una versión posterior lo eliminará y decidirá únicamente la línea ``role=message.roles`` del script. En 15.11, ``permission_sync=true`` sigue siendo necesario para que se defina ``message.roles``. Si se debe convertir la membresía de canales privados en permisos de búsqueda (roles) (predeterminado: ``false``). Véase "Sincronización de Permisos (ACL)" más adelante para más detalles
    * - ``default_permissions``
      - Permisos adicionales aplicados a todos los documentos indexados independientemente de la membresía del canal (formato ``{user}``/``{group}``/``{role}``, separados por comas, predeterminado: vacío). Se aplica solo cuando ``permission_sync`` está habilitado
 

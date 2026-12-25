@@ -134,7 +134,7 @@ Parameter List
      - Download and index shared files, in projects where file sharing is enabled (default: ``true``)
    * - ``permission_sync``
      - No
-     - Give every document of a project one ``{user}`` role per project member (default: ``true``). See "Permissions"
+     - **Deprecated**, kept for compatibility with 15.9 and 15.10: a later release will remove it, and the script's ``role=backlog.roles`` line alone will decide. Give every document of a project one ``{user}`` role per project member (default: ``true``). See "Permissions"
    * - ``default_permissions``
      - No
      - Comma-separated permissions (``{user}name``, ``{group}name`` or ``{role}name``) added to every document

@@ -176,7 +176,7 @@ Steuerung des Crawl-Umfangs sowie die Berechtigungssynchronisierung:
    * - ``max_content_length``
      - Maximale Anzahl an Zeichen, die die Inhaltsextraktion (Tika) aus einer Datei extrahieren darf (Standard: nicht gesetzt, es gilt dann das MIME-Typ-spezifische Limit von |Fess|). ``max_filesize`` ist das übertragungsseitige Limit, das Dateien anhand ihrer Größe bereits vor dem Download ablehnt, während ``max_content_length`` das extraktionsseitige Limit für die nach dem Download extrahierte Textmenge ist; beide wirken unabhängig voneinander. Ein kleineres ``max_filesize`` ersetzt ``max_content_length`` nicht (z. B. kann ein 1-MB-Archiv nach der Extraktion in weit mehr Text resultieren)
    * - ``permission_sync``
-     - Gibt an, ob die Mitgliedschaft in privaten Kanälen in Suchberechtigungen (Rollen) umgewandelt wird (Standard: ``false``). Details siehe Abschnitt „Berechtigungssynchronisierung (ACL)“ weiter unten
+     - **Veraltet**, aus Gründen der Kompatibilität mit 15.9 und 15.10 noch vorhanden: Eine spätere Version entfernt den Parameter, dann entscheidet allein die Zeile ``role=message.roles`` im Skript. In 15.11 ist ``permission_sync=true`` weiterhin erforderlich, damit ``message.roles`` gesetzt wird. Gibt an, ob die Mitgliedschaft in privaten Kanälen in Suchberechtigungen (Rollen) umgewandelt wird (Standard: ``false``). Details siehe Abschnitt „Berechtigungssynchronisierung (ACL)“ weiter unten
    * - ``default_permissions``
      - Zusätzliche Berechtigungen, die unabhängig von der Kanalmitgliedschaft allen indexierten Dokumenten zugewiesen werden (Format ``{user}``/``{group}``/``{role}``, kommagetrennt, Standard: leer). Wird nur angewendet, wenn ``permission_sync`` aktiviert ist
 

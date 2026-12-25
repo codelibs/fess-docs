@@ -176,7 +176,7 @@ permission synchronization:
    * - ``max_content_length``
      - Maximum number of characters the content extractor (Tika) may extract from a file (default: unset, deferring to Fess's per-MIME-type limit). ``max_filesize`` is the transfer-side limit that rejects files by size before download, while ``max_content_length`` is the extraction-side limit on the amount of text extracted after download; the two work independently. Lowering ``max_filesize`` does not substitute for ``max_content_length`` (for example, a 1MB archive can expand into far more text once extracted)
    * - ``permission_sync``
-     - Whether to convert private channel membership into search permissions (roles) (default: ``false``). See "Permission Synchronization (ACL)" below for details
+     - **Deprecated**, kept for compatibility with 15.9 and 15.10: a later release will remove it, and the script's ``role=message.roles`` line alone will decide. In 15.11, ``permission_sync=true`` is still required for ``message.roles`` to be set. Whether to convert private channel membership into search permissions (roles) (default: ``false``). See "Permission Synchronization (ACL)" below for details
    * - ``default_permissions``
      - Additional permissions applied to every indexed document regardless of channel membership (``{user}``/``{group}``/``{role}`` format, comma-separated, default: empty). Applied only when ``permission_sync`` is enabled
 

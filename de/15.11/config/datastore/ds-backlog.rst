@@ -134,7 +134,7 @@ Parameterliste
      - Freigegebene Dateien in Projekten herunterladen und indexieren, in denen die Dateifreigabe aktiviert ist (Standard: ``true``)
    * - ``permission_sync``
      - Nein
-     - Jedem Dokument eines Projekts pro Projektmitglied eine ``{user}``-Rolle geben (Standard: ``true``). Siehe „Berechtigungen“
+     - **Veraltet**, aus Gründen der Kompatibilität mit 15.9 und 15.10 noch vorhanden: Eine spätere Version entfernt den Parameter, dann entscheidet allein die Zeile ``role=backlog.roles`` im Skript. Jedem Dokument eines Projekts pro Projektmitglied eine ``{user}``-Rolle geben (Standard: ``true``). Siehe „Berechtigungen“
    * - ``default_permissions``
      - Nein
      - Kommagetrennte Berechtigungen (``{user}name``, ``{group}name`` oder ``{role}name``), die jedem Dokument hinzugefügt werden

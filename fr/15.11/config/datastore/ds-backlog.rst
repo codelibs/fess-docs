@@ -134,7 +134,7 @@ Liste des paramètres
      - Télécharger et indexer les fichiers partagés, dans les projets où le partage de fichiers est activé (par défaut : ``true``)
    * - ``permission_sync``
      - Non
-     - Donner à chaque document d'un projet un rôle ``{user}`` par membre du projet (par défaut : ``true``). Voir « Autorisations »
+     - **Obsolète**, conservé pour la compatibilité avec les versions 15.9 et 15.10 : une version ultérieure le supprimera, et seule la ligne ``role=backlog.roles`` du script décidera. Donner à chaque document d'un projet un rôle ``{user}`` par membre du projet (par défaut : ``true``). Voir « Autorisations »
    * - ``default_permissions``
      - Non
      - Autorisations séparées par des virgules (``{user}name``, ``{group}name`` ou ``{role}name``) ajoutées à chaque document
