@@ -77,7 +77,7 @@ A rebuild copies the original index into an index named ``<index name>.backup.<t
     [Rebuild] Failed to recreate index: fess_user.user. Keeping backup: fess_user.user.backup.20261217182244555
     [Rebuild] Document count mismatch after rebuild: expected=10, actual=12 for fess_log.search_log. Keeping backup: fess_log.search_log.backup.20261217182244555
 
-A rebuild that is interrupted, for example because the process is killed, can leave a backup without writing such a message. The backup may then be the only complete copy of the documents. Follow the same steps, taking the index and backup names from the list in step 1.
+A rebuild that is interrupted, for example because the process is killed, can leave a backup without writing such a message. The backup may then be the only complete copy of the documents. Follow the same steps, taking the index and backup names from the list in step 1. If step 1 lists no backup, there is nothing to copy back: run the rebuild again with the same target indices.
 
 .. warning::
 
@@ -87,18 +87,25 @@ A rebuild that is interrupted, for example because the process is killed, can le
 
 You may not be able to log in to the admin console when the user information could not be restored, so the following steps access OpenSearch directly. Replace ``http://localhost:9200`` with your endpoint, and add options such as curl's ``-u`` if authentication is required. Use the index and backup names shown in the log.
 
+The rebuild copies documents with tasks that run in OpenSearch, and such a task can go on after |Fess| has stopped. Before step 1, wait until no copy is running, that is, until ``nodes`` is empty in the response of the following request. Document counts compared earlier can mislead, and an index deleted while a copy is still writing to it can be created again with automatically generated mappings.
+
+.. code-block:: bash
+
+    curl "http://localhost:9200/_tasks?actions=*reindex&pretty"
+
 1. Check the document counts and creation dates of the indices.
 
    .. code-block:: bash
 
        curl "http://localhost:9200/_cat/indices/fess_config.*,fess_user.*,fess_log.*?v&h=index,docs.count,creation.date.string&s=index"
 
-2. In the list, compare the creation date and document count of the index with those of its backup. In either of the following cases the index already has the documents. Skip steps 3 and 4 and go to step 5.
+2. In the list, compare the creation date and document count of the index with those of its backup. In any of the following cases the index already has the documents. Skip steps 3 and 4 and go to step 5.
 
-   - The log says ``Failed to recreate index`` (or the rebuild was interrupted), and the index was created before the backup. It is the original index, which was never deleted.
+   - The log says ``Failed to recreate index``, or has no ``Keeping backup:`` message for this backup (as after an interrupted rebuild), and the index was created before the backup. It is the original index, which was never deleted.
    - The log says ``Document count mismatch``, and the index is listed. The documents have been restored.
+   - The log has no ``Keeping backup:`` message for this backup, the index was created after the backup, and your own data, such as your settings and users, is in it, not just the default data. It has been restored. Do not judge this by the document count alone: the default data can have the same count (for ``fess_user.user`` it is the ``admin`` user only).
 
-   If neither applies, go to step 3.
+   If none of them applies, go to step 3.
 
 3. If the index is not listed, restart Fess. The index is created at startup with the correct mappings and the default data. If the index exists, check its mappings.
 
@@ -112,13 +119,21 @@ You may not be able to log in to the admin console when the user information cou
 
 4. Copy the documents back from the backup, and check that ``failures`` in the response is empty.
 
+   Documents with the same ID are overwritten with those of the backup, and documents deleted after the rebuild come back. Default data that is not in the backup, such as an ``admin`` user you had deleted, remains after the copy. Adjust these if necessary. If the index has been changed since the backup was created, save it first, for example by copying it into an index with another name, or use the second request below, which adds only the missing documents.
+
    .. code-block:: bash
 
        curl -X POST "http://localhost:9200/_reindex?wait_for_completion=true&refresh=true" \
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   Documents with the same ID are overwritten with those of the backup, and documents deleted after the rebuild come back. Default data that is not in the backup, such as an ``admin`` user you had deleted, remains after the copy. Adjust these if necessary.
+   To add only the documents that are missing, use the following request instead. Documents that are already in the index, including a default ``admin`` user, then stay as they are. Deleted documents still come back.
+
+   .. code-block:: bash
+
+       curl -X POST "http://localhost:9200/_reindex?wait_for_completion=true&refresh=true" \
+         -H "Content-Type: application/json" \
+         -d '{"conflicts":"proceed","source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user","op_type":"create"}}'
 
 5. Check the document count, the login, and your settings, then delete the backup.
 
@@ -126,7 +141,7 @@ You may not be able to log in to the admin console when the user information cou
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
 
-   If the rebuild was interrupted, run it again after these steps. A user index can be left rejecting writes, so that saving a user, role or group fails, and a recreated index can be left without its aliases; rebuilding again fixes both.
+   If the rebuild was interrupted, run it again once every listed backup has been dealt with, selecting the same target indices (rebuilding only ``fess_config``, for example, does not unblock a ``fess_user`` index). A user index can be left rejecting writes, so that saving a user, role or group fails. A recreated index can be left without its aliases, and until the rebuild is run again, a download on the :doc:`backup-guide` page can leave that index out. Rebuilding fixes both. For up to ``coordinator.heartbeat.ttl`` (3 minutes by default) after |Fess| stopped, the request can be refused because the rebuild still counts as running; try again later.
 
 Reload Document Index
 ---------------------

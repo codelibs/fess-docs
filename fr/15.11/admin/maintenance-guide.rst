@@ -83,7 +83,7 @@ La reconstruction copie l'index d'origine dans un index nommé ``<nom de l'index
     [Rebuild] Failed to recreate index: fess_user.user. Keeping backup: fess_user.user.backup.20261217182244555
     [Rebuild] Document count mismatch after rebuild: expected=10, actual=12 for fess_log.search_log. Keeping backup: fess_log.search_log.backup.20261217182244555
 
-Une reconstruction interrompue, par exemple parce que le processus est tué, peut laisser une sauvegarde sans écrire de message de ce type. Cette sauvegarde peut alors être la seule copie complète des documents. Suivez les mêmes étapes, en reprenant les noms d'index et de sauvegarde dans la liste de l'étape 1.
+Une reconstruction interrompue, par exemple parce que le processus est tué, peut laisser une sauvegarde sans écrire de message de ce type. Cette sauvegarde peut alors être la seule copie complète des documents. Suivez les mêmes étapes, en reprenant les noms d'index et de sauvegarde dans la liste de l'étape 1. Si l'étape 1 n'affiche aucune sauvegarde, il n'y a rien à recopier : relancez la reconstruction avec les mêmes index cibles.
 
 .. warning::
 
@@ -93,16 +93,23 @@ Une reconstruction interrompue, par exemple parce que le processus est tué, peu
 
 Si les informations des utilisateurs n'ont pas pu être restaurées, il se peut que vous ne puissiez pas vous connecter à l'écran d'administration. Les étapes suivantes accèdent donc directement à OpenSearch. Remplacez ``http://localhost:9200`` par votre point d'accès et, si une authentification est requise, ajoutez des options telles que ``-u`` de curl. Utilisez les noms d'index et de sauvegarde indiqués dans le journal.
 
+Les copies de la reconstruction s'exécutent dans OpenSearch et peuvent continuer après l'arrêt de Fess. Avant l'étape 1, attendez qu'aucune copie ne soit en cours, c'est-à-dire que ``nodes`` soit vide dans la réponse à la requête suivante. Des nombres de documents comparés avant cela peuvent induire en erreur, et un index supprimé alors qu'une copie y écrit encore peut être recréé avec des mappings générés automatiquement.
+
+.. code-block:: bash
+
+    curl "http://localhost:9200/_tasks?actions=*reindex&pretty"
+
 1. Vérifiez le nombre de documents et la date de création des index.
 
    .. code-block:: bash
 
        curl "http://localhost:9200/_cat/indices/fess_config.*,fess_user.*,fess_log.*?v&h=index,docs.count,creation.date.string&s=index"
 
-2. Dans la liste, comparez la date de création et le nombre de documents de l'index avec ceux de sa sauvegarde. Dans les deux cas suivants, l'index contient déjà les documents. Ignorez les étapes 3 et 4 et passez à l'étape 5.
+2. Dans la liste, comparez la date de création et le nombre de documents de l'index avec ceux de sa sauvegarde. Dans chacun des cas suivants, l'index contient déjà les documents. Ignorez les étapes 3 et 4 et passez à l'étape 5.
 
-   - Le journal indique ``Failed to recreate index`` (ou la reconstruction a été interrompue) et l'index a été créé avant la sauvegarde. Il s'agit de l'index d'origine, qui n'a pas été supprimé.
+   - Le journal indique ``Failed to recreate index``, ou ne contient aucun message ``Keeping backup:`` pour cette sauvegarde (comme après une reconstruction interrompue), et l'index a été créé avant la sauvegarde. Il s'agit de l'index d'origine, qui n'a pas été supprimé.
    - Le journal indique ``Document count mismatch`` et l'index apparaît dans la liste. Les documents sont restaurés.
+   - Le journal ne contient aucun message ``Keeping backup:`` pour cette sauvegarde, l'index a été créé après elle et il contient vos propres données, comme vos paramètres et vos utilisateurs, et pas seulement les données par défaut. Il est restauré. Ne vous fiez pas au seul nombre de documents : les données par défaut peuvent en compter autant (pour ``fess_user.user``, il s'agit du seul utilisateur ``admin``).
 
    Si aucun de ces cas ne s'applique, passez à l'étape 3.
 
@@ -118,13 +125,21 @@ Si les informations des utilisateurs n'ont pas pu être restaurées, il se peut 
 
 4. Recopiez les documents depuis la sauvegarde, et vérifiez que ``failures`` est vide dans la réponse.
 
+   Les documents ayant le même ID sont remplacés par ceux de la sauvegarde, et les documents supprimés après la reconstruction réapparaissent. Les données par défaut absentes de la sauvegarde, par exemple un utilisateur ``admin`` que vous aviez supprimé, restent après la copie. Ajustez-les si nécessaire. Si l'index a été modifié depuis la création de la sauvegarde, enregistrez-le d'abord, par exemple en le copiant dans un index portant un autre nom, ou utilisez la seconde requête ci-dessous, qui n'ajoute que les documents manquants.
+
    .. code-block:: bash
 
        curl -X POST "http://localhost:9200/_reindex?wait_for_completion=true&refresh=true" \
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   Les documents ayant le même ID sont remplacés par ceux de la sauvegarde, et les documents supprimés après la reconstruction réapparaissent. Les données par défaut absentes de la sauvegarde, par exemple un utilisateur ``admin`` que vous aviez supprimé, restent après la copie. Ajustez-les si nécessaire.
+   Pour n'ajouter que les documents manquants, utilisez plutôt la requête suivante. Les documents déjà présents dans l'index, y compris un utilisateur ``admin`` par défaut, restent tels quels. Les documents supprimés réapparaissent dans ce cas aussi.
+
+   .. code-block:: bash
+
+       curl -X POST "http://localhost:9200/_reindex?wait_for_completion=true&refresh=true" \
+         -H "Content-Type: application/json" \
+         -d '{"conflicts":"proceed","source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user","op_type":"create"}}'
 
 5. Vérifiez le nombre de documents, la connexion et vos paramètres, puis supprimez la sauvegarde.
 
@@ -132,7 +147,7 @@ Si les informations des utilisateurs n'ont pas pu être restaurées, il se peut 
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
 
-   Si la reconstruction a été interrompue, relancez-la ensuite. Un index d'utilisateurs peut continuer à refuser les écritures, de sorte que l'enregistrement d'un utilisateur, d'un rôle ou d'un groupe échoue, et un index recréé peut être dépourvu de ses alias ; la reconstruction corrige les deux.
+   Si la reconstruction a été interrompue, relancez-la après avoir traité toutes les sauvegardes de la liste, avec les mêmes index cibles (reconstruire seulement ``fess_config``, par exemple, ne débloque pas un index ``fess_user``). Un index d'utilisateurs peut continuer à refuser les écritures, de sorte que l'enregistrement d'un utilisateur, d'un rôle ou d'un groupe échoue. Un index recréé peut être dépourvu de ses alias, et tant que la reconstruction n'a pas été relancée, un téléchargement depuis la page :doc:`backup-guide` peut omettre cet index. La reconstruction corrige les deux. Jusqu'à ``coordinator.heartbeat.ttl`` (3 minutes par défaut) après l'arrêt de Fess, la demande peut être refusée parce que la reconstruction compte encore comme en cours ; réessayez alors plus tard.
 
 Recharger l'index des documents
 -------------------------------

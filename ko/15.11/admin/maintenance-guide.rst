@@ -86,7 +86,7 @@ OpenSearch의 최대 복제본 수(index.auto_expand_replicas)를 지정할 수 
     [Rebuild] Failed to recreate index: fess_user.user. Keeping backup: fess_user.user.backup.20261217182244555
     [Rebuild] Document count mismatch after rebuild: expected=10, actual=12 for fess_log.search_log. Keeping backup: fess_log.search_log.backup.20261217182244555
 
-프로세스가 강제 종료되는 등으로 재구축이 중단되면, 이러한 메시지 없이 백업이 남을 수 있습니다. 이때는 백업이 문서가 모두 들어 있는 유일한 사본일 수 있습니다. 인덱스 이름과 백업 이름을 1단계의 목록에서 확인하고 같은 절차를 수행하십시오.
+프로세스가 강제 종료되는 등으로 재구축이 중단되면, 이러한 메시지 없이 백업이 남을 수 있습니다. 이때는 백업이 문서가 모두 들어 있는 유일한 사본일 수 있습니다. 인덱스 이름과 백업 이름을 1단계의 목록에서 확인하고 같은 절차를 수행하십시오. 1단계의 목록에 백업이 하나도 없으면 되돌려 쓸 것이 없습니다. 같은 대상 인덱스를 선택하여 재구축을 다시 실행하십시오.
 
 .. warning::
 
@@ -96,6 +96,12 @@ OpenSearch의 최대 복제본 수(index.auto_expand_replicas)를 지정할 수 
 
 사용자 정보를 되돌리지 못한 경우에는 관리 화면에 로그인하지 못할 수 있으므로, 다음 절차는 OpenSearch에 직접 접속하여 수행합니다. ``http://localhost:9200`` 은 실제 접속 주소로 바꾸고, 인증이 필요한 경우에는 curl의 ``-u`` 옵션 등을 지정하십시오. 인덱스 이름과 백업 이름은 로그에 출력된 이름을 사용합니다.
 
+재구축의 복사는 OpenSearch에서 실행되므로 Fess가 중지된 뒤에도 계속될 수 있습니다. 1단계를 수행하기 전에 실행 중인 복사가 없을 때까지, 즉 다음 요청의 응답에서 ``nodes`` 가 비어 있을 때까지 기다리십시오. 그 전에 비교한 문서 수는 판단을 그르칠 수 있으며, 복사가 아직 쓰고 있는 인덱스를 삭제하면 매핑이 자동 생성된 상태로 다시 만들어질 수 있습니다.
+
+.. code-block:: bash
+
+    curl "http://localhost:9200/_tasks?actions=*reindex&pretty"
+
 1. 인덱스의 문서 수와 생성 일시를 확인합니다.
 
    .. code-block:: bash
@@ -104,10 +110,11 @@ OpenSearch의 최대 복제본 수(index.auto_expand_replicas)를 지정할 수 
 
 2. 목록에서 인덱스와 그 백업의 생성 일시와 문서 수를 비교합니다. 다음 중 하나에 해당하면 인덱스에 문서가 모두 있습니다. 3단계와 4단계는 수행하지 말고 5단계로 진행합니다.
 
-   - 로그가 ``Failed to recreate index`` 이거나 재구축이 중단되었고, 인덱스의 생성 일시가 백업보다 이전입니다. 원래 인덱스가 삭제되지 않고 남아 있는 것입니다.
+   - 로그가 ``Failed to recreate index`` 이거나 이 백업에 대한 ``Keeping backup:`` 메시지가 로그에 없고(재구축이 중단된 경우 등), 인덱스의 생성 일시가 백업보다 이전입니다. 원래 인덱스가 삭제되지 않고 남아 있는 것입니다.
    - 로그가 ``Document count mismatch`` 이고 인덱스가 목록에 있습니다. 되돌리기는 완료된 상태입니다.
+   - 이 백업에 대한 ``Keeping backup:`` 메시지가 로그에 없고, 인덱스의 생성 일시가 백업보다 이후이며, 기본 데이터만이 아니라 설정이나 사용자 등 직접 만든 데이터가 들어 있습니다. 되돌리기는 완료된 상태입니다. 문서 수만으로 판단하지 마십시오. 기본 데이터도 문서 수가 같을 수 있습니다(``fess_user.user`` 의 기본 데이터는 ``admin`` 사용자뿐입니다).
 
-   어느 쪽에도 해당하지 않으면 3단계로 진행합니다.
+   어느 것에도 해당하지 않으면 3단계로 진행합니다.
 
 3. 인덱스가 목록에 없으면 Fess를 다시 시작합니다. 시작할 때 올바른 매핑과 기본 데이터를 가진 인덱스가 만들어집니다. 인덱스가 있으면 매핑을 확인합니다.
 
@@ -121,13 +128,21 @@ OpenSearch의 최대 복제본 수(index.auto_expand_replicas)를 지정할 수 
 
 4. 백업에서 문서를 되돌려 쓰고, 응답의 ``failures`` 가 비어 있는지 확인합니다.
 
+   ID가 같은 문서는 백업의 내용으로 덮어쓰며, 재구축 이후에 삭제한 문서는 다시 생깁니다. 기본 데이터 중 백업에 없는 것(삭제했던 ``admin`` 사용자 등)은 되돌려 쓴 후에도 남습니다. 필요에 따라 다시 설정하십시오. 백업을 만든 이후에 인덱스를 변경했다면 먼저 다른 이름의 인덱스에 복사하는 등의 방법으로 보관하거나, 누락된 문서만 추가하는 아래의 두 번째 요청을 사용하십시오.
+
    .. code-block:: bash
 
        curl -X POST "http://localhost:9200/_reindex?wait_for_completion=true&refresh=true" \
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   ID가 같은 문서는 백업의 내용으로 덮어쓰며, 재구축 이후에 삭제한 문서는 다시 생깁니다. 기본 데이터 중 백업에 없는 것(삭제했던 ``admin`` 사용자 등)은 되돌려 쓴 후에도 남습니다. 필요에 따라 다시 설정하십시오.
+   누락된 문서만 추가하려면 대신 다음 요청을 사용합니다. 인덱스에 이미 있는 문서(기본 데이터의 ``admin`` 사용자 포함)는 그대로 유지됩니다. 삭제한 문서는 이 경우에도 다시 생깁니다.
+
+   .. code-block:: bash
+
+       curl -X POST "http://localhost:9200/_reindex?wait_for_completion=true&refresh=true" \
+         -H "Content-Type: application/json" \
+         -d '{"conflicts":"proceed","source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user","op_type":"create"}}'
 
 5. 문서 수를 확인하고 로그인과 설정 내용에 문제가 없으면 백업을 삭제합니다.
 
@@ -135,7 +150,7 @@ OpenSearch의 최대 복제본 수(index.auto_expand_replicas)를 지정할 수 
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
 
-   재구축이 중단되었던 경우에는 여기까지 마친 후 재구축을 다시 실행하십시오. 사용자 인덱스가 쓰기를 거부하는 상태로 남아 사용자, 역할, 그룹 저장이 실패하거나, 다시 만든 인덱스에 별칭이 없을 수 있는데, 재구축을 실행하면 해결됩니다.
+   재구축이 중단되었던 경우에는 목록의 모든 백업을 처리한 후, 같은 대상 인덱스를 선택하여 재구축을 다시 실행하십시오(예를 들어 ``fess_config`` 만 재구축해서는 ``fess_user`` 인덱스의 쓰기 차단이 해제되지 않습니다). 사용자 인덱스가 쓰기를 거부하는 상태로 남아 사용자, 역할, 그룹 저장이 실패할 수 있습니다. 다시 만든 인덱스에 별칭이 없을 수 있으며, 재구축을 다시 실행할 때까지 :doc:`backup-guide` 페이지의 다운로드에서 해당 인덱스가 빠질 수 있습니다. 재구축을 실행하면 둘 다 해결됩니다. Fess가 중지된 후 최대 ``coordinator.heartbeat.ttl`` (기본값 3분) 동안은 재구축이 실행 중으로 간주되어 요청이 거부될 수 있습니다. 이 경우 잠시 후 다시 시도하십시오.
 
 문서 인덱스 다시 로드
 ---------------------

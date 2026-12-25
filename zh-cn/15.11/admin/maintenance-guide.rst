@@ -86,7 +86,7 @@
     [Rebuild] Failed to recreate index: fess_user.user. Keeping backup: fess_user.user.backup.20261217182244555
     [Rebuild] Document count mismatch after rebuild: expected=10, actual=12 for fess_log.search_log. Keeping backup: fess_log.search_log.backup.20261217182244555
 
-如果重建被中断（例如进程被强制终止），备份可能在没有输出此类消息的情况下残留。此时备份可能是唯一完整的文档副本。请从步骤 1 的列表中确认索引名和备份名，并执行同样的步骤。
+如果重建被中断（例如进程被强制终止），备份可能在没有输出此类消息的情况下残留。此时备份可能是唯一完整的文档副本。请从步骤 1 的列表中确认索引名和备份名，并执行同样的步骤。如果步骤 1 的列表中没有任何备份，就没有需要写回的内容：请选择相同的目标索引再次执行重建。
 
 .. warning::
 
@@ -96,6 +96,12 @@
 
 如果用户信息未能写回，可能无法登录管理页面，因此以下步骤直接访问 OpenSearch 进行操作。请将 ``http://localhost:9200`` 替换为实际的连接地址；如果需要认证，请指定 curl 的 ``-u`` 等选项。索引名和备份名请使用日志中输出的名称。
 
+重建时的复制在 OpenSearch 中执行，Fess 停止后仍可能继续。请在步骤 1 之前等待所有复制结束，即等到下面请求的响应中 ``nodes`` 为空。在此之前比较文档数可能导致误判；如果删除仍在被写入的索引，该索引可能会以自动生成的映射重新创建。
+
+.. code-block:: bash
+
+    curl "http://localhost:9200/_tasks?actions=*reindex&pretty"
+
 1. 确认各索引的文档数和创建时间。
 
    .. code-block:: bash
@@ -104,10 +110,11 @@
 
 2. 在列表中比较索引与其备份的创建时间和文档数。符合以下任一情况时，索引中已经有全部文档。请不要执行步骤 3 和 4，直接进入步骤 5。
 
-   - 日志为 ``Failed to recreate index`` （或重建被中断），并且索引的创建时间早于备份。这是没有被删除的原索引。
+   - 日志为 ``Failed to recreate index`` ，或者日志中没有该备份的 ``Keeping backup:`` 消息（例如重建被中断时），并且索引的创建时间早于备份。这是没有被删除的原索引。
    - 日志为 ``Document count mismatch`` ，并且列表中有该索引。写回已经完成。
+   - 日志中没有该备份的 ``Keeping backup:`` 消息，索引的创建时间晚于备份，并且其中有您自己的数据（例如设置和用户），而不只是默认数据。写回已经完成。请不要只根据文档数判断：默认数据的文档数也可能相同（``fess_user.user`` 的默认数据只有 ``admin`` 用户）。
 
-   如果两种情况都不符合，请进入步骤 3。
+   如果都不符合，请进入步骤 3。
 
 3. 如果列表中没有该索引，请重新启动 Fess。启动时会以正确的映射和默认数据创建索引。如果索引存在，请检查其映射。
 
@@ -121,13 +128,21 @@
 
 4. 从备份写回文档，并确认响应中的 ``failures`` 为空。
 
+   ID 相同的文档会被备份的内容覆盖，重建之后删除的文档会恢复出来。备份中没有的默认数据（例如您已删除的 ``admin`` 用户）在写回后仍会保留。请根据需要重新调整。如果在创建备份之后修改过该索引，请先将其保存（例如复制到另一个名称的索引），或者使用下面的第二个请求，它只添加缺失的文档。
+
    .. code-block:: bash
 
        curl -X POST "http://localhost:9200/_reindex?wait_for_completion=true&refresh=true" \
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   ID 相同的文档会被备份的内容覆盖，重建之后删除的文档会恢复出来。备份中没有的默认数据（例如您已删除的 ``admin`` 用户）在写回后仍会保留。请根据需要重新调整。
+   如果只想添加缺失的文档，请改用下面的请求。索引中已有的文档（包括默认数据的 ``admin`` 用户）保持不变。在这种情况下，已删除的文档仍会恢复出来。
+
+   .. code-block:: bash
+
+       curl -X POST "http://localhost:9200/_reindex?wait_for_completion=true&refresh=true" \
+         -H "Content-Type: application/json" \
+         -d '{"conflicts":"proceed","source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user","op_type":"create"}}'
 
 5. 确认文档数、登录和设置内容没有问题后，删除备份。
 
@@ -135,7 +150,7 @@
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
 
-   如果重建曾被中断，请在完成以上步骤后再次执行重建。用户索引可能仍处于拒绝写入的状态，导致用户、角色或组保存失败；重新创建的索引也可能缺少别名。再次重建即可解决这些问题。
+   如果重建曾被中断，请在处理完列表中的所有备份之后，选择相同的目标索引再次执行重建（例如只重建 ``fess_config`` 并不能解除 ``fess_user`` 索引的写入限制）。用户索引可能仍处于拒绝写入的状态，导致用户、角色或组保存失败。重新创建的索引可能缺少别名，在再次执行重建之前，:doc:`backup-guide`\ 页面的下载内容可能不包含该索引。再次重建即可解决这两个问题。在 Fess 停止后的最长 ``coordinator.heartbeat.ttl``\ （默认3分钟）内，重建可能仍被视为执行中而遭到拒绝，请稍后再试。
 
 重新加载文档索引
 --------------------------
