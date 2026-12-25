@@ -22,6 +22,10 @@ Reindexación
 Puede recrear un nuevo índice a partir del índice fess existente.
 Se ejecuta cuando desea cambiar el mapeo del índice, etc.
 
+.. note::
+
+   Mientras se ejecuta una reindexación, los trabajos que escriben documentos fallan: los trabajos de rastreo (como ``Default Crawler``), ``Content Chunk Vector Indexer``, ``Tag Updater``, ``Label Updater`` y, si hay un impulso de puntuación (score booster) configurado, ``Score Updater``. Vuelva a ejecutarlos después de la reindexación o espere a su siguiente ejecución programada.
+
 
 Parámetros de configuración
 ----------------------------

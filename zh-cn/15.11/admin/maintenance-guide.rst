@@ -22,6 +22,10 @@
 可以从现有的 fess 索引重新创建新索引。
 在需要更改索引映射等情况下执行。
 
+.. note::
+
+   重新索引执行期间，写入文档的作业会失败：爬取作业（``Default Crawler`` 等）、``Content Chunk Vector Indexer``、``Tag Updater``、``Label Updater``，以及配置了评分提升器时的 ``Score Updater``。请在重新索引结束后重新执行，或等待下一次计划执行。
+
 
 配置项
 ------

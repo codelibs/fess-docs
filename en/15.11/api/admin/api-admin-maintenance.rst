@@ -108,8 +108,8 @@ Response
    Note the following when you read ``running``.
 
    - ``false`` does not mean success. It is also ``false`` after a failed operation. Failures are written to the server log.
-   - A reindex with ``replace_aliases`` set to ``false`` clears the running state as soon as the copy has been submitted to the search engine, so it shows ``false`` while documents are still being copied.
-   - The running state expires after ``coordinator.operation.ttl`` (7200000 milliseconds, or 2 hours, by default) and is not extended. An operation that takes longer shows ``false`` while still running, and the same operation is accepted again.
+   - The running state of a reindex is renewed until the copy ends, also when ``replace_aliases`` is ``false``. If the instance running it stops, the state expires within ``coordinator.heartbeat.ttl`` (180000 milliseconds, or 3 minutes, by default). However, if the state of the copy task cannot be read (for example, when the search engine user lacks the ``cluster:monitor/task/get`` permission), the running state is cleared and shows ``false`` while documents are still being copied.
+   - For the other operations, the running state expires after ``coordinator.operation.ttl`` (7200000 milliseconds, or 2 hours, by default) and is not extended. An operation that takes longer shows ``false`` while still running, and the same operation is accepted again.
    - It is also ``false`` when the state cannot be read from the search engine.
 
 Start Reindexing
@@ -256,7 +256,7 @@ Set at least one of ``rebuild_config_index``, ``rebuild_user_index`` and ``rebui
 
    Back up your configuration before you run this.
 
-   ``rebuild_config_index`` also deletes and recreates the indices that hold the access tokens and the running state (``fess_config.access_token`` and ``fess_config.coordinator``). While that happens, API authentication may fail and ``running`` may show ``false``. In a test with little data, requests sent about once a second did not fail.
+   ``rebuild_config_index`` also deletes and recreates the index that holds the access tokens (``fess_config.access_token``). While that happens, API authentication may fail. In a test with little data, requests sent about once a second did not fail. The index that holds the running state (``fess_config.coordinator``) is not recreated.
 
 Download Diagnostic Information
 ===============================

@@ -24,6 +24,10 @@ Re-indexing
 
 Create new fess.YYMMDD index and copy documents from old fess index.
 
+.. note::
+
+   While a reindex is running, jobs that write documents fail: the crawl jobs (such as ``Default Crawler``), ``Content Chunk Vector Indexer``, ``Tag Updater``, ``Label Updater``, and ``Score Updater`` when a score booster is configured. Run them again after the reindex, or wait for their next schedule.
+
 Replace Aliases
 :::::::::::::::
 

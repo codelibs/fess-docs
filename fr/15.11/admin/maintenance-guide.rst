@@ -22,6 +22,10 @@ Réindexation
 Vous pouvez recréer un nouvel index à partir de l'index fess existant.
 Exécutez cela lorsque vous souhaitez modifier le mapping de l'index, par exemple.
 
+.. note::
+
+   Pendant une réindexation, les tâches qui écrivent des documents échouent : les tâches de crawl (comme ``Default Crawler``), ``Content Chunk Vector Indexer``, ``Tag Updater``, ``Label Updater``, ainsi que ``Score Updater`` lorsqu'un booster de score est configuré. Relancez-les après la réindexation ou attendez leur prochaine exécution planifiée.
+
 
 Paramètres de configuration
 ---------------------------

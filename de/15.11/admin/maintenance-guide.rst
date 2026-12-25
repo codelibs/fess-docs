@@ -22,6 +22,10 @@ Neuindizierung
 Sie können einen neuen Index aus dem vorhandenen Fess-Index neu erstellen.
 Führen Sie dies aus, wenn Sie das Index-Mapping ändern möchten.
 
+.. note::
+
+   Während eine Neuindizierung läuft, schlagen Jobs fehl, die Dokumente schreiben: die Crawl-Jobs (etwa ``Default Crawler``), ``Content Chunk Vector Indexer``, ``Tag Updater``, ``Label Updater`` sowie ``Score Updater``, wenn ein Score-Booster konfiguriert ist. Führen Sie sie nach der Neuindizierung erneut aus, oder warten Sie auf den nächsten Zeitplan.
+
 
 Konfigurationsparameter
 -----------------------

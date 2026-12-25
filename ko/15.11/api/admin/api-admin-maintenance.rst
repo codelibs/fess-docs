@@ -108,8 +108,8 @@ Maintenance API는 관리 화면의 :doc:`../../admin/maintenance-guide` 페이�
    ``running`` 을 확인할 때는 다음 사항에 주의하십시오.
 
    - ``false`` 는 성공을 의미하지 않습니다. 작업이 실패한 경우에도 ``false`` 가 됩니다. 실패는 서버 로그에 기록됩니다.
-   - ``replace_aliases`` 를 ``false`` 로 지정한 재색인은 검색 엔진에 복사를 요청한 직후 실행 중 상태를 해제합니다. 따라서 복사 중에도 ``false`` 가 됩니다.
-   - 실행 중 상태는 ``coordinator.operation.ttl`` (기본값 7200000밀리초, 즉 2시간)이 지나면 만료되며 연장되지 않습니다. 더 오래 걸리는 작업은 실행 중이어도 ``false`` 가 되고, 같은 작업이 다시 접수됩니다.
+   - 재색인의 실행 중 상태는 ``replace_aliases`` 가 ``false`` 인 경우에도 복사가 끝날 때까지 연장됩니다. 실행하던 인스턴스가 중지되면 최대 ``coordinator.heartbeat.ttl`` (기본값 180000밀리초, 즉 3분) 후에 만료됩니다. 다만 복사 태스크의 상태를 읽을 수 없는 경우(검색 엔진 사용자에게 ``cluster:monitor/task/get`` 권한이 없는 경우 등)에는 복사 중이어도 실행 중 상태가 해제되어 ``false`` 가 됩니다.
+   - 그 밖의 작업의 실행 중 상태는 ``coordinator.operation.ttl`` (기본값 7200000밀리초, 즉 2시간)이 지나면 만료되며 연장되지 않습니다. 더 오래 걸리는 작업은 실행 중이어도 ``false`` 가 되고, 같은 작업이 다시 접수됩니다.
    - 검색 엔진에서 상태를 읽을 수 없는 경우에도 ``false`` 가 됩니다.
 
 재색인 시작
@@ -256,7 +256,7 @@ Maintenance API는 관리 화면의 :doc:`../../admin/maintenance-guide` 페이�
 
    실행하기 전에 설정을 백업하십시오.
 
-   ``rebuild_config_index`` 는 액세스 토큰과 실행 상태를 보관하는 인덱스(``fess_config.access_token``, ``fess_config.coordinator``)도 삭제한 후 다시 생성합니다. 그동안에는 API 인증이 실패하거나 ``running`` 이 ``false`` 로 표시될 수 있습니다. 데이터가 적은 환경의 시험에서는 약 1초 간격으로 보낸 요청이 실패하지 않았습니다.
+   ``rebuild_config_index`` 는 액세스 토큰을 보관하는 인덱스(``fess_config.access_token``)도 삭제한 후 다시 생성합니다. 그동안에는 API 인증이 실패할 수 있습니다. 데이터가 적은 환경의 시험에서는 약 1초 간격으로 보낸 요청이 실패하지 않았습니다. 실행 상태를 보관하는 인덱스(``fess_config.coordinator``)는 다시 생성하지 않습니다.
 
 진단 정보 다운로드
 ==================
