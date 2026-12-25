@@ -359,34 +359,58 @@ qu'avec les URL.
    * - ``role.user_pointer``, ``role.group_pointer``
      - JSON Pointer désignant, dans chaque enregistrement (sous ``root_path``), un nom ou un tableau de noms.
    * - ``default_permissions``
-     - Autorisations telles que ``{role}admin`` (séparées par des virgules). Elles sont ajoutées à tous les documents. Utilisé uniquement lorsque l'un des paramètres ci-dessus est spécifié.
+     - Autorisations telles que ``{role}admin`` (séparées par des virgules). Elles sont ajoutées à ``json.roles``. Utilisé uniquement lorsque l'un des paramètres ci-dessus est spécifié.
+
+Le plugin n'attribue pas lui-même les autorisations. Il les propose au script sous le nom
+``json.roles``, et elles sont appliquées lorsque le script contient la ligne suivante.
+
+::
+
+    role=json.roles
+
+``json.roles`` contient les éléments suivants :
+
+- les noms d'utilisateurs et de groupes de l'enregistrement désignés par les Pointer
+- ``default_permissions``
+- le champ **Autorisations** de la configuration de magasin de données
 
 .. warning::
 
-   Si vous spécifiez l'un ou l'autre Pointer, le champ **Autorisations** de la configuration
-   de magasin de données n'est pas appliqué. Les autorisations d'un document sont les noms
-   de l'enregistrement et ``default_permissions`` (si le script spécifie ``role``, elles sont
-   remplacées par cette valeur).
+   Supprimez ``{role}guest`` du champ **Autorisations**. Une nouvelle configuration de
+   magasin de données le contient par défaut, et il est ajouté à ``json.roles`` comme les
+   autres valeurs du champ : tant que vous ne le supprimez pas, tout le monde peut
+   rechercher tous les documents.
+
+Si aucune valeur du script ne fait référence à ``json.roles``, un document n'a que le champ
+**Autorisations**, et les Pointer et ``default_permissions`` sont sans effet.
 
 Les noms doivent correspondre à ceux par lesquels |Fess| identifie les utilisateurs et les
 groupes. Les objets et les noms contenant une barre oblique inverse sont ignorés avec un
-avertissement. Un enregistrement sans nom ne reçoit que ``default_permissions`` et, si
-celui-ci est également vide, le document n'apparaît pas dans les résultats de recherche. Si
-vous spécifiez ``{role}guest`` dans ``default_permissions``, tous les documents deviennent
-publics.
+avertissement. Un enregistrement sans nom ne reçoit que ``default_permissions`` et le champ
+**Autorisations** et, si les deux sont vides, le document n'apparaît pas dans les résultats
+de recherche. Si vous spécifiez ``{role}guest`` dans ``default_permissions``, tous les
+documents deviennent publics.
 
 .. warning::
 
    Même si les autorisations changent, la version précédente d'un document n'est pas
-   supprimée immédiatement. Comme les autorisations font partie de l'ID du document, un
-   enregistrement modifié est enregistré comme un nouveau document, et l'ancien document
-   reste consultable par la recherche avec les anciennes autorisations jusqu'à son
-   expiration (la période de nettoyage, 3 jours par défaut). Il en va de même pour les
-   documents enregistrés avant la première spécification d'un Pointer (ils possèdent
-   généralement ``{role}guest``). Pour les supprimer à chaque exploration, spécifiez
-   ``keep_expires_docs=false`` dans la configuration de magasin de données. Dans ce cas,
-   toutefois, même une exploration qui n'a lu qu'une partie des données et s'est terminée
-   normalement supprime immédiatement les documents restants.
+   forcément supprimée immédiatement. Comme les autorisations font partie de l'ID du
+   document, un enregistrement modifié est enregistré comme un nouveau document, et
+   l'ancien document reste consultable par la recherche avec les anciennes autorisations
+   jusqu'à son expiration (la période de nettoyage, 3 jours par défaut). Il en va de même
+   pour les documents enregistrés avant la première utilisation de ``json.roles`` (ils
+   possèdent généralement ``{role}guest``).
+
+   Si le script utilise ``json.roles`` et que la configuration de magasin de données ne lit
+   que des ``urls``, ``keep_expires_docs=false`` est défini, sauf si la configuration le
+   spécifie. Une exploration qui se termine normalement supprime alors les documents
+   qu'elle n'a pas enregistrés de nouveau, y compris ceux des enregistrements qui ont
+   échoué dans le script.
+
+   Avec ``files`` ou ``directories``, il n'est pas défini, car un fichier absent ou
+   endommagé ne fait pas échouer l'exploration. Si vous spécifiez vous-même
+   ``keep_expires_docs=false``, les documents de tout ce qui n'a pas été lu sont également
+   supprimés.
 
 Configuration du script
 -----------------------

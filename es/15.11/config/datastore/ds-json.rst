@@ -356,34 +356,56 @@ de los documentos. Funciona tanto con archivos como con URL.
    * - ``role.user_pointer``, ``role.group_pointer``
      - JSON Pointer que apunta, dentro de cada registro (por debajo de ``root_path``), a un nombre o a un array de nombres.
    * - ``default_permissions``
-     - Permisos como ``{role}admin`` (separados por comas). Se añaden a todos los documentos. Solo se usa cuando se especifica alguno de los anteriores.
+     - Permisos como ``{role}admin`` (separados por comas). Se añaden a ``json.roles``. Solo se usa cuando se especifica alguno de los anteriores.
+
+El plugin no asigna los permisos por sí mismo. Los ofrece al script como
+``json.roles``, y se aplican cuando el script contiene la siguiente línea.
+
+::
+
+    role=json.roles
+
+``json.roles`` contiene lo siguiente:
+
+- los nombres de usuarios y grupos del registro a los que apuntan los Pointer
+- ``default_permissions``
+- el campo **Permisos** de la configuración del almacén de datos
 
 .. warning::
 
-   Si especifica cualquiera de los Pointer, no se aplica el campo **Permisos** de la
-   configuración del almacén de datos. Los permisos de un documento son los nombres del
-   registro y ``default_permissions`` (si el script especifica ``role``, se sustituyen
-   por ese valor).
+   Elimine ``{role}guest`` del campo **Permisos**. Una configuración de almacén de datos
+   nueva lo incluye de forma predeterminada, y se añade a ``json.roles`` como los demás
+   valores del campo, por lo que cualquiera puede buscar todos los documentos hasta que
+   lo elimine.
+
+Si ningún valor del script hace referencia a ``json.roles``, un documento solo tiene el
+campo **Permisos**, y los Pointer y ``default_permissions`` no tienen efecto.
 
 Los nombres deben coincidir con los nombres con los que |Fess| identifica a los
 usuarios y grupos. Los objetos y los nombres que contienen una barra invertida se
-omiten con una advertencia. A un registro sin nombres solo se le asigna
-``default_permissions``, y si este también está vacío, el documento no aparece en los
-resultados de búsqueda. Si especifica ``{role}guest`` en ``default_permissions``,
-todos los documentos pasan a ser públicos.
+omiten con una advertencia. A un registro sin nombres solo se le asignan
+``default_permissions`` y el campo **Permisos**, y si ambos están vacíos, el documento
+no aparece en los resultados de búsqueda. Si especifica ``{role}guest`` en
+``default_permissions``, todos los documentos pasan a ser públicos.
 
 .. warning::
 
-   Aunque cambien los permisos, la versión anterior de un documento no se elimina de
-   inmediato. Como los permisos forman parte del ID del documento, un registro
-   modificado se registra como un documento nuevo, y el documento antiguo se puede
-   seguir buscando con los permisos anteriores hasta que caduque (el período de
+   Aunque cambien los permisos, la versión anterior de un documento no siempre se
+   elimina de inmediato. Como los permisos forman parte del ID del documento, un
+   registro modificado se registra como un documento nuevo, y el documento antiguo se
+   puede seguir buscando con los permisos anteriores hasta que caduque (el período de
    limpieza, 3 días de forma predeterminada). Lo mismo ocurre con los documentos
-   registrados antes de especificar un Pointer por primera vez (normalmente tienen
-   ``{role}guest``). Para eliminarlos en cada rastreo, especifique
-   ``keep_expires_docs=false`` en la configuración del almacén de datos. En ese caso,
-   sin embargo, incluso un rastreo que solo haya leído parte de los datos y haya
-   finalizado normalmente elimina de inmediato los documentos restantes.
+   registrados antes de usar ``json.roles`` por primera vez (normalmente tienen
+   ``{role}guest``).
+
+   Si el script usa ``json.roles`` y la configuración del almacén de datos lee solo
+   ``urls``, se establece ``keep_expires_docs=false`` salvo que la configuración lo
+   especifique. Así, un rastreo que finaliza normalmente elimina los documentos que no
+   ha vuelto a registrar, incluidos los de los registros que fallaron en el script.
+
+   Con ``files`` o ``directories`` no se establece, porque un archivo ausente o dañado
+   no hace fallar el rastreo. Si especifica usted mismo ``keep_expires_docs=false``,
+   también se eliminan los documentos de todo lo que no se haya leído.
 
 Configuración de scripts
 ------------------------

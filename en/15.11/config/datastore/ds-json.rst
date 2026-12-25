@@ -372,34 +372,55 @@ permissions of the documents. This works with both files and URLs.
        (below ``root_path``).
    * - ``default_permissions``
      - Permissions such as ``{role}admin`` (separated by commas). They are
-       added to every document. Used only when one of the above is
+       added to ``json.roles``. Used only when one of the above is
        specified.
+
+The plugin does not set the permissions by itself. It offers them to the script
+as ``json.roles``, and they are applied when the script has the following line.
+
+::
+
+    role=json.roles
+
+``json.roles`` holds the following:
+
+- the user and group names that the Pointers refer to in the record
+- ``default_permissions``
+- the **Permissions** field of the data store config
 
 .. warning::
 
-   If you specify either Pointer, the **Permissions** field of the data store
-   config is not applied. The permissions of a document are the names in the
-   record and ``default_permissions`` (if the script specifies ``role``, that
-   value replaces them).
+   Remove ``{role}guest`` from the **Permissions** field. A new data store config
+   has it by default, and it is added to ``json.roles`` like the other values of
+   the field, so every document is searchable by everyone until you remove it.
+
+If no script value refers to ``json.roles``, a document has only the
+**Permissions** field, and the Pointers and ``default_permissions`` have no
+effect.
 
 The names must match the names by which |Fess| identifies users and groups.
 Objects and names containing a backslash are skipped with a warning. A record
-without names gets only ``default_permissions``, and if that is also empty,
-the document does not appear in search results. If you specify
-``{role}guest`` in ``default_permissions``, all documents become public.
+without names gets only ``default_permissions`` and the **Permissions** field,
+and if both are empty, the document does not appear in search results. If you
+specify ``{role}guest`` in ``default_permissions``, all documents become public.
 
 .. warning::
 
    Even if permissions change, the previous version of a document is not
-   deleted immediately. Because permissions are part of the document ID, a
-   changed record is registered as a new document, and the old document
+   necessarily deleted immediately. Because permissions are part of the document
+   ID, a changed record is registered as a new document, and the old document
    remains searchable with its previous permissions until it expires (the
-   cleanup period, 3 days by default). The same applies to documents
-   registered before you first specified a Pointer (these usually have
-   ``{role}guest``). To delete them on every crawl, specify
-   ``keep_expires_docs=false`` in the data store config. In that case,
-   however, even a crawl that reads only part of the data and completes
-   normally deletes the remaining documents immediately.
+   cleanup period, 3 days by default). The same applies to documents registered
+   before you first used ``json.roles`` (these usually have ``{role}guest``).
+
+   If the script uses ``json.roles`` and the data store config reads ``urls``
+   only, ``keep_expires_docs=false`` is set unless the config specifies it. A
+   crawl that completes normally then deletes the documents that it did not
+   register again, including those of records that failed in the script.
+
+   With ``files`` or ``directories``, it is not set, because a missing or broken
+   file does not fail the crawl. If you specify ``keep_expires_docs=false``
+   yourself, the documents of everything that was not read are deleted too.
 
 Script Settings
 ----------------

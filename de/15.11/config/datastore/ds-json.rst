@@ -365,34 +365,59 @@ URLs möglich.
    * - ``role.user_pointer``, ``role.group_pointer``
      - JSON Pointer auf einen Namen oder ein Array von Namen innerhalb jedes Datensatzes (unterhalb von ``root_path``).
    * - ``default_permissions``
-     - Berechtigungen wie ``{role}admin`` (kommagetrennt). Sie werden allen Dokumenten hinzugefügt. Wird nur verwendet, wenn einer der oben genannten Parameter angegeben ist.
+     - Berechtigungen wie ``{role}admin`` (kommagetrennt). Sie werden zu ``json.roles`` hinzugefügt. Wird nur verwendet, wenn einer der oben genannten Parameter angegeben ist.
+
+Das Plugin setzt die Berechtigungen nicht selbst. Es stellt sie dem Skript als
+``json.roles`` bereit, und angewendet werden sie, wenn das Skript die folgende Zeile
+enthält.
+
+::
+
+    role=json.roles
+
+``json.roles`` enthält Folgendes:
+
+- die Benutzer- und Gruppennamen, auf die die Pointer im Datensatz verweisen
+- ``default_permissions``
+- das Feld **Berechtigungen** der Datenspeicher-Konfiguration
 
 .. warning::
 
-   Wird einer der beiden Pointer angegeben, wird das Feld **Berechtigungen** der
-   Datenspeicher-Konfiguration nicht angewendet. Die Berechtigungen eines Dokuments
-   sind die Namen aus dem Datensatz und ``default_permissions`` (wird ``role`` im
-   Skript angegeben, werden sie durch diesen Wert ersetzt).
+   Entfernen Sie ``{role}guest`` aus dem Feld **Berechtigungen**. Eine neue
+   Datenspeicher-Konfiguration enthält diesen Wert standardmäßig, und er wird wie die
+   übrigen Werte des Feldes zu ``json.roles`` hinzugefügt. Solange Sie ihn nicht
+   entfernen, kann jeder alle Dokumente durchsuchen.
+
+Verweist kein Skriptwert auf ``json.roles``, hat ein Dokument nur die Werte des Feldes
+**Berechtigungen**, und die Pointer und ``default_permissions`` bleiben ohne Wirkung.
 
 Die Namen müssen mit den Namen übereinstimmen, anhand derer |Fess| Benutzer und
 Gruppen identifiziert. Objekte und Namen, die einen Backslash enthalten, werden mit
 einer Warnung übersprungen. Ein Datensatz ohne Namen erhält nur
-``default_permissions``; ist auch dieser Wert leer, erscheint das Dokument nicht in
-den Suchergebnissen. Geben Sie in ``default_permissions`` ``{role}guest`` an, werden
-alle Dokumente öffentlich.
+``default_permissions`` und die Werte des Feldes **Berechtigungen**; ist beides leer,
+erscheint das Dokument nicht in den Suchergebnissen. Geben Sie in
+``default_permissions`` ``{role}guest`` an, werden alle Dokumente öffentlich.
 
 .. warning::
 
    Auch wenn sich Berechtigungen ändern, wird die frühere Version eines Dokuments
-   nicht sofort gelöscht. Da die Berechtigungen Teil der Dokument-ID sind, wird ein
-   geänderter Datensatz als neues Dokument registriert, und das alte Dokument bleibt
-   mit den früheren Berechtigungen durchsuchbar, bis es abläuft (Bereinigungszeitraum,
-   standardmäßig 3 Tage). Dasselbe gilt für Dokumente, die vor der erstmaligen Angabe
-   eines Pointers registriert wurden (diese haben normalerweise ``{role}guest``). Um
-   sie bei jedem Crawling zu löschen, geben Sie ``keep_expires_docs=false`` in der
-   Datenspeicher-Konfiguration an. In diesem Fall werden jedoch die übrigen Dokumente
-   auch dann sofort gelöscht, wenn ein Crawling nur einen Teil der Daten eingelesen
-   hat und normal beendet wurde.
+   nicht unbedingt sofort gelöscht. Da die Berechtigungen Teil der Dokument-ID sind,
+   wird ein geänderter Datensatz als neues Dokument registriert, und das alte Dokument
+   bleibt mit den früheren Berechtigungen durchsuchbar, bis es abläuft
+   (Bereinigungszeitraum, standardmäßig 3 Tage). Dasselbe gilt für Dokumente, die vor
+   der erstmaligen Verwendung von ``json.roles`` registriert wurden (diese haben
+   normalerweise ``{role}guest``).
+
+   Verwendet das Skript ``json.roles`` und liest die Datenspeicher-Konfiguration nur
+   ``urls``, wird ``keep_expires_docs=false`` gesetzt, sofern die Konfiguration den
+   Parameter nicht angibt. Ein normal beendetes Crawling löscht dann die Dokumente, die
+   es nicht erneut registriert hat, auch die von Datensätzen, die im Skript
+   fehlgeschlagen sind.
+
+   Bei ``files`` oder ``directories`` wird der Parameter nicht gesetzt, weil eine
+   fehlende oder beschädigte Datei das Crawling nicht fehlschlagen lässt. Geben Sie
+   ``keep_expires_docs=false`` selbst an, werden auch die Dokumente von allem gelöscht,
+   was nicht gelesen wurde.
 
 Skript-Einstellungen
 ------------------------
