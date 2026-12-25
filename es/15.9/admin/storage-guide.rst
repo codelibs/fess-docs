@@ -65,19 +65,19 @@ Para abrir la página de lista de objetos que se muestra a continuación, haga c
 
 
 Nombre
-::::::
+~~~~~~
 
 Nombre del archivo del objeto
 
 
 Tamaño
-::::::
+~~~~~~
 
 Tamaño del objeto
 
 
 Última modificación
-:::::::::::::::::::
+~~~~~~~~~~~~~~~~~~~
 
 Última modificación del objeto
 
