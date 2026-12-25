@@ -86,11 +86,13 @@ OpenSearch의 최대 복제본 수(index.auto_expand_replicas)를 지정할 수 
     [Rebuild] Failed to recreate index: fess_user.user. Keeping backup: fess_user.user.backup.20261217182244555
     [Rebuild] Document count mismatch after rebuild: expected=10, actual=12 for fess_log.search_log. Keeping backup: fess_log.search_log.backup.20261217182244555
 
+프로세스가 강제 종료되는 등으로 재구축이 중단되면, 이러한 메시지 없이 백업이 남을 수 있습니다. 이때는 백업이 문서가 모두 들어 있는 유일한 사본일 수 있습니다. 인덱스 이름과 백업 이름을 1단계의 목록에서 확인하고 같은 절차를 수행하십시오.
+
 .. warning::
 
    복구가 끝날 때까지 재구축을 다시 실행하지 마십시오. 문서가 빠진 인덱스가 재구축의 원본이 되므로, 재구축이 성공해도 빠진 문서는 돌아오지 않습니다. 이미 다시 실행하여 같은 인덱스의 백업이 여러 개인 경우에는, 처음 실패했을 때의 백업과 로그 메시지를 사용합니다.
 
-   로그가 ``Failed to recreate index`` 이고 ``fess_user.user`` 가 목록에 없거나 백업보다 나중에 생성된 경우, 또는 3단계에서 ``fess_user.user`` 를 다시 만드는 경우에는 문서를 되돌려 쓸 때까지 외부 접속을 차단하십시오. Fess를 시작할 때, 또는 다시 시작하지 않아도 Fess가 실행하는 작업에 의해 기본 데이터와 함께 인덱스가 생성되어, ``admin`` 사용자가 초기 비밀번호로 로그인할 수 있게 될 수 있습니다.
+   로그가 ``Failed to recreate index`` 이거나 재구축이 중단되었고, ``fess_user.user`` 가 목록에 없거나 백업보다 나중에 생성된 경우, 또는 3단계에서 ``fess_user.user`` 를 다시 만드는 경우에는 문서를 되돌려 쓸 때까지 외부 접속을 차단하십시오. Fess를 시작할 때, 또는 다시 시작하지 않아도 Fess가 실행하는 작업에 의해 기본 데이터와 함께 인덱스가 생성되어, ``admin`` 사용자가 초기 비밀번호로 로그인할 수 있게 될 수 있습니다.
 
 사용자 정보를 되돌리지 못한 경우에는 관리 화면에 로그인하지 못할 수 있으므로, 다음 절차는 OpenSearch에 직접 접속하여 수행합니다. ``http://localhost:9200`` 은 실제 접속 주소로 바꾸고, 인증이 필요한 경우에는 curl의 ``-u`` 옵션 등을 지정하십시오. 인덱스 이름과 백업 이름은 로그에 출력된 이름을 사용합니다.
 
@@ -102,7 +104,7 @@ OpenSearch의 최대 복제본 수(index.auto_expand_replicas)를 지정할 수 
 
 2. 목록에서 인덱스와 그 백업의 생성 일시와 문서 수를 비교합니다. 다음 중 하나에 해당하면 인덱스에 문서가 모두 있습니다. 3단계와 4단계는 수행하지 말고 5단계로 진행합니다.
 
-   - 로그가 ``Failed to recreate index`` 이고 인덱스의 생성 일시가 백업보다 이전입니다. 원래 인덱스가 삭제되지 않고 남아 있는 것입니다.
+   - 로그가 ``Failed to recreate index`` 이거나 재구축이 중단되었고, 인덱스의 생성 일시가 백업보다 이전입니다. 원래 인덱스가 삭제되지 않고 남아 있는 것입니다.
    - 로그가 ``Document count mismatch`` 이고 인덱스가 목록에 있습니다. 되돌리기는 완료된 상태입니다.
 
    어느 쪽에도 해당하지 않으면 3단계로 진행합니다.
@@ -132,6 +134,8 @@ OpenSearch의 최대 복제본 수(index.auto_expand_replicas)를 지정할 수 
    .. code-block:: bash
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
+
+   재구축이 중단되었던 경우에는 여기까지 마친 후 재구축을 다시 실행하십시오. 사용자 인덱스가 쓰기를 거부하는 상태로 남아 사용자, 역할, 그룹 저장이 실패하거나, 다시 만든 인덱스에 별칭이 없을 수 있는데, 재구축을 실행하면 해결됩니다.
 
 문서 인덱스 다시 로드
 ---------------------

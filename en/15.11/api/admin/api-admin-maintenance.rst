@@ -109,7 +109,8 @@ Response
 
    - ``false`` does not mean success. It is also ``false`` after a failed operation. Failures are written to the server log.
    - The running state of a reindex is renewed until the copy ends, also when ``replace_aliases`` is ``false``. If the instance running it stops, the state expires within ``coordinator.heartbeat.ttl`` (180000 milliseconds, or 3 minutes, by default). However, if the state of the copy task cannot be read (for example, when the search engine user lacks the ``cluster:monitor/task/get`` permission), the running state is cleared and shows ``false`` while documents are still being copied.
-   - For the other operations, the running state expires after ``coordinator.operation.ttl`` (7200000 milliseconds, or 2 hours, by default) and is not extended. An operation that takes longer shows ``false`` while still running, and the same operation is accepted again.
+   - The running state of a configuration index rebuild (``reindex_config``) is renewed until the rebuild ends. If the instance running it stops, the state expires within ``coordinator.heartbeat.ttl``. If a rebuild hangs, the state stays until you restart that instance; before you rebuild again, check for a leftover backup index as described in :doc:`../../admin/maintenance-guide`.
+   - For ``reload_doc_index`` and ``clear_crawler_index``, the running state expires after ``coordinator.operation.ttl`` (7200000 milliseconds, or 2 hours, by default) and is not extended. An operation that takes longer shows ``false`` while still running, and the same operation is accepted again.
    - It is also ``false`` when the state cannot be read from the search engine.
 
 Start Reindexing

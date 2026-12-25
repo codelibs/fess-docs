@@ -86,11 +86,13 @@
     [Rebuild] Failed to recreate index: fess_user.user. Keeping backup: fess_user.user.backup.20261217182244555
     [Rebuild] Document count mismatch after rebuild: expected=10, actual=12 for fess_log.search_log. Keeping backup: fess_log.search_log.backup.20261217182244555
 
+如果重建被中断（例如进程被强制终止），备份可能在没有输出此类消息的情况下残留。此时备份可能是唯一完整的文档副本。请从步骤 1 的列表中确认索引名和备份名，并执行同样的步骤。
+
 .. warning::
 
    恢复完成之前，请不要再次执行重建。缺少文档的索引会成为重建的数据来源，即使重建成功，缺失的文档也不会恢复。如果已经再次执行过，同一索引有多个备份，请使用第一次失败时的备份和日志消息。
 
-   如果日志为 ``Failed to recreate index`` ，并且列表中没有 ``fess_user.user`` 或其创建时间晚于备份，或者在步骤 3 中要重新创建 ``fess_user.user`` ，请在写回文档之前阻止外部访问。该索引可能在 Fess 启动时，或者即使不重新启动也由 Fess 执行的作业以默认数据创建，使 ``admin`` 用户可以用初始密码登录。
+   如果日志为 ``Failed to recreate index`` （或重建被中断），并且列表中没有 ``fess_user.user`` 或其创建时间晚于备份，或者在步骤 3 中要重新创建 ``fess_user.user`` ，请在写回文档之前阻止外部访问。该索引可能在 Fess 启动时，或者即使不重新启动也由 Fess 执行的作业以默认数据创建，使 ``admin`` 用户可以用初始密码登录。
 
 如果用户信息未能写回，可能无法登录管理页面，因此以下步骤直接访问 OpenSearch 进行操作。请将 ``http://localhost:9200`` 替换为实际的连接地址；如果需要认证，请指定 curl 的 ``-u`` 等选项。索引名和备份名请使用日志中输出的名称。
 
@@ -102,7 +104,7 @@
 
 2. 在列表中比较索引与其备份的创建时间和文档数。符合以下任一情况时，索引中已经有全部文档。请不要执行步骤 3 和 4，直接进入步骤 5。
 
-   - 日志为 ``Failed to recreate index`` ，并且索引的创建时间早于备份。这是没有被删除的原索引。
+   - 日志为 ``Failed to recreate index`` （或重建被中断），并且索引的创建时间早于备份。这是没有被删除的原索引。
    - 日志为 ``Document count mismatch`` ，并且列表中有该索引。写回已经完成。
 
    如果两种情况都不符合，请进入步骤 3。
@@ -132,6 +134,8 @@
    .. code-block:: bash
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
+
+   如果重建曾被中断，请在完成以上步骤后再次执行重建。用户索引可能仍处于拒绝写入的状态，导致用户、角色或组保存失败；重新创建的索引也可能缺少别名。再次重建即可解决这些问题。
 
 重新加载文档索引
 --------------------------

@@ -109,7 +109,8 @@ Respuesta
 
    - ``false`` no significa éxito. También es ``false`` después de una operación fallida. Los errores se anotan en el registro del servidor.
    - El estado de ejecución de una reindexación se prolonga hasta que termina la copia, también cuando ``replace_aliases`` está en ``false``. Si la instancia que la ejecuta se detiene, caduca como máximo al cabo de ``coordinator.heartbeat.ttl`` (por defecto 180000 milisegundos, es decir, 3 minutos). Sin embargo, si no se puede leer el estado de la tarea de copia (por ejemplo, cuando el usuario del motor de búsqueda no tiene el permiso ``cluster:monitor/task/get``), el estado de ejecución se libera y muestra ``false`` mientras todavía se están copiando documentos.
-   - En las demás operaciones, el estado de ejecución caduca según ``coordinator.operation.ttl`` (por defecto 7200000 milisegundos, es decir, 2 horas) y no se prolonga. Una operación que tarde más muestra ``false`` aunque siga en ejecución, y la misma operación vuelve a aceptarse.
+   - El estado de ejecución de una reconstrucción de los índices de configuración (``reindex_config``) se prolonga hasta que termina la reconstrucción. Si la instancia que la ejecuta se detiene, caduca como máximo al cabo de ``coordinator.heartbeat.ttl``. Si una reconstrucción se queda bloqueada, el estado permanece hasta que reinicie esa instancia; en ese caso, antes de volver a reconstruir, compruebe si ha quedado un índice de copia de seguridad como se describe en :doc:`../../admin/maintenance-guide`.
+   - En ``reload_doc_index`` y ``clear_crawler_index``, el estado de ejecución caduca según ``coordinator.operation.ttl`` (por defecto 7200000 milisegundos, es decir, 2 horas) y no se prolonga. Una operación que tarde más muestra ``false`` aunque siga en ejecución, y la misma operación vuelve a aceptarse.
    - También es ``false`` cuando el estado no se puede leer del motor de búsqueda.
 
 Iniciar la reindexación

@@ -109,7 +109,8 @@ Antwort
 
    - ``false`` bedeutet nicht Erfolg. Der Wert ist auch nach einer fehlgeschlagenen Operation ``false``. Fehler werden im Server-Protokoll aufgezeichnet.
    - Der Ausführungsstatus einer Neuindizierung wird verlängert, bis der Kopiervorgang endet, auch wenn ``replace_aliases`` auf ``false`` steht. Stoppt die ausführende Instanz, läuft er spätestens nach ``coordinator.heartbeat.ttl`` (standardmäßig 180000 Millisekunden, also 3 Minuten) ab. Kann jedoch der Status der Kopieraufgabe nicht gelesen werden (zum Beispiel, wenn dem Benutzer der Suchmaschine die Berechtigung ``cluster:monitor/task/get`` fehlt), wird der Ausführungsstatus aufgehoben und zeigt ``false``, während noch kopiert wird.
-   - Bei den anderen Operationen läuft der Ausführungsstatus nach ``coordinator.operation.ttl`` (standardmäßig 7200000 Millisekunden, also 2 Stunden) ab und wird nicht verlängert. Eine länger dauernde Operation zeigt ``false``, obwohl sie noch läuft, und dieselbe Operation wird erneut angenommen.
+   - Der Ausführungsstatus einer Neuerstellung der Konfigurationsindizes (``reindex_config``) wird verlängert, bis die Neuerstellung endet. Stoppt die ausführende Instanz, läuft er spätestens nach ``coordinator.heartbeat.ttl`` ab. Bleibt eine Neuerstellung hängen, bleibt der Status bestehen, bis Sie diese Instanz neu starten. Prüfen Sie in diesem Fall vor einer weiteren Neuerstellung wie unter :doc:`../../admin/maintenance-guide` beschrieben, ob ein Sicherungsindex zurückgeblieben ist.
+   - Bei ``reload_doc_index`` und ``clear_crawler_index`` läuft der Ausführungsstatus nach ``coordinator.operation.ttl`` (standardmäßig 7200000 Millisekunden, also 2 Stunden) ab und wird nicht verlängert. Eine länger dauernde Operation zeigt ``false``, obwohl sie noch läuft, und dieselbe Operation wird erneut angenommen.
    - Der Wert ist auch ``false``, wenn der Status nicht aus der Suchmaschine gelesen werden kann.
 
 Neuindizierung starten
