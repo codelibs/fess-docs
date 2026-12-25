@@ -56,11 +56,6 @@ Linux では、OpenSearch のために ``vm.max_map_count`` が 262144 以上で
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 
-.. warning::
-
-   この構成では、OpenSearch がセキュリティプラグインを無効にした状態でポート 9200 を公開します。ポートに接続できる人は、すべてのデータを読み書きできます。
-   ほかの人が接続できないマシンで使うか、``compose-opensearch3.yaml`` のポートの指定を ``127.0.0.1:9200:9200`` に変更してください。
-
 **3. 起動の確認**
 
 数分後、以下の URL にアクセスしてください：

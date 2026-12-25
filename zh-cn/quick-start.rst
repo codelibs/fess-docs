@@ -54,11 +54,6 @@ Docker 提供了最快、最可靠的 Fess 运行方式。所有依赖都已打�
 
     docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 
-.. warning::
-
-   此配置会在禁用安全插件的状态下公开 OpenSearch 的 9200 端口：能够访问该端口的任何人都可以读取和修改全部数据。
-   请仅在他人无法访问的计算机上使用，或将 ``compose-opensearch3.yaml`` 中的端口映射改为 ``127.0.0.1:9200:9200``\ 。
-
 **3. 验证启动**
 
 等待几分钟让服务初始化完成，然后在浏览器中打开：
