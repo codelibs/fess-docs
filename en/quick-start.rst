@@ -41,6 +41,16 @@ Estimated time: **5–10 minutes on first run** (including Docker image download
 Docker provides the fastest and most reliable way to run Fess. All dependencies
 are bundled, so there's nothing else to install.
 
+**One command**
+
+The install script starts Fess and OpenSearch, indexes pages of the Fess documentation so that there is something to search (at most 50), and prints the URL and the administrator password:
+
+.. code-block:: bash
+
+    curl -fsSL https://raw.githubusercontent.com/codelibs/docker-fess/main/install.sh | bash -s -- --sample
+
+It needs Docker Compose 2.24.4 or later. To read the script before running it, and for its options, see `Quick Install <https://github.com/codelibs/docker-fess#quick-install>`__. To start Fess step by step instead, follow the steps below.
+
 **Step 1: Download the configuration files**
 
 .. code-block:: bash

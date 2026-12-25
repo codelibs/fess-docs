@@ -36,6 +36,16 @@ Fess 是一款开源全文检索服务器，可对网站和文件服务器进行
 
 Docker 提供了最快、最可靠的 Fess 运行方式。所有依赖都已打包，无需额外安装。
 
+**一条命令启动**
+
+安装脚本会启动 Fess 和 OpenSearch，为 Fess 文档的页面建立索引（最多 50 页）以便试用搜索，并输出 URL 和管理员密码：
+
+.. code-block:: bash
+
+    curl -fsSL https://raw.githubusercontent.com/codelibs/docker-fess/main/install.sh | bash -s -- --sample
+
+需要 Docker Compose 2.24.4 或更高版本。如需在运行前查看脚本内容或了解其选项，请参阅 `Quick Install <https://github.com/codelibs/docker-fess#quick-install>`__。如需分步启动，请按照以下步骤操作。
+
 **1. 下载配置文件**
 
 .. code-block:: bash
