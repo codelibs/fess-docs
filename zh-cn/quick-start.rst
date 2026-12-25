@@ -29,6 +29,10 @@ Fess 是一款开源全文检索服务器，可对网站和文件服务器进行
      - 想先试试的用户
      - 无法使用 Docker 环境的用户
 
+无论使用哪种方式，运行的都是 Fess 和 OpenSearch，试用时至少需要 4 GB 内存和 10 GB 可用磁盘空间
+（使用 Docker Desktop 时，指分配给 Docker 的可用内存）。生产环境建议使用 8 GB 或以上内存。
+请参阅 :doc:`系统要求 <15.10/install/prerequisites>`\ 。
+
 使用 Docker 快速开始（推荐）
 ============================
 
@@ -69,7 +73,7 @@ Docker 提供了最快、最可靠的 Fess 运行方式。所有依赖都已打�
 等待几分钟让服务初始化完成，然后在浏览器中打开：
 
 - 搜索界面: http://localhost:8080/
-- 管理面板: http://localhost:8080/admin （使用 admin/admin 登录）
+- 管理控制台: http://localhost:8080/admin （使用 admin/admin 登录）
 
 .. warning::
 
@@ -95,8 +99,10 @@ Docker 提供了最快、最可靠的 Fess 运行方式。所有依赖都已打�
 Fess 不内置搜索引擎，ZIP 包中附带的 ``fess-setup`` 命令会下载 OpenSearch，
 并安装 Fess 所需的插件。
 
-这里的步骤是用于试用的启动方法，关于面向运营的构建步骤，请参考使用 Docker 的 :doc:`安装步骤 <setup>` 等。
-（此处启动的 Fess 是用于简单的功能确认，不推荐在此环境下进行运营）
+.. note::
+
+   此方式用于评估试用。对于生产部署，
+   建议使用 Docker，或使用 :doc:`RPM/DEB 包 <15.10/install/install-linux>` 进行安装。
 
 前期准备
 --------
@@ -167,8 +173,10 @@ Fess 不内置搜索引擎，ZIP 包中附带的 ``fess-setup`` 命令会下载 
 访问管理界面
 ------------
 
-访问 \http://localhost:8080/admin。
-默认管理员账户的用户名/密码为 admin/admin。
+等待约 30 秒待 Fess 启动，然后访问：
+
+- \http://localhost:8080/ （搜索）
+- \http://localhost:8080/admin （管理 - 登录账户：admin/admin）
 
 如需确认安装情况，请执行 ``bin/fess-setup check``\ （在 Windows 上为 ``bin\fess-setup.bat check``）。
 它会报告 OpenSearch 是否可以连接，以及是否已安装 Fess 所需的插件。
@@ -190,7 +198,7 @@ Fess 不内置搜索引擎，ZIP 包中附带的 ``fess-setup`` 命令会下载 
 
 **1. 创建爬取配置**
 
-登录后，点击左侧菜单的「爬虫」>「Web」。
+登录管理控制台（\http://localhost:8080/admin），然后点击左侧菜单的「爬虫」>「Web」。
 点击「新建」按钮，创建网页爬取的配置信息。
 
 请输入以下信息：
@@ -200,6 +208,8 @@ Fess 不内置搜索引擎，ZIP 包中附带的 ``fess-setup`` 命令会下载 
 - **要包含在爬网中的URL**: ``https://fess.codelibs.org/zh-cn/.*``\ （将爬取范围限制在该网站内）
 - **最大访问数**: 爬取页面数的上限（初次建议设置 ``10`` 左右的小值）
 - **间隔**: 爬取间隔（毫秒）（推荐默认值 ``10000`` 毫秒）
+
+填写完成后，点击「创建」保存。
 
 输入项分布在多个标签页中：「名称」和「URL」在「基本」，「要包含在爬网中的URL」在「包含与排除」，「最大访问数」和「间隔」在「爬取设置」。
 
@@ -225,12 +235,102 @@ Fess 不内置搜索引擎，ZIP 包中附带的 ``fess-setup`` 命令会下载 
 
 爬取完成后，访问 \http://localhost:8080/ 并搜索 ``Fess`` 等词语，即可显示搜索结果。
 
-了解更多
+后续步骤
 ========
 
-请参考以下文档等。
+首次搜索成功后，请使用您自己的数据和用户来试用 Fess。
+使用 Docker 时，要添加下文提到的数据存储、AI 和 MCP 插件，请在 ``compose.yaml`` 的 ``FESS_PLUGINS`` 中列出它们，
+全部写在一行中并以空格分隔；从管理控制台安装的插件会在容器重新创建时丢失。
+如果您还使用 ``compose-openai.yaml`` 之类设置了 ``FESS_PLUGINS`` 的文件，请在该文件中列出所有插件，因为它的这一行会替换 ``compose.yaml`` 中的那一行。
+单点登录插件已包含在镜像中。
+使用 ZIP、RPM 或 DEB 包时，请从 **系统** → **插件** 添加插件（添加后请重启 Fess）。
+请使用与您的 Fess 版本相匹配的插件版本。
 
-* :doc:`文档列表 <documentation>`
-* `[连载] 简单导入！ OSS全文检索服务器Fess入门 <https://news.mynavi.jp/techplus/series/_ossfess/>`__
-* :doc:`开发者信息 <development>`
-* `讨论论坛 <https://discuss.codelibs.org/c/fessja/>`__
+按权限搜索您自己的文件服务器
+----------------------------
+
+Fess 通过 SMB 爬取 Windows 文件共享和 NAS 设备，并读取每个文件的访问控制列表（ACL）。
+请参阅 :doc:`articles/file-server-search`\ 。
+
+.. warning::
+
+   新建的爬取配置在 **权限** 中填有 ``{role}guest``\ ，因此未登录的用户可以搜到它爬取的
+   所有文档，包括 ACL 限制访问的文件。
+   要根据文件权限限制搜索结果，请从 **权限** 中删除 ``{role}guest`` 并重新执行爬取，
+   或者在 **系统** → **通用** 中启用 **需要登录**\ ，使任何人都无法在未登录的情况下搜索。
+
+要让用户搜到他们有权读取的文件，Fess 还需要通过 Active Directory 或 LDAP 集成获知他们所属的组。
+请参阅 :doc:`articles/guide-05`\ 。
+使用 Docker 时，在 **通用** 页面中保存的设置（包括 **需要登录**\ ）会在 Fess 容器重新创建时丢失；
+请参阅 :doc:`articles/guide-15`\ 。
+要让 **需要登录** 保持启用，请在 ``fess01`` 的 ``environment`` 下添加 ``FESS_SYSTEM_LOGIN_REQUIRED=true``\ 。
+
+连接您的数据源
+--------------
+
+数据存储插件可以从 Microsoft 365、SharePoint、Google Workspace、Slack、Confluence 和 Jira、
+Box、Dropbox、Notion、Salesforce、数据库等导入内容。
+请从 :doc:`articles/datastore-basics` 开始，各插件的说明请参阅 :doc:`连接器参考 <15.10/config/datastore/index>`\ 。
+在默认设置下，导入的文档无需登录即可被搜索到。
+
+设置单点登录
+------------
+
+插件使用户可以通过 Microsoft Entra ID、OpenID Connect、SAML 或 SPNEGO（Windows 集成认证）登录。
+请参阅 :doc:`articles/guide-15`\ 。
+
+试用 AI 搜索模式（实验性）
+--------------------------
+
+在 AI 搜索模式中，用户提出问题后，会得到一个附有依据文档链接的回答。
+LLM 由您选择：您用 Ollama 自行运行的模型，或云服务。
+问题和搜索到的文档内容会发送给该 LLM。
+该模式默认处于禁用状态，并且作为实验性功能，今后可能进行不兼容的变更或被删除。
+请参阅 :doc:`articles/guide-19`\ 。
+
+从 AI 代理使用 Fess（MCP）
+--------------------------
+
+安装 ``fess-webapp-mcp`` 插件后，Fess 就成为一个 Model Context Protocol（MCP）服务器：
+Claude Code 等 AI 代理可以搜索并读取您已建立索引的文档。
+搜索结果与搜索页面一样按角色过滤，并且无需在 Fess 中配置 LLM。
+
+在上述 Docker 配置中，请在 ``compose.yaml`` 的 ``fess01`` 的 ``environment`` 下添加以下一行
+（如果已有 ``FESS_PLUGINS`` 行，请将该插件添加到其中）：
+
+.. code-block:: yaml
+
+    - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
+
+再次运行 ``up -d`` 命令，并等待 Fess 启动。
+这会重新创建 Fess 容器，从而重置在 **通用** 页面中保存的设置：
+如果您启用了 **需要登录**\ ，请按照 :doc:`articles/guide-15` 中的说明恢复，
+或者在上面那一行旁边添加 ``FESS_SYSTEM_LOGIN_REQUIRED=true``\ 。
+启用 **需要登录** 期间，在您将 ``/mcp`` 切换为访问令牌认证之前，它会拒绝所有请求（:doc:`articles/guide-20`）。
+
+然后在您的代理中注册该端点。以 Claude Code 为例：
+
+.. code-block:: bash
+
+    claude mcp add --transport http fess http://localhost:8080/mcp
+
+.. warning::
+
+   默认情况下，``/mcp`` 不需要认证：任何能够访问它的人，都可以搜索和读取
+   未登录用户所能看到的一切内容。Compose 文件会在所有网络接口上发布端口 8080，
+   因此请仅在他人无法访问的机器上执行这些步骤，并在向他人共享 Fess 之前要求使用访问令牌。
+
+有关认证、权限和其他 AI 代理，请参阅 :doc:`articles/guide-20`\ 。
+
+了解更多
+--------
+
+- :doc:`完整文档 <documentation>` - 全面的参考指南
+- :doc:`刊登文章 <articles>` - 用例和实践指南系列
+- :doc:`安装指南 <15.10/install/index>` - 生产部署方式
+- :doc:`管理指南 <15.10/admin/index>` - 配置与管理
+- :doc:`API 参考 <15.10/api/index>` - 将搜索集成到您的应用程序中
+- `讨论论坛 <https://discuss.codelibs.org/c/fessen/>`__ - 提问、分享经验
+- `GitHub Issues <https://github.com/codelibs/fess/issues>`__ - 报告缺陷、提出功能需求
+- `[连载] 简单导入！ OSS全文检索服务器Fess入门（日语） <https://news.mynavi.jp/techplus/series/_ossfess/>`__
+- :doc:`开发者信息 <development>`

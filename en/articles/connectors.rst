@@ -136,7 +136,7 @@ Unless noted otherwise, they reach the documents only when the script of the dat
      - Pages in dumps of Wikipedia and other MediaWiki sites
      - No
 
-Remember that the **Permissions** of the configuration are usually added to the roles taken from the source, so ``{role}guest`` left there makes those documents visible to everyone.
+Remember that the **Permissions** of the configuration are usually added to the roles taken from the source, so ``{role}guest`` left there makes those documents visible to users who are not logged in.
 Google Drive, Dropbox, databases, CSV files, and JSON files are different when ``role`` is mapped: the script value replaces the **Permissions** field.
 For databases, CSV files, and JSON files, the value must be a role string such as ``1alice`` (user), ``2sales`` (group), or ``Rguest``, not a plain name.
 Each plugin has its own conditions, such as the form of the user names and what happens to shared links. Read its configuration page, and test with a user who must not see a document.

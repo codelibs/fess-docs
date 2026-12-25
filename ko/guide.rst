@@ -81,6 +81,8 @@ AI로 검색 강화하기
 - :doc:`articles/use-cases` - 업종별·규모별 활용 사례와 각각에 도움이 되는 글
 - :doc:`articles/comparison` - Fess와 다른 검색 솔루션(OpenSearch 단독, Solr, 상용 제품 등)의 비교
 - :doc:`articles/file-server-search` - 파일 서버 전문 검색을 도입하기 전에 확인해야 할 점
+- :doc:`articles/connectors` - Fess가 크롤링할 수 있는 모든 소스와, 소스의 권한이 함께 전달되는지 여부
+- :doc:`articles/self-hosted-offline-search` - 자체 서버에서 무엇이 실행되는지, 무엇에 네트워크 접속이 필요한지, 인터넷이 없는 네트워크를 위해 어떻게 준비하는지
 - :doc:`articles/migration-from-elastic-and-kendra` - Elastic Enterprise Search·Amazon Kendra의 구성 요소와 Fess 기능의 대응, 이전 작업의 순서
 - :doc:`articles/self-hosted-glean-alternative` - Glean의 셀프 호스팅 대안으로 사용할 수 있는 Fess의 기능과 Fess가 제공하지 않는 것
 
@@ -114,5 +116,7 @@ AI로 검색 강화하기
    articles/use-cases
    articles/comparison
    articles/file-server-search
+   articles/connectors
+   articles/self-hosted-offline-search
    articles/migration-from-elastic-and-kendra
    articles/self-hosted-glean-alternative
