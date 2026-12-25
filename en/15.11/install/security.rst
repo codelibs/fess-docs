@@ -392,7 +392,7 @@ Network Security
 ----------------
 
 - [ ] Unnecessary ports closed with firewall
-- [ ] Admin screen access IP restricted (if possible)
+- [ ] Admin console access IP restricted (if possible)
 - [ ] OpenSearch access restricted to internal network only
 
 Access Control

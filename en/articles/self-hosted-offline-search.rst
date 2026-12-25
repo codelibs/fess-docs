@@ -24,7 +24,7 @@ What Runs on Your Servers
    * - Component
      - Role
    * - Fess
-     - The search page, the administration screen, the API, and the crawler
+     - The search page, the admin console, the API, and the crawler
    * - OpenSearch
      - Stores the index, the settings, the users, and the logs
    * - Ollama (optional)
@@ -71,7 +71,7 @@ What Needs Network Access
    * - The optional Tesseract (OCR) and Playwright images of docker-fess
      - Building them downloads packages
      - Build them on a connected machine
-   * - Help links in the administration screen
+   * - Help links in the admin console
      - They point to ``fess.codelibs.org``
      - Keep a copy of the documentation you need
 

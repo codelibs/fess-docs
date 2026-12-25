@@ -108,7 +108,7 @@ The main ports used by |Fess| are as follows:
      - Purpose
    * - 8080
      - HTTP
-     - |Fess| Web Interface (search and admin screens)
+     - |Fess| Web Interface (search page and admin console)
    * - 9200
      - HTTP
      - OpenSearch HTTP API (communication from |Fess| to OpenSearch)
