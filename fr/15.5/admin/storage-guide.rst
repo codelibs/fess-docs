@@ -1,4 +1,4 @@
-=========
+========
 Stockage
 ========
 
@@ -53,19 +53,19 @@ Pour ouvrir la page de liste d'objets illustrée ci-dessous, cliquez sur [Systè
 
 
 Nom
-::::
+~~~~
 
 Nom de fichier de l'objet
 
 
 Taille
-::::::
+~~~~~~
 
 Taille de l'objet
 
 
 Date de dernière modification
-::::::::::::::::::::::::::::::
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Date de dernière modification de l'objet
 

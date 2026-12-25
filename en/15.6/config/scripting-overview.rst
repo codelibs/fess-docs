@@ -24,7 +24,6 @@ Supported Scripting Languages
    * - Groovy
      - ``groovy``
      - The default scripting language. Java-compatible with powerful features
-     - A familiar language for web developers
 
 .. note::
    Groovy is the most widely used, and the examples in this documentation are written in Groovy.

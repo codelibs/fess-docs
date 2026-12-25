@@ -8,10 +8,10 @@ Obtention des résultats de recherche
 Requête
 -------
 
-==================  ====================================================
-Méthode HTTP        GET
-Point de terminaison ``/api/v1/documents``
-==================  ====================================================
+====================  ====================================================
+Méthode HTTP          GET
+Point de terminaison  ``/api/v1/documents``
+====================  ====================================================
 
 En envoyant une requête à |Fess| de type
 ``http://<Nom du serveur>/api/v1/documents?q=mot_recherche``,

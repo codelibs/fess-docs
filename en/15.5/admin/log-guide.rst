@@ -22,8 +22,8 @@ audit.log
 
 Audit log file.
 
-server_?.log
-::::::::::::
+``server_*.log``
+::::::::::::::::
 
 System log file.
 

@@ -264,7 +264,7 @@ robots.txt Settings
      - ``true``
 
 Configuration Example
-~~~~~~~~~~~~~~~~~~~~~
+---------------------
 
 ::
 
@@ -296,7 +296,7 @@ Error Handling Settings
      - ``404``
 
 Configuration Example
-~~~~~~~~~~~~~~~~~~~~~
+---------------------
 
 ::
 
@@ -381,7 +381,7 @@ Metadata Settings
      - ``title=title:string...``
 
 Configuration Example
-~~~~~~~~~~~~~~~~~~~~~
+---------------------
 
 ::
 

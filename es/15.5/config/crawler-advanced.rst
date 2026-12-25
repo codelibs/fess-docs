@@ -242,7 +242,7 @@ Configuración de robots.txt
      - ``true``
 
 Ejemplo de Configuración
-~~~~~~~~~~~~~~~~~~~~~~~~~
+-------------------------
 
 ::
 
@@ -274,7 +274,7 @@ Configuración de Manejo de Errores
      - ``404``
 
 Ejemplo de Configuración
-~~~~~~~~~~~~~~~~~~~~~~~~~
+-------------------------
 
 ::
 
@@ -359,7 +359,7 @@ Configuración de Metadatos
      - ``title=title:string...``
 
 Ejemplo de Configuración
-~~~~~~~~~~~~~~~~~~~~~~~~~
+-------------------------
 
 ::
 

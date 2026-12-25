@@ -8,10 +8,10 @@ Obtention des étiquettes
 Requête
 -------
 
-==================  ====================================================
-Méthode HTTP        GET
-Point de terminaison ``/api/v1/labels``
-==================  ====================================================
+====================  ====================================================
+Méthode HTTP          GET
+Point de terminaison  ``/api/v1/labels``
+====================  ====================================================
 
 En envoyant une requête à |Fess| de type ``http://<Nom du serveur>/api/v1/labels``, vous pouvez recevoir la liste des étiquettes enregistrées dans |Fess| au format JSON.
 
