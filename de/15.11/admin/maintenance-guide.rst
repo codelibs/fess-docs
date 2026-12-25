@@ -147,7 +147,7 @@ Die Kopiervorgänge der Neuerstellung laufen in OpenSearch und können weiterlau
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
 
-   Wurde die Neuerstellung unterbrochen, führen Sie sie erneut aus, nachdem Sie alle aufgelisteten Sicherungen abgearbeitet haben, und wählen Sie dabei dieselben Zielindizes (wird zum Beispiel nur ``fess_config`` neu erstellt, bleibt ein ``fess_user``-Index gesperrt). Ein Benutzerindex kann weiterhin Schreibzugriffe ablehnen, sodass das Speichern von Benutzern, Rollen oder Gruppen fehlschlägt. Einem neu angelegten Index können seine Aliase fehlen; bis zur erneuten Neuerstellung kann ein Download auf der Seite :doc:`backup-guide` diesen Index auslassen. Die erneute Neuerstellung behebt beides. Bis zu ``coordinator.heartbeat.ttl`` (standardmäßig 3 Minuten) nach dem Stopp von Fess kann die Anfrage abgelehnt werden, weil die Neuerstellung noch als laufend gilt; versuchen Sie es dann später erneut.
+   Wurde die Neuerstellung unterbrochen, führen Sie sie erneut aus, nachdem Sie alle aufgelisteten Sicherungen abgearbeitet haben, und wählen Sie dabei dieselben Zielindizes (wird zum Beispiel nur ``fess_config`` neu erstellt, bleibt ein ``fess_user``-Index gesperrt). Ein Benutzerindex kann weiterhin Schreibzugriffe ablehnen, sodass das Speichern von Benutzern, Rollen oder Gruppen fehlschlägt. Die erneute Neuerstellung behebt dies. Bis zu ``coordinator.heartbeat.ttl`` (standardmäßig 3 Minuten) nach dem Stopp von Fess kann die Anfrage abgelehnt werden, weil die Neuerstellung noch als laufend gilt; versuchen Sie es dann später erneut.
 
 Dokumentenindex neu laden
 -------------------------

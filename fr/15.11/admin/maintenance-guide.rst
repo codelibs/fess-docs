@@ -147,7 +147,7 @@ Les copies de la reconstruction s'exécutent dans OpenSearch et peuvent continue
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
 
-   Si la reconstruction a été interrompue, relancez-la après avoir traité toutes les sauvegardes de la liste, avec les mêmes index cibles (reconstruire seulement ``fess_config``, par exemple, ne débloque pas un index ``fess_user``). Un index d'utilisateurs peut continuer à refuser les écritures, de sorte que l'enregistrement d'un utilisateur, d'un rôle ou d'un groupe échoue. Un index recréé peut être dépourvu de ses alias, et tant que la reconstruction n'a pas été relancée, un téléchargement depuis la page :doc:`backup-guide` peut omettre cet index. La reconstruction corrige les deux. Jusqu'à ``coordinator.heartbeat.ttl`` (3 minutes par défaut) après l'arrêt de Fess, la demande peut être refusée parce que la reconstruction compte encore comme en cours ; réessayez alors plus tard.
+   Si la reconstruction a été interrompue, relancez-la après avoir traité toutes les sauvegardes de la liste, avec les mêmes index cibles (reconstruire seulement ``fess_config``, par exemple, ne débloque pas un index ``fess_user``). Un index d'utilisateurs peut continuer à refuser les écritures, de sorte que l'enregistrement d'un utilisateur, d'un rôle ou d'un groupe échoue. La reconstruction corrige ce problème. Jusqu'à ``coordinator.heartbeat.ttl`` (3 minutes par défaut) après l'arrêt de Fess, la demande peut être refusée parce que la reconstruction compte encore comme en cours ; réessayez alors plus tard.
 
 Recharger l'index des documents
 -------------------------------
