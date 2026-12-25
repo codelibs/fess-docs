@@ -37,6 +37,16 @@ Docker로 빠른 시작 (권장)
 Docker는 Fess를 가장 빠르고 안정적으로 실행하는 방법을 제공합니다.
 모든 의존성이 포함되어 있으므로 별도로 설치할 것이 없습니다.
 
+**명령 하나로 시작하기**
+
+설치 스크립트는 Fess와 OpenSearch를 시작하고, 검색해 볼 수 있도록 Fess 문서를 최대 50페이지까지 색인한 뒤 URL과 관리자 비밀번호를 출력합니다.
+
+.. code-block:: bash
+
+    curl -fsSL https://raw.githubusercontent.com/codelibs/docker-fess/main/install.sh | bash -s -- --sample
+
+Docker Compose 2.24.4 이상이 필요합니다. 실행하기 전에 스크립트를 확인하는 방법과 옵션은 `Quick Install <https://github.com/codelibs/docker-fess#quick-install>`__을 참조하세요. 단계별로 시작하려면 아래 절차를 따르세요.
+
 **Step 1: Docker Compose 파일 다운로드**
 
 .. code-block:: bash

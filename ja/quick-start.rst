@@ -38,6 +38,16 @@ Docker を使った起動（推奨）
 
 Docker と Docker Compose がインストールされている場合、以下のコマンドで Fess をすぐに起動できます。
 
+**コマンド 1 つで起動する**
+
+インストールスクリプトは Fess と OpenSearch を起動し、検索を試せるように Fess のドキュメントを最大 50 ページ登録して、URL と管理者パスワードを表示します。
+
+.. code-block:: bash
+
+    curl -fsSL https://raw.githubusercontent.com/codelibs/docker-fess/main/install.sh | bash -s -- --sample
+
+Docker Compose 2.24.4 以降が必要です。実行前にスクリプトの内容を確認する方法とオプションは `Quick Install <https://github.com/codelibs/docker-fess#quick-install>`__ を参照してください。手順を追って起動する場合は、以下の手順に従ってください。
+
 **1. 設定ファイルのダウンロード**
 
 ::

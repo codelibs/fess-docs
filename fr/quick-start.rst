@@ -37,6 +37,16 @@ Temps estimé : **5 à 10 minutes au premier démarrage** (y compris le téléch
 
 La méthode la plus simple pour essayer Fess est d'utiliser Docker.
 
+**En une seule commande**
+
+Le script d'installation démarre Fess et OpenSearch, indexe au plus 50 pages de la documentation de Fess pour qu'il y ait quelque chose à rechercher, puis affiche l'URL et le mot de passe administrateur :
+
+.. code-block:: bash
+
+    curl -fsSL https://raw.githubusercontent.com/codelibs/docker-fess/main/install.sh | bash -s -- --sample
+
+Il nécessite Docker Compose 2.24.4 ou une version ultérieure. Pour lire le script avant de l'exécuter et connaître ses options, consultez `Quick Install <https://github.com/codelibs/docker-fess#quick-install>`__. Pour démarrer Fess étape par étape, suivez les étapes ci-dessous.
+
 **Étape 1 : Télécharger les fichiers Docker Compose**
 
 .. code-block:: bash
