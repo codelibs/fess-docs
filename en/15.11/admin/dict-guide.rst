@@ -107,7 +107,7 @@ well.
    index cannot be searched: searches fail or return no results. The larger the index, the longer
    this takes, so reload it at a quiet time.
 
-To do the same from a script without the admin screen, send the same operations to OpenSearch::
+To do the same from a script without the admin console, send the same operations to OpenSearch::
 
     curl -X POST "localhost:9200/_configsync/flush"
     curl -X POST "localhost:9200/fess.update/_close"

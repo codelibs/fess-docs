@@ -242,7 +242,7 @@ Specify credentials with the ``username`` and ``password`` parameters instead of
 Credentials are used only when both ``username`` and ``password`` are specified.
 
 .. warning::
-   Do not put credentials in ``uri`` (for example ``https://<token>@github.com/...``). ``uri`` is not encrypted and is shown as is in the data store settings of the administration console and in the Admin API. ``password`` is encrypted when saved. A setting with credentials embedded in the URI still works, but split it into ``username`` and ``password``.
+   Do not put credentials in ``uri`` (for example ``https://<token>@github.com/...``). ``uri`` is not encrypted and is shown as is in the data store settings of the admin console and in the Admin API. ``password`` is encrypted when saved. A setting with credentials embedded in the URI still works, but split it into ``username`` and ``password``.
 
 .. note::
    The Git connector supports only HTTP/HTTPS authentication (username and password, or an access token). SSH key authentication (``git@...`` style URIs) is not supported. Use an HTTPS-style URI.

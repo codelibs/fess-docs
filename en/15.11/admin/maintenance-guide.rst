@@ -83,7 +83,7 @@ A rebuild copies the original index into an index named ``<index name>.backup.<t
 
    Block external access until the documents are copied back if the log says ``Failed to recreate index`` and ``fess_user.user`` is not listed or was created after the backup, or if you recreate ``fess_user.user`` in step 3. It may be created with the default data when Fess starts, or by a job run by Fess without a restart, so that the ``admin`` user can log in with the initial password.
 
-You may not be able to log in to the administration screen when the user information could not be restored, so the following steps access OpenSearch directly. Replace ``http://localhost:9200`` with your endpoint, and add options such as curl's ``-u`` if authentication is required. Use the index and backup names shown in the log.
+You may not be able to log in to the admin console when the user information could not be restored, so the following steps access OpenSearch directly. Replace ``http://localhost:9200`` with your endpoint, and add options such as curl's ``-u`` if authentication is required. Use the index and backup names shown in the log.
 
 1. Check the document counts and creation dates of the indices.
 

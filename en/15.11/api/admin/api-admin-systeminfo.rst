@@ -97,7 +97,7 @@ Response Fields
    * - ``system_props``
      - List of Java system properties (array of ``label`` / ``value``). The values obtained via ``System.getProperties()`` are returned; sensitive items are masked (see the note below).
    * - ``fess_props``
-     - List of |Fess| configuration properties (array of ``label`` / ``value``). Includes values from ``fess_config.properties`` and system properties set via the admin UI. Sensitive items are masked (see note below).
+     - List of |Fess| configuration properties (array of ``label`` / ``value``). Includes values from ``fess_config.properties`` and system properties set via the admin console. Sensitive items are masked (see note below).
    * - ``bug_report_props``
      - List of information collected for bug reports (array of ``label`` / ``value``). Includes key OS and Java runtime system properties (``os.name``, ``os.version``, ``java.vm.version``, etc.) and |Fess| system property values.
 

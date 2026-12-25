@@ -63,7 +63,7 @@ Setup
 
    Run or debug ``org.codelibs.fess.FessBoot`` in your IDE, then open
    http://localhost:8080/ in your browser.
-   The admin screen is at http://localhost:8080/admin/ (default account: ``admin`` / ``admin``).
+   The admin console is at http://localhost:8080/admin/ (default account: ``admin`` / ``admin``).
 
 5. Build the package (create a distribution):
 

@@ -10,7 +10,7 @@ By using SAML authentication, user information authenticated by an IdP (Identity
 
 .. note::
    SAML authentication comes from the ``fess-sso-saml`` plugin, which is not part of the
-   distribution. Install it from the System > Plugin page in the administration screen, or with
+   distribution. Install it from the System > Plugin page in the admin console, or with
    ``bin/fess-setup install plugin fess-sso-saml``.
    The plugin processes SAML messages with the SAML library `saml4j <https://github.com/codelibs/saml4j>`__.
    Until it is installed, ``sso.type=saml`` only redirects every request to ``/sso/`` back to
@@ -78,8 +78,8 @@ To enable SAML authentication, add the following setting to ``app/WEB-INF/conf/s
 
 .. note::
    ``sso.type`` and the basic SAML settings (IdP info, SP info, user attribute mapping) can also be configured from the admin "System > General" page.
-   Settings changed in the admin UI are saved to ``system.properties`` and persist after restart.
-   However, security settings such as signing/encryption and the SP certificate/private key cannot be configured in the admin UI, so write them directly in ``system.properties``, or give them as described below.
+   Settings changed in the admin console are saved to ``system.properties`` and persist after restart.
+   However, security settings such as signing/encryption and the SP certificate/private key cannot be configured in the admin console, so write them directly in ``system.properties``, or give them as described below.
 
 .. note::
    A ``saml.*`` key that ``system.properties`` does not hold is also read from the ``-Dfess.system.<key>`` option and the

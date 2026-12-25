@@ -24,7 +24,7 @@ Consider adjusting the memory size in the following cases:
 
 - OutOfMemory errors are recorded in ``fess.log``
 - Need to handle a large number of concurrent requests
-- Administration screen operations are slow or timeout
+- Admin console operations are slow or timeout
 
 The default memory size is sufficient for typical usage, but high-load environments require an increase.
 
@@ -325,7 +325,7 @@ Checking Memory Usage
 Fess Memory Usage
 ~~~~~~~~~~~~~~~~~
 
-You can check this on the "System Information" page in the administration screen.
+You can check this on the "System Information" page in the admin console.
 
 Or use JVM monitoring tools:
 

@@ -11,7 +11,7 @@ By using OpenID Connect authentication, user information authenticated by an Ope
 
 .. note::
    OpenID Connect authentication comes from the ``fess-sso-oidc`` plugin, which is not part of
-   the distribution. Install it from the System > Plugin page in the administration screen, or
+   the distribution. Install it from the System > Plugin page in the admin console, or
    with ``bin/fess-setup install plugin fess-sso-oidc``. The plugin is named ``fess-sso-oidc``
    while the ``sso.type`` value stays ``oic``.
    Until it is installed, ``sso.type=oic`` only redirects every request to ``/sso/`` back to the

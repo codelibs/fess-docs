@@ -180,7 +180,7 @@ Serving and API
 Reading Theme Settings
 ----------------------
 
-The ``key=value`` pairs that an administrator enters in "Theme Settings" in [System > General] of the admin UI reach the theme as ``theme_settings`` (a flat object of strings) in ``GET /api/v2/ui/config`` (see :doc:`../api/api-uiconfig`). |Fess| does not interpret them, so the theme defines the key names, the format of the values and how a value with several items is split. The File Search theme uses keys prefixed with the theme name, such as ``filesearch.roots`` (see :ref:`theme-settings`).
+The ``key=value`` pairs that an administrator enters in "Theme Settings" in [System > General] of the admin console reach the theme as ``theme_settings`` (a flat object of strings) in ``GET /api/v2/ui/config`` (see :doc:`../api/api-uiconfig`). |Fess| does not interpret them, so the theme defines the key names, the format of the values and how a value with several items is split. The File Search theme uses keys prefixed with the theme name, such as ``filesearch.roots`` (see :ref:`theme-settings`).
 
 - ``theme_settings`` is always present and is ``{}`` when nothing is set. Make the theme work without any setting.
 - When "Login Required" is enabled, users who are not logged in get ``{}``.
@@ -318,7 +318,7 @@ The JAR theme plugin type, which put JSPs, CSS and images in a ``fess-theme-*`` 
 applied them as the theme named after a virtual host key, was removed in |Fess| 15.9.
 15.9 does not extract a JAR theme and does not use it for any screen.
 
-- Installing one from "System" > "Plugin" in the admin UI only places it in
+- Installing one from "System" > "Plugin" in the admin console only places it in
   ``app/WEB-INF/plugin/`` as a generic JAR of type ``jar``; no screen changes. A
   ``fess-theme-*.jar`` left over from an earlier version is listed the same way, and can be
   deleted on that page or with ``bin/fess-setup remove plugin <name>``.

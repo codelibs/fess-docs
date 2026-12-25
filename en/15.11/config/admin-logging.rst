@@ -139,18 +139,18 @@ Recommended Log Levels
      - ``DEBUG`` or ``TRACE``
      - Temporarily enable detailed logs
 
-Changing from Administration Screen
+Changing from Admin Console
 ------------------------------------
 
-The easiest method is changing from the administration screen.
+The easiest method is changing from the admin console.
 
-1. Log in to the administration screen.
+1. Log in to the admin console.
 2. Select "General" from the "System" menu.
 3. Select the desired level in "Log Level".
 4. Click the "Update" button.
 
 .. note::
-   Log level changes in the administration screen only apply to the running instance.
+   Log level changes in the admin console only apply to the running instance.
    After restart, the log level reverts to the ``FESS_LOG_LEVEL`` setting in ``fess.in.sh``.
    For permanent changes, edit ``FESS_LOG_LEVEL`` in ``fess.in.sh``.
 
@@ -223,7 +223,7 @@ Crawler logs are output at ``INFO`` level by default.
 Configuration from Scheduler
 -----------------------------
 
-1. Select "Scheduler" from the "System" menu in the administration screen.
+1. Select "Scheduler" from the "System" menu in the admin console.
 2. Open the target crawl job (e.g., Default Crawler).
 3. Change ``.logLevel("info")`` in the script to the desired level.
 

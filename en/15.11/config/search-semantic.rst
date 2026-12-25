@@ -434,7 +434,7 @@ created**.
 
 .. warning::
 
-   Re-indexing runs as an asynchronous background operation, and the admin UI shows no completion
+   Re-indexing runs as an asynchronous background operation, and the admin console shows no completion
    notification. ``_cat/indices`` only shows that the new index exists (health, doc count, and so
    on) — it does not show which index the aliases point to. Before moving on to the indexer job
    below, check ``_cat/aliases`` instead and confirm that both ``fess.search`` and ``fess.update``
@@ -469,7 +469,7 @@ expected to finish.
       ``app/WEB-INF/classes/fess_config.properties`` (``/etc/fess/fess_config.properties`` on the
       RPM/DEB packages, or via ``-Dfess.config.scheduler.target.name=<some identifier>``), then
       restart that node. (The default is empty; leave every other node at the default.)
-   2. In the admin UI, under **System > Scheduler**, open the Content Chunk Vector Indexer job and
+   2. In the admin console, under **System > Scheduler**, open the Content Chunk Vector Indexer job and
       change its **Target** field from ``all`` to the same identifier you set in step 1, then
       save.
 
@@ -480,7 +480,7 @@ expected to finish.
 
 .. warning::
 
-   Once the job is pinned, run **Start Now** **from the admin UI of the node you gave the
+   Once the job is pinned, run **Start Now** **from the admin console of the node you gave the
    identifier to in step 1**. If you press **Start Now** on any other node, the screen still
    reports "Started a job: ...", but the job does not actually run because the **Target** does not
    match — the only trace is an ``Ignoring job`` line logged at INFO level on that node.
@@ -715,7 +715,7 @@ No work is needed. By default ``content_chunker.enabled`` is ``false`` and ``ran
 upgrade. The new scheduler job **Content Chunk Vector Indexer** is registered automatically at
 startup, but since it is disabled by default it never runs, and the semantic searcher is never
 registered with Rank Fusion. (The job is registered on every startup, so if you delete it from the
-admin UI it is recreated — still disabled — the next time |Fess| starts.)
+admin console it is recreated — still disabled — the next time |Fess| starts.)
 
 .. note::
 
@@ -734,7 +734,7 @@ required.
 1. Apply the settings to ``system.properties`` as described in *Configuration Reference* on this
    page (see *Setup Procedure* above for the concrete steps when using the opensearch provider).
 2. Restart |Fess|.
-3. In the admin UI, run **Re-indexing** under **System Info > Maintenance** with **Replace
+3. In the admin console, run **Re-indexing** under **System Info > Maintenance** with **Replace
    Aliases** enabled. This runs in the background with no completion notification.
    ``_cat/indices`` only shows that the new index exists, not whether the aliases have switched —
    check ``_cat/aliases`` instead and confirm ``fess.search``/``fess.update`` point to the new

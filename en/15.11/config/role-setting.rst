@@ -29,7 +29,7 @@ Role-Based Search Configuration
 
 Here, we will explain how to configure Role-Based Search using |Fess| authentication information.
 
-Configuration via the |Fess| Administration Interface
+Configuration via the |Fess| Admin Console
 -----------------------------------------------------
 
 Start |Fess| and log in as an administrator.
@@ -39,7 +39,7 @@ Next, in the crawl configuration, write {role}Role1 in the Permission field and 
 Login
 -----
 
-Log out from the administration interface.
+Log out from the admin console.
 Log in with a user belonging to Role1.
 After a successful login, you will be redirected to the search screen.
 

@@ -134,7 +134,7 @@ Response Fields
 Get Progress of Running Crawls
 ==============================
 
-Returns the progress of the crawls that are running now, one entry for each web, file system or data store crawl configuration. It is the same information as "Running Crawls" on the Crawling Info page of the admin UI (see :doc:`../../admin/crawlinginfo-guide`).
+Returns the progress of the crawls that are running now, one entry for each web, file system or data store crawl configuration. It is the same information as "Running Crawls" on the Crawling Info page of the admin console (see :doc:`../../admin/crawlinginfo-guide`).
 
 Request
 -------

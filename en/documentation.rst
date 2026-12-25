@@ -19,7 +19,7 @@ If you are new to |Fess|, start with the :doc:`quick-start`: with Docker, a sear
 
 - :doc:`Administration <15.10/admin/index>`
 
-  How to operate every page of the |Fess| administration screen, from the dashboard and crawl settings to dictionaries, users and roles, logs, and backups.
+  How to operate every page of the |Fess| admin console, from the dashboard and crawl settings to dictionaries, users and roles, logs, and backups.
 
 - :doc:`API <15.10/api/index>`
 

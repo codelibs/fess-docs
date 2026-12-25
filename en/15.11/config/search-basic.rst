@@ -137,7 +137,7 @@ Search Result Sorting
 =====================
 
 Search results are sorted by relevance by default.
-You can specify the following sort orders via administration screen settings or API parameters:
+You can specify the following sort orders via admin console settings or API parameters:
 
 - Relevance order (``score``, default)
 - Last modified date order (``last_modified``)
@@ -182,7 +182,7 @@ Suggest Feature
 When entering text in the search box, suggestions (autocomplete) are displayed.
 Suggestions are generated based on past search keywords and popular search keywords.
 
-The suggest feature can be enabled/disabled in the "General" settings on the administration screen.
+The suggest feature can be enabled/disabled in the "General" settings on the admin console.
 
 Search Logs
 ===========

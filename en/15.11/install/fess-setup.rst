@@ -221,7 +221,7 @@ Managing Plugins
 
 These commands work on the plugin directory ``app/WEB-INF/plugin`` of the |Fess| installation.
 Restart |Fess| after installing, upgrading or removing plugins. Plugins can also be managed from
-the System > Plugin page in the administration screen; see :doc:`../admin/plugin-guide`.
+the System > Plugin page in the admin console; see :doc:`../admin/plugin-guide`.
 
 ``install plugin``, ``list plugins``, ``list installed``, ``upgrade plugins``, ``remove plugin`` and ``check`` accept ``--dest <dir>``. It names the plugin directory to use instead of ``app/WEB-INF/plugin``: the directory that holds the plugin jars itself, not its parent. A relative path is resolved from the current directory, not from the |Fess| directory. For ``install opensearch`` and ``install nodejs``, ``--dest`` is instead the directory the archive is extracted into.
 
@@ -317,7 +317,7 @@ Without Internet Access
 -----------------------
 
 ``install plugin``, ``list plugins`` and ``upgrade plugins`` get plugins from repositories on the
-Internet. The install page under System > Plugin in the administration screen also gets the list of
+Internet. The install page under System > Plugin in the admin console also gets the list of
 installable plugins from the repositories (``plugin.repositories``), so it cannot show the list where
 there is no outside access.
 
@@ -362,7 +362,7 @@ that theme, and ``--version`` is the version for every name that has none of its
 
 The archive is checked against the SHA-1 checksum the Maven repository publishes, and extracted
 into ``app/themes/<name>``. A theme already installed under that name is kept as a backup for the
-same period as one replaced from the administration screen (default 7 days,
+same period as one replaced from the admin console (default 7 days,
 ``theme.upload.attic.retention.days``).
 
 The download, the extraction and the manifest check all happen before anything installed is

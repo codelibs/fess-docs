@@ -127,7 +127,7 @@ Crawler Proxy Configuration
 Basic Configuration
 ~~~~~~~~~~~~~~~~~~~
 
-In the crawl configuration settings on the administration screen, specify the following parameters:
+In the crawl configuration settings on the admin console, specify the following parameters:
 
 ::
 
@@ -202,7 +202,7 @@ HTTP Communication Settings
 File Upload Limits
 ------------------
 
-You can limit file upload sizes from the administration screen.
+You can limit file upload sizes from the admin console.
 
 .. list-table::
    :header-rows: 1
@@ -310,7 +310,7 @@ For details, see :doc:`security-virtual-host`.
 Basic Configuration
 -------------------
 
-Configure virtual hosts from the admin UI "System > General" (``virtual.host.headers``).
+Configure virtual hosts from the admin console "System > General" (``virtual.host.headers``).
 Specify one virtual host per line in the format ``Host:hostname[:port]=virtualHostName``.
 The default is empty (unset), and the virtual host feature is disabled.
 

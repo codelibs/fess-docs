@@ -249,7 +249,7 @@ S3 access requires authentication credentials. Add the following to "Config Para
 .. note::
    Amazon S3 and S3-compatible storage support comes from the ``fess-storage-s3`` plugin, which
    is not part of the distribution. Install it from the System > Plugin page in the
-   administration screen, or with ``bin/fess-setup install plugin fess-storage-s3``.
+   admin console, or with ``bin/fess-setup install plugin fess-storage-s3``.
 
 Crawling Google Cloud Storage Buckets
 -------------------------------------
@@ -276,7 +276,7 @@ GCS access requires authentication credentials. Add the following to "Config Par
 
 .. note::
    Google Cloud Storage support comes from the ``fess-storage-gcs`` plugin, which is not part of
-   the distribution. Install it from the System > Plugin page in the administration screen,
+   the distribution. Install it from the System > Plugin page in the admin console,
    or with ``bin/fess-setup install plugin fess-storage-gcs``.
 
 Related Pages

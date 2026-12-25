@@ -309,7 +309,7 @@ LDAP Configuration
 ==================
 
 LDAP configuration is required to retrieve group information for users authenticated via Windows Integrated Authentication.
-Configure LDAP settings in the |Fess| admin panel under "System" -> "General".
+Configure LDAP settings in the |Fess| admin console under "System" -> "General".
 
 .. list-table::
    :header-rows: 1
@@ -336,7 +336,7 @@ Configure LDAP settings in the |Fess| admin panel under "System" -> "General".
    |Fess| reads the ``memberOf`` attribute of the user one level deep, so nested groups (a group
    that is a member of another group) are not expanded by default. To reflect AD nested groups,
    set ``(member:1.2.840.113556.1.4.1941:=%s)`` as the Group Filter (``ldap.group.filter``) under
-   "System" → "General" in the administration UI. The expansion runs asynchronously after login,
+   "System" → "General" in the admin console. The expansion runs asynchronously after login,
    so the login entry in the audit log records only the groups resolved before it completed.
 
 Browser Settings
@@ -493,7 +493,7 @@ Authentication fails after the service account password is changed
 
 The server credential is obtained on the first login and, as long as no ``spnego.*`` setting changes, cached for the lifetime of the process.
 Restart |Fess| after changing the service account password in AD or replacing the keytab.
-A change to a ``spnego.*`` setting does not need a restart, whether it is saved on the admin screen or made by editing ``system.properties``.
+A change to a ``spnego.*`` setting does not need a restart, whether it is saved on the admin console or made by editing ``system.properties``.
 |Fess| compares the settings at every login, and after a change it builds SPNEGO again from the new values at the next login.
 A handshake that is in progress during the rebuild can fail once; the browser then tries again.
 Only the settings are compared, so replacing a keytab, or editing the contents of ``krb5.conf`` or the login configuration file without changing a setting, still needs a restart, as described above.

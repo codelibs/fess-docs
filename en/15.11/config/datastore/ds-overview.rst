@@ -116,7 +116,7 @@ Installing Connectors
 Installing Plugins
 ------------------
 
-Data Store Connector plugins can be installed from the admin UI.
+Data Store Connector plugins can be installed from the admin console.
 
 1. Log in to the admin console
 2. Go to "System" -> "Plugin"

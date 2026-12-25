@@ -7,7 +7,7 @@ Label-Specified Search (Category Search)
 
 By adding label information to categorize search target documents, you can perform filtered searches by specifying labels at search time. By using labels, for example, you can limit the search scope by department, site, or document type.
 
-By registering labels in advance in the administration screen, label-based filtering becomes available on the search screen. Available labels can be selected from a dropdown menu at search time, and multiple labels can be selected; if multiple labels are selected, documents that have any of the selected labels become the search target. If no labels are registered, the label dropdown box will not be displayed.
+By registering labels in advance in the admin console, label-based filtering becomes available on the search screen. Available labels can be selected from a dropdown menu at search time, and multiple labels can be selected; if multiple labels are selected, documents that have any of the selected labels become the search target. If no labels are registered, the label dropdown box will not be displayed.
 
 .. note::
     Since permissions can be set for labels, only the labels that the searching user is authorized to access are displayed in the dropdown. In addition, the labels displayed may differ depending on the virtual host or locale (language). Therefore, even if labels are registered, they may not appear in the dropdown for some users.

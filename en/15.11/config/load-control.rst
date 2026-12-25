@@ -12,7 +12,7 @@ Overview
 - Real-time monitoring of OpenSearch cluster CPU usage
 - Independent thresholds for web requests and API requests
 - Returns HTTP 429 (Too Many Requests) when thresholds are exceeded
-- Admin panel, login, health check, and static resources are excluded from control
+- Admin console, login, health check, and static resources are excluded from control
 - Disabled by default (threshold=100)
 
 **Adaptive Load Control** (``adaptive.load.control``):
@@ -81,7 +81,7 @@ When a request arrives, LoadControlFilter processes it in the following order:
 
 **Excluded requests:**
 
-- Paths starting with ``/admin`` (admin panel)
+- Paths starting with ``/admin`` (admin console)
 - Paths starting with ``/error`` (error pages)
 - Paths starting with ``/login`` (login pages)
 - ``/api/v1/health`` and ``/api/v2/health`` (health check, so that a container's liveness probe does not fail under high load and restart Fess)
@@ -184,7 +184,7 @@ These protect the system using different approaches.
      - HTTP 429
    * - Scope
      - All HTTP requests
-     - Web requests / API requests (admin panel etc. excluded)
+     - Web requests / API requests (admin console etc. excluded)
 
 Combining both features enables more robust system protection.
 
