@@ -151,8 +151,8 @@
 
 .. note::
    관리 화면에서의 로그 레벨 변경은 실행 중인 인스턴스에만 반영됩니다.
-   재시작 후에는 ``fess.in.sh`` 의 ``FESS_LOG_LEVEL`` 설정값으로 돌아갑니다.
-   영구적으로 변경하려면 ``fess.in.sh`` 의 ``FESS_LOG_LEVEL`` 을 편집하십시오.
+   재시작 후에는 시작 스크립트의 설정값으로 돌아갑니다.
+   영구적으로 변경하려면 Linux / macOS에서는 ``fess.in.sh`` 의 ``FESS_LOG_LEVEL`` 을, Windows에서는 ``fess.in.bat`` 의 ``-Dfess.log.level`` 을 편집하십시오(Windows 서비스의 경우에는 "환경 변수를 통한 설정"을 참조하십시오).
 
 설정 파일을 통한 변경
 ----------------------
@@ -164,6 +164,8 @@
 
 - **Zip 설치**: ``app/WEB-INF/classes/log4j2.xml``
 - **RPM/DEB 패키지**: ``/usr/share/fess/app/WEB-INF/classes/log4j2.xml``
+
+크롤링, 추천 생성, 썸네일 생성, 청크 처리는 별도 프로세스로 실행되며, ``app/WEB-INF/env/{crawler,suggest,thumbnail,chunk}/resources/log4j2.xml`` 을 사용합니다.
 
 기본 설정 예
 ~~~~~~~~~~~~~~
@@ -216,6 +218,8 @@ Linux 환경에서는 시스템 시작 시 ``fess.in.sh`` 의 ``FESS_LOG_LEVEL``
    ::
 
        set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.log.level=debug
+
+   ``bin\service.bat`` 로 등록한 Windows 서비스에서는 ``service.bat`` 의 ``FESS_PARAMS`` 에 있는 ``-Dfess.log.level=warn`` 이 우선합니다. 해당 값을 편집하고 서비스를 다시 등록하십시오.
 
 크롤러 로그 설정
 ====================

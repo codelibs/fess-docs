@@ -151,8 +151,8 @@ La méthode la plus simple consiste à modifier via l'interface d'administration
 
 .. note::
    Les modifications du niveau de journalisation dans l'interface d'administration ne s'appliquent qu'à l'instance en cours d'exécution.
-   Après le redémarrage, le niveau revient à la valeur ``FESS_LOG_LEVEL`` configurée dans ``fess.in.sh``.
-   Pour des modifications permanentes, éditez ``FESS_LOG_LEVEL`` dans ``fess.in.sh``.
+   Après le redémarrage, le niveau revient à la valeur configurée dans le script de démarrage.
+   Pour des modifications permanentes, éditez ``FESS_LOG_LEVEL`` dans ``fess.in.sh`` sous Linux / macOS, ou ``-Dfess.log.level`` dans ``fess.in.bat`` sous Windows (pour un service Windows, voir « Configuration via les variables d'environnement »).
 
 Modification via le fichier de configuration
 --------------------------------------------
@@ -164,6 +164,8 @@ Emplacement du fichier de configuration
 
 - **Installation Zip** : ``app/WEB-INF/classes/log4j2.xml``
 - **Paquets RPM/DEB** : ``/usr/share/fess/app/WEB-INF/classes/log4j2.xml``
+
+L'exploration, les suggestions, la génération de miniatures et le traitement des chunks s'exécutent comme des processus séparés, qui utilisent ``app/WEB-INF/env/{crawler,suggest,thumbnail,chunk}/resources/log4j2.xml``.
 
 Exemples de configuration de base
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -217,6 +219,8 @@ La valeur par défaut est ``warn``.
    ::
 
        set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.log.level=debug
+
+   Dans un service Windows enregistré avec ``bin\service.bat``, ``-Dfess.log.level=warn`` dans ``FESS_PARAMS`` de ``service.bat`` est prioritaire. Modifiez cette valeur et enregistrez à nouveau le service.
 
 Configuration des journaux d'exploration
 ========================================

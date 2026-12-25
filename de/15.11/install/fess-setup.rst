@@ -2,7 +2,7 @@
 Der Befehl fess-setup
 ======================
 
-``bin/fess-setup`` (unter Windows ``bin\fess-setup.bat``) liegt dem ZIP-Paket von |Fess| bei.
+``bin/fess-setup`` (unter Windows ``bin\fess-setup.bat``) liegt den ZIP-, RPM- und DEB-Paketen von |Fess| bei (die Beispielpfade unten sind die des ZIP-Pakets).
 Es installiert, was |Fess| benötigt, aber nicht mitliefert: OpenSearch mit den von |Fess|
 benötigten Plugins, Node.js für die Playwright-Plugins, |Fess|-Plugins und Themes. Außerdem prüft es eine
 Installation. Zudem setzt es das Anfangspasswort des Benutzers ``admin`` und den Chiffrierschlüssel (``init``). Außerdem kann der Befehl gespeicherte Werte auf einen neuen Verschlüsselungsschlüssel umstellen (``rekey``).
@@ -138,6 +138,8 @@ Playwright-Crawler und ``fess-thumbnail-playwright`` für Thumbnails), nach ``no
 |Fess|-Verzeichnisses, gibt der Befehl stattdessen die ``PLAYWRIGHT_NODEJS_PATH``-Zeile aus, die in
 ``bin/fess.in.sh`` einzutragen ist. ``--version`` wählt eine andere Node.js-Version. Zum
 Playwright-Crawler siehe :doc:`../config/crawler-advanced`.
+
+Ein Windows-Dienst erhält die von ``fess.in.bat`` gesetzten Umgebungsvariablen nicht. Setzen Sie ``PLAYWRIGHT_NODEJS_PATH`` daher als Systemumgebungsvariable, um es in einem Dienst zu verwenden.
 
 Anfangseinstellungen
 ====================

@@ -100,9 +100,13 @@ OpenSearch のセキュリティプラグイン有効化
 
 5. |Fess| 側で OpenSearch への接続情報を設定します。
 
-   接続先 URL は環境変数 ``SEARCH_ENGINE_HTTP_URL`` で指定します（``bin/fess.in.sh`` またはサービスの環境設定ファイルを編集します。既定値は ``fess_config.properties`` の ``search_engine.http.url``）::
+   Linux / macOS では、接続先 URL を環境変数 ``SEARCH_ENGINE_HTTP_URL`` で指定します（``bin/fess.in.sh`` またはサービスの環境設定ファイルを編集します。既定値は ``fess_config.properties`` の ``search_engine.http.url``）::
 
        SEARCH_ENGINE_HTTP_URL=https://opensearch:9200
+
+   Windows の ZIP 版はこの環境変数を参照しません。``bin\fess.in.bat`` の次の行の ``REM`` を削除して指定します（Windows サービスに登録している場合は、登録し直してください）::
+
+       set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.search_engine.http_address=https://opensearch:9200
 
    認証情報は ``fess_config.properties`` の以下のプロパティで指定します（zip・RPM・DEB パッケージには ``SEARCH_ENGINE_USERNAME`` / ``SEARCH_ENGINE_PASSWORD`` という環境変数はありません。docker-fess のイメージでは使えます）::
 

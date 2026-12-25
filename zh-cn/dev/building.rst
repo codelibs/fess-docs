@@ -415,7 +415,7 @@ GitHub Actions
 
 **错误: Java 版本过旧**
 
-请使用 Java 21 及以上：
+请使用 Java 21：
 
 .. code-block:: bash
 

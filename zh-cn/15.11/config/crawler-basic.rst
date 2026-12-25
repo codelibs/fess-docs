@@ -594,11 +594,19 @@ base64 会将 n 字节变为 4 * ceil(n / 3) 个字符，因此请保持以下�
 **从代理服务器排除特定主机：**
 
 从代理排除的主机不在爬取配置的配置参数中设置，而是通过JVM系统属性配置。
-请在 ``fess.in.sh`` （Linux/Mac）或 ``fess.in.bat`` （Windows） 中设置环境变量 ``FESS_NON_PROXY_HOSTS``\ 。
+在 Linux / macOS 上，请在 ``fess.in.sh`` 等文件中设置环境变量 ``FESS_NON_PROXY_HOSTS``\ 。
 
 ::
 
     export FESS_NON_PROXY_HOSTS="localhost|127.0.0.1|*.example.com"
+
+在 Windows 上，请在 ``bin\fess.in.bat`` 的末尾添加下面这一行。由于值中包含 ``|``，需要用引号括起来。
+
+.. code-block:: bat
+
+    set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dhttp.nonProxyHosts="localhost|127.0.0.1|*.example.com"
+
+如果将 |Fess| 作为 Windows 服务运行，修改后请执行 ``bin\service.bat remove`` 和 ``bin\service.bat install`` 重新注册服务。
 
 所有爬取配置共用的代理配置
 --------------------------
@@ -626,6 +634,15 @@ base64 会将 n 字节变为 4 * ceil(n / 3) 个字符，因此请保持以下�
     export FESS_PROXY_HOST=proxy.example.com
     export FESS_PROXY_PORT=8080
     export FESS_NON_PROXY_HOSTS="localhost|127.0.0.1|*.example.com"
+
+在 Windows 上，请使用 ``set`` 代替 ``export``。如果写在启动脚本中，请添加在设置代理的部分之前。
+
+.. code-block:: bat
+
+    set FESS_PROXY_HOST=proxy.example.com
+    set FESS_PROXY_PORT=8080
+
+关于在 Windows 上指定从代理排除的主机的方法，请参阅上文的“从代理服务器排除特定主机”。
 
 .. note::
    ``FESS_PROXY_HOST`` / ``FESS_PROXY_PORT`` 同时适用于HTTP和HTTPS。

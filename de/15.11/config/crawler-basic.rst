@@ -624,11 +624,19 @@ Fügen Sie in der Verwaltungsoberfläche in der Crawl-Konfiguration unter „Kon
 **Bestimmte Hosts vom Proxy ausschließen:**
 
 Hosts, die vom Proxy ausgeschlossen werden sollen, werden nicht in den Konfigurationsparametern der Crawl-Konfiguration, sondern über JVM-Systemeigenschaften konfiguriert.
-Setzen Sie die Umgebungsvariable ``FESS_NON_PROXY_HOSTS`` in ``fess.in.sh`` (Linux/Mac) oder ``fess.in.bat`` (Windows).
+Setzen Sie unter Linux / macOS die Umgebungsvariable ``FESS_NON_PROXY_HOSTS``, zum Beispiel in ``fess.in.sh``.
 
 ::
 
     export FESS_NON_PROXY_HOSTS="localhost|127.0.0.1|*.example.com"
+
+Fügen Sie unter Windows die folgende Zeile am Ende von ``bin\fess.in.bat`` hinzu. Der Wert enthält ``|``, setzen Sie ihn daher in Anführungszeichen.
+
+.. code-block:: bat
+
+    set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dhttp.nonProxyHosts="localhost|127.0.0.1|*.example.com"
+
+Wenn Sie |Fess| als Windows-Dienst betreiben, registrieren Sie den Dienst nach der Änderung mit ``bin\service.bat remove`` und ``bin\service.bat install`` neu.
 
 Proxy gemeinsam für alle Crawl-Konfigurationen
 ----------------------------------------------
@@ -660,6 +668,15 @@ Diese werden in JVM-Systemeigenschaften (``-Dhttp.proxyHost`` usw.) umgewandelt:
     export FESS_PROXY_HOST=proxy.example.com
     export FESS_PROXY_PORT=8080
     export FESS_NON_PROXY_HOSTS="localhost|127.0.0.1|*.example.com"
+
+Unter Windows verwenden Sie ``set`` statt ``export``. Wenn Sie sie in das Startskript schreiben, fügen Sie sie vor dem Teil ein, der den Proxy einrichtet.
+
+.. code-block:: bat
+
+    set FESS_PROXY_HOST=proxy.example.com
+    set FESS_PROXY_PORT=8080
+
+Wie Sie unter Windows Hosts angeben, die vom Proxy ausgeschlossen werden sollen, ist oben unter „Bestimmte Hosts vom Proxy ausschließen“ beschrieben.
 
 .. note::
    ``FESS_PROXY_HOST`` / ``FESS_PROXY_PORT`` gelten sowohl für HTTP als auch für HTTPS.

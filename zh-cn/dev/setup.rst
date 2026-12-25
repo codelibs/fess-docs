@@ -31,7 +31,7 @@
 --------------
 
 - **OS**: Windows 10/11、macOS 11 及以上、Linux（Ubuntu 20.04 及以上等）
-- **Java**: JDK 21 及以上
+- **Java**: JDK 21
 - **Maven**: 3.x 及以上
 - **Git**: 2.x 及以上
 - **IDE**: Eclipse、IntelliJ IDEA、VS Code 等
@@ -42,7 +42,7 @@
 Java 的安装
 -----------------
 
-|Fess| 的开发需要 Java 21 及以上。
+|Fess| 的开发需要 Java 21。
 
 Eclipse Temurin 的安装（推荐）
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -576,7 +576,7 @@ OpenSearch 的位置：
 
     [ERROR] Failed to execute goal ... requires at least Java 21
 
-解决方法：安装 Java 21 及以上，并适当设置 ``JAVA_HOME``\ 。
+解决方法：安装 Java 21，并适当设置 ``JAVA_HOME``\ 。
 
 **错误: 依赖库下载失败**
 

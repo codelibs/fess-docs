@@ -34,7 +34,7 @@ Fess를 1대로 운영하더라도 메모리 설정은 다음과 같이 나뉘�
      - 설정하는 곳
    * - Fess 본체
      - 검색 화면, 관리 화면, API, 스케줄러
-     - ZIP 버전은 최소 256m·최대 2g, RPM/DEB 버전과 Docker 이미지는 512m
+     - ZIP 버전은 최소 256m·최대 2g(Windows에서는 최대 1g), RPM/DEB 버전과 Docker 이미지는 512m
      - 환경 변수 ``FESS_HEAP_SIZE``
    * - 크롤러
      - 크롤링 작업마다 시작되는 별도 JVM
@@ -117,7 +117,7 @@ Docker의 경우 ``compose.yaml``\ 의 ``fess01``\ 의 ``environment``\ 에 ``FE
 먼저 :doc:`guide-10`\ 의 절차로 백업을 받아 두십시오.
 
 RPM 버전은 ``/etc/sysconfig/fess``, DEB 버전은 ``/etc/default/fess``\ 의 ``FESS_HEAP_SIZE=512m``\ 를 수정하고 Fess를 재시작합니다.
-ZIP 버전은 Fess를 시작하는 환경에서 ``FESS_HEAP_SIZE``\ 를 export합니다.
+ZIP 버전은 Fess를 시작하는 환경에서 ``FESS_HEAP_SIZE``\ 를 설정합니다(Linux / macOS에서는 ``export``, Windows에서는 ``set``). Windows 서비스의 경우에는 설정한 후 ``service.bat remove``\ 와 ``service.bat install``\ 로 서비스를 다시 등록합니다.
 
 반영되었는지는 실행 중인 프로세스의 인수로 확인합니다.
 Docker의 경우는 다음과 같습니다.
@@ -130,7 +130,7 @@ Docker의 경우는 다음과 같습니다.
 
 ``-Xmx`` 다음 줄이 해당 프로세스의 종류입니다.
 ``FessBoot``\ 는 Fess 본체, ``exec.Crawler``\ 는 크롤러입니다.
-RPM/DEB 버전과 ZIP 버전에서는 ``sh -c`` 안의 명령부터 뒤를 Fess 서버에서 직접 실행합니다.
+Linux의 RPM/DEB 버전과 ZIP 버전에서는 ``sh -c`` 안의 명령부터 뒤를 Fess 서버에서 직접 실행합니다.
 
 크롤러의 힙 변경
 ----------------
@@ -249,7 +249,7 @@ Fess에는 접속 대상과 사전 위치를 2개의 환경 변수로 지정합�
 Fess는 사전 파일을 ``configsync`` 플러그인을 통해 쓰므로, Fess 서버에서 그 디렉터리를 마운트할 필요는 없습니다.
 설정하지 않으면 Fess는 인덱스를 만들 수 없어 시작되지 않습니다.
 
-설정하는 곳은 RPM 버전이 ``/etc/sysconfig/fess``, DEB 버전이 ``/etc/default/fess``, ZIP 버전이 ``bin/fess.in.sh``\ 입니다.
+설정하는 곳은 RPM 버전이 ``/etc/sysconfig/fess``, DEB 버전이 ``/etc/default/fess``, ZIP 버전이 ``bin/fess.in.sh``\ 입니다. Windows의 ZIP 버전은 ``bin\fess.in.bat``\ 을 사용하며, URL은 환경 변수 ``SEARCH_ENGINE_HTTP_URL``\ 이 아니라 ``-Dfess.search_engine.http_address`` 줄에서 설정합니다.
 Docker에서는 ``compose-opensearch3.yaml``\ 을 사용하지 않고, ``compose.yaml``\ 의 ``fess01``\ 의 ``environment``\ 에서 지정합니다.
 v15.10.0의 ``compose.yaml``\ 의 ``fess01``\ 에는 ``search01``\ 을 기다리는 ``depends_on``\ 이 있어, ``search01``\ 을 정의하지 않는 구성에서는 ``service "fess01" depends on undefined service "search01"``\ 라는 오류로 시작할 수 없습니다.
 ``depends_on``\ 부터 ``condition: service_healthy``\ 까지의 3줄을 삭제합니다.

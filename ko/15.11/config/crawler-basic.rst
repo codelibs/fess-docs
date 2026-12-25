@@ -619,11 +619,19 @@ base64에서는 n바이트가 4 * ceil(n / 3) 문자가 되므로 다음 대소 
 **특정 호스트를 프록시에서 제외:**
 
 프록시에서 제외할 호스트는 크롤링 설정의 설정 파라미터가 아닌 JVM 시스템 프로퍼티로 설정합니다.
-``fess.in.sh`` (Linux/Mac) 또는 ``fess.in.bat`` (Windows)에서 환경 변수 ``FESS_NON_PROXY_HOSTS`` 를 설정하십시오.
+Linux / macOS에서는 ``fess.in.sh`` 등에서 환경 변수 ``FESS_NON_PROXY_HOSTS`` 를 설정하십시오.
 
 ::
 
     export FESS_NON_PROXY_HOSTS="localhost|127.0.0.1|*.example.com"
+
+Windows에서는 다음 줄을 ``bin\fess.in.bat`` 끝에 추가하십시오. 값에 ``|`` 가 포함되어 있으므로 따옴표로 묶습니다.
+
+.. code-block:: bat
+
+    set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dhttp.nonProxyHosts="localhost|127.0.0.1|*.example.com"
+
+|Fess| 를 Windows 서비스로 실행하는 경우에는 변경 후 ``bin\service.bat remove`` 와 ``bin\service.bat install`` 을 실행하여 다시 등록합니다.
 
 모든 크롤링 설정에 공통인 프록시 설정
 --------------------------------------
@@ -655,6 +663,15 @@ base64에서는 n바이트가 4 * ceil(n / 3) 문자가 되므로 다음 대소 
     export FESS_PROXY_HOST=proxy.example.com
     export FESS_PROXY_PORT=8080
     export FESS_NON_PROXY_HOSTS="localhost|127.0.0.1|*.example.com"
+
+Windows 에서는 ``export`` 대신 ``set`` 을 사용합니다. 시작 스크립트에 작성하는 경우에는 프록시를 설정하는 부분보다 앞에 추가하십시오.
+
+.. code-block:: bat
+
+    set FESS_PROXY_HOST=proxy.example.com
+    set FESS_PROXY_PORT=8080
+
+Windows에서 프록시에서 제외할 호스트를 지정하는 방법은 위의 "특정 호스트를 프록시에서 제외"를 참조하십시오.
 
 .. note::
    ``FESS_PROXY_HOST`` / ``FESS_PROXY_PORT`` 는 HTTP와 HTTPS 양쪽에 적용됩니다.

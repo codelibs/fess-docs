@@ -31,7 +31,7 @@ Environnement de développement
 Environnement recommandé
 --------------------------
 
-- **JDK** : OpenJDK 21 ou supérieur
+- **JDK** : OpenJDK 21
 - **IDE** : IntelliJ IDEA / Eclipse / VS Code
 - **Outil de build** : Maven (le build n'impose pas de version minimale, mais une version 3.x récente prenant en charge Java 21 est recommandée)
 - **Git** : gestion de versions

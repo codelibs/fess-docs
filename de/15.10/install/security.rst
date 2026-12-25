@@ -100,9 +100,13 @@ Aktivierung des OpenSearch-Sicherheits-Plugins
 
 5. Konfigurieren Sie auf Seiten von |Fess| die Verbindung zu OpenSearch.
 
-   Geben Sie die Verbindungs-URL über die Umgebungsvariable ``SEARCH_ENGINE_HTTP_URL`` an (bearbeiten Sie ``bin/fess.in.sh`` oder die Umgebungsdatei des Dienstes; der Standardwert stammt aus ``search_engine.http.url`` in ``fess_config.properties``)::
+   Geben Sie unter Linux / macOS die Verbindungs-URL über die Umgebungsvariable ``SEARCH_ENGINE_HTTP_URL`` an (bearbeiten Sie ``bin/fess.in.sh`` oder die Umgebungsdatei des Dienstes; der Standardwert stammt aus ``search_engine.http.url`` in ``fess_config.properties``)::
 
        SEARCH_ENGINE_HTTP_URL=https://opensearch:9200
+
+   Das Windows-ZIP-Paket liest diese Variable nicht. Entfernen Sie ``REM`` aus der folgenden Zeile in ``bin\fess.in.bat`` (ist Fess als Windows-Dienst registriert, registrieren Sie den Dienst erneut)::
+
+       set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.search_engine.http_address=https://opensearch:9200
 
    Geben Sie die Zugangsdaten über die folgenden Eigenschaften in ``fess_config.properties`` an (die ZIP-, RPM- und DEB-Pakete kennen die Umgebungsvariablen ``SEARCH_ENGINE_USERNAME`` / ``SEARCH_ENGINE_PASSWORD`` nicht; die docker-fess-Images unterstützen sie)::
 

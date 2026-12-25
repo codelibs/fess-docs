@@ -151,8 +151,8 @@
 
 .. note::
    管理画面でのログレベル変更は実行中のインスタンスにのみ反映されます。
-   再起動後は ``fess.in.sh`` の ``FESS_LOG_LEVEL`` 設定値に戻ります。
-   永続的に変更するには、 ``fess.in.sh`` の ``FESS_LOG_LEVEL`` を編集してください。
+   再起動後は起動スクリプトの設定値に戻ります。
+   永続的に変更するには、Linux / macOS では ``fess.in.sh`` の ``FESS_LOG_LEVEL`` 、Windows では ``fess.in.bat`` の ``-Dfess.log.level`` を編集してください（Windows サービスの場合は「環境変数による設定」を参照）。
 
 設定ファイルによる変更
 ----------------------
@@ -164,6 +164,8 @@
 
 - **Zipインストール**: ``app/WEB-INF/classes/log4j2.xml``
 - **RPM/DEBパッケージ**: ``/usr/share/fess/app/WEB-INF/classes/log4j2.xml``
+
+クローラー、サジェスト、サムネイル生成、チャンク処理は別のプロセスで実行され、``app/WEB-INF/env/{crawler,suggest,thumbnail,chunk}/resources/log4j2.xml`` を使います。
 
 基本的な設定例
 ~~~~~~~~~~~~~~
@@ -217,6 +219,8 @@ Linux環境では ``fess.in.sh`` で ``FESS_LOG_LEVEL`` を設定します。
    ::
 
        set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.log.level=debug
+
+   ``bin\service.bat`` で登録した Windows サービスでは、``service.bat`` の ``FESS_PARAMS`` の ``-Dfess.log.level=warn`` が優先されます。こちらを編集して、サービスを登録し直してください。
 
 クローラーログの設定
 ====================

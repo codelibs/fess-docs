@@ -26,7 +26,7 @@ To participate in |Fess| development, the following knowledge will be helpful:
 
 **Required**
 
-- Basic Java programming knowledge (Java 21 or later)
+- Basic Java programming knowledge (Java 21)
 - Basic usage of Git and GitHub
 - Basic usage of Maven
 
@@ -80,7 +80,7 @@ If you want to start developing |Fess| right away, follow these steps:
 
    The following tools are required for development:
 
-   - Java 21 or later
+   - Java 21
    - Maven 3.x or later
    - Git
    - IDE (Eclipse, IntelliJ IDEA, etc.)

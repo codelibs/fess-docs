@@ -77,7 +77,7 @@ OpenSearch의 스냅샷 기능을 사용하여 인덱스의 백업과 복원을 
     }'
 
 .. note::
-   |Fess| 는 기본적으로 9200 포트의 OpenSearch에 접속합니다(ZIP 버전은 ``bin/fess.in.sh`` 의 ``SEARCH_ENGINE_HTTP_URL`` , 패키지 버전은 환경 설정 파일 ``/etc/sysconfig/fess`` (RPM) 또는 ``/etc/default/fess`` (DEB)). 다른 포트에서 OpenSearch를 운영하는 경우 포트 번호를 변경하십시오.
+   |Fess| 는 기본적으로 9200 포트의 OpenSearch에 접속합니다(ZIP 버전은 ``bin/fess.in.sh`` 의 ``SEARCH_ENGINE_HTTP_URL`` , Windows의 ZIP 버전은 ``bin\fess.in.bat`` 의 ``-Dfess.search_engine.http_address`` , 패키지 버전은 환경 설정 파일 ``/etc/sysconfig/fess`` (RPM) 또는 ``/etc/default/fess`` (DEB)). 다른 포트에서 OpenSearch를 운영하는 경우 포트 번호를 변경하십시오.
 
 **AWS S3 리포지토리의 경우:**
 

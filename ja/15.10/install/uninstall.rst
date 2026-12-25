@@ -31,6 +31,9 @@
 
        $ cp -r /path/to/fess/app/WEB-INF/conf /backup/
        $ cp -r /path/to/fess/app/WEB-INF/classes /backup/
+       $ cp /path/to/fess/bin/fess.in.sh /backup/
+
+   Windows の ZIP 版では、``app\WEB-INF\conf`` 、``app\WEB-INF\classes`` 、``bin\fess.in.bat`` をコピーします（``bin\service.bat`` を編集した場合は、それもコピーします）。
 
    RPM/DEB 版::
 
@@ -53,6 +56,13 @@ ZIP 版::
     $ kill <fess_pid>
     $ kill <opensearch_pid>
 
+ZIP 版（Windows）::
+
+    C:\fess-15.10.0> bin\service.bat stop
+    C:\fess-15.10.0> bin\service.bat remove
+
+Windows サービスは、ディレクトリを削除する前に削除してください。サービスに登録していない場合は、``fess.bat`` と OpenSearch を実行しているコンソールで ``Ctrl+C`` を押します。
+
 RPM/DEB 版::
 
     $ sudo systemctl stop fess.service
@@ -67,6 +77,11 @@ ZIP 版のアンインストール
 
 ステップ 1: Fess の削除
 ---------------------
+
+.. warning::
+
+   ``bin/fess-setup install opensearch`` で導入した OpenSearch は、|Fess| のディレクトリの ``opensearch/`` にあり、インデックスデータも含まれます。
+   |Fess| のディレクトリを削除すると、OpenSearch とインデックスも削除されます。残す場合は、``opensearch/`` を削除しないでください。
 
 インストールディレクトリを削除します::
 
@@ -385,7 +400,7 @@ Fess のみを削除して OpenSearch を残す
 OpenSearch を他のアプリケーションでも使用している場合、Fess のみを削除できます。
 
 1. Fess を停止
-2. Fess のパッケージまたはディレクトリを削除
+2. Fess のパッケージまたはディレクトリを削除（ ``opensearch/`` に OpenSearch を導入した場合は、``opensearch/`` を残す）
 3. Fess のデータディレクトリを削除（``/var/lib/fess`` など）
 4. OpenSearch 内に作成された |Fess| のインデックスを削除
 

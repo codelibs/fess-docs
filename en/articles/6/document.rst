@@ -27,7 +27,7 @@ Analyzer definition
 
 This time, I will explain using Fess 12.1.2.
 The Fess ZIP file can be obtained from the `download page <https://fess.codelibs.org/ja/downloads.html>`__.
-Extract the ZIP file and execute ``bin/fess.[sh|bat]`` to start.
+Extract the ZIP file and run ``bin/fess`` (``bin\fess.bat`` on Windows) to start.
 
 Access Elasticsearch of Fess and check the operation of Japanese Analyzer.
 Confirmation of word segmentation uses `Analyze API <https://www.elastic.co/guide/en/elasticsearch/reference/6.2/indices-analyze.html>`__ of Elasticsearch.

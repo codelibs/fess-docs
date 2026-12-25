@@ -35,17 +35,17 @@ Fess 웹 애플리케이션의 포트 변경
 Linux 환경 설정
 ~~~~~~~~~~~~~~~~~
 
-Linux 환경에서 포트 번호를 변경하는 경우 ``bin/fess.in.sh`` 를 편집합니다.
+Linux / macOS 환경에서 포트 번호를 변경하는 경우 ``bin/fess.in.sh`` 의 앞부분에 있는 ``FESS_PORT`` 를 설정합니다.
 
 ::
 
-    FESS_JAVA_OPTS="$FESS_JAVA_OPTS -Dfess.port=8080"
+    FESS_PORT=8080
 
 예를 들어 포트 80을 사용하는 경우:
 
 ::
 
-    FESS_JAVA_OPTS="$FESS_JAVA_OPTS -Dfess.port=80"
+    FESS_PORT=80
 
 .. note::
    1024 이하의 포트 번호를 사용하는 경우 root 권한 또는 적절한 권한 설정(CAP_NET_BIND_SERVICE)이 필요합니다.
@@ -60,7 +60,7 @@ Linux 환경에서 포트 번호를 변경하는 경우 ``bin/fess.in.sh`` 를 �
     export FESS_PORT=8080
 
 .. warning::
-   ``FESS_PORT`` 환경 변수는 Linux 환경에서만 사용할 수 있습니다. Windows 환경에서는 ``bin\fess.in.bat`` 의 ``-Dfess.port`` 를 직접 편집하십시오.
+   ``FESS_PORT`` 환경 변수는 Linux / macOS 환경에서만 사용할 수 있습니다. Windows 환경에서는 ``bin\fess.in.bat`` 의 ``-Dfess.port`` 를 직접 편집하십시오.
 
 RPM/DEB 패키지의 경우
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -106,7 +106,8 @@ Windows 환경에서는 ``bin\fess.in.bat`` 의 ``-Dfess.context.path`` 를 직�
 이 설정으로 ``http://localhost:8080/search/`` 에서 접근할 수 있게 됩니다.
 
 .. warning::
-   ``FESS_CONTEXT_PATH`` 환경 변수는 Linux 환경에서만 사용할 수 있습니다. Windows 환경에서는 ``bin\fess.in.bat`` 을 직접 편집하십시오.
+   ``FESS_CONTEXT_PATH`` 환경 변수는 Linux / macOS 환경에서만 사용할 수 있습니다. Windows 환경에서는 ``bin\fess.in.bat`` 을 직접 편집하십시오.
+   ``service.bat`` 로 등록한 Windows 서비스에서는 ``FESS_PARAMS`` 의 ``-Dfess.context.path`` 가 우선하므로, ``service.bat`` 도 편집하고 서비스를 다시 등록하십시오.
 
 .. warning::
    컨텍스트 경로를 변경한 경우 정적 파일의 경로도 적절히 설정해야 합니다.
@@ -191,6 +192,14 @@ SSO 인증과 같은 Java 라이브러리가 프록시를 사용하는 경우에
 
 RPM 패키지에서는 ``/etc/sysconfig/fess``, DEB 패키지에서는 ``/etc/default/fess`` 에 설정합니다.
 
+Windows ZIP 버전에서 프록시에서 제외할 호스트를 지정하려면 다음 줄을 ``bin\fess.in.bat`` 끝에 추가하십시오. 값에 ``|`` 가 포함되어 있으므로 따옴표로 묶습니다.
+
+.. code-block:: bat
+
+    set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dhttp.nonProxyHosts="localhost|*.local|192.168.*"
+
+|Fess| 를 Windows 서비스로 실행하는 경우에는 변경 후 ``bin\service.bat remove`` 와 ``bin\service.bat install`` 을 실행하여 다시 등록합니다.
+
 .. note::
    ``fess_config.properties`` 의 ``http.proxy.*`` 설정은 크롤러의 기본 프록시뿐만 아니라 LLM 연동과 플러그인 다운로드에도 사용됩니다.
    SSO 인증을 포함한 Fess 애플리케이션 전체(JVM 전체의 HTTP 통신)에 프록시를 사용하려면 위의 환경 변수를 설정하십시오.
@@ -247,7 +256,8 @@ OpenSearch 연결 대상 변경
 ``fess_config.properties`` 의 ``search_engine.http.url`` 보다 우선합니다. ZIP 버전의
 ``bin/fess.in.sh`` 와 RPM/DEB 버전의 환경 설정 파일은 이 환경 변수를 기본적으로
 ``http://localhost:9200`` 으로 설정하므로, ``search_engine.http.url`` 을 변경해도 연결
-대상은 바뀌지 않습니다.
+대상은 바뀌지 않습니다. Windows의 ZIP 버전은 이 환경 변수를 읽지
+않습니다.
 
 설정하는 위치는 설치 방법에 따라 다릅니다.
 

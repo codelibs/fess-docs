@@ -415,7 +415,7 @@ Erreurs de compilation
 
 **Erreur : Version Java obsolète**
 
-Utilisez Java 21 ou supérieur :
+Utilisez Java 21 :
 
 .. code-block:: bash
 

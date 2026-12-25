@@ -618,11 +618,19 @@ Dans la configuration d'indexation de l'interface d'administration, ajoutez ce q
 **Exclure des hôtes spécifiques du proxy :**
 
 Les hôtes à exclure du proxy ne sont pas configurés dans les paramètres de configuration de l'indexation, mais via les propriétés système JVM.
-Définissez la variable d'environnement ``FESS_NON_PROXY_HOSTS`` dans ``fess.in.sh`` (Linux/Mac) ou ``fess.in.bat`` (Windows).
+Sous Linux / macOS, définissez la variable d'environnement ``FESS_NON_PROXY_HOSTS``, par exemple dans ``fess.in.sh``.
 
 ::
 
     export FESS_NON_PROXY_HOSTS="localhost|127.0.0.1|*.example.com"
+
+Sous Windows, ajoutez la ligne suivante à la fin de ``bin\fess.in.bat``. La valeur contient ``|`` ; placez-la donc entre guillemets.
+
+.. code-block:: bat
+
+    set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dhttp.nonProxyHosts="localhost|127.0.0.1|*.example.com"
+
+Si vous exécutez |Fess| en tant que service Windows, enregistrez-le à nouveau après la modification avec ``bin\service.bat remove`` et ``bin\service.bat install``.
 
 Proxy commun à toutes les configurations d'indexation
 ------------------------------------------------------
@@ -654,6 +662,15 @@ proxy, définissez les variables d'environnement dans ``fess.in.sh`` (Linux/Mac)
     export FESS_PROXY_HOST=proxy.example.com
     export FESS_PROXY_PORT=8080
     export FESS_NON_PROXY_HOSTS="localhost|127.0.0.1|*.example.com"
+
+Sous Windows, utilisez ``set`` à la place de ``export``. Si vous les écrivez dans le script de démarrage, ajoutez-les avant la partie qui configure le proxy.
+
+.. code-block:: bat
+
+    set FESS_PROXY_HOST=proxy.example.com
+    set FESS_PROXY_PORT=8080
+
+Pour savoir comment spécifier sous Windows les hôtes à exclure du proxy, voir « Exclure des hôtes spécifiques du proxy » ci-dessus.
 
 .. note::
    ``FESS_PROXY_HOST`` / ``FESS_PROXY_PORT`` s'appliquent à la fois à HTTP et à HTTPS.

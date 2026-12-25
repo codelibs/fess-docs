@@ -26,7 +26,7 @@ Für die Mitarbeit an der Entwicklung von |Fess| sind folgende Kenntnisse hilfre
 
 **Erforderlich**
 
-- Grundkenntnisse in Java-Programmierung (Java 21 oder höher)
+- Grundkenntnisse in Java-Programmierung (Java 21)
 - Grundkenntnisse in Git und GitHub
 - Grundkenntnisse in Maven
 
@@ -79,7 +79,7 @@ Wenn Sie sofort mit der |Fess|-Entwicklung beginnen möchten, folgen Sie diesen 
 
    Für die Entwicklung sind folgende Tools erforderlich:
 
-   - Java 21 oder höher
+   - Java 21
    - Maven 3.x oder höher
    - Git
    - IDE (Eclipse, IntelliJ IDEA usw.)

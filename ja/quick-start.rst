@@ -100,13 +100,19 @@ Docker を使用しない場合は、以下の手順で ZIP パッケージか�
 Fess には検索エンジンが同梱されていないため、ZIP パッケージに含まれる ``fess-setup`` コマンドで
 OpenSearch をダウンロードし、Fess に必要なプラグインをインストールします。
 
-ここでの手順はお試し用の起動方法です。本番環境には、Docker を使うか、:doc:`RPM/DEB パッケージ <15.10/install/install-linux>` でインストールすることを推奨します。
-（この手順で起動したFessは簡単な動作確認用としての利用を想定しており、この環境の運用は推奨していません）
+.. note::
+
+   ここでの手順は、Fess を試すための簡易な起動方法です。OpenSearch は認証なしで動作し、サービス登録も行いません。
+   ZIP パッケージ自体は本番環境でも利用できます。本番環境を構築する場合は、
+   :doc:`Windows へのインストール <15.10/install/install-windows>` または
+   :doc:`Linux へのインストール <15.10/install/install-linux>` （Linux では RPM/DEB パッケージを推奨）と、
+   :doc:`セキュリティ設定 <15.10/install/security>` を参照してください。
 
 事前準備
 --------
 
 起動する前に Java 21 をインストールしてください。`Eclipse Temurin <https://adoptium.net/temurin>`__ の Java 21 を推奨します。
+Windows では、環境変数 ``JAVA_HOME`` も設定してください（未設定の場合、``bin\fess.bat`` はエラーで終了します）。
 OpenSearch を事前にインストールする必要はありません。ステップ 2 でインストールします。
 
 .. note::

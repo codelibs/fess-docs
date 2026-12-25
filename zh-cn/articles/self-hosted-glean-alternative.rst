@@ -37,7 +37,7 @@ Glean 官方页面的记载
 Fess 的不同之处
 ===============
 
-- Fess 是需要您与 OpenSearch 一起自行安装和运维的软件。它运行在您自己的服务器或云账户中，可以通过 Docker、Linux（ZIP、RPM、DEB）或 Windows 安装
+- Fess 是需要您与 OpenSearch 一起自行安装和运维的软件。它运行在您自己的服务器或云账户中，可以通过 Docker、Linux（ZIP、RPM、DEB）或 Windows（ZIP）安装
 - 源代码公开，没有许可证费用。费用为服务器和运维工时
 - 索引存放在您运维的 OpenSearch 中。如果使用外部的 LLM 或嵌入服务，问题和文档内容会被发送到该服务
 

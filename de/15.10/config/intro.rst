@@ -18,7 +18,7 @@ Voraussetzungen
 
 Für die Installation und den Betrieb von |Fess| sind folgende Komponenten erforderlich:
 
-- Java 21 oder höher
+- Java 21
 - OpenSearch 3.x
 
 Online-Zugriff

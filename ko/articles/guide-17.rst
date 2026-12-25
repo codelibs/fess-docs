@@ -14,7 +14,7 @@
 - ``fess-ds-example``\ 을 바탕으로 데이터 저장소 플러그인을 빌드하고, Fess에 넣어 문서를 등록한다
 - ``fess-ingest-example``\ 을 바탕으로 등록 전 문서를 가공하는 Ingester를 만든다
 
-전제로, Java 21 이상과 Maven 3을 사용할 수 있고 Fess 15.10이 실행 중이라고 가정합니다(:doc:`guide-02`).
+전제로, Java 21과 Maven 3을 사용할 수 있고 Fess 15.10이 실행 중이라고 가정합니다(:doc:`guide-02`).
 데이터 저장소 설정 화면의 사용법은 :doc:`datastore-basics`\ 에서 설명하므로, 먼저 읽어 두면 절차를 따라가기 쉬워집니다.
 
 플러그인의 종류

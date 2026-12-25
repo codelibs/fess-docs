@@ -77,7 +77,7 @@
     }'
 
 .. note::
-   |Fess| 默认连接 9200 端口的 OpenSearch（ZIP 版为 ``bin/fess.in.sh`` 中的 ``SEARCH_ENGINE_HTTP_URL`` ，软件包版为环境配置文件 ``/etc/sysconfig/fess`` （RPM）或 ``/etc/default/fess`` （DEB））。如果 OpenSearch 监听其他端口，请相应替换端口号。
+   |Fess| 默认连接 9200 端口的 OpenSearch（ZIP 版为 ``bin/fess.in.sh`` 中的 ``SEARCH_ENGINE_HTTP_URL`` ，Windows 的 ZIP 版为 ``bin\fess.in.bat`` 中的 ``-Dfess.search_engine.http_address`` ，软件包版为环境配置文件 ``/etc/sysconfig/fess`` （RPM）或 ``/etc/default/fess`` （DEB））。如果 OpenSearch 监听其他端口，请相应替换端口号。
 
 **AWS S3 仓库：**
 

@@ -180,7 +180,7 @@ FSS는 ``/api/v1``\ 을 호출하므로 15.10에서는 ``fess-webapp-v1-api`` �
    * - 데이터 보관 위치
      - 인덱스는 자체 운영하는 OpenSearch에 둡니다. LLM이나 임베딩에 외부 서비스를 사용하는 경우 질문이나 문서 본문이 해당 서비스로 전송됩니다
    * - 운영 형태
-     - 자체 운영하는 소프트웨어입니다. Docker, Linux(ZIP·RPM·DEB), Windows에 설치할 수 있습니다. Kubernetes에서는 CodeLibs가 공개하는 `Helm 차트 <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__\ 를 사용할 수 있습니다
+     - 자체 운영하는 소프트웨어입니다. Docker, Linux(ZIP·RPM·DEB), Windows(ZIP)에 설치할 수 있습니다. Kubernetes에서는 CodeLibs가 공개하는 `Helm 차트 <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__\ 를 사용할 수 있습니다
    * - 비용과 지원
      - 라이선스 비용은 들지 않습니다. 비용은 서버와 운영 공수입니다. 상용 지원은 `상용 지원 <https://fess.codelibs.org/ko/support-services.html>`__\ 에서 안내하고 있습니다
    * - 변경의 자유도

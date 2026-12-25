@@ -151,8 +151,8 @@ La forma más sencilla es cambiar desde la pantalla de administración.
 
 .. note::
    Los cambios de nivel de registro en la pantalla de administración solo se aplican a la instancia en ejecución.
-   Después del reinicio, se revierte a la configuración ``FESS_LOG_LEVEL`` en ``fess.in.sh``.
-   Para cambios permanentes, edite ``FESS_LOG_LEVEL`` en ``fess.in.sh``.
+   Después del reinicio, se revierte a la configuración del script de inicio.
+   Para cambios permanentes, edite ``FESS_LOG_LEVEL`` en ``fess.in.sh`` en Linux / macOS, o ``-Dfess.log.level`` en ``fess.in.bat`` en Windows (para un servicio de Windows, consulte "Configuración mediante Variables de Entorno").
 
 Cambios mediante Archivo de Configuración
 ------------------------------------------
@@ -164,6 +164,8 @@ Ubicación del Archivo de Configuración
 
 - **Instalación ZIP**: ``app/WEB-INF/classes/log4j2.xml``
 - **Paquetes RPM/DEB**: ``/usr/share/fess/app/WEB-INF/classes/log4j2.xml``
+
+El rastreo, las sugerencias, la generación de miniaturas y el procesamiento de chunks se ejecutan como procesos independientes, que usan ``app/WEB-INF/env/{crawler,suggest,thumbnail,chunk}/resources/log4j2.xml``.
 
 Ejemplos de Configuración Básica
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -217,6 +219,8 @@ El valor predeterminado es ``warn``.
    ::
 
        set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.log.level=debug
+
+   En un servicio de Windows registrado con ``bin\service.bat``, tiene prioridad ``-Dfess.log.level=warn`` de ``FESS_PARAMS`` en ``service.bat``. Edite ese valor y vuelva a registrar el servicio.
 
 Configuración de Registros del Rastreador
 ==========================================

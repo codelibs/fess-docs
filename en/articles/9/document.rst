@@ -86,7 +86,7 @@ This time I use Fess 12.3.1.
 
 You can get the Fess ZIP file from the `download page <https://fess.codelibs.org/ja/downloads.html>`__.
 
-Extract the ZIP file and bin/fess.[sh|bat]execute to start.
+Extract the ZIP file and run ``bin/fess`` (``bin\fess.bat`` on Windows) to start.
 
 `http://localhost:8080/admin/` Go to and open the fess management screen. Click System> General to open the general settings. Enter the LDAP items as shown below and click the "Update" button.
 

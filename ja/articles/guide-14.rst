@@ -34,7 +34,7 @@ Fess を 1 台で動かしていても、メモリ設定は次のように分か
      - 設定する場所
    * - Fess 本体
      - 検索画面、管理画面、API、スケジューラ
-     - ZIP 版は最小 256m・最大 2g、RPM/DEB 版と Docker イメージは 512m
+     - ZIP 版は最小 256m・最大 2g（Windows は最大 1g）、RPM/DEB 版と Docker イメージは 512m
      - 環境変数 ``FESS_HEAP_SIZE``
    * - クローラー
      - クロールジョブごとに起動する別の JVM
@@ -117,7 +117,7 @@ Docker の場合は、 ``compose.yaml`` の ``fess01`` の ``environment`` に `
 先に :doc:`guide-10` の手順でバックアップを取ってください。
 
 RPM 版は ``/etc/sysconfig/fess`` 、DEB 版は ``/etc/default/fess`` の ``FESS_HEAP_SIZE=512m`` を書き換えて、Fess を再起動します。
-ZIP 版は、起動する環境で ``FESS_HEAP_SIZE`` を export します。
+ZIP 版は、起動する環境で ``FESS_HEAP_SIZE`` を指定します（Linux / macOS は ``export`` 、Windows は ``set`` ）。Windows サービスの場合は、指定してから ``service.bat remove`` と ``service.bat install`` で登録し直します。
 
 反映されたかどうかは、実行中のプロセスの引数で確かめます。
 Docker の場合は次のとおりです。
@@ -130,7 +130,7 @@ Docker の場合は次のとおりです。
 
 ``-Xmx`` の次の行が、そのプロセスの種類です。
 ``FessBoot`` は Fess 本体、 ``exec.Crawler`` はクローラーです。
-RPM/DEB 版と ZIP 版では、 ``sh -c`` の中のコマンドから後を、Fess のサーバーで直接実行します。
+Linux の RPM/DEB 版と ZIP 版では、 ``sh -c`` の中のコマンドから後を、Fess のサーバーで直接実行します。
 
 クローラーのヒープを変える
 --------------------------
@@ -249,7 +249,7 @@ Fess には、接続先と辞書の場所を 2 つの環境変数で指定しま
 Fess は辞書ファイルを ``configsync`` プラグイン経由で書き込むため、Fess のサーバーからそのディレクトリをマウントする必要はありません。
 設定していないと、Fess はインデックスを作成できず起動しません。
 
-設定する場所は、RPM 版が ``/etc/sysconfig/fess`` 、DEB 版が ``/etc/default/fess`` 、ZIP 版が ``bin/fess.in.sh`` です。
+設定する場所は、RPM 版が ``/etc/sysconfig/fess`` 、DEB 版が ``/etc/default/fess`` 、ZIP 版が ``bin/fess.in.sh`` です。Windows の ZIP 版は ``bin\fess.in.bat`` で、接続先は環境変数 ``SEARCH_ENGINE_HTTP_URL`` ではなく ``-Dfess.search_engine.http_address`` の行で指定します。
 Docker では ``compose-opensearch3.yaml`` を使わず、 ``compose.yaml`` の ``fess01`` の ``environment`` で指定します。
 v15.10.0 の ``compose.yaml`` の ``fess01`` には ``search01`` を待つ ``depends_on`` があり、 ``search01`` を定義しない構成では ``service "fess01" depends on undefined service "search01"`` というエラーで起動できません。
 ``depends_on`` から ``condition: service_healthy`` までの 3 行を削除します。

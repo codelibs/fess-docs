@@ -35,17 +35,17 @@ Fess ウェブアプリケーションのポート変更
 Linux環境での設定
 ~~~~~~~~~~~~~~~~~
 
-Linux 環境でポート番号を変更する場合は、``bin/fess.in.sh`` を編集します。
+Linux / macOS でポート番号を変更する場合は、``bin/fess.in.sh`` の先頭付近で ``FESS_PORT`` を設定します。
 
 ::
 
-    FESS_JAVA_OPTS="$FESS_JAVA_OPTS -Dfess.port=8080"
+    FESS_PORT=8080
 
 例えば、ポート 80 を使用する場合:
 
 ::
 
-    FESS_JAVA_OPTS="$FESS_JAVA_OPTS -Dfess.port=80"
+    FESS_PORT=80
 
 .. note::
    1024 以下のポート番号を使用する場合は、root 権限または適切な権限設定(CAP_NET_BIND_SERVICE)が必要です。
@@ -60,7 +60,7 @@ Linux 環境でポート番号を変更する場合は、``bin/fess.in.sh`` を�
     export FESS_PORT=8080
 
 .. warning::
-   ``FESS_PORT`` 環境変数は Linux 環境でのみ有効です。Windows 環境では ``bin\fess.in.bat`` の ``-Dfess.port`` を直接編集してください。
+   ``FESS_PORT`` 環境変数は Linux / macOS でのみ有効です。Windows 環境では ``bin\fess.in.bat`` の ``-Dfess.port`` を直接編集してください。
 
 RPM/DEBパッケージの場合
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -106,7 +106,8 @@ Windows環境では、``bin\fess.in.bat`` の ``-Dfess.context.path`` を直接�
 この設定により、``http://localhost:8080/search/`` でアクセスできるようになります。
 
 .. warning::
-   ``FESS_CONTEXT_PATH`` 環境変数は Linux 環境でのみ有効です。Windows 環境では ``bin\fess.in.bat`` を直接編集してください。
+   ``FESS_CONTEXT_PATH`` 環境変数は Linux / macOS でのみ有効です。Windows 環境では ``bin\fess.in.bat`` を直接編集してください。
+   ``service.bat`` で登録した Windows サービスでは ``FESS_PARAMS`` の ``-Dfess.context.path`` が優先されるため、``service.bat`` も編集して登録し直してください。
 
 .. warning::
    コンテキストパスを変更した場合、静的ファイルのパスも適切に設定する必要があります。
@@ -192,6 +193,14 @@ SSO認証などのJavaライブラリがプロキシを使用する場合は、�
 
 RPMパッケージでは ``/etc/sysconfig/fess``、DEBパッケージでは ``/etc/default/fess`` に設定します。
 
+ZIP 版（Windows）でプロキシから除外するホストを指定するには、次の行を ``bin\fess.in.bat`` の末尾に追加してください。値に ``|`` が含まれるため、引用符で囲みます。
+
+.. code-block:: bat
+
+    set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dhttp.nonProxyHosts="localhost|*.local|192.168.*"
+
+Windows サービスを使っている場合は、変更後に ``bin\service.bat remove`` と ``bin\service.bat install`` を実行して登録し直してください。
+
 .. note::
    ``fess_config.properties`` の ``http.proxy.*`` 設定は、クローラーのデフォルトプロキシのほか、LLM連携やプラグインのダウンロードに使用されます。
    SSO認証を含むFessアプリケーション全体（JVM全体のHTTP通信）でプロキシを使用する場合は、上記の環境変数を設定してください。
@@ -248,7 +257,7 @@ OpenSearchの接続先変更
 ``fess_config.properties`` の ``search_engine.http.url`` より優先されます。ZIP 版の
 ``bin/fess.in.sh`` と RPM/DEB 版の環境設定ファイルはこの環境変数に既定で
 ``http://localhost:9200`` を設定するため、 ``search_engine.http.url`` を変更しても接続先は
-変わりません。
+変わりません。なお、Windows の ZIP 版はこの環境変数を参照しません。
 
 設定する場所は、インストール方法によって異なります。
 

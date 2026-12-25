@@ -34,7 +34,7 @@ Auch wenn Fess auf einem einzelnen Server läuft, sind die Speichereinstellungen
      - Wo eingestellt
    * - Fess-Server
      - Suchseite, Administrationsoberfläche, API, Scheduler
-     - ZIP-Paket: mindestens 256m, höchstens 2g; RPM/DEB-Pakete und Docker-Image: 512m
+     - ZIP-Paket: mindestens 256m, höchstens 2g (unter Windows höchstens 1g); RPM/DEB-Pakete und Docker-Image: 512m
      - Umgebungsvariable ``FESS_HEAP_SIZE``
    * - Crawler
      - Eigene JVM, die für jeden Crawl-Job gestartet wird
@@ -117,7 +117,7 @@ Das gilt ebenso, wenn Sie in anderen Schritten dieses Artikels ``compose.yaml`` 
 Erstellen Sie vorher ein Backup, wie in :doc:`guide-10` beschrieben.
 
 Beim RPM-Paket ändern Sie ``FESS_HEAP_SIZE=512m`` in ``/etc/sysconfig/fess``, beim DEB-Paket in ``/etc/default/fess``, und starten Fess anschließend neu.
-Beim ZIP-Paket exportieren Sie ``FESS_HEAP_SIZE`` in der Umgebung, aus der Fess gestartet wird.
+Beim ZIP-Paket setzen Sie ``FESS_HEAP_SIZE`` in der Umgebung, aus der Fess gestartet wird (``export`` unter Linux / macOS, ``set`` unter Windows). Für einen Windows-Dienst setzen Sie die Variable und registrieren den Dienst anschließend mit ``service.bat remove`` und ``service.bat install`` erneut.
 
 Ob die Änderung wirksam ist, prüfen Sie anhand der Argumente der laufenden Prozesse.
 Bei Docker sieht das so aus:
@@ -130,7 +130,7 @@ Bei Docker sieht das so aus:
 
 Die Zeile nach ``-Xmx`` zeigt die Art des Prozesses.
 ``FessBoot`` ist der Fess-Server, ``exec.Crawler`` der Crawler.
-Bei den RPM/DEB-Paketen und dem ZIP-Paket führen Sie den Befehl innerhalb von ``sh -c`` und alles danach direkt auf dem Fess-Server aus.
+Bei den RPM/DEB-Paketen und dem ZIP-Paket unter Linux führen Sie den Befehl innerhalb von ``sh -c`` und alles danach direkt auf dem Fess-Server aus.
 
 Den Heap des Crawlers ändern
 ----------------------------
@@ -249,7 +249,7 @@ In Fess geben Sie das Verbindungsziel und den Ort der Wörterbücher mit zwei Um
 Fess schreibt Wörterbuchdateien über das Plugin ``configsync``, daher muss der Fess-Server dieses Verzeichnis nicht mounten.
 Ist die Variable nicht gesetzt, kann Fess seine Indizes nicht anlegen und startet nicht.
 
-Eingestellt wird dies beim RPM-Paket in ``/etc/sysconfig/fess``, beim DEB-Paket in ``/etc/default/fess`` und beim ZIP-Paket in ``bin/fess.in.sh``.
+Eingestellt wird dies beim RPM-Paket in ``/etc/sysconfig/fess``, beim DEB-Paket in ``/etc/default/fess`` und beim ZIP-Paket in ``bin/fess.in.sh``. Das ZIP-Paket unter Windows verwendet ``bin\fess.in.bat``; dort wird die URL mit der Zeile ``-Dfess.search_engine.http_address`` gesetzt, nicht mit der Umgebungsvariablen ``SEARCH_ENGINE_HTTP_URL``.
 Bei Docker verwenden Sie ``compose-opensearch3.yaml`` nicht, sondern geben die Werte in ``environment`` von ``fess01`` in ``compose.yaml`` an.
 In v15.10.0 hat ``fess01`` in ``compose.yaml`` ein ``depends_on``, das auf ``search01`` wartet; eine Konfiguration ohne ``search01`` startet daher nicht und meldet den Fehler ``service "fess01" depends on undefined service "search01"``.
 Löschen Sie die drei Zeilen von ``depends_on`` bis ``condition: service_healthy``.

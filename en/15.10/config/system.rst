@@ -13,17 +13,13 @@ For Linux environments, edit ``bin/fess.in.sh``:
 
     FESS_JAVA_OPTS="$FESS_JAVA_OPTS -Dfess.port=8080"
 
-For Windows environments, edit ``bin\\fess.in.bat``:
+For Windows environments, edit ``bin\fess.in.bat``:
 
 ::
 
     set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.port=8080
 
-If you are registering |Fess| as a Windows service, also update the port in ``bin\\service.bat``:
-
-::
-
-    set FESS_PARAMS=-Dfess;-Dfess.home="%FESS_HOME%";-Dfess.es.dir="%SEARCH_ENGINE_HOME%";-Dfess.home="%FESS_HOME%";-Dfess.context.path="/";-Dfess.port=8080;-Dfess.webapp.path="%FESS_HOME%\\app";-Dfess.temp.path="%FESS_HOME%\\temp";-Dfess.log.name="%APP_NAME%";-Dfess.log.path="%FESS_HOME%\\logs";-Dfess.log.level=warn;-Dlasta.env=web;-Dtomcat.config.path=tomcat_config.properties
+If you are registering |Fess| as a Windows service, also change ``-Dfess.port=8080`` in the ``FESS_PARAMS`` line of ``bin\service.bat``.
 
 Configuration of memory used
 ============================

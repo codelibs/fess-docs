@@ -31,7 +31,7 @@ PowerShell 的情况::
 
     PS C:\> java -version
 
-请确认显示 Java 21 或更高版本。
+请确认显示的是 Java 21。
 
 设置环境变量
 ============
@@ -55,7 +55,7 @@ PowerShell 的情况::
    1. 从「开始」菜单打开「设置」
    2. 点击「系统」→「关于」→「系统高级设置」
    3. 点击「环境变量」按钮
-   4. 在「系统环境变量」或「用户环境变量」中设置
+   4. 在「系统环境变量」中设置（Windows 服务无法读取用户环境变量）
 
 步骤 1: 安装 OpenSearch
 =======================
@@ -163,7 +163,7 @@ PowerShell 的情况::
 下载 Fess
 ---------
 
-1. 从 `下载站点 <https://fess.codelibs.org/zh-cn/downloads.html>`__ 下载 Windows 用的 ZIP 包。
+1. 从 `下载站点 <https://fess.codelibs.org/zh-cn/downloads.html>`__ 下载 |Fess| 的 ZIP 包（``fess-x.y.z.zip``）。Linux、macOS 和 Windows 使用同一个包。
 
 2. 将下载的 ZIP 文件解压到任意目录。
 
@@ -207,7 +207,7 @@ PowerShell 的情况::
 
 .. tip::
 
-   要更改 |Fess| 的堆大小，请编辑 ``bin\fess.in.bat`` 中的 ``FESS_MIN_MEM``\ （默认值：``256m``）和 ``FESS_MAX_MEM``\ （默认值：``1g``），或设置环境变量 ``FESS_HEAP_SIZE``\ 。
+   |Fess| 的堆大小通过环境变量 ``FESS_HEAP_SIZE`` 设置（也可以分别指定 ``FESS_MIN_MEM`` / ``FESS_MAX_MEM``；默认值为 ``256m`` / ``1g``）。对于 Windows 服务，请在执行 ``bin\service.bat install`` 之前设置。编辑 ``fess.in.bat`` 中的默认值仅在使用 ``bin\fess.bat`` 启动时生效。
 
 确认安装
 --------
@@ -264,7 +264,9 @@ PowerShell 的情况::
 
 .. note::
 
-   - ``service.bat`` 内部会读取 ``bin\fess.in.bat``，因此在「配置 Fess」中设置的外部 OpenSearch 连接配置也会反映到服务中。
+   - ``service.bat`` 在注册服务时读取 ``bin\fess.in.bat``，因此在「配置 Fess」中设置的外部 OpenSearch 连接配置也会反映到服务中。如果在注册后更改了这些设置，请先 ``remove`` 再重新 ``install`` 服务。
+   - ``-Dfess.port`` 等部分选项以 ``service.bat`` 中 ``FESS_PARAMS`` 的值为准（请参阅 :doc:`run`）。
+   - ``PLAYWRIGHT_NODEJS_PATH`` 等环境变量不会传递给服务，请将其设置为系统环境变量。
    - 默认启动类型为「手动」。要在系统启动时自动启动，请在注册服务前将环境变量 ``FESS_START_TYPE`` 设置为 ``auto``，或在注册后通过服务管理工具（``services.msc``）将启动类型更改为「自动」。
    - ``service.bat`` 仅能注册 |Fess| 服务。如需将 OpenSearch 注册为服务，请参阅 OpenSearch 提供的相关说明。
 

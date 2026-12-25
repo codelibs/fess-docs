@@ -29,7 +29,7 @@
 推荐环境
 --------
 
-- **JDK**: OpenJDK 21以上
+- **JDK**: OpenJDK 21
 - **IDE**: IntelliJ IDEA / Eclipse / VS Code
 - **构建工具**: Maven（构建过程未强制规定最低版本，但推荐使用支持Java 21的较新3.x版本）
 - **Git**: 版本管理

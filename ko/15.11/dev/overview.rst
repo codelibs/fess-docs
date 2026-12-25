@@ -30,7 +30,7 @@
 권장 환경
 ----------
 
-- **JDK**: OpenJDK 21 이상
+- **JDK**: OpenJDK 21
 - **IDE**: IntelliJ IDEA / Eclipse / VS Code
 - **빌드 도구**: Maven(빌드에서 최소 버전이 강제되지는 않지만, Java 21을 지원하는 최신 3.x를 권장)
 - **Git**: 버전 관리

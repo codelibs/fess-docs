@@ -31,6 +31,9 @@ Erstellen Sie Backups der benötigten Daten:
 
        $ cp -r /path/to/fess/app/WEB-INF/conf /backup/
        $ cp -r /path/to/fess/app/WEB-INF/classes /backup/
+       $ cp /path/to/fess/bin/fess.in.sh /backup/
+
+   Beim Windows-ZIP-Paket kopieren Sie ``app\WEB-INF\conf``, ``app\WEB-INF\classes`` und ``bin\fess.in.bat`` (sowie ``bin\service.bat``, falls Sie diese Datei bearbeitet haben).
 
    RPM/DEB-Version::
 
@@ -53,6 +56,13 @@ ZIP-Version::
     $ kill <fess_pid>
     $ kill <opensearch_pid>
 
+ZIP-Version (Windows)::
+
+    C:\fess-15.11.0> bin\service.bat stop
+    C:\fess-15.11.0> bin\service.bat remove
+
+Entfernen Sie den Windows-Dienst, bevor Sie das Verzeichnis löschen. Ist Fess nicht als Dienst registriert, drücken Sie ``Ctrl+C`` in den Konsolen, in denen ``fess.bat`` und OpenSearch laufen.
+
 RPM/DEB-Version::
 
     $ sudo systemctl stop fess.service
@@ -67,6 +77,11 @@ Deinstallation der ZIP-Version
 
 Schritt 1: Löschen von Fess
 ---------------------------
+
+.. warning::
+
+   Ein mit ``bin/fess-setup install opensearch`` installiertes OpenSearch liegt zusammen mit den Indexdaten in ``opensearch/`` im |Fess|-Verzeichnis.
+   Beim Löschen des |Fess|-Verzeichnisses werden auch OpenSearch und seine Indizes gelöscht. Um sie zu behalten, löschen Sie ``opensearch/`` nicht.
 
 Löschen Sie das Installationsverzeichnis::
 
@@ -385,7 +400,7 @@ Nur Fess löschen und OpenSearch behalten
 Falls Sie OpenSearch auch für andere Anwendungen verwenden, können Sie nur Fess löschen.
 
 1. Fess stoppen
-2. Fess-Paket oder -Verzeichnis löschen
+2. Fess-Paket oder -Verzeichnis löschen (behalten Sie ``opensearch/``, wenn OpenSearch dort installiert wurde)
 3. Fess-Datenverzeichnis löschen (``/var/lib/fess`` usw.)
 4. Die in OpenSearch erstellten |Fess|-Indizes löschen
 

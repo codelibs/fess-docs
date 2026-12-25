@@ -31,7 +31,7 @@ IDE の選択から、ソースコードの取得、実行、デバッグまで�
 --------------
 
 - **OS**: Windows 10/11、macOS 11 以降、Linux（Ubuntu 20.04 以降など）
-- **Java**: JDK 21 以降
+- **Java**: JDK 21
 - **Maven**: 3.x 以降
 - **Git**: 2.x 以降
 - **IDE**: Eclipse、IntelliJ IDEA、VS Code など
@@ -42,7 +42,7 @@ IDE の選択から、ソースコードの取得、実行、デバッグまで�
 Java のインストール
 -----------------
 
-|Fess| の開発には Java 21 以降が必要です。
+|Fess| の開発には Java 21 が必要です。
 
 Eclipse Temurin のインストール（推奨）
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -575,7 +575,7 @@ OpenSearch のマッピングを変更した場合、以下のコマンドで
 
     [ERROR] Failed to execute goal ... requires at least Java 21
 
-解決方法：Java 21 以降をインストールし、``JAVA_HOME`` を適切に設定してください。
+解決方法：Java 21 をインストールし、``JAVA_HOME`` を適切に設定してください。
 
 **エラー: 依存ライブラリのダウンロード失敗**
 

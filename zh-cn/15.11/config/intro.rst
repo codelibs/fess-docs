@@ -18,7 +18,7 @@
 
 运行 |Fess| 15.11 需要以下环境：
 
-- Java 21 或更高版本
+- Java 21
 - OpenSearch 3.x
 
 在线访问

@@ -35,7 +35,7 @@ Target Versions
 This documentation targets the following versions:
 
 - **Fess**: 15.6
-- **Java**: 21 or later
+- **Java**: 21
 - **OpenSearch**: 3.10.1
 - **Maven**: 3.x
 
@@ -45,7 +45,7 @@ Main Technologies and Frameworks
 Java 21
 ~~~~~~~
 
-|Fess| is an application that runs on Java 21 or later.
+|Fess| is an application that runs on Java 21.
 It leverages the latest Java features to improve performance and maintainability.
 
 - **Recommended**: Eclipse Temurin 21 (formerly AdoptOpenJDK)
@@ -338,7 +338,7 @@ This explains how to set up the development environment and run |Fess| with mini
 Prerequisites
 --------
 
-- Java 21 or later is installed
+- Java 21 is installed
 - Git is installed
 - Maven 3.x is installed
 

@@ -38,7 +38,7 @@ How to set up web authentication
 Learn how to crawl web-authenticated sites.
 This time, we use Fess 12.3.1.
 The Fess ZIP file can be obtained from the `download page <https://fess.codelibs.org/ja/downloads.html>`__.
-Extract the ZIP file and execute ``bin/fess.[sh|bat]`` to start.
+Extract the ZIP file and run ``bin/fess`` (``bin\fess.bat`` on Windows) to start.
 
 First, open the Fess administration screen in your browser and create a crawl with "Crawl"> "Web".
 Create this web crawl configuration just as you would for a normal site crawl.

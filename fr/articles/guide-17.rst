@@ -14,7 +14,7 @@ En suivant les étapes de cet article, vous saurez :
 - construire un plugin de magasin de données à partir de ``fess-ds-example``, l'intégrer à Fess et indexer des documents avec ;
 - créer, à partir de ``fess-ingest-example``, un Ingester qui traite les documents avant leur indexation.
 
-Nous supposons que Java 21 ou ultérieur et Maven 3 sont disponibles, et que Fess 15.10 est en cours d'exécution (:doc:`guide-02`).
+Nous supposons que Java 21 et Maven 3 sont disponibles, et que Fess 15.10 est en cours d'exécution (:doc:`guide-02`).
 L'utilisation de l'écran de configuration des magasins de données est expliquée dans :doc:`datastore-basics` ; le lire d'abord rend les étapes plus faciles à suivre.
 
 Types de plugins

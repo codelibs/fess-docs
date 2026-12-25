@@ -2,7 +2,7 @@
 fess-setup Command
 ==================
 
-``bin/fess-setup`` (``bin\fess-setup.bat`` on Windows) is included with the |Fess| ZIP package.
+``bin/fess-setup`` (``bin\fess-setup.bat`` on Windows) is included with the |Fess| ZIP, RPM and DEB packages (the example paths below are those of the ZIP package).
 It installs what |Fess| needs but does not bundle: OpenSearch with the plugins |Fess| requires,
 Node.js for the Playwright plugins, |Fess| plugins, and themes. It also reports on an
 installation. It can also set the initial password of the ``admin`` user and the cipher key (``init``). It can also move saved values to a new cipher key (``rekey``).
@@ -127,6 +127,8 @@ crawler and ``fess-thumbnail-playwright`` for thumbnails), into ``nodejs/`` in t
 ``PLAYWRIGHT_NODEJS_PATH``. With ``--dest`` outside the |Fess| directory, the command prints the
 ``PLAYWRIGHT_NODEJS_PATH`` line to add to ``bin/fess.in.sh`` instead. ``--version`` selects another
 Node.js version. See :doc:`../config/crawler-advanced` for the Playwright crawler.
+
+A Windows service does not get the environment variables that ``fess.in.bat`` sets, so set ``PLAYWRIGHT_NODEJS_PATH`` as a system environment variable to use it in a service.
 
 Initial Settings
 ================

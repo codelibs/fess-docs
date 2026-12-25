@@ -37,7 +37,7 @@ La siguiente tabla contiene únicamente lo que dicen las propias páginas de Gle
 En qué se diferencia Fess
 =========================
 
-- Fess es un software que usted instala y opera por su cuenta, junto con OpenSearch. Se ejecuta en sus propios servidores o en su propia cuenta en la nube, con Docker, en Linux (ZIP, RPM, DEB) o en Windows
+- Fess es un software que usted instala y opera por su cuenta, junto con OpenSearch. Se ejecuta en sus propios servidores o en su propia cuenta en la nube, con Docker, en Linux (ZIP, RPM, DEB) o en Windows (ZIP)
 - El código fuente es público y no hay costes de licencia. Los costes son los servidores y el esfuerzo de operación
 - El índice se guarda en el OpenSearch que usted opera. Si usa un servicio externo de LLM o de embeddings, las preguntas y el contenido de los documentos se envían a ese servicio
 

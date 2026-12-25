@@ -26,7 +26,7 @@
 
 **必需**
 
-- Java 编程基础知识（Java 21 及以上）
+- Java 编程基础知识（Java 21）
 - Git 和 GitHub 的基本使用方法
 - Maven 的基本使用方法
 
@@ -80,7 +80,7 @@
 
    开发需要以下工具：
 
-   - Java 21 及以上
+   - Java 21
    - Maven 3.x 及以上
    - Git
    - IDE（Eclipse、IntelliJ IDEA 等）

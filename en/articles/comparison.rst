@@ -181,7 +181,7 @@ We recommend checking candidate products and Fess under the same conditions agai
    * - Data location
      - The index is stored in OpenSearch that you operate yourself. If you use external services for the LLM or embeddings, questions and document content are sent to those services
    * - Deployment model
-     - Self-hosted software. It can be installed with Docker, on Linux (ZIP, RPM, DEB), and on Windows. On Kubernetes, you can use the `Helm chart <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__ that CodeLibs publishes
+     - Self-hosted software. It can be installed with Docker, on Linux (ZIP, RPM, DEB), and on Windows (ZIP). On Kubernetes, you can use the `Helm chart <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__ that CodeLibs publishes
    * - Cost and support
      - There are no license fees. The costs are servers and operational effort. For commercial support, see `Commercial Support <https://fess.codelibs.org/support-services.html>`__
    * - Freedom to change

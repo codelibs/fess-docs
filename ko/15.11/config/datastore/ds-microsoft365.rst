@@ -32,7 +32,7 @@ Microsoft 365 커넥터는 Microsoft 365 서비스(OneDrive, OneNote, Teams, Sha
 1. 플러그인 설치가 필요합니다
 2. Azure AD 애플리케이션 등록이 필요합니다
 3. Microsoft Graph API 권한 설정과 관리자 동의가 필요합니다
-4. Java 21 이상, Fess 15.2.0 이상
+4. Java 21, Fess 15.2.0 이상
 
 플러그인 설치
 ------------------------

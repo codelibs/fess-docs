@@ -43,7 +43,7 @@ OpenSearch へ接続するための設定を ``c:\opt\fess\bin\fess.in.bat`` に
     set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.dictionary.path=c:/opt/opensearch/config/dictionary/
 
 .. note::
-   - ``fess.search_engine.http_address`` には、登録した OpenSearch サービスの接続先を指定します。この設定を行わない場合、|Fess| は接続先を見つけられず、検索エンジンのアドレスが設定されていないことを報告して起動しません。
+   - ``fess.search_engine.http_address`` には、登録した OpenSearch サービスの接続先を指定します。この設定を省略した場合は、``fess_config.properties`` の ``search_engine.http.url`` （既定値は ``http://localhost:9200`` ）に接続します。
    - OpenSearch を別のホストで実行している場合は、ホスト名または IP アドレスを適切に変更してください。
    - パスの区切り文字には ``/`` を使用してください。
 

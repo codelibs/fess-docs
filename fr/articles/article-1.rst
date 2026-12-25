@@ -115,7 +115,7 @@ Configuration
 ----
 
 Avant de démarrer, configurez la connexion au cluster OpenSearch pour Fess.
-Pour les méthodes de configuration des packages ZIP/TAR.GZ, veuillez consulter la `Méthode d'installation <https://fess.codelibs.org/ja/15.3/install/install.html>`__\ sur la page d'installation.
+Pour les méthodes de configuration des packages ZIP, veuillez consulter la `Méthode d'installation <https://fess.codelibs.org/fr/15.3/install/install.html>`__\ sur la page d'installation.
 Si vous utilisez des packages RPM/DEB, veuillez également consulter la même page d'installation.
 
 Démarrage

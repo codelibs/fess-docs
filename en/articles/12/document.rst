@@ -30,7 +30,7 @@ This time, we will use two sites and distribute search results and change the sc
 
 I will explain using Fess-12.4.0. You can get the Fess ZIP file from the Fess `download page <https://fess.codelibs.org/downloads.html>`__ .
 
-Extract the ZIP file and bin/fess.[sh|bat]execute to start.
+Extract the ZIP file and run ``bin/fess`` (``bin\fess.bat`` on Windows) to start.
 
 First, open "System"> "General" in the Fess administration screen. Set the host name and virtual host name to be used in the virtual host item.
 

@@ -34,7 +34,7 @@
      - 设置位置
    * - Fess 主体
      - 搜索页面、管理页面、API、调度器
-     - ZIP 版最小 256m、最大 2g，RPM/DEB 版和 Docker 镜像为 512m
+     - ZIP 版最小 256m、最大 2g（Windows 上最大 1g），RPM/DEB 版和 Docker 镜像为 512m
      - 环境变量 ``FESS_HEAP_SIZE``
    * - 爬虫
      - 每个爬取作业启动的独立 JVM
@@ -117,7 +117,7 @@ OpenSearch 各节点的堆，直接向 OpenSearch 查询。
 请先按照 :doc:`guide-10` 的步骤进行备份。
 
 RPM 版修改 ``/etc/sysconfig/fess``、DEB 版修改 ``/etc/default/fess`` 中的 ``FESS_HEAP_SIZE=512m``，然后重启 Fess。
-ZIP 版在启动 Fess 的环境中 export ``FESS_HEAP_SIZE``。
+ZIP 版请在启动 Fess 的环境中设置 ``FESS_HEAP_SIZE``\ （Linux / macOS 上使用 ``export``，Windows 上使用 ``set``）。对于 Windows 服务，请在设置后通过 ``service.bat remove`` 和 ``service.bat install`` 重新注册服务。
 
 是否生效，可以通过运行中进程的参数确认。
 Docker 的情况如下。
@@ -130,7 +130,7 @@ Docker 的情况如下。
 
 ``-Xmx`` 的下一行就是该进程的类型。
 ``FessBoot`` 是 Fess 主体，``exec.Crawler`` 是爬虫。
-RPM/DEB 版和 ZIP 版中，请在 Fess 服务器上直接执行 ``sh -c`` 中的命令及其后面的部分。
+Linux 上的 RPM/DEB 版和 ZIP 版中，请在 Fess 服务器上直接执行 ``sh -c`` 中的命令及其后面的部分。
 
 修改爬虫的堆
 ------------
@@ -249,7 +249,7 @@ Fess 端的设置
 Fess 通过 ``configsync`` 插件写入词典文件，因此不需要从 Fess 服务器挂载该目录。
 如果没有设置，Fess 无法创建索引，也无法启动。
 
-设置位置：RPM 版为 ``/etc/sysconfig/fess``，DEB 版为 ``/etc/default/fess``，ZIP 版为 ``bin/fess.in.sh``。
+设置位置：RPM 版为 ``/etc/sysconfig/fess``，DEB 版为 ``/etc/default/fess``，ZIP 版为 ``bin/fess.in.sh``。Windows 的 ZIP 版使用 ``bin\fess.in.bat``，其中 URL 通过 ``-Dfess.search_engine.http_address`` 行设置，而不是通过环境变量 ``SEARCH_ENGINE_HTTP_URL``。
 使用 Docker 时不使用 ``compose-opensearch3.yaml``，而是在 ``compose.yaml`` 中 ``fess01`` 的 ``environment`` 里指定。
 v15.10.0 的 ``compose.yaml`` 中，``fess01`` 有等待 ``search01`` 的 ``depends_on``，在不定义 ``search01`` 的部署中，会因 ``service "fess01" depends on undefined service "search01"`` 错误而无法启动。
 请删除从 ``depends_on`` 到 ``condition: service_healthy`` 的 3 行。

@@ -52,6 +52,8 @@ Java is not installed, or the PATH environment variable is not configured correc
 
    For persistent configuration, add to ``~/.bashrc`` or ``/etc/profile``.
 
+   On Windows, ``bin\fess.bat`` and ``bin\service.bat`` use the ``JAVA_HOME`` environment variable, not ``PATH``. Set the system environment variable ``JAVA_HOME`` to the location of JDK 21.
+
 Plugin Installation Fails
 --------------------------
 
@@ -128,7 +130,7 @@ Fess startup command produces an error or exits immediately.
 
        $ java -version
 
-   Verify that Java 21 or later is installed.
+   Verify that Java 21 is installed.
 
 5. **Check for insufficient memory**::
 
@@ -253,9 +255,13 @@ Logs show errors like the following::
 
 2. **Verify connection URL**
 
-   Verify the URL configured in ``fess.in.sh`` or ``fess.in.bat`` is correct::
+   On Linux / macOS, verify the URL configured in ``bin/fess.in.sh`` or in the environment file of the service::
 
        SEARCH_ENGINE_HTTP_URL=http://localhost:9200
+
+   The Windows ZIP package does not read ``SEARCH_ENGINE_HTTP_URL``. Check the following line of ``bin\fess.in.bat`` (remove the leading ``REM`` to enable it)::
+
+       set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.search_engine.http_address=http://localhost:9200
 
 3. **Check firewall**::
 

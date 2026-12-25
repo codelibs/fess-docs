@@ -18,7 +18,7 @@ Prérequis
 
 Les composants suivants sont nécessaires pour utiliser |Fess| 15.11 :
 
-- Java 21 ou supérieur
+- Java 21
 - OpenSearch 3.x
 
 Accès en ligne

@@ -34,7 +34,7 @@ Aunque Fess se ejecute en un solo servidor, su configuración de memoria se divi
      - Dónde se configura
    * - Servidor Fess
      - Página de búsqueda, consola de administración, API, programador
-     - Paquete ZIP: mínimo 256m, máximo 2g; paquetes RPM/DEB e imagen Docker: 512m
+     - Paquete ZIP: mínimo 256m, máximo 2g (máximo 1g en Windows); paquetes RPM/DEB e imagen Docker: 512m
      - Variable de entorno ``FESS_HEAP_SIZE``
    * - Rastreador
      - JVM independiente que se inicia para cada trabajo de rastreo
@@ -117,7 +117,7 @@ Lo mismo ocurre cuando otros pasos de este artículo modifican ``compose.yaml``.
 Haga antes una copia de seguridad siguiendo el procedimiento de :doc:`guide-10`.
 
 En el paquete RPM, modifique ``FESS_HEAP_SIZE=512m`` en ``/etc/sysconfig/fess``; en el paquete DEB, en ``/etc/default/fess``. Después reinicie Fess.
-En el paquete ZIP, exporte ``FESS_HEAP_SIZE`` en el entorno desde el que se inicia Fess.
+En el paquete ZIP, defina ``FESS_HEAP_SIZE`` en el entorno desde el que se inicia Fess (``export`` en Linux / macOS, ``set`` en Windows). Para un servicio de Windows, defínala y después vuelva a registrar el servicio con ``service.bat remove`` y ``service.bat install``.
 
 Compruebe que el cambio se aplicó mirando los argumentos de los procesos en ejecución.
 Con Docker, se hace así.
@@ -130,7 +130,7 @@ Con Docker, se hace así.
 
 La línea que sigue a ``-Xmx`` indica el tipo de proceso.
 ``FessBoot`` es el servidor Fess y ``exec.Crawler`` es el rastreador.
-En los paquetes RPM/DEB y ZIP, ejecute directamente en el servidor Fess el comando que está dentro de ``sh -c`` y todo lo que le sigue.
+En los paquetes RPM/DEB y ZIP en Linux, ejecute directamente en el servidor Fess el comando que está dentro de ``sh -c`` y todo lo que le sigue.
 
 Cambiar el heap del rastreador
 ------------------------------
@@ -249,7 +249,7 @@ En Fess, el destino de conexión y la ubicación de los diccionarios se indican 
 Fess escribe los archivos de diccionario a través del plugin ``configsync``, por lo que no es necesario montar ese directorio desde el servidor Fess.
 Si no está definida, Fess no puede crear sus índices y no arranca.
 
-Se definen en ``/etc/sysconfig/fess`` para el paquete RPM, en ``/etc/default/fess`` para el paquete DEB y en ``bin/fess.in.sh`` para el paquete ZIP.
+Se definen en ``/etc/sysconfig/fess`` para el paquete RPM, en ``/etc/default/fess`` para el paquete DEB y en ``bin/fess.in.sh`` para el paquete ZIP. El paquete ZIP en Windows usa ``bin\fess.in.bat``, donde la URL se define con la línea ``-Dfess.search_engine.http_address``, no con la variable de entorno ``SEARCH_ENGINE_HTTP_URL``.
 Con Docker, no use ``compose-opensearch3.yaml``; indíquelas en ``environment`` de ``fess01`` en ``compose.yaml``.
 En v15.10.0, ``fess01`` en ``compose.yaml`` tiene un ``depends_on`` que espera a ``search01``, por lo que una configuración que no define ``search01`` no arranca y falla con el error ``service "fess01" depends on undefined service "search01"``.
 Elimine las tres líneas desde ``depends_on`` hasta ``condition: service_healthy``.

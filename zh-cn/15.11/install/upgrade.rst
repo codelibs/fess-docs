@@ -92,6 +92,8 @@
        $ cp /path/to/fess/app/WEB-INF/classes/fess_config.properties /backup/
        $ cp /path/to/fess/bin/fess.in.sh /backup/
 
+   使用 Windows ZIP 版时，请复制 ``app\WEB-INF\conf\system.properties``、``app\WEB-INF\classes\fess_config.properties`` 和 ``bin\fess.in.bat``\ （如果编辑过 ``bin\service.bat``，也请一并复制）。
+
    RPM 版::
 
        $ sudo cp /etc/fess/system.properties /backup/
@@ -108,7 +110,7 @@
 
       ``/etc/sysconfig/fess``\ （RPM 版）和 ``/etc/default/fess``\ （DEB 版）是用于指定 ``FESS_PORT``、\ ``FESS_HEAP_SIZE``、\ ``SEARCH_ENGINE_HTTP_URL``、
       ``FESS_DICTIONARY_PATH`` 等内容的环境变量文件。
-      ZIP 版中与之对应的设置位于 ``bin/fess.in.sh``。
+      ZIP 版中与之对应的设置位于 ``bin/fess.in.sh``\ （Windows 上为 ``bin\fess.in.bat``）。
 
 3. **定制的配置文件**
 
@@ -160,11 +162,25 @@
 
 停止 OpenSearch 后，备份数据目录。
 
-::
+RPM/DEB 版::
 
     $ sudo systemctl stop opensearch
     $ sudo tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz /var/lib/opensearch/data
     $ sudo systemctl start opensearch
+
+使用 ZIP 版时，请保存 OpenSearch 目录中的 ``data`` （如果是通过 ``bin/fess-setup`` 安装的，该目录位于 |Fess| 的 ``opensearch/`` 下）以及词典目录（``configsync.config_path``；通过 ``bin/fess-setup`` 安装时为 ``config/dictionary``）。
+
+ZIP 版（Linux / macOS）::
+
+    $ kill <opensearch_pid>
+    $ while kill -0 <opensearch_pid> 2>/dev/null; do sleep 1; done
+    $ tar czf /backup/opensearch-data-$(date +%Y%m%d).tar.gz -C /path/to/opensearch data config/dictionary
+    $ /path/to/opensearch/bin/opensearch -d
+
+使用 Windows ZIP 版时，请停止 OpenSearch 后按如下方式复制::
+
+    C:\> robocopy C:\path\to\opensearch\data C:\backup\opensearch-data-<YYYYMMDD> /E
+    C:\> robocopy C:\path\to\opensearch\config\dictionary C:\backup\opensearch-dictionary-<YYYYMMDD> /E
 
 Docker 版的备份
 ---------------------
@@ -199,12 +215,14 @@ OpenSearch 的数据保存在 Docker 卷中。\ ``compose-opensearch3.yaml`` 中
 
 停止 Fess 和 OpenSearch。
 
-ZIP 版没有附带用于停止的脚本。\ ``bin/fess`` 如果是使用 ``-p`` 选项启动的，可以使用 PID 文件停止::
+ZIP 版没有附带用于 Linux / macOS 的停止脚本。\ ``bin/fess`` 如果是使用 ``-p`` 选项启动的，可以使用 PID 文件停止::
 
     $ kill $(cat /path/to/fess/fess.pid)
     $ kill <opensearch_pid>
 
 如果启动时未指定 ``-p``，请确认进程 ID 后使用 ``kill`` 停止（仅使用 ``-d`` 不会创建 PID 文件）。
+
+使用 Windows ZIP 版时，请在运行 ``fess.bat`` 的控制台中按 ``Ctrl+C``。如果 Fess 已注册为 Windows 服务，请执行 ``bin\service.bat stop``。同时请停止 OpenSearch。
 
 RPM/DEB 版 (systemd)::
 
@@ -249,6 +267,8 @@ ZIP 版
       15.9 中默认值已变更的项。例如，升级后新建的作业默认将使用 Groovy。执行最后两条命令之前，请将各文件与 ``fess-15.11.0`` 中的文件进行比较，只迁移自己修改过的值。需要确认的项目请参阅
       :ref:`upgrade-159-carried-over-config` （从 15.8 升级）、 :ref:`upgrade-1510-carried-over-config` （从 15.9 升级）和 :ref:`upgrade-1511-carried-over-config` （从 15.10 升级）。
 
+   使用 Windows ZIP 版时，请用 ``copy`` 代替 ``cp``。另外，请将 ``bin\fess.in.bat``\ （而不是 ``bin/fess.in.sh``）与新文件进行比较，只迁移自己修改过的值（如果编辑过 ``service.bat``，也同样处理）。第 3 项中的目录请使用 ``robocopy <源目录> <目标目录> /E`` 复制。
+
 3. 如有定制内容，请同时复制以下文件::
 
        # Tomcat 设置（SAML 所需的 tomcat.sameSiteCookies=none 也在此文件中）
@@ -285,6 +305,12 @@ ZIP 版
       :ref:`upgrade-plugin-versions`）。
 
 4. 确认配置差异，根据需要进行调整
+
+5. 如果注册过 Windows 服务，请用新版本重新注册。服务会记录注册时所在的目录，如果不重新注册，仍会继续启动旧版本。
+   请在旧目录中执行 ``bin\service.bat remove``\ 。新版本请在词典目录等设置完成后，于步骤 5 注册（服务使用注册时的设置）。
+
+6. 通过 ``bin/fess-setup install opensearch`` 安装的 OpenSearch 及其索引数据位于旧目录下的 ``opensearch/`` 中。请不要删除旧目录。
+   从 15.10 升级时，如需继续使用该 OpenSearch 3.10.1，请设置环境变量 ``FESS_DICTIONARY_PATH=dictionary/`` \ （新版 |Fess| 的启动脚本只查找自身目录下的 ``opensearch/``）。在 Windows 上，请改为去掉新的 ``bin\fess.in.bat`` 中 ``-Dfess.dictionary.path`` 行的 ``REM``\ ，并将其值设置为 ``dictionary/``\ 。从 15.9 或更早版本升级时，请按照步骤 4 升级 OpenSearch。
 
 RPM/DEB 版
 ----------
@@ -441,6 +467,8 @@ Docker 版
       只会对位于 |Fess| 目录下 ``opensearch/`` 中的 OpenSearch 自行设置它：如果在步骤 3（ZIP 版的第 2 步）中复制了 15.9.0 的
       ``bin/fess.in.sh`` 且没有进行任何设置，在这种布局下 ``FESS_DICTIONARY_PATH`` 不会被设置，步骤 7 的“重新索引”会记录 ``Failed to create index`` 且不创建任何索引。
 
+      在 Windows 上，请去掉新版 |Fess| 的 ``bin\fess.in.bat`` 中 ``-Dfess.dictionary.path`` 行的 ``REM``\ ，并将其值设置为 ``dictionary/``\ 。``fess.bat`` 以及之后注册的 Windows 服务都会使用该值。
+
       步骤 7 的“重新索引”不会重新创建 ``fess_suggest_analyzer``，因此它会保留 15.9.0 的绝对路径 ``*_path`` 设置。要以相对路径重新创建它，请停止 |Fess|，删除 ``fess_suggest_analyzer``，然后以 ``FESS_DICTIONARY_PATH=dictionary/`` 启动 |Fess|：
       |Fess| 会在启动时以相对路径重新创建它，在下一次运行“Suggest Indexer”作业之后，建议词功能即可正常工作。
 
@@ -452,6 +480,8 @@ Docker 版
 步骤 5：启动新版本
 ================================
 
+使用 ZIP 版时，如果 OpenSearch 未运行，请先在 OpenSearch 目录中执行 ``bin/opensearch -d``\ （Windows 上为 ``bin\opensearch.bat``）启动。
+
 ZIP 版::
 
     $ cd /path/to/fess-15.11.0
@@ -461,6 +491,13 @@ ZIP 版::
 
    指定 ``-p`` 后会创建 PID 文件，下次停止时可以使用
    ``kill $(cat /path/to/fess-15.11.0/fess.pid)`` 来停止。
+
+ZIP 版（Windows）::
+
+    C:\> cd C:\fess-15.11.0
+    C:\fess-15.11.0> bin\fess.bat
+
+如果要将 Fess 作为 Windows 服务运行，请改为设置 ``FESS_START_TYPE`` 等环境变量后，在新目录中执行 ``bin\service.bat install`` 和 ``bin\service.bat start``\ 。
 
 RPM/DEB 版::
 
@@ -1889,15 +1926,24 @@ Graph。在解析完成之前——或解析未能完全成功时——用户拥
 步骤 1：停止新版本
 ------------------------------
 
-::
+RPM/DEB 版::
 
     $ sudo systemctl stop fess.service
     $ sudo systemctl stop opensearch.service
+
+ZIP 版（Linux / macOS）::
+
+    $ kill <fess_pid>
+    $ kill <opensearch_pid>
+
+使用 Windows ZIP 版时，请在运行 ``fess.bat`` 和 OpenSearch 的控制台中按 ``Ctrl+C``。如果已将新版本注册为 Windows 服务，请在新目录中执行 ``bin\service.bat stop`` 和 ``bin\service.bat remove``。
 
 步骤 2：恢复旧版本
 ----------------------------
 
 从备份恢复配置文件和数据。
+
+使用 ZIP 版时，直接使用升级前的目录即可。配置文件只是复制到了新目录中，因此旧目录中的配置文件仍然可用（OpenSearch 请参阅步骤 3）。如果已经删除了旧目录，请将旧版本的 ZIP 重新解压到相同的路径，并放回步骤 1 中备份的配置文件。如果添加过插件或主题，请重新安装适用于旧版本的插件和主题。如果使用 Windows 服务，请在旧目录中执行 ``bin\service.bat install`` 重新注册。
 
 RPM/DEB 版的情况::
 
@@ -1951,11 +1997,22 @@ RPM/DEB 版的情况::
    Docker 版同样如此：OpenSearch 3.10.1 写入过的卷无法被 3.9.0 重用。请在空卷上启动新的
    3.9.0 节点并恢复快照，或按下文所示恢复升级前创建的卷归档。
 
+.. note::
+
+   使用 ZIP 版时，如果在步骤 4 中按照“将 OpenSearch 主目录保持在旧路径”的操作移开了旧主目录，只需将其移回原路径，即可回到升级前的 OpenSearch 和数据（此时无需恢复快照）。请停止 OpenSearch 3.10.1 后执行以下命令::
+
+       $ while kill -0 <opensearch_pid> 2>/dev/null; do sleep 1; done
+       $ OLD=/path/to/fess-15.9.0/opensearch/opensearch-3.9.0
+       $ mv $OLD /path/to/opensearch-3.10.1
+       $ mv /path/to/opensearch-3.9.0-orig $OLD
+
 从快照恢复。请保持 OpenSearch 运行，|Fess| 停止：
 
 1. 启动 OpenSearch::
 
        $ sudo systemctl start opensearch.service
+
+   使用 ZIP 版时，请执行 OpenSearch 目录中的 ``bin/opensearch -d`` 来启动（Windows 上为 ``bin\opensearch.bat``）。
 
 2. 快照无法恢复到已存在的索引之上，因此请先删除所有 Fess 的索引，包括升级后（例如通过重新索引）创建的索引，以及 OpenSearch 插件创建的 ``configsync`` 索引。如果只删除快照中包含的索引，重新索引创建的索引会残留，``fess.search`` 会指向两个索引，15.8.0 无法启动::
 
@@ -1982,6 +2039,19 @@ RPM/DEB 版的情况::
     $ sudo rm -rf /var/lib/opensearch/data/*
     $ sudo tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /
     $ sudo systemctl start opensearch
+
+下面的 ``old-opensearch`` 指备份时所用版本的 OpenSearch。如果已经将旧主目录移走，请改按上面的说明操作，不要执行此目录恢复。
+
+使用 ZIP 版（Linux / macOS）时，请停止 OpenSearch 后按如下方式恢复::
+
+    $ while kill -0 <opensearch_pid> 2>/dev/null; do sleep 1; done
+    $ rm -rf /path/to/old-opensearch/data /path/to/old-opensearch/config/dictionary
+    $ tar xzf /backup/opensearch-data-<YYYYMMDD>.tar.gz -C /path/to/old-opensearch
+
+使用 Windows ZIP 版时，请停止 OpenSearch 后按如下方式恢复::
+
+    C:\> robocopy C:\backup\opensearch-data-<YYYYMMDD> C:\path\to\old-opensearch\data /MIR
+    C:\> robocopy C:\backup\opensearch-dictionary-<YYYYMMDD> C:\path\to\old-opensearch\config\dictionary /MIR
 
 Docker 版中，请先切换回旧版本的 Compose 文件，再恢复卷中的内容::
 
@@ -2016,10 +2086,17 @@ Docker 版中，请先切换回旧版本的 Compose 文件，再恢复卷中的�
 步骤 4：启动和确认服务
 ----------------------------
 
-::
+RPM/DEB 版::
 
     $ sudo systemctl start opensearch.service
     $ sudo systemctl start fess.service
+
+使用 ZIP 版（Linux / macOS）时，请先启动 OpenSearch，再启动旧目录中的 |Fess|::
+
+    $ /path/to/old-opensearch/bin/opensearch -d
+    $ /path/to/old-fess/bin/fess -d
+
+使用 Windows ZIP 版时，请先执行 OpenSearch 的 ``bin\opensearch.bat``，再执行旧目录中的 ``bin\fess.bat`` （如果是 Windows 服务，则执行 ``bin\service.bat start``）。
 
 确认运行并验证已恢复正常。
 

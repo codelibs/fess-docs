@@ -31,7 +31,7 @@ Software-Anforderungen
 --------------
 
 - **OS**: Windows 10/11, macOS 11 oder höher, Linux (Ubuntu 20.04 oder höher usw.)
-- **Java**: JDK 21 oder höher
+- **Java**: JDK 21
 - **Maven**: 3.x oder höher
 - **Git**: 2.x oder höher
 - **IDE**: Eclipse, IntelliJ IDEA, VS Code usw.
@@ -42,7 +42,7 @@ Installation der erforderlichen Software
 Installation von Java
 -----------------
 
-Für die |Fess|-Entwicklung ist Java 21 oder höher erforderlich.
+Für die |Fess|-Entwicklung ist Java 21 erforderlich.
 
 Installation von Eclipse Temurin (empfohlen)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -569,7 +569,7 @@ Build-Fehler
 
     [ERROR] Failed to execute goal ... requires at least Java 21
 
-Lösung: Installieren Sie Java 21 oder höher und setzen Sie ``JAVA_HOME`` entsprechend.
+Lösung: Installieren Sie Java 21 und setzen Sie ``JAVA_HOME`` entsprechend.
 
 **Fehler: Download von Abhängigkeitsbibliotheken fehlgeschlagen**
 

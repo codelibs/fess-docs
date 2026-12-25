@@ -14,7 +14,7 @@ Wenn Sie die Schritte dieses Artikels nachvollziehen, können Sie anschließend:
 - auf Basis von ``fess-ds-example`` ein Datenspeicher-Plugin bauen, in Fess einbinden und damit Dokumente indexieren
 - auf Basis von ``fess-ingest-example`` einen Ingester erstellen, der Dokumente vor der Indexierung bearbeitet
 
-Vorausgesetzt werden Java 21 oder neuer, Maven 3 und ein laufendes Fess 15.10 (:doc:`guide-02`).
+Vorausgesetzt werden Java 21, Maven 3 und ein laufendes Fess 15.10 (:doc:`guide-02`).
 Die Bedienung des Bildschirms für Datenspeicher-Konfigurationen wird in :doc:`datastore-basics` erklärt; wenn Sie ihn zuerst lesen, lassen sich die Schritte leichter nachvollziehen.
 
 Plugin-Typen

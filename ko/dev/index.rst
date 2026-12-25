@@ -26,7 +26,7 @@
 
 **필수**
 
-- Java 프로그래밍 기초 지식(Java 21 이상)
+- Java 프로그래밍 기초 지식(Java 21)
 - Git 및 GitHub 기본 사용법
 - Maven 기본 사용법
 
@@ -80,7 +80,7 @@
 
    개발에는 다음 도구가 필요합니다:
 
-   - Java 21 이상
+   - Java 21
    - Maven 3.x 이상
    - Git
    - IDE(Eclipse, IntelliJ IDEA 등)

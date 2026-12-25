@@ -102,9 +102,13 @@ OpenSearch 보안 플러그인 활성화
 
 5. |Fess| 측에서 OpenSearch로의 연결 정보를 설정합니다.
 
-   연결 URL은 환경 변수 ``SEARCH_ENGINE_HTTP_URL`` 로 지정합니다(``bin/fess.in.sh`` 또는 서비스의 환경 설정 파일을 편집합니다. 기본값은 ``fess_config.properties`` 의 ``search_engine.http.url`` 입니다)::
+   Linux / macOS에서는 연결 URL을 환경 변수 ``SEARCH_ENGINE_HTTP_URL`` 로 지정합니다(``bin/fess.in.sh`` 또는 서비스의 환경 설정 파일을 편집합니다. 기본값은 ``fess_config.properties`` 의 ``search_engine.http.url`` 입니다)::
 
        SEARCH_ENGINE_HTTP_URL=https://opensearch:9200
+
+   Windows ZIP 버전은 이 변수를 읽지 않습니다. ``bin\fess.in.bat`` 의 다음 줄에서 ``REM`` 을 삭제하십시오(Fess를 Windows 서비스로 등록한 경우에는 서비스를 다시 등록합니다)::
+
+       set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.search_engine.http_address=https://opensearch:9200
 
    인증 정보는 ``fess_config.properties`` 의 다음 속성으로 지정합니다(zip, RPM, DEB 패키지에는 ``SEARCH_ENGINE_USERNAME`` / ``SEARCH_ENGINE_PASSWORD`` 환경 변수가 없습니다. docker-fess 이미지에서는 사용할 수 있습니다)::
 

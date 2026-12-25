@@ -14,7 +14,7 @@
 - 基于 ``fess-ds-example`` 构建数据存储插件，将其加入 Fess 并注册文档
 - 基于 ``fess-ingest-example`` 创建在注册前加工文档的 Ingester
 
-本文假定可以使用 Java 21 或更高版本和 Maven 3，并且 Fess 15.10 已在运行（:doc:`guide-02`）。
+本文假定可以使用 Java 21 和 Maven 3，并且 Fess 15.10 已在运行（:doc:`guide-02`）。
 数据存储设置界面的用法在 :doc:`datastore-basics` 中说明，先阅读该文会更容易理解本文的步骤。
 
 插件的种类

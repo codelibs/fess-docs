@@ -101,13 +101,17 @@ Fess 不内置搜索引擎，ZIP 包中附带的 ``fess-setup`` 命令会下载 
 
 .. note::
 
-   此方式用于评估试用。对于生产部署，
-   建议使用 Docker，或使用 :doc:`RPM/DEB 包 <15.10/install/install-linux>` 进行安装。
+   以下步骤是用于试用 Fess 的简易启动方法：OpenSearch 在无认证状态下运行，也不会注册为服务。
+   ZIP 包本身也可以用于生产环境。构建生产环境时，请参阅
+   :doc:`在 Windows 上安装 <15.10/install/install-windows>` 或
+   :doc:`在 Linux 上安装 <15.10/install/install-linux>` （在 Linux 上推荐使用 RPM/DEB 包），以及
+   :doc:`安全配置 <15.10/install/security>` 。
 
 前期准备
 --------
 
 启动前请先安装 Java 21。推荐使用 `Eclipse Temurin <https://adoptium.net/temurin>`__ 的 Java 21。
+在 Windows 上，还请设置环境变量 ``JAVA_HOME``：如果未设置，``bin\fess.bat`` 会报错退出。
 无需事先安装 OpenSearch：步骤 2 会进行安装。
 
 .. note::

@@ -49,6 +49,8 @@ Java가 설치되어 있지 않거나 PATH 환경 변수가 올바르게 설정�
 
    영구적으로 설정하는 경우 ``~/.bashrc`` 또는 ``/etc/profile`` 에 추가합니다.
 
+   Windows 에서는 ``bin\fess.bat`` 와 ``bin\service.bat`` 가 ``PATH`` 가 아니라 환경 변수 ``JAVA_HOME`` 을 사용합니다. 시스템 환경 변수 ``JAVA_HOME`` 에 JDK 21의 위치를 설정하십시오.
+
 플러그인 설치 실패
 -------------------------------
 
@@ -123,7 +125,7 @@ Fess 시작 명령을 실행해도 오류가 발생하거나 즉시 종료됨.
 
        $ java -version
 
-   Java 21 이상이 설치되어 있는지 확인하십시오.
+   Java 21이 설치되어 있는지 확인하십시오.
 
 5. **메모리 부족 확인**::
 
@@ -248,9 +250,13 @@ Fess가 OpenSearch에 연결할 수 없음
 
 2. **연결 URL 확인**
 
-   ``fess.in.sh`` 또는 ``fess.in.bat`` 에서 설정된 URL이 올바른지 확인::
+   Linux / macOS에서는 ``bin/fess.in.sh`` 또는 서비스의 환경 설정 파일에 설정된 URL이 올바른지 확인::
 
        SEARCH_ENGINE_HTTP_URL=http://localhost:9200
+
+   Windows ZIP 버전은 ``SEARCH_ENGINE_HTTP_URL`` 을 읽지 않습니다. ``bin\fess.in.bat`` 의 다음 줄을 확인하십시오(맨 앞의 ``REM`` 을 삭제하면 활성화됩니다)::
+
+       set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.search_engine.http_address=http://localhost:9200
 
 3. **방화벽 확인**::
 

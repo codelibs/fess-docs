@@ -608,11 +608,19 @@ base64ではnバイトが 4 * ceil(n / 3) 文字になるため、次の大小�
 **特定のホストをプロキシから除外:**
 
 プロキシから除外するホストは、クロール設定の設定パラメーターではなく、JVMシステムプロパティで設定します。
-``fess.in.sh`` (Linux/Mac) または ``fess.in.bat`` (Windows) で環境変数 ``FESS_NON_PROXY_HOSTS`` を設定してください。
+Linux / macOS では、``fess.in.sh`` などで環境変数 ``FESS_NON_PROXY_HOSTS`` を設定してください。
 
 ::
 
     export FESS_NON_PROXY_HOSTS="localhost|127.0.0.1|*.example.com"
+
+Windows では、次の行を ``bin\fess.in.bat`` の末尾に追加してください。値に ``|`` が含まれるため、引用符で囲みます。
+
+.. code-block:: bat
+
+    set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dhttp.nonProxyHosts="localhost|127.0.0.1|*.example.com"
+
+Windows サービスを使っている場合は、変更後に ``bin\service.bat remove`` と ``bin\service.bat install`` を実行して登録し直してください。
 
 全てのクロール設定共通のプロキシ設定
 ------------------------------------
@@ -644,6 +652,15 @@ base64ではnバイトが 4 * ceil(n / 3) 文字になるため、次の大小�
     export FESS_PROXY_HOST=proxy.example.com
     export FESS_PROXY_PORT=8080
     export FESS_NON_PROXY_HOSTS="localhost|127.0.0.1|*.example.com"
+
+Windows では ``export`` の代わりに ``set`` を使います。起動スクリプトに書く場合は、プロキシの設定を行う部分より前に追加してください。
+
+.. code-block:: bat
+
+    set FESS_PROXY_HOST=proxy.example.com
+    set FESS_PROXY_PORT=8080
+
+Windows でプロキシから除外するホストを指定する方法は、上記の「特定のホストをプロキシから除外」を参照してください。
 
 .. note::
    ``FESS_PROXY_HOST`` / ``FESS_PROXY_PORT`` は HTTP と HTTPS の両方に適用されます。

@@ -31,6 +31,9 @@
 
        $ cp -r /path/to/fess/app/WEB-INF/conf /backup/
        $ cp -r /path/to/fess/app/WEB-INF/classes /backup/
+       $ cp /path/to/fess/bin/fess.in.sh /backup/
+
+   使用 Windows ZIP 版时，请复制 ``app\WEB-INF\conf``、``app\WEB-INF\classes`` 和 ``bin\fess.in.bat``\ （如果编辑过 ``bin\service.bat``，也请一并复制）。
 
    RPM/DEB 版::
 
@@ -53,6 +56,13 @@ ZIP 版::
     $ kill <fess_pid>
     $ kill <opensearch_pid>
 
+ZIP 版（Windows）::
+
+    C:\fess-15.10.0> bin\service.bat stop
+    C:\fess-15.10.0> bin\service.bat remove
+
+请在删除目录之前删除 Windows 服务。如果 Fess 未注册为服务，请在运行 ``fess.bat`` 和 OpenSearch 的控制台中按 ``Ctrl+C``。
+
 RPM/DEB 版::
 
     $ sudo systemctl stop fess.service
@@ -67,6 +77,11 @@ ZIP 版的卸载
 
 步骤 1: 删除 Fess
 -----------------
+
+.. warning::
+
+   通过 ``bin/fess-setup install opensearch`` 安装的 OpenSearch 及其索引数据位于 |Fess| 目录下的 ``opensearch/`` 中。
+   删除 |Fess| 目录会同时删除 OpenSearch 及其索引。如需保留，请不要删除 ``opensearch/``。
 
 删除安装目录::
 
@@ -384,7 +399,7 @@ DEB 版::
 如果 OpenSearch 也被其他应用程序使用，可以仅删除 Fess。
 
 1. 停止 Fess
-2. 删除 Fess 的包或目录
+2. 删除 Fess 的包或目录（如果 OpenSearch 安装在其中，请保留 ``opensearch/``）
 3. 删除 Fess 的数据目录（如 ``/var/lib/fess``）
 4. 删除 OpenSearch 中创建的 |Fess| 索引
 

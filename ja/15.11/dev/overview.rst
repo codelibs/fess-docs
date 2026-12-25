@@ -30,7 +30,7 @@
 推奨環境
 --------
 
-- **JDK**: OpenJDK 21以上
+- **JDK**: OpenJDK 21
 - **IDE**: IntelliJ IDEA / Eclipse / VS Code
 - **ビルドツール**: Maven（ビルドで最小バージョンは強制されていませんが、Java 21 に対応する新しめの 3.x を推奨）
 - **Git**: バージョン管理

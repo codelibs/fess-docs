@@ -115,7 +115,7 @@ Fess 15.3.0에 대응하는 버전은 3.3.0이므로 이 버전을 다운로드�
 ----
 
 시작하기 전에 Fess에서 OpenSearch 클러스터에 접속하기 위한 설정을 합니다.
-ZIP/TAR.GZ 패키지의 설정 방법에 관해서는 설치 페이지의 `설치 방법 <https://fess.codelibs.org/ja/15.3/install/install.html>`__\ 을 참조하세요.
+ZIP 패키지의 설정 방법에 관해서는 설치 페이지의 `설치 방법 <https://fess.codelibs.org/ko/15.3/install/install.html>`__\ 을 참조하세요.
 이용하는 패키지가 RPM/DEB 패키지인 경우도 동일한 설치 페이지를 참조하세요.
 
 시작
