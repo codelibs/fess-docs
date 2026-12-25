@@ -69,6 +69,10 @@ Parameters
      - String
      - No
      - Filter by job log ID (exact match)
+   * - ``job_name``
+     - String
+     - No
+     - Filter by job name (partial match)
 
 These parameters are given in the JSON request body (for example, ``{"size": 50, "page": 1}``). Values given in the URL query string (for example, ``?size=50``) are ignored, so the first 25 items are always returned unless you specify them in the body.
 

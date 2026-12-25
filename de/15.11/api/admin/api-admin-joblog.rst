@@ -68,6 +68,10 @@ Parameter
      - String
      - Nein
      - Filter nach Jobprotokoll-ID (vollständige Übereinstimmung)
+   * - ``job_name``
+     - String
+     - Nein
+     - Filter nach Jobname (Teilübereinstimmung)
 
 Diese Parameter werden im JSON-Anfrage-Body angegeben (z. B. ``{"size": 50, "page": 1}``). Werte im URL-Query-String (z. B. ``?size=50``) werden ignoriert; ohne Angabe im Anfrage-Body werden daher immer die ersten 25 Einträge zurückgegeben.
 

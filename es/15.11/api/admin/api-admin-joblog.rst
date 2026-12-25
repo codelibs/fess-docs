@@ -69,6 +69,10 @@ Parámetros
      - String
      - No
      - Filtro por ID de registro de trabajo (coincidencia exacta)
+   * - ``job_name``
+     - String
+     - No
+     - Filtro por nombre de trabajo (coincidencia parcial)
 
 Estos parámetros se indican en el cuerpo de la solicitud JSON (por ejemplo, ``{"size": 50, "page": 1}``). Los valores indicados en la cadena de consulta de la URL (por ejemplo, ``?size=50``) se ignoran, por lo que, si no se indican en el cuerpo, siempre se devuelven los primeros 25 elementos.
 
