@@ -55,11 +55,6 @@ Unter Linux benötigt OpenSearch für ``vm.max_map_count`` mindestens den Wert 2
 
     docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 
-.. warning::
-
-   Diese Konfiguration veröffentlicht OpenSearch auf Port 9200 bei deaktiviertem Sicherheits-Plugin: Wer den Port erreicht, kann alle Daten lesen und ändern.
-   Verwenden Sie sie nur auf einem Rechner, den andere nicht erreichen können, oder ändern Sie die Portzuordnung in ``compose-opensearch3.yaml`` auf ``127.0.0.1:9200:9200``.
-
 **Schritt 3: Auf Fess zugreifen**
 
 Warten Sie einige Minuten, bis die Dienste initialisiert sind, und öffnen Sie dann Ihren Browser:
