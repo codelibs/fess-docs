@@ -314,7 +314,6 @@ Script Configuration
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 Available Fields
 ~~~~~~~~~~~~~~~~
@@ -380,10 +379,6 @@ Available Fields
      - Derived from ``mimetype``
      - Derived from ``mimetype``
      - Derived from ``mimetype``
-   * - ``role``
-     - Permission list, only if non-empty
-     - Permission list, only if non-empty
-     - Permission list, only if non-empty
    * - ``list_name``
      - Present
      - **Absent**
@@ -520,6 +515,10 @@ job. Use ``auth.ntlm.*`` for SharePoint 2013.
 
 Permissions
 ===========
+
+The plugin sets the retrieved permissions on the documents itself. ``role`` cannot be referenced
+from scripts, so do not add ``role=role`` to the script (the script evaluation fails and the
+document is not indexed).
 
 ``role.skip=true`` (default ``false``) skips fetching per-item permissions entirely: no
 ``GetListItemRole`` call is made, no ``role`` key is ever set for the item, and the document ends
@@ -755,7 +754,6 @@ Script:
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 Limitations
 ===========

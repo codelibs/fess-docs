@@ -495,10 +495,10 @@ Paperドキュメントが取得できない
 権限とアクセス制御
 ==================
 
-Dropboxの共有権限を反映
------------------------
+Dropboxのアクセス権限を反映
+---------------------------
 
-Dropboxの共有設定をFessの権限に反映できます:
+スクリプトで ``role=file.roles`` （Paperは ``role=paper.roles``）を指定すると、クロール時に求めたロールをドキュメントに付与できます:
 
 パラメーター:
 
@@ -519,7 +519,11 @@ Dropboxの共有設定をFessの権限に反映できます:
     filename=file.name
     last_modified=file.client_modified
 
-``file.roles`` または ``paper.roles`` にDropboxの共有情報が含まれます。
+``file.roles`` と ``paper.roles`` には、チームアカウント（``basic_plan=false``）の場合、ファイルを
+取得した先のチームメンバー（チームフォルダのファイルは既定では全チームメンバー）のメールアドレスに
+対応するロールと、``default_permissions`` の値が含まれます。``basic_plan=true`` の場合は
+``default_permissions`` の値だけで、指定がなければドキュメントは誰の検索結果にも表示されません。
+Dropboxの共有設定は反映されません。
 
 参考情報
 ========

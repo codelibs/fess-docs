@@ -295,7 +295,6 @@ Edition）通过其 REST/OData API（2013 版本还包括 XML/Atom API）获取�
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 可用字段
 ~~~~~~~~
@@ -360,10 +359,6 @@ Edition）通过其 REST/OData API（2013 版本还包括 XML/Atom API）获取�
      - 由 ``mimetype`` 派生
      - 由 ``mimetype`` 派生
      - 由 ``mimetype`` 派生
-   * - ``role``
-     - 权限列表，仅在非空时设置
-     - 权限列表，仅在非空时设置
-     - 权限列表，仅在非空时设置
    * - ``list_name``
      - 有
      - **无**
@@ -467,6 +462,9 @@ OAuth（ACS）
 
 权限
 ====
+
+获取到的权限由插件直接设置到文档上。脚本中无法引用 ``role``\ ，因此请不要在脚本中指定
+``role=role``\ （否则脚本求值会失败，文档不会被索引）。
 
 设置 ``role.skip=true`` （默认 ``false``）会完全跳过逐项权限的获取：不会调用
 ``GetListItemRole``，也不会为该项目设置 ``role`` 键，文档最终只会带有数据设置本身的静态权限设置，以及（如果配置了的话）\ ``default_permissions`` —— 完全不会带有任何来自 SharePoint 的权限。
@@ -650,7 +648,6 @@ HTTP 连接池的大小会随之调整。Apache HttpClient 默认每条路由（
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 限制事项
 ========

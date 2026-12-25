@@ -495,10 +495,10 @@ When There Are Many Files
 Permissions and Access Control
 ===============================
 
-Reflecting Dropbox Sharing Permissions
----------------------------------------
+Reflecting Dropbox Access Permissions
+-------------------------------------
 
-Dropbox sharing settings can be reflected in Fess permissions:
+With ``role=file.roles`` (``role=paper.roles`` for Paper) in the script, the roles determined during the crawl are assigned to documents:
 
 Parameters:
 
@@ -519,7 +519,11 @@ Script:
     filename=file.name
     last_modified=file.client_modified
 
-``file.roles`` or ``paper.roles`` contain Dropbox sharing information.
+For a team account (``basic_plan=false``), ``file.roles`` and ``paper.roles`` contain the role for
+the email address of the team member the file was retrieved from (for team folder files,
+all team members) and the values of ``default_permissions``. With ``basic_plan=true`` they contain
+only the values of ``default_permissions``, and if none is set, the documents appear in no one's
+search results. Dropbox sharing settings are not reflected.
 
 Reference Information
 =====================

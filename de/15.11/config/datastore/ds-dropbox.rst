@@ -493,10 +493,10 @@ Bei großen Dateimengen
 Berechtigungen und Zugriffskontrolle
 =====================================
 
-Dropbox-Freigabeberechtigungen abbilden
------------------------------------------
+Dropbox-Zugriffsberechtigungen abbilden
+---------------------------------------
 
-Dropbox-Freigabeeinstellungen können auf Fess-Berechtigungen abgebildet werden:
+Mit ``role=file.roles`` (``role=paper.roles`` für Paper) im Skript werden die beim Crawl ermittelten Rollen den Dokumenten zugewiesen:
 
 Parameter:
 
@@ -517,7 +517,12 @@ Skript:
     filename=file.name
     last_modified=file.client_modified
 
-``file.roles`` oder ``paper.roles`` enthält die Dropbox-Freigabeinformationen.
+Bei einem Team-Konto (``basic_plan=false``) enthalten ``file.roles`` und ``paper.roles`` die Rolle
+zur E-Mail-Adresse des Teammitglieds, bei dem die Datei abgerufen wurde (bei Dateien in
+Teamordnern standardmäßig alle Teammitglieder), sowie die Werte von ``default_permissions``. Mit
+``basic_plan=true`` enthalten sie nur die Werte von ``default_permissions``; ist keiner gesetzt,
+erscheinen die Dokumente in den Suchergebnissen von niemandem. Die Dropbox-Freigabeeinstellungen
+werden nicht übernommen.
 
 Weiterführende Informationen
 ============================

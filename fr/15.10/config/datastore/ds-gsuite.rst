@@ -51,7 +51,7 @@ Changements de comportement
    * - Le partage par lien seul n'accorde plus de rôle de recherche
      - Une permission ``domain`` ou ``anyone`` avec ``allowFileDiscovery=false`` signifie « toute personne disposant du lien », ce que Drive lui-même ne rend pas non plus détectable par la recherche.
    * - Un document dont l'ACL ne donne rien est ignoré au lieu d'être indexé sans rôle
-     - Définissez ``default_permissions`` pour continuer à indexer ces documents. Auparavant, ils étaient visibles par tous les utilisateurs, car une liste de rôles vide désactive le filtre de permissions.
+     - Définissez ``default_permissions`` pour continuer à indexer ces documents. Un document sans rôle n'apparaîtrait dans les résultats de recherche de personne, même s'il était indexé.
    * - ``fields`` ne vaut plus ``*`` par défaut, mais une liste de champs explicite
      - Un script de crawl qui référence un champ inhabituel lit désormais null. Définissez ``fields=*`` pour rétablir la projection précédente.
    * - Les Google Docs sont exportés en Markdown au lieu de texte brut, et les Google Sheets en TSV au lieu de CSV
@@ -773,10 +773,9 @@ Des documents sont ignorés
 **Solution** :
 
 L'ACL Drive du document n'a donné aucun rôle de recherche, le document a donc été ignoré au
-lieu d'être indexé. Indexer un document sans rôle désactive le filtre de permissions de
-|Fess| pour ce document et le rend visible par tous les utilisateurs : c'est pourquoi il est
-ignoré. Un document ignoré n'est pas un échec de crawl ; il n'apparaît donc que dans le
-journal du crawler, et non dans la liste des URL en échec.
+lieu d'être indexé. Un document sans rôle n'apparaîtrait dans les résultats de recherche de
+personne, même s'il était indexé. Un document ignoré n'est pas un échec de crawl ; il
+n'apparaît donc que dans le journal du crawler, et non dans la liste des URL en échec.
 
 1. Définissez ``default_permissions`` pour indexer ces documents avec une permission de repli
 2. Vérifiez que le compte désigné par ``impersonate_user`` est administrateur du domaine,

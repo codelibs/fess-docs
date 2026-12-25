@@ -298,7 +298,6 @@ Configuración de scripts
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 Campos disponibles
 ~~~~~~~~~~~~~~~~~~
@@ -363,10 +362,6 @@ Campos disponibles
      - Derivado de ``mimetype``
      - Derivado de ``mimetype``
      - Derivado de ``mimetype``
-   * - ``role``
-     - Lista de permisos, solo si no está vacía
-     - Lista de permisos, solo si no está vacía
-     - Lista de permisos, solo si no está vacía
    * - ``list_name``
      - Presente
      - **Ausente**
@@ -516,6 +511,10 @@ SharePoint 2013.
 
 Permisos
 ========
+
+El plugin establece él mismo en los documentos los permisos obtenidos. ``role`` no se puede
+referenciar desde los scripts, así que no añada ``role=role`` al script (la evaluación del script
+falla y el documento no se indexa).
 
 ``role.skip=true`` (predeterminado ``false``) omite por completo la obtención de permisos por
 elemento: no se realiza ninguna llamada a ``GetListItemRole``, nunca se establece la clave ``role``
@@ -763,7 +762,6 @@ Script:
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 Limitaciones
 ============

@@ -301,8 +301,8 @@ Con ``permission_sync=false``, solo se aplican ``default_permissions`` y el camp
 .. warning::
 
    Vacíe el campo «Permisos» de la configuración del almacén de datos. La pantalla de administración lo rellena de antemano con ``{role}guest``,
-   que tienen todos los usuarios, incluidos los buscadores anónimos. Si se deja, se combina con los roles de cada documento
-   y todo el contenido de Backlog pasa a ser buscable por todos.
+   que es el rol que se asigna a los buscadores anónimos (sin sesión iniciada). Si se deja, se combina con los roles de cada documento
+   y todo el contenido de Backlog pasa a ser buscable sin iniciar sesión.
    Con ``permission_sync=true``, el conector registra una advertencia por proyecto cuando un rol de invitado acaba entre sus roles.
 
 Qué conviene saber antes de confiar en los roles de los miembros:

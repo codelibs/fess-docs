@@ -345,8 +345,10 @@ jamais une exposition accidentelle du contenu à tout le monde) :
 - Le canal a des membres, mais aucune de leurs adresses e-mail n'a pu être résolue (le plus
   souvent parce que le scope ``users:read.email`` est manquant)
 
-Les canaux publics n'appellent jamais ``conversations.members`` et sont toujours considérés
-comme visibles par tous.
+Les canaux publics n'appellent jamais ``conversations.members`` et ne reçoivent aucun rôle de
+membre. Leurs documents reçoivent uniquement les valeurs de ``default_permissions`` et du champ
+« Permissions » de la configuration du Data Store. Si les deux sont vides, les documents
+n'apparaissent dans les résultats de recherche de personne.
 
 Correspondance du nom de principal
 ----------------------------------
@@ -368,9 +370,10 @@ Autres remarques
   documents, indépendamment de l'appartenance au canal (appliqué uniquement lorsque
   ``permission_sync=true``)
 - Laisser ``permission_sync=false`` tout en définissant ``include_private=true`` indexe le
-  contenu des canaux privés en utilisant uniquement les permissions configurées dans le champ
-  « Permission » du Data Store ; si ce champ est laissé vide, le contenu devient de fait
-  public pour tous
+  contenu des canaux privés avec uniquement le champ « Permissions » de la configuration du
+  Data Store. L'interface d'administration préremplit ce champ avec ``{role}guest`` ; s'il est
+  laissé tel quel, les utilisateurs non connectés peuvent rechercher ce contenu. Si le champ est
+  vide, les documents ne reçoivent aucun rôle et n'apparaissent dans les résultats de personne
 - Activer ``permission_sync`` ultérieurement ne sécurise pas rétroactivement le contenu déjà
   indexé par un crawl antérieur sans restriction. Pour appliquer des rôles à ce contenu,
   définissez ``permission_sync=true`` et ``role=message.roles``, puis relancez un crawl. De

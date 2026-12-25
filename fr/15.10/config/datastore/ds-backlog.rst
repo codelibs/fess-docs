@@ -301,8 +301,8 @@ Avec ``permission_sync=false``, seuls ``default_permissions`` et le champ « Per
 .. warning::
 
    Videz le champ « Permissions » de la configuration du Data Store. L'interface d'administration le préremplit avec ``{role}guest``,
-   que détiennent tous les utilisateurs, y compris les chercheurs anonymes. S'il est conservé, il est fusionné dans les rôles de chaque document
-   et tout le contenu de Backlog devient consultable par tous.
+   le rôle attribué aux chercheurs anonymes (non connectés). S'il est conservé, il est fusionné dans les rôles de chaque document
+   et tout le contenu de Backlog devient consultable sans connexion.
    Avec ``permission_sync=true``, le connecteur consigne un avertissement par projet lorsqu'un rôle invité se retrouve parmi ses rôles.
 
 À savoir avant de s'appuyer sur les rôles des membres :

@@ -315,7 +315,6 @@ Edition）が REST/OData API（および 2013 向けの XML/Atom API）で公開
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 利用可能なフィールド
 ~~~~~~~~~~~~~~~~~~~~
@@ -381,10 +380,6 @@ Edition）が REST/OData API（および 2013 向けの XML/Atom API）で公開
      - ``mimetype`` から導出
      - ``mimetype`` から導出
      - ``mimetype`` から導出
-   * - ``role``
-     - 権限リスト（空でない場合のみ）
-     - 権限リスト（空でない場合のみ）
-     - 権限リスト（空でない場合のみ）
    * - ``list_name``
      - あり
      - **なし**
@@ -525,6 +520,10 @@ SharePoint 2013向けに行うすべてのAPI呼び出しはXML/Atomクライア
 
 権限
 ====
+
+取得した権限は、プラグインがドキュメントに直接設定します。``role`` はスクリプトから参照できないため、
+スクリプトに ``role=role`` を指定しないでください（指定するとスクリプトの評価に失敗し、
+ドキュメントが索引されません）。
 
 ``role.skip=true`` （デフォルト ``false``）を設定すると、項目ごとの権限取得を完全にスキップします:
 ``GetListItemRole`` は一切呼び出されず、項目に ``role`` キーが設定されることもなく、ドキュメントには
@@ -764,7 +763,6 @@ HTTPコネクションプールはこの値に連動してサイズが調整さ�
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 制限事項
 ========
