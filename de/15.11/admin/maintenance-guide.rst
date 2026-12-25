@@ -12,6 +12,10 @@ Die Wartungsseite wird verwendet, wenn Systemdatenoperationen ausgeführt werden
 Bedienung
 =========
 
+.. note::
+
+   Mit Ausnahme des Diagnose-Downloads werden die Operationen auf dieser Seite nicht gestartet, solange auf irgendeiner Instanz ein Job läuft; die Meldung nennt die laufenden Jobs. Warten Sie, bis diese beendet sind, oder stoppen Sie sie, und versuchen Sie es erneut. Auch Jobs, die jede Minute ausgeführt werden, wie ``Thumbnail Generator``, zählen, während sie laufen; wird ein solcher genannt, versuchen Sie es nach einigen Sekunden erneut. Ein Job, der auf einer gestoppten oder neu gestarteten Instanz lief, zählt noch bis zu ``coordinator.heartbeat.ttl`` (standardmäßig 3 Minuten) als laufend.
+
 Neuindizierung
 --------------
 

@@ -56,6 +56,10 @@ Lista de Endpoints
 
 La reindexación, la recarga, la eliminación y la reconstrucción se ejecutan de forma asíncrona. Una respuesta con ``status`` ``0`` significa que la operación se ha aceptado, no que haya terminado ni que haya tenido éxito. La solicitud se rechaza mientras la misma operación está en ejecución.
 
+.. note::
+
+   Estas operaciones tampoco se inician mientras haya un trabajo en ejecución en cualquier instancia. Se devuelve el estado HTTP ``400`` y ``message`` indica los nombres de los trabajos en ejecución. Los trabajos que se ejecutan cada minuto, como ``Thumbnail Generator``, cuentan mientras se ejecutan, así que vuelva a enviar una solicitud rechazada al cabo de unos segundos. Un trabajo que se estaba ejecutando en una instancia detenida o reiniciada sigue contando hasta ``coordinator.heartbeat.ttl`` (por defecto 180000 milisegundos, es decir, 3 minutos).
+
 Obtener el estado de ejecución
 ==============================
 
@@ -288,6 +292,9 @@ Respuestas de error
    * - 400
      - 1
      - La misma operación ya está en ejecución
+   * - 400
+     - 1
+     - Hay un trabajo en ejecución
    * - 400
      - 1
      - No se puede crear el índice de destino de la reindexación

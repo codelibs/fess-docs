@@ -56,6 +56,10 @@ Endpoint List
 
 Reindexing, reloading, deleting and rebuilding run asynchronously. A response with ``status`` ``0`` means that the operation was accepted, not that it has finished or succeeded. A request is rejected while the same operation is running.
 
+.. note::
+
+   These operations are also not started while a job is running on any instance. HTTP status ``400`` is returned, and ``message`` names the running jobs. Jobs that run every minute, such as ``Thumbnail Generator``, count while they run, so retry a refused request after a few seconds. A job that was running on an instance that has stopped or restarted counts for up to ``coordinator.heartbeat.ttl`` (180000 milliseconds, or 3 minutes, by default).
+
 Get Operation Status
 ====================
 
@@ -288,6 +292,9 @@ Error Responses
    * - 400
      - 1
      - The same operation is already running
+   * - 400
+     - 1
+     - A job is running
    * - 400
      - 1
      - The destination index of the reindex cannot be created

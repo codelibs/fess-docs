@@ -15,6 +15,10 @@ To display this page, select System Info > Maintenance in a left menu.
 Operations
 ==========
 
+.. note::
+
+   Except for the diagnostics download, the operations on this page are not started while a job is running on any instance, and the screen names the running jobs. Wait for them to finish, or stop them, and try again. Jobs that run every minute, such as ``Thumbnail Generator``, also count while they run; if one of them is named, try again after a few seconds. A job that was running on an instance that has stopped or restarted counts for up to ``coordinator.heartbeat.ttl`` (3 minutes by default).
+
 Re-indexing
 -----------
 
