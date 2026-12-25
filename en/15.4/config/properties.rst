@@ -1655,7 +1655,7 @@ Paging
     - 100
   * - user.code.pattern
     - Pattern for user code
-    - [a-zA-Z0-9_]+
+    - ``[a-zA-Z0-9_]+``
 
 Mail
 ----
