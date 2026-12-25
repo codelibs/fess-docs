@@ -251,8 +251,8 @@ registra.
 ::
 
     urls=https://api.example.com/v1/articles
-    auth.type=bearer
-    auth.token=xxxxxxxx
+    auth_type=bearer
+    bearer.token=xxxxxxxx
     paging.type=cursor
     paging.next_pointer=/meta/next_cursor
     root_path=/data
@@ -271,9 +271,18 @@ también se aplican a la respuesta.
    * - ``urls``
      -
      - URL con ``http`` / ``https`` (se pueden especificar varias, separadas por comas). No se puede especificar un nombre de usuario en la URL.
-   * - ``auth.type``
+   * - ``auth_type``
      - ``none``
-     - Uno de ``none``, ``bearer`` (``auth.token``), ``basic`` (``auth.username``, ``auth.password``) o ``header`` (``auth.header`` es el nombre de la cabecera y ``auth.token`` su valor).
+     - Uno de ``none``, ``bearer``, ``basic`` o ``api_key``.
+   * - ``bearer.token``
+     -
+     - El token para ``bearer``.
+   * - ``basic.username``, ``basic.password``
+     -
+     - El nombre de usuario y la contraseña para ``basic``.
+   * - ``api_key.header``, ``api_key.token``
+     -
+     - El nombre de la cabecera de solicitud y la clave que se envía en ella para ``api_key``.
    * - ``header.<nombre>``
      -
      - Cabecera de solicitud que se añade.
@@ -306,10 +315,11 @@ también se aplican a la respuesta.
 - ``cursor`` y ``link`` finalizan cuando no hay un valor siguiente.
 - No se solicita una URL de página siguiente con un esquema, host o puerto diferente.
   Tampoco se siguen las redirecciones.
-- A todas las URL de ``urls`` se les envían los mismos ``auth.*`` y ``header.*``.
+- A todas las URL de ``urls`` se les envían los mismos datos de autenticación y ``header.*``.
   Especifique únicamente servidores a los que se puedan enviar.
-- Especifique las credenciales en ``auth.token`` o ``auth.password``. |Fess| cifra los
-  parámetros con estos nombres. ``urls``, ``auth.*`` y ``header.*`` no se pueden
+- Especifique las credenciales en ``bearer.token``, ``basic.password`` o
+  ``api_key.token``. |Fess| cifra los parámetros con estos nombres. ``urls``,
+  ``header.*``, ``auth_type``, ``basic.*``, ``bearer.*`` y ``api_key.*`` no se pueden
   referenciar desde los scripts.
 - No se admiten la obtención incremental, OAuth ni ``POST``. Tampoco hay
   configuración de proxy.
@@ -483,10 +493,10 @@ Errores en los parámetros
 =========================
 
 Si se especifica un valor no válido para ``format``, ``include_pattern`` o
-``exclude_pattern``, o si la configuración de ``urls``, ``auth.*``, ``paging.*``,
+``exclude_pattern``, o si la configuración de ``urls``, de la autenticación, ``paging.*``,
 ``role.*`` o ``default_permissions`` es incorrecta, el rastreo finaliza antes de leer
 ningún dato, y se registra una URL fallida (por ejemplo, ``JsonDataStore:format``).
-Los errores de ``urls``, ``auth.*`` y ``paging.*`` se registran como
+Los errores de ``urls``, de la autenticación y de ``paging.*`` se registran como
 ``JsonDataStore:urls``, y los de ``role.*`` y ``default_permissions`` como
 ``JsonDataStore:role``.
 

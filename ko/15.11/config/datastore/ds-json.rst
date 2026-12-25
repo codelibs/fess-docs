@@ -233,8 +233,8 @@ REST API처럼 JSON을 반환하는 URL을 지정하면, 응답을 읽어 들여
 ::
 
     urls=https://api.example.com/v1/articles
-    auth.type=bearer
-    auth.token=xxxxxxxx
+    auth_type=bearer
+    bearer.token=xxxxxxxx
     paging.type=cursor
     paging.next_pointer=/meta/next_cursor
     root_path=/data
@@ -252,9 +252,18 @@ REST API처럼 JSON을 반환하는 URL을 지정하면, 응답을 읽어 들여
    * - ``urls``
      -
      - ``http`` / ``https`` URL(복수 지정 가능: 쉼표 구분). URL에 사용자 이름은 지정할 수 없습니다.
-   * - ``auth.type``
+   * - ``auth_type``
      - ``none``
-     - ``none`` , ``bearer`` ( ``auth.token`` ), ``basic`` ( ``auth.username`` , ``auth.password`` ), ``header`` ( ``auth.header`` 가 헤더 이름, ``auth.token`` 이 그 값) 중 하나.
+     - ``none`` , ``bearer`` , ``basic`` , ``api_key`` 중 하나.
+   * - ``bearer.token``
+     -
+     - ``bearer`` 에서 사용하는 토큰.
+   * - ``basic.username`` , ``basic.password``
+     -
+     - ``basic`` 에서 사용하는 사용자 이름과 비밀번호.
+   * - ``api_key.header`` , ``api_key.token``
+     -
+     - ``api_key`` 에서 사용하는 요청 헤더 이름과 그 헤더로 보내는 키.
    * - ``header.<이름>``
      -
      - 추가할 요청 헤더.
@@ -286,10 +295,11 @@ REST API처럼 JSON을 반환하는 URL을 지정하면, 응답을 읽어 들여
 - ``page`` 와 ``offset`` 은 레코드가 없는 응답에서 종료합니다.
 - ``cursor`` 와 ``link`` 는 다음 값이 없어지면 종료합니다.
 - 스킴, 호스트, 포트가 다른 다음 페이지의 URL은 요청하지 않습니다. 리다이렉트도 따라가지 않습니다.
-- ``urls`` 의 모든 URL에 동일한 ``auth.*`` 와 ``header.*`` 가 전송됩니다.
+- ``urls`` 의 모든 URL에 동일한 인증 정보와 ``header.*`` 가 전송됩니다.
   전송해도 되는 서버만 지정하십시오.
-- 자격 증명은 ``auth.token`` 또는 ``auth.password`` 에 지정하십시오. 이 이름의 파라미터는
-  |Fess| 가 암호화합니다. ``urls`` , ``auth.*`` , ``header.*`` 는 스크립트에서 참조할 수 없습니다.
+- 자격 증명은 ``bearer.token`` , ``basic.password`` , ``api_key.token`` 에 지정하십시오. 이 이름의 파라미터는
+  |Fess| 가 암호화합니다. ``urls`` , ``header.*`` , ``auth_type`` , ``basic.*`` , ``bearer.*`` , ``api_key.*`` 는
+  스크립트에서 참조할 수 없습니다.
 - 증분 가져오기, OAuth, ``POST`` 에는 대응하지 않습니다. 프록시 설정도 없습니다.
 
 가져오기에 실패한 경우
@@ -448,9 +458,9 @@ JSON 오브젝트 최상위 레벨의 필드는 스크립트 내에서 **접두�
 ======================
 
 ``format`` , ``include_pattern`` , ``exclude_pattern`` 에 사용할 수 없는 값을 지정한 경우나,
-``urls`` , ``auth.*`` , ``paging.*`` , ``role.*`` , ``default_permissions`` 설정에 오류가 있는 경우에는
+``urls`` , 인증, ``paging.*`` , ``role.*`` , ``default_permissions`` 설정에 오류가 있는 경우에는
 데이터를 읽어 들이기 전에 크롤링이 종료되며, 장애 URL(예: ``JsonDataStore:format`` )이 기록됩니다.
-``urls`` , ``auth.*`` , ``paging.*`` 의 오류는 ``JsonDataStore:urls`` 로,
+``urls`` , 인증, ``paging.*`` 의 오류는 ``JsonDataStore:urls`` 로,
 ``role.*`` 과 ``default_permissions`` 의 오류는 ``JsonDataStore:role`` 로 기록됩니다.
 
 ``max_depth`` 에 숫자가 아닌 값을 지정한 경우에는 로그에 기록된 후 기본값이 사용됩니다.

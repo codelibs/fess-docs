@@ -258,8 +258,8 @@ eingelesen und registriert.
 ::
 
     urls=https://api.example.com/v1/articles
-    auth.type=bearer
-    auth.token=xxxxxxxx
+    auth_type=bearer
+    bearer.token=xxxxxxxx
     paging.type=cursor
     paging.next_pointer=/meta/next_cursor
     root_path=/data
@@ -278,9 +278,18 @@ Jede URL wird mit ``GET`` abgerufen. Mehrere URLs werden durch Kommas getrennt
    * - ``urls``
      -
      - URLs mit ``http`` / ``https`` (mehrere Angaben möglich: kommagetrennt). In der URL kann kein Benutzername angegeben werden.
-   * - ``auth.type``
+   * - ``auth_type``
      - ``none``
-     - Einer von ``none``, ``bearer`` (``auth.token``), ``basic`` (``auth.username``, ``auth.password``) oder ``header`` (``auth.header`` ist der Header-Name, ``auth.token`` dessen Wert).
+     - Einer von ``none``, ``bearer``, ``basic`` oder ``api_key``.
+   * - ``bearer.token``
+     -
+     - Das Token für ``bearer``.
+   * - ``basic.username``, ``basic.password``
+     -
+     - Benutzername und Passwort für ``basic``.
+   * - ``api_key.header``, ``api_key.token``
+     -
+     - Der Name des Request-Headers und der darin gesendete Schlüssel für ``api_key``.
    * - ``header.<Name>``
      -
      - Zusätzlicher Request-Header.
@@ -313,10 +322,11 @@ Jede URL wird mit ``GET`` abgerufen. Mehrere URLs werden durch Kommas getrennt
 - ``cursor`` und ``link`` enden, wenn es keinen nächsten Wert mehr gibt.
 - Eine URL der nächsten Seite mit abweichendem Schema, Host oder Port wird nicht
   angefordert. Weiterleitungen werden ebenfalls nicht verfolgt.
-- An alle URLs in ``urls`` werden dieselben ``auth.*`` und ``header.*`` gesendet.
+- An alle URLs in ``urls`` werden dieselben Authentifizierungsdaten und ``header.*`` gesendet.
   Geben Sie nur Server an, an die diese gesendet werden dürfen.
-- Geben Sie Zugangsdaten in ``auth.token`` oder ``auth.password`` an. Parameter mit
-  diesen Namen werden von |Fess| verschlüsselt. ``urls``, ``auth.*`` und ``header.*``
+- Geben Sie Zugangsdaten in ``bearer.token``, ``basic.password`` oder
+  ``api_key.token`` an. Parameter mit diesen Namen werden von |Fess| verschlüsselt.
+  ``urls``, ``header.*``, ``auth_type``, ``basic.*``, ``bearer.*`` und ``api_key.*``
   können aus Skripten nicht referenziert werden.
 - Inkrementeller Abruf, OAuth und ``POST`` werden nicht unterstützt. Es gibt auch
   keine Proxy-Einstellungen.
@@ -498,10 +508,10 @@ Fehlerhafte Parameter und Fehler
 ===================================
 
 Wird für ``format``, ``include_pattern`` oder ``exclude_pattern`` ein ungültiger Wert
-angegeben, oder sind die Einstellungen von ``urls``, ``auth.*``, ``paging.*``,
+angegeben, oder sind die Einstellungen von ``urls``, der Authentifizierung, ``paging.*``,
 ``role.*`` oder ``default_permissions`` fehlerhaft, endet das Crawling bereits vor dem
 Einlesen der Daten, und es wird eine Fehler-URL erfasst (Beispiel:
-``JsonDataStore:format``). Fehler bei ``urls``, ``auth.*`` und ``paging.*`` werden als
+``JsonDataStore:format``). Fehler bei ``urls``, der Authentifizierung und ``paging.*`` werden als
 ``JsonDataStore:urls``, Fehler bei ``role.*`` und ``default_permissions`` als
 ``JsonDataStore:role`` erfasst.
 
