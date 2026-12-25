@@ -284,7 +284,7 @@ robots.txt-Konfiguration
      - ``true``
 
 Konfigurationsbeispiel
-~~~~~~~~~~~~~~~~~~~~~~
+----------------------
 
 ::
 
@@ -321,7 +321,7 @@ Fehlerbehandlungs-Konfiguration
 Eine Klasse wie ``5xx`` steht für alle Statuscodes von 500 bis 599.
 
 Konfigurationsbeispiel
-~~~~~~~~~~~~~~~~~~~~~~
+----------------------
 
 ::
 
@@ -409,7 +409,7 @@ Metadaten-Konfiguration
      - ``title=title:string...``
 
 Konfigurationsbeispiel
-~~~~~~~~~~~~~~~~~~~~~~
+----------------------
 
 ::
 

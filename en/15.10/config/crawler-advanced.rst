@@ -285,7 +285,7 @@ robots.txt Settings
      - ``true``
 
 Configuration Example
-~~~~~~~~~~~~~~~~~~~~~
+---------------------
 
 ::
 
@@ -323,7 +323,7 @@ Error Handling Settings
 A class such as ``5xx`` stands for all status codes from 500 to 599.
 
 Configuration Example
-~~~~~~~~~~~~~~~~~~~~~
+---------------------
 
 ::
 
@@ -411,7 +411,7 @@ Metadata Settings
      - ``title=title:string...``
 
 Configuration Example
-~~~~~~~~~~~~~~~~~~~~~
+---------------------
 
 ::
 
