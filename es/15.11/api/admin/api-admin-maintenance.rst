@@ -108,8 +108,9 @@ Respuesta
    Tenga en cuenta lo siguiente al consultar ``running``.
 
    - ``false`` no significa éxito. También es ``false`` después de una operación fallida. Los errores se anotan en el registro del servidor.
-   - Una reindexación con ``replace_aliases`` en ``false`` libera el estado de ejecución en cuanto la copia se envía al motor de búsqueda, por lo que muestra ``false`` mientras todavía se están copiando documentos.
-   - El estado de ejecución caduca según ``coordinator.operation.ttl`` (por defecto 7200000 milisegundos, es decir, 2 horas) y no se prolonga. Una operación que tarde más muestra ``false`` aunque siga en ejecución, y la misma operación vuelve a aceptarse.
+   - El estado de ejecución de una reindexación se prolonga hasta que termina la copia, también cuando ``replace_aliases`` está en ``false``. Si la instancia que la ejecuta se detiene, caduca como máximo al cabo de ``coordinator.heartbeat.ttl`` (por defecto 180000 milisegundos, es decir, 3 minutos). Sin embargo, si no se puede leer el estado de la tarea de copia (por ejemplo, cuando el usuario del motor de búsqueda no tiene el permiso ``cluster:monitor/task/get``), el estado de ejecución se libera y muestra ``false`` mientras todavía se están copiando documentos.
+   - El estado de ejecución de una reconstrucción de los índices de configuración (``reindex_config``) se prolonga hasta que termina la reconstrucción. Si la instancia que la ejecuta se detiene, caduca como máximo al cabo de ``coordinator.heartbeat.ttl``. Si una reconstrucción se queda bloqueada, el estado permanece hasta que reinicie esa instancia; en ese caso, antes de volver a reconstruir, compruebe si ha quedado un índice de copia de seguridad como se describe en :doc:`../../admin/maintenance-guide`.
+   - En ``reload_doc_index`` y ``clear_crawler_index``, el estado de ejecución caduca según ``coordinator.operation.ttl`` (por defecto 7200000 milisegundos, es decir, 2 horas) y no se prolonga. Una operación que tarde más muestra ``false`` aunque siga en ejecución, y la misma operación vuelve a aceptarse.
    - También es ``false`` cuando el estado no se puede leer del motor de búsqueda.
 
 Iniciar la reindexación
@@ -256,7 +257,7 @@ Establezca en ``true`` al menos uno de los campos ``rebuild_config_index``, ``re
 
    Haga una copia de seguridad de la configuración antes de ejecutar esta operación.
 
-   ``rebuild_config_index`` también elimina y vuelve a crear los índices que contienen los tokens de acceso y el estado de ejecución (``fess_config.access_token`` y ``fess_config.coordinator``). Mientras tanto, la autenticación de la API puede fallar y ``running`` puede mostrar ``false``. En una prueba con pocos datos, las solicitudes enviadas aproximadamente cada segundo no fallaron.
+   ``rebuild_config_index`` también elimina y vuelve a crear el índice que contiene los tokens de acceso (``fess_config.access_token``). Mientras tanto, la autenticación de la API puede fallar. En una prueba con pocos datos, las solicitudes enviadas aproximadamente cada segundo no fallaron. El índice que contiene el estado de ejecución (``fess_config.coordinator``) no se vuelve a crear.
 
 Descargar información de diagnóstico
 ====================================

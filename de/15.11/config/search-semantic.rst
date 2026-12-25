@@ -875,10 +875,10 @@ Um zu einem Embedding-Modell mit einer anderen Dimension zu wechseln, gehen Sie 
 Reihenfolge vor.
 
 1. Löschen Sie die bestehenden, alten Vektoren. Bleiben Vektoren in der alten Dimension bei der
-   Neuindizierung erhalten, akzeptiert das neue Mapping sie nicht, und die Verarbeitung läuft
-   weiter, ohne die betroffenen Dokumente in den neuen Index zu kopieren. Da |Fess| nur den
-   HTTP-Status der Neuindizierung prüft, zeigt die Verwaltungsoberfläche keinen Fehler an, während
-   Dokumente verloren gehen::
+   Neuindizierung erhalten, akzeptiert das neue Mapping sie nicht; der Kopiervorgang schlägt fehl,
+   und der neue Index bleibt unvollständig. |Fess| gibt dann in ``fess.log`` die Warnung
+   ``Failed to reindex`` aus und stellt die Aliase nicht um, sodass die Suche weiterhin den alten
+   Index verwendet. Die Verwaltungsoberfläche zeigt keinen Fehler an::
 
        curl -XPOST "http://localhost:9200/fess.search/_update_by_query" \
             -H "Content-Type: application/json" -d '

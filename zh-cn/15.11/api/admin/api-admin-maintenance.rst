@@ -108,8 +108,9 @@ Maintenance API用于通过访问令牌执行管理界面 :doc:`../../admin/main
    查看 ``running`` 时请注意以下事项。
 
    - ``false`` 并不表示成功。操作失败后同样为 ``false``。失败信息记录在服务器日志中。
-   - ``replace_aliases`` 为 ``false`` 的重新索引在向搜索引擎提交复制任务后会立即解除执行中状态，因此在文档仍在复制时也显示 ``false``。
-   - 执行中状态在 ``coordinator.operation.ttl``\ （默认7200000毫秒，即2小时）后过期，且不会延长。耗时更长的操作即使仍在执行也会显示 ``false``，并且会再次受理同一操作。
+   - 重新索引的执行中状态会一直延长到复制结束，``replace_aliases`` 为 ``false`` 时也是如此。如果执行它的实例停止，该状态最迟在 ``coordinator.heartbeat.ttl``\ （默认180000毫秒，即3分钟）后过期。但是，如果无法读取复制任务的状态（例如搜索引擎用户没有 ``cluster:monitor/task/get`` 权限），即使文档仍在复制，执行中状态也会被解除并显示 ``false``。
+   - 配置索引重建（``reindex_config``）的执行中状态会一直延长到重建结束。如果执行它的实例停止，该状态最迟在 ``coordinator.heartbeat.ttl`` 后过期。如果重建卡住，该状态会一直保留到您重启该实例为止；这种情况下，请在再次重建之前按照 :doc:`../../admin/maintenance-guide` 的说明确认是否残留备份索引。
+   - ``reload_doc_index`` 和 ``clear_crawler_index`` 的执行中状态在 ``coordinator.operation.ttl``\ （默认7200000毫秒，即2小时）后过期，且不会延长。耗时更长的操作即使仍在执行也会显示 ``false``，并且会再次受理同一操作。
    - 无法从搜索引擎读取状态时同样为 ``false``。
 
 启动重新索引
@@ -256,7 +257,7 @@ Maintenance API用于通过访问令牌执行管理界面 :doc:`../../admin/main
 
    执行之前请备份配置。
 
-   ``rebuild_config_index`` 还会删除并重新创建保存访问令牌和执行状态的索引（``fess_config.access_token``、``fess_config.coordinator``）。在此期间，API认证可能失败，``running`` 可能显示为 ``false``。在数据量较少的测试中，约每秒发送一次的请求没有失败。
+   ``rebuild_config_index`` 还会删除并重新创建保存访问令牌的索引（``fess_config.access_token``）。在此期间，API认证可能失败。在数据量较少的测试中，约每秒发送一次的请求没有失败。保存执行状态的索引（``fess_config.coordinator``）不会重新创建。
 
 下载诊断信息
 ============

@@ -108,8 +108,9 @@ Réponse
    Tenez compte des points suivants lorsque vous lisez ``running``.
 
    - ``false`` ne signifie pas que l'opération a réussi. La valeur est aussi ``false`` après un échec. Les échecs sont consignés dans le journal du serveur.
-   - Une réindexation avec ``replace_aliases`` à ``false`` libère l'état d'exécution dès que la copie a été transmise au moteur de recherche : elle affiche ``false`` alors que des documents sont encore en cours de copie.
-   - L'état d'exécution expire après ``coordinator.operation.ttl`` (7200000 millisecondes, soit 2 heures, par défaut) et n'est pas prolongé. Une opération plus longue affiche ``false`` alors qu'elle est toujours en cours, et la même opération est de nouveau acceptée.
+   - L'état d'exécution d'une réindexation est prolongé jusqu'à la fin de la copie, y compris lorsque ``replace_aliases`` vaut ``false``. Si l'instance qui l'exécute s'arrête, il expire au plus tard après ``coordinator.heartbeat.ttl`` (180000 millisecondes, soit 3 minutes, par défaut). Toutefois, si l'état de la tâche de copie ne peut pas être lu (par exemple, lorsque l'utilisateur du moteur de recherche n'a pas l'autorisation ``cluster:monitor/task/get``), l'état d'exécution est libéré et affiche ``false`` alors que des documents sont encore en cours de copie.
+   - L'état d'exécution d'une reconstruction des index de configuration (``reindex_config``) est prolongé jusqu'à la fin de la reconstruction. Si l'instance qui l'exécute s'arrête, il expire au plus tard après ``coordinator.heartbeat.ttl``. Si une reconstruction reste bloquée, l'état est conservé jusqu'à ce que vous redémarriez cette instance ; dans ce cas, avant de relancer la reconstruction, vérifiez s'il reste un index de sauvegarde, comme décrit dans :doc:`../../admin/maintenance-guide`.
+   - Pour ``reload_doc_index`` et ``clear_crawler_index``, l'état d'exécution expire après ``coordinator.operation.ttl`` (7200000 millisecondes, soit 2 heures, par défaut) et n'est pas prolongé. Une opération plus longue affiche ``false`` alors qu'elle est toujours en cours, et la même opération est de nouveau acceptée.
    - La valeur est également ``false`` lorsque l'état ne peut pas être lu dans le moteur de recherche.
 
 Démarrer la réindexation
@@ -256,7 +257,7 @@ Mettez à ``true`` au moins l'un des champs ``rebuild_config_index``, ``rebuild_
 
    Sauvegardez votre configuration avant d'exécuter cette opération.
 
-   ``rebuild_config_index`` supprime et recrée également les index qui contiennent les jetons d'accès et l'état d'exécution (``fess_config.access_token`` et ``fess_config.coordinator``). Pendant ce temps, l'authentification de l'API peut échouer et ``running`` peut afficher ``false``. Lors d'un test avec peu de données, les requêtes envoyées environ chaque seconde n'ont pas échoué.
+   ``rebuild_config_index`` supprime et recrée également l'index qui contient les jetons d'accès (``fess_config.access_token``). Pendant ce temps, l'authentification de l'API peut échouer. Lors d'un test avec peu de données, les requêtes envoyées environ chaque seconde n'ont pas échoué. L'index qui contient l'état d'exécution (``fess_config.coordinator``) n'est pas recréé.
 
 Télécharger les informations de diagnostic
 ==========================================

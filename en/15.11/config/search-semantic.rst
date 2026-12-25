@@ -817,9 +817,9 @@ Changing the Embedding Model (Dimension)
 To switch to an embedding model with a different dimension, follow this order.
 
 1. Delete the existing, old vectors. If vectors at the old dimension are still present when you
-   re-index, the new mapping cannot accept them, and the affected documents are left uncopied to
-   the new index while processing carries on. |Fess| only checks the HTTP status of the re-index,
-   so the admin console shows no error even though documents go missing::
+   re-index, the new mapping cannot accept them and the copy fails, leaving the new index
+   incomplete. |Fess| then writes a ``Failed to reindex`` warning to ``fess.log`` and does not
+   switch the aliases, so searches keep using the old index. The admin console shows no error::
 
        curl -XPOST "http://localhost:9200/fess.search/_update_by_query" \
             -H "Content-Type: application/json" -d '

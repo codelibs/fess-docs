@@ -108,8 +108,9 @@ Antwort
    Beachten Sie beim Auswerten von ``running`` Folgendes.
 
    - ``false`` bedeutet nicht Erfolg. Der Wert ist auch nach einer fehlgeschlagenen Operation ``false``. Fehler werden im Server-Protokoll aufgezeichnet.
-   - Eine Neuindizierung mit ``replace_aliases`` auf ``false`` hebt den Ausführungsstatus auf, sobald der Kopiervorgang an die Suchmaschine übergeben wurde. Sie zeigt daher ``false``, während noch kopiert wird.
-   - Der Ausführungsstatus läuft nach ``coordinator.operation.ttl`` (standardmäßig 7200000 Millisekunden, also 2 Stunden) ab und wird nicht verlängert. Eine länger dauernde Operation zeigt ``false``, obwohl sie noch läuft, und dieselbe Operation wird erneut angenommen.
+   - Der Ausführungsstatus einer Neuindizierung wird verlängert, bis der Kopiervorgang endet, auch wenn ``replace_aliases`` auf ``false`` steht. Stoppt die ausführende Instanz, läuft er spätestens nach ``coordinator.heartbeat.ttl`` (standardmäßig 180000 Millisekunden, also 3 Minuten) ab. Kann jedoch der Status der Kopieraufgabe nicht gelesen werden (zum Beispiel, wenn dem Benutzer der Suchmaschine die Berechtigung ``cluster:monitor/task/get`` fehlt), wird der Ausführungsstatus aufgehoben und zeigt ``false``, während noch kopiert wird.
+   - Der Ausführungsstatus einer Neuerstellung der Konfigurationsindizes (``reindex_config``) wird verlängert, bis die Neuerstellung endet. Stoppt die ausführende Instanz, läuft er spätestens nach ``coordinator.heartbeat.ttl`` ab. Bleibt eine Neuerstellung hängen, bleibt der Status bestehen, bis Sie diese Instanz neu starten. Prüfen Sie in diesem Fall vor einer weiteren Neuerstellung wie unter :doc:`../../admin/maintenance-guide` beschrieben, ob ein Sicherungsindex zurückgeblieben ist.
+   - Bei ``reload_doc_index`` und ``clear_crawler_index`` läuft der Ausführungsstatus nach ``coordinator.operation.ttl`` (standardmäßig 7200000 Millisekunden, also 2 Stunden) ab und wird nicht verlängert. Eine länger dauernde Operation zeigt ``false``, obwohl sie noch läuft, und dieselbe Operation wird erneut angenommen.
    - Der Wert ist auch ``false``, wenn der Status nicht aus der Suchmaschine gelesen werden kann.
 
 Neuindizierung starten
@@ -256,7 +257,7 @@ Setzen Sie mindestens eines der Felder ``rebuild_config_index``, ``rebuild_user_
 
    Sichern Sie vor der Ausführung Ihre Konfiguration.
 
-   ``rebuild_config_index`` löscht und erstellt auch die Indizes neu, die die Zugriffstokens und den Ausführungsstatus enthalten (``fess_config.access_token`` und ``fess_config.coordinator``). Währenddessen kann die API-Authentifizierung fehlschlagen und ``running`` den Wert ``false`` anzeigen. In einem Test mit wenigen Daten schlugen etwa im Sekundenabstand gesendete Anfragen nicht fehl.
+   ``rebuild_config_index`` löscht und erstellt auch den Index neu, der die Zugriffstokens enthält (``fess_config.access_token``). Währenddessen kann die API-Authentifizierung fehlschlagen. In einem Test mit wenigen Daten schlugen etwa im Sekundenabstand gesendete Anfragen nicht fehl. Der Index mit dem Ausführungsstatus (``fess_config.coordinator``) wird nicht neu erstellt.
 
 Diagnoseinformationen herunterladen
 ===================================
