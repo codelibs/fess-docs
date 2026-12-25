@@ -210,7 +210,7 @@ Roles and Access Control
 - ``admin``: Administrator role that can perform all operations, including the admin console.
 - ``guest``: Role assigned to unauthenticated (anonymous) users.
 
-Any other roles can be freely created from the admin console. In |Fess|, a role is a tag that has only a name and is used mainly for access control of search results (which documents a user can view). The exception is a role named ``admin-`` followed by the name of an admin console, such as ``admin-user`` or ``admin-scheduler``: it allows a user to open that screen, and the ``-view`` form, such as ``admin-user-view``, allows read-only access.
+Any other roles can be freely created from the admin console. In |Fess|, a role is a tag that has only a name and is used mainly for access control of search results (which documents a user can view). The exception is a role named ``admin-`` followed by the name of an admin screen, such as ``admin-user`` or ``admin-scheduler``: it allows a user to open that screen, and the ``-view`` form, such as ``admin-user-view``, allows read-only access.
 
 .. warning::
 
@@ -284,10 +284,10 @@ Each audit record is one line of tab-separated ``key:value`` fields (LTSV). A re
      - A login is rejected, on the login form, in the login API or by SSO. A login that an SSO authenticator rejects with an exception is recorded as well.
    * - ``ACCESS``
      - ``user``, ``path``, ``execute``, ``method``, ``id``
-     - A request reaches an admin console or the admin REST API, before the action runs. For the admin REST API this is after the access token has been accepted.
+     - A request reaches an admin screen or the admin REST API, before the action runs. For the admin REST API this is after the access token has been accepted.
    * - ``ACCESS_DENIED``
      - ``user``, ``path``
-     - A request to an admin console is rejected because of the user's roles, or an admin REST API request is rejected by the access token check (the API answers HTTP 401).
+     - A request to an admin screen is rejected because of the user's roles, or an admin REST API request is rejected by the access token check (the API answers HTTP 401).
    * - ``UPDATE_PASSWORD``
      - ``user``, ``target``
      - A password is changed: by a user through the login screen or ``/api/v2/auth/password``, or by an administrator who sets a new password for a user on the user admin screen or through the admin REST API.
