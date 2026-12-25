@@ -94,7 +94,7 @@ Download und Installation
 --------------------------
 
 Fess-Download
-^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~
 
 Laden Sie das neueste Paket von https://github.com/codelibs/fess/releases herunter.
 Zum Zeitpunkt des Verfassens dieses Artikels (November 2025) ist die neueste Version 15.3.0.
@@ -104,7 +104,7 @@ Fess-Download
 |image1|
 
 OpenSearch-Download
-^^^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Laden Sie von der `OpenSearch-Download-Seite <https://opensearch.org/downloads.html>`__ herunter.
 Auf der Fess-Download-Seite finden Sie die entsprechende OpenSearch-Version für jede Version. Überprüfen Sie daher die Version, bevor Sie sie herunterladen.

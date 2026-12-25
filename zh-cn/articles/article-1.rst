@@ -94,7 +94,7 @@ Fess 使用 Fess Crawler 巡回网络和文件系统上的文档,收集文本信
 --------------------------
 
 下载 Fess
-^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~
 
 从 https://github.com/codelibs/fess/releases 下载最新软件包。
 截至本文撰写时(2025/11),最新版本为 15.3.0。
@@ -104,7 +104,7 @@ Fess 使用 Fess Crawler 巡回网络和文件系统上的文档,收集文本信
 |image1|
 
 下载 OpenSearch
-^^^^^^^^^^^^^^^^^^^^^^^^^
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
 从 OpenSearch 的 `下载页面 <https://opensearch.org/downloads.html>`__\ 下载。
 Fess 的下载页面会列出每个版本对应的 OpenSearch 版本,请确认版本后下载。
