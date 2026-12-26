@@ -75,6 +75,10 @@ Configuración básica
    * - Habilitado
      - Activado
 
+.. warning::
+
+   La pantalla «Crear nuevo» rellena de antemano el campo «Permisos» con ``{role}guest``. Los almacenes de datos de OneDrive, OneNote, Teams, bibliotecas de documentos de SharePoint, listas de SharePoint y páginas de SharePoint añaden el valor de «Permisos» a los roles de todos los documentos (``file.roles``, ``message.roles``, etc.). Si se deja, cualquiera, incluso sin iniciar sesión, puede encontrar todos los documentos, incluidos los archivos de las unidades personales de OneDrive y los mensajes de chat de Teams. Para que se apliquen los permisos de Microsoft 365, elimine ``{role}guest`` del campo «Permisos» y vuelva a rastrear. Las listas de SharePoint, las páginas de SharePoint y los blocs de notas de sitio de OneNote no reciben permisos de Microsoft 365: indique sus lectores en ``default_permissions`` o en «Permisos»; de lo contrario, nadie puede encontrarlos.
+
 Configuración de parámetros (común)
 ------------------------------------
 
@@ -438,6 +442,10 @@ OneDrive
     shared_documents_drive_crawler=true
     user_drive_crawler=true
     group_drive_crawler=true
+
+.. note::
+
+   Todos los archivos de una unidad de grupo de Microsoft 365 (``group_drive_crawler``) reciben el rol del grupo, además de los roles de los permisos propios del archivo. Por tanto, un archivo o una carpeta compartidos solo con algunos miembros del grupo pueden encontrarlos todos ellos. Para no indexar esos archivos, exclúyalos con ``exclude_pattern``, una expresión regular que tiene que coincidir con la URL completa del archivo (``file.url``, codificada con porcentajes), por ejemplo ``exclude_pattern=.*/Confidential/.*``. El patrón se aplica a todas las unidades que rastrea la configuración del almacén de datos.
 
 OneNote
 -------

@@ -137,7 +137,7 @@ JWT 인증 예:
      - 크롤링 처리 스레드 수
    * - ``ignore_folder``
      - ``true``
-     - 폴더를 인덱싱 대상에서 제외할지 여부. 현재 구현에서는 폴더 자체는 인덱싱되지 않으므로（파일만 대상），이 파라미터는 효과가 없습니다.
+     - 폴더를 인덱싱 대상에서 제외할지 여부. ``false`` 로 지정하면 크롤링 대상 아래의 각 폴더도 본문이 비어 있는 별도의 문서로 인덱싱됩니다.
    * - ``ignore_error``
      - ``true``
      - 오류 발생 시 처리를 계속할지 여부
@@ -147,6 +147,12 @@ JWT 인증 예:
    * - ``fields``
      - （전체 필드）
      - Box API에서 가져올 필드 지정
+   * - ``default_permissions``
+     - (없음)
+     - 모든 문서의 ``file.roles`` 에 추가할 권한. ``{role}이름`` , ``{group}이름`` , ``{user}이름`` 형식으로 쉼표로 구분하여 지정합니다.
+   * - ``company_shared_link_role``
+     - (없음)
+     - 공유 링크가 기업 내 모든 사용자에게 공개된 항목의 ``file.roles`` 에 추가할 권한(예: ``{role}employee`` ).
 
 접속 파라미터（임의）
 ^^^^^^^^^^^^^^^^^^^^^
@@ -188,6 +194,14 @@ JWT 인증 예:
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
+
+.. warning::
+
+   Box의 권한을 검색에 반영하려면 다음 두 가지가 모두 필요합니다.
+
+   - 스크립트에 ``role=file.roles`` 를 지정합니다. 지정하지 않으면 문서에는 "권한" 필드의 값만 부여됩니다.
+   - "권한" 필드에서 ``{role}guest`` 를 삭제합니다. "새로 만들기" 화면에는 이 값이 미리 입력되어 있고 ``file.roles`` 에도 추가되므로, 그대로 두면 비공개 파일을 포함한 모든 문서를 로그인하지 않은 사용자를 비롯한 누구나 검색할 수 있게 됩니다.
 
 사용 가능한 필드
 ~~~~~~~~~~~~~~~~
@@ -205,6 +219,8 @@ JWT 인증 예:
      - 브라우저에서 파일을 여는 링크
    * - ``file.contents``
      - 파일의 텍스트 콘텐츠
+   * - ``file.roles``
+     - Box의 협업 정보 등으로 만든 검색 역할("권한과 접근 제어" 참조)
    * - ``file.mimetype``
      - 파일의 MIME 타입
    * - ``file.filetype``
@@ -391,6 +407,7 @@ Box 관리 콘솔에서:
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 특정 폴더만 크롤링
 ------------------
@@ -422,6 +439,7 @@ Box 관리 콘솔에서:
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 PDF 파일만 크롤링
 -----------------
@@ -453,6 +471,7 @@ PDF 파일만 크롤링
     content_length=file.size
     created=file.created_at
     last_modified=file.modified_at
+    role=file.roles
 
 문제 해결
 =========
@@ -521,27 +540,26 @@ PDF 파일만 크롤링
 Box 협업 권한 반영
 ------------------
 
-``file.api`` 필드가 제공하는 ``BoxFileAPI`` 객체를 통해,
-Box의 협업 정보를 |Fess| 의 검색 롤에 매핑할 수 있습니다.
-``file.api.collaborationRoles`` 는 파일에 접근할 수 있는 사용자 및
-그룹에 해당하는 검색 롤 목록을 반환합니다.
+스크립트에 ``role=file.roles`` 를 지정합니다. ``file.roles`` 는 파일마다(``ignore_folder=false`` 인 경우에는 폴더도) 다음 내용으로 만드는 검색 역할 목록입니다.
 
-스크립트에서 권한을 설정:
+- 해당 항목과 모든 상위 폴더의 수락된 협업, 그리고 항목의 소유자(수락 대기 중이거나 거부된 협업과 업로더 역할은 제외)
+- ``default_permissions``
+- 공유 링크가 기업 내 모든 사용자에게 공개된 경우에는 ``company_shared_link_role``
+- 데이터 스토어 설정의 "권한" 필드
 
 ::
 
     url=file.url
     title=file.name
     content=file.contents
-    role=file.api.collaborationRoles
+    role=file.roles
     mimetype=file.mimetype
     filename=file.name
     created=file.created_at
     last_modified=file.modified_at
 
 .. note::
-   ``file.api.collaborationRoles`` 는 파일마다 협업 정보를
-   가져오기 때문에, Box API 호출 횟수가 증가하여 크롤링에 시간이 걸릴 수 있습니다.
+   이전 형식인 ``file.api.collaborationRoles`` 는 파일 자체의 협업으로 만든 역할만 반환합니다. 상위 폴더의 협업, ``default_permissions`` , ``company_shared_link_role`` , "권한" 필드의 값은 포함되지 않습니다. 또한 ``file.api`` 는 파일에만 있으므로, ``ignore_folder=false`` 에서 이를 사용하는 스크립트는 모든 폴더에서 실패합니다.
 
 모든 파일에 고정 롤을 할당하는 경우에는 다음과 같이 지정합니다:
 

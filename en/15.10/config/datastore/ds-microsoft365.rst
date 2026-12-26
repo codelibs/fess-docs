@@ -81,6 +81,10 @@ Basic Settings
    * - Enabled
      - On
 
+.. warning::
+
+   The "Create New" screen pre-fills the "Permissions" field with ``{role}guest``. The OneDrive, OneNote, Teams, SharePoint document library, SharePoint list and SharePoint page data stores add the value of "Permissions" to the roles of every document (``file.roles``, ``message.roles`` and so on). Left there, every document, including files in personal OneDrive drives and Teams chat messages, can be found by anyone, including users who have not logged in. If the permissions of Microsoft 365 are to apply, remove ``{role}guest`` from the "Permissions" field and crawl again. SharePoint lists, SharePoint pages and OneNote site notebooks get no permissions from Microsoft 365: name their readers in ``default_permissions`` or "Permissions", or nobody can find them.
+
 Common Parameter Configuration
 -------------------------------
 
@@ -444,6 +448,10 @@ OneDrive
     shared_documents_drive_crawler=true
     user_drive_crawler=true
     group_drive_crawler=true
+
+.. note::
+
+   Every file of a Microsoft 365 group drive (``group_drive_crawler``) gets the role of the group, in addition to the roles of the file's own permissions. A file or folder shared with only some members of the group can therefore be found by all of them. To keep such files out of the index, exclude them with ``exclude_pattern``, a regular expression which has to match the whole URL of a file (``file.url``, percent-encoded), for example ``exclude_pattern=.*/Confidential/.*``. The pattern applies to every drive the data store configuration crawls.
 
 OneNote
 -------
