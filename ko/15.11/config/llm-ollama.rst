@@ -63,7 +63,9 @@ Docker
 
 ::
 
-    docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
+    docker run -d -v ollama:/root/.ollama -p 127.0.0.1:11434:11434 --name ollama ollama/ollama
+
+이 예에서는 11434 포트에 같은 호스트에서만 접속할 수 있습니다. |Fess| 가 다른 호스트나 다른 컨테이너에서 실행되는 경우에는 거기에서 접속할 수 있는 주소로 포트를 공개하십시오.
 
 모델 다운로드
 --------------------
@@ -516,7 +518,7 @@ Docker 구성
         image: ollama/ollama:latest
         container_name: ollama01
         ports:
-          - "11434:11434"
+          - "127.0.0.1:11434:11434"
         volumes:
           - ollama-data:/root/.ollama
         networks:
