@@ -21,7 +21,7 @@ Prérequis
 
 1. L'installation du plugin est requise
 2. Un compte développeur Dropbox et la création d'une application sont nécessaires
-3. L'obtention d'un jeton d'accès est requise
+3. L'obtention d'un jeton d'accès ou d'un jeton d'actualisation est requise
 
 Installation du plugin
 ----------------------
@@ -74,11 +74,23 @@ Liste des paramètres
      - Requis
      - Description
    * - ``access_token``
-     - Oui
-     - Jeton d'accès Dropbox (généré dans App Console)
+     - Sans ``refresh_token``
+     - Jeton d'accès Dropbox (généré dans App Console). Il expire au bout d'environ quatre heures ; pour les explorations planifiées, utilisez ``refresh_token``. N'est pas utilisé lorsque ``refresh_token`` est défini
+   * - ``refresh_token``
+     - Non
+     - Jeton d'actualisation Dropbox, qui sert à obtenir des jetons d'accès selon les besoins (voir « Authentification par jeton d'actualisation »)
+   * - ``app_key``
+     - Avec ``refresh_token``
+     - App key de votre application Dropbox
+   * - ``app_secret``
+     - Avec ``refresh_token``
+     - App secret de votre application Dropbox
    * - ``basic_plan``
      - Non
      - ``true`` pour les comptes individuels, ``false`` pour les comptes d'équipe (défaut : ``false``)
+   * - ``use_team_folder_members``
+     - Non
+     - Si ``true``, les fichiers d'un dossier d'équipe reçoivent uniquement les rôles des membres de ce dossier au lieu de ceux de tous les membres de l'équipe (défaut : ``false``). Voir « Membres des dossiers d'équipe »
    * - ``proxy_host``
      - Non
      - Nom d'hôte du proxy HTTP par lequel passer pour se connecter à Dropbox. S'il n'est pas défini, Dropbox est contacté directement. Les paramètres de proxy de la JVM (comme ``-Dhttps.proxyHost``) ne sont pas utilisés car le SDK Dropbox les ignore ; définissez donc ce paramètre dans un environnement qui n'accède à l'extérieur que par un proxy. Il s'applique aux magasins de données Dropbox et Dropbox Paper. Il n'existe pas de paramètre pour l'authentification auprès du proxy
@@ -291,6 +303,43 @@ Configurez le jeton obtenu dans les paramètres :
 
     access_token=sl.your-dropbox-token-here
 
+Authentification par jeton d'actualisation
+------------------------------------------
+
+.. note::
+   L'authentification par jeton d'actualisation est nouvelle ; ses paramètres et son comportement peuvent changer. Si elle ne fonctionne pas comme prévu, signalez-le dans les `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__.
+
+Lorsque ``refresh_token``, ``app_key`` et ``app_secret`` sont définis, le magasin de données obtient lui-même les jetons d'accès. Les trois doivent être définis ensemble. Les scripts ne peuvent pas les lire.
+
+::
+
+    refresh_token=<REFRESH_TOKEN>
+    app_key=<APP_KEY>
+    app_secret=<APP_SECRET>
+
+Obtenez un jeton d'actualisation comme suit (voir aussi l'`OAuth Guide <https://developers.dropbox.com/oauth-guide>`__ de Dropbox).
+
+1. Ouvrez votre application dans l'`App Console <https://www.dropbox.com/developers/apps>`__, sélectionnez dans l'onglet « Permissions » les permissions nécessaires à l'exploration, puis notez l'App key et l'App secret.
+2. Ouvrez dans un navigateur l'URL suivante, avec votre App key, et autorisez l'accès. C'est ``token_access_type=offline`` qui fait que Dropbox délivre un jeton d'actualisation. Un code d'autorisation s'affiche ensuite.
+
+   ::
+
+       https://www.dropbox.com/oauth2/authorize?client_id=<APP_KEY>&response_type=code&token_access_type=offline
+
+3. Échangez le code d'autorisation, utilisable une seule fois, contre les jetons.
+
+   ::
+
+       curl https://api.dropboxapi.com/oauth2/token \
+           -d grant_type=authorization_code \
+           -d code=<AUTHORIZATION_CODE> \
+           -d client_id=<APP_KEY> \
+           -d client_secret=<APP_SECRET>
+
+4. Indiquez la valeur ``refresh_token`` de la réponse dans le paramètre ``refresh_token``.
+
+Après une modification des permissions de l'application, obtenez un nouveau jeton d'actualisation.
+
 Configuration pour compte individuel
 ======================================
 
@@ -430,7 +479,7 @@ Erreur d'authentification
 **Points à vérifier** :
 
 1. Vérifiez que le jeton d'accès est correctement copié
-2. Vérifiez que le jeton n'a pas expiré (utilisez un jeton longue durée)
+2. Vérifiez que le jeton n'a pas expiré (un jeton d'accès expire au bout d'environ quatre heures ; pour les explorations planifiées, utilisez ``refresh_token``)
 3. Vérifiez que les permissions nécessaires sont accordées dans Dropbox App Console
 4. Vérifiez que l'application n'est pas désactivée
 
@@ -522,7 +571,18 @@ rôle correspondant à l'adresse e-mail du membre de l'équipe auprès duquel le
 récupéré (pour les fichiers des dossiers d'équipe, par défaut, tous les membres de l'équipe) ainsi que
 les valeurs de ``default_permissions``. Avec ``basic_plan=true``, ils ne contiennent que les
 valeurs de ``default_permissions`` et, si aucune n'est définie, les documents n'apparaissent dans
-les résultats de personne. Les paramètres de partage Dropbox ne sont pas reflétés.
+les résultats de personne. Sauf avec
+``use_team_folder_members=true``, les paramètres de partage Dropbox ne sont pas reflétés.
+
+Membres des dossiers d'équipe
+-----------------------------
+
+Par défaut, les fichiers d'un dossier d'équipe reçoivent les rôles de tous les membres de l'équipe. Avec ``use_team_folder_members=true``, ils reçoivent uniquement les rôles des membres de ce dossier, directement ou via un groupe (``DropboxDataStore`` avec un compte d'équipe uniquement).
+
+- Les permissions ``sharing.read`` et ``groups.read`` sont nécessaires pour lister les membres d'un dossier et d'un groupe.
+- Un dossier d'équipe dont les membres ne peuvent pas être listés n'est pas indexé et l'exploration échoue. Les documents des explorations précédentes sont conservés.
+- Si aucun membre de l'équipe n'est membre du dossier d'équipe lui-même (par exemple lorsque les membres ne sont ajoutés qu'à des dossiers qu'il contient), ses fichiers ne reçoivent aucun rôle de membre et ne peuvent être trouvés que via ``default_permissions``. Un avertissement est journalisé.
+- Les membres sont ceux du dossier d'équipe lui-même. Un dossier intérieur qui a ses propres membres reçoit les membres du dossier d'équipe.
 
 Informations de référence
 ==========================

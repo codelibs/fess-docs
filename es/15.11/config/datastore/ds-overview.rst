@@ -42,7 +42,7 @@ Almacenamiento en la Nube
      - Rastrea Google Drive
    * - :doc:`ds-microsoft365`
      - fess-ds-microsoft365
-     - Rastrea OneDrive, SharePoint, etc.
+     - Rastrea OneDrive, SharePoint, correo de Outlook, etc.
 
 Herramientas de Colaboración
 ----------------------------
@@ -69,6 +69,9 @@ Herramientas de Colaboración
    * - :doc:`ds-backlog`
      - fess-ds-backlog
      - Rastrea incidencias, páginas Wiki, documentos y archivos de Backlog
+   * - :doc:`ds-kintone`
+     - fess-ds-kintone
+     - Rastrea registros de kintone
 
 Herramientas de Desarrollo y Operaciones
 ----------------------------------------
@@ -83,9 +86,21 @@ Herramientas de Desarrollo y Operaciones
    * - :doc:`ds-git`
      - fess-ds-git
      - Rastrea código fuente de repositorios Git
+   * - :doc:`ds-github`
+     - fess-ds-github
+     - Rastrea incidencias, pull requests y archivos de texto de GitHub
+   * - :doc:`ds-gitlab`
+     - fess-ds-gitlab
+     - Rastrea incidencias, merge requests, archivos y wikis de GitLab
+   * - :doc:`ds-redmine`
+     - fess-ds-redmine
+     - Rastrea peticiones y páginas Wiki de Redmine
    * - :doc:`ds-salesforce`
      - fess-ds-salesforce
      - Rastrea objetos de Salesforce
+   * - :doc:`ds-servicenow`
+     - fess-ds-servicenow
+     - Rastrea artículos de conocimiento de ServiceNow
 
 Bases de Datos y Archivos
 -------------------------

@@ -211,7 +211,7 @@ Liste des paramètres
      - Nombre de threads de traitement parallèle (par défaut : 1)
    * - ``ignore_error``
      - Non
-     - Continuer le traitement en cas d'erreur (par défaut : true)
+     - Comportement lorsqu'un lot ou une demande d'état d'un lot échoue (par défaut : true). Avec ``true``, l'objet est ignoré, une URL en échec (``SalesforceDataStore:<nom de l'objet>``) est enregistrée et l'exploration continue ; avec ``false``, elle s'arrête immédiatement. Dans les deux cas l'exploration échoue et les documents des explorations précédentes ne sont pas supprimés comme obsolètes (ceux qui ont une date d'expiration expirent toujours)
    * - ``custom``
      - Non
      - Noms des objets personnalisés (séparés par des virgules)
@@ -247,7 +247,7 @@ Liste des paramètres
      - Délai de connexion de chaque requête vers Salesforce en millisecondes (par défaut : 20000, 0 : aucun délai)
    * - ``read_timeout``
      - Non
-     - Délai de lecture de chaque requête vers Salesforce en millisecondes (par défaut : 0, aucun délai). Lorsqu'une requête expire, l'objet est ignoré ou l'exploration est interrompue. Les documents non réexplorés pendant cette exécution sont supprimés comme obsolètes, sauf s'ils ont une date d'expiration
+     - Délai de lecture de chaque requête vers Salesforce en millisecondes (par défaut : 0, aucun délai). Lorsqu'une requête expire, l'objet est ignoré ou l'exploration est interrompue. Dans les deux cas l'exploration échoue et les documents des explorations précédentes ne sont pas supprimés comme obsolètes
 
 Configuration du script
 -----------------------

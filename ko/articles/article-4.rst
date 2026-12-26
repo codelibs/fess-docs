@@ -73,7 +73,8 @@ FSS JS Generator에서는 검색 폼의 배색이나 글꼴을 지정할 수 있
 
 JavaScript 태그의 삽입은 search.html 내에서 검색 결과를 표시하고 싶은 위치에 다음 태그를 배치합니다.
 
-..
+.. code-block:: html
+
   <script>
     (function() {
       var fess = document.createElement('script');
@@ -99,7 +100,8 @@ search.html에 접속하면 검색 폼이 표시됩니다.
 
 다른 페이지에 검색 폼을 배치하여 검색 결과를 표시하려면, 다음과 같은 검색 폼을 각 페이지에 배치하고 "`https://www.n2sm.net/search.html?q=검색어`"로 이동하도록 설정하세요.
 
-..
+.. code-block:: html
+
   <form action="https://www.n2sm.net/search.html" method="get">
     <input type="text" name="q">
     <input type="submit" value="검색">

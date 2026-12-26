@@ -315,6 +315,8 @@ When ``base_url`` is set, files detected as deleted via Git DiffEntry (``ChangeT
 .. note::
    Automatic deletion of removed files is only effective when ``base_url`` is set. If ``base_url`` is not set, the document URL is empty, so deletion is not performed.
 
+If the document of a removed or renamed file cannot be deleted, a failure URL is recorded and ``prev_commit_id`` is not updated, so the next run processes the same difference again.
+
 Usage Examples
 ==============
 

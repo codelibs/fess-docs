@@ -42,7 +42,7 @@ Cloud Storage
      - Crawl Google Drive
    * - :doc:`ds-microsoft365`
      - fess-ds-microsoft365
-     - Crawl OneDrive, SharePoint, etc.
+     - Crawl OneDrive, SharePoint, Outlook mail, etc.
 
 Collaboration Tools
 -------------------
@@ -69,6 +69,9 @@ Collaboration Tools
    * - :doc:`ds-backlog`
      - fess-ds-backlog
      - Crawl Backlog issues, Wiki pages, Documents and files
+   * - :doc:`ds-kintone`
+     - fess-ds-kintone
+     - Crawl kintone records
 
 Development & Operations Tools
 ------------------------------
@@ -83,9 +86,21 @@ Development & Operations Tools
    * - :doc:`ds-git`
      - fess-ds-git
      - Crawl source code from Git repositories
+   * - :doc:`ds-github`
+     - fess-ds-github
+     - Crawl GitHub issues, pull requests and text files
+   * - :doc:`ds-gitlab`
+     - fess-ds-gitlab
+     - Crawl GitLab issues, merge requests, files and wikis
+   * - :doc:`ds-redmine`
+     - fess-ds-redmine
+     - Crawl Redmine issues and Wiki pages
    * - :doc:`ds-salesforce`
      - fess-ds-salesforce
      - Crawl Salesforce objects
+   * - :doc:`ds-servicenow`
+     - fess-ds-servicenow
+     - Crawl ServiceNow knowledge articles
 
 Databases & Files
 -----------------

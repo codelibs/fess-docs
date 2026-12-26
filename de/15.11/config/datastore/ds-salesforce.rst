@@ -210,7 +210,7 @@ Parameterliste
      - Anzahl paralleler Verarbeitungs-Threads (Standard: 1)
    * - ``ignore_error``
      - Nein
-     - Bei Fehler Verarbeitung fortsetzen (Standard: true)
+     - Verhalten, wenn ein Batch oder eine Batch-Statusabfrage fehlschlägt (Standard: true). Bei ``true`` wird das Objekt übersprungen, eine Fehler-URL (``SalesforceDataStore:<Objektname>``) erfasst und der Crawl fortgesetzt; bei ``false`` wird sofort abgebrochen. In beiden Fällen schlägt der Crawl fehl, und die Dokumente früherer Crawls werden nicht als veraltet gelöscht (Dokumente mit Ablaufdatum laufen weiterhin ab)
    * - ``custom``
      - Nein
      - Namen benutzerdefinierter Objekte (kommagetrennt)
@@ -234,7 +234,7 @@ Parameterliste
      - Verbindungs-Timeout jeder Anfrage an Salesforce in Millisekunden (Standard: 20000, 0: kein Timeout)
    * - ``read_timeout``
      - Nein
-     - Lese-Timeout jeder Anfrage an Salesforce in Millisekunden (Standard: 0, kein Timeout). Läuft das Timeout einer Anfrage ab, wird das Objekt übersprungen oder der Crawl abgebrochen. In diesem Lauf nicht erneut gecrawlte Dokumente werden als veraltet gelöscht, sofern sie kein Ablaufdatum haben
+     - Lese-Timeout jeder Anfrage an Salesforce in Millisekunden (Standard: 0, kein Timeout). Läuft das Timeout einer Anfrage ab, wird das Objekt übersprungen oder der Crawl abgebrochen. In beiden Fällen schlägt der Crawl fehl, und die Dokumente früherer Crawls werden nicht als veraltet gelöscht
    * - ``<Objekt>.title``
      - Nein
      - Feldname für Titel

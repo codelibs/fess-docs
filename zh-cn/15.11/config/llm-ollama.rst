@@ -63,7 +63,9 @@ Docker
 
 ::
 
-    docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
+    docker run -d -v ollama:/root/.ollama -p 127.0.0.1:11434:11434 --name ollama ollama/ollama
+
+在此示例中，只能从同一主机访问 11434 端口。如果 |Fess| 运行在其他主机或其他容器中，请将端口公开到其可以访问的地址上。
 
 下载模型
 --------
@@ -516,7 +518,7 @@ Docker配置
         image: ollama/ollama:latest
         container_name: ollama01
         ports:
-          - "11434:11434"
+          - "127.0.0.1:11434:11434"
         volumes:
           - ollama-data:/root/.ollama
         networks:

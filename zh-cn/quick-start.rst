@@ -46,7 +46,7 @@ Docker 提供了最快、最可靠的 |Fess| 运行方式。所有依赖都已�
 
 .. code-block:: bash
 
-    curl -fsSL https://raw.githubusercontent.com/codelibs/docker-fess/main/install.sh | bash -s -- --sample
+    curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash -s -- --sample
 
 需要 Docker Compose 2.24.4 或更高版本。如需在运行前查看脚本内容或了解其选项，请参阅 `Quick Install <https://github.com/codelibs/docker-fess#quick-install>`__。如需分步启动，请按照以下步骤操作。
 

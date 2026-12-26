@@ -89,7 +89,7 @@ Parameter List
      - Slack app OAuth Access Token
    * - ``channels``
      - No
-     - Target channels for crawling (comma-separated, or ``*all``). If not specified, all channels are fetched (same behavior as ``*all``)
+     - Target channels for crawling (comma-separated, or ``*all``). If not specified, all channels are fetched (same behavior as ``*all``). The crawl fails if a specified channel cannot be found
    * - ``file_crawl``
      - No
      - Also crawl files (default: ``false``)
@@ -341,7 +341,7 @@ A private channel is not indexed at all in a given crawl if any of the following
 (this fails closed: the risk is under-indexing, never accidentally exposing content to
 everyone):
 
-- Retrieving the channel's member list failed
+- Retrieving the channel's member list failed (the crawl also fails in this case)
 - The member list came back empty (this happens when the crawling token's own bot user is
   not itself a member of the private channel)
 - The channel has members, but none of their email addresses could be resolved (usually
@@ -529,6 +529,11 @@ The Slack Connector treats Slack API errors as one of three kinds:
   entire crawl job fails (see "API Rate Limiting" below for the retry behavior)
 - **Channel-scoped errors** (``channel_not_found``, ``not_in_channel``, etc.): only that
   channel is skipped with a warning, and crawling continues with the next channel
+
+A crawl that could not read some data (an error on the channel list, a channel's messages or files,
+a thread's replies or a private channel's member list, or a channel named in ``channels`` that cannot be
+found) processes the rest and then fails at its end. What was skipped is recorded in the failure URLs, and
+the documents of earlier crawls are not deleted as stale. ``not_in_channel`` is not treated this way.
 
 In earlier versions, a fatal error could still be reported as a "successful" crawl that
 silently indexed zero or only some documents. This three-way split now ensures that fatal

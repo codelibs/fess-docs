@@ -73,7 +73,8 @@ The information above is summarized as follows.
 
 To embed the JavaScript tag, place the following tag at the location within search.html where you want to display the search results.
 
-..
+.. code-block:: html
+
   <script>
     (function() {
       var fess = document.createElement('script');
@@ -99,7 +100,8 @@ Entering a search term will display the search results as shown below.
 
 To place a search form on other pages and display the search results, add a search form like the one below to each page, configured to redirect to "`https://www.n2sm.net/search.html?q=search+term`".
 
-..
+.. code-block:: html
+
   <form action="https://www.n2sm.net/search.html" method="get">
     <input type="text" name="q">
     <input type="submit" value="Search">

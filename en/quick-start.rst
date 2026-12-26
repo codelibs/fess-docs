@@ -47,7 +47,7 @@ The install script starts |Fess| and OpenSearch, indexes pages of the |Fess| doc
 
 .. code-block:: bash
 
-    curl -fsSL https://raw.githubusercontent.com/codelibs/docker-fess/main/install.sh | bash -s -- --sample
+    curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash -s -- --sample
 
 It needs Docker Compose 2.24.4 or later. To read the script before running it, and for its options, see `Quick Install <https://github.com/codelibs/docker-fess#quick-install>`__. To start |Fess| step by step instead, follow the steps below.
 

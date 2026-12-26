@@ -144,6 +144,9 @@ Crawl-Parameter (optional)
      - (alle Felder)
      - Angabe der Felder, die über die Box API abgerufen werden sollen
 
+.. note::
+   Können die Ordner eines Benutzers nicht gecrawlt werden, wird eine Fehler-URL (``BoxDataStore:user:<Benutzer-ID>``) erfasst, die übrigen Benutzer werden weiterhin gecrawlt, und anschließend schlägt der Crawl fehl. Die Dokumente früherer Crawls werden nicht als veraltet gelöscht.
+
 Verbindungsparameter (optional)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

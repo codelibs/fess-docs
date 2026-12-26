@@ -148,6 +148,9 @@ Paramètres d'exploration (optionnels)
      - (tous les champs)
      - Spécification des champs à récupérer depuis l'API Box
 
+.. note::
+   Si les dossiers d'un utilisateur ne peuvent pas être explorés, une URL en échec (``BoxDataStore:user:<ID utilisateur>``) est enregistrée, les autres utilisateurs sont tout de même explorés, puis l'exploration échoue. Les documents des explorations précédentes ne sont pas supprimés comme obsolètes.
+
 Paramètres de connexion (optionnels)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

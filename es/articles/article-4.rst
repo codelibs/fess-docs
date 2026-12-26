@@ -73,7 +73,8 @@ La información anterior se resume de la siguiente manera.
 
 Para insertar la etiqueta JavaScript, coloque las siguientes etiquetas en la ubicación de search.html donde desea mostrar los resultados de búsqueda.
 
-..
+.. code-block:: html
+
   <script>
     (function() {
       var fess = document.createElement('script');
@@ -99,7 +100,8 @@ Al ingresar un término de búsqueda, se pueden mostrar los resultados de búsqu
 
 Para colocar un formulario de búsqueda en otras páginas y mostrar los resultados de búsqueda, coloque un formulario de búsqueda como el siguiente en cada página, configurándolo para que redirija a "`https://www.n2sm.net/search.html?q=término de búsqueda`".
 
-..
+.. code-block:: html
+
   <form action="https://www.n2sm.net/search.html" method="get">
     <input type="text" name="q">
     <input type="submit" value="Buscar">

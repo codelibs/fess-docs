@@ -5,7 +5,7 @@ Microsoft 365-Konnektor
 Übersicht
 =========
 
-Der Microsoft 365-Konnektor bietet die Funktionalität, Daten von Microsoft 365-Diensten (OneDrive, OneNote, Teams, SharePoint) abzurufen und im |Fess|-Index zu registrieren.
+Der Microsoft 365-Konnektor bietet die Funktionalität, Daten von Microsoft 365-Diensten (OneDrive, OneNote, Teams, SharePoint, Outlook-E-Mail) abzurufen und im |Fess|-Index zu registrieren.
 
 Für diese Funktion ist das Plugin ``fess-ds-microsoft365`` erforderlich.
 
@@ -24,6 +24,7 @@ Unterstützte Dienste
 - **SharePoint Document Libraries**: Dokumentbibliothek-Metadaten
 - **SharePoint Lists**: Listen und Listenelemente
 - **SharePoint Pages**: Site-Seiten, Nachrichtenartikel
+- **Outlook-E-Mail** (Experimental): Nachrichtentexte der angegebenen Postfächer (siehe „Outlook-E-Mail (Experimental)“ weiter unten)
 
 Voraussetzungen
 ===============
@@ -76,7 +77,7 @@ Grundeinstellungen
    * - Name
      - Microsoft 365 OneDrive
    * - Handler-Name
-     - OneDriveDataStore / OneNoteDataStore / TeamsDataStore / SharePointDocLibDataStore / SharePointListDataStore / SharePointPageDataStore
+     - OneDriveDataStore / OneNoteDataStore / TeamsDataStore / SharePointDocLibDataStore / SharePointListDataStore / SharePointPageDataStore / OutlookDataStore
    * - Aktiviert
      - Ein
 
@@ -232,6 +233,16 @@ Erforderliche Berechtigungen:
 - ``Sites.Read.All``
 
 Oder ``Sites.Selected`` (bei Angabe von site_id, muss pro Site konfiguriert werden)
+
+OutlookDataStore
+----------------
+
+Erforderliche Berechtigungen:
+
+- ``User.Read.All``
+- ``Mail.Read``
+
+``Mail.Read`` kann auf die gecrawlten Postfächer beschränkt werden: Statt die Berechtigung in Microsoft Entra ID zuzustimmen, weisen Sie der Anwendung die Exchange-Online-RBAC-Rolle ``Application Mail.Read`` mit einem Verwaltungsbereich zu, der diese Postfächer enthält (siehe `Rollenbasierte Zugriffssteuerung für Anwendungen <https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac>`__). Stimmen Sie ``Mail.Read`` nicht zusätzlich in Entra ID zu: Beide Zuweisungen addieren sich, sodass die Anwendung jedes Postfach lesen könnte. ``Mail.ReadBasic`` liefert keine Nachrichtentexte.
 
 Skript-Einstellungen
 ====================
@@ -423,6 +434,34 @@ Verfügbare Felder:
 - ``page.promotion_state`` - Promotionsstatus
 - ``page.roles`` - Zugriffsberechtigungen
 
+Outlook-E-Mail
+--------------
+
+::
+
+    title=mail.title
+    content=mail.from + "\n" + mail.to + "\n" + mail.cc + "\n" + mail.content
+    created=mail.created_date_time
+    last_modified=mail.last_modified_date_time
+    url=mail.web_url
+    role=mail.roles
+
+Verfügbare Felder:
+
+- ``mail.title`` - Betreff
+- ``mail.content`` - Nachrichtentext als Text
+- ``mail.from`` - Absender als ``Name <Adresse>``
+- ``mail.to`` - Empfänger, kommagetrennt
+- ``mail.cc`` - Cc-Empfänger, kommagetrennt (Bcc wird nicht gelesen)
+- ``mail.mailbox`` - Benutzerprinzipalname des Postfachs
+- ``mail.id`` - Nachrichten-ID
+- ``mail.web_url`` - Link, der die Nachricht in Outlook im Web öffnet
+- ``mail.roles`` - Zugriffsberechtigungen
+- ``mail.received_date_time`` - Empfangsdatum und -uhrzeit
+- ``mail.sent_date_time`` - Sendedatum und -uhrzeit
+- ``mail.created_date_time`` - Erstellungsdatum und -uhrzeit
+- ``mail.last_modified_date_time`` - Datum und Uhrzeit der letzten Änderung
+
 Zusätzliche Parameter nach Datenspeicher
 ========================================
 
@@ -510,6 +549,74 @@ SharePoint Pages
     ignore_error=false
     ignore_system_pages=true
     page_type_filter=
+
+Outlook-E-Mail
+--------------
+
+::
+
+    mailboxes=user1@contoso.com,support@contoso.com
+    default_permissions=
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 15 60
+
+   * - Parameter
+     - Erforderlich
+     - Beschreibung
+   * - ``mailboxes``
+     - Ja
+     - Kommagetrennte Liste der zu crawlenden Postfächer: Benutzerprinzipalnamen oder Objekt-IDs. Eine Einstellung für alle Postfächer gibt es nicht
+   * - ``default_permissions``
+     - Nein
+     - Berechtigungen, die jeder Nachricht dieser Datenspeicher-Konfiguration hinzugefügt werden. Alle hier Genannten können jedes Postfach der Konfiguration lesen
+
+``tenant``, ``client_id`` und ``client_secret`` sind ebenfalls erforderlich; ``username`` und ``password`` werden nicht akzeptiert. Die Proxy-Parameter gelten. ``number_of_threads``, ``ignore_error``, ``include_pattern`` und ``exclude_pattern`` werden nicht verwendet: Die Postfächer werden nacheinander gelesen.
+
+Outlook-E-Mail (Experimental)
+=============================
+
+``OutlookDataStore`` indexiert die Nachrichtentexte der in ``mailboxes`` genannten Postfächer, ein Dokument je Nachricht und Postfach. Er ist ab Version 15.11 im Plugin ``fess-ds-microsoft365`` enthalten.
+
+.. note::
+
+   Dieser Datenspeicher ist neu und als experimentell (Experimental) eingestuft. Parameter und Verhalten können sich künftig ändern. Bitte senden Sie Problemberichte und Funktionswünsche an die `GitHub Issues <https://github.com/codelibs/fess-ds-microsoft365/issues>`__ des Repositories.
+
+Wer eine Nachricht lesen darf
+-----------------------------
+
+Jede Nachricht wird mit folgenden Rollen indexiert:
+
+- dem Konto ihres Postfachs (Objekt-ID und Benutzerprinzipalname; ein Benutzer, der sich unter einem anderen Namen bei |Fess| anmeldet, etwa einem Active-Directory-Kurznamen, stimmt nicht überein)
+- ``default_permissions``
+- dem Feld „Berechtigungen“ der Datenspeicher-Konfiguration
+
+Stellvertretungen, Mitglieder und Ordnerfreigaben werden nicht aus Microsoft 365 gelesen. Behalten Sie ``role=mail.roles`` im Skript; ohne diese Zeile hat ein Dokument nur das Feld „Berechtigungen“, und eine Nachricht, die ganz ohne Rolle indexiert würde, lässt den Crawl fehlschlagen.
+
+.. warning::
+
+   Entfernen Sie ``{role}guest`` aus dem Feld „Berechtigungen“, das die Maske „Neu erstellen“ vorausfüllt. Enthält „Berechtigungen“ oder ``default_permissions`` eine Gastrolle, bricht der Crawl mit einem Fehler ab, bevor er etwas liest.
+
+- **Persönliche Postfächer**: Lassen Sie „Berechtigungen“ und ``default_permissions`` leer, damit nur der Inhaber die Nachrichten findet.
+- **Ein freigegebenes Postfach**: Geben Sie ihm eine eigene Datenspeicher-Konfiguration und nennen Sie seine Leser unter „Berechtigungen“. Sein eigenes Konto erhält wie jedes Postfach eine Rolle; ist die Anmeldung für dieses Konto gesperrt, wie Microsoft es für freigegebene Postfächer empfiehlt, hat niemand diese Rolle.
+- Alle unter „Berechtigungen“ oder ``default_permissions`` Genannten können jedes Postfach der Konfiguration lesen. Mischen Sie daher persönliche und freigegebene Postfächer nicht in einer Konfiguration.
+
+Was gelesen wird
+----------------
+
+Es werden alle E-Mail-Ordner jedes Postfachs gelesen, außer Entwürfen und den Nachrichten direkt in Junk-E-Mail oder Gelöschte Elemente. Nachrichten in Unterordnern dieser beiden Ordner werden indexiert. Dieselbe Nachricht in zwei Postfächern ergibt zwei Dokumente mit jeweils eigenen Lesern.
+
+Einschränkungen bei Outlook-E-Mail
+----------------------------------
+
+- Es gibt weder eine Datumsbeschränkung noch ein inkrementelles Crawling: Jeder Lauf liest und indexiert alle Nachrichten; Änderungen und Löschungen erscheinen beim nächsten Lauf.
+- Ein Crawl, bei dem ein Postfach oder eine Nachricht fehlschlägt, endet mit einem Fehler, verzeichnet eine Fehler-URL und löscht keine alten Dokumente. Solange etwas fehlschlägt, bleiben gelöschte E-Mails, entfernte Postfächer und entfernte Leser durchsuchbar, bis ein Crawl erfolgreich ist: Korrigieren Sie den Eintrag oder entfernen Sie ihn.
+- Als Leser gelten die des letzten erfolgreichen Crawls. Ein Benutzerprinzipalname, der später an eine andere Person vergeben wird, passt bis dahin zu den alten Dokumenten.
+- Wird eine Nachricht verschoben oder gelöscht, während ihr Postfach aufgelistet wird, kann eine andere bis zum nächsten Lauf fehlen.
+- Es wird nur der Nachrichtentext indexiert, keine Anhänge. Verschlüsselte oder rechtegeschützte E-Mails haben möglicherweise keinen lesbaren Text.
+- Kalender, Kontakte, Postfächer von Microsoft-365-Gruppen und Archivpostfächer werden nicht gecrawlt.
+- ``keep_expires_docs`` ist ``false``, sofern Sie es nicht setzen, damit Dokumente mit veralteten Rollen beim nächsten erfolgreichen Crawl entfernt werden.
 
 Anwendungsbeispiele
 ===================

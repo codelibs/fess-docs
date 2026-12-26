@@ -5,7 +5,7 @@ Microsoft 365连接器
 概述
 ====
 
-Microsoft 365连接器提供从Microsoft 365服务（OneDrive、OneNote、Teams、SharePoint）获取数据并注册到
+Microsoft 365连接器提供从Microsoft 365服务（OneDrive、OneNote、Teams、SharePoint、Outlook邮件）获取数据并注册到
 |Fess| 索引的功能。
 
 此功能需要 ``fess-ds-microsoft365`` 插件。
@@ -25,6 +25,7 @@ Microsoft 365连接器提供从Microsoft 365服务（OneDrive、OneNote、Teams�
 - **SharePoint Document Libraries**：文档库元数据
 - **SharePoint Lists**：列表和列表项
 - **SharePoint Pages**：站点页面、新闻文章
+- **Outlook邮件** （Experimental）：所指定邮箱中邮件的正文（参见下文的“Outlook邮件（Experimental）”）
 
 前提条件
 ========
@@ -77,7 +78,7 @@ Microsoft 365连接器提供从Microsoft 365服务（OneDrive、OneNote、Teams�
    * - 名称
      - Microsoft 365 OneDrive
    * - 处理程序名称
-     - OneDriveDataStore / OneNoteDataStore / TeamsDataStore / SharePointDocLibDataStore / SharePointListDataStore / SharePointPageDataStore
+     - OneDriveDataStore / OneNoteDataStore / TeamsDataStore / SharePointDocLibDataStore / SharePointListDataStore / SharePointPageDataStore / OutlookDataStore
    * - 状态
      - 启用
 
@@ -233,6 +234,16 @@ SharePointListDataStore / SharePointPageDataStore
 - ``Sites.Read.All``
 
 或 ``Sites.Selected``\ （指定site_id时，需要为每个站点设置）
+
+OutlookDataStore
+----------------
+
+必需权限：
+
+- ``User.Read.All``
+- ``Mail.Read``
+
+``Mail.Read`` 可以限定为所爬取的邮箱：不在Microsoft Entra ID中授予同意，而是指定包含这些邮箱的管理范围，将Exchange Online的RBAC角色 ``Application Mail.Read`` 分配给应用程序（参见 `应用程序的基于角色的访问控制 <https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac>`__ ）。请不要同时在Entra ID中同意 ``Mail.Read`` ：两种授权会叠加，应用程序将能读取所有邮箱。``Mail.ReadBasic`` 不返回邮件正文。
 
 脚本设置
 ========
@@ -424,6 +435,34 @@ SharePoint Pages
 - ``page.promotion_state`` - 推广状态
 - ``page.roles`` - 访问权限
 
+Outlook邮件
+-----------
+
+::
+
+    title=mail.title
+    content=mail.from + "\n" + mail.to + "\n" + mail.cc + "\n" + mail.content
+    created=mail.created_date_time
+    last_modified=mail.last_modified_date_time
+    url=mail.web_url
+    role=mail.roles
+
+可用字段：
+
+- ``mail.title`` - 主题
+- ``mail.content`` - 正文（文本）
+- ``mail.from`` - 发件人（``名称 <地址>`` 格式）
+- ``mail.to`` - 收件人（以逗号分隔）
+- ``mail.cc`` - 抄送人（以逗号分隔，不读取密送）
+- ``mail.mailbox`` - 邮箱的用户主体名称
+- ``mail.id`` - 邮件ID
+- ``mail.web_url`` - 在Outlook网页版中打开该邮件的链接
+- ``mail.roles`` - 访问权限
+- ``mail.received_date_time`` - 接收时间
+- ``mail.sent_date_time`` - 发送时间
+- ``mail.created_date_time`` - 创建时间
+- ``mail.last_modified_date_time`` - 最后修改时间
+
 各数据存储的附加参数
 ====================
 
@@ -511,6 +550,74 @@ SharePoint Pages
     ignore_error=false
     ignore_system_pages=true
     page_type_filter=
+
+Outlook邮件
+-----------
+
+::
+
+    mailboxes=user1@contoso.com,support@contoso.com
+    default_permissions=
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 15 60
+
+   * - 参数
+     - 必需
+     - 说明
+   * - ``mailboxes``
+     - 是
+     - 以逗号分隔的、要爬取的邮箱列表：用户主体名称或对象ID。没有指定全部邮箱的设置
+   * - ``default_permissions``
+     - 否
+     - 添加到本数据存储配置所有邮件的权限。此处指定的人员可以阅读该配置中的所有邮箱
+
+同时需要 ``tenant`` 、 ``client_id`` 和 ``client_secret`` ；不接受 ``username`` 和 ``password`` 。代理参数适用。不使用 ``number_of_threads`` 、 ``ignore_error`` 、 ``include_pattern`` 和 ``exclude_pattern`` ：邮箱逐个读取。
+
+Outlook邮件（Experimental）
+===========================
+
+``OutlookDataStore`` 为 ``mailboxes`` 中指定邮箱的邮件正文建立索引，每封邮件与每个邮箱的组合对应一个文档。它包含在 ``fess-ds-microsoft365`` 插件15.11及以后版本中。
+
+.. note::
+
+   该数据存储是新功能，定位为实验性（Experimental）。今后参数和行为可能会发生变化。问题报告和功能需求请提交到该仓库的 `GitHub Issues <https://github.com/codelibs/fess-ds-microsoft365/issues>`__ 。
+
+能够阅读邮件的用户
+------------------
+
+每封邮件以下列角色建立索引：
+
+- 其所在邮箱的账户（对象ID和用户主体名称。以其他名称登录 |Fess| 的用户，例如Active Directory短名称，不会匹配）
+- ``default_permissions``
+- 数据存储配置的“权限”字段
+
+不会从Microsoft 365读取代理人、成员和文件夹共享。请在脚本中保留 ``role=mail.roles`` 。如果没有该行，文档只有“权限”字段的角色；若有邮件将在没有任何角色的情况下建立索引，爬取会失败。
+
+.. warning::
+
+   请删除新建界面在“权限”字段中预先填入的 ``{role}guest`` 。如果“权限”或 ``default_permissions`` 中包含访客角色，爬取会在读取任何内容之前以错误停止。
+
+- **个人邮箱**：将“权限”和 ``default_permissions`` 留空，这样只有邮箱所有者能搜索到邮件。
+- **共享邮箱**：为其单独创建数据存储配置，并在“权限”中指定可阅读的人员。共享邮箱自身的账户与其他邮箱一样会获得角色；如果按照Microsoft对共享邮箱的建议阻止了该账户登录，则没有人拥有该角色。
+- “权限”或 ``default_permissions`` 中指定的人员可以阅读该配置中的所有邮箱，因此请不要在同一配置中混合个人邮箱和共享邮箱。
+
+读取范围
+--------
+
+读取每个邮箱的所有邮件文件夹，但不包括草稿以及直接位于垃圾邮件或已删除邮件中的邮件。这两个文件夹的子文件夹中的邮件会建立索引。同一封邮件位于两个邮箱时，会成为两个文档，各有自己的读者。
+
+Outlook邮件的限制事项
+---------------------
+
+- 没有日期限制，也没有增量爬取：每次运行都会读取并索引所有邮件，变更和删除在下次运行时反映。
+- 某个邮箱或邮件失败的爬取会以错误结束，记录故障URL，并且不删除任何旧文档。在持续失败期间，已删除的邮件、已移除的邮箱和已移除的读者仍可搜索，直到有一次爬取成功：请修正或删除该项。
+- 读者以最后一次成功爬取时为准。后来分配给他人的用户主体名称，在此之前仍会匹配旧文档。
+- 在列出邮箱内容时被移动或删除的邮件，可能导致另一封邮件直到下次运行才被读取。
+- 仅为邮件正文建立索引，不包括附件。加密或受权限保护的邮件可能没有可读文本。
+- 不爬取日历、联系人、Microsoft 365组邮箱和存档邮箱。
+- 如果未指定， ``keep_expires_docs`` 为 ``false`` ，带有过时角色的文档会在下一次成功的爬取时删除。
 
 使用示例
 ========

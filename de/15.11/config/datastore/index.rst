@@ -28,13 +28,18 @@ Die Datenspeicher-Konnektoren von |Fess| ermöglichen es, Inhalte aus verschiede
    ds-sharepoint
    ds-notion
    ds-backlog
+   ds-kintone
 
 .. toctree::
    :maxdepth: 2
    :caption: Entwicklungs- und Betriebstools
 
    ds-git
+   ds-github
+   ds-gitlab
+   ds-redmine
    ds-salesforce
+   ds-servicenow
 
 .. toctree::
    :maxdepth: 2

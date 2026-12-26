@@ -21,7 +21,7 @@ Voraussetzungen
 
 1. Die Installation des Plugins ist erforderlich
 2. Ein Dropbox-Entwicklerkonto und eine Anwendung müssen erstellt werden
-3. Ein Zugriffstoken muss abgerufen werden
+3. Ein Zugriffstoken oder ein Refresh-Token muss abgerufen werden
 
 Plugin-Installation
 -------------------
@@ -74,11 +74,23 @@ Parameterliste
      - Erforderlich
      - Beschreibung
    * - ``access_token``
-     - Ja
-     - Zugriffstoken von Dropbox (in der App Console generiert)
+     - Ohne ``refresh_token``
+     - Zugriffstoken von Dropbox (in der App Console generiert). Es läuft nach etwa vier Stunden ab, verwenden Sie daher für geplante Crawls ``refresh_token``. Wird nicht verwendet, wenn ``refresh_token`` gesetzt ist
+   * - ``refresh_token``
+     - Nein
+     - Refresh-Token von Dropbox, mit dem bei Bedarf Zugriffstoken abgerufen werden (siehe „Authentifizierung mit Refresh-Token“)
+   * - ``app_key``
+     - Mit ``refresh_token``
+     - App Key Ihrer Dropbox-App
+   * - ``app_secret``
+     - Mit ``refresh_token``
+     - App Secret Ihrer Dropbox-App
    * - ``basic_plan``
      - Nein
      - Bei Einzelkonto auf ``true``, bei Teamkonto auf ``false`` setzen (Standard: ``false``)
+   * - ``use_team_folder_members``
+     - Nein
+     - Bei ``true`` erhalten die Dateien eines Teamordners nur die Rollen der Mitglieder dieses Ordners statt die aller Teammitglieder (Standard: ``false``). Siehe „Mitglieder von Teamordnern“
    * - ``proxy_host``
      - Nein
      - Hostname des HTTP-Proxys, über den die Verbindung zu Dropbox hergestellt wird. Ist er nicht gesetzt, wird direkt auf Dropbox zugegriffen. Die Proxy-Einstellungen der JVM (etwa ``-Dhttps.proxyHost``) werden nicht verwendet, da das Dropbox-SDK sie ignoriert; setzen Sie diesen Parameter daher in Umgebungen, die nur über einen Proxy nach außen gelangen. Er gilt für die Datenspeicher Dropbox und Dropbox Paper. Für die Proxy-Authentifizierung gibt es keinen Parameter
@@ -291,6 +303,43 @@ Setzen Sie das abgerufene Token in den Parametern:
 
     access_token=sl.your-dropbox-token-here
 
+Authentifizierung mit Refresh-Token
+-----------------------------------
+
+.. note::
+   Die Authentifizierung mit Refresh-Token ist neu, ihre Parameter und ihr Verhalten können sich noch ändern. Falls sie nicht wie erwartet funktioniert, melden Sie dies bitte unter `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__.
+
+Sind ``refresh_token``, ``app_key`` und ``app_secret`` gesetzt, ruft der Datenspeicher die Zugriffstoken selbst ab. Die drei müssen gemeinsam gesetzt werden. Skripte können sie nicht lesen.
+
+::
+
+    refresh_token=<REFRESH_TOKEN>
+    app_key=<APP_KEY>
+    app_secret=<APP_SECRET>
+
+Ein Refresh-Token erhalten Sie wie folgt (siehe auch den `OAuth Guide <https://developers.dropbox.com/oauth-guide>`__ von Dropbox).
+
+1. Öffnen Sie Ihre App in der `App Console <https://www.dropbox.com/developers/apps>`__, wählen Sie im Tab „Permissions“ die für den Crawl benötigten Berechtigungen und notieren Sie App Key und App Secret.
+2. Öffnen Sie die folgende URL mit Ihrem App Key in einem Browser und erlauben Sie den Zugriff. Erst ``token_access_type=offline`` bewirkt, dass Dropbox ein Refresh-Token ausstellt. Anschließend wird ein Autorisierungscode angezeigt.
+
+   ::
+
+       https://www.dropbox.com/oauth2/authorize?client_id=<APP_KEY>&response_type=code&token_access_type=offline
+
+3. Tauschen Sie den Autorisierungscode, der nur einmal verwendet werden kann, gegen die Token ein.
+
+   ::
+
+       curl https://api.dropboxapi.com/oauth2/token \
+           -d grant_type=authorization_code \
+           -d code=<AUTHORIZATION_CODE> \
+           -d client_id=<APP_KEY> \
+           -d client_secret=<APP_SECRET>
+
+4. Setzen Sie den Wert ``refresh_token`` der Antwort in den Parameter ``refresh_token`` ein.
+
+Rufen Sie nach einer Änderung der Berechtigungen der App ein neues Refresh-Token ab.
+
 Einzelkonto-Einstellungen
 =========================
 
@@ -430,7 +479,7 @@ Authentifizierungsfehler
 **Zu überprüfen**:
 
 1. Überprüfen Sie, ob das Zugriffstoken korrekt kopiert wurde
-2. Überprüfen Sie, ob das Token nicht abgelaufen ist (verwenden Sie ein langfristiges Token)
+2. Überprüfen Sie, ob das Token nicht abgelaufen ist (ein Zugriffstoken läuft nach etwa vier Stunden ab; verwenden Sie für geplante Crawls ``refresh_token``)
 3. Überprüfen Sie, ob die erforderlichen Berechtigungen in der Dropbox App Console erteilt wurden
 4. Überprüfen Sie, ob die App nicht deaktiviert wurde
 
@@ -521,8 +570,18 @@ Bei einem Team-Konto (``basic_plan=false``) enthalten ``file.roles`` und ``paper
 zur E-Mail-Adresse des Teammitglieds, bei dem die Datei abgerufen wurde (bei Dateien in
 Teamordnern standardmäßig alle Teammitglieder), sowie die Werte von ``default_permissions``. Mit
 ``basic_plan=true`` enthalten sie nur die Werte von ``default_permissions``; ist keiner gesetzt,
-erscheinen die Dokumente in den Suchergebnissen von niemandem. Die Dropbox-Freigabeeinstellungen
-werden nicht übernommen.
+erscheinen die Dokumente in den Suchergebnissen von niemandem. Außer mit
+``use_team_folder_members=true`` werden die Dropbox-Freigabeeinstellungen nicht übernommen.
+
+Mitglieder von Teamordnern
+--------------------------
+
+Standardmäßig erhalten die Dateien eines Teamordners die Rollen aller Teammitglieder. Mit ``use_team_folder_members=true`` erhalten sie nur die Rollen derjenigen, die direkt oder über eine Gruppe Mitglied dieses Ordners sind (nur ``DropboxDataStore`` mit Teamkonto).
+
+- Zum Auflisten der Mitglieder eines Ordners und einer Gruppe sind die Berechtigungen ``sharing.read`` und ``groups.read`` erforderlich.
+- Ein Teamordner, dessen Mitglieder nicht aufgelistet werden können, wird nicht indexiert, und der Crawl schlägt fehl. Die Dokumente früherer Crawls bleiben erhalten.
+- Ist kein Teammitglied Mitglied des Teamordners selbst (zum Beispiel, wenn Mitglieder nur zu Unterordnern hinzugefügt wurden), erhalten seine Dateien keine Mitgliederrolle und sind nur über ``default_permissions`` auffindbar. Es wird eine Warnung protokolliert.
+- Die Mitglieder werden vom Teamordner selbst übernommen. Ein Unterordner mit eigenen Mitgliedern erhält die Mitglieder des Teamordners.
 
 Weiterführende Informationen
 ============================

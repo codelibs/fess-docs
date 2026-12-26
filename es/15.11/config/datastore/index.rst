@@ -28,13 +28,18 @@ Los conectores de almacén de datos de |Fess| permiten obtener contenido de dive
    ds-sharepoint
    ds-notion
    ds-backlog
+   ds-kintone
 
 .. toctree::
    :maxdepth: 2
    :caption: Herramientas de Desarrollo y Operaciones
 
    ds-git
+   ds-github
+   ds-gitlab
+   ds-redmine
    ds-salesforce
+   ds-servicenow
 
 .. toctree::
    :maxdepth: 2

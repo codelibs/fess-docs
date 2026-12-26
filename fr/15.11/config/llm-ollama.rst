@@ -63,7 +63,9 @@ Docker
 
 ::
 
-    docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
+    docker run -d -v ollama:/root/.ollama -p 127.0.0.1:11434:11434 --name ollama ollama/ollama
+
+Dans cet exemple, le port 11434 n'est accessible que depuis le même hôte. Si |Fess| s'exécute sur un autre hôte ou dans un autre conteneur, publiez le port sur une adresse accessible depuis celui-ci.
 
 Téléchargement du modèle
 ------------------------
@@ -520,7 +522,7 @@ Le dépôt officiel `docker-fess <https://github.com/codelibs/docker-fess>`__ de
         image: ollama/ollama:latest
         container_name: ollama01
         ports:
-          - "11434:11434"
+          - "127.0.0.1:11434:11434"
         volumes:
           - ollama-data:/root/.ollama
         networks:

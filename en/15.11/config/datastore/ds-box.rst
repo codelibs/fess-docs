@@ -148,6 +148,9 @@ Crawl Parameters (Optional)
      - (all fields)
      - Specification of fields to retrieve from the Box API
 
+.. note::
+   If the folders of one user cannot be crawled, a failure URL (``BoxDataStore:user:<user ID>``) is recorded, the other users are still crawled, and the crawl then fails. The documents of earlier crawls are not deleted as stale.
+
 Connection Parameters (Optional)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

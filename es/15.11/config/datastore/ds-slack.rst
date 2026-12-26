@@ -90,7 +90,7 @@ Lista de Parámetros
      - OAuth Access Token de la Slack App
    * - ``channels``
      - No
-     - Canales a rastrear (separados por comas, o ``*all``). Si no se especifica, se obtienen todos los canales (mismo comportamiento que ``*all``)
+     - Canales a rastrear (separados por comas, o ``*all``). Si no se especifica, se obtienen todos los canales (mismo comportamiento que ``*all``). El rastreo falla si no se encuentra un canal especificado
    * - ``file_crawl``
      - No
      - Rastrear archivos también (predeterminado: ``false``)
@@ -346,7 +346,7 @@ Un canal privado no se indexa en absoluto en un rastreo dado si se da alguno de 
 casos (esto es un comportamiento "fail-closed": el riesgo es una indexación incompleta, nunca
 exponer contenido accidentalmente a todos):
 
-- No se pudo obtener la lista de miembros del canal
+- No se pudo obtener la lista de miembros del canal (en este caso el rastreo también falla)
 - La lista de miembros volvió vacía (esto ocurre cuando el propio usuario bot del token de
   rastreo no es miembro de ese canal privado)
 - El canal tiene miembros, pero no se pudo resolver la dirección de correo de ninguno de ellos
@@ -538,6 +538,11 @@ El conector de Slack clasifica los errores de la API de Slack en tres tipos:
   de reintento)
 - **Errores por canal** (``channel_not_found``, ``not_in_channel``, etc.): solo se omite ese
   canal con una advertencia, y el rastreo continúa con el siguiente canal
+
+Un rastreo que no pudo leer algunos datos (un error en la lista de canales, en los mensajes o archivos de un
+canal, en las respuestas de un hilo o en la lista de miembros de un canal privado, o un canal indicado en
+``channels`` que no se encuentra) procesa el resto y falla al final. Lo omitido se registra en las URL fallidas,
+y los documentos de rastreos anteriores no se eliminan como obsoletos. ``not_in_channel`` no se trata así.
 
 En versiones anteriores, un error fatal aún podía reportarse como un rastreo "exitoso" que
 indexaba silenciosamente cero documentos o solo algunos. Esta división en tres tipos ahora

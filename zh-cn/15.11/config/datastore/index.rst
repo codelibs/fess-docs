@@ -28,13 +28,18 @@
    ds-sharepoint
    ds-notion
    ds-backlog
+   ds-kintone
 
 .. toctree::
    :maxdepth: 2
    :caption: 开发运维工具
 
    ds-git
+   ds-github
+   ds-gitlab
+   ds-redmine
    ds-salesforce
+   ds-servicenow
 
 .. toctree::
    :maxdepth: 2

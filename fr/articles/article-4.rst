@@ -73,7 +73,8 @@ Les informations ci-dessus sont résumées dans le tableau suivant.
 
 Pour intégrer la balise JavaScript, placez le code suivant à l'endroit où vous souhaitez afficher les résultats de recherche dans search.html.
 
-..
+.. code-block:: html
+
   <script>
     (function() {
       var fess = document.createElement('script');
@@ -99,7 +100,8 @@ Lorsque vous saisissez un terme de recherche, les résultats de recherche s'affi
 
 Pour placer un formulaire de recherche sur d'autres pages et afficher les résultats de recherche, placez un formulaire de recherche comme celui ci-dessous sur chaque page et configurez-le pour rediriger vers ``https://www.n2sm.net/search.html?q=terme+de+recherche``.
 
-..
+.. code-block:: html
+
   <form action="https://www.n2sm.net/search.html" method="get">
     <input type="text" name="q">
     <input type="submit" value="Rechercher">

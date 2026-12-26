@@ -317,6 +317,8 @@ GitLab的User Settings → Access Tokens：
 .. note::
    已删除文件的自动删除仅在设置了 ``base_url`` 时有效。如果未设置 ``base_url``，文档URL为空，因此不会执行删除操作。
 
+如果删除失败，会记录失败URL，且不更新 ``prev_commit_id``\ ，下次运行时会再次处理同一差异。
+
 使用示例
 ========
 

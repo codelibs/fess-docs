@@ -42,7 +42,7 @@ Stockage cloud
      - Exploration de Google Drive
    * - :doc:`ds-microsoft365`
      - fess-ds-microsoft365
-     - Exploration d'OneDrive, de SharePoint, etc.
+     - Exploration d'OneDrive, de SharePoint, du courrier Outlook, etc.
 
 Outils de collaboration
 -----------------------
@@ -69,6 +69,9 @@ Outils de collaboration
    * - :doc:`ds-backlog`
      - fess-ds-backlog
      - Exploration des tickets, pages Wiki, documents et fichiers Backlog
+   * - :doc:`ds-kintone`
+     - fess-ds-kintone
+     - Exploration des enregistrements kintone
 
 Outils de développement et opérations
 -------------------------------------
@@ -83,9 +86,21 @@ Outils de développement et opérations
    * - :doc:`ds-git`
      - fess-ds-git
      - Exploration du code source des dépôts Git
+   * - :doc:`ds-github`
+     - fess-ds-github
+     - Exploration des issues, pull requests et fichiers texte GitHub
+   * - :doc:`ds-gitlab`
+     - fess-ds-gitlab
+     - Exploration des issues, merge requests, fichiers et wikis GitLab
+   * - :doc:`ds-redmine`
+     - fess-ds-redmine
+     - Exploration des demandes et pages Wiki Redmine
    * - :doc:`ds-salesforce`
      - fess-ds-salesforce
      - Exploration des objets Salesforce
+   * - :doc:`ds-servicenow`
+     - fess-ds-servicenow
+     - Exploration des articles de connaissances ServiceNow
 
 Bases de données et fichiers
 ----------------------------

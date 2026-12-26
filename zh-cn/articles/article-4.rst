@@ -73,7 +73,8 @@ FSS JS Generator 可以指定搜索表单的配色和字体。
 
 JavaScript 标签的嵌入方法为：在 search.html 中希望显示搜索结果的位置放置以下标签。
 
-..
+.. code-block:: html
+
   <script>
     (function() {
       var fess = document.createElement('script');
@@ -99,7 +100,8 @@ JavaScript 标签的嵌入方法为：在 search.html 中希望显示搜索结�
 
 要在其他页面放置搜索表单并显示搜索结果，请在各页面中放置如下搜索表单，并设置跳转到"`https://www.n2sm.net/search.html?q=搜索词`"。
 
-..
+.. code-block:: html
+
   <form action="https://www.n2sm.net/search.html" method="get">
     <input type="text" name="q">
     <input type="submit" value="搜索">

@@ -317,6 +317,8 @@ Cuando un archivo es renombrado (``ChangeType.RENAME``), el documento en la ruta
 .. note::
    La eliminación automática de archivos eliminados solo es efectiva cuando ``base_url`` está configurado. Si ``base_url`` no está configurado, la URL del documento estará vacía y la eliminación no se realizará.
 
+Si no se puede eliminar el documento de un archivo eliminado o renombrado, se registra una URL fallida y no se actualiza ``prev_commit_id``, de modo que la siguiente ejecución vuelve a procesar la misma diferencia.
+
 Ejemplos de uso
 ===============
 

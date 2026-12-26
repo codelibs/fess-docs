@@ -21,7 +21,7 @@ Dropboxコネクタは、Dropboxのクラウドストレージからファイル
 
 1. プラグインのインストールが必要です
 2. Dropbox開発者アカウントとアプリケーションの作成が必要です
-3. アクセストークンの取得が必要です
+3. アクセストークンまたはリフレッシュトークンの取得が必要です
 
 プラグインのインストール
 ------------------------
@@ -74,11 +74,23 @@ Dropboxコネクタは、Dropboxのクラウドストレージからファイル
      - 必須
      - 説明
    * - ``access_token``
-     - はい
-     - Dropboxのアクセストークン（App Consoleで生成）
+     - ``refresh_token`` を使わない場合
+     - Dropboxのアクセストークン（App Consoleで生成）。約4時間で失効するため、定期的なクロールには ``refresh_token`` を使用してください。 ``refresh_token`` を指定した場合は使われません
+   * - ``refresh_token``
+     - いいえ
+     - Dropboxのリフレッシュトークン。必要なときにアクセストークンを自動で取得します（「リフレッシュトークンによる認証」を参照）
+   * - ``app_key``
+     - ``refresh_token`` 指定時
+     - Dropboxアプリのアプリキー
+   * - ``app_secret``
+     - ``refresh_token`` 指定時
+     - Dropboxアプリのアプリシークレット
    * - ``basic_plan``
      - いいえ
      - 個人アカウントの場合は ``true``、チームアカウントの場合は ``false``\ （デフォルト: ``false``）
+   * - ``use_team_folder_members``
+     - いいえ
+     - ``true`` の場合、チームフォルダのファイルに、全チームメンバーではなくそのフォルダのメンバーのロールだけを付与します（デフォルト: ``false``）。「チームフォルダのメンバー」を参照してください
    * - ``proxy_host``
      - いいえ
      - Dropbox への接続に使う HTTP プロキシのホスト名。未設定の場合は Dropbox へ直接接続します。 JVM のプロキシ設定（ ``-Dhttps.proxyHost`` など）は Dropbox SDK が使わないため、プロキシ経由でしか外部に接続できない環境ではこのパラメーターを設定してください。Dropbox と Dropbox Paper の両方のデータストアに適用されます。プロキシ認証用のパラメーターはありません
@@ -292,6 +304,43 @@ https://www.dropbox.com/developers/apps にアクセス:
 
     access_token=sl.your-dropbox-token-here
 
+リフレッシュトークンによる認証
+------------------------------
+
+.. note::
+   リフレッシュトークン認証は新しい機能のため、パラメーターや挙動は変わる可能性があります。期待どおりに動かない場合は `Issues <https://github.com/codelibs/fess-ds-dropbox/issues>`__ に報告してください。
+
+``refresh_token`` 、 ``app_key`` 、 ``app_secret`` の3つを指定すると、データストアがアクセストークンを自動で取得します。3つは必ず一緒に指定してください。これらはスクリプトから参照できません。
+
+::
+
+    refresh_token=<REFRESH_TOKEN>
+    app_key=<APP_KEY>
+    app_secret=<APP_SECRET>
+
+リフレッシュトークンは次の手順で取得します（Dropboxの `OAuth Guide <https://developers.dropbox.com/oauth-guide>`__ も参照してください）。
+
+1. `App Console <https://www.dropbox.com/developers/apps>`__ でアプリを開き、「Permissions」タブでクロールに必要な権限を選択して、アプリキーとアプリシークレットを控えます。
+2. アプリキーを指定した次のURLをブラウザで開き、アクセスを許可します。 ``token_access_type=offline`` を指定することでリフレッシュトークンが発行されます。許可すると認可コードが表示されます。
+
+   ::
+
+       https://www.dropbox.com/oauth2/authorize?client_id=<APP_KEY>&response_type=code&token_access_type=offline
+
+3. 認可コード（1回だけ使用できます）をトークンに交換します。
+
+   ::
+
+       curl https://api.dropboxapi.com/oauth2/token \
+           -d grant_type=authorization_code \
+           -d code=<AUTHORIZATION_CODE> \
+           -d client_id=<APP_KEY> \
+           -d client_secret=<APP_SECRET>
+
+4. 応答の ``refresh_token`` の値を、パラメーターの ``refresh_token`` に指定します。
+
+アプリの権限を変更した場合は、リフレッシュトークンを取得し直してください。
+
 個人アカウントの設定
 ====================
 
@@ -431,7 +480,7 @@ Dropbox Paperドキュメントのクロール
 **確認事項**:
 
 1. アクセストークンが正しくコピーされているか確認
-2. トークンの有効期限が切れていないか確認（長期トークンを使用）
+2. トークンの有効期限が切れていないか確認（アクセストークンは約4時間で失効します。定期的なクロールには ``refresh_token`` を使用してください）
 3. Dropbox App Consoleで必要な権限が付与されているか確認
 4. アプリが無効化されていないか確認
 
@@ -523,7 +572,17 @@ Dropboxのアクセス権限を反映
 取得した先のチームメンバー（チームフォルダのファイルは既定では全チームメンバー）のメールアドレスに
 対応するロールと、``default_permissions`` の値が含まれます。``basic_plan=true`` の場合は
 ``default_permissions`` の値だけで、指定がなければドキュメントは誰の検索結果にも表示されません。
-Dropboxの共有設定は反映されません。
+``use_team_folder_members=true`` の場合を除き、Dropboxの共有設定は反映されません。
+
+チームフォルダのメンバー
+------------------------
+
+既定では、チームフォルダのファイルに全チームメンバーのロールが付与されます。 ``use_team_folder_members=true`` を指定すると、そのフォルダに直接またはグループ経由で参加しているメンバーのロールだけになります（チームアカウントの ``DropboxDataStore`` のみ）。
+
+- フォルダとグループのメンバーを取得するため、 ``sharing.read`` と ``groups.read`` の権限が必要です。
+- メンバーを取得できないチームフォルダはインデックスされず、クロールは失敗します。前回までに登録した文書は残ります。
+- チームフォルダ自体に参加しているチームメンバーがいない場合（内側のフォルダにだけメンバーを追加している場合など）、そのファイルにはメンバーのロールが付かず、 ``default_permissions`` の権限でのみ検索できます。ログに警告が出力されます。
+- メンバーはチームフォルダ自体から取得します。独自のメンバーを持つ内側のフォルダにも、チームフォルダのメンバーが適用されます。
 
 参考情報
 ========

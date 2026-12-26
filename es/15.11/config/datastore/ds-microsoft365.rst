@@ -6,7 +6,7 @@ Descripción general
 ===================
 
 El conector de Microsoft 365 proporciona la funcionalidad para obtener datos de los servicios de Microsoft 365
-(OneDrive, OneNote, Teams, SharePoint) y registrarlos en el índice de |Fess|.
+(OneDrive, OneNote, Teams, SharePoint, correo de Outlook) y registrarlos en el índice de |Fess|.
 
 Esta funcionalidad requiere el plugin ``fess-ds-microsoft365``.
 
@@ -25,6 +25,7 @@ Servicios compatibles
 - **SharePoint Document Libraries**: Metadatos de bibliotecas de documentos
 - **SharePoint Lists**: Listas y elementos de lista
 - **SharePoint Pages**: Páginas del sitio, artículos de noticias
+- **Correo de Outlook** (Experimental): Cuerpos de los mensajes de los buzones que indique (véase «Correo de Outlook (Experimental)» más adelante)
 
 Requisitos previos
 ==================
@@ -77,7 +78,7 @@ Configuración básica
    * - Nombre
      - Microsoft 365 OneDrive
    * - Nombre del manejador
-     - OneDriveDataStore / OneNoteDataStore / TeamsDataStore / SharePointDocLibDataStore / SharePointListDataStore / SharePointPageDataStore
+     - OneDriveDataStore / OneNoteDataStore / TeamsDataStore / SharePointDocLibDataStore / SharePointListDataStore / SharePointPageDataStore / OutlookDataStore
    * - Habilitado
      - Activado
 
@@ -233,6 +234,16 @@ Permisos requeridos:
 - ``Sites.Read.All``
 
 O ``Sites.Selected`` (cuando se especifica site_id, es necesario configurarlo por sitio)
+
+OutlookDataStore
+----------------
+
+Permisos requeridos:
+
+- ``User.Read.All``
+- ``Mail.Read``
+
+``Mail.Read`` puede limitarse a los buzones que rastrea: en lugar de dar el consentimiento en Microsoft Entra ID, asigne a la aplicación el rol RBAC de Exchange Online ``Application Mail.Read`` con un ámbito de administración que contenga esos buzones (véase `Control de acceso basado en roles para aplicaciones <https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac>`__). No dé además el consentimiento de ``Mail.Read`` en Entra ID: las dos concesiones se suman, y la aplicación podría leer todos los buzones. ``Mail.ReadBasic`` no devuelve el cuerpo de los mensajes.
 
 Configuración de scripts
 ========================
@@ -425,6 +436,34 @@ Campos disponibles:
 - ``page.promotion_state`` - Estado de promoción
 - ``page.roles`` - Permisos de acceso
 
+Correo de Outlook
+-----------------
+
+::
+
+    title=mail.title
+    content=mail.from + "\n" + mail.to + "\n" + mail.cc + "\n" + mail.content
+    created=mail.created_date_time
+    last_modified=mail.last_modified_date_time
+    url=mail.web_url
+    role=mail.roles
+
+Campos disponibles:
+
+- ``mail.title`` - Asunto
+- ``mail.content`` - Cuerpo como texto
+- ``mail.from`` - Remitente, como ``Nombre <dirección>``
+- ``mail.to`` - Destinatarios, separados por comas
+- ``mail.cc`` - Destinatarios en copia (Cc), separados por comas (Bcc no se lee)
+- ``mail.mailbox`` - Nombre principal de usuario del buzón
+- ``mail.id`` - ID del mensaje
+- ``mail.web_url`` - Enlace que abre el mensaje en Outlook en la web
+- ``mail.roles`` - Permisos de acceso
+- ``mail.received_date_time`` - Fecha y hora de recepción
+- ``mail.sent_date_time`` - Fecha y hora de envío
+- ``mail.created_date_time`` - Fecha y hora de creación
+- ``mail.last_modified_date_time`` - Fecha y hora de la última modificación
+
 Parámetros adicionales por almacén de datos
 ============================================
 
@@ -512,6 +551,74 @@ SharePoint Pages
     ignore_error=false
     ignore_system_pages=true
     page_type_filter=
+
+Correo de Outlook
+-----------------
+
+::
+
+    mailboxes=user1@contoso.com,support@contoso.com
+    default_permissions=
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 15 60
+
+   * - Parámetro
+     - Requerido
+     - Descripción
+   * - ``mailboxes``
+     - Sí
+     - Lista separada por comas de los buzones que se rastrean: nombres principales de usuario o ID de objeto. No hay ningún ajuste para todos los buzones
+   * - ``default_permissions``
+     - No
+     - Permisos que se añaden a todos los mensajes de esta configuración del almacén de datos. Todos los que se nombren aquí pueden leer todos los buzones de la configuración
+
+También se requieren ``tenant``, ``client_id`` y ``client_secret``; ``username`` y ``password`` no se aceptan. Se aplican los parámetros de proxy. ``number_of_threads``, ``ignore_error``, ``include_pattern`` y ``exclude_pattern`` no se usan: los buzones se leen de uno en uno.
+
+Correo de Outlook (Experimental)
+================================
+
+``OutlookDataStore`` indexa los cuerpos de los mensajes de los buzones indicados en ``mailboxes``, un documento por cada mensaje y buzón. Forma parte del plugin ``fess-ds-microsoft365`` a partir de la versión 15.11.
+
+.. note::
+
+   Este almacén de datos es nuevo y tiene carácter experimental (Experimental). Los parámetros y el comportamiento pueden cambiar en el futuro. Envíe los informes de problemas y las solicitudes de funciones a `GitHub Issues <https://github.com/codelibs/fess-ds-microsoft365/issues>`__ del repositorio.
+
+Quién puede leer un mensaje
+---------------------------
+
+Cada mensaje se indexa con los roles de:
+
+- la cuenta de su buzón (su ID de objeto y su nombre principal de usuario; un usuario que inicia sesión en |Fess| con otro nombre, por ejemplo un nombre corto de Active Directory, no coincide)
+- ``default_permissions``
+- el campo «Permisos» de la configuración del almacén de datos
+
+Los delegados, los miembros y el uso compartido de carpetas no se leen de Microsoft 365. Mantenga ``role=mail.roles`` en el script; sin él, un documento tiene solo el campo «Permisos», y un mensaje que se indexaría sin ningún rol hace que el rastreo falle.
+
+.. warning::
+
+   Elimine ``{role}guest`` del campo «Permisos», que la pantalla «Crear nuevo» rellena de antemano. Si «Permisos» o ``default_permissions`` contienen un rol de invitado, el rastreo se detiene con un error antes de leer nada.
+
+- **Buzones personales**: deje vacíos «Permisos» y ``default_permissions``, de modo que solo el propietario encuentre los mensajes.
+- **Un buzón compartido**: asígnele su propia configuración del almacén de datos y nombre a sus lectores en «Permisos». Su propia cuenta recibe un rol como cualquier buzón; si el inicio de sesión de esa cuenta está bloqueado, como recomienda Microsoft para los buzones compartidos, nadie tiene ese rol.
+- Todos los que figuren en «Permisos» o ``default_permissions`` pueden leer todos los buzones de la configuración, así que no mezcle buzones personales y compartidos en una misma configuración.
+
+Qué se lee
+----------
+
+Se leen todas las carpetas de correo de cada buzón, excepto los borradores y los mensajes que están directamente en Correo no deseado o en Elementos eliminados. Los mensajes de las subcarpetas de esas dos carpetas se indexan. El mismo mensaje en dos buzones son dos documentos, cada uno con sus propios lectores.
+
+Limitaciones del correo de Outlook
+----------------------------------
+
+- No hay límite de fechas ni rastreo incremental: cada ejecución lee e indexa todos los mensajes, y los cambios y eliminaciones se reflejan en la siguiente ejecución.
+- Un rastreo en el que falla un buzón o un mensaje termina con un error, registra una URL con fallos y no elimina ningún documento antiguo. Mientras algo siga fallando, el correo eliminado, los buzones retirados y los lectores retirados siguen pudiendo buscarse hasta que un rastreo tenga éxito: corrija la entrada o elimínela.
+- Los lectores son los del último rastreo con éxito. Un nombre principal de usuario que más tarde se asigne a otra persona coincide hasta entonces con los documentos antiguos.
+- Un mensaje que se mueva o elimine mientras se enumera su buzón puede hacer que se omita otro hasta la siguiente ejecución.
+- Solo se indexa el cuerpo del mensaje, no los adjuntos. El correo cifrado o protegido con derechos puede no tener texto legible.
+- No se rastrean calendarios, contactos, buzones de grupos de Microsoft 365 ni buzones de archivo.
+- ``keep_expires_docs`` es ``false`` salvo que lo establezca, para que los documentos con roles obsoletos se eliminen en el siguiente rastreo con éxito.
 
 Ejemplos de uso
 ===============

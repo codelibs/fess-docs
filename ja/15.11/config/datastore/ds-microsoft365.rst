@@ -5,7 +5,7 @@ Microsoft 365コネクタ
 概要
 ====
 
-Microsoft 365コネクタは、Microsoft 365サービス（OneDrive、OneNote、Teams、SharePoint）からデータを取得して
+Microsoft 365コネクタは、Microsoft 365サービス（OneDrive、OneNote、Teams、SharePoint、Outlookメール）からデータを取得して
 |Fess| のインデックスに登録する機能を提供します。
 
 この機能には ``fess-ds-microsoft365`` プラグインが必要です。
@@ -25,6 +25,7 @@ Microsoft 365コネクタは、Microsoft 365サービス（OneDrive、OneNote、
 - **SharePoint Document Libraries**: ドキュメントライブラリメタデータ
 - **SharePoint Lists**: リストとリストアイテム
 - **SharePoint Pages**: サイトページ、ニュース記事
+- **Outlookメール** （Experimental）: 指定したメールボックスのメッセージ本文（後述の「Outlookメール（Experimental）」を参照）
 
 前提条件
 ========
@@ -77,7 +78,7 @@ Microsoft 365コネクタは、Microsoft 365サービス（OneDrive、OneNote、
    * - 名前
      - Microsoft 365 OneDrive
    * - ハンドラ名
-     - OneDriveDataStore / OneNoteDataStore / TeamsDataStore / SharePointDocLibDataStore / SharePointListDataStore / SharePointPageDataStore
+     - OneDriveDataStore / OneNoteDataStore / TeamsDataStore / SharePointDocLibDataStore / SharePointListDataStore / SharePointPageDataStore / OutlookDataStore
    * - 有効
      - オン
 
@@ -233,6 +234,16 @@ SharePointListDataStore / SharePointPageDataStore
 - ``Sites.Read.All``
 
 または ``Sites.Selected`` （site_id 指定時、サイト毎に設定必要）
+
+OutlookDataStore
+----------------
+
+必須権限:
+
+- ``User.Read.All``
+- ``Mail.Read``
+
+``Mail.Read`` は、クロールするメールボックスに限定できます。Microsoft Entra IDで同意する代わりに、対象のメールボックスを含む管理スコープを指定して、Exchange OnlineのRBACロール ``Application Mail.Read`` をアプリケーションに割り当てます（`アプリケーションのロールベースのアクセス制御 <https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac>`__ を参照）。Entra IDでの ``Mail.Read`` の同意は併用しないでください。2つの付与は加算されるため、アプリケーションがすべてのメールボックスを読めるようになります。``Mail.ReadBasic`` ではメッセージ本文を取得できません。
 
 スクリプト設定
 ==============
@@ -424,6 +435,34 @@ SharePoint Pages
 - ``page.promotion_state`` - プロモーション状態
 - ``page.roles`` - アクセス権限
 
+Outlookメール
+-------------
+
+::
+
+    title=mail.title
+    content=mail.from + "\n" + mail.to + "\n" + mail.cc + "\n" + mail.content
+    created=mail.created_date_time
+    last_modified=mail.last_modified_date_time
+    url=mail.web_url
+    role=mail.roles
+
+利用可能なフィールド:
+
+- ``mail.title`` - 件名
+- ``mail.content`` - 本文（テキスト）
+- ``mail.from`` - 差出人（``名前 <アドレス>`` 形式）
+- ``mail.to`` - 宛先（カンマ区切り）
+- ``mail.cc`` - Cc（カンマ区切り。Bccは読み取りません）
+- ``mail.mailbox`` - メールボックスのユーザープリンシパル名
+- ``mail.id`` - メッセージID
+- ``mail.web_url`` - Outlook on the webでメッセージを開くリンク
+- ``mail.roles`` - アクセス権限
+- ``mail.received_date_time`` - 受信日時
+- ``mail.sent_date_time`` - 送信日時
+- ``mail.created_date_time`` - 作成日時
+- ``mail.last_modified_date_time`` - 最終更新日時
+
 データストア別の追加パラメーター
 ================================
 
@@ -511,6 +550,74 @@ SharePoint Pages
     ignore_error=false
     ignore_system_pages=true
     page_type_filter=
+
+Outlookメール
+-------------
+
+::
+
+    mailboxes=user1@contoso.com,support@contoso.com
+    default_permissions=
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 15 60
+
+   * - パラメーター
+     - 必須
+     - 説明
+   * - ``mailboxes``
+     - はい
+     - クロールするメールボックスのカンマ区切りリスト（ユーザープリンシパル名またはオブジェクトID）。すべてのメールボックスを対象にする指定はありません
+   * - ``default_permissions``
+     - いいえ
+     - このデータストア設定のすべてのメッセージに追加する権限。ここで指定した人は、設定内のすべてのメールボックスを読めます
+
+``tenant`` 、 ``client_id`` 、 ``client_secret`` も必須です。``username`` と ``password`` は指定できません。プロキシのパラメーターは適用されます。``number_of_threads`` 、 ``ignore_error`` 、 ``include_pattern`` 、 ``exclude_pattern`` は使用しません。メールボックスは1つずつ読み取ります。
+
+Outlookメール（Experimental）
+=============================
+
+``OutlookDataStore`` は、``mailboxes`` で指定したメールボックスのメッセージ本文を、メッセージとメールボックスの組ごとに1文書として索引化します。``fess-ds-microsoft365`` プラグイン15.11以降に含まれます。
+
+.. note::
+
+   このデータストアは新しく、実験的（Experimental）な位置づけです。今後、パラメーターや動作が変わる可能性があります。問題の報告や機能の要望は、リポジトリの `GitHub Issues <https://github.com/codelibs/fess-ds-microsoft365/issues>`__ にお寄せください。
+
+メッセージを閲覧できるユーザー
+------------------------------
+
+各メッセージは、次のロールで索引化します:
+
+- そのメールボックスのアカウント（オブジェクトIDとユーザープリンシパル名。Active Directoryの短い名前など、別の名前で |Fess| にログインするユーザーは一致しません）
+- ``default_permissions``
+- データストア設定の「権限」フィールド
+
+代理人、メンバー、フォルダーの共有は、Microsoft 365から読み取りません。スクリプトの ``role=mail.roles`` は残してください。ない場合、文書のロールは「権限」フィールドだけになり、ロールが1つもないメッセージがあるとクロールは失敗します。
+
+.. warning::
+
+   新規作成画面が「権限」フィールドに初期入力する ``{role}guest`` を削除してください。「権限」または ``default_permissions`` にゲストロールがあると、クロールは何も読み取る前にエラーで停止します。
+
+- **個人のメールボックス**: 「権限」と ``default_permissions`` を空にすると、本人だけがメッセージを検索できます。
+- **共有メールボックス**: 専用のデータストア設定を作成し、閲覧できる人を「権限」で指定します。共有メールボックス自身のアカウントにも、他のメールボックスと同様にロールが付きます。Microsoftが共有メールボックスに推奨しているように、そのアカウントのサインインをブロックしていれば、そのロールを持つ人はいません。
+- 「権限」や ``default_permissions`` で指定した人は、設定内のすべてのメールボックスを読めるため、個人と共有のメールボックスを1つの設定に混在させないでください。
+
+読み取る範囲
+------------
+
+各メールボックスのすべてのメールフォルダーを読み取ります。下書きと、迷惑メールおよび削除済みアイテムの直下にあるメッセージは除きます。この2つのフォルダーのサブフォルダーにあるメッセージは索引化します。同じメッセージが2つのメールボックスにある場合は、それぞれの閲覧者を持つ2つの文書になります。
+
+Outlookメールの制限事項
+-----------------------
+
+- 日付による絞り込みと増分クロールはありません。毎回すべてのメッセージを読み取って索引化し、変更や削除は次の実行で反映されます。
+- メールボックスまたはメッセージの失敗があるクロールはエラーで終了し、障害URLを記録して、古い文書を削除しません。失敗が続く間は、削除したメール、対象から外したメールボックス、取り消した閲覧者が、クロールが成功するまで検索できる状態で残ります。該当の指定を修正するか、削除してください。
+- 閲覧者は、最後に成功したクロール時点のものです。後で別の人に割り当てられたユーザープリンシパル名は、それまで古い文書に一致します。
+- メールボックスの一覧取得中にメッセージが移動または削除されると、別のメッセージが次の実行まで取得されない場合があります。
+- 索引化するのはメッセージ本文だけで、添付ファイルは対象外です。暗号化や権利保護されたメールは、読み取れる本文がない場合があります。
+- 予定表、連絡先、Microsoft 365グループのメールボックス、アーカイブメールボックスはクロールしません。
+- 指定しなければ ``keep_expires_docs`` は ``false`` になり、古いロールを持つ文書は次に成功したクロールで削除されます。
 
 使用例
 ======
