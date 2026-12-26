@@ -47,7 +47,7 @@ Docker는 Fess를 가장 빠르고 안정적으로 실행하는 방법을 제공
 
 .. code-block:: bash
 
-    curl -fsSL https://raw.githubusercontent.com/codelibs/docker-fess/main/install.sh | bash -s -- --sample
+    curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash -s -- --sample
 
 Docker Compose 2.24.4 이상이 필요합니다. 실행하기 전에 스크립트를 확인하는 방법과 옵션은 `Quick Install <https://github.com/codelibs/docker-fess#quick-install>`__\ 을 참조하세요. 단계별로 시작하려면 아래 절차를 따르세요.
 
