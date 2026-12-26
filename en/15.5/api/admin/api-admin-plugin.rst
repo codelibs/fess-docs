@@ -200,8 +200,8 @@ Delete Plugin
 Important Notes
 ===============
 
-- A Fess restart is required after installing or deleting plugins
-- Installing incompatible plugins may prevent Fess from starting
+- A |Fess| restart is required after installing or deleting plugins
+- Installing incompatible plugins may prevent |Fess| from starting
 - Delete plugins carefully. If there are dependencies, it may affect the system
 
 Reference

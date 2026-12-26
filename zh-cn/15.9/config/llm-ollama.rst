@@ -544,7 +544,7 @@ Docker配置
 远程Ollama服务器
 ----------------
 
-在与Fess不同的服务器上运行Ollama时:
+在与\ |Fess|\ 不同的服务器上运行Ollama时:
 
 ::
 

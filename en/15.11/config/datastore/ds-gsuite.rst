@@ -872,8 +872,8 @@ Large Number of Files
 Permissions and Access Control
 ==============================
 
-How Drive Permissions Become Fess Roles
----------------------------------------
+How Drive Permissions Become |Fess| Roles
+-----------------------------------------
 
 The ACL of a document is resolved in three steps, so that the number of extra API calls
 stays proportional to the number of shared drives rather than to the number of files:
@@ -909,7 +909,7 @@ an addition. When ``default_permissions`` is unset too, the document is skipped.
 Reflect Google Drive Sharing Permissions
 ----------------------------------------
 
-Reflect Google Drive sharing settings in Fess permissions:
+Reflect Google Drive sharing settings in |Fess| permissions:
 
 Parameters:
 

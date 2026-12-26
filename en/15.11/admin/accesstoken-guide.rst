@@ -59,8 +59,8 @@ Specifies the request parameter name when specifying permission as a search quer
 
    Please note the following:
 
-   * Use this feature only when Fess is embedded within another application or service that fully controls inbound requests.
-   * Do not configure a parameter name when Fess is exposed to untrusted networks.
+   * Use this feature only when |Fess| is embedded within another application or service that fully controls inbound requests.
+   * Do not configure a parameter name when |Fess| is exposed to untrusted networks.
    * Ensure that URL parameters cannot be manipulated by external users when using access tokens.
    * Permissions passed through the parameter are used not only to filter search results but also to check the "Chat Permissions" of the AI mode.
 

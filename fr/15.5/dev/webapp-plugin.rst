@@ -5,7 +5,7 @@ Plugin WebApp
 Vue d'ensemble
 ==============
 
-Les plugins WebApp permettent d'etendre l'interface web de Fess.
+Les plugins WebApp permettent d'etendre l'interface web de |Fess|.
 Vous pouvez ajouter de nouvelles pages, personnaliser l'interface d'administration, etc.
 
 Structure de base

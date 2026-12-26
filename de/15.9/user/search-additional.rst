@@ -20,7 +20,7 @@ Sie können ``ex_q`` mehrfach angeben. Wie im folgenden Beispiel gezeigt, wird b
 Beibehaltung bei der Paginierung
 --------------------------------
 
-Fess fügt Paginierungslinks (z. B. nächste/vorherige Seite) und Links zur Facettenfilterung automatisch den Wert von ``ex_q`` hinzu. Dadurch bleibt die Bedingung von ``ex_q`` auch dann erhalten, wenn der Bildschirm durch diese Aktionen aktualisiert wird.
+|Fess| fügt Paginierungslinks (z. B. nächste/vorherige Seite) und Links zur Facettenfilterung automatisch den Wert von ``ex_q`` hinzu. Dadurch bleibt die Bedingung von ``ex_q`` auch dann erhalten, wenn der Bildschirm durch diese Aktionen aktualisiert wird.
 
 Wird dagegen über das normale Suchfeld ein Suchbegriff eingegeben und erneut gesucht, wird ``ex_q`` nicht übernommen. Wenn die Bedingung auch über das Suchfeld erhalten bleiben soll, richten Sie in Ihrem eigenen Suchformular ein verstecktes ``ex_q``-Feld ein und senden Sie ``ex_q`` bei jeder Suche mit.
 

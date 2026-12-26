@@ -598,7 +598,7 @@ de búsqueda y al acceder a ``/chat`` se redirige a la página principal.
    - Activar DEBUG en ``org.codelibs.fess.llm.gemini`` en ``log4j2.xml`` muestra mensajes como ``[LLM:GEMINI] Gemini is not available. apiKey is blank``
    - Para ``bedrock``, debe estar disponible ``rag.llm.bedrock.api.key`` o bien credenciales de AWS; activar DEBUG en ``org.codelibs.fess.llm.bedrock`` muestra por qué no se pudieron resolver las credenciales
 
-6. ¿Puede el host de Fess alcanzar al proveedor LLM?
+6. ¿Puede el host de |Fess| alcanzar al proveedor LLM?
 
    - Para APIs cloud (Gemini / OpenAI / Bedrock), el contenedor debe tener acceso saliente a Internet
    - Si se requiere un proxy, configure ``http.proxy.host`` / ``http.proxy.port`` (y opcionalmente ``http.proxy.username`` / ``http.proxy.password``) en ``fess_config.properties``. En entornos Docker, agregue ``-Dfess.config.http.proxy.host=... -Dfess.config.http.proxy.port=...`` a ``FESS_JAVA_OPTS`` (desde |Fess| 15.9, los clientes LLM utilizan la configuración de proxy común de |Fess|)

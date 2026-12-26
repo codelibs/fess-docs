@@ -2,19 +2,19 @@
 Utilisation
 ======
 
-Cette page explique l'utilisation de base de Fess.
-Si vous n'avez pas encore installé Fess, veuillez consulter :doc:`setup` ou :doc:`quick-start`.
+Cette page explique l'utilisation de base de |Fess|.
+Si vous n'avez pas encore installé |Fess|, veuillez consulter :doc:`setup` ou :doc:`quick-start`.
 
 .. note::
 
-   Pour effectuer des recherches avec Fess, vous devez d'abord configurer et exécuter un crawl afin de construire l'index.
+   Pour effectuer des recherches avec |Fess|, vous devez d'abord configurer et exécuter un crawl afin de construire l'index.
    Immédiatement après l'installation, les résultats de recherche retourneront 0 résultats.
    Pour la configuration du crawl, consultez `Écran d'administration (pour les administrateurs)`_.
 
-À propos de l'interface utilisateur de Fess
-===================
+À propos de l'interface utilisateur de |Fess|
+=============================================
 
-Fess propose les interfaces utilisateur suivantes.
+|Fess| propose les interfaces utilisateur suivantes.
 
 -  Interface de recherche et d'affichage des résultats via navigateur (pour les utilisateurs généraux)
 -  Interface d'administration via navigateur (pour les administrateurs)
@@ -25,7 +25,7 @@ Fess propose les interfaces utilisateur suivantes.
 Accès à l'écran de recherche
 ------------------
 
-Interface permettant aux utilisateurs généraux de rechercher des documents indexés par Fess.
+Interface permettant aux utilisateurs généraux de rechercher des documents indexés par |Fess|.
 
 En accédant à http://localhost:8080/, le champ de saisie de recherche et le bouton de recherche s'affichent.
 
@@ -86,7 +86,7 @@ Les options suivantes sont disponibles sur l'écran de recherche :
 Accès à l'écran d'administration
 ------------------
 
-Interface permettant aux administrateurs de gérer Fess.
+Interface permettant aux administrateurs de gérer |Fess|.
 
 En accédant à http://localhost:8080/admin/, l'écran de connexion s'affiche.
 

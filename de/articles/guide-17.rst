@@ -1,27 +1,27 @@
-==========================
-Fess mit Plugins erweitern
-==========================
+============================
+|Fess| mit Plugins erweitern
+============================
 
 Einleitung
 ==========
 
 Wenn es kein ``fess-ds-*``-Plugin gibt, das zu Ihrem internen System passt, oder wenn Sie alle Dokumente vor der Indexierung bearbeiten möchten, schreiben Sie ein eigenes Plugin.
-Dieser Artikel richtet sich an Java-Entwickler. Er zeigt, wie Sie aus einer offiziellen Vorlage ein Plugin für Fess 15.10 erstellen, es installieren und seine Funktion prüfen.
+Dieser Artikel richtet sich an Java-Entwickler. Er zeigt, wie Sie aus einer offiziellen Vorlage ein Plugin für |Fess| 15.10 erstellen, es installieren und seine Funktion prüfen.
 
 Wenn Sie die Schritte dieses Artikels nachvollziehen, können Sie anschließend:
 
-- die Plugin-Typen verstehen und wie Fess sie voneinander unterscheidet
-- auf Basis von ``fess-ds-example`` ein Datenspeicher-Plugin bauen, in Fess einbinden und damit Dokumente indexieren
+- die Plugin-Typen verstehen und wie |Fess| sie voneinander unterscheidet
+- auf Basis von ``fess-ds-example`` ein Datenspeicher-Plugin bauen, in |Fess| einbinden und damit Dokumente indexieren
 - auf Basis von ``fess-ingest-example`` einen Ingester erstellen, der Dokumente vor der Indexierung bearbeitet
 
-Vorausgesetzt werden Java 21, Maven 3 und ein laufendes Fess 15.10 (:doc:`guide-02`).
+Vorausgesetzt werden Java 21, Maven 3 und ein laufendes |Fess| 15.10 (:doc:`guide-02`).
 Die Bedienung des Bildschirms für Datenspeicher-Konfigurationen wird in :doc:`datastore-basics` erklärt; wenn Sie ihn zuerst lesen, lassen sich die Schritte leichter nachvollziehen.
 
 Plugin-Typen
 ============
 
-Ein Plugin ist eine jar-Datei, die im Fess-Installationsverzeichnis unter ``app/WEB-INF/plugin/`` liegt.
-Fess bestimmt den Typ eines Plugins anhand des Anfangs (Präfix) des jar-Dateinamens (``PluginHelper.ArtifactType``).
+Ein Plugin ist eine jar-Datei, die im |Fess|-Installationsverzeichnis unter ``app/WEB-INF/plugin/`` liegt.
+|Fess| bestimmt den Typ eines Plugins anhand des Anfangs (Präfix) des jar-Dateinamens (``PluginHelper.ArtifactType``).
 In 15.10 gibt es folgende Typen.
 
 .. list-table::
@@ -114,9 +114,9 @@ Die wesentlichen Teile der ``pom.xml`` sind die folgenden.
         </dependency>
     </dependencies>
 
-Die Version von ``fess-parent`` richtet sich nach der Fess-Version, in die das Plugin installiert wird.
-In ``fess-parent`` 15.10.0 ist ``fess.version`` gleich ``15.10.0``, daher wird gegen die API von Fess 15.10.0 kompiliert.
-Fess selbst und die OpenSearch-Klassen stellt Fess zur Laufzeit bereit, deshalb sind sie ``provided``.
+Die Version von ``fess-parent`` richtet sich nach der |Fess|-Version, in die das Plugin installiert wird.
+In ``fess-parent`` 15.10.0 ist ``fess.version`` gleich ``15.10.0``, daher wird gegen die API von |Fess| 15.10.0 kompiliert.
+|Fess| selbst und die OpenSearch-Klassen stellt |Fess| zur Laufzeit bereit, deshalb sind sie ``provided``.
 Die tatsächliche ``pom.xml`` enthält noch weitere Abhängigkeiten und Build-Einstellungen; verwenden Sie sie zunächst unverändert.
 Das ``fess``-jar wird nicht aus Maven Central geladen, sondern aus dem von ``fess-parent`` deklarierten CodeLibs-Repository (``https://maven.codelibs.org/release/``).
 In Umgebungen mit Proxy oder Mirror muss dieses Repository erreichbar sein.
@@ -197,7 +197,7 @@ Wenn Sie Ihr eigenes Plugin erstellen, kopieren Sie nicht dieses Gerüst, sonder
 DI-Konfigurationsdatei
 ----------------------
 
-Eine Klasse allein wird von Fess nicht geladen.
+Eine Klasse allein wird von |Fess| nicht geladen.
 Registrieren Sie sie in ``src/main/resources/fess_ds++.xml`` als Komponente.
 
 .. code-block:: xml
@@ -211,7 +211,7 @@ Registrieren Sie sie in ``src/main/resources/fess_ds++.xml`` als Komponente.
         </component>
     </components>
 
-Der DI-Container (Lasta Di) übernimmt jede ``fess_ds++.xml`` im Klassenpfad in die ``fess_ds.xml`` von Fess.
+Der DI-Container (Lasta Di) übernimmt jede ``fess_ds++.xml`` im Klassenpfad in die ``fess_ds.xml`` von |Fess|.
 Durch ``<postConstruct name="register">`` wird nach der Erzeugung ``AbstractDataStore.register()`` aufgerufen und der Datenspeicher unter dem Namen aus ``getName()`` registriert.
 Wenn Sie Klassennamen oder Paket ändern, passen Sie auch das Attribut ``class`` an.
 
@@ -223,7 +223,7 @@ Bauen
     $ mvn clean package
 
 In ``target/`` entstehen drei jars.
-In Fess installiert wird ``fess-ds-example-15.10.0-SNAPSHOT.jar``, also das jar ohne ``-sources`` oder ``-javadoc``.
+In |Fess| installiert wird ``fess-ds-example-15.10.0-SNAPSHOT.jar``, also das jar ohne ``-sources`` oder ``-javadoc``.
 Mit ``unzip -l`` können Sie prüfen, dass es ``fess_ds++.xml`` und ``ExampleDataStore.class`` enthält.
 
 Installieren
@@ -234,7 +234,7 @@ Am einfachsten installieren Sie das Plugin über die Administrationsoberfläche.
 1. Klicken Sie unter [System] > [Plugin] auf [Installieren]
 2. Lassen Sie die Auswahlliste auf dem Reiter [Remote] auf dem ersten Eintrag ``-``. Ist ein anderes Plugin ausgewählt, wird stattdessen dieses installiert
 3. Wählen Sie auf dem Reiter [Lokal] unter „Jar-Datei“ das gebaute jar aus und klicken Sie auf [Installieren]
-4. Starten Sie Fess neu
+4. Starten Sie |Fess| neu
 
 Das hochgeladene jar wird in ``app/WEB-INF/plugin/`` als ``<Name>-<Version>.jar`` gespeichert.
 Name und Version werden aus dem Dateinamen gelesen; laden Sie das jar daher mit dem von Maven vergebenen Dateinamen hoch.
@@ -253,7 +253,7 @@ Den Handler-Namen prüfen
 
 Öffnen Sie nach dem Neustart [Crawler] > [Datenspeicher] > [Neu erstellen] und prüfen Sie, ob ``ExampleDataStore`` in der Auswahlliste „Handler-Name“ erscheint.
 Die Kandidaten werden aus den jars in ``app/WEB-INF/plugin/`` gebildet, deren Dateiname mit ``fess-ds`` beginnt.
-Fess liest die ``fess_ds++.xml`` im jar und verwendet den einfachen Namen der Klasse aus dem Attribut ``class`` als Kandidaten (60 Sekunden lang zwischengespeichert).
+|Fess| liest die ``fess_ds++.xml`` im jar und verwendet den einfachen Namen der Klasse aus dem Attribut ``class`` als Kandidaten (60 Sekunden lang zwischengespeichert).
 Erscheint er nicht, prüfen Sie den jar-Dateinamen, die ``fess_ds++.xml`` im jar und ob Sie neu gestartet haben.
 
 Die Datenspeicher-Konfiguration anlegen
@@ -377,20 +377,20 @@ Beachten Sie bei der Implementierung folgende Punkte.
 
 - Geben Sie ``target`` nach der Änderung immer zurück. Der Rückgabewert wird unverändert an den nächsten Ingester und an den Indexer weitergegeben, ohne Prüfung auf ``null``. Die Rückgabe von ``null`` schließt das Dokument nicht aus, sondern bringt die Indexierung durcheinander
 - Mehrere Ingester laufen in aufsteigender Reihenfolge von ``priority`` (Standardwert 99). Jeder Ingester erhält das vom vorherigen geänderte ``target``
-- Wirft ``process`` eine Ausnahme, protokolliert Fess eine WARN-Meldung und fährt mit dem nächsten Ingester fort. Die Indexierung des Dokuments wird nicht abgebrochen. Änderungen, die vor der Ausnahme an ``target`` vorgenommen wurden, bleiben erhalten
+- Wirft ``process`` eine Ausnahme, protokolliert |Fess| eine WARN-Meldung und fährt mit dem nächsten Ingester fort. Die Indexierung des Dokuments wird nicht abgebrochen. Änderungen, die vor der Ausnahme an ``target`` vorgenommen wurden, bleiben erhalten
 
 Zur Prüfung führen Sie den Job der in „Funktion prüfen“ oben angelegten Datenspeicher-Konfiguration noch einmal aus.
 Ingester laufen im Crawler-Prozess; enthält ``fess-crawler.log`` für jedes Dokument eine Zeile ``DATASTORE CRAWL:``, wird der Ingester aufgerufen.
 ``ExampleIngester`` aus dem Repository protokolliert auch Dokumente aus Web- und Datei-Crawls einzeln als ``WEB/FILE CRAWL:``.
-Da er auf alle Crawls wirkt, löschen Sie ihn nach der Prüfung unter [System] > [Plugin] und starten Fess neu.
+Da er auf alle Crawls wirkt, löschen Sie ihn nach der Prüfung unter [System] > [Plugin] und starten |Fess| neu.
 
-Fess aktualisieren
-==================
+|Fess| aktualisieren
+====================
 
-Bauen Sie ein Plugin mit dem ``fess-parent`` derselben Minor-Version wie das Fess, in das es installiert wird (für Fess 15.10 also 15.10.x).
-Auch veröffentlichte Plugins erscheinen für jede Fess-Minor-Version in einer passenden Version.
+Bauen Sie ein Plugin mit dem ``fess-parent`` derselben Minor-Version wie das |Fess|, in das es installiert wird (für |Fess| 15.10 also 15.10.x).
+Auch veröffentlichte Plugins erscheinen für jede |Fess|-Minor-Version in einer passenden Version.
 
-Wenn Sie Fess auf die nächste Minor-Version aktualisieren, passen Sie die ``fess-parent``-Version in der ``pom.xml`` an und bauen neu.
+Wenn Sie |Fess| auf die nächste Minor-Version aktualisieren, passen Sie die ``fess-parent``-Version in der ``pom.xml`` an und bauen neu.
 Es ist bestätigt, dass sich für 15.9.0 gebaute jar-Dateien unter 15.10 installieren, starten und zum Crawlen verwenden lassen; die Kompatibilität ist jedoch nicht garantiert, und ``bin/fess-setup check`` meldet FAIL. Plugins, die Klassen von ``fess-crawler`` verwenden, müssen neu gebaut werden.
 Löschen Sie in der Liste unter [System] > [Plugin] das alte jar, installieren Sie das neue und starten Sie neu.
 ``bin/fess-setup upgrade plugins`` holt neue Versionen aus dem Plugin-Repository; eigene Plugins, die dort nicht liegen, lassen sich damit nicht aktualisieren.

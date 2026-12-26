@@ -231,7 +231,7 @@ Execute Multiple Jobs Sequentially
 Using Java Classes
 ==================
 
-Within Groovy scripts, you can use Java standard libraries and Fess classes.
+Within Groovy scripts, you can use Java standard libraries and |Fess| classes.
 
 Date and Time
 -------------
@@ -268,10 +268,10 @@ HTTP Communication
    Access to external resources affects performance,
    so keep it to a minimum.
 
-Accessing Fess Components
-=========================
+Accessing |Fess| Components
+===========================
 
-You can access Fess components using ``container``.
+You can access |Fess| components using ``container``.
 
 System Helper
 -------------

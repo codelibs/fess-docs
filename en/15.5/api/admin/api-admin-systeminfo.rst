@@ -90,7 +90,7 @@ Response Fields
    * - Field
      - Description
    * - ``fessVersion``
-     - Fess version
+     - |Fess| version
    * - ``opensearchVersion``
      - OpenSearch version
    * - ``javaVersion``

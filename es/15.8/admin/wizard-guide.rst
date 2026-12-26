@@ -27,7 +27,7 @@ Parámetros de configuración
 Nombre
 ::::::
 
-Especifique el nombre de la configuración (ejemplo: Sitio de Fess).
+Especifique el nombre de la configuración (ejemplo: Sitio de |Fess|).
 
 Ruta de rastreo
 :::::::::::::::

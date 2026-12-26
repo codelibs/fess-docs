@@ -6,11 +6,11 @@ Introduction
 ============
 
 Cette page s'adresse aux lecteurs dont les données doivent rester en interne, ou qui doivent faire fonctionner un serveur de recherche sur un réseau sans accès à Internet.
-Elle montre ce qui s'exécute sur vos propres serveurs, ce qui nécessite un accès au réseau et comment le préparer à l'avance avec Fess, un serveur de recherche d'entreprise open source sous licence Apache License 2.0.
+Elle montre ce qui s'exécute sur vos propres serveurs, ce qui nécessite un accès au réseau et comment le préparer à l'avance avec |Fess|, un serveur de recherche d'entreprise open source sous licence Apache License 2.0.
 
-Le contenu correspond à Fess 15.10 et Docker.
+Le contenu correspond à |Fess| 15.10 et Docker.
 Nous avons exécuté les étapes avec les conteneurs placés sur un réseau Docker marqué ``internal``, qui n'a aucune route vers l'extérieur.
-Sur ce réseau, Fess et OpenSearch ont démarré avec des volumes vides, Fess a exploré des fichiers d'un répertoire monté, la recherche a fonctionné et le mode de recherche IA a répondu à une question avec un Ollama local.
+Sur ce réseau, |Fess| et OpenSearch ont démarré avec des volumes vides, |Fess| a exploré des fichiers d'un répertoire monté, la recherche a fonctionné et le mode de recherche IA a répondu à une question avec un Ollama local.
 
 Cette page décrit le comportement du logiciel. Il ne s'agit pas d'une évaluation de sécurité et elle n'offre aucune garantie de conformité aux lois ou aux normes.
 
@@ -23,7 +23,7 @@ Ce qui s'exécute sur vos serveurs
 
    * - Composant
      - Rôle
-   * - Fess
+   * - |Fess|
      - La page de recherche, la console d'administration, l'API et le robot d'exploration
    * - OpenSearch
      - Stocke l'index, les paramètres, les utilisateurs et les journaux
@@ -54,7 +54,7 @@ Ce qui nécessite un accès au réseau
      - Elles ne peuvent pas être téléchargées
      - Enregistrez-les avec ``docker save`` et chargez-les avec ``docker load``
    * - Plugins indiqués dans ``FESS_PLUGINS``
-     - Le téléchargement est tenté à chaque démarrage du conteneur. Il échoue avec une ligne ``ERROR`` dans le journal, et Fess démarre **sans** le plugin
+     - Le téléchargement est tenté à chaque démarrage du conteneur. Il échoue avec une ligne ``ERROR`` dans le journal, et |Fess| démarre **sans** le plugin
      - Construisez une image contenant les plugins et ne définissez pas ``FESS_PLUGINS``
    * - Modèles pour Ollama
      - ``ollama pull`` échoue
@@ -75,7 +75,7 @@ Ce qui nécessite un accès au réseau
      - Ils pointent vers ``fess.codelibs.org``
      - Conservez une copie de la documentation dont vous avez besoin
 
-Les plugins pour les scripts Groovy, le stockage S3 et GCS et l'authentification unique sont déjà dans l'image Fess.
+Les plugins pour les scripts Groovy, le stockage S3 et GCS et l'authentification unique sont déjà dans l'image |Fess|.
 Les autres plugins, y compris les plugins de magasin de données et les plugins LLM, n'y sont pas.
 
 Lors de notre test, le HTML, le JavaScript et le CSS de la page de recherche, de la page de discussion et de la page de connexion n'ont chargé aucun fichier depuis d'autres serveurs.
@@ -188,16 +188,16 @@ Ports et authentification
 
 Vérifiez ces points avant que d'autres personnes puissent atteindre le serveur.
 
-- **Le port 8080** (Fess) est publié sur toutes les interfaces de l'hôte. La configuration Compose sert en HTTP non chiffré
+- **Le port 8080** (|Fess|) est publié sur toutes les interfaces de l'hôte. La configuration Compose sert en HTTP non chiffré
 - **Le port 9200** (OpenSearch) est publié sur toutes les interfaces par les fichiers Compose du tag ``v15.10.0``, et le plugin de sécurité d'OpenSearch y est désactivé. Toute personne qui peut atteindre le port peut lire, modifier et supprimer les données sans se connecter. Les fichiers de la branche ``main`` de docker-fess le lient à ``127.0.0.1``
 - **La recherche ne demande pas de connexion** par défaut. Une nouvelle configuration d'exploration contient ``{role}guest`` dans **Autorisations** ; toute personne qui peut atteindre le port 8080 peut donc trouver ce qu'elle explore. Activez **Connexion requise** dans **Système** → **Général**, ou modifiez les autorisations. Lorsque **Connexion requise** est activé, les utilisateurs connectés ordinaires n'ont pas le rôle ``guest`` ; attribuez donc aux documents des rôles que ces utilisateurs possèdent (:doc:`guide-05`)
-- **L'administrateur** est au départ ``admin`` avec le mot de passe ``admin``. À la première connexion, Fess vous demande d'en définir un nouveau
+- **L'administrateur** est au départ ``admin`` avec le mot de passe ``admin``. À la première connexion, |Fess| vous demande d'en définir un nouveau
 - **La clé de chiffrement** qui chiffre les mots de passe enregistrés a une valeur par défaut publique. Définissez la vôtre avant d'enregistrer des identifiants (`Configuration de la sécurité <https://fess.codelibs.org/fr/stable/install/security.html>`__). Avec Docker, ajoutez ``FESS_CONFIG_APP_CIPHER_KEY`` (16, 24 ou 32 caractères) sous ``environment`` de ``fess01``, et conservez ensuite la même valeur : les mots de passe enregistrés ne peuvent pas être déchiffrés avec une autre clé
 - **Ollama** n'a pas d'authentification dans cette configuration. La surcharge ci-dessus ne publie aucun port pour lui. Le fichier ``compose-ollama.yaml`` de docker-fess publie le port 11434 sur toutes les interfaces
 
 .. warning::
 
-   Les paramètres enregistrés dans **Système** → **Général**, y compris **Connexion requise**, sont perdus lorsque le conteneur Fess est recréé, par exemple après la modification d'un fichier Compose.
+   Les paramètres enregistrés dans **Système** → **Général**, y compris **Connexion requise**, sont perdus lorsque le conteneur |Fess| est recréé, par exemple après la modification d'un fichier Compose.
    Téléchargez au préalable ``system.properties`` depuis **Informations système** → **Sauvegarde**, téléversez-le ensuite, puis cliquez sur **Mettre à jour** dans **Système** → **Général** pour l'enregistrer (:doc:`guide-15`).
    Pour ne conserver que **Connexion requise**, vous pouvez à la place ajouter ``FESS_SYSTEM_LOGIN_REQUIRED=true`` sous ``environment`` de ``fess01``.
    Les données stockées dans OpenSearch, comme les configurations d'exploration et le mot de passe administrateur, sont conservées dans son volume.
@@ -205,7 +205,7 @@ Vérifiez ces points avant que d'autres personnes puissent atteindre le serveur.
 Pour aller plus loin
 ====================
 
-- Ce que Fess peut explorer : :doc:`connectors`
+- Ce que |Fess| peut explorer : :doc:`connectors`
 - Mettre en place la recherche plein texte sur des serveurs de fichiers : :doc:`file-server-search`
 - Mode de recherche IA : :doc:`guide-19`
-- Exploitation de Fess : :doc:`guide-10`
+- Exploitation de |Fess| : :doc:`guide-10`

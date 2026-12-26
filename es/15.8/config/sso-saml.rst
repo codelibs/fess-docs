@@ -543,8 +543,8 @@ Solución de problemas
 Problemas comunes y soluciones
 ------------------------------
 
-No se puede regresar a Fess después de la autenticación
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+No se puede regresar a |Fess| después de la autenticación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Verifique que la URL ACS esté configurada correctamente en el lado del IdP
 - Asegúrese de que el valor de ``saml.sp.base.url`` coincida con la configuración del IdP

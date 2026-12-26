@@ -18,8 +18,8 @@ Versiones Compatibles
 
 Estos procedimientos de actualización son compatibles con actualizaciones entre las siguientes versiones:
 
-- Fess 14.x → Fess 15.7
-- Fess 15.x → Fess 15.7
+- |Fess| 14.x → |Fess| 15.7
+- |Fess| 15.x → |Fess| 15.7
 
 .. note::
 
@@ -163,7 +163,7 @@ Detenga los contenedores y luego haga un respaldo de los volúmenes::
 Paso 2: Detención de la Versión Actual
 ========================================
 
-Detenga Fess y OpenSearch.
+Detenga |Fess| y OpenSearch.
 
 Versión TAR.GZ/ZIP::
 
@@ -255,7 +255,7 @@ Si también actualiza OpenSearch, siga estos procedimientos.
    .. note::
 
       La versión de estos plugins debe coincidir con la versión de OpenSearch que se utiliza.
-      Fess 15.7 es compatible con OpenSearch 3.7.0. Si las versiones no coinciden,
+      |Fess| 15.7 es compatible con OpenSearch 3.7.0. Si las versiones no coinciden,
       la instalación de los plugins fallará.
 
 3. Inicie OpenSearch::
@@ -359,7 +359,7 @@ O restaure el directorio desde el respaldo::
 
    Los datos de configuración descargados desde la pantalla de administración (archivos ``*.bulk``) pueden
    reimportarse desde la función de carga en la página "Información del sistema" → "Copia de seguridad"
-   después de iniciar Fess.
+   después de iniciar |Fess|.
 
 Paso 4: Inicio y Verificación del Servicio
 -------------------------------------------
@@ -377,7 +377,7 @@ Preguntas Frecuentes
 P: ¿Se puede actualizar sin tiempo de inactividad?
 ---------------------------------------------------
 
-R: La actualización de Fess requiere la detención del servicio. Para minimizar el tiempo de inactividad, considere:
+R: La actualización de |Fess| requiere la detención del servicio. Para minimizar el tiempo de inactividad, considere:
 
 - Verificar los procedimientos con anticipación en un entorno de prueba
 - Hacer el respaldo con anticipación
@@ -386,9 +386,9 @@ R: La actualización de Fess requiere la detención del servicio. Para minimizar
 P: ¿Es necesario actualizar también OpenSearch?
 ------------------------------------------------
 
-R: Cada versión de Fess requiere una versión específica de OpenSearch.
-Fess 15.7 es compatible con OpenSearch 3.7.0.
-Los plugins de OpenSearch para Fess, como ``opensearch-analysis-fess``, deben coincidir exactamente con
+R: Cada versión de |Fess| requiere una versión específica de OpenSearch.
+|Fess| 15.7 es compatible con OpenSearch 3.7.0.
+Los plugins de OpenSearch para |Fess|, como ``opensearch-analysis-fess``, deben coincidir exactamente con
 la versión de OpenSearch; por lo tanto, si actualiza OpenSearch, actualice también los plugins a la
 versión correspondiente (3.7.0).
 

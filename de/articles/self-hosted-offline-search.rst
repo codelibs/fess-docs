@@ -6,11 +6,11 @@ Einleitung
 ==========
 
 Diese Seite richtet sich an Leserinnen und Leser, deren Daten im eigenen Haus bleiben müssen oder die einen Suchserver in einem Netzwerk ohne Internetzugang betreiben müssen.
-Sie zeigt mit Fess, einem Open-Source-Enterprise-Suchserver unter der Apache License 2.0, was auf Ihren eigenen Servern läuft, wofür Netzwerkzugriff nötig ist und wie Sie dies vorab vorbereiten.
+Sie zeigt mit |Fess|, einem Open-Source-Enterprise-Suchserver unter der Apache License 2.0, was auf Ihren eigenen Servern läuft, wofür Netzwerkzugriff nötig ist und wie Sie dies vorab vorbereiten.
 
-Die Angaben beziehen sich auf Fess 15.10 und Docker.
+Die Angaben beziehen sich auf |Fess| 15.10 und Docker.
 Wir haben die Schritte mit den Containern in einem als ``internal`` gekennzeichneten Docker-Netzwerk durchgeführt, das keine Route nach außen hat.
-In diesem Netzwerk starteten Fess und OpenSearch mit leeren Volumes, Fess crawlte Dateien aus einem eingehängten Verzeichnis, die Suche funktionierte, und der KI-Suchmodus beantwortete eine Frage mit einem lokalen Ollama.
+In diesem Netzwerk starteten |Fess| und OpenSearch mit leeren Volumes, |Fess| crawlte Dateien aus einem eingehängten Verzeichnis, die Suche funktionierte, und der KI-Suchmodus beantwortete eine Frage mit einem lokalen Ollama.
 
 Diese Seite beschreibt, wie sich die Software verhält. Sie ist keine Sicherheitsbewertung und gibt keine Garantie für die Einhaltung von Gesetzen oder Normen.
 
@@ -23,7 +23,7 @@ Was auf Ihren Servern läuft
 
    * - Komponente
      - Aufgabe
-   * - Fess
+   * - |Fess|
      - Die Suchseite, die Administrationsoberfläche, die API und der Crawler
    * - OpenSearch
      - Speichert den Index, die Einstellungen, die Benutzer und die Logs
@@ -54,7 +54,7 @@ Wofür Netzwerkzugriff nötig ist
      - Sie können nicht heruntergeladen werden
      - Mit ``docker save`` sichern und mit ``docker load`` laden
    * - In ``FESS_PLUGINS`` aufgeführte Plugins
-     - Der Download wird bei jedem Start des Containers versucht. Er schlägt mit einer ``ERROR``-Zeile im Log fehl, und Fess startet **ohne** das Plugin
+     - Der Download wird bei jedem Start des Containers versucht. Er schlägt mit einer ``ERROR``-Zeile im Log fehl, und |Fess| startet **ohne** das Plugin
      - Ein Image bauen, das die Plugins enthält, und ``FESS_PLUGINS`` nicht setzen
    * - Modelle für Ollama
      - ``ollama pull`` schlägt fehl
@@ -75,7 +75,7 @@ Wofür Netzwerkzugriff nötig ist
      - Sie verweisen auf ``fess.codelibs.org``
      - Eine Kopie der benötigten Dokumentation aufbewahren
 
-Die Plugins für Groovy-Skripte, für S3- und GCS-Speicher sowie für Single Sign-On sind bereits im Fess-Image enthalten.
+Die Plugins für Groovy-Skripte, für S3- und GCS-Speicher sowie für Single Sign-On sind bereits im |Fess|-Image enthalten.
 Andere Plugins, darunter die Datenspeicher-Plugins und die LLM-Plugins, sind es nicht.
 
 In unserem Test luden das HTML, JavaScript und CSS der Suchseite, der Chat-Seite und der Anmeldeseite keine Dateien von anderen Servern.
@@ -188,16 +188,16 @@ Ports und Authentifizierung
 
 Prüfen Sie diese Punkte, bevor andere Personen den Server erreichen können.
 
-- **Port 8080** (Fess) wird auf allen Schnittstellen des Hosts veröffentlicht. Der Compose-Aufbau liefert unverschlüsseltes HTTP aus
+- **Port 8080** (|Fess|) wird auf allen Schnittstellen des Hosts veröffentlicht. Der Compose-Aufbau liefert unverschlüsseltes HTTP aus
 - **Port 9200** (OpenSearch) wird durch die Compose-Dateien des Tags ``v15.10.0`` auf allen Schnittstellen veröffentlicht, und das Security-Plugin von OpenSearch ist dort deaktiviert. Jeder, der den Port erreicht, kann die Daten ohne Anmeldung lesen, ändern und löschen. Die Dateien im Branch ``main`` von docker-fess binden ihn an ``127.0.0.1``
 - **Die Suche erfordert** standardmäßig **keine Anmeldung**. Eine neue Crawl-Konfiguration hat ``{role}guest`` in **Berechtigungen**, sodass jeder, der Port 8080 erreicht, finden kann, was sie crawlt. Aktivieren Sie unter **System** → **Allgemein** die Option **Anmeldung erforderlich** oder ändern Sie die Berechtigungen. Ist **Anmeldung erforderlich** aktiviert, haben gewöhnliche angemeldete Benutzer die Rolle ``guest`` nicht. Geben Sie den Dokumenten daher Rollen, die diese Benutzer besitzen (:doc:`guide-05`)
-- **Der Administrator** beginnt als ``admin`` mit dem Passwort ``admin``. Bei der ersten Anmeldung verlangt Fess, ein neues zu setzen
+- **Der Administrator** beginnt als ``admin`` mit dem Passwort ``admin``. Bei der ersten Anmeldung verlangt |Fess|, ein neues zu setzen
 - **Der Chiffrierschlüssel**, der gespeicherte Passwörter verschlüsselt, hat einen öffentlich bekannten Standardwert. Setzen Sie Ihren eigenen, bevor Sie Zugangsdaten registrieren (`Sicherheit <https://fess.codelibs.org/de/stable/install/security.html>`__). Fügen Sie bei Docker unter ``environment`` von ``fess01`` den Eintrag ``FESS_CONFIG_APP_CIPHER_KEY`` (16, 24 oder 32 Zeichen) hinzu und behalten Sie von da an denselben Wert: Gespeicherte Passwörter lassen sich mit einem anderen Schlüssel nicht entschlüsseln
 - **Ollama** hat in diesem Aufbau keine Authentifizierung. Das oben gezeigte Overlay veröffentlicht dafür keinen Port. Die ``compose-ollama.yaml`` von docker-fess veröffentlicht Port 11434 auf allen Schnittstellen
 
 .. warning::
 
-   Unter **System** → **Allgemein** gespeicherte Einstellungen, einschließlich **Anmeldung erforderlich**, gehen verloren, wenn der Fess-Container neu erstellt wird, zum Beispiel nachdem Sie eine Compose-Datei geändert haben.
+   Unter **System** → **Allgemein** gespeicherte Einstellungen, einschließlich **Anmeldung erforderlich**, gehen verloren, wenn der |Fess|-Container neu erstellt wird, zum Beispiel nachdem Sie eine Compose-Datei geändert haben.
    Laden Sie vorher ``system.properties`` unter **Systeminformationen** → **Sicherung** herunter, laden Sie die Datei danach wieder hoch und klicken Sie dann unter **System** → **Allgemein** auf **Aktualisieren**, um sie zu speichern (:doc:`guide-15`).
    Um nur **Anmeldung erforderlich** beizubehalten, können Sie stattdessen unter ``environment`` von ``fess01`` den Eintrag ``FESS_SYSTEM_LOGIN_REQUIRED=true`` hinzufügen.
    In OpenSearch gespeicherte Daten, etwa Crawl-Konfigurationen und das Administratorpasswort, bleiben in dessen Volume erhalten.
@@ -205,7 +205,7 @@ Prüfen Sie diese Punkte, bevor andere Personen den Server erreichen können.
 Weiterführende Informationen
 ============================
 
-- Was Fess crawlen kann: :doc:`connectors`
+- Was |Fess| crawlen kann: :doc:`connectors`
 - Einführung einer Volltextsuche für Dateiserver: :doc:`file-server-search`
 - KI-Suchmodus: :doc:`guide-19`
-- Fess betreiben: :doc:`guide-10`
+- |Fess| betreiben: :doc:`guide-10`

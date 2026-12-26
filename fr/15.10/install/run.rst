@@ -48,8 +48,8 @@ Pour un démarrage en arrière-plan ::
 
        $ sudo chown -R <user> /path/to/opensearch-3.10.1
 
-Démarrage de Fess
-~~~~~~~~~~~~~~~~~
+Démarrage de |Fess|
+~~~~~~~~~~~~~~~~~~~
 
 ::
 
@@ -85,10 +85,10 @@ Ou depuis l'invite de commandes ::
     C:\> cd C:\opensearch-3.10.1
     C:\opensearch-3.10.1> bin\opensearch.bat
 
-Démarrage de Fess
-~~~~~~~~~~~~~~~~~
+Démarrage de |Fess|
+~~~~~~~~~~~~~~~~~~~
 
-1. Ouvrez le répertoire d'installation de Fess
+1. Ouvrez le répertoire d'installation de |Fess|
 2. Double-cliquez sur ``fess.bat`` dans le dossier ``bin``
 
 Ou depuis l'invite de commandes ::
@@ -105,7 +105,7 @@ Démarrage d'OpenSearch ::
 
     $ sudo service opensearch start
 
-Démarrage de Fess ::
+Démarrage de |Fess| ::
 
     $ sudo service fess start
 
@@ -120,7 +120,7 @@ Démarrage d'OpenSearch ::
 
     $ sudo systemctl start opensearch.service
 
-Démarrage de Fess ::
+Démarrage de |Fess| ::
 
     $ sudo systemctl start fess.service
 
@@ -164,7 +164,7 @@ Accédez à l'URL suivante via un navigateur ou la commande curl ::
 
     http://localhost:8080/
 
-Si le démarrage est normal, l'écran de recherche de Fess s'affiche.
+Si le démarrage est normal, l'écran de recherche de |Fess| s'affiche.
 
 Vérification en ligne de commande ::
 
@@ -213,7 +213,7 @@ Accédez aux URL suivantes pour vérifier l'interface Web.
 
 **URL** : http://localhost:8080/
 
-L'écran de recherche de Fess s'affiche. Dans l'état initial, aucun résultat de recherche ne s'affiche car aucune configuration d'exploration n'a été effectuée.
+L'écran de recherche de |Fess| s'affiche. Dans l'état initial, aucun résultat de recherche ne s'affiche car aucune configuration d'exploration n'a été effectuée.
 
 L'écran de recherche est ``bootstrap``, le thème fourni avec |Fess|. Pour modifier son apparence,
 installez un autre thème depuis « Système » → « Thème » dans l'écran d'administration ou avec
@@ -395,8 +395,8 @@ Méthodes d'arrêt
 Version ZIP
 ------------------
 
-Arrêt de Fess
-~~~~~~~~~~~~~
+Arrêt de |Fess|
+~~~~~~~~~~~~~~~
 
 Tuez le processus ::
 
@@ -415,7 +415,7 @@ Sous Windows, appuyez sur ``Ctrl+C`` dans les consoles qui exécutent ``fess.bat
 Version RPM/DEB (chkconfig)
 ---------------------------
 
-Arrêt de Fess ::
+Arrêt de |Fess| ::
 
     $ sudo service fess stop
 
@@ -426,7 +426,7 @@ Arrêt d'OpenSearch ::
 Version RPM/DEB (systemd)
 -------------------------
 
-Arrêt de Fess ::
+Arrêt de |Fess| ::
 
     $ sudo systemctl stop fess.service
 

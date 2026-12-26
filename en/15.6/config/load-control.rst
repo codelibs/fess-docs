@@ -17,7 +17,7 @@ Overview
 
 **Adaptive Load Control** (``adaptive.load.control``):
 
-- Monitors the Fess server's own system CPU usage
+- Monitors the |Fess| server's own system CPU usage
 - Automatically throttles background tasks such as crawling, indexing, suggest updates, and thumbnail generation
 - When CPU usage is at or above the threshold, processing threads are paused and resume when it drops below the threshold
 - Enabled by default (threshold=50)
@@ -179,7 +179,7 @@ Adaptive Load Control
 =====================
 
 Adaptive load control automatically adjusts the processing speed of background tasks
-based on the Fess server's own system CPU usage.
+based on the |Fess| server's own system CPU usage.
 
 Configuration
 -------------
@@ -196,7 +196,7 @@ Configuration
 Behavior
 --------
 
-- Monitors the system CPU usage of the server where Fess is running
+- Monitors the system CPU usage of the server where |Fess| is running
 - When CPU usage is at or above the threshold, target processing threads wait until CPU usage drops below the threshold
 - When CPU usage drops below the threshold, processing automatically resumes
 
@@ -222,7 +222,7 @@ Behavior
      - Adaptive Load Control
    * - Monitoring Target
      - OpenSearch CPU usage
-     - Fess server system CPU usage
+     - |Fess| server system CPU usage
    * - Control Target
      - HTTP requests (Web / API)
      - Background tasks
@@ -275,7 +275,7 @@ Crawling Is Slow
 **Solutions**:
 
 1. Increase the ``adaptive.load.control`` value (e.g., 70)
-2. Scale up the Fess server's CPU resources
+2. Scale up the |Fess| server's CPU resources
 3. Set to 0 to disable adaptive load control (not recommended)
 
 Reference Information

@@ -1,22 +1,22 @@
 .. meta::
    :robots: noindex, follow
 
-==========================================================
-Building an OpenSearch-based Search Server with Fess - API
-==========================================================
+============================================================
+Building an OpenSearch-based Search Server with |Fess| - API
+============================================================
 
 .. warning::
 
-   **This article is outdated.** It was written for Fess 15.3. Its sample code calls ``/api/v1/documents``. Since Fess 15.7, the search API is ``/api/v2/search``, and ``/api/v1`` is provided only by the ``fess-webapp-v1-api`` plugin. For current instructions, see :doc:`guide-11` and the :doc:`search API reference <../15.10/api/api-search>`.
+   **This article is outdated.** It was written for |Fess| 15.3. Its sample code calls ``/api/v1/documents``. Since |Fess| 15.7, the search API is ``/api/v2/search``, and ``/api/v1`` is provided only by the ``fess-webapp-v1-api`` plugin. For current instructions, see :doc:`guide-11` and the :doc:`search API reference <../15.10/api/api-search>`.
 
 Introduction
 ========
 
-This article will introduce how to use the API provided by Fess to perform searches and display results on the client side (browser side).
-By using the API, it becomes possible to use Fess as a search server in existing web systems and integrate it with HTML-only changes.
+This article will introduce how to use the API provided by |Fess| to perform searches and display results on the client side (browser side).
+By using the API, it becomes possible to use |Fess| as a search server in existing web systems and integrate it with HTML-only changes.
 
-This article uses Fess 15.3.0 for the explanation.
-For information on how to build Fess, please refer to the\ :doc:`Introduction <article-1>`\.
+This article uses |Fess| 15.3.0 for the explanation.
+For information on how to build |Fess|, please refer to the\ :doc:`Introduction <article-1>`\.
 
 Target Audience
 ========
@@ -33,32 +33,32 @@ The content of this article has been tested in the following environment.
 JSON API
 ========
 
-In addition to the usual HTML search representation, Fess can respond with search results in JSON format as an API.
-By using the API, you can easily implement a system where a Fess server is built and existing systems only query for search results.
-Since search results can be handled in a language-independent format, it should be easy to integrate Fess with systems other than Java.
+In addition to the usual HTML search representation, |Fess| can respond with search results in JSON format as an API.
+By using the API, you can easily implement a system where a |Fess| server is built and existing systems only query for search results.
+Since search results can be handled in a language-independent format, it should be easy to integrate |Fess| with systems other than Java.
 
-For information about the responses provided by Fess's API, please refer to `JSON Response <https://fess.codelibs.org/15.3/api/api-search.html>`__.
+For information about the responses provided by |Fess|'s API, please refer to `JSON Response <https://fess.codelibs.org/15.3/api/api-search.html>`__.
 
-Fess uses OpenSearch as its internal search engine.
-OpenSearch also provides a JSON API, but Fess's API is different.
-The advantage of using Fess's API instead of OpenSearch's API is that you can use various Fess-specific features such as search log management and access permission control.
-If you want to develop a document crawling mechanism from scratch on your own, using OpenSearch would be better, but if you simply want to add search functionality, using Fess can reduce a lot of development costs.
+|Fess| uses OpenSearch as its internal search engine.
+OpenSearch also provides a JSON API, but |Fess|'s API is different.
+The advantage of using |Fess|'s API instead of OpenSearch's API is that you can use various |Fess|-specific features such as search log management and access permission control.
+If you want to develop a document crawling mechanism from scratch on your own, using OpenSearch would be better, but if you simply want to add search functionality, using |Fess| can reduce a lot of development costs.
 
 Building a Search Site Using the JSON API
 ==================================
 
-This article will explain how to build a site using Fess's API.
-JSON responses will be used for communication with the Fess server.
-The Fess server used this time is a demo Fess server publicly available from the Fess project.
-If you want to use your own Fess server, please install Fess version 15.3.0 or later.
+This article will explain how to build a site using |Fess|'s API.
+JSON responses will be used for communication with the |Fess| server.
+The |Fess| server used this time is a demo |Fess| server publicly available from the |Fess| project.
+If you want to use your own |Fess| server, please install |Fess| version 15.3.0 or later.
 
 JSON and CORS
 -----------
 
 When accessing with JSON, you need to be aware of the Same-Origin policy.
-This means that if the server that outputs the HTML displayed in the browser and the Fess server are on the same domain, you can use JSON, but if they are different, you need to use CORS (Cross-Origin Resource Sharing).
-This time, we will proceed with the case where the server containing the HTML and the Fess server are on different domains.
-Fess supports CORS, and configuration values can be set in app/WEB-INF/classes/fess_config.properties. The following is set by default:
+This means that if the server that outputs the HTML displayed in the browser and the |Fess| server are on the same domain, you can use JSON, but if they are different, you need to use CORS (Cross-Origin Resource Sharing).
+This time, we will proceed with the case where the server containing the HTML and the |Fess| server are on different domains.
+|Fess| supports CORS, and configuration values can be set in app/WEB-INF/classes/fess_config.properties. The following is set by default:
 
 ::
 
@@ -68,7 +68,7 @@ Fess supports CORS, and configuration values can be set in app/WEB-INF/classes/f
     api.cors.allow.headers=Origin, Content-Type, Accept, Authorization, X-Requested-With
     api.cors.allow.credentials=true
 
-This time we will use the default settings, but if you change the settings, please restart Fess.
+This time we will use the default settings, but if you change the settings, please restart |Fess|.
 
 
 Files to Create
@@ -80,7 +80,7 @@ The files to create are as follows:
 
 -  HTML file "index.html" that displays the search form and search results
 
-- JS file "fess.js" that communicates with the Fess server
+- JS file "fess.js" that communicates with the |Fess| server
 
 This construction example implements the following features:
 
@@ -135,7 +135,7 @@ You can also save the jQuery JS file in the same directory as "index.html", but 
 Creating the JS File
 ----------------
 
-Next, create the JS file "fess.js" that communicates with the Fess server and displays search results.
+Next, create the JS file "fess.js" that communicates with the |Fess| server and displays search results.
 Create "fess.js" with the following content and place it in the same directory as "index.html".
 
 Contents of fess.js
@@ -276,7 +276,7 @@ Contents of fess.js
       });
 
 The processing in "fess.js" is executed after the DOM of the HTML file is constructed.
-First, at 1, specify the URL of the built Fess server.
+First, at 1, specify the URL of the built |Fess| server.
 
 2 saves the jQuery object of the search button.
 Since we use the jQuery object of the search button several times, we hold it in a variable and reuse it.
@@ -306,18 +306,18 @@ Here, -1 is changed to move to the previous page, 1 to move to the next page, an
 
 6 determines whether to execute the search if a value is entered in the search input field, or to end processing without doing anything if it is empty.
 
-At 7, disable the search button to prevent double submission while querying the Fess server.
+At 7, disable the search button to prevent double submission while querying the |Fess| server.
 
 At 8, build the URL to send the Ajax request.
 Combine the search term, display start position, and display count with the URL at 1.
 
 At 9, send the Ajax request.
 When the request returns normally, the success function is executed.
-The search result object returned from the Fess server is passed to the success argument.
+The search result object returned from the |Fess| server is passed to the success argument.
 
 First, at 10, check the status content of the response.
 If the search request is processed normally, 0 is set.
-For details on Fess's JSON response, see the\ `Fess site <https://fess.codelibs.org/15.3/api/api-search.html>`__\.
+For details on |Fess|'s JSON response, see the\ `Fess site <https://fess.codelibs.org/15.3/api/api-search.html>`__\.
 
 If the search request is processed normally and there are no search results, the content of the subheader area is emptied in the 11 conditional statement, and a message indicating that there are no search results is displayed in the result area.
 
@@ -358,10 +358,10 @@ Search Results
 Summary
 ======
 
-We built a jQuery-based client search site using Fess's JSON API.
-By using the JSON API, you can build systems that call and use Fess from other applications, not limited to browser-based applications.
+We built a jQuery-based client search site using |Fess|'s JSON API.
+By using the JSON API, you can build systems that call and use |Fess| from other applications, not limited to browser-based applications.
 
-Note that while this article's sample code shows the traditional API endpoint format, for Fess 15.3, using the ``/api/v1/documents`` endpoint is recommended.
+Note that while this article's sample code shows the traditional API endpoint format, for |Fess| 15.3, using the ``/api/v1/documents`` endpoint is recommended.
 For details, refer to the `API Specifications <https://fess.codelibs.org/15.3/api/api-search.html>`__.
 
 References

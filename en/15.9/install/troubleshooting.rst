@@ -86,12 +86,12 @@ Plugin Installation Fails
 Startup Issues
 ==============
 
-Fess Won't Start
-----------------
+|Fess| Won't Start
+------------------
 
 **Symptoms:**
 
-Fess startup command produces an error or exits immediately.
+|Fess| startup command produces an error or exits immediately.
 
 **Verification Items:**
 
@@ -221,15 +221,15 @@ Port Conflict
        $ sudo ss -tuln | grep 8080
        $ sudo lsof -i :8080
 
-2. Stop the process using the port, or change Fess port number
+2. Stop the process using the port, or change |Fess| port number
 
     For port number changes, see :doc:`Port and Network Settings <../config/setup-port-network>`.
 
 Connection Issues
 =================
 
-Fess Cannot Connect to OpenSearch
-----------------------------------
+|Fess| Cannot Connect to OpenSearch
+------------------------------------
 
 **Symptoms:**
 
@@ -264,8 +264,8 @@ Logs show errors like the following::
        $ ping opensearch-host
        $ telnet opensearch-host 9200
 
-Cannot Access Fess from Browser
---------------------------------
+Cannot Access |Fess| from Browser
+----------------------------------
 
 **Symptoms:**
 
@@ -273,7 +273,7 @@ Cannot access http://localhost:8080/ in browser.
 
 **Solution:**
 
-1. **Verify Fess is running**::
+1. **Verify** |Fess| **is running**::
 
        $ ps aux | grep fess
 
@@ -289,7 +289,7 @@ Cannot access http://localhost:8080/ in browser.
 
 4. **When accessing from another host**
 
-   Verify Fess is listening beyond localhost::
+   Verify |Fess| is listening beyond localhost::
 
        $ ss -tuln | grep 8080
 
@@ -408,7 +408,7 @@ Errors occur during search or unexpected results are returned.
 
        $ curl -X DELETE http://localhost:9200/fess*
 
-2. **Restart Fess**
+2. **Restart** |Fess|
 
    The indexes are created when |Fess| starts. Immediately after the deletion, the user information index is also lost, so you cannot log in to the admin screen (``/api/v2/health`` keeps returning ``200``). Restarting |Fess| recreates the indexes, the default jobs, and the initial user (``admin``).
 
@@ -448,8 +448,8 @@ Container does not start with ``docker compose up``.
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml config
 
-Container Starts But Cannot Access Fess
-----------------------------------------
+Container Starts But Cannot Access |Fess|
+------------------------------------------
 
 **Solution:**
 
@@ -548,7 +548,7 @@ Community Support
 
   When reporting issues, include the following information:
 
-  - Fess version
+  - |Fess| version
   - OpenSearch version
   - OS and version
   - Error messages (excerpts from logs)

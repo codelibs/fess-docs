@@ -292,14 +292,40 @@ def _literal(value: str) -> str:
     return "``%s``" % value
 
 
+# The product is named through the |Fess| substitution so that a build under another
+# name can replace it. Identifiers such as X-Fess-CSRF-Token are not the product name.
+_PRODUCT = re.compile(r"(?<![A-Za-z0-9_./])(?<!X-)Fess(?![A-Za-z0-9_])(?!\.[A-Za-z0-9])")
+
+
+def _bounds_markup(char: str, ascii_chars: str, categories: tuple[str, ...]) -> bool:
+    """Whether docutils accepts the character next to a substitution reference."""
+    if not char or char.isspace() or char in ascii_chars:
+        return True
+    return ord(char) > 127 and unicodedata.category(char) in categories
+
+
+def _product(text: str) -> str:
+    """Write the product name as |Fess|, adding an escaped space where text touches it."""
+
+    def substitute(match: re.Match[str]) -> str:
+        before = match.string[max(match.start() - 1, 0):match.start()]
+        after = match.string[match.end():match.end() + 1]
+        opens = _bounds_markup(before, "-:/'\"<([{", ("Ps", "Pi", "Pf", "Pd", "Po"))
+        closes = _bounds_markup(after, "-.,:;!?\\/'\")]}>", ("Pe", "Pi", "Pf", "Pd", "Po"))
+        return ("" if opens else "\\ ") + "|Fess|" + ("" if closes else "\\ ")
+
+    return _PRODUCT.sub(substitute, text)
+
+
 def _prose(text: str) -> str:
     """Escape the characters RST reads as inline markup in a description.
 
     Descriptions are prose written in a properties file, so they carry things like
     ``Access-Control-*`` and ``api.cors.*``. Left alone those trip docutils' inline
     markup recognition and the build warns; escaped, they render exactly as written.
+    The product name is the one piece of markup added back afterwards.
     """
-    return re.sub(r"([*`|\\])", r"\\\1", text)
+    return _product(re.sub(r"([*`|\\])", r"\\\1", text))
 
 
 def _cell(value: str) -> list[str]:
@@ -344,10 +370,10 @@ def render(sections: list[Section], catalog: dict[str, str]) -> str:
     out = [_DO_NOT_EDIT]
     for section in sections:
         if section.title:
-            title = translate(section.title)
+            title = _product(translate(section.title))
             out += ["", title, "-" * _display_width(title)]
         for group in section.groups:
-            caption = translate(group.title) if group.title else ""
+            caption = _product(translate(group.title)) if group.title else ""
             out += ["", (".. list-table:: %s" % caption) if caption else ".. list-table::"]
             out += ["  :header-rows: 1", ""]
             out += ["  * - %s" % _COLUMNS[0], "    - %s" % _COLUMNS[1], "    - %s" % _COLUMNS[2]]

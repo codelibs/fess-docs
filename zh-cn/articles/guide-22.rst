@@ -5,7 +5,7 @@
 前言
 ====
 
-在 Fess 15.10 中，可以在管理页面的 [系统信息] > [搜索日志] 中查看零结果率、点击率、点击位置分布、响应时间、按星期和时段统计的搜索次数，以及按角色和组统计的搜索次数。
+在 |Fess| 15.10 中，可以在管理页面的 [系统信息] > [搜索日志] 中查看零结果率、点击率、点击位置分布、响应时间、按星期和时段统计的搜索次数，以及按角色和组统计的搜索次数。
 各个表格都可以下载为 CSV。
 找出有问题的搜索词并用同义词或关键词匹配加以改进的流程，请参见 :doc:`guide-08`。
 
@@ -17,17 +17,17 @@
 - 按自己选定的维度排列图表的仪表板
 
 搜索日志和点击日志保存在 OpenSearch 的索引中，因此可以直接在 OpenSearch Dashboards 中进行统计。
-本文将使用 docker-fess 的 Compose 文件启动 OpenSearch Dashboards，导入 Fess 自带的仪表板，确认日志字段，然后完成上述 4 种统计。
+本文将使用 docker-fess 的 Compose 文件启动 OpenSearch Dashboards，导入 |Fess| 自带的仪表板，确认日志字段，然后完成上述 4 种统计。
 
 开始之前：访问限制
 ==================
 
 docker-fess 中的 OpenSearch Dashboards 与 OpenSearch 一样，采用移除了安全插件的配置。
 能够访问端口 5601 的任何人，都可以在不登录的情况下读取搜索日志的所有字段（用户 ID、IP 地址等）。
-此外，还可以通过 Dev Tools 修改或删除包括 Fess 用户和设置索引在内的所有索引。
+此外，还可以通过 Dev Tools 修改或删除包括 |Fess| 用户和设置索引在内的所有索引。
 
 因此，请确保只有管理员的终端能够访问端口 5601（以及 9200）。
-如果希望向管理员以外的人展示搜索日志的统计结果，请不要公开 OpenSearch Dashboards，而是在 Fess 的 [用户] > [角色] 中创建名为 ``admin-searchlog-view`` 的角色，并将其分配给这些人。
+如果希望向管理员以外的人展示搜索日志的统计结果，请不要公开 OpenSearch Dashboards，而是在 |Fess| 的 [用户] > [角色] 中创建名为 ``admin-searchlog-view`` 的角色，并将其分配给这些人。
 拥有该角色可以查看 [系统信息] > [搜索日志]，但不能删除日志。
 
 启动 OpenSearch Dashboards
@@ -60,7 +60,7 @@ docker-fess 中的 OpenSearch Dashboards 与 OpenSearch 一样，采用移除了
 导入自带的仪表板
 ================
 
-Fess 自带用于搜索日志的仪表板定义 ``fess_log.ndjson``。
+|Fess| 自带用于搜索日志的仪表板定义 ``fess_log.ndjson``。
 使用 Docker 时，从容器中取出该文件。
 ZIP 版位于解压后目录中的 ``extension/kibana/fess_log.ndjson``。
 
@@ -109,11 +109,11 @@ ZIP 版位于解压后目录中的 ``extension/kibana/fess_log.ndjson``。
 时间的处理
 ----------
 
-Fess 以 UTC 保存日期和时间。
+|Fess| 以 UTC 保存日期和时间。
 OpenSearch Dashboards 默认以浏览器的时区显示，按天划分也遵循该时区。
 如果希望以其他时区查看，请将 [Dashboards Management] > [Advanced settings] 中的 ``dateFormat:tz`` 改为您所在的时区，例如 ``Asia/Tokyo``。
 
-Fess 的 [搜索日志] 页面按服务器的时区划分日期。
+|Fess| 的 [搜索日志] 页面按服务器的时区划分日期。
 docker-fess 的容器默认使用 UTC，因此在两边核对每日数字时，可能会因日期划分不同而产生偏差。
 
 日志字段
@@ -161,7 +161,7 @@ docker-fess 的容器默认使用 UTC，因此在两边核对每日数字时，�
      - 识别用户的 Cookie 值、IP 地址、浏览器、来源页面、虚拟主机
 
 点击日志（``fess_log.click_log``）在通过 ``/go/`` 打开搜索结果中的链接时记录。
-但是，如果浏览器没有 Fess 的会话（未发送有效的会话 Cookie），该请求不会被记录。
+但是，如果浏览器没有 |Fess| 的会话（未发送有效的会话 Cookie），该请求不会被记录。
 
 .. list-table::
    :header-rows: 1
@@ -338,7 +338,7 @@ docker-fess 的容器默认使用 UTC，因此在两边核对每日数字时，�
    * - 件数比 [搜索日志] 页面多
      - 是否在 ``fess_log*`` 中把点击日志或聊天日志也计算在内。访问类型的筛选条件以及日期划分所用的时区是否一致
    * - 点击件数偏少
-     - 链接没有经过 ``/go/``，[通用] 中的「搜索日志」未启用，或者浏览器在没有 Fess 会话的情况下打开了 ``/go/``。也请确认 :doc:`guide-08` 的前提条件
+     - 链接没有经过 ``/go/``，[通用] 中的「搜索日志」未启用，或者浏览器在没有 |Fess| 会话的情况下打开了 ``/go/``。也请确认 :doc:`guide-08` 的前提条件
 
 延伸阅读
 ========

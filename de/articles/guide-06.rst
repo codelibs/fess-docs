@@ -7,7 +7,7 @@ Einleitung
 
 Die Informationen eines Entwicklungsteams sind auf verschiedene Werkzeuge verteilt: Code und READMEs in Git, Designdokumente in Confluence, Tickets in Jira und Diskussionen in Slack.
 Jedes Mal, wenn man herausfinden will, „wo diese Spezifikation eigentlich beschlossen wurde“, nacheinander in vier Werkzeugen zu suchen, ist mühsam.
-Mit den Datenspeicher-Plugins von Fess lassen sich die Informationen aller vier Werkzeuge über eine einzige Suchseite finden.
+Mit den Datenspeicher-Plugins von |Fess| lassen sich die Informationen aller vier Werkzeuge über eine einzige Suchseite finden.
 
 Ist die Konfiguration jedoch fehlerhaft, kommt es zu Zuständen wie diesen:
 
@@ -19,7 +19,7 @@ Ist die Konfiguration jedoch fehlerhaft, kommt es zu Zuständen wie diesen:
 Dieser Artikel zeigt für jedes Werkzeug eine minimale Konfiguration, die unverändert übernommen funktioniert, und erklärt, wie die jeweiligen Einstellungen die oben genannten Fallstricke vermeiden.
 Die für alle Datenspeicher gemeinsamen Schritte wie die Installation der Plugins, die Angabe von Handler-Name, Parametern und Skript sowie das Anlegen von Jobs sind in :doc:`datastore-basics` zusammengefasst.
 Lesen Sie diesen Artikel zuerst, bevor Sie fortfahren.
-Die Einstellungen in diesem Artikel beziehen sich auf Fess 15.10 und die Version 15.10.0 der jeweiligen Plugins.
+Die Einstellungen in diesem Artikel beziehen sich auf |Fess| 15.10 und die Version 15.10.0 der jeweiligen Plugins.
 
 Was wir aufbauen
 ================
@@ -45,14 +45,14 @@ Was wir aufbauen
      - ``SlackDataStore``
      - Das Bot User OAuth Token (``xoxb-``) einer Slack-App
 
-Wenn Sie Fess mit Docker betreiben, können Sie alle Plugins beim Start auf einmal installieren, indem Sie Plugin-Namen und Versionen durch Leerzeichen getrennt in der Umgebungsvariablen ``FESS_PLUGINS`` aufführen.
+Wenn Sie |Fess| mit Docker betreiben, können Sie alle Plugins beim Start auf einmal installieren, indem Sie Plugin-Namen und Versionen durch Leerzeichen getrennt in der Umgebungsvariablen ``FESS_PLUGINS`` aufführen.
 
 .. code-block:: yaml
 
     environment:
       - FESS_PLUGINS=fess-ds-git:15.10.0 fess-ds-atlassian:15.10.0 fess-ds-slack:15.10.0
 
-Wenn Sie die Plugins über die Administrationsoberfläche oder mit ``fess-setup`` installieren, starten Sie Fess nach der Installation neu.
+Wenn Sie die Plugins über die Administrationsoberfläche oder mit ``fess-setup`` installieren, starten Sie |Fess| nach der Installation neu.
 
 Vorab festlegen: Wer die Suchergebnisse sehen darf
 ==================================================
@@ -60,7 +60,7 @@ Vorab festlegen: Wer die Suchergebnisse sehen darf
 Wenn Sie eine neue Datenspeicher-Konfiguration anlegen, ist das Feld „Berechtigungen“ bereits mit ``{role}guest`` vorbelegt.
 Belassen Sie es so, können auch nicht angemeldete Benutzer die importierten Informationen finden.
 
-Die Plugins für Git, Confluence und Jira übernehmen die Zugriffsrechte des Ursprungswerkzeugs nicht in Fess.
+Die Plugins für Git, Confluence und Jira übernehmen die Zugriffsrechte des Ursprungswerkzeugs nicht in |Fess|.
 Alles, was das Crawl-Konto lesen kann, wird importiert und ist für alle sichtbar, die eine der im Feld „Berechtigungen“ eingetragenen Rollen oder Gruppen besitzen.
 Den Sichtbarkeitsbereich legen Sie daher durch die Kombination der folgenden zwei Punkte fest:
 
@@ -119,7 +119,7 @@ Differenzielles Crawlen und Ablauffrist
 Nach einem erfolgreichen Crawl schreibt ``fess-ds-git`` die Commit-ID in ``prev_commit_id`` im Feld „Parameter“ zurück.
 Ab dem zweiten Durchlauf registriert es nur die Dateien aus dem Diff zum vorherigen Commit und löscht die Dokumente gelöschter oder umbenannter Dateien (für das Übernehmen von Löschungen ist ``base_url`` erforderlich).
 
-Dieses differenzielle Crawlen verträgt sich schlecht mit der Ablauffrist von Dokumenten in Fess; deshalb ist im obigen Beispiel ``time_to_live`` angegeben.
+Dieses differenzielle Crawlen verträgt sich schlecht mit der Ablauffrist von Dokumenten in |Fess|; deshalb ist im obigen Beispiel ``time_to_live`` angegeben.
 Dokumente aus Datenspeichern erhalten bei der Registrierung eine Ablauffrist.
 Standardmäßig wird sie durch „Alte Dokumente löschen“ unter [System] > [Allgemein] bestimmt (Standardwert 3 Tage), und Dokumente mit überschrittener Frist löscht der jede Minute laufende Job „Doc Purger“.
 Beim differenziellen Crawlen werden unveränderte Dateien nicht erneut registriert; ihre Ablauffrist verlängert sich daher nicht, und sie verschwinden wenige Tage nach dem ersten Crawl.
@@ -289,9 +289,9 @@ Entfernen Sie in der zweiten Datenspeicher-Konfiguration ``{role}guest`` aus dem
 - Bei dieser Konfiguration erscheint beim Start des Crawls die Warnung ``default_permissions is not set and this crawl's DataConfig permission field is empty``. Solange keine öffentlichen Kanäle enthalten sind, ist das unproblematisch.
 - Kanäle, deren Mitglieder nicht abgerufen werden konnten oder für die keine einzige E-Mail-Adresse aufgelöst werden konnte (etwa weil ``users:read.email`` vergessen wurde), werden in diesem Crawl nicht importiert. Sie werden unter [Systeminformationen] > [Fehler-URL] mit Kanal-ID und Kanalname protokolliert.
 
-Bei der Suche wird der Benutzername der bei Fess angemeldeten Person mit diesen E-Mail-Adressen abgeglichen.
-Der Benutzername in Fess muss daher mit der E-Mail-Adresse in Slack übereinstimmen.
-Slack behandelt E-Mail-Adressen in Kleinbuchstaben, daher sollten auch die Benutzernamen in Fess kleingeschrieben sein.
+Bei der Suche wird der Benutzername der bei |Fess| angemeldeten Person mit diesen E-Mail-Adressen abgeglichen.
+Der Benutzername in |Fess| muss daher mit der E-Mail-Adresse in Slack übereinstimmen.
+Slack behandelt E-Mail-Adressen in Kleinbuchstaben, daher sollten auch die Benutzernamen in |Fess| kleingeschrieben sein.
 Benutzer ohne Übereinstimmung sehen lediglich die Dokumente der privaten Kanäle nicht; die Dokumente anderer bekommen sie nie zu sehen.
 Welcher Wert bei einer Anmeldung per SSO zum Benutzernamen wird, erfahren Sie in :doc:`guide-15`.
 
@@ -343,7 +343,7 @@ Für den Aufbau in diesem Artikel prüfen Sie zusätzlich Folgendes:
 4. Suchen Sie im abgemeldeten Zustand nach einem Wort, das nur in einem privaten Kanal vorkommt, und prüfen Sie, dass kein Treffer erscheint
 5. Melden Sie sich als Mitglied dieses Kanals an und prüfen Sie, dass dasselbe Wort gefunden wird
 
-Wird es in Schritt 5 nicht gefunden, prüfen Sie, ob der Benutzername in Fess mit der E-Mail-Adresse in Slack übereinstimmt und ob ``fess-crawler.log`` die Warnung ``private channel(s) skipped`` enthält.
+Wird es in Schritt 5 nicht gefunden, prüfen Sie, ob der Benutzername in |Fess| mit der E-Mail-Adresse in Slack übereinstimmt und ob ``fess-crawler.log`` die Warnung ``private channel(s) skipped`` enthält.
 Schlägt eine ganze Konfiguration fehl, etwa wegen eines Authentifizierungsfehlers, wird dies pro Konfiguration unter [Systeminformationen] > [Fehler-URL] protokolliert.
 
 Zusammenfassung

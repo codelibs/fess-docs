@@ -171,7 +171,7 @@ https://api.slack.com/apps にアクセス:
 
 1. 「Create New App」をクリック
 2. 「From scratch」を選択
-3. アプリ名を入力（例: Fess Crawler）
+3. アプリ名を入力（例: |Fess| Crawler）
 4. ワークスペースを選択
 5. 「Create App」をクリック
 

@@ -67,7 +67,7 @@ For new features or bug fixes, create an Issue.
    - **Title**: Concise and clear description
    - **Description**: Detailed background, expected behavior, current behavior
    - **Reproduction steps**: For bugs
-   - **Environment information**: OS, Java version, Fess version, etc.
+   - **Environment information**: OS, Java version, |Fess| version, etc.
 
 4. Click ``Submit new issue``
 

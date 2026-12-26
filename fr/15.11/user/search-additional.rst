@@ -20,7 +20,7 @@ Vous pouvez spécifier ``ex_q`` plusieurs fois. Comme dans l'exemple ci-dessous,
 Conservation lors de la pagination
 -----------------------------------
 
-Fess ajoute automatiquement la valeur de ``ex_q`` aux liens de pagination (page suivante, page précédente, etc.) et aux liens de filtrage par facettes. Le critère ``ex_q`` est donc conservé même lorsque l'écran est actualisé par ces opérations.
+|Fess| ajoute automatiquement la valeur de ``ex_q`` aux liens de pagination (page suivante, page précédente, etc.) et aux liens de filtrage par facettes. Le critère ``ex_q`` est donc conservé même lorsque l'écran est actualisé par ces opérations.
 
 En revanche, si vous saisissez un terme dans le champ de recherche standard (la zone de recherche) et relancez la recherche, ``ex_q`` n'est pas conservé. Si vous souhaitez que le critère soit également conservé via la zone de recherche, prévoyez un champ masqué ``ex_q`` dans votre propre formulaire de recherche et envoyez ``ex_q`` à chaque recherche.
 

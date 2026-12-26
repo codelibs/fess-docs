@@ -210,8 +210,8 @@ Fehlerbehebung
 Häufige Probleme und Lösungen
 -----------------------------
 
-Rückkehr zu Fess nach der Authentifizierung nicht möglich
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Rückkehr zu |Fess| nach der Authentifizierung nicht möglich
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Überprüfen Sie, ob die Redirect-URI auf der OP-Seite korrekt konfiguriert ist
 - Stellen Sie sicher, dass der Wert von ``oic.redirect.url`` oder ``oic.base.url`` mit der OP-Konfiguration übereinstimmt

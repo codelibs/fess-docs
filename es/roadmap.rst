@@ -16,7 +16,7 @@ Nos centramos en las siguientes áreas. No se promete ninguna fecha ni versión,
 Versiones
 =============================================
 
-Fess se publica aproximadamente cada dos meses.
+|Fess| se publica aproximadamente cada dos meses.
 
 .. GENERATED-BEGIN: releases -- from versions.json via tools/update_roadmap.py
 

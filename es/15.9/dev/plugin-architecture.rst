@@ -214,8 +214,8 @@ Finalización
 Dependencias
 ============
 
-Dependencia con el Núcleo de Fess
------------------------------------
+Dependencia con el Núcleo de |Fess|
+-------------------------------------
 
 Puesto que las clases del propio |Fess| están presentes en el classpath
 del servidor en tiempo de ejecución, se declaran como dependencia con el

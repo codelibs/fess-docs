@@ -15,7 +15,7 @@ Bedienung
 Neuindizierung
 --------------
 
-Sie können einen neuen Index aus dem vorhandenen Fess-Index neu erstellen.
+Sie können einen neuen Index aus dem vorhandenen |Fess|-Index neu erstellen.
 Führen Sie dies aus, wenn Sie das Index-Mapping ändern möchten.
 
 

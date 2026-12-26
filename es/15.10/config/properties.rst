@@ -1,13 +1,13 @@
-=============================
-Fess Configuration Properties
-=============================
+===============================
+|Fess| Configuration Properties
+===============================
 
-Every configuration property Fess reads, with its description and its default value.
+Every configuration property |Fess| reads, with its description and its default value.
 The values themselves live in ``fess_config.properties``; see :doc:`crawler-advanced`
 for how to override them.
 
 The tables below are generated from ``fess_config.properties``. To correct a
-description, change the comment above the property in the Fess repository. To translate
+description, change the comment above the property in the |Fess| repository. To translate
 one, fill in ``properties.po`` beside this file.
 
 .. GENERATED-BEGIN: properties -- from fess_config.properties via tools/update_properties_doc.sh
@@ -255,7 +255,7 @@ Núcleo
     - Patrón para filtrar las propiedades del sistema para los trabajos.
     - (empty)
   * - job.stop.processes.on.shutdown
-    - Indica si Fess detiene los procesos de sus trabajos (crawler, suggest, thumbnail, etc.) cuando se apaga.
+    - Indica si |Fess| detiene los procesos de sus trabajos (crawler, suggest, thumbnail, etc.) cuando se apaga.
     - ``true``
   * - processors
     - Número de procesadores que se utilizan.
@@ -1441,19 +1441,19 @@ Límite de tasa
     - Número de hilos para rank fusion.
     - ``-1``
   * - rank.fusion.timeout
-    - Tiempo máximo (milisegundos) de espera de los buscadores distintos del principal: de sus resultados cuando Fess los fusiona por sí mismo (rank.fusion.engine.enabled=false), y de sus consultas, como el embedding de la consulta semántica, cuando los fusiona el motor de búsqueda. Un buscador que no ha respondido para entonces se deja fuera de esa búsqueda, y los resultados se marcan como parciales y con el tiempo de espera agotado. Siempre se espera al buscador principal. 0 o menos espera sin límite.
+    - Tiempo máximo (milisegundos) de espera de los buscadores distintos del principal: de sus resultados cuando |Fess| los fusiona por sí mismo (rank.fusion.engine.enabled=false), y de sus consultas, como el embedding de la consulta semántica, cuando los fusiona el motor de búsqueda. Un buscador que no ha respondido para entonces se deja fuera de esa búsqueda, y los resultados se marcan como parciales y con el tiempo de espera agotado. Siempre se espera al buscador principal. 0 o menos espera sin límite.
     - ``10000``
   * - rank.fusion.score_field
     - Campo de puntuación para rank fusion.
     - ``rf_score``
   * - rank.fusion.engine.enabled
-    - [Experimental] Indica si el motor de búsqueda realiza la rank fusion. Cuando es true, los buscadores que pueden participar aportan sus consultas a una única solicitud, de modo que las facetas y el total de resultados describen el conjunto de resultados fusionado. Cuando es false, Fess fusiona por sí mismo los resultados de los buscadores.
+    - [Experimental] Indica si el motor de búsqueda realiza la rank fusion. Cuando es true, los buscadores que pueden participar aportan sus consultas a una única solicitud, de modo que las facetas y el total de resultados describen el conjunto de resultados fusionado. Cuando es false, |Fess| fusiona por sí mismo los resultados de los buscadores.
     - ``false``
   * - rank.fusion.combination.technique
     - Cómo combina el motor de búsqueda las puntuaciones fusionadas: rrf, arithmetic_mean, geometric_mean o harmonic_mean.
     - ``rrf``
   * - rank.fusion.normalization.technique
-    - Cómo se normalizan las puntuaciones antes de combinarlas: min_max, l2 o z_score. rrf lo ignora. z_score solo se puede combinar con arithmetic_mean; cualquier otra media se rechaza y Fess fusiona por sí mismo los resultados.
+    - Cómo se normalizan las puntuaciones antes de combinarlas: min_max, l2 o z_score. rrf lo ignora. z_score solo se puede combinar con arithmetic_mean; cualquier otra media se rechaza y |Fess| fusiona por sí mismo los resultados.
     - ``min_max``
   * - rank.fusion.combination.weights
     - Peso por buscador para la fusión en el motor, como pares nombre:peso, p. ej. default:0.7,semantic_chunk:0.3. Los pesos deben sumar 1.0 y deben nombrar a todos los buscadores que participan. Si está vacío, se ponderan por igual.
@@ -2489,7 +2489,7 @@ Web
     - Valor de la directiva frame-ancestors de Content-Security-Policy en las páginas HTML del tema: los orígenes que pueden incrustarlas en un frame. El valor predeterminado 'none' no permite que ninguna página las incruste. WebKit (Safari) aplica frame-ancestors a los frames blob: que usan la vista previa de archivos y la vista de caché de un tema, por lo que los muestra en blanco mientras el valor es 'none'. Deje el valor vacío para eliminar la directiva; X-Frame-Options: DENY se envía en cualquier caso y entonces mantiene las páginas fuera de los frames en todos los navegadores (un navegador que respeta frame-ancestors ignora ese encabezado).
     - ``'none'``
   * - theme.api.csrf.server.origins
-    - Opcional: origen(es) externo(s) canónico(s) de esta instancia de Fess (separados por comas o saltos de línea), p. ej. https://fess.example.com. Cuando se establece, se tratan como del mismo origen para la comprobación de Origin CSRF de v2 SIN confiar en los encabezados reenviados. Recomendado detrás de proxies inversos que no figuran en rate.limit.trusted.proxies. Cuando está vacío, el origen de destino se reconstruye a partir de los encabezados X-Forwarded-\* de los proxies de confianza y, después, de la solicitud de servlet.
+    - Opcional: origen(es) externo(s) canónico(s) de esta instancia de |Fess| (separados por comas o saltos de línea), p. ej. https://fess.example.com. Cuando se establece, se tratan como del mismo origen para la comprobación de Origin CSRF de v2 SIN confiar en los encabezados reenviados. Recomendado detrás de proxies inversos que no figuran en rate.limit.trusted.proxies. Cuando está vacío, el origen de destino se reconstruye a partir de los encabezados X-Forwarded-\* de los proxies de confianza y, después, de la solicitud de servlet.
     - (empty)
   * - theme.api.login.rate.limit.per.ip.per.minute
     - Intentos de inicio de sesión permitidos por IP de cliente cada minuto; 0 o menos deshabilita el control.

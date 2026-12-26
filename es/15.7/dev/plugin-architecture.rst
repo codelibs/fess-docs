@@ -123,8 +123,8 @@ Finalización
 Dependencias
 ============
 
-Dependencia con Fess Principal
-------------------------------
+Dependencia con |Fess| Principal
+--------------------------------
 
 .. code-block:: xml
 

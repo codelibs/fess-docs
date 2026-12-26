@@ -27,7 +27,7 @@ Configuration Items
 Name
 ::::
 
-Specifies the configuration name (e.g., Fess Site).
+Specifies the configuration name (e.g., |Fess| Site).
 
 Crawl Path
 ::::::::::

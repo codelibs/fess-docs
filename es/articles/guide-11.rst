@@ -6,9 +6,9 @@ Introducción
 ============
 
 Mostrar documentos relacionados en la ficha de cliente del CRM, presentar primero preguntas frecuentes similares en la pantalla de registro de consultas o hacer que también se puedan buscar los informes que genera su propio sistema.
-Este tipo de necesidades se cubren llamando a la API de búsqueda de Fess (``/api/v2``) desde el servidor del sistema de negocio.
+Este tipo de necesidades se cubren llamando a la API de búsqueda de |Fess| (``/api/v2``) desde el servidor del sistema de negocio.
 
-En este artículo, con Fess 15.10, avanzaremos por los siguientes pasos.
+En este artículo, con |Fess| 15.10, avanzaremos por los siguientes pasos.
 
 - Llamar con curl a las API de búsqueda, etiquetas, sugerencias y palabras populares, y comprobar la forma de las respuestas
 - Crear un token de acceso y controlar con los roles del token qué documentos se devuelven
@@ -17,7 +17,7 @@ En este artículo, con Fess 15.10, avanzaremos por los siguientes pasos.
 - Prepararse para errores y límites de tasa
 
 Cómo incorporar un cuadro o una página de búsqueda en un sitio web existente (integración en el navegador, temas, Fess Site Search) se explica en :doc:`guide-03`.
-Si todavía no ha iniciado Fess ni ha ejecutado un rastreo, complete primero :doc:`guide-02`.
+Si todavía no ha iniciado |Fess| ni ha ejecutado un rastreo, complete primero :doc:`guide-02`.
 
 La arquitectura de este artículo
 ================================
@@ -27,14 +27,14 @@ La arquitectura de este artículo
     [Navegador del usuario] --> [Servidor del sistema de negocio] --(con token)--> [Fess /api/v2]
                                        El token solo se guarda aquí
 
-El navegador accede únicamente al sistema de negocio, y quien llama a Fess es el servidor del sistema de negocio.
+El navegador accede únicamente al sistema de negocio, y quien llama a |Fess| es el servidor del sistema de negocio.
 Guarde el token de acceso, por ejemplo, en una variable de entorno del servidor y no lo entregue nunca al navegador.
 Los motivos se explican en "Crear un token de acceso".
 
 Visión general de la API
 ========================
 
-Las API de búsqueda que ofrece el propio Fess 15.10 se encuentran bajo ``/api/v2``.
+Las API de búsqueda que ofrece el propio |Fess| 15.10 se encuentran bajo ``/api/v2``.
 Las que usamos en este artículo son las siguientes.
 
 .. list-table::
@@ -61,7 +61,7 @@ Las claves JSON están en ``snake_case``.
 
 .. note::
 
-   El propio Fess 15.10 no ofrece ``/api/v1``.
+   El propio |Fess| 15.10 no ofrece ``/api/v1``.
    Para que sigan funcionando los clientes existentes que llaman a ``/api/v1``, necesita el plugin ``fess-webapp-v1-api`` (no se incluye en la imagen de Docker).
    Use ``/api/v2`` en cualquier integración nueva.
 
@@ -252,7 +252,7 @@ Usa solo la biblioteca estándar y devuelve los resultados de búsqueda reducido
 
 En la ficha de cliente del CRM, pase el nombre del cliente y una etiqueta, como en ``search_documents("Ejemplo S.A.", label="sales_docs")``, y muestre el valor devuelto tal cual en la pantalla.
 
-- El tiempo de espera es algo más largo que el tiempo límite de búsqueda de Fess (``query.timeout``, 10000 milisegundos de forma predeterminada).
+- El tiempo de espera es algo más largo que el tiempo límite de búsqueda de |Fess| (``query.timeout``, 10000 milisegundos de forma predeterminada).
 - Consulte ``code`` y ``retry_after`` de ``FessApiError`` para decidir el mensaje que verá el usuario y los reintentos (consulte "Gestión de errores").
 - ``content_description`` contiene etiquetas ``<strong>``; si su plantilla lo muestra como HTML, permita únicamente la etiqueta ``<strong>``.
 
@@ -391,7 +391,7 @@ El sistema que se integra debe decidir de antemano cómo tratar los siguientes c
      - El motor de búsqueda no pudo con la carga y rechazó la búsqueda. Se incluye ``Retry-After: 5``, así que puede reintentar tras esperar 5 segundos
    * - 500
      - ``internal_error``
-     - Error interno de Fess. Revise ``fess.log`` en [Información del sistema] > [Archivo de registro]
+     - Error interno de |Fess|. Revise ``fess.log`` en [Información del sistema] > [Archivo de registro]
 
 En cuanto a los límites de tasa, los endpoints de inicio de sesión, cambio de contraseña, chat y exportación tienen cada uno su propio límite; si se supera, se devuelven 429 ``rate_limited`` y ``Retry-After``.
 El límite de solicitudes para todo el servidor (``rate.limit.enabled``) está desactivado de forma predeterminada.
@@ -406,12 +406,12 @@ Llamar directamente desde el navegador (CORS)
 =============================================
 
 CORS no afecta a las llamadas entre servidores.
-Solo cuando el JavaScript del navegador llama directamente a Fess en otro origen se aplican ``api.cors.allow.origin`` (``*`` de forma predeterminada), ``api.cors.allow.methods``, ``api.cors.allow.headers`` (incluye ``Authorization`` de forma predeterminada), ``api.cors.allow.credentials`` (``true`` de forma predeterminada) y ``api.cors.max.age`` (``3600`` segundos de forma predeterminada) de ``fess_config.properties``.
+Solo cuando el JavaScript del navegador llama directamente a |Fess| en otro origen se aplican ``api.cors.allow.origin`` (``*`` de forma predeterminada), ``api.cors.allow.methods``, ``api.cors.allow.headers`` (incluye ``Authorization`` de forma predeterminada), ``api.cors.allow.credentials`` (``true`` de forma predeterminada) y ``api.cors.max.age`` (``3600`` segundos de forma predeterminada) de ``fess_config.properties``.
 
 Cuando ``api.cors.allow.origin`` es ``*``, no se permiten solicitudes con credenciales como cookies.
 Para que el navegador busque con los permisos del usuario que ha iniciado sesión, enumere los orígenes, como ``https://portal.example.com`` (separados por comas).
 En Docker también puede indicar ``-Dfess.config.api.cors.allow.origin=https://portal.example.com`` en ``FESS_JAVA_OPTS``.
-Reinicie Fess después del cambio.
+Reinicie |Fess| después del cambio.
 Para la integración en el navegador, consulte :doc:`guide-03`.
 
 Artículos recomendados

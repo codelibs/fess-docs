@@ -123,8 +123,8 @@ Terminaison
 Dépendances
 ===========
 
-Dépendance avec Fess
---------------------
+Dépendance avec |Fess|
+----------------------
 
 .. code-block:: xml
 

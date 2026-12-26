@@ -89,11 +89,11 @@ Una reconstrucción interrumpida, por ejemplo porque se fuerza la terminación d
 
    No vuelva a ejecutar la reconstrucción hasta que haya terminado la recuperación. El índice incompleto sería el origen de la nueva reconstrucción, por lo que los documentos que faltan no volverían aunque esta tuviera éxito. Si ya la ha vuelto a ejecutar y hay varias copias de seguridad de un mismo índice, utilice la copia y el mensaje del registro de la primera ejecución fallida.
 
-   Bloquee el acceso externo hasta que se copien los documentos si el registro indica ``Failed to recreate index`` (o si la reconstrucción se interrumpió) y ``fess_user.user`` no aparece en la lista o se creó después que la copia de seguridad, o si vuelve a crear ``fess_user.user`` en el paso 3. Puede crearse con los datos predeterminados al arrancar Fess, o sin reiniciar mediante una tarea ejecutada por Fess, de modo que el usuario ``admin`` puede iniciar sesión con la contraseña inicial.
+   Bloquee el acceso externo hasta que se copien los documentos si el registro indica ``Failed to recreate index`` (o si la reconstrucción se interrumpió) y ``fess_user.user`` no aparece en la lista o se creó después que la copia de seguridad, o si vuelve a crear ``fess_user.user`` en el paso 3. Puede crearse con los datos predeterminados al arrancar |Fess|, o sin reiniciar mediante una tarea ejecutada por |Fess|, de modo que el usuario ``admin`` puede iniciar sesión con la contraseña inicial.
 
 Si no se pudo restaurar la información de los usuarios, es posible que no pueda iniciar sesión en la pantalla de administración, por lo que los pasos siguientes acceden directamente a OpenSearch. Sustituya ``http://localhost:9200`` por su punto de conexión y, si se requiere autenticación, añada opciones como ``-u`` de curl. Utilice los nombres de índice y de copia de seguridad que aparecen en el registro.
 
-Las copias de la reconstrucción se ejecutan en OpenSearch y pueden continuar después de que Fess se haya detenido. Antes del paso 1, espere a que no haya ninguna copia en ejecución, es decir, a que ``nodes`` esté vacío en la respuesta de la siguiente solicitud. El número de documentos comparado antes puede inducir a error, y un índice que se elimina mientras todavía se está copiando en él puede volver a crearse con mapeos generados automáticamente.
+Las copias de la reconstrucción se ejecutan en OpenSearch y pueden continuar después de que |Fess| se haya detenido. Antes del paso 1, espere a que no haya ninguna copia en ejecución, es decir, a que ``nodes`` esté vacío en la respuesta de la siguiente solicitud. El número de documentos comparado antes puede inducir a error, y un índice que se elimina mientras todavía se está copiando en él puede volver a crearse con mapeos generados automáticamente.
 
 .. code-block:: bash
 
@@ -113,17 +113,17 @@ Las copias de la reconstrucción se ejecutan en OpenSearch y pueden continuar de
 
    Si no se cumple ninguno, o si no está seguro, vaya al paso 3.
 
-3. Si el índice no aparece en la lista, reinicie Fess. El índice se crea al arrancar con los mapeos correctos y los datos predeterminados. Si el índice existe, compruebe sus mapeos.
+3. Si el índice no aparece en la lista, reinicie |Fess|. El índice se crea al arrancar con los mapeos correctos y los datos predeterminados. Si el índice existe, compruebe sus mapeos.
 
    .. code-block:: bash
 
        curl "http://localhost:9200/fess_user.user/_mapping?pretty"
 
-   Si los mapeos están vacíos, o un campo que es ``keyword`` en la copia de seguridad aparece como ``text``, detenga Fess, elimine ese índice y vuelva a arrancar Fess. Al eliminarlo se pierde lo que se haya escrito en él desde la reconstrucción, así que, si lo necesita, cópielo antes en un índice con otro nombre. Si los mapeos son correctos, conserve el índice aunque le falten documentos: el paso 4 los añade.
+   Si los mapeos están vacíos, o un campo que es ``keyword`` en la copia de seguridad aparece como ``text``, detenga |Fess|, elimine ese índice y vuelva a arrancar |Fess|. Al eliminarlo se pierde lo que se haya escrito en él desde la reconstrucción, así que, si lo necesita, cópielo antes en un índice con otro nombre. Si los mapeos son correctos, conserve el índice aunque le falten documentos: el paso 4 los añade.
 
-   No ejecute el paso 4 mientras el índice no exista. Los mapeos se generarían automáticamente y Fess no funcionaría correctamente.
+   No ejecute el paso 4 mientras el índice no exista. Los mapeos se generarían automáticamente y |Fess| no funcionaría correctamente.
 
-4. Copie los documentos desde la copia de seguridad y compruebe que ``failures`` esté vacío en la respuesta. Use la primera solicitud de abajo para un índice que solo tiene los datos predeterminados, como uno que Fess volvió a crear al arrancar: no está restaurado. Use la segunda para un índice que tiene sus propios datos pero menos documentos que la copia de seguridad, o si no está seguro: pueden faltar documentos.
+4. Copie los documentos desde la copia de seguridad y compruebe que ``failures`` esté vacío en la respuesta. Use la primera solicitud de abajo para un índice que solo tiene los datos predeterminados, como uno que |Fess| volvió a crear al arrancar: no está restaurado. Use la segunda para un índice que tiene sus propios datos pero menos documentos que la copia de seguridad, o si no está seguro: pueden faltar documentos.
 
    La primera solicitud sobrescribe los documentos con el mismo ID con los de la copia de seguridad, y los documentos eliminados después de la reconstrucción vuelven a aparecer. Los datos predeterminados que no están en la copia de seguridad, como un usuario ``admin`` que usted hubiera eliminado, permanecen después de la copia. Ajústelos si es necesario. Si el índice se ha modificado desde que se creó la copia de seguridad, guárdelo primero, por ejemplo copiándolo en un índice con otro nombre, o use la segunda solicitud.
 
@@ -133,7 +133,7 @@ Las copias de la reconstrucción se ejecutan en OpenSearch y pueden continuar de
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   La segunda solicitud solo añade los documentos que faltan. Los documentos que ya están en el índice se quedan como están, incluidos los datos predeterminados que Fess carga al arrancar: el usuario ``admin``, los roles ``admin`` y ``guest`` y las tareas programadas predeterminadas. Sus cambios en ellos quedan solo en la copia de seguridad, así que compárelos antes de eliminarla. Los documentos eliminados también vuelven a aparecer en este caso.
+   La segunda solicitud solo añade los documentos que faltan. Los documentos que ya están en el índice se quedan como están, incluidos los datos predeterminados que |Fess| carga al arrancar: el usuario ``admin``, los roles ``admin`` y ``guest`` y las tareas programadas predeterminadas. Sus cambios en ellos quedan solo en la copia de seguridad, así que compárelos antes de eliminarla. Los documentos eliminados también vuelven a aparecer en este caso.
 
    .. code-block:: bash
 
@@ -147,7 +147,7 @@ Las copias de la reconstrucción se ejecutan en OpenSearch y pueden continuar de
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
 
-   Si la reconstrucción se interrumpió, vuelva a ejecutarla cuando haya tratado todas las copias de seguridad de la lista, con los mismos índices de destino (reconstruir solo ``fess_config``, por ejemplo, no desbloquea un índice de ``fess_user``). Un índice de usuarios puede seguir rechazando escrituras, de modo que falle al guardar un usuario, un rol o un grupo. La nueva reconstrucción lo corrige. Durante un máximo de ``coordinator.heartbeat.ttl`` (por defecto 3 minutos) después de que Fess se detuviera, la solicitud puede rechazarse porque la reconstrucción todavía figura como en ejecución; en ese caso, vuelva a intentarlo más tarde.
+   Si la reconstrucción se interrumpió, vuelva a ejecutarla cuando haya tratado todas las copias de seguridad de la lista, con los mismos índices de destino (reconstruir solo ``fess_config``, por ejemplo, no desbloquea un índice de ``fess_user``). Un índice de usuarios puede seguir rechazando escrituras, de modo que falle al guardar un usuario, un rol o un grupo. La nueva reconstrucción lo corrige. Durante un máximo de ``coordinator.heartbeat.ttl`` (por defecto 3 minutos) después de que |Fess| se detuviera, la solicitud puede rechazarse porque la reconstrucción todavía figura como en ejecución; en ese caso, vuelva a intentarlo más tarde.
 
 Recargar índice de documentos
 ------------------------------

@@ -397,7 +397,7 @@ generate-thumbnail 脚本
 
     thumbnail.crawler.enabled=false
 
-3. 重启 Fess 服务。
+3. 重启 |Fess| 服务。
 
 故障排除
 ========
@@ -433,7 +433,7 @@ generate-thumbnail 脚本
 GIF/TIFF 文件出错
 -----------------
 
-使用 ImageMagick 6 时，指定 MIME 类型以启用格式提示。如果 Fess 配置正确，这将自动完成。
+使用 ImageMagick 6 时，指定 MIME 类型以启用格式提示。如果 |Fess| 配置正确，这将自动完成。
 
 错误示例::
 

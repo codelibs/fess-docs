@@ -38,12 +38,12 @@ system.properties enthält allgemeine Konfigurationsinformationen.
 fess.json
 :::::::::
 
-fess.json enthält die Konfigurationsinformationen des Fess-Index.
+fess.json enthält die Konfigurationsinformationen des |Fess|-Index.
 
 doc.json
 ::::::::
 
-doc.json enthält die Mapping-Informationen des Fess-Index.
+doc.json enthält die Mapping-Informationen des |Fess|-Index.
 
 click_log.ndjson
 ::::::::::::::::

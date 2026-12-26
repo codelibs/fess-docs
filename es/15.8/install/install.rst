@@ -132,9 +132,9 @@ El flujo básico es el mismo para todos los métodos de instalación.
    - Instalación de plugins requeridos
    - Edición de archivos de configuración
 
-4. **Configuración de Fess**
+4. **Configuración de** |Fess|
 
-   - Instalación de Fess
+   - Instalación de |Fess|
    - Edición de archivos de configuración (como información de conexión a OpenSearch)
 
 5. **Inicio y Verificación**
@@ -149,8 +149,8 @@ Componentes Necesarios
 
 Para ejecutar |Fess|, se requieren los siguientes componentes.
 
-Fess Principal
---------------
+|Fess| Principal
+----------------
 
 El cuerpo del sistema de búsqueda de texto completo. Proporciona funciones como interfaz Web, rastreador e indexador.
 
@@ -216,7 +216,7 @@ R: Sí, es posible. Para más detalles, consulte :doc:`upgrade`.
 P: ¿Se puede configurar con múltiples servidores?
 --------------------------------------------------
 
-R: Sí, es posible. Puede ejecutar Fess y OpenSearch en servidores separados.
+R: Sí, es posible. Puede ejecutar |Fess| y OpenSearch en servidores separados.
 Además, al configurar OpenSearch en clúster, es posible lograr alta disponibilidad y mejora del rendimiento.
 
 Descargas
@@ -224,7 +224,7 @@ Descargas
 
 |Fess| y los componentes relacionados se pueden descargar desde:
 
-- **Fess**: `Sitio de descargas <https://fess.codelibs.org/ja/downloads.html>`__
+- |Fess|: `Sitio de descargas <https://fess.codelibs.org/ja/downloads.html>`__
 - **OpenSearch**: `Download OpenSearch <https://opensearch.org/downloads.html>`__
 - **Java (Adoptium)**: `Adoptium <https://adoptium.net/>`__
 - **Docker**: `Get Docker <https://docs.docker.com/get-docker/>`__
@@ -234,7 +234,7 @@ Información de Versión
 
 Este documento está dirigido a las siguientes versiones:
 
-- **Fess**: 15.8.0
+- |Fess|: 15.8.0
 - **OpenSearch**: 3.8.0
 - **Java**: 21 o posterior
 - **Docker**: 20.10 o posterior

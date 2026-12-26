@@ -7,7 +7,7 @@ Virtual Host
 About Virtual Host
 ==================
 
-You can differentiate search results based on the hostname (URL's host part) when accessing Fess. A theme whose name matches the virtual host name is used for that host, so you can also customize the design.
+You can differentiate search results based on the hostname (URL's host part) when accessing |Fess|. A theme whose name matches the virtual host name is used for that host, so you can also customize the design.
 
 System Configuration
 --------------------

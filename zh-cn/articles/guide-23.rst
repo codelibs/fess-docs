@@ -5,11 +5,11 @@
 前言
 ====
 
-Fess 试用顺利、决定推广到全公司时，让人犹豫的往往不是功能本身，而是先后顺序。
+|Fess| 试用顺利、决定推广到全公司时，让人犹豫的往往不是功能本身，而是先后顺序。
 有些设置如果推迟到后面的阶段，返工代价会很大。
 例如，在注册认证信息之后再更改加密密钥，已保存的值将无法解密；事后更改文档的权限，则需要重新爬取。
 
-本文按阶段说明在全公司部署 Fess 15.10 的顺序。
+本文按阶段说明在全公司部署 |Fess| 15.10 的顺序。
 针对每个阶段，列出要设置的内容、要确认的内容，以及判断能否进入下一阶段的指标。
 指标使用管理界面 [系统信息] > [搜索日志] 中的分析报告。
 本文不讲解各项功能的具体步骤，而是链接到介绍该功能的文章。
@@ -19,13 +19,13 @@ Fess 试用顺利、决定推广到全公司时，让人犹豫的往往不是功
 
 全公司部署涉及的组成部分，以及详细介绍各部分的文章如下。
 
-- Fess 本体：提供搜索界面、管理界面、API 和调度器。整体概况见 :doc:`guide-01`，内存与服务器数量的扩展见 :doc:`guide-14`
+- |Fess| 本体：提供搜索界面、管理界面、API 和调度器。整体概况见 :doc:`guide-01`，内存与服务器数量的扩展见 :doc:`guide-14`
 - OpenSearch：除文档索引外，还保存爬取配置、用户、作业日志和搜索日志。分离与集群化见 :doc:`guide-14`，快照见 :doc:`guide-10`
-- 爬虫等子进程：爬取、建议词生成、缩略图生成和分块处理按作业在独立于 Fess 本体的 JVM 中运行。堆的设置见 :doc:`guide-14`
-- 插件：数据存储（``fess-ds-*``）、SSO（``fess-sso-*``）、LLM 与嵌入（``fess-llm-*``）、MCP 和多模态搜索（``fess-webapp-*``）等。请安装与 Fess 相同的次版本（15.10.x），安装和删除后重启 Fess。插件的开发方法见 :doc:`guide-17`
+- 爬虫等子进程：爬取、建议词生成、缩略图生成和分块处理按作业在独立于 |Fess| 本体的 JVM 中运行。堆的设置见 :doc:`guide-14`
+- 插件：数据存储（``fess-ds-*``）、SSO（``fess-sso-*``）、LLM 与嵌入（``fess-llm-*``）、MCP 和多模态搜索（``fess-webapp-*``）等。请安装与 |Fess| 相同的次版本（15.10.x），安装和删除后重启 |Fess|。插件的开发方法见 :doc:`guide-17`
 - LLM 与嵌入模型（可选）：AI 搜索模式和语义搜索所用的外部服务，或 Ollama 等服务器。设置见 :doc:`guide-18`、:doc:`guide-19`
 
-不保存在 OpenSearch 中的内容，需要在每台 Fess 服务器上分别管理。
+不保存在 OpenSearch 中的内容，需要在每台 |Fess| 服务器上分别管理。
 包括 [系统] > [通用] 的设置（``system.properties``）、``fess_config.properties``\ （含加密密钥 ``app.cipher.key``）以及已安装的插件这 3 项。
 它们的备份方法见 :doc:`guide-10`，用代码管理的方法见 :doc:`guide-16`。
 
@@ -67,7 +67,7 @@ Fess 试用顺利、决定推广到全公司时，让人犹豫的往往不是功
 阶段 1：试用
 ============
 
-搭建用于验证的 Fess，让部分部门试用。
+搭建用于验证的 |Fess|，让部分部门试用。
 这一阶段的目的是以搜索日志的形式收集用户在找什么。
 
 **要设置的内容**
@@ -125,19 +125,19 @@ Fess 试用顺利、决定推广到全公司时，让人犹豫的往往不是功
 
 让用户通过公司内部的身份提供方（IdP）登录，并按 IdP 的组区分显示搜索结果。
 
-这里所说的 SSO，是指 Fess 15.10 中以插件形式提供的 4 种方式。
+这里所说的 SSO，是指 |Fess| 15.10 中以插件形式提供的 4 种方式。
 Entra ID 使用 ``fess-sso-entraid``，OpenID Connect 使用 ``fess-sso-oidc``\ （「SSO 类型」为 ``oic``），SAML 使用 ``fess-sso-saml``，SPNEGO 使用 ``fess-sso-spnego``。
 Docker 镜像中包含全部 4 个插件，但 ``-slim`` 镜像中不包含。
 ZIP、RPM、DEB 版本请通过 [系统] > [插件] 或 ``bin/fess-setup`` 安装。
 
 LDAP 不是 SSO。
-[通用] 中的 LDAP 设置，是用 Active Directory 等验证在 Fess 登录界面输入的 ID 和密码，并获取所属组的功能（:doc:`guide-05`）。
+[通用] 中的 LDAP 设置，是用 Active Directory 等验证在 |Fess| 登录界面输入的 ID 和密码，并获取所属组的功能（:doc:`guide-05`）。
 SPNEGO 在获取组时使用这一 LDAP 设置。
 
 **要设置的内容**
 
-- 安装插件并重启 Fess，然后在 [通用] 中设置「SSO 类型」和 IdP 的信息。在 IdP 中注册的返回地址为 ``https://<Fess主机>/sso/``\ （:doc:`guide-15`）
-- 部署在终止 TLS 的反向代理之后时，需要将外部的协议和端口告知 Fess（:doc:`guide-15`）
+- 安装插件并重启 |Fess|，然后在 [通用] 中设置「SSO 类型」和 IdP 的信息。在 IdP 中注册的返回地址为 ``https://<Fess主机>/sso/``\ （:doc:`guide-15`）
+- 部署在终止 TLS 的反向代理之后时，需要将外部的协议和端口告知 |Fess|\ （:doc:`guide-15`）
 - 如果不允许未登录的用户搜索，请启用 [通用] 中的「需要登录」
 
 「需要登录」不仅作用于搜索界面。
@@ -148,12 +148,12 @@ SPNEGO 在获取组时使用这一 LDAP 设置。
 **要确认的内容**
 
 - 打开 ``/sso/`` 能通过 IdP 登录，且各部门能看到的文档按阶段 2 的设计发生变化（:doc:`guide-15`）
-- 如果用多台服务器运行 Fess，已在负载均衡器上启用粘性会话。登录会话默认保存在各台 Fess 的内存中（用 ``FESS_SESSION_STORE=opensearch`` 保存到 OpenSearch 并共享的功能是实验性功能）
+- 如果用多台服务器运行 |Fess|，已在负载均衡器上启用粘性会话。登录会话默认保存在各台 |Fess| 的内存中（用 ``FESS_SESSION_STORE=opensearch`` 保存到 OpenSearch 并共享的功能是实验性功能）
 
 **进入下一阶段的标准**
 
 - 在 [搜索日志] 的 [用户与环境] 选项卡的「按角色和组统计的搜索次数」中，以 ``{group}<组名>`` 的形式列出 IdP 传来的组的行
-- 如果没有出现组的行，说明要么用户在未登录的状态下搜索（计入 ``{role}guest`` 行），要么组没有传到 Fess
+- 如果没有出现组的行，说明要么用户在未登录的状态下搜索（计入 ``{role}guest`` 行），要么组没有传到 |Fess|
 - [概览] 选项卡中的用户数与阶段 2 的基准值相比没有大幅减少。通过「按角色和组统计的搜索次数」中的「用户数」列，确认没有部门因为引入登录而停止使用
 
 阶段 4：增加信息源
@@ -221,12 +221,12 @@ SPNEGO 在获取组时使用这一 LDAP 设置。
 
 **要设置的内容**
 
-- 根据症状确认哪里不足（:doc:`guide-14`）。``fess-crawler.log`` 中的 OutOfMemoryError 是爬虫 JVM（``jvm.crawler.options``）的不足，增加 Fess 本体的堆（``FESS_HEAP_SIZE``）也无法解决
-- 按照将 OpenSearch 分离到其他服务器、组成 3 台集群、将 Fess 扩展为多台的顺序进行考虑（:doc:`guide-14`）
-- 将 Fess 扩展为多台时，把爬取交给其中 1 台。``scheduler.target.name`` 和 [系统] > [调度器] 中的「目标」都要设置（:doc:`guide-14`）
+- 根据症状确认哪里不足（:doc:`guide-14`）。``fess-crawler.log`` 中的 OutOfMemoryError 是爬虫 JVM（``jvm.crawler.options``）的不足，增加 |Fess| 本体的堆（``FESS_HEAP_SIZE``）也无法解决
+- 按照将 OpenSearch 分离到其他服务器、组成 3 台集群、将 |Fess| 扩展为多台的顺序进行考虑（:doc:`guide-14`）
+- 将 |Fess| 扩展为多台时，把爬取交给其中 1 台。``scheduler.target.name`` 和 [系统] > [调度器] 中的「目标」都要设置（:doc:`guide-14`）
 - 多台运行时，让所有服务器上的 ``app.cipher.key``、``fess_config.properties``、[通用] 的设置和插件保持一致
 - 固定 Docker 镜像的标签和插件的版本，使设置可以通过 fessctl 和管理 API 应用（:doc:`guide-16`）
-- 一个 Fess 由多个组织分别使用时，将虚拟主机与角色结合使用。仅靠虚拟主机无法实现访问控制（:doc:`guide-13`）
+- 一个 |Fess| 由多个组织分别使用时，将虚拟主机与角色结合使用。仅靠虚拟主机无法实现访问控制（:doc:`guide-13`）
 
 **要确认的内容**
 
@@ -239,7 +239,7 @@ SPNEGO 在获取组时使用这一 LDAP 设置。
 - 在 [搜索日志] 的 [性能] 选项卡中，响应时间的中位数、p95、p99 低于扩展前，或在用户增加后也没有上升
 - 用「响应最慢的查询词」中列出的查询词进行搜索，区分是只有特定查询词慢，还是整体都慢
 
-另外，由于登录会话默认保存在各台 Fess 的内存中，请使用前面提到的粘性会话来运行。
+另外，由于登录会话默认保存在各台 |Fess| 的内存中，请使用前面提到的粘性会话来运行。
 在所有服务器上设置环境变量 ``FESS_SESSION_STORE=opensearch``\ ，即可将会话保存到 OpenSearch 并共享（实验性功能，`在节点之间共享HTTP会话 <https://fess.codelibs.org/zh-cn/stable/config/session-store.html>`__）。
 
 阶段 7：AI 功能
@@ -260,11 +260,11 @@ AI 功能的准备工作因功能而异。
 - 语义搜索即使关键词不一致，也能找到意思相近的文档（:doc:`guide-18`）。通过 ``content_chunker.embedding.name`` 选择嵌入的提供方。默认的 ``opensearch`` 使用 OpenSearch ML Commons 中的模型，``ollama``、``openai``、``gemini``、``bedrock`` 则需要对应的 ``fess-llm-*`` 插件
 - 在已有环境中启用时，需要先重新创建索引，再为所有文档生成向量。使用 OpenAI 等按量计费的模型时，首次处理会产生全部文档的费用
 - 多模态搜索使用插件 ``fess-webapp-multimodal`` 和 CLIP 服务器，通过文本查找图像（:doc:`guide-21`）
-- 这两者无法在同一个 Fess 中同时使用。两者都需要时，请分别构建 Fess
+- 这两者无法在同一个 |Fess| 中同时使用。两者都需要时，请分别构建 |Fess|
 
 **MCP**
 
-- 让 AI 代理搜索 Fess 的功能（:doc:`guide-20`）。安装插件 ``fess-webapp-mcp`` 后即可使用 ``/mcp``
+- 让 AI 代理搜索 |Fess| 的功能（:doc:`guide-20`）。安装插件 ``fess-webapp-mcp`` 后即可使用 ``/mcp``
 - 在默认的 ``mcp.auth.mode=none`` 下，任何能访问 ``/mcp`` 的人都可以以访客身份搜索。在公司内部公开之前，请改为通过访问令牌等进行认证的设置
 
 **要确认的内容**

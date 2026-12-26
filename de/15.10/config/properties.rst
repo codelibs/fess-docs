@@ -1,13 +1,13 @@
-=============================
-Fess Configuration Properties
-=============================
+===============================
+|Fess| Configuration Properties
+===============================
 
-Every configuration property Fess reads, with its description and its default value.
+Every configuration property |Fess| reads, with its description and its default value.
 The values themselves live in ``fess_config.properties``; see :doc:`crawler-advanced`
 for how to override them.
 
 The tables below are generated from ``fess_config.properties``. To correct a
-description, change the comment above the property in the Fess repository. To translate
+description, change the comment above the property in the |Fess| repository. To translate
 one, fill in ``properties.po`` beside this file.
 
 .. GENERATED-BEGIN: properties -- from fess_config.properties via tools/update_properties_doc.sh
@@ -255,7 +255,7 @@ Kern
     - Muster zum Filtern von Systemeigenschaften für Jobs.
     - (empty)
   * - job.stop.processes.on.shutdown
-    - Legt fest, ob Fess beim Herunterfahren die Prozesse seiner Jobs (crawler, suggest, thumbnail usw.) beendet.
+    - Legt fest, ob |Fess| beim Herunterfahren die Prozesse seiner Jobs (crawler, suggest, thumbnail usw.) beendet.
     - ``true``
   * - processors
     - Anzahl der zu verwendenden Prozessoren.
@@ -1441,19 +1441,19 @@ Index
     - Anzahl der Threads für Rank Fusion.
     - ``-1``
   * - rank.fusion.timeout
-    - Maximale Zeit (Millisekunden), die auf die Searcher außer dem Haupt-Searcher gewartet wird: auf ihre Ergebnisse, wenn Fess sie selbst fusioniert (rank.fusion.engine.enabled=false), und auf ihre Abfragen, etwa das Embedding der semantischen Abfrage, wenn die Suchmaschine sie fusioniert. Ein Searcher, der bis dahin nicht geantwortet hat, wird aus dieser Suche ausgelassen, und die Ergebnisse werden als partiell und mit Timeout gekennzeichnet. Auf den Haupt-Searcher wird immer gewartet. 0 oder weniger wartet ohne Limit.
+    - Maximale Zeit (Millisekunden), die auf die Searcher außer dem Haupt-Searcher gewartet wird: auf ihre Ergebnisse, wenn |Fess| sie selbst fusioniert (rank.fusion.engine.enabled=false), und auf ihre Abfragen, etwa das Embedding der semantischen Abfrage, wenn die Suchmaschine sie fusioniert. Ein Searcher, der bis dahin nicht geantwortet hat, wird aus dieser Suche ausgelassen, und die Ergebnisse werden als partiell und mit Timeout gekennzeichnet. Auf den Haupt-Searcher wird immer gewartet. 0 oder weniger wartet ohne Limit.
     - ``10000``
   * - rank.fusion.score_field
     - Score-Feld für Rank Fusion.
     - ``rf_score``
   * - rank.fusion.engine.enabled
-    - [Experimental] Gibt an, ob die Suchmaschine Rank Fusion durchführt. Bei true steuern die Searcher, die teilnehmen können, ihre Abfragen zu einer einzigen Anfrage bei, sodass Facetten und Gesamttreffer die fusionierte Ergebnismenge beschreiben. Bei false fusioniert Fess die Ergebnisse der Searcher selbst.
+    - [Experimental] Gibt an, ob die Suchmaschine Rank Fusion durchführt. Bei true steuern die Searcher, die teilnehmen können, ihre Abfragen zu einer einzigen Anfrage bei, sodass Facetten und Gesamttreffer die fusionierte Ergebnismenge beschreiben. Bei false fusioniert |Fess| die Ergebnisse der Searcher selbst.
     - ``false``
   * - rank.fusion.combination.technique
     - Wie die Suchmaschine die fusionierten Scores kombiniert: rrf, arithmetic_mean, geometric_mean oder harmonic_mean.
     - ``rrf``
   * - rank.fusion.normalization.technique
-    - Wie Scores vor ihrer Kombination normalisiert werden: min_max, l2 oder z_score. Wird von rrf ignoriert. z_score kann nur mit arithmetic_mean kombiniert werden; jeder andere Mittelwert wird abgelehnt, und Fess fusioniert die Ergebnisse selbst.
+    - Wie Scores vor ihrer Kombination normalisiert werden: min_max, l2 oder z_score. Wird von rrf ignoriert. z_score kann nur mit arithmetic_mean kombiniert werden; jeder andere Mittelwert wird abgelehnt, und |Fess| fusioniert die Ergebnisse selbst.
     - ``min_max``
   * - rank.fusion.combination.weights
     - Gewicht pro Searcher für die Fusion auf Suchmaschinenseite als name:weight-Paare, z. B. default:0.7,semantic_chunk:0.3. Die Gewichte müssen in der Summe 1.0 ergeben und jeden teilnehmenden Searcher benennen. Leer gewichtet sie gleich.
@@ -2489,7 +2489,7 @@ Web
     - Wert der Direktive frame-ancestors in der Content-Security-Policy der HTML-Seiten des Themes: die Origins, die sie in einem Frame einbetten dürfen. Der Standardwert 'none' erlaubt keiner Seite, sie einzubetten. WebKit (Safari) wendet frame-ancestors auf die blob:-Frames an, die die Dateivorschau und die Cache-Ansicht eines Themes verwenden, und zeigt sie daher leer an, solange der Wert 'none' ist. Lassen Sie den Wert leer, um die Direktive wegzulassen; X-Frame-Options: DENY wird in jedem Fall gesendet und hält die Seiten dann in jedem Browser aus Frames fern (ein Browser, der frame-ancestors berücksichtigt, ignoriert diesen Header).
     - ``'none'``
   * - theme.api.csrf.server.origins
-    - Optional: kanonische externe(r) Origin(s) dieser Fess-Instanz (durch Komma/Zeilenumbruch getrennt), z. B. https://fess.example.com. Wenn gesetzt, werden diese für die v2-CSRF-Origin-Prüfung als Same-Origin behandelt, OHNE weitergeleiteten Headern zu vertrauen. Empfohlen hinter Reverse Proxies, die nicht in rate.limit.trusted.proxies aufgeführt sind. Wenn leer, wird der Ziel-Origin aus den X-Forwarded-\*-Headern vertrauenswürdiger Proxies rekonstruiert, dann aus der Servlet-Anfrage.
+    - Optional: kanonische externe(r) Origin(s) dieser |Fess|-Instanz (durch Komma/Zeilenumbruch getrennt), z. B. https://fess.example.com. Wenn gesetzt, werden diese für die v2-CSRF-Origin-Prüfung als Same-Origin behandelt, OHNE weitergeleiteten Headern zu vertrauen. Empfohlen hinter Reverse Proxies, die nicht in rate.limit.trusted.proxies aufgeführt sind. Wenn leer, wird der Ziel-Origin aus den X-Forwarded-\*-Headern vertrauenswürdiger Proxies rekonstruiert, dann aus der Servlet-Anfrage.
     - (empty)
   * - theme.api.login.rate.limit.per.ip.per.minute
     - Zulässige Anmeldeversuche pro Client-IP und Minute; 0 oder weniger deaktiviert die Begrenzung.

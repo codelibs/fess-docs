@@ -5,11 +5,11 @@ Unternehmensweite Einführung: Checkliste je Phase
 Einleitung
 ==========
 
-Wenn der Test von Fess erfolgreich war und Fess im ganzen Unternehmen eingeführt werden soll, ist weniger der Funktionsumfang die Frage als die Reihenfolge.
+Wenn der Test von |Fess| erfolgreich war und |Fess| im ganzen Unternehmen eingeführt werden soll, ist weniger der Funktionsumfang die Frage als die Reihenfolge.
 Manche Einstellungen verursachen viel Nacharbeit, wenn man sie auf eine spätere Phase verschiebt.
 Wird zum Beispiel der Verschlüsselungsschlüssel geändert, nachdem Zugangsdaten registriert wurden, lassen sich die gespeicherten Werte nicht mehr entschlüsseln, und werden die Berechtigungen von Dokumenten nachträglich geändert, ist ein erneutes Crawlen nötig.
 
-Dieser Artikel zeigt Phase für Phase, in welcher Reihenfolge Fess 15.10 unternehmensweit eingeführt wird.
+Dieser Artikel zeigt Phase für Phase, in welcher Reihenfolge |Fess| 15.10 unternehmensweit eingeführt wird.
 Für jede Phase nennt er, was einzurichten ist, was zu prüfen ist und an welchen Kennzahlen Sie erkennen, ob Sie zur nächsten Phase übergehen können.
 Als Kennzahlen dienen die Analyseberichte unter [Systeminformationen] > [Suchprotokoll] in der Administrationsoberfläche.
 Die Schritte für einzelne Funktionen werden hier nicht erklärt; stattdessen verweisen wir auf die Artikel, die diese Funktionen behandeln.
@@ -19,13 +19,13 @@ Komponenten und zuständige Artikel
 
 Die Komponenten, um die es bei der unternehmensweiten Einführung geht, und die Artikel, die sie jeweils ausführlich behandeln, sind:
 
-- Fess selbst: stellt Suchseite, Administrationsoberfläche, API und Scheduler bereit. Überblick in :doc:`guide-01`, Speicher und Skalierung in :doc:`guide-14`
+- |Fess| selbst: stellt Suchseite, Administrationsoberfläche, API und Scheduler bereit. Überblick in :doc:`guide-01`, Speicher und Skalierung in :doc:`guide-14`
 - OpenSearch: speichert neben dem Dokumentindex auch Crawl-Konfigurationen, Benutzer, Jobprotokolle und Suchprotokolle. Auslagerung und Clusterbildung in :doc:`guide-14`, Snapshots in :doc:`guide-10`
-- Kindprozesse wie der Crawler: Crawling, Erzeugung von Vorschlägen, Erzeugung von Vorschaubildern und Chunk-Verarbeitung laufen je Job in einer von Fess selbst getrennten JVM. Heap-Einstellungen in :doc:`guide-14`
-- Plugins: Datenspeicher (``fess-ds-*``), SSO (``fess-sso-*``), LLM und Embeddings (``fess-llm-*``), MCP und multimodale Suche (``fess-webapp-*``) und andere. Installieren Sie dieselbe Minor-Version wie Fess (15.10.x) und starten Sie Fess nach dem Installieren oder Entfernen neu. Eigene Plugins schreiben: :doc:`guide-17`
+- Kindprozesse wie der Crawler: Crawling, Erzeugung von Vorschlägen, Erzeugung von Vorschaubildern und Chunk-Verarbeitung laufen je Job in einer von |Fess| selbst getrennten JVM. Heap-Einstellungen in :doc:`guide-14`
+- Plugins: Datenspeicher (``fess-ds-*``), SSO (``fess-sso-*``), LLM und Embeddings (``fess-llm-*``), MCP und multimodale Suche (``fess-webapp-*``) und andere. Installieren Sie dieselbe Minor-Version wie |Fess| (15.10.x) und starten Sie |Fess| nach dem Installieren oder Entfernen neu. Eigene Plugins schreiben: :doc:`guide-17`
 - LLM und Embedding-Modelle (optional): externe Dienste oder Server wie Ollama, die der KI-Suchmodus und die semantische Suche nutzen. Konfiguration in :doc:`guide-18` und :doc:`guide-19`
 
-Was nicht in OpenSearch gespeichert wird, verwalten Sie auf jedem Fess-Server einzeln.
+Was nicht in OpenSearch gespeichert wird, verwalten Sie auf jedem |Fess|-Server einzeln.
 Das sind drei Dinge: die Einstellungen unter [System] > [Allgemein] (``system.properties``), ``fess_config.properties`` (einschließlich des Verschlüsselungsschlüssels ``app.cipher.key``) und die installierten Plugins.
 Wie Sie diese sichern, steht in :doc:`guide-10`; wie Sie sie als Code verwalten, in :doc:`guide-16`.
 
@@ -67,12 +67,12 @@ Insbesondere die Phasen 2 und 3 enthalten Einstellungen, deren spätere Änderun
 Phase 1: Test
 =============
 
-Richten Sie eine Fess-Instanz zum Testen ein und lassen Sie sie von einigen Abteilungen nutzen.
+Richten Sie eine |Fess|-Instanz zum Testen ein und lassen Sie sie von einigen Abteilungen nutzen.
 Ziel dieser Phase ist es, als Suchprotokoll zu sammeln, wonach die Benutzer suchen.
 
 **Was einzurichten ist**
 
-- Starten Sie Fess nach :doc:`guide-02` mit den Compose-Dateien des Tags ``v15.10.0`` von docker-fess und ändern Sie bei der ersten Anmeldung das Passwort
+- Starten Sie |Fess| nach :doc:`guide-02` mit den Compose-Dateien des Tags ``v15.10.0`` von docker-fess und ändern Sie bei der ersten Anmeldung das Passwort
 - Legen Sie eine Crawl-Konfiguration an, die auf eine einzelne Website oder einen einzelnen Ordner beschränkt ist
 - Prüfen Sie, dass „Suchprotokoll“ und „Benutzerprotokoll“ unter [System] > [Allgemein] aktiviert sind (beide sind standardmäßig aktiviert). Ist „Benutzerprotokoll“ deaktiviert, wird die Benutzerzahl nicht erfasst
 
@@ -125,19 +125,19 @@ Phase 3: SSO und Anmeldung
 
 Lassen Sie die Benutzer sich über den Identitätsanbieter (IdP) des Unternehmens anmelden, und zeigen Sie Suchergebnisse je nach IdP-Gruppe an.
 
-SSO meint hier die vier Verfahren, die in Fess 15.10 als Plugins bereitgestellt werden.
+SSO meint hier die vier Verfahren, die in |Fess| 15.10 als Plugins bereitgestellt werden.
 Für Entra ID verwenden Sie ``fess-sso-entraid``, für OpenID Connect ``fess-sso-oidc`` („SSO-Typ“ ist ``oic``), für SAML ``fess-sso-saml`` und für SPNEGO ``fess-sso-spnego``.
 Die Docker-Images enthalten alle vier, die ``-slim``-Images jedoch keines davon.
 Bei den ZIP-, RPM- und DEB-Paketen installieren Sie sie unter [System] > [Plugin] oder mit ``bin/fess-setup``.
 
 LDAP ist kein SSO.
-Die LDAP-Einstellungen unter [Allgemein] prüfen die auf der Fess-Anmeldeseite eingegebene ID und das Passwort gegen Active Directory oder einen ähnlichen Verzeichnisdienst und ermitteln die Gruppenzugehörigkeit (:doc:`guide-05`).
+Die LDAP-Einstellungen unter [Allgemein] prüfen die auf der |Fess|-Anmeldeseite eingegebene ID und das Passwort gegen Active Directory oder einen ähnlichen Verzeichnisdienst und ermitteln die Gruppenzugehörigkeit (:doc:`guide-05`).
 SPNEGO nutzt diese LDAP-Einstellungen, um die Gruppen zu ermitteln.
 
 **Was einzurichten ist**
 
-- Installieren Sie das Plugin, starten Sie Fess neu und konfigurieren Sie unter [Allgemein] „SSO-Typ“ sowie die Angaben zum IdP. Die beim IdP zu registrierende Rücksprungadresse ist ``https://<Fess-Host>/sso/`` (:doc:`guide-15`)
-- Steht Fess hinter einem Reverse-Proxy, der TLS terminiert, teilen Sie Fess das externe Schema und den externen Port mit (:doc:`guide-15`)
+- Installieren Sie das Plugin, starten Sie |Fess| neu und konfigurieren Sie unter [Allgemein] „SSO-Typ“ sowie die Angaben zum IdP. Die beim IdP zu registrierende Rücksprungadresse ist ``https://<Fess-Host>/sso/`` (:doc:`guide-15`)
+- Steht |Fess| hinter einem Reverse-Proxy, der TLS terminiert, teilen Sie |Fess| das externe Schema und den externen Port mit (:doc:`guide-15`)
 - Sollen nicht angemeldete Benutzer nicht suchen können, aktivieren Sie „Anmeldung erforderlich“ unter [Allgemein]
 
 „Anmeldung erforderlich“ wirkt nicht nur auf die Suchseite.
@@ -148,12 +148,12 @@ SPNEGO nutzt diese LDAP-Einstellungen, um die Gruppen zu ermitteln.
 **Was zu prüfen ist**
 
 - Über ``/sso/`` können Sie sich beim IdP anmelden, und die je Abteilung sichtbaren Dokumente ändern sich wie in Phase 2 geplant (:doc:`guide-15`)
-- Wenn Fess auf mehreren Servern läuft, sind auf dem Load Balancer Sticky Sessions aktiviert. Anmeldesitzungen liegen standardmäßig im Speicher der jeweiligen Fess-Instanz (die Funktion, sie mit ``FESS_SESSION_STORE=opensearch`` in OpenSearch zu speichern und zu teilen, ist experimentell)
+- Wenn |Fess| auf mehreren Servern läuft, sind auf dem Load Balancer Sticky Sessions aktiviert. Anmeldesitzungen liegen standardmäßig im Speicher der jeweiligen |Fess|-Instanz (die Funktion, sie mit ``FESS_SESSION_STORE=opensearch`` in OpenSearch zu speichern und zu teilen, ist experimentell)
 
 **Weiter, wenn**
 
 - Unter „Suchanfragen nach Rolle und Gruppe“ auf dem Reiter [Zielgruppe] von [Suchprotokoll] erscheinen Zeilen für die vom IdP übermittelten Gruppen in der Form ``{group}<Gruppenname>``
-- Erscheinen keine Gruppenzeilen, suchen die Benutzer entweder ohne Anmeldung (sie werden in der Zeile ``{role}guest`` gezählt), oder die Gruppen kommen nicht bei Fess an
+- Erscheinen keine Gruppenzeilen, suchen die Benutzer entweder ohne Anmeldung (sie werden in der Zeile ``{role}guest`` gezählt), oder die Gruppen kommen nicht bei |Fess| an
 - Die Benutzerzahl auf dem Reiter [Übersicht] ist gegenüber dem Ausgangswert aus Phase 2 nicht deutlich gesunken. Prüfen Sie anhand der Spalte „Benutzer“ unter „Suchanfragen nach Rolle und Gruppe“, ob eine Abteilung die Suche wegen der Einführung der Anmeldung nicht mehr nutzt
 
 Phase 4: Weitere Quellen
@@ -221,12 +221,12 @@ Gleichzeitig sorgen Sie dafür, dass sich dieselbe Umgebung neu aufbauen lässt.
 
 **Was einzurichten ist**
 
-- Stellen Sie anhand der Symptome fest, was knapp wird (:doc:`guide-14`). Ein OutOfMemoryError in ``fess-crawler.log`` bedeutet zu wenig Speicher in der JVM des Crawlers (``jvm.crawler.options``); eine Vergrößerung des Heaps von Fess selbst (``FESS_HEAP_SIZE``) hilft dagegen nicht
-- Prüfen Sie in dieser Reihenfolge: OpenSearch auf einen eigenen Server auslagern, einen Cluster aus drei Knoten bilden, Fess auf mehreren Servern betreiben (:doc:`guide-14`)
-- Betreiben Sie Fess auf mehreren Servern, überlassen Sie das Crawlen einem Server. Setzen Sie sowohl ``scheduler.target.name`` als auch „Ziel“ unter [System] > [Scheduler] (:doc:`guide-14`)
+- Stellen Sie anhand der Symptome fest, was knapp wird (:doc:`guide-14`). Ein OutOfMemoryError in ``fess-crawler.log`` bedeutet zu wenig Speicher in der JVM des Crawlers (``jvm.crawler.options``); eine Vergrößerung des Heaps von |Fess| selbst (``FESS_HEAP_SIZE``) hilft dagegen nicht
+- Prüfen Sie in dieser Reihenfolge: OpenSearch auf einen eigenen Server auslagern, einen Cluster aus drei Knoten bilden, |Fess| auf mehreren Servern betreiben (:doc:`guide-14`)
+- Betreiben Sie |Fess| auf mehreren Servern, überlassen Sie das Crawlen einem Server. Setzen Sie sowohl ``scheduler.target.name`` als auch „Ziel“ unter [System] > [Scheduler] (:doc:`guide-14`)
 - Halten Sie bei mehreren Servern ``app.cipher.key``, ``fess_config.properties``, die Einstellungen unter [Allgemein] und die Plugins auf allen Servern gleich
 - Legen Sie den Tag des Docker-Images und die Plugin-Versionen fest und machen Sie die Einstellungen mit fessctl und der Admin-API anwendbar (:doc:`guide-16`)
-- Soll eine Fess-Instanz von mehreren Organisationen genutzt werden, kombinieren Sie virtuelle Hosts mit Rollen. Virtuelle Hosts allein sind keine Zugriffskontrolle (:doc:`guide-13`)
+- Soll eine |Fess|-Instanz von mehreren Organisationen genutzt werden, kombinieren Sie virtuelle Hosts mit Rollen. Virtuelle Hosts allein sind keine Zugriffskontrolle (:doc:`guide-13`)
 
 **Was zu prüfen ist**
 
@@ -239,7 +239,7 @@ Gleichzeitig sorgen Sie dafür, dass sich dieselbe Umgebung neu aufbauen lässt.
 - Auf dem Reiter [Leistung] von [Suchprotokoll] sind Median, p95 und p99 der Antwortzeit niedriger als vor der Skalierung oder trotz steigender Benutzerzahl nicht gestiegen
 - Suchen Sie nach den Begriffen unter „Langsamste Suchbegriffe“, um zu unterscheiden, ob nur bestimmte Begriffe oder alle Suchen langsam sind
 
-Da Anmeldesitzungen standardmäßig im Speicher der jeweiligen Fess-Instanz liegen, arbeiten Sie mit den oben genannten Sticky Sessions.
+Da Anmeldesitzungen standardmäßig im Speicher der jeweiligen |Fess|-Instanz liegen, arbeiten Sie mit den oben genannten Sticky Sessions.
 Wenn Sie auf allen Servern die Umgebungsvariable ``FESS_SESSION_STORE=opensearch`` setzen, können Sie die Sitzungen in OpenSearch speichern und teilen (experimentell; `HTTP-Sitzungen zwischen Knoten teilen <https://fess.codelibs.org/de/stable/config/session-store.html>`__).
 
 Phase 7: KI-Funktionen
@@ -260,11 +260,11 @@ Fügen Sie zuerst die hinzu, die zu Ihrem Ziel passen.
 - Die semantische Suche findet Dokumente mit ähnlicher Bedeutung, auch wenn die Schlüsselwörter nicht übereinstimmen (:doc:`guide-18`). Den Embedding-Anbieter wählen Sie mit ``content_chunker.embedding.name``. Der Standardwert ``opensearch`` nutzt ein Modell aus ML Commons von OpenSearch; ``ollama``, ``openai``, ``gemini`` und ``bedrock`` erfordern das jeweilige ``fess-llm-*``-Plugin
 - Um sie in einer bestehenden Umgebung zu aktivieren, erstellen Sie den Index neu und erzeugen anschließend Vektoren für alle Dokumente. Bei nutzungsabhängig abgerechneten Modellen wie OpenAI fallen bei der ersten Verarbeitung Kosten für alle Dokumente an
 - Die multimodale Suche verwendet das Plugin ``fess-webapp-multimodal`` und einen CLIP-Server und findet Bilder anhand von Text (:doc:`guide-21`)
-- Beide lassen sich in einer Fess-Instanz nicht gleichzeitig nutzen. Brauchen Sie beide, bauen Sie getrennte Fess-Instanzen auf
+- Beide lassen sich in einer |Fess|-Instanz nicht gleichzeitig nutzen. Brauchen Sie beide, bauen Sie getrennte |Fess|-Instanzen auf
 
 **MCP**
 
-- Damit können KI-Agenten in Fess suchen (:doc:`guide-20`). Nach Installation des Plugins ``fess-webapp-mcp`` steht ``/mcp`` zur Verfügung
+- Damit können KI-Agenten in |Fess| suchen (:doc:`guide-20`). Nach Installation des Plugins ``fess-webapp-mcp`` steht ``/mcp`` zur Verfügung
 - Mit dem Standardwert ``mcp.auth.mode=none`` kann jeder, der ``/mcp`` erreicht, als Gast suchen. Stellen Sie vor der Freigabe im Unternehmen auf Authentifizierung mit Zugriffstokens oder Ähnlichem um
 
 **Was zu prüfen ist**

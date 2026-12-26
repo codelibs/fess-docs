@@ -32,7 +32,7 @@ Docker 이미지 정보
 
 |Fess| 를 Docker Compose로 시작하면 다음 2개의 컨테이너가 동작합니다.
 
-- **Fess** (``fess01``): 전문 검색 시스템 본체
+- |Fess| (``fess01``): 전문 검색 시스템 본체
 - **OpenSearch** (``search01``): 검색 엔진
 
 공식 Docker 이미지는 `GitHub Container Registry <https://github.com/codelibs/docker-fess/pkgs/container/fess>`__ 에서 공개되고 있습니다.
@@ -71,11 +71,11 @@ Git이 설치되어 있는 경우 리포지토리 전체를 클론할 수도 있
 ``compose.yaml`` 의 내용
 --------------------------
 
-``compose.yaml`` 에는 Fess 본체(``fess01`` 서비스)의 설정이 포함되어 있습니다.
+``compose.yaml`` 에는 |Fess| 본체(``fess01`` 서비스)의 설정이 포함되어 있습니다.
 
 주요 설정 항목:
 
-- **포트 번호**: Fess 웹 인터페이스의 포트 (기본값: 8080)
+- **포트 번호**: |Fess| 웹 인터페이스의 포트 (기본값: 8080)
 - **환경 변수**: OpenSearch 연결 대상 (``SEARCH_ENGINE_HTTP_URL``) 이나 사전 파일 경로 (``FESS_DICTIONARY_PATH``) 등
 - **시작 순서**: OpenSearch (``search01``) 가 정상 상태가 된 후 시작하도록 ``depends_on`` 이 설정되어 있습니다
 
@@ -153,7 +153,7 @@ HTML 페이지의 썸네일은 어느 이미지에서나 페이지 안의 이미
 기본 시작
 ------------
 
-다음 명령으로 Fess와 OpenSearch를 시작합니다:
+다음 명령으로 |Fess|\ 와 OpenSearch를 시작합니다:
 
 ::
 
@@ -184,7 +184,7 @@ HTML 페이지의 썸네일은 어느 이미지에서나 페이지 안의 이미
 
 .. tip::
 
-   시작에는 몇 분 정도 걸릴 수 있습니다. 먼저 OpenSearch (``search01``) 가 정상 상태가 된 후 Fess (``fess01``) 가 시작됩니다.
+   시작에는 몇 분 정도 걸릴 수 있습니다. 먼저 OpenSearch (``search01``) 가 정상 상태가 된 후 |Fess| (``fess01``) 가 시작됩니다.
    ``docker compose ... ps`` 로 각 컨테이너의 상태를 확인하고, ``fess01`` 이 시작되면 브라우저에서 http://localhost:8080/ 에 접속할 수 있습니다.
 
 단계 4: 브라우저에서 액세스
@@ -275,7 +275,7 @@ Ollama를 사용하는 예::
 
 |Fess| 의 데이터(인덱스, 크롤링한 문서, 사용자 정보, 설정 등)는 모두 OpenSearch에 저장됩니다.
 이 데이터는 OpenSearch의 볼륨에 영속화되므로, 컨테이너를 삭제해도 데이터는 유지됩니다.
-Fess 본체(``fess01``) 컨테이너 자체는 상태를 갖지 않으며, 전용 볼륨은 없습니다.
+|Fess| 본체(``fess01``) 컨테이너 자체는 상태를 갖지 않으며, 전용 볼륨은 없습니다.
 
 볼륨 확인::
 
@@ -283,7 +283,7 @@ Fess 본체(``fess01``) 컨테이너 자체는 상태를 갖지 않으며, 전�
 
 ``compose-opensearch3.yaml`` 에서 정의되는 주요 볼륨:
 
-- ``search01_data``: OpenSearch의 인덱스 데이터(Fess의 모든 데이터를 포함)
+- ``search01_data``: OpenSearch의 인덱스 데이터(|Fess|\ 의 모든 데이터를 포함)
 - ``search01_dictionary``: 사전 파일
 
 .. note::
@@ -333,7 +333,7 @@ Docker 컨테이너 중지
    * - 환경 변수
      - 설명
    * - ``FESS_HEAP_SIZE``
-     - Fess의 JVM 힙 크기(Docker 이미지의 기본값: 512m)
+     - |Fess|\ 의 JVM 힙 크기(Docker 이미지의 기본값: 512m)
    * - ``FESS_JAVA_OPTS``
      - 추가 JVM 옵션 지정(``-Dfess.config.*`` 에 의한 설정 오버라이드 등)
    * - ``FESS_PLUGINS``
@@ -341,13 +341,13 @@ Docker 컨테이너 중지
    * - ``SEARCH_ENGINE_HTTP_URL``
      - OpenSearch의 HTTP 엔드포인트(``compose.yaml`` 의 기본값: ``http://search01:9200``)
    * - ``SEARCH_ENGINE_TYPE``
-     - 검색 엔진 종류(``default``, ``vanilla``, ``aws``). ``vanilla`` 는 Fess 15.9 이상의 이미지에서 지정할 수 있으며, 그보다 이전 이미지에서는 ``cloud`` 를 지정합니다( :doc:`../config/search-engine-type` 참조). 15.8 이미지에서는 ``-noble`` 변형만 이 값을 Fess 에 전달합니다.
+     - 검색 엔진 종류(``default``, ``vanilla``, ``aws``). ``vanilla`` 는 |Fess| 15.9 이상의 이미지에서 지정할 수 있으며, 그보다 이전 이미지에서는 ``cloud`` 를 지정합니다( :doc:`../config/search-engine-type` 참조). 15.8 이미지에서는 ``-noble`` 변형만 이 값을 |Fess| 에 전달합니다.
    * - ``SEARCH_ENGINE_USERNAME`` / ``SEARCH_ENGINE_PASSWORD``
      - 인증이 활성화된 OpenSearch에 접속할 때의 자격 증명
    * - ``FESS_DICTIONARY_PATH``
      - 사전 파일의 경로(OpenSearch와 공유하는 디렉터리)
    * - ``FESS_PORT``
-     - Fess가 컨테이너 내부에서 대기하는 포트(기본값: 8080)
+     - |Fess|\ 가 컨테이너 내부에서 대기하는 포트(기본값: 8080)
 
 예::
 
@@ -370,7 +370,7 @@ Docker 환경에서 설정을 반영시키려면 다음 방법이 있습니다.
 방법 1: 설정 파일 마운트
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``/etc/fess`` 에는 Fess 동작에 필요한 다른 설정 파일도 포함되어 있으므로, 이 디렉터리를 그대로 마운트로 교체하면 시작에 실패합니다.
+``/etc/fess`` 에는 |Fess| 동작에 필요한 다른 설정 파일도 포함되어 있으므로, 이 디렉터리를 그대로 마운트로 교체하면 시작에 실패합니다.
 대신 클래스패스 맨 앞에 추가되는 오버라이드용 디렉터리 ``/opt/fess`` 를 사용합니다(초기 상태는 비어 있습니다).
 
 1. 호스트 측에 설정 파일을 준비하기 위한 디렉터리를 생성::
@@ -474,13 +474,13 @@ Docker 환경에서 설정을 반영시키려면 다음 방법이 있습니다.
    * - ``compose-dashboards3.yaml``
      - OpenSearch Dashboards를 추가(포트 5601, 데이터 시각화용)
    * - ``compose-minio.yaml``
-     - MinIO(오브젝트 스토리지)를 추가하여 Fess의 스토리지 기능의 저장 위치로 이용
+     - MinIO(오브젝트 스토리지)를 추가하여 |Fess|\ 의 스토리지 기능의 저장 위치로 이용
    * - ``vanilla/``
-     - CodeLibs 플러그인을 포함하지 않는 순정 OpenSearch와 조합하는 구성(``SEARCH_ENGINE_TYPE=vanilla``. Fess 15.9 이상의 이미지에서 지정할 수 있으며, 그보다 이전 이미지에서는 ``cloud`` 를 지정합니다). 사전 관리 등 일부 기능은 이용 불가( :doc:`../config/search-engine-type` 참조)
+     - CodeLibs 플러그인을 포함하지 않는 순정 OpenSearch와 조합하는 구성(``SEARCH_ENGINE_TYPE=vanilla``. |Fess| 15.9 이상의 이미지에서 지정할 수 있으며, 그보다 이전 이미지에서는 ``cloud`` 를 지정합니다). 사전 관리 등 일부 기능은 이용 불가( :doc:`../config/search-engine-type` 참조)
    * - ``snapshot/``
      - 개발판(snapshot) 이미지를 사용하는 구성(클러스터 구성 및 Elasticsearch 8과의 조합을 포함)
    * - ``multi-instance/``
-     - 하나의 OpenSearch를 공유하는 여러 개의 Fess 인스턴스를 시작하는 구성
+     - 하나의 OpenSearch를 공유하는 여러 개의 |Fess| 인스턴스를 시작하는 구성
 
 Docker 네트워크 설정
 ------------------------
@@ -591,14 +591,14 @@ Linux의 경우::
 Q: 이미지 다운로드에는 어느 정도의 디스크 용량이 필요합니까?
 ----------------------------------------------------------------
 
-A: Fess와 OpenSearch의 이미지는 처음 시작할 때 다운로드되며, 합쳐서 수 GB 정도의 디스크 용량이 필요합니다.
+A: |Fess|\ 와 OpenSearch의 이미지는 처음 시작할 때 다운로드되며, 합쳐서 수 GB 정도의 디스크 용량이 필요합니다.
 네트워크 환경에 따라 다운로드에 시간이 걸릴 수 있습니다.
 
 Q: Kubernetes에서의 운용이 가능합니까?
 --------------------------------------------
 
-A: 가능합니다. CodeLibs가 Fess 15.10용 `Fess Helm 차트 <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__\ 를 공개하고 있습니다.
-기본적으로 단일 노드 OpenSearch와 함께 Fess를 배포합니다.
+A: 가능합니다. CodeLibs가 |Fess| 15.10용 `Fess Helm 차트 <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__\ 를 공개하고 있습니다.
+기본적으로 단일 노드 OpenSearch와 함께 |Fess|\ 를 배포합니다.
 
 ::
 
@@ -629,6 +629,6 @@ Q: 다중 노드 구성이 가능합니까?
 --------------------------------------
 
 A: 가능합니다. ``docker-fess`` 리포지토리의 ``snapshot/compose-cluster.yaml`` 을 참고하여 OpenSearch를 여러 노드로 구성하거나,
-``multi-instance/`` 를 참고하여 하나의 OpenSearch를 공유하는 여러 개의 Fess 인스턴스를 구성할 수 있습니다.
+``multi-instance/`` 를 참고하여 하나의 OpenSearch를 공유하는 여러 개의 |Fess| 인스턴스를 구성할 수 있습니다.
 다만 운영 환경에서는 Kubernetes 등의 오케스트레이션 도구 사용을 권장합니다.
 여러 |Fess| 인스턴스를 로드 밸런서 뒤에서 실행하는 경우에는 :doc:`../config/session-store` 에서 HTTP 세션 공유를 확인하십시오.

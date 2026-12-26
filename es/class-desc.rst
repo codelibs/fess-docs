@@ -1,17 +1,17 @@
-======================================
-Arquitectura y Características de Fess
-======================================
+========================================
+Arquitectura y Características de |Fess|
+========================================
 
 Descripción General
 ===================
 
-Esta página describe las principales características y la arquitectura de Fess desde la perspectiva de los componentes.
-Fess emplea un diseño modularizado para facilitar la construcción de sistemas de búsqueda.
+Esta página describe las principales características y la arquitectura de |Fess| desde la perspectiva de los componentes.
+|Fess| emplea un diseño modularizado para facilitar la construcción de sistemas de búsqueda.
 
 Arquitectura General
 ====================
 
-Fess consta de los siguientes componentes principales:
+|Fess| consta de los siguientes componentes principales:
 
 Componentes Principales
 ========================
@@ -176,7 +176,7 @@ RankingService
 4. Subsistema de Administración
 --------------------------------
 
-El subsistema de administración gestiona la configuración y operación de Fess.
+El subsistema de administración gestiona la configuración y operación de |Fess|.
 
 AdminConsole
 ~~~~~~~~~~~~
@@ -270,7 +270,7 @@ AdminAPI
 7. Almacenamiento de Datos
 ---------------------------
 
-El almacenamiento de datos maneja la persistencia de datos para Fess.
+El almacenamiento de datos maneja la persistencia de datos para |Fess|.
 
 ConfigStore
 ~~~~~~~~~~~
@@ -297,7 +297,7 @@ SearchEngine
 Arquitectura de Plugins
 ========================
 
-Fess puede ampliarse mediante plugins.
+|Fess| puede ampliarse mediante plugins.
 
 Plugins DataStore
 -----------------
@@ -373,7 +373,7 @@ DynamicProperties
 Resumen
 =======
 
-Fess realiza un potente sistema de búsqueda de texto completo mediante la colaboración de estos componentes.
+|Fess| realiza un potente sistema de búsqueda de texto completo mediante la colaboración de estos componentes.
 Cada componente está diseñado con acoplamiento débil y puede personalizarse o ampliarse según sea necesario.
 
 Para información más detallada para desarrolladores, consulte:

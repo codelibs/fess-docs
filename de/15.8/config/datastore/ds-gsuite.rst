@@ -483,7 +483,7 @@ Berechtigungen und Zugriffskontrolle
 Google Drive-Freigabeberechtigungen abbilden
 --------------------------------------------
 
-Google Drive-Freigabeeinstellungen auf Fess-Berechtigungen abbilden:
+Google Drive-Freigabeeinstellungen auf |Fess|-Berechtigungen abbilden:
 
 Parameter:
 

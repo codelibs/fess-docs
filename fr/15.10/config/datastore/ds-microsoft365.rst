@@ -26,7 +26,7 @@ Prérequis
 1. L'installation du plugin est requise
 2. L'enregistrement de l'application Azure AD est nécessaire
 3. La configuration des permissions de l'API Microsoft Graph et le consentement administrateur sont requis
-4. Java 21, Fess 15.2.0 ou supérieur
+4. Java 21, |Fess| 15.2.0 ou supérieur
 
 Installation du plugin
 ----------------------

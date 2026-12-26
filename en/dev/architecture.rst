@@ -252,7 +252,7 @@ Implements data collection features.
 crawler Package (fess main)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Crawler integration in the main Fess application.
+Crawler integration in the main |Fess| application.
 
 **Main classes:**
 

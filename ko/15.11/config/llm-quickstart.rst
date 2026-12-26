@@ -54,7 +54,7 @@ Docker를 사용하지 않고 도입하는 경우는 :doc:`llm-overview` 를 참
 Amazon Bedrock과 Anthropic Claude용 오버레이 파일은 없습니다. :doc:`llm-bedrock` 또는 :doc:`llm-claude` 를 참조하세요.
 
 모든 오버레이 파일은 ``FESS_JAVA_OPTS`` 에 ``-Dfess.config.rag.chat.enabled=true`` 도 설정합니다.
-OpenAI와 Gemini에서는 API 키를 환경 변수 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 또는 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` 로 전달하므로(Fess 15.10 이상), 키가 프로세스 목록에 나타나지 않습니다.
+OpenAI와 Gemini에서는 API 키를 환경 변수 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` 또는 ``FESS_CONFIG_RAG_LLM_GEMINI_API_KEY`` 로 전달하므로(|Fess| 15.10 이상), 키가 프로세스 목록에 나타나지 않습니다.
 Ollama에서는 ``fess01`` 컨테이너 안의 ``localhost`` 가 컨테이너 자기 자신이므로, 파일이 ``-Dfess.config.rag.llm.ollama.api.url=http://ollama01:11434`` 를 설정합니다.
 
 플러그인을 가져오는 곳

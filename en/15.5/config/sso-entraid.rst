@@ -119,7 +119,7 @@ App Registration in Azure Portal
       * - Setting
         - Value
       * - Name
-        - Any name (e.g., Fess SSO)
+        - Any name (e.g., |Fess| SSO)
       * - Supported account types
         - "Accounts in this organizational directory only"
       * - Platform
@@ -169,7 +169,7 @@ Configuring API Permissions
 Information to Obtain
 ---------------------
 
-The following information is used for Fess configuration:
+The following information is used for |Fess| configuration:
 
 - **Application (Client) ID**: Found on the Overview page as "Application (client) ID"
 - **Tenant ID**: Found on the Overview page as "Directory (tenant) ID" or in ``xxx.onmicrosoft.com`` format
@@ -256,8 +256,8 @@ Troubleshooting
 Common Issues and Solutions
 ---------------------------
 
-Cannot Return to Fess After Authentication
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Cannot Return to |Fess| After Authentication
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Verify that the Redirect URI is correctly configured in the Azure Portal app registration
 - Ensure the ``entraid.reply.url`` value exactly matches the Azure Portal configuration

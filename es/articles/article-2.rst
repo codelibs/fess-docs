@@ -1,21 +1,21 @@
 .. meta::
    :robots: noindex, follow
 
-========================================================================================
-Servidor de Búsqueda Basado en OpenSearch con Fess ~ Edición de Búsqueda Basada en Roles
-========================================================================================
+==========================================================================================
+Servidor de Búsqueda Basado en OpenSearch con |Fess| ~ Edición de Búsqueda Basada en Roles
+==========================================================================================
 
 .. warning::
 
-   **Este artículo está desactualizado.** Se escribió para Fess 15.3. Para las instrucciones actuales, consulte :doc:`guide-05`.
+   **Este artículo está desactualizado.** Se escribió para |Fess| 15.3. Para las instrucciones actuales, consulte :doc:`guide-05`.
 
 Introducción
 ========
 
-Este artículo presenta la función de búsqueda basada en roles, que es una de las características distintivas de Fess.
+Este artículo presenta la función de búsqueda basada en roles, que es una de las características distintivas de |Fess|.
 
-Este artículo utiliza Fess 15.3.0 para la explicación.
-Para el método de construcción de Fess, consulte la :doc:`edición de introducción <article-1>`.
+Este artículo utiliza |Fess| 15.3.0 para la explicación.
+Para el método de construcción de |Fess|, consulte la :doc:`edición de introducción <article-1>`.
 
 Lectores Objetivo
 ========
@@ -36,11 +36,11 @@ El contenido de este artículo ha sido verificado en el siguiente entorno.
 Búsqueda Basada en Roles
 ================
 
-La búsqueda basada en roles de Fess es una función que diferencia los resultados de búsqueda según la información de autenticación del usuario autenticado.
+La búsqueda basada en roles de |Fess| es una función que diferencia los resultados de búsqueda según la información de autenticación del usuario autenticado.
 Por ejemplo, el empleado de ventas A que tiene el rol de departamento de ventas verá información del rol de departamento de ventas en los resultados de búsqueda, pero el empleado técnico B que no tiene el rol de departamento de ventas no la verá incluso si busca.
 Al utilizar esta función, es posible realizar búsquedas separadas por departamento o cargo para usuarios que han iniciado sesión en portales o entornos de inicio de sesión único.
 
-Por defecto, la búsqueda basada en roles de Fess puede diferenciar los resultados de búsqueda según la información de usuario gestionada por Fess.
+Por defecto, la búsqueda basada en roles de |Fess| puede diferenciar los resultados de búsqueda según la información de usuario gestionada por |Fess|.
 Además de esto, también se puede utilizar en integración con información de autenticación de LDAP o Active Directory.
 Además de estos sistemas de autenticación, la información de rol también se puede obtener de las siguientes ubicaciones.
 
@@ -52,17 +52,17 @@ Además de estos sistemas de autenticación, la información de rol también se 
 
 4. Información de autenticación J2EE
 
-Como método de uso, en servidores de portal o sistemas de inicio de sesión único tipo agente, se puede pasar información de autenticación a Fess guardando la información de autenticación en cookies para el dominio y ruta donde opera Fess durante la autenticación.
-Además, en sistemas de inicio de sesión único tipo proxy inverso, se puede obtener información de rol en Fess agregando información de autenticación a parámetros de solicitud o encabezados de solicitud al acceder a Fess.
+Como método de uso, en servidores de portal o sistemas de inicio de sesión único tipo agente, se puede pasar información de autenticación a |Fess| guardando la información de autenticación en cookies para el dominio y ruta donde opera |Fess| durante la autenticación.
+Además, en sistemas de inicio de sesión único tipo proxy inverso, se puede obtener información de rol en |Fess| agregando información de autenticación a parámetros de solicitud o encabezados de solicitud al acceder a |Fess|.
 De esta manera, al integrarse con varios sistemas de autenticación, es posible diferenciar los resultados de búsqueda para cada usuario.
 
 Configuración para Usar la Búsqueda Basada en Roles
 ====================================
 
-Se asume que Fess 15.3.0 está instalado.
+Se asume que |Fess| 15.3.0 está instalado.
 Si aún no lo ha instalado, instálelo consultando la :doc:`edición de introducción <article-1>`.
 
-Esta vez se explicará la búsqueda por roles utilizando la función de gestión de usuarios de Fess.
+Esta vez se explicará la búsqueda por roles utilizando la función de gestión de usuarios de |Fess|.
 
 Descripción General de la Configuración
 ----------
@@ -116,7 +116,7 @@ Cree los usuarios taro y hanako desde Usuario > Usuario > Crear nuevo con la sig
 Verificación de Usuarios Registrados
 ------------------
 
-Con la configuración actual, hay tres usuarios que pueden iniciar sesión en Fess: admin, taro y hanako.
+Con la configuración actual, hay tres usuarios que pueden iniciar sesión en |Fess|: admin, taro y hanako.
 Verifique que pueda iniciar sesión con cada uno.
 Acceda a \http://localhost:8080/admin/ e inicie sesión con el usuario admin para mostrar la consola de administración normalmente.
 A continuación, cierre sesión del usuario admin. Haga clic en el botón en la parte superior derecha de la consola de administración.
@@ -140,10 +140,10 @@ Esta vez use la siguiente configuración. Los demás valores son predeterminados
 
    * -
      - N2SM
-     - Fess
+     - |Fess|
    * - Nombre
      - N2SM
-     - Fess
+     - |Fess|
    * - URL
      - \https://www.n2sm.net/
      - \https://fess.codelibs.org/
@@ -184,8 +184,8 @@ Pantalla de búsqueda con rol eng
 Resumen
 ======
 
-Se ha presentado la búsqueda basada en roles, que es una de las funciones de seguridad de Fess.
-Se explicó centrándose en la búsqueda basada en roles utilizando información de autenticación J2EE, pero dado que la transferencia de información de autenticación a Fess es una implementación genérica, creo que puede corresponder a varios sistemas de autenticación.
+Se ha presentado la búsqueda basada en roles, que es una de las funciones de seguridad de |Fess|.
+Se explicó centrándose en la búsqueda basada en roles utilizando información de autenticación J2EE, pero dado que la transferencia de información de autenticación a |Fess| es una implementación genérica, creo que puede corresponder a varios sistemas de autenticación.
 Dado que es posible diferenciar los resultados de búsqueda según los atributos del usuario, también es posible realizar sistemas que requieren búsqueda según los permisos de visualización, como sitios de portal internos o carpetas compartidas.
 
 Material de Referencia

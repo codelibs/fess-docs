@@ -268,7 +268,7 @@ Cautions
 - Backups include password information, so store them securely
 - Specifying ``overwrite=true`` during import will overwrite existing configurations
 - Large configurations may take time to export/import
-- Importing between different Fess versions may cause compatibility issues
+- Importing between different |Fess| versions may cause compatibility issues
 
 Reference
 =========

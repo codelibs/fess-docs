@@ -190,7 +190,7 @@ Eclipse 默认包含以下插件：
 1. 启动 Eclipse
 2. 选择 ``File`` > ``Import``
 3. 选择 ``Maven`` > ``Existing Maven Projects``
-4. 指定 Fess 的源代码目录
+4. 指定 |Fess| 的源代码目录
 5. 点击 ``Finish``
 
 运行配置的设置
@@ -200,7 +200,7 @@ Eclipse 默认包含以下插件：
 2. 右键点击 ``Java Application`` 选择 ``New Configuration``
 3. 设置以下内容：
 
-   - **Name**: Fess Boot
+   - **Name**: |Fess| Boot
    - **Project**: fess
    - **Main class**: ``org.codelibs.fess.FessBoot``
 
@@ -223,7 +223,7 @@ IntelliJ IDEA 的安装
 
 1. 启动 IntelliJ IDEA
 2. 选择 ``Open``
-3. 选择 Fess 源代码目录的 ``pom.xml``
+3. 选择 |Fess| 源代码目录的 ``pom.xml``
 4. 点击 ``Open as Project``
 5. 将自动作为 Maven 项目导入
 
@@ -234,7 +234,7 @@ IntelliJ IDEA 的安装
 2. 点击 ``+`` 按钮选择 ``Application``
 3. 设置以下内容：
 
-   - **Name**: Fess Boot
+   - **Name**: |Fess| Boot
    - **Module**: fess
    - **Main class**: ``org.codelibs.fess.FessBoot``
    - **JRE**: Java 21
@@ -265,7 +265,7 @@ VS Code 的安装
 
 1. 启动 VS Code
 2. 选择 ``File`` > ``Open Folder``
-3. 选择 Fess 的源代码目录
+3. 选择 |Fess| 的源代码目录
 
 源代码的获取
 ==============
@@ -289,7 +289,7 @@ VS Code 的安装
 
 .. tip::
 
-   如果要 fork 后开发，请先在 GitHub 上 fork Fess 仓库，
+   如果要 fork 后开发，请先在 GitHub 上 fork |Fess| 仓库，
    然后克隆 fork 的仓库：
 
    .. code-block:: bash
@@ -304,7 +304,7 @@ VS Code 的安装
 OpenSearch 插件的下载
 ---------------------------------
 
-运行 Fess 需要 OpenSearch 的插件。
+运行 |Fess| 需要 OpenSearch 的插件。
 使用以下命令下载：
 
 .. code-block:: bash
@@ -341,8 +341,8 @@ OpenSearch 插件的下载
     [INFO] Total time: xx:xx min
     [INFO] Finished at: 2024-xx-xxTxx:xx:xx+09:00
 
-Fess 的运行
-==========
+|Fess| 的运行
+=============
 
 从命令行运行
 --------------------
@@ -384,7 +384,7 @@ VS Code 的情况
 启动确认
 --------
 
-Fess 的启动需要 1〜2 分钟。
+|Fess| 的启动需要 1〜2 分钟。
 启动完成后，可以在浏览器中访问以下地址确认运行：
 
 - **搜索界面**: http://localhost:8080/
@@ -439,9 +439,9 @@ VS Code 的情况
 远程调试
 --------------
 
-也可以将调试器连接到从命令行启动的 Fess。
+也可以将调试器连接到从命令行启动的 |Fess|。
 
-在 ``bin/fess.in.sh`` 的 ``FESS_JAVA_OPTS`` 中添加以下内容并启动 Fess：
+在 ``bin/fess.in.sh`` 的 ``FESS_JAVA_OPTS`` 中添加以下内容并启动 |Fess|：
 
 .. code-block:: bash
 

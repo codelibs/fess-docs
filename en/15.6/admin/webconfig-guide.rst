@@ -137,7 +137,7 @@ To create a Web Crawling configuration to crawl pages under https://fess.codelib
    * - Configuration Item
      - Value
    * - Name
-     - Fess
+     - |Fess|
    * - URL
      - https://fess.codelibs.org/
    * - Included URLs for Crawling
@@ -148,7 +148,7 @@ Other configuration values can use default settings.
 Crawling Web Authentication Sites
 ----------------------------------
 
-Fess supports crawling sites with BASIC, DIGEST, and NTLM authentication.
+|Fess| supports crawling sites with BASIC, DIGEST, and NTLM authentication.
 For details on web authentication, refer to the Web Authentication page.
 
 Redmine

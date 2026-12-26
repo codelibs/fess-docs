@@ -5,11 +5,11 @@ Despliegue en toda la empresa: lista por etapas
 Introducción
 ============
 
-Cuando la prueba de Fess sale bien y se decide extenderlo a toda la empresa, lo difícil no son tanto las funciones en sí como el orden en que se configuran.
+Cuando la prueba de |Fess| sale bien y se decide extenderlo a toda la empresa, lo difícil no son tanto las funciones en sí como el orden en que se configuran.
 Algunos ajustes suponen mucho trabajo de corrección si se dejan para una etapa posterior.
 Por ejemplo, cambiar la clave de cifrado después de registrar credenciales hace imposible descifrar los valores guardados, y cambiar después los permisos de los documentos obliga a volver a rastrear.
 
-Este artículo muestra, etapa por etapa, el orden para desplegar Fess 15.10 en toda la empresa.
+Este artículo muestra, etapa por etapa, el orden para desplegar |Fess| 15.10 en toda la empresa.
 Para cada etapa indica qué configurar, qué comprobar y los indicadores que permiten decidir si se puede pasar a la siguiente.
 Como indicadores usamos los informes de análisis de [Información del sistema] > [Registro de búsqueda] en la consola de administración.
 No se explican aquí los procedimientos de cada función; en su lugar, enlazamos los artículos que tratan esa función.
@@ -19,13 +19,13 @@ Componentes y artículos que los tratan
 
 Los componentes que intervienen en un despliegue en toda la empresa, y los artículos que tratan cada uno en detalle, son los siguientes.
 
-- Fess: ofrece la página de búsqueda, la consola de administración, la API y el programador. Visión general en :doc:`guide-01`; memoria y ampliación del número de servidores en :doc:`guide-14`
+- |Fess|: ofrece la página de búsqueda, la consola de administración, la API y el programador. Visión general en :doc:`guide-01`; memoria y ampliación del número de servidores en :doc:`guide-14`
 - OpenSearch: además del índice de documentos, guarda las configuraciones de rastreo, los usuarios, los registros de trabajo y los registros de búsqueda. Separación y clúster en :doc:`guide-14`; instantáneas en :doc:`guide-10`
-- Procesos hijos como el rastreador: el rastreo, la generación de sugerencias, la generación de miniaturas y el procesamiento de fragmentos se ejecutan, en cada trabajo, en una JVM distinta de la de Fess. Configuración del heap en :doc:`guide-14`
-- Plugins: almacenes de datos (``fess-ds-*``), SSO (``fess-sso-*``), LLM y embeddings (``fess-llm-*``), MCP y búsqueda multimodal (``fess-webapp-*``), entre otros. Instale la misma versión menor que Fess (15.10.x) y reinicie Fess después de instalar o eliminar uno. Cómo crearlos: :doc:`guide-17`
+- Procesos hijos como el rastreador: el rastreo, la generación de sugerencias, la generación de miniaturas y el procesamiento de fragmentos se ejecutan, en cada trabajo, en una JVM distinta de la de |Fess|. Configuración del heap en :doc:`guide-14`
+- Plugins: almacenes de datos (``fess-ds-*``), SSO (``fess-sso-*``), LLM y embeddings (``fess-llm-*``), MCP y búsqueda multimodal (``fess-webapp-*``), entre otros. Instale la misma versión menor que |Fess| (15.10.x) y reinicie |Fess| después de instalar o eliminar uno. Cómo crearlos: :doc:`guide-17`
 - LLM y modelos de embeddings (opcional): servicios externos, o servidores como Ollama, que usan el modo de búsqueda con IA y la búsqueda semántica. Configuración en :doc:`guide-18` y :doc:`guide-19`
 
-Lo que no se guarda en OpenSearch se gestiona por separado en cada servidor de Fess.
+Lo que no se guarda en OpenSearch se gestiona por separado en cada servidor de |Fess|.
 Son tres cosas: los ajustes de [Sistema] > [General] (``system.properties``), ``fess_config.properties`` (incluida la clave de cifrado ``app.cipher.key``) y los plugins instalados.
 Para guardar una copia de ellos, consulte :doc:`guide-10`; para gestionarlos como código, :doc:`guide-16`.
 
@@ -67,12 +67,12 @@ En particular, las etapas 2 y 3 incluyen ajustes que obligan a volver a rastrear
 Etapa 1: prueba
 ===============
 
-Instale un Fess de evaluación y haga que lo usen algunos departamentos.
+Instale un |Fess| de evaluación y haga que lo usen algunos departamentos.
 El objetivo de esta etapa es reunir, como registros de búsqueda, lo que buscan los usuarios.
 
 **Qué configurar**
 
-- Siguiendo :doc:`guide-02`, inicie Fess con los archivos Compose de la etiqueta ``v15.10.0`` de docker-fess y cambie la contraseña en el primer inicio de sesión
+- Siguiendo :doc:`guide-02`, inicie |Fess| con los archivos Compose de la etiqueta ``v15.10.0`` de docker-fess y cambie la contraseña en el primer inicio de sesión
 - Cree una configuración de rastreo limitada a un solo sitio o a una sola carpeta
 - Compruebe que "Registro de búsqueda" y "Registro de usuario" estén habilitados en [Sistema] > [General] (ambos lo están de forma predeterminada). Si "Registro de usuario" está deshabilitado, no se contabiliza el número de usuarios
 
@@ -125,19 +125,19 @@ Etapa 3: SSO e inicio de sesión
 
 Haga que los usuarios inicien sesión con el proveedor de identidad (IdP) de la empresa y muestre resultados de búsqueda distintos según los grupos del IdP.
 
-Aquí, SSO se refiere a los cuatro métodos que Fess 15.10 ofrece como plugins.
+Aquí, SSO se refiere a los cuatro métodos que |Fess| 15.10 ofrece como plugins.
 Entra ID usa ``fess-sso-entraid``; OpenID Connect, ``fess-sso-oidc`` ("Tipo de SSO" es ``oic``); SAML, ``fess-sso-saml``, y SPNEGO, ``fess-sso-spnego``.
 Las imágenes Docker incluyen los cuatro, pero las imágenes ``-slim`` no.
 Con los paquetes ZIP, RPM y DEB, instálelos desde [Sistema] > [Plugin] o con ``bin/fess-setup``.
 
 LDAP no es SSO.
-Los ajustes LDAP de [General] comprueban el ID y la contraseña introducidos en la página de inicio de sesión de Fess contra Active Directory u otro directorio similar, y obtienen los grupos a los que pertenece el usuario (:doc:`guide-05`).
+Los ajustes LDAP de [General] comprueban el ID y la contraseña introducidos en la página de inicio de sesión de |Fess| contra Active Directory u otro directorio similar, y obtienen los grupos a los que pertenece el usuario (:doc:`guide-05`).
 SPNEGO usa estos ajustes LDAP para obtener los grupos.
 
 **Qué configurar**
 
-- Instale el plugin, reinicie Fess y configure "Tipo de SSO" y los datos del IdP en [General]. La URL de retorno que se registra en el IdP es ``https://<host de Fess>/sso/`` (:doc:`guide-15`)
-- Si Fess está detrás de un proxy inverso que termina TLS, indique a Fess el esquema y el puerto externos (:doc:`guide-15`)
+- Instale el plugin, reinicie |Fess| y configure "Tipo de SSO" y los datos del IdP en [General]. La URL de retorno que se registra en el IdP es ``https://<host de Fess>/sso/`` (:doc:`guide-15`)
+- Si |Fess| está detrás de un proxy inverso que termina TLS, indique a |Fess| el esquema y el puerto externos (:doc:`guide-15`)
 - Si los usuarios que no han iniciado sesión no deben poder buscar, habilite "Requiere inicio de sesión" en [General]
 
 "Requiere inicio de sesión" afecta a algo más que la página de búsqueda.
@@ -148,12 +148,12 @@ SPNEGO usa estos ajustes LDAP para obtener los grupos.
 **Qué comprobar**
 
 - Al abrir ``/sso/`` se puede iniciar sesión a través del IdP, y los documentos visibles para cada departamento cambian según el diseño de la etapa 2 (:doc:`guide-15`)
-- Si ejecuta Fess en varios servidores, las sesiones persistentes (sticky sessions) están habilitadas en el balanceador de carga. De forma predeterminada, las sesiones de inicio de sesión se guardan en la memoria de cada Fess (la función que las guarda y comparte en OpenSearch con ``FESS_SESSION_STORE=opensearch`` es experimental)
+- Si ejecuta |Fess| en varios servidores, las sesiones persistentes (sticky sessions) están habilitadas en el balanceador de carga. De forma predeterminada, las sesiones de inicio de sesión se guardan en la memoria de cada |Fess| (la función que las guarda y comparte en OpenSearch con ``FESS_SESSION_STORE=opensearch`` es experimental)
 
 **Se puede avanzar cuando**
 
 - En "Búsquedas por rol y grupo" de la pestaña [Audiencia] de [Registro de búsqueda] aparecen filas de los grupos recibidos del IdP con la forma ``{group}<nombre del grupo>``
-- Si no aparecen filas de grupos, o bien los usuarios buscan sin iniciar sesión (se contabilizan en la fila ``{role}guest``), o bien los grupos no llegan a Fess
+- Si no aparecen filas de grupos, o bien los usuarios buscan sin iniciar sesión (se contabilizan en la fila ``{role}guest``), o bien los grupos no llegan a |Fess|
 - El número de usuarios de la pestaña [Resumen] no ha bajado mucho respecto al valor de referencia de la etapa 2. Compruebe con la columna "Usuarios" de "Búsquedas por rol y grupo" que ningún departamento ha dejado de usar la búsqueda por la introducción del inicio de sesión
 
 Etapa 4: añadir fuentes
@@ -221,12 +221,12 @@ Al mismo tiempo, haga posible volver a crear el mismo entorno.
 
 **Qué configurar**
 
-- Compruebe qué falta según los síntomas (:doc:`guide-14`). Un OutOfMemoryError en ``fess-crawler.log`` indica falta de memoria en la JVM del rastreador (``jvm.crawler.options``), y no se soluciona aumentando el heap del propio Fess (``FESS_HEAP_SIZE``)
-- Considere, en este orden: separar OpenSearch en otro servidor, convertirlo en un clúster de 3 nodos y ejecutar Fess en varios servidores (:doc:`guide-14`)
-- Si ejecuta Fess en varios servidores, deje el rastreo a uno solo. Configure tanto ``scheduler.target.name`` como "Objetivo" en [Sistema] > [Programador] (:doc:`guide-14`)
+- Compruebe qué falta según los síntomas (:doc:`guide-14`). Un OutOfMemoryError en ``fess-crawler.log`` indica falta de memoria en la JVM del rastreador (``jvm.crawler.options``), y no se soluciona aumentando el heap del propio |Fess| (``FESS_HEAP_SIZE``)
+- Considere, en este orden: separar OpenSearch en otro servidor, convertirlo en un clúster de 3 nodos y ejecutar |Fess| en varios servidores (:doc:`guide-14`)
+- Si ejecuta |Fess| en varios servidores, deje el rastreo a uno solo. Configure tanto ``scheduler.target.name`` como "Objetivo" en [Sistema] > [Programador] (:doc:`guide-14`)
 - Con varios servidores, mantenga iguales en todos ellos ``app.cipher.key``, ``fess_config.properties``, los ajustes de [General] y los plugins
 - Fije la etiqueta de la imagen Docker y las versiones de los plugins, y haga que los ajustes se puedan aplicar con fessctl y la API de administración (:doc:`guide-16`)
-- Para que varias organizaciones compartan un mismo Fess, combine hosts virtuales y roles. Los hosts virtuales por sí solos no son un control de acceso (:doc:`guide-13`)
+- Para que varias organizaciones compartan un mismo |Fess|, combine hosts virtuales y roles. Los hosts virtuales por sí solos no son un control de acceso (:doc:`guide-13`)
 
 **Qué comprobar**
 
@@ -239,7 +239,7 @@ Al mismo tiempo, haga posible volver a crear el mismo entorno.
 - En la pestaña [Rendimiento] de [Registro de búsqueda], la mediana, el p95 y el p99 del tiempo de respuesta son menores que antes de la ampliación, o no han subido aunque aumenten los usuarios
 - Busque los términos que aparecen en "Consultas más lentas" para distinguir si solo son lentos ciertos términos o si todo es lento
 
-Por cierto, como las sesiones de inicio de sesión se guardan de forma predeterminada en la memoria de cada Fess, se opera con las sesiones persistentes mencionadas antes.
+Por cierto, como las sesiones de inicio de sesión se guardan de forma predeterminada en la memoria de cada |Fess|, se opera con las sesiones persistentes mencionadas antes.
 Si define en todos los servidores la variable de entorno ``FESS_SESSION_STORE=opensearch``, puede guardar las sesiones en OpenSearch y compartirlas (experimental; `Compartir sesiones HTTP entre nodos <https://fess.codelibs.org/es/stable/config/session-store.html>`__).
 
 Etapa 7: funciones de IA
@@ -260,11 +260,11 @@ Añada primero las que se ajusten a su objetivo.
 - La búsqueda semántica encuentra documentos de significado cercano aunque no coincidan las palabras clave (:doc:`guide-18`). El proveedor de embeddings se elige con ``content_chunker.embedding.name``. El valor predeterminado ``opensearch`` usa un modelo de ML Commons de OpenSearch, mientras que ``ollama``, ``openai``, ``gemini`` y ``bedrock`` requieren el plugin ``fess-llm-*`` correspondiente
 - Para habilitarla en un entorno existente, vuelva a crear el índice y después genere los vectores de todos los documentos. Con modelos de pago por uso como OpenAI, el primer procesamiento genera un coste por todos los documentos
 - La búsqueda multimodal usa el plugin ``fess-webapp-multimodal`` y un servidor CLIP para buscar imágenes mediante texto (:doc:`guide-21`)
-- Estas dos no se pueden usar a la vez en un mismo Fess. Si necesita ambas, construya instancias de Fess separadas
+- Estas dos no se pueden usar a la vez en un mismo |Fess|. Si necesita ambas, construya instancias de |Fess| separadas
 
 **MCP**
 
-- Permite que los agentes de IA busquen en Fess (:doc:`guide-20`). Al instalar el plugin ``fess-webapp-mcp`` queda disponible ``/mcp``
+- Permite que los agentes de IA busquen en |Fess| (:doc:`guide-20`). Al instalar el plugin ``fess-webapp-mcp`` queda disponible ``/mcp``
 - Con el valor predeterminado ``mcp.auth.mode=none``, cualquiera que llegue a ``/mcp`` puede buscar como invitado. Antes de abrirlo dentro de la empresa, cambie el ajuste para que se autentique con tokens de acceso u otro método
 
 **Qué comprobar**

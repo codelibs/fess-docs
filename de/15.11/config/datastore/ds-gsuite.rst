@@ -890,8 +890,8 @@ Bei großen Dateimengen
 Berechtigungen und Zugriffskontrolle
 ====================================
 
-Wie Drive-Berechtigungen zu Fess-Rollen werden
-----------------------------------------------
+Wie Drive-Berechtigungen zu |Fess|-Rollen werden
+------------------------------------------------
 
 Die ACL eines Dokuments wird in drei Stufen aufgelöst, damit die Anzahl zusätzlicher
 API-Aufrufe proportional zur Anzahl der freigegebenen Ablagen bleibt und nicht zur Anzahl
@@ -929,7 +929,7 @@ Dokument übersprungen.
 Google Drive-Freigabeberechtigungen abbilden
 --------------------------------------------
 
-Google Drive-Freigabeeinstellungen auf Fess-Berechtigungen abbilden:
+Google Drive-Freigabeeinstellungen auf |Fess|-Berechtigungen abbilden:
 
 Parameter:
 

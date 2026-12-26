@@ -6,14 +6,14 @@ Introduction
 ============
 
 When a user searches for "I want my pay sent to a different bank" but the internal policy is titled "Procedure for changing your payroll account", keyword search will not find it.
-In Fess 15.10, "semantic search", which converts text into vectors that represent meaning and searches with them, is built into the core and works without a plugin (depending on where the embedding model runs, you add a plugin).
+In |Fess| 15.10, "semantic search", which converts text into vectors that represent meaning and searches with them, is built into the core and works without a plugin (depending on where the embedding model runs, you add a plugin).
 Semantic search is an Experimental feature and may change incompatibly or be removed in the future (see `Experimental Features <https://fess.codelibs.org/stable/config/experimental-features.html>`__).
 
 By following the steps in this article, you will be able to:
 
 - Tell when semantic search helps and when keyword search is enough
 - Run an environment with semantic search already configured, right away, using Docker
-- Configure ``content_chunker.*`` on an existing Fess and generate vectors with the indexer job
+- Configure ``content_chunker.*`` on an existing |Fess| and generate vectors with the indexer job
 - Check with the ``searcher`` field whether a search result was found by vector search
 
 Configuring AI search mode (RAG) is covered in :doc:`guide-19`.
@@ -21,7 +21,7 @@ Configuring AI search mode (RAG) is covered in :doc:`guide-19`.
 When Semantic Search Helps
 ==========================
 
-Semantic search in Fess does not replace keyword search (BM25).
+Semantic search in |Fess| does not replace keyword search (BM25).
 It works as a "hybrid search": it runs both keyword search and vector search, and merges the results into a single ranking with Rank Fusion (RRF).
 
 .. list-table::
@@ -40,8 +40,8 @@ It works as a "hybrid search": it runs both keyword search and vector search, an
 If the paraphrase combinations are limited, trying a synonym dictionary first is simpler.
 For how to register synonyms based on zero-hit terms in the search log, see :doc:`guide-08`.
 
-How It Works Inside Fess
-========================
+How It Works Inside |Fess|
+==========================
 
 #. The crawler registers documents in the index as usual. At this point there are no vectors.
 #. The scheduler job ``Content Chunk Vector Indexer`` finds unprocessed documents, splits the body text into chunks (fragments), creates an embedding vector for each chunk, and stores them in the ``content_chunk_vector`` field. The result is recorded in the ``content_chunk_status`` field.
@@ -55,9 +55,9 @@ Prerequisites
 
 **OpenSearch with the k-NN plugin**
 
-The search index created by Fess 15.10 contains a field of type ``knn_vector``, whether or not you use semantic search.
+The search index created by |Fess| 15.10 contains a field of type ``knn_vector``, whether or not you use semantic search.
 The Docker image ``ghcr.io/codelibs/fess-opensearch`` and the standard OpenSearch distribution include the k-NN plugin.
-With the minimal distribution, which does not include the k-NN plugin, the index cannot be created and Fess does not start.
+With the minimal distribution, which does not include the k-NN plugin, the index cannot be created and |Fess| does not start.
 
 **Embedding provider**
 
@@ -86,13 +86,13 @@ Select where the model that converts text into vectors runs with ``content_chunk
      - Plugin ``fess-llm-bedrock``
      - Uses an Amazon Bedrock embedding model
 
-Install the plugin with the same minor version as Fess (15.10.x), and restart Fess after installing it.
+Install the plugin with the same minor version as |Fess| (15.10.x), and restart |Fess| after installing it.
 OpenAI, Gemini, and Bedrock are pay-as-you-go, so the first job run incurs the charges for all existing documents at once.
 
 The Quickest Way: Try It with docker-semanticsearch
 ===================================================
 
-The docker-semanticsearch repository starts Fess 15.10 with semantic search already configured, using Docker Compose.
+The docker-semanticsearch repository starts |Fess| 15.10 with semantic search already configured, using Docker Compose.
 It automatically deploys a multilingual embedding model (``paraphrase-multilingual-MiniLM-L12-v2``, 384 dimensions) to OpenSearch ML Commons, and even enables the indexer job.
 
 ::
@@ -104,12 +104,12 @@ It automatically deploys a multilingual embedding model (``paraphrase-multilingu
     $ docker compose logs -f init-semantic init-fess-chunk
 
 ``setup.sh`` fetches the search page theme ``semanticlens`` from the ``fess-themes`` repository.
-The default of ``FESS_THEMES_REF`` is ``15.10.x``, so the theme is fetched from ``15.10.x``, the branch of ``fess-themes`` for Fess 15.10.
+The default of ``FESS_THEMES_REF`` is ``15.10.x``, so the theme is fetched from ``15.10.x``, the branch of ``fess-themes`` for |Fess| 15.10.
 
 The first startup takes a few minutes to download the model (about 490MB).
 It is ready when ``docker compose ps -a`` shows ``fess01`` as healthy and ``init-semantic`` and ``init-fess-chunk`` as ``Exited (0)``.
 
-After that, as with a regular Fess, create a crawl configuration in the admin console (``http://localhost:8080/admin``) and run the crawl.
+After that, as with a regular |Fess|, create a crawl configuration in the admin console (``http://localhost:8080/admin``) and run the crawl.
 In this setup, the indexer job runs every hour.
 To create vectors right away, open ``Content Chunk Vector Indexer`` in [System] > [Scheduler] and click [Start Now].
 
@@ -122,8 +122,8 @@ In addition to the settings explained later in this article, this setup uses the
 
 For how to change these values, see the Configuration section of the repository README.
 
-Enabling Semantic Search on an Existing Fess
-============================================
+Enabling Semantic Search on an Existing |Fess|
+==============================================
 
 Here, the steps are shown with Ollama's ``embeddinggemma`` (768 dimensions, multilingual) as an example.
 To use the built-in ``opensearch`` provider, instead of Steps 1 and 2, deploy a model to ML Commons and set ``content_chunker.embedding.name=opensearch`` and ``content_chunker.embedding.opensearch.model.id``.
@@ -132,7 +132,7 @@ The procedure is in "Setup Procedure (opensearch Provider Example)" of `Semantic
 Step 1: Install the Plugin
 --------------------------
 
-In [System] > [Plugin] > [Install], select version 15.10.x of ``fess-llm-ollama``, install it, and restart Fess.
+In [System] > [Plugin] > [Install], select version 15.10.x of ``fess-llm-ollama``, install it, and restart |Fess|.
 With Docker, specify ``FESS_PLUGINS=fess-llm-ollama:15.10.0`` for ``fess01`` in ``compose.yaml``.
 
 Step 2: Prepare the Embedding Model
@@ -176,21 +176,21 @@ Write the following:
     content_chunker.embedding.ollama.model=embeddinggemma
     content_chunker.search.enabled=true
 
-``api.url`` is the address of Ollama as seen from Fess.
-If Fess runs in Docker, ``localhost`` refers to the container itself, so change it to an address reachable from the container.
+``api.url`` is the address of Ollama as seen from |Fess|.
+If |Fess| runs in Docker, ``localhost`` refers to the container itself, so change it to an address reachable from the container.
 
 ``content_chunker.embedding.dimension`` must match the output dimension of the model.
 This value is written into the mapping when the index is created and cannot be changed afterward.
 
-Step 4: Restart Fess
---------------------
+Step 4: Restart |Fess|
+----------------------
 
-Changing ``content_chunker.search.enabled`` to ``true`` does not take effect until you restart (the other ``content_chunker.*`` settings are re-read while Fess is running).
+Changing ``content_chunker.search.enabled`` to ``true`` does not take effect until you restart (the other ``content_chunker.*`` settings are re-read while |Fess| is running).
 
 Step 5: Rebuild the Existing Index
 ----------------------------------
 
-In an environment where Fess has been started even once, the mapping with the new dimension has not been applied to the index.
+In an environment where |Fess| has been started even once, the mapping with the new dimension has not been applied to the index.
 In [System Info] > [Maintenance], under "Re-indexing", enable "Replace Aliases" and click [Start].
 This is not needed in a new environment where you completed Step 3 before the first startup.
 
@@ -316,7 +316,7 @@ The right value depends on the model and the documents, so adjust it while searc
 
 **Results change character in the latter part of page 2 and beyond**
 
-In the default setup, where fusion is done on the Fess side, only the first 100 documents (half of ``rank.fusion.window_size`` (default 200)) are ordered by the fused ranking, and results from the 101st onward are in keyword search order.
+In the default setup, where fusion is done on the |Fess| side, only the first 100 documents (half of ``rank.fusion.window_size`` (default 200)) are ordered by the fused ranking, and results from the 101st onward are in keyword search order.
 The hit count also increases by the number of documents found only by vector search.
 For how fusion works and the tuning options (``rank.fusion.rank_constant``, fusion on the OpenSearch side), see `Hybrid Search and Rank Fusion <https://fess.codelibs.org/stable/config/rank-fusion.html>`__.
 
@@ -327,7 +327,7 @@ AI search mode (RAG) can be used without enabling semantic search.
 For documents whose vectors have been created with ``content_chunker.enabled=true``, the body text used for the answer is narrowed down to the chunks closest to the question, so the relevant parts of even long documents can be passed to the LLM.
 For configuring AI search mode, see :doc:`guide-19`.
 
-Multimodal search (``fess-webapp-multimodal``), which searches images and text together, cannot be used at the same time as the text semantic search in this article on the same Fess.
+Multimodal search (``fess-webapp-multimodal``), which searches images and text together, cannot be used at the same time as the text semantic search in this article on the same |Fess|.
 For details, see :doc:`guide-21`.
 
 What to Read Next

@@ -431,7 +431,7 @@ Permissions et controle d'acces
 Reflet des permissions de partage Google Drive
 ----------------------------
 
-Reflet des parametres de partage Google Drive dans les permissions Fess :
+Reflet des parametres de partage Google Drive dans les permissions |Fess| :
 
 Parametres :
 

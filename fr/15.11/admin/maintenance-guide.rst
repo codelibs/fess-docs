@@ -89,11 +89,11 @@ Une reconstruction interrompue, par exemple parce que le processus est tué, peu
 
    Ne relancez pas la reconstruction avant d'avoir terminé la récupération. L'index incomplet servirait de source à la nouvelle reconstruction : les documents manquants ne reviendraient pas, même si celle-ci réussit. Si vous l'avez déjà relancée et qu'il existe plusieurs sauvegardes d'un même index, utilisez la sauvegarde et le message du journal de la première exécution en échec.
 
-   Bloquez l'accès externe jusqu'à la recopie des documents si le journal indique ``Failed to recreate index`` (ou si la reconstruction a été interrompue) et que ``fess_user.user`` n'apparaît pas dans la liste ou a été créé après la sauvegarde, ou si vous recréez ``fess_user.user`` à l'étape 3. Il peut être créé avec les données par défaut au démarrage de Fess, ou sans redémarrage par une tâche exécutée par Fess : l'utilisateur ``admin`` peut alors se connecter avec le mot de passe initial.
+   Bloquez l'accès externe jusqu'à la recopie des documents si le journal indique ``Failed to recreate index`` (ou si la reconstruction a été interrompue) et que ``fess_user.user`` n'apparaît pas dans la liste ou a été créé après la sauvegarde, ou si vous recréez ``fess_user.user`` à l'étape 3. Il peut être créé avec les données par défaut au démarrage de |Fess|, ou sans redémarrage par une tâche exécutée par |Fess| : l'utilisateur ``admin`` peut alors se connecter avec le mot de passe initial.
 
 Si les informations des utilisateurs n'ont pas pu être restaurées, il se peut que vous ne puissiez pas vous connecter à l'écran d'administration. Les étapes suivantes accèdent donc directement à OpenSearch. Remplacez ``http://localhost:9200`` par votre point d'accès et, si une authentification est requise, ajoutez des options telles que ``-u`` de curl. Utilisez les noms d'index et de sauvegarde indiqués dans le journal.
 
-Les copies de la reconstruction s'exécutent dans OpenSearch et peuvent continuer après l'arrêt de Fess. Avant l'étape 1, attendez qu'aucune copie ne soit en cours, c'est-à-dire que ``nodes`` soit vide dans la réponse à la requête suivante. Des nombres de documents comparés avant cela peuvent induire en erreur, et un index supprimé alors qu'une copie y écrit encore peut être recréé avec des mappings générés automatiquement.
+Les copies de la reconstruction s'exécutent dans OpenSearch et peuvent continuer après l'arrêt de |Fess|. Avant l'étape 1, attendez qu'aucune copie ne soit en cours, c'est-à-dire que ``nodes`` soit vide dans la réponse à la requête suivante. Des nombres de documents comparés avant cela peuvent induire en erreur, et un index supprimé alors qu'une copie y écrit encore peut être recréé avec des mappings générés automatiquement.
 
 .. code-block:: bash
 
@@ -113,17 +113,17 @@ Les copies de la reconstruction s'exécutent dans OpenSearch et peuvent continue
 
    Si aucun de ces cas ne s'applique, ou si vous avez un doute, passez à l'étape 3.
 
-3. Si l'index n'apparaît pas dans la liste, redémarrez Fess. L'index est créé au démarrage avec les bons mappings et les données par défaut. Si l'index existe, vérifiez ses mappings.
+3. Si l'index n'apparaît pas dans la liste, redémarrez |Fess|. L'index est créé au démarrage avec les bons mappings et les données par défaut. Si l'index existe, vérifiez ses mappings.
 
    .. code-block:: bash
 
        curl "http://localhost:9200/fess_user.user/_mapping?pretty"
 
-   Si les mappings sont vides, ou si un champ de type ``keyword`` dans la sauvegarde est de type ``text``, arrêtez Fess, supprimez cet index, puis redémarrez Fess. Sa suppression fait perdre ce qui y a été écrit depuis la reconstruction ; si vous en avez besoin, copiez-le d'abord dans un index portant un autre nom. Si les mappings sont corrects, conservez l'index même s'il lui manque des documents : l'étape 4 les ajoute.
+   Si les mappings sont vides, ou si un champ de type ``keyword`` dans la sauvegarde est de type ``text``, arrêtez |Fess|, supprimez cet index, puis redémarrez |Fess|. Sa suppression fait perdre ce qui y a été écrit depuis la reconstruction ; si vous en avez besoin, copiez-le d'abord dans un index portant un autre nom. Si les mappings sont corrects, conservez l'index même s'il lui manque des documents : l'étape 4 les ajoute.
 
-   N'exécutez pas l'étape 4 tant que l'index n'existe pas. Les mappings seraient générés automatiquement et Fess ne fonctionnerait pas correctement.
+   N'exécutez pas l'étape 4 tant que l'index n'existe pas. Les mappings seraient générés automatiquement et |Fess| ne fonctionnerait pas correctement.
 
-4. Recopiez les documents depuis la sauvegarde, et vérifiez que ``failures`` est vide dans la réponse. Utilisez la première requête ci-dessous pour un index qui ne contient que les données par défaut, comme un index que Fess a recréé au démarrage : il n'est pas restauré. Utilisez la seconde pour un index qui contient vos propres données mais moins de documents que la sauvegarde, ou si vous avez un doute : des documents peuvent manquer.
+4. Recopiez les documents depuis la sauvegarde, et vérifiez que ``failures`` est vide dans la réponse. Utilisez la première requête ci-dessous pour un index qui ne contient que les données par défaut, comme un index que |Fess| a recréé au démarrage : il n'est pas restauré. Utilisez la seconde pour un index qui contient vos propres données mais moins de documents que la sauvegarde, ou si vous avez un doute : des documents peuvent manquer.
 
    La première requête remplace les documents ayant le même ID par ceux de la sauvegarde, et les documents supprimés après la reconstruction réapparaissent. Les données par défaut absentes de la sauvegarde, par exemple un utilisateur ``admin`` que vous aviez supprimé, restent après la copie. Ajustez-les si nécessaire. Si l'index a été modifié depuis la création de la sauvegarde, enregistrez-le d'abord, par exemple en le copiant dans un index portant un autre nom, ou utilisez la seconde requête.
 
@@ -133,7 +133,7 @@ Les copies de la reconstruction s'exécutent dans OpenSearch et peuvent continue
          -H "Content-Type: application/json" \
          -d '{"source":{"index":"fess_user.user.backup.20261217182017543"},"dest":{"index":"fess_user.user"}}'
 
-   La seconde requête n'ajoute que les documents manquants. Les documents déjà présents dans l'index restent tels quels, y compris les données par défaut que Fess charge au démarrage : l'utilisateur ``admin``, les rôles ``admin`` et ``guest`` et les tâches planifiées par défaut. Vos modifications sur ceux-ci ne figurent alors que dans la sauvegarde : comparez-les avant de la supprimer. Les documents supprimés réapparaissent dans ce cas aussi.
+   La seconde requête n'ajoute que les documents manquants. Les documents déjà présents dans l'index restent tels quels, y compris les données par défaut que |Fess| charge au démarrage : l'utilisateur ``admin``, les rôles ``admin`` et ``guest`` et les tâches planifiées par défaut. Vos modifications sur ceux-ci ne figurent alors que dans la sauvegarde : comparez-les avant de la supprimer. Les documents supprimés réapparaissent dans ce cas aussi.
 
    .. code-block:: bash
 
@@ -147,7 +147,7 @@ Les copies de la reconstruction s'exécutent dans OpenSearch et peuvent continue
 
        curl -X DELETE "http://localhost:9200/fess_user.user.backup.20261217182017543"
 
-   Si la reconstruction a été interrompue, relancez-la après avoir traité toutes les sauvegardes de la liste, avec les mêmes index cibles (reconstruire seulement ``fess_config``, par exemple, ne débloque pas un index ``fess_user``). Un index d'utilisateurs peut continuer à refuser les écritures, de sorte que l'enregistrement d'un utilisateur, d'un rôle ou d'un groupe échoue. La reconstruction corrige ce problème. Jusqu'à ``coordinator.heartbeat.ttl`` (3 minutes par défaut) après l'arrêt de Fess, la demande peut être refusée parce que la reconstruction compte encore comme en cours ; réessayez alors plus tard.
+   Si la reconstruction a été interrompue, relancez-la après avoir traité toutes les sauvegardes de la liste, avec les mêmes index cibles (reconstruire seulement ``fess_config``, par exemple, ne débloque pas un index ``fess_user``). Un index d'utilisateurs peut continuer à refuser les écritures, de sorte que l'enregistrement d'un utilisateur, d'un rôle ou d'un groupe échoue. La reconstruction corrige ce problème. Jusqu'à ``coordinator.heartbeat.ttl`` (3 minutes par défaut) après l'arrêt de |Fess|, la demande peut être refusée parce que la reconstruction compte encore comme en cours ; réessayez alors plus tard.
 
 Recharger l'index des documents
 -------------------------------

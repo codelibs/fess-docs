@@ -1,28 +1,28 @@
-============================
-通过 MCP 让 AI 代理搜索 Fess
-============================
+==============================
+通过 MCP 让 AI 代理搜索 |Fess|
+==============================
 
 前言
 ====
 
-想让 Claude Code 等 AI 代理查阅公司内部文档时，如果代理能够直接调用 Fess 的搜索，就可以把已索引的文档直接作为依据。
+想让 Claude Code 等 AI 代理查阅公司内部文档时，如果代理能够直接调用 |Fess| 的搜索，就可以把已索引的文档直接作为依据。
 实现这一点的机制就是 MCP（Model Context Protocol）。
-在 Fess 中，安装插件 ``fess-webapp-mcp`` 后，会在 ``/mcp`` 上添加 MCP 服务器的端点。
+在 |Fess| 中，安装插件 ``fess-webapp-mcp`` 后，会在 ``/mcp`` 上添加 MCP 服务器的端点。
 
-本文介绍如何在 Fess 15.10 中安装该插件、将认证设为必需，并从 AI 代理进行连接，直到确认其正常工作。
+本文介绍如何在 |Fess| 15.10 中安装该插件、将认证设为必需，并从 AI 代理进行连接，直到确认其正常工作。
 
 完成本文的步骤后，将达到以下状态。
 
 - 可以用 ``curl`` 确认 ``/mcp`` 正在工作
 - 不带访问令牌的调用会被拒绝
 - 可以通过令牌的权限决定代理能够搜索的文档范围
-- 可以从 Claude Code 调用 Fess 的 ``search`` 工具
+- 可以从 Claude Code 调用 |Fess| 的 ``search`` 工具
 
 .. note::
 
    与 :doc:`guide-19` 中的 AI 搜索模式相比，调用方向正好相反。
-   在 AI 搜索模式下，由 Fess 调用 LLM（Ollama、OpenAI 等）来生成回答。Ollama 是为此运行 LLM 的环境，并不是 MCP 客户端。
-   而在 MCP 中，由外部 AI 代理把 Fess 作为搜索工具来调用，回答由代理一侧的 LLM 生成。
+   在 AI 搜索模式下，由 |Fess| 调用 LLM（Ollama、OpenAI 等）来生成回答。Ollama 是为此运行 LLM 的环境，并不是 MCP 客户端。
+   而在 MCP 中，由外部 AI 代理把 |Fess| 作为搜索工具来调用，回答由代理一侧的 LLM 生成。
 
 ``/mcp`` 提供的内容
 ===================
@@ -31,7 +31,7 @@
 搜索与搜索页面经过相同的处理，因此按角色过滤搜索结果的机制同样生效。
 
 15.10.0 版插件提供的内容如下。
-全部为只读，没有任何会修改 Fess 数据的操作。
+全部为只读，没有任何会修改 |Fess| 数据的操作。
 
 .. list-table::
    :header-rows: 1
@@ -68,9 +68,9 @@
 安装插件
 ========
 
-插件版本应与 Fess 的次版本号保持一致。
-Fess 15.10 请使用 ``fess-webapp-mcp`` 的 15.10.x。
-通过以下任一方式安装，安装后重启 Fess。
+插件版本应与 |Fess| 的次版本号保持一致。
+|Fess| 15.10 请使用 ``fess-webapp-mcp`` 的 15.10.x。
+通过以下任一方式安装，安装后重启 |Fess|。
 
 - 管理界面：在 [系统] > [插件] 中点击 [安装]，在 [远程] 选项卡中选择 ``fess-webapp-mcp`` 并安装
 - 命令行：``bin/fess-setup install plugin fess-webapp-mcp:15.10.0``
@@ -86,8 +86,8 @@ Fess 15.10 请使用 ``fess-webapp-mcp`` 的 15.10.x。
 
 .. warning::
 
-   升级 Fess 时，请在启动之前把此插件也替换为新版本。
-   如果旧版本插件的 jar 仍留在 ``WEB-INF/plugin`` 中，Fess 可能无法启动。例如，在保留 15.8 用 jar 的情况下启动 Fess 15.9，不仅是 ``/mcp``\ ，所有页面和 API 都会返回 404。已确认为 15.9.0 构建的插件在 15.10 上也能启动，但 ``bin/fess-setup check`` 会报告 FAIL，因此请替换为 15.10 用的版本。
+   升级 |Fess| 时，请在启动之前把此插件也替换为新版本。
+   如果旧版本插件的 jar 仍留在 ``WEB-INF/plugin`` 中，|Fess| 可能无法启动。例如，在保留 15.8 用 jar 的情况下启动 |Fess| 15.9，不仅是 ``/mcp``\ ，所有页面和 API 都会返回 404。已确认为 15.9.0 构建的插件在 15.10 上也能启动，但 ``bin/fess-setup check`` 会报告 FAIL，因此请替换为 15.10 用的版本。
    在命令行中，可以用 ``bin/fess-setup upgrade plugins`` 进行替换。
 
 重启后，如果日志文件 ``fess.log`` 中出现以下 WARN，说明端点已启用。
@@ -109,7 +109,7 @@ Fess 15.10 请使用 ``fess-webapp-mcp`` 的 15.10.x。
    在此状态下的试用请仅限于本地环境，并按下一节的说明将认证设为必需。
    另外，如果在 [系统] > [通用] 中启用了「需要登录」，此状态下的 ``/mcp`` 会以 HTTP 403 拒绝所有调用。这种情况下请直接进入下一节。
 
-假设 Fess 运行在 ``http://localhost:8080``，调用 ``server/discover``。
+假设 |Fess| 运行在 ``http://localhost:8080``，调用 ``server/discover``。
 
 ::
 
@@ -142,7 +142,7 @@ Fess 15.10 请使用 ``fess-webapp-mcp`` 的 15.10.x。
 将认证设为必需
 ==============
 
-切换到使用 Fess 访问令牌进行认证的 ``fess_token`` 模式。
+切换到使用 |Fess| 访问令牌进行认证的 ``fess_token`` 模式。
 另外还有使用外部授权服务器签发的 JWT 进行认证的 ``oauth`` 模式。
 其设置请参阅 README 中的“OAuth 2.1 reference”。
 
@@ -158,7 +158,7 @@ Fess 15.10 请使用 ``fess-webapp-mcp`` 的 15.10.x。
 设置 mcp.auth.mode
 ------------------
 
-``mcp.*`` 的设置全部从 Fess 的系统属性（``system.properties``）中读取。
+``mcp.*`` 的设置全部从 |Fess| 的系统属性（``system.properties``）中读取。
 写在 ``fess_config.properties`` 或 ``-Dfess.config.*`` 中会被忽略，既不报错也不输出日志。
 
 ZIP 版在 ``app/WEB-INF/conf/system.properties`` 中、RPM/DEB 版在 ``/etc/fess/system.properties`` 中添加以下一行。
@@ -229,7 +229,7 @@ Docker 版的 ``fess01`` 容器没有卷，写在容器内文件中的设置会�
 .. warning::
 
    请不要给代理用的令牌加上 ``{role}admin-api``。
-   拥有 ``{role}admin-api`` 的令牌可以调用 Fess 的全部 Admin API。
+   拥有 ``{role}admin-api`` 的令牌可以调用 |Fess| 的全部 Admin API。
    而且，用只有 ``{role}admin-api`` 的令牌执行 ``search`` 时，由于没有文档拥有此角色，结果为 0 条。
 
 使 ``get_index_stats`` 可用
@@ -281,7 +281,7 @@ Docker 版的 ``fess01`` 容器没有卷，写在容器内文件中的设置会�
      - ``true``
      - 也接受通过 ``initialize`` 连接的旧版（``2025-11-25`` / ``2025-06-18``）客户端
 
-以下两项与 ``mcp.*`` 不同，是 Fess 自身的 ``fess_config.properties`` 中的设置（Docker 版为 ``-Dfess.config.<键>``）。
+以下两项与 ``mcp.*`` 不同，是 |Fess| 自身的 ``fess_config.properties`` 中的设置（Docker 版为 ``-Dfess.config.<键>``）。
 
 - 经由其他主机上的反向代理时，请把代理的 IP 地址加入 ``rate.limit.trusted.proxies``\ （默认值 ``127.0.0.1,::1``）。不加入的话，经由代理的调用方会全部共享同一个上限
 - 从浏览器以其他源（Origin）调用时，除了 ``mcp.allowed.origins`` 之外，还要在 ``api.cors.allow.headers`` 中添加 ``MCP-Protocol-Version``、``Mcp-Method``、``Mcp-Name``。详情请参阅 README 中的“Browser clients”
@@ -301,7 +301,7 @@ Claude Code 可以用 ``2026-07-28`` 直接连接。
         --header "Authorization: Bearer <令牌>"
 
 执行 ``claude mcp list`` 会显示已注册的 ``fess``，也可以确认连接状态。
-如果向 Claude Code 提出“在 Fess 中搜索出差报销的流程”这样的请求，代理会用如下参数调用 ``search`` 工具，再用结果中的 ``doc_id`` 调用 ``get_document`` 读取正文。
+如果向 Claude Code 提出“在 |Fess| 中搜索出差报销的流程”这样的请求，代理会用如下参数调用 ``search`` 工具，再用结果中的 ``doc_id`` 调用 ``get_document`` 读取正文。
 
 .. code-block:: json
 
@@ -314,7 +314,7 @@ Claude Code 可以用 ``2026-07-28`` 直接连接。
       }
     }
 
-``fields`` 的 ``label`` 中指定 Fess 标签的值（不按标签筛选时省略）。
+``fields`` 的 ``label`` 中指定 |Fess| 标签的值（不按标签筛选时省略）。
 ``search`` 的参数还有 ``start``\ （分页）、``sort``\ （``last_modified.desc`` 等）、``lang`` 等。
 
 其他客户端
@@ -357,7 +357,7 @@ OpenCode、Codex CLI、Gemini CLI 等通过旧版（``initialize``）连接的�
 ========
 
 - 想按角色区分通过 MCP 公开的文档：:doc:`guide-05`
-- 想让 Fess 自身用 LLM 回答：:doc:`guide-19`
+- 想让 |Fess| 自身用 LLM 回答：:doc:`guide-19`
 - 想在关键词不一致时也能找到含义相近的文档：:doc:`guide-18`
 - 想在业务系统中使用搜索 API，或想按用途分别使用访问令牌：:doc:`guide-11`
 - 想统一设置 SSO 和访问保护：:doc:`guide-15`

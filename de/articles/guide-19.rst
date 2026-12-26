@@ -6,21 +6,21 @@ Einleitung
 ==========
 
 Statt Suchergebnisse einzeln zu öffnen und miteinander zu vergleichen, möchte man oft einfach eine Frage stellen wie „Bis wann muss die Reisekostenabrechnung eingereicht werden?“ und eine Antwort erhalten, die auf internen Dokumenten beruht.
-Der KI-Suchmodus von Fess (RAG-Chat) lässt Fess selbst nach Dokumenten suchen, die zur Frage passen, übergibt deren Inhalt an ein LLM (Large Language Model), das daraus eine Antwort erzeugt, und gibt diese zusammen mit Links auf die zugrunde gelegten Dokumente zurück.
+Der KI-Suchmodus von |Fess| (RAG-Chat) lässt |Fess| selbst nach Dokumenten suchen, die zur Frage passen, übergibt deren Inhalt an ein LLM (Large Language Model), das daraus eine Antwort erzeugt, und gibt diese zusammen mit Links auf die zugrunde gelegten Dokumente zurück.
 
 Der KI-Suchmodus ist eine experimentelle Funktion, die künftig inkompatibel geändert oder entfernt werden kann (siehe `Experimentelle Funktionen <https://fess.codelibs.org/de/stable/config/experimental-features.html>`__).
 
-Dieser Artikel zeigt, wie Sie den KI-Suchmodus unter Fess 15.10 in Betrieb nehmen, einschränken, wer ihn nutzen darf und auf welche Dokumente er sich stützt, und seine Funktion auf der Suchseite und über die API prüfen.
+Dieser Artikel zeigt, wie Sie den KI-Suchmodus unter |Fess| 15.10 in Betrieb nehmen, einschränken, wer ihn nutzen darf und auf welche Dokumente er sich stützt, und seine Funktion auf der Suchseite und über die API prüfen.
 Nach den Schritten dieses Artikels können Sie Folgendes:
 
 - Einen von vier LLM-Anbietern auswählen und das passende Plugin samt Einstellungen installieren
-- Ein LLM mit den Overlay-Compose-Dateien von docker-fess an Fess unter Docker anbinden
+- Ein LLM mit den Overlay-Compose-Dateien von docker-fess an |Fess| unter Docker anbinden
 - Einschränken, welche Benutzer den Chat verwenden dürfen und auf welche Dokumente sich die Antworten stützen
 - Auf der Suchseite, über ``/api/v2/chat`` und im Suchprotokoll prüfen, ob alles funktioniert
 
-Voraussetzung ist, dass Fess läuft und bereits Dokumente gecrawlt wurden.
+Voraussetzung ist, dass |Fess| läuft und bereits Dokumente gecrawlt wurden.
 Falls nicht, bereiten Sie dies mit den Schritten aus :doc:`guide-02` vor.
-Die semantische Suche, die Dokumente mit ähnlicher Bedeutung findet, wird in :doc:`guide-18` behandelt, und MCP, mit dem KI-Agenten in Fess suchen können, in :doc:`guide-20`.
+Die semantische Suche, die Dokumente mit ähnlicher Bedeutung findet, wird in :doc:`guide-18` behandelt, und MCP, mit dem KI-Agenten in |Fess| suchen können, in :doc:`guide-20`.
 
 So funktioniert der KI-Suchmodus
 ================================
@@ -48,14 +48,14 @@ Da für eine einzige Frage das LLM mehrmals aufgerufen wird, dauern Antworten l�
 An das LLM werden die Frage des Benutzers sowie der Inhalt oder Auszüge der bei der Suche gefundenen Dokumente gesendet.
 Prüfen Sie bei der Wahl des Anbieters, wohin diese Daten gehen.
 
-Gespräche werden über ``session_id`` identifiziert und im Speicher von Fess gehalten.
+Gespräche werden über ``session_id`` identifiziert und im Speicher von |Fess| gehalten.
 Standardmäßig wird ein Gespräch nach 30 Minuten ohne Aktivität verworfen (``rag.chat.session.timeout.minutes``), und pro Gespräch werden bis zu 30 Nachrichten aufbewahrt (``rag.chat.history.max.messages``).
-Auch ein Neustart von Fess löscht die Gespräche.
+Auch ein Neustart von |Fess| löscht die Gespräche.
 
 Einen LLM-Anbieter wählen
 =========================
 
-In Fess 15.10 wird die Anbindung an ein LLM für jeden Anbieter durch ein eigenes ``fess-llm-*``-Plugin bereitgestellt.
+In |Fess| 15.10 wird die Anbindung an ein LLM für jeden Anbieter durch ein eigenes ``fess-llm-*``-Plugin bereitgestellt.
 Welcher Anbieter verwendet wird, legen Sie mit ``rag.llm.name`` fest.
 
 .. list-table::
@@ -119,7 +119,7 @@ Der KI-Suchmodus funktioniert nur, wenn alle drei der folgenden Punkte erfüllt 
      - ``-Dfess.system.rag.llm.name=openai``; den API-Schlüssel in einer Umgebungsvariable wie ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY``
 
 Der Standardwert von ``rag.llm.name`` ist ``ollama``.
-Wenn Sie nur das OpenAI-Plugin installieren und ``rag.llm.name`` nicht ändern, sucht Fess fortwährend nach einem nicht vorhandenen Ollama-Client, und der KI-Suchmodus lässt sich nicht verwenden.
+Wenn Sie nur das OpenAI-Plugin installieren und ``rag.llm.name`` nicht ändern, sucht |Fess| fortwährend nach einem nicht vorhandenen Ollama-Client, und der KI-Suchmodus lässt sich nicht verwenden.
 In diesem Fall erscheint im Log die Warnung ``[LLM] LlmClient not found. componentName=ollamaLlmClient``.
 
 ``-Dfess.system.rag.llm.name`` ist ein Anfangswert, der nur verwendet wird, wenn ``system.properties`` keinen Wert enthält.
@@ -155,7 +155,7 @@ API-Schlüssel und Modellname werden aus ``OPENAI_API_KEY`` und ``OPENAI_MODEL``
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
           - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
 
-Die Plugins aus ``FESS_PLUGINS`` werden beim Start des Containers noch vor Fess installiert, ein separater Neustart ist daher nicht nötig.
+Die Plugins aus ``FESS_PLUGINS`` werden beim Start des Containers noch vor |Fess| installiert, ein separater Neustart ist daher nicht nötig.
 Läuft ``fess01`` bereits, wird ``fess01`` durch diesen Befehl neu erstellt, und Einstellungen, die Sie unter [Allgemein] geändert haben, gehen zusammen mit dem Container verloren.
 Geben Sie auch bei nachfolgenden Befehlen wie ``ps``, ``logs`` und ``down`` dieselben drei Dateien an.
 
@@ -171,7 +171,7 @@ Diese Datei setzt das Modell aus ``GEMINI_MODEL`` (``gemini-2.5-flash``, falls n
 Ein in der Umgebungsvariable ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` übergebener API-Schlüssel wird unter [Systeminformationen] > [Konfigurationsinformationen] maskiert angezeigt.
 Übergeben Sie ihn als JVM-Option wie ``-Dfess.config.rag.llm.openai.api.key``, erscheint der Schlüssel in der Prozessliste, weshalb beim Start eine Warnung in ``fess.log`` ausgegeben wird.
 Wenn der Zugang nach außen über einen internen Proxy erfolgen muss, ergänzen Sie ``-Dfess.config.http.proxy.host=...`` und ``-Dfess.config.http.proxy.port=...``.
-Die LLM-Plugins verwenden die gemeinsamen Proxy-Einstellungen von Fess.
+Die LLM-Plugins verwenden die gemeinsamen Proxy-Einstellungen von |Fess|.
 
 Unter Docker betreiben (Ollama)
 ===============================
@@ -202,7 +202,7 @@ Für diese Datei wird eine Umgebung mit installiertem NVIDIA Container Toolkit b
 Um es in einer Umgebung ohne GPU auszuprobieren, löschen Sie in der heruntergeladenen Datei den Abschnitt ``deploy:`` von ``ollama01``.
 Das Modell läuft dann auf der CPU, Antworten dauern also länger.
 
-Fess betrachtet Ollama nur dann als verfügbar, wenn das konfigurierte Modell in der Modellliste von Ollama (``/api/tags``) enthalten ist, und prüft dies standardmäßig alle 60 Sekunden.
+|Fess| betrachtet Ollama nur dann als verfügbar, wenn das konfigurierte Modell in der Modellliste von Ollama (``/api/tags``) enthalten ist, und prüft dies standardmäßig alle 60 Sekunden.
 Deshalb steht der KI-Suchmodus etwa eine Minute nach dem Herunterladen des Modells zur Verfügung.
 Die Kommentare am Anfang der Datei nennen einen anderen Dateinamen und Schritte zum Herunterladen von ``gpt-oss:20b``; folgen Sie jedoch den obigen Schritten.
 Um ein anderes Modell zu verwenden, laden Sie es mit ``ollama pull`` herunter und ergänzen ``-Dfess.config.rag.llm.ollama.model=<Modellname>`` in ``FESS_JAVA_OPTS``.
@@ -224,7 +224,7 @@ Ohne Docker konfigurieren (ZIP, RPM und DEB)
        rag.llm.openai.api.key=sk-...
        rag.llm.openai.model=gpt-5.4-mini
 
-3. Starten Sie Fess neu. Sowohl das Plugin als auch die Änderungen an ``fess_config.properties`` werden beim Neustart geladen
+3. Starten Sie |Fess| neu. Sowohl das Plugin als auch die Änderungen an ``fess_config.properties`` werden beim Neustart geladen
 4. Öffnen Sie [System] > [Allgemein], wählen Sie im Bereich „KI-Suche“ unter „LLM-Anbieter“ ``openai`` aus und klicken Sie auf [Aktualisieren]
 
 Der Bereich „KI-Suche“ wird nur angezeigt, wenn ``rag.chat.enabled=true`` gesetzt und mindestens ein LLM-Plugin geladen ist.
@@ -331,7 +331,7 @@ Häufige Stolperfallen
    * - [KI-Suche] wird nicht angezeigt
      - Prüfen Sie in dieser Reihenfolge: (1) Wird ``rag.chat.enabled=true`` übergeben? (2) Ist das Plugin installiert (``Installing`` im Log)? (3) Passt ``rag.llm.name`` zum installierten Plugin (Warnung ``LlmClient not found``)? (4) Ist der API-Schlüssel nicht leer bzw. wurde bei Ollama das Modell heruntergeladen? (5) Sind Sie selbst von den „Chat-Berechtigungen“ ausgeschlossen?
    * - Unter [Allgemein] fehlt der Bereich „KI-Suche“
-     - Entweder steht ``rag.chat.enabled`` noch auf ``false``, oder es ist kein LLM-Plugin geladen. Prüfen Sie, ob Sie Fess nach dem Setzen der Einstellung und der Installation des Plugins neu gestartet haben
+     - Entweder steht ``rag.chat.enabled`` noch auf ``false``, oder es ist kein LLM-Plugin geladen. Prüfen Sie, ob Sie |Fess| nach dem Setzen der Einstellung und der Installation des Plugins neu gestartet haben
    * - Nach ``down`` und ``up -d`` ist „LLM-Anbieter“ wieder auf dem alten Wert
      - Die Werte unter [Allgemein] werden in ``system.properties`` im Container ``fess01`` gespeichert und gehen verloren, wenn der Container neu erstellt wird. Legen Sie den Wert mit ``-Dfess.system.rag.llm.name`` in ``FESS_JAVA_OPTS`` fest
    * - Die API gibt ``403`` zurück
@@ -350,7 +350,7 @@ Weiterführende Artikel
 ======================
 
 - Dokumente mit ähnlicher Bedeutung in die Suchergebnisse aufnehmen, auch wenn die Stichwörter nicht übereinstimmen: :doc:`guide-18`
-- KI-Agenten wie Claude in Fess suchen lassen: :doc:`guide-20`
+- KI-Agenten wie Claude in |Fess| suchen lassen: :doc:`guide-20`
 - Durchsuchbare Dokumente nach Abteilung oder Rolle trennen: :doc:`guide-05`
 - Die Suchqualität anhand des Suchprotokolls verbessern: :doc:`guide-08`
 - Benutzer per SSO anmelden und jedem Benutzer andere Dokumente zeigen: :doc:`guide-15`

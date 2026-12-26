@@ -1,6 +1,6 @@
-==================================================
-Fess unter Windows mit Docker Desktop ausprobieren
-==================================================
+====================================================
+|Fess| unter Windows mit Docker Desktop ausprobieren
+====================================================
 
 Über diese Seite
 ================
@@ -25,8 +25,8 @@ Gehen Sie die folgenden Schritte der Reihe nach durch:
 
 1. Docker Desktop installieren
 2. Betriebssystem konfigurieren (vm.max_map_count anpassen)
-3. Fess-Startdateien herunterladen
-4. Fess starten und Betrieb überprüfen
+3. |Fess|-Startdateien herunterladen
+4. |Fess| starten und Betrieb überprüfen
 
 Installation von Docker Desktop
 ================================
@@ -80,8 +80,8 @@ OpenSearch benötigt für die Kernel-Einstellung ``vm.max_map_count`` mindestens
 Wenn OpenSearch nach einem Neustart von Windows oder Docker Desktop nicht mehr startet, prüfen Sie diesen Wert erneut.
 Informationen zu Linux und anderen Umgebungen finden Sie unter `Configure important host settings <https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/#configure-important-host-settings>`__ in der OpenSearch-Dokumentation.
 
-Einrichten von Fess
-===================
+Einrichten von |Fess|
+=====================
 
 Erstellen der Startdatei
 -------------------------
@@ -100,10 +100,10 @@ Sie können sie auch mit dem curl-Befehl wie folgt abrufen:
     curl -o compose.yaml https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose.yaml
     curl -o compose-opensearch3.yaml https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose-opensearch3.yaml
 
-Starten von Fess
-----------------
+Starten von |Fess|
+------------------
 
-Starten Sie Fess mit dem docker compose-Befehl.
+Starten Sie |Fess| mit dem docker compose-Befehl.
 
 Öffnen Sie die Eingabeaufforderung, navigieren Sie zu dem Ordner, in dem sich die Datei compose.yaml befindet, und führen Sie den folgenden Befehl aus:
 
@@ -148,10 +148,10 @@ Um eine erste Website zu crawlen und zu durchsuchen, fahren Sie mit :doc:`Crawl-
 Sonstiges
 =========
 
-Stoppen von Fess
-----------------
+Stoppen von |Fess|
+------------------
 
-Um Fess zu stoppen, führen Sie den folgenden Befehl im Ordner aus, in dem Sie Fess gestartet haben:
+Um |Fess| zu stoppen, führen Sie den folgenden Befehl im Ordner aus, in dem Sie |Fess| gestartet haben:
 
 .. code-block:: bash
 
@@ -185,7 +185,7 @@ So ändern Sie das Passwort nach der ersten Anmeldung erneut:
 Nächste Schritte
 ================
 
-Nach dem Einrichten von Fess können Sie mit folgender Dokumentation weiterarbeiten:
+Nach dem Einrichten von |Fess| können Sie mit folgender Dokumentation weiterarbeiten:
 
 - :doc:`quick-start` — Crawlen Sie Ihre erste Website und probieren Sie anschließend Ihre eigenen Daten aus
 - :doc:`15.10/install/run` — Detaillierte Anleitung zum Starten, Stoppen und Konfigurieren

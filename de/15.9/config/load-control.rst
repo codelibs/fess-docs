@@ -17,7 +17,7 @@ Laststeuerung-Konfiguration
 
 **Adaptive Laststeuerung** (``adaptive.load.control``):
 
-- Überwacht die System-CPU-Auslastung des Fess-Servers selbst
+- Überwacht die System-CPU-Auslastung des |Fess|-Servers selbst
 - Drosselt automatisch Hintergrundaufgaben wie Crawling, Indexierung, Suggest-Aktualisierungen und Thumbnail-Generierung
 - Wenn die CPU-Auslastung den Schwellenwert erreicht oder überschreitet, werden Verarbeitungsthreads angehalten und bei Unterschreitung fortgesetzt
 - Standardmäßig aktiviert (Schwellenwert=50)
@@ -188,7 +188,7 @@ Adaptive Laststeuerung
 ======================
 
 Die adaptive Laststeuerung passt die Verarbeitungsgeschwindigkeit von Hintergrundaufgaben
-automatisch basierend auf der System-CPU-Auslastung des Fess-Servers an.
+automatisch basierend auf der System-CPU-Auslastung des |Fess|-Servers an.
 
 Konfiguration
 -------------
@@ -205,7 +205,7 @@ Konfiguration
 Verhalten
 ---------
 
-- Überwacht die System-CPU-Auslastung des Servers, auf dem Fess läuft
+- Überwacht die System-CPU-Auslastung des Servers, auf dem |Fess| läuft
 - Wenn die CPU-Auslastung den Schwellenwert erreicht oder überschreitet, warten die betroffenen Verarbeitungsthreads, bis die CPU-Auslastung unter den Schwellenwert fällt
 - Wenn die CPU-Auslastung unter den Schwellenwert fällt, wird die Verarbeitung automatisch fortgesetzt
 
@@ -231,7 +231,7 @@ Verhalten
      - Adaptive Laststeuerung
    * - Überwachungsziel
      - OpenSearch CPU-Auslastung
-     - System-CPU-Auslastung des Fess-Servers
+     - System-CPU-Auslastung des |Fess|-Servers
    * - Steuerungsziel
      - HTTP-Anfragen (Web / API)
      - Hintergrundaufgaben
@@ -284,7 +284,7 @@ Crawling ist langsam
 **Lösungen**:
 
 1. Den Wert von ``adaptive.load.control`` erhöhen (z. B. 70)
-2. CPU-Ressourcen des Fess-Servers erweitern
+2. CPU-Ressourcen des |Fess|-Servers erweitern
 3. Auf 0 setzen, um die adaptive Laststeuerung zu deaktivieren (nicht empfohlen)
 
 Referenzinformationen

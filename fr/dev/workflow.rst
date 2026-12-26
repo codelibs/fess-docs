@@ -66,7 +66,7 @@ Pour une nouvelle fonctionnalité ou une correction de bug, créez un problème.
    - **Titre** : Description concise et claire
    - **Description** : Contexte détaillé, comportement attendu, comportement actuel
    - **Étapes de reproduction** : En cas de bug
-   - **Informations sur l'environnement** : OS, version Java, version Fess, etc.
+   - **Informations sur l'environnement** : OS, version Java, version |Fess|, etc.
 
 4. Cliquez sur ``Submit new issue``
 

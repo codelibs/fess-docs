@@ -2,10 +2,10 @@
 Related Projects
 ==================
 
-Projects Used by Fess
-=======================
+Projects Used by |Fess|
+=========================
 
-Fess is built on top of many open source projects.
+|Fess| is built on top of many open source projects.
 The main ones are listed below by purpose. We are grateful to every community behind them.
 
 Search Engine
@@ -208,7 +208,7 @@ Testing
 CodeLibs Projects
 -------------------
 
-These projects are developed and maintained by CodeLibs together with Fess.
+These projects are developed and maintained by CodeLibs together with |Fess|.
 
 .. list-table::
    :header-rows: 1
@@ -251,8 +251,8 @@ These projects are developed and maintained by CodeLibs together with Fess.
      - Admin console for OpenSearch (fork of elasticsearch-kopf)
      - https://github.com/codelibs/fess-kopf
    * - fessctl
-     - CLI tool that manages Fess through the admin API
+     - CLI tool that manages |Fess| through the admin API
      - https://github.com/codelibs/fessctl
    * - docker-fess
-     - Docker images and Compose files for Fess
+     - Docker images and Compose files for |Fess|
      - https://github.com/codelibs/docker-fess

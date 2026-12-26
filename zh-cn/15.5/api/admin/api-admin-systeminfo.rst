@@ -90,7 +90,7 @@ SystemInfo API是用于获取 |Fess| 系统信息的API。
    * - 字段
      - 说明
    * - ``fessVersion``
-     - Fess版本
+     - |Fess|\ 版本
    * - ``opensearchVersion``
      - OpenSearch版本
    * - ``javaVersion``

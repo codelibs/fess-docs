@@ -61,7 +61,7 @@ ZIP 버전(Windows)::
     C:\fess-15.10.0> bin\service.bat stop
     C:\fess-15.10.0> bin\service.bat remove
 
-디렉터리를 삭제하기 전에 Windows 서비스를 삭제하십시오. Fess를 서비스로 등록하지 않은 경우에는 ``fess.bat`` 와 OpenSearch를 실행 중인 콘솔에서 ``Ctrl+C`` 를 누릅니다.
+디렉터리를 삭제하기 전에 Windows 서비스를 삭제하십시오. |Fess|\ 를 서비스로 등록하지 않은 경우에는 ``fess.bat`` 와 OpenSearch를 실행 중인 콘솔에서 ``Ctrl+C`` 를 누릅니다.
 
 RPM/DEB 버전::
 
@@ -75,8 +75,8 @@ Docker 버전::
 ZIP 버전 제거
 =============================
 
-단계 1: Fess 삭제
----------------------
+단계 1: |Fess| 삭제
+-----------------------
 
 .. warning::
 
@@ -114,8 +114,8 @@ OpenSearch 설치 디렉터리를 삭제합니다::
 RPM 버전 제거
 ======================
 
-단계 1: Fess 제거
----------------------------------
+단계 1: |Fess| 제거
+-----------------------------------
 
 RPM 패키지를 제거합니다::
 
@@ -206,8 +206,8 @@ systemd 의 경우::
 DEB 버전 제거
 ======================
 
-단계 1: Fess 제거
----------------------------------
+단계 1: |Fess| 제거
+-----------------------------------
 
 DEB 패키지를 제거합니다::
 
@@ -394,14 +394,14 @@ DEB 버전::
 부분 제거
 ======================
 
-Fess만 삭제하고 OpenSearch 유지
------------------------------------
+|Fess|\ 만 삭제하고 OpenSearch 유지
+---------------------------------------
 
-OpenSearch 를 다른 애플리케이션에서도 사용하고 있는 경우 Fess 만 삭제할 수 있습니다.
+OpenSearch 를 다른 애플리케이션에서도 사용하고 있는 경우 |Fess| 만 삭제할 수 있습니다.
 
-1. Fess 중지
-2. Fess 패키지 또는 디렉터리 삭제(그 안에 OpenSearch를 설치한 경우에는 ``opensearch/`` 를 남겨 둡니다)
-3. Fess 데이터 디렉터리 삭제(``/var/lib/fess`` 등)
+1. |Fess| 중지
+2. |Fess| 패키지 또는 디렉터리 삭제(그 안에 OpenSearch를 설치한 경우에는 ``opensearch/`` 를 남겨 둡니다)
+3. |Fess| 데이터 디렉터리 삭제(``/var/lib/fess`` 등)
 4. OpenSearch 내에 생성된 |Fess| 의 인덱스 삭제
 
    |Fess| 인덱스의 이름은 ``fess`` 로 시작합니다(``fess.*``, ``fess_config.*``, ``fess_user.*``, ``fess_log.*``, ``fess_crawler.*``, ``fess_suggest*`` 등). 다음 명령으로 한꺼번에 삭제할 수 있습니다.
@@ -414,18 +414,18 @@ OpenSearch 를 다른 애플리케이션에서도 사용하고 있는 경우 Fes
 
 5. OpenSearch 는 삭제하지 않음
 
-OpenSearch만 삭제하고 Fess 유지
------------------------------------
+OpenSearch만 삭제하고 |Fess| 유지
+-------------------------------------
 
 .. warning::
 
-   OpenSearch 를 삭제하면 Fess 는 작동하지 않게 됩니다.
+   OpenSearch 를 삭제하면 |Fess| 는 작동하지 않게 됩니다.
    다른 OpenSearch 클러스터에 연결하도록 설정을 변경하십시오.
 
 1. OpenSearch 중지
 2. OpenSearch 패키지 또는 디렉터리 삭제
 3. OpenSearch 데이터 디렉터리 삭제(``/var/lib/opensearch`` 등)
-4. Fess 설정을 업데이트하여 다른 OpenSearch 클러스터 지정
+4. |Fess| 설정을 업데이트하여 다른 OpenSearch 클러스터 지정
 
 문제 해결
 ====================
@@ -493,4 +493,4 @@ OpenSearch만 삭제하고 Fess 유지
 
 - 새 버전을 설치하는 경우 :doc:`install` 참조
 - 데이터를 이전하는 경우 :doc:`upgrade` 참조
-- 대체 검색 솔루션을 검토하는 경우 Fess 공식 사이트 참조
+- 대체 검색 솔루션을 검토하는 경우 |Fess| 공식 사이트 참조

@@ -1,17 +1,17 @@
-======================================
-Was Fess kann und wie Sie es einführen
-======================================
+========================================
+Was |Fess| kann und wie Sie es einführen
+========================================
 
 Einführung
 ==========
 
 Interne Dokumente sind auf Websites, Dateiserver, Cloud-Speicher, SaaS-Dienste wie Chat- und Ticketsysteme sowie Datenbanken verteilt.
 Auch wenn jedes dieser Werkzeuge eine eigene Suche hat, lässt sich nicht über alle Orte hinweg auf einmal suchen.
-Fess ist ein Suchserver, der die Dokumente aus diesen Quellen in einem einzigen Index zusammenführt, sodass sie sich über eine Suchseite oder eine API durchsuchen lassen.
+|Fess| ist ein Suchserver, der die Dokumente aus diesen Quellen in einem einzigen Index zusammenführt, sodass sie sich über eine Suchseite oder eine API durchsuchen lassen.
 
-Dieser Artikel richtet sich an IT-Verantwortliche und Entwickler, die die Einführung von Fess erwägen, und erklärt Folgendes:
+Dieser Artikel richtet sich an IT-Verantwortliche und Entwickler, die die Einführung von |Fess| erwägen, und erklärt Folgendes:
 
-- Woraus Fess besteht und wie es funktioniert
+- Woraus |Fess| besteht und wie es funktioniert
 - Welche Funktionen von Haus aus verfügbar sind und welche zusätzliche Plugins benötigen
 - Welche Artikel Sie je nach Ziel als Nächstes lesen sollten
 
@@ -20,24 +20,24 @@ Die Einrichtungsschritte der einzelnen Funktionen werden in den jeweiligen Artik
 Von diesem Praxisleitfaden abgedeckte Version
 =============================================
 
-Alle Artikel dieses Praxisleitfadens beziehen sich auf Fess 15.10.
+Alle Artikel dieses Praxisleitfadens beziehen sich auf |Fess| 15.10.
 Feldnamen in der Oberfläche, Konfigurationsschlüssel und Standardwerte sind die von 15.10.
 
 Links auf die Referenzdokumentation beginnen mit ``https://fess.codelibs.org/de/stable/`` und verweisen auf die Dokumentation der aktuellen stabilen Version.
 Wenn Sie eine andere Version verwenden, ersetzen Sie ``stable`` in der URL durch die Versionsnummer (z. B. ``15.10``) und prüfen Sie Feldnamen und Standardwerte auf dieser Seite.
 
-Was ist Fess?
-=============
+Was ist |Fess|?
+===============
 
-Fess ist ein in Java geschriebener Open-Source-Volltextsuchserver.
+|Fess| ist ein in Java geschriebener Open-Source-Volltextsuchserver.
 Er steht unter der Apache License 2.0 und kann auch in kommerziellen Umgebungen kostenlos verwendet werden.
 
-Zum Speichern und Durchsuchen der Dokumente verwendet Fess OpenSearch.
-Fess 15.10 prüft beim Start das verbundene System und bricht den Start ab, wenn es sich nicht um OpenSearch 3 oder höher handelt.
-Mit OpenSearch 2 oder älter sowie mit Elasticsearch kann Fess keine Verbindung herstellen.
-Die bisher in Fess eingebettete Suchmaschine wurde in 15.9 entfernt, daher müssen Sie OpenSearch immer separat bereitstellen (in der Docker-Konfiguration wird ein OpenSearch-Container zusammen mit Fess gestartet).
+Zum Speichern und Durchsuchen der Dokumente verwendet |Fess| OpenSearch.
+|Fess| 15.10 prüft beim Start das verbundene System und bricht den Start ab, wenn es sich nicht um OpenSearch 3 oder höher handelt.
+Mit OpenSearch 2 oder älter sowie mit Elasticsearch kann |Fess| keine Verbindung herstellen.
+Die bisher in |Fess| eingebettete Suchmaschine wurde in 15.9 entfernt, daher müssen Sie OpenSearch immer separat bereitstellen (in der Docker-Konfiguration wird ein OpenSearch-Container zusammen mit |Fess| gestartet).
 
-Eine einzelne Fess-Instanz umfasst Folgendes:
+Eine einzelne |Fess|-Instanz umfasst Folgendes:
 
 - Crawler, die Dokumente sammeln (Web, Dateiserver und verschiedene Dienste über Plugins)
 - Eine Administrationsoberfläche, in der Sie Crawl-Einstellungen, Benutzer, Berechtigungen, Wörterbücher, Zeitpläne und mehr konfigurieren
@@ -45,12 +45,12 @@ Eine einzelne Fess-Instanz umfasst Folgendes:
 - APIs (``/api/v2/``), mit denen externe Systeme Suche und Vorschläge aufrufen können
 
 Die Suchseite wird von einem statischen Theme dargestellt, das HTML, CSS und JavaScript bündelt.
-Fess wird mit dem Theme ``bootstrap`` ausgeliefert; weitere Themes fügen Sie als ZIP-Datei unter [System] > [Theme] hinzu.
+|Fess| wird mit dem Theme ``bootstrap`` ausgeliefert; weitere Themes fügen Sie als ZIP-Datei unter [System] > [Theme] hinzu.
 
-Aufbau von Fess
-===============
+Aufbau von |Fess|
+=================
 
-Beim Betrieb von Fess sind die folgenden Komponenten beteiligt.
+Beim Betrieb von |Fess| sind die folgenden Komponenten beteiligt.
 
 .. list-table::
    :header-rows: 1
@@ -58,31 +58,31 @@ Beim Betrieb von Fess sind die folgenden Komponenten beteiligt.
 
    * - Komponente
      - Aufgabe
-   * - Fess selbst (Webanwendung)
+   * - |Fess| selbst (Webanwendung)
      - Stellt die Suchseite, die Administrationsoberfläche und die APIs bereit. Hier läuft auch der Scheduler, der Jobs wie Crawls zu den eingestellten Zeiten startet
    * - Crawler (separater Prozess)
-     - Crawl-Jobs werden als von Fess getrennte Java-Prozesse gestartet. Sie rufen Webseiten und Dateien ab, extrahieren den Text und registrieren ihn in OpenSearch. Auch die Jobs zum Erstellen von Vorschlägen, zum Erzeugen von Miniaturansichten und zum Erstellen von Vektoren für die semantische Suche laufen auf dieselbe Weise als separate Prozesse
+     - Crawl-Jobs werden als von |Fess| getrennte Java-Prozesse gestartet. Sie rufen Webseiten und Dateien ab, extrahieren den Text und registrieren ihn in OpenSearch. Auch die Jobs zum Erstellen von Vorschlägen, zum Erzeugen von Miniaturansichten und zum Erstellen von Vektoren für die semantische Suche laufen auf dieselbe Weise als separate Prozesse
    * - OpenSearch
      - Hält den Index der zu durchsuchenden Dokumente und führt die Suchen aus. Auch ein Großteil der in der Administrationsoberfläche registrierten Informationen, etwa Crawl-Einstellungen, Benutzer, Job-Logs und Suchlogs, wird hier gespeichert
 
-Da der Crawler ein separater Java-Prozess ist, wird sein Arbeitsspeicher getrennt von Fess selbst konfiguriert (behandelt in :doc:`guide-14`).
+Da der Crawler ein separater Java-Prozess ist, wird sein Arbeitsspeicher getrennt von |Fess| selbst konfiguriert (behandelt in :doc:`guide-14`).
 
 Bis Dokumente durchsuchbar sind, läuft Folgendes ab:
 
 1. Sie registrieren in der Administrationsoberfläche eine Crawl-Konfiguration (Ziel-URLs oder -Pfade, die Berechtigungen, die festlegen, wer die Ergebnisse sehen darf, usw.)
 2. Der Scheduler startet den Crawl-Job. Sie können ihn auch manuell in der Administrationsoberfläche mit [Jetzt starten] starten
 3. Der Crawler ruft die Dokumente ab, extrahiert den Text und registriert ihn zusammen mit den Berechtigungen in OpenSearch
-4. Wenn ein Benutzer sucht, filtert Fess die Ergebnisse nach den Rollen und Gruppen des Benutzers, bevor es sie zurückgibt
+4. Wenn ein Benutzer sucht, filtert |Fess| die Ergebnisse nach den Rollen und Gruppen des Benutzers, bevor es sie zurückgibt
 
 Den gesamten Ablauf vom Start mit Docker über das Crawlen bis zur Suche können Sie in :doc:`guide-02` selbst ausprobieren.
 
 Kernfunktionen und Plugins
 ==========================
 
-In Fess 15.10 werden viele Funktionen als von Fess getrennte Plugins bereitgestellt.
+In |Fess| 15.10 werden viele Funktionen als von |Fess| getrennte Plugins bereitgestellt.
 Ob die benötigten Plugins bereits installiert sind, hängt von der Installationsart ab.
 
-- Ein aus ZIP, RPM oder DEB installiertes Fess enthält keinerlei Plugins
+- Ein aus ZIP, RPM oder DEB installiertes |Fess| enthält keinerlei Plugins
 - Das Standard-Docker-Image (z. B. ``ghcr.io/codelibs/fess:15.10.0``) enthält die folgenden sieben Plugins vorinstalliert: ``fess-script-groovy``, ``fess-storage-s3``, ``fess-storage-gcs``, ``fess-sso-saml``, ``fess-sso-spnego``, ``fess-sso-entraid``, ``fess-sso-oidc``
 - Das schlanke Docker-Image (z. B. ``15.10.0-slim``) enthält keine Plugins
 
@@ -93,7 +93,7 @@ Die folgende Tabelle fasst die wichtigsten Funktionen und die dafür nötigen Pl
    :widths: 22 39 39
 
    * - Funktion
-     - Mit Fess allein verfügbar
+     - Mit |Fess| allein verfügbar
      - Benötigt ein Plugin
    * - Crawlen
      - Web (http und https), Dateisysteme, Dateiserver (SMB), FTP
@@ -102,7 +102,7 @@ Die folgende Tabelle fasst die wichtigsten Funktionen und die dafür nötigen Pl
      - Die Konfigurationsseite für Datenspeicher und der Mechanismus zu ihrer Ausführung
      - Ein Datenspeicher-Plugin (``fess-ds-*``) für jede einzubindende Quelle. Slack, Confluence und Jira, Google Drive, Microsoft 365, Box, Datenbanken, CSV, Git und mehr
    * - Anmeldung und Berechtigungen
-     - In Fess registrierte Benutzer, Rollen und Gruppen sowie die Anbindung an LDAP / Active Directory
+     - In |Fess| registrierte Benutzer, Rollen und Gruppen sowie die Anbindung an LDAP / Active Directory
      - SSO (``fess-sso-oidc`` für OpenID Connect, ``fess-sso-saml`` für SAML, ``fess-sso-entraid`` für Entra ID, ``fess-sso-spnego`` für SPNEGO)
    * - Skripte
      - JavaScript
@@ -125,8 +125,8 @@ Dafür ist ``fess-script-groovy`` erforderlich.
 Bei neu angelegten Datenspeicher-Konfigurationen ist der Skripttyp standardmäßig JavaScript.
 
 Plugins installieren Sie auf eine der folgenden Arten.
-Starten Sie Fess nach dem Installieren oder Entfernen eines Plugins neu.
-Die Plugin-Version richtet sich nach der Fess-Version (15.10.x für Fess 15.10).
+Starten Sie |Fess| nach dem Installieren oder Entfernen eines Plugins neu.
+Die Plugin-Version richtet sich nach der |Fess|-Version (15.10.x für |Fess| 15.10).
 
 - In der Administrationsoberfläche unter [System] > [Plugin] auf [Installieren] klicken und das Plugin aus der Liste auswählen
 - Auf der Kommandozeile ``bin/fess-setup install plugin <Plugin-Name>:<Version>`` ausführen
@@ -148,8 +148,8 @@ Die Schritte finden Sie unter `OCR-Konfiguration <https://fess.codelibs.org/de/s
 Die Installationsart wählen
 ===========================
 
-Fess wird als Docker-Image sowie als ZIP-, RPM- und DEB-Paket verteilt.
-Zum Ausprobieren ist Docker am schnellsten, weil Fess und OpenSearch gemeinsam gestartet werden.
+|Fess| wird als Docker-Image sowie als ZIP-, RPM- und DEB-Paket verteilt.
+Zum Ausprobieren ist Docker am schnellsten, weil |Fess| und OpenSearch gemeinsam gestartet werden.
 Die Schritte sind in :doc:`guide-02` beschrieben.
 
 Im Produktivbetrieb können Sie OpenSearch auch als separaten Server oder Cluster bereitstellen.
@@ -167,7 +167,7 @@ Wählen Sie die Zeile, die Ihrem Ziel am nächsten kommt, und lesen Sie die Arti
 
    * - Ziel
      - Zu lesende Artikel
-   * - Fess zuerst ausprobieren
+   * - |Fess| zuerst ausprobieren
      - :doc:`guide-02`
    * - Dateiserver durchsuchen
      - :doc:`file-server-search` → :doc:`guide-04` → :doc:`guide-05`

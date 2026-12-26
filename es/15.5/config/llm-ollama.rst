@@ -182,7 +182,7 @@ Ejemplo de configuracion cuando tanto |Fess| como Ollama se ejecutan en Docker.
 Servidor Ollama remoto
 ----------------------
 
-Cuando se ejecuta Ollama en un servidor diferente a Fess:
+Cuando se ejecuta Ollama en un servidor diferente a |Fess|:
 
 ::
 

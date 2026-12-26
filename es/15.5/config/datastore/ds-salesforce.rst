@@ -187,7 +187,7 @@ En Salesforce Setup:
 2. Hacer clic en "New Connected App"
 3. Ingresar informacion basica:
 
-   - Nombre de aplicacion conectada: Fess Crawler
+   - Nombre de aplicacion conectada: |Fess| Crawler
    - Nombre de API: Fess_Crawler
    - Email de contacto: your-email@example.com
 

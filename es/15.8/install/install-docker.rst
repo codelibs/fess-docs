@@ -32,7 +32,7 @@ Acerca de las Imágenes Docker
 
 Al iniciar |Fess| con Docker Compose, se ejecutan los siguientes dos contenedores:
 
-- **Fess** (``fess01``): El sistema de búsqueda de texto completo en sí
+- |Fess| (``fess01``): El sistema de búsqueda de texto completo en sí
 - **OpenSearch** (``search01``): El motor de búsqueda
 
 La imagen Docker oficial está publicada en `GitHub Container Registry <https://github.com/codelibs/docker-fess/pkgs/container/fess>`__.
@@ -71,11 +71,11 @@ Paso 2: Verificación del Archivo Docker Compose
 Contenido de ``compose.yaml``
 -------------------------------
 
-``compose.yaml`` contiene la configuración de Fess en sí (servicio ``fess01``).
+``compose.yaml`` contiene la configuración de |Fess| en sí (servicio ``fess01``).
 
 Elementos de configuración principales:
 
-- **Número de puerto**: Puerto de la interfaz web de Fess (predeterminado: 8080)
+- **Número de puerto**: Puerto de la interfaz web de |Fess| (predeterminado: 8080)
 - **Variables de entorno**: El destino de conexión de OpenSearch (``SEARCH_ENGINE_HTTP_URL``), la ruta del archivo de diccionario (``FESS_DICTIONARY_PATH``), entre otras
 - **Orden de inicio**: Se configura ``depends_on`` para que el inicio ocurra una vez que OpenSearch (``search01``) esté en un estado saludable
 
@@ -115,7 +115,7 @@ Paso 3: Inicio del Contenedor Docker
 Inicio Básico
 --------------
 
-Inicie Fess y OpenSearch con el siguiente comando:
+Inicie |Fess| y OpenSearch con el siguiente comando:
 
 ::
 
@@ -147,7 +147,7 @@ Verifique que los siguientes contenedores estén en ejecución:
 .. tip::
 
    El inicio puede tardar varios minutos. Primero OpenSearch (``search01``) debe alcanzar un estado saludable,
-   y luego se inicia Fess (``fess01``).
+   y luego se inicia |Fess| (``fess01``).
    Verifique el estado de cada contenedor con ``docker compose ... ps``; una vez que ``fess01`` esté en
    ejecución, podrá acceder a http://localhost:8080/ desde el navegador.
 
@@ -242,7 +242,7 @@ Todos los datos de |Fess| (índices, documentos rastreados, información de usua
 almacenan en OpenSearch.
 Dado que estos datos se persisten en los volúmenes de OpenSearch, se conservan aunque se eliminen los
 contenedores.
-El propio contenedor de Fess (``fess01``) no mantiene estado y no tiene un volumen dedicado.
+El propio contenedor de |Fess| (``fess01``) no mantiene estado y no tiene un volumen dedicado.
 
 Verificación de volúmenes::
 
@@ -250,7 +250,7 @@ Verificación de volúmenes::
 
 Volúmenes principales definidos en ``compose-opensearch3.yaml``:
 
-- ``search01_data``: Datos de índice de OpenSearch (incluye todos los datos de Fess)
+- ``search01_data``: Datos de índice de OpenSearch (incluye todos los datos de |Fess|)
 - ``search01_dictionary``: Archivos de diccionario
 
 .. note::
@@ -302,7 +302,7 @@ Variables de entorno principales:
    * - Variable de Entorno
      - Descripción
    * - ``FESS_HEAP_SIZE``
-     - Tamaño del heap de JVM de Fess (valor predeterminado de la imagen Docker: 512m)
+     - Tamaño del heap de JVM de |Fess| (valor predeterminado de la imagen Docker: 512m)
    * - ``FESS_JAVA_OPTS``
      - Especificación de opciones JVM adicionales (por ejemplo, sobrescribir configuraciones mediante ``-Dfess.config.*``)
    * - ``FESS_PLUGINS``
@@ -314,7 +314,7 @@ Variables de entorno principales:
    * - ``FESS_DICTIONARY_PATH``
      - Ruta del archivo de diccionario (directorio compartido con OpenSearch)
    * - ``FESS_PORT``
-     - Puerto en el que Fess escucha dentro del contenedor (valor predeterminado: 8080)
+     - Puerto en el que |Fess| escucha dentro del contenedor (valor predeterminado: 8080)
 
 Ejemplo::
 
@@ -337,7 +337,7 @@ Para reflejar la configuración en un entorno Docker, existen los siguientes mé
 Método 1: Montar Archivos de Configuración
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``/etc/fess`` también contiene otros archivos de configuración necesarios para el funcionamiento de Fess, por
+``/etc/fess`` también contiene otros archivos de configuración necesarios para el funcionamiento de |Fess|, por
 lo que si se reemplaza este directorio directamente mediante un montaje, el inicio fallará.
 En su lugar, se utiliza el directorio de anulación ``/opt/fess``, que se añade al principio del classpath
 (está vacío de forma predeterminada).
@@ -434,13 +434,13 @@ El repositorio ``docker-fess`` incluye, además de lo anterior, archivos Compose
    * - ``compose-dashboards3.yaml``
      - Agrega OpenSearch Dashboards (puerto 5601, para visualización de datos)
    * - ``compose-minio.yaml``
-     - Agrega MinIO (almacenamiento de objetos) y lo utiliza como destino de almacenamiento para la función de almacenamiento de Fess
+     - Agrega MinIO (almacenamiento de objetos) y lo utiliza como destino de almacenamiento para la función de almacenamiento de |Fess|
    * - ``vanilla/``
-     - Configuración que combina con un OpenSearch puro sin los plugins para Fess (algunas funciones, como la gestión de diccionarios, no están disponibles)
+     - Configuración que combina con un OpenSearch puro sin los plugins para |Fess| (algunas funciones, como la gestión de diccionarios, no están disponibles)
    * - ``snapshot/``
      - Configuración que utiliza imágenes de desarrollo (snapshot) (incluye configuraciones de clúster y combinaciones con Elasticsearch 8)
    * - ``multi-instance/``
-     - Configuración que inicia múltiples instancias de Fess compartiendo un solo OpenSearch
+     - Configuración que inicia múltiples instancias de |Fess| compartiendo un solo OpenSearch
 
 Configuración de Red Docker
 -----------------------------
@@ -551,7 +551,7 @@ Preguntas Frecuentes
 P: ¿Cuánto espacio en disco se necesita para descargar las imágenes?
 ------------------------------------------------------------------------
 
-R: Las imágenes de Fess y OpenSearch se descargan la primera vez que se inician, y en conjunto requieren
+R: Las imágenes de |Fess| y OpenSearch se descargan la primera vez que se inician, y en conjunto requieren
 aproximadamente varios GB de espacio en disco.
 Dependiendo del entorno de red, la descarga puede tardar cierto tiempo.
 
@@ -583,6 +583,6 @@ P: ¿Es posible una configuración de múltiples nodos?
 -------------------------------------------------------
 
 R: Sí, es posible. Puede configurar OpenSearch con múltiples nodos tomando como referencia
-``snapshot/compose-cluster.yaml`` del repositorio ``docker-fess``, o configurar múltiples instancias de Fess
+``snapshot/compose-cluster.yaml`` del repositorio ``docker-fess``, o configurar múltiples instancias de |Fess|
 que comparten un solo OpenSearch tomando como referencia ``multi-instance/``.
 Sin embargo, para entornos de producción se recomienda usar herramientas de orquestación como Kubernetes.

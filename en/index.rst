@@ -1,11 +1,11 @@
-===================================
-Open Source Full-Text Search Server Fess
-===================================
+==========================================
+Open Source Full-Text Search Server |Fess|
+==========================================
 
 Overview
 ====
 
-Fess is an open source **enterprise search server** built on OpenSearch — a **full-text search server that can be built in 5 minutes**. Fess crawls websites, file servers (SMB/FTP), and databases, and provides keyword, faceted, and role-based search out of the box. Optional plugins add **semantic (vector) search**, **hybrid search**, and an **AI search mode (RAG)** powered by LLMs such as Ollama, OpenAI, and Google Gemini.
+|Fess| is an open source **enterprise search server** built on OpenSearch — a **full-text search server that can be built in 5 minutes**. |Fess| crawls websites, file servers (SMB/FTP), and databases, and provides keyword, faceted, and role-based search out of the box. Optional plugins add **semantic (vector) search**, **hybrid search**, and an **AI search mode (RAG)** powered by LLMs such as Ollama, OpenAI, and Google Gemini.
 
 .. figure:: ../resources/images/en/demo-1.png
    :scale: 100%
@@ -48,7 +48,7 @@ Fess is an open source **enterprise search server** built on OpenSearch — a **
    Document Search
 
 It can run on any OS with Java or Docker execution environment.
-Fess is provided under the Apache License and is free software available at no cost.
+|Fess| is provided under the Apache License and is free software available at no cost.
 
 
 Downloads
@@ -139,9 +139,9 @@ If you have questions, please use the `forum <https://discuss.codelibs.org/c/fes
 Commercial Support
 ============
 
-Fess is an open source product provided under the Apache License and is free for personal and commercial use.
+|Fess| is an open source product provided under the Apache License and is free for personal and commercial use.
 
-If you need customization, implementation, or support services for Fess, please see `commercial support (paid) <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=en-index-support>`__.
+If you need customization, implementation, or support services for |Fess|, please see `commercial support (paid) <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=en-index-support>`__.
 Commercial support also handles performance tuning such as improving search quality and crawl speed.
 
 - `N2 Search <https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=en-index-n2search>`__ (Optimized commercial package of Fess)
@@ -155,7 +155,7 @@ Fess Site Search
 ================
 
 CodeLibs Project provides `Fess Site Search (FSS) <https://fss-generator.codelibs.org/>`__.
-You can embed Fess search pages into existing sites simply by placing JavaScript.
+You can embed |Fess| search pages into existing sites simply by placing JavaScript.
 FSS makes it easy to migrate from Google Site Search and Yahoo! Search Custom Search.
 If you need an affordable Fess server, please see `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=en-index-fss>`__.
 

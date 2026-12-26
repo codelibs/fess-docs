@@ -107,10 +107,10 @@ TAR.GZ 版でのインストール
           network.host: 0.0.0.0
           discovery.type: single-node
 
-ステップ 2: Fess のインストール
------------------------------
+ステップ 2: |Fess| のインストール
+---------------------------------
 
-1. Fess のダウンロードと展開
+1. |Fess| のダウンロードと展開
 
    `ダウンロードサイト <https://fess.codelibs.org/ja/downloads.html>`__ から TAR.GZ 版をダウンロードします。
 
@@ -120,7 +120,7 @@ TAR.GZ 版でのインストール
        $ tar -xzf fess-15.5.0.tar.gz
        $ cd fess-15.5.0
 
-2. Fess の設定
+2. |Fess| の設定
 
    ``bin/fess.in.sh`` を編集し、OpenSearch への接続情報を設定します。
 
@@ -201,10 +201,10 @@ RPM 版は、Red Hat Enterprise Linux、CentOS、Fedora などの RPM ベース�
       本番環境では ``plugins.security.disabled: true`` を使用しないでください。
       :doc:`security` を参照して、適切なセキュリティ設定を行ってください。
 
-ステップ 2: Fess のインストール
------------------------------
+ステップ 2: |Fess| のインストール
+---------------------------------
 
-1. Fess RPM のインストール
+1. |Fess| RPM のインストール
 
    `ダウンロードサイト <https://fess.codelibs.org/ja/downloads.html>`__ から RPM パッケージをダウンロードしてインストールします。
 
@@ -213,7 +213,7 @@ RPM 版は、Red Hat Enterprise Linux、CentOS、Fedora などの RPM ベース�
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.5.0/fess-15.5.0.rpm
        $ sudo rpm -ivh fess-15.5.0.rpm
 
-2. Fess の設定
+2. |Fess| の設定
 
    ``/usr/share/fess/bin/fess.in.sh`` を編集します。
 
@@ -291,10 +291,10 @@ DEB 版は、Debian、Ubuntu などの DEB ベースの Linux ディストリビ
       本番環境では ``plugins.security.disabled: true`` を使用しないでください。
       :doc:`security` を参照して、適切なセキュリティ設定を行ってください。
 
-ステップ 2: Fess のインストール
------------------------------
+ステップ 2: |Fess| のインストール
+---------------------------------
 
-1. Fess DEB のインストール
+1. |Fess| DEB のインストール
 
    `ダウンロードサイト <https://fess.codelibs.org/ja/downloads.html>`__ から DEB パッケージをダウンロードしてインストールします。
 
@@ -303,7 +303,7 @@ DEB 版は、Debian、Ubuntu などの DEB ベースの Linux ディストリビ
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.5.0/fess-15.5.0.deb
        $ sudo dpkg -i fess-15.5.0.deb
 
-2. Fess の設定
+2. |Fess| の設定
 
    ``/usr/share/fess/bin/fess.in.sh`` を編集します。
 
@@ -337,7 +337,7 @@ DEB 版は、Debian、Ubuntu などの DEB ベースの Linux ディストリビ
 1. **設定ファイルの確認**
 
    - OpenSearch の設定ファイル（opensearch.yml）
-   - Fess の設定ファイル（fess.in.sh）
+   - |Fess| の設定ファイル（fess.in.sh）
 
 2. **ディレクトリのパーミッション**
 
@@ -378,11 +378,11 @@ A: |Fess| は特定のバージョンの OpenSearch に依存しています。
 プラグインの互換性を確保するため、推奨されるバージョン（3.5.0）を使用することを強く推奨します。
 他のバージョンを使用する場合は、プラグインのバージョンも適切に調整する必要があります。
 
-Q: 複数の Fess インスタンスで同じ OpenSearch を共有できますか？
---------------------------------------------------------------
+Q: 複数の |Fess| インスタンスで同じ OpenSearch を共有できますか？
+-----------------------------------------------------------------
 
-A: 可能ですが、推奨されません。各 Fess インスタンスには専用の OpenSearch クラスターを用意することを推奨します。
-複数の Fess インスタンスで OpenSearch を共有する場合は、インデックス名の衝突に注意してください。
+A: 可能ですが、推奨されません。各 |Fess| インスタンスには専用の OpenSearch クラスターを用意することを推奨します。
+複数の |Fess| インスタンスで OpenSearch を共有する場合は、インデックス名の衝突に注意してください。
 
 Q: OpenSearch をクラスター構成にする方法は？
 ------------------------------------------

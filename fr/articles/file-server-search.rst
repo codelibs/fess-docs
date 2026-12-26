@@ -10,8 +10,8 @@ La recherche Windows ne fonctionne qu'à l'intérieur d'un seul dossier partagé
 La recherche plein texte intégrée à un NAS ne fonctionne pas non plus d'un appareil à l'autre.
 
 L'une des façons de résoudre ce problème consiste à mettre en place un serveur de recherche plein texte dédié aux serveurs de fichiers.
-Cette page résume les points à vérifier avant d'adopter Fess, un serveur de recherche plein texte open source, pour rechercher dans des serveurs de fichiers.
-Le contenu correspond à Fess 15.10.
+Cette page résume les points à vérifier avant d'adopter |Fess|, un serveur de recherche plein texte open source, pour rechercher dans des serveurs de fichiers.
+Le contenu correspond à |Fess| 15.10.
 
 Public visé
 ===========
@@ -20,12 +20,12 @@ Public visé
 - Les personnes qui envisagent une recherche plein texte et veulent savoir si elle peut être réalisée en open source
 - Les personnes qui veulent introduire une recherche sans casser les droits d'accès existants
 
-Fess est publié sous la licence Apache License 2.0 et peut être utilisé sans frais de licence.
+|Fess| est publié sous la licence Apache License 2.0 et peut être utilisé sans frais de licence.
 
 Où se trouvent les fichiers que l'on peut rechercher
 ====================================================
 
-L'exploration de fichiers de Fess prend en charge les protocoles suivants.
+L'exploration de fichiers de |Fess| prend en charge les protocoles suivants.
 Dans la console d'administration, ouvrez [Robot d'exploration] > [Système de fichiers] et indiquez dans « Chemins » l'emplacement où commence l'exploration.
 
 .. list-table:: Protocoles pris en charge
@@ -37,7 +37,7 @@ Dans la console d'administration, ouvrez [Robot d'exploration] > [Système de fi
      - Usage principal
    * - ``file``
      - ``file:/home/share/documents/``
-     - Répertoires du serveur qui exécute Fess, y compris les volumes NAS montés
+     - Répertoires du serveur qui exécute |Fess|, y compris les volumes NAS montés
    * - ``smb``
      - ``smb://fileserver.example.com/share/``
      - Partages de fichiers Windows et NAS qui partagent des fichiers via SMB
@@ -54,12 +54,12 @@ Dans la console d'administration, ouvrez [Robot d'exploration] > [Système de fi
      - ``gcs://bucket-name/prefix/``
      - Google Cloud Storage (nécessite le plugin ``fess-storage-gcs``)
 
-Les protocoles gérés par Fess lui-même sont déterminés par le paramètre ``crawler.file.protocols``, dont la valeur par défaut en 15.10 est ``file,smb,smb1,ftp``.
-En 15.9, ``s3`` et ``gcs`` ont été retirés de Fess lui-même et déplacés dans des plugins.
-Les deux plugins sont inclus dans l'image Docker ; pour un Fess installé à partir du ZIP ou des paquets RPM/DEB, installez-les depuis [Système] > [Plugin] et redémarrez Fess avant de les utiliser.
+Les protocoles gérés par |Fess| lui-même sont déterminés par le paramètre ``crawler.file.protocols``, dont la valeur par défaut en 15.10 est ``file,smb,smb1,ftp``.
+En 15.9, ``s3`` et ``gcs`` ont été retirés de |Fess| lui-même et déplacés dans des plugins.
+Les deux plugins sont inclus dans l'image Docker ; pour un |Fess| installé à partir du ZIP ou des paquets RPM/DEB, installez-les depuis [Système] > [Plugin] et redémarrez |Fess| avant de les utiliser.
 
 Pour rechercher dans des partages de fichiers Windows, utilisez ``smb``.
-Sauf configuration particulière côté Fess, ``smb`` négocie la version de connexion avec le serveur dans la plage allant de SMB1 à SMB 3.1.1.
+Sauf configuration particulière côté |Fess|, ``smb`` négocie la version de connexion avec le serveur dans la plage allant de SMB1 à SMB 3.1.1.
 ``smb1`` établit la connexion avec une autre implémentation (l'ancien jcifs) et n'est pas à choisir pour une nouvelle installation.
 
 Reprendre les droits d'accès existants
@@ -68,16 +68,16 @@ Reprendre les droits d'accès existants
 Lorsqu'on ajoute la recherche à des serveurs de fichiers, la plus grande inquiétude est que « des documents qui ne devraient pas être visibles apparaissent dans les résultats de recherche ».
 Si les dossiers partagés des ressources humaines ou de la comptabilité apparaissent dans les résultats de recherche de tous les employés, le système de recherche lui-même devient inutilisable.
 
-Fess résout ce problème en reprenant dans la recherche les droits d'accès du serveur de fichiers.
+|Fess| résout ce problème en reprenant dans la recherche les droits d'accès du serveur de fichiers.
 Toutefois, une configuration d'exploration nouvellement créée ne filtre pas encore les résultats selon les droits. Vérifiez impérativement le mécanisme ci-dessous ainsi que la section suivante, « Supprimer {role}guest des autorisations ».
 
 Fonctionnement
 --------------
 
-1. Lors de l'exploration, Fess lit l'ACL (liste de contrôle d'accès) de chaque fichier
+1. Lors de l'exploration, |Fess| lit l'ACL (liste de contrôle d'accès) de chaque fichier
 2. Les comptes et groupes autorisés à lire le fichier, ainsi que les comptes et groupes à qui la lecture est refusée, sont enregistrés comme « rôles » du document dans le champ ``role``
 3. Les valeurs saisies dans « Autorisations » de la configuration d'exploration sont ajoutées au même champ ``role``
-4. Au moment de la recherche, Fess les compare aux rôles de l'utilisateur connecté et ne renvoie que les documents auxquels il a accès
+4. Au moment de la recherche, |Fess| les compare aux rôles de l'utilisateur connecté et ne renvoie que les documents auxquels il a accès
 
 Dans le champ ``role``, les utilisateurs sont enregistrés avec ``1`` et les groupes avec ``2`` placés devant le nom (par exemple ``1taro`` et ``2sales``).
 Les entrées de refus reçoivent en plus le préfixe ``D`` (par exemple ``D2contractors``).
@@ -126,7 +126,7 @@ Les utilisateurs qui ont le rôle ``guest``, comme l'utilisateur intégré ``adm
 
 .. note::
 
-   Avec Docker, les paramètres enregistrés dans [Système] > [Général], y compris « Connexion requise », sont perdus lorsque le conteneur Fess est recréé.
+   Avec Docker, les paramètres enregistrés dans [Système] > [Général], y compris « Connexion requise », sont perdus lorsque le conteneur |Fess| est recréé.
    Sauvegardez-les et restaurez-les comme décrit dans :doc:`guide-15`.
    Pour que **Connexion requise** reste activé, ajoutez ``FESS_SYSTEM_LOGIN_REQUIRED=true`` sous ``environment`` de ``fess01``.
 
@@ -134,10 +134,10 @@ Faire correspondre les noms côté connexion
 ------------------------------------------
 
 Pour que ce mécanisme fonctionne de bout en bout, les utilisateurs qui recherchent doivent eux aussi posséder les mêmes rôles.
-Le document indique « les membres de ce groupe peuvent le lire » ; la correspondance est donc impossible si l'utilisateur qui recherche ne peut pas indiquer à Fess les groupes auxquels il appartient.
+Le document indique « les membres de ce groupe peuvent le lire » ; la correspondance est donc impossible si l'utilisateur qui recherche ne peut pas indiquer à |Fess| les groupes auxquels il appartient.
 
 C'est pourquoi une recherche qui respecte les droits suppose une intégration avec Active Directory ou LDAP.
-La configuration consiste à utiliser pour la connexion à Fess le même annuaire que celui qui sert à l'authentification sur les serveurs de fichiers.
+La configuration consiste à utiliser pour la connexion à |Fess| le même annuaire que celui qui sert à l'authentification sur les serveurs de fichiers.
 LDAP se configure dans [Système] > [Général].
 La procédure et la logique des rôles sont expliquées dans :doc:`guide-05`.
 
@@ -160,7 +160,7 @@ Remarques par protocole
 ``file``
    Si le système de fichiers ne fournit pas d'ACL (comme les systèmes de fichiers Linux courants), seuls deux rôles sont enregistrés : l'utilisateur et le groupe propriétaires.
    Un droit de lecture accordé aux « autres » ne devient pas un rôle.
-   Si vous montez un NAS sur le serveur Fess et l'explorez avec ``file``, c'est le propriétaire visible au point de montage qui est enregistré, et non les ACL du NAS.
+   Si vous montez un NAS sur le serveur |Fess| et l'explorez avec ``file``, c'est le propriétaire visible au point de montage qui est enregistré, et non les ACL du NAS.
    Explorez directement avec ``smb``, sans les monter, les serveurs de fichiers sur lesquels vous souhaitez filtrer selon les ACL.
 
 ``ftp``
@@ -169,7 +169,7 @@ Remarques par protocole
 Quels formats de fichier sont lus jusqu'au contenu
 ==================================================
 
-Fess utilise Apache Tika pour extraire le texte du contenu des fichiers.
+|Fess| utilise Apache Tika pour extraire le texte du contenu des fichiers.
 Comme le texte lui-même est indexé, et pas seulement le nom du fichier, vous pouvez retrouver « des documents dont vous avez oublié le titre ».
 
 Les principaux formats pris en charge sont les suivants.
@@ -184,7 +184,7 @@ Les principaux formats pris en charge sont les suivants.
 Pour la liste complète, consultez `Fichiers recherchables <https://fess.codelibs.org/fr/supported-files.html>`__.
 
 Les fichiers sans texte, comme les PDF images et les documents numérisés, ne permettent pas de rechercher dans leur contenu en l'état.
-Fess 15.10 permet d'activer l'OCR avec Tesseract, qui lit le texte des fichiers image, des images incorporées dans les documents Office et des PDF ne contenant pas de texte.
+|Fess| 15.10 permet d'activer l'OCR avec Tesseract, qui lit le texte des fichiers image, des images incorporées dans les documents Office et des PDF ne contenant pas de texte.
 L'OCR est désactivé par défaut.
 Installez ``tesseract`` sur l'hôte où s'exécute le robot d'exploration et définissez ``crawler.document.ocr.enabled=true``.
 Les PDF dont seules certaines pages sont des images numérisées ne sont pas pris en charge.
@@ -194,8 +194,8 @@ L'OCR allongeant la durée d'exploration, nous vous recommandons de vérifier d'
 Architecture et dimensionnement
 ===============================
 
-Fess utilise OpenSearch pour stocker l'index de recherche.
-À petite échelle, Fess et OpenSearch peuvent cohabiter sur le même serveur ; lorsque le nombre de fichiers cibles augmente, vous pouvez séparer OpenSearch en cluster.
+|Fess| utilise OpenSearch pour stocker l'index de recherche.
+À petite échelle, |Fess| et OpenSearch peuvent cohabiter sur le même serveur ; lorsque le nombre de fichiers cibles augmente, vous pouvez séparer OpenSearch en cluster.
 
 Pour estimer le dimensionnement, vérifier les points suivants en plus du nombre de fichiers rend l'estimation plus précise.
 
@@ -210,7 +210,7 @@ Pour les dossiers contenant beaucoup de documents volumineux, décidez avant le 
 Pour la configuration, consultez la section sur les paramètres de taille de fichier dans `Configuration du robot d'indexation <https://fess.codelibs.org/fr/stable/config/crawler-basic.html>`__.
 
 L'intervalle d'exploration demande aussi de l'attention.
-Fess supprime de l'index les documents qui n'ont été mis à jour par aucune exploration pendant un certain nombre de jours.
+|Fess| supprime de l'index les documents qui n'ont été mis à jour par aucune exploration pendant un certain nombre de jours.
 Ce nombre de jours correspond à « Supprimer les anciens documents » dans [Système] > [Général], et vaut 3 jours par défaut.
 La tâche par défaut « Default Crawler » s'exécute tous les jours, ce qui ne pose pas de problème ; mais si vous la réduisez par exemple à une fois par semaine, choisissez un nombre de jours supérieur à l'intervalle d'exécution.
 
@@ -224,7 +224,7 @@ Lorsque vous comparez des outils de recherche pour serveurs de fichiers, le choi
    :widths: 30 70
 
    * - Point à vérifier
-     - Avec Fess
+     - Avec |Fess|
    * - Peut-il rechercher sur plusieurs serveurs et NAS à la fois ?
      - En enregistrant plusieurs configurations d'exploration, vous pouvez rechercher sur l'ensemble depuis une seule zone de recherche
    * - Peut-il rechercher dans le contenu des fichiers ?
@@ -239,7 +239,7 @@ Lorsque vous comparez des outils de recherche pour serveurs de fichiers, le choi
 Étapes du déploiement
 =====================
 
-1. **Le faire tourner** — Démarrez Fess en suivant le `Guide de construction rapide <https://fess.codelibs.org/fr/quick-start.html>`__ ou :doc:`guide-02`
+1. **Le faire tourner** — Démarrez |Fess| en suivant le `Guide de construction rapide <https://fess.codelibs.org/fr/quick-start.html>`__ ou :doc:`guide-02`
 2. **Créer une configuration d'exploration** — Dans [Robot d'exploration] > [Système de fichiers], enregistrez un nom et des chemins. Si vous filtrez selon les ACL, supprimez ``{role}guest`` du champ « Autorisations » avant d'enregistrer
 3. **Configurer les identifiants** — Enregistrez le compte servant à accéder aux dossiers partagés dans [Robot d'exploration] > [Authentification de fichier], puis sélectionnez la configuration de l'étape 2 dans « Configuration de l'exploration de fichiers »
 4. **Vérifier les droits du compte d'exploration** — Côté serveur de fichiers, vérifiez que le compte peut lire à la fois le contenu et les droits d'accès des dossiers cibles
@@ -268,7 +268,7 @@ Si, à l'étape 3, les noms du champ ``role`` diffèrent de ceux côté LDAP, re
 Résumé
 ======
 
-- Fess est un serveur de recherche open source qui permet la recherche plein texte dans les serveurs de fichiers (SMB, FTP, local). S3 et GCS sont pris en charge par des plugins
+- |Fess| est un serveur de recherche open source qui permet la recherche plein texte dans les serveurs de fichiers (SMB, FTP, local). S3 et GCS sont pris en charge par des plugins
 - Pour les fichiers explorés via SMB, les droits d'accès enregistrés dans les ACL servent à filtrer les résultats de recherche. La lecture des ACL est activée par défaut
 - Tant que vous ne supprimez pas ``{role}guest`` du champ « Autorisations » de la configuration d'exploration, les utilisateurs non connectés voient tous les documents
 - Une recherche qui respecte les droits suppose une intégration avec Active Directory ou LDAP et la correspondance des noms des deux côtés
@@ -280,9 +280,9 @@ Articles à lire ensuite
 
 - Étapes pour rechercher ensemble dans plusieurs serveurs de fichiers et sites web internes : :doc:`guide-04`
 - Conception du filtrage des résultats par rôles et groupes : :doc:`guide-05`
-- Essayer Fess en local avec Docker : :doc:`guide-02`
-- Ce que Fess peut explorer d'autre : :doc:`connectors`
-- Faire fonctionner Fess sans accès à Internet : :doc:`self-hosted-offline-search`
+- Essayer |Fess| en local avec Docker : :doc:`guide-02`
+- Ce que |Fess| peut explorer d'autre : :doc:`connectors`
+- Faire fonctionner |Fess| sans accès à Internet : :doc:`self-hosted-offline-search`
 
 Références
 ==========

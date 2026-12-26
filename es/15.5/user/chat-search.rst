@@ -20,7 +20,7 @@ En lugar de pensar en palabras clave, puede hacer preguntas como en una conversa
 
 Ejemplos:
 
-- "Por favor explicame como instalar Fess"
+- "Por favor explicame como instalar |Fess|"
 - "Como hago para crawlear archivos?"
 - "Que hacer cuando no se muestran los resultados de busqueda?"
 
@@ -105,7 +105,7 @@ Las preguntas especificas obtienen respuestas mas apropiadas que las vagas.
    * - Pregunta vaga
      - Pregunta especifica
    * - Como configuro?
-     - Como cambio la configuracion de memoria de Fess?
+     - Como cambio la configuracion de memoria de |Fess|?
    * - Tengo un error
      - Aparece el error "indice no encontrado" al buscar
    * - Sobre el crawl
@@ -118,15 +118,15 @@ Incluir situacion o proposito ayuda a obtener respuestas mas apropiadas.
 
 Buenos ejemplos:
 
-- "Estoy ejecutando Fess en un entorno Docker. Como cambio la ubicacion de guardado de logs?"
-- "Es mi primera vez usando Fess. Que debo hacer primero?"
+- "Estoy ejecutando |Fess| en un entorno Docker. Como cambio la ubicacion de guardado de logs?"
+- "Es mi primera vez usando |Fess|. Que debo hacer primero?"
 
 Hacer preguntas paso a paso
 ---------------------------
 
 Los problemas complejos se entienden mejor haciendo preguntas paso a paso.
 
-1. "Puedo crawlear archivos compartidos con Fess?"
+1. "Puedo crawlear archivos compartidos con |Fess|?"
 2. "Explicame como conectar con protocolo SMB"
 3. "Que hago si la carpeta compartida requiere autenticacion?"
 

@@ -182,7 +182,7 @@ Exemple de configuration lorsque |Fess| et Ollama fonctionnent tous deux dans Do
 Serveur Ollama distant
 ----------------------
 
-Lorsqu'Ollama s'execute sur un serveur different de Fess :
+Lorsqu'Ollama s'execute sur un serveur different de |Fess| :
 
 ::
 

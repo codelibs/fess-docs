@@ -219,7 +219,7 @@ Durch Übergabe von ``executor`` an die ``execute()``-Methode des Jobs wird die 
 .. note::
    Ein geplantes Aufgaben-Skript wird als vollständiges Groovy-Skript in einem einzigen Durchlauf ausgewertet.
    Daher können Sie im Gegensatz zu Datenspeicher-Skripten ``import``-Anweisungen, mehrzeilige ``def``-Deklarationen und mehrzeilige Kontrollstrukturen verwenden.
-   Die nachfolgenden Beispiele unter „Java-Klassen verwenden“, „Zugriff auf Fess-Komponenten“, „Fehlerbehandlung“ und „Debugging und Protokollausgabe“ setzen ebenfalls diesen vollständigen Skript-Kontext voraus.
+   Die nachfolgenden Beispiele unter „Java-Klassen verwenden“, „Zugriff auf |Fess|-Komponenten“, „Fehlerbehandlung“ und „Debugging und Protokollausgabe“ setzen ebenfalls diesen vollständigen Skript-Kontext voraus.
 
 Crawl-Aufgabe ausführen
 ------------------------
@@ -262,7 +262,7 @@ Mehrere Aufgaben nacheinander ausführen
 Java-Klassen verwenden
 ======================
 
-Innerhalb von Groovy-Skripten können Sie Java-Standardbibliotheken und Fess-Klassen verwenden.
+Innerhalb von Groovy-Skripten können Sie Java-Standardbibliotheken und |Fess|-Klassen verwenden.
 
 Datum und Uhrzeit
 -----------------
@@ -299,10 +299,10 @@ HTTP-Kommunikation
    Der Zugriff auf externe Ressourcen beeinträchtigt die Leistung,
    halten Sie ihn daher auf ein Minimum.
 
-Zugriff auf Fess-Komponenten
-============================
+Zugriff auf |Fess|-Komponenten
+==============================
 
-Sie können mit ``container`` auf Fess-Komponenten zugreifen.
+Sie können mit ``container`` auf |Fess|-Komponenten zugreifen.
 
 System-Helfer
 -------------

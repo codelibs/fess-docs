@@ -60,7 +60,7 @@ So überprüfen Sie die Registrierung:
     setspn -L <AD-Zugriffsbenutzer>
 
 .. note::
-   Wenn Sie den Befehl auf dem Fess-Server ausgeführt haben, melden Sie sich nach der SPN-Registrierung von Windows ab und wieder an.
+   Wenn Sie den Befehl auf dem |Fess|-Server ausgeführt haben, melden Sie sich nach der SPN-Registrierung von Windows ab und wieder an.
 
 Grundkonfiguration
 ==================
@@ -325,7 +325,7 @@ Internet Explorer / Microsoft Edge
 1. Internetoptionen öffnen
 2. Registerkarte "Sicherheit" auswählen
 3. Auf "Sites" für die Zone "Lokales Intranet" klicken
-4. Auf "Erweitert" klicken und die Fess-URL hinzufügen
+4. Auf "Erweitert" klicken und die |Fess|-URL hinzufügen
 5. Auf "Stufe anpassen" für die Zone "Lokales Intranet" klicken
 6. Unter "Benutzerauthentifizierung" -> "Anmeldung" die Option "Automatische Anmeldung nur in der Intranetzone" auswählen
 7. Auf der Registerkarte "Erweitert" die Option "Integrierte Windows-Authentifizierung aktivieren" aktivieren
@@ -341,7 +341,7 @@ Mozilla Firefox
 
 1. ``about:config`` in die Adressleiste eingeben
 2. Nach ``network.negotiate-auth.trusted-uris`` suchen
-3. Die Fess-Server-URL oder Domäne setzen (z.B. ``https://fess-server.example.local``)
+3. Die |Fess|-Server-URL oder Domäne setzen (z.B. ``https://fess-server.example.local``)
 
 Konfigurationsbeispiele
 =======================
@@ -433,7 +433,7 @@ Häufige Probleme und Lösungen
 Authentifizierungsdialog erscheint
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- Überprüfen Sie, ob der Fess-Server in den Browser-Einstellungen zur Zone "Lokales Intranet" hinzugefügt wurde
+- Überprüfen Sie, ob der |Fess|-Server in den Browser-Einstellungen zur Zone "Lokales Intranet" hinzugefügt wurde
 - Überprüfen Sie, ob "Integrierte Windows-Authentifizierung aktivieren" aktiviert ist
 - Überprüfen Sie, ob der SPN korrekt registriert ist (``setspn -L <Benutzername>``)
 

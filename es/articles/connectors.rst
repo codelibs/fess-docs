@@ -1,17 +1,17 @@
-============================================
-Qué puede rastrear Fess: lista de conectores
-============================================
+==============================================
+Qué puede rastrear |Fess|: lista de conectores
+==============================================
 
 Introducción
 ============
 
-Esta página enumera las fuentes que Fess, un servidor de búsqueda empresarial de código abierto bajo la Apache License 2.0, puede hacer buscables.
+Esta página enumera las fuentes que |Fess|, un servidor de búsqueda empresarial de código abierto bajo la Apache License 2.0, puede hacer buscables.
 Para cada fuente, muestra qué se importa y si los permisos de la fuente vienen incluidos.
-El contenido se basa en Fess 15.10, y los plugins que aquí se enumeran están publicados como versión 15.10.0.
+El contenido se basa en |Fess| 15.10, y los plugins que aquí se enumeran están publicados como versión 15.10.0.
 
-Fess recopila el contenido de dos maneras.
+|Fess| recopila el contenido de dos maneras.
 
-- **Rastreo**: Fess sigue los enlaces de los sitios web y recorre los directorios de los servidores de archivos y del almacenamiento de objetos
+- **Rastreo**: |Fess| sigue los enlaces de los sitios web y recorre los directorios de los servidores de archivos y del almacenamiento de objetos
 - **Plugins de almacén de datos** (``fess-ds-*``): un plugin lee registros o archivos de un servicio a través de su API, de una base de datos o de un archivo
 
 Compruebe los permisos antes de rastrear
@@ -25,7 +25,7 @@ Para limitar quién ve qué, haga una de las siguientes cosas antes del primer r
 - Elimine ``{role}guest`` de **Permisos** e introduzca los grupos o roles que deban ver los documentos, o deje que los proporcionen los permisos de la fuente
 - Active **Requiere inicio de sesión** en **Sistema** → **General**, de modo que nadie pueda buscar sin iniciar sesión. Los usuarios con sesión iniciada no tienen el rol ``guest`` salvo que se les asigne, así que solo ven los documentos de cuyos demás roles dispongan. Un documento cuyo único rol sea ``guest`` queda entonces oculto para ellos
 
-Importar los permisos de una fuente es solo la mitad del trabajo: los usuarios que buscan deben tener en Fess los mismos nombres de usuario o de grupo, mediante LDAP, Active Directory o inicio de sesión único.
+Importar los permisos de una fuente es solo la mitad del trabajo: los usuarios que buscan deben tener en |Fess| los mismos nombres de usuario o de grupo, mediante LDAP, Active Directory o inicio de sesión único.
 Los permisos se escriben en el índice cuando se rastrea un documento, por lo que un cambio en la fuente no tiene efecto en la búsqueda hasta que el documento se vuelve a rastrear.
 El rol ``guest`` también se asigna al usuario integrado ``admin``, así que haga las pruebas con otros usuarios.
 
@@ -48,7 +48,7 @@ Estas fuentes se rastrean desde **Rastreador** → **Web** o **Rastreador** → 
      - Archivos de las rutas ``smb://`` y ``smb1://``
      - Sí, de forma predeterminada: la lista de control de acceso (ACL) de cada archivo. Los permisos del recurso compartido no se leen
    * - `Directorios locales y montados <https://fess.codelibs.org/es/stable/admin/fileconfig-guide.html>`__
-     - Archivos de las rutas ``file:`` del servidor Fess
+     - Archivos de las rutas ``file:`` del servidor |Fess|
      - Sí, de forma predeterminada: la ACL en Windows. En Linux, solo el propietario y el grupo del archivo, incluso cuando el grupo no tiene permiso de lectura; las ACL POSIX, incluidas las de un NAS montado, no se leen
    * - `Servidores FTP <https://fess.codelibs.org/es/stable/admin/fileconfig-guide.html>`__
      - Archivos de las rutas ``ftp://``
@@ -67,7 +67,7 @@ Las páginas que generan su contenido con JavaScript necesitan el `plugin de ras
 Plugins de almacén de datos
 ===========================
 
-Con los paquetes ZIP, RPM o DEB, los plugins de almacén de datos se añaden desde **Sistema** → **Plugin** (reinicie Fess después).
+Con los paquetes ZIP, RPM o DEB, los plugins de almacén de datos se añaden desde **Sistema** → **Plugin** (reinicie |Fess| después).
 Con Docker, indíquelos en ``FESS_PLUGINS``, por ejemplo ``fess-ds-slack:15.10.0``, porque los plugins instalados desde la consola de administración se pierden al volver a crear el contenedor.
 A continuación, cree una configuración en **Rastreador** → **Almacén de datos**.
 
@@ -151,4 +151,4 @@ Próximos pasos
 
 - Cómo funcionan los ajustes, los scripts, las etiquetas y la programación de los almacenes de datos: :doc:`datastore-basics`
 - Restringir los resultados por usuario y grupo: :doc:`guide-05`
-- Ejecutar Fess donde no hay acceso a Internet: :doc:`self-hosted-offline-search`
+- Ejecutar |Fess| donde no hay acceso a Internet: :doc:`self-hosted-offline-search`

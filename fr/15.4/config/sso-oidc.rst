@@ -210,8 +210,8 @@ Dépannage
 Problèmes courants et solutions
 -------------------------------
 
-Impossible de retourner à Fess après l'authentification
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Impossible de retourner à |Fess| après l'authentification
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Vérifiez que l'URI de redirection est correctement configurée côté OP
 - Assurez-vous que la valeur de ``oic.redirect.url`` ou ``oic.base.url`` correspond à la configuration de l'OP

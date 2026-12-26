@@ -851,8 +851,8 @@ Cas de nombreux fichiers
 Permissions et contrôle d'accès
 ===============================
 
-Conversion des permissions Drive en rôles Fess
-----------------------------------------------
+Conversion des permissions Drive en rôles |Fess|
+------------------------------------------------
 
 L'ACL d'un document est résolue en trois étapes, afin que le nombre d'appels d'API
 supplémentaires reste proportionnel au nombre de Drive partagés plutôt qu'au nombre de
@@ -890,7 +890,7 @@ document est ignoré.
 Reflet des permissions de partage Google Drive
 ----------------------------------------------
 
-Reflet des paramètres de partage Google Drive dans les permissions Fess :
+Reflet des paramètres de partage Google Drive dans les permissions |Fess| :
 
 Paramètres :
 

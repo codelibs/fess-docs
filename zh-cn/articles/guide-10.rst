@@ -1,20 +1,20 @@
-===================================
-Fess 生产运维：监控、备份与故障处理
-===================================
+=====================================
+|Fess| 生产运维：监控、备份与故障处理
+=====================================
 
 前言
 ====
 
-在企业内部发布 Fess 之后，运维人员常常会遇到下面这些情况：
+在企业内部发布 |Fess| 之后，运维人员常常会遇到下面这些情况：
 直到用户来询问才第一次发现搜索已经不可用；夜间爬取失败了好几天都没有察觉；重建服务器后设置没能恢复。
 
-本文介绍如何利用 Fess 15.10 自带的机制，为这些情况做好准备。
+本文介绍如何利用 |Fess| 15.10 自带的机制，为这些情况做好准备。
 
-- 通过 ``/api/v2/health`` 和 ``/api/admin/stats``，从外部监控工具检查 Fess 和 OpenSearch 的状态
+- 通过 ``/api/v2/health`` 和 ``/api/admin/stats``，从外部监控工具检查 |Fess| 和 OpenSearch 的状态
 - 将爬取结束、OpenSearch 状态变化和错误日志通过邮件、Slack、Google Chat 发送通知
 - 了解各个日志文件记录了什么、位于何处
 - 用 cron 获取设置的备份，并恢复到另一台服务器
-- 了解发生故障时应查看 Fess 的哪些页面和哪些日志
+- 了解发生故障时应查看 |Fess| 的哪些页面和哪些日志
 
 以代码方式管理设置的方法见 :doc:`guide-16`，随文档数和用户数增长进行扩展（包括堆的调整）的方法见 :doc:`guide-14`。
 示例命令以 :doc:`guide-02` 的 Docker 环境（``fess01`` 和 ``search01``）为前提。
@@ -26,7 +26,7 @@ ZIP 版和 RPM/DEB 版的不同之处会在相应位置另行说明。
 存活监控：/api/v2/health
 ------------------------
 
-Fess 提供了无需认证即可调用的健康检查 API。
+|Fess| 提供了无需认证即可调用的健康检查 API。
 
 ::
 
@@ -42,11 +42,11 @@ HTTP 状态码的含义如下。
    * - 状态码
      - 状态
    * - 200
-     - Fess 正常响应，且 OpenSearch 集群为 ``GREEN`` 或 ``YELLOW``
+     - |Fess| 正常响应，且 OpenSearch 集群为 ``GREEN`` 或 ``YELLOW``
    * - 503
-     - OpenSearch 集群为 ``RED``，或者 Fess 无法连接到 OpenSearch（``error.details.engine.status`` 为 ``UNAVAILABLE``）
+     - OpenSearch 集群为 ``RED``，或者 |Fess| 无法连接到 OpenSearch（``error.details.engine.status`` 为 ``UNAVAILABLE``）
    * - 无响应/超时
-     - Fess 进程已停止，或者 OpenSearch 没有响应、Fess 一直在等待
+     - |Fess| 进程已停止，或者 OpenSearch 没有响应、|Fess| 一直在等待
 
 在监控工具中，请以该状态码作为判断依据。
 使用 ``curl`` 时，加上 ``-f`` 后，返回 503 时退出码将不为 0。
@@ -93,8 +93,8 @@ Docker 中的 ``fess01`` 通过两种机制使用这个 API。
 
 读取这些值时，请注意以下两点。
 
-- ``jvm`` 是 Fess 本体（Web 应用）的 JVM 的值。爬取在另一个 JVM 进程中运行，因此爬虫的内存不足不会体现在这里。请在 ``fess-crawler.log`` 中确认（后述）
-- ``fs`` 是运行 Fess 的主机（Docker 中为容器）的文件系统。OpenSearch 数据区的剩余空间请直接向 OpenSearch 查询
+- ``jvm`` 是 |Fess| 本体（Web 应用）的 JVM 的值。爬取在另一个 JVM 进程中运行，因此爬虫的内存不足不会体现在这里。请在 ``fess-crawler.log`` 中确认（后述）
+- ``fs`` 是运行 |Fess| 的主机（Docker 中为容器）的文件系统。OpenSearch 数据区的剩余空间请直接向 OpenSearch 查询
 
 ::
 
@@ -105,7 +105,7 @@ Docker 中的 ``fess01`` 通过两种机制使用这个 API。
 接收通知
 --------
 
-Fess 的通知目标通过 [系统] > [通用] 中「通知」栏的 3 个项目进行设置。
+|Fess| 的通知目标通过 [系统] > [通用] 中「通知」栏的 3 个项目进行设置。
 
 - 「通知邮件」：收件人的邮件地址（多个地址用逗号分隔）
 - 「Slack Webhook URLs」：Slack 的 Incoming Webhook URL
@@ -127,7 +127,7 @@ Fess 的通知目标通过 [系统] > [通用] 中「通知」栏的 3 个项目
      - 调度器作业“Search Engine Monitor”每分钟查询一次 OpenSearch，在集群变为 ``RED`` 时以及从 ``RED`` 恢复时发送
      - 无
    * - 日志通知（主题 ``[FESS] ERROR Log Alert``）
-     - 作业“Log Notification”每 5 分钟汇总一次 Fess 和爬虫等输出的 ERROR（或指定级别及以上）日志并发送
+     - 作业“Log Notification”每 5 分钟汇总一次 |Fess| 和爬虫等输出的 ERROR（或指定级别及以上）日志并发送
      - 在 [通用] 中启用「Log Notification」，并选择「Log Notification Level」
 
 如果无法连接到 OpenSearch，“Search Engine Monitor”作业本身会失败，不会发送状态变化通知。
@@ -137,7 +137,7 @@ Fess 的通知目标通过 [系统] > [通用] 中「通知」栏的 3 个项目
 失败的计划作业会以 ``WARN``\ （``Failed to execute job: ...``）记录，因此如果也想得知作业失败，请将「Log Notification Level」设为 ``WARN``。
 这样一来，其他所有 ``WARN`` 也都会被通知。
 
-如果要通过邮件接收，需要在两个文件中设置 SMTP 服务器，然后重启 Fess。
+如果要通过邮件接收，需要在两个文件中设置 SMTP 服务器，然后重启 |Fess|。
 
 ::
 
@@ -168,7 +168,7 @@ Fess 的通知目标通过 [系统] > [通用] 中「通知」栏的 3 个项目
 日志文件的种类
 --------------
 
-Fess 按处理类型将日志输出到不同的文件。
+|Fess| 按处理类型将日志输出到不同的文件。
 请根据要调查的内容选择打开的文件。
 
 .. list-table::
@@ -178,7 +178,7 @@ Fess 按处理类型将日志输出到不同的文件。
    * - 文件
      - 内容
    * - ``fess.log``
-     - Fess 本体（搜索页面、管理页面、API、调度器）的日志。启动失败、连接 OpenSearch 的错误、导入备份失败等
+     - |Fess| 本体（搜索页面、管理页面、API、调度器）的日志。启动失败、连接 OpenSearch 的错误、导入备份失败等
    * - ``fess-crawler.log``
      - 爬虫进程的日志。每个 URL 的获取错误、认证失败、爬虫内存不足等
    * - ``audit.log``
@@ -194,7 +194,7 @@ Fess 按处理类型将日志输出到不同的文件。
 
 存放位置因安装方式而异。
 
-- ZIP 版：Fess 解压目录下的 ``logs/``
+- ZIP 版：|Fess| 解压目录下的 ``logs/``
 - RPM/DEB 版：``/var/log/fess/``
 - Docker：容器内的 ``/var/log/fess/``。``fess.log``、``fess-crawler.log``、``audit.log`` 等也会输出到标准输出，因此可以用 ``docker compose -f compose.yaml -f compose-opensearch3.yaml logs -f fess01`` 查看。重建容器后会丢失
 
@@ -211,7 +211,7 @@ Fess 按处理类型将日志输出到不同的文件。
 
 默认情况下，``fess.log`` 输出 WARN 及以上级别，``fess-crawler.log`` 输出 INFO 及以上级别。
 要让 ``fess.log`` 更详细，请将 [系统] > [通用] 中的「日志级别」提高到 ``INFO`` 或 ``DEBUG``。
-此更改在重启 Fess 后会恢复原状。
+此更改在重启 |Fess| 后会恢复原状。
 爬虫的日志级别由作业脚本决定。
 “Default Crawler”的脚本中包含 ``logLevel("info")``，在 [系统] > [调度器] 中将其改为 ``logLevel("debug")`` 后，从下一次爬取开始就会输出详细日志。
 调查结束后请改回原值。
@@ -228,7 +228,7 @@ API 密钥和 ``app.cipher.key`` 等值会被替换为 ``XXXXXXXX``，但日志�
 数据存放在哪里
 --------------
 
-Fess 的数据分布在 3 个地方。
+|Fess| 的数据分布在 3 个地方。
 通过 [系统信息] > [备份] 只能获取其中的第 1 种。
 
 .. list-table::
@@ -245,7 +245,7 @@ Fess 的数据分布在 3 个地方。
      - OpenSearch 的 ``fess.*`` 索引和 ``configsync`` 索引
      - OpenSearch 的快照（如果只备份字典，也可以复制文件）
    * - ``fess_config.properties``\ （包括 ``app.cipher.key``）、启动设置、已安装的插件
-     - Fess 服务器上的文件
+     - |Fess| 服务器上的文件
      - 复制文件，或使用配置管理
 
 只要恢复了设置，已爬取的文档就可以通过重新爬取来重建。
@@ -322,7 +322,7 @@ Fess 的数据分布在 3 个地方。
 
 - URL 末尾的 ``/`` 不能省略。由于文件名中含有点号，没有 ``/`` 时会被当作对静态文件的请求，返回 404
 - 如果 ``curl`` 不加 ``-f``，404 或错误响应也会被保存到文件中，脚本看起来像是成功了。这里用 ``-f`` 和 ``set -e`` 使脚本在失败时停止
-- 在 ZIP 版和 RPM/DEB 版中，请将 ``docker cp`` 这一行替换为复制 OpenSearch 端的字典目录（Fess 的 ``FESS_DICTIONARY_PATH`` 所指向的位置）
+- 在 ZIP 版和 RPM/DEB 版中，请将 ``docker cp`` 这一行替换为复制 OpenSearch 端的字典目录（|Fess| 的 ``FESS_DICTIONARY_PATH`` 所指向的位置）
 
 将脚本保存为 ``/usr/local/bin/fess-backup.sh`` 并赋予执行权限，然后登记到 root 的 crontab 中（以下是每天 2 点 30 分运行的示例）。
 
@@ -337,14 +337,14 @@ Fess 的数据分布在 3 个地方。
 记下 app.cipher.key
 -------------------
 
-Fess 15.10 会使用 ``fess_config.properties`` 中的 ``app.cipher.key``，对 Web 认证和文件认证的密码，以及保存在爬取配置和数据存储配置参数中的密码和密钥进行加密后保存。
+|Fess| 15.10 会使用 ``fess_config.properties`` 中的 ``app.cipher.key``，对 Web 认证和文件认证的密码，以及保存在爬取配置和数据存储配置参数中的密码和密钥进行加密后保存。
 它们在 ``*.bulk`` 中也保持加密状态。
 恢复到另一台服务器时，需要预先设置相同的 ``app.cipher.key``。
 如果密钥不同，就无法解密，``fess-crawler.log`` 中会记录 ``CipherFailureException``，使用这些认证信息的爬取会失败。
 
 ``fess_config.properties`` 在 ZIP 版中位于 ``app/WEB-INF/classes/``，在 RPM/DEB 版中位于 ``/etc/fess/``。
 如果修改过该值，请将此文件与 ``*.bulk`` 一样作为机密对待，并保管在其他位置。
-在 Docker 中修改该值时，请在 ``compose.yaml`` 中 ``fess01`` 的 ``environment`` 里指定 ``FESS_CONFIG_APP_CIPHER_KEY=<值>``\ 。值须为 16、24 或 32 字节（空值或其他长度时 Fess 无法启动）。
+在 Docker 中修改该值时，请在 ``compose.yaml`` 中 ``fess01`` 的 ``environment`` 里指定 ``FESS_CONFIG_APP_CIPHER_KEY=<值>``\ 。值须为 16、24 或 32 字节（空值或其他长度时 |Fess| 无法启动）。
 这样即使重建容器，也会使用相同的密钥。
 
 .. warning::
@@ -363,7 +363,7 @@ Fess 15.10 会使用 ``fess_config.properties`` 中的 ``app.cipher.key``，对 
 要使用快照，需要在 OpenSearch 端设置仓库路径（``path.repo``）。
 docker-fess 的 ``compose-opensearch3.yaml`` 中没有设置该项，使用时请自行添加。
 仓库的注册、快照的获取和恢复步骤请参阅 `索引管理 <https://fess.codelibs.org/zh-cn/stable/config/admin-index-backup.html>`__。
-恢复需要在 Fess 停止的状态下进行，并且必须先恢复 ``configsync``。
+恢复需要在 |Fess| 停止的状态下进行，并且必须先恢复 ``configsync``。
 
 恢复
 ====
@@ -383,8 +383,8 @@ docker-fess 的 ``compose-opensearch3.yaml`` 中没有设置该项，使用时�
 将设置恢复到另一台服务器的步骤
 ------------------------------
 
-1. 在迁移目标上安装相同版本的 Fess，并将 ``fess_config.properties`` 中的 ``app.cipher.key`` 设为与迁移源相同的值
-2. 安装迁移源上使用的插件（数据存储、SSO 等），然后重启 Fess
+1. 在迁移目标上安装相同版本的 |Fess|，并将 ``fess_config.properties`` 中的 ``app.cipher.key`` 设为与迁移源相同的值
+2. 安装迁移源上使用的插件（数据存储、SSO 等），然后重启 |Fess|
 3. 登录管理页面，打开 [系统信息] > [备份]
 4. 在「批量文件」中选择 ``fess_basic_config.bulk``，点击 [上传]。页面会显示“批量处理已启动。”
 5. 用同样的方法上传 ``fess_user.bulk`` 和 ``system.properties``。如果使用了用户标签，还要上传 ``fess_config.bulk``\ （迁移源的爬网信息和作业日志也会一并导入）
@@ -410,13 +410,13 @@ docker-fess 的 ``compose-opensearch3.yaml`` 中没有设置该项，使用时�
 应对故障
 ========
 
-下面汇总常见的症状以及在 Fess 中应检查的位置。
+下面汇总常见的症状以及在 |Fess| 中应检查的位置。
 
 搜索页面打不开，或 /api/v2/health 返回 503
 ------------------------------------------
 
 1. 检查 OpenSearch 的状态。如果 ``curl -s "http://localhost:9200/_cluster/health?pretty"`` 的 ``status`` 为 ``red``，则是 OpenSearch 端的问题。在 Docker 中请查看 ``docker compose -f compose.yaml -f compose-opensearch3.yaml logs search01``
-2. 如果 OpenSearch 正常而 Fess 没有响应，请检查 ``fess.log`` 中启动时的错误
+2. 如果 OpenSearch 正常而 |Fess| 没有响应，请检查 ``fess.log`` 中启动时的错误
 3. 如果刚从快照恢复后就变为 ``red``，可能是没有恢复 ``configsync``\ （见前文）
 
 爬取失败，或已索引的文档数减少
@@ -428,7 +428,7 @@ docker-fess 的 ``compose-opensearch3.yaml`` 中没有设置该项，使用时�
 4. 详细信息在 ``fess-crawler.log`` 中。用失败 URL 详情中的「线程名称」进行搜索，可以追踪当时前后的日志
 
 如果 ``fess-crawler.log`` 中有 ``OutOfMemoryError``，说明爬虫进程的堆不足。
-爬虫的堆由 ``fess_config.properties`` 中的 ``jvm.crawler.options``\ （默认 ``-Xmx512m``）决定，与 Fess 本体的堆相互独立。
+爬虫的堆由 ``fess_config.properties`` 中的 ``jvm.crawler.options``\ （默认 ``-Xmx512m``）决定，与 |Fess| 本体的堆相互独立。
 调整方法请参阅 :doc:`guide-14`。
 
 收不到通知
@@ -450,7 +450,7 @@ docker-fess 的 ``compose-opensearch3.yaml`` 中没有设置该项，使用时�
 ========
 
 - 想用脚本或 ``fessctl`` 管理设置：:doc:`guide-16`
-- 想调整堆，或将 OpenSearch、Fess 扩展为多台：:doc:`guide-14`
+- 想调整堆，或将 OpenSearch、|Fess| 扩展为多台：:doc:`guide-14`
 - 想通过 SSO、审计日志等加强访问保护：:doc:`guide-15`
 - 想根据搜索日志改进搜索质量：:doc:`guide-08`
 

@@ -1,21 +1,21 @@
 .. meta::
    :robots: noindex, follow
 
-========================================================================
-Building an OpenSearch-based Search Server with Fess - Role-based Search
-========================================================================
+==========================================================================
+Building an OpenSearch-based Search Server with |Fess| - Role-based Search
+==========================================================================
 
 .. warning::
 
-   **This article is outdated.** It was written for Fess 15.3. For current instructions, see :doc:`guide-05`.
+   **This article is outdated.** It was written for |Fess| 15.3. For current instructions, see :doc:`guide-05`.
 
 Introduction
 ========
 
-In this article, we will introduce the role-based search feature, which is one of the distinctive features of Fess.
+In this article, we will introduce the role-based search feature, which is one of the distinctive features of |Fess|.
 
-This article uses Fess 15.3.0 for the explanation.
-For information on how to build Fess, please refer to the\ :doc:`Introduction <article-1>`\.
+This article uses |Fess| 15.3.0 for the explanation.
+For information on how to build |Fess|, please refer to the\ :doc:`Introduction <article-1>`\.
 
 Target Audience
 ========
@@ -36,11 +36,11 @@ The content of this article has been tested in the following environment.
 Role-based Search
 ================
 
-Fess's role-based search is a feature that differentiates search results based on authenticated user information.
+|Fess|'s role-based search is a feature that differentiates search results based on authenticated user information.
 For example, sales staff member A with the sales department role will see search results containing sales department role information, but technical staff member B without the sales department role will not see it even when searching.
 By using this feature, you can implement search by department or position for users logged into portals or single sign-on environments.
 
-By default, Fess's role-based search can differentiate search results based on user information managed by Fess.
+By default, |Fess|'s role-based search can differentiate search results based on user information managed by |Fess|.
 It can also be used in conjunction with authentication information from LDAP or Active Directory.
 In addition to these authentication systems, role information can be obtained from the following locations:
 
@@ -52,17 +52,17 @@ In addition to these authentication systems, role information can be obtained fr
 
 4. J2EE authentication information
 
-For usage, in portal servers or agent-type single sign-on systems, authentication information can be passed to Fess by saving the authentication information in cookies for the domain and path where Fess is running during authentication.
-Also, in reverse proxy-type single sign-on systems, Fess can obtain role information by adding authentication information to request parameters or request headers when accessing Fess.
+For usage, in portal servers or agent-type single sign-on systems, authentication information can be passed to |Fess| by saving the authentication information in cookies for the domain and path where |Fess| is running during authentication.
+Also, in reverse proxy-type single sign-on systems, |Fess| can obtain role information by adding authentication information to request parameters or request headers when accessing |Fess|.
 By integrating with various authentication systems in this way, search results can be differentiated for each user.
 
 Settings for Using Role-based Search
 ====================================
 
-It is assumed that Fess 15.3.0 is installed.
+It is assumed that |Fess| 15.3.0 is installed.
 If you have not installed it yet, please refer to the\ :doc:`Introduction <article-1>`\ and install it.
 
-This time, we will explain role-based search using Fess's user management feature.
+This time, we will explain role-based search using |Fess|'s user management feature.
 
 Configuration Overview
 ----------
@@ -116,7 +116,7 @@ From User > User > New, create taro and hanako users with the following settings
 Verifying Registered Users
 ------------------
 
-With this configuration, three users - admin, taro, and hanako - can log in to Fess.
+With this configuration, three users - admin, taro, and hanako - can log in to |Fess|.
 Please confirm that you can log in with each user in order.
 When you access \http://localhost:8080/admin/ and log in with the admin user, the admin console will be displayed as usual.
 Next, log out the admin user. Click the button in the upper right corner of the admin console.
@@ -140,10 +140,10 @@ This time, we will use the following settings. The rest are defaults.
 
    * -
      - N2SM
-     - Fess
+     - |Fess|
    * - Name
      - N2SM
-     - Fess
+     - |Fess|
    * - URL
      - \https://www.n2sm.net/
      - \https://fess.codelibs.org/
@@ -184,8 +184,8 @@ Search Screen with eng Role
 Summary
 ======
 
-We introduced role-based search, which is one of Fess's security features.
-While we mainly explained role-based search using J2EE authentication information, the passing of authentication information to Fess is a general implementation that can accommodate various authentication systems.
+We introduced role-based search, which is one of |Fess|'s security features.
+While we mainly explained role-based search using J2EE authentication information, the passing of authentication information to |Fess| is a general implementation that can accommodate various authentication systems.
 Since search results can be differentiated by user attributes, it is possible to implement systems that require search based on viewing permissions, such as internal portal sites and shared folders.
 
 References

@@ -5,7 +5,7 @@ Suchprotokolle mit OpenSearch Dashboards analysieren
 Einleitung
 ==========
 
-In Fess 15.10 zeigt [Systeminformationen] > [Suchprotokoll] in der Administrationsoberfläche die Quote ohne Treffer, die Klickrate, die Verteilung der Klickpositionen, die Antwortzeiten, die Suchanzahl nach Wochentag und Uhrzeit sowie die Suchanzahl nach Rolle und Gruppe.
+In |Fess| 15.10 zeigt [Systeminformationen] > [Suchprotokoll] in der Administrationsoberfläche die Quote ohne Treffer, die Klickrate, die Verteilung der Klickpositionen, die Antwortzeiten, die Suchanzahl nach Wochentag und Uhrzeit sowie die Suchanzahl nach Rolle und Gruppe.
 Jede Tabelle lässt sich als CSV herunterladen.
 Wie Sie problematische Suchbegriffe finden und mit Synonymen oder Schlüsselübereinstimmungen beheben, beschreibt :doc:`guide-08`.
 
@@ -17,17 +17,17 @@ Folgende Auswertungen sind auf dieser Seite dagegen nicht möglich:
 - Ein Dashboard mit Diagrammen nach selbst gewählten Gesichtspunkten
 
 Such- und Klickprotokolle werden in OpenSearch-Indizes gespeichert, daher können Sie sie direkt in OpenSearch Dashboards auswerten.
-Dieser Artikel startet OpenSearch Dashboards mit den Compose-Dateien von docker-fess, importiert das mit Fess ausgelieferte Dashboard, prüft die Protokollfelder und erstellt anschließend die vier oben genannten Auswertungen.
+Dieser Artikel startet OpenSearch Dashboards mit den Compose-Dateien von docker-fess, importiert das mit |Fess| ausgelieferte Dashboard, prüft die Protokollfelder und erstellt anschließend die vier oben genannten Auswertungen.
 
 Vor dem Start: Zugriff beschränken
 ==================================
 
 In docker-fess läuft OpenSearch Dashboards wie OpenSearch selbst ohne das Security-Plugin.
 Wer Port 5601 erreicht, kann ohne Anmeldung alle Felder der Suchprotokolle lesen (Benutzer-IDs, IP-Adressen usw.).
-Außerdem lässt sich über Dev Tools jeder Index ändern oder löschen, einschließlich der Fess-Indizes für Benutzer und Einstellungen.
+Außerdem lässt sich über Dev Tools jeder Index ändern oder löschen, einschließlich der |Fess|-Indizes für Benutzer und Einstellungen.
 
 Machen Sie Port 5601 (und 9200) deshalb nur von den Rechnern der Administratoren aus erreichbar.
-Wenn Sie Auswertungen der Suchprotokolle auch Personen zeigen möchten, die keine Administratoren sind, veröffentlichen Sie nicht OpenSearch Dashboards, sondern legen in Fess unter [Benutzer] > [Rolle] eine Rolle mit dem Namen ``admin-searchlog-view`` an und weisen sie diesen Personen zu.
+Wenn Sie Auswertungen der Suchprotokolle auch Personen zeigen möchten, die keine Administratoren sind, veröffentlichen Sie nicht OpenSearch Dashboards, sondern legen in |Fess| unter [Benutzer] > [Rolle] eine Rolle mit dem Namen ``admin-searchlog-view`` an und weisen sie diesen Personen zu.
 Mit dieser Rolle kann man [Systeminformationen] > [Suchprotokoll] ansehen, aber keine Protokolle löschen.
 
 OpenSearch Dashboards starten
@@ -60,7 +60,7 @@ Gespeicherte Objekte wie Dashboards liegen im Index ``.kibana`` in OpenSearch; w
 Das mitgelieferte Dashboard importieren
 =======================================
 
-Fess enthält mit ``fess_log.ndjson`` eine Dashboard-Definition für Suchprotokolle.
+|Fess| enthält mit ``fess_log.ndjson`` eine Dashboard-Definition für Suchprotokolle.
 Bei Docker kopieren Sie sie aus dem Container.
 In der ZIP-Version liegt sie im entpackten Verzeichnis unter ``extension/kibana/fess_log.ndjson``.
 
@@ -109,11 +109,11 @@ Kommen später Felder hinzu (etwa wenn zum ersten Mal eine nach Label gefilterte
 Umgang mit Zeitangaben
 ----------------------
 
-Fess speichert Datum und Uhrzeit in UTC.
+|Fess| speichert Datum und Uhrzeit in UTC.
 OpenSearch Dashboards zeigt sie standardmäßig in der Zeitzone des Browsers an und teilt auch die Tage danach ein.
 Um sie in einer anderen Zeitzone zu sehen, stellen Sie ``dateFormat:tz`` unter [Dashboards Management] > [Advanced settings] auf Ihre Zeitzone um, zum Beispiel ``Asia/Tokyo``.
 
-Die Seite [Suchprotokoll] in Fess teilt die Tage nach der Zeitzone des Servers ein.
+Die Seite [Suchprotokoll] in |Fess| teilt die Tage nach der Zeitzone des Servers ein.
 Die Container von docker-fess verwenden standardmäßig UTC; vergleichen Sie die Tageswerte beider Seiten, können sie sich daher um die unterschiedlichen Tagesgrenzen verschieben.
 
 Protokollfelder
@@ -161,7 +161,7 @@ Die für Auswertungen am häufigsten verwendeten Felder sind folgende.
      - Der Cookie-Wert, der den Benutzer identifiziert, die IP-Adresse, der Browser, die verweisende Seite und der virtuelle Host
 
 Das Klickprotokoll (``fess_log.click_log``) wird geschrieben, wenn ein Link in den Suchergebnissen über ``/go/`` geöffnet wird.
-Für Anfragen, bei denen der Browser keine Fess-Sitzung hat (kein gültiges Sitzungs-Cookie sendet), wird es jedoch nicht geschrieben.
+Für Anfragen, bei denen der Browser keine |Fess|-Sitzung hat (kein gültiges Sitzungs-Cookie sendet), wird es jedoch nicht geschrieben.
 
 .. list-table::
    :header-rows: 1
@@ -338,7 +338,7 @@ Fehlerbehebung
    * - Die Anzahlen sind höher als auf der Seite [Suchprotokoll]
      - Ob ``fess_log*`` auch Klick- oder Chat-Protokolle mitzählt. Ob der Filter nach Zugriffstyp und die Zeitzone der Tagesgrenzen übereinstimmen
    * - Es werden wenige Klicks gezählt
-     - Die Links laufen nicht über ``/go/``, „Suchprotokoll“ unter [Allgemein] ist deaktiviert, oder der Browser öffnet ``/go/`` ohne Fess-Sitzung. Prüfen Sie auch die Voraussetzungen in :doc:`guide-08`
+     - Die Links laufen nicht über ``/go/``, „Suchprotokoll“ unter [Allgemein] ist deaktiviert, oder der Browser öffnet ``/go/`` ohne |Fess|-Sitzung. Prüfen Sie auch die Voraussetzungen in :doc:`guide-08`
 
 Weiterführende Artikel
 ======================

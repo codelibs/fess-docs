@@ -1,20 +1,20 @@
-===================================================
-Fess im Betrieb: Monitoring, Backup, Fehlerbehebung
-===================================================
+=====================================================
+|Fess| im Betrieb: Monitoring, Backup, Fehlerbehebung
+=====================================================
 
 Einleitung
 ==========
 
-Sobald Fess im Unternehmen freigegeben ist, geraten die Betreuer typischerweise in Situationen wie diese:
+Sobald |Fess| im Unternehmen freigegeben ist, geraten die Betreuer typischerweise in Situationen wie diese:
 Dass die Suche nicht mehr funktioniert, erfährt man erst durch Anfragen der Benutzer; dass der nächtliche Crawl fehlschlägt, bemerkt man tagelang nicht; und nach dem Neuaufbau eines Servers fehlen die Einstellungen.
 
-Dieser Artikel beschreibt, wie Sie sich mit den in Fess 15.10 vorhandenen Mechanismen auf solche Situationen vorbereiten.
+Dieser Artikel beschreibt, wie Sie sich mit den in |Fess| 15.10 vorhandenen Mechanismen auf solche Situationen vorbereiten.
 
-- Den Zustand von Fess und OpenSearch mit ``/api/v2/health`` und ``/api/admin/stats`` von einem externen Monitoring-Werkzeug aus prüfen
+- Den Zustand von |Fess| und OpenSearch mit ``/api/v2/health`` und ``/api/admin/stats`` von einem externen Monitoring-Werkzeug aus prüfen
 - Das Ende von Crawls, Statusänderungen von OpenSearch und Fehlerprotokolle per E-Mail, Slack oder Google Chat melden lassen
 - Wissen, welche Protokolldatei was enthält und wo sie liegt
 - Sicherungen der Einstellungen per cron erstellen und auf einem anderen Server wiederherstellen
-- Wissen, welche Bildschirme und Protokolle von Fess bei einer Störung zu prüfen sind
+- Wissen, welche Bildschirme und Protokolle von |Fess| bei einer Störung zu prüfen sind
 
 Wie Sie Einstellungen als Code verwalten, behandelt :doc:`guide-16`; die Skalierung bei wachsender Zahl von Dokumenten und Benutzern (einschließlich der Heap-Anpassung) behandelt :doc:`guide-14`.
 Die Beispielbefehle setzen die Docker-Umgebung aus :doc:`guide-02` voraus (``fess01`` und ``search01``).
@@ -26,7 +26,7 @@ Unterschiede bei der ZIP-Version und den RPM/DEB-Paketen werden jeweils an Ort u
 Verfügbarkeitsüberwachung: /api/v2/health
 -----------------------------------------
 
-Fess bietet eine Health-Check-API, die ohne Authentifizierung aufgerufen werden kann.
+|Fess| bietet eine Health-Check-API, die ohne Authentifizierung aufgerufen werden kann.
 
 ::
 
@@ -42,11 +42,11 @@ Die HTTP-Statuscodes bedeuten Folgendes.
    * - Status
      - Zustand
    * - 200
-     - Fess antwortet, und der OpenSearch-Cluster ist ``GREEN`` oder ``YELLOW``
+     - |Fess| antwortet, und der OpenSearch-Cluster ist ``GREEN`` oder ``YELLOW``
    * - 503
-     - Der OpenSearch-Cluster ist ``RED``, oder Fess kann keine Verbindung zu OpenSearch herstellen (``error.details.engine.status`` ist ``UNAVAILABLE``)
+     - Der OpenSearch-Cluster ist ``RED``, oder |Fess| kann keine Verbindung zu OpenSearch herstellen (``error.details.engine.status`` ist ``UNAVAILABLE``)
    * - Keine Antwort / Zeitüberschreitung
-     - Der Fess-Prozess ist gestoppt, oder Fess wartet auf ein OpenSearch, das nicht antwortet
+     - Der |Fess|-Prozess ist gestoppt, oder |Fess| wartet auf ein OpenSearch, das nicht antwortet
 
 Ihr Monitoring-Werkzeug sollte diesen Statuscode für die Bewertung verwenden.
 Bei ``curl`` sorgt ``-f`` dafür, dass der Exit-Code bei 503 ungleich 0 ist.
@@ -93,8 +93,8 @@ Die vollständige Liste der Felder finden Sie unter `Stats API <https://fess.cod
 
 Beachten Sie beim Lesen der Werte die folgenden zwei Punkte.
 
-- ``jvm`` sind die Werte der JVM von Fess selbst (der Webanwendung). Crawls laufen in einem separaten JVM-Prozess, daher zeigt sich Speichermangel des Crawlers hier nicht. Prüfen Sie dafür ``fess-crawler.log`` (siehe unten)
-- ``fs`` sind die Dateisysteme des Hosts, auf dem Fess läuft (unter Docker: des Containers). Den freien Platz im Datenbereich von OpenSearch fragen Sie direkt bei OpenSearch ab
+- ``jvm`` sind die Werte der JVM von |Fess| selbst (der Webanwendung). Crawls laufen in einem separaten JVM-Prozess, daher zeigt sich Speichermangel des Crawlers hier nicht. Prüfen Sie dafür ``fess-crawler.log`` (siehe unten)
+- ``fs`` sind die Dateisysteme des Hosts, auf dem |Fess| läuft (unter Docker: des Containers). Den freien Platz im Datenbereich von OpenSearch fragen Sie direkt bei OpenSearch ab
 
 ::
 
@@ -105,7 +105,7 @@ Wie Sie die Heap-Größe ändern, lesen Sie in :doc:`guide-14`.
 Benachrichtigungen empfangen
 ----------------------------
 
-Die Benachrichtigungsziele von Fess legen Sie mit drei Feldern im Abschnitt „Benachrichtigung“ unter [System] > [Allgemein] fest.
+Die Benachrichtigungsziele von |Fess| legen Sie mit drei Feldern im Abschnitt „Benachrichtigung“ unter [System] > [Allgemein] fest.
 
 - „Benachrichtigungs-E-Mail“: E-Mail-Adressen der Empfänger (mehrere durch Kommas getrennt)
 - „Slack Webhook URLs“: die Incoming-Webhook-URL von Slack
@@ -127,17 +127,17 @@ Sobald eines davon gesetzt ist, werden die folgenden drei Arten von Benachrichti
      - Der Scheduler-Job „Search Engine Monitor“ fragt OpenSearch jede Minute ab und sendet eine Benachrichtigung, wenn der Cluster ``RED`` wird und wenn er sich von ``RED`` erholt
      - Keine
    * - Protokollbenachrichtigung (Betreff ``[FESS] ERROR Log Alert``)
-     - Der Job „Log Notification“ sammelt alle 5 Minuten die von Fess, dem Crawler und weiteren Prozessen geschriebenen ERROR-Protokolle (oder Protokolle ab der angegebenen Ebene) und sendet sie gebündelt
+     - Der Job „Log Notification“ sammelt alle 5 Minuten die von |Fess|, dem Crawler und weiteren Prozessen geschriebenen ERROR-Protokolle (oder Protokolle ab der angegebenen Ebene) und sendet sie gebündelt
      - Unter [Allgemein] „Log Notification“ aktivieren und eine „Log Notification Level“ wählen
 
-Kann Fess keine Verbindung zu OpenSearch herstellen, schlägt der Job „Search Engine Monitor“ selbst fehl, und es wird keine Statusänderung gemeldet.
+Kann |Fess| keine Verbindung zu OpenSearch herstellen, schlägt der Job „Search Engine Monitor“ selbst fehl, und es wird keine Statusänderung gemeldet.
 Einen Verbindungsabbruch erkennen Sie, indem Sie ``/api/v2/health`` wie im vorigen Abschnitt beschrieben von außen überwachen.
 
 Die Standardebene der Protokollbenachrichtigung ist ``ERROR``.
 Fehlgeschlagene geplante Jobs werden mit ``WARN`` protokolliert (``Failed to execute job: ...``). Wenn Sie auch über Job-Fehler informiert werden möchten, setzen Sie „Log Notification Level“ daher auf ``WARN``.
 Dann werden allerdings auch alle anderen ``WARN``-Meldungen gesendet.
 
-Für den Empfang per E-Mail tragen Sie den SMTP-Server in zwei Dateien ein und starten Fess neu.
+Für den Empfang per E-Mail tragen Sie den SMTP-Server in zwei Dateien ein und starten |Fess| neu.
 
 ::
 
@@ -168,7 +168,7 @@ Protokolle lesen
 Arten von Protokolldateien
 --------------------------
 
-Fess schreibt die Protokolle für jede Art von Verarbeitung in eine eigene Datei.
+|Fess| schreibt die Protokolle für jede Art von Verarbeitung in eine eigene Datei.
 Wählen Sie die Datei je nachdem, was Sie untersuchen möchten.
 
 .. list-table::
@@ -178,7 +178,7 @@ Wählen Sie die Datei je nachdem, was Sie untersuchen möchten.
    * - Datei
      - Inhalt
    * - ``fess.log``
-     - Protokoll von Fess selbst (Suchseite, Administration, APIs, Scheduler). Fehlgeschlagene Starts, Verbindungsfehler zu OpenSearch, fehlgeschlagene Importe von Sicherungen usw.
+     - Protokoll von |Fess| selbst (Suchseite, Administration, APIs, Scheduler). Fehlgeschlagene Starts, Verbindungsfehler zu OpenSearch, fehlgeschlagene Importe von Sicherungen usw.
    * - ``fess-crawler.log``
      - Protokoll des Crawler-Prozesses. Abruffehler pro URL, fehlgeschlagene Authentifizierungen, Speichermangel des Crawlers usw.
    * - ``audit.log``
@@ -194,7 +194,7 @@ Wählen Sie die Datei je nachdem, was Sie untersuchen möchten.
 
 Der Speicherort hängt von der Installationsart ab.
 
-- ZIP-Version: ``logs/`` im Verzeichnis, in das Fess entpackt wurde
+- ZIP-Version: ``logs/`` im Verzeichnis, in das |Fess| entpackt wurde
 - RPM/DEB-Pakete: ``/var/log/fess/``
 - Docker: ``/var/log/fess/`` im Container. ``fess.log``, ``fess-crawler.log``, ``audit.log`` und weitere werden auch auf die Standardausgabe geschrieben und lassen sich daher mit ``docker compose -f compose.yaml -f compose-opensearch3.yaml logs -f fess01`` lesen. Wird der Container neu erstellt, gehen sie verloren
 
@@ -211,7 +211,7 @@ Genauer untersuchen
 
 Standardmäßig schreibt ``fess.log`` Einträge ab WARN und ``fess-crawler.log`` ab INFO.
 Für ein ausführlicheres ``fess.log`` setzen Sie „Protokollebene“ unter [System] > [Allgemein] auf ``INFO`` oder ``DEBUG``.
-Diese Änderung wird beim Neustart von Fess zurückgesetzt.
+Diese Änderung wird beim Neustart von |Fess| zurückgesetzt.
 Die Protokollebene des Crawlers wird durch das Skript des Jobs bestimmt.
 Das Skript von „Default Crawler“ enthält ``logLevel("info")``; ändern Sie es unter [System] > [Scheduler] in ``logLevel("debug")``, werden ab dem nächsten Crawl ausführliche Protokolle geschrieben.
 Setzen Sie es nach der Untersuchung wieder zurück.
@@ -228,7 +228,7 @@ Sichern
 Was wo liegt
 ------------
 
-Die Daten von Fess verteilen sich auf drei Orte.
+Die Daten von |Fess| verteilen sich auf drei Orte.
 Unter [Systeminformationen] > [Sicherung] erhalten Sie nur den ersten davon.
 
 .. list-table::
@@ -245,7 +245,7 @@ Unter [Systeminformationen] > [Sicherung] erhalten Sie nur den ersten davon.
      - Die Indizes ``fess.*`` und der Index ``configsync`` in OpenSearch
      - Snapshots von OpenSearch (für Wörterbücher allein genügt auch das Kopieren der Dateien)
    * - ``fess_config.properties`` (einschließlich ``app.cipher.key``), Starteinstellungen, installierte Plugins
-     - Dateien auf dem Fess-Server
+     - Dateien auf dem |Fess|-Server
      - Kopieren der Dateien oder Konfigurationsmanagement
 
 Gecrawlte Dokumente lassen sich durch erneutes Crawlen wiederherstellen, sofern die Einstellungen zurückgespielt sind.
@@ -322,7 +322,7 @@ Die wichtigsten Punkte:
 
 - Der abschließende ``/`` in der URL darf nicht fehlen. Da die Dateinamen einen Punkt enthalten, wird eine Anfrage ohne ``/`` als Anfrage nach einer statischen Datei behandelt und liefert 404
 - Ohne ``-f`` speichert ``curl`` auch 404- und andere Fehlerantworten in der Datei, und das Skript scheint erfolgreich zu sein. ``-f`` und ``set -e`` sorgen dafür, dass es bei einem Fehler abbricht
-- Bei der ZIP-Version und den RPM/DEB-Paketen kopieren Sie statt der Zeile mit ``docker cp`` das Wörterbuchverzeichnis auf der OpenSearch-Seite (den Ort, auf den ``FESS_DICTIONARY_PATH`` von Fess verweist)
+- Bei der ZIP-Version und den RPM/DEB-Paketen kopieren Sie statt der Zeile mit ``docker cp`` das Wörterbuchverzeichnis auf der OpenSearch-Seite (den Ort, auf den ``FESS_DICTIONARY_PATH`` von |Fess| verweist)
 
 Speichern Sie das Skript als ``/usr/local/bin/fess-backup.sh``, machen Sie es ausführbar und tragen Sie es in die crontab von root ein (im Beispiel täglich um 2:30 Uhr).
 
@@ -337,14 +337,14 @@ Derselbe Ablauf lässt sich auch mit ``fessctl`` umsetzen (siehe :doc:`guide-16`
 app.cipher.key festhalten
 -------------------------
 
-Fess 15.10 verschlüsselt die Passwörter der Web- und Datei-Authentifizierung sowie Passwörter und Secrets, die in den Parametern von Crawl- und Datenspeicher-Konfigurationen gespeichert sind, mit ``app.cipher.key`` aus ``fess_config.properties``.
+|Fess| 15.10 verschlüsselt die Passwörter der Web- und Datei-Authentifizierung sowie Passwörter und Secrets, die in den Parametern von Crawl- und Datenspeicher-Konfigurationen gespeichert sind, mit ``app.cipher.key`` aus ``fess_config.properties``.
 Auch in ``*.bulk``-Dateien bleiben sie verschlüsselt.
 Für die Wiederherstellung auf einem anderen Server muss dort derselbe ``app.cipher.key`` gesetzt sein.
 Mit einem anderen Schlüssel lassen sich die Werte nicht entschlüsseln: In ``fess-crawler.log`` wird ``CipherFailureException`` protokolliert, und Crawls, die diese Anmeldedaten verwenden, schlagen fehl.
 
 ``fess_config.properties`` liegt bei der ZIP-Version in ``app/WEB-INF/classes/`` und bei den RPM/DEB-Paketen in ``/etc/fess/``.
 Wenn Sie den Wert geändert haben, behandeln Sie diese Datei wie die ``*.bulk``-Dateien als vertraulich und bewahren Sie sie an einem separaten Ort auf.
-Um den Wert unter Docker zu ändern, geben Sie ``FESS_CONFIG_APP_CIPHER_KEY=<Wert>`` unter ``environment`` von ``fess01`` in ``compose.yaml`` an. Der Wert muss 16, 24 oder 32 Byte lang sein (mit einem leeren Wert oder einer anderen Länge startet Fess nicht).
+Um den Wert unter Docker zu ändern, geben Sie ``FESS_CONFIG_APP_CIPHER_KEY=<Wert>`` unter ``environment`` von ``fess01`` in ``compose.yaml`` an. Der Wert muss 16, 24 oder 32 Byte lang sein (mit einem leeren Wert oder einer anderen Länge startet |Fess| nicht).
 So wird auch nach dem Neuerstellen des Containers derselbe Schlüssel verwendet.
 
 .. warning::
@@ -363,7 +363,7 @@ Ohne ``configsync`` fehlen beim Wiederherstellen in ein neues OpenSearch die Wö
 Für Snapshots muss auf der OpenSearch-Seite der Repository-Pfad (``path.repo``) konfiguriert sein.
 In ``compose-opensearch3.yaml`` von docker-fess ist er nicht gesetzt; fügen Sie ihn hinzu, wenn Sie Snapshots verwenden.
 Die Schritte zum Registrieren eines Repositorys, zum Erstellen und zum Wiederherstellen finden Sie unter `Index-Verwaltung <https://fess.codelibs.org/de/stable/config/admin-index-backup.html>`__.
-Stellen Sie bei gestopptem Fess wieder her, und spielen Sie ``configsync`` zuerst zurück.
+Stellen Sie bei gestopptem |Fess| wieder her, und spielen Sie ``configsync`` zuerst zurück.
 
 Wiederherstellen
 ================
@@ -383,8 +383,8 @@ Verwenden Sie es für den Umzug auf einen neuen Server oder für die Wiederherst
 Einstellungen auf einem anderen Server wiederherstellen
 -------------------------------------------------------
 
-1. Installieren Sie auf dem Zielserver dieselbe Version von Fess und setzen Sie ``app.cipher.key`` in ``fess_config.properties`` auf denselben Wert wie auf dem Quellserver
-2. Installieren Sie die auf dem Quellserver verwendeten Plugins (Datenspeicher, SSO usw.) und starten Sie Fess neu
+1. Installieren Sie auf dem Zielserver dieselbe Version von |Fess| und setzen Sie ``app.cipher.key`` in ``fess_config.properties`` auf denselben Wert wie auf dem Quellserver
+2. Installieren Sie die auf dem Quellserver verwendeten Plugins (Datenspeicher, SSO usw.) und starten Sie |Fess| neu
 3. Melden Sie sich an der Administration an und öffnen Sie [Systeminformationen] > [Sicherung]
 4. Wählen Sie unter „Bulk-Datei“ ``fess_basic_config.bulk`` aus und klicken Sie auf [Hochladen]. Es erscheint „Massenprozess gestartet.“
 5. Laden Sie ebenso ``fess_user.bulk`` und ``system.properties`` hoch. Wenn Sie Benutzer-Tags verwenden, laden Sie auch ``fess_config.bulk`` hoch (dabei werden auch die Crawling-Informationen und Jobprotokolle des Quellservers übernommen)
@@ -410,13 +410,13 @@ Wenn ja, stimmt ``app.cipher.key`` nicht mit dem Quellserver überein.
 Störungen beheben
 =================
 
-Hier sind häufige Symptome und die Stellen zusammengefasst, an denen Sie sie in Fess prüfen.
+Hier sind häufige Symptome und die Stellen zusammengefasst, an denen Sie sie in |Fess| prüfen.
 
 Die Suchseite öffnet sich nicht, oder /api/v2/health liefert 503
 ----------------------------------------------------------------
 
 1. Prüfen Sie den Zustand von OpenSearch. Ist ``status`` in ``curl -s "http://localhost:9200/_cluster/health?pretty"`` ``red``, liegt das Problem bei OpenSearch. Unter Docker prüfen Sie ``docker compose -f compose.yaml -f compose-opensearch3.yaml logs search01``
-2. Ist OpenSearch in Ordnung, Fess antwortet aber nicht, prüfen Sie ``fess.log`` auf Fehler beim Start
+2. Ist OpenSearch in Ordnung, |Fess| antwortet aber nicht, prüfen Sie ``fess.log`` auf Fehler beim Start
 3. Wird der Cluster direkt nach der Wiederherstellung aus einem Snapshot ``red``, wurde ``configsync`` möglicherweise nicht wiederhergestellt (siehe oben)
 
 Crawls schlagen fehl, oder die Zahl der indexierten Dokumente ist gesunken
@@ -428,7 +428,7 @@ Crawls schlagen fehl, oder die Zahl der indexierten Dokumente ist gesunken
 4. Details stehen in ``fess-crawler.log``. Wenn Sie nach dem „Thread-Name“ aus den Details der Fehler-URL suchen, können Sie die Protokolleinträge rund um diesen Zeitpunkt verfolgen
 
 Enthält ``fess-crawler.log`` ``OutOfMemoryError``, reicht der Heap des Crawler-Prozesses nicht aus.
-Der Heap des Crawlers wird durch ``jvm.crawler.options`` in ``fess_config.properties`` bestimmt (Standard ``-Xmx512m``) und ist vom Heap von Fess selbst getrennt.
+Der Heap des Crawlers wird durch ``jvm.crawler.options`` in ``fess_config.properties`` bestimmt (Standard ``-Xmx512m``) und ist vom Heap von |Fess| selbst getrennt.
 Wie Sie ihn anpassen, lesen Sie in :doc:`guide-14`.
 
 Benachrichtigungen kommen nicht an
@@ -450,7 +450,7 @@ Weiterführende Artikel
 ======================
 
 - Einstellungen mit Skripten oder ``fessctl`` verwalten: :doc:`guide-16`
-- Den Heap anpassen oder OpenSearch und Fess auf mehrere Server verteilen: :doc:`guide-14`
+- Den Heap anpassen oder OpenSearch und |Fess| auf mehrere Server verteilen: :doc:`guide-14`
 - Den Zugriffsschutz mit SSO, Audit-Protokollen usw. stärken: :doc:`guide-15`
 - Die Suchqualität anhand der Suchprotokolle verbessern: :doc:`guide-08`
 

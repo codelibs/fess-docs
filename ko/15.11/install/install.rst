@@ -130,9 +130,9 @@ Windows 버전 (ZIP)
    - 필수 플러그인 설치
    - 설정 파일 편집
 
-4. **Fess 설정**
+4. |Fess| **설정**
 
-   - Fess 설치
+   - |Fess| 설치
    - 설정 파일 편집(OpenSearch 연결 정보 등)
 
 5. **시작 및 확인**
@@ -147,8 +147,8 @@ Windows 버전 (ZIP)
 
 |Fess| 를 실행하려면 다음 구성요소가 필요합니다.
 
-Fess 본체
----------
+|Fess| 본체
+-----------
 
 전문 검색 시스템의 본체입니다. 웹 인터페이스, 크롤러, 인덱서 등의 기능을 제공합니다.
 
@@ -226,7 +226,7 @@ A: 예, 가능합니다. 자세한 내용은 :doc:`upgrade` 를 참조하십시�
 Q: 여러 서버로 구성할 수 있습니까?
 ----------------------------------
 
-A: 예, 가능합니다. Fess와 OpenSearch를 별도의 서버에서 실행할 수 있습니다.
+A: 예, 가능합니다. |Fess|\ 와 OpenSearch를 별도의 서버에서 실행할 수 있습니다.
 또한 OpenSearch를 클러스터 구성으로 만들어 고가용성과 성능 향상을 도모할 수 있습니다.
 
 다운로드
@@ -234,7 +234,7 @@ A: 예, 가능합니다. Fess와 OpenSearch를 별도의 서버에서 실행할 
 
 |Fess| 및 관련 구성요소는 다음에서 다운로드할 수 있습니다:
 
-- **Fess**: `다운로드 사이트 <https://fess.codelibs.org/ko/downloads.html>`__
+- |Fess|: `다운로드 사이트 <https://fess.codelibs.org/ko/downloads.html>`__
 - **OpenSearch**: `Download OpenSearch <https://opensearch.org/downloads.html>`__
 - **Java (Adoptium)**: `Adoptium <https://adoptium.net/>`__
 - **Docker**: `Get Docker <https://docs.docker.com/get-docker/>`__
@@ -244,7 +244,7 @@ A: 예, 가능합니다. Fess와 OpenSearch를 별도의 서버에서 실행할 
 
 이 문서는 다음 버전을 대상으로 합니다:
 
-- **Fess**: 15.11.0
+- |Fess|: 15.11.0
 - **OpenSearch**: 3.10.1
 - **Java**: 21
 - **Docker**: 20.10 이상

@@ -69,7 +69,7 @@ PowerShell 的情况::
        > cd C:\fess-15.9.0
        > bin\fess-setup install opensearch
 
-   ``bin\fess.in.bat`` 会找到以这种方式安装的 OpenSearch，并将其 ``config\dictionary`` 目录传递给 |Fess|\ ，因此只要 OpenSearch 在同一主机上运行，步骤 2 的「配置 Fess」就无需修改。命令会显示它添加的配置，以及 ``bin\fess.in.bat`` 能否找到该安装。在让 OpenSearch 监听 ``localhost`` 以外的地址之前，请阅读「配置 OpenSearch」中的警告。
+   ``bin\fess.in.bat`` 会找到以这种方式安装的 OpenSearch，并将其 ``config\dictionary`` 目录传递给 |Fess|\ ，因此只要 OpenSearch 在同一主机上运行，步骤 2 的「配置 |Fess|」就无需修改。命令会显示它添加的配置，以及 ``bin\fess.in.bat`` 能否找到该安装。在让 OpenSearch 监听 ``localhost`` 以外的地址之前，请阅读「配置 OpenSearch」中的警告。
 
    如果想逐步确认，或者要使用已有的 OpenSearch，请按照下面的步骤操作。
    若只需向已有的 OpenSearch 安装插件，请使用
@@ -157,11 +157,11 @@ PowerShell 的情况::
    OpenSearch 的堆大小通过 ``config\jvm.options`` 中的 ``-Xms`` / ``-Xmx`` 进行设置。
    建议将 ``-Xms`` 和 ``-Xmx`` 设置为相同的值，以不超过可用物理内存的一半且低于 32GB 为宜。
 
-步骤 2: 安装 Fess
-=================
+步骤 2: 安装 |Fess|
+===================
 
-下载 Fess
----------
+下载 |Fess|
+-----------
 
 1. 从 `下载站点 <https://fess.codelibs.org/zh-cn/downloads.html>`__ 下载 Windows 用的 ZIP 包。
 
@@ -175,8 +175,8 @@ PowerShell 的情况::
 
       建议选择路径中不包含日文或空格的目录。
 
-配置 Fess
----------
+配置 |Fess|
+-----------
 
 对于通过 ``bin\fess-setup install opensearch`` 安装到 |Fess| 目录下的 ``opensearch\`` 中、并在同一主机上运行的 OpenSearch，此处无需任何配置。否则，例如按照上面的步骤安装了 OpenSearch、OpenSearch 在其他主机上运行，或 ``opensearch\`` 中有多个通过 ``bin\fess-setup`` 安装的 OpenSearch 时，请按以下方式配置连接。
 
@@ -263,7 +263,7 @@ PowerShell 的情况::
 
 .. note::
 
-   - ``service.bat`` 内部会读取 ``bin\fess.in.bat``，因此在「配置 Fess」中设置的外部 OpenSearch 连接配置也会反映到服务中。
+   - ``service.bat`` 内部会读取 ``bin\fess.in.bat``，因此在「配置 |Fess|」中设置的外部 OpenSearch 连接配置也会反映到服务中。
    - 默认启动类型为「手动」。要在系统启动时自动启动，请在注册服务前将环境变量 ``FESS_START_TYPE`` 设置为 ``auto``，或在注册后通过服务管理工具（``services.msc``）将启动类型更改为「自动」。
    - ``service.bat`` 仅能注册 |Fess| 服务。如需将 OpenSearch 注册为服务，请参阅 OpenSearch 提供的相关说明。
 
@@ -279,7 +279,7 @@ PowerShell 的情况::
    - 规则类型: 端口
    - 协议和端口: TCP、8080
    - 操作: 允许连接
-   - 名称: Fess Web Interface
+   - 名称: |Fess| Web Interface
 
 或者，在 PowerShell 中执行::
 

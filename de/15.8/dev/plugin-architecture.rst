@@ -204,8 +204,8 @@ Beendigung
 Abhängigkeiten
 ================
 
-Abhängigkeit von Fess selbst
--------------------------------
+Abhängigkeit von |Fess| selbst
+---------------------------------
 
 Da die Klassen von |Fess| selbst zur Laufzeit im Klassenpfad des Servers
 vorhanden sind, wird die Abhängigkeit mit dem Scope ``provided`` deklariert

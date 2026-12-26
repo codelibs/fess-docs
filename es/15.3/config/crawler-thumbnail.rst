@@ -61,4 +61,4 @@ Para desactivar el trabajo de miniaturas, configure lo siguiente:
 
     thumbnail.crawler.enabled=false
 
-3. Reinicie el servicio de Fess.
+3. Reinicie el servicio de |Fess|.

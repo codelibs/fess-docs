@@ -7,9 +7,9 @@ Part 5: Tokenizing for Full-Text Search
 
 .. warning::
 
-   **This article is outdated.** It was written for Fess 13.4 or earlier, which used Elasticsearch. Current releases use OpenSearch, and screens, settings and steps have changed. For current information, see :doc:`../guide-09`.
+   **This article is outdated.** It was written for |Fess| 13.4 or earlier, which used Elasticsearch. Current releases use OpenSearch, and screens, settings and steps have changed. For current information, see :doc:`../guide-09`.
 
-In full-text search, a query only matches a document when their **words (tokens)** line up — so how text is broken into tokens directly determines search quality. This article introduces the **Analyzer**, the component that turns text into those tokens. Fess uses OpenSearch (or Elasticsearch) as its search engine, which builds on Apache Lucene; the Analyzer described here is a Lucene feature.
+In full-text search, a query only matches a document when their **words (tokens)** line up — so how text is broken into tokens directly determines search quality. This article introduces the **Analyzer**, the component that turns text into those tokens. |Fess| uses OpenSearch (or Elasticsearch) as its search engine, which builds on Apache Lucene; the Analyzer described here is a Lucene feature.
 
 First, let's look at the inverted index in order to consider how the words created by the Analyzer are used.
 
@@ -29,7 +29,7 @@ When searching for "tower", instead of searching for document data groups, find 
 From the document ID list on that line, you can see that "tower" is included in the document ID of 2.
 After that, the search system simply responds with the found documents as search results.
 
-Fess generates words that the Analyzer uses in its index.
+|Fess| generates words that the Analyzer uses in its index.
 At the time of crawling / indexing, the text of documents to be searched is converted into words by Analyzer and stored in the index as shown in the figure below.
 In addition, when searching, the character string of the search term is divided into words by the Analyzer, and based on the word, a target document group is found from the index and obtained as a search result.
 
@@ -48,7 +48,7 @@ Analyzer is a common word, but in this article we will describe it as an Analyze
 
 Briefly, it receives text such as a document, breaks it down into words, and returns it.
 It's easy to actually try it out, so try using Elasticsearch's Analyze API.
-If you are running the zip version of Fess 12.1, you can analyze "this is a test" with Standard Analyzer with the following request.
+If you are running the zip version of |Fess| 12.1, you can analyze "this is a test" with Standard Analyzer with the following request.
 
 .. code-block:: bash
 
@@ -122,7 +122,7 @@ So, by setting and applying what performs those processes to the TokenFilter gro
 
 Elasticsearch also has various built-in analyzers.
 In addition, you can define your own Analyzer by adding Kuromoji etc. with a plug-in or combining CharFilter, Tokenizer, TokenFilter.
-Fess supports multiple languages, and defines and uses Analyzers for various languages.
+|Fess| supports multiple languages, and defines and uses Analyzers for various languages.
 
 Summary
 =======

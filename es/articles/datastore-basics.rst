@@ -7,24 +7,24 @@ Introducción
 
 El contenido de Google Drive, Slack o una base de datos no se puede hacer buscable con el rastreo web ni con el rastreo de archivos.
 Un archivo CSV rastreado como archivo también se convierte en un único documento, por lo que no se pueden buscar sus filas por separado.
-Fess trata estas fuentes como "almacenes de datos" y las importa registro a registro mediante plugins (conectores de almacén de datos).
+|Fess| trata estas fuentes como "almacenes de datos" y las importa registro a registro mediante plugins (conectores de almacén de datos).
 
 La pantalla de configuración de almacenes de datos tiene campos distintos de los de las pantallas de configuración web y de sistema de archivos.
 Usted mismo debe indicar qué valores se convierten en la URL, el título, etc., y con los valores predeterminados los documentos se registran de forma que se pueden buscar sin iniciar sesión.
 Incluso cuando el procesamiento falla, el trabajo puede mostrarse como "OK".
 
-Este artículo explica, con base en Fess 15.10, los mecanismos comunes a todos los conectores.
+Este artículo explica, con base en |Fess| 15.10, los mecanismos comunes a todos los conectores.
 Con un pequeño ejemplo que usa un archivo CSV, recorremos todo el proceso: instalación del plugin, configuración, ejecución y comprobación de los resultados.
 Para la autenticación y los parámetros de cada conector, consulte los artículos y las referencias que se indican al final.
 
 Diferencias con el rastreo web y de archivos
 ============================================
 
-En el rastreo web y el rastreo de archivos, Fess sigue enlaces y carpetas y extrae automáticamente el título y el cuerpo de los documentos obtenidos.
+En el rastreo web y el rastreo de archivos, |Fess| sigue enlaces y carpetas y extrae automáticamente el título y el cuerpo de los documentos obtenidos.
 En el rastreo de almacenes de datos, un conector lee registros de una API o de un archivo.
 Qué valor del registro va a qué campo del índice se escribe en el "Script" de la configuración.
 
-Fess no incluye ningún manejador de almacén de datos.
+|Fess| no incluye ningún manejador de almacén de datos.
 La lista desplegable "Nombre del manejador" de [Rastreador] > [Almacén de datos] solo muestra los manejadores que proporcionan los plugins ``fess-ds-*`` instalados.
 
 Además, las configuraciones de almacén de datos se diferencian en lo siguiente (se explica en secciones posteriores):
@@ -36,7 +36,7 @@ Instalar el plugin
 ==================
 
 Aquí usamos como ejemplo el conector CSV ``fess-ds-csv``.
-La versión del plugin debe coincidir con la versión menor de Fess que utilice (15.10.x para Fess 15.10).
+La versión del plugin debe coincidir con la versión menor de |Fess| que utilice (15.10.x para |Fess| 15.10).
 
 Para instalarlo desde la consola de administración, haga clic en [Instalar] en [Sistema] > [Plugin].
 En la pestaña [Remoto], seleccione ``fess-ds-csv`` en la lista desplegable y haga clic en [Instalar].
@@ -65,7 +65,7 @@ En Docker, ``FESS_PLUGINS`` es el método más fiable.
 Si cambia una variable de entorno y ejecuta ``up -d``, el contenedor se vuelve a crear.
 Para los ajustes que se pierden en ese momento, consulte :doc:`guide-02`.
 
-Si instaló el plugin desde la consola de administración o con ``fess-setup``, reinicie Fess (``FESS_PLUGINS`` instala los plugins antes de que arranque Fess, por lo que no es necesario reiniciar).
+Si instaló el plugin desde la consola de administración o con ``fess-setup``, reinicie |Fess| (``FESS_PLUGINS`` instala los plugins antes de que arranque |Fess|, por lo que no es necesario reiniciar).
 Después del reinicio, el plugin está instalado si ``CsvDataStore`` aparece en "Nombre del manejador" en [Rastreador] > [Almacén de datos] > [Crear nuevo].
 
 Los tres campos principales de la pantalla de configuración
@@ -132,8 +132,8 @@ Guarde el siguiente contenido en UTF-8 como ``faq.csv``.
 
 Un archivo CSV guardado con Excel a menudo no está en UTF-8, sino en una codificación heredada de Windows: por ejemplo, windows-1252 con Excel en español o MS932 con Excel en japonés.
 En ese caso, indique la codificación en los parámetros que se muestran más adelante, por ejemplo ``file_encoding=windows-1252`` o ``file_encoding=MS932``.
-Coloque el archivo en una ruta que el rastreador de Fess pueda leer.
-El rastreador se ejecuta en el mismo servidor que Fess, así que en un entorno ZIP o RPM / DEB, colóquelo en un directorio que pueda leer el usuario que ejecuta Fess.
+Coloque el archivo en una ruta que el rastreador de |Fess| pueda leer.
+El rastreador se ejecuta en el mismo servidor que |Fess|, así que en un entorno ZIP o RPM / DEB, colóquelo en un directorio que pueda leer el usuario que ejecuta |Fess|.
 Si solo quiere probarlo con Docker, lo más sencillo es copiarlo dentro del contenedor (desaparece al volver a crear el contenedor).
 
 .. code-block:: bash
@@ -313,7 +313,7 @@ Comprobar los resultados
 ========================
 
 En el rastreo de almacenes de datos, un estado de trabajo "OK" no significa necesariamente que todo haya ido bien.
-Aunque se produzca una excepción en el conector, Fess la registra por configuración o por registro y continúa el procesamiento.
+Aunque se produzca una excepción en el conector, |Fess| la registra por configuración o por registro y continúa el procesamiento.
 Por eso el estado del registro de trabajos es "OK", y el "Estado del rastreador" de [Información del sistema] > [Información de rastreo] tampoco cambia.
 Compruebe lo siguiente en orden.
 

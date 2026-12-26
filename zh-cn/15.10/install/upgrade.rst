@@ -18,8 +18,8 @@
 
 本升级步骤支持以下版本之间的升级：
 
-- Fess 14.x → Fess 15.10
-- Fess 15.x → Fess 15.10
+- |Fess| 14.x → |Fess| 15.10
+- |Fess| 15.x → |Fess| 15.10
 
 .. important::
 
@@ -239,7 +239,7 @@ OpenSearch 的数据保存在 Docker 卷中。\ ``compose-opensearch3.yaml`` 中
 步骤 2: 停止当前版本
 ================================
 
-停止 Fess 和 OpenSearch。
+停止 |Fess| 和 OpenSearch。
 
 ZIP 版没有附带用于 Linux / macOS 的停止脚本。\ ``bin/fess`` 如果是使用 ``-p`` 选项
 启动的，可以使用 PID 文件停止::
@@ -250,7 +250,7 @@ ZIP 版没有附带用于 Linux / macOS 的停止脚本。\ ``bin/fess`` 如果�
 如果启动时未指定 ``-p``，请确认进程 ID 后使用 ``kill`` 停止
 （仅使用 ``-d`` 不会创建 PID 文件）。
 
-使用 Windows ZIP 版时，请在运行 ``fess.bat`` 的控制台中按 ``Ctrl+C``。如果 Fess 已注册为 Windows 服务，请执行 ``bin\service.bat stop``。同时请停止 OpenSearch。
+使用 Windows ZIP 版时，请在运行 ``fess.bat`` 的控制台中按 ``Ctrl+C``。如果 |Fess| 已注册为 Windows 服务，请执行 ``bin\service.bat stop``。同时请停止 OpenSearch。
 
 RPM/DEB 版 (systemd)::
 
@@ -582,7 +582,7 @@ ZIP 版（Windows）::
     C:\> cd C:\fess-15.10.0
     C:\fess-15.10.0> bin\fess.bat
 
-如果要将 Fess 作为 Windows 服务运行，请改为设置 ``FESS_START_TYPE`` 等环境变量后，在新目录中执行 ``bin\service.bat install`` 和 ``bin\service.bat start``\ 。
+如果要将 |Fess| 作为 Windows 服务运行，请改为设置 ``FESS_START_TYPE`` 等环境变量后，在新目录中执行 ``bin\service.bat install`` 和 ``bin\service.bat start``\ 。
 
 RPM/DEB 版::
 
@@ -2000,7 +2000,7 @@ RPM/DEB 版的情况::
 
    使用 ZIP 版时，请执行 OpenSearch 目录中的 ``bin/opensearch -d`` 来启动（Windows 上为 ``bin\opensearch.bat``）。
 
-2. 快照无法恢复到已存在的索引之上，因此请先删除所有 Fess 的索引，包括升级后（例如通过重新索引）
+2. 快照无法恢复到已存在的索引之上，因此请先删除所有 |Fess| 的索引，包括升级后（例如通过重新索引）
    创建的索引，以及 OpenSearch 插件创建的 ``configsync`` 索引。如果只删除快照中包含的索引，
    重新索引创建的索引会残留，``fess.search`` 会指向两个索引，15.8.0 无法启动::
 
@@ -2015,7 +2015,7 @@ RPM/DEB 版的情况::
            -H 'Content-Type: application/json' \
            -d '{"indices":"fess*,.fess*,configsync,.configsync*","include_global_state":false}'
 
-   按步骤 1 创建的快照包含集群中的所有索引，其中包括 ``.plugins-ml-config`` 或 ``.opensearch-sap-log-types-config`` 等 OpenSearch 插件的系统索引。这类索引在运行中的集群上处于打开状态，因此不指定 ``indices`` 的恢复会被拒绝，并提示 ``cannot restore index [<index>] because an open index with same name already exists`` 。指定 ``indices`` 后，只会恢复 Fess 的索引和 ``configsync`` 索引。
+   按步骤 1 创建的快照包含集群中的所有索引，其中包括 ``.plugins-ml-config`` 或 ``.opensearch-sap-log-types-config`` 等 OpenSearch 插件的系统索引。这类索引在运行中的集群上处于打开状态，因此不指定 ``indices`` 的恢复会被拒绝，并提示 ``cannot restore index [<index>] because an open index with same name already exists`` 。指定 ``indices`` 后，只会恢复 |Fess| 的索引和 ``configsync`` 索引。
 
 .. note::
 
@@ -2103,7 +2103,7 @@ RPM/DEB 版::
 Q: 可以无停机时间升级吗？
 --------------------------------------------
 
-A: Fess 的升级需要停止服务。要最小化停机时间，请考虑以下方法：
+A: |Fess| 的升级需要停止服务。要最小化停机时间，请考虑以下方法：
 
 - 提前在测试环境确认步骤
 - 提前获取备份

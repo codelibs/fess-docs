@@ -268,7 +268,7 @@ Notas Importantes
 - Las copias de seguridad incluyen informacion de contrasenas, almacenelas de forma segura
 - Al especificar ``overwrite=true`` durante la importacion, las configuraciones existentes seran sobrescritas
 - Para configuraciones de gran escala, la exportacion/importacion puede llevar tiempo
-- Pueden ocurrir problemas de compatibilidad al importar entre diferentes versiones de Fess
+- Pueden ocurrir problemas de compatibilidad al importar entre diferentes versiones de |Fess|
 
 Informacion de Referencia
 =========================

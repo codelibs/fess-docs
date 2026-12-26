@@ -216,9 +216,9 @@ Fichiers à sauvegarder
    * - ``/etc/fess/system.properties``
      - Configuration système (paquets RPM/DEB)
    * - ``app/WEB-INF/classes/fess_config.properties``
-     - Configuration détaillée de Fess
+     - Configuration détaillée de |Fess|
    * - ``/etc/fess/fess_config.properties``
-     - Configuration détaillée de Fess (paquets RPM/DEB)
+     - Configuration détaillée de |Fess| (paquets RPM/DEB)
    * - ``app/WEB-INF/classes/log4j2.xml``
      - Configuration des journaux
    * - ``/etc/fess/log4j2.xml``

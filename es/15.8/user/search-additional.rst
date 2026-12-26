@@ -20,7 +20,7 @@ Puede especificar ``ex_q`` varias veces. Como en el siguiente ejemplo, si pasa v
 Conservación durante la paginación
 -----------------------------------
 
-Fess agrega automáticamente el valor de ``ex_q`` a los enlaces de paginación (como página siguiente y página anterior) y a los enlaces de filtrado por facetas. Por ello, la condición de ``ex_q`` se conserva incluso cuando la pantalla se actualiza mediante estas operaciones.
+|Fess| agrega automáticamente el valor de ``ex_q`` a los enlaces de paginación (como página siguiente y página anterior) y a los enlaces de filtrado por facetas. Por ello, la condición de ``ex_q`` se conserva incluso cuando la pantalla se actualiza mediante estas operaciones.
 
 Por otro lado, si introduce una palabra clave en el campo de entrada de búsqueda estándar (el cuadro de búsqueda) y vuelve a buscar, ``ex_q`` no se traslada. Si desea que la condición se conserve también a través del cuadro de búsqueda, prepare un campo oculto ``ex_q`` en su propio formulario de búsqueda y envíe ``ex_q`` en cada búsqueda.
 

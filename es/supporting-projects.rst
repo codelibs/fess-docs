@@ -2,10 +2,10 @@
 Proyectos Relacionados
 ========================
 
-Proyectos Utilizados por Fess
-===============================
+Proyectos Utilizados por |Fess|
+=================================
 
-Fess se apoya en muchos proyectos de código abierto.
+|Fess| se apoya en muchos proyectos de código abierto.
 A continuación se listan los principales según su finalidad. Agradecemos a todas las comunidades que los hacen posibles.
 
 Motor de búsqueda
@@ -208,7 +208,7 @@ Pruebas
 Proyectos de CodeLibs
 -----------------------
 
-Estos proyectos son desarrollados y mantenidos por CodeLibs junto con Fess.
+Estos proyectos son desarrollados y mantenidos por CodeLibs junto con |Fess|.
 
 .. list-table::
    :header-rows: 1
@@ -251,8 +251,8 @@ Estos proyectos son desarrollados y mantenidos por CodeLibs junto con Fess.
      - Interfaz de administración de OpenSearch (fork de elasticsearch-kopf)
      - https://github.com/codelibs/fess-kopf
    * - fessctl
-     - Herramienta de línea de comandos para gestionar Fess mediante la API de administración
+     - Herramienta de línea de comandos para gestionar |Fess| mediante la API de administración
      - https://github.com/codelibs/fessctl
    * - docker-fess
-     - Imágenes de Docker y archivos Compose para Fess
+     - Imágenes de Docker y archivos Compose para |Fess|
      - https://github.com/codelibs/docker-fess

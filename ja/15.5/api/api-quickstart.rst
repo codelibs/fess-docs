@@ -248,7 +248,7 @@ APIバージョン対応表
    :header-rows: 1
    :widths: 20 20 60
 
-   * - Fessバージョン
+   * - |Fess|\ バージョン
      - APIバージョン
      - 備考
    * - 15.x

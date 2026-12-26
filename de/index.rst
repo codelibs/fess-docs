@@ -1,13 +1,13 @@
-===================================
-Open Source Volltextsuchserver Fess
-===================================
+=====================================
+Open Source Volltextsuchserver |Fess|
+=====================================
 
 Überblick
 =========
 
-Fess ist ein **"in 5 Minuten einfach zu erstellender Volltextsuchserver"**.
+|Fess| ist ein **"in 5 Minuten einfach zu erstellender Volltextsuchserver"**.
 
-Es handelt sich um eine Open-Source-Software für Enterprise Search (unternehmensinterne Suche), mit der sich im Unternehmen verstreute Dokumente – etwa auf Websites, Dateiservern oder in Datenbanken – seitenübergreifend per Volltextsuche durchsuchen lassen. Fess basiert auf OpenSearch und bietet von Haus aus Schlüsselwort-, Facetten- und rollenbasierte Suche. Optionale Plugins ergänzen **semantische (Vektor-)Suche**, **Hybridsuche** und einen **AI-Suchmodus (RAG)**, der von LLMs wie Ollama, OpenAI und Google Gemini angetrieben wird.
+Es handelt sich um eine Open-Source-Software für Enterprise Search (unternehmensinterne Suche), mit der sich im Unternehmen verstreute Dokumente – etwa auf Websites, Dateiservern oder in Datenbanken – seitenübergreifend per Volltextsuche durchsuchen lassen. |Fess| basiert auf OpenSearch und bietet von Haus aus Schlüsselwort-, Facetten- und rollenbasierte Suche. Optionale Plugins ergänzen **semantische (Vektor-)Suche**, **Hybridsuche** und einen **AI-Suchmodus (RAG)**, der von LLMs wie Ollama, OpenAI und Google Gemini angetrieben wird.
 
 .. figure:: ../resources/images/en/demo-1.png
    :scale: 100%
@@ -49,8 +49,8 @@ Es handelt sich um eine Open-Source-Software für Enterprise Search (unternehmen
 
    Dokumentensuche
 
-Fess kann auf jedem Betriebssystem ausgeführt werden, auf dem Java oder Docker verfügbar ist.
-Fess wird unter der Apache-Lizenz bereitgestellt und ist kostenlos (Freeware) nutzbar.
+|Fess| kann auf jedem Betriebssystem ausgeführt werden, auf dem Java oder Docker verfügbar ist.
+|Fess| wird unter der Apache-Lizenz bereitgestellt und ist kostenlos (Freeware) nutzbar.
 
 
 Download
@@ -154,9 +154,9 @@ Wenn Sie Fragen haben, nutzen Sie bitte das `Forum <https://discuss.codelibs.org
 Kommerzieller Support
 =====================
 
-Fess ist ein Open-Source-Produkt unter der Apache-Lizenz und kann sowohl privat als auch kommerziell kostenlos genutzt werden.
+|Fess| ist ein Open-Source-Produkt unter der Apache-Lizenz und kann sowohl privat als auch kommerziell kostenlos genutzt werden.
 
-Wenn Sie Unterstützungsdienste für die Anpassung, Einführung oder den Aufbau von Fess benötigen, siehe `kommerzieller Support (kostenpflichtig) <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=de-index-support>`__.
+Wenn Sie Unterstützungsdienste für die Anpassung, Einführung oder den Aufbau von |Fess| benötigen, siehe `kommerzieller Support (kostenpflichtig) <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=de-index-support>`__.
 Darüber hinaus werden auch Performance-Tuning-Maßnahmen wie die Verbesserung der Suchqualität und Crawl-Geschwindigkeit im kommerziellen Support angeboten.
 
 - `N2 Search <https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=de-index-n2search>`__ (optimiertes kommerzielles Fess-Paket)
@@ -170,7 +170,7 @@ Fess Site Search
 ================
 
 Das CodeLibs-Projekt bietet `Fess Site Search (FSS) <https://fss-generator.codelibs.org/ja/>`__ an.
-Durch einfaches Platzieren von JavaScript auf bestehenden Websites können Sie die Fess-Suchseite integrieren.
+Durch einfaches Platzieren von JavaScript auf bestehenden Websites können Sie die |Fess|-Suchseite integrieren.
 Mit FSS ist auch die Migration von Google Site Search oder Yahoo! Custom Search einfach möglich.
 Wenn Sie einen kostengünstigen Fess-Server benötigen, siehe `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=de-index-fss>`__.
 

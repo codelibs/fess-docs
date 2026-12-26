@@ -22,15 +22,15 @@ Standard-Ports
 
    * - Dienst
      - Portnummer
-   * - Fess-Webanwendung
+   * - |Fess|-Webanwendung
      - 8080
    * - OpenSearch (HTTP)
      - 9201
    * - OpenSearch (Transport)
      - 9301
 
-Ändern des Ports der Fess-Webanwendung
---------------------------------------
+Ändern des Ports der |Fess|-Webanwendung
+----------------------------------------
 
 Konfiguration in Linux-Umgebungen
 ~~~~~~~~~~~~~~~~~
@@ -152,7 +152,7 @@ Ausschluss bestimmter Hosts vom Proxy
 
 Die Crawler-Proxy-Einstellungen unterstützen nonProxyHosts nicht.
 Um bestimmte Hosts vom Proxy auszuschließen, verwenden Sie die Umgebungsvariable ``FESS_NON_PROXY_HOSTS``.
-Diese Einstellung wird in die Java-Systemeigenschaft ``http.nonProxyHosts`` umgewandelt und gilt für die gesamte HTTP-Kommunikation von Fess.
+Diese Einstellung wird in die Java-Systemeigenschaft ``http.nonProxyHosts`` umgewandelt und gilt für die gesamte HTTP-Kommunikation von |Fess|.
 
 ::
 
@@ -175,7 +175,7 @@ Diese Einstellung gilt nur für die HTTP-Kommunikation des Crawlers. Sie gilt ni
    Passwörter werden unverschlüsselt gespeichert. Setzen Sie entsprechende Dateiberechtigungen.
 
 .. note::
-   Um einen Proxy für die gesamte Fess-Anwendung (einschließlich SSO, LLM-Integration usw.) zu verwenden, nutzen Sie die Umgebungsvariablen ``FESS_PROXY_HOST`` und ``FESS_PROXY_PORT``. Weitere Details finden Sie im Abschnitt „Proxy-Konfiguration über Umgebungsvariablen" weiter unten.
+   Um einen Proxy für die gesamte |Fess|-Anwendung (einschließlich SSO, LLM-Integration usw.) zu verwenden, nutzen Sie die Umgebungsvariablen ``FESS_PROXY_HOST`` und ``FESS_PROXY_PORT``. Weitere Details finden Sie im Abschnitt „Proxy-Konfiguration über Umgebungsvariablen" weiter unten.
 
 Proxy-Konfiguration über Umgebungsvariablen
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -193,7 +193,7 @@ Für RPM-Pakete konfigurieren Sie in ``/etc/sysconfig/fess``. Für DEB-Pakete ko
 
 .. note::
    Die ``http.proxy.*``-Einstellungen in ``fess_config.properties`` werden als Standard-Proxy für den Crawler verwendet.
-   Um einen Proxy für die gesamte Fess-Anwendung einschließlich SSO-Authentifizierung und LLM-Integration zu verwenden, konfigurieren Sie die obigen Umgebungsvariablen.
+   Um einen Proxy für die gesamte |Fess|-Anwendung einschließlich SSO-Authentifizierung und LLM-Integration zu verwenden, konfigurieren Sie die obigen Umgebungsvariablen.
 
 HTTP-Kommunikationseinstellungen
 ============

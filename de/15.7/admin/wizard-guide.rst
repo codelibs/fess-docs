@@ -27,7 +27,7 @@ Konfigurationsparameter
 Name
 ::::
 
-Geben Sie den Konfigurationsnamen an (z. B. Fess-Site).
+Geben Sie den Konfigurationsnamen an (z. B. |Fess|-Site).
 
 Crawl-Pfad
 ::::::::::

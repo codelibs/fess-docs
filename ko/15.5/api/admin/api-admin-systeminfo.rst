@@ -90,7 +90,7 @@ SystemInfo API는 |Fess| 의 시스템 정보를 조회하기 위한 API입니�
    * - 필드
      - 설명
    * - ``fessVersion``
-     - Fess 버전
+     - |Fess| 버전
    * - ``opensearchVersion``
      - OpenSearch 버전
    * - ``javaVersion``

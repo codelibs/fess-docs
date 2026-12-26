@@ -8,14 +8,14 @@ Speicherkonfiguration
 Java-Anwendungen erfordern die Konfiguration des maximalen Heap-Speichers pro Prozess.
 Bei |Fess| werden Speichereinstellungen für die folgenden drei Komponenten separat konfiguriert.
 
-- Fess-Webanwendung
+- |Fess|-Webanwendung
 - Crawler-Prozess
 - OpenSearch
 
 Durch angemessene Speicherkonfiguration können Leistungsverbesserungen und stabiler Betrieb erreicht werden.
 
-Speicherkonfiguration der Fess-Webanwendung
-======================================
+Speicherkonfiguration der |Fess|-Webanwendung
+=============================================
 
 Situationen, in denen Konfiguration erforderlich ist
 ----------------
@@ -307,8 +307,8 @@ Speicherüberwachung und -Tuning
 Überprüfung der Speichernutzung
 --------------------
 
-Speichernutzung von Fess
-~~~~~~~~~~~~~~~~~~~~~
+Speichernutzung von |Fess|
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Kann in der Verwaltungsoberfläche unter „Systeminformationen" überprüft werden.
 
@@ -332,7 +332,7 @@ Anzeichen von Speichermangel
 
 Bei folgenden Symptomen besteht möglicherweise Speichermangel.
 
-**Fess-Webanwendung:**
+|Fess|\ **-Webanwendung:**
 
 - Langsame Antwortzeiten
 - ``OutOfMemoryError`` in Protokollen aufgezeichnet
@@ -398,7 +398,7 @@ Fehlersuche
 OutOfMemoryError tritt auf
 ---------------------------
 
-**Fess-Webanwendung:**
+|Fess|\ **-Webanwendung:**
 
 1. Erhöhen Sie ``FESS_HEAP_SIZE``.
 2. Beschränken Sie die Anzahl gleichzeitiger Zugriffe.

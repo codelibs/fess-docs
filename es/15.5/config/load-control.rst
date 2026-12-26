@@ -17,7 +17,7 @@ Descripcion general
 
 **Control de carga adaptativo** (``adaptive.load.control``):
 
-- Monitorea el uso de CPU del sistema del propio servidor Fess
+- Monitorea el uso de CPU del sistema del propio servidor |Fess|
 - Regula automaticamente las tareas en segundo plano como rastreo, indexacion, actualizaciones de sugerencias y generacion de miniaturas
 - Cuando el uso de CPU alcanza o supera el umbral, los hilos de procesamiento se pausan y se reanudan cuando desciende por debajo del umbral
 - Habilitado por defecto (umbral=50)
@@ -179,7 +179,7 @@ Control de carga adaptativo
 ===========================
 
 El control de carga adaptativo ajusta automaticamente la velocidad de procesamiento de las tareas
-en segundo plano en funcion del uso de CPU del sistema del servidor Fess.
+en segundo plano en funcion del uso de CPU del sistema del servidor |Fess|.
 
 Configuracion
 -------------
@@ -196,7 +196,7 @@ Configuracion
 Comportamiento
 --------------
 
-- Monitorea el uso de CPU del sistema del servidor donde se ejecuta Fess
+- Monitorea el uso de CPU del sistema del servidor donde se ejecuta |Fess|
 - Cuando el uso de CPU alcanza o supera el umbral, los hilos de procesamiento afectados esperan hasta que el uso de CPU descienda por debajo del umbral
 - Cuando el uso de CPU desciende por debajo del umbral, el procesamiento se reanuda automaticamente
 
@@ -222,7 +222,7 @@ Comportamiento
      - Control de carga adaptativo
    * - Objetivo de monitoreo
      - Uso de CPU de OpenSearch
-     - Uso de CPU del sistema del servidor Fess
+     - Uso de CPU del sistema del servidor |Fess|
    * - Objetivo de control
      - Solicitudes HTTP (Web / API)
      - Tareas en segundo plano
@@ -275,7 +275,7 @@ El rastreo es lento
 **Solucion**:
 
 1. Aumentar el valor de ``adaptive.load.control`` (ej: 70)
-2. Aumentar los recursos de CPU del servidor Fess
+2. Aumentar los recursos de CPU del servidor |Fess|
 3. Establecer en 0 para deshabilitar el control de carga adaptativo (no recomendado)
 
 Informacion de referencia

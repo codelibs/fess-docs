@@ -46,7 +46,7 @@ Um Systemindizes anzuzeigen, aktivieren Sie das Kontrollkästchen „Spezial“.
 Anzahl indizierter Dokumente überprüfen
 ========================================
 
-Die Anzahl der indizierten Dokumente wird im Kopfbereich des Fess-Index angezeigt. Um den Index zu finden, geben Sie wie in der Abbildung unten ``fess.2`` in den Indexfilter („Indizes nach Namen filtern …“) ein.
+Die Anzahl der indizierten Dokumente wird im Kopfbereich des |Fess|-Index angezeigt. Um den Index zu finden, geben Sie wie in der Abbildung unten ``fess.2`` in den Indexfilter („Indizes nach Namen filtern …“) ein.
 
 |image1|
 

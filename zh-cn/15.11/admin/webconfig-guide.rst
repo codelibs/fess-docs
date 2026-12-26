@@ -172,7 +172,7 @@ URL
    * - 配置项
      - 配置值
    * - 名称
-     - Fess
+     - |Fess|
    * - URL
      - https://fess.codelibs.org/
    * - 要包含在爬网中的URL
@@ -183,7 +183,7 @@ URL
 爬取需要网页认证的站点
 ------------------------
 
-Fess 支持对 BASIC 认证、DIGEST 认证和 NTLM 认证的站点进行爬取。
+|Fess| 支持对 BASIC 认证、DIGEST 认证和 NTLM 认证的站点进行爬取。
 有关网页认证的详细信息，请参阅网页认证页面。
 
 Redmine

@@ -5,7 +5,7 @@ Plugin de Aplicación Web
 Visión General
 ==============
 
-Con los plugins de aplicación web puede extender la interfaz web de Fess.
+Con los plugins de aplicación web puede extender la interfaz web de |Fess|.
 Es posible agregar nuevas páginas, personalizar la pantalla de administración, etc.
 
 Estructura Básica

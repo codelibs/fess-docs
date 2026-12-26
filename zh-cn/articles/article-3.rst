@@ -1,22 +1,22 @@
 .. meta::
    :robots: noindex, follow
 
-========================================================
-使用Fess创建基于OpenSearch的搜索服务器 ～ API 篇
-========================================================
+==============================================================
+使用\ |Fess|\ 创建基于OpenSearch的搜索服务器 ～ API 篇
+==============================================================
 
 .. warning::
 
-   **本文内容已过时。** 本文针对 Fess 15.3 编写。其示例代码调用的是 ``/api/v1/documents``\ 。自 Fess 15.7 起，搜索 API 为 ``/api/v2/search``\ ，而 ``/api/v1`` 仅由 ``fess-webapp-v1-api`` 插件提供。最新的操作步骤请参阅 :doc:`guide-11` 和 :doc:`搜索 API 参考 <../15.10/api/api-search>`\ 。
+   **本文内容已过时。** 本文针对 |Fess| 15.3 编写。其示例代码调用的是 ``/api/v1/documents``\ 。自 |Fess| 15.7 起，搜索 API 为 ``/api/v2/search``\ ，而 ``/api/v1`` 仅由 ``fess-webapp-v1-api`` 插件提供。最新的操作步骤请参阅 :doc:`guide-11` 和 :doc:`搜索 API 参考 <../15.10/api/api-search>`\ 。
 
 前言
 ========
 
-本次将介绍如何利用 Fess 提供的 API,在客户端(浏览器端)进行搜索并显示搜索结果。
-通过使用 API,即使是现有的 Web 系统也可以将 Fess 作为搜索服务器使用,仅通过修改 HTML 就可以集成。
+本次将介绍如何利用 |Fess| 提供的 API,在客户端(浏览器端)进行搜索并显示搜索结果。
+通过使用 API,即使是现有的 Web 系统也可以将 |Fess| 作为搜索服务器使用,仅通过修改 HTML 就可以集成。
 
-本文使用 Fess 15.3.0 进行说明。
-关于 Fess 的构建方法,请参考\ :doc:`导入篇 <article-1>`\ 。
+本文使用 |Fess| 15.3.0 进行说明。
+关于 |Fess| 的构建方法,请参考\ :doc:`导入篇 <article-1>`\ 。
 
 目标读者
 ========
@@ -33,32 +33,32 @@
 JSON API
 ========
 
-Fess 除了通常的 HTML 搜索表现形式外,还可以通过 API 以 JSON 形式响应搜索结果。
-通过使用 API,可以轻松实现构建 Fess 服务器,然后从现有系统仅查询搜索结果。
-由于搜索结果以不依赖于开发语言的格式处理,因此也易于将 Fess 集成到 Java 以外的系统中。
+|Fess| 除了通常的 HTML 搜索表现形式外,还可以通过 API 以 JSON 形式响应搜索结果。
+通过使用 API,可以轻松实现构建 |Fess| 服务器,然后从现有系统仅查询搜索结果。
+由于搜索结果以不依赖于开发语言的格式处理,因此也易于将 |Fess| 集成到 Java 以外的系统中。
 
-关于 Fess 提供的 API 返回何种响应,请参考 `JSON 响应 <https://fess.codelibs.org/zh-cn/15.3/api/api-search.html>`__\ 。
+关于 |Fess| 提供的 API 返回何种响应,请参考 `JSON 响应 <https://fess.codelibs.org/zh-cn/15.3/api/api-search.html>`__\ 。
 
-Fess 使用 OpenSearch 作为内部搜索引擎。
-OpenSearch 也提供 JSON API,但与 Fess 的 API 不同。
-使用 Fess 的 API 而不是 OpenSearch 的 API 的优势在于,通过使用 Fess 的 API 可以利用搜索日志管理和浏览权限控制等各种 Fess 特有的功能。
-如果想从零开始独立开发文档爬取机制,使用 OpenSearch 会比较好,但如果只是想简单地添加搜索功能,使用 Fess 可以大幅削减开发成本。
+|Fess| 使用 OpenSearch 作为内部搜索引擎。
+OpenSearch 也提供 JSON API,但与 |Fess| 的 API 不同。
+使用 |Fess| 的 API 而不是 OpenSearch 的 API 的优势在于,通过使用 |Fess| 的 API 可以利用搜索日志管理和浏览权限控制等各种 |Fess| 特有的功能。
+如果想从零开始独立开发文档爬取机制,使用 OpenSearch 会比较好,但如果只是想简单地添加搜索功能,使用 |Fess| 可以大幅削减开发成本。
 
 使用 JSON API 构建搜索网站
 ==================================
 
-本次将说明如何构建使用 Fess API 的网站。
-与 Fess 服务器的交互使用 JSON 响应。
-本次使用的 Fess 服务器是 Fess 项目公开的演示用 Fess 服务器。
-如果想使用自己的 Fess 服务器,请安装 Fess 15.3.0 或更高版本。
+本次将说明如何构建使用 |Fess| API 的网站。
+与 |Fess| 服务器的交互使用 JSON 响应。
+本次使用的 |Fess| 服务器是 |Fess| 项目公开的演示用 |Fess| 服务器。
+如果想使用自己的 |Fess| 服务器,请安装 |Fess| 15.3.0 或更高版本。
 
 JSON 和 CORS
 ------------
 
 使用 JSON 访问时需要注意同源策略。
-因此,如果输出显示在浏览器中的 HTML 的服务器与 Fess 服务器在同一域中,就可以使用 JSON,但如果不同则需要使用 CORS(跨域资源共享)。
-本次将在 HTML 所在服务器与 Fess 服务器位于不同域的情况下进行说明。
-Fess 支持 CORS,设置值可以在 app/WEB-INF/classes/fess_config.properties 中设置。默认设置如下。
+因此,如果输出显示在浏览器中的 HTML 的服务器与 |Fess| 服务器在同一域中,就可以使用 JSON,但如果不同则需要使用 CORS(跨域资源共享)。
+本次将在 HTML 所在服务器与 |Fess| 服务器位于不同域的情况下进行说明。
+|Fess| 支持 CORS,设置值可以在 app/WEB-INF/classes/fess_config.properties 中设置。默认设置如下。
 
 ::
 
@@ -68,7 +68,7 @@ Fess 支持 CORS,设置值可以在 app/WEB-INF/classes/fess_config.properties �
     api.cors.allow.headers=Origin, Content-Type, Accept, Authorization, X-Requested-With
     api.cors.allow.credentials=true
 
-本次使用默认设置,但如果更改了设置,请重启 Fess。
+本次使用默认设置,但如果更改了设置,请重启 |Fess|。
 
 
 创建的文件
@@ -80,7 +80,7 @@ JavaScript 库使用 jQuery。
 
 -  显示搜索表单和搜索结果的 HTML 文件「index.html」
 
-- 与 Fess 服务器通信的 JS 文件「fess.js」
+- 与 |Fess| 服务器通信的 JS 文件「fess.js」
 
 本次构建示例实现了以下功能。
 
@@ -135,7 +135,7 @@ jQuery 的 JS 文件也可以保存在与「index.html」相同的目录中,但�
 创建 JS 文件
 ----------------
 
-接下来创建与 Fess 服务器通信并显示搜索结果的 JS 文件「fess.js」。
+接下来创建与 |Fess| 服务器通信并显示搜索结果的 JS 文件「fess.js」。
 以下内容创建「fess.js」,并放置在与「index.html」相同的目录中。
 
 fess.js 的内容
@@ -276,7 +276,7 @@ fess.js 的内容
       });
 
 「fess.js」的处理在 HTML 文件的 DOM 构建完成后执行。
-首先,在 1 处指定构建的 Fess 服务器的 URL。
+首先,在 1 处指定构建的 |Fess| 服务器的 URL。
 
 2 保存搜索按钮的 jQuery 对象。
 由于会多次使用搜索按钮的 jQuery 对象,因此保存在变量中以便重复使用。
@@ -306,18 +306,18 @@ navi 的值在调用搜索处理函数时传递,该值用于分页处理。
 
 6 判断如果搜索输入栏的值已输入则执行搜索,如果为空则不执行任何操作直接结束处理。
 
-7 为了防止双重提交,在向 Fess 服务器查询期间禁用搜索按钮。
+7 为了防止双重提交,在向 |Fess| 服务器查询期间禁用搜索按钮。
 
 8 组装用于发送 Ajax 请求的 URL。
 将 1 的 URL 与搜索词、显示开始位置、显示件数结合。
 
 9 发送 Ajax 请求。
 如果请求正常返回,会执行 success 函数。
-success 的参数会传递从 Fess 服务器返回的搜索结果对象。
+success 的参数会传递从 |Fess| 服务器返回的搜索结果对象。
 
 首先,在 10 处确认响应状态的内容。
 如果搜索请求正常处理,会设置为 0。
-Fess 的 JSON 响应详细信息请参考\ `Fess 网站 <https://fess.codelibs.org/zh-cn/15.3/api/api-search.html>`__\ 。
+|Fess| 的 JSON 响应详细信息请参考\ `Fess 网站 <https://fess.codelibs.org/zh-cn/15.3/api/api-search.html>`__\ 。
 
 如果搜索请求正常处理但搜索结果未命中,在 11 的条件语句内清空 subheader 区域的内容,在 result 区域显示未命中搜索结果的消息。
 
@@ -358,10 +358,10 @@ Fess 的 JSON 响应详细信息请参考\ `Fess 网站 <https://fess.codelibs.o
 总结
 ======
 
-使用 Fess 的 JSON API 构建了基于 jQuery 的客户端搜索网站。
-通过使用 JSON API,不仅限于基于浏览器的应用程序,还可以构建从其他应用程序调用并使用 Fess 的系统。
+使用 |Fess| 的 JSON API 构建了基于 jQuery 的客户端搜索网站。
+通过使用 JSON API,不仅限于基于浏览器的应用程序,还可以构建从其他应用程序调用并使用 |Fess| 的系统。
 
-此外,本文的示例代码展示了传统的 API 端点格式,但在 Fess 15.3 中推荐使用 ``/api/v1/documents`` 端点。
+此外,本文的示例代码展示了传统的 API 端点格式,但在 |Fess| 15.3 中推荐使用 ``/api/v1/documents`` 端点。
 详情请参考 `API 规格 <https://fess.codelibs.org/zh-cn/15.3/api/api-search.html>`__\ 。
 
 参考资料

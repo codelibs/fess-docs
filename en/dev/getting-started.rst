@@ -34,7 +34,7 @@ Target Versions
 
 This documentation targets the following versions:
 
-- **Fess**: 15.6
+- |Fess|: 15.6
 - **Java**: 21
 - **OpenSearch**: 3.10.1
 - **Maven**: 3.x
@@ -68,7 +68,7 @@ used in |Fess|'s web application layer.
 **Learning resources:**
 
 - `LastaFlute Official Documentation <https://github.com/lastaflute/lastaflute>`__
-- You can learn practical usage by reading Fess code
+- You can learn practical usage by reading |Fess| code
 
 DBFlute
 ~~~~~~~
@@ -97,7 +97,7 @@ used as |Fess|'s search engine.
 
 **Required plugins:**
 
-- opensearch-analysis-fess: Fess-specific morphological analysis plugin
+- opensearch-analysis-fess: |Fess|-specific morphological analysis plugin
 - opensearch-analysis-extension: Additional language analysis features
 - opensearch-minhash: Similar document detection
 - opensearch-configsync: Configuration synchronization
@@ -396,7 +396,7 @@ Check log files when problems occur.
 Operating OpenSearch
 ----------------
 
-In the development environment, Fess connects to a separately running OpenSearch instance.
+In the development environment, |Fess| connects to a separately running OpenSearch instance.
 You can also debug by calling OpenSearch API directly:
 
 .. code-block:: bash

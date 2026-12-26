@@ -257,8 +257,8 @@ crawler 패키지 (fess main)
 
 **주요 클래스:**
 
-- ``FessStandardTransformer.java``: Fess 표준 트랜스포머
-- ``FessXpathTransformer.java``: Fess XPath 트랜스포머
+- ``FessStandardTransformer.java``: |Fess| 표준 트랜스포머
+- ``FessXpathTransformer.java``: |Fess| XPath 트랜스포머
 
 opensearch 패키지
 -------------------

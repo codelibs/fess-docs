@@ -6,8 +6,8 @@
 =======================
 
 本项目的运营得到了 `N2SM, Inc. <https://www.n2sm.net/>`__
-的支持。为了提高 Fess
-的知名度,我们也接受广告费的资助。为了让更多人使用 Fess,
+的支持。为了提高 |Fess|
+的知名度,我们也接受广告费的资助。为了让更多人使用 |Fess|,
 我们正在募集项目支持捐赠。
 
 |image0|
@@ -18,11 +18,11 @@
 关于本网站的广告
 ======================
 
-Fess 项目网站刊登了 AdSense 广告。
+|Fess| 项目网站刊登了 AdSense 广告。
 通过 AdSense 获得的收益将直接作为广告费投资到 AdWords,
-用于提高 Fess 的知名度和普及。
+用于提高 |Fess| 的知名度和普及。
 
-如果您对 AdSense 以外有关 Fess
+如果您对 AdSense 以外有关 |Fess|
 普及的好主意,欢迎告诉我们。
 
 .. |image0| image:: https://www.paypalobjects.com/ja_JP/i/scr/pixel.gif

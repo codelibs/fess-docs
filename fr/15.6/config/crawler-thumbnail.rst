@@ -393,7 +393,7 @@ Pour désactiver le travail de vignettes, configurez ce qui suit :
 
     thumbnail.crawler.enabled=false
 
-3. Redémarrez le service Fess.
+3. Redémarrez le service |Fess|.
 
 Dépannage
 =========
@@ -429,7 +429,7 @@ Les vignettes ne sont pas générées
 Erreurs avec les fichiers GIF/TIFF
 ----------------------------------
 
-Lors de l'utilisation d'ImageMagick 6, spécifiez le type MIME pour activer les indications de format. Cela se fait automatiquement si Fess est correctement configuré.
+Lors de l'utilisation d'ImageMagick 6, spécifiez le type MIME pour activer les indications de format. Cela se fait automatiquement si |Fess| est correctement configuré.
 
 Exemple d'erreur::
 

@@ -172,7 +172,7 @@ https://fess.codelibs.org/ 以下のページをクロールするウェブク�
    * - 設定項目
      - 設定値
    * - 名前
-     - Fess
+     - |Fess|
    * - URL
      - https://fess.codelibs.org/
    * - クロール対象とするURL
@@ -183,7 +183,7 @@ https://fess.codelibs.org/ 以下のページをクロールするウェブク�
 ウェブ認証サイトのウェブクロール
 --------------------------------
 
-Fess は BASIC 認証と DIGEST 認証と NTLM 認証に対するクロールに対応しています。
+|Fess| は BASIC 認証と DIGEST 認証と NTLM 認証に対するクロールに対応しています。
 ウェブ認証についての詳細はウェブ認証ページを参考にしてください。
 
 Redmine

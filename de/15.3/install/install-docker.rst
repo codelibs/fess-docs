@@ -32,7 +32,7 @@ Voraussetzungen
 
 Das Docker-Image von |Fess| besteht aus folgenden Komponenten:
 
-- **Fess**: Volltext-Suchsystem
+- |Fess|: Volltext-Suchsystem
 - **OpenSearch**: Suchmaschine
 
 Das offizielle Docker-Image wird auf `GitHub Container Registry <https://github.com/codelibs/docker-fess/pkgs/container/fess>`__ veröffentlicht.
@@ -70,11 +70,11 @@ Schritt 2: Überprüfung der Docker Compose-Dateien
 Inhalt von ``compose.yaml``
 ----------------------------
 
-``compose.yaml`` enthält die grundlegende Konfiguration von Fess.
+``compose.yaml`` enthält die grundlegende Konfiguration von |Fess|.
 
 Hauptkonfigurationspunkte:
 
-- **Portnummer**: Port der Fess-Weboberfläche (Standard: 8080)
+- **Portnummer**: Port der |Fess|-Weboberfläche (Standard: 8080)
 - **Umgebungsvariablen**: Einstellungen wie Java-Heap-Größe
 - **Volumes**: Einstellungen für Datenpersistenz
 
@@ -114,7 +114,7 @@ Schritt 3: Starten der Docker-Container
 Grundlegender Start
 -------------------
 
-Starten Sie Fess und OpenSearch mit folgendem Befehl:
+Starten Sie |Fess| und OpenSearch mit folgendem Befehl:
 
 ::
 
@@ -180,7 +180,7 @@ Volumes werden automatisch erstellt, um Daten auch nach dem Löschen der Docker-
 |Fess|-bezogene Volumes:
 
 - ``fess-es-data``: OpenSearch-Indexdaten
-- ``fess-data``: Fess-Konfigurationsdaten
+- ``fess-data``: |Fess|-Konfigurationsdaten
 
 .. important::
 
@@ -224,7 +224,7 @@ Hauptumgebungsvariablen:
    * - Umgebungsvariable
      - Beschreibung
    * - ``FESS_HEAP_SIZE``
-     - Fess JVM-Heap-Größe (Standard: 1g)
+     - |Fess| JVM-Heap-Größe (Standard: 1g)
    * - ``SEARCH_ENGINE_HTTP_URL``
      - OpenSearch HTTP-Endpunkt
    * - ``TZ``
@@ -422,7 +422,7 @@ Häufig gestellte Fragen
 F: Wie groß sind die Docker-Images?
 ------------------------------------
 
-A: Das Fess-Image ist ca. 1 GB, das OpenSearch-Image ca. 800 MB.
+A: Das |Fess|-Image ist ca. 1 GB, das OpenSearch-Image ca. 800 MB.
 Beim ersten Start kann der Download einige Zeit dauern.
 
 F: Ist Betrieb auf Kubernetes möglich?
@@ -430,7 +430,7 @@ F: Ist Betrieb auf Kubernetes möglich?
 
 A: Ja, möglich. Durch Konvertierung der Docker Compose-Dateien in Kubernetes-Manifeste
 oder durch Verwendung von Helm Charts ist Betrieb auf Kubernetes möglich.
-Weitere Informationen finden Sie in der offiziellen Fess-Dokumentation.
+Weitere Informationen finden Sie in der offiziellen |Fess|-Dokumentation.
 
 F: Wie aktualisiert man Container?
 -----------------------------------

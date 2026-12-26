@@ -1,21 +1,21 @@
 .. meta::
    :robots: noindex, follow
 
-=========================================================================
-OpenSearch-basierten Suchserver mit Fess erstellen ~ Rollenbasierte Suche
-=========================================================================
+===========================================================================
+OpenSearch-basierten Suchserver mit |Fess| erstellen ~ Rollenbasierte Suche
+===========================================================================
 
 .. warning::
 
-   **Dieser Artikel ist veraltet.** Er wurde für Fess 15.3 geschrieben. Aktuelle Anleitungen finden Sie unter :doc:`guide-05`.
+   **Dieser Artikel ist veraltet.** Er wurde für |Fess| 15.3 geschrieben. Aktuelle Anleitungen finden Sie unter :doc:`guide-05`.
 
 Einleitung
 ========
 
-In diesem Artikel stellen wir die rollenbasierte Suchfunktion vor, eine der charakteristischen Funktionen von Fess.
+In diesem Artikel stellen wir die rollenbasierte Suchfunktion vor, eine der charakteristischen Funktionen von |Fess|.
 
-Dieser Artikel verwendet Fess 15.3.0 zur Erklärung.
-Informationen zur Einrichtung von Fess finden Sie in der :doc:`Einführung <article-1>`.
+Dieser Artikel verwendet |Fess| 15.3.0 zur Erklärung.
+Informationen zur Einrichtung von |Fess| finden Sie in der :doc:`Einführung <article-1>`.
 
 Zielgruppe
 ========
@@ -36,11 +36,11 @@ Der Inhalt dieses Artikels wurde in folgender Umgebung getestet:
 Rollenbasierte Suche
 ================
 
-Die rollenbasierte Suche von Fess ist eine Funktion, die Suchergebnisse basierend auf den Authentifizierungsinformationen authentifizierter Benutzer unterschiedlich darstellt.
+Die rollenbasierte Suche von |Fess| ist eine Funktion, die Suchergebnisse basierend auf den Authentifizierungsinformationen authentifizierter Benutzer unterschiedlich darstellt.
 Zum Beispiel sieht Vertriebsmitarbeiter A, der die Vertriebsrolle hat, in den Suchergebnissen Informationen mit der Vertriebsrolle, aber technischer Mitarbeiter B ohne die Vertriebsrolle sieht diese nicht, selbst wenn er sucht.
 Mit dieser Funktion können Sie in Portalen oder Single-Sign-On-Umgebungen Suchen nach Abteilungen oder Positionen der angemeldeten Benutzer durchführen.
 
-Die rollenbasierte Suche von Fess kann standardmäßig Suchergebnisse basierend auf von Fess verwalteten Benutzerinformationen unterscheiden.
+Die rollenbasierte Suche von |Fess| kann standardmäßig Suchergebnisse basierend auf von |Fess| verwalteten Benutzerinformationen unterscheiden.
 Darüber hinaus kann sie auch mit Authentifizierungsinformationen von LDAP oder Active Directory integriert werden.
 Neben diesen Authentifizierungssystemen können Rolleninformationen auch von folgenden Stellen abgerufen werden:
 
@@ -52,17 +52,17 @@ Neben diesen Authentifizierungssystemen können Rolleninformationen auch von fol
 
 4. J2EE-Authentifizierungsinformationen
 
-Verwendungsweise: Bei Portalservern oder Agent-basierten Single-Sign-On-Systemen können Authentifizierungsinformationen während der Authentifizierung als Cookie für die Domain und den Pfad, auf dem Fess läuft, gespeichert und an Fess übergeben werden.
-Bei Reverse-Proxy-basierten Single-Sign-On-Systemen können Authentifizierungsinformationen beim Zugriff auf Fess als Anfrageparameter oder Anfrage-Header hinzugefügt werden, damit Fess die Rolleninformationen abrufen kann.
+Verwendungsweise: Bei Portalservern oder Agent-basierten Single-Sign-On-Systemen können Authentifizierungsinformationen während der Authentifizierung als Cookie für die Domain und den Pfad, auf dem |Fess| läuft, gespeichert und an |Fess| übergeben werden.
+Bei Reverse-Proxy-basierten Single-Sign-On-Systemen können Authentifizierungsinformationen beim Zugriff auf |Fess| als Anfrageparameter oder Anfrage-Header hinzugefügt werden, damit |Fess| die Rolleninformationen abrufen kann.
 Durch die Integration mit verschiedenen Authentifizierungssystemen können Suchergebnisse für jeden Benutzer unterschiedlich dargestellt werden.
 
 Konfiguration für die Verwendung der rollenbasierten Suche
 ====================================
 
-Es wird vorausgesetzt, dass Fess 15.3.0 installiert ist.
+Es wird vorausgesetzt, dass |Fess| 15.3.0 installiert ist.
 Falls noch nicht installiert, installieren Sie es gemäß der :doc:`Einführung <article-1>`.
 
-Diesmal erklären wir die Rollensuche mit der Benutzerverwaltungsfunktion von Fess.
+Diesmal erklären wir die Rollensuche mit der Benutzerverwaltungsfunktion von |Fess|.
 
 Konfigurationsübersicht
 ----------
@@ -116,7 +116,7 @@ Erstellen Sie unter Benutzer > Benutzer > Neu erstellen die Benutzer taro und ha
 Bestätigung der registrierten Benutzer
 ------------------
 
-Mit dieser Konfiguration können sich drei Benutzer bei Fess anmelden: admin, taro und hanako.
+Mit dieser Konfiguration können sich drei Benutzer bei |Fess| anmelden: admin, taro und hanako.
 Bestätigen Sie, dass Sie sich nacheinander anmelden können.
 Greifen Sie auf \http://localhost:8080/admin/ zu und melden Sie sich als admin-Benutzer an. Die Administrationsseite wird normal angezeigt.
 Melden Sie als nächstes den admin-Benutzer ab. Klicken Sie auf die Schaltfläche oben rechts auf der Administrationsseite.
@@ -140,10 +140,10 @@ Diesmal verwenden wir die folgenden Konfigurationen. Der Rest ist Standard.
 
    * -
      - N2SM
-     - Fess
+     - |Fess|
    * - Name
      - N2SM
-     - Fess
+     - |Fess|
    * - URL
      - \https://www.n2sm.net/
      - \https://fess.codelibs.org/
@@ -184,8 +184,8 @@ Suchseite mit eng-Rolle
 Zusammenfassung
 ======
 
-Wir haben die rollenbasierte Suche vorgestellt, eine der Sicherheitsfunktionen von Fess.
-Wir haben uns hauptsächlich auf die rollenbasierte Suche mit J2EE-Authentifizierungsinformationen konzentriert, aber da die Übergabe von Authentifizierungsinformationen an Fess generisch implementiert ist, sollte sie mit verschiedenen Authentifizierungssystemen kompatibel sein.
+Wir haben die rollenbasierte Suche vorgestellt, eine der Sicherheitsfunktionen von |Fess|.
+Wir haben uns hauptsächlich auf die rollenbasierte Suche mit J2EE-Authentifizierungsinformationen konzentriert, aber da die Übergabe von Authentifizierungsinformationen an |Fess| generisch implementiert ist, sollte sie mit verschiedenen Authentifizierungssystemen kompatibel sein.
 Da Suchergebnisse entsprechend den Benutzerattributen unterschieden werden können, können Systeme realisiert werden, die eine Suche entsprechend den Zugriffsrechten für interne Portale, gemeinsame Ordner usw. erfordern.
 
 Referenzmaterialien

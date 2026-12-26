@@ -18,8 +18,8 @@ Versions compatibles
 
 Cette procédure de mise à niveau est compatible avec les mises à niveau entre les versions suivantes :
 
-- Fess 14.x → Fess 15.8
-- Fess 15.x → Fess 15.8
+- |Fess| 14.x → |Fess| 15.8
+- |Fess| 15.x → |Fess| 15.8
 
 .. important::
 
@@ -223,7 +223,7 @@ indiquez le nom réel du volume, préfixe inclus ::
 Étape 2 : Arrêt de la version actuelle
 =========================================
 
-Arrêtez Fess et OpenSearch.
+Arrêtez |Fess| et OpenSearch.
 
 La version TAR.GZ/ZIP ne fournit pas de script d'arrêt. Si vous aviez démarré ``bin/fess`` avec
 l'option ``-p``, arrêtez-le à l'aide du fichier PID ::
@@ -805,7 +805,7 @@ Questions fréquemment posées
 Q : Peut-on effectuer une mise à niveau sans temps d'arrêt ?
 --------------------------------------------------------------
 
-R : La mise à niveau de Fess nécessite l'arrêt du service. Pour minimiser le temps d'arrêt, envisagez ce qui suit :
+R : La mise à niveau de |Fess| nécessite l'arrêt du service. Pour minimiser le temps d'arrêt, envisagez ce qui suit :
 
 - Vérifier les procédures dans un environnement de test au préalable
 - Effectuer la sauvegarde à l'avance

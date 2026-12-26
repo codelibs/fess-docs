@@ -2,10 +2,10 @@
 相关项目
 ==========
 
-Fess 使用的项目列表
-=====================
+|Fess| 使用的项目列表
+=======================
 
-Fess 建立在众多开源项目之上。
+|Fess| 建立在众多开源项目之上。
 下面按用途列出主要项目。感谢这些项目背后的所有社区。
 
 搜索引擎
@@ -208,7 +208,7 @@ Fess 建立在众多开源项目之上。
 CodeLibs 项目
 ---------------
 
-这些项目由 CodeLibs 与 Fess 一同开发和维护。
+这些项目由 CodeLibs 与 |Fess| 一同开发和维护。
 
 .. list-table::
    :header-rows: 1
@@ -251,8 +251,8 @@ CodeLibs 项目
      - OpenSearch 管理界面（elasticsearch-kopf 的分支）
      - https://github.com/codelibs/fess-kopf
    * - fessctl
-     - 通过管理 API 管理 Fess 的 CLI 工具
+     - 通过管理 API 管理 |Fess| 的 CLI 工具
      - https://github.com/codelibs/fessctl
    * - docker-fess
-     - Fess 的 Docker 镜像和 Compose 文件
+     - |Fess| 的 Docker 镜像和 Compose 文件
      - https://github.com/codelibs/docker-fess

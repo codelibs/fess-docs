@@ -1,17 +1,17 @@
-============================================
-Eine Fess-Instanz für mehrere Organisationen
-============================================
+==============================================
+Eine |Fess|-Instanz für mehrere Organisationen
+==============================================
 
 Einleitung
 ==========
 
-Wenn Sie für jedes Konzernunternehmen oder jede Abteilung einen eigenen Suchdienst anbieten möchten und dafür pro Organisation ein eigenes Fess aufbauen, vervielfachen sich die Server und die zu verwaltenden Crawl-Konfigurationen mit der Zahl der Organisationen.
-Mit der Funktion für virtuelle Hosts in Fess können Sie ein einziges Fess unter mehreren Hostnamen bereitstellen und Suchziele, Labels und Suchseite je Hostname umschalten.
+Wenn Sie für jedes Konzernunternehmen oder jede Abteilung einen eigenen Suchdienst anbieten möchten und dafür pro Organisation ein eigenes |Fess| aufbauen, vervielfachen sich die Server und die zu verwaltenden Crawl-Konfigurationen mit der Zahl der Organisationen.
+Mit der Funktion für virtuelle Hosts in |Fess| können Sie ein einziges |Fess| unter mehreren Hostnamen bereitstellen und Suchziele, Labels und Suchseite je Hostname umschalten.
 
 Ein virtueller Host steuert jedoch nur, was abhängig vom angefragten Hostnamen angezeigt wird; er ist keine Zugriffskontrolle.
 Damit die Dokumente einer Organisation für andere zuverlässig verborgen bleiben, müssen Sie ihn mit rollenbasierten Berechtigungen und einer Anmeldung kombinieren.
 
-In diesem Artikel richten wir am Beispiel der beiden Mandanten Firma A und Firma B Schritt für Schritt Folgendes in Fess 15.10 ein.
+In diesem Artikel richten wir am Beispiel der beiden Mandanten Firma A und Firma B Schritt für Schritt Folgendes in |Fess| 15.10 ein.
 
 - Hostnamen und Mandanten über „Virtueller Host“ unter [Allgemein] zuordnen
 - Virtuellen Host und Berechtigungen in Crawl-Konfigurationen und Labels angeben, um die Dokumente der Mandanten zu trennen
@@ -24,7 +24,7 @@ Die Grundlagen zu Rollen, Gruppen und Benutzern behandelt :doc:`guide-05`.
 Vorab das Wichtigste: Ein virtueller Host ist keine Zugriffskontrolle
 =====================================================================
 
-Fess wertet bei jeder Anfrage die Zeilen unter „Virtueller Host“ in [Allgemein] von oben nach unten aus und verwendet den Namen des virtuellen Hosts (im Folgenden: Schlüssel) aus der ersten Zeile, deren angegebener Header (normalerweise ``Host``) übereinstimmt.
+|Fess| wertet bei jeder Anfrage die Zeilen unter „Virtueller Host“ in [Allgemein] von oben nach unten aus und verwendet den Namen des virtuellen Hosts (im Folgenden: Schlüssel) aus der ersten Zeile, deren angegebener Header (normalerweise ``Host``) übereinstimmt.
 Steht der Schlüssel fest, werden die folgenden Funktionen nach diesem Schlüssel gefiltert.
 
 - Suchergebnisse: Es werden nur Dokumente zurückgegeben, deren Crawl-Konfiguration diesen Schlüssel unter „Virtuelle Hosts“ enthält (das gilt auch für die Such-API)
@@ -82,7 +82,7 @@ Schritt 1: Hostnamen den Schlüsseln zuordnen
     Host:search-b.example.com=tenantb
 
 Der Headerwert wird ohne Unterscheidung von Groß- und Kleinschreibung auf exakte Übereinstimmung verglichen.
-Greift ein Browser über einen anderen als die Standardports (80 und 443) zu, hängt er die Portnummer an den ``Host``-Header an. Wenn die Benutzer direkt auf Port 8080 von Fess zugreifen, geben Sie daher wie folgt auch den Port an.
+Greift ein Browser über einen anderen als die Standardports (80 und 443) zu, hängt er die Portnummer an den ``Host``-Header an. Wenn die Benutzer direkt auf Port 8080 von |Fess| zugreifen, geben Sie daher wie folgt auch den Port an.
 Sie können auch beide Schreibweisen untereinander angeben.
 
 ::
@@ -93,7 +93,7 @@ Sie können auch beide Schreibweisen untereinander angeben.
 Die Einstellung wird mit dem Speichern wirksam; ein Neustart ist nicht nötig.
 Sie können sie im gleichen Format auch unter ``virtual.host.headers`` in ``fess_config.properties`` angeben, doch hat ein Wert in [Allgemein] Vorrang.
 
-Steht Fess hinter einem Reverse Proxy, reichen Sie den vom Browser gesendeten ``Host``-Header bis zu Fess durch.
+Steht |Fess| hinter einem Reverse Proxy, reichen Sie den vom Browser gesendeten ``Host``-Header bis zu |Fess| durch.
 Nginx setzt ``Host`` standardmäßig auf das Ziel von ``proxy_pass``, daher ist ``proxy_set_header Host $host;`` erforderlich.
 
 ::
@@ -207,7 +207,7 @@ Nach dem Speichern erstellen Sie entweder über [Neuen Job erstellen] im Detailb
 Schritt 5: Eine eigene Suchseite für jeden Mandanten vorbereiten
 ================================================================
 
-In Fess 15.10 wird die Suchseite durch ein Theme dargestellt.
+In |Fess| 15.10 wird die Suchseite durch ein Theme dargestellt.
 Installieren Sie ein Theme, dessen ``name`` in ``theme.yml`` dem Schlüssel in Kleinbuchstaben entspricht, wird es für Anfragen mit diesem Schlüssel verwendet.
 Sie müssen es nicht als Standard-Theme festlegen; für Anfragen, die zu keinem Schlüssel passen, wird das Standard-Theme verwendet.
 
@@ -309,14 +309,14 @@ Verwenden Sie keine Angabe wie ``virtual_host:tenantb``.
 Die Alternative: getrennte Instanzen
 ====================================
 
-Wenn sich mehrere Mandanten ein Fess teilen, lassen sich die folgenden Punkte nicht trennen.
+Wenn sich mehrere Mandanten ein |Fess| teilen, lassen sich die folgenden Punkte nicht trennen.
 
 - Verwaltungsoberfläche und Administratoren: Jeder Administrator kann Einstellungen, Benutzer und Dokumente aller Mandanten bearbeiten
 - Systemweite Einstellungen wie die Einstellungen unter [Allgemein] und die Wörterbücher
 - Die Anmeldeseite
 
-Wenn Sie die Verwaltung an die einzelnen Mandanten delegieren möchten oder Verträge getrennte Indizes verlangen, starten Sie pro Mandant ein eigenes Fess und verwenden unterschiedliche Indexnamen.
-``compose/multi-instance`` in docker-fess verbindet zwei Fess-Instanzen (Ports 8080 und 8081) mit einem OpenSearch.
+Wenn Sie die Verwaltung an die einzelnen Mandanten delegieren möchten oder Verträge getrennte Indizes verlangen, starten Sie pro Mandant ein eigenes |Fess| und verwenden unterschiedliche Indexnamen.
+``compose/multi-instance`` in docker-fess verbindet zwei |Fess|-Instanzen (Ports 8080 und 8081) mit einem OpenSearch.
 
 ::
 
@@ -326,7 +326,7 @@ Wenn Sie die Verwaltung an die einzelnen Mandanten delegieren möchten oder Vert
     $ cd compose/multi-instance
     $ docker compose -f compose.yaml -f compose-fess01.yaml -f compose-fess02.yaml up -d
 
-In ``FESS_JAVA_OPTS`` jedes Fess sind die Indexnamen für Dokumente, Vorschläge, Crawling, Konfiguration, Benutzer, Protokolle und Wörterbücher (8 Einträge, z. B. ``-Dfess.config.index.document.search.index=fess01.search``) pro Instanz unterschiedlich.
+In ``FESS_JAVA_OPTS`` jedes |Fess| sind die Indexnamen für Dokumente, Vorschläge, Crawling, Konfiguration, Benutzer, Protokolle und Wörterbücher (8 Einträge, z. B. ``-Dfess.config.index.document.search.index=fess01.search``) pro Instanz unterschiedlich.
 Da auch Konfiguration und Benutzer nach Index getrennt sind, gelten Verwaltungsoberfläche, Benutzer und Suchprotokolle ebenfalls pro Mandant.
 Um einen Mandanten hinzuzufügen, kopieren Sie ``compose-fess02.yaml`` und ändern Dienstname, Port und alle Indexnamen.
 
@@ -341,7 +341,7 @@ Weiterführende Artikel
 - Mehr über das Berechtigungsdesign mit Rollen, Gruppen und LDAP erfahren: :doc:`guide-05`
 - Die Such-API aus den Systemen eines Mandanten aufrufen: :doc:`guide-11`
 - Anmeldung per SSO und Zugriffsschutz einrichten: :doc:`guide-15`
-- Fess und OpenSearch erweitern, wenn die Zahl der Mandanten wächst: :doc:`guide-14`
+- |Fess| und OpenSearch erweitern, wenn die Zahl der Mandanten wächst: :doc:`guide-14`
 - Die Suchseite in eine bestehende Website einbetten: :doc:`guide-03`
 
 Referenzen

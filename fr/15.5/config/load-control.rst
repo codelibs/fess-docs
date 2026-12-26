@@ -17,7 +17,7 @@ Apercu
 
 **Controle de charge adaptatif** (``adaptive.load.control``) :
 
-- Surveille l'utilisation CPU systeme du serveur Fess lui-meme
+- Surveille l'utilisation CPU systeme du serveur |Fess| lui-meme
 - Ralentit automatiquement les taches en arriere-plan telles que le crawling, l'indexation, les mises a jour de suggestions et la generation de vignettes
 - Lorsque l'utilisation CPU atteint ou depasse le seuil, les threads de traitement sont mis en pause et reprennent lorsqu'elle descend en dessous du seuil
 - Active par defaut (seuil=50)
@@ -179,7 +179,7 @@ Controle de charge adaptatif
 ============================
 
 Le controle de charge adaptatif ajuste automatiquement la vitesse de traitement des taches
-en arriere-plan en fonction de l'utilisation CPU systeme du serveur Fess.
+en arriere-plan en fonction de l'utilisation CPU systeme du serveur |Fess|.
 
 Configuration
 -------------
@@ -196,7 +196,7 @@ Configuration
 Comportement
 ------------
 
-- Surveille l'utilisation CPU systeme du serveur ou Fess s'execute
+- Surveille l'utilisation CPU systeme du serveur ou |Fess| s'execute
 - Lorsque l'utilisation CPU atteint ou depasse le seuil, les threads de traitement concernes attendent que l'utilisation CPU descende en dessous du seuil
 - Lorsque l'utilisation CPU descend en dessous du seuil, le traitement reprend automatiquement
 
@@ -222,7 +222,7 @@ Comportement
      - Controle de charge adaptatif
    * - Cible de surveillance
      - Utilisation CPU d'OpenSearch
-     - Utilisation CPU systeme du serveur Fess
+     - Utilisation CPU systeme du serveur |Fess|
    * - Cible de controle
      - Requetes HTTP (Web / API)
      - Taches en arriere-plan
@@ -275,7 +275,7 @@ Le crawling est lent
 **Solution** :
 
 1. Augmenter la valeur de ``adaptive.load.control`` (ex : 70)
-2. Augmenter les ressources CPU du serveur Fess
+2. Augmenter les ressources CPU du serveur |Fess|
 3. Definir a 0 pour desactiver le controle de charge adaptatif (non recommande)
 
 Informations de reference

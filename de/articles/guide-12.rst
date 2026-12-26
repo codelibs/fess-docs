@@ -7,12 +7,12 @@ Einleitung
 
 Der Produktstamm liegt in einer internen Datenbank, die Kundenliste in einer CSV-Datei, die das Kernsystem jede Nacht exportiert, und die Aufzeichnungen zu Verkaufschancen und Anfragen in Salesforce.
 Solche Geschäftsdaten lassen sich oft nur über die Oberfläche des jeweiligen Systems finden.
-Mit den Datenspeicher-Plugins von Fess können Sie diese Daten datensatzweise importieren und auf derselben Suchseite finden wie die Dokumente auf Dateiservern und internen Websites.
+Mit den Datenspeicher-Plugins von |Fess| können Sie diese Daten datensatzweise importieren und auf derselben Suchseite finden wie die Dokumente auf Dateiservern und internen Websites.
 
 Dieser Artikel erklärt die Konfiguration für den Import jeder der drei Quellen sowie das Eingrenzen nach Quelle, die Ausführungszeitpläne und die Prüfung der Ergebnisse.
 Die für alle Datenspeicher gemeinsamen Schritte, etwa die Installation der Plugins, das Schreiben von Handler-Name, Parametern und Skript sowie das Anlegen von Jobs, sind in :doc:`datastore-basics` zusammengefasst.
 Lesen Sie diesen Artikel zuerst.
-Die Einstellungen in diesem Artikel beziehen sich auf Fess 15.10 und die Version 15.10.0 der einzelnen Plugins.
+Die Einstellungen in diesem Artikel beziehen sich auf |Fess| 15.10 und die Version 15.10.0 der einzelnen Plugins.
 
 Der Aufbau in diesem Artikel
 ============================
@@ -38,19 +38,19 @@ Der Aufbau in diesem Artikel
      - ``SalesforceDataStore``
      - Eine Connected App und ein Schlüsselpaar zum Signieren des JWT
 
-Wenn Sie Fess mit Docker betreiben, geben Sie die drei Plugins durch Leerzeichen getrennt unter ``environment`` von ``fess01`` in ``compose.yaml`` an.
+Wenn Sie |Fess| mit Docker betreiben, geben Sie die drei Plugins durch Leerzeichen getrennt unter ``environment`` von ``fess01`` in ``compose.yaml`` an.
 
 .. code-block:: yaml
 
     environment:
       - "FESS_PLUGINS=fess-ds-db:15.10.0 fess-ds-csv:15.10.0 fess-ds-salesforce:15.10.0"
 
-Wenn Sie die Plugins über die Administrationsoberfläche oder mit ``fess-setup`` installieren, müssen Sie Fess neu starten.
+Wenn Sie die Plugins über die Administrationsoberfläche oder mit ``fess-setup`` installieren, müssen Sie |Fess| neu starten.
 
 Vorab festlegen: Wer die Suchergebnisse sehen darf
 ==================================================
 
-Keines der drei Plugins übernimmt die Zugriffsrechte (ACL) des Quellsystems nach Fess.
+Keines der drei Plugins übernimmt die Zugriffsrechte (ACL) des Quellsystems nach |Fess|.
 Die Rollen der importierten Dokumente werden allein durch den Wert im Feld „Berechtigungen“ der Datenspeicher-Konfiguration bestimmt.
 Dieses Feld enthält von Anfang an ``{role}guest``; unverändert können also auch nicht angemeldete Benutzer suchen.
 
@@ -67,15 +67,15 @@ Den JDBC-Treiber ablegen
 
 ``fess-ds-db`` enthält keinen JDBC-Treiber.
 Besorgen Sie die zur Datenbank passende Treiber-JAR-Datei (``postgresql-<Version>.jar`` für PostgreSQL, ``mysql-connector-j-<Version>.jar`` für MySQL) und legen Sie sie in den Klassenpfad des Crawlers.
-Das Datenspeicher-Crawling läuft in einem vom Fess-Hauptprozess getrennten Crawler-Prozess, dessen Klassenpfad die JAR-Dateien der folgenden zwei Verzeichnisse enthält.
+Das Datenspeicher-Crawling läuft in einem vom |Fess|-Hauptprozess getrennten Crawler-Prozess, dessen Klassenpfad die JAR-Dateien der folgenden zwei Verzeichnisse enthält.
 
 - ``app/WEB-INF/lib/``
 - ``app/WEB-INF/env/crawler/lib/``
 
-Beim ZIP-Paket liegen sie unter dem Verzeichnis, in das Fess entpackt wurde, bei RPM / DEB unter ``/usr/share/fess/``.
-Starten Sie Fess nach dem Ablegen neu.
+Beim ZIP-Paket liegen sie unter dem Verzeichnis, in das |Fess| entpackt wurde, bei RPM / DEB unter ``/usr/share/fess/``.
+Starten Sie |Fess| nach dem Ablegen neu.
 
-Auch im Docker-Image liegt Fess unter ``/usr/share/fess/``.
+Auch im Docker-Image liegt |Fess| unter ``/usr/share/fess/``.
 Eine in den Container kopierte JAR-Datei geht verloren, wenn der Container neu erstellt wird. Mounten Sie deshalb nur die eine JAR-Datei in ``fess01`` in ``compose.yaml``.
 
 .. code-block:: yaml
@@ -120,7 +120,7 @@ Wenn Sie die Link-URL und den Text bereits im SQL zusammensetzen, muss das Skrip
 ``concat_ws`` überspringt beim Verketten NULL-Spalten, sodass der Text auch bei Produkten ohne Beschreibung nicht NULL wird.
 In MySQL verhält sich ``CONCAT_WS`` genauso, ``CONCAT`` liefert dagegen insgesamt NULL, sobald ein Argument NULL ist.
 
-Wenn Sie Fess mit Docker betreiben, bezeichnet ``localhost`` in ``url`` nicht den Datenbankserver, sondern den Fess-Container selbst.
+Wenn Sie |Fess| mit Docker betreiben, bezeichnet ``localhost`` in ``url`` nicht den Datenbankserver, sondern den |Fess|-Container selbst.
 Geben Sie den Hostnamen oder die IP-Adresse der Datenbank an.
 
 Zuordnung von Spaltennamen und Skript
@@ -155,7 +155,7 @@ Die Zeichenkodierung ist MS932 (die Windows-Variante von Shift_JIS), und die ers
 Ablageort der Dateien
 ---------------------
 
-Exportieren Sie die CSV-Dateien in einen Pfad, der vom Server lesbar ist, auf dem der Fess-Crawler läuft.
+Exportieren Sie die CSV-Dateien in einen Pfad, der vom Server lesbar ist, auf dem der |Fess|-Crawler läuft.
 Bei Docker mounten Sie das Exportverzeichnis schreibgeschützt in ``fess01``.
 
 .. code-block:: yaml
@@ -212,7 +212,7 @@ Der OAuth-Flow mit Benutzername und Passwort, den ``oauth_password`` nutzt, kann
 
 Bildschirme und Bezeichnungen in Salesforce können sich ändern; prüfen Sie für Details daher auch die Beschreibung des JWT-Bearer-Flows in der Salesforce-Hilfe.
 
-Fess kann nur die Datensätze und Felder importieren, die der zum Crawlen verwendete Benutzer lesen darf.
+|Fess| kann nur die Datensätze und Felder importieren, die der zum Crawlen verwendete Benutzer lesen darf.
 Geben Sie im weiter unten beschriebenen ``contents`` ein Feld an, das dieser Benutzer nicht lesen darf, schlägt der Abruf des betreffenden Objekts fehl.
 
 Parameter und Skript

@@ -31,14 +31,14 @@ System Properties
 
 |image1|
 
-Lists the system properties set for Fess.
+Lists the system properties set for |Fess|.
 
 App Properties
 ::::::::::::::
 
 |image2|
 
-Allows you to view information on the Fess settings.
+Allows you to view information on the |Fess| settings.
 
 Bug Report Properties
 :::::::::::::::::::::

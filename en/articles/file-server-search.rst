@@ -10,8 +10,8 @@ Windows search works only within a single shared folder, so it cannot search acr
 The full-text search built into a NAS cannot span devices either.
 
 One way to solve this problem is to set up a full-text search server dedicated to your file servers.
-This page summarizes the points you should check before adopting Fess, an open source full-text search server, to search file servers.
-The content is based on Fess 15.10.
+This page summarizes the points you should check before adopting |Fess|, an open source full-text search server, to search file servers.
+The content is based on |Fess| 15.10.
 
 Target Audience
 ===============
@@ -20,12 +20,12 @@ Target Audience
 - Those considering full-text search who want to know whether it can be done with open source
 - Those who want to introduce search without breaking existing access permissions
 
-Fess is released under the Apache License 2.0 and can be used without license fees.
+|Fess| is released under the Apache License 2.0 and can be used without license fees.
 
 Where Files Can Be Searched
 ===========================
 
-File crawling in Fess supports the following protocols.
+File crawling in |Fess| supports the following protocols.
 In the admin console, go to [Crawler] > [File System] and enter the location where crawling starts in "Paths".
 
 .. list-table:: Supported protocols
@@ -37,7 +37,7 @@ In the admin console, go to [Crawler] > [File System] and enter the location whe
      - Main use
    * - ``file``
      - ``file:/home/share/documents/``
-     - Directories on the server running Fess, including mounted NAS volumes
+     - Directories on the server running |Fess|, including mounted NAS volumes
    * - ``smb``
      - ``smb://fileserver.example.com/share/``
      - Windows file shares and NAS devices that share files over SMB
@@ -54,12 +54,12 @@ In the admin console, go to [Crawler] > [File System] and enter the location whe
      - ``gcs://bucket-name/prefix/``
      - Google Cloud Storage (requires the ``fess-storage-gcs`` plugin)
 
-The protocols handled by Fess itself are determined by the ``crawler.file.protocols`` setting, whose default in 15.10 is ``file,smb,smb1,ftp``.
-In 15.9, ``s3`` and ``gcs`` were moved out of Fess itself into plugins.
-Both plugins are bundled in the Docker image, but on Fess installed from the ZIP or RPM/DEB packages, install them from [System] > [Plugin] and restart Fess before using them.
+The protocols handled by |Fess| itself are determined by the ``crawler.file.protocols`` setting, whose default in 15.10 is ``file,smb,smb1,ftp``.
+In 15.9, ``s3`` and ``gcs`` were moved out of |Fess| itself into plugins.
+Both plugins are bundled in the Docker image, but on |Fess| installed from the ZIP or RPM/DEB packages, install them from [System] > [Plugin] and restart |Fess| before using them.
 
 To search Windows file shares, use ``smb``.
-Unless you configure otherwise on the Fess side, ``smb`` negotiates the connection version with the server in the range from SMB1 to SMB 3.1.1.
+Unless you configure otherwise on the |Fess| side, ``smb`` negotiates the connection version with the server in the range from SMB1 to SMB 3.1.1.
 ``smb1`` connects through a different implementation (the legacy jcifs) and is not something to choose for a new setup.
 
 Carrying Over Existing Access Permissions
@@ -68,16 +68,16 @@ Carrying Over Existing Access Permissions
 When you add search to file servers, the biggest concern is "documents that should not be visible showing up in search results".
 If HR or accounting shared folders appear in every employee's search results, the search system itself becomes unusable.
 
-Fess solves this by bringing the file server's access permissions into search.
+|Fess| solves this by bringing the file server's access permissions into search.
 However, a newly created crawl configuration does not filter results by permissions as is. Be sure to check the mechanism below and the next section, "Removing {role}guest from Permissions".
 
 How It Works
 ------------
 
-1. During crawling, Fess reads the ACL (access control list) of each file
+1. During crawling, |Fess| reads the ACL (access control list) of each file
 2. It records the accounts and groups allowed to read the file, and the accounts and groups denied, as "roles" of that document in the ``role`` field
 3. The values written in "Permissions" of the crawl configuration are added to the same ``role`` field
-4. At search time, Fess matches these against the roles of the logged-in user and returns only the documents the user is authorized to see
+4. At search time, |Fess| matches these against the roles of the logged-in user and returns only the documents the user is authorized to see
 
 In the ``role`` field, users are recorded with ``1`` and groups with ``2`` prefixed to the name (for example, ``1taro`` and ``2sales``).
 Deny entries are additionally prefixed with ``D`` (for example, ``D2contractors``).
@@ -126,7 +126,7 @@ Users who have the ``guest`` role, such as the built-in ``admin`` user, still se
 
 .. note::
 
-   With Docker, the settings saved under [System] > [General], including "Login Required", are lost when the Fess container is re-created.
+   With Docker, the settings saved under [System] > [General], including "Login Required", are lost when the |Fess| container is re-created.
    Back them up and restore them as described in :doc:`guide-15`.
    To keep **Login Required** on, add ``FESS_SYSTEM_LOGIN_REQUIRED=true`` under ``environment`` of ``fess01``.
 
@@ -134,10 +134,10 @@ Matching the Names on the Login Side
 ------------------------------------
 
 For this mechanism to work end to end, the users who search must also have the same roles.
-The document side records "members of this group can read it", so the match cannot be made unless the searching user can tell Fess which groups they belong to.
+The document side records "members of this group can read it", so the match cannot be made unless the searching user can tell |Fess| which groups they belong to.
 
 For this reason, permission-aware search requires integration with Active Directory or LDAP.
-The setup uses the same directory for logging in to Fess that the file servers use for authentication.
+The setup uses the same directory for logging in to |Fess| that the file servers use for authentication.
 LDAP is configured under [System] > [General].
 The procedure and how to think about roles are explained in :doc:`guide-05`.
 
@@ -160,7 +160,7 @@ Notes for Each Protocol
 ``file``
    If the file system does not provide ACLs (as with typical Linux file systems), only two roles are recorded: the owning user and group.
    Read access granted to "others" does not become a role.
-   If you mount a NAS on the Fess server and crawl it with ``file``, the owner visible at the mount point is recorded, not the ACLs on the NAS.
+   If you mount a NAS on the |Fess| server and crawl it with ``file``, the owner visible at the mount point is recorded, not the ACLs on the NAS.
    For file servers where you want ACL-based filtering, crawl them directly with ``smb`` instead of mounting them.
 
 ``ftp``
@@ -169,7 +169,7 @@ Notes for Each Protocol
 Which File Formats Can Be Read
 ==============================
 
-Fess uses Apache Tika to extract text from the contents of files.
+|Fess| uses Apache Tika to extract text from the contents of files.
 Because the body text is searchable, not just the file name, you can find "documents whose title you cannot remember".
 
 The main supported formats are as follows.
@@ -184,7 +184,7 @@ The main supported formats are as follows.
 For the complete list, see `Supported File Formats <https://fess.codelibs.org/supported-files.html>`__.
 
 Files that contain no text, such as image PDFs and scanned documents, cannot have their body text searched as they are.
-In Fess 15.10 you can enable OCR with Tesseract, which reads text from image files, images embedded in Office documents, and PDFs that contain no text.
+In |Fess| 15.10 you can enable OCR with Tesseract, which reads text from image files, images embedded in Office documents, and PDFs that contain no text.
 OCR is disabled by default.
 Install ``tesseract`` on the host where the crawler runs and set ``crawler.document.ocr.enabled=true``.
 PDFs in which only some pages are scanned images are not covered.
@@ -194,8 +194,8 @@ Because OCR lengthens crawl time, we recommend first checking how many scanned d
 Architecture and Scale
 ======================
 
-Fess uses OpenSearch to store the search index.
-At a small scale, Fess and OpenSearch can run together on the same server, and as the number of target files grows you can separate OpenSearch into a cluster.
+|Fess| uses OpenSearch to store the search index.
+At a small scale, |Fess| and OpenSearch can run together on the same server, and as the number of target files grows you can separate OpenSearch into a cluster.
 
 When estimating the scale, checking the following in addition to the number of files makes the estimate more accurate.
 
@@ -210,7 +210,7 @@ For folders with many large documents, decide before deployment whether to revis
 For how to configure them, see the section on file size settings in `Crawler Configuration <https://fess.codelibs.org/stable/config/crawler-basic.html>`__.
 
 The crawl interval also needs attention.
-Fess deletes documents from the index that have not been updated by a crawl for a certain number of days.
+|Fess| deletes documents from the index that have not been updated by a crawl for a certain number of days.
 This number of days is "Delete old documents" under [System] > [General], and defaults to 3 days.
 The default job "Default Crawler" runs every day, so this is not a problem, but if you reduce it to, say, once a week, make this number of days longer than the run interval.
 
@@ -224,7 +224,7 @@ When comparing search tools for file servers, it is easier to choose if you chec
    :widths: 30 70
 
    * - Item
-     - In Fess
+     - In |Fess|
    * - Can it search across multiple servers and NAS devices?
      - By registering multiple crawl configurations, you can search across them from a single search box
    * - Can it search the body text of files?
@@ -239,7 +239,7 @@ When comparing search tools for file servers, it is easier to choose if you chec
 Deployment Steps
 ================
 
-1. **Get it running** — Start Fess following the `Quick Start Guide <https://fess.codelibs.org/quick-start.html>`__ or :doc:`guide-02`
+1. **Get it running** — Start |Fess| following the `Quick Start Guide <https://fess.codelibs.org/quick-start.html>`__ or :doc:`guide-02`
 2. **Create a crawl configuration** — Under [Crawler] > [File System], register a name and paths. If you filter by ACLs, delete ``{role}guest`` from "Permissions" before saving
 3. **Set up credentials** — Register the account used to access the shared folders under [Crawler] > [File Authentication], and select the configuration from step 2 in "File Crawl Config"
 4. **Check the crawl account's permissions** — On the file server side, confirm that the account can read both the contents and the access permissions of the target folders
@@ -268,7 +268,7 @@ If the names in the ``role`` field in step 3 differ from the names on the LDAP s
 Summary
 =======
 
-- Fess is an open source search server that can make file servers (SMB, FTP, local) searchable in full text. S3 and GCS are supported through plugins
+- |Fess| is an open source search server that can make file servers (SMB, FTP, local) searchable in full text. S3 and GCS are supported through plugins
 - For files crawled over SMB, the access permissions recorded in the ACLs are used to filter search results. Reading ACLs is enabled by default
 - Unless you remove ``{role}guest`` from "Permissions" in the crawl configuration, users who are not logged in see all documents
 - Permission-aware search requires integration with Active Directory or LDAP, and matching names on both sides
@@ -280,9 +280,9 @@ Further Reading
 
 - Steps for searching multiple file servers and internal websites together: :doc:`guide-04`
 - Designing result filtering with roles and groups: :doc:`guide-05`
-- Trying Fess locally with Docker: :doc:`guide-02`
-- What else Fess can crawl: :doc:`connectors`
-- Running Fess without internet access: :doc:`self-hosted-offline-search`
+- Trying |Fess| locally with Docker: :doc:`guide-02`
+- What else |Fess| can crawl: :doc:`connectors`
+- Running |Fess| without internet access: :doc:`self-hosted-offline-search`
 
 References
 ==========

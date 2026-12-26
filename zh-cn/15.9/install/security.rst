@@ -108,7 +108,7 @@ Nginx 配置示例::
         }
     }
 
-**方法 2: 在 Fess 自身配置 HTTPS**
+**方法 2: 在** |Fess| **自身配置 HTTPS**
 
 在 ``tomcat_config.properties`` 中添加以下内容::
 
@@ -231,7 +231,7 @@ Nginx 访问限制示例::
 最小权限原则
 ------------
 
-- 不要以 root 用户运行 Fess 和 OpenSearch
+- 不要以 root 用户运行 |Fess| 和 OpenSearch
 - 使用专用用户账号运行
 - 授予最小必要的文件系统权限
 

@@ -4,7 +4,7 @@ Descargas
 
 .. tip::
 
-   La última versión estable es **Fess 15.10.0** ( `Notas de la versión <https://github.com/codelibs/fess/releases/tag/fess-15.10.0>`_ / `Java 21 <https://adoptium.net/temurin/releases?version=21>`_ / `OpenSearch 3.10.1 <https://github.com/opensearch-project/OpenSearch/releases/tag/3.10.1>`_ ). Consulte :doc:`eol` para la fecha de fin de soporte.
+   La última versión estable es |Fess| **15.10.0** ( `Notas de la versión <https://github.com/codelibs/fess/releases/tag/fess-15.10.0>`_ / `Java 21 <https://adoptium.net/temurin/releases?version=21>`_ / `OpenSearch 3.10.1 <https://github.com/opensearch-project/OpenSearch/releases/tag/3.10.1>`_ ). Consulte :doc:`eol` para la fecha de fin de soporte.
 
 Docker
 ======
@@ -289,7 +289,7 @@ Versiones Anteriores (EOL)
      -
      - `Elasticsearch 2.1.2 <https://www.elastic.co/jp/downloads/past-releases/elasticsearch-2-1-2>`_
 
-Los lanzamientos hasta Fess 9.x se pueden descargar desde OSDN.
+Los lanzamientos hasta |Fess| 9.x se pueden descargar desde OSDN.
 
 * `Fess ~9.x <https://osdn.jp/projects/fess/releases/p9987>`_
 

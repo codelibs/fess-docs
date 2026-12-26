@@ -7,12 +7,12 @@ Introduction
 
 Le référentiel produits se trouve dans une base de données interne, la liste des clients dans un fichier CSV que le système de gestion exporte chaque nuit, et l'historique des opportunités et des demandes dans Salesforce.
 Ce type de données métier n'est souvent consultable que depuis les écrans de chaque système.
-Avec les plugins de magasin de données de Fess, vous pouvez importer ces données enregistrement par enregistrement et les retrouver depuis la même page de recherche que les documents des serveurs de fichiers et des sites internes.
+Avec les plugins de magasin de données de |Fess|, vous pouvez importer ces données enregistrement par enregistrement et les retrouver depuis la même page de recherche que les documents des serveurs de fichiers et des sites internes.
 
 Cet article explique comment configurer l'import de chacune des trois sources, puis comment filtrer par source, planifier les exécutions et vérifier les résultats.
 Les étapes communes à tous les magasins de données, comme l'installation des plugins, l'écriture du nom du gestionnaire, des paramètres et du script, ou la création des tâches, sont regroupées dans :doc:`datastore-basics`.
 Lisez d'abord cet article avant de continuer.
-Les valeurs de configuration de cet article correspondent à Fess 15.10 et à la version 15.10.0 de chaque plugin.
+Les valeurs de configuration de cet article correspondent à |Fess| 15.10 et à la version 15.10.0 de chaque plugin.
 
 L'architecture mise en place dans cet article
 =============================================
@@ -38,19 +38,19 @@ L'architecture mise en place dans cet article
      - ``SalesforceDataStore``
      - Une application connectée et une paire de clés pour signer le JWT
 
-Si vous utilisez Fess avec Docker, indiquez les trois plugins, séparés par des espaces, dans ``environment`` de ``fess01`` dans ``compose.yaml``.
+Si vous utilisez |Fess| avec Docker, indiquez les trois plugins, séparés par des espaces, dans ``environment`` de ``fess01`` dans ``compose.yaml``.
 
 .. code-block:: yaml
 
     environment:
       - "FESS_PLUGINS=fess-ds-db:15.10.0 fess-ds-csv:15.10.0 fess-ds-salesforce:15.10.0"
 
-Si vous les installez depuis l'interface d'administration ou avec ``fess-setup``, vous devez redémarrer Fess.
+Si vous les installez depuis l'interface d'administration ou avec ``fess-setup``, vous devez redémarrer |Fess|.
 
 À décider d'abord : qui peut voir les résultats
 ===============================================
 
-Aucun des trois plugins ne transfère vers Fess les droits d'accès (ACL) du système d'origine.
+Aucun des trois plugins ne transfère vers |Fess| les droits d'accès (ACL) du système d'origine.
 Les rôles des documents importés sont déterminés uniquement par la valeur du champ « Autorisations » de la configuration du magasin de données.
 Ce champ contient ``{role}guest`` dès le départ ; en l'état, même les utilisateurs non connectés peuvent donc effectuer des recherches.
 
@@ -67,15 +67,15 @@ Placer le pilote JDBC
 
 ``fess-ds-db`` ne contient aucun pilote JDBC.
 Procurez-vous le fichier jar du pilote adapté à votre base de données (``postgresql-<version>.jar`` pour PostgreSQL, ``mysql-connector-j-<version>.jar`` pour MySQL) et placez-le dans le classpath du robot d'exploration.
-L'exploration des magasins de données s'exécute dans un processus de robot distinct de Fess lui-même, et son classpath inclut les fichiers jar des deux répertoires suivants.
+L'exploration des magasins de données s'exécute dans un processus de robot distinct de |Fess| lui-même, et son classpath inclut les fichiers jar des deux répertoires suivants.
 
 - ``app/WEB-INF/lib/``
 - ``app/WEB-INF/env/crawler/lib/``
 
-Avec le paquet ZIP, ils se trouvent sous le répertoire où Fess a été décompressé ; avec RPM / DEB, sous ``/usr/share/fess/``.
-Après avoir placé le fichier, redémarrez Fess.
+Avec le paquet ZIP, ils se trouvent sous le répertoire où |Fess| a été décompressé ; avec RPM / DEB, sous ``/usr/share/fess/``.
+Après avoir placé le fichier, redémarrez |Fess|.
 
-Dans l'image Docker aussi, Fess se trouve dans ``/usr/share/fess/``.
+Dans l'image Docker aussi, |Fess| se trouve dans ``/usr/share/fess/``.
 Un fichier jar copié dans le conteneur disparaît lorsque le conteneur est recréé ; montez donc uniquement ce fichier jar dans ``fess01`` de ``compose.yaml``.
 
 .. code-block:: yaml
@@ -120,7 +120,7 @@ Si vous construisez l'URL de destination et le corps du texte dans le SQL, le sc
 ``concat_ws`` ignore les colonnes NULL lors de la concaténation ; le corps ne devient donc pas NULL, même pour un produit sans description.
 Dans MySQL, ``CONCAT_WS`` se comporte de la même façon, mais ``CONCAT`` renvoie NULL pour tout le résultat dès qu'un argument est NULL.
 
-Si vous utilisez Fess avec Docker, ``localhost`` dans ``url`` désigne le conteneur Fess lui-même, et non le serveur de base de données.
+Si vous utilisez |Fess| avec Docker, ``localhost`` dans ``url`` désigne le conteneur |Fess| lui-même, et non le serveur de base de données.
 Indiquez le nom d'hôte ou l'adresse IP de la base de données.
 
 Correspondance entre noms de colonnes et script
@@ -155,7 +155,7 @@ Son encodage est MS932 (la variante Windows de Shift_JIS), et la première ligne
 Emplacement des fichiers
 ------------------------
 
-Exportez les fichiers CSV vers un chemin lisible depuis le serveur où s'exécute le robot d'exploration de Fess.
+Exportez les fichiers CSV vers un chemin lisible depuis le serveur où s'exécute le robot d'exploration de |Fess|.
 Avec Docker, montez le répertoire d'export dans ``fess01`` en lecture seule.
 
 .. code-block:: yaml
@@ -212,7 +212,7 @@ Le flux OAuth par nom d'utilisateur et mot de passe utilisé par ``oauth_passwor
 
 Les écrans et les libellés de Salesforce peuvent changer ; pour plus de détails, consultez aussi la description du flux JWT bearer dans l'aide de Salesforce.
 
-Fess ne peut importer que les enregistrements et les champs que l'utilisateur servant à l'exploration peut lire.
+|Fess| ne peut importer que les enregistrements et les champs que l'utilisateur servant à l'exploration peut lire.
 Si vous indiquez dans ``contents`` (décrit plus bas) un champ que cet utilisateur ne peut pas lire, la récupération de l'objet concerné échoue.
 
 Paramètres et script

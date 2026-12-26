@@ -397,7 +397,7 @@ RPM/Deb 패키지로 설치하면 ``/usr/share/fess/bin/generate-thumbnail`` 에
 
     thumbnail.crawler.enabled=false
 
-3. Fess 서비스를 재시작합니다.
+3. |Fess| 서비스를 재시작합니다.
 
 트러블슈팅
 ==========
@@ -433,7 +433,7 @@ RPM/Deb 패키지로 설치하면 ``/usr/share/fess/bin/generate-thumbnail`` 에
 GIF/TIFF에서 오류가 발생하는 경우
 -----------------------------------
 
-ImageMagick 6을 사용하는 경우, MIME 타입을 지정하여 형식 힌트를 활성화하십시오. Fess의 설정이 올바르면 자동으로 처리됩니다.
+ImageMagick 6을 사용하는 경우, MIME 타입을 지정하여 형식 힌트를 활성화하십시오. |Fess|\ 의 설정이 올바르면 자동으로 처리됩니다.
 
 오류 예::
 

@@ -5,7 +5,7 @@ Web App Plugin
 Overview
 ========
 
-Web App plugins allow you to extend the Fess web interface.
+Web App plugins allow you to extend the |Fess| web interface.
 You can add new pages, customize the admin console, and more.
 
 Basic Structure

@@ -61,7 +61,7 @@ ZIP 版（Windows）::
     C:\fess-15.11.0> bin\service.bat stop
     C:\fess-15.11.0> bin\service.bat remove
 
-请在删除目录之前删除 Windows 服务。如果 Fess 未注册为服务，请在运行 ``fess.bat`` 和 OpenSearch 的控制台中按 ``Ctrl+C``。
+请在删除目录之前删除 Windows 服务。如果 |Fess| 未注册为服务，请在运行 ``fess.bat`` 和 OpenSearch 的控制台中按 ``Ctrl+C``。
 
 RPM/DEB 版::
 
@@ -75,8 +75,8 @@ Docker 版::
 ZIP 版的卸载
 ===================
 
-步骤 1: 删除 Fess
------------------
+步骤 1: 删除 |Fess|
+-------------------
 
 .. warning::
 
@@ -113,8 +113,8 @@ ZIP 版的卸载
 RPM 版的卸载
 ============
 
-步骤 1: 卸载 Fess
------------------
+步骤 1: 卸载 |Fess|
+-------------------
 
 卸载 RPM 包::
 
@@ -203,8 +203,8 @@ systemd 的情况::
 DEB 版的卸载
 ============
 
-步骤 1: 卸载 Fess
------------------
+步骤 1: 卸载 |Fess|
+-------------------
 
 卸载 DEB 包::
 
@@ -391,14 +391,14 @@ DEB 版::
 部分卸载
 ========
 
-仅删除 Fess 保留 OpenSearch
----------------------------
+仅删除 |Fess| 保留 OpenSearch
+-----------------------------
 
-如果 OpenSearch 也被其他应用程序使用，可以仅删除 Fess。
+如果 OpenSearch 也被其他应用程序使用，可以仅删除 |Fess|。
 
-1. 停止 Fess
-2. 删除 Fess 的包或目录（如果 OpenSearch 安装在其中，请保留 ``opensearch/``）
-3. 删除 Fess 的数据目录（如 ``/var/lib/fess``）
+1. 停止 |Fess|
+2. 删除 |Fess| 的包或目录（如果 OpenSearch 安装在其中，请保留 ``opensearch/``）
+3. 删除 |Fess| 的数据目录（如 ``/var/lib/fess``）
 4. 删除 OpenSearch 中创建的 |Fess| 索引
 
    |Fess| 索引的名称以 ``fess`` 开头（``fess.*``、``fess_config.*``、``fess_user.*``、``fess_log.*``、``fess_crawler.*``、``fess_suggest*`` 等）。可以使用以下命令一并删除。
@@ -411,18 +411,18 @@ DEB 版::
 
 5. 不删除 OpenSearch
 
-仅删除 OpenSearch 保留 Fess
----------------------------
+仅删除 OpenSearch 保留 |Fess|
+-----------------------------
 
 .. warning::
 
-   删除 OpenSearch 后，Fess 将无法工作。
+   删除 OpenSearch 后，|Fess| 将无法工作。
    请更改配置以连接到其他 OpenSearch 集群。
 
 1. 停止 OpenSearch
 2. 删除 OpenSearch 的包或目录
 3. 删除 OpenSearch 的数据目录（如 ``/var/lib/opensearch``）
-4. 更新 Fess 的配置以指定其他 OpenSearch 集群
+4. 更新 |Fess| 的配置以指定其他 OpenSearch 集群
 
 故障排除
 ========
@@ -490,4 +490,4 @@ DEB 版::
 
 - 要安装新版本，请参阅 :doc:`install`
 - 要迁移数据，请参阅 :doc:`upgrade`
-- 要考虑替代的搜索解决方案，请参阅 Fess 官方网站
+- 要考虑替代的搜索解决方案，请参阅 |Fess| 官方网站

@@ -248,7 +248,7 @@ Compatibilidad de versiones de API
    :header-rows: 1
    :widths: 20 20 60
 
-   * - Version de Fess
+   * - Version de |Fess|
      - Version de API
      - Notas
    * - 15.x

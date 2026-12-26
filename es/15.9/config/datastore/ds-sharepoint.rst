@@ -424,7 +424,7 @@ que necesita un servidor que rechace la forma combinada.
 Kerberos (SPNEGO)
 -----------------
 
-**Entorno admitido:** una única JVM de rastreo, un ``krb5.conf`` por instancia de Fess, un keytab o
+**Entorno admitido:** una única JVM de rastreo, un ``krb5.conf`` por instancia de |Fess|, un keytab o
 una contraseña, sin delegación, sin channel binding, y mutuamente excluyente con NTLM y OAuth.
 Cualquier configuración fuera de esto no es compatible.
 
@@ -470,12 +470,12 @@ Cualquier configuración fuera de esto no es compatible.
   renueva.** Un rastreo que se ejecuta más tiempo que la vida útil del ticket empieza a fallar en la
   autenticación a mitad de camino.
 - ``auth.kerberos.password`` **se almacena y se muestra en texto sin cifrar**, exactamente igual que
-  ``auth.ntlm.password``. Fess no cuenta con ningún mecanismo de enmascaramiento para los parámetros
+  ``auth.ntlm.password``. |Fess| no cuenta con ningún mecanismo de enmascaramiento para los parámetros
   de los manejadores de almacén de datos; la pantalla de edición de la configuración de datos los
   muestra como un área de texto plano. Dé preferencia a ``auth.kerberos.keytab`` y asigne al archivo
   keytab permisos restrictivos.
 - ``auth.kerberos.debug=true`` hace que ``Krb5LoginModule`` escriba en la salida estándar del
-  proceso del rastreador, no en el log de Fess.
+  proceso del rastreador, no en el log de |Fess|.
 
 OAuth (ACS)
 -----------
@@ -523,7 +523,7 @@ configuración de datos y, si está configurado, ``default_permissions``; ningú
 SharePoint llega a él en absoluto.
 
 Cuando se obtienen los roles, los propios usuarios, grupos de seguridad y grupos de SharePoint se
-expanden y se asignan a roles de búsqueda de Fess:
+expanden y se asignan a roles de búsqueda de |Fess|:
 
 - Una cuenta o grupo de **AD local (on-premises)** (nombre de inicio de sesión que contiene una
   barra invertida y no comienza con un prefijo de reclamación de Azure) se asigna mediante los
@@ -603,7 +603,7 @@ Rastreo paralelo y carga
 vez. Con el valor predeterminado, el rastreo se ejecuta exactamente como siempre: cada objetivo se
 rastrea en el hilo de rastreo y **no se crea ningún grupo de hilos**.
 
-El valor está **limitado al doble del número de procesadores** de la máquina que ejecuta Fess, de
+El valor está **limitado al doble del número de procesadores** de la máquina que ejecuta |Fess|, de
 modo que una configuración de datos no puede pedir más concurrencia de la que el host puede ofrecer.
 Un valor inferior a ``1``, o uno vacío o no interpretable, recurre a ``1`` en lugar de respetarse o
 hacer fallar el trabajo. Un valor que se haya limitado, o uno inferior a ``1``, se registra con el
@@ -802,7 +802,7 @@ Limitaciones
   que esté configurado como ``Require``.
 - **Las contraseñas en los parámetros de configuración de datos se almacenan y se muestran en texto
   sin cifrar.** Esto se aplica tanto a ``auth.ntlm.password`` como a ``auth.kerberos.password``:
-  Fess no cuenta con ningún mecanismo de enmascaramiento para los parámetros de los manejadores de
+  |Fess| no cuenta con ningún mecanismo de enmascaramiento para los parámetros de los manejadores de
   almacén de datos, y la pantalla de edición de la configuración de datos los muestra en un área de
   texto plano. Dé preferencia a ``auth.kerberos.keytab`` frente a ``auth.kerberos.password`` cuando
   Kerberos esté disponible, y asigne al archivo keytab permisos restrictivos.

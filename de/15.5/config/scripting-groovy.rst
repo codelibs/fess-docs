@@ -209,7 +209,7 @@ Mehrere Aufgaben nacheinander ausfuehren
 Java-Klassen verwenden
 ======================
 
-Innerhalb von Groovy-Skripten koennen Sie Java-Standardbibliotheken und Fess-Klassen verwenden.
+Innerhalb von Groovy-Skripten koennen Sie Java-Standardbibliotheken und |Fess|-Klassen verwenden.
 
 Datum und Uhrzeit
 -----------------
@@ -246,10 +246,10 @@ HTTP-Kommunikation
    Der Zugriff auf externe Ressourcen beeintraechtigt die Leistung,
    halten Sie ihn daher auf ein Minimum.
 
-Zugriff auf Fess-Komponenten
-============================
+Zugriff auf |Fess|-Komponenten
+==============================
 
-Sie koennen mit ``container`` auf Fess-Komponenten zugreifen.
+Sie koennen mit ``container`` auf |Fess|-Komponenten zugreifen.
 
 System-Helfer
 -------------

@@ -1,6 +1,6 @@
-=============================================
-Fess 뉴스 목록
-=============================================
+===============================================
+|Fess| 뉴스 목록
+===============================================
 
 뉴스 목록
 ============
@@ -665,7 +665,7 @@ Fess 뉴스 목록
     `iPhone 앱용 Fess 클라이언트 1.0.0 <itms://itunes.apple.com/us/app/fess/id379788332?mt=8>`__\ 릴리스
 
 2010-06-13
-    `『Java Cloud Meeting Tokyo 2010 x Seasar Conference 2010』 <http://event.seasarfoundation.org/jcmt2010/2010/05/26/fess/>`__\ 에서 Fess를 소개합니다.
+    `『Java Cloud Meeting Tokyo 2010 x Seasar Conference 2010』 <http://event.seasarfoundation.org/jcmt2010/2010/05/26/fess/>`__\ 에서 |Fess|\ 를 소개합니다.
 
 2010-06-09
     `Fess 3.1.1 릴리스 <http://sourceforge.jp/forum/forum.php?forum_id=23266>`__
@@ -677,7 +677,7 @@ Fess 뉴스 목록
     `『N2 Search(Fess)』소개 무료 세미나 <https://www.n2sm.net/products/n2search-seminar.html>`__\ 에서 Fess를 소개합니다.
 
 2010-03-11
-    `제2회 Solr 스터디 <http://atnd.org/events/3142>`__\ 에서 Fess를 소개합니다.
+    `제2회 Solr 스터디 <http://atnd.org/events/3142>`__\ 에서 |Fess|\ 를 소개합니다.
 
 2010-01-16
     `Fess 2.0.0 릴리스 <http://sourceforge.jp/forum/forum.php?forum_id=21723>`__

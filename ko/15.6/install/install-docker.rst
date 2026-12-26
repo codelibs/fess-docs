@@ -32,7 +32,7 @@ Docker 이미지 정보
 
 |Fess| 의 Docker 이미지는 다음 구성요소로 구성됩니다:
 
-- **Fess**: 전문 검색 시스템 본체
+- |Fess|: 전문 검색 시스템 본체
 - **OpenSearch**: 검색 엔진
 
 공식 Docker 이미지는 `GitHub Container Registry <https://github.com/codelibs/docker-fess/pkgs/container/fess>`__ 에서 공개되고 있습니다.
@@ -70,11 +70,11 @@ Git이 설치되어 있는 경우 리포지토리 전체를 복제할 수도 있
 ``compose.yaml`` 의 내용
 ----------------------
 
-``compose.yaml`` 에는 Fess의 기본 설정이 포함되어 있습니다.
+``compose.yaml`` 에는 |Fess|\ 의 기본 설정이 포함되어 있습니다.
 
 주요 설정 항목:
 
-- **포트 번호**: Fess의 웹 인터페이스 포트(기본값: 8080)
+- **포트 번호**: |Fess|\ 의 웹 인터페이스 포트(기본값: 8080)
 - **환경 변수**: Java 힙 크기 등의 설정
 - **볼륨**: 데이터 영속화 설정
 
@@ -114,7 +114,7 @@ Git이 설치되어 있는 경우 리포지토리 전체를 복제할 수도 있
 기본 시작
 ----------
 
-다음 명령으로 Fess와 OpenSearch를 시작합니다:
+다음 명령으로 |Fess|\ 와 OpenSearch를 시작합니다:
 
 ::
 
@@ -227,7 +227,7 @@ Docker 컨테이너를 삭제해도 데이터를 유지하기 위해 볼륨이 �
 |Fess| 관련 볼륨:
 
 - ``fess-es-data``: OpenSearch의 인덱스 데이터
-- ``fess-data``: Fess의 설정 데이터
+- ``fess-data``: |Fess|\ 의 설정 데이터
 
 .. important::
 
@@ -271,7 +271,7 @@ Docker 컨테이너 중지
    * - 환경 변수
      - 설명
    * - ``FESS_HEAP_SIZE``
-     - Fess의 JVM 힙 크기(기본값: 1g)
+     - |Fess|\ 의 JVM 힙 크기(기본값: 1g)
    * - ``SEARCH_ENGINE_HTTP_URL``
      - OpenSearch의 HTTP 엔드포인트
    * - ``TZ``
@@ -469,7 +469,7 @@ Linux의 경우::
 Q: Docker 이미지의 크기는 어느 정도입니까?
 --------------------------------------------
 
-A: Fess 이미지는 약 1GB, OpenSearch 이미지는 약 800MB입니다.
+A: |Fess| 이미지는 약 1GB, OpenSearch 이미지는 약 800MB입니다.
 최초 시작 시에는 다운로드에 시간이 소요될 수 있습니다.
 
 Q: Kubernetes에서의 운용이 가능합니까?
@@ -477,7 +477,7 @@ Q: Kubernetes에서의 운용이 가능합니까?
 
 A: 가능합니다. Docker Compose 파일을 Kubernetes 매니페스트로 변환하거나
 Helm 차트를 사용하여 Kubernetes 상에서 운용할 수 있습니다.
-자세한 내용은 Fess 공식 문서를 참조하십시오.
+자세한 내용은 |Fess| 공식 문서를 참조하십시오.
 
 Q: 컨테이너 업데이트는 어떻게 수행합니까?
 ----------------------------------------------

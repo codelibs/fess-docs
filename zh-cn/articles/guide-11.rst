@@ -6,9 +6,9 @@
 ====
 
 想在 CRM 的客户页面上列出相关资料，想在咨询登记页面上先显示相似的 FAQ，想让自家系统生成的报表也能被搜索。
-这些需求都可以通过从业务系统的服务器调用 Fess 的搜索 API（\ ``/api/v2``\ ）来实现。
+这些需求都可以通过从业务系统的服务器调用 |Fess| 的搜索 API（\ ``/api/v2``\ ）来实现。
 
-本文以 Fess 15.10 为对象，依次完成以下工作。
+本文以 |Fess| 15.10 为对象，依次完成以下工作。
 
 - 用 curl 调用搜索、标签、建议词和热门词 API，确认响应的结构
 - 创建访问令牌，并通过令牌的角色控制返回哪些文档
@@ -17,7 +17,7 @@
 - 为错误和速率限制做好准备
 
 在现有网站中嵌入搜索框或搜索页面的方法（浏览器端嵌入、主题、Fess Site Search）请参见 :doc:`guide-03`。
-如果尚未启动 Fess 并完成爬取，请先完成 :doc:`guide-02`。
+如果尚未启动 |Fess| 并完成爬取，请先完成 :doc:`guide-02`。
 
 本文构建的架构
 ==============
@@ -27,14 +27,14 @@
     [用户的浏览器] --> [业务系统的服务器] --(携带令牌)--> [Fess /api/v2]
                              令牌只放在这里
 
-浏览器只访问业务系统，调用 Fess 的是业务系统的服务器。
+浏览器只访问业务系统，调用 |Fess| 的是业务系统的服务器。
 访问令牌放在服务器的环境变量等位置，不要交给浏览器。
 原因将在“创建访问令牌”中说明。
 
 API 概览
 ========
 
-Fess 15.10 本体提供的搜索类 API 位于 ``/api/v2`` 之下。
+|Fess| 15.10 本体提供的搜索类 API 位于 ``/api/v2`` 之下。
 本文使用的 API 如下。
 
 .. list-table::
@@ -252,7 +252,7 @@ URL 会留在访问日志中，请使用请求头。
 
 如果是 CRM 的客户页面，就像 ``search_documents("示例股份有限公司", label="sales_docs")`` 这样传入客户名称和标签，并将返回值直接渲染到页面上。
 
-- 超时时间设置得比 Fess 端的搜索超时（\ ``query.timeout``\ ，默认 10000 毫秒）稍长一些。
+- 超时时间设置得比 |Fess| 端的搜索超时（\ ``query.timeout``\ ，默认 10000 毫秒）稍长一些。
 - 根据 ``FessApiError`` 的 ``code`` 和 ``retry_after`` 决定显示给用户的消息以及是否重试（参见“错误处理”）。
 - ``content_description`` 包含 ``<strong>`` 标签，因此在模板中以 HTML 输出时，请将允许的标签限定为 ``<strong>``。
 
@@ -391,7 +391,7 @@ URL 会留在访问日志中，请使用请求头。
      - 搜索引擎处理不过来而拒绝了搜索。响应中带有 ``Retry-After: 5``，可以等待 5 秒后重试
    * - 500
      - ``internal_error``
-     - Fess 内部错误。请查看 [系统信息] > [日志文件] 中的 ``fess.log``
+     - |Fess| 内部错误。请查看 [系统信息] > [日志文件] 中的 ``fess.log``
 
 关于速率限制，登录、修改密码、聊天、导出的各端点分别有各自的上限，超过时返回 429 ``rate_limited`` 和 ``Retry-After``。
 服务器整体的请求数限制（\ ``rate.limit.enabled``\ ）默认处于禁用状态。
@@ -406,12 +406,12 @@ URL 会留在访问日志中，请使用请求头。
 ==============================
 
 服务器之间的调用与 CORS 无关。
-只有在浏览器的 JavaScript 直接调用其他源上的 Fess 时，``fess_config.properties`` 中的 ``api.cors.allow.origin``\ （默认 ``*``）、``api.cors.allow.methods``、``api.cors.allow.headers``\ （默认包含 ``Authorization``）、``api.cors.allow.credentials``\ （默认 ``true``）、``api.cors.max.age``\ （默认 ``3600`` 秒）才会生效。
+只有在浏览器的 JavaScript 直接调用其他源上的 |Fess| 时，``fess_config.properties`` 中的 ``api.cors.allow.origin``\ （默认 ``*``）、``api.cors.allow.methods``、``api.cors.allow.headers``\ （默认包含 ``Authorization``）、``api.cors.allow.credentials``\ （默认 ``true``）、``api.cors.max.age``\ （默认 ``3600`` 秒）才会生效。
 
 当 ``api.cors.allow.origin`` 为 ``*`` 时，不允许携带 Cookie 等认证信息的请求。
 如果要让浏览器以已登录用户的权限进行搜索，请像 ``https://portal.example.com`` 这样列出源（以逗号分隔）。
 在 Docker 中，也可以在 ``FESS_JAVA_OPTS`` 中指定 ``-Dfess.config.api.cors.allow.origin=https://portal.example.com``。
-修改后请重启 Fess。
+修改后请重启 |Fess|。
 浏览器端的嵌入方法请参见 :doc:`guide-03`。
 
 延伸阅读

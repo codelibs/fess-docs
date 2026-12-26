@@ -1,17 +1,17 @@
-=========================
-Fess 的应用案例与使用场景
-=========================
+===========================
+|Fess| 的应用案例与使用场景
+===========================
 
 前言
 ====
 
-本页按行业、规模和技术目的，介绍 Fess 常见的使用场景。
-对于每个场景，说明要解决的问题、使用的 Fess 功能和插件，以及讲解具体步骤的文章。
+本页按行业、规模和技术目的，介绍 |Fess| 常见的使用场景。
+对于每个场景，说明要解决的问题、使用的 |Fess| 功能和插件，以及讲解具体步骤的文章。
 设置步骤本身在各篇文章中，请从与自己情况相近的场景出发，选择要阅读的文章。
 
-本文中的功能和插件名称以 Fess 15.10 为准。
+本文中的功能和插件名称以 |Fess| 15.10 为准。
 在 15.10 中，从数据库和 SaaS 导入、SSO 以及 S3・GCS 的爬取都由插件提供。
-插件请使用与 Fess 相同的 15.10.x 版本，安装后重启 Fess。
+插件请使用与 |Fess| 相同的 15.10.x 版本，安装后重启 |Fess|。
 安装方法请参阅 `插件 <https://fess.codelibs.org/zh-cn/stable/admin/plugin-guide.html>`__。
 
 .. note::
@@ -55,7 +55,7 @@ Fess 的应用案例与使用场景
    * - 使用企业内部的登录进行搜索
      - ``fess-sso-entraid``、``fess-sso-oidc``、``fess-sso-saml``、``fess-sso-spnego``
      - :doc:`guide-15`
-   * - 一个 Fess 供多个组织分别使用
+   * - 一个 |Fess| 供多个组织分别使用
      - 虚拟主机、角色、标签
      - :doc:`guide-13`
    * - 调查搜不到的词和使用方式并加以改进
@@ -65,7 +65,7 @@ Fess 的应用案例与使用场景
      - 语义搜索、AI 搜索模式、``fess-webapp-mcp``
      - :doc:`guide-18`、:doc:`guide-19`、:doc:`guide-20`
    * - 为文档数和用户的增长做准备
-     - OpenSearch 的分离・集群化、Fess 的多台部署
+     - OpenSearch 的分离・集群化、|Fess| 的多台部署
      - :doc:`guide-14`
    * - 在生产环境中稳定运行
      - ``/api/v2/health``、备份、日志
@@ -85,7 +85,7 @@ Fess 的应用案例与使用场景
 - 创建显示名称为“设计”“质量”之类的标签，按其覆盖的路径对文档分类，使用户可以在搜索页面上筛选
 - 扫描的纸质记录在启用 OCR 后可以搜索正文。OCR 默认处于禁用状态，需要在运行爬虫的主机上安装 ``tesseract``\ （`OCR 配置 <https://fess.codelibs.org/zh-cn/stable/config/crawler-ocr.html>`__）
 
-Fess 无法提取正文的格式的文件，只能通过文件名或路径找到。
+|Fess| 无法提取正文的格式的文件，只能通过文件名或路径找到。
 支持的格式请在 `支持的文件 <../supported-files.html>`__ 中确认。
 
 **要阅读的文章**：用 :doc:`guide-04` 搭建结构，在 :doc:`file-server-search` 中确认 ACL 的前提条件，再用 :doc:`guide-05` 设置按部门区分的显示范围。
@@ -142,7 +142,7 @@ IT・软件业：在一个地方查找开发信息
 从 1 台开始
 -----------
 
-在以部门为单位的部署或试运行中，将 Fess 和 OpenSearch 运行在 1 台服务器上。
+在以部门为单位的部署或试运行中，将 |Fess| 和 OpenSearch 运行在 1 台服务器上。
 使用 Docker Compose 时，用 ``compose.yaml`` 和 ``compose-opensearch3.yaml`` 两个文件启动。
 步骤见 :doc:`guide-02`。
 
@@ -154,15 +154,15 @@ IT・软件业：在一个地方查找开发信息
 使用部门增加时
 --------------
 
-当搜索或爬取变慢时，首先确认原因在于 Fess 本身、爬虫还是 OpenSearch。
+当搜索或爬取变慢时，首先确认原因在于 |Fess| 本身、爬虫还是 OpenSearch。
 多数情况下，按以下顺序扩展。
 
-1. 保持 1 台，调整 Fess、爬虫和 OpenSearch 的堆内存以及爬取的并行度
+1. 保持 1 台，调整 |Fess|、爬虫和 OpenSearch 的堆内存以及爬取的并行度
 2. 将 OpenSearch 分离到另一台服务器
 3. 将 OpenSearch 组成 3 台的集群
-4. 将 Fess 增加到多台，并用负载均衡器分配请求
+4. 将 |Fess| 增加到多台，并用负载均衡器分配请求
 
-将 Fess 部署为多台时，要在所有服务器上统一 [通用] 中的设置、``fess_config.properties`` 中的 ``app.cipher.key`` 以及已安装的插件。
+将 |Fess| 部署为多台时，要在所有服务器上统一 [通用] 中的设置、``fess_config.properties`` 中的 ``app.cipher.key`` 以及已安装的插件。
 登录会话默认保存在各台服务器的内存中，因此在分配需要登录使用的页面时，请在负载均衡器上启用粘性会话。
 也可以在所有服务器上设置环境变量 ``FESS_SESSION_STORE=opensearch``\ ，在 OpenSearch 中共享会话（实验性功能，`在节点之间共享HTTP会话 <https://fess.codelibs.org/zh-cn/stable/config/session-store.html>`__）。
 
@@ -173,9 +173,9 @@ IT・软件业：在一个地方查找开发信息
 
 在全公司规模下，除上述结构外还要考虑以下几点。
 
-- 确定由 1 台 Fess 负责爬取（``scheduler.target.name`` 和作业的「目标」）。这样可以避免让接受搜索的服务器承担爬取负载
+- 确定由 1 台 |Fess| 负责爬取（``scheduler.target.name`` 和作业的「目标」）。这样可以避免让接受搜索的服务器承担爬取负载
 - 将 ``/api/v2/health`` 用于负载均衡器和监控。当 OpenSearch 集群为 ``RED`` 或无法连接时，它会返回 503
-- 如果要按组织区分搜索页面或搜索对象，请使用虚拟主机，或者分开 Fess 实例（:doc:`guide-13`）
+- 如果要按组织区分搜索页面或搜索对象，请使用虚拟主机，或者分开 |Fess| 实例（:doc:`guide-13`）
 - 定期在搜索日志中检查结果为 0 条的词和未被点击的词（:doc:`guide-08`）
 
 在 Kubernetes 上运行时，可以使用 CodeLibs 发布的 `Helm Chart <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__\ 。
@@ -217,7 +217,7 @@ IT・软件业：在一个地方查找开发信息
 文件服务器的统一搜索
 --------------------
 
-Fess 15.10 的文件爬取支持的协议如下。
+|Fess| 15.10 的文件爬取支持的协议如下。
 
 .. list-table::
    :header-rows: 1
@@ -230,7 +230,7 @@ Fess 15.10 的文件爬取支持的协议如下。
    * - ``smb1://``
      - 仅支持 SMB1 的旧服务器
    * - ``file:``
-     - 从 Fess 服务器可以访问的目录。NFS 共享需先在操作系统中挂载，再以此格式指定
+     - 从 |Fess| 服务器可以访问的目录。NFS 共享需先在操作系统中挂载，再以此格式指定
    * - ``ftp://``
      - FTP 服务器
    * - ``s3://`` / ``gcs://``
@@ -245,9 +245,9 @@ Fess 15.10 的文件爬取支持的协议如下。
 
 为公开网站添加搜索功能的方法有 3 种，可以组合使用。
 
-- 放置搜索表单，跳转到 Fess 的搜索页面。Fess 端无需额外设置
-- 用 Fess Site Search（FSS）在现有页面中显示搜索结果。FSS 会调用 ``/api/v1``，因此在 15.10 中需要插件 ``fess-webapp-v1-api``。Fess 不提供 FSS 的 JavaScript，请用 FSS JS Generator 生成后放到自己的网站上
-- 用主题使 Fess 的搜索页面与现有网站的外观保持一致
+- 放置搜索表单，跳转到 |Fess| 的搜索页面。|Fess| 端无需额外设置
+- 用 Fess Site Search（FSS）在现有页面中显示搜索结果。FSS 会调用 ``/api/v1``，因此在 15.10 中需要插件 ``fess-webapp-v1-api``。|Fess| 不提供 FSS 的 JavaScript，请用 FSS JS Generator 生成后放到自己的网站上
+- 用主题使 |Fess| 的搜索页面与现有网站的外观保持一致
 
 步骤见 :doc:`guide-03`。
 如果要制作自己的搜索页面，请使用 ``/api/v2/search``\ （:doc:`guide-11`）。
@@ -267,7 +267,7 @@ Fess 15.10 的文件爬取支持的协议如下。
 
 - 即使关键词不一致，也能找到意思相近的文档：语义搜索（:doc:`guide-18`）
 - 以内部文档为依据让 AI 回答：AI 搜索模式。即使没有向量搜索也可以使用（:doc:`guide-19`）
-- 让 Claude Code 等 AI 代理搜索 Fess：``fess-webapp-mcp``\ （:doc:`guide-20`）
+- 让 Claude Code 等 AI 代理搜索 |Fess|：``fess-webapp-mcp``\ （:doc:`guide-20`）
 
 无论哪种方法，被搜索的文档都按与普通搜索相同的权限进行筛选（AI 搜索模式使用已登录用户的权限，MCP 使用访问令牌的权限；在 MCP 中不使用认证时则为访客的权限）。
 传递给 AI 的文档也由这些权限决定，因此请先完成 :doc:`guide-05` 中的权限设计。
@@ -275,7 +275,7 @@ Fess 15.10 的文件爬取支持的协议如下。
 部署的推进方式
 ==============
 
-1. 用 :doc:`guide-02` 启动 Fess，爬取部分对象并尝试搜索
+1. 用 :doc:`guide-02` 启动 |Fess|，爬取部分对象并尝试搜索
 2. 从上面的表格中选择符合自己问题的文章并进行设置
 3. 确定权限（:doc:`guide-05`）和运维（:doc:`guide-10`）之后，再向用户开放
 

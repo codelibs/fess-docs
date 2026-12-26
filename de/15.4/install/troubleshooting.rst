@@ -84,12 +84,12 @@ Plugin-Installation schlägt fehl
 Probleme beim Start
 ===================
 
-Fess startet nicht
-------------------
+|Fess| startet nicht
+--------------------
 
 **Symptom:**
 
-Beim Ausführen des Fess-Startbefehls tritt ein Fehler auf oder es endet sofort.
+Beim Ausführen des |Fess|-Startbefehls tritt ein Fehler auf oder es endet sofort.
 
 **Prüfpunkte:**
 
@@ -184,15 +184,15 @@ Portnummer-Konflikt
        $ sudo netstat -tuln | grep 8080
        $ sudo lsof -i :8080
 
-2. Stoppen Sie den verwendenden Prozess oder ändern Sie die Fess-Portnummer
+2. Stoppen Sie den verwendenden Prozess oder ändern Sie die |Fess|-Portnummer
 
     Informationen zur Änderung der Portnummer finden Sie unter :doc:`Port- und Netzwerkkonfiguration <../config/setup-port-network>`.
 
 Verbindungsprobleme
 ===================
 
-Fess kann nicht mit OpenSearch verbinden
------------------------------------------
+|Fess| kann nicht mit OpenSearch verbinden
+-------------------------------------------
 
 **Symptom:**
 
@@ -227,8 +227,8 @@ Im Protokoll werden folgende Fehler angezeigt::
        $ ping opensearch-host
        $ telnet opensearch-host 9200
 
-Kein Zugriff auf Fess über den Browser
----------------------------------------
+Kein Zugriff auf |Fess| über den Browser
+-----------------------------------------
 
 **Symptom:**
 
@@ -236,7 +236,7 @@ Kein Zugriff auf http://localhost:8080/ über den Browser möglich.
 
 **Lösung:**
 
-1. **Überprüfen Sie, ob Fess läuft**::
+1. **Überprüfen Sie, ob** |Fess| **läuft**::
 
        $ ps aux | grep fess
 
@@ -252,7 +252,7 @@ Kein Zugriff auf http://localhost:8080/ über den Browser möglich.
 
 4. **Bei Zugriff von einem anderen Host**
 
-   Überprüfen Sie, ob Fess auf mehr als nur Localhost lauscht::
+   Überprüfen Sie, ob |Fess| auf mehr als nur Localhost lauscht::
 
        $ netstat -tuln | grep 8080
 
@@ -411,8 +411,8 @@ Container startet nicht mit ``docker compose up``.
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml config
 
-Container läuft, aber kein Zugriff auf Fess möglich
-----------------------------------------------------
+Container läuft, aber kein Zugriff auf |Fess| möglich
+------------------------------------------------------
 
 **Lösung:**
 
@@ -492,7 +492,7 @@ Community-Support
 
   Fügen Sie beim Melden von Problemen folgende Informationen hinzu:
 
-  - Fess-Version
+  - |Fess|-Version
   - OpenSearch-Version
   - OS und Version
   - Fehlermeldungen (aus Protokollen)

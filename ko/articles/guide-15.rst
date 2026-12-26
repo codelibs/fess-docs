@@ -6,13 +6,13 @@ SSO와 접근 보호로 검색 기반 지키기
 ========
 
 사내 검색 기반에는 권한으로 보호된 문서가 모입니다.
-사용자에게 Fess 전용 비밀번호를 나눠 주는 대신, 사내 ID 기반(IdP)으로 로그인하게 하고 그 그룹으로 검색 결과를 좁히고 싶다는 것이 많은 도입 현장의 요구 사항입니다.
+사용자에게 |Fess| 전용 비밀번호를 나눠 주는 대신, 사내 ID 기반(IdP)으로 로그인하게 하고 그 그룹으로 검색 결과를 좁히고 싶다는 것이 많은 도입 현장의 요구 사항입니다.
 
-이 글에서는 Fess 15.10에서 다음 설정을 하고, 동작하는 것을 확인하는 데까지 설명합니다.
+이 글에서는 |Fess| 15.10에서 다음 설정을 하고, 동작하는 것을 확인하는 데까지 설명합니다.
 
 - Entra ID·OpenID Connect·SAML·SPNEGO 중 하나로 싱글 사인온(SSO)한다
 - "로그인 필요"로, 로그인하지 않은 사용자가 검색하지 못하게 한다
-- TLS를 종단하는 리버스 프록시 뒤에서 Fess가 HTTPS를 올바르게 인식하게 한다
+- TLS를 종단하는 리버스 프록시 뒤에서 |Fess|\ 가 HTTPS를 올바르게 인식하게 한다
 - 액세스 토큰과 감사 로그·검색 로그의 보존 기간을 점검한다
 
 역할과 그룹을 어떻게 설계하고 크롤링 설정의 권한에 어떻게 적을지는 :doc:`guide-05`\ 에서 다룹니다.
@@ -20,7 +20,7 @@ SSO와 접근 보호로 검색 기반 지키기
 SSO는 플러그인으로 제공된다
 ===========================
 
-Fess 15.9에서는 SSO 인증 처리가 본체에서 4개의 플러그인으로 분리되었습니다.
+|Fess| 15.9에서는 SSO 인증 처리가 본체에서 4개의 플러그인으로 분리되었습니다.
 
 .. list-table::
    :header-rows: 1
@@ -56,8 +56,8 @@ OpenID Connect만은 플러그인 이름(``oidc``)과 ``sso.type`` 값(``oic``)�
 
 어느 방식이든 절차는 같습니다.
 
-1. 플러그인을 설치하고 Fess를 재시작한다
-2. IdP 쪽에 Fess를 등록한다. 돌아올 주소(리다이렉트 URI·ACS URL)는 ``https://<Fess 호스트>/sso/``\ 입니다
+1. 플러그인을 설치하고 |Fess|\ 를 재시작한다
+2. IdP 쪽에 |Fess|\ 를 등록한다. 돌아올 주소(리다이렉트 URI·ACS URL)는 ``https://<Fess 호스트>/sso/``\ 입니다
 3. 관리 화면의 [시스템] > [일반]에서 방식별 섹션에 IdP 정보를 입력하고, "SSO 유형"을 선택한 뒤 갱신한다
 4. 브라우저에서 ``https://<Fess 호스트>/sso/``\ 를 열고, IdP를 거쳐 로그인할 수 있는지 확인한다
 
@@ -71,8 +71,8 @@ ZIP·DEB·RPM 패키지에는 동봉되지 않으므로, [시스템] > [플러�
 
     $ bin/fess-setup install plugin fess-sso-entraid
 
-설치·삭제 후에는 Fess를 재시작합니다.
-플러그인은 Fess와 같은 마이너 버전(15.10.x)을 사용하십시오.
+설치·삭제 후에는 |Fess|\ 를 재시작합니다.
+플러그인은 |Fess|\ 와 같은 마이너 버전(15.10.x)을 사용하십시오.
 
 플러그인 없이 "SSO 유형"을 선택하면 ``/sso/``\ 는 로그인 화면으로 돌아갈 뿐이며, ``fess.log``\ 에 ``No SSO authenticator is registered as ...``\ 라는 WARN이 한 번 출력됩니다.
 
@@ -105,8 +105,8 @@ Azure Portal의 "앱 등록"에서 새로 등록하고, 다음과 같이 설정�
 
 ``GroupMember.Read.All``\ 이 없으면 중첩된 상위 그룹을 가져올 수 없으며, ``fess.log``\ 에 ``Not allowed to read the parent groups of ...``\ 라는 경고가 출력됩니다.
 
-Fess 쪽 설정
-------------
+|Fess| 쪽 설정
+--------------
 
 [시스템] > [일반]의 "Entra ID" 섹션에 입력합니다.
 
@@ -156,7 +156,7 @@ OpenID Connect
 --------------
 
 Keycloak이나 Okta 등의 OpenID Connect 공급자와는 ``fess-sso-oidc``\ 로 연동합니다.
-공급자 쪽에서는 Fess를 웹 애플리케이션(클라이언트)으로 등록하고, 리다이렉트 URI를 ``https://fess.example.com/sso/``\ 로 합니다.
+공급자 쪽에서는 |Fess|\ 를 웹 애플리케이션(클라이언트)으로 등록하고, 리다이렉트 URI를 ``https://fess.example.com/sso/``\ 로 합니다.
 
 [일반]의 "OpenID Connect" 섹션에 입력하는 주요 항목은 다음과 같습니다.
 
@@ -174,9 +174,9 @@ Entra ID처럼 상위 그룹을 따라가지 않으므로, 중첩된 그룹이 �
 SAML
 ----
 
-``fess-sso-saml``\ 에서는 Fess가 SP로 동작합니다.
+``fess-sso-saml``\ 에서는 |Fess|\ 가 SP로 동작합니다.
 IdP는 어설션을 크로스 사이트 POST로 돌려주므로, 기본값 ``tomcat.sameSiteCookies = lax`` 그대로는 로그인이 완료되지 않습니다.
-``tomcat_config.properties``\ 에서 다음과 같이 바꾸고 Fess를 재시작합니다.
+``tomcat_config.properties``\ 에서 다음과 같이 바꾸고 |Fess|\ 를 재시작합니다.
 
 ::
 
@@ -192,16 +192,16 @@ HTTP 그대로는 로그인할 수 없게 되므로, 먼저 뒤에서 설명하�
 - 그룹 속성 이름(기본값 ``memberOf``)·역할 속성 이름: IdP가 보내는 속성 이름에 맞춥니다
 
 IdP의 메타데이터 URL을 읽어 들이는 기능은 없습니다.
-반대로 Fess의 SP 메타데이터는 ``https://fess.example.com/sso/metadata``\ 에서 가져올 수 있으며, IdP에 읽어 들이게 할 수 있습니다.
+반대로 |Fess|\ 의 SP 메타데이터는 ``https://fess.example.com/sso/metadata``\ 에서 가져올 수 있으며, IdP에 읽어 들이게 할 수 있습니다.
 사용자 이름은 NameID가 되며, NameID 형식은 기본적으로 이메일 주소 형식입니다.
-로그인은 Fess의 ``/sso/``\ 에서 시작하는 SP-Initiated 방식만 지원하며, IdP 포털의 타일에서 시작하는 로그인은 거부됩니다.
+로그인은 |Fess|\ 의 ``/sso/``\ 에서 시작하는 SP-Initiated 방식만 지원하며, IdP 포털의 타일에서 시작하는 로그인은 거부됩니다.
 
 운영 환경에서는 ``system.properties``\ 에 ``saml.security.want_assertions_signed=true``\ 를 추가하여 어설션의 서명을 필수로 합니다.
 서명이나 암호화 설정은 [일반]에 항목이 없으므로 ``system.properties``\ 에 직접 적습니다(파일에 없는 키는 ``-Dfess.system.<키>``\ 나 환경 변수 ``FESS_SYSTEM_<KEY>``\ 에서도 읽습니다).
 
 .. warning::
 
-   "역할 속성 이름"을 설정하면 IdP가 보낸 값이 그대로 Fess의 역할이 됩니다.
+   "역할 속성 이름"을 설정하면 IdP가 보낸 값이 그대로 |Fess|\ 의 역할이 됩니다.
    관리자 역할은 ``authentication.admin.roles=admin``\ 이므로, IdP가 ``admin``\ 을 보낸 사용자는 관리자가 됩니다.
 
 SPNEGO(Windows 통합 인증)
@@ -257,10 +257,10 @@ HTTPS로 공개하기
 리버스 프록시에서 TLS 종단하기
 ------------------------------
 
-Nginx 등에서 TLS를 종단하고 Fess에는 HTTP로 전달하는 구성에서는, Fess가 받는 요청이 ``http://``\ 로 보입니다.
+Nginx 등에서 TLS를 종단하고 |Fess|\ 에는 HTTP로 전달하는 구성에서는, |Fess|\ 가 받는 요청이 ``http://``\ 로 보입니다.
 이대로라면 SPNEGO의 Basic 인증 폴백이 제시되지 않습니다. SAML의 ``Destination``\ 과 ``Recipient``\ 는 ``saml.sp.base.url``\ 로 만드는 ACS URL과 대조되므로, "SP 베이스 URL"에는 외부에서 보이는 ``https`` URL을 설정합니다.
 
-``tomcat_config.properties``\ 에서 외부에서 보이는 스킴과 포트를 Fess에 알려 줍니다.
+``tomcat_config.properties``\ 에서 외부에서 보이는 스킴과 포트를 |Fess|\ 에 알려 줍니다.
 이 파일은 ZIP 패키지에서는 ``lib/classes/``, DEB·RPM 패키지와 Docker 이미지에서는 ``/etc/fess/``\ 에 있습니다.
 
 ::
@@ -269,8 +269,8 @@ Nginx 등에서 TLS를 종단하고 Fess에는 HTTP로 전달하는 구성에서
     tomcat.scheme=https
     tomcat.proxyPort=443
 
-프록시 쪽에서는 ``Host`` 헤더를 원래대로 Fess에 전달합니다(Nginx라면 ``proxy_set_header Host $host;``).
-Fess는 요청 URL의 호스트 이름을 ``Host`` 헤더로부터 구성하기 때문입니다.
+프록시 쪽에서는 ``Host`` 헤더를 원래대로 |Fess|\ 에 전달합니다(Nginx라면 ``proxy_set_header Host $host;``).
+|Fess|\ 는 요청 URL의 호스트 이름을 ``Host`` 헤더로부터 구성하기 때문입니다.
 아울러 ``proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;``\ 를 설정하고, 프록시의 주소가 ``rate.limit.trusted.proxies``\ (기본값 ``127.0.0.1,::1``\ )에 포함되지 않는 경우에는 추가합니다.
 그렇게 하지 않으면 로그의 IP 주소가 프록시의 것이 되고, 로그인 횟수 제한에서 모든 사용자가 하나의 주소로 집계됩니다.
 
@@ -278,10 +278,10 @@ Fess는 요청 URL의 호스트 이름을 ``Host`` 헤더로부터 구성하기 
 기본값(빈 값)에서는 Tomcat의 판단에 맡기지만, 프록시에서 TLS를 종단하는 운영 환경에서는 ``true``\ 를 명시합니다.
 SAML에서 ``tomcat.sameSiteCookies = none``\ 을 사용하는 경우에도 ``SameSite=None`` 쿠키에는 ``Secure`` 속성이 필요합니다.
 
-두 파일 모두 변경 후 Fess 재시작이 필요합니다.
+두 파일 모두 변경 후 |Fess| 재시작이 필요합니다.
 
-Fess에서 직접 TLS 받기
-----------------------
+|Fess|\ 에서 직접 TLS 받기
+--------------------------
 
 프록시를 두지 않는 경우에는 ``tomcat_config.properties``\ 에 ``tomcat.SSLEnabled=true``, ``tomcat.certificateKeystoreFile``, ``tomcat.certificateKeystorePassword``, ``tomcat.certificateKeyAlias`` 등을 설정합니다.
 설정 예는 `보안 설정 <https://fess.codelibs.org/ko/stable/install/security.html>`__\ 을 참조하십시오.
@@ -290,7 +290,7 @@ OpenSearch 포트 닫기
 --------------------
 
 docker-fess의 ``compose-opensearch3.yaml``\ 은 보안 플러그인이 비활성화된 OpenSearch를 호스트의 포트 9200으로 공개합니다.
-Fess는 컨테이너 간 네트워크(``http://search01:9200``)로 접속하므로, 공유 서버에서는 ``search01``\ 의 ``ports``\ 를 빼도 됩니다.
+|Fess|\ 는 컨테이너 간 네트워크(``http://search01:9200``)로 접속하므로, 공유 서버에서는 ``search01``\ 의 ``ports``\ 를 빼도 됩니다.
 
 액세스 토큰 관리하기
 ====================
@@ -324,8 +324,8 @@ API 호출 방법은 :doc:`guide-11`\ 에서 다루므로, 여기서는 안전�
 여러 대로 운영하는 경우
 =======================
 
-Fess의 로그인 세션은 기본적으로 각 Fess 프로세스의 메모리에 있습니다.
-SSO 도중에 사용하는 값(OpenID Connect의 ``state``\ 나 SAML의 AuthnRequest ID)도 세션에 들어가므로, 로드 밸런서 뒤에 여러 대를 두는 경우에는 같은 사용자를 같은 Fess로 보내는 스티키 세션을 활성화하거나, 모든 서버에 환경 변수 ``FESS_SESSION_STORE=opensearch``\ 를 설정하여 세션을 OpenSearch에서 공유합니다(Experimental).
+|Fess|\ 의 로그인 세션은 기본적으로 각 |Fess| 프로세스의 메모리에 있습니다.
+SSO 도중에 사용하는 값(OpenID Connect의 ``state``\ 나 SAML의 AuthnRequest ID)도 세션에 들어가므로, 로드 밸런서 뒤에 여러 대를 두는 경우에는 같은 사용자를 같은 |Fess|\ 로 보내는 스티키 세션을 활성화하거나, 모든 서버에 환경 변수 ``FESS_SESSION_STORE=opensearch``\ 를 설정하여 세션을 OpenSearch에서 공유합니다(Experimental).
 여러 대 구성 자체는 :doc:`guide-14`\ 를 참조하십시오.
 
 공유하는 경우에는 모든 서버의 SSO 플러그인을 15.10으로 맞춥니다. Entra ID 등의 주의점은 `노드 간 HTTP 세션 공유 <https://fess.codelibs.org/ko/stable/config/session-store.html>`__\ 와 각 SSO의 레퍼런스를 참조하십시오.

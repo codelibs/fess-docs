@@ -17,7 +17,7 @@ Descripción general
 
 **Control de carga adaptativo** (``adaptive.load.control``):
 
-- Monitorea el uso de CPU del sistema del propio servidor Fess
+- Monitorea el uso de CPU del sistema del propio servidor |Fess|
 - Regula automáticamente las tareas en segundo plano como rastreo, indexación, actualizaciones de sugerencias y generación de miniaturas
 - Cuando el uso de CPU alcanza o supera el umbral, los hilos de procesamiento se pausan y se reanudan cuando desciende por debajo del umbral
 - Habilitado por defecto (umbral=50)
@@ -83,7 +83,7 @@ Cuando llega una solicitud, LoadControlFilter la procesa en el siguiente orden:
 - Rutas que comienzan con ``/admin`` (panel de administración)
 - Rutas que comienzan con ``/error`` (páginas de error)
 - Rutas que comienzan con ``/login`` (páginas de inicio de sesión)
-- ``/api/v1/health`` y ``/api/v2/health`` (comprobación de estado, para que la sonda de actividad de un contenedor no falle con carga alta y reinicie Fess)
+- ``/api/v1/health`` y ``/api/v2/health`` (comprobación de estado, para que la sonda de actividad de un contenedor no falle con carga alta y reinicie |Fess|)
 - Recursos estáticos (``.css``, ``.js``, ``.png``, ``.jpg``, ``.gif``, ``.ico``, ``.svg``, ``.woff``, ``.woff2``, ``.ttf``, ``.eot``)
 
 **Para solicitudes web:**
@@ -189,7 +189,7 @@ Control de carga adaptativo
 ===========================
 
 El control de carga adaptativo ajusta automáticamente la velocidad de procesamiento de las tareas
-en segundo plano en función del uso de CPU del sistema del servidor Fess.
+en segundo plano en función del uso de CPU del sistema del servidor |Fess|.
 
 Configuración
 -------------
@@ -206,7 +206,7 @@ Configuración
 Comportamiento
 --------------
 
-- Monitorea el uso de CPU del sistema del servidor donde se ejecuta Fess
+- Monitorea el uso de CPU del sistema del servidor donde se ejecuta |Fess|
 - Cuando el uso de CPU alcanza o supera el umbral, los hilos de procesamiento afectados esperan hasta que el uso de CPU descienda por debajo del umbral
 - Cuando el uso de CPU desciende por debajo del umbral, el procesamiento se reanuda automáticamente
 
@@ -232,7 +232,7 @@ Comportamiento
      - Control de carga adaptativo
    * - Objetivo de monitoreo
      - Uso de CPU de OpenSearch
-     - Uso de CPU del sistema del servidor Fess
+     - Uso de CPU del sistema del servidor |Fess|
    * - Objetivo de control
      - Solicitudes HTTP (Web / API)
      - Tareas en segundo plano
@@ -285,7 +285,7 @@ El rastreo es lento
 **Solución**:
 
 1. Aumentar el valor de ``adaptive.load.control`` (ej: 70)
-2. Aumentar los recursos de CPU del servidor Fess
+2. Aumentar los recursos de CPU del servidor |Fess|
 3. Establecer en 0 para deshabilitar el control de carga adaptativo (no recomendado)
 
 Información de referencia

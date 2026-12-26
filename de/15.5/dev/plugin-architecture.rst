@@ -123,8 +123,8 @@ Beendigung
 Abhangigkeiten
 ==============
 
-Abhangigkeit von Fess-Core
---------------------------
+Abhangigkeit von |Fess|-Core
+----------------------------
 
 .. code-block:: xml
 

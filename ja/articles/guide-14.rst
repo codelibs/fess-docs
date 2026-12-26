@@ -1,28 +1,28 @@
-==============================================
-文書数と利用者の増加に合わせて Fess を拡張する
-==============================================
+================================================
+文書数と利用者の増加に合わせて |Fess| を拡張する
+================================================
 
 はじめに
 ========
 
-文書や利用者が増えると、「クロールが朝までに終わらない」「検索が遅くなった」「Fess が OutOfMemoryError で止まった」といった問題が出てきます。
+文書や利用者が増えると、「クロールが朝までに終わらない」「検索が遅くなった」「|Fess| が OutOfMemoryError で止まった」といった問題が出てきます。
 このとき、いきなりサーバーを増やしても解決するとは限りません。
-Fess は複数の JVM プロセスで動いており、足りなくなるのはそのうちの 1 つであることが多いからです。
+|Fess| は複数の JVM プロセスで動いており、足りなくなるのはそのうちの 1 つであることが多いからです。
 
-本記事では、Fess 15.10 を対象に、次の順序で拡張の手順を説明します。
+本記事では、|Fess| 15.10 を対象に、次の順序で拡張の手順を説明します。
 
 1. どのプロセスの何が足りないのかを確かめる
 2. 1 台のまま、メモリとクロールの並列度を調整する
 3. OpenSearch を別のサーバーに分ける
 4. OpenSearch を 3 台のクラスターにする
-5. Fess を複数台にする
+5. |Fess| を複数台にする
 
 監視の仕組みづくり（ヘルスチェック、ログ、通知）とバックアップは :doc:`guide-10` で扱います。
 
-Fess を構成するプロセス
-=======================
+|Fess| を構成するプロセス
+=========================
 
-Fess を 1 台で動かしていても、メモリ設定は次のように分かれています。
+|Fess| を 1 台で動かしていても、メモリ設定は次のように分かれています。
 
 .. list-table::
    :header-rows: 1
@@ -32,7 +32,7 @@ Fess を 1 台で動かしていても、メモリ設定は次のように分か
      - 役割
      - ヒープの既定値
      - 設定する場所
-   * - Fess 本体
+   * - |Fess| 本体
      - 検索画面、管理画面、API、スケジューラ
      - ZIP 版は最小 256m・最大 2g（Windows は最大 1g）、RPM/DEB 版と Docker イメージは 512m
      - 環境変数 ``FESS_HEAP_SIZE``
@@ -71,12 +71,12 @@ Fess を 1 台で動かしていても、メモリ設定は次のように分か
      - ［システム情報］>［ジョブログ］で、クロールジョブの開始時間と終了時間の推移を見ます。 ``fess-crawler.log`` に ``Cpu Load XX% is greater than 50%`` が続けて出ていれば、後述の負荷制御で待たされています。
    * - クローラーが止まる
      - ``fess-crawler.log`` の ``OutOfMemoryError`` を探します。
-   * - Fess 本体が止まる・管理画面が重い
+   * - |Fess| 本体が止まる・管理画面が重い
      - ``fess.log`` の ``OutOfMemoryError`` と、 ``/api/admin/stats`` の ``response.stats.jvm.memory.heap.percent`` を見ます。
    * - OpenSearch が重い
      - ``/api/admin/stats`` の ``response.stats.engine.status`` と、OpenSearch の ``_cat/nodes`` のヒープ使用率を見ます。 ``circuit_breaker_exception`` はヒープ不足の兆候です。
 
-``/api/admin/stats`` が返すのは、リクエストを受けた Fess 本体の JVM と OS、OpenSearch クラスターの状態です。
+``/api/admin/stats`` が返すのは、リクエストを受けた |Fess| 本体の JVM と OS、OpenSearch クラスターの状態です。
 クローラーの JVM と、OpenSearch の各ノードのヒープは含まれません。
 呼び出しには ``admin-api`` 権限のアクセストークンが必要です。
 作り方は `Admin API 概要 <https://fess.codelibs.org/ja/stable/api/admin/api-admin-overview.html>`__ 、レスポンスの項目は `Stats API <https://fess.codelibs.org/ja/stable/api/admin/api-admin-stats.html>`__ を参照してください。
@@ -97,8 +97,8 @@ OpenSearch の各ノードのヒープは、OpenSearch に直接問い合わせ�
 1 台のまま調整する
 ==================
 
-Fess 本体のヒープを変える
--------------------------
+|Fess| 本体のヒープを変える
+---------------------------
 
 Docker の場合は、 ``compose.yaml`` の ``fess01`` の ``environment`` に ``FESS_HEAP_SIZE`` を追加します。
 
@@ -116,7 +116,7 @@ Docker の場合は、 ``compose.yaml`` の ``fess01`` の ``environment`` に `
 この記事のほかの手順で ``compose.yaml`` を変える場合も同じです。
 先に :doc:`guide-10` の手順でバックアップを取ってください。
 
-RPM 版は ``/etc/sysconfig/fess`` 、DEB 版は ``/etc/default/fess`` の ``FESS_HEAP_SIZE=512m`` を書き換えて、Fess を再起動します。
+RPM 版は ``/etc/sysconfig/fess`` 、DEB 版は ``/etc/default/fess`` の ``FESS_HEAP_SIZE=512m`` を書き換えて、|Fess| を再起動します。
 ZIP 版は、起動する環境で ``FESS_HEAP_SIZE`` を指定します（Linux / macOS は ``export`` 、Windows は ``set`` ）。Windows サービスの場合は、指定してから ``service.bat remove`` と ``service.bat install`` で登録し直します。
 
 反映されたかどうかは、実行中のプロセスの引数で確かめます。
@@ -129,8 +129,8 @@ Docker の場合は次のとおりです。
     org.codelibs.fess.FessBoot
 
 ``-Xmx`` の次の行が、そのプロセスの種類です。
-``FessBoot`` は Fess 本体、 ``exec.Crawler`` はクローラーです。
-Linux の RPM/DEB 版と ZIP 版では、 ``sh -c`` の中のコマンドから後を、Fess のサーバーで直接実行します。
+``FessBoot`` は |Fess| 本体、 ``exec.Crawler`` はクローラーです。
+Linux の RPM/DEB 版と ZIP 版では、 ``sh -c`` の中のコマンドから後を、|Fess| のサーバーで直接実行します。
 
 クローラーのヒープを変える
 --------------------------
@@ -150,7 +150,7 @@ Docker では、イメージの ``fess_config.properties`` を手元に取得し
 この値は複数行にわたるため、 ``FESS_JAVA_OPTS`` の ``-Dfess.config.`` での指定には向きません。
 手順は `Docker でのインストール (詳細) <https://fess.codelibs.org/ja/stable/install/install-docker.html>`__ の「設定ファイルの反映方法」を参照してください。
 
-Fess を再起動したら、［システム情報］>［設定情報］の「アプリのプロパティ」で ``jvm.crawler.options`` に ``-Xmx1g`` が含まれていることを確かめます。
+|Fess| を再起動したら、［システム情報］>［設定情報］の「アプリのプロパティ」で ``jvm.crawler.options`` に ``-Xmx1g`` が含まれていることを確かめます。
 変更は次に起動するクローラーから効きます。
 クロールの実行中に前の節のコマンドを実行すると、 ``org.codelibs.fess.exec.Crawler`` の前の行に ``-Xmx1g`` が表示されます。
 
@@ -182,7 +182,7 @@ ZIP や RPM で入れた OpenSearch は、 ``config/jvm.options`` の ``-Xms`` �
 インデックスのサイズとヒープの対応の目安は `メモリ設定 <https://fess.codelibs.org/ja/stable/config/setup-memory.html>`__ にあります。
 目安から始め、先に挙げた ``_cat/nodes`` のヒープ使用率と検索の応答時間を見ながら調整します。
 
-Fess と OpenSearch を同じサーバーで動かす場合は、Fess 本体、クローラー、OpenSearch のヒープの合計が物理メモリに収まるようにします。
+|Fess| と OpenSearch を同じサーバーで動かす場合は、|Fess| 本体、クローラー、OpenSearch のヒープの合計が物理メモリに収まるようにします。
 
 クロールの並列度を変える
 ------------------------
@@ -210,7 +210,7 @@ Fess と OpenSearch を同じサーバーで動かす場合は、Fess 本体、�
 社外のサイトや業務で使っているサーバーをクロールする場合は、間隔を短くしすぎないようにします。
 
 1 台構成で見落としやすいのが、 ``fess_config.properties`` の ``adaptive.load.control`` （既定値 ``50``）です。
-Fess が動くサーバーの CPU 使用率がこの値以上の間、クロールとインデックス登録のスレッドは待機します。
+|Fess| が動くサーバーの CPU 使用率がこの値以上の間、クロールとインデックス登録のスレッドは待機します。
 OpenSearch が同じサーバーでインデックスへの書き込みや検索に CPU を使っていると、クロールがほとんど進まなくなることがあります。
 このとき ``fess-crawler.log`` には ``Cpu Load XX% is greater than 50%`` が出ます。
 値を上げることもできますが、CPU が慢性的に足りないのであれば、次の節のように OpenSearch を別のサーバーに分けるのが根本的な対策です。
@@ -224,9 +224,9 @@ OpenSearch を別のサーバーに移すと、クロールと検索が CPU、�
 OpenSearch 側で必要なこと
 -------------------------
 
-Fess が使う OpenSearch には、次の 2 つが必要です。
+|Fess| が使う OpenSearch には、次の 2 つが必要です。
 
-- Fess 用の 4 つのプラグイン（``opensearch-analysis-fess``、``opensearch-analysis-extension``、``opensearch-minhash``、``opensearch-configsync``）。バージョンは OpenSearch と一致させます（Fess 15.10 は OpenSearch 3.10.1）
+- |Fess| 用の 4 つのプラグイン（``opensearch-analysis-fess``、``opensearch-analysis-extension``、``opensearch-minhash``、``opensearch-configsync``）。バージョンは OpenSearch と一致させます（|Fess| 15.10 は OpenSearch 3.10.1）
 - ``opensearch.yml`` の ``configsync.config_path`` 。OpenSearch の設定ディレクトリの下にある、辞書ファイル用のディレクトリを絶対パスで指定します
 
 インストールのコマンドは `Linux へのインストール <https://fess.codelibs.org/ja/stable/install/install-linux.html>`__ にあります。
@@ -237,17 +237,17 @@ OpenSearch を別のサーバーに置くと、ポート 9200 がネットワー
 セキュリティプラグインを無効にしたまま本番で使わないでください。
 設定は :doc:`guide-15` と `セキュリティ設定 <https://fess.codelibs.org/ja/stable/install/security.html>`__ を参照してください。
 
-Fess 側で設定すること
----------------------
+|Fess| 側で設定すること
+-----------------------
 
-Fess には、接続先と辞書の場所を 2 つの環境変数で指定します。
+|Fess| には、接続先と辞書の場所を 2 つの環境変数で指定します。
 
 - ``SEARCH_ENGINE_HTTP_URL`` : OpenSearch の URL
 - ``FESS_DICTIONARY_PATH`` : OpenSearch 側の ``configsync.config_path`` と同じパス
 
 ``FESS_DICTIONARY_PATH`` は OpenSearch のサーバー上のパスです。
-Fess は辞書ファイルを ``configsync`` プラグイン経由で書き込むため、Fess のサーバーからそのディレクトリをマウントする必要はありません。
-設定していないと、Fess はインデックスを作成できず起動しません。
+|Fess| は辞書ファイルを ``configsync`` プラグイン経由で書き込むため、|Fess| のサーバーからそのディレクトリをマウントする必要はありません。
+設定していないと、|Fess| はインデックスを作成できず起動しません。
 
 設定する場所は、RPM 版が ``/etc/sysconfig/fess`` 、DEB 版が ``/etc/default/fess`` 、ZIP 版が ``bin/fess.in.sh`` です。Windows の ZIP 版は ``bin\fess.in.bat`` で、接続先は環境変数 ``SEARCH_ENGINE_HTTP_URL`` ではなく ``-Dfess.search_engine.http_address`` の行で指定します。
 Docker では ``compose-opensearch3.yaml`` を使わず、 ``compose.yaml`` の ``fess01`` の ``environment`` で指定します。
@@ -264,7 +264,7 @@ v15.10.0 の ``compose.yaml`` の ``fess01`` には ``search01`` を待つ ``dep
 
 この場合、以降の ``docker compose`` コマンドは ``-f compose.yaml`` だけで実行します。
 
-ZIP 版では、Fess を起動する前に ``bin/fess-setup check`` で接続、4 つのプラグイン、 ``configsync`` の応答を確かめられます。
+ZIP 版では、|Fess| を起動する前に ``bin/fess-setup check`` で接続、4 つのプラグイン、 ``configsync`` の応答を確かめられます。
 
 ::
 
@@ -300,18 +300,18 @@ cluster manager になれるノードが 1 台や 2 台では、1 台が止ま�
     cluster.initial_cluster_manager_nodes: [ "search01", "search02", "search03" ]
     configsync.config_path: /etc/opensearch/dictionary/
 
-Fess 用の 4 つのプラグインは、3 台すべてに同じバージョンで入れます。
+|Fess| 用の 4 つのプラグインは、3 台すべてに同じバージョンで入れます。
 ``configsync.config_path`` も 3 台で同じパスにします。
-Fess はインデックスの設定に ``FESS_DICTIONARY_PATH`` の値を 1 つだけ書き込み、どのノードもそのパスの辞書を読むためです。
+|Fess| はインデックスの設定に ``FESS_DICTIONARY_PATH`` の値を 1 つだけ書き込み、どのノードもそのパスの辞書を読むためです。
 
 docker-fess の ``compose/snapshot/compose-cluster.yaml`` に、Docker で複数ノードを組む例があります。
-この例は開発版の Fess イメージと組み合わせる前提のファイルなので、OpenSearch の環境変数の書き方の参考にしてください。
+この例は開発版の |Fess| イメージと組み合わせる前提のファイルなので、OpenSearch の環境変数の書き方の参考にしてください。
 
-Fess からの接続
----------------
+|Fess| からの接続
+-----------------
 
 ``SEARCH_ENGINE_HTTP_URL`` には、ノードの URL をカンマで区切って並べます。
-一部のノードが止まっていても、Fess は残りのノードに接続します。
+一部のノードが止まっていても、|Fess| は残りのノードに接続します。
 
 ::
 
@@ -320,8 +320,8 @@ Fess からの接続
 シャードとレプリカ
 ------------------
 
-Fess は文書用のインデックスを、 ``fess_config.properties`` の ``index.number_of_shards`` （既定値 ``5`` 、プライマリシャードの数）と ``index.auto_expand_replicas`` （既定値 ``0-1`` 、データノードの数に合わせてレプリカを 0〜1 の範囲で自動で増減）で作成します。
-既定値の ``0-1`` のため、データノードが 2 台以上になると、Fess の設定を変えなくても各シャードにレプリカが 1 つ作られます。
+|Fess| は文書用のインデックスを、 ``fess_config.properties`` の ``index.number_of_shards`` （既定値 ``5`` 、プライマリシャードの数）と ``index.auto_expand_replicas`` （既定値 ``0-1`` 、データノードの数に合わせてレプリカを 0〜1 の範囲で自動で増減）で作成します。
+既定値の ``0-1`` のため、データノードが 2 台以上になると、|Fess| の設定を変えなくても各シャードにレプリカが 1 つ作られます。
 クラスターの状態が ``green`` になれば、すべてのレプリカが配置されています。
 
 シャードの数は、インデックスを作成した時点で決まり、後から ``index.number_of_shards`` を変えても既存のインデックスには反映されません。
@@ -344,16 +344,16 @@ Fess は文書用のインデックスを、 ``fess_config.properties`` の ``in
     $ curl -s 'http://search01:9200/_cluster/health?pretty'
 
 3 台が表示され、 ``status`` が ``green`` であれば完成です。
-Fess の ``/api/admin/stats`` でも、 ``response.stats.engine.number_of_nodes`` と ``response.stats.engine.status`` で同じことを確かめられます。
+|Fess| の ``/api/admin/stats`` でも、 ``response.stats.engine.number_of_nodes`` と ``response.stats.engine.status`` で同じことを確かめられます。
 
-Fess を複数台にする
-===================
+|Fess| を複数台にする
+=====================
 
-検索の利用者が増えて Fess 本体の CPU が足りなくなった場合や、Fess 自体を冗長にしたい場合は、同じ OpenSearch に複数の Fess をつなぎます。
-なお、docker-fess の ``compose/multi-instance/`` は Fess ごとに別のインデックスを使う、独立した検索サービスを並べる構成で、ここで説明する構成とは異なります（組織ごとに分ける場合は :doc:`guide-13`）。
+検索の利用者が増えて |Fess| 本体の CPU が足りなくなった場合や、|Fess| 自体を冗長にしたい場合は、同じ OpenSearch に複数の |Fess| をつなぎます。
+なお、docker-fess の ``compose/multi-instance/`` は |Fess| ごとに別のインデックスを使う、独立した検索サービスを並べる構成で、ここで説明する構成とは異なります（組織ごとに分ける場合は :doc:`guide-13`）。
 
-クロール設定、ユーザー、ジョブ、ジョブログは OpenSearch に保存されるため、どの Fess から見ても同じです。
-一方、次のものは Fess のサーバーごとにあるため、すべての台でそろえる必要があります。
+クロール設定、ユーザー、ジョブ、ジョブログは OpenSearch に保存されるため、どの |Fess| から見ても同じです。
+一方、次のものは |Fess| のサーバーごとにあるため、すべての台でそろえる必要があります。
 
 - ［システム］>［全般］の設定（各サーバーの ``system.properties``）。設定画面で変えると、その台の値だけが変わります
 - ``fess_config.properties`` と ``FESS_HEAP_SIZE`` などの環境変数
@@ -364,7 +364,7 @@ Fess を複数台にする
 ----------------------------
 
 既定のジョブは、どれも「対象」が ``all`` です。
-``all`` はどの Fess でも一致するため、そのままでは「Default Crawler」がすべての台で同じ時刻に動きます。
+``all`` はどの |Fess| でも一致するため、そのままでは「Default Crawler」がすべての台で同じ時刻に動きます。
 
 クロールを 1 台に任せるには、次の 2 つを両方行います。
 
@@ -385,7 +385,7 @@ Fess を複数台にする
 ロードバランサーの設定
 ----------------------
 
-Fess のログインセッションは、既定では各 Fess のメモリに保存されます。
+|Fess| のログインセッションは、既定では各 |Fess| のメモリに保存されます。
 ログインして使う検索画面や管理画面をロードバランサーで振り分ける場合は、同じ利用者を同じ台に送り続けるスティッキーセッションを有効にするか、すべての台に環境変数 ``FESS_SESSION_STORE=opensearch`` を設定して、セッションを OpenSearch（``fess_config.session`` インデックス）で共有します。
 共有は Experimental の機能です。障害時の動作などの制限は `ノード間でのHTTPセッション共有 <https://fess.codelibs.org/ja/stable/config/session-store.html>`__ を、SSO を使う場合の注意は :doc:`guide-15` を参照してください。
 
@@ -395,7 +395,7 @@ OpenSearch のクラスターが ``RED`` の場合と、OpenSearch に接続で�
 メンテナンス操作の排他
 ----------------------
 
-［システム情報］>［メンテナンス］の「再インデクシング」「ドキュメントインデックスのリロード」「クロール用インデックスの削除」「設定インデックスの再構築」は、複数台の Fess で同時に実行されないように排他されます。
+［システム情報］>［メンテナンス］の「再インデクシング」「ドキュメントインデックスのリロード」「クロール用インデックスの削除」「設定インデックスの再構築」は、複数台の |Fess| で同時に実行されないように排他されます。
 ほかの台で実行中の場合は、「<ホスト名>で操作が既に実行中です。」と表示されます。
 この排他はメンテナンス操作だけが対象で、ジョブや［全般］の設定を台の間で調整するものではありません。
 
@@ -410,7 +410,7 @@ OpenSearch のクラスターが ``RED`` の場合と、OpenSearch に接続で�
 - インデックスの ``store.size`` から、 `メモリ設定 <https://fess.codelibs.org/ja/stable/config/setup-memory.html>`__ の目安の表で OpenSearch のヒープを決める
 - 検索ログの p95 が悪化し、 ``_cat/nodes`` のヒープ使用率や CPU が高止まりしていれば、OpenSearch のヒープかノードを増やす
 - ジョブログのクロール時間が延び、 ``Cpu Load`` のログが出ていれば、OpenSearch を別のサーバーに分ける
-- OpenSearch に余裕があるのに Fess 本体の CPU が高ければ、Fess を複数台にする
+- OpenSearch に余裕があるのに |Fess| 本体の CPU が高ければ、|Fess| を複数台にする
 
 次に読む記事
 ============
@@ -418,7 +418,7 @@ OpenSearch のクラスターが ``RED`` の場合と、OpenSearch に接続で�
 - 監視、ログ、バックアップを整えて本番運用したい: :doc:`guide-10`
 - OpenSearch の公開範囲やログインを含めて、アクセスを保護したい: :doc:`guide-15`
 - 複数台の設定をそろえる作業をコードで管理したい: :doc:`guide-16`
-- 1 つの Fess を組織ごとに使い分けたい: :doc:`guide-13`
+- 1 つの |Fess| を組織ごとに使い分けたい: :doc:`guide-13`
 - 展開の段階ごとに確認することを整理したい: :doc:`guide-23`
 
 参考資料

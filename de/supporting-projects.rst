@@ -2,10 +2,10 @@
 Verwandte Projekte
 ====================
 
-Von Fess verwendete Projekte
-==============================
+Von |Fess| verwendete Projekte
+================================
 
-Fess basiert auf vielen Open-Source-Projekten.
+|Fess| basiert auf vielen Open-Source-Projekten.
 Die wichtigsten sind unten nach Verwendungszweck aufgeführt. Wir danken allen Communities dahinter.
 
 Suchmaschine
@@ -208,7 +208,7 @@ Tests
 CodeLibs-Projekte
 -------------------
 
-Diese Projekte werden von CodeLibs zusammen mit Fess entwickelt und gepflegt.
+Diese Projekte werden von CodeLibs zusammen mit |Fess| entwickelt und gepflegt.
 
 .. list-table::
    :header-rows: 1
@@ -251,8 +251,8 @@ Diese Projekte werden von CodeLibs zusammen mit Fess entwickelt und gepflegt.
      - Verwaltungsoberfläche für OpenSearch (Fork von elasticsearch-kopf)
      - https://github.com/codelibs/fess-kopf
    * - fessctl
-     - CLI-Werkzeug zur Verwaltung von Fess über die Admin-API
+     - CLI-Werkzeug zur Verwaltung von |Fess| über die Admin-API
      - https://github.com/codelibs/fessctl
    * - docker-fess
-     - Docker-Images und Compose-Dateien für Fess
+     - Docker-Images und Compose-Dateien für |Fess|
      - https://github.com/codelibs/docker-fess

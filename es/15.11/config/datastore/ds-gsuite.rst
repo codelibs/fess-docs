@@ -887,8 +887,8 @@ Gran Cantidad de Archivos
 Permisos y Control de Acceso
 ============================
 
-Cómo se Convierten los Permisos de Drive en Roles de Fess
----------------------------------------------------------
+Cómo se Convierten los Permisos de Drive en Roles de |Fess|
+-----------------------------------------------------------
 
 La ACL de un documento se resuelve en tres pasos, de modo que el número de llamadas
 adicionales a la API sea proporcional al número de unidades compartidas y no al número de

@@ -256,8 +256,8 @@ Troubleshooting
 Common Problems and Solutions
 ------------------------------
 
-Cannot Return to Fess After Authentication
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Cannot Return to |Fess| After Authentication
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Verify that the redirect URI is correctly configured on the OP side
 - Ensure that the ``oic.redirect.url`` or ``oic.base.url`` value matches the OP configuration

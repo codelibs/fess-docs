@@ -8,7 +8,7 @@ Einführung
 Interne Dokumente liegen oft verteilt an mehreren Orten: im Intranet-Portal, in den Freigabeordnern der Abteilungen, in einem Verzeichnis, in dem alte Unterlagen archiviert werden, und so weiter.
 Wer etwas sucht, muss sich zuerst erinnern, wo es liegt, und dann an jedem Ort einzeln suchen.
 
-In diesem Artikel crawlen wir mit Fess 15.10 die folgenden drei Orte, sodass sie sich über ein einziges Suchfeld durchsuchen lassen.
+In diesem Artikel crawlen wir mit |Fess| 15.10 die folgenden drei Orte, sodass sie sich über ein einziges Suchfeld durchsuchen lassen.
 Auf der Suchseite sorgen wir dafür, dass sich die Ergebnisse mit Labels eingrenzen lassen, etwa auf „nur das Portal“ oder „nur den Freigabeordner“.
 
 - Das Intranet-Portal (eine Website)
@@ -84,7 +84,7 @@ Erstellen Sie die Container nach der Änderung neu.
 Da ``fess01`` neu erstellt wird, gehen alle Einstellungen verloren, die Sie bis dahin unter [System] > [Allgemein] geändert haben (siehe „Stoppen und Neustarten“ in :doc:`guide-02`).
 Nehmen Sie Änderungen unter [Allgemein] erst nach diesem Schritt vor.
 
-Fess läuft im Container als Benutzer ``fess`` (UID 1001).
+|Fess| läuft im Container als Benutzer ``fess`` (UID 1001).
 Prüfen Sie, ob dieser Benutzer die Dateiliste sehen kann.
 
 ::
@@ -324,7 +324,7 @@ Erscheint die Liste „Etiketten“ nicht in „Suchoptionen“, prüfen Sie, ob
 Links in Suchergebnissen und Pfadzuordnung
 ==========================================
 
-Wenn Sie auf ein Suchergebnis aus dem Freigabeordner oder dem Archiv klicken, liest Fess die Datei und liefert sie an den Browser aus.
+Wenn Sie auf ein Suchergebnis aus dem Freigabeordner oder dem Archiv klicken, liest |Fess| die Datei und liefert sie an den Browser aus.
 Dafür sorgt „Suchdatei-Proxy“ unter [Allgemein], das standardmäßig aktiviert ist.
 So lassen sich die Dateien öffnen, obwohl der Browser URLs mit ``smb://`` oder ``file:`` nicht direkt öffnen kann.
 

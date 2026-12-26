@@ -1,11 +1,11 @@
-===================================
-오픈소스 전문 검색 서버 Fess
-===================================
+=====================================
+오픈소스 전문 검색 서버 |Fess|
+=====================================
 
 개요
 ====
 
-Fess (페스)는 "\ **5분 만에 간단히 구축 가능한 전문 검색 서버**\ "입니다.
+|Fess| (페스)는 "\ **5분 만에 간단히 구축 가능한 전문 검색 서버**\ "입니다.
 
 웹사이트나 파일 서버, 데이터베이스 등 사내에 흩어져 있는 문서를 횡단적으로 전문 검색할 수 있는 오픈소스 엔터프라이즈 서치(사내 검색) 소프트웨어입니다.
 
@@ -52,7 +52,7 @@ OpenSearch를 검색 엔진으로 사용하며, 키워드 검색·패싯·역할
    문서 검색
 
 Java 또는 Docker 실행 환경이 있으면 어떤 OS에서도 실행 가능합니다.
-Fess는 Apache 라이센스로 제공되며, 무료(프리 소프트웨어)로 이용하실 수 있습니다.
+|Fess|\ 는 Apache 라이센스로 제공되며, 무료(프리 소프트웨어)로 이용하실 수 있습니다.
 
 
 다운로드
@@ -143,9 +143,9 @@ Fess는 Apache 라이센스로 제공되며, 무료(프리 소프트웨어)로 �
 상용 지원
 ============
 
-Fess는 Apache 라이센스로 제공되는 오픈소스 제품으로, 개인 및 상용 용도로 무료로 자유롭게 이용하실 수 있습니다.
+|Fess|\ 는 Apache 라이센스로 제공되는 오픈소스 제품으로, 개인 및 상용 용도로 무료로 자유롭게 이용하실 수 있습니다.
 
-Fess의 커스터마이즈 및 도입·구축 등의 지원 서비스가 필요한 경우 \ `상용 지원(유상) <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ko-index-support>`__\ 을 참조하세요.
+|Fess|\ 의 커스터마이즈 및 도입·구축 등의 지원 서비스가 필요한 경우 \ `상용 지원(유상) <https://www.n2sm.net/en/support/fess_support.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ko-index-support>`__\ 을 참조하세요.
 또한, 검색 품질 및 크롤 속도 개선 등의 성능 튜닝도 상용 지원으로 대응하고 있습니다.
 
 - `N2 Search <https://www.n2sm.net/en/products/n2search.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ko-index-n2search>`__ (최적화된 Fess의 상용 패키지)
@@ -159,7 +159,7 @@ Fess Site Search
 ================
 
 CodeLibs 프로젝트에서는 `Fess Site Search(FSS) <https://fss-generator.codelibs.org/ja/>`__ 를 제공하고 있습니다.
-기존 사이트에 JavaScript를 배치하는 것만으로 Fess의 검색 페이지를 통합할 수 있습니다.
+기존 사이트에 JavaScript를 배치하는 것만으로 |Fess|\ 의 검색 페이지를 통합할 수 있습니다.
 FSS를 이용하면 Google Site Search나 Yahoo! 검색 커스텀 서치로부터의 이전도 간단하게 할 수 있습니다.
 저렴한 Fess 서버가 필요한 경우 `N2 Search ASP <https://www.n2sm.net/en/service/fess_asp.html?utm_source=fess-docs&utm_medium=referral&utm_campaign=commercial-support&utm_content=ko-index-fss>`__ 를 참조하세요.
 

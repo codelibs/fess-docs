@@ -1,18 +1,18 @@
 .. meta::
    :robots: noindex, follow
 
-=====================================================
-Fess で作る OpenSearch ベースの検索サーバー 〜 FSS 編
-=====================================================
+=======================================================
+|Fess| で作る OpenSearch ベースの検索サーバー 〜 FSS 編
+=======================================================
 
 .. warning::
 
-   **この記事は古くなっています。**\ Fess の以前のリリース向けに書かれたものです。FSS は ``/api/v1`` を呼び出しますが、Fess 15.7 以降、``/api/v1`` は ``fess-webapp-v1-api`` プラグインでのみ提供されます。最新の手順は :doc:`guide-03` を参照してください。
+   **この記事は古くなっています。**\ |Fess| の以前のリリース向けに書かれたものです。FSS は ``/api/v1`` を呼び出しますが、|Fess| 15.7 以降、``/api/v1`` は ``fess-webapp-v1-api`` プラグインでのみ提供されます。最新の手順は :doc:`guide-03` を参照してください。
 
 はじめに
 ========
 
-構築したFessサーバを利用して、Webサイトに検索サービスを組み込む方法を紹介します。
+構築した\ |Fess|\ サーバを利用して、Webサイトに検索サービスを組み込む方法を紹介します。
 Fess Site Search(FSS) が提供するタグとJavaScriptファイルを利用することで、既存のwebサイトに検索ボックスや検索結果を表示することができます。
 
 
@@ -27,14 +27,14 @@ Fess Site Search(FSS) が提供するタグとJavaScriptファイルを利用す
 Fess Site Search(FSS)とは
 ===========================
 
-FSSは検索サーバFessを既存のWebサイトに導入する機能です。CodeLibsプロジェクトで FSS サイト で提供しています。Google Site Search(GSS)などのサイト内検索と同様、検索サービスを利用したいページ上でjavascriptタグを埋め込むだけで利用することができるので、GSSからの移行も簡単に行うことができます。
+FSSは検索サーバ\ |Fess|\ を既存のWebサイトに導入する機能です。CodeLibsプロジェクトで FSS サイト で提供しています。Google Site Search(GSS)などのサイト内検索と同様、検索サービスを利用したいページ上でjavascriptタグを埋め込むだけで利用することができるので、GSSからの移行も簡単に行うことができます。
 
 FSS JS とは
 =============
 
-FSS JSはFessの検索結果を表示するJavaScriptファイルです。このJavaScriptファイルをWebサイトに配置することで検索結果を表示できるようになります。
+FSS JSは\ |Fess|\ の検索結果を表示するJavaScriptファイルです。このJavaScriptファイルをWebサイトに配置することで検索結果を表示できるようになります。
 FSS JSは、「https://fss-generator.codelibs.org/」のFSS JS Generatorで生成して入手することができます。
-FSS JSはFess 11.3以上のバージョンに対応していますので、Fess構築時はFess11.3以上のバージョンをインストールして下さい。Fess の構築方法については\ :doc:`導入編 <article-1>`\ を参照してください。
+FSS JSは\ |Fess| 11.3以上のバージョンに対応していますので、|Fess|\ 構築時はFess11.3以上のバージョンをインストールして下さい。|Fess| の構築方法については\ :doc:`導入編 <article-1>`\ を参照してください。
 
 
 FSS JS Generatorでは検索フォームの配色や文字のフォントを指定できます。
@@ -51,7 +51,7 @@ FSS JS Generatorでは検索フォームの配色や文字のフォントを指�
 
 今回は静的なHTMLで作られた「`www.n2sm.net`」にサイト内検索を導入する例を考えます。
 
-検索結果はそのサイト内のsearch.htmlに表示するようにして、Fessサーバは「nss833024.n2search.net」に別途構築します。
+検索結果はそのサイト内のsearch.htmlに表示するようにして、|Fess|\ サーバは「nss833024.n2search.net」に別途構築します。
 
 ダウンロードしたFSS JSのJavaScriptファイルは/js/fess-ss.min.jsとしてサイト上に配置します。
 
@@ -68,7 +68,7 @@ FSS JS Generatorでは検索フォームの配色や文字のフォントを指�
      - https://www.n2sm.net/search.html
    * - FSS JS
      - https://www.n2sm.net/js/fess-ss.min.js
-   * - Fessサーバ
+   * - |Fess|\ サーバ
      - https://nss833024.n2search.net/
 
 javascriptタグの埋め込みはsearch.html内の検索結果を表示したい箇所に以下のタグを配置します。
@@ -109,7 +109,7 @@ search.htmlにアクセスすると検索フォームが表示されます。
 まとめ
 ======
 
-JavaScript のタグを配置するだけで、 Fess の検索結果をサイトに埋め込む方法を紹介しました。
+JavaScript のタグを配置するだけで、 |Fess| の検索結果をサイトに埋め込む方法を紹介しました。
 FSS によって、 GSS からの移行も既存の JavaScript のタグを置き換えるだけで実現できます。
 FSS JS には他の表示方法や検索ログを Google Analytics と連携する方法などもあります。 その他の設定方法については、 `FSSの[マニュアル] <https://fss-generator.codelibs.org/ja/docs/manual>`__ を参照してください。
 

@@ -1,19 +1,19 @@
-===============================================
-Lancer Fess avec Docker et faire des recherches
-===============================================
+=================================================
+Lancer |Fess| avec Docker et faire des recherches
+=================================================
 
 Introduction
 ============
 
-Lorsque l'on commence à évaluer Fess, la première chose que l'on veut savoir est : « quelles recherches puis-je faire si je le fais tourner moi-même ? »
-Dans cet article, nous démarrons Fess 15.10 avec Docker, explorons une vingtaine de pages Web, puis essayons la syntaxe de recherche, étape par étape.
+Lorsque l'on commence à évaluer |Fess|, la première chose que l'on veut savoir est : « quelles recherches puis-je faire si je le fais tourner moi-même ? »
+Dans cet article, nous démarrons |Fess| 15.10 avec Docker, explorons une vingtaine de pages Web, puis essayons la syntaxe de recherche, étape par étape.
 
-Comme sujet, nous utilisons le « Guide de recherche » en français du site officiel de Fess (un ensemble de pages qui expliquent la recherche AND, la recherche avec caractères génériques, etc.).
+Comme sujet, nous utilisons le « Guide de recherche » en français du site officiel de |Fess| (un ensemble de pages qui expliquent la recherche AND, la recherche avec caractères génériques, etc.).
 Comme la cible se limite à un seul endroit, l'exploration se termine en quelques minutes et vous pouvez lire le contenu des résultats pour les vérifier.
 
 En suivant les étapes de cet article telles quelles, vous saurez :
 
-- Démarrer Fess et OpenSearch avec Docker Compose, puis les arrêter et les redémarrer
+- Démarrer |Fess| et OpenSearch avec Docker Compose, puis les arrêter et les redémarrer
 - Effectuer la première connexion de l'administrateur et le changement de mot de passe demandé
 - Créer une configuration d'exploration Web, lancer l'exploration et vérifier qu'elle est terminée
 - Essayer les recherches AND, OR, par exclusion, par phrase et par champ
@@ -34,7 +34,7 @@ Les fichiers Compose du dépôt docker-fess démarrent les deux conteneurs suiva
      - Rôle
      - Emplacement des données
    * - ``fess01``
-     - Fess lui-même (image ``ghcr.io/codelibs/fess:15.10.0``). Fournit la page de recherche et la console d'administration sur le port 8080
+     - |Fess| lui-même (image ``ghcr.io/codelibs/fess:15.10.0``). Fournit la page de recherche et la console d'administration sur le port 8080
      - Aucun volume (dans le conteneur)
    * - ``search01``
      - OpenSearch (image ``ghcr.io/codelibs/fess-opensearch``). Le port 9200 est également publié
@@ -69,8 +69,8 @@ Si vous continuez à utiliser l'environnement, ajoutez-la aussi à ``/etc/sysctl
 
     $ echo 'vm.max_map_count=262144' | sudo tee -a /etc/sysctl.conf
 
-Démarrer Fess
-=============
+Démarrer |Fess|
+===============
 
 Récupérer les fichiers Compose pour 15.10.0
 -------------------------------------------
@@ -89,8 +89,8 @@ Pour figer la version à 15.10.0, récupérez les fichiers du tag ``v15.10.0``.
 C'est pourquoi toutes les commandes ``docker compose`` qui suivent indiquent à chaque fois les deux fichiers avec ``-f``.
 Si vous n'en indiquez qu'un seul, ni le démarrage ni l'arrêt ne fonctionnent correctement.
 
-Démarrer et attendre que Fess soit prêt
----------------------------------------
+Démarrer et attendre que |Fess| soit prêt
+-----------------------------------------
 
 ::
 
@@ -104,7 +104,7 @@ Vérifiez l'état avec la commande suivante.
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml ps
 
 ``fess01`` démarre une fois que ``search01`` est healthy.
-Fess est prêt lorsque le STATUS de ``fess01`` indique ``(healthy)``.
+|Fess| est prêt lorsque le STATUS de ``fess01`` indique ``(healthy)``.
 Le contrôle de santé de ``fess01`` appelle ``/api/v2/health``, et les 120 premières secondes après le démarrage sont traitées comme un délai de grâce.
 
 Si le conteneur tarde à devenir healthy, consultez les journaux.
@@ -116,7 +116,7 @@ Si le conteneur tarde à devenir healthy, consultez les journaux.
 Si le port 8080 est utilisé par une autre application, modifiez ``ports`` dans ``compose.yaml``, par exemple en ``"9080:8080"``.
 Pour les autres problèmes de démarrage, consultez le `dépannage de l'installation <https://fess.codelibs.org/fr/stable/install/troubleshooting.html>`__.
 
-Ouvrez ``http://localhost:8080/`` dans votre navigateur : la page de recherche de Fess s'affiche.
+Ouvrez ``http://localhost:8080/`` dans votre navigateur : la page de recherche de |Fess| s'affiche.
 Comme rien n'a encore été exploré, une recherche ne renvoie aucun résultat à ce stade.
 
 Se connecter à la console d'administration
@@ -139,7 +139,7 @@ Créer une configuration d'exploration
 Choisir la cible
 ----------------
 
-Cette fois, nous explorons le « Guide de recherche » en français du site officiel de Fess.
+Cette fois, nous explorons le « Guide de recherche » en français du site officiel de |Fess|.
 Il s'agit d'une vingtaine de pages sous ``https://fess.codelibs.org/fr/stable/user/`` ; ``stable`` désigne la documentation de la version stable actuelle (15.10).
 
 Enregistrer une configuration d'exploration Web
@@ -182,7 +182,7 @@ La manière d'afficher des résultats différents selon le service est traitée 
 
    Si vous ciblez des URL comportant un numéro de version, comme ``/fr/15.10/``, aucune page n'est enregistrée.
    Ces pages contiennent un ``<link rel="canonical">`` qui pointe vers ``/fr/stable/``.
-   Le robot d'exploration de Fess n'enregistre pas une telle page et suit à la place l'URL canonique.
+   Le robot d'exploration de |Fess| n'enregistre pas une telle page et suit à la place l'URL canonique.
    Cette URL ne correspond pas à l'expression régulière de « URL incluses », si bien que rien n'est enregistré.
    Si vous ciblez le site de votre entreprise, vérifiez aussi que les URL canoniques sont couvertes par l'expression régulière.
 
@@ -227,7 +227,7 @@ Essayer quelques recherches
 ===========================
 
 Ouvrez ``http://localhost:8080/`` et lancez une recherche.
-La page de recherche utilise ``bootstrap``, le thème fourni avec Fess.
+La page de recherche utilise ``bootstrap``, le thème fourni avec |Fess|.
 
 Commencez par saisir ``génériques`` et lancez la recherche.
 Des pages comme « Recherche avec caractères génériques » et « Caractères spéciaux » apparaissent dans les résultats.
@@ -256,7 +256,7 @@ Vous pouvez vérifier le résultat de chacun d'eux sur les pages que vous venez 
 Si vous écrivez ``or`` ou ``and`` en minuscules, ils ne sont pas traités comme des opérateurs, mais comme des termes de recherche ordinaires.
 
 La syntaxe utilisée ici, ainsi que le reste de la syntaxe, comme la recherche avec caractères génériques, la recherche floue ou la recherche par plage, est expliquée dans le `Guide de recherche <https://fess.codelibs.org/fr/stable/user/index.html>`__ que vous venez d'explorer.
-Vous pouvez aussi rechercher dans votre propre Fess une syntaxe qui vous intéresse, puis ouvrir et lire la page correspondante.
+Vous pouvez aussi rechercher dans votre propre |Fess| une syntaxe qui vous intéresse, puis ouvrir et lire la page correspondante.
 
 Arrêt et redémarrage
 ====================
@@ -309,7 +309,7 @@ Pour aller plus loin
 
 Passez à l'article qui correspond à votre objectif.
 
-- Comprendre l'architecture de Fess et l'ordre de lecture des articles : :doc:`guide-01`
+- Comprendre l'architecture de |Fess| et l'ordre de lecture des articles : :doc:`guide-01`
 - Placer une zone de recherche sur un site intranet ou un portail existant : :doc:`guide-03`
 - Rechercher à la fois dans les sites Web internes et les serveurs de fichiers : :doc:`guide-04`
 - Modifier les résultats de recherche visibles selon le service ou le poste : :doc:`guide-05`

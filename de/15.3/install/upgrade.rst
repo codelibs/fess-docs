@@ -18,8 +18,8 @@ Unterstützte Versionen
 
 Dieses Upgrade-Verfahren unterstützt Upgrades zwischen folgenden Versionen:
 
-- Fess 14.x → Fess 15.3
-- Fess 15.x → Fess 15.3
+- |Fess| 14.x → |Fess| 15.3
+- |Fess| 15.x → |Fess| 15.3
 
 .. note::
 
@@ -136,7 +136,7 @@ Erstellen Sie ein Backup der Docker-Volumes::
 Schritt 2: Stopp der aktuellen Version
 =======================================
 
-Stoppen Sie Fess und OpenSearch.
+Stoppen Sie |Fess| und OpenSearch.
 
 TAR.GZ/ZIP-Version::
 
@@ -331,7 +331,7 @@ Häufig gestellte Fragen
 F: Ist ein Upgrade ohne Ausfallzeit möglich?
 ---------------------------------------------
 
-A: Ein Upgrade von Fess erfordert einen Dienststopp. Um die Ausfallzeit zu minimieren, sollten Sie Folgendes in Betracht ziehen:
+A: Ein Upgrade von |Fess| erfordert einen Dienststopp. Um die Ausfallzeit zu minimieren, sollten Sie Folgendes in Betracht ziehen:
 
 - Überprüfung der Vorgehensweise in der Testumgebung im Voraus
 - Backup im Voraus erstellen
@@ -340,7 +340,7 @@ A: Ein Upgrade von Fess erfordert einen Dienststopp. Um die Ausfallzeit zu minim
 F: Muss auch OpenSearch aktualisiert werden?
 ---------------------------------------------
 
-A: Je nach Fess-Version ist eine bestimmte Version von OpenSearch erforderlich.
+A: Je nach |Fess|-Version ist eine bestimmte Version von OpenSearch erforderlich.
 Überprüfen Sie in den Release Notes die empfohlene OpenSearch-Version.
 
 F: Muss der Index neu erstellt werden?

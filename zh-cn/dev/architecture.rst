@@ -257,8 +257,8 @@ crawler 包 (fess main)
 
 **主要类:**
 
-- ``FessStandardTransformer.java``: Fess 标准转换器
-- ``FessXpathTransformer.java``: Fess XPath 转换器
+- ``FessStandardTransformer.java``: |Fess| 标准转换器
+- ``FessXpathTransformer.java``: |Fess| XPath 转换器
 
 opensearch 包
 -------------------

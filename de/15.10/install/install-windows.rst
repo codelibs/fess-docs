@@ -74,7 +74,7 @@ Schritt 1: Installation von OpenSearch
        > bin\fess-setup install opensearch
 
    ``bin\fess.in.bat`` findet ein so installiertes OpenSearch und übergibt ``dictionary/``, das
-   dessen Verzeichnis ``config\dictionary`` bezeichnet, an |Fess|, sodass „Konfiguration von Fess"
+   dessen Verzeichnis ``config\dictionary`` bezeichnet, an |Fess|, sodass „Konfiguration von |Fess|"
    in Schritt 2 keine Änderung erfordert, solange OpenSearch auf demselben Host läuft. Der Befehl
    gibt die hinzugefügten Einstellungen aus und ob ``bin\fess.in.bat`` die Installation findet.
    Lesen Sie die Warnung unter „Konfiguration von OpenSearch", bevor OpenSearch auf einer anderen
@@ -168,11 +168,11 @@ Konfiguration von OpenSearch
    Der Heap-Speicher von OpenSearch wird in ``config\jvm.options`` über ``-Xms`` und ``-Xmx`` konfiguriert.
    Es wird empfohlen, beide Werte gleich zu setzen und dabei weniger als die Hälfte des verfügbaren physischen Speichers sowie weniger als 32 GB zu verwenden.
 
-Schritt 2: Installation von Fess
-=================================
+Schritt 2: Installation von |Fess|
+===================================
 
-Download von Fess
------------------
+Download von |Fess|
+-------------------
 
 1. Laden Sie das ZIP-Paket von |Fess| (``fess-x.y.z.zip``) von der `Download-Site <https://fess.codelibs.org/de/downloads.html>`__ herunter. Unter Linux, macOS und Windows wird dasselbe Paket verwendet.
 
@@ -186,8 +186,8 @@ Download von Fess
 
       Es wird empfohlen, ein Verzeichnis ohne japanische Zeichen oder Leerzeichen im Pfad zu wählen.
 
-Konfiguration von Fess
------------------------
+Konfiguration von |Fess|
+-------------------------
 
 Bei einem OpenSearch, das ``bin\fess-setup install opensearch`` nach ``opensearch\`` im
 |Fess|-Verzeichnis installiert hat und das auf demselben Host läuft, ist hier nichts zu
@@ -222,7 +222,7 @@ Zustand nach der Änderung::
 
 .. tip::
 
-   Legen Sie die Heap-Größe von |Fess| mit der Umgebungsvariablen ``FESS_HEAP_SIZE`` fest (oder einzeln mit ``FESS_MIN_MEM`` / ``FESS_MAX_MEM``; Standard ``256m`` / ``1g``). Für einen Windows-Dienst setzen Sie sie, bevor Sie ``bin\service.bat install`` ausführen. Das Ändern der Standardwerte in ``fess.in.bat`` wirkt nur, wenn Sie Fess mit ``bin\fess.bat`` starten.
+   Legen Sie die Heap-Größe von |Fess| mit der Umgebungsvariablen ``FESS_HEAP_SIZE`` fest (oder einzeln mit ``FESS_MIN_MEM`` / ``FESS_MAX_MEM``; Standard ``256m`` / ``1g``). Für einen Windows-Dienst setzen Sie sie, bevor Sie ``bin\service.bat install`` ausführen. Das Ändern der Standardwerte in ``fess.in.bat`` wirkt nur, wenn Sie |Fess| mit ``bin\fess.bat`` starten.
 
 Überprüfung der Installation
 -----------------------------
@@ -279,7 +279,7 @@ Registrierung des |Fess|-Dienstes
 
 .. note::
 
-   - ``service.bat`` lädt ``bin\fess.in.bat`` beim Registrieren des Dienstes, sodass die im Abschnitt „Konfiguration von Fess" vorgenommenen Verbindungseinstellungen für den externen OpenSearch-Cluster auch für den Dienst übernommen werden. Wenn Sie diese nach der Registrierung ändern, führen Sie ``remove`` und ``install`` für den Dienst erneut aus.
+   - ``service.bat`` lädt ``bin\fess.in.bat`` beim Registrieren des Dienstes, sodass die im Abschnitt „Konfiguration von |Fess|" vorgenommenen Verbindungseinstellungen für den externen OpenSearch-Cluster auch für den Dienst übernommen werden. Wenn Sie diese nach der Registrierung ändern, führen Sie ``remove`` und ``install`` für den Dienst erneut aus.
    - Bei einigen Optionen wie ``-Dfess.port`` haben die Werte in ``FESS_PARAMS`` von ``service.bat`` Vorrang (siehe :doc:`run`).
    - Umgebungsvariablen wie ``PLAYWRIGHT_NODEJS_PATH`` werden nicht an den Dienst weitergegeben; setzen Sie diese daher als Systemumgebungsvariablen.
    - Der Standardstarttyp ist „Manuell". Um den Dienst beim Systemstart automatisch zu starten, setzen Sie die Umgebungsvariable ``FESS_START_TYPE`` vor der Registrierung auf ``auto``, oder ändern Sie den Starttyp nach der Registrierung im Dienstverwaltungs-Tool (``services.msc``) auf „Automatisch".
@@ -297,7 +297,7 @@ Firewall-Konfiguration
    - Regeltyp: Port
    - Protokoll und Ports: TCP, 8080
    - Aktion: Verbindung zulassen
-   - Name: Fess Web Interface
+   - Name: |Fess| Web Interface
 
 Oder führen Sie in PowerShell aus::
 

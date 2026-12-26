@@ -1,17 +1,17 @@
-====================================
-Fess Architecture and Key Features
-====================================
+======================================
+|Fess| Architecture and Key Features
+======================================
 
 Overview
 ========
 
-This page describes Fess's key features and architecture from a component perspective.
-Fess employs a modularized design to facilitate the construction of search systems.
+This page describes |Fess|'s key features and architecture from a component perspective.
+|Fess| employs a modularized design to facilitate the construction of search systems.
 
 Overall Architecture
 ====================
 
-Fess consists of the following main components:
+|Fess| consists of the following main components:
 
 Main Components
 ===============
@@ -176,7 +176,7 @@ RankingService
 4. Administration Subsystem
 ----------------------------
 
-The administration subsystem manages Fess configuration and operation.
+The administration subsystem manages |Fess| configuration and operation.
 
 AdminConsole
 ~~~~~~~~~~~~
@@ -270,7 +270,7 @@ AdminAPI
 7. Data Storage
 ---------------
 
-Data storage handles data persistence for Fess.
+Data storage handles data persistence for |Fess|.
 
 ConfigStore
 ~~~~~~~~~~~
@@ -297,7 +297,7 @@ SearchEngine
 Plugin Architecture
 ===================
 
-Fess can be extended through plugins.
+|Fess| can be extended through plugins.
 
 DataStore Plugins
 -----------------
@@ -373,7 +373,7 @@ DynamicProperties
 Summary
 =======
 
-Fess realizes a powerful full-text search system through the collaboration of these components.
+|Fess| realizes a powerful full-text search system through the collaboration of these components.
 Each component is designed with loose coupling and can be customized or extended as needed.
 
 For more detailed developer information, see:

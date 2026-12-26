@@ -18,8 +18,8 @@
 
 本升级步骤支持以下版本之间的升级：
 
-- Fess 14.x → Fess 15.7
-- Fess 15.x → Fess 15.7
+- |Fess| 14.x → |Fess| 15.7
+- |Fess| 15.x → |Fess| 15.7
 
 .. note::
 
@@ -162,7 +162,7 @@ OpenSearch 的数据保存在 Docker 卷中。\ ``compose-opensearch3.yaml`` 中
 步骤 2: 停止当前版本
 ================================
 
-停止 Fess 和 OpenSearch。
+停止 |Fess| 和 OpenSearch。
 
 TAR.GZ/ZIP 版::
 
@@ -254,7 +254,7 @@ Docker 版
    .. note::
 
       这些插件的版本必须与所使用的 OpenSearch 版本一致。
-      Fess 15.7 对应 OpenSearch 3.7.0。如果版本不一致，
+      |Fess| 15.7 对应 OpenSearch 3.7.0。如果版本不一致，
       插件安装将会失败。
 
 3. 启动 OpenSearch::
@@ -356,7 +356,7 @@ RPM/DEB 版的情况::
 
 .. note::
 
-   从管理页面下载的配置数据（``*.bulk`` 文件），可在 Fess 启动后，
+   从管理页面下载的配置数据（``*.bulk`` 文件），可在 |Fess| 启动后，
    通过「系统信息」→「备份」页面的上传功能重新导入并恢复。
 
 步骤 4: 启动和确认服务
@@ -375,7 +375,7 @@ RPM/DEB 版的情况::
 Q: 可以无停机时间升级吗？
 --------------------------------------------
 
-A: Fess 的升级需要停止服务。要最小化停机时间，请考虑以下方法：
+A: |Fess| 的升级需要停止服务。要最小化停机时间，请考虑以下方法：
 
 - 提前在测试环境确认步骤
 - 提前获取备份
@@ -384,9 +384,9 @@ A: Fess 的升级需要停止服务。要最小化停机时间，请考虑以下
 Q: 需要升级 OpenSearch 吗？
 -------------------------------------------------
 
-A: 每个 Fess 版本对应特定的 OpenSearch 版本。
-Fess 15.7 对应 OpenSearch 3.7.0。
-由于 ``opensearch-analysis-fess`` 等 Fess 专用 OpenSearch 插件必须与 OpenSearch 版本完全一致，
+A: 每个 |Fess| 版本对应特定的 OpenSearch 版本。
+|Fess| 15.7 对应 OpenSearch 3.7.0。
+由于 ``opensearch-analysis-fess`` 等 |Fess| 专用 OpenSearch 插件必须与 OpenSearch 版本完全一致，
 因此在升级 OpenSearch 时，请同时将插件更新为对应版本（3.7.0）。
 
 Q: 需要重建索引吗？

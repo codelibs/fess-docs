@@ -32,7 +32,7 @@
 
 使用 Docker Compose 启动 |Fess| 后，将运行以下 2 个容器。
 
-- **Fess** (``fess01``)：全文搜索系统本体
+- |Fess| (``fess01``)：全文搜索系统本体
 - **OpenSearch** (``search01``)：搜索引擎
 
 官方 Docker 镜像发布于 `GitHub Container Registry <https://github.com/codelibs/docker-fess/pkgs/container/fess>`__\ 。
@@ -71,11 +71,11 @@ Compose 文件及启动步骤由 `docker-fess <https://github.com/codelibs/docke
 ``compose.yaml`` 的内容
 -----------------------
 
-``compose.yaml`` 包含 Fess 本体（``fess01`` 服务）的配置。
+``compose.yaml`` 包含 |Fess| 本体（``fess01`` 服务）的配置。
 
 主要配置项：
 
-- **端口号**：Fess Web 界面的端口（默认：8080）
+- **端口号**：|Fess| Web 界面的端口（默认：8080）
 - **环境变量**：OpenSearch 的连接地址 (``SEARCH_ENGINE_HTTP_URL``)、词典文件路径 (``FESS_DICTIONARY_PATH``) 等
 - **启动顺序**：已通过 ``depends_on`` 设置为在 OpenSearch (``search01``) 变为正常状态后再启动
 
@@ -115,7 +115,7 @@ Compose 文件及启动步骤由 `docker-fess <https://github.com/codelibs/docke
 基本启动
 --------
 
-使用以下命令启动 Fess 和 OpenSearch：
+使用以下命令启动 |Fess| 和 OpenSearch：
 
 ::
 
@@ -146,7 +146,7 @@ Compose 文件及启动步骤由 `docker-fess <https://github.com/codelibs/docke
 
 .. tip::
 
-   启动可能需要几分钟。首先 OpenSearch (``search01``) 变为正常状态后，Fess (``fess01``) 才会启动。
+   启动可能需要几分钟。首先 OpenSearch (``search01``) 变为正常状态后，|Fess| (``fess01``) 才会启动。
    可以通过 ``docker compose ... ps`` 确认各容器的状态，``fess01`` 启动后即可在浏览器中访问 http://localhost:8080/。
 
 步骤 4: 通过浏览器访问
@@ -233,7 +233,7 @@ Ollama 会直接使用 ``rag.llm.name`` 的默认值 (``ollama``)，因此无需
 
 |Fess| 的数据（索引、抓取的文档、用户信息、设置等）全部保存在 OpenSearch 中。
 这些数据会持久化保存在 OpenSearch 的卷中，因此即使删除容器，数据也会被保留。
-Fess 本体（``fess01``）的容器本身不保存状态，也没有专用的卷。
+|Fess| 本体（``fess01``）的容器本身不保存状态，也没有专用的卷。
 
 确认卷::
 
@@ -241,7 +241,7 @@ Fess 本体（``fess01``）的容器本身不保存状态，也没有专用的�
 
 ``compose-opensearch3.yaml`` 中定义的主要卷：
 
-- ``search01_data``：OpenSearch 的索引数据（包含 Fess 的全部数据）
+- ``search01_data``：OpenSearch 的索引数据（包含 |Fess| 的全部数据）
 - ``search01_dictionary``：词典文件
 
 .. note::
@@ -291,7 +291,7 @@ Fess 本体（``fess01``）的容器本身不保存状态，也没有专用的�
    * - 环境变量
      - 说明
    * - ``FESS_HEAP_SIZE``
-     - Fess 的 JVM 堆大小（Docker 镜像的默认值：512m）
+     - |Fess| 的 JVM 堆大小（Docker 镜像的默认值：512m）
    * - ``FESS_JAVA_OPTS``
      - 指定额外的 JVM 选项（例如通过 ``-Dfess.config.*`` 覆盖配置等）
    * - ``FESS_PLUGINS``
@@ -303,7 +303,7 @@ Fess 本体（``fess01``）的容器本身不保存状态，也没有专用的�
    * - ``FESS_DICTIONARY_PATH``
      - 词典文件的路径（与 OpenSearch 共享的目录）
    * - ``FESS_PORT``
-     - Fess 在容器内监听的端口（默认值：8080）
+     - |Fess| 在容器内监听的端口（默认值：8080）
 
 示例::
 
@@ -326,7 +326,7 @@ Fess 本体（``fess01``）的容器本身不保存状态，也没有专用的�
 方法 1: 挂载配置文件
 ~~~~~~~~~~~~~~~~~~~~
 
-由于 ``/etc/fess`` 中还包含 Fess 运行所需的其他配置文件，如果直接用挂载替换整个目录，会导致启动失败。
+由于 ``/etc/fess`` 中还包含 |Fess| 运行所需的其他配置文件，如果直接用挂载替换整个目录，会导致启动失败。
 请改用会被添加到类路径开头的覆盖目录 ``/opt/fess``\ 。该目录初始状态为空。
 
 1. 在主机端创建用于存放配置文件的目录::
@@ -415,13 +415,13 @@ Fess 本体（``fess01``）的容器本身不保存状态，也没有专用的�
    * - ``compose-dashboards3.yaml``
      - 添加 OpenSearch Dashboards（端口 5601，用于数据可视化）
    * - ``compose-minio.yaml``
-     - 添加 MinIO（对象存储），并将其用作 Fess 存储功能的保存位置
+     - 添加 MinIO（对象存储），并将其用作 |Fess| 存储功能的保存位置
    * - ``vanilla/``
-     - 与不含 Fess 专用插件的原生 OpenSearch 组合使用的构成（词典管理等部分功能不可用）
+     - 与不含 |Fess| 专用插件的原生 OpenSearch 组合使用的构成（词典管理等部分功能不可用）
    * - ``snapshot/``
      - 使用开发版（snapshot）镜像的构成（包括集群构成以及与 Elasticsearch 8 的组合）
    * - ``multi-instance/``
-     - 启动多个共享同一个 OpenSearch 的 Fess 实例的构成
+     - 启动多个共享同一个 OpenSearch 的 |Fess| 实例的构成
 
 Docker 网络配置
 ---------------
@@ -532,7 +532,7 @@ Linux 的情况::
 Q: 下载镜像需要多少磁盘空间？
 -----------------------------
 
-A：Fess 和 OpenSearch 的镜像会在首次启动时下载，合计需要几 GB 左右的磁盘空间。
+A：|Fess| 和 OpenSearch 的镜像会在首次启动时下载，合计需要几 GB 左右的磁盘空间。
 根据网络环境的不同，下载可能需要较长时间。
 
 Q: 可以在 Kubernetes 上运行吗？
@@ -563,5 +563,5 @@ Q: 可以配置多节点吗？
 ---------------------
 
 A：可以。可以参考 ``docker-fess`` 仓库中的 ``snapshot/compose-cluster.yaml``，将 OpenSearch 配置为多个节点，
-也可以参考 ``multi-instance/``，配置多个共享同一个 OpenSearch 的 Fess 实例。
+也可以参考 ``multi-instance/``，配置多个共享同一个 OpenSearch 的 |Fess| 实例。
 不过，在生产环境中建议使用 Kubernetes 等编排工具。

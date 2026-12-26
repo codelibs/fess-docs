@@ -147,10 +147,10 @@ TAR.GZ 버전 설치
       OpenSearch의 힙 크기는 ``config/jvm.options`` 의 ``-Xms`` / ``-Xmx`` 로 설정합니다.
       사용 가능한 물리 메모리의 절반 이하이면서 32GB 미만을 기준으로, ``-Xms`` 와 ``-Xmx`` 에 동일한 값을 지정할 것을 권장합니다.
 
-단계 2: Fess 설치
------------------
+단계 2: |Fess| 설치
+-------------------
 
-1. Fess 다운로드 및 압축 해제
+1. |Fess| 다운로드 및 압축 해제
 
    `다운로드 사이트 <https://fess.codelibs.org/ko/downloads.html>`__ 에서 TAR.GZ 버전을 다운로드합니다.
 
@@ -160,7 +160,7 @@ TAR.GZ 버전 설치
        $ tar -xzf fess-15.7.0.tar.gz
        $ cd fess-15.7.0
 
-2. Fess 설정
+2. |Fess| 설정
 
    ``bin/fess.in.sh`` 를 편집하여 OpenSearch 연결 정보를 설정합니다.
    이 파일에는 외부 OpenSearch 클러스터에 연결하기 위한 설정이 미리 주석 처리된 상태로 준비되어 있습니다.
@@ -252,10 +252,10 @@ RPM 버전은 Red Hat Enterprise Linux, CentOS, Fedora 등 RPM 기반 Linux 배�
       운영 환경에서는 ``plugins.security.disabled: true`` 를 사용하지 마십시오.
       :doc:`security` 를 참조하여 적절한 보안 설정을 수행하십시오.
 
-단계 2: Fess 설치
------------------
+단계 2: |Fess| 설치
+-------------------
 
-1. Fess RPM 설치
+1. |Fess| RPM 설치
 
    `다운로드 사이트 <https://fess.codelibs.org/ko/downloads.html>`__ 에서 RPM 패키지를 다운로드하여 설치합니다.
 
@@ -264,7 +264,7 @@ RPM 버전은 Red Hat Enterprise Linux, CentOS, Fedora 등 RPM 기반 Linux 배�
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.7.0/fess-15.7.0.rpm
        $ sudo rpm -ivh fess-15.7.0.rpm
 
-2. Fess 설정
+2. |Fess| 설정
 
    RPM 버전에서는 환경 변수 설정 파일 ``/etc/sysconfig/fess`` 를 편집합니다.
    이 파일은 패키지 업그레이드 시에도 유지됩니다(``/usr/share/fess/bin/fess.in.sh`` 는 업그레이드 시 덮어써지므로 직접 편집하지 마십시오).
@@ -352,10 +352,10 @@ DEB 버전은 Debian, Ubuntu 등 DEB 기반 Linux 배포판에서 사용합니�
       운영 환경에서는 ``plugins.security.disabled: true`` 를 사용하지 마십시오.
       :doc:`security` 를 참조하여 적절한 보안 설정을 수행하십시오.
 
-단계 2: Fess 설치
------------------
+단계 2: |Fess| 설치
+-------------------
 
-1. Fess DEB 설치
+1. |Fess| DEB 설치
 
    `다운로드 사이트 <https://fess.codelibs.org/ko/downloads.html>`__ 에서 DEB 패키지를 다운로드하여 설치합니다.
 
@@ -364,7 +364,7 @@ DEB 버전은 Debian, Ubuntu 등 DEB 기반 Linux 배포판에서 사용합니�
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.7.0/fess-15.7.0.deb
        $ sudo dpkg -i fess-15.7.0.deb
 
-2. Fess 설정
+2. |Fess| 설정
 
    DEB 버전에서는 환경 변수 설정 파일 ``/etc/default/fess`` 를 편집합니다.
    이 파일은 패키지 업그레이드 시에도 유지됩니다(``/usr/share/fess/bin/fess.in.sh`` 는 업그레이드 시 덮어써지므로 직접 편집하지 마십시오).
@@ -460,11 +460,11 @@ A: |Fess| 는 특정 버전의 OpenSearch에 의존합니다.
 플러그인 호환성을 보장하기 위해 권장 버전(3.7.0)을 사용할 것을 강력히 권장합니다.
 다른 버전을 사용하는 경우 플러그인 버전도 적절히 조정해야 합니다.
 
-Q: 여러 Fess 인스턴스에서 동일한 OpenSearch를 공유할 수 있습니까?
------------------------------------------------------------------
+Q: 여러 |Fess| 인스턴스에서 동일한 OpenSearch를 공유할 수 있습니까?
+-------------------------------------------------------------------
 
-A: 가능하지만 권장하지 않습니다. 각 Fess 인스턴스에는 전용 OpenSearch 클러스터를 준비할 것을 권장합니다.
-여러 Fess 인스턴스에서 OpenSearch를 공유하는 경우 인덱스 이름 충돌에 주의하십시오.
+A: 가능하지만 권장하지 않습니다. 각 |Fess| 인스턴스에는 전용 OpenSearch 클러스터를 준비할 것을 권장합니다.
+여러 |Fess| 인스턴스에서 OpenSearch를 공유하는 경우 인덱스 이름 충돌에 주의하십시오.
 
 Q: OpenSearch를 클러스터 구성으로 만드는 방법은?
 ------------------------------------------------

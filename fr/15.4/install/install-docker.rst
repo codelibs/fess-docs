@@ -32,7 +32,7 @@ Vérifiez les versions de Docker et Docker Compose avec les commandes suivantes.
 
 Les images Docker de |Fess| sont composées des composants suivants :
 
-- **Fess** : Système de recherche plein texte principal
+- |Fess| : Système de recherche plein texte principal
 - **OpenSearch** : Moteur de recherche
 
 Les images Docker officielles sont publiées sur `GitHub Container Registry <https://github.com/codelibs/docker-fess/pkgs/container/fess>`__.
@@ -70,11 +70,11 @@ Si Git est installé, vous pouvez également cloner l'ensemble du dépôt :
 Contenu de ``compose.yaml``
 ----------------------------
 
-``compose.yaml`` contient la configuration de base de Fess.
+``compose.yaml`` contient la configuration de base de |Fess|.
 
 Paramètres principaux :
 
-- **Numéro de port** : Port de l'interface Web de Fess (par défaut : 8080)
+- **Numéro de port** : Port de l'interface Web de |Fess| (par défaut : 8080)
 - **Variables d'environnement** : Configuration de la taille du tas Java, etc.
 - **Volumes** : Configuration de la persistance des données
 
@@ -114,7 +114,7 @@ Exemple : Modification de la configuration mémoire ::
 Démarrage de base
 -----------------
 
-Démarrez Fess et OpenSearch avec la commande suivante :
+Démarrez |Fess| et OpenSearch avec la commande suivante :
 
 ::
 
@@ -180,7 +180,7 @@ Vérification des volumes ::
 Volumes liés à |Fess| :
 
 - ``fess-es-data`` : Données d'index OpenSearch
-- ``fess-data`` : Données de configuration de Fess
+- ``fess-data`` : Données de configuration de |Fess|
 
 .. important::
 
@@ -224,7 +224,7 @@ Variables d'environnement principales :
    * - Variable d'environnement
      - Description
    * - ``FESS_HEAP_SIZE``
-     - Taille du tas JVM de Fess (par défaut : 1g)
+     - Taille du tas JVM de |Fess| (par défaut : 1g)
    * - ``SEARCH_ENGINE_HTTP_URL``
      - Point de terminaison HTTP d'OpenSearch
    * - ``TZ``
@@ -422,7 +422,7 @@ Questions fréquemment posées
 Q : Quelle est la taille des images Docker ?
 ---------------------------------------------
 
-R : L'image Fess fait environ 1 Go, et l'image OpenSearch fait environ 800 Mo.
+R : L'image |Fess| fait environ 1 Go, et l'image OpenSearch fait environ 800 Mo.
 Le téléchargement peut prendre du temps lors du premier démarrage.
 
 Q : Est-il possible d'exploiter sur Kubernetes ?
@@ -430,7 +430,7 @@ Q : Est-il possible d'exploiter sur Kubernetes ?
 
 R : Oui, c'est possible. En convertissant les fichiers Docker Compose en manifestes Kubernetes,
 ou en utilisant des charts Helm, vous pouvez exploiter sur Kubernetes.
-Pour plus de détails, consultez la documentation officielle de Fess.
+Pour plus de détails, consultez la documentation officielle de |Fess|.
 
 Q : Comment effectuer les mises à jour des conteneurs ?
 --------------------------------------------------------

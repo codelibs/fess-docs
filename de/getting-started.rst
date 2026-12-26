@@ -2,19 +2,19 @@
 Nutzung
 ======
 
-Diese Seite erklärt die grundlegende Nutzung von Fess.
-Wenn Sie Fess noch nicht installiert haben, lesen Sie bitte :doc:`setup` oder :doc:`quick-start`.
+Diese Seite erklärt die grundlegende Nutzung von |Fess|.
+Wenn Sie |Fess| noch nicht installiert haben, lesen Sie bitte :doc:`setup` oder :doc:`quick-start`.
 
 .. note::
 
-   Um mit Fess zu suchen, müssen Sie zunächst einen Crawl konfigurieren und ausführen, um den Index aufzubauen.
+   Um mit |Fess| zu suchen, müssen Sie zunächst einen Crawl konfigurieren und ausführen, um den Index aufzubauen.
    Direkt nach der Installation liefert die Suche 0 Ergebnisse.
    Informationen zur Crawl-Konfiguration finden Sie unter `Verwaltungsoberfläche (für Administratoren)`_.
 
-Über die Benutzeroberfläche von Fess
-=====================================
+Über die Benutzeroberfläche von |Fess|
+=======================================
 
-Fess bietet die folgenden Benutzeroberflächen:
+|Fess| bietet die folgenden Benutzeroberflächen:
 
 -  Browser-basierte Such- und Suchergebnis-UI (für allgemeine Benutzer)
 -  Browser-basierte Verwaltungs-UI (für Administratoren)
@@ -25,7 +25,7 @@ Suchoberfläche (für allgemeine Benutzer)
 Zugriff auf die Suchoberfläche
 -------------------------------
 
-Dies ist die Benutzeroberfläche, mit der allgemeine Benutzer Dokumente durchsuchen können, die von Fess indiziert wurden.
+Dies ist die Benutzeroberfläche, mit der allgemeine Benutzer Dokumente durchsuchen können, die von |Fess| indiziert wurden.
 
 Rufen Sie http://localhost:8080/ auf, um das Sucheingabefeld und den Suchbutton anzuzeigen.
 
@@ -86,7 +86,7 @@ Verwaltungsoberfläche (für Administratoren)
 Zugriff auf die Verwaltungsoberfläche
 --------------------------------------
 
-Dies ist die Benutzeroberfläche für Administratoren zur Verwaltung von Fess.
+Dies ist die Benutzeroberfläche für Administratoren zur Verwaltung von |Fess|.
 
 Rufen Sie http://localhost:8080/admin/ auf, um die Anmeldeseite anzuzeigen.
 

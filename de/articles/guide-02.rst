@@ -1,19 +1,19 @@
-=======================================
-Fess mit Docker starten und durchsuchen
-=======================================
+=========================================
+|Fess| mit Docker starten und durchsuchen
+=========================================
 
 Einführung
 ==========
 
-Wer Fess in Betracht zieht, möchte zuerst wissen: „Welche Suchen sind möglich, wenn ich es selbst betreibe?“
-In diesem Artikel starten wir Fess 15.10 mit Docker, crawlen etwa 20 Webseiten und probieren anschließend Schritt für Schritt die Suchsyntax aus.
+Wer |Fess| in Betracht zieht, möchte zuerst wissen: „Welche Suchen sind möglich, wenn ich es selbst betreibe?“
+In diesem Artikel starten wir |Fess| 15.10 mit Docker, crawlen etwa 20 Webseiten und probieren anschließend Schritt für Schritt die Suchsyntax aus.
 
-Als Beispiel verwenden wir die deutschsprachige „Suchanleitung“ auf der offiziellen Fess-Website (eine Gruppe von Seiten, die die AND-Suche, die Wildcard-Suche usw. erklären).
+Als Beispiel verwenden wir die deutschsprachige „Suchanleitung“ auf der offiziellen |Fess|-Website (eine Gruppe von Seiten, die die AND-Suche, die Wildcard-Suche usw. erklären).
 Da sich das Ziel auf einen einzigen Ort beschränkt, ist das Crawling in wenigen Minuten erledigt, und Sie können den Inhalt der Suchergebnisse lesen und überprüfen.
 
 Wenn Sie die Schritte dieses Artikels unverändert ausführen, können Sie anschließend Folgendes:
 
-- Fess und OpenSearch mit Docker Compose starten, stoppen und wieder starten
+- |Fess| und OpenSearch mit Docker Compose starten, stoppen und wieder starten
 - Die erste Anmeldung als Administrator und die dabei verlangte Passwortänderung erledigen
 - Eine Web-Crawl-Konfiguration anlegen, das Crawling ausführen und seinen Abschluss prüfen
 - AND-, OR-, Ausschluss-, Phrasen- und Feldsuche ausprobieren
@@ -34,7 +34,7 @@ Mit den Compose-Dateien des Repositorys docker-fess werden die folgenden zwei Co
      - Aufgabe
      - Speicherort der Daten
    * - ``fess01``
-     - Fess selbst (Image ``ghcr.io/codelibs/fess:15.10.0``). Stellt auf Port 8080 die Suchseite und die Administrationsoberfläche bereit
+     - |Fess| selbst (Image ``ghcr.io/codelibs/fess:15.10.0``). Stellt auf Port 8080 die Suchseite und die Administrationsoberfläche bereit
      - Kein Volume (im Container)
    * - ``search01``
      - OpenSearch (Image ``ghcr.io/codelibs/fess-opensearch``). Port 9200 wird ebenfalls veröffentlicht
@@ -69,8 +69,8 @@ Wenn Sie die Umgebung weiter nutzen, tragen Sie ihn auch in ``/etc/sysctl.conf``
 
     $ echo 'vm.max_map_count=262144' | sudo tee -a /etc/sysctl.conf
 
-Fess starten
-============
+|Fess| starten
+==============
 
 Die Compose-Dateien für 15.10.0 herunterladen
 ---------------------------------------------
@@ -89,8 +89,8 @@ Um die Version auf 15.10.0 festzulegen, laden Sie die Dateien des Tags ``v15.10.
 Deshalb geben Sie bei allen folgenden ``docker compose``-Befehlen jedes Mal beide Dateien mit ``-f`` an.
 Wenn Sie nur eine der beiden angeben, funktionieren weder Starten noch Stoppen korrekt.
 
-Starten und warten, bis Fess bereit ist
----------------------------------------
+Starten und warten, bis |Fess| bereit ist
+-----------------------------------------
 
 ::
 
@@ -104,7 +104,7 @@ Den Status prüfen Sie mit dem folgenden Befehl.
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml ps
 
 ``fess01`` startet, sobald ``search01`` healthy ist.
-Wenn der STATUS von ``fess01`` ``(healthy)`` lautet, ist Fess bereit.
+Wenn der STATUS von ``fess01`` ``(healthy)`` lautet, ist |Fess| bereit.
 Die Integritätsprüfung von ``fess01`` ruft ``/api/v2/health`` auf; die ersten 120 Sekunden nach dem Start gelten als Karenzzeit.
 
 Wenn der Container lange nicht healthy wird, sehen Sie sich die Logs an.
@@ -116,7 +116,7 @@ Wenn der Container lange nicht healthy wird, sehen Sie sich die Logs an.
 Wenn Port 8080 von einer anderen Anwendung belegt ist, ändern Sie ``ports`` in ``compose.yaml`` beispielsweise auf ``"9080:8080"``.
 Zu anderen Startproblemen siehe `Fehlerbehebung bei der Installation <https://fess.codelibs.org/de/stable/install/troubleshooting.html>`__.
 
-Wenn Sie ``http://localhost:8080/`` im Browser öffnen, erscheint die Suchseite von Fess.
+Wenn Sie ``http://localhost:8080/`` im Browser öffnen, erscheint die Suchseite von |Fess|.
 Da noch nichts gecrawlt wurde, liefert eine Suche zu diesem Zeitpunkt keine Ergebnisse.
 
 Bei der Administrationsoberfläche anmelden
@@ -139,7 +139,7 @@ Eine Crawl-Konfiguration anlegen
 Das Ziel festlegen
 ------------------
 
-Diesmal crawlen wir die deutschsprachige „Suchanleitung“ auf der offiziellen Fess-Website.
+Diesmal crawlen wir die deutschsprachige „Suchanleitung“ auf der offiziellen |Fess|-Website.
 Sie umfasst etwa 20 Seiten unterhalb von ``https://fess.codelibs.org/de/stable/user/``; ``stable`` verweist auf die Dokumentation der aktuellen stabilen Version (15.10).
 
 Eine Web-Crawl-Konfiguration registrieren
@@ -182,7 +182,7 @@ Wie Sie Ergebnisse je nach Abteilung unterschiedlich anzeigen, behandelt :doc:`g
 
    Wenn Sie URLs mit Versionsnummer wie ``/de/15.10/`` als Ziel angeben, wird keine einzige Seite registriert.
    Diese Seiten enthalten ein ``<link rel="canonical">``, das auf ``/de/stable/`` verweist.
-   Der Crawler von Fess registriert eine solche Seite nicht, sondern folgt stattdessen der kanonischen URL.
+   Der Crawler von |Fess| registriert eine solche Seite nicht, sondern folgt stattdessen der kanonischen URL.
    Diese URL liegt außerhalb des regulären Ausdrucks in „Eingeschlossene URLs“, daher wird nichts registriert.
    Prüfen Sie auch beim Crawlen Ihrer eigenen Unternehmenswebsite, ob die kanonischen URLs vom regulären Ausdruck erfasst werden.
 
@@ -227,7 +227,7 @@ Suchen ausprobieren
 ===================
 
 Öffnen Sie ``http://localhost:8080/`` und suchen Sie.
-Die Suchseite verwendet ``bootstrap``, das mit Fess mitgelieferte Theme.
+Die Suchseite verwendet ``bootstrap``, das mit |Fess| mitgelieferte Theme.
 
 Geben Sie zunächst ``Wildcard`` ein und suchen Sie.
 In den Ergebnissen erscheinen Seiten wie „Wildcard-Suche“ und „Sonderzeichen“.
@@ -256,7 +256,7 @@ Die Ergebnisse aller Begriffe können Sie anhand der gerade gecrawlten Seiten ü
 Wenn Sie ``or`` oder ``and`` kleinschreiben, wirken sie nicht als Operatoren, sondern werden als gewöhnliche Suchbegriffe behandelt.
 
 Die hier verwendete Syntax sowie die übrige Syntax wie Wildcard-Suche, unscharfe Suche und Bereichssuche wird in der gerade gecrawlten `Suchanleitung <https://fess.codelibs.org/de/stable/user/index.html>`__ erklärt.
-Sie können auch eine Syntax, die Sie interessiert, in Ihrem eigenen Fess suchen und die gefundene Seite öffnen und lesen.
+Sie können auch eine Syntax, die Sie interessiert, in Ihrem eigenen |Fess| suchen und die gefundene Seite öffnen und lesen.
 
 Stoppen und Neustarten
 ======================
@@ -309,7 +309,7 @@ Weiterführende Artikel
 
 Fahren Sie je nach Ziel mit dem passenden Artikel fort.
 
-- Sie möchten den Aufbau von Fess und die Lesereihenfolge der Artikel kennenlernen: :doc:`guide-01`
+- Sie möchten den Aufbau von |Fess| und die Lesereihenfolge der Artikel kennenlernen: :doc:`guide-01`
 - Sie möchten ein Suchfeld in eine bestehende interne Website oder ein Portal einbauen: :doc:`guide-03`
 - Sie möchten interne Websites und Dateiserver gemeinsam durchsuchen: :doc:`guide-04`
 - Sie möchten die sichtbaren Suchergebnisse je nach Abteilung oder Position ändern: :doc:`guide-05`

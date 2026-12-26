@@ -1,21 +1,21 @@
 .. meta::
    :robots: noindex, follow
 
-=====================================================================================================
-Créer un serveur de recherche basé sur OpenSearch avec Fess 〜 Édition recherche basée sur les rôles
-=====================================================================================================
+=======================================================================================================
+Créer un serveur de recherche basé sur OpenSearch avec |Fess| 〜 Édition recherche basée sur les rôles
+=======================================================================================================
 
 .. warning::
 
-   **Cet article est obsolète.** Il a été rédigé pour Fess 15.3. Pour les instructions actuelles, consultez :doc:`guide-05`.
+   **Cet article est obsolète.** Il a été rédigé pour |Fess| 15.3. Pour les instructions actuelles, consultez :doc:`guide-05`.
 
 Introduction
 ============
 
-Cet article présente la fonctionnalité de recherche basée sur les rôles, l'une des fonctionnalités caractéristiques de Fess.
+Cet article présente la fonctionnalité de recherche basée sur les rôles, l'une des fonctionnalités caractéristiques de |Fess|.
 
-Cet article utilise Fess 15.3.0 pour les explications.
-Pour la méthode de construction de Fess, veuillez consulter l'\ :doc:`édition introduction <article-1>`\.
+Cet article utilise |Fess| 15.3.0 pour les explications.
+Pour la méthode de construction de |Fess|, veuillez consulter l'\ :doc:`édition introduction <article-1>`\.
 
 Public visé
 ===========
@@ -36,11 +36,11 @@ Le contenu de cet article a été vérifié dans l'environnement suivant.
 Recherche basée sur les rôles
 =============================
 
-La recherche basée sur les rôles de Fess est une fonctionnalité qui affiche différents résultats de recherche en fonction des informations d'authentification des utilisateurs authentifiés.
+La recherche basée sur les rôles de |Fess| est une fonctionnalité qui affiche différents résultats de recherche en fonction des informations d'authentification des utilisateurs authentifiés.
 Par exemple, l'employé commercial A ayant le rôle du département des ventes verra les informations du rôle du département des ventes dans les résultats de recherche, mais l'employé technique B n'ayant pas le rôle du département des ventes ne les verra pas même en effectuant une recherche.
 En utilisant cette fonctionnalité, il est possible de réaliser une recherche par département ou par poste pour les utilisateurs connectés dans un portail ou un environnement d'authentification unique.
 
-La recherche basée sur les rôles de Fess peut par défaut différencier les résultats de recherche en fonction des informations utilisateur gérées par Fess.
+La recherche basée sur les rôles de |Fess| peut par défaut différencier les résultats de recherche en fonction des informations utilisateur gérées par |Fess|.
 Il est également possible de l'utiliser en intégrant avec les informations d'authentification de LDAP ou Active Directory.
 En plus de ces systèmes d'authentification, les informations de rôle peuvent être obtenues des emplacements suivants.
 
@@ -52,17 +52,17 @@ En plus de ces systèmes d'authentification, les informations de rôle peuvent �
 
 4. Informations d'authentification J2EE
 
-Comme méthode d'utilisation, dans les serveurs portail ou les systèmes d'authentification unique de type agent, en stockant les informations d'authentification dans un cookie pour le domaine et le chemin où Fess fonctionne lors de l'authentification, les informations de rôle peuvent être transmises à Fess.
-De plus, dans les systèmes d'authentification unique de type proxy inverse, en ajoutant les informations d'authentification aux paramètres de requête ou aux en-têtes de requête lors de l'accès à Fess, Fess peut obtenir les informations de rôle.
+Comme méthode d'utilisation, dans les serveurs portail ou les systèmes d'authentification unique de type agent, en stockant les informations d'authentification dans un cookie pour le domaine et le chemin où |Fess| fonctionne lors de l'authentification, les informations de rôle peuvent être transmises à |Fess|.
+De plus, dans les systèmes d'authentification unique de type proxy inverse, en ajoutant les informations d'authentification aux paramètres de requête ou aux en-têtes de requête lors de l'accès à |Fess|, |Fess| peut obtenir les informations de rôle.
 Ainsi, en intégrant avec divers systèmes d'authentification, il est possible de différencier les résultats de recherche pour chaque utilisateur.
 
 Configuration pour utiliser la recherche basée sur les rôles
 ============================================================
 
-Nous supposons que Fess 15.3.0 est installé.
+Nous supposons que |Fess| 15.3.0 est installé.
 Si ce n'est pas encore fait, veuillez installer en vous référant à l'\ :doc:`édition introduction <article-1>`\.
 
-Cette fois, nous allons expliquer la recherche par rôle en utilisant la fonctionnalité de gestion des utilisateurs de Fess.
+Cette fois, nous allons expliquer la recherche par rôle en utilisant la fonctionnalité de gestion des utilisateurs de |Fess|.
 
 Aperçu de la configuration
 --------------------------
@@ -116,7 +116,7 @@ Depuis Utilisateurs > Utilisateurs > Nouveau, créez les utilisateurs taro et ha
 Vérification des utilisateurs enregistrés
 -----------------------------------------
 
-Avec cette configuration, trois utilisateurs peuvent se connecter à Fess : admin, taro et hanako.
+Avec cette configuration, trois utilisateurs peuvent se connecter à |Fess| : admin, taro et hanako.
 Veuillez vérifier que vous pouvez vous connecter avec chacun d'eux.
 Accédez à \http://localhost:8080/admin/ et connectez-vous avec l'utilisateur admin pour afficher la console d'administration normalement.
 Ensuite, déconnectez l'utilisateur admin. Cliquez sur le bouton en haut à droite de la console d'administration.
@@ -140,10 +140,10 @@ Cette fois, nous utilisons les paramètres suivants. Les autres sont par défaut
 
    * -
      - N2SM
-     - Fess
+     - |Fess|
    * - Nom
      - N2SM
-     - Fess
+     - |Fess|
    * - URL
      - \https://www.n2sm.net/
      - \https://fess.codelibs.org/
@@ -184,8 +184,8 @@ En effectuant la même recherche qu'avant, comme l'utilisateur hanako a le rôle
 Conclusion
 ==========
 
-Nous avons présenté la recherche basée sur les rôles, l'une des fonctionnalités de sécurité de Fess.
-Bien que nous ayons principalement expliqué la recherche basée sur les rôles en utilisant les informations d'authentification J2EE, comme la transmission des informations d'authentification à Fess est une implémentation générique, elle devrait pouvoir s'adapter à divers systèmes d'authentification.
+Nous avons présenté la recherche basée sur les rôles, l'une des fonctionnalités de sécurité de |Fess|.
+Bien que nous ayons principalement expliqué la recherche basée sur les rôles en utilisant les informations d'authentification J2EE, comme la transmission des informations d'authentification à |Fess| est une implémentation générique, elle devrait pouvoir s'adapter à divers systèmes d'authentification.
 Comme il est possible de différencier les résultats de recherche en fonction des attributs des utilisateurs, il est également possible de réaliser des systèmes nécessitant une recherche en fonction des droits de consultation, tels que les sites portail d'entreprise ou les dossiers partagés.
 
 Références

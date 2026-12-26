@@ -6,9 +6,9 @@ Introduction
 ============
 
 Afficher les documents liés sur la fiche client de votre CRM, proposer d'abord des FAQ similaires sur l'écran de saisie d'une demande, rendre consultables les rapports produits par votre propre système : autant de besoins courants.
-Vous pouvez y répondre en appelant l'API de recherche de Fess (``/api/v2``) depuis le serveur de votre application métier.
+Vous pouvez y répondre en appelant l'API de recherche de |Fess| (``/api/v2``) depuis le serveur de votre application métier.
 
-Dans cet article, nous suivons les étapes ci-dessous avec Fess 15.10.
+Dans cet article, nous suivons les étapes ci-dessous avec |Fess| 15.10.
 
 - Appeler avec curl les API de recherche, d'étiquettes, de suggestions et de mots populaires, et examiner la forme des réponses
 - Créer un jeton d'accès et contrôler les documents renvoyés grâce aux rôles du jeton
@@ -17,7 +17,7 @@ Dans cet article, nous suivons les étapes ci-dessous avec Fess 15.10.
 - Se préparer aux erreurs et aux limitations de débit
 
 L'intégration d'une zone ou d'une page de recherche dans un site web existant (intégration côté navigateur, thèmes, Fess Site Search) est traitée dans :doc:`guide-03`.
-Si vous n'avez pas encore démarré Fess ni lancé d'exploration, commencez par :doc:`guide-02`.
+Si vous n'avez pas encore démarré |Fess| ni lancé d'exploration, commencez par :doc:`guide-02`.
 
 L'architecture mise en place
 ============================
@@ -27,14 +27,14 @@ L'architecture mise en place
     [Navigateur de l'utilisateur] --> [Serveur de l'application métier] --(avec jeton)--> [Fess /api/v2]
                                             Le jeton reste ici uniquement
 
-Le navigateur n'accède qu'à l'application métier ; c'est le serveur de l'application métier qui appelle Fess.
+Le navigateur n'accède qu'à l'application métier ; c'est le serveur de l'application métier qui appelle |Fess|.
 Conservez le jeton d'accès dans une variable d'environnement du serveur ou à un endroit similaire, et ne le transmettez jamais au navigateur.
 Les raisons sont expliquées dans « Créer un jeton d'accès ».
 
 Vue d'ensemble des API
 ======================
 
-Les API de recherche fournies par Fess 15.10 lui-même se trouvent sous ``/api/v2``.
+Les API de recherche fournies par |Fess| 15.10 lui-même se trouvent sous ``/api/v2``.
 Celles que nous utilisons dans cet article sont les suivantes.
 
 .. list-table::
@@ -61,7 +61,7 @@ Les clés JSON sont en ``snake_case``.
 
 .. note::
 
-   Fess 15.10 lui-même ne fournit pas ``/api/v1``.
+   |Fess| 15.10 lui-même ne fournit pas ``/api/v1``.
    Pour continuer à faire fonctionner des clients existants qui appellent ``/api/v1``, le plugin ``fess-webapp-v1-api`` est nécessaire (il n'est pas inclus dans l'image Docker).
    Utilisez ``/api/v2`` pour toute nouvelle intégration.
 
@@ -252,7 +252,7 @@ Elle n'utilise que la bibliothèque standard et renvoie les résultats de recher
 
 Sur la fiche client d'un CRM, passez le nom du client et une étiquette, comme dans ``search_documents("Exemple SA", label="sales_docs")``, puis affichez directement la valeur renvoyée à l'écran.
 
-- Le délai d'attente est un peu plus long que le délai de recherche côté Fess (``query.timeout``, 10000 millisecondes par défaut).
+- Le délai d'attente est un peu plus long que le délai de recherche côté |Fess| (``query.timeout``, 10000 millisecondes par défaut).
 - Examinez ``code`` et ``retry_after`` de ``FessApiError`` pour décider du message affiché à l'utilisateur et des nouvelles tentatives (voir « Gérer les erreurs »).
 - ``content_description`` contient des balises ``<strong>`` ; si votre modèle l'affiche en HTML, n'autorisez que la balise ``<strong>``.
 
@@ -391,7 +391,7 @@ Le système appelant doit prévoir à l'avance le traitement des cas suivants.
      - Le moteur de recherche, surchargé, a refusé la recherche. ``Retry-After: 5`` est fourni : vous pouvez réessayer après 5 secondes
    * - 500
      - ``internal_error``
-     - Erreur interne de Fess. Consultez ``fess.log`` dans [Informations système] > [Fichier journal]
+     - Erreur interne de |Fess|. Consultez ``fess.log`` dans [Informations système] > [Fichier journal]
 
 Pour la limitation de débit, les points de terminaison de connexion, de changement de mot de passe, de chat et d'export ont chacun leur propre limite ; en cas de dépassement, 429 ``rate_limited`` et ``Retry-After`` sont renvoyés.
 La limitation du nombre de requêtes à l'échelle du serveur (``rate.limit.enabled``) est désactivée par défaut.
@@ -406,12 +406,12 @@ Appel direct depuis le navigateur (CORS)
 ========================================
 
 CORS ne concerne pas les appels de serveur à serveur.
-Ce n'est que lorsque le JavaScript du navigateur appelle directement Fess sur une autre origine que ``api.cors.allow.origin`` (par défaut ``*``), ``api.cors.allow.methods``, ``api.cors.allow.headers`` (inclut ``Authorization`` par défaut), ``api.cors.allow.credentials`` (par défaut ``true``) et ``api.cors.max.age`` (par défaut ``3600`` secondes) de ``fess_config.properties`` s'appliquent.
+Ce n'est que lorsque le JavaScript du navigateur appelle directement |Fess| sur une autre origine que ``api.cors.allow.origin`` (par défaut ``*``), ``api.cors.allow.methods``, ``api.cors.allow.headers`` (inclut ``Authorization`` par défaut), ``api.cors.allow.credentials`` (par défaut ``true``) et ``api.cors.max.age`` (par défaut ``3600`` secondes) de ``fess_config.properties`` s'appliquent.
 
 Lorsque ``api.cors.allow.origin`` vaut ``*``, les requêtes avec des informations d'authentification comme les cookies ne sont pas autorisées.
 Pour faire rechercher le navigateur avec les droits de l'utilisateur connecté, énumérez les origines, par exemple ``https://portal.example.com`` (séparées par des virgules).
 Avec Docker, vous pouvez aussi indiquer ``-Dfess.config.api.cors.allow.origin=https://portal.example.com`` dans ``FESS_JAVA_OPTS``.
-Redémarrez Fess après la modification.
+Redémarrez |Fess| après la modification.
 Pour l'intégration côté navigateur, consultez :doc:`guide-03`.
 
 Pour aller plus loin

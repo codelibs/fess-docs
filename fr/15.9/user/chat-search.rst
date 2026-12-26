@@ -26,7 +26,7 @@ conversation ordinaire.
 
 Exemples :
 
-- « Comment installer Fess ? »
+- « Comment installer |Fess| ? »
 - « Comment crawler des fichiers ? »
 - « Que faire si les résultats de recherche ne s'affichent pas ? »
 
@@ -146,7 +146,7 @@ Une question précise permet d'obtenir une réponse plus appropriée qu'une ques
    * - Question vague
      - Question précise
    * - Comment faire pour configurer ?
-     - Comment modifier les paramètres de mémoire de Fess ?
+     - Comment modifier les paramètres de mémoire de |Fess| ?
    * - J'ai une erreur
      - J'obtiens l'erreur « index introuvable » lors d'une recherche
    * - À propos du crawl
@@ -159,16 +159,16 @@ Indiquer la situation ou l'objectif permet d'obtenir des réponses plus adaptée
 
 Bons exemples :
 
-- « J'utilise Fess dans un environnement Docker. Comment changer l'emplacement de stockage des
+- « J'utilise |Fess| dans un environnement Docker. Comment changer l'emplacement de stockage des
   logs ? »
-- « C'est la première fois que j'utilise Fess. Que dois-je faire en premier ? »
+- « C'est la première fois que j'utilise |Fess|. Que dois-je faire en premier ? »
 
 Poser des questions par étapes
 -----------------------------------
 
 Les problèmes complexes deviennent plus faciles à traiter lorsqu'on les aborde par étapes.
 
-1. « Fess peut-il crawler des partages de fichiers ? »
+1. « |Fess| peut-il crawler des partages de fichiers ? »
 2. « Comment se connecter via le protocole SMB ? »
 3. « Que faire pour un dossier partagé nécessitant une authentification ? »
 

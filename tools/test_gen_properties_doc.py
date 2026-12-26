@@ -19,6 +19,7 @@ from gen_properties_doc import (  # noqa: E402
     render,
     replace_block,
     structural_key,
+    _prose,
 )
 from gen_properties_doc import LANGUAGES  # noqa: E402
 
@@ -177,6 +178,18 @@ class FormatPo(unittest.TestCase):
         ids = ["plain", 'with "quotes"', "with\nnewline", "with\\backslash", "with\ttab"]
         wanted = {i: i.upper() for i in ids}
         self.assertEqual(parse_po(format_po(ids, wanted)), wanted)
+
+
+class ProductName(unittest.TestCase):
+    def test_writes_the_name_as_a_substitution(self):
+        self.assertEqual("Whether |Fess| stops.", _prose("Whether Fess stops."))
+
+    def test_separates_the_substitution_from_adjacent_text(self):
+        self.assertEqual("|Fess|\\ を停止し、この\\ |Fess|。", _prose("Fessを停止し、このFess。"))
+
+    def test_leaves_identifiers_alone(self):
+        text = "X-Fess-CSRF-Token, /Fess, Fess.js and FessConfig"
+        self.assertEqual(text, _prose(text))
 
 
 class Render(unittest.TestCase):

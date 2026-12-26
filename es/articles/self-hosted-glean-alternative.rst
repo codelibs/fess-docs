@@ -6,13 +6,13 @@ Introducción
 ============
 
 Esta página está dirigida a quienes buscan una alternativa a Glean que puedan alojar y operar por su cuenta.
-Fess es un servidor de búsqueda empresarial de código abierto bajo la Apache License 2.0.
-Esta página muestra lo que dicen las propias páginas de Glean, qué funciones de Fess cubren las mismas necesidades y qué no ofrece Fess.
+|Fess| es un servidor de búsqueda empresarial de código abierto bajo la Apache License 2.0.
+Esta página muestra lo que dicen las propias páginas de Glean, qué funciones de |Fess| cubren las mismas necesidades y qué no ofrece |Fess|.
 
-Las afirmaciones sobre Fess corresponden a la versión 15.10.
+Las afirmaciones sobre |Fess| corresponden a la versión 15.10.
 La información sobre Glean se comprobó en diciembre de 2026 en las páginas que se enumeran en «Referencias».
 Las páginas de los proveedores pueden cambiar, así que vuelva a comprobarlas antes de decidir.
-Esta página no clasifica los productos. Glean es una marca comercial de su propietario, y el proyecto Fess no está afiliado a Glean.
+Esta página no clasifica los productos. Glean es una marca comercial de su propietario, y el proyecto |Fess| no está afiliado a Glean.
 
 Lo que dicen las páginas de Glean
 =================================
@@ -34,10 +34,10 @@ La siguiente tabla contiene únicamente lo que dicen las propias páginas de Gle
    * - LLM
      - Modelos de proveedores como OpenAI, Google, Anthropic y Amazon, con su propia clave o con la clave de Glean. La disponibilidad depende del despliegue
 
-En qué se diferencia Fess
-=========================
+En qué se diferencia |Fess|
+===========================
 
-- Fess es un software que usted instala y opera por su cuenta, junto con OpenSearch. Se ejecuta en sus propios servidores o en su propia cuenta en la nube, con Docker, en Linux (ZIP, RPM, DEB) o en Windows (ZIP)
+- |Fess| es un software que usted instala y opera por su cuenta, junto con OpenSearch. Se ejecuta en sus propios servidores o en su propia cuenta en la nube, con Docker, en Linux (ZIP, RPM, DEB) o en Windows (ZIP)
 - El código fuente es público y no hay costes de licencia. Los costes son los servidores y el esfuerzo de operación
 - El índice se guarda en el OpenSearch que usted opera. Si usa un servicio externo de LLM o de embeddings, las preguntas y el contenido de los documentos se envían a ese servicio
 
@@ -51,7 +51,7 @@ La tabla relaciona funciones, no indica equivalencia de características.
    :widths: 24 54 22
 
    * - Necesidad
-     - En Fess
+     - En |Fess|
      - Dónde leer más
    * - Sitios web y servidores de archivos
      - Rastreos web y de archivos (HTTP/HTTPS, ``file``, ``smb``, ``smb1``, ``ftp``), y ``s3://`` y ``gcs://`` con los plugins de almacenamiento
@@ -66,7 +66,7 @@ La tabla relaciona funciones, no indica equivalencia de características.
      - Modo de búsqueda con IA (RAG) con Ollama, OpenAI, Gemini o Amazon Bedrock. Función experimental, desactivada de forma predeterminada
      - :doc:`guide-19`
    * - Búsqueda desde agentes de IA
-     - El plugin de servidor MCP (``fess-webapp-mcp``) permite que los agentes de IA busquen en Fess
+     - El plugin de servidor MCP (``fess-webapp-mcp``) permite que los agentes de IA busquen en |Fess|
      - :doc:`guide-20`
    * - Página de búsqueda y API
      - Una página de búsqueda basada en un tema y la API ``/api/v2``
@@ -89,21 +89,21 @@ Para 15.10 están publicados los siguientes plugins de almacén de datos.
    * - Datos
      - ``fess-ds-db`` (bases de datos accesibles mediante JDBC), ``fess-ds-csv`` (CSV), ``fess-ds-json`` (JSON), ``fess-ds-wikipedia`` (volcados de Wikipedia)
 
-Qué no ofrece Fess
-==================
+Qué no ofrece |Fess|
+====================
 
-Compruebe estos puntos antes de elegir Fess como sustituto.
+Compruebe estos puntos antes de elegir |Fess| como sustituto.
 
 - **La misma variedad de conectores.** La lista anterior es mucho más corta que la que indica Glean. Para una fuente que no figure en la lista, se escribe un plugin de almacén de datos (:doc:`guide-17`) o se registran los documentos mediante la API de administración
-- **Un creador de agentes.** Fess ofrece búsqueda y el modo de búsqueda con IA. No crea ni ejecuta flujos de trabajo empresariales como agentes
-- **Consultas en vivo a las fuentes.** Fess busca en el índice que ha construido, por lo que los cambios aparecen después del siguiente rastreo
-- **Un servicio que el proyecto opere por usted.** Usted opera Fess y OpenSearch. El soporte comercial figura en `Soporte comercial <https://fess.codelibs.org/es/support-services.html>`__
+- **Un creador de agentes.** |Fess| ofrece búsqueda y el modo de búsqueda con IA. No crea ni ejecuta flujos de trabajo empresariales como agentes
+- **Consultas en vivo a las fuentes.** |Fess| busca en el índice que ha construido, por lo que los cambios aparecen después del siguiente rastreo
+- **Un servicio que el proyecto opere por usted.** Usted opera |Fess| y OpenSearch. El soporte comercial figura en `Soporte comercial <https://fess.codelibs.org/es/support-services.html>`__
 - **Asignación automática de permisos para todas las fuentes.** La forma en que se toman los permisos depende del plugin de almacén de datos, y algunos plugins no importan ninguno. El campo Permisos de una configuración nueva viene rellenado con ``{role}guest``, así que revíselo y haga pruebas con un usuario que no deba ver un documento
 
-Cuándo Fess es una opción
-=========================
+Cuándo |Fess| es una opción
+===========================
 
-Fess es una opción cuando se cumple lo siguiente.
+|Fess| es una opción cuando se cumple lo siguiente.
 
 - Quiere operar usted mismo el sistema de búsqueda y mantener el índice en su propio entorno
 - Sus datos están principalmente en sitios web y servidores de archivos, o en fuentes que cubren los plugins de almacén de datos
@@ -114,13 +114,13 @@ Un producto gestionado es más adecuado cuando necesita muchos conectores SaaS y
 Pruébelo con sus propios datos
 ==============================
 
-Inicie Fess con Docker siguiendo :doc:`guide-02`, rastree una parte de sus datos y compruebe lo siguiente.
+Inicie |Fess| con Docker siguiendo :doc:`guide-02`, rastree una parte de sus datos y compruebe lo siguiente.
 
 - Si se han indexado los documentos que espera
 - Si las palabras que buscan sus usuarios muestran arriba los documentos correctos
 - Si un usuario sin permiso no puede encontrar los documentos restringidos
 
-Para ver cómo se compara Fess con otros tipos de soluciones de búsqueda, lea :doc:`comparison`.
+Para ver cómo se compara |Fess| con otros tipos de soluciones de búsqueda, lea :doc:`comparison`.
 
 Referencias
 ===========

@@ -34,7 +34,7 @@ Versión Objetivo
 
 Esta documentación está dirigida a las siguientes versiones:
 
-- **Fess**: 15.3.0
+- |Fess|: 15.3.0
 - **Java**: 21
 - **OpenSearch**: 3.10.1
 - **Maven**: 3.x
@@ -68,7 +68,7 @@ el framework usado en la capa de aplicación web de |Fess|.
 **Recursos de aprendizaje:**
 
 - `Documentación oficial de LastaFlute <https://github.com/lastaflute/lastaflute>`__
-- Puede aprender el uso práctico leyendo el código de Fess
+- Puede aprender el uso práctico leyendo el código de |Fess|
 
 DBFlute
 ~~~~~~~
@@ -97,7 +97,7 @@ un motor de búsqueda y análisis distribuido usado como motor de búsqueda de |
 
 **Plugins obligatorios:**
 
-- opensearch-analysis-fess: Plugin de análisis morfológico dedicado a Fess
+- opensearch-analysis-fess: Plugin de análisis morfológico dedicado a |Fess|
 - opensearch-analysis-extension: Funcionalidad de análisis de idiomas adicionales
 - opensearch-minhash: Detección de documentos similares
 - opensearch-configsync: Sincronización de configuración

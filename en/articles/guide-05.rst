@@ -5,11 +5,11 @@ Controlling Search Results with Roles and Groups
 Introduction
 ============
 
-Once your internal documents can all be searched from a single Fess, the next question is "who gets to see what".
+Once your internal documents can all be searched from a single |Fess|, the next question is "who gets to see what".
 You do not want HR evaluation documents showing up in every employee's search results, and you equally do not want company-wide policies to be visible to only a few people.
 
-In Fess, the values you write in the "Permissions" field of a crawl configuration are recorded with each document, and on every search they are matched against the rights of the user who is logged in.
-In this article, we set up per-department access control in Fess 15.10 and work through to checking which documents each user can see.
+In |Fess|, the values you write in the "Permissions" field of a crawl configuration are recorded with each document, and on every search they are matched against the rights of the user who is logged in.
+In this article, we set up per-department access control in |Fess| 15.10 and work through to checking which documents each user can see.
 
 By following the steps in this article, you will be able to:
 
@@ -47,7 +47,7 @@ If any one of them matches the user's rights, the document is shown in the searc
 Rights a User Has
 -----------------
 
-On every search, Fess determines the user's rights as follows.
+On every search, |Fess| determines the user's rights as follows.
 
 - A logged-in user: ``{user}`` with their own user name, ``{group}`` for each group they belong to, and ``{role}`` for each role they have
 - A visitor who is not logged in: ``{role}guest``
@@ -65,10 +65,10 @@ Roles or Groups?
 
 Roles and groups are matched in exactly the same way.
 The difference is where the values come from.
-In Fess's own user management, you can assign both roles and groups to each user.
+In |Fess|'s own user management, you can assign both roles and groups to each user.
 With LDAP (Active Directory) integration, the groups a user belongs to (``memberOf``) become ``{group}groupname`` (only entries whose DN has an ``ou`` component that is exactly ``Role`` or ``Roles``, ignoring case, become ``{role}``).
 
-In this article, all organizational units such as departments and all employees are expressed as groups, so that the same permission values work for both Fess users and Active Directory.
+In this article, all organizational units such as departments and all employees are expressed as groups, so that the same permission values work for both |Fess| users and Active Directory.
 
 What We Will Build
 ==================
@@ -142,8 +142,8 @@ In that case, ``admin`` also sees the company-wide documents.
 Group names are matched case-sensitively.
 ``{group}sales`` and ``{group}Sales`` are treated as different groups, so spell the group name and the permission value exactly the same way.
 
-Setting Up with Fess Users
-==========================
+Setting Up with |Fess| Users
+============================
 
 Creating Groups and Users
 -------------------------
@@ -195,7 +195,7 @@ For how to check that the crawl has finished, see :doc:`guide-02`.
 Using Active Directory Groups
 =============================
 
-If your users are managed in Active Directory, configure LDAP integration instead of creating users and groups in Fess.
+If your users are managed in Active Directory, configure LDAP integration instead of creating users and groups in |Fess|.
 The groups in the logged-in user's ``memberOf`` attribute become ``{group}`` rights.
 
 Configuring the LDAP Connection
@@ -350,7 +350,7 @@ If ``Rguest`` remains, either you have not recrawled after changing the permissi
 Showing Nothing to Users Who Are Not Logged In
 ==============================================
 
-If you place Fess on a network that people outside the company can reach, or if you do not allow searching without logging in at all, enable "Login Required" in [System] > [General].
+If you place |Fess| on a network that people outside the company can reach, or if you do not allow searching without logging in at all, enable "Login Required" in [System] > [General].
 When enabled, visitors who are not logged in can no longer search.
 
 This setting is independent of access control by permissions.
@@ -362,7 +362,7 @@ What to Read Next
 
 - Control visibility using file server ACLs: :doc:`file-server-search`
 - Let users log in with their company accounts via SSO: :doc:`guide-15`
-- Use one Fess for several organizations: :doc:`guide-13`
+- Use one |Fess| for several organizations: :doc:`guide-13`
 - Add rights to documents from Slack or cloud storage: :doc:`datastore-basics`
 - Search a development team's Git, Confluence, Jira and Slack: :doc:`guide-06`
 

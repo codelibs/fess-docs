@@ -239,7 +239,7 @@ Slack App设置
 
 1. 点击“Create New App”
 2. 选择“From scratch”
-3. 输入应用名称（例：Fess Crawler）
+3. 输入应用名称（例：|Fess| Crawler）
 4. 选择工作区
 5. 点击“Create App”
 

@@ -107,12 +107,12 @@ Java n'est pas installé, ou la variable d'environnement PATH n'est pas correcte
 Problèmes lors du démarrage
 ============================
 
-Fess ne démarre pas
--------------------
+|Fess| ne démarre pas
+---------------------
 
 **Symptôme :**
 
-Une erreur se produit lors de l'exécution de la commande de démarrage de Fess, ou le processus se termine immédiatement.
+Une erreur se produit lors de l'exécution de la commande de démarrage de |Fess|, ou le processus se termine immédiatement.
 
 **Points de vérification :**
 
@@ -276,15 +276,15 @@ Conflit de numéros de port
        $ sudo ss -tuln | grep 8080
        $ sudo lsof -i :8080
 
-2. Arrêtez le processus utilisé, ou modifiez le numéro de port de Fess
+2. Arrêtez le processus utilisé, ou modifiez le numéro de port de |Fess|
 
     Pour modifier le numéro de port, consultez :doc:`Configuration du port et du réseau <../config/setup-port-network>`.
 
 Problèmes de connexion
 =======================
 
-Fess ne peut pas se connecter à OpenSearch
--------------------------------------------
+|Fess| ne peut pas se connecter à OpenSearch
+---------------------------------------------
 
 **Symptôme :**
 
@@ -335,8 +335,8 @@ Les journaux affichent des erreurs telles que :
        $ ping opensearch-host
        $ telnet opensearch-host 9200
 
-Impossible d'accéder à Fess depuis le navigateur
--------------------------------------------------
+Impossible d'accéder à |Fess| depuis le navigateur
+---------------------------------------------------
 
 **Symptôme :**
 
@@ -344,7 +344,7 @@ Impossible d'accéder à http://localhost:8080/ via le navigateur.
 
 **Solution :**
 
-1. **Vérifiez que Fess est démarré** :
+1. **Vérifiez que** |Fess| **est démarré** :
 
    ::
 
@@ -366,7 +366,7 @@ Impossible d'accéder à http://localhost:8080/ via le navigateur.
 
 4. **Si vous accédez depuis un autre hôte**
 
-   Vérifiez que Fess écoute sur autre chose que localhost :
+   Vérifiez que |Fess| écoute sur autre chose que localhost :
 
    ::
 
@@ -493,7 +493,7 @@ Des erreurs se produisent lors de la recherche, ou des résultats inattendus son
 
        $ curl -X DELETE http://localhost:9200/fess*
 
-2. **Redémarrez Fess**
+2. **Redémarrez** |Fess|
 
    Les index sont créés au démarrage de |Fess|. Juste après la suppression, l'index des informations utilisateur a également disparu : vous ne pouvez donc pas vous connecter à l'écran d'administration (``/api/v2/health`` continue de renvoyer ``200``). Au redémarrage de |Fess|, les index, les tâches par défaut et l'utilisateur initial (``admin``) sont recréés.
 
@@ -539,8 +539,8 @@ Le conteneur ne démarre pas avec ``docker compose up``.
 
        $ docker compose -f compose.yaml -f compose-opensearch3.yaml config
 
-Le conteneur démarre mais impossible d'accéder à Fess
-------------------------------------------------------
+Le conteneur démarre mais impossible d'accéder à |Fess|
+--------------------------------------------------------
 
 **Solution :**
 
@@ -655,7 +655,7 @@ Support communautaire
 
   Lors du signalement d'un problème, veuillez inclure les informations suivantes :
 
-  - Version de Fess
+  - Version de |Fess|
   - Version d'OpenSearch
   - Système d'exploitation et version
   - Messages d'erreur (extraits des journaux)

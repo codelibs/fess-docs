@@ -174,7 +174,7 @@ Um eine Web-Crawl-Konfiguration zu erstellen, die Seiten unter https://fess.code
    * - Konfigurationselement
      - Konfigurationswert
    * - Name
-     - Fess
+     - |Fess|
    * - URLs
      - https://fess.codelibs.org/
    * - Zu crawlende URL
@@ -185,7 +185,7 @@ Andere Konfigurationswerte verwenden Standardwerte.
 Web-Authentifizierungs-Site crawlen
 ------------------------------------
 
-Fess unterstützt das Crawlen mit BASIC-, DIGEST- und NTLM-Authentifizierung.
+|Fess| unterstützt das Crawlen mit BASIC-, DIGEST- und NTLM-Authentifizierung.
 Weitere Details zur Web-Authentifizierung finden Sie auf der Web-Authentifizierungsseite.
 
 Redmine

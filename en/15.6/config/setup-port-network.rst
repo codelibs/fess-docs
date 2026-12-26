@@ -22,15 +22,15 @@ Default Ports
 
    * - Service
      - Port Number
-   * - Fess Web Application
+   * - |Fess| Web Application
      - 8080
    * - OpenSearch (HTTP)
      - 9201
    * - OpenSearch (Transport)
      - 9301
 
-Changing Fess Web Application Port
------------------------------------
+Changing |Fess| Web Application Port
+-------------------------------------
 
 Configuration on Linux
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -151,7 +151,7 @@ Excluding Specific Hosts from Proxy
 
 The crawler proxy settings do not support nonProxyHosts.
 To exclude specific hosts from the proxy, use the environment variable ``FESS_NON_PROXY_HOSTS``.
-This setting is converted to the Java system property ``http.nonProxyHosts`` and applies to all HTTP communication in Fess.
+This setting is converted to the Java system property ``http.nonProxyHosts`` and applies to all HTTP communication in |Fess|.
 
 ::
 
@@ -174,7 +174,7 @@ This setting applies only to crawler HTTP communication. It does not apply to SS
    Passwords are stored without encryption. Set appropriate file permissions.
 
 .. note::
-   To use a proxy for the entire Fess application (including SSO, LLM integration, etc.), use the environment variables ``FESS_PROXY_HOST`` and ``FESS_PROXY_PORT``. See "Proxy Configuration via Environment Variables" below for details.
+   To use a proxy for the entire |Fess| application (including SSO, LLM integration, etc.), use the environment variables ``FESS_PROXY_HOST`` and ``FESS_PROXY_PORT``. See "Proxy Configuration via Environment Variables" below for details.
 
 Proxy Configuration via Environment Variables
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -192,7 +192,7 @@ For RPM packages, configure in ``/etc/sysconfig/fess``. For DEB packages, config
 
 .. note::
    The ``http.proxy.*`` settings in ``fess_config.properties`` are used as the crawler default proxy.
-   To use a proxy for the entire Fess application including SSO authentication and LLM integration, configure the environment variables above.
+   To use a proxy for the entire |Fess| application including SSO authentication and LLM integration, configure the environment variables above.
 
 HTTP Communication Settings
 ===========================

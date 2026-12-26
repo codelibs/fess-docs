@@ -7,7 +7,7 @@ Virtual Host
 About Virtual Host
 ==================
 
-You can differentiate search results based on the hostname (URL's host part) when accessing Fess. Since search results are displayed in individual JSP files, you can also customize the design.
+You can differentiate search results based on the hostname (URL's host part) when accessing |Fess|. Since search results are displayed in individual JSP files, you can also customize the design.
 
 System Configuration
 --------------------

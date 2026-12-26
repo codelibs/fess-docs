@@ -1,17 +1,17 @@
-=======================================
-Un solo Fess para varias organizaciones
-=======================================
+=========================================
+Un solo |Fess| para varias organizaciones
+=========================================
 
 Introducción
 ============
 
-Si quiere ofrecer un servicio de búsqueda a cada empresa de un grupo o a cada departamento y construye un Fess por organización, los servidores y las configuraciones de rastreo que debe administrar se multiplican por el número de organizaciones.
-Con la función de hosts virtuales de Fess, puede publicar un único Fess con varios nombres de host y cambiar, según el nombre de host, los destinos de búsqueda, las etiquetas y la página de búsqueda.
+Si quiere ofrecer un servicio de búsqueda a cada empresa de un grupo o a cada departamento y construye un |Fess| por organización, los servidores y las configuraciones de rastreo que debe administrar se multiplican por el número de organizaciones.
+Con la función de hosts virtuales de |Fess|, puede publicar un único |Fess| con varios nombres de host y cambiar, según el nombre de host, los destinos de búsqueda, las etiquetas y la página de búsqueda.
 
 Sin embargo, un host virtual solo cambia lo que se muestra según el nombre de host por el que llegó la solicitud; no es un control de acceso.
 Para garantizar que los documentos de una organización no sean visibles para otra, hay que combinarlo con permisos basados en roles y con el inicio de sesión.
 
-En este artículo, tomamos como ejemplo dos inquilinos, la Empresa A y la Empresa B, y configuramos paso a paso lo siguiente en Fess 15.10.
+En este artículo, tomamos como ejemplo dos inquilinos, la Empresa A y la Empresa B, y configuramos paso a paso lo siguiente en |Fess| 15.10.
 
 - Asociar los nombres de host con los inquilinos en "Host virtual" de [General]
 - Indicar el host virtual y los permisos en las configuraciones de rastreo y en las etiquetas para separar los documentos de cada inquilino
@@ -24,7 +24,7 @@ Los fundamentos de roles, grupos y usuarios se tratan en :doc:`guide-05`.
 Lo primero: un host virtual no es un control de acceso
 ======================================================
 
-En cada solicitud, Fess evalúa de arriba abajo las líneas escritas en "Host virtual" de [General] y usa el nombre de host virtual (en adelante, la clave) de la primera línea cuyo encabezado indicado (normalmente ``Host``) coincida.
+En cada solicitud, |Fess| evalúa de arriba abajo las líneas escritas en "Host virtual" de [General] y usa el nombre de host virtual (en adelante, la clave) de la primera línea cuyo encabezado indicado (normalmente ``Host``) coincida.
 Una vez determinada la clave, las siguientes funciones se filtran por esa clave.
 
 - Resultados de búsqueda: solo se devuelven los documentos cuya configuración de rastreo tiene esa clave en "Hosts virtuales" (lo mismo ocurre con la API de búsqueda)
@@ -82,7 +82,7 @@ En la consola de administración, abra [Sistema] > [General], escriba en "Host v
     Host:search-b.example.com=tenantb
 
 El valor del encabezado se compara por coincidencia exacta, sin distinguir entre mayúsculas y minúsculas.
-Cuando un navegador accede a un puerto distinto de los estándar (80 y 443), añade el número de puerto al encabezado ``Host``; por eso, si los usuarios acceden directamente al puerto 8080 de Fess, incluya también el puerto como se muestra a continuación.
+Cuando un navegador accede a un puerto distinto de los estándar (80 y 443), añade el número de puerto al encabezado ``Host``; por eso, si los usuarios acceden directamente al puerto 8080 de |Fess|, incluya también el puerto como se muestra a continuación.
 También puede escribir ambas formas una tras otra.
 
 ::
@@ -93,7 +93,7 @@ También puede escribir ambas formas una tras otra.
 El ajuste se aplica en cuanto se guarda; no es necesario reiniciar.
 También puede escribirlo con el mismo formato en ``virtual.host.headers`` de ``fess_config.properties``, pero si [General] tiene un valor, este tiene prioridad.
 
-Si coloca Fess detrás de un proxy inverso, haga llegar hasta Fess el encabezado ``Host`` que envía el navegador.
+Si coloca |Fess| detrás de un proxy inverso, haga llegar hasta |Fess| el encabezado ``Host`` que envía el navegador.
 De forma predeterminada, Nginx establece ``Host`` en el destino de ``proxy_pass``, por lo que se necesita ``proxy_set_header Host $host;``.
 
 ::
@@ -207,7 +207,7 @@ Después de guardar la configuración, cree un trabajo exclusivo para el inquili
 Paso 5: preparar una página de búsqueda propia para cada inquilino
 ==================================================================
 
-En Fess 15.10, la página de búsqueda se muestra mediante un tema.
+En |Fess| 15.10, la página de búsqueda se muestra mediante un tema.
 Si instala un tema cuyo ``name`` en ``theme.yml`` es igual a la clave en minúsculas, ese tema se usa para las solicitudes con esa clave.
 No es necesario establecerlo como tema predeterminado; las solicitudes que no coinciden con ninguna clave usan el tema predeterminado.
 
@@ -309,14 +309,14 @@ De forma predeterminada, ``virtual_host`` no está entre los campos disponibles 
 La opción de separar instancias
 ===============================
 
-En una configuración en la que se comparte un solo Fess, no se pueden separar los siguientes elementos.
+En una configuración en la que se comparte un solo |Fess|, no se pueden separar los siguientes elementos.
 
 - La consola de administración y los administradores: cualquier administrador puede operar sobre los ajustes, usuarios y documentos de todos los inquilinos
 - Los ajustes de todo el sistema, como los de [General] y los diccionarios
 - La página de inicio de sesión
 
-Si quiere delegar la administración en cada inquilino, o si un contrato exige índices separados, ejecute un Fess por inquilino y use nombres de índice distintos.
-``compose/multi-instance`` de docker-fess conecta dos Fess (puertos 8080 y 8081) a un mismo OpenSearch.
+Si quiere delegar la administración en cada inquilino, o si un contrato exige índices separados, ejecute un |Fess| por inquilino y use nombres de índice distintos.
+``compose/multi-instance`` de docker-fess conecta dos |Fess| (puertos 8080 y 8081) a un mismo OpenSearch.
 
 ::
 
@@ -326,7 +326,7 @@ Si quiere delegar la administración en cada inquilino, o si un contrato exige �
     $ cd compose/multi-instance
     $ docker compose -f compose.yaml -f compose-fess01.yaml -f compose-fess02.yaml up -d
 
-En el ``FESS_JAVA_OPTS`` de cada Fess, los nombres de índice de documentos, sugerencias, rastreo, configuración, usuarios, registros y diccionarios (8 elementos, como ``-Dfess.config.index.document.search.index=fess01.search``) son distintos en cada instancia.
+En el ``FESS_JAVA_OPTS`` de cada |Fess|, los nombres de índice de documentos, sugerencias, rastreo, configuración, usuarios, registros y diccionarios (8 elementos, como ``-Dfess.config.index.document.search.index=fess01.search``) son distintos en cada instancia.
 Como la configuración y los usuarios también se separan por índice, la consola de administración, los usuarios y los registros de búsqueda también son por inquilino.
 Para añadir un inquilino, copie ``compose-fess02.yaml`` y cambie el nombre del servicio, el puerto y todos los nombres de índice.
 
@@ -341,7 +341,7 @@ Siguientes lecturas
 - Profundizar en el diseño de permisos con roles, grupos y LDAP: :doc:`guide-05`
 - Llamar a la API de búsqueda desde los sistemas de un inquilino: :doc:`guide-11`
 - Iniciar sesión con SSO y proteger el acceso: :doc:`guide-15`
-- Ampliar Fess y OpenSearch a medida que crecen los inquilinos: :doc:`guide-14`
+- Ampliar |Fess| y OpenSearch a medida que crecen los inquilinos: :doc:`guide-14`
 - Integrar la página de búsqueda en un sitio existente: :doc:`guide-03`
 
 Referencias

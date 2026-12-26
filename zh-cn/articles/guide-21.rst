@@ -10,11 +10,11 @@
 
 使用多模态搜索插件 ``fess-webapp-multimodal``，就可以用“山间日落”“狗”这样的词语，搜索内容与之相近的图像。
 该插件使用实验性功能语义搜索（参见 `实验性（Experimental）功能 <https://fess.codelibs.org/zh-cn/stable/config/experimental-features.html>`__）。
-本文将在 Fess 15.10 中完成以下操作。
+本文将在 |Fess| 15.10 中完成以下操作。
 
 - 以 15.10 版本启动用于验证的 Docker 环境 ``docker-multimodalsearch``，爬取图像并进行搜索
 - 通过搜索 API 的响应，确认图像是通过向量找到的
-- 掌握集成到现有 Fess 时所需的设置以及容易出错的地方
+- 掌握集成到现有 |Fess| 时所需的设置以及容易出错的地方
 
 能做什么、不能做什么
 ====================
@@ -38,7 +38,7 @@
    * - 英语以外的搜索词（如中文）
      - 使用支持多语言的 CLIP 模型。``docker-multimodalsearch`` 的默认模型是多语言模型，README 中说明它不限于英语（README 以日语为例）
    * - 文本的语义搜索
-     - 不能在同一个 Fess 中同时使用（见后文）
+     - 不能在同一个 |Fess| 中同时使用（见后文）
 
 关于 OCR，请参阅 `OCR（图像文字识别）配置 <https://fess.codelibs.org/zh-cn/stable/config/crawler-ocr.html>`__。
 
@@ -48,7 +48,7 @@
 CLIP 是一种将文本和图像转换到同一向量空间的模型。
 “狗”这一文本的向量会位于拍有狗的图像的向量附近，因此可以根据向量之间的远近来搜索图像。
 
-从 Fess 15.8 开始，向量的存储和搜索由 Fess 本体负责。
+从 |Fess| 15.8 开始，向量的存储和搜索由 |Fess| 本体负责。
 插件只增加了与 CLIP 服务器通信的部分。
 
 .. list-table::
@@ -79,7 +79,7 @@ CLIP 是一种将文本和图像转换到同一向量空间的模型。
    * - 服务
      - 作用
    * - ``fess01``
-     - Fess 本体。镜像为 ``ghcr.io/codelibs/fess:15.10.0-noble``，启动时会安装插件 ``fess-webapp-multimodal:15.10.0``。搜索页面使用图像画廊型主题 ``mosaic``
+     - |Fess| 本体。镜像为 ``ghcr.io/codelibs/fess:15.10.0-noble``，启动时会安装插件 ``fess-webapp-multimodal:15.10.0``。搜索页面使用图像画廊型主题 ``mosaic``
    * - ``search01``
      - OpenSearch 3.10.1。端口 9200 仅在主机的环回地址（127.0.0.1）上公开
    * - ``clip_server``
@@ -107,10 +107,10 @@ CLIP 是一种将文本和图像转换到同一向量空间的模型。
     $ cd docker-multimodalsearch
     $ cp .env.example .env
 
-``.env`` 中的 ``FESS_THEMES_REF=15.10.x`` 表示从 ``fess-themes`` 中面向 Fess 15.10 的分支 ``15.10.x`` 获取主题。
+``.env`` 中的 ``FESS_THEMES_REF=15.10.x`` 表示从 ``fess-themes`` 中面向 |Fess| 15.10 的分支 ``15.10.x`` 获取主题。
 
 ``.env`` 中的 ``FESS_VERSION=15.10.0`` 和 ``FESS_PLUGINS=fess-webapp-multimodal:15.10.0`` 保持不变。
-插件版本必须与 Fess 版本一致。
+插件版本必须与 |Fess| 版本一致。
 
 设置并启动
 ----------
@@ -224,15 +224,15 @@ CLIP 是一种将文本和图像转换到同一向量空间的模型。
 
 另一方面，即使在搜索词中同时使用 ``filetype:jpg`` 之类的字段指定或标签筛选，也会执行向量搜索，并按该条件进行筛选。
 
-集成到现有 Fess
-===============
+集成到现有 |Fess|
+=================
 
-如果不使用 ``docker-multimodalsearch``，而是集成到现有的 Fess 15.10 中，请按以下步骤操作。
+如果不使用 ``docker-multimodalsearch``，而是集成到现有的 |Fess| 15.10 中，请按以下步骤操作。
 
 1. 安装插件
 -----------
 
-通过以下任一方式安装 ``fess-webapp-multimodal`` 的 15.10.x，然后重启 Fess。
+通过以下任一方式安装 ``fess-webapp-multimodal`` 的 15.10.x，然后重启 |Fess|。
 
 - 管理页面的 [系统] > [插件] > [安装]
 - ``bin/fess-setup install plugin fess-webapp-multimodal:15.10.0``
@@ -266,7 +266,7 @@ CLIP 是一种将文本和图像转换到同一向量空间的模型。
     content_chunker.search.enabled=true
 
 - ``content_chunker.embedding.dimension`` 要与 CLIP 模型输出的维数一致（ViT-B/32 系列为 512）
-- ``content_chunker.search.enabled`` 只在启动时读取，因此设置后请重启 Fess
+- ``content_chunker.search.enabled`` 只在启动时读取，因此设置后请重启 |Fess|
 - 通过启动选项传递时，请使用 ``-Dfess.system.<键名>``。写在 ``fess_config.properties`` 或 ``-Dfess.config.<键名>`` 中会被忽略，而且不会出现警告
 - ``system.properties`` 中的值优先于 ``-Dfess.system.*``。两处都写时，使用文件中的值
 - 在 docker-fess 的 Compose 文件中，``fess01`` 没有卷，执行 ``docker compose down`` 后 ``system.properties`` 会丢失。在 Docker 中，可靠的方法是在环境变量 ``FESS_JAVA_OPTS`` 中列出 ``-Dfess.system.<键名>=<值>``\ （``docker-multimodalsearch`` 的 ``compose.yaml`` 也采用这种方法）
@@ -278,7 +278,7 @@ CLIP 是一种将文本和图像转换到同一向量空间的模型。
 ---------------
 
 向量字段 ``content_chunk_vector`` 的映射是在创建索引时按当时设置的维数创建的。
-如果在进行上述设置之前曾经启动过 Fess，请在 [系统信息] > [维护] 中启用「更新别名」并执行「重新索引」。
+如果在进行上述设置之前曾经启动过 |Fess|，请在 [系统信息] > [维护] 中启用「更新别名」并执行「重新索引」。
 详细信息请参阅 `维护 <https://fess.codelibs.org/zh-cn/stable/admin/maintenance-guide.html>`__。
 
 5. 启用缩略图
@@ -312,8 +312,8 @@ CLIP 是一种将文本和图像转换到同一向量空间的模型。
 
 插件会将本体语义搜索的搜索处理（``semanticChunkSearcher``）替换为 CLIP 用的处理。
 此外，``content_chunker.embedding.name`` 只能设置一个值。
-因此，:doc:`guide-18` 中的文本语义搜索与多模态搜索不能在同一个 Fess 中同时使用。
-如果两者都需要，请分别搭建 Fess。
+因此，:doc:`guide-18` 中的文本语义搜索与多模态搜索不能在同一个 |Fess| 中同时使用。
+如果两者都需要，请分别搭建 |Fess|。
 
 另外，如果通过 ``rank.fusion.searchers`` 限定了所使用的搜索处理，不包含 ``multi_modal`` 时向量搜索会被排除。
 通常请将此设置留空。
@@ -345,13 +345,13 @@ CPU 与 GPU
 - 如果要试用，请使用 ``docker-multimodalsearch`` 的 ``v15.10.0``
 - 将 ``content_chunker.*`` 设置写在 ``system.properties``\ （或 ``-Dfess.system.*``）中
 - 是否使用了向量搜索，可通过搜索 API 的 ``searcher`` 中的 ``multi_modal`` 确认
-- 英语以外的搜索词（如中文）需要多语言模型，并且不能与文本的语义搜索在同一个 Fess 中同时使用
+- 英语以外的搜索词（如中文）需要多语言模型，并且不能与文本的语义搜索在同一个 |Fess| 中同时使用
 
 延伸阅读
 ========
 
 - :doc:`guide-18` — 用向量搜索文本文档（与多模态不同的配置）
-- :doc:`guide-02` — 使用 Docker 运行 Fess 的基础
+- :doc:`guide-02` — 使用 Docker 运行 |Fess| 的基础
 - :doc:`guide-11` — 通过搜索 API 与业务系统集成
 
 参考资料

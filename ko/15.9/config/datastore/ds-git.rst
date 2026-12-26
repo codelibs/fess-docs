@@ -192,7 +192,7 @@ GitHub Personal Access Token
 https://github.com/settings/tokens 에 접속:
 
 1. "Generate new token" → "Generate new token (classic)" 클릭
-2. 토큰명 입력(예: Fess Crawler)
+2. 토큰명 입력(예: |Fess| Crawler)
 3. 범위에서 "repo" 체크
 4. "Generate token" 클릭
 5. 생성된 토큰 복사

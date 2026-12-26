@@ -441,7 +441,7 @@ Berechtigungen und Zugriffskontrolle
 Dropbox-Freigabeberechtigungen abbilden
 ---------------------------------------
 
-Dropbox-Freigabeeinstellungen können auf Fess-Berechtigungen abgebildet werden:
+Dropbox-Freigabeeinstellungen können auf |Fess|-Berechtigungen abgebildet werden:
 
 Parameter:
 

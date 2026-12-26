@@ -29,8 +29,8 @@ TAR.GZ 版的情况
 
     $ ./bin/opensearch -d
 
-启动 Fess
-~~~~~~~~~~
+启动 |Fess|
+~~~~~~~~~~~~
 
 ::
 
@@ -60,10 +60,10 @@ ZIP 版的情况（Windows）
     C:\> cd C:\opensearch-3.4.0
     C:\opensearch-3.4.0> bin\opensearch.bat
 
-启动 Fess
-~~~~~~~~~~
+启动 |Fess|
+~~~~~~~~~~~~
 
-1. 打开 Fess 的安装目录
+1. 打开 |Fess| 的安装目录
 2. 双击 ``bin`` 文件夹中的 ``fess.bat``
 
 或者，从命令提示符::
@@ -78,7 +78,7 @@ RPM/DEB 版的情况 (chkconfig)
 
     $ sudo service opensearch start
 
-启动 Fess::
+启动 |Fess|::
 
     $ sudo service fess start
 
@@ -93,7 +93,7 @@ RPM/DEB 版的情况 (systemd)
 
     $ sudo systemctl start opensearch.service
 
-启动 Fess::
+启动 |Fess|::
 
     $ sudo systemctl start fess.service
 
@@ -133,7 +133,7 @@ Docker 版的情况
 
     http://localhost:8080/
 
-如果正常启动，会显示 Fess 的搜索页面。
+如果正常启动，会显示 |Fess| 的搜索页面。
 
 在命令行确认::
 
@@ -178,7 +178,7 @@ Docker 版::
 
 **URL**: http://localhost:8080/
 
-显示 Fess 的搜索页面。初始状态下，由于未进行爬取配置，不会显示搜索结果。
+显示 |Fess| 的搜索页面。初始状态下，由于未进行爬取配置，不会显示搜索结果。
 
 管理页面
 --------
@@ -292,8 +292,8 @@ Docker 版::
 TAR.GZ/ZIP 版的情况
 -----------------
 
-停止 Fess
-~~~~~~~~~~
+停止 |Fess|
+~~~~~~~~~~~~
 
 终止进程::
 
@@ -310,7 +310,7 @@ TAR.GZ/ZIP 版的情况
 RPM/DEB 版的情况 (chkconfig)
 --------------------------
 
-停止 Fess::
+停止 |Fess|::
 
     $ sudo service fess stop
 
@@ -321,7 +321,7 @@ RPM/DEB 版的情况 (chkconfig)
 RPM/DEB 版的情况 (systemd)
 ------------------------
 
-停止 Fess::
+停止 |Fess|::
 
     $ sudo systemctl stop fess.service
 

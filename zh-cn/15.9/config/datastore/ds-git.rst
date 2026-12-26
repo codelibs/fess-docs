@@ -192,7 +192,7 @@ GitHub Personal Access Token
 访问 https://github.com/settings/tokens:
 
 1. 点击「Generate new token」→「Generate new token (classic)」
-2. 输入令牌名称（例: Fess Crawler）
+2. 输入令牌名称（例: |Fess| Crawler）
 3. 在范围中勾选「repo」
 4. 点击「Generate token」
 5. 复制生成的令牌

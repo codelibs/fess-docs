@@ -22,15 +22,15 @@ Ports par défaut
 
    * - Service
      - Numéro de port
-   * - Application web Fess
+   * - Application web |Fess|
      - 8080
    * - OpenSearch (HTTP)
      - 9201
    * - OpenSearch (Transport)
      - 9301
 
-Modification du port de l'application web Fess
---------------------------------------
+Modification du port de l'application web |Fess|
+------------------------------------------------
 
 Configuration sous Linux
 ~~~~~~~~~~~~~~~~~
@@ -157,7 +157,7 @@ Exclusion d'hôtes spécifiques du proxy
 
 Les paramètres de proxy du crawler ne prennent pas en charge nonProxyHosts.
 Pour exclure des hôtes spécifiques du proxy, utilisez la variable d'environnement ``FESS_NON_PROXY_HOSTS``.
-Ce paramètre est converti en propriété système Java ``http.nonProxyHosts`` et s'applique à toutes les communications HTTP de Fess.
+Ce paramètre est converti en propriété système Java ``http.nonProxyHosts`` et s'applique à toutes les communications HTTP de |Fess|.
 
 ::
 
@@ -180,7 +180,7 @@ Ce paramètre s'applique uniquement aux communications HTTP du crawler. Il ne s'
    Les mots de passe sont stockés sans chiffrement. Configurez les permissions de fichier appropriées.
 
 .. note::
-   Pour utiliser un proxy pour l'ensemble de l'application Fess (y compris SSO, intégration LLM, etc.), utilisez les variables d'environnement ``FESS_PROXY_HOST`` et ``FESS_PROXY_PORT``. Consultez la section « Configuration du proxy via les variables d'environnement » ci-dessous pour plus de détails.
+   Pour utiliser un proxy pour l'ensemble de l'application |Fess| (y compris SSO, intégration LLM, etc.), utilisez les variables d'environnement ``FESS_PROXY_HOST`` et ``FESS_PROXY_PORT``. Consultez la section « Configuration du proxy via les variables d'environnement » ci-dessous pour plus de détails.
 
 Configuration du proxy via les variables d'environnement
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -198,7 +198,7 @@ Pour les packages RPM, configurez dans ``/etc/sysconfig/fess``. Pour les package
 
 .. note::
    Les paramètres ``http.proxy.*`` dans ``fess_config.properties`` sont utilisés comme proxy par défaut du crawler.
-   Pour utiliser un proxy pour l'ensemble de l'application Fess y compris l'authentification SSO et l'intégration LLM, configurez les variables d'environnement ci-dessus.
+   Pour utiliser un proxy pour l'ensemble de l'application |Fess| y compris l'authentification SSO et l'intégration LLM, configurez les variables d'environnement ci-dessus.
 
 Configuration de la communication HTTP
 ============

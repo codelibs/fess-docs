@@ -106,7 +106,7 @@ Enable OpenSearch Security Plugin
 
        SEARCH_ENGINE_HTTP_URL=https://opensearch:9200
 
-   The Windows ZIP package does not read this variable. Remove ``REM`` from the following line of ``bin\fess.in.bat`` (if Fess is registered as a Windows service, register it again)::
+   The Windows ZIP package does not read this variable. Remove ``REM`` from the following line of ``bin\fess.in.bat`` (if |Fess| is registered as a Windows service, register it again)::
 
        set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.search_engine.http_address=https://opensearch:9200
 
@@ -151,7 +151,7 @@ When TLS is terminated at the reverse proxy, also set the following in ``fess_co
 
     session.cookie.secure=true
 
-**Method 2: Configure HTTPS in Fess Itself**
+**Method 2: Configure HTTPS in** |Fess| **Itself**
 
 Add the following to ``tomcat_config.properties``::
 
@@ -351,7 +351,7 @@ Security Best Practices
 Principle of Least Privilege
 -----------------------------
 
-- Do not run Fess and OpenSearch as the root user
+- Do not run |Fess| and OpenSearch as the root user
 - Run with a dedicated user account
 - Grant minimum necessary filesystem permissions
 

@@ -215,7 +215,7 @@ Salesforce Connected App设置
 2. 点击「新建Connected App」
 3. 输入基本信息:
 
-   - Connected App名称: Fess Crawler
+   - Connected App名称: |Fess| Crawler
    - API名称: Fess_Crawler
    - 联系邮箱: your-email@example.com
 

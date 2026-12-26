@@ -221,7 +221,7 @@ Passer ``executor`` à la méthode ``execute()`` du job active le contrôle d'ar
 .. note::
    Un script de tâche planifiée est évalué en tant que script Groovy unique et complet.
    Par conséquent, contrairement aux scripts de data store, vous pouvez utiliser des instructions ``import``, des déclarations ``def`` multi-lignes et des structures de contrôle multi-lignes.
-   Les exemples ci-dessous « Utilisation des classes Java », « Accès aux composants Fess », « Gestion des erreurs » et « Débogage et journalisation » supposent également ce contexte de script complet.
+   Les exemples ci-dessous « Utilisation des classes Java », « Accès aux composants |Fess| », « Gestion des erreurs » et « Débogage et journalisation » supposent également ce contexte de script complet.
 
 Exécution d'un job de crawl
 --------------------
@@ -264,7 +264,7 @@ Exécution séquentielle de plusieurs jobs
 Utilisation des classes Java
 ================
 
-Dans les scripts Groovy, vous pouvez utiliser les bibliothèques standard Java et les classes Fess.
+Dans les scripts Groovy, vous pouvez utiliser les bibliothèques standard Java et les classes |Fess|.
 
 Date et heure
 ----------
@@ -301,10 +301,10 @@ Communication HTTP
    L'accès aux ressources externes affecte les performances,
    utilisez-le au minimum nécessaire.
 
-Accès aux composants Fess
-==============================
+Accès aux composants |Fess|
+================================
 
-Utilisez ``container`` pour accéder aux composants Fess.
+Utilisez ``container`` pour accéder aux composants |Fess|.
 
 System Helper
 ----------------

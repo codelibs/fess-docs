@@ -174,7 +174,7 @@ Para crear una configuración de rastreo web que rastree páginas debajo de http
    * - Elemento de configuración
      - Valor de configuración
    * - Nombre
-     - Fess
+     - |Fess|
    * - URLs
      - https://fess.codelibs.org/
    * - URL a rastrear
@@ -185,7 +185,7 @@ Use los valores predeterminados para los otros valores de configuración.
 Rastreo web de sitios con autenticación web
 --------------------------------------------
 
-Fess admite el rastreo de autenticación BASIC, autenticación DIGEST y autenticación NTLM.
+|Fess| admite el rastreo de autenticación BASIC, autenticación DIGEST y autenticación NTLM.
 Para obtener más detalles sobre la autenticación web, consulte la página de autenticación web.
 
 Redmine

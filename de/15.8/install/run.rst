@@ -29,8 +29,8 @@ Für Hintergrundstart::
 
     $ ./bin/opensearch -d
 
-Start von Fess
-~~~~~~~~~~~~~~
+Start von |Fess|
+~~~~~~~~~~~~~~~~
 
 ::
 
@@ -60,10 +60,10 @@ Oder von der Eingabeaufforderung::
     C:\> cd C:\opensearch-3.8.0
     C:\opensearch-3.8.0> bin\opensearch.bat
 
-Start von Fess
-~~~~~~~~~~~~~~
+Start von |Fess|
+~~~~~~~~~~~~~~~~
 
-1. Öffnen Sie das Fess-Installationsverzeichnis
+1. Öffnen Sie das |Fess|-Installationsverzeichnis
 2. Doppelklicken Sie auf ``fess.bat`` im ``bin``-Ordner
 
 Oder von der Eingabeaufforderung::
@@ -78,7 +78,7 @@ Start von OpenSearch::
 
     $ sudo service opensearch start
 
-Start von Fess::
+Start von |Fess|::
 
     $ sudo service fess start
 
@@ -93,7 +93,7 @@ Start von OpenSearch::
 
     $ sudo systemctl start opensearch.service
 
-Start von Fess::
+Start von |Fess|::
 
     $ sudo systemctl start fess.service
 
@@ -137,7 +137,7 @@ Greifen Sie über den Browser oder mit dem curl-Befehl auf folgende URL zu::
 
     http://localhost:8080/
 
-Bei erfolgreichem Start wird die Fess-Suchseite angezeigt.
+Bei erfolgreichem Start wird die |Fess|-Suchseite angezeigt.
 
 Überprüfung über die Kommandozeile::
 
@@ -186,7 +186,7 @@ Suchseite
 
 **URL**: http://localhost:8080/
 
-Die Fess-Suchseite wird angezeigt. Im Ausgangszustand werden keine Suchergebnisse angezeigt, da noch keine Crawl-Konfiguration vorgenommen wurde.
+Die |Fess|-Suchseite wird angezeigt. Im Ausgangszustand werden keine Suchergebnisse angezeigt, da noch keine Crawl-Konfiguration vorgenommen wurde.
 
 Verwaltungsseite
 ----------------
@@ -335,8 +335,8 @@ Stoppmethoden
 TAR.GZ/ZIP-Version
 ------------------
 
-Stoppen von Fess
-~~~~~~~~~~~~~~~~
+Stoppen von |Fess|
+~~~~~~~~~~~~~~~~~~
 
 Beenden Sie den Prozess mit kill::
 
@@ -353,7 +353,7 @@ Stoppen von OpenSearch::
 RPM/DEB-Version (chkconfig)
 ----------------------------
 
-Stoppen von Fess::
+Stoppen von |Fess|::
 
     $ sudo service fess stop
 
@@ -364,7 +364,7 @@ Stoppen von OpenSearch::
 RPM/DEB-Version (systemd)
 --------------------------
 
-Stoppen von Fess::
+Stoppen von |Fess|::
 
     $ sudo systemctl stop fess.service
 

@@ -32,7 +32,7 @@ Voraussetzungen
 
 Wenn Sie |Fess| mit Docker Compose starten, laufen die folgenden zwei Container:
 
-- **Fess** (``fess01``): das Volltext-Suchsystem selbst
+- |Fess| (``fess01``): das Volltext-Suchsystem selbst
 - **OpenSearch** (``search01``): die Suchmaschine
 
 Das offizielle Docker-Image wird auf der `GitHub Container Registry <https://github.com/codelibs/docker-fess/pkgs/container/fess>`__ veröffentlicht.
@@ -71,11 +71,11 @@ Schritt 2: Überprüfung der Docker Compose-Dateien
 Inhalt von ``compose.yaml``
 ----------------------------
 
-``compose.yaml`` enthält die Konfiguration von Fess selbst (dem ``fess01``-Dienst).
+``compose.yaml`` enthält die Konfiguration von |Fess| selbst (dem ``fess01``-Dienst).
 
 Hauptkonfigurationspunkte:
 
-- **Portnummer**: Port der Fess-Weboberfläche (Standard: 8080)
+- **Portnummer**: Port der |Fess|-Weboberfläche (Standard: 8080)
 - **Umgebungsvariablen**: z. B. das OpenSearch-Verbindungsziel (``SEARCH_ENGINE_HTTP_URL``) oder der Pfad der Wörterbuchdateien (``FESS_DICTIONARY_PATH``)
 - **Startreihenfolge**: Über ``depends_on`` ist konfiguriert, dass der Start erst erfolgt, nachdem OpenSearch (``search01``) einen normalen Zustand erreicht hat
 
@@ -153,7 +153,7 @@ Schritt 3: Starten der Docker-Container
 Grundlegender Start
 --------------------
 
-Starten Sie Fess und OpenSearch mit folgendem Befehl:
+Starten Sie |Fess| und OpenSearch mit folgendem Befehl:
 
 ::
 
@@ -184,7 +184,7 @@ Vergewissern Sie sich, dass folgende Container gestartet sind:
 
 .. tip::
 
-   Der Start kann einige Minuten dauern. Zuerst erreicht OpenSearch (``search01``) einen normalen Zustand, danach startet Fess (``fess01``).
+   Der Start kann einige Minuten dauern. Zuerst erreicht OpenSearch (``search01``) einen normalen Zustand, danach startet |Fess| (``fess01``).
    Überprüfen Sie mit ``docker compose ... ps`` den Status der einzelnen Container; sobald ``fess01`` gestartet ist, können Sie im Browser auf http://localhost:8080/ zugreifen.
 
 Schritt 4: Zugriff über den Browser
@@ -274,7 +274,7 @@ Datenpersistenz
 
 Alle Daten von |Fess| (Index, gecrawlte Dokumente, Benutzerinformationen, Einstellungen usw.) werden in OpenSearch gespeichert.
 Da diese Daten in den Volumes von OpenSearch persistiert werden, bleiben sie auch nach dem Löschen der Container erhalten.
-Der Container von Fess selbst (``fess01``) ist zustandslos und besitzt kein eigenes Volume.
+Der Container von |Fess| selbst (``fess01``) ist zustandslos und besitzt kein eigenes Volume.
 
 Überprüfung der Volumes::
 
@@ -282,7 +282,7 @@ Der Container von Fess selbst (``fess01``) ist zustandslos und besitzt kein eige
 
 Die in ``compose-opensearch3.yaml`` definierten Hauptvolumes:
 
-- ``search01_data``: Indexdaten von OpenSearch (enthält alle Daten von Fess)
+- ``search01_data``: Indexdaten von OpenSearch (enthält alle Daten von |Fess|)
 - ``search01_dictionary``: Wörterbuchdateien
 
 .. note::
@@ -332,7 +332,7 @@ Hauptumgebungsvariablen:
    * - Umgebungsvariable
      - Beschreibung
    * - ``FESS_HEAP_SIZE``
-     - Fess-JVM-Heap-Größe (Standardwert des Docker-Images: 512m)
+     - |Fess|-JVM-Heap-Größe (Standardwert des Docker-Images: 512m)
    * - ``FESS_JAVA_OPTS``
      - Angabe zusätzlicher JVM-Optionen (z. B. Überschreiben von Einstellungen mittels ``-Dfess.config.*``)
    * - ``FESS_PLUGINS``
@@ -340,13 +340,13 @@ Hauptumgebungsvariablen:
    * - ``SEARCH_ENGINE_HTTP_URL``
      - HTTP-Endpunkt von OpenSearch (Standardwert in ``compose.yaml``: ``http://search01:9200``)
    * - ``SEARCH_ENGINE_TYPE``
-     - Der Typ der Suchmaschine (``default``, ``vanilla`` oder ``aws``). ``vanilla`` erfordert ein Image ab Fess 15.9; verwenden Sie bei älteren Images ``cloud`` (siehe :doc:`../config/search-engine-type`). Bei den 15.8-Images gibt nur die ``-noble``-Variante den Wert an Fess weiter.
+     - Der Typ der Suchmaschine (``default``, ``vanilla`` oder ``aws``). ``vanilla`` erfordert ein Image ab |Fess| 15.9; verwenden Sie bei älteren Images ``cloud`` (siehe :doc:`../config/search-engine-type`). Bei den 15.8-Images gibt nur die ``-noble``-Variante den Wert an |Fess| weiter.
    * - ``SEARCH_ENGINE_USERNAME`` / ``SEARCH_ENGINE_PASSWORD``
      - Anmeldedaten für die Verbindung zu einem OpenSearch mit aktivierter Authentifizierung
    * - ``FESS_DICTIONARY_PATH``
      - Pfad der Wörterbuchdateien (mit OpenSearch gemeinsam genutztes Verzeichnis)
    * - ``FESS_PORT``
-     - Port, auf dem Fess innerhalb des Containers lauscht (Standardwert: 8080)
+     - Port, auf dem |Fess| innerhalb des Containers lauscht (Standardwert: 8080)
 
 Beispiel::
 
@@ -369,7 +369,7 @@ Um die Einstellungen in der Docker-Umgebung zu übernehmen, gibt es folgende Met
 Methode 1: Konfigurationsdatei mounten
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``/etc/fess`` enthält auch andere Konfigurationsdateien, die für den Betrieb von Fess erforderlich sind. Wenn Sie dieses Verzeichnis direkt durch ein Mount ersetzen, schlägt der Start fehl.
+``/etc/fess`` enthält auch andere Konfigurationsdateien, die für den Betrieb von |Fess| erforderlich sind. Wenn Sie dieses Verzeichnis direkt durch ein Mount ersetzen, schlägt der Start fehl.
 Verwenden Sie stattdessen das Override-Verzeichnis ``/opt/fess``, das an den Anfang des Klassenpfads angehängt wird (im Ausgangszustand ist es leer).
 
 1. Erstellen Sie auf der Host-Seite ein Verzeichnis zur Bereitstellung der Konfigurationsdatei::
@@ -473,13 +473,13 @@ Das ``docker-fess``-Repository enthält neben den oben genannten weitere Compose
    * - ``compose-dashboards3.yaml``
      - Fügt OpenSearch Dashboards hinzu (Port 5601, für die Datenvisualisierung)
    * - ``compose-minio.yaml``
-     - Fügt MinIO (Objektspeicher) hinzu und verwendet es als Speicherziel für die Speicherfunktion von Fess
+     - Fügt MinIO (Objektspeicher) hinzu und verwendet es als Speicherziel für die Speicherfunktion von |Fess|
    * - ``vanilla/``
-     - Konfiguration mit einem reinen OpenSearch ohne die CodeLibs-Plugins (``SEARCH_ENGINE_TYPE=vanilla``; erfordert ein Image ab Fess 15.9, bei älteren Images ``cloud`` verwenden). Einige Funktionen wie die Wörterbuchverwaltung stehen nicht zur Verfügung (siehe :doc:`../config/search-engine-type`)
+     - Konfiguration mit einem reinen OpenSearch ohne die CodeLibs-Plugins (``SEARCH_ENGINE_TYPE=vanilla``; erfordert ein Image ab |Fess| 15.9, bei älteren Images ``cloud`` verwenden). Einige Funktionen wie die Wörterbuchverwaltung stehen nicht zur Verfügung (siehe :doc:`../config/search-engine-type`)
    * - ``snapshot/``
      - Konfiguration mit Entwicklungs-(Snapshot-)Images (einschließlich Cluster-Konfigurationen und der Kombination mit Elasticsearch 8)
    * - ``multi-instance/``
-     - Konfiguration zum Starten mehrerer Fess-Instanzen, die sich ein einzelnes OpenSearch teilen
+     - Konfiguration zum Starten mehrerer |Fess|-Instanzen, die sich ein einzelnes OpenSearch teilen
 
 Konfiguration des Docker-Netzwerks
 --------------------------------------
@@ -590,14 +590,14 @@ Häufig gestellte Fragen
 F: Wie viel Speicherplatz wird für den Download der Images benötigt?
 ------------------------------------------------------------------------
 
-A: Die Images von Fess und OpenSearch werden beim ersten Start heruntergeladen und benötigen zusammen einige GB an Speicherplatz.
+A: Die Images von |Fess| und OpenSearch werden beim ersten Start heruntergeladen und benötigen zusammen einige GB an Speicherplatz.
 Je nach Netzwerkumgebung kann der Download einige Zeit in Anspruch nehmen.
 
 F: Ist ein Betrieb unter Kubernetes möglich?
 -----------------------------------------------
 
-A: Ja. CodeLibs veröffentlicht ein `Helm-Chart für Fess <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__ für Fess 15.10.
-Standardmäßig stellt es Fess zusammen mit einem OpenSearch mit einem einzelnen Knoten bereit.
+A: Ja. CodeLibs veröffentlicht ein `Helm-Chart für Fess <https://github.com/codelibs/helm-charts/tree/main/charts/fess>`__ für |Fess| 15.10.
+Standardmäßig stellt es |Fess| zusammen mit einem OpenSearch mit einem einzelnen Knoten bereit.
 
 ::
 
@@ -628,6 +628,6 @@ F: Ist eine Multi-Node-Konfiguration möglich?
 -------------------------------------------------
 
 A: Ja, das ist möglich. Anhand von ``snapshot/compose-cluster.yaml`` im ``docker-fess``-Repository können Sie OpenSearch mit mehreren Knoten konfigurieren,
-oder anhand von ``multi-instance/`` mehrere Fess-Instanzen konfigurieren, die sich ein einzelnes OpenSearch teilen.
+oder anhand von ``multi-instance/`` mehrere |Fess|-Instanzen konfigurieren, die sich ein einzelnes OpenSearch teilen.
 Für Produktionsumgebungen wird jedoch die Verwendung von Orchestrierungs-Tools wie Kubernetes empfohlen.
 Wenn Sie mehrere |Fess|-Instanzen hinter einem Load Balancer betreiben, finden Sie unter :doc:`../config/session-store`, wie Sie HTTP-Sitzungen zwischen ihnen teilen.

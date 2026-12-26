@@ -69,7 +69,7 @@ Java 21 이상이 표시되는지 확인하십시오.
        > cd C:\fess-15.9.0
        > bin\fess-setup install opensearch
 
-   이 방법으로 설치한 OpenSearch 는 ``bin\fess.in.bat`` 이 찾아서 그 ``config\dictionary`` 디렉터리를 |Fess| 에 전달하므로, OpenSearch 를 같은 호스트에서 실행하는 한 단계 2 의 「Fess 설정」은 변경할 필요가 없습니다. 명령은 추가한 설정과, ``bin\fess.in.bat`` 이 이 설치를 찾을 수 있는지를 표시합니다. OpenSearch 가 ``localhost`` 이외의 주소에서 수신 대기하기 전에 「OpenSearch 설정」의 경고를 확인하십시오.
+   이 방법으로 설치한 OpenSearch 는 ``bin\fess.in.bat`` 이 찾아서 그 ``config\dictionary`` 디렉터리를 |Fess| 에 전달하므로, OpenSearch 를 같은 호스트에서 실행하는 한 단계 2 의 「|Fess| 설정」은 변경할 필요가 없습니다. 명령은 추가한 설정과, ``bin\fess.in.bat`` 이 이 설치를 찾을 수 있는지를 표시합니다. OpenSearch 가 ``localhost`` 이외의 주소에서 수신 대기하기 전에 「OpenSearch 설정」의 경고를 확인하십시오.
 
    절차를 하나씩 확인하려는 경우나 기존 OpenSearch 를 사용하는 경우에는 아래를 따르십시오.
    기존 OpenSearch 에 플러그인만 설치하려면
@@ -157,11 +157,11 @@ OpenSearch 설정
    OpenSearch의 힙 크기는 ``config\jvm.options`` 의 ``-Xms`` / ``-Xmx`` 로 설정합니다.
    사용 가능한 물리 메모리의 절반 이하이며 32GB 미만을 기준으로, ``-Xms`` 와 ``-Xmx`` 에는 동일한 값을 지정할 것을 권장합니다.
 
-단계 2: Fess 설치
-=============================
+단계 2: |Fess| 설치
+===============================
 
-Fess 다운로드
------------------
+|Fess| 다운로드
+-------------------
 
 1. `다운로드 사이트 <https://fess.codelibs.org/ko/downloads.html>`__ 에서 Windows용 ZIP 패키지를 다운로드합니다.
 
@@ -175,8 +175,8 @@ Fess 다운로드
 
       경로에 한국어나 공백 문자가 포함되지 않은 디렉터리를 선택할 것을 권장합니다.
 
-Fess 설정
-----------
+|Fess| 설정
+------------
 
 ``bin\fess-setup install opensearch`` 로 |Fess| 디렉터리의 ``opensearch\`` 에 설치하고 같은 호스트에서 실행하는 OpenSearch 라면 여기서 설정할 필요가 없습니다. 위의 절차로 OpenSearch 를 설치한 경우, OpenSearch 를 다른 호스트에서 실행하는 경우, ``opensearch\`` 에 ``bin\fess-setup`` 으로 설치한 OpenSearch 가 두 개 이상 있는 경우 등에는 다음과 같이 연결 대상을 설정합니다.
 
@@ -263,7 +263,7 @@ Windows 서비스로 등록(옵션)
 
 .. note::
 
-   - ``service.bat`` 는 내부에서 ``bin\fess.in.bat`` 를 읽어 들이므로 "Fess 설정"에서 수행한 외부 OpenSearch 연결 설정이 서비스에도 반영됩니다.
+   - ``service.bat`` 는 내부에서 ``bin\fess.in.bat`` 를 읽어 들이므로 "|Fess| 설정"에서 수행한 외부 OpenSearch 연결 설정이 서비스에도 반영됩니다.
    - 기본 시작 유형은 "수동"입니다. 시스템 시작 시 자동으로 시작하려면 서비스 등록 전에 환경 변수 ``FESS_START_TYPE`` 을 ``auto`` 로 설정하거나, 등록 후 "서비스" 관리 도구(``services.msc``)에서 시작 유형을 "자동"으로 변경하십시오.
    - ``service.bat`` 로 등록할 수 있는 것은 |Fess| 서비스뿐입니다. OpenSearch를 서비스로 등록하는 경우에는 OpenSearch가 제공하는 절차를 참조하십시오.
 
@@ -279,7 +279,7 @@ Windows Defender 방화벽에서 필요한 포트를 개방합니다.
    - 규칙 유형: 포트
    - 프로토콜 및 포트: TCP, 8080
    - 작업: 연결 허용
-   - 이름: Fess Web Interface
+   - 이름: |Fess| Web Interface
 
 또는 PowerShell에서 실행::
 

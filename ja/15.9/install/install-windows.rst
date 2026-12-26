@@ -69,7 +69,7 @@ Java 21 以降が表示されることを確認してください。
        > cd C:\fess-15.9.0
        > bin\fess-setup install opensearch
 
-   この方法で導入した OpenSearch は ``bin\fess.in.bat`` が見つけ、その ``config\dictionary`` ディレクトリを |Fess| に渡すため、OpenSearch を同じホストで動かす限り、ステップ 2 の「Fess の設定」で変更は必要ありません。コマンドは、追加した設定と、 ``bin\fess.in.bat`` がこのインストールを見つけられるかどうかを表示します。OpenSearch を ``localhost`` 以外のアドレスで待ち受けさせる前に、「OpenSearch の設定」の警告を確認してください。
+   この方法で導入した OpenSearch は ``bin\fess.in.bat`` が見つけ、その ``config\dictionary`` ディレクトリを |Fess| に渡すため、OpenSearch を同じホストで動かす限り、ステップ 2 の「|Fess| の設定」で変更は必要ありません。コマンドは、追加した設定と、 ``bin\fess.in.bat`` がこのインストールを見つけられるかどうかを表示します。OpenSearch を ``localhost`` 以外のアドレスで待ち受けさせる前に、「OpenSearch の設定」の警告を確認してください。
 
    手順を個別に確認したい場合や、既存の OpenSearch を使う場合は、以下に従ってください。
    既存の OpenSearch にプラグインだけを入れる場合は
@@ -157,11 +157,11 @@ OpenSearch の設定
    OpenSearch のヒープサイズは、``config\jvm.options`` の ``-Xms`` / ``-Xmx`` で設定します。
    利用可能な物理メモリの半分以下、かつ 32GB 未満を目安に、``-Xms`` と ``-Xmx`` には同じ値を指定することを推奨します。
 
-ステップ 2: Fess のインストール
-=============================
+ステップ 2: |Fess| のインストール
+=================================
 
-Fess のダウンロード
------------------
+|Fess| のダウンロード
+---------------------
 
 1. `ダウンロードサイト <https://fess.codelibs.org/ja/downloads.html>`__ から Windows 用の ZIP パッケージをダウンロードします。
 
@@ -175,8 +175,8 @@ Fess のダウンロード
 
       パスに日本語や空白文字が含まれないディレクトリを選択することを推奨します。
 
-Fess の設定
-----------
+|Fess| の設定
+-------------
 
 ``bin\fess-setup install opensearch`` で |Fess| のディレクトリの ``opensearch\`` に導入し、同じホストで動かしている OpenSearch であれば、ここでの設定は必要ありません。上記の手順で OpenSearch を導入した場合、OpenSearch を別のホストで実行している場合、 ``opensearch\`` に ``bin\fess-setup`` で導入した OpenSearch が 2 つ以上ある場合などは、以下のとおり接続先を設定します。
 
@@ -263,7 +263,7 @@ Windows サービスとしての登録（オプション）
 
 .. note::
 
-   - ``service.bat`` は内部で ``bin\fess.in.bat`` を読み込むため、「Fess の設定」で行った外部 OpenSearch への接続設定はサービスにも反映されます。
+   - ``service.bat`` は内部で ``bin\fess.in.bat`` を読み込むため、「|Fess| の設定」で行った外部 OpenSearch への接続設定はサービスにも反映されます。
    - 既定のスタートアップの種類は「手動」です。システム起動時に自動的に開始するには、サービス登録前に環境変数 ``FESS_START_TYPE`` を ``auto`` に設定するか、登録後に「サービス」管理ツール (``services.msc``) でスタートアップの種類を「自動」に変更してください。
    - ``service.bat`` で登録できるのは |Fess| サービスのみです。OpenSearch をサービスとして登録する場合は、OpenSearch が提供する手順を参照してください。
 
@@ -279,7 +279,7 @@ Windows Defender ファイアウォールで、必要なポートを開放しま
    - 規則の種類: ポート
    - プロトコルおよびポート: TCP、8080
    - 操作: 接続を許可する
-   - 名前: Fess Web Interface
+   - 名前: |Fess| Web Interface
 
 または、PowerShell で実行::
 

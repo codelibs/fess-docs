@@ -189,7 +189,7 @@ Importation du projet
 1. Lancez Eclipse
 2. Sélectionnez ``File`` > ``Import``
 3. Sélectionnez ``Maven`` > ``Existing Maven Projects``
-4. Spécifiez le répertoire du code source Fess
+4. Spécifiez le répertoire du code source |Fess|
 5. Cliquez sur ``Finish``
 
 Configuration de l'exécution
@@ -199,7 +199,7 @@ Configuration de l'exécution
 2. Cliquez droit sur ``Java Application`` et sélectionnez ``New Configuration``
 3. Configurez ce qui suit :
 
-   - **Name** : Fess Boot
+   - **Name** : |Fess| Boot
    - **Project** : fess
    - **Main class** : ``org.codelibs.fess.FessBoot``
 
@@ -222,7 +222,7 @@ Importation du projet
 
 1. Lancez IntelliJ IDEA
 2. Sélectionnez ``Open``
-3. Sélectionnez ``pom.xml`` du répertoire du code source Fess
+3. Sélectionnez ``pom.xml`` du répertoire du code source |Fess|
 4. Cliquez sur ``Open as Project``
 5. Il sera automatiquement importé comme projet Maven
 
@@ -233,7 +233,7 @@ Configuration de l'exécution
 2. Cliquez sur le bouton ``+`` et sélectionnez ``Application``
 3. Configurez ce qui suit :
 
-   - **Name** : Fess Boot
+   - **Name** : |Fess| Boot
    - **Module** : fess
    - **Main class** : ``org.codelibs.fess.FessBoot``
    - **JRE** : Java 21
@@ -264,7 +264,7 @@ Ouvrir le projet
 
 1. Lancez VS Code
 2. Sélectionnez ``File`` > ``Open Folder``
-3. Sélectionnez le répertoire du code source Fess
+3. Sélectionnez le répertoire du code source |Fess|
 
 Obtention du code source
 ==============
@@ -288,7 +288,7 @@ Pour utiliser SSH :
 
 .. tip::
 
-   Pour développer en forkant, forkez d'abord le dépôt Fess sur GitHub,
+   Pour développer en forkant, forkez d'abord le dépôt |Fess| sur GitHub,
    puis clonez le dépôt forké :
 
    .. code-block:: bash
@@ -303,7 +303,7 @@ Compilation du projet
 Téléchargement des plugins OpenSearch
 ---------------------------------
 
-Les plugins OpenSearch sont nécessaires pour exécuter Fess.
+Les plugins OpenSearch sont nécessaires pour exécuter |Fess|.
 Téléchargez-les avec la commande suivante :
 
 .. code-block:: bash
@@ -340,8 +340,8 @@ Si la compilation réussit, le message suivant s'affiche :
     [INFO] Total time: xx:xx min
     [INFO] Finished at: 2024-xx-xxTxx:xx:xx+09:00
 
-Exécution de Fess
-==========
+Exécution de |Fess|
+===================
 
 Exécution depuis la ligne de commande
 --------------------
@@ -383,7 +383,7 @@ Cas de VS Code
 Vérification du démarrage
 --------
 
-Le démarrage de Fess prend 1 à 2 minutes.
+Le démarrage de |Fess| prend 1 à 2 minutes.
 Une fois le démarrage terminé, vous pouvez vérifier le fonctionnement en accédant aux URL suivantes dans le navigateur :
 
 - **Écran de recherche** : http://localhost:8080/
@@ -438,9 +438,9 @@ Cas de VS Code
 Débogage à distance
 --------------
 
-Vous pouvez également connecter un débogueur à Fess démarré depuis la ligne de commande.
+Vous pouvez également connecter un débogueur à |Fess| démarré depuis la ligne de commande.
 
-Ajoutez ce qui suit à ``FESS_JAVA_OPTS`` dans ``bin/fess.in.sh`` et démarrez Fess :
+Ajoutez ce qui suit à ``FESS_JAVA_OPTS`` dans ``bin/fess.in.sh`` et démarrez |Fess| :
 
 .. code-block:: bash
 

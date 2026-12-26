@@ -431,7 +431,7 @@ API 할당량 오류
 Google Drive 공유 권한 반영
 ----------------------------
 
-Google Drive 공유 설정을 Fess 권한에 반영:
+Google Drive 공유 설정을 |Fess| 권한에 반영:
 
 파라미터:
 

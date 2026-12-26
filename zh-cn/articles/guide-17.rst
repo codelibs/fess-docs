@@ -1,27 +1,27 @@
-=================
-通过插件扩展 Fess
-=================
+===================
+通过插件扩展 |Fess|
+===================
 
 前言
 ====
 
 如果没有适合公司内部自有系统的 ``fess-ds-*`` 插件，或者想在所有文档注册之前对其进行加工，就需要自己编写插件。
-本文面向 Java 开发者，说明如何基于官方模板创建可在 Fess 15.10 上运行的插件，并完成安装和运行确认。
+本文面向 Java 开发者，说明如何基于官方模板创建可在 |Fess| 15.10 上运行的插件，并完成安装和运行确认。
 
 按照本文的步骤操作后，您将能够：
 
-- 理解插件的种类，以及 Fess 区分它们的机制
-- 基于 ``fess-ds-example`` 构建数据存储插件，将其加入 Fess 并注册文档
+- 理解插件的种类，以及 |Fess| 区分它们的机制
+- 基于 ``fess-ds-example`` 构建数据存储插件，将其加入 |Fess| 并注册文档
 - 基于 ``fess-ingest-example`` 创建在注册前加工文档的 Ingester
 
-本文假定可以使用 Java 21 和 Maven 3，并且 Fess 15.10 已在运行（:doc:`guide-02`）。
+本文假定可以使用 Java 21 和 Maven 3，并且 |Fess| 15.10 已在运行（:doc:`guide-02`）。
 数据存储设置界面的用法在 :doc:`datastore-basics` 中说明，先阅读该文会更容易理解本文的步骤。
 
 插件的种类
 ==========
 
-插件是 jar 文件，放置在 Fess 安装目录的 ``app/WEB-INF/plugin/`` 中。
-Fess 根据 jar 文件名的开头部分（前缀）判断插件的种类（``PluginHelper.ArtifactType``）。
+插件是 jar 文件，放置在 |Fess| 安装目录的 ``app/WEB-INF/plugin/`` 中。
+|Fess| 根据 jar 文件名的开头部分（前缀）判断插件的种类（``PluginHelper.ArtifactType``）。
 15.10 中的种类如下。
 
 .. list-table::
@@ -114,9 +114,9 @@ pom.xml
         </dependency>
     </dependencies>
 
-``fess-parent`` 的版本要与安装插件的 Fess 版本一致。
-在 ``fess-parent`` 15.10.0 中，\ ``fess.version`` 为 ``15.10.0``\ ，因此会针对 Fess 15.10.0 的 API 进行编译。
-Fess 本体和 OpenSearch 的类在运行时由 Fess 提供，因此设为 ``provided``\ 。
+``fess-parent`` 的版本要与安装插件的 |Fess| 版本一致。
+在 ``fess-parent`` 15.10.0 中，\ ``fess.version`` 为 ``15.10.0``\ ，因此会针对 |Fess| 15.10.0 的 API 进行编译。
+|Fess| 本体和 OpenSearch 的类在运行时由 |Fess| 提供，因此设为 ``provided``\ 。
 实际的 ``pom.xml`` 中还有其他依赖项和构建设置，请先直接使用。
 ``fess`` 的 jar 不是从 Maven Central 获取，而是从 ``fess-parent`` 声明的 CodeLibs 仓库（\ ``https://maven.codelibs.org/release/``\ ）获取。
 在使用代理或镜像的环境中，请确保可以访问该仓库。
@@ -197,7 +197,7 @@ Fess 本体和 OpenSearch 的类在运行时由 Fess 提供，因此设为 ``pro
 DI 配置文件
 -----------
 
-仅创建类并不会被 Fess 加载。
+仅创建类并不会被 |Fess| 加载。
 需要在 ``src/main/resources/fess_ds++.xml`` 中将其注册为组件。
 
 .. code-block:: xml
@@ -211,7 +211,7 @@ DI 配置文件
         </component>
     </components>
 
-DI 容器（Lasta Di）会将类路径上的 ``fess_ds++.xml`` 合并到 Fess 本体的 ``fess_ds.xml`` 中。
+DI 容器（Lasta Di）会将类路径上的 ``fess_ds++.xml`` 合并到 |Fess| 本体的 ``fess_ds.xml`` 中。
 通过 ``<postConstruct name="register">``\ ，组件生成后会调用 ``AbstractDataStore.register()``\ ，并以 ``getName()`` 的名称注册。
 如果更改了类名或包名，请同时修改 ``class`` 属性。
 
@@ -223,7 +223,7 @@ DI 容器（Lasta Di）会将类路径上的 ``fess_ds++.xml`` 合并到 Fess �
     $ mvn clean package
 
 ``target/`` 中会生成 3 个 jar。
-要放入 Fess 的是不带 ``-sources`` 或 ``-javadoc`` 的 ``fess-ds-example-15.10.0-SNAPSHOT.jar``\ 。
+要放入 |Fess| 的是不带 ``-sources`` 或 ``-javadoc`` 的 ``fess-ds-example-15.10.0-SNAPSHOT.jar``\ 。
 可以用 ``unzip -l`` 确认其中包含 ``fess_ds++.xml`` 和 ``ExampleDataStore.class``\ 。
 
 安装
@@ -234,7 +234,7 @@ DI 容器（Lasta Di）会将类路径上的 ``fess_ds++.xml`` 合并到 Fess �
 1. 在 [系统] > [插件] 中点击 [安装]
 2. [远程] 选项卡的下拉列表保持为第一项 ``-``\ 。如果选择了其他插件，安装的将是那个插件
 3. 在 [本地] 选项卡的「Jar文件」中选择构建好的 jar，然后点击 [安装]
-4. 重启 Fess
+4. 重启 |Fess|
 
 上传的 jar 以 ``<名称>-<版本>.jar`` 的形式保存在 ``app/WEB-INF/plugin/`` 中。
 由于从文件名中读取名称和版本，请不要更改 Maven 生成的文件名，直接上传。
@@ -253,7 +253,7 @@ jar 放置在容器内，因此用 ``down`` 和 ``up`` 重新创建容器后会�
 
 重启后，打开 [爬虫] > [数据存储] > [新建]，确认「处理程序名称」下拉列表中有 ``ExampleDataStore``\ 。
 这些候选项由 ``app/WEB-INF/plugin/`` 中文件名以 ``fess-ds`` 开头的 jar 生成。
-Fess 读取 jar 中的 ``fess_ds++.xml``\ ，将 ``class`` 属性中所写类的简单名称作为候选项（缓存 60 秒）。
+|Fess| 读取 jar 中的 ``fess_ds++.xml``\ ，将 ``class`` 属性中所写类的简单名称作为候选项（缓存 60 秒）。
 如果没有显示，请检查 jar 的文件名、jar 中的 ``fess_ds++.xml`` 以及是否已重启。
 
 创建数据存储设置
@@ -377,20 +377,20 @@ Fess 读取 jar 中的 ``fess_ds++.xml``\ ，将 ``class`` 属性中所写类的
 
 - 修改 ``target`` 后务必将其返回。返回值会原样传给下一个 Ingester 和索引器，且没有 ``null`` 检查。返回 ``null`` 并不会排除该文档，而是会破坏注册处理
 - 多个 Ingester 按 ``priority`` 从小到大的顺序执行（默认值为 99）。下一个 Ingester 会接收前一个 Ingester 修改后的 ``target``
-- 如果 ``process`` 中发生异常，Fess 会在日志中输出 WARN 并继续执行下一个 Ingester。文档的注册不会停止。异常发生前对 ``target`` 所做的修改会保留
+- 如果 ``process`` 中发生异常，|Fess| 会在日志中输出 WARN 并继续执行下一个 Ingester。文档的注册不会停止。异常发生前对 ``target`` 所做的修改会保留
 
 运行确认方法是：再次运行在上文“确认运行”中创建的数据存储设置的作业。
 Ingester 在爬虫进程中运行，因此如果 ``fess-crawler.log`` 中每个文档都输出了 ``DATASTORE CRAWL:`` 行，就说明它已被调用。
 仓库中的 ``ExampleIngester`` 也会将 Web、文件爬取的文档以 ``WEB/FILE CRAWL:`` 逐条输出到日志。
-由于它作用于所有爬取，确认完成后请在 [系统] > [插件] 中删除，并重启 Fess。
+由于它作用于所有爬取，确认完成后请在 [系统] > [插件] 中删除，并重启 |Fess|。
 
-升级 Fess 时
-============
+升级 |Fess| 时
+==============
 
-插件要使用与安装目标 Fess 相同次版本的 ``fess-parent`` 构建（Fess 15.10 则为 15.10.x）。
-已公开的插件也针对 Fess 的每个次版本发布了对应的版本。
+插件要使用与安装目标 |Fess| 相同次版本的 ``fess-parent`` 构建（|Fess| 15.10 则为 15.10.x）。
+已公开的插件也针对 |Fess| 的每个次版本发布了对应的版本。
 
-将 Fess 升级到下一个次版本时，请将 ``pom.xml`` 中 ``fess-parent`` 的版本改为对应版本并重新构建。
+将 |Fess| 升级到下一个次版本时，请将 ``pom.xml`` 中 ``fess-parent`` 的版本改为对应版本并重新构建。
 已确认为 15.9.0 构建的 jar 在 15.10 上也可以安装、启动和爬取，但不保证兼容性，并且 ``bin/fess-setup check`` 会报告 FAIL。使用 ``fess-crawler`` 类的插件需要重新构建。
 在 [系统] > [插件] 列表中删除旧的 jar，安装新的 jar 后重启。
 ``bin/fess-setup upgrade plugins`` 是从插件仓库获取新版本的机制，因此无法用这种方法更新仓库中没有的自制插件。

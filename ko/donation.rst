@@ -6,8 +6,8 @@
 =======================
 
 본 프로젝트 운영은 `N2SM, Inc. <https://www.n2sm.net/>`__
-으로부터 지원을 받고 있습니다. Fess
-의 인지도 향상을 위해 광고비 출자도 받고 있습니다. Fess
+으로부터 지원을 받고 있습니다. |Fess|
+의 인지도 향상을 위해 광고비 출자도 받고 있습니다. |Fess|
 를 더 많은 분들이 이용할 수 있도록 프로젝트 지원 기부를 모집하고 있습니다.
 
 |image0|
@@ -18,12 +18,12 @@
 본 사이트 광고에 대하여
 ======================
 
-Fess 프로젝트 사이트에서는 AdSense에 의한 광고를 게재하고 있습니다.
-AdSense로 얻어지는 수익은 Fess
+|Fess| 프로젝트 사이트에서는 AdSense에 의한 광고를 게재하고 있습니다.
+AdSense로 얻어지는 수익은 |Fess|
 의 인지도 향상과 보급을 위해 광고비로 그대로 AdWords
 에 투자됩니다.
 
-AdSense 이외에도 Fess
+AdSense 이외에도 |Fess|
 의 보급에 관한 좋은 아이디어 등이 있으시면 꼭 알려주시기 바랍니다.
 
 .. |image0| image:: https://www.paypalobjects.com/ja_JP/i/scr/pixel.gif

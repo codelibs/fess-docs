@@ -32,7 +32,7 @@ Microsoft 365コネクタは、Microsoft 365サービス（OneDrive、OneNote、
 1. プラグインのインストールが必要です
 2. Azure ADアプリケーション登録が必要です
 3. Microsoft Graph API権限の設定と管理者同意が必要です
-4. Java 21以上、Fess 15.2.0以上
+4. Java 21以上、|Fess| 15.2.0以上
 
 プラグインのインストール
 ------------------------

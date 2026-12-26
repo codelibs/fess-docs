@@ -8,14 +8,14 @@ Overview
 For Java applications, you need to configure the maximum heap memory used by each process.
 In |Fess|, memory configuration is performed for the following three components:
 
-- Fess Web Application
+- |Fess| Web Application
 - Crawler Process
 - OpenSearch
 
 Proper memory configuration enables improved performance and stable operation.
 
-Fess Web Application Memory Configuration
-==========================================
+|Fess| Web Application Memory Configuration
+============================================
 
 When Configuration is Needed
 -----------------------------
@@ -308,8 +308,8 @@ Memory Monitoring and Tuning
 Checking Memory Usage
 ---------------------
 
-Fess Memory Usage
-~~~~~~~~~~~~~~~~~
+|Fess| Memory Usage
+~~~~~~~~~~~~~~~~~~~
 
 You can check this on the "System Information" page in the administration screen.
 
@@ -333,7 +333,7 @@ Signs of Memory Shortage
 
 If the following symptoms appear, there may be a memory shortage.
 
-**Fess Web Application:**
+|Fess| **Web Application:**
 
 - Slow response
 - ``OutOfMemoryError`` recorded in logs
@@ -399,7 +399,7 @@ Troubleshooting
 OutOfMemoryError Occurs
 ------------------------
 
-**Fess Web Application:**
+|Fess| **Web Application:**
 
 1. Increase ``FESS_HEAP_SIZE``.
 2. Limit concurrent access count.

@@ -7,9 +7,9 @@
 
 当日语会议纪要、英语技术规格书和中文市场报告并存于同一台文件服务器或同一个内部网站上时，就会出现这样的声音：“英语文档能搜到，日语的活用形却匹配不上”“只想搜索中文文档”“想用日语词语找到用英语写的资料”。
 
-Fess 无需特别配置即可搜索任何语言的文档。
+|Fess| 无需特别配置即可搜索任何语言的文档。
 但是，如果不清楚哪种语言的分析在何处生效就往词典里添加条目，搜索结果并不会改变。
-本文以配置文件中的实际值为依据，说明 Fess 15.10 如何为多语言文档建立索引以及如何进行搜索。
+本文以配置文件中的实际值为依据，说明 |Fess| 15.10 如何为多语言文档建立索引以及如何进行搜索。
 在此基础上，让您能够完成以下操作：
 
 - 确认每个文档被判定的语言，并用 ``lang:`` 按语言筛选搜索
@@ -22,8 +22,8 @@ Fess 无需特别配置即可搜索任何语言的文档。
 索引的机制：通用字段与语言专用字段
 ==================================
 
-在 Fess 的索引中，正文和标题以两种形式存储。
-其定义位于 Fess 自带的 ``fess_indices/fess.json`` （分析器）和 ``fess_indices/fess/doc.json`` （映射）中。
+在 |Fess| 的索引中，正文和标题以两种形式存储。
+其定义位于 |Fess| 自带的 ``fess_indices/fess.json`` （分析器）和 ``fess_indices/fess/doc.json`` （映射）中。
 
 .. list-table::
    :header-rows: 1
@@ -153,7 +153,7 @@ Fess 无需特别配置即可搜索任何语言的文档。
 - 汉字多、假名少的日语短文档，有时会被判定为 ``zh-cn`` 等
 
 还有将所有 HTML 或所有文件视为同一种语言的设置。
-如果为 ``crawler.document.html.default.lang`` 和 ``crawler.document.file.default.lang`` 设置了值，就不会使用 ``<html lang>`` 和自动判定，Fess 的全部爬取都会固定为该语言。
+如果为 ``crawler.document.html.default.lang`` 和 ``crawler.document.file.default.lang`` 设置了值，就不会使用 ``<html lang>`` 和自动判定，|Fess| 的全部爬取都会固定为该语言。
 在文档语言混杂的环境中，请保持为空。
 
 确定搜索语言：``query.default.languages``
@@ -172,7 +172,7 @@ Fess 无需特别配置即可搜索任何语言的文档。
 相应地，通过「首选语言」把特定语言排到前面的操作将不再生效。
 如果以日语文档为主，也可以像 ``query.default.languages=ja`` 这样只指定一种语言。
 
-将设置写入 ``fess_config.properties``，然后重启 Fess。
+将设置写入 ``fess_config.properties``，然后重启 |Fess|。
 文件位置在 ZIP 版中为 ``app/WEB-INF/classes/fess_config.properties``，在 RPM/DEB 版中为 ``/etc/fess/fess_config.properties``。
 使用 Docker 时，将其作为 JVM 选项添加到 ``compose.yaml`` 中 ``fess01`` 的 ``environment``，然后重新创建容器。
 

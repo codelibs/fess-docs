@@ -125,7 +125,7 @@ Registro de aplicación en Azure Portal
       * - Configuración
         - Valor
       * - Nombre
-        - Cualquier nombre (ej: Fess SSO)
+        - Cualquier nombre (ej: |Fess| SSO)
       * - Tipos de cuenta compatibles
         - "Solo cuentas en este directorio organizativo"
       * - Plataforma
@@ -175,7 +175,7 @@ Configurar permisos de API
 Información a obtener
 ---------------------
 
-La siguiente información se utiliza para la configuración de Fess:
+La siguiente información se utiliza para la configuración de |Fess|:
 
 - **ID de aplicación (Cliente)**: En la página Información general, como "ID de aplicación (cliente)"
 - **ID del tenant**: En la página Información general, como "ID de directorio (tenant)" o en formato ``xxx.onmicrosoft.com``
@@ -262,8 +262,8 @@ Solución de problemas
 Problemas comunes y soluciones
 ------------------------------
 
-No se puede regresar a Fess después de la autenticación
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+No se puede regresar a |Fess| después de la autenticación
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Verifique que la URI de redirección esté configurada correctamente en el registro de aplicaciones del portal Azure
 - Asegúrese de que el valor de ``entraid.reply.url`` coincida exactamente con la configuración del portal Azure

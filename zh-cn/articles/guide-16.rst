@@ -1,6 +1,6 @@
-==================================
-用代码管理 Fess 配置并重建相同环境
-==================================
+====================================
+用代码管理 |Fess| 配置并重建相同环境
+====================================
 
 前言
 ====
@@ -8,8 +8,8 @@
 在管理界面中逐步积累的设置，事后无法追溯是谁在什么时候改了什么。
 把在测试环境中验证过的设置搬到生产环境时，也只能手动重复同样的界面操作。
 
-本文将 Fess 15.10 的设置写成 Git 仓库中的文件，用脚本将其应用到新启动的 Docker 环境，并一直进行到确认设置已经生效为止。
-使用的是 docker-fess 的 Compose 文件、Fess 的管理 API（Admin API）以及它的 CLI 工具 fessctl。
+本文将 |Fess| 15.10 的设置写成 Git 仓库中的文件，用脚本将其应用到新启动的 Docker 环境，并一直进行到确认设置已经生效为止。
+使用的是 docker-fess 的 Compose 文件、|Fess| 的管理 API（Admin API）以及它的 CLI 工具 fessctl。
 
 本文不涉及备份的范围和恢复步骤。
 请参阅 :doc:`guide-10`。
@@ -17,7 +17,7 @@
 按存放位置决定管理方式
 ======================
 
-Fess 的设置并不集中在一个地方。
+|Fess| 的设置并不集中在一个地方。
 存放位置不同，转换为代码的方法也不同。
 
 .. list-table::
@@ -27,7 +27,7 @@ Fess 的设置并不集中在一个地方。
    * - 设置
      - 存放位置
      - 转换为代码的方法
-   * - Fess 版本、插件
+   * - |Fess| 版本、插件
      - Docker 镜像、容器
      - Compose 文件中的镜像标签和 ``FESS_PLUGINS``
    * - ``fess_config.properties`` 中的项目（如 ``app.cipher.key``）
@@ -98,7 +98,7 @@ docker-fess 的 ``fess01`` 容器没有卷，因此 ``system.properties`` 会在
           - "FESS_CONFIG_APP_CIPHER_KEY=${FESS_CIPHER_KEY:?FESS_CIPHER_KEY is not set}"
           - "FESS_JAVA_OPTS=-Dfess.system.purge.searchlog.day=180"
 
-- ``FESS_PLUGINS`` 中以 ``名称:版本`` 的格式、用空格分隔写出启动时要获取的插件。版本与 Fess 相同，使用 15.10.x。示例中的 ``fess-ds-git`` 是用数据存储爬取 Git 仓库时使用的插件。获取来源固定为 ``maven.codelibs.org``，因此这里只能写已公开发布的插件，并且容器需要能够访问互联网
+- ``FESS_PLUGINS`` 中以 ``名称:版本`` 的格式、用空格分隔写出启动时要获取的插件。版本与 |Fess| 相同，使用 15.10.x。示例中的 ``fess-ds-git`` 是用数据存储爬取 Git 仓库时使用的插件。获取来源固定为 ``maven.codelibs.org``，因此这里只能写已公开发布的插件，并且容器需要能够访问互联网
 - ``-Dfess.config.<键>`` 优先于 ``fess_config.properties`` 中的同名项目
 - 加密密钥等机密值通过环境变量 ``FESS_CONFIG_<KEY>``\ （将键转为大写，并把字母和数字以外的字符替换为 ``_``\ ）传递。与 ``-D`` 选项不同，它不会显示在 ``ps`` 或 ``docker top`` 中
 - ``-Dfess.system.<键>`` 会成为 [通用] 中项目的默认值。示例中的 ``purge.searchlog.day`` 是 [通用] 中「删除以前的搜索日志」的天数
@@ -180,7 +180,7 @@ fessctl 是调用管理 API 的命令行工具。
 也可以使用 ``uv tool install fessctl==0.4.0``。
 后面的脚本还会使用 ``jq`` 和 ``curl`` 从响应中提取值。
 
-fessctl 从 ``FESS_ENDPOINT``\ （默认值 ``http://localhost:8080``）读取连接目标，从 ``FESS_ACCESS_TOKEN`` 读取令牌，从 ``FESS_VERSION`` 读取所连接 Fess 的版本。
+fessctl 从 ``FESS_ENDPOINT``\ （默认值 ``http://localhost:8080``）读取连接目标，从 ``FESS_ACCESS_TOKEN`` 读取令牌，从 ``FESS_VERSION`` 读取所连接 |Fess| 的版本。
 ``FESS_VERSION`` 请指定为 ``15.10.0``。
 这是因为不同版本调用 API 的方式不同。
 
@@ -298,7 +298,7 @@ fessctl 从 ``FESS_ENDPOINT``\ （默认值 ``http://localhost:8080``）读取�
        $ fessctl plugin installed
 
    如果列表中有 ``fess-ds-git`` 的 15.10.0，就说明已经安装。
-   ``FESS_PLUGINS`` 中的插件即使获取失败，Fess 也照样启动，只会在 ``docker compose ... logs fess01`` 中出现 ``Failed to download``，因此要在这里确认。
+   ``FESS_PLUGINS`` 中的插件即使获取失败，|Fess| 也照样启动，只会在 ``docker compose ... logs fess01`` 中出现 ``Failed to download``，因此要在这里确认。
 
 2. [通用] 的值已生效
 

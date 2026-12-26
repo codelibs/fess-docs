@@ -27,7 +27,7 @@ Gespräch stellen.
 
 Beispiele:
 
-- „Wie installiere ich Fess?“
+- „Wie installiere ich |Fess|?“
 - „Wie kann ich Dateien crawlen?“
 - „Was kann ich tun, wenn keine Suchergebnisse angezeigt werden?“
 
@@ -148,7 +148,7 @@ Konkrete Fragen liefern passendere Antworten als vage Fragen.
    * - Vage Frage
      - Konkrete Frage
    * - Wie konfiguriert man das?
-     - Wie ändere ich die Speichereinstellungen von Fess?
+     - Wie ändere ich die Speichereinstellungen von |Fess|?
    * - Es tritt ein Fehler auf
      - Bei der Suche erscheint die Fehlermeldung „Index nicht gefunden“
    * - Zum Crawling
@@ -161,15 +161,15 @@ Wenn Sie Ihre Situation oder Ihr Ziel angeben, erhalten Sie passendere Antworten
 
 Gute Beispiele:
 
-- „Ich betreibe Fess in einer Docker-Umgebung. Ich möchte den Speicherort der Protokolle ändern – wie mache ich das?“
-- „Ich benutze Fess zum ersten Mal. Was sollte ich zuerst tun?“
+- „Ich betreibe |Fess| in einer Docker-Umgebung. Ich möchte den Speicherort der Protokolle ändern – wie mache ich das?“
+- „Ich benutze |Fess| zum ersten Mal. Was sollte ich zuerst tun?“
 
 Schrittweise fragen
 --------------------
 
 Bei komplexen Problemen wird das Verständnis durch schrittweises Nachfragen erleichtert.
 
-1. „Kann Fess Dateifreigaben crawlen?“
+1. „Kann |Fess| Dateifreigaben crawlen?“
 2. „Wie stelle ich eine Verbindung über das SMB-Protokoll her?“
 3. „Was mache ich, wenn der Freigabeordner eine Authentifizierung erfordert?“
 

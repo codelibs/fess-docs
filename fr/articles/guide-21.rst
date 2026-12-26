@@ -10,11 +10,11 @@ Avec la recherche par mots-clés, on ne peut trouver une image qu'à partir des 
 
 Le plugin de recherche multimodale ``fess-webapp-multimodal`` permet de rechercher, avec des mots comme « coucher de soleil sur la montagne » ou « chien », les images dont le contenu s'en rapproche.
 Ce plugin utilise la recherche sémantique, qui est une fonctionnalité expérimentale (voir `Fonctionnalités expérimentales <https://fess.codelibs.org/fr/stable/config/experimental-features.html>`__).
-Dans cet article, nous effectuons les opérations suivantes avec Fess 15.10.
+Dans cet article, nous effectuons les opérations suivantes avec |Fess| 15.10.
 
 - Démarrer l'environnement Docker d'évaluation ``docker-multimodalsearch`` dans sa version 15.10, explorer des images et les rechercher
 - Vérifier, dans la réponse de l'API de recherche, que les images ont été trouvées par la recherche vectorielle
-- Passer en revue les réglages nécessaires pour l'intégrer à un Fess existant, ainsi que les pièges courants
+- Passer en revue les réglages nécessaires pour l'intégrer à un |Fess| existant, ainsi que les pièges courants
 
 Ce qui est possible et ce qui ne l'est pas
 ==========================================
@@ -38,7 +38,7 @@ Commençons par délimiter le périmètre de ``fess-webapp-multimodal`` en 15.10
    * - Termes de recherche dans une autre langue que l'anglais (par exemple le français)
      - Il faut un modèle CLIP multilingue. Le modèle par défaut de ``docker-multimodalsearch`` est un modèle multilingue qui, selon le README, ne se limite pas à l'anglais (le README cite l'exemple du japonais)
    * - Recherche sémantique sur le texte
-     - Ne peut pas être utilisée dans le même Fess (voir plus loin)
+     - Ne peut pas être utilisée dans le même |Fess| (voir plus loin)
 
 Pour l'OCR, consultez `Configuration de l'OCR <https://fess.codelibs.org/fr/stable/config/crawler-ocr.html>`__.
 
@@ -48,7 +48,7 @@ Fonctionnement
 CLIP est un modèle qui projette le texte et les images dans un même espace vectoriel.
 Le vecteur du texte « chien » se trouve près des vecteurs des images montrant un chien ; on peut donc rechercher des images d'après la proximité des vecteurs.
 
-Depuis Fess 15.8, le stockage et la recherche des vecteurs sont assurés par Fess lui-même.
+Depuis |Fess| 15.8, le stockage et la recherche des vecteurs sont assurés par |Fess| lui-même.
 Le plugin n'ajoute que la partie qui dialogue avec le serveur CLIP.
 
 .. list-table::
@@ -58,7 +58,7 @@ Le plugin n'ajoute que la partie qui dialogue avec le serveur CLIP.
    * - Moment
      - Traitement
    * - À l'exploration
-     - Les images GIF/JPEG/PNG sont envoyées au serveur CLIP, converties en vecteurs, puis écrites dans le champ vectoriel ``content_chunk_vector`` de Fess
+     - Les images GIF/JPEG/PNG sont envoyées au serveur CLIP, converties en vecteurs, puis écrites dans le champ vectoriel ``content_chunk_vector`` de |Fess|
    * - À la recherche
      - Le terme de recherche est converti en vecteur par le serveur CLIP, puis les images proches sont recherchées. Cette recherche s'exécute en parallèle de la recherche par mots-clés, et les deux sont fusionnées en un seul résultat par Rank Fusion
    * - Résultats
@@ -79,7 +79,7 @@ Avec le tag ``v15.10.0``, les services suivants démarrent.
    * - Service
      - Rôle
    * - ``fess01``
-     - Fess lui-même. L'image est ``ghcr.io/codelibs/fess:15.10.0-noble`` et le plugin ``fess-webapp-multimodal:15.10.0`` est intégré au démarrage. La page de recherche utilise le thème de galerie d'images ``mosaic``
+     - |Fess| lui-même. L'image est ``ghcr.io/codelibs/fess:15.10.0-noble`` et le plugin ``fess-webapp-multimodal:15.10.0`` est intégré au démarrage. La page de recherche utilise le thème de galerie d'images ``mosaic``
    * - ``search01``
      - OpenSearch 3.10.1. Le port 9200 n'est publié que sur l'interface de bouclage de l'hôte (127.0.0.1)
    * - ``clip_server``
@@ -107,10 +107,10 @@ La branche par défaut de ``docker-multimodalsearch`` est mise à jour pour les 
     $ cd docker-multimodalsearch
     $ cp .env.example .env
 
-``FESS_THEMES_REF=15.10.x`` dans ``.env`` récupère les thèmes depuis ``15.10.x``, la branche de ``fess-themes`` destinée à Fess 15.10.
+``FESS_THEMES_REF=15.10.x`` dans ``.env`` récupère les thèmes depuis ``15.10.x``, la branche de ``fess-themes`` destinée à |Fess| 15.10.
 
 Laissez ``FESS_VERSION=15.10.0`` et ``FESS_PLUGINS=fess-webapp-multimodal:15.10.0`` tels quels dans ``.env``.
-La version du plugin doit correspondre à celle de Fess.
+La version du plugin doit correspondre à celle de |Fess|.
 
 Installer et démarrer
 ---------------------
@@ -224,15 +224,15 @@ Aucune erreur n'est signalée : soyez donc attentif, car cela passe facilement i
 
 En revanche, si vous utilisez avec le terme de recherche une désignation de champ comme ``filetype:jpg`` ou un filtre par étiquette, la recherche vectorielle est bien exécutée et restreinte par cette condition.
 
-Intégrer à un Fess existant
-===========================
+Intégrer à un |Fess| existant
+=============================
 
-Pour l'intégrer à un Fess 15.10 existant sans passer par ``docker-multimodalsearch``, procédez comme suit.
+Pour l'intégrer à un |Fess| 15.10 existant sans passer par ``docker-multimodalsearch``, procédez comme suit.
 
 1. Installer le plugin
 ----------------------
 
-Installez ``fess-webapp-multimodal`` 15.10.x par l'une des méthodes suivantes, puis redémarrez Fess.
+Installez ``fess-webapp-multimodal`` 15.10.x par l'une des méthodes suivantes, puis redémarrez |Fess|.
 
 - Dans la console d'administration, [Système] > [Plugin] > [Installer]
 - ``bin/fess-setup install plugin fess-webapp-multimodal:15.10.0``
@@ -266,7 +266,7 @@ Ce fichier se trouve dans ``app/WEB-INF/conf/system.properties`` pour la version
     content_chunker.search.enabled=true
 
 - Réglez ``content_chunker.embedding.dimension`` sur le nombre de dimensions produit par le modèle CLIP (512 pour la famille ViT-B/32)
-- ``content_chunker.search.enabled`` n'est lu qu'au démarrage ; redémarrez donc Fess après l'avoir défini
+- ``content_chunker.search.enabled`` n'est lu qu'au démarrage ; redémarrez donc |Fess| après l'avoir défini
 - Pour passer les réglages en options de démarrage, utilisez ``-Dfess.system.<clé>``. S'ils sont écrits dans ``fess_config.properties`` ou sous forme ``-Dfess.config.<clé>``, ils sont ignorés, sans aucun avertissement
 - Les valeurs de ``system.properties`` ont priorité sur ``-Dfess.system.*``. Si une clé figure aux deux endroits, c'est la valeur du fichier qui est utilisée
 - Dans les fichiers Compose de docker-fess, ``fess01`` n'a pas de volume : ``docker compose down`` fait perdre ``system.properties``. Avec Docker, la méthode fiable consiste à lister ``-Dfess.system.<clé>=<valeur>`` dans la variable d'environnement ``FESS_JAVA_OPTS`` (c'est aussi ce que fait le ``compose.yaml`` de ``docker-multimodalsearch``)
@@ -278,7 +278,7 @@ La recherche multimodale utilise les mêmes clés ``content_chunker.*``.
 ------------------
 
 Le mapping du champ vectoriel ``content_chunk_vector`` est créé, lors de la création de l'index, avec le nombre de dimensions alors configuré.
-Si vous avez démarré Fess ne serait-ce qu'une fois avant d'effectuer les réglages ci-dessus, exécutez la « Réindexation » dans [Informations système] > [Maintenance] en activant « Remplacer les alias ».
+Si vous avez démarré |Fess| ne serait-ce qu'une fois avant d'effectuer les réglages ci-dessus, exécutez la « Réindexation » dans [Informations système] > [Maintenance] en activant « Remplacer les alias ».
 Pour plus de détails, consultez `Maintenance <https://fess.codelibs.org/fr/stable/admin/maintenance-guide.html>`__.
 
 5. Activer les vignettes
@@ -310,10 +310,10 @@ Remarques pour l'exploitation
 Incompatible avec la recherche sémantique sur le texte
 ------------------------------------------------------
 
-Le plugin remplace le traitement de recherche de la recherche sémantique de Fess (``semanticChunkSearcher``) par un traitement dédié à CLIP.
+Le plugin remplace le traitement de recherche de la recherche sémantique de |Fess| (``semanticChunkSearcher``) par un traitement dédié à CLIP.
 De plus, ``content_chunker.embedding.name`` ne peut contenir qu'une seule valeur.
-C'est pourquoi la recherche sémantique sur le texte de :doc:`guide-18` et la recherche multimodale ne peuvent pas être utilisées simultanément dans un même Fess.
-Si vous avez besoin des deux, déployez des instances Fess distinctes.
+C'est pourquoi la recherche sémantique sur le texte de :doc:`guide-18` et la recherche multimodale ne peuvent pas être utilisées simultanément dans un même |Fess|.
+Si vous avez besoin des deux, déployez des instances |Fess| distinctes.
 
 Notez par ailleurs que si vous restreignez les traitements de recherche utilisés avec ``rank.fusion.searchers``, la recherche vectorielle est exclue si ``multi_modal`` n'y figure pas.
 En temps normal, laissez ce réglage vide.
@@ -345,14 +345,14 @@ Résumé
 - Pour l'essayer, utilisez ``v15.10.0`` de ``docker-multimodalsearch``
 - Les réglages ``content_chunker.*`` s'écrivent dans ``system.properties`` (ou sous forme ``-Dfess.system.*``)
 - Pour savoir si la recherche vectorielle a été utilisée, cherchez ``multi_modal`` dans ``searcher`` de l'API de recherche
-- Les termes de recherche dans une autre langue que l'anglais (par exemple le français) nécessitent un modèle multilingue, et la recherche multimodale ne peut pas cohabiter avec la recherche sémantique sur le texte dans un même Fess
+- Les termes de recherche dans une autre langue que l'anglais (par exemple le français) nécessitent un modèle multilingue, et la recherche multimodale ne peut pas cohabiter avec la recherche sémantique sur le texte dans un même |Fess|
 
 Articles suivants
 =================
 
 - :doc:`guide-18` — Rechercher des documents texte par vecteurs (configuration distincte de la recherche multimodale)
-- :doc:`guide-02` — Les bases de l'exécution de Fess avec Docker
-- :doc:`guide-11` — Intégrer Fess aux systèmes métier avec l'API de recherche
+- :doc:`guide-02` — Les bases de l'exécution de |Fess| avec Docker
+- :doc:`guide-11` — Intégrer |Fess| aux systèmes métier avec l'API de recherche
 
 Références
 ==========

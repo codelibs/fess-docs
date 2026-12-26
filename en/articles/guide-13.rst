@@ -1,17 +1,17 @@
-============================================
-Serving Multiple Organizations from One Fess
-============================================
+==============================================
+Serving Multiple Organizations from One |Fess|
+==============================================
 
 Introduction
 ============
 
-When you want to offer a search service to each group company or department, building one Fess per organization multiplies the servers and the crawl configurations to manage by the number of organizations.
-With the virtual host feature of Fess, you can publish a single Fess under several host names and switch the search targets, labels and search page by host name.
+When you want to offer a search service to each group company or department, building one |Fess| per organization multiplies the servers and the crawl configurations to manage by the number of organizations.
+With the virtual host feature of |Fess|, you can publish a single |Fess| under several host names and switch the search targets, labels and search page by host name.
 
 However, a virtual host only changes what is shown depending on which host name a request came in on; it is not access control.
 To reliably keep one organization's documents hidden from another, you must combine it with role-based permissions and login.
 
-In this article, we use two tenants, Company A and Company B, as an example and configure the following in Fess 15.10, step by step.
+In this article, we use two tenants, Company A and Company B, as an example and configure the following in |Fess| 15.10, step by step.
 
 - Map host names to tenants with "Virtual Host" in [General]
 - Set the virtual host and permissions on crawl configurations and labels to separate each tenant's documents
@@ -24,7 +24,7 @@ The basics of roles, groups and users are covered in :doc:`guide-05`.
 Key Point First: A Virtual Host Is Not Access Control
 =====================================================
 
-For each request, Fess evaluates the lines written in "Virtual Host" in [General] from top to bottom, and uses the virtual host name (hereafter, the key) of the first line whose specified header (usually ``Host``) matches.
+For each request, |Fess| evaluates the lines written in "Virtual Host" in [General] from top to bottom, and uses the virtual host name (hereafter, the key) of the first line whose specified header (usually ``Host``) matches.
 Once the key is determined, the following features are filtered by that key.
 
 - Search results: only documents whose crawl configuration has that key in "Virtual Hosts" are returned (the same applies to the search API)
@@ -82,7 +82,7 @@ Open [System] > [General] in the admin console, write one ``header-name:header-v
     Host:search-b.example.com=tenantb
 
 The header value is compared as an exact, case-insensitive match.
-When a browser accesses a non-standard port (anything other than 80 and 443), it adds the port number to the ``Host`` header, so if users access Fess's port 8080 directly, include the port as follows.
+When a browser accesses a non-standard port (anything other than 80 and 443), it adds the port number to the ``Host`` header, so if users access |Fess|'s port 8080 directly, include the port as follows.
 You can also list both forms side by side.
 
 ::
@@ -93,7 +93,7 @@ You can also list both forms side by side.
 The setting takes effect as soon as it is saved; no restart is needed.
 You can also write it in the same format in ``virtual.host.headers`` in ``fess_config.properties``, but if [General] has a value, that value takes precedence.
 
-When you put Fess behind a reverse proxy, pass the ``Host`` header sent by the browser through to Fess.
+When you put |Fess| behind a reverse proxy, pass the ``Host`` header sent by the browser through to |Fess|.
 By default, Nginx sets ``Host`` to the ``proxy_pass`` destination, so ``proxy_set_header Host $host;`` is required.
 
 ::
@@ -207,7 +207,7 @@ After saving the configuration, either create a tenant-specific job with [Create
 Step 5: Prepare a Search Page for Each Tenant
 =============================================
 
-In Fess 15.10, the search page is rendered by a theme.
+In |Fess| 15.10, the search page is rendered by a theme.
 If you install a theme whose ``name`` in ``theme.yml`` equals the key in lowercase, that theme is used for requests with that key.
 There is no need to make it the default theme; requests that match no key use the default theme.
 
@@ -309,14 +309,14 @@ By default, ``virtual_host`` is not among the fields available for search, so th
 The Option of Separate Instances
 ================================
 
-In a configuration that shares one Fess, the following cannot be separated.
+In a configuration that shares one |Fess|, the following cannot be separated.
 
 - The admin console and administrators: every administrator can operate on the settings, users and documents of all tenants
 - System-wide settings such as the [General] settings and dictionaries
 - The login page
 
-If you want to delegate administration to each tenant, or contracts require separate indexes, run a Fess per tenant and use different index names.
-``compose/multi-instance`` in docker-fess connects two Fess instances (ports 8080 and 8081) to one OpenSearch.
+If you want to delegate administration to each tenant, or contracts require separate indexes, run a |Fess| per tenant and use different index names.
+``compose/multi-instance`` in docker-fess connects two |Fess| instances (ports 8080 and 8081) to one OpenSearch.
 
 ::
 
@@ -326,7 +326,7 @@ If you want to delegate administration to each tenant, or contracts require sepa
     $ cd compose/multi-instance
     $ docker compose -f compose.yaml -f compose-fess01.yaml -f compose-fess02.yaml up -d
 
-In each Fess's ``FESS_JAVA_OPTS``, the index names for documents, suggestions, crawling, configuration, users, logs and dictionaries (8 items, such as ``-Dfess.config.index.document.search.index=fess01.search``) differ per instance.
+In each |Fess|'s ``FESS_JAVA_OPTS``, the index names for documents, suggestions, crawling, configuration, users, logs and dictionaries (8 items, such as ``-Dfess.config.index.document.search.index=fess01.search``) differ per instance.
 Because configuration and users are also split by index, the admin console, users and search logs are per tenant as well.
 To add a tenant, copy ``compose-fess02.yaml`` and change the service name, the port and all the index names.
 
@@ -341,7 +341,7 @@ Further Reading
 - Learn more about permission design with roles, groups and LDAP: :doc:`guide-05`
 - Call the search API from a tenant's systems: :doc:`guide-11`
 - Have users log in with SSO and protect access: :doc:`guide-15`
-- Scale out Fess and OpenSearch as tenants grow: :doc:`guide-14`
+- Scale out |Fess| and OpenSearch as tenants grow: :doc:`guide-14`
 - Embed the search page in an existing site: :doc:`guide-03`
 
 References

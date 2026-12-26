@@ -153,10 +153,10 @@ Schritt 1: Installation von OpenSearch
       Die Heap-Größe von OpenSearch wird über ``-Xms`` / ``-Xmx`` in ``config/jvm.options`` konfiguriert.
       Es wird empfohlen, für ``-Xms`` und ``-Xmx`` denselben Wert anzugeben, der höchstens die Hälfte des verfügbaren physischen Arbeitsspeichers beträgt und unter 32 GB liegt.
 
-Schritt 2: Installation von Fess
--------------------------------------
+Schritt 2: Installation von |Fess|
+---------------------------------------
 
-1. Download und Entpacken von Fess
+1. Download und Entpacken von |Fess|
 
    Laden Sie die TAR.GZ-Version von der `Download-Site <https://fess.codelibs.org/de/downloads.html>`__ herunter.
 
@@ -166,7 +166,7 @@ Schritt 2: Installation von Fess
        $ tar -xzf fess-15.8.0.tar.gz
        $ cd fess-15.8.0
 
-2. Konfiguration von Fess
+2. Konfiguration von |Fess|
 
    Bearbeiten Sie ``bin/fess.in.sh`` und konfigurieren Sie die Verbindungsinformationen zu OpenSearch.
    Diese Datei enthält bereits vorbereitete, aber auskommentierte Einstellungen für die Verbindung zu einem externen OpenSearch-Cluster.
@@ -268,10 +268,10 @@ Schritt 1: Installation von OpenSearch
       Verwenden Sie ``plugins.security.disabled: true`` nicht in Produktionsumgebungen.
       Siehe :doc:`security` für entsprechende Sicherheitseinstellungen.
 
-Schritt 2: Installation von Fess
--------------------------------------
+Schritt 2: Installation von |Fess|
+---------------------------------------
 
-1. Installation des Fess-RPM
+1. Installation des |Fess|-RPM
 
    Laden Sie das RPM-Paket von der `Download-Site <https://fess.codelibs.org/de/downloads.html>`__ herunter und installieren Sie es.
 
@@ -280,7 +280,7 @@ Schritt 2: Installation von Fess
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.8.0/fess-15.8.0.rpm
        $ sudo rpm -ivh fess-15.8.0.rpm
 
-2. Konfiguration von Fess
+2. Konfiguration von |Fess|
 
    Bei der RPM-Version bearbeiten Sie die Umgebungsvariablen-Konfigurationsdatei ``/etc/sysconfig/fess``.
    Diese Datei bleibt auch bei einem Paket-Upgrade erhalten (``/usr/share/fess/bin/fess.in.sh`` wird bei einem Upgrade überschrieben, bearbeiten Sie diese Datei daher nicht direkt).
@@ -378,10 +378,10 @@ Schritt 1: Installation von OpenSearch
       Verwenden Sie ``plugins.security.disabled: true`` nicht in Produktionsumgebungen.
       Siehe :doc:`security` für entsprechende Sicherheitseinstellungen.
 
-Schritt 2: Installation von Fess
--------------------------------------
+Schritt 2: Installation von |Fess|
+---------------------------------------
 
-1. Installation des Fess-DEB
+1. Installation des |Fess|-DEB
 
    Laden Sie das DEB-Paket von der `Download-Site <https://fess.codelibs.org/de/downloads.html>`__ herunter und installieren Sie es.
 
@@ -390,7 +390,7 @@ Schritt 2: Installation von Fess
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.8.0/fess-15.8.0.deb
        $ sudo dpkg -i fess-15.8.0.deb
 
-2. Konfiguration von Fess
+2. Konfiguration von |Fess|
 
    Bei der DEB-Version bearbeiten Sie die Umgebungsvariablen-Konfigurationsdatei ``/etc/default/fess``.
    Diese Datei bleibt auch bei einem Paket-Upgrade erhalten (``/usr/share/fess/bin/fess.in.sh`` wird bei einem Upgrade überschrieben, bearbeiten Sie diese Datei daher nicht direkt).
@@ -486,11 +486,11 @@ A: |Fess| hängt von einer bestimmten Version von OpenSearch ab.
 Um die Plugin-Kompatibilität zu gewährleisten, wird die Verwendung der empfohlenen Version (3.8.0) dringend empfohlen.
 Bei Verwendung anderer Versionen muss auch die Plugin-Version entsprechend angepasst werden.
 
-F: Können mehrere Fess-Instanzen denselben OpenSearch teilen?
-------------------------------------------------------------------
+F: Können mehrere |Fess|-Instanzen denselben OpenSearch teilen?
+--------------------------------------------------------------------
 
-A: Möglich, aber nicht empfohlen. Es wird empfohlen, für jede Fess-Instanz einen eigenen OpenSearch-Cluster bereitzustellen.
-Bei gemeinsamer Nutzung von OpenSearch durch mehrere Fess-Instanzen ist auf Indexnamen-Konflikte zu achten.
+A: Möglich, aber nicht empfohlen. Es wird empfohlen, für jede |Fess|-Instanz einen eigenen OpenSearch-Cluster bereitzustellen.
+Bei gemeinsamer Nutzung von OpenSearch durch mehrere |Fess|-Instanzen ist auf Indexnamen-Konflikte zu achten.
 
 F: Wie konfiguriert man OpenSearch als Cluster?
 ----------------------------------------------------

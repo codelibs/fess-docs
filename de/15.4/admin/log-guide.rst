@@ -65,6 +65,6 @@ Protokolliert werden die Suchprotokolle.
 gc-crawler.log
 ::::::::::::::
 
-Protokolliert werden die GC-Protokolle von Fess.
+Protokolliert werden die GC-Protokolle von |Fess|.
 
 .. |image0| image:: ../../../resources/images/en/15.4/admin/log-1.png

@@ -91,7 +91,7 @@ Ejemplo de configuración de Nginx::
         }
     }
 
-**Método 2: Configurar HTTPS en Fess Mismo**
+**Método 2: Configurar HTTPS en** |Fess| **Mismo**
 
 Agregue lo siguiente a ``tomcat_config.properties``::
 
@@ -210,7 +210,7 @@ Mejores Prácticas de Seguridad
 Principio de Mínimo Privilegio
 -------------------------------
 
-- No ejecutar Fess y OpenSearch como usuario root
+- No ejecutar |Fess| y OpenSearch como usuario root
 - Ejecutar con cuenta de usuario dedicada
 - Otorgar privilegios mínimos del sistema de archivos
 

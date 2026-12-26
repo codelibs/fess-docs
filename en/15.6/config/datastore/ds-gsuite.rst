@@ -431,7 +431,7 @@ Permissions and Access Control
 Reflect Google Drive Sharing Permissions
 ----------------------------------------
 
-Reflect Google Drive sharing settings in Fess permissions:
+Reflect Google Drive sharing settings in |Fess| permissions:
 
 Parameters:
 

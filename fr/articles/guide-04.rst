@@ -8,7 +8,7 @@ Introduction
 Les documents internes ont tendance à être répartis entre plusieurs emplacements : le portail intranet, les dossiers partagés des services, un répertoire où l'on archive les anciens documents, etc.
 Pour trouver quelque chose, il faut d'abord se souvenir de l'endroit où il se trouve, puis chercher séparément à chaque endroit.
 
-Dans cet article, nous utilisons Fess 15.10 pour explorer les trois emplacements suivants et les rendre consultables depuis une seule zone de recherche.
+Dans cet article, nous utilisons |Fess| 15.10 pour explorer les trois emplacements suivants et les rendre consultables depuis une seule zone de recherche.
 Sur la page de recherche, nous permettons de restreindre les résultats à l'aide d'étiquettes, par exemple « portail uniquement » ou « dossier partagé uniquement ».
 
 - Le portail intranet (un site web)
@@ -84,7 +84,7 @@ Après la modification, recréez les conteneurs.
 Comme ``fess01`` est recréé, les paramètres modifiés jusque-là dans [Système] > [Général] sont perdus (voir « Arrêt et redémarrage » dans :doc:`guide-02`).
 Effectuez les modifications dans [Général] après cette étape.
 
-Dans le conteneur, Fess s'exécute sous l'utilisateur ``fess`` (UID 1001).
+Dans le conteneur, |Fess| s'exécute sous l'utilisateur ``fess`` (UID 1001).
 Vérifiez que cet utilisateur peut lister les fichiers.
 
 ::
@@ -324,7 +324,7 @@ Si la liste « Étiquettes » n'apparaît pas dans « Options de recherche », v
 Liens des résultats de recherche et mappage de chemin
 =====================================================
 
-Lorsque vous cliquez sur un résultat provenant du dossier partagé ou des archives, Fess lit le fichier et le renvoie au navigateur.
+Lorsque vous cliquez sur un résultat provenant du dossier partagé ou des archives, |Fess| lit le fichier et le renvoie au navigateur.
 C'est le rôle de « Proxy de fichiers de recherche » dans [Général], activé par défaut.
 Les fichiers peuvent ainsi être ouverts même si le navigateur ne peut pas ouvrir directement les URL ``smb://`` ou ``file:``.
 

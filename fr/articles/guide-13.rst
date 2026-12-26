@@ -1,17 +1,17 @@
-=========================================
-Un seul Fess pour plusieurs organisations
-=========================================
+===========================================
+Un seul |Fess| pour plusieurs organisations
+===========================================
 
 Introduction
 ============
 
-Lorsque vous souhaitez proposer un service de recherche à chaque société d'un groupe ou à chaque service, construire un Fess par organisation multiplie d'autant les serveurs et les configurations d'exploration à gérer.
-La fonctionnalité d'hôtes virtuels de Fess permet de publier un seul Fess sous plusieurs noms d'hôte et de changer, selon le nom d'hôte, les cibles de recherche, les étiquettes et la page de recherche.
+Lorsque vous souhaitez proposer un service de recherche à chaque société d'un groupe ou à chaque service, construire un |Fess| par organisation multiplie d'autant les serveurs et les configurations d'exploration à gérer.
+La fonctionnalité d'hôtes virtuels de |Fess| permet de publier un seul |Fess| sous plusieurs noms d'hôte et de changer, selon le nom d'hôte, les cibles de recherche, les étiquettes et la page de recherche.
 
 Toutefois, un hôte virtuel ne fait que changer ce qui est affiché selon le nom d'hôte par lequel la requête est arrivée ; ce n'est pas un contrôle d'accès.
 Pour garantir que les documents d'une organisation restent invisibles pour les autres, il faut le combiner avec des autorisations basées sur les rôles et avec la connexion.
 
-Dans cet article, nous prenons l'exemple de deux locataires, la société A et la société B, et configurons pas à pas les éléments suivants dans Fess 15.10.
+Dans cet article, nous prenons l'exemple de deux locataires, la société A et la société B, et configurons pas à pas les éléments suivants dans |Fess| 15.10.
 
 - Associer les noms d'hôte aux locataires dans « Hôte virtuel » de [Général]
 - Indiquer l'hôte virtuel et les autorisations dans les configurations d'exploration et les étiquettes pour séparer les documents de chaque locataire
@@ -24,7 +24,7 @@ Les bases des rôles, des groupes et des utilisateurs sont traitées dans :doc:`
 À retenir d'abord : un hôte virtuel n'est pas un contrôle d'accès
 =================================================================
 
-Pour chaque requête, Fess évalue de haut en bas les lignes saisies dans « Hôte virtuel » de [Général] et utilise le nom d'hôte virtuel (ci-après, la clé) de la première ligne dont l'en-tête indiqué (en général ``Host``) correspond.
+Pour chaque requête, |Fess| évalue de haut en bas les lignes saisies dans « Hôte virtuel » de [Général] et utilise le nom d'hôte virtuel (ci-après, la clé) de la première ligne dont l'en-tête indiqué (en général ``Host``) correspond.
 Une fois la clé déterminée, les fonctionnalités suivantes sont filtrées par cette clé.
 
 - Résultats de recherche : seuls les documents dont la configuration d'exploration contient cette clé dans « Hôtes virtuels » sont renvoyés (il en va de même pour l'API de recherche)
@@ -82,7 +82,7 @@ Dans la console d'administration, ouvrez [Système] > [Général], saisissez dan
     Host:search-b.example.com=tenantb
 
 La valeur de l'en-tête est comparée en correspondance exacte, sans distinction de casse.
-Lorsqu'un navigateur accède à un port autre que les ports standard (80 et 443), il ajoute le numéro de port à l'en-tête ``Host`` ; si les utilisateurs accèdent directement au port 8080 de Fess, indiquez donc aussi le port comme suit.
+Lorsqu'un navigateur accède à un port autre que les ports standard (80 et 443), il ajoute le numéro de port à l'en-tête ``Host`` ; si les utilisateurs accèdent directement au port 8080 de |Fess|, indiquez donc aussi le port comme suit.
 Vous pouvez également écrire les deux formes l'une à la suite de l'autre.
 
 ::
@@ -93,7 +93,7 @@ Vous pouvez également écrire les deux formes l'une à la suite de l'autre.
 Le paramètre prend effet dès l'enregistrement ; aucun redémarrage n'est nécessaire.
 Vous pouvez aussi l'écrire au même format dans ``virtual.host.headers`` de ``fess_config.properties``, mais si [Général] contient une valeur, c'est elle qui prévaut.
 
-Si Fess est placé derrière un proxy inverse, transmettez jusqu'à Fess l'en-tête ``Host`` envoyé par le navigateur.
+Si |Fess| est placé derrière un proxy inverse, transmettez jusqu'à |Fess| l'en-tête ``Host`` envoyé par le navigateur.
 Par défaut, Nginx définit ``Host`` sur la destination de ``proxy_pass`` ; ``proxy_set_header Host $host;`` est donc nécessaire.
 
 ::
@@ -207,7 +207,7 @@ Après avoir enregistré la configuration, créez une tâche dédiée au locatai
 Étape 5 : préparer une page de recherche propre à chaque locataire
 ==================================================================
 
-Dans Fess 15.10, la page de recherche est affichée par un thème.
+Dans |Fess| 15.10, la page de recherche est affichée par un thème.
 Si vous installez un thème dont le ``name`` de ``theme.yml`` est la clé en minuscules, ce thème est utilisé pour les requêtes portant cette clé.
 Il n'est pas nécessaire d'en faire le thème par défaut ; les requêtes qui ne correspondent à aucune clé utilisent le thème par défaut.
 
@@ -309,14 +309,14 @@ Par défaut, ``virtual_host`` ne fait pas partie des champs utilisables pour la 
 L'option d'instances séparées
 =============================
 
-Lorsque plusieurs locataires partagent un même Fess, les éléments suivants ne peuvent pas être séparés.
+Lorsque plusieurs locataires partagent un même |Fess|, les éléments suivants ne peuvent pas être séparés.
 
 - La console d'administration et les administrateurs : tout administrateur peut modifier les paramètres, les utilisateurs et les documents de tous les locataires
 - Les paramètres valables pour tout le système, comme ceux de [Général] et les dictionnaires
 - La page de connexion
 
-Si vous souhaitez confier l'administration à chaque locataire, ou si des obligations contractuelles imposent des index séparés, lancez un Fess par locataire et utilisez des noms d'index différents.
-``compose/multi-instance`` de docker-fess relie deux Fess (ports 8080 et 8081) à un même OpenSearch.
+Si vous souhaitez confier l'administration à chaque locataire, ou si des obligations contractuelles imposent des index séparés, lancez un |Fess| par locataire et utilisez des noms d'index différents.
+``compose/multi-instance`` de docker-fess relie deux |Fess| (ports 8080 et 8081) à un même OpenSearch.
 
 ::
 
@@ -326,7 +326,7 @@ Si vous souhaitez confier l'administration à chaque locataire, ou si des obliga
     $ cd compose/multi-instance
     $ docker compose -f compose.yaml -f compose-fess01.yaml -f compose-fess02.yaml up -d
 
-Dans le ``FESS_JAVA_OPTS`` de chaque Fess, les noms d'index des documents, des suggestions, de l'exploration, de la configuration, des utilisateurs, des journaux et des dictionnaires (8 éléments, comme ``-Dfess.config.index.document.search.index=fess01.search``) sont différents pour chaque instance.
+Dans le ``FESS_JAVA_OPTS`` de chaque |Fess|, les noms d'index des documents, des suggestions, de l'exploration, de la configuration, des utilisateurs, des journaux et des dictionnaires (8 éléments, comme ``-Dfess.config.index.document.search.index=fess01.search``) sont différents pour chaque instance.
 Comme la configuration et les utilisateurs sont eux aussi séparés par index, la console d'administration, les utilisateurs et les journaux de recherche sont également propres à chaque locataire.
 Pour ajouter un locataire, copiez ``compose-fess02.yaml`` et changez le nom du service, le port et tous les noms d'index.
 
@@ -341,7 +341,7 @@ Pour aller plus loin
 - Approfondir la conception des autorisations avec les rôles, les groupes et LDAP : :doc:`guide-05`
 - Appeler l'API de recherche depuis les systèmes d'un locataire : :doc:`guide-11`
 - Faire se connecter les utilisateurs par SSO et protéger l'accès : :doc:`guide-15`
-- Étendre Fess et OpenSearch à mesure que les locataires augmentent : :doc:`guide-14`
+- Étendre |Fess| et OpenSearch à mesure que les locataires augmentent : :doc:`guide-14`
 - Intégrer la page de recherche dans un site existant : :doc:`guide-03`
 
 Références

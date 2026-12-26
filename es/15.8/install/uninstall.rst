@@ -65,8 +65,8 @@ Versión Docker::
 Desinstalación de Versión TAR.GZ/ZIP
 ====================================
 
-Paso 1: Eliminación de Fess
----------------------------
+Paso 1: Eliminación de |Fess|
+-----------------------------
 
 Elimine el directorio de instalación::
 
@@ -99,8 +99,8 @@ Elimine los archivos de registro::
 Desinstalación de Versión RPM
 =============================
 
-Paso 1: Desinstalación de Fess
-------------------------------
+Paso 1: Desinstalación de |Fess|
+--------------------------------
 
 Desinstale el paquete RPM::
 
@@ -191,8 +191,8 @@ Si permanecen, o si desea eliminar el usuario y el grupo de OpenSearch, ejecute 
 Desinstalación de Versión DEB
 =============================
 
-Paso 1: Desinstalación de Fess
-------------------------------
+Paso 1: Desinstalación de |Fess|
+--------------------------------
 
 Desinstale el paquete DEB::
 
@@ -379,29 +379,29 @@ Si no se muestra nada, los paquetes están eliminados.
 Desinstalación Parcial
 ======================
 
-Eliminar Solo Fess y Mantener OpenSearch
-----------------------------------------
+Eliminar Solo |Fess| y Mantener OpenSearch
+------------------------------------------
 
-Si OpenSearch se utiliza también en otras aplicaciones, puede eliminar solo Fess.
+Si OpenSearch se utiliza también en otras aplicaciones, puede eliminar solo |Fess|.
 
-1. Detenga Fess
-2. Elimine el paquete o el directorio de Fess
-3. Elimine el directorio de datos de Fess (``/var/lib/fess``, etc.)
+1. Detenga |Fess|
+2. Elimine el paquete o el directorio de |Fess|
+3. Elimine el directorio de datos de |Fess| (``/var/lib/fess``, etc.)
 4. Elimine los índices de |Fess| creados dentro de OpenSearch (``fess.*``, ``.fess_*``, etc.)
 5. No elimine OpenSearch
 
-Eliminar Solo OpenSearch y Mantener Fess
-----------------------------------------
+Eliminar Solo OpenSearch y Mantener |Fess|
+------------------------------------------
 
 .. warning::
 
-   Si elimina OpenSearch, Fess dejará de funcionar.
+   Si elimina OpenSearch, |Fess| dejará de funcionar.
    Cambie la configuración para conectarse a otro clúster de OpenSearch.
 
 1. Detenga OpenSearch
 2. Elimine el paquete o el directorio de OpenSearch
 3. Elimine el directorio de datos de OpenSearch (``/var/lib/opensearch``, etc.)
-4. Actualice la configuración de Fess para especificar otro clúster de OpenSearch
+4. Actualice la configuración de |Fess| para especificar otro clúster de OpenSearch
 
 Solución de Problemas
 =====================
@@ -469,4 +469,4 @@ Una vez completada la desinstalación:
 
 - Para instalar una nueva versión, consulte :doc:`install`
 - Para migrar datos, consulte :doc:`upgrade`
-- Para considerar soluciones de búsqueda alternativas, consulte el sitio oficial de Fess
+- Para considerar soluciones de búsqueda alternativas, consulte el sitio oficial de |Fess|

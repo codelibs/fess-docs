@@ -7,12 +7,12 @@ Introducción
 
 El maestro de productos está en una base de datos interna; la lista de clientes, en un CSV que el sistema de gestión exporta cada noche; y el historial de oportunidades y consultas, en Salesforce.
 Con frecuencia, estos datos de negocio solo se pueden buscar desde las pantallas de cada sistema.
-Con los plugins de almacén de datos de Fess, puede importarlos registro a registro y encontrarlos desde la misma página de búsqueda que los documentos de los servidores de archivos y los sitios internos.
+Con los plugins de almacén de datos de |Fess|, puede importarlos registro a registro y encontrarlos desde la misma página de búsqueda que los documentos de los servidores de archivos y los sitios internos.
 
 En este artículo se explica cómo configurar la importación de cada una de las tres fuentes y cómo filtrar por fuente, programar las ejecuciones y comprobar los resultados.
 Los pasos comunes a todos los almacenes de datos, como la instalación de plugins, la escritura del nombre del manejador, los parámetros y el script, y la creación de trabajos, se reúnen en :doc:`datastore-basics`.
 Léalo antes de continuar.
-Los valores de configuración de este artículo corresponden a Fess 15.10 y a la versión 15.10.0 de cada plugin.
+Los valores de configuración de este artículo corresponden a |Fess| 15.10 y a la versión 15.10.0 de cada plugin.
 
 La configuración que crearemos
 ==============================
@@ -38,19 +38,19 @@ La configuración que crearemos
      - ``SalesforceDataStore``
      - Una aplicación conectada y un par de claves para firmar el JWT
 
-Si ejecuta Fess con Docker, indique los tres plugins, separados por espacios, en ``environment`` de ``fess01`` en ``compose.yaml``.
+Si ejecuta |Fess| con Docker, indique los tres plugins, separados por espacios, en ``environment`` de ``fess01`` en ``compose.yaml``.
 
 .. code-block:: yaml
 
     environment:
       - "FESS_PLUGINS=fess-ds-db:15.10.0 fess-ds-csv:15.10.0 fess-ds-salesforce:15.10.0"
 
-Si los instala desde la consola de administración o con ``fess-setup``, debe reiniciar Fess.
+Si los instala desde la consola de administración o con ``fess-setup``, debe reiniciar |Fess|.
 
 Decida primero: quién puede ver los resultados
 ==============================================
 
-Ninguno de los tres plugins traslada a Fess los permisos de acceso (ACL) del sistema de origen.
+Ninguno de los tres plugins traslada a |Fess| los permisos de acceso (ACL) del sistema de origen.
 Los roles de los documentos importados se determinan únicamente por el valor del campo "Permisos" de la configuración del almacén de datos.
 Este campo contiene ``{role}guest`` desde el principio, por lo que, tal cual, incluso los usuarios que no han iniciado sesión pueden buscar.
 
@@ -67,15 +67,15 @@ Colocar el controlador JDBC
 
 ``fess-ds-db`` no incluye ningún controlador JDBC.
 Obtenga el archivo jar del controlador adecuado para su base de datos (``postgresql-<versión>.jar`` para PostgreSQL, ``mysql-connector-j-<versión>.jar`` para MySQL) y colóquelo en el classpath del rastreador.
-El rastreo de almacenes de datos se ejecuta en un proceso de rastreador independiente del propio Fess, y su classpath incluye los jar de los dos directorios siguientes.
+El rastreo de almacenes de datos se ejecuta en un proceso de rastreador independiente del propio |Fess|, y su classpath incluye los jar de los dos directorios siguientes.
 
 - ``app/WEB-INF/lib/``
 - ``app/WEB-INF/env/crawler/lib/``
 
-En el paquete ZIP se encuentran bajo el directorio donde se descomprimió Fess; con RPM / DEB, bajo ``/usr/share/fess/``.
-Después de colocar el archivo, reinicie Fess.
+En el paquete ZIP se encuentran bajo el directorio donde se descomprimió |Fess|; con RPM / DEB, bajo ``/usr/share/fess/``.
+Después de colocar el archivo, reinicie |Fess|.
 
-En la imagen de Docker, Fess también se encuentra en ``/usr/share/fess/``.
+En la imagen de Docker, |Fess| también se encuentra en ``/usr/share/fess/``.
 Un jar copiado dentro del contenedor desaparece cuando se vuelve a crear el contenedor, así que monte solo ese archivo jar en ``fess01`` de ``compose.yaml``.
 
 .. code-block:: yaml
@@ -120,7 +120,7 @@ Si construye la URL del enlace y el cuerpo dentro del SQL, el script solo tiene 
 ``concat_ws`` omite las columnas NULL al concatenar, por lo que el cuerpo no queda en NULL aunque un producto no tenga descripción.
 En MySQL, ``CONCAT_WS`` se comporta igual, pero ``CONCAT`` devuelve NULL para todo el resultado si algún argumento es NULL.
 
-Si ejecuta Fess con Docker, ``localhost`` en ``url`` no apunta al servidor de base de datos, sino al propio contenedor de Fess.
+Si ejecuta |Fess| con Docker, ``localhost`` en ``url`` no apunta al servidor de base de datos, sino al propio contenedor de |Fess|.
 Escriba el nombre de host o la dirección IP de la base de datos.
 
 Correspondencia entre nombres de columna y script
@@ -155,7 +155,7 @@ La codificación es MS932 (la variante de Windows de Shift_JIS), y la primera fi
 Ubicación de los archivos
 -------------------------
 
-Exporte los CSV a una ruta que pueda leerse desde el servidor donde se ejecuta el rastreador de Fess.
+Exporte los CSV a una ruta que pueda leerse desde el servidor donde se ejecuta el rastreador de |Fess|.
 Con Docker, monte el directorio de exportación en ``fess01`` en modo de solo lectura.
 
 .. code-block:: yaml
@@ -212,7 +212,7 @@ El flujo OAuth con nombre de usuario y contraseña que usa ``oauth_password`` pu
 
 Las pantallas y los nombres de Salesforce pueden cambiar, así que consulte también la descripción del flujo JWT bearer en la ayuda de Salesforce para más detalles.
 
-Fess solo puede importar los registros y campos que puede leer el usuario que se usa para el rastreo.
+|Fess| solo puede importar los registros y campos que puede leer el usuario que se usa para el rastreo.
 Si indica en ``contents`` (que se describe más adelante) un campo que ese usuario no puede leer, la obtención de ese objeto falla.
 
 Parámetros y script

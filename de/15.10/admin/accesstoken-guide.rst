@@ -59,8 +59,8 @@ Geben Sie den Namen des Anforderungsparameters an, wenn Sie die Berechtigung als
 
    Bitte beachten Sie Folgendes:
 
-   * Verwenden Sie diese Funktion nur, wenn Fess in eine andere Anwendung oder einen Dienst eingebettet ist, der eingehende Anfragen vollständig kontrolliert.
-   * Konfigurieren Sie keinen Parameternamen, wenn Fess für nicht vertrauenswürdige Netzwerke zugänglich ist.
+   * Verwenden Sie diese Funktion nur, wenn |Fess| in eine andere Anwendung oder einen Dienst eingebettet ist, der eingehende Anfragen vollständig kontrolliert.
+   * Konfigurieren Sie keinen Parameternamen, wenn |Fess| für nicht vertrauenswürdige Netzwerke zugänglich ist.
    * Stellen Sie sicher, dass URL-Parameter bei Verwendung von Zugriffstoken nicht von externen Benutzern manipuliert werden können.
 
 Läuft ab

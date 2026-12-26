@@ -306,7 +306,7 @@ Salesforce Setup에서:
 2. "새 Connected App" 클릭
 3. 기본 정보 입력:
 
-   - Connected App 이름: Fess Crawler
+   - Connected App 이름: |Fess| Crawler
    - API 이름: Fess_Crawler
    - 연락처 이메일: your-email@example.com
 

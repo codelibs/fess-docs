@@ -63,7 +63,7 @@ Documents utiles pour la mise à niveau :
 Tableau de maintenance
 =======================
 
-La date EOL de Fess est environ 18 mois après la date de sortie.
+La date EOL de |Fess| est environ 18 mois après la date de sortie.
 
 **Légende** :
 
@@ -80,7 +80,7 @@ Versions actuellement prises en charge
    :header-rows: 1
    :widths: 25 35 40
 
-   * - Fess
+   * - |Fess|
      - Date EOL
      - Statut
    * - 15.10.x
@@ -122,7 +122,7 @@ Versions en fin de vie
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
 
-   * - Fess
+   * - |Fess|
      - Date EOL
    * - 15.0.x
      - 2026-12-01
@@ -265,8 +265,8 @@ Versions en fin de vie
 Foire aux questions
 ====================
 
-Q : Puis-je continuer à utiliser Fess après la fin de la période de support ?
-------------------------------------------------------------------------------
+Q : Puis-je continuer à utiliser |Fess| après la fin de la période de support ?
+--------------------------------------------------------------------------------
 
 R : Techniquement, c'est possible, mais les correctifs de sécurité et les corrections de bogues ne seront plus fournis.
 Pour atténuer les risques de sécurité, nous recommandons fortement de mettre à niveau vers une version prise en charge.

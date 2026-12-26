@@ -5,9 +5,9 @@ Quick Start Guide
 Introduction
 ============
 
-Fess is an open-source full-text search server that crawls websites and file servers, enabling cross-document search of collected content.
+|Fess| is an open-source full-text search server that crawls websites and file servers, enabling cross-document search of collected content.
 
-This guide is intended for those who want to quickly try out Fess, describing the minimum steps to get it up and running.
+This guide is intended for those who want to quickly try out |Fess|, describing the minimum steps to get it up and running.
 
 Which Method Should You Use?
 ============================
@@ -29,7 +29,7 @@ Which Method Should You Use?
      - Those who want to try it first
      - Those in environments where Docker is unavailable
 
-Either method runs Fess and OpenSearch, which need at least 4 GB of memory and 10 GB of free disk space to try out
+Either method runs |Fess| and OpenSearch, which need at least 4 GB of memory and 10 GB of free disk space to try out
 (with Docker Desktop, that is the memory available to Docker). For production, 8 GB of memory or more is recommended.
 See :doc:`System Requirements <15.10/install/prerequisites>`.
 
@@ -38,18 +38,18 @@ Method 1: Docker (Recommended)
 
 Estimated time: **5–10 minutes on first run** (including Docker image download)
 
-Docker provides the fastest and most reliable way to run Fess. All dependencies
+Docker provides the fastest and most reliable way to run |Fess|. All dependencies
 are bundled, so there's nothing else to install.
 
 **One command**
 
-The install script starts Fess and OpenSearch, indexes pages of the Fess documentation so that there is something to search (at most 50), and prints the URL and the administrator password:
+The install script starts |Fess| and OpenSearch, indexes pages of the |Fess| documentation so that there is something to search (at most 50), and prints the URL and the administrator password:
 
 .. code-block:: bash
 
     curl -fsSL https://raw.githubusercontent.com/codelibs/docker-fess/main/install.sh | bash -s -- --sample
 
-It needs Docker Compose 2.24.4 or later. To read the script before running it, and for its options, see `Quick Install <https://github.com/codelibs/docker-fess#quick-install>`__. To start Fess step by step instead, follow the steps below.
+It needs Docker Compose 2.24.4 or later. To read the script before running it, and for its options, see `Quick Install <https://github.com/codelibs/docker-fess#quick-install>`__. To start |Fess| step by step instead, follow the steps below.
 
 **Step 1: Download the configuration files**
 
@@ -69,7 +69,7 @@ On Linux, OpenSearch needs ``vm.max_map_count`` to be 262144 or higher. Check th
 
     docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 
-**Step 3: Access Fess**
+**Step 3: Access** |Fess|
 
 Wait a couple of minutes for the services to initialize, then open your browser:
 
@@ -79,9 +79,9 @@ Wait a couple of minutes for the services to initialize, then open your browser:
 
 .. warning::
 
-   At the first login, Fess asks you to set a new administrator password (8 characters or more).
+   At the first login, |Fess| asks you to set a new administrator password (8 characters or more).
 
-**Step 4: Stop Fess**
+**Step 4: Stop** |Fess|
 
 .. code-block:: bash
 
@@ -97,13 +97,13 @@ Method 2: ZIP Package
 
 Estimated time: **20–30 minutes on first run** (including Java installation and the OpenSearch download)
 
-If you prefer not to use Docker, you can run Fess directly from the ZIP package.
-Fess does not bundle a search engine, so the ``fess-setup`` command included in the ZIP package
-downloads OpenSearch and installs the plugins Fess requires.
+If you prefer not to use Docker, you can run |Fess| directly from the ZIP package.
+|Fess| does not bundle a search engine, so the ``fess-setup`` command included in the ZIP package
+downloads OpenSearch and installs the plugins |Fess| requires.
 
 .. note::
 
-   The steps below are a quick setup for trying Fess out: OpenSearch runs without authentication,
+   The steps below are a quick setup for trying |Fess| out: OpenSearch runs without authentication,
    and nothing is registered as a service. The ZIP package itself can also be used in production.
    For a production setup, see :doc:`Installing on Windows <15.10/install/install-windows>` or
    :doc:`Installing on Linux <15.10/install/install-linux>` (on Linux, the RPM/DEB packages are recommended),
@@ -146,8 +146,8 @@ Run ``fess-setup`` as a regular user, not as ``root``: OpenSearch refuses to sta
     # Windows
     bin\fess-setup.bat install opensearch
 
-This downloads the OpenSearch version this Fess supports into ``opensearch/`` in the Fess
-directory, installs the four plugins Fess requires, and adds the settings Fess needs to its
+This downloads the OpenSearch version this |Fess| supports into ``opensearch/`` in the |Fess|
+directory, installs the four plugins |Fess| requires, and adds the settings |Fess| needs to its
 ``config/opensearch.yml``. ``bin/fess`` finds this OpenSearch on its own, so no configuration file
 needs to be edited as long as OpenSearch runs on the same host.
 
@@ -159,10 +159,10 @@ needs to be edited as long as OpenSearch runs on the same host.
 
 For all commands (installing Node.js and plugins, ``check``), see :doc:`15.10/install/fess-setup`.
 
-Step 3: Start OpenSearch and Fess
----------------------------------
+Step 3: Start OpenSearch and |Fess|
+-----------------------------------
 
-Start OpenSearch first, then Fess:
+Start OpenSearch first, then |Fess|:
 
 .. code-block:: bash
 
@@ -176,20 +176,20 @@ Start OpenSearch first, then Fess:
     opensearch\opensearch-3.10.1\bin\opensearch.bat
     bin\fess.bat
 
-Wait about 30 seconds for Fess to start, then access:
+Wait about 30 seconds for |Fess| to start, then access:
 
 - http://localhost:8080/ (Search)
 - http://localhost:8080/admin (Admin - login: admin/admin)
 
 To check the installation, run ``bin/fess-setup check`` (``bin\fess-setup.bat check`` on Windows).
-It reports whether OpenSearch is reachable and has the plugins Fess requires.
+It reports whether OpenSearch is reachable and has the plugins |Fess| requires.
 
 .. warning::
 
-   At the first login, Fess asks you to set a new administrator password (8 characters or more).
+   At the first login, |Fess| asks you to set a new administrator password (8 characters or more).
 
-Stop Fess (ZIP)
----------------
+Stop |Fess| (ZIP)
+-----------------
 
 Press ``Ctrl+C`` in the terminal, or use ``kill`` to stop the fess process.
 Then stop OpenSearch the same way (``kill`` its process, or ``Ctrl+C`` if it runs in the foreground).
@@ -244,18 +244,18 @@ Visit http://localhost:8080/ and search for a word such as ``Fess``.
 Next Steps
 ==========
 
-Once your first search works, try Fess with your own data and your own users.
+Once your first search works, try |Fess| with your own data and your own users.
 With Docker, add the data store, AI and MCP plugins named below by listing them in ``FESS_PLUGINS`` in ``compose.yaml``,
 all in one line separated by spaces; plugins installed from the admin console are lost when the container is re-created.
 If you also use a file such as ``compose-openai.yaml`` that sets ``FESS_PLUGINS``, list all plugins in that file, because its line replaces the one in ``compose.yaml``.
 The single sign-on plugins are already in the image.
-With the ZIP, RPM, or DEB packages, add plugins from **System** → **Plugin** (restart Fess afterwards).
-Use the plugin version that matches your Fess version.
+With the ZIP, RPM, or DEB packages, add plugins from **System** → **Plugin** (restart |Fess| afterwards).
+Use the plugin version that matches your |Fess| version.
 
 Search Your Own File Server, with Permissions
 ---------------------------------------------
 
-Fess crawls Windows file shares and NAS devices over SMB and reads the access control list (ACL) of each file.
+|Fess| crawls Windows file shares and NAS devices over SMB and reads the access control list (ACL) of each file.
 See :doc:`articles/file-server-search`.
 
 .. warning::
@@ -265,9 +265,9 @@ See :doc:`articles/file-server-search`.
    To restrict results by file permissions, delete ``{role}guest`` from **Permissions** and run the crawl again,
    or turn on **Login Required** in **System** → **General** so that nobody can search without logging in.
 
-For users to find the files they are allowed to read, Fess also has to know their groups,
+For users to find the files they are allowed to read, |Fess| also has to know their groups,
 through Active Directory or LDAP integration. See :doc:`articles/guide-05`.
-With Docker, settings saved on the **General** page, including **Login Required**, are lost when the Fess container
+With Docker, settings saved on the **General** page, including **Login Required**, are lost when the |Fess| container
 is re-created; see :doc:`articles/guide-15`.
 To keep **Login Required** on, add ``FESS_SYSTEM_LOGIN_REQUIRED=true`` under ``environment`` of ``fess01``.
 
@@ -294,12 +294,12 @@ The question and the content of the documents found are sent to that LLM.
 The mode is disabled by default, and as an experimental feature it may change incompatibly or be removed.
 See :doc:`articles/guide-19`.
 
-Use Fess from AI Agents (MCP)
------------------------------
+Use |Fess| from AI Agents (MCP)
+-------------------------------
 
-With the ``fess-webapp-mcp`` plugin, Fess becomes a server for the Model Context Protocol (MCP):
+With the ``fess-webapp-mcp`` plugin, |Fess| becomes a server for the Model Context Protocol (MCP):
 AI agents such as Claude Code can search your indexed documents and read them.
-Search results are filtered by role as on the search page, and you do not need to configure an LLM in Fess.
+Search results are filtered by role as on the search page, and you do not need to configure an LLM in |Fess|.
 
 With the Docker setup above, add this line under ``environment`` of ``fess01`` in ``compose.yaml``
 (if you already have a ``FESS_PLUGINS`` line, add the plugin to it):
@@ -308,8 +308,8 @@ With the Docker setup above, add this line under ``environment`` of ``fess01`` i
 
     - "FESS_PLUGINS=fess-webapp-mcp:15.10.0"
 
-Run the ``up -d`` command again and wait for Fess to start.
-This re-creates the Fess container, which resets the settings saved on the **General** page:
+Run the ``up -d`` command again and wait for |Fess| to start.
+This re-creates the |Fess| container, which resets the settings saved on the **General** page:
 if you turned on **Login Required**, restore it as described in :doc:`articles/guide-15`,
 or add ``FESS_SYSTEM_LOGIN_REQUIRED=true`` next to the line above.
 While it is on, ``/mcp`` rejects every request until you switch it to access-token authentication (:doc:`articles/guide-20`).
@@ -324,7 +324,7 @@ Then register the endpoint in your agent. For Claude Code:
 
    By default, ``/mcp`` requires no authentication: anyone who can reach it can search and read
    whatever a user who is not logged in can see. The Compose file publishes port 8080 on all interfaces,
-   so use these steps only on a machine that others cannot reach, and require an access token before you share Fess.
+   so use these steps only on a machine that others cannot reach, and require an access token before you share |Fess|.
 
 :doc:`articles/guide-20` covers authentication, permissions, and other AI agents.
 

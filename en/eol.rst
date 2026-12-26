@@ -63,7 +63,7 @@ Useful documents for upgrading:
 Maintenance Table
 ==============
 
-The EOL date for Fess is approximately 18 months after release.
+The EOL date for |Fess| is approximately 18 months after release.
 
 **Legend**:
 
@@ -80,7 +80,7 @@ Currently Supported Versions
    :header-rows: 1
    :widths: 25 35 40
 
-   * - Fess
+   * - |Fess|
      - EOL Date
      - Status
    * - 15.10.x
@@ -122,7 +122,7 @@ End-of-Life Versions
 .. tabularcolumns:: |p{4cm}|p{8cm}|
 .. list-table::
 
-   * - Fess
+   * - |Fess|
      - EOL Date
    * - 15.0.x
      - 2026-12-01
@@ -265,8 +265,8 @@ End-of-Life Versions
 Frequently Asked Questions
 ==========================
 
-Q: Can I continue using Fess after the support period ends?
-------------------------------------------------------------
+Q: Can I continue using |Fess| after the support period ends?
+--------------------------------------------------------------
 
 A: Technically it is possible, but security fixes and bug fixes will not be provided.
 To mitigate security risks, we strongly recommend upgrading to a supported version.

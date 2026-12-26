@@ -151,7 +151,7 @@ TLS をリバースプロキシで終端する場合は、セッション Cookie
 
     session.cookie.secure=true
 
-**方法 2: Fess 自体で HTTPS を設定**
+**方法 2:** |Fess| **自体で HTTPS を設定**
 
 ``tomcat_config.properties`` に以下を追加::
 
@@ -351,7 +351,7 @@ HTTP セッション（ログイン状態を含む）は、30 分間リクエス
 最小権限の原則
 --------------
 
-- Fess および OpenSearch を root ユーザーで実行しない
+- |Fess| および OpenSearch を root ユーザーで実行しない
 - 専用のユーザーアカウントで実行
 - 必要最小限のファイルシステム権限を付与
 

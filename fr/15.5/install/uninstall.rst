@@ -62,8 +62,8 @@ Version Docker ::
 Désinstallation de la version TAR.GZ/ZIP
 =========================================
 
-Étape 1 : Suppression de Fess
-------------------------------
+Étape 1 : Suppression de |Fess|
+--------------------------------
 
 Supprimez le répertoire d'installation ::
 
@@ -79,7 +79,7 @@ Supprimez le répertoire d'installation d'OpenSearch ::
 Étape 3 : Suppression du répertoire de données (optionnel)
 -----------------------------------------------------------
 
-Par défaut, le répertoire de données se trouve dans le répertoire d'installation de Fess,
+Par défaut, le répertoire de données se trouve dans le répertoire d'installation de |Fess|,
 mais si vous avez spécifié un emplacement différent, supprimez également ce répertoire ::
 
     $ rm -rf /path/to/data
@@ -95,8 +95,8 @@ Supprimez les fichiers journaux ::
 Désinstallation de la version RPM
 ==================================
 
-Étape 1 : Désinstallation de Fess
-----------------------------------
+Étape 1 : Désinstallation de |Fess|
+------------------------------------
 
 Désinstallez le package RPM ::
 
@@ -164,8 +164,8 @@ Pour supprimer les utilisateurs et groupes système ::
 Désinstallation de la version DEB
 ==================================
 
-Étape 1 : Désinstallation de Fess
-----------------------------------
+Étape 1 : Désinstallation de |Fess|
+------------------------------------
 
 Désinstallez le package DEB ::
 
@@ -254,7 +254,7 @@ Vérification de la liste des volumes ::
 
     $ docker volume ls
 
-Suppression des volumes liés à Fess ::
+Suppression des volumes liés à |Fess| ::
 
     $ docker volume rm fess-es-data
     $ docker volume rm fess-data
@@ -349,28 +349,28 @@ Si rien ne s'affiche, les packages ont été supprimés.
 Désinstallation partielle
 ==========================
 
-Supprimer uniquement Fess en conservant OpenSearch
----------------------------------------------------
+Supprimer uniquement |Fess| en conservant OpenSearch
+-----------------------------------------------------
 
-Si vous utilisez également OpenSearch pour d'autres applications, vous pouvez supprimer uniquement Fess.
+Si vous utilisez également OpenSearch pour d'autres applications, vous pouvez supprimer uniquement |Fess|.
 
-1. Arrêt de Fess
-2. Suppression du package ou du répertoire de Fess
-3. Suppression du répertoire de données de Fess (``/var/lib/fess``, etc.)
+1. Arrêt de |Fess|
+2. Suppression du package ou du répertoire de |Fess|
+3. Suppression du répertoire de données de |Fess| (``/var/lib/fess``, etc.)
 4. Ne pas supprimer OpenSearch
 
-Supprimer uniquement OpenSearch en conservant Fess
----------------------------------------------------
+Supprimer uniquement OpenSearch en conservant |Fess|
+-----------------------------------------------------
 
 .. warning::
 
-   Si vous supprimez OpenSearch, Fess ne fonctionnera plus.
+   Si vous supprimez OpenSearch, |Fess| ne fonctionnera plus.
    Veuillez modifier la configuration pour vous connecter à un autre cluster OpenSearch.
 
 1. Arrêt d'OpenSearch
 2. Suppression du package ou du répertoire d'OpenSearch
 3. Suppression du répertoire de données d'OpenSearch (``/var/lib/opensearch``, etc.)
-4. Mise à jour de la configuration de Fess pour spécifier un autre cluster OpenSearch
+4. Mise à jour de la configuration de |Fess| pour spécifier un autre cluster OpenSearch
 
 Dépannage
 =========
@@ -438,4 +438,4 @@ Après la désinstallation :
 
 - Pour installer une nouvelle version, consultez :doc:`install`
 - Pour migrer des données, consultez :doc:`upgrade`
-- Pour envisager une solution de recherche alternative, consultez le site officiel de Fess
+- Pour envisager une solution de recherche alternative, consultez le site officiel de |Fess|

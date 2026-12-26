@@ -1,19 +1,19 @@
-=================================
-Ejecutar Fess con Docker y buscar
-=================================
+===================================
+Ejecutar |Fess| con Docker y buscar
+===================================
 
 Introducción
 ============
 
-Cuando se empieza a evaluar Fess, lo primero que se quiere saber es "¿qué búsquedas puedo hacer si lo ejecuto yo mismo?".
-En este artículo iniciamos Fess 15.10 con Docker, rastreamos unas 20 páginas web y probamos la sintaxis de búsqueda, paso a paso.
+Cuando se empieza a evaluar |Fess|, lo primero que se quiere saber es "¿qué búsquedas puedo hacer si lo ejecuto yo mismo?".
+En este artículo iniciamos |Fess| 15.10 con Docker, rastreamos unas 20 páginas web y probamos la sintaxis de búsqueda, paso a paso.
 
-Como ejemplo utilizamos la "Guía de búsqueda" en español del sitio oficial de Fess (un conjunto de páginas que explican la búsqueda AND, la búsqueda con comodines, etc.).
+Como ejemplo utilizamos la "Guía de búsqueda" en español del sitio oficial de |Fess| (un conjunto de páginas que explican la búsqueda AND, la búsqueda con comodines, etc.).
 Como el objetivo se limita a un único lugar, el rastreo termina en pocos minutos y puede leer el contenido de los resultados para comprobarlos.
 
 Si sigue los pasos de este artículo tal como están, podrá:
 
-- Iniciar Fess y OpenSearch con Docker Compose, y detenerlos y reanudarlos
+- Iniciar |Fess| y OpenSearch con Docker Compose, y detenerlos y reanudarlos
 - Completar el primer inicio de sesión del administrador y el cambio de contraseña que se exige
 - Crear una configuración de rastreo web, ejecutar el rastreo y comprobar que ha terminado
 - Probar las búsquedas AND, OR, de exclusión, de frase y por campo
@@ -34,7 +34,7 @@ Con los archivos Compose del repositorio docker-fess se inician los dos contened
      - Función
      - Dónde se guardan los datos
    * - ``fess01``
-     - Fess (imagen ``ghcr.io/codelibs/fess:15.10.0``). Ofrece la página de búsqueda y la consola de administración en el puerto 8080
+     - |Fess| (imagen ``ghcr.io/codelibs/fess:15.10.0``). Ofrece la página de búsqueda y la consola de administración en el puerto 8080
      - Sin volumen (dentro del contenedor)
    * - ``search01``
      - OpenSearch (imagen ``ghcr.io/codelibs/fess-opensearch``). También se publica el puerto 9200
@@ -69,8 +69,8 @@ Si va a seguir usando el entorno, escríbalo también en ``/etc/sysctl.conf``.
 
     $ echo 'vm.max_map_count=262144' | sudo tee -a /etc/sysctl.conf
 
-Iniciar Fess
-============
+Iniciar |Fess|
+==============
 
 Obtener los archivos Compose para 15.10.0
 -----------------------------------------
@@ -104,7 +104,7 @@ Compruebe el estado con el siguiente comando.
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml ps
 
 ``fess01`` se inicia cuando ``search01`` pasa a healthy.
-Fess está listo cuando el STATUS de ``fess01`` muestra ``(healthy)``.
+|Fess| está listo cuando el STATUS de ``fess01`` muestra ``(healthy)``.
 La comprobación de estado de ``fess01`` llama a ``/api/v2/health``, y los primeros 120 segundos tras el inicio se tratan como periodo de gracia.
 
 Si tarda mucho en pasar a healthy, revise los registros.
@@ -116,7 +116,7 @@ Si tarda mucho en pasar a healthy, revise los registros.
 Si otra aplicación usa el puerto 8080, cambie ``ports`` en ``compose.yaml``, por ejemplo a ``"9080:8080"``.
 Para otros problemas de inicio, consulte la `solución de problemas de instalación <https://fess.codelibs.org/es/stable/install/troubleshooting.html>`__.
 
-Al abrir ``http://localhost:8080/`` en el navegador, aparece la página de búsqueda de Fess.
+Al abrir ``http://localhost:8080/`` en el navegador, aparece la página de búsqueda de |Fess|.
 Como todavía no se ha rastreado nada, en este momento las búsquedas no devuelven resultados.
 
 Iniciar sesión en la consola de administración
@@ -139,7 +139,7 @@ Crear una configuración de rastreo
 Decidir el objetivo
 -------------------
 
-En esta ocasión rastreamos la "Guía de búsqueda" en español del sitio oficial de Fess.
+En esta ocasión rastreamos la "Guía de búsqueda" en español del sitio oficial de |Fess|.
 Son unas 20 páginas bajo ``https://fess.codelibs.org/es/stable/user/``; ``stable`` hace referencia a la documentación de la versión estable actual (15.10).
 
 Registrar una configuración de rastreo web
@@ -182,7 +182,7 @@ Cómo mostrar resultados distintos según el departamento se trata en :doc:`guid
 
    Si apunta a URL con número de versión, como ``/es/15.10/``, no se registra ni una sola página.
    Estas páginas contienen un ``<link rel="canonical">`` que apunta a ``/es/stable/``.
-   El rastreador de Fess no registra una página así y, en su lugar, sigue la URL canónica.
+   El rastreador de |Fess| no registra una página así y, en su lugar, sigue la URL canónica.
    Esa URL queda fuera de la expresión regular de "URLs a incluir en el rastreo", por lo que no se registra nada.
    Si rastrea el sitio de su propia empresa, compruebe también que las URL canónicas quedan cubiertas por la expresión regular.
 
@@ -227,7 +227,7 @@ Probar algunas búsquedas
 ========================
 
 Abra ``http://localhost:8080/`` y busque.
-La página de búsqueda usa ``bootstrap``, el tema incluido con Fess.
+La página de búsqueda usa ``bootstrap``, el tema incluido con |Fess|.
 
 Primero, escriba ``comodines`` y busque.
 En los resultados aparecen páginas como "Búsqueda con comodines" y "Caracteres especiales".
@@ -256,7 +256,7 @@ Puede comprobar los resultados de todos ellos con las páginas que acaba de rast
 Si escribe ``or`` o ``and`` en minúsculas, no funcionan como operadores, sino que se tratan como términos de búsqueda normales.
 
 La sintaxis usada aquí y el resto, como la búsqueda con comodines, la búsqueda difusa o la búsqueda por rango, se explican en la `Guía de búsqueda <https://fess.codelibs.org/es/stable/user/index.html>`__ que acaba de rastrear.
-También puede buscar en su propio Fess una sintaxis que le interese y abrir y leer esa página.
+También puede buscar en su propio |Fess| una sintaxis que le interese y abrir y leer esa página.
 
 Detención y reanudación
 =======================
@@ -309,7 +309,7 @@ Artículos recomendados
 
 Continúe con el artículo que se ajuste a su objetivo.
 
-- Conocer la estructura de Fess y cómo recorrer los artículos: :doc:`guide-01`
+- Conocer la estructura de |Fess| y cómo recorrer los artículos: :doc:`guide-01`
 - Colocar un cuadro de búsqueda en un sitio interno o portal existente: :doc:`guide-03`
 - Buscar a la vez en los sitios web internos y en los servidores de archivos: :doc:`guide-04`
 - Cambiar los resultados de búsqueda visibles según el departamento o el cargo: :doc:`guide-05`

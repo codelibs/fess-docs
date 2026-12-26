@@ -1,6 +1,6 @@
-=============================================
-Liste des actualités de Fess
-=============================================
+===============================================
+Liste des actualités de |Fess|
+===============================================
 
 Liste des actualités
 ====================
@@ -665,7 +665,7 @@ Pour le détail de chaque version, consultez la `page des versions sur GitHub <h
     Version du `client Fess pour application iPhone 1.0.0 <itms://itunes.apple.com/us/app/fess/id379788332?mt=8>`__\
 
 2010-06-13
-    Présentation de Fess lors de `『Java Cloud Meeting Tokyo 2010 x Seasar Conference 2010』 <http://event.seasarfoundation.org/jcmt2010/2010/05/26/fess/>`__\
+    Présentation de |Fess| lors de `『Java Cloud Meeting Tokyo 2010 x Seasar Conference 2010』 <http://event.seasarfoundation.org/jcmt2010/2010/05/26/fess/>`__\
 
 2010-06-09
     `Version Fess 3.1.1 <http://sourceforge.jp/forum/forum.php?forum_id=23266>`__
@@ -677,7 +677,7 @@ Pour le détail de chaque version, consultez la `page des versions sur GitHub <h
     Présentation de Fess lors du `Séminaire gratuit d'introduction à『N2 Search (Fess)』 <https://www.n2sm.net/products/n2search-seminar.html>`__\
 
 2010-03-11
-    Présentation de Fess lors de la `2e réunion d'étude Solr <http://atnd.org/events/3142>`__\
+    Présentation de |Fess| lors de la `2e réunion d'étude Solr <http://atnd.org/events/3142>`__\
 
 2010-01-16
     `Version Fess 2.0.0 <http://sourceforge.jp/forum/forum.php?forum_id=21723>`__

@@ -544,7 +544,7 @@ Puntos clave:
 Servidor Ollama remoto
 ----------------------
 
-Cuando se ejecuta Ollama en un servidor diferente a Fess:
+Cuando se ejecuta Ollama en un servidor diferente a |Fess|:
 
 ::
 

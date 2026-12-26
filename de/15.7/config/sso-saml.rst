@@ -395,8 +395,8 @@ Fehlerbehebung
 Häufige Probleme und Lösungen
 -----------------------------
 
-Kann nach der Authentifizierung nicht zu Fess zurückkehren
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Kann nach der Authentifizierung nicht zu |Fess| zurückkehren
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Überprüfen Sie, ob die ACS URL auf der IdP-Seite korrekt konfiguriert ist
 - Stellen Sie sicher, dass der Wert von ``saml.sp.base.url`` mit der IdP-Konfiguration übereinstimmt

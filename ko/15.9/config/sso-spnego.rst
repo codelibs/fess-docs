@@ -67,7 +67,7 @@ AD 도메인에 가입한 Windows에서 명령 프롬프트를 열고 ``setspn``
     setspn -L <AD 접속용 사용자>
 
 .. note::
-   SPN 등록 후 Fess 서버에서 실행한 경우에는 한 번 Windows에서 로그아웃하고 다시 로그인하십시오.
+   SPN 등록 후 |Fess| 서버에서 실행한 경우에는 한 번 Windows에서 로그아웃하고 다시 로그인하십시오.
 
 기본 설정
 =========
@@ -311,7 +311,7 @@ Internet Explorer / Microsoft Edge
 1. 인터넷 옵션 열기
 2. 「보안」 탭 선택
 3. 「로컬 인트라넷」 영역의 「사이트」 클릭
-4. 「고급」을 클릭하고 Fess의 URL 추가
+4. 「고급」을 클릭하고 |Fess|\ 의 URL 추가
 5. 「로컬 인트라넷」 영역의 「사용자 지정 수준」 클릭
 6. 「사용자 인증」→「로그온」→「인트라넷 영역에서만 자동으로 로그온」 선택
 7. 「고급」 탭에서 「Windows 통합 인증 사용」 체크
@@ -327,7 +327,7 @@ Mozilla Firefox
 
 1. 주소창에 ``about:config`` 입력
 2. ``network.negotiate-auth.trusted-uris`` 검색
-3. Fess 서버의 URL 또는 도메인 설정(예: ``https://fess-server.example.local``)
+3. |Fess| 서버의 URL 또는 도메인 설정(예: ``https://fess-server.example.local``)
 
 설정 예
 =======
@@ -419,7 +419,7 @@ Mozilla Firefox
 인증 다이얼로그가 표시되는 경우
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-- 브라우저 설정에서 Fess 서버가 인트라넷 영역에 추가되어 있는지 확인
+- 브라우저 설정에서 |Fess| 서버가 인트라넷 영역에 추가되어 있는지 확인
 - 「Windows 통합 인증 사용」이 활성화되어 있는지 확인
 - SPN이 올바르게 등록되어 있는지 확인( ``setspn -L <사용자명>`` )
 

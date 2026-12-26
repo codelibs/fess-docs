@@ -132,9 +132,9 @@ Windows 版 (ZIP)
    - 安装必需插件
    - 编辑配置文件
 
-4. **设置 Fess**
+4. **设置** |Fess|
 
-   - 安装 Fess
+   - 安装 |Fess|
    - 编辑配置文件（OpenSearch 的连接信息等）
 
 5. **启动和确认**
@@ -149,8 +149,8 @@ Windows 版 (ZIP)
 
 运行 |Fess| 需要以下组件。
 
-Fess 本体
---------
+|Fess| 本体
+-----------
 
 全文搜索系统的主体。提供 Web 界面、爬虫、索引器等功能。
 
@@ -216,7 +216,7 @@ A: 可以。详情请参阅 :doc:`upgrade`。
 Q: 可以使用多个服务器构成吗？
 ---------------------------------
 
-A: 可以。Fess 和 OpenSearch 可以在不同的服务器上运行。
+A: 可以。|Fess| 和 OpenSearch 可以在不同的服务器上运行。
 此外，通过将 OpenSearch 配置为集群，可以提高可用性和性能。
 
 下载
@@ -224,7 +224,7 @@ A: 可以。Fess 和 OpenSearch 可以在不同的服务器上运行。
 
 |Fess| 及相关组件可从以下位置下载：
 
-- **Fess**: `下载站点 <https://fess.codelibs.org/zh-cn/downloads.html>`__
+- |Fess|: `下载站点 <https://fess.codelibs.org/zh-cn/downloads.html>`__
 - **OpenSearch**: `Download OpenSearch <https://opensearch.org/downloads.html>`__
 - **Java (Adoptium)**: `Adoptium <https://adoptium.net/>`__
 - **Docker**: `Get Docker <https://docs.docker.com/get-docker/>`__
@@ -234,7 +234,7 @@ A: 可以。Fess 和 OpenSearch 可以在不同的服务器上运行。
 
 本文档适用于以下版本：
 
-- **Fess**: 15.5.0
+- |Fess|: 15.5.0
 - **OpenSearch**: 3.5.0
 - **Java**: 21 或更高版本
 - **Docker**: 20.10 或更高版本

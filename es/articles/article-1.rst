@@ -1,13 +1,13 @@
 .. meta::
    :robots: noindex, follow
 
-=================================================================================
-Creación de un Entorno de Búsqueda Empresarial con Fess ~ Edición de Introducción
-=================================================================================
+===================================================================================
+Creación de un Entorno de Búsqueda Empresarial con |Fess| ~ Edición de Introducción
+===================================================================================
 
 .. warning::
 
-   **Este artículo está desactualizado.** Se escribió para Fess 15.3. Para las instrucciones actuales, consulte :doc:`../quick-start` y :doc:`guide-02`.
+   **Este artículo está desactualizado.** Se escribió para |Fess| 15.3. Para las instrucciones actuales, consulte :doc:`../quick-start` y :doc:`guide-02`.
 
 Introducción
 ========
@@ -16,13 +16,13 @@ Los documentos que se gestionan aumentan día a día, y se requiere que estos do
 Cuanto más aumentan los documentos a gestionar, más difícil se vuelve encontrar aquellos que contengan información específica.
 Como solución a esto, se puede mencionar la introducción de un servidor de búsqueda de texto completo que pueda buscar en enormes cantidades de información.
 
-Fess es un servidor de búsqueda de texto completo de código abierto basado en Java que es fácil de introducir.
-Fess utiliza OpenSearch en su parte de motor de búsqueda.
+|Fess| es un servidor de búsqueda de texto completo de código abierto basado en Java que es fácil de introducir.
+|Fess| utiliza OpenSearch en su parte de motor de búsqueda.
 OpenSearch es un motor de búsqueda de alta funcionalidad con un diseño escalable y flexible basado en Lucene.
 Por otro lado, cuando se intenta construir un sistema de búsqueda de texto completo con OpenSearch, es necesario implementar por uno mismo diversas funciones como la parte del rastreador.
-En Fess, se utiliza Fess Crawler en la parte del rastreador para recopilar varios tipos de documentos en la web y el sistema de archivos y hacerlos objeto de búsqueda.
+En |Fess|, se utiliza Fess Crawler en la parte del rastreador para recopilar varios tipos de documentos en la web y el sistema de archivos y hacerlos objeto de búsqueda.
 
-Por lo tanto, este artículo presenta la construcción de un servidor de búsqueda con Fess.
+Por lo tanto, este artículo presenta la construcción de un servidor de búsqueda con |Fess|.
 
 Lectores Objetivo
 ========
@@ -44,27 +44,27 @@ El contenido de este artículo ha sido verificado en el siguiente entorno.
 
 -  OpenJDK 21
 
-¿Qué es Fess?
-=========
+¿Qué es |Fess|?
+===============
 
-Fess es un sistema de búsqueda de texto completo de código abierto orientado a la web y sistemas de archivos.
+|Fess| es un sistema de búsqueda de texto completo de código abierto orientado a la web y sistemas de archivos.
 Se proporciona bajo licencia Apache desde el `sitio de Fess <https://fess.codelibs.org/es/>`__ en el proyecto CodeLibs de GitHub.
 
-Características de Fess
------------
+Características de |Fess|
+-------------------------
 
 Sistema de Búsqueda Basado en Java
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Fess se construye utilizando varios productos de código abierto.
+|Fess| se construye utilizando varios productos de código abierto.
 
 Los distribuibles se proporcionan como aplicaciones ejecutables.
-Fess proporciona pantallas de búsqueda y administración.
-Fess adopta LastaFlute como framework web.
+|Fess| proporciona pantallas de búsqueda y administración.
+|Fess| adopta LastaFlute como framework web.
 Por lo tanto, cuando es necesaria la personalización de pantallas, es posible personalizarlas fácilmente modificando JSP.
 Además, los datos de configuración y rastreo se almacenan en OpenSearch, y el acceso a estos datos se realiza utilizando el mapeador O/R DBFlute.
 
-Dado que Fess se construye como un sistema basado en Java, puede ejecutarse en todas las plataformas donde Java pueda funcionar.
+Dado que |Fess| se construye como un sistema basado en Java, puede ejecutarse en todas las plataformas donde Java pueda funcionar.
 También cuenta con una interfaz de usuario que permite configurar fácilmente diversas opciones desde un navegador web.
 
 Uso de OpenSearch como Motor de Búsqueda
@@ -75,9 +75,9 @@ Entre sus características se incluyen el soporte para búsqueda en tiempo real,
 Además, el número de documentos que se pueden hacer objeto de búsqueda puede llegar a cientos de millones dependiendo de la configuración del servidor OpenSearch, siendo un servidor de búsqueda que puede escalar a sitios de gran escala.
 También hay muchos casos de uso en Japón, y se puede decir que es uno de los motores de búsqueda que está recibiendo atención.
 
-En Fess, se adopta OpenSearch en la parte del motor de búsqueda.
-La versión Docker de Fess se distribuye con OpenSearch integrado, pero también es posible usarlo separándolo en un servidor diferente del servidor Fess.
-Además, se puede configurar redundancia tanto para Fess como para OpenSearch, lo que permite aprovechar una alta escalabilidad.
+En |Fess|, se adopta OpenSearch en la parte del motor de búsqueda.
+La versión Docker de |Fess| se distribuye con OpenSearch integrado, pero también es posible usarlo separándolo en un servidor diferente del servidor |Fess|.
+Además, se puede configurar redundancia tanto para |Fess| como para OpenSearch, lo que permite aprovechar una alta escalabilidad.
 
 Uso de Fess Crawler como Motor de Rastreo
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -87,41 +87,41 @@ Fess Crawler puede navegar y recopilar documentos en la web y en el sistema de a
 La recopilación de documentos también puede procesar múltiples documentos simultáneamente de manera eficiente con multihilo.
 Además, los documentos que puede manejar incluyen no solo HTML, sino también archivos de MS Office como Word y Excel, archivos comprimidos como zip, archivos de imagen y audio, entre otros, admitiendo numerosos formatos (en el caso de archivos de imagen y audio, obtiene metainformación).
 
-En Fess se utiliza Fess Crawler para navegar por documentos en la web y el sistema de archivos y recopilar información de texto.
+En |Fess| se utiliza Fess Crawler para navegar por documentos en la web y el sistema de archivos y recopilar información de texto.
 Los formatos de archivo compatibles también pueden ser objeto de búsqueda si Fess Crawler puede manejarlos.
-Los parámetros para ejecutar el rastreo con Fess Crawler se pueden configurar desde la consola de administración de Fess.
+Los parámetros para ejecutar el rastreo con Fess Crawler se pueden configurar desde la consola de administración de |Fess|.
 
 Instalación e Inicio
 ==================
 
-Aquí se explican los pasos para iniciar Fess y realizar búsquedas.
+Aquí se explican los pasos para iniciar |Fess| y realizar búsquedas.
 La explicación se hace asumiendo la ejecución en Ubuntu 22.04, pero la instalación e inicio se pueden realizar con pasos casi idénticos en macOS y Windows.
 
 Descarga e Instalación
 --------------------------
 
-Descarga de Fess
-~~~~~~~~~~~~~~~~~~~
+Descarga de |Fess|
+~~~~~~~~~~~~~~~~~~~~~
 
 Descargue el paquete más reciente desde https://github.com/codelibs/fess/releases.
 En el momento de escribir este artículo (2025/11), la última versión es 15.3.0.
 Después de completar la descarga, descomprima en un directorio arbitrario.
 
-Descarga de Fess
+Descarga de |Fess|
 |image1|
 
 Descarga de OpenSearch
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Descargue desde la `página de descarga de OpenSearch <https://opensearch.org/downloads.html>`__.
-En la página de descarga de Fess se indica la versión de OpenSearch correspondiente a cada versión, así que verifique la versión antes de descargar.
-La versión correspondiente a Fess 15.3.0 es 3.3.0, así que descargue esta versión.
+En la página de descarga de |Fess| se indica la versión de OpenSearch correspondiente a cada versión, así que verifique la versión antes de descargar.
+La versión correspondiente a |Fess| 15.3.0 es 3.3.0, así que descargue esta versión.
 Después de completar la descarga, descomprima en un directorio arbitrario.
 
 Configuración
 ----
 
-Antes de iniciar, configure Fess para conectarse al clúster de OpenSearch.
+Antes de iniciar, configure |Fess| para conectarse al clúster de OpenSearch.
 Para el método de configuración de paquetes ZIP, consulte el `método de instalación <https://fess.codelibs.org/es/15.3/install/install.html>`__ en la página de instalación.
 Si el paquete que utiliza es RPM/DEB, consulte también la misma página de instalación.
 
@@ -129,14 +129,14 @@ Inicio
 ----
 
 El inicio es sencillo. Ejecute los siguientes comandos en los directorios expandidos opensearch-<version> y fess-<version>.
-Inicie en el orden OpenSearch → Fess.
+Inicie en el orden OpenSearch → |Fess|.
 
 Inicio de OpenSearch
 ::
 
     $ ./bin/opensearch
 
-Inicio de Fess
+Inicio de |Fess|
 ::
 
     $ ./bin/fess
@@ -149,15 +149,15 @@ Pantalla principal de búsqueda
 Detención
 ----
 
-Para detener el servidor Fess, detenga (kill) el proceso de Fess.
-Al detener, hágalo en el orden Fess → OpenSearch.
+Para detener el servidor |Fess|, detenga (kill) el proceso de |Fess|.
+Al detener, hágalo en el orden |Fess| → OpenSearch.
 
 Estructura de Directorios
 ----------------
 
 La estructura de directorios es la siguiente.
 
-Estructura de directorios de Fess
+Estructura de directorios de |Fess|
 ::
 
     fess-15.3.0
@@ -193,8 +193,8 @@ Estructura de directorios de Fess
     └── temp
 
 
-Fess se basa en TomcatBoot proporcionado por LastaFlute.
-Los archivos del grupo de aplicaciones de Fess se colocan bajo el directorio app.
+|Fess| se basa en TomcatBoot proporcionado por LastaFlute.
+Los archivos del grupo de aplicaciones de |Fess| se colocan bajo el directorio app.
 Aunque también es posible editar desde la consola de administración, los JSP de la pantalla de búsqueda se guardan bajo app/WEB-INF/view.
 Además, js, css e images directamente bajo el directorio app son los archivos utilizados en la pantalla de búsqueda.
 
@@ -344,7 +344,7 @@ Si desea cambiar el archivo CSS utilizado en el archivo JSP, edite "style.css" u
 Resumen
 ======
 
-Se ha explicado sobre Fess, que es un sistema de búsqueda de texto completo, desde la instalación hasta la búsqueda y métodos simples de personalización.
+Se ha explicado sobre |Fess|, que es un sistema de búsqueda de texto completo, desde la instalación hasta la búsqueda y métodos simples de personalización.
 Creo que hemos podido presentar que se puede construir fácilmente un sistema de búsqueda si hay un entorno de ejecución Java, sin necesidad de construcción de entorno especial.
 También se puede introducir en casos donde se desea agregar funcionalidad de búsqueda en el sitio a sistemas existentes, así que por favor pruébelo.
 

@@ -32,7 +32,7 @@ About Docker Images
 
 The |Fess| Docker image consists of the following components:
 
-- **Fess**: Full-text search system
+- |Fess|: Full-text search system
 - **OpenSearch**: Search engine
 
 Official Docker images are published on `GitHub Container Registry <https://github.com/codelibs/docker-fess/pkgs/container/fess>`__.
@@ -70,11 +70,11 @@ Step 2: Review Docker Compose Files
 Contents of ``compose.yaml``
 -----------------------------
 
-``compose.yaml`` contains the basic Fess configuration.
+``compose.yaml`` contains the basic |Fess| configuration.
 
 Main configuration items:
 
-- **Port number**: Fess web interface port (default: 8080)
+- **Port number**: |Fess| web interface port (default: 8080)
 - **Environment variables**: Settings such as Java heap size
 - **Volumes**: Data persistence settings
 
@@ -114,7 +114,7 @@ Step 3: Start Docker Containers
 Basic Startup
 -------------
 
-Start Fess and OpenSearch with the following command:
+Start |Fess| and OpenSearch with the following command:
 
 ::
 
@@ -229,7 +229,7 @@ Check volumes::
 |Fess| related volumes:
 
 - ``fess-es-data``: OpenSearch index data
-- ``fess-data``: Fess configuration data
+- ``fess-data``: |Fess| configuration data
 
 .. important::
 
@@ -273,7 +273,7 @@ Main environment variables:
    * - Environment Variable
      - Description
    * - ``FESS_HEAP_SIZE``
-     - Fess JVM heap size (default: 1g)
+     - |Fess| JVM heap size (default: 1g)
    * - ``SEARCH_ENGINE_HTTP_URL``
      - OpenSearch HTTP endpoint
    * - ``TZ``
@@ -471,14 +471,14 @@ Frequently Asked Questions
 Q: How large are the Docker images?
 ------------------------------------
 
-A: The Fess image is approximately 1GB, and the OpenSearch image is approximately 800MB.
+A: The |Fess| image is approximately 1GB, and the OpenSearch image is approximately 800MB.
 The initial startup may take time to download.
 
 Q: Can I operate on Kubernetes?
 --------------------------------
 
 A: Yes, you can. You can operate on Kubernetes by converting Docker Compose files to Kubernetes manifests or using Helm charts.
-For details, refer to the official Fess documentation.
+For details, refer to the official |Fess| documentation.
 
 Q: How do I update containers?
 -------------------------------

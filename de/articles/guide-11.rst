@@ -6,9 +6,9 @@ Einführung
 ==========
 
 Sie möchten im Kundenbildschirm Ihres CRM passende Unterlagen auflisten, im Formular für neue Anfragen zuerst ähnliche FAQs anzeigen oder auch die Berichte Ihres eigenen Systems durchsuchbar machen.
-Solche Anforderungen lassen sich umsetzen, indem der Server des Geschäftssystems die Such-API von Fess (``/api/v2``) aufruft.
+Solche Anforderungen lassen sich umsetzen, indem der Server des Geschäftssystems die Such-API von |Fess| (``/api/v2``) aufruft.
 
-In diesem Artikel gehen wir mit Fess 15.10 die folgenden Schritte nacheinander durch.
+In diesem Artikel gehen wir mit |Fess| 15.10 die folgenden Schritte nacheinander durch.
 
 - Die APIs für Suche, Labels, Vorschläge und beliebte Wörter mit curl aufrufen und die Form der Antworten prüfen
 - Ein Zugriffstoken erstellen und über die Rollen des Tokens steuern, welche Dokumente zurückgegeben werden
@@ -17,7 +17,7 @@ In diesem Artikel gehen wir mit Fess 15.10 die folgenden Schritte nacheinander d
 - Auf Fehler und Ratenbegrenzungen vorbereitet sein
 
 Wie Sie ein Suchfeld oder eine Suchseite in eine bestehende Website einbinden (Einbindung im Browser, Themes, Fess Site Search), behandelt :doc:`guide-03`.
-Falls Sie Fess noch nicht gestartet und noch nicht gecrawlt haben, arbeiten Sie zuerst :doc:`guide-02` durch.
+Falls Sie |Fess| noch nicht gestartet und noch nicht gecrawlt haben, arbeiten Sie zuerst :doc:`guide-02` durch.
 
 Der Aufbau in diesem Artikel
 ============================
@@ -27,14 +27,14 @@ Der Aufbau in diesem Artikel
     [Browser des Benutzers] --> [Server des Geschäftssystems] --(mit Token)--> [Fess /api/v2]
                                       Das Token liegt nur hier
 
-Der Browser greift nur auf das Geschäftssystem zu; Fess wird vom Server des Geschäftssystems aufgerufen.
+Der Browser greift nur auf das Geschäftssystem zu; |Fess| wird vom Server des Geschäftssystems aufgerufen.
 Legen Sie das Zugriffstoken zum Beispiel in einer Umgebungsvariablen des Servers ab und geben Sie es nicht an den Browser weiter.
 Die Gründe dafür erläutert der Abschnitt „Ein Zugriffstoken erstellen“.
 
 Die APIs im Überblick
 =====================
 
-Die suchbezogenen APIs, die Fess 15.10 selbst bereitstellt, liegen unter ``/api/v2``.
+Die suchbezogenen APIs, die |Fess| 15.10 selbst bereitstellt, liegen unter ``/api/v2``.
 In diesem Artikel verwenden wir die folgenden.
 
 .. list-table::
@@ -61,7 +61,7 @@ Die JSON-Schlüssel sind in ``snake_case`` geschrieben.
 
 .. note::
 
-   Fess 15.10 selbst stellt ``/api/v1`` nicht bereit.
+   |Fess| 15.10 selbst stellt ``/api/v1`` nicht bereit.
    Wenn bestehende Clients, die ``/api/v1`` aufrufen, weiterlaufen sollen, benötigen Sie das Plugin ``fess-webapp-v1-api`` (es ist nicht im Docker-Image enthalten).
    Verwenden Sie für neue Anbindungen ``/api/v2``.
 
@@ -252,7 +252,7 @@ Sie verwendet nur die Standardbibliothek und gibt die Suchergebnisse auf die Fel
 
 Im Kundenbildschirm eines CRM übergeben Sie Kundenname und Label, etwa ``search_documents("Beispiel GmbH", label="sales_docs")``, und stellen den Rückgabewert direkt auf dem Bildschirm dar.
 
-- Das Timeout ist etwas länger gewählt als das Such-Timeout auf der Fess-Seite (``query.timeout``, standardmäßig 10000 Millisekunden).
+- Das Timeout ist etwas länger gewählt als das Such-Timeout auf der |Fess|-Seite (``query.timeout``, standardmäßig 10000 Millisekunden).
 - Anhand von ``code`` und ``retry_after`` des ``FessApiError`` entscheiden Sie über die Meldung an den Benutzer und über Wiederholungen (siehe „Fehlerbehandlung“).
 - ``content_description`` enthält ``<strong>``-Tags. Wenn Ihr Template den Wert als HTML ausgibt, lassen Sie nur das Tag ``<strong>`` zu.
 
@@ -391,7 +391,7 @@ Für die folgenden Fälle sollte die anbindende Seite die Behandlung im Voraus f
      - Die Suchmaschine war überlastet und hat die Suche abgelehnt. ``Retry-After: 5`` wird mitgeliefert; Sie können nach 5 Sekunden erneut versuchen
    * - 500
      - ``internal_error``
-     - Interner Fehler in Fess. Prüfen Sie ``fess.log`` unter [Systeminformationen] > [Protokolldatei]
+     - Interner Fehler in |Fess|. Prüfen Sie ``fess.log`` unter [Systeminformationen] > [Protokolldatei]
 
 Bei den Ratenbegrenzungen haben die Endpunkte für Anmeldung, Passwortänderung, Chat und Export jeweils eigene Obergrenzen; wird eine überschritten, kommen 429 ``rate_limited`` und ``Retry-After`` zurück.
 Die serverweite Begrenzung der Anfragezahl (``rate.limit.enabled``) ist standardmäßig deaktiviert.
@@ -406,12 +406,12 @@ Direkter Aufruf aus dem Browser (CORS)
 ======================================
 
 Für Aufrufe zwischen Servern spielt CORS keine Rolle.
-Nur wenn JavaScript im Browser Fess auf einem anderen Origin direkt aufruft, wirken ``api.cors.allow.origin`` (Standard ``*``), ``api.cors.allow.methods``, ``api.cors.allow.headers`` (enthält standardmäßig ``Authorization``), ``api.cors.allow.credentials`` (Standard ``true``) und ``api.cors.max.age`` (Standard ``3600`` Sekunden) in der ``fess_config.properties``.
+Nur wenn JavaScript im Browser |Fess| auf einem anderen Origin direkt aufruft, wirken ``api.cors.allow.origin`` (Standard ``*``), ``api.cors.allow.methods``, ``api.cors.allow.headers`` (enthält standardmäßig ``Authorization``), ``api.cors.allow.credentials`` (Standard ``true``) und ``api.cors.max.age`` (Standard ``3600`` Sekunden) in der ``fess_config.properties``.
 
 Ist ``api.cors.allow.origin`` gleich ``*``, werden Anfragen mit Anmeldedaten wie Cookies nicht zugelassen.
 Soll der Browser mit den Rechten eines angemeldeten Benutzers suchen, zählen Sie die Origins auf, etwa ``https://portal.example.com`` (kommagetrennt).
 Unter Docker können Sie auch ``-Dfess.config.api.cors.allow.origin=https://portal.example.com`` in ``FESS_JAVA_OPTS`` angeben.
-Starten Sie Fess nach der Änderung neu.
+Starten Sie |Fess| nach der Änderung neu.
 Wie die Einbindung im Browser funktioniert, beschreibt :doc:`guide-03`.
 
 Weiterführende Artikel

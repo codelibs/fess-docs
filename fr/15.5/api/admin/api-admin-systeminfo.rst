@@ -87,7 +87,7 @@ Champs de la reponse
    * - Champ
      - Description
    * - ``fessVersion``
-     - Version de Fess
+     - Version de |Fess|
    * - ``opensearchVersion``
      - Version d'OpenSearch
    * - ``javaVersion``

@@ -5,14 +5,14 @@ Suche in eine bestehende Website einbauen
 Einleitung
 ==========
 
-Wenn Sie ein Intranetportal oder eine Produktwebsite mit einer Suche ausstatten möchten, ist es nicht realistisch, dass sich die Benutzer die URL von Fess merken.
+Wenn Sie ein Intranetportal oder eine Produktwebsite mit einer Suche ausstatten möchten, ist es nicht realistisch, dass sich die Benutzer die URL von |Fess| merken.
 Gefragt ist ein Suchfeld im Kopfbereich der Seiten, die ohnehin ständig geöffnet sind, und eine Ergebnisseite, die wie ein Teil dieser Website aussieht.
 
-In diesem Artikel probieren wir mit Fess 15.10 nacheinander die folgenden drei Methoden aus, die sich alle allein auf der Browserseite umsetzen lassen.
+In diesem Artikel probieren wir mit |Fess| 15.10 nacheinander die folgenden drei Methoden aus, die sich alle allein auf der Browserseite umsetzen lassen.
 
-- Ein HTML-Suchformular auf einer bestehenden Seite platzieren und die Ergebnisse auf der Suchseite von Fess anzeigen
+- Ein HTML-Suchformular auf einer bestehenden Seite platzieren und die Ergebnisse auf der Suchseite von |Fess| anzeigen
 - Mit Fess Site Search (FSS) die Suchergebnisse innerhalb einer Seite der bestehenden Website anzeigen
-- Das Aussehen der Suchseite von Fess (das Theme) an die bestehende Website anpassen
+- Das Aussehen der Suchseite von |Fess| (das Theme) an die bestehende Website anpassen
 
 Außerdem richten wir die „Pfadzuordnung“ ein, mit der die Linkziele der Suchergebnisse auf URLs umgestellt werden, die die Benutzer erreichen können.
 
@@ -21,10 +21,10 @@ Wie Sie vom Server eines Geschäftssystems aus die Such-API aufrufen und eigene 
 Voraussetzungen
 ===============
 
-- Gemäß den Schritten in :doc:`guide-02` läuft Fess 15.10 mit Docker Compose unter ``http://localhost:8080/``, und es wurde bereits etwas gecrawlt
+- Gemäß den Schritten in :doc:`guide-02` läuft |Fess| 15.10 mit Docker Compose unter ``http://localhost:8080/``, und es wurde bereits etwas gecrawlt
 - Eine lokale HTML-Datei als Ersatz für die bestehende Website
 
-Eine bestehende Website liegt normalerweise auf einem anderen Ursprung (der Kombination aus Schema, Host und Port) als Fess.
+Eine bestehende Website liegt normalerweise auf einem anderen Ursprung (der Kombination aus Schema, Host und Port) als |Fess|.
 Um in diesem Artikel dieselbe Bedingung herzustellen, führen Sie im Verzeichnis mit der HTML-Datei den folgenden Befehl aus und öffnen die Datei unter ``http://localhost:8000/``.
 
 ::
@@ -40,22 +40,22 @@ Die passende Methode wählen
 
    * - Methode
      - Wo die Suchergebnisse angezeigt werden
-     - Was auf der Fess-Seite nötig ist
+     - Was auf der |Fess|-Seite nötig ist
    * - Suchformular
-     - Wechsel zur Suchseite von Fess (``/search``) und Anzeige dort
+     - Wechsel zur Suchseite von |Fess| (``/search``) und Anzeige dort
      - Nichts
    * - Fess Site Search
      - Innerhalb einer Seite der bestehenden Website
      - Das Plugin ``fess-webapp-v1-api``
    * - Theme ändern
-     - Suchseite von Fess (mit geändertem Aussehen)
+     - Suchseite von |Fess| (mit geändertem Aussehen)
      - Ein Theme-ZIP (oder die Einstellungen unter [Allgemein])
 
 Suchformular und Theme-Änderung lassen sich kombinieren.
 Soll auch die Seite, auf die die Benutzer von der bestehenden Website aus gelangen, gleich aussehen, richten Sie beides ein.
 
-Ein Suchformular platzieren und an die Suchseite von Fess senden
-================================================================
+Ein Suchformular platzieren und an die Suchseite von |Fess| senden
+==================================================================
 
 Das Formular platzieren
 -----------------------
@@ -69,9 +69,9 @@ Schreiben Sie das folgende Formular an die Stelle der bestehenden Seite, an der 
       <button type="submit">Suchen</button>
     </form>
 
-Die Suchbegriffe werden als Parameter ``q`` an ``/search`` von Fess gesendet, und die Ergebnisse erscheinen auf der Suchseite von Fess.
-``maxlength`` entspricht der Obergrenze für die Länge von Suchbegriffen auf der Fess-Seite, ``query.max.length`` (Standardwert ``1000``).
-Ändern Sie die URL in ``action`` im Produktivbetrieb auf die Fess-URL, die die Benutzer aufrufen.
+Die Suchbegriffe werden als Parameter ``q`` an ``/search`` von |Fess| gesendet, und die Ergebnisse erscheinen auf der Suchseite von |Fess|.
+``maxlength`` entspricht der Obergrenze für die Länge von Suchbegriffen auf der |Fess|-Seite, ``query.max.length`` (Standardwert ``1000``).
+Ändern Sie die URL in ``action`` im Produktivbetrieb auf die |Fess|-URL, die die Benutzer aufrufen.
 
 Sollen nur Dokumente mit einem bestimmten Label durchsucht werden, senden Sie den Wert des Labels zusätzlich als ``fields.label``.
 
@@ -91,7 +91,7 @@ Wie Sie Labels anlegen, lesen Sie in :doc:`guide-04`.
 ----------
 
 1. Öffnen Sie die HTML-Datei über ``http://localhost:8000/`` und suchen Sie nach einem Wort, das in einem gecrawlten Dokument vorkommt
-2. Wechselt der Browser zu ``http://localhost:8080/search?q=...`` und werden die Ergebnisse auf der Suchseite von Fess angezeigt, ist die Einrichtung abgeschlossen
+2. Wechselt der Browser zu ``http://localhost:8080/search?q=...`` und werden die Ergebnisse auf der Suchseite von |Fess| angezeigt, ist die Einrichtung abgeschlossen
 
 Gibt es 0 Treffer, suchen Sie dasselbe Wort im Suchfeld unter ``http://localhost:8080/`` und vergleichen Sie.
 Gibt es auch dort 0 Treffer, liegt das Problem nicht am Formular, sondern am Crawling oder an den Berechtigungen.
@@ -100,7 +100,7 @@ Zu den Vorschlägen
 ------------------
 
 Die Seite `Platzierung von Suchformularen <https://fess.codelibs.org/de/stable/config/search-form-integration.html>`__ enthält ein Beispiel, das das Formular mit Vorschlägen ausstattet.
-Die von diesem Beispiel geladenen Dateien ``/js/suggestor.js`` und ``/js/jquery-3.7.1.min.js`` sind in Fess 15.10 jedoch nicht enthalten, sodass das Beispiel in 15.10 so nicht funktioniert.
+Die von diesem Beispiel geladenen Dateien ``/js/suggestor.js`` und ``/js/jquery-3.7.1.min.js`` sind in |Fess| 15.10 jedoch nicht enthalten, sodass das Beispiel in 15.10 so nicht funktioniert.
 Der Formularteil (``q`` an ``/search`` senden) lässt sich unverändert verwenden.
 
 Wenn das Suchfeld der bestehenden Website Vorschläge anzeigen soll, verwenden Sie eine der folgenden Möglichkeiten.
@@ -108,7 +108,7 @@ Wenn das Suchfeld der bestehenden Website Vorschläge anzeigen soll, verwenden S
 - Die Vorschläge in Fess Site Search aus dem nächsten Abschnitt aktivieren
 - ``/api/v2/suggest-words`` aus einem eigenen Skript aufrufen (zur Verwendung der API siehe :doc:`guide-11`)
 
-Nach dem Wechsel zur Suchseite von Fess zeigt das mit Fess ausgelieferte Theme die Vorschläge an.
+Nach dem Wechsel zur Suchseite von |Fess| zeigt das mit |Fess| ausgelieferte Theme die Vorschläge an.
 
 Ergebnisse mit Fess Site Search innerhalb der Seite anzeigen
 ============================================================
@@ -116,14 +116,14 @@ Ergebnisse mit Fess Site Search innerhalb der Seite anzeigen
 Fess Site Search (FSS) ist ein JavaScript, das ein Suchformular und Suchergebnisse auf einer Seite der bestehenden Website anzeigt.
 Die Benutzer können suchen, ohne die bestehende Website zu verlassen.
 
-Das JavaScript von FSS wird nicht von Fess ausgeliefert.
+Das JavaScript von FSS wird nicht von |Fess| ausgeliefert.
 Laden Sie die mit dem FSS JS Generator (https://fss-generator.codelibs.org/) erzeugte Datei herunter und legen Sie sie auf dem Server der bestehenden Website ab.
 
 Das Plugin für die v1-API installieren
 --------------------------------------
 
-FSS ruft ``/api/v1`` von Fess auf.
-Fess 15.10 selbst stellt nur ``/api/v2`` bereit; ``/api/v1`` wird vom Plugin ``fess-webapp-v1-api`` bereitgestellt.
+FSS ruft ``/api/v1`` von |Fess| auf.
+|Fess| 15.10 selbst stellt nur ``/api/v2`` bereit; ``/api/v1`` wird vom Plugin ``fess-webapp-v1-api`` bereitgestellt.
 Dieses Plugin ist im Docker-Image nicht enthalten.
 
 Fügen Sie bei Docker Compose unter ``environment`` von ``fess01`` in ``compose.yaml`` die folgende Zeile hinzu.
@@ -141,7 +141,7 @@ Da der Container neu erstellt wird, werden Einstellungen, die Sie unter [System]
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 
-Das Plugin lässt sich auch in der Administrationsoberfläche unter [System] > [Plugin] > [Installieren] installieren (nach der Installation muss Fess neu gestartet werden).
+Das Plugin lässt sich auch in der Administrationsoberfläche unter [System] > [Plugin] > [Installieren] installieren (nach der Installation muss |Fess| neu gestartet werden).
 Unter Docker liegt das Plugin jedoch im Container und verschwindet daher, wenn der Container mit ``down`` neu erstellt wird.
 Wenn Sie es in ``FESS_PLUGINS`` angeben, wird es bei jeder Neuerstellung erneut installiert.
 
@@ -155,7 +155,7 @@ Wird JSON mit ``"record_count"`` zurückgegeben, ist alles bereit.
 Wird 404 zurückgegeben, ist das Plugin nicht installiert.
 In diesem Fall wird in ``fess.log`` einmalig eine WARN-Meldung ausgegeben, die mit ``No plugin serves the legacy API`` beginnt.
 Ist das Plugin installiert, wird aber kein JSON zurückgegeben, prüfen Sie, ob „JSON-Antwort“ unter [System] > [Allgemein] ausgeschaltet ist.
-Wenn „JSON-Antwort“ ausgeschaltet ist, antworten nicht nur ``/api/v1``, sondern auch ``/api/v2`` nicht mehr, und auch die Suchseite von Fess selbst ist nicht mehr nutzbar.
+Wenn „JSON-Antwort“ ausgeschaltet ist, antworten nicht nur ``/api/v1``, sondern auch ``/api/v2`` nicht mehr, und auch die Suchseite von |Fess| selbst ist nicht mehr nutzbar.
 
 Das JavaScript erzeugen und ablegen
 -----------------------------------
@@ -182,8 +182,8 @@ Schreiben Sie auf der Seite, die die Suchergebnisse anzeigt (zum Beispiel ``resu
       ></fess-search-result>
     </div>
 
-``fess-url`` ist die Fess-URL für die Suche, ``suggest-url`` die Fess-URL für die Vorschläge.
-Verwenden Sie im Produktivbetrieb eine Fess-URL, die von den Browsern der Benutzer aus erreichbar ist.
+``fess-url`` ist die |Fess|-URL für die Suche, ``suggest-url`` die |Fess|-URL für die Vorschläge.
+Verwenden Sie im Produktivbetrieb eine |Fess|-URL, die von den Browsern der Benutzer aus erreichbar ist.
 
 Im Kopfbereich der übrigen Seiten platzieren Sie nur das Suchformular.
 
@@ -211,16 +211,16 @@ Worauf Sie achten sollten
 -------------------------
 
 Aus Sicht des Browsers ist der Aufruf der API auf ``localhost:8080`` von einer Seite auf ``localhost:8000`` eine ursprungsübergreifende (Cross-Origin-)Kommunikation.
-Fess ist standardmäßig auf ``api.cors.allow.origin=*`` eingestellt und nimmt Aufrufe von jedem Ursprung an.
+|Fess| ist standardmäßig auf ``api.cors.allow.origin=*`` eingestellt und nimmt Aufrufe von jedem Ursprung an.
 Wie Sie die Aufrufer auf die bestehende Website beschränken, wird in :doc:`guide-11` behandelt.
 
-Suchen, die FSS von einem anderen Ursprung aus sendet, werden als Suchen eines nicht angemeldeten Benutzers (Gast) behandelt, auch wenn der Benutzer bei Fess angemeldet ist.
+Suchen, die FSS von einem anderen Ursprung aus sendet, werden als Suchen eines nicht angemeldeten Benutzers (Gast) behandelt, auch wenn der Benutzer bei |Fess| angemeldet ist.
 Der Grund: FSS ruft die API ohne Cookies auf, und mit der Standardeinstellung ``api.cors.allow.origin=*`` ist ursprungsübergreifende Kommunikation mit Anmeldedaten ohnehin nicht erlaubt.
 Daher erscheinen in den Ergebnissen nur Dokumente, deren Berechtigungen ``{role}guest`` enthalten.
-Wenn jede Abteilung andere Dokumente sehen soll, lassen Sie die Benutzer sich auf der Suchseite von Fess anmelden (siehe :doc:`guide-05`).
+Wenn jede Abteilung andere Dokumente sehen soll, lassen Sie die Benutzer sich auf der Suchseite von |Fess| anmelden (siehe :doc:`guide-05`).
 
-Das Aussehen der Suchseite von Fess ändern
-==========================================
+Das Aussehen der Suchseite von |Fess| ändern
+============================================
 
 In 15.10 wird die Suchseite durch ein „Theme“ dargestellt, das HTML, CSS und JavaScript bündelt.
 Die Seite [Seitengestaltung] und das Bearbeiten von JSPs aus früheren Versionen gibt es nicht mehr.
@@ -236,7 +236,7 @@ Wenn Sie nur einen einzeiligen Hinweis für interne Benutzer anzeigen möchten, 
 Ein veröffentlichtes Theme verwenden
 ------------------------------------
 
-Das Fess-Projekt veröffentlicht Themes wie ``docsearch``, das für die Dokumentensuche gedacht ist.
+Das |Fess|-Projekt veröffentlicht Themes wie ``docsearch``, das für die Dokumentensuche gedacht ist.
 
 1. Öffnen Sie [System] > [Theme]
 2. Wählen Sie unter „Theme installieren“ in „Name“ ein Theme aus und klicken Sie auf [Auswählen]
@@ -277,7 +277,7 @@ Hier verwenden wir ``mytheme``.
 
 ``index.html`` ändern Sie nicht.
 Die mitgelieferte ``index.html`` verweist auf die Dateien im Theme in der Form ``{{themePath}}/assets/...``.
-Da Fess ``{{themePath}}`` bei der Auslieferung durch ``themes/mytheme`` ersetzt, genügt die Umbenennung, damit die Dateien des kopierten Themes geladen werden.
+Da |Fess| ``{{themePath}}`` bei der Auslieferung durch ``themes/mytheme`` ersetzt, genügt die Umbenennung, damit die Dateien des kopierten Themes geladen werden.
 
 Überprüfen
 ----------
@@ -289,10 +289,10 @@ Wird es von ``/themes/bootstrap/`` geladen, ist die Einstellung des Standard-The
 Worauf Sie bei Themes achten sollten
 ------------------------------------
 
-- Die Suchseite erhält einen ``Content-Security-Policy``-Header, der die Quellen von Skripten, Styles und Ähnlichem auf Fess selbst beschränkt (Bilder können auch von externen URLs geladen werden). Schriftarten und Skripte von externen CDNs werden nicht geladen; nehmen Sie sie daher in das Theme-ZIP auf
+- Die Suchseite erhält einen ``Content-Security-Policy``-Header, der die Quellen von Skripten, Styles und Ähnlichem auf |Fess| selbst beschränkt (Bilder können auch von externen URLs geladen werden). Schriftarten und Skripte von externen CDNs werden nicht geladen; nehmen Sie sie daher in das Theme-ZIP auf
 - Die Suchseite wird nicht im ``iframe`` einer anderen Seite angezeigt (weil der Standardwert von ``theme.index.frame.ancestors`` ``'none'`` ist). Um Suchergebnisse innerhalb eines Portals anzuzeigen, verwenden Sie FSS
 - ``fess01`` unter Docker hat keine Volumes. Hochgeladene Themes liegen im Container, und die Einstellung des Standard-Themes wird in ``system.properties`` gespeichert; beides geht daher verloren, wenn der Container mit ``down`` neu erstellt wird. Verwenden Sie im Alltag ``stop``/``start`` und wiederholen Sie nach einer Neuerstellung das Hochladen und die Einstellung
-- Das mitgelieferte Theme ist auf ``/api/v2`` der jeweiligen Fess-Version abgestimmt. Kopieren Sie nach einem Upgrade von Fess das neue mitgelieferte Theme erneut und übertragen Sie Ihre Änderungen darauf
+- Das mitgelieferte Theme ist auf ``/api/v2`` der jeweiligen |Fess|-Version abgestimmt. Kopieren Sie nach einem Upgrade von |Fess| das neue mitgelieferte Theme erneut und übertragen Sie Ihre Änderungen darauf
 
 Zum Aufbau von Themes und zu den Einträgen in ``theme.yml`` siehe den `Theme-Entwicklungsleitfaden <https://fess.codelibs.org/de/stable/dev/theme-development.html>`__.
 

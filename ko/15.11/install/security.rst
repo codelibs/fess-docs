@@ -106,7 +106,7 @@ OpenSearch 보안 플러그인 활성화
 
        SEARCH_ENGINE_HTTP_URL=https://opensearch:9200
 
-   Windows ZIP 버전은 이 변수를 읽지 않습니다. ``bin\fess.in.bat`` 의 다음 줄에서 ``REM`` 을 삭제하십시오(Fess를 Windows 서비스로 등록한 경우에는 서비스를 다시 등록합니다)::
+   Windows ZIP 버전은 이 변수를 읽지 않습니다. ``bin\fess.in.bat`` 의 다음 줄에서 ``REM`` 을 삭제하십시오(|Fess|\ 를 Windows 서비스로 등록한 경우에는 서비스를 다시 등록합니다)::
 
        set FESS_JAVA_OPTS=%FESS_JAVA_OPTS% -Dfess.search_engine.http_address=https://opensearch:9200
 
@@ -151,7 +151,7 @@ TLS를 리버스 프록시에서 종료하는 경우, 세션 쿠키에 ``Secure`
 
     session.cookie.secure=true
 
-**방법 2: Fess 자체에서 HTTPS 설정**
+**방법 2:** |Fess| **자체에서 HTTPS 설정**
 
 ``tomcat_config.properties`` 에 다음을 추가::
 
@@ -351,7 +351,7 @@ HTTP 세션(로그인 상태 포함)은 30분 동안 요청이 없으면 만료�
 최소 권한 원칙
 --------------
 
-- Fess 및 OpenSearch를 root 사용자로 실행하지 않음
+- |Fess| 및 OpenSearch를 root 사용자로 실행하지 않음
 - 전용 사용자 계정으로 실행
 - 필요 최소한의 파일 시스템 권한 부여
 

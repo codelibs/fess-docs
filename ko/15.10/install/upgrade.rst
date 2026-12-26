@@ -18,8 +18,8 @@
 
 이 업그레이드 절차는 다음 버전 간의 업그레이드에 대응합니다:
 
-- Fess 14.x → Fess 15.10
-- Fess 15.x → Fess 15.10
+- |Fess| 14.x → |Fess| 15.10
+- |Fess| 15.x → |Fess| 15.10
 
 .. important::
 
@@ -239,7 +239,7 @@ OpenSearch의 데이터는 Docker 볼륨에 저장됩니다. ``compose-opensearc
 단계 2: 현재 버전 중지
 ================================
 
-Fess와 OpenSearch를 중지합니다.
+|Fess|\ 와 OpenSearch를 중지합니다.
 
 ZIP 버전에는 Linux / macOS용 중지 스크립트가 포함되어 있지 않습니다. ``bin/fess`` 를 ``-p`` 옵션과 함께
 실행한 경우에는 PID 파일을 사용하여 중지합니다::
@@ -250,7 +250,7 @@ ZIP 버전에는 Linux / macOS용 중지 스크립트가 포함되어 있지 않
 ``-p`` 를 지정하지 않고 실행한 경우에는 프로세스 ID를 확인하여 ``kill`` 합니다
 (``-d`` 만으로는 PID 파일이 생성되지 않습니다).
 
-Windows ZIP 버전에서는 ``fess.bat`` 를 실행 중인 콘솔에서 ``Ctrl+C`` 를 누릅니다. Fess를 Windows 서비스로 등록한 경우에는 ``bin\service.bat stop`` 을 실행합니다. OpenSearch도 중지합니다.
+Windows ZIP 버전에서는 ``fess.bat`` 를 실행 중인 콘솔에서 ``Ctrl+C`` 를 누릅니다. |Fess|\ 를 Windows 서비스로 등록한 경우에는 ``bin\service.bat stop`` 을 실행합니다. OpenSearch도 중지합니다.
 
 RPM/DEB 버전 (systemd)::
 
@@ -594,7 +594,7 @@ ZIP 버전(Windows)::
     C:\> cd C:\fess-15.10.0
     C:\fess-15.10.0> bin\fess.bat
 
-Fess를 Windows 서비스로 실행하려면 대신 ``FESS_START_TYPE`` 등의 환경 변수를 설정한 다음, 새 디렉터리에서 ``bin\service.bat install`` 과 ``bin\service.bat start`` 를 실행합니다.
+|Fess|\ 를 Windows 서비스로 실행하려면 대신 ``FESS_START_TYPE`` 등의 환경 변수를 설정한 다음, 새 디렉터리에서 ``bin\service.bat install`` 과 ``bin\service.bat start`` 를 실행합니다.
 
 RPM/DEB 버전::
 
@@ -2122,7 +2122,7 @@ RPM/DEB 버전의 경우::
    ZIP 버전에서는 OpenSearch 디렉터리의 ``bin/opensearch -d`` (Windows에서는 ``bin\opensearch.bat`` )로 시작합니다.
 
 2. 스냅샷은 존재하는 인덱스 위에 복원할 수 없으므로, 업그레이드 후에(예를 들어 재인덱싱으로)
-   생성된 것과 OpenSearch 플러그인이 생성하는 ``configsync`` 인덱스를 포함하여 Fess 의 인덱스를
+   생성된 것과 OpenSearch 플러그인이 생성하는 ``configsync`` 인덱스를 포함하여 |Fess| 의 인덱스를
    모두 먼저 삭제합니다. 스냅샷에 포함된 인덱스만 삭제하면 재인덱싱으로 만들어진 인덱스가 남아
    ``fess.search`` 가 두 개의 인덱스를 가리키게 되어 15.8.0 이 시작되지 않습니다::
 
@@ -2137,7 +2137,7 @@ RPM/DEB 버전의 경우::
            -H 'Content-Type: application/json' \
            -d '{"indices":"fess*,.fess*,configsync,.configsync*","include_global_state":false}'
 
-   단계 1의 방법으로 만든 스냅샷에는 ``.plugins-ml-config`` 나 ``.opensearch-sap-log-types-config`` 등 OpenSearch 플러그인의 시스템 인덱스를 포함하여 클러스터의 모든 인덱스가 들어 있습니다. 이러한 인덱스는 실행 중인 클러스터에서 열려 있으므로, ``indices`` 설정 없이 복원하면 ``cannot restore index [<index>] because an open index with same name already exists`` 로 거부됩니다. ``indices`` 를 지정하면 Fess의 인덱스와 ``configsync`` 인덱스만 복원됩니다.
+   단계 1의 방법으로 만든 스냅샷에는 ``.plugins-ml-config`` 나 ``.opensearch-sap-log-types-config`` 등 OpenSearch 플러그인의 시스템 인덱스를 포함하여 클러스터의 모든 인덱스가 들어 있습니다. 이러한 인덱스는 실행 중인 클러스터에서 열려 있으므로, ``indices`` 설정 없이 복원하면 ``cannot restore index [<index>] because an open index with same name already exists`` 로 거부됩니다. ``indices`` 를 지정하면 |Fess|\ 의 인덱스와 ``configsync`` 인덱스만 복원됩니다.
 
 .. note::
 
@@ -2226,7 +2226,7 @@ Windows ZIP 버전에서는 OpenSearch의 ``bin\opensearch.bat`` 를 실행한 �
 Q: 다운타임 없이 업그레이드할 수 있습니까?
 --------------------------------------------
 
-A: Fess의 업그레이드에는 서비스 중지가 필요합니다. 다운타임을 최소화하려면 다음을 고려하십시오:
+A: |Fess|\ 의 업그레이드에는 서비스 중지가 필요합니다. 다운타임을 최소화하려면 다음을 고려하십시오:
 
 - 사전에 테스트 환경에서 절차를 확인
 - 백업을 사전에 취득

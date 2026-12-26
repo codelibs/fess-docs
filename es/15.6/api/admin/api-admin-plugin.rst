@@ -200,8 +200,8 @@ Eliminar un Plugin
 Notas Importantes
 =================
 
-- Despues de instalar o eliminar un plugin, es necesario reiniciar Fess
-- Instalar plugins incompatibles puede impedir que Fess se inicie
+- Despues de instalar o eliminar un plugin, es necesario reiniciar |Fess|
+- Instalar plugins incompatibles puede impedir que |Fess| se inicie
 - Tenga cuidado al eliminar plugins. Si hay dependencias, puede afectar al sistema
 
 Informacion de Referencia

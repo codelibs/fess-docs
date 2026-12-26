@@ -2,19 +2,19 @@
 How to Use
 ======
 
-This page describes the basic usage of Fess.
-If you haven't installed Fess yet, please refer to :doc:`setup` or :doc:`quick-start`.
+This page describes the basic usage of |Fess|.
+If you haven't installed |Fess| yet, please refer to :doc:`setup` or :doc:`quick-start`.
 
 .. note::
 
-   To search with Fess, you must first configure and run a crawl to build the index.
+   To search with |Fess|, you must first configure and run a crawl to build the index.
    Immediately after installation, search results will return 0 results.
    For crawl configuration, refer to `Admin Console (For Administrators)`_.
 
-About Fess UI
-===================
+About |Fess| UI
+=====================
 
-Fess provides the following UIs:
+|Fess| provides the following UIs:
 
 -  Search and search results UI via browser (for general users)
 -  Admin console via browser (for administrators)
@@ -25,7 +25,7 @@ Search Screen (For General Users)
 Accessing the Search Screen
 ------------------
 
-This is the UI for general users to search documents that have been crawled by Fess.
+This is the UI for general users to search documents that have been crawled by |Fess|.
 
 Access http://localhost:8080/ and you will see a search input field and search button.
 
@@ -86,7 +86,7 @@ Admin Console (For Administrators)
 Accessing the Admin Console
 ---------------------------
 
-This is the UI for administrators to manage Fess.
+This is the UI for administrators to manage |Fess|.
 
 Access http://localhost:8080/admin/ and you will see a login screen.
 

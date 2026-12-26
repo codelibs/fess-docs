@@ -1,17 +1,17 @@
-======================================
-Architecture et Fonctionnalités de Fess
-======================================
+=========================================
+Architecture et Fonctionnalités de |Fess|
+=========================================
 
 Vue d'ensemble
 ==============
 
-Cette page décrit les principales fonctionnalités et l'architecture de Fess du point de vue des composants.
-Fess utilise une conception modulaire pour faciliter la construction de systèmes de recherche.
+Cette page décrit les principales fonctionnalités et l'architecture de |Fess| du point de vue des composants.
+|Fess| utilise une conception modulaire pour faciliter la construction de systèmes de recherche.
 
 Architecture Globale
 ====================
 
-Fess se compose des composants principaux suivants :
+|Fess| se compose des composants principaux suivants :
 
 Composants Principaux
 =====================
@@ -176,7 +176,7 @@ RankingService
 4. Sous-système d'Administration
 ---------------------------------
 
-Le sous-système d'administration gère la configuration et l'exploitation de Fess.
+Le sous-système d'administration gère la configuration et l'exploitation de |Fess|.
 
 AdminConsole
 ~~~~~~~~~~~~
@@ -270,7 +270,7 @@ AdminAPI
 7. Stockage de Données
 -----------------------
 
-Le stockage de données gère la persistance des données pour Fess.
+Le stockage de données gère la persistance des données pour |Fess|.
 
 ConfigStore
 ~~~~~~~~~~~
@@ -297,7 +297,7 @@ SearchEngine
 Architecture de Plugins
 ========================
 
-Fess peut être étendu via des plugins.
+|Fess| peut être étendu via des plugins.
 
 Plugins DataStore
 -----------------
@@ -373,7 +373,7 @@ DynamicProperties
 Résumé
 ======
 
-Fess réalise un système de recherche plein texte puissant grâce à la collaboration de ces composants.
+|Fess| réalise un système de recherche plein texte puissant grâce à la collaboration de ces composants.
 Chaque composant est conçu avec un couplage lâche et peut être personnalisé ou étendu selon les besoins.
 
 Pour des informations plus détaillées pour les développeurs, voir :

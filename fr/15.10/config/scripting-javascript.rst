@@ -294,7 +294,7 @@ Passer ``executor`` à la méthode ``execute()`` du job active le contrôle d'ar
 .. note::
    Un script de tâche planifiée est évalué comme un script complet unique.
    Le moteur de script essaie d'abord de le compiler en tant qu'expression, et ne le réinterprète comme un bloc d'instructions qu'en cas d'échec ; vous pouvez donc utiliser des instructions multi-lignes, des déclarations ``let`` / ``const``, des structures de contrôle et une instruction ``return`` de niveau supérieur (voir « Comment les scripts sont évalués » ci-dessus).
-   Les exemples ci-dessous « Utilisation des classes Java », « Accès aux composants Fess », « Gestion des erreurs » et « Débogage et journalisation » supposent également ce contexte de script complet.
+   Les exemples ci-dessous « Utilisation des classes Java », « Accès aux composants |Fess| », « Gestion des erreurs » et « Débogage et journalisation » supposent également ce contexte de script complet.
 
 Exécution d'un job de crawl
 ----------------------------
@@ -336,7 +336,7 @@ Utilisation des classes Java
 ============================
 
 Dans les scripts JavaScript, l'interopérabilité Java de Sai (Nashorn) vous permet
-d'utiliser directement les bibliothèques standard Java et les classes Fess. JavaScript
+d'utiliser directement les bibliothèques standard Java et les classes |Fess|. JavaScript
 n'a pas d'instruction ``import`` : les classes s'écrivent donc toujours avec leur nom
 complet (FQCN).
 
@@ -378,10 +378,10 @@ Communication HTTP
    L'accès aux ressources externes affecte les performances,
    utilisez-le au minimum nécessaire.
 
-Accès aux composants Fess
-==========================
+Accès aux composants |Fess|
+============================
 
-Utilisez ``container`` pour accéder aux composants Fess.
+Utilisez ``container`` pour accéder aux composants |Fess|.
 
 System Helper
 -------------

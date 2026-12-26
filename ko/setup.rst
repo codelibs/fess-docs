@@ -1,6 +1,6 @@
-==============================================
-Windows의 Docker Desktop에서 Fess 시험해 보기
-==============================================
+================================================
+Windows의 Docker Desktop에서 |Fess| 시험해 보기
+================================================
 
 이 페이지에 대하여
 ==================
@@ -25,8 +25,8 @@ Windows의 Docker Desktop에서 Fess 시험해 보기
 
 1. Docker Desktop 설치
 2. OS 설정 (vm.max_map_count 조정)
-3. Fess 시작 파일 다운로드
-4. Fess 시작 및 동작 확인
+3. |Fess| 시작 파일 다운로드
+4. |Fess| 시작 및 동작 확인
 
 Docker Desktop 설치
 ============================
@@ -80,8 +80,8 @@ Docker Desktop의 WSL 2 백엔드를 사용하는 경우에는 명령 프롬프�
 Windows나 Docker Desktop을 다시 시작한 후 OpenSearch가 시작되지 않으면 이 값을 다시 확인하세요.
 Linux 및 기타 환경에 대해서는 OpenSearch 문서의 `Configure important host settings <https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/#configure-important-host-settings>`__\ 를 참조하세요.
 
-Fess 설정
-==================
+|Fess| 설정
+====================
 
 시작 파일 작성
 ------------------
@@ -100,10 +100,10 @@ curl 명령으로 다음과 같이 취득할 수도 있습니다:
     curl -o compose.yaml https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose.yaml
     curl -o compose-opensearch3.yaml https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose-opensearch3.yaml
 
-Fess 시작
-----------
+|Fess| 시작
+------------
 
-Fess를 docker compose 명령으로 시작합니다.
+|Fess|\ 를 docker compose 명령으로 시작합니다.
 
 명령 프롬프트를 열고 compose.yaml 파일이 있는 폴더로 이동하여 다음 명령을 실행합니다:
 
@@ -148,10 +148,10 @@ Fess를 docker compose 명령으로 시작합니다.
 기타
 ======
 
-Fess 정지
-----------
+|Fess| 정지
+------------
 
-Fess 정지는 Fess를 시작한 폴더에서 다음 명령을 실행합니다:
+|Fess| 정지는 |Fess|\ 를 시작한 폴더에서 다음 명령을 실행합니다:
 
 .. code-block:: bash
 
@@ -185,10 +185,10 @@ Fess 정지는 Fess를 시작한 폴더에서 다음 명령을 실행합니다:
 다음 단계
 =========
 
-Fess 설정이 완료되었으면 다음 문서를 참조하여 Fess를 활용하세요:
+|Fess| 설정이 완료되었으면 다음 문서를 참조하여 |Fess|\ 를 활용하세요:
 
 - :doc:`quick-start` — 첫 번째 사이트를 크롤한 다음, 직접 보유한 데이터로 시험해 보기
-- :doc:`15.10/install/run` — Fess 시작·정지·설정 상세
+- :doc:`15.10/install/run` — |Fess| 시작·정지·설정 상세
 - :doc:`15.10/admin/index` — 관리자 가이드 (크롤 설정, 사용자 관리 등)
 - :doc:`15.10/user/index` — 사용자 가이드 (검색 사용법)
 

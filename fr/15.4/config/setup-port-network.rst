@@ -22,15 +22,15 @@ Ports par défaut
 
    * - Service
      - Numéro de port
-   * - Application web Fess
+   * - Application web |Fess|
      - 8080
    * - OpenSearch (HTTP)
      - 9201
    * - OpenSearch (Transport)
      - 9301
 
-Modification du port de l'application web Fess
---------------------------------------
+Modification du port de l'application web |Fess|
+------------------------------------------------
 
 Configuration sous Linux
 ~~~~~~~~~~~~~~~~~
@@ -173,7 +173,7 @@ Ces variables d'environnement sont converties en propriétés système Java (``h
 Pour les packages RPM, configurez dans ``/etc/sysconfig/fess``. Pour les packages DEB, configurez dans ``/etc/default/fess``.
 
 .. note::
-   Les paramètres ``http.proxy.*`` dans ``fess_config.properties`` sont utilisés pour les communications HTTP au sein de Fess.
+   Les paramètres ``http.proxy.*`` dans ``fess_config.properties`` sont utilisés pour les communications HTTP au sein de |Fess|.
    Si des bibliothèques Java externes telles que l'authentification SSO doivent utiliser un proxy, configurez également les variables d'environnement ci-dessus.
 
 Configuration de la communication HTTP

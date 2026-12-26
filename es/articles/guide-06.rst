@@ -7,7 +7,7 @@ Introducción
 
 La información de un equipo de desarrollo está repartida entre herramientas: el código y los README en Git, los documentos de diseño en Confluence, las incidencias en Jira y las conversaciones en Slack.
 Buscar en las cuatro herramientas una tras otra cada vez que se quiere saber "¿dónde se decidió esa especificación?" resulta tedioso.
-Con los plugins de almacén de datos de Fess, puede buscar la información de las cuatro herramientas desde una sola página de búsqueda.
+Con los plugins de almacén de datos de |Fess|, puede buscar la información de las cuatro herramientas desde una sola página de búsqueda.
 
 Sin embargo, si la configuración es incorrecta, se producen situaciones como estas:
 
@@ -19,7 +19,7 @@ Sin embargo, si la configuración es incorrecta, se producen situaciones como es
 Para cada herramienta, este artículo muestra una configuración mínima que funciona tal cual, y explica cómo cada ajuste evita los problemas anteriores.
 Los pasos comunes a todos los almacenes de datos, como la instalación de plugins, la forma de escribir el nombre del manejador, los parámetros y el script, o la creación de trabajos, se recogen en :doc:`datastore-basics`.
 Léalo antes de continuar.
-Los valores de configuración de este artículo corresponden a Fess 15.10 y a la versión 15.10.0 de cada plugin.
+Los valores de configuración de este artículo corresponden a |Fess| 15.10 y a la versión 15.10.0 de cada plugin.
 
 Lo que vamos a construir
 ========================
@@ -45,14 +45,14 @@ Lo que vamos a construir
      - ``SlackDataStore``
      - El Bot User OAuth Token (``xoxb-``) de una aplicación de Slack
 
-Si ejecuta Fess con Docker, puede instalar todos los plugins de una vez al arrancar enumerando sus nombres y versiones, separados por espacios, en la variable de entorno ``FESS_PLUGINS``.
+Si ejecuta |Fess| con Docker, puede instalar todos los plugins de una vez al arrancar enumerando sus nombres y versiones, separados por espacios, en la variable de entorno ``FESS_PLUGINS``.
 
 .. code-block:: yaml
 
     environment:
       - FESS_PLUGINS=fess-ds-git:15.10.0 fess-ds-atlassian:15.10.0 fess-ds-slack:15.10.0
 
-Si los instala desde la consola de administración o con ``fess-setup``, reinicie Fess después de la instalación.
+Si los instala desde la consola de administración o con ``fess-setup``, reinicie |Fess| después de la instalación.
 
 Primero decida: quién puede ver los resultados
 ==============================================
@@ -60,7 +60,7 @@ Primero decida: quién puede ver los resultados
 Al crear una nueva configuración de almacén de datos, el campo "Permisos" ya contiene ``{role}guest``.
 Si lo deja así, la información importada podrá ser encontrada también por usuarios que no han iniciado sesión.
 
-Los plugins de Git, Confluence y Jira no trasladan a Fess los permisos de acceso de la herramienta de origen.
+Los plugins de Git, Confluence y Jira no trasladan a |Fess| los permisos de acceso de la herramienta de origen.
 Se importa todo lo que puede leer la cuenta de rastreo, y queda visible para quien tenga un rol o grupo escrito en el campo "Permisos".
 Por eso, el alcance se decide combinando estos dos puntos:
 
@@ -119,7 +119,7 @@ Rastreo diferencial y caducidad
 Cuando un rastreo termina correctamente, ``fess-ds-git`` escribe su ID de commit en ``prev_commit_id`` del campo "Parámetro".
 A partir del segundo rastreo, solo registra los archivos incluidos en el diff con el commit anterior, y elimina los documentos de los archivos borrados o renombrados (para reflejar las eliminaciones se necesita ``base_url``).
 
-Este rastreo diferencial no se lleva bien con la caducidad de los documentos de Fess; por eso el ejemplo anterior especifica ``time_to_live``.
+Este rastreo diferencial no se lleva bien con la caducidad de los documentos de |Fess|; por eso el ejemplo anterior especifica ``time_to_live``.
 Los documentos de un almacén de datos reciben una fecha de caducidad al registrarse.
 Por defecto, la determina "Eliminar documentos anteriores" en [Sistema] > [General] (3 días por defecto), y el trabajo "Doc Purger", que se ejecuta cada minuto, elimina los documentos caducados.
 En el rastreo diferencial, los archivos sin cambios no se vuelven a registrar, de modo que su caducidad no se prolonga y desaparecen unos días después del primer rastreo.
@@ -289,9 +289,9 @@ En la segunda configuración de almacén de datos, borre ``{role}guest`` del cam
 - Con esta configuración, al iniciar el rastreo aparece la advertencia ``default_permissions is not set and this crawl's DataConfig permission field is empty``. Mientras no incluya canales públicos, no supone ningún problema.
 - Los canales cuyos miembros no se pudieron obtener, o para los que no se pudo resolver ni una sola dirección de correo electrónico (por ejemplo, por haber olvidado ``users:read.email``), no se importan en ese rastreo. Se registran en [Información del sistema] > [URL de fallo] con el ID y el nombre del canal.
 
-Al buscar, el nombre del usuario que ha iniciado sesión en Fess se compara con estas direcciones de correo electrónico.
-Por lo tanto, el nombre de usuario de Fess debe coincidir con la dirección de correo electrónico de Slack.
-Slack trata las direcciones de correo electrónico en minúsculas, así que los nombres de usuario de Fess también deben estar en minúsculas.
+Al buscar, el nombre del usuario que ha iniciado sesión en |Fess| se compara con estas direcciones de correo electrónico.
+Por lo tanto, el nombre de usuario de |Fess| debe coincidir con la dirección de correo electrónico de Slack.
+Slack trata las direcciones de correo electrónico en minúsculas, así que los nombres de usuario de |Fess| también deben estar en minúsculas.
 Los usuarios que no coinciden simplemente no ven los documentos de los canales privados; nunca ven los documentos de otras personas.
 Para saber qué valor se convierte en el nombre de usuario al iniciar sesión con SSO, consulte :doc:`guide-15`.
 
@@ -343,7 +343,7 @@ Con la configuración de este artículo, compruebe además lo siguiente:
 4. Sin haber iniciado sesión, busque una palabra que solo aparezca en un canal privado y confirme que no se encuentra ningún resultado
 5. Inicie sesión como miembro de ese canal y confirme que la misma palabra sí se encuentra
 
-Si en el paso 5 no se encuentra, compruebe si el nombre de usuario de Fess coincide con la dirección de correo electrónico de Slack y si ``fess-crawler.log`` contiene la advertencia ``private channel(s) skipped``.
+Si en el paso 5 no se encuentra, compruebe si el nombre de usuario de |Fess| coincide con la dirección de correo electrónico de Slack y si ``fess-crawler.log`` contiene la advertencia ``private channel(s) skipped``.
 Si falla una configuración completa, por ejemplo por un error de autenticación, se registra por configuración en [Información del sistema] > [URL de fallo].
 
 Resumen

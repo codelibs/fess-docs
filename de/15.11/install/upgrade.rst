@@ -18,8 +18,8 @@ Unterstützte Versionen
 
 Dieses Upgrade-Verfahren unterstützt Upgrades zwischen folgenden Versionen:
 
-- Fess 14.x → Fess 15.11
-- Fess 15.x → Fess 15.11
+- |Fess| 14.x → |Fess| 15.11
+- |Fess| 15.x → |Fess| 15.11
 
 .. important::
 
@@ -242,7 +242,7 @@ Stoppen Sie die Container und erstellen Sie dann ein Backup der Volumes. Geben S
 Schritt 2: Stopp der aktuellen Version
 =======================================
 
-Stoppen Sie Fess und OpenSearch.
+Stoppen Sie |Fess| und OpenSearch.
 
 Die ZIP-Version enthält für Linux / macOS kein Skript zum Stoppen. Wenn Sie ``bin/fess`` mit der Option ``-p``
 gestartet haben, stoppen Sie den Prozess anhand der PID-Datei::
@@ -253,7 +253,7 @@ gestartet haben, stoppen Sie den Prozess anhand der PID-Datei::
 Wenn Sie ohne ``-p`` gestartet haben, ermitteln Sie die Prozess-ID und beenden Sie den Prozess mit
 ``kill`` (mit ``-d`` allein wird keine PID-Datei erstellt).
 
-Beim Windows-ZIP-Paket drücken Sie ``Ctrl+C`` in der Konsole, in der ``fess.bat`` läuft. Ist Fess als Windows-Dienst registriert, führen Sie ``bin\service.bat stop`` aus. Stoppen Sie auch OpenSearch.
+Beim Windows-ZIP-Paket drücken Sie ``Ctrl+C`` in der Konsole, in der ``fess.bat`` läuft. Ist |Fess| als Windows-Dienst registriert, führen Sie ``bin\service.bat stop`` aus. Stoppen Sie auch OpenSearch.
 
 RPM/DEB-Version (systemd)::
 
@@ -629,7 +629,7 @@ ZIP-Version (Windows)::
     C:\> cd C:\fess-15.11.0
     C:\fess-15.11.0> bin\fess.bat
 
-Um Fess als Windows-Dienst auszuführen, setzen Sie Umgebungsvariablen wie ``FESS_START_TYPE`` und führen dann stattdessen im neuen Verzeichnis ``bin\service.bat install`` und ``bin\service.bat start`` aus.
+Um |Fess| als Windows-Dienst auszuführen, setzen Sie Umgebungsvariablen wie ``FESS_START_TYPE`` und führen dann stattdessen im neuen Verzeichnis ``bin\service.bat install`` und ``bin\service.bat start`` aus.
 
 RPM/DEB-Version::
 
@@ -727,8 +727,8 @@ Die Änderungen in diesem Abschnitt betreffen jedes Upgrade auf 15.11. Wenn Sie 
 
 .. _upgrade-1511-plugins:
 
-Die Plugins zusammen mit Fess aktualisieren
--------------------------------------------
+Die Plugins zusammen mit |Fess| aktualisieren
+---------------------------------------------
 
 Die ZIP-, RPM- und DEB-Distributionen von |Fess| enthalten keine Plugin-JARs. Ein Upgrade ersetzt daher die JARs in ``app/WEB-INF/plugin`` nicht. Mit dem 15.10-JAR von ``fess-webapp-v1-api`` (``/api/v1``), ``fess-webapp-classic-api`` (``/json``) oder ``fess-webapp-mcp`` (das Werkzeug ``search`` von ``/mcp``) startet |Fess| 15.11 zwar, die Suchen dieser Schnittstellen schlagen jedoch mit ``AbstractMethodError`` fehl. ``/api/v1`` und ``/json`` antworten mit ``500``, und der Fehler wird in ``logs/server_0.log`` geschrieben.
 
@@ -2521,7 +2521,7 @@ Wiederherstellung aus Snapshot. OpenSearch muss laufen und |Fess| gestoppt sein:
    Bei der ZIP-Version starten Sie es mit ``bin/opensearch -d`` im OpenSearch-Verzeichnis (unter Windows mit ``bin\opensearch.bat``).
 
 2. Ein Snapshot lässt sich nicht über einen vorhandenen Index wiederherstellen. Löschen Sie daher
-   zuerst jeden Fess-Index, auch die nach dem Upgrade (zum Beispiel durch eine Neuindizierung)
+   zuerst jeden |Fess|-Index, auch die nach dem Upgrade (zum Beispiel durch eine Neuindizierung)
    erstellten, sowie den Index ``configsync``, den das OpenSearch-Plugin anlegt. Löschen Sie nur die
    Indizes, die im Snapshot enthalten sind, bleibt ein durch die Neuindizierung erstellter Index
    zurück, ``fess.search`` zeigt auf zwei Indizes, und 15.8.0 startet nicht::
@@ -2537,7 +2537,7 @@ Wiederherstellung aus Snapshot. OpenSearch muss laufen und |Fess| gestoppt sein:
            -H 'Content-Type: application/json' \
            -d '{"indices":"fess*,.fess*,configsync,.configsync*","include_global_state":false}'
 
-   Ein Snapshot, der wie in Schritt 1 erstellt wurde, enthält alle Indizes des Clusters, auch Systemindizes von OpenSearch-Plugins wie ``.plugins-ml-config`` oder ``.opensearch-sap-log-types-config``. Ein solcher Index ist im laufenden Cluster geöffnet, daher wird eine Wiederherstellung ohne die Einstellung ``indices`` mit ``cannot restore index [<index>] because an open index with same name already exists`` abgelehnt. Mit der Einstellung werden nur die Fess-Indizes und der Index ``configsync`` wiederhergestellt.
+   Ein Snapshot, der wie in Schritt 1 erstellt wurde, enthält alle Indizes des Clusters, auch Systemindizes von OpenSearch-Plugins wie ``.plugins-ml-config`` oder ``.opensearch-sap-log-types-config``. Ein solcher Index ist im laufenden Cluster geöffnet, daher wird eine Wiederherstellung ohne die Einstellung ``indices`` mit ``cannot restore index [<index>] because an open index with same name already exists`` abgelehnt. Mit der Einstellung werden nur die |Fess|-Indizes und der Index ``configsync`` wiederhergestellt.
 
 .. note::
 
@@ -2633,7 +2633,7 @@ Häufig gestellte Fragen
 F: Ist ein Upgrade ohne Ausfallzeit möglich?
 ---------------------------------------------
 
-A: Ein Upgrade von Fess erfordert einen Dienststopp. Um die Ausfallzeit zu minimieren, sollten Sie Folgendes in Betracht ziehen:
+A: Ein Upgrade von |Fess| erfordert einen Dienststopp. Um die Ausfallzeit zu minimieren, sollten Sie Folgendes in Betracht ziehen:
 
 - Überprüfen Sie die Vorgehensweise im Voraus in der Testumgebung
 - Erstellen Sie im Voraus ein Backup

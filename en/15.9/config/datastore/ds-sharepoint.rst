@@ -438,7 +438,7 @@ instead, which is what a server that rejects the combined form wants.
 Kerberos (SPNEGO)
 -----------------
 
-**Supported envelope:** a single crawler JVM, one ``krb5.conf`` per Fess instance, a keytab or a
+**Supported envelope:** a single crawler JVM, one ``krb5.conf`` per |Fess| instance, a keytab or a
 password, no delegation, no channel binding, and mutually exclusive with NTLM and OAuth. Anything
 outside that is not supported.
 
@@ -478,11 +478,11 @@ outside that is not supported.
 - **The ticket is obtained once, when the crawl's HTTP client is built, and is never renewed.** A
   crawl that runs longer than the ticket lifetime starts failing to authenticate partway through.
 - ``auth.kerberos.password`` **is stored and displayed in clear text**, exactly like
-  ``auth.ntlm.password``. Fess has no masking mechanism for data-store handler parameters; the
+  ``auth.ntlm.password``. |Fess| has no masking mechanism for data-store handler parameters; the
   data config edit screen renders them as a plain text area. Prefer ``auth.kerberos.keytab``, and
   give the keytab file restrictive permissions.
 - ``auth.kerberos.debug=true`` makes ``Krb5LoginModule`` write to the crawler process's standard
-  output, not to the Fess log.
+  output, not to the |Fess| log.
 
 OAuth (ACS)
 -----------
@@ -525,7 +525,7 @@ up carrying only the data config's static Permission setting and, if configured,
 ``default_permissions`` - no SharePoint-derived permission reaches it at all.
 
 When roles are fetched, SharePoint's own users, security groups, and SharePoint groups are
-expanded and mapped to Fess search roles:
+expanded and mapped to |Fess| search roles:
 
 - An **on-premises AD** account or group (login name containing a backslash, not starting with an
   Azure claim prefix) is mapped via the standard AD user/group role helpers.
@@ -600,7 +600,7 @@ Parallel Crawling and Load
 default, the crawl runs exactly as it always has: every target is crawled on the crawling thread
 and **no thread pool is created at all**.
 
-The value is **capped at twice the processor count** of the machine running Fess, so a data config
+The value is **capped at twice the processor count** of the machine running |Fess|, so a data config
 cannot ask for more concurrency than the host can serve. A value below ``1`` - or a blank or
 unparseable one - falls back to ``1`` rather than being honoured or failing the job. A value that
 was capped, or one below ``1``, is logged with both the requested and the actual value; an
@@ -787,7 +787,7 @@ Limitations
   depends on. IIS defaults this setting to ``None``, so most farms are unaffected, and there is no
   workaround for a farm where it is set to ``Require``.
 - **Passwords in data-config parameters are stored and displayed in clear text.** This applies to
-  ``auth.ntlm.password`` and ``auth.kerberos.password`` alike: Fess has no masking mechanism for
+  ``auth.ntlm.password`` and ``auth.kerberos.password`` alike: |Fess| has no masking mechanism for
   data-store handler parameters, and the data config edit screen renders them in a plain text
   area. Prefer ``auth.kerberos.keytab`` over ``auth.kerberos.password`` where Kerberos is
   available, and give the keytab file restrictive permissions.

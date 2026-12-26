@@ -2,16 +2,16 @@
 Praxisleitfaden
 ===============
 
-Wissen mit Fess nutzbar machen
-==============================
+Wissen mit |Fess| nutzbar machen
+================================
 
-Dieser Praxisleitfaden zeigt, wie Sie die Informationen Ihres Unternehmens mit Fess durchsuchbar machen und zu einer Suchplattform ausbauen, die dauerhaft genutzt wird.
-Jeder Artikel bezieht sich auf Fess 15.10 und erklärt konkret die Felder der Einstellungsseiten, die Konfigurationsschlüssel und wie Sie prüfen, ob alles funktioniert hat.
+Dieser Praxisleitfaden zeigt, wie Sie die Informationen Ihres Unternehmens mit |Fess| durchsuchbar machen und zu einer Suchplattform ausbauen, die dauerhaft genutzt wird.
+Jeder Artikel bezieht sich auf |Fess| 15.10 und erklärt konkret die Felder der Einstellungsseiten, die Konfigurationsschlüssel und wie Sie prüfen, ob alles funktioniert hat.
 
 Nach Ziel auswählen
 ===================
 
-- **Fess zuerst ausprobieren**: :doc:`articles/guide-01` → :doc:`articles/guide-02`
+- |Fess| **zuerst ausprobieren**: :doc:`articles/guide-01` → :doc:`articles/guide-02`
 - **Dateiserver durchsuchen**: :doc:`articles/file-server-search` → :doc:`articles/guide-04` → :doc:`articles/guide-05`
 - **Daten aus der Cloud und aus SaaS-Diensten durchsuchen**: :doc:`articles/datastore-basics` → :doc:`articles/guide-07` / :doc:`articles/guide-06` / :doc:`articles/guide-12`
 - **Suche in eine bestehende Website oder ein bestehendes System einbinden**: :doc:`articles/guide-03` → :doc:`articles/guide-11`
@@ -22,8 +22,8 @@ Nach Ziel auswählen
 Erste Schritte
 ==============
 
-- :doc:`articles/guide-01` - Der Aufbau von Fess, die Aufgabenteilung zwischen Fess und Plugins und Lesewege nach Ziel
-- :doc:`articles/guide-02` - Fess mit Docker Compose starten und den gesamten Ablauf vom Crawlen bis zur Suche ausprobieren
+- :doc:`articles/guide-01` - Der Aufbau von |Fess|, die Aufgabenteilung zwischen |Fess| und Plugins und Lesewege nach Ziel
+- :doc:`articles/guide-02` - |Fess| mit Docker Compose starten und den gesamten Ablauf vom Crawlen bis zur Suche ausprobieren
 
 Informationen sammeln
 =====================
@@ -45,7 +45,7 @@ Zugriff steuern
 
 - :doc:`articles/guide-05` - Suchergebnisse nach Rollen und Gruppen unterscheiden und LDAP / Active Directory anbinden
 - :doc:`articles/guide-15` - SSO (OIDC / SAML / Entra ID / SPNEGO) einführen und den Zugriff von außen schützen
-- :doc:`articles/guide-13` - Eine einzige Fess-Instanz mit virtuellen Hosts und Rollen für mehrere Organisationen nutzen
+- :doc:`articles/guide-13` - Eine einzige |Fess|-Instanz mit virtuellen Hosts und Rollen für mehrere Organisationen nutzen
 
 Suchqualität verbessern
 =======================
@@ -59,7 +59,7 @@ Betrieb
 
 - :doc:`articles/guide-10` - Health Checks, Logs, Benachrichtigungen, Sicherung und Wiederherstellung sowie der Umgang mit Fehler-URLs
 - :doc:`articles/guide-16` - Einstellungen mit fessctl und der Admin-API als Code verwalten und Umgebungen reproduzieren
-- :doc:`articles/guide-14` - Speichereinstellungen, ein externer OpenSearch-Cluster und der Betrieb von Fess auf mehreren Servern
+- :doc:`articles/guide-14` - Speichereinstellungen, ein externer OpenSearch-Cluster und der Betrieb von |Fess| auf mehreren Servern
 - :doc:`articles/guide-17` - Funktionen durch eigene Datenspeicher-Plugins und Ingester ergänzen
 
 Die Suche mit KI erweitern
@@ -67,7 +67,7 @@ Die Suche mit KI erweitern
 
 - :doc:`articles/guide-18` - Mit Vektorsuche und Rangfusion Dokumente auch bei abweichender Formulierung finden
 - :doc:`articles/guide-19` - Ein LLM anbinden und den KI-Suchmodus nutzen, der auf Grundlage interner Dokumente antwortet
-- :doc:`articles/guide-20` - KI-Agenten über das MCP-Server-Plugin in Fess suchen lassen
+- :doc:`articles/guide-20` - KI-Agenten über das MCP-Server-Plugin in |Fess| suchen lassen
 - :doc:`articles/guide-21` - Eine multimodale Suche aufbauen, die Bilder und Text gemeinsam durchsucht
 
 Den unternehmensweiten Rollout planen
@@ -79,12 +79,12 @@ Anwendungsfälle und Vergleiche
 ==============================
 
 - :doc:`articles/use-cases` - Anwendungsfälle nach Branche und Größe und die jeweils hilfreichen Artikel
-- :doc:`articles/comparison` - Fess im Vergleich mit anderen Suchlösungen (OpenSearch allein, Solr, kommerzielle Produkte usw.)
+- :doc:`articles/comparison` - |Fess| im Vergleich mit anderen Suchlösungen (OpenSearch allein, Solr, kommerzielle Produkte usw.)
 - :doc:`articles/file-server-search` - Was Sie vor der Einführung einer Volltextsuche für Dateiserver prüfen sollten
-- :doc:`articles/connectors` - Alle Quellen, die Fess crawlen kann, und ob die Berechtigungen der Quelle mitkommen
+- :doc:`articles/connectors` - Alle Quellen, die |Fess| crawlen kann, und ob die Berechtigungen der Quelle mitkommen
 - :doc:`articles/self-hosted-offline-search` - Was auf Ihren eigenen Servern läuft, wofür Netzwerkzugriff nötig ist und wie Sie ein Netzwerk ohne Internet vorbereiten
-- :doc:`articles/migration-from-elastic-and-kendra` - Wie die Bestandteile von Elastic Enterprise Search und Amazon Kendra den Funktionen von Fess entsprechen und in welcher Reihenfolge ein Umstieg abläuft
-- :doc:`articles/self-hosted-glean-alternative` - Welche Funktionen von Fess eine selbst gehostete Alternative zu Glean abdecken und was Fess nicht bietet
+- :doc:`articles/migration-from-elastic-and-kendra` - Wie die Bestandteile von Elastic Enterprise Search und Amazon Kendra den Funktionen von |Fess| entsprechen und in welcher Reihenfolge ein Umstieg abläuft
+- :doc:`articles/self-hosted-glean-alternative` - Welche Funktionen von |Fess| eine selbst gehostete Alternative zu Glean abdecken und was |Fess| nicht bietet
 
 .. toctree::
    :hidden:

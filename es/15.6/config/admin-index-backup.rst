@@ -216,9 +216,9 @@ Archivos a Respaldar
    * - ``/etc/fess/system.properties``
      - Configuración del sistema (paquetes RPM/DEB)
    * - ``app/WEB-INF/classes/fess_config.properties``
-     - Configuración detallada de Fess
+     - Configuración detallada de |Fess|
    * - ``/etc/fess/fess_config.properties``
-     - Configuración detallada de Fess (paquetes RPM/DEB)
+     - Configuración detallada de |Fess| (paquetes RPM/DEB)
    * - ``app/WEB-INF/classes/log4j2.xml``
      - Configuración de registros
    * - ``/etc/fess/log4j2.xml``

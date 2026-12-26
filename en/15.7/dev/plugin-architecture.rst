@@ -123,8 +123,8 @@ Shutdown
 Dependencies
 ============
 
-Fess Core Dependency
---------------------
+|Fess| Core Dependency
+----------------------
 
 .. code-block:: xml
 

@@ -216,9 +216,9 @@
    * - ``/etc/fess/system.properties``
      - 系统配置(RPM/DEB软件包)
    * - ``app/WEB-INF/classes/fess_config.properties``
-     - Fess 详细配置
+     - |Fess| 详细配置
    * - ``/etc/fess/fess_config.properties``
-     - Fess 详细配置(RPM/DEB软件包)
+     - |Fess| 详细配置(RPM/DEB软件包)
    * - ``app/WEB-INF/classes/log4j2.xml``
      - 日志配置
    * - ``/etc/fess/log4j2.xml``

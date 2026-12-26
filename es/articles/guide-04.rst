@@ -8,7 +8,7 @@ Introducción
 Los documentos internos suelen estar repartidos en varios lugares: el portal de la intranet, las carpetas compartidas de cada departamento, un directorio donde se archivan los documentos antiguos, etc.
 Quien busca algo tiene que recordar primero dónde está y luego buscar por separado en cada lugar.
 
-En este artículo usamos Fess 15.10 para rastrear los tres lugares siguientes, de modo que se puedan buscar desde un único cuadro de búsqueda.
+En este artículo usamos |Fess| 15.10 para rastrear los tres lugares siguientes, de modo que se puedan buscar desde un único cuadro de búsqueda.
 En la página de búsqueda, haremos posible acotar los resultados mediante etiquetas, por ejemplo "solo el portal" o "solo la carpeta compartida".
 
 - El portal de la intranet (un sitio web)
@@ -84,7 +84,7 @@ Después del cambio, vuelva a crear los contenedores.
 Como ``fess01`` se vuelve a crear, se pierden los ajustes que haya cambiado hasta ese momento en [Sistema] > [General] (consulte "Detención y reanudación" en :doc:`guide-02`).
 Haga los cambios en [General] después de este paso.
 
-Dentro del contenedor, Fess se ejecuta con el usuario ``fess`` (UID 1001).
+Dentro del contenedor, |Fess| se ejecuta con el usuario ``fess`` (UID 1001).
 Compruebe que este usuario puede ver la lista de archivos.
 
 ::
@@ -324,7 +324,7 @@ Si la lista "Etiquetas" no aparece en "Opciones de búsqueda", compruebe que los
 Enlaces de los resultados y mapeo de rutas
 ==========================================
 
-Al hacer clic en un resultado de la carpeta compartida o del archivo histórico, Fess lee el archivo y lo devuelve al navegador.
+Al hacer clic en un resultado de la carpeta compartida o del archivo histórico, |Fess| lee el archivo y lo devuelve al navegador.
 Esto lo hace "Proxy de archivos de búsqueda" de [General], que está habilitado de forma predeterminada.
 Así se pueden abrir los archivos aunque el navegador no pueda abrir directamente las URL ``smb://`` o ``file:``.
 

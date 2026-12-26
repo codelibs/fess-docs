@@ -1,6 +1,6 @@
-==========================================
-Trying Fess on Windows with Docker Desktop
-==========================================
+============================================
+Trying |Fess| on Windows with Docker Desktop
+============================================
 
 About This Page
 ===============
@@ -25,8 +25,8 @@ Follow these steps in order:
 
 1. Install Docker Desktop
 2. Configure the OS (adjust vm.max_map_count)
-3. Download Fess startup files
-4. Start Fess and verify operation
+3. Download |Fess| startup files
+4. Start |Fess| and verify operation
 
 Installing Docker Desktop
 ==========================
@@ -80,8 +80,8 @@ With the WSL 2 backend of Docker Desktop, open a command prompt and set the valu
 If OpenSearch stops starting after you restart Windows or Docker Desktop, check this value again.
 For Linux and other environments, see `Configure important host settings <https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/#configure-important-host-settings>`__ in the OpenSearch documentation.
 
-Setting Up Fess
-===============
+Setting Up |Fess|
+=================
 
 Creating Startup Files
 ----------------------
@@ -100,10 +100,10 @@ You can also download them using the curl command as follows:
     curl -o compose.yaml https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose.yaml
     curl -o compose-opensearch3.yaml https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose-opensearch3.yaml
 
-Starting Fess
--------------
+Starting |Fess|
+---------------
 
-Start Fess with the docker compose command.
+Start |Fess| with the docker compose command.
 
 Open a command prompt, navigate to the folder containing the compose.yaml file, and execute the following command:
 
@@ -148,10 +148,10 @@ To crawl a first website and search it, continue with :doc:`Crawl Configuration 
 Other
 =====
 
-Stopping Fess
--------------
+Stopping |Fess|
+---------------
 
-To stop Fess, execute the following command in the folder where you started Fess:
+To stop |Fess|, execute the following command in the folder where you started |Fess|:
 
 .. code-block:: bash
 
@@ -185,7 +185,7 @@ To change the password again after the first login:
 Next Steps
 ==========
 
-Now that Fess is set up, refer to the following documentation to get started:
+Now that |Fess| is set up, refer to the following documentation to get started:
 
 - :doc:`quick-start` — Crawl your first site, and then try your own data
 - :doc:`15.10/install/run` — Detailed startup, stop, and configuration

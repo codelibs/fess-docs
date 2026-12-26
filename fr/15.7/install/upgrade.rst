@@ -18,8 +18,8 @@ Versions compatibles
 
 Cette procédure de mise à niveau est compatible avec les mises à niveau entre les versions suivantes :
 
-- Fess 14.x → Fess 15.7
-- Fess 15.x → Fess 15.7
+- |Fess| 14.x → |Fess| 15.7
+- |Fess| 15.x → |Fess| 15.7
 
 .. note::
 
@@ -162,7 +162,7 @@ Arrêtez les conteneurs, puis sauvegardez les volumes ::
 Étape 2 : Arrêt de la version actuelle
 =========================================
 
-Arrêtez Fess et OpenSearch.
+Arrêtez |Fess| et OpenSearch.
 
 Version TAR.GZ/ZIP ::
 
@@ -254,7 +254,7 @@ Si vous mettez également à niveau OpenSearch, suivez les procédures suivantes
    .. note::
 
       La version de ces plugins doit correspondre à la version d'OpenSearch utilisée.
-      Fess 15.7 est compatible avec OpenSearch 3.7.0. Si les versions ne correspondent pas,
+      |Fess| 15.7 est compatible avec OpenSearch 3.7.0. Si les versions ne correspondent pas,
       l'installation du plugin échouera.
 
 3. Démarrez OpenSearch ::
@@ -357,7 +357,7 @@ Ou restauration du répertoire depuis la sauvegarde ::
 .. note::
 
    Les données de configuration téléchargées depuis l'écran d'administration (fichiers ``*.bulk``) peuvent être restaurées
-   en les réimportant via la fonction de téléversement de la page « Informations système » → « Sauvegarde » après le démarrage de Fess.
+   en les réimportant via la fonction de téléversement de la page « Informations système » → « Sauvegarde » après le démarrage de |Fess|.
 
 Étape 4 : Démarrage et vérification du service
 -----------------------------------------------
@@ -375,7 +375,7 @@ Questions fréquemment posées
 Q : Peut-on effectuer une mise à niveau sans temps d'arrêt ?
 --------------------------------------------------------------
 
-R : La mise à niveau de Fess nécessite l'arrêt du service. Pour minimiser le temps d'arrêt, envisagez ce qui suit :
+R : La mise à niveau de |Fess| nécessite l'arrêt du service. Pour minimiser le temps d'arrêt, envisagez ce qui suit :
 
 - Vérifier les procédures dans un environnement de test au préalable
 - Effectuer la sauvegarde à l'avance
@@ -384,9 +384,9 @@ R : La mise à niveau de Fess nécessite l'arrêt du service. Pour minimiser le 
 Q : Est-il nécessaire de mettre à niveau OpenSearch également ?
 ----------------------------------------------------------------
 
-R : La version d'OpenSearch compatible est déterminée pour chaque version de Fess.
-Fess 15.7 est compatible avec OpenSearch 3.7.0.
-Les plugins OpenSearch pour Fess tels que ``opensearch-analysis-fess`` doivent correspondre exactement à la version d'OpenSearch ;
+R : La version d'OpenSearch compatible est déterminée pour chaque version de |Fess|.
+|Fess| 15.7 est compatible avec OpenSearch 3.7.0.
+Les plugins OpenSearch pour |Fess| tels que ``opensearch-analysis-fess`` doivent correspondre exactement à la version d'OpenSearch ;
 si vous mettez à niveau OpenSearch, veuillez également mettre à jour les plugins vers la version correspondante (3.7.0).
 
 Q : Est-il nécessaire de recréer l'index ?

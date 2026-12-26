@@ -2,11 +2,11 @@
 実践ガイド
 ==========
 
-Fess で実現するナレッジ活用
-===========================
+|Fess| で実現するナレッジ活用
+=============================
 
-社内の情報を Fess で検索できるようにし、使われ続ける検索基盤に育てるための実践ガイドです。
-各記事は Fess 15.10 を対象に、設定画面の項目や設定キー、うまくいったことの確かめ方まで具体的に説明します。
+社内の情報を |Fess| で検索できるようにし、使われ続ける検索基盤に育てるための実践ガイドです。
+各記事は |Fess| 15.10 を対象に、設定画面の項目や設定キー、うまくいったことの確かめ方まで具体的に説明します。
 
 目的から選ぶ
 ============
@@ -22,8 +22,8 @@ Fess で実現するナレッジ活用
 はじめる
 ========
 
-- :doc:`articles/guide-01` - Fess の構成、本体とプラグインの役割分担、目的別の読み進め方
-- :doc:`articles/guide-02` - Docker Compose で Fess を起動し、クロールから検索までを一通り試す
+- :doc:`articles/guide-01` - |Fess| の構成、本体とプラグインの役割分担、目的別の読み進め方
+- :doc:`articles/guide-02` - Docker Compose で |Fess| を起動し、クロールから検索までを一通り試す
 
 情報を集める
 ============
@@ -45,7 +45,7 @@ Fess で実現するナレッジ活用
 
 - :doc:`articles/guide-05` - ロール・グループで検索結果を出し分け、LDAP / Active Directory と連携する
 - :doc:`articles/guide-15` - SSO（OIDC / SAML / Entra ID / SPNEGO）を導入し、外部からのアクセスを保護する
-- :doc:`articles/guide-13` - 仮想ホストとロールで、1 つの Fess を複数の組織で使い分ける
+- :doc:`articles/guide-13` - 仮想ホストとロールで、1 つの |Fess| を複数の組織で使い分ける
 
 検索品質を高める
 ================
@@ -59,7 +59,7 @@ Fess で実現するナレッジ活用
 
 - :doc:`articles/guide-10` - ヘルスチェック、ログ、通知、バックアップと復元、障害URL の扱い
 - :doc:`articles/guide-16` - fessctl と管理 API で設定をコードとして管理し、環境を再現する
-- :doc:`articles/guide-14` - メモリ設定、外部 OpenSearch クラスター、Fess の複数台構成
+- :doc:`articles/guide-14` - メモリ設定、外部 OpenSearch クラスター、|Fess| の複数台構成
 - :doc:`articles/guide-17` - データストアプラグインやインジェスターを自作して機能を追加する
 
 AI で検索を強化する
@@ -67,7 +67,7 @@ AI で検索を強化する
 
 - :doc:`articles/guide-18` - ベクトル検索とランク融合で、言い回しが違っても見つかる検索にする
 - :doc:`articles/guide-19` - LLM を接続し、社内文書を根拠に回答する AI 検索モードを使う
-- :doc:`articles/guide-20` - MCP サーバープラグインで、AI エージェントから Fess を検索させる
+- :doc:`articles/guide-20` - MCP サーバープラグインで、AI エージェントから |Fess| を検索させる
 - :doc:`articles/guide-21` - 画像とテキストをまとめて検索できるマルチモーダル検索を構築する
 
 全社展開を計画する
@@ -79,14 +79,14 @@ AI で検索を強化する
 ==================
 
 - :doc:`articles/use-cases` - 業種別・規模別の活用事例と、それぞれに役立つ記事
-- :doc:`articles/comparison` - Fess と他の検索ソリューション（OpenSearch 単体、Solr、商用製品など）の比較
-- :doc:`articles/comparison-enterprise-search` - Fess と国産のエンタープライズ検索製品（Neuron ES・QuickSolution・CBES）の機能を一覧で比較
+- :doc:`articles/comparison` - |Fess| と他の検索ソリューション（OpenSearch 単体、Solr、商用製品など）の比較
+- :doc:`articles/comparison-enterprise-search` - |Fess| と国産のエンタープライズ検索製品（Neuron ES・QuickSolution・CBES）の機能を一覧で比較
 - :doc:`articles/file-server-search` - ファイルサーバーの全文検索を導入する前に確認すべき点
-- :doc:`articles/connectors` - Fess がクロールできるすべてのデータソースと、データソースの権限が引き継がれるかどうか
+- :doc:`articles/connectors` - |Fess| がクロールできるすべてのデータソースと、データソースの権限が引き継がれるかどうか
 - :doc:`articles/self-hosted-offline-search` - 自分たちのサーバーで動くもの、ネットワーク接続が必要なもの、インターネットに接続できないネットワークの準備方法
-- :doc:`articles/legacy-search-migration` - Namazu・Hyper Estraier などの全文検索から Fess へ移行する手順
-- :doc:`articles/migration-from-elastic-and-kendra` - Elastic Enterprise Search・Amazon Kendra から Fess へ移行するときの構成要素の対応と作業の順序
-- :doc:`articles/self-hosted-glean-alternative` - Glean の代替を自分たちで運用したい場合の、Fess の機能の対応と提供しないもの
+- :doc:`articles/legacy-search-migration` - Namazu・Hyper Estraier などの全文検索から |Fess| へ移行する手順
+- :doc:`articles/migration-from-elastic-and-kendra` - Elastic Enterprise Search・Amazon Kendra から |Fess| へ移行するときの構成要素の対応と作業の順序
+- :doc:`articles/self-hosted-glean-alternative` - Glean の代替を自分たちで運用したい場合の、|Fess| の機能の対応と提供しないもの
 
 .. toctree::
    :hidden:

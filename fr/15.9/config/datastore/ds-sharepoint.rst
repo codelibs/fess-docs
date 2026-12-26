@@ -524,7 +524,7 @@ Kerberos (SPNEGO)
 -----------------
 
 **Périmètre pris en charge :** une seule JVM crawler, un ``krb5.conf`` par instance
-Fess, un keytab ou un mot de passe, aucune délégation, aucune liaison de canal (channel
+|Fess|, un keytab ou un mot de passe, aucune délégation, aucune liaison de canal (channel
 binding), et mutuellement exclusif avec NTLM et OAuth. Tout ce qui sort de ce périmètre
 n'est pas pris en charge.
 
@@ -573,12 +573,12 @@ n'est pas pris en charge.
   crawl, et n'est jamais renouvelé.** Un crawl qui dure plus longtemps que la durée de
   vie du ticket commence à échouer à s'authentifier en cours de route.
 - ``auth.kerberos.password`` **est stocké et affiché en texte clair**, exactement comme
-  ``auth.ntlm.password``. Fess n'a aucun mécanisme de masquage pour les paramètres des
+  ``auth.ntlm.password``. |Fess| n'a aucun mécanisme de masquage pour les paramètres des
   gestionnaires de data store ; l'écran d'édition de la configuration de données les
   affiche dans une zone de texte brut. Préférez ``auth.kerberos.keytab``, et donnez au
   fichier keytab des permissions restrictives.
 - ``auth.kerberos.debug=true`` fait écrire ``Krb5LoginModule`` sur la sortie standard du
-  processus crawler, et non dans le journal de Fess.
+  processus crawler, et non dans le journal de |Fess|.
 
 OAuth (ACS)
 -----------
@@ -628,7 +628,7 @@ paramètre de permission statique de la configuration de données et, si configu
 
 Lorsque les rôles sont récupérés, les utilisateurs, groupes de sécurité et groupes
 SharePoint propres à SharePoint sont développés et mappés vers les rôles de recherche
-Fess :
+|Fess| :
 
 - Un compte ou groupe **AD sur site** (nom de connexion contenant une barre oblique
   inverse, ne commençant pas par un préfixe de revendication (claim) Azure) est mappé
@@ -715,7 +715,7 @@ simultanément. Avec la valeur par défaut, le crawl s'exécute exactement comme
 chaque cible est crawlée sur le thread de crawl et **aucun pool de threads n'est créé**.
 
 La valeur est **plafonnée au double du nombre de processeurs** de la machine exécutant
-Fess, de sorte qu'une configuration de données ne peut pas demander plus de parallélisme
+|Fess|, de sorte qu'une configuration de données ne peut pas demander plus de parallélisme
 que l'hôte ne peut en servir. Une valeur inférieure à ``1`` - ou une valeur vide ou
 impossible à analyser - retombe à ``1`` plutôt que d'être honorée ou de faire échouer le
 job. Une valeur qui a été plafonnée, ou une valeur inférieure à ``1``, est journalisée
@@ -924,7 +924,7 @@ Limitations
   n'existe aucun contournement pour une ferme où il est réglé sur ``Require``.
 - **Les mots de passe dans les paramètres de la configuration de données sont stockés et
   affichés en texte clair.** Cela s'applique aussi bien à ``auth.ntlm.password`` qu'à
-  ``auth.kerberos.password`` : Fess n'a aucun mécanisme de masquage pour les paramètres
+  ``auth.kerberos.password`` : |Fess| n'a aucun mécanisme de masquage pour les paramètres
   des gestionnaires de data store, et l'écran d'édition de la configuration de données
   les affiche dans une zone de texte brut. Préférez ``auth.kerberos.keytab`` à
   ``auth.kerberos.password`` là où Kerberos est disponible, et donnez au fichier keytab

@@ -6,13 +6,13 @@ Einführung
 ==========
 
 In einer unternehmensinternen Suchplattform laufen Dokumente zusammen, die durch Berechtigungen geschützt sind.
-In den meisten Einführungsprojekten lautet die Anforderung: Statt Fess-eigene Passwörter zu verteilen, sollen sich die Benutzer über den Identitätsanbieter (IdP) des Unternehmens anmelden, und die Suchergebnisse sollen anhand ihrer Gruppen eingeschränkt werden.
+In den meisten Einführungsprojekten lautet die Anforderung: Statt |Fess|-eigene Passwörter zu verteilen, sollen sich die Benutzer über den Identitätsanbieter (IdP) des Unternehmens anmelden, und die Suchergebnisse sollen anhand ihrer Gruppen eingeschränkt werden.
 
-In diesem Artikel nehmen wir in Fess 15.10 die folgenden Einstellungen vor und prüfen jeweils, dass sie funktionieren.
+In diesem Artikel nehmen wir in |Fess| 15.10 die folgenden Einstellungen vor und prüfen jeweils, dass sie funktionieren.
 
 - Single Sign-On (SSO) mit Entra ID, OpenID Connect, SAML oder SPNEGO
 - Mit „Anmeldung erforderlich“ verhindern, dass nicht angemeldete Benutzer suchen
-- Fess hinter einem Reverse-Proxy, der TLS terminiert, HTTPS korrekt erkennen lassen
+- |Fess| hinter einem Reverse-Proxy, der TLS terminiert, HTTPS korrekt erkennen lassen
 - Zugriffstoken sowie die Aufbewahrungsfristen von Audit-Protokoll und Suchprotokoll überprüfen
 
 Wie Sie Rollen und Gruppen entwerfen und in den Berechtigungen der Crawl-Konfigurationen angeben, behandelt :doc:`guide-05`.
@@ -20,7 +20,7 @@ Wie Sie Rollen und Gruppen entwerfen und in den Berechtigungen der Crawl-Konfigu
 SSO wird durch Plugins bereitgestellt
 =====================================
 
-In Fess 15.9 wurde die SSO-Authentifizierung aus dem Kern in vier Plugins ausgelagert.
+In |Fess| 15.9 wurde die SSO-Authentifizierung aus dem Kern in vier Plugins ausgelagert.
 
 .. list-table::
    :header-rows: 1
@@ -56,8 +56,8 @@ Nur bei OpenID Connect unterscheiden sich der Plugin-Name (``oidc``) und der Wer
 
 Das Vorgehen ist bei allen Verfahren gleich.
 
-1. Plugin installieren und Fess neu starten
-2. Fess beim IdP registrieren. Die Rücksprungadresse (Umleitungs-URI bzw. ACS-URL) ist ``https://<Fess-Host>/sso/``
+1. Plugin installieren und |Fess| neu starten
+2. |Fess| beim IdP registrieren. Die Rücksprungadresse (Umleitungs-URI bzw. ACS-URL) ist ``https://<Fess-Host>/sso/``
 3. In der Administrationsoberfläche unter [System] > [Allgemein] die Angaben des IdP im Abschnitt des jeweiligen Verfahrens eintragen, „SSO-Typ“ auswählen und aktualisieren
 4. ``https://<Fess-Host>/sso/`` im Browser öffnen und prüfen, dass die Anmeldung über den IdP gelingt
 
@@ -71,8 +71,8 @@ Den ZIP-, DEB- und RPM-Paketen liegen sie nicht bei; installieren Sie sie daher 
 
     $ bin/fess-setup install plugin fess-sso-entraid
 
-Starten Sie Fess nach dem Installieren oder Entfernen neu.
-Verwenden Sie Plugins derselben Minor-Version wie Fess (15.10.x).
+Starten Sie |Fess| nach dem Installieren oder Entfernen neu.
+Verwenden Sie Plugins derselben Minor-Version wie |Fess| (15.10.x).
 
 Wählen Sie „SSO-Typ“ aus, ohne dass das Plugin installiert ist, führt ``/sso/`` nur zurück zum Anmeldebildschirm, und in ``fess.log`` erscheint einmalig die WARN-Meldung ``No SSO authenticator is registered as ...``.
 
@@ -105,8 +105,8 @@ Legen Sie im Azure Portal unter „App-Registrierungen“ eine neue Registrierun
 
 Ohne ``GroupMember.Read.All`` können verschachtelte übergeordnete Gruppen nicht abgerufen werden, und in ``fess.log`` erscheint die Warnung ``Not allowed to read the parent groups of ...``.
 
-Einstellungen in Fess
----------------------
+Einstellungen in |Fess|
+-----------------------
 
 Tragen Sie die Werte im Abschnitt „Entra ID“ unter [System] > [Allgemein] ein.
 
@@ -155,8 +155,8 @@ SSO mit OpenID Connect, SAML oder SPNEGO
 OpenID Connect
 --------------
 
-Mit OpenID-Connect-Anbietern wie Keycloak oder Okta wird Fess über ``fess-sso-oidc`` angebunden.
-Registrieren Sie Fess beim Anbieter als Webanwendung (Client) und setzen Sie die Umleitungs-URI auf ``https://fess.example.com/sso/``.
+Mit OpenID-Connect-Anbietern wie Keycloak oder Okta wird |Fess| über ``fess-sso-oidc`` angebunden.
+Registrieren Sie |Fess| beim Anbieter als Webanwendung (Client) und setzen Sie die Umleitungs-URI auf ``https://fess.example.com/sso/``.
 
 Die wichtigsten Felder im Abschnitt „OpenID Connect“ unter [Allgemein] sind:
 
@@ -174,9 +174,9 @@ Rollen werden nicht aus Claims übernommen; es werden nur die Werte aus „Stand
 SAML
 ----
 
-Mit ``fess-sso-saml`` arbeitet Fess als SP.
+Mit ``fess-sso-saml`` arbeitet |Fess| als SP.
 Der IdP sendet die Assertion per Cross-Site-POST zurück, daher wird die Anmeldung mit dem Standardwert ``tomcat.sameSiteCookies = lax`` nicht abgeschlossen.
-Ändern Sie den Wert in ``tomcat_config.properties`` wie folgt und starten Sie Fess neu.
+Ändern Sie den Wert in ``tomcat_config.properties`` wie folgt und starten Sie |Fess| neu.
 
 ::
 
@@ -192,16 +192,16 @@ Tragen Sie im Abschnitt „SAML“ unter [Allgemein] Folgendes ein.
 - Name des Gruppenattributs (Standard ``memberOf``) und Name des Rollenattributs: an die vom IdP gesendeten Attributnamen anpassen
 
 Eine Funktion zum Einlesen der Metadaten-URL des IdP gibt es nicht.
-Umgekehrt lassen sich die SP-Metadaten von Fess unter ``https://fess.example.com/sso/metadata`` abrufen und in den IdP einlesen.
+Umgekehrt lassen sich die SP-Metadaten von |Fess| unter ``https://fess.example.com/sso/metadata`` abrufen und in den IdP einlesen.
 Der Benutzername ist die NameID; das NameID-Format ist standardmäßig das E-Mail-Adressformat.
-Unterstützt wird nur die SP-initiierte Anmeldung, die bei ``/sso/`` von Fess beginnt; Anmeldungen, die über eine Kachel im Portal des IdP gestartet werden, werden abgewiesen.
+Unterstützt wird nur die SP-initiierte Anmeldung, die bei ``/sso/`` von |Fess| beginnt; Anmeldungen, die über eine Kachel im Portal des IdP gestartet werden, werden abgewiesen.
 
 Fügen Sie im Produktivbetrieb ``saml.security.want_assertions_signed=true`` zu ``system.properties`` hinzu, um signierte Assertions zu erzwingen.
 Für die Signatur- und Verschlüsselungseinstellungen gibt es keine Felder unter [Allgemein]; tragen Sie sie daher direkt in ``system.properties`` ein (Schlüssel, die nicht in der Datei stehen, werden auch aus ``-Dfess.system.<Schlüssel>`` oder der Umgebungsvariable ``FESS_SYSTEM_<KEY>`` gelesen).
 
 .. warning::
 
-   Ist „Name des Rollenattributs“ gesetzt, werden die vom IdP gesendeten Werte unverändert zu Fess-Rollen.
+   Ist „Name des Rollenattributs“ gesetzt, werden die vom IdP gesendeten Werte unverändert zu |Fess|-Rollen.
    Die Administratorrolle ist ``authentication.admin.roles=admin``; ein Benutzer, für den der IdP ``admin`` sendet, wird also zum Administrator.
 
 SPNEGO (Windows-integrierte Authentifizierung)
@@ -257,10 +257,10 @@ Auch ohne „Anmeldung erforderlich“ zeigt der Anmeldelink auf dem Suchbildsch
 TLS am Reverse-Proxy terminieren
 --------------------------------
 
-Terminiert Nginx o. Ä. TLS und leitet die Anfragen per HTTP an Fess weiter, sehen die bei Fess eingehenden Anfragen wie ``http://`` aus.
+Terminiert Nginx o. Ä. TLS und leitet die Anfragen per HTTP an |Fess| weiter, sehen die bei |Fess| eingehenden Anfragen wie ``http://`` aus.
 In diesem Zustand bietet SPNEGO keinen Rückfall auf die Basic-Authentifizierung an. ``Destination`` und ``Recipient`` von SAML werden mit der aus ``saml.sp.base.url`` gebildeten ACS-URL verglichen; tragen Sie daher unter „SP-Basis-URL“ die von außen sichtbare ``https``-URL ein.
 
-Teilen Sie Fess in ``tomcat_config.properties`` das von außen sichtbare Schema und den Port mit.
+Teilen Sie |Fess| in ``tomcat_config.properties`` das von außen sichtbare Schema und den Port mit.
 Diese Datei liegt beim ZIP-Paket in ``lib/classes/``, bei DEB, RPM und im Docker-Image in ``/etc/fess/``.
 
 ::
@@ -269,8 +269,8 @@ Diese Datei liegt beim ZIP-Paket in ``lib/classes/``, bei DEB, RPM und im Docker
     tomcat.scheme=https
     tomcat.proxyPort=443
 
-Reichen Sie auf der Proxy-Seite den ursprünglichen ``Host``-Header unverändert an Fess weiter (bei Nginx ``proxy_set_header Host $host;``).
-Fess setzt den Hostnamen der Anfrage-URL nämlich aus dem ``Host``-Header zusammen.
+Reichen Sie auf der Proxy-Seite den ursprünglichen ``Host``-Header unverändert an |Fess| weiter (bei Nginx ``proxy_set_header Host $host;``).
+|Fess| setzt den Hostnamen der Anfrage-URL nämlich aus dem ``Host``-Header zusammen.
 Setzen Sie außerdem ``proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`` und fügen Sie die Adresse des Proxys zu ``rate.limit.trusted.proxies`` (Standard ``127.0.0.1,::1``) hinzu, falls sie dort nicht enthalten ist.
 Andernfalls stehen in den Protokollen die IP-Adressen des Proxys, und die Begrenzung der Anmeldeversuche zählt alle Nutzer als eine einzige Adresse.
 
@@ -278,10 +278,10 @@ Setzen Sie außerdem in ``fess_config.properties`` ``session.cookie.secure=true`
 Standardmäßig (leer) entscheidet Tomcat; in Produktivumgebungen, in denen ein Proxy TLS terminiert, geben Sie ``true`` jedoch explizit an.
 Auch wenn Sie für SAML ``tomcat.sameSiteCookies = none`` verwenden, benötigen Cookies mit ``SameSite=None`` das Attribut ``Secure``.
 
-Nach Änderungen an beiden Dateien muss Fess neu gestartet werden.
+Nach Änderungen an beiden Dateien muss |Fess| neu gestartet werden.
 
-TLS direkt in Fess annehmen
----------------------------
+TLS direkt in |Fess| annehmen
+-----------------------------
 
 Ohne Proxy setzen Sie in ``tomcat_config.properties`` ``tomcat.SSLEnabled=true``, ``tomcat.certificateKeystoreFile``, ``tomcat.certificateKeystorePassword``, ``tomcat.certificateKeyAlias`` usw.
 Ein Konfigurationsbeispiel finden Sie unter `Sicherheitseinstellungen <https://fess.codelibs.org/de/stable/install/security.html>`__.
@@ -290,7 +290,7 @@ OpenSearch-Port schließen
 -------------------------
 
 Die ``compose-opensearch3.yaml`` von docker-fess veröffentlicht OpenSearch mit deaktiviertem Security-Plugin auf Port 9200 des Hosts.
-Fess verbindet sich über das Netzwerk zwischen den Containern (``http://search01:9200``); auf einem gemeinsam genutzten Server können Sie daher ``ports`` bei ``search01`` entfernen.
+|Fess| verbindet sich über das Netzwerk zwischen den Containern (``http://search01:9200``); auf einem gemeinsam genutzten Server können Sie daher ``ports`` bei ``search01`` entfernen.
 
 Zugriffstoken verwalten
 =======================
@@ -324,8 +324,8 @@ Ist die Aufbewahrungsfrist durch interne Vorgaben festgelegt, tragen Sie diese A
 Betrieb mit mehreren Instanzen
 ==============================
 
-Anmeldesitzungen von Fess liegen standardmäßig im Arbeitsspeicher des jeweiligen Fess-Prozesses.
-Auch die während des SSO verwendeten Werte (``state`` bei OpenID Connect, die AuthnRequest-ID bei SAML) werden in der Sitzung abgelegt; wenn Sie mehrere Instanzen hinter einen Load Balancer stellen, aktivieren Sie daher entweder Sticky Sessions, damit derselbe Benutzer immer an dasselbe Fess geleitet wird, oder setzen Sie auf allen Instanzen die Umgebungsvariable ``FESS_SESSION_STORE=opensearch``, um die Sitzungen in OpenSearch zu teilen (experimentell).
+Anmeldesitzungen von |Fess| liegen standardmäßig im Arbeitsspeicher des jeweiligen |Fess|-Prozesses.
+Auch die während des SSO verwendeten Werte (``state`` bei OpenID Connect, die AuthnRequest-ID bei SAML) werden in der Sitzung abgelegt; wenn Sie mehrere Instanzen hinter einen Load Balancer stellen, aktivieren Sie daher entweder Sticky Sessions, damit derselbe Benutzer immer an dasselbe |Fess| geleitet wird, oder setzen Sie auf allen Instanzen die Umgebungsvariable ``FESS_SESSION_STORE=opensearch``, um die Sitzungen in OpenSearch zu teilen (experimentell).
 Zum Aufbau mit mehreren Instanzen selbst siehe :doc:`guide-14`.
 
 Wenn Sie Sitzungen teilen, verwenden Sie auf allen Instanzen die SSO-Plugins der Version 15.10. Zu den zu beachtenden Punkten, etwa bei Entra ID, siehe `HTTP-Sitzungen zwischen Knoten teilen <https://fess.codelibs.org/de/stable/config/session-store.html>`__ und die Referenzseite des jeweiligen SSO-Verfahrens.

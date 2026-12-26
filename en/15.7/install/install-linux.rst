@@ -147,10 +147,10 @@ Step 1: Install OpenSearch
       The OpenSearch heap size is configured with ``-Xms`` / ``-Xmx`` in ``config/jvm.options``.
       As a guideline, use no more than half of the available physical memory and less than 32GB, and it is recommended to specify the same value for ``-Xms`` and ``-Xmx``.
 
-Step 2: Install Fess
----------------------
+Step 2: Install |Fess|
+-----------------------
 
-1. Download and Extract Fess
+1. Download and Extract |Fess|
 
    Download the TAR.GZ version from the `download site <https://fess.codelibs.org/downloads.html>`__.
 
@@ -160,7 +160,7 @@ Step 2: Install Fess
        $ tar -xzf fess-15.7.0.tar.gz
        $ cd fess-15.7.0
 
-2. Configure Fess
+2. Configure |Fess|
 
    Edit ``bin/fess.in.sh`` to configure the connection information to OpenSearch.
    This file already contains, in a commented-out state, the settings for connecting to an external OpenSearch cluster.
@@ -252,10 +252,10 @@ Step 1: Install OpenSearch
       Do not use ``plugins.security.disabled: true`` in production environments.
       Refer to :doc:`security` for appropriate security configuration.
 
-Step 2: Install Fess
----------------------
+Step 2: Install |Fess|
+-----------------------
 
-1. Install Fess RPM
+1. Install |Fess| RPM
 
    Download the RPM package from the `download site <https://fess.codelibs.org/downloads.html>`__ and install it.
 
@@ -264,7 +264,7 @@ Step 2: Install Fess
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.7.0/fess-15.7.0.rpm
        $ sudo rpm -ivh fess-15.7.0.rpm
 
-2. Configure Fess
+2. Configure |Fess|
 
    For the RPM version, edit the environment variable configuration file ``/etc/sysconfig/fess``.
    This file is preserved across package upgrades (do not edit ``/usr/share/fess/bin/fess.in.sh`` directly, since it is overwritten during upgrades).
@@ -352,10 +352,10 @@ Step 1: Install OpenSearch
       Do not use ``plugins.security.disabled: true`` in production environments.
       Refer to :doc:`security` for appropriate security configuration.
 
-Step 2: Install Fess
----------------------
+Step 2: Install |Fess|
+-----------------------
 
-1. Install Fess DEB
+1. Install |Fess| DEB
 
    Download the DEB package from the `download site <https://fess.codelibs.org/downloads.html>`__ and install it.
 
@@ -364,7 +364,7 @@ Step 2: Install Fess
        $ wget https://github.com/codelibs/fess/releases/download/fess-15.7.0/fess-15.7.0.deb
        $ sudo dpkg -i fess-15.7.0.deb
 
-2. Configure Fess
+2. Configure |Fess|
 
    For the DEB version, edit the environment variable configuration file ``/etc/default/fess``.
    This file is preserved across package upgrades (do not edit ``/usr/share/fess/bin/fess.in.sh`` directly, since it is overwritten during upgrades).
@@ -460,11 +460,11 @@ A: |Fess| depends on a specific version of OpenSearch.
 To ensure plugin compatibility, it is strongly recommended to use the recommended version (3.7.0).
 If you use a different version, you must also adjust the plugin versions appropriately.
 
-Q: Can multiple Fess instances share the same OpenSearch?
--------------------------------------------------------------
+Q: Can multiple |Fess| instances share the same OpenSearch?
+---------------------------------------------------------------
 
-A: It is possible, but not recommended. We recommend providing a dedicated OpenSearch cluster for each Fess instance.
-If you share OpenSearch among multiple Fess instances, be careful of index name conflicts.
+A: It is possible, but not recommended. We recommend providing a dedicated OpenSearch cluster for each |Fess| instance.
+If you share OpenSearch among multiple |Fess| instances, be careful of index name conflicts.
 
 Q: How do I configure OpenSearch as a cluster?
 ---------------------------------------------------

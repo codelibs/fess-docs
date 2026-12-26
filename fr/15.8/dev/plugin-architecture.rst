@@ -202,8 +202,8 @@ Arrêt
 Dépendances
 ============
 
-Dépendance envers le cœur de Fess
------------------------------------
+Dépendance envers le cœur de |Fess|
+-------------------------------------
 
 Les classes du cœur de |Fess| étant présentes sur le classpath du serveur au
 moment de l'exécution, elles sont déclarées comme dépendance avec la portée

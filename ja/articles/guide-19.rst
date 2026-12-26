@@ -6,21 +6,21 @@ AI 検索モード（RAG）で社内文書に答えさせる
 ========
 
 検索結果を 1 件ずつ開いて読み比べる代わりに、「経費精算の締め日は？」と質問して社内文書に基づく答えを受け取りたい、という要望はよくあります。
-Fess の AI 検索モード（RAG チャット）は、質問に関係する文書を Fess 自身が検索し、その内容を LLM（大規模言語モデル）に渡して回答を作らせ、根拠にした文書へのリンクを添えて返します。
+|Fess| の AI 検索モード（RAG チャット）は、質問に関係する文書を |Fess| 自身が検索し、その内容を LLM（大規模言語モデル）に渡して回答を作らせ、根拠にした文書へのリンクを添えて返します。
 
 AI 検索モードは Experimental の機能で、今後、非互換な変更や削除を行う可能性があります（`Experimental の機能 <https://fess.codelibs.org/ja/stable/config/experimental-features.html>`__）。
 
-本記事では、Fess 15.10 で AI 検索モードを動かし、使える人と参照する文書を絞り、画面と API で動作を確かめるところまでを扱います。
+本記事では、|Fess| 15.10 で AI 検索モードを動かし、使える人と参照する文書を絞り、画面と API で動作を確かめるところまでを扱います。
 記事の手順を終えると、次のことができるようになります。
 
 - 4 種類の LLM プロバイダーから 1 つを選び、対応するプラグインと設定を入れる
-- Docker の Fess に、docker-fess が用意している重ね合わせ用の Compose ファイルで LLM をつなぐ
+- Docker の |Fess| に、docker-fess が用意している重ね合わせ用の Compose ファイルで LLM をつなぐ
 - チャットを使える利用者と、回答の根拠にする文書の範囲を絞る
 - 検索画面、``/api/v2/chat``\ 、検索ログで、動いていることを確かめる
 
-前提として、Fess が起動していて、文書がクロール済みである必要があります。
+前提として、|Fess| が起動していて、文書がクロール済みである必要があります。
 まだの場合は :doc:`guide-02` の手順で準備してください。
-意味の近い文書を探すセマンティック検索は :doc:`guide-18`\ 、AI エージェントから Fess を検索させる MCP は :doc:`guide-20` で扱います。
+意味の近い文書を探すセマンティック検索は :doc:`guide-18`\ 、AI エージェントから |Fess| を検索させる MCP は :doc:`guide-20` で扱います。
 
 AI 検索モードの仕組み
 =====================
@@ -48,14 +48,14 @@ AI 検索モードは、専用のベクトルインデックスを使いませ�
 LLM には、利用者の質問と、検索で見つかった文書の本文やその抜粋が送られます。
 プロバイダーを選ぶときは、この送り先を確認してください。
 
-会話は ``session_id`` で識別され、Fess のメモリ上に保持されます。
+会話は ``session_id`` で識別され、|Fess| のメモリ上に保持されます。
 既定では 30 分操作がないと消え（``rag.chat.session.timeout.minutes``\ ）、1 つの会話に残すメッセージは 30 件までです（``rag.chat.history.max.messages``\ ）。
-会話は Fess を再起動しても消えます。
+会話は |Fess| を再起動しても消えます。
 
 LLM プロバイダーを選ぶ
 ======================
 
-Fess 15.10 では、LLM との接続はプロバイダーごとの ``fess-llm-*`` プラグインで提供されます。
+|Fess| 15.10 では、LLM との接続はプロバイダーごとの ``fess-llm-*`` プラグインで提供されます。
 どのプロバイダーを使うかは ``rag.llm.name`` で指定します。
 
 .. list-table::
@@ -119,7 +119,7 @@ AI 検索モードを動かすには、次の 3 つがそろっている必要�
      - ``-Dfess.system.rag.llm.name=openai``\ 。API キーは環境変数 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` など
 
 ``rag.llm.name`` の既定値は ``ollama`` です。
-OpenAI のプラグインだけを入れて ``rag.llm.name`` を変えないと、Fess は存在しない Ollama 用のクライアントを探し続け、AI 検索モードは使えません。
+OpenAI のプラグインだけを入れて ``rag.llm.name`` を変えないと、|Fess| は存在しない Ollama 用のクライアントを探し続け、AI 検索モードは使えません。
 このとき、ログに ``[LLM] LlmClient not found. componentName=ollamaLlmClient`` という警告が出ます。
 
 ``-Dfess.system.rag.llm.name`` は、``system.properties`` に値がないときだけ使われる初期値です。
@@ -155,7 +155,7 @@ API キーとモデル名は、シェルの ``OPENAI_API_KEY`` と ``OPENAI_MODE
           - "FESS_CONFIG_RAG_LLM_OPENAI_API_KEY=${OPENAI_API_KEY:-}"
           - "FESS_JAVA_OPTS=-Dfess.config.rag.chat.enabled=true -Dfess.config.rag.llm.openai.model=${OPENAI_MODEL:-gpt-5-mini} -Dfess.system.rag.llm.name=openai"
 
-``FESS_PLUGINS`` のプラグインは、コンテナの起動時に Fess より先に導入されるため、別途再起動する必要はありません。
+``FESS_PLUGINS`` のプラグインは、コンテナの起動時に |Fess| より先に導入されるため、別途再起動する必要はありません。
 すでに ``fess01`` が動いている場合、このコマンドで ``fess01`` は作り直され、［全般］で変更していた設定はコンテナと一緒に消えます。
 以降の ``ps``\ ・``logs``\ ・``down`` などのコマンドにも、同じ 3 つのファイルを指定してください。
 
@@ -171,7 +171,7 @@ Gemini の場合は ``compose-gemini.yaml`` を取得し、``GEMINI_API_KEY`` �
 環境変数 ``FESS_CONFIG_RAG_LLM_OPENAI_API_KEY`` で渡した API キーは、［システム情報］>［設定情報］ではマスクされて表示されます。
 ``-Dfess.config.rag.llm.openai.api.key`` のように JVM オプションで渡すと、キーがプロセス一覧に表示されるため、起動時に ``fess.log`` へ警告が出ます。
 社内のプロキシを通して外部に出る必要がある場合は、``-Dfess.config.http.proxy.host=...`` と ``-Dfess.config.http.proxy.port=...`` を追加します。
-LLM プラグインは Fess 共通のプロキシ設定を使います。
+LLM プラグインは |Fess| 共通のプロキシ設定を使います。
 
 Docker で動かす（Ollama）
 =========================
@@ -202,7 +202,7 @@ URL を ``ollama01`` に向けているのは、既定の ``http://localhost:114
 GPU のない環境で試す場合は、取得したファイルから ``ollama01`` の ``deploy:`` 以下を削除します。
 CPU で動くため、回答には時間がかかります。
 
-Fess は、設定されたモデルが Ollama のモデル一覧（``/api/tags``\ ）にあるときだけ Ollama を利用可能と判断し、この確認を既定で 60 秒ごとに行います。
+|Fess| は、設定されたモデルが Ollama のモデル一覧（``/api/tags``\ ）にあるときだけ Ollama を利用可能と判断し、この確認を既定で 60 秒ごとに行います。
 そのため、モデルを取得してから 1 分ほどで AI 検索モードが使えるようになります。
 ファイル冒頭のコメントには別のファイル名と ``gpt-oss:20b`` の取得手順が書かれていますが、上記の手順に従ってください。
 別のモデルを使う場合は、そのモデルを ``ollama pull`` したうえで、``FESS_JAVA_OPTS`` に ``-Dfess.config.rag.llm.ollama.model=<モデル名>`` を追加します。
@@ -224,7 +224,7 @@ Docker 以外（ZIP・RPM・DEB）で設定する
        rag.llm.openai.api.key=sk-...
        rag.llm.openai.model=gpt-5.4-mini
 
-3. Fess を再起動します。プラグインも ``fess_config.properties`` の変更も、再起動で読み込まれます
+3. |Fess| を再起動します。プラグインも ``fess_config.properties`` の変更も、再起動で読み込まれます
 4. ［システム］>［全般］を開き、「AI検索」欄の「LLMプロバイダー」で ``openai`` を選んで［更新］をクリックします
 
 「AI検索」欄は、``rag.chat.enabled=true`` で、かつ LLM プラグインが 1 つ以上読み込まれているときだけ表示されます。
@@ -331,7 +331,7 @@ AI 検索モードの検索には、ふだんの検索と同じロールによ�
    * - ［AI 検索］が表示されない
      - 次の順に確認します。(1) ``rag.chat.enabled=true`` が渡っているか。(2) プラグインが導入されているか（ログの ``Installing``\ ）。(3) ``rag.llm.name`` が導入したプラグインと合っているか（``LlmClient not found`` の警告）。(4) API キーが空でないか、Ollama ではモデルを取得したか。(5) 「チャット権限」から自分が外れていないか
    * - ［全般］に「AI検索」欄がない
-     - ``rag.chat.enabled`` が ``false`` のままか、LLM プラグインが読み込まれていません。設定とプラグインの導入後に Fess を再起動したか確認します
+     - ``rag.chat.enabled`` が ``false`` のままか、LLM プラグインが読み込まれていません。設定とプラグインの導入後に |Fess| を再起動したか確認します
    * - ``down`` と ``up -d`` の後に「LLMプロバイダー」が元に戻った
      - ［全般］の値は ``fess01`` コンテナ内の ``system.properties`` に保存されるため、コンテナを作り直すと消えます。``FESS_JAVA_OPTS`` の ``-Dfess.system.rag.llm.name`` で指定しておきます
    * - API が ``403`` を返す
@@ -350,7 +350,7 @@ AI 検索モードは、通常の検索で上位に来た文書（既定 5 件�
 ============
 
 - キーワードが一致しなくても意味の近い文書を検索に加えたい: :doc:`guide-18`
-- Claude などの AI エージェントから Fess を検索させたい: :doc:`guide-20`
+- Claude などの AI エージェントから |Fess| を検索させたい: :doc:`guide-20`
 - 部署やロールによって検索できる文書を分けたい: :doc:`guide-05`
 - 検索ログを見て検索の質を改善したい: :doc:`guide-08`
 - SSO でログインさせて、利用者ごとに見せ分けたい: :doc:`guide-15`

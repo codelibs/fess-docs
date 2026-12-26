@@ -1,19 +1,19 @@
-======================================
-Running and Searching Fess with Docker
-======================================
+========================================
+Running and Searching |Fess| with Docker
+========================================
 
 Introduction
 ============
 
-When you start evaluating Fess, the first thing you want to know is "what kind of searches can I do if I run it myself?"
-In this article, we start Fess 15.10 with Docker, crawl about 20 web pages, and try out the search syntax, step by step.
+When you start evaluating |Fess|, the first thing you want to know is "what kind of searches can I do if I run it myself?"
+In this article, we start |Fess| 15.10 with Docker, crawl about 20 web pages, and try out the search syntax, step by step.
 
-As our subject, we use the English "Search Guide" on the official Fess website (a set of pages that explain AND search, wildcard search, and so on).
+As our subject, we use the English "Search Guide" on the official |Fess| website (a set of pages that explain AND search, wildcard search, and so on).
 Because the target is limited to one place, the crawl finishes in a few minutes, and you can read the search results to check them.
 
 By following the steps in this article as written, you will be able to:
 
-- Start Fess and OpenSearch with Docker Compose, and stop and restart them
+- Start |Fess| and OpenSearch with Docker Compose, and stop and restart them
 - Complete the administrator's first login and the required password change
 - Create a web crawl configuration, run the crawl, and confirm that it has finished
 - Try AND, OR, exclusion, phrase and field searches
@@ -34,7 +34,7 @@ The Compose files from the docker-fess repository start the following two contai
      - Role
      - Where data is stored
    * - ``fess01``
-     - Fess itself (image ``ghcr.io/codelibs/fess:15.10.0``). Provides the search page and the admin console on port 8080
+     - |Fess| itself (image ``ghcr.io/codelibs/fess:15.10.0``). Provides the search page and the admin console on port 8080
      - No volume (inside the container)
    * - ``search01``
      - OpenSearch (image ``ghcr.io/codelibs/fess-opensearch``). Port 9200 is also published
@@ -69,8 +69,8 @@ If you will keep using it, also add it to ``/etc/sysctl.conf``.
 
     $ echo 'vm.max_map_count=262144' | sudo tee -a /etc/sysctl.conf
 
-Starting Fess
-=============
+Starting |Fess|
+===============
 
 Getting the Compose Files for 15.10.0
 -------------------------------------
@@ -104,7 +104,7 @@ Check the status with the following command.
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml ps
 
 ``fess01`` starts after ``search01`` becomes healthy.
-Fess is ready when the STATUS of ``fess01`` shows ``(healthy)``.
+|Fess| is ready when the STATUS of ``fess01`` shows ``(healthy)``.
 The health check of ``fess01`` calls ``/api/v2/health``, and the first 120 seconds after startup are treated as a grace period.
 
 If it takes a long time to become healthy, check the logs.
@@ -116,7 +116,7 @@ If it takes a long time to become healthy, check the logs.
 If port 8080 is used by another application, change ``ports`` in ``compose.yaml`` to something like ``"9080:8080"``.
 For other startup problems, see `Installation Troubleshooting <https://fess.codelibs.org/stable/install/troubleshooting.html>`__.
 
-Open ``http://localhost:8080/`` in your browser to see the Fess search page.
+Open ``http://localhost:8080/`` in your browser to see the |Fess| search page.
 Nothing has been crawled yet, so searching at this point returns no results.
 
 Logging In to the Admin Console
@@ -139,7 +139,7 @@ Creating a Crawl Configuration
 Deciding What to Crawl
 ----------------------
 
-This time, we crawl the English "Search Guide" on the official Fess website.
+This time, we crawl the English "Search Guide" on the official |Fess| website.
 It consists of about 20 pages under ``https://fess.codelibs.org/stable/user/``, where ``stable`` refers to the documentation of the current stable version (15.10).
 
 Registering a Web Crawl Configuration
@@ -182,7 +182,7 @@ How to show different results to different departments is covered in :doc:`guide
 
    If you target URLs with a version number, such as ``/15.10/``, not a single page is registered.
    These pages contain a ``<link rel="canonical">`` that points to ``/stable/``.
-   The Fess crawler does not register such a page and follows the canonical URL instead.
+   The |Fess| crawler does not register such a page and follows the canonical URL instead.
    That URL falls outside the "Included URLs for Crawling" regular expression, so nothing is registered.
    When you target your own company's site, also check that the canonical URLs are covered by the regular expression.
 
@@ -227,7 +227,7 @@ Trying Some Searches
 ====================
 
 Open ``http://localhost:8080/`` and search.
-The search page uses ``bootstrap``, the theme bundled with Fess.
+The search page uses ``bootstrap``, the theme bundled with |Fess|.
 
 First, enter ``wildcard`` and search.
 Pages such as Wildcard Search and Special Characters appear in the results.
@@ -256,7 +256,7 @@ You can check the results of each of them against the pages you just crawled.
 If you write ``or`` or ``and`` in lowercase, it is not treated as an operator but as an ordinary search term.
 
 The syntax used here, and the rest of the syntax such as wildcard, fuzzy and range searches, are explained in the `Search Guide <https://fess.codelibs.org/stable/user/index.html>`__ you just crawled.
-You can also search your own Fess for a piece of syntax you are curious about, then open and read that page.
+You can also search your own |Fess| for a piece of syntax you are curious about, then open and read that page.
 
 Stopping and Restarting
 =======================
@@ -294,7 +294,7 @@ OpenSearch data remains in the volumes, but the [General] settings are written t
 
     $ docker compose -f compose.yaml -f compose-opensearch3.yaml down
 
-When you have finished trying Fess out and want to clean up everything, including the data, add ``-v``.
+When you have finished trying |Fess| out and want to clean up everything, including the data, add ``-v``.
 The volumes are deleted as well, and this cannot be undone.
 
 ::
@@ -309,7 +309,7 @@ What to Read Next
 
 Move on to the next article that fits your goal.
 
-- To understand how Fess is structured and how to read through the articles: :doc:`guide-01`
+- To understand how |Fess| is structured and how to read through the articles: :doc:`guide-01`
 - To put a search box on an existing intranet site or portal: :doc:`guide-03`
 - To search internal websites and file servers together: :doc:`guide-04`
 - To change which search results are visible depending on department or position: :doc:`guide-05`

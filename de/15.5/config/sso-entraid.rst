@@ -119,7 +119,7 @@ App-Registrierung im Azure Portal
       * - Einstellung
         - Wert
       * - Name
-        - Beliebiger Name (z.B. Fess SSO)
+        - Beliebiger Name (z.B. |Fess| SSO)
       * - Unterstützte Kontotypen
         - "Nur Konten in diesem Organisationsverzeichnis"
       * - Plattform
@@ -169,7 +169,7 @@ Konfigurieren der API-Berechtigungen
 Zu erhaltende Informationen
 ---------------------------
 
-Die folgenden Informationen werden für die Fess-Konfiguration verwendet:
+Die folgenden Informationen werden für die |Fess|-Konfiguration verwendet:
 
 - **Anwendungs-(Client-)ID**: Auf der Übersichtsseite als "Anwendungs-(Client-)ID" aufgeführt
 - **Mandanten-ID**: Auf der Übersichtsseite als "Verzeichnis-(Mandanten-)ID" oder im Format ``xxx.onmicrosoft.com`` aufgeführt
@@ -256,8 +256,8 @@ Fehlerbehebung
 Häufige Probleme und Lösungen
 -----------------------------
 
-Kann nach der Authentifizierung nicht zu Fess zurückkehren
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Kann nach der Authentifizierung nicht zu |Fess| zurückkehren
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - Überprüfen Sie, ob die Umleitungs-URI in der Azure Portal-App-Registrierung korrekt konfiguriert ist
 - Stellen Sie sicher, dass der Wert von ``entraid.reply.url`` genau mit der Azure Portal-Konfiguration übereinstimmt

@@ -2,10 +2,10 @@
 関連プロジェクト
 ==================
 
-Fess が利用しているプロジェクト一覧
-=====================================
+|Fess| が利用しているプロジェクト一覧
+=======================================
 
-Fess は多くのオープンソースプロジェクトの上に成り立っています。
+|Fess| は多くのオープンソースプロジェクトの上に成り立っています。
 主なものを用途別に紹介します。開発に携わるすべてのコミュニティに感謝します。
 
 検索エンジン
@@ -208,7 +208,7 @@ Fess は多くのオープンソースプロジェクトの上に成り立って
 CodeLibs のプロジェクト
 -------------------------
 
-Fess と合わせて CodeLibs が開発・メンテナンスしているプロジェクトです。
+|Fess| と合わせて CodeLibs が開発・メンテナンスしているプロジェクトです。
 
 .. list-table::
    :header-rows: 1
@@ -251,8 +251,8 @@ Fess と合わせて CodeLibs が開発・メンテナンスしているプロ�
      - OpenSearch の管理画面（elasticsearch-kopf のフォーク）
      - https://github.com/codelibs/fess-kopf
    * - fessctl
-     - 管理 API を使った Fess の CLI ツール
+     - 管理 API を使った |Fess| の CLI ツール
      - https://github.com/codelibs/fessctl
    * - docker-fess
-     - Fess の Docker イメージと Compose ファイル
+     - |Fess| の Docker イメージと Compose ファイル
      - https://github.com/codelibs/docker-fess
