@@ -1,6 +1,13 @@
-===============================================
+.. meta::
+   :robots: noindex, follow
+
+===================================================
 Fess Enterprise-Suchumgebung erstellen ~ Einführung
-===============================================
+===================================================
+
+.. warning::
+
+   **Dieser Artikel ist veraltet.** Er wurde für Fess 15.3 geschrieben. Aktuelle Anleitungen finden Sie unter :doc:`../quick-start` und :doc:`guide-02`.
 
 Einleitung
 ========
@@ -10,9 +17,9 @@ Je mehr Dokumente verwaltet werden müssen, desto schwieriger wird es, bestimmte
 Eine Lösung für dieses Problem ist die Einführung eines Volltextsuchservers, mit dem große Informationsmengen durchsucht werden können.
 
 Fess ist ein Java-basierter Open-Source-Volltextsuchserver, der einfach einzurichten ist.
-Fess nutzt Elasticsearch als Suchmaschine.
-Elasticsearch ist eine Lucene-basierte, skalierbare und flexible Hochleistungssuchmaschine.
-Andererseits müssen Sie beim Aufbau eines Volltextsuchsystems mit Elasticsearch verschiedene Funktionen wie den Crawler-Teil selbst implementieren.
+Fess nutzt OpenSearch als Suchmaschine.
+OpenSearch ist eine Lucene-basierte, skalierbare und flexible Hochleistungssuchmaschine.
+Andererseits müssen Sie beim Aufbau eines Volltextsuchsystems mit OpenSearch verschiedene Funktionen wie den Crawler-Teil selbst implementieren.
 Fess verwendet Fess Crawler als Crawler-Teil und kann verschiedene Arten von Dokumenten im Web und in Dateisystemen sammeln, um sie als Suchziele zu verwenden.
 
 In diesem Artikel stellen wir den Aufbau eines Suchservers mit Fess vor.
@@ -26,7 +33,7 @@ Zielgruppe
 
 - Personen, die eine interne Suche implementieren möchten, um eine wissensbasierte Umgebung zu schaffen
 
--  Personen, die sich für Suchsoftware wie Lucene oder Elasticsearch interessieren
+-  Personen, die sich für Suchsoftware wie Lucene oder OpenSearch interessieren
 
 Erforderliche Umgebung
 ==========
@@ -41,7 +48,7 @@ Was ist Fess
 =========
 
 Fess ist ein Open-Source-Volltextsuchsystem für Web und Dateisysteme.
-Es wird vom CodeLibs-Projekt auf GitHub unter Apache-Lizenz von der `Fess-Website <https://fess.codelibs.org/ja/>`__ bereitgestellt.
+Es wird vom CodeLibs-Projekt auf GitHub unter Apache-Lizenz von der `Fess-Website <https://fess.codelibs.org/de/>`__ bereitgestellt.
 
 Funktionen von Fess
 -----------
@@ -217,7 +224,7 @@ Von der Indexerstellung bis zur Suche
 ==============================
 
 Direkt nach dem Start wurde kein Suchindex erstellt, sodass bei einer Suche keine Ergebnisse zurückgegeben werden.
-Daher muss zunächst ein Index erstellt werden. Hier erklären wir als Beispiel, wie Sie einen Index für https://fess.codelibs.org/ja/ erstellen und eine Suche durchführen.
+Daher muss zunächst ein Index erstellt werden. Hier erklären wir als Beispiel, wie Sie einen Index für https://fess.codelibs.org/de/ erstellen und eine Suche durchführen.
 
 Anmeldung auf der Administrationsseite
 ----------------------
@@ -237,8 +244,8 @@ Im Ausgangszustand ist nichts registriert, wählen Sie daher [Neu erstellen].
 [Neu erstellen] auswählen
 |image4|
 
-Als Web-Crawl-Konfiguration crawlen wir diesmal die Seiten unter https://fess.codelibs.org/ja/ mit 2 Threads in 10-Sekunden-Intervallen (etwa 2 Seiten in 10 Sekunden) und durchsuchen etwa 100 Seiten.
-Die Konfigurationseinträge sind URL: \https://fess.codelibs.org/ja/, URLs zum Crawlen: \https://fess.codelibs.org/ja/.\*, Maximale Zugriffe: 100, Threads: 2, Intervall: 10000 Millisekunden. Der Rest ist Standard.
+Als Web-Crawl-Konfiguration crawlen wir diesmal die Seiten unter https://fess.codelibs.org/de/ mit 2 Threads in 10-Sekunden-Intervallen (etwa 2 Seiten in 10 Sekunden) und durchsuchen etwa 100 Seiten.
+Die Konfigurationseinträge sind URL: \https://fess.codelibs.org/de/, URLs zum Crawlen: \https://fess.codelibs.org/de/.\*, Maximale Zugriffe: 100, Threads: 2, Intervall: 10000 Millisekunden. Der Rest ist Standard.
 
 Web-Crawl-Konfiguration
 |image5|
@@ -344,11 +351,12 @@ Es kann auch in bestehende Systeme integriert werden, wenn Sie Website-Suchfunkt
 Referenzmaterialien
 ========
 
--  `Fess <https://fess.codelibs.org/ja/>`__
+-  `Fess <https://fess.codelibs.org/de/>`__
 
 -  `OpenSearch <https://opensearch.org/>`__
 
 -  `LastaFlute <https://lastaflute.dbflute.org/>`__
+
 .. |image1| image:: ../../resources/images/en/article/1/fess-download.png
 .. |image2| image:: ../../resources/images/en/article/1/top.png
 .. |image3| image:: ../../resources/images/en/article/1/login.png

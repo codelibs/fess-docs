@@ -252,8 +252,8 @@ enregistrée.
 ::
 
     urls=https://api.example.com/v1/articles
-    auth.type=bearer
-    auth.token=xxxxxxxx
+    auth_type=bearer
+    bearer.token=xxxxxxxx
     paging.type=cursor
     paging.next_pointer=/meta/next_cursor
     root_path=/data
@@ -272,9 +272,18 @@ située dans la requête n'agit pas comme séparateur). ``format``, ``root_path`
    * - ``urls``
      -
      - URL en ``http`` / ``https`` (plusieurs URL séparées par des virgules). Aucun nom d'utilisateur ne peut être spécifié dans l'URL.
-   * - ``auth.type``
+   * - ``auth_type``
      - ``none``
-     - L'une des valeurs suivantes : ``none``, ``bearer`` (``auth.token``), ``basic`` (``auth.username``, ``auth.password``) ou ``header`` (``auth.header`` est le nom de l'en-tête et ``auth.token`` sa valeur).
+     - L'une des valeurs suivantes : ``none``, ``bearer``, ``basic`` ou ``api_key``.
+   * - ``bearer.token``
+     -
+     - Le jeton pour ``bearer``.
+   * - ``basic.username``, ``basic.password``
+     -
+     - Le nom d'utilisateur et le mot de passe pour ``basic``.
+   * - ``api_key.header``, ``api_key.token``
+     -
+     - Le nom de l'en-tête de requête et la clé envoyée dans celui-ci pour ``api_key``.
    * - ``header.<nom>``
      -
      - En-tête de requête à ajouter.
@@ -307,10 +316,11 @@ située dans la requête n'agit pas comme séparateur). ``format``, ``root_path`
 - ``cursor`` et ``link`` se terminent lorsqu'il n'y a plus de valeur suivante.
 - Une URL de page suivante dont le schéma, l'hôte ou le port diffère n'est pas demandée.
   Les redirections ne sont pas suivies non plus.
-- Les mêmes ``auth.*`` et ``header.*`` sont envoyés à toutes les URL de ``urls``.
+- Les mêmes informations d'authentification et les mêmes ``header.*`` sont envoyés à toutes les URL de ``urls``.
   Ne spécifiez que des serveurs auxquels ils peuvent être envoyés.
-- Spécifiez les identifiants dans ``auth.token`` ou ``auth.password``. |Fess| chiffre les
-  paramètres portant ces noms. ``urls``, ``auth.*`` et ``header.*`` ne peuvent pas être
+- Spécifiez les identifiants dans ``bearer.token``, ``basic.password`` ou
+  ``api_key.token``. |Fess| chiffre les paramètres portant ces noms. ``urls``,
+  ``header.*``, ``auth_type``, ``basic.*``, ``bearer.*`` et ``api_key.*`` ne peuvent pas être
   référencés depuis les scripts.
 - La récupération incrémentielle, OAuth et ``POST`` ne sont pas pris en charge. Il n'existe
   pas non plus de configuration de proxy.
@@ -489,10 +499,10 @@ Paramètres incorrects et erreurs
 ================================
 
 Si une valeur non valide est spécifiée pour ``format``, ``include_pattern`` ou
-``exclude_pattern``, ou si la configuration de ``urls``, ``auth.*``, ``paging.*``, ``role.*``
+``exclude_pattern``, ou si la configuration de ``urls``, de l'authentification, ``paging.*``, ``role.*``
 ou ``default_permissions`` est erronée, l'exploration se termine avant même la lecture des
 données, et une URL en échec (exemple : ``JsonDataStore:format``) est enregistrée. Les erreurs
-concernant ``urls``, ``auth.*`` et ``paging.*`` sont enregistrées sous ``JsonDataStore:urls``,
+concernant ``urls``, l'authentification et ``paging.*`` sont enregistrées sous ``JsonDataStore:urls``,
 et celles concernant ``role.*`` et ``default_permissions`` sous ``JsonDataStore:role``.
 
 Si une valeur non numérique est spécifiée pour ``max_depth``, cela est consigné dans le journal et

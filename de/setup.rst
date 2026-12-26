@@ -1,28 +1,22 @@
+==================================================
+Fess unter Windows mit Docker Desktop ausprobieren
+==================================================
+
+Über diese Seite
 ================
-Installationsanleitung
-================
 
-Installationsmethode
-====================
+Diese Seite zeigt Schritt für Schritt, wie Sie |Fess| unter **Windows mit Docker Desktop** ausprobieren, von der Installation von Docker Desktop bis zur ersten Anmeldung.
+Es handelt sich um eine Einrichtung zur Evaluierung, nicht für den Produktivbetrieb oder für Lasttests.
 
-Fess bietet Distributionen als ZIP-Archive, RPM/DEB-Pakete und Docker-Images an.
-Mit Docker können Sie Fess auf Windows, Mac und anderen Systemen einfach einrichten.
+Informationen zu anderen Plattformen, anderen Paketen und Produktionsumgebungen finden Sie in der Installationsanleitung:
 
-.. note::
+- :doc:`Installationsanleitung <15.10/install/index>` — Übersicht über alle Installationsmethoden
+- :doc:`Docker <15.10/install/install-docker>` — Docker und Docker Compose im Detail
+- :doc:`Linux <15.10/install/install-linux>` — ZIP-, RPM- und DEB-Pakete
+- :doc:`Windows <15.10/install/install-windows>` — ZIP-Paket ohne Docker
+- :doc:`Systemanforderungen <15.10/install/prerequisites>`
 
-   Diese Seite erklärt das Setup unter **Windows mit Docker**. Benutzer von Linux oder macOS können ähnliche Schritte befolgen, aber die Docker Desktop-Installation unterscheidet sich je nach Plattform.
-   Weitere Details finden Sie in der `Docker <https://docs.docker.com/get-docker/>`_-Dokumentation.
-
-Wenn Sie eine Produktionsumgebung aufbauen, lesen Sie bitte unbedingt :doc:`15.10/install/index`.
-Die Systemanforderungen finden Sie unter :doc:`15.10/install/prerequisites`.
-
-.. warning::
-
-   **Wichtige Hinweise für die Produktionsumgebung**
-
-   Diese Seite beschreibt ein Setup zum Ausprobieren von Fess. Richten Sie für Produktionsumgebungen
-   oder Lasttests einen dedizierten OpenSearch-Server ein und lesen Sie dazu :doc:`15.10/install/install-docker` oder
-   :doc:`15.10/install/index`.
+Um |Fess| auszuprobieren, stellen Sie Docker mindestens 4 GB Arbeitsspeicher zur Verfügung und halten Sie mindestens 10 GB freien Speicherplatz bereit.
 
 Setup-Übersicht
 ---------------
@@ -74,8 +68,17 @@ Wenn Sie auf „Skip tutorial" klicken, wird das Dashboard angezeigt.
 Konfiguration
 =============
 
-Damit OpenSearch als Docker-Container ausgeführt werden kann, passen Sie den Wert von „vm.max_map_count" auf der Betriebssystemseite an.
-Die Konfigurationsmethode variiert je nach verwendeter Umgebung. Informationen zu den jeweiligen Konfigurationsmethoden finden Sie unter „`Set vm.max_map_count to at least 262144 <https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html#_set_vm_max_map_count_to_at_least_262144>`_".
+OpenSearch benötigt für die Kernel-Einstellung ``vm.max_map_count`` mindestens den Wert 262144.
+Öffnen Sie beim WSL-2-Backend von Docker Desktop eine Eingabeaufforderung und setzen Sie den Wert in der Distribution ``docker-desktop``:
+
+.. code-block:: bat
+
+    wsl -d docker-desktop
+    sysctl -w vm.max_map_count=262144
+    exit
+
+Wenn OpenSearch nach einem Neustart von Windows oder Docker Desktop nicht mehr startet, prüfen Sie diesen Wert erneut.
+Informationen zu Linux und anderen Umgebungen finden Sie unter `Configure important host settings <https://docs.opensearch.org/latest/install-and-configure/install-opensearch/docker/#configure-important-host-settings>`__ in der OpenSearch-Dokumentation.
 
 Einrichten von Fess
 ===================
@@ -128,19 +131,19 @@ Funktionsüberprüfung
    Nach dem Start können Sie den Betrieb in Ihrem Browser unter folgenden URLs überprüfen:
 
    - **Suche:** http://localhost:8080/
-   - **Verwaltungs-UI:** http://localhost:8080/admin/
+   - **Administrationsoberfläche:** http://localhost:8080/admin/
 
 Der Standard-Benutzername/das Passwort für das Administratorkonto ist admin/admin.
 
 .. warning::
 
-   **Wichtiger Sicherheitshinweis**
+   Bei der ersten Anmeldung verlangt |Fess| ein neues Administratorpasswort (mindestens 8 Zeichen).
 
-   Ändern Sie unbedingt das Standardpasswort.
-   Besonders in Produktionsumgebungen wird dringend empfohlen, das Passwort sofort nach der ersten Anmeldung zu ändern.
+Benutzer, Rollen und Gruppen werden von |Fess| selbst verwaltet, unter **Benutzer** im linken Menü der Administrationsoberfläche.
+Standardmäßig sind Benutzer mit der Rolle ``admin`` Administratoren (Einstellung ``authentication.admin.roles``).
 
-Das Administratorkonto wird vom Anwendungsserver verwaltet.
-Die Verwaltungs-UI von Fess betrachtet Benutzer als Administratoren, die vom Anwendungsserver mit der fess-Rolle authentifiziert wurden.
+Die Suchseite findet nichts, solange Sie noch nichts gecrawlt haben.
+Um eine erste Website zu crawlen und zu durchsuchen, fahren Sie mit :doc:`Crawl-Konfiguration und Suche <quick-start>` in der Schnellstart-Anleitung fort.
 
 Sonstiges
 =========
@@ -172,17 +175,19 @@ Um Container zu stoppen und zu entfernen:
 Ändern des Administrator-Passworts
 -----------------------------------
 
-Sie können das Passwort im Benutzerbearbeitungsbildschirm der Verwaltungs-UI ändern.
+So ändern Sie das Passwort nach der ersten Anmeldung erneut:
 
 1. Rufen Sie http://localhost:8080/admin/ auf und melden Sie sich an.
-2. Wählen Sie „Benutzer" aus dem Menü oben rechts.
-3. Öffnen Sie die Bearbeitungsseite des Admin-Benutzers und ändern Sie das Passwort.
+2. Wählen Sie im linken Menü **Benutzer** → **Benutzer**.
+3. Klicken Sie auf den Benutzer ``admin`` und dann auf **Bearbeiten**.
+4. Geben Sie das neue Passwort in **Passwort** und **Passwort (bestätigen)** ein und klicken Sie auf **Aktualisieren**.
 
 Nächste Schritte
 ================
 
 Nach dem Einrichten von Fess können Sie mit folgender Dokumentation weiterarbeiten:
 
+- :doc:`quick-start` — Crawlen Sie Ihre erste Website und probieren Sie anschließend Ihre eigenen Daten aus
 - :doc:`15.10/install/run` — Detaillierte Anleitung zum Starten, Stoppen und Konfigurieren
 - :doc:`15.10/admin/index` — Administratorhandbuch (Crawl-Einstellungen, Benutzerverwaltung usw.)
 - :doc:`15.10/user/index` — Benutzerhandbuch (Suche verwenden)

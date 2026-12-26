@@ -334,7 +334,6 @@ Skript-Einstellungen
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 Verfügbare Felder
 ~~~~~~~~~~~~~~~~~
@@ -401,10 +400,6 @@ Verfügbare Felder
      - Abgeleitet von ``mimetype``
      - Abgeleitet von ``mimetype``
      - Abgeleitet von ``mimetype``
-   * - ``role``
-     - Berechtigungsliste, nur wenn nicht leer
-     - Berechtigungsliste, nur wenn nicht leer
-     - Berechtigungsliste, nur wenn nicht leer
    * - ``list_name``
      - Vorhanden
      - **Nicht vorhanden**
@@ -559,6 +554,10 @@ Verwenden Sie für SharePoint 2013 ``auth.ntlm.*``.
 Berechtigungen
 ==============
 
+Die abgerufenen Berechtigungen setzt das Plugin selbst an den Dokumenten. ``role`` kann in
+Skripten nicht referenziert werden; tragen Sie daher ``role=role`` nicht in das Skript ein (die
+Skriptauswertung schlägt fehl und das Dokument wird nicht indiziert).
+
 ``role.skip=true`` (Standard ``false``) überspringt das Abrufen der Berechtigungen pro Element
 vollständig: Es wird kein ``GetListItemRole``-Aufruf gemacht, es wird nie ein ``role``-Schlüssel
 für das Element gesetzt, und das Dokument trägt am Ende nur die statische Permission-Einstellung
@@ -589,6 +588,14 @@ den sowohl ``role.skip=true`` als auch "SharePoint hat nichts zurückgegeben" er
 endgültige Rollenliste ist die – dedupliziert – Vereinigung aus der statischen
 Permission-Einstellung der Datenspeicher-Konfiguration, den von SharePoint abgeleiteten Rollen
 (sofern nicht übersprungen) und ``default_permissions``.
+
+.. warning::
+
+   Entfernen Sie ``{role}guest`` aus dem Feld „Berechtigungen“ der Datenspeicher-Konfiguration. Die Administrationsoberfläche füllt
+   es vorab aus; es ist die Rolle, die anonyme (nicht angemeldete) Suchende erhalten. Bleibt es stehen, wird es zusätzlich
+   zu den Berechtigungen aus SharePoint den Rollen jedes Dokuments hinzugefügt, und SharePoint-Inhalte werden ohne
+   Anmeldung durchsuchbar. Benötigen Dokumente, für die SharePoint keine Berechtigung liefert, einen Leserkreis, setzen
+   Sie ``default_permissions``.
 
 Subsites und verwaltete Pfade
 =============================
@@ -815,7 +822,6 @@ Skript:
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 Einschränkungen
 ===============

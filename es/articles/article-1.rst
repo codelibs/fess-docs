@@ -1,6 +1,13 @@
-===============================================
+.. meta::
+   :robots: noindex, follow
+
+=================================================================================
 Creación de un Entorno de Búsqueda Empresarial con Fess ~ Edición de Introducción
-===============================================
+=================================================================================
+
+.. warning::
+
+   **Este artículo está desactualizado.** Se escribió para Fess 15.3. Para las instrucciones actuales, consulte :doc:`../quick-start` y :doc:`guide-02`.
 
 Introducción
 ========
@@ -10,9 +17,9 @@ Cuanto más aumentan los documentos a gestionar, más difícil se vuelve encontr
 Como solución a esto, se puede mencionar la introducción de un servidor de búsqueda de texto completo que pueda buscar en enormes cantidades de información.
 
 Fess es un servidor de búsqueda de texto completo de código abierto basado en Java que es fácil de introducir.
-Fess utiliza Elasticsearch en su parte de motor de búsqueda.
-Elasticsearch es un motor de búsqueda de alta funcionalidad con un diseño escalable y flexible basado en Lucene.
-Por otro lado, cuando se intenta construir un sistema de búsqueda de texto completo con Elasticsearch, es necesario implementar por uno mismo diversas funciones como la parte del rastreador.
+Fess utiliza OpenSearch en su parte de motor de búsqueda.
+OpenSearch es un motor de búsqueda de alta funcionalidad con un diseño escalable y flexible basado en Lucene.
+Por otro lado, cuando se intenta construir un sistema de búsqueda de texto completo con OpenSearch, es necesario implementar por uno mismo diversas funciones como la parte del rastreador.
 En Fess, se utiliza Fess Crawler en la parte del rastreador para recopilar varios tipos de documentos en la web y el sistema de archivos y hacerlos objeto de búsqueda.
 
 Por lo tanto, este artículo presenta la construcción de un servidor de búsqueda con Fess.
@@ -26,7 +33,7 @@ Lectores Objetivo
 
 - Personas que desean realizar búsqueda interna y crear un entorno donde se pueda utilizar el conocimiento
 
--  Personas interesadas en software de búsqueda como Lucene o Elasticsearch
+-  Personas interesadas en software de búsqueda como Lucene u OpenSearch
 
 Entorno Necesario
 ==========
@@ -41,7 +48,7 @@ El contenido de este artículo ha sido verificado en el siguiente entorno.
 =========
 
 Fess es un sistema de búsqueda de texto completo de código abierto orientado a la web y sistemas de archivos.
-Se proporciona bajo licencia Apache desde el `sitio de Fess <https://fess.codelibs.org/ja/>`__ en el proyecto CodeLibs de GitHub.
+Se proporciona bajo licencia Apache desde el `sitio de Fess <https://fess.codelibs.org/es/>`__ en el proyecto CodeLibs de GitHub.
 
 Características de Fess
 -----------
@@ -82,7 +89,7 @@ Además, los documentos que puede manejar incluyen no solo HTML, sino también a
 
 En Fess se utiliza Fess Crawler para navegar por documentos en la web y el sistema de archivos y recopilar información de texto.
 Los formatos de archivo compatibles también pueden ser objeto de búsqueda si Fess Crawler puede manejarlos.
-Los parámetros para ejecutar el rastreo con Fess Crawler se pueden configurar desde la interfaz de administración de Fess.
+Los parámetros para ejecutar el rastreo con Fess Crawler se pueden configurar desde la consola de administración de Fess.
 
 Instalación e Inicio
 ==================
@@ -188,7 +195,7 @@ Estructura de directorios de Fess
 
 Fess se basa en TomcatBoot proporcionado por LastaFlute.
 Los archivos del grupo de aplicaciones de Fess se colocan bajo el directorio app.
-Aunque también es posible editar desde la pantalla de administración, los JSP de la pantalla de búsqueda se guardan bajo app/WEB-INF/view.
+Aunque también es posible editar desde la consola de administración, los JSP de la pantalla de búsqueda se guardan bajo app/WEB-INF/view.
 Además, js, css e images directamente bajo el directorio app son los archivos utilizados en la pantalla de búsqueda.
 
 Estructura de directorios de OpenSearch
@@ -217,7 +224,7 @@ Desde la Creación del Índice hasta la Búsqueda
 ==============================
 
 En el estado inmediatamente después del inicio, no se ha creado un índice para buscar, por lo que no se devuelven resultados incluso si se busca.
-Por lo tanto, primero es necesario crear un índice. Aquí se explica como ejemplo desde la creación de un índice hasta realizar búsquedas tomando como objetivo https://fess.codelibs.org/ja/ y siguientes.
+Por lo tanto, primero es necesario crear un índice. Aquí se explica como ejemplo desde la creación de un índice hasta realizar búsquedas tomando como objetivo https://fess.codelibs.org/es/ y siguientes.
 
 Inicio de Sesión en la Página de Administración
 ----------------------
@@ -237,8 +244,8 @@ En el estado inicial no hay nada registrado, así que seleccione [Crear nuevo].
 Seleccionar [Crear nuevo]
 |image4|
 
-Como configuración de rastreo web, esta vez rastrearemos el grupo de páginas bajo https://fess.codelibs.org/ja/ con 2 hilos a intervalos de 10 segundos (aproximadamente 2 páginas cada 10 segundos), y haremos que aproximadamente 100 páginas sean objeto de búsqueda.
-Los elementos de configuración son URL: \https://fess.codelibs.org/ja/, URL a rastrear: \https://fess.codelibs.org/ja/.\*, Número máximo de accesos: 100, Número de hilos: 2, Intervalo: 10000 milisegundos, y los demás valores predeterminados.
+Como configuración de rastreo web, esta vez rastrearemos el grupo de páginas bajo https://fess.codelibs.org/es/ con 2 hilos a intervalos de 10 segundos (aproximadamente 2 páginas cada 10 segundos), y haremos que aproximadamente 100 páginas sean objeto de búsqueda.
+Los elementos de configuración son URL: \https://fess.codelibs.org/es/, URL a rastrear: \https://fess.codelibs.org/es/.\*, Número máximo de accesos: 100, Número de hilos: 2, Intervalo: 10000 milisegundos, y los demás valores predeterminados.
 
 Configuración de rastreo web
 |image5|
@@ -344,11 +351,12 @@ También se puede introducir en casos donde se desea agregar funcionalidad de b�
 Material de Referencia
 ========
 
--  `Fess <https://fess.codelibs.org/ja/>`__
+-  `Fess <https://fess.codelibs.org/es/>`__
 
 -  `OpenSearch <https://opensearch.org/>`__
 
 -  `LastaFlute <https://lastaflute.dbflute.org/>`__
+
 .. |image1| image:: ../../resources/images/en/article/1/fess-download.png
 .. |image2| image:: ../../resources/images/en/article/1/top.png
 .. |image3| image:: ../../resources/images/en/article/1/login.png

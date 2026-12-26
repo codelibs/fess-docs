@@ -1,6 +1,13 @@
+.. meta::
+   :robots: noindex, follow
+
 ===============================================
 使用Fess创建企业搜索环境 ～ 导入篇
 ===============================================
+
+.. warning::
+
+   **本文内容已过时。** 本文针对 Fess 15.3 编写。最新的操作步骤请参阅 :doc:`../quick-start` 和 :doc:`guide-02`\ 。
 
 前言
 ========
@@ -10,9 +17,9 @@
 解决方案之一是引入能够从海量信息中进行搜索的全文搜索服务器。
 
 Fess 是一款易于部署的基于 Java 的开源全文搜索服务器。
-Fess 的搜索引擎部分使用 Elasticsearch。
-Elasticsearch 是基于 Lucene 的可扩展且设计灵活的高性能搜索引擎。
-另一方面,如果要使用 Elasticsearch 构建全文搜索系统,需要自行实现爬虫等各种功能。
+Fess 的搜索引擎部分使用 OpenSearch。
+OpenSearch 是基于 Lucene 的可扩展且设计灵活的高性能搜索引擎。
+另一方面,如果要使用 OpenSearch 构建全文搜索系统,需要自行实现爬虫等各种功能。
 Fess 在爬虫部分使用 Fess Crawler,可以收集网络和文件系统上的各种类型的文档作为搜索对象。
 
 因此,本文将介绍如何使用 Fess 构建搜索服务器。
@@ -26,7 +33,7 @@ Fess 在爬虫部分使用 Fess Crawler,可以收集网络和文件系统上的�
 
 - 希望实现内部搜索以创建可充分利用知识的环境的人员
 
--  对 Lucene 或 Elasticsearch 等搜索软件感兴趣的人员
+-  对 Lucene 或 OpenSearch 等搜索软件感兴趣的人员
 
 必要环境
 ==========
@@ -41,7 +48,7 @@ Fess 简介
 =========
 
 Fess 是面向网络和文件系统的开源全文搜索系统。
-它由 GitHub 的 CodeLibs 项目通过 `Fess 网站 <https://fess.codelibs.org/ja/>`__\ 以 Apache 许可证提供。
+它由 GitHub 的 CodeLibs 项目通过 `Fess 网站 <https://fess.codelibs.org/zh-cn/>`__\ 以 Apache 许可证提供。
 
 Fess 的特点
 -----------
@@ -82,7 +89,7 @@ Fess Crawler 可以巡回收集网络上的文档和文件系统上的文档。
 
 Fess 使用 Fess Crawler 巡回网络和文件系统上的文档,收集文本信息。
 支持的文件格式也包括 Fess Crawler 可处理的所有格式。
-可以从 Fess 的管理 UI 设置执行 Fess Crawler 爬取的参数等。
+可以从 Fess 的管理控制台设置执行 Fess Crawler 爬取的参数等。
 
 安装和启动
 ==================
@@ -188,7 +195,7 @@ Fess 的目录结构
 
 Fess 基于 LastaFlute 提供的 TomcatBoot 构建。
 Fess 应用程序组文件位于 app 目录下。
-虽然也可以从管理界面编辑,但搜索界面的 JSP 保存在 app/WEB-INF/view 下。
+虽然也可以从管理控制台编辑,但搜索界面的 JSP 保存在 app/WEB-INF/view 下。
 此外,app 目录正下方的 js、css、images 是搜索界面使用的文件。
 
 OpenSearch 的目录结构
@@ -217,7 +224,7 @@ OpenSearch 的目录结构
 ==============================
 
 刚启动后的状态下,由于尚未创建用于搜索的索引,即使搜索也不会返回任何结果。
-因此,首先需要创建索引。这里将以 https://fess.codelibs.org/ja/ 以下为对象创建索引并执行搜索的步骤为例进行说明。
+因此,首先需要创建索引。这里将以 https://fess.codelibs.org/zh-cn/ 以下为对象创建索引并执行搜索的步骤为例进行说明。
 
 登录管理页面
 ----------------------
@@ -237,8 +244,8 @@ OpenSearch 的目录结构
 选择【新建】
 |image4|
 
-作为网络爬取的设置,本次将以 10 秒间隔用 2 个线程爬取 https://fess.codelibs.org/ja/ 以下的页面组(每 10 秒爬取约 2 个页面),并将约 100 个页面作为搜索对象。
-设置项目为 URL: \https://fess.codelibs.org/ja/、作为爬取对象的 URL: \https://fess.codelibs.org/ja/.\*、最大访问数: 100、线程数: 2、间隔: 10000 毫秒,其他保持默认值。
+作为网络爬取的设置,本次将以 10 秒间隔用 2 个线程爬取 https://fess.codelibs.org/zh-cn/ 以下的页面组(每 10 秒爬取约 2 个页面),并将约 100 个页面作为搜索对象。
+设置项目为 URL: \https://fess.codelibs.org/zh-cn/、作为爬取对象的 URL: \https://fess.codelibs.org/zh-cn/.\*、最大访问数: 100、线程数: 2、间隔: 10000 毫秒,其他保持默认值。
 
 网络爬取的设置
 |image5|
@@ -267,7 +274,7 @@ OpenSearch 的目录结构
 |image9|
 
 搜索执行示例
-----------
+------------
 
 爬取完成后,搜索将返回如下图所示的结果。
 
@@ -344,11 +351,12 @@ OpenSearch 的目录结构
 参考资料
 ========
 
--  `Fess <https://fess.codelibs.org/ja/>`__
+-  `Fess <https://fess.codelibs.org/zh-cn/>`__
 
 -  `OpenSearch <https://opensearch.org/>`__
 
 -  `LastaFlute <https://lastaflute.dbflute.org/>`__
+
 .. |image1| image:: ../../resources/images/en/article/1/fess-download.png
 .. |image2| image:: ../../resources/images/en/article/1/top.png
 .. |image3| image:: ../../resources/images/en/article/1/login.png

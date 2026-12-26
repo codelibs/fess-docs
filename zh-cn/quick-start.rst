@@ -117,7 +117,7 @@ Fess 不内置搜索引擎，ZIP 包中附带的 ``fess-setup`` 命令会下载 
 .. note::
 
    OpenSearch 仅为 Linux 和 Windows 提供官方构建。在 macOS 上，
-   ``fess-setup install opensearch`` 会以错误退出；请使用 Docker（方法 1），或参阅
+   ``fess-setup install opensearch`` 会以错误退出；请使用 Docker，或参阅
    :doc:`15.10/install/install-linux` 了解使用 Homebrew 安装 OpenSearch 的方法。
 
 步骤 1：下载并解压

@@ -1,6 +1,13 @@
+.. meta::
+   :robots: noindex, follow
+
 ===============================================
 Fess で作るエンタープライズサーチ環境 〜 導入編
 ===============================================
+
+.. warning::
+
+   **この記事は古くなっています。**\ Fess 15.3 向けに書かれたものです。最新の手順は :doc:`../quick-start` と :doc:`guide-02` を参照してください。
 
 はじめに
 ========
@@ -10,9 +17,9 @@ Fess で作るエンタープライズサーチ環境 〜 導入編
 その解決策として、膨大な情報から検索することができる全文検索サーバーを導入することなどがあげられます。
 
 Fess は簡単に導入できる、Java ベースのオープンソース全文検索サーバーです。
-Fess の検索エンジン部分には Elasticsearch を利用しています。
-Elasticsearch は、Lucene ベースのスケーラブルで柔軟な設計の高機能な検索エンジンです。
-一方で、 Elasticsearch で全文検索システムを構築しようとする場合、クローラ部分などの様々な機能を自分で実装する必要性があります。
+Fess の検索エンジン部分には OpenSearch を利用しています。
+OpenSearch は、Lucene ベースのスケーラブルで柔軟な設計の高機能な検索エンジンです。
+一方で、 OpenSearch で全文検索システムを構築しようとする場合、クローラ部分などの様々な機能を自分で実装する必要性があります。
 Fess ではクローラ部分に Fess Crawler を利用して、ウェブやファイルシステム上の様々な種類のドキュメントを収集して検索対象とすることができます。
 
 そこで、本記事では Fess による検索サーバーの構築について紹介します。
@@ -26,7 +33,7 @@ Fess ではクローラ部分に Fess Crawler を利用して、ウェブやフ�
 
 - 社内検索を実現して、ナレッジを活用できる環境を作りたい方
 
--  Lucene や Elasticsearch などの検索ソフトウェアに興味がある方
+-  Lucene や OpenSearch などの検索ソフトウェアに興味がある方
 
 必要な環境
 ==========
@@ -82,7 +89,7 @@ Fess Crawler はウェブ上にあるドキュメントやファイルシステ�
 
 Fess では Fess Crawler を利用して、ウェブ上およびファイルシステム上のドキュメントを巡回して、テキスト情報を収集します。
 対応するファイルフォーマットも Fess Crawler が扱うことができるものを検索対象とすることができます。
-Fess Crawler でクロール実行するためのパラメーター等は Fess の管理 UIから設定することが可能です。
+Fess Crawler でクロール実行するためのパラメーター等は Fess の管理画面から設定することが可能です。
 
 インストールと起動
 ==================
@@ -349,6 +356,7 @@ JSP ファイルで利用している CSS ファイルを変更したい場合�
 -  `OpenSearch <https://opensearch.org/>`__
 
 -  `LastaFlute <https://lastaflute.dbflute.org/>`__
+
 .. |image1| image:: ../../resources/images/ja/article/1/fess-download.png
 .. |image2| image:: ../../resources/images/ja/article/1/top.png
 .. |image3| image:: ../../resources/images/ja/article/1/login.png

@@ -1,6 +1,13 @@
-===========================================================================
-Aufbau eines Elasticsearch-basierten Suchservers mit Fess — FSS-Ausgabe
-===========================================================================
+.. meta::
+   :robots: noindex, follow
+
+====================================================================
+Aufbau eines OpenSearch-basierten Suchservers mit Fess — FSS-Ausgabe
+====================================================================
+
+.. warning::
+
+   **Dieser Artikel ist veraltet.** Er wurde für eine frühere Version von Fess geschrieben. FSS ruft ``/api/v1`` auf, das seit Fess 15.7 nur durch das Plugin ``fess-webapp-v1-api`` bereitgestellt wird. Aktuelle Anleitungen finden Sie unter :doc:`guide-03`.
 
 Einleitung
 ==========
@@ -27,7 +34,7 @@ Was ist FSS JS?
 
 FSS JS ist eine JavaScript-Datei, die die Suchergebnisse von Fess anzeigt. Durch die Bereitstellung dieser JavaScript-Datei auf Ihrer Website können Suchergebnisse dargestellt werden.
 FSS JS kann mit dem FSS JS Generator unter „https://fss-generator.codelibs.org/" generiert und heruntergeladen werden.
-FSS JS ist mit Fess ab Version 11.3 kompatibel. Bitte installieren Sie daher bei der Einrichtung von Fess eine Version ab 11.3. Informationen zur Einrichtung von Fess finden Sie im\ `Einführungsartikel <https://fess.codelibs.org/ja/articles/article-1.html>`__\ .
+FSS JS ist mit Fess ab Version 11.3 kompatibel. Bitte installieren Sie daher bei der Einrichtung von Fess eine Version ab 11.3. Informationen zur Einrichtung von Fess finden Sie im\ :doc:`Einführungsartikel <article-1>`\ .
 
 
 Mit dem FSS JS Generator können Sie die Farbgebung des Suchformulars und die Schriftart festlegen.
@@ -104,11 +111,11 @@ Zusammenfassung
 
 In diesem Artikel wurde gezeigt, wie Sie die Suchergebnisse von Fess durch einfaches Platzieren eines JavaScript-Tags in Ihre Website einbetten können.
 Mit FSS lässt sich auch eine Migration von GSS realisieren, indem Sie lediglich die vorhandenen JavaScript-Tags ersetzen.
-FSS JS bietet darüber hinaus weitere Anzeigeoptionen sowie die Möglichkeit, Suchprotokolle mit Google Analytics zu verknüpfen. Informationen zu weiteren Einstellungsmöglichkeiten finden Sie im `FSS-[Handbuch] <https://fss-generator.codelibs.org/ja/docs/manual>`__.
+FSS JS bietet darüber hinaus weitere Anzeigeoptionen sowie die Möglichkeit, Suchprotokolle mit Google Analytics zu verknüpfen. Informationen zu weiteren Einstellungsmöglichkeiten finden Sie im `FSS-[Handbuch] <https://fss-generator.codelibs.org/docs/manual>`__.
 
 Referenzmaterial
 ==================
-- `Fess Site Search <https://fss-generator.codelibs.org/ja/>`__
+- `Fess Site Search <https://fss-generator.codelibs.org/>`__
 
 .. |image0| image:: ../../resources/images/ja/article/5/FSS-JS-Generator1.png
 .. |image1| image:: ../../resources/images/ja/article/5/FSS-JS-Generator2.png

@@ -256,8 +256,8 @@ read and registered.
 ::
 
     urls=https://api.example.com/v1/articles
-    auth.type=bearer
-    auth.token=xxxxxxxx
+    auth_type=bearer
+    bearer.token=xxxxxxxx
     paging.type=cursor
     paging.next_pointer=/meta/next_cursor
     root_path=/data
@@ -277,11 +277,19 @@ and ``file_encoding`` also apply to the response.
      -
      - ``http`` / ``https`` URL(s) (multiple URLs can be specified, separated
        by commas). A user name cannot be specified in the URL.
-   * - ``auth.type``
+   * - ``auth_type``
      - ``none``
-     - One of ``none``, ``bearer`` (``auth.token``), ``basic``
-       (``auth.username``, ``auth.password``), or ``header`` (``auth.header``
-       is the header name and ``auth.token`` is its value).
+     - One of ``none``, ``bearer``, ``basic``, or ``api_key``.
+   * - ``bearer.token``
+     -
+     - The token for ``bearer``.
+   * - ``basic.username``, ``basic.password``
+     -
+     - The user name and password for ``basic``.
+   * - ``api_key.header``, ``api_key.token``
+     -
+     - The request header name and the key sent in that header for
+       ``api_key``.
    * - ``header.<name>``
      -
      - A request header to add.
@@ -320,11 +328,12 @@ and ``file_encoding`` also apply to the response.
 - ``cursor`` and ``link`` end when there is no next value.
 - A next-page URL with a different scheme, host, or port is not requested.
   Redirects are not followed either.
-- The same ``auth.*`` and ``header.*`` are sent to every URL in ``urls``.
-  Specify only servers that you may send them to.
-- Specify credentials in ``auth.token`` or ``auth.password``. |Fess| encrypts
-  parameters with these names. ``urls``, ``auth.*``, and ``header.*`` cannot
-  be referenced from scripts.
+- The same authentication information and ``header.*`` are sent to every URL
+  in ``urls``. Specify only servers that you may send them to.
+- Specify credentials in ``bearer.token``, ``basic.password``, or
+  ``api_key.token``. |Fess| encrypts parameters with these names. ``urls``,
+  ``header.*``, ``auth_type``, ``basic.*``, ``bearer.*``, and ``api_key.*``
+  cannot be referenced from scripts.
 - Incremental retrieval, OAuth, and ``POST`` are not supported. There are no
   proxy settings either.
 
@@ -500,10 +509,10 @@ Incorrect Parameters and Errors
 ================================
 
 If an unusable value is specified for ``format``, ``include_pattern``, or
-``exclude_pattern``, or if the settings of ``urls``, ``auth.*``,
+``exclude_pattern``, or if the settings of ``urls``, authentication,
 ``paging.*``, ``role.*``, or ``default_permissions`` are incorrect, the
 crawl ends before any data is read, and a failure URL (e.g.,
-``JsonDataStore:format``) is recorded. Errors in ``urls``, ``auth.*``, and
+``JsonDataStore:format``) is recorded. Errors in ``urls``, authentication, and
 ``paging.*`` are recorded as ``JsonDataStore:urls``, and errors in
 ``role.*`` and ``default_permissions`` as ``JsonDataStore:role``.
 

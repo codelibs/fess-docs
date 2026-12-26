@@ -233,8 +233,8 @@ REST APIのようにJSONを返すURLを指定すると、応答を読み込ん�
 ::
 
     urls=https://api.example.com/v1/articles
-    auth.type=bearer
-    auth.token=xxxxxxxx
+    auth_type=bearer
+    bearer.token=xxxxxxxx
     paging.type=cursor
     paging.next_pointer=/meta/next_cursor
     root_path=/data
@@ -252,9 +252,18 @@ REST APIのようにJSONを返すURLを指定すると、応答を読み込ん�
    * - ``urls``
      -
      - ``http`` / ``https`` のURL（複数指定可：カンマ区切り）。URLにユーザー名は指定できません。
-   * - ``auth.type``
+   * - ``auth_type``
      - ``none``
-     - ``none`` 、 ``bearer`` （ ``auth.token`` ）、 ``basic`` （ ``auth.username`` 、 ``auth.password`` ）、 ``header`` （ ``auth.header`` がヘッダー名、 ``auth.token`` がその値）のいずれか。
+     - ``none`` 、 ``bearer`` 、 ``basic`` 、 ``api_key`` のいずれか。
+   * - ``bearer.token``
+     -
+     - ``bearer`` で使うトークン。
+   * - ``basic.username`` 、 ``basic.password``
+     -
+     - ``basic`` で使うユーザー名とパスワード。
+   * - ``api_key.header`` 、 ``api_key.token``
+     -
+     - ``api_key`` で使うリクエストヘッダー名と、そのヘッダーで送るキー。
    * - ``header.<名前>``
      -
      - 追加するリクエストヘッダー。
@@ -286,10 +295,11 @@ REST APIのようにJSONを返すURLを指定すると、応答を読み込ん�
 - ``page`` と ``offset`` は、レコードのない応答で終了します。
 - ``cursor`` と ``link`` は、次の値がなくなると終了します。
 - スキーム、ホスト、ポートが異なる次ページのURLは要求しません。リダイレクトも追跡しません。
-- ``urls`` のすべてのURLに同じ ``auth.*`` と ``header.*`` が送られます。
+- ``urls`` のすべてのURLに同じ認証情報と ``header.*`` が送られます。
   送ってもよいサーバーだけを指定してください。
-- 資格情報は ``auth.token`` か ``auth.password`` に指定してください。これらの名前のパラメーターは
-  |Fess| が暗号化します。 ``urls`` 、 ``auth.*`` 、 ``header.*`` はスクリプトから参照できません。
+- 資格情報は ``bearer.token`` 、 ``basic.password`` 、 ``api_key.token`` に指定してください。これらの名前のパラメーターは
+  |Fess| が暗号化します。 ``urls`` 、 ``header.*`` 、 ``auth_type`` 、 ``basic.*`` 、 ``bearer.*`` 、 ``api_key.*`` は
+  スクリプトから参照できません。
 - 差分取得、OAuth、 ``POST`` には対応していません。プロキシの設定もありません。
 
 取得に失敗した場合
@@ -449,9 +459,9 @@ JSONオブジェクトのトップレベルのフィールドは、スクリプ�
 ==========================
 
 ``format`` 、 ``include_pattern`` 、 ``exclude_pattern`` に使用できない値を指定した場合や、
-``urls`` 、 ``auth.*`` 、 ``paging.*`` 、 ``role.*`` 、 ``default_permissions`` の設定に誤りがある場合は、
+``urls`` 、認証、 ``paging.*`` 、 ``role.*`` 、 ``default_permissions`` の設定に誤りがある場合は、
 データを読み込む前にクロールが終了し、失敗URL（例: ``JsonDataStore:format`` ）が記録されます。
-``urls`` 、 ``auth.*`` 、 ``paging.*`` の誤りは ``JsonDataStore:urls`` 、
+``urls`` 、認証、 ``paging.*`` の誤りは ``JsonDataStore:urls`` 、
 ``role.*`` と ``default_permissions`` の誤りは ``JsonDataStore:role`` として記録されます。
 
 ``max_depth`` に数値以外を指定した場合は、ログに記録されたうえで既定値が使用されます。

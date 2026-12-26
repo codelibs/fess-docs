@@ -313,7 +313,6 @@ Script Configuration
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 Available Fields
 ~~~~~~~~~~~~~~~~
@@ -379,10 +378,6 @@ Available Fields
      - Derived from ``mimetype``
      - Derived from ``mimetype``
      - Derived from ``mimetype``
-   * - ``role``
-     - Permission list, only if non-empty
-     - Permission list, only if non-empty
-     - Permission list, only if non-empty
    * - ``list_name``
      - Present
      - **Absent**
@@ -520,6 +515,10 @@ job. Use ``auth.ntlm.*`` for SharePoint 2013.
 Permissions
 ===========
 
+The plugin sets the retrieved permissions on the documents itself. ``role`` cannot be referenced
+from scripts, so do not add ``role=role`` to the script (the script evaluation fails and the
+document is not indexed).
+
 ``role.skip=true`` (default ``false``) skips fetching per-item permissions entirely: no
 ``GetListItemRole`` call is made, no ``role`` key is ever set for the item, and the document ends
 up carrying only the data config's static Permission setting and, if configured,
@@ -544,6 +543,13 @@ even when SharePoint returned no role for the item at all - the case both ``role
 "SharePoint returned nothing" produce. The final role list is the union of the data config's
 static Permission setting, the SharePoint-derived roles (unless skipped), and
 ``default_permissions``, de-duplicated.
+
+.. warning::
+
+   Remove ``{role}guest`` from the "Permissions" field of the data store configuration. The admin console pre-fills it,
+   and it is the role given to anonymous (not logged in) searchers. If it is left in place, it is added to the roles of
+   every document along with the permissions from SharePoint, and SharePoint content becomes searchable without logging in.
+   If documents that get no permission from SharePoint need an audience, set ``default_permissions``.
 
 Subsites and Managed Paths
 ==========================
@@ -753,7 +759,6 @@ Script:
     digest=digest
     content_length=content.length()
     last_modified=last_modified
-    role=role
 
 Limitations
 ===========

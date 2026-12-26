@@ -83,6 +83,7 @@ Conectores de almacén de datos
 
 Para 15.10 están publicados los siguientes plugins de almacén de datos.
 La configuración se describe en la referencia de cada conector.
+Para saber qué importa cada plugin y si conserva los permisos del origen, consulte :doc:`connectors`.
 
 .. list-table::
    :header-rows: 1
@@ -240,7 +241,9 @@ Artículos recomendados a continuación
 - Conocer la arquitectura de Fess y cómo recorrer los artículos: :doc:`guide-01`
 - Ponerlo en marcha primero en local: :doc:`guide-02`
 - Integrar la búsqueda en un sitio existente: :doc:`guide-03`
+- Ver todas las fuentes que Fess puede rastrear: :doc:`connectors`
 - Buscar datos de bases de datos o de SaaS: :doc:`datastore-basics`
+- Ejecutarlo en una red sin acceso a Internet: :doc:`self-hosted-offline-search`
 - Reflejar los permisos del servidor de archivos en los resultados de búsqueda: :doc:`file-server-search`
 - Hacer que una IA generativa responda a partir de documentos internos: :doc:`guide-19`
 - Prepararse para el crecimiento: :doc:`guide-14`

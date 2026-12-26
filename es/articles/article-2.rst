@@ -1,6 +1,13 @@
-====================================================================
-Servidor de Búsqueda Basado en Elasticsearch con Fess ~ Edición de Búsqueda Basada en Roles
-====================================================================
+.. meta::
+   :robots: noindex, follow
+
+========================================================================================
+Servidor de Búsqueda Basado en OpenSearch con Fess ~ Edición de Búsqueda Basada en Roles
+========================================================================================
+
+.. warning::
+
+   **Este artículo está desactualizado.** Se escribió para Fess 15.3. Para las instrucciones actuales, consulte :doc:`guide-05`.
 
 Introducción
 ========
@@ -8,7 +15,7 @@ Introducción
 Este artículo presenta la función de búsqueda basada en roles, que es una de las características distintivas de Fess.
 
 Este artículo utiliza Fess 15.3.0 para la explicación.
-Para el método de construcción de Fess, consulte la `edición de introducción <https://fess.codelibs.org/ja/articles/article-1.html>`__.
+Para el método de construcción de Fess, consulte la :doc:`edición de introducción <article-1>`.
 
 Lectores Objetivo
 ========
@@ -53,7 +60,7 @@ Configuración para Usar la Búsqueda Basada en Roles
 ====================================
 
 Se asume que Fess 15.3.0 está instalado.
-Si aún no lo ha instalado, instálelo consultando la `edición de introducción <https://fess.codelibs.org/ja/articles/article-1.html>`__.
+Si aún no lo ha instalado, instálelo consultando la :doc:`edición de introducción <article-1>`.
 
 Esta vez se explicará la búsqueda por roles utilizando la función de gestión de usuarios de Fess.
 
@@ -65,7 +72,7 @@ Esta vez se crearán dos roles: departamento de ventas (sales) y departamento t�
 Creación de Roles
 ------------
 
-Primero acceda a la pantalla de administración.
+Primero acceda a la consola de administración.
 \http://localhost:8080/admin/
 
 Desde Usuario > Rol > Crear nuevo, ingrese "sales" en el nombre y cree el rol sales.
@@ -111,8 +118,8 @@ Verificación de Usuarios Registrados
 
 Con la configuración actual, hay tres usuarios que pueden iniciar sesión en Fess: admin, taro y hanako.
 Verifique que pueda iniciar sesión con cada uno.
-Acceda a \http://localhost:8080/admin/ e inicie sesión con el usuario admin para mostrar la pantalla de administración normalmente.
-A continuación, cierre sesión del usuario admin. Haga clic en el botón en la parte superior derecha de la pantalla de administración.
+Acceda a \http://localhost:8080/admin/ e inicie sesión con el usuario admin para mostrar la consola de administración normalmente.
+A continuación, cierre sesión del usuario admin. Haga clic en el botón en la parte superior derecha de la consola de administración.
 
 Botón de cierre de sesión
 |image2|
@@ -184,7 +191,7 @@ Dado que es posible diferenciar los resultados de búsqueda según los atributos
 Material de Referencia
 ========
 
--  `Fess <https://fess.codelibs.org/ja/>`__
+-  `Fess <https://fess.codelibs.org/es/>`__
 
 .. |image0| image:: ../../resources/images/es/article/3/role-1.png
 .. |image2| image:: ../../resources/images/en/article/3/logout.png

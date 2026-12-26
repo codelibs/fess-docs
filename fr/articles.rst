@@ -2,8 +2,87 @@
 Articles
 ========
 
-Liste des articles
-============
+Commencez par les pages des deux premières sections, qui sont en français.
+Les articles de la dernière section sont rédigés en **japonais**.
+
+Choisir et planifier
+====================
+
+- :doc:`articles/use-cases`
+
+- :doc:`articles/file-server-search`
+
+- :doc:`articles/connectors`
+
+- :doc:`articles/self-hosted-offline-search`
+
+- :doc:`articles/datastore-basics`
+
+- :doc:`articles/comparison`
+
+- :doc:`articles/self-hosted-glean-alternative`
+
+- :doc:`articles/migration-from-elastic-and-kendra`
+
+Série du guide pratique
+=======================
+
+#. :doc:`articles/guide-01`
+
+#. :doc:`articles/guide-02`
+
+#. :doc:`articles/guide-03`
+
+#. :doc:`articles/guide-04`
+
+#. :doc:`articles/guide-05`
+
+#. :doc:`articles/guide-06`
+
+#. :doc:`articles/guide-07`
+
+#. :doc:`articles/guide-08`
+
+#. :doc:`articles/guide-09`
+
+#. :doc:`articles/guide-10`
+
+#. :doc:`articles/guide-11`
+
+#. :doc:`articles/guide-12`
+
+#. :doc:`articles/guide-13`
+
+#. :doc:`articles/guide-14`
+
+#. :doc:`articles/guide-15`
+
+#. :doc:`articles/guide-16`
+
+#. :doc:`articles/guide-17`
+
+#. :doc:`articles/guide-18`
+
+#. :doc:`articles/guide-19`
+
+#. :doc:`articles/guide-20`
+
+#. :doc:`articles/guide-21`
+
+#. :doc:`articles/guide-22`
+
+#. :doc:`articles/guide-23`
+
+Articles en japonais
+====================
+
+.. note::
+
+   Tous les articles de cette section sont rédigés en japonais ; seuls leurs titres sont traduits ici.
+   Beaucoup d'entre eux ont été écrits pour des versions antérieures de Fess.
+
+Série MyNavi (en japonais)
+--------------------------
 
 - `【第58回】API de recherche compatible OpenAPI <https://news.mynavi.jp/techplus/article/_ossfess-58/>`__
 
@@ -121,11 +200,14 @@ Liste des articles
 
 - `【第1回】Installer le serveur de recherche en texte intégral Fess <https://news.mynavi.jp/itsearch/article/bizapp/3154>`__
 
+Autres articles (en japonais)
+-----------------------------
+
 - `「Fess : Serveur de recherche en texte intégral basé sur Apache Solr ～ Édition recherche basée sur les rôles」 (CodeZine) <http://codezine.jp/article/detail/5605>`__
 
 - `「Fess : Serveur de recherche en texte intégral basé sur Apache Solr ～ Édition mobile」 (CodeZine) <http://codezine.jp/article/detail/4527>`__
 
-- `「Construction facile en 5 minutes ! Essayons le serveur de recherche en texte intégral Fess」 (Mycom Journal) <http://journal.mycom.co.jp/articles/2009/11/20/fess/index.html>`__
+- `「Construction facile en 5 minutes ! Essayons le serveur de recherche en texte intégral Fess」 (MyNavi Journal) <https://news.mynavi.jp/techplus/article/20091120-fess/>`__
 
 - `「Fess : Serveur de recherche en texte intégral basé sur Apache Solr ～ Édition introduction」 (CodeZine) <http://codezine.jp/article/detail/4526>`__
 
