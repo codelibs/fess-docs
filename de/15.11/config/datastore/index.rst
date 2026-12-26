@@ -9,6 +9,7 @@ Die Datenspeicher-Konnektoren von |Fess| ermöglichen es, Inhalte aus verschiede
    :caption: Übersicht
 
    ds-overview
+   ds-support-matrix
 
 .. toctree::
    :maxdepth: 2

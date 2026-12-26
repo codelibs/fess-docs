@@ -9,6 +9,7 @@ Data Store Connector Guide
    :caption: Overview
 
    ds-overview
+   ds-support-matrix
 
 .. toctree::
    :maxdepth: 2
