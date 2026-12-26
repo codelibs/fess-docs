@@ -705,6 +705,23 @@ Additional Parameters
 
    ``CsvListDataStore`` automatically **deletes** CSV files after processing completes (``delete_processed_file`` defaults to ``true``). If an error occurs during processing, the file is renamed to ``.txt`` instead (if renaming fails, the file is deleted). If you do not want files to be deleted, specify ``delete_processed_file=false``.
 
+Document Expiration and Deletion
+--------------------------------
+
+``delete_processed_file`` also decides how long the documents are kept.
+
+``delete_processed_file=true`` (default): the CSV files are event files, and each event is read only once.
+
+- The documents have no expiration date, so "Delete old documents" does not remove them. A ``delete`` row removes a document. To remove all documents of a data store config, delete them in the admin console.
+- ``delete_old_docs`` is always ``false``, so |Fess| does not remove the documents of earlier crawls. ``delete_old_docs=true`` is ignored with a warning.
+- If the data store config sets ``time_to_live``, its documents expire as configured. An ``expires`` value set by the script is kept too.
+
+``delete_processed_file=false``: the CSV files list all the files, and every crawl reads them again. Expiration dates and ``delete_old_docs`` work as with ``CsvDataStore``, so a row has to stay in the files for its document to stay.
+
+.. note::
+
+   Documents indexed with ``delete_processed_file=true`` by the 15.10 plugin or earlier still have an expiration date. They are removed when it passes unless their rows are sent again before that.
+
 CSV Row Format (Event Type)
 -------------------------------------
 

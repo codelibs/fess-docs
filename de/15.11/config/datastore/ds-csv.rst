@@ -703,6 +703,23 @@ Zusätzliche Parameter
 
    ``CsvListDataStore`` **löscht** CSV-Dateien nach Abschluss der Verarbeitung automatisch (``delete_processed_file`` ist standardmäßig ``true``). Tritt während der Verarbeitung ein Fehler auf, wird die Datei stattdessen in ``.txt`` umbenannt (schlägt die Umbenennung fehl, wird die Datei gelöscht). Wenn Dateien nicht gelöscht werden sollen, geben Sie ``delete_processed_file=false`` an.
 
+Ablaufdatum und Löschen von Dokumenten
+--------------------------------------
+
+``delete_processed_file`` bestimmt auch, wie lange die Dokumente erhalten bleiben.
+
+``delete_processed_file=true`` (Standard): Die CSV-Dateien sind Ereignisdateien, und jedes Ereignis wird nur einmal gelesen.
+
+- Die Dokumente haben kein Ablaufdatum, daher entfernt „Alte Dokumente löschen“ sie nicht. Eine ``delete``-Zeile entfernt ein Dokument. Um alle Dokumente einer Datenspeicher-Konfiguration zu entfernen, löschen Sie sie in der Administrationsoberfläche.
+- ``delete_old_docs`` ist immer ``false``, sodass |Fess| die Dokumente früherer Crawls nicht entfernt. ``delete_old_docs=true`` wird mit einer Warnung ignoriert.
+- Ist in der Datenspeicher-Konfiguration ``time_to_live`` gesetzt, laufen die Dokumente wie konfiguriert ab. Auch ein vom Skript gesetzter Wert für ``expires`` bleibt erhalten.
+
+``delete_processed_file=false``: Die CSV-Dateien listen alle Dateien auf, und jedes Crawling liest sie erneut. Ablaufdaten und ``delete_old_docs`` wirken wie bei ``CsvDataStore``; eine Zeile muss also in den Dateien bleiben, damit ihr Dokument erhalten bleibt.
+
+.. note::
+
+   Dokumente, die das Plugin bis Version 15.10 mit ``delete_processed_file=true`` indexiert hat, haben weiterhin ein Ablaufdatum. Sie werden entfernt, sobald es verstrichen ist, sofern ihre Zeilen nicht vorher erneut gesendet werden.
+
 CSV-Zeilenformat (Ereignistyp)
 -----------------------------------
 

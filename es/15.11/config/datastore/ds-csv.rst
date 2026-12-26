@@ -705,6 +705,23 @@ Parámetros adicionales
 
    ``CsvListDataStore`` **elimina** automáticamente los archivos CSV tras finalizar el procesamiento (``delete_processed_file`` está en ``true`` por defecto). Si se produce un error durante el procesamiento, el archivo se renombra en su lugar con extensión ``.txt`` (si el renombrado falla, el archivo se elimina). Si no desea que se eliminen los archivos, especifique ``delete_processed_file=false``.
 
+Expiración y eliminación de documentos
+--------------------------------------
+
+``delete_processed_file`` también determina cuánto tiempo se conservan los documentos.
+
+``delete_processed_file=true`` (predeterminado): los archivos CSV son archivos de eventos y cada evento se lee una sola vez.
+
+- Los documentos no tienen fecha de expiración, por lo que «Eliminar documentos anteriores» no los elimina. Una fila ``delete`` elimina un documento. Para eliminar todos los documentos de una configuración de almacén de datos, elimínelos en la consola de administración.
+- ``delete_old_docs`` es siempre ``false``, por lo que |Fess| no elimina los documentos de rastreos anteriores. ``delete_old_docs=true`` se ignora con una advertencia.
+- Si la configuración de almacén de datos define ``time_to_live``, sus documentos expiran según lo configurado. También se conserva un valor ``expires`` definido por el script.
+
+``delete_processed_file=false``: los archivos CSV enumeran todos los archivos y cada rastreo vuelve a leerlos. Las fechas de expiración y ``delete_old_docs`` funcionan como en ``CsvDataStore``, de modo que una fila debe permanecer en los archivos para que se conserve su documento.
+
+.. note::
+
+   Los documentos indexados con ``delete_processed_file=true`` por el plugin 15.10 o anterior siguen teniendo una fecha de expiración. Se eliminan cuando vence, a menos que sus filas se envíen de nuevo antes.
+
 Formato de fila del CSV (tipo de evento)
 ------------------------------------------
 
