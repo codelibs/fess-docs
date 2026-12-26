@@ -11,6 +11,10 @@ Er authentifiziert sich als interne Notion-Integration und indexiert alles, was 
 
 Für diese Funktion ist das Plugin ``fess-ds-notion`` erforderlich.
 
+.. note::
+
+   Dieses Plugin ist neu und als experimentell (Experimental) eingestuft. Parameter und Verhalten können sich künftig ändern. Bitte senden Sie Problemberichte und Funktionswünsche an die `GitHub Issues <https://github.com/codelibs/fess-ds-notion/issues>`__ des Repositories.
+
 Unterstützte Inhalte
 ====================
 

@@ -131,7 +131,7 @@ Parameter List
      - Threshold in bytes for switching between memory and disk buffering (default: ``1000000``)
    * - ``readInterval``
      - No
-     - Processing interval between each file (in milliseconds, default: ``0``)
+     - Wait time in milliseconds after a file whose processing failed with an unexpected error. There is no wait between files which are processed normally (default: ``0``)
 
 Script Settings
 ---------------

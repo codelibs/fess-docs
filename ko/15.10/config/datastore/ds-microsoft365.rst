@@ -107,8 +107,14 @@ Microsoft 365 커넥터는 Microsoft 365 서비스(OneDrive, OneNote, Teams, Sha
      - 예
      - 앱 등록 클라이언트 ID
    * - ``client_secret``
-     - 예
+     - 예( ``username`` 과 ``password`` 를 지정하면 불필요)
      - 앱 등록 클라이언트 시크릿
+   * - ``username``
+     - 아니오
+     - 위임 인증의 사용자 이름. ``OneNoteDataStore`` 에 필수(아래 "데이터 스토어별 필요 권한" 참조)
+   * - ``password``
+     - 아니오
+     - 위임 인증의 비밀번호. 항상 ``username`` 과 함께 지정
    * - ``number_of_threads``
      - 아니오
      - 병렬 처리 스레드 수(기본값: 1)
@@ -163,7 +169,7 @@ https://portal.azure.com 에서 Azure Active Directory를 열기:
 
 1. "권한 추가" 클릭
 2. "Microsoft Graph" 선택
-3. "애플리케이션 권한" 선택
+3. "애플리케이션 권한" 선택(OneNote는 "위임된 권한". 아래 OneNoteDataStore 참조)
 4. 필요한 권한 추가(아래 참조)
 5. "관리자 동의 부여" 클릭
 
@@ -185,6 +191,10 @@ OneDriveDataStore
 
 OneNoteDataStore
 ----------------
+
+.. note::
+
+   Microsoft가 2025년 3월 31일에 Microsoft Graph OneNote API의 앱 전용 액세스를 폐지했으므로, ``OneNoteDataStore`` 는 사용자로 로그인해야 합니다. OneNote용 데이터 스토어 설정의 파라미터에만 ``username`` 과 ``password`` 를 지정하십시오(여기에는 ``client_secret`` 이 필요 없습니다). 둘 중 하나만 지정하면 오류가 됩니다. 앱 등록에서 "퍼블릭 클라이언트 흐름 허용"을 켜고, 아래 권한을 **위임된 권한** 으로 부여한 뒤 관리자 동의를 하십시오. 이 계정에는 다단계 인증이나 이 로그인을 차단하는 조건부 액세스 정책이 적용되어서는 안 됩니다(Microsoft가 사용 중단 예정으로 지정한 리소스 소유자 암호 자격 증명 흐름을 사용합니다). 크롤링은 이 계정이 볼 수 있는 범위에만 미칩니다. 읽을 수 있는 사이트의 전자 필기장, 멤버로 속한 그룹의 전자 필기장이 대상이며, 개인 전자 필기장은 소유자가 이 계정에 공유한 것만 해당합니다.
 
 필수 권한:
 
@@ -451,6 +461,8 @@ OneNote
 
 ::
 
+    username=crawler@contoso.onmicrosoft.com
+    password=your_password
     site_note_crawler=true
     user_note_crawler=true
     group_note_crawler=true

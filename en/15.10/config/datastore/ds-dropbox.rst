@@ -112,9 +112,6 @@ Parameter List
    * - ``max_cached_content_size``
      - No
      - Maximum content size to cache in memory in bytes. Content exceeding this size is written to a temporary file (default: ``1048576``)
-   * - ``readInterval``
-     - No
-     - Wait time in milliseconds inserted between processing each record (default: ``0``)
 
 Script Configuration
 --------------------
@@ -462,9 +459,8 @@ API Rate Limit Errors
 
 **Resolution**:
 
-1. Set ``readInterval`` to add a wait between processing each file
-2. Reduce ``number_of_threads`` to lower the number of concurrent requests
-3. Split the data store into multiple instances (e.g., by folder) and stagger the schedules
+1. Reduce ``number_of_threads`` to lower the number of concurrent requests
+2. Split the data store into multiple instances (e.g., by folder) and stagger the schedules
 
 .. note::
    ``basic_plan`` is a parameter that switches the account type (team / individual) and does not affect

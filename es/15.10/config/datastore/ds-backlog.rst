@@ -12,6 +12,10 @@ Cada documento indexado queda restringido a los miembros de su proyecto de Backl
 
 Esta funcionalidad requiere el plugin ``fess-ds-backlog``.
 
+.. note::
+
+   Este plugin es nuevo y tiene carácter experimental (Experimental). Los parámetros y el comportamiento pueden cambiar en el futuro. Envíe los informes de problemas y las solicitudes de funciones a `GitHub Issues <https://github.com/codelibs/fess-ds-backlog/issues>`__ del repositorio.
+
 Contenido Soportado
 ===================
 

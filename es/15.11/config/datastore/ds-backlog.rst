@@ -12,6 +12,10 @@ Cada documento indexado queda restringido a los miembros de su proyecto de Backl
 
 Esta funcionalidad requiere el plugin ``fess-ds-backlog``.
 
+.. note::
+
+   Este plugin es nuevo y tiene carácter experimental (Experimental). Los parámetros y el comportamiento pueden cambiar en el futuro. Envíe los informes de problemas y las solicitudes de funciones a `GitHub Issues <https://github.com/codelibs/fess-ds-backlog/issues>`__ del repositorio.
+
 Contenido Soportado
 ===================
 
@@ -380,7 +384,7 @@ Manejo de Errores
 - Un elemento fallido no hace fallar el trabajo de rastreo. Tras un rastreo, revise "Información del sistema" -> "URL de fallo" y el registro del rastreador.
 - Con ``keep_expires_docs=false``, el contenido bajo un fallo no se reindexa y por tanto se elimina al final de ese rastreo:
   todo lo que cuelga de un listado fallido, de un proyecto omitido o de una función omitida por un 403 desaparece del índice hasta que un rastreo posterior se complete sin ese fallo.
-  Lo mismo ocurre con un rastreo que se aborta. De forma predeterminada, ese contenido sigue siendo buscable hasta que vence.
+  Un rastreo que termina con error, por ejemplo uno abortado, no elimina nada. De forma predeterminada, ese contenido sigue siendo buscable hasta que vence.
 
 Solución de Problemas
 =====================

@@ -159,11 +159,11 @@ Die folgenden Parameter steuern das CSV-Parsing-Verhalten sowie das Indexierungs
    * - ``escape_disabled``
      - Gibt an, ob die Escape-Verarbeitung deaktiviert ist (Standard: identisch mit dem aufgelösten Wert von ``quote_disabled``). Ein explizit angegebener Wert hat Vorrang.
    * - ``delete_old_docs``
-     - Gibt an, ob nach Abschluss des Crawlings Dokumente gelöscht werden, die zu dieser Datenspeicher-Konfiguration gehören und in der aktuellen Crawl-Sitzung nicht erneut registriert wurden (Standard: true). Wenn Sie mehrere CSV-Dateien zu unterschiedlichen Zeitpunkten in dieselbe Datenspeicher-Konfiguration einspeisen, geben Sie ``false`` an -- sonst werden die zuvor eingespeisten Dokumente gelöscht (Details siehe Abschnitt zur Fehlerbehebung weiter unten).
+     - Gibt an, ob am Ende des Crawls Dokumente dieser Datenspeicher-Konfiguration gelöscht werden, die der aktuelle Crawl nicht registriert hat (Standard: ``true``). Mit den Standardeinstellungen wird nichts gelöscht, weil die Dokumente ein Ablaufdatum tragen (siehe ``keep_expires_docs``). Bevor Sie unterschiedliche CSV-Dateien zu unterschiedlichen Zeitpunkten in dieselbe Datenspeicher-Konfiguration einspeisen, lesen Sie den Abschnitt zur Fehlerbehebung weiter unten.
    * - ``keep_expires_docs``
-     - Gibt an, ob beim Löschen über ``delete_old_docs`` Dokumente ausgenommen werden, deren Ablaufzeitpunkt („expires“, z. B. über ``time_to_live`` gesetzt) noch nicht erreicht ist (Standard: true). Bei ``false`` werden nicht erneut registrierte Dokumente auch innerhalb ihrer Ablaufzeit gelöscht.
+     - Gibt an, ob ``delete_old_docs`` Dokumente mit Ablaufdatum behält (Standard: ``true``). Bei ``true`` werden nur Dokumente ohne Ablaufdatum gelöscht; die übrigen entfernt der Doc Purger, nachdem ihr Ablaufdatum verstrichen ist. Bei ``false`` wird jedes Dokument gelöscht, das der aktuelle Crawl nicht registriert hat.
    * - ``time_to_live``
-     - Nach wie vielen Minuten ab dem Registrierungszeitpunkt der Ablaufzeitpunkt eines Dokuments gesetzt wird (in Minuten; Standard: nicht gesetzt, d. h. unbegrenzt).
+     - Ablaufdatum der Dokumente in Minuten ab dem Zeitpunkt des Crawls (Standard: nicht gesetzt). Ist der Wert nicht gesetzt, gilt die Einstellung „Alte Dokumente löschen“ unter „Allgemein“ (standardmäßig drei Tage; ``-1`` bedeutet kein Ablaufdatum).
    * - ``skip_lines``
      - Anzahl der zu überspringenden ersten Zeilen (Standard: 0)
    * - ``ignore_line_patterns``
@@ -258,9 +258,9 @@ verarbeiten.
    Anführungszeichen (einschließlich der folgenden Zeilen) als ein einziger Feldwert eingelesen,
    und für die übrigen Zeilen werden keine Dokumente mehr erzeugt. Da frühere Versionen jede Zeile
    unabhängig verarbeitet haben, kann dieses Verhalten erst nach einem Upgrade zutage treten.
-   Da ``delete_old_docs`` (siehe oben) standardmäßig aktiviert ist, können dabei nicht nur die
-   nicht erzeugten Dokumente, sondern auch bereits durch ein früheres Crawling registrierte
-   Dokumente gelöscht werden.
+   Die Dokumente der übrigen Zeilen werden auch nicht erneut registriert, sodass die
+   eines früheren Crawls verschwinden, wenn ihr Ablaufdatum verstrichen ist, oder am
+   Ende des Crawls, wenn sie keines haben oder ``keep_expires_docs=false`` gesetzt ist.
    Prüfen Sie Ihre CSV-Dateien vor dem Upgrade auf nicht geschlossene Anführungszeichen, oder
    erwägen Sie, mit ``quote_disabled=true`` zur bisherigen Verarbeitungsweise zurückzukehren.
 
@@ -595,17 +595,20 @@ ersten CSV-Datei registrierten Dokumente aus den Suchergebnissen.
 
 **Ursache**:
 
-Nach Abschluss eines Crawlings löscht |Fess| aus dem Index alle Dokumente, die zu dieser
-Datenspeicher-Konfiguration gehören und in der aktuellen Sitzung nicht erneut registriert wurden
-(``delete_old_docs``, Standard: true). Wenn Sie mehrere CSV-Dateien zu unterschiedlichen
-Zeitpunkten in dieselbe Datenspeicher-Konfiguration einspeisen, gelten beim Crawling der später
-eingespeisten Datei die durch die frühere Datei registrierten Inhalte als „in der aktuellen
-Sitzung nicht erneut registriert“ und werden gelöscht.
+Das Crawling der zweiten Datei registriert die Dokumente der ersten nicht erneut.
+Mit den Standardeinstellungen tragen sie ein Ablaufdatum („Alte Dokumente löschen“
+unter „Allgemein“, drei Tage) und verschwinden, sobald es verstrichen ist und der
+Doc Purger sie entfernt hat. Haben sie kein Ablaufdatum („Alte Dokumente löschen“
+auf ``-1``) oder ist ``keep_expires_docs=false`` angegeben, löscht
+``delete_old_docs`` (Standard: ``true``) sie am Ende des zweiten Crawls.
 
 **Lösung**:
 
-Wenn Sie mehrere CSV-Dateien zu unterschiedlichen Zeitpunkten in dieselbe Datenspeicher-Konfiguration
-einspeisen und deren Inhalte kumulieren möchten, geben Sie Folgendes an.
+Am einfachsten lassen Sie alle Dateien an ihrem Platz und crawlen jedes Mal alle.
+Wenn Sie unterschiedliche Dateien zu unterschiedlichen Zeitpunkten in dieselbe
+Datenspeicher-Konfiguration einspeisen und deren Inhalte kumulieren möchten, setzen
+Sie „Alte Dokumente löschen“ unter „Allgemein“ auf ``-1`` (das gilt für alle Crawls)
+und geben Sie Folgendes an.
 
 ::
 
@@ -613,7 +616,10 @@ einspeisen und deren Inhalte kumulieren möchten, geben Sie Folgendes an.
 
 .. note::
 
-   Mit den Standardeinstellungen tragen die Dokumente eines Datenspeichers ein Ablaufdatum (die Einstellung „Alte Dokumente löschen“ unter „Allgemein“), und ``keep_expires_docs`` (Standard: true) behält die Dokumente, die eines haben. ``delete_old_docs`` löscht daher standardmäßig nichts, und ein Dokument, dessen Zeile aus der CSV-Datei entfernt wurde, bleibt im Index, bis sein Ablaufdatum verstrichen ist und der Doc Purger es entfernt. Das oben beschriebene Symptom tritt auf, wenn ``keep_expires_docs=false`` angegeben ist oder „Alte Dokumente löschen“ deaktiviert wurde.
+   ``delete_old_docs=false`` verhindert nur das Löschen am Ende eines Crawls. Es
+   verhindert nicht, dass Dokumente ablaufen, und ein bereits vorhandenes
+   Ablaufdatum bleibt bestehen, bis das Dokument erneut registriert wird. Mit diesen
+   Einstellungen bleibt das Dokument einer aus der CSV-Datei entfernten Zeile im Index.
 
 Große CSV-Dateien
 -----------------

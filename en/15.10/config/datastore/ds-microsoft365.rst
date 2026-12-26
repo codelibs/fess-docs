@@ -113,8 +113,14 @@ Common Parameter List
      - Yes
      - App registration client ID
    * - ``client_secret``
-     - Yes
+     - Yes (not needed when ``username`` and ``password`` are set)
      - App registration client secret
+   * - ``username``
+     - No
+     - User name for delegated authentication. Required by ``OneNoteDataStore`` (see "Required Permissions by Data Store" below)
+   * - ``password``
+     - No
+     - Password for delegated authentication. Always set it together with ``username``
    * - ``number_of_threads``
      - No
      - Number of parallel processing threads (default: 1)
@@ -169,7 +175,7 @@ In "API permissions":
 
 1. Click "Add a permission"
 2. Select "Microsoft Graph"
-3. Select "Application permissions"
+3. Select "Application permissions" (for OneNote, "Delegated permissions"; see OneNoteDataStore below)
 4. Add the required permissions (see below)
 5. Click "Grant admin consent"
 
@@ -191,6 +197,10 @@ Conditional permissions:
 
 OneNoteDataStore
 ----------------
+
+.. note::
+
+   Microsoft retired app-only access to the OneNote API of Microsoft Graph on March 31, 2025, so ``OneNoteDataStore`` has to sign in as a user. Set ``username`` and ``password`` in the parameters of the OneNote data store configuration only; ``client_secret`` is not needed there. Setting only one of the two is an error. In the app registration, enable "Allow public client flows" and grant the permissions below as **delegated** permissions with admin consent. The account must not be subject to multi-factor authentication or to a conditional access policy which blocks this sign-in (it is the resource owner password credentials flow, which Microsoft has deprecated). The crawl reaches only what this account can see: notebooks of the sites it can read, notebooks of the groups it is a member of, and personal notebooks only where their owner has shared them with the account.
 
 Required permissions:
 
@@ -458,6 +468,8 @@ OneNote
 
 ::
 
+    username=crawler@contoso.onmicrosoft.com
+    password=your_password
     site_note_crawler=true
     user_note_crawler=true
     group_note_crawler=true

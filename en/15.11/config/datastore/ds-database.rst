@@ -279,13 +279,24 @@ Methods to retrieve only updated records:
 
 .. warning::
    Narrowing the query this way does not turn the crawl into an incremental one.
-   When a crawl finishes, |Fess| deletes the documents of this data store
-   configuration that were not part of the crawl that just ran, so a filtered
-   query leaves only the matching rows in the index.
+   By default, each document gets an expiration from the "Delete old documents"
+   setting of General (three days). A row that the query no longer returns is not
+   removed when the crawl ends: it stays searchable until its expiration passes,
+   and the Doc Purger then removes it. A query which returns only updated rows
+   therefore drops the unchanged rows from the index after that time.
 
-   Add ``delete_old_docs=false`` to the data store parameters to keep the
-   documents indexed by earlier crawls. Rows deleted from the database are then
-   no longer removed from the index either, so run a full crawl periodically.
+   A document without an expiration ("Delete old documents" set to ``-1``) is
+   deleted when a crawl completes without having indexed it. With
+   ``keep_expires_docs=false`` in the data store parameters, every document which
+   the crawl did not index is deleted then.
+
+   To keep the documents of earlier crawls, set "Delete old documents" to ``-1``
+   (it applies to all crawls) and add ``delete_old_docs=false`` to the data store
+   parameters. ``delete_old_docs=false`` alone does not stop documents from
+   expiring, and a document keeps the expiration it already has until it is indexed
+   again. With these settings, rows deleted from the database stay in the index; to
+   remove them, run a crawl with the full query and without
+   ``delete_old_docs=false``.
 
 URL Generation
 --------------

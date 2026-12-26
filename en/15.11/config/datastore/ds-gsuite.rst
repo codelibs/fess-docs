@@ -321,8 +321,14 @@ with no stored token is listed in full and its change feed is anchored for the n
    crawl did not touch, which assumes a full crawl; an incremental run only touches the
    documents that changed, so the sweep would delete the rest of the index.
 
-   To drop documents that vanished from Drive, schedule a separate data store
-   configuration with ``incremental=false``.
+   The documents of an incremental configuration have no expiration date, so those
+   of files which vanished from Drive without the change feed reporting it, and
+   those of shared drives and users which are no longer crawled, stay in the index.
+   To drop them, run the same configuration once with ``incremental=false``. A
+   separate configuration does not work for this, because the sweep only deletes
+   documents of the configuration being crawled. When you set ``incremental`` back
+   to ``true``, delete the ``last_full_walk`` line which the plugin added to the
+   parameters, so that the next run walks everything again.
 
 The start page tokens are persisted only when the crawl finished and the worker threads
 drained. A crawl that was stopped leaves the tokens untouched and the next run reads the
@@ -947,8 +953,8 @@ Limitations
   change to that file, or on the next full crawl.
 - When a scope falls back to a full crawl during an incremental run, the stale document
   sweep stays suppressed, so documents that were deleted from Drive while a scope was
-  unanchored remain in the index. The remedy is a separate ``incremental=false``
-  configuration whose full crawl sweeps them.
+  unanchored remain in the index. The remedy is to run this configuration once with
+  ``incremental=false``, as described under the incremental crawl settings.
 - Propagating a deletion assumes the indexed URL contains the Drive file ID, which holds
   for ``webViewLink`` and for the fallback URL. A crawl script that rewrites ``url`` to a
   value the file ID does not appear in will not have deletions propagated to it.

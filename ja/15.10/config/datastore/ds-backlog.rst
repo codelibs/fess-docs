@@ -12,6 +12,10 @@ APIキーでスペースに認証します。
 
 この機能には ``fess-ds-backlog`` プラグインが必要です。
 
+.. note::
+
+   このプラグインは新しく、実験的（Experimental）な位置づけです。今後、パラメーターや動作が変わる可能性があります。問題の報告や機能の要望は、リポジトリの `GitHub Issues <https://github.com/codelibs/fess-ds-backlog/issues>`__ にお寄せください。
+
 対応コンテンツ
 ==============
 

@@ -321,8 +321,16 @@ with no stored token is listed in full and its change feed is anchored for the n
    crawl did not touch, which assumes a full crawl; an incremental run only touches the
    documents that changed, so the sweep would delete the rest of the index.
 
-   To drop documents that vanished from Drive, schedule a separate data store
-   configuration with ``incremental=false``.
+   An incremental run does not delete documents which vanished from Drive. Those
+   with an expiration (the "Delete old documents" setting of General, three days)
+   are removed once it has passed. To remove those without one (the setting is
+   ``-1``), run the same configuration once with ``incremental=false``. A separate
+   configuration does not work for this, because the sweep only deletes documents
+   of the configuration being crawled.
+
+   In |Fess| 15.10.0, the documents of unchanged files expire too: an incremental run writes only the changed files, so the others are removed once their expiration passes (about three days). To avoid this, add a large ``time_to_live`` (in minutes; ``5256000`` is ten years) to the parameters of this data store configuration, run it once with ``incremental=false``, which indexes every file again with the new expiration, and then set ``incremental`` back to ``true``.
+
+   Documents which vanished from Drive without the change feed reporting it then stay as long. To remove them, run the configuration once with ``incremental=false`` and ``keep_expires_docs=false``. In 15.10.0, such a run also deletes the documents it did not read if it fails, so run it until it succeeds.
 
 The start page tokens are persisted only when the crawl finished and the worker threads
 drained. A crawl that was stopped leaves the tokens untouched and the next run reads the
@@ -910,8 +918,8 @@ Limitations
   change to that file, or on the next full crawl.
 - When a scope falls back to a full crawl during an incremental run, the stale document
   sweep stays suppressed, so documents that were deleted from Drive while a scope was
-  unanchored remain in the index. The remedy is a separate ``incremental=false``
-  configuration whose full crawl sweeps them.
+  unanchored remain in the index until their expiration passes. To remove documents
+  without an expiration, run this configuration once with ``incremental=false``.
 - Propagating a deletion assumes the indexed URL contains the Drive file ID, which holds
   for ``webViewLink`` and for the fallback URL. A crawl script that rewrites ``url`` to a
   value the file ID does not appear in will not have deletions propagated to it.

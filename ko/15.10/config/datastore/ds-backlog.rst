@@ -12,6 +12,10 @@ API 키로 스페이스에 인증합니다.
 
 이 기능을 사용하려면 ``fess-ds-backlog`` 플러그인이 필요합니다.
 
+.. note::
+
+   이 플러그인은 새로 만들어진 것이며 실험적(Experimental) 단계입니다. 앞으로 파라미터나 동작이 변경될 수 있습니다. 문제 보고와 기능 요청은 리포지토리의 `GitHub Issues <https://github.com/codelibs/fess-ds-backlog/issues>`__\ 에 남겨 주십시오.
+
 지원 콘텐츠
 ===========
 

@@ -124,9 +124,6 @@ Lista de Parámetros
    * - ``max_cached_content_size``
      - No
      - Tamaño máximo de contenido almacenado en caché en memoria en bytes. El contenido que supere este límite se escribe en un archivo temporal (predeterminado: ``1048576``)
-   * - ``readInterval``
-     - No
-     - Tiempo de espera en milisegundos entre el procesamiento de cada registro (predeterminado: ``0``)
 
 Configuración de Script
 -----------------------
@@ -513,9 +510,8 @@ Errores de Límite de Tasa de API
 
 **Solución**:
 
-1. Configure ``readInterval`` para aumentar el intervalo de procesamiento entre archivos
-2. Reduzca ``number_of_threads`` para disminuir el número de solicitudes simultáneas
-3. Divida el almacén de datos en varios (por carpeta u otro criterio) y escalone los horarios de ejecución
+1. Reduzca ``number_of_threads`` para disminuir el número de solicitudes simultáneas
+2. Divida el almacén de datos en varios (por carpeta u otro criterio) y escalone los horarios de ejecución
 
 .. note::
    ``basic_plan`` es un parámetro que alterna el tipo de cuenta (equipo/individual)

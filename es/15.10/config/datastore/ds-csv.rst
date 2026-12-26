@@ -160,11 +160,11 @@ Los siguientes parámetros controlan de forma detallada el comportamiento del an
    * - ``escape_disabled``
      - Si deshabilitar el procesamiento de escape (predeterminado: igual al valor resuelto de ``quote_disabled``). Un valor especificado explícitamente tiene prioridad.
    * - ``delete_old_docs``
-     - Si eliminar del índice, al finalizar el crawl, los documentos que pertenecen a esta configuración de Data Store y no fueron re-registrados durante la sesión de crawl actual (predeterminado: true). Si envía varios archivos CSV a la misma configuración de Data Store en momentos distintos, especifique ``false``; de lo contrario, se eliminarán los documentos registrados por los archivos anteriores (vea la sección de solución de problemas más adelante para más detalles).
+     - Indica si, al terminar el crawl, se eliminan los documentos de esta configuración de Data Store que el crawl actual no ha registrado (predeterminado: ``true``). Con la configuración predeterminada no se elimina nada, porque los documentos tienen una fecha de expiración (véase ``keep_expires_docs``). Antes de enviar archivos CSV distintos a la misma configuración en momentos distintos, consulte la sección de solución de problemas más adelante.
    * - ``keep_expires_docs``
-     - Al eliminar documentos mediante ``delete_old_docs``, si excluir de la eliminación los documentos cuya fecha de expiración (el valor "expires" establecido, por ejemplo, mediante ``time_to_live``) aún no ha llegado (predeterminado: true). Con ``false``, los documentos no re-registrados se eliminan incluso dentro de su periodo de validez.
+     - Indica si ``delete_old_docs`` conserva los documentos que tienen expiración (predeterminado: ``true``). Con ``true`` solo se eliminan los documentos sin expiración; los demás los elimina el Doc Purger cuando vence su expiración. Con ``false`` se eliminan todos los documentos que el crawl actual no ha registrado.
    * - ``time_to_live``
-     - Cuántos minutos después del registro se debe establecer la fecha de expiración de un documento (en minutos; predeterminado: sin definir, es decir, sin expiración).
+     - Expiración de los documentos, en minutos desde el momento del crawl (predeterminado: sin definir). Si no se define, se aplica el ajuste «Eliminar documentos anteriores» de General (tres días de forma predeterminada; ``-1`` significa sin expiración).
    * - ``skip_lines``
      - Número de líneas iniciales a omitir (predeterminado: 0)
    * - ``ignore_line_patterns``
@@ -260,9 +260,9 @@ necesidad de ningún parámetro.
    generan documentos a partir de las filas restantes. Como las versiones anteriores analizaban
    cada línea de forma independiente, este comportamiento puede aparecer por primera vez recién
    después de actualizar.
-   Dado que ``delete_old_docs`` (descrito anteriormente) está habilitado por defecto, esto puede
-   eliminar no solo los documentos que no llegaron a generarse, sino también documentos ya
-   registrados por un crawl anterior.
+   Los documentos de las filas restantes tampoco se vuelven a registrar, por lo que los
+   de un crawl anterior desaparecen cuando vence su expiración, o al terminar el crawl
+   si no la tienen o si se ha definido ``keep_expires_docs=false``.
    Antes de actualizar, verifique que sus archivos CSV no contengan comillas sin cerrar, o
    considere especificar ``quote_disabled=true`` para volver al método de análisis anterior.
 
@@ -597,17 +597,20 @@ registrados a partir del primer archivo CSV desaparecen de los resultados de bú
 
 **Causa**:
 
-Al finalizar un crawl, |Fess| elimina del índice los documentos que pertenecen a esa
-configuración de Data Store y que no fueron re-registrados durante la sesión actual
-(``delete_old_docs``, predeterminado: true). Si envía varios archivos CSV a la misma
-configuración de Data Store en momentos distintos, en el momento del crawl del archivo posterior
-el contenido registrado por el archivo anterior se considera "no re-registrado durante la sesión
-actual" y se elimina.
+El crawl del segundo archivo no vuelve a registrar los documentos del primero.
+Con la configuración predeterminada, tienen una fecha de expiración («Eliminar
+documentos anteriores» de General, tres días) y desaparecen cuando vence y el Doc
+Purger los elimina. Si no tienen expiración («Eliminar documentos anteriores» en
+``-1``) o se especifica ``keep_expires_docs=false``, ``delete_old_docs``
+(predeterminado: ``true``) los elimina al terminar el segundo crawl.
 
 **Solución**:
 
-Si envía varios archivos CSV a la misma configuración de Data Store en momentos distintos y desea
-que su contenido se acumule, especifique lo siguiente.
+Lo más sencillo es mantener todos los archivos en su sitio y rastrearlos todos cada
+vez. Si envía archivos distintos a la misma configuración de Data Store en
+momentos distintos y desea que su contenido se acumule, ponga «Eliminar documentos
+anteriores» de General en ``-1`` (se aplica a todos los crawls) y especifique lo
+siguiente.
 
 ::
 
@@ -615,7 +618,10 @@ que su contenido se acumule, especifique lo siguiente.
 
 .. note::
 
-   Con la configuración predeterminada, los documentos de un almacén de datos llevan una fecha de expiración (el ajuste «Eliminar documentos anteriores» de General) y ``keep_expires_docs`` (predeterminado: true) conserva los documentos que la tienen. Por tanto, ``delete_old_docs`` no elimina nada de forma predeterminada, y un documento cuya fila se quitó del archivo CSV permanece en el índice hasta que vence su expiración y el Doc Purger lo elimina. El síntoma descrito arriba aparece cuando se especifica ``keep_expires_docs=false`` o cuando «Eliminar documentos anteriores» está desactivado.
+   ``delete_old_docs=false`` solo impide la eliminación al terminar un crawl. No
+   impide que los documentos expiren, y un documento conserva la expiración que ya
+   tiene hasta que se vuelve a registrar. Con estos ajustes, el documento de una fila
+   quitada del archivo CSV permanece en el índice.
 
 Archivo CSV grande
 ------------------

@@ -12,6 +12,10 @@ Jedes indexierte Dokument ist auf die Mitglieder des zugehörigen Backlog-Projek
 
 Für diese Funktion ist das Plugin ``fess-ds-backlog`` erforderlich.
 
+.. note::
+
+   Dieses Plugin ist neu und als experimentell (Experimental) eingestuft. Parameter und Verhalten können sich künftig ändern. Bitte senden Sie Problemberichte und Funktionswünsche an die `GitHub Issues <https://github.com/codelibs/fess-ds-backlog/issues>`__ des Repositories.
+
 Unterstützte Inhalte
 ====================
 

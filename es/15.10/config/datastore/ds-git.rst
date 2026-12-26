@@ -131,7 +131,7 @@ Lista de parámetros
      - Umbral en bytes para cambiar entre buffering en memoria y disco (predeterminado: ``1000000``)
    * - ``readInterval``
      - No
-     - Intervalo de procesamiento entre cada archivo (en milisegundos, predeterminado: ``0``)
+     - Tiempo de espera en milisegundos después de un archivo cuyo procesamiento falló con un error inesperado. No hay espera entre los archivos procesados con normalidad (predeterminado: ``0``)
 
 Configuración de scripts
 ------------------------

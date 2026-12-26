@@ -329,8 +329,14 @@ queda anclado para la siguiente ejecución.
    una ejecución incremental solo toca los documentos que han cambiado, por lo que esa
    eliminación borraría el resto del índice.
 
-   Para eliminar los documentos que han desaparecido de Drive, programe una configuración de
-   almacén de datos aparte con ``incremental=false``.
+   Los documentos de una configuración incremental no tienen fecha de expiración, por
+   lo que los de archivos que desaparecieron de Drive sin que el feed de cambios lo
+   notificara, y los de unidades compartidas y usuarios que ya no se rastrean,
+   permanecen en el índice. Para eliminarlos, ejecute la misma configuración una vez
+   con ``incremental=false``. Una configuración aparte no sirve para esto, porque solo
+   se eliminan documentos de la configuración que se está rastreando. Cuando vuelva a
+   poner ``incremental`` en ``true``, borre la línea ``last_full_walk`` que el plugin
+   añadió a los parámetros, para que la siguiente ejecución vuelva a recorrerlo todo.
 
 Los tokens solo se guardan cuando el rastreo ha finalizado y los hilos de trabajo han
 terminado. Un rastreo detenido deja los tokens intactos y la siguiente ejecución vuelve a
@@ -962,9 +968,9 @@ Limitaciones
   elimina del índice aunque otro usuario todavía pueda leerlo. Vuelve con el siguiente
   cambio de ese archivo, o en el siguiente rastreo completo.
 - Cuando un ámbito recae en un rastreo completo durante una ejecución incremental, la
-  eliminación de documentos obsoletos sigue desactivada, por lo que los documentos borrados
-  de Drive mientras un ámbito no estaba anclado permanecen en el índice. El remedio es una
-  configuración aparte con ``incremental=false``, cuyo rastreo completo los elimina.
+  de Drive mientras un ámbito no estaba anclado permanecen en el índice. El remedio es
+  ejecutar una vez esta configuración con ``incremental=false``, como se describe en
+  los ajustes del rastreo incremental.
 - La propagación de un borrado presupone que la URL indexada contiene el ID del archivo de
   Drive, lo cual se cumple para ``webViewLink`` y para la URL de reserva. Un script de
   rastreo que reescriba ``url`` a un valor sin el ID del archivo impide que se propaguen los

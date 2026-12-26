@@ -328,8 +328,16 @@ de modifications est ancré pour l'exécution suivante.
    exécution incrémentielle ne touche que les documents modifiés, si bien que cette
    suppression effacerait le reste de l'index.
 
-   Pour supprimer les documents disparus de Drive, planifiez une configuration de data store
-   distincte avec ``incremental=false``.
+   Une exécution incrémentale ne supprime pas les documents disparus de Drive. Ceux
+   qui ont une date d'expiration (paramètre « Supprimer les anciens documents » de
+   Général, trois jours) sont supprimés une fois celle-ci passée. Pour supprimer ceux
+   qui n'en ont pas (paramètre à ``-1``), exécutez la même configuration une fois avec
+   ``incremental=false``. Une configuration distincte ne convient pas, car seuls les
+   documents de la configuration en cours de crawl sont supprimés.
+
+   Avec |Fess| 15.10.0, les documents des fichiers inchangés expirent aussi : une exécution incrémentale n'écrit que les fichiers modifiés, les autres sont donc supprimés une fois leur expiration passée (environ trois jours). Pour l'éviter, ajoutez aux paramètres de cette configuration data store un ``time_to_live`` élevé (en minutes ; ``5256000`` correspond à dix ans), exécutez-la une fois avec ``incremental=false``, ce qui réindexe tous les fichiers avec la nouvelle expiration, puis remettez ``incremental`` à ``true``.
+
+   Les documents disparus de Drive sans que le flux de changements le signale restent alors aussi longtemps. Pour les supprimer, exécutez une fois la configuration avec ``incremental=false`` et ``keep_expires_docs=false``. En 15.10.0, une telle exécution supprime aussi les documents non lus si elle échoue : relancez-la jusqu'à ce qu'elle réussisse.
 
 Les jetons ne sont enregistrés que si le crawl s'est terminé et que les threads de
 traitement se sont achevés. Un crawl interrompu laisse les jetons intacts, et l'exécution
@@ -925,9 +933,9 @@ Limitations
   document de l'index alors même qu'un autre utilisateur peut encore le lire. Il revient à
   la modification suivante de ce fichier, ou au prochain crawl complet.
 - Lorsqu'une portée retombe sur un crawl complet pendant une exécution incrémentielle, la
-  suppression des documents obsolètes reste désactivée : les documents supprimés de Drive
-  pendant qu'une portée n'était pas ancrée restent donc dans l'index. Le remède est une
-  configuration distincte avec ``incremental=false``, dont le crawl complet les élimine.
+  pendant qu'une portée n'était pas ancrée restent donc dans l'index jusqu'à leur
+  expiration. Pour supprimer les documents sans expiration, exécutez une fois cette
+  configuration avec ``incremental=false``.
 - La propagation d'une suppression suppose que l'URL indexée contient l'ID du fichier Drive,
   ce qui est le cas de ``webViewLink`` et de l'URL de repli. Un script de crawl qui réécrit
   ``url`` en une valeur ne contenant pas l'ID du fichier empêche la propagation des

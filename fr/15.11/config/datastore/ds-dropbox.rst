@@ -124,9 +124,6 @@ Liste des paramètres
    * - ``max_cached_content_size``
      - Non
      - Taille maximale du contenu mis en cache en mémoire en octets. Le contenu dépassant cette taille est écrit dans un fichier temporaire (défaut : ``1048576``)
-   * - ``readInterval``
-     - Non
-     - Temps d'attente inséré entre le traitement de chaque enregistrement (en millisecondes) (défaut : ``0``)
 
 Configuration du script
 -----------------------
@@ -510,9 +507,8 @@ Erreur de limitation de débit API
 
 **Solution** :
 
-1. Configurez ``readInterval`` pour espacer le traitement de chaque fichier
-2. Réduisez ``number_of_threads`` pour diminuer le nombre de requêtes simultanées
-3. Divisez le magasin de données en plusieurs parties (par dossier, etc.) et décalez les horaires d'exécution
+1. Réduisez ``number_of_threads`` pour diminuer le nombre de requêtes simultanées
+2. Divisez le magasin de données en plusieurs parties (par dossier, etc.) et décalez les horaires d'exécution
 
 .. note::
    ``basic_plan`` est un paramètre qui bascule entre le type de compte (équipe/individuel) et n'a pas d'effet sur la gestion des limites de débit. Configurez-le correctement selon votre compte.

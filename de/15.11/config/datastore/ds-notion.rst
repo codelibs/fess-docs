@@ -11,6 +11,10 @@ Er authentifiziert sich als interne Notion-Integration und indexiert alles, was 
 
 Für diese Funktion ist das Plugin ``fess-ds-notion`` erforderlich.
 
+.. note::
+
+   Dieses Plugin ist neu und als experimentell (Experimental) eingestuft. Parameter und Verhalten können sich künftig ändern. Bitte senden Sie Problemberichte und Funktionswünsche an die `GitHub Issues <https://github.com/codelibs/fess-ds-notion/issues>`__ des Repositories.
+
 Unterstützte Inhalte
 ====================
 
@@ -236,7 +240,8 @@ Fehlerbehandlung
 - Jeder andere Fehler wird pro Dokument behandelt: ein ``404`` oder ``403`` für eine Seite, Datenbank, einen Kommentar-Thread oder Block oder das Erschöpfen von ``max_retry_count`` bei einer Anfrage wird protokolliert und übersprungen, der Crawl läuft weiter.
 - Jeder Fehler pro Dokument wird unter „Systeminformationen“ -> „Fehler-URL“ mit der URL dieses Dokuments aufgezeichnet (die Notion-URL einer Seite, ``<Seiten-URL>#<Block-ID>`` bei einem Anhang).
   Die signierte Download-URL eines Anhangs wird weder aufgezeichnet noch protokolliert.
-- Mit ``keep_expires_docs=false`` in den Parametern werden Dokumente des Datenspeichers, die in einem Crawl nicht erneut indexiert wurden, am Ende des Crawls gelöscht; das gilt auch für einen abgebrochenen Crawl.
+- Mit ``keep_expires_docs=false`` in den Parametern werden Dokumente des Datenspeichers, die in einem Crawl nicht erneut indexiert wurden, am Ende des Crawls gelöscht.
+  Ein Crawl, der mit einem Fehler endet, etwa ein abgebrochener, löscht nichts.
   Standardmäßig tragen die Dokumente ein Ablaufdatum und bleiben bis zu dessen Ablauf im Index.
 
 Anwendungsbeispiele

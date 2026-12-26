@@ -11,6 +11,10 @@ Notion连接器提供从Notion获取页面和数据库行并注册到
 
 此功能需要 ``fess-ds-notion`` 插件。
 
+.. note::
+
+   该插件是新插件，定位为实验性（Experimental）。今后参数和行为可能会发生变化。问题报告和功能需求请提交到该仓库的 `GitHub Issues <https://github.com/codelibs/fess-ds-notion/issues>`__ 。
+
 支持的内容
 ==========
 

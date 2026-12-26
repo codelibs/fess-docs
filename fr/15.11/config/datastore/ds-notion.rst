@@ -11,6 +11,10 @@ Il s'authentifie comme une intégration interne Notion et indexe tout ce qui a �
 
 Cette fonctionnalité nécessite le plugin ``fess-ds-notion``.
 
+.. note::
+
+   Ce plugin est récent et considéré comme expérimental (Experimental). Ses paramètres et son comportement pourront changer. Signalez les problèmes et proposez des fonctionnalités dans les `GitHub Issues <https://github.com/codelibs/fess-ds-notion/issues>`__ du dépôt.
+
 Contenu pris en charge
 ======================
 
@@ -236,7 +240,8 @@ Gestion des erreurs
 - Toute autre erreur est traitée par document : un ``404`` ou ``403`` sur une page, une base de données, un fil de commentaires ou un bloc, ou l'épuisement de ``max_retry_count`` sur une requête, est consigné et ignoré, et l'exploration continue.
 - Chaque échec par document est enregistré sous « Informations système » → « URL d'échec » avec l'URL de ce document (l'URL Notion d'une page, ``<URL de la page>#<ID du bloc>`` pour une pièce jointe).
   L'URL de téléchargement signée d'une pièce jointe n'est jamais enregistrée ni consignée dans les journaux.
-- Avec ``keep_expires_docs=false`` dans les paramètres, les documents du magasin de données qui n'ont pas été réindexés lors d'une exploration sont supprimés à la fin de celle-ci, y compris lorsque l'exploration est interrompue.
+- Avec ``keep_expires_docs=false`` dans les paramètres, les documents du magasin de données qui n'ont pas été réindexés lors d'une exploration sont supprimés à la fin de celle-ci.
+  Une exploration qui se termine en échec, par exemple interrompue, ne supprime rien.
   Par défaut, les documents portent une date d'expiration et restent dans l'index jusqu'à celle-ci.
 
 Exemples d'utilisation
