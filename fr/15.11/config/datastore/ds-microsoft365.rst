@@ -6,7 +6,7 @@ Aperçu
 ======
 
 Le connecteur Microsoft 365 fournit la fonctionnalité permettant de récupérer des données
-depuis les services Microsoft 365 (OneDrive, OneNote, Teams, SharePoint) et de les enregistrer dans l'index |Fess|.
+depuis les services Microsoft 365 (OneDrive, OneNote, Teams, SharePoint, courrier Outlook) et de les enregistrer dans l'index |Fess|.
 
 Cette fonctionnalité nécessite le plugin ``fess-ds-microsoft365``.
 
@@ -25,6 +25,7 @@ Services pris en charge
 - **SharePoint Document Libraries** : Métadonnées des bibliothèques de documents
 - **SharePoint Lists** : Listes et éléments de liste
 - **SharePoint Pages** : Pages de site, articles d'actualités
+- **Courrier Outlook** (Experimental) : Corps des messages des boîtes aux lettres que vous indiquez (voir « Courrier Outlook (Experimental) » plus loin)
 
 Prérequis
 =========
@@ -77,7 +78,7 @@ Configuration de base
    * - Nom
      - Microsoft 365 OneDrive
    * - Nom du gestionnaire
-     - OneDriveDataStore / OneNoteDataStore / TeamsDataStore / SharePointDocLibDataStore / SharePointListDataStore / SharePointPageDataStore
+     - OneDriveDataStore / OneNoteDataStore / TeamsDataStore / SharePointDocLibDataStore / SharePointListDataStore / SharePointPageDataStore / OutlookDataStore
    * - Activé
      - Oui
 
@@ -233,6 +234,16 @@ Permissions requises :
 - ``Sites.Read.All``
 
 Ou ``Sites.Selected`` (lorsque site_id est spécifié, configuration requise par site)
+
+OutlookDataStore
+----------------
+
+Permissions requises :
+
+- ``User.Read.All``
+- ``Mail.Read``
+
+``Mail.Read`` peut être limité aux boîtes aux lettres que vous explorez : au lieu de donner le consentement dans Microsoft Entra ID, attribuez à l'application le rôle RBAC Exchange Online ``Application Mail.Read`` avec une étendue de gestion contenant ces boîtes aux lettres (voir `Contrôle d'accès en fonction du rôle pour les applications <https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac>`__). Ne donnez pas en plus le consentement pour ``Mail.Read`` dans Entra ID : les deux autorisations s'additionnent, et l'application pourrait lire toutes les boîtes aux lettres. ``Mail.ReadBasic`` ne renvoie pas le corps des messages.
 
 Configuration du script
 ========================
@@ -424,6 +435,34 @@ Champs disponibles :
 - ``page.promotion_state`` - État de promotion
 - ``page.roles`` - Permissions d'accès
 
+Courrier Outlook
+----------------
+
+::
+
+    title=mail.title
+    content=mail.from + "\n" + mail.to + "\n" + mail.cc + "\n" + mail.content
+    created=mail.created_date_time
+    last_modified=mail.last_modified_date_time
+    url=mail.web_url
+    role=mail.roles
+
+Champs disponibles :
+
+- ``mail.title`` - Objet
+- ``mail.content`` - Corps sous forme de texte
+- ``mail.from`` - Expéditeur, sous la forme ``Nom <adresse>``
+- ``mail.to`` - Destinataires, séparés par des virgules
+- ``mail.cc`` - Destinataires en copie (Cc), séparés par des virgules (Bcc n'est pas lu)
+- ``mail.mailbox`` - Nom d'utilisateur principal de la boîte aux lettres
+- ``mail.id`` - ID du message
+- ``mail.web_url`` - Lien qui ouvre le message dans Outlook sur le web
+- ``mail.roles`` - Permissions d'accès
+- ``mail.received_date_time`` - Date et heure de réception
+- ``mail.sent_date_time`` - Date et heure d'envoi
+- ``mail.created_date_time`` - Date et heure de création
+- ``mail.last_modified_date_time`` - Date et heure de dernière modification
+
 Paramètres supplémentaires par magasin de données
 =================================================
 
@@ -511,6 +550,74 @@ SharePoint Pages
     ignore_error=false
     ignore_system_pages=true
     page_type_filter=
+
+Courrier Outlook
+----------------
+
+::
+
+    mailboxes=user1@contoso.com,support@contoso.com
+    default_permissions=
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 15 60
+
+   * - Paramètre
+     - Requis
+     - Description
+   * - ``mailboxes``
+     - Oui
+     - Liste des boîtes aux lettres à explorer, séparées par des virgules : noms d'utilisateur principaux ou ID d'objet. Il n'existe pas de réglage pour toutes les boîtes aux lettres
+   * - ``default_permissions``
+     - Non
+     - Permissions ajoutées à chaque message de cette configuration du magasin de données. Toutes les personnes désignées ici peuvent lire toutes les boîtes aux lettres de la configuration
+
+``tenant``, ``client_id`` et ``client_secret`` sont également requis ; ``username`` et ``password`` ne sont pas acceptés. Les paramètres de proxy s'appliquent. ``number_of_threads``, ``ignore_error``, ``include_pattern`` et ``exclude_pattern`` ne sont pas utilisés : les boîtes aux lettres sont lues une à une.
+
+Courrier Outlook (Experimental)
+===============================
+
+``OutlookDataStore`` indexe le corps des messages des boîtes aux lettres désignées dans ``mailboxes``, un document par message et par boîte aux lettres. Il fait partie du plugin ``fess-ds-microsoft365`` à partir de la version 15.11.
+
+.. note::
+
+   Ce magasin de données est récent et considéré comme expérimental (Experimental). Ses paramètres et son comportement pourront changer. Signalez les problèmes et proposez des fonctionnalités dans les `GitHub Issues <https://github.com/codelibs/fess-ds-microsoft365/issues>`__ du dépôt.
+
+Qui peut lire un message
+------------------------
+
+Chaque message est indexé avec les rôles :
+
+- du compte de sa boîte aux lettres (son ID d'objet et son nom d'utilisateur principal ; un utilisateur qui se connecte à |Fess| sous un autre nom, par exemple un nom court Active Directory, ne correspond pas)
+- de ``default_permissions``
+- du champ « Autorisations » de la configuration du magasin de données
+
+Les délégués, les membres et le partage de dossiers ne sont pas lus dans Microsoft 365. Conservez ``role=mail.roles`` dans le script ; sans cette ligne, un document n'a que le champ « Autorisations », et un message qui serait indexé sans aucun rôle fait échouer l'exploration.
+
+.. warning::
+
+   Supprimez ``{role}guest`` du champ « Autorisations », que l'écran « Créer un nouveau » préremplit. Si « Autorisations » ou ``default_permissions`` contient un rôle invité, l'exploration s'arrête avec une erreur avant de lire quoi que ce soit.
+
+- **Boîtes aux lettres personnelles** : laissez « Autorisations » et ``default_permissions`` vides, de sorte que seul le propriétaire trouve les messages.
+- **Une boîte aux lettres partagée** : donnez-lui sa propre configuration du magasin de données et désignez ses lecteurs dans « Autorisations ». Son propre compte reçoit un rôle comme toute boîte aux lettres ; si la connexion est bloquée pour ce compte, comme Microsoft le recommande pour les boîtes aux lettres partagées, personne n'a ce rôle.
+- Toutes les personnes désignées dans « Autorisations » ou ``default_permissions`` peuvent lire toutes les boîtes aux lettres de la configuration ; ne mélangez donc pas boîtes personnelles et partagées dans une même configuration.
+
+Ce qui est lu
+-------------
+
+Tous les dossiers de courrier de chaque boîte aux lettres sont lus, sauf les brouillons et les messages placés directement dans Courrier indésirable ou Éléments supprimés. Les messages des sous-dossiers de ces deux dossiers sont indexés. Un même message dans deux boîtes aux lettres donne deux documents, chacun avec ses propres lecteurs.
+
+Limitations du courrier Outlook
+-------------------------------
+
+- Il n'y a ni limite de date ni exploration incrémentale : chaque exécution lit et indexe tous les messages, et les modifications et suppressions apparaissent à l'exécution suivante.
+- Une exploration dans laquelle une boîte aux lettres ou un message échoue se termine en erreur, enregistre une URL en échec et ne supprime aucun ancien document. Tant qu'un échec persiste, le courrier supprimé, les boîtes retirées et les lecteurs retirés restent consultables jusqu'à ce qu'une exploration réussisse : corrigez l'entrée ou supprimez-la.
+- Les lecteurs sont ceux de la dernière exploration réussie. Un nom d'utilisateur principal attribué ensuite à une autre personne correspond jusque-là aux anciens documents.
+- Un message déplacé ou supprimé pendant le parcours de sa boîte aux lettres peut faire manquer un autre message jusqu'à l'exécution suivante.
+- Seul le corps du message est indexé, pas les pièces jointes. Un courrier chiffré ou protégé par des droits peut ne pas avoir de texte lisible.
+- Les calendriers, les contacts, les boîtes aux lettres des groupes Microsoft 365 et les boîtes d'archivage ne sont pas explorés.
+- ``keep_expires_docs`` vaut ``false`` sauf si vous le définissez, afin que les documents aux rôles périmés soient supprimés par la prochaine exploration réussie.
 
 Exemples d'utilisation
 =======================

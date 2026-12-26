@@ -42,7 +42,7 @@
      - Google Driveをクロール
    * - :doc:`ds-microsoft365`
      - fess-ds-microsoft365
-     - OneDrive、SharePointなどをクロール
+     - OneDrive、SharePoint、Outlookメールなどをクロール
 
 コラボレーションツール
 ----------------------
@@ -69,6 +69,9 @@
    * - :doc:`ds-backlog`
      - fess-ds-backlog
      - Backlogの課題、Wikiページ、ドキュメント、ファイルをクロール
+   * - :doc:`ds-kintone`
+     - fess-ds-kintone
+     - kintoneのレコードをクロール
 
 開発・運用ツール
 ----------------
@@ -95,6 +98,9 @@
    * - :doc:`ds-salesforce`
      - fess-ds-salesforce
      - Salesforceのオブジェクトをクロール
+   * - :doc:`ds-servicenow`
+     - fess-ds-servicenow
+     - ServiceNowのナレッジ記事をクロール
 
 データベース・ファイル
 ----------------------

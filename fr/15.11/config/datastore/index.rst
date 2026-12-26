@@ -28,6 +28,7 @@ Les connecteurs de magasin de données de |Fess| permettent de récupérer du co
    ds-sharepoint
    ds-notion
    ds-backlog
+   ds-kintone
 
 .. toctree::
    :maxdepth: 2
@@ -38,6 +39,7 @@ Les connecteurs de magasin de données de |Fess| permettent de récupérer du co
    ds-gitlab
    ds-redmine
    ds-salesforce
+   ds-servicenow
 
 .. toctree::
    :maxdepth: 2

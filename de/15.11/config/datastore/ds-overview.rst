@@ -41,7 +41,7 @@ Cloud-Speicher
      - Crawlt Google Drive
    * - :doc:`ds-microsoft365`
      - fess-ds-microsoft365
-     - Crawlt OneDrive, SharePoint usw.
+     - Crawlt OneDrive, SharePoint, Outlook-E-Mail usw.
 
 Kollaborationstools
 -------------------
@@ -68,6 +68,9 @@ Kollaborationstools
    * - :doc:`ds-backlog`
      - fess-ds-backlog
      - Crawlt Backlog-Vorgänge, Wiki-Seiten, Dokumente und Dateien
+   * - :doc:`ds-kintone`
+     - fess-ds-kintone
+     - Crawlt kintone-Datensätze
 
 Entwicklungs- und Betriebstools
 -------------------------------
@@ -94,6 +97,9 @@ Entwicklungs- und Betriebstools
    * - :doc:`ds-salesforce`
      - fess-ds-salesforce
      - Crawlt Salesforce-Objekte
+   * - :doc:`ds-servicenow`
+     - fess-ds-servicenow
+     - Crawlt ServiceNow-Wissensartikel
 
 Datenbank und Dateien
 ---------------------

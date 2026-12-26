@@ -41,7 +41,7 @@
      - 爬取 Google Drive
    * - :doc:`ds-microsoft365`
      - fess-ds-microsoft365
-     - 爬取OneDrive、SharePoint等
+     - 爬取OneDrive、SharePoint、Outlook邮件等
 
 协作工具
 ----------------------
@@ -68,6 +68,9 @@
    * - :doc:`ds-backlog`
      - fess-ds-backlog
      - 爬取Backlog的问题、Wiki页面、文档和文件
+   * - :doc:`ds-kintone`
+     - fess-ds-kintone
+     - 爬取kintone的记录
 
 开发运维工具
 ----------------
@@ -94,6 +97,9 @@
    * - :doc:`ds-salesforce`
      - fess-ds-salesforce
      - 爬取Salesforce对象
+   * - :doc:`ds-servicenow`
+     - fess-ds-servicenow
+     - 爬取ServiceNow的知识文章
 
 数据库和文件
 ----------------------

@@ -28,6 +28,7 @@
    ds-sharepoint
    ds-notion
    ds-backlog
+   ds-kintone
 
 .. toctree::
    :maxdepth: 2
@@ -38,6 +39,7 @@
    ds-gitlab
    ds-redmine
    ds-salesforce
+   ds-servicenow
 
 .. toctree::
    :maxdepth: 2
