@@ -6,7 +6,7 @@
 ===========
 
 |Fess| に、
-``http://<Server Name>/api/v1/documents?q=検索語```
+``http://<Server Name>/api/v1/documents?q=検索語``
 のようなリクエストを送ることで、
 |Fess| の検索結果をJSON形式で受け取ることができます。
 検索APIを利用するには、管理画面のシステム > 全般の設定でJSONレスポンスを有効にしておく必要があります。
@@ -195,7 +195,7 @@
 ==================
 
 対象のすべてのドキュメントを検索を検索する場合は以下のリクエストを送信します。
-``http://<Server Name>/api/v1/documents/all?q=検索語```
+``http://<Server Name>/api/v1/documents/all?q=検索語``
 
 この機能を利用するためには、fess_config.propertiesでapi.search.scrollをtrueに設定する必要があります。
 

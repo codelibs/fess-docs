@@ -187,7 +187,7 @@ Elasticsearch/OpenSearch 커넥터는 Elasticsearch 또는 OpenSearch 클러스�
 --------------------
 
 기본적으로 전체 문서가 취득됩니다.
-``query`` 파라미터를 지정하지 않으면 ``match_all``이 사용됩니다.
+``query`` 파라미터를 지정하지 않으면 ``match_all``\ 이 사용됩니다.
 
 특정 조건으로 필터링
 --------------------------
@@ -225,7 +225,7 @@ fields 파라미터로 취득 필드 제한
     fields=title,content,url,timestamp
     size=100
 
-모든 필드를 취득하려면 ``fields``를 지정하지 않거나 비워둡니다.
+모든 필드를 취득하려면 ``fields``\ 를 지정하지 않거나 비워둡니다.
 
 사용 예
 ======
@@ -435,13 +435,13 @@ OpenSearch 클러스터 크롤링
 
 **해결 방법**:
 
-1. ``scroll``을 늘림:
+1. ``scroll``\ 을 늘림:
 
    ::
 
        scroll=10m
 
-2. ``size``를 줄임:
+2. ``size``\ 를 줄임:
 
    ::
 
@@ -463,8 +463,8 @@ OpenSearch 클러스터 크롤링
        size=100  # 기본값
        size=500  # 크게
 
-2. ``fields``로 취득 필드 제한
-3. ``query``로 필요한 문서만 필터링
+2. ``fields``\ 로 취득 필드 제한
+3. ``query``\ 로 필요한 문서만 필터링
 4. 여러 데이터 스토어로 분할(인덱스 단위, 시간 범위 단위 등)
 
 메모리 부족
@@ -474,9 +474,9 @@ OpenSearch 클러스터 크롤링
 
 **해결 방법**:
 
-1. ``size``를 줄임
-2. ``fields``로 취득 필드 제한
-3. |Fess|의 힙 크기 증가
+1. ``size``\ 를 줄임
+2. ``fields``\ 로 취득 필드 제한
+3. |Fess|\ 의 힙 크기 증가
 4. 큰 필드(바이너리 데이터 등) 제외
 
 SSL/TLS 연결
@@ -514,9 +514,9 @@ SSL/TLS 연결
 --------------------
 
 .. note::
-   Elasticsearch/OpenSearch의 스크립트 필드는 ``_source``에 포함되지 않으므로
+   Elasticsearch/OpenSearch의 스크립트 필드는 ``_source``\ 에 포함되지 않으므로
    ``source.*`` 프리픽스로 액세스할 수 없습니다. 스크립트 필드를 사용하려면
-   ``hit`` 객체에서 ``hit.getFields()``를 통해 액세스해야 합니다.
+   ``hit`` 객체에서 ``hit.getFields()``\ 를 통해 액세스해야 합니다.
 
 참고 정보
 ========

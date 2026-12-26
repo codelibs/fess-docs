@@ -100,7 +100,7 @@ OpenAI可用的主要模型:
     # 使用的模型
     rag.llm.openai.model=gpt-5-mini
 
-``system.properties``（也可在管理界面 > 系统 > 通用中配置）:
+``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）:
 
 ::
 
@@ -132,7 +132,7 @@ OpenAI可用的主要模型:
     # 并发请求数限制
     rag.llm.openai.max.concurrent.requests=5
 
-``system.properties``（也可在管理界面 > 系统 > 通用中配置）:
+``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）:
 
 ::
 
@@ -404,7 +404,7 @@ OpenAI官方端点（ ``https://api.openai.com`` ）通过 ``Authorization: Bear
 使用o1/o3/o4系列或gpt-5系列推理模型时，|Fess| 会自动使用OpenAI API的 ``max_completion_tokens`` 参数代替 ``max_tokens``。无需额外更改配置。
 
 .. note::
-   推理模型（o1/o3/o4/gpt-5系列）会忽略 ``temperature`` 设置，使用固定值（1）。此外，使用推理模型时，默认的 ``max_tokens`` 会乘以 ``reasoning.token.multiplier``（默认值: 4）。
+   推理模型（o1/o3/o4/gpt-5系列）会忽略 ``temperature`` 设置，使用固定值（1）。此外，使用推理模型时，默认的 ``max_tokens`` 会乘以 ``reasoning.token.multiplier``\ （默认值: 4）。
 
 推理模型的附加参数
 ----------------------------
@@ -420,7 +420,7 @@ OpenAI官方端点（ ``https://api.openai.com`` ）通过 ``Authorization: Bear
      - 默认值
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
      - o系列模型的推理effort设置（``low``、``medium``、``high``）
-     - ``low``（intent/evaluation/docnotfound/unclear/noresults/queryregeneration），未设置（其他）
+     - ``low``\ （intent/evaluation/docnotfound/unclear/noresults/queryregeneration），未设置（其他）
    * - ``rag.llm.openai.{promptType}.top.p``
      - token选择的概率阈值（0.0〜1.0）
      - （未设置）

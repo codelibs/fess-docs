@@ -291,7 +291,7 @@ Solución de problemas
 La API no funciona
 ------------------
 
-1. **Verifique que |Fess| esté en ejecución**
+1. **Verifique que** |Fess| **esté en ejecución**
 
    Compruebe que puede acceder a http://localhost:8080/.
 

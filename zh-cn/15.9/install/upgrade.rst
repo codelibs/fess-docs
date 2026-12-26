@@ -394,7 +394,7 @@ Docker 版
    类型）。因此，所连接的 OpenSearch **必须安装 k-NN 插件**。
 
    - 标准发行版的 OpenSearch 以及 Docker 版镜像中已包含该插件。
-   - **minimal 发行版不包含该插件，会导致索引新建失败，\ |Fess| 无法启动。**
+   - **minimal 发行版不包含该插件，会导致索引新建失败，**\ |Fess| **无法启动。**
    - 索引设置中还会始终发送 ``knn.derived_source.enabled``。无法识别该配置的
      旧版本 OpenSearch，无论是否安装 k-NN 插件，索引创建都会失败。
 

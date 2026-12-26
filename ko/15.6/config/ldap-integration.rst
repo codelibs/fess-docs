@@ -5,7 +5,7 @@ LDAP 통합 가이드
 개요
 ====
 
-|Fess|는 LDAP(Lightweight Directory Access Protocol) 서버와의 통합을 지원하여
+|Fess|\ 는 LDAP(Lightweight Directory Access Protocol) 서버와의 통합을 지원하여
 엔터프라이즈 환경에서의 인증과 사용자 관리를 구현할 수 있습니다.
 
 LDAP 통합으로:
@@ -19,7 +19,7 @@ LDAP 통합으로:
 지원 LDAP 서버
 ================
 
-|Fess|는 다음 LDAP 서버와의 통합을 지원합니다:
+|Fess|\ 는 다음 LDAP 서버와의 통합을 지원합니다:
 
 - Microsoft Active Directory
 - OpenLDAP
@@ -37,7 +37,7 @@ LDAP 통합으로:
 기본 설정
 ========
 
-``app/WEB-INF/conf/system.properties``에 다음 설정을 추가합니다.
+``app/WEB-INF/conf/system.properties``\ 에 다음 설정을 추가합니다.
 
 LDAP 연결 설정
 ------------
@@ -84,8 +84,8 @@ LDAP 연결 설정
 
 .. note::
 
-   ``ldap.account.filter``는 사용자 인증 시 검색 필터이며,
-   ``ldap.admin.user.filter``는 LDAP 관리 화면에서의 사용자 검색 필터입니다.
+   ``ldap.account.filter``\ 는 사용자 인증 시 검색 필터이며,
+   ``ldap.admin.user.filter``\ 는 LDAP 관리 화면에서의 사용자 검색 필터입니다.
    용도가 다르므로 각각 적절하게 설정하세요.
 
 LDAP 관리용 베이스 DN 설정

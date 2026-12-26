@@ -87,7 +87,7 @@ APIキーの取得
 最小構成
 --------
 
-``system.properties``（管理画面 > システム > 全般 でも設定可能）:
+``system.properties``\ （管理画面 > システム > 全般 でも設定可能）:
 
 ::
 
@@ -110,7 +110,7 @@ APIキーの取得
 推奨構成（本番環境）
 --------------------
 
-``system.properties``（管理画面 > システム > 全般 でも設定可能）:
+``system.properties``\ （管理画面 > システム > 全般 でも設定可能）:
 
 ::
 
@@ -404,7 +404,7 @@ OpenAI公式エンドポイント（ ``https://api.openai.com`` ）は ``Authori
 o1/o3/o4系やgpt-5系の推論モデルを使用する場合、|Fess| は自動的にOpenAI APIの ``max_completion_tokens`` パラメータを ``max_tokens`` の代わりに使用します。追加の設定変更は不要です。
 
 .. note::
-   推論モデル（o1/o3/o4/gpt-5系）では ``temperature`` の設定は無視され、固定値（1）が使用されます。また、推論モデル使用時はデフォルトの ``max_tokens`` が ``reasoning.token.multiplier``（デフォルト: 4）倍に増加されます。
+   推論モデル（o1/o3/o4/gpt-5系）では ``temperature`` の設定は無視され、固定値（1）が使用されます。また、推論モデル使用時はデフォルトの ``max_tokens`` が ``reasoning.token.multiplier``\ （デフォルト: 4）倍に増加されます。
 
 推論モデル向け追加パラメータ
 ----------------------------
@@ -420,7 +420,7 @@ o1/o3/o4系やgpt-5系の推論モデルを使用する場合、|Fess| は自動
      - デフォルト
    * - ``rag.llm.openai.{promptType}.reasoning.effort``
      - o系モデルの推論effort設定（``low``、``medium``、``high``）
-     - ``low``（intent/evaluation/docnotfound/unclear/noresults/queryregeneration）、未設定（その他）
+     - ``low``\ （intent/evaluation/docnotfound/unclear/noresults/queryregeneration）、未設定（その他）
    * - ``rag.llm.openai.{promptType}.top.p``
      - トークン選択の確率閾値（0.0〜1.0）
      - （未設定）

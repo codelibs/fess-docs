@@ -6,7 +6,7 @@ OpenAI 설정
 ====
 
 OpenAI는 GPT-4를 비롯한 고성능 대규모 언어 모델(LLM)을 제공하는 클라우드 서비스입니다.
-|Fess|에서는 OpenAI API를 사용하여 AI 검색 모드 기능을 구현할 수 있습니다.
+|Fess|\ 에서는 OpenAI API를 사용하여 AI 검색 모드 기능을 구현할 수 있습니다.
 
 OpenAI를 사용하면 최첨단 AI 모델을 통한 고품질 응답 생성이 가능합니다.
 
@@ -31,24 +31,24 @@ OpenAI에서 이용 가능한 주요 모델:
 - ``gpt-3.5-turbo`` - 비용 대비 성능이 우수한 모델
 
 .. note::
-   이용 가능한 모델의 최신 정보는 `OpenAI Models <https://platform.openai.com/docs/models>`__에서 확인할 수 있습니다.
+   이용 가능한 모델의 최신 정보는 `OpenAI Models <https://platform.openai.com/docs/models>`__\ 에서 확인할 수 있습니다.
 
 .. note::
-   o1/o3/o4계열 또는 gpt-5계열 모델을 사용하는 경우, |Fess|는 OpenAI API의 ``max_completion_tokens`` 파라미터를 자동으로 사용합니다. 설정 변경은 필요 없습니다.
+   o1/o3/o4계열 또는 gpt-5계열 모델을 사용하는 경우, |Fess|\ 는 OpenAI API의 ``max_completion_tokens`` 파라미터를 자동으로 사용합니다. 설정 변경은 필요 없습니다.
 
 전제조건
 ========
 
 OpenAI를 사용하기 전에 다음을 준비하세요.
 
-1. **OpenAI 계정**: `https://platform.openai.com/ <https://platform.openai.com/>`__에서 계정 생성
+1. **OpenAI 계정**: `https://platform.openai.com/ <https://platform.openai.com/>`__\ 에서 계정 생성
 2. **API 키**: OpenAI 대시보드에서 API 키 생성
 3. **결제 설정**: API 사용에는 요금이 발생하므로 결제 정보 설정
 
 API 키 발급
 -------------
 
-1. `OpenAI Platform <https://platform.openai.com/>`__에 로그인
+1. `OpenAI Platform <https://platform.openai.com/>`__\ 에 로그인
 2. "API keys" 섹션으로 이동
 3. "Create new secret key" 클릭
 4. 키 이름을 입력하고 생성
@@ -64,7 +64,7 @@ API 키 발급
 기본 설정
 ========
 
-``app/WEB-INF/conf/fess_config.properties``에 다음 설정을 추가합니다.
+``app/WEB-INF/conf/fess_config.properties``\ 에 다음 설정을 추가합니다.
 
 최소 구성
 --------
@@ -244,12 +244,12 @@ OpenAI API는 사용량에 따라 요금이 부과됩니다. 다음은 2024년 �
      - $0.015
 
 .. note::
-   최신 가격은 `OpenAI Pricing <https://openai.com/pricing>`__에서 확인하세요.
+   최신 가격은 `OpenAI Pricing <https://openai.com/pricing>`__\ 에서 확인하세요.
 
 속도 제한
 ==========
 
-OpenAI API에는 속도 제한이 있습니다. |Fess|의 속도 제한 기능과 함께 적절히 설정하세요.
+OpenAI API에는 속도 제한이 있습니다. |Fess|\ 의 속도 제한 기능과 함께 적절히 설정하세요.
 
 ::
 
@@ -288,7 +288,7 @@ OpenAI 계정의 Tier에 따라 제한이 다릅니다:
 
 **해결 방법**:
 
-1. |Fess|의 속도 제한을 더 엄격하게 설정::
+1. |Fess|\ 의 속도 제한을 더 엄격하게 설정::
 
     rag.chat.rate.limit.requests.per.minute=5
 
@@ -320,7 +320,7 @@ OpenAI 계정의 Tier에 따라 제한이 다릅니다:
 디버그 설정
 ------------
 
-문제를 조사할 때는 |Fess|의 로그 레벨을 조정하여 OpenAI 관련 상세 로그를 출력할 수 있습니다.
+문제를 조사할 때는 |Fess|\ 의 로그 레벨을 조정하여 OpenAI 관련 상세 로그를 출력할 수 있습니다.
 
 ``app/WEB-INF/classes/log4j2.xml``:
 

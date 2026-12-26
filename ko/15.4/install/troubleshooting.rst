@@ -186,7 +186,7 @@ OpenSearch가 시작되지 않음
 
 2. 사용 중인 프로세스 중지, 또는 Fess의 포트 번호 변경
 
-    포트 번호 변경은 :doc:포트 및 네트워크 설정 <../config/setup-port-network> 을 참조하세요.
+    포트 번호 변경은 :doc:`포트 및 네트워크 설정 <../config/setup-port-network>` 을 참조하세요.
 
 연결 문제
 ========
@@ -529,7 +529,7 @@ NSSM 등의 타사 도구를 사용하여 Windows 서비스로 등록합니다.
 
        $ tar czf fess-logs.tar.gz /path/to/fess/logs/
 
-4. **설정 파일**(기밀 정보를 삭제한 후)::
+4. **설정 파일**\ (기밀 정보를 삭제한 후)::
 
        $ tar czf fess-config.tar.gz /path/to/fess/app/WEB-INF/conf/
 

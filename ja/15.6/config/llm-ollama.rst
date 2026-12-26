@@ -103,7 +103,7 @@ Ollamaを利用するには ``fess-llm-ollama`` プラグインのインスト�
 最小構成
 --------
 
-``system.properties``（管理画面 > システム > 全般 でも設定可能）:
+``system.properties``\ （管理画面 > システム > 全般 でも設定可能）:
 
 ::
 
@@ -129,7 +129,7 @@ Ollamaを利用するには ``fess-llm-ollama`` プラグインのインスト�
 推奨構成（本番環境）
 --------------------
 
-``system.properties``（管理画面 > システム > 全般 でも設定可能）:
+``system.properties``\ （管理画面 > システム > 全般 でも設定可能）:
 
 ::
 

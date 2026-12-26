@@ -261,7 +261,7 @@ Dropbox认证设置
 - ``files.content.read`` - 读取文件及Paper文档的内容
 - ``sharing.read`` - 读取共享信息
 
-**团队账户（``basic_plan=false``）额外所需的权限**：
+**团队账户**\ （``basic_plan=false``）\ **额外所需的权限**：
 
 - ``members.read`` - 读取团队成员列表
 - 团队数据/团队空间的访问权限（按成员抓取文件和团队文件夹所需）

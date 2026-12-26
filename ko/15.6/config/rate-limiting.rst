@@ -5,7 +5,7 @@
 개요
 ====
 
-|Fess|에는 시스템의 안정성과 성능을 유지하기 위한 속도 제한 기능이 있습니다.
+|Fess|\ 에는 시스템의 안정성과 성능을 유지하기 위한 속도 제한 기능이 있습니다.
 이 기능을 통해 과도한 요청으로부터 시스템을 보호하고 공정한 리소스 배분을 실현할 수 있습니다.
 
 속도 제한은 다음 장면에서 적용됩니다:
@@ -16,7 +16,7 @@
 HTTP 요청 속도 제한
 ==========================
 
-|Fess|로의 HTTP 요청 수를 IP 주소 단위로 제한할 수 있습니다.
+|Fess|\ 로의 HTTP 요청 수를 IP 주소 단위로 제한할 수 있습니다.
 이 제한은 검색 API, AI 검색 모드 API, 관리 화면 등 모든 HTTP 요청에 적용됩니다.
 
 설정
@@ -84,7 +84,7 @@ AI 검색 모드 고유의 속도 제한 설정에 대해서는 :doc:`rag-chat`\
 robots.txt 준수
 ----------------
 
-|Fess|는 기본적으로 robots.txt의 Crawl-delay 지시를 준수합니다.
+|Fess|\ 는 기본적으로 robots.txt의 Crawl-delay 지시를 준수합니다.
 
 ::
 
@@ -95,7 +95,7 @@ robots.txt 준수
 속도 제한 전체 설정 항목
 =========================
 
-``app/WEB-INF/classes/fess_config.properties``에서 설정 가능한 모든 프로퍼티입니다.
+``app/WEB-INF/classes/fess_config.properties``\ 에서 설정 가능한 모든 프로퍼티입니다.
 
 .. list-table::
    :header-rows: 1
@@ -168,7 +168,7 @@ robots.txt 준수
     rate.limit.trusted.proxies=127.0.0.1,::1
 
 .. note::
-   리버스 프록시를 사용하는 경우 ``rate.limit.trusted.proxies``에
+   리버스 프록시를 사용하는 경우 ``rate.limit.trusted.proxies``\ 에
    프록시의 IP 주소를 설정하세요. 신뢰하는 프록시에서의 요청만
    X-Forwarded-For 및 X-Real-IP 헤더에서 클라이언트 IP를 취득합니다.
 
@@ -207,9 +207,9 @@ robots.txt 준수
 
 **확인 사항**:
 
-1. ``rate.limit.enabled=true``가 설정되어 있는지
+1. ``rate.limit.enabled=true``\ 가 설정되어 있는지
 2. 설정 파일이 올바르게 읽혀지고 있는지
-3. |Fess|를 재시작했는지
+3. |Fess|\ 를 재시작했는지
 
 성능 영향
 ----------------------

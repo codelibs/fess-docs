@@ -19,7 +19,7 @@ bevor Sie eine bestehende Datenspeicher-Konfiguration aktualisieren.
 
    ``crawl_target`` hat jetzt den Standardwert ``shared_drives``, und jeder Wert außer
    ``legacy`` setzt ``impersonate_user`` voraus. Eine unverändert aktualisierte
-   Konfiguration **schlägt daher beim Start mit einer ``DataStoreException`` fehl**,
+   Konfiguration **schlägt daher beim Start mit einer** ``DataStoreException`` **fehl**,
    statt zu laufen.
 
    Das ist beabsichtigt: Das bisherige Verhalten erreichte nur die Dateien, die

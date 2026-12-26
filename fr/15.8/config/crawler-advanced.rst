@@ -1338,7 +1338,7 @@ comportement du robot d'indexation Playwright a changé comme suit.
   la cible de la redirection est une URL hors du périmètre de l'indexation,
   elle est exclue comme hors périmètre.
 
-- **Attente de ``renderedState``** : un dépassement du délai d'attente n'est
+- **Attente de** ``renderedState`` : un dépassement du délai d'attente n'est
   plus considéré comme un échec ; le contenu chargé à cet instant est utilisé
   tel quel. Les pages qui n'atteignent jamais ``NETWORKIDLE`` peuvent elles
   aussi être indexées.

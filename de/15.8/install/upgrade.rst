@@ -352,7 +352,7 @@ Sie es anhand der folgenden Schritte.
 
    - Es ist in der Standarddistribution von OpenSearch sowie im Docker-Image bereits enthalten.
    - **In der Minimal-Distribution ist es nicht enthalten, wodurch die Neuerstellung des Index
-     fehlschlägt und |Fess| nicht starten kann.**
+     fehlschlägt und** |Fess| **nicht starten kann.**
    - In den Indexeinstellungen wird außerdem stets ``knn.derived_source.enabled`` übermittelt. Bei
      älteren OpenSearch-Versionen, die diese Option nicht kennen, schlägt die Indexerstellung
      unabhängig vom k-NN-Plugin fehl.

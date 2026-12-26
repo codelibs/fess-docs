@@ -19,7 +19,7 @@ SAML认证的工作原理
 4. IdP将SAML断言发送给\ |Fess|
 5. |Fess|\ 验证断言并登录用户
 
-有关基于角色的搜索集成，请参阅:doc:`security-role`。
+有关基于角色的搜索集成，请参阅\ :doc:`security-role`。
 
 前提条件
 ========

@@ -111,7 +111,7 @@ LLM提供商名称（ ``rag.llm.name`` ）可在管理界面（管理界面 > �
     # 使用的模型
     rag.llm.gemini.model=gemini-3.1-flash-lite-preview
 
-``system.properties``（也可在管理界面 > 系统 > 通用中配置）:
+``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）:
 
 ::
 
@@ -140,7 +140,7 @@ LLM提供商名称（ ``rag.llm.name`` ）可在管理界面（管理界面 > �
     # 超时设置
     rag.llm.gemini.timeout=60000
 
-``system.properties``（也可在管理界面 > 系统 > 通用中配置）:
+``system.properties``\ （也可在管理界面 > 系统 > 通用中配置）:
 
 ::
 

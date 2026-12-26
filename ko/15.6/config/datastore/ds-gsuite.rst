@@ -146,7 +146,7 @@ Google Workspace 커넥터는 Google Drive(구 G Suite)에서 파일을 가져�
    * - ``file.roles``
      - 액세스 권한
 
-자세한 내용은 `Google Drive Files API <https://developers.google.com/drive/api/v3/reference/files>`_를 참조하세요.
+자세한 내용은 `Google Drive Files API <https://developers.google.com/drive/api/v3/reference/files>`_\ 를 참조하세요.
 
 Google Cloud Platform 설정
 =========================
@@ -248,7 +248,7 @@ JSON 파일에서 정보 취득
 비밀 키 형식
 ~~~~~~~~~~~~
 
-``private_key``는 줄바꿈을 ``\n``으로 유지합니다:
+``private_key``\ 는 줄바꿈을 ``\n``\ 으로 유지합니다:
 
 ::
 
@@ -336,9 +336,9 @@ Google 문서만:
 
 1. 서비스 계정 인증 정보가 올바른지 확인:
 
-   - ``private_key``의 줄바꿈이 ``\n``으로 되어 있는지
-   - ``private_key_id``가 올바른지
-   - ``client_email``이 올바른지
+   - ``private_key``\ 의 줄바꿈이 ``\n``\ 으로 되어 있는지
+   - ``private_key_id``\ 가 올바른지
+   - ``client_email``\ 이 올바른지
 
 2. Google Drive API가 활성화되어 있는지 확인
 3. 도메인 전체 위임이 설정되어 있는지 확인
@@ -389,7 +389,7 @@ API 할당량 오류
 
 **해결 방법**:
 
-줄바꿈이 올바르게 ``\n``으로 되어 있는지 확인:
+줄바꿈이 올바르게 ``\n``\ 으로 되어 있는지 확인:
 
 ::
 
@@ -454,7 +454,7 @@ Google Drive 공유 설정을 Fess 권한에 반영:
     last_modified=file.modified_time
     url=file.web_view_link
 
-``file.roles``에 Google Drive 공유 정보가 포함됩니다.
+``file.roles``\ 에 Google Drive 공유 정보가 포함됩니다.
 
 참고 정보
 ========

@@ -227,7 +227,7 @@ NOT 搜索
 显示不相关结果
 ----------------------------
 
-1. 请调整提升设置(``query.boost.title``, ``query.boost.content``等)。
+1. 请调整提升设置(``query.boost.title``, ``query.boost.content``\ 等)。
 2. 请重新评估模糊搜索配置。
 3. 请确认 Analyzer 配置。
 4. 如有需要,请咨询商业支持。

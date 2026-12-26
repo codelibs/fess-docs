@@ -78,7 +78,7 @@ Dropbox连接器提供从Dropbox云存储获取文件并
      - Dropbox的访问令牌（在App Console中生成）
    * - ``basic_plan``
      - 否
-     - Basic计划时为 ``true``（默认：``false``）
+     - Basic计划时为 ``true``\ （默认：``false``）
 
 脚本设置
 --------------

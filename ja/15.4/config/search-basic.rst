@@ -227,7 +227,7 @@ OpenSearch Dashboards で可視化・分析できます。
 関連性の低い結果が表示される
 ----------------------------
 
-1. ブースト設定を調整してください(``query.boost.title``, ``query.boost.content``など)。
+1. ブースト設定を調整してください(``query.boost.title``, ``query.boost.content``\ など)。
 2. ファジー検索の設定を見直してください。
 3. Analyzer の設定を確認してください。
 4. 必要に応じて、商用サポートにご相談ください。

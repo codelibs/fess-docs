@@ -198,7 +198,7 @@ Scheduler API는 |Fess| 의 스케줄 작업을 관리하기 위한 API입니다
      - Cron 표현식（분 시 일 월 요일의 5개 필드, cron4j 형식）。최대 100자이며 Cron 표현식으로 검증됩니다. Quartz 형식의 초 필드와 ``?`` 는 사용할 수 없습니다（``0 0 * * * ?`` 는 거부됩니다）。비어 있으면 스케줄 실행되지 않고 수동으로만 시작할 수 있습니다
    * - ``script_type``
      - 예
-     - 스크립트 타입（최대 100자）。``javascript``（신규 작업의 기본값. ``job.default.script`` 속성으로 결정）또는 ``groovy``（``fess-script-groovy`` 플러그인 필요）를 지정합니다
+     - 스크립트 타입（최대 100자）。``javascript``\ （신규 작업의 기본값. ``job.default.script`` 속성으로 결정）또는 ``groovy``\ （``fess-script-groovy`` 플러그인 필요）를 지정합니다
    * - ``script_data``
      - 아니오
      - 실행 스크립트。최대 크기는 ``fess_config.properties`` 의 ``form.admin.max.input.size`` 에 따릅니다

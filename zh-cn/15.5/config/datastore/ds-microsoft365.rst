@@ -208,7 +208,7 @@ SharePointDocLibDataStore
 - ``Files.Read.All``
 - ``Sites.Read.All``
 
-或 ``Sites.Selected``（指定site_id时，需要为每个站点设置）
+或 ``Sites.Selected``\ （指定site_id时，需要为每个站点设置）
 
 SharePointListDataStore / SharePointPageDataStore
 -------------------------------------------------
@@ -217,7 +217,7 @@ SharePointListDataStore / SharePointPageDataStore
 
 - ``Sites.Read.All``
 
-或 ``Sites.Selected``（指定site_id时，需要为每个站点设置）
+或 ``Sites.Selected``\ （指定site_id时，需要为每个站点设置）
 
 脚本设置
 ==============
@@ -531,7 +531,7 @@ API速率限制错误
 
 **解决方法**:
 
-1. 减少 ``number_of_threads``（设置为1或2）
+1. 减少 ``number_of_threads``\ （设置为1或2）
 2. 增加爬取间隔
 3. 设置 ``ignore_error=true`` 继续处理
 

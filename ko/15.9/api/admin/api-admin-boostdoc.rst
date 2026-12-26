@@ -11,7 +11,7 @@ BoostDoc API는 |Fess| 의 문서 부스트 설정을 관리하기 위한 API입
 
 부스트는 인덱스 생성 시(크롤링 시)에 각 문서에 적용됩니다.
 조건(``url_expr``)과 부스트 값(``boost_expr``)은 ``script_type`` 필드에서 지정한 스크립트 엔진의 식으로 평가됩니다.
-``script_type`` 에는 ``javascript`` 와 ``groovy``(``fess-script-groovy`` 플러그인 필요) 중 하나를 지정할 수 있습니다.
+``script_type`` 에는 ``javascript`` 와 ``groovy``\ (``fess-script-groovy`` 플러그인 필요) 중 하나를 지정할 수 있습니다.
 관리 화면의 신규 작성 화면에서는 ``script_type`` 에 ``javascript`` 가 미리 입력되지만, 이 API의 요청 본문에서
 ``script_type`` 을 생략하면 자동으로 채워지지 않고 Groovy로 평가됩니다.
 여러 규칙은 ``sort_order`` 의 오름차순으로 평가되며, 처음 조건이 일치한 규칙의 부스트 값만 적용됩니다
@@ -198,7 +198,7 @@ BoostDoc API는 |Fess| 의 문서 부스트 설정을 관리하기 위한 API입
      - 부스트 값 식. 부스트 값(숫자)을 반환하는 스크립트 식입니다. ``3.0`` 과 같은 고정값도 지정할 수 있습니다. 관리 화면의 "부스트 값 식"에 해당합니다 (최대 10000자).
    * - ``script_type``
      - 아니오
-     - ``url_expr`` 과 ``boost_expr`` 을 평가하는 스크립트 엔진. ``javascript`` 또는 ``groovy``(``fess-script-groovy`` 플러그인 필요)를 지정합니다. 관리 화면의 "스크립트 종류"에 해당합니다 (최대 100자). 생략하면 Groovy로 평가됩니다.
+     - ``url_expr`` 과 ``boost_expr`` 을 평가하는 스크립트 엔진. ``javascript`` 또는 ``groovy``\ (``fess-script-groovy`` 플러그인 필요)를 지정합니다. 관리 화면의 "스크립트 종류"에 해당합니다 (최대 100자). 생략하면 Groovy로 평가됩니다.
    * - ``sort_order``
      - 예
      - 적용 순서. 규칙은 오름차순으로 평가되며, 처음 조건이 일치한 규칙의 부스트 값이 적용됩니다 (폼 초기값: 0, 0 이상의 정수).
@@ -282,7 +282,7 @@ BoostDoc API는 |Fess| 의 문서 부스트 설정을 관리하기 위한 API입
 조건식 및 부스트 값 식에 대하여
 ================================
 
-``url_expr`` (조건)과 ``boost_expr`` (부스트 값 식)은 ``script_type``(기본값: Groovy. 관리 화면의 신규 작성
+``url_expr`` (조건)과 ``boost_expr`` (부스트 값 식)은 ``script_type``\ (기본값: Groovy. 관리 화면의 신규 작성
 화면에서만 ``javascript`` 가 미리 입력됨)에서 지정한 스크립트 엔진의 식으로 평가됩니다.
 식 안에서는 인덱스 대상 문서의 필드 값을 필드명 변수로 참조할 수 있습니다.
 

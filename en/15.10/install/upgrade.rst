@@ -437,8 +437,8 @@ upgrade it using the following procedure.
    have the k-NN plugin installed**.
 
    - It is bundled with the standard OpenSearch distribution and the Docker version's image.
-   - **It is not included in the minimal distribution, so creating a new index fails and |Fess|
-     cannot start.**
+   - **It is not included in the minimal distribution, so creating a new index fails and** |Fess|
+     **cannot start.**
    - The index settings also always send ``knn.derived_source.enabled``. An older OpenSearch
      that does not recognize this setting fails to create the index regardless of whether the
      k-NN plugin is present.

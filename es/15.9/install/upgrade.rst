@@ -412,8 +412,8 @@ anterior, actualícelo siguiendo estos procedimientos.
    que se conecta **debe tener instalado el plugin k-NN**.
 
    - Viene incluido en la distribución estándar de OpenSearch y en la imagen de la versión Docker.
-   - **No está incluido en la distribución minimal, por lo que la creación del índice fallará y
-     |Fess| no podrá iniciarse.**
+   - **No está incluido en la distribución minimal, por lo que la creación del índice fallará y**
+     |Fess| **no podrá iniciarse.**
    - La configuración del índice también envía siempre ``knn.derived_source.enabled``. En un
      OpenSearch antiguo que no reconozca esta opción, la creación del índice fallará
      independientemente de si el plugin k-NN está instalado.

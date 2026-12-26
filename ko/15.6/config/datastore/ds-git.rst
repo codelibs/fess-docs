@@ -93,10 +93,10 @@ Git 커넥터는 Git 리포지토리의 파일을 가져와서
      - 파일 표시용 기본 URL. 설정하지 않으면 URL이 비어 있고 삭제된 파일의 자동 삭제도 비활성화됩니다
    * - ``username``
      - 아니오
-     - Git 인증 사용자 이름. URI에 인증 정보를 포함하는 대안으로 ``password``와 함께 사용합니다
+     - Git 인증 사용자 이름. URI에 인증 정보를 포함하는 대안으로 ``password``\ 와 함께 사용합니다
    * - ``password``
      - 아니오
-     - Git 인증 비밀번호 또는 토큰. ``username``과 함께 사용합니다
+     - Git 인증 비밀번호 또는 토큰. ``username``\ 과 함께 사용합니다
    * - ``extractors``
      - 아니오
      - MIME 타입별 추출기 설정
@@ -229,7 +229,7 @@ SSH 키를 사용하는 경우:
     uri=git@github.com:company/repo.git
 
 .. note::
-   SSH 인증을 사용하는 경우, |Fess|를 실행하는 사용자의 SSH 키를 설정해야 합니다.
+   SSH 인증을 사용하는 경우, |Fess|\ 를 실행하는 사용자의 SSH 키를 설정해야 합니다.
 
 추출기 설정
 ============
@@ -279,7 +279,7 @@ MIME 타입별 추출기
 이전 커밋 이후 변경 사항만 크롤링
 ------------------------------------
 
-초기 크롤링 후 ``prev_commit_id``에 이전 커밋 ID를 설정:
+초기 크롤링 후 ``prev_commit_id``\ 에 이전 커밋 ID를 설정:
 
 ::
 
@@ -288,13 +288,13 @@ MIME 타입별 추출기
     prev_commit_id=a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
 
 .. note::
-   ``prev_commit_id``는 크롤링 성공 후 자동으로 최신 커밋 ID로 업데이트됩니다.
+   ``prev_commit_id``\ 는 크롤링 성공 후 자동으로 최신 커밋 ID로 업데이트됩니다.
    초기 크롤링 시 비워두면 모든 파일이 처리되고, 이후 크롤링에서는 변경 사항만 처리됩니다.
 
 삭제된 파일 처리
 ------------------------
 
-``base_url``이 설정된 경우, Git DiffEntry에서 감지된 삭제 파일(``ChangeType.DELETE``)은 자동으로 인덱스에서 제거됩니다.
+``base_url``\ 이 설정된 경우, Git DiffEntry에서 감지된 삭제 파일(``ChangeType.DELETE``)은 자동으로 인덱스에서 제거됩니다.
 
 사용 예
 ======
@@ -477,7 +477,7 @@ MIME 타입 오류
 
 **해결 방법**:
 
-1. ``extractors``로 대상 파일 제한
+1. ``extractors``\ 로 대상 파일 제한
 2. 스크립트로 특정 디렉토리만 필터링
 3. 차등 크롤링 사용(``prev_commit_id`` 설정)
 4. 크롤링 간격 조정
@@ -517,7 +517,7 @@ base_url 설정 패턴
 
     base_url=https://bitbucket.org/user/repo/src/master/
 
-``base_url``과 파일 경로가 결합되어 URL이 생성됩니다.
+``base_url``\ 과 파일 경로가 결합되어 URL이 생성됩니다.
 
 스크립트에서 URL 생성
 ---------------------

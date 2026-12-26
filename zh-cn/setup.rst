@@ -75,7 +75,7 @@ Fess 提供 ZIP 归档、RPM/DEB 包、Docker 镜像的分发包。
 ====
 
 为了能够将 OpenSearch 作为 Docker 容器运行，需要在操作系统端调整"vm.max_map_count"的值。
-根据使用的环境设置方法有所不同，各自的设置方法请参考"` Set vm.max_map_count to at least 262144 <https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html#_set_vm_max_map_count_to_at_least_262144>`_ "。
+根据使用的环境设置方法有所不同，各自的设置方法请参考"`Set vm.max_map_count to at least 262144 <https://www.elastic.co/guide/en/elasticsearch/reference/current/docker.html#_set_vm_max_map_count_to_at_least_262144>`_ "。
 
 设置 Fess
 ==================
